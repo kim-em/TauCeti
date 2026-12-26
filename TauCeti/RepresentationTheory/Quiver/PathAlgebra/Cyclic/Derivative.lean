@@ -7,62 +7,67 @@ module
 
 public import TauCeti.Algebra.Algebra.CyclicQuotient
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic derivatives in a path algebra
 
-Let `a : i ⟶ j` be an arrow of a quiver `Q`. The **cyclic derivative** `∂_a` is the linear
-endomorphism of the path algebra `kQ` which, on a cycle, deletes one occurrence of `a` and reads the
-rest of the cycle starting just after it, summed over all occurrences of `a`: if the cycle traverses
-`v`, then `a`, then `u`, the occurrence contributes the path traversing `u` and then `v`, a path
-from `j` back to `i`. In Tau Ceti's later-factor-first convention this contribution is the product
-`ofPath v * ofPath u`. A path which is not a cycle has no such rearrangement and has cyclic
-derivative `0`. Cyclic derivatives of a potential `W`, a linear combination of cycles, are the
-relations of the Jacobian algebra of `(Q, W)` and the differentials of the reverse arrows in its
-three-dimensional Ginzburg differential graded algebra.
+Let $`a : i \longrightarrow j` be an arrow of a quiver $`Q`. The *cyclic derivative* $`\partial_a`
+is the linear endomorphism of the path algebra $`kQ` which, on a cycle, deletes one occurrence of
+$`a` and reads the rest of the cycle starting just after it, summed over all occurrences of $`a`: if
+the cycle traverses $`v`, then $`a`, then $`u`, the occurrence contributes the path traversing $`u`
+and then $`v`, a path from $`j` back to $`i`. In Tau Ceti's later-factor-first convention this
+contribution is the product $`\operatorname{ofPath}(v) \cdot \operatorname{ofPath}(u)`. A path which
+is not a cycle has no such rearrangement and has cyclic derivative $`0`. Cyclic derivatives of a
+potential $`W`, a linear combination of cycles, are the relations of the Jacobian algebra of
+$`(Q, W)` and the differentials of the reverse arrows in its three-dimensional Ginzburg differential
+graded algebra.
 
 The basic identity satisfied by cyclic derivatives is
 
-```text
+```
 ∑_a a ∂_a(x) = ∑_a ∂_a(x) a,
 ```
 
-the sums running over all arrows of `Q`, for every `x ∈ kQ` when `Q` has finitely many vertices
+the sums running over all arrows of $`Q`, for every $`x \in kQ` when $`Q` has finitely many vertices
 and arrows. On a cycle both sides are the sum of all its rotations, one for each of its arrows. The
-identity holds vertex by vertex as well: the arrows `a` with head `v` on the left and those with
-tail `v` on the right give equal sums. This is what makes the square of the three-dimensional
+identity holds vertex by vertex as well: the arrows $`a` with head $`v` on the left and those with
+tail $`v` on the right give equal sums. This is what makes the square of the three-dimensional
 Ginzburg differential vanish on the adjoined loops.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.cyclicDerivative`: the cyclic derivative `∂_a` with respect to an arrow.
+* {forward}`TauCeti.PathAlgebra.cyclicDerivative`: the cyclic derivative $`\partial_a` with respect
+  to an arrow.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.vertexIdempotent_mul_cyclicDerivative` and
-  `TauCeti.PathAlgebra.cyclicDerivative_mul_vertexIdempotent`: the cyclic derivative with respect
-  to `a : i ⟶ j` lies in the corner of `kQ` of paths from `j` to `i`.
-* `TauCeti.PathAlgebra.cyclicDerivative_ofPath`: the cyclic derivative of a cycle is the sum, over
-  the occurrences of the arrow, of the rotated remainders.
-* `TauCeti.PathAlgebra.cyclicDerivative_ofPath_of_ne`: a path which is not a cycle has cyclic
-  derivative `0`.
-* `TauCeti.PathAlgebra.cyclicDerivative_mul_comm`: **the cyclic derivative is invariant under
-  cyclic permutation**, `∂_a(xy) = ∂_a(yx)`.
-* `TauCeti.PathAlgebra.cyclicDerivativeCyclicQuotient`: the cyclic derivative descended to the
-  cyclic quotient `kQ / [kQ, kQ]`.
-* `TauCeti.PathAlgebra.cyclicDerivative_ofArrow_self` and
-  `TauCeti.PathAlgebra.cyclicDerivative_ofArrow_of_ne`: the cyclic derivatives of an arrow.
-* `TauCeti.PathAlgebra.sum_ofArrow_mul_cyclicDerivative_eq_sum_cyclicDerivative_mul_ofArrow`:
-  **the local cyclic identity** at a vertex `v`,
-  `∑_{head a = v} a ∂_a(x) = ∑_{tail a = v} ∂_a(x) a`.
-* `TauCeti.PathAlgebra.sum_sum_sum_ofArrow_mul_cyclicDerivative_comm`: **the global cyclic
-  identity** `∑_a a ∂_a(x) = ∑_a ∂_a(x) a`.
+* {forward}`TauCeti.PathAlgebra.vertexIdempotent_mul_cyclicDerivative` and
+  {forward}`TauCeti.PathAlgebra.cyclicDerivative_mul_vertexIdempotent`: the cyclic derivative with
+  respect to $`a : i \longrightarrow j` lies in the corner of $`kQ` of paths from $`j` to $`i`.
+* {forward}`TauCeti.PathAlgebra.cyclicDerivative_ofPath`: the cyclic derivative of a cycle is the
+  sum, over the occurrences of the arrow, of the rotated remainders.
+* {forward}`TauCeti.PathAlgebra.cyclicDerivative_ofPath_of_ne`: a path which is not a cycle has
+  cyclic derivative $`0`.
+* {forward}`TauCeti.PathAlgebra.cyclicDerivative_mul_comm`: *the cyclic derivative is invariant
+  under cyclic permutation*, $`\partial_a(xy) = \partial_a(yx)`.
+* {forward}`TauCeti.PathAlgebra.cyclicDerivativeCyclicQuotient`: the cyclic derivative descended to
+  the cyclic quotient $`kQ / [kQ, kQ]`.
+* {forward}`TauCeti.PathAlgebra.cyclicDerivative_ofArrow_self` and
+  {forward}`TauCeti.PathAlgebra.cyclicDerivative_ofArrow_of_ne`: the cyclic derivatives of an arrow.
+* {forward}`TauCeti.PathAlgebra.sum_ofArrow_mul_cyclicDerivative_eq_sum_cyclicDerivative_mul_ofArrow`:
+  *the local cyclic identity* at a vertex $`v`,
+  $`\sum_{\operatorname{head}(a) = v} a\, \partial_a(x) = \sum_{\operatorname{tail}(a) = v} \partial_a(x)\, a`.
+* {forward}`TauCeti.PathAlgebra.sum_sum_sum_ofArrow_mul_cyclicDerivative_comm`: *the global cyclic
+  identity* $`\sum_a a\, \partial_a(x) = \sum_a \partial_a(x)\, a`.
 
 ## References
 
 * H. Derksen, J. Weyman and A. Zelevinsky, *Quivers with potentials and their representations I:
   Mutations*, Section 3, where cyclic derivatives are defined and shown to vanish on commutators.
-* V. Ginzburg, *Calabi--Yau algebras*, Section 4.2, where the cyclic identity is the vanishing of
+* V. Ginzburg, _Calabi--Yau algebras_, Section 4.2, where the cyclic identity is the vanishing of
   the square of the Ginzburg differential on the adjoined loops.
 -/
 
@@ -78,10 +83,11 @@ section Path
 variable (k : Type w) [Semiring k] {Q : Type u} [Quiver.{v} Q]
 
 open scoped Classical in
-/-- The sum, over the ways of writing a path `p` as a path `v`, then the arrow `a : i ⟶ j`, then a
-path `u`, of `ofPath v * y * ofPath u * e_j`. The cyclic derivative of a path `p` from `s` is the
-value at the vertex idempotent `y = e_s`; the general `y` is the accumulator of the recursion
-along the last arrow of `p`. -/
+/-- The sum, over the ways of writing a path $`p` as a path $`v`, then the arrow
+$`a : i \longrightarrow j`, then a path $`u`, of
+$`\operatorname{ofPath}(v) \cdot y \cdot \operatorname{ofPath}(u) \cdot e_j`. The cyclic derivative
+of a path $`p` from {lean}`s` is the value at the vertex idempotent $`y = e_s`; the general $`y` is
+the accumulator of the recursion along the last arrow of $`p`. -/
 private noncomputable def cyclicDerivativePath {i j : Q} (a : i ⟶ j) :
     ∀ {s t : Q}, Quiver.Path s t → pathAlgebra k Q → pathAlgebra k Q
   | _, _, .nil, _ => 0
@@ -105,7 +111,7 @@ private theorem cyclicDerivativePath_cons {s m t : Q} (p : Quiver.Path s m) (e :
         cyclicDerivativePath k a p (y * ofArrow e) := by
   rw [cyclicDerivativePath]
 
-/-- The recursion lands in the left corner of the tail `i` of `a`. -/
+/-- The recursion lands in the left corner of the tail {lean}`i` of {lean}`a`. -/
 private theorem vertexIdempotent_mul_cyclicDerivativePath {s t : Q} (p : Quiver.Path s t)
     (y : pathAlgebra k Q) :
     vertexIdempotent k i * cyclicDerivativePath k a p y = cyclicDerivativePath k a p y := by
@@ -118,7 +124,7 @@ private theorem vertexIdempotent_mul_cyclicDerivativePath {s t : Q} (p : Quiver.
         rw [← mul_assoc, ← mul_assoc, vertexIdempotent_mul_ofPath]
       · rw [mul_zero]
 
-/-- The recursion lands in the right corner of the head `j` of `a`. -/
+/-- The recursion lands in the right corner of the head {lean}`j` of {lean}`a`. -/
 private theorem cyclicDerivativePath_mul_vertexIdempotent {s t : Q} (p : Quiver.Path s t)
     (y : pathAlgebra k Q) :
     cyclicDerivativePath k a p y * vertexIdempotent k j = cyclicDerivativePath k a p y := by
@@ -152,9 +158,9 @@ private theorem cyclicDerivativePath_zero {s t : Q} (p : Quiver.Path s t) :
   | cons p e ih => rw [cyclicDerivativePath_cons, zero_mul, ih, mul_zero, zero_mul, ite_self,
       add_zero]
 
-/-- **Concatenation.** An occurrence of `a` in `p` followed by `q` lies either in `q`, where the
-part `p` before it is carried along with the accumulator, or in `p`, where the part `q` after it
-is. -/
+/-- *Concatenation.* An occurrence of {lean}`a` in {lean}`p` followed by {lean}`q` lies either in
+{lean}`q`, where the part {lean}`p` before it is carried along with the accumulator, or in
+{lean}`p`, where the part {lean}`q` after it is. -/
 private theorem cyclicDerivativePath_comp {s t r : Q} (p : Quiver.Path s t)
     (q : Quiver.Path t r) (y : pathAlgebra k Q) :
     cyclicDerivativePath k a (p.comp q) y =
@@ -169,8 +175,8 @@ private theorem cyclicDerivativePath_comp {s t r : Q} (p : Quiver.Path s t)
         ← ofPath_mul_ofPath_of_comp, ← ofArrow_mul_ofPath]
       simp only [mul_assoc, add_assoc]
 
-/-- A path has only finitely many decompositions as a path `v`, then `a`, then a path `u`: such a
-decomposition is determined by the length of `v`. -/
+/-- A path has only finitely many decompositions as a path $`v`, then {lean}`a`, then a path $`u`:
+such a decomposition is determined by the length of $`v`. -/
 private theorem finite_setOf_comp_toPath_comp_eq {s t : Q} (p : Quiver.Path s t) :
     {d : Quiver.Path s i × Quiver.Path j t |
       d.1.comp (a.toPath.comp d.2) = p}.Finite := by
@@ -186,8 +192,8 @@ private theorem finite_setOf_comp_toPath_comp_eq {s t : Q} (p : Quiver.Path s t)
     obtain ⟨rfl, h⟩ := (Quiver.Path.comp_inj' hl).1 (hd.trans hd'.symm)
     rw [Quiver.Path.comp_inj_right.1 h]
 
-/-- The decompositions of `p.cons e` as a path `v`, then `a`, then a nonempty path are those of
-`p`, with `e` appended to the path after `a`. -/
+/-- The decompositions of {lean}`p.cons e` as a path $`v`, then {lean}`a`, then a nonempty path are
+those of {lean}`p`, with {lean}`e` appended to the path after {lean}`a`. -/
 private theorem setOf_comp_toPath_comp_eq_cons_diff {s m t : Q} (p : Quiver.Path s m)
     (e : m ⟶ t) :
     {d : Quiver.Path s i × Quiver.Path j t |
@@ -219,8 +225,8 @@ private theorem setOf_comp_toPath_comp_eq_cons_diff {s m t : Q} (p : Quiver.Path
     simpa only [Quiver.Path.comp_cons] using congrArg (fun q => q.cons e) hd
 
 open scoped Classical in
-/-- The decomposition of `p.cons e` as a path `v`, then `a`, then the empty path exists exactly when
-`e` is `a`, and then `v = p`. -/
+/-- The decomposition of {lean}`p.cons e` as a path $`v`, then {lean}`a`, then the empty path exists
+exactly when {lean}`e` is {lean}`a`, and then $`v = p`. -/
 private theorem finsum_mem_setOf_comp_toPath_comp_eq_cons_inter {s m t : Q}
     (p : Quiver.Path s m) (e : m ⟶ t) (y : pathAlgebra k Q) :
     ∑ᶠ d ∈ {d : Quiver.Path s i × Quiver.Path j t |
@@ -264,8 +270,8 @@ private theorem finsum_mem_setOf_comp_toPath_comp_eq_cons_inter {s m t : Q}
         exact h rfl
     | cons u e' => simp at hu
 
-/-- The recursion sums `ofPath v * y * ofPath u` over the decompositions of `p` as a path `v`, then
-`a`, then a path `u`. -/
+/-- The recursion sums $`\operatorname{ofPath}(v) \cdot y \cdot \operatorname{ofPath}(u)` over the
+decompositions of {lean}`p` as a path $`v`, then {lean}`a`, then a path $`u`. -/
 private theorem cyclicDerivativePath_eq_finsum {s t : Q} (p : Quiver.Path s t)
     (y : pathAlgebra k Q) :
     cyclicDerivativePath k a p y =
@@ -303,10 +309,11 @@ section Derivative
 
 variable (k : Type w) [Semiring k] {Q : Type u} [Quiver.{v} Q]
 
-/-- **The cyclic derivative** `∂_a` with respect to an arrow `a : i ⟶ j`. On a cycle which
-traverses a path `v`, then `a`, then a path `u`, each such occurrence of `a` contributes the path
-`u` followed by `v`, which is `ofPath v * ofPath u` in the later-factor-first convention; paths
-which are not cycles have cyclic derivative `0`. -/
+/-- *The cyclic derivative* $`\partial_a` with respect to an arrow $`a : i \longrightarrow j`. On a
+cycle which traverses a path $`v`, then {lean}`a`, then a path $`u`, each such occurrence of
+{lean}`a` contributes the path $`u` followed by $`v`, which is
+$`\operatorname{ofPath}(v) \cdot \operatorname{ofPath}(u)` in the later-factor-first convention;
+paths which are not cycles have cyclic derivative $`0`. -/
 noncomputable def TauCeti.PathAlgebra.cyclicDerivative {i j : Q} (a : i ⟶ j) :
     pathAlgebra k Q →ₗ[k] pathAlgebra k Q :=
   liftLinear k fun x => cyclicDerivativePath k a x.2.2 (vertexIdempotent k x.1)
@@ -317,7 +324,8 @@ private theorem cyclicDerivative_ofPath_eq (x : TauCeti.Quiver.TotalPath Q) :
     cyclicDerivative k a (ofPath x) = cyclicDerivativePath k a x.2.2 (vertexIdempotent k x.1) :=
   liftLinear_ofPath k _ x
 
-/-- **The cyclic derivative with respect to `a : i ⟶ j` lies in the right corner of `j`.** -/
+/-- *The cyclic derivative with respect to $`a : i \longrightarrow j` lies in the right corner of
+{lean}`j`.* -/
 @[simp]
 theorem TauCeti.PathAlgebra.cyclicDerivative_mul_vertexIdempotent (z : pathAlgebra k Q) :
     cyclicDerivative k a z * vertexIdempotent k j = cyclicDerivative k a z := by
@@ -328,7 +336,7 @@ theorem TauCeti.PathAlgebra.cyclicDerivative_mul_vertexIdempotent (z : pathAlgeb
       rw [single_eq_smul_ofPath, map_smul, smul_mul_assoc, cyclicDerivative_ofPath_eq,
         cyclicDerivativePath_mul_vertexIdempotent]
 
-/-- **A path which is not a cycle has cyclic derivative `0`.** -/
+/-- *A path which is not a cycle has cyclic derivative $`0`.* -/
 @[simp]
 theorem TauCeti.PathAlgebra.cyclicDerivative_ofPath_of_ne {s t : Q} (p : Quiver.Path s t)
     (h : s ≠ t) :
@@ -336,9 +344,10 @@ theorem TauCeti.PathAlgebra.cyclicDerivative_ofPath_of_ne {s t : Q} (p : Quiver.
   rw [cyclicDerivative_ofPath_eq, ← cyclicDerivativePath_mul_vertexIdempotent_right,
     vertexIdempotent_mul_vertexIdempotent_of_ne h, cyclicDerivativePath_zero]
 
-/-- **The cyclic derivative of a cycle**: the cyclic derivative with respect to `a : i ⟶ j` of a
-cycle `c` is the sum, over the ways of writing `c` as a path `v`, then `a`, then a path `u`, of the
-rotated remainder, the path traversing `u` and then `v`. -/
+/-- *The cyclic derivative of a cycle*: the cyclic derivative with respect to
+$`a : i \longrightarrow j` of a cycle {lean}`c` is the sum, over the ways of writing {lean}`c` as a
+path $`v`, then {lean}`a`, then a path $`u`, of the rotated remainder, the path traversing $`u` and
+then $`v`. -/
 theorem TauCeti.PathAlgebra.cyclicDerivative_ofPath {s : Q} (c : Quiver.Path s s) :
     cyclicDerivative k a (ofPath ⟨s, s, c⟩) =
       ∑ᶠ d ∈ {d : Quiver.Path s i × Quiver.Path j s |
@@ -347,7 +356,7 @@ theorem TauCeti.PathAlgebra.cyclicDerivative_ofPath {s : Q} (c : Quiver.Path s s
   exact finsum_mem_congr rfl fun d _ => by
     rw [ofPath_mul_vertexIdempotent, ofPath_mul_ofPath_of_comp]
 
-/-- The cyclic derivative kills the vertex idempotents, which are paths of length `0`. -/
+/-- The cyclic derivative kills the vertex idempotents, which are paths of length $`0`. -/
 @[simp]
 theorem TauCeti.PathAlgebra.cyclicDerivative_vertexIdempotent (v : Q) :
     cyclicDerivative k a (vertexIdempotent k v) = 0 := by
@@ -396,7 +405,8 @@ section CommDerivative
 
 variable {k : Type w} [CommSemiring k] {Q : Type u} [Quiver.{v} Q] {i j : Q} (a : i ⟶ j)
 
-/-- **The cyclic derivative with respect to `a : i ⟶ j` lies in the left corner of `i`.** -/
+/-- *The cyclic derivative with respect to $`a : i \longrightarrow j` lies in the left corner of
+{lean}`i`.* -/
 @[simp]
 theorem TauCeti.PathAlgebra.vertexIdempotent_mul_cyclicDerivative (z : pathAlgebra k Q) :
     vertexIdempotent k i * cyclicDerivative k a z = cyclicDerivative k a z := by
@@ -407,9 +417,9 @@ theorem TauCeti.PathAlgebra.vertexIdempotent_mul_cyclicDerivative (z : pathAlgeb
       rw [single_eq_smul_ofPath, map_smul, mul_smul_comm, cyclicDerivative_ofPath_eq,
         vertexIdempotent_mul_cyclicDerivativePath]
 
-/-- **The cyclic derivative is invariant under cyclic permutation**: it takes the same value on
-`x * y` and on `y * x`, so that it vanishes on commutators and only depends on a potential up to
-cyclic equivalence. -/
+/-- *The cyclic derivative is invariant under cyclic permutation*: it takes the same value on
+$`x \cdot y` and on $`y \cdot x`, so that it vanishes on commutators and only depends on a potential
+up to cyclic equivalence. -/
 theorem TauCeti.PathAlgebra.cyclicDerivative_mul_comm (x y : pathAlgebra k Q) :
     cyclicDerivative k a (x * y) = cyclicDerivative k a (y * x) := by
   induction x using induction_linear with
@@ -435,8 +445,8 @@ theorem TauCeti.PathAlgebra.commutatorSubmodule_le_ker_cyclicDerivative :
     commutatorSubmodule k (pathAlgebra k Q) ≤ LinearMap.ker (cyclicDerivative k a) :=
   (commutatorSubmodule_le_ker_iff (cyclicDerivative k a)).2 (cyclicDerivative_mul_comm a)
 
-/-- The cyclic derivative with respect to `a`, descended to the cyclic quotient
-`kQ / [kQ, kQ]`. -/
+/-- The cyclic derivative with respect to {lean}`a`, descended to the cyclic quotient
+$`kQ / [kQ, kQ]`. -/
 noncomputable def TauCeti.PathAlgebra.cyclicDerivativeCyclicQuotient :
     cyclicQuotient k (pathAlgebra k Q) →ₗ[k] pathAlgebra k Q :=
   (commutatorSubmodule k (pathAlgebra k Q)).liftQ (cyclicDerivative k a)
@@ -456,7 +466,8 @@ variable {k : Type w} [Semiring k] {Q : Type u} [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
 open scoped Classical in
-/-- Summing over the arrows into `v` picks out the arrow `e` exactly when `e` ends at `v`. -/
+/-- Summing over the arrows into {lean}`v` picks out the arrow {lean}`e` exactly when {lean}`e` ends
+at {lean}`v`. -/
 private theorem sum_sum_ofArrow_mul_ite {m t : Q} (e : m ⟶ t) (v : Q) (y : pathAlgebra k Q) :
     ∑ i : Q, ∑ a : i ⟶ v, ofArrow a *
         (if (⟨m, t, e⟩ : Σ x z : Q, x ⟶ z) = ⟨i, v, a⟩ then y * vertexIdempotent k v else 0) =
@@ -475,7 +486,8 @@ private theorem sum_sum_ofArrow_mul_ite {m t : Q} (e : m ⟶ t) (v : Q) (y : pat
     rw [ite_eq_right (fun h => htv (congrArg (fun x => x.2.1) h)), mul_zero]
 
 open scoped Classical in
-/-- Summing over the arrows out of `v` picks out the arrow `e` exactly when `e` starts at `v`. -/
+/-- Summing over the arrows out of {lean}`v` picks out the arrow {lean}`e` exactly when {lean}`e`
+starts at {lean}`v`. -/
 private theorem sum_sum_ite_mul_ofArrow {m t : Q} (e : m ⟶ t) (v : Q) (y : pathAlgebra k Q) :
     ∑ j : Q, ∑ a : v ⟶ j,
         (if (⟨m, t, e⟩ : Σ x z : Q, x ⟶ z) = ⟨v, j, a⟩ then y * vertexIdempotent k j else 0) *
@@ -493,8 +505,8 @@ private theorem sum_sum_ite_mul_ofArrow {m t : Q} (e : m ⟶ t) (v : Q) (y : pat
     refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun b _ => ?_
     rw [ite_eq_right (fun h => hmv (congrArg Sigma.fst h)), zero_mul]
 
-/-- The telescoping identity behind the cyclic identity, for a path `p` from `s` to `t` and an
-arbitrary accumulator `y`. -/
+/-- The telescoping identity behind the cyclic identity, for a path {lean}`p` from {lean}`s` to
+{lean}`t` and an arbitrary accumulator {lean}`y`. -/
 private theorem sum_ofArrow_mul_cyclicDerivativePath (v : Q) {s t : Q}
     (p : Quiver.Path s t) (y : pathAlgebra k Q) :
     (∑ i : Q, ∑ a : i ⟶ v, ofArrow a * cyclicDerivativePath k a p y) +
@@ -534,8 +546,10 @@ section CyclicIdentity
 variable {k : Type w} [CommSemiring k] {Q : Type u} [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **The local cyclic identity**: at every vertex `v`, the arrows `a` with head `v` and those
-with tail `v` give `∑_{head a = v} a ∂_a(x) = ∑_{tail a = v} ∂_a(x) a`. -/
+/-- *The local cyclic identity*: at every vertex {lean}`v`, the arrows $`a` with head {lean}`v` and
+those with tail {lean}`v` give
+$`\sum_{\operatorname{head}(a) = v} a\, \partial_a(x) = \sum_{\operatorname{tail}(a) = v} \partial_a(x)\, a`.
+-/
 theorem TauCeti.PathAlgebra.sum_ofArrow_mul_cyclicDerivative_eq_sum_cyclicDerivative_mul_ofArrow
     (x : pathAlgebra k Q) (v : Q) :
     ∑ i : Q, ∑ a : i ⟶ v, ofArrow a * cyclicDerivative k a x =
@@ -582,8 +596,8 @@ theorem TauCeti.PathAlgebra.sum_ofArrow_mul_cyclicDerivative_eq_sum_cyclicDeriva
           · simp only [cyclicDerivative_ofPath_of_ne _ _ hst, mul_zero, zero_mul,
               Finset.sum_const_zero]
 
-/-- **The global cyclic identity** `∑_a a ∂_a(x) = ∑_a ∂_a(x) a`, the sums running over all arrows
-of `Q`. -/
+/-- *The global cyclic identity* $`\sum_a a\, \partial_a(x) = \sum_a \partial_a(x)\, a`, the sums
+running over all arrows of {lean}`Q`. -/
 theorem TauCeti.PathAlgebra.sum_sum_sum_ofArrow_mul_cyclicDerivative_comm (x : pathAlgebra k Q) :
     ∑ i : Q, ∑ j : Q, ∑ a : i ⟶ j, ofArrow a * cyclicDerivative k a x =
       ∑ i : Q, ∑ j : Q, ∑ a : i ⟶ j, cyclicDerivative k a x * ofArrow a := by

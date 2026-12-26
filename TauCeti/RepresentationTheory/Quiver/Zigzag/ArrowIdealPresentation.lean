@@ -10,6 +10,9 @@ public import TauCeti.RepresentationTheory.Quiver.Radical
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Relations
 
 import TauCeti.RepresentationTheory.Quiver.Zigzag.Admissible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrow-ideal presentations of zigzag relation quotients
@@ -22,17 +25,19 @@ finitely generated module.
 
 ## Main definitions
 
-* `TauCeti.nonisolatedZigzagQuotientEquivArrowIdealPowThree`: when every vertex has at most one
-  neighbour, the zigzag relation quotient is the path algebra modulo the cube of the arrow ideal.
+* {forward}`TauCeti.nonisolatedZigzagQuotientEquivArrowIdealPowThree`: when every vertex has at most
+  one neighbour, the zigzag relation quotient is the path algebra modulo the cube of the arrow
+  ideal.
 
 ## Main results
 
-* `TauCeti.IsQuadraticZigzagRelator.eq_zero`, `TauCeti.quadraticZigzagIdeal_eq_bot`: when every
-  vertex has at most one neighbour, the quadratic relators vanish.
-* `TauCeti.asIdeal_zigzagIdeal_eq_arrowIdeal_pow_three`: when every vertex has at most one
+* {forward}`TauCeti.IsQuadraticZigzagRelator.eq_zero`,
+  {forward}`TauCeti.quadraticZigzagIdeal_eq_bot`: when every vertex has at most one neighbour, the
+  quadratic relators vanish.
+* {forward}`TauCeti.asIdeal_zigzagIdeal_eq_arrowIdeal_pow_three`: when every vertex has at most one
   neighbour, the zigzag relation ideal is the cube of the arrow ideal.
-* `TauCeti.not_module_finite_quotient_quadraticZigzagIdeal`: when such a graph has an edge, the
-  quadratic presentation is not a finitely generated module.
+* {forward}`TauCeti.not_module_finite_quotient_quadraticZigzagIdeal`: when such a graph has an edge,
+  the quadratic presentation is not a finitely generated module.
 -/
 
 public section
@@ -53,7 +58,7 @@ section Ring
 
 variable [Ring k]
 
-/-- **When every vertex has at most one neighbour, every quadratic zigzag relator is zero.** A
+/-- *When every vertex has at most one neighbour, every quadratic zigzag relator is zero.* A
 length-two path through a vertex with a single neighbour returns to its source, and the
 backtracks at a vertex with a single neighbour all coincide. -/
 theorem IsQuadraticZigzagRelator.eq_zero (hG : ∀ i, (G.neighborSet i).Subsingleton)
@@ -74,7 +79,7 @@ theorem IsQuadraticZigzagRelator.eq_zero (hG : ∀ i, (G.neighborSet i).Subsingl
     obtain rfl : j = j' := hG _ h h'
     exact sub_self _
 
-/-- **When every vertex has at most one neighbour, the quadratic zigzag ideal is zero.** -/
+/-- *When every vertex has at most one neighbour, the quadratic zigzag ideal is zero.* -/
 theorem quadraticZigzagIdeal_eq_bot (hG : ∀ i, (G.neighborSet i).Subsingleton) :
     quadraticZigzagIdeal k G = ⊥ := by
   rw [quadraticZigzagIdeal_eq_span, eq_bot_iff, TwoSidedIdeal.span_le]
@@ -86,8 +91,8 @@ end Ring
 
 variable [CommRing k]
 
-/-- **When every vertex has at most one neighbour, the zigzag relation ideal is the cube of the
-arrow ideal**: the uniform relators reduce to the paths of length at least three, which span that
+/-- *When every vertex has at most one neighbour, the zigzag relation ideal is the cube of the
+arrow ideal*: the uniform relators reduce to the paths of length at least three, which span that
 cube. -/
 theorem asIdeal_zigzagIdeal_eq_arrowIdeal_pow_three [Finite V]
     (hG : ∀ i, (G.neighborSet i).Subsingleton) :
@@ -95,7 +100,7 @@ theorem asIdeal_zigzagIdeal_eq_arrowIdeal_pow_three [Finite V]
   refine zigzagIdeal_eq_arrowIdeal_pow_three k G fun _ hx => ?_
   exact hx.eq_zero k hG ▸ zero_mem _
 
-/-- **The arrow-ideal-cube presentation.** When every vertex has at most one neighbour, the
+/-- *The arrow-ideal-cube presentation.* When every vertex has at most one neighbour, the
 zigzag relation quotient is the path algebra of the doubled quiver modulo the cube of its arrow
 ideal. -/
 noncomputable def nonisolatedZigzagQuotientEquivArrowIdealPowThree [Finite V]
@@ -123,7 +128,7 @@ theorem nonisolatedZigzagQuotientEquivArrowIdealPowThree_symm_mk [Finite V]
       zigzagMk k G x := by
   rw [AlgEquiv.symm_apply_eq, nonisolatedZigzagQuotientEquivArrowIdealPowThree_zigzagMk]
 
-/-- **The quadratic presentation is infinite.** On a graph with an edge in which every vertex has
+/-- *The quadratic presentation is infinite.* On a graph with an edge in which every vertex has
 at most one neighbour, the quadratic relators vanish, so the quadratic quotient is the whole path
 algebra of the doubled quiver. That algebra is not a finitely generated module, because the
 backtrack along the edge is a closed path of positive length. -/

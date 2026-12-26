@@ -10,6 +10,9 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Adjacent.Contract
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Commuting
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Inverse.Forward
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Inverse.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zigzag braid complexes as a family of Khovanov-Seidel relations
@@ -20,39 +23,47 @@ degree zero, the nonadjacent factors commute up to chain homotopy, and the adjac
 satisfy the braid relation up to chain homotopy.
 
 This file instantiates the abstract relations of
-`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.BraidRelations` for the zigzag
-algebra. The unit complex of the graded bimodule setting of the zigzag algebra is the regular
-graded zigzag bimodule in cohomological degree zero; the declarations
-`zigzagBraidUnitComplex` and `zigzagBraidUnitComplexHomotopyEquiv` of
-`TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit` spell it out and identify it with the
-unit complex of that setting.
+{module}`TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.BraidRelations` for the zigzag
+algebra. The unit complex of the graded bimodule setting of the zigzag algebra is the regular graded
+zigzag bimodule in cohomological degree zero; the declarations
+{forward_lean (ns := TauCeti)}`zigzagBraidUnitComplex` and
+{forward_lean (ns := TauCeti)}`zigzagBraidUnitComplexHomotopyEquiv` of
+{module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit` spell it out and identify it with
+the unit complex of that setting.
 
 The four field values of the zigzag braid relations are the public declarations
-`zigzagBraidComplexTensorInverseHomotopyEquiv`, `zigzagBraidInverseTensorComplexHomotopyEquiv`,
-`zigzagBraidComplexTensorCommHomotopyEquiv` and `zigzagBraidComplexAdjacentHomotopyEquiv`, and
-the four projection lemmas `zigzagBraidComplexRelations_inverseForward` and its three siblings
-read those values off the relations.
+{forward_lean (ns := TauCeti)}`zigzagBraidComplexTensorInverseHomotopyEquiv`,
+{forward_lean (ns := TauCeti)}`zigzagBraidInverseTensorComplexHomotopyEquiv`,
+{forward_lean (ns := TauCeti)}`zigzagBraidComplexTensorCommHomotopyEquiv` and
+{forward_lean (ns := TauCeti)}`zigzagBraidComplexAdjacentHomotopyEquiv`, and the four projection
+lemmas
+{forward (full := TauCeti.zigzagBraidComplexRelations_inverseForward)}`zigzagBraidComplexRelations_inverseForward`
+and its three siblings read those values off the relations.
 
-The relations of the image complexes `H(zigzagBraidComplex i)` under the degreewise action of
-an additive functor `H` of graded bimodule categories are the degreewise transfer
-`KhovanovSeidelRelations.transferDegreewise` of the zigzag braid relations,
-`(zigzagBraidComplexRelations k G).transferDegreewise η ε (fun _ => .refl _) (fun _ => .refl _)`,
+The relations of the image complexes $`H(\operatorname{zigzagBraidComplex}(i))` under the degreewise
+action of an additive functor $`H` of graded bimodule categories are the degreewise transfer
+{name (full := TauCeti.KhovanovSeidelRelations.transferDegreewise)}`KhovanovSeidelRelations.transferDegreewise`
+of the zigzag braid relations,
+{lean}`(TauCeti.zigzagBraidComplexRelations k G).transferDegreewise η ε (fun _ => .refl _) (fun _ => .refl _)`,
 applied with the identity homotopy equivalences for the source family and its inverse; the
-projection lemmas `transferDegreewise_inverseForward` and its three siblings read its four
-field values off.
+projection lemmas
+{name (full := TauCeti.KhovanovSeidelRelations.transferDegreewise_inverseForward)}`transferDegreewise_inverseForward`
+and its three siblings read its four field values off.
 
 ## Scope
 
-The relations `zigzagBraidComplexRelations` can be fed to `KhovanovSeidelRelations.transfer`
-and `KhovanovSeidelRelations.transferDegreewise`, which transport them to a target graded
-bimodule setting.
+The relations {forward (full := TauCeti.zigzagBraidComplexRelations)}`zigzagBraidComplexRelations`
+can be fed to
+{name (full := TauCeti.KhovanovSeidelRelations.transfer)}`KhovanovSeidelRelations.transfer` and
+{name (full := TauCeti.KhovanovSeidelRelations.transferDegreewise)}`KhovanovSeidelRelations.transferDegreewise`,
+which transport them to a target graded bimodule setting.
 
 Naturality of the transferred relations up to chain homotopy, the derived-Koszul comparison,
-spherical twists and graded-`K₀` statements are out of scope.
+spherical twists and graded-$`K_0` statements are out of scope.
 
 ## References
 
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*,
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_,
   [arXiv:math/0006056](https://arxiv.org/abs/math/0006056).
 -/
 
@@ -93,30 +104,30 @@ def zigzagBraidComplexRelations :
 -- `@[defeq]` theorem whose proof needs the body of a definition that is not exposed.
 
 /-- The forward inverse relation of the zigzag braid relations is the inverse-product homotopy
-equivalence `zigzagBraidComplexTensorInverseHomotopyEquiv` followed by the unit-complex
-homotopy equivalence `zigzagBraidUnitComplexHomotopyEquiv`. -/
+equivalence {name}`zigzagBraidComplexTensorInverseHomotopyEquiv` followed by the unit-complex
+homotopy equivalence {name}`zigzagBraidUnitComplexHomotopyEquiv`. -/
 @[simp] theorem zigzagBraidComplexRelations_inverseForward (i : V) :
     (zigzagBraidComplexRelations k G).inverseForward i
       = (zigzagBraidComplexTensorInverseHomotopyEquiv k G i).trans
         (zigzagBraidUnitComplexHomotopyEquiv k G) := (rfl)
 
 /-- The reverse inverse relation of the zigzag braid relations is the inverse-product homotopy
-equivalence `zigzagBraidInverseTensorComplexHomotopyEquiv` followed by the unit-complex
-homotopy equivalence `zigzagBraidUnitComplexHomotopyEquiv`. -/
+equivalence {name}`zigzagBraidInverseTensorComplexHomotopyEquiv` followed by the unit-complex
+homotopy equivalence {name}`zigzagBraidUnitComplexHomotopyEquiv`. -/
 @[simp] theorem zigzagBraidComplexRelations_inverseReverse (i : V) :
     (zigzagBraidComplexRelations k G).inverseReverse i
       = (zigzagBraidInverseTensorComplexHomotopyEquiv k G i).trans
         (zigzagBraidUnitComplexHomotopyEquiv k G) := (rfl)
 
 /-- The commutation relation of the zigzag braid relations is the commuting homotopy
-equivalence `zigzagBraidComplexTensorCommHomotopyEquiv`. -/
+equivalence {name}`zigzagBraidComplexTensorCommHomotopyEquiv`. -/
 @[simp] theorem zigzagBraidComplexRelations_commute
     (i j : V) (hij : i ≠ j) (hadj : ¬ G.Adj i j) :
     (zigzagBraidComplexRelations k G).commute i j hij hadj
       = zigzagBraidComplexTensorCommHomotopyEquiv k G i j hij hadj := (rfl)
 
 /-- The braid relation of the zigzag braid relations is the adjacent homotopy equivalence
-`zigzagBraidComplexAdjacentHomotopyEquiv`. -/
+{name}`zigzagBraidComplexAdjacentHomotopyEquiv`. -/
 @[simp] theorem zigzagBraidComplexRelations_braid {i j : V} (h : G.Adj j i) :
     (zigzagBraidComplexRelations k G).braid h
       = zigzagBraidComplexAdjacentHomotopyEquiv k G h := (rfl)

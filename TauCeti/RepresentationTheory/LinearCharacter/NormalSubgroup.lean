@@ -10,31 +10,36 @@ public import Mathlib.RepresentationTheory.Subrepresentation
 public import TauCeti.RepresentationTheory.FunLeft
 public import TauCeti.RepresentationTheory.LinearCharacter.Eigenspace
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigensubmodules of an invariant character of a normal subgroup
 
-Let `H` be a normal subgroup of a group `G`, let `ρ` be a representation of `G` on `V`, and let
-`θ : H →* kˣ` be a linear character of `H` invariant under conjugation by `G`. The
-`θ`-eigensubmodule of the restriction of `ρ` to `H` is stable under `G`: if `h ∈ H` acts on `v`
-by `θ h`, then `h` acts on `ρ g v` by `θ(g⁻¹ h g) = θ h`. It is therefore a subrepresentation of
-`ρ`, the vectors on which `H` acts through the scalars `θ`.
+Let $`H` be a normal subgroup of a group $`G`, let $`\rho` be a representation of $`G` on $`V`, and
+let a monoid homomorphism $`\theta` from $`H` to $`k^\times` be a linear character of $`H` invariant
+under conjugation by $`G`. The $`\theta`-eigensubmodule of the restriction of $`\rho` to $`H` is
+stable under $`G`: if $`h \in H` acts on $`v` by $`\theta h`, then $`h` acts on $`\rho g v` by
+$`\theta(g^{-1} h g) = \theta h`. It is therefore a subrepresentation of $`\rho`, the vectors on
+which $`H` acts through the scalars $`\theta`.
 
-For finite `G`, this subrepresentation of the representation by left translation on functions
-`G → k` is nonzero, since it contains `∑_h θ(h)⁻¹ δ_h`. Any minimal subrepresentation inside it
-is then an irreducible representation of `G` on which `H` acts by `θ`. No hypothesis on the field
-is needed.
+For finite $`G`, this subrepresentation of the representation by left translation on functions
+$`G \to k` is nonzero, since it contains $`\sum_h \theta(h)^{-1} \delta_h`. Any minimal
+subrepresentation inside it is then an irreducible representation of $`G` on which $`H` acts by
+$`\theta`. No hypothesis on the field is needed.
 
 ## Main statements
 
-* `Representation.apply_mem_charEigenspace_comp_subtype`: the `θ`-eigensubmodule of `H` is stable
-  under `G`.
-* `Representation.charEigenspaceSubrepresentation`: the `θ`-eigensubmodule of `H` as a
-  subrepresentation of `ρ`, with membership `Representation.mem_charEigenspaceSubrepresentation`.
-* `Representation.toSubmodule_charEigenspaceSubrepresentation`: its underlying submodule is the
-  `θ`-eigensubmodule of the restriction of `ρ` to `H`.
-* `Representation.exists_subrepresentation_isIrreducible_forall_apply_eq_smul`: for finite `G`, an
-  irreducible representation of `G` on which `H` acts by `θ` exists.
+* {forward}`Representation.apply_mem_charEigenspace_comp_subtype`: the $`\theta`-eigensubmodule of
+  $`H` is stable under $`G`.
+* {forward}`Representation.charEigenspaceSubrepresentation`: the $`\theta`-eigensubmodule of $`H` as
+  a subrepresentation of $`\rho`, with membership
+  {forward}`Representation.mem_charEigenspaceSubrepresentation`.
+* {forward}`Representation.toSubmodule_charEigenspaceSubrepresentation`: its underlying submodule is
+  the $`\theta`-eigensubmodule of the restriction of $`\rho` to $`H`.
+* {forward}`Representation.exists_subrepresentation_isIrreducible_forall_apply_eq_smul`: for finite
+  $`G`, an irreducible representation of $`G` on which $`H` acts by $`\theta` exists.
 -/
 
 public section
@@ -47,9 +52,10 @@ section CommRing
 
 variable [CommRing k] [Module k V]
 
-/-- **The `θ`-eigensubmodule of a normal subgroup is stable.** Let `H` be a normal subgroup of
-`G` and `θ` a character of `H` invariant under conjugation by `G`. If `H` acts on `v` through
-`θ`, it acts on `ρ g v` through `θ` too. -/
+/-- *The {lean}`θ`-eigensubmodule of a normal subgroup is stable.* Let {lean}`H` be a normal
+subgroup of {lean}`G` and {lean}`θ` a character of {lean}`H` invariant under conjugation by
+{lean}`G`. If {lean}`H` acts on {lean}`v` through {lean}`θ`, it acts on {lean}`ρ g v` through
+{lean}`θ` too. -/
 theorem apply_mem_charEigenspace_comp_subtype (ρ : Representation k G V) {θ : H →* kˣ}
     (hθ : ∀ (g : G) (h : H), θ ⟨g * h * g⁻¹, hH.conj_mem h h.property g⟩ = θ h) (g : G)
     {v : V} (hv : v ∈ charEigenspace (ρ.comp H.subtype) θ) :
@@ -68,25 +74,26 @@ theorem apply_mem_charEigenspace_comp_subtype (ρ : Representation k G V) {θ : 
   have hρ : ρ h (ρ g v) = ρ g (ρ h' v) := by simpa using congr(ρ $hconj v)
   simpa [hρ, hθh] using congr(ρ g $(hv h'))
 
-/-- **The `θ`-eigensubmodule of a normal subgroup as a subrepresentation.** For a normal subgroup
-`H` of `G` and a character `θ` of `H` invariant under conjugation by `G`, the vectors on which `H`
-acts through the scalars `θ` form a subrepresentation of `ρ`. -/
+/-- *The {lean}`θ`-eigensubmodule of a normal subgroup as a subrepresentation.* For a normal
+subgroup {lean}`H` of {lean}`G` and a character {lean}`θ` of {lean}`H` invariant under conjugation
+by {lean}`G`, the vectors on which {lean}`H` acts through the scalars {lean}`θ` form a
+subrepresentation of {lean}`ρ`. -/
 def charEigenspaceSubrepresentation (ρ : Representation k G V) (θ : H →* kˣ)
     (hθ : ∀ (g : G) (h : H), θ ⟨g * h * g⁻¹, hH.conj_mem h h.property g⟩ = θ h) :
     Subrepresentation ρ where
   toSubmodule := charEigenspace (ρ.comp H.subtype) θ
   apply_mem_toSubmodule g _ hv := apply_mem_charEigenspace_comp_subtype ρ hθ g hv
 
-/-- A vector lies in the `θ`-eigensubrepresentation of `H` exactly when every `h ∈ H` acts on it
-as multiplication by `θ h`. -/
+/-- A vector lies in the {lean}`θ`-eigensubrepresentation of {lean}`H` exactly when every $`h \in H`
+acts on it as multiplication by $`\theta h`. -/
 @[simp]
 theorem mem_charEigenspaceSubrepresentation (ρ : Representation k G V) {θ : H →* kˣ}
     (hθ : ∀ (g : G) (h : H), θ ⟨g * h * g⁻¹, hH.conj_mem h h.property g⟩ = θ h) {v : V} :
     v ∈ charEigenspaceSubrepresentation ρ θ hθ ↔ ∀ h : H, ρ h v = (θ h : k) • v :=
   mem_charEigenspace_iff (ρ.comp H.subtype) θ
 
-/-- The underlying submodule of the `θ`-eigensubrepresentation of `H` is the `θ`-eigensubmodule
-of the restriction of `ρ` to `H`. -/
+/-- The underlying submodule of the {lean}`θ`-eigensubrepresentation of {lean}`H` is the
+{lean}`θ`-eigensubmodule of the restriction of {lean}`ρ` to {lean}`H`. -/
 @[simp]
 theorem toSubmodule_charEigenspaceSubrepresentation (ρ : Representation k G V) {θ : H →* kˣ}
     (hθ : ∀ (g : G) (h : H), θ ⟨g * h * g⁻¹, hH.conj_mem h h.property g⟩ = θ h) :
@@ -95,10 +102,11 @@ theorem toSubmodule_charEigenspaceSubrepresentation (ρ : Representation k G V) 
 
 end CommRing
 
-/-- **Existence of a representation on which `H` acts by an invariant character.** Let `H` be a
-normal subgroup of a finite group `G` and `θ` a character of `H` invariant under conjugation by
-`G`. Then the representation of `G` on functions `G → k` by left translation has an irreducible
-subrepresentation on which `H` acts by `θ`. No hypothesis on the field is needed. -/
+/-- *Existence of a representation on which {lean}`H` acts by an invariant character.* Let {lean}`H`
+be a normal subgroup of a finite group {lean}`G` and {lean}`θ` a character of {lean}`H` invariant
+under conjugation by {lean}`G`. Then the representation of {lean}`G` on functions $`G \to k` by left
+translation has an irreducible subrepresentation on which {lean}`H` acts by {lean}`θ`. No hypothesis
+on the field is needed. -/
 theorem exists_subrepresentation_isIrreducible_forall_apply_eq_smul [Field k] [Finite G]
     (θ : H →* kˣ)
     (hθ : ∀ (g : G) (h : H), θ ⟨g * h * g⁻¹, hH.conj_mem h h.property g⟩ = θ h) :

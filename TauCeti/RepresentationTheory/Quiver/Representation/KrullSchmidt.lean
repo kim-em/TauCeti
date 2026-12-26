@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimension
 public import TauCeti.Algebra.Category.ModuleCat.KrullSchmidt
 public import TauCeti.CategoryTheory.Adjunction.Additive
 public import TauCeti.RepresentationTheory.Quiver.Representation.HomDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krull-Schmidt theorem for quiver representations
@@ -21,42 +24,43 @@ representation, and hence what makes "the indecomposable representations" of a q
 family to count.
 
 The theorem is not proved again here. It is the Krull-Schmidt theorem for modules over the path
-algebra, `TauCeti.exists_indecomposable_iso_biproduct` and
-`TauCeti.exists_equiv_iso_of_iso_biproduct`, read through the dictionary
-`TauCeti.quiverRepEquivalence : QuiverRep k Q ≌ ModuleCat (pathAlgebra k Q)`. Three properties of
-that dictionary carry it across: both of its directions are right adjoints, hence additive by
-`CategoryTheory.Functor.additive_of_isRightAdjoint`, so they carry finite biproducts to finite
-biproducts; both are fully faithful, so they carry
-indecomposable objects to indecomposable objects
-(`CategoryTheory.Functor.indecomposable_obj_of_map_bijective`); and a
+algebra, {name}`TauCeti.exists_indecomposable_iso_biproduct` and
+{name}`TauCeti.exists_equiv_iso_of_iso_biproduct`, read through the dictionary
+{name}`TauCeti.quiverRepEquivalence`, an equivalence of categories from
+$`\operatorname{QuiverRep}(k, Q)` to $`\operatorname{ModuleCat}(\operatorname{pathAlgebra}(k, Q))`.
+Three properties of that dictionary carry it across: both of its directions are right adjoints,
+hence additive by {name}`CategoryTheory.Functor.additive_of_isRightAdjoint`, so they carry finite
+biproducts to finite biproducts; both are fully faithful, so they carry indecomposable objects to
+indecomposable objects ({name}`CategoryTheory.Functor.indecomposable_obj_of_map_bijective`); and a
 pointwise finite-dimensional representation of a finite quiver goes to a module that is
 finite-dimensional over the base field
-(`TauCeti.module_finite_quiverRepEquivalenceFunctorObj_of_isFinDim`), hence Artinian and Noetherian
-over the path algebra, which is the finiteness hypothesis the module-level theorem asks for. The
-path algebra itself need not be finite-dimensional: over the quiver with one vertex and one loop it
-is `k[X]`, and a representation of that quiver is a finite-dimensional vector space with an
-endomorphism, whose indecomposable summands are the cyclic modules `k[X] / (p ^ e)` with `p`
-irreducible, the Jordan blocks of the endomorphism when `k` is algebraically closed. That
-decomposition refines the primary decomposition of the module, whose `p`-primary component is the
-sum of all the summands for that `p`.
+({name}`TauCeti.module_finite_quiverRepEquivalenceFunctorObj_of_isFinDim`), hence Artinian and
+Noetherian over the path algebra, which is the finiteness hypothesis the module-level theorem asks
+for. The path algebra itself need not be finite-dimensional: over the quiver with one vertex and one
+loop it is $`k[X]`, and a representation of that quiver is a finite-dimensional vector space with an
+endomorphism, whose indecomposable summands are the cyclic modules $`k[X] / (p^e)` with $`p`
+irreducible, the Jordan blocks of the endomorphism when $`k` is algebraically closed. That
+decomposition refines the primary decomposition of the module, whose $`p`-primary component is the
+sum of all the summands for that $`p`.
 
 ## Main results
 
-* `TauCeti.QuiverRep.exists_indecomposable_iso_biproduct`: **existence**, a pointwise
+* {forward}`TauCeti.QuiverRep.exists_indecomposable_iso_biproduct`: *existence*, a pointwise
   finite-dimensional representation of a finite quiver is isomorphic to a finite biproduct of
   indecomposable representations, themselves pointwise finite-dimensional.
-* `TauCeti.QuiverRep.exists_equiv_iso_of_iso_biproduct`: **the Krull-Schmidt theorem**, two
+* {forward}`TauCeti.QuiverRep.exists_equiv_iso_of_iso_biproduct`: *the Krull-Schmidt theorem*, two
   decompositions of a pointwise finite-dimensional representation into indecomposable summands are
   matched by a bijection of the index sets under which corresponding summands are isomorphic, with
-  `TauCeti.QuiverRep.exists_equiv_iso_of_biproduct_iso` the form with no ambient representation.
-* `TauCeti.QuiverRep.card_eq_card_of_iso_biproduct` and
-  `TauCeti.QuiverRep.eq_of_iso_biproduct_fin`: in particular the two decompositions have the same
-  number of summands.
-* `TauCeti.QuiverRep.card_iso_eq_card_iso_of_iso_biproduct`: the number of summands isomorphic to a
-  fixed representation is the same in any two such decompositions, so the multiplicity of an
-  indecomposable summand is an invariant.
-* `TauCeti.QuiverRep.isKrullSchmidt_isFinDim`: the pointwise finite-dimensional representations
-  form a Krull-Schmidt category.
+  {forward}`TauCeti.QuiverRep.exists_equiv_iso_of_biproduct_iso` the form with no ambient
+  representation.
+* {forward}`TauCeti.QuiverRep.card_eq_card_of_iso_biproduct` and
+  {forward}`TauCeti.QuiverRep.eq_of_iso_biproduct_fin`: in particular the two decompositions have
+  the same number of summands.
+* {forward}`TauCeti.QuiverRep.card_iso_eq_card_iso_of_iso_biproduct`: the number of summands
+  isomorphic to a fixed representation is the same in any two such decompositions, so the
+  multiplicity of an indecomposable summand is an invariant.
+* {forward}`TauCeti.QuiverRep.isKrullSchmidt_isFinDim`: the pointwise finite-dimensional
+  representations form a Krull-Schmidt category.
 
 ## References
 
@@ -79,12 +83,13 @@ universe u v w t
 
 variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q] [Finite Q]
 
-/-- **Existence of an indecomposable decomposition of a quiver representation.** A pointwise
+/-- *Existence of an indecomposable decomposition of a quiver representation.* A pointwise
 finite-dimensional representation of a finite quiver is a finite biproduct of indecomposable
 representations, each of them again pointwise finite-dimensional.
 
-The index type is `Fin n`, the shape `TauCeti.exists_indecomposable_iso_biproduct` produces the
-decomposition of the corresponding path-algebra module in. -/
+The index type is {forward_lean}`Fin n`, the shape
+{name}`TauCeti.exists_indecomposable_iso_biproduct` produces the decomposition of the corresponding
+path-algebra module in. -/
 theorem exists_indecomposable_iso_biproduct (M : QuiverRep.{u, v, w, t} k Q)
     (hM : IsFinDim k Q M) :
     ∃ (n : ℕ) (P : Fin n → QuiverRep.{u, v, w, t} k Q),
@@ -104,12 +109,12 @@ theorem exists_indecomposable_iso_biproduct (M : QuiverRep.{u, v, w, t} k Q)
 variable {ι κ : Type*} [Finite ι] [Finite κ]
   {P : ι → QuiverRep.{u, v, w, t} k Q} {R : κ → QuiverRep.{u, v, w, t} k Q}
 
-/-- **The Krull-Schmidt theorem for quiver representations.** If a pointwise finite-dimensional
+/-- *The Krull-Schmidt theorem for quiver representations.* If a pointwise finite-dimensional
 representation of a finite quiver is isomorphic to a finite biproduct of indecomposable
 representations in two ways, the two families of summands are matched by a bijection of their index
 sets under which corresponding summands are isomorphic.
 
-`TauCeti.QuiverRep.exists_indecomposable_iso_biproduct` supplies such an isomorphism. -/
+{name}`TauCeti.QuiverRep.exists_indecomposable_iso_biproduct` supplies such an isomorphism. -/
 theorem exists_equiv_iso_of_iso_biproduct {M : QuiverRep.{u, v, w, t} k Q} (hM : IsFinDim k Q M)
     (eP : M ≅ ⨁ P) (eR : M ≅ ⨁ R) (hP : ∀ i, Indecomposable (P i))
     (hR : ∀ j, Indecomposable (R j)) :
@@ -128,7 +133,7 @@ theorem exists_equiv_iso_of_iso_biproduct {M : QuiverRep.{u, v, w, t} k Q} (hM :
       ⟨Functor.map_injective _, Functor.map_surjective _⟩)
   exact ⟨e, fun i => ⟨E.fullyFaithfulFunctor.preimageIso (he i).some⟩⟩
 
-/-- **The Krull-Schmidt theorem with no ambient representation**: an isomorphism between two finite
+/-- *The Krull-Schmidt theorem with no ambient representation*: an isomorphism between two finite
 biproducts of indecomposable, pointwise finite-dimensional representations matches their summands by
 a bijection of the index sets. -/
 theorem exists_equiv_iso_of_biproduct_iso (h : IsFinDim k Q (⨁ P))
@@ -145,8 +150,8 @@ theorem card_eq_card_of_iso_biproduct {M : QuiverRep.{u, v, w, t} k Q} (hM : IsF
   let ⟨e, _⟩ := exists_equiv_iso_of_iso_biproduct hM eP eR hP hR
   Nat.card_eq_of_bijective e e.bijective
 
-/-- **The multiplicity of an indecomposable summand of a quiver representation is well defined**:
-the number of summands isomorphic to a fixed representation `N` is the same in any two
+/-- *The multiplicity of an indecomposable summand of a quiver representation is well defined*:
+the number of summands isomorphic to a fixed representation {lean}`N` is the same in any two
 indecomposable biproduct decompositions of a pointwise finite-dimensional representation. -/
 theorem card_iso_eq_card_iso_of_iso_biproduct {M : QuiverRep.{u, v, w, t} k Q}
     (hM : IsFinDim k Q M) (eP : M ≅ ⨁ P) (eR : M ≅ ⨁ R) (hP : ∀ i, Indecomposable (P i))
@@ -157,9 +162,9 @@ theorem card_iso_eq_card_iso_of_iso_biproduct {M : QuiverRep.{u, v, w, t} k Q}
     ⟨fun hf => ⟨(he i).some.symm ≪≫ hf.some⟩, fun hf => ⟨(he i).some ≪≫ hf.some⟩⟩)
 
 /-- The number of summands of an indecomposable biproduct decomposition of a pointwise
-finite-dimensional representation is well defined: two `Fin`-indexed decompositions have the same
-length. This is the form in which `TauCeti.QuiverRep.exists_indecomposable_iso_biproduct` produces
-its decompositions. -/
+finite-dimensional representation is well defined: two {name}`Fin`-indexed decompositions have the
+same length. This is the form in which {name}`TauCeti.QuiverRep.exists_indecomposable_iso_biproduct`
+produces its decompositions. -/
 theorem eq_of_iso_biproduct_fin {M : QuiverRep.{u, v, w, t} k Q} (hM : IsFinDim k Q M) {m n : ℕ}
     {P : Fin m → QuiverRep.{u, v, w, t} k Q} {R : Fin n → QuiverRep.{u, v, w, t} k Q}
     (eP : M ≅ ⨁ P) (eR : M ≅ ⨁ R) (hP : ∀ i, Indecomposable (P i))
@@ -168,11 +173,11 @@ theorem eq_of_iso_biproduct_fin {M : QuiverRep.{u, v, w, t} k Q} (hM : IsFinDim 
 
 /-! ### Pointwise finite-dimensional representations form a Krull-Schmidt category -/
 
-/-- **Pointwise finite-dimensional representations of a finite quiver form a Krull-Schmidt
-category**: every such representation is a finite biproduct of indecomposable ones
-(`TauCeti.QuiverRep.exists_indecomposable_iso_biproduct`), whose endomorphism rings are local by
-Fitting's lemma (`TauCeti.isLocalRing_end_of_indecomposable`), since their endomorphisms form a
-finite-dimensional space (`TauCeti.QuiverRep.finiteDimensional_hom`). -/
+/-- *Pointwise finite-dimensional representations of a finite quiver form a Krull-Schmidt category*:
+every such representation is a finite biproduct of indecomposable ones
+({name}`TauCeti.QuiverRep.exists_indecomposable_iso_biproduct`), whose endomorphism rings are local
+by Fitting's lemma ({name}`TauCeti.isLocalRing_end_of_indecomposable`), since their endomorphisms
+form a finite-dimensional space ({name}`TauCeti.QuiverRep.finiteDimensional_hom`). -/
 instance isKrullSchmidt_isFinDim :
     IsKrullSchmidt (ObjectProperty.FullSubcategory (IsFinDim.{u, v, w, t} k Q)) :=
   ObjectProperty.isKrullSchmidt_fullSubcategory_of_exists_iso_biproduct

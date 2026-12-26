@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Basic
 public import TauCeti.RepresentationTheory.Quiver.Reflection.DimensionVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler and Tits forms under reflection of a quiver at a vertex
 
-Reflecting a quiver at a vertex does not change its underlying graph, so it changes neither the
-Tits form (`TauCeti.titsForm_reflect`) nor its polarization (`TauCeti.titsPolarForm_reflect`), and
-hence not the simple reflections on dimension vectors either
-(`TauCeti.vertexPreReflection_reflect_apply`). The Euler form *does* change, since it records the
-orientation; what survives is the Bernstein-Gelfand-Ponomarev identity at a sink or source `i`: the
-Euler form of the reflected quiver, evaluated at the simple reflections `sᵢ d` and `sᵢ e`, is the
-Euler form of the original quiver evaluated at `d` and `e`.
+Reflecting a quiver at a vertex does not change its underlying graph, so it changes neither the Tits
+form ({forward}`TauCeti.titsForm_reflect`) nor its polarization
+({forward}`TauCeti.titsPolarForm_reflect`), and hence not the simple reflections on dimension
+vectors either ({forward}`TauCeti.vertexPreReflection_reflect_apply`). The Euler form _does_ change,
+since it records the orientation; what survives is the Bernstein-Gelfand-Ponomarev identity at a
+sink or source $`i`: the Euler form of the reflected quiver, evaluated at the simple reflections
+$`s_i d` and $`s_i e`, is the Euler form of the original quiver evaluated at $`d` and $`e`.
 
 ## Main results
 
-* `TauCeti.titsForm_reflect`, `TauCeti.titsPolarForm_reflect`: the Tits form and its polarization
-  are unchanged by reflection at a vertex.
-* `TauCeti.vertexPreReflection_reflect_apply`: so is every simple reflection on dimension vectors.
-* `TauCeti.eulerForm_reflect_vertexPreReflection`: at a sink, the Euler form is transported by the
-  simple reflection at that vertex.
-* `TauCeti.eulerForm_reflect_vertexPreReflection_of_isSource`: the corresponding identity at a
-  source.
+* {forward}`TauCeti.titsForm_reflect`, {forward}`TauCeti.titsPolarForm_reflect`: the Tits form and
+  its polarization are unchanged by reflection at a vertex.
+* {forward}`TauCeti.vertexPreReflection_reflect_apply`: so is every simple reflection on dimension
+  vectors.
+* {forward}`TauCeti.eulerForm_reflect_vertexPreReflection`: at a sink, the Euler form is transported
+  by the simple reflection at that vertex.
+* {forward}`TauCeti.eulerForm_reflect_vertexPreReflection_of_isSource`: the corresponding identity
+  at a source.
 
 ## References
 
-This is the dimension-vector shadow of the reflection-functor identity `dim (C⁺ᵢ M) = sᵢ · dim M`.
-See Derksen--Weyman, *An Introduction to Quiver Representations*, and Bernstein--Gelfand--Ponomarev,
-*Coxeter functors and Gabriel's theorem*.
+This is the dimension-vector shadow of the reflection-functor identity
+$`\dim(C^+_i(M)) = s_i \cdot \dim M`. See Derksen--Weyman, _An Introduction to Quiver
+Representations_, and Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_.
 -/
 
 public section
@@ -60,8 +64,8 @@ private theorem sum_sum_eq_of_add_swap_eq {W : Type*} [Fintype W] {F G : W → W
   rw [hF, hG] at hsum
   linarith
 
-/-- Splitting a double sum at a sink `i`: the `i`-th row vanishes, so what is left is the column
-contribution `(∑ w, N w i * d w) * e i` plus the double sum away from `i`. -/
+/-- Splitting a double sum at a sink {lean}`i`: the {lean}`i`-th row vanishes, so what is left is
+the column contribution {lean}`(∑ w, N w i * d w) * e i` plus the double sum away from {lean}`i`. -/
 private theorem sum_sum_eq_of_sink {W : Type*} [Fintype W] [DecidableEq W] (i : W)
     (N : W → W → ℤ) (d e : W → ℤ) (hN : ∀ b : W, N i b = 0) :
     ∑ a : W, ∑ b : W, N a b * (d a * e b)
@@ -79,9 +83,10 @@ private theorem sum_sum_eq_of_sink {W : Type*} [Fintype W] [DecidableEq W] (i : 
   rw [hsplit fun b ↦ N a b * (d a * e b)]
   ring
 
-/-- The same split for the reflected data: the reflected matrix has a zero `i`-th column and an
-`i`-th row given by the original `i`-th column, so its `i`-th row contributes
-`d' i * ∑ w, N w i * e w` and the rest agrees with the original double sum away from `i`. -/
+/-- The same split for the reflected data: the reflected matrix has a zero {lean}`i`-th column and
+an {lean}`i`-th row given by the original {lean}`i`-th column, so its {lean}`i`-th row contributes
+{lean}`d' i * ∑ w, N w i * e w` and the rest agrees with the original double sum away from
+{lean}`i`. -/
 private theorem sum_sum_reflect_eq {W : Type*} [Fintype W] [DecidableEq W] (i : W)
     (N N' : W → W → ℤ) (d e d' e' : W → ℤ)
     (hN'row : ∀ b : W, N' i b = N b i) (hN'col : ∀ a : W, N' a i = 0)
@@ -110,9 +115,10 @@ private theorem sum_sum_reflect_eq {W : Type*} [Fintype W] [DecidableEq W] (i : 
     rw [hN' a b (Finset.ne_of_mem_erase ha) (Finset.ne_of_mem_erase hb),
       hd a (Finset.ne_of_mem_erase ha), he b (Finset.ne_of_mem_erase hb)]
 
-/-- The arithmetic heart of the reflection identity for the Euler form. Here `N` plays the role of
-the arrow-count matrix of the quiver, whose `i`-th row vanishes because `i` is a sink, and `N'`
-that of the quiver reflected at `i`; `d'` and `e'` are the reflections of `d` and `e`. -/
+/-- The arithmetic heart of the reflection identity for the Euler form. Here {lean}`N` plays the
+role of the arrow-count matrix of the quiver, whose {lean}`i`-th row vanishes because {lean}`i` is a
+sink, and {lean}`N'` that of the quiver reflected at {lean}`i`; {lean}`d'` and {lean}`e'` are the
+reflections of {lean}`d` and {lean}`e`. -/
 private theorem sub_sum_sum_eq_of_reflect_data {W : Type*} [Fintype W] (i : W)
     (N N' : W → W → ℤ) (d e d' e' : W → ℤ)
     (hN : ∀ b : W, N i b = 0) (hN'row : ∀ b : W, N' i b = N b i) (hN'col : ∀ a : W, N' a i = 0)
@@ -142,8 +148,8 @@ private theorem sum_sum_transpose {W : Type*} [Fintype W] (N : W → W → ℤ) 
   refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
   ring
 
-/-- The source-oriented version of `sub_sum_sum_eq_of_reflect_data`, obtained by transposing the
-two arrow-count matrices and exchanging the arguments of the Euler form. -/
+/-- The source-oriented version of {name}`sub_sum_sum_eq_of_reflect_data`, obtained by transposing
+the two arrow-count matrices and exchanging the arguments of the Euler form. -/
 private theorem sub_sum_sum_eq_of_reflect_data_of_source {W : Type*} [Fintype W] (i : W)
     (N N' : W → W → ℤ) (d e d' e' : W → ℤ)
     (hN : ∀ a : W, N a i = 0) (hN'col : ∀ a : W, N' a i = N i a) (hN'row : ∀ b : W, N' i b = 0)
@@ -163,15 +169,17 @@ private theorem sub_sum_sum_eq_of_reflect_data_of_source {W : Type*} [Fintype W]
 
 variable {V : Type u} [_root_.Quiver.{v} V] [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
 
-/-- `TauCeti.eulerForm_eq_sum_card` for the reflected quiver, with the sums re-indexed by the
-vertex type `V` itself and the arrow counts written as `TauCeti.Quiver.reflectHom` counts.
+/-- {name}`TauCeti.eulerForm_eq_sum_card` for the reflected quiver, with the sums re-indexed by the
+vertex type {lean}`V` itself and the arrow counts written as {name}`TauCeti.Quiver.reflectHom`
+counts.
 
-`Quiver.Reflect V i` is a type synonym for `V`, so this is the generic expansion up to
-unfolding that synonym and its `Fintype` instances; the point of stating it is that `linarith`
-and `ring` compare atoms only up to reducible transparency, and so cannot see a
-`Quiver.Reflect V i`-indexed sum and a `V`-indexed one as the same term. Where a tactic does
-unfold the synonym (`refine`, in `TauCeti.eulerForm_reflect_vertexPreReflection` below), the
-generic lemma is used directly instead. -/
+{lean}`Quiver.Reflect V i` is a type synonym for {lean}`V`, so this is the generic expansion up to
+unfolding that synonym and its {name}`Fintype` instances; the point of stating it is that
+{tactic}`linarith` and {tactic}`ring` compare atoms only up to reducible transparency, and so cannot
+see a {lean}`Quiver.Reflect V i`-indexed sum and a {lean}`V`-indexed one as the same term. Where a
+tactic does unfold the synonym ({tactic}`refine`, in
+{forward}`TauCeti.eulerForm_reflect_vertexPreReflection` below), the generic lemma is used directly
+instead. -/
 private theorem eulerForm_reflect_eq_sum_card (i : V) (d e : V → ℤ) :
     eulerForm (Quiver.Reflect V i) d e =
       (∑ w : V, d w * e w)
@@ -234,12 +242,13 @@ theorem vertexPreReflection_reflect_apply (i j : V) (d : V → ℤ) (w : V) :
 
 /-! ### The Euler form at a sink or source -/
 
-/-- At a sink `i`, the Euler form of the quiver reflected at `i` is carried to the Euler form of
-the original quiver by the simple reflection `sᵢ` on dimension vectors:
-`⟨sᵢ d, sᵢ e⟩` for `TauCeti.Quiver.Reflect V i` equals `⟨d, e⟩` for `V`.
+/-- At a sink {lean}`i`, the Euler form of the quiver reflected at {lean}`i` is carried to the Euler
+form of the original quiver by the simple reflection $`s_i` on dimension vectors:
+$`\langle s_i d, s_i e\rangle` for {lean}`TauCeti.Quiver.Reflect V i` equals $`\langle d, e\rangle`
+for {lean}`V`.
 
 This is the numerical identity behind the Bernstein-Gelfand-Ponomarev reflection functor at a
-sink, which realizes `sᵢ` on dimension vectors. -/
+sink, which realizes $`s_i` on dimension vectors. -/
 theorem eulerForm_reflect_vertexPreReflection {i : V} (h : Quiver.IsSink i) (d e : V → ℤ) :
     eulerForm (Quiver.Reflect V i) (vertexPreReflection V i d) (vertexPreReflection V i e)
       = eulerForm V d e := by
@@ -262,12 +271,13 @@ theorem eulerForm_reflect_vertexPreReflection {i : V} (h : Quiver.IsSink i) (d e
     (fun x hx ↦ vertexPreReflection_apply_of_ne V i d hx)
     (fun x hx ↦ vertexPreReflection_apply_of_ne V i e hx) (hself d) (hself e)
 
-/-- At a source `i`, the Euler form of the quiver reflected at `i` is carried to the Euler form of
-the original quiver by the simple reflection `sᵢ` on dimension vectors:
-`⟨sᵢ d, sᵢ e⟩` for `TauCeti.Quiver.Reflect V i` equals `⟨d, e⟩` for `V`.
+/-- At a source {lean}`i`, the Euler form of the quiver reflected at {lean}`i` is carried to the
+Euler form of the original quiver by the simple reflection $`s_i` on dimension vectors:
+$`\langle s_i d, s_i e\rangle` for {lean}`TauCeti.Quiver.Reflect V i` equals $`\langle d, e\rangle`
+for {lean}`V`.
 
 This is the numerical identity behind the Bernstein-Gelfand-Ponomarev reflection functor at a
-source, which realizes `sᵢ` on dimension vectors. -/
+source, which realizes $`s_i` on dimension vectors. -/
 theorem eulerForm_reflect_vertexPreReflection_of_isSource {i : V} (h : Quiver.IsSource i)
     (d e : V → ℤ) :
     eulerForm (Quiver.Reflect V i) (vertexPreReflection V i d) (vertexPreReflection V i e)

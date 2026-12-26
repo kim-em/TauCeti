@@ -8,35 +8,45 @@ module
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left exactness of period invariants and admissibility of subrepresentations
 
-For a regular period ring `B` with field of invariants `E` (`TauCeti.IsRegularPeriodRing`),
-Fontaine's functor `D_B(V) = (B ⊗[F] V)^G` (`Representation.periodInvariants`) is left exact on
-`0 → V₁ → V₂ → V₃`. Combined with `dim_E D_B(V) ≤ dim_F V` and
-`Representation.periodComparison_bijective_iff`, this yields closure of `B`-admissibility under
-subrepresentations and exactness of `D_B` on short exact sequences of admissible representations.
+For a regular period ring $`B` with field of invariants $`E` ({name}`TauCeti.IsRegularPeriodRing`),
+Fontaine's functor $`D_B(V) = (B \otimes_{F} V)^G` ({name}`Representation.periodInvariants`) is left
+exact on $`0 \to V_1 \to V_2 \to V_3`. Combined with $`\dim_E D_B(V) \le \dim_F V` and
+{name}`Representation.periodComparison_bijective_iff`, this yields closure of $`B`-admissibility
+under subrepresentations and exactness of $`D_B` on short exact sequences of admissible
+representations.
 
 ## Main results
 
-* `Representation.periodInvariants.exact`: `D_B` is left exact on `0 → V₁ → V₂ → V₃`.
-* `Representation.finrank_range_periodInvariants_map_add`: rank-nullity identity for `D_B`.
-* `Representation.finrank_periodInvariants_eq_and_map_surjective`: in a short exact sequence
-  `0 → V₁ → V₂ → V₃ → 0` with `dim_E D_B(V₂) = dim_F V₂`, both `V₁` and `V₃` also attain
-  `dim_E D_B = dim_F` and `D_B(V₂) → D_B(V₃)` is surjective.
-* `Representation.periodInvariants.map_surjective_of_periodComparison_bijective`: `D_B` preserves
-  surjectivity from a finite-dimensional `B`-admissible representation.
-* `Representation.periodComparison_bijective_of_injective`: subrepresentations of
-  finite-dimensional `B`-admissible representations are `B`-admissible.
+* {forward}`Representation.periodInvariants.exact`: $`D_B` is left exact on
+  $`0 \to V_1 \to V_2 \to V_3`.
+* {forward}`Representation.finrank_range_periodInvariants_map_add`: rank-nullity identity for
+  $`D_B`.
+* {forward}`Representation.finrank_periodInvariants_eq_and_map_surjective`: in a short exact
+  sequence $`0 \to V_1 \to V_2 \to V_3 \to 0` with $`\dim_E D_B(V_2) = \dim_F V_2`, both $`V_1` and
+  $`V_3` also attain $`\dim_E D_B = \dim_F` and $`D_B(V_2) \to D_B(V_3)` is surjective.
+* {forward}`Representation.periodInvariants.map_surjective_of_periodComparison_bijective`: $`D_B`
+  preserves surjectivity from a finite-dimensional $`B`-admissible representation.
+* {forward}`Representation.periodComparison_bijective_of_injective`: subrepresentations of
+  finite-dimensional $`B`-admissible representations are $`B`-admissible.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Section 5.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, Chapter 2.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Section 5.
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, Chapter 2.
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.IsAdmissible.of_jointly_injective`).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity]
+  (the source's lemma that a jointly injective family gives admissibility).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -59,8 +69,8 @@ section CommSemiring
 
 variable [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- `D_B` is left exact: if `f : V₁ → V₂` is injective and `Function.Exact f g`, then
-`Function.Exact (D_B f) (D_B g)`. -/
+/-- $`D_B` is left exact: if $`f : V_1 \to V_2` is injective and {lean}`Function.Exact f g`, then
+{name}`Function.Exact` holds for $`D_B(f)` and $`D_B(g)`. -/
 theorem periodInvariants.exact (f : ρ₁.IntertwiningMap ρ₂) (g : ρ₂.IntertwiningMap ρ₃)
     (hf_inj : Function.Injective f) (hfg : Function.Exact f g) :
     Function.Exact (periodInvariants.map B E f) (periodInvariants.map B E g) := by
@@ -81,8 +91,8 @@ section Field
 
 variable {B E} [Field E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- Rank-nullity identity for `D_B` along an exact sequence `0 → V₁ → V₂ → V₃` with `V₂`
-finite-dimensional over a regular period ring. -/
+/-- Rank-nullity identity for $`D_B` along an exact sequence $`0 \to V_1 \to V_2 \to V_3` with
+{lean}`V₂` finite-dimensional over a regular period ring. -/
 theorem finrank_range_periodInvariants_map_add [FiniteDimensional F V₂]
     (h : TauCeti.IsRegularPeriodRing F E G B) (f : ρ₁.IntertwiningMap ρ₂)
     (g : ρ₂.IntertwiningMap ρ₃) (hf_inj : Function.Injective f) (hfg : Function.Exact f g) :
@@ -94,9 +104,9 @@ theorem finrank_range_periodInvariants_map_add [FiniteDimensional F V₂]
   rwa [LinearMap.exact_iff.mp (periodInvariants.exact B E f g hf_inj hfg),
     LinearMap.finrank_range_of_inj (periodInvariants.map_injective B E f hf_inj)] at h1
 
-/-- In a short exact sequence `0 → V₁ → V₂ → V₃ → 0` with `V₂` finite-dimensional and
-`dim_E D_B(V₂) = dim_F V₂`, both `V₁` and `V₃` also attain `dim_E D_B = dim_F`, and the induced
-map `D_B(V₂) → D_B(V₃)` is surjective. -/
+/-- In a short exact sequence $`0 \to V_1 \to V_2 \to V_3 \to 0` with {lean}`V₂` finite-dimensional
+and $`\dim_E D_B(V_2) = \dim_F V_2`, both {lean}`V₁` and {lean}`V₃` also attain
+$`\dim_E D_B = \dim_F`, and the induced map $`D_B(V_2) \to D_B(V_3)` is surjective. -/
 theorem finrank_periodInvariants_eq_and_map_surjective [FiniteDimensional F V₂]
     (h : TauCeti.IsRegularPeriodRing F E G B)
     (h₂ : finrank E (ρ₂.periodInvariants B E) = finrank F V₂)
@@ -119,8 +129,8 @@ theorem finrank_periodInvariants_eq_and_map_surjective [FiniteDimensional F V₂
   refine ⟨by omega, by omega, LinearMap.range_eq_top.mp
     (Submodule.eq_top_of_finrank_eq (K := E) (V := ρ₃.periodInvariants B E) (by omega))⟩
 
-/-- If `g : V₂ → V₃` is a surjective intertwining map from a finite-dimensional `B`-admissible
-representation, then the induced map `D_B(V₂) → D_B(V₃)` is surjective. -/
+/-- If $`g : V_2 \to V_3` is a surjective intertwining map from a finite-dimensional
+{lean}`B`-admissible representation, then the induced map $`D_B(V_2) \to D_B(V_3)` is surjective. -/
 theorem periodInvariants.map_surjective_of_periodComparison_bijective [FiniteDimensional F V₂]
     (h : TauCeti.IsRegularPeriodRing F E G B)
     (h₂ : Function.Bijective (ρ₂.periodComparison B E))
@@ -145,8 +155,8 @@ variable {B E} [Group G] [MulSemiringAction G B] [SMulCommClass G F B]
   [Field E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
   {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂}
 
-/-- Every representation embedding equivariantly into a finite-dimensional `B`-admissible
-representation is `B`-admissible. -/
+/-- Every representation embedding equivariantly into a finite-dimensional {lean}`B`-admissible
+representation is {lean}`B`-admissible. -/
 theorem periodComparison_bijective_of_injective [FiniteDimensional F V₂]
     (h : TauCeti.IsRegularPeriodRing F E G B)
     (h₂ : Function.Bijective (ρ₂.periodComparison B E))

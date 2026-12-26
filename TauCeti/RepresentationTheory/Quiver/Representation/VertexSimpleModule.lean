@@ -11,25 +11,29 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertex simple as a path algebra module
 
-The equivalence between quiver representations and left modules over the path algebra carries
-the vertex simple `Sᵢ` to a module and transports its length-one projective resolution, without
-an acyclicity assumption.  This is the short exact sequence used to calculate its `Ext` groups
-and Euler pairings against other modules.
+The equivalence between quiver representations and left modules over the path algebra carries the
+vertex simple $`S_i` to a module and transports its length-one projective resolution, without an
+acyclicity assumption. This is the short exact sequence used to calculate its $`\operatorname{Ext}`
+groups and Euler pairings against other modules.
 
 The resolution is the standard first-arrow sequence
-`0 ⟶ ⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ ⟶ Sᵢ ⟶ 0`; see Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Chapter III, Section 2.
+$`0 \to \bigoplus_{e : i \to j} P_j \to P_i \to S_i \to 0`; see Assem--Simson--Skowroński,
+_Elements of the Representation Theory of Associative Algebras I_, Chapter III, Section 2.
 
 Over an acyclic quiver the vertex simples are the only simple modules:
-`TauCeti.exists_iso_vertexSimpleModule_of_simple` transports the classification of simple
-representations along the same equivalence. Together with the resolution it reduces statements
-about all simple path algebra modules, such as Euler-admissibility, to the vertex simples.
-Without acyclicity, `TauCeti.nonempty_iso_vertexSimpleModule_of_generator` recognizes any module
-spanned over `k` by a nonzero vertex-`i` vector killed by every loop at `i` as isomorphic to `Sᵢ`.
+{forward}`TauCeti.exists_iso_vertexSimpleModule_of_simple` transports the classification of simple
+representations along the same equivalence. Together with the resolution it reduces statements about
+all simple path algebra modules, such as Euler-admissibility, to the vertex simples. Without
+acyclicity, {forward}`TauCeti.nonempty_iso_vertexSimpleModule_of_generator` recognizes any module
+spanned over $`k` by a nonzero vertex-$`i` vector killed by every loop at $`i` as isomorphic to
+$`S_i`.
 -/
 
 public section
@@ -43,11 +47,11 @@ universe v w
 
 variable (k : Type (max v w)) (Q : Type v) [Field k] [Quiver.{w} Q] [Finite Q]
 
-/-- The left path algebra module corresponding to the vertex simple representation `Sᵢ`. -/
+/-- The left path algebra module corresponding to the vertex simple representation $`S_i`. -/
 noncomputable def vertexSimpleModule (i : Q) : ModuleCat (pathAlgebra k Q) :=
   (quiverRepFunctor k Q).objPreimage (simpleRep k Q i)
 
-/-- The representation associated with `vertexSimpleModule` is the vertex simple. -/
+/-- The representation associated with {name}`vertexSimpleModule` is the vertex simple. -/
 noncomputable def vertexSimpleModuleIso (i : Q) :
     (quiverRepFunctor k Q).obj (vertexSimpleModule k Q i) ≅ simpleRep k Q i :=
   (quiverRepFunctor k Q).objObjPreimageIso _
@@ -63,7 +67,7 @@ instance finiteDimensional_vertexSimpleModule_obj (i j : Q) :
 instance simple_vertexSimpleModule (i : Q) : Simple (vertexSimpleModule k Q i) :=
   simple_obj (quiverRepFunctor k Q).inv (simpleRep k Q i)
 
-/-- **Over an acyclic quiver, every simple path algebra module is a vertex simple.** -/
+/-- *Over an acyclic quiver, every simple path algebra module is a vertex simple.* -/
 theorem exists_iso_vertexSimpleModule_of_simple (hQ : Quiver.IsAcyclic Q)
     (M : ModuleCat (pathAlgebra k Q)) [Simple M] :
     ∃ i : Q, Nonempty (M ≅ vertexSimpleModule k Q i) := by
@@ -72,8 +76,9 @@ theorem exists_iso_vertexSimpleModule_of_simple (hQ : Quiver.IsAcyclic Q)
   exact ⟨i, ⟨(quiverRepFunctor k Q).preimageIso (e ≪≫ (vertexSimpleModuleIso k Q i).symm)⟩⟩
 
 variable {k Q} in
-/-- **A path-algebra module spanned over `k` by a nonzero vertex-`i` vector killed by every loop at
-`i` is isomorphic to the vertex simple `Sᵢ`.** No acyclicity hypothesis on `Q` is required. -/
+/-- *A path-algebra module spanned over {lean}`k` by a nonzero vertex-{lean}`i` vector killed by
+every loop at {lean}`i` is isomorphic to the vertex simple $`S_i`.* No acyclicity hypothesis on
+{lean}`Q` is required. -/
 theorem nonempty_iso_vertexSimpleModule_of_generator {M : ModuleCat (pathAlgebra k Q)} {i : Q}
     (x : M) (hx0 : x ≠ 0) (hxi : (PathAlgebra.vertexIdempotent k i : pathAlgebra k Q) • x = x)
     (hspan : ∀ y : M, ∃ c : k, c • x = y)
@@ -151,7 +156,7 @@ noncomputable def vertexSimpleModuleResolutionX₂Iso (i : Q)
         (indecProjModuleIso k Q i).symm)
 
 /-- The first term of the resolution is the direct sum of the vertex projective modules at
-the heads of the arrows leaving `i`. -/
+the heads of the arrows leaving {lean}`i`. -/
 noncomputable def vertexSimpleModuleResolutionX₁Iso (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
     (vertexSimpleModuleResolution k i).X₁ ≅

@@ -8,28 +8,30 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.ZigzagCartan
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.NonTree
 
+set_option doc.verso true
+
 /-!
 # Hilbert series for every orientation of a graph containing a cycle
 
 For a finite preconnected simple graph containing a cycle, every orientation has exact
 vertex Koszul complexes and linear graded projective resolutions. Consequently its
-preprojective matrix Hilbert series is the inverse of `(1 + X²) I - X A`, where `A` is
+preprojective matrix Hilbert series is the inverse of $`(1 + X^2) I - X A`, where $`A` is
 the adjacency matrix. The chosen orientation can have sinks: these statements use
 orientation-independent injectivity from
-`TauCeti.RepresentationTheory.Quiver.Preprojective.NonTree`.
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.NonTree`.
 
-The homogeneous corner dimensions satisfy the resulting second-order recursion.
-Reindexing by the vertices of the graph identifies the denominator with the zigzag
-graded Cartan matrix at `q = -X`. This is an identity of formal power series, with no
-claim about a finite Ext-Euler pairing. Non-Dynkin trees are not covered here; over a field the
-Hilbert series of every connected non-Dynkin graph is
-`TauCeti.preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso`.
+The homogeneous corner dimensions satisfy the resulting second-order recursion. Reindexing by the
+vertices of the graph identifies the denominator with the zigzag graded Cartan matrix at $`q = -X`.
+This is an identity of formal power series, with no claim about a finite Ext-Euler pairing.
+Non-Dynkin trees are not covered here; over a field the Hilbert series of every connected non-Dynkin
+graph is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin")}`TauCeti.preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso`.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_,
   Math. Res. Lett. 14 (2007), Sections 2 and 3.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*,
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_,
   J. Algebra 246 (2001), for the zigzag graded Cartan matrix.
 -/
 
@@ -72,7 +74,7 @@ theorem sum_card_mul_finrank_preprojectiveCorner_eq_of_not_isAcyclic
 variable [DecidableEq (OrientedQuiver G o)]
 
 /-- For every orientation of a finite preconnected graph containing a cycle,
-`((1 + X²) I - X A) H = I`, where `A` counts doubled arrows and `H` is the matrix
+$`((1 + X^2) I - X A) H = I`, where $`A` counts doubled arrows and $`H` is the matrix
 Hilbert series of the preprojective algebra. -/
 theorem mul_preprojectiveHilbertSeries_eq_one_of_not_isAcyclic :
     (((1 : ℤ⟦X⟧) + X ^ 2) •
@@ -84,7 +86,7 @@ theorem mul_preprojectiveHilbertSeries_eq_one_of_not_isAcyclic :
     (forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_isAcyclic k hG hc o v hy).1
 
 /-- The preprojective matrix Hilbert series of every orientation of a finite preconnected
-graph containing a cycle is `((1 + X²) I - X A)⁻¹`. This formula holds over every field,
+graph containing a cycle is $`((1 + X^2) I - X A)^{-1}`. This formula holds over every field,
 including characteristic two. -/
 theorem preprojectiveHilbertSeries_eq_inv_of_not_isAcyclic :
     preprojectiveHilbertSeries k (OrientedQuiver G o) =
@@ -99,7 +101,7 @@ end Finite
 
 /-- For every orientation of a finite preconnected graph containing a cycle, the matrix
 Hilbert series of its preprojective algebra, indexed by graph vertices, is the inverse
-zigzag graded Cartan matrix at `q = -X`. The orientation may have sinks. -/
+zigzag graded Cartan matrix at $`q = -X`. The orientation may have sinks. -/
 theorem preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_of_not_isAcyclic
     [Fintype V] [DecidableEq V] :
     (preprojectiveHilbertSeries k (OrientedQuiver G o)).submatrix

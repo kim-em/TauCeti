@@ -10,44 +10,51 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import TauCeti.LinearAlgebra.Matrix.RowOrthogonal
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Verlinde coefficients of a raw `S`-matrix
+# Verlinde coefficients of a raw $`S`-matrix
 
-Let `S` be a square matrix over `𝕜` (`ℝ` or `ℂ`) indexed by a finite type `ι` with a
-distinguished unit label `o`. Write `d l = S o l` for the dimensions and
-`δ = ∑ l, d l * star (d l)` for the squared global dimension. The *Verlinde coefficients* are
+Let $`S` be a square matrix over $`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`) indexed by a finite
+type $`\iota` with a distinguished unit label $`o`. Write $`d(l) = S(o, l)` for the dimensions and
+$`\delta = \sum_l d(l) \cdot \operatorname{star}(d(l))` for the squared global dimension. The
+_Verlinde coefficients_ are
 
-`N i j k = δ⁻¹ * ∑ l, S l i * S l j * star (S l k) / d l`,
+$`N(i, j, k) = \delta^{-1} \cdot \sum_l S(l, i) \cdot S(l, j) \cdot \operatorname{star}(S(l, k)) / d(l)`,
 
 in the raw (unnormalized) convention of Ng–Rowell–Wen. This file develops the spectral identities
-satisfied by these numbers when the rows of `S` are orthogonal of common squared length, that is
-`S * Sᴴ = c • 1` for some scalar `c` (necessarily `c = δ`).
+satisfied by these numbers when the rows of $`S` are orthogonal of common squared length, that is
+$`S \cdot S^{\mathsf{H}} = c \cdot 1` for some scalar $`c` (necessarily $`c = \delta`).
 
-* `Matrix.sum_verlinde_mul`: the Verlinde contraction
-  `∑ k, N i j k * S m k = S m i * S m j / d m`. Equivalently (`Matrix.of_verlinde_mulVec`), every
-  row `S m` is an eigenvector of the fusion matrix `(N i j k)_{j,k}` with eigenvalue `S m i / d m`.
-* `Matrix.verlinde_assoc`: associativity
-  `∑ x, N i j x * N x k l = ∑ x, N j k x * N i x l`; both sides equal
-  `δ⁻¹ * ∑ p, S p i * S p j * S p k * star (S p l) / d p ^ 2`
-  (`Matrix.sum_verlinde_mul_verlinde`).
-* `Matrix.verlinde_unit_left`, `Matrix.verlinde_unit_right`: if moreover the unit column equals the
-  unit row and every dimension is nonzero, the unit label is a two-sided unit, `N o i j = δ_ij`.
-* `Matrix.norm_verlinde_le`: the triangle bound `‖N i j k‖ ≤ √(∑ l, ‖d l‖ ^ 2) * ∑ l, ‖d l‖⁻¹`,
-  and `Matrix.exists_norm_verlinde_le_of_finite`: the Verlinde coefficients of all such matrices
-  whose tuple of absolute dimensions lies in a fixed finite set are bounded by a single natural
-  number.
+* {forward}`Matrix.sum_verlinde_mul`: the Verlinde contraction
+  $`\sum_k N(i, j, k) \cdot S(m, k) = S(m, i) \cdot S(m, j) / d(m)`. Equivalently
+  ({forward}`Matrix.of_verlinde_mulVec`), every row $`S(m)` is an eigenvector of the fusion matrix
+  $`(N i j k)_{j,k}` with eigenvalue $`S(m, i) / d(m)`.
+* {forward}`Matrix.verlinde_assoc`: associativity
+  $`\sum_x N(i, j, x) \cdot N(x, k, l) = \sum_x N(j, k, x) \cdot N(i, x, l)`; both sides equal
+  $`\delta^{-1} \cdot \sum_p S(p, i) \cdot S(p, j) \cdot S(p, k) \cdot \operatorname{star}(S(p, l)) / d(p)^2`
+  ({forward}`Matrix.sum_verlinde_mul_verlinde`).
+* {forward}`Matrix.verlinde_unit_left`, {forward}`Matrix.verlinde_unit_right`: if moreover the unit
+  column equals the unit row and every dimension is nonzero, the unit label is a two-sided unit,
+  $`N o i j = \delta_{ij}`.
+* {forward}`Matrix.norm_verlinde_le`: the triangle bound
+  $`\|N(i, j, k)\| \le \sqrt{\sum_l \|d(l)\|^2} \cdot \sum_l \|d(l)\|^{-1}`, and
+  {forward}`Matrix.exists_norm_verlinde_le_of_finite`: the Verlinde coefficients of all such
+  matrices whose tuple of absolute dimensions lies in a fixed finite set are bounded by a single
+  natural number.
 
 In particular natural-number witnesses for the Verlinde coefficients form an associative unital
 fusion rule, and the uniform bound reduces the finiteness of fusion rules to the finiteness of the
-possible dimension tuples. None of these statements uses twists, a symmetry of `S` beyond the unit
-row and column, or a normalization `S o o = 1`.
+possible dimension tuples. None of these statements uses twists, a symmetry of $`S` beyond the unit
+row and column, or a normalization $`S(o, o) = 1`.
 
 ## References
 
-* S.-H. Ng, E. C. Rowell, X.-G. Wen, *Classification of modular data up to rank 12*,
+* S.-H. Ng, E. C. Rowell, X.-G. Wen, _Classification of modular data up to rank 12_,
   arXiv:2308.09670v2, Proposition II.1.
-* P. Bruillard, S.-H. Ng, E. C. Rowell, Z. Wang, *Rank-finiteness for modular categories*,
+* P. Bruillard, S.-H. Ng, E. C. Rowell, Z. Wang, _Rank-finiteness for modular categories_,
   J. Amer. Math. Soc. 29 (2016), §3.2.
 -/
 
@@ -61,12 +68,12 @@ section Star
 
 variable [Field 𝕜] [Star 𝕜]
 
-/-- The raw Verlinde coefficient `N i j k` of `S` with respect to the unit label `o`:
-`(∑ l, S o l * star (S o l))⁻¹ * ∑ l, S l i * S l j * star (S l k) / S o l`. -/
+/-- The raw Verlinde coefficient $`N(i, j, k)` of {lean}`S` with respect to the unit label
+{lean}`o`: {lean}`(∑ l, S o l * star (S o l))⁻¹ * ∑ l, S l i * S l j * star (S l k) / S o l`. -/
 def verlinde (S : Matrix ι ι 𝕜) (o i j k : ι) : 𝕜 :=
   (S o ⬝ᵥ star (S o))⁻¹ * ∑ l, S l i * S l j * star (S l k) / S o l
 
-/-- Unfolding lemma for `Matrix.verlinde`. -/
+/-- Unfolding lemma for {name}`Matrix.verlinde`. -/
 theorem verlinde_def (S : Matrix ι ι 𝕜) (o i j k : ι) :
     S.verlinde o i j k = (S o ⬝ᵥ star (S o))⁻¹ * ∑ l, S l i * S l j * star (S l k) / S o l :=
   (rfl)
@@ -84,8 +91,9 @@ open scoped ComplexOrder
 
 variable [RCLike 𝕜] [DecidableEq ι] {S : Matrix ι ι 𝕜} {c : 𝕜}
 
-/-- **Verlinde contraction.** Under row orthogonality `S * Sᴴ = c • 1`, contracting a Verlinde
-coefficient against a row of `S` gives `∑ k, N i j k * S m k = S m i * S m j / S o m`. -/
+/-- *Verlinde contraction.* Under row orthogonality {lean}`S * Sᴴ = c • 1`, contracting a Verlinde
+coefficient against a row of {lean}`S` gives
+$`\sum_k N(i, j, k) \cdot S(m, k) = S(m, i) \cdot S(m, j) / S(o, m)`. -/
 theorem sum_verlinde_mul (hS : S * Sᴴ = c • 1) (o i j m : ι) :
     ∑ k, S.verlinde o i j k * S m k = S m i * S m j / S o m := by
   have hc := dotProduct_self_star_eq_of_mul_conjTranspose_eq_smul_one hS o
@@ -105,8 +113,9 @@ theorem sum_verlinde_mul (hS : S * Sᴴ = c • 1) (o i j m : ι) :
           simp [h, congrFun h0 m]
         · rw [inv_mul_cancel₀ h, one_mul]
 
-/-- **Eigenvectors of fusion matrices.** Under row orthogonality, every row `S m` is an eigenvector
-of the Verlinde fusion matrix `(N i j k)_{j,k}` with eigenvalue `S m i / S o m`. -/
+/-- *Eigenvectors of fusion matrices.* Under row orthogonality, every row {lean}`S m` is an
+eigenvector of the Verlinde fusion matrix $`(N i j k)_{j,k}` with eigenvalue {lean}`S m i / S o m`.
+-/
 theorem of_verlinde_mulVec (hS : S * Sᴴ = c • 1) (o i m : ι) :
     of (S.verlinde o i) *ᵥ S m = (S m i / S o m) • S m := by
   ext j
@@ -114,7 +123,8 @@ theorem of_verlinde_mulVec (hS : S * Sᴴ = c • 1) (o i m : ι) :
   ring
 
 /-- Under row orthogonality, the twofold product of Verlinde coefficients is the symmetric sum
-`δ⁻¹ * ∑ p, S p i * S p j * S p k * star (S p l) / S o p ^ 2`. -/
+$`\delta^{-1} \cdot \sum_p S(p, i) \cdot S(p, j) \cdot S(p, k) \cdot \operatorname{star}(S(p, l)) / S(o, p)^2`.
+-/
 theorem sum_verlinde_mul_verlinde (hS : S * Sᴴ = c • 1) (o i j k l : ι) :
     ∑ x, S.verlinde o i j x * S.verlinde o x k l =
       (S o ⬝ᵥ star (S o))⁻¹ * ∑ p, S p i * S p j * S p k * star (S p l) / S o p ^ 2 := by
@@ -130,8 +140,9 @@ theorem sum_verlinde_mul_verlinde (hS : S * Sᴴ = c • 1) (o i j k l : ι) :
         rw [sum_verlinde_mul hS]
         ring
 
-/-- **Verlinde associativity.** Under row orthogonality `S * Sᴴ = c • 1`, the Verlinde
-coefficients are associative: `∑ x, N i j x * N x k l = ∑ x, N j k x * N i x l`. -/
+/-- *Verlinde associativity.* Under row orthogonality {lean}`S * Sᴴ = c • 1`, the Verlinde
+coefficients are associative:
+$`\sum_x N(i, j, x) \cdot N(x, k, l) = \sum_x N(j, k, x) \cdot N(i, x, l)`. -/
 theorem verlinde_assoc (hS : S * Sᴴ = c • 1) (o i j k l : ι) :
     ∑ x, S.verlinde o i j x * S.verlinde o x k l =
       ∑ x, S.verlinde o j k x * S.verlinde o i x l := by
@@ -140,9 +151,9 @@ theorem verlinde_assoc (hS : S * Sᴴ = c • 1) (o i j k l : ι) :
   congr 1
   exact Finset.sum_congr rfl fun p _ => by ring
 
-/-- **Unit rule.** If `S * Sᴴ = c • 1`, the unit column of `S` equals its unit row and every
-dimension `S o l` is nonzero, then the unit label is a left unit:
-`N o i j = if i = j then 1 else 0`. -/
+/-- *Unit rule.* If {lean}`S * Sᴴ = c • 1`, the unit column of {lean}`S` equals its unit row and
+every dimension $`S(o, l)` is nonzero, then the unit label is a left unit:
+$`N(o, i, j) = \text{if } i = j \text{ then } 1 \text{ else } 0`. -/
 theorem verlinde_unit_left (hS : S * Sᴴ = c • 1) {o : ι} (hunit : ∀ l, S l o = S o l)
     (hd : ∀ l, S o l ≠ 0) (i j : ι) :
     S.verlinde o o i j = if i = j then 1 else 0 := by
@@ -159,15 +170,16 @@ theorem verlinde_unit_left (hS : S * Sᴴ = c • 1) {o : ι} (hunit : ∀ l, S 
           Finset.sum_congr rfl fun _ _ => mul_comm _ _, hji]
         by_cases h : i = j <;> simp [h, eq_comm, hc0]
 
-/-- **Unit rule.** Under the hypotheses of `Matrix.verlinde_unit_left`, the unit label is also a
-right unit: `N i o j = if i = j then 1 else 0`. -/
+/-- *Unit rule.* Under the hypotheses of {name}`Matrix.verlinde_unit_left`, the unit label is also a
+right unit: $`N(i, o, j) = \text{if } i = j \text{ then } 1 \text{ else } 0`. -/
 theorem verlinde_unit_right (hS : S * Sᴴ = c • 1) {o : ι} (hunit : ∀ l, S l o = S o l)
     (hd : ∀ l, S o l ≠ 0) (i j : ι) :
     S.verlinde o i o j = if i = j then 1 else 0 := by
   rw [verlinde_comm, verlinde_unit_left hS hunit hd]
 
-/-- **Verlinde triangle bound.** Under row orthogonality `S * Sᴴ = c • 1`, every Verlinde
-coefficient satisfies `‖N i j k‖ ≤ √(∑ l, ‖S o l‖ ^ 2) * ∑ l, ‖S o l‖⁻¹`. -/
+/-- *Verlinde triangle bound.* Under row orthogonality {lean}`S * Sᴴ = c • 1`, every Verlinde
+coefficient satisfies
+$`\|N(i, j, k)\| \le \sqrt{\sum_l \|S(o, l)\|^2} \cdot \sum_l \|S(o, l)\|^{-1}`. -/
 theorem norm_verlinde_le (hS : S * Sᴴ = c • 1) (o i j k : ι) :
     ‖S.verlinde o i j k‖ ≤ √(∑ l, ‖S o l‖ ^ 2) * ∑ l, ‖S o l‖⁻¹ := by
   have hδ0 : 0 ≤ ∑ l, ‖S o l‖ ^ 2 := Finset.sum_nonneg fun _ _ => by positivity
@@ -188,10 +200,10 @@ theorem norm_verlinde_le (hS : S * Sᴴ = c • 1) (o i j k : ι) :
         · simp [h]
         · field_simp
 
-/-- **Uniform Verlinde bound.** For a fixed finite set `B` of possible tuples of absolute
-dimensions, there is one natural number `H` bounding the norm of every Verlinde coefficient of
-every matrix `S` with `S * Sᴴ = c • 1` whose tuple `(‖S o l‖)_l` lies in `B`. In particular `H`
-bounds every natural-number witness of these Verlinde coefficients. -/
+/-- *Uniform Verlinde bound.* For a fixed finite set {lean}`B` of possible tuples of absolute
+dimensions, there is one natural number $`H` bounding the norm of every Verlinde coefficient of
+every matrix $`S` with $`S \cdot S^{\mathsf{H}} = c \cdot 1` whose tuple $`(\|S o l\|)_l` lies in
+{lean}`B`. In particular $`H` bounds every natural-number witness of these Verlinde coefficients. -/
 theorem exists_norm_verlinde_le_of_finite (o : ι) {B : Set (ι → ℝ)} (hB : B.Finite) :
     ∃ H : ℕ, ∀ (S : Matrix ι ι 𝕜) (c : 𝕜), S * Sᴴ = c • 1 → (fun l => ‖S o l‖) ∈ B →
       ∀ i j k, ‖S.verlinde o i j k‖ ≤ H := by

@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.Quiver.AffineE8.Basic
 public import TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType
 
-/-!
-# The extended Dynkin quiver `E₈~` has infinite representation type
+set_option doc.verso true
 
-A vector space `V` with an endomorphism `f` gives three flags in `V⁶`. The long arm is the
+/-!
+# The extended Dynkin quiver $`\tilde{E}_8` has infinite representation type
+
+A vector space $`V` with an endomorphism $`f` gives three flags in $`V^6`. The long arm is the
 standard full flag, the medium arm is the flag on the last two and last four coordinates,
 and the short arm is the image of
-`(x,y,z) ↦ (x, x+z, y, x+f(y), z, y+z)`.
+$`(x,y,z) \mapsto (x, x+z, y, x+f(y), z, y+z)`.
 
 Preserving the first two flags forces a morphism to act by three upper triangular two-by-two
 blocks. Preserving the short subspace kills the off-diagonal entries, equates the diagonal
@@ -23,15 +25,15 @@ fully faithful, preserves finite-dimensionality and indecomposability, and refle
 isomorphisms. The loop quiver's nilpotent Jordan blocks give infinite representation type
 over every field, including finite fields and fields of characteristic two.
 
-The construction and API follow the analogous `E₆~` construction in
-`TauCeti.RepresentationTheory.Quiver.AffineE6.FiniteRepType`. The coordinate calculation
-uses no division.
+The construction and API follow the analogous $`\tilde{E}_6` construction in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.AffineE6.FiniteRepType`. The coordinate
+calculation uses no division.
 
 ## References
 
-* Assem–Simson–Skowroński, *Elements of the Representation Theory of Associative Algebras* I,
+* Assem–Simson–Skowroński, _Elements of the Representation Theory of Associative Algebras_ I,
   Chapter VII.
-* Derksen–Weyman, *An Introduction to Quiver Representations*, Chapter 4.
+* Derksen–Weyman, _An Introduction to Quiver Representations_, Chapter 4.
 -/
 
 public section
@@ -46,8 +48,8 @@ section ArrowMaps
 
 variable {k : Type u} [Semiring k]
 
-/-- The maps of the three standard flags associated to an endomorphism: prefix inclusions on
-the long arm, suffix inclusions on the medium arm, and the map involving `f` on the short arm. -/
+/-- The maps of the three standard flags associated to an endomorphism: prefix inclusions on the
+long arm, suffix inclusions on the medium arm, and the map involving {lean}`f` on the short arm. -/
 def Quiver.AffineE8.arrowMap {V : Type t} [AddCommMonoid V] [Module k V]
     {a b : Quiver.AffineE8} (e : a ⟶ b) (f : V →ₗ[k] V) :
     (Fin (coordinateCount a) → V) →ₗ[k] (Fin (coordinateCount b) → V) :=
@@ -102,7 +104,7 @@ private abbrev LoopSpace (M : QuiverRep.{u, 0, w, t} k Quiver.OneLoop) :=
 
 /-- A loop representation as three flags in the sixth power of its vertex space.
 The long arm is the standard full flag, the medium arm the last-two/last-four flag,
-and the short arm is `(x,y,z) ↦ (x,x+z,y,x+f(y),z,y+z)`.
+and the short arm is $`(x,y,z) \mapsto (x,x+z,y,x+f(y),z,y+z)`.
 The body is exposed so that the vertex-space types can be used in the coordinate API. -/
 @[expose] noncomputable def affineE8LoopRep
     (M : QuiverRep.{u, 0, w, t} k Quiver.OneLoop) :
@@ -477,7 +479,7 @@ theorem indecomposable_affineE8LoopRep (hM : Indecomposable M) :
   (affineE8LoopFunctor k).indecomposable_obj_of_map_bijective hM
     (fullyFaithfulAffineE8LoopFunctor.map_bijective M M)
 
-/-- Finite representation type for the extended `E₈` quiver would imply it for the loop quiver. -/
+/-- Finite representation type for the extended $`E_8` quiver would imply it for the loop quiver. -/
 theorem IsFiniteRepType.oneLoop_of_affineE8
     (h : IsFiniteRepType.{u, 0, 0, t} k Quiver.AffineE8) :
     IsFiniteRepType.{u, 0, w, t} k Quiver.OneLoop :=
@@ -485,7 +487,7 @@ theorem IsFiniteRepType.oneLoop_of_affineE8
     (fun _ hM hM' _ ↦ ⟨isFinDim_affineE8LoopRep hM, indecomposable_affineE8LoopRep hM'⟩)
     (fun _ _ _ _ _ _ ↦ nonempty_affineE8LoopRep_iso_iff.mp) (fun _ _ _ _ h _ ↦ h.elim) h
 
-/-- The extended Dynkin quiver `E₈~` has infinite representation type over every field. -/
+/-- The extended Dynkin quiver $`\tilde{E}_8` has infinite representation type over every field. -/
 theorem not_isFiniteRepType_affineE8 (k : Type u) [Field k] :
     ¬ IsFiniteRepType.{u, 0, 0, u} k Quiver.AffineE8 :=
   fun h ↦ not_isFiniteRepType_oneLoop.{u, 0} k h.oneLoop_of_affineE8

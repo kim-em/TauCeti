@@ -10,84 +10,89 @@ public import TauCeti.RepresentationTheory.Quiver.Reflection.Coxeter
 public import TauCeti.RepresentationTheory.Quiver.Reflection.EulerForm
 public import TauCeti.RepresentationTheory.Quiver.Reflection.FullyFaithful
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter functor
 
 Reflecting a quiver at a sink reverses the arrows there, and the Bernstein-Gelfand-Ponomarev
-reflection functor `C⁺ᵢ` carries its representations to representations of the reflected quiver
-(`TauCeti.reflectionFunctor`). Reflecting at the successive entries of a **sink-admissible** list
--- each entry a sink of the quiver its predecessors produce -- composes those functors, and along
-a sink-admissible **ordering**, a repetition-free list of *all* the vertices, the quiver comes
-back to itself (`TauCeti.Quiver.reflectList_eq_self`). The resulting endofunctor is the **Coxeter
-functor** of this file, `TauCeti.coxeterFunctor`, and on dimension vectors it realizes the Coxeter
-transformation `TauCeti.vertexPreReflectionList` of the ordering.
+reflection functor $`C^+_i` carries its representations to representations of the reflected quiver
+({name}`TauCeti.reflectionFunctor`). Reflecting at the successive entries of a *sink-admissible*
+list -- each entry a sink of the quiver its predecessors produce -- composes those functors, and
+along a sink-admissible *ordering*, a repetition-free list of _all_ the vertices, the quiver comes
+back to itself ({name}`TauCeti.Quiver.reflectList_eq_self`). The resulting endofunctor is the
+*Coxeter functor* of this file, {forward}`TauCeti.coxeterFunctor`, and on dimension vectors it
+realizes the Coxeter transformation {name}`TauCeti.vertexPreReflectionList` of the ordering.
 
-The identity `dim (C⁺ M) = c · dim M` is proved here for an indecomposable representation with
-finite-dimensional vertex spaces, with the zero representation as its alternative. The proof
+The identity $`\dim (C^+ M) = c \cdot \dim M` is proved here for an indecomposable representation
+with finite-dimensional vertex spaces, with the zero representation as its alternative. The proof
 proceeds stagewise: away from the vertex simple at the current sink, reflection preserves
 indecomposability and transforms the dimension vector as predicted; at that vertex simple,
-reflection instead annihilates the representation (`TauCeti.isZero_reflectRep`). The corresponding
-dichotomy for indecomposables is supplied by
-`TauCeti.incomingSum_surjective_or_forall_subsingleton`.
+reflection instead annihilates the representation ({name}`TauCeti.isZero_reflectRep`). The
+corresponding dichotomy for indecomposables is supplied by
+{name}`TauCeti.incomingSum_surjective_or_forall_subsingleton`.
 
 ## Main definitions
 
-* `TauCeti.reflectionFunctorList`: the composite of the reflection functors along a
-  sink-admissible list, from the representations of `q` to those of
-  `TauCeti.Quiver.reflectList q l`.
-* `TauCeti.coxeterFunctor`: the Coxeter functor `C⁺` of a sink-admissible ordering, an
-  endofunctor of the representations of `q`.
+* {forward}`TauCeti.reflectionFunctorList`: the composite of the reflection functors along a
+  sink-admissible list, from the representations of $`q` to those of
+  {forward_lean}`TauCeti.Quiver.reflectList q l`.
+* {forward}`TauCeti.coxeterFunctor`: the Coxeter functor $`C^+` of a sink-admissible ordering, an
+  endofunctor of the representations of $`q`.
 
 ## Main results
 
-* `TauCeti.reflectionFunctorList_nil`, `TauCeti.reflectionFunctorList_cons` and
-  `TauCeti.reflectionFunctorList_cons_obj`: the composite is the identity on the empty list and
-  peels off one reflection functor -- on objects, one `TauCeti.reflectRep` -- at a time.
-* `TauCeti.isZero_reflectionFunctorList_obj` and `TauCeti.isZero_coxeterFunctor_obj`: the zero
-  representation is carried to the zero representation.
-* `TauCeti.isFinDim_reflectionFunctorList_obj` and `TauCeti.isFinDim_coxeterFunctor_obj`:
-  pointwise finite-dimensional vertex spaces stay finite-dimensional.
-* `TauCeti.isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj` and
-  `TauCeti.nonempty_iso_coxeterFunctor_obj_iff_nonempty_iso_reflectionFunctorList_obj`: the
+* {forward}`TauCeti.reflectionFunctorList_nil`, {forward}`TauCeti.reflectionFunctorList_cons` and
+  {forward}`TauCeti.reflectionFunctorList_cons_obj`: the composite is the identity on the empty list
+  and peels off one reflection functor -- on objects, one {name}`TauCeti.reflectRep` -- at a time.
+* {forward}`TauCeti.isZero_reflectionFunctorList_obj` and
+  {forward}`TauCeti.isZero_coxeterFunctor_obj`: the zero representation is carried to the zero
+  representation.
+* {forward}`TauCeti.isFinDim_reflectionFunctorList_obj` and
+  {forward}`TauCeti.isFinDim_coxeterFunctor_obj`: pointwise finite-dimensional vertex spaces stay
+  finite-dimensional.
+* {forward}`TauCeti.isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj` and
+  {forward}`TauCeti.nonempty_iso_coxeterFunctor_obj_iff_nonempty_iso_reflectionFunctorList_obj`: the
   Coxeter functor and the composite it transports annihilate the same representations and identify
   the same pairs of them, so a statement about the endofunctor may be proved one reflection at a
   time.
-* `TauCeti.indecomposable_and_dimVector_reflectionFunctorList_or_isZero` and
-  `TauCeti.indecomposable_and_dimVector_coxeterFunctor_or_isZero`: the dichotomy above, for a
-  general sink-admissible list and for the Coxeter functor.
-* `TauCeti.titsForm_dimVector_coxeterFunctor_obj`: the Coxeter functor preserves the Tits form of
-  the dimension vector of an indecomposable representation it does not annihilate.
+* {forward}`TauCeti.indecomposable_and_dimVector_reflectionFunctorList_or_isZero` and
+  {forward}`TauCeti.indecomposable_and_dimVector_coxeterFunctor_or_isZero`: the dichotomy above, for
+  a general sink-admissible list and for the Coxeter functor.
+* {forward}`TauCeti.titsForm_dimVector_coxeterFunctor_obj`: the Coxeter functor preserves the Tits
+  form of the dimension vector of an indecomposable representation it does not annihilate.
 
 ## Implementation notes
 
-The quiver structure is carried as an *explicit argument* rather than as an instance, because the
+The quiver structure is carried as an _explicit argument_ rather than as an instance, because the
 recursion changes it: the vertex type is fixed and the arrows are reversed, so the recursion is on
-the `Quiver` structure `TauCeti.Quiver.reflectAt`, not on a type synonym like
-`TauCeti.Quiver.Reflect`, whose iteration would change the type at each step and so leave the range
-of structural recursion. The instance `TauCeti.Quiver.instFintypeReflectHom` carries
+the {name}`Quiver` structure {name}`TauCeti.Quiver.reflectAt`, not on a type synonym like
+{name}`TauCeti.Quiver.Reflect`, whose iteration would change the type at each step and so leave the
+range of structural recursion. The instance {name}`TauCeti.Quiver.instFintypeReflectHom` carries
 arrow-finiteness along with it.
 
-A consequence is that two `Quiver` structures on one vertex type occur in the same statement, and
-the one in scope as a local instance is not always the intended one. Every statement below
-therefore supplies the structure explicitly to `TauCeti.dimVector`, `TauCeti.titsForm` and
-`TauCeti.vertexPreReflectionList`; vanishing is stated as `CategoryTheory.Limits.IsZero` of the
-representation rather than vertexwise, since the vertexwise form would need the structure supplied
-to `CategoryTheory.Functor.obj` as well.
+A consequence is that two {name}`Quiver` structures on one vertex type occur in the same statement,
+and the one in scope as a local instance is not always the intended one. Every statement below
+therefore supplies the structure explicitly to {name}`TauCeti.dimVector`, {name}`TauCeti.titsForm`
+and {name}`TauCeti.vertexPreReflectionList`; vanishing is stated as
+{name}`CategoryTheory.Limits.IsZero` of the representation rather than vertexwise, since the
+vertexwise form would need the structure supplied to {name}`CategoryTheory.Functor.obj` as well.
 
-The Coxeter functor is the composite transported along `TauCeti.Quiver.reflectList_eq_self`, an
-equality of `Quiver` structures; `TauCeti.coxeterFunctor_def` exposes this characterization while
-the auxiliary transport construction remains private.
+The Coxeter functor is the composite transported along {name}`TauCeti.Quiver.reflectList_eq_self`,
+an equality of {name}`Quiver` structures; {forward}`TauCeti.coxeterFunctor_def` exposes this
+characterization while the auxiliary transport construction remains private.
 
-The sink-admissible ordering is an argument of `TauCeti.coxeterFunctor` rather than something
-chosen from `TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`: the Coxeter transformation the
-functor realizes depends on the ordering, so a consumer that needs to name it must be able to name
-the ordering too.
+The sink-admissible ordering is an argument of {forward}`TauCeti.coxeterFunctor` rather than
+something chosen from {name}`TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`: the Coxeter
+transformation the functor realizes depends on the ordering, so a consumer that needs to name it
+must be able to name the ordering too.
 
 ## References
 
-See Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras* I, VII.5.
+See Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras_ I, VII.5.
 -/
 
 public section
@@ -101,10 +106,10 @@ universe u v w x
 
 /-! ### The composite of the reflection functors along a sink-admissible list -/
 
-/-- **The composite of the reflection functors along a sink-admissible list.** Each entry of the
+/-- *The composite of the reflection functors along a sink-admissible list.* Each entry of the
 list is a sink of the quiver its predecessors produce, so the reflection functors at the
-successive entries compose; the result carries the representations of `q` to those of
-`TauCeti.Quiver.reflectList q l`.
+successive entries compose; the result carries the representations of {lean}`q` to those of
+{lean}`TauCeti.Quiver.reflectList q l`.
 
 The quiver structure is an explicit argument rather than an instance because it is what the
 recursion moves: the vertex type stays fixed while the arrows are reversed. -/
@@ -142,10 +147,10 @@ theorem reflectionFunctorList_cons (i : V) (l : List V) (q : _root_.Quiver.{w} V
   rw [reflectionFunctorList]
   congr
 
-/-- **The composite along a cons, on objects.** The first stage is `TauCeti.reflectRep` by
-`TauCeti.reflectionFunctor_obj`, so the composite along `i :: l` is the composite along `l`
-evaluated at the reflected representation. This is the step every stagewise induction along a
-sink-admissible list opens with. -/
+/-- *The composite along a cons, on objects.* The first stage is {name}`TauCeti.reflectRep` by
+{name}`TauCeti.reflectionFunctor_obj`, so the composite along $`i :: l` is the composite along
+{lean}`l` evaluated at the reflected representation. This is the step every stagewise induction
+along a sink-admissible list opens with. -/
 theorem reflectionFunctorList_cons_obj (i : V) (l : List V) (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
     (hl : Quiver.IsSinkAdmissible q (i :: l))
@@ -159,8 +164,8 @@ theorem reflectionFunctorList_cons_obj (i : V) (l : List V) (q : _root_.Quiver.{
   rw [reflectionFunctorList_cons]
   exact congrArg _ (reflectionFunctor_obj i (Quiver.isSinkAdmissible_cons.mp hl).1 M)
 
-/-- **A composite of reflections annihilates the zero representation.** Only the vanishing of the
-vertex spaces is used at each stage, through `TauCeti.isZero_reflectRep`. -/
+/-- *A composite of reflections annihilates the zero representation.* Only the vanishing of the
+vertex spaces is used at each stage, through {name}`TauCeti.isZero_reflectRep`. -/
 theorem isZero_reflectionFunctorList_obj :
     ∀ (l : List V) (q : _root_.Quiver.{w} V)
       (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
@@ -180,9 +185,9 @@ theorem isZero_reflectionFunctorList_obj :
       exact isZero_reflectRep M (Quiver.isSinkAdmissible_cons.mp hl).1 fun a _ ↦
         ModuleCat.subsingleton_of_isZero ((Functor.isZero_iff M).mp hM a)
 
-/-- **A composite of reflections preserves pointwise finite-dimensionality.** Each stage is
-`TauCeti.finiteDimensional_reflectRep_obj`; carrying this along the composite is what lets a later
-stage apply the dimension-vector identities, which need finite-dimensional vertex spaces. -/
+/-- *A composite of reflections preserves pointwise finite-dimensionality.* Each stage is
+{name}`TauCeti.finiteDimensional_reflectRep_obj`; carrying this along the composite is what lets a
+later stage apply the dimension-vector identities, which need finite-dimensional vertex spaces. -/
 theorem isFinDim_reflectionFunctorList_obj :
     ∀ (l : List V) (q : _root_.Quiver.{w} V)
       (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
@@ -207,18 +212,18 @@ theorem isFinDim_reflectionFunctorList_obj :
 
 /-! ### The action on an indecomposable representation -/
 
-/-- **A composite of reflection functors on an indecomposable representation.** Either the
+/-- *A composite of reflection functors on an indecomposable representation.* Either the
 composite is again indecomposable, and then its dimension vector is the corresponding product of
-simple reflections applied to the dimension vector of `M`, or the composite is the zero
+simple reflections applied to the dimension vector of {lean}`M`, or the composite is the zero
 representation.
 
-The proof runs the dichotomy `TauCeti.incomingSum_surjective_or_forall_subsingleton` at each
+The proof runs the dichotomy {name}`TauCeti.incomingSum_surjective_or_forall_subsingleton` at each
 stage: a stage meeting the vertex simple at its own sink annihilates the representation
-(`TauCeti.isZero_reflectRep`), which is what lands in the second branch, while every other stage
-preserves indecomposability and reflects the dimension vector. Both branches occur -- the vertex
-simple at the first entry falls into the second. The simple reflections on the right are those of
-the *original* quiver, by `TauCeti.vertexPreReflectionList_reflectAt`, even though the successive
-stages act on successively reflected quivers. -/
+({name}`TauCeti.isZero_reflectRep`), which is what lands in the second branch, while every other
+stage preserves indecomposability and reflects the dimension vector. Both branches occur -- the
+vertex simple at the first entry falls into the second. The simple reflections on the right are
+those of the _original_ quiver, by {name}`TauCeti.vertexPreReflectionList_reflectAt`, even though
+the successive stages act on successively reflected quivers. -/
 theorem indecomposable_and_dimVector_reflectionFunctorList_or_isZero [DecidableEq V] :
     ∀ (l : List V) (q : _root_.Quiver.{w} V)
       (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
@@ -272,10 +277,10 @@ theorem indecomposable_and_dimVector_reflectionFunctorList_or_isZero [DecidableE
 
 /-! ### The Coxeter functor -/
 
-/-- A functor into the representations of the quiver structure `r`, read as a functor into the
-representations of `q` along an equality `r = q`. It is only used to bring the composite of the
-reflection functors along a sink-admissible *ordering* back to its own quiver, where
-`TauCeti.Quiver.reflectList_eq_self` supplies the equality; the lemmas below are its whole
+/-- A functor into the representations of the quiver structure {lean}`r`, read as a functor into the
+representations of {lean}`q` along an equality $`r = q`. It is only used to bring the composite of
+the reflection functors along a sink-admissible _ordering_ back to its own quiver, where
+{name}`TauCeti.Quiver.reflectList_eq_self` supplies the equality; the lemmas below are its whole
 interface, and each is the transport applied to a reflexive equality. -/
 private noncomputable def transportCodomain {q r : _root_.Quiver.{w} V} (h : r = q)
     (F : @QuiverRep.{u, v, w, max v w x} k V _ q ⥤ @QuiverRep.{u, v, w, max v w x} k V _ r) :
@@ -343,16 +348,17 @@ private theorem dimVector_transportCodomain_obj {q r : _root_.Quiver.{w} V} (h :
   subst h
   rfl
 
-/-- **The Coxeter functor** `C⁺`: the composite of the Bernstein-Gelfand-Ponomarev reflection
-functors at the successive vertices of a sink-admissible *ordering* of the vertices -- a
-sink-admissible list that repeats no vertex and contains every one of them. Reflecting once at
-every vertex restores the quiver structure (`TauCeti.Quiver.reflectList_eq_self`), so unlike a
-general composite of reflection functors this is an *endo*functor of the representations of `q`.
+/-- *The Coxeter functor* $`C^+`: the composite of the Bernstein-Gelfand-Ponomarev reflection
+functors at the successive vertices of a sink-admissible _ordering_ of the vertices -- a
+sink-admissible list that repeats no vertex and contains every one of them. Reflecting once at every
+vertex restores the quiver structure ({name}`TauCeti.Quiver.reflectList_eq_self`), so unlike a
+general composite of reflection functors this is an *endo*functor of the representations of
+{lean}`q`.
 
 Every finite acyclic quiver has such an ordering, by
-`TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`; the ordering is an argument rather than a
+{name}`TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`; the ordering is an argument rather than a
 choice, since the Coxeter transformation it realizes on dimension vectors,
-`TauCeti.vertexPreReflectionList`, depends on it. -/
+{name}`TauCeti.vertexPreReflectionList`, depends on it. -/
 noncomputable def coxeterFunctor (k : Type u) {V : Type v} [Field k] [Fintype V]
     (q : _root_.Quiver.{w} V) (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
     {l : List V} (hnd : l.Nodup) (hall : ∀ v : V, v ∈ l)
@@ -408,7 +414,7 @@ theorem intCast_dimVector_coxeterFunctor_obj (q : _root_.Quiver.{w} V)
   congrArg (fun c : V → ℕ ↦ fun j : V ↦ (c j : ℤ))
     (dimVector_coxeterFunctor_obj q hq hnd hall hl M)
 
-/-- **The Coxeter functor preserves pointwise finite-dimensionality**, since the composite of the
+/-- *The Coxeter functor preserves pointwise finite-dimensionality*, since the composite of the
 reflection functors it transports does. -/
 theorem isFinDim_coxeterFunctor_obj (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b)) {l : List V} (hnd : l.Nodup)
@@ -419,10 +425,10 @@ theorem isFinDim_coxeterFunctor_obj (q : _root_.Quiver.{w} V)
       ((coxeterFunctor.{u, v, w, x} k q hq hnd hall hl).obj M) :=
   (isFinDim_transportCodomain_obj _ _ M).mpr (isFinDim_reflectionFunctorList_obj l q hq hl M hfd)
 
-/-- **The Coxeter functor annihilates a representation exactly when the reflection-functor
-composite along the ordering does.** The two differ only by the transport of the codomain along
-`TauCeti.Quiver.reflectList_eq_self`, so this is what lets a statement about the endofunctor be
-proved one reflection at a time. -/
+/-- *The Coxeter functor annihilates a representation exactly when the reflection-functor composite
+along the ordering does.* The two differ only by the transport of the codomain along
+{name}`TauCeti.Quiver.reflectList_eq_self`, so this is what lets a statement about the endofunctor
+be proved one reflection at a time. -/
 theorem isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b)) {l : List V} (hnd : l.Nodup)
     (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l)
@@ -431,9 +437,9 @@ theorem isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj (q : _roo
       ↔ Limits.IsZero ((reflectionFunctorList k l q hq hl).obj M) :=
   isZero_transportCodomain_obj _ _ M
 
-/-- **The Coxeter functor identifies two representations exactly when the reflection-functor
-composite along the ordering does.** Like
-`TauCeti.isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj`, this only undoes the
+/-- *The Coxeter functor identifies two representations exactly when the reflection-functor
+composite along the ordering does.* Like
+{name}`TauCeti.isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj`, this only undoes the
 transport of the codomain, so that an isomorphism of Coxeter images may be descended one
 reflection at a time. -/
 theorem nonempty_iso_coxeterFunctor_obj_iff_nonempty_iso_reflectionFunctorList_obj
@@ -447,7 +453,7 @@ theorem nonempty_iso_coxeterFunctor_obj_iff_nonempty_iso_reflectionFunctorList_o
         ≅ (reflectionFunctorList k l q hq hl).obj N) :=
   nonempty_iso_transportCodomain_obj _ _ M N
 
-/-- **The Coxeter functor annihilates the zero representation.** -/
+/-- *The Coxeter functor annihilates the zero representation.* -/
 theorem isZero_coxeterFunctor_obj (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b)) {l : List V} (hnd : l.Nodup)
     (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l)
@@ -455,10 +461,11 @@ theorem isZero_coxeterFunctor_obj (q : _root_.Quiver.{w} V)
     Limits.IsZero ((coxeterFunctor.{u, v, w, x} k q hq hnd hall hl).obj M) :=
   (isZero_transportCodomain_obj _ _ M).mpr (isZero_reflectionFunctorList_obj l q hq hl M hM)
 
-/-- **The Coxeter functor on an indecomposable representation.** Either it is again indecomposable,
-with dimension vector the Coxeter transformation `TauCeti.vertexPreReflectionList` of the ordering
-applied to the dimension vector of `M`, or it is the zero representation. This is the statement
-`dim (C⁺ M) = c · dim M` for the Coxeter element `c`, with the boundary case named. -/
+/-- *The Coxeter functor on an indecomposable representation.* Either it is again indecomposable,
+with dimension vector the Coxeter transformation {name}`TauCeti.vertexPreReflectionList` of the
+ordering applied to the dimension vector of {lean}`M`, or it is the zero representation. This is the
+statement $`\dim (C^+ M) = c \cdot \dim M` for the Coxeter element $`c`, with the boundary case
+named. -/
 theorem indecomposable_and_dimVector_coxeterFunctor_or_isZero [DecidableEq V]
     (q : _root_.Quiver.{w} V) (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
     {l : List V} (hnd : l.Nodup) (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l)
@@ -476,14 +483,15 @@ theorem indecomposable_and_dimVector_coxeterFunctor_or_isZero [DecidableEq V]
     exact h2
   · exact Or.inr ((isZero_transportCodomain_obj _ _ M).mpr h)
 
-/-- **The Coxeter functor preserves the Tits form of the dimension vector.** The Tits form is
+/-- *The Coxeter functor preserves the Tits form of the dimension vector.* The Tits form is
 unchanged by a simple reflection at a loopless vertex, hence by the whole Coxeter transformation
-(`TauCeti.titsForm_vertexPreReflectionList`), and no vertex of a sink-admissible
-list carries a loop (`TauCeti.Quiver.IsSinkAdmissible.isEmpty_hom_self`). So on an indecomposable
+({name}`TauCeti.titsForm_vertexPreReflectionList`), and no vertex of a sink-admissible list carries
+a loop ({name}`TauCeti.Quiver.IsSinkAdmissible.isEmpty_hom_self`). So on an indecomposable
 representation the Coxeter functor either annihilates it or leaves the Tits form of its dimension
 vector alone. This preserved invariant feeds the finite-orbit descent theorem
-`TauCeti.exists_vertexPreReflectionList_pow_apply_neg`, which forces a nonzero dimension vector out
-of the nonnegative cone after finitely many Coxeter passes. -/
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Descent")}`TauCeti.exists_vertexPreReflectionList_pow_apply_neg`,
+which forces a nonzero dimension vector out of the nonnegative cone after finitely many Coxeter
+passes. -/
 theorem titsForm_dimVector_coxeterFunctor_obj (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b)) {l : List V} (hnd : l.Nodup)
     (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l)

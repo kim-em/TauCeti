@@ -12,6 +12,8 @@ public import TauCeti.RepresentationTheory.LevelForms.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.RepresentationTheory.LevelForms.Branching
 
+set_option doc.verso true
+
 /-!
 # Petersson normalization for level forms at a definite place
 
@@ -23,8 +25,8 @@ invariant at the smaller level, normalization at a larger level contributes the 
 the level index. For a common unit archimedean vector, the result is the class-sum pairing
 divided by the level index and the dimension. Stabilizer weights are retained at nonfree levels.
 
-This is the normalization used in `New.Data.inner_lowerChainAtLevel` in
-[`New/Determinant/Chain/ChainNorms.lean` of lsernau/grh-lean][short-proof].
+This is the normalization used in the external project's lemma on the inner product of lower chains
+at a level in [New/Determinant/Chain/ChainNorms.lean of lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean
 -/
@@ -37,9 +39,9 @@ open scoped InnerProductSpace
 namespace ContRepresentation
 
 /-- For an irreducible unitary archimedean representation and two level forms whose pointwise
-pairing is right `J`-invariant, the class integral at `K` of the Haar-averaged pairing of their
-scalar matrix coefficients is their weighted class-sum pairing divided by the level index and
-the coefficient dimension. The archimedean vectors contribute the conjugate of their inner
+pairing is right {lean}`J`-invariant, the class integral at {lean}`K` of the Haar-averaged pairing
+of their scalar matrix coefficients is their weighted class-sum pairing divided by the level index
+and the coefficient dimension. The archimedean vectors contribute the conjugate of their inner
 product, which is one for a common unit vector. -/
 theorem relIndex_mul_finrank_mul_classIntegral_matrixCoeff_eq
     {G H V : Type*} [Group G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H]

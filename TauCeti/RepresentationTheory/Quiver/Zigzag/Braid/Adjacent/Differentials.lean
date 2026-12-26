@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Adjacent.Tensor
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.SelfTensor
 
+set_option doc.verso true
+
 /-!
 # The cancellable blocks in an adjacent braid product
 
@@ -17,9 +19,9 @@ lowest differential of the actual adjacent triple product.
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*,
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_,
   [arXiv:math/0002060](https://arxiv.org/abs/math/0002060), Sections 3 and 4.6, Proposition 7.
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*,
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_,
   [arXiv:math/0006056](https://arxiv.org/abs/math/0006056), Theorem 2.5 for the type-A relation.
 -/
 

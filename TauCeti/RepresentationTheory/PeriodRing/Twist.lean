@@ -7,36 +7,47 @@ module
 
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 import TauCeti.Algebra.Group.Action.MulDistribMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twists of period invariants and admissibility by scalar characters
 
-If `χ : G → F` admits a period unit `u ∈ Bˣ` (`g • u = χ(g) · u`, e.g. Fontaine's cyclotomic
-period `t ∈ B_crisˣ`) and `σ g v = χ g • ρ g v`, multiplication by `u⁻¹` intertwines the diagonal
-actions on `B ⊗[F] V`, induces `D_B(ρ) ≃ₗ[E] D_B(σ)` (`periodInvariantsTwist`), and preserves
+If $`\chi : G \to F` admits a period unit $`u \in B^x` ($`g \cdot u = \chi(g) \cdot u`, e.g.
+Fontaine's cyclotomic period $`t \in B_{\mathrm{cris}}^\times`) and
+$`\sigma g v = \chi g \cdot \rho g v`, multiplication by $`u^{-1}` intertwines the diagonal actions
+on $`B \otimes_{F} V`, induces $`D_B(\rho) \simeq_{E} D_B(\sigma)`
+({forward (full := Representation.periodInvariantsTwist)}`periodInvariantsTwist`), and preserves
 bijectivity of Fontaine's comparison map. Scalar-character representations with a period unit
-(including integer powers `χ ^ c`) are `B`-admissible for every regular period ring.
+(including integer powers $`\chi^c`) are $`B`-admissible for every regular period ring.
 
 ## Main definitions and results
 
-* `Representation.periodAction_smul_of_twist`, `Representation.periodAction_smul_inv_of_twist`,
-  `Representation.periodInvariantsTwist`, `Representation.coe_periodInvariantsTwist`,
-  `Representation.coe_periodInvariantsTwist_symm`
-* `Representation.periodComparison_lTensor_periodInvariantsTwist`,
-  `Representation.periodComparison_bijective_iff_of_twist`,
-  `Representation.periodComparison_bijective_iff_of_zpow_twist`,
-  `Representation.periodComparison_surjective_of_smul`,
-  `Representation.periodComparison_bijective_of_smul`,
-  `Representation.periodComparison_bijective_of_zpow_smul`
+* {forward}`Representation.periodAction_smul_of_twist`,
+  {forward}`Representation.periodAction_smul_inv_of_twist`,
+  {forward}`Representation.periodInvariantsTwist`,
+  {forward}`Representation.coe_periodInvariantsTwist`,
+  {forward}`Representation.coe_periodInvariantsTwist_symm`
+* {forward}`Representation.periodComparison_lTensor_periodInvariantsTwist`,
+  {forward}`Representation.periodComparison_bijective_iff_of_twist`,
+  {forward}`Representation.periodComparison_bijective_iff_of_zpow_twist`,
+  {forward}`Representation.periodComparison_surjective_of_smul`,
+  {forward}`Representation.periodComparison_bijective_of_smul`,
+  {forward}`Representation.periodComparison_bijective_of_zpow_smul`
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5;
-  J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, Chapter 2.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.IsAdmissible.tate_twist`,
-  `New.Period.isAdmissible_of_cyclotomicGp_zpow`).
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5;
+  J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, Chapter 2.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Basic.lean][Basic] (the source's Tate-twist admissibility
+  lemma New.Period.IsAdmissible.tate_twist, the source's lemma
+  New.Period.isAdmissible_of_cyclotomicGp_zpow on integer powers of the cyclotomic character).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Basic.lean
 -/
 
 public section
@@ -49,7 +60,8 @@ namespace Representation
 variable {F G B V : Type*} [Field F] [CommRing B] [Algebra F B]
   [AddCommGroup V] [Module F V] [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B]
 
-/-- Multiplication by `u` intertwines `σ.periodAction B g` with `ρ.periodAction B g`. -/
+/-- Multiplication by {lean}`u` intertwines {lean}`σ.periodAction B g` with
+{lean}`ρ.periodAction B g`. -/
 theorem periodAction_smul_of_twist (ρ σ : Representation F G V) {χ : G → F} {u : B}
     (hu : ∀ g : G, g • u = algebraMap F B (χ g) * u)
     (hσ : ∀ (g : G) (v : V), σ g v = χ g • ρ g v) (g : G) (x : B ⊗[F] V) :
@@ -60,7 +72,8 @@ theorem periodAction_smul_of_twist (ρ σ : Representation F G V) {χ : G → F}
       ← algebraMap_smul B (χ g), smul_eq_mul]; rw [mul_left_comm u, mul_assoc]
   | add x y hx hy => simp [smul_add, map_add, hx, hy]
 
-/-- Multiplication by `u⁻¹` intertwines `ρ.periodAction B g` with `σ.periodAction B g`. -/
+/-- Multiplication by $`u^{-1}` intertwines {lean}`ρ.periodAction B g` with
+{lean}`σ.periodAction B g`. -/
 theorem periodAction_smul_inv_of_twist (ρ σ : Representation F G V) {χ : G → F} {u : Bˣ}
     (hu : ∀ g : G, g • (u : B) = algebraMap F B (χ g) * u)
     (hσ : ∀ (g : G) (v : V), σ g v = χ g • ρ g v) (g : G) (x : B ⊗[F] V) :
@@ -77,7 +90,8 @@ variable (ρ σ : Representation F G V) {χ : G → F} {u : Bˣ}
   (hu : ∀ g : G, g • (u : B) = algebraMap F B (χ g) * u)
   (hσ : ∀ (g : G) (v : V), σ g v = χ g • ρ g v)
 
-/-- Multiplication by `u⁻¹` gives an `E`-linear equivalence `D_B(ρ) ≃ₗ[E] D_B(σ)`. -/
+/-- Multiplication by $`u^{-1}` gives an {lean}`E`-linear equivalence
+$`D_B(\rho) \simeq_{E} D_B(\sigma)`. -/
 def periodInvariantsTwist : ρ.periodInvariants B E ≃ₗ[E] σ.periodInvariants B E where
   toFun x := ⟨(u⁻¹ : Bˣ) • (x : B ⊗[F] V), σ.mem_periodInvariants_iff.mpr fun g ↦ by
     rw [periodAction_smul_inv_of_twist ρ σ hu hσ, ρ.mem_periodInvariants_iff.mp x.property g]⟩
@@ -99,7 +113,7 @@ variable {B E}
 @[simp] theorem coe_periodInvariantsTwist_symm (y : σ.periodInvariants B E) :
     ((periodInvariantsTwist B E ρ σ hu hσ).symm y : B ⊗[F] V) = (u : Bˣ) • (y : B ⊗[F] V) := by rfl
 
-/-- `periodInvariantsTwist` intertwines the comparison maps of `ρ` and `σ`. -/
+/-- {name}`periodInvariantsTwist` intertwines the comparison maps of {lean}`ρ` and {lean}`σ`. -/
 theorem periodComparison_lTensor_periodInvariantsTwist (z : B ⊗[E] ρ.periodInvariants B E) :
     σ.periodComparison B E ((periodInvariantsTwist B E ρ σ hu hσ).toLinearMap.lTensor B z) =
       (u⁻¹ : Bˣ) • ρ.periodComparison B E z := by
@@ -127,7 +141,7 @@ theorem periodComparison_bijective_iff_of_twist (ρ σ : Representation F G V) {
   rw [← Function.Bijective.of_comp_iff _ e.bijective, hcomp,
     Function.Bijective.of_comp_iff' (MulAction.toPerm (u⁻¹ : Bˣ)).bijective]
 
-/-- Twisting by `χ ^ c` preserves bijectivity of Fontaine's comparison map. -/
+/-- Twisting by $`\chi^c` preserves bijectivity of Fontaine's comparison map. -/
 theorem periodComparison_bijective_iff_of_zpow_twist (ρ σ : Representation F G V) {χ : G → Fˣ}
     {t : Bˣ} (ht : ∀ g : G, g • (t : B) = algebraMap F B (χ g : F) * t) (c : ℤ)
     (hσ : ∀ (g : G) (v : V), σ g v = ((χ g ^ c : Fˣ) : F) • ρ g v) :
@@ -153,15 +167,16 @@ theorem periodComparison_surjective_of_smul (ρ : Representation F G V) {χ : G 
 
 end Invariants
 
-/-- For a regular period ring `B`, a scalar-character representation with a period unit is
-`B`-admissible. -/
+/-- For a regular period ring {lean}`B`, a scalar-character representation with a period unit is
+{lean}`B`-admissible. -/
 theorem periodComparison_bijective_of_smul {E : Type*} [Field E] [Algebra E B] [SMulCommClass F E B]
     [SMulCommClass G E B] (ρ : Representation F G V) (h : TauCeti.IsRegularPeriodRing F E G B)
     {χ : G → F} {u : Bˣ} (hu : ∀ g : G, g • (u : B) = algebraMap F B (χ g) * u)
     (hρ : ∀ (g : G) (v : V), ρ g v = χ g • v) : Function.Bijective (ρ.periodComparison B E) :=
   ⟨ρ.periodComparison_injective h, periodComparison_surjective_of_smul ρ hu hρ⟩
 
-/-- For a regular period ring `B`, a representation acting through `χ ^ c` is `B`-admissible. -/
+/-- For a regular period ring {lean}`B`, a representation acting through $`\chi^c` is
+{lean}`B`-admissible. -/
 theorem periodComparison_bijective_of_zpow_smul {E : Type*} [Field E] [Algebra E B]
     [SMulCommClass F E B] [SMulCommClass G E B] (ρ : Representation F G V)
     (h : TauCeti.IsRegularPeriodRing F E G B) {χ : G → Fˣ} {t : Bˣ}

@@ -10,10 +10,12 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.VertexSimpleMod
 public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.ExtEuler
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Descent
 
+set_option doc.verso true
+
 /-!
 # The Ext-Euler characteristic of a vertex simple
 
-The first-arrow exact sequence `0 ⟶ ⨁_{i ⟶ j} Pⱼ ⟶ Pᵢ ⟶ Sᵢ ⟶ 0` computes the
+The first-arrow exact sequence $`0 \to \bigoplus_{i \to j} P_j \to P_i \to S_i \to 0` computes the
 Ext-Euler characteristic of a vertex simple against a module with finite-dimensional
 spaces at that vertex and the heads of its outgoing arrows. The result is the
 combinatorial Euler form with the simple's dimension vector on the left. Cycles are

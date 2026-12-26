@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.CentralAugmentation
 public import TauCeti.Algebra.Lie.OfAssociative
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Adjoint-nilpotent elements in central-augmentation quotients
 
@@ -22,8 +24,8 @@ require neither a finite-dimensional separating quotient nor a nilpotent Lie alg
 quotient over a field is finite-dimensional and separates the Lie algebra, its left-regular
 action gives a faithful representation that preserves adjoint nilpotence.
 
-The quotient-nilpotence argument follows G. Hochschild, *An Addition to Ado's Theorem*,
-Proceedings of the American Mathematical Society **17** (1966), 531–533.
+The quotient-nilpotence argument follows G. Hochschild, _An Addition to Ado's Theorem_,
+Proceedings of the American Mathematical Society *17* (1966), 531–533.
 -/
 
 public section
@@ -38,7 +40,7 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- In exponential characteristic `p ≠ 1`, if a ring homomorphism kills a power of the central
+/-- In exponential characteristic $`p \ne 1`, if a ring homomorphism kills a power of the central
 augmentation ideal, then it sends every adjoint-nilpotent Lie element to a nilpotent element. -/
 theorem isNilpotent_map_ι_of_isNilpotent_ad {A : Type w} [Semiring A]
     (p : ℕ) [ExpChar R p] (hp : p ≠ 1)
@@ -54,8 +56,8 @@ theorem isNilpotent_map_ι_of_isNilpotent_ad {A : Type w} [Semiring A]
 
 variable {A : Type w} [Ring A] [Algebra R A]
 
-/-- In exponential characteristic `p ≠ 1`, every adjoint-nilpotent Lie element has nilpotent
-image in the quotient by the `n`-th power of the central augmentation ideal. -/
+/-- In exponential characteristic $`p \ne 1`, every adjoint-nilpotent Lie element has nilpotent
+image in the quotient by the {lean}`n`-th power of the central augmentation ideal. -/
 theorem isNilpotent_quotient_ι_of_isNilpotent_ad (p : ℕ) [ExpChar R p] (hp : p ≠ 1)
     (n : ℕ) {x : L} (hx : IsNilpotent (LieAlgebra.ad R L x)) :
     IsNilpotent (Ideal.Quotient.mk (HopfIdeal.centralAugmentationIdeal R U ^ n)
@@ -64,7 +66,7 @@ theorem isNilpotent_quotient_ι_of_isNilpotent_ad (p : ℕ) [ExpChar R p] (hp : 
     (Ideal.Quotient.mkₐ R (HopfIdeal.centralAugmentationIdeal R U ^ n)).toRingHom n
     (fun z hz => Ideal.Quotient.eq_zero_iff_mem.mpr hz) hx
 
-/-- In exponential characteristic `p ≠ 1`, the left-regular Lie representation of such a target
+/-- In exponential characteristic $`p \ne 1`, the left-regular Lie representation of such a target
 acts nilpotently on every adjoint-nilpotent Lie element. -/
 theorem isNilpotent_leftRegularRep_of_isNilpotent_ad (p : ℕ) [ExpChar R p] (hp : p ≠ 1)
     (q : U →ₐ[R] A) (n : ℕ)
@@ -75,9 +77,9 @@ theorem isNilpotent_leftRegularRep_of_isNilpotent_ad (p : ℕ) [ExpChar R p] (hp
   exact (LieHom.isNilpotent_leftRegularRep_iff _ _).2
     (isNilpotent_map_ι_of_isNilpotent_ad R L p hp q.toRingHom n hq hx)
 
-/-- In exponential characteristic `p ≠ 1`, the left-regular representation on the quotient by
-the `n`-th power of the central augmentation ideal sends every adjoint-nilpotent Lie element to
-a nilpotent endomorphism. -/
+/-- In exponential characteristic $`p \ne 1`, the left-regular representation on the quotient by the
+{lean}`n`-th power of the central augmentation ideal sends every adjoint-nilpotent Lie element to a
+nilpotent endomorphism. -/
 theorem isNilpotent_quotient_leftRegularRep_of_isNilpotent_ad
     (p : ℕ) [ExpChar R p] (hp : p ≠ 1) (n : ℕ)
     {x : L} (hx : IsNilpotent (LieAlgebra.ad R L x)) :

@@ -8,11 +8,14 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Admissible
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Coxeter
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Source.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites of source reflection functors
 
-A list is **source-admissible** when each vertex is a source after reflecting at the preceding
+A list is *source-admissible* when each vertex is a source after reflecting at the preceding
 vertices. Source reflection functors therefore compose along such a list. This file constructs
 that composite and proves that it preserves finite-dimensional indecomposables whenever the
 successive reflected dimension vectors stay nonnegative.
@@ -23,26 +26,28 @@ representation in the reflection induction for Gabriel's theorem.
 
 ## Main definition
 
-* `TauCeti.sourceReflectionFunctorList`: the composite of source reflection functors along a
-  source-admissible list.
+* {forward}`TauCeti.sourceReflectionFunctorList`: the composite of source reflection functors along
+  a source-admissible list.
 
 ## Main results
 
-* `TauCeti.sourceReflectionFunctorList_nil`, `TauCeti.sourceReflectionFunctorList_cons` and
-  `TauCeti.sourceReflectionFunctorList_cons_obj`: the composite is the identity on the empty list
-  and peels off one source reflection at a time.
-* `TauCeti.isFinDim_sourceReflectionFunctorList_obj`: the composite preserves pointwise
+* {forward}`TauCeti.sourceReflectionFunctorList_nil`,
+  {forward}`TauCeti.sourceReflectionFunctorList_cons` and
+  {forward}`TauCeti.sourceReflectionFunctorList_cons_obj`: the composite is the identity on the
+  empty list and peels off one source reflection at a time.
+* {forward}`TauCeti.isFinDim_sourceReflectionFunctorList_obj`: the composite preserves pointwise
   finite-dimensionality, without a nonnegativity hypothesis.
-* `TauCeti.indecomposable_and_dimVector_sourceReflectionFunctorList`: if all successive reflected
-  dimension vectors are nonnegative, the composite preserves indecomposability and realizes the
-  corresponding product of simple reflections on dimension vectors.
+* {forward}`TauCeti.indecomposable_and_dimVector_sourceReflectionFunctorList`: if all successive
+  reflected dimension vectors are nonnegative, the composite preserves indecomposability and
+  realizes the corresponding product of simple reflections on dimension vectors.
 
 ## References
 
-See Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and Derksen--Weyman,
-*An Introduction to Quiver Representations*, Ch. 2. The source-reflection construction here is
-dual to the sink-reflection composite `TauCeti.reflectionFunctorList` in
-`TauCeti.RepresentationTheory.Quiver.Reflection.Composite`.
+See Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Derksen--Weyman,
+_An Introduction to Quiver Representations_, Ch. 2. The source-reflection construction here is dual
+to the sink-reflection composite
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Composite")}`TauCeti.reflectionFunctorList`
+in {module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Composite`.
 -/
 
 public section
@@ -56,9 +61,9 @@ universe u v w x
 
 /-! ### The composite along a source-admissible list -/
 
-/-- **The composite of the source reflection functors along a source-admissible list.** It sends
-representations of `q` to representations of the quiver obtained by reflecting successively at
-the entries of `l`. -/
+/-- *The composite of the source reflection functors along a source-admissible list.* It sends
+representations of {lean}`q` to representations of the quiver obtained by reflecting successively at
+the entries of {lean}`l`. -/
 noncomputable def sourceReflectionFunctorList (k : Type u) {V : Type v} [fld : Field k] :
     ∀ (l : List V) (q : _root_.Quiver.{w} V),
       Quiver.IsSourceAdmissible q l →
@@ -136,11 +141,11 @@ theorem isFinDim_sourceReflectionFunctorList_obj :
 
 variable {K : Type u} {W : Type v} [fldK : Field K] [fW : Fintype W]
 
-/-- **A source-reflection composite reconstructs an indecomposable along a nonnegative reflection
-word.** If `M` is an indecomposable with finite-dimensional vertex spaces and the image of its
+/-- *A source-reflection composite reconstructs an indecomposable along a nonnegative reflection
+word.* If {lean}`M` is an indecomposable with finite-dimensional vertex spaces and the image of its
 dimension vector after every nonempty prefix of the source-admissible word is nonnegative, then the
 final representation is indecomposable and its dimension vector is the product of the simple
-reflections along the word applied to `dimVector M`. -/
+reflections along the word applied to {lean}`dimVector M`. -/
 theorem indecomposable_and_dimVector_sourceReflectionFunctorList [DecidableEq W] :
     ∀ (l : List W) (q : _root_.Quiver.{w} W)
       (hq : ∀ a b : W, Fintype (@_root_.Quiver.Hom W q a b))

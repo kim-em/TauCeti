@@ -10,14 +10,16 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Projective
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Factors
 public import TauCeti.RingTheory.Idempotents.Projective
 
+set_option doc.verso true
+
 /-!
 # Right-projective terms of the zigzag braid complexes
 
-For a vertex `i`, the underlying right module of the vertex bimodule is
-`e_i Z ⊗[k] Z e_i`. The right ideal `e_i Z` is projective over `Zᵐᵒᵖ`, and `Z e_i` is
-a direct summand of the free `k`-module `Z`. Mathlib's projectivity of tensor products,
+For a vertex $`i`, the underlying right module of the vertex bimodule is
+$`e_i Z \otimes_{k} Z e_i`. The right ideal $`e_i Z` is projective over $`Z^{mop}`, and $`Z e_i` is
+a direct summand of the free $`k`-module $`Z`. Mathlib's projectivity of tensor products,
 transported through the existing factor identification, therefore makes the vertex
-bimodule projective as a right `Z`-module.
+bimodule projective as a right $`Z`-module.
 
 The regular bimodule is a free right module, and internal shifts preserve its carrier
 and scalar actions. The canonical term isomorphisms of the two braid complexes then
@@ -25,7 +27,7 @@ give right projectivity in every cohomological degree, with the remaining terms 
 These statements hold over every commutative coefficient ring and include isolated
 vertices of the componentwise algebra.
 
-Each assertion uses the canonical restricted action of `Zᵐᵒᵖ`, obtained from the second
+Each assertion uses the canonical restricted action of $`Z^{mop}`, obtained from the second
 factor of the enveloping algebra. These are the module-theoretic inputs for studying
 the tensor action on acyclic complexes.
 -/

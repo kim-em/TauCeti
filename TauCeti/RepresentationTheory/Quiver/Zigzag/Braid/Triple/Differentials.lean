@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.TensorEvaluation
 public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Coproducts
 public import Mathlib.Algebra.Homology.BifunctorAssociator
 
+set_option doc.verso true
+
 /-!
 # Signed differentials of triple zigzag braid products
 
@@ -31,7 +33,7 @@ local notation "U" => zigzagGradedBraidBimodule k G
 local notation "T" => GradedModuleCat.bimoduleTensorObj Γ Γ Γ
 /-- The balanced bimodule tensor of the graded bimodule setting of the zigzag algebra, at the
 carrier universe of the graded zigzag bimodule category. This is the generic tensor
-`GradedModuleCat.bimoduleTensor` of the zigzag grading, written with the enveloping grading
+{name}`GradedModuleCat.bimoduleTensor` of the zigzag grading, written with the enveloping grading
 so that the unifications with the carrier of the braid complexes stay syntactic. -/
 private noncomputable abbrev zigzagGradedBimoduleTensor :
     GradedModuleCat.{max u w} (zigzagEnvelopingGrading k G).piece ⥤

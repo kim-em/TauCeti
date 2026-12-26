@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Resolution
 public import TauCeti.Algebra.Module.GradedModule.Resolution
 public import TauCeti.Algebra.Module.GradedModule.Opposite
 public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded preprojective Koszul resolution
@@ -20,12 +23,13 @@ homogeneous of degree zero. For quivers without sinks these terms give a linear 
 projective resolution of the vertex augmentation module.
 
 Right modules are left modules over the ordinary opposite algebra, without a Koszul sign.
-The internal shifts are implemented by `InternalGrading.shift (-n)`, so generators of the
-term in homological degree `n` have internal degree `n`.
+The internal shifts are implemented by
+{name (full := TauCeti.InternalGrading.shift)}`InternalGrading.shift` by $`-n`, so generators of
+the term in homological degree $`n` have internal degree $`n`.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_,
   Math. Res. Lett. 14 (2007), Sections 2 and 3.
 -/
 
@@ -62,7 +66,7 @@ theorem isHomogeneous_preprojectiveRightProjective (i : Symmetrify Q) :
   rw [Int.add_zero] at h
   simpa only [LinearMap.mulLeft_apply, hx] using h
 
-/-- The internal grading on `e_i Π`, restricted from the actual preprojective algebra. -/
+/-- The internal grading on $`e_i \Pi`, restricted from the actual preprojective algebra. -/
 noncomputable def preprojectiveRightProjectiveGrading (i : Symmetrify Q) :
     InternalGrading k (preprojectiveRightProjective k i) ℤ :=
   (preprojectiveInternalGrading k (Q := Q)).submodule
@@ -324,7 +328,7 @@ is a graded projective resolution of its vertex augmentation module, over the or
 opposite algebra.
 This is an abbreviation so the types and module instances of its explicit terms can be used
 without transporting along equalities. Its augmentation is computed by
-`preprojectiveGradedKoszulResolution_π`. -/
+{forward}`preprojectiveGradedKoszulResolution_π`. -/
 noncomputable abbrev preprojectiveGradedKoszulResolution
     (v : Q) (hinj : Function.Injective (preprojectiveKoszulLeft k v)) :
     GradedProjectiveResolution 𝒜 (preprojectiveGradedVertexModule k v).grading where
@@ -377,8 +381,8 @@ theorem preprojectiveGradedKoszulResolution_X
     (preprojectiveGradedKoszulResolution k v hinj).X n =
       preprojectiveGradedKoszulTerm k v n := (rfl)
 
-/-- The graded Koszul resolution is linear: its term in homological degree `n` is generated
-in internal degree `n`. The terms beyond degree two are zero. -/
+/-- The graded Koszul resolution is linear: its term in homological degree {lean}`n` is generated
+in internal degree {lean}`n`. The terms beyond degree two are zero. -/
 theorem isLinear_preprojectiveGradedKoszulResolution
     (v : Q) (hinj : Function.Injective (preprojectiveKoszulLeft k v)) :
     (preprojectiveGradedKoszulResolution k v hinj).IsLinear := by

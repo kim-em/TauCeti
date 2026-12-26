@@ -7,30 +7,41 @@ module
 
 public import Mathlib.Data.Fintype.Sum
 public import TauCeti.Combinatorics.Quiver.UnderlyingGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended Dynkin quiver of type `E₆~`
+# The extended Dynkin quiver of type $`\tilde{E}_6`
 
-The quiver `TauCeti.Quiver.AffineE6` has a *centre* and three arms of two vertices each: for
-`i : Fin 3` an *outer* vertex `outer i` with one arrow into the *inner* vertex `inner i`, which has
-one arrow into the centre. Its underlying graph is the extended Dynkin diagram `E₆~`, the star with
-three arms of length two, on seven vertices, here with every arrow pointing towards the centre.
-On the root-system side this is the star `TauCeti.starCartanMatrix ![2, 2, 2]`, whose Cartan
-matrix is not of finite type (`TauCeti.not_isFiniteType_affineE₆`).
+The quiver {forward}`TauCeti.Quiver.AffineE6` has a _centre_ and three arms of two vertices each:
+for $`i : \operatorname{Fin}(3)` an _outer_ vertex
+{forward_lean (ns := TauCeti.Quiver.AffineE6)}`outer i` with one arrow into the _inner_ vertex
+{forward_lean (ns := TauCeti.Quiver.AffineE6)}`inner i`, which has one arrow into the centre. Its
+underlying graph is the extended Dynkin diagram $`\tilde{E}_6`, the star with three arms of length
+two, on seven vertices, here with every arrow pointing towards the centre. On the root-system side
+this is the star
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic")}`TauCeti.starCartanMatrix`
+of the arm lengths $`(2, 2, 2)`, whose Cartan matrix is not of finite type
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic")}`TauCeti.not_isFiniteType_affineE₆`).
 
 This file carries the vertex and arrow data, and the shape of the underlying graph: it is a tree,
 with at most one arrow between any two vertices, because every vertex is the source of at most one
 arrow and every arrow points towards the centre. The representation theory, that the quiver has
-infinite representation type, is in `TauCeti.RepresentationTheory.Quiver.AffineE6.FiniteRepType`.
+infinite representation type, is in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.AffineE6.FiniteRepType`.
 
 ## Main definitions
 
-* `TauCeti.Quiver.AffineE6`: the vertex type, with constructors `center`, `inner` and `outer`, and
-  a `Quiver` instance.
-* `TauCeti.Quiver.AffineE6.vertexEquiv`: the vertices as `Unit ⊕ Fin 3 ⊕ Fin 3`, so that there are
-  seven of them (`TauCeti.Quiver.AffineE6.card_eq`).
-* `TauCeti.Quiver.AffineE6.outerArrow` and `TauCeti.Quiver.AffineE6.innerArrow`: the arrow from an
-  outer vertex to the inner vertex of its arm, and the arrow from an inner vertex into the centre.
+* {forward}`TauCeti.Quiver.AffineE6`: the vertex type, with constructors
+  {forward (full := TauCeti.Quiver.AffineE6.center)}`center`,
+  {forward (full := TauCeti.Quiver.AffineE6.inner)}`inner` and
+  {forward (full := TauCeti.Quiver.AffineE6.outer)}`outer`, and a {name}`Quiver` instance.
+* {forward}`TauCeti.Quiver.AffineE6.vertexEquiv`: the vertices as {lean}`Unit ⊕ Fin 3 ⊕ Fin 3`, so
+  that there are seven of them ({forward}`TauCeti.Quiver.AffineE6.card_eq`).
+* {forward}`TauCeti.Quiver.AffineE6.outerArrow` and {forward}`TauCeti.Quiver.AffineE6.innerArrow`:
+  the arrow from an outer vertex to the inner vertex of its arm, and the arrow from an inner vertex
+  into the centre.
 
 ## References
 
@@ -44,14 +55,14 @@ namespace TauCeti
 
 namespace Quiver
 
-/-- The extended Dynkin quiver `E₆~`: a centre and three arms, each an outer vertex with an arrow
-into an inner vertex, which has an arrow into the centre. -/
+/-- The extended Dynkin quiver $`\tilde{E}_6`: a centre and three arms, each an outer vertex with an
+arrow into an inner vertex, which has an arrow into the centre. -/
 inductive AffineE6 : Type
   | /-- The centre, the head of the three inner arrows. -/
     center : AffineE6
-  | /-- The inner vertex of the arm indexed by `i`, adjacent to the centre. -/
+  | /-- The inner vertex of the arm indexed by {lean}`i`, adjacent to the centre. -/
     inner (i : Fin 3) : AffineE6
-  | /-- The outer vertex of the arm indexed by `i`, the tail of a single arrow. -/
+  | /-- The outer vertex of the arm indexed by {lean}`i`, the tail of a single arrow. -/
     outer (i : Fin 3) : AffineE6
   deriving DecidableEq
 
@@ -59,8 +70,8 @@ namespace AffineE6
 
 /-! ### The seven vertices -/
 
-/-- The vertices of `TauCeti.Quiver.AffineE6` as `Unit ⊕ Fin 3 ⊕ Fin 3`: the centre, then the
-inner vertices, then the outer vertices. -/
+/-- The vertices of {name}`TauCeti.Quiver.AffineE6` as {lean}`Unit ⊕ Fin 3 ⊕ Fin 3`: the centre,
+then the inner vertices, then the outer vertices. -/
 def vertexEquiv : AffineE6 ≃ Unit ⊕ Fin 3 ⊕ Fin 3 where
   toFun
     | .center => .inl ()
@@ -100,7 +111,9 @@ theorem vertexEquiv_symm_inr_inr (i : Fin 3) :
 
 instance : Fintype AffineE6 := Fintype.ofEquiv _ vertexEquiv.symm
 
-/-- `TauCeti.Quiver.AffineE6` has seven vertices, as the extended Dynkin diagram `E₆~` should. -/
+/-- {name}`TauCeti.Quiver.AffineE6` has seven vertices, as the extended Dynkin diagram
+$`\tilde{E}_6` should.
+-/
 @[simp]
 theorem card_eq : Fintype.card AffineE6 = 7 := by
   rw [Fintype.card_congr vertexEquiv]
@@ -115,10 +128,11 @@ instance : _root_.Quiver.{0} AffineE6 where
     | .inner _, .center => PUnit.{1}
     | _, _ => PEmpty.{1}
 
-/-- The arrow from the outer vertex of the arm indexed by `i` to the inner vertex of that arm. -/
+/-- The arrow from the outer vertex of the arm indexed by {lean}`i` to the inner vertex of that arm.
+-/
 def outerArrow (i : Fin 3) : outer i ⟶ inner i := PLift.up rfl
 
-/-- The arrow from the inner vertex of the arm indexed by `i` into the centre. -/
+/-- The arrow from the inner vertex of the arm indexed by {lean}`i` into the centre. -/
 def innerArrow (i : Fin 3) : inner i ⟶ center := PUnit.unit
 
 instance instUniqueHomInnerCenter (i : Fin 3) : Unique (inner i ⟶ center) :=
@@ -138,7 +152,7 @@ instance (i : Fin 3) : IsEmpty (outer i ⟶ center) := inferInstanceAs (IsEmpty 
 
 instance (i j : Fin 3) : IsEmpty (outer i ⟶ outer j) := inferInstanceAs (IsEmpty PEmpty)
 
-/-- Between any two vertices of `TauCeti.Quiver.AffineE6` there is at most one arrow. -/
+/-- Between any two vertices of {name}`TauCeti.Quiver.AffineE6` there is at most one arrow. -/
 instance instSubsingletonHom : ∀ a b : AffineE6, Subsingleton (a ⟶ b)
   | .outer _, .inner _ => inferInstanceAs (Subsingleton (PLift _))
   | .inner _, .center => inferInstance
@@ -168,7 +182,7 @@ private theorem height_lt : ∀ ⦃a b : AffineE6⦄, (a ⟶ b) → height b < h
   | .outer _, .center, e => isEmptyElim e
   | .outer _, .outer _, e => isEmptyElim e
 
-/-- The arrows out of a vertex of `TauCeti.Quiver.AffineE6` all share their target. -/
+/-- The arrows out of a vertex of {name}`TauCeti.Quiver.AffineE6` all share their target. -/
 private theorem eq_of_hom_of_hom ⦃a b b' : AffineE6⦄ (e : a ⟶ b) (e' : a ⟶ b') : b = b' := by
   cases a <;> cases b <;> cases b' <;> first
     | rfl
@@ -176,12 +190,14 @@ private theorem eq_of_hom_of_hom ⦃a b b' : AffineE6⦄ (e : a ⟶ b) (e' : a �
     | exact isEmptyElim e'
     | exact congrArg inner (e.down.symm.trans e'.down)
 
-/-- **The underlying graph of `TauCeti.Quiver.AffineE6` is acyclic**, so it is the tree `E₆~`. -/
+/-- *The underlying graph of {name}`TauCeti.Quiver.AffineE6` is acyclic*, so it is the tree
+$`\tilde{E}_6`.
+-/
 theorem isAcyclic_underlyingGraph : (underlyingGraph AffineE6).IsAcyclic :=
   isAcyclic_underlyingGraph_of_lt height (fun _ _ e _ ↦ height_lt e)
     fun _ _ _ e e' _ _ ↦ eq_of_hom_of_hom e e'
 
-/-- Two vertices of `TauCeti.Quiver.AffineE6` are joined by at most one arrow, counted in both
+/-- Two vertices of {name}`TauCeti.Quiver.AffineE6` are joined by at most one arrow, counted in both
 directions. -/
 theorem subsingleton_hom_sum (a b : AffineE6) : Subsingleton ((a ⟶ b) ⊕ (b ⟶ a)) :=
   subsingleton_hom_sum_of_lt height a b (height_lt (a := a) (b := b))

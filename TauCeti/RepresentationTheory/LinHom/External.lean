@@ -7,27 +7,31 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.External
 import all TauCeti.RepresentationTheory.LinHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External Hom representations
 
-`Representation.externalLinHom ρ σ` is the representation of `G × H` on `Hom(V, W)`
-in which the first group acts on the domain and the second on the codomain:
-`(g, h) • f = σ(h) ∘ f ∘ ρ(g⁻¹)`.
+{forward}`Representation.externalLinHom` of $`\rho` and $`\sigma` is the representation of
+$`G \times H` on $`\operatorname{Hom}(V, W)` in which the first group acts on the domain and
+the second on the codomain: $`(g, h) \cdot f = \sigma(h) \circ f \circ \rho(g^{-1})`.
 
-For a finite projective domain, `Representation.externalDualTensorHom` identifies this
-representation with `ρ.dual.externalTensor σ`. Its inverse has the usual basis expansion,
-and the comparison is contravariantly natural in the domain and covariantly natural in the
-codomain. This realizes the operator blocks in two-sided Fourier decompositions without
-choosing bases for the representations.
+For a finite projective domain, {forward}`Representation.externalDualTensorHom` identifies this
+representation with the external tensor product ({name}`Representation.externalTensor`) of
+the dual ({name}`Representation.dual`) of $`\rho` with $`\sigma`. Its inverse has the usual
+basis expansion, and the comparison is contravariantly natural in the domain and covariantly
+natural in the codomain. This realizes the operator blocks in two-sided Fourier decompositions
+without choosing bases for the representations.
 
-The construction consumes Mathlib's `Representation.linHom` on the two projection
+The construction consumes Mathlib's {name}`Representation.linHom` on the two projection
 pullbacks, and the contraction comparison consumes
-`Representation.Equiv.dualTensorHomOfProjective`.
+{name}`Representation.Equiv.dualTensorHomOfProjective`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Exercises 1.2 and 2.36.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Exercises 1.2 and 2.36.
 -/
 
 public section
@@ -153,7 +157,7 @@ variable {k G H V W : Type*} [Field k] [Group G] [Group H]
   [AddCommGroup V] [Module k V] [FiniteDimensional k V]
   [AddCommGroup W] [Module k W] [FiniteDimensional k W]
 
-/-- The external Hom character in domain-first order is `χ_ρ(g⁻¹) χ_σ(h)`. -/
+/-- The external Hom character in domain-first order is $`\chi_{\rho}(g^{-1}) \chi_{\sigma}(h)`. -/
 @[simp]
 theorem char_externalLinHom (ρ : Representation k G V) (σ : Representation k H W)
     (p : G × H) :

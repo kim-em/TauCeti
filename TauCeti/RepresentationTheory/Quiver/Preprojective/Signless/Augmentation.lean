@@ -11,20 +11,22 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.PathsInto
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Grading
 
+set_option doc.verso true
+
 /-!
 # The augmentation endpoint of the signless preprojective Koszul complex
 
 The signless relation ideal lies in the square of the arrow ideal, so over a nontrivial ring the
 vertex idempotents and the arrows survive in the signless preprojective algebra. The signless
-preprojective algebra augments onto the product of the coefficient rings at its
-vertices. In the right vertex projective `e_v Π`, the kernel of the vertex coefficient is
-exactly the image of the incoming-arrow map `(z_b) ↦ ∑ b z_b`. Every scalar occurs as a vertex
-coefficient, so the cokernel of this map is one copy of the coefficient ring, not an unspecified
-quotient. These statements complete the augmentation endpoint of the signless Koszul complex.
-They work over every commutative ring, also for non-bipartite doubled graphs and in
-characteristic two. The positive path-degree characterization below identifies the same
-arrow image in a finite quiver with reversal. Injectivity at the left endpoint still
-requires the non-backtracking hypothesis from the signless Koszul complex.
+preprojective algebra augments onto the product of the coefficient rings at its vertices. In the
+right vertex projective $`e_v \Pi`, the kernel of the vertex coefficient is exactly the image of the
+incoming-arrow map $`(z_b) \mapsto \sum_b b \, z_b`. Every scalar occurs as a vertex coefficient, so
+the cokernel of this map is one copy of the coefficient ring, not an unspecified quotient. These
+statements complete the augmentation endpoint of the signless Koszul complex. They work over every
+commutative ring, also for non-bipartite doubled graphs and in characteristic two. The positive
+path-degree characterization below identifies the same arrow image in a finite quiver with reversal.
+Injectivity at the left endpoint still requires the non-backtracking hypothesis from the signless
+Koszul complex.
 
 For a connected simple graph with at least three vertices, the signless algebra is the
 quadratic dual of its zigzag algebra, whereas it need not be the signed preprojective algebra
@@ -32,9 +34,9 @@ on a non-bipartite graph. No signed/signless comparison is used here.
 
 ## References
 
-* S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+* S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
   for the signless quadratic dual.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_,
   Sections 2 and 3, for the vertex Koszul complex.
 -/
 
@@ -83,7 +85,7 @@ theorem signlessPreprojectiveIdeal_le_arrowIdeal :
     (signlessPreprojectiveIdeal k R).asIdeal ≤ arrowIdeal k R :=
   (signlessPreprojectiveIdeal_le_arrowIdeal_sq k).trans (Ideal.pow_le_self two_ne_zero)
 
-/-- **Vertex idempotents survive in the signless preprojective algebra** over a nontrivial ring:
+/-- *Vertex idempotents survive in the signless preprojective algebra* over a nontrivial ring:
 the relation ideal lies in the arrow ideal, which contains no vertex idempotent. -/
 theorem signlessPreprojectiveMk_vertexIdempotent_ne_zero [Nontrivial k] (i : R) :
     π (vertexIdempotent k i) ≠ 0 := by
@@ -91,7 +93,7 @@ theorem signlessPreprojectiveMk_vertexIdempotent_ne_zero [Nontrivial k] (i : R) 
   exact fun h => vertexIdempotent_notMem_arrowIdeal (k := k) _
     (signlessPreprojectiveIdeal_le_arrowIdeal k h)
 
-/-- **Arrows survive in the signless preprojective algebra** over a nontrivial ring: the relation
+/-- *Arrows survive in the signless preprojective algebra* over a nontrivial ring: the relation
 ideal lies in the square of the arrow ideal, which contains no path of length one. -/
 theorem signlessPreprojectiveMk_ofArrow_ne_zero [Nontrivial k] {i j : R} (b : i ⟶ j) :
     π (ofArrow b) ≠ 0 := by
@@ -146,7 +148,7 @@ theorem signlessPreprojectiveAugmentation_surjective :
     Function.Surjective (signlessPreprojectiveAugmentation (R := R) k) :=
   quotientTrivialCoeff_surjective (signlessPreprojectiveIdeal_le_arrowIdeal k)
 
-/-- On the right vertex projective `e_v Π`, only the coefficient at `v` can be nonzero. -/
+/-- On the right vertex projective $`e_v \Pi`, only the coefficient at {lean}`v` can be nonzero. -/
 theorem signlessPreprojectiveAugmentation_eq_single [DecidableEq R] (v : R) {x : Π}
     (hx : π (vertexIdempotent k v) * x = x) :
     signlessPreprojectiveAugmentation k x =
@@ -158,9 +160,9 @@ theorem signlessPreprojectiveAugmentation_eq_single [DecidableEq R] (v : R) {x :
 
 end Finite
 
-/-- Exactness at the augmentation endpoint of the signless vertex Koszul complex:
-`x ∈ e_v Π` has vertex coefficient zero exactly when `x = ∑ b z_b` with `z_b ∈ e_i Π`.
-This holds without a non-backtracking choice or a bipartiteness hypothesis. -/
+/-- Exactness at the augmentation endpoint of the signless vertex Koszul complex: $`x \in e_v \Pi`
+has vertex coefficient zero exactly when $`x = \sum_b b \, z_b` with $`z_b \in e_i \Pi`. This holds
+without a non-backtracking choice or a bipartiteness hypothesis. -/
 theorem signlessPreprojectiveAugmentation_apply_eq_zero_iff_exists_eq_sum
     [Fintype R] (v : R) {x : Π}
     (hx : π (vertexIdempotent k v) * x = x) :

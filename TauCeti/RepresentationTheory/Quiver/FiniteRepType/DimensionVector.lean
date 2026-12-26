@@ -7,34 +7,38 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Basic
 public import TauCeti.RepresentationTheory.Quiver.Representation.DimensionVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension vectors of isomorphism classes of indecomposables
 
 The dimension vector is constant on isomorphism classes, so it descends to the skeleton of the
-finite-dimensional indecomposable representations as `TauCeti.isoClassDimVector`. This file gives
-the generic map and its computation rules; results requiring a positive definite Tits form live in
-`TauCeti.RepresentationTheory.Quiver.FiniteRepType.PosDef`.
+finite-dimensional indecomposable representations as {forward}`TauCeti.isoClassDimVector`. This file
+gives the generic map and its computation rules; results requiring a positive definite Tits form
+live in {module -checked}`TauCeti.RepresentationTheory.Quiver.FiniteRepType.PosDef`.
 
 ## Main definitions
 
-* `TauCeti.isoClassDimVector`: the dimension vector of an isomorphism class of finite-dimensional
-  indecomposable representations, as an integer vector.
+* {forward}`TauCeti.isoClassDimVector`: the dimension vector of an isomorphism class of
+  finite-dimensional indecomposable representations, as an integer vector.
 
 ## Main results
 
-* `TauCeti.isoClassDimVector_toSkeleton`: the map sends the class of a representation to that
-  representation's dimension vector.
-* `TauCeti.isoClassDimVector_nonneg`: the resulting integer vector is nonnegative.
+* {forward}`TauCeti.isoClassDimVector_toSkeleton`: the map sends the class of a representation to
+  that representation's dimension vector.
+* {forward}`TauCeti.isoClassDimVector_nonneg`: the resulting integer vector is nonnegative.
 
 ## Implementation notes
 
-`TauCeti.isoClassDimVector` reads its representation through `CategoryTheory.fromSkeleton` rather
-than by a quotient lift. The skeleton is a quotient by definition, but that definition is not part
-of its interface; `CategoryTheory.toSkeleton_fromSkeleton_obj` returns the chosen representative to
-its own class, which is all a map out of the skeleton needs.
+{forward}`TauCeti.isoClassDimVector` reads its representation through
+{name}`CategoryTheory.fromSkeleton` rather than by a quotient lift. The skeleton is a quotient by
+definition, but that definition is not part of its interface;
+{name}`CategoryTheory.toSkeleton_fromSkeleton_obj` returns the chosen representative to its own
+class, which is all a map out of the skeleton needs.
 
-The vertex spaces remain in `max v w x`, matching the universe in which the reflection functors
+The vertex spaces remain in $`\max(v, w, x)`, matching the universe in which the reflection functors
 produce them and preserving the common API used by the finite-representation-type results.
 -/
 
@@ -48,12 +52,12 @@ universe u v w x
 
 variable {k : Type u} {V : Type v} [Field k] [Quiver.{w} V]
 
-/-- **The dimension vector of an isomorphism class of finite-dimensional indecomposable
-representations**, as a vector of integers, the shape in which the Tits form reads it.
+/-- *The dimension vector of an isomorphism class of finite-dimensional indecomposable
+representations*, as a vector of integers, the shape in which the Tits form reads it.
 
-It is computed on a class by `TauCeti.isoClassDimVector_toSkeleton`; the chosen representative of
-the class, supplied by `CategoryTheory.fromSkeleton`, is isomorphic to any other, and the dimension
-vector does not see the difference. -/
+It is computed on a class by {forward}`TauCeti.isoClassDimVector_toSkeleton`; the chosen
+representative of the class, supplied by {name}`CategoryTheory.fromSkeleton`, is isomorphic to any
+other, and the dimension vector does not see the difference. -/
 noncomputable def isoClassDimVector
     (X : Skeleton (ObjectProperty.FullSubcategory
       (fun M : QuiverRep.{u, v, w, max v w x} k V ↦ IsFinDim k V M ∧ Indecomposable M))) :
@@ -61,7 +65,7 @@ noncomputable def isoClassDimVector
   fun j ↦ (dimVector ((fromSkeleton _).obj X).obj j : ℤ)
 
 /-- The dimension vector of a class is read off the representative that
-`CategoryTheory.fromSkeleton` chooses. -/
+{name}`CategoryTheory.fromSkeleton` chooses. -/
 @[simp]
 theorem isoClassDimVector_apply
     (X : Skeleton (ObjectProperty.FullSubcategory
@@ -72,7 +76,7 @@ theorem isoClassDimVector_apply
   -- would force `TauCeti.isoClassDimVector` to be `@[expose]`.
   (rfl)
 
-/-- **The dimension vector of a class is the dimension vector of any of its members.** -/
+/-- *The dimension vector of a class is the dimension vector of any of its members.* -/
 @[simp]
 theorem isoClassDimVector_toSkeleton (M : QuiverRep.{u, v, w, max v w x} k V)
     (hfd : ∀ j, FiniteDimensional k (M.obj j)) (hM : Indecomposable M) :

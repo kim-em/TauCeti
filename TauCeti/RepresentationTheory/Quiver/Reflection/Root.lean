@@ -8,63 +8,67 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.TitsForm
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Composite
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension vector of an indecomposable representation is a root
 
-Let `Q` be a finite quiver whose Tits form is positive definite, the numerical side of the ADE
+Let $`Q` be a finite quiver whose Tits form is positive definite, the numerical side of the ADE
 condition in Gabriel's theorem. This file proves that every finite-dimensional indecomposable
-representation `M` of `Q` satisfies `q(dim M) = 1`, so that its dimension vector is a root of the
-Tits form (`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`).
+representation $`M` of $`Q` satisfies $`q(\dim M) = 1`, so that its dimension vector is a root of
+the Tits form ({forward}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`).
 
-This is the half of the Gabriel correspondence saying that the dimension vector of an
-indecomposable *is* a positive root: `dim M` is nonnegative by construction and nonzero by
-`TauCeti.dimVector_ne_zero_of_indecomposable`, and the theorem below supplies `q(dim M) = 1`.
+This is the half of the Gabriel correspondence saying that the dimension vector of an indecomposable
+_is_ a positive root: $`\dim M` is nonnegative by construction and nonzero by
+{name}`TauCeti.dimVector_ne_zero_of_indecomposable`, and the theorem below supplies
+$`q(\dim M) = 1`.
 
 ## The argument
 
-The Bernstein-Gelfand-Ponomarev induction runs the Coxeter functor `C⁺` at `M`. A pass either
+The Bernstein-Gelfand-Ponomarev induction runs the Coxeter functor $`C^+` at $`M`. A pass either
 carries an indecomposable to an indecomposable and applies the Coxeter transformation to its
 dimension vector, or annihilates it
-(`TauCeti.indecomposable_and_dimVector_coxeterFunctor_or_isZero`). Dimension vectors are
-nonnegative, and `TauCeti.exists_vertexPreReflectionList_pow_apply_neg` forbids a nonzero
+({name}`TauCeti.indecomposable_and_dimVector_coxeterFunctor_or_isZero`). Dimension vectors are
+nonnegative, and {name}`TauCeti.exists_vertexPreReflectionList_pow_apply_neg` forbids a nonzero
 nonnegative vector from surviving every iterate of the Coxeter transformation, so some pass must
-annihilate `M`: this is `TauCeti.exists_isZero_coxeterFunctor_iterate`, that every
-finite-dimensional indecomposable is killed by a power of `C⁺`.
+annihilate $`M`: this is {forward}`TauCeti.exists_isZero_coxeterFunctor_iterate`, that every
+finite-dimensional indecomposable is killed by a power of $`C^+`.
 
 The Tits form is unchanged by each pass, so it suffices to compute it at the last surviving
-representation, that is, at an indecomposable the Coxeter functor annihilates. Such a
-representation is caught by a single stage of the pass, and
-`TauCeti.titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList` reads the answer off there:
-the stage that annihilates finds the representation concentrated at its own sink `i`, hence a line
-there, so its dimension vector is the simple `αᵢ`, of Tits norm `1`; every earlier stage only
-applies a simple reflection, which preserves the Tits form, as does the reflection of the quiver
-itself.
+representation, that is, at an indecomposable the Coxeter functor annihilates. Such a representation
+is caught by a single stage of the pass, and
+{forward}`TauCeti.titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList` reads the answer off
+there: the stage that annihilates finds the representation concentrated at its own sink $`i`, hence
+a line there, so its dimension vector is the simple $`\alpha_i`, of Tits norm $`1`; every earlier
+stage only applies a simple reflection, which preserves the Tits form, as does the reflection of the
+quiver itself.
 
 ## Main results
 
-* `TauCeti.titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList`: a finite-dimensional
+* {forward}`TauCeti.titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList`: a finite-dimensional
   indecomposable representation annihilated by a composite of reflection functors has a dimension
   vector of Tits norm one.
-* `TauCeti.exists_isZero_coxeterFunctor_iterate`: a positive definite Tits form forces a power of
-  the Coxeter functor to annihilate every finite-dimensional indecomposable representation.
-* `TauCeti.titsForm_dimVector_eq_one_of_indecomposable`: **the dimension vector of a
-  finite-dimensional indecomposable representation is a root of the Tits form**. The
+* {forward}`TauCeti.exists_isZero_coxeterFunctor_iterate`: a positive definite Tits form forces a
+  power of the Coxeter functor to annihilate every finite-dimensional indecomposable representation.
+* {forward}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`: *the dimension vector of a
+  finite-dimensional indecomposable representation is a root of the Tits form*. The
   sink-admissible ordering the proof runs along is chosen internally, since a positive definite
   Tits form forces acyclicity.
 
 ## Implementation notes
 
-As in `TauCeti.coxeterFunctor` and `TauCeti.exists_vertexPreReflectionList_pow_apply_neg`, the
-sink-admissible ordering is an explicit argument of the supporting results rather than a chosen
-one: the Coxeter functor and the transformation it realizes both depend on the ordering. Every
-finite acyclic quiver has one, by `TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`; the final
-theorem chooses one itself.
+As in {name}`TauCeti.coxeterFunctor` and
+{name}`TauCeti.exists_vertexPreReflectionList_pow_apply_neg`, the sink-admissible ordering is an
+explicit argument of the supporting results rather than a chosen one: the Coxeter functor and the
+transformation it realizes both depend on the ordering. Every finite acyclic quiver has one, by
+{name}`TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`; the final theorem chooses one itself.
 
-For the indecomposable *projectives* over an acyclic quiver the same Tits value is computed
+For the indecomposable _projectives_ over an acyclic quiver the same Tits value is computed
 directly, and without positive definiteness, by
-`TauCeti.titsForm_dimVector_indecProjRep_of_isAcyclic`; the theorems here reach every
-indecomposable, at the price of that hypothesis.
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.Projective.Acyclic")}`TauCeti.titsForm_dimVector_indecProjRep_of_isAcyclic`;
+the theorems here reach every indecomposable, at the price of that hypothesis.
 
 ## References
 
@@ -87,16 +91,16 @@ variable {k : Type u} {V : Type v} [fld : Field k] [fV : Fintype V]
 
 /-! ### The stage that annihilates an indecomposable representation -/
 
-/-- **A finite-dimensional indecomposable representation annihilated by a composite of reflection
-functors has a dimension vector of Tits norm one.**
+/-- *A finite-dimensional indecomposable representation annihilated by a composite of reflection
+functors has a dimension vector of Tits norm one.*
 
-The induction is on the list of sinks. A stage that does not meet the vertex simple at its own
-sink preserves indecomposability and reflects the dimension vector, and neither reflecting the
-quiver (`TauCeti.titsForm_reflect`) nor reflecting the dimension vector
-(`TauCeti.titsForm_vertexPreReflection`) changes the Tits form. The stage that does meet it finds
-the representation concentrated at that sink, hence a line there
-(`TauCeti.exists_ne_zero_span_eq_top_of_forall_subsingleton`), so its dimension vector is the
-simple `αᵢ`, whose Tits norm is one because a sink carries no loop. -/
+The induction is on the list of sinks. A stage that does not meet the vertex simple at its own sink
+preserves indecomposability and reflects the dimension vector, and neither reflecting the quiver
+({name}`TauCeti.titsForm_reflect`) nor reflecting the dimension vector
+({name}`TauCeti.titsForm_vertexPreReflection`) changes the Tits form. The stage that does meet it
+finds the representation concentrated at that sink, hence a line there
+({name}`TauCeti.exists_ne_zero_span_eq_top_of_forall_subsingleton`), so its dimension vector is the
+simple $`\alpha_i`, whose Tits norm is one because a sink carries no loop. -/
 theorem titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList :
     ∀ (l : List V) (q : _root_.Quiver.{w} V)
       (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
@@ -148,12 +152,12 @@ theorem titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList :
 
 /-! ### Every indecomposable representation is annihilated by a power of the Coxeter functor -/
 
-/-- **A power of the Coxeter functor annihilates every finite-dimensional indecomposable
-representation** of a quiver with positive definite Tits form.
+/-- *A power of the Coxeter functor annihilates every finite-dimensional indecomposable
+representation* of a quiver with positive definite Tits form.
 
 Were the iterates all nonzero they would all be indecomposable, with dimension vectors the
-successive Coxeter transforms of `dim M`; those are nonnegative, which
-`TauCeti.exists_vertexPreReflectionList_pow_apply_neg` forbids for a nonzero vector. -/
+successive Coxeter transforms of $`\dim M`; those are nonnegative, which
+{name}`TauCeti.exists_vertexPreReflectionList_pow_apply_neg` forbids for a nonzero vector. -/
 theorem exists_isZero_coxeterFunctor_iterate (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b)) {l : List V} (hnd : l.Nodup)
     (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l)
@@ -207,9 +211,9 @@ theorem exists_isZero_coxeterFunctor_iterate (q : _root_.Quiver.{w} V)
 /-! ### The dimension vector of an indecomposable is a root -/
 
 /-- The Tits form is unchanged by a pass of the Coxeter functor that does not annihilate the
-representation (`TauCeti.titsForm_dimVector_coxeterFunctor_obj`), so it may be computed at the last
-surviving representation, which `TauCeti.titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList`
-reads off. -/
+representation ({name}`TauCeti.titsForm_dimVector_coxeterFunctor_obj`), so it may be computed at the
+last surviving representation, which
+{name}`TauCeti.titsForm_dimVector_eq_one_of_isZero_reflectionFunctorList` reads off. -/
 private theorem titsForm_dimVector_eq_one_of_isZero_iterate (q : _root_.Quiver.{w} V)
     (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
     {l : List V} (hnd : l.Nodup) (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l) :
@@ -237,14 +241,14 @@ private theorem titsForm_dimVector_eq_one_of_isZero_iterate (q : _root_.Quiver.{
         ((isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj
           q hq hnd hall hl M).mp h0)
 
-/-- **The dimension vector of a finite-dimensional indecomposable representation of a quiver with
-positive definite Tits form is a root.** For a quiver with positive definite Tits form -- the
+/-- *The dimension vector of a finite-dimensional indecomposable representation of a quiver with
+positive definite Tits form is a root.* For a quiver with positive definite Tits form -- the
 numerical form of the ADE condition -- an indecomposable representation with finite-dimensional
-vertex spaces has `q(dim M) = 1`. Since a dimension vector is nonnegative, and is nonzero because an
-indecomposable is not the zero object, `dim M` is a *positive* root.
+vertex spaces has $`q(\dim M) = 1`. Since a dimension vector is nonnegative, and is nonzero because
+an indecomposable is not the zero object, $`\dim M` is a _positive_ root.
 
 This is the half of Gabriel's correspondence that produces a positive root from an
-indecomposable; the nonvanishing half is `TauCeti.dimVector_ne_zero_of_indecomposable`. -/
+indecomposable; the nonvanishing half is {name}`TauCeti.dimVector_ne_zero_of_indecomposable`. -/
 theorem titsForm_dimVector_eq_one_of_indecomposable [q : _root_.Quiver.{w} V]
     [hq : ∀ a b : V, Fintype (a ⟶ b)] (hpd : (titsForm V).PosDef)
     (M : QuiverRep.{u, v, w, max v w x} k V) (hM : Indecomposable M)

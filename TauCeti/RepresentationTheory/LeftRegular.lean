@@ -16,40 +16,44 @@ set_option doc.verso true
 /-!
 # The regular representation restricted along a homomorphism
 
-Let `p : M →* N` be a homomorphism of monoids and $`T : I \to N` a transversal of the image of $`p`,
-in the sense that every element of $`N` is uniquely $`p(m) \cdot T(i)`. Restricting the left regular
-representation of $`N` on $`k[N]` along $`p` gives a representation of $`M` that is free on $`I`:
-$`N` is the disjoint union of the sets `p(M) T i`, on each of which $`M` acts simply transitively by
-left multiplication through $`p` ({forward}`Representation.freeEquivLeftRegularCompOfBijective`).
-The generator $`i` corresponds to the monomial at `T i`
-({forward}`Representation.freeEquivLeftRegularCompOfBijective_single`). Consequently an
-$`M`-equivariant linear map out of $`k[N]` is the same as a family of vectors indexed by $`I`, its
-values at the monomials `T i` ({forward}`Representation.leftRegularCompMapEquivOfBijective`):
+Let a monoid homomorphism $`p` from $`M` to $`N` be a homomorphism of monoids and $`T : I \to N` a
+transversal of the image of $`p`, in the sense that every element of $`N` is uniquely
+$`p(m) \cdot T(i)`. Restricting the left regular representation of $`N` on $`k[N]` along $`p` gives
+a representation of $`M` that is free on $`I`: $`N` is the disjoint union of the sets
+$`p(M)\, T(i)`, on each of which $`M` acts simply transitively by left multiplication through $`p`
+({forward}`Representation.freeEquivLeftRegularCompOfBijective`). The generator $`i` corresponds to
+the monomial at $`T(i)` ({forward}`Representation.freeEquivLeftRegularCompOfBijective_single`).
+Consequently an $`M`-equivariant linear map out of $`k[N]` is the same as a family of vectors
+indexed by $`I`, its values at the monomials $`T(i)`
+({forward}`Representation.leftRegularCompMapEquivOfBijective`):
 $`\operatorname{Hom}_{k[M]}(k[N], V) \simeq (I \to V)`.
 
 Two transversals are used:
 
-* *Cosets.* For an injective homomorphism of groups $`p`, the inverses `q.out⁻¹` of the chosen
-  representatives of the cosets $`q` of `N ⧸ p.range` ({name}`MonoidHom.bijective_mul_out_inv`), so
-  `(leftRegular k N).comp p` is the free representation of $`M` on `N ⧸ p.range`
+* *Cosets.* For an injective homomorphism of groups $`p`, the inverses $`\operatorname{out}(q)^{-1}`
+  of the chosen representatives of the cosets $`q` of $`N ⧸ \operatorname{range}(p)`
+  ({name}`MonoidHom.bijective_mul_out_inv`), so the left regular representation over $`k` of $`N`
+  restricted along $`p` is the free representation of $`M` on $`N ⧸ \operatorname{range}(p)`
   ({forward}`Representation.freeEquivLeftRegularComp`). This is the representation-theoretic form of
-  `TauCeti.MonoidAlgebra.basisCosets`.
+  {name (scope := "TauCeti.Algebra.MonoidAlgebra.CosetBasis")}`TauCeti.MonoidAlgebra.basisCosets`.
 * *Powers.* For $`M \cong \mathbb{Z} \cong N` and $`p` multiplying the integers by $`d \ne 0`, the
   powers $`t^i`, $`0 \le i < |d|`, of the generator $`t` of $`N`
-  ({name}`MonoidHom.bijective_mul_symm_ofAdd`): every integer is uniquely `d k + i`. So
+  ({name}`MonoidHom.bijective_mul_symm_ofAdd`): every integer is uniquely $`d k + i`. So
   $`k[t, t^{-1}]` over itself through $`t \mapsto t^d` is free with basis
   $`1, t, \ldots, t^{|d| - 1}` ({forward}`Representation.freeEquivLeftRegularCompOfZPowers`).
 
 ## Main definitions
 
 * {forward}`Representation.freeEquivLeftRegularCompOfBijective`: the regular representation of $`N`
-  restricted along `p : M →* N` is free on any transversal of the image of $`p`.
+  restricted along a monoid homomorphism $`p` from $`M` to $`N` is free on any transversal of the
+  image of $`p`.
 * {forward}`Representation.leftRegularCompMapEquivOfBijective`: an equivariant map out of the
   restricted regular representation is the family of its values on a transversal.
 * {forward}`Representation.freeEquivLeftRegularComp`: the regular representation of $`N` restricted
-  along an injective `p : M →* N` is the free representation of $`M` on the cosets of `p.range`.
+  along an injective a monoid homomorphism $`p` from $`M` to $`N` is the free representation of $`M`
+  on the cosets of $`\operatorname{range}(p)`.
 * {forward}`Representation.freeEquivLeftRegularCompOfZPowers`: the regular representation of
-  $`\mathbb{Z}` restricted along multiplication by $`d \ne 0` is free on `Fin |d|`.
+  $`\mathbb{Z}` restricted along multiplication by $`d \ne 0` is free on {name}`Fin` $`|d|`.
 -/
 
 public section
@@ -70,7 +74,8 @@ variable [Monoid M] [Monoid N]
 image.* For {lean}`p : M →* N` and $`T : I \to N` such that every element of {lean}`N` is uniquely
 $`p(m) \cdot T(i)`, the left regular representation of {lean}`N` restricted to {lean}`M` along
 {lean}`p` is the free representation of {lean}`M` on {lean}`I`. The generator
-`single i (single m r)` corresponds to the monomial `single (p m * T i) r`
+$`\operatorname{single}(i, \operatorname{single}(m, r))` corresponds to the monomial
+$`\operatorname{single}(p(m) \cdot T(i), r)`
 ({forward}`Representation.freeEquivLeftRegularCompOfBijective_single`). -/
 def freeEquivLeftRegularCompOfBijective (p : M →* N) (T : I → N)
     (hT : Function.Bijective fun im : Σ _ : I, M ↦ p im.2 * T im.1) :
@@ -91,8 +96,8 @@ theorem freeEquivLeftRegularCompOfBijective_single (p : M →* N) (T : I → N)
 /-- *$`k[t, t^{-1}]` over itself through $`t \mapsto t^d` is free with basis
 $`1, t, \ldots, t^{|d| - 1}`*: for {lean}`ψ : M →* N` multiplying the integers by $`d \ne 0` under
 $`M \cong \mathbb{Z} \cong N`, the regular representation of {lean}`N` restricted along {lean}`ψ` is
-the free representation of {lean}`M` on `Fin |d|`, the generator $`i` corresponding to the monomial
-at $`t^i`, for $`t` the element of {lean}`N` corresponding to $`1`
+the free representation of {lean}`M` on {lean}`Fin d.natAbs`, the generator $`i` corresponding to
+the monomial at $`t^i`, for $`t` the element of {lean}`N` corresponding to $`1`
 ({forward}`Representation.freeEquivLeftRegularCompOfZPowers_single`). -/
 def freeEquivLeftRegularCompOfZPowers (ψ : M →* N) (WM : M ≃* Multiplicative ℤ)
     (WN : N ≃* Multiplicative ℤ) {d : ℤ} (hd : d ≠ 0)
@@ -101,8 +106,9 @@ def freeEquivLeftRegularCompOfZPowers (ψ : M →* N) (WM : M ≃* Multiplicativ
   freeEquivLeftRegularCompOfBijective k ψ (fun i ↦ WN.symm (.ofAdd (i : ℤ)))
     (ψ.bijective_mul_symm_ofAdd WM WN hd hψ)
 
-/-- The generator {lean}`single i (single m r)` of the free representation on `Fin |d|` corresponds
-to the monomial `single (ψ m * tⁱ) r`, for $`t` the element of {lean}`N` corresponding to $`1`. -/
+/-- The generator {lean}`single i (single m r)` of the free representation on {lean}`Fin d.natAbs`
+corresponds to the monomial $`\operatorname{single}(\psi(m) \cdot t^i, r)`, for $`t` the element of
+{lean}`N` corresponding to $`1`. -/
 @[simp]
 theorem freeEquivLeftRegularCompOfZPowers_single (ψ : M →* N) (WM : M ≃* Multiplicative ℤ)
     (WN : N ≃* Multiplicative ℤ) {d : ℤ} (hd : d ≠ 0)
@@ -118,10 +124,10 @@ variable {V : Type*} [AddCommMonoid V] [Module k V] (σ : Representation k M V)
 /-- *Equivariant maps out of the restricted regular representation are families on a transversal.*
 For {lean}`p : M →* N` and $`T : I \to N` such that every element of {lean}`N` is uniquely
 $`p(m) \cdot T(i)`, an {lean}`M`-equivariant linear map $`F : k[N] \to V` is determined by its
-values `F [T i]`, and these values are arbitrary: $`F \mapsto (F [T i])_i` is a linear equivalence
-$`\operatorname{Hom}_{k[M]}(k[N], V) \simeq (I \to V)`
+values $`F([T(i)])`, and these values are arbitrary: $`F \mapsto (F [T i])_i` is a linear
+equivalence $`\operatorname{Hom}_{k[M]}(k[N], V) \simeq (I \to V)`
 ({forward}`Representation.leftRegularCompMapEquivOfBijective_apply`). The inverse sends $`v` to the
-map with `[p m * T i] ↦ σ m (v i)`
+map with $`[p(m) \cdot T(i)] \mapsto \sigma(m)(v(i))`
 ({forward}`Representation.leftRegularCompMapEquivOfBijective_symm_single`). It is the free
 description {name}`Representation.freeEquivLeftRegularCompOfBijective` followed by the universal
 property of the free representation, {name}`Representation.freeLiftLEquiv`. -/
@@ -164,8 +170,9 @@ variable [Group M] [Group N]
 /-- *The regular representation restricted along an injective homomorphism is free on the cosets.*
 For an injective {lean}`p : M →* N`, the left regular representation of {lean}`N` restricted to
 {lean}`M` along {lean}`p` is the free representation of {lean}`M` on {lean}`N ⧸ p.range`, for the
-transversal of the inverses `q.out⁻¹` of the chosen representatives. The generator
-`single q (single m r)` corresponds to the monomial `single (p m * q.out⁻¹) r`
+transversal of the inverses {lean}`fun q : N ⧸ p.range => q.out⁻¹` of the chosen representatives.
+The generator $`\operatorname{single}(q, \operatorname{single}(m, r))` corresponds to the monomial
+$`\operatorname{single}(p(m) \cdot \operatorname{out}(q)^{-1}, r)`
 ({forward}`Representation.freeEquivLeftRegularComp_single`). -/
 def freeEquivLeftRegularComp (p : M →* N) (hp : Function.Injective p) :
     (free k M (N ⧸ p.range)).Equiv ((leftRegular k N).comp p) :=

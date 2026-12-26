@@ -12,22 +12,28 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 
+set_option doc.verso true
+
 /-!
 # Realization of the circle model on L²
 
-For every complex frequency `R`, the plane motion group acts by bounded operators on
-`L²` of the circle with Haar probability measure. Each orbit is continuous jointly in
+For every complex frequency $`R`, the plane motion group acts by bounded operators on
+$`L^2` of the circle with Haar probability measure. Each orbit is continuous jointly in
 the translation and rotation coordinates. The representation is unitary precisely for
-real `R`.
+real $`R`.
 
 The two factors in the action have different continuity properties. Translation of the
-argument is strongly continuous on `L²`, while the plane wave varies continuously in
-the uniform norm. Hölder multiplication `L∞ × L² → L²` combines these facts.
+argument is strongly continuous on $`L^2`, while the plane wave varies continuously in
+the uniform norm. Hölder multiplication $`L^\infty \times L^2 \to L^2` combines these facts.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.2, pp. 166–167, and B. Braams, *lean-SFVK*, `SFVK/MotionGroups/CircleModel.lean`.
-As in `TauCeti.SU11.exists_principalSeries`, we use `exists_multiplierRepresentation`
-and the density criterion `exists_isUnitary_multiplierAction_iff`.
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1, §4.1.2, pp.
+166–167, and B. Braams, _lean-SFVK_,
+[SFVK/MotionGroups/CircleModel.lean](https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/MotionGroups/CircleModel.lean).
+As in
+{name (scope := "TauCeti.RepresentationTheory.SU11.PrincipalSeries")}`TauCeti.SU11.exists_principalSeries`,
+we use {name (full := TauCeti.exists_multiplierRepresentation)}`exists_multiplierRepresentation` and
+the density criterion
+{name (full := TauCeti.exists_isUnitary_multiplierAction_iff)}`exists_isUnitary_multiplierAction_iff`.
 -/
 
 public noncomputable section
@@ -50,7 +56,7 @@ scoped instance : SMulInvariantMeasure (MotionGroup 2) 𝕋 σ where
     rw [funext (circleMulAction_smul g), measure_preimage_add_right]
 
 /-- A realization of the circle model agrees almost everywhere with the action on functions
-and has continuous orbit maps for the product topology in motion coordinates `(a, k)`. -/
+and has continuous orbit maps for the product topology in motion coordinates $`(a, k)`. -/
 structure IsCircleRealization (R : ℂ) (U : ContRepresentation ℂ (MotionGroup 2) H) : Prop where
   /-- The formula on representatives. -/
   ae_eq (g : MotionGroup 2) (f : H) : (U g f : 𝕋 → ℂ) =ᵐ[σ] circleAction R g f
@@ -102,7 +108,7 @@ theorem isCircleRealization_iff :
   exact (hmul.clm_apply hshift).congr fun p ↦ Lp.ext
     ((holder_circleMultiplier_ae_eq R ⟨Multiplicative.ofAdd p.1, p.2⟩ f).trans (h _ f).symm)
 
-/-- Every complex frequency gives a strongly continuous circle model on `L²`. -/
+/-- Every complex frequency gives a strongly continuous circle model on $`L^2`. -/
 theorem exists_circleRealization (R : ℂ) : ∃ U, IsCircleRealization R U := by
   simp only [isCircleRealization_iff, circleAction_eq_multiplierAction]
   refine exists_multiplierRepresentation (isMultiplierCocycle_circleMultiplier R)
@@ -162,7 +168,7 @@ theorem apply_rotation (hU : IsCircleRealization R U) (α : ℝ) (f : H) :
   rw [h, h', circleAction_apply]
   simp [sub_eq_add_neg]
 
-/-- The rotation weight of the `n`-th Fourier mode is `-n`. -/
+/-- The rotation weight of the {lean}`n`-th Fourier mode is $`-n`. -/
 theorem apply_rotation_fourierLp (hU : IsCircleRealization R U) (α : ℝ) (n : ℤ) :
     U ⟨1, planeRotation α⟩ (AddCircle.fourierLp 2 n) =
       exp (-(n * α * I)) • AddCircle.fourierLp 2 n := by

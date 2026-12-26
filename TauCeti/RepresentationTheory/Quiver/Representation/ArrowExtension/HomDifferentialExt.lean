@@ -8,21 +8,30 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Representation.ArrowExtension.Classification
 public import TauCeti.Algebra.Homology.Ext.Realization
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrow families and extension classes of quiver representations
 
-The linear map `arrowExtensionExtClass` sends each arrow family to the class of its upper
-triangular extension in `Ext¹(M,N)`. When the category of quiver representations has enough
-projectives, `homDifferentialCokerEquivExt` identifies the cokernel of `homDifferential M N` with
-`Ext¹(M,N)`. For pointwise finite-dimensional representations of a finite quiver, this comparison
-turns `eulerForm_eq_finrank_hom_sub_finrank_coker` into the Hom-minus-Ext dimension identity.
+The linear map {forward (full := TauCeti.QuiverRep.arrowExtensionExtClass)}`arrowExtensionExtClass`
+sends each arrow family to the class of its upper triangular extension in
+$`\operatorname{Ext}^1(M,N)`. When the category of quiver representations has enough projectives,
+{forward (full := TauCeti.QuiverRep.homDifferentialCokerEquivExt)}`homDifferentialCokerEquivExt`
+identifies the cokernel of $`\operatorname{homDifferential}(M, N)` with
+$`\operatorname{Ext}^1(M,N)`. For pointwise finite-dimensional representations of a finite quiver,
+this comparison turns
+{name (full := TauCeti.QuiverRep.eulerForm_eq_finrank_hom_sub_finrank_coker)}`eulerForm_eq_finrank_hom_sub_finrank_coker`
+into the Hom-minus-Ext dimension identity.
 
-The comparison builds on the classification `exists_arrowExtension_hom_fixing_ends_iff`
-and the realization theorem `ShortComplex.ShortExact.exists_extClass_eq`.
+The comparison builds on the classification
+{name (full := TauCeti.QuiverRep.exists_arrowExtension_hom_fixing_ends_iff)}`exists_arrowExtension_hom_fixing_ends_iff`
+and the realization theorem
+{name (full := CategoryTheory.ShortComplex.ShortExact.exists_extClass_eq)}`ShortComplex.ShortExact.exists_extClass_eq`.
 
-See W. Crawley-Boevey, *Lectures on Representations of Quivers*, §1, consequence (3),
-and H. Derksen and J. Weyman, *An Introduction to Quiver Representations*, Chapter 1.
+See W. Crawley-Boevey, _Lectures on Representations of Quivers_, §1, consequence (3),
+and H. Derksen and J. Weyman, _An Introduction to Quiver Representations_, Chapter 1.
 -/
 
 public section
@@ -157,10 +166,12 @@ theorem arrowExtensionExtClass_eq_iff {c d : HomArrow M N} :
 
 variable (M N) [EnoughProjectives (QuiverRep.{u, v, w, t} k Q)]
 
-/-- The Hom cokernel computes `Ext¹(M,N)` when the representation category has enough projectives.
-For a finite vertex set this is the instance `TauCeti.QuiverRep.enoughProjectives` when the path
-algebra is small in the universe of the vertex spaces; the corresponding comparison with `Ext¹`
-over the path algebra is `TauCeti.QuiverRep.homDifferentialCokerEquivModuleExt`. -/
+/-- The Hom cokernel computes $`\operatorname{Ext}^1(M,N)` when the representation category has
+enough projectives. For a finite vertex set this is the instance
+{name}`TauCeti.QuiverRep.enoughProjectives` when the path algebra is small in the universe of the
+vertex spaces; the corresponding comparison with $`\operatorname{Ext}^1` over the path algebra is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.ArrowExtension.ModuleExt")}`TauCeti.QuiverRep.homDifferentialCokerEquivModuleExt`.
+-/
 noncomputable def homDifferentialCokerEquivExt :
     (HomArrow M N ⧸ (homDifferential M N).range) ≃ₗ[k] Ext.{e} M N 1 := by
   have hk : (homDifferential M N).range ≤ (arrowExtensionExtClass M N).ker := by

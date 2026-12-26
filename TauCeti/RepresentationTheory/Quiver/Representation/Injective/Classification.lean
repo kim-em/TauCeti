@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Representation.Injective.Envelope
 public import TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of indecomposable injective quiver representations
 
 Over a finite-vertex acyclic quiver, every nonzero representation contains a vertex simple.
-Its injective envelope is the corresponding vertex injective `Iᵢ`.
+Its injective envelope is the corresponding vertex injective $`I_i`.
 If the representation is itself injective, that envelope splits into it; indecomposability then
 makes the splitting an isomorphism. Thus the vertex injectives exhaust the indecomposable
 injectives, and the vertex is unique.
 
 This identifies the injective objects excluded from the target of the Auslander–Reiten translate.
 The coefficient field is arbitrary; neither algebraic closure nor finiteness of the arrow sets is
-needed for the classification. The simple-subrepresentation result keeps the coefficient and
-quiver universes independent. The classification uses the universe of the existing embedding
-`simpleRepToIndecInjRep`, in which the coefficient field and vertex injectives lie in a common
-representation category.
+needed for the classification. The simple-subrepresentation result keeps the coefficient and quiver
+universes independent. The classification uses the universe of the existing embedding
+{forward_lean (ns := TauCeti)}`simpleRepToIndecInjRep`, in which the coefficient field and vertex
+injectives lie in a common representation category.
 
 ## References
 

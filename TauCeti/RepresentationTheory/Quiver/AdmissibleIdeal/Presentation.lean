@@ -11,60 +11,64 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.OfArrows
 public import TauCeti.RingTheory.Idempotents.Corner.RadicalLayer
 public import TauCeti.RingTheory.Morita.BasicAlgebra
 import TauCeti.RingTheory.Idempotents.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bound-quiver presentations of basic algebras
 
-Let `A` be an algebra with a nilpotent two-sided ideal `J`, a complete family of orthogonal
-idempotents `e : Q → A`, and for each arrow `a : i ⟶ j` of a quiver on `Q` an element `f a` of
-the corner `e j * A * e i`. These data define an algebra map `kQ → A` from the path algebra
-(`TauCeti.PathAlgebra.liftAlgHomOfArrows`). This file gives the two criteria that make it a
-*bound-quiver presentation*, a surjection with admissible kernel, so that `A ≃ kQ ⧸ I` with
-`I` admissible:
+Let $`A` be an algebra with a nilpotent two-sided ideal $`J`, a complete family of orthogonal
+idempotents $`e : Q \to A`, and for each arrow $`a : i \longrightarrow j` of a quiver on $`Q` an
+element $`f(a)` of the corner $`e(j) \cdot A \cdot e(i)`. These data define an algebra map
+$`kQ \to A` from the path algebra ({name}`TauCeti.PathAlgebra.liftAlgHomOfArrows`). This file gives
+the two criteria that make it a _bound-quiver presentation_, a surjection with admissible kernel, so
+that $`A \simeq kQ / I` with $`I` admissible:
 
-* it is **surjective** once the vertex idempotents span `A ⧸ J` and, for all vertices `i` and
-  `j`, the arrows `i ⟶ j` span the `(j, i)`-corner of the first layer `J ⧸ J ^ 2`;
-* its kernel is **admissible** once the arrows lie in `J`, the vertex idempotents are nonzero,
-  and the arrows `i ⟶ j` stay linearly independent in `A ⧸ J ^ 2`.
+* it is *surjective* once the vertex idempotents span $`A / J` and, for all vertices $`i` and
+  $`j`, the arrows $`i \longrightarrow j` span the $`(j, i)`-corner of the first layer $`J / J^2`;
+* its kernel is *admissible* once the arrows lie in $`J`, the vertex idempotents are nonzero,
+  and the arrows $`i \longrightarrow j` stay linearly independent in $`A / J^2`.
 
-Both conditions hold when `J` is the Jacobson radical of a finite-dimensional basic algebra over
-an algebraically closed field: the Wedderburn blocks of `A ⧸ J` are copies of the field, their
-units lift to orthogonal idempotents of `A`, and the arrows are chosen as lifts of a basis of each
-corner of `J ⧸ J ^ 2`. This is Gabriel's theorem that such an algebra is a bound quiver algebra.
+Both conditions hold when $`J` is the Jacobson radical of a finite-dimensional basic algebra over
+an algebraically closed field: the Wedderburn blocks of $`A / J` are copies of the field, their
+units lift to orthogonal idempotents of $`A`, and the arrows are chosen as lifts of a basis of each
+corner of $`J / J^2`. This is Gabriel's theorem that such an algebra is a bound quiver algebra.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.liftAlgHomOfArrows_surjective`: the generation criterion.
-* `TauCeti.PathAlgebra.isAdmissibleIdeal_ker_liftAlgHomOfArrows`: the admissibility criterion.
-* `CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`:
-  bound-quiver presentation of a split basic finite-dimensional `k`-algebra over any field `k`,
+* {forward}`TauCeti.PathAlgebra.liftAlgHomOfArrows_surjective`: the generation criterion.
+* {forward}`TauCeti.PathAlgebra.isAdmissibleIdeal_ker_liftAlgHomOfArrows`: the admissibility
+  criterion.
+* {forward}`CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`:
+  bound-quiver presentation of a split basic finite-dimensional $`k`-algebra over any field $`k`,
   recording the vertex-idempotent images, radical arrow images, and radical-layer corner arrow
   counts.
-* `TauCeti.IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`: **Gabriel's
-  presentation theorem** for a finite-dimensional basic algebra over an algebraically closed
+* {forward}`TauCeti.IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`: *Gabriel's
+  presentation theorem* for a finite-dimensional basic algebra over an algebraically closed
   field.
-* `TauCeti.exists_quiver_admissibleIdeal_morita`: **Gabriel's presentation theorem** for an
+* {forward}`TauCeti.exists_quiver_admissibleIdeal_morita`: *Gabriel's presentation theorem* for an
   arbitrary finite-dimensional algebra over an algebraically closed field, which is Morita
-  equivalent to a bound quiver algebra `kQ ⧸ I`, through its basic corner
-  (`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_isBasic_corner`).
+  equivalent to a bound quiver algebra $`kQ / I`, through its basic corner
+  ({name}`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_isBasic_corner`).
 
 ## Implementation notes
 
 The quiver built in
-`CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker` has the given
-idempotent index type `Q` as vertices, and as arrows `i ⟶ j` the indices of a basis of the
-`(j, i)`-corner of `J ⧸ J ^ 2` (lifted into an arbitrary arrow universe `t`); this is how the
-ordinary quiver of `A` is defined.
-`TauCeti.IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker` instantiates this at `t = 0`
-for the Wedderburn block idempotents and asserts only the existence of some finite quiver; the
-description of the arrow counts by `Ext¹` between simple modules is proved in
-`TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.ExtQuiver`.
+{forward}`CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker` has the
+given idempotent index type $`Q` as vertices, and as arrows $`i \longrightarrow j` the indices of a
+basis of the $`(j, i)`-corner of $`J / J^2` (lifted into an arbitrary arrow universe $`t`); this is
+how the ordinary quiver of $`A` is defined.
+{forward}`TauCeti.IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker` instantiates this at
+$`t = 0` for the Wedderburn block idempotents and asserts only the existence of some finite quiver;
+the description of the arrow counts by $`\operatorname{Ext}^1` between simple modules is proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.ExtQuiver`.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter II, §3, Theorem 3.7, and Section I.6 for the reduction to basic algebras.
-* P. Gabriel, *Indecomposable representations II*, Symposia Mathematica XI (1973), 81--104.
+* P. Gabriel, _Indecomposable representations II_, Symposia Mathematica XI (1973), 81--104.
 -/
 
 public section
@@ -88,10 +92,10 @@ section Generation
 
 variable {k : Type w} [CommSemiring k] [Algebra k A]
 
-/-- **Generation criterion for a bound-quiver presentation.** Let `J` be a nilpotent two-sided
-ideal. If the vertex idempotents span `A ⧸ J`, and for all vertices `i` and `j` the arrows
-`i ⟶ j` span the `(j, i)`-corner of the first layer `J ⧸ J ^ 2`, then the algebra map from the
-path algebra is surjective. -/
+/-- *Generation criterion for a bound-quiver presentation.* Let {lean}`J` be a nilpotent two-sided
+ideal. If the vertex idempotents span $`A / J`, and for all vertices $`i` and $`j` the arrows
+$`i \longrightarrow j` span the $`(j, i)`-corner of the first layer $`J / J^2`, then the algebra map
+from the path algebra is surjective. -/
 theorem liftAlgHomOfArrows_surjective (hJ : IsNilpotent J)
     (hquot : Submodule.span k (Set.range fun i => Ideal.Quotient.mk J (e i)) = ⊤)
     (hlayer : ∀ i j : Q, ∀ x ∈ J, Ideal.Quotient.mk (J ^ 2) (e j * x * e i) ∈
@@ -135,10 +139,10 @@ variable {k : Type w} [Field k] [Algebra k A]
 
 omit [Fintype Q] he in
 include hl hr in
-/-- The classes of the vertex idempotents and of the arrows in `A ⧸ J ^ 2` are linearly
-independent together, when the vertex idempotents are orthogonal and nonzero, the arrows lie in the
-nilpotent ideal `J`, and for all vertices `i` and `j` the classes of the arrows `i ⟶ j` are linearly
-independent. -/
+/-- The classes of the vertex idempotents and of the arrows in $`A / J^2` are linearly independent
+together, when the vertex idempotents are orthogonal and nonzero, the arrows lie in the nilpotent
+ideal {lean}`J`, and for all vertices $`i` and $`j` the classes of the arrows $`i \longrightarrow j`
+are linearly independent. -/
 private theorem linearIndependent_vertex_sum_arrow (he : OrthogonalIdempotents e)
     (hJ : IsNilpotent J) (hne : ∀ i, e i ≠ 0) (harrows : ∀ {i j : Q} (a : i ⟶ j), f a ∈ J)
     (hind : ∀ i j : Q, LinearIndependent k fun a : i ⟶ j => Ideal.Quotient.mk (J ^ 2) (f a)) :
@@ -176,10 +180,10 @@ private theorem linearIndependent_vertex_sum_arrow (he : OrthogonalIdempotents e
   exact (LinearIndependent.of_comp ψ hvert).sum_type harrowIndependent
     ((Submodule.range_ker_disjoint hvert).mono_right hψ)
 
-/-- **Admissibility criterion for a bound-quiver presentation.** Let `J` be a nilpotent two-sided
-ideal containing the arrow values, and let the vertex idempotents be nonzero. If for all vertices
-`i` and `j` the classes of the arrows `i ⟶ j` in `A ⧸ J ^ 2` are linearly independent, then the
-kernel of the algebra map from the path algebra is admissible. -/
+/-- *Admissibility criterion for a bound-quiver presentation.* Let {lean}`J` be a nilpotent
+two-sided ideal containing the arrow values, and let the vertex idempotents be nonzero. If for all
+vertices $`i` and $`j` the classes of the arrows $`i \longrightarrow j` in $`A / J^2` are linearly
+independent, then the kernel of the algebra map from the path algebra is admissible. -/
 theorem isAdmissibleIdeal_ker_liftAlgHomOfArrows (hJ : IsNilpotent J) (hne : ∀ i, e i ≠ 0)
     (harrows : ∀ {i j : Q} (a : i ⟶ j), f a ∈ J)
     (hind : ∀ i j : Q, LinearIndependent k fun a : i ⟶ j => Ideal.Quotient.mk (J ^ 2) (f a)) :
@@ -195,12 +199,13 @@ end Admissible
 end PathAlgebra
 
 universe t in
-/-- **Bound-quiver presentation of a split basic finite-dimensional algebra.** Given a
-finite-dimensional `k`-algebra `A` over an arbitrary field `k` and a complete family of nonzero
-orthogonal idempotents `e : Q → A` whose classes span `A ⧸ J` over `k`, there are a finite quiver
-structure on `Q` (with arrow types in any chosen universe `t`) and a surjective `k`-algebra map
-`F : kQ →ₐ[k] A` with admissible kernel sending each vertex idempotent to `e i` and every arrow
-into `J`, with `card (i ⟶ j) = dimₖ (eⱼ (J / J²) eᵢ)`. -/
+/-- *Bound-quiver presentation of a split basic finite-dimensional algebra.* Given a
+finite-dimensional {lean}`k`-algebra {lean}`A` over an arbitrary field {lean}`k` and a complete
+family of nonzero orthogonal idempotents $`e : Q \to A` whose classes span $`A / J` over {lean}`k`,
+there are a finite quiver structure on {lean}`Q` (with arrow types in any chosen universe $`t`) and
+a surjective {lean}`k`-algebra map $`F` from $`kQ` to {lean}`A` with admissible kernel sending each
+vertex idempotent to $`e(i)` and every arrow into $`J`, with
+$`\operatorname{card} (i \longrightarrow j) = \dim_k (e_j (J / J^2) e_i)`. -/
 theorem _root_.CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker
     {k : Type w} {A : Type u} {Q : Type v} [Field k] [Ring A] [Algebra k A]
     [FiniteDimensional k A] [Fintype Q] {e : Q → A} (he : CompleteOrthogonalIdempotents e)
@@ -251,9 +256,9 @@ theorem _root_.CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdm
       (Submodule.ker_subtype _)
   · exact (Fintype.card_ulift _).trans (Fintype.card_fin _)
 
-/-- **Gabriel's presentation theorem for basic algebras.** A finite-dimensional basic algebra over
+/-- *Gabriel's presentation theorem for basic algebras.* A finite-dimensional basic algebra over
 an algebraically closed field is a quotient of the path algebra of a finite quiver by an
-admissible ideal: there is a surjective algebra map `kQ → A` whose kernel is admissible. -/
+admissible ideal: there is a surjective algebra map $`kQ \to A` whose kernel is admissible. -/
 theorem IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker {k : Type w} {A : Type u}
     [Field k] [IsAlgClosed k] [Ring A] [Algebra k A] [FiniteDimensional k A] (hA : IsBasic A) :
     ∃ (Q : Type) (_ : Quiver.{0} Q) (_ : Finite Q) (_ : ∀ i j : Q, Finite (i ⟶ j))
@@ -265,12 +270,12 @@ theorem IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker {k : Type w}
   exact ⟨Fin n, hQ, inferInstance, fun i j => inferInstance, F, hsurj, hadm⟩
 
 open scoped ModuleCat.Algebra in
-/-- **Gabriel's presentation theorem.** Every finite-dimensional algebra `A` over an algebraically
-closed field `k` is Morita equivalent to a bound quiver algebra: there are a finite quiver `Q`
-and an admissible ideal `I` of the path algebra `kQ` such that `A` is Morita equivalent to
-`kQ ⧸ I`. The algebra `kQ ⧸ I` is isomorphic to the basic corner `eAe` of `A`
-(`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_isBasic_corner`), presented by
-`TauCeti.IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`. -/
+/-- *Gabriel's presentation theorem.* Every finite-dimensional algebra {lean}`A` over an
+algebraically closed field {lean}`k` is Morita equivalent to a bound quiver algebra: there are a
+finite quiver $`Q` and an admissible ideal $`I` of the path algebra $`kQ` such that {lean}`A` is
+Morita equivalent to $`kQ / I`. The algebra $`kQ / I` is isomorphic to the basic corner $`eAe` of
+{lean}`A` ({name}`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_isBasic_corner`), presented
+by {name}`TauCeti.IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`. -/
 theorem exists_quiver_admissibleIdeal_morita (k : Type w) (A : Type u) [Field k] [IsAlgClosed k]
     [Ring A] [Algebra k A] [FiniteDimensional k A] :
     ∃ (Q : Type) (_ : Quiver.{0} Q) (_ : Finite Q) (_ : ∀ i j : Q, Finite (i ⟶ j))

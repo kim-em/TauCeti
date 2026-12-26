@@ -4450,3 +4450,5 @@
 2026-12-26 03:49:38 chunk 13: 500 files from TauCeti/RepresentationTheory/Homological/ContCohomology/LocallyContinuous.lean to TauCeti/RepresentationTheory/KLR/Concatenation/Spanning.lean
 2026-12-26 04:24:52 chunk 13 done in 2114s: 500 files, chunk cost $38.09, escalated 126, errors 0; total 66973 files, $4385.75
 2026-12-26 04:24:54 chunk 14: 500 files from TauCeti/RepresentationTheory/KLR/Content/BaseChange.lean to TauCeti/RepresentationTheory/Quiver/Kronecker/Injective.lean
+2026-12-26 04:51:10 chunk 14 done in 1576s: 500 files, chunk cost $29.86, escalated 106, errors 0; total 67473 files, $4415.61
+2026-12-26 04:51:13 chunk 15: 500 files from TauCeti/RepresentationTheory/Quiver/Kronecker/Irreducible.lean to TauCeti/RepresentationTheory/SU2/Cyclic.lean

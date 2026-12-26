@@ -11,6 +11,8 @@ import TauCeti.CategoryTheory.Preadditive.Radical.Approximation
 import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Quiver
 import TauCeti.RepresentationTheory.Quiver.Representation.KrullSchmidt
 
+set_option doc.verso true
+
 /-!
 # Left almost-split morphisms for quivers of finite representation type
 
@@ -26,8 +28,9 @@ maps need not be monomorphisms. It asserts neither minimality nor cokernel compl
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, V.1.
-* The right-hand construction: `TauCeti.QuiverRep.exists_isRightAlmostSplit`.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, V.1.
+* The right-hand construction:
+  {name (scope := "TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Existence")}`TauCeti.QuiverRep.exists_isRightAlmostSplit`.
 -/
 
 public section

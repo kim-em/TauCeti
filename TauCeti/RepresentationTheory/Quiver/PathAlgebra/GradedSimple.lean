@@ -11,72 +11,84 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Head
 public import TauCeti.Algebra.Category.GradedModuleCat.Resolution
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded vertex simples of a path algebra and their first-arrow resolution
 
-Let `kQ` carry its path-length grading, extended by zero to `ℤ`, let the quiver have finitely
-many vertices, and let `i` be a vertex with finitely many arrows out of it. The graded vertex
-simple `Sᵢ` is the head `kQ eᵢ / A₊eᵢ` of the graded vertex projective `kQ eᵢ`, free of rank one
-over `k` and concentrated in degree zero. When `k` is a field it is a simple graded module. A path
-of positive length starting at `i` is uniquely an arrow `a : i ⟶ j` followed by a path out of `j`,
-so `A₊eᵢ` is the direct sum of the left ideals `kQ a ≅ (kQ eⱼ){1}`. The shift records that `a` has
-degree one. This gives the short exact sequence of graded modules
+Let $`kQ` carry its path-length grading, extended by zero to $`\mathbb{Z}`, let the quiver have
+finitely many vertices, and let $`i` be a vertex with finitely many arrows out of it. The graded
+vertex simple $`S_i` is the head $`\operatorname{kQ}(e_i) / A_+e_i` of the graded vertex projective
+$`\operatorname{kQ}(e_i)`, free of rank one over $`k` and concentrated in degree zero. When $`k` is
+a field it is a simple graded module. A path of positive length starting at $`i` is uniquely an
+arrow $`a : i \longrightarrow j` followed by a path out of $`j`, so $`A_+e_i` is the direct sum of
+the left ideals $`\operatorname{kQ}(a) \cong (\operatorname{kQ}(e_j))\{1\}`. The shift records that
+$`a` has degree one. This gives the short exact sequence of graded modules
 
-```text
+```
 0 ⟶ ⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ ⟶ Sᵢ ⟶ 0,
 ```
 
 the graded form of the first-arrow resolution of a vertex simple. No acyclicity is needed for it,
-and it shows that `Sᵢ` has projective dimension at most one
-(`gradedVertexSimpleProjectiveResolution` packages it as a linear, minimal
-`GradedProjectiveResolution`). It is the resolution through which graded Hom and Ext computations
-on the vertex projectives pass to the graded simples.
+and it shows that $`S_i` has projective dimension at most one
+({forward (full := TauCeti.PathAlgebra.gradedVertexSimpleProjectiveResolution)}`gradedVertexSimpleProjectiveResolution`
+packages it as a linear, minimal
+{name (full := TauCeti.GradedProjectiveResolution)}`GradedProjectiveResolution`). It is the
+resolution through which graded Hom and Ext computations on the vertex projectives pass to the
+graded simples.
 
-For a finite acyclic quiver the graded vertex simples are, up to shift, all the simple finite
-graded modules, and their classes form a basis of `G₀^gr(mod kQ)` over `ℤ[q,q⁻¹]` whose
-coordinates are the idempotent graded dimensions.
+For a finite acyclic quiver the graded vertex simples are, up to shift, all the simple finite graded
+modules, and their classes form a basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)` over
+$`\mathbb{Z}[q,q^{-1}]` whose coordinates are the idempotent graded dimensions.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.gradedVertexSimple`: the graded vertex simple `Sᵢ`.
-* `TauCeti.PathAlgebra.gradedVertexProjectiveToSimple`: the quotient map `kQ eᵢ ⟶ Sᵢ`.
-* `TauCeti.PathAlgebra.gradedVertexProjectiveArrowHom`: the map `(kQ eⱼ){1} ⟶ kQ eᵢ`,
-  `x ↦ x a`, of an arrow `a : i ⟶ j`.
-* `TauCeti.PathAlgebra.gradedArrowSum`: the graded module `⨁_{a : i ⟶ j} (kQ eⱼ){1}`.
-* `TauCeti.PathAlgebra.gradedVertexSimpleResolution`: the first-arrow short complex.
-* `TauCeti.PathAlgebra.gradedVertexSimpleProjectiveResolution`: the length-one
-  `TauCeti.GradedProjectiveResolution` of `Sᵢ`.
-* `TauCeti.PathAlgebra.gradedVertexSimpleClassBasis`: the basis `[Sᵢ]` of `G₀^gr(mod kQ)`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexSimple`: the graded vertex simple $`S_i`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexProjectiveToSimple`: the quotient map
+  $`\operatorname{kQ}(e_i) \longrightarrow S_i`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexProjectiveArrowHom`: the map
+  $`(\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i)`, $`x \mapsto x a`, of an
+  arrow $`a : i \longrightarrow j`.
+* {forward}`TauCeti.PathAlgebra.gradedArrowSum`: the graded module
+  $`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\}`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexSimpleResolution`: the first-arrow short complex.
+* {forward}`TauCeti.PathAlgebra.gradedVertexSimpleProjectiveResolution`: the length-one
+  {name}`TauCeti.GradedProjectiveResolution` of $`S_i`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexSimpleClassBasis`: the basis $`[S_i]` of
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.gradedPositiveMulIdeal_vertexIdempotent_eq_span_range_ofArrow`: `A₊eᵢ` is
-  the left ideal generated by the arrows out of `i`.
-* `TauCeti.PathAlgebra.shortExact_gradedVertexSimpleResolution`: **the graded first-arrow
-  sequence is short exact.**
-* `TauCeti.PathAlgebra.hasProjectiveDimensionLT_two_gradedVertexSimple`: `Sᵢ` has projective
-  dimension at most one.
-* `TauCeti.PathAlgebra.isLinear_gradedVertexSimpleProjectiveResolution` and
-  `TauCeti.PathAlgebra.isMinimal_gradedVertexSimpleProjectiveResolution`: the first-arrow resolution
-  of `Sᵢ` is linear and minimal.
-* `TauCeti.PathAlgebra.simple_gradedVertexSimple` and
-  `TauCeti.PathAlgebra.isExhaustiveGradedSimpleFamily_gradedVertexSimple`: the `Sᵢ` are simple,
-  and for a finite acyclic quiver every simple finite graded module is a shift of one of them.
+* {forward}`TauCeti.PathAlgebra.gradedPositiveMulIdeal_vertexIdempotent_eq_span_range_ofArrow`:
+  $`A_+e_i` is the left ideal generated by the arrows out of $`i`.
+* {forward}`TauCeti.PathAlgebra.shortExact_gradedVertexSimpleResolution`: *the graded first-arrow
+  sequence is short exact.*
+* {forward}`TauCeti.PathAlgebra.hasProjectiveDimensionLT_two_gradedVertexSimple`: $`S_i` has
+  projective dimension at most one.
+* {forward}`TauCeti.PathAlgebra.isLinear_gradedVertexSimpleProjectiveResolution` and
+  {forward}`TauCeti.PathAlgebra.isMinimal_gradedVertexSimpleProjectiveResolution`: the first-arrow
+  resolution of $`S_i` is linear and minimal.
+* {forward}`TauCeti.PathAlgebra.simple_gradedVertexSimple` and
+  {forward}`TauCeti.PathAlgebra.isExhaustiveGradedSimpleFamily_gradedVertexSimple`: the $`S_i` are
+  simple, and for a finite acyclic quiver every simple finite graded module is a shift of one of
+  them.
 
 ## References
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Sections 2--3, for the projective resolution of a vertex simple.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   projective modules and grading shifts.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for graded
-  Grothendieck groups over `ℤ[q,q⁻¹]`.
+  Grothendieck groups over $`\mathbb{Z}[q,q^{-1}]`.
 
 The resolution follows the ungraded first-arrow resolution of
-`TauCeti/RepresentationTheory/Quiver/Representation/Projective/Simple/Resolution.lean`, and the
-instantiation of the graded-head simplicity, exhaustiveness and class-basis results follows the
-zigzag graded simples of `TauCeti/RepresentationTheory/Quiver/Zigzag/Projective/CartanMap.lean`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Simple.Resolution`,
+and the instantiation of the graded-head simplicity, exhaustiveness and class-basis results follows
+the zigzag graded simples of
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.CartanMap`.
 -/
 
 public section
@@ -95,10 +107,10 @@ section Resolution
 
 variable (k Q) [CommRing k] [Finite Q]
 
-/-- **The positive part of a vertex projective is generated by the arrows out of the vertex.** For
-the path-length grading, the left ideal `A₊eᵢ` generated by the products `x eᵢ` with `x` of positive
-degree is the left ideal generated by the arrows `a : i ⟶ j`: a path of positive length starting at
-`i` is its first arrow followed by a path. -/
+/-- *The positive part of a vertex projective is generated by the arrows out of the vertex.* For the
+path-length grading, the left ideal $`A_+e_i` generated by the products $`x e_i` with $`x` of
+positive degree is the left ideal generated by the arrows $`a : i \longrightarrow j`: a path of
+positive length starting at {lean}`i` is its first arrow followed by a path. -/
 theorem gradedPositiveMulIdeal_vertexIdempotent_eq_span_range_ofArrow (i : Q) :
     let _ := integerGradedAlgebra k Q
     gradedPositiveMulIdeal (integerGrade k Q) (vertexIdempotent k i) =
@@ -130,15 +142,15 @@ theorem gradedPositiveMulIdeal_vertexIdempotent_eq_span_range_ofArrow (i : Q) :
     simpa [ofArrow_eq_ofPath] using mul_mem_gradedPositiveMulIdeal (integerGrade k Q)
       (e := vertexIdempotent k i) zero_lt_one ha
 
-/-- **The graded vertex simple** `Sᵢ` of the path algebra with its path-length grading: the
-quotient of the graded vertex projective `kQ eᵢ` by the span of the paths of positive length
-starting at `i`. -/
+/-- *The graded vertex simple* $`S_i` of the path algebra with its path-length grading: the quotient
+of the graded vertex projective $`\operatorname{kQ}(e_i)` by the span of the paths of positive
+length starting at {lean}`i`. -/
 def gradedVertexSimple (i : Q) : GradedModuleCat.{max u v w} (integerGrade k Q) :=
   let _ := integerGradedAlgebra k Q
   gradedPositiveMulQuotient (integerGrade k Q) (vertexIdempotent_mem_integerGrade_zero k Q i)
 
-/-- The graded vertex simple is the generic quotient `A eᵢ / A₊ eᵢ` of
-`TauCeti.gradedPositiveMulQuotient`. -/
+/-- The graded vertex simple is the generic quotient $`A e_i / A_+ e_i` of
+{name}`TauCeti.gradedPositiveMulQuotient`. -/
 theorem gradedVertexSimple_def (i : Q) :
     gradedVertexSimple k Q i =
       let _ := integerGradedAlgebra k Q
@@ -160,7 +172,7 @@ instance nontrivial_gradedVertexSimple [Nontrivial k] (i : Q) :
   rintro _ ⟨b, rfl⟩
   exact ofArrow_mem_arrowIdeal b.2
 
-/-- **A graded vertex simple is concentrated in degree zero**: its pieces in all nonzero degrees
+/-- *A graded vertex simple is concentrated in degree zero*: its pieces in all nonzero degrees
 vanish. -/
 theorem gradedVertexSimple_piece_eq_bot (i : Q) {p : ℤ} (hp : p ≠ 0) :
     (gradedVertexSimple k Q i).grading.piece p = ⊥ := by
@@ -169,8 +181,8 @@ theorem gradedVertexSimple_piece_eq_bot (i : Q) {p : ℤ} (hp : p ≠ 0) :
   exact gradedPositiveMulQuotient_piece_eq_bot (fun _ => integerGrade_eq_bot_of_neg k Q)
     (vertexIdempotent_mul_self i) _ hp
 
-/-- The quotient map `kQ eᵢ ⟶ Sᵢ` from the graded vertex projective onto the graded vertex
-simple. -/
+/-- The quotient map $`\operatorname{kQ}(e_i) \longrightarrow S_i` from the graded vertex projective
+onto the graded vertex simple. -/
 def gradedVertexProjectiveToSimple (i : Q) :
     gradedVertexProjective k Q i ⟶ gradedVertexSimple k Q i :=
   let _ := integerGradedAlgebra k Q
@@ -183,8 +195,8 @@ def gradedVertexProjectiveToSimple (i : Q) :
       exact (mem_gradedPositiveMulQuotient_piece_iff _).2
         ⟨gradedVertexProjectiveEquiv k Q i x, by simpa using hx, rfl⟩
 
-/-- An element of `kQ eᵢ` maps to zero in `Sᵢ` exactly when it lies in the left ideal generated by
-the arrows out of `i`. -/
+/-- An element of $`\operatorname{kQ}(e_i)` maps to zero in $`S_i` exactly when it lies in the left
+ideal generated by the arrows out of {lean}`i`. -/
 @[simp]
 theorem gradedVertexProjectiveToSimple_hom_apply_eq_zero_iff (i : Q)
     (x : gradedVertexProjective k Q i) :
@@ -196,7 +208,7 @@ theorem gradedVertexProjectiveToSimple_hom_apply_eq_zero_iff (i : Q)
     ← coe_gradedVertexProjectiveEquiv_apply]
   exact gradedPositiveMulQuotientMk_eq_zero_iff (vertexIdempotent_mem_integerGrade_zero k Q i) _
 
-/-- The quotient map `kQ eᵢ ⟶ Sᵢ` is surjective. -/
+/-- The quotient map $`\operatorname{kQ}(e_i) \longrightarrow S_i` is surjective. -/
 instance epi_gradedVertexProjectiveToSimple (i : Q) : Epi (gradedVertexProjectiveToSimple k Q i) :=
   let _ := integerGradedAlgebra k Q
   (GradedModuleCat.epi_iff_surjective _).2 <|
@@ -204,9 +216,10 @@ instance epi_gradedVertexProjectiveToSimple (i : Q) : Epi (gradedVertexProjectiv
       (gradedVertexProjectiveEquiv k Q i).surjective
 
 variable {Q} in
-/-- **The morphism of an arrow**: for `a : i ⟶ j`, the graded map `(kQ eⱼ){1} ⟶ kQ eᵢ`,
-`x ↦ x a`, which composes a path out of `j` after the arrow `a`. The shift accounts for the
-arrow raising path length by one. -/
+/-- *The morphism of an arrow*: for $`a : i \longrightarrow j`, the graded map
+$`(\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i)`, $`x \mapsto x a`, which
+composes a path out of {lean}`j` after the arrow {lean}`a`. The shift accounts for the arrow raising
+path length by one. -/
 def gradedVertexProjectiveArrowHom {i j : Q} (a : i ⟶ j) :
     (gradedVertexProjective k Q j).shiftObj 1 ⟶ gradedVertexProjective k Q i :=
   let _ := integerGradedAlgebra k Q
@@ -228,7 +241,7 @@ def gradedVertexProjectiveArrowHom {i j : Q} (a : i ⟶ j) :
       simpa using SetLike.GradedMul.mul_mem hx ha
 
 variable {Q} in
-/-- The morphism of an arrow `a` is right multiplication by `a`. -/
+/-- The morphism of an arrow {lean}`a` is right multiplication by {lean}`a`. -/
 @[simp]
 theorem gradedVertexProjectiveSubtype_gradedVertexProjectiveArrowHom_hom_apply {i j : Q}
     (a : i ⟶ j) (x : gradedVertexProjective k Q j) :
@@ -244,13 +257,14 @@ section Sum
 
 variable (i : Q)
 
-/-- The summand indexed by an arrow out of `i` is the projective at its target, shifted by one. -/
+/-- The summand indexed by an arrow out of {lean}`i` is the projective at its target, shifted by
+one. -/
 abbrev gradedArrowSummand (a : (j : Q) × (i ⟶ j)) :
     GradedModuleCat.{max u v w} (integerGrade k Q) :=
   (gradedVertexProjective k Q a.1).shiftObj 1
 
-/-- The graded module `⨁_{a : i ⟶ j} (kQ eⱼ){1}`, one shifted vertex projective for each arrow out
-of `i`, graded degreewise. -/
+/-- The graded module $`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\}`, one
+shifted vertex projective for each arrow out of {lean}`i`, graded degreewise. -/
 abbrev gradedArrowSum : GradedModuleCat.{max u v w} (integerGrade k Q) :=
   GradedModuleCat.directSumObj (gradedArrowSummand k Q i)
 
@@ -261,7 +275,8 @@ instance projective_gradedArrowSum : Projective (gradedArrowSum k Q i) :=
 
 variable [Finite ((j : Q) × (i ⟶ j))]
 
-/-- The arrow kernel `⨁_{a : i ⟶ j} (kQ eⱼ){1}` is a finite graded projective `kQ`-module. -/
+/-- The arrow kernel $`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\}` is a
+finite graded projective $`kQ`-module. -/
 theorem gradedFiniteProjectiveModules_gradedArrowSum :
     gradedFiniteProjectiveModules (integerGrade k Q) (gradedArrowSum k Q i) :=
   let _ := integerGradedAlgebra k Q
@@ -277,9 +292,10 @@ theorem gradedFiniteModules_gradedArrowSum :
     (gradedFiniteProjectiveModules_iff.mp
       (gradedFiniteProjectiveModules_gradedArrowSum k Q i)).1
 
-/-- **The kernel of `kQ eᵢ ↠ Sᵢ` as a direct sum**: the graded map
-`⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ` whose component at `a` is the morphism
-`TauCeti.PathAlgebra.gradedVertexProjectiveArrowHom` of the arrow `a`. -/
+/-- *The kernel of $`\operatorname{kQ}(e_i) \twoheadrightarrow S_i` as a direct sum*: the graded map
+$`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i)`
+whose component at $`a` is the morphism {name}`TauCeti.PathAlgebra.gradedVertexProjectiveArrowHom`
+of the arrow $`a`. -/
 def gradedArrowSumToVertexProjective : gradedArrowSum k Q i ⟶ gradedVertexProjective k Q i :=
   letI := Classical.decEq ((j : Q) × (i ⟶ j))
   GradedModuleCat.ofHom
@@ -294,7 +310,9 @@ def gradedArrowSumToVertexProjective : gradedArrowSum k Q i ⟶ gradedVertexProj
       rw [← DirectSum.lof_eq_of (pathAlgebra k Q), DirectSum.toModule_lof, add_zero]
       exact GradedModuleCat.map_mem _ (hx a)
 
-/-- On elements, `⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ` sends a family `(x_a)` to `∑_a x_a a`. -/
+/-- On elements,
+$`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i)`
+sends a family $`(x_a)` to $`\sum_a x_a a`. -/
 theorem gradedVertexProjectiveSubtype_gradedArrowSumToVertexProjective_hom_apply
     [Fintype ((j : Q) × (i ⟶ j))] (y : gradedArrowSum k Q i) :
     gradedVertexProjectiveSubtype k Q i ((gradedArrowSumToVertexProjective k Q i).hom y) =
@@ -306,8 +324,9 @@ theorem gradedVertexProjectiveSubtype_gradedArrowSumToVertexProjective_hom_apply
   rw [← gradedVertexProjectiveSubtype_gradedVertexProjectiveArrowHom_hom_apply]
   exact congrArg _ (DirectSum.toModule_lof _ _ _)
 
-/-- The composite `⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ ⟶ Sᵢ` vanishes: every `∑_a x_a a` lies in
-the left ideal generated by the arrows out of `i`. -/
+/-- The composite
+$`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i) \longrightarrow S_i`
+vanishes: every $`\sum_a x_a a` lies in the left ideal generated by the arrows out of {lean}`i`. -/
 @[reassoc (attr := simp)]
 theorem gradedArrowSumToVertexProjective_comp_gradedVertexProjectiveToSimple :
     gradedArrowSumToVertexProjective k Q i ≫ gradedVertexProjectiveToSimple k Q i = 0 :=
@@ -318,16 +337,16 @@ theorem gradedArrowSumToVertexProjective_comp_gradedVertexProjectiveToSimple :
       gradedVertexProjectiveSubtype_gradedArrowSumToVertexProjective_hom_apply]
     exact Submodule.sum_mem _ fun a _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨a, rfl⟩)
 
-/-- **The first-arrow sequence of a graded vertex simple**:
-`0 ⟶ ⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ ⟶ Sᵢ ⟶ 0`, the left map prefixing the arrows out of `i`
-and the right map the quotient onto the graded head. Use `gradedVertexSimpleResolution_def` to
-read off its objects and maps. -/
+/-- *The first-arrow sequence of a graded vertex simple*:
+$`0 \longrightarrow \bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i) \longrightarrow S_i \longrightarrow 0`,
+the left map prefixing the arrows out of {lean}`i` and the right map the quotient onto the graded
+head. Use {forward}`gradedVertexSimpleResolution_def` to read off its objects and maps. -/
 def gradedVertexSimpleResolution : ShortComplex (GradedModuleCat.{max u v w} (integerGrade k Q)) :=
   ShortComplex.mk (gradedArrowSumToVertexProjective k Q i) (gradedVertexProjectiveToSimple k Q i)
     (gradedArrowSumToVertexProjective_comp_gradedVertexProjectiveToSimple k Q i)
 
 /-- The first-arrow sequence is the short complex built from
-`gradedArrowSumToVertexProjective` and `gradedVertexProjectiveToSimple`. -/
+{name}`gradedArrowSumToVertexProjective` and {name}`gradedVertexProjectiveToSimple`. -/
 theorem gradedVertexSimpleResolution_def :
     gradedVertexSimpleResolution k Q i =
       ShortComplex.mk (gradedArrowSumToVertexProjective k Q i)
@@ -335,8 +354,9 @@ theorem gradedVertexSimpleResolution_def :
         (gradedArrowSumToVertexProjective_comp_gradedVertexProjectiveToSimple k Q i) := by
   rw [gradedVertexSimpleResolution]
 
-/-- **`⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ` is a monomorphism**: by the uniqueness of the
-first-arrow decomposition, `∑_a x_a a = 0` with `x_a ∈ kQ eⱼ` forces every `x_a` to vanish. -/
+/-- *$`\bigoplus_{a : i \to j} (\operatorname{kQ}(e_j))\{1\} \to \operatorname{kQ}(e_i)` is a
+monomorphism*: by the uniqueness of the first-arrow decomposition, $`\sum_a x_a a = 0` with
+$`x_a \in \operatorname{kQ}(e_j)` forces every $`x_a` to vanish. -/
 instance mono_gradedArrowSumToVertexProjective : Mono (gradedArrowSumToVertexProjective k Q i) := by
   have := Fintype.ofFinite ((j : Q) × (i ⟶ j))
   refine (GradedModuleCat.mono_iff_injective _).2 <| (injective_iff_map_eq_zero _).2 fun y hy => ?_
@@ -347,8 +367,10 @@ instance mono_gradedArrowSumToVertexProjective : Mono (gradedArrowSumToVertexPro
   rw [DirectSum.zero_apply, map_zero, ← hsum a, ← coe_gradedVertexProjectiveEquiv_apply,
     (mem_span_singleton_iff_mul_eq_self (vertexIdempotent_mul_self a.1)).1 (Subtype.prop _)]
 
-/-- The first-arrow sequence is exact at `kQ eᵢ`: the kernel of `kQ eᵢ ↠ Sᵢ` is the left ideal
-generated by the arrows out of `i`, which is the image of `⨁_{a : i ⟶ j} (kQ eⱼ){1}`. -/
+/-- The first-arrow sequence is exact at $`\operatorname{kQ}(e_i)`: the kernel of
+$`\operatorname{kQ}(e_i) \twoheadrightarrow S_i` is the left ideal generated by the arrows out of
+{lean}`i`, which is the image of
+$`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\}`. -/
 private theorem exact_gradedArrowSumToVertexProjective :
     Function.Exact (gradedArrowSumToVertexProjective k Q i).hom
       (gradedVertexProjectiveToSimple k Q i).hom := by
@@ -384,13 +406,13 @@ theorem shortExact_gradedArrowSumToVertexProjective :
       (exact_gradedArrowSumToVertexProjective k Q i))
     (mono_gradedArrowSumToVertexProjective k Q i) (epi_gradedVertexProjectiveToSimple k Q i)
 
-/-- **The first-arrow sequence of a graded vertex simple is short exact.** -/
+/-- *The first-arrow sequence of a graded vertex simple is short exact.* -/
 theorem shortExact_gradedVertexSimpleResolution :
     (gradedVertexSimpleResolution k Q i).ShortExact := by
   simpa only [gradedVertexSimpleResolution_def] using
     shortExact_gradedArrowSumToVertexProjective k Q i
 
-/-- **A graded vertex simple has projective dimension at most one**: its first-arrow sequence is a
+/-- *A graded vertex simple has projective dimension at most one*: its first-arrow sequence is a
 projective resolution of length one. -/
 theorem hasProjectiveDimensionLT_two_gradedVertexSimple :
     HasProjectiveDimensionLT (gradedVertexSimple k Q i) 2 := by
@@ -403,8 +425,8 @@ end Sum
 
 section ProjectiveResolution
 
-/-- The arrow kernel `⨁_{a : i ⟶ j} (kQ eⱼ){1}` is generated as a `kQ`-module in internal
-degree `1`. -/
+/-- The arrow kernel $`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\}` is
+generated as a $`kQ`-module in internal degree $`1`. -/
 theorem isGeneratedInDegree_one_gradedArrowSum (i : Q) :
     (gradedArrowSum k Q i).grading.IsGeneratedInDegree (pathAlgebra k Q) 1 := by
   rw [InternalGrading.isGeneratedInDegree_directSum_iff]
@@ -431,8 +453,9 @@ private theorem isGeneratedInDegree_gradedVertexSimpleZeroTerm (i : Q) (d : ℤ)
     (gradedVertexSimpleZeroTerm k Q i).grading.IsGeneratedInDegree (pathAlgebra k Q) d :=
   InternalGrading.isGeneratedInDegree_directSum _ _ Fin.elim0
 
-/-- **The length-one graded projective resolution of a graded vertex simple `Sᵢ`**:
-`⋯ ⟶ 0 ⟶ ⨁_{a : i ⟶ j} (kQ eⱼ){1} ⟶ kQ eᵢ ⟶ Sᵢ ⟶ 0`. -/
+/-- *The length-one graded projective resolution of a graded vertex simple $`S_i`*:
+$`\cdots \longrightarrow 0 \longrightarrow \bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\} \longrightarrow \operatorname{kQ}(e_i) \longrightarrow S_i \longrightarrow 0`.
+-/
 def gradedVertexSimpleProjectiveResolution (i : Q) [Finite ((j : Q) × (i ⟶ j))] :
     GradedProjectiveResolution.{w, max u v w, max u v w, max u v w}
       (integerGrade k Q) (gradedVertexSimple k Q i).grading :=
@@ -465,7 +488,7 @@ def gradedVertexSimpleProjectiveResolution (i : Q) [Finite ((j : Q) × (i ⟶ j)
         (@Function.injective_of_subsingleton _ _
           (subsingleton_gradedVertexSimpleZeroTerm k Q i) _) }
 
-/-- The degree-zero term of the first-arrow resolution of `Sᵢ` is `kQ eᵢ`. -/
+/-- The degree-zero term of the first-arrow resolution of $`S_i` is $`\operatorname{kQ}(e_i)`. -/
 @[simp]
 theorem gradedVertexSimpleProjectiveResolution_termObj_zero (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
@@ -473,7 +496,8 @@ theorem gradedVertexSimpleProjectiveResolution_termObj_zero (i : Q)
       gradedVertexProjective k Q i :=
   (rfl)
 
-/-- The degree-one term of the first-arrow resolution of `Sᵢ` is `⨁_{a : i ⟶ j} (kQ eⱼ){1}`. -/
+/-- The degree-one term of the first-arrow resolution of $`S_i` is
+$`\bigoplus_{a : i \longrightarrow j} (\operatorname{kQ}(e_j))\{1\}`. -/
 @[simp]
 theorem gradedVertexSimpleProjectiveResolution_termObj_one (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
@@ -497,8 +521,9 @@ theorem gradedVertexResolutionFirst_def (i : Q) [Finite ((j : Q) × (i ⟶ j))] 
         eqToHom (gradedVertexSimpleProjectiveResolution_termObj_one k Q i) :=
   (rfl)
 
-/-- The augmentation of the first-arrow resolution of `Sᵢ` is `gradedVertexProjectiveToSimple`,
-transported along `gradedVertexSimpleProjectiveResolution_termObj_zero`. -/
+/-- The augmentation of the first-arrow resolution of $`S_i` is
+{name}`gradedVertexProjectiveToSimple`, transported along
+{name}`gradedVertexSimpleProjectiveResolution_termObj_zero`. -/
 @[simp]
 theorem gradedVertexSimpleProjectiveResolution_augmentation (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
@@ -507,8 +532,8 @@ theorem gradedVertexSimpleProjectiveResolution_augmentation (i : Q)
         gradedVertexProjectiveToSimple k Q i :=
   GradedModuleCat.hom_ext rfl
 
-/-- The degree-zero differential of the first-arrow resolution of `Sᵢ` is
-`gradedArrowSumToVertexProjective`, transported along the degree-zero and degree-one term
+/-- The degree-zero differential of the first-arrow resolution of $`S_i` is
+{name}`gradedArrowSumToVertexProjective`, transported along the degree-zero and degree-one term
 identifications. -/
 @[simp]
 theorem gradedVertexSimpleProjectiveResolution_differential_zero (i : Q)
@@ -519,21 +544,21 @@ theorem gradedVertexSimpleProjectiveResolution_differential_zero (i : Q)
           eqToHom (gradedVertexSimpleProjectiveResolution_termObj_zero k Q i).symm :=
   GradedModuleCat.hom_ext rfl
 
-/-- All higher differentials of the first-arrow resolution of `Sᵢ` vanish. -/
+/-- All higher differentials of the first-arrow resolution of $`S_i` vanish. -/
 @[simp]
 theorem gradedVertexSimpleProjectiveResolution_differential_succ (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] (n : ℕ) :
     (gradedVertexSimpleProjectiveResolution k Q i).differential (n + 1) = 0 :=
   GradedModuleCat.hom_ext rfl
 
-/-- All terms of the first-arrow resolution of `Sᵢ` in homological degrees `n ≥ 2` vanish. -/
+/-- All terms of the first-arrow resolution of $`S_i` in homological degrees $`n \ge 2` vanish. -/
 theorem subsingleton_gradedVertexSimpleProjectiveResolution_X_of_two_le (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] {n : ℕ} (hn : 2 ≤ n) :
     Subsingleton ((gradedVertexSimpleProjectiveResolution k Q i).X n) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
   exact subsingleton_gradedVertexSimpleZeroTerm k Q i
 
-/-- Every term of the first-arrow resolution of `Sᵢ` is finitely generated over `kQ`. -/
+/-- Every term of the first-arrow resolution of $`S_i` is finitely generated over $`kQ`. -/
 instance moduleFinite_gradedVertexSimpleProjectiveResolution_X (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] (n : ℕ) :
     Module.Finite (pathAlgebra k Q)
@@ -546,7 +571,7 @@ instance moduleFinite_gradedVertexSimpleProjectiveResolution_X (i : Q)
       subsingleton_gradedVertexSimpleProjectiveResolution_X_of_two_le k Q i (by omega)
     infer_instance
 
-/-- **The first-arrow resolution of a graded vertex simple is linear.** -/
+/-- *The first-arrow resolution of a graded vertex simple is linear.* -/
 theorem isLinear_gradedVertexSimpleProjectiveResolution (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
     (gradedVertexSimpleProjectiveResolution k Q i).IsLinear := by
@@ -559,7 +584,7 @@ theorem isLinear_gradedVertexSimpleProjectiveResolution (i : Q)
     exact isGeneratedInDegree_one_gradedArrowSum k Q i
   · exact isGeneratedInDegree_gradedVertexSimpleZeroTerm k Q i _
 
-/-- **The first-arrow resolution of a graded vertex simple is minimal.** -/
+/-- *The first-arrow resolution of a graded vertex simple is minimal.* -/
 theorem isMinimal_gradedVertexSimpleProjectiveResolution (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
     (gradedVertexSimpleProjectiveResolution k Q i).IsMinimal := by
@@ -583,7 +608,7 @@ theorem gradedFiniteModules_gradedVertexSimple (i : Q) :
   let _ := integerGradedAlgebra k Q
   gradedFiniteModules_gradedPositiveMulQuotient _ _
 
-/-- **The graded vertex simples are simple graded modules.** -/
+/-- *The graded vertex simples are simple graded modules.* -/
 theorem simple_gradedVertexSimple (i : Q) : Simple (gradedVertexSimple k Q i) :=
   let _ := integerGradedAlgebra k Q
   let _ := Fintype.ofFinite Q
@@ -608,8 +633,8 @@ instance finite_gradedVertexSimple (i : Q) : Module.Finite k (gradedVertexSimple
 
 variable [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **Every simple finite graded `kQ`-module is a shift `Sᵢ{d}` of a graded vertex simple**, for a
-finite acyclic quiver. -/
+/-- *Every simple finite graded $`kQ`-module is a shift $`S_i\{d\}` of a graded vertex simple*, for
+a finite acyclic quiver. -/
 theorem isExhaustiveGradedSimpleFamily_gradedVertexSimple :
     IsExhaustiveGradedSimpleFamily fun i : Q =>
       (⟨gradedVertexSimple k Q i, gradedFiniteModules_gradedVertexSimple k Q i⟩ :
@@ -621,8 +646,9 @@ theorem isExhaustiveGradedSimpleFamily_gradedVertexSimple :
     (fun _ => integerGrade_eq_bot_of_neg k Q) (vertexIdempotent_mem_integerGrade_zero k Q)
     (integerGrade_zero_eq_span_range_vertexIdempotent k Q).le
 
-/-- **The simple-class basis of `G₀^gr(mod kQ)`** over `ℤ[q,q⁻¹]`, for a finite acyclic quiver:
-its vector at `i` is the class `[Sᵢ]` of the graded vertex simple. -/
+/-- *The simple-class basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)`* over
+$`\mathbb{Z}[q,q^{-1}]`, for a finite acyclic quiver: its vector at $`i` is the class $`[S_i]` of
+the graded vertex simple. -/
 def gradedVertexSimpleClassBasis :
     Module.Basis Q (LaurentPolynomial ℤ)
       (LaurentK0.{max u v w} (gradedFiniteModulesExactStructure (integerGrade k Q))) :=
@@ -634,8 +660,8 @@ def gradedVertexSimpleClassBasis :
     (integerGrade_zero_eq_span_range_vertexIdempotent k Q).le
     vertexIdempotent_ne_zero
 
-/-- The basis vector of `TauCeti.PathAlgebra.gradedVertexSimpleClassBasis` at `i` is the class
-`[Sᵢ]`. -/
+/-- The basis vector of {name}`TauCeti.PathAlgebra.gradedVertexSimpleClassBasis` at {lean}`i` is the
+class $`[S_i]`. -/
 @[simp]
 theorem gradedVertexSimpleClassBasis_apply (i : Q) :
     gradedVertexSimpleClassBasis k Q i =
@@ -644,8 +670,8 @@ theorem gradedVertexSimpleClassBasis_apply (i : Q) :
   let _ := Fintype.ofFinite Q
   gradedIdempotentHeadBasis_apply _ _ _ _ _ i
 
-/-- The coordinates in the basis `[Sᵢ]` are the idempotent coordinates of the vertex idempotents:
-the `i`th coordinate of `[M]` is `∑ₚ dim_k(eᵢ • Mₚ) qᵖ`. -/
+/-- The coordinates in the basis $`[S_i]` are the idempotent coordinates of the vertex idempotents:
+the {lean}`i`th coordinate of $`[M]` is $`\sum_p \dim_k(e_i \cdot M_p)\, q^p`. -/
 @[simp]
 theorem gradedVertexSimpleClassBasis_repr_apply
     (x : LaurentK0.{max u v w} (gradedFiniteModulesExactStructure (integerGrade k Q))) (i : Q) :

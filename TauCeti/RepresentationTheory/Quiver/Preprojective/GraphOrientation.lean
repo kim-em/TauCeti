@@ -12,50 +12,55 @@ import Mathlib.Combinatorics.Quiver.Cast
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 import TauCeti.RepresentationTheory.Quiver.Preprojective.Bipartite
 import TauCeti.RepresentationTheory.Quiver.Zigzag.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signless and preprojective relations of an oriented graph
 
 A two-colouring of a simple graph gives a source--sink orientation by directing every edge toward
-its `true` endpoint. Symmetrifying any orientation of the graph recovers the doubled quiver. Under
-that identification, the signless relation of the graph becomes the signless relation of the
+its {name}`true` endpoint. Symmetrifying any orientation of the graph recovers the doubled quiver.
+Under that identification, the signless relation of the graph becomes the signless relation of the
 symmetrified orientation, and rescaling each arrow of the orientation by the sign of the colour of
 its head identifies the signless preprojective algebra of the doubled graph with the additive
 preprojective algebra of the orientation.
 
-For the source--sink orientation, every arrow of the oriented quiver goes from a `false` vertex to a
-`true` vertex, so the signless/preprojective comparison needs no further arrow rescaling. Thus the
-signless preprojective algebra of the doubled graph is explicitly isomorphic to the additive
-preprojective algebra of its source--sink orientation by the identity of the symmetrified path
-algebra.
+For the source--sink orientation, every arrow of the oriented quiver goes from a {name}`false`
+vertex to a {name}`true` vertex, so the signless/preprojective comparison needs no further arrow
+rescaling. Thus the signless preprojective algebra of the doubled graph is explicitly isomorphic to
+the additive preprojective algebra of its source--sink orientation by the identity of the
+symmetrified path algebra.
 
 Conversely, suppose that a unit gauge makes every corner of the preprojective relator a scalar
 multiple of the corresponding signless relator. The comparison scalars change sign along every
-edge. A non-bipartite graph has an odd closed walk, which would therefore force `2 = 0`. Over a
-coefficient ring in which `2 ≠ 0`, a non-bipartite graph therefore admits no such comparison, for
+edge. A non-bipartite graph has an odd closed walk, which would therefore force $`2 = 0`. Over a
+coefficient ring in which $`2 \ne 0`, a non-bipartite graph therefore admits no such comparison, for
 any choice of orientation.
 
 ## Main definitions
 
-* `SimpleGraph.Coloring.sourceSink`: the orientation directed toward colour `true`.
-* `TauCeti.DoubledQuiver.orientationPathAlgebraEquiv`: the path-algebra comparison induced by
-  restoring an orientation.
-* `TauCeti.DoubledQuiver.orientationSignlessPreprojectiveAlgebraEquiv`: the induced comparison
-  between the signless algebra of the doubled graph and the signless algebra of a symmetrified
+* {name}`SimpleGraph.Coloring.sourceSink`: the orientation directed toward colour {name}`true`.
+* {forward}`TauCeti.DoubledQuiver.orientationPathAlgebraEquiv`: the path-algebra comparison induced
+  by restoring an orientation.
+* {forward}`TauCeti.DoubledQuiver.orientationSignlessPreprojectiveAlgebraEquiv`: the induced
+  comparison between the signless algebra of the doubled graph and the signless algebra of a
+  symmetrified orientation.
+* {forward}`SimpleGraph.Coloring.signlessPreprojectiveAlgebraEquiv` and
+  {forward}`SimpleGraph.IsBipartite.signlessPreprojectiveAlgebraEquiv`: the comparison between the
+  graph's signless algebra and the preprojective algebra of any orientation, preserving and
+  reflecting the path-length grading
+  ({forward_lean (ns := SimpleGraph.Coloring)}`signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff`).
+* {forward}`SimpleGraph.Coloring.sourceSinkSignlessPreprojectiveAlgebraEquiv`: the comparison
+  between the graph's signless algebra and the preprojective algebra of the source--sink
   orientation.
-* `SimpleGraph.Coloring.signlessPreprojectiveAlgebraEquiv` and
-  `SimpleGraph.IsBipartite.signlessPreprojectiveAlgebraEquiv`: the comparison between the graph's
-  signless algebra and the preprojective algebra of any orientation, preserving and reflecting the
-  path-length grading (`signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff`).
-* `SimpleGraph.Coloring.sourceSinkSignlessPreprojectiveAlgebraEquiv`: the comparison between the
-  graph's signless algebra and the preprojective algebra of the source--sink orientation.
-* `TauCeti.DoubledQuiver.Orientation.not_exists_forall_vertexCorner_eq_smul_of_not_isBipartite`:
-  over coefficients with `2 ≠ 0`, a non-bipartite graph admits no cornerwise unit-gauge
+* {forward}`TauCeti.DoubledQuiver.Orientation.not_exists_forall_vertexCorner_eq_smul_of_not_isBipartite`:
+  over coefficients with $`2 \ne 0`, a non-bipartite graph admits no cornerwise unit-gauge
   comparison.
 
 ## References
 
-S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
 https://arxiv.org/abs/math/0002060, for the signless relation and its comparison with the
 preprojective relation of a bipartite graph.
 -/
@@ -165,7 +170,7 @@ private theorem orientationPathAlgebraEquiv_symm_mem_grade {n : ℕ}
   rw [orientationPathAlgebraEquiv_symm_apply]
   exact mapAlgHom_mem_gradeBy k _ _ (fun {_ _} _ => (1 : ℕ)) hx
 
-/-- **Restoring an orientation preserves the path-length grading.** -/
+/-- *Restoring an orientation preserves the path-length grading.* -/
 @[simp]
 theorem orientationPathAlgebraEquiv_mem_grade_iff {n : ℕ}
     {x : pathAlgebra k (DoubledQuiver G)} :
@@ -174,7 +179,7 @@ theorem orientationPathAlgebraEquiv_mem_grade_iff {n : ℕ}
   ⟨fun h => by simpa using orientationPathAlgebraEquiv_symm_mem_grade o k h,
    orientationPathAlgebraEquiv_mem_grade o k⟩
 
-/-- **Forgetting an orientation preserves the path-length grading.** -/
+/-- *Forgetting an orientation preserves the path-length grading.* -/
 @[simp]
 theorem orientationPathAlgebraEquiv_symm_mem_grade_iff {n : ℕ}
     {x : pathAlgebra k (Symmetrify (OrientedQuiver G o))} :
@@ -308,7 +313,7 @@ theorem orientedColor_ne (o : Orientation G) {i j : OrientedQuiver G o} (a : i �
     C.orientedColor o i ≠ C.orientedColor o j :=
   C.valid a.val
 
-/-- Every arrow of the source--sink orientation ends at a vertex of colour `true`. -/
+/-- Every arrow of the source--sink orientation ends at a vertex of colour {name}`true`. -/
 theorem orientedColor_sourceSink_target_eq_true
     {i j : OrientedQuiver G C.sourceSink} (a : i ⟶ j) :
     C.orientedColor C.sourceSink j = true := by
@@ -319,8 +324,8 @@ theorem orientedColor_sourceSink_target_eq_true
 
 variable (k : Type w) [CommRing k] [Finite V]
 
-/-- **The signless algebra of a two-coloured graph is isomorphic to the additive preprojective
-algebra of any of its orientations.** The isomorphism identifies the doubled quiver with the
+/-- *The signless algebra of a two-coloured graph is isomorphic to the additive preprojective
+algebra of any of its orientations.* The isomorphism identifies the doubled quiver with the
 symmetrification of the oriented graph and then rescales each arrow by the sign of the colour of
 its head. -/
 noncomputable def signlessPreprojectiveAlgebraEquiv (o : Orientation G) :
@@ -393,8 +398,8 @@ theorem signlessPreprojectiveAlgebraEquiv_symm_mem_signlessPreprojectiveGrade (o
   exact signlessPreprojectiveMk_mem_grade k _
     ((orientationPathAlgebraEquiv_symm_mem_grade_iff o k).2 (rescale_mem_grade _ hp))
 
-/-- **The bipartite comparison preserves path degree**: an element of the signless algebra has
-degree `n` if and only if its image in the preprojective algebra of `o` does. -/
+/-- *The bipartite comparison preserves path degree*: an element of the signless algebra has
+degree {lean}`n` if and only if its image in the preprojective algebra of {lean}`o` does. -/
 theorem signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff (o : Orientation G)
     {n : ℕ} {x : signlessPreprojectiveAlgebra k (DoubledQuiver G)} :
     C.signlessPreprojectiveAlgebraEquiv k o x ∈ preprojectiveGrade k (OrientedQuiver G o) n ↔
@@ -402,8 +407,8 @@ theorem signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff (o : Orient
   refine ⟨fun h => ?_, C.signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade k o⟩
   simpa using C.signlessPreprojectiveAlgebraEquiv_symm_mem_signlessPreprojectiveGrade k o h
 
-/-- **The signless algebra of a bipartite graph is the additive preprojective algebra of its
-source--sink orientation.** The isomorphism first identifies the doubled quiver with the
+/-- *The signless algebra of a bipartite graph is the additive preprojective algebra of its
+source--sink orientation.* The isomorphism first identifies the doubled quiver with the
 symmetrification of the oriented graph; no further arrow rescaling is needed. -/
 noncomputable def sourceSinkSignlessPreprojectiveAlgebraEquiv :
     signlessPreprojectiveAlgebra k (DoubledQuiver G) ≃ₐ[k]
@@ -449,14 +454,14 @@ universe u w
 
 variable {V : Type u} {G : SimpleGraph V} (hG : G.IsBipartite)
 
-/-- A two-colouring of a bipartite graph, valued in `Bool`. -/
+/-- A two-colouring of a bipartite graph, valued in {name}`Bool`. -/
 noncomputable def coloringBool : G.Coloring Bool :=
   G.recolorOfEquiv finTwoEquiv hG.some
 
 variable (k : Type w) [CommRing k] [Finite V]
 
-/-- **The signless preprojective algebra of a bipartite graph is isomorphic to the additive
-preprojective algebra of any of its orientations.** -/
+/-- *The signless preprojective algebra of a bipartite graph is isomorphic to the additive
+preprojective algebra of any of its orientations.* -/
 noncomputable def signlessPreprojectiveAlgebraEquiv (o : Orientation G) :
     signlessPreprojectiveAlgebra k (DoubledQuiver G) ≃ₐ[k]
       preprojectiveAlgebra k (OrientedQuiver G o) :=
@@ -502,8 +507,8 @@ theorem signlessPreprojectiveAlgebraEquiv_symm_mem_signlessPreprojectiveGrade (o
       signlessPreprojectiveGrade k (DoubledQuiver G) n :=
   hG.coloringBool.signlessPreprojectiveAlgebraEquiv_symm_mem_signlessPreprojectiveGrade k o hx
 
-/-- **The bipartite comparison preserves path degree**: an element of the signless algebra has
-degree `n` if and only if its image in the preprojective algebra of `o` does. -/
+/-- *The bipartite comparison preserves path degree*: an element of the signless algebra has
+degree {lean}`n` if and only if its image in the preprojective algebra of {lean}`o` does. -/
 theorem signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff (o : Orientation G)
     {n : ℕ} {x : signlessPreprojectiveAlgebra k (DoubledQuiver G)} :
     hG.signlessPreprojectiveAlgebraEquiv k o x ∈ preprojectiveGrade k (OrientedQuiver G o) n ↔
@@ -511,9 +516,9 @@ theorem signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff (o : Orient
   hG.coloringBool.signlessPreprojectiveAlgebraEquiv_mem_preprojectiveGrade_iff k o
 
 include hG in
-/-- **Path vanishing transfers from the signless algebra of a bipartite graph to every
-orientation.** If every path of length at least `N` vanishes in the signless algebra, then every
-path of length at least `N` vanishes in the preprojective algebra of every orientation. -/
+/-- *Path vanishing transfers from the signless algebra of a bipartite graph to every orientation.*
+If every path of length at least {lean}`N` vanishes in the signless algebra, then every path of
+length at least {lean}`N` vanishes in the preprojective algebra of every orientation. -/
 theorem preprojectiveMk_ofPath_eq_zero_of_le
     [inst : ∀ x : DoubledQuiver G, Fintype (Quiver.Star x)] {N : ℕ}
     (hN : ∀ x : Quiver.TotalPath (DoubledQuiver G), N ≤ x.2.2.length →
@@ -538,8 +543,8 @@ variable {V : Type u} {G : SimpleGraph V}
 
 /-! ### The non-bipartite obstruction -/
 
-/-- **A non-bipartite graph admits no cornerwise signless comparison.** For any orientation of a
-finite non-bipartite simple graph, when `2 ≠ 0`, no unit gauge makes every corner of the gauged
+/-- *A non-bipartite graph admits no cornerwise signless comparison.* For any orientation of a
+finite non-bipartite simple graph, when $`2 \ne 0`, no unit gauge makes every corner of the gauged
 preprojective relator a scalar multiple of the corresponding signless relator. -/
 theorem not_exists_forall_vertexCorner_eq_smul_of_not_isBipartite
     (o : Orientation G) (k : Type w) [CommRing k] [Finite V]

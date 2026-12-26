@@ -9,18 +9,20 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.SelfInjec
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.CyclicQuotient
 import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.GraphGrading
 
+set_option doc.verso true
+
 /-!
-# A positive-degree cyclic class in type `D₄` in characteristic two
+# A positive-degree cyclic class in type $`D_4` in characteristic two
 
-The closed walk `2 → 3 → 2 → 1 → 2` in the doubled `D₄` diagram, numbered as in `CartanMatrix.D`,
-survives modulo additive commutators in characteristic two. It has path degree four. Its nonzero
-cyclic class detects the bad characteristic of type `D` in the Hochschild calculations underlying
-zigzag intrinsic formality.
+The closed walk $`2 \to 3 \to 2 \to 1 \to 2` in the doubled $`D_4` diagram, numbered as in
+{name}`CartanMatrix.D`, survives modulo additive commutators in characteristic two. It has path
+degree four. Its nonzero cyclic class detects the bad characteristic of type $`D` in the Hochschild
+calculations underlying zigzag intrinsic formality.
 
-The existing Frobenius functional of `D₄` becomes symmetric when `2 = 0`: its Gram matrix on
+The existing Frobenius functional of $`D_4` becomes symmetric when $`2 = 0`: its Gram matrix on
 the walk basis is symmetric up to signs, and those signs disappear. Consequently it kills
 commutators, whereas its value on the displayed walk is one. Over a field, this gives the exact
-criterion: the degree-four piece lies in the commutator submodule if and only if `2 ≠ 0`.
+criterion: the degree-four piece lies in the commutator submodule if and only if $`2 \ne 0`.
 Equivalently, the commutator submodule is the augmentation kernel exactly outside
 characteristic two. No Hochschild comparison or intrinsic-formality conclusion is asserted here.
 
@@ -28,7 +30,7 @@ characteristic two. No Hochschild comparison or intrinsic-formality conclusion i
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, https://arxiv.org/abs/math/0609006.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, for the cyclic quotient and bad characteristics.
 -/
 
@@ -51,14 +53,14 @@ section CommRing
 
 variable [CommRing k]
 
-/-- The Frobenius functional takes the closed degree-four walk through leaves `3` and `1`
+/-- The Frobenius functional takes the closed degree-four walk through leaves $`3` and $`1`
 to one, over every commutative coefficient ring. -/
 private theorem signlessPreprojectiveD4FrobeniusFunctional_cyclicWord :
     φ (W [2, 1, 2, 3, 2]) = 1 := by
   rw [signlessPreprojectiveD4FrobeniusFunctional_signlessWord k _]
   norm_num [List.reverse_cons]
 
-/-- In characteristic two, the closed walk through leaves `3` and `1` is not a sum of
+/-- In characteristic two, the closed walk through leaves $`3` and $`1` is not a sum of
 commutators. This is stronger than its nonvanishing in the algebra itself. -/
 theorem signlessWord_D4_cyclicWord_not_mem_commutatorSubmodule [Nontrivial k]
     (h2 : (2 : k) = 0) : W [2, 1, 2, 3, 2] ∉ commutatorSubmodule k Π := by
@@ -69,7 +71,7 @@ theorem signlessWord_D4_cyclicWord_not_mem_commutatorSubmodule [Nontrivial k]
   rw [signlessPreprojectiveD4FrobeniusFunctional_cyclicWord] at hzero
   exact one_ne_zero hzero
 
-/-- The cyclic class of the explicit degree-four closed walk is nonzero when `2 = 0`. -/
+/-- The cyclic class of the explicit degree-four closed walk is nonzero when $`2 = 0`. -/
 theorem mkQ_signlessWord_D4_cyclicWord_ne_zero [Nontrivial k] (h2 : (2 : k) = 0) :
     (commutatorSubmodule k Π).mkQ (W [2, 1, 2, 3, 2]) ≠ 0 := by
   intro h
@@ -99,7 +101,7 @@ section Field
 
 variable {k} [Field k]
 
-/-- Over a field, the degree-four cyclic quotient of `D₄` vanishes exactly outside
+/-- Over a field, the degree-four cyclic quotient of $`D_4` vanishes exactly outside
 characteristic two. -/
 theorem signlessPreprojectiveGrade_D4_four_le_commutatorSubmodule_iff :
     signlessPreprojectiveGrade k Q 4 ≤ commutatorSubmodule k Π ↔ (2 : k) ≠ 0 := by
@@ -109,7 +111,7 @@ theorem signlessPreprojectiveGrade_D4_four_le_commutatorSubmodule_iff :
   · exact signlessPreprojectiveGrade_le_commutatorSubmodule k
       (d4Path_mem_commutatorSubmodule k (isUnit_iff_ne_zero.mpr h2)) (by decide)
 
-/-- Over a field, the commutator submodule of `D₄` equals the augmentation kernel exactly
+/-- Over a field, the commutator submodule of $`D_4` equals the augmentation kernel exactly
 outside characteristic two. -/
 theorem commutatorSubmodule_signlessPreprojectiveAlgebra_D4_eq_ker_iff :
     commutatorSubmodule k Π =

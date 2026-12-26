@@ -10,13 +10,16 @@ public import TauCeti.CategoryTheory.Minimal
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 import TauCeti.Algebra.Category.ModuleCat.Minimal
 import TauCeti.CategoryTheory.ObjectProperty.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal summands of maps of quiver representations
 
 Over a finite vertex set, every map with pointwise finite-dimensional source restricts
 to a right minimal map on a direct summand. The reduction is transported from finite-length
-path algebra modules through `quiverRepEquivalence`.
+path algebra modules through {forward_lean (ns := TauCeti.QuiverRep)}`quiverRepEquivalence`.
 
 For right almost split maps, the restriction retains the factorization property in the
 full subcategory of pointwise finite-dimensional representations. Thus a construction of
@@ -24,7 +27,7 @@ a right almost split map can remove its redundant summands before taking its ker
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section V.1.
 -/
 

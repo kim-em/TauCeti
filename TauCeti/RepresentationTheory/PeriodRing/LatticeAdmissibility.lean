@@ -7,28 +7,38 @@ module
 
 public import TauCeti.RepresentationTheory.PeriodRing.BaseChange
 public import TauCeti.RepresentationTheory.PeriodRing.EndomorphismComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice spanning and dimension criteria for period admissibility
 
-For a scalar tower `R → F → B` (such as `ℤ_p → ℚ_p → B_max`), an `R`-representation `ρT` on a
-lattice `T`, and an `F`-representation `ρV` on `V` equipped with an equivariant rationalization
-equivalence `(ρT.baseChange F).Equiv ρV`, this file combines scalar-tower cancellation
-(`PeriodRing.BaseChange`) with `EndomorphismComparison` and Fontaine's dimension criterion
-(`periodComparison_bijective_iff`) to obtain lattice-form `B`-spanning and `finrank` criteria for
-`B₀`-admissibility of `V`, under two-way `G`-equivariant maps or a range-factoring endomorphism
-(`B_cris ↪ B_max` and Frobenius).
+For a scalar tower $`R \to F \to B` (such as $`\mathbb{Z}_p \to \mathbb{Q}_p \to B_{\max}`), an
+$`R`-representation $`\rho_T` on a lattice $`T`, and an $`F`-representation $`\rho_V` on $`V`
+equipped with an equivariant rationalization equivalence (a {name}`Representation.Equiv` from the
+base change {name}`Representation.baseChange` of $`\rho_T` to $`F` to $`\rho_V`), this file
+combines scalar-tower cancellation ({module}`TauCeti.RepresentationTheory.PeriodRing.BaseChange`)
+with {module}`TauCeti.RepresentationTheory.PeriodRing.EndomorphismComparison` and Fontaine's
+dimension criterion
+({name (full := Representation.periodComparison_bijective_iff)}`periodComparison_bijective_iff`) to
+obtain lattice-form $`B`-spanning and {name}`Module.finrank` criteria for $`B_0`-admissibility of
+$`V`, under two-way $`G`-equivariant maps or a range-factoring endomorphism
+($`B_{\mathrm{cris}} \hookrightarrow B_{\max}` and Frobenius).
 
 ## Main results
 
-* `Representation.periodComparison_bijective_iff_span_eq_top_of_algHom_of_equiv_baseChange`:
-  for regular `B₀` linked to `B` by two-way `G`-equivariant `F`-algebra maps,
-  `ρV.periodComparison B₀ E₀` is bijective iff `ρT.periodInvariants B E` spans `B ⊗[R] T`.
-* `Representation.periodComparison_bijective_iff_span_eq_top_of_range_subset_of_equiv_baseChange`:
-  same under an injective `G`-equivariant `ι : B₀ →ₐ[F] B` and a `G`-equivariant
-  `φ : B →ₐ[F] B` with `Set.range φ ⊆ Set.range ι`.
-* `Representation.finrank_periodInvariants_eq_iff_span_eq_top_of_range_subset_of_equiv_baseChange`:
-  finite-dimensional `finrank` version of the range-factoring lattice spanning criterion.
+* {forward}`Representation.periodComparison_bijective_iff_span_eq_top_of_algHom_of_equiv_baseChange`:
+  for regular $`B_0` linked to $`B` by two-way $`G`-equivariant $`F`-algebra maps, the period
+  comparison map of $`\rho_V` for $`B_0` and $`E_0` is bijective iff the period invariants of
+  $`\rho_T` for $`B` and $`E` spans $`B \otimes_{R} T`.
+* {forward}`Representation.periodComparison_bijective_iff_span_eq_top_of_range_subset_of_equiv_baseChange`:
+  same under an injective $`G`-equivariant $`\iota`, an $`F`-algebra map from $`B_0` to $`B`, and a
+  $`G`-equivariant $`\varphi`, an $`F`-algebra endomorphism of $`B`, with
+  {forward_lean}`Set.range φ ⊆ Set.range ι`.
+* {forward}`Representation.finrank_periodInvariants_eq_iff_span_eq_top_of_range_subset_of_equiv_baseChange`:
+  finite-dimensional {name}`Module.finrank` version of the range-factoring lattice spanning
+  criterion.
 
 ## Provenance
 
@@ -37,8 +47,8 @@ dimension criteria for admissibility (abstracting Caruso, Theorem 4.3.6).
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5.
-* X. Caruso, *An introduction to p-adic period rings* (2019), Theorem 4.3.6.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5.
+* X. Caruso, _An introduction to p-adic period rings_ (2019), Theorem 4.3.6.
 -/
 
 public section
@@ -61,8 +71,9 @@ section Monoid
 variable [Monoid G] [MulSemiringAction G B₀] [SMulCommClass G F B₀] [SMulCommClass G E₀ B₀]
   [MulSemiringAction G B] [SMulCommClass G R B] [SMulCommClass G F B] [SMulCommClass G E B]
 
-/-- Lattice spanning criterion under two-way `G`-equivariant maps: if `(ρT.baseChange F).Equiv ρV`,
-then `ρV.periodComparison B₀ E₀` is bijective iff `ρT.periodInvariants B E` spans `B ⊗[R] T`. -/
+/-- Lattice spanning criterion under two-way {lean}`G`-equivariant maps: if
+{lean}`(ρT.baseChange F).Equiv ρV`, then {lean}`ρV.periodComparison B₀ E₀` is bijective iff
+{lean}`ρT.periodInvariants B E` spans $`B \otimes_{R} T`. -/
 theorem periodComparison_bijective_iff_span_eq_top_of_algHom_of_equiv_baseChange
     (ι : B₀ →ₐ[F] B) (hι : ∀ (g : G) (b₀ : B₀), g • ι b₀ = ι (g • b₀))
     (h₀ : TauCeti.IsRegularPeriodRing F E₀ G B₀)
@@ -74,9 +85,9 @@ theorem periodComparison_bijective_iff_span_eq_top_of_algHom_of_equiv_baseChange
     (periodComparison_bijective_iff_surjective_of_algHom (ρT.baseChange F) ι hι E h₀ ψ hψ).trans
       (periodComparison_baseChange_surjective_iff_span_eq_top_of_isScalarTower F B E ρT)
 
-/-- Lattice spanning criterion under a range-factoring endomorphism `φ : B →ₐ[F] B`: if
-`(ρT.baseChange F).Equiv ρV`, then `ρV.periodComparison B₀ E₀` is bijective iff
-`ρT.periodInvariants B E` spans `B ⊗[R] T` over `B`. -/
+/-- Lattice spanning criterion under a range-factoring endomorphism {lean}`φ : B →ₐ[F] B`: if
+{lean}`(ρT.baseChange F).Equiv ρV`, then {lean}`ρV.periodComparison B₀ E₀` is bijective iff
+{lean}`ρT.periodInvariants B E` spans $`B \otimes_{R} T` over {lean}`B`. -/
 theorem periodComparison_bijective_iff_span_eq_top_of_range_subset_of_equiv_baseChange
     (ι : B₀ →ₐ[F] B) (hι_inj : Function.Injective ι)
     (hι : ∀ (g : G) (b₀ : B₀), g • ι b₀ = ι (g • b₀))
@@ -99,8 +110,9 @@ variable [Group G] [MulSemiringAction G B₀] [SMulCommClass G F B₀] [SMulComm
   [FiniteDimensional F V]
 
 /-- Finite-dimensional lattice spanning criterion under a range-factoring endomorphism
-`φ : B →ₐ[F] B`: if `(ρT.baseChange F).Equiv ρV`, then `dim_{E₀} D_{B₀}(V) = dim_F V` iff
-`ρT.periodInvariants B E` spans `B ⊗[R] T` over `B`. -/
+{lean}`φ : B →ₐ[F] B`: if {lean}`(ρT.baseChange F).Equiv ρV`, then
+$`\dim_{E_0} D_{B_0}(V) = \dim_F V` iff {lean}`ρT.periodInvariants B E` spans $`B \otimes_{R} T`
+over {lean}`B`. -/
 theorem finrank_periodInvariants_eq_iff_span_eq_top_of_range_subset_of_equiv_baseChange
     (ι : B₀ →ₐ[F] B) (hι_inj : Function.Injective ι)
     (hι : ∀ (g : G) (b₀ : B₀), g • ι b₀ = ι (g • b₀))

@@ -9,31 +9,36 @@ public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.RepresentationTheory.NormSplit.Higman
 public import TauCeti.RepresentationTheory.Tensor.Diagonal
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higman's criterion for tensor products with permutation modules
 
-Let `Δ` be a finite group acting on a set `X` with stabilizers of order prime to a prime `ℓ`,
-and let `N` be an `R[Δ]`-module killed by `ℓ`. The diagonal tensor product of `N` with the
-permutation module `ZMod ℓ[X]` satisfies Higman's criterion (`TauCeti.IsHigmanProjective`): some
-additive `τ` has `∑ g, g τ g⁻¹ = 1`. On `ZMod ℓ[X]`, `τ` projects onto one chosen point of each
-orbit, rescaled by the inverse of the order of its stabilizer, since the elements of `Δ` carrying
-a point of the orbit to the chosen one form a coset of that stabilizer.
+Let $`\Delta` be a finite group acting on a set $`X` with stabilizers of order prime to a prime
+$`\mathcal{l}`, and let $`N` be an $`R[\Delta]`-module killed by $`\mathcal{l}`. The diagonal tensor
+product of $`N` with the permutation module $`\operatorname{ZMod}(\ell)[X]` satisfies Higman's
+criterion ({name}`TauCeti.IsHigmanProjective`): some additive $`\tau` has
+$`\sum_{g} g \tau g^{-1} = 1`. On $`\operatorname{ZMod}(\ell)[X]`, $`\tau` projects onto one chosen
+point of each orbit, rescaled by the inverse of the order of its stabilizer, since the elements of
+$`\Delta` carrying a point of the orbit to the chosen one form a coset of that stabilizer.
 
-This applies to the permutation module of `(Δ ⧸ C) ⧸ D`, on which `Δ` acts through `Δ ⧸ C`, for a
-normal subgroup `C` and a subgroup `D` of `Δ ⧸ C` both of order prime to `ℓ`: the stabilizers
-in `Δ` then have order `|C| |D|`.
+This applies to the permutation module of $`(\Delta / C) / D`, on which $`\Delta` acts through
+$`\Delta / C`, for a normal subgroup $`C` and a subgroup $`D` of $`\Delta / C` both of order prime
+to $`\mathcal{l}`: the stabilizers in $`\Delta` then have order $`|C| |D|`.
 
 ## Main results
 
-* `TauCeti.isHigmanProjective_diagonalTensor_ofMulAction`: Higman's criterion for the diagonal
-  tensor product with a permutation module whose stabilizers have order prime to `ℓ`.
-* `TauCeti.isHigmanProjective_diagonalTensor_ofMulAction_comp_mk'`: its instance for the
-  permutation module of `(Δ ⧸ C) ⧸ D`, inflated from `Δ ⧸ C`.
+* {forward}`TauCeti.isHigmanProjective_diagonalTensor_ofMulAction`: Higman's criterion for the
+  diagonal tensor product with a permutation module whose stabilizers have order prime to
+  $`\mathcal{l}`.
+* {forward}`TauCeti.isHigmanProjective_diagonalTensor_ofMulAction_comp_mk'`: its instance for the
+  permutation module of $`(\Delta / C) / D`, inflated from $`\Delta / C`.
 
 ## References
 
-* D. G. Higman, *Modules with a group of operators*, Duke Math. J. 21 (1954), 369–376.
+* D. G. Higman, _Modules with a group of operators_, Duke Math. J. 21 (1954), 369–376.
 -/
 
 public section
@@ -48,9 +53,9 @@ open Finset
 variable {R : Type*} [Ring R] {Δ : Type*} [Group Δ] [Fintype Δ] {ℓ : ℕ} [Fact ℓ.Prime]
   (N : ModuleCat R[Δ]) [Module (ZMod ℓ) N]
 
-/-- **Higman's criterion for permutation modules.** If the stabilizers of the action of `Δ` on `X`
-have order prime to `ℓ`, the diagonal tensor product of `N` with the permutation module of `X`
-satisfies Higman's criterion. -/
+/-- *Higman's criterion for permutation modules.* If the stabilizers of the action of {lean}`Δ` on
+{lean}`X` have order prime to {lean}`ℓ`, the diagonal tensor product of {lean}`N` with the
+permutation module of {lean}`X` satisfies Higman's criterion. -/
 theorem isHigmanProjective_diagonalTensor_ofMulAction {X : Type*} [MulAction Δ X]
     (hX : ∀ x : X, ¬ ℓ ∣ Nat.card (MulAction.stabilizer Δ x)) :
     IsHigmanProjective R Δ (Representation.diagonalTensor
@@ -106,9 +111,9 @@ theorem isHigmanProjective_diagonalTensor_ofMulAction {X : Type*} [MulAction Δ 
   -- The identity `hF` of endomorphisms of `W ⊗ N`, evaluated at `x`.
   exact (LinearMap.sum_apply _ _ x).symm.trans (LinearMap.congr_fun hF x)
 
-/-- **Higman's criterion for permutation modules of an iterated quotient.** If `C` and `D` have
-order prime to `ℓ`, the diagonal tensor product of `N` with the permutation module of
-`(Δ ⧸ C) ⧸ D`, inflated from `Δ ⧸ C`, satisfies Higman's criterion. -/
+/-- *Higman's criterion for permutation modules of an iterated quotient.* If {lean}`C` and {lean}`D`
+have order prime to {lean}`ℓ`, the diagonal tensor product of {lean}`N` with the permutation module
+of $`(\Delta / C) / D`, inflated from $`\Delta / C`, satisfies Higman's criterion. -/
 theorem isHigmanProjective_diagonalTensor_ofMulAction_comp_mk' {C : Subgroup Δ} [C.Normal]
     (D : Subgroup (Δ ⧸ C)) (hC : ¬ ℓ ∣ Nat.card C) (hD : ¬ ℓ ∣ Nat.card D) :
     IsHigmanProjective R Δ (Representation.diagonalTensor ((Representation.ofMulAction (ZMod ℓ)

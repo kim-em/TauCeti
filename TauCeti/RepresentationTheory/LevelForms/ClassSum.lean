@@ -11,19 +11,27 @@ public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.RepresentationTheory.LevelForms.Basic
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational Gram matrices for class-sum pairings
 
 Evaluate a level form at the chosen double coset representatives and record each value in
-coefficient coordinates. An injective coefficient map makes these coordinates determine the form.
-If a rational matrix `Q` represents the coefficient pairing, its unweighted sum has one copy of
-that matrix in each diagonal block. At a free level with an inner-product-preserving
-coefficient action, the class sum of inner products equals `star x ⬝ᵥ (A *ᵥ y)` for the two
-value-coordinate vectors `x`, `y` and the complex realization `A` of `1 ⊗ₖ Q`.
+coefficient coordinates. An injective coefficient map makes these coordinates determine the form. If
+a rational matrix $`Q` represents the coefficient pairing, its unweighted sum has one copy of that
+matrix in each diagonal block. At a free level with an inner-product-preserving coefficient action,
+the class sum of inner products equals $`\operatorname{star}(x) \cdot_v (A \cdot_v y)` for the two
+value-coordinate vectors $`x`, $`y` and the complex realization $`A` of $`1 \otimes_{k} Q`.
 
-The construction follows `New.LevelPlaces.LevelForm.valueCoord`, `valueMetric` and
-`inner_eq_valueCoord` in `grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+The construction follows the source's value-coordinate definition for level forms
+(New.LevelPlaces.LevelForm.valueCoord), its value-metric definition (valueMetric) and
+[inner\_eq\_valueCoord][PAdicGauge-810] in
+[grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] of [lsernau/grh-lean](https://github.com/lsernau/grh-lean),
+revision [72fead1][grhlean-72fead1].
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[PAdicGauge-810]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L810
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,7 +56,8 @@ def levelFormsValueCoord (ρ : Representation R Jᵐᵒᵖ M) (Γ : Subgroup G)
   LinearMap.pi fun i ↦
     (LinearMap.proj i.2).comp (e.comp ((LinearMap.proj (c i.1)).comp (ρ.levelForms Γ).subtype))
 
-/-- The coordinate in position `(q, j)` is the `j`th coefficient of the value at `c q`. -/
+/-- The coordinate in position $`(q, j)` is the {lean}`j`th coefficient of the value at {lean}`c q`.
+-/
 @[simp] theorem levelFormsValueCoord_apply (ρ : Representation R Jᵐᵒᵖ M) (Γ : Subgroup G)
     (c : DoubleCoset.Quotient (Γ : Set G) J → G) (e : M →ₗ[R] (ι → R))
     (f : ρ.levelForms Γ) (q : DoubleCoset.Quotient (Γ : Set G) J) (j : ι) :
@@ -112,10 +121,10 @@ theorem doubleCosetClassSum_inner_eq_finsum
   · intro u hu a
     rw [levelForms_apply_mul_right f ⟨u, hu⟩, levelForms_apply_mul_right g ⟨u, hu⟩, hρ]
 
-/-- At a level with trivial stabilizers and an inner-product-preserving coefficient action,
-the class sum of inner products is independent of the choice of representatives. If `Q` represents
-the coefficient inner product in the coordinates `e`, the class sum pairs the value coordinates
-using one copy of `Q`, cast to `ℂ`, per class. -/
+/-- At a level with trivial stabilizers and an inner-product-preserving coefficient action, the
+class sum of inner products is independent of the choice of representatives. If {lean}`Q` represents
+the coefficient inner product in the coordinates {lean}`e`, the class sum pairs the value
+coordinates using one copy of {lean}`Q`, cast to $`\mathbb{C}`, per class. -/
 theorem doubleCosetClassSum_inner_eq_star_levelFormsValueCoord_dotProduct_mulVec
     {M : Type*} [SeminormedAddCommGroup M] [InnerProductSpace ℂ M]
     (ρ : Representation ℂ Jᵐᵒᵖ M) (Γ : Subgroup G)

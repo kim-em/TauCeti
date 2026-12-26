@@ -7,25 +7,28 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.PathRank
 public import TauCeti.LinearAlgebra.End.Nilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tables of graded path ranks
 
-For every raising or lowering pair on a fixed coordinate graded space `S`, all path ranks are
-determined by the source degrees `S.degree i` and the powers strictly below `S.n`. A source
-degree absent from the coordinates has zero rank, and every power at least `S.n` is zero by
-nilpotence. The same finite index set therefore works for an entire family of pairs, including
+For every raising or lowering pair on a fixed coordinate graded space $`S`, all path ranks are
+determined by the source degrees $`\operatorname{degree}_S(i)` and the powers strictly below $`n_S`.
+A source degree absent from the coordinates has zero rank, and every power at least $`n_S` is zero
+by nilpotence. The same finite index set therefore works for an entire family of pairs, including
 the zero-dimensional space.
 
-`TauCeti.GradedPair.pathRankTable` records these finitely many ranks with values in
-`Fin (S.n + 1)`. Its pointwise order and equality characterize the order and equality of the
-entire path-rank functions. In particular, there are only finitely many path-rank functions on
-a fixed graded space. This reduces simultaneous rank maximization to a finite collection of
-rank conditions, and reduces a full rank-type locus to finitely many equalities.
+{forward}`TauCeti.GradedPair.pathRankTable` records these finitely many ranks with values in
+$`\operatorname{Fin}(n_S + 1)`. Its pointwise order and equality characterize the order and equality
+of the entire path-rank functions. In particular, there are only finitely many path-rank functions
+on a fixed graded space. This reduces simultaneous rank maximization to a finite collection of rank
+conditions, and reduces a full rank-type locus to finitely many equalities.
 
 ## References
 
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math. Extra
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math. Extra
   Vol. ICM 1998, III, 409–417, §2.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.

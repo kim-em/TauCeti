@@ -8,53 +8,66 @@ module
 public import TauCeti.RepresentationTheory.GKModule.Twist
 public import TauCeti.RepresentationTheory.GL2.CompactWeight.Admissible
 public import TauCeti.RepresentationTheory.PrincipalSeries.GL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal series of `GL₂(ℝ)` as a `(𝔤𝔩₂(ℂ), O(2))`-module
+# The principal series of $`\operatorname{GL}_2(\mathbb{R})` as a
+$`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module
 
-The weights `ℓ ≡ ε mod 2` of the principal series `TauCeti.principalSeries ε k μ` form a symmetric
-set, so it is stable under the action `TauCeti.CompactWeightModule.orthogonalRep` of `O(2)`, in
-which a rotation `r_θ` acts on `v_ℓ` by `e^{iℓθ}` and the reflection `A = diag(1, -1)` by
-`v_ℓ ↦ v_{-ℓ}`. For the principal series induced from `χ₁ ⊗ χ₂`, `χⱼ = sgn^{eⱼ} |·|^{sⱼ}`, the
-reflection acts on the compact-picture weight vector `f_ℓ` by `χ₂(-1) f_{-ℓ} = (-1)^{e₂} f_{-ℓ}`,
-since `r_θ A = A r_{-θ}`. So the principal series is
-`TauCeti.principalSeriesGKModule ε δ k μ`, the twist of this `(𝔤𝔩₂(ℂ), O(2))`-module by the
-character `det^δ` of `O(2)` (`TauCeti.orthogonalSignChar δ`), with `δ = e₂`, `ε = e₁ + e₂`,
-`k = 1 + s₁ - s₂` and `μ = s₁ + s₂`. The two values of `δ` give different actions of `A` on `v_0`
-when `ε = 0`.
+The weights $`\mathcal{l} \equiv \varepsilon \bmod 2` of the principal series
+{forward_lean}`TauCeti.principalSeries ε k μ` form a symmetric set, so it is stable under the action
+{name}`TauCeti.CompactWeightModule.orthogonalRep` of $`O(2)`, in which a rotation $`r_{\theta}` acts
+on $`v_{\mathcal{l}}` by $`e^{i\mathcal{l}\theta}` and the reflection
+$`A = \operatorname{diag}(1, -1)` by $`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`. For the principal
+series induced from $`\chi_1 \otimes \chi_2`, $`\chi_j = \operatorname{sgn}^{e_j} |\cdot|^{s_j}`,
+the reflection acts on the compact-picture weight vector $`f_{\mathcal{l}}` by
+$`\chi_2(-1) f_{-\mathcal{l}} = (-1)^{e_2} f_{-\mathcal{l}}`, since $`r_{\theta} A = A r_{-\theta}`.
+So the principal series is {forward_lean}`TauCeti.principalSeriesGKModule ε δ k μ`, the twist of
+this $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module by the character $`\det^{\delta}` of $`O(2)`
+({forward_lean}`TauCeti.orthogonalSignChar δ`), with $`\delta = e_2`, $`\varepsilon = e_1 + e_2`,
+$`k = 1 + s_1 - s_2` and $`\mu = s_1 + s_2`. The two values of $`\delta` give different actions of
+$`A` on $`v_0` when $`\varepsilon = 0`.
 
-The principal series is irreducible exactly when `k` is not an integer `m ≡ ε mod 2` with `m ≠ 1`,
-that is, when `ν = k - 1` is not a nonzero integer with `ν ≡ ε + 1 mod 2`
-(`TauCeti.isIrreducible_principalSeriesGKModule_iff`). At such an integer `k = m` the coefficient
-of `X_c` vanishes at `v_{-m}` and that of `Y_c` at `v_m`: for `m ≥ 2` the vectors supported on
-`|ℓ| ≥ m` form the discrete series `D_m(μ)`, a proper submodule, and for `m ≤ 0` those supported
-on `|ℓ| ≤ -m` form a proper finite-dimensional submodule. At `m = 1` the two rays `ℓ ≥ 1` and
-`ℓ ≤ -1` are submodules for `𝔤𝔩₂(ℂ)` but the reflection interchanges them, so the principal series
-`D₁(μ)` is irreducible for `GL₂(ℝ)`. Every principal series is admissible, so an irreducible one is
-a Harish-Chandra module.
+The principal series is irreducible exactly when $`k` is not an integer
+$`m \equiv \varepsilon \bmod 2` with $`m \ne 1`, that is, when $`\nu = k - 1` is not a nonzero
+integer with $`\nu \equiv \varepsilon + 1 \bmod 2`
+({forward}`TauCeti.isIrreducible_principalSeriesGKModule_iff`). At such an integer $`k = m` the
+coefficient of $`X_c` vanishes at $`v_{-m}` and that of $`Y_c` at $`v_m`: for $`m \ge 2` the vectors
+supported on $`|\mathcal{l}| \ge m` form the discrete series $`D_m(\mu)`, a proper submodule, and
+for $`m \le 0` those supported on $`|\mathcal{l}| \le -m` form a proper finite-dimensional
+submodule. At $`m = 1` the two rays $`\mathcal{l} \ge 1` and $`\mathcal{l} \le -1` are submodules
+for $`\mathfrak{gl}_2(\mathbb{C})` but the reflection interchanges them, so the principal series
+$`D_1(\mu)` is irreducible for $`\operatorname{GL}_2(\mathbb{R})`. Every principal series is
+admissible, so an irreducible one is a Harish-Chandra module.
 
 ## Main definitions
 
-* `TauCeti.principalSeriesGKSubmodule ε k μ`: the principal series as a
-  `(𝔤𝔩₂(ℂ), O(2))`-submodule of `TauCeti.CompactWeightModule.gkModule k μ`.
-* `TauCeti.principalSeriesGKModule ε δ k μ`: the `(𝔤𝔩₂(ℂ), O(2))`-module of the principal series,
-  on which `g ∈ O(2)` acts by `(det g) ^ δ • TauCeti.CompactWeightModule.orthogonalRep k μ g`.
+* {forward_lean}`TauCeti.principalSeriesGKSubmodule ε k μ`: the principal series as a
+  $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of
+  {forward_lean}`TauCeti.CompactWeightModule.gkModule k μ`.
+* {forward_lean}`TauCeti.principalSeriesGKModule ε δ k μ`: the
+  $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module of the principal series, on which $`g \in O(2)` acts
+  by $`(\det g)^{\delta}` times {name}`TauCeti.CompactWeightModule.orthogonalRep` at $`k`, $`\mu`,
+  $`g`.
 
 ## Main results
 
-* `TauCeti.principalSeriesGKModule_ρ_orthogonalDiagonalReflection_weightVector`: the reflection
-  `A` sends `v_ℓ` to `(-1) ^ δ v_{-ℓ}`.
-* `TauCeti.isIrreducible_principalSeriesGKModule_iff`: the principal series is irreducible exactly
-  when `k` is not an integer `m ≡ ε mod 2` with `m ≠ 1`.
-* `TauCeti.hasFiniteMultiplicities_principalSeriesGKModule`: the principal series is admissible.
-* `TauCeti.isHarishChandraModule_principalSeriesGKModule`: an irreducible principal series is a
-  Harish-Chandra module.
+* {forward}`TauCeti.principalSeriesGKModule_ρ_orthogonalDiagonalReflection_weightVector`: the
+  reflection $`A` sends $`v_{\mathcal{l}}` to $`(-1)^{\delta} v_{-\mathcal{l}}`.
+* {forward}`TauCeti.isIrreducible_principalSeriesGKModule_iff`: the principal series is irreducible
+  exactly when $`k` is not an integer $`m \equiv \varepsilon \bmod 2` with $`m \ne 1`.
+* {forward}`TauCeti.hasFiniteMultiplicities_principalSeriesGKModule`: the principal series is
+  admissible.
+* {forward}`TauCeti.isHarishChandraModule_principalSeriesGKModule`: an irreducible principal series
+  is a Harish-Chandra module.
 
 ## References
 
-* D. Bump, *Automorphic Forms and Representations*, Cambridge Stud. Adv. Math. 55, Cambridge
+* D. Bump, _Automorphic Forms and Representations_, Cambridge Stud. Adv. Math. 55, Cambridge
   University Press, 1997, §2.5.
-* A. W. Knapp, *Local Langlands correspondence: the Archimedean case*, in *Motives*, Proc. Sympos.
+* A. W. Knapp, _Local Langlands correspondence: the Archimedean case_, in _Motives_, Proc. Sympos.
   Pure Math. 55, part 2, Amer. Math. Soc., 1994, pp. 393–410, §2, pp. 398–400.
 -/
 
@@ -72,11 +85,11 @@ open CompactWeightModule
 
 variable {ε δ : ZMod 2} {k μ : ℂ}
 
-/-! ### The `(𝔤𝔩₂(ℂ), O(2))`-module -/
+/-! ### The $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module -/
 
 variable (ε k μ) in
-/-- **The principal series as a `(𝔤𝔩₂(ℂ), O(2))`-submodule** of the module of all compact weights:
-`O(2)` preserves its symmetric set of weights. -/
+/-- *The principal series as a $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule* of the module of
+all compact weights: $`O(2)` preserves its symmetric set of weights. -/
 def principalSeriesGKSubmodule : GKSubmodule (CompactWeightModule.gkModule k μ) where
   toLieSubmodule := principalSeries ε k μ
   apply_mem g v hv := by
@@ -85,20 +98,21 @@ def principalSeriesGKSubmodule : GKSubmodule (CompactWeightModule.gkModule k μ)
       (by rwa [toLieSubmodule_weightGKSubmodule, mem_weightLieSubmodule, ← mem_principalSeries_iff])
     rwa [toLieSubmodule_weightGKSubmodule, mem_weightLieSubmodule, ← mem_principalSeries_iff] at h
 
-/-- The underlying Lie submodule of `TauCeti.principalSeriesGKSubmodule ε k μ` is the principal
-series. -/
+/-- The underlying Lie submodule of {lean}`TauCeti.principalSeriesGKSubmodule ε k μ` is the
+principal series. -/
 @[simp]
 theorem toLieSubmodule_principalSeriesGKSubmodule (ε : ZMod 2) (k μ : ℂ) :
     (principalSeriesGKSubmodule ε k μ).toLieSubmodule = principalSeries ε k μ :=
   (rfl)
 
-/-- The untwisted principal series: `O(2)` acting through `TauCeti.CompactWeightModule.gkModule`. -/
+/-- The untwisted principal series: $`O(2)` acting through
+{name}`TauCeti.CompactWeightModule.gkModule`. -/
 private abbrev untwisted (ε : ZMod 2) (k μ : ℂ) :
     GKModule (orthogonalAd (Fin 2)) (principalSeries ε k μ) :=
   (CompactWeightModule.gkModule k μ).submodule (principalSeriesGKSubmodule ε k μ)
 
-/-- `O(2)` acts on the untwisted principal series through
-`TauCeti.CompactWeightModule.orthogonalRep`. -/
+/-- $`O(2)` acts on the untwisted principal series through
+{name}`TauCeti.CompactWeightModule.orthogonalRep`. -/
 private theorem untwisted_ρ_apply_coe (g : orthogonalGroup (Fin 2) ℝ)
     (v : principalSeries ε k μ) :
     ((untwisted ε k μ).ρ g v : CompactWeightModule k μ) = orthogonalRep k μ g v :=
@@ -106,16 +120,18 @@ private theorem untwisted_ρ_apply_coe (g : orthogonalGroup (Fin 2) ℝ)
     (N := principalSeriesGKSubmodule ε k μ) g v).trans (by rw [CompactWeightModule.gkModule_ρ])
 
 variable (ε δ k μ) in
-/-- **The principal series of `GL₂(ℝ)` as a `(𝔤𝔩₂(ℂ), O(2))`-module**: the principal series
-`TauCeti.principalSeries ε k μ`, on which `g ∈ O(2)` acts by
-`(det g) ^ δ • TauCeti.CompactWeightModule.orthogonalRep k μ g`. For the principal series induced
-from `sgn^{e₁} |·|^{s₁} ⊗ sgn^{e₂} |·|^{s₂}`, `ε = e₁ + e₂`, `δ = e₂`, `k = 1 + s₁ - s₂` and
-`μ = s₁ + s₂`. -/
+/-- *The principal series of $`\operatorname{GL}_2(\mathbb{R})` as a
+$`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module*: the principal series
+{lean}`TauCeti.principalSeries ε k μ`, on which $`g \in O(2)` acts by $`(\det g)^{\delta}` times
+{name}`TauCeti.CompactWeightModule.orthogonalRep` at $`k`, $`\mu`, $`g`. For the principal series
+induced from
+$`\operatorname{sgn}^{e_1} |\cdot|^{s_1} \otimes \operatorname{sgn}^{e_2} |\cdot|^{s_2}`,
+$`\varepsilon = e_1 + e_2`, $`\delta = e_2`, $`k = 1 + s_1 - s_2` and $`\mu = s_1 + s_2`. -/
 def principalSeriesGKModule : GKModule (orthogonalAd (Fin 2)) (principalSeries ε k μ) :=
   (untwisted ε k μ).charTwist (orthogonalSignChar δ)
 
-/-- `g ∈ O(2)` acts on the principal series by `(det g) ^ δ • g`, where `g` acts on the compact
-weights by `TauCeti.CompactWeightModule.orthogonalRep`. -/
+/-- $`g \in O(2)` acts on the principal series by $`(\det g)^{\delta} \cdot g`, where {lean}`g` acts
+on the compact weights by {name}`TauCeti.CompactWeightModule.orthogonalRep`. -/
 @[simp]
 theorem principalSeriesGKModule_ρ_apply_coe (g : orthogonalGroup (Fin 2) ℝ)
     (v : principalSeries ε k μ) :
@@ -124,8 +140,8 @@ theorem principalSeriesGKModule_ρ_apply_coe (g : orthogonalGroup (Fin 2) ℝ)
   rw [principalSeriesGKModule, GKModule.charTwist_ρ, charTwist_apply_apply, LieSubmodule.coe_smul,
     untwisted_ρ_apply_coe, coe_orthogonalSignChar_apply]
 
-/-- **The reflection `A = diag(1, -1)` sends `v_ℓ` to `(-1) ^ δ v_{-ℓ}`** in the principal
-series. -/
+/-- *The reflection $`A = \operatorname{diag}(1, -1)` sends $`v_{\mathcal{l}}` to
+$`(-1)^{\delta} v_{-\mathcal{l}}`* in the principal series. -/
 theorem principalSeriesGKModule_ρ_orthogonalDiagonalReflection_weightVector {ℓ : ℤ}
     (hℓ : ℓ ∈ principalSeriesWeights ε) :
     ((principalSeriesGKModule ε δ k μ).ρ (orthogonalDiagonalReflection ℝ 1)
@@ -137,8 +153,8 @@ theorem principalSeriesGKModule_ρ_orthogonalDiagonalReflection_weightVector {�
 
 /-! ### Admissibility -/
 
-/-- **The principal series is admissible**: its `O(2)`-action has finite multiplicities, as the
-twist of a `(𝔤𝔩₂(ℂ), O(2))`-submodule of the compact weights. -/
+/-- *The principal series is admissible*: its $`O(2)`-action has finite multiplicities, as the
+twist of a $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of the compact weights. -/
 theorem hasFiniteMultiplicities_principalSeriesGKModule (ε δ : ZMod 2) (k μ : ℂ) :
     (principalSeriesGKModule ε δ k μ).ρ.HasFiniteMultiplicities :=
   (GKModule.hasFiniteMultiplicities_charTwist_iff _ _).2 <|
@@ -147,9 +163,10 @@ theorem hasFiniteMultiplicities_principalSeriesGKModule (ε δ : ZMod 2) (k μ :
 
 /-! ### Irreducibility -/
 
-/-- When `k` is not an integer `m ≡ ε mod 2` with `m ≠ 1`, the untwisted principal series is
-irreducible: a `(𝔤𝔩₂(ℂ), O(2))`-submodule is a Lie submodule stable under the reflection
-`A = diag(1, -1)`, so `TauCeti.eq_bot_or_eq_principalSeries_of_reflection` applies. -/
+/-- When {lean}`k` is not an integer $`m \equiv \varepsilon \bmod 2` with $`m \ne 1`, the untwisted
+principal series is irreducible: a $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule is a Lie
+submodule stable under the reflection $`A = \operatorname{diag}(1, -1)`, so
+{name}`TauCeti.eq_bot_or_eq_principalSeries_of_reflection` applies. -/
 private theorem isIrreducible_untwisted (hk : ∀ m : ℤ, (m : ZMod 2) = ε → k = m → m = 1) :
     (untwisted ε k μ).IsIrreducible := by
   have : Nontrivial (principalSeriesGKSubmodule ε k μ).toLieSubmodule := by
@@ -159,9 +176,10 @@ private theorem isIrreducible_untwisted (hk : ∀ m : ℤ, (m : ZMod 2) = ε →
   rw [toLieSubmodule_principalSeriesGKSubmodule] at hN ⊢
   exact eq_bot_or_eq_principalSeries_of_reflection hk hN hrefl
 
-/-- A Lie submodule `L` of the vectors supported on a symmetric set `S` of weights, containing a
-weight `a` and missing a weight `b` of parity `ε`, cuts out a proper nonzero
-`(𝔤𝔩₂(ℂ), O(2))`-submodule of the principal series, which is then reducible. -/
+/-- A Lie submodule {lean}`L` of the vectors supported on a symmetric set {lean}`S` of weights,
+containing a weight {lean}`a` and missing a weight {lean}`b` of parity {lean}`ε`, cuts out a proper
+nonzero $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of the principal series, which is then
+reducible. -/
 private theorem not_isIrreducible_untwisted (S : Set ℤ)
     {L : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)}
     (hL : ∀ v, v ∈ L ↔ equivFinsupp k μ v ∈ Finsupp.supported ℂ ℂ S) (hS : ∀ ℓ, -ℓ ∈ S ↔ ℓ ∈ S)
@@ -187,9 +205,9 @@ private theorem not_isIrreducible_untwisted (S : Set ℤ)
     exact weightVector_ne_zero a (congrArg Subtype.val this)
   · exact hb ((hmem hbε).1 (h ▸ GKSubmodule.mem_top _))
 
-/-- For an integer `m ≤ 0`, the untwisted principal series of parity `m` at `k = m` is reducible:
-the vectors supported on the weights `m ≤ ℓ ≤ -m` form a proper finite-dimensional submodule, since
-`Y_c v_m = 0` and `X_c v_{-m} = 0`. -/
+/-- For an integer $`m \le 0`, the untwisted principal series of parity {lean}`m` at $`k = m` is
+reducible: the vectors supported on the weights $`m \le \mathcal{l} \le -m` form a proper
+finite-dimensional submodule, since $`Y_c v_m = 0` and $`X_c v_{-m} = 0`. -/
 private theorem not_isIrreducible_untwisted_of_nonpos {m : ℤ} (hm0 : m ≤ 0) :
     ¬(untwisted (m : ZMod 2) (m : ℂ) μ).IsIrreducible := by
   have hmw : m ∈ principalSeriesWeights (m : ZMod 2) := mem_principalSeriesWeights.2 rfl
@@ -212,8 +230,9 @@ private theorem not_isIrreducible_untwisted_of_nonpos {m : ℤ} (hm0 : m ≤ 0) 
     ⟨hmw, le_rfl, by omega⟩ hmw (fun h ↦ by have := h.2; omega)
     (mem_principalSeriesWeights_of_two_dvd_sub hmw ⟨-m + 1, by ring⟩)
 
-/-- For an integer `m ≥ 2`, the untwisted principal series of parity `m` at `k = m` is reducible:
-the discrete series `D_m(μ)`, supported on the weights `|ℓ| ≥ m`, is a proper submodule. -/
+/-- For an integer $`m \ge 2`, the untwisted principal series of parity {lean}`m` at $`k = m` is
+reducible: the discrete series $`D_m(\mu)`, supported on the weights $`|\mathcal{l}| \ge m`, is a
+proper submodule. -/
 private theorem not_isIrreducible_untwisted_of_two_le {m : ℕ} (hm2 : 2 ≤ m) :
     ¬(untwisted (m : ZMod 2) (m : ℂ) μ).IsIrreducible := by
   have hmw : (m : ℤ) ∈ principalSeriesWeights (m : ZMod 2) := by simp
@@ -224,7 +243,8 @@ private theorem not_isIrreducible_untwisted_of_two_le {m : ℕ} (hm2 : 2 ≤ m) 
   rw [mem_discreteSeriesWeights, abs_of_nonneg (by omega)] at h
   omega
 
-/-- At an integer `k = m ≡ ε mod 2` with `m ≠ 1` the untwisted principal series is reducible. -/
+/-- At an integer $`k = m \equiv \varepsilon \bmod 2` with $`m \ne 1` the untwisted principal series
+is reducible. -/
 private theorem not_isIrreducible_untwisted_of_eq {m : ℤ} (hm : (m : ZMod 2) = ε) (hkm : k = m)
     (hm1 : m ≠ 1) : ¬(untwisted ε k μ).IsIrreducible := by
   rcases le_or_gt m 0 with hm0 | hm0
@@ -235,10 +255,11 @@ private theorem not_isIrreducible_untwisted_of_eq {m : ℤ} (hm : (m : ZMod 2) =
     obtain rfl : k = (n : ℂ) := by simpa using hkm
     exact not_isIrreducible_untwisted_of_two_le (by omega)
 
-/-- **Irreducibility of the principal series of `GL₂(ℝ)`.** The `(𝔤𝔩₂(ℂ), O(2))`-module
-`TauCeti.principalSeriesGKModule ε δ k μ` is irreducible exactly when `k` is not an integer
-`m ≡ ε mod 2` with `m ≠ 1`; in terms of `ν = k - 1`, exactly when `ν` is not a nonzero integer
-with `ν ≡ ε + 1 mod 2`. -/
+/-- *Irreducibility of the principal series of $`\operatorname{GL}_2(\mathbb{R})`.* The
+$`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module {lean}`TauCeti.principalSeriesGKModule ε δ k μ` is
+irreducible exactly when {lean}`k` is not an integer $`m \equiv \varepsilon \bmod 2` with
+$`m \ne 1`; in terms of $`\nu = k - 1`, exactly when $`\nu` is not a nonzero integer with
+$`\nu \equiv \varepsilon + 1 \bmod 2`. -/
 theorem isIrreducible_principalSeriesGKModule_iff :
     (principalSeriesGKModule ε δ k μ).IsIrreducible ↔
       ∀ m : ℤ, (m : ZMod 2) = ε → k = m → m = 1 :=
@@ -246,8 +267,8 @@ theorem isIrreducible_principalSeriesGKModule_iff :
     ⟨fun h _ hm hkm ↦ by_contra fun hm1 ↦ not_isIrreducible_untwisted_of_eq hm hkm hm1 h,
       isIrreducible_untwisted⟩
 
-/-- **An irreducible principal series is a Harish-Chandra module**: it is admissible and, being
-irreducible, finitely generated over `𝔤𝔩₂(ℂ)`. -/
+/-- *An irreducible principal series is a Harish-Chandra module*: it is admissible and, being
+irreducible, finitely generated over $`\mathfrak{gl}_2(\mathbb{C})`. -/
 theorem isHarishChandraModule_principalSeriesGKModule
     (hk : ∀ m : ℤ, (m : ZMod 2) = ε → k = m → m = 1) :
     (principalSeriesGKModule ε δ k μ).IsHarishChandraModule :=
@@ -256,13 +277,14 @@ theorem isHarishChandraModule_principalSeriesGKModule
 
 /-! ### Checks -/
 
-/-- At `k = 1` the odd principal series, the sum of the limits of discrete series `D₁^±` as a
-`𝔤𝔩₂(ℂ)`-module, is irreducible for `GL₂(ℝ)`. -/
+/-- At $`k = 1` the odd principal series, the sum of the limits of discrete series $`D_1^{\pm}` as a
+$`\mathfrak{gl}_2(\mathbb{C})`-module, is irreducible for $`\operatorname{GL}_2(\mathbb{R})`. -/
 theorem isIrreducible_principalSeriesGKModule_one_one :
     (principalSeriesGKModule 1 δ 1 μ).IsIrreducible :=
   isIrreducible_principalSeriesGKModule_iff.2 fun _ _ hm ↦ by exact_mod_cast hm.symm
 
-/-- At `k = 2`, that is `ν = 1`, the even principal series is reducible: it contains `D₂(μ)`. -/
+/-- At $`k = 2`, that is $`\nu = 1`, the even principal series is reducible: it contains
+$`D_2(\mu)`. -/
 theorem not_isIrreducible_principalSeriesGKModule_zero_two :
     ¬(principalSeriesGKModule 0 δ 2 μ).IsIrreducible := by
   rw [isIrreducible_principalSeriesGKModule_iff]
@@ -270,7 +292,7 @@ theorem not_isIrreducible_principalSeriesGKModule_zero_two :
   have := h 2 (by decide) (by norm_num)
   omega
 
-/-- At `k = 0`, that is `ν = -1`, the even principal series is reducible: `v_0` spans a
+/-- At $`k = 0`, that is $`\nu = -1`, the even principal series is reducible: $`v_0` spans a
 one-dimensional submodule. -/
 theorem not_isIrreducible_principalSeriesGKModule_zero_zero :
     ¬(principalSeriesGKModule 0 δ 0 μ).IsIrreducible := by

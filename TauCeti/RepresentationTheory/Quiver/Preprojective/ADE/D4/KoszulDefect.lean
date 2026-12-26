@@ -7,31 +7,34 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.SelfInjective
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Defect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Koszul defect of the preprojective algebra of `D₄`
+# The Koszul defect of the preprojective algebra of $`D_4`
 
-For the source--sink orientation of `D₄`, the left Koszul complex at every vertex has its
+For the source--sink orientation of $`D_4`, the left Koszul complex at every vertex has its
 one-dimensional defect in internal degree four, in the diagonal corner at that vertex.  This is
-the sharp form of the almost-Koszul property for `D₄`.
+the sharp form of the almost-Koszul property for $`D_4`.
 
 The proof combines the general one-dimensionality theorem for the defect of a finite-dimensional
-preprojective algebra with the explicit degree-four socle walks in the `D₄` basis.  These walks
+preprojective algebra with the explicit degree-four socle walks in the $`D_4` basis.  These walks
 are nonzero by the Frobenius functional, while every arrow kills them because every path of length
 five vanishes.
 
 ## Main result
 
-* `TauCeti.finrank_preprojectiveCorner_inf_iInf_ker_D4`: the defect is one-dimensional exactly
-  in degree four and at the same vertex, and vanishes in every other graded corner.
+* {forward}`TauCeti.finrank_preprojectiveCorner_inf_iInf_ker_D4`: the defect is one-dimensional
+  exactly in degree four and at the same vertex, and vanishes in every other graded corner.
 
 ## References
 
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Section 4.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), Sections 2 and 3.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the Frobenius and socle input.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the Frobenius and socle input.
 -/
 
 public section
@@ -99,7 +102,7 @@ local notation "Q" => OrientedQuiver zigzagD4Graph zigzagD4Coloring.sourceSink
 local notation "Π" => preprojectiveAlgebra k Q
 local notation "π" => preprojectiveMk k Q
 
-/-- Decidable equality for the vertices of the source--sink orientation of `D₄`. -/
+/-- Decidable equality for the vertices of the source--sink orientation of $`D_4`. -/
 noncomputable local instance : DecidableEq Q := Classical.decEq Q
 
 private theorem exists_ne_zero_mem_preprojectiveCorner_D4_four (v : Q) :
@@ -151,9 +154,10 @@ private theorem exists_ne_zero_mem_preprojectiveCorner_D4_four (v : Q) :
   apply preprojectiveMk_D4_ofPath_eq_zero_of_five_le
   rw [_root_.Quiver.Path.length_cons, hq_length]
 
-/-- **The `D₄` preprojective Koszul defect is the degree-four diagonal line.** At a vertex `v`,
-the graded corner of elements killed by every arrow leaving `v` has dimension one for internal
-degree four and source vertex `v`, and dimension zero for every other degree and source. -/
+/-- *The $`D_4` preprojective Koszul defect is the degree-four diagonal line.* At a vertex
+{lean}`v`, the graded corner of elements killed by every arrow leaving {lean}`v` has dimension one
+for internal degree four and source vertex {lean}`v`, and dimension zero for every other degree and
+source. -/
 theorem finrank_preprojectiveCorner_inf_iInf_ker_D4 (v : Q) (m : ℕ) (i : Q) :
     Module.finrank k ↥(preprojectiveCorner k Q m (Symmetrify.of.obj i) (Symmetrify.of.obj v) ⊓
       ⨅ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),

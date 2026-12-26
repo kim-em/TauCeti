@@ -8,52 +8,57 @@ module
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Shift
 import TauCeti.Algebra.DirectSum.Internal
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actual image pairs of raising and lowering operators
 
-The image of a raising or lowering pair `P = (V, T)` is the pair obtained by restricting `T` to
-its **actual** range `LinearMap.range T`, graded by the intersections `range T ∩ Vₐ`. Since pairs
-live on coordinate spaces, an image is recorded by a coordinate model: a
-`TauCeti.GradedPair.SubmoduleModel P W` is a pair on a coordinate graded space together with an
-injective linear embedding onto the submodule `W` which preserves grade membership in both
-directions and intertwines the two operators. An image model `TauCeti.GradedPair.ImageModel P`
-is a model of `LinearMap.range P.operator`.
+The image of a raising or lowering pair $`P = (V, T)` is the pair obtained by restricting $`T` to
+its *actual* range {name}`LinearMap.range` of $`T`, graded by the intersections
+$`\operatorname{range}(T) \cap V_a`. Since pairs live on coordinate spaces, an image is recorded by
+a coordinate model: a {forward_lean}`TauCeti.GradedPair.SubmoduleModel P W` is a pair on a
+coordinate graded space together with an injective linear embedding onto the submodule $`W` which
+preserves grade membership in both directions and intertwines the two operators. An image model
+{forward_lean}`TauCeti.GradedPair.ImageModel P` is a model of $`\operatorname{range}(T)`.
 
-Every graded `T`-stable submodule has a model
-(`TauCeti.GradedPair.nonempty_submoduleModel`), and any two models of the same submodule carry
-graded-isomorphic pairs (`TauCeti.GradedPair.SubmoduleModel.isomorphic`). The range of `T` is
-such a submodule, so every pair has a chosen image model `TauCeti.GradedPair.imageModel`.
-Iterating this construction gives `TauCeti.GradedPair.iteratedImage P k`, a model of the actual
-range of `T ^ k`: the zeroth one is the pair itself, and the `(k + 1)`-st is the chosen image of
-the `k`-th, embedded through it.
+Every graded $`T`-stable submodule has a model
+({forward}`TauCeti.GradedPair.nonempty_submoduleModel`), and any two models of the same submodule
+carry graded-isomorphic pairs ({forward}`TauCeti.GradedPair.SubmoduleModel.isomorphic`). The range
+of $`T` is such a submodule, so every pair has a chosen image model
+{forward}`TauCeti.GradedPair.imageModel`. Iterating this construction gives
+{forward_lean}`TauCeti.GradedPair.iteratedImage P k`, a model of the actual range of $`T^k`: the
+zeroth one is the pair itself, and the $`(k + 1)`-st is the chosen image of the $`k`-th, embedded
+through it.
 
 ## Main definitions
 
-* `TauCeti.GradedPair.SubmoduleModel P W`: a coordinate model of the restriction of `P` to `W`.
-* `TauCeti.GradedPair.ImageModel P`: a coordinate model of the actual image of `P`.
-* `TauCeti.GradedPair.imageModel P`: a chosen image model.
-* `TauCeti.GradedPair.SubmoduleModel.image`: the image model of a model of `W`, embedded onto
-  `W.map P.operator`.
-* `TauCeti.GradedPair.iteratedImage P k`: the `k`-th iterated image, embedded onto the range of
-  `P.operator ^ k`.
+* {forward_lean}`TauCeti.GradedPair.SubmoduleModel P W`: a coordinate model of the restriction of
+  $`P` to $`W`.
+* {forward_lean}`TauCeti.GradedPair.ImageModel P`: a coordinate model of the actual image of $`P`.
+* {forward_lean}`TauCeti.GradedPair.imageModel P`: a chosen image model.
+* {forward}`TauCeti.GradedPair.SubmoduleModel.image`: the image model of a model of $`W`, embedded
+  onto {name}`Submodule.map` of $`W` along {name}`TauCeti.GradedPair.operator` of $`P`.
+* {forward_lean}`TauCeti.GradedPair.iteratedImage P k`: the $`k`-th iterated image, embedded onto
+  the range of $`T^k`.
 
 ## Main results
 
-* `TauCeti.GradedPair.nonempty_submoduleModel`: a submodule spanned by its intersections with the
-  grades and stable under the operator has a coordinate model.
-* `TauCeti.GradedPair.SubmoduleModel.map_grade`: a model maps each of its grades onto the
-  corresponding grade intersection `W ⊓ S.grade a`.
-* `TauCeti.GradedPair.SubmoduleModel.isomorphic`: models of the same submodule are
+* {forward}`TauCeti.GradedPair.nonempty_submoduleModel`: a submodule spanned by its intersections
+  with the grades and stable under the operator has a coordinate model.
+* {forward}`TauCeti.GradedPair.SubmoduleModel.map_grade`: a model maps each of its grades onto the
+  corresponding grade intersection $`W \sqcap \operatorname{grade}_S(a)`.
+* {forward}`TauCeti.GradedPair.SubmoduleModel.isomorphic`: models of the same submodule are
   graded-isomorphic.
-* `TauCeti.GradedPair.SubmoduleModel.n_eq_zero_iff`: a model is zero-dimensional exactly when
-  its submodule is zero; in particular images of zero operators are zero
-  (`TauCeti.GradedPair.ImageModel.n_eq_zero_iff`).
-* `TauCeti.GradedPair.exists_iteratedImage_n_eq_zero`: iterated images eventually vanish.
-* `TauCeti.GradedPair.SubmoduleModel.isomorphic_shift`: the shift of a model of `W` is
-  isomorphic to any model of `W` for the shifted pair; in particular the shift of the image of a
+* {forward}`TauCeti.GradedPair.SubmoduleModel.n_eq_zero_iff`: a model is zero-dimensional exactly
+  when its submodule is zero; in particular images of zero operators are zero
+  ({forward}`TauCeti.GradedPair.ImageModel.n_eq_zero_iff`).
+* {forward}`TauCeti.GradedPair.exists_iteratedImage_n_eq_zero`: iterated images eventually vanish.
+* {forward}`TauCeti.GradedPair.SubmoduleModel.isomorphic_shift`: the shift of a model of $`W` is
+  isomorphic to any model of $`W` for the shifted pair; in particular the shift of the image of a
   pair is isomorphic to the image of the shifted pair
-  (`TauCeti.GradedPair.isomorphic_shift_imageModel`).
+  ({forward}`TauCeti.GradedPair.isomorphic_shift_imageModel`).
 
 ## References
 
@@ -71,19 +76,20 @@ namespace GradedPair
 
 variable {S : GradedCoordSpace} {d : StepDirection}
 
-/-- A coordinate model of the restriction of the pair `P` to the submodule `W`: a pair on a
-coordinate graded space with an injective linear embedding onto `W`, which preserves grade
-membership in both directions and intertwines the two operators. -/
+/-- A coordinate model of the restriction of the pair {lean}`P` to the submodule {lean}`W`: a pair
+on a coordinate graded space with an injective linear embedding onto {lean}`W`, which preserves
+grade membership in both directions and intertwines the two operators. -/
 structure SubmoduleModel (P : GradedPair S d) (W : Submodule ℂ S.Carrier) where
   /-- The coordinate graded space of the model. -/
   space : GradedCoordSpace
-  /-- The restricted operator, as a pair on `space`. -/
+  /-- The restricted operator, as a pair on
+  {name (full := TauCeti.GradedPair.SubmoduleModel.space)}`space`. -/
   pair : GradedPair space d
   /-- The embedding of the model into the ambient space. -/
   embed : space.Carrier →ₗ[ℂ] S.Carrier
   /-- The embedding is injective. -/
   embed_injective : Function.Injective embed
-  /-- The embedding is onto `W`. -/
+  /-- The embedding is onto {lean}`W`. -/
   range_embed : LinearMap.range embed = W
   /-- The embedding preserves grade membership in both directions. -/
   embed_mem_grade_iff {a : ℤ} {v : space.Carrier} : embed v ∈ S.grade a ↔ v ∈ space.grade a
@@ -232,8 +238,8 @@ theorem embed_gradedPairEquiv_apply (M M' : P.SubmoduleModel W) (v : M.space.Car
 theorem isomorphic (M M' : P.SubmoduleModel W) : M.pair.Isomorphic M'.pair :=
   (M.gradedPairEquiv M').isomorphic
 
-/-- A model of a submodule `W'` of a model `M` of `W` gives a model of the image of `W'` under the
-embedding of `M`. -/
+/-- A model of a submodule {lean}`W'` of a model {lean}`M` of {lean}`W` gives a model of the image
+of {lean}`W'` under the embedding of {lean}`M`. -/
 @[expose] def comp (M : P.SubmoduleModel W) {W' : Submodule ℂ M.space.Carrier}
     (M' : M.pair.SubmoduleModel W') : P.SubmoduleModel (W'.map M.embed) where
   space := M'.space
@@ -263,8 +269,8 @@ theorem comp_embed : (M.comp M').embed = M.embed ∘ₗ M'.embed :=
 
 end comp
 
-/-- Shift a model of `W` by `c`: the shifted model pair embeds onto the same submodule for the
-shifted pair. -/
+/-- Shift a model of {lean}`W` by {lean}`c`: the shifted model pair embeds onto the same submodule
+for the shifted pair. -/
 @[expose] def shift (M : P.SubmoduleModel W) (c : ℤ) : (P.shift c).SubmoduleModel W where
   space := M.space.shift c
   pair := M.pair.shift c
@@ -291,13 +297,13 @@ theorem shift_pair (M : P.SubmoduleModel W) (c : ℤ) : (M.shift c).pair = M.pai
 theorem shift_embed (M : P.SubmoduleModel W) (c : ℤ) : (M.shift c).embed = M.embed :=
   (rfl)
 
-/-- The shift of a model pair of `W` is graded-isomorphic to any model pair of `W` for the shifted
-pair. -/
+/-- The shift of a model pair of {lean}`W` is graded-isomorphic to any model pair of {lean}`W` for
+the shifted pair. -/
 theorem isomorphic_shift (M : P.SubmoduleModel W) {c : ℤ} (M' : (P.shift c).SubmoduleModel W) :
     (M.pair.shift c).Isomorphic M'.pair :=
   M.shift_pair c ▸ (M.shift c).isomorphic M'
 
-/-- The embedding of a model carries the image of its operator onto the image of `W` under the
+/-- The embedding of a model carries the image of its operator onto the image of {lean}`W` under the
 ambient operator. -/
 theorem map_range_operator (M : P.SubmoduleModel W) :
     (LinearMap.range M.pair.operator).map M.embed = W.map P.operator := by
@@ -383,8 +389,8 @@ namespace SubmoduleModel
 
 variable {P : GradedPair S d} {W : Submodule ℂ S.Carrier}
 
-/-- The image of a model of `W`: the chosen image model of its pair, embedded through `M` onto
-`W.map P.operator`. -/
+/-- The image of a model of {lean}`W`: the chosen image model of its pair, embedded through
+{lean}`M` onto {lean}`W.map P.operator`. -/
 @[expose] noncomputable def image (M : P.SubmoduleModel W) : P.SubmoduleModel (W.map P.operator) :=
   (M.comp M.pair.imageModel).congr M.map_range_operator
 
@@ -405,8 +411,8 @@ theorem image_embed (M : P.SubmoduleModel W) :
 
 end SubmoduleModel
 
-/-- The `k`-th iterated image of a pair: a coordinate model of the actual range of
-`P.operator ^ k`. The zeroth one is the pair itself, and each next one is the image of the
+/-- The {lean}`k`-th iterated image of a pair: a coordinate model of the actual range of
+{lean}`P.operator ^ k`. The zeroth one is the pair itself, and each next one is the image of the
 previous one. -/
 @[expose] noncomputable def iteratedImage (P : GradedPair S d) :
     (k : ℕ) → P.SubmoduleModel (LinearMap.range (P.operator ^ k))
@@ -434,21 +440,21 @@ theorem iteratedImage_succ_space (P : GradedPair S d) (k : ℕ) :
     (P.iteratedImage (k + 1)).space = (P.iteratedImage k).pair.imageModel.space :=
   (rfl)
 
-/-- The `(k + 1)`-st iterated image is the image of the `k`-th. -/
+/-- The $`(k + 1)`-st iterated image is the image of the {lean}`k`-th. -/
 @[simp]
 theorem iteratedImage_succ_pair (P : GradedPair S d) (k : ℕ) :
     (P.iteratedImage (k + 1)).pair = (P.iteratedImage k).pair.imageModel.pair :=
   (rfl)
 
-/-- The `(k + 1)`-st iterated image is embedded through the `k`-th by the chosen image model of
-its pair. -/
+/-- The $`(k + 1)`-st iterated image is embedded through the {lean}`k`-th by the chosen image model
+of its pair. -/
 @[simp]
 theorem iteratedImage_succ_embed (P : GradedPair S d) (k : ℕ) :
     (P.iteratedImage (k + 1)).embed =
       (P.iteratedImage k).embed ∘ₗ (P.iteratedImage k).pair.imageModel.embed :=
   (rfl)
 
-/-- The `k`-th iterated image is zero-dimensional exactly when `P.operator ^ k = 0`. -/
+/-- The {lean}`k`-th iterated image is zero-dimensional exactly when {lean}`P.operator ^ k = 0`. -/
 theorem iteratedImage_n_eq_zero_iff (P : GradedPair S d) (k : ℕ) :
     (P.iteratedImage k).space.n = 0 ↔ P.operator ^ k = 0 := by
   rw [SubmoduleModel.n_eq_zero_iff, LinearMap.range_eq_bot]
@@ -459,8 +465,8 @@ theorem exists_iteratedImage_n_eq_zero (P : GradedPair S d) :
   obtain ⟨k, hk⟩ := P.isNilpotent
   exact ⟨k, (P.iteratedImage_n_eq_zero_iff k).2 hk⟩
 
-/-- The `k`-th iterated image of a shifted pair is the shift of the `k`-th iterated image, up to
-graded isomorphism. -/
+/-- The {lean}`k`-th iterated image of a shifted pair is the shift of the {lean}`k`-th iterated
+image, up to graded isomorphism. -/
 theorem isomorphic_shift_iteratedImage (P : GradedPair S d) (c : ℤ) (k : ℕ) :
     ((P.iteratedImage k).pair.shift c).Isomorphic ((P.shift c).iteratedImage k).pair := by
   have h := (P.iteratedImage k).isomorphic_shift

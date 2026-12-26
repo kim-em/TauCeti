@@ -11,88 +11,92 @@ public import TauCeti.CategoryTheory.Preadditive.Indecomposable
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Representation
 public import TauCeti.RepresentationTheory.Quiver.Representation.Simple
 import Mathlib.CategoryTheory.PathCategory.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflecting an indecomposable representation at a sink
 
-The Bernstein-Gelfand-Ponomarev reflection at a sink `i` replaces the vertex space `Mᵢ` by the
-kernel of the sum `TauCeti.incomingSum` of the arrows into `i`, and it acts on dimension vectors by
-the simple reflection `sᵢ` whenever that sum is onto (`TauCeti.dimVector_reflectRep`). This file
-discharges that hypothesis: the sum of the arrows into a sink is onto for every indecomposable
-representation except the vertex simple `Sᵢ`, which is the representation the reflection
-annihilates.
+The Bernstein-Gelfand-Ponomarev reflection at a sink $`i` replaces the vertex space $`M_i` by the
+kernel of the sum {name}`TauCeti.incomingSum` of the arrows into $`i`, and it acts on dimension
+vectors by the simple reflection $`s_i` whenever that sum is onto
+({name}`TauCeti.dimVector_reflectRep`). This file discharges that hypothesis: the sum of the arrows
+into a sink is onto for every indecomposable representation except the vertex simple $`S_i`, which
+is the representation the reflection annihilates.
 
-One construction does the work. A linear endomorphism `π` of `Mᵢ` that the paths through `i` do
-not see extends by the identity at the other vertices to an endomorphism `TauCeti.vertexEnd` of
-the whole representation, idempotent as soon as `π` is. The category of representations is
-abelian, hence idempotent complete, so an indecomposable object carries no idempotent endomorphism
-besides `0` and the identity (`TauCeti.idempotent_eq_zero_or_id_of_indecomposable`), and therefore
-`π` itself is `0` or the identity. Applied to the projection onto the range of the incoming sum
-along a complement, this says the range is all of `Mᵢ` unless `M` vanishes away from `i`; applied
-to the projection onto a line, it says a representation concentrated at `i` is a line there, hence
-is `Sᵢ`, provided `i` carries no nontrivial closed path.
+One construction does the work. A linear endomorphism $`\pi` of $`M_i` that the paths through $`i`
+do not see extends by the identity at the other vertices to an endomorphism
+{forward}`TauCeti.vertexEnd` of the whole representation, idempotent as soon as $`\pi` is. The
+category of representations is abelian, hence idempotent complete, so an indecomposable object
+carries no idempotent endomorphism besides $`0` and the identity
+({name}`TauCeti.idempotent_eq_zero_or_id_of_indecomposable`), and therefore $`\pi` itself is $`0` or
+the identity. Applied to the projection onto the range of the incoming sum along a complement, this
+says the range is all of $`M_i` unless $`M` vanishes away from $`i`; applied to the projection onto
+a line, it says a representation concentrated at $`i` is a line there, hence is $`S_i`, provided
+$`i` carries no nontrivial closed path.
 
-`TauCeti.vertexEnd` is stated at a vertex, not at a sink: naturality needs only that no path from
-elsewhere into `i` sees `π` before it, that no path from `i` to elsewhere sees `π` after it, and
-that `π` commutes with the maps of closed paths at `i`. At a sink the second condition is vacuous
-and all closed paths are trivial; the dual construction at a source, in
-`TauCeti.RepresentationTheory.Quiver.Reflection.Source.Indecomposable`, is the same theorem with
-the first condition vacuous instead.
+{forward}`TauCeti.vertexEnd` is stated at a vertex, not at a sink: naturality needs only that no
+path from elsewhere into $`i` sees $`\pi` before it, that no path from $`i` to elsewhere sees $`\pi`
+after it, and that $`\pi` commutes with the maps of closed paths at $`i`. At a sink the second
+condition is vacuous and all closed paths are trivial; the dual construction at a source, in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Source.Indecomposable`, is the same
+theorem with the first condition vacuous instead.
 
 ## Main definitions
 
-* `TauCeti.vertexEnd`: the endomorphism of `M` acting by a given endomorphism of `Mᵢ` at a vertex
-  `i` and by the identity elsewhere, with `TauCeti.vertexEnd_eq_id_iff` and
-  `TauCeti.vertexEnd_eq_zero_iff` recognizing when it is trivial.
+* {forward}`TauCeti.vertexEnd`: the endomorphism of $`M` acting by a given endomorphism of $`M_i` at
+  a vertex $`i` and by the identity elsewhere, with {forward}`TauCeti.vertexEnd_eq_id_iff` and
+  {forward}`TauCeti.vertexEnd_eq_zero_iff` recognizing when it is trivial.
 
 ## Main results
 
-* `TauCeti.vertexIdempotent_eq_id_or_eq_zero_of_indecomposable`: an idempotent of `Mᵢ` invisible to
-  the paths through `i` is the identity, or is zero and `M` vanishes away from `i`, with
-  `TauCeti.sinkIdempotent_eq_id_or_eq_zero_of_indecomposable` its form at a sink, where the
-  hypothesis reads "`π` fixes the image of every arrow into `i`".
-* `TauCeti.exists_ne_zero_span_eq_top_of_forall_subsingleton`,
-  `TauCeti.dimVector_eq_single_of_forall_subsingleton` and
-  `TauCeti.nonempty_iso_simpleRep_of_forall_subsingleton`: an indecomposable representation
+* {forward}`TauCeti.vertexIdempotent_eq_id_or_eq_zero_of_indecomposable`: an idempotent of $`M_i`
+  invisible to the paths through $`i` is the identity, or is zero and $`M` vanishes away from $`i`,
+  with {forward}`TauCeti.sinkIdempotent_eq_id_or_eq_zero_of_indecomposable` its form at a sink,
+  where the hypothesis reads "$`\pi` fixes the image of every arrow into $`i`".
+* {forward}`TauCeti.exists_ne_zero_span_eq_top_of_forall_subsingleton`,
+  {forward}`TauCeti.dimVector_eq_single_of_forall_subsingleton` and
+  {forward}`TauCeti.nonempty_iso_simpleRep_of_forall_subsingleton`: an indecomposable representation
   concentrated at a vertex with no nontrivial closed path is a line there, hence isomorphic to the
   vertex simple.
-* `TauCeti.nonempty_iso_of_forall_subsingleton`: two such representations concentrated at the same
-  vertex are isomorphic; unlike the comparison with the vertex simple, this needs no restriction
-  on universes.
-* `TauCeti.incomingSum_surjective_of_indecomposable`: **the sum of the arrows into a sink is onto
-  for every indecomposable representation not isomorphic to the vertex simple there.**
-* `TauCeti.dimVector_reflectRep_of_indecomposable`: consequently the reflection at a sink acts on
-  the dimension vector of such a representation by the simple reflection at that vertex.
+* {forward}`TauCeti.nonempty_iso_of_forall_subsingleton`: two such representations concentrated at
+  the same vertex are isomorphic; unlike the comparison with the vertex simple, this needs no
+  restriction on universes.
+* {forward}`TauCeti.incomingSum_surjective_of_indecomposable`: *the sum of the arrows into a sink is
+  onto for every indecomposable representation not isomorphic to the vertex simple there.*
+* {forward}`TauCeti.dimVector_reflectRep_of_indecomposable`: consequently the reflection at a sink
+  acts on the dimension vector of such a representation by the simple reflection at that vertex.
 
 ## Implementation notes
 
-`TauCeti.sinkIdempotent_eq_id_or_eq_zero_of_indecomposable` takes its hypothesis on `π` in the form
-"`π` fixes the image of each arrow into `i`" rather than "`π` fixes the range of
-`TauCeti.incomingSum`". The two agree on a finite quiver, by
-`TauCeti.map_toPath_mem_range_incomingSum`, but the arrow form needs no finiteness, and neither
-then do the construction, its recognition lemmas, or the statement that an indecomposable
+{forward}`TauCeti.sinkIdempotent_eq_id_or_eq_zero_of_indecomposable` takes its hypothesis on $`\pi`
+in the form "$`\pi` fixes the image of each arrow into $`i`" rather than "$`\pi` fixes the range of
+{name}`TauCeti.incomingSum`". The two agree on a finite quiver, by
+{name}`TauCeti.map_toPath_mem_range_incomingSum`, but the arrow form needs no finiteness, and
+neither then do the construction, its recognition lemmas, or the statement that an indecomposable
 representation concentrated at a sink is a line there. Finiteness enters only where
-`TauCeti.incomingSum` does.
+{name}`TauCeti.incomingSum` does.
 
-The results comparing `M` with `TauCeti.simpleRep k Q i` are stated in the last section, where the
-quiver, its arrows and the field all live in one universe. This is forced, not chosen: the vertex
-spaces of a reflected representation are cut out of a product indexed by the arrows, so
-`TauCeti.reflectRep` needs them in `max v w x`, while `Sᵢ` puts the field itself at `i` and so
-needs them in the universe of the field. A statement mentioning both therefore has to identify the
-two, and the general statements above -- which name no vertex simple -- are proved in the wider
-setting and specialize to it.
+The results comparing $`M` with {name}`TauCeti.simpleRep` applied to $`k`, $`Q` and $`i` are stated
+in the last section, where the quiver, its arrows and the field all live in one universe. This is
+forced, not chosen: the vertex spaces of a reflected representation are cut out of a product indexed
+by the arrows, so {name}`TauCeti.reflectRep` needs them in $`\max(v, w, x)`, while $`S_i` puts the
+field itself at $`i` and so needs them in the universe of the field. A statement mentioning both
+therefore has to identify the two, and the general statements above -- which name no vertex simple
+-- are proved in the wider setting and specialize to it.
 
-As in the neighbouring files, a vertex `i : Q` is used as an object of the free category
-`CategoryTheory.Paths Q`, which is `Q` only by unfolding a semireducible definition. Rewriting
-cannot see through that identification, so every step that branches on equality of vertices is
-factored through a lemma quantified over `Q`, and the components of `TauCeti.vertexEnd` are
-supplied by the private `vertexEndApp`; `TauCeti.vertexEnd_app_self` and
-`TauCeti.vertexEnd_app_of_ne` are the interface.
+As in the neighbouring files, a vertex $`i : Q` is used as an object of the free category
+{forward_lean}`CategoryTheory.Paths Q`, which is $`Q` only by unfolding a semireducible definition.
+Rewriting cannot see through that identification, so every step that branches on equality of
+vertices is factored through a lemma quantified over $`Q`, and the components of
+{forward}`TauCeti.vertexEnd` are supplied by the private {forward}`TauCeti.vertexEndApp`;
+{forward}`TauCeti.vertexEnd_app_self` and {forward}`TauCeti.vertexEnd_app_of_ne` are the interface.
 
 ## References
 
-This is the identity `dim (C⁺ᵢ M) = sᵢ · dim M` with its hypothesis discharged. See
-Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and Derksen--Weyman, *An
+This is the identity $`\dim(C^+_i(M)) = s_i \cdot \dim M` with its hypothesis discharged. See
+Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Derksen--Weyman, *An
 Introduction to Quiver Representations*, Ch. 2.
 -/
 
@@ -118,8 +122,8 @@ variable {π : M.obj i →ₗ[k] M.obj i}
 
 variable (M π) in
 open scoped Classical in
-/-- The vertex components of `TauCeti.vertexEnd`: the given endomorphism at `i`, the identity
-elsewhere. -/
+/-- The vertex components of {forward}`TauCeti.vertexEnd`: the given endomorphism at {lean}`i`, the
+identity elsewhere. -/
 private noncomputable def vertexEndApp (a : Q) : M.obj a ⟶ M.obj a :=
   if h : a = i then eqToHom (by rw [h]) ≫ ModuleCat.ofHom π ≫ eqToHom (by rw [h])
   else 𝟙 (M.obj a)
@@ -134,8 +138,8 @@ private theorem vertexEndApp_of_ne {a : Q} (ha : a ≠ i) : vertexEndApp M π a 
   classical
   simp only [vertexEndApp, dite_eq_right ha]
 
-/-- A vector fixed on the image of every arrow into `i` is fixed on the image of every path into
-`i` from another vertex: such a path ends with an arrow into `i`. -/
+/-- A vector fixed on the image of every arrow into {lean}`i` is fixed on the image of every path
+into {lean}`i` from another vertex: such a path ends with an arrow into {lean}`i`. -/
 private theorem map_path_fixed
     (hπ : ∀ (b : Q) (e : b ⟶ i) (z : M.obj b), π ((M.map e.toPath).hom z) =
       (M.map e.toPath).hom z)
@@ -172,13 +176,14 @@ private theorem vertexEndApp_naturality
     · rw [vertexEndApp_of_ne hb, Category.comp_id]
 
 variable (M) in
-/-- **The endomorphism of `M` given by an endomorphism at one vertex.** For a linear endomorphism
-`π` of `Mᵢ` that no path into `i` from elsewhere sees before it (`hin`), that no path out of `i`
-to elsewhere sees after it (`hout`), and that commutes with every closed-path map at `i` (`hcomm`),
-this is the endomorphism of `M` acting by `π` at `i` and by the identity at every other vertex.
+/-- *The endomorphism of {lean}`M` given by an endomorphism at one vertex.* For a linear
+endomorphism {lean}`π` of $`M_i` that no path into {lean}`i` from elsewhere sees before it
+({lean}`hin`), that no path out of {lean}`i` to elsewhere sees after it ({lean}`hout`), and that
+commutes with every closed-path map at {lean}`i` ({lean}`hcomm`), this is the endomorphism of
+{lean}`M` acting by {lean}`π` at {lean}`i` and by the identity at every other vertex.
 
-The three hypotheses hold at a sink and, dually, at a source; they are what naturality asks for,
-one case of the square for each of the four positions of `i` relative to the ends of a path. -/
+The three hypotheses hold at a sink and, dually, at a source; they are what naturality asks for, one
+case of the square for each of the four positions of {lean}`i` relative to the ends of a path. -/
 noncomputable def vertexEnd (π : M.obj i →ₗ[k] M.obj i)
     (hin : ∀ (a : Q) (p : Quiver.Path a i), a ≠ i → ∀ z : M.obj a,
       π ((M.map p).hom z) = (M.map p).hom z)
@@ -200,12 +205,12 @@ variable
 private theorem vertexEnd_app (a : Q) :
     (vertexEnd M π hin hout hcomm).app a = vertexEndApp M π a := rfl
 
-/-- At its vertex, `TauCeti.vertexEnd` acts by the given endomorphism. -/
+/-- At its vertex, {name}`TauCeti.vertexEnd` acts by the given endomorphism. -/
 @[simp]
 theorem vertexEnd_app_self : (vertexEnd M π hin hout hcomm).app i = ModuleCat.ofHom π :=
   (vertexEnd_app i).trans vertexEndApp_self
 
-/-- Away from its vertex, `TauCeti.vertexEnd` acts by the identity. -/
+/-- Away from its vertex, {name}`TauCeti.vertexEnd` acts by the identity. -/
 @[simp]
 theorem vertexEnd_app_of_ne {a : Q} (ha : a ≠ i) :
     (vertexEnd M π hin hout hcomm).app a = 𝟙 (M.obj a) :=
@@ -234,12 +239,12 @@ private theorem vertexEndApp_eq_zero (hzero : π = 0)
     rw [vertexEndApp_of_ne ha]
     exact (Limits.IsZero.iff_id_eq_zero _).mp (ModuleCat.isZero_of_subsingleton _)
 
-/-- `TauCeti.vertexEnd` is idempotent as soon as the endomorphism it is built from is. -/
+/-- {name}`TauCeti.vertexEnd` is idempotent as soon as the endomorphism it is built from is. -/
 theorem vertexEnd_comp_self (hidem : IsIdempotentElem π) :
     vertexEnd M π hin hout hcomm ≫ vertexEnd M π hin hout hcomm = vertexEnd M π hin hout hcomm :=
   NatTrans.ext (funext fun a ↦ vertexEndApp_comp_self hidem a)
 
-/-- `TauCeti.vertexEnd` is the identity exactly when the endomorphism it is built from is. -/
+/-- {name}`TauCeti.vertexEnd` is the identity exactly when the endomorphism it is built from is. -/
 @[simp]
 theorem vertexEnd_eq_id_iff : vertexEnd M π hin hout hcomm = 𝟙 M ↔ π = LinearMap.id := by
   refine ⟨fun h ↦ ?_, fun h ↦ NatTrans.ext (funext fun a ↦ vertexEndApp_eq_id h a)⟩
@@ -247,9 +252,9 @@ theorem vertexEnd_eq_id_iff : vertexEnd M π hin hout hcomm = 𝟙 M ↔ π = Li
   rw [vertexEnd_app_self] at happ
   exact congrArg ModuleCat.Hom.hom happ
 
-/-- `TauCeti.vertexEnd` vanishes exactly when the endomorphism it is built from vanishes and the
-representation is concentrated at its vertex: elsewhere it acts by the identity, which is zero only
-on a vanishing vertex space. -/
+/-- {name}`TauCeti.vertexEnd` vanishes exactly when the endomorphism it is built from vanishes and
+the representation is concentrated at its vertex: elsewhere it acts by the identity, which is zero
+only on a vanishing vertex space. -/
 @[simp]
 theorem vertexEnd_eq_zero_iff :
     vertexEnd M π hin hout hcomm = 0 ↔ π = 0 ∧ ∀ a : Q, a ≠ i → Subsingleton (M.obj a) := by
@@ -272,11 +277,10 @@ private theorem isZero_of_forall_subsingleton (hall : ∀ a : Q, Subsingleton (M
     Limits.IsZero M :=
   Functor.isZero _ fun a ↦ @ModuleCat.isZero_of_subsingleton k _ (M.obj a) (hall a)
 
-/-- **An idempotent at a vertex of an indecomposable representation is trivial.** Let `M` be an
-indecomposable representation. An idempotent endomorphism of `Mᵢ` invisible to the paths through
-`i`, in the sense of
-`TauCeti.vertexEnd`, is either the identity, or zero — and in the second case `M` vanishes away
-from `i`. -/
+/-- *An idempotent at a vertex of an indecomposable representation is trivial.* Let {lean}`M` be an
+indecomposable representation. An idempotent endomorphism of $`M_i` invisible to the paths through
+{lean}`i`, in the sense of {name}`TauCeti.vertexEnd`, is either the identity, or zero — and in the
+second case {lean}`M` vanishes away from {lean}`i`. -/
 theorem vertexIdempotent_eq_id_or_eq_zero_of_indecomposable
     (hM : Indecomposable M) (π : M.obj i →ₗ[k] M.obj i)
     (hin : ∀ (a : Q) (p : Quiver.Path a i), a ≠ i → ∀ z : M.obj a,
@@ -292,10 +296,10 @@ theorem vertexIdempotent_eq_id_or_eq_zero_of_indecomposable
   · exact Or.inr ((vertexEnd_eq_zero_iff (hin := hin) (hout := hout) (hcomm := hcomm)).mp h)
   · exact Or.inl ((vertexEnd_eq_id_iff (hin := hin) (hout := hout) (hcomm := hcomm)).mp h)
 
-/-- **An idempotent at a sink of an indecomposable representation is trivial.** Let `i` be a sink
-of `Q` and `M` an indecomposable representation. An idempotent endomorphism of `Mᵢ` fixing the
-image of every arrow into `i` is either the identity, or zero — and in the second case `M` vanishes
-away from `i`. -/
+/-- *An idempotent at a sink of an indecomposable representation is trivial.* Let {lean}`i` be a
+sink of {lean}`Q` and {lean}`M` an indecomposable representation. An idempotent endomorphism of
+$`M_i` fixing the image of every arrow into {lean}`i` is either the identity, or zero — and in the
+second case {lean}`M` vanishes away from {lean}`i`. -/
 theorem sinkIdempotent_eq_id_or_eq_zero_of_indecomposable (hi : IsSink i)
     (hM : Indecomposable M) (π : M.obj i →ₗ[k] M.obj i)
     (hπ : ∀ (b : Q) (e : b ⟶ i) (z : M.obj b), π ((M.map e.toPath).hom z) =
@@ -308,9 +312,9 @@ theorem sinkIdempotent_eq_id_or_eq_zero_of_indecomposable (hi : IsSink i)
     (fun p ↦ by rw [hi.path_self_eq_nil p, QuiverRep.map_nil, Category.id_comp, Category.comp_id])
     hidem
 
-/-- **An indecomposable representation concentrated at one vertex is a line there**: if `M`
-vanishes away from a vertex `i` carrying no closed path but the trivial one, its vertex space at
-`i` is spanned by a single nonzero vector. -/
+/-- *An indecomposable representation concentrated at one vertex is a line there*: if {lean}`M`
+vanishes away from a vertex {lean}`i` carrying no closed path but the trivial one, its vertex space
+at {lean}`i` is spanned by a single nonzero vector. -/
 theorem exists_ne_zero_span_eq_top_of_forall_subsingleton
     (hloop : ∀ p : Quiver.Path i i, p = Quiver.Path.nil)
     (hM : Indecomposable M) (h : ∀ a : Q, a ≠ i → Subsingleton (M.obj a)) :
@@ -375,8 +379,8 @@ theorem finrank_end_eq_one_of_forall_subsingleton
   · have : Subsingleton (M.obj a) := h a ha
     exact ModuleCat.hom_ext (LinearMap.ext fun _ ↦ Subsingleton.elim _ _)
 
-/-- **An indecomposable representation concentrated at a vertex carrying no nontrivial closed path
-has the corresponding simple dimension vector.** -/
+/-- *An indecomposable representation concentrated at a vertex carrying no nontrivial closed path
+has the corresponding simple dimension vector.* -/
 theorem dimVector_eq_single_of_forall_subsingleton [DecidableEq Q]
     (hloop : ∀ p : Quiver.Path i i, p = Quiver.Path.nil)
     (hM : Indecomposable M) (h : ∀ a : Q, a ≠ i → Subsingleton (M.obj a)) :
@@ -395,7 +399,7 @@ theorem dimVector_eq_single_of_forall_subsingleton [DecidableEq Q]
   · rw [Pi.single_eq_same, hone, Nat.cast_one]
   · rw [Pi.single_eq_of_ne hj, hzero j hj, Nat.cast_zero]
 
-/-- **Two indecomposable representations concentrated at the same vertex are isomorphic**, provided
+/-- *Two indecomposable representations concentrated at the same vertex are isomorphic*, provided
 that vertex carries no closed path but the trivial one. Each is a line at that vertex and zero
 elsewhere, and no arrow joins the vertex to itself, so any linear isomorphism of the two lines is an
 isomorphism of representations. -/
@@ -432,11 +436,11 @@ section IncomingSum
 
 variable [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
 
-/-- **The sum of the arrows into a sink of an indecomposable representation is onto, unless the
-representation is concentrated at that sink.** This is the surjectivity hypothesis of
-`TauCeti.dimVector_reflectRep`, discharged: the range of the incoming sum is a direct summand of
-`Mᵢ`, so a proper range would split `M`, and the only splitting an indecomposable representation
-admits leaves nothing outside the sink. -/
+/-- *The sum of the arrows into a sink of an indecomposable representation is onto, unless the
+representation is concentrated at that sink.* This is the surjectivity hypothesis of
+{name}`TauCeti.dimVector_reflectRep`, discharged: the range of the incoming sum is a direct summand
+of $`M_i`, so a proper range would split {lean}`M`, and the only splitting an indecomposable
+representation admits leaves nothing outside the sink. -/
 theorem incomingSum_surjective_or_forall_subsingleton (hi : IsSink i) (hM : Indecomposable M) :
     Function.Surjective (incomingSum M i) ∨ ∀ a : Q, a ≠ i → Subsingleton (M.obj a) := by
   -- project onto the range of the incoming sum along a complement
@@ -469,7 +473,7 @@ variable {M : QuiverRep.{u, u, u, u} k Q} {i : Q}
 
 /-- A representation concentrated at a vertex carrying no closed path but the trivial one is
 annihilated by every path of positive length out of that vertex, so every vector of the vertex
-space there satisfies the hypothesis of `TauCeti.simpleRepHom`. -/
+space there satisfies the hypothesis of {name}`TauCeti.simpleRepHom`. -/
 private theorem map_eq_zero_of_forall_subsingleton
     (hloop : ∀ p : Quiver.Path i i, p = Quiver.Path.nil)
     (h : ∀ a : Q, a ≠ i → Subsingleton (M.obj a)) (y : M.obj ((Paths.of Q).obj i)) {a : Q}
@@ -480,7 +484,7 @@ private theorem map_eq_zero_of_forall_subsingleton
   · have := h a ha
     exact Subsingleton.elim _ _
 
-/-- **An indecomposable representation concentrated at one vertex is the vertex simple there**,
+/-- *An indecomposable representation concentrated at one vertex is the vertex simple there*,
 provided that vertex carries no closed path but the trivial one. -/
 theorem nonempty_iso_simpleRep_of_forall_subsingleton
     (hloop : ∀ p : Quiver.Path i i, p = Quiver.Path.nil) (hM : Indecomposable M)
@@ -492,17 +496,17 @@ theorem nonempty_iso_simpleRep_of_forall_subsingleton
 
 variable [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
 
-/-- **The sum of the arrows into a sink is onto for every indecomposable representation other than
-the vertex simple there.** The vertex simple `Sᵢ` is genuinely excluded, by
-`TauCeti.incomingSum_not_surjective`. -/
+/-- *The sum of the arrows into a sink is onto for every indecomposable representation other than
+the vertex simple there.* The vertex simple $`S_i` is genuinely excluded, by
+{name}`TauCeti.incomingSum_not_surjective`. -/
 theorem incomingSum_surjective_of_indecomposable (hi : IsSink i) (hM : Indecomposable M)
     (hne : ¬ Nonempty (M ≅ simpleRep k Q i)) : Function.Surjective (incomingSum M i) :=
   (incomingSum_surjective_or_forall_subsingleton hi hM).resolve_right fun h ↦
     hne (nonempty_iso_simpleRep_of_forall_subsingleton hi.path_self_eq_nil hM h)
 
-/-- **The reflection at a sink acts on the dimension vector of an indecomposable representation by
-the simple reflection there**, unless that representation is the vertex simple at the sink, which
-the reflection annihilates instead. This is the identity `dim (C⁺ᵢ M) = sᵢ · dim M` with its
+/-- *The reflection at a sink acts on the dimension vector of an indecomposable representation by
+the simple reflection there*, unless that representation is the vertex simple at the sink, which the
+reflection annihilates instead. This is the identity $`\dim(C^+_i(M)) = s_i \cdot \dim M` with its
 hypothesis discharged. -/
 theorem dimVector_reflectRep_of_indecomposable [DecidableEq Q] (hi : IsSink i)
     (hM : Indecomposable M) (hne : ¬ Nonempty (M ≅ simpleRep k Q i))

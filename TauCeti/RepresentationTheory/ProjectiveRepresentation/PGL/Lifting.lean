@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.PGL.Basic
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Linearization
 
+set_option doc.verso true
+
 /-!
 # Lifting matrix projective representations over a prescribed extension
 
@@ -16,13 +18,13 @@ homomorphism to a finite matrix projective linear group lifts to a homomorphism 
 general linear group of the same size. The resulting square commutes exactly after
 projectivization: no choice of scalar representatives appears in the conclusion.
 
-This combines `MonoidHom.exists_isProjectiveRep_toPGL_eq` with
-`TauCeti.IsProjectiveRep.exists_linearization_of_characterTransgression_surjective`.
+This combines {name}`MonoidHom.exists_isProjectiveRep_toPGL_eq` with
+{name}`TauCeti.IsProjectiveRep.exists_linearization_of_characterTransgression_surjective`.
 The kernel action need not be trivial; equivariant kernel characters suffice.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 1 and 3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 1 and 3.
 -/
 
 public section

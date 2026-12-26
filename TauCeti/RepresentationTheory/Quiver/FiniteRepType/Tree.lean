@@ -11,6 +11,9 @@ public import TauCeti.RepresentationTheory.Quiver.EulerForm
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.ExtendedDynkin
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Obstructions
 import Mathlib.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite representation type of a tree quiver forces a positive definite Tits form
@@ -18,45 +21,50 @@ import Mathlib.Data.Fin.Tuple.Sort
 This file proves the converse half of Gabriel's dichotomy for quivers whose underlying graph is a
 tree: such a quiver of finite representation type has a positive definite Tits form.
 
-The argument is the graph-theoretic half of Gabriel's theorem. The extended Dynkin trees `D~ₘ₊₄`,
-`E₆~`, `E₇~` and `E₈~` obstruct finite representation type wherever they occur in the underlying
-graph (`TauCeti.not_isFiniteRepType_of_copy_affineD` and its siblings), so it is enough to show that
-a finite tree containing none of them has a positive definite matrix `2I - A`:
+The argument is the graph-theoretic half of Gabriel's theorem. The extended Dynkin trees
+$`\tilde{D}_{m+4}`, $`\tilde{E}_6`, $`\tilde{E}_7` and $`\tilde{E}_8` obstruct finite representation
+type wherever they occur in the underlying graph
+({name}`TauCeti.not_isFiniteRepType_of_copy_affineD` and its siblings), so it is enough to show that
+a finite tree containing none of them has a positive definite matrix $`2I - A`:
 
-* a vertex of degree at least four is the centre of a copy of `D~₄`;
-* two vertices of degree at least three, joined by the path between them, carry a copy of `D~ₘ₊₄`;
-* a tree with no vertex of degree three is a path, the diagram of type `Aₙ`;
+* a vertex of degree at least four is the centre of a copy of $`\tilde{D}_4`;
+* two vertices of degree at least three, joined by the path between them, carry a copy of
+  $`\tilde{D}_{m+4}`;
+* a tree with no vertex of degree three is a path, the diagram of type $`A_n`;
 * a tree with a unique vertex of degree three is a star with three arms
-  (`TauCeti.exists_equiv_forall_eq_starCartanMatrix_of_isTree_of_isSimplyLaced`), and its arms are
-  either those of `Dₙ`, `E₆`, `E₇` or `E₈`, or long enough to contain `E₆~`, `E₇~` or `E₈~`.
+  ({name}`TauCeti.exists_equiv_forall_eq_starCartanMatrix_of_isTree_of_isSimplyLaced`), and its arms
+  are either those of $`D_n`, $`E_6`, $`E_7` or $`E_8`, or long enough to contain $`\tilde{E}_6`,
+  $`\tilde{E}_7` or $`\tilde{E}_8`.
 
 The Cartan matrices of the simply-laced Dynkin types are positive definite
-(`TauCeti.DynkinType.IsSimplyLaced.posDef_map_intCast_cartanMatrix`), and the Tits form of a quiver
-with no loops and at most one arrow in total, counting both directions, between any two distinct
-vertices is half the form of `2I - A` for its underlying graph
-(`TauCeti.titsForm_posDef_iff_posDef_graphCartanMatrix`).
+({name}`TauCeti.DynkinType.IsSimplyLaced.posDef_map_intCast_cartanMatrix`), and the Tits form of a
+quiver with no loops and at most one arrow in total, counting both directions, between any two
+distinct vertices is half the form of $`2I - A` for its underlying graph
+({name}`TauCeti.titsForm_posDef_iff_posDef_graphCartanMatrix`).
 
 ## Main results
 
-* `SimpleGraph.IsTree.posDef_graphCartanMatrix`: a finite tree containing no copy of `D~ₘ₊₄`, `E₆~`,
-  `E₇~` or `E₈~` has a positive definite matrix `2I - A`.
-* `TauCeti.IsFiniteRepType.posDef_titsForm_of_isTree`: **a quiver of finite representation type
-  whose underlying graph is a tree has a positive definite Tits form.**
+* {forward}`SimpleGraph.IsTree.posDef_graphCartanMatrix`: a finite tree containing no copy of
+  $`\tilde{D}_{m+4}`, $`\tilde{E}_6`, $`\tilde{E}_7` or $`\tilde{E}_8` has a positive definite
+  matrix $`2I - A`.
+* {forward}`TauCeti.IsFiniteRepType.posDef_titsForm_of_isTree`: *a quiver of finite representation
+  type whose underlying graph is a tree has a positive definite Tits form.*
 
 ## Implementation notes
 
-The extended Dynkin trees are the underlying graphs of the quivers `TauCeti.Quiver.AffineD m`,
-`TauCeti.Quiver.AffineE6`, `TauCeti.Quiver.AffineE7` and `TauCeti.Quiver.AffineE8`, on which their
-infinite families of indecomposables are built, so the copies are stated for those graphs.
+The extended Dynkin trees are the underlying graphs of the quivers
+{forward_lean}`TauCeti.Quiver.AffineD m`, {name}`TauCeti.Quiver.AffineE6`,
+{name}`TauCeti.Quiver.AffineE7` and {name}`TauCeti.Quiver.AffineE8`, on which their infinite
+families of indecomposables are built, so the copies are stated for those graphs.
 
 Loops, parallel arrows and opposite arrows are excluded by the obstruction theorems in
-`TauCeti.RepresentationTheory.Quiver.FiniteRepType.Obstructions`.
+{module}`TauCeti.RepresentationTheory.Quiver.FiniteRepType.Obstructions`.
 
 ## References
 
-* P. Gabriel, *Unzerlegbare Darstellungen I*, Manuscripta Math. **6** (1972), 71--103.
-* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
-  Russian Math. Surveys **28** (1973), 17--32.
+* P. Gabriel, _Unzerlegbare Darstellungen I_, Manuscripta Math. *6* (1972), 71--103.
+* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
+  Russian Math. Surveys *28* (1973), 17--32.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
 -/
@@ -73,8 +81,8 @@ section Graph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- An injective map of vertices sending each arrow of a quiver to an edge of `G` exhibits the
-underlying graph of the quiver as contained in `G`. -/
+/-- An injective map of vertices sending each arrow of a quiver to an edge of {lean}`G` exhibits the
+underlying graph of the quiver as contained in {lean}`G`. -/
 private theorem isContained_underlyingGraph_of_hom {X : Type*} [_root_.Quiver X] (φ : X → V)
     (hφ : Function.Injective φ) (hadj : ∀ ⦃a b : X⦄, (a ⟶ b) → G.Adj (φ a) (φ b)) :
     underlyingGraph X ⊑ G :=
@@ -83,8 +91,9 @@ private theorem isContained_underlyingGraph_of_hom {X : Type*} [_root_.Quiver X]
     · exact hadj he.some
     · exact (hadj he.some).symm⟩, hφ⟩⟩
 
-/-- **A vertex of degree at least four is the centre of a copy of `D~₄`.** Its four neighbours and
-the vertex itself carry the underlying graph of `TauCeti.Quiver.AffineD 0`, the four-leaf star. -/
+/-- *A vertex of degree at least four is the centre of a copy of $`\tilde{D}_4`.* Its four
+neighbours and the vertex itself carry the underlying graph of {lean}`TauCeti.Quiver.AffineD 0`, the
+four-leaf star. -/
 private theorem degree_le_three_of_not_isContained [Fintype V] [DecidableRel G.Adj]
     (h : ¬ underlyingGraph (AffineD 0) ⊑ G) (v : V) : G.degree v ≤ 3 := by
   classical
@@ -109,9 +118,9 @@ private theorem degree_le_three_of_not_isContained [Fintype V] [DecidableRel G.A
     · have : (j' : ℕ) = j + 1 := e.down
       omega
 
-/-- **Two vertices of degree at least three in a tree carry a copy of `D~ₘ₊₄`.** The path between
-them is the spine, and two further neighbours at either end are the four leaves; that the six
-chosen vertices and the path are pairwise distinct is the uniqueness of paths in a tree. -/
+/-- *Two vertices of degree at least three in a tree carry a copy of $`\tilde{D}_{m+4}`.* The path
+between them is the spine, and two further neighbours at either end are the four leaves; that the
+six chosen vertices and the path are pairwise distinct is the uniqueness of paths in a tree. -/
 private theorem eq_of_three_le_degree [Fintype V] [DecidableRel G.Adj] (hG : G.IsTree)
     (h : ∀ m, ¬ underlyingGraph (AffineD m) ⊑ G) {u w : V} (hu : 3 ≤ G.degree u)
     (hw : 3 ≤ G.degree w) : u = w := by
@@ -181,8 +190,8 @@ private theorem diagramGraph_adj_of_starCartanMatrix
   refine ⟨e.symm.injective.ne hxy, h, ?_⟩
   rwa [← Matrix.transpose_apply (starCartanMatrix ℓ) x y, starCartanMatrix_transpose]
 
-/-- **A star whose three arms have at least two vertices beyond the centre contains `E₆~`**, the
-star `T₃,₃,₃`, as the centre and the first two vertices of each arm. -/
+/-- *A star whose three arms have at least two vertices beyond the centre contains $`\tilde{E}_6`*,
+the star $`T_{3,3,3}`, as the centre and the first two vertices of each arm. -/
 private theorem isContained_affineE6 (he : ∀ i j, A i j = starCartanMatrix ℓ (e i) (e j))
     (σ : Equiv.Perm (Fin 3)) (hσ : ∀ i, 2 ≤ ℓ (σ i)) :
     underlyingGraph AffineE6 ⊑ diagramGraph A := by
@@ -200,8 +209,8 @@ private theorem isContained_affineE6 (he : ∀ i j, A i j = starCartanMatrix ℓ
     | (obtain ⟨rfl⟩ := f
        exact diagramGraph_adj_of_starCartanMatrix he (by simp [ψ]) (by simp [ψ]))
 
-/-- **A star with one nonempty arm and two arms of at least three vertices beyond the centre
-contains `E₇~`**, the star `T₂,₄,₄`. -/
+/-- *A star with one nonempty arm and two arms of at least three vertices beyond the centre
+contains $`\tilde{E}_7`*, the star $`T_{2,4,4}`. -/
 private theorem isContained_affineE7 (he : ∀ i j, A i j = starCartanMatrix ℓ (e i) (e j))
     (σ : Equiv.Perm (Fin 3)) (h₀ : 1 ≤ ℓ (σ 0)) (h₁ : 3 ≤ ℓ (σ 1)) (h₂ : 3 ≤ ℓ (σ 2)) :
     underlyingGraph AffineE7 ⊑ diagramGraph A := by
@@ -220,8 +229,8 @@ private theorem isContained_affineE7 (he : ∀ i j, A i j = starCartanMatrix ℓ
   intro a b f
   cases f <;> exact diagramGraph_adj_of_starCartanMatrix he (by simp [ψ]) (by simp [ψ])
 
-/-- **A star with arms of at least one, two and five vertices beyond the centre contains `E₈~`**,
-the star `T₂,₃,₆`. -/
+/-- *A star with arms of at least one, two and five vertices beyond the centre contains
+$`\tilde{E}_8`*, the star $`T_{2,3,6}`. -/
 private theorem isContained_affineE8 (he : ∀ i j, A i j = starCartanMatrix ℓ (e i) (e j))
     (σ : Equiv.Perm (Fin 3)) (h₀ : 1 ≤ ℓ (σ 0)) (h₁ : 2 ≤ ℓ (σ 1)) (h₂ : 5 ≤ ℓ (σ 2)) :
     underlyingGraph AffineE8 ⊑ diagramGraph A := by
@@ -243,9 +252,9 @@ private theorem isContained_affineE8 (he : ∀ i j, A i j = starCartanMatrix ℓ
   intro a b f
   cases f <;> exact diagramGraph_adj_of_starCartanMatrix he (by simp [ψ]) (by simp [ψ])
 
-/-- **A relabelled simply-laced Cartan matrix is positive definite.** If the integer matrix `A`
-is the standard Cartan matrix of a simply-laced Dynkin type `t` along an injective relabelling of
-its indices, then `A` is positive definite over `ℚ`. -/
+/-- *A relabelled simply-laced Cartan matrix is positive definite.* If the integer matrix {lean}`A`
+is the standard Cartan matrix of a simply-laced Dynkin type {lean}`t` along an injective relabelling
+of its indices, then {lean}`A` is positive definite over $`\mathbb{Q}`. -/
 private theorem posDef_map_of_eq_cartanMatrix {t : DynkinType} (ht : t.IsSimplyLaced)
     {g : B → Fin t.rank} (hg : Function.Injective g)
     (h : ∀ i j, A i j = t.cartanMatrix (g i) (g j)) : (A.map (Int.castRingHom ℚ)).PosDef := by
@@ -256,10 +265,10 @@ private theorem posDef_map_of_eq_cartanMatrix {t : DynkinType} (ht : t.IsSimplyL
   rw [hA]
   exact ht.posDef_map_intCast_cartanMatrix.submatrix hg
 
-/-- **A star containing no exceptional extended Dynkin star is positive definite.** If `A` is the
-matrix of a star with three nonempty arms, along a relabelling, and its diagram contains none of
-`E₆~`, `E₇~` and `E₈~`, then the sorted arms are those of `Dₙ`, `E₆`, `E₇` or `E₈`, and `A` is
-positive definite over `ℚ`. -/
+/-- *A star containing no exceptional extended Dynkin star is positive definite.* If {lean}`A` is
+the matrix of a star with three nonempty arms, along a relabelling, and its diagram contains none of
+$`\tilde{E}_6`, $`\tilde{E}_7` and $`\tilde{E}_8`, then the sorted arms are those of $`D_n`, $`E_6`,
+$`E_7` or $`E_8`, and {lean}`A` is positive definite over $`\mathbb{Q}`. -/
 private theorem posDef_map_of_eq_starCartanMatrix
     (he : ∀ i j, A i j = starCartanMatrix ℓ (e i) (e j)) (hℓ : ∀ i, ℓ i ≠ 0)
     (hE₆ : ¬ underlyingGraph AffineE6 ⊑ diagramGraph A)
@@ -301,11 +310,12 @@ end Star
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- **A finite tree containing no extended Dynkin tree has a positive definite matrix `2I - A`.**
-If a finite tree `G` contains no copy of `D~ₘ₊₄`, `E₆~`, `E₇~` or `E₈~`, given as the underlying
-graphs of the quivers `TauCeti.Quiver.AffineD m`, `TauCeti.Quiver.AffineE6`,
-`TauCeti.Quiver.AffineE7` and `TauCeti.Quiver.AffineE8`, then `2I - A` is positive definite over
-`ℚ`: `G` is a Dynkin diagram of type `A`, `D` or `E`. -/
+/-- *A finite tree containing no extended Dynkin tree has a positive definite matrix $`2I - A`.* If
+a finite tree {lean}`G` contains no copy of $`\tilde{D}_{m+4}`, $`\tilde{E}_6`, $`\tilde{E}_7` or
+$`\tilde{E}_8`, given as the underlying graphs of the quivers
+{forward_lean}`TauCeti.Quiver.AffineD m`, {name}`TauCeti.Quiver.AffineE6`,
+{name}`TauCeti.Quiver.AffineE7` and {name}`TauCeti.Quiver.AffineE8`, then $`2I - A` is positive
+definite over $`\mathbb{Q}`: {lean}`G` is a Dynkin diagram of type $`A`, $`D` or $`E`. -/
 theorem _root_.SimpleGraph.IsTree.posDef_graphCartanMatrix [Finite V] [DecidableEq V]
     [DecidableRel G.Adj] (hG : G.IsTree) (hD : ∀ m, ¬ underlyingGraph (AffineD m) ⊑ G)
     (hE₆ : ¬ underlyingGraph AffineE6 ⊑ G) (hE₇ : ¬ underlyingGraph AffineE7 ⊑ G)
@@ -339,15 +349,17 @@ section Quiver
 
 variable {k : Type u} [Field k] {Q : Type v} [_root_.Quiver.{w} Q]
 
-/-- **Finite representation type of a tree quiver forces a positive definite Tits form.** A finite
+/-- *Finite representation type of a tree quiver forces a positive definite Tits form.* A finite
 quiver of finite representation type whose underlying graph is a tree has a positive definite
 Tits form.
 
-This is the converse of `TauCeti.isFiniteRepType_of_titsForm_posDef` for such quivers. The
-underlying graph contains none of the extended Dynkin trees, which obstruct finite representation
-type, so it is a Dynkin diagram (`SimpleGraph.IsTree.posDef_graphCartanMatrix`), and twice the Tits
-form is the form of the matrix `2I - A` of the underlying graph
-(`TauCeti.titsForm_posDef_iff_posDef_graphCartanMatrix`). -/
+This is the converse of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.FiniteRepType.PosDef")}`TauCeti.isFiniteRepType_of_titsForm_posDef`
+for such quivers. The underlying graph contains none of the extended Dynkin trees, which obstruct
+finite representation type, so it is a Dynkin diagram
+({name}`SimpleGraph.IsTree.posDef_graphCartanMatrix`), and twice the Tits form is the form of the
+matrix $`2I - A` of the underlying graph
+({name}`TauCeti.titsForm_posDef_iff_posDef_graphCartanMatrix`). -/
 theorem IsFiniteRepType.posDef_titsForm_of_isTree [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
     (h : IsFiniteRepType.{u, v, w, u} k Q)
     (htree : (underlyingGraph Q).IsTree) : (titsForm Q).PosDef := by

@@ -12,6 +12,9 @@ public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 public import TauCeti.RingTheory.TwoSidedIdeal.Homogeneous
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.Graded.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path-length grading of the preprojective algebra
@@ -23,38 +26,42 @@ relator are differences of sums of degree-two elements. Consequently the preproj
 ideal is homogeneous.
 
 Because the relation ideal is homogeneous, the generic descent
-`TauCeti.GradedAlgebra.quotientPiece` applies to it: the preprojective algebra `Pi_k(Q)` carries the
-induced path-length grading `TauCeti.preprojectiveGrade`, in which the vertex idempotents have
-degree `0`, the doubled arrows degree `1`, and the relator degree `2`. This file packages the
-graded-algebra structure and computes the concrete pieces. Its extension by zero to integer
-degrees allows the path grading to be used with internal shifts and graded module resolutions.
+{name}`TauCeti.GradedAlgebra.quotientPiece` applies to it: the preprojective algebra $`\Pi_k(Q)`
+carries the induced path-length grading {forward}`TauCeti.preprojectiveGrade`, in which the vertex
+idempotents have degree $`0`, the doubled arrows degree $`1`, and the relator degree $`2`. This file
+packages the graded-algebra structure and computes the concrete pieces. Its extension by zero to
+integer degrees allows the path grading to be used with internal shifts and graded module
+resolutions.
 
 ## Main definitions
 
-* `TauCeti.preprojectiveGrade`: the induced degree-`n` piece on the preprojective algebra, the
-  descent of `TauCeti.PathAlgebra.grade` along the quotient map `TauCeti.preprojectiveMk`.
-* `TauCeti.preprojectiveGradedAlgebra`: **the preprojective algebra is a graded algebra** for the
-  induced path-length grading.
+* {forward}`TauCeti.preprojectiveGrade`: the induced degree-$`n` piece on the preprojective algebra,
+  the descent of {name}`TauCeti.PathAlgebra.grade` along the quotient map
+  {name}`TauCeti.preprojectiveMk`.
+* {forward}`TauCeti.preprojectiveGradedAlgebra`: *the preprojective algebra is a graded algebra* for
+  the induced path-length grading.
 
 ## Main results
 
-* `TauCeti.headBacktrackElem_mem_grade_two` and `TauCeti.tailBacktrackElem_mem_grade_two`: the
-  two backtracks of an arrow have degree two.
-* `TauCeti.localPreprojectiveRelator_mem_grade_two` and
-  `TauCeti.preprojectiveRelator_mem_grade_two`: the local and global relators have degree two.
-* `TauCeti.signlessPreprojectiveRelator_mem_grade_two`: so does the signless local relator.
-* `TauCeti.isHomogeneous_preprojectiveIdeal`: **the preprojective relation ideal is
-  homogeneous.**
-* `TauCeti.preprojectiveMk_ofArrow_mul_mem_iSup`: left multiplication by an arrow lands in
+* {forward}`TauCeti.headBacktrackElem_mem_grade_two` and
+  {forward}`TauCeti.tailBacktrackElem_mem_grade_two`: the two backtracks of an arrow have degree
+  two.
+* {forward}`TauCeti.localPreprojectiveRelator_mem_grade_two` and
+  {forward}`TauCeti.preprojectiveRelator_mem_grade_two`: the local and global relators have degree
+  two.
+* {forward}`TauCeti.signlessPreprojectiveRelator_mem_grade_two`: so does the signless local relator.
+* {forward}`TauCeti.isHomogeneous_preprojectiveIdeal`: *the preprojective relation ideal is
+  homogeneous.*
+* {forward}`TauCeti.preprojectiveMk_ofArrow_mul_mem_iSup`: left multiplication by an arrow lands in
   positive degree.
-* `TauCeti.isInternal_preprojectiveGrade`: **the preprojective algebra is the internal direct
-  sum of its graded pieces**, the comparison of the direct-sum graded algebra with the ungraded
-  quotient rather than with a separate graded copy.
-* `TauCeti.preprojectiveGrade_zero_eq_span_range_vertexIdempotent` and
-  `TauCeti.preprojectiveGrade_one_eq_span_range_ofArrow`: degree `0` is spanned by the vertex
-  idempotent classes and degree `1` by the doubled arrow classes.
-* `TauCeti.preprojectiveGrade_eq_span_range_ofPath`: every piece is spanned by the classes of the
-  paths of its degree.
+* {forward}`TauCeti.isInternal_preprojectiveGrade`: *the preprojective algebra is the internal
+  direct sum of its graded pieces*, the comparison of the direct-sum graded algebra with the
+  ungraded quotient rather than with a separate graded copy.
+* {forward}`TauCeti.preprojectiveGrade_zero_eq_span_range_vertexIdempotent` and
+  {forward}`TauCeti.preprojectiveGrade_one_eq_span_range_ofArrow`: degree $`0` is spanned by the
+  vertex idempotent classes and degree $`1` by the doubled arrow classes.
+* {forward}`TauCeti.preprojectiveGrade_eq_span_range_ofPath`: every piece is spanned by the classes
+  of the paths of its degree.
 
 ## References
 
@@ -76,7 +83,7 @@ section Generators
 
 variable (k : Type w) {Q : Type u} [Semiring k] [Quiver.{v} Q]
 
-/-- **The head backtrack of an arrow has degree two**: it is the basis element of a single
+/-- *The head backtrack of an arrow has degree two*: it is the basis element of a single
 length-two path of the doubled quiver. -/
 theorem headBacktrackElem_mem_grade_two {i j : Q} (a : i ⟶ j) :
     headBacktrackElem k a ∈ grade k (Symmetrify Q) 2 := by
@@ -84,7 +91,7 @@ theorem headBacktrackElem_mem_grade_two {i j : Q} (a : i ⟶ j) :
   refine ofPath_mem_grade_of_length ?_
   simp only [Path.length_comp, Quiver.Path.length_toPath]
 
-/-- **The tail backtrack of an arrow has degree two**: it is the basis element of a single
+/-- *The tail backtrack of an arrow has degree two*: it is the basis element of a single
 length-two path of the doubled quiver. -/
 theorem tailBacktrackElem_mem_grade_two {i j : Q} (a : i ⟶ j) :
     tailBacktrackElem k a ∈ grade k (Symmetrify Q) 2 := by
@@ -101,7 +108,7 @@ section Relators
 variable (k : Type w) {Q : Type u} [Ring k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **The local preprojective relator has degree two**: it is a difference of sums of head and
+/-- *The local preprojective relator has degree two*: it is a difference of sums of head and
 tail backtracks, each of degree two. -/
 theorem localPreprojectiveRelator_mem_grade_two (v : Q) :
     localPreprojectiveRelator k v ∈ grade k (Symmetrify Q) 2 := by
@@ -114,7 +121,7 @@ theorem localPreprojectiveRelator_mem_grade_two (v : Q) :
 
 variable (Q)
 
-/-- **The global preprojective relator has degree two**. -/
+/-- *The global preprojective relator has degree two*. -/
 theorem preprojectiveRelator_mem_grade_two :
     preprojectiveRelator k Q ∈ grade k (Symmetrify Q) 2 := by
   rw [preprojectiveRelator_def k Q]
@@ -128,7 +135,7 @@ section SignlessRelator
 
 variable (k : Type w) {R : Type u} [Semiring k] [Quiver.{v} R] [HasReverse R]
 
-/-- **The signless local relator has degree two**: it is a sum of backtracks, each of them the
+/-- *The signless local relator has degree two*: it is a sum of backtracks, each of them the
 basis element of a single length-two path. -/
 theorem signlessPreprojectiveRelator_mem_grade_two (v : R) [Fintype (Quiver.Star v)] :
     signlessPreprojectiveRelator k v ∈ grade k R 2 := by
@@ -147,7 +154,7 @@ variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
 
 variable (Q)
 
-/-- **The preprojective relation ideal is homogeneous** for the path-length grading. This is the
+/-- *The preprojective relation ideal is homogeneous* for the path-length grading. This is the
 condition needed to descend the grading to the preprojective algebra. -/
 theorem isHomogeneous_preprojectiveIdeal :
     (preprojectiveIdeal k Q).asIdeal.IsHomogeneous (grade k (Symmetrify Q)) := by
@@ -167,12 +174,13 @@ variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
 
 variable (Q)
 
-/-- **The induced path-length grading on the preprojective algebra**: the degree-`n` piece is the
-image of the degree-`n` piece of the doubled path algebra under the quotient map. Multiplication
-adds degrees for any relation ideal (`TauCeti.GradedAlgebra.mul_mem_quotientPiece`); because the
-relation ideal is homogeneous (`TauCeti.isHomogeneous_preprojectiveIdeal`),
-`TauCeti.isInternal_preprojectiveGrade` also holds, comparing the direct sum of the pieces with
-the preprojective algebra itself rather than with a separate graded copy. -/
+/-- *The induced path-length grading on the preprojective algebra*: the degree-{lean}`n` piece is
+the image of the degree-{lean}`n` piece of the doubled path algebra under the quotient map.
+Multiplication adds degrees for any relation ideal
+({name}`TauCeti.GradedAlgebra.mul_mem_quotientPiece`); because the relation ideal is homogeneous
+({name}`TauCeti.isHomogeneous_preprojectiveIdeal`), {forward}`TauCeti.isInternal_preprojectiveGrade`
+also holds, comparing the direct sum of the pieces with the preprojective algebra itself rather than
+with a separate graded copy. -/
 noncomputable def preprojectiveGrade (n : ℕ) : Submodule k (preprojectiveAlgebra k Q) :=
   TauCeti.GradedAlgebra.quotientPiece (grade k (Symmetrify Q)) (preprojectiveIdeal k Q).asIdeal n
 
@@ -183,8 +191,8 @@ theorem preprojectiveMk_mem_preprojectiveGrade {n : ℕ} {y : pathAlgebra k (Sym
   rw [preprojectiveGrade, preprojectiveMk_apply k Q]
   exact TauCeti.GradedAlgebra.mk_mem_quotientPiece _ _ hy
 
-/-- Membership in the induced degree-`n` piece is being the class of a degree-`n` element of the
-doubled path algebra. -/
+/-- Membership in the induced degree-{lean}`n` piece is being the class of a degree-{lean}`n`
+element of the doubled path algebra. -/
 @[simp]
 theorem mem_preprojectiveGrade_iff {n : ℕ} {x : preprojectiveAlgebra k Q} :
     x ∈ preprojectiveGrade k Q n ↔
@@ -196,7 +204,7 @@ theorem mem_preprojectiveGrade_iff {n : ℕ} {x : preprojectiveAlgebra k Q} :
   · rintro ⟨y, hy, rfl⟩
     exact ⟨y, hy, (preprojectiveMk_apply k Q y).symm⟩
 
-/-- **The preprojective algebra is the internal direct sum of its graded pieces**: this is the
+/-- *The preprojective algebra is the internal direct sum of its graded pieces*: this is the
 comparison of the direct-sum graded algebra with the ungraded quotient, in the internal sense
 in which the pieces are submodules of the algebra itself. -/
 theorem isInternal_preprojectiveGrade :
@@ -204,15 +212,16 @@ theorem isInternal_preprojectiveGrade :
   TauCeti.GradedAlgebra.isInternal_quotientPiece (grade k (Symmetrify Q))
     (preprojectiveIdeal k Q).asIdeal (isHomogeneous_preprojectiveIdeal k Q)
 
-/-- Multiplication adds degrees in the induced grading: the product of a degree-`m` class and a
-degree-`n` class lies in degree `m + n`. -/
+/-- Multiplication adds degrees in the induced grading: the product of a degree-{lean}`m` class and
+a degree-{lean}`n` class lies in degree $`m + n`. -/
 theorem mul_mem_preprojectiveGrade {m n : ℕ} {x y : preprojectiveAlgebra k Q}
     (hx : x ∈ preprojectiveGrade k Q m) (hy : y ∈ preprojectiveGrade k Q n) :
     x * y ∈ preprojectiveGrade k Q (m + n) :=
   TauCeti.GradedAlgebra.mul_mem_quotientPiece _ _ hx hy
 
 variable {Q} in
-/-- Left multiplication by an arrow raises degrees: `b z` has positive degree for every `z`. -/
+/-- Left multiplication by an arrow raises degrees: $`b z` has positive degree for every {lean}`z`.
+-/
 theorem preprojectiveMk_ofArrow_mul_mem_iSup {i j : Symmetrify Q} (b : i ⟶ j)
     (z : preprojectiveAlgebra k Q) :
     preprojectiveMk k Q (ofArrow b) * z ∈ ⨆ n, preprojectiveGrade k Q (n + 1) := by
@@ -228,9 +237,9 @@ theorem preprojectiveMk_ofArrow_mul_mem_iSup {i j : Symmetrify Q} (b : i ⟶ j)
   exact mul_mem_preprojectiveGrade k Q
     (preprojectiveMk_mem_preprojectiveGrade k Q (ofArrow_mem_grade_one b)) hz
 
-/-- **The preprojective algebra is a graded algebra** for the induced path-length grading. This
+/-- *The preprojective algebra is a graded algebra* for the induced path-length grading. This
 is kept as a definition rather than an instance so that callers choose when to introduce it
-locally; see `TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. -/
+locally; see {name}`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. -/
 @[instance_reducible]
 noncomputable def preprojectiveGradedAlgebra : GradedAlgebra (preprojectiveGrade k Q) :=
   TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece (grade k (Symmetrify Q))
@@ -238,9 +247,9 @@ noncomputable def preprojectiveGradedAlgebra : GradedAlgebra (preprojectiveGrade
 
 /-! ### The concrete pieces -/
 
-/-- **Degree zero is spanned by the vertex idempotent classes**: the images under `preprojectiveMk`
-of the vertex idempotents of the doubled quiver, that is, of the `TauCeti.doubledVertexIdempotent`s
-at the vertices of `Q`. -/
+/-- *Degree zero is spanned by the vertex idempotent classes*: the images under
+{name}`preprojectiveMk` of the vertex idempotents of the doubled quiver, that is, of the
+{name}`TauCeti.doubledVertexIdempotent`s at the vertices of {lean}`Q`. -/
 theorem preprojectiveGrade_zero_eq_span_range_vertexIdempotent :
     preprojectiveGrade k Q 0 =
       Submodule.span k (Set.range fun v : Symmetrify Q =>
@@ -258,8 +267,8 @@ theorem preprojectiveGrade_zero_eq_span_range_vertexIdempotent :
     exact preprojectiveMk_mem_preprojectiveGrade k Q
       (PathAlgebra.vertexIdempotent_mem_grade_zero v)
 
-/-- **Degree one is spanned by the doubled arrow classes**, one for each arrow of the doubled
-quiver `Quiver.Symmetrify Q`. -/
+/-- *Degree one is spanned by the doubled arrow classes*, one for each arrow of the doubled
+quiver {lean}`Quiver.Symmetrify Q`. -/
 theorem preprojectiveGrade_one_eq_span_range_ofArrow :
     preprojectiveGrade k Q 1 =
       Submodule.span k (Set.range fun e : Σ a b : Symmetrify Q, (a ⟶ b) =>
@@ -277,9 +286,9 @@ theorem preprojectiveGrade_one_eq_span_range_ofArrow :
     rintro z ⟨e, rfl⟩
     exact preprojectiveMk_mem_preprojectiveGrade k Q (PathAlgebra.ofArrow_mem_grade_one e.2.2)
 
-/-- **Every graded piece is spanned by the classes of the paths of that length**: the degree-`n`
+/-- *Every graded piece is spanned by the classes of the paths of that length*: the degree-{lean}`n`
 piece of the preprojective algebra is the span of the images, under the quotient map, of the
-length-`n` paths of the doubled quiver. -/
+length-{lean}`n` paths of the doubled quiver. -/
 theorem preprojectiveGrade_eq_span_range_ofPath (n : ℕ) :
     preprojectiveGrade k Q n =
       Submodule.span k (Set.range fun x :

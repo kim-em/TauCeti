@@ -9,34 +9,41 @@ public import TauCeti.RepresentationTheory.PeriodRing.Filter.Bilinear
 
 import TauCeti.Algebra.Polynomial.Eval.Degree
 import TauCeti.RepresentationTheory.Character.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filter-based character twists of period-admissible representations
 
-For period invariants along an arbitrary filter `l : Filter G` (covering both global
-admissibility `l = ⊤` and potential admissibility `l = 𝓝 1`), without requiring bijectivity of
-`periodComparisonFilter`:
+For period invariants along an arbitrary filter $`l` on $`G` (covering both global admissibility
+$`l = \top` and potential admissibility $`l = \mathcal{N} 1`), without requiring bijectivity of
+{forward_lean (ns := Representation)}`periodComparisonFilter`:
 
-* `Representation.periodComparisonFilter_surjective_of_smul_twist`: twisting an `R`-linear
-  representation `ρ` by a scalar character `ρ_μ` preserves admissibility along `l`.
-* `Representation.mul_lsmul_baseChange_eq_of_smul_twist_of_periodComparisonFilter_surjective`,
-  `Representation.eq_lsmul_baseChange_mul_of_smul_twist_of_periodComparisonFilter_surjective`, and
-  `Representation.eval₂_eq_zero_of_smul_twist_of_periodComparisonFilter_surjective`: for
-  `B`-linear extensions `β_μ`, `β`, `β'` of `φ ⊗ f_μ`, `φ ⊗ f`, `φ ⊗ f'` on
-  `periodInvariantsFilter B E l`, if `X - C c` annihilates `β_μ` and `Q (c X)` annihilates `β`,
-  then `β' = c • β` and `Q` annihilates `β'`.
+* {forward}`Representation.periodComparisonFilter_surjective_of_smul_twist`: twisting an $`R`-linear
+  representation $`\rho` by a scalar character $`\rho_{\mu}` preserves admissibility along $`l`.
+* {forward}`Representation.mul_lsmul_baseChange_eq_of_smul_twist_of_periodComparisonFilter_surjective`,
+  {forward}`Representation.eq_lsmul_baseChange_mul_of_smul_twist_of_periodComparisonFilter_surjective`,
+  and {forward}`Representation.eval₂_eq_zero_of_smul_twist_of_periodComparisonFilter_surjective`:
+  for $`B`-linear extensions $`\beta_{\mu}`, $`\beta`, $`\beta'` of $`\varphi \otimes f_{\mu}`,
+  $`\varphi \otimes f`, $`\varphi \otimes f'` on $`\operatorname{periodInvariantsFilter}(B, E, l)`,
+  if $`X - C(c)` annihilates $`\beta_{\mu}` and $`Q(c X)` annihilates $`\beta`, then
+  $`\beta' = c \cdot \beta` and $`Q` annihilates $`\beta'`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994), Exp. III.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Ch. 5.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994), Exp. III.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Ch. 5.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/PadicHodge/Characters.lean` (`New.GaloisRep.isAdmissible_twist`,
-`New.GaloisRep.PolyKillsAt.twist`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/PadicHodge/Characters.lean][Characters] (the source's admissibility-of-twist theorem,
+the source's lemma that annihilating polynomials twist).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
 -/
 
 public section
@@ -54,9 +61,10 @@ variable {F G : Type*} (B E : Type*) {R V : Type*} [Field F] [Monoid G]
   [AddCommGroup V] [Module F V] [CommRing R] [Algebra F R] [Module R V] [IsScalarTower F R V]
   {ρ_μ : Representation F G R} {ρ ρ' : Representation F G V} {μ : G → R}
 
-/-- Admissibility along a filter `l` (`Function.Surjective (periodComparisonFilter B E l)`) passes
-from `ρ` and the scalar character `ρ_μ` (`ρ_μ g a = μ g * a`) to the twist
-`ρ'` (`ρ' g v = μ g • ρ g v`). -/
+/-- Admissibility along a filter {lean}`l`
+({lean}`Function.Surjective (ρ.periodComparisonFilter B E l)`) passes from {lean}`ρ` and the scalar
+character {lean}`ρ_μ` ($`\rho_{\mu}(g, a) = \mu(g) \cdot a`) to the twist {lean}`ρ'`
+($`\rho' g v = \mu g \cdot \rho g v`). -/
 theorem periodComparisonFilter_surjective_of_smul_twist (l : Filter G)
     (hμ : ∀ g a, ρ_μ g a = μ g * a) (hρR : ∀ g (a : R) (v : V), ρ g (a • v) = a • ρ g v)
     (hρ' : ∀ g v, ρ' g v = μ g • ρ g v)
@@ -67,10 +75,12 @@ theorem periodComparisonFilter_surjective_of_smul_twist (l : Filter G)
     (lsmul_equivariant_of_smul_twist hμ hρR hρ') (fun v ↦ ⟨(1 : R) ⊗ₜ[F] v, by simp⟩)
     hsurj_μ hsurj
 
-/-- For the twist `ρ' = μ • ρ`, with `ρ_μ` and `ρ` admissible along `l`, if `B`-linear extensions
-`β_μ, β, β'` agree with `φ ⊗ f_μ`, `φ ⊗ f`, `φ ⊗ f'` on `periodInvariantsFilter B E l` and
-`β_μ (1 ⊗ a) = 1 ⊗ b`, then
-`β' * (Algebra.lsmul F F V a).baseChange B = (Algebra.lsmul F F V b).baseChange B * β`. -/
+/-- For the twist $`\rho' = \mu \cdot \rho`, with {lean}`ρ_μ` and {lean}`ρ` admissible along
+{lean}`l`, if {lean}`B`-linear extensions $`\beta_{\mu}, \beta, \beta'` agree with
+$`\varphi \otimes f_{\mu}`, $`\varphi \otimes f`, $`\varphi \otimes f'` on
+$`\operatorname{periodInvariantsFilter}(B, E, l)` and $`\beta_{\mu} (1 \otimes a) = 1 \otimes b`,
+then {lean}`β' * (Algebra.lsmul F F V a).baseChange B = (Algebra.lsmul F F V b).baseChange B * β`.
+-/
 theorem mul_lsmul_baseChange_eq_of_smul_twist_of_periodComparisonFilter_surjective (l : Filter G)
     (hμ : ∀ g a, ρ_μ g a = μ g * a) (hρR : ∀ g (a : R) (v : V), ρ g (a • v) = a • ρ g v)
     (hρ' : ∀ g v, ρ' g v = μ g • ρ g v)
@@ -94,9 +104,11 @@ theorem mul_lsmul_baseChange_eq_of_smul_twist_of_periodComparisonFilter_surjecti
   have hx := (LinearMap.congr_fun₂ hcomp ((1 : B) ⊗ₜ[F] a) x).symm
   simpa [hab, mul_apply_eq_comp] using hx
 
-/-- For the twist `ρ' = μ • ρ`, with `ρ_μ` and `ρ` admissible along `l`, if `B`-linear extensions
-`β_μ, β, β'` agree with `φ ⊗ f_μ`, `φ ⊗ f`, `φ ⊗ f'` on `periodInvariantsFilter B E l` and
-`β_μ (1 ⊗ 1) = 1 ⊗ c`, then `β' = (Algebra.lsmul F F V c).baseChange B * β`. -/
+/-- For the twist $`\rho' = \mu \cdot \rho`, with {lean}`ρ_μ` and {lean}`ρ` admissible along
+{lean}`l`, if {lean}`B`-linear extensions $`\beta_{\mu}, \beta, \beta'` agree with
+$`\varphi \otimes f_{\mu}`, $`\varphi \otimes f`, $`\varphi \otimes f'` on
+$`\operatorname{periodInvariantsFilter}(B, E, l)` and $`\beta_{\mu} (1 \otimes 1) = 1 \otimes c`,
+then {lean}`β' = (Algebra.lsmul F F V c).baseChange B * β`. -/
 theorem eq_lsmul_baseChange_mul_of_smul_twist_of_periodComparisonFilter_surjective (l : Filter G)
     (hμ : ∀ g a, ρ_μ g a = μ g * a) (hρR : ∀ g (a : R) (v : V), ρ g (a • v) = a • ρ g v)
     (hρ' : ∀ g v, ρ' g v = μ g • ρ g v)
@@ -117,9 +129,10 @@ theorem eq_lsmul_baseChange_mul_of_smul_twist_of_periodComparisonFilter_surjecti
     mul_lsmul_baseChange_eq_of_smul_twist_of_periodComparisonFilter_surjective B E l hμ hρR hρ'
       hsurj_μ hsurj φ f_μ f f' hf hβ_μ hβ hβ' hc
 
-/-- For the twist `ρ' = μ • ρ`, with `ρ_μ` and `ρ` admissible along `l`, if `X - C c` annihilates
-`β_μ` on the character `ρ_μ` and `Q.comp (C c * X)` annihilates `β` on `ρ`, then `Q` annihilates
-`β'` on `ρ'`. -/
+/-- For the twist $`\rho' = \mu \cdot \rho`, with {lean}`ρ_μ` and {lean}`ρ` admissible along
+{lean}`l`, if {lean}`X - C c` annihilates {lean}`β_μ` on the character {lean}`ρ_μ` and
+{lean}`Q.comp (C c * X)` annihilates {lean}`β` on {lean}`ρ`, then {lean}`Q` annihilates {lean}`β'`
+on {lean}`ρ'`. -/
 theorem eval₂_eq_zero_of_smul_twist_of_periodComparisonFilter_surjective (l : Filter G)
     (hμ : ∀ g a, ρ_μ g a = μ g * a) (hρR : ∀ g (a : R) (v : V), ρ g (a • v) = a • ρ g v)
     (hρ' : ∀ g v, ρ' g v = μ g • ρ g v)

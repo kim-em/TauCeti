@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # Splitting extensions of quiver representations
 
@@ -18,7 +20,7 @@ define an arrow family measuring the failure to commute with arrows.
 
 ## References
 
-H. Derksen and J. Weyman, *An Introduction to Quiver Representations*, Chapter 1,
+H. Derksen and J. Weyman, _An Introduction to Quiver Representations_, Chapter 1,
 for the description of extensions by arrow maps modulo changes of vertex splittings.
 -/
 

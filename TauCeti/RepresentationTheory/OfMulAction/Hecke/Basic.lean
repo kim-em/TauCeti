@@ -11,51 +11,65 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RepresentationTheory.Intertwining
 public import TauCeti.Algebra.GroupAction.DiagonalOrbits
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke algebras of permutation modules
 
-Let a group `G` act on a set `S` and let `A` be a commutative ring. The **permutation Hecke
-module** `Fun_G(S × S, A)` consists of the functions `h : S × S → A` invariant under the diagonal
-action of `G` whose support is a finite union of `G`-orbits. When every orbit of every point
-stabilizer on `S` is finite (`TauCeti.FiniteStabilizerOrbits`), for instance when `G` is a
-topological group and the point stabilizers are compact and open, such an `h` has finitely many
-nonzero entries in each row and each column. It then acts on the permutation module `S →₀ A` by
-`h * s = Σ_t h(t, s) t`, commuting with the permutation action of `G`, and the matrix product
-`(h₁ * h₂)(x, z) = Σ_y h₁(x, y) h₂(y, z)` is a finite sum which corresponds to composition. This
-makes `Fun_G(S × S, A)` a non-unital `A`-algebra.
+Let a group $`G` act on a set $`S` and let $`A` be a commutative ring. The *permutation Hecke
+module* $`\operatorname{Fun}_G(S \times S, A)` consists of the functions $`h : S \times S \to A`
+invariant under the diagonal action of $`G` whose support is a finite union of $`G`-orbits. When
+every orbit of every point stabilizer on $`S` is finite ({name}`TauCeti.FiniteStabilizerOrbits`),
+for instance when $`G` is a topological group and the point stabilizers are compact and open, such
+an $`h` has finitely many nonzero entries in each row and each column. It then acts on the
+permutation module the finitely supported functions $`S \to A` by $`h * s = \sum_t h(t, s)\, t`,
+commuting with the permutation action of $`G`, and the matrix product
+$`(h_1 * h_2)(x, z) = \sum_y h_1(x, y)\, h_2(y, z)` is a finite sum which corresponds to
+composition. This makes $`\operatorname{Fun}_G(S \times S, A)` a non-unital $`A`-algebra.
 
-Read through the coefficients `MonoidAlgebra.coeffLinearEquiv`, this action is by intertwining
-maps of the permutation representation `Representation.ofMulAction A G S` on `A[S]`. When `S` has
-finitely many `G`-orbits, the diagonal indicator is the unit, and
-`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv` identifies `Fun_G(S × S, A)` with the algebra
-`End_G(A[S])` of these intertwining maps.
+Read through the coefficients {name}`MonoidAlgebra.coeffLinearEquiv`, this action is by intertwining
+maps of the permutation representation {name}`Representation.ofMulAction` for $`A`, $`G` and $`S` on
+$`A[S]`. When $`S` has finitely many $`G`-orbits, the diagonal indicator is the unit, and
+{forward}`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv` identifies
+$`\operatorname{Fun}_G(S \times S, A)` with the algebra $`\operatorname{End}_G(A[S])` of these
+intertwining maps.
 
 No measure is used, so the construction works over every coefficient ring. The underlying
 Hecke module and its diagonal-orbit indicators are defined over any semiring.
 
 ## Main declarations
 
-* `TauCeti.permutationHeckeModule G S A`: the `A`-module `Fun_G(S × S, A)`, containing each
-  orbit indicator (`TauCeti.PermutationHecke.indicator_orbit_mem`).
-* `TauCeti.PermutationHecke.toEnd`: the action of `Fun_G(S × S, A)` on `S →₀ A`, with
-  `toEnd_single` (`h * s = Σ_t h(t, s) t`), `toEnd_single_eq` and `toEnd_injective`.
-* `TauCeti.PermutationHecke.toIntertwiningMap`: the same action on `A[S]`, by intertwining maps of
-  `Representation.ofMulAction A G S`, with `toIntertwiningMap_single`.
-* `TauCeti.PermutationHecke.mul_apply`: the matrix product, with `toEnd_mul`.
-* `TauCeti.PermutationHecke.one_apply`, `TauCeti.PermutationHecke.algebraMap_apply`,
-  `TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv`: for finitely many orbits, the unit, the
-  scalar matrices and the algebra isomorphism with `End_G(A[S])`.
-* `TauCeti.PermutationHecke.instModuleMonoidAlgebra`: for finitely many orbits, `A[S]` as a left
-  `Fun_G(S × S, A)`-module (`TauCeti.PermutationHecke.smul_def`), the action commuting with that
-  of `G` (`TauCeti.PermutationHecke.ofMulAction_smul_comm`).
+* {forward}`TauCeti.permutationHeckeModule` applied to $`G`, $`S` and $`A`: the $`A`-module
+  $`\operatorname{Fun}_G(S \times S, A)`, containing each orbit indicator
+  ({forward}`TauCeti.PermutationHecke.indicator_orbit_mem`).
+* {forward}`TauCeti.PermutationHecke.toEnd`: the action of $`\operatorname{Fun}_G(S \times S, A)` on
+  the finitely supported functions $`S \to A`, with
+  {forward (full := TauCeti.PermutationHecke.toEnd_single)}`toEnd_single`
+  ($`h * s = \sum_t h(t, s)\, t`),
+  {forward (full := TauCeti.PermutationHecke.toEnd_single_eq)}`toEnd_single_eq` and
+  {forward (full := TauCeti.PermutationHecke.toEnd_injective)}`toEnd_injective`.
+* {forward}`TauCeti.PermutationHecke.toIntertwiningMap`: the same action on $`A[S]`, by intertwining
+  maps of {name}`Representation.ofMulAction` for $`A`, $`G` and $`S`, with
+  {forward (full := TauCeti.PermutationHecke.toIntertwiningMap_single)}`toIntertwiningMap_single`.
+* {forward}`TauCeti.PermutationHecke.mul_apply`: the matrix product, with
+  {forward (full := TauCeti.PermutationHecke.toEnd_mul)}`toEnd_mul`.
+* {forward}`TauCeti.PermutationHecke.one_apply`,
+  {forward}`TauCeti.PermutationHecke.algebraMap_apply`,
+  {forward}`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv`: for finitely many orbits, the unit,
+  the scalar matrices and the algebra isomorphism with $`\operatorname{End}_G(A[S])`.
+* {forward}`TauCeti.PermutationHecke.instModuleMonoidAlgebra`: for finitely many orbits, $`A[S]` as
+  a left $`\operatorname{Fun}_G(S \times S, A)`-module
+  ({forward}`TauCeti.PermutationHecke.smul_def`), the action commuting with that of $`G`
+  ({forward}`TauCeti.PermutationHecke.ofMulAction_smul_comm`).
 
 ## References
 
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
-  Ann. of Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10).
-  The source displays the action as `Σ_t h(s, t) t`, which with the product (2.10.1) is a right
-  action; this file uses the left action `Σ_t h(t, s) t`.
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_, Ann. of
+  Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10). The source
+  displays the action as $`\Sigma_t h(s, t) t`, which with the product (2.10.1) is a right action;
+  this file uses the left action $`\Sigma_t h(t, s) t`.
 -/
 
 public section
@@ -67,8 +81,9 @@ namespace TauCeti
 
 variable (G S : Type*) [Group G] [MulAction G S] (A : Type*) [Semiring A]
 
-/-- The **permutation Hecke module** `Fun_G(S × S, A)`: functions `S × S → A` invariant under the
-diagonal action of `G` whose support is a finite union of `G`-orbits. -/
+/-- The *permutation Hecke module* $`\operatorname{Fun}_G(S \times S, A)`: functions
+$`S \times S \to A` invariant under the diagonal action of {lean}`G` whose support is a finite union
+of {lean}`G`-orbits. -/
 def permutationHeckeModule : Submodule A (S × S → A) where
   carrier := {h | (∀ (g : G) (p : S × S), h (g • p) = h p) ∧
     (Quotient.mk (orbitRel G (S × S)) '' Function.support h).Finite}
@@ -85,13 +100,13 @@ variable {G S A}
 
 namespace PermutationHecke
 
-/-- Membership in `Fun_G(S × S, A)`. -/
+/-- Membership in $`\operatorname{Fun}_G(S \times S, A)`. -/
 theorem mem_iff {h : S × S → A} :
     h ∈ permutationHeckeModule G S A ↔ (∀ (g : G) (p : S × S), h (g • p) = h p) ∧
       (Quotient.mk (orbitRel G (S × S)) '' Function.support h).Finite :=
   Iff.rfl
 
-/-- The indicator of a diagonal orbit lies in `Fun_G(S × S, A)`. -/
+/-- The indicator of a diagonal orbit lies in $`\operatorname{Fun}_G(S \times S, A)`. -/
 theorem indicator_orbit_mem (p : S × S) :
     Set.indicator (orbit G p) 1 ∈ permutationHeckeModule G S A := by
   refine ⟨fun g q ↦ ?_, (Set.finite_singleton (Quotient.mk (orbitRel G (S × S)) p)).subset ?_⟩
@@ -99,7 +114,7 @@ theorem indicator_orbit_mem (p : S × S) :
   rintro _ ⟨q, hq, rfl⟩
   exact Quotient.sound (Set.mem_of_indicator_ne_zero hq)
 
-/-- Elements of `Fun_G(S × S, A)` are invariant under the diagonal action. -/
+/-- Elements of $`\operatorname{Fun}_G(S \times S, A)` are invariant under the diagonal action. -/
 @[simp]
 theorem apply_smul (h : permutationHeckeModule G S A) (g : G) (x y : S) :
     (h : S × S → A) (g • x, g • y) = (h : S × S → A) (x, y) :=
@@ -114,24 +129,26 @@ section Finiteness
 variable [FiniteStabilizerOrbits G S]
 
 omit [FiniteStabilizerOrbits G S] in
-/-- The entries of `h` along a map `f : S → S × S` that meets each orbit in finitely many points
-have finite support. -/
+/-- The entries of {lean}`h` along a map $`f : S \to S \times S` that meets each orbit in finitely
+many points have finite support. -/
 private theorem finite_support_comp (h : permutationHeckeModule G S A) (f : S → S × S)
     (hf : ∀ q, {y | Quotient.mk (orbitRel G (S × S)) (f y) = q}.Finite) :
     (Function.support fun y ↦ (h : S × S → A) (f y)).Finite :=
   (h.property.2.biUnion fun q _ ↦ hf q).subset fun y hy ↦ Set.mem_biUnion ⟨f y, hy, rfl⟩ rfl
 
-/-- Each row of an element of `Fun_G(S × S, A)` has finitely many nonzero entries. -/
+/-- Each row of an element of $`\operatorname{Fun}_G(S \times S, A)` has finitely many nonzero
+entries. -/
 theorem finite_support_row (h : permutationHeckeModule G S A) (x : S) :
     (Function.support fun y ↦ (h : S × S → A) (x, y)).Finite :=
   finite_support_comp h _ (FiniteStabilizerOrbits.finite_setOf_mk_right_eq x)
 
-/-- Each column of an element of `Fun_G(S × S, A)` has finitely many nonzero entries. -/
+/-- Each column of an element of $`\operatorname{Fun}_G(S \times S, A)` has finitely many nonzero
+entries. -/
 theorem finite_support_column (h : permutationHeckeModule G S A) (s : S) :
     (Function.support fun t ↦ (h : S × S → A) (t, s)).Finite :=
   finite_support_comp h _ (FiniteStabilizerOrbits.finite_setOf_mk_left_eq s)
 
-/-- The column of `h` at `s`, the finitely supported function `t ↦ h(t, s)`. -/
+/-- The column of {lean}`h` at {lean}`s`, the finitely supported function $`t \mapsto h(t, s)`. -/
 def column (h : permutationHeckeModule G S A) (s : S) : S →₀ A :=
   Finsupp.ofSupportFinite (fun t ↦ (h : S × S → A) (t, s)) (finite_support_column h s)
 
@@ -144,8 +161,8 @@ theorem column_apply (h : permutationHeckeModule G S A) (s t : S) :
 /-! ### The action on the permutation module -/
 
 variable (G S A) in
-/-- The action of `Fun_G(S × S, A)` on the permutation module `S →₀ A`: `h` sends the basis
-vector `s` to `Σ_t h(t, s) t`. -/
+/-- The action of $`\operatorname{Fun}_G(S \times S, A)` on the permutation module {lean}`S →₀ A`:
+$`h` sends the basis vector $`s` to $`\Sigma_t h(t, s) t`. -/
 def toEnd : permutationHeckeModule G S A →ₗ[A] Module.End A (S →₀ A) where
   toFun h := Finsupp.linearCombination A (column h)
   map_add' h₁ h₂ := Finsupp.lhom_ext fun s c ↦ by
@@ -155,18 +172,18 @@ def toEnd : permutationHeckeModule G S A →ₗ[A] Module.End A (S →₀ A) whe
     ext t
     simp [Finsupp.linearCombination_single, mul_left_comm]
 
-/-- `h` sends the basis vector `s` to `Σ_t h(t, s) t`. -/
+/-- {lean}`h` sends the basis vector {lean}`s` to $`\Sigma_t h(t, s) t`. -/
 @[simp]
 theorem toEnd_single (h : permutationHeckeModule G S A) (s t : S) (c : A) :
     toEnd G S A h (Finsupp.single s c) t = c * (h : S × S → A) (t, s) := by
   simp [toEnd, Finsupp.linearCombination_single]
 
-/-- `h` sends `c • s` to `c` times the column of `h` at `s`. -/
+/-- {lean}`h` sends $`c \cdot s` to {lean}`c` times the column of {lean}`h` at {lean}`s`. -/
 theorem toEnd_single_eq (h : permutationHeckeModule G S A) (s : S) (c : A) :
     toEnd G S A h (Finsupp.single s c) = c • column h s := by
   simp [toEnd, Finsupp.linearCombination_single]
 
-/-- The action of `h` on a finitely supported function, as a finite sum. -/
+/-- The action of {lean}`h` on a finitely supported function, as a finite sum. -/
 theorem toEnd_apply (h : permutationHeckeModule G S A) (f : S →₀ A) (t : S) :
     toEnd G S A h f t = ∑ᶠ s, (h : S × S → A) (t, s) * f s := by
   rw [finsum_eq_sum_of_support_subset _ fun s hs ↦ Finsupp.mem_support_iff.mpr
@@ -176,16 +193,18 @@ theorem toEnd_apply (h : permutationHeckeModule G S A) (f : S →₀ A) (t : S) 
   exact Finset.sum_congr rfl fun s _ ↦ mul_comm (f s) _
 
 variable (G S A) in
-/-- An element of `Fun_G(S × S, A)` is determined by its action on `S →₀ A`. -/
+/-- An element of $`\operatorname{Fun}_G(S \times S, A)` is determined by its action on
+{lean}`S →₀ A`. -/
 theorem toEnd_injective : Function.Injective (toEnd G S A) := by
   intro h₁ h₂ he
   refine Subtype.ext (funext fun p ↦ ?_)
   simpa using congrArg (fun φ : Module.End A (S →₀ A) ↦ φ (Finsupp.single p.2 1) p.1) he
 
 variable (G S A) in
-/-- The action of `Fun_G(S × S, A)` on the permutation representation `A[S]` of `G`, by
-intertwining maps: `toEnd` read through the coefficients `MonoidAlgebra.coeffLinearEquiv`, so `h`
-sends the basis vector `s` to `Σ_t h(t, s) t`. -/
+/-- The action of $`\operatorname{Fun}_G(S \times S, A)` on the permutation representation $`A[S]`
+of {lean}`G`, by intertwining maps: {name}`toEnd` read through the coefficients
+{name}`MonoidAlgebra.coeffLinearEquiv`, so $`h` sends the basis vector $`s` to
+$`\Sigma_t h(t, s) t`. -/
 def toIntertwiningMap : permutationHeckeModule G S A →ₗ[A]
     (Representation.ofMulAction A G S).IntertwiningMap (Representation.ofMulAction A G S) where
   toFun h :=
@@ -197,13 +216,13 @@ def toIntertwiningMap : permutationHeckeModule G S A →ₗ[A]
   map_add' h₁ h₂ := by ext; simp
   map_smul' c h := by ext; simp
 
-/-- `toIntertwiningMap` is `toEnd` on coefficients. -/
+/-- {name}`toIntertwiningMap` is {name}`toEnd` on coefficients. -/
 @[simp]
 theorem coeff_toIntertwiningMap_apply (h : permutationHeckeModule G S A) (f : MonoidAlgebra A S) :
     (toIntertwiningMap G S A h f).coeff = toEnd G S A h f.coeff :=
   (rfl)
 
-/-- `h` sends the basis vector `c • s` of `A[S]` to `Σ_t c h(t, s) t`. -/
+/-- {lean}`h` sends the basis vector $`c \cdot s` of $`A[S]` to $`\Sigma_t c h(t, s) t`. -/
 theorem toIntertwiningMap_single (h : permutationHeckeModule G S A) (s : S) (c : A) :
     toIntertwiningMap G S A h (MonoidAlgebra.single s c) =
       (column h s).sum fun t a ↦ MonoidAlgebra.single t (c * a) := by
@@ -214,7 +233,7 @@ theorem toIntertwiningMap_single (h : permutationHeckeModule G S A) (s : S) (c :
     sum_apply, Finsupp.single_apply]
 
 variable (G S A) in
-/-- An element of `Fun_G(S × S, A)` is determined by its action on `A[S]`. -/
+/-- An element of $`\operatorname{Fun}_G(S \times S, A)` is determined by its action on $`A[S]`. -/
 theorem toIntertwiningMap_injective : Function.Injective (toIntertwiningMap G S A) := by
   refine fun h₁ h₂ he ↦ toEnd_injective G S A (LinearMap.ext fun f ↦ ?_)
   simpa using congrArg MonoidAlgebra.coeff
@@ -222,8 +241,8 @@ theorem toIntertwiningMap_injective : Function.Injective (toIntertwiningMap G S 
 
 /-! ### The matrix product -/
 
-/-- The matrix product `(x, z) ↦ Σ_y h₁(x, y) h₂(y, z)` of two elements of `Fun_G(S × S, A)`
-lies in `Fun_G(S × S, A)`. -/
+/-- The matrix product $`(x, z) \mapsto \Sigma_y h_1(x, y) h_2(y, z)` of two elements of
+$`\operatorname{Fun}_G(S \times S, A)` lies in $`\operatorname{Fun}_G(S \times S, A)`. -/
 theorem finsum_mul_mem (h₁ h₂ : permutationHeckeModule G S A) :
     (fun p : S × S ↦ ∑ᶠ y, (h₁ : S × S → A) (p.1, y) * (h₂ : S × S → A) (y, p.2)) ∈
       permutationHeckeModule G S A := by
@@ -247,7 +266,8 @@ theorem finsum_mul_mem (h₁ h₂ : permutationHeckeModule G S A) :
   · refine Quotient.sound ⟨g, ?_⟩
     simp only [rep, ← hg, Prod.smul_mk]
 
-/-- The matrix product `(h₁ * h₂)(x, z) = Σ_y h₁(x, y) h₂(y, z)` on `Fun_G(S × S, A)`. -/
+/-- The matrix product $`(h_1 * h_2)(x, z) = \sum_y h_1(x, y)\, h_2(y, z)` on
+$`\operatorname{Fun}_G(S \times S, A)`. -/
 instance instMulPermutationHeckeModule : Mul (permutationHeckeModule G S A) where
   mul h₁ h₂ := ⟨_, finsum_mul_mem h₁ h₂⟩
 
@@ -257,7 +277,7 @@ theorem mul_apply (h₁ h₂ : permutationHeckeModule G S A) (x z : S) :
       ∑ᶠ y, (h₁ : S × S → A) (x, y) * (h₂ : S × S → A) (y, z) :=
   (rfl)
 
-/-- The matrix product corresponds to composition of the actions on `S →₀ A`. -/
+/-- The matrix product corresponds to composition of the actions on {lean}`S →₀ A`. -/
 @[simp]
 theorem toEnd_mul (h₁ h₂ : permutationHeckeModule G S A) :
     toEnd G S A (h₁ * h₂) = toEnd G S A h₁ * toEnd G S A h₂ := by
@@ -269,14 +289,14 @@ theorem toEnd_mul (h₁ h₂ : permutationHeckeModule G S A) :
   rw [toEnd_single]
   ring
 
-/-- The matrix product corresponds to composition of the actions on `A[S]`. -/
+/-- The matrix product corresponds to composition of the actions on $`A[S]`. -/
 @[simp]
 theorem toIntertwiningMap_mul (h₁ h₂ : permutationHeckeModule G S A) :
     toIntertwiningMap G S A (h₁ * h₂) = toIntertwiningMap G S A h₁ * toIntertwiningMap G S A h₂ :=
   Representation.IntertwiningMap.ext <| LinearMap.ext fun f ↦ MonoidAlgebra.coeff_injective <| by
     simp [toEnd_mul]
 
-/-- The matrix product makes `Fun_G(S × S, A)` a non-unital ring. -/
+/-- The matrix product makes $`\operatorname{Fun}_G(S \times S, A)` a non-unital ring. -/
 instance instNonUnitalRingPermutationHeckeModule :
     NonUnitalRing (permutationHeckeModule G S A) :=
   (toEnd_injective G S A).nonUnitalRing _ (map_zero _) (map_add _) toEnd_mul
@@ -300,7 +320,8 @@ section FiniteOrbits
 variable [Finite (orbitRel.Quotient G S)]
 
 omit [FiniteStabilizerOrbits G S] in
-/-- The diagonal indicator lies in `Fun_G(S × S, A)` when `S` has finitely many orbits. -/
+/-- The diagonal indicator lies in $`\operatorname{Fun}_G(S \times S, A)` when {lean}`S` has
+finitely many orbits. -/
 theorem diagonal_mem :
     (fun p : S × S ↦ Finsupp.single p.2 (1 : A) p.1) ∈ permutationHeckeModule G S A := by
   refine ⟨fun g p ↦ Finsupp.single_apply_left (MulAction.injective g) _ _ _, ?_⟩
@@ -315,7 +336,7 @@ instance instOnePermutationHeckeModule : One (permutationHeckeModule G S A) wher
   one := ⟨_, diagonal_mem⟩
 
 omit [FiniteStabilizerOrbits G S] in
-/-- The unit of `Fun_G(S × S, A)` is the diagonal indicator. -/
+/-- The unit of $`\operatorname{Fun}_G(S \times S, A)` is the diagonal indicator. -/
 @[simp]
 theorem one_apply (x y : S) :
     ((1 : permutationHeckeModule G S A) : S × S → A) (x, y) = Finsupp.single y 1 x :=
@@ -382,7 +403,8 @@ instance instRingPermutationHeckeModule : Ring (permutationHeckeModule G S A) :=
 instance instAlgebraPermutationHeckeModule : Algebra A (permutationHeckeModule G S A) :=
   .ofModule smul_mul_assoc mul_smul_comm
 
-/-- The scalar matrices: `algebraMap A _ c` is `c` on the diagonal and `0` off it. -/
+/-- The scalar matrices: {lean}`algebraMap A (permutationHeckeModule G S A) c` is {lean}`c` on the
+diagonal and $`0` off it. -/
 @[simp]
 theorem algebraMap_apply (c : A) (x y : S) :
     ((algebraMap A (permutationHeckeModule G S A) c : permutationHeckeModule G S A) :
@@ -391,25 +413,26 @@ theorem algebraMap_apply (c : A) (x y : S) :
   simp [Algebra.algebraMap_eq_smul_one, one_apply, Finsupp.single_apply]
 
 variable (G S A) in
-/-- The action of `Fun_G(S × S, A)` on `S →₀ A`, as an algebra homomorphism. -/
+/-- The action of $`\operatorname{Fun}_G(S \times S, A)` on {lean}`S →₀ A`, as an algebra
+homomorphism. -/
 def toEndAlgHom : permutationHeckeModule G S A →ₐ[A] Module.End A (S →₀ A) :=
   AlgHom.ofLinearMap (toEnd G S A) toEnd_one toEnd_mul
 
-/-- `toEndAlgHom` is `toEnd`. -/
+/-- {name}`toEndAlgHom` is {name}`toEnd`. -/
 @[simp]
 theorem toEndAlgHom_apply (h : permutationHeckeModule G S A) :
     toEndAlgHom G S A h = toEnd G S A h :=
   (rfl)
 
-/-- The unit acts as the identity on `A[S]`. -/
+/-- The unit acts as the identity on $`A[S]`. -/
 @[simp]
 theorem toIntertwiningMap_one : toIntertwiningMap G S A 1 = 1 :=
   Representation.IntertwiningMap.ext <| LinearMap.ext fun f ↦ MonoidAlgebra.coeff_injective <| by
     simp [toEnd_one]
 
 omit [FiniteStabilizerOrbits G S] in
-/-- The matrix `(t, s) ↦ φ(s)(t)` of an intertwining map `φ` of `A[S]` lies in
-`Fun_G(S × S, A)`. -/
+/-- The matrix $`(t, s) \mapsto \varphi(s)(t)` of an intertwining map {lean}`φ` of $`A[S]` lies in
+$`\operatorname{Fun}_G(S \times S, A)`. -/
 theorem matrix_mem
     (φ : (Representation.ofMulAction A G S).IntertwiningMap (Representation.ofMulAction A G S)) :
     (fun p : S × S ↦ (φ (MonoidAlgebra.single p.2 1)).coeff p.1) ∈
@@ -425,7 +448,7 @@ theorem matrix_mem
   simp only at hg
   rwa [Finset.mem_coe, Finsupp.mem_support_iff, ← hg, φ.coeff_ofMulAction_single_smul]
 
-/-- An intertwining map of `A[S]` is the action of its matrix. -/
+/-- An intertwining map of $`A[S]` is the action of its matrix. -/
 theorem toIntertwiningMap_matrix
     (φ : (Representation.ofMulAction A G S).IntertwiningMap (Representation.ofMulAction A G S)) :
     toIntertwiningMap G S A ⟨_, matrix_mem φ⟩ = φ :=
@@ -433,22 +456,24 @@ theorem toIntertwiningMap_matrix
     MonoidAlgebra.coeff_injective <| Finsupp.ext fun t ↦ by simp
 
 variable (G S A) in
-/-- **`Fun_G(S × S, A) ≃ End_G(A[S])`** when `S` has finitely many `G`-orbits: the action on the
-permutation representation identifies the permutation Hecke algebra with the algebra of its
-intertwining maps. -/
+/-- *$`\operatorname{Fun}_G(S \times S, A) \simeq \operatorname{End}_G(A[S])`* when {lean}`S` has
+finitely many {lean}`G`-orbits: the action on the permutation representation identifies the
+permutation Hecke algebra with the algebra of its intertwining maps. -/
 def toIntertwiningMapAlgEquiv : permutationHeckeModule G S A ≃ₐ[A]
     (Representation.ofMulAction A G S).IntertwiningMap (Representation.ofMulAction A G S) :=
   AlgEquiv.ofBijective
     (AlgHom.ofLinearMap (toIntertwiningMap G S A) toIntertwiningMap_one toIntertwiningMap_mul)
     ⟨toIntertwiningMap_injective G S A, fun φ ↦ ⟨_, toIntertwiningMap_matrix φ⟩⟩
 
-/-- The isomorphism `Fun_G(S × S, A) ≃ End_G(A[S])` is the action on `A[S]`. -/
+/-- The isomorphism $`\operatorname{Fun}_G(S \times S, A) \simeq \operatorname{End}_G(A[S])` is the
+action on $`A[S]`. -/
 @[simp]
 theorem toIntertwiningMapAlgEquiv_apply (h : permutationHeckeModule G S A) :
     toIntertwiningMapAlgEquiv G S A h = toIntertwiningMap G S A h :=
   (rfl)
 
-/-- The inverse of `toIntertwiningMapAlgEquiv` sends `φ` to its matrix `(t, s) ↦ φ(s)(t)`. -/
+/-- The inverse of {name}`toIntertwiningMapAlgEquiv` sends {lean}`φ` to its matrix
+$`(t, s) \mapsto \varphi(s)(t)`. -/
 @[simp]
 theorem toIntertwiningMapAlgEquiv_symm_apply
     (φ : (Representation.ofMulAction A G S).IntertwiningMap (Representation.ofMulAction A G S))
@@ -457,8 +482,8 @@ theorem toIntertwiningMapAlgEquiv_symm_apply
       (φ (MonoidAlgebra.single s 1)).coeff t := by
   rw [(toIntertwiningMapAlgEquiv G S A).symm_apply_eq.mpr (toIntertwiningMap_matrix φ).symm]
 
-/-- `A[S]` is a left module over `Fun_G(S × S, A)`, acting by the intertwining maps
-`toIntertwiningMap`: `h` sends the basis vector `s` to `Σ_t h(t, s) t`. -/
+/-- $`A[S]` is a left module over $`\operatorname{Fun}_G(S \times S, A)`, acting by the intertwining
+maps {name}`toIntertwiningMap`: $`h` sends the basis vector $`s` to $`\Sigma_t h(t, s) t`. -/
 instance instModuleMonoidAlgebra : Module (permutationHeckeModule G S A) (MonoidAlgebra A S) :=
   Module.compHom _
     ({ toFun h := (toIntertwiningMap G S A h).toLinearMap
@@ -470,7 +495,8 @@ instance instModuleMonoidAlgebra : Module (permutationHeckeModule G S A) (Monoid
          congrArg Representation.IntertwiningMap.toLinearMap (map_add _ h₁ h₂) } :
       permutationHeckeModule G S A →+* Module.End A (MonoidAlgebra A S))
 
-/-- An element of `Fun_G(S × S, A)` acts on `A[S]` by `toIntertwiningMap`. -/
+/-- An element of $`\operatorname{Fun}_G(S \times S, A)` acts on $`A[S]` by
+{name}`toIntertwiningMap`. -/
 theorem smul_def (h : permutationHeckeModule G S A) (f : MonoidAlgebra A S) :
     h • f = toIntertwiningMap G S A h f :=
   (rfl)
@@ -478,7 +504,8 @@ theorem smul_def (h : permutationHeckeModule G S A) (f : MonoidAlgebra A S) :
 instance : IsScalarTower A (permutationHeckeModule G S A) (MonoidAlgebra A S) :=
   ⟨fun c h f ↦ by simp [smul_def]⟩
 
-/-- The action of `Fun_G(S × S, A)` on `A[S]` commutes with the permutation action of `G`. -/
+/-- The action of $`\operatorname{Fun}_G(S \times S, A)` on $`A[S]` commutes with the permutation
+action of {lean}`G`. -/
 theorem ofMulAction_smul_comm (g : G) (h : permutationHeckeModule G S A) (f : MonoidAlgebra A S) :
     Representation.ofMulAction A G S g (h • f) = h • Representation.ofMulAction A G S g f :=
   (Representation.IntertwiningMap.isIntertwining _ _ (toIntertwiningMap G S A h) g f).symm

@@ -10,13 +10,15 @@ public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Basic
 public import TauCeti.RepresentationTheory.Quiver.Representation.IrreducibleMorphism
 public import TauCeti.RepresentationTheory.Quiver.Representation.HomDifferential
 
+set_option doc.verso true
+
 /-!
 # The quiver of irreducible morphisms of a quiver's representations
 
-This file specializes `TauCeti.IrreducibleMorphismQuiver` to the pointwise finite-dimensional
-representations of a quiver `Q`: its vertices are the isomorphism classes of pointwise
-finite-dimensional indecomposable representations, and its arrows index a basis of `rad / rad²`
-between representatives.
+This file specializes {name}`TauCeti.IrreducibleMorphismQuiver` to the pointwise finite-dimensional
+representations of a quiver $`Q`: its vertices are the isomorphism classes of pointwise
+finite-dimensional indecomposable representations, and its arrows index a basis of
+$`\operatorname{rad} / \operatorname{rad}^2` between representatives.
 
 For a quiver with finitely many vertices, these spaces are finite-dimensional even if the quiver
 has infinitely many arrows or oriented cycles. Finite representation type is exactly finiteness

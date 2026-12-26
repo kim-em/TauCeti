@@ -10,20 +10,22 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.Basic
 public import Mathlib.Algebra.Polynomial.Module.AEval
 public import Mathlib.CategoryTheory.PathCategory.MorphismProperty
 
+set_option doc.verso true
+
 /-!
 # Polynomial modules of one-loop representations
 
 A representation of the one-loop quiver is a vector space with an endomorphism.
-Letting `X` act by that endomorphism gives a polynomial module. The resulting
+Letting $`X` act by that endomorphism gives a polynomial module. The resulting
 functor is fully faithful: its morphisms are exactly the linear maps commuting
-with the loop. This allows module structure theorems over `k[X]` to be applied to
+with the loop. This allows module structure theorems over $`k[X]` to be applied to
 loop representations without changing their morphisms or decompositions.
 
-The construction uses Mathlib's `Module.AEval'` and `LinearMap.ofAEval`.
+The construction uses Mathlib's {name}`Module.AEval'` and {name}`LinearMap.ofAEval`.
 
 ## References
 
-* P. Etingof et al., *Introduction to Representation Theory*, Section 2.1.
+* P. Etingof et al., _Introduction to Representation Theory_, Section 2.1.
 -/
 
 public section
@@ -36,7 +38,7 @@ universe u v
 
 variable {k : Type u} [Field k]
 
-/-- The polynomial module of a loop representation: `X` acts by the loop. -/
+/-- The polynomial module of a loop representation: {name}`X` acts by the loop. -/
 abbrev oneLoopModule (M : QuiverRep.{u, 0, 0, v} k Quiver.OneLoop) :=
   Module.AEval' (M.map Quiver.OneLoop.loop.toPath).hom
 

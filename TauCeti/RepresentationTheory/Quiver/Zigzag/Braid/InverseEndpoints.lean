@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit
 
+set_option doc.verso true
+
 /-!
 # Endpoint terms of an inverse braid-complex product
 
-The cochain tensor product of the braid complex `Bᵢ` with its inverse `Bᵢ'` has one term in
-cohomological degree `-1` and one in degree `1`. The balanced tensor unitors identify them with
-the vertex bimodule `Pᵢ ⊗ₖ eᵢ Z` and its internal shift by `-2`. These identifications are the
-outer terms of `TauCeti.zigzagBraidComplexTensorInverseHomotopyEquiv`, which cancels the middle
-terms to show that `Bᵢ ⊗ Bᵢ'` is homotopy equivalent to the regular graded bimodule `Z` in
-degree zero.
+The cochain tensor product of the braid complex $`B_i` with its inverse $`B_i'` has one term in
+cohomological degree $`-1` and one in degree $`1`. The balanced tensor unitors identify them with
+the vertex bimodule $`P_i \otimes_k e_i Z` and its internal shift by $`-2`. These identifications
+are the outer terms of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Inverse.Forward")}`TauCeti.zigzagBraidComplexTensorInverseHomotopyEquiv`,
+which cancels the middle terms to show that $`B_i \otimes B_i'` is homotopy equivalent to the
+regular graded bimodule $`Z` in degree zero.
 
 The calculation is valid for the public componentwise zigzag algebra, including isolated
 vertices.
 
 ## References
 
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*, J. Amer. Math.
-  Soc. 15 (2002) (the complexes `R_i` and `R_i'` of the zigzag algebra `A_m`).
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, J. Algebra 246
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_, J. Amer. Math.
+  Soc. 15 (2002) (the complexes $`R_i` and $`R_i'` of the zigzag algebra $`A_m`).
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, J. Algebra 246
   (2001) (zigzag algebras of arbitrary graphs and the same complexes).
 -/
 
@@ -58,7 +61,8 @@ abbrev zigzagBraidInverseComplexTensor (i : V) :
 
 local notation "T" => zigzagBraidInverseComplexTensor k G
 
-/-- A summand of `Bᵢ ⊗ Bᵢ'` vanishes unless its degrees lie in `{-1, 0} × {0, 1}`. -/
+/-- A summand of $`B_i \otimes B_i'` vanishes unless its degrees lie in
+$`\{-1, 0\} \times \{0, 1\}`. -/
 theorem isZero_zigzagBraidInverseComplexTensor_pair (i : V) (p q : ℤ)
     (h : ¬ ((p = -1 ∨ p = 0) ∧ (q = 0 ∨ q = 1))) :
     Limits.IsZero (((F).obj ((B i).X p)).obj ((B' i).X q)) := by
@@ -81,7 +85,7 @@ private def inverseTensorRightIso (i : V) :
     ((F).obj Z).mapIso (zigzagBraidInverseComplexXIso₁ k G i) ≪≫
       zigzagBimoduleLeftUnitor k G ((GradedModuleCat.shiftFunctor (-2)).obj (U i))
 
-/-- The degree `-1` term of `Bᵢ ⊗ Bᵢ'` is the vertex bimodule. -/
+/-- The degree $`-1` term of $`B_i \otimes B_i'` is the vertex bimodule. -/
 def zigzagBraidInverseTensorXMinusOneIso (i : V) : (T i).X (-1) ≅ U i :=
   HomologicalComplex.mapBifunctorSingleSummandIso (B i) (B' i) F c (-1) 0 (-1) (by simp)
       (fun p q hpq _ ↦ isZero_zigzagBraidInverseComplexTensor_pair k G i p q (by
@@ -89,7 +93,7 @@ def zigzagBraidInverseTensorXMinusOneIso (i : V) : (T i).X (-1) ≅ U i :=
         omega)) ≪≫
     inverseTensorLeftIso k G i
 
-/-- The degree `1` term of `Bᵢ ⊗ Bᵢ'` is the vertex bimodule shifted by `-2`. -/
+/-- The degree $`1` term of $`B_i \otimes B_i'` is the vertex bimodule shifted by $`-2`. -/
 def zigzagBraidInverseTensorXOneIso (i : V) : (T i).X 1 ≅
     (GradedModuleCat.shiftFunctor (-2)).obj (U i) :=
   HomologicalComplex.mapBifunctorSingleSummandIso (B i) (B' i) F c 0 1 1 (by simp)
@@ -98,7 +102,7 @@ def zigzagBraidInverseTensorXOneIso (i : V) : (T i).X 1 ≅
         omega)) ≪≫
     inverseTensorRightIso k G i
 
-/-- The degree `(-1, 0)` summand includes into degree `-1` as the right unitor. -/
+/-- The degree $`(-1, 0)` summand includes into degree $`-1` as the right unitor. -/
 @[reassoc (attr := simp)]
 theorem ιMapBifunctor_zigzagBraidInverseTensorXMinusOneIso_hom (i : V) :
     HomologicalComplex.ιMapBifunctor (B i) (B' i) F c (-1) 0 (-1) (by simp) ≫
@@ -110,7 +114,7 @@ theorem ιMapBifunctor_zigzagBraidInverseTensorXMinusOneIso_hom (i : V) :
     HomologicalComplex.ι_mapBifunctorSingleSummandIso_hom_assoc, inverseTensorLeftIso,
     Category.assoc]
 
-/-- The degree `(0, 1)` summand includes into degree `1` as the left unitor. -/
+/-- The degree $`(0, 1)` summand includes into degree $`1` as the left unitor. -/
 @[reassoc (attr := simp)]
 theorem ιMapBifunctor_zigzagBraidInverseTensorXOneIso_hom (i : V) :
     HomologicalComplex.ιMapBifunctor (B i) (B' i) F c 0 1 1 (by simp) ≫

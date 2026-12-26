@@ -10,23 +10,26 @@ public import TauCeti.LinearAlgebra.TensorProduct.Quotient
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.NormSplit.Basic
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifting a norm decomposition of the identity from `k/pk`
+# Lifting a norm decomposition of the identity from $`k/pk`
 
-Let `G` be a finite group of order `p ^ m` acting on a projective `k`-module `V` on which
-multiplication by `p` is injective. If the identity of the reduction `(k/pk) ⊗ V` is a norm
-`y ↦ ∑ g, ρ g (π (ρ g⁻¹ y))` for the conjugation action of `G`, then so is the identity of `V`
-(Serre, *Local Fields*, IX §5). This reduces the identity-norm condition for `p`-groups over `k`
-to the same condition over `k/pk`.
+Let $`G` be a finite group of order $`p^m` acting on a projective $`k`-module $`V` on which
+multiplication by $`p` is injective. If the identity of the reduction $`(k/pk) \otimes V` is a norm
+$`y \mapsto \sum_g \rho(g)(\pi(\rho(g^{-1})(y)))` for the conjugation action of $`G`, then so is the
+identity of $`V` (Serre, _Local Fields_, IX §5). This reduces the identity-norm condition for
+$`p`-groups over $`k` to the same condition over $`k/pk`.
 
 ## Main statements
 
-* `Representation.id_mem_range_norm_linHom_of_baseChange`: the lifting statement above.
+* {forward}`Representation.id_mem_range_norm_linHom_of_baseChange`: the lifting statement above.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IX, §5.
+* J.-P. Serre, _Local Fields_, Chapter IX, §5.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace Representation
 
 variable {k G V : Type*} [CommRing k] [Group G] [Fintype G] [AddCommGroup V] [Module k V]
 
-/-- Lifting the norm decomposition of the identity from `k/pk` to `V` gives an endomorphism `π` of
-`V` whose norm is the identity up to `p` times an endomorphism `θ`. -/
+/-- Lifting the norm decomposition of the identity from $`k/pk` to {lean}`V` gives an endomorphism
+$`\pi` of {lean}`V` whose norm is the identity up to {lean}`p` times an endomorphism $`\theta`. -/
 private theorem exists_norm_sub_id_eq_smul [Module.Projective k V] (ρ : Representation k G V)
     {p : ℕ}
     (h : LinearMap.id ∈ LinearMap.range
@@ -78,8 +81,8 @@ private theorem exists_norm_sub_id_eq_smul [Module.Projective k V] (ρ : Represe
     rw [← hredρ, hπ, ← hredρ]
   exact ⟨π, θ, hθ⟩
 
-/-- If `p` is a non-zero-divisor on `V` and the norm of `π` is the identity up to `p` times `θ`,
-then `θ` is equivariant. -/
+/-- If {lean}`p` is a non-zero-divisor on {lean}`V` and the norm of {lean}`π` is the identity up to
+{lean}`p` times {lean}`θ`, then {lean}`θ` is equivariant. -/
 private theorem equivariant_of_norm_sub_id_eq_smul (ρ : Representation k G V) {p : ℕ}
     (hp : ∀ v : V, (p : k) • v = 0 → v = 0) (π θ : V →ₗ[k] V)
     (hθ : ∀ v, ((linHom ρ ρ).norm π - LinearMap.id : V →ₗ[k] V) v = (p : k) • θ v) (g : G) (x : V) :
@@ -97,7 +100,7 @@ private theorem equivariant_of_norm_sub_id_eq_smul (ρ : Representation k G V) {
   exact hcancel (δ := (linHom ρ ρ).norm π - LinearMap.id)
     (fun g x ↦ by simp [hNπρ]) hθ g x
 
-/-- For every `j`, the identity is a norm plus `p ^ j` times an equivariant endomorphism. -/
+/-- For every {lean}`j`, the identity is a norm plus $`p^j` times an equivariant endomorphism. -/
 private theorem exists_norm_add_smul_pow_eq (ρ : Representation k G V) {p : ℕ}
     (π θ : V →ₗ[k] V)
     (hθ : ∀ v, ((linHom ρ ρ).norm π - LinearMap.id : V →ₗ[k] V) v = (p : k) • θ v)
@@ -118,9 +121,10 @@ private theorem exists_norm_add_smul_pow_eq (ρ : Representation k G V) {p : ℕ
       LinearMap.comp_apply, hψπ, hNπ, pow_succ, mul_smul, smul_add, smul_neg]
     abel
 
-/-- **Lifting a norm decomposition of the identity from `k/pk`.** Let `G` have order `p ^ m` and
-act on a projective `k`-module `V` on which multiplication by `p` is injective. If the identity of
-`(k/pk) ⊗ V` is a norm for the conjugation action of `G`, then so is the identity of `V`. -/
+/-- *Lifting a norm decomposition of the identity from $`k/pk`.* Let {lean}`G` have order $`p^m` and
+act on a projective {lean}`k`-module {lean}`V` on which multiplication by {lean}`p` is injective. If
+the identity of $`(k/pk) \otimes V` is a norm for the conjugation action of {lean}`G`, then so is
+the identity of {lean}`V`. -/
 theorem id_mem_range_norm_linHom_of_baseChange [Module.Projective k V] (ρ : Representation k G V)
     {p m : ℕ} (hcard : Fintype.card G = p ^ m) (hp : ∀ v : V, (p : k) • v = 0 → v = 0)
     (h : LinearMap.id ∈ LinearMap.range

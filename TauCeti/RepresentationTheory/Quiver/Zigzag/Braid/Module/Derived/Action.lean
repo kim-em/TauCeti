@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Module.Derived.Relations
 
+set_option doc.verso true
+
 /-!
 # The derived Artin action and supplied-equivalence transfer
 
@@ -15,15 +17,15 @@ autoequivalences of the ordinary derived category of internally graded zigzag mo
 Each standard generator maps to the class of its positive derived vertex autoequivalence;
 its inverse maps to the class of the inverse autoequivalence.
 
-A supplied equivalence `e : C ≌ D` transports this homomorphism to autoequivalence classes of
-`D` by conjugation. For a supplied target action with specified generator representatives,
+A supplied equivalence $`e : C \simeq D` transports this homomorphism to autoequivalence classes of
+$`D` by conjugation. For a supplied target action with specified generator representatives,
 agreement with the transported action is equivalent to natural intertwiners between the
-actual source and target generator functors through `e`.
+actual source and target generator functors through $`e`.
 
-The source category `C` is chosen through `HasDerivedCategory`, over a commutative coefficient
-ring and finite simple graph. Internal module grading and external cohomological degree
-remain independent. Morita or derived-Koszul applications supply the equivalence and the
-required generator intertwiners as data.
+The source category $`C` is chosen through {name}`HasDerivedCategory`, over a commutative
+coefficient ring and finite simple graph. Internal module grading and external cohomological degree
+remain independent. Morita or derived-Koszul applications supply the equivalence and the required
+generator intertwiners as data.
 -/
 
 public section

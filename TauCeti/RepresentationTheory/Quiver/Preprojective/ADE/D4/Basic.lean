@@ -10,49 +10,52 @@ public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Admissible
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ADE.Preprojective
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The preprojective algebra of `D₄` is finite-dimensional
+# The preprojective algebra of $`D_4` is finite-dimensional
 
-In the numbering of `CartanMatrix.D 4` the vertex `2` is trivalent and `0, 1, 3` are leaves, so
-every path of the doubled quiver alternates between the trivalent vertex and the leaves. Write `u_l`
-for the arrow `l → 2` and `d_l` for the arrow `2 → l`. In the signless algebra
-`TauCeti.signlessPreprojectiveAlgebra` of the doubled graph, the relation at a leaf `l` is the
-single backtrack `d_l u_l = 0`, and the relation at the trivalent vertex is
-`u_0 d_0 + u_1 d_1 + u_3 d_3 = 0`. With only three leaves these relations force
+In the numbering of {lean}`CartanMatrix.D 4` the vertex $`2` is trivalent and $`0, 1, 3` are leaves,
+so every path of the doubled quiver alternates between the trivalent vertex and the leaves. Write
+$`u_l` for the arrow $`l \to 2` and $`d_l` for the arrow $`2 \to l`. In the signless algebra
+{name}`TauCeti.signlessPreprojectiveAlgebra` of the doubled graph, the relation at a leaf $`l` is
+the single backtrack $`d_l u_l = 0`, and the relation at the trivalent vertex is
+$`u_0 d_0 + u_1 d_1 + u_3 d_3 = 0`. With only three leaves these relations force
 
-```text
+```
 (u_a d_a) (u_b d_b) u_c = 0    and    d_c (u_b d_b) (u_a d_a) = 0
 ```
 
-for all leaves `a, b, c`, and every path of length five is one of these two words. Hence **every
-path of length at least five vanishes**. This is a computation with the relations alone; with a
-fourth leaf, as in affine `D₄`, it fails, and the preprojective algebra is infinite-dimensional
-(`TauCeti.AffineDynkinType.not_module_finite_preprojectiveAlgebra`).
+for all leaves $`a, b, c`, and every path of length five is one of these two words. Hence *every
+path of length at least five vanishes*. This is a computation with the relations alone; with a
+fourth leaf, as in affine $`D_4`, it fails, and the preprojective algebra is infinite-dimensional
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.InfiniteDimensional")}`TauCeti.AffineDynkinType.not_module_finite_preprojectiveAlgebra`).
 
 The signless algebra of a bipartite graph is the preprojective algebra of each of its orientations,
 by an explicit sign rescaling of the arrows. Thus the same bound holds in the preprojective algebra
-`Π_k(Q)` of every orientation `Q` of `D₄`, over every commutative ring; the relation ideal is
-admissible, and `Π_k(Q)` is finite-dimensional over every field. The bound five is `h - 1` for the
-Coxeter number `h = 6` of `D₄`; that paths of length four survive is not proved here.
+$`\Pi_k(Q)` of every orientation $`Q` of $`D_4`, over every commutative ring; the relation ideal is
+admissible, and $`\Pi_k(Q)` is finite-dimensional over every field. The bound five is $`h - 1` for
+the Coxeter number $`h = 6` of $`D_4`; that paths of length four survive is not proved here.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveMk_D4_ofPath_eq_zero_of_five_le`: paths of length at least five
-  vanish in the signless algebra of `D₄`.
-* `TauCeti.preprojectiveMk_D4_ofPath_eq_zero_of_five_le`: the same in the preprojective algebra of
-  every orientation of `D₄`.
-* `TauCeti.isAdmissibleIdeal_preprojectiveIdeal_D4`: the preprojective relation ideal of every
-  orientation of `D₄` is admissible.
-* `TauCeti.instFiniteDimensionalPreprojectiveAlgebraD4` and
-  `TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraD4`: the preprojective algebra of
-  every orientation of `D₄`, and the signless algebra of `D₄`, are finite-dimensional.
+* {forward}`TauCeti.signlessPreprojectiveMk_D4_ofPath_eq_zero_of_five_le`: paths of length at least
+  five vanish in the signless algebra of $`D_4`.
+* {forward}`TauCeti.preprojectiveMk_D4_ofPath_eq_zero_of_five_le`: the same in the preprojective
+  algebra of every orientation of $`D_4`.
+* {forward}`TauCeti.isAdmissibleIdeal_preprojectiveIdeal_D4`: the preprojective relation ideal of
+  every orientation of $`D_4` is admissible.
+* {forward}`TauCeti.instFiniteDimensionalPreprojectiveAlgebraD4` and
+  {forward}`TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraD4`: the preprojective algebra
+  of every orientation of $`D_4`, and the signless algebra of $`D_4`, are finite-dimensional.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective algebra and its local relations.
-* S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3, for the
+* S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3, for the
   signless relation and its comparison with the preprojective relation of a bipartite graph.
 -/
 
@@ -62,10 +65,10 @@ namespace TauCeti
 
 open _root_.Quiver PathAlgebra DoubledQuiver
 
-/-! ### The relations of the doubled `D₄` quiver -/
+/-! ### The relations of the doubled $`D_4` quiver -/
 
-/-- Every edge of the `D₄` graph, numbered as in `CartanMatrix.D`, joins the trivalent vertex `2`
-to a leaf. -/
+/-- Every edge of the $`D_4` graph, numbered as in {name}`CartanMatrix.D`, joins the trivalent
+vertex $`2` to a leaf. -/
 private theorem zigzagD4Graph_adj_iff (i j : Fin 4) :
     zigzagD4Graph.Adj i j ↔ (i = 2 ∧ j ≠ 2) ∨ (i ≠ 2 ∧ j = 2) := by
   rw [zigzagD4Graph_adj]
@@ -77,15 +80,15 @@ section CommRing
 
 variable (k : Type*) [CommRing k]
 
-/-- The class of the doubled arrow from `i` to `j` in the signless algebra of `D₄`, or zero if `i`
-and `j` are not adjacent. -/
+/-- The class of the doubled arrow from {lean}`i` to {lean}`j` in the signless algebra of $`D_4`, or
+zero if {lean}`i` and {lean}`j` are not adjacent. -/
 private noncomputable def d4Arrow (i j : Fin 4) :
     signlessPreprojectiveAlgebra k (DoubledQuiver zigzagD4Graph) :=
   if h : zigzagD4Graph.Adj i j then
     signlessPreprojectiveMk k _ (ofArrow (arrow zigzagD4Graph h))
   else 0
 
-/-- The class of a doubled arrow between two named vertices of `D₄`. -/
+/-- The class of a doubled arrow between two named vertices of $`D_4`. -/
 private theorem signlessPreprojectiveMk_ofArrow_vertex {i j : Fin 4}
     (e : vertex zigzagD4Graph i ⟶ vertex zigzagD4Graph j) :
     signlessPreprojectiveMk k _ (ofArrow e) = d4Arrow k i j := by
@@ -93,7 +96,7 @@ private theorem signlessPreprojectiveMk_ofArrow_vertex {i j : Fin 4}
   simp only [d4Arrow, h, ↓reduceDIte]
   exact congrArg (fun e => signlessPreprojectiveMk k _ (ofArrow e)) (Subsingleton.elim _ _)
 
-/-- The class of an arbitrary doubled arrow of `D₄`. -/
+/-- The class of an arbitrary doubled arrow of $`D_4`. -/
 private theorem signlessPreprojectiveMk_ofArrow {i j : DoubledQuiver zigzagD4Graph} (e : i ⟶ j) :
     signlessPreprojectiveMk k _ (ofArrow e) =
       d4Arrow k ((vertexEquiv zigzagD4Graph).symm i) ((vertexEquiv zigzagD4Graph).symm j) := by
@@ -101,12 +104,12 @@ private theorem signlessPreprojectiveMk_ofArrow {i j : DoubledQuiver zigzagD4Gra
   obtain ⟨j, rfl⟩ := exists_eq_vertex _ j
   rw [vertexEquiv_symm_vertex, vertexEquiv_symm_vertex, signlessPreprojectiveMk_ofArrow_vertex]
 
-/-- Between adjacent vertices, `d4Arrow` is the class of the doubled arrow. -/
+/-- Between adjacent vertices, {name}`d4Arrow` is the class of the doubled arrow. -/
 private theorem d4Arrow_of_adj {i j : Fin 4} (h : zigzagD4Graph.Adj i j) :
     d4Arrow k i j = signlessPreprojectiveMk k _ (ofArrow (arrow zigzagD4Graph h)) := by
   simp only [d4Arrow, h, ↓reduceDIte]
 
-/-- At a leaf `l` of `D₄` the signless relation kills the backtrack `l → 2 → l`. -/
+/-- At a leaf {lean}`l` of $`D_4` the signless relation kills the backtrack $`l \to 2 \to l`. -/
 private theorem d4Arrow_mul_d4Arrow_leaf {l : Fin 4} (h : zigzagD4Graph.Adj 2 l) :
     d4Arrow k 2 l * d4Arrow k l 2 = 0 := by
   have hsub : Subsingleton (zigzagD4Graph.neighborSet l) := ⟨fun w w' => Subtype.ext <| by
@@ -120,7 +123,7 @@ private theorem d4Arrow_mul_d4Arrow_leaf {l : Fin 4} (h : zigzagD4Graph.Adj 2 l)
   rw [d4Arrow_of_adj k h, d4Arrow_of_adj k h.symm, ← map_mul]
   exact hrel ▸ congrArg (signlessPreprojectiveMk k _) (ofArrow_symm_mul_ofArrow _ k h.symm)
 
-/-- At the trivalent vertex `2` of `D₄` the three backtracks `2 → l → 2` sum to zero. -/
+/-- At the trivalent vertex $`2` of $`D_4` the three backtracks $`2 \to l \to 2` sum to zero. -/
 private theorem sum_d4Arrow_mul_d4Arrow :
     ∑ l : zigzagD4Graph.neighborSet 2, d4Arrow k l 2 * d4Arrow k 2 l = 0 := by
   have hrel := signlessPreprojectiveMk_signlessPreprojectiveRelator k (vertex zigzagD4Graph 2)
@@ -131,7 +134,7 @@ private theorem sum_d4Arrow_mul_d4Arrow :
   rw [d4Arrow_of_adj k l.property, d4Arrow_of_adj k (zigzagD4Graph.adj_symm l.property), ← map_mul]
   exact congrArg (signlessPreprojectiveMk k _) (ofArrow_symm_mul_ofArrow _ k l.property)
 
-/-- The trivalent vertex of `D₄` has at most three neighbours. -/
+/-- The trivalent vertex of $`D_4` has at most three neighbours. -/
 private theorem card_neighborSet_two_le_three :
     Fintype.card (zigzagD4Graph.neighborSet 2) ≤ 3 := by
   have h := Fintype.card_subtype_lt (p := fun j => j ∈ zigzagD4Graph.neighborSet 2) (x := 2)
@@ -139,12 +142,12 @@ private theorem card_neighborSet_two_le_three :
   rw [Fintype.card_fin] at h
   exact Nat.le_of_lt_succ (by convert h)
 
-/-- A neighbour of a leaf of `D₄` is the trivalent vertex. -/
+/-- A neighbour of a leaf of $`D_4` is the trivalent vertex. -/
 private theorem eq_two_of_adj {i j : Fin 4} (h : zigzagD4Graph.Adj i j) (hi : i ≠ 2) : j = 2 := by
   have := (zigzagD4Graph_adj_iff i j).1 h
   tauto
 
-/-- Every product of five composable doubled arrows of `D₄` vanishes in the signless algebra. -/
+/-- Every product of five composable doubled arrows of $`D_4` vanishes in the signless algebra. -/
 private theorem d4Arrow_mul_eq_zero {v₀ v₁ v₂ v₃ v₄ v₅ : Fin 4} (h₁ : zigzagD4Graph.Adj v₀ v₁)
     (h₂ : zigzagD4Graph.Adj v₁ v₂) (h₃ : zigzagD4Graph.Adj v₂ v₃) (h₄ : zigzagD4Graph.Adj v₃ v₄)
     (h₅ : zigzagD4Graph.Adj v₄ v₅) :
@@ -172,7 +175,7 @@ private theorem d4Arrow_mul_eq_zero {v₀ v₁ v₂ v₃ v₄ v₅ : Fin 4} (h�
 
 /-! ### Paths of length five -/
 
-/-- **Every path of length at least five vanishes in the signless algebra of `D₄`.** -/
+/-- *Every path of length at least five vanishes in the signless algebra of $`D_4`.* -/
 @[simp]
 theorem signlessPreprojectiveMk_D4_ofPath_eq_zero_of_five_le
     (x : Quiver.TotalPath (DoubledQuiver zigzagD4Graph)) (hx : 5 ≤ x.2.2.length) :
@@ -209,14 +212,14 @@ theorem signlessPreprojectiveMk_D4_ofPath_eq_zero_of_five_le
     simp only [map_mul, signlessPreprojectiveMk_ofArrow]
     exact d4Arrow_mul_eq_zero k e₁.down e₂.down e₃.down e₄.down e₅.down
 
-/-! ### Every orientation of `D₄` -/
+/-! ### Every orientation of $`D_4` -/
 
 section Orientation
 
 variable (o : Orientation zigzagD4Graph)
 
-/-- **Every path of length at least five vanishes in the preprojective algebra of `D₄`**, for
-every orientation of the `D₄` graph. -/
+/-- *Every path of length at least five vanishes in the preprojective algebra of $`D_4`*, for
+every orientation of the $`D_4` graph. -/
 @[simp]
 theorem preprojectiveMk_D4_ofPath_eq_zero_of_five_le
     (x : Quiver.TotalPath (Symmetrify (OrientedQuiver zigzagD4Graph o)))
@@ -225,7 +228,7 @@ theorem preprojectiveMk_D4_ofPath_eq_zero_of_five_le
   SimpleGraph.IsBipartite.preprojectiveMk_ofPath_eq_zero_of_le zigzagD4Coloring.colorable k
     (signlessPreprojectiveMk_D4_ofPath_eq_zero_of_five_le k) o x hx
 
-/-- **The preprojective relation ideal of every orientation of `D₄` is admissible.** It lies in
+/-- *The preprojective relation ideal of every orientation of $`D_4` is admissible.* It lies in
 the square of the arrow ideal, and it contains every path of length at least five. -/
 theorem isAdmissibleIdeal_preprojectiveIdeal_D4 :
     IsAdmissibleIdeal (preprojectiveIdeal k (OrientedQuiver zigzagD4Graph o)).asIdeal :=
@@ -244,13 +247,13 @@ section Field
 
 variable (k : Type*) [Field k]
 
-/-- **The preprojective algebra of `D₄` is finite-dimensional**, for every orientation of the
-`D₄` graph and over every field. -/
+/-- *The preprojective algebra of $`D_4` is finite-dimensional*, for every orientation of the
+$`D_4` graph and over every field. -/
 instance instFiniteDimensionalPreprojectiveAlgebraD4 (o : Orientation zigzagD4Graph) :
     FiniteDimensional k (preprojectiveAlgebra k (OrientedQuiver zigzagD4Graph o)) :=
   (isAdmissibleIdeal_preprojectiveIdeal_D4 k o).finiteDimensional_quotient
 
-/-- **The signless algebra of `D₄` is finite-dimensional** over every field. -/
+/-- *The signless algebra of $`D_4` is finite-dimensional* over every field. -/
 instance instFiniteDimensionalSignlessPreprojectiveAlgebraD4 :
     FiniteDimensional k (signlessPreprojectiveAlgebra k (DoubledQuiver zigzagD4Graph)) :=
   (zigzagD4SignlessEquivPreprojective k).symm.toLinearEquiv.finiteDimensional

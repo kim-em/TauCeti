@@ -10,56 +10,60 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.Standard
 import TauCeti.Data.Int.Interval
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block coordinates of commuting lowering operators
 
-Let `N` be the standard raising operator of a multisegment `m`, acting on the basis vectors
-`e(i, a)` of the standard space by `e(i, a) ↦ e(i, a + 1)`. This file computes the
-opposite-degree centralizer of `N`: the lowering operators `L` of degree `-1` with `N L = L N`.
+Let $`N` be the standard raising operator of a multisegment $`m`, acting on the basis vectors
+$`e(i, a)` of the standard space by $`e(i, a) \mapsto e(i, a + 1)`. This file computes the
+opposite-degree centralizer of $`N`: the lowering operators $`L` of degree $`-1` with $`N L = L N`.
 
-For a source occurrence `j` with interval `[t, u]` and a target occurrence `i` with interval
-`[s, v]`, the block of such an `L` from `j` to `i` is a single scalar times the shift
-`e(j, a) ↦ e(i, a - 1)` when `[s, v]` precedes `[t, u]`, that is `s < t ≤ v + 1 ≤ u`
-(`TauCeti.IntInterval.Precedes`), and it is zero otherwise. Every allowed *ordered occurrence
+For a source occurrence $`j` with interval $`[t, u]` and a target occurrence $`i` with interval
+$`[s, v]`, the block of such an $`L` from $`j` to $`i` is a single scalar times the shift
+$`e(j, a) \mapsto e(i, a - 1)` when $`[s, v]` precedes $`[t, u]`, that is $`s < t \le v + 1 \le u`
+({name}`TauCeti.IntInterval.Precedes`), and it is zero otherwise. Every allowed *ordered occurrence
 pair* carries its own independent scalar, even when its intervals agree with those of another
 pair. Thus the centralizer is linearly equivalent to the space of complex functions on the
 allowed pairs.
 
 ## Main definitions
 
-* `TauCeti.Multisegment.standardCoord`: the coordinate functional of a label `(i, a)` of the
-  standard space, zero for an invalid label.
-* `TauCeti.Multisegment.standardBlock`: the block operator `e(j, a) ↦ e(i, a - 1)` from the
-  occurrence `j` to the occurrence `i`.
-* `TauCeti.Multisegment.PrecedesPair`: the allowed ordered pairs of occurrences.
-* `TauCeti.Multisegment.centralizerCoeffEquiv`: the linear equivalence between the centralizer of
-  the standard raising pair and the functions on allowed pairs.
+* {forward}`TauCeti.Multisegment.standardCoord`: the coordinate functional of a label $`(i, a)` of
+  the standard space, zero for an invalid label.
+* {forward}`TauCeti.Multisegment.standardBlock`: the block operator $`e(j, a) \mapsto e(i, a - 1)`
+  from the occurrence $`j` to the occurrence $`i`.
+* {forward}`TauCeti.Multisegment.PrecedesPair`: the allowed ordered pairs of occurrences.
+* {forward}`TauCeti.Multisegment.centralizerCoeffEquiv`: the linear equivalence between the
+  centralizer of the standard raising pair and the functions on allowed pairs.
 
 ## Main results
 
-* `TauCeti.Multisegment.standardBlock_mem_centralizer`: the block operator of an allowed pair
-  commutes with the standard raising operator.
-* `TauCeti.Multisegment.standardCoord_apply_standardVector_eq`: a coefficient of a commuting
-  lowering operator is constant along the overlap of its two blocks, and vanishes unless the pair
-  of blocks is allowed.
-* `TauCeti.Multisegment.standardCoord_apply_standardVector_of_mem_centralizer`: at every degree
-  `a`, a matrix entry of a commuting lowering operator is the coefficient of its occurrence pair
-  when that pair is allowed, and zero otherwise.
-* `TauCeti.Multisegment.finrank_centralizer_standardPair_up`: the centralizer has dimension the
-  number of allowed occurrence pairs; `centralizer_standardPair_up_eq_bot_iff` characterizes
-  when it is zero.
+* {forward}`TauCeti.Multisegment.standardBlock_mem_centralizer`: the block operator of an allowed
+  pair commutes with the standard raising operator.
+* {forward}`TauCeti.Multisegment.standardCoord_apply_standardVector_eq`: a coefficient of a
+  commuting lowering operator is constant along the overlap of its two blocks, and vanishes unless
+  the pair of blocks is allowed.
+* {forward}`TauCeti.Multisegment.standardCoord_apply_standardVector_of_mem_centralizer`: at every
+  degree $`a`, a matrix entry of a commuting lowering operator is the coefficient of its occurrence
+  pair when that pair is allowed, and zero otherwise.
+* {forward}`TauCeti.Multisegment.finrank_centralizer_standardPair_up`: the centralizer has dimension
+  the number of allowed occurrence pairs;
+  {forward (full := TauCeti.Multisegment.centralizer_standardPair_up_eq_bot_iff)}`centralizer_standardPair_up_eq_bot_iff`
+  characterizes when it is zero.
 
 ## Implementation notes
 
-Write the coefficient of `L` at `(i, a - 1)` on `e(j, a)` as a function of `a`, extended by zero.
-Comparing coefficients in `N L = L N` shows that it is constant in `a` across the overlap of the
-two blocks. At the two ends of the overlap it vanishes unless `s < t` and `v < u`, and it is
-supported where `t ≤ a ≤ v + 1`.
+Write the coefficient of $`L` at $`(i, a - 1)` on $`e(j, a)` as a function of $`a`, extended by
+zero. Comparing coefficients in $`N L = L N` shows that it is constant in $`a` across the overlap of
+the two blocks. At the two ends of the overlap it vanishes unless $`s < t` and $`v < u`, and it is
+supported where $`t \le a \le v + 1`.
 
 ## References
 
-* C. Mœglin, J.-L. Waldspurger, *Sur l'involution de Zelevinski*, J. reine angew. Math. 372
+* C. Mœglin, J.-L. Waldspurger, _Sur l'involution de Zelevinski_, J. reine angew. Math. 372
   (1986), 136–177, §II.1 and Lemme II.4, pp. 160–161.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.
@@ -79,8 +83,8 @@ variable {m : Multisegment}
 
 variable (m) in
 open Classical in
-/-- The coordinate functional of the label `(i, a)` in the standard basis of `m`, and the zero
-functional when `a` lies outside the `i`-th interval. -/
+/-- The coordinate functional of the label $`(i, a)` in the standard basis of {lean}`m`, and the
+zero functional when {lean}`a` lies outside the {lean}`i`-th interval. -/
 noncomputable def standardCoord (i : Fin m.card) (a : ℤ) :
     (standardSpace m).Carrier →ₗ[ℂ] ℂ :=
   if h : a ∈ occurrenceInterval m i then (standardBasis m).coord (StandardIndex.mk i a h) else 0
@@ -94,8 +98,8 @@ theorem standardCoord_of_notMem {i : Fin m.card} {a : ℤ} (h : a ∉ occurrence
     standardCoord m i a = 0 := by
   simp [standardCoord, h]
 
-/-- The coordinate of the label `(i, a)` of a standard vector `standardVector m j b` is `1` when
-the two labels agree and are valid, and `0` otherwise. -/
+/-- The coordinate of the label $`(i, a)` of a standard vector {lean}`standardVector m j b` is $`1`
+when the two labels agree and are valid, and $`0` otherwise. -/
 theorem standardCoord_standardVector (i j : Fin m.card) (a b : ℤ) :
     standardCoord m i a (standardVector m j b) =
       if j = i ∧ b = a ∧ a ∈ occurrenceInterval m i then 1 else 0 := by
@@ -110,13 +114,13 @@ theorem standardCoord_standardVector (i j : Fin m.card) (a b : ℤ) :
       exact absurd ha hb
   · simp [ha]
 
-/-- The coordinate of a valid label of its own standard vector is `1`. -/
+/-- The coordinate of a valid label of its own standard vector is $`1`. -/
 @[simp]
 theorem standardCoord_standardVector_self {i : Fin m.card} {a : ℤ}
     (h : a ∈ occurrenceInterval m i) : standardCoord m i a (standardVector m i a) = 1 := by
   simp [standardCoord_standardVector, h]
 
-/-- A vector of the degree-`a` piece has zero coordinates at the labels of other degrees. -/
+/-- A vector of the degree-{lean}`a` piece has zero coordinates at the labels of other degrees. -/
 theorem standardCoord_eq_zero_of_mem_grade {v : (standardSpace m).Carrier} {a b : ℤ}
     (hv : v ∈ (standardSpace m).grade a) (hb : b ≠ a) (i : Fin m.card) :
     standardCoord m i b v = 0 := by
@@ -132,8 +136,8 @@ theorem ext_standardCoord {v w : (standardSpace m).Carrier}
     simpa only [standardCoord_of_mem x.mem_occurrenceInterval, Basis.coord_apply,
       StandardIndex.mk_fst_snd] using h x.1 x.2
 
-/-- The coordinate at `(i, a)` of the image of `v` under the standard raising operator is the
-coordinate of `v` at `(i, a - 1)`, for a valid label `(i, a)`. -/
+/-- The coordinate at $`(i, a)` of the image of {lean}`v` under the standard raising operator is the
+coordinate of {lean}`v` at $`(i, a - 1)`, for a valid label $`(i, a)`. -/
 theorem standardCoord_standardPair_up_operator (i : Fin m.card) (a : ℤ)
     (v : (standardSpace m).Carrier) :
     standardCoord m i a ((standardPair m .up).operator v) =
@@ -159,15 +163,16 @@ theorem standardCoord_standardPair_up_operator (i : Fin m.card) (a : ℤ)
 
 variable (m) in
 open Classical in
-/-- The block operator from the source occurrence `j` to the target occurrence `i`: it sends the
-basis vector of `(j, a)` to the standard vector of `(i, a - 1)`, which is zero when `a - 1` lies
-outside the `i`-th interval, and kills the basis vectors of all other occurrences. -/
+/-- The block operator from the source occurrence {lean}`j` to the target occurrence {lean}`i`: it
+sends the basis vector of $`(j, a)` to the standard vector of $`(i, a - 1)`, which is zero when
+$`a - 1` lies outside the {lean}`i`-th interval, and kills the basis vectors of all other
+occurrences. -/
 noncomputable def standardBlock (i j : Fin m.card) : Module.End ℂ (standardSpace m).Carrier :=
   (standardBasis m).constr ℂ fun x ↦ if x.1 = j then standardVector m i (x.2 - 1) else 0
 
 open Classical in
-/-- On a valid label `(k, a)` the block operator from `j` to `i` gives the standard vector of
-`(i, a - 1)` when `k = j`, and zero otherwise. -/
+/-- On a valid label $`(k, a)` the block operator from {lean}`j` to {lean}`i` gives the standard
+vector of $`(i, a - 1)` when $`k = j`, and zero otherwise. -/
 theorem standardBlock_standardVector (i j : Fin m.card) {k : Fin m.card} {a : ℤ}
     (h : a ∈ occurrenceInterval m k) :
     standardBlock m i j (standardVector m k a) =
@@ -175,7 +180,7 @@ theorem standardBlock_standardVector (i j : Fin m.card) {k : Fin m.card} {a : �
   simp only [standardVector_of_mem h, standardBlock, Basis.constr_basis, StandardIndex.fst_mk,
     StandardIndex.coe_snd_mk]
 
-/-- The block operator from `j` to `i` lowers degree by one. -/
+/-- The block operator from {lean}`j` to {lean}`i` lowers degree by one. -/
 theorem isHomogeneous_standardBlock (i j : Fin m.card) :
     LinearMap.IsHomogeneous (standardBlock m i j) (standardSpace m).grade
       (standardSpace m).grade (-1) := by
@@ -242,8 +247,9 @@ theorem standardBlock_mem_centralizer {i j : Fin m.card}
 
 /-! ### Coefficients of commuting operators -/
 
-/-- The coefficient of a commuting lowering operator `L` at `(i, a - 1)` on the standard vector of
-`(j, a)` is the same at `a` and at `a + 1` across the overlap of the two blocks. -/
+/-- The coefficient of a commuting lowering operator {lean}`L` at $`(i, a - 1)` on the standard
+vector of $`(j, a)` is the same at {lean}`a` and at $`a + 1` across the overlap of the two blocks.
+-/
 private theorem standardCoord_apply_standardVector_add_one
     {L : Module.End ℂ (standardSpace m).Carrier} (hL : L ∈ (standardPair m .up).centralizer)
     {i j : Fin m.card} {a : ℤ}
@@ -254,9 +260,10 @@ private theorem standardCoord_apply_standardVector_add_one
     GradedPair.apply_operator_of_mem_centralizer hL, standardCoord_standardPair_up_operator,
     ite_eq_left hi]
 
-/-- At every degree `a`, the coefficient of a commuting lowering operator `L` at `(i, a - 1)` on the
-standard vector of `(j, a)` is the coefficient on the first vector of the block `j` when the pair
-`(i, j)` is allowed and both labels are valid, and it is zero otherwise. -/
+/-- At every degree {lean}`a`, the coefficient of a commuting lowering operator {lean}`L` at
+$`(i, a - 1)` on the standard vector of $`(j, a)` is the coefficient on the first vector of the
+block {lean}`j` when the pair $`(i, j)` is allowed and both labels are valid, and it is zero
+otherwise. -/
 theorem standardCoord_apply_standardVector_eq {L : Module.End ℂ (standardSpace m).Carrier}
     (hL : L ∈ (standardPair m .up).centralizer) (i j : Fin m.card) (a : ℤ) :
     standardCoord m i (a - 1) (L (standardVector m j a)) =
@@ -280,14 +287,16 @@ theorem standardCoord_apply_standardVector_eq {L : Module.End ℂ (standardSpace
 /-! ### The coordinate equivalence -/
 
 variable (m) in
-/-- The allowed ordered occurrence pairs `(i, j)` of `m`: a target occurrence `i` and a source
-occurrence `j` whose intervals satisfy `(occurrenceInterval m i).Precedes (occurrenceInterval m j)`.
-Pairs of different labels are different even when their intervals agree. -/
+/-- The allowed ordered occurrence pairs $`(i, j)` of {lean}`m`: a target occurrence $`i` and a
+source occurrence $`j` whose intervals satisfy
+{forward_lean}`(occurrenceInterval m i).Precedes (occurrenceInterval m j)`. Pairs of different
+labels are different even when their intervals agree. -/
 abbrev PrecedesPair : Type :=
   {p : Fin m.card × Fin m.card // (occurrenceInterval m p.1).Precedes (occurrenceInterval m p.2)}
 
-/-- The coefficient of the block operator combination `∑ f p • standardBlock m p.1 p.2` at
-`(k, b)` on the standard vector of a valid label `(j, a)`. -/
+/-- The coefficient of the block operator combination
+{lean}`∑ p : PrecedesPair m, f p • standardBlock m p.val.1 p.val.2` at $`(k, b)` on the standard
+vector of a valid label $`(j, a)`. -/
 private theorem standardCoord_sum_smul_standardBlock (f : PrecedesPair m → ℂ) (k : Fin m.card)
     (b : ℤ) {j : Fin m.card} {a : ℤ} (ha : a ∈ occurrenceInterval m j) :
     standardCoord m k b
@@ -318,10 +327,10 @@ private theorem standardCoord_sum_smul_standardBlock (f : PrecedesPair m → ℂ
 
 variable (m) in
 /-- The block coefficients of the commuting lowering operators of the standard raising pair of
-`m`, as a linear equivalence between its opposite-degree centralizer and the complex functions on
-the allowed occurrence pairs. The coefficient at `(i, j)` is the coordinate at `(i, t - 1)` of
-`L` applied to the first basis vector `e(j, t)` of the block `j`; conversely a function `f` gives
-the operator `∑ f (i, j) • standardBlock m i j`. -/
+{lean}`m`, as a linear equivalence between its opposite-degree centralizer and the complex functions
+on the allowed occurrence pairs. The coefficient at $`(i, j)` is the coordinate at $`(i, t - 1)` of
+$`L` applied to the first basis vector $`e(j, t)` of the block $`j`; conversely a function $`f`
+gives the operator $`\sum_{(i, j)} f(i, j) \cdot \operatorname{standardBlock}(m, i, j)`. -/
 noncomputable def centralizerCoeffEquiv :
     (standardPair m .up).centralizer ≃ₗ[ℂ] (PrecedesPair m → ℂ) where
   toFun L p := standardCoord m p.val.1 ((occurrenceInterval m p.val.2).fst - 1)
@@ -357,8 +366,8 @@ noncomputable def centralizerCoeffEquiv :
       ⟨le_rfl, (occurrenceInterval m j).fst_le_snd⟩), dite_eq_left h, ite_eq_left ⟨rfl,
       NonemptyInterval.mem_def.2 ⟨by omega, by omega⟩⟩]
 
-/-- The block coefficient at the allowed pair `(i, j)` of a commuting lowering operator `L` is its
-coordinate at `(i, t - 1)` on the first basis vector `e(j, t)` of the block `j`. -/
+/-- The block coefficient at the allowed pair $`(i, j)` of a commuting lowering operator {lean}`L`
+is its coordinate at $`(i, t - 1)` on the first basis vector $`e(j, t)` of the block $`j`. -/
 theorem centralizerCoeffEquiv_apply (L : (standardPair m .up).centralizer) (p : PrecedesPair m) :
     centralizerCoeffEquiv m L p =
       standardCoord m p.val.1 ((occurrenceInterval m p.val.2).fst - 1)
@@ -366,18 +375,18 @@ theorem centralizerCoeffEquiv_apply (L : (standardPair m .up).centralizer) (p : 
           (standardVector m p.val.2 (occurrenceInterval m p.val.2).fst)) :=
   (rfl)
 
-/-- The commuting lowering operator with block coefficients `f` is the sum of the block operators
-weighted by `f`. -/
+/-- The commuting lowering operator with block coefficients {lean}`f` is the sum of the block
+operators weighted by {lean}`f`. -/
 @[simp]
 theorem coe_centralizerCoeffEquiv_symm_apply (f : PrecedesPair m → ℂ) :
     ((centralizerCoeffEquiv m).symm f : Module.End ℂ (standardSpace m).Carrier) =
       ∑ p : PrecedesPair m, f p • standardBlock m p.val.1 p.val.2 :=
   (rfl)
 
-/-- At every degree `a`, a matrix entry of a commuting lowering operator `L` is the block
-coefficient of its occurrence pair: for valid labels `(j, a)` and `(i, a - 1)`, the coordinate of
-`L e(j, a)` at `(i, a - 1)` is the coefficient of `(i, j)` when this pair is allowed, and zero
-otherwise. -/
+/-- At every degree {lean}`a`, a matrix entry of a commuting lowering operator {lean}`L` is the
+block coefficient of its occurrence pair: for valid labels $`(j, a)` and $`(i, a - 1)`, the
+coordinate of $`L\,e(j, a)` at $`(i, a - 1)` is the coefficient of $`(i, j)` when this pair is
+allowed, and zero otherwise. -/
 theorem standardCoord_apply_standardVector_of_mem_centralizer
     (L : (standardPair m .up).centralizer) {i j : Fin m.card} {a : ℤ}
     (hj : a ∈ occurrenceInterval m j) (hi : a - 1 ∈ occurrenceInterval m i) :

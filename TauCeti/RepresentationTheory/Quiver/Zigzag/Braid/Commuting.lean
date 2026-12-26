@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.PairTerms
 public import Mathlib.Algebra.Homology.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Commutation of nonadjacent graded zigzag braid complexes
 

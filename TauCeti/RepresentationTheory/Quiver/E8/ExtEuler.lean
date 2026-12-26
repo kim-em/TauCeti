@@ -9,16 +9,19 @@ public import TauCeti.RepresentationTheory.Quiver.E8.EulerForm
 public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Simple.ExtEuler
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
 
+set_option doc.verso true
+
 /-!
-# The Ext-Euler matrix of the oriented `E₈` quiver
+# The Ext-Euler matrix of the oriented $`E_8` quiver
 
 The first-arrow resolution of each vertex simple computes its Ext-Euler characteristic against
-another vertex simple. In the order `0, …, 7` of `Quiver.E8.vertexEquiv`, these values form the
-upper triangular Euler matrix `I - A`, where `A` counts arrows. Its symmetrization is the positive
-definite `E₈` Cartan matrix. Thus the categorical values on these eight simples agree with the
+another vertex simple. In the order $`0, \ldots, 7` of
+{name (full := TauCeti.Quiver.E8.vertexEquiv)}`Quiver.E8.vertexEquiv`, these values form the upper
+triangular Euler matrix $`I - A`, where $`A` counts arrows. Its symmetrization is the positive
+definite $`E_8` Cartan matrix. Thus the categorical values on these eight simples agree with the
 combinatorial Euler and root-system matrices.
 
-The computation uses the vertex-simple resolution and the oriented `E₈` Euler matrix already
+The computation uses the vertex-simple resolution and the oriented $`E_8` Euler matrix already
 available in Tau Ceti. See Assem--Simson--Skowroński, *Elements of the Representation Theory of
 Associative Algebras I*, Chapter III, Section 3.
 -/
@@ -32,8 +35,8 @@ open scoped _root_.Matrix
 
 variable (k : Type) [Field k]
 
-/-- The matrix of Ext-Euler values between the eight vertex simples of the oriented `E₈` quiver.
-Rows and columns follow `vertexEquiv`; rows are the first argument of the Euler pairing. -/
+/-- The matrix of Ext-Euler values between the eight vertex simples of the oriented $`E_8` quiver.
+Rows and columns follow {name}`vertexEquiv`; rows are the first argument of the Euler pairing. -/
 noncomputable def extEulerMatrix : Matrix (Fin 8) (Fin 8) ℤ :=
   Matrix.of fun i j ↦
     extEuler k (isEulerAdmissible_vertexSimpleModule k E8 (vertexEquiv i)
@@ -51,7 +54,7 @@ theorem extEulerMatrix_apply (i j : Fin 8) :
     extEuler_vertexSimpleModule_vertexSimpleModule]
   simp only [vertexEquiv.injective.eq_iff, Nat.card_eq_fintype_card]
 
-/-- The categorical Ext-Euler matrix is the combinatorial Euler matrix `I - A`. -/
+/-- The categorical Ext-Euler matrix is the combinatorial Euler matrix $`I - A`. -/
 theorem extEulerMatrix_eq_eulerForm :
     extEulerMatrix k =
       ((eulerForm E8).toMatrix (Pi.basisFun ℤ E8)).submatrix vertexEquiv vertexEquiv := by
@@ -61,7 +64,7 @@ theorem extEulerMatrix_eq_eulerForm :
     vertexEquiv.injective.eq_iff]
 
 /-- In the numbered simple basis, the categorical Ext-Euler matrix is the explicit upper
-triangular `E₈` Euler matrix. -/
+triangular $`E_8` Euler matrix. -/
 theorem extEulerMatrix_eq :
     extEulerMatrix k =
       !![1, 0, -1,  0,  0,  0,  0,  0;
@@ -75,12 +78,12 @@ theorem extEulerMatrix_eq :
   rw [extEulerMatrix_eq_eulerForm, submatrix_toMatrix_eulerForm]
 
 /-- The symmetrization of the categorical Ext-Euler pairing on the vertex simples is the
-`E₈` Cartan matrix. -/
+$`E_8` Cartan matrix. -/
 theorem extEulerMatrix_add_transpose :
     extEulerMatrix k + (extEulerMatrix k)ᵀ = CartanMatrix.E 8 := by
   rw [extEulerMatrix_eq_eulerForm, submatrix_toMatrix_eulerForm_add_transpose]
 
-/-- The symmetrized categorical Ext-Euler matrix is positive definite over `ℚ`. -/
+/-- The symmetrized categorical Ext-Euler matrix is positive definite over $`\mathbb{Q}`. -/
 theorem posDef_map_intCast_extEulerMatrix_add_transpose :
     ((extEulerMatrix k + (extEulerMatrix k)ᵀ).map (Int.cast : ℤ → ℚ)).PosDef := by
   rw [extEulerMatrix_add_transpose]

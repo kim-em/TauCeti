@@ -9,33 +9,39 @@ public import TauCeti.RepresentationTheory.Quiver.Kronecker.UpperTriangular.Basi
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over upper-triangular matrices as one-arrow representations
 
-The module category of the upper-triangular `2 × 2` matrices over a field is equivalent to the
+The module category of the upper-triangular $`2 \times 2` matrices over a field is equivalent to the
 category of representations of the one-arrow quiver. The comparison
-`TauCeti.upperTriangularRepEquivalence` is a composite of two existing equivalences: restriction
-of scalars along the identification `TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv` of the
-one-arrow path algebra with the upper-triangular matrices, followed by the equivalence between
-path-algebra modules and representations supplied by `TauCeti.quiverRepFunctor`
-(`TauCeti.quiverRepEquivalence` in the other direction).
+{forward}`TauCeti.upperTriangularRepEquivalence` is a composite of two existing equivalences:
+restriction of scalars along the identification
+{name}`TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv` of the one-arrow path algebra with the
+upper-triangular matrices, followed by the equivalence between path-algebra modules and
+representations supplied by {name}`TauCeti.quiverRepFunctor` ({name}`TauCeti.quiverRepEquivalence`
+in the other direction).
 
 Finitely generated modules correspond to pointwise finite-dimensional representations, by the
-path-algebra criterion `TauCeti.isFinDim_quiverRepFunctor_obj_iff`.
+path-algebra criterion {name}`TauCeti.isFinDim_quiverRepFunctor_obj_iff`.
 
 ## Main definitions and results
 
-* `TauCeti.upperTriangularRepEquivalence`: the equivalence, for modules in an arbitrary universe.
-* `TauCeti.upperTriangularRepEquivalence_functor` and
-  `TauCeti.upperTriangularRepEquivalence_inverse`: both directions as composites of restriction of
-  scalars with the path-algebra comparison. The inverse builds a module from a representation.
-* `TauCeti.isFinDim_upperTriangularRepEquivalence_functor_obj_iff`: the image of a module is
-  pointwise finite-dimensional exactly when the module is finitely generated.
+* {forward}`TauCeti.upperTriangularRepEquivalence`: the equivalence, for modules in an arbitrary
+  universe.
+* {forward}`TauCeti.upperTriangularRepEquivalence_functor` and
+  {forward}`TauCeti.upperTriangularRepEquivalence_inverse`: both directions as composites of
+  restriction of scalars with the path-algebra comparison. The inverse builds a module from a
+  representation.
+* {forward}`TauCeti.isFinDim_upperTriangularRepEquivalence_functor_obj_iff`: the image of a module
+  is pointwise finite-dimensional exactly when the module is finitely generated.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Proposition III.2.2.
 -/
 
@@ -55,7 +61,7 @@ local notation "Q" => Quiver.Kronecker Unit
 
 local notation "matrixEquiv" => AlgEquiv.toRingEquiv (upperTriangularAlgEquiv (A := Unit) k)
 
-/-- The module category of upper-triangular `2 × 2` matrices is equivalent to representations
+/-- The module category of upper-triangular $`2 \times 2` matrices is equivalent to representations
 of the one-arrow quiver. The off-diagonal matrix unit acts as the arrow map. -/
 noncomputable def upperTriangularRepEquivalence :
     ModuleCat.{t} T₂ ≌ QuiverRep.{u, 0, 0, t} k Q :=

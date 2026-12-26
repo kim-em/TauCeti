@@ -8,18 +8,22 @@ module
 public import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Quiver
 public import TauCeti.CategoryTheory.AlmostSplit.Components
 
+set_option doc.verso true
+
 /-!
 # Arrow support in Auslander–Reiten meshes
 
-An almost-split sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` pairs the incoming arrows at `[C]` with the
-outgoing arrows at `[A]`: an arrow `[X] ⟶ [C]` exists exactly when an arrow `[A] ⟶ [X]` exists.
-This supplies the support of the translation-quiver mesh relation. The theorem works with the
-actual isomorphism classes and arrows of `IrreducibleMorphismQuiver`, over any field and with no
-acyclicity assumption. It does not identify `A` with a chosen `D Tr C` or compute multiplicities.
+An almost-split sequence
+$`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0` pairs the incoming
+arrows at $`[C]` with the outgoing arrows at $`[A]`: an arrow $`[X] \longrightarrow [C]` exists
+exactly when an arrow $`[A] \longrightarrow [X]` exists. This supplies the support of the
+translation-quiver mesh relation. The theorem works with the actual isomorphism classes and arrows
+of {name}`TauCeti.IrreducibleMorphismQuiver`, over any field and with no acyclicity assumption. It
+does not identify $`A` with a chosen $`D \operatorname{Tr} C` or compute multiplicities.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, V.5 and VII.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, V.5 and VII.1.
 -/
 
 public section

@@ -7,78 +7,84 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Radical
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible ideals and bound quiver algebras
 
-A two-sided ideal `I` of a path algebra `kQ` is *admissible* when it is squeezed between a power
-of the arrow ideal `R` and its square, `R ^ N ≤ I ≤ R ^ 2`. The two bounds say complementary
-things about the relations `I` imposes. The upper bound `I ≤ R ^ 2` says that every relation is a
+A two-sided ideal $`I` of a path algebra $`kQ` is _admissible_ when it is squeezed between a power
+of the arrow ideal $`R` and its square, $`R^N \le I \le R^2`. The two bounds say complementary
+things about the relations $`I` imposes. The upper bound $`I \le R^2` says that every relation is a
 combination of paths of length at least two: a relation involving a vertex idempotent or a single
 arrow would change the quiver data itself — identifying or collapsing vertices or arrows — rather
-than impose a relation on the paths of `Q`. The lower bound `R ^ N ≤ I` says that all long enough
+than impose a relation on the paths of $`Q`. The lower bound $`R^N \le I` says that all long enough
 paths are killed, which is what cuts the quotient down to finite dimension.
 
-The quotient `kQ ⧸ I` by an admissible ideal is a *bound quiver algebra*, and the two main results
-here are its two basic properties: it is **finite-dimensional** whenever the quiver has finitely
-many vertices and arrows, even when `kQ` itself is not, and every element of the arrow ideal
-becomes **nilpotent** in it.
+The quotient $`kQ / I` by an admissible ideal is a _bound quiver algebra_, and the two main results
+here are its two basic properties: it is *finite-dimensional* whenever the quiver has finitely
+many vertices and arrows, even when $`kQ` itself is not, and every element of the arrow ideal
+becomes *nilpotent* in it.
 
 ## Main definitions
 
-* `TauCeti.IsAdmissibleIdeal`: the predicate `R ^ N ≤ I ≤ R ^ 2` on a two-sided ideal of a path
-  algebra, for the arrow ideal `R = TauCeti.arrowIdeal k Q` and some `N`.
+* {forward}`TauCeti.IsAdmissibleIdeal`: the predicate $`R^N \le I \le R^2` on a two-sided ideal of a
+  path algebra, for the arrow ideal $`R` = {name}`TauCeti.arrowIdeal` $`k` $`Q` and some $`N`.
 
 ## Main results
 
-* `TauCeti.IsAdmissibleIdeal.finiteDimensional_quotient`: **a bound quiver algebra is
-  finite-dimensional**, over a quiver with finitely many vertices and finitely many arrows. No
-  acyclicity is needed, and the one-loop quiver shows that this is a genuine gain: its path
-  algebra `k[X]` is infinite-dimensional (`TauCeti.not_module_finite_pathAlgebra_oneLoop`)
-  while the quotients `k[X] ⧸ (Xⁿ)` by the admissible ideals of
-  `TauCeti.isAdmissibleIdeal_arrowIdeal_pow` are not.
-* `TauCeti.IsAdmissibleIdeal.isNilpotent_mk_of_mem_arrowIdeal`: the image of an element of
+* {forward}`TauCeti.IsAdmissibleIdeal.finiteDimensional_quotient`: *a bound quiver algebra is
+  finite-dimensional*, over a quiver with finitely many vertices and finitely many arrows. No
+  acyclicity is needed, and the one-loop quiver shows that this is a genuine gain: its path algebra
+  $`k[X]` is infinite-dimensional
+  ({name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra")}`TauCeti.not_module_finite_pathAlgebra_oneLoop`)
+  while the quotients $`k[X] / (X^n)` by the admissible ideals of
+  {forward}`TauCeti.isAdmissibleIdeal_arrowIdeal_pow` are not.
+* {forward}`TauCeti.IsAdmissibleIdeal.isNilpotent_mk_of_mem_arrowIdeal`: the image of an element of
   the arrow ideal in a bound quiver algebra is nilpotent.
-* `TauCeti.IsAdmissibleIdeal.ofPath_notMem_of_length_lt_two`, together with
-  `TauCeti.IsAdmissibleIdeal.vertexIdempotent_notMem` and
-  `TauCeti.IsAdmissibleIdeal.ofArrow_notMem`: an admissible ideal contains no vertex idempotent and
-  no arrow, so the quiver survives the passage to the quotient. In particular the quotient is
-  nonzero, `TauCeti.IsAdmissibleIdeal.nontrivial_quotient`. More is true and is
-  `TauCeti.IsAdmissibleIdeal.linearIndependent_mk_ofPath_of_length_lt_two`: the vertices and the
-  arrows stay *linearly independent* in the quotient, so the quotient map is injective on their
-  span.
-* `TauCeti.isAdmissibleIdeal_iff`: admissibility checked entirely on the path basis.
-* `TauCeti.isAdmissibleIdeal_arrowIdeal_pow`: the powers `R ^ n` with `2 ≤ n` are admissible, and
-  `TauCeti.isAdmissibleIdeal_bot_of_isAcyclic`: over a finite acyclic quiver the zero ideal is
-  admissible, so `kQ` is itself a bound quiver algebra, with no relations.
+* {forward}`TauCeti.IsAdmissibleIdeal.ofPath_notMem_of_length_lt_two`, together with
+  {forward}`TauCeti.IsAdmissibleIdeal.vertexIdempotent_notMem` and
+  {forward}`TauCeti.IsAdmissibleIdeal.ofArrow_notMem`: an admissible ideal contains no vertex
+  idempotent and no arrow, so the quiver survives the passage to the quotient. In particular the
+  quotient is nonzero, {forward}`TauCeti.IsAdmissibleIdeal.nontrivial_quotient`. More is true and is
+  {forward}`TauCeti.IsAdmissibleIdeal.linearIndependent_mk_ofPath_of_length_lt_two`: the vertices
+  and the arrows stay _linearly independent_ in the quotient, so the quotient map is injective on
+  their span.
+* {forward}`TauCeti.isAdmissibleIdeal_iff`: admissibility checked entirely on the path basis.
+* {forward}`TauCeti.isAdmissibleIdeal_arrowIdeal_pow`: the powers $`R^n` with $`2 \le n` are
+  admissible, and {forward}`TauCeti.isAdmissibleIdeal_bot_of_isAcyclic`: over a finite acyclic
+  quiver the zero ideal is admissible, so $`kQ` is itself a bound quiver algebra, with no relations.
 
 ## Implementation notes
 
-The exponent `N` of the lower bound is existentially quantified in the definition rather than
+The exponent $`N` of the lower bound is existentially quantified in the definition rather than
 carried as data: no result below depends on a particular choice, and quantifying it makes
-`TauCeti.isAdmissibleIdeal_arrowIdeal_pow` and `TauCeti.isAdmissibleIdeal_bot_of_isAcyclic` the
-statements they should be. The usual textbook phrasing adds `2 ≤ N`, which is redundant: `R ^ N`
-decreases in `N`, so `R ^ N ≤ I` for some `N` gives it for every larger one.
+{forward}`TauCeti.isAdmissibleIdeal_arrowIdeal_pow` and
+{forward}`TauCeti.isAdmissibleIdeal_bot_of_isAcyclic` the statements they should be. The usual
+textbook phrasing adds $`2 \le N`, which is redundant: $`R^N` decreases in $`N`, so $`R^N \le I` for
+some $`N` gives it for every larger one.
 
-`Ideal R` means *left* ideal in Mathlib, two-sidedness being the separate typeclass
-`Ideal.IsTwoSided` — which `TauCeti.arrowIdeal` carries. Admissibility is a notion about
-*two-sided* ideals: it is the quotient *algebra* `kQ ⧸ I` that it exists to describe, and the two
-inclusions `R ^ N ≤ I ≤ R ^ 2` alone do not force `I` to be two-sided. `TauCeti.IsAdmissibleIdeal`
-therefore takes `[I.IsTwoSided]` as an argument of the predicate itself, so that the ideals it
-speaks of are exactly the admissible ones, and every consequence — in particular those about the
-quotient, where `Ideal.Quotient` asks for the same instance — is available from the predicate
-alone. For the ideals of `TauCeti.isAdmissibleIdeal_arrowIdeal_pow` and
-`TauCeti.isAdmissibleIdeal_bot_of_isAcyclic` the instance is found by synthesis.
+{name}`Ideal` $`R` means _left_ ideal in Mathlib, two-sidedness being the separate typeclass
+{name}`Ideal.IsTwoSided` — which {name}`TauCeti.arrowIdeal` carries. Admissibility is a notion about
+_two-sided_ ideals: it is the quotient _algebra_ $`kQ / I` that it exists to describe, and the two
+inclusions $`R^N \le I \le R^2` alone do not force $`I` to be two-sided.
+{forward}`TauCeti.IsAdmissibleIdeal` therefore takes the instance {name}`Ideal.IsTwoSided` of $`I`
+as an argument of the predicate itself, so that the ideals it speaks of are exactly the admissible
+ones, and every consequence — in particular those about the quotient, whose ring structure
+{name}`Ideal.Quotient.ring` asks for the same instance — is available from the predicate alone.
+For the ideals of {forward}`TauCeti.isAdmissibleIdeal_arrowIdeal_pow` and
+{forward}`TauCeti.isAdmissibleIdeal_bot_of_isAcyclic` the instance is found by synthesis.
 
-Finite dimensionality is proved by spanning: the images of the paths of length less than `N` span
-the quotient, because every longer path already lies in `I`, and there are finitely many of them
-(`TauCeti.Quiver.finite_setOf_length_lt`). This is where the finiteness of the *arrow* types
-enters — the rest of the file needs only finitely many vertices, that being what makes `kQ`
+Finite dimensionality is proved by spanning: the images of the paths of length less than $`N` span
+the quotient, because every longer path already lies in $`I`, and there are finitely many of them
+({name}`TauCeti.Quiver.finite_setOf_length_lt`). This is where the finiteness of the _arrow_ types
+enters — the rest of the file needs only finitely many vertices, that being what makes $`kQ`
 unital.
 
 ## References
 
-Admissible ideals are the finite-dimensional algebra infrastructure that the `kQ/I` presentation
+Admissible ideals are the finite-dimensional algebra infrastructure that the $`kQ/I` presentation
 theorem rests on. See Assem--Simson--Skowroński, *Elements of the Representation Theory of
 Associative Algebras I*, Ch. II.2.
 -/
@@ -95,14 +101,14 @@ section Defs
 
 variable {k : Type w} {Q : Type u} [CommSemiring k] [Quiver.{v} Q] [Finite Q]
 
-/-- A two-sided ideal of a path algebra is **admissible** when some power of the arrow ideal is
+/-- A two-sided ideal of a path algebra is *admissible* when some power of the arrow ideal is
 contained in it and it is contained in the square of the arrow ideal. The quotient of the path
-algebra by an admissible ideal is a *bound quiver algebra*. -/
+algebra by an admissible ideal is a _bound quiver algebra_. -/
 structure IsAdmissibleIdeal (I : Ideal (pathAlgebra k Q)) [I.IsTwoSided] : Prop where
-  /-- Some power of the arrow ideal is contained in `I`: all long enough paths are killed. -/
+  /-- Some power of the arrow ideal is contained in {lean}`I`: all long enough paths are killed. -/
   exists_arrowIdeal_pow_le : ∃ N, arrowIdeal k Q ^ N ≤ I
-  /-- `I` is contained in the square of the arrow ideal: every relation is supported on the paths
-  of length at least two. -/
+  /-- {lean}`I` is contained in the square of the arrow ideal: every relation is supported on the
+  paths of length at least two. -/
   le_arrowIdeal_sq : I ≤ arrowIdeal k Q ^ 2
 
 namespace IsAdmissibleIdeal
@@ -113,17 +119,17 @@ variable {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided]
 theorem le_arrowIdeal (h : IsAdmissibleIdeal I) : I ≤ arrowIdeal k Q :=
   h.le_arrowIdeal_sq.trans (Ideal.pow_le_self (by norm_num))
 
-/-- **An admissible ideal contains every long enough path**: this is the lower bound, read on the
+/-- *An admissible ideal contains every long enough path*: this is the lower bound, read on the
 path basis. -/
 theorem exists_ofPath_mem (h : IsAdmissibleIdeal I) :
     ∃ N, ∀ x : Quiver.TotalPath Q, N ≤ x.2.2.length → (ofPath x : pathAlgebra k Q) ∈ I := by
   obtain ⟨N, hN⟩ := h.exists_arrowIdeal_pow_le
   exact ⟨N, fun x hx => hN (mem_arrowIdeal_pow.2 (ofPath_mem_pathSpan hx))⟩
 
-/-- **An admissible ideal contains no short path**: this is the upper bound, read on the path
+/-- *An admissible ideal contains no short path*: this is the upper bound, read on the path
 basis. It excludes one at a time the basis paths of length less than two, the vertex idempotents
 and the arrows; that no nonzero combination of them is erased either is
-`TauCeti.IsAdmissibleIdeal.linearIndependent_mk_ofPath_of_length_lt_two`. -/
+{forward}`TauCeti.IsAdmissibleIdeal.linearIndependent_mk_ofPath_of_length_lt_two`. -/
 theorem ofPath_notMem_of_length_lt_two [Nontrivial k] (h : IsAdmissibleIdeal I)
     {x : Quiver.TotalPath Q} (hx : x.2.2.length < 2) :
     (ofPath x : pathAlgebra k Q) ∉ I := by
@@ -151,10 +157,10 @@ theorem ne_top [Nontrivial k] [Nonempty Q] (h : IsAdmissibleIdeal I) : I ≠ ⊤
 
 end IsAdmissibleIdeal
 
-/-- **Admissibility, read entirely on the path basis**: the lower bound need only be checked on the
-basis paths, since a `k`-submodule containing every path of length at least `N` contains their whole
-span, which is `R ^ N`. This is how admissibility of a concretely given ideal of relations is
-verified. -/
+/-- *Admissibility, read entirely on the path basis*: the lower bound need only be checked on the
+basis paths, since a {lean}`k`-submodule containing every path of length at least $`N` contains
+their whole span, which is $`R^N`. This is how admissibility of a concretely given ideal of
+relations is verified. -/
 theorem isAdmissibleIdeal_iff {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided] :
     IsAdmissibleIdeal I ↔
       (∃ N, ∀ x : Quiver.TotalPath Q, N ≤ x.2.2.length → (ofPath x : pathAlgebra k Q) ∈ I) ∧
@@ -170,14 +176,14 @@ theorem isAdmissibleIdeal_iff {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided] :
 
 variable (k Q)
 
-/-- **The powers of the arrow ideal from the second on are admissible.** These are the *monomial*
-relations: `R ^ n` is the ideal spanned by the paths of length at least `n`. -/
+/-- *The powers of the arrow ideal from the second on are admissible.* These are the _monomial_
+relations: $`R^n` is the ideal spanned by the paths of length at least {lean}`n`. -/
 theorem isAdmissibleIdeal_arrowIdeal_pow {n : ℕ} (hn : 2 ≤ n) :
     IsAdmissibleIdeal (arrowIdeal k Q ^ n) where
   exists_arrowIdeal_pow_le := ⟨n, le_rfl⟩
   le_arrowIdeal_sq := Ideal.pow_le_pow_right hn
 
-/-- **Over a finite acyclic quiver the zero ideal is admissible**: the path algebra is itself a
+/-- *Over a finite acyclic quiver the zero ideal is admissible*: the path algebra is itself a
 bound quiver algebra, with no relations. Acyclicity supplies the truncation by itself: every path
 is shorter than the number of vertices, so the arrow ideal is already nilpotent. -/
 theorem isAdmissibleIdeal_bot_of_isAcyclic (h : Quiver.IsAcyclic Q) :
@@ -201,10 +207,10 @@ variable {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided]
 
 namespace IsAdmissibleIdeal
 
-/-- **Every element of the arrow ideal is nilpotent in a bound quiver algebra**: its `N`-th power
-is supported on the paths of length at least `N`, which the ideal has already killed. Over an
-acyclic quiver this holds already in `kQ` (`TauCeti.isNilpotent_of_mem_arrowIdeal`); admissibility
-is what replaces acyclicity in general. -/
+/-- *Every element of the arrow ideal is nilpotent in a bound quiver algebra*: its $`N`-th power is
+supported on the paths of length at least $`N`, which the ideal has already killed. Over an acyclic
+quiver this holds already in $`kQ` ({name}`TauCeti.isNilpotent_of_mem_arrowIdeal`); admissibility is
+what replaces acyclicity in general. -/
 theorem isNilpotent_mk_of_mem_arrowIdeal (h : IsAdmissibleIdeal I) {f : pathAlgebra k Q}
     (hf : f ∈ arrowIdeal k Q) : IsNilpotent (Ideal.Quotient.mk I f) := by
   obtain ⟨N, hN⟩ := h.exists_arrowIdeal_pow_le
@@ -213,12 +219,12 @@ theorem isNilpotent_mk_of_mem_arrowIdeal (h : IsAdmissibleIdeal I) {f : pathAlge
   refine Ideal.Quotient.eq_zero_iff_mem.2 (hN (mem_arrowIdeal_pow.2 ?_))
   exact pow_mem_pathSpan (mem_arrowIdeal_pow.1 (by rwa [Submodule.pow_one])) N
 
-/-- **The vertices and the arrows stay independent in a bound quiver algebra**: the images of the
-paths of length less than two are linearly independent over `k`, so the quotient map is injective
-on their span. This is the upper bound `I ≤ R ^ 2` read on the quotient, and it says more than the
-individual nonmemberships `TauCeti.IsAdmissibleIdeal.vertexIdempotent_notMem` and
-`TauCeti.IsAdmissibleIdeal.ofArrow_notMem`: distinct vertices stay distinct, distinct arrows stay
-distinct, and no nonzero combination of them is erased. -/
+/-- *The vertices and the arrows stay independent in a bound quiver algebra*: the images of the
+paths of length less than two are linearly independent over {lean}`k`, so the quotient map is
+injective on their span. This is the upper bound $`I \le R^2` read on the quotient, and it says more
+than the individual nonmemberships {name}`TauCeti.IsAdmissibleIdeal.vertexIdempotent_notMem` and
+{name}`TauCeti.IsAdmissibleIdeal.ofArrow_notMem`: distinct vertices stay distinct, distinct arrows
+stay distinct, and no nonzero combination of them is erased. -/
 theorem linearIndependent_mk_ofPath_of_length_lt_two (h : IsAdmissibleIdeal I) :
     LinearIndependent k fun x : {x : Quiver.TotalPath Q // x.2.2.length < 2} =>
       Ideal.Quotient.mk I (ofPath x.val) := by
@@ -271,11 +277,11 @@ variable {k : Type w} {Q : Type u} [Field k] [Quiver.{v} Q] [Finite Q]
 variable [∀ a b : Q, Finite (a ⟶ b)]
 variable {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided]
 
-/-- **A bound quiver algebra is finite-dimensional.** The images of the paths of length less than
-`N` span it, because a longer path already lies in the ideal, and a quiver with finitely many
+/-- *A bound quiver algebra is finite-dimensional.* The images of the paths of length less than
+$`N` span it, because a longer path already lies in the ideal, and a quiver with finitely many
 vertices and finitely many arrows has only finitely many paths of bounded length. The path algebra
-itself need not be finite-dimensional: that needs finitely many paths of *every* length, hence
-acyclicity, whereas the bound `R ^ N ≤ I` supplies the missing truncation. -/
+itself need not be finite-dimensional: that needs finitely many paths of _every_ length, hence
+acyclicity, whereas the bound $`R^N \le I` supplies the missing truncation. -/
 theorem IsAdmissibleIdeal.finiteDimensional_quotient (h : IsAdmissibleIdeal I) :
     FiniteDimensional k (pathAlgebra k Q ⧸ I) := by
   obtain ⟨N, hN⟩ := h.exists_ofPath_mem

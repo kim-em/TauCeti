@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.AlmostSplit.Sequence
 import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Presentation
 import TauCeti.CategoryTheory.AlmostSplit.Minimal
 
+set_option doc.verso true
+
 /-!
 # Almost-split sequences for quivers of finite representation type
 
@@ -21,17 +23,17 @@ Conversely, precisely these objects can end an almost-split sequence.
 The lifting properties quantify over finite-dimensional representations. The
 sequence is short exact in that abelian subcategory, whose inclusion preserves
 finite limits and colimits, so it is also short exact as a sequence of ambient
-representations. This does not identify its initial object with the `D Tr`
+representations. This does not identify its initial object with the $`D\operatorname{Tr}`
 translate, nor assert the lifting properties for infinite-dimensional objects.
 
 The construction uses the right minimal right almost-split morphism of
-`TauCeti.QuiverRep.exists_right_minimal_isRightAlmostSplit` and finite projective
+{name}`TauCeti.QuiverRep.exists_right_minimal_isRightAlmostSplit` and finite projective
 presentations. These give almost-split sequences without any assumption that
 the coefficient field is algebraically closed.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section V.1.
 -/
 

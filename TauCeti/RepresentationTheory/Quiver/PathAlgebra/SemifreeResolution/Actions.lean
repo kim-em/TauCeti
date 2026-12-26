@@ -8,19 +8,21 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.BimoduleResolution.Grading
 
+set_option doc.verso true
+
 /-!
 # Bimodule Leibniz rules for the small DG path resolution
 
 The two differentials of the standard resolution of a DG path algebra obey the two-sided
-Leibniz rule. If `x` and `w` are homogeneous, it reads
+Leibniz rule. If $`x` and $`w` are homogeneous, it reads
 
-`d(x w y) = d(x) w y + (-1)^|x| x d(w) y + (-1)^(|x|+|w|) x w d(y)`.
+$`d(xwy) = d(x)wy + (-1)^{|x|} x\,d(w)\,y + (-1)^{|x|+|w|} xw\,d(y)`.
 
-Here the bimodule action is written as `(x ⊗ op y) • w`, using the existing modules over the
-ordinary enveloping algebra. The generator of an arrow summand has the degree of that arrow;
-the differential of this generator is the universal derivation of the arrow differential.
-Thus the arrow term is a twisted free bimodule, not a direct sum with an untwisted tensor
-differential. Its Leibniz rule is detected by the injective boundary into the vertex term.
+Here the bimodule action is written as $`(x \otimes op y) \cdot w`, using the existing modules over
+the ordinary enveloping algebra. The generator of an arrow summand has the degree of that arrow; the
+differential of this generator is the universal derivation of the arrow differential. Thus the arrow
+term is a twisted free bimodule, not a direct sum with an untwisted tensor differential. Its Leibniz
+rule is detected by the injective boundary into the vertex term.
 
 These action laws are needed to regard the small resolution as a resolution by DG bimodules,
 rather than just complexes of coefficient modules. They do not assert cofibrancy or construct
@@ -28,9 +30,9 @@ the resolution cone.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6, for the small bimodule resolution
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6, for the small bimodule resolution
   of a semifree DG algebra.
-* Y. Liu and W. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and W. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   for its use in the Hochschild computation of the two-dimensional Ginzburg algebra.
 -/
 

@@ -11,38 +11,45 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Algebra.ConstMulAction
 import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit space of a representation
 
-For a representation `ρ` of a group `G` on `V`, `Representation.orbitRel ρ` is the equivalence
-relation on `V` whose classes are the orbits `{ρ g v | g ∈ G}`. Its quotient
-`Quotient ρ.orbitRel` is the orbit space `V / G`, with the quotient topology when `V` is a
-topological space.
+For a representation $`\rho` of a group $`G` on $`V`, {forward}`Representation.orbitRel` applied to
+ρ is the equivalence relation on $`V` whose classes are the orbits $`\{\rho(g)(v) \mid g \in G\}`.
+Its quotient {name}`Quotient` by {forward}`Representation.orbitRel` of ρ is the orbit space
+$`V / G`, with the quotient topology when $`V` is a topological space.
 
-The action of `G` on `V` through `ρ` is not registered as a `MulAction` instance, since it would
-compete with other actions on `V`: for instance the units `kˣ` of the scalars already act on `V` by
-scalar multiplication, and a representation of `kˣ` need not be that action. So
-`Representation.orbitRel ρ` is defined as Mathlib's `MulAction.orbitRel` for the action
-`MulAction.compHom V ρ` (`Representation.orbitRel_eq`), and the results below restate Mathlib's
-orbit-space topology for that action with hypotheses on `ρ` itself.
+The action of $`G` on $`V` through $`\rho` is not registered as a {name}`MulAction` instance, since
+it would compete with other actions on $`V`: for instance the units $`k^x` of the scalars already
+act on $`V` by scalar multiplication, and a representation of $`k^x` need not be that action. So
+{forward}`Representation.orbitRel` applied to ρ is defined as Mathlib's {name}`MulAction.orbitRel`
+for the action {name}`MulAction.compHom` on V through ρ ({forward}`Representation.orbitRel_eq`), and
+the results below restate Mathlib's orbit-space topology for that action with hypotheses on $`\rho`
+itself.
 
-* When every `ρ g` is continuous, the quotient map `V → V / G` is open
-  (`Representation.isOpenQuotientMap_orbitRel_mk`), by `MulAction.isOpenQuotientMap_quotientMk`.
-  If moreover `G` is finite, it is also closed (`Representation.isClosedMap_orbitRel_mk_of_finite`).
-* When `G` is a compact space and the action `(g, v) ↦ ρ g v` is jointly continuous, the quotient
-  map is also closed and proper (`Representation.isClosedMap_orbitRel_mk`,
-  `Representation.isProperMap_orbitRel_mk`), by `MulAction.isClosedMap_quotientMk_of_compactSpace`
-  and `MulAction.isProperMap_quotientMk_of_compactSpace`. If moreover `V` is Hausdorff, the action
-  is proper, so the orbit space is Hausdorff (`Representation.t2Space_quotient_orbitRel`).
+* When every $`\rho g` is continuous, the quotient map $`V \to V / G` is open
+  ({forward}`Representation.isOpenQuotientMap_orbitRel_mk`), by
+  {name}`MulAction.isOpenQuotientMap_quotientMk`. If moreover $`G` is finite, it is also closed
+  ({forward}`Representation.isClosedMap_orbitRel_mk_of_finite`).
+* When $`G` is a compact space and the action $`(g, v) \mapsto \rho g v` is jointly continuous, the
+  quotient map is also closed and proper ({forward}`Representation.isClosedMap_orbitRel_mk`,
+  {forward}`Representation.isProperMap_orbitRel_mk`), by
+  {name}`MulAction.isClosedMap_quotientMk_of_compactSpace` and
+  {name}`MulAction.isProperMap_quotientMk_of_compactSpace`. If moreover $`V` is Hausdorff, the
+  action is proper, so the orbit space is Hausdorff
+  ({forward}`Representation.t2Space_quotient_orbitRel`).
 
 These are the facts behind the identification of the adjoint orbit space of a compact Lie group
 with the quotient of the Lie algebra of a maximal torus by the Weyl group, in
-`TauCeti.Geometry.Lie.Subgroup.Weyl.OrbitSpace`.
+{module -checked}`TauCeti.Geometry.Lie.Subgroup.Weyl.OrbitSpace`.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter III, § 4, for quotients of spaces by compact groups.
+* N. Bourbaki, _General Topology_, Chapter III, § 4, for quotients of spaces by compact groups.
 -/
 
 public section
@@ -54,16 +61,16 @@ variable {k G V : Type*} [Semiring k] [Group G] [AddCommMonoid V] [Module k V]
 
 /-! ### The orbit relation -/
 
-/-- **The orbit relation of a representation.** Two vectors are related when some group element
-carries the second to the first; the classes are the orbits `{ρ g v | g ∈ G}`. This is
-`MulAction.orbitRel` for the action `MulAction.compHom V ρ` of `G` through `ρ`, so as there,
-`v ≈ w` means that `v` lies in the orbit of `w`. -/
+/-- *The orbit relation of a representation.* Two vectors are related when some group element
+carries the second to the first; the classes are the orbits $`\{\rho(g)(v) \mid g \in G\}`. This is
+{name}`MulAction.orbitRel` for the action {lean}`MulAction.compHom V ρ` of {lean}`G` through
+{lean}`ρ`, so as there, $`v \approx w` means that $`v` lies in the orbit of $`w`. -/
 def orbitRel : Setoid V :=
   letI := MulAction.compHom V ρ
   MulAction.orbitRel G V
 
-/-- `Representation.orbitRel ρ` is Mathlib's `MulAction.orbitRel` for the action
-`MulAction.compHom V ρ` of `G` through `ρ`. -/
+/-- {lean}`Representation.orbitRel ρ` is Mathlib's {name}`MulAction.orbitRel` for the action
+{lean}`MulAction.compHom V ρ` of {lean}`G` through {lean}`ρ`. -/
 theorem orbitRel_eq :
     letI := MulAction.compHom V ρ
     ρ.orbitRel = MulAction.orbitRel G V :=
@@ -78,7 +85,7 @@ theorem orbitRel_mk_eq_mk_iff {v w : V} :
     Quotient.mk ρ.orbitRel v = Quotient.mk ρ.orbitRel w ↔ ∃ g : G, ρ g w = v :=
   Quotient.eq.trans ρ.orbitRel_apply
 
-/-- The vector `ρ g v` has the class of `v` in the orbit space. -/
+/-- The vector {lean}`ρ g v` has the class of {lean}`v` in the orbit space. -/
 @[simp]
 theorem orbitRel_mk_apply (g : G) (v : V) :
     Quotient.mk ρ.orbitRel (ρ g v) = Quotient.mk ρ.orbitRel v :=
@@ -90,7 +97,7 @@ section Topology
 
 variable [TopologicalSpace V]
 
-/-- **The orbit map of a representation by continuous operators is an open quotient map.** -/
+/-- *The orbit map of a representation by continuous operators is an open quotient map.* -/
 theorem isOpenQuotientMap_orbitRel_mk (hρ : ∀ g : G, Continuous (ρ g)) :
     IsOpenQuotientMap (Quotient.mk ρ.orbitRel) :=
   letI := MulAction.compHom V ρ
@@ -101,24 +108,24 @@ section Compact
 
 variable [TopologicalSpace G] [CompactSpace G]
 
-/-- **The orbit map of a compact group is closed.** For a jointly continuous representation of a
-compact group, the quotient map `V → V / G` is closed. -/
+/-- *The orbit map of a compact group is closed.* For a jointly continuous representation of a
+compact group, the quotient map $`V \to V / G` is closed. -/
 theorem isClosedMap_orbitRel_mk (hρ : Continuous fun p : G × V ↦ ρ p.1 p.2) :
     IsClosedMap (Quotient.mk ρ.orbitRel) :=
   letI := MulAction.compHom V ρ
   haveI : ContinuousSMul G V := ⟨hρ⟩
   MulAction.isClosedMap_quotientMk_of_compactSpace
 
-/-- **The orbit map of a compact group is proper.** For a jointly continuous representation of a
-compact group, the quotient map `V → V / G` is proper. -/
+/-- *The orbit map of a compact group is proper.* For a jointly continuous representation of a
+compact group, the quotient map $`V \to V / G` is proper. -/
 theorem isProperMap_orbitRel_mk (hρ : Continuous fun p : G × V ↦ ρ p.1 p.2) :
     IsProperMap (Quotient.mk ρ.orbitRel) :=
   letI := MulAction.compHom V ρ
   haveI : ContinuousSMul G V := ⟨hρ⟩
   MulAction.isProperMap_quotientMk_of_compactSpace
 
-/-- **The orbit space of a compact group acting on a Hausdorff space is Hausdorff.** For a jointly
-continuous representation of a compact group on a Hausdorff space, the orbit space `V / G` is
+/-- *The orbit space of a compact group acting on a Hausdorff space is Hausdorff.* For a jointly
+continuous representation of a compact group on a Hausdorff space, the orbit space $`V / G` is
 Hausdorff. -/
 theorem t2Space_quotient_orbitRel [T2Space V] (hρ : Continuous fun p : G × V ↦ ρ p.1 p.2) :
     T2Space (Quotient ρ.orbitRel) :=
@@ -129,9 +136,9 @@ theorem t2Space_quotient_orbitRel [T2Space V] (hρ : Continuous fun p : G × V �
 
 end Compact
 
-/-- **The orbit map of a finite group is closed.** For a representation of a finite group by
-continuous operators, the quotient map `V → V / G` is closed. This is the compact case
-`Representation.isClosedMap_orbitRel_mk` for the discrete topology on `G`. -/
+/-- *The orbit map of a finite group is closed.* For a representation of a finite group by
+continuous operators, the quotient map $`V \to V / G` is closed. This is the compact case
+{name}`Representation.isClosedMap_orbitRel_mk` for the discrete topology on {lean}`G`. -/
 theorem isClosedMap_orbitRel_mk_of_finite [Finite G] (hρ : ∀ g : G, Continuous (ρ g)) :
     IsClosedMap (Quotient.mk ρ.orbitRel) :=
   letI : TopologicalSpace G := ⊥

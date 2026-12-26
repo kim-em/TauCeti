@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Isomorphism
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
 
+set_option doc.verso true
+
 /-!
 # Signless preprojective algebras under graph isomorphisms
 
@@ -16,14 +18,14 @@ identifies the signless preprojective algebras while preserving and reflecting t
 grading. This allows graded algebraic properties to be transported between different vertex
 labellings, including induced Dynkin subdiagrams.
 
-The neighborhood `Fintype` instances are explicit parameters, matching those used to form the
+The neighborhood {name}`Fintype` instances are explicit parameters, matching those used to form the
 caller's signless quotients. The quotient types retain their star enumerations as implicit
 parameters, although the local relations are independent of the enumeration by
-`TauCeti.signlessPreprojectiveRelator_congr`.
+{name}`TauCeti.signlessPreprojectiveRelator_congr`.
 
-The construction descends `TauCeti.DoubledQuiver.pathAlgebraEquiv` through the quotient
+The construction descends {name}`TauCeti.DoubledQuiver.pathAlgebraEquiv` through the quotient
 universal property. The signless presentation follows Huerfano--Khovanov,
-*A category for the adjoint representation*, Section 3, https://arxiv.org/abs/math/0002060.
+_A category for the adjoint representation_, Section 3, https://arxiv.org/abs/math/0002060.
 -/
 
 public section
@@ -133,8 +135,8 @@ theorem signlessPreprojectiveAlgebraEquiv_trans {X : Type*} [Finite X] {K : Simp
     signlessPreprojectiveAlgebraEquiv_signlessPreprojectiveMk]
 
 /-- Graph relabelling preserves and reflects the path-length grading of the signless preprojective
-algebra. Deliberately not a `simp` lemma, since `TauCeti.mem_signlessPreprojectiveGrade_iff`
-already rewrites its left-hand side. -/
+algebra. Deliberately not a {tactic}`simp` lemma, since
+{name}`TauCeti.mem_signlessPreprojectiveGrade_iff` already rewrites its left-hand side. -/
 theorem signlessPreprojectiveAlgebraEquiv_mem_signlessPreprojectiveGrade_iff
     (e : G ≃g H) {d : ℕ} {x : signlessPreprojectiveAlgebra k (DoubledQuiver G)} :
     signlessPreprojectiveAlgebraEquiv k e x ∈ signlessPreprojectiveGrade k (DoubledQuiver H) d ↔

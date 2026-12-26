@@ -14,88 +14,100 @@ public import TauCeti.Combinatorics.Quiver.Path.Weight
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.Graded.ExtendByZero
 public import TauCeti.RepresentationTheory.Quiver.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradings of a path algebra by arrow weights
 
-The path algebra `kQ` is free on the paths of `Q`. Give every arrow `e` a weight `wt e` in an
-additive monoid `M`, and give a path the sum `Quiver.Path.addWeight wt` of the weights of its
-arrows. Concatenating paths adds their weights, so the span `TauCeti.PathAlgebra.gradeBy k wt m` of
-the paths of weight `m` makes `kQ` an `M`-graded `k`-algebra once `M` is commutative. This file
-constructs that grading in the internal sense: the graded pieces are submodules of `kQ` itself and
-the decomposition compares them with `kQ`, rather than with a separate graded copy of it.
+The path algebra $`kQ` is free on the paths of $`Q`. Give every arrow $`e` a weight
+$`\operatorname{wt}(e)` in an additive monoid $`M`, and give a path the sum
+{name}`Quiver.Path.addWeight` (of $`\operatorname{wt}`) of the weights of its arrows. Concatenating
+paths adds their weights, so the span {forward}`TauCeti.PathAlgebra.gradeBy` (of $`k`,
+$`\operatorname{wt}` and $`m`) of the paths of weight $`m` makes $`kQ` an $`M`-graded
+$`k`-algebra once $`M` is commutative. This file constructs that grading in the internal sense: the
+graded pieces are submodules of $`kQ` itself and the decomposition compares them with $`kQ`, rather
+than with a separate graded copy of it.
 
-The **path-length grading** `TauCeti.PathAlgebra.grade k Q` is the case of the constant weight
-`1 : ℕ`. Degree `0` is the span of the vertex idempotents and degree `1` is the span of the
-arrows. Each piece is free on the paths of that length, and each sits inside the corresponding step
-`TauCeti.pathSpan k Q n` of the length filtration of
-`TauCeti.RepresentationTheory.Quiver.Radical`, which spans the paths of length *at least* `n`.
+The *path-length grading* {forward}`TauCeti.PathAlgebra.grade` (of $`k` and $`Q`) is the case of the
+constant weight $`1 : \mathbb{N}`. Degree $`0` is the span of the vertex idempotents and degree $`1`
+is the span of the arrows. Each piece is free on the paths of that length, and each sits inside the
+corresponding step {name}`TauCeti.pathSpan` (of $`k`, $`Q` and $`n`) of the length filtration of
+{module}`TauCeti.RepresentationTheory.Quiver.Radical`, which spans the paths of length _at least_
+$`n`.
 
 Other weights give the underlying gradings of DG path algebras. The (uncompleted) Ginzburg DG
 algebra has as underlying graded algebra the path algebra of a quiver whose added loops sit in a
 negative cohomological degree, and its Adams grading is a second, independent weight on the same
-arrows (Etgü--Lekili; Keller); the standard construction further completes this graded path
-algebra and equips it with a differential, neither of which is part of `gradeBy`.
+arrows (Etgü--Lekili; Keller); the standard construction further completes this graded path algebra
+and equips it with a differential, neither of which is part of
+{forward (full := TauCeti.PathAlgebra.gradeBy)}`gradeBy`.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.gradeBy`: the degree-`m` piece of the grading by an arrow weight, the span
-  of the paths of weight `m`.
-* `TauCeti.PathAlgebra.gradeByBasis`: the paths of weight `m` as a `k`-basis of that piece.
-* `TauCeti.PathAlgebra.decomposeAlgHom`: the algebra homomorphism to the direct sum decomposing
-  elements by weight, which is `DirectSum.decompose` for the grading below.
-* `TauCeti.PathAlgebra.grade`: the degree-`n` piece of the path-length grading, the span of the
-  paths of length `n`.
-* `TauCeti.PathAlgebra.gradeBasis`: the paths of length `n` as a `k`-basis of that piece.
-* `TauCeti.PathAlgebra.integerGrade`: the path-length grading extended by zero to integer
+* {forward}`TauCeti.PathAlgebra.gradeBy`: the degree-$`m` piece of the grading by an arrow weight,
+  the span of the paths of weight $`m`.
+* {forward}`TauCeti.PathAlgebra.gradeByBasis`: the paths of weight $`m` as a $`k`-basis of that
+  piece.
+* {forward}`TauCeti.PathAlgebra.decomposeAlgHom`: the algebra homomorphism to the direct sum
+  decomposing elements by weight, which is {name}`DirectSum.decompose` for the grading below.
+* {forward}`TauCeti.PathAlgebra.grade`: the degree-$`n` piece of the path-length grading, the span
+  of the paths of length $`n`.
+* {forward}`TauCeti.PathAlgebra.gradeBasis`: the paths of length $`n` as a $`k`-basis of that piece.
+* {forward}`TauCeti.PathAlgebra.integerGrade`: the path-length grading extended by zero to integer
   degrees, for use with internal grading shifts.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.gradeBy.gradedAlgebra`: **the grading by an arrow weight**, the
-  `GradedAlgebra` instance on `TauCeti.PathAlgebra.gradeBy`. Its multiplicative half,
-  `TauCeti.PathAlgebra.gradeBy_mul_gradeBy_le`, is the statement that multiplication adds
-  weights, and `TauCeti.PathAlgebra.isInternal_gradeBy` is the comparison of the direct sum of the
-  pieces with `kQ` itself.
-* `TauCeti.PathAlgebra.mem_gradeBy_iff`: an element is homogeneous of weight `m` exactly when its
-  path coordinates are supported on the paths of weight `m`.
-* `TauCeti.PathAlgebra.ofArrow_mem_gradeBy`: an arrow is homogeneous of its own weight, and
-  `TauCeti.PathAlgebra.ofArrow_mem_gradeBy_iff` and
-  `TauCeti.PathAlgebra.vertexIdempotent_mem_gradeBy_iff` read off the degree of an arrow and of a
-  vertex idempotent.
-* `TauCeti.PathAlgebra.koszulTwist_vertexIdempotent`: the Koszul twist of the grading by an
+* {forward}`TauCeti.PathAlgebra.gradeBy.gradedAlgebra`: *the grading by an arrow weight*, the
+  {name}`GradedAlgebra` instance on {forward}`TauCeti.PathAlgebra.gradeBy`. Its multiplicative half,
+  {forward}`TauCeti.PathAlgebra.gradeBy_mul_gradeBy_le`, is the statement that multiplication adds
+  weights, and {forward}`TauCeti.PathAlgebra.isInternal_gradeBy` is the comparison of the direct sum
+  of the pieces with $`kQ` itself.
+* {forward}`TauCeti.PathAlgebra.mem_gradeBy_iff`: an element is homogeneous of weight $`m` exactly
+  when its path coordinates are supported on the paths of weight $`m`.
+* {forward}`TauCeti.PathAlgebra.ofArrow_mem_gradeBy`: an arrow is homogeneous of its own weight, and
+  {forward}`TauCeti.PathAlgebra.ofArrow_mem_gradeBy_iff` and
+  {forward}`TauCeti.PathAlgebra.vertexIdempotent_mem_gradeBy_iff` read off the degree of an arrow
+  and of a vertex idempotent.
+* {forward}`TauCeti.PathAlgebra.koszulTwist_vertexIdempotent`: the Koszul twist of the grading by an
   integer arrow weight fixes the vertex idempotents.
-* `TauCeti.PathAlgebra.gradedAlgebra`: **the path-length grading**, the `GradedAlgebra` instance
-  on `TauCeti.PathAlgebra.grade`, with `TauCeti.PathAlgebra.grade_mul_grade_le` and
-  `TauCeti.PathAlgebra.isInternal_grade` its two halves.
-* `TauCeti.PathAlgebra.grade_zero_eq_span_range_vertexIdempotent` and
-  `TauCeti.PathAlgebra.grade_one_eq_span_range_ofArrow`: the vertex idempotents span degree `0`
-  and the arrows span degree `1`.
-* `TauCeti.PathAlgebra.grade_le_pathSpan`: the degree-`n` piece lies in the `n`-th step of the
-  length filtration.
-* `TauCeti.PathAlgebra.isInternal_integerGrade`: the integer-indexed pieces still form an
+* {forward}`TauCeti.PathAlgebra.gradedAlgebra`: *the path-length grading*, the {name}`GradedAlgebra`
+  instance on {forward}`TauCeti.PathAlgebra.grade`, with
+  {forward}`TauCeti.PathAlgebra.grade_mul_grade_le` and
+  {forward}`TauCeti.PathAlgebra.isInternal_grade` its two halves.
+* {forward}`TauCeti.PathAlgebra.grade_zero_eq_span_range_vertexIdempotent` and
+  {forward}`TauCeti.PathAlgebra.grade_one_eq_span_range_ofArrow`: the vertex idempotents span degree
+  $`0` and the arrows span degree $`1`.
+* {forward}`TauCeti.PathAlgebra.grade_le_pathSpan`: the degree-$`n` piece lies in the $`n`-th step
+  of the length filtration.
+* {forward}`TauCeti.PathAlgebra.isInternal_integerGrade`: the integer-indexed pieces still form an
   internal direct sum.
 
 ## Implementation notes
 
-The grading is constructed from `TauCeti.PathAlgebra.decomposeAlgHom`, built from the universal
-property `TauCeti.PathAlgebra.liftAlgHom` in the same way as
-`AddMonoidAlgebra.gradeBy.gradedAlgebra` is built from the universal property of an additive monoid
-algebra: an assignment of a homogeneous summand to each basis path is an algebra map to the direct
-sum as soon as it respects the three defining products of `kQ`. It is what
-`GradedAlgebra.ofAlgHom` installs as `DirectSum.decompose`; the two maps are definitionally equal.
-As for `AddMonoidAlgebra.grade` and `AddMonoidAlgebra.gradeBy`, the length grading is the weight
-grading at one particular weight, so its graded-algebra structure is that of
-`TauCeti.PathAlgebra.gradeBy`.
+The grading is constructed from {forward}`TauCeti.PathAlgebra.decomposeAlgHom`, built from the
+universal property {name}`TauCeti.PathAlgebra.liftAlgHom` in the same way as
+{name (scope := "Mathlib.Algebra.MonoidAlgebra.Grading")}`AddMonoidAlgebra.gradeBy.gradedAlgebra` is
+built from the universal property of an additive monoid algebra: an assignment of a homogeneous
+summand to each basis path is an algebra map to the direct sum as soon as it respects the three
+defining products of $`kQ`. It is what {name}`GradedAlgebra.ofAlgHom` installs as
+{name}`DirectSum.decompose`; the two maps are definitionally equal. As for
+{name (scope := "Mathlib.Algebra.MonoidAlgebra.Grading")}`AddMonoidAlgebra.grade` and
+{name (scope := "Mathlib.Algebra.MonoidAlgebra.Grading")}`AddMonoidAlgebra.gradeBy`, the length
+grading is the weight grading at one particular weight, so its graded-algebra structure is that of
+{forward}`TauCeti.PathAlgebra.gradeBy`.
 
-The unit of `kQ` is the sum of the vertex idempotents, which exists only for a finite vertex type,
-so the graded *pieces* are defined for every quiver while the grading itself asks for `[Finite Q]`.
+The unit of $`kQ` is the sum of the vertex idempotents, which exists only for a finite vertex type,
+so the graded _pieces_ are defined for every quiver while the grading itself asks for
+{forward_lean}`[Finite Q]`.
 
 ## References
 
-* Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+* Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
   Ch. II, for the path-length grading.
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, and B. Keller, *Deformed
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, and B. Keller, *Deformed
   Calabi--Yau completions*, for Ginzburg DG algebras, path algebras graded by arrow degrees.
 -/
 
@@ -116,21 +128,22 @@ section GradeBy
 variable (k : Type w) [Semiring k] {Q : Type u} [Quiver.{v} Q] {M : Type*} [AddMonoid M]
   (wt : ∀ {a b : Q}, (a ⟶ b) → M)
 
-/-- The degree-`m` piece of the grading of the path algebra by the arrow weight `wt`: the `k`-span
-of the paths whose arrows have weights summing to `m`. -/
+/-- The degree-{lean}`m` piece of the grading of the path algebra by the arrow weight {lean}`wt`:
+the {lean}`k`-span of the paths whose arrows have weights summing to {lean}`m`. -/
 noncomputable def gradeBy (m : M) : Submodule k (pathAlgebra k Q) :=
   Submodule.span k
     ((fun x : Quiver.TotalPath Q => (ofPath x : pathAlgebra k Q)) ''
       {x : Quiver.TotalPath Q | x.2.2.addWeight wt = m})
 
-/-- The degree-`m` piece is the span of the image of the weight-`m` paths under the path basis.
-This is the form the `Module.Basis` API reads. -/
+/-- The degree-{lean}`m` piece is the span of the image of the weight-{lean}`m` paths under the path
+basis. This is the form the {name}`Module.Basis` API reads. -/
 theorem gradeBy_eq_span_image_basis (m : M) :
     gradeBy k wt m = Submodule.span k
       (⇑(pathAlgebraBasis k Q) '' {x : Quiver.TotalPath Q | x.2.2.addWeight wt = m}) := by
   simp only [gradeBy, coe_pathAlgebraBasis]
 
-/-- The degree-`m` piece is the span of the weight-`m` paths, indexed by the subtype they form. -/
+/-- The degree-{lean}`m` piece is the span of the weight-{lean}`m` paths, indexed by the subtype
+they form. -/
 theorem gradeBy_eq_span_range (m : M) :
     gradeBy k wt m = Submodule.span k
       (Set.range fun x : {x : Quiver.TotalPath Q // x.2.2.addWeight wt = m} =>
@@ -142,8 +155,8 @@ theorem gradeBy_eq_span_range (m : M) :
 
 variable {k wt}
 
-/-- **Homogeneity is a condition on path coordinates**: an element has weight `m` exactly when
-every path carrying a nonzero coordinate has weight `m`. -/
+/-- *Homogeneity is a condition on path coordinates*: an element has weight {lean}`m` exactly when
+every path carrying a nonzero coordinate has weight {lean}`m`. -/
 theorem mem_gradeBy_iff {m : M} {f : pathAlgebra k Q} :
     f ∈ gradeBy k wt m ↔
       ∀ x ∈ ((pathAlgebraBasis k Q).repr f).support, x.2.2.addWeight wt = m := by
@@ -166,12 +179,12 @@ theorem ofPath_mem_gradeBy (x : Quiver.TotalPath Q) :
     (ofPath x : pathAlgebra k Q) ∈ gradeBy k wt (x.2.2.addWeight wt) :=
   Submodule.subset_span ⟨x, rfl, rfl⟩
 
-/-- A path of weight `m` is homogeneous of degree `m`. -/
+/-- A path of weight {lean}`m` is homogeneous of degree {lean}`m`. -/
 theorem ofPath_mem_gradeBy_of_addWeight {m : M} {x : Quiver.TotalPath Q}
     (hx : x.2.2.addWeight wt = m) : (ofPath x : pathAlgebra k Q) ∈ gradeBy k wt m :=
   hx ▸ ofPath_mem_gradeBy wt x
 
-/-- **A basis path has degree `m` exactly when its weight is `m`.** -/
+/-- *A basis path has degree {lean}`m` exactly when its weight is {lean}`m`.* -/
 @[simp]
 theorem ofPath_mem_gradeBy_iff [Nontrivial k] {m : M} {x : Quiver.TotalPath Q} :
     (ofPath x : pathAlgebra k Q) ∈ gradeBy k wt m ↔ x.2.2.addWeight wt = m := by
@@ -187,28 +200,29 @@ theorem single_mem_gradeBy_of_addWeight {m : M} {x : Quiver.TotalPath Q}
   exact Submodule.smul_mem _ c (ofPath_mem_gradeBy_of_addWeight hx)
 
 variable (wt) in
-/-- A vertex idempotent is homogeneous of degree `0`. -/
+/-- A vertex idempotent is homogeneous of degree $`0`. -/
 theorem vertexIdempotent_mem_gradeBy_zero (v : Q) :
     (vertexIdempotent k v : pathAlgebra k Q) ∈ gradeBy k wt 0 := by
   rw [vertexIdempotent_eq_ofPath]
   exact ofPath_mem_gradeBy_of_addWeight (_root_.Quiver.Path.addWeight_nil wt v)
 
 variable (wt) in
-/-- **An arrow is homogeneous of its own weight.** -/
+/-- *An arrow is homogeneous of its own weight.* -/
 theorem ofArrow_mem_gradeBy {a b : Q} (e : a ⟶ b) :
     (ofArrow e : pathAlgebra k Q) ∈ gradeBy k wt (wt e) := by
   rw [ofArrow_eq_ofPath]
   exact ofPath_mem_gradeBy_of_addWeight (by simp [Quiver.Hom.toPath])
 
-/-- **A vertex idempotent has degree `m` exactly when `m = 0`.** -/
+/-- *A vertex idempotent has degree {lean}`m` exactly when $`m = 0`.* -/
 @[simp]
 theorem vertexIdempotent_mem_gradeBy_iff [Nontrivial k] {m : M} (v : Q) :
     (vertexIdempotent k v : pathAlgebra k Q) ∈ gradeBy k wt m ↔ m = 0 := by
   rw [vertexIdempotent_eq_ofPath, ofPath_mem_gradeBy_iff, _root_.Quiver.Path.addWeight_nil,
     eq_comm]
 
-/-- **An arrow has degree `m` exactly when its weight is `m`.** Deliberately not a `simp` lemma:
-`ofArrow_eq_ofPath` and `ofPath_mem_gradeBy_iff` already normalize its left-hand side. -/
+/-- *An arrow has degree {lean}`m` exactly when its weight is {lean}`m`.* Deliberately not a
+{tactic}`simp` lemma: {name}`ofArrow_eq_ofPath` and {name}`ofPath_mem_gradeBy_iff` already normalize
+its left-hand side. -/
 theorem ofArrow_mem_gradeBy_iff [Nontrivial k] {m : M} {a b : Q} (e : a ⟶ b) :
     (ofArrow e : pathAlgebra k Q) ∈ gradeBy k wt m ↔ wt e = m := by
   rw [ofArrow_eq_ofPath, ofPath_mem_gradeBy_iff]
@@ -216,7 +230,8 @@ theorem ofArrow_mem_gradeBy_iff [Nontrivial k] {m : M} {a b : Q} (e : a ⟶ b) :
 
 variable (k wt)
 
-/-- The paths of weight `m` are a `k`-basis of the degree-`m` piece: every graded piece is free. -/
+/-- The paths of weight {lean}`m` are a {lean}`k`-basis of the degree-{lean}`m` piece: every graded
+piece is free. -/
 noncomputable def gradeByBasis (m : M) :
     Module.Basis {x : Quiver.TotalPath Q // x.2.2.addWeight wt = m} k (gradeBy k wt m) :=
   (Module.Basis.span
@@ -229,7 +244,7 @@ noncomputable def gradeByBasis (m : M) :
 
 variable {k wt}
 
-/-- The basis of the degree-`m` piece consists of the paths of weight `m`. -/
+/-- The basis of the degree-{lean}`m` piece consists of the paths of weight {lean}`m`. -/
 @[simp]
 theorem coe_gradeByBasis_apply {m : M}
     (x : {x : Quiver.TotalPath Q // x.2.2.addWeight wt = m}) :
@@ -237,7 +252,7 @@ theorem coe_gradeByBasis_apply {m : M}
   rw [gradeByBasis, Module.Basis.map_apply, Module.Basis.span_apply, LinearEquiv.coe_ofEq_apply]
 
 variable (k wt) [DecidableEq M] in
-/-- **The path algebra is the internal direct sum of its weight pieces**: the pieces are the spans
+/-- *The path algebra is the internal direct sum of its weight pieces*: the pieces are the spans
 of the fibers of the weight map on the path basis, so this holds for every quiver. -/
 theorem isInternal_gradeBy : DirectSum.IsInternal (gradeBy k wt) := by
   have h := (pathAlgebraBasis k Q).isInternal_span_image_fiber
@@ -253,7 +268,7 @@ section GradeByComm
 variable {k : Type w} {Q : Type u} [Semiring k] [Quiver.{v} Q] {M : Type*} [AddCommMonoid M]
   {wt : ∀ {a b : Q}, (a ⟶ b) → M}
 
-/-- **Two paths multiply in the sum of their weights**, whether or not they are composable. -/
+/-- *Two paths multiply in the sum of their weights*, whether or not they are composable. -/
 theorem ofPath_mul_ofPath_mem_gradeBy (x y : Quiver.TotalPath Q) :
     (ofPath x * ofPath y : pathAlgebra k Q) ∈
       gradeBy k wt (x.2.2.addWeight wt + y.2.2.addWeight wt) := by
@@ -274,7 +289,7 @@ section GradeByMul
 variable {k : Type w} {Q : Type u} [CommSemiring k] [Quiver.{v} Q] {M : Type*} [AddCommMonoid M]
   {wt : ∀ {a b : Q}, (a ⟶ b) → M}
 
-/-- **Multiplication adds weights.** -/
+/-- *Multiplication adds weights.* -/
 theorem gradeBy_mul_gradeBy_le [Finite Q] (i j : M) :
     gradeBy k wt i * gradeBy k wt j ≤ gradeBy k wt (i + j) := by
   simp only [gradeBy, Submodule.span_mul_span, Submodule.span_le]
@@ -360,9 +375,10 @@ private theorem sum_gradeBySummand_nil :
   exact (one_def (k := k) (Q := Q)).symm
 
 /-- The algebra homomorphism into the direct sum of graded pieces that decomposes elements by
-weight. This is the map `GradedAlgebra.ofAlgHom` installs as `DirectSum.decompose` for the grading
-below, as `AddMonoidAlgebra.decomposeAux` is for the grading of a monoid algebra; the two maps are
-definitionally equal. -/
+weight. This is the map {name}`GradedAlgebra.ofAlgHom` installs as {name}`DirectSum.decompose` for
+the grading below, as
+{name (scope := "Mathlib.Algebra.MonoidAlgebra.Grading")}`AddMonoidAlgebra.decomposeAux` is for the
+grading of a monoid algebra; the two maps are definitionally equal. -/
 noncomputable def decomposeAlgHom : pathAlgebra k Q →ₐ[k] ⨁ m, gradeBy k wt m :=
   liftAlgHom k (gradeBySummand k wt) (gradeBySummand_mul_gradeBySummand k wt)
     (gradeBySummand_mul_gradeBySummand_of_not_composable k wt) (sum_gradeBySummand_nil k wt)
@@ -377,10 +393,10 @@ theorem decomposeAlgHom_ofPath (x : Quiver.TotalPath Q) :
     (gradeBySummand_mul_gradeBySummand_of_not_composable k wt) (sum_gradeBySummand_nil k wt),
     gradeBySummand]
 
-/-- The span induction behind `decomposeAlgHom_of_mem`: on the span of the weight-`m` paths the
-decomposition map is the inclusion of the degree-`m` summand. The membership hypothesis is
-quantified inside the conclusion so that the motive of the induction does not mention a fixed
-membership proof; each step supplies its own. -/
+/-- The span induction behind {forward}`decomposeAlgHom_of_mem`: on the span of the weight-{lean}`m`
+paths the decomposition map is the inclusion of the degree-{lean}`m` summand. The membership
+hypothesis is quantified inside the conclusion so that the motive of the induction does not mention
+a fixed membership proof; each step supplies its own. -/
 private theorem decomposeAlgHom_apply_aux {m : M} {f : pathAlgebra k Q}
     (hf : f ∈ Submodule.span k
       (Set.range fun x : {x : Quiver.TotalPath Q // x.2.2.addWeight wt = m} =>
@@ -408,8 +424,8 @@ theorem decomposeAlgHom_of_mem {m : M} {f : pathAlgebra k Q} (hf : f ∈ gradeBy
     decomposeAlgHom k wt f = DirectSum.of (fun m' => gradeBy k wt m') m ⟨f, hf⟩ :=
   decomposeAlgHom_apply_aux k wt ((gradeBy_eq_span_range k wt m).le hf) hf
 
-/-- **The grading by an arrow weight**: the path algebra of a finite quiver is `M`-graded by the
-weight `wt`, with the span of the paths of weight `m` in degree `m`. -/
+/-- *The grading by an arrow weight*: the path algebra of a finite quiver is {lean}`M`-graded by the
+weight {lean}`wt`, with the span of the paths of weight $`m` in degree $`m`. -/
 noncomputable instance gradeBy.gradedAlgebra : GradedAlgebra (gradeBy k wt) :=
   .ofAlgHom _ (decomposeAlgHom k wt)
     (AlgHom.toLinearMap_injective <| (pathAlgebraBasis k Q).ext fun x => by
@@ -426,9 +442,9 @@ theorem decompose_ofPath_gradeBy (x : Quiver.TotalPath Q) :
         ⟨ofPath x, ofPath_mem_gradeBy wt x⟩ :=
   DirectSum.decompose_of_mem _ (ofPath_mem_gradeBy wt x)
 
-/-- **Two arrow weights are compatible**: the `wt`-homogeneous components of an element which is
-homogeneous of degree `m` for a second weight `wt'` are again homogeneous of degree `m` for
-`wt'`, because every basis path is homogeneous for both weights at once. -/
+/-- *Two arrow weights are compatible*: the {lean}`wt`-homogeneous components of an element which is
+homogeneous of degree {lean}`m` for a second weight {lean}`wt'` are again homogeneous of degree
+{lean}`m` for {lean}`wt'`, because every basis path is homogeneous for both weights at once. -/
 theorem isHomogeneous_gradeBy_gradeBy {M' : Type*} [AddMonoid M']
     (wt' : ∀ {a b : Q}, (a ⟶ b) → M') (m : M') :
     SetLike.IsHomogeneous (gradeBy k wt) (gradeBy k wt' m) := by
@@ -458,7 +474,7 @@ section KoszulTwist
 variable {k : Type w} {Q : Type u} [CommRing k] [Quiver.{v} Q] [Finite Q]
   {wt : ∀ {a b : Q}, (a ⟶ b) → ℤ}
 
-/-- The Koszul twist `x ↦ (-1) ^ (q |x|) x` of the grading by an integer arrow weight fixes the
+/-- The Koszul twist $`x \mapsto (-1)^{q |x|} x` of the grading by an integer arrow weight fixes the
 vertex idempotents, which have degree zero. -/
 @[simp]
 theorem koszulTwist_vertexIdempotent (q : ℤ) (v : Q) :
@@ -475,24 +491,25 @@ section Grade
 
 variable (k : Type w) (Q : Type u) [Semiring k] [Quiver.{v} Q]
 
-/-- The degree-`n` piece of the path-length grading of the path algebra: the `k`-span of the paths
-of length `n`. It is the grading by the constant arrow weight `1`. -/
+/-- The degree-{lean}`n` piece of the path-length grading of the path algebra: the {lean}`k`-span of
+the paths of length {lean}`n`. It is the grading by the constant arrow weight $`1`. -/
 noncomputable def grade (n : ℕ) : Submodule k (pathAlgebra k Q) :=
   gradeBy k (Q := Q) (fun _ => 1) n
 
-/-- The path-length grading is the grading by the constant arrow weight `1`. -/
+/-- The path-length grading is the grading by the constant arrow weight $`1`. -/
 theorem gradeBy_const_one : gradeBy k (Q := Q) (fun _ => 1) = grade k Q :=
   (rfl)
 
-/-- The degree-`n` piece is the span of the image of the length-`n` paths under the path basis.
-This is the form the `Module.Basis` API reads. -/
+/-- The degree-{lean}`n` piece is the span of the image of the length-{lean}`n` paths under the path
+basis. This is the form the {name}`Module.Basis` API reads. -/
 theorem grade_eq_span_image_basis (n : ℕ) :
     grade k Q n = Submodule.span k
       (⇑(pathAlgebraBasis k Q) '' {x : Quiver.TotalPath Q | x.2.2.length = n}) := by
   simp only [← gradeBy_const_one, gradeBy_eq_span_image_basis,
     _root_.Quiver.Path.addWeight_const, smul_eq_mul, mul_one]
 
-/-- The degree-`n` piece is the span of the length-`n` paths, indexed by the subtype they form. -/
+/-- The degree-{lean}`n` piece is the span of the length-{lean}`n` paths, indexed by the subtype
+they form. -/
 theorem grade_eq_span_range (n : ℕ) :
     grade k Q n = Submodule.span k
       (Set.range fun x : {x : Quiver.TotalPath Q // x.2.2.length = n} =>
@@ -503,14 +520,14 @@ theorem grade_eq_span_range (n : ℕ) :
 
 variable {k Q}
 
-/-- **Homogeneity is a condition on path coordinates**: an element has degree `n` exactly when
-every path carrying a nonzero coordinate has length `n`. -/
+/-- *Homogeneity is a condition on path coordinates*: an element has degree {lean}`n` exactly when
+every path carrying a nonzero coordinate has length {lean}`n`. -/
 theorem mem_grade_iff {n : ℕ} {f : pathAlgebra k Q} :
     f ∈ grade k Q n ↔ ∀ x ∈ ((pathAlgebraBasis k Q).repr f).support, x.2.2.length = n := by
   rw [grade_eq_span_image_basis, Module.Basis.mem_span_image]
   exact ⟨fun h _ hx => h hx, fun h _ hx => h _ hx⟩
 
-/-- A path of length `n` is homogeneous of degree `n`. -/
+/-- A path of length {lean}`n` is homogeneous of degree {lean}`n`. -/
 theorem ofPath_mem_grade_of_length {n : ℕ} {x : Quiver.TotalPath Q} (hx : x.2.2.length = n) :
     (ofPath x : pathAlgebra k Q) ∈ grade k Q n :=
   ofPath_mem_gradeBy_of_addWeight (by rw [_root_.Quiver.Path.addWeight_const, smul_eq_mul,
@@ -521,7 +538,7 @@ theorem ofPath_mem_grade (x : Quiver.TotalPath Q) :
     (ofPath x : pathAlgebra k Q) ∈ grade k Q x.2.2.length :=
   ofPath_mem_grade_of_length rfl
 
-/-- **A basis path has degree `n` exactly when its length is `n`.** -/
+/-- *A basis path has degree {lean}`n` exactly when its length is {lean}`n`.* -/
 @[simp]
 theorem ofPath_mem_grade_iff [Nontrivial k] {n : ℕ} {x : Quiver.TotalPath Q} :
     (ofPath x : pathAlgebra k Q) ∈ grade k Q n ↔ x.2.2.length = n := by
@@ -534,12 +551,12 @@ theorem single_mem_grade_of_length {n : ℕ} {x : Quiver.TotalPath Q} (hx : x.2.
   rw [single_eq_smul_ofPath]
   exact Submodule.smul_mem _ c (ofPath_mem_grade_of_length hx)
 
-/-- A vertex idempotent is homogeneous of degree `0`. -/
+/-- A vertex idempotent is homogeneous of degree $`0`. -/
 theorem vertexIdempotent_mem_grade_zero (v : Q) :
     (vertexIdempotent k v : pathAlgebra k Q) ∈ grade k Q 0 :=
   vertexIdempotent_mem_gradeBy_zero _ v
 
-/-- **Two paths multiply in the sum of their degrees**, whether or not they are composable. -/
+/-- *Two paths multiply in the sum of their degrees*, whether or not they are composable. -/
 theorem ofPath_mul_ofPath_mem_grade (x y : Quiver.TotalPath Q) :
     (ofPath x * ofPath y : pathAlgebra k Q) ∈ grade k Q (x.2.2.length + y.2.2.length) := by
   have h := ofPath_mul_ofPath_mem_gradeBy (k := k) (wt := fun {_ _ : Q} _ => 1) x y
@@ -548,7 +565,8 @@ theorem ofPath_mul_ofPath_mem_grade (x y : Quiver.TotalPath Q) :
 
 variable (k Q)
 
-/-- The paths of length `n` are a `k`-basis of the degree-`n` piece: every graded piece is free. -/
+/-- The paths of length {lean}`n` are a {lean}`k`-basis of the degree-{lean}`n` piece: every graded
+piece is free. -/
 noncomputable def gradeBasis (n : ℕ) :
     Module.Basis {x : Quiver.TotalPath Q // x.2.2.length = n} k (grade k Q n) :=
   (Module.Basis.span
@@ -561,7 +579,7 @@ noncomputable def gradeBasis (n : ℕ) :
 
 variable {k Q}
 
-/-- The basis of the degree-`n` piece consists of the paths of length `n`. -/
+/-- The basis of the degree-{lean}`n` piece consists of the paths of length {lean}`n`. -/
 @[simp]
 theorem coe_gradeBasis_apply {n : ℕ} (x : {x : Quiver.TotalPath Q // x.2.2.length = n}) :
     (gradeBasis k Q n x : pathAlgebra k Q) = ofPath x.val := by
@@ -569,7 +587,7 @@ theorem coe_gradeBasis_apply {n : ℕ} (x : {x : Quiver.TotalPath Q // x.2.2.len
 
 variable (k Q)
 
-/-- **Degree `0` is the span of the vertex idempotents**: the trivial paths are exactly the paths
+/-- *Degree $`0` is the span of the vertex idempotents*: the trivial paths are exactly the paths
 of length zero. -/
 theorem grade_zero_eq_span_range_vertexIdempotent : grade k Q 0
     = Submodule.span k (Set.range (vertexIdempotent k)) := by
@@ -583,8 +601,8 @@ theorem grade_zero_eq_span_range_vertexIdempotent : grade k Q 0
   · rintro ⟨v, rfl⟩
     exact ⟨⟨v, v, _root_.Quiver.Path.nil⟩, rfl, (vertexIdempotent_eq_ofPath k v).symm⟩
 
-/-- **The degree-`n` piece lies in the `n`-th step of the length filtration**: a path of length
-exactly `n` is in particular a path of length at least `n`. -/
+/-- *The degree-{lean}`n` piece lies in the {lean}`n`-th step of the length filtration*: a path of
+length exactly {lean}`n` is in particular a path of length at least {lean}`n`. -/
 theorem grade_le_pathSpan (n : ℕ) : grade k Q n ≤ pathSpan k Q n := by
   rw [grade_eq_span_image_basis, coe_pathAlgebraBasis]
   refine Submodule.span_le.2 ?_
@@ -593,12 +611,12 @@ theorem grade_le_pathSpan (n : ℕ) : grade k Q n ≤ pathSpan k Q n := by
 
 variable {k Q}
 
-/-- An arrow is homogeneous of degree `1`. -/
+/-- An arrow is homogeneous of degree $`1`. -/
 theorem ofArrow_mem_grade_one {a b : Q} (e : a ⟶ b) :
     (ofArrow e : pathAlgebra k Q) ∈ grade k Q 1 :=
   ofArrow_mem_gradeBy _ e
 
-/-- **Degree `1` is the span of the arrows**: the length-one paths are exactly the arrows. -/
+/-- *Degree $`1` is the span of the arrows*: the length-one paths are exactly the arrows. -/
 theorem grade_one_eq_span_range_ofArrow : grade k Q 1 = Submodule.span k
     (Set.range fun e : Σ a b : Q, a ⟶ b => (ofArrow e.2.2 : pathAlgebra k Q)) := by
   rw [grade_eq_span_image_basis, coe_pathAlgebraBasis]
@@ -643,8 +661,8 @@ theorem pathSpan_eq_grade_sup_pathSpan_succ (n : ℕ) :
   simp only [Set.mem_ofPred_eq, Set.mem_union]
   omega
 
-/-- **The path algebra is the internal direct sum of its graded pieces**: the case of the constant
-weight `1` of `TauCeti.PathAlgebra.isInternal_gradeBy`. -/
+/-- *The path algebra is the internal direct sum of its graded pieces*: the case of the constant
+weight $`1` of {name}`TauCeti.PathAlgebra.isInternal_gradeBy`. -/
 theorem isInternal_grade : DirectSum.IsInternal (grade k Q) :=
   isInternal_gradeBy k (Q := Q) fun _ => 1
 
@@ -654,7 +672,7 @@ section GradeComm
 
 variable {k : Type w} {Q : Type u} [CommSemiring k] [Quiver.{v} Q]
 
-/-- **Multiplication adds degrees.** -/
+/-- *Multiplication adds degrees.* -/
 theorem grade_mul_grade_le [Finite Q] (i j : ℕ) :
     grade k Q i * grade k Q j ≤ grade k Q (i + j) :=
   gradeBy_mul_gradeBy_le i j
@@ -666,13 +684,13 @@ section GradedAlgebra
 variable (k : Type w) (Q : Type u) [CommSemiring k] [Quiver.{v} Q] [Finite Q]
 
 /-- The length pieces form a graded monoid, transported from the graded monoid of the constant
-weight `1` along `TauCeti.PathAlgebra.gradeBy_const_one`. -/
+weight $`1` along {name}`TauCeti.PathAlgebra.gradeBy_const_one`. -/
 instance gradedMonoid : SetLike.GradedMonoid (grade k Q) :=
   gradeBy_const_one k Q ▸ gradeBy.gradedMonoid k (Q := Q) fun _ => 1
 
-/-- **The path-length grading**: the path algebra of a finite quiver is `ℕ`-graded by path length,
-with the span of the paths of length `n` in degree `n`. It is the grading by the constant weight
-`1`, transported along `TauCeti.PathAlgebra.gradeBy_const_one`. -/
+/-- *The path-length grading*: the path algebra of a finite quiver is $`\mathbb{N}`-graded by path
+length, with the span of the paths of length $`n` in degree $`n`. It is the grading by the constant
+weight $`1`, transported along {name}`TauCeti.PathAlgebra.gradeBy_const_one`. -/
 noncomputable instance gradedAlgebra : GradedAlgebra (grade k Q) :=
   gradeBy_const_one k Q ▸ gradeBy.gradedAlgebra k (Q := Q) fun _ => 1
 
@@ -691,12 +709,12 @@ section IntegerGrade
 
 variable (k : Type w) (Q : Type u) [Semiring k] [Quiver.{v} Q]
 
-/-- The path-length grading of `kQ`, extended by zero from natural to integer degrees. This is the
+/-- The path-length grading of $`kQ`, extended by zero from natural to integer degrees. This is the
 indexing used by graded-module shifts. -/
 noncomputable def integerGrade (d : ℤ) : Submodule k (pathAlgebra k Q) :=
   Graded.extendByZero (grade k Q) d
 
-/-- Extending the path-length grading to the integer degree `n` recovers its natural-degree
+/-- Extending the path-length grading to the integer degree {lean}`n` recovers its natural-degree
 piece. -/
 @[simp]
 theorem integerGrade_ofNat (n : ℕ) : integerGrade k Q n = grade k Q n :=
@@ -713,7 +731,7 @@ theorem vertexIdempotent_mem_integerGrade_zero (i : Q) :
   rw [← Nat.cast_zero, integerGrade_ofNat]
   exact vertexIdempotent_mem_grade_zero i
 
-/-- **Integer degree `0` is the span of the vertex idempotents.** -/
+/-- *Integer degree $`0` is the span of the vertex idempotents.* -/
 theorem integerGrade_zero_eq_span_range_vertexIdempotent :
     integerGrade k Q 0 = Submodule.span k (Set.range (vertexIdempotent k)) := by
   rw [← Nat.cast_zero, integerGrade_ofNat, grade_zero_eq_span_range_vertexIdempotent]

@@ -6,60 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Root
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An indecomposable representation is determined by its dimension vector
 
-Let `Q` be a finite quiver whose Tits form is positive definite, the numerical side of the ADE
+Let $`Q` be a finite quiver whose Tits form is positive definite, the numerical side of the ADE
 condition in Gabriel's theorem. This file proves that two finite-dimensional indecomposable
-representations of `Q` with the same dimension vector are isomorphic
-(`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`), so that `TauCeti.dimVector` is
-injective on the isomorphism classes of indecomposables
-(`TauCeti.nonempty_iso_iff_dimVector_eq_of_indecomposable`).
+representations of $`Q` with the same dimension vector are isomorphic
+({forward}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`), so that
+{name}`TauCeti.dimVector` is injective on the isomorphism classes of indecomposables
+({forward}`TauCeti.nonempty_iso_iff_dimVector_eq_of_indecomposable`).
 
-Together with `TauCeti.titsForm_dimVector_eq_one_of_indecomposable`, which says that the dimension
-vector of an indecomposable is a positive root of the Tits form, this is the injective half of the
-Gabriel correspondence: `M ↦ dim M` is an injection from the isomorphism classes of
-finite-dimensional indecomposables into the positive roots. Its surjectivity, that every positive
-root is realized, is `TauCeti.exists_indecomposable_dimVector_eq` in
-`TauCeti.RepresentationTheory.Quiver.Reflection.Existence`.
+Together with {name}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`, which says that the
+dimension vector of an indecomposable is a positive root of the Tits form, this is the injective
+half of the Gabriel correspondence: $`M \mapsto \dim M` is an injection from the isomorphism classes
+of finite-dimensional indecomposables into the positive roots. Its surjectivity, that every positive
+root is realized, is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Existence")}`TauCeti.exists_indecomposable_dimVector_eq`
+in {module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Existence`.
 
 ## The argument
 
-The Bernstein-Gelfand-Ponomarev induction is run at `M` and `N` in parallel. The reflection functor
-at a sink `i` is fully faithful on the representations whose incoming sum at `i` is onto
-(`TauCeti.reflectionFunctor_map_bijective`), and a fully faithful functor reflects isomorphisms:
-this is `TauCeti.nonempty_iso_of_nonempty_iso_reflectRep`. An indecomposable representation fails
-that hypothesis only by being concentrated at `i`
-(`TauCeti.incomingSum_surjective_or_forall_subsingleton`), and a representation with the same
+The Bernstein-Gelfand-Ponomarev induction is run at $`M` and $`N` in parallel. The reflection
+functor at a sink $`i` is fully faithful on the representations whose incoming sum at $`i` is onto
+({name}`TauCeti.reflectionFunctor_map_bijective`), and a fully faithful functor reflects
+isomorphisms: this is {name}`TauCeti.nonempty_iso_of_nonempty_iso_reflectRep`. An indecomposable
+representation fails that hypothesis only by being concentrated at $`i`
+({name}`TauCeti.incomingSum_surjective_or_forall_subsingleton`), and a representation with the same
 dimension vector then vanishes wherever it does and has a vertex space of the same dimension at
-`i`; two such representations are isomorphic, by
-`TauCeti.nonempty_iso_of_isZero_away_of_linearEquiv`.
+$`i`; two such representations are isomorphic, by
+{name}`TauCeti.nonempty_iso_of_isZero_away_of_linearEquiv`.
 
-The comparison at such a stage is made directly, rather than through the vertex simple `Sᵢ` and
-`TauCeti.nonempty_iso_simpleRep_of_forall_subsingleton`: the vertex space of `Sᵢ` is the field
-itself, so naming it would force the universe of the vertex spaces to be that of the field, below
-the generality at which `TauCeti.titsForm_dimVector_eq_one_of_indecomposable` states the other half
-of the correspondence.
+The comparison at such a stage is made directly, rather than through the vertex simple $`S_i` and
+{name}`TauCeti.nonempty_iso_simpleRep_of_forall_subsingleton`: the vertex space of $`S_i` is the
+field itself, so naming it would force the universe of the vertex spaces to be that of the field,
+below the generality at which {name}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable` states the
+other half of the correspondence.
 
 So at each stage of a sink-admissible list, either both representations are concentrated at the
 current sink and are therefore already identified, or both reflect, with equal dimension vectors
-again. The induction terminates because a power of the Coxeter functor annihilates `M`
-(`TauCeti.exists_isZero_coxeterFunctor_iterate`), and the stage that annihilates it is a stage
+again. The induction terminates because a power of the Coxeter functor annihilates $`M`
+({name}`TauCeti.exists_isZero_coxeterFunctor_iterate`), and the stage that annihilates it is a stage
 where it is concentrated at the sink.
 
 ## Main results
 
-* `TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`: **two finite-dimensional
-  indecomposable representations with the same dimension vector are isomorphic**; the
+* {forward}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`: *two finite-dimensional
+  indecomposable representations with the same dimension vector are isomorphic*; the
   sink-admissible ordering is chosen internally.
-* `TauCeti.nonempty_iso_iff_dimVector_eq_of_indecomposable`: the resulting characterization of
-  isomorphism of indecomposables by equality of dimension vectors.
+* {forward}`TauCeti.nonempty_iso_iff_dimVector_eq_of_indecomposable`: the resulting characterization
+  of isomorphism of indecomposables by equality of dimension vectors.
 
 ## References
 
 This is the uniqueness step of the reflection induction for Gabriel's theorem. See
-Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and Derksen--Weyman, *An
+Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Derksen--Weyman, *An
 Introduction to Quiver Representations*, Ch. 2.
 -/
 
@@ -78,13 +82,13 @@ section Uniqueness
 
 variable {k : Type u} {V : Type v} [fld : Field k] [fV : Fintype V]
 
-/-- **Two indecomposable representations with the same dimension vector are isomorphic, provided a
-composite of reflection functors identifies or annihilates them.** The induction is on the list of
+/-- *Two indecomposable representations with the same dimension vector are isomorphic, provided a
+composite of reflection functors identifies or annihilates them.* The induction is on the list of
 sinks. A stage at which both representations reflect passes the hypothesis down and returns an
-isomorphism through `TauCeti.nonempty_iso_of_nonempty_iso_reflectRep`; a stage at which either is
-concentrated at its own sink identifies the two on the spot, by
-`TauCeti.nonempty_iso_of_dimVector_eq_of_forall_subsingleton`. The empty list leaves the hypothesis
-itself, whose second alternative an indecomposable representation excludes. -/
+isomorphism through {name}`TauCeti.nonempty_iso_of_nonempty_iso_reflectRep`; a stage at which either
+is concentrated at its own sink identifies the two on the spot, by
+{name}`TauCeti.nonempty_iso_of_dimVector_eq_of_forall_subsingleton`. The empty list leaves the
+hypothesis itself, whose second alternative an indecomposable representation excludes. -/
 private theorem nonempty_iso_of_dimVector_eq_of_reflectionFunctorList :
     ∀ (l : List V) (q : _root_.Quiver.{w} V)
       (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
@@ -141,12 +145,12 @@ private theorem nonempty_iso_of_dimVector_eq_of_reflectionFunctorList :
 
 /-! ### Uniqueness -/
 
-/-- **Two indecomposable representations with the same dimension vector are isomorphic, provided a
-power of the Coxeter functor annihilates one of them.** Each pass either annihilates a
+/-- *Two indecomposable representations with the same dimension vector are isomorphic, provided a
+power of the Coxeter functor annihilates one of them.* Each pass either annihilates a
 representation, which sends the argument back to the pass itself through
-`TauCeti.nonempty_iso_of_dimVector_eq_of_reflectionFunctorList`, or carries both representations to
-indecomposables with the same, Coxeter-transformed, dimension vector, where the induction
-hypothesis applies and the pass reflects the isomorphism it produces. -/
+{name}`TauCeti.nonempty_iso_of_dimVector_eq_of_reflectionFunctorList`, or carries both
+representations to indecomposables with the same, Coxeter-transformed, dimension vector, where the
+induction hypothesis applies and the pass reflects the isomorphism it produces. -/
 private theorem nonempty_iso_of_dimVector_eq_of_isZero_iterate
     (q : _root_.Quiver.{w} V) (hq : ∀ a b : V, Fintype (@_root_.Quiver.Hom V q a b))
     {l : List V} (hnd : l.Nodup) (hall : ∀ v : V, v ∈ l) (hl : Quiver.IsSinkAdmissible q l) :
@@ -196,14 +200,14 @@ private theorem nonempty_iso_of_dimVector_eq_of_isZero_iterate
         hd (Or.inr ((isZero_coxeterFunctor_obj_iff_isZero_reflectionFunctorList_obj q hq hnd hall
           hl M).mp h0))
 
-/-- **An indecomposable representation is determined by its dimension vector.** For a quiver with
+/-- *An indecomposable representation is determined by its dimension vector.* For a quiver with
 positive definite Tits form -- the numerical form of the ADE condition -- two indecomposable
 representations with finite-dimensional vertex spaces and the same dimension vector are
 isomorphic.
 
 This is the injectivity half of the Gabriel correspondence; that the dimension vector of an
 indecomposable is a positive root is
-`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`. -/
+{name}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`. -/
 theorem nonempty_iso_of_dimVector_eq_of_indecomposable
     [q : _root_.Quiver.{w} V] [hq : ∀ a b : V, Fintype (a ⟶ b)]
     (hpd : (titsForm V).PosDef) (M N : QuiverRep.{u, v, w, max v w x} k V)
@@ -215,10 +219,10 @@ theorem nonempty_iso_of_dimVector_eq_of_indecomposable
   obtain ⟨n, hn⟩ := exists_isZero_coxeterFunctor_iterate q hq hnd hall hl hpd M hM hfdM
   exact nonempty_iso_of_dimVector_eq_of_isZero_iterate q hq hnd hall hl n M N hM hN hfdM hfdN hd hn
 
-/-- **Indecomposable representations of a quiver with positive definite Tits form are isomorphic
-exactly when their dimension vectors agree.** The forward direction is
-`TauCeti.dimVector_eq_of_iso` and needs none of the hypotheses; the converse is
-`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`. -/
+/-- *Indecomposable representations of a quiver with positive definite Tits form are isomorphic
+exactly when their dimension vectors agree.* The forward direction is
+{name}`TauCeti.dimVector_eq_of_iso` and needs none of the hypotheses; the converse is
+{name}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`. -/
 theorem nonempty_iso_iff_dimVector_eq_of_indecomposable
     [_root_.Quiver.{w} V] [∀ a b : V, Fintype (a ⟶ b)]
     (hpd : (titsForm V).PosDef) (M N : QuiverRep.{u, v, w, max v w x} k V)

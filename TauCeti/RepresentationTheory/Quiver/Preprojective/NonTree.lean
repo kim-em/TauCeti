@@ -9,49 +9,55 @@ public import TauCeti.Combinatorics.SimpleGraph.NeighborChoice
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Orientation
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.GradedResolution
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul complexes of preprojective algebras of graphs which are not trees
 
-Let `Π = Π_k(Q)` be the preprojective algebra of a finite quiver over a commutative ring `k`. The
-Koszul complex
+Let $`\Pi = \Pi_k(Q)` be the preprojective algebra of a finite quiver over a commutative ring $`k`.
+The Koszul complex
 
-```text
+```
 0 ⟶ e_v Π ⟶ ⨁_{b : i ⟶ v} e_i Π ⟶ e_v Π ⟶ S_v ⟶ 0
 ```
 
-of `TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex` is exact at its left end as
-soon as `Q` has no sinks (`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff`). This
-file removes the dependence on the orientation. Since `Π` does not depend on the orientation up to
-isomorphism (`TauCeti.reorientPreprojectiveAlgebraEquiv`), it is enough that *some* reorientation
-of `Q` has no sinks; the isomorphism carries every doubled arrow to a doubled arrow up to sign, so
-it carries the left-hand map of the Koszul complex of `Q` to that of the reorientation.
+of {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex` is exact at its left
+end as soon as $`Q` has no sinks
+({name}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff`). This file removes the
+dependence on the orientation. Since $`\Pi` does not depend on the orientation up to isomorphism
+({name}`TauCeti.reorientPreprojectiveAlgebraEquiv`), it is enough that _some_ reorientation of $`Q`
+has no sinks; the isomorphism carries every doubled arrow to a doubled arrow up to sign, so it
+carries the left-hand map of the Koszul complex of $`Q` to that of the reorientation.
 
 A preconnected simple graph which is not acyclic has an orientation without sinks
-(`SimpleGraph.Preconnected.exists_forall_adj_and_apply_apply_ne_of_not_isAcyclic`). Hence for every
-orientation of such a graph, over every commutative ring, the Koszul complex of every vertex module
-is exact at its left end, so it is a projective resolution of the vertex module. This covers the
-cycles `A~ₙ` (`n ≥ 2`) and every connected graph with more edges than a spanning tree, all of which
-are non-Dynkin; the non-Dynkin trees, such as `D~ₙ` and `E₆~`, `E₇~`, `E₈~`, are not covered. Over
-a field, every connected non-Dynkin graph, trees included, is covered by
-`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_exists_dynkinType_iso`.
-The shifted graded Koszul complex is consequently a linear graded projective resolution
-of each right vertex module, over the ordinary opposite algebra.
+({name}`SimpleGraph.Preconnected.exists_forall_adj_and_apply_apply_ne_of_not_isAcyclic`). Hence for
+every orientation of such a graph, over every commutative ring, the Koszul complex of every vertex
+module is exact at its left end, so it is a projective resolution of the vertex module. This covers
+the cycles $`\tilde{A}_n` ($`n \ge 2`) and every connected graph with more edges than a spanning
+tree, all of which are non-Dynkin; the non-Dynkin trees, such as $`\tilde{D}_n` and $`\tilde{E}_6`,
+$`\tilde{E}_7`, $`\tilde{E}_8`, are not covered. Over a field, every connected non-Dynkin graph,
+trees included, is covered by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin")}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_exists_dynkinType_iso`.
+The shifted graded Koszul complex is consequently a linear graded projective resolution of each
+right vertex module, over the ordinary opposite algebra.
 
 ## Main results
 
-* `TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_reorient`: the Koszul complex
-  of `Π_k(Q)` is exact at its left end if some reorientation of `Q` has no sinks.
-* `TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_isAcyclic`: **the Koszul
-  complex of the preprojective algebra of any orientation of a connected graph which is not a tree
-  (more generally, of a preconnected graph which is not acyclic) is exact at its left end.**
-* `TauCeti.preprojectiveKoszulLeft_injective_of_not_isAcyclic`: injectivity of the bundled map.
-* `TauCeti.isLinear_preprojectiveGradedKoszulResolution_of_not_isAcyclic`: linear graded
+* {forward}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_reorient`: the Koszul
+  complex of $`\Pi_k(Q)` is exact at its left end if some reorientation of $`Q` has no sinks.
+* {forward}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_isAcyclic`: *the
+  Koszul complex of the preprojective algebra of any orientation of a connected graph which is not a
+  tree (more generally, of a preconnected graph which is not acyclic) is exact at its left end.*
+* {forward}`TauCeti.preprojectiveKoszulLeft_injective_of_not_isAcyclic`: injectivity of the bundled
+  map.
+* {forward}`TauCeti.isLinear_preprojectiveGradedKoszulResolution_of_not_isAcyclic`: linear graded
   projective resolutions for every orientation, without a hypothesis on its sinks.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), Sections 2 and 3, for the Koszul complex and the Koszulity of the
   preprojective algebras of non-Dynkin quivers.
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
@@ -71,10 +77,10 @@ section Reorient
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)] (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool)
 
-/-- **Exactness of the Koszul complex at its left end, for a quiver with a reorientation without
-sinks.** If turning around the arrows of `Q` which `σ` labels `true` leaves no vertex without an
-outgoing arrow, and `y = e_v y` in `Π_k(Q)`, then `b* y = 0` for every arrow `b` of the doubled
-quiver into `v` exactly when `y = 0`. -/
+/-- *Exactness of the Koszul complex at its left end, for a quiver with a reorientation without
+sinks.* If turning around the arrows of {lean}`Q` which {lean}`σ` labels {name}`true` leaves no
+vertex without an outgoing arrow, and $`y = e_v y` in $`\Pi_k(Q)`, then {forward_lean}`b* y = 0` for
+every arrow $`b` of the doubled quiver into {lean}`v` exactly when $`y = 0`. -/
 theorem forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_reorient
     (hσ : ∀ u : Q, ∃ w : Q, Nonempty (reorientVertex σ u ⟶ reorientVertex σ w)) (v : Q)
     {y : preprojectiveAlgebra k Q}
@@ -116,11 +122,12 @@ variable {V : Type u} {G : SimpleGraph V}
 
 variable (k : Type w) [CommRing k] [Finite V]
 
-/-- **Exactness of the Koszul complex at its left end, for a graph which is not a tree.** Let `G` be
-a finite preconnected simple graph which is not acyclic, and `o` any orientation of `G`. If
-`y = e_v y` in the preprojective algebra of `o` over a commutative ring `k`, then `b* y = 0` for
-every arrow `b` of the doubled quiver into `v` exactly when `y = 0`: the left-hand map of the
-Koszul complex of `TauCeti.sum_preprojectiveMk_ofArrow_mul_eq_zero_iff` is injective. -/
+/-- *Exactness of the Koszul complex at its left end, for a graph which is not a tree.* Let
+{lean}`G` be a finite preconnected simple graph which is not acyclic, and {lean}`o` any orientation
+of {lean}`G`. If $`y = e_v y` in the preprojective algebra of {lean}`o` over a commutative ring
+{lean}`k`, then {forward_lean}`b* y = 0` for every arrow $`b` of the doubled quiver into {lean}`v`
+exactly when $`y = 0`: the left-hand map of the Koszul complex of
+{name}`TauCeti.sum_preprojectiveMk_ofArrow_mul_eq_zero_iff` is injective. -/
 theorem forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_isAcyclic
     (hG : G.Preconnected) (hc : ¬G.IsAcyclic) (o : Orientation G) (v : OrientedQuiver G o)
     {y : preprojectiveAlgebra k (OrientedQuiver G o)}

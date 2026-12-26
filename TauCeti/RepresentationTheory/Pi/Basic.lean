@@ -10,42 +10,48 @@ public import Mathlib.RepresentationTheory.Rep.Basic
 public import TauCeti.RepresentationTheory.Coinvariants
 import TauCeti.Algebra.Exact.Pi
 import TauCeti.RepresentationTheory.Rep.TensorShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of representations
 
-Mathlib forms the direct sum `Representation.directSum` and the binary product
-`Representation.prod` of representations, but not the product of an arbitrary family. This file
-defines it: for representations `ρ i` of a monoid `G` on modules `V i`, the representation
-`Representation.pi ρ` acts on `∀ i, V i` factor by factor. The index type is arbitrary. Infinite
-products are the case of interest, as in the unit part `∏_v ∏_{w ∣ v} 𝒪_wˣ` of the `S`-ideles of
-a Galois extension of number fields, which is a product of representations of the Galois group
-indexed by the places `v` outside `S`.
+Mathlib forms the direct sum {name}`Representation.directSum` and the binary product
+{name}`Representation.prod` of representations, but not the product of an arbitrary family. This
+file defines it: for representations $`\rho i` of a monoid $`G` on modules $`V i`, the
+representation {forward}`Representation.pi` $`\rho` acts on $`\forall i,\ V i` factor by factor.
+The index type is arbitrary. Infinite products are the case of interest, as in the unit part
+$`\prod_v \prod_{w \mid v} \mathcal{O}_w^x` of the $`S`-ideles of a Galois extension of number
+fields, which is a product of representations of the Galois group indexed by the places $`v` outside
+$`S`.
 
 The invariants, the norm and, for a finite monoid, the coinvariant kernel of the product are
-computed factor by factor. The last of these uses the finiteness of `G`: an element of the
-coinvariant kernel is a sum `∑ g, (ρ g (y g) - y g)` with one term for each `g`, and such sums can
-be chosen in every factor at once.
+computed factor by factor. The last of these uses the finiteness of $`G`: an element of the
+coinvariant kernel is a sum $`\sum_g (\rho(g)(y(g)) - y(g))` with one term for each $`g`, and such
+sums can be chosen in every factor at once.
 
 ## Main definitions
 
-* `Representation.pi ρ`: the product of a family of representations.
-* `Rep.pi M`: the product of a family of objects of `Rep k G`.
-* `Rep.piLift f`: the morphism into `Rep.pi M` with prescribed components `f i : A ⟶ M i`.
-* `Rep.piProj M i`: the projection of `Rep.pi M` onto `M i`.
-* `Rep.piMap f`: the product of a family of morphisms `f i : M i ⟶ N i`.
-* `Rep.resPiIso M f`: restriction along `f` commutes with products.
+* {forward}`Representation.pi` $`\rho`: the product of a family of representations.
+* {forward}`Rep.pi` $`M`: the product of a family of objects of {name}`Rep` $`k` $`G`.
+* {forward}`Rep.piLift` $`f`: the morphism into {forward}`Rep.pi` $`M` with prescribed components
+  $`f i : A \longrightarrow M i`.
+* {forward}`Rep.piProj` $`M` $`i`: the projection of {forward}`Rep.pi` $`M` onto $`M i`.
+* {forward}`Rep.piMap` $`f`: the product of a family of morphisms $`f i : M i \longrightarrow N i`.
+* {forward}`Rep.resPiIso` $`M` $`f`: restriction along $`f` commutes with products.
 
 ## Main results
 
-* `Representation.mem_invariants_pi_iff`: an element of the product is invariant exactly when
-  every component is.
-* `Representation.norm_pi_apply`: the norm of the product acts factor by factor.
-* `Representation.mem_ker_norm_pi_iff`: an element of the product has norm zero exactly when
-  every component does.
-* `Representation.mem_coinvariantsKer_pi_iff`: for a finite monoid, an element of the product lies
-  in the coinvariant kernel exactly when every component does.
-* `Rep.shortExact_pi`: a product of short exact sequences of representations is short exact.
+* {forward}`Representation.mem_invariants_pi_iff`: an element of the product is invariant exactly
+  when every component is.
+* {forward}`Representation.norm_pi_apply`: the norm of the product acts factor by factor.
+* {forward}`Representation.mem_ker_norm_pi_iff`: an element of the product has norm zero exactly
+  when every component does.
+* {forward}`Representation.mem_coinvariantsKer_pi_iff`: for a finite monoid, an element of the
+  product lies in the coinvariant kernel exactly when every component does.
+* {forward}`Rep.shortExact_pi`: a product of short exact sequences of representations is short
+  exact.
 -/
 
 public section
@@ -61,8 +67,8 @@ section Monoid
 
 variable [Monoid G] (ρ : ∀ i, Representation k G (V i))
 
-/-- The product of a family of representations `ρ i` on `V i`: the representation of `G` on
-`∀ i, V i` acting on each component by `ρ i`. -/
+/-- The product of a family of representations $`\rho i` on $`V i`: the representation of {lean}`G`
+on {lean}`∀ i, V i` acting on each component by $`\rho i`. -/
 noncomputable def pi : Representation k G (∀ i, V i) where
   toFun g := LinearMap.piMap fun i ↦ ρ i g
   map_one' := by ext; simp
@@ -127,63 +133,64 @@ section Semiring
 
 variable {k G : Type*} [Semiring k] [Monoid G] {ι : Type w} (M : ι → Rep.{w} k G)
 
-/-- The product of a family of representations, as an object of `Rep k G`. -/
+/-- The product of a family of representations, as an object of {lean}`Rep k G`. -/
 noncomputable abbrev pi : Rep.{w} k G := Rep.of (Representation.pi fun i ↦ (M i).ρ)
 
 variable {M}
 
-/-- **The universal property of the product**: the morphism into `Rep.pi M` whose components are
-the morphisms `f i : A ⟶ M i`. -/
+/-- *The universal property of the product*: the morphism into {lean}`Rep.pi M` whose components are
+the morphisms $`f i : A \longrightarrow M i`. -/
 noncomputable def piLift {A : Rep.{w} k G} (f : ∀ i, A ⟶ M i) : A ⟶ pi M :=
   ofHom (LinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (LinearMap.pi fun i ↦ (f i).hom.toLinearMap) fun g x ↦ funext fun i ↦ hom_comm_apply (f i) g x)
 
-/-- The components of `Rep.piLift f` are the morphisms `f i`. -/
+/-- The components of {lean}`Rep.piLift f` are the morphisms {lean}`f i`. -/
 @[simp]
 theorem piLift_hom_apply {A : Rep.{w} k G} (f : ∀ i, A ⟶ M i) (x : A) (i : ι) :
     (piLift f).hom x i = (f i).hom x :=
   (rfl)
 
 variable (M) in
-/-- The projection of `Rep.pi M` onto the factor `M i`. -/
+/-- The projection of {lean}`Rep.pi M` onto the factor {lean}`M i`. -/
 noncomputable def piProj (i : ι) : pi M ⟶ M i :=
   ofHom (LinearMap.intertwiningMap_of_isIntertwiningMap _ _ (LinearMap.proj i) fun _ _ ↦ rfl)
 
-/-- `Rep.piProj M i` takes the `i`-th component. -/
+/-- {lean}`Rep.piProj M i` takes the {lean}`i`-th component. -/
 @[simp]
 theorem piProj_hom_apply (i : ι) (x : pi M) : (piProj M i).hom x = x i :=
   (rfl)
 
-/-- The `i`-th component of `Rep.piLift f` is `f i`. -/
+/-- The {lean}`i`-th component of {lean}`Rep.piLift f` is {lean}`f i`. -/
 @[reassoc (attr := simp)]
 theorem piLift_piProj {A : Rep.{w} k G} (f : ∀ i, A ⟶ M i) (i : ι) :
     piLift f ≫ piProj M i = f i :=
   (rfl)
 
-/-- The product of a family of morphisms `f i : M i ⟶ N i`, acting factor by factor. -/
+/-- The product of a family of morphisms $`f i : M i \longrightarrow N i`, acting factor by factor.
+-/
 noncomputable def piMap {N : ι → Rep.{w} k G} (f : ∀ i, M i ⟶ N i) : pi M ⟶ pi N :=
   piLift fun i ↦ piProj M i ≫ f i
 
-/-- `Rep.piMap f` applies `f i` to the `i`-th component. -/
+/-- {lean}`Rep.piMap f` applies {lean}`f i` to the {lean}`i`-th component. -/
 @[simp]
 theorem piMap_hom_apply {N : ι → Rep.{w} k G} (f : ∀ i, M i ⟶ N i) (x : pi M) (i : ι) :
     (piMap f).hom x i = (f i).hom (x i) :=
   (rfl)
 
-/-- The `i`-th component of `Rep.piMap f` is `f i` on the `i`-th factor. -/
+/-- The {lean}`i`-th component of {lean}`Rep.piMap f` is {lean}`f i` on the {lean}`i`-th factor. -/
 @[reassoc (attr := simp)]
 theorem piMap_piProj {N : ι → Rep.{w} k G} (f : ∀ i, M i ⟶ N i) (i : ι) :
     piMap f ≫ piProj N i = piProj M i ≫ f i :=
   (rfl)
 
 variable (M) in
-/-- **Restriction commutes with products**: the restriction of `Rep.pi M` along `f : H →* G` is
-the product of the restrictions, by the identity of the underlying module. -/
+/-- *Restriction commutes with products*: the restriction of {lean}`Rep.pi M` along
+{lean}`f : H →* G` is the product of the restrictions, by the identity of the underlying module. -/
 noncomputable def resPiIso {H : Type*} [Monoid H] (f : H →* G) :
     res f (pi M) ≅ pi fun i ↦ res f (M i) :=
   mkIso (.mk (LinearEquiv.refl k _) fun _ ↦ rfl)
 
-/-- `Rep.resPiIso` is the identity on underlying elements. -/
+/-- {name}`Rep.resPiIso` is the identity on underlying elements. -/
 @[simp]
 theorem resPiIso_hom_hom_apply {H : Type*} [Monoid H] (f : H →* G) (x : pi M) :
     (resPiIso M f).hom.hom x = x :=
@@ -195,7 +202,7 @@ section Ring
 
 variable {k G : Type*} [Ring k] [Monoid G] {ι : Type w}
 
-/-- **A product of short exact sequences of representations is short exact**: injectivity,
+/-- *A product of short exact sequences of representations is short exact*: injectivity,
 surjectivity and exactness of linear maps are all checked factor by factor. -/
 theorem shortExact_pi (S : ι → ShortComplex (Rep.{w} k G)) (hS : ∀ i, (S i).ShortExact) :
     (ShortComplex.mk (piMap fun i ↦ (S i).f) (piMap fun i ↦ (S i).g)

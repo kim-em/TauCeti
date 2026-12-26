@@ -7,47 +7,51 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.TopologicalSort
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sink- and source-admissible lists of vertices of a quiver
 
 Reflecting a quiver at a sink reverses the arrows meeting that vertex. Composing several such
-reflections calls for a list of vertices that is *sink-admissible*: each entry must be a sink of
-the quiver obtained by reflecting at all the entries preceding it, the iterated reflection
-`TauCeti.Quiver.reflectList` of
-`TauCeti.RepresentationTheory.Quiver.Reflection.Iterate`. This file constructs such an ordering
-for every finite acyclic quiver.
+reflections calls for a list of vertices that is _sink-admissible_: each entry must be a sink of the
+quiver obtained by reflecting at all the entries preceding it, the iterated reflection
+{name}`TauCeti.Quiver.reflectList` of
+{module}`TauCeti.RepresentationTheory.Quiver.Reflection.Iterate`. This file constructs such an
+ordering for every finite acyclic quiver.
 
-Dually, a list is *source-admissible* when each entry is a source after reflecting at its
+Dually, a list is _source-admissible_ when each entry is a source after reflecting at its
 predecessors. Reversing an admissible list gives a list admissible for the opposite kind of vertex
 in the quiver obtained after all the reflections.
 
 ## Main definitions
 
-* `TauCeti.Quiver.IsSinkAdmissible`: a list of vertices each of which is a sink of the quiver
-  reflected at its predecessors.
-* `TauCeti.Quiver.IsSourceAdmissible`: a list of vertices each of which is a source of the quiver
-  reflected at its predecessors.
+* {forward}`TauCeti.Quiver.IsSinkAdmissible`: a list of vertices each of which is a sink of the
+  quiver reflected at its predecessors.
+* {forward}`TauCeti.Quiver.IsSourceAdmissible`: a list of vertices each of which is a source of the
+  quiver reflected at its predecessors.
 
 ## Main results
 
-* `TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`: a finite acyclic quiver has a
+* {forward}`TauCeti.Quiver.IsAcyclic.exists_isSinkAdmissible`: a finite acyclic quiver has a
   repetition-free sink-admissible ordering of all of its vertices.
-* `TauCeti.Quiver.isSinkAdmissible_of_pairwise`: a repetition-free list along which no arrow runs
-  forwards, whose entries carry no loop and emit no arrow off the list, is sink-admissible, with
-  `TauCeti.Quiver.isSinkAdmissible_of_pairwise_of_forall_mem` the case of a list of all the
-  vertices, where the last hypothesis — that no arrow leaves the list — is automatic.
-* `TauCeti.Quiver.IsSinkAdmissible.isEmpty_hom_self`: no vertex of a sink-admissible list carries
-  a loop.
-* `TauCeti.Quiver.IsSinkAdmissible.isSourceAdmissible_reverse` and
-  `TauCeti.Quiver.IsSourceAdmissible.isSinkAdmissible_reverse`: reversing an admissible list gives a
-  list admissible for the opposite kind of vertex in the fully reflected quiver.
+* {forward}`TauCeti.Quiver.isSinkAdmissible_of_pairwise`: a repetition-free list along which no
+  arrow runs forwards, whose entries carry no loop and emit no arrow off the list, is
+  sink-admissible, with {forward}`TauCeti.Quiver.isSinkAdmissible_of_pairwise_of_forall_mem` the
+  case of a list of all the vertices, where the last hypothesis — that no arrow leaves the list — is
+  automatic.
+* {forward}`TauCeti.Quiver.IsSinkAdmissible.isEmpty_hom_self`: no vertex of a sink-admissible list
+  carries a loop.
+* {forward}`TauCeti.Quiver.IsSinkAdmissible.isSourceAdmissible_reverse` and
+  {forward}`TauCeti.Quiver.IsSourceAdmissible.isSinkAdmissible_reverse`: reversing an admissible
+  list gives a list admissible for the opposite kind of vertex in the fully reflected quiver.
 
 ## References
 
 Admissible orderings are the input the Coxeter functor is assembled from. See
-Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras* I, VII.5.
+Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras_ I, VII.5.
 -/
 
 public section
@@ -108,12 +112,12 @@ private theorem isAdmissibleWith_append
 
 /-! ### Sink-admissible lists -/
 
-/-- A list of vertices is **sink-admissible** for the quiver structure `q` when each of its
-entries is a sink of the quiver obtained by reflecting `q` at all the entries preceding it. This
-is the hypothesis under which the reflection functors at the successive entries can be composed at
-all; the composite is the Coxeter functor when the list is in addition repetition-free and
-contains every vertex, in which case the reflections carry `q` back to itself by
-`TauCeti.Quiver.reflectList_eq_self`. -/
+/-- A list of vertices is *sink-admissible* for the quiver structure {lean}`q` when each of its
+entries is a sink of the quiver obtained by reflecting {lean}`q` at all the entries preceding it.
+This is the hypothesis under which the reflection functors at the successive entries can be composed
+at all; the composite is the Coxeter functor when the list is in addition repetition-free and
+contains every vertex, in which case the reflections carry {lean}`q` back to itself by
+{name}`TauCeti.Quiver.reflectList_eq_self`. -/
 def IsSinkAdmissible (q : _root_.Quiver.{v} V) (l : List V) : Prop :=
   IsAdmissibleWith (fun q i ↦ @IsSink V q i) q l
 
@@ -151,7 +155,7 @@ theorem IsSinkAdmissible.append_singleton {q : _root_.Quiver.{v} V} {l : List V}
 
 /-! ### Source-admissible lists -/
 
-/-- A list of vertices is **source-admissible** when each entry is a source in the quiver obtained
+/-- A list of vertices is *source-admissible* when each entry is a source in the quiver obtained
 by reflecting at all preceding entries. -/
 def IsSourceAdmissible (q : _root_.Quiver.{v} V) (l : List V) : Prop :=
   IsAdmissibleWith (fun q i ↦ @IsSource V q i) q l
@@ -189,7 +193,7 @@ theorem IsSourceAdmissible.append_singleton {q : _root_.Quiver.{v} V} {l : List 
   exact isSourceAdmissible_append.mpr
     ⟨hl, isSourceAdmissible_cons.mpr ⟨hi, isSourceAdmissible_nil _⟩⟩
 
-/-- **A reversed sink-admissible list is source-admissible.** After all sink reflections have
+/-- *A reversed sink-admissible list is source-admissible.* After all sink reflections have
 been performed, undoing them in reverse order always reflects at a source. -/
 theorem IsSinkAdmissible.isSourceAdmissible_reverse {q : _root_.Quiver.{v} V} {l : List V}
     (hl : IsSinkAdmissible q l) : IsSourceAdmissible (reflectList q l) l.reverse := by
@@ -202,7 +206,7 @@ theorem IsSinkAdmissible.isSourceAdmissible_reverse {q : _root_.Quiver.{v} V} {l
       rw [reflectList_reverse_reflectList]
       exact hi.isSource_reflectAt
 
-/-- **A reversed source-admissible list is sink-admissible.** After all source reflections have
+/-- *A reversed source-admissible list is sink-admissible.* After all source reflections have
 been performed, undoing them in reverse order always reflects at a sink. -/
 theorem IsSourceAdmissible.isSinkAdmissible_reverse {q : _root_.Quiver.{v} V} {l : List V}
     (hl : IsSourceAdmissible q l) : IsSinkAdmissible (reflectList q l) l.reverse := by
@@ -217,9 +221,9 @@ theorem IsSourceAdmissible.isSinkAdmissible_reverse {q : _root_.Quiver.{v} V} {l
 
 /-! ### Recognising a sink-admissible ordering -/
 
-/-- The induction behind `TauCeti.Quiver.isSinkAdmissible_of_pairwise`. The last hypothesis, that
-no arrow leaves the list, is what survives the passage from a list to its tail: reflecting at the
-head turns the arrows out of the head into arrows into it. -/
+/-- The induction behind {forward}`TauCeti.Quiver.isSinkAdmissible_of_pairwise`. The last
+hypothesis, that no arrow leaves the list, is what survives the passage from a list to its tail:
+reflecting at the head turns the arrows out of the head into arrows into it. -/
 private theorem isSinkAdmissible_of_pairwise_aux :
     ∀ (l : List V) (q : _root_.Quiver.{v} V), l.Nodup →
       (∀ x ∈ l, IsEmpty (@_root_.Quiver.Hom V q x x)) →
@@ -264,12 +268,12 @@ private theorem isSinkAdmissible_of_pairwise_aux :
         exact hout x (List.mem_cons_of_mem _ hx) b (by simp [hbi, hb])
     exact isSinkAdmissible_cons.mpr ⟨hsink, ih (reflectAt q i) hnd hloop' hp' hout'⟩
 
-/-- **A topological ordering is sink-admissible.** If `l` repeats no vertex, no entry of `l`
-carries a loop, no arrow runs from an earlier entry of `l` to a later one — equivalently, the
-target of such an arrow precedes its source — and no arrow leaves `l` for a vertex outside it,
-then each entry is a sink once its predecessors have been reflected. The list need not exhaust the
-vertices; `TauCeti.Quiver.isSinkAdmissible_of_pairwise_of_forall_mem` is the case where it does,
-in which the last hypothesis is vacuous. -/
+/-- *A topological ordering is sink-admissible.* If {lean}`l` repeats no vertex, no entry of
+{lean}`l` carries a loop, no arrow runs from an earlier entry of {lean}`l` to a later one —
+equivalently, the target of such an arrow precedes its source — and no arrow leaves {lean}`l` for a
+vertex outside it, then each entry is a sink once its predecessors have been reflected. The list
+need not exhaust the vertices; {forward}`TauCeti.Quiver.isSinkAdmissible_of_pairwise_of_forall_mem`
+is the case where it does, in which the last hypothesis is vacuous. -/
 theorem isSinkAdmissible_of_pairwise (q : _root_.Quiver.{v} V) {l : List V} (hnd : l.Nodup)
     (hloop : ∀ x ∈ l, IsEmpty (@_root_.Quiver.Hom V q x x))
     (hp : l.Pairwise fun x y ↦ IsEmpty (@_root_.Quiver.Hom V q x y))
@@ -279,8 +283,8 @@ theorem isSinkAdmissible_of_pairwise (q : _root_.Quiver.{v} V) {l : List V} (hnd
 
 /-- A repetition-free list of all the vertices along which no arrow runs forwards, no vertex
 carrying a loop, is sink-admissible: this is the case of
-`TauCeti.Quiver.isSinkAdmissible_of_pairwise` in which nothing lies outside the list, so no arrow
-can leave it. Such a list is a sink-admissible *ordering*, the input the Coxeter functor is
+{name}`TauCeti.Quiver.isSinkAdmissible_of_pairwise` in which nothing lies outside the list, so no
+arrow can leave it. Such a list is a sink-admissible _ordering_, the input the Coxeter functor is
 assembled from. -/
 theorem isSinkAdmissible_of_pairwise_of_forall_mem (q : _root_.Quiver.{v} V) {l : List V}
     (hnd : l.Nodup) (hall : ∀ v : V, v ∈ l)
@@ -291,7 +295,7 @@ theorem isSinkAdmissible_of_pairwise_of_forall_mem (q : _root_.Quiver.{v} V) {l 
 
 /-! ### Loops along a sink-admissible ordering -/
 
-/-- **No vertex of a sink-admissible list carries a loop.** This is the looplessness hypothesis
+/-- *No vertex of a sink-admissible list carries a loop.* This is the looplessness hypothesis
 under which the composite of the simple reflections along the list preserves the Tits form. -/
 theorem IsSinkAdmissible.isEmpty_hom_self {q : _root_.Quiver.{v} V} {l : List V}
     (hl : IsSinkAdmissible q l) {i : V} (hi : i ∈ l) :
@@ -310,10 +314,10 @@ theorem IsSinkAdmissible.isEmpty_hom_self {q : _root_.Quiver.{v} V} {l : List V}
 
 variable [q : _root_.Quiver.{v} V]
 
-/-- **Every finite acyclic quiver has a sink-admissible ordering of its vertices**: a list without
+/-- *Every finite acyclic quiver has a sink-admissible ordering of its vertices*: a list without
 repetitions containing every vertex, each entry of which is a sink once its predecessors have been
 reflected. This is what lets the reflection functors at the successive vertices be composed into
-the Coxeter functor, and by `TauCeti.Quiver.reflectList_eq_self` the composite returns to the
+the Coxeter functor, and by {name}`TauCeti.Quiver.reflectList_eq_self` the composite returns to the
 original quiver. -/
 theorem IsAcyclic.exists_isSinkAdmissible [Finite V] (h : IsAcyclic V) :
     ∃ l : List V, l.Nodup ∧ (∀ v : V, v ∈ l) ∧ IsSinkAdmissible q l := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit
 
+set_option doc.verso true
+
 /-!
 # Terms of graded zigzag braid tensor products
 
@@ -126,7 +128,7 @@ def zigzagBraidComplexTensorXMinusOneIso (i j : V) : (T i j).X (-1) ≅ U i ⊞ 
       exact isZero_zigzagBraidComplexTensor_pair k G i j p q (by omega)) ≪≫
         biprod.mapIso (tensorPairLeftIso k G i j) (tensorPairRightIso k G i j)
 
-/-- The `(-1,0)` summand identifies with the first vertex summand via the right unitor. -/
+/-- The $`(-1,0)` summand identifies with the first vertex summand via the right unitor. -/
 @[reassoc (attr := simp)]
 theorem ιMapBifunctor_zigzagBraidComplexTensorXMinusOneIso_hom_left (i j : V) :
     HomologicalComplex.ιMapBifunctor (B i) (B j) F c (-1) 0 (-1) (by simp) ≫
@@ -139,7 +141,7 @@ theorem ιMapBifunctor_zigzagBraidComplexTensorXMinusOneIso_hom_left (i j : V) :
     biprod.inl_map]
   rw [tensorPairLeftIso_hom]
 
-/-- The `(0,-1)` summand identifies with the second vertex summand via the left unitor. -/
+/-- The $`(0,-1)` summand identifies with the second vertex summand via the left unitor. -/
 @[reassoc (attr := simp)]
 theorem ιMapBifunctor_zigzagBraidComplexTensorXMinusOneIso_hom_right (i j : V) :
     HomologicalComplex.ιMapBifunctor (B i) (B j) F c 0 (-1) (-1) (by simp) ≫

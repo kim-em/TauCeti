@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.PairTerms
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+
 
 /-!
 # Terms of the actual triple braid complex

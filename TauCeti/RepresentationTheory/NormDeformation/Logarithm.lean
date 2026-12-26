@@ -12,61 +12,75 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Span
 public import TauCeti.RepresentationTheory.NormDeformation.Basic
 public import TauCeti.GroupTheory.Transfer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms and the coset derivative
 
-Let `ρ : Γ →* R` be a multiplicative map from a finite group to a ring, and write `g` for `ρ g`.
-For a homomorphism `c : Γ → ℤ/m` and a weight `f : ℤ/m → ℤ`, the *weighted norm*
-`∑ f (c g) g` is additive in `f`. The constant weight `1` gives the norm `Nm = ∑ g`, and the
-weight `valMinAbs`, which lifts `ℤ/m` to the representatives of least absolute value, gives the
-*logarithm* of `c`. Multiplying by `g` shifts the weight by `c g`, so modulo `m` the logarithm
-behaves like a derivative of the norm: `(γ - 1) L ≡ -Nm` when `c γ = 1`.
+Let $`\rho : \Gamma \to R` be a multiplicative map from a finite group to a ring, and write $`g` for
+$`\rho g`. For a homomorphism $`c : \Gamma \to \mathbb{Z}/m` and a weight
+$`f : \mathbb{Z}/m \to \mathbb{Z}`, the _weighted norm_ $`\sum_g f(c(g))\, g` is additive in $`f`.
+The constant weight $`1` gives the norm $`\operatorname{Nm} = \sum_g g`, and the weight
+{name (full := ZMod.valMinAbs)}`valMinAbs`, which lifts $`\mathbb{Z}/m` to the representatives of
+least absolute value, gives the _logarithm_ of $`c`. Multiplying by $`g` shifts the weight by
+$`c(g)`, so modulo $`m` the logarithm behaves like a derivative of the norm:
+$`(\gamma - 1) L \equiv -\operatorname{Nm}` when $`c \gamma = 1`.
 
-For a homomorphism `a : H → ℤ/m` on a subgroup `H`, the *coset derivative*
-`∂ = -(∑ h) B(valMinAbs) (∑ h⁻¹)`, with `h` running over representatives of `Γ / H` and `B` the
-weighted norm of `a` (or a multiple of it), is the first-order term at one auxiliary place. Its
-defining property is that `n ∂ (g - 1)` is congruent to a multiple of the norm `Nm`, where
-`∑ p⁻¹ Ψ p = n`.
+For a homomorphism $`a : H \to \mathbb{Z}/m` on a subgroup $`H`, the _coset derivative_
+$`\partial = -\left(\sum_h h\right) B(\operatorname{valMinAbs}) \left(\sum_h h^{-1}\right)`, with
+$`h` running over representatives of $`\Gamma / H` and $`B` the weighted norm of $`a` (or a multiple
+of it), is the first-order term at one auxiliary place. Its defining property is that
+$`n \partial (g - 1)` is congruent to a multiple of the norm $`\operatorname{Nm}`, where
+$`\sum_p p^{-1} \Psi p = n`.
 
-A congruence `a ≡ b` is an equality `σ a = σ b` after a ring map `σ`. A ring map is a *reduction
-modulo `m / k`* if it kills every `x` with `k x ∈ m R`.
+A congruence $`a \equiv b` is an equality $`\sigma a = \sigma b` after a ring map $`\sigma`. A ring
+map is a *reduction modulo $`m / k`* if it kills every $`x` with $`k x \in m R`.
 
 ## Main definitions
 
-* `TauCeti.IsReductionMod σ m k`: `σ` kills every `x` with `k x ∈ m R`.
-* `TauCeti.weightedNorm ρ c f`: the weighted norm `∑ f (c g) ρ g`.
-* `TauCeti.cosetNorm ρ H`, `TauCeti.cosetNormInv ρ H`: the sums of `ρ h` and of `ρ h⁻¹` over the
-  chosen representatives `h` of `Γ / H`.
-* `TauCeti.cosetDerivative ρ H B`: the coset derivative `-(∑ h) B(valMinAbs) (∑ h⁻¹)`.
+* {forward}`TauCeti.IsReductionMod` applied to σ, m and k: $`\sigma` kills every $`x` with
+  $`k x \in m R`.
+* {forward}`TauCeti.weightedNorm` applied to ρ, c and f: the weighted norm
+  $`\sum_g f(c(g))\, \rho(g)`.
+* {forward}`TauCeti.cosetNorm` applied to ρ and H, {forward}`TauCeti.cosetNormInv` applied to ρ and
+  H: the sums of $`\rho h` and of $`\rho h^{-1}` over the chosen representatives $`h` of
+  $`\Gamma / H`.
+* {forward}`TauCeti.cosetDerivative` applied to ρ, H and B: the coset derivative
+  $`-\left(\sum_h h\right) B(\operatorname{valMinAbs}) \left(\sum_h h^{-1}\right)`.
 
-The components in `H` of the products `g h` are the cocycle `QuotientGroup.outCocycle`, and the
-transfer is computed from it by `MonoidHom.transfer_eq_prod_out`.
+The components in $`H` of the products $`g h` are the cocycle {name}`QuotientGroup.outCocycle`, and
+the transfer is computed from it by {name}`MonoidHom.transfer_eq_prod_out`.
 
 ## Main results
 
-* `TauCeti.exists_isReductionMod`: if `R` has no `k`-torsion and `k μ = m`, there is a reduction
-  modulo `m / k` whose kernel lies in `μ R`.
-* `TauCeti.map_cosetNorm_mul_weightedNorm_mul_cosetNormInv`: `(∑ h) L(a) (∑ h⁻¹) ≡ L(Ver a)`,
-  where `Ver a` is the transfer of `a` to `Γ`.
-* `TauCeti.map_sub_one_mul_weightedNorm_valMinAbs`: `(γ - 1) L(c) ≡ -Nm` modulo `m` if `c γ = 1`.
-* `TauCeti.map_valMinAbs_eq_zero_of_shift`: an additive map on weights that kills all
-  differences `f (· - k) - f` kills the logarithm modulo `m / (2 k)`.
-* `TauCeti.exists_map_nsmul_mul_sub_one_eq_sum_mul`: `n ∂ (g - 1) ≡ Nm Z` with `L Z = 0`, for
-  every `L` that is right-invariant (`L g = L`) and kills `B 1`.
+* {forward}`TauCeti.exists_isReductionMod`: if $`R` has no $`k`-torsion and $`k \mu = m`, there is a
+  reduction modulo $`m / k` whose kernel lies in $`\mu R`.
+* {forward}`TauCeti.map_cosetNorm_mul_weightedNorm_mul_cosetNormInv`:
+  $`\left(\sum_h h\right) L(a) \left(\sum_h h^{-1}\right) \equiv L(\operatorname{Ver}(a))`, where
+  $`\operatorname{Ver}(a)` is the transfer of $`a` to $`\Gamma`.
+* {forward}`TauCeti.map_sub_one_mul_weightedNorm_valMinAbs`:
+  $`(\gamma - 1) L(c) \equiv -\operatorname{Nm}` modulo $`m` if $`c \gamma = 1`.
+* {forward}`TauCeti.map_valMinAbs_eq_zero_of_shift`: an additive map on weights that kills all
+  differences $`f (\cdot - k) - f` kills the logarithm modulo $`m / (2 k)`.
+* {forward}`TauCeti.exists_map_nsmul_mul_sub_one_eq_sum_mul`:
+  $`n \partial (g - 1) \equiv \operatorname{Nm} Z` with $`L Z = 0`, for every $`L` that is
+  right-invariant ($`L g = L`) and kills $`B(1)`.
 
 ## References
 
-The statements and their proofs are adapted from grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file `src/New/Congruences/FirstOrder/OnePrime.lean`
-(`New.Patching.IsReductionMod`, `New.Patching.exists_isReductionMod`, `New.Patching.weightedSum`,
-`New.Patching.cosetDerivative`, `New.Patching.map_cosetNorm_mul_weightedSum_mul_cosetNormInv`,
-`New.Patching.map_sub_one_mul_weightedSum_valMinAbs`,
-`New.Patching.map_valMinAbs_eq_zero_of_shift`,
-`New.Patching.exists_map_nsmul_mul_sub_one_eq_sum_mul`). The use of a logarithm on the tame
-inertia at an auxiliary prime as a first-order deformation goes back to Taylor and Wiles: R.
-Taylor and A. Wiles, *Ring-theoretic properties of certain Hecke algebras*, Ann. of Math. 141
-(1995).
+The statements and their proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic PBC), file src/New/Congruences/FirstOrder/OnePrime.lean (its
+IsReductionMod (here {forward}`TauCeti.IsReductionMod`), its version of
+{forward}`TauCeti.exists_isReductionMod`, its weightedSum (here {forward}`TauCeti.weightedNorm`),
+its cosetDerivative (here {forward}`TauCeti.cosetDerivative`), its version of
+{forward}`TauCeti.map_cosetNorm_mul_weightedNorm_mul_cosetNormInv`, its version of
+{forward}`TauCeti.map_sub_one_mul_weightedNorm_valMinAbs`, its version of
+{forward}`TauCeti.map_valMinAbs_eq_zero_of_shift`, its version of
+{forward}`TauCeti.exists_map_nsmul_mul_sub_one_eq_sum_mul`). The use of a logarithm on the tame
+inertia at an auxiliary prime as a first-order deformation goes back to Taylor and Wiles: R. Taylor
+and A. Wiles, _Ring-theoretic properties of certain Hecke algebras_, Ann. of Math. 141 (1995).
 -/
 
 public section
@@ -81,23 +95,23 @@ section Reduction
 
 variable {R S : Type*} [Ring R] [Ring S] {σ : R →+* S} {m k : ℕ}
 
-/-- A ring map `σ` is a *reduction modulo `m / k`* if it kills every `x` with `k x ∈ m R`. Then a
-congruence `a ≡ b` modulo `m / k` implies `σ a = σ b`; `exists_isReductionMod` gives a `σ` for
-which the converse holds. -/
+/-- A ring map {lean}`σ` is a _reduction modulo $`m / k`_ if it kills every $`x` with
+$`k x \in m R`. Then a congruence $`a \equiv b` modulo $`m / k` implies $`\sigma a = \sigma b`;
+{forward}`exists_isReductionMod` gives a {lean}`σ` for which the converse holds. -/
 def IsReductionMod (σ : R →+* S) (m k : ℕ) : Prop :=
   ∀ x y : R, k • x = m • y → σ x = 0
 
 theorem isReductionMod_iff : IsReductionMod σ m k ↔ ∀ x y : R, k • x = m • y → σ x = 0 :=
   Iff.rfl
 
-/-- A reduction modulo `m / k` kills `m`. -/
+/-- A reduction modulo $`m / k` kills {lean}`m`. -/
 theorem IsReductionMod.natCast_eq_zero (hσ : IsReductionMod σ m k) : (m : S) = 0 := by
   rw [← map_natCast σ]
   exact hσ m k (by rw [nsmul_eq_mul, nsmul_eq_mul, Nat.cast_comm])
 
-/-- Let `R` be an `O`-algebra that has no `k`-torsion, and let `μ ∈ O` satisfy `k μ = m`. There
-is a ring map `σ` on `R` that is a reduction modulo `m / k` (it kills `x` if `k x ∈ m R`) and
-whose kernel lies in `μ R`. -/
+/-- Let {lean}`R` be an {lean}`O`-algebra that has no {lean}`k`-torsion, and let $`\mu \in O`
+satisfy $`k \mu = m`. There is a ring map $`\sigma` on {lean}`R` that is a reduction modulo $`m / k`
+(it kills $`x` if $`k x \in m R`) and whose kernel lies in $`\mu R`. -/
 theorem exists_isReductionMod {O : Type*} {R : Type u} [CommRing O] [Ring R] [Algebra O R]
     {μ : O} (hμ : (k : O) * μ = (m : O)) (hk : IsSMulRegular R k) :
     ∃ (S : Type u) (_ : Ring S) (σ : R →+* S),
@@ -115,17 +129,19 @@ theorem exists_isReductionMod {O : Type*} {R : Type u} [CommRing O] [Ring R] [Al
     rw [hxy, ← Nat.cast_smul_eq_nsmul O m, ← Nat.cast_smul_eq_nsmul O k, smul_smul, hμ]
   exact Ideal.Quotient.eq_zero_iff_mem.2 ((mem_I x).2 ⟨y, hk k_smul⟩)
 
-/-- If `m = 0` in `S`, then only the weights modulo `m` matter: an additive map `B` on integer
-weights takes weights that are congruent modulo `m` to elements with the same image under `σ`. -/
+/-- If $`m = 0` in {lean}`S`, then only the weights modulo {lean}`m` matter: an additive map
+{lean}`B` on integer weights takes weights that are congruent modulo {lean}`m` to elements with the
+same image under {lean}`σ`. -/
 theorem map_eq_of_weights_modEq (hm : (m : S) = 0) {ι : Type*} (B : (ι → ℤ) →+ R)
     (f g : ι → ℤ) (h_congr : ∀ x : ι, (g x : ZMod m) = f x) : σ (B f) = σ (B g) := by
   choose d hd using fun x ↦ (intCast_eq_intCast_iff_dvd_sub (g x) (f x) m).1 (h_congr x)
   have h_sub : f = m • d + g := funext fun x ↦ by simp [← hd x]
   rw [h_sub, map_add, map_add, map_nsmul, map_nsmul, nsmul_eq_mul, hm, zero_mul, zero_add]
 
-/-- **Shift-invariant maps kill the logarithm.** Let `σ` be a reduction modulo `m / (2 k)`, that is,
-let it kill every `x` with `2 k x ∈ m R`. If an additive map `C` on weights `ℤ/m → ℤ` kills every `f
-(· - k) - f`, then `σ` kills its value at the weight `valMinAbs`. -/
+/-- *Shift-invariant maps kill the logarithm.* Let {lean}`σ` be a reduction modulo $`m / (2 k)`,
+that is, let it kill every $`x` with $`2 k x \in m R`. If an additive map {lean}`C` on weights
+$`\mathbb{Z}/m \to \mathbb{Z}` kills every $`f(\cdot - k) - f`, then {lean}`σ` kills its value at
+the weight {name}`valMinAbs`. -/
 theorem map_valMinAbs_eq_zero_of_shift (hσ : IsReductionMod σ m (2 * k))
     (C : (ZMod m → ℤ) →+ R) (hC : ∀ f : ZMod m → ℤ, C ((fun x : ZMod m ↦ f (x - k)) - f) = 0) :
     σ (C valMinAbs) = 0 := by
@@ -146,9 +162,10 @@ variable {Γ R S : Type*} [Group Γ] [Fintype Γ] [Ring R] [Ring S] {m : ℕ} (�
 
 section WeightedNorm
 
-/-- The weighted norm `∑ f (c g) ρ g` of a homomorphism `c : Γ → ℤ/m`, as an additive function
-of the weight `f : ℤ/m → ℤ`. The weight `1` gives the norm; the weight `valMinAbs`, which lifts
-`ℤ/m` to `ℤ`, gives the logarithm of `c`. -/
+/-- The weighted norm $`\sum_g f(c(g))\, \rho(g)` of a homomorphism $`c : \Gamma \to \mathbb{Z}/m`,
+as an additive function of the weight $`f : \mathbb{Z}/m \to \mathbb{Z}`. The weight $`1` gives the
+norm; the weight {name}`valMinAbs`, which lifts $`\mathbb{Z}/m` to $`\mathbb{Z}`, gives the
+logarithm of {lean}`c`. -/
 def weightedNorm (c : Γ →* Multiplicative (ZMod m)) : (ZMod m → ℤ) →+ R :=
   .mk' (fun f ↦ ∑ g : Γ, f (c g).toAdd • ρ g) (by simp [add_smul, sum_add_distrib])
 
@@ -156,14 +173,14 @@ theorem weightedNorm_apply (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m →
     weightedNorm ρ c f = ∑ g : Γ, f (c g).toAdd • ρ g :=
   (rfl)
 
-/-- The weighted norm at the constant weight `1` is the norm `∑ ρ g`. -/
+/-- The weighted norm at the constant weight $`1` is the norm {lean}`∑ g : Γ, ρ g`. -/
 @[simp]
 theorem weightedNorm_one (c : Γ →* Multiplicative (ZMod m)) :
     weightedNorm ρ c 1 = ∑ g : Γ, ρ g := by
   simp [weightedNorm_apply]
 
-/-- Left multiplication by `ρ g` shifts the weight of the weighted norm `∑ f (c h) ρ h` by
-`c g`. -/
+/-- Left multiplication by {lean}`ρ g` shifts the weight of the weighted norm
+$`\sum_h f(c(h))\, \rho(h)` by {lean}`c g`. -/
 theorem mul_weightedNorm (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → ℤ) (g : Γ) :
     ρ g * weightedNorm ρ c f = weightedNorm ρ c (fun x : ZMod m ↦ f (x - (c g).toAdd)) := by
   have shift (h : Γ) :
@@ -172,8 +189,8 @@ theorem mul_weightedNorm (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → �
   rw [weightedNorm_apply, weightedNorm_apply, mul_sum]
   exact Fintype.sum_equiv (.mulLeft g) _ _ shift
 
-/-- Right multiplication by `ρ g` shifts the weight of the weighted norm `∑ f (c h) ρ h` by
-`c g`. -/
+/-- Right multiplication by {lean}`ρ g` shifts the weight of the weighted norm
+$`\sum_h f(c(h))\, \rho(h)` by {lean}`c g`. -/
 theorem weightedNorm_mul (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → ℤ) (g : Γ) :
     weightedNorm ρ c f * ρ g = weightedNorm ρ c (fun x : ZMod m ↦ f (x - (c g).toAdd)) := by
   have shift (h : Γ) :
@@ -182,9 +199,10 @@ theorem weightedNorm_mul (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → �
   rw [weightedNorm_apply, weightedNorm_apply, sum_mul]
   exact Fintype.sum_equiv (.mulRight g) _ _ shift
 
-/-- **The logarithm is a derivative of the norm modulo `m`.** Let `σ : R → S` be a ring map with
-`m = 0` in `S`, and let `L = ∑ valMinAbs (c g) ρ g` be the logarithm of a homomorphism
-`c : Γ → ℤ/m` that sends `γ` to the generator `1`. Then `(ρ γ - 1) L ≡ -∑ ρ g`. -/
+/-- *The logarithm is a derivative of the norm modulo {lean}`m`.* Let $`\sigma : R \to S` be a ring
+map with $`m = 0` in {lean}`S`, and let $`L = \sum_g \operatorname{valMinAbs}(c(g))\, \rho(g)` be
+the logarithm of a homomorphism $`c : \Gamma \to \mathbb{Z}/m` that sends {lean}`γ` to the generator
+$`1`. Then $`(\rho(\gamma) - 1) L \equiv -\sum_g \rho(g)`. -/
 theorem map_sub_one_mul_weightedNorm_valMinAbs (hm : (m : S) = 0)
     (c : Γ →* Multiplicative (ZMod m)) {γ : Γ} (hγ : c γ = .ofAdd 1) :
     σ ((ρ γ - 1) * weightedNorm ρ c valMinAbs) = -σ (∑ g : Γ, ρ g) := by
@@ -199,18 +217,21 @@ end WeightedNorm
 section Cosets
 
 open scoped Classical in
-/-- The sum `∑ ρ h` over the fixed representatives `h` of `Γ / H`, namely the elements `η.out`
-that `Quotient.out` chooses in the cosets `η`. -/
+/-- The sum $`\sum_h \rho(h)` over the fixed representatives $`h` of $`\Gamma / H`, namely the
+elements $`\operatorname{out}(\eta)` that {name}`Quotient.out` chooses in the cosets $`\eta`. -/
 noncomputable def cosetNorm (H : Subgroup Γ) : R := ∑ η : Γ ⧸ H, ρ η.out
 
 open scoped Classical in
-/-- The sum `∑ ρ h⁻¹` over the fixed representatives `h` of `Γ / H`. A sum `∑ f p ρ p` over `H`,
-times this sum, is the sum over `Γ` in which `ρ (p h⁻¹)` has the weight `f p`. -/
+/-- The sum $`\sum_h \rho(h^{-1})` over the fixed representatives $`h` of $`\Gamma / H`. A sum
+$`\sum_p f(p)\, \rho(p)` over {lean}`H`, times this sum, is the sum over {lean}`Γ` in which
+$`\rho(p h^{-1})` has the weight $`f(p)`. -/
 noncomputable def cosetNormInv (H : Subgroup Γ) : R := ∑ η : Γ ⧸ H, ρ η.out⁻¹
 
-/-- The coset derivative `∂ = -(∑ ρ h) B(valMinAbs) (∑ ρ h⁻¹)` attached to an additive map `B` on
-weights `ℤ/m → ℤ`, where `h` runs over the fixed representatives of `Γ / H`. For the weighted norm
-`B` of a homomorphism `a : H → ℤ/m`, the middle factor is the logarithm of `a`. -/
+/-- The coset derivative
+$`\partial = -\left(\sum_h \rho(h)\right) B(\operatorname{valMinAbs}) \left(\sum_h \rho(h^{-1})\right)`
+attached to an additive map {lean}`B` on weights $`\mathbb{Z}/m \to \mathbb{Z}`, where $`h` runs
+over the fixed representatives of $`\Gamma / H`. For the weighted norm {lean}`B` of a homomorphism
+$`a : H \to \mathbb{Z}/m`, the middle factor is the logarithm of $`a`. -/
 noncomputable def cosetDerivative (H : Subgroup Γ) (B : (ZMod m → ℤ) →+ R) : R :=
   -(cosetNorm ρ H * B valMinAbs * cosetNormInv ρ H)
 
@@ -228,10 +249,12 @@ theorem cosetDerivative_def (H : Subgroup Γ) (B : (ZMod m → ℤ) →+ R) :
 
 variable {H : Subgroup Γ}
 
-/-- Let `h` run over the representatives `η.out` that `Quotient.out` chooses for the cosets
-`η ∈ Γ / H`, so that `cosetNorm ρ H = ∑ ρ h`. For a weight `f : H → ℤ` and a coset `q`, the
-product `(∑ ρ h) (∑_{p ∈ H} f p ρ p) ρ q.out⁻¹` is the sum over `g ∈ Γ` of `f p ρ g` with
-`p = outCocycle g q`, the element of `H` in the unique factorisation `g q.out = h p`. -/
+/-- Let $`h` run over the representatives $`\operatorname{out}(\eta)` that {name}`Quotient.out`
+chooses for the cosets $`\eta \in \Gamma / H`, so that {lean}`cosetNorm ρ H` = $`\sum_h \rho(h)`.
+For a weight $`f : H \to \mathbb{Z}` and a coset {lean}`q`, the product
+$`\left(\sum_h \rho(h)\right) \left(\sum_{p \in H} f(p)\, \rho(p)\right) \rho(\operatorname{out}(q)^{-1})`
+is the sum over $`g \in \Gamma` of $`f p \rho g` with $`p = \operatorname{outCocycle}(g, q)`, the
+element of {lean}`H` in the unique factorisation $`g \operatorname{out}(q) = h p`. -/
 theorem cosetNorm_mul_sum_mul_out_inv [Fintype H] (f : H → ℤ) (q : Γ ⧸ H) :
     cosetNorm ρ H * (∑ p : H, f p • ρ p) * ρ q.out⁻¹ =
       ∑ g : Γ, f (QuotientGroup.outCocycle g q) • ρ g := by
@@ -250,7 +273,7 @@ theorem cosetNorm_mul_sum_mul_out_inv [Fintype H] (f : H → ℤ) (q : Γ ⧸ H)
   rintro ⟨η, p⟩ -
   simp only [cocycle_eq, map_mul, mul_smul_comm, smul_mul_assoc]
 
-/-- The coset norm times the norm of `H` is the norm of `Γ`. -/
+/-- The coset norm times the norm of {lean}`H` is the norm of {lean}`Γ`. -/
 theorem cosetNorm_mul_norm [Fintype H] : cosetNorm ρ H * ∑ p : H, ρ p = ∑ g : Γ, ρ g := by
   -- Multiply the case `f = 1` of `cosetNorm_mul_sum_mul_out_inv` by `ρ q.out` on the right.
   let q : Γ ⧸ H := ↑(1 : Γ)
@@ -260,11 +283,13 @@ theorem cosetNorm_mul_norm [Fintype H] : cosetNorm ρ H * ∑ p : H, ρ p = ∑ 
   rw [h, sum_mul]
   exact Fintype.sum_equiv (.mulRight q.out) _ _ fun g ↦ (map_mul ρ g q.out).symm
 
-/-- **The coset norms carry a logarithm to the logarithm of its transfer.** Let `σ : R → S` be a
-ring map with `m = 0` in `S`. For a homomorphism `c` to `ℤ/m` let `L c = ∑ valMinAbs (c g) ρ g`
-be its logarithm. For `a : H → ℤ/m` on a subgroup `H`, the elements `(∑ ρ h) (L a) (∑ ρ h⁻¹)`
-and `L a.transfer` have the same image under `σ`, where `h` runs over the fixed representatives
-of `Γ / H` and `a.transfer` is the transfer of `a` from `H` to `Γ`. -/
+/-- *The coset norms carry a logarithm to the logarithm of its transfer.* Let $`\sigma : R \to S` be
+a ring map with $`m = 0` in {lean}`S`. For a homomorphism $`c` to $`\mathbb{Z}/m` let
+$`L(c) = \sum_g \operatorname{valMinAbs}(c(g))\, \rho(g)` be its logarithm. For
+$`a : H \to \mathbb{Z}/m` on a subgroup {lean}`H`, the elements
+$`\left(\sum_h \rho(h)\right) L(a) \left(\sum_h \rho(h^{-1})\right)` and $`L` of {lean}`a.transfer`
+have the same image under {lean}`σ`, where $`h` runs over the fixed representatives of $`\Gamma / H`
+and {lean}`a.transfer` is the transfer of {lean}`a` from {lean}`H` to {lean}`Γ`. -/
 theorem map_cosetNorm_mul_weightedNorm_mul_cosetNormInv [Fintype H] (hm : (m : S) = 0)
     (a : H →* Multiplicative (ZMod m)) :
     σ (cosetNorm ρ H * weightedNorm (ρ.comp H.subtype) a valMinAbs * cosetNormInv ρ H) =
@@ -285,12 +310,13 @@ theorem map_cosetNorm_mul_weightedNorm_mul_cosetNormInv [Fintype H] (hm : (m : S
         simp only [cosetNormInv_def, map_sum C, mul_sum, h_term]
     _ = σ (weightedNorm ρ a.transfer valMinAbs) := map_eq_of_weights_modEq hm C _ _ h_weights
 
-/-- Let `σ : R → S` be a ring map with `m = 0` in `S`, let `a : H → ℤ/m` be a homomorphism on a
-subgroup `H`, and let `B` be an additive map on weights `ℤ/m → ℤ` such that right multiplication
-by `ρ p` shifts the weight by `a p`, as for the weighted norm over `H` or a fixed left multiple of
-it. Then `B valMinAbs * (∑ ρ h⁻¹) * (ρ g - 1)` has the same image under `σ` as a right multiple
-`B 1 * Q` of the value of `B` at the constant weight `1`. Here `h` runs over the fixed
-representatives of `Γ / H`. -/
+/-- Let $`\sigma : R \to S` be a ring map with $`m = 0` in {lean}`S`, let $`a : H \to \mathbb{Z}/m`
+be a homomorphism on a subgroup {lean}`H`, and let {lean}`B` be an additive map on weights
+$`\mathbb{Z}/m \to \mathbb{Z}` such that right multiplication by $`\rho p` shifts the weight by
+$`a(p)`, as for the weighted norm over {lean}`H` or a fixed left multiple of it. Then
+$`B(\operatorname{valMinAbs}) \left(\sum_h \rho(h^{-1})\right) (\rho(g) - 1)` has the same image
+under {lean}`σ` as a right multiple $`B(1) \cdot Q` of the value of {lean}`B` at the constant weight
+$`1`. Here $`h` runs over the fixed representatives of $`\Gamma / H`. -/
 theorem exists_map_valMinAbs_mul_sub_one (hm : (m : S) = 0) (a : H →* Multiplicative (ZMod m))
     (B : (ZMod m → ℤ) →+ R)
     (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd))
@@ -326,13 +352,16 @@ theorem exists_map_valMinAbs_mul_sub_one (hm : (m : S) = 0) (a : H →* Multipli
     map_sum, map_sum]
   exact sum_congr rfl fun η _ ↦ term_congr η
 
-/-- **The coset derivative is a first-order deformation of the norm.** Let `σ : R → S` be a ring map
-with `m = 0` in `S`. Let `a : H → ℤ/m` be a homomorphism on a subgroup `H`, let `B` be an additive
-map on weights `ℤ/m → ℤ` such that right multiplication by `p ∈ H` shifts the weight by `a p`, and
-let `∂ = cosetDerivative ρ H B` be `-(∑ h) B(valMinAbs) (∑ h⁻¹)`, with `h` running over the fixed
-representatives of `Γ / H`. Let `H` fix `B 1` from the left, let `∑ p⁻¹ Ψ p = n` over `H`, and let
-`L g = L` for all `g` and `L (B 1) = 0`. If `R` has no `#H`-torsion, then `n ∂ (g - 1) ≡ Nm Z` for
-some `Z` with `L Z = 0`. -/
+/-- *The coset derivative is a first-order deformation of the norm.* Let $`\sigma : R \to S` be a
+ring map with $`m = 0` in {lean}`S`. Let $`a : H \to \mathbb{Z}/m` be a homomorphism on a subgroup
+{lean}`H`, let {lean}`B` be an additive map on weights $`\mathbb{Z}/m \to \mathbb{Z}` such that
+right multiplication by $`p \in H` shifts the weight by $`a(p)`, and let
+$`\partial = \operatorname{cosetDerivative}(\rho, H, B)` be
+$`-\left(\sum_h h\right) B(\operatorname{valMinAbs}) \left(\sum_h h^{-1}\right)`, with $`h` running
+over the fixed representatives of $`\Gamma / H`. Let {lean}`H` fix {lean}`B 1` from the left, let
+$`\sum_p p^{-1} \Psi p = n` over {lean}`H`, and let $`L g = L` for all {lean}`g` and $`L(B(1)) = 0`.
+If {lean}`R` has no {forward_lean}`#H`-torsion, then
+$`n \partial (g - 1) \equiv \operatorname{Nm} Z` for some $`Z` with $`L Z = 0`. -/
 theorem exists_map_nsmul_mul_sub_one_eq_sum_mul [Fintype H] (hm : (m : S) = 0)
     (a : H →* Multiplicative (ZMod m)) (B : (ZMod m → ℤ) →+ R)
     (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd))

@@ -7,54 +7,59 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.ForkCorner
 import TauCeti.RepresentationTheory.Quiver.Representation.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Independence of the type-`D` fork words
+# Independence of the type-$`D` fork words
 
-For the signless preprojective algebra `Π` of the `Dₙ` diagram numbered as in `CartanMatrix.D`,
-`n ≥ 3`, let `2` be the fork vertex, put `c = n - 3`, and let `x, y` be the two leaf backtracks at
-the fork. The reduced fork words `TauCeti.signlessPreprojectiveDForkWords` span the fork corner
-`e_2 Π e_2`. They are the unit,
-the words `x (x + y)^(t - 1)` and `y (x + y)^(t - 1)` for `1 ≤ t ≤ c`, and `x (x + y)^c`. This file
-proves that they are linearly independent over every field, characteristic two included. Hence
-they form a basis of the fork corner, and `dim e_2 Π e_2 = 2 n - 4`. These are the fork-corner
-coordinates for the Frobenius pairing of the type-`D` preprojective algebra.
+For the signless preprojective algebra $`\Pi` of the $`D_n` diagram numbered as in
+{name}`CartanMatrix.D`, $`n \ge 3`, let $`2` be the fork vertex, put $`c = n - 3`, and let $`x, y`
+be the two leaf backtracks at the fork. The reduced fork words
+{name}`TauCeti.signlessPreprojectiveDForkWords` span the fork corner $`e_2 \Pi e_2`. They are the
+unit, the words $`x (x + y)^{t - 1}` and $`y (x + y)^{t - 1}` for $`1 \le t \le c`, and
+$`x (x + y)^c`. This file proves that they are linearly independent over every field, characteristic
+two included. Hence they form a basis of the fork corner, and $`\dim e_2 \Pi e_2 = 2 n - 4`. These
+are the fork-corner coordinates for the Frobenius pairing of the type-$`D` preprojective algebra.
 
-Independence is detected by an explicit representation of `Π`. Every vertex carries the ambient
-coordinate space `(Bool × ℕ) →₀ k`. For `t > 0`, the coordinate `(true, t)` stands for the
-alternating word of `t` leaf backtracks whose leftmost factor is `x`, and `(false, t)` for the one
-whose leftmost factor is `y`. The coordinate `(true, 0)` is the empty word. The construction
-numbers the vertices in reverse, `i ↦ n - 1 - i`, so that the fork is `c`, the leaves are `c + 1`
-and `c + 2`, and the long arm is `0, …, c`. In this numbering, at the arm vertex
-`j ≤ c`, the fork-corner words of `D_{j+3}` are encoded in the finite subspace spanned by
-`(true, t)` for `t ≤ j + 1` and `(false, t)` for `1 ≤ t ≤ j`. The maps are defined on the whole
-ambient space, and the relations are checked there; only these finite subspaces carry the word
-interpretation. The longest `y`-word, of length `j + 1`, is minus the longest `x`-word in
-`D_{j+3}`, so it gets no coordinate of its own: the maps (through `bWord`) encode it as the vector
-`-(true, j + 1)`. This is a choice of encoding, not a relation in the ambient space, where
-`(false, j + 1)` and `(true, j + 1)` stay independent coordinates.
+Independence is detected by an explicit representation of $`\Pi`. Every vertex carries the ambient
+coordinate space $`(\mathrm{Bool} \times \mathbb{N}) \to_0 k`. For $`t > 0`, the coordinate
+{forward_lean}`(true, t)` stands for the alternating word of $`t` leaf backtracks whose leftmost
+factor is $`x`, and {forward_lean}`(false, t)` for the one whose leftmost factor is $`y`. The
+coordinate {lean}`(true, 0)` is the empty word. The construction numbers the vertices in reverse,
+$`i \mapsto n - 1 - i`, so that the fork is $`c`, the leaves are $`c + 1` and $`c + 2`, and the long
+arm is $`0, \ldots, c`. In this numbering, at the arm vertex $`j \le c`, the fork-corner words of
+$`D_{j+3}` are encoded in the finite subspace spanned by {forward_lean}`(true, t)` for
+$`t \le j + 1` and {forward_lean}`(false, t)` for $`1 \le t \le j`. The maps are defined on the
+whole ambient space, and the relations are checked there; only these finite subspaces carry the word
+interpretation. The longest $`y`-word, of length $`j + 1`, is minus the longest $`x`-word in
+$`D_{j+3}`, so it gets no coordinate of its own: the maps (through {forward}`TauCeti.bWord`) encode
+it as the vector $`-(\mathrm{true}, j + 1)`. This is a choice of encoding, not a relation in the
+ambient space, where {forward_lean}`(false, j + 1)` and {forward_lean}`(true, j + 1)` stay
+independent coordinates.
 
-The arrow from the fork to a leaf multiplies on the left by `x` or by `y`. The arrow back
+The arrow from the fork to a leaf multiplies on the left by $`x` or by $`y`. The arrow back
 projects onto the words with that leftmost factor. Along the arm, the arrow towards the fork
-multiplies by `x + y`, and the arrow away from it truncates, with alternating signs. With these
+multiplies by $`x + y`, and the arrow away from it truncates, with alternating signs. With these
 maps the signless relations hold. The fork words send the empty word at the fork to distinct
 basis vectors. Multiplication uses later-factor-first order. The construction parallels the grid
 representation of
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basis`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basis`.
 
 ## Main results
 
-* `TauCeti.linearIndependent_signlessPreprojectiveDForkWords`: the reduced fork words are
+* {forward}`TauCeti.linearIndependent_signlessPreprojectiveDForkWords`: the reduced fork words are
   linearly independent over every field.
-* `TauCeti.signlessPreprojectiveDForkBasis`: the basis of the fork corner by these words.
-* `TauCeti.finrank_cornerSubmodule_signlessPreprojective_D_fork`: the fork corner has dimension
-  `2 n - 4`.
+* {forward}`TauCeti.signlessPreprojectiveDForkBasis`: the basis of the fork corner by these words.
+* {forward}`TauCeti.finrank_cornerSubmodule_signlessPreprojective_D_fork`: the fork corner has
+  dimension {forward_lean}`2 * n - 4`.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the local relations.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius
   property.
 -/
 
@@ -75,35 +80,35 @@ words in the two leaf backtracks; at each arm vertex the fork-corner words are e
 finite subspace described in the module docstring. -/
 private abbrev ForkCoord (k : Type*) [Field k] := (Bool × ℕ) →₀ k
 
-/-- The word of length `t` with leftmost factor `y`, at the arm vertex `j`. The longest word
-`t = j + 1` is rewritten as minus the word with leftmost factor `x`. -/
+/-- The word of length {lean}`t` with leftmost factor $`y`, at the arm vertex {lean}`j`. The longest
+word $`t = j + 1` is rewritten as minus the word with leftmost factor $`x`. -/
 private noncomputable def bWord (j t : ℕ) : ForkCoord k :=
   if t ≤ j then Finsupp.single (false, t) 1 else -Finsupp.single (true, t) 1
 
-/-- Left multiplication by `x` on the fork-corner words of length at most `j + 1`. -/
+/-- Left multiplication by $`x` on the fork-corner words of length at most $`j + 1`. -/
 private noncomputable def xStep (j : ℕ) : Module.End k (ForkCoord k) :=
   Finsupp.linearCombination k fun w : Bool × ℕ =>
     if w.2 ≤ j ∧ (w.1 = true ↔ w.2 = 0) then Finsupp.single (true, w.2 + 1) 1 else 0
 
-/-- Left multiplication by `y` on the fork-corner words of length at most `j + 1`. -/
+/-- Left multiplication by $`y` on the fork-corner words of length at most $`j + 1`. -/
 private noncomputable def yStep (j : ℕ) : Module.End k (ForkCoord k) :=
   Finsupp.linearCombination k fun w : Bool × ℕ =>
     if w.1 = true ∧ w.2 ≤ j then bWord k j (w.2 + 1) else 0
 
-/-- Left multiplication by `x + y` on the fork-corner words of length at most `j + 1`. -/
+/-- Left multiplication by $`x + y` on the fork-corner words of length at most $`j + 1`. -/
 private noncomputable def sStep (j : ℕ) : Module.End k (ForkCoord k) := xStep k j + yStep k j
 
-/-- The projection onto the words with leftmost factor `x`, of length at most `j + 1`. -/
+/-- The projection onto the words with leftmost factor $`x`, of length at most $`j + 1`. -/
 private noncomputable def xProj (j : ℕ) : Module.End k (ForkCoord k) :=
   Finsupp.linearCombination k fun w : Bool × ℕ =>
     if w.1 = true ∧ 1 ≤ w.2 ∧ w.2 ≤ j + 1 then Finsupp.single w 1 else 0
 
-/-- The projection onto the words with leftmost factor `y`, of length at most `j + 1`. -/
+/-- The projection onto the words with leftmost factor $`y`, of length at most $`j + 1`. -/
 private noncomputable def yProj (j : ℕ) : Module.End k (ForkCoord k) :=
   Finsupp.linearCombination k fun w : Bool × ℕ =>
     if w.1 = false ∧ 1 ≤ w.2 ∧ w.2 ≤ j ∨ w = (true, j + 1) then Finsupp.single w 1 else 0
 
-/-- The truncation from the words at the arm vertex `j + 1` to those at the vertex `j`. -/
+/-- The truncation from the words at the arm vertex $`j + 1` to those at the vertex {lean}`j`. -/
 private noncomputable def truncStep (j : ℕ) : Module.End k (ForkCoord k) :=
   Finsupp.linearCombination k fun w : Bool × ℕ =>
     if w.1 = true ∧ w.2 ≤ j + 1 then Finsupp.single w 1
@@ -178,8 +183,8 @@ private theorem sStep_zero : sStep k 0 = 0 :=
     rw [sStep, LinearMap.add_apply, xStep_single, yStep_single, LinearMap.zero_apply]
     cases l <;> rcases t with _ | t <;> simp [bWord]
 
-/-- Multiplying by `x + y` after truncating to the vertex `j` is multiplying by `x + y`: the
-words killed by the truncation are killed by `x + y`. -/
+/-- Multiplying by $`x + y` after truncating to the vertex {lean}`j` is multiplying by $`x + y`: the
+words killed by the truncation are killed by $`x + y`. -/
 private theorem sStep_comp_truncStep (j : ℕ) : sStep k (j + 1) ∘ₗ truncStep k j = sStep k (j + 1) :=
   forkCoord_ext k fun l t => by
     rw [LinearMap.comp_apply]
@@ -195,8 +200,8 @@ private theorem sStep_comp_truncStep (j : ℕ) : sStep k (j + 1) ∘ₗ truncSte
     · cases l <;> simp [truncStep_single, sStep, xStep_single, yStep_single,
         show ¬t ≤ j + 1 by omega]
 
-/-- Truncating after multiplying by `x + y` at the vertex `j + 1` is multiplying by `x + y` at
-the vertex `j`. -/
+/-- Truncating after multiplying by $`x + y` at the vertex $`j + 1` is multiplying by $`x + y` at
+the vertex {lean}`j`. -/
 private theorem truncStep_comp_sStep (j : ℕ) : truncStep k j ∘ₗ sStep k (j + 1) = sStep k j :=
   forkCoord_ext k fun l t => by
     rw [LinearMap.comp_apply]
@@ -214,12 +219,12 @@ private theorem truncStep_comp_sStep (j : ℕ) : truncStep k j ∘ₗ sStep k (j
 
 /-! ### The detecting representation -/
 
-/-- The adjacency pattern of `Dₙ` with `c = n - 3`, on natural-number labels. -/
+/-- The adjacency pattern of $`D_n` with $`c = n - 3`, on natural-number labels. -/
 private def DAdj (c i j : ℕ) : Prop :=
   i = c ∧ j = c + 1 ∨ i = c + 1 ∧ j = c ∨ i = c ∧ j = c + 2 ∨ i = c + 2 ∧ j = c ∨
     i = j + 1 ∧ i ≤ c ∨ j = i + 1 ∧ j ≤ c
 
-/-- The action of the arrow `i → j` of the doubled `Dₙ` diagram, for `c = n - 3`. -/
+/-- The action of the arrow $`i \to j` of the doubled $`D_n` diagram, for $`c = n - 3`. -/
 private noncomputable def dStep (c i j : ℕ) : Module.End k (ForkCoord k) :=
   if i = c ∧ j = c + 1 then xStep k c
   else if i = c + 1 ∧ j = c then xProj k c
@@ -253,17 +258,17 @@ private theorem dStep_down {c j : ℕ} (h : j + 1 ≤ c) :
 private theorem dStep_up {c j : ℕ} (h : j + 1 ≤ c) : dStep k c j (j + 1) = sStep k (j + 1) := by
   unfold dStep; split_ifs <;> first | rfl | omega
 
-/-- The two leaf backtracks at the fork add up to multiplication by `x + y`. -/
+/-- The two leaf backtracks at the fork add up to multiplication by $`x + y`. -/
 private theorem xProj_comp_xStep_add_yProj_comp_yStep (j : ℕ) :
     xProj k j ∘ₗ xStep k j + yProj k j ∘ₗ yStep k j = sStep k j := by
   rw [xProj_comp_xStep, yProj_comp_yStep, sStep]
 
-/-- The backtrack from the arm vertex `j + 1` towards the fork and back. -/
+/-- The backtrack from the arm vertex $`j + 1` towards the fork and back. -/
 private theorem dStep_up_comp_down {c j : ℕ} (h : j + 1 ≤ c) :
     dStep k c j (j + 1) ∘ₗ dStep k c (j + 1) j = (-1 : k) ^ (c - j) • sStep k (j + 1) := by
   rw [dStep_down k h, dStep_up k h, LinearMap.comp_smul, sStep_comp_truncStep]
 
-/-- The backtrack from the arm vertex `j` away from the fork and back. -/
+/-- The backtrack from the arm vertex {lean}`j` away from the fork and back. -/
 private theorem dStep_down_comp_up {c j : ℕ} (h : j + 1 ≤ c) :
     dStep k c (j + 1) j ∘ₗ dStep k c j (j + 1) = (-1 : k) ^ (c - j) • sStep k j := by
   rw [dStep_down k h, dStep_up k h, LinearMap.smul_comp, truncStep_comp_sStep]
@@ -275,7 +280,7 @@ private theorem sum_range_dStep_eq_sum (c i : ℕ) (S : Finset ℕ) (hS : ∀ j 
   refine (Finset.sum_subset (fun j hj => Finset.mem_range.2 (hS j hj)) fun j hj hjS => ?_).symm
   rw [dStep_eq_zero k fun h => hjS (hout j (Finset.mem_range.1 hj) h), LinearMap.comp_zero]
 
-/-- The relation of the signless preprojective algebra holds at every vertex of `Dₙ`. -/
+/-- The relation of the signless preprojective algebra holds at every vertex of $`D_n`. -/
 private theorem sum_range_dStep_comp (c i : ℕ) (hi : i < c + 3) :
     ∑ j ∈ Finset.range (c + 3), dStep k c j i ∘ₗ dStep k c i j = 0 := by
   obtain hleaf | hc | hlt : c < i ∨ c = i ∨ i < c := by omega
@@ -321,15 +326,16 @@ local notation "e" => fun a : Fin (DynkinType.D n).rank => π (vertexIdempotent 
 
 private noncomputable local instance : DecidableEq Q := Classical.decEq _
 
-/-- The representation of the doubled `Dₙ` quiver detecting the fork words. -/
+/-- The representation of the doubled $`D_n` quiver detecting the fork words. -/
 private noncomputable def forkRep (n : ℕ) : QuiverRep k Q :=
   Paths.lift {
     obj := fun _ => ModuleCat.of k (ForkCoord k)
     map := fun {i j} _ => ModuleCat.ofHom (dStep k (n - 3)
       ((vertexEquiv DG).symm i).rev ((vertexEquiv DG).symm j).rev) }
 
-/-- `Paths.lift` assigns `ModuleCat.of k (ForkCoord k)` to every vertex. Thus its underlying
-`QuiverRep.vertexSpace` reduces to `ForkCoord k`; this equivalence records that identification. -/
+/-- {name}`Paths.lift` assigns {lean}`ModuleCat.of k (ForkCoord k)` to every vertex. Thus its
+underlying {name}`QuiverRep.vertexSpace` reduces to {lean}`ForkCoord k`; this equivalence records
+that identification. -/
 private noncomputable def forkVertexEquiv (i : Q) :
     ForkCoord k ≃ₗ[k] QuiverRep.vertexSpace k Q (forkRep k n) i :=
   LinearEquiv.refl k _
@@ -481,7 +487,7 @@ private theorem forkAction_turn_right (hn : 3 ≤ n) (x : ForkCoord k) :
   rwa [hrev, dStep_fork_right, dStep_right_fork, show yProj k (n - 3) (yStep k (n - 3) x) =
     yStep k (n - 3) x from LinearMap.congr_fun (yProj_comp_yStep k _) x] at h
 
-/-- The sum of the two leaf backtracks at the fork acts as `x + y`. -/
+/-- The sum of the two leaf backtracks at the fork acts as $`x + y`. -/
 private theorem forkAction_turn_add (hn : 3 ≤ n) (x : ForkCoord k) :
     forkAction k hn
         (signlessArrow k DG 1 2 * signlessArrow k DG 2 1 +
@@ -569,18 +575,18 @@ private theorem forkDetect_forkWords (hn : 3 ≤ n) (i : Option (Bool × Fin (n 
   · rw [signlessPreprojectiveDForkWords_inr, forkAction_branchWord]
     simp only [↓reduceIte, (xStep_yStep_sStep_pow k (n - 3) (n - 3) le_rfl).1, forkWordIndex]
 
-/-- The reduced fork words are linearly independent over every field. Here `x` and `y` are
+/-- The reduced fork words are linearly independent over every field. Here $`x` and $`y` are
 the backtracks from the fork into the two leaves. The words are the unit, the alternating
-words `x (x + y)^(t - 1)` and `y (x + y)^(t - 1)` for `t = 1, …, n - 3`, and the single word
-`x (x + y)^(n - 3)` of the longest length. -/
+words $`x (x + y)^{t - 1}` and $`y (x + y)^{t - 1}` for $`t = 1, \ldots, n - 3`, and the single word
+$`x (x + y)^{n - 3}` of the longest length. -/
 theorem linearIndependent_signlessPreprojectiveDForkWords (hn : 3 ≤ n) :
     LinearIndependent k (signlessPreprojectiveDForkWords k hn) := by
   apply LinearIndependent.of_comp (forkDetect k hn)
   simpa only [Function.comp_def, forkDetect_forkWords] using
     (Finsupp.linearIndependent_single_one k (Bool × ℕ)).comp _ (forkWordIndex_injective n)
 
-/-- The basis of the fork corner `e_2 Π e_2` of the signless preprojective algebra of `Dₙ`,
-where `2` is the fork vertex, consisting of the reduced fork words. -/
+/-- The basis of the fork corner $`e_2 \Pi e_2` of the signless preprojective algebra of $`D_n`,
+where $`2` is the fork vertex, consisting of the reduced fork words. -/
 noncomputable def signlessPreprojectiveDForkBasis (hn : 3 ≤ n) :
     Module.Basis (Option (Bool × Fin (n - 3)) ⊕ Unit) k
       (cornerSubmodule k (e (preprojectiveDForkVertex n hn)) (e (preprojectiveDForkVertex n hn))) :=
@@ -595,7 +601,8 @@ theorem coe_signlessPreprojectiveDForkBasis_apply (hn : 3 ≤ n)
   rw [signlessPreprojectiveDForkBasis, Module.Basis.map_apply, Module.Basis.span_apply]
   rfl
 
-/-- The fork corner of the signless preprojective algebra of `Dₙ` has dimension `2 n - 4`. -/
+/-- The fork corner of the signless preprojective algebra of $`D_n` has dimension
+{forward_lean}`2 * n - 4`. -/
 @[simp]
 theorem finrank_cornerSubmodule_signlessPreprojective_D_fork (hn : 3 ≤ n) :
     Module.finrank k

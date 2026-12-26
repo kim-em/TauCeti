@@ -12,6 +12,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Module.Support
 import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 import TauCeti.Algebra.Homology.HomologySequenceLemmas
 
+set_option doc.verso true
+
 /-!
 # Quasi-isomorphisms under the two zigzag braid tensor actions
 

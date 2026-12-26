@@ -6,29 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of linear-extension operator sums along intertwining maps and equivalences
 
-Given an intertwining map `p : ρ₁.IntertwiningMap ρ₂`, a linear map `q : W₁ →ₗ[F] W₂`, and finite
-families of maps `u₁ i : V₁ →ₗ[F] W₁`, `u₂ i : V₂ →ₗ[F] W₂` and operators `f₁ i`, `f₂ i`
-intertwined by `p` and `q`, this file proves the intertwining identity for finite operator sums
-`∑ i ∈ s, (u₁ i).baseChange B ∘ₗ β₁ i` and deduces equivalence of vanishing when `p` and `q` come
-from equivalences `eV : ρ₁.Equiv ρ₂` and `eW : W₁ ≃ₗ[F] W₂`.
+Given an intertwining map $`p` in {name}`Representation.IntertwiningMap` from $`\rho_1` to
+$`\rho_2`, a linear map $`q`, $`F`-linear from $`W_1` to $`W_2`, and finite families of maps
+$`u_1(i)`, $`F`-linear from $`V_1` to $`W_1`, $`u_2(i)`, $`F`-linear from $`V_2` to $`W_2` and
+operators $`f_1 i`, $`f_2 i` intertwined by $`p` and $`q`, this file proves the intertwining
+identity for finite operator sums
+$`\sum_{i \in s} \operatorname{baseChange}_B(u_1(i)) \circ \beta_1(i)` and deduces equivalence of
+vanishing when $`p` and $`q` come from equivalences $`eV` in {name}`Representation.Equiv` from
+$`\rho_1` to $`\rho_2` and $`eW`, an $`F`-linear equivalence from $`W_1` to $`W_2`.
 
 ## Main results
 
-* `Representation.baseChange_comp_sum_periodLinearExt`: `q.baseChange B` and
-  `p.toLinearMap.baseChange B` intertwine `∑ i ∈ s, (u₁ i).baseChange B ∘ₗ β₁ i` and
-  `∑ i ∈ s, (u₂ i).baseChange B ∘ₗ β₂ i`.
-* `Representation.sum_baseChange_comp_periodLinearExt_eq_zero_iff_of_equiv`: vanishing of
-  `∑ i ∈ s, (u₁ i).baseChange B ∘ₗ β₁ i` on `B ⊗[F] V₁` is equivalent to vanishing of
-  `∑ i ∈ s, (u₂ i).baseChange B ∘ₗ β₂ i` on `B ⊗[F] V₂`.
+* {forward}`Representation.baseChange_comp_sum_periodLinearExt`: {name}`LinearMap.baseChange` of
+  $`q` to $`B` and {name}`LinearMap.baseChange` of
+  {name}`Representation.IntertwiningMap.toLinearMap` of $`p` to $`B` intertwine
+  $`\sum_{i \in s} \operatorname{baseChange}_B(u_1(i)) \circ \beta_1(i)` and
+  $`\sum_{i \in s} \operatorname{baseChange}_B(u_2(i)) \circ \beta_2(i)`.
+* {forward}`Representation.sum_baseChange_comp_periodLinearExt_eq_zero_iff_of_equiv`: vanishing of
+  $`\sum_{i \in s} \operatorname{baseChange}_B(u_1(i)) \circ \beta_1(i)` on $`B \otimes_{F} V_1` is
+  equivalent to vanishing of $`\sum_{i \in s} \operatorname{baseChange}_B(u_2(i)) \circ \beta_2(i)`
+  on $`B \otimes_{F} V_2`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994),
-  Exp. VIII; O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223 (1994),
+  Exp. VIII; O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
 -/
 
 public section
@@ -44,10 +53,11 @@ variable {F G : Type*} (B E : Type*) {V₁ V₂ W₁ W₂ α : Type*} [Field F] 
   [MulSemiringAction G B] [SMulCommClass G F B] [CommSemiring E] [Algebra E B]
   [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- Base changes of an intertwining map `p : ρ₁.IntertwiningMap ρ₂` and a linear map
-`q : W₁ →ₗ[F] W₂` intertwine finite operator sums `∑ i ∈ s, (u₁ i).baseChange B ∘ₗ β₁ i` and
-`∑ i ∈ s, (u₂ i).baseChange B ∘ₗ β₂ i` whenever `p` and `q` intertwine `u₁ i` with `u₂ i` and
-`f₁ i` with `f₂ i`. -/
+/-- Base changes of an intertwining map {lean}`p : ρ₁.IntertwiningMap ρ₂` and a linear map
+{lean}`q : W₁ →ₗ[F] W₂` intertwine finite operator sums
+$`\sum_{i \in s} \operatorname{baseChange}_B(u_1(i)) \circ \beta_1(i)` and
+$`\sum_{i \in s} \operatorname{baseChange}_B(u_2(i)) \circ \beta_2(i)` whenever {lean}`p` and
+{lean}`q` intertwine $`u_1 i` with $`u_2 i` and $`f_1 i` with $`f_2 i`. -/
 theorem baseChange_comp_sum_periodLinearExt
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂}
     (p : ρ₁.IntertwiningMap ρ₂) (q : W₁ →ₗ[F] W₂)
@@ -96,9 +106,11 @@ theorem baseChange_comp_sum_periodLinearExt
             (p.toLinearMap.baseChange B x)) := by
           rw [hβ]; rfl
 
-/-- Transporting a vanishing relation for a finite sum `∑ i ∈ s, (u₁ i).baseChange B ∘ₗ β₁ i` of
-linear extensions along a representation equivalence `eV : ρ₁.Equiv ρ₂` and a linear equivalence
-`eW : W₁ ≃ₗ[F] W₂` intertwining `u₁ i` with `u₂ i` and `f₁ i` with `f₂ i`. -/
+/-- Transporting a vanishing relation for a finite sum
+$`\sum_{i \in s} \operatorname{baseChange}_B(u_1(i)) \circ \beta_1(i)` of linear extensions along a
+representation equivalence {lean}`eV : ρ₁.Equiv ρ₂` and a linear equivalence
+{lean}`eW : W₁ ≃ₗ[F] W₂` intertwining $`u_1 i` with $`u_2 i` and $`f_1 i` with $`f_2 i`.
+-/
 theorem sum_baseChange_comp_periodLinearExt_eq_zero_iff_of_equiv
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂}
     (eV : ρ₁.Equiv ρ₂) (eW : W₁ ≃ₗ[F] W₂)

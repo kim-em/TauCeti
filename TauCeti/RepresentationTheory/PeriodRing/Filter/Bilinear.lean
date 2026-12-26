@@ -9,46 +9,60 @@ public import TauCeti.RepresentationTheory.PeriodRing.Filter.Basic
 
 import TauCeti.LinearAlgebra.BilinearMap.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filter-based bilinear maps and tensor products of period-admissible representations
 
-For representations `ρ₁`, `ρ₂`, `ρ₃` of a monoid `G` over a field `F`, a commutative `F`-algebra
-`B` with a `G`-action by `F`-algebra endomorphisms, a subring `E` of `G`-invariant scalars, and a
-filter `l : Filter G`, a `G`-equivariant `F`-bilinear map `Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃` extends by
-scalars to a `B`-bilinear map on `B ⊗[F] Vᵢ` commuting with `periodAction B`, inducing an
-`E`-bilinear map on `periodInvariantsFilter B E l`. When `TensorProduct.lift Φ` is surjective,
-admissibility along `l` passes from `ρ₁` and `ρ₂` to `ρ₃`; in particular, admissibility along `l`
-is closed under tensor products. Moreover, the `B`-bilinear extension of `Φ` intertwines any
-`B`-linear endomorphisms agreeing with `φ ⊗ fᵢ` on `periodInvariantsFilter B E l`.
+For representations $`\rho_1`, $`\rho_2`, $`\rho_3` of a monoid $`G` over a field $`F`, a
+commutative $`F`-algebra $`B` with a $`G`-action by $`F`-algebra endomorphisms, a subring $`E` of
+$`G`-invariant scalars, and a filter $`l` on $`G`, a $`G`-equivariant $`F`-bilinear map
+$`\Phi \colon V_1 \to_{F} (V_2 \to_{F} V_3)` extends by scalars to a $`B`-bilinear map on
+$`B \otimes_{F} V_i` commuting with $`\operatorname{periodAction}(B)`, inducing an $`E`-bilinear
+map on $`\operatorname{periodInvariantsFilter}(B, E, l)`. When the induced linear map
+{name}`TensorProduct.lift` $`\Phi` is surjective,
+admissibility along $`l` passes from $`\rho_1` and $`\rho_2` to $`\rho_3`; in particular,
+admissibility along $`l` is closed under tensor products. Moreover, the $`B`-bilinear extension of
+$`\Phi` intertwines any $`B`-linear endomorphisms agreeing with $`\varphi \otimes f_i` on
+$`\operatorname{periodInvariantsFilter}(B, E, l)`.
 
 ## Main definitions and results
 
-* `Representation.liftBaseChange_mem_periodInvariantsFilter`: the `B`-bilinear scalar extension of
-  `Φ` preserves `periodInvariantsFilter B E l`.
-* `Representation.periodInvariantsFilter.bilinearMap` and `coe_bilinearMap`: the induced
-  `E`-bilinear map on `periodInvariantsFilter B E l` and its coercion to `B ⊗[F] V₃`.
-* `Representation.periodComparisonFilter_surjective_of_bilinear` and
-  `Representation.periodComparisonFilter_surjective_tprod`: closure of admissibility along `l`
-  under surjective `G`-equivariant bilinear maps and tensor products.
-* `Representation.liftBaseChange_compl₁₂_eq_compr₂_of_periodComparisonFilter_surjective`:
-  intertwining of `B`-linear extensions agreeing with `φ ⊗ fᵢ` on `periodInvariantsFilter B E l`.
+* {forward}`Representation.liftBaseChange_mem_periodInvariantsFilter`: the $`B`-bilinear scalar
+  extension of $`\Phi` preserves $`\operatorname{periodInvariantsFilter}(B, E, l)`.
+* {forward}`Representation.periodInvariantsFilter.bilinearMap` and
+  {forward (full := Representation.periodInvariantsFilter.coe_bilinearMap)}`coe_bilinearMap`: the
+  induced $`E`-bilinear map on $`\operatorname{periodInvariantsFilter}(B, E, l)` and its coercion to
+  $`B \otimes_{F} V_3`.
+* {forward}`Representation.periodComparisonFilter_surjective_of_bilinear` and
+  {forward}`Representation.periodComparisonFilter_surjective_tprod`: closure of admissibility along
+  $`l` under surjective $`G`-equivariant bilinear maps and tensor products.
+* {forward}`Representation.liftBaseChange_compl₁₂_eq_compr₂_of_periodComparisonFilter_surjective`:
+  intertwining of $`B`-linear extensions agreeing with $`\varphi \otimes f_i` on
+  $`\operatorname{periodInvariantsFilter}(B, E, l)`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994), Exp. III.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Ch. 5.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994), Exp. III.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Ch. 5.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicHodge/Crystalline/Basic.lean` (`New.Lift.baseChangePairing`) and
-`src/Lib/PadicHodge/Crystalline/Regularity.lean`
-(`New.Period.baseChangePairing_mem_fixedPeriods`, `New.Period.IsAdmissible.of_bilinear`,
-`New.Period.linearFrob_baseChangePairing`),
-in the `Representation.periodInvariantsFilter` and `Representation.periodComparisonFilter`
-framework.
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicHodge/Crystalline/Basic.lean][Basic] (the source's definition
+New.Lift.baseChangePairing) and [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity]
+([New.Period.baseChangePairing\_mem\_fixedPeriods][Regularity-574], the source's lemma that
+admissibility passes along bilinear maps, the source's lemma relating the linear Frobenius and
+the base-change pairing), in the {name}`Representation.periodInvariantsFilter` and
+{name}`Representation.periodComparisonFilter` framework.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Basic.lean
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
+[Regularity-574]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean#L574
 -/
 
 public section
@@ -64,8 +78,9 @@ variable {F G : Type*} (B E : Type*) {V₁ V₂ V₃ : Type*} [Field F] [Monoid 
   [AddCommGroup V₃] [Module F V₃]
   [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- The `B`-bilinear scalar extension of a `G`-equivariant `F`-bilinear map `Φ` preserves
-filter-based period invariants `periodInvariantsFilter B E l`. -/
+/-- The {lean}`B`-bilinear scalar extension of a {lean}`G`-equivariant {lean}`F`-bilinear map
+{lean}`Φ` preserves filter-based period invariants
+$`\operatorname{periodInvariantsFilter}(B, E, l)`. -/
 theorem liftBaseChange_mem_periodInvariantsFilter (l : Filter G)
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂} {ρ₃ : Representation F G V₃}
     (Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃) (hΦ : ∀ g v₁ v₂, Φ (ρ₁ g v₁) (ρ₂ g v₂) = ρ₃ g (Φ v₁ v₂))
@@ -78,8 +93,9 @@ theorem liftBaseChange_mem_periodInvariantsFilter (l : Filter G)
       ((ρ₂.mem_periodInvariantsFilter_iff l).mp hy)).mono fun g ⟨hgx, hgy⟩ ↦ by
       rw [← periodAction_liftBaseChange Φ hΦ g, hgx, hgy]
 
-/-- A `G`-equivariant `F`-bilinear map `Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃` induces an `E`-bilinear map on
-filter-based period invariants `periodInvariantsFilter B E l`. -/
+/-- A {lean}`G`-equivariant {lean}`F`-bilinear map {lean}`Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃` induces an
+{lean}`E`-bilinear map on filter-based period invariants
+$`\operatorname{periodInvariantsFilter}(B, E, l)`. -/
 noncomputable def periodInvariantsFilter.bilinearMap (l : Filter G)
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂} {ρ₃ : Representation F G V₃}
     (Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃) (hΦ : ∀ g v₁ v₂, Φ (ρ₁ g v₁) (ρ₂ g v₂) = ρ₃ g (Φ v₁ v₂)) :
@@ -92,8 +108,8 @@ noncomputable def periodInvariantsFilter.bilinearMap (l : Filter G)
     ⟨⟨_, liftBaseChange_mem_periodInvariantsFilter B E l Φ hΦ x.property y.property⟩, rfl⟩
 
 variable {B E} in
-/-- Evaluating `periodInvariantsFilter.bilinearMap` agrees with the `B`-bilinear extension of
-`Φ`. -/
+/-- Evaluating {name}`periodInvariantsFilter.bilinearMap` agrees with the {lean}`B`-bilinear
+extension of {lean}`Φ`. -/
 @[simp]
 theorem periodInvariantsFilter.coe_bilinearMap (l : Filter G)
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂} {ρ₃ : Representation F G V₃}
@@ -106,9 +122,10 @@ theorem periodInvariantsFilter.coe_bilinearMap (l : Filter G)
     (ρ₁.periodInvariantsFilter B E l).subtype (ρ₂.periodInvariantsFilter B E l).subtype
     (ρ₃.periodInvariantsFilter B E l).subtype Subtype.val_injective _ _ x y
 
-/-- If `ρ₁` and `ρ₂` have surjective `periodComparisonFilter B E l` and `Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃`
-is a `G`-equivariant bilinear map with `TensorProduct.lift Φ` surjective, then `ρ₃` has surjective
-`periodComparisonFilter B E l`. -/
+/-- If {lean}`ρ₁` and {lean}`ρ₂` have surjective $`\operatorname{periodComparisonFilter}(B, E, l)`
+and {lean}`Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃` is a {lean}`G`-equivariant bilinear map with
+{lean}`TensorProduct.lift Φ` surjective, then {lean}`ρ₃` has surjective
+$`\operatorname{periodComparisonFilter}(B, E, l)`. -/
 theorem periodComparisonFilter_surjective_of_bilinear (l : Filter G)
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂} {ρ₃ : Representation F G V₃}
     (Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃) (hΦ : ∀ g v₁ v₂, Φ (ρ₁ g v₁) (ρ₂ g v₂) = ρ₃ g (Φ v₁ v₂))
@@ -141,7 +158,7 @@ theorem periodComparisonFilter_surjective_of_bilinear (l : Filter G)
   exact LinearMap.surjective_of_one_tmul_mem_range (ρ₃.periodComparisonFilter B E l) fun v₃ ↦
     hmap₂_le (htop ▸ Submodule.mem_top)
 
-/-- Tensor products preserve surjectivity of `periodComparisonFilter B E l`. -/
+/-- Tensor products preserve surjectivity of $`\operatorname{periodComparisonFilter}(B, E, l)`. -/
 theorem periodComparisonFilter_surjective_tprod (l : Filter G)
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂}
     (h₁ : Function.Surjective (ρ₁.periodComparisonFilter B E l))
@@ -150,9 +167,11 @@ theorem periodComparisonFilter_surjective_tprod (l : Filter G)
   periodComparisonFilter_surjective_of_bilinear B E l (TensorProduct.mk F V₁ V₂) (fun _ _ _ ↦ rfl)
     (fun x ↦ ⟨x, by simp only [TensorProduct.lift_mk, LinearMap.id_coe, id_eq]⟩) h₁ h₂
 
-/-- The `B`-bilinear extension of a `G`-equivariant `F`-bilinear map `Φ` intertwining `f₁, f₂, f₃`
-intertwines any `B`-linear endomorphisms `β₁, β₂, β₃` agreeing with `φ ⊗ fᵢ` on
-`periodInvariantsFilter B E l`, provided `ρ₁` and `ρ₂` are admissible along `l`. -/
+/-- The {lean}`B`-bilinear extension of a {lean}`G`-equivariant {lean}`F`-bilinear map {lean}`Φ`
+intertwining $`f_1, f_2, f_3` intertwines any {lean}`B`-linear endomorphisms
+$`\beta_1, \beta_2, \beta_3` agreeing with $`\varphi \otimes f_i` on
+$`\operatorname{periodInvariantsFilter}(B, E, l)`, provided {lean}`ρ₁` and {lean}`ρ₂` are admissible
+along {lean}`l`. -/
 theorem liftBaseChange_compl₁₂_eq_compr₂_of_periodComparisonFilter_surjective (l : Filter G)
     {ρ₁ : Representation F G V₁} {ρ₂ : Representation F G V₂} {ρ₃ : Representation F G V₃}
     (Φ : V₁ →ₗ[F] V₂ →ₗ[F] V₃) (hΦ : ∀ g v₁ v₂, Φ (ρ₁ g v₁) (ρ₂ g v₂) = ρ₃ g (Φ v₁ v₂))

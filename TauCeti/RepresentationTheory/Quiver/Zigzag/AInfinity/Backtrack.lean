@@ -8,73 +8,84 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Formal
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Component
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Loop.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge-trivial quartic loop deformations of a zigzag algebra
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`). For two darts `d` and `e` with `d.fst = e.snd`, the
-**backtrack operation**
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`). For two darts $`d` and $`e` with
+$`\operatorname{fst}(d) = \operatorname{snd}(e)`, the *backtrack operation*
 
-```text
+```
 ψ_{d,e}(x₀, x₁, x₂) = a_d(x₀) a_e(x₁) a_{e.symm}(x₂) · d,
 ```
 
-with `a_d` the coordinate of the arrow of `d` in the vertex-arrow-volume basis, is a ternary
-operation of degree `-2`. On arrows it is nonzero only on the word `d, e, e.symm`, which it sends to
-`d`: the backtrack along `e` is removed. Its Hochschild coboundary
+with $`a_d` the coordinate of the arrow of $`d` in the vertex-arrow-volume basis, is a ternary
+operation of degree $`-2`. On arrows it is nonzero only on the word $`d, e, \operatorname{symm}(e)`,
+which it sends to $`d`: the backtrack along $`e` is removed. Its Hochschild coboundary
 
-```text
+```
 x₀ ψ(x₁, x₂, x₃) - ψ(x₀ x₁, x₂, x₃) + ψ(x₀, x₁ x₂, x₃) - ψ(x₀, x₁, x₂ x₃) + ψ(x₀, x₁, x₂) x₃
 ```
 
-is the sum of the loop operations `TauCeti.zigzagLoopOperation` of the closed walk
-`d.symm, d, e, e.symm` and of its rotation `d, e, e.symm, d.symm`
-(`TauCeti.zigzagBacktrackOperation_coboundary`). The proof is the telescoping of arrow coordinates
-used for the cocycle property of loop operations.
+is the sum of the loop operations {name}`TauCeti.zigzagLoopOperation` of the closed walk
+$`\operatorname{symm}(d), d, e, \operatorname{symm}(e)` and of its rotation
+$`d, e, \operatorname{symm}(e), \operatorname{symm}(d)`
+({forward}`TauCeti.zigzagBacktrackOperation_coboundary`). The proof is the telescoping of arrow
+coordinates used for the cocycle property of loop operations.
 
-Let `P` be a finite set of such pairs, with weights `a`, and suppose that no first dart of a pair is
-reverse to the first dart of another, so that the products of two values of the weighted
-backtrack cochain `ψ = ∑ a_p ψ_p` vanish. Then the loop deformation
-`TauCeti.zigzagLoopAInfinityAlgebra` whose coefficients are the weighted backtrack walks and their
-rotations is **gauge trivial**. The maps `f₁ = id`, `f₃ = ψ` and `fₙ = 0` otherwise are the
-components of an `A∞` morphism to the strict zigzag algebra (`TauCeti.zigzagBacktrackAInfinityHom`).
-Its morphism equations are `f₁ m₄ = δψ` in arity four, `m₂(f₃, f₃) = 0` in arity six, and trivial
-otherwise, since `ψ` vanishes on the volume classes in which `m₄` takes its values. The linear part
-is the identity, so the morphism is an `A∞` isomorphism and the deformation is formal.
+Let $`P` be a finite set of such pairs, with weights $`a`, and suppose that no first dart of a pair
+is reverse to the first dart of another, so that the products of two values of the weighted
+backtrack cochain $`\psi = \sum a_p \psi_p` vanish. Then the loop deformation
+{name}`TauCeti.zigzagLoopAInfinityAlgebra` whose coefficients are the weighted backtrack walks and
+their rotations is *gauge trivial*. The maps $`f_1 = id`, $`f_3 = \psi` and $`f_n = 0` otherwise are
+the components of an $`A_\infty` morphism to the strict zigzag algebra
+({forward}`TauCeti.zigzagBacktrackAInfinityHom`). Its morphism equations are $`f_1 m_4 = \delta\psi`
+in arity four, $`m_2(f_3, f_3) = 0` in arity six, and trivial otherwise, since $`\psi` vanishes on
+the volume classes in which $`m_4` takes its values. The linear part is the identity, so the
+morphism is an $`A_\infty` isomorphism and the deformation is formal.
 
 The signs are those of Tau Ceti's Keller/Getzler--Jones conventions, in which the arity-four
-morphism equation carries no relative sign between the two outer terms of `δψ`. Liu--Wang's quartic
-operation for affine `D₄`, with equal values on the four rotations of its walk, is an instance;
-see `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`.
+morphism equation carries no relative sign between the two outer terms of $`\delta\psi`. Liu--Wang's
+quartic operation for affine $`D_4`, with equal values on the four rotations of its walk, is an
+instance; see {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`.
 
 ## Main definitions
 
-* `TauCeti.zigzagBacktrackOperation`: the backtrack operation of two darts.
-* `TauCeti.zigzagBacktrackWalk`: the closed walk `d.symm, d, e, e.symm`.
-* `TauCeti.zigzagBacktrackCochain`: a weighted sum of backtrack operations.
-* `TauCeti.zigzagBacktrackCoefficients`: the coefficients of the corresponding loop deformation.
-* `TauCeti.zigzagBacktrackTaylor`: the suspension of the backtrack cochain.
-* `TauCeti.zigzagBacktrackAInfinityHom`: the `A∞` isomorphism to the strict zigzag algebra.
+* {forward}`TauCeti.zigzagBacktrackOperation`: the backtrack operation of two darts.
+* {forward}`TauCeti.zigzagBacktrackWalk`: the closed walk
+  $`\operatorname{symm}(d), d, e, \operatorname{symm}(e)`.
+* {forward}`TauCeti.zigzagBacktrackCochain`: a weighted sum of backtrack operations.
+* {forward}`TauCeti.zigzagBacktrackCoefficients`: the coefficients of the corresponding loop
+  deformation.
+* {forward}`TauCeti.zigzagBacktrackTaylor`: the suspension of the backtrack cochain.
+* {forward}`TauCeti.zigzagBacktrackAInfinityHom`: the $`A_\infty` isomorphism to the strict zigzag
+  algebra.
 
 ## Main results
 
-* `TauCeti.zigzagBacktrackOperation_coboundary` and `TauCeti.zigzagBacktrackCochain_coboundary`:
-  the quartic operation is the Hochschild coboundary of the backtrack cochain.
-* `TauCeti.taylor_zigzagBacktrackAInfinityHom`,
-  `TauCeti.component_three_zigzagBacktrackAInfinityHom` and
-  `TauCeti.component_zigzagBacktrackAInfinityHom_of_ne`: the Taylor map of the backtrack
+* {forward}`TauCeti.zigzagBacktrackOperation_coboundary` and
+  {forward}`TauCeti.zigzagBacktrackCochain_coboundary`: the quartic operation is the Hochschild
+  coboundary of the backtrack cochain.
+* {forward}`TauCeti.taylor_zigzagBacktrackAInfinityHom`,
+  {forward}`TauCeti.component_three_zigzagBacktrackAInfinityHom` and
+  {forward}`TauCeti.component_zigzagBacktrackAInfinityHom_of_ne`: the Taylor map of the backtrack
   isomorphism, its arity-three component, the backtrack cochain, and the vanishing of its
   components outside arities one and three.
-* `TauCeti.isIso_zigzagBacktrackAInfinityHom` and
-  `TauCeti.isFormal_zigzagLoopAInfinityAlgebra_zigzagBacktrackCoefficients`: the loop deformation
-  with backtrack coefficients is `A∞` isomorphic to the strict zigzag algebra, hence formal.
+* {forward}`TauCeti.isIso_zigzagBacktrackAInfinityHom` and
+  {forward}`TauCeti.isFormal_zigzagLoopAInfinityAlgebra_zigzagBacktrackCoefficients`: the loop
+  deformation with backtrack coefficients is $`A_\infty` isomorphic to the strict zigzag algebra,
+  hence formal.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.4, for `A∞` morphisms.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.4, for $`A_\infty`
+  morphisms.
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   Section 4 and Example 4.7.
 -/
 
@@ -94,8 +105,9 @@ section
 
 variable [Finite V] (hns : ∀ i : V, ∃ j, G.Adj i j)
 
-/-- The **backtrack operation** of two darts `d` and `e`: the product of the `d`-, `e`- and
-`e.symm`-arrow coordinates of its three inputs, times the arrow of `d`. -/
+/-- The *backtrack operation* of two darts {lean}`d` and {lean}`e`: the product of the {lean}`d`-,
+{lean}`e`- and {lean}`e.symm`-arrow coordinates of its three inputs, times the arrow of {lean}`d`.
+-/
 noncomputable def zigzagBacktrackOperation (d e : G.Dart) :
     MultilinearMap (RingHom.id k) (fun _ : Fin 3 ↦ nonisolatedZigzagQuotient k G)
       (nonisolatedZigzagQuotient k G) :=
@@ -115,28 +127,29 @@ theorem zigzagBacktrackOperation_apply (d e : G.Dart) (x : Fin 3 → nonisolated
 
 end
 
-/-- The closed walk `d.symm, d, e, e.symm` in product order: read from the last entry it goes
-back and forth along `e` and then along `d`, so it is closed when `d.fst = e.snd`. -/
+/-- The closed walk $`\operatorname{symm}(d), d, e, \operatorname{symm}(e)` in product order: read
+from the last entry it goes back and forth along {lean}`e` and then along {lean}`d`, so it is closed
+when {lean}`d.fst = e.snd`. -/
 def zigzagBacktrackWalk (d e : G.Dart) : Fin 4 → G.Dart :=
   ![d.symm, d, e, e.symm]
 
-/-- The backtrack walk lists `d.symm`, `d`, `e` and `e.symm`. -/
+/-- The backtrack walk lists {lean}`d.symm`, {lean}`d`, {lean}`e` and {lean}`e.symm`. -/
 theorem zigzagBacktrackWalk_def (d e : G.Dart) :
     zigzagBacktrackWalk G d e = ![d.symm, d, e, e.symm] := by
   rw [zigzagBacktrackWalk]
 
 variable {G}
 
-/-- Every rotation of the backtrack walk of `d` and `e` is closed, read in product order, when `d`
-starts where `e` ends. -/
+/-- Every rotation of the backtrack walk of {lean}`d` and {lean}`e` is closed, read in product
+order, when {lean}`d` starts where {lean}`e` ends. -/
 theorem zigzagBacktrackWalk_fst_eq_snd {d e : G.Dart} (h : d.fst = e.snd) (j i : Fin 4) :
     (zigzagBacktrackWalk G d e (i + j)).fst = (zigzagBacktrackWalk G d e (i + 1 + j)).snd := by
   fin_cases i <;> fin_cases j <;> simp [zigzagBacktrackWalk, h]
 
 variable [Finite V] (hns : ∀ i : V, ∃ j, G.Adj i j) in
-/-- **The core coboundary identity.** When `d.fst = e.snd`, the Hochschild coboundary of the
-backtrack operation of `d` and `e` is the sum of the loop operations of the backtrack walk and of
-its rotation by one step. -/
+/-- *The core coboundary identity.* When {lean}`d.fst = e.snd`, the Hochschild coboundary of the
+backtrack operation of {lean}`d` and {lean}`e` is the sum of the loop operations of the backtrack
+walk and of its rotation by one step. -/
 theorem zigzagBacktrackOperation_coboundary {d e : G.Dart} (h : d.fst = e.snd)
     (x₀ x₁ x₂ x₃ : nonisolatedZigzagQuotient k G) :
     x₀ * zigzagBacktrackOperation k G hns d e ![x₁, x₂, x₃] -
@@ -163,8 +176,8 @@ section
 variable {k} [Finite V] (hns : ∀ i : V, ∃ j, G.Adj i j)
   (P : Finset (G.Dart × G.Dart)) (a : G.Dart × G.Dart → k)
 
-/-- The **backtrack cochain** of a finite set `P` of pairs of darts with weights `a`: the sum of the
-backtrack operations of the pairs in `P`, weighted by `a`. -/
+/-- The *backtrack cochain* of a finite set {lean}`P` of pairs of darts with weights {lean}`a`: the
+sum of the backtrack operations of the pairs in {lean}`P`, weighted by {lean}`a`. -/
 noncomputable def zigzagBacktrackCochain :
     MultilinearMap (RingHom.id k) (fun _ : Fin 3 ↦ nonisolatedZigzagQuotient k G)
       (nonisolatedZigzagQuotient k G) :=
@@ -186,14 +199,14 @@ section
 
 variable {k} (P : Finset (G.Dart × G.Dart)) (a : G.Dart × G.Dart → k)
 
-/-- The coefficients of the loop operations of the backtrack walks of the pairs in `P` and of their
-rotations by one step, weighted by `a`. -/
+/-- The coefficients of the loop operations of the backtrack walks of the pairs in {lean}`P` and of
+their rotations by one step, weighted by {lean}`a`. -/
 noncomputable def zigzagBacktrackCoefficients : (Fin 4 → G.Dart) →₀ k :=
   ∑ p ∈ P, (Finsupp.single (zigzagBacktrackWalk G p.1 p.2) (a p) +
     Finsupp.single (fun i ↦ zigzagBacktrackWalk G p.1 p.2 (i + 1)) (a p))
 
-/-- The backtrack coefficients are the sum, over the pairs in `P`, of the single coefficients of the
-backtrack walk and of its rotation by one step. -/
+/-- The backtrack coefficients are the sum, over the pairs in {lean}`P`, of the single coefficients
+of the backtrack walk and of its rotation by one step. -/
 theorem zigzagBacktrackCoefficients_def :
     zigzagBacktrackCoefficients P a =
       ∑ p ∈ P, (Finsupp.single (zigzagBacktrackWalk G p.1 p.2) (a p) +
@@ -238,7 +251,7 @@ theorem zigzagLoopAInfinityAlgebra_zigzagBacktrackCoefficients_m_four
     zigzagBacktrackCoefficients, map_sum]
   simp [smul_add]
 
-/-- **The coboundary of the backtrack cochain** is the quartic operation of the loop deformation
+/-- *The coboundary of the backtrack cochain* is the quartic operation of the loop deformation
 with backtrack coefficients. -/
 theorem zigzagBacktrackCochain_coboundary (hP : ∀ p ∈ P, p.1.fst = p.2.snd)
     (x₀ x₁ x₂ x₃ : nonisolatedZigzagQuotient k G) :
@@ -267,7 +280,7 @@ theorem zigzagBacktrackCochain_eq_zero_of_mem (x : Fin 3 → nonisolatedZigzagQu
   have h (d : G.Dart) := zigzagBasis_coord_dart_eq_zero_of_mem_zigzagIntegerGrade k G hns d hm hx
   fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] at h <;> simp [h]
 
-/-- The backtrack cochain has degree `-2` for the path-length grading. -/
+/-- The backtrack cochain has degree $`-2` for the path-length grading. -/
 theorem isHomogeneous_zigzagBacktrackCochain :
     MultilinearMap.IsHomogeneous (zigzagBacktrackCochain hns P a)
       (fun _ ↦ zigzagIntegerGrade k G) (zigzagIntegerGrade k G) (-2) := by
@@ -283,8 +296,8 @@ theorem isHomogeneous_zigzagBacktrackCochain :
     rw [zigzagBacktrackCochain_eq_zero_of_mem hns a x j hj (hx j)]
     exact Submodule.zero_mem _
 
-/-- Products of values of the backtrack cochain vanish when no pair in `P` has a first dart reverse
-to the first dart of another. -/
+/-- Products of values of the backtrack cochain vanish when no pair in {lean}`P` has a first dart
+reverse to the first dart of another. -/
 theorem zigzagBacktrackCochain_mul_zigzagBacktrackCochain_eq_zero
     (hP' : ∀ p ∈ P, ∀ q ∈ P, q.1 ≠ p.1.symm) (x y : Fin 3 → nonisolatedZigzagQuotient k G) :
     zigzagBacktrackCochain hns P a x * zigzagBacktrackCochain hns P a y = 0 := by
@@ -325,9 +338,9 @@ private theorem zigzagBacktrackCochain_koszulTwist_one_two
       -zigzagBacktrackCochain hns P a ![x, y, z] := by
   simp [zigzagBasis_coord_koszulTwist h𝒢]
 
-/-- **The coboundary identity with suspension signs**: the form of
-`TauCeti.zigzagBacktrackCochain_coboundary` met in the arity-four component equation, where the
-Koszul twists of the suspension appear. -/
+/-- *The coboundary identity with suspension signs*: the form of
+{name}`TauCeti.zigzagBacktrackCochain_coboundary` met in the arity-four component equation, where
+the Koszul twists of the suspension appear. -/
 private theorem zigzagBacktrackCochain_coboundary_koszulTwist (hP : ∀ p ∈ P, p.1.fst = p.2.snd)
     (hmul : ∀ x y, 𝒢.koszulTwist 1 (x * y) = 𝒢.koszulTwist 1 x * 𝒢.koszulTwist 1 y)
     (x₀ x₁ x₂ x₃ : nonisolatedZigzagQuotient k G) :
@@ -367,7 +380,7 @@ end Twist
 
 end Family
 
-/-! ### The `A∞` isomorphism -/
+/-! ### The $`A_\infty` isomorphism -/
 
 section AInfinity
 
@@ -392,7 +405,7 @@ private theorem backtrackOps_eq_zero {n : ℕ} (h : n ≠ 3) : backtrackOps hns 
   | 0, _ | 1, _ | 2, _ | _ + 4, _ => rfl
 
 variable (P) in
-/-- The **backtrack Taylor map**: the suspension of the backtrack cochain, concentrated on words of
+/-- The *backtrack Taylor map*: the suspension of the backtrack cochain, concentrated on words of
 length three. Together with the projection onto single letters it is the Taylor map of the
 backtrack isomorphism. -/
 noncomputable def zigzagBacktrackTaylor : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k]
@@ -566,21 +579,21 @@ private theorem taylor_zigzagLoopAInfinityAlgebra_subword_four_mem {n : ℕ}
   · rw [subword_eq_zero_of_lt_add k x (by omega), map_zero]
     exact zero_mem _
 
-/-- The Taylor map `letter + φ` on a block of length other than one and three. -/
+/-- The Taylor map {forward_lean}`letter + φ` on a block of length other than one and three. -/
 private theorem letter_add_zigzagBacktrackTaylor_subword_of_ne {n : ℕ}
     (x : Fin n → nonisolatedZigzagQuotient k G) (s b : ℕ) (h₁ : b ≠ 1) (h₃ : b ≠ 3) :
     (letter k _ + zigzagBacktrackTaylor hns P a : _ →ₗ[k] _) (subword k x s b) = 0 := by
   rw [LinearMap.add_apply, letter_subword_of_ne_one k _ x s h₁,
     zigzagBacktrackTaylor_subword_of_ne hns a x s b h₃, add_zero]
 
-/-- The Taylor map `letter + φ` on a block of length one. -/
+/-- The Taylor map {forward_lean}`letter + φ` on a block of length one. -/
 private theorem letter_add_zigzagBacktrackTaylor_subword_one {n : ℕ}
     (x : Fin n → nonisolatedZigzagQuotient k G) (s : ℕ) (h : s < n) :
     (letter k _ + zigzagBacktrackTaylor hns P a : _ →ₗ[k] _) (subword k x s 1) = x ⟨s, h⟩ := by
   rw [LinearMap.add_apply, zigzagBacktrackTaylor_subword_of_ne hns a x s 1 (by norm_num),
     subword_one k _ x h, letter_ofLetter, add_zero]
 
-/-- The Taylor map `letter + φ` on a block of length three. -/
+/-- The Taylor map {forward_lean}`letter + φ` on a block of length three. -/
 private theorem letter_add_zigzagBacktrackTaylor_subword_three {n : ℕ}
     (x : Fin n → nonisolatedZigzagQuotient k G) (s : ℕ) (h : s + 3 ≤ n) :
     (letter k _ + zigzagBacktrackTaylor hns P a : _ →ₗ[k] _) (subword k x s 3) =
@@ -722,9 +735,9 @@ private theorem backtrack_component_two (x : Fin 2 → nonisolatedZigzagQuotient
   norm_num
 
 include hP hP' in
-/-- **The component equation of the backtrack isomorphism**: the Taylor map `letter + φ`, for `φ`
-the backtrack Taylor map, intertwines the loop deformation with backtrack coefficients and the
-strict zigzag algebra. -/
+/-- *The component equation of the backtrack isomorphism*: the Taylor map
+{forward_lean}`letter + φ`, for $`\varphi` the backtrack Taylor map, intertwines the loop
+deformation with backtrack coefficients and the strict zigzag algebra. -/
 private theorem taylor_comp_coalgHom_zigzagBacktrackTaylor :
     (zigzagStrictAInfinityAlgebra k hns).taylor ∘ₗ
         coalgHom k (letter k _ + zigzagBacktrackTaylor hns P a) =
@@ -786,10 +799,10 @@ theorem isHomogeneous_zigzagBacktrackTaylor :
     rw [map_smul]
     exact Submodule.smul_mem _ r hu
 
-/-- **The backtrack isomorphism**: the `A∞` morphism from the loop deformation with backtrack
+/-- *The backtrack isomorphism*: the $`A_\infty` morphism from the loop deformation with backtrack
 coefficients to the strict zigzag algebra whose Taylor map is the projection onto single letters
-plus the backtrack Taylor map. In unsuspended terms its components are `f₁ = id`, `f₃` the
-backtrack cochain, and `fₙ = 0` otherwise. -/
+plus the backtrack Taylor map. In unsuspended terms its components are $`f_1 = id`, $`f_3` the
+backtrack cochain, and $`f_n = 0` otherwise. -/
 noncomputable def zigzagBacktrackAInfinityHom :
     AInfinityHom (zigzagLoopAInfinityAlgebra hns (zigzagBacktrackCoefficients P a)
         (fst_eq_snd_of_mem_support_zigzagBacktrackCoefficients a hP))
@@ -849,15 +862,15 @@ theorem component_zigzagBacktrackAInfinityHom_of_ne {n : ℕ} (h₁ : n ≠ 1) (
     LinearMap.add_apply, letter_of_of_ne_one k _ (Subtype.coe_ne_coe.mp h₁), zero_add,
     zigzagBacktrackTaylor_of_tprod_of_ne hns a hn h₃, _root_.zero_apply]
 
-/-- **The backtrack isomorphism is an `A∞` isomorphism.** -/
+/-- *The backtrack isomorphism is an $`A_\infty` isomorphism.* -/
 theorem isIso_zigzagBacktrackAInfinityHom : (zigzagBacktrackAInfinityHom hns a hP hP').IsIso :=
   AInfinityHom.isIso_of_linearPart_bijective _ (by
     rw [linearPart_zigzagBacktrackAInfinityHom]
     exact Function.bijective_id)
 
 include hP' in
-/-- **The loop deformation with backtrack coefficients is formal**: it is `A∞` isomorphic to the
-strict zigzag algebra, which has no operation besides the product. -/
+/-- *The loop deformation with backtrack coefficients is formal*: it is $`A_\infty` isomorphic to
+the strict zigzag algebra, which has no operation besides the product. -/
 theorem isFormal_zigzagLoopAInfinityAlgebra_zigzagBacktrackCoefficients :
     (zigzagLoopAInfinityAlgebra hns (zigzagBacktrackCoefficients P a)
       (fst_eq_snd_of_mem_support_zigzagBacktrackCoefficients a hP)).IsFormal :=

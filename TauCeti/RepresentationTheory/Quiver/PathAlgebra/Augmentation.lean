@@ -8,18 +8,20 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.PathsInto
 public import TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient
 
+set_option doc.verso true
+
 /-!
 # Vertex augmentation kernels of relation quotients
 
-For a relation ideal contained in the arrow ideal, the trivial-path coefficients descend to
-an augmentation onto the product of the coefficient rings at the vertices. In the right vertex
-projective `e_v A`, the kernel of this augmentation is exactly the image of the incoming-arrow
-map `(z_b) ↦ ∑ b z_b`. This is the augmentation endpoint of vertex projective resolutions.
+For a relation ideal contained in the arrow ideal, the trivial-path coefficients descend to an
+augmentation onto the product of the coefficient rings at the vertices. In the right vertex
+projective $`e_v A`, the kernel of this augmentation is exactly the image of the incoming-arrow map
+$`(z_b) \mapsto \sum_b b\, z_b`. This is the augmentation endpoint of vertex projective resolutions.
 No admissibility, acyclicity, or field hypothesis is needed.
 
 The last-arrow decomposition reuses the homogeneous path decomposition in
-`TauCeti.RepresentationTheory.Quiver.PathAlgebra.PathsInto`. Multiplication is later-factor-first,
-so `b z_b` ends at the target of `b`.
+{module}`TauCeti.RepresentationTheory.Quiver.PathAlgebra.PathsInto`. Multiplication is
+later-factor-first, so $`b z_b` ends at the target of $`b`.
 
 ## References
 
@@ -67,7 +69,7 @@ theorem quotientTrivialCoeff_eq_zero_iff_exists_eq_sum
     simp only [map_sum, map_mul, quotientTrivialCoeff_mk, trivialCoeff_ofArrow, zero_mul,
       Finset.sum_const_zero]
 
-/-- Only the coordinate at `v` can be nonzero in the augmentation of `e_v A`. -/
+/-- Only the coordinate at {lean}`v` can be nonzero in the augmentation of $`e_v A`. -/
 theorem quotientTrivialCoeff_eq_single_of_vertexIdempotent_mul [DecidableEq Q]
     (hI : I ≤ arrowIdeal k Q) (v : Q) {x : pathAlgebra k Q ⧸ I}
     (hx : Ideal.Quotient.mk I (vertexIdempotent k v) * x = x) :
@@ -81,7 +83,7 @@ theorem quotientTrivialCoeff_eq_single_of_vertexIdempotent_mul [DecidableEq Q]
   · have hi' := congrFun h i
     simpa [Pi.single_eq_of_ne hi] using hi'.symm
 
-/-- The augmentation kernel in `e_v A` can be tested using its single vertex coordinate. -/
+/-- The augmentation kernel in $`e_v A` can be tested using its single vertex coordinate. -/
 theorem quotientTrivialCoeff_apply_eq_zero_iff_exists_eq_sum
     [Fintype Q] (hI : I ≤ arrowIdeal k Q) (v : Q) [∀ i : Q, Fintype (i ⟶ v)]
     {x : pathAlgebra k Q ⧸ I}

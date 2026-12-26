@@ -22,54 +22,58 @@ import Mathlib.Algebra.Module.ZMod
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariants of a representation whose elements have `p`-power order in characteristic `p`
+# Invariants of a representation whose elements have $`p`-power order in characteristic $`p`
 
-Over a semiring `k` of characteristic `p`, a representation `ρ` of a finite monoid on a
-nonzero module, in which every `ρ g` has order a power of `p`, always has a nonzero fixed
-vector: `Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one`. No finiteness or
-dimension hypothesis on the module is needed, and `k` may be infinite or noncommutative. Over a
-commutative ring, `Representation.invariants_ne_bot_of_forall_pow_eq_one` states this for a group
-using the invariant submodule. Over a field and for a group this is the modular counterpart of
-`Representation.IsIrreducible.invariants_eq_bot`, which
-says that a nontrivial irreducible representation has no nonzero invariant vector; together they
-say that such a representation is irreducible only if it is the trivial representation on a line.
-Equivalently: over a field of characteristic `p`, the trivial module is the only irreducible
-module of a finite `p`-group. That corollary is
-`Representation.IsIrreducible.eq_trivial_of_forall_pow_expChar_pow_eq_one` in
-`TauCeti/RepresentationTheory/Unipotent/PowerOrder.lean`, stated for a finite-dimensional
-representation of any group; an irreducible representation of a finite group is
-finite-dimensional (Mathlib's instance on `ρ.asModule`, read back on `V` along `ρ.asModuleEquiv`).
+Over a semiring $`k` of characteristic $`p`, a representation $`\rho` of a finite monoid on a
+nonzero module, in which every $`\rho g` has order a power of $`p`, always has a nonzero fixed
+vector: {forward}`Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one`. No finiteness
+or dimension hypothesis on the module is needed, and $`k` may be infinite or noncommutative. Over a
+commutative ring, {forward}`Representation.invariants_ne_bot_of_forall_pow_eq_one` states this for a
+group using the invariant submodule. Over a field and for a group this is the modular counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Invariants")}`Representation.IsIrreducible.invariants_eq_bot`,
+which says that a nontrivial irreducible representation has no nonzero invariant vector; together
+they say that such a representation is irreducible only if it is the trivial representation on a
+line. Equivalently: over a field of characteristic $`p`, the trivial module is the only irreducible
+module of a finite $`p`-group. That corollary is
+{name (scope := "TauCeti.RepresentationTheory.Unipotent.PowerOrder")}`Representation.IsIrreducible.eq_trivial_of_forall_pow_expChar_pow_eq_one`
+in {module -checked}`TauCeti.RepresentationTheory.Unipotent.PowerOrder`, stated for a
+finite-dimensional representation of any group; an irreducible representation of a finite group is
+finite-dimensional (Mathlib's instance on {name}`Representation.asModule` of $`\rho`, read back on
+$`V` along {name}`Representation.asModuleEquiv`).
 
-A finite normal `p`-subgroup of an arbitrary group acts trivially on every irreducible
-representation in characteristic `p`: its nonzero invariant subspace is stable under the
+A finite normal $`p`-subgroup of an arbitrary group acts trivially on every irreducible
+representation in characteristic $`p`: its nonzero invariant subspace is stable under the
 whole group and must be the entire representation. This reduces the classification of simple
 representations to the quotient by such a subgroup.
 
 The fixed-vector statements assume the acting monoid is finite. For an infinite
 group, the analogous statement is Kolchin's theorem, which fixes a vector of a
-*finite-dimensional* vector space under a group of unipotent operators. The normal-subgroup
+_finite-dimensional_ vector space under a group of unipotent operators. The normal-subgroup
 corollary here requires finiteness only of the subgroup.
 
 ## Main results
 
-* `Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one`: **a representation of a
-  finite monoid over a semiring of characteristic `p`, whose elements act with `p`-power order,
-  has a nonzero fixed vector**, with `Representation.invariants_ne_bot_of_forall_pow_eq_one` its
-  invariant-submodule form over a commutative ring.
-* `Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`: a finite normal `p`-subgroup
-  acts trivially on an irreducible representation in characteristic `p`, with
-  `IsPGroup.of_smul_eq_self_of_isSimpleModule` its form for simple group-algebra modules and
-  `IsPGroup.isTrivial_ofModule'_comp_subtype` its form as a trivial representation read off a
-  simple module.
+* {forward}`Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one`: *a representation of
+  a finite monoid over a semiring of characteristic $`p`, whose elements act with $`p`-power order,
+  has a nonzero fixed vector*, with {forward}`Representation.invariants_ne_bot_of_forall_pow_eq_one`
+  its invariant-submodule form over a commutative ring.
+* {forward}`Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`: a finite normal $`p`-subgroup
+  acts trivially on an irreducible representation in characteristic $`p`, with
+  {forward}`IsPGroup.of_smul_eq_self_of_isSimpleModule` its form for simple group-algebra modules
+  and {forward}`IsPGroup.isTrivial_ofModule'_comp_subtype` its form as a trivial representation read
+  off a simple module.
 
 ## References
 
-The statement is classical: over a field of characteristic `p` the group algebra of a finite
-`p`-group is a local ring, so the trivial module is its only irreducible module. Textbook accounts
-are in J. L. Alperin, *Local Representation Theory*, Cambridge University Press (1986), and
-P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016).
+The statement is classical: over a field of characteristic $`p` the group algebra of a finite
+$`p`-group is a local ring, so the trivial module is its only irreducible module. Textbook accounts
+are in J. L. Alperin, _Local Representation Theory_, Cambridge University Press (1986), and
+P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016).
 -/
 
 public section
@@ -83,9 +87,9 @@ section Semiring
 variable {k : Type u} {G : Type v} {V : Type w} [Semiring k] [Monoid G]
   [AddCommMonoid V] [Module k V] (p : ℕ) [Fact p.Prime]
 
-/-- The `ZMod p`-span of the orbit of a nonzero vector is a finite invariant set whose cardinality
-`p` divides. It is delivered as a set because only its cardinality, its zero element and its
-invariance are used downstream. -/
+/-- The {lean}`ZMod p`-span of the orbit of a nonzero vector is a finite invariant set whose
+cardinality {lean}`p` divides. It is delivered as a set because only its cardinality, its zero
+element and its invariance are used downstream. -/
 private theorem exists_finite_stable_set [CharP k p] [Finite G] (ρ : Representation k G V)
     {v : V} (hv : v ≠ 0) :
     ∃ A : Set V, A.Finite ∧ (0 : V) ∈ A ∧ v ∈ A ∧ p ∣ Nat.card A ∧
@@ -122,8 +126,9 @@ private theorem exists_finite_stable_set [CharP k p] [Finite G] (ρ : Representa
     exact Submodule.subset_span ⟨g * h, by simp⟩
   exact hle hx
 
-/-- A monoid acting with `p`-power orders on a finite invariant set whose cardinality `p` divides
-fixes a nonzero vector, because the zero vector is a fixed point it cannot be alone. -/
+/-- A monoid acting with {lean}`p`-power orders on a finite invariant set whose cardinality
+{lean}`p` divides fixes a nonzero vector, because the zero vector is a fixed point it cannot be
+alone. -/
 private theorem exists_ne_zero_fixed_vector_of_stable (ρ : Representation k G V)
     (hρ : ∀ g : G, ∃ n : ℕ, ρ g ^ p ^ n = 1) {A : Set V} (hAfin : A.Finite) (hA0 : (0 : V) ∈ A)
     (hpA : p ∣ Nat.card A) (hstab : ∀ g : G, ∀ x ∈ A, ρ g x ∈ A) :
@@ -170,9 +175,10 @@ private theorem exists_ne_zero_fixed_vector_of_stable (ρ : Representation k G V
   -- the element of the image named by `g` acts as `ρ g`, again by the definition of the action
   exact congrArg Subtype.val (hb ⟨φ g, g, rfl⟩)
 
-/-- **A representation of a finite monoid in which every element acts with `p`-power order, over a
-semiring of characteristic `p`, has a nonzero fixed vector.** Neither finite generation nor finite
-dimensionality of the module is assumed, and `k` may be infinite or noncommutative. -/
+/-- *A representation of a finite monoid in which every element acts with {lean}`p`-power order,
+over a semiring of characteristic {lean}`p`, has a nonzero fixed vector.* Neither finite generation
+nor finite dimensionality of the module is assumed, and {lean}`k` may be infinite or noncommutative.
+-/
 theorem exists_ne_zero_apply_eq_self_of_forall_pow_eq_one [CharP k p] [Finite G] [Nontrivial V]
     (ρ : Representation k G V) (hρ : ∀ g : G, ∃ n : ℕ, ρ g ^ p ^ n = 1) :
     ∃ v : V, v ≠ 0 ∧ ∀ g : G, ρ g v = v := by
@@ -188,9 +194,9 @@ variable {k : Type u} {G : Type v} {V : Type w} [CommRing k] [Group G]
   [AddCommGroup V] [Module k V] (p : ℕ) [Fact p.Prime]
 
 /-- The invariant-submodule form of
-`Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one` over a commutative ring:
-a representation of a finite group acting with `p`-power orders in characteristic `p` has a
-nonzero invariant vector. No finiteness hypothesis on the module is assumed. -/
+{name}`Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one` over a commutative ring: a
+representation of a finite group acting with {lean}`p`-power orders in characteristic {lean}`p` has
+a nonzero invariant vector. No finiteness hypothesis on the module is assumed. -/
 theorem invariants_ne_bot_of_forall_pow_eq_one [CharP k p] [Finite G] [Nontrivial V]
     (ρ : Representation k G V) (hρ : ∀ g : G, ∃ n : ℕ, ρ g ^ p ^ n = 1) :
     ρ.invariants ≠ ⊥ := by
@@ -204,8 +210,8 @@ section NormalSubgroup
 variable {k : Type u} {G : Type v} {V : Type w} [Field k] [Group G]
   [AddCommGroup V] [Module k V] (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- A finite normal `p`-subgroup acts trivially on every irreducible representation in
-characteristic `p`. The ambient group and the representation need not be finite. -/
+/-- A finite normal {lean}`p`-subgroup acts trivially on every irreducible representation in
+characteristic {lean}`p`. The ambient group and the representation need not be finite. -/
 theorem IsIrreducible.comp_eq_trivial_of_isPGroup {ρ : Representation k G V}
     (hρ : ρ.IsIrreducible) (N : Subgroup G) [N.Normal] [Finite N]
     (hN : IsPGroup p N) : ρ.comp N.subtype = trivial k N V := by
@@ -235,9 +241,10 @@ open scoped MonoidAlgebra
 
 variable {k : Type*} {G : Type*} [Field k] [Group G] {p : ℕ} [Fact p.Prime] [CharP k p]
 
-/-- **A finite normal `p`-subgroup acts trivially on every simple `k[G]`-module** in
-characteristic `p`: the module form of `Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`.
-The ambient group and the module need not be finite. -/
+/-- *A finite normal {lean}`p`-subgroup acts trivially on every simple $`k[G]`-module* in
+characteristic {lean}`p`: the module form of
+{name}`Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`. The ambient group and the module
+need not be finite. -/
 theorem of_smul_eq_self_of_isSimpleModule {N : Subgroup G} [N.Normal] [Finite N]
     (hN : IsPGroup p N) (M : Type*) [AddCommGroup M] [Module k[G] M] [IsSimpleModule k[G] M]
     {n : G} (hn : n ∈ N) (m : M) : MonoidAlgebra.of k G n • m = m := by
@@ -247,10 +254,10 @@ theorem of_smul_eq_self_of_isSimpleModule {N : Subgroup G} [N.Normal] [Finite N]
     ((TauCeti.Representation.isIrreducible_ofModule'_iff (k := k) (G := G) M).2 inferInstance) N hN
   simpa using LinearMap.congr_fun (congrArg (· ⟨n, hn⟩) h) m
 
-/-- **A finite normal `p`-subgroup acts trivially on a simple module.** Let `Q` be a finite
-normal `p`-subgroup of `G` and let `S` be a simple `k[G]`-module over a field `k` of
-characteristic `p`. Then the restriction of the representation read off `S` to `Q` is
-trivial. -/
+/-- *A finite normal {lean}`p`-subgroup acts trivially on a simple module.* Let {lean}`Q` be a
+finite normal {lean}`p`-subgroup of {lean}`G` and let {lean}`S` be a simple $`k[G]`-module over a
+field {lean}`k` of characteristic {lean}`p`. Then the restriction of the representation read off
+{lean}`S` to {lean}`Q` is trivial. -/
 theorem isTrivial_ofModule'_comp_subtype {Q : Subgroup G} (hQ : IsPGroup p Q) [Q.Normal]
     [Finite Q] (S : Type*) [AddCommGroup S] [Module k S] [Module k[G] S]
     [IsScalarTower k k[G] S] [IsSimpleModule k[G] S] :

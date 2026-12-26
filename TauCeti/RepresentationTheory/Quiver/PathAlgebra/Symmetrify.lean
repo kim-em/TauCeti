@@ -7,42 +7,47 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map
 public import TauCeti.RepresentationTheory.Quiver.Symmetrify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path algebra of a quiver as a retract of the doubled path algebra
 
-The doubled quiver `Quiver.Symmetrify Q` contains `Q` through the prefunctor `Quiver.Symmetrify.of`,
-which is the identity on vertices, so `TauCeti.PathAlgebra.mapAlgHom` includes the path algebra
-`kQ` in the doubled path algebra `kQ^sym` (the path algebra of `Quiver.Symmetrify Q`). This file
-constructs an algebra homomorphism in the other direction,
+The doubled quiver {forward_lean}`Quiver.Symmetrify Q` contains $`Q` through the prefunctor
+{name}`Quiver.Symmetrify.of`, which is the identity on vertices, so
+{name}`TauCeti.PathAlgebra.mapAlgHom` includes the path algebra $`kQ` in the doubled path algebra
+$`kQ^{\mathrm{sym}}` (the path algebra of {forward_lean}`Quiver.Symmetrify Q`). This file constructs
+an algebra homomorphism in the other direction,
 
-```text
+```
 kQ^sym → kQ,
 ```
 
-which fixes the vertex idempotents and the arrows of `Q` and sends every formal reverse to zero: a
-path of the doubled quiver goes to itself when it uses only arrows of `Q`, and to zero as soon as
-it uses a formal reverse. It is a retraction of the inclusion, so `kQ` is a quotient algebra of
-`kQ^sym`.
+which fixes the vertex idempotents and the arrows of $`Q` and sends every formal reverse to zero: a
+path of the doubled quiver goes to itself when it uses only arrows of $`Q`, and to zero as soon as
+it uses a formal reverse. It is a retraction of the inclusion, so $`kQ` is a quotient algebra of
+$`kQ^{\mathrm{sym}}`.
 
 Its use is that it kills every product in which a formal reverse occurs, such as the two backtracks
-`a a*` and `a* a` of an arrow; this is what lets it descend to quotients of `kQ^sym` by relations
-built from such products, notably the preprojective algebra.
+$`a a^*` and $`a^* a` of an arrow; this is what lets it descend to quotients of $`kQ^{\mathrm{sym}}`
+by relations built from such products, notably the preprojective algebra.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.symmetrifyRetraction`: the algebra homomorphism `kQ^sym →ₐ[k] kQ` killing the
-  formal reverses.
+* {forward}`TauCeti.PathAlgebra.symmetrifyRetraction`: the algebra homomorphism from
+  $`kQ^{\mathrm{sym}}` to $`kQ` over $`k` killing the formal reverses.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.symmetrifyRetraction_vertexIdempotent`,
-  `TauCeti.PathAlgebra.symmetrifyRetraction_ofArrow_of` and
-  `TauCeti.PathAlgebra.symmetrifyRetraction_ofArrow_reverse_of`: its values on the generators.
-* `TauCeti.PathAlgebra.symmetrifyRetraction_comp_mapAlgHom_of`: **it is a retraction** of the
-  inclusion `kQ →ₐ[k] kQ^sym`, which is therefore injective
-  (`TauCeti.PathAlgebra.mapAlgHom_of_injective`), while the retraction is surjective
-  (`TauCeti.PathAlgebra.symmetrifyRetraction_surjective`).
+* {forward}`TauCeti.PathAlgebra.symmetrifyRetraction_vertexIdempotent`,
+  {forward}`TauCeti.PathAlgebra.symmetrifyRetraction_ofArrow_of` and
+  {forward}`TauCeti.PathAlgebra.symmetrifyRetraction_ofArrow_reverse_of`: its values on the
+  generators.
+* {forward}`TauCeti.PathAlgebra.symmetrifyRetraction_comp_mapAlgHom_of`: *it is a retraction* of the
+  inclusion of $`k`-algebras from $`kQ` to $`kQ^{\mathrm{sym}}`, which is therefore injective
+  ({forward}`TauCeti.PathAlgebra.mapAlgHom_of_injective`), while the retraction is surjective
+  ({forward}`TauCeti.PathAlgebra.symmetrifyRetraction_surjective`).
 -/
 
 public section
@@ -59,8 +64,8 @@ section Retraction
 
 variable (k : Type w) {Q : Type u} [CommSemiring k] [Quiver.{v} Q]
 
-/-- The image in `kQ` of a path of the doubled quiver: the path itself when it uses only arrows of
-`Q`, and zero once it uses a formal reverse. -/
+/-- The image in $`kQ` of a path of the doubled quiver: the path itself when it uses only arrows of
+{lean}`Q`, and zero once it uses a formal reverse. -/
 private noncomputable def retractPath :
     {a b : Symmetrify Q} → Path a b → pathAlgebra k Q
   | a, _, .nil => vertexIdempotent (Q := Q) k a
@@ -104,7 +109,7 @@ private theorem retractPath_comp {a b c : Symmetrify Q} (p : Path a b) (q : Path
     · rw [Path.comp_cons, retractPath, retractPath, Sum.elim_inl, Sum.elim_inl, mul_assoc, ih]
     · rw [Path.comp_cons, retractPath, retractPath, Sum.elim_inr, Sum.elim_inr, zero_mul]
 
-/-- A path of `Q`, viewed in the doubled quiver, goes back to itself. -/
+/-- A path of {lean}`Q`, viewed in the doubled quiver, goes back to itself. -/
 private theorem retractPath_mapPath {a b : Q} (p : Path a b) :
     retractPath k (Symmetrify.of.mapPath p) = ofPath ⟨a, b, p⟩ := by
   induction p with
@@ -128,9 +133,11 @@ private theorem retractPath_hone :
   refine (Finset.sum_congr rfl fun v _ => ?_).trans (one_def (k := k) (Q := Q)).symm
   rw [retractPath]
 
-/-- The algebra homomorphism `kQ^sym →ₐ[k] kQ` from the path algebra of the doubled quiver to the
-path algebra of `Q` which fixes the vertex idempotents and the arrows of `Q` and kills every formal
-reverse. A doubled path goes to itself when it uses only arrows of `Q`, and to zero otherwise. -/
+/-- The algebra homomorphism
+{lean}`pathAlgebra k (Symmetrify Q) →ₐ[k] pathAlgebra k Q`
+from the path algebra of the doubled quiver to the path algebra of {lean}`Q` which fixes the
+vertex idempotents and the arrows of {lean}`Q` and kills every formal reverse. A doubled path goes
+to itself when it uses only arrows of {lean}`Q`, and to zero otherwise. -/
 noncomputable def symmetrifyRetraction : pathAlgebra k (Symmetrify Q) →ₐ[k] pathAlgebra k Q :=
   liftAlgHom k (fun x => retractPath k x.2.2) (retractPath_comp k)
     (retractPath_hzero k) (retractPath_hone k)
@@ -145,7 +152,7 @@ theorem symmetrifyRetraction_vertexIdempotent (v : Q) :
 -- The two arrow equations below are not `simp` lemmas: `TauCeti.PathAlgebra.ofArrow_eq_ofPath`
 -- already rewrites their left-hand sides, and `simp` computes them through
 -- `TauCeti.PathAlgebra.symmetrifyRetraction_ofPath_mapTotalPath_of` and the path basis instead.
-/-- The retraction fixes every arrow of `Q`. -/
+/-- The retraction fixes every arrow of {lean}`Q`. -/
 theorem symmetrifyRetraction_ofArrow_of {a b : Q} (f : a ⟶ b) :
     symmetrifyRetraction k (ofArrow (Symmetrify.of.map f)) = ofArrow f := by
   rw [ofArrow_eq_ofPath, ← Prefunctor.mapPath_toPath, symmetrifyRetraction, liftAlgHom_ofPath,
@@ -157,7 +164,7 @@ theorem symmetrifyRetraction_ofArrow_reverse_of {a b : Q} (f : a ⟶ b) :
   rw [ofArrow_eq_ofPath, symmetrifyRetraction, liftAlgHom_ofPath, Hom.toPath, retractPath]
   rfl
 
-/-- The retraction sends a path of `Q`, viewed in the doubled quiver, back to itself. -/
+/-- The retraction sends a path of {lean}`Q`, viewed in the doubled quiver, back to itself. -/
 @[simp]
 theorem symmetrifyRetraction_ofPath_mapTotalPath_of (x : Quiver.TotalPath Q) :
     symmetrifyRetraction k (ofPath (Symmetrify.of.mapTotalPath x)) = ofPath x := by
@@ -165,8 +172,8 @@ theorem symmetrifyRetraction_ofPath_mapTotalPath_of (x : Quiver.TotalPath Q) :
   rw [symmetrifyRetraction, liftAlgHom_ofPath, Prefunctor.mapTotalPath_mk]
   exact retractPath_mapPath k p
 
-/-- **The retraction is a left inverse of the inclusion** `kQ →ₐ[k] kQ^sym` induced by
-`Quiver.Symmetrify.of`. -/
+/-- *The retraction is a left inverse of the inclusion* of $`k`-algebras from $`kQ` to
+$`kQ^{\mathrm{sym}}` induced by {name}`Quiver.Symmetrify.of`. -/
 @[simp]
 theorem symmetrifyRetraction_comp_mapAlgHom_of :
     (symmetrifyRetraction k).comp (mapAlgHom k Symmetrify.of symmetrify_of_obj_bijective) =
@@ -175,13 +182,14 @@ theorem symmetrifyRetraction_comp_mapAlgHom_of :
     rw [AlgHom.comp_apply, mapAlgHom_ofPath, symmetrifyRetraction_ofPath_mapTotalPath_of,
       AlgHom.id_apply]
 
-/-- The inclusion `kQ →ₐ[k] kQ^sym` induced by `Quiver.Symmetrify.of` is injective. -/
+/-- The inclusion of $`k`-algebras from $`kQ` to $`kQ^{\mathrm{sym}}` induced by
+{name}`Quiver.Symmetrify.of` is injective. -/
 theorem mapAlgHom_of_injective :
     Function.Injective (mapAlgHom k Symmetrify.of (symmetrify_of_obj_bijective (Q := Q))) :=
   Function.LeftInverse.injective (g := symmetrifyRetraction k) fun x => by
     rw [← AlgHom.comp_apply, symmetrifyRetraction_comp_mapAlgHom_of, AlgHom.id_apply]
 
-/-- The retraction `kQ^sym →ₐ[k] kQ` is surjective. -/
+/-- The retraction from $`kQ^{\mathrm{sym}}` to $`kQ` over $`k` is surjective. -/
 theorem symmetrifyRetraction_surjective : Function.Surjective (symmetrifyRetraction k (Q := Q)) :=
   Function.RightInverse.surjective (f := symmetrifyRetraction k)
     (g := mapAlgHom k Symmetrify.of symmetrify_of_obj_bijective) fun x => by

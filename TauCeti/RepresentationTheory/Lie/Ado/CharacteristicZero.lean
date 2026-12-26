@@ -11,60 +11,63 @@ public import TauCeti.RepresentationTheory.Lie.Abelian
 import TauCeti.RepresentationTheory.Lie.AdNilpotent
 public import TauCeti.RepresentationTheory.Lie.EnvelopingExtension.Nilrepresentation
 import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ado's theorem in characteristic zero
 
-Every finite-dimensional Lie algebra `L` over a field of characteristic zero has a faithful
+Every finite-dimensional Lie algebra $`L` over a field of characteristic zero has a faithful
 finite-dimensional representation, and one can be chosen in which every element of the nilradical
-`N` acts nilpotently. Hochschild's strengthening follows: the same representation sends every
-`ad`-nilpotent element of `L` to a nilpotent endomorphism.
+$`N` acts nilpotently. Hochschild's strengthening follows: the same representation sends every
+{name}`LieAlgebra.ad`-nilpotent element of $`L` to a nilpotent endomorphism.
 
 ## The argument
 
-Following Fulton–Harris, a representation that is faithful on the centre `Z` of `L` is grown along
+Following Fulton–Harris, a representation that is faithful on the centre $`Z` of $`L` is grown along
 a chain of Lie subalgebras
 
-`Z = S₀ ⊂ S₁ ⊂ ⋯ ⊂ N ⊂ ⋯ ⊂ R ⊂ L`,
+$`Z = S_0 \subset S_1 \subset \cdots \subset N \subset \cdots \subset R \subset L`,
 
-where `R` is the solvable radical. Each step `S ⊂ S'` exhibits `S'` as a split extension of `S` by
-a complementary subalgebra `H` whose adjoint action on `S` takes values in `N`, and
-`TauCeti.exists_semiDirectSum_rep_of_forall_mem` extends the representation across it, without
-losing any direction of `S` that was detected and keeping the elements of `N` nilpotent.
+where $`R` is the solvable radical. Each step $`S \subset S'` exhibits $`S'` as a split extension of
+$`S` by a complementary subalgebra $`H` whose adjoint action on $`S` takes values in $`N`, and
+{name}`TauCeti.exists_semiDirectSum_rep_of_forall_mem` extends the representation across it, without
+losing any direction of $`S` that was detected and keeping the elements of $`N` nilpotent.
 
-* From `Z` to `N` the steps have codimension one. A proper subspace of the nilpotent ideal `N`
-  is normalized by a further element of `N` (`LieIdeal.exists_mem_notMem_lie_mem_of_lt`), and
-  every element of `N` is `ad`-nilpotent, so the extended representation stays nilpotent on the
-  whole of the larger algebra.
-* From `N` to `R` the steps again have codimension one: `⁅L, R⁆ ≤ N`
-  (`TauCeti.LieAlgebra.lie_radical_le_nilradical`) makes every subspace between `N` and `R` an
-  ideal of `L`.
-* From `R` to `L` the complement is a Levi subalgebra (`TauCeti.exists_leviComplement`), whose
-  adjoint action on `R` again lands in `N`.
+* From $`Z` to $`N` the steps have codimension one. A proper subspace of the nilpotent ideal $`N` is
+  normalized by a further element of $`N` ({name}`LieIdeal.exists_mem_notMem_lie_mem_of_lt`), and
+  every element of $`N` is {name}`LieAlgebra.ad`-nilpotent, so the extended representation stays
+  nilpotent on the whole of the larger algebra.
+* From $`N` to $`R` the steps again have codimension one: $`[L, R] \le N`
+  ({name}`TauCeti.LieAlgebra.lie_radical_le_nilradical`) makes every subspace between $`N` and $`R`
+  an ideal of $`L`.
+* From $`R` to $`L` the complement is a Levi subalgebra ({name}`TauCeti.exists_leviComplement`),
+  whose adjoint action on $`R` again lands in $`N`.
 
-The resulting representation `ρ₀` of `L` is faithful on `Z`, and the adjoint representation has
-kernel exactly `Z`, so `ρ₀ ⊕ ad` is faithful.
+The resulting representation $`\rho_0` of $`L` is faithful on $`Z`, and the adjoint representation
+has kernel exactly $`Z`, so $`\rho_0 \oplus ad` is faithful.
 
-Nilpotence on the nilradical upgrades to nilpotence on every `ad`-nilpotent element by
-Hochschild's argument
-(`LieSubalgebra.isNilpotent_apply_of_isNilpotent_ad_of_isCompl_radical`), which needs nothing of
-the representation beyond its nilpotence on `N` and uses a Levi complement only in its proof.
+Nilpotence on the nilradical upgrades to nilpotence on every {name}`LieAlgebra.ad`-nilpotent element
+by Hochschild's argument
+({name}`LieSubalgebra.isNilpotent_apply_of_isNilpotent_ad_of_isCompl_radical`), which needs nothing
+of the representation beyond its nilpotence on $`N` and uses a Levi complement only in its proof.
 
 ## Main results
 
-* `TauCeti.exists_faithful_nilrepresentation_charZero`: a faithful finite-dimensional
+* {forward}`TauCeti.exists_faithful_nilrepresentation_charZero`: a faithful finite-dimensional
   representation in which every element of the nilradical acts nilpotently.
-* `TauCeti.exists_faithful_preserving_ad_nilpotence_charZero`: **Hochschild's strengthening in
-  characteristic zero**, a faithful finite-dimensional representation in which every
-  `ad`-nilpotent element acts nilpotently.
-* `TauCeti.adoCharZero`: **Ado's theorem in characteristic zero.**
+* {forward}`TauCeti.exists_faithful_preserving_ad_nilpotence_charZero`: *Hochschild's strengthening
+  in characteristic zero*, a faithful finite-dimensional representation in which every
+  {name}`LieAlgebra.ad`-nilpotent element acts nilpotently.
+* {forward}`TauCeti.adoCharZero`: *Ado's theorem in characteristic zero.*
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2.
-* S. Asgarli, [*Ado's Theorem*](https://personal.math.ubc.ca/~reichst/Ado%27s-Theorem.pdf).
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter VI.
-* G. Hochschild, *An Addition to Ado's Theorem*, Proc. Amer. Math. Soc. **17** (1966), 531–533.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2.
+* S. Asgarli, [_Ado's Theorem_](https://personal.math.ubc.ca/~reichst/Ado%27s-Theorem.pdf).
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter VI.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proc. Amer. Math. Soc. *17* (1966), 531–533.
 -/
 
 public section
@@ -78,16 +81,16 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
 
 variable (K L) in
-/-- A Lie subalgebra `T` of `L` is an *Ado stage* when some finite-dimensional representation of
-`T` kills no nonzero central element of `L` and lets every element of the nilradical of `L` that
-lies in `T` act nilpotently. -/
+/-- A Lie subalgebra {lean}`T` of {lean}`L` is an _Ado stage_ when some finite-dimensional
+representation of {lean}`T` kills no nonzero central element of {lean}`L` and lets every element of
+the nilradical of {lean}`L` that lies in {lean}`T` act nilpotently. -/
 private def IsAdoStage (T : LieSubalgebra K L) : Prop :=
   ∃ (V : Type (max u v)) (_ : AddCommGroup V) (_ : Module K V) (_ : FiniteDimensional K V)
     (σ : T →ₗ⁅K⁆ Module.End K V),
     (∀ z : T, (z : L) ∈ LieAlgebra.center K L → σ z = 0 → z = 0) ∧
       ∀ z : T, (z : L) ∈ LieAlgebra.nilradical K L → IsNilpotent (σ z)
 
-/-- The centre of `L` is an Ado stage: it is abelian, so its square-zero representation is
+/-- The centre of {lean}`L` is an Ado stage: it is abelian, so its square-zero representation is
 faithful and nilpotent. -/
 private theorem isAdoStage_center : IsAdoStage K L (LieAlgebra.center K L).toLieSubalgebra := by
   have : IsLieAbelian (LieAlgebra.center K L).toLieSubalgebra :=
@@ -97,10 +100,10 @@ private theorem isAdoStage_center : IsAdoStage K L (LieAlgebra.center K L).toLie
   exact ⟨V, inferInstance, inferInstance, inferInstance, σ,
     fun z _ hz ↦ hσ (hz.trans σ.map_zero.symm), fun z _ ↦ ⟨2, by rw [pow_two, hsq]⟩⟩
 
-/-- **One step of the Ado flag.** Let `T'` be the sum of a Lie subalgebra `T` and a complementary
-Lie subalgebra `H` that normalizes `T` with brackets in the nilradical `N`. If `T` contains the
-centre and either contains `N` or `T'` lies inside `N`, then an Ado stage at `T` extends to one at
-`T'`. -/
+/-- *One step of the Ado flag.* Let {lean}`T'` be the sum of a Lie subalgebra {lean}`T` and a
+complementary Lie subalgebra {lean}`H` that normalizes {lean}`T` with brackets in the nilradical
+$`N`. If {lean}`T` contains the centre and either contains $`N` or {lean}`T'` lies inside $`N`, then
+an Ado stage at {lean}`T` extends to one at {lean}`T'`. -/
 private theorem isAdoStage_of_sup {T T' H : LieSubalgebra K L}
     (hsup : T.toSubmodule ⊔ H.toSubmodule = T'.toSubmodule)
     (hdisj : Disjoint T.toSubmodule H.toSubmodule)
@@ -164,9 +167,10 @@ private theorem isAdoStage_of_sup {T T' H : LieSubalgebra K L}
         exact ⟨n, by rw [hψr]; exact LinearMap.congr_fun hn s⟩
       exact hall (fun s ↦ hσN _ (hN _ (hTT' ((ι s).property)))) _ fun s ↦ hloc _ s
 
-/-- **A codimension-one step of the Ado flag.** An Ado stage at `T` extends to the Lie span
-`K ∙ x ⊔ T` of `x` and `T`, for an element `x ∉ T` whose brackets with `T` lie in `T ⊓ N`, provided
-`T` contains the centre and either `T` contains `N` or both `x` and `T` lie in `N`. -/
+/-- *A codimension-one step of the Ado flag.* An Ado stage at {lean}`T` extends to the Lie span
+$`K \cdot x \sqcup T` of {lean}`x` and {lean}`T`, for an element $`x \notin T` whose brackets with
+{lean}`T` lie in $`T \sqcap N`, provided {lean}`T` contains the centre and either {lean}`T` contains
+$`N` or both {lean}`x` and {lean}`T` lie in $`N`. -/
 private theorem isAdoStage_lieSpan_insert (T : LieSubalgebra K L) {x : L} (hx : x ∈ T.normalizer)
     (hxN : ∀ t ∈ T, ⁅x, t⁆ ∈ LieAlgebra.nilradical K L)
     (hxT : x ∉ T) (hZ : ∀ z ∈ LieAlgebra.center K L, z ∈ T)
@@ -188,9 +192,9 @@ private theorem isAdoStage_lieSpan_insert (T : LieSubalgebra K L) {x : L} (hx : 
     obtain ⟨a, t, ht, rfl⟩ := (T.mem_lieSpan_insert_iff hx).mp hz
     exact add_mem ((LieAlgebra.nilradical K L).smul_mem a hxN') (hTN t ht)
 
-/-- **Climbing a flag.** If every Ado stage `T` satisfying `P` and strictly below `U` is followed
-by a strictly larger Ado stage below `U` that again satisfies `P`, then an Ado stage satisfying `P`
-below `U` gives one at `U`. -/
+/-- *Climbing a flag.* If every Ado stage {lean}`T` satisfying {lean}`P` and strictly below
+{lean}`U` is followed by a strictly larger Ado stage below {lean}`U` that again satisfies {lean}`P`,
+then an Ado stage satisfying {lean}`P` below {lean}`U` gives one at {lean}`U`. -/
 private theorem isAdoStage_of_forall_ne (U : LieSubalgebra K L) (P : LieSubalgebra K L → Prop)
     (hstep : ∀ T, P T → T ≤ U → T ≠ U → IsAdoStage K L T →
       ∃ T', P T' ∧ T < T' ∧ T' ≤ U ∧ IsAdoStage K L T')
@@ -260,7 +264,8 @@ private theorem isAdoStage_radical : IsAdoStage K L (LieAlgebra.radical K L).toL
   exact (LieIdeal.mem_toLieSubalgebra K L _ _).mpr
     (add_mem ((LieAlgebra.radical K L).smul_mem a hxR') (hTR' t ht))
 
-/-- The whole of `L` is an Ado stage, by extending from the radical across a Levi complement. -/
+/-- The whole of {lean}`L` is an Ado stage, by extending from the radical across a Levi complement.
+-/
 private theorem isAdoStage_top : IsAdoStage K L ⊤ := by
   obtain ⟨S, hS⟩ := exists_leviComplement K L
   exact isAdoStage_of_sup (T := (LieAlgebra.radical K L).toLieSubalgebra) (H := S)
@@ -277,7 +282,7 @@ private theorem isAdoStage_top : IsAdoStage K L ⊤ := by
 
 variable (K L)
 
-/-- **Ado's theorem in characteristic zero, with nilpotence on the nilradical.** A
+/-- *Ado's theorem in characteristic zero, with nilpotence on the nilradical.* A
 finite-dimensional Lie algebra over a field of characteristic zero has a faithful
 finite-dimensional representation in which every element of the nilradical acts nilpotently. -/
 theorem exists_faithful_nilrepresentation_charZero :
@@ -304,13 +309,14 @@ theorem exists_faithful_nilrepresentation_charZero :
     rw [hprod, hρ₀]
     exact (hσN _ hx).prodMap (LieAlgebra.isNilpotent_ad_of_mem_nilradical hx)
 
-/-- **Hochschild's strengthening of Ado's theorem in characteristic zero.** A finite-dimensional
-Lie algebra over a field of characteristic zero has a faithful finite-dimensional representation
-that preserves nilpotence of the adjoint action: every `ad`-nilpotent element acts nilpotently.
+/-- *Hochschild's strengthening of Ado's theorem in characteristic zero.* A finite-dimensional Lie
+algebra over a field of characteristic zero has a faithful finite-dimensional representation that
+preserves nilpotence of the adjoint action: every {name}`LieAlgebra.ad`-nilpotent element acts
+nilpotently.
 
-For semisimple `L` the nilradical is zero, so the nilpotence clause of
-`TauCeti.exists_faithful_nilrepresentation_charZero` is empty there, while this one still
-constrains every `ad`-nilpotent element. -/
+For semisimple {lean}`L` the nilradical is zero, so the nilpotence clause of
+{name}`TauCeti.exists_faithful_nilrepresentation_charZero` is empty there, while this one still
+constrains every {name}`LieAlgebra.ad`-nilpotent element. -/
 theorem exists_faithful_preserving_ad_nilpotence_charZero :
     ∃ (V : Type (max u v)) (_ : AddCommGroup V) (_ : Module K V)
       (_ : FiniteDimensional K V) (ρ : L →ₗ⁅K⁆ Module.End K V),
@@ -321,7 +327,7 @@ theorem exists_faithful_preserving_ad_nilpotence_charZero :
   exact ⟨V, inferInstance, inferInstance, inferInstance, ρ, hρ,
     fun x hx ↦ S.isNilpotent_apply_of_isNilpotent_ad_of_isCompl_radical hS hN hx⟩
 
-/-- **Ado's theorem in characteristic zero.** Every finite-dimensional Lie algebra over a field of
+/-- *Ado's theorem in characteristic zero.* Every finite-dimensional Lie algebra over a field of
 characteristic zero admits a faithful finite-dimensional representation. -/
 theorem adoCharZero :
     ∃ (V : Type (max u v)) (_ : AddCommGroup V) (_ : Module K V)

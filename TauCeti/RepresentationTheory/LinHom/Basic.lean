@@ -16,53 +16,65 @@ import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of the conjugation Hom representation
 
-Let `k` be a commutative semiring, `G` a finite group, `ρ` a representation of `G` on `V` and `σ`
-a representation of `G` on `W`. The `k`-linear maps `V → W` carry the conjugation action
-`g • φ = σ g ∘ φ ∘ ρ g⁻¹` (Mathlib's `Representation.linHom`). This file proves that when
-`ρ.asModule` is a finitely generated projective `k[G]`-module and `W` is projective over `k`, the
-conjugation module `Hom_k(V, W)` is a projective `k[G]`-module. It also records that `Hom_k(V, W)`
-is a finitely generated `k[G]`-module whenever `V` is finitely generated and projective and `W` is
-finitely generated over `k`.
+Let $`k` be a commutative semiring, $`G` a finite group, $`\rho` a representation of $`G` on $`V`
+and $`\sigma` a representation of $`G` on $`W`. The $`k`-linear maps $`V \to W` carry the
+conjugation action $`g \cdot \varphi = \sigma g \circ \varphi \circ \rho g^{-1}` (Mathlib's
+{name}`Representation.linHom`). This file proves that when the module
+{name}`Representation.asModule` of $`\rho` is a finitely generated projective $`k[G]`-module and
+$`W` is projective over $`k`, the conjugation module $`\operatorname{Hom}_k(V, W)` is a projective
+$`k[G]`-module. It also records that $`\operatorname{Hom}_k(V, W)` is a finitely generated
+$`k[G]`-module whenever $`V` is finitely generated and projective and $`W` is finitely generated
+over $`k`.
 
-For the regular representation the conjugation module is induced: `Hom_k(k[G], W)` is identified
-with `k[G]^* ⊗ W` by the contraction map, the dual of `k[G]` with `k[G]` by the coefficient
-pairing (`Representation.dualLeftRegularEquiv`), and the diagonal action on `k[G] ⊗ W` with the
-action on the first factor alone (`Representation.leftRegularTensorEquivTrivial`). This exhibits
-`Hom_k(k[G], W)` as the base change `k[G] ⊗[k] W`. A finitely generated projective `k[G]`-module
-is a direct summand of some `k[G]ⁿ`, and precomposition with the inclusion and projection makes
-`Hom_k(V, W)` a direct summand of `Hom_k(k[G], W)ⁿ`.
+For the regular representation the conjugation module is induced: $`\operatorname{Hom}_k(k[G], W)`
+is identified with $`k[G]^* \otimes W` by the contraction map, the dual of $`k[G]` with $`k[G]` by
+the coefficient pairing ({name}`Representation.dualLeftRegularEquiv`), and the diagonal action on
+$`k[G] \otimes W` with the action on the first factor alone
+({name}`Representation.leftRegularTensorEquivTrivial`). This exhibits
+$`\operatorname{Hom}_k(k[G], W)` as the base change $`k[G] \otimes_{k} W`. A finitely generated
+projective $`k[G]`-module is a direct summand of some $`k[G]^n`, and precomposition with the
+inclusion and projection makes $`\operatorname{Hom}_k(V, W)` a direct summand of
+$`\operatorname{Hom}_k(k[G], W)^n`.
 
-Over a field `k` of characteristic `p` this says that `Hom_k(P, S)` is a projective `k[G]`-module
-for every finitely generated projective `k[G]`-module `P` and every `k[G]`-module `S`. In Brauer's
-theory of modular characters this is what lets `Hom_{k[G]}(P, S) = Hom_k(P, S)^G` be studied
-through the invariants of a projective module, whose dimension is computed by characters after
-lifting to characteristic zero.
+Over a field $`k` of characteristic $`p` this says that $`\operatorname{Hom}_k(P, S)` is a
+projective $`k[G]`-module for every finitely generated projective $`k[G]`-module $`P` and every
+$`k[G]`-module $`S`. In Brauer's theory of modular characters this is what lets
+$`\operatorname{Hom}_{k[G]}(P, S) = \operatorname{Hom}_k(P, S)^G` be studied through the invariants
+of a projective module, whose dimension is computed by characters after lifting to characteristic
+zero.
 
 ## Main results
 
-* `Representation.Equiv.dualTensorHomOfProjective`: for `V` finitely generated and projective
-  over `k`, the contraction `V^* ⊗ W ≃ Hom_k(V, W)` is an equivalence of representations.
-* `Representation.linHom_apply_apply_eq_of_eq_smul`: evaluation at a vector on which `g` acts by the
-  same scalar as on `W` is invariant under `g`.
-* `Representation.nonempty_linHom_leftRegular_asModule_linearEquiv`: the conjugation module
-  `Hom_k(k[G], W)` is isomorphic to `k[G] ⊗[k] W`.
-* `Representation.instProjectiveAsModuleLinHom`: `Hom_k(V, W)` is a projective `k[G]`-module.
-* `Representation.instFiniteAsModuleLinHom`: `Hom_k(V, W)` is a finitely generated
-  `k[G]`-module when `V` is finite projective and `W` is finite over `k`.
-* `Representation.natCard_linearMap_eq_natCard_invariants_linHom`: the `k[G]`-linear maps `M → S`
-  are counted by the invariants of the conjugation representation on `Hom_k(M, S)`.
-* `Representation.Equiv.linHomComp`: an isomorphism `ρ.comp f ≅ ρ'.comp f` of representations
-  restricted along a group homomorphism `f : H →* G` induces an isomorphism of the restricted
-  conjugation representations `Hom_k(ρ, σ) ≅ Hom_k(ρ', σ)`.
+* {forward}`Representation.Equiv.dualTensorHomOfProjective`: for $`V` finitely generated and
+  projective over $`k`, the contraction $`V^* \otimes W \simeq \operatorname{Hom}_k(V, W)` is an
+  equivalence of representations.
+* {forward}`Representation.linHom_apply_apply_eq_of_eq_smul`: evaluation at a vector on which $`g`
+  acts by the same scalar as on $`W` is invariant under $`g`.
+* {forward}`Representation.nonempty_linHom_leftRegular_asModule_linearEquiv`: the conjugation module
+  $`\operatorname{Hom}_k(k[G], W)` is isomorphic to $`k[G] \otimes_{k} W`.
+* {forward}`Representation.instProjectiveAsModuleLinHom`: $`\operatorname{Hom}_k(V, W)` is a
+  projective $`k[G]`-module.
+* {forward}`Representation.instFiniteAsModuleLinHom`: $`\operatorname{Hom}_k(V, W)` is a finitely
+  generated $`k[G]`-module when $`V` is finite projective and $`W` is finite over $`k`.
+* {forward}`Representation.natCard_linearMap_eq_natCard_invariants_linHom`: the $`k[G]`-linear maps
+  $`M \to S` are counted by the invariants of the conjugation representation on
+  $`\operatorname{Hom}_k(M, S)`.
+* {forward}`Representation.Equiv.linHomComp`: an isomorphism $`\rho \circ f \cong \rho' \circ f` of
+  representations restricted along a group homomorphism $`f \colon H \to G` induces an isomorphism
+  of the restricted conjugation representations
+  $`\operatorname{Hom}_k(\rho, \sigma) \cong \operatorname{Hom}_k(\rho', \sigma)`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
-* R. G. Swan, *Induced representations and projective modules*, Ann. of Math. 71 (1960).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
+* R. G. Swan, _Induced representations and projective modules_, Ann. of Math. 71 (1960).
 -/
 
 public section
@@ -80,11 +92,12 @@ variable {k : Type u} [CommSemiring k] {G : Type v} [Group G]
 
 namespace Equiv
 
-/-- **The contraction `V^* ⊗ W ≃ Hom_k(V, W)` as an equivalence of representations**, for `V`
-finitely generated and projective over the commutative semiring `k`. It intertwines the tensor
-product of the dual of `ρ` with `σ` and the conjugation representation `linHom ρ σ`. This
-generalizes Mathlib's `Representation.Equiv.dualTensorHom`, which is stated for
-finite-dimensional vector spaces over a field. -/
+/-- *The contraction $`V^* \otimes W \simeq \operatorname{Hom}_k(V, W)` as an equivalence of
+representations*, for {lean}`V` finitely generated and projective over the commutative semiring
+{lean}`k`. It intertwines the tensor product of the dual of {lean}`ρ` with {lean}`σ` and the
+conjugation representation {lean}`linHom ρ σ`. This generalizes Mathlib's
+{name}`Representation.Equiv.dualTensorHom`, which is stated for finite-dimensional vector spaces
+over a field. -/
 def dualTensorHomOfProjective [Module.Finite k V] [Module.Projective k V]
     (ρ : Representation k G V) (σ : Representation k G W) :
     (ρ.dual.tprod σ).Equiv (linHom ρ σ) :=
@@ -100,10 +113,11 @@ end Equiv
 
 variable (σ : Representation k G W)
 
-/-- **The coinduced module `Hom_k(k[G], W)` is the induced module `k[G] ⊗[k] W`.** For a finite
-group `G` and any representation `σ` of `G` on `W`, the conjugation module of `k`-linear maps from
-the regular representation to `σ` is isomorphic to the base change `k[G] ⊗[k] W`, on which `k[G]`
-acts on the first factor. -/
+/-- *The coinduced module $`\operatorname{Hom}_k(k[G], W)` is the induced module
+$`k[G] \otimes_{k} W`.* For a finite group {lean}`G` and any representation {lean}`σ` of {lean}`G`
+on {lean}`W`, the conjugation module of {lean}`k`-linear maps from the regular representation to
+{lean}`σ` is isomorphic to the base change $`k[G] \otimes_{k} W`, on which $`k[G]` acts on the first
+factor. -/
 theorem nonempty_linHom_leftRegular_asModule_linearEquiv [Finite G] :
     Nonempty ((linHom (leftRegular k G) σ).asModule ≃ₗ[k[G]] k[G] ⊗[k] W) := by
   -- Pass through `k[G]^* ⊗ W`, `k[G] ⊗ W` with the diagonal action, and `k[G] ⊗ W` with the
@@ -125,9 +139,9 @@ theorem nonempty_linHom_leftRegular_asModule_linearEquiv [Finite G] :
 
 variable (ρ : Representation k G V)
 
-/-- When `ρ.asModule` is a direct summand of `k[G]ⁿ`, precomposition with the inclusion and the
-projection exhibits the conjugation module `Hom_k(V, W)` as a direct summand of
-`Hom_k(k[G], W)ⁿ`. -/
+/-- When {lean}`ρ.asModule` is a direct summand of $`k[G]^n`, precomposition with the inclusion and
+the projection exhibits the conjugation module $`\operatorname{Hom}_k(V, W)` as a direct summand of
+$`\operatorname{Hom}_k(k[G], W)^n`. -/
 private theorem exists_comp_eq_id_linHom [Module.Finite k[G] ρ.asModule]
     [Module.Projective k[G] ρ.asModule] :
     ∃ (n : ℕ)
@@ -166,8 +180,9 @@ private theorem exists_comp_eq_id_linHom [Module.Finite k[G] ρ.asModule]
   -- The goal is `key φ`, read in the type synonym `(linHom ρ σ).asModule` of `V →ₗ[k] W`.
   exact key φ
 
-/-- If `V` is finitely generated and projective over `k` and `W` is finitely generated over `k`,
-then the conjugation module `Hom_k(V, W)` is a finitely generated `k[G]`-module. -/
+/-- If {lean}`V` is finitely generated and projective over {lean}`k` and {lean}`W` is finitely
+generated over {lean}`k`, then the conjugation module $`\operatorname{Hom}_k(V, W)` is a finitely
+generated $`k[G]`-module. -/
 instance instFiniteAsModuleLinHom [Module.Finite k V] [Module.Projective k V] [Module.Finite k W] :
     Module.Finite k[G] (linHom ρ σ).asModule :=
   have : Module.Finite k (V →ₗ[k] W) := .equiv (dualTensorHomEquiv k V W)
@@ -175,9 +190,10 @@ instance instFiniteAsModuleLinHom [Module.Finite k V] [Module.Projective k V] [M
 
 variable [Finite G]
 
-/-- **The conjugation module of a projective module is projective.** For a finite group `G`, if
-`ρ.asModule` is a finitely generated projective `k[G]`-module and `W` is projective over `k`, then
-the conjugation module `Hom_k(V, W)` is a projective `k[G]`-module. -/
+/-- *The conjugation module of a projective module is projective.* For a finite group {lean}`G`, if
+{lean}`ρ.asModule` is a finitely generated projective $`k[G]`-module and {lean}`W` is projective
+over {lean}`k`, then the conjugation module $`\operatorname{Hom}_k(V, W)` is a projective
+$`k[G]`-module. -/
 instance instProjectiveAsModuleLinHom [Module.Finite k[G] ρ.asModule]
     [Module.Projective k[G] ρ.asModule] [Module.Projective k W] :
     Module.Projective k[G] (linHom ρ σ).asModule := by
@@ -190,8 +206,8 @@ instance instProjectiveAsModuleLinHom [Module.Finite k[G] ρ.asModule]
 
 section Invariants
 
-/-- The `k[G]`-linear maps `M → S` are counted by the invariants of the conjugation
-representation on `Hom_k(M, S)`. -/
+/-- The $`k[G]`-linear maps $`M \to S` are counted by the invariants of the conjugation
+representation on $`\operatorname{Hom}_k(M, S)`. -/
 theorem natCard_linearMap_eq_natCard_invariants_linHom {k : Type*} [CommRing k] {G : Type*}
     [Group G] (M S : Type*) [AddCommGroup M] [Module k M] [Module k[G] M]
     [IsScalarTower k k[G] M] [AddCommGroup S] [Module k S] [Module k[G] S]
@@ -206,8 +222,9 @@ theorem natCard_linearMap_eq_natCard_invariants_linHom {k : Type*} [CommRing k] 
       ((TauCeti.Representation.ofModule'AsModuleEquiv (k := k) (G := G) M).arrowCongrAddEquiv
         (TauCeti.Representation.ofModule'AsModuleEquiv (k := k) (G := G) S))).toEquiv).symm
 
-/-- If `g` multiplies `m` and all of `N` by the same scalar `x`, then evaluation at `m` is invariant
-under the action of `g` on the linear maps from `M` to `N`. -/
+/-- If {lean}`g` multiplies {lean}`m` and all of {lean}`N` by the same scalar {lean}`x`, then
+evaluation at {lean}`m` is invariant under the action of {lean}`g` on the linear maps from {lean}`M`
+to {lean}`N`. -/
 theorem linHom_apply_apply_eq_of_eq_smul {k G M N : Type*} [CommSemiring k] [Group G]
     [AddCommMonoid M] [Module k M] [AddCommMonoid N] [Module k N] {ρM : Representation k G M}
     {ρN : Representation k G N} {g : G} {x : k} {m : M} (hm : ρM g m = x • m)
@@ -216,10 +233,11 @@ theorem linHom_apply_apply_eq_of_eq_smul {k G M N : Type*} [CommSemiring k] [Gro
   have h : x • ρM g⁻¹ m = m := by rw [← map_smul, ← hm, ρM.inv_self_apply]
   rw [linHom_apply, LinearMap.comp_apply, LinearMap.comp_apply, hN, ← map_smul, h]
 
-/-- **Functoriality of the conjugation representation in an equivariant isomorphism.** An
-isomorphism `e : ρ.comp f ≅ ρ'.comp f` of representations restricted along `f : H →* G` induces
-the isomorphism `φ ↦ φ ∘ e.symm` between the conjugation representations `Hom_k(ρ, σ)` and
-`Hom_k(ρ', σ)` restricted along `f`. -/
+/-- *Functoriality of the conjugation representation in an equivariant isomorphism.* An isomorphism
+{lean}`e : Representation.Equiv (ρ.comp f) (ρ'.comp f)` of representations restricted along
+{lean}`f : H →* G` induces the isomorphism {lean}`fun φ : V →ₗ[k] W => φ ∘ₗ (e.symm : V' →ₗ[k] V)`
+between the conjugation representations $`\operatorname{Hom}_k(\rho, \sigma)` and
+$`\operatorname{Hom}_k(\rho', \sigma)` restricted along {lean}`f`. -/
 def Equiv.linHomComp {k : Type*} [CommSemiring k] {G H : Type*} [Group G] [Group H]
     {V V' W : Type*} [AddCommMonoid V] [Module k V] [AddCommMonoid V'] [Module k V']
     [AddCommMonoid W] [Module k W] {ρ : Representation k G V} {ρ' : Representation k G V'}

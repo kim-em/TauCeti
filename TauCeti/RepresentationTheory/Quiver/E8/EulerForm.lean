@@ -9,35 +9,39 @@ public import TauCeti.RepresentationTheory.Quiver.E8.Basic
 public import TauCeti.RepresentationTheory.Quiver.EulerForm
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler and Tits forms of the oriented `E₈` quiver
+# The Euler and Tits forms of the oriented $`E_8` quiver
 
-This file computes the Euler form of the oriented `E₈` quiver in its simple dimension vectors.
-The nodes are numbered as in Mathlib's
-`CartanMatrix.E 8`, which is Bourbaki's numbering shifted down by one: the diagram is the chain
-`0 - 2 - 3 - 4 - 5 - 6 - 7` with the node `1` attached to the trivalent node `3`. Every edge is
-oriented from its smaller node to its larger one, so the seven arrows are
+This file computes the Euler form of the oriented $`E_8` quiver in its simple dimension vectors. The
+nodes are numbered as in Mathlib's {lean}`CartanMatrix.E 8`, which is Bourbaki's numbering shifted
+down by one: the diagram is the chain $`0 - 2 - 3 - 4 - 5 - 6 - 7` with the node $`1` attached to
+the trivalent node $`3`. Every edge is oriented from its smaller node to its larger one, so the
+seven arrows are
 
-```text
+```
 0 ⟶ 2,  1 ⟶ 3,  2 ⟶ 3,  3 ⟶ 4,  4 ⟶ 5,  5 ⟶ 6,  6 ⟶ 7.
 ```
 
-Writing `A` for the matrix of arrow counts, `A i j = #(i ⟶ j)`, the Euler form
-`⟨x, y⟩ = ∑ᵢ xᵢ yᵢ - ∑_{i ⟶ j} xᵢ yⱼ` has the nonsymmetric matrix `I - A` in the simple dimension
-vectors, and its symmetrization `(I - A) + (I - A)ᵀ = 2I - (A + Aᵀ)` is the Cartan matrix
-`CartanMatrix.E 8`: the Gram matrix of the `E₈` root lattice in its simple roots. That Gram matrix
-is positive definite, so the Tits form of the quiver is positive definite and the quiver is
-acyclic. The Euler form itself is not symmetric, as its matrix shows.
+Writing $`A` for the matrix of arrow counts, $`A_{ij} = \#(i \to j)`, the Euler form
+$`\langle x, y\rangle = \sum_i x_i y_i - \sum_{i \to j} x_i y_j` has the nonsymmetric matrix
+$`I - A` in the simple dimension vectors, and its symmetrization
+$`(I - A) + (I - A)^T = 2I - (A + A^T)` is the Cartan matrix {lean}`CartanMatrix.E 8`: the Gram
+matrix of the $`E_8` root lattice in its simple roots. That Gram matrix is positive definite, so the
+Tits form of the quiver is positive definite and the quiver is acyclic. The Euler form itself is not
+symmetric, as its matrix shows.
 
 ## Main results
 
-* `TauCeti.Quiver.E8.submatrix_toMatrix_eulerForm`: the matrix `I - A` of the Euler form, written
-  out.
-* `TauCeti.Quiver.E8.submatrix_toMatrix_eulerForm_add_transpose` and
-  `TauCeti.Quiver.E8.submatrix_toMatrix_titsPolarForm`: its symmetrization, the Gram matrix of the
-  polarized Tits form, is `CartanMatrix.E 8`.
-* `TauCeti.Quiver.E8.titsForm_posDef`: the Tits form is positive definite.
+* {forward}`TauCeti.Quiver.E8.submatrix_toMatrix_eulerForm`: the matrix $`I - A` of the Euler form,
+  written out.
+* {forward}`TauCeti.Quiver.E8.submatrix_toMatrix_eulerForm_add_transpose` and
+  {forward}`TauCeti.Quiver.E8.submatrix_toMatrix_titsPolarForm`: its symmetrization, the Gram matrix
+  of the polarized Tits form, is {lean}`CartanMatrix.E 8`.
+* {forward}`TauCeti.Quiver.E8.titsForm_posDef`: the Tits form is positive definite.
 
 ## References
 
@@ -55,8 +59,9 @@ open scoped _root_.Matrix
 
 namespace Quiver.E8
 
-/-- **The Euler matrix of the `E₈` quiver** in the simple dimension vectors is `I - A`, for `A`
-the matrix of arrow counts: the entry `(i, j)` is `⟨αᵢ, αⱼ⟩ = δᵢⱼ - #(i ⟶ j)`. -/
+/-- *The Euler matrix of the $`E_8` quiver* in the simple dimension vectors is $`I - A`, for $`A`
+the matrix of arrow counts: the entry $`(i, j)` is
+$`\langle \alpha_i, \alpha_j\rangle = \delta_{ij} - \#(i \to j)`. -/
 theorem submatrix_toMatrix_eulerForm :
     ((eulerForm E8).toMatrix (Pi.basisFun ℤ E8)).submatrix vertexEquiv vertexEquiv =
       !![1, 0, -1,  0,  0,  0,  0,  0;
@@ -73,8 +78,8 @@ theorem submatrix_toMatrix_eulerForm :
   simp only [vertexEquiv.injective.eq_iff]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- **The symmetrized Euler matrix of the `E₈` quiver is the `E₈` Cartan matrix**:
-`(I - A) + (I - A)ᵀ = 2I - (A + Aᵀ)` is `CartanMatrix.E 8`. -/
+/-- *The symmetrized Euler matrix of the $`E_8` quiver is the $`E_8` Cartan matrix*:
+$`(I - A) + (I - A)^T = 2I - (A + A^T)` is {lean}`CartanMatrix.E 8`. -/
 theorem submatrix_toMatrix_eulerForm_add_transpose :
     ((eulerForm E8).toMatrix (Pi.basisFun ℤ E8)).submatrix vertexEquiv vertexEquiv +
         (((eulerForm E8).toMatrix (Pi.basisFun ℤ E8)).submatrix vertexEquiv vertexEquiv)ᵀ =
@@ -82,7 +87,8 @@ theorem submatrix_toMatrix_eulerForm_add_transpose :
   rw [submatrix_toMatrix_eulerForm, CartanMatrix.E_eight_eq]
   decide
 
-/-- **The Gram matrix of the polarized Tits form of the `E₈` quiver is the `E₈` Cartan matrix.** -/
+/-- *The Gram matrix of the polarized Tits form of the $`E_8` quiver is the $`E_8` Cartan matrix.*
+-/
 theorem submatrix_toMatrix_titsPolarForm :
     ((titsPolarForm E8).toMatrix (Pi.basisFun ℤ E8)).submatrix vertexEquiv vertexEquiv =
       CartanMatrix.E 8 := by
@@ -91,7 +97,7 @@ theorem submatrix_toMatrix_titsPolarForm :
   simpa only [Matrix.submatrix_apply, Matrix.add_apply, Matrix.transpose_apply,
     LinearMap.BilinForm.toMatrix_apply, titsPolarForm_def] using h
 
-/-- **The Tits form of the `E₈` quiver is positive definite.** -/
+/-- *The Tits form of the $`E_8` quiver is positive definite.* -/
 theorem titsForm_posDef : (titsForm E8).PosDef := by
   rw [titsForm_posDef_iff_posDef_toMatrix]
   have h : (titsPolarForm E8).toMatrix (Pi.basisFun ℤ E8) =

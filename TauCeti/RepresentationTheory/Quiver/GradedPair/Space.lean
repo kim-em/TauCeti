@@ -16,40 +16,49 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite coordinate presentations of integer-graded complex vector spaces
 
-A `TauCeti.GradedCoordSpace` is a finite-dimensional `ℤ`-graded complex vector space presented in
-coordinates: it records a number `n` of basis vectors and an integer degree for each of them. Its
-carrier is the coordinate space `Fin n → ℂ`, and its degree-`a` piece `S.grade a` consists of the
-vectors vanishing at every coordinate of degree different from `a`. Repeated degrees are allowed,
-so a grade may have any finite dimension.
+A {forward}`TauCeti.GradedCoordSpace` is a finite-dimensional $`\mathbb{Z}`-graded complex vector
+space presented in coordinates: it records a number
+{forward (full := TauCeti.GradedCoordSpace.n)}`n` of basis vectors and an integer degree for each of
+them. Its carrier is the coordinate space {forward_lean}`Fin n → ℂ`, and its degree-$`a` piece
+{forward_lean (ns := TauCeti)}`GradedCoordSpace.grade S a` consists of the vectors vanishing at
+every coordinate of degree different from $`a`. Repeated degrees are allowed, so a grade may have
+any finite dimension.
 
 These coordinate models are the carriers of the raising and lowering operators of
-`TauCeti.RepresentationTheory.Quiver.GradedPair.Basic`. Every finite-dimensional internal
-`ℤ`-grading of a complex vector space has such a presentation
-(`TauCeti.GradedCoordSpace.exists_linearEquiv_of_isInternal`), and two presentations are related
-by a grade-preserving linear equivalence exactly when their grades have equal dimensions
-(`TauCeti.GradedCoordSpace.exists_linearEquiv_iff_finrank_grade_eq`).
+{module -checked}`TauCeti.RepresentationTheory.Quiver.GradedPair.Basic`. Every finite-dimensional
+internal $`\mathbb{Z}`-grading of a complex vector space has such a presentation
+({forward}`TauCeti.GradedCoordSpace.exists_linearEquiv_of_isInternal`), and two presentations are
+related by a grade-preserving linear equivalence exactly when their grades have equal dimensions
+({forward}`TauCeti.GradedCoordSpace.exists_linearEquiv_iff_finrank_grade_eq`).
 
 ## Main definitions
 
-* `TauCeti.GradedCoordSpace`: a finite list of integer degrees for the coordinates of `Fin n → ℂ`.
-* `TauCeti.GradedCoordSpace.grade`: the coordinate vectors supported on the degree-`a` coordinates.
-* `TauCeti.GradedCoordSpace.constant`: `n` coordinates all placed in one degree.
+* {forward}`TauCeti.GradedCoordSpace`: a finite list of integer degrees for the coordinates of
+  {forward_lean}`Fin n → ℂ`.
+* {forward}`TauCeti.GradedCoordSpace.grade`: the coordinate vectors supported on the degree-$`a`
+  coordinates.
+* {forward}`TauCeti.GradedCoordSpace.constant`: {forward (full := TauCeti.GradedCoordSpace.n)}`n`
+  coordinates all placed in one degree.
 
 ## Main results
 
-* `TauCeti.GradedCoordSpace.isInternal_grade`: the grades form an internal direct sum.
-* `TauCeti.GradedCoordSpace.finrank_grade`: the dimension of a grade is the number of coordinates
-  of that degree.
-* `TauCeti.GradedCoordSpace.finite_setOf_grade_ne_bot`: only finitely many grades are nonzero.
-* `TauCeti.GradedCoordSpace.exists_linearEquiv_of_isInternal`: every finite-dimensional internal
-  `ℤ`-grading of a complex vector space has a coordinate presentation.
-* `TauCeti.GradedCoordSpace.map_grade_of_mem_grade_iff`: a grade-preserving linear equivalence
-  maps each grade onto the corresponding grade.
-* `TauCeti.GradedCoordSpace.exists_linearEquiv_iff_finrank_grade_eq`: two presentations are
+* {forward}`TauCeti.GradedCoordSpace.isInternal_grade`: the grades form an internal direct sum.
+* {forward}`TauCeti.GradedCoordSpace.finrank_grade`: the dimension of a grade is the number of
+  coordinates of that degree.
+* {forward}`TauCeti.GradedCoordSpace.finite_setOf_grade_ne_bot`: only finitely many grades are
+  nonzero.
+* {forward}`TauCeti.GradedCoordSpace.exists_linearEquiv_of_isInternal`: every finite-dimensional
+  internal $`\mathbb{Z}`-grading of a complex vector space has a coordinate presentation.
+* {forward}`TauCeti.GradedCoordSpace.map_grade_of_mem_grade_iff`: a grade-preserving linear
+  equivalence maps each grade onto the corresponding grade.
+* {forward}`TauCeti.GradedCoordSpace.exists_linearEquiv_iff_finrank_grade_eq`: two presentations are
   isomorphic as graded vector spaces exactly when their grades have equal dimensions.
 
 ## References
@@ -64,8 +73,9 @@ open Module
 
 namespace TauCeti
 
-/-- A finite coordinate presentation of a `ℤ`-graded complex vector space: `n` coordinates, each
-with an integer degree. The carrier is `Fin n → ℂ`. -/
+/-- A finite coordinate presentation of a $`\mathbb{Z}`-graded complex vector space:
+{forward (full := TauCeti.GradedCoordSpace.n)}`n` coordinates, each with an integer degree. The
+carrier is {forward_lean}`Fin n → ℂ`. -/
 structure GradedCoordSpace where
   /-- The number of coordinates, i.e. the total dimension. -/
   n : ℕ
@@ -79,7 +89,8 @@ variable (S T : GradedCoordSpace)
 /-- The complex coordinate vector space of a graded presentation. -/
 abbrev Carrier : Type := Fin S.n → ℂ
 
-/-- The degree-`a` piece: vectors vanishing at every coordinate whose degree is not `a`. -/
+/-- The degree-{lean}`a` piece: vectors vanishing at every coordinate whose degree is not {lean}`a`.
+-/
 def grade (a : ℤ) : Submodule ℂ S.Carrier where
   carrier := {v | ∀ i, S.degree i ≠ a → v i = 0}
   zero_mem' := by simp
@@ -95,8 +106,8 @@ theorem single_mem_grade (i : Fin S.n) (x : ℂ) : Pi.single i x ∈ S.grade (S.
   refine mem_grade_iff.2 fun j hj ↦ ?_
   rw [Pi.single_eq_of_ne fun h ↦ hj (congrArg S.degree h)]
 
-/-- The degree-`a` piece is spanned by the standard basis vectors of the coordinates of
-degree `a`. -/
+/-- The degree-{lean}`a` piece is spanned by the standard basis vectors of the coordinates of
+degree {lean}`a`. -/
 theorem grade_eq_span (a : ℤ) :
     S.grade a = Submodule.span ℂ (Pi.basisFun ℂ (Fin S.n) '' {i | S.degree i = a}) := by
   ext v
@@ -108,7 +119,7 @@ theorem isInternal_grade : DirectSum.IsInternal S.grade := by
   rw [show S.grade = _ from funext S.grade_eq_span]
   exact Module.Basis.isInternal_span_image_fiber (Pi.basisFun ℂ (Fin S.n)) S.degree
 
-/-- The dimension of the degree-`a` piece is the number of coordinates of degree `a`. -/
+/-- The dimension of the degree-{lean}`a` piece is the number of coordinates of degree {lean}`a`. -/
 theorem finrank_grade (a : ℤ) :
     finrank ℂ (S.grade a) = (Finset.univ.filter fun i ↦ S.degree i = a).card := by
   have hli : LinearIndependent ℂ
@@ -132,7 +143,7 @@ theorem finite_setOf_grade_ne_bot : {a | S.grade a ≠ ⊥}.Finite := by
 
 /-! ### Constant presentations -/
 
-/-- The presentation with `n` coordinates, all of degree `a`. -/
+/-- The presentation with {name}`n` coordinates, all of degree {lean}`a`. -/
 def constant (n : ℕ) (a : ℤ) : GradedCoordSpace :=
   ⟨n, fun _ ↦ a⟩
 
@@ -145,17 +156,17 @@ theorem degree_constant (n : ℕ) (a : ℤ) (i : Fin (constant n a).n) :
     (constant n a).degree i = a :=
   (rfl)
 
-/-- The constant presentation in degree `a` is concentrated in degree `a`. -/
+/-- The constant presentation in degree {lean}`a` is concentrated in degree {lean}`a`. -/
 @[simp]
 theorem grade_constant_self (n : ℕ) (a : ℤ) : (constant n a).grade a = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ mem_grade_iff.2 fun _ hi ↦ absurd rfl hi
 
-/-- The constant presentation in degree `a` vanishes in every other degree. -/
+/-- The constant presentation in degree {lean}`a` vanishes in every other degree. -/
 @[simp]
 theorem grade_constant_of_ne {n : ℕ} {a b : ℤ} (h : b ≠ a) : (constant n a).grade b = ⊥ :=
   (grade_eq_bot_iff _ _).2 fun _ ↦ h.symm
 
-/-- The constant presentation has dimension `n` in its degree and zero elsewhere. -/
+/-- The constant presentation has dimension {name}`n` in its degree and zero elsewhere. -/
 @[simp]
 theorem finrank_grade_constant (n : ℕ) (a b : ℤ) :
     finrank ℂ ((constant n a).grade b) = if b = a then n else 0 := by
@@ -165,9 +176,9 @@ theorem finrank_grade_constant (n : ℕ) (a b : ℤ) :
 
 /-! ### Comparison with abstract gradings -/
 
-/-- Every finite-dimensional internal `ℤ`-grading of a complex vector space has a coordinate
-presentation: a linear equivalence with the carrier of some `GradedCoordSpace` matching each
-piece of the grading with the corresponding grade. -/
+/-- Every finite-dimensional internal $`\mathbb{Z}`-grading of a complex vector space has a
+coordinate presentation: a linear equivalence with the carrier of some {name}`GradedCoordSpace`
+matching each piece of the grading with the corresponding grade. -/
 theorem exists_linearEquiv_of_isInternal {V : Type*} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] {𝒱 : ℤ → Submodule ℂ V} (h : DirectSum.IsInternal 𝒱) :
     ∃ (S : GradedCoordSpace) (e : V ≃ₗ[ℂ] S.Carrier),

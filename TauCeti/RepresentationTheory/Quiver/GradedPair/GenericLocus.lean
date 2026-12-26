@@ -10,6 +10,9 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.RankTable
 public import TauCeti.LinearAlgebra.End.GenericRank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Algebra.CharZero.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic path ranks in opposite-degree centralizers
@@ -19,19 +22,19 @@ path ranks on a polynomial Zariski open dense locus. Although paths are indexed 
 integer degree and every natural power, the finite rank table gives a uniform finite set of
 conditions, including when the underlying graded space is zero.
 
-`TauCeti.GradedPair.rankMaximalLocus` is the full locus of simultaneous maximizers, and
-`TauCeti.GradedPair.genericPathRank` records their common ranks. Membership in the locus is
+{forward}`TauCeti.GradedPair.rankMaximalLocus` is the full locus of simultaneous maximizers, and
+{forward}`TauCeti.GradedPair.genericPathRank` records their common ranks. Membership in the locus is
 equivalent to equality of the entire path-rank function with these generic ranks. In fact this
 is the unique path-rank function whose full equality locus is open dense. These ranks are the
 invariants used to identify the generic interval type of a commuting opposite operator.
 
-The proof uses `LinearMap.dense_modulePolynomialTopology_forall_finrank_map_pow_le` for the
+The proof uses {name}`LinearMap.dense_modulePolynomialTopology_forall_finrank_map_pow_le` for the
 linear family given by the inclusion of the centralizer into the endomorphism space.
 No assertion about independent coefficients in powers of that operator is needed.
 
 ## References
 
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math.
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math.
   Extra Vol. ICM 1998, III, 409–417, §2.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.

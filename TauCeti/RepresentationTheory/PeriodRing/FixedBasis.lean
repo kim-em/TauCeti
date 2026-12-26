@@ -10,33 +10,40 @@ public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 public import TauCeti.RepresentationTheory.PeriodRing.Regular
 import TauCeti.LinearAlgebra.Basis.FixedBySemilinear
 import TauCeti.RepresentationTheory.PeriodRing.Filter.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of invariant vectors over a regular period ring
 
-Let `B` be a regular period ring for a monoid `G` (`TauCeti.IsRegularPeriodRing`), `W` a
-torsion-free `B`-module, and `σ g : W → W` (`g : G`) maps semilinear over the action of `g` on
-`B`. If the `G`-invariant vectors span `W`, then `W` has a `B`-basis of `G`-invariant vectors. The
-first condition of regularity says that a `G`-invariant fraction `b / c` lies in the image of the
-field `E`, so in particular `c ∣ b`; this is the hypothesis of
-`TauCeti.exists_basis_forall_eventually_apply_eq` for the filter `⊤`.
+Let $`B` be a regular period ring for a monoid $`G` ({name}`TauCeti.IsRegularPeriodRing`), $`W` a
+torsion-free $`B`-module, and $`\sigma g : W \to W` ($`g : G`) maps semilinear over the action of
+$`g` on $`B`. If the $`G`-invariant vectors span $`W`, then $`W` has a $`B`-basis of $`G`-invariant
+vectors. The first condition of regularity says that a $`G`-invariant fraction $`b / c` lies in the
+image of the field $`E`, so in particular $`c \mid b`; this is the hypothesis of
+{name}`TauCeti.exists_basis_forall_eventually_apply_eq` for the filter $`\top`.
 
 ## Main results
 
-* `TauCeti.IsRegularPeriodRing.exists_basis_forall_apply_eq`: a basis of invariant vectors.
-* `Representation.exists_basis_mem_periodInvariants`,
-  `Representation.periodComparison_surjective_iff_exists_basis`: for a regular period ring `B`,
-  global `B`-admissibility is equivalent to `B ⊗[F] V` admitting a `B`-basis of `G`-invariant
-  periods.
+* {forward}`TauCeti.IsRegularPeriodRing.exists_basis_forall_apply_eq`: a basis of invariant vectors.
+* {forward}`Representation.exists_basis_mem_periodInvariants`,
+  {forward}`Representation.periodComparison_surjective_iff_exists_basis`: for a regular period ring
+  $`B`, global $`B`-admissibility is equivalent to $`B \otimes_{F} V` admitting a $`B`-basis of
+  $`G`-invariant periods.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), §5.2.
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), 113–184.
-* The formal proof whose route this follows: the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  `Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.fontaine_regularity`,
-  `New.Period.le_of_fixed_mem_of_saturated`, `New.Period.IsAdmissible.exists_basis`).
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), §5.2.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994), 113–184.
+* The formal proof whose route this follows: the folder grh of https://github.com/lsernau/grh-lean
+  at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+  [Lib/PadicHodge/Crystalline/Regularity.lean][Regularity] (the source's lemma
+  New.Period.fontaine\_regularity, the source's lemma
+  New.Period.le\_of\_fixed\_mem\_of\_saturated, the source's theorem
+  New.Period.IsAdmissible.exists\_basis).
+
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -48,10 +55,10 @@ namespace TauCeti.IsRegularPeriodRing
 variable {F E G B W : Type*} [Field F] [Field E] [CommRing B] [Algebra F B] [Algebra E B]
   [Monoid G] [MulSemiringAction G B] [AddCommGroup W] [Module B W] [IsTorsionFree B W]
 
-/-- **A basis of invariant vectors over a regular period ring.** If `B` is a regular period ring
-for `G`, the maps `σ g : W → W` of a torsion-free `B`-module are semilinear over the action of
-`g` on `B`, and the vectors fixed by every `σ g` span `W`, then `W` has a `B`-basis of vectors
-fixed by every `σ g`. -/
+/-- *A basis of invariant vectors over a regular period ring.* If {lean}`B` is a regular period ring
+for {lean}`G`, the maps $`\sigma g : W \to W` of a torsion-free {lean}`B`-module are semilinear over
+the action of $`g` on {lean}`B`, and the vectors fixed by every $`\sigma g` span {lean}`W`, then
+{lean}`W` has a {lean}`B`-basis of vectors fixed by every $`\sigma g`. -/
 theorem exists_basis_forall_apply_eq (h : IsRegularPeriodRing F E G B)
     (σ : (g : G) → W →ₛₗ[MulSemiringAction.toRingHom G B g] W)
     (hspan : Submodule.span B {x : W | ∀ g, σ g x = x} = ⊤) :
@@ -73,8 +80,9 @@ variable {F G B E V : Type*} [Field F] [CommRing B] [Algebra F B] [AddCommGroup 
   [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B] [Field E] [Algebra E B]
   [SMulCommClass F E B] [SMulCommClass G E B] (ρ : Representation F G V)
 
-/-- For a regular period ring `B`, if `periodComparison B E` is surjective then `B ⊗[F] V` has a
-`B`-basis of elements of `periodInvariants B E`. -/
+/-- For a regular period ring {lean}`B`, if $`\operatorname{periodComparison}(B, E)` is surjective
+then $`B \otimes_{F} V` has a {lean}`B`-basis of elements of
+$`\operatorname{periodInvariants}(B, E)`. -/
 theorem exists_basis_mem_periodInvariants (h : TauCeti.IsRegularPeriodRing F E G B)
     (hsurj : Function.Surjective (ρ.periodComparison B E)) :
     ∃ (s : Set (B ⊗[F] V)) (b : Basis s B (B ⊗[F] V)), ∀ i, b i ∈ ρ.periodInvariants B E := by
@@ -86,8 +94,9 @@ theorem exists_basis_mem_periodInvariants (h : TauCeti.IsRegularPeriodRing F E G
     (hset ▸ (ρ.periodComparison_surjective_iff_span_eq_top B E).mp hsurj)
   exact ⟨s, b, fun i ↦ (mem_periodInvariants_iff ρ).mpr (hb i)⟩
 
-/-- For a regular period ring `B`, `periodComparison B E` is surjective if and only if `B ⊗[F] V`
-admits a `B`-basis of elements of `periodInvariants B E`. -/
+/-- For a regular period ring {lean}`B`, $`\operatorname{periodComparison}(B, E)` is surjective if
+and only if $`B \otimes_{F} V` admits a {lean}`B`-basis of elements of
+$`\operatorname{periodInvariants}(B, E)`. -/
 theorem periodComparison_surjective_iff_exists_basis (h : TauCeti.IsRegularPeriodRing F E G B) :
     Function.Surjective (ρ.periodComparison B E) ↔
       ∃ (s : Set (B ⊗[F] V)) (b : Basis s B (B ⊗[F] V)), ∀ i, b i ∈ ρ.periodInvariants B E :=

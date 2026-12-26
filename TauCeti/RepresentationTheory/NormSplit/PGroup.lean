@@ -10,29 +10,33 @@ public import Mathlib.RepresentationTheory.Coinvariants
 public import TauCeti.RepresentationTheory.NormSplit.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.RepresentationTheory.PGroupInvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Representations of `p`-groups with vanishing degree `-1` Tate cohomology
+# Representations of $`p`-groups with vanishing degree $`-1` Tate cohomology
 
-Let `G` be a finite `p`-group and `ρ` a representation of `G` on a vector space `V` over a field
-of characteristic `p`. If every vector of norm zero lies in the augmentation submodule — that is,
-if the degree `-1` Tate cohomology of `G` with coefficients in `V` vanishes — then the identity of
-`V` is a norm
-`x ↦ ∑ g, ρ g (φ (ρ g⁻¹ x))` for the conjugation action of `G` on `End(V)`
-(Serre, *Local Fields*, IX §3, Theorem 4; Brown, *Cohomology of Groups*, VI 8.5). No finiteness is
-assumed on `V`. In the theorem of Nakayama and Rim, this provides the identity-norm condition
-in characteristic `p`, which `Representation.id_mem_range_norm_linHom_of_baseChange` then lifts.
+Let $`G` be a finite $`p`-group and $`\rho` a representation of $`G` on a vector space $`V` over a
+field of characteristic $`p`. If every vector of norm zero lies in the augmentation submodule — that
+is, if the degree $`-1` Tate cohomology of $`G` with coefficients in $`V` vanishes — then the
+identity of $`V` is a norm $`x \mapsto \sum_{g} \rho(g)(\varphi(\rho(g^{-1})(x)))` for the
+conjugation action of $`G` on $`\operatorname{End}(V)` (Serre, _Local Fields_, IX §3, Theorem 4;
+Brown, _Cohomology of Groups_, VI 8.5). No finiteness is assumed on $`V`. In the theorem of Nakayama
+and Rim, this provides the identity-norm condition in characteristic $`p`, which
+{name (scope := "TauCeti.RepresentationTheory.NormSplit.BaseChange")}`Representation.id_mem_range_norm_linHom_of_baseChange`
+then lifts.
 
 ## Main statements
 
-* `Representation.id_mem_range_norm_linHom_of_ker_norm_le`: for a finite `p`-group in
-  characteristic `p`, if the kernel of the norm lies in the augmentation submodule, then the
-  identity is a norm for the conjugation action on `End(V)`.
+* {forward}`Representation.id_mem_range_norm_linHom_of_ker_norm_le`: for a finite $`p`-group in
+  characteristic $`p`, if the kernel of the norm lies in the augmentation submodule, then the
+  identity is a norm for the conjugation action on $`\operatorname{End}(V)`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IX, §3.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §8.
+* J.-P. Serre, _Local Fields_, Chapter IX, §3.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §8.
 -/
 
 public section
@@ -42,10 +46,10 @@ namespace Representation
 variable {F G V : Type*} [Field F] [Group G] [Fintype G] [AddCommGroup V] [Module F V]
   (p : ℕ) [Fact p.Prime] [CharP F p]
 
-/-- Stage of `id_mem_range_norm_linHom_of_ker_norm_le`: the map `f : (G → W) → V`,
-`w ↦ ∑ g, ρ g (w g)`, from the coinduced module on a submodule `W` that meets the augmentation
-submodule only in zero is injective. A fixed vector of its kernel is constant with value of norm
-zero in `W`. -/
+/-- Stage of {forward}`id_mem_range_norm_linHom_of_ker_norm_le`: the map $`f : (G \to W) \to V`,
+{lean}`fun w : G → W => ∑ g, ρ g (w g)`, from the coinduced module on a submodule {lean}`W` that
+meets the augmentation submodule only in zero is injective. A fixed vector of its kernel is constant
+with value of norm zero in {lean}`W`. -/
 private theorem injective_of_forall_mem_ker_norm (hG : IsPGroup p G) (ρ : Representation F G V)
     (h : LinearMap.ker ρ.norm ≤ Coinvariants.ker ρ) {W : Submodule F V}
     (hW : Coinvariants.ker ρ ⊓ W = ⊥) (σ : Representation F G (G → W))
@@ -74,10 +78,10 @@ private theorem injective_of_forall_mem_ker_norm (hG : IsPGroup p G) (ρ : Repre
   rw [hW, Submodule.mem_bot] at hmem
   exact hy0 (Subtype.ext (funext fun g ↦ Subtype.ext (by simpa [hconst g] using hmem)))
 
-/-- Stage of `id_mem_range_norm_linHom_of_ker_norm_le`: the map `f : (G → W) → V`,
-`w ↦ ∑ g, ρ g (w g)`, from the coinduced module on a submodule `W` that together with the
-augmentation submodule spans `V` is surjective. A fixed functional on its cokernel kills `W` and
-the augmentation submodule. -/
+/-- Stage of {forward}`id_mem_range_norm_linHom_of_ker_norm_le`: the map $`f : (G \to W) \to V`,
+{lean}`fun w : G → W => ∑ g, ρ g (w g)`, from the coinduced module on a submodule {lean}`W` that
+together with the augmentation submodule spans {lean}`V` is surjective. A fixed functional on its
+cokernel kills {lean}`W` and the augmentation submodule. -/
 private theorem surjective_of_sup_coinvariantsKer_eq_top (hG : IsPGroup p G)
     (ρ : Representation F G V) {W : Submodule F V} (hW : Coinvariants.ker ρ ⊔ W = ⊤)
     (σ : Representation F G (G → W)) (f : (G → W) →ₗ[F] V)
@@ -110,11 +114,12 @@ private theorem surjective_of_sup_coinvariantsKer_eq_top (hG : IsPGroup p G)
   have hv : v ∈ Coinvariants.ker ρ ⊔ W := hW ▸ Submodule.mem_top
   exact sup_le hker hW' hv
 
-/-- **A representation of a `p`-group in characteristic `p` with vanishing degree `-1` Tate
-cohomology has the identity as a norm.** If `G` is a finite `p`-group, `F` has characteristic `p`,
-and every vector of `V` of norm zero lies in the augmentation submodule, then the identity is the
-norm
-`∑ g, ρ g ∘ φ ∘ ρ g⁻¹` of an `F`-linear `φ`. -/
+/-- *A representation of a {lean}`p`-group in characteristic {lean}`p` with vanishing degree $`-1`
+Tate cohomology has the identity as a norm.* If {lean}`G` is a finite {lean}`p`-group, {lean}`F` has
+characteristic {lean}`p`, and every vector of {lean}`V` of norm zero lies in the augmentation
+submodule, then the identity is the norm {lean}`fun φ : V → V => ∑ g, ρ g ∘ φ ∘ ρ g⁻¹` of an
+{lean}`F`-linear $`\varphi`.
+-/
 theorem id_mem_range_norm_linHom_of_ker_norm_le (hG : IsPGroup p G) (ρ : Representation F G V)
     (h : LinearMap.ker ρ.norm ≤ Coinvariants.ker ρ) :
     LinearMap.id ∈ LinearMap.range (linHom ρ ρ).norm := by

@@ -11,71 +11,80 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Basi
 import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 -- Non-public: the extension of a linear functional from a subspace is used only inside proofs.
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The almost-split sequence of the `A₂` quiver
+# The almost-split sequence of the $`A_2` quiver
 
-The `A₂` quiver `• → •` is the generalized Kronecker quiver on a one-element arrow type, and it has
-exactly three indecomposable representations: the two vertex simples `S₁ = (k → 0)` and
-`S₂ = (0 → k)` and the vertex projective `P₁ = (k →^{id} k)`, classified in
-`TauCeti.RepresentationTheory.Quiver.Kronecker.Indecomposable`. This file builds the short exact
-sequence
+The $`A_2` quiver $`\bullet \to \bullet` is the generalized Kronecker quiver on a one-element arrow
+type, and it has exactly three indecomposable representations: the two vertex simples
+$`S_1 = (k \to 0)` and $`S_2 = (0 \to k)` and the vertex projective
+$`P_1 = (k \xrightarrow{\operatorname{id}} k)`, classified in
+{module}`TauCeti.RepresentationTheory.Quiver.Kronecker.Indecomposable`. This file builds the short
+exact sequence
 
-`0 ⟶ S₂ ⟶ P₁ ⟶ S₁ ⟶ 0`
+$`0 \longrightarrow S_2 \longrightarrow P_1 \longrightarrow S_1 \longrightarrow 0`
 
-joining them and proves that it is an **almost-split (Auslander--Reiten) sequence**: its inclusion
-is left almost split and its projection is right almost split. By the uniqueness theorem
-`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso` every almost-split sequence ending at `S₁`
-is isomorphic to it, so `S₂` is the Auslander--Reiten translate of `S₁` and the Auslander--Reiten
-quiver of the `A₂` quiver is the three-vertex mesh `S₂ → P₁ → S₁`.
+joining them and proves that it is an *almost-split (Auslander--Reiten) sequence*: its inclusion is
+left almost split and its projection is right almost split. By the uniqueness theorem
+{name (scope := "TauCeti.CategoryTheory.AlmostSplit.Uniqueness")}`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso`
+every almost-split sequence ending at $`S_1` is isomorphic to it, so $`S_2` is the Auslander--Reiten
+translate of $`S_1` and the Auslander--Reiten quiver of the $`A_2` quiver is the three-vertex mesh
+$`S_2 \to P_1 \to S_1`.
 
-Both lifting properties come out of a single computation at each end, and neither needs a
-finiteness hypothesis. A morphism `M ⟶ S₁` is a pair consisting of a linear functional on the
-vertex space of `M` at the source and the zero map at the target; it splits exactly when that
+Both lifting properties come out of a single computation at each end, and neither needs a finiteness
+hypothesis. A morphism $`M \longrightarrow S_1` is a pair consisting of a linear functional on the
+vertex space of $`M` at the source and the zero map at the target; it splits exactly when that
 functional is nonzero somewhere on the kernel of the arrow
-(`TauCeti.isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src`), and when it is
-not, the functional kills that kernel and hence extends along the arrow, which is precisely a
-factorization through `P₁ ↠ S₁`. Dually a morphism `S₂ ⟶ M` is a vector of the vertex space of `M`
-at the target; it splits exactly when that vector misses the image of the arrow
-(`TauCeti.isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt`), and when it does not, a preimage of
-it under the arrow is what a factorization through `S₂ ↪ P₁` needs at the source.
+({forward}`TauCeti.isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src`), and
+when it is not, the functional kills that kernel and hence extends along the arrow, which is
+precisely a factorization through $`P_1 \twoheadrightarrow S_1`. Dually a morphism
+$`S_2 \longrightarrow M` is a vector of the vertex space of $`M` at the target; it splits exactly
+when that vector misses the image of the arrow
+({forward}`TauCeti.isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt`), and when it does not, a
+preimage of it under the arrow is what a factorization through $`S_2 \hookrightarrow P_1` needs at
+the source.
 
 ## Main definitions
 
-* `TauCeti.kroneckerProjSrcEquiv` and `TauCeti.kroneckerProjTgtEquiv`: the two vertex spaces of
-  `P₁` as the base field, the trivial path and the arrow being their basis vectors.
-* `TauCeti.kroneckerSimpleTgtToIndecProjRep`: the inclusion `S₂ ↪ P₁`.
-* `TauCeti.kroneckerARSequence`: the short complex `0 ⟶ S₂ ⟶ P₁ ⟶ S₁ ⟶ 0`.
+* {forward}`TauCeti.kroneckerProjSrcEquiv` and {forward}`TauCeti.kroneckerProjTgtEquiv`: the two
+  vertex spaces of $`P_1` as the base field, the trivial path and the arrow being their basis
+  vectors.
+* {forward}`TauCeti.kroneckerSimpleTgtToIndecProjRep`: the inclusion $`S_2 \hookrightarrow P_1`.
+* {forward}`TauCeti.kroneckerARSequence`: the short complex
+  $`0 \longrightarrow S_2 \longrightarrow P_1 \longrightarrow S_1 \longrightarrow 0`.
 
 ## Main results
 
-* `TauCeti.isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src` and
-  `TauCeti.isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt`: **the two splitting criteria** at the
-  two ends of the sequence.
-* `TauCeti.indecProjRep_map_arrowPath_injective` and
-  `TauCeti.indecProjRep_map_arrowPath_surjective`: **the arrow acts invertibly on `P₁`**.
-* `TauCeti.shortExact_kroneckerARSequence`: **the sequence is short exact**, the inclusion being a
-  kernel of the projection.
-* `TauCeti.isLeftAlmostSplit_kroneckerARSequence_f` and
-  `TauCeti.isRightAlmostSplit_kroneckerARSequence_g`: **its two maps are almost split** on the
-  corresponding sides.
-* `TauCeti.isAlmostSplit_kroneckerARSequence`: **the sequence is almost split.**
+* {forward}`TauCeti.isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src` and
+  {forward}`TauCeti.isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt`: *the two splitting criteria*
+  at the two ends of the sequence.
+* {forward}`TauCeti.indecProjRep_map_arrowPath_injective` and
+  {forward}`TauCeti.indecProjRep_map_arrowPath_surjective`: *the arrow acts invertibly on $`P_1`*.
+* {forward}`TauCeti.shortExact_kroneckerARSequence`: *the sequence is short exact*, the inclusion
+  being a kernel of the projection.
+* {forward}`TauCeti.isLeftAlmostSplit_kroneckerARSequence_f` and
+  {forward}`TauCeti.isRightAlmostSplit_kroneckerARSequence_g`: *its two maps are almost split* on
+  the corresponding sides.
+* {forward}`TauCeti.isAlmostSplit_kroneckerARSequence`: *the sequence is almost split.*
 
 ## Implementation notes
 
-The lifting quantifiers of `TauCeti.IsLeftAlmostSplit` and `TauCeti.IsRightAlmostSplit` range over
-*all* representations of the quiver, with no finite-dimensionality restriction; the implementation
-notes of `TauCeti/CategoryTheory/AlmostSplit/Basic.lean` record that this is a strictly stronger
-condition than the one an Auslander--Reiten theory over a finite-dimensional algebra asks for, and
-that the general existence theorem fails in that form. Nothing is lost by proving the stronger
-statement here: the two criteria above hold for an arbitrary representation, because the extension
-of a linear functional from a subspace and the existence of a functional separating a vector from
-a subspace are available over a field in any dimension.
+The lifting quantifiers of {name}`TauCeti.IsLeftAlmostSplit` and {name}`TauCeti.IsRightAlmostSplit`
+range over _all_ representations of the quiver, with no finite-dimensionality restriction; the
+implementation notes of {module}`TauCeti.CategoryTheory.AlmostSplit.Basic` record that this is a
+strictly stronger condition than the one an Auslander--Reiten theory over a finite-dimensional
+algebra asks for, and that the general existence theorem fails in that form. Nothing is lost by
+proving the stronger statement here: the two criteria above hold for an arbitrary representation,
+because the extension of a linear functional from a subspace and the existence of a functional
+separating a vector from a subspace are available over a field in any dimension.
 
 ## References
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
-Ch. IV, and Schiffler, *Quiver Representations*, Ch. 3.
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
+Ch. IV, and Schiffler, _Quiver Representations_, Ch. 3.
 -/
 
 public section
@@ -88,18 +97,18 @@ universe u
 
 variable (k : Type u) [Field k] (A : Type)
 
-/-! ### The two vertex spaces of `P₁` -/
+/-! ### The two vertex spaces of $`P_1` -/
 
-/-- The vector space `(P₁)₁` that the projective `P₁` of the `A₂` quiver puts at the source is a
-line: the trivial path is its only basis vector. -/
+/-- The vector space $`(P_1)_1` that the projective $`P_1` of the $`A_2` quiver puts at the source
+is a line: the trivial path is its only basis vector. -/
 noncomputable def kroneckerProjSrcEquiv :
     (indecProjRep k (Quiver.Kronecker A) src).obj src ≃ₗ[k] k :=
   (indecProjRepBasis k src src).repr.trans (Finsupp.uniqueLinearEquiv k k Quiver.Path.nil)
 
 variable [Unique A]
 
-/-- The vector space `(P₁)₂` that the projective `P₁` of the `A₂` quiver puts at the target is a
-line: the single arrow is its only basis vector. -/
+/-- The vector space $`(P_1)_2` that the projective $`P_1` of the $`A_2` quiver puts at the target
+is a line: the single arrow is its only basis vector. -/
 noncomputable def kroneckerProjTgtEquiv :
     (indecProjRep k (Quiver.Kronecker A) src).obj tgt ≃ₗ[k] k :=
   (indecProjRepBasis k src tgt).repr.trans (Finsupp.uniqueLinearEquiv k k (arrowPath default))
@@ -107,21 +116,21 @@ noncomputable def kroneckerProjTgtEquiv :
 variable {k A}
 
 omit [Unique A] in
-/-- The identification of `(P₁)₁` with the base field sends its basis vector to `1`. -/
+/-- The identification of $`(P_1)_1` with the base field sends its basis vector to $`1`. -/
 @[simp]
 theorem kroneckerProjSrcEquiv_basis (p : Quiver.Path (src : Quiver.Kronecker A) src) :
     kroneckerProjSrcEquiv k A (indecProjRepBasis k src src p) = 1 := by
   rw [kroneckerProjSrcEquiv]
   simp [Subsingleton.elim p Quiver.Path.nil]
 
-/-- The identification of `(P₁)₂` with the base field sends its basis vector to `1`. -/
+/-- The identification of $`(P_1)_2` with the base field sends its basis vector to $`1`. -/
 @[simp]
 theorem kroneckerProjTgtEquiv_basis (p : Quiver.Path (src : Quiver.Kronecker A) tgt) :
     kroneckerProjTgtEquiv k A (indecProjRepBasis k src tgt p) = 1 := by
   rw [kroneckerProjTgtEquiv]
   simp [Subsingleton.elim p (arrowPath default)]
 
-/-- **The arrow of the `A₂` quiver acts on `P₁` by the identity**, read through the two
+/-- *The arrow of the $`A_2` quiver acts on $`P_1` by the identity*, read through the two
 identifications of its vertex spaces with the base field. -/
 @[simp]
 theorem kroneckerProjTgtEquiv_map (a : A)
@@ -139,22 +148,24 @@ theorem kroneckerProjTgtEquiv_map (a : A)
 
 omit [Unique A] in
 /-- Two equal morphisms of modules agree on every element. The analogue for a general concrete
-category, `CategoryTheory.ConcreteCategory.congr_fun`, is not available in the pinned Mathlib. -/
+category,
+{name (scope := "Mathlib.CategoryTheory.ConcreteCategory.Forget")}`CategoryTheory.ConcreteCategory.congr_fun`,
+is not available in the pinned Mathlib. -/
 private theorem congr_hom_apply {M N : ModuleCat.{u} k} {f g : M ⟶ N} (h : f = g) (x : M) :
     f x = g x := by
   rw [h]
 
 omit [Unique A] in
-/-- A zero object of `ModuleCat` has only the zero element. -/
+/-- A zero object of {name}`ModuleCat` has only the zero element. -/
 private theorem eq_zero_of_isZero {M : ModuleCat.{u} k} (h : IsZero M) (x : M) : x = 0 :=
   (ModuleCat.subsingleton_of_isZero h).elim x 0
 
 /-! ### The two maps of the sequence -/
 
 variable (k A) in
-/-- **The inclusion `S₂ ↪ P₁`** of the vertex simple at the target of the `A₂` quiver into the
-vertex projective at its source: the zero map at the source, and the identification of the two
-lines at the target. -/
+/-- *The inclusion $`S_2 \hookrightarrow P_1`* of the vertex simple at the target of the $`A_2`
+quiver into the vertex projective at its source: the zero map at the source, and the identification
+of the two lines at the target. -/
 noncomputable def kroneckerSimpleTgtToIndecProjRep :
     simpleRep k (Quiver.Kronecker A) tgt ⟶ indecProjRep k (Quiver.Kronecker A) src :=
   kroneckerHom 0
@@ -162,13 +173,14 @@ noncomputable def kroneckerSimpleTgtToIndecProjRep :
       (simpleRepSelfEquiv k tgt).toLinearMap))
     fun _ ↦ (isZero_simpleRep_obj src_ne_tgt).eq_of_src _ _
 
-/-- At the source, the inclusion `S₂ ↪ P₁` is the zero map, its source vertex space being zero. -/
+/-- At the source, the inclusion $`S_2 \hookrightarrow P_1` is the zero map, its source vertex space
+being zero. -/
 @[simp]
 theorem kroneckerSimpleTgtToIndecProjRep_app_src :
     (kroneckerSimpleTgtToIndecProjRep k A).app src = 0 :=
   kroneckerHom_app_src _ _ _
 
-/-- At the target, the inclusion `S₂ ↪ P₁` identifies the two lines. -/
+/-- At the target, the inclusion $`S_2 \hookrightarrow P_1` identifies the two lines. -/
 @[simp]
 theorem kroneckerSimpleTgtToIndecProjRep_app_tgt :
     (kroneckerSimpleTgtToIndecProjRep k A).app tgt
@@ -176,7 +188,7 @@ theorem kroneckerSimpleTgtToIndecProjRep_app_tgt :
         (simpleRepSelfEquiv k tgt).toLinearMap) :=
   kroneckerHom_app_tgt _ _ _
 
-/-- The value of the inclusion `S₂ ↪ P₁` at the target, on an element. -/
+/-- The value of the inclusion $`S_2 \hookrightarrow P_1` at the target, on an element. -/
 theorem kroneckerSimpleTgtToIndecProjRep_app_tgt_apply
     (x : (simpleRep k (Quiver.Kronecker A) tgt).obj tgt) :
     (kroneckerSimpleTgtToIndecProjRep k A).app tgt x
@@ -187,7 +199,8 @@ theorem kroneckerSimpleTgtToIndecProjRep_app_tgt_apply
 /-! ### The sequence -/
 
 variable (k A) in
-/-- **The Auslander--Reiten sequence of the `A₂` quiver** `0 ⟶ S₂ ⟶ P₁ ⟶ S₁ ⟶ 0`. -/
+/-- *The Auslander--Reiten sequence of the $`A_2` quiver*
+$`0 \longrightarrow S_2 \longrightarrow P_1 \longrightarrow S_1 \longrightarrow 0`. -/
 -- The second map repeats the construction of `indecProjRepToSimpleRep`, which asks for a base field
 -- in the universe `max v w` of the vertices and the arrows, hence `k : Type` for the small vertex
 -- and arrow types here, whereas this file takes `k : Type u`.
@@ -218,23 +231,23 @@ theorem kroneckerARSequence_X₂ :
 theorem kroneckerARSequence_X₃ :
     (kroneckerARSequence k A).X₃ = simpleRep k (Quiver.Kronecker A) src := rfl
 
-/-- The first map of the sequence is the inclusion `S₂ ↪ P₁`. -/
+/-- The first map of the sequence is the inclusion $`S_2 \hookrightarrow P_1`. -/
 @[simp]
 theorem kroneckerARSequence_f :
     (kroneckerARSequence k A).f = kroneckerSimpleTgtToIndecProjRep k A := rfl
 
-/-- The second map of the sequence is the morphism the universal property of `P₁` attaches to the
-generator of the line `(S₁)₁`. -/
+/-- The second map of the sequence is the morphism the universal property of $`P_1` attaches to the
+generator of the line $`(S_1)_1`. -/
 @[simp]
 theorem kroneckerARSequence_g :
     (kroneckerARSequence k A).g
       = indecProjRepHom src (simpleRep k (Quiver.Kronecker A) src) (simpleRepGenerator k src) :=
   rfl
 
-/-! ### The arrow acts invertibly on `P₁` -/
+/-! ### The arrow acts invertibly on $`P_1` -/
 
 omit [Unique A] in
-/-- **An arrow of the Kronecker quiver acts injectively on `P₁`.**  The source space is a line
+/-- *An arrow of the Kronecker quiver acts injectively on $`P_1`.*  The source space is a line
 spanned by the trivial path, which the arrow carries to the basis vector of the arrow path. -/
 theorem indecProjRep_map_arrowPath_injective (a : A) :
     Function.Injective ((indecProjRep k (Quiver.Kronecker A) src).map (arrowPath a)).hom := by
@@ -248,7 +261,7 @@ theorem indecProjRep_map_arrowPath_injective (a : A) :
   · rw [hz', h, zero_smul]
   · exact absurd h (Module.Basis.ne_zero _ _)
 
-/-- **The arrow of the `A₂` quiver acts surjectively on `P₁`.** -/
+/-- *The arrow of the $`A_2` quiver acts surjectively on $`P_1`.* -/
 theorem indecProjRep_map_arrowPath_surjective (a : A) :
     Function.Surjective ((indecProjRep k (Quiver.Kronecker A) src).map (arrowPath a)).hom := by
   intro y
@@ -256,8 +269,9 @@ theorem indecProjRep_map_arrowPath_surjective (a : A) :
     (kroneckerProjTgtEquiv k A).injective ?_⟩
   rw [kroneckerProjTgtEquiv_map, LinearEquiv.apply_symm_apply]
 
-/-- **The projection `P₁ ↠ S₁` is the identification of the two lines at the source**, read through
-`TauCeti.simpleRepSelfEquiv` and `TauCeti.kroneckerProjSrcEquiv`. -/
+/-- *The projection $`P_1 \twoheadrightarrow S_1` is the identification of the two lines at the
+source*, read through {name}`TauCeti.simpleRepSelfEquiv` and {name}`TauCeti.kroneckerProjSrcEquiv`.
+-/
 theorem simpleRepSelfEquiv_kroneckerARSequence_g_app_src
     (y : (indecProjRep k (Quiver.Kronecker A) src).obj src) :
     simpleRepSelfEquiv k src ((kroneckerARSequence k A).g.app src y)
@@ -279,8 +293,8 @@ theorem simpleRepSelfEquiv_kroneckerARSequence_g_app_src
 
 variable {Z : QuiverRep k (Quiver.Kronecker A)}
 
-/-- **A morphism into the vertex simple `S₁` of the `A₂` quiver splits exactly when it is nonzero
-somewhere on the kernel of the arrow.** A section of such a morphism is a vector of the source
+/-- *A morphism into the vertex simple $`S_1` of the $`A_2` quiver splits exactly when it is nonzero
+somewhere on the kernel of the arrow.* A section of such a morphism is a vector of the source
 vertex space killed by the arrow, on which the morphism does not vanish. -/
 theorem isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src
     (ψ : Z ⟶ simpleRep k (Quiver.Kronecker A) src) :
@@ -338,7 +352,7 @@ theorem isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src
       field_simp
 
 omit [Unique A] in
-/-- A split monomorphism out of the vertex simple `S₂` of the Kronecker quiver sends the generator
+/-- A split monomorphism out of the vertex simple $`S_2` of the Kronecker quiver sends the generator
 outside the sum of the images of the arrows. -/
 private theorem notMem_iSup_range_of_isSplitMono_of_hom_simpleRep_tgt
     {ψ : simpleRep k (Quiver.Kronecker A) tgt ⟶ Z} (hψ : IsSplitMono ψ) :
@@ -360,7 +374,7 @@ private theorem notMem_iSup_range_of_isSplitMono_of_hom_simpleRep_tgt
   exact simpleRepGenerator_ne_zero k tgt (hid.symm.trans (LinearMap.mem_ker.mp (hle hmem)))
 
 omit [Unique A] in
-/-- A morphism out of the vertex simple `S₂` of the Kronecker quiver whose value on the generator
+/-- A morphism out of the vertex simple $`S_2` of the Kronecker quiver whose value on the generator
 lies outside the sum of the images of the arrows is a split monomorphism. -/
 private theorem isSplitMono_of_notMem_iSup_range_of_hom_simpleRep_tgt
     {ψ : simpleRep k (Quiver.Kronecker A) tgt ⟶ Z}
@@ -379,9 +393,9 @@ private theorem isSplitMono_of_notMem_iSup_range_of_hom_simpleRep_tgt
     rw [kroneckerHom_app_tgt]
     exact simpleRep_obj_hom_ext_generator hθv
 
-/-- **A morphism out of the vertex simple `S₂` of the `A₂` quiver splits exactly when it misses the
-image of the arrow.** A retraction of such a morphism is a linear functional killing that image and
-not the image of the generator. -/
+/-- *A morphism out of the vertex simple $`S_2` of the $`A_2` quiver splits exactly when it misses
+the image of the arrow.* A retraction of such a morphism is a linear functional killing that image
+and not the image of the generator. -/
 theorem isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt
     (ψ : simpleRep k (Quiver.Kronecker A) tgt ⟶ Z) :
     IsSplitMono ψ ↔ ψ.app tgt (simpleRepGenerator k tgt)
@@ -393,11 +407,12 @@ theorem isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt
 /-! ### The sequence is almost split -/
 
 variable (k A) in
-/-- **The projection `P₁ ↠ S₁` of the `A₂` quiver is right almost split**: it is not a split
-epimorphism, and every morphism into `S₁` that is not a split epimorphism factors through it.  By
-`TauCeti.isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src` the latter means
-that the functional it is at the source kills the kernel of the arrow, and a functional killing
-that kernel extends along the arrow to the target vertex space. -/
+/-- *The projection $`P_1 \twoheadrightarrow S_1` of the $`A_2` quiver is right almost split*: it is
+not a split epimorphism, and every morphism into $`S_1` that is not a split epimorphism factors
+through it. By
+{name}`TauCeti.isSplitEpi_iff_exists_map_eq_zero_and_app_ne_zero_of_hom_simpleRep_src` the latter
+means that the functional it is at the source kills the kernel of the arrow, and a functional
+killing that kernel extends along the arrow to the target vertex space. -/
 theorem isRightAlmostSplit_kroneckerARSequence_g :
     IsRightAlmostSplit (kroneckerARSequence k A).g := by
   refine isRightAlmostSplit_iff.mpr ⟨fun hs ↦ ?_, fun W ψ hψ ↦ ?_⟩
@@ -458,11 +473,11 @@ theorem isRightAlmostSplit_kroneckerARSequence_g :
       rw [simpleRepSelfEquiv_kroneckerARSequence_g_app_src, LinearEquiv.apply_symm_apply]
 
 variable (k A) in
-/-- **The inclusion `S₂ ↪ P₁` of the `A₂` quiver is left almost split**: it is not a split
-monomorphism, and every morphism out of `S₂` that is not a split monomorphism factors through it.
-By `TauCeti.isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt` the latter means that the image of
-the generator lies in the image of the arrow, and a preimage of it is exactly what the factoring
-morphism needs at the source vertex. -/
+/-- *The inclusion $`S_2 \hookrightarrow P_1` of the $`A_2` quiver is left almost split*: it is not
+a split monomorphism, and every morphism out of $`S_2` that is not a split monomorphism factors
+through it. By {name}`TauCeti.isSplitMono_iff_notMem_range_of_hom_simpleRep_tgt` the latter means
+that the image of the generator lies in the image of the arrow, and a preimage of it is exactly what
+the factoring morphism needs at the source vertex. -/
 theorem isLeftAlmostSplit_kroneckerARSequence_f :
     IsLeftAlmostSplit (kroneckerARSequence k A).f := by
   refine isLeftAlmostSplit_iff.mpr ⟨fun hs ↦ ?_, fun W ψ hψ ↦ ?_⟩
@@ -508,8 +523,8 @@ theorem isLeftAlmostSplit_kroneckerARSequence_f :
             • ψ.app tgt (simpleRepGenerator k tgt) = ψ.app tgt (simpleRepGenerator k tgt)
       rw [simpleRepSelfEquiv_apply_generator, LinearEquiv.apply_symm_apply, one_smul]
 
-/-- **The inclusion `S₂ ↪ P₁` is a monomorphism**: it is injective at the target, and the vertex
-space of `S₂` at the source is zero. -/
+/-- *The inclusion $`S_2 \hookrightarrow P_1` is a monomorphism*: it is injective at the target, and
+the vertex space of $`S_2` at the source is zero. -/
 instance mono_kroneckerARSequence_f : Mono (kroneckerARSequence k A).f := by
   constructor
   intro W u v huv
@@ -524,8 +539,8 @@ instance mono_kroneckerARSequence_f : Mono (kroneckerARSequence k A).f := by
   exact (kroneckerSimpleTgtToIndecProjRep_app_tgt_apply _).symm.trans
     ((congr_hom_apply h x).trans (kroneckerSimpleTgtToIndecProjRep_app_tgt_apply _))
 
-/-- **The projection `P₁ ↠ S₁` is an epimorphism**: it is surjective at the source, and the vertex
-space of `S₁` at the target is zero. -/
+/-- *The projection $`P_1 \twoheadrightarrow S_1` is an epimorphism*: it is surjective at the
+source, and the vertex space of $`S_1` at the target is zero. -/
 instance epi_kroneckerARSequence_g : Epi (kroneckerARSequence k A).g := by
   constructor
   intro W u v huv
@@ -543,9 +558,10 @@ instance epi_kroneckerARSequence_g : Epi (kroneckerARSequence k A).g := by
   exact congr_hom_apply h y
 
 variable (k A) in
-/-- **The sequence `0 ⟶ S₂ ⟶ P₁ ⟶ S₁ ⟶ 0` of the `A₂` quiver is short exact.** Exactness is checked
-vertex by vertex: at the source the first term vanishes and the projection is injective, and at the
-target the last term vanishes and the inclusion is surjective. -/
+/-- *The sequence $`0 \longrightarrow S_2 \longrightarrow P_1 \longrightarrow S_1 \longrightarrow 0`
+of the $`A_2` quiver is short exact.* Exactness is checked vertex by vertex: at the source the first
+term vanishes and the projection is injective, and at the target the last term vanishes and the
+inclusion is surjective. -/
 theorem shortExact_kroneckerARSequence : (kroneckerARSequence k A).ShortExact where
   exact := by
     refine (ShortComplex.exact_iff_evaluation _).mpr fun j ↦ ?_
@@ -567,12 +583,13 @@ theorem shortExact_kroneckerARSequence : (kroneckerARSequence k A).ShortExact wh
       exact LinearEquiv.symm_apply_apply _ _
 
 variable (k A) in
-/-- **The sequence `0 ⟶ S₂ ⟶ P₁ ⟶ S₁ ⟶ 0` is an almost-split sequence of the `A₂` quiver.** It is
-short exact, its inclusion is left almost split and its projection is right almost split, so it is
-an Auslander--Reiten sequence ending at the vertex simple `S₁`; by
-`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso` it is unique up to isomorphism among the
-almost-split sequences ending at `S₁`, and `S₂` is therefore the Auslander--Reiten translate of
-`S₁`. -/
+/-- *The sequence $`0 \longrightarrow S_2 \longrightarrow P_1 \longrightarrow S_1 \longrightarrow 0`
+is an almost-split sequence of the $`A_2` quiver.* It is short exact, its inclusion is left almost
+split and its projection is right almost split, so it is an Auslander--Reiten sequence ending at the
+vertex simple $`S_1`; by
+{name (scope := "TauCeti.CategoryTheory.AlmostSplit.Uniqueness")}`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso`
+it is unique up to isomorphism among the almost-split sequences ending at $`S_1`, and $`S_2` is
+therefore the Auslander--Reiten translate of $`S_1`. -/
 theorem isAlmostSplit_kroneckerARSequence : (kroneckerARSequence k A).IsAlmostSplit where
   shortExact := shortExact_kroneckerARSequence k A
   isLeftAlmostSplit_f := isLeftAlmostSplit_kroneckerARSequence_f k A

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Map
 
+set_option doc.verso true
+
 /-!
 # Orbit coordinates for permutation Hecke algebras
 
@@ -21,10 +23,10 @@ extension without a flatness assumption.
 
 ## References
 
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3, equation (2),
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, §3, equation (2),
   for the tensor-word centralizer over arbitrary commutative rings.
 -/
 
@@ -37,10 +39,11 @@ namespace TauCeti.PermutationHecke
 
 variable (G S A : Type*) [Group G] [MulAction G S] [Semiring A]
 
-/-- Orbit values identify the permutation Hecke module with the free module on diagonal orbits.
-The coefficient at an orbit is the value at any representative of that orbit.
-This is the finite-orbit-support counterpart of Mathlib's `Setoid.liftFinsuppEquiv`:
-equivalence classes may be infinite because support is measured on the orbit space. -/
+/-- Orbit values identify the permutation Hecke module with the free module on diagonal orbits. The
+coefficient at an orbit is the value at any representative of that orbit. This is the
+finite-orbit-support counterpart of Mathlib's
+{name (scope := "Mathlib.Data.Finsupp.Quotient")}`Setoid.liftFinsuppEquiv`: equivalence classes may
+be infinite because support is measured on the orbit space. -/
 def orbitCoeffs : permutationHeckeModule G S A ≃ₗ[A]
     (orbitRel.Quotient G (S × S) →₀ A) where
   toFun h := Finsupp.ofSupportFinite

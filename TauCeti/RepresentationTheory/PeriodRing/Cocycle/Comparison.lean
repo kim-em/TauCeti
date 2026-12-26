@@ -9,43 +9,57 @@ public import TauCeti.RepresentationTheory.PeriodRing.Cocycle.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.LinearMap
 import TauCeti.RepresentationTheory.PeriodRing.ChangeOfRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of period ring, cohomology comparison, and rank for period-trivialized cocycles
 
-Properties of `Representation.periodCocycles B ρ` for a representation `ρ` of `G` on an
-`F`-module `V` and a commutative `F`-algebra `B` with a `G`-action by `F`-algebra endomorphisms:
+Properties of $`\operatorname{periodCocycles}(B, \rho)` for a representation $`\rho` of $`G` on an
+$`F`-module $`V` and a commutative $`F`-algebra $`B` with a $`G`-action by $`F`-algebra
+endomorphisms:
 
-* **Change of period ring**: `G`-equivariant `F`-algebra maps transfer `periodCocycles`, so two
-  period rings with maps in both directions—or an injective `ι : B₀ →ₐ[F] B` whose range contains
-  a `G`-equivariant endomorphism `φ : B →ₐ[F] B`—yield the same submodule of trivialized cocycles.
-* **Commuting actions**: any `DistribSMul R V` commuting with `F` and `G` preserves
-  `ρ.periodCocycles B`.
-* **Saturation**: if `algebraMap F B a` is a unit (for instance `a ≠ 0` in `ℤ_p` and `B` a
-  `ℚ_p`-algebra), then `a • c ∈ ρ.periodCocycles B` iff `c ∈ ρ.periodCocycles B`
-  (`smul_mem_periodCocycles_iff_of_isUnit`, `smul_mem_periodCocycles_iff_of_ne_zero`); in
-  particular every map whose `a`-multiple is a coboundary is `B`-trivialized
-  (`mem_periodCocycles_of_smul_eq_coboundary`).
-* **Group cohomology and dimension**: `c ∈ ρ.periodCocycles B` iff `1 ⊗ c` lies in
-  `groupCohomology.coboundaries₁ (Rep.of (ρ.periodRepresentation B))`, `ρ.periodCocycles B`
-  lies in `cocycles₁` for nontrivial `B` over a field, and
-  `dim_F (ρ.periodCocycles B) + dim_F ρ.invariants = dim_F V + dim_F (Z_B / B¹)`.
+* *Change of period ring*: $`G`-equivariant $`F`-algebra maps transfer
+  {forward_lean (ns := Representation)}`periodCocycles`, so two period rings with maps in both
+  directions—or an injective $`F`-algebra map $`\iota \colon B_0 \to B` whose range contains a
+  $`G`-equivariant $`F`-algebra endomorphism $`\varphi \colon B \to B`—yield the same submodule of
+  trivialized cocycles.
+* *Commuting actions*: any {name}`DistribSMul` action of $`R` on $`V` commuting with $`F` and $`G`
+  preserves $`\operatorname{periodCocycles}(B, \rho)`.
+* *Saturation*: if the image of $`a` under {name}`algebraMap` from $`F` to $`B` is a unit (for
+  instance $`a \ne 0` in $`\mathbb{Z}_p` and $`B` a $`\mathbb{Q}_p`-algebra), then
+  $`a \cdot c \in \operatorname{periodCocycles}(B, \rho)` iff
+  $`c \in \operatorname{periodCocycles}(B, \rho)`
+  ({forward (full := Representation.smul_mem_periodCocycles_iff_of_isUnit)}`smul_mem_periodCocycles_iff_of_isUnit`,
+  {forward (full := Representation.smul_mem_periodCocycles_iff_of_ne_zero)}`smul_mem_periodCocycles_iff_of_ne_zero`);
+  in particular every map whose $`a`-multiple is a coboundary is $`B`-trivialized
+  ({forward (full := Representation.mem_periodCocycles_of_smul_eq_coboundary)}`mem_periodCocycles_of_smul_eq_coboundary`).
+* *Group cohomology and dimension*: $`c \in \operatorname{periodCocycles}(B, \rho)` iff
+  $`1 \otimes c` lies in the coboundaries {name}`groupCohomology.coboundaries₁` of the
+  representation {name}`Representation.periodRepresentation` of $`\rho` and $`B`,
+  $`\operatorname{periodCocycles}(B, \rho)` lies in {name}`groupCohomology.cocycles₁` for nontrivial
+  $`B` over a field, and
+  $`\dim_F \operatorname{periodCocycles}(B, \rho) + \dim_F \operatorname{invariants}(\rho) = \dim_F V + \dim_F (Z_B / B^1)`.
 
 ## Provenance
 
-Original formalization written directly in Tau Ceti's `Representation.periodCocycles` and
-`groupCohomology` framework, except for the saturation lemmas, which are adapted from
-leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), file `src/Lib/PadicHodge/BlochKato.lean`
-(`New.Period.crysCocycles.mem_of_smul_mem`), generalized from `ℤ_p`-scalars and `B_max` to any
-scalar that becomes a unit in the period ring.
+Original formalization written directly in Tau Ceti's {name}`Representation.periodCocycles` and
+{name}`groupCohomology` framework, except for the saturation lemmas, which are adapted from
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis
+at commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), file [src/Lib/PadicHodge/BlochKato.lean][BlochKato] (the
+source's lemma [New.Period.crysCocycles.mem\_of\_smul\_mem][BlochKato]), generalized from
+$`\mathbb{Z}_p`-scalars and $`B_{\max}` to any scalar that becomes a unit in the period ring.
 
 ## References
 
-* S. Bloch and K. Kato, *L-functions and Tamagawa numbers of motives*, in *The Grothendieck
-  Festschrift*, Vol. I, Progr. Math. **86** (1990), 333–400.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5.
+* S. Bloch and K. Kato, _L-functions and Tamagawa numbers of motives_, in *The Grothendieck
+  Festschrift*, Vol. I, Progr. Math. *86* (1990), 333–400.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[BlochKato]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/PadicHodge/BlochKato.lean
 -/
 
 public section
@@ -61,8 +75,8 @@ variable {F G B V : Type*} [CommRing F] [Monoid G]
   [CommRing B] [Algebra F B] [MulSemiringAction G B] [SMulCommClass G F B]
   [AddCommGroup V] [Module F V]
 
-/-- A `G`-equivariant `F`-algebra homomorphism `φ : B →ₐ[F] B'` maps `B`-trivialized cocycles
-into `B'`-trivialized cocycles. -/
+/-- A {lean}`G`-equivariant {lean}`F`-algebra homomorphism {lean}`φ : B →ₐ[F] B'` maps
+{lean}`B`-trivialized cocycles into {lean}`B'`-trivialized cocycles. -/
 theorem periodCocycles_le_of_algHom {B' : Type*} [CommRing B'] [Algebra F B']
     [MulSemiringAction G B'] [SMulCommClass G F B'] (ρ : Representation F G V) (φ : B →ₐ[F] B')
     (hφ : ∀ (g : G) (b : B), φ (g • b) = g • φ b) :
@@ -74,8 +88,8 @@ theorem periodCocycles_le_of_algHom {B' : Type*} [CommRing B'] [Algebra F B']
   rw [LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply, map_one, map_sub] at h
   rw [h, periodAction_apply, periodAction_apply, rTensor_map_toAlgHom_comm ρ φ hφ g y]
 
-/-- Two period rings linked by `G`-equivariant `F`-algebra homomorphisms in both directions
-have the same submodule of trivialized cocycles. -/
+/-- Two period rings linked by {lean}`G`-equivariant {lean}`F`-algebra homomorphisms in both
+directions have the same submodule of trivialized cocycles. -/
 theorem periodCocycles_eq_of_algHom {B' : Type*} [CommRing B'] [Algebra F B']
     [MulSemiringAction G B'] [SMulCommClass G F B'] (ρ : Representation F G V)
     (φ : B →ₐ[F] B') (hφ : ∀ (g : G) (b : B), φ (g • b) = g • φ b)
@@ -83,10 +97,11 @@ theorem periodCocycles_eq_of_algHom {B' : Type*} [CommRing B'] [Algebra F B']
     ρ.periodCocycles B = ρ.periodCocycles B' :=
   le_antisymm (periodCocycles_le_of_algHom ρ φ hφ) (periodCocycles_le_of_algHom ρ ψ hψ)
 
-/-- If `ι : B₀ →ₐ[F] B` is an injective `G`-equivariant `F`-algebra homomorphism and
-`φ : B →ₐ[F] B` is a `G`-equivariant `F`-algebra endomorphism with `Set.range φ ⊆ Set.range ι`
-(for example, Frobenius on `B_max` factoring through `B_cris ↪ B_max`), then
-`ρ.periodCocycles B₀ = ρ.periodCocycles B`. -/
+/-- If {lean}`ι : B₀ →ₐ[F] B` is an injective {lean}`G`-equivariant {lean}`F`-algebra homomorphism
+and {lean}`φ : B →ₐ[F] B` is a {lean}`G`-equivariant {lean}`F`-algebra endomorphism with
+{lean}`Set.range φ ⊆ Set.range ι` (for example, Frobenius on $`B_{\max}` factoring through
+$`B_{\mathrm{cris}} \hookrightarrow B_{\max}`), then
+{lean}`ρ.periodCocycles B₀ = ρ.periodCocycles B`. -/
 theorem periodCocycles_eq_of_range_subset {B₀ : Type*} [CommRing B₀] [Algebra F B₀]
     [MulSemiringAction G B₀] [SMulCommClass G F B₀] (ρ : Representation F G V)
     (ι : B₀ →ₐ[F] B) (hι_inj : Function.Injective ι)
@@ -105,7 +120,8 @@ theorem periodCocycles_eq_of_range_subset {B₀ : Type*} [CommRing B₀] [Algebr
     hι_inj (by rw [hι, hιψ, hιψ, hφ])
   exact periodCocycles_eq_of_algHom ρ ι hι ψ hψ
 
-/-- Any scalar action on `V` commuting with `F` and `G` preserves `ρ.periodCocycles B`. -/
+/-- Any scalar action on {lean}`V` commuting with {lean}`F` and {lean}`G` preserves
+{lean}`ρ.periodCocycles B`. -/
 theorem smul_mem_periodCocycles {R : Type*} [DistribSMul R V] [SMulCommClass F R V]
     (ρ : Representation F G V) {c : G → V} (hc : c ∈ ρ.periodCocycles B) (r : R)
     (hr : ∀ (g : G) (v : V), ρ g (r • v) = r • ρ g v) :
@@ -114,8 +130,9 @@ theorem smul_mem_periodCocycles {R : Type*} [DistribSMul R V] [SMulCommClass F R
     { toFun := (r • ·), map_add' := smul_add r, map_smul' := fun _ _ ↦ by simp [smul_comm] }
     fun g v ↦ (hr g v).symm
 
-/-- `ρ.periodCocycles B` is saturated along scalars that become units in `B`: if
-`algebraMap F B a` is a unit, then `a • c` is `B`-trivialized exactly when `c` is. -/
+/-- {lean}`ρ.periodCocycles B` is saturated along scalars that become units in {lean}`B`: if
+{lean}`algebraMap F B a` is a unit, then $`a \cdot c` is {lean}`B`-trivialized exactly when
+{lean}`c` is. -/
 theorem smul_mem_periodCocycles_iff_of_isUnit (ρ : Representation F G V) {a : F}
     (ha : IsUnit (algebraMap F B a)) {c : G → V} :
     a • c ∈ ρ.periodCocycles B ↔ c ∈ ρ.periodCocycles B := by
@@ -127,9 +144,10 @@ theorem smul_mem_periodCocycles_iff_of_isUnit (ρ : Representation F G V) {a : F
     ← periodAction_smul_of_smul_eq ρ (smul_algebraMap g a)]
   simp [Units.smul_def, smul_smul, ha.mul_val_inv, ← hy g, ← tmul_smul]
 
-/-- `ρ.periodCocycles B` is saturated along scalars that are nonzero in a field `K` over which `B`
-is an algebra: if `algebraMap F K a ≠ 0`, then `a • c` is `B`-trivialized exactly when `c` is. For
-`F = ℤ_p`, `K = ℚ_p` this applies to every nonzero `a`. -/
+/-- {lean}`ρ.periodCocycles B` is saturated along scalars that are nonzero in a field {lean}`K` over
+which {lean}`B` is an algebra: if {lean}`algebraMap F K a ≠ 0`, then $`a \cdot c` is
+{lean}`B`-trivialized exactly when {lean}`c` is. For $`F = \mathbb{Z}_p`, $`K = \mathbb{Q}_p` this
+applies to every nonzero {lean}`a`. -/
 theorem smul_mem_periodCocycles_iff_of_ne_zero {K : Type*} [Field K] [Algebra F K] [Algebra K B]
     [IsScalarTower F K B] (ρ : Representation F G V) {a : F} (ha : algebraMap F K a ≠ 0)
     {c : G → V} : a • c ∈ ρ.periodCocycles B ↔ c ∈ ρ.periodCocycles B :=
@@ -137,9 +155,9 @@ theorem smul_mem_periodCocycles_iff_of_ne_zero {K : Type*} [Field K] [Algebra F 
     rw [IsScalarTower.algebraMap_apply F K B]
     exact ha.isUnit.map (algebraMap K B)
 
-/-- A map whose multiple by a scalar `a` is a coboundary is `B`-trivialized when
-`algebraMap F B a` is a unit; on classes, `B`-trivialized classes contain every class killed by
-such an `a`. -/
+/-- A map whose multiple by a scalar {lean}`a` is a coboundary is {lean}`B`-trivialized when
+{lean}`algebraMap F B a` is a unit; on classes, {lean}`B`-trivialized classes contain every class
+killed by such an {lean}`a`. -/
 theorem mem_periodCocycles_of_smul_eq_coboundary (ρ : Representation F G V) {a : F}
     (ha : IsUnit (algebraMap F B a)) {c : G → V} {v : V} (h : a • c = ρ.coboundary v) :
     c ∈ ρ.periodCocycles B :=
@@ -154,8 +172,9 @@ section Finrank
 variable {F G : Type*} (B : Type*) {V : Type*} [Field F] [CommRing B] [Algebra F B]
   [AddCommGroup V] [Module F V] [Module.Finite F V]
 
-/-- Dimension identity for `0 → B¹(G, V) → periodCocycles B ρ → periodCocycles B ρ / B¹ → 0`
-together with `0 → ker coboundary → V → B¹(G, V) → 0`. -/
+/-- Dimension identity for
+$`0 \to B^1(G, V) \to \operatorname{periodCocycles}(B, \rho) \to \operatorname{periodCocycles}(B, \rho) / B^1 \to 0`
+together with $`0 \to \ker(\operatorname{coboundary}) \to V \to B^1(G, V) \to 0`. -/
 theorem finrank_periodCocycles_add_finrank_ker_coboundary [Monoid G] [MulSemiringAction G B]
     [SMulCommClass G F B] (ρ : Representation F G V) [Module.Finite F (ρ.periodCocycles B)] :
     Module.finrank F (ρ.periodCocycles B) + Module.finrank F (LinearMap.ker ρ.coboundary) =
@@ -167,9 +186,9 @@ theorem finrank_periodCocycles_add_finrank_ker_coboundary [Monoid G] [MulSemirin
   dsimp only [periodCocyclesQuot]
   omega
 
-/-- Group-representation version of `finrank_periodCocycles_add_finrank_ker_coboundary`,
-relating `finrank F (ρ.periodCocycles B)` to `V`, `ρ.invariants`, and the quotient by
-coboundaries. -/
+/-- Group-representation version of {name}`finrank_periodCocycles_add_finrank_ker_coboundary`,
+relating {lean}`finrank F (ρ.periodCocycles B)` to {lean}`V`, {lean}`ρ.invariants`, and the quotient
+by coboundaries. -/
 theorem finrank_periodCocycles_add_finrank_invariants [Group G] [MulSemiringAction G B]
     [SMulCommClass G F B] (ρ : Representation F G V) [Module.Finite F (ρ.periodCocycles B)] :
     Module.finrank F (ρ.periodCocycles B) + Module.finrank F ρ.invariants =
@@ -178,8 +197,8 @@ theorem finrank_periodCocycles_add_finrank_invariants [Group G] [MulSemiringActi
 
 end Finrank
 
-/-- A map `c : G → V` lies in `ρ.periodCocycles B` if and only if `g ↦ 1 ⊗ c g` is a
-`1`-coboundary for `ρ.periodRepresentation B`. -/
+/-- A map $`c : G \to V` lies in {lean}`ρ.periodCocycles B` if and only if
+$`g \mapsto 1 \otimes c g` is a $`1`-coboundary for {lean}`ρ.periodRepresentation B`. -/
 theorem mem_periodCocycles_iff_mem_coboundaries₁.{u} {F G B V : Type u} [CommRing F] [Group G]
     [CommRing B] [Algebra F B] [MulSemiringAction G B] [SMulCommClass G F B]
     [AddCommGroup V] [Module F V] (ρ : Representation F G V) (c : G → V) :
@@ -192,8 +211,8 @@ theorem mem_periodCocycles_iff_mem_coboundaries₁.{u} {F G B V : Type u} [CommR
   · simpa [coboundary_apply, periodRepresentation_apply] using (hy g).symm
   · simpa [coboundary_apply, periodRepresentation_apply] using (congrFun hy g).symm
 
-/-- When `B` is nontrivial over a field `F`, every `B`-trivialized cocycle is a `1`-cocycle in
-`groupCohomology.cocycles₁ (Rep.of ρ)`. -/
+/-- When {lean}`B` is nontrivial over a field {lean}`F`, every {lean}`B`-trivialized cocycle is a
+$`1`-cocycle in {lean}`groupCohomology.cocycles₁ (Rep.of ρ)`. -/
 theorem periodCocycles_le_cocycles₁.{u} {F G B V : Type u} [Field F] [Group G]
     [CommRing B] [Algebra F B] [MulSemiringAction G B] [SMulCommClass G F B] [Nontrivial B]
     [AddCommGroup V] [Module F V] (ρ : Representation F G V) :

@@ -7,17 +7,19 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # The vertex injectives of the one-arrow quiver
 
-For `1 → 2`, the source injective is the source simple `S₁ = (k → 0)`, and the target
-injective is the source projective `P₁ = (k → k)`. These identifications distinguish the
+For $`1 \to 2`, the source injective is the source simple $`S_1 = (k \to 0)`, and the target
+injective is the source projective $`P_1 = (k \to k)`. These identifications distinguish the
 injective indecomposables from the target simple, the value of Auslander–Reiten translation.
 They hold over an arbitrary field.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras* (1995), IV.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_ (1995), IV.1.
 -/
 
 public section

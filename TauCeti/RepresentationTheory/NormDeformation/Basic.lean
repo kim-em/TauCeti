@@ -10,51 +10,68 @@ public import Mathlib.Algebra.Group.Submonoid.Finite
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.GroupTheory.NoncommPiCoprod
 public import Mathlib.LinearAlgebra.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order deformations of the norm
 
-Let `ρ : Γ →* R` be a multiplicative map from a finite group to a ring. Its *norm* is
-`Nm = ∑ g, ρ g`. For a product `Γ = ∏ⱼ Γⱼ` of finite groups write `Nmⱼ` for the norm of the
-factor `Γⱼ`, and let each `Nmⱼ` be deformed to first order, `Nmⱼ + αⱼ ∂ⱼ`, with commuting
-variables `αⱼ` and elements `∂ⱼ ∈ R`. When `Nmⱼ` and `∂ⱼ` lie in pairwise commuting subrings
-`𝒜ⱼ` of `R`, the product `∏ⱼ (Nmⱼ + αⱼ ∂ⱼ)` is a polynomial in the `αⱼ`, of degree at most one in
-each, whose coefficient at `∏_{j ∈ S} αⱼ` is `N_S = ∏_{j ∈ S} ∂ⱼ ∏_{j ∉ S} Nmⱼ`.
+Let $`\rho : \Gamma \to R` be a multiplicative map from a finite group to a ring. Its _norm_ is
+$`\operatorname{Nm} = \sum_g \rho(g)`. For a product $`\Gamma = \prod_j \Gamma_j` of finite groups
+write $`\operatorname{Nm}_j` for the norm of the factor $`\Gamma_j`, and let each
+$`\operatorname{Nm}_j` be deformed to first order, $`\operatorname{Nm}_j + \alpha_j \partial_j`,
+with commuting variables $`\alpha_j` and elements $`\partial_j \in R`. When $`\operatorname{Nm}_j`
+and $`\partial_j` lie in pairwise commuting subrings $`\mathcal{A}_j` of $`R`, the product
+$`\prod_j (\operatorname{Nm}_j + \alpha_j \partial_j)` is a polynomial in the $`\alpha_j`, of degree
+at most one in each, whose coefficient at $`\prod_{j \in S} \alpha_j` is
+$`N_S = \prod_{j \in S} \partial_j \prod_{j \notin S} \operatorname{Nm}_j`.
 
-A congruence `a ≡ b` is an equality `σ a = σ b` after a ring map `σ`. This file proves the three
-algebraic properties of the coefficients `N_S` that the operators at auxiliary places use:
+A congruence $`a \equiv b` is an equality $`\sigma a = \sigma b` after a ring map $`\sigma`. This
+file proves the three algebraic properties of the coefficients $`N_S` that the operators at
+auxiliary places use:
 
-* (a) `N_S` commutes with everything that commutes with the `𝒜ⱼ`, `N_∅ = Nm` is the norm of the
-  whole group, and `N_S` and `N_{S ∪ {j}}` share all factors but the one at `j`;
-* (b) if `Nmⱼ t = 0` and `∂ⱼ t ≡ Nmⱼ r`, the top coefficient of `𝒩 · G (t - Xⱼ r)` is `≡ 0`,
-  where `𝒩 = ∑_S N_S ∏_{i ∈ S} Xᵢ` and `G` is any polynomial;
-* (c) if `n ∂ⱼ (g - 1) ≡ Nmⱼ Z` with `δ' Nm Z = 0`, then `δ ^ i N_S ≡ Y Nm` for `i ≥ #S` and
-  `δ = n² δ'`, where `∑ g⁻¹ Ψ g = n`.
+* (a) $`N_S` commutes with everything that commutes with the $`\mathcal{A}_j`,
+  $`N_\emptyset = \operatorname{Nm}` is the norm of the whole group, and $`N_S` and
+  $`N_{S \cup \{j\}}` share all factors but the one at $`j`;
+* (b) if $`\operatorname{Nm}_j t = 0` and $`\partial_j t \equiv \operatorname{Nm}_j r`, the top
+  coefficient of $`\mathcal{N} \cdot G (t - X_j r)` is $`\equiv 0`, where
+  $`\mathcal{N} = \sum_S N_S \prod_{i \in S} X_i` and $`G` is any polynomial;
+* (c) if $`n \partial_j (g - 1) \equiv \operatorname{Nm}_j Z` with
+  $`\delta' \operatorname{Nm} Z = 0`, then $`\delta^i N_S \equiv Y \operatorname{Nm}` for
+  $`i \ge \#S` and $`\delta = n^2 \delta'`, where $`\sum_g g^{-1} \Psi g = n`.
 
 ## Main definitions
 
-* `TauCeti.commutingProd`: the product `∏ⱼ xⱼ` of elements of pairwise commuting subrings.
-* `TauCeti.normDeformationCoeff`: the coefficient `N_S = ∏_{j ∈ S} ∂ⱼ ∏_{j ∉ S} Nmⱼ`.
+* {forward}`TauCeti.commutingProd`: the product $`\prod_j x_j` of elements of pairwise commuting
+  subrings.
+* {forward}`TauCeti.normDeformationCoeff`: the coefficient
+  $`N_S = \prod_{j \in S} \partial_j \prod_{j \notin S} \operatorname{Nm}_j`.
 
 ## Main results
 
-* `TauCeti.nsmul_eq_norm_mul`, `TauCeti.nsmul_eq_mul_norm`: if `∑ g⁻¹ Ψ g = n`, then `n` times
-  an element fixed by the group is a multiple of the norm.
-* `TauCeti.commutingProd_add_eq_sum_normDeformationCoeff`: `∏ⱼ (Nmⱼ + ∂ⱼ) = ∑_S N_S`.
-* `TauCeti.exists_empty_eq_sum_and_insert_eq_mul`: the properties (a) of the coefficients.
-* `TauCeti.map_top_coeff_mul_C_sub_X_mul_C_eq_zero`: the vanishing (b) of a top coefficient.
-* `TauCeti.exists_map_pow_mul_family_eq_mul_norm`: the factorisation (c) through the norm.
+* {forward}`TauCeti.nsmul_eq_norm_mul`, {forward}`TauCeti.nsmul_eq_mul_norm`: if
+  $`\sum_g g^{-1} \Psi g = n`, then $`n` times an element fixed by the group is a multiple of the
+  norm.
+* {forward}`TauCeti.commutingProd_add_eq_sum_normDeformationCoeff`:
+  $`\prod_j (\operatorname{Nm}_j + \partial_j) = \sum_S N_S`.
+* {forward}`TauCeti.exists_empty_eq_sum_and_insert_eq_mul`: the properties (a) of the coefficients.
+* {forward}`TauCeti.map_top_coeff_mul_C_sub_X_mul_C_eq_zero`: the vanishing (b) of a top
+  coefficient.
+* {forward}`TauCeti.exists_map_pow_mul_family_eq_mul_norm`: the factorisation (c) through the norm.
 
 ## References
 
-The statements and their proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic PBC), file `src/New/Congruences/FirstOrder/OnePrime.lean`
-(`New.Patching.familyCoeff`, `New.Patching.exists_empty_eq_sum_and_insert_eq_mul`,
-`New.Patching.map_top_coeff_mul_C_sub_X_mul_C_eq_zero`,
-`New.Patching.exists_map_pow_mul_family_eq_mul_norm`). The first-order deformation of the norm is
-the algebraic core of the Taylor–Wiles patching argument at auxiliary primes: A. Wiles, *Modular
-elliptic curves and Fermat's Last Theorem*, Ann. of Math. 141 (1995), and R. Taylor and A. Wiles,
-*Ring-theoretic properties of certain Hecke algebras*, ibid.
+The statements and their proofs are adapted from grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic PBC), file src/New/Congruences/FirstOrder/OnePrime.lean (the
+source's familyCoeff (here {forward}`TauCeti.normDeformationCoeff`), the source's version of
+{forward}`TauCeti.exists_empty_eq_sum_and_insert_eq_mul`, and the source's lemmas
+for the vanishing of a top coefficient and the factorisation through the norm, here
+{forward}`TauCeti.map_top_coeff_mul_C_sub_X_mul_C_eq_zero` and
+{forward}`TauCeti.exists_map_pow_mul_family_eq_mul_norm`). The first-order deformation of the
+norm is the algebraic core of the Taylor–Wiles patching argument at auxiliary primes: A. Wiles,
+*Modular elliptic curves and Fermat's Last Theorem*, Ann. of Math. 141 (1995), and R. Taylor and
+A. Wiles, _Ring-theoretic properties of certain Hecke algebras_, ibid.
 -/
 
 public section
@@ -67,20 +84,21 @@ section Norms
 
 variable {Γ R : Type*} [Group Γ] [Fintype Γ] [Ring R] (ρ : Γ →* R)
 
-/-- The norm `∑ ρ h` is fixed by left multiplication with `ρ g`. -/
+/-- The norm {lean}`∑ h : Γ, ρ h` is fixed by left multiplication with {lean}`ρ g`. -/
 theorem mul_sum_monoidHom (g : Γ) : ρ g * ∑ h : Γ, ρ h = ∑ h : Γ, ρ h := by
   simp only [mul_sum, ← map_mul]
   exact Equiv.sum_comp (.mulLeft g) ρ
 
-/-- The norm `∑ ρ h` is fixed by right multiplication with `ρ g`. -/
+/-- The norm {lean}`∑ h : Γ, ρ h` is fixed by right multiplication with {lean}`ρ g`. -/
 theorem sum_monoidHom_mul (g : Γ) : (∑ h : Γ, ρ h) * ρ g = ∑ h : Γ, ρ h := by
   simp only [sum_mul, ← map_mul]
   exact Equiv.sum_comp (.mulRight g) ρ
 
 variable {ρ} {Ψ : R} {n : ℕ}
 
-/-- If `∑ g⁻¹ Ψ g = n` and `g A = A` for all `g`, then `n A = Nm Ψ A`, where `g` stands for `ρ g`
-and `Nm = ∑ g` is the norm. -/
+/-- If $`\sum_g g^{-1} \Psi g = n` and $`g A = A` for all $`g`, then
+$`n A = \operatorname{Nm} \Psi A`, where $`g` stands for $`\rho g` and
+$`\operatorname{Nm} = \sum_g g` is the norm. -/
 theorem nsmul_eq_norm_mul (hΨ : ∑ g : Γ, ρ g⁻¹ * Ψ * ρ g = n) {A : R}
     (hA : ∀ g : Γ, ρ g * A = A) : n • A = (∑ g : Γ, ρ g) * Ψ * A := by
   have sum_inv : ∑ g, ρ g⁻¹ = ∑ g, ρ g := Equiv.sum_comp (.inv Γ) ρ
@@ -88,8 +106,9 @@ theorem nsmul_eq_norm_mul (hΨ : ∑ g : Γ, ρ g⁻¹ * Ψ * ρ g = n) {A : R}
     _ = (∑ g, ρ g⁻¹) * Ψ * A := by simp only [sum_mul, mul_assoc, hA]
     _ = (∑ g, ρ g) * Ψ * A := by rw [sum_inv]
 
-/-- If `∑ g⁻¹ Ψ g = n` and `A g = A` for all `g`, then `n A = A Ψ Nm`, where `g` stands for `ρ g`
-and `Nm = ∑ g` is the norm. -/
+/-- If $`\sum_g g^{-1} \Psi g = n` and $`A g = A` for all $`g`, then
+$`n A = A \Psi \operatorname{Nm}`, where $`g` stands for $`\rho g` and
+$`\operatorname{Nm} = \sum_g g` is the norm. -/
 theorem nsmul_eq_mul_norm (hΨ : ∑ g : Γ, ρ g⁻¹ * Ψ * ρ g = n) {A : R}
     (hA : ∀ g : Γ, A * ρ g = A) : n • A = A * Ψ * ∑ g : Γ, ρ g :=
   calc n • A = A * ∑ g, ρ g⁻¹ * Ψ * ρ g := by rw [hΨ, nsmul_eq_mul']
@@ -102,9 +121,11 @@ section Family
 variable {J R R' : Type*} [Fintype J] [DecidableEq J] [Ring R] [Ring R'] {σ : R →+* R'}
   {Γ : J → Type*} [∀ j : J, Group (Γ j)] [∀ j : J, Fintype (Γ j)]
 
-/-- Let `ρ` map the product of the finite groups `Γ j` to the ring `R`, and let `σ : R → R'` be a
-ring map. Write `g` for `ρ g`, `Nm = ∑ g` for the norm, and `a ≡ b` for `σ a = σ b`. If
-`∑ g⁻¹ Ψ g = n` and `A (g - 1) ≡ 0` for all `g` in each factor `Γ j`, then `n A ≡ A Ψ Nm`. -/
+/-- Let {lean}`ρ` map the product of the finite groups $`\Gamma j` to the ring {lean}`R`, and let
+$`\sigma : R \to R'` be a ring map. Write $`g` for $`\rho g`, $`\operatorname{Nm} = \sum_g g` for
+the norm, and $`a \equiv b` for $`\sigma a = \sigma b`. If $`\sum_g g^{-1} \Psi g = n` and
+$`A (g - 1) \equiv 0` for all $`g` in each factor $`\Gamma j`, then
+$`n A \equiv A \Psi \operatorname{Nm}`. -/
 theorem map_nsmul_eq_mul_norm (ρ : (∀ j : J, Γ j) →* R) {Ψ A : R} {n : ℕ}
     (hΨ : ∑ g : (j : J) → Γ j, ρ g⁻¹ * Ψ * ρ g = n)
     (hA : ∀ (j : J) (g : Γ j), σ (A * (ρ (Pi.mulSingle j g) - 1)) = 0) :
@@ -125,20 +146,20 @@ theorem map_nsmul_eq_mul_norm (ρ : (∀ j : J, Γ j) →* R) {Ψ A : R} {n : �
 
 variable {𝒜 : J → Subring R} (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
 
-/-- The product `x ↦ ∏ⱼ xⱼ` of elements `xⱼ ∈ 𝒜 j` of pairwise commuting subrings of `R`. As the
-factors commute, the order of the product does not matter. -/
+/-- The product $`x \mapsto \prod_j x_j` of elements $`x_j \in \mathcal{A} j` of pairwise commuting
+subrings of {lean}`R`. As the factors commute, the order of the product does not matter. -/
 noncomputable def commutingProd : (∀ j : J, 𝒜 j) →* R :=
   MonoidHom.noncommPiCoprod (fun j ↦ (𝒜 j).subtype.toMonoidHom)
     fun i j hij a b ↦ h𝒜 i j hij a a.property b b.property
 
 omit [DecidableEq J] in
-/-- `commutingProd` is the product of its factors, in any order. -/
+/-- {name}`commutingProd` is the product of its factors, in any order. -/
 theorem commutingProd_apply (x : ∀ j : J, 𝒜 j) :
     commutingProd h𝒜 x = (univ : Finset J).noncommProd (fun j ↦ (x j : R))
       (fun i _ j _ hij ↦ h𝒜 i j hij _ (x i).property _ (x j).property) :=
   MonoidHom.noncommPiCoprod_apply _ x
 
-/-- The product of a family with a single factor `a` different from `1` is `a`. -/
+/-- The product of a family with a single factor {lean}`a` different from $`1` is {lean}`a`. -/
 @[simp]
 theorem commutingProd_mulSingle (j : J) (a : 𝒜 j) : commutingProd h𝒜 (Pi.mulSingle j a) = a := by
   simp [commutingProd]
@@ -156,7 +177,7 @@ theorem commutingProd_update (x : ∀ j : J, 𝒜 j) (j : J) (a : 𝒜 j) :
   rw [split, map_mul, commutingProd_mulSingle]
 
 /-- A product of sums of elements of pairwise commuting subrings expands as a sum of products:
-`∏ⱼ ∑ᵢ xⱼᵢ = ∑_f ∏ⱼ xⱼ(f j)`. -/
+$`\prod_j \sum_i x_{ji} = \sum_f \prod_j x_j(f(j))`. -/
 theorem commutingProd_sum {ι : J → Type*} [∀ j : J, Fintype (ι j)] (x : ∀ j : J, ι j → 𝒜 j) :
     commutingProd h𝒜 (fun j : J ↦ ∑ i : ι j, x j i) =
       ∑ f : (j : J) → ι j, commutingProd h𝒜 fun j : J ↦ x j (f j) := by
@@ -173,10 +194,11 @@ theorem commutingProd_sum {ι : J → Type*} [∀ j : J, Fintype (ι j)] (x : �
   let M : (Π j : J, 𝒜 j) →ₘₗ[ℕ] R := .mk' Φ Φ_add Φ_smul
   exact M.map_sum x
 
-/-- The coefficient `N_S = ∏_{j ∈ S} ∂ⱼ ∏_{j ∉ S} Nmⱼ` of `∏_{j ∈ S} αⱼ` in the product
-`∏ⱼ (Nmⱼ + αⱼ ∂ⱼ)` in commuting variables `αⱼ`, where `Nmⱼ` and `∂ⱼ = der j` lie in the `j`-th
-of the pairwise commuting subrings `𝒜 j`
-(`commutingProd_add_eq_sum_normDeformationCoeff`). -/
+/-- The coefficient $`N_S = \prod_{j \in S} \partial_j \prod_{j \notin S} \operatorname{Nm}_j` of
+$`\prod_{j \in S} \alpha_j` in the product $`\prod_j (\operatorname{Nm}_j + \alpha_j \partial_j)` in
+commuting variables $`\alpha_j`, where $`\operatorname{Nm}_j` and
+$`\partial_j = \operatorname{der}(j)` lie in the $`j`-th of the pairwise commuting subrings
+$`\mathcal{A} j` ({forward}`commutingProd_add_eq_sum_normDeformationCoeff`). -/
 noncomputable def normDeformationCoeff (Nm der : ∀ j : J, 𝒜 j) (S : Finset J) : R :=
   commutingProd h𝒜 (S.piecewise der Nm)
 
@@ -184,9 +206,10 @@ theorem normDeformationCoeff_def (Nm der : ∀ j : J, 𝒜 j) (S : Finset J) :
     normDeformationCoeff h𝒜 Nm der S = commutingProd h𝒜 (S.piecewise der Nm) :=
   (rfl)
 
-/-- The product `∏ⱼ (Nmⱼ + ∂ⱼ)` is the sum of the coefficients `N_S` over all `S`. Applied with
-`αⱼ ∂ⱼ` in place of `∂ⱼ`, for scalars `αⱼ` commuting with `𝒜 j`, this exhibits `N_S` as the
-coefficient of `∏_{j ∈ S} αⱼ` in `∏ⱼ (Nmⱼ + αⱼ ∂ⱼ)`. -/
+/-- The product $`\prod_j (\operatorname{Nm}_j + \partial_j)` is the sum of the coefficients $`N_S`
+over all $`S`. Applied with $`\alpha_j \partial_j` in place of $`\partial_j`, for scalars
+$`\alpha_j` commuting with $`\mathcal{A} j`, this exhibits $`N_S` as the coefficient of
+$`\prod_{j \in S} \alpha_j` in $`\prod_j (\operatorname{Nm}_j + \alpha_j \partial_j)`. -/
 theorem commutingProd_add_eq_sum_normDeformationCoeff (Nm der : ∀ j : J, 𝒜 j) :
     commutingProd h𝒜 (Nm + der) = ∑ S : Finset J, normDeformationCoeff h𝒜 Nm der S := by
   let x (j : J) (b : Bool) : 𝒜 j := if b then der j else Nm j
@@ -200,16 +223,17 @@ theorem commutingProd_add_eq_sum_normDeformationCoeff (Nm der : ∀ j : J, 𝒜 
     funext j
     cases hf : f j <;> simp [x, hf, Finset.piecewise]
 
-/-- An element that commutes with all the subrings `𝒜 j` commutes with every coefficient
-`N_S = ∏_{j ∈ S} ∂ⱼ ∏_{j ∉ S} Nmⱼ`. -/
+/-- An element that commutes with all the subrings $`\mathcal{A} j` commutes with every coefficient
+$`N_S = \prod_{j \in S} \partial_j \prod_{j \notin S} \operatorname{Nm}_j`. -/
 theorem commute_normDeformationCoeff (Nm der : ∀ j : J, 𝒜 j) {t : R}
     (ht : ∀ j : J, ∀ a ∈ 𝒜 j, Commute t a) (S : Finset J) :
     Commute t (normDeformationCoeff h𝒜 Nm der S) :=
   MonoidHom.commute_noncommPiCoprod _ (fun j (a : 𝒜 j) ↦ ht j a a.property) (S.piecewise der Nm)
 
-/-- Let `ρ` map the product of the finite groups `Γ j` to `R`, with `Γ j` going into `𝒜 j`. If
-`Nmⱼ` is the sum of `ρ` over `Γ j`, then the coefficient `N_∅ = ∏ⱼ Nmⱼ`, in which no `∂ⱼ` occurs,
-is the sum of `ρ` over the whole group. -/
+/-- Let {lean}`ρ` map the product of the finite groups $`\Gamma j` to {lean}`R`, with $`\Gamma j`
+going into $`\mathcal{A} j`. If $`\operatorname{Nm}_j` is the sum of {lean}`ρ` over $`\Gamma j`,
+then the coefficient $`N_\emptyset = \prod_j \operatorname{Nm}_j`, in which no $`\partial_j` occurs,
+is the sum of {lean}`ρ` over the whole group. -/
 theorem normDeformationCoeff_empty (ρ : (∀ j : J, Γ j) →* R)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {Nm : ∀ j : J, 𝒜 j}
     (h_norm : ∀ j : J, (Nm j : R) = ∑ g : Γ j, ρ (Pi.mulSingle j g)) (der : ∀ j : J, 𝒜 j) :
@@ -223,8 +247,8 @@ theorem normDeformationCoeff_empty (ρ : (∀ j : J, Γ j) →* R)
     _ = ∑ g : (j : J) → Γ j, commutingProd h𝒜 fun j ↦ r j (g j) := commutingProd_sum h𝒜 r
     _ = ∑ g : (j : J) → Γ j, ρ g := sum_congr rfl fun g _ ↦ prod_single g
 
-/-- For `j ∉ S` the coefficients `N_S` and `N_{S ∪ {j}}` differ only in the factor at `j`: they
-are `N' Nmⱼ` and `N' ∂ⱼ` for one `N'`. -/
+/-- For $`j \notin S` the coefficients $`N_S` and $`N_{S \cup \{j\}}` differ only in the factor at
+{lean}`j`: they are $`N' \operatorname{Nm}_j` and $`N' \partial_j` for one $`N'`. -/
 theorem exists_normDeformationCoeff_eq_mul (Nm der : ∀ j : J, 𝒜 j) {j : J} {S : Finset J}
     (hj : j ∉ S) :
     ∃ N' : R, normDeformationCoeff h𝒜 Nm der S = N' * Nm j ∧
@@ -234,13 +258,15 @@ theorem exists_normDeformationCoeff_eq_mul (Nm der : ∀ j : J, 𝒜 j) {j : J} 
       normDeformationCoeff_def]
   · rw [← commutingProd_update, normDeformationCoeff_def, piecewise_insert]
 
-/-- **The coefficients of a product of first-order deformations of norms.** Let `ρ` map the product
-of the finite groups `Γ j` to the ring `R`. Let `𝒜 j` be pairwise commuting subrings that contain
-`∂ⱼ = der j` and the image of `Γ j`, and let `Nmⱼ` be the sum of `ρ` over `Γ j`. There are elements
-`N S` that commute with every `t` commuting with all `𝒜 j`, such that `N ∅` is the sum of `ρ` over
-the whole group and, for `j ∉ S`, `N S = N' Nmⱼ` and `N (insert j S) = N' ∂ⱼ` for some `N'`. One may
-take `N S` to be the coefficient of `∏_{j ∈ S} αⱼ` in `∏ⱼ (Nmⱼ + αⱼ ∂ⱼ)`, namely
-`normDeformationCoeff`. -/
+/-- *The coefficients of a product of first-order deformations of norms.* Let {lean}`ρ` map the
+product of the finite groups $`\Gamma j` to the ring {lean}`R`. Let $`\mathcal{A} j` be pairwise
+commuting subrings that contain $`\partial_j = \operatorname{der}(j)` and the image of $`\Gamma j`,
+and let $`\operatorname{Nm}_j` be the sum of {lean}`ρ` over $`\Gamma j`. There are elements $`N S`
+that commute with every $`t` commuting with all $`\mathcal{A} j`, such that $`N \emptyset` is the
+sum of {lean}`ρ` over the whole group and, for $`j \notin S`, $`N S = N' \operatorname{Nm}_j` and
+$`N (\operatorname{insert}(j, S)) = N' \partial_j` for some $`N'`. One may take $`N S` to be the
+coefficient of $`\prod_{j \in S} \alpha_j` in
+$`\prod_j (\operatorname{Nm}_j + \alpha_j \partial_j)`, namely {name}`normDeformationCoeff`. -/
 theorem exists_empty_eq_sum_and_insert_eq_mul (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
@@ -262,7 +288,8 @@ section TopCoefficient
 
 open MvPolynomial
 
-/-- For `j ∉ S`, the coefficient of `∏_{i ∈ S} Xᵢ` in `G (t - Xⱼ r)` is `t` times that in `G`. -/
+/-- For $`j \notin S`, the coefficient of $`\prod_{i \in S} X_i` in $`G (t - X_j r)` is {lean}`t`
+times that in {lean}`G`. -/
 theorem _root_.MvPolynomial.coeff_mul_C_sub_X_mul_C_of_notMem {J T : Type*} [CommRing T]
     (G : MvPolynomial J T) (t r : T) {j : J} {S : Finset J} (hj : j ∉ S) :
     (G * (C t - X j * C r)).coeff (∑ i ∈ S, .single i 1) =
@@ -271,8 +298,9 @@ theorem _root_.MvPolynomial.coeff_mul_C_sub_X_mul_C_of_notMem {J T : Type*} [Com
   simp [mul_sub, ← mul_assoc, mul_comm _ (C _), coeff_mul_X', sum_apply,
     Finsupp.single_apply, hj]
 
-/-- For `j ∉ S`, the coefficient of `Xⱼ ∏_{i ∈ S} Xᵢ` in `G (t - Xⱼ r)` is `t` times that in `G`
-minus `r` times the coefficient of `∏_{i ∈ S} Xᵢ` in `G`. -/
+/-- For $`j \notin S`, the coefficient of $`X_j \prod_{i \in S} X_i` in $`G (t - X_j r)` is
+{lean}`t` times that in {lean}`G` minus {lean}`r` times the coefficient of $`\prod_{i \in S} X_i` in
+{lean}`G`. -/
 theorem _root_.MvPolynomial.coeff_mul_C_sub_X_mul_C_insert {J T : Type*} [DecidableEq J]
     [CommRing T] (G : MvPolynomial J T) (t r : T) {j : J} {S : Finset J} (hj : j ∉ S) :
     (G * (C t - X j * C r)).coeff (∑ i ∈ insert j S, .single i 1) =
@@ -282,14 +310,17 @@ theorem _root_.MvPolynomial.coeff_mul_C_sub_X_mul_C_insert {J T : Type*} [Decida
 
 variable {J R R' : Type*} [Fintype J] [DecidableEq J] [Ring R] [Ring R'] {σ : R →+* R'}
 
-/-- **The top coefficient of a multiple of a tie vanishes.** Let `σ : R → R'` be a ring map, write
-`a ≡ b` for `σ a = σ b` and `∂ⱼ = der j`, and let the commutative ring `T` map to `R` by `ac`. Let
-`𝒩 = ∑_S N_S ∏_{i ∈ S} Xᵢ` be the polynomial over `R` with coefficients `N S`, of degree at most one
-in each of the variables `Xᵢ`, which commute with each other and with `R`. For a polynomial `P` over
-`T`, the coefficient of `∏_{i ∈ J} Xᵢ` in `𝒩 P` is then `∑_S N Sᶜ · c_S(P)`, where `c_S(P)` is the
-coefficient of `∏_{i ∈ S} Xᵢ` in `P`. Suppose that for `j ∉ S` there is `N'` with `N S = N' Nmⱼ` and
-`N (insert j S) = N' ∂ⱼ`. If `Nmⱼ t = 0` and `∂ⱼ t ≡ Nmⱼ r`, then this coefficient is `≡ 0` for
-every multiple `P = G (t - Xⱼ r)`. -/
+/-- *The top coefficient of a multiple of a tie vanishes.* Let $`\sigma : R \to R'` be a ring map,
+write $`a \equiv b` for $`\sigma a = \sigma b` and $`\partial_j = \operatorname{der}(j)`, and let
+the commutative ring {lean}`T` map to {lean}`R` by {lean}`ac`. Let
+$`\mathcal{N} = \sum_S N_S \prod_{i \in S} X_i` be the polynomial over {lean}`R` with coefficients
+$`N S`, of degree at most one in each of the variables $`X_i`, which commute with each other and
+with {lean}`R`. For a polynomial $`P` over {lean}`T`, the coefficient of $`\prod_{i \in J} X_i` in
+$`\mathcal{N} P` is then $`\sum_S N S^c \cdot c_S(P)`, where $`c_S(P)` is the coefficient of
+$`\prod_{i \in S} X_i` in $`P`. Suppose that for $`j \notin S` there is $`N'` with
+$`N S = N' \operatorname{Nm}_j` and $`N (\operatorname{insert}(j, S)) = N' \partial_j`. If
+$`\operatorname{Nm}_j t = 0` and $`\partial_j t \equiv \operatorname{Nm}_j r`, then this coefficient
+is $`\equiv 0` for every multiple $`P = G (t - X_j r)`. -/
 theorem map_top_coeff_mul_C_sub_X_mul_C_eq_zero {N : Finset J → R} {der : J → R} {T : Type*}
     [CommRing T] (ac : T →+* R) {Nm : J → R}
     (h_factor : ∀ (j : J) (S : Finset J), j ∉ S →
@@ -321,14 +352,20 @@ section Factorisation
 variable {J R R' : Type*} [Fintype J] [DecidableEq J] [Ring R] [Ring R'] {σ : R →+* R'}
   {Γ : J → Type*} [∀ j : J, Group (Γ j)] [∀ j : J, Fintype (Γ j)]
 
-/-- **Powers of `δ` times the coefficients factor through the norm.** Let `ρ` map the product of the
-finite groups `Γ j` to the ring `R`, and let `σ : R → R'` be a ring map. Write `g` for `ρ g`, `Nm =
-∑ g` for the norm, `Nmⱼ` for the sum over `Γ j`, `∂ⱼ = der j`, and `a ≡ b` for `σ a = σ b`. Let `N S
-∈ R` be indexed by the subsets `S` of `J`, with `N ∅ = Nm`, and for `j ∉ S` let `N S = N' Nmⱼ` and
-`N (insert j S) = N' ∂ⱼ` for some `N'`, as for the coefficients of `∏ⱼ (Nmⱼ + αⱼ ∂ⱼ)`. Let `∑ g⁻¹ Ψ
-g = n` and `δ = n² δ'`, where `δ'` commutes with the group and with all `N S`. Suppose that each `g
-∈ Γ j` has a `Z` with `n ∂ⱼ (g - 1) ≡ Nmⱼ Z` and `δ' Nm Z = 0`. Then for `i ≥ #S` there is a `Y`
-with `δ ^ i N S ≡ Y Nm`, and `Y = δ ^ i` if `S` is empty. -/
+/-- *Powers of $`\delta` times the coefficients factor through the norm.* Let {lean}`ρ` map the
+product of the finite groups $`\Gamma j` to the ring {lean}`R`, and let $`\sigma : R \to R'` be a
+ring map. Write $`g` for $`\rho g`, $`\operatorname{Nm} = \sum_g g` for the norm,
+$`\operatorname{Nm}_j` for the sum over $`\Gamma j`, $`\partial_j = \operatorname{der}(j)`, and
+$`a \equiv b` for $`\sigma a = \sigma b`. Let $`N S \in R` be indexed by the subsets {lean}`S` of
+{lean}`J`, with $`N \emptyset = \operatorname{Nm}`, and for $`j \notin S` let
+$`N S = N' \operatorname{Nm}_j` and $`N (\operatorname{insert}(j, S)) = N' \partial_j` for some
+$`N'`, as for the coefficients of $`\prod_j (\operatorname{Nm}_j + \alpha_j \partial_j)`. Let
+$`\sum_g g^{-1} \Psi g = n` and $`\delta = n^2 \delta'`, where {lean}`δ'` commutes with the group
+and with all {lean}`N S`. Suppose that each $`g \in \Gamma j` has a $`Z` with
+$`n \partial_j (g - 1) \equiv \operatorname{Nm}_j Z` and $`\delta' \operatorname{Nm} Z = 0`. Then
+for {lean}`i ≥ #S` there is a $`Y` with $`\delta^i N S \equiv Y \operatorname{Nm}`, and
+$`Y = \delta^i` if {lean}`S` is empty.
+-/
 theorem exists_map_pow_mul_family_eq_mul_norm {ρ : (∀ j : J, Γ j) →* R} {N : Finset J → R}
     {der : J → R} {Ψ δ' : R} {n : ℕ} (hΨ : ∑ g : (j : J) → Γ j, ρ g⁻¹ * Ψ * ρ g = n)
     (hδ'ρ : ∀ g : (j : J) → Γ j, Commute δ' (ρ g)) (hδ'N : ∀ S : Finset J, Commute δ' (N S))

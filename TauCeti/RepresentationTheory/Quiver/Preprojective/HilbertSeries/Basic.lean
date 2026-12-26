@@ -8,82 +8,85 @@ module
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Admissible
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix Hilbert series of a preprojective algebra
 
-Let `Q` be a finite quiver and `Π = Π_k(Q)` its preprojective algebra over a field `k`. For vertices
-`i` and `j` and a degree `n`, the graded corner `e_j Π_n e_i` (`TauCeti.preprojectiveCorner`) is the
-span of the classes of the paths of length `n` from `i` to `j` in the doubled quiver. Its dimensions
-form the matrix Hilbert series
+Let $`Q` be a finite quiver and $`\Pi = \Pi_k(Q)` its preprojective algebra over a field $`k`. For
+vertices $`i` and $`j` and a degree $`n`, the graded corner $`e_j \Pi_n e_i`
+({forward}`TauCeti.preprojectiveCorner`) is the span of the classes of the paths of length $`n` from
+$`i` to $`j` in the doubled quiver. Its dimensions form the matrix Hilbert series
 
-```text
+```
 H(t)_{j,i} = ∑_n dim (e_j Π_n e_i) tⁿ        (TauCeti.preprojectiveHilbertSeries).
 ```
 
-Restricting the Koszul complex of the vertex module `S_v` (see
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex`) to degree `m + 2` and cutting it
-down on the right by `e_i` gives the sequence
+Restricting the Koszul complex of the vertex module $`S_v` (see
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex`) to degree $`m + 2` and
+cutting it down on the right by $`e_i` gives the sequence
 
-```text
+```
 0 ⟶ K_m(i, v) ⟶ e_v Π_m e_i ⟶ ⨁_{b : w ⟶ v} e_w Π_{m+1} e_i ⟶ e_v Π_{m+2} e_i ⟶ 0,
 ```
 
-where `K_m(i, v)` is the space of `y ∈ e_v Π_m e_i` killed by the reverse `b*` of every arrow `b`
-of the doubled quiver into `v`. It is exact by the exactness of the Koszul complex at its two
-right-hand terms, which holds for every quiver. Counting dimensions gives the **Koszul defect
-formula** (`TauCeti.finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`)
+where $`K_m(i, v)` is the space of $`y \in e_v \Pi_m e_i` killed by the reverse $`b^*` of every
+arrow $`b` of the doubled quiver into $`v`. It is exact by the exactness of the Koszul complex at
+its two right-hand terms, which holds for every quiver. Counting dimensions gives the *Koszul defect
+formula* ({forward}`TauCeti.finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`)
 
-```text
+```
 dim e_v Π_{m+2} e_i + dim e_v Π_m e_i = ∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i + dim K_m(i, v),
 ```
 
-together with `dim e_j Π_0 e_i = δ_{ij}` and `dim e_j Π_1 e_i = #(i ⟶ j)`. In matrix form, with `A`
-the arrow-count matrix of the doubled quiver and `K(t)` the matrix of the series
-`∑_m dim K_m(i, v) tᵐ`, this reads `((1 + t²) I - t A) H(t) = I + t² K(t)`. Consequently
-(`TauCeti.mul_preprojectiveHilbertSeries_eq_one_iff`) the **Hilbert series identity**
+together with $`\dim e_j \Pi_0 e_i = \delta_{ij}` and $`\dim e_j \Pi_1 e_i = \#(i \to j)`. In matrix
+form, with $`A` the arrow-count matrix of the doubled quiver and $`K(t)` the matrix of the series
+$`\sum_m \dim K_m(i, v) t^m`, this reads $`((1 + t^2) I - t A) H(t) = I + t^2 K(t)`. Consequently
+({forward}`TauCeti.mul_preprojectiveHilbertSeries_eq_one_iff`) the *Hilbert series identity*
 
-```text
+```
 ((1 + t²) I - t A) H(t) = I
 ```
 
-holds exactly when the left-hand map `y ↦ (ε_b b* y)_b` of every Koszul complex is injective, that
-is, exactly when these complexes are projective resolutions of the vertex modules. This is the
-form in which Etingof and Eu relate the Koszulity of `Π` to its Hilbert series
-`H(t) = ((1 + t²) I - t A)⁻¹`, which they establish for connected non-Dynkin quivers; this file
-proves the equivalence for every finite quiver, not the injectivity itself. When `Q` is an
-orientation of a simple graph, `(1 + t²) I - t A` is the graded Cartan matrix `(1 + q²) I + q A` of
-the zigzag algebra of that graph evaluated at `q = -t`.
+holds exactly when the left-hand map $`y \mapsto (\varepsilon_b b^* y)_b` of every Koszul complex is
+injective, that is, exactly when these complexes are projective resolutions of the vertex modules.
+This is the form in which Etingof and Eu relate the Koszulity of $`\Pi` to its Hilbert series
+$`H(t) = ((1 + t^2) I - t A)^{-1}`, which they establish for connected non-Dynkin quivers; this file
+proves the equivalence for every finite quiver, not the injectivity itself. When $`Q` is an
+orientation of a simple graph, $`(1 + t^2) I - t A` is the graded Cartan matrix $`(1 + q^2) I + q A`
+of the zigzag algebra of that graph evaluated at $`q = -t`.
 
 ## Main definitions
 
-* `TauCeti.preprojectiveCorner`: the graded corner `e_j Π_n e_i`.
-* `TauCeti.preprojectiveHilbertSeries`: the matrix Hilbert series of `Π`.
+* {forward}`TauCeti.preprojectiveCorner`: the graded corner $`e_j \Pi_n e_i`.
+* {forward}`TauCeti.preprojectiveHilbertSeries`: the matrix Hilbert series of $`\Pi`.
 
 ## Main results
 
-* `TauCeti.mem_preprojectiveCorner_iff` and
-  `TauCeti.preprojectiveCorner_eq_cornerSubmodule_inf_preprojectiveGrade`: the graded corner is the
-  intersection of the degree-`n` piece with the corner `e_j Π e_i`.
-* `TauCeti.finrank_preprojectiveCorner_zero` and `TauCeti.finrank_preprojectiveCorner_one`: the
-  dimensions in degrees `0` and `1`.
-* `TauCeti.exists_eq_sum_preprojectiveMk_ofArrow_mul_of_mem_preprojectiveCorner` and
-  `TauCeti.exists_mem_preprojectiveCorner_of_sum_preprojectiveMk_ofArrow_mul_eq_zero`: exactness of
-  the Koszul complex at its two right-hand terms, degree by degree.
-* `TauCeti.eq_zero_of_forall_mem_preprojectiveCorner`: exactness at the left end may be checked on
-  the graded corners.
-* `TauCeti.finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`: **the Koszul
-  defect formula.**
-* `TauCeti.sum_card_mul_finrank_preprojectiveCorner_eq_iff`: the dimension recursion holds in
-  degree `m + 2` exactly when the Koszul complex is exact at its left end in degree `m`.
-* `TauCeti.mul_preprojectiveHilbertSeries_eq_one_iff`: **the Hilbert series identity
-  `((1 + t²) I - t A) H(t) = I` holds exactly when every Koszul complex is a resolution.**
+* {forward}`TauCeti.mem_preprojectiveCorner_iff` and
+  {forward}`TauCeti.preprojectiveCorner_eq_cornerSubmodule_inf_preprojectiveGrade`: the graded
+  corner is the intersection of the degree-$`n` piece with the corner $`e_j \Pi e_i`.
+* {forward}`TauCeti.finrank_preprojectiveCorner_zero` and
+  {forward}`TauCeti.finrank_preprojectiveCorner_one`: the dimensions in degrees $`0` and $`1`.
+* {forward}`TauCeti.exists_eq_sum_preprojectiveMk_ofArrow_mul_of_mem_preprojectiveCorner` and
+  {forward}`TauCeti.exists_mem_preprojectiveCorner_of_sum_preprojectiveMk_ofArrow_mul_eq_zero`:
+  exactness of the Koszul complex at its two right-hand terms, degree by degree.
+* {forward}`TauCeti.eq_zero_of_forall_mem_preprojectiveCorner`: exactness at the left end may be
+  checked on the graded corners.
+* {forward}`TauCeti.finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`: *the
+  Koszul defect formula.*
+* {forward}`TauCeti.sum_card_mul_finrank_preprojectiveCorner_eq_iff`: the dimension recursion holds
+  in degree $`m + 2` exactly when the Koszul complex is exact at its left end in degree $`m`.
+* {forward}`TauCeti.mul_preprojectiveHilbertSeries_eq_one_iff`: *the Hilbert series identity
+  $`((1 + t^2) I - t A) H(t) = I` holds exactly when every Koszul complex is a resolution.*
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), Sections 2 and 3.
-* D. J. Anick, *Non-commutative graded algebras and their Hilbert series*, J. Algebra 78 (1982).
+* D. J. Anick, _Non-commutative graded algebras and their Hilbert series_, J. Algebra 78 (1982).
 -/
 
 public section
@@ -99,10 +102,10 @@ section Corner
 variable (k : Type w) (Q : Type u) [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **The graded corner `e_j Π_n e_i`** of the preprojective algebra: the span of the classes of the
-paths of length `n` from `i` to `j` in the doubled quiver. By `TauCeti.mem_preprojectiveCorner_iff`
-it is the intersection of the degree-`n` piece `TauCeti.preprojectiveGrade` with the corner of the
-two vertex idempotents. -/
+/-- *The graded corner $`e_j \Pi_n e_i`* of the preprojective algebra: the span of the classes of
+the paths of length {lean}`n` from {lean}`i` to {lean}`j` in the doubled quiver. By
+{forward}`TauCeti.mem_preprojectiveCorner_iff` it is the intersection of the degree-{lean}`n` piece
+{name}`TauCeti.preprojectiveGrade` with the corner of the two vertex idempotents. -/
 noncomputable def preprojectiveCorner (n : ℕ) (i j : Symmetrify Q) :
     Submodule k (preprojectiveAlgebra k Q) :=
   (pathsBetween k n i j).map (preprojectiveMk k Q).toLinearMap
@@ -115,7 +118,8 @@ private theorem preprojectiveMk_vertexIdempotent_mul_self (i : Symmetrify Q) :
       preprojectiveMk k Q (vertexIdempotent k i) := by
   rw [← map_mul, vertexIdempotent_mul_self]
 
-/-- **The graded corner `e_j Π_n e_i` is the degree-`n` part of the corner `e_j Π e_i`.** -/
+/-- *The graded corner $`e_j \Pi_n e_i` is the degree-{lean}`n` part of the corner $`e_j \Pi e_i`.*
+-/
 theorem mem_preprojectiveCorner_iff {n : ℕ} {i j : Symmetrify Q} {x : preprojectiveAlgebra k Q} :
     x ∈ preprojectiveCorner k Q n i j ↔ x ∈ preprojectiveGrade k Q n ∧
       preprojectiveMk k Q (vertexIdempotent k j) * x * preprojectiveMk k Q (vertexIdempotent k i) =
@@ -135,8 +139,8 @@ theorem mem_preprojectiveCorner_iff {n : ℕ} {i j : Symmetrify Q} {x : preproje
     · rw [← mul_assoc, ← mul_assoc, vertexIdempotent_mul_self, mul_assoc _ _ (vertexIdempotent k i),
         vertexIdempotent_mul_self]
 
-/-- **The graded corner as an intersection**: `e_j Π_n e_i` is the corner submodule of the two
-vertex idempotents intersected with the degree-`n` piece. -/
+/-- *The graded corner as an intersection*: $`e_j \Pi_n e_i` is the corner submodule of the two
+vertex idempotents intersected with the degree-{lean}`n` piece. -/
 theorem preprojectiveCorner_eq_cornerSubmodule_inf_preprojectiveGrade (n : ℕ)
     (i j : Symmetrify Q) :
     preprojectiveCorner k Q n i j =
@@ -147,22 +151,22 @@ theorem preprojectiveCorner_eq_cornerSubmodule_inf_preprojectiveGrade (n : ℕ)
     mem_cornerSubmodule_iff k (preprojectiveMk_vertexIdempotent_mul_self j)
       (preprojectiveMk_vertexIdempotent_mul_self i), and_comm]
 
-/-- An element of `e_j Π_n e_i` is fixed by left multiplication by `e_j`. -/
+/-- An element of $`e_j \Pi_n e_i` is fixed by left multiplication by $`e_j`. -/
 theorem preprojectiveMk_vertexIdempotent_mul_of_mem_preprojectiveCorner {n : ℕ}
     {i j : Symmetrify Q} {x : preprojectiveAlgebra k Q} (hx : x ∈ preprojectiveCorner k Q n i j) :
     preprojectiveMk k Q (vertexIdempotent k j) * x = x := by
   obtain ⟨-, hc⟩ := mem_preprojectiveCorner_iff.1 hx
   rw [← hc, ← mul_assoc, ← mul_assoc, preprojectiveMk_vertexIdempotent_mul_self]
 
-/-- An element of `e_j Π_n e_i` is fixed by right multiplication by `e_i`. -/
+/-- An element of $`e_j \Pi_n e_i` is fixed by right multiplication by $`e_i`. -/
 theorem mul_preprojectiveMk_vertexIdempotent_of_mem_preprojectiveCorner {n : ℕ}
     {i j : Symmetrify Q} {x : preprojectiveAlgebra k Q} (hx : x ∈ preprojectiveCorner k Q n i j) :
     x * preprojectiveMk k Q (vertexIdempotent k i) = x := by
   obtain ⟨-, hc⟩ := mem_preprojectiveCorner_iff.1 hx
   rw [← hc, mul_assoc, preprojectiveMk_vertexIdempotent_mul_self]
 
-/-- Left multiplication by an arrow `b : j ⟶ l` of the doubled quiver maps `e_j Π_n e_i` into
-`e_l Π_{n+1} e_i`. -/
+/-- Left multiplication by an arrow $`b : j \longrightarrow l` of the doubled quiver maps
+$`e_j \Pi_n e_i` into $`e_l \Pi_{n+1} e_i`. -/
 theorem preprojectiveMk_ofArrow_mul_mem_preprojectiveCorner {n : ℕ} {i j l : Symmetrify Q}
     (b : j ⟶ l) {x : preprojectiveAlgebra k Q} (hx : x ∈ preprojectiveCorner k Q n i j) :
     preprojectiveMk k Q (ofArrow b) * x ∈ preprojectiveCorner k Q (n + 1) i l := by
@@ -175,8 +179,8 @@ theorem preprojectiveMk_ofArrow_mul_mem_preprojectiveCorner {n : ℕ} {i j l : S
       mul_preprojectiveMk_vertexIdempotent_of_mem_preprojectiveCorner hx, ← mul_assoc, ← map_mul,
       ofArrow_eq_ofPath, vertexIdempotent_mul_ofPath]
 
-/-- **Distinct graded corners meet only in `0`**: `e_j Π_m e_i` and `e_{j'} Π_n e_{i'}` are disjoint
-unless `m = n`, `i = i'` and `j = j'`. -/
+/-- *Distinct graded corners meet only in $`0`*: $`e_j \Pi_m e_i` and $`e_{j'} \Pi_n e_{i'}` are
+disjoint unless $`m = n`, $`i = i'` and $`j = j'`. -/
 theorem disjoint_preprojectiveCorner {m n : ℕ} {i i' j j' : Symmetrify Q}
     (h : m ≠ n ∨ i ≠ i' ∨ j ≠ j') :
     Disjoint (preprojectiveCorner k Q m i j) (preprojectiveCorner k Q n i' j') := by
@@ -195,7 +199,7 @@ theorem disjoint_preprojectiveCorner {m n : ℕ} {i i' j j' : Symmetrify Q}
 
 end Corner
 
-/-- The sign `ε_b = ±1` of an arrow of the doubled quiver is nonzero. -/
+/-- The sign $`\varepsilon_b = \pm1` of an arrow of the doubled quiver is nonzero. -/
 private theorem doubledArrowSign_ne_zero (k : Type w) {Q : Type u} [Field k] [Quiver.{v} Q]
     {i j : Symmetrify Q} (b : i ⟶ j) : doubledArrowSign k b ≠ 0 := by
   rcases b with a | a
@@ -249,8 +253,8 @@ private theorem smul_ofArrow_mul_decompose_mul {i j : Symmetrify Q}
   rw [← mul_assoc, preprojectiveMk_ofArrow_mul_decompose, DirectSum.decompose_smul,
     DirectSum.smul_apply, Submodule.coe_smul, smul_mul_assoc]
 
-/-- Cutting the degree-`m` component of an element of `e_v Π` down on the right by `e_i` gives an
-element of `e_v Π_m e_i`. -/
+/-- Cutting the degree-{lean}`m` component of an element of $`e_v \Pi` down on the right by $`e_i`
+gives an element of $`e_v \Pi_m e_i`. -/
 private theorem decompose_mul_mem_preprojectiveCorner {v : Q} {y : preprojectiveAlgebra k Q}
     (hy : preprojectiveMk k Q (doubledVertexIdempotent k v) * y = y) (m : ℕ) (i : Symmetrify Q) :
     (DirectSum.decompose (preprojectiveGrade k Q) y m : preprojectiveAlgebra k Q) *
@@ -271,8 +275,8 @@ private theorem decompose_mul_mem_preprojectiveCorner {v : Q} {y : preprojective
 
 variable {k}
 
-/-- The middle map `(z_b) ↦ ∑_b b z_b` of the Koszul complex of `S_v`, in degree `n + 1` and cut
-down on the right by `e_i`. -/
+/-- The middle map $`(z_b) \mapsto \sum_b b z_b` of the Koszul complex of $`S_v`, in degree $`n + 1`
+and cut down on the right by $`e_i`. -/
 private noncomputable def koszulSum (n : ℕ) (i : Symmetrify Q) (v : Q) :
     ((w : Symmetrify Q) → (w ⟶ Symmetrify.of.obj v) → preprojectiveCorner k Q n i w) →ₗ[k]
       preprojectiveAlgebra k Q :=
@@ -290,8 +294,8 @@ private theorem koszulSum_apply (n : ℕ) (i : Symmetrify Q) (v : Q)
       preprojectiveMk k Q (ofArrow b) * (z w b : preprojectiveAlgebra k Q) := by
   simp [koszulSum, LinearMap.sum_apply]
 
-/-- **Exactness of the Koszul complex at `e_v Π`, graded and cut down by `e_i`**: the middle map
-has image `e_v Π_{n+1} e_i`. -/
+/-- *Exactness of the Koszul complex at $`e_v \Pi`, graded and cut down by $`e_i`*: the middle map
+has image $`e_v \Pi_{n+1} e_i`. -/
 private theorem range_koszulSum (n : ℕ) (i : Symmetrify Q) (v : Q) :
     LinearMap.range (koszulSum (k := k) n i v) =
       preprojectiveCorner k Q (n + 1) i (Symmetrify.of.obj v) := by
@@ -317,7 +321,7 @@ private theorem range_koszulSum (n : ℕ) (i : Symmetrify Q) (v : Q) :
     · rw [koszulSum_apply, AlgHom.toLinearMap_apply, ← hpi, hpz, Finset.sum_mul]
       simp only [map_sum, Finset.sum_mul, mul_assoc, map_mul]
 
-/-- The hypothesis of `TauCeti.sum_preprojectiveMk_ofArrow_mul_eq_zero_iff` for a family of
+/-- The hypothesis of {name}`TauCeti.sum_preprojectiveMk_ofArrow_mul_eq_zero_iff` for a family of
 corner elements. -/
 private theorem forall_preprojectiveMk_vertexIdempotent_mul {n : ℕ} {i : Symmetrify Q} {v : Q}
     (z : (w : Symmetrify Q) → (w ⟶ Symmetrify.of.obj v) → preprojectiveCorner k Q n i w)
@@ -325,8 +329,9 @@ private theorem forall_preprojectiveMk_vertexIdempotent_mul {n : ℕ} {i : Symme
     preprojectiveMk k Q (vertexIdempotent k w) * (z w b : preprojectiveAlgebra k Q) = z w b :=
   preprojectiveMk_vertexIdempotent_mul_of_mem_preprojectiveCorner (z w b).property
 
-/-- In degree `1` the middle map of the Koszul complex is injective: a solution `z_b = ε_b b* y`
-of `∑_b b z_b = 0` in degree `0` vanishes, since `b* y` has no component of degree `0`. -/
+/-- In degree $`1` the middle map of the Koszul complex is injective: a solution
+$`z_b = \varepsilon_b b^* y` of $`\sum_b b z_b = 0` in degree $`0` vanishes, since $`b^* y` has no
+component of degree $`0`. -/
 private theorem ker_koszulSum_zero (i : Symmetrify Q) (v : Q) :
     LinearMap.ker (koszulSum (k := k) 0 i v) = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun z hz => ?_
@@ -339,8 +344,8 @@ private theorem ker_koszulSum_zero (i : Symmetrify Q) (v : Q) :
   rw [Pi.zero_apply, Pi.zero_apply, Submodule.coe_zero, ← DirectSum.decompose_of_mem_same _ h0,
     hy w b, decompose_smul_ofArrow_mul_zero]
 
-/-- The left map `y ↦ (ε_b b* y)_b` of the Koszul complex of `S_v`, in degree `m` and cut down on
-the right by `e_i`. -/
+/-- The left map $`y \mapsto (\varepsilon_b b^* y)_b` of the Koszul complex of $`S_v`, in degree
+{lean}`m` and cut down on the right by $`e_i`. -/
 private noncomputable def koszulDiff (m : ℕ) (i : Symmetrify Q) (v : Q) :
     preprojectiveCorner k Q m i (Symmetrify.of.obj v) →ₗ[k]
       ((w : Symmetrify Q) → (w ⟶ Symmetrify.of.obj v) → preprojectiveCorner k Q (m + 1) i w) :=
@@ -359,7 +364,7 @@ private theorem koszulDiff_apply (m : ℕ) (i : Symmetrify Q) (v : Q)
       doubledArrowSign k b • (preprojectiveMk k Q (ofArrow (Quiver.reverse b)) * y) :=
   rfl
 
-/-- **Exactness of the Koszul complex at its middle term, graded and cut down by `e_i`.** -/
+/-- *Exactness of the Koszul complex at its middle term, graded and cut down by $`e_i`.* -/
 private theorem ker_koszulSum_succ (m : ℕ) (i : Symmetrify Q) (v : Q) :
     LinearMap.ker (koszulSum (k := k) (m + 1) i v) = LinearMap.range (koszulDiff m i v) := by
   refine le_antisymm (fun z hz => ?_) ?_
@@ -378,7 +383,7 @@ private theorem ker_koszulSum_succ (m : ℕ) (i : Symmetrify Q) (v : Q) :
     exact sum_preprojectiveMk_ofArrow_mul_doubledArrowSign_smul_eq_zero k v y
 
 /-- The kernel of the left map of the Koszul complex consists of the elements killed by every
-reverse arrow, the signs `ε_b` being units. -/
+reverse arrow, the signs $`\varepsilon_b` being units. -/
 private theorem mem_ker_koszulDiff_iff (m : ℕ) (i : Symmetrify Q) (v : Q)
     (y : preprojectiveCorner k Q m i (Symmetrify.of.obj v)) :
     y ∈ LinearMap.ker (koszulDiff m i v) ↔ ∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
@@ -395,7 +400,7 @@ private theorem mem_ker_koszulDiff_iff (m : ℕ) (i : Symmetrify Q) (v : Q)
     exact Subtype.ext (by rw [koszulDiff_apply, h w b, smul_zero, Pi.zero_apply, Pi.zero_apply,
       Submodule.coe_zero])
 
-/-- The domain of the middle map has dimension `∑_w #(w ⟶ v) dim e_w Π_n e_i`. -/
+/-- The domain of the middle map has dimension $`\sum_w \#(w \to v) \dim e_w \Pi_n e_i`. -/
 private theorem finrank_koszulSum_domain (n : ℕ) (i : Symmetrify Q) (v : Q) :
     Module.finrank k
         ((w : Symmetrify Q) → (w ⟶ Symmetrify.of.obj v) → preprojectiveCorner k Q n i w) =
@@ -403,9 +408,10 @@ private theorem finrank_koszulSum_domain (n : ℕ) (i : Symmetrify Q) (v : Q) :
         Module.finrank k (preprojectiveCorner k Q n i w) := by
   simp [Module.finrank_pi_fintype]
 
-/-- **Every element of `e_v Π_{n+1} e_i` is a sum of arrow multiples** `∑_b b z_b` with
-`z_b ∈ e_w Π_n e_i`, the sum running over the arrows `b : w ⟶ v` of the doubled quiver. This is the
-exactness of the Koszul complex at `e_v Π` in one degree, cut down on the right by `e_i`. -/
+/-- *Every element of $`e_v \Pi_{n+1} e_i` is a sum of arrow multiples* $`\sum_b b z_b` with
+$`z_b \in e_w \Pi_n e_i`, the sum running over the arrows $`b : w \longrightarrow v` of the doubled
+quiver. This is the exactness of the Koszul complex at $`e_v \Pi` in one degree, cut down on the
+right by $`e_i`. -/
 theorem exists_eq_sum_preprojectiveMk_ofArrow_mul_of_mem_preprojectiveCorner {n : ℕ}
     {i : Symmetrify Q} {v : Q} {x : preprojectiveAlgebra k Q}
     (hx : x ∈ preprojectiveCorner k Q (n + 1) i (Symmetrify.of.obj v)) :
@@ -416,9 +422,10 @@ theorem exists_eq_sum_preprojectiveMk_ofArrow_mul_of_mem_preprojectiveCorner {n 
   obtain ⟨z, rfl⟩ := hx
   exact ⟨fun w b => z w b, fun w b => (z w b).property, koszulSum_apply n i v z⟩
 
-/-- **Exactness of the Koszul complex at its middle term, in one degree and cut down by `e_i`.**
-If `z_b ∈ e_w Π_{m+1} e_i` for the arrows `b : w ⟶ v` of the doubled quiver and `∑_b b z_b = 0`,
-then there is a single `y ∈ e_v Π_m e_i` with `z_b = ε_b b* y` for every `b`. -/
+/-- *Exactness of the Koszul complex at its middle term, in one degree and cut down by $`e_i`.* If
+$`z_b \in e_w \Pi_{m+1} e_i` for the arrows $`b : w \longrightarrow v` of the doubled quiver and
+$`\sum_b b z_b = 0`, then there is a single $`y \in e_v \Pi_m e_i` with $`z_b = \varepsilon_b b^* y`
+for every $`b`. -/
 theorem exists_mem_preprojectiveCorner_of_sum_preprojectiveMk_ofArrow_mul_eq_zero {m : ℕ}
     {i : Symmetrify Q} {v : Q}
     {z : (w : Symmetrify Q) → (w ⟶ Symmetrify.of.obj v) → preprojectiveAlgebra k Q}
@@ -437,9 +444,10 @@ theorem exists_mem_preprojectiveCorner_of_sum_preprojectiveMk_ofArrow_mul_eq_zer
   rw [koszulDiff_apply] at h
   exact h.symm
 
-/-- **Exactness of the Koszul complex at its left end can be checked in each degree.** If for every
-degree `m` and every vertex `i` the only `y ∈ e_v Π_m e_i` killed by the reverse `b*` of every
-arrow `b` of the doubled quiver into `v` is `0`, then the only such `y ∈ e_v Π` is `0`. -/
+/-- *Exactness of the Koszul complex at its left end can be checked in each degree.* If for every
+degree $`m` and every vertex $`i` the only $`y \in e_v \Pi_m e_i` killed by the reverse $`b^*` of
+every arrow $`b` of the doubled quiver into {lean}`v` is $`0`, then the only such $`y \in e_v \Pi`
+is $`0`. -/
 theorem eq_zero_of_forall_mem_preprojectiveCorner {v : Q}
     (h : ∀ (m : ℕ) (i : Symmetrify Q), ∀ y ∈ preprojectiveCorner k Q m i (Symmetrify.of.obj v),
       (∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
@@ -462,8 +470,8 @@ theorem eq_zero_of_forall_mem_preprojectiveCorner {v : Q}
 
 variable (k Q)
 
-/-- **The graded corners in degree `0`**: `e_j Π_0 e_i` is the line spanned by `e_i` when `i = j`,
-and is zero otherwise. -/
+/-- *The graded corners in degree $`0`*: $`e_j \Pi_0 e_i` is the line spanned by $`e_i` when
+$`i = j`, and is zero otherwise. -/
 theorem finrank_preprojectiveCorner_zero [DecidableEq Q] (i j : Symmetrify Q) :
     Module.finrank k (preprojectiveCorner k Q 0 i j) = if i = j then 1 else 0 := by
   have hle : Module.finrank k (preprojectiveCorner k Q 0 i j) ≤
@@ -480,8 +488,8 @@ theorem finrank_preprojectiveCorner_zero [DecidableEq Q] (i j : Symmetrify Q) :
     rw [preprojectiveMk_vertexIdempotent_mul_self, preprojectiveMk_vertexIdempotent_mul_self]
   · omega
 
-/-- **The graded corners in degree `1`**: `e_j Π_1 e_i` has the arrows `i ⟶ j` of the doubled
-quiver as a basis. -/
+/-- *The graded corners in degree $`1`*: $`e_j \Pi_1 e_i` has the arrows $`i \longrightarrow j` of
+the doubled quiver as a basis. -/
 theorem finrank_preprojectiveCorner_one (i j : Symmetrify Q) :
     Module.finrank k (preprojectiveCorner k Q 1 i j) = Fintype.card (i ⟶ j) := by
   classical
@@ -495,15 +503,15 @@ theorem finrank_preprojectiveCorner_one (i j : Symmetrify Q) :
     simp [finrank_preprojectiveCorner_zero, Ne.symm hw]
   · simp
 
-/-- **The Koszul defect formula.** For vertices `i` and `v` and every degree `m`,
+/-- *The Koszul defect formula.* For vertices {lean}`i` and {lean}`v` and every degree {lean}`m`,
 
-```text
+```
 dim e_v Π_{m+2} e_i + dim e_v Π_m e_i = ∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i + dim K_m(i, v),
 ```
 
-the sum running over the arrows of the doubled quiver into `v`, where `K_m(i, v)` is the space of
-`y ∈ e_v Π_m e_i` killed by the reverse `b*` of every arrow `b` into `v`, the kernel of the left
-map of the Koszul complex of `S_v`. -/
+the sum running over the arrows of the doubled quiver into {lean}`v`, where $`K_m(i, v)` is the
+space of $`y \in e_v \Pi_m e_i` killed by the reverse $`b^*` of every arrow $`b` into {lean}`v`, the
+kernel of the left map of the Koszul complex of $`S_v`. -/
 theorem finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner (m : ℕ)
     (i : Symmetrify Q) (v : Q) :
     Module.finrank k (preprojectiveCorner k Q (m + 2) i (Symmetrify.of.obj v)) +
@@ -536,10 +544,10 @@ theorem finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner (m :
   rw [Nat.add_assoc, one_add_one_eq_two] at hΦ
   omega
 
-/-- **The dimension recursion in degree `m + 2` is Koszul exactness in degree `m`.** The equality
-`∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i = dim e_v Π_{m+2} e_i + dim e_v Π_m e_i` holds exactly when no
-nonzero `y ∈ e_v Π_m e_i` is killed by the reverse `b*` of every arrow `b` of the doubled quiver
-into `v`. -/
+/-- *The dimension recursion in degree $`m + 2` is Koszul exactness in degree {lean}`m`.* The
+equality $`\sum_w \#(w \to v) \dim e_w \Pi_{m+1} e_i = \dim e_v \Pi_{m+2} e_i + \dim e_v \Pi_m e_i`
+holds exactly when no nonzero $`y \in e_v \Pi_m e_i` is killed by the reverse $`b^*` of every arrow
+$`b` of the doubled quiver into {lean}`v`. -/
 theorem sum_card_mul_finrank_preprojectiveCorner_eq_iff (m : ℕ) (i : Symmetrify Q) (v : Q) :
     ∑ w : Symmetrify Q, Fintype.card (w ⟶ Symmetrify.of.obj v) *
           Module.finrank k (preprojectiveCorner k Q (m + 1) i w) =
@@ -553,14 +561,14 @@ theorem sum_card_mul_finrank_preprojectiveCorner_eq_iff (m : ℕ) (i : Symmetrif
   simp only [Submodule.mem_inf, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.mulLeft_apply,
     and_imp]
 
-/-- **The matrix Hilbert series of the preprojective algebra**: its entry in row `j` and column `i`
-is `∑_n dim (e_j Π_n e_i) Xⁿ`, the Hilbert series of the paths from `i` to `j`. -/
+/-- *The matrix Hilbert series of the preprojective algebra*: its entry in row $`j` and column $`i`
+is $`\sum_n \dim (e_j \Pi_n e_i) X^n`, the Hilbert series of the paths from $`i` to $`j`. -/
 noncomputable def preprojectiveHilbertSeries : Matrix Q Q (PowerSeries ℤ) :=
   Matrix.of fun j i => PowerSeries.mk fun n =>
     (Module.finrank k (preprojectiveCorner k Q n (Symmetrify.of.obj i) (Symmetrify.of.obj j)) : ℤ)
 
-/-- The coefficient of `Xⁿ` in the entry of the Hilbert series in row `j` and column `i` is
-`dim (e_j Π_n e_i)`. -/
+/-- The coefficient of $`X^n` in the entry of the Hilbert series in row {lean}`j` and column
+{lean}`i` is $`\dim(e_j(\Pi_n, e_i))`. -/
 @[simp]
 theorem coeff_preprojectiveHilbertSeries (n : ℕ) (i j : Q) :
     PowerSeries.coeff n (preprojectiveHilbertSeries k Q j i) =
@@ -573,13 +581,14 @@ open PowerSeries
 
 variable [DecidableEq Q]
 
-/-- The matrix `(1 + X²) I - X A`, for `A` the arrow-count matrix of the doubled quiver. -/
+/-- The matrix $`(1 + X^2) I - X A`, for $`A` the arrow-count matrix of the doubled quiver. -/
 private noncomputable abbrev hilbertDenominator : Matrix Q Q ℤ⟦X⟧ :=
   ((1 : ℤ⟦X⟧) + X ^ 2) • (1 : Matrix Q Q ℤ⟦X⟧) -
     (X : ℤ⟦X⟧) • Matrix.of fun v w : Q =>
       (Fintype.card (Symmetrify.of.obj w ⟶ Symmetrify.of.obj v) : ℤ⟦X⟧)
 
-/-- The entries of `((1 + X²) I - X A) H`, for `A` the arrow-count matrix of the doubled quiver. -/
+/-- The entries of $`((1 + X^2) I - X A) H`, for $`A` the arrow-count matrix of the doubled quiver.
+-/
 private theorem mul_preprojectiveHilbertSeries_apply (v i : Q) :
     (hilbertDenominator Q * preprojectiveHilbertSeries k Q) v i =
       ((1 : ℤ⟦X⟧) + X ^ 2) * preprojectiveHilbertSeries k Q v i -
@@ -589,7 +598,7 @@ private theorem mul_preprojectiveHilbertSeries_apply (v i : Q) :
   simp only [Matrix.smul_mul, Matrix.one_mul, Matrix.sub_apply,
     Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Matrix.of_apply]
 
-/-- The coefficient of `X^{m+2}` in an entry of `((1 + X²) I - X A) H`. -/
+/-- The coefficient of $`X^{m+2}` in an entry of $`((1 + X^2) I - X A) H`. -/
 private theorem coeff_add_two_mul_preprojectiveHilbertSeries (m : ℕ) (v i : Q) :
     coeff (m + 2) ((hilbertDenominator Q * preprojectiveHilbertSeries k Q) v i) =
       ((Module.finrank k (preprojectiveCorner k Q (m + 2) (Symmetrify.of.obj i)
@@ -635,17 +644,17 @@ private theorem coeff_one_mul_preprojectiveHilbertSeries (v i : Q) :
       finrank_preprojectiveCorner_zero, ite_eq_right fun e => hw e.symm, Nat.cast_zero, mul_zero]
   · simp
 
-/-- **The Hilbert series identity characterizes injectivity of the left Koszul map.** Let `A` be
-the arrow-count matrix of the doubled quiver, `A_{v,w} = #(w ⟶ v)`, and `H` the matrix Hilbert
-series of `Π`. Then
+/-- *The Hilbert series identity characterizes injectivity of the left Koszul map.* Let $`A` be
+the arrow-count matrix of the doubled quiver, $`A_{v,w} = \#(w \to v)`, and $`H` the matrix Hilbert
+series of $`\Pi`. Then
 
-```text
+```
 ((1 + X²) I - X A) H = I
 ```
 
-holds exactly when, at every vertex `v`, the only `y ∈ e_v Π` killed by the reverse `b*` of every
-arrow `b` of the doubled quiver into `v` is `0`: that is, exactly when the left-hand map of the
-Koszul complex of every vertex module is injective, so that these complexes are projective
+holds exactly when, at every vertex $`v`, the only $`y \in e_v \Pi` killed by the reverse $`b^*` of
+every arrow $`b` of the doubled quiver into $`v` is $`0`: that is, exactly when the left-hand map of
+the Koszul complex of every vertex module is injective, so that these complexes are projective
 resolutions. -/
 theorem mul_preprojectiveHilbertSeries_eq_one_iff :
     (((1 : ℤ⟦X⟧) + X ^ 2) • (1 : Matrix Q Q ℤ⟦X⟧) -
@@ -696,11 +705,12 @@ theorem mul_preprojectiveHilbertSeries_eq_one_iff :
         rw [doubledVertexIdempotent_def]
         exact preprojectiveMk_vertexIdempotent_mul_of_mem_preprojectiveCorner hy)
 
-/-- **The Koszul defect is nonnegative.** Let `A` be the arrow-count matrix of the doubled quiver,
-`A_{v,w} = #(w ⟶ v)`, and `H` the matrix Hilbert series of `Π`. Every coefficient of every entry of
-`((1 + X²) I - X A) H` is at least the corresponding coefficient of the identity matrix. Indeed the
-two agree in degrees `0` and `1`, and in degree `m + 2` their difference is the dimension of the
-space `K_m(i, v)` of `y ∈ e_v Π_m e_i` killed by the reverse `b*` of every arrow `b` into `v`. -/
+/-- *The Koszul defect is nonnegative.* Let $`A` be the arrow-count matrix of the doubled quiver,
+$`A_{v,w} = \#(w \to v)`, and $`H` the matrix Hilbert series of $`\Pi`. Every coefficient of every
+entry of $`((1 + X^2) I - X A) H` is at least the corresponding coefficient of the identity matrix.
+Indeed the two agree in degrees $`0` and $`1`, and in degree $`m + 2` their difference is the
+dimension of the space $`K_m(i, v)` of $`y \in e_v \Pi_m e_i` killed by the reverse $`b^*` of every
+arrow $`b` into {lean}`v`. -/
 theorem coeff_one_le_coeff_mul_preprojectiveHilbertSeries (n : ℕ) (v i : Q) :
     coeff n ((1 : Matrix Q Q ℤ⟦X⟧) v i) ≤
       coeff n (((((1 : ℤ⟦X⟧) + X ^ 2) • (1 : Matrix Q Q ℤ⟦X⟧) -

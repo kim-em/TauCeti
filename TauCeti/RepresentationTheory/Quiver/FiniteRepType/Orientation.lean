@@ -9,42 +9,45 @@ public import TauCeti.Combinatorics.Quiver.Reorient
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Embedding
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Reflection
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Forest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite representation type of a forest does not depend on the orientation
 
 A sink reflection preserves finite representation type
-(`TauCeti.isFiniteRepType_reflectList_iff`). When the underlying simple graph is a forest,
+({name}`TauCeti.isFiniteRepType_reflectList_iff`). When the underlying simple graph is a forest,
 sink reflections connect any two orientations of the same finite multigraph
-(`Quiver.exists_isSinkAdmissible_reflectList_equiv`). Thus the orientation does not affect
-finite representation type (`Quiver.isFiniteRepType_iff_of_isAcyclic_underlyingGraph`).
+({name}`Quiver.exists_isSinkAdmissible_reflectList_equiv`). Thus the orientation does not affect
+finite representation type ({forward}`Quiver.isFiniteRepType_iff_of_isAcyclic_underlyingGraph`).
 In each orientation, loops are excluded and all arrows over a given edge must point the same
 way. A simple forest has just one arrow per edge, so we can reverse any subset of its arrows
-without changing finite representation type (`TauCeti.isFiniteRepType_reorient_iff`).
+without changing finite representation type ({forward}`TauCeti.isFiniteRepType_reorient_iff`).
 
 The two orientations may have arrows in different universes. The vertex spaces on both sides
 lie in a common universe at least as large as the vertex universe.
 
-A copy of a finite simple forest in the underlying graph of a quiver `Q` picks out a
-subquiver by choosing one arrow over each edge. If `Q` has finite representation type,
-so does this subquiver, and hence every orientation of the forest does
-(`TauCeti.IsFiniteRepType.of_copy_underlyingGraph`). In particular, one orientation suffices
-to test a Dynkin or extended Dynkin diagram that is a tree.
+A copy of a finite simple forest in the underlying graph of a quiver $`Q` picks out a subquiver by
+choosing one arrow over each edge. If $`Q` has finite representation type, so does this subquiver,
+and hence every orientation of the forest does
+({forward}`TauCeti.IsFiniteRepType.of_copy_underlyingGraph`). In particular, one orientation
+suffices to test a Dynkin or extended Dynkin diagram that is a tree.
 
 ## Main results
 
-* `Quiver.isFiniteRepType_iff_of_isAcyclic_underlyingGraph`: two orientations of the same finite
-  loopless multigraph have finite representation type together when its underlying simple
+* {forward}`Quiver.isFiniteRepType_iff_of_isAcyclic_underlyingGraph`: two orientations of the same
+  finite loopless multigraph have finite representation type together when its underlying simple
   graph is a forest and neither orientation has arrows in opposite directions over an edge.
-* `TauCeti.isFiniteRepType_reorient_iff`: any reorientation of a finite simple forest preserves
-  finite representation type.
-* `TauCeti.IsFiniteRepType.of_copy_underlyingGraph`: finite representation type passes to
+* {forward}`TauCeti.isFiniteRepType_reorient_iff`: any reorientation of a finite simple forest
+  preserves finite representation type.
+* {forward}`TauCeti.IsFiniteRepType.of_copy_underlyingGraph`: finite representation type passes to
   orientations of finite simple forests in the underlying graph.
 
 ## References
 
-* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
-  Russian Math. Surveys **28** (1973), 17--32.
+* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
+  Russian Math. Surveys *28* (1973), 17--32.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
 -/
@@ -113,10 +116,10 @@ end Quiver
 
 namespace TauCeti
 
-/-- **Reorienting a forest does not change whether it has finite representation type.** If a
-finite quiver `Q` has at most one arrow between any two vertices, counted in both directions, and
-its underlying graph is acyclic, then turning around any of its arrows gives a quiver
-`TauCeti.Reorient Q σ` with finite representation type exactly when `Q` has it. -/
+/-- *Reorienting a forest does not change whether it has finite representation type.* If a finite
+quiver {lean}`Q` has at most one arrow between any two vertices, counted in both directions, and its
+underlying graph is acyclic, then turning around any of its arrows gives a quiver
+{lean}`TauCeti.Reorient Q σ` with finite representation type exactly when {lean}`Q` has it. -/
 theorem isFiniteRepType_reorient_iff {Q : Type v} [q : Quiver.{w} Q] [Finite Q]
     (hsub : ∀ a b : Q, Subsingleton ((a ⟶ b) ⊕ (b ⟶ a)))
     (hG : (underlyingGraph Q).IsAcyclic) (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool) :
@@ -138,24 +141,24 @@ section Copy
 variable {Q : Type v} [Quiver.{w} Q] {W : Type v'} [Quiver.{w'} W] {n : ℕ}
   (f : (underlyingGraph W).Copy (underlyingGraph Q)) (σ : W ≃ Fin n)
 
-/-- The edges of the copy `f` that the orientation `TauCeti.copyQuiver` directs from `a` to `b`:
-those carrying an arrow `f a ⟶ f b` of `Q`, and, when `Q` also has an arrow back, with `a` the
-`σ`-smaller end. -/
+/-- The edges of the copy {lean}`f` that the orientation {forward}`TauCeti.copyQuiver` directs from
+{lean}`a` to {lean}`b`: those carrying an arrow {lean}`f a ⟶ f b` of {lean}`Q`, and, when {lean}`Q`
+also has an arrow back, with {lean}`a` the {lean}`σ`-smaller end. -/
 private def CopyRel (a b : W) : Prop :=
   (underlyingGraph W).Adj a b ∧ Nonempty (f a ⟶ f b) ∧ (Nonempty (f b ⟶ f a) → σ a < σ b)
 
-/-- The orientation of a forest `W` by the arrows of `Q` along a copy `f` of its underlying graph,
-with the vertex order `σ` breaking ties: one arrow over each edge of the copy, directed as in
-`TauCeti.CopyRel`. -/
+/-- The orientation of a forest {lean}`W` by the arrows of {lean}`Q` along a copy {lean}`f` of its
+underlying graph, with the vertex order {lean}`σ` breaking ties: one arrow over each edge of the
+copy, directed as in {name}`TauCeti.CopyRel`. -/
 @[instance_reducible]
 private def copyQuiver : Quiver.{0} W :=
   ⟨fun a b ↦ PLift (CopyRel f σ a b)⟩
 
-/-- `TauCeti.CopyRel` never holds in both directions. -/
+/-- {name}`TauCeti.CopyRel` never holds in both directions. -/
 private theorem CopyRel.asymm {a b : W} (hab : CopyRel f σ a b) (hba : CopyRel f σ b a) : False :=
   (hab.2.2 hba.2.1).asymm (hba.2.2 hab.2.1)
 
-/-- Over every edge of the copy, `TauCeti.CopyRel` holds in one direction. -/
+/-- Over every edge of the copy, {name}`TauCeti.CopyRel` holds in one direction. -/
 private theorem CopyRel.of_adj {a b : W} (hab : (underlyingGraph W).Adj a b) :
     CopyRel f σ a b ∨ CopyRel f σ b a := by
   obtain ⟨-, hf⟩ := underlyingGraph_adj.mp (f.toHom.map_adj hab)
@@ -165,7 +168,7 @@ private theorem CopyRel.of_adj {a b : W} (hab : (underlyingGraph W).Adj a b) :
   refine .inr ⟨hab.symm, hf.elim (fun h ↦ (hr h).1) id, fun h ↦ ?_⟩
   exact lt_of_le_of_ne (not_lt.mp (hr h).2) (σ.injective.ne hab.ne).symm
 
-/-- The quiver `TauCeti.copyQuiver` has at most one arrow between any two vertices, counted in
+/-- The quiver {name}`TauCeti.copyQuiver` has at most one arrow between any two vertices, counted in
 both directions. -/
 private theorem subsingleton_copyQuiver_hom_sum (a b : W) :
     Subsingleton ((copyQuiver f σ).Hom a b ⊕ (copyQuiver f σ).Hom b a) := by
@@ -191,7 +194,7 @@ private theorem nonempty_copyQuiver_hom_sum_iff (a b : W) :
     · exact ⟨.inl ⟨h⟩⟩
     · exact ⟨.inr ⟨h⟩⟩
 
-/-- The chosen arrows of `Q` embed `TauCeti.copyQuiver` in `Q`. -/
+/-- The chosen arrows of {lean}`Q` embed {name}`TauCeti.copyQuiver` in {lean}`Q`. -/
 private noncomputable def copyQuiverEmbedding : @QuiverEmbedding W (copyQuiver f σ) Q _ :=
   @QuiverEmbedding.mk W (copyQuiver f σ) Q _
     (@Prefunctor.mk W (copyQuiver f σ) Q _ f fun {_ _} e ↦ e.down.2.1.some)
@@ -199,17 +202,17 @@ private noncomputable def copyQuiverEmbedding : @QuiverEmbedding W (copyQuiver f
 
 end Copy
 
-/-- **Finite representation type passes to forests in the underlying graph.** Let `W` be a finite
-quiver with at most one arrow between any two vertices, counted in both directions, whose underlying
-graph is acyclic. If the underlying graph of `W` has a copy in the underlying graph of a quiver `Q`
-of finite representation type, then `W` has finite representation type, whatever the directions of
-the arrows of `Q` along the copy.
+/-- *Finite representation type passes to forests in the underlying graph.* Let {lean}`W` be a
+finite quiver with at most one arrow between any two vertices, counted in both directions, whose
+underlying graph is acyclic. If the underlying graph of {lean}`W` has a copy in the underlying graph
+of a quiver {lean}`Q` of finite representation type, then {lean}`W` has finite representation type,
+whatever the directions of the arrows of {lean}`Q` along the copy.
 
-The copy need not be induced, and `Q` may have several arrows, in either direction, over an edge of
-the copy: choosing one of them over each edge orients the forest as a subquiver of `Q`, and that
-orientation has finite representation type together with `W` in the common universe
-`max v' x`. Restricting along the identity embedding then gives the conclusion for vertex
-spaces in `x`, even when the vertices of `W` live in a larger universe `v'`. -/
+The copy need not be induced, and {lean}`Q` may have several arrows, in either direction, over an
+edge of the copy: choosing one of them over each edge orients the forest as a subquiver of
+{lean}`Q`, and that orientation has finite representation type together with {lean}`W` in the common
+universe $`\max(v', x)`. Restricting along the identity embedding then gives the conclusion for
+vertex spaces in $`x`, even when the vertices of {lean}`W` live in a larger universe $`v'`. -/
 theorem IsFiniteRepType.of_copy_underlyingGraph {Q : Type v} [Quiver.{w} Q] {W : Type v'}
     [Finite W] [p : Quiver.{w'} W] (h : IsFiniteRepType.{u, v, w, max v' x} k Q)
     (hsub : ∀ a b : W, Subsingleton ((a ⟶ b) ⊕ (b ⟶ a)))

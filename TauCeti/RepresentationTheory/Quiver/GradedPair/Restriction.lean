@@ -7,15 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Centralizer
 import TauCeti.LinearAlgebra.Graded.Intertwiner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of restriction to images of graded pairs
 
-An opposite-degree endomorphism of the image of a raising or lowering operator that commutes
-with the restricted operator extends to the ambient graded space. The extension theorem
-`TauCeti.GradedPair.exists_mem_centralizer_extension` uses the actual range with its induced
-grading. Transporting it along the embedding of any image model gives surjectivity of the
-linear map `TauCeti.GradedPair.SubmoduleModel.restrictCentralizer`.
+An opposite-degree endomorphism of the image of a raising or lowering operator that commutes with
+the restricted operator extends to the ambient graded space. The extension theorem
+{forward}`TauCeti.GradedPair.exists_mem_centralizer_extension` uses the actual range with its
+induced grading. Transporting it along the embedding of any image model gives surjectivity of the
+linear map {name}`TauCeti.GradedPair.SubmoduleModel.restrictCentralizer`.
 
 Iterating restriction gives a surjection onto the opposite-degree centralizer on every power
 image. The embedding formula identifies the resulting operator with the restriction of one
@@ -33,7 +36,7 @@ namespace TauCeti.GradedPair
 
 variable {S : GradedCoordSpace} {d : StepDirection}
 
-/-- **Extension from the actual image** (Atobe–Kondo–Yasuda, Lemma 3.2).
+/-- *Extension from the actual image* (Atobe–Kondo–Yasuda, Lemma 3.2).
 Every commuting opposite-degree operator on the range extends to a member of the ambient
 centralizer, for either direction. -/
 theorem exists_mem_centralizer_extension (P : GradedPair S d)
@@ -89,7 +92,7 @@ theorem SubmoduleModel.restrictCentralizer_surjective {P : GradedPair S d} (M : 
 
 variable (P : GradedPair S d)
 
-/-- Every commuting opposite operator on the `k`-th iterated image is the restriction of
+/-- Every commuting opposite operator on the {lean}`k`-th iterated image is the restriction of
 one on the ambient space. -/
 theorem restrictCentralizerIterated_surjective (k : ℕ) :
     Function.Surjective (P.restrictCentralizerIterated k) := by

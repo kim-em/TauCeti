@@ -10,25 +10,28 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.DimensionVector
 public import TauCeti.CategoryTheory.Preadditive.Indecomposable
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # Interval representations of a linearly oriented quiver
 
-The interval representation `LineQuiver.intervalRep k a b` puts a copy of `k` at the vertices
-in `[a,b]`, zero elsewhere, and identity maps between adjacent nonzero spaces. Its dimension
-vector is the indicator of `[a,b]`. For `a ≤ b`, every endomorphism is scalar, so the
-representation is indecomposable, and its endpoints are determined by its isomorphism class.
-The construction and the scalar-endomorphism theorem work over any commutative ring; the
-dimension and indecomposability statements are over a field.
+The interval representation {forward}`TauCeti.LineQuiver.intervalRep` applied to $`k`, $`a` and $`b`
+puts a copy of $`k` at the vertices in $`[a,b]`, zero elsewhere, and identity maps between adjacent
+nonzero spaces. Its dimension vector is the indicator of $`[a,b]`. For $`a \le b`, every
+endomorphism is scalar, so the representation is indecomposable, and its endpoints are determined by
+its isomorphism class. The construction and the scalar-endomorphism theorem work over any
+commutative ring; the dimension and indecomposability statements are over a field.
 
-These are the explicit indecomposable objects used to describe the triangular
-Auslander–Reiten mesh of a linearly oriented type-A quiver. This file constructs the objects
-and proves the brick and distinctness properties. Every finite-dimensional indecomposable is
-isomorphic to a nonempty interval representation by `TauCeti.LineQuiver.exists_iso_intervalRep`
-in `TauCeti.RepresentationTheory.Quiver.TypeA.Classification`.
+These are the explicit indecomposable objects used to describe the triangular Auslander–Reiten mesh
+of a linearly oriented type-A quiver. This file constructs the objects and proves the brick and
+distinctness properties. Every finite-dimensional indecomposable is isomorphic to a nonempty
+interval representation by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.TypeA.Classification")}`TauCeti.LineQuiver.exists_iso_intervalRep`
+in {module -checked}`TauCeti.RepresentationTheory.Quiver.TypeA.Classification`.
 
 ## References
 
-* R. Schiffler, *Quiver Representations*, Chapters 1 and 3.
+* R. Schiffler, _Quiver Representations_, Chapters 1 and 3.
 -/
 
 public noncomputable section
@@ -65,8 +68,8 @@ private theorem coe_intervalMap {i j : LineQuiver n} (x : intervalSpace k a b i)
   dsimp [intervalMap]
   split <;> rfl
 
-/-- The representation supported on the closed interval `[a,b]` of the line quiver, with
-free rank-one modules and identity maps on its support. If `b < a`, it is zero. -/
+/-- The representation supported on the closed interval $`[a,b]` of the line quiver, with
+free rank-one modules and identity maps on its support. If $`b < a`, it is zero. -/
 def intervalRep : QuiverRep k (LineQuiver n) where
   obj i := ModuleCat.of k (intervalSpace k a b i)
   map _ := ModuleCat.ofHom (intervalMap k a b)
@@ -292,7 +295,7 @@ theorem intCast_dimVector_intervalRep :
 
 variable {k a b}
 
-/-- A nonempty interval is a brick: its endomorphism space has dimension one over `k`. -/
+/-- A nonempty interval is a brick: its endomorphism space has dimension one over {lean}`k`. -/
 @[simp]
 theorem finrank_end_intervalRep (hab : a ≤ b) :
     Module.finrank k (intervalRep k a b ⟶ intervalRep k a b) = 1 := by

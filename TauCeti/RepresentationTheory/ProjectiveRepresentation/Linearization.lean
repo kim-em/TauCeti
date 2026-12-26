@@ -8,26 +8,29 @@ module
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.SchurMultiplier
 public import TauCeti.GroupTheory.GroupExtension.Character.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting projective representations over a prescribed extension
 
-A projective representation lifts over a factor-set extension with kernel character `χ`
-exactly when its second-cohomology class is the transgression of `χ`. The lifting formula
+A projective representation lifts over a factor-set extension with kernel character $`\chi`
+exactly when its second-cohomology class is the transgression of $`\chi`. The lifting formula
 holds on every extension element, with the kernel acting by the specified scalars.
 
-Consequently, surjective character transgression guarantees simultaneous lifting of all
-projective representations. Conversely, lifting all projective actions on the free module
-`G →₀ k` already implies surjectivity: every cohomology class occurs on that module.
-This criterion allows the universal lifting property to be checked independently of the
-construction of an extension or the containment of its kernel in the commutator subgroup.
+Consequently, surjective character transgression guarantees simultaneous lifting of all projective
+representations. Conversely, lifting all projective actions on the free module $`G \to_0 k` of
+finitely supported functions from $`G` to $`k` already implies surjectivity: every cohomology class
+occurs on that module. This criterion allows the universal lifting property to be checked
+independently of the construction of an extension or the containment of its kernel in the commutator
+subgroup.
 
-The coefficient action is trivial. The kernel action may be arbitrary, with `χ` equivariant;
+The coefficient action is trivial. The kernel action may be arbitrary, with $`\chi` equivariant;
 central extensions are the special case of a trivial kernel action. Neither finiteness nor
 algebraic closure is required. Faithful scalar action is needed only for the converse.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 -/
 
 public section
@@ -44,7 +47,7 @@ variable {k G M : Type} {V : Type*} [CommSemiring k] [Group G] [CommGroup M]
 variable {ρ : G → V ≃ₗ[k] V} {α : G → G → kˣ}
 
 /-- A projective action lifts over a prescribed factor-set extension with kernel character
-`χ` whenever its cohomology class is the transgression of `χ`. -/
+{lean}`χ` whenever its cohomology class is the transgression of {lean}`χ`. -/
 theorem IsProjectiveRep.exists_linearization_of_characterTransgression_eq
     (hρ : IsProjectiveRep ρ α) (γ : FactorSet G M) (χ : M →*[G] kˣ)
     (hχ : (γ.map χ).cohomologyClass = hρ.cohomologyClass) :
@@ -67,8 +70,8 @@ theorem IsProjectiveRep.exists_linearization_of_characterTransgression_eq
     hc1, fun x ↦ LinearEquiv.ext fun v ↦ ?_⟩
   simp [LinearEquiv.smulOfUnit_apply, smul_smul]
 
-/-- A projective action lifts over a prescribed extension with kernel character `χ` exactly
-when its cohomology class is the transgression of `χ`. Faithful scalar action lets the linear
+/-- A projective action lifts over a prescribed extension with kernel character {lean}`χ` exactly
+when its cohomology class is the transgression of {lean}`χ`. Faithful scalar action lets the linear
 action determine its factor set. -/
 theorem IsProjectiveRep.characterTransgression_eq_iff_exists_linearization
     [FaithfulSMul kˣ V] (hρ : IsProjectiveRep ρ α) (γ : FactorSet G M) (χ : M →*[G] kˣ) :
@@ -120,7 +123,7 @@ variable {k G M : Type} [CommSemiring k] [Group G] [CommGroup M]
   [MulDistribMulAction G M]
 
 /-- An extension has surjective character transgression exactly when it lifts all projective
-actions on `G →₀ k`, allowing a scalar kernel character. These actions already realize every
+actions on {lean}`G →₀ k`, allowing a scalar kernel character. These actions already realize every
 second-cohomology class, so testing this single carrier suffices for universal lifting. -/
 theorem FactorSet.characterTransgression_surjective_iff (γ : FactorSet G M) :
     Function.Surjective (γ.characterTransgression (A := kˣ)) ↔

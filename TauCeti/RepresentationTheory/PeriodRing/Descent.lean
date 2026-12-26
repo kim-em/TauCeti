@@ -12,36 +12,42 @@ public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.RepresentationTheory.GaloisDescent.FiniteIndex
 import TauCeti.RepresentationTheory.PeriodRing.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent for period invariants and admissibility
 
-For a commutative `F`-algebra `B` with a `Γ`-action by `F`-algebra automorphisms, a homomorphism
-`j : Γ →* G`, and a field `L` of scalars in `B` with a compatible `G`-action, finite-index
-semilinear Galois descent (`TauCeti.GaloisDescent.mem_span_invariants_of_finiteIndex`) shows that
-every vector in `B ⊗[F] V` fixed by `j⁻¹(U)` (for `U ≤ G` with `[Γ : j⁻¹(U)] < ∞` and
-`fixingSubgroup G (L^U) ≤ U`) lies in the `L`-span of `D_B(V)`. Consequently, surjectivity and
-(for regular period rings) bijectivity of Fontaine's comparison map descend from `j⁻¹(U)` to `Γ`,
-while surjectivity also follows from a `B`-spanning set of `j⁻¹(I)`-fixed vectors (`I ◁ G`) whose
-stabilizers cover subgroups `V' ≤ G` with `I ⊔ V'` satisfying the finite-index Galois condition.
+For a commutative $`F`-algebra $`B` with a $`\Gamma`-action by $`F`-algebra automorphisms, a
+homomorphism $`j` from $`\Gamma` to $`G`, and a field $`L` of scalars in $`B` with a compatible
+$`G`-action, finite-index semilinear Galois descent
+({name}`TauCeti.GaloisDescent.mem_span_invariants_of_finiteIndex`) shows that every vector in
+$`B \otimes_{F} V` fixed by $`j^{-1}(U)` (for $`U \le G` with $`[\Gamma : j^{-1}(U)] < \infty` and
+$`\operatorname{fixingSubgroup}(G, L^U) \le U`) lies in the $`L`-span of $`D_B(V)`. Consequently,
+surjectivity and (for regular period rings) bijectivity of Fontaine's comparison map descend from
+$`j^{-1}(U)` to $`\Gamma`, while surjectivity also follows from a $`B`-spanning set of
+$`j^{-1}(I)`-fixed vectors ($`I \lhd G`) whose stabilizers cover subgroups $`V' \le G` with
+$`I \sqcup V'` satisfying the finite-index Galois condition.
 
 ## Main results
 
-* `Representation.periodRepresentation_smul_of_algebraMap`
-* `Representation.mem_span_periodInvariants_of_finiteIndex`
-* `Representation.periodComparison_surjective_of_finiteIndex`,
-  `Representation.periodComparison_bijective_iff_comp_subtype_of_finiteIndex`
-* `Representation.periodComparison_surjective_of_normal_fixing`
+* {forward}`Representation.periodRepresentation_smul_of_algebraMap`
+* {forward}`Representation.mem_span_periodInvariants_of_finiteIndex`
+* {forward}`Representation.periodComparison_surjective_of_finiteIndex`,
+  {forward}`Representation.periodComparison_bijective_iff_comp_subtype_of_finiteIndex`
+* {forward}`Representation.periodComparison_surjective_of_normal_fixing`
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5;
-  J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), 113–184.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean`
-  (`New.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`), generalized to arbitrary
-  period rings and finite-index Galois subgroups.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5;
+  J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994), 113–184.
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe)
+  (Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/Lib/PadicHodge/Crystalline/Regularity.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicHodge/Crystalline/Regularity.lean)
+  (the source's theorem that a potentially crystalline representation is crystalline when inertia
+  fixes it), generalized to arbitrary period rings and finite-index Galois subgroups.
 -/
 
 public section
@@ -56,7 +62,8 @@ variable {F Γ B V : Type*} [Field F] [CommRing B] [Algebra F B] [AddCommGroup V
 section Monoid
 variable {G : Type*} [Monoid Γ] [MulSemiringAction Γ B] [SMulCommClass Γ F B]
 
-/-- `periodRepresentation` is semilinear over a scalar ring `L` of `B` along `j : Γ →* G`. -/
+/-- {name}`periodRepresentation` is semilinear over a scalar ring {lean}`L` of {lean}`B` along
+{lean}`j : Γ →* G`. -/
 theorem periodRepresentation_smul_of_algebraMap {L : Type*} [Monoid G] [CommSemiring L]
     [Algebra L B] [SMulCommClass F L B] [SMul G L] (ρ : Representation F Γ V) (j : Γ →* G)
     (hL : ∀ (g : Γ) (a : L), g • algebraMap L B a = algebraMap L B (j g • a))
@@ -71,8 +78,8 @@ variable {G L : Type*} [Group Γ] [Group G] [MulSemiringAction Γ B] [SMulCommCl
   [Field L] [Algebra L B] [SMulCommClass F L B] [MulDistribMulAction G L]
 variable (E : Type*) [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass Γ E B]
 
-/-- **Finite-index Galois descent for period invariants.** Every element of `B ⊗[F] V` fixed by
-`j⁻¹(U)` lies in the `L`-span of `D_B(V)`. -/
+/-- *Finite-index Galois descent for period invariants.* Every element of $`B \otimes_{F} V` fixed
+by $`j^{-1}(U)` lies in the {lean}`L`-span of $`D_B(V)`. -/
 theorem mem_span_periodInvariants_of_finiteIndex (ρ : Representation F Γ V) (j : Γ →* G)
     (U : Subgroup G) [(U.comap j).FiniteIndex]
     (hL : ∀ (g : Γ) (a : L), g • algebraMap L B a = algebraMap L B (j g • a))
@@ -85,10 +92,11 @@ theorem mem_span_periodInvariants_of_finiteIndex (ρ : Representation F Γ V) (j
     (periodRepresentation_smul_of_algebraMap ρ j hL)
     (fun g hg ↦ (ρ.periodRepresentation_apply g x).trans (hx g hg))
 
-/-- **Finite-index Galois descent of surjectivity of Fontaine's comparison map.** If
-`[Γ : j⁻¹(U)] < ∞`, `fixingSubgroup G (L^U) ≤ U`, the `Γ`-action on `B` is compatible with the
-`G`-action on `L` along `j`, and the comparison map of the restriction of `ρ` to `j⁻¹(U)` is
-surjective, then `ρ.periodComparison B E` is surjective. -/
+/-- *Finite-index Galois descent of surjectivity of Fontaine's comparison map.* If
+$`[\Gamma : j^{-1}(U)] < \infty`, $`\operatorname{fixingSubgroup}(G, L^U) \le U`, the
+{lean}`Γ`-action on {lean}`B` is compatible with the {lean}`G`-action on {lean}`L` along {lean}`j`,
+and the comparison map of the restriction of {lean}`ρ` to $`j^{-1}(U)` is surjective, then
+{lean}`ρ.periodComparison B E` is surjective. -/
 theorem periodComparison_surjective_of_finiteIndex (ρ : Representation F Γ V) (E' : Type*)
     [CommSemiring E'] [Algebra E' B] [SMulCommClass F E' B] (j : Γ →* G) (U : Subgroup G)
     [(U.comap j).FiniteIndex] [SMulCommClass (U.comap j) E' B]
@@ -104,8 +112,9 @@ theorem periodComparison_surjective_of_finiteIndex (ρ : Representation F Γ V) 
   have hfix := (mem_periodInvariants_iff (ρ.comp (U.comap j).subtype)).mp hx ⟨g, hg⟩
   rwa [periodAction_comp ρ (U.comap j).subtype (fun _ _ ↦ rfl)] at hfix
 
-/-- **Equivalence of admissibility under a finite-index Galois subgroup.** When `B` is regular for
-both `Γ` and `j⁻¹(U)`, `ρ` is `B`-admissible iff its restriction to `j⁻¹(U)` is `B`-admissible. -/
+/-- *Equivalence of admissibility under a finite-index Galois subgroup.* When {lean}`B` is regular
+for both {lean}`Γ` and $`j^{-1}(U)`, {lean}`ρ` is {lean}`B`-admissible iff its restriction to
+$`j^{-1}(U)` is {lean}`B`-admissible. -/
 theorem periodComparison_bijective_iff_comp_subtype_of_finiteIndex {E E' : Type*}
     [Field E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass Γ E B]
     [Field E'] [Algebra E' B] [SMulCommClass F E' B] (ρ : Representation F Γ V) (j : Γ →* G)
@@ -121,10 +130,11 @@ theorem periodComparison_bijective_iff_comp_subtype_of_finiteIndex {E E' : Type*
     fun hbij ↦ ⟨ρ.periodComparison_injective h,
       periodComparison_surjective_of_finiteIndex E ρ E' j U hL hU hbij.surjective⟩⟩
 
-/-- **Descent of surjectivity of Fontaine's comparison map from a normal subgroup.** If `I ◁ G` is
-normal and `S` spans `B ⊗[F] V` over `B`, with every `x ∈ S` fixed by `j⁻¹(I)` and admitting
-`V' ≤ G` whose elements lift to `x`-fixing elements of `Γ` with `I ⊔ V'` satisfying the
-finite-index Galois condition, then `ρ.periodComparison B E` is surjective. -/
+/-- *Descent of surjectivity of Fontaine's comparison map from a normal subgroup.* If $`I \lhd G` is
+normal and {lean}`S` spans $`B \otimes_{F} V` over {lean}`B`, with every $`x \in S` fixed by
+$`j^{-1}(I)` and admitting $`V' \le G` whose elements lift to $`x`-fixing elements of {lean}`Γ` with
+$`I \sqcup V'` satisfying the finite-index Galois condition, then {lean}`ρ.periodComparison B E` is
+surjective. -/
 theorem periodComparison_surjective_of_normal_fixing (ρ : Representation F Γ V) (j : Γ →* G)
     (I : Subgroup G) [I.Normal]
     (hL : ∀ (g : Γ) (a : L), g • algebraMap L B a = algebraMap L B (j g • a))

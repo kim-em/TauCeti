@@ -10,27 +10,34 @@ public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Dwork descent for framed period matrices
 
-Given a matrix `U` over `B` satisfying the `M`-twisted invariance condition
-`(M g).map (algebraMap R B) * U.map (g • ·) = U`, a frame `Q, L` over `A₀` and `Z` over `B` with
-`Q * L = τ • 1` and `U * Z = ι (ι₀ E) • Q.map (ι.comp ι₀)`, and a factorization
-`Z.map φ = C * V.map ι` with `C` `G`-fixed and `V ∈ GL_κ(A)`, Dwork's trick produces integral
-matrices `W = (E • Q).map α * V⁻¹` and `W' = V * L.map α` over `A` satisfying
-`W.map ι = U.map φ * C`, `W * W' = α (E * τ) • 1`, and the same `M`-twisted invariance condition
-over `A`. When `M g = LinearMap.toMatrix e e (ρ g)`, such a factorization places every `a ⊗ₜ t` in
-the `A`-span of `G`-invariants of `A ⊗[R] T`, and yields surjectivity of
-`Representation.periodComparison` once the denominator `a` maps to a unit in `B`.
+Given a matrix $`U` over $`B` satisfying the $`M`-twisted invariance condition
+$`\operatorname{algebraMap}_{R,B}(M(g)) \cdot (g \cdot U) = U` (entrywise), a frame $`Q, L` over
+$`A_0` and $`Z` over $`B` with $`Q \cdot L = \tau \cdot 1` and
+$`U \cdot Z = \iota(\iota_0(E)) \cdot (\iota \circ \iota_0)(Q)`, and a factorization
+$`\varphi(Z) = C \cdot \iota(V)` (entrywise) with $`C` $`G`-fixed and
+$`V \in \operatorname{GL}_{\kappa}(A)`, Dwork's trick produces integral matrices
+$`W = \alpha(E \cdot Q) \cdot V^{-1}` and $`W' = V \cdot \alpha(L)` over $`A` satisfying
+$`\iota(W) = \varphi(U) \cdot C`, $`W \cdot W' = \alpha(E \cdot \tau) \cdot 1`, and the same
+$`M`-twisted invariance condition over $`A`. When $`M(g)` is the matrix {name}`LinearMap.toMatrix`
+of $`\rho(g)` in the basis $`e`, such a factorization places every $`a \otimes t` in the $`A`-span
+of $`G`-invariants of $`A \otimes_{R} T`, and yields surjectivity of
+{name}`Representation.periodComparison` once the denominator $`a` maps to a unit in $`B`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006), 459–496.
-* B. Bhatt and P. Scholze, *Prismatic F-crystals and crystalline Galois representations*,
+* M. Kisin, _Crystalline representations and F-crystals_, Progr. Math. 253 (2006), 459–496.
+* B. Bhatt and P. Scholze, _Prismatic F-crystals and crystalline Galois representations_,
   Camb. J. Math. 11 (2023), 507–562.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Limit/CrystallineLimit.lean` (`New.Lift.uniform_period_bound`).
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe)
+  (Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/Lib/PadicHodge/Limit/CrystallineLimit.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicHodge/Limit/CrystallineLimit.lean)
+  (the source's uniform period bound lemma).
 -/
 
 public section
@@ -40,9 +47,9 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- An equivariant ring homomorphism `f : A →+* B` compatible with the `R`-algebra structures
-pushes forward the `M`-twisted invariance equation `M.map (algebraMap R A) * X.map (g • ·) = X`
-to `X.map f`. -/
+/-- An equivariant ring homomorphism {lean}`f : A →+* B` compatible with the {lean}`R`-algebra
+structures pushes forward the {lean}`M`-twisted invariance equation
+{lean}`M.map (algebraMap R A) * X.map (g • ·) = X` to {lean}`X.map f`. -/
 theorem twistedInvariant_map {R G A B κ : Type*} [CommSemiring R] [Semiring A] [Semiring B]
     [Algebra R A] [Algebra R B] [SMul G A] [SMul G B] [Fintype κ]
     (f : A →+* B) (g : G) (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
@@ -58,8 +65,8 @@ end TauCeti
 
 namespace Representation
 
-/-- The diagonal `G`-action on `c • (e.baseChange A i)` expands in the base-change basis
-`e.baseChange A` via `LinearMap.toMatrix e e (ρ g)`. -/
+/-- The diagonal {lean}`G`-action on {lean}`c • (e.baseChange A i)` expands in the base-change basis
+{lean}`e.baseChange A` via {lean}`LinearMap.toMatrix e e (ρ g)`. -/
 theorem map_smul_baseChange_basis {R G A T κ : Type*} [CommSemiring R] [Monoid G]
     [CommSemiring A] [Algebra R A] [MulSemiringAction G A] [SMulCommClass G R A] [AddCommMonoid T]
     [Module R T]
@@ -76,8 +83,10 @@ theorem map_smul_baseChange_basis {R G A T κ : Type*} [CommSemiring R] [Monoid 
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   simp [Algebra.smul_def, smul_tmul', LinearMap.toMatrix_apply]
 
-/-- If `W * W' = a • 1` over `A` has columns invariant under the `ρ`-twisted action, then `a ⊗ₜ t`
-lies in the `A`-span of the `G`-invariants of `A ⊗[R] T`. -/
+/-- If $`W \cdot W' = a \cdot 1` over {lean}`A` has columns invariant under the {lean}`ρ`-twisted
+action, then $`a \otimes t` lies in the {lean}`A`-span of the {lean}`G`-invariants of
+$`A \otimes_{R} T`.
+-/
 theorem tmul_mem_span_invariant_of_mul_eq_smul_one {R G A T κ : Type*} [CommSemiring R]
     [Monoid G] [CommSemiring A] [Algebra R A] [MulSemiringAction G A] [SMulCommClass G R A]
     [AddCommMonoid T] [Module R T] [Fintype κ] [DecidableEq κ] (ρ : Representation R G T)
@@ -116,8 +125,9 @@ theorem tmul_mem_span_invariant_of_mul_eq_smul_one {R G A T κ : Type*} [CommSem
   rw [← Finset.sum_smul]
   simpa [Matrix.mul_apply] using congrArg (· • e.baseChange A j) (congrFun (congrFun (hinv g) j) k)
 
-/-- Over a field `F`, if `W * W' = a • 1` satisfies `ρ`-twisted invariance over `A` and a
-`G`-equivariant `f : A →ₐ[F] B` sends `a` to a unit, then `ρ.periodComparison B E` is surjective. -/
+/-- Over a field {lean}`F`, if $`W \cdot W' = a \cdot 1` satisfies {lean}`ρ`-twisted invariance over
+{lean}`A` and a {lean}`G`-equivariant {lean}`f : A →ₐ[F] B` sends {lean}`a` to a unit, then
+{lean}`ρ.periodComparison B E` is surjective. -/
 theorem periodComparison_surjective_of_mul_eq_smul_one {F E G A B V κ : Type*} [Field F]
     [CommSemiring E] [Monoid G] [CommSemiring A] [CommRing B] [Algebra F A] [Algebra F B]
     [Algebra E B] [SMulCommClass F E B] [MulSemiringAction G A] [MulSemiringAction G B]
@@ -150,9 +160,10 @@ end Representation
 
 namespace TauCeti
 
-/-- **Dwork's trick (map identity).** From `U * Z = ι (ι₀ E) • Q.map (ι.comp ι₀)`,
-`Z.map φ = C * V.map ι`, and `ι ∘ α = φ ∘ ι ∘ ι₀`, the descended matrix `(E • Q).map α * V⁻¹`
-maps under `ι` to `U.map φ * C`. -/
+/-- *Dwork's trick (map identity).* From {lean}`U * Z = ι (ι₀ E) • Q.map (ι.comp ι₀)`,
+$`\varphi(Z) = C \cdot \iota(V)` (entrywise), and
+$`\iota \circ \alpha = \varphi \circ \iota \circ \iota_0`, the descended matrix
+{lean}`(E • Q).map α * V⁻¹` maps under {lean}`ι` to {lean}`U.map φ * C`. -/
 theorem dwork_framed_descent_map {A₀ A B κ : Type*} [Semiring A₀] [Semiring A] [Semiring B]
     [Fintype κ] [DecidableEq κ] (ι₀ : A₀ →+* A) (ι : A →+* B) (φ : B →+* B) (α : A₀ →+* A)
     (hφα : ι.comp α = φ.comp (ι.comp ι₀)) {U Z C : Matrix κ κ B} {Q : Matrix κ κ A₀}
@@ -170,8 +181,9 @@ theorem dwork_framed_descent_map {A₀ A B κ : Type*} [Semiring A₀] [Semiring
     simp
   rw [Matrix.map_mul, hmulV, mul_assoc, hV, mul_one]
 
-/-- **Dwork's trick (product identity).** From `Q * L = τ • 1` over `A₀`, the framed matrices
-`(E • Q).map α * V⁻¹` and `V * L.map α` over `A` multiply to `α (E * τ) • 1`. -/
+/-- *Dwork's trick (product identity).* From $`Q \cdot L = \tau \cdot 1` over {lean}`A₀`, the framed
+matrices {lean}`(E • Q).map α * V⁻¹` and {lean}`V * L.map α` over {lean}`A` multiply to
+$`\alpha(E \cdot \tau) \cdot 1`. -/
 theorem dwork_framed_descent_mul {A₀ A κ : Type*} [Semiring A₀] [Semiring A] [Fintype κ]
     [DecidableEq κ] (α : A₀ →+* A) {Q L : Matrix κ κ A₀} {V : (Matrix κ κ A)ˣ} {E τ : A₀}
     (hQL : Q * L = τ • 1) :
@@ -181,10 +193,11 @@ theorem dwork_framed_descent_mul {A₀ A κ : Type*} [Semiring A₀] [Semiring A
     simpa [map_mul, Matrix.map_smul' (hf := map_mul α)] using congrArg α.mapMatrix hQL
   simp [Matrix.map_smul' (hf := map_mul α), mul_assoc, hQLα, smul_smul, map_mul]
 
-/-- **Dwork's trick (twisted `G`-invariance).** If `U` satisfies the `M`-twisted invariance
-`(M g).map (algebraMap R B) * U.map (g • ·) = U`, `C` is `G`-fixed, `ι : A →ₐ[R] B` is injective
-and `G`-equivariant, and `φ : B →+* B` is `G`-equivariant and fixes `algebraMap R B`, then the
-descended matrix `(E • Q).map α * V⁻¹` satisfies the same `M`-twisted invariance over `A`. -/
+/-- *Dwork's trick (twisted {lean}`G`-invariance).* If {lean}`U` satisfies the {lean}`M`-twisted
+invariance {lean}`(M g).map (algebraMap R B) * U.map (g • ·) = U`, {lean}`C` is {lean}`G`-fixed,
+{lean}`ι : A →ₐ[R] B` is injective and {lean}`G`-equivariant, and {lean}`φ : B →+* B` is
+{lean}`G`-equivariant and fixes {lean}`algebraMap R B`, then the descended matrix
+{lean}`(E • Q).map α * V⁻¹` satisfies the same {lean}`M`-twisted invariance over {lean}`A`. -/
 theorem dwork_framed_descent_twistedInvariant {R G A₀ A B κ : Type*} [CommSemiring R] [Monoid G]
     [Semiring A₀] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [MulSemiringAction G A]
     [MulSemiringAction G B] [Fintype κ] [DecidableEq κ] (ι₀ : A₀ →+* A) (ι : A →ₐ[R] B)

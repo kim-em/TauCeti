@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Radical.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Jacobson
 import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Augmentation
 
+set_option doc.verso true
+
 /-!
 # Local vertex corners in a bound quiver algebra
 
@@ -19,8 +21,8 @@ supported in positive path lengths and lies in the Jacobson radical. Thus the co
 exactly when the base ring is local. In particular the vertex idempotents give a complete
 orthogonal family with local corners over any field, even if there are infinitely many arrows.
 
-The argument combines `TauCeti.PathAlgebra.quotientTrivialCoeff` with
-`IsIdempotentElem.mem_jacobson_corner_iff`.
+The argument combines {name}`TauCeti.PathAlgebra.quotientTrivialCoeff` with
+{name}`IsIdempotentElem.mem_jacobson_corner_iff`.
 -/
 
 public section

@@ -12,34 +12,41 @@ public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maschke's theorem for intertwining maps
 
-Mathlib states Maschke's theorem for modules over the group algebra: over a field in which the
-order of the finite group `G` is invertible, a `k[G]`-linear injection has a `k[G]`-linear left
-inverse (`MonoidAlgebra.exists_leftInverse_of_injective`).  This file reads that statement through
-Mathlib's dictionary `Representation.IntertwiningMap.equivLinearMapAsModule` between intertwining
-maps and `k[G]`-linear maps of the attached modules, so that it applies to representations as they
-are usually given, without passing to `Representation.asModule`. It also gives a splitting of every
-short exact sequence in `Rep k G` and `FDRep k G`, the categorical form used to compare split and
-exact Grothendieck rings.
+Mathlib states Maschke's theorem for modules over the group algebra: over a field in which the order
+of the finite group $`G` is invertible, a $`k[G]`-linear injection has a $`k[G]`-linear left inverse
+({name}`MonoidAlgebra.exists_leftInverse_of_injective`). This file reads that statement through
+Mathlib's dictionary {name}`Representation.IntertwiningMap.equivLinearMapAsModule` between
+intertwining maps and $`k[G]`-linear maps of the attached modules, so that it applies to
+representations as they are usually given, without passing to {name}`Representation.asModule`. It
+also gives a splitting of every short exact sequence in {name}`Rep` (representations of $`G` over
+$`k`) and {name}`FDRep` (finite-dimensional representations of $`G` over $`k`), the categorical form
+used to compare split and exact Grothendieck rings.
 
-The form recorded here is the one used to compare the two meanings of "a constituent of `ρ`": an
-irreducible `σ` that embeds in `ρ` is also a quotient of `ρ`, because the embedding splits.
+The form recorded here is the one used to compare the two meanings of "a constituent of $`\rho`": an
+irreducible $`\sigma` that embeds in $`\rho` is also a quotient of $`\rho`, because the embedding
+splits.
 
 ## Main statements
 
-* `Representation.IntertwiningMap.exists_leftInverse_of_injective`: an injective intertwining map
-  has an intertwining left inverse.
-* `TauCeti.Rep.nonempty_splitting_of_shortExact`: a short exact sequence in `Rep` splits.
-* `TauCeti.FDRep.nonempty_splitting_of_shortExact`: a short exact sequence in `FDRep` splits.
-* `Representation.finrank_intertwiningMap_comm`: intertwining-space dimension is symmetric for
-  finite-dimensional representations.
+* {forward}`Representation.IntertwiningMap.exists_leftInverse_of_injective`: an injective
+  intertwining map has an intertwining left inverse.
+* {forward}`TauCeti.Rep.nonempty_splitting_of_shortExact`: a short exact sequence in {name}`Rep`
+  splits.
+* {forward}`TauCeti.FDRep.nonempty_splitting_of_shortExact`: a short exact sequence in {name}`FDRep`
+  splits.
+* {forward}`Representation.finrank_intertwiningMap_comm`: intertwining-space dimension is symmetric
+  for finite-dimensional representations.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Chapter 1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Chapter 1.
 -/
 
 public section
@@ -52,9 +59,9 @@ variable {k G V W : Type*} [Field k] [Group G] [NeZero (Nat.card G : k)]
   [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
   {ρ : Representation k G V} {σ : Representation k G W}
 
-/-- **Maschke's theorem for intertwining maps.**  Over a field in which the order of the finite
-group `G` is invertible, an injective intertwining map `f : ρ → σ` has an intertwining left
-inverse `p : σ → ρ`, that is, `p ∘ f = id`. -/
+/-- *Maschke's theorem for intertwining maps.* Over a field in which the order of the finite group
+{lean}`G` is invertible, an injective intertwining map $`f : \rho \to \sigma` has an intertwining
+left inverse $`p : \sigma \to \rho`, that is, $`p \circ f = id`. -/
 theorem exists_leftInverse_of_injective (f : IntertwiningMap ρ σ) (hf : Function.Injective f) :
     ∃ p : IntertwiningMap σ ρ, p.comp f = IntertwiningMap.id ρ := by
   have : Finite G := Nat.finite_of_card_ne_zero fun h ↦ NeZero.ne (Nat.card G : k) (by simp [h])

@@ -8,32 +8,36 @@ module
 public import TauCeti.Combinatorics.Quiver.Line
 public import TauCeti.RepresentationTheory.Quiver.EulerForm
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.SimpleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tits form and positive roots of a linearly oriented type-A quiver
 
-The Tits form of `LineQuiver n` is positive definite, and its nonnegative integral vectors of
-Tits value one are exactly the indicators of nonempty intervals in the vertex order. These
-results supply the root enumeration used to classify the indecomposable representations of
-this quiver.
+The Tits form of {forward_lean (ns := TauCeti.LineQuiver)}`LineQuiver n` is positive definite, and
+its nonnegative integral vectors of Tits value one are exactly the indicators of nonempty intervals
+in the vertex order. These results supply the root enumeration used to classify the indecomposable
+representations of this quiver.
 
-Twice the Tits form is the form of the Cartan matrix of `Aₙ`. For the root enumeration, let `χ`
-be the indicator of the interval spanned by the support of a positive root `d`. The polarized
-Tits form satisfies `(d, χ) = d a + d b ≥ 2`, so the Tits form of `d - χ` is at most `0`, and
-`d = χ` by positive definiteness.
+Twice the Tits form is the form of the Cartan matrix of $`A_n`. For the root enumeration, let
+$`\chi` be the indicator of the interval spanned by the support of a positive root $`d`. The
+polarized Tits form satisfies $`(d, \chi) = d a + d b \ge 2`, so the Tits form of $`d - \chi` is at
+most $`0`, and $`d = \chi` by positive definiteness.
 
 ## Main results
 
-* `TauCeti.LineQuiver.titsForm_posDef`: the Tits form of `LineQuiver n` is positive definite.
-* `TauCeti.LineQuiver.nonneg_and_titsForm_eq_one_iff`: the positive roots are the indicators
-  of the nonempty intervals.
+* {forward}`TauCeti.LineQuiver.titsForm_posDef`: the Tits form of
+  {forward_lean (ns := TauCeti.LineQuiver)}`LineQuiver n` is positive definite.
+* {forward}`TauCeti.LineQuiver.nonneg_and_titsForm_eq_one_iff`: the positive roots are the
+  indicators of the nonempty intervals.
 
 ## References
 
-* P. Gabriel, *Unzerlegbare Darstellungen I*, Manuscripta Math. **6** (1972), 71--103.
+* P. Gabriel, _Unzerlegbare Darstellungen I_, Manuscripta Math. *6* (1972), 71--103.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
-* R. Schiffler, *Quiver Representations*, Chapter 3.
+* R. Schiffler, _Quiver Representations_, Chapter 3.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace TauCeti.LineQuiver
 
 variable {n : ℕ}
 
-/-- The position of a vertex of the line quiver in `Fin n`. -/
+/-- The position of a vertex of the line quiver in {lean}`Fin n`. -/
 private def idx (i : LineQuiver n) : ℕ :=
   ((OrientedQuiver.vertexEquiv _ _).symm i : Fin n).val
 
@@ -63,7 +67,7 @@ private theorem eq_ofIdx_iff {j : LineQuiver n} {i : ℕ} (hi : i < n) :
   rw [ofIdx, ← Equiv.symm_apply_eq, Fin.ext_iff]
   simp only [idx]
 
-/-- The Tits form of the linearly oriented `Aₙ` quiver is positive definite. -/
+/-- The Tits form of the linearly oriented $`A_n` quiver is positive definite. -/
 theorem titsForm_posDef (n : ℕ) : (titsForm (LineQuiver n)).PosDef := by
   classical
   have h (i j : LineQuiver n) : Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i) ≤ 1 := by
@@ -76,8 +80,8 @@ theorem titsForm_posDef (n : ℕ) : (titsForm (LineQuiver n)).PosDef := by
 
 -- In the two arrow sums, apply the public order and arrow-count lemmas, then fold `idx`
 -- so that `omega` sees the same natural-number expressions as `idx_lt` and `idx_ofIdx`.
-/-- The arrows out of a vertex `v` of `[a,b]` reach `[a,b]` once if `v < b`, and never if
-`v = b`. -/
+/-- The arrows out of a vertex {lean}`v` of $`[a,b]` reach $`[a,b]` once if $`v < b`, and never if
+$`v = b`. -/
 private theorem sum_card_hom_from_mul_indicator {a b v : LineQuiver n} (hav : a ≤ v) (hvb : v ≤ b) :
     ∑ w, (Fintype.card (v ⟶ w) : ℤ) * (Set.Icc a b).indicator 1 w = if v < b then 1 else 0 := by
   simp only [le_iff, Fin.le_def, ← idx.eq_def] at hav hvb
@@ -101,8 +105,8 @@ private theorem sum_card_hom_from_mul_indicator {a b v : LineQuiver n} (hav : a 
       omega
     · rfl
 
-/-- The arrows into a vertex `v` of `[a,b]` come from `[a,b]` once if `a < v`, and never if
-`v = a`. -/
+/-- The arrows into a vertex {lean}`v` of $`[a,b]` come from $`[a,b]` once if $`a < v`, and never if
+$`v = a`. -/
 private theorem sum_card_hom_to_mul_indicator {a b v : LineQuiver n} (hav : a ≤ v) (hvb : v ≤ b) :
     ∑ w, (Fintype.card (w ⟶ v) : ℤ) * (Set.Icc a b).indicator 1 w = if a < v then 1 else 0 := by
   simp only [le_iff, Fin.le_def, ← idx.eq_def] at hav hvb
@@ -126,7 +130,7 @@ private theorem sum_card_hom_to_mul_indicator {a b v : LineQuiver n} (hav : a �
       omega
     · rfl
 
-/-- The polarized Tits form pairs a vector supported in `[a,b]` with the indicator of `[a,b]` to
+/-- The polarized Tits form pairs a vector supported in $`[a,b]` with the indicator of $`[a,b]` to
 the sum of its values at the two endpoints. -/
 private theorem titsPolarForm_indicator_Icc {d : LineQuiver n → ℤ} {a b : LineQuiver n}
     (hd : ∀ v, d v ≠ 0 → v ∈ Set.Icc a b) :
@@ -175,9 +179,9 @@ private theorem titsForm_indicator_Icc {a b : LineQuiver n} (hab : a ≤ b) :
   simp only [Pi.one_apply] at h
   omega
 
-/-- **The positive roots of the linearly oriented `Aₙ` quiver are the interval indicators.** A
+/-- *The positive roots of the linearly oriented $`A_n` quiver are the interval indicators.* A
 nonnegative integral vector has Tits value one exactly when it is the indicator of a nonempty
-interval `[a,b]` of the vertex order. -/
+interval $`[a,b]` of the vertex order. -/
 theorem nonneg_and_titsForm_eq_one_iff {d : LineQuiver n → ℤ} :
     0 ≤ d ∧ titsForm (LineQuiver n) d = 1 ↔
       ∃ a b : LineQuiver n, a ≤ b ∧ d = (Set.Icc a b).indicator 1 := by

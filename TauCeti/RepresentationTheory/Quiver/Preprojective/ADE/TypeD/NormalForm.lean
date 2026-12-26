@@ -10,26 +10,29 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Words
 -- Reuse the internal path reduction without exposing its auxiliary definitions.
 import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Corner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite corner spanning families for type-`D` preprojective algebras
+# Finite corner spanning families for type-$`D` preprojective algebras
 
-The explicit arm and fork words of `TauCeti.signlessPreprojectiveDNormalForms` span every
-source/target corner of the signless preprojective algebra of `Dₙ`, for `n ≥ 3`, over any
+The explicit arm and fork words of {name}`TauCeti.signlessPreprojectiveDNormalForms` span every
+source/target corner of the signless preprojective algebra of $`D_n`, for $`n \ge 3`, over any
 commutative ring. The fork words alternate between the two leaf backtracks; no choice of
 arbitrary paths remains in the spanning families. These words provide the finite families
 needed for the projective-socle and Frobenius-pairing calculations. Linear independence,
 nonvanishing, and a dimension formula are not claimed.
 
-The path reduction is `TauCeti.signlessPreprojectiveMk_D_ofPath_mem_span_normalForms`.
-The passage from path classes to corners follows the corresponding type-`A` construction in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm`.
+The path reduction is {forward}`TauCeti.signlessPreprojectiveMk_D_ofPath_mem_span_normalForms`.
+The passage from path classes to corners follows the corresponding type-$`A` construction in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm`.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the local relations.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius property.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius property.
 -/
 
 public section
@@ -46,7 +49,7 @@ section ForkGraph
 
 variable (G : SimpleGraph (Fin n))
 
-/-- The direct path out of the branch node towards `j`. -/
+/-- The direct path out of the branch node towards {lean}`j`. -/
 private noncomputable def forkExit (j : ℕ) :=
   if 2 ≤ j then ladderValley (forkUp k G) (forkDown k G) 0 0 (j - 2)
   else signlessArrow k G 2 j
@@ -109,8 +112,9 @@ private theorem forkBranch_mem_span_normalForms (hn : 3 ≤ n)
     simpa only [mul_add, add_mul, ← Int.cast_smul_eq_zsmul k, mul_smul_comm, smul_mul_assoc] using
       M.add_mem (M.smul_of_tower_mem α hleft) (M.smul_of_tower_mem β hright)
 
-/-- Every path class from `a` to `b` belongs to the span of the explicit type-`D` corner words.
-This is a uniform spanning theorem, with no independence or characteristic assumption. -/
+/-- Every path class from {lean}`a` to {lean}`b` belongs to the span of the explicit type-$`D`
+corner words. This is a uniform spanning theorem, with no independence or characteristic assumption.
+-/
 theorem signlessPreprojectiveMk_D_ofPath_mem_span_normalForms (hn : 3 ≤ n)
     {a b : Fin (DynkinType.D n).rank} (p : Path (vertex DG a) (vertex DG b)) :
     π (ofPath ⟨_, _, p⟩) ∈ Submodule.span k (signlessPreprojectiveDNormalForms k a b) := by
@@ -159,7 +163,7 @@ local notation "π" => signlessPreprojectiveMk k (DoubledQuiver DG)
 local notation "e" => fun a : Fin (DynkinType.D n).rank => π (vertexIdempotent k (vertex DG a))
 
 /-- The finite family of arm valleys, alternating fork words, and leaf idempotents spans the
-entire corner `e_b Π e_a` of the type-`D` signless preprojective algebra. -/
+entire corner $`e_b \Pi e_a` of the type-$`D` signless preprojective algebra. -/
 theorem cornerSubmodule_signlessPreprojective_D_eq_span_normalForms (hn : 3 ≤ n)
     (a b : Fin (DynkinType.D n).rank) :
     cornerSubmodule k (e b) (e a) = Submodule.span k (signlessPreprojectiveDNormalForms k a b) := by

@@ -12,78 +12,84 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GolodShafarevich
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 import TauCeti.LinearAlgebra.Matrix.ZMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite-dimensional preprojective algebras
 
-The additive preprojective algebra `Π_k(Q)` of a finite quiver is presented on the doubled quiver
-by the local relators `ρ_v`, one at each vertex, homogeneous of path length two and lying in the
-corner of `v`. The growth bound
-`TauCeti.PathAlgebra.not_module_finite_quotient_span_range_of_two_mul_le_sum` therefore applies to
-it. The arrows of the doubled quiver from `i` to `j` are the arrows of `Q`
-between `i` and `j` in either direction, so the condition on a nonzero nonnegative weight `δ` on the
+The additive preprojective algebra $`\Pi_k(Q)` of a finite quiver is presented on the doubled quiver
+by the local relators $`\rho_v`, one at each vertex, homogeneous of path length two and lying in the
+corner of $`v`. The growth bound
+{name}`TauCeti.PathAlgebra.not_module_finite_quotient_span_range_of_two_mul_le_sum` therefore
+applies to it. The arrows of the doubled quiver from $`i` to $`j` are the arrows of $`Q` between
+$`i` and $`j` in either direction, so the condition on a nonzero nonnegative weight $`\delta` on the
 vertices reads
 
-```text
+```
 2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j,
 ```
 
-that is `(2I - A) δ ≤ 0` for the adjacency matrix `A` of the underlying multigraph of `Q`, a loop
-counting twice. Under it `Π_k(Q)` is infinite-dimensional over every field `k`.
+that is $`(2I - A) \delta \le 0` for the adjacency matrix $`A` of the underlying multigraph of $`Q`,
+a loop counting twice. Under it $`\Pi_k(Q)` is infinite-dimensional over every field $`k`.
 
-For an orientation of a finite simple graph `G` the condition is `2 δ_i ≤ ∑_{j ∼ i} δ_j`. The marks
-of an affine simply-laced diagram satisfy it with equality, so the preprojective algebra of every
-orientation of a graphical affine diagram is infinite-dimensional. The affine diagrams of types
-`D_n`, `E6`, `E7` and `E8` are trees, so all their orientations are acyclic and the oriented-cycle
-argument of `TauCeti.not_module_finite_preprojectiveAlgebra_of_length_pos` does not reach them.
+For an orientation of a finite simple graph $`G` the condition is
+$`2 \delta_i \le \sum_{j \sim i} \delta_j`. The marks of an affine simply-laced diagram satisfy it
+with equality, so the preprojective algebra of every orientation of a graphical affine diagram is
+infinite-dimensional. The affine diagrams of types $`D_n`, $`E_6`, $`E_7` and $`E_8` are trees, so
+all their orientations are acyclic and the oriented-cycle argument of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.PathAlgebra")}`TauCeti.not_module_finite_preprojectiveAlgebra_of_length_pos`
+does not reach them.
 
-A weight exists as soon as the form of `2I - A` is not positive definite: a symmetric matrix with
+A weight exists as soon as the form of $`2I - A` is not positive definite: a symmetric matrix with
 nonpositive off-diagonal entries and a nonpositive value of its form has a nonzero nonnegative
-vector `δ` with `(2I - A) δ ≤ 0` (`Matrix.exists_nonneg_mulVec_nonpos_of_dotProduct_mulVec_nonpos`).
-Twice the Tits form of `Q` is the form of `2I - A`, so `Π_k(Q)` is infinite-dimensional whenever
-the Tits form is not positive definite. For a connected simple graph, a positive definite `2I - A`
-makes the graph a Dynkin diagram by the classification of finite-type Cartan matrices, so the
-preprojective algebra of every orientation of a connected graph which is not a Dynkin diagram is
-infinite-dimensional.
+vector $`\delta` with $`(2I - A) \delta \le 0`
+({name}`Matrix.exists_nonneg_mulVec_nonpos_of_dotProduct_mulVec_nonpos`). Twice the Tits form of
+$`Q` is the form of $`2I - A`, so $`\Pi_k(Q)` is infinite-dimensional whenever the Tits form is not
+positive definite. For a connected simple graph, a positive definite $`2I - A` makes the graph a
+Dynkin diagram by the classification of finite-type Cartan matrices, so the preprojective algebra of
+every orientation of a connected graph which is not a Dynkin diagram is infinite-dimensional.
 
 ## Main results
 
-* `TauCeti.not_module_finite_preprojectiveAlgebra_of_two_mul_le_sum`: **a preprojective algebra
-  whose underlying multigraph carries a nonzero nonnegative weight `δ` with `(2I - A) δ ≤ 0` is
-  infinite-dimensional.**
-* `TauCeti.not_module_finite_signlessPreprojectiveAlgebra_of_two_mul_le_sum`: the same for the
-  signless preprojective algebra of a finite quiver with arrow reversal.
-* `TauCeti.not_module_finite_preprojectiveAlgebra_orientedQuiver_of_two_mul_le_sum` and
-  `TauCeti.not_module_finite_signlessPreprojectiveAlgebra_doubledQuiver_of_two_mul_le_sum`: the
-  same for an orientation and for the doubled quiver of a finite simple graph, with the condition
-  `2 δ_i ≤ ∑_{j ∼ i} δ_j`.
-* `TauCeti.not_module_finite_preprojectiveAlgebra_of_not_posDef_titsForm`: **a preprojective
-  algebra whose Tits form is not positive definite is infinite-dimensional.**
-* `TauCeti.not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_posDef` and
-  `TauCeti.not_module_finite_signlessPreprojectiveAlgebra_of_not_posDef`: the same for a finite
-  simple graph whose matrix `2I - A` is not positive definite.
-* `TauCeti.not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_exists_dynkinType_iso` and
-  `TauCeti.not_module_finite_signlessPreprojectiveAlgebra_of_not_exists_dynkinType_iso`: **the
-  preprojective and signless preprojective algebras of a connected non-Dynkin graph are
-  infinite-dimensional.**
-* `TauCeti.AffineDynkinType.not_module_finite_preprojectiveAlgebra` and
-  `TauCeti.AffineDynkinType.not_module_finite_signlessPreprojectiveAlgebra`: **the preprojective
-  and signless preprojective algebras of a graphical affine simply-laced diagram are
-  infinite-dimensional.**
+* {forward}`TauCeti.not_module_finite_preprojectiveAlgebra_of_two_mul_le_sum`: *a preprojective
+  algebra whose underlying multigraph carries a nonzero nonnegative weight $`\delta` with
+  $`(2I - A) \delta \le 0` is infinite-dimensional.*
+* {forward}`TauCeti.not_module_finite_signlessPreprojectiveAlgebra_of_two_mul_le_sum`: the same for
+  the signless preprojective algebra of a finite quiver with arrow reversal.
+* {forward}`TauCeti.not_module_finite_preprojectiveAlgebra_orientedQuiver_of_two_mul_le_sum` and
+  {forward}`TauCeti.not_module_finite_signlessPreprojectiveAlgebra_doubledQuiver_of_two_mul_le_sum`:
+  the same for an orientation and for the doubled quiver of a finite simple graph, with the
+  condition $`2 \delta_i \le \sum_{j \sim i} \delta_j`.
+* {forward}`TauCeti.not_module_finite_preprojectiveAlgebra_of_not_posDef_titsForm`: *a preprojective
+  algebra whose Tits form is not positive definite is infinite-dimensional.*
+* {forward}`TauCeti.not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_posDef` and
+  {forward}`TauCeti.not_module_finite_signlessPreprojectiveAlgebra_of_not_posDef`: the same for a
+  finite simple graph whose matrix $`2I - A` is not positive definite.
+* {forward}`TauCeti.not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_exists_dynkinType_iso`
+  and
+  {forward}`TauCeti.not_module_finite_signlessPreprojectiveAlgebra_of_not_exists_dynkinType_iso`:
+  *the preprojective and signless preprojective algebras of a connected non-Dynkin graph are
+  infinite-dimensional.*
+* {forward}`TauCeti.AffineDynkinType.not_module_finite_preprojectiveAlgebra` and
+  {forward}`TauCeti.AffineDynkinType.not_module_finite_signlessPreprojectiveAlgebra`: *the
+  preprojective and signless preprojective algebras of a graphical affine simply-laced diagram are
+  infinite-dimensional.*
 
 ## Implementation notes
 
-The oriented quiver of a graph has `Finite` vertex and arrow types; as in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation`, the `Fintype` structures its
-preprojective algebra needs are supplied by `Fintype.ofFinite`.
+The oriented quiver of a graph has {name}`Finite` vertex and arrow types; as in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation`, the
+{name}`Fintype` structures its preprojective algebra needs are supplied by {name}`Fintype.ofFinite`.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective algebra and its local relations.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, for the
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, for the
   infinite-dimensionality of the preprojective algebras of non-Dynkin quivers.
-* V. Kac, *Infinite dimensional Lie algebras*, Chapter 4, for the marks of the affine diagrams
+* V. Kac, _Infinite dimensional Lie algebras_, Chapter 4, for the marks of the affine diagrams
   and the separation of finite from non-finite types by nonnegative vectors.
 -/
 
@@ -102,11 +108,11 @@ section Quiver
 variable (k : Type w) {Q : Type u} [Field k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **A preprojective algebra whose underlying multigraph carries a suitable weight is
-infinite-dimensional.** If a nonzero nonnegative weight `δ` on the vertices of `Q` satisfies
-`2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at every vertex, that is `(2I - A) δ ≤ 0` for the adjacency
-matrix `A` of the underlying multigraph, then `Π_k(Q)` is not a finite-dimensional `k`-vector
-space. -/
+/-- *A preprojective algebra whose underlying multigraph carries a suitable weight is
+infinite-dimensional.* If a nonzero nonnegative weight {lean}`δ` on the vertices of {lean}`Q`
+satisfies $`2 \delta_i \le \sum_j (\#(i \longrightarrow j) + \#(j \longrightarrow i)) \delta_j` at
+every vertex, that is $`(2I - A) \delta \le 0` for the adjacency matrix $`A` of the underlying
+multigraph, then $`\Pi_k(Q)` is not a finite-dimensional {lean}`k`-vector space. -/
 theorem not_module_finite_preprojectiveAlgebra_of_two_mul_le_sum {S : Type*} [CommRing S]
     [LinearOrder S] [IsStrictOrderedRing S] {δ : Q → S} (hδ0 : 0 ≤ δ) (hδ : δ ≠ 0)
     (hδle : ∀ i, 2 * δ i ≤
@@ -149,10 +155,10 @@ theorem not_module_finite_preprojectiveAlgebra_of_two_mul_le_sum {S : Type*} [Co
   -- `h` is about the same quotient, with the finiteness instances of the doubled quiver.
   convert h using 4 <;> exact hI
 
-/-- **A signless preprojective algebra carrying a suitable weight is infinite-dimensional.** If a
-nonzero nonnegative weight `δ` on the vertices of `Q` satisfies `2 δ_i ≤ ∑_j #(i ⟶ j) δ_j` at
-every vertex, then the signless preprojective algebra of `Q` is not a finite-dimensional `k`-vector
-space. -/
+/-- *A signless preprojective algebra carrying a suitable weight is infinite-dimensional.* If a
+nonzero nonnegative weight {lean}`δ` on the vertices of {lean}`Q` satisfies
+$`2 \delta_i \le \sum_j \#(i \longrightarrow j) \delta_j` at every vertex, then the signless
+preprojective algebra of {lean}`Q` is not a finite-dimensional {lean}`k`-vector space. -/
 theorem not_module_finite_signlessPreprojectiveAlgebra_of_two_mul_le_sum [HasReverse Q]
     [∀ x : Q, Fintype (Quiver.Star x)] {S : Type*} [CommRing S] [LinearOrder S]
     [IsStrictOrderedRing S] {δ : Q → S} (hδ0 : 0 ≤ δ) (hδ : δ ≠ 0)
@@ -165,10 +171,10 @@ theorem not_module_finite_signlessPreprojectiveAlgebra_of_two_mul_le_sum [HasRev
     (fun v => signlessPreprojectiveRelator_mul_vertexIdempotent k v) hδ0 hδ hδle
   convert h using 4 <;> exact signlessPreprojectiveIdeal_eq_span k Q
 
-/-- **A preprojective algebra whose Tits form is not positive definite is infinite-dimensional.**
-If the Tits form of the finite quiver `Q` is not positive definite, then `Π_k(Q)` is not a
-finite-dimensional `k`-vector space. In particular this holds for every quiver with a loop, since a
-loop at `i` makes the Tits form of the simple dimension vector at `i` nonpositive. -/
+/-- *A preprojective algebra whose Tits form is not positive definite is infinite-dimensional.* If
+the Tits form of the finite quiver {lean}`Q` is not positive definite, then $`\Pi_k(Q)` is not a
+finite-dimensional {lean}`k`-vector space. In particular this holds for every quiver with a loop,
+since a loop at $`i` makes the Tits form of the simple dimension vector at $`i` nonpositive. -/
 theorem not_module_finite_preprojectiveAlgebra_of_not_posDef_titsForm
     (h : ¬ (titsForm Q).PosDef) : ¬ Module.Finite k (preprojectiveAlgebra k Q) := by
   classical
@@ -221,10 +227,11 @@ variable {V : Type u} {G : SimpleGraph V}
 
 variable (k : Type w) [Field k] [Fintype V] [DecidableRel G.Adj]
 
-/-- **The preprojective algebra of an oriented graph carrying a suitable weight is
-infinite-dimensional.** If a nonzero nonnegative weight `δ` on the vertices of a finite simple graph
-`G` satisfies `2 δ_i ≤ ∑_{j ∼ i} δ_j` at every vertex, then the preprojective algebra of every
-orientation of `G` is not a finite-dimensional `k`-vector space. -/
+/-- *The preprojective algebra of an oriented graph carrying a suitable weight is
+infinite-dimensional.* If a nonzero nonnegative weight {lean}`δ` on the vertices of a finite simple
+graph {lean}`G` satisfies $`2 \delta_i \le \sum_{j \sim i} \delta_j` at every vertex, then the
+preprojective algebra of every orientation of {lean}`G` is not a finite-dimensional {lean}`k`-vector
+space. -/
 theorem not_module_finite_preprojectiveAlgebra_orientedQuiver_of_two_mul_le_sum
     (o : Orientation G) {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
     {δ : V → S} (hδ0 : 0 ≤ δ) (hδ : δ ≠ 0) (hδle : ∀ i, 2 * δ i ≤ ∑ j ∈ G.neighborFinset i, δ j) :
@@ -238,10 +245,11 @@ theorem not_module_finite_preprojectiveAlgebra_orientedQuiver_of_two_mul_le_sum
   exact (hδle i).trans_eq (OrientedQuiver.sum_card_hom_add_card_hom_mul G o δ i).symm
 
 omit [Fintype V] [DecidableRel G.Adj] in
-/-- **The signless preprojective algebra of a graph carrying a suitable weight is
-infinite-dimensional.** If a nonzero nonnegative weight `δ` on the vertices of a finite simple graph
-`G` satisfies `2 δ_i ≤ ∑_{j ∼ i} δ_j` at every vertex, then the signless preprojective algebra of
-its doubled quiver is not a finite-dimensional `k`-vector space. -/
+/-- *The signless preprojective algebra of a graph carrying a suitable weight is
+infinite-dimensional.* If a nonzero nonnegative weight {lean}`δ` on the vertices of a finite simple
+graph {lean}`G` satisfies $`2 \delta_i \le \sum_{j \sim i} \delta_j` at every vertex, then the
+signless preprojective algebra of its doubled quiver is not a finite-dimensional {lean}`k`-vector
+space. -/
 theorem not_module_finite_signlessPreprojectiveAlgebra_doubledQuiver_of_two_mul_le_sum
     [Finite V] [∀ i, Fintype (G.neighborSet i)] {S : Type*} [CommRing S] [LinearOrder S]
     [IsStrictOrderedRing S] {δ : V → S} (hδ0 : 0 ≤ δ) (hδ : δ ≠ 0)
@@ -264,9 +272,10 @@ theorem not_module_finite_signlessPreprojectiveAlgebra_doubledQuiver_of_two_mul_
     DoubledQuiver.card_hom_eq_adjMatrix, SimpleGraph.adjMatrix_apply, Nat.cast_ite, Nat.cast_one,
     Nat.cast_zero]
 
-/-- **The preprojective algebra of an affine simply-laced diagram is infinite-dimensional**, for
-every orientation of a valid graphical affine diagram and over every field. The multiplicity-two
-diagram `Ã₁`, which is not a simple graph, is excluded by `IsGraphical`. -/
+/-- *The preprojective algebra of an affine simply-laced diagram is infinite-dimensional*, for every
+orientation of a valid graphical affine diagram and over every field. The multiplicity-two diagram
+{forward_lean}`Ã₁`, which is not a simple graph, is excluded by
+{forward_lean (ns := TauCeti.AffineDynkinType)}`IsGraphical`. -/
 theorem AffineDynkinType.not_module_finite_preprojectiveAlgebra {t : AffineDynkinType}
     (ht : t.Valid) (hg : t.IsGraphical) (o : Orientation t.graph) :
     ¬ Module.Finite k (preprojectiveAlgebra k (OrientedQuiver t.graph o)) :=
@@ -275,8 +284,8 @@ theorem AffineDynkinType.not_module_finite_preprojectiveAlgebra {t : AffineDynki
     (fun h => (AffineDynkinType.marks_pos (0 : Fin t.nodes)).ne' (congrFun h 0))
     (fun i => (AffineDynkinType.sum_marks_neighborFinset_eq_two_mul ht hg i).ge)
 
-/-- **The signless preprojective algebra of an affine simply-laced diagram is
-infinite-dimensional**, for every valid graphical affine diagram and over every field. -/
+/-- *The signless preprojective algebra of an affine simply-laced diagram is
+infinite-dimensional*, for every valid graphical affine diagram and over every field. -/
 theorem AffineDynkinType.not_module_finite_signlessPreprojectiveAlgebra {t : AffineDynkinType}
     [hN : ∀ i, Fintype (t.graph.neighborSet i)] (ht : t.Valid) (hg : t.IsGraphical) :
     ¬ Module.Finite k (signlessPreprojectiveAlgebra k (DoubledQuiver t.graph)) := by
@@ -299,20 +308,20 @@ variable {V : Type u} {G : SimpleGraph V}
 
 variable (k : Type w) [Field k] [Finite V]
 
-/-- **The preprojective algebra of an oriented graph with non-positive-definite form is
-infinite-dimensional.** If the generalized Cartan matrix `2I - A` of a finite simple graph `G` is
-not positive definite over `ℝ`, then the preprojective algebra of every orientation of `G` is not a
-finite-dimensional `k`-vector space. -/
+/-- *The preprojective algebra of an oriented graph with non-positive-definite form is
+infinite-dimensional.* If the generalized Cartan matrix $`2I - A` of a finite simple graph {lean}`G`
+is not positive definite over $`\mathbb{R}`, then the preprojective algebra of every orientation of
+{lean}`G` is not a finite-dimensional {lean}`k`-vector space. -/
 theorem not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_posDef [DecidableEq V]
     [DecidableRel G.Adj] (o : Orientation G) (h : ¬ (G.graphCartanMatrix ℝ).PosDef) :
     ¬ Module.Finite k (preprojectiveAlgebra k (OrientedQuiver G o)) := by
   obtain ⟨δ, hδ0, hδ, hδle⟩ := SimpleGraph.exists_nonneg_two_mul_le_sum_of_not_posDef h
   exact not_module_finite_preprojectiveAlgebra_orientedQuiver_of_two_mul_le_sum k o hδ0 hδ hδle
 
-/-- **The signless preprojective algebra of a graph with non-positive-definite form is
-infinite-dimensional.** If the generalized Cartan matrix `2I - A` of a finite simple graph `G` is
-not positive definite over `ℝ`, then the signless preprojective algebra of its doubled quiver is not
-a finite-dimensional `k`-vector space. -/
+/-- *The signless preprojective algebra of a graph with non-positive-definite form is
+infinite-dimensional.* If the generalized Cartan matrix $`2I - A` of a finite simple graph {lean}`G`
+is not positive definite over $`\mathbb{R}`, then the signless preprojective algebra of its doubled
+quiver is not a finite-dimensional {lean}`k`-vector space. -/
 theorem not_module_finite_signlessPreprojectiveAlgebra_of_not_posDef [DecidableEq V]
     [DecidableRel G.Adj] [hN : ∀ i, Fintype (G.neighborSet i)]
     (h : ¬ (G.graphCartanMatrix ℝ).PosDef) :
@@ -322,10 +331,10 @@ theorem not_module_finite_signlessPreprojectiveAlgebra_of_not_posDef [DecidableE
   obtain ⟨δ, hδ0, hδ, hδle⟩ := SimpleGraph.exists_nonneg_two_mul_le_sum_of_not_posDef h
   exact not_module_finite_signlessPreprojectiveAlgebra_doubledQuiver_of_two_mul_le_sum k hδ0 hδ hδle
 
-/-- **The preprojective algebra of a connected non-Dynkin graph is infinite-dimensional.** If a
-connected finite simple graph `G` is not isomorphic to the diagram of any valid Dynkin type, then
-the preprojective algebra of every orientation of `G` is not a finite-dimensional `k`-vector
-space. -/
+/-- *The preprojective algebra of a connected non-Dynkin graph is infinite-dimensional.* If a
+connected finite simple graph {lean}`G` is not isomorphic to the diagram of any valid Dynkin type,
+then the preprojective algebra of every orientation of {lean}`G` is not a finite-dimensional
+{lean}`k`-vector space. -/
 theorem not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_exists_dynkinType_iso
     (hG : G.Connected)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix))
@@ -337,10 +346,10 @@ theorem not_module_finite_preprojectiveAlgebra_orientedQuiver_of_not_exists_dynk
     (SimpleGraph.isFiniteType_graphCartanMatrix_of_posDef h)
   exact ⟨t, ht, hφ⟩
 
-/-- **The signless preprojective algebra of a connected non-Dynkin graph is infinite-dimensional.**
-If a connected finite simple graph `G` is not isomorphic to the diagram of any valid Dynkin type,
-then the signless preprojective algebra of its doubled quiver is not a finite-dimensional `k`-vector
-space. -/
+/-- *The signless preprojective algebra of a connected non-Dynkin graph is infinite-dimensional.* If
+a connected finite simple graph {lean}`G` is not isomorphic to the diagram of any valid Dynkin type,
+then the signless preprojective algebra of its doubled quiver is not a finite-dimensional
+{lean}`k`-vector space. -/
 theorem not_module_finite_signlessPreprojectiveAlgebra_of_not_exists_dynkinType_iso
     [∀ i, Fintype (G.neighborSet i)] (hG : G.Connected)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :

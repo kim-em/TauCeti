@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.Standard
 public import TauCeti.Analysis.Normed.Operator.PiTranspose
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition of graded pairs
@@ -18,18 +21,19 @@ the operator. In coordinate spaces the standard bilinear pairing identifies this
 with the original coordinate presentation. This uses ordinary complex transposition, with no
 complex conjugation.
 
-`GradedPair.transpose` and `GradedPairEquiv.transpose` transport operators and their graded
-intertwiners. Transposing a standard interval pair reverses its direction without changing its
-multisegment. Consequently a standard decomposition of a pair gives a standard decomposition
-of its transpose with exactly the same interval occurrences. This transport allows generic
-commuting-type statements for raising operators to be used for lowering operators.
+{forward (full := TauCeti.GradedPair.transpose)}`GradedPair.transpose` and
+{forward (full := TauCeti.GradedPairEquiv.transpose)}`GradedPairEquiv.transpose` transport operators
+and their graded intertwiners. Transposing a standard interval pair reverses its direction without
+changing its multisegment. Consequently a standard decomposition of a pair gives a standard
+decomposition of its transpose with exactly the same interval occurrences. This transport allows
+generic commuting-type statements for raising operators to be used for lowering operators.
 
-The underlying transpose is the existing `ContinuousLinearMap.piTranspose`, read through
+The underlying transpose is the existing {name}`ContinuousLinearMap.piTranspose`, read through
 Mathlib's identification of linear and continuous linear maps in finite dimension.
 
 ## References
 
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math. Extra
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math. Extra
   Vol. ICM 1998, III, 409–417, §2.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum Math. Pi 10 (2022), e24, §3.1.

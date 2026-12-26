@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Coordinates
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Monomial.Basic
 
+set_option doc.verso true
+
 /-!
 # The basis of a monomial path algebra quotient
 
@@ -24,7 +26,7 @@ universe u v w
 
 variable {k : Type w} {Q : Type u} [Quiver.{v} Q] [Finite Q]
 
-/-- A path that survives in the quotient by the ideal `I`. -/
+/-- A path that survives in the quotient by the ideal {lean}`I`. -/
 abbrev SurvivingPath [Semiring k] (I : Ideal (pathAlgebra k Q)) :=
   {p : Quiver.TotalPath Q // (ofPath p : pathAlgebra k Q) ∉ I}
 
@@ -46,7 +48,7 @@ theorem IsMonomialIdeal.quotientBasis_repr_mk (h : IsMonomialIdeal I)
   rw [IsMonomialIdeal.quotientBasis, pathQuotientBasis_repr_mk, pathCoords_apply,
     Finsupp.subtypeDomain_apply]
 
-/-- For a two-sided ideal, `Ideal.Quotient.mk_eq_mk` makes the ring quotient map the
+/-- For a two-sided ideal, {name}`Ideal.Quotient.mk_eq_mk` makes the ring quotient map the
 simp normal form of the representative. Its coordinates are the same path coefficients. -/
 @[simp]
 theorem IsMonomialIdeal.quotientBasis_repr_ideal_mk [I.IsTwoSided] (h : IsMonomialIdeal I)

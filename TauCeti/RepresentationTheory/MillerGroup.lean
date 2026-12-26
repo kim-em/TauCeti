@@ -13,37 +13,48 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.SpecialFunctions.Exponential.MulPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Miller's group `G(0, 1)` and the Laguerre addition theorem
+# Miller's group $`G(0, 1)` and the Laguerre addition theorem
 
-Miller's complex group `G(0, 1)` has coordinates `(a, b, c, τ)` and the product
-`(a, b, c, τ) (a', b', c', τ') = (a + a' + e^τ c b', b + e^τ b', c + e^{-τ} c', τ + τ')`
-(Miller, *Lie Theory and Special Functions*, §4-2 (4.17)–(4.18), pp. 85–86). It acts on functions
-`f : ℂ → ℂ` by `B(g) f (z) = e^{μ(bz + a) - ωτ} f(e^τ z + e^τ c)` ((4.19), p. 86). On the
-monomials `zᵏ` the matrix elements `B_{lk}(g)` are finite sums ((4.24), p. 87) with the Laguerre
-form `e^{μa + (k-ω)τ} c^{k-l} L_l^{(k-l)}(-μbc)` for `c ≠ 0` ((4.26)), and the representation law
-gives their addition theorem `∑_j B_{lj}(g) B_{jk}(h) = B_{lk}(gh)` ((4.23), (4.28), p. 88).
+Miller's complex group $`G(0, 1)` has coordinates $`(a, b, c, \tau)` and the product
+$`(a, b, c, \tau) (a', b', c', \tau') = (a + a' + e^{\tau} c b', b + e^{\tau} b', c + e^{-\tau} c', \tau + \tau')`
+(Miller, _Lie Theory and Special Functions_, §4-2 (4.17)–(4.18), pp. 85–86). It acts on functions
+$`f : \mathbb{C} \to \mathbb{C}` by
+$`B(g) f(z) = e^{\mu(bz + a) - \omega\tau} f(e^{\tau} z + e^{\tau} c)` ((4.19), p. 86). On the
+monomials $`z^k` the matrix elements $`B_{lk}(g)` are finite sums ((4.24), p. 87) with the Laguerre
+form $`e^{\mu a + (k-\omega)\tau} c^{k-l} L_l^{(k-l)}(-\mu bc)` for $`c \ne 0` ((4.26)), and the
+representation law gives their addition theorem $`\sum_j B_{lj}(g) B_{jk}(h) = B_{lk}(gh)` ((4.23),
+(4.28), p. 88).
 
 ## Main definitions and results
 
-* `TauCeti.MillerGroup`: the group `G(0, 1)`, with its `Group` instance.
-* `TauCeti.MillerGroup.millerAction μ ω g f`: Miller's operator `B(g)` on `f`.
-* `TauCeti.MillerGroup.millerMatrixElement μ ω l k g`: the matrix element `B_{lk}(g)`.
-* `TauCeti.MillerGroup.millerAction_mul`, `TauCeti.MillerGroup.millerAction_one`: the
-  representation law `B(gh) = B(g) B(h)`, `B(1) = id`.
-* `TauCeti.MillerGroup.hasSum_millerAction_monomial`: `B(g) zᵏ = ∑_l B_{lk}(g) zˡ`.
-* `TauCeti.MillerGroup.millerMatrixElement_eq_laguerre`: the Laguerre form, for `c ≠ 0`.
-* `TauCeti.MillerGroup.hasSum_millerMatrixElement_mul`: the addition theorem.
+* {forward}`TauCeti.MillerGroup`: the group $`G(0, 1)`, with its {name}`Group` instance.
+* {forward_lean}`TauCeti.MillerGroup.millerAction μ ω g f`: Miller's operator $`B(g)` on $`f`.
+* {forward_lean}`TauCeti.MillerGroup.millerMatrixElement μ ω l k g`: the matrix element
+  $`B_{lk}(g)`.
+* {forward}`TauCeti.MillerGroup.millerAction_mul`, {forward}`TauCeti.MillerGroup.millerAction_one`:
+  the representation law $`B(gh) = B(g) B(h)`, $`B(1) = \operatorname{id}`.
+* {forward}`TauCeti.MillerGroup.hasSum_millerAction_monomial`: $`B(g) z^k = \sum_l B_{lk}(g) z^l`.
+* {forward}`TauCeti.MillerGroup.millerMatrixElement_eq_laguerre`: the Laguerre form, for $`c \ne 0`.
+* {forward}`TauCeti.MillerGroup.hasSum_millerMatrixElement_mul`: the addition theorem.
 
-The Laguerre generating function `e^{-xz} (1 + z)^m = ∑ₙ L_n^{(m-n)}(x) zⁿ` ((4.27)) is
-`Polynomial.hasSum_laguerre_generating`, in
-`TauCeti.Analysis.SpecialFunctions.Laguerre.GeneratingFunction`.
+The Laguerre generating function $`e^{-xz} (1 + z)^m = \sum_n L_n^{(m-n)}(x) z^n` ((4.27)) is
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Laguerre.GeneratingFunction")}`Polynomial.hasSum_laguerre_generating`,
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Laguerre.GeneratingFunction`.
 
 The group law and the proofs are adapted from lean-SFVK
-(<https://github.com/bjbraams/lean-SFVK>): `SFVK/AffineHeisenberg/Basic.lean` (the group) and
-`SFVK/AffineHeisenberg/Miller.lean` (`millerAction_mul`, `hasSum_millerAction_monomial`,
-`millerMatrixElement_eq_laguerre`, `hasSum_millerMatrixElement_mul`).
+({url}`https://github.com/bjbraams/lean-SFVK`):
+[SFVK/AffineHeisenberg/Basic.lean](https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/AffineHeisenberg/Basic.lean)
+(the group) and
+the file SFVK/AffineHeisenberg/Miller.lean
+({forward (full := TauCeti.MillerGroup.millerAction_mul)}`millerAction_mul`,
+{forward (full := TauCeti.MillerGroup.hasSum_millerAction_monomial)}`hasSum_millerAction_monomial`,
+{forward (full := TauCeti.MillerGroup.millerMatrixElement_eq_laguerre)}`millerMatrixElement_eq_laguerre`,
+{forward (full := TauCeti.MillerGroup.hasSum_millerMatrixElement_mul)}`hasSum_millerMatrixElement_mul`).
 -/
 
 public section
@@ -53,7 +64,7 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- Miller's complex group `G(0, 1)` with coordinates `(a, b, c, τ)`. -/
+/-- Miller's complex group $`G(0, 1)` with coordinates $`(a, b, c, \tau)`. -/
 @[ext]
 structure MillerGroup where
   /-- The central coordinate. -/
@@ -76,29 +87,29 @@ instance : One MillerGroup := ⟨⟨0, 0, 0, 0⟩⟩
 noncomputable instance : Inv MillerGroup :=
   ⟨fun g ↦ ⟨g.c * g.b - g.a, -(exp (-g.τ) * g.b), -(exp g.τ * g.c), -g.τ⟩⟩
 
-/-- The central coordinate of a product in `MillerGroup`. -/
+/-- The central coordinate of a product in {name}`MillerGroup`. -/
 @[simp] theorem mul_a (g h : MillerGroup) : (g * h).a = g.a + h.a + exp g.τ * g.c * h.b := rfl
-/-- The raising coordinate of a product in `MillerGroup`. -/
+/-- The raising coordinate of a product in {name}`MillerGroup`. -/
 @[simp] theorem mul_b (g h : MillerGroup) : (g * h).b = g.b + exp g.τ * h.b := rfl
-/-- The lowering coordinate of a product in `MillerGroup`. -/
+/-- The lowering coordinate of a product in {name}`MillerGroup`. -/
 @[simp] theorem mul_c (g h : MillerGroup) : (g * h).c = g.c + exp (-g.τ) * h.c := rfl
-/-- The diagonal coordinate of a product in `MillerGroup`. -/
+/-- The diagonal coordinate of a product in {name}`MillerGroup`. -/
 @[simp] theorem mul_τ (g h : MillerGroup) : (g * h).τ = g.τ + h.τ := rfl
-/-- The central coordinate of the identity in `MillerGroup`. -/
+/-- The central coordinate of the identity in {name}`MillerGroup`. -/
 @[simp] theorem one_a : (1 : MillerGroup).a = 0 := rfl
-/-- The raising coordinate of the identity in `MillerGroup`. -/
+/-- The raising coordinate of the identity in {name}`MillerGroup`. -/
 @[simp] theorem one_b : (1 : MillerGroup).b = 0 := rfl
-/-- The lowering coordinate of the identity in `MillerGroup`. -/
+/-- The lowering coordinate of the identity in {name}`MillerGroup`. -/
 @[simp] theorem one_c : (1 : MillerGroup).c = 0 := rfl
-/-- The diagonal coordinate of the identity in `MillerGroup`. -/
+/-- The diagonal coordinate of the identity in {name}`MillerGroup`. -/
 @[simp] theorem one_τ : (1 : MillerGroup).τ = 0 := rfl
-/-- The central coordinate of the inverse in `MillerGroup`. -/
+/-- The central coordinate of the inverse in {name}`MillerGroup`. -/
 @[simp] theorem inv_a (g : MillerGroup) : g⁻¹.a = g.c * g.b - g.a := rfl
-/-- The raising coordinate of the inverse in `MillerGroup`. -/
+/-- The raising coordinate of the inverse in {name}`MillerGroup`. -/
 @[simp] theorem inv_b (g : MillerGroup) : g⁻¹.b = -(exp (-g.τ) * g.b) := rfl
-/-- The lowering coordinate of the inverse in `MillerGroup`. -/
+/-- The lowering coordinate of the inverse in {name}`MillerGroup`. -/
 @[simp] theorem inv_c (g : MillerGroup) : g⁻¹.c = -(exp g.τ * g.c) := rfl
-/-- The diagonal coordinate of the inverse in `MillerGroup`. -/
+/-- The diagonal coordinate of the inverse in {name}`MillerGroup`. -/
 @[simp] theorem inv_τ (g : MillerGroup) : g⁻¹.τ = -g.τ := rfl
 
 noncomputable instance : Group MillerGroup where
@@ -121,30 +132,31 @@ noncomputable instance : Group MillerGroup where
     · simp only [mul_c, inv_c, inv_τ, neg_neg, one_c]; ring
     · simp
 
-/-- Miller's operators `B(g) f (z) = e^{μ(bz + a) - ωτ} f(e^τ z + e^τ c)` (Miller (4.19)). -/
+/-- Miller's operators $`B(g) f(z) = e^{\mu(bz + a) - \omega\tau} f(e^{\tau} z + e^{\tau} c)`
+(Miller (4.19)). -/
 noncomputable def millerAction (μ ω : ℂ) (g : MillerGroup) (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   exp (μ * (g.b * z + g.a) - ω * g.τ) * f (exp g.τ * z + exp g.τ * g.c)
 
-/-- The defining formula of `millerAction`. -/
+/-- The defining formula of {name}`millerAction`. -/
 theorem millerAction_def (μ ω : ℂ) (g : MillerGroup) (f : ℂ → ℂ) (z : ℂ) :
     millerAction μ ω g f z =
       exp (μ * (g.b * z + g.a) - ω * g.τ) * f (exp g.τ * z + exp g.τ * g.c) := by
   rw [millerAction]
 
-/-- The identity acts trivially: `B(1) f = f`. -/
+/-- The identity acts trivially: $`B(1) f = f`. -/
 @[simp]
 theorem millerAction_one (μ ω : ℂ) (f : ℂ → ℂ) : millerAction μ ω 1 f = f := by
   funext z
   simp [millerAction_def]
 
-/-- Miller's matrix element `B_{lk}(g)` as the finite sum (4.24):
-`e^{μa + (k-ω)τ} ∑_{s ≤ min(k, l)} C(k, s) c^{k-s} (μb)^{l-s} / (l - s)!`. -/
+/-- Miller's matrix element $`B_{lk}(g)` as the finite sum (4.24):
+$`e^{\mu a + (k-\omega)\tau} \sum_{s \le \min(k, l)} C(k, s) c^{k-s} (\mu b)^{l-s} / (l - s)!`. -/
 noncomputable def millerMatrixElement (μ ω : ℂ) (l k : ℕ) (g : MillerGroup) : ℂ :=
   exp (μ * g.a + (k - ω) * g.τ) *
     ∑ s ∈ Finset.range (min k l + 1),
       (k.choose s : ℂ) * g.c ^ (k - s) * (μ * g.b) ^ (l - s) / (l - s).factorial
 
-/-- The defining finite sum of `millerMatrixElement`. -/
+/-- The defining finite sum of {name}`millerMatrixElement`. -/
 theorem millerMatrixElement_def (μ ω : ℂ) (l k : ℕ) (g : MillerGroup) :
     millerMatrixElement μ ω l k g =
       exp (μ * g.a + (k - ω) * g.τ) *
@@ -152,7 +164,7 @@ theorem millerMatrixElement_def (μ ω : ℂ) (l k : ℕ) (g : MillerGroup) :
           (k.choose s : ℂ) * g.c ^ (k - s) * (μ * g.b) ^ (l - s) / (l - s).factorial := by
   rw [millerMatrixElement]
 
-/-- **Representation law** (Miller (4.20)): `B(gh) = B(g) B(h)` on all functions. -/
+/-- *Representation law* (Miller (4.20)): $`B(gh) = B(g) B(h)` on all functions. -/
 theorem millerAction_mul (μ ω : ℂ) (g h : MillerGroup) (f : ℂ → ℂ) :
     millerAction μ ω (g * h) f = millerAction μ ω g (millerAction μ ω h f) := by
   funext z
@@ -166,7 +178,8 @@ theorem millerAction_mul (μ ω : ℂ) (g h : MillerGroup) (f : ℂ → ℂ) :
     rw [exp_add]
     linear_combination (exp h.τ * h.c) * h1
 
-/-- **Matrix elements** (Miller (4.21)–(4.22)): `B(g) zᵏ = ∑_l B_{lk}(g) zˡ` for all `z ∈ ℂ`. -/
+/-- *Matrix elements* (Miller (4.21)–(4.22)): $`B(g) z^k = \sum_l B_{lk}(g) z^l` for all
+$`z \in \mathbb{C}`. -/
 theorem hasSum_millerAction_monomial (μ ω : ℂ) (g : MillerGroup) (k : ℕ) (z : ℂ) :
     HasSum (fun l ↦ millerMatrixElement μ ω l k g * z ^ l)
       (millerAction μ ω g (fun z ↦ z ^ k) z) := by
@@ -186,8 +199,8 @@ theorem hasSum_millerAction_monomial (μ ω : ℂ) (g : MillerGroup) (k : ℕ) (
     ring
   · ring
 
-/-- **Laguerre form** (Miller (4.26)): for `c ≠ 0`,
-`B_{lk}(g) = e^{μa + (k-ω)τ} c^{k-l} L_l^{(k-l)}(-μbc)`. -/
+/-- *Laguerre form* (Miller (4.26)): for $`c \ne 0`,
+$`B_{lk}(g) = e^{\mu a + (k-\omega)\tau} c^{k-l} L_l^{(k-l)}(-\mu bc)`. -/
 theorem millerMatrixElement_eq_laguerre (μ ω : ℂ) (g : MillerGroup) (hc : g.c ≠ 0) (l k : ℕ) :
     millerMatrixElement μ ω l k g =
       exp (μ * g.a + (k - ω) * g.τ) * g.c ^ ((k : ℤ) - l) *
@@ -274,7 +287,7 @@ private theorem summable_norm_millerMatrixElement_comp (μ ω : ℂ) (g h : Mill
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle (norm_nonneg _)) (by positivity)
     _ = _ := by simp only [H]; rw [norm_mul μ g.b]; ring
 
-/-- **Addition theorem** (Miller (4.23), (4.28)): `∑_j B_{lj}(g) B_{jk}(h) = B_{lk}(gh)`. -/
+/-- *Addition theorem* (Miller (4.23), (4.28)): $`\sum_j B_{lj}(g) B_{jk}(h) = B_{lk}(gh)`. -/
 theorem hasSum_millerMatrixElement_mul (μ ω : ℂ) (g h : MillerGroup) (l k : ℕ) :
     HasSum (fun j ↦ millerMatrixElement μ ω l j g * millerMatrixElement μ ω j k h)
       (millerMatrixElement μ ω l k (g * h)) := by

@@ -9,37 +9,45 @@ public import TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Ops
 import TauCeti.LinearAlgebra.BilinearMap.Adjoint
 import TauCeti.LinearAlgebra.BilinearMap.BaseChange
 import TauCeti.RepresentationTheory.PeriodRing.Filter.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjointness and annihilating polynomials of linear extensions under pairings
 
-Building on `TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Ops`, we prove adjointness of
-`B`-linear extensions `Representation.periodLinearExt` across equivariant pairings when the target
-operator is trivial, and transfer of annihilating polynomials (`Polynomial.eval₂`) across such
-pairings — including the normal-subgroup specialization `s ↦ s⁻¹` for Weil–Deligne inertia
-operators on twisted duals.
+Building on {module}`TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Ops`, we prove
+adjointness of $`B`-linear extensions {name}`Representation.periodLinearExt` across equivariant
+pairings when the target operator is trivial, and transfer of annihilating polynomials
+({name}`Polynomial.eval₂`) across such pairings — including the normal-subgroup specialization
+$`s \mapsto s^{-1}` for Weil–Deligne inertia operators on twisted duals.
 
 ## Main results
 
-* `LinearMap.liftBaseChange_periodLinearExt_adjoint`: adjointness of `B`-linear extensions of
-  `(φ', f₁')` and `(φ, f₂)` under a `G`-equivariant pairing intertwining `(f₁, f₂, f₃)` when
-  `(φ', f₁')` is a right inverse to `(φ, f₁)` and the target extension on `B ⊗[F] V₃` is `1`.
-* `LinearMap.eval₂_periodLinearExt_eq_zero_of_pairing`: annihilating-polynomial transfer across a
-  left-nondegenerate `G`-equivariant pairing intertwining `(f₁, f₂, f₃)` when `(φ', f₁')` is a
-  right inverse to `(φ, f₁)`, the target extension on `B ⊗[F] V₃` is `1`, and `Q` acts through
-  adjoint coefficient maps `c₁`/`c₂`.
-* `LinearMap.eval₂_periodLinearExt_inv_eq_zero_of_pairing`: normal-subgroup specialization for
-  `H ⊴ Γ` and `s : Γ`, transferring an annihilating polynomial from `s` on `ρ₂|_H` to `s⁻¹` on
-  `ρ₁|_H` when the target extension of `s` on `ρ₃|_H` is `1`.
+* {forward}`LinearMap.liftBaseChange_periodLinearExt_adjoint`: adjointness of $`B`-linear extensions
+  of $`(\varphi', f_1')` and $`(\varphi, f_2)` under a $`G`-equivariant pairing intertwining
+  $`(f_1, f_2, f_3)` when $`(\varphi', f_1')` is a right inverse to $`(\varphi, f_1)` and the target
+  extension on $`B \otimes_{F} V_3` is $`1`.
+* {forward}`LinearMap.eval₂_periodLinearExt_eq_zero_of_pairing`: annihilating-polynomial transfer
+  across a left-nondegenerate $`G`-equivariant pairing intertwining $`(f_1, f_2, f_3)` when
+  $`(\varphi', f_1')` is a right inverse to $`(\varphi, f_1)`, the target extension on
+  $`B \otimes_{F} V_3` is $`1`, and $`Q` acts through adjoint coefficient maps $`c_1`/$`c_2`.
+* {forward}`LinearMap.eval₂_periodLinearExt_inv_eq_zero_of_pairing`: normal-subgroup specialization
+  for $`H \trianglelefteq \Gamma` and $`s : \Gamma`, transferring an annihilating polynomial from
+  $`s` on $`\rho_2|_H` to $`s^{-1}` on $`\rho_1|_H` when the target extension of $`s` on
+  $`\rho_3|_H` is $`1`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994),
-  Exp. VIII; O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.IsAdmissible.of_pairing`,
-  `New.Period.isKilledBy_inv_of_pairing`).
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223 (1994),
+  Exp. VIII; O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity] (the source's lemma giving
+  admissibility from a pairing, the source's lemma showing the inverse is killed through a pairing).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -76,9 +84,10 @@ variable {G : Type*} [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B] [S
   (hβ₃ : ρ₃.periodLinearExt B E hbij₃ (ρ₃.periodInvariantsEnd B E φ f₃ hφE hmem₃) = 1)
 
 include hΦ hf hφ_comp hf₁_comp hβ₃ in
-/-- If a `G`-equivariant pairing `Φ` intertwines `(f₁, f₂, f₃)`, `(φ', f₁')` is a right inverse to
-`(φ, f₁)`, and the `B`-linear extension of `(φ, f₃)` on `B ⊗[F] V₃` is `1`, then the `B`-linear
-extensions of `(φ', f₁')` and `(φ, f₂)` are adjoint under the scalar extension of `Φ`. -/
+/-- If a {lean}`G`-equivariant pairing {lean}`Φ` intertwines $`(f_1, f_2, f_3)`, $`(\varphi', f_1')`
+is a right inverse to $`(\varphi, f_1)`, and the {lean}`B`-linear extension of $`(\varphi, f_3)` on
+$`B \otimes_{F} V_3` is $`1`, then the {lean}`B`-linear extensions of $`(\varphi', f_1')` and
+$`(\varphi, f_2)` are adjoint under the scalar extension of {lean}`Φ`. -/
 theorem liftBaseChange_periodLinearExt_adjoint (x : B ⊗[F] V₁) (y : B ⊗[F] V₂) :
     (LinearMap.baseChangeHom F B V₂ V₃ ∘ₗ Φ).liftBaseChange B
         (ρ₁.periodLinearExt B E hbij₁ (ρ₁.periodInvariantsEnd B E φ' f₁' hφ'E hmem₁') x) y =
@@ -130,11 +139,12 @@ theorem liftBaseChange_periodLinearExt_adjoint (x : B ⊗[F] V₁) (y : B ⊗[F]
       rw [hinv, periodInvariantsEnd_apply_coe]
 
 include hΦ hf hφ_comp hf₁_comp hβ₃ in
-/-- Annihilating-polynomial transfer across a left-nondegenerate `G`-equivariant pairing `Φ` that
-intertwines `(f₁, f₂, f₃)`: when `(φ', f₁')` is a right inverse to `(φ, f₁)` and the `B`-linear
-extension of `(φ, f₃)` on `B ⊗[F] V₃` is `1`, any polynomial `Q : Polynomial R` (acting via adjoint
-coefficient maps `c₁`/`c₂`) that annihilates the `B`-linear extension of `(φ, f₂)` on `B ⊗[F] V₂`
-also annihilates that of `(φ', f₁')` on `B ⊗[F] V₁`. -/
+/-- Annihilating-polynomial transfer across a left-nondegenerate {lean}`G`-equivariant pairing
+{lean}`Φ` that intertwines $`(f_1, f_2, f_3)`: when $`(\varphi', f_1')` is a right inverse to
+$`(\varphi, f_1)` and the {lean}`B`-linear extension of $`(\varphi, f_3)` on $`B \otimes_{F} V_3` is
+$`1`, any polynomial {lean}`Q : Polynomial R` (acting via adjoint coefficient maps
+{lean}`c₁`/{lean}`c₂`) that annihilates the {lean}`B`-linear extension of $`(\varphi, f_2)` on
+$`B \otimes_{F} V_2` also annihilates that of $`(\varphi', f_1')` on $`B \otimes_{F} V_1`. -/
 theorem eval₂_periodLinearExt_eq_zero_of_pairing {R : Type*} [Semiring R]
     (hnd : ∀ v₁, (∀ v₂, Φ v₁ v₂ = 0) → v₁ = 0)
     (c₁ : R →+* Module.End F V₁) (c₂ : R →+* Module.End F V₂)
@@ -165,11 +175,12 @@ theorem eval₂_periodLinearExt_eq_zero_of_pairing {R : Type*} [Semiring R]
 
 end Monoid
 
-/-- Normal-subgroup specialization of `eval₂_periodLinearExt_eq_zero_of_pairing`: for `H ⊴ Γ`, a
-left-nondegenerate `Γ`-equivariant pairing `Φ`, and `s : Γ` whose `B`-linear extension on
-`ρ₃.comp H.subtype` is `1`, any polynomial `Q : Polynomial R` (acting via adjoint coefficient maps
-`c₁`/`c₂`) that annihilates the `B`-linear extension of `s` on `ρ₂.comp H.subtype` also annihilates
-that of `s⁻¹` on `ρ₁.comp H.subtype`. -/
+/-- Normal-subgroup specialization of {name}`eval₂_periodLinearExt_eq_zero_of_pairing`: for
+$`H \trianglelefteq \Gamma`, a left-nondegenerate {lean}`Γ`-equivariant pairing {lean}`Φ`, and
+$`s : \Gamma` whose {lean}`B`-linear extension on {lean}`ρ₃.comp H.subtype` is $`1`, any polynomial
+{lean}`Q : Polynomial R` (acting via adjoint coefficient maps {lean}`c₁`/{lean}`c₂`) that
+annihilates the {lean}`B`-linear extension of {lean}`s` on {lean}`ρ₂.comp H.subtype` also
+annihilates that of $`s^{-1}` on {lean}`ρ₁.comp H.subtype`. -/
 theorem eval₂_periodLinearExt_inv_eq_zero_of_pairing {Γ R : Type*} [Group Γ] [MulSemiringAction Γ B]
     [SMulCommClass Γ F B] [SMulCommClass Γ E B] [Semiring R]
     {ρ₁ : Representation F Γ V₁} {ρ₂ : Representation F Γ V₂} {ρ₃ : Representation F Γ V₃}

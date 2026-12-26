@@ -12,38 +12,46 @@ public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Basic
 import TauCeti.Algebra.MonoidAlgebra.Basis
 import TauCeti.GroupTheory.DoubleCoset.Orbits
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right action of a double coset through the Hecke sum
 
-Let `U` be a subgroup of a group `G` (in practice a compact open subgroup of a locally profinite
-group), `A` a commutative ring and `ρ` a representation of `G` on `V`. For a `U`-invariant vector
-`v`, the linear map `q_v : A[G] → V`, `δ_x ↦ ρ(x)⁻¹ v` (`TauCeti.HeckeAlgebraLevel.heckeTestMap`),
-is `U`-invariant for the left regular representation of `G` on `A[G]`. For a double coset
-`D = U g U`, the Hecke sum `HeckeCoset.heckeSum D (leftRegular) q_v` of the double-coset Hecke
-ring, evaluated on `δ_1`, is `∑ᵢ ρ(aᵢ)⁻¹ v` over representatives of the right cosets
-`U g U = ⊔ᵢ U aᵢ`. This is the right action `v * [UgU]` of the basis element `[UgU]` of the
-Hecke algebra of level `U` (the indicator of the orbit of `(U, gU)`,
-`TauCeti.HeckeAlgebraLevel.rightAction`), whose explicit form is the sum of `ρ(t.out) v` over the
-left cosets `t` with `(t, U)` in the orbit of `(U, gU)`; the inverses `t.out⁻¹` of these
-representatives represent the right cosets of `U g U`.
+Let $`U` be a subgroup of a group $`G` (in practice a compact open subgroup of a locally profinite
+group), $`A` a commutative ring and $`\rho` a representation of $`G` on $`V`. For a $`U`-invariant
+vector $`v`, the linear map $`q_v : A[G] \to V`, $`\delta_x \mapsto \rho(x)^{-1} v`
+({forward}`TauCeti.HeckeAlgebraLevel.heckeTestMap`), is $`U`-invariant for the left regular
+representation of $`G` on $`A[G]`. For a double coset $`D = U g U`, the Hecke sum
+$`\operatorname{heckeSum}(D, \operatorname{leftRegular}, q_v)` of the double-coset Hecke ring,
+evaluated on $`\delta_1`, is $`\sum_i \rho(a_i)^{-1} v` over representatives of the right cosets
+$`U g U = \bigsqcup_i U a_i`. This is the right action $`v * [UgU]` of the basis element $`[UgU]` of
+the Hecke algebra of level $`U` (the indicator of the orbit of $`(U, gU)`,
+{name}`TauCeti.HeckeAlgebraLevel.rightAction`), whose explicit form is the sum of
+$`\rho(\operatorname{out}(t)) v` over the left cosets $`t` with $`(t, U)` in the orbit of
+$`(U, gU)`; the inverses $`\operatorname{out}(t)^{-1}` of these representatives represent the right
+cosets of $`U g U`.
 
 ## Main definitions
 
-* `TauCeti.HeckeAlgebraLevel.heckeTestMap ρ v`: the map `δ_x ↦ ρ(x)⁻¹ v` on `A[G]`.
+* $`\operatorname{heckeTestMap}(\rho, v)`: the map $`\delta_x \mapsto \rho(x)^{-1} v` on
+  $`A[G]`.
 
 ## Main results
 
-* `TauCeti.HeckeAlgebraLevel.heckeTestMap_comp_leftRegular_of_mem`: `q_v` is `U`-invariant.
-* `TauCeti.HeckeAlgebraLevel.heckeTestMap_apply_intertwiningMap`: `q_v` is natural in `V`.
-* `TauCeti.HeckeAlgebraLevel.heckeSum_heckeTestMap_single_one`: the Hecke sum of `q_v` at `δ_1`
-  is `v * [UgU]`.
-* `TauCeti.HeckeAlgebraLevel.heckeSum_mk_heckeTestMap_single_one_of_normal`: for a normal level
-  the Hecke sum of `q_v` over `U g U` at `δ_1` is `ρ(g)⁻¹ v`.
+* {forward}`TauCeti.HeckeAlgebraLevel.heckeTestMap_comp_leftRegular_of_mem`: $`q_v` is
+  $`U`-invariant.
+* {forward}`TauCeti.HeckeAlgebraLevel.heckeTestMap_apply_intertwiningMap`: $`q_v` is natural in
+  $`V`.
+* {forward}`TauCeti.HeckeAlgebraLevel.heckeSum_heckeTestMap_single_one`: the Hecke sum of $`q_v` at
+  $`\delta_1` is $`v * [UgU]`.
+* {forward}`TauCeti.HeckeAlgebraLevel.heckeSum_mk_heckeTestMap_single_one_of_normal`: for a normal
+  level the Hecke sum of $`q_v` over $`U g U` at $`\delta_1` is $`\rho(g)^{-1} v`.
 
 ## References
 
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10).
 -/
 
@@ -61,7 +69,7 @@ namespace HeckeAlgebraLevel
 variable {G : Type*} [Group G] {U : Subgroup G} {A : Type*} [CommRing A]
   {V : Type*} [AddCommGroup V] [Module A V] (ρ : Representation A G V)
 
-/-- The linear map `q_v : A[G] → V`, `δ_x ↦ ρ(x)⁻¹ v`. -/
+/-- The linear map $`q_v : A[G] \to V`, $`\delta_x \mapsto \rho(x)^{-1} v`. -/
 def heckeTestMap (v : V) : MonoidAlgebra A G →ₗ[A] V :=
   (MonoidAlgebra.basis G A).constr A fun x ↦ ρ x⁻¹ v
 
@@ -70,15 +78,16 @@ theorem heckeTestMap_single (v : V) (x : G) (c : A) :
     heckeTestMap ρ v (MonoidAlgebra.single x c) = c • ρ x⁻¹ v := by
   rw [heckeTestMap, MonoidAlgebra.basis_constr_single]
 
-/-- **`q_v` is `U`-invariant** for the left regular representation, for `v` a `U`-invariant
-vector. -/
+/-- *$`q_v` is {lean}`U`-invariant* for the left regular representation, for {lean}`v` a
+{lean}`U`-invariant vector. -/
 theorem heckeTestMap_comp_leftRegular_of_mem {v : V} (hv : v ∈ invariants (ρ.comp U.subtype))
     {u : G} (hu : u ∈ U) : heckeTestMap ρ v ∘ₗ leftRegular A G u = heckeTestMap ρ v := by
   refine MonoidAlgebra.lhom_ext' fun x ↦ LinearMap.ext_ring ?_
   have hv' : ρ u⁻¹ v = v := hv ⟨u⁻¹, inv_mem hu⟩
   simp [mul_inv_rev, hv']
 
-/-- `q_v` is natural in the representation: an intertwining map `f` sends `q_v` to `q_{f v}`. -/
+/-- $`q_v` is natural in the representation: an intertwining map {lean}`f` sends $`q_v` to
+$`q_{f v}`. -/
 theorem heckeTestMap_apply_intertwiningMap {W : Type*} [AddCommGroup W] [Module A W]
     {σ : Representation A G W} (f : IntertwiningMap ρ σ) (v : V) :
     heckeTestMap σ (f v) = f.toLinearMap ∘ₗ heckeTestMap ρ v := by
@@ -89,10 +98,10 @@ section FiniteStabilizerOrbits
 
 variable [FiniteStabilizerOrbits G (G ⧸ U)]
 
-/-- **The Hecke sum of `q_v` is the right action of the double coset.** For a double coset
-`D = U g U` and a `U`-invariant `v`, the Hecke sum `∑ᵢ q_v ∘ λ(aᵢ)` over the right cosets
-`U g U = ⊔ᵢ U aᵢ`, evaluated on `δ_1`, is `v * [UgU]`, the right action of the indicator of the
-orbit of `(U, gU)`. -/
+/-- *The Hecke sum of $`q_v` is the right action of the double coset.* For a double coset
+$`D = U g U` and a {lean}`U`-invariant {lean}`v`, the Hecke sum $`\sum_i q_v \circ \lambda(a_i)`
+over the right cosets $`U g U = \bigsqcup_i U a_i`, evaluated on $`\delta_1`, is $`v * [UgU]`, the
+right action of the indicator of the orbit of $`(U, gU)`. -/
 theorem heckeSum_heckeTestMap_single_one (D : HeckeCoset (⊤ : Submonoid G) U U)
     [Finite (DecompQuotient U U (D.out : G)⁻¹)] (v : invariants (ρ.comp U.subtype)) :
     HeckeCoset.heckeSum D ((leftRegular A G).comp (⊤ : Submonoid G).subtype)
@@ -133,9 +142,9 @@ theorem heckeSum_heckeTestMap_single_one (D : HeckeCoset (⊤ : Submonoid G) U U
 
 end FiniteStabilizerOrbits
 
-/-- **For a normal level the Hecke sum of `q_v` is `ρ(g)⁻¹ v`.** For `U` normal and a
-`U`-invariant `v`, the Hecke sum of `q_v : δ_x ↦ ρ(x)⁻¹ v` over the double coset `U g U = gU`,
-evaluated on `δ_1`, is `ρ(g)⁻¹ v`. -/
+/-- *For a normal level the Hecke sum of $`q_v` is $`\rho(g)^{-1} v`.* For {lean}`U` normal and a
+{lean}`U`-invariant {lean}`v`, the Hecke sum of $`q_v : \delta_x \mapsto \rho(x)^{-1} v` over the
+double coset $`U g U = gU`, evaluated on $`\delta_1`, is $`\rho(g)^{-1} v`. -/
 theorem heckeSum_mk_heckeTestMap_single_one_of_normal [U.Normal] (g : G)
     (v : invariants (ρ.comp U.subtype)) :
     HeckeCoset.heckeSum (HeckeCoset.mk U U (⟨g, Submonoid.mem_top g⟩ : (⊤ : Submonoid G)))

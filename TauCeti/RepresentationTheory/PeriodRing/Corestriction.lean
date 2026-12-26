@@ -10,19 +10,27 @@ public import TauCeti.GroupTheory.TransversalWord
 
 import TauCeti.RepresentationTheory.PeriodRing.Restrict
 
+set_option doc.verso true
+
 /-!
 # Corestriction of period-trivialized cocycles
 
-If `c' ∈ (ρ.comp U.subtype).periodCocycles B` is a `B`-trivialized cocycle of a finite-index
-subgroup `U ≤ Γ` with period `Y ∈ B ⊗[R] T`, then for any transversal `t : Γ ⧸ U → Γ`, the
-transversal sum `g ↦ ∑ x : Γ ⧸ U, ρ (t x) (c' ⟨lWord U t x g, _⟩)` lies in `ρ.periodCocycles B`
-with period `∑ x : Γ ⧸ U, ρ.periodAction B (t x) Y`.
+If $`c'` in {name}`Representation.periodCocycles` for $`B` and the restriction of $`\rho` to $`U` is
+a $`B`-trivialized cocycle of a finite-index subgroup $`U \le \Gamma` with period
+$`Y \in B \otimes_{R} T`, then for any transversal $`t : \Gamma / U \to \Gamma`, the transversal sum
+$`g \mapsto \sum_{x \in \Gamma / U} \rho(t(x))\bigl(c'(\operatorname{lWord}(U, t, x, g))\bigr)` lies
+in $`\operatorname{periodCocycles}_B(\rho)` with period
+$`\sum_{x \in \Gamma / U} \operatorname{periodAction}(\rho, B, t(x), Y)`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/BlochKato.lean` (`New.Period.IsPotentiallyCrystalline.holdsCorestrictions`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/BlochKato.lean][BlochKato]
+(the source's theorem on corestrictions of potentially crystalline representations).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
 -/
 
 public section
@@ -34,8 +42,9 @@ namespace Representation
 variable {R Γ B T : Type*} [CommRing R] [Group Γ] [CommRing B] [Algebra R B]
   [MulSemiringAction Γ B] [SMulCommClass Γ R B] [AddCommGroup T] [Module R T]
 
-/-- Transversal sum sends a `B`-trivialized cocycle of a finite-index subgroup `U ≤ Γ` to a
-`B`-trivialized cocycle of `Γ` (with period `∑ x, ρ.periodAction B (t x) Y`). -/
+/-- Transversal sum sends a {lean}`B`-trivialized cocycle of a finite-index subgroup $`U \le \Gamma`
+to a {lean}`B`-trivialized cocycle of {lean}`Γ` (with period
+$`\sum_{x} \operatorname{periodAction}(\rho, B, t(x), Y)`). -/
 theorem sum_lWord_mem_periodCocycles
     (ρ : Representation R Γ T) (U : Subgroup Γ) [Fintype (Γ ⧸ U)]
     (t : Γ ⧸ U → Γ) (ht : ∀ x : Γ ⧸ U, (QuotientGroup.mk (t x) : Γ ⧸ U) = x)

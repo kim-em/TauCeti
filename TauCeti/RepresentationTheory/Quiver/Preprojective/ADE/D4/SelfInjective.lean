@@ -7,71 +7,76 @@ module
 
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The preprojective algebra of `D₄` is Frobenius and self-injective
+# The preprojective algebra of $`D_4` is Frobenius and self-injective
 
-In the numbering of `CartanMatrix.D 4` the vertex `2` is trivalent and `0, 1, 3` are leaves. A walk
-in the doubled quiver is recorded as the list of its vertices, **latest vertex first**, so that
-prepending a vertex is left multiplication by an arrow in Tau Ceti's later-factor-first
-convention; `TauCeti.signlessWord` sends such a list to its class in the signless preprojective
-algebra `Π` of `D₄`.
+In the numbering of {lean}`CartanMatrix.D 4` the vertex $`2` is trivalent and $`0, 1, 3` are leaves.
+A walk in the doubled quiver is recorded as the list of its vertices, *latest vertex first*, so that
+prepending a vertex is left multiplication by an arrow in Tau Ceti's later-factor-first convention;
+{name}`TauCeti.signlessWord` sends such a list to its class in the signless preprojective algebra
+$`\Pi` of $`D_4`.
 
-This file exhibits an explicit basis of `Π` by `28` walk classes and a Frobenius functional on it.
-Order the leaves cyclically as `0 → 3 → 1 → 0`. A closed walk of length four visits two leaves, in
-order, and the functional `TauCeti.signlessPreprojectiveD4FrobeniusFunctional` takes its class to
-`1` if the second leaf follows the first in this cyclic order, to `-1` if it precedes it, and to
-`0` if the two leaves agree; it vanishes on walks of every other length. On the path algebra this
-functional kills every product `a ρ_v b` with a signless relator `ρ_v`, so it descends to `Π`.
+This file exhibits an explicit basis of $`\Pi` by $`28` walk classes and a Frobenius functional on
+it. Order the leaves cyclically as $`0 \to 3 \to 1 \to 0`. A closed walk of length four visits two
+leaves, in order, and the functional {forward}`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`
+takes its class to $`1` if the second leaf follows the first in this cyclic order, to $`-1` if it
+precedes it, and to $`0` if the two leaves agree; it vanishes on walks of every other length. On the
+path algebra this functional kills every product $`a \rho_v b` with a signless relator $`\rho_v`, so
+it descends to $`\Pi`.
 
 The basis consists of the vertex idempotents, the six arrows, eight paths of length two, six paths
 of length three and one closed path of length four at each vertex. Every path class reduces to a
-combination of these by the leaf relations `l → 2 → l = 0` and the relation
-`∑_l (2 → l → 2) = 0` at the trivalent vertex, together with the vanishing of paths of length five
-from `TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.Basic`. The Gram matrix of
-`(x, y) ↦ φ (x * y)` on the basis is a signed permutation matrix, which proves at once that the
-`28` classes are linearly independent and that `φ` is a Frobenius functional, over every
-commutative ring. Hence the signless algebra of `D₄` has dimension `28` and, over every field,
-characteristic two included, it is left and right self-injective. Since `D₄` is bipartite, its
-signless algebra is the preprojective algebra of each orientation of `D₄` up to a sign rescaling
-of the arrows, so these preprojective algebras are self-injective as well.
+combination of these by the leaf relations $`l \to 2 \to l = 0` and the relation
+$`\sum_l (2 \to l \to 2) = 0` at the trivalent vertex, together with the vanishing of paths of
+length five from {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.Basic`. The Gram
+matrix of $`(x, y) \mapsto \varphi(x \cdot y)` on the basis is a signed permutation matrix, which
+proves at once that the $`28` classes are linearly independent and that $`\varphi` is a Frobenius
+functional, over every commutative ring. Hence the signless algebra of $`D_4` has dimension $`28`
+and, over every field, characteristic two included, it is left and right self-injective. Since
+$`D_4` is bipartite, its signless algebra is the preprojective algebra of each orientation of $`D_4`
+up to a sign rescaling of the arrows, so these preprojective algebras are self-injective as well.
 
 ## Main definitions
 
-* `TauCeti.signlessPreprojectiveD4BasisWalks`: the `28` walks of the basis.
-* `TauCeti.signlessPreprojectiveD4Basis`: the basis of the signless algebra of `D₄` by their
-  classes.
-* `TauCeti.signlessPreprojectiveD4FrobeniusFunctional`: the Frobenius functional.
-* `TauCeti.signlessPreprojectiveD4LeafSign` and `TauCeti.signlessPreprojectiveD4SocleSign`: the
-  signs comparing two leaves, and the values of the functional on walks of length four.
+* {forward}`TauCeti.signlessPreprojectiveD4BasisWalks`: the $`28` walks of the basis.
+* {forward}`TauCeti.signlessPreprojectiveD4Basis`: the basis of the signless algebra of $`D_4` by
+  their classes.
+* {forward}`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`: the Frobenius functional.
+* {forward}`TauCeti.signlessPreprojectiveD4LeafSign` and
+  {forward}`TauCeti.signlessPreprojectiveD4SocleSign`: the signs comparing two leaves, and the
+  values of the functional on walks of length four.
 
 ## Main results
 
-* `TauCeti.finrank_signlessPreprojectiveAlgebra_D4`: the signless algebra of `D₄` has dimension
-  `28`.
-* `TauCeti.isFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional`: the functional is a
-  Frobenius functional.
-* `TauCeti.isSymmetricFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional`: the
-  functional is symmetric when `2 = 0`.
-* `TauCeti.moduleInjective_signlessPreprojectiveAlgebra_D4` and
-  `TauCeti.moduleInjective_op_signlessPreprojectiveAlgebra_D4`: the signless algebra of `D₄` is
-  left and right self-injective.
-* `TauCeti.moduleInjective_preprojectiveAlgebra_D4` and
-  `TauCeti.moduleInjective_op_preprojectiveAlgebra_D4`: the preprojective algebra of every
-  orientation of `D₄` is left and right self-injective.
+* {forward}`TauCeti.finrank_signlessPreprojectiveAlgebra_D4`: the signless algebra of $`D_4` has
+  dimension $`28`.
+* {forward}`TauCeti.isFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional`: the
+  functional is a Frobenius functional.
+* {forward}`TauCeti.isSymmetricFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional`: the
+  functional is symmetric when $`2 = 0`.
+* {forward}`TauCeti.moduleInjective_signlessPreprojectiveAlgebra_D4` and
+  {forward}`TauCeti.moduleInjective_op_signlessPreprojectiveAlgebra_D4`: the signless algebra of
+  $`D_4` is left and right self-injective.
+* {forward}`TauCeti.moduleInjective_preprojectiveAlgebra_D4` and
+  {forward}`TauCeti.moduleInjective_op_preprojectiveAlgebra_D4`: the preprojective algebra of every
+  orientation of $`D_4` is left and right self-injective.
 
 ## Implementation notes
 
 The finitely many combinatorial facts about walks — compatibility of the socle signs with the
 relations, the shape of the Gram matrix, and which one-step extensions of basis walks need a
-reduction — are checked by `decide` on lists of vertices. Only the reductions themselves are
-carried out in `Π`.
+reduction — are checked by {name}`decide` on lists of vertices. Only the reductions themselves are
+carried out in $`\Pi`.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective algebra and its local relations.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the Frobenius property of the
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the Frobenius property of the
   preprojective algebras of finite Dynkin type.
 -/
 
@@ -87,16 +92,17 @@ attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
 /-! ### Walks and their signs -/
 
-/-- The sign comparing two leaves `a, b` of `D₄` in the cyclic order `0 → 3 → 1 → 0`: it is `1`
-if `b` follows `a`, `-1` if `b` precedes `a`, and `0` if `a = b` or one of them is the trivalent
-vertex `2`. -/
+/-- The sign comparing two leaves $`a, b` of $`D_4` in the cyclic order $`0 \to 3 \to 1 \to 0`: it
+is $`1` if {lean}`b` follows {lean}`a`, $`-1` if {lean}`b` precedes {lean}`a`, and $`0` if $`a = b`
+or one of them is the trivalent vertex $`2`. -/
 def signlessPreprojectiveD4LeafSign (a b : Fin 4) : ℤ :=
   ![![0, -1, 0, 1], ![1, 0, 0, -1], ![0, 0, 0, 0], ![-1, 1, 0, 0]] a b
 
-/-- The **socle sign** of a list of five vertices of `D₄`, read as a walk of length four from its
-first vertex. A closed walk `a → 2 → b → 2 → a` from a leaf, or `2 → a → 2 → b → 2` from the
-trivalent vertex, visits the leaves `a` and then `b`, and its sign compares them in the cyclic
-order `0 → 3 → 1 → 0` of the leaves. Every other list has sign `0`. -/
+/-- The *socle sign* of a list of five vertices of $`D_4`, read as a walk of length four from its
+first vertex. A closed walk $`a \to 2 \to b \to 2 \to a` from a leaf, or
+$`2 \to a \to 2 \to b \to 2` from the trivalent vertex, visits the leaves $`a` and then $`b`, and
+its sign compares them in the cyclic order $`0 \to 3 \to 1 \to 0` of the leaves. Every other list
+has sign $`0`. -/
 def signlessPreprojectiveD4SocleSign : List (Fin 4) → ℤ
   | [x₀, x₁, x₂, x₃, x₄] =>
     if x₁ = 2 ∧ x₃ = 2 ∧ x₀ = x₄ then signlessPreprojectiveD4LeafSign x₀ x₂
@@ -118,38 +124,38 @@ theorem signlessPreprojectiveD4LeafSign_swap (a b : Fin 4) :
   revert a b
   decide
 
-/-- A leaf compared with itself has sign `0`. -/
+/-- A leaf compared with itself has sign $`0`. -/
 @[simp]
 theorem signlessPreprojectiveD4LeafSign_self (a : Fin 4) :
     signlessPreprojectiveD4LeafSign a a = 0 := by
   revert a
   decide
 
-/-- The trivalent vertex `2` has sign `0` against every vertex. -/
+/-- The trivalent vertex $`2` has sign $`0` against every vertex. -/
 @[simp]
 theorem signlessPreprojectiveD4LeafSign_two_left (b : Fin 4) :
     signlessPreprojectiveD4LeafSign 2 b = 0 := by
   revert b
   decide
 
-/-- Every vertex has sign `0` against the trivalent vertex `2`. -/
+/-- Every vertex has sign $`0` against the trivalent vertex $`2`. -/
 @[simp]
 theorem signlessPreprojectiveD4LeafSign_two_right (a : Fin 4) :
     signlessPreprojectiveD4LeafSign a 2 = 0 := by
   revert a
   decide
 
-/-- The leaf `1` follows the leaf `3` in the cyclic order. -/
+/-- The leaf $`1` follows the leaf $`3` in the cyclic order. -/
 @[simp]
 theorem signlessPreprojectiveD4LeafSign_three_one : signlessPreprojectiveD4LeafSign 3 1 = 1 := by
   decide
 
-/-- The leaf `0` follows the leaf `1` in the cyclic order. -/
+/-- The leaf $`0` follows the leaf $`1` in the cyclic order. -/
 @[simp]
 theorem signlessPreprojectiveD4LeafSign_one_zero : signlessPreprojectiveD4LeafSign 1 0 = 1 := by
   decide
 
-/-- The leaf `3` follows the leaf `0` in the cyclic order. -/
+/-- The leaf $`3` follows the leaf $`0` in the cyclic order. -/
 @[simp]
 theorem signlessPreprojectiveD4LeafSign_zero_three : signlessPreprojectiveD4LeafSign 0 3 = 1 := by
   decide
@@ -161,14 +167,14 @@ theorem signlessPreprojectiveD4SocleSign_five (x₀ x₁ x₂ x₃ x₄ : Fin 4)
       else if x₀ = 2 ∧ x₂ = 2 ∧ x₄ = 2 then signlessPreprojectiveD4LeafSign x₁ x₃ else 0 := by
   rw [signlessPreprojectiveD4SocleSign]
 
-/-- A closed walk `a → 2 → b → 2 → a` has the sign comparing `a` with `b`. -/
+/-- A closed walk $`a \to 2 \to b \to 2 \to a` has the sign comparing {lean}`a` with {lean}`b`. -/
 @[simp]
 theorem signlessPreprojectiveD4SocleSign_leaf (a b : Fin 4) :
     signlessPreprojectiveD4SocleSign [a, 2, b, 2, a] = signlessPreprojectiveD4LeafSign a b := by
   revert a b
   decide
 
-/-- A closed walk `2 → a → 2 → b → 2` has the sign comparing `a` with `b`. -/
+/-- A closed walk $`2 \to a \to 2 \to b \to 2` has the sign comparing {lean}`a` with {lean}`b`. -/
 @[simp]
 theorem signlessPreprojectiveD4SocleSign_trivalent (a b : Fin 4) :
     signlessPreprojectiveD4SocleSign [2, a, 2, b, 2] = signlessPreprojectiveD4LeafSign a b := by
@@ -176,7 +182,7 @@ theorem signlessPreprojectiveD4SocleSign_trivalent (a b : Fin 4) :
   decide
 
 /-- The socle signs are compatible with the signless relations: inserting the backtracks
-`i → w → i` at any position and summing over the neighbours `w` of `i` gives `0`. -/
+$`i \to w \to i` at any position and summing over the neighbours $`w` of {lean}`i` gives $`0`. -/
 private theorem sum_signlessPreprojectiveD4SocleSign_backtrack (Y X : List (Fin 4)) (i : Fin 4) :
     ∑ w ∈ Finset.univ.filter (zigzagD4Graph.Adj i),
       signlessPreprojectiveD4SocleSign (Y ++ i :: w :: i :: X) = 0 := by
@@ -199,7 +205,7 @@ local notation "W" => signlessWord k zigzagD4Graph
 
 /-! ### Walks of length five -/
 
-/-- **Walks of length at least five vanish** in the signless algebra of `D₄`. -/
+/-- *Walks of length at least five vanish* in the signless algebra of $`D_4`. -/
 theorem signlessWord_D4_eq_zero_of_six_le_length {l : List (Fin 4)}
     (hl : 6 ≤ l.length) : W l = 0 := by
   by_cases hw : l.IsChain zigzagD4Graph.Adj
@@ -218,8 +224,9 @@ theorem signlessWord_D4_eq_zero_of_six_le_length {l : List (Fin 4)}
 
 /-! ### The Frobenius functional -/
 
-/-- The socle-sign functional on the path algebra of the doubled `D₄` quiver, which reads a path
-through its vertex list. It descends to `TauCeti.signlessPreprojectiveD4FrobeniusFunctional`. -/
+/-- The socle-sign functional on the path algebra of the doubled $`D_4` quiver, which reads a path
+through its vertex list. It descends to
+{forward}`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`. -/
 private noncomputable def d4SocleFunctionalAux :
     pathAlgebra k (DoubledQuiver zigzagD4Graph) →ₗ[k] k :=
   liftLinear k fun x =>
@@ -298,10 +305,10 @@ private theorem d4SocleFunctionalAux_eq_zero {x : pathAlgebra k (DoubledQuiver z
   | left_absorb c x _ hx => intro a b; simpa only [mul_assoc] using hx (a * c) b
   | right_absorb c x _ hx => intro a b; simpa only [mul_assoc] using hx a (c * b)
 
-/-- **The Frobenius functional on the signless algebra of `D₄`.** It takes the class of a closed
-walk of length four to its socle sign `TauCeti.signlessPreprojectiveD4SocleSign`, comparing the
-two leaves it visits in the cyclic order `0 → 3 → 1 → 0`, and vanishes on the classes of all
-walks of other lengths. -/
+/-- *The Frobenius functional on the signless algebra of $`D_4`.* It takes the class of a closed
+walk of length four to its socle sign {name}`TauCeti.signlessPreprojectiveD4SocleSign`, comparing
+the two leaves it visits in the cyclic order $`0 \to 3 \to 1 \to 0`, and vanishes on the classes of
+all walks of other lengths. -/
 noncomputable def signlessPreprojectiveD4FrobeniusFunctional : Π →ₗ[k] k :=
   (LinearMap.ker (π).toLinearMap).liftQ (d4SocleFunctionalAux k)
       (fun _ hx =>
@@ -351,7 +358,7 @@ theorem signlessPreprojectiveD4FrobeniusFunctional_signlessWord (l : List (Fin 4
 
 /-! ### The basis walks and the Gram matrix -/
 
-/-- The `28` walks whose classes form a basis of the signless algebra of `D₄`, latest vertex
+/-- The $`28` walks whose classes form a basis of the signless algebra of $`D_4`, latest vertex
 first: the four vertices, the six arrows, six paths of length two between distinct leaves, two of
 the three backtracks at the trivalent vertex, six paths of length three and one closed path of
 length four at each vertex. -/
@@ -364,7 +371,7 @@ def signlessPreprojectiveD4BasisWalks : Finset (List (Fin 4)) :=
 local notation "T" => signlessPreprojectiveD4BasisWalks
 
 /-- The Gram matrix of the Frobenius pairing on the basis walks, computed combinatorially: the
-socle sign of the concatenated walk, or `0` if the two walks do not meet. -/
+socle sign of the concatenated walk, or $`0` if the two walks do not meet. -/
 private def d4Gram (s t : List (Fin 4)) : ℤ :=
   if s.getLast? = t.head? then signlessPreprojectiveD4SocleSign (s.dropLast ++ t).reverse else 0
 
@@ -437,7 +444,7 @@ private theorem eq_zero_of_forall_sum_d4Gram_mul {c : T → k}
   rw [Int.cast_mul, Int.cast_one] at hsq
   rw [← one_mul (c u), ← hsq, mul_assoc, h, mul_zero]
 
-/-- **The classes of the basis walks are linearly independent** over every commutative ring. -/
+/-- *The classes of the basis walks are linearly independent* over every commutative ring. -/
 theorem linearIndependent_signlessWord_D4 :
     LinearIndependent k (fun t : T => W t) := by
   rw [Fintype.linearIndependent_iff]
@@ -455,7 +462,7 @@ local notation "S" => Submodule.span k (Set.range fun t : T => W t)
 private theorem signlessArrow_d4_eq_zero {i j : Fin 4} (h : ¬ zigzagD4Graph.Adj i j) : A i j = 0 :=
   signlessArrow_eq_zero k fun _ _ h' => h (by simpa using h')
 
-/-- At a leaf `l` of `D₄` the signless relation kills the backtrack `l → 2 → l`. -/
+/-- At a leaf {lean}`l` of $`D_4` the signless relation kills the backtrack $`l \to 2 \to l`. -/
 private theorem signlessArrow_d4_mul_signlessArrow_d4_leaf {l : Fin 4} (hl : l ≠ 2) :
     A (2 : Fin 4) l * A l (2 : Fin 4) = 0 := by
   have hleaf : ∀ w : Fin 4, w ≠ 2 → ¬ zigzagD4Graph.Adj l w := by
@@ -464,8 +471,8 @@ private theorem signlessArrow_d4_mul_signlessArrow_d4_leaf {l : Fin 4} (hl : l �
   rw [← sum_signlessArrow_mul_signlessArrow k zigzagD4Graph l, Finset.sum_eq_single (2 : Fin 4)
     (fun w _ hw => by rw [signlessArrow_d4_eq_zero k (hleaf w hw), mul_zero]) (by simp)]
 
-/-- A walk whose latest steps form a leaf backtrack `l → 2 → l`, possibly followed by more
-steps, has class `0`. -/
+/-- A walk whose latest steps form a leaf backtrack $`l \to 2 \to l`, possibly followed by more
+steps, has class $`0`. -/
 private theorem signlessWord_D4_backtrack (X : List (Fin 4)) {l : Fin 4} (hl : l ≠ 2)
     (r : List (Fin 4)) : W (X ++ l :: 2 :: l :: r) = 0 := by
   induction X with
@@ -538,7 +545,7 @@ private def d4ReducedWalks : Finset (List (Fin 4)) :=
     [0, 2, 0, 2, 1], [3, 2, 3, 2, 0], [1, 2, 3, 2, 0], [2, 3, 2, 1, 2], [2, 0, 2, 3, 2]}
 
 /-- Extending a basis walk by one vertex gives a basis walk, a list which is not a walk, a walk of
-length five, or one of `d4ReducedWalks`. -/
+length five, or one of {name}`d4ReducedWalks`. -/
 private theorem cons_mem_signlessPreprojectiveD4BasisWalks_or :
     ∀ t ∈ T, ∀ j : Fin 4, j :: t ∈ T ∨ ¬ (j :: t).IsChain zigzagD4Graph.Adj ∨
       6 ≤ (j :: t).length ∨ j :: t ∈ d4ReducedWalks := by
@@ -600,7 +607,7 @@ private theorem signlessArrow_mul_mem_span (i j : Fin 4) {x : Π} (hx : x ∈ S)
   | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
   | smul c x _ hx => rw [mul_smul_comm]; exact Submodule.smul_mem _ c hx
 
-/-- **The classes of the basis walks span** the signless algebra of `D₄`. -/
+/-- *The classes of the basis walks span* the signless algebra of $`D_4`. -/
 theorem span_signlessWord_D4 : S = ⊤ := by
   have hpath (x : Quiver.TotalPath (DoubledQuiver zigzagD4Graph)) : π (ofPath x) ∈ S := by
     obtain ⟨a, b, p⟩ := x
@@ -621,7 +628,7 @@ theorem span_signlessWord_D4 : S = ⊤ := by
 
 /-! ### The basis and the Frobenius property -/
 
-/-- **The basis of the signless algebra of `D₄`** by the classes of the `28` basis walks, over
+/-- *The basis of the signless algebra of $`D_4`* by the classes of the $`28` basis walks, over
 every commutative ring. -/
 noncomputable def signlessPreprojectiveD4Basis : Module.Basis T k Π :=
   .mk (linearIndependent_signlessWord_D4 k) (span_signlessWord_D4 k).ge
@@ -631,13 +638,13 @@ noncomputable def signlessPreprojectiveD4Basis : Module.Basis T k Π :=
 theorem signlessPreprojectiveD4Basis_apply (t : T) : signlessPreprojectiveD4Basis k t = W t :=
   Module.Basis.mk_apply _ _ t
 
-/-- **The signless algebra of `D₄` has dimension `28`.** -/
+/-- *The signless algebra of $`D_4` has dimension $`28`.* -/
 theorem finrank_signlessPreprojectiveAlgebra_D4 [Nontrivial k] : Module.finrank k Π = 28 := by
   rw [Module.finrank_eq_card_basis (signlessPreprojectiveD4Basis k), Fintype.card_coe]
   rfl
 
-/-- **The signless algebra of `D₄` is Frobenius**: `(x, y) ↦ φ (x * y)` is nondegenerate on both
-sides, over every commutative ring. -/
+/-- *The signless algebra of $`D_4` is Frobenius*: $`(x, y) \mapsto \varphi(x \cdot y)` is
+nondegenerate on both sides, over every commutative ring. -/
 theorem isFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional :
     (φ).IsFrobeniusFunctional := by
   let b := signlessPreprojectiveD4Basis k
@@ -664,7 +671,7 @@ private theorem d4Gram_eq_or_neg :
     ∀ s ∈ T, ∀ t ∈ T, d4Gram s t = d4Gram t s ∨ d4Gram s t = -d4Gram t s := by
   decide
 
-/-- When `2 = 0`, the Frobenius functional of `D₄` is symmetric. In particular it can detect
+/-- When $`2 = 0`, the Frobenius functional of $`D_4` is symmetric. In particular it can detect
 nonzero classes modulo additive commutators. -/
 theorem isSymmetricFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional
     (h2 : (2 : k) = 0) : (φ).IsSymmetricFrobeniusFunctional := by
@@ -695,15 +702,15 @@ variable (k : Type*) [Field k]
 
 local notation "Π" => signlessPreprojectiveAlgebra k (DoubledQuiver zigzagD4Graph)
 
-/-- **The signless algebra of `D₄` is left self-injective** over every field. -/
+/-- *The signless algebra of $`D_4` is left self-injective* over every field. -/
 theorem moduleInjective_signlessPreprojectiveAlgebra_D4 : Module.Injective Π Π :=
   (isFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional k).moduleInjective_self
 
-/-- **The signless algebra of `D₄` is right self-injective** over every field. -/
+/-- *The signless algebra of $`D_4` is right self-injective* over every field. -/
 theorem moduleInjective_op_signlessPreprojectiveAlgebra_D4 : Module.Injective Πᵐᵒᵖ Π :=
   (isFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional k).moduleInjective_op_self
 
-/-! ### Every orientation of `D₄` -/
+/-! ### Every orientation of $`D_4` -/
 
 section Orientation
 
@@ -711,8 +718,8 @@ attribute [local instance] RingHomInvPair.of_ringEquiv
 
 variable (o : Orientation zigzagD4Graph)
 
-/-- The signless algebra of the bipartite `D₄` graph is the preprojective algebra of each of its
-orientations, through the sign rescaling read from the two-colouring of `D₄`. -/
+/-- The signless algebra of the bipartite $`D_4` graph is the preprojective algebra of each of its
+orientations, through the sign rescaling read from the two-colouring of $`D_4`. -/
 private noncomputable def d4SignlessEquivPreprojective :
     Π ≃ₐ[k] preprojectiveAlgebra k (OrientedQuiver zigzagD4Graph o) :=
   (orientationSignlessPreprojectiveAlgebraEquiv o k).trans
@@ -720,7 +727,7 @@ private noncomputable def d4SignlessEquivPreprojective :
       (c := fun i => zigzagD4Coloring ((OrientedQuiver.vertexEquiv _ o).symm i))
       fun _ _ a => zigzagD4Coloring.valid a.val)
 
-/-- **The preprojective algebra of every orientation of `D₄` is left self-injective** over every
+/-- *The preprojective algebra of every orientation of $`D_4` is left self-injective* over every
 field. -/
 theorem moduleInjective_preprojectiveAlgebra_D4 :
     Module.Injective (preprojectiveAlgebra k (OrientedQuiver zigzagD4Graph o))
@@ -729,7 +736,7 @@ theorem moduleInjective_preprojectiveAlgebra_D4 :
   .of_ringEquiv (d4SignlessEquivPreprojective k o).toRingEquiv
     (d4SignlessEquivPreprojective k o).toRingEquiv.toSemilinearEquiv
 
-/-- **The preprojective algebra of every orientation of `D₄` is right self-injective** over
+/-- *The preprojective algebra of every orientation of $`D_4` is right self-injective* over
 every field. -/
 theorem moduleInjective_op_preprojectiveAlgebra_D4 :
     Module.Injective (preprojectiveAlgebra k (OrientedQuiver zigzagD4Graph o))ᵐᵒᵖ

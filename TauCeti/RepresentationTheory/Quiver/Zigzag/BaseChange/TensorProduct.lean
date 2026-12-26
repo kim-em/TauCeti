@@ -8,13 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.BaseChange.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.BaseChange.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Tensor-product scalar extension of skew-zigzag algebras
 
-For a finite simple graph and a commutative-ring algebra `k → l`,
-scalar extension of the skew-zigzag relation quotient is the quotient over `l` with every
-backtrack ratio mapped along `algebraMap k l`. The comparison
-`l ⊗[k] Z_k(G,c) ≃ₐ[l] Z_l(G,c.map)` sends `a ⊗ x` to `a` times the existing coefficient map.
+For a finite simple graph and a commutative-ring algebra $`k \to l`, scalar extension of the
+skew-zigzag relation quotient is the quotient over $`l` with every backtrack ratio mapped along
+$`\operatorname{algebraMap}(k, l)`. The comparison
+$`l \otimes_k Z_k(G,c) \simeq_{\mathrm{Alg}_l} Z_l(G,\operatorname{map}(c))` (an isomorphism of
+$`l`-algebras) sends $`a \otimes x` to $`a` times the existing coefficient map.
 
 No flatness or injectivity assumption is imposed on the coefficient map, and no incident-edge
 choice appears in the comparison. At an isolated vertex the relation quotient has a single
@@ -23,7 +26,7 @@ exceptional dual-number factors at isolated vertices.
 
 ## References
 
-* C. Couture, *Skew-Zigzag Algebras*, Section 3, for the parameterized presentations and bases.
+* C. Couture, _Skew-Zigzag Algebras_, Section 3, for the parameterized presentations and bases.
 -/
 
 public section
@@ -61,8 +64,8 @@ private noncomputable def coefficientAlgHom :
     exact (skewZigzagBaseChange_algebraMap G (algebraMap k l) c a).trans
       (IsScalarTower.algebraMap_apply k l _ a).symm
 
-/-- The canonical scalar-extension comparison, sending `a ⊗ x` to `a` times the
-coefficient image of `x`. The parameter over `l` is obtained by mapping each ratio. -/
+/-- The canonical scalar-extension comparison, sending $`a \otimes x` to $`a` times the
+coefficient image of $`x`. The parameter over {lean}`l` is obtained by mapping each ratio. -/
 noncomputable def skewZigzagScalarExtension :
     l ⊗[k] skewZigzagQuotient k G c →ₐ[l]
       skewZigzagQuotient l G (c.map (algebraMap k l : k →* l)) :=

@@ -9,31 +9,33 @@ public import TauCeti.RepresentationTheory.Lie.EnvelopingExtension.Basic
 public import TauCeti.Algebra.Lie.NilpotentExtension
 public import TauCeti.Algebra.Lie.SemiDirect.AdNilpotent
 
+set_option doc.verso true
+
 /-!
 # Nilpotence of representations on enveloping quotients
 
 On a stable enveloping quotient that is Noetherian over the coefficient ring, the
-multiplication-plus-derivation action is nilpotent on an element `(s, h)` when every ideal
+multiplication-plus-derivation action is nilpotent on an element $`(s, h)` when every ideal
 element acts nilpotently by multiplication and the complementary quotient operator is
-nilpotent. Local nilpotence of `ψ(h)` suffices for the latter condition. The two summands
+nilpotent. Local nilpotence of $`\psi(h)` suffices for the latter condition. The two summands
 need not commute: the ideal summand is normalized by the complementary summand, so the
 nilpotent-extension lemma applies.
 
 For a nilpotent split Lie extension, nilpotence of its adjoint action supplies the condition
-on `ψ(h)`. Consequently every element of the extension acts nilpotently on any Noetherian
+on $`\psi(h)`. Consequently every element of the extension acts nilpotently on any Noetherian
 stable quotient where the images of the ideal's nilradical are nilpotent.
 When the ambient nilradical is contained in the embedded nilradical of the ideal, nilpotence
 control instead follows from the multiplication action alone, without a finiteness hypothesis
 on the quotient. When the quotient is finite dimensional over a field, these results give
 nilrepresentations of the extension.
 
-The argument combines `LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert_of_forall` with
+The argument combines {name}`LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert_of_forall` with
 the descended-derivation nilpotence theorem used by
-`TauCeti.isNilpotent_envelopingQuotientRep_inr`.
+{name}`TauCeti.isNilpotent_envelopingQuotientRep_inr`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   Proposition E.5, for nilpotence control in the split-extension construction.
 -/
 

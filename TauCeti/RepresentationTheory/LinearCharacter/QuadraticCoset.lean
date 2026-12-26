@@ -10,11 +10,13 @@ import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Algebra.Ring.CharZero
 import TauCeti.Data.Finset.Card
 
+set_option doc.verso true
+
 /-!
 # Character means on the complement of a quadratic kernel
 
 On the nonidentity coset of a nontrivial quadratic character's kernel, the trivial character
-has mean `1`, the quadratic character has mean `-1`, and every other linear character has
+has mean $`1`, the quadratic character has mean $`-1`, and every other linear character has
 mean zero. This is the projection onto the difference of the two Fourier coefficients that
 occurs when averaging main terms in Frobenius-restricted prime sums.
 -/
@@ -25,7 +27,7 @@ open scoped BigOperators
 
 namespace MonoidHom
 
-/-- A character whose square is trivial takes only the values `1` and `-1`. -/
+/-- A character whose square is trivial takes only the values $`1` and $`-1`. -/
 theorem apply_eq_one_or_eq_neg_one_of_mul_self_eq_one {G K : Type*} [Monoid G]
     [CommRing K] [IsDomain K] (q : G →* Kˣ) (hq : q * q = 1) (g : G) :
     q g = 1 ∨ q g = -1 := by
@@ -33,8 +35,8 @@ theorem apply_eq_one_or_eq_neg_one_of_mul_self_eq_one {G K : Type*} [Monoid G]
   simp only [mul_apply, Units.val_mul, one_apply, Units.val_one] at h
   exact (mul_self_eq_one_iff.mp h).imp Units.val_eq_one.mp Units.val_eq_neg_one.mp
 
-/-- Away from characteristic `2`, a character whose square is trivial is nontrivial at `g`
-exactly when its value there is `-1`. -/
+/-- Away from characteristic $`2`, a character whose square is trivial is nontrivial at {lean}`g`
+exactly when its value there is $`-1`. -/
 theorem apply_ne_one_iff_of_mul_self_eq_one {G K : Type*} [Monoid G] [CommRing K]
     [IsDomain K] [NeZero (2 : K)] (q : G →* Kˣ) (hq : q * q = 1) (g : G) :
     q g ≠ 1 ↔ (q g : K) = -1 := by
@@ -47,8 +49,8 @@ theorem apply_ne_one_iff_of_mul_self_eq_one {G K : Type*} [Monoid G] [CommRing K
     _ = 1 + -1 := by rw [← h']
     _ = 0 := add_neg_cancel 1
 
-/-- Left translation by an element `c` off the kernel of a character `q` whose square is trivial
-exchanges the kernel and its complement. -/
+/-- Left translation by an element {lean}`c` off the kernel of a character {lean}`q` whose square is
+trivial exchanges the kernel and its complement. -/
 theorem apply_ne_one_iff_apply_mul_eq_one {G K : Type*} [Monoid G] [CommRing K] [IsDomain K]
     (q : G →* Kˣ) (hq : q * q = 1) {c : G} (hc : q c ≠ 1) (g : G) :
     q g ≠ 1 ↔ q (c * g) = 1 := by
@@ -72,8 +74,8 @@ theorem two_mul_card_filter_apply_ne_one {G K : Type*} [Group G] [Fintype G] [Co
     fun g ↦ (decide_eq_decide.2
       (not_congr (q.apply_ne_one_iff_apply_mul_eq_one hq hc g)).symm).trans decide_not
 
-/-- The mean of a linear character off the kernel of a nontrivial quadratic character `q`.
-Only the trivial character and `q` have nonzero mean there. -/
+/-- The mean of a linear character off the kernel of a nontrivial quadratic character {lean}`q`.
+Only the trivial character and {lean}`q` have nonzero mean there. -/
 theorem expect_filter_apply_ne_one_apply_of_mul_self_eq_one {G K : Type*} [Group G] [Fintype G]
     [Field K] [CharZero K] (q χ : G →* Kˣ) [DecidablePred fun g ↦ q g ≠ 1]
     [Decidable (χ = 1)] [Decidable (χ = q)] (hq : q * q = 1) (hq₁ : q ≠ 1) :

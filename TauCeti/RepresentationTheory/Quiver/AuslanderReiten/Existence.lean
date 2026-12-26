@@ -13,6 +13,8 @@ import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Quiver
 import TauCeti.RepresentationTheory.Quiver.Representation.KrullSchmidt
 import TauCeti.RepresentationTheory.Quiver.Representation.Minimal
 
+set_option doc.verso true
+
 /-!
 # Right almost-split morphisms for quivers of finite representation type
 
@@ -28,7 +30,7 @@ file does not construct a kernel or an almost-split sequence.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, V.1.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, V.1.
 -/
 
 public section

@@ -10,78 +10,91 @@ public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.Algebra.MonoidAlgebra.Conjugation
 public import TauCeti.RepresentationTheory.Character.Twist
 import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarizations of representations of an index-two pair
 
-Let `G` be a normal subgroup of a group `H` and `c ∈ H` (in the applications `c` has order two,
-`H = G ⋊ {1, c}` and `c` is a complex conjugation, `G` and `H` being the absolute Galois groups of
-a CM field and of its maximal totally real subfield). For a representation `ρ` of `G` write
-`ρᶜ(g) = ρ(c g c⁻¹)`. Given a character `ψ : H → Aˣ`, Skinner and Urban call a nondegenerate
-bilinear form `Φ` on the space of `ρ` a **`ψ`-polarization** of `ρ` if
-`Φ(ρ(g) v, w) = ψ(g) Φ(v, ρᶜ(g⁻¹) w)` for all `g ∈ G`. Equivalently, `w ↦ Φ(-, w)` intertwines
-`ρᶜ` with the twist `ψ ⊗ ρ^∨` of the dual representation, so a polarization realizes
-`ρᶜ ≅ ψ ⊗ ρ^∨` when `Φ` is perfect.
+Let $`G` be a normal subgroup of a group $`H` and $`c \in H` (in the applications $`c` has order
+two, $`H = G \rtimes \{1, c\}` and $`c` is a complex conjugation, $`G` and $`H` being the absolute
+Galois groups of a CM field and of its maximal totally real subfield). For a representation $`\rho`
+of $`G` write $`\rho^c(g) = \rho(c g c^{-1})`. Given a character $`\psi : H \to A^x`, Skinner and
+Urban call a nondegenerate bilinear form $`\Phi` on the space of $`\rho` a *$`\psi`-polarization* of
+$`\rho` if $`\Phi(\rho(g) v, w) = \psi(g) \Phi(v, \rho^c(g^{-1}) w)` for all $`g \in G`.
+Equivalently, $`w \mapsto \Phi(-, w)` intertwines $`\rho^c` with the twist $`\psi \otimes \rho^\vee`
+of the dual representation, so a polarization realizes $`\rho^c \cong \psi \otimes \rho^\vee` when
+$`\Phi` is perfect.
 
 This file proves the basic facts about polarizations used to set up Skinner–Urban's lattice
 construction of Galois extensions:
 
-* when `c * c = 1` the transpose `Φᵗ` of a `ψ`-polarization is again a `ψ`-polarization;
-* if every endomorphism commuting with `ρ` is a scalar (for instance `ρ` absolutely irreducible),
-  every bilinear form whose right map intertwines `ρᶜ` with `ψ ⊗ ρ^∨` is a scalar multiple of a
-  given perfect polarization `Φ`. In particular `Φᵗ = a Φ` with `a * a = 1`, so `Φᵗ = ±Φ` over a
-  domain, and whether `Φᵗ = -ψ(c) Φ` holds (the compatibility of `ψ` with `Φ`) does not depend on
-  the choice of the perfect polarization `Φ`;
-* the polarization identity extends to the group algebra: with the anti-automorphism `x ↦ x*` of
-  `A[G]` given by `g* = c g⁻¹ c⁻¹` (an involution when `c * c = 1`) and the twist `ρ* = ψ⁻¹ ⊗ ρ`,
-  one has `Φ(ρ(x) v, w) = Φ(v, ρ*(x*) w)`.
+* when $`c \cdot c = 1` the transpose $`\Phi^t` of a $`\psi`-polarization is again a
+  $`\psi`-polarization;
+* if every endomorphism commuting with $`\rho` is a scalar (for instance $`\rho` absolutely
+  irreducible), every bilinear form whose right map intertwines $`\rho^c` with
+  $`\psi \otimes \rho^\vee` is a scalar multiple of a given perfect polarization $`\Phi`. In
+  particular $`\Phi^t = a \Phi` with $`a \cdot a = 1`, so $`\Phi^t = \pm\Phi` over a domain, and
+  whether $`\Phi^t = -\psi(c) \Phi` holds (the compatibility of $`\psi` with $`\Phi`) does not
+  depend on the choice of the perfect polarization $`\Phi`;
+* the polarization identity extends to the group algebra: with the anti-automorphism
+  $`x \mapsto x^*` of $`A[G]` given by $`g^* = c g^{-1} c^{-1}` (an involution when
+  $`c \cdot c = 1`) and the twist $`\rho^* = \psi^{-1} \otimes \rho`, one has
+  $`\Phi(\rho(x) v, w) = \Phi(v, \rho^*(x^*) w)`.
 
-It also introduces the **companion character** `χ' = ν χ⁻ᶜ` of a character `χ` of `G` with
-respect to a character `ν` of `H`, the character paired with `χ` by a `ν`-polarization. When
-`c * c = 1`, taking the companion is an involution, and the form `(a, b), (a', b') ↦ a b' + ε b a'`
-is a `ν`-polarization of `χ ⊕ χ'` for every unit `ε`.
+It also introduces the *companion character* $`\chi' = \nu \chi^{-c}` of a character $`\chi` of $`G`
+with respect to a character $`\nu` of $`H`, the character paired with $`\chi` by a
+$`\nu`-polarization. When $`c \cdot c = 1`, taking the companion is an involution, and the form
+$`(a, b), (a', b') \mapsto a b' + \varepsilon b a'` is a $`\nu`-polarization of $`\chi \oplus \chi'`
+for every unit $`\varepsilon`.
 
 ## Conventions
 
-Skinner and Urban assume `c * c = 1` throughout and write `ρᶜ(g) = ρ(c g c)`. Here `ρᶜ` is
-precomposition with Mathlib's `MulAut.conjNormal c`, `g ↦ c g c⁻¹`, which agrees with theirs when
-`c * c = 1` and is an automorphism of `G` for every `c`; the hypothesis `c * c = 1` is added only
-where it is used. The hypothesis that every endomorphism commuting with `ρ` is a scalar is stated as
-surjectivity of `algebraMap A (IntertwiningMap ρ ρ)`; for an irreducible finite-dimensional
-representation over an algebraically closed field it is
-`Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed`. A polarization
-is *perfect* when its right map `V → V^∨` is surjective; over a field this holds for every
-nondegenerate form on a finite-dimensional space, by `LinearMap.BilinForm.toDual`.
+Skinner and Urban assume $`c \cdot c = 1` throughout and write $`\rho^c(g) = \rho(c g c)`. Here
+$`\rho^c` is precomposition with Mathlib's {name}`MulAut.conjNormal` $`c`, $`g \mapsto c g c^{-1}`,
+which agrees with theirs when $`c \cdot c = 1` and is an automorphism of $`G` for every $`c`; the
+hypothesis $`c \cdot c = 1` is added only where it is used. The hypothesis that every endomorphism
+commuting with $`\rho` is a scalar is stated as surjectivity of
+$`\operatorname{algebraMap}(A, \operatorname{IntertwiningMap}(\rho, \rho))`; for an irreducible
+finite-dimensional representation over an algebraically closed field it is
+{name}`Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed`. A
+polarization is _perfect_ when its right map $`V \to V^\vee` is surjective; over a field this holds
+for every nondegenerate form on a finite-dimensional space, by {name}`LinearMap.BilinForm.toDual`.
 
 ## Main definitions
 
-* `Representation.IsPolarization ρ c ψ Φ`: `Φ` is a `ψ`-polarization of `ρ`.
-* `TauCeti.companionCharacter c ν χ`: the companion character `χ' = ν χ⁻ᶜ`.
+* {forward}`Representation.IsPolarization` $`\rho` $`c` $`\psi` $`\Phi`:
+  $`\Phi` is a $`\psi`-polarization of $`\rho`.
+* {forward}`TauCeti.companionCharacter` $`c` $`\nu` $`\chi`:
+  the companion character $`\chi' = \nu \chi^{-c}`.
 
 ## Main results
 
-* `Representation.isPolarization_iff_isIntertwiningMap`: a polarization is a nondegenerate form
-  whose right map intertwines `ρᶜ` with `ψ ⊗ ρ^∨`.
-* `Representation.IsPolarization.flip`: the transpose of a polarization is a polarization.
-* `Representation.IsPolarization.smul` and `Representation.IsPolarization.congr`: unit multiples
-  of a polarization, and its transport along an equivalence of representations, are polarizations.
-* `Representation.IsPolarization.exists_eq_smul_of_isIntertwiningMap`: uniqueness of polarizations
-  up to a scalar.
-* `Representation.IsPolarization.exists_mul_self_eq_one_and_flip_eq_smul` and
-  `Representation.IsPolarization.flip_eq_or_flip_eq_neg`: the sign of a polarization.
-* `Representation.IsPolarization.flip_eq_neg_smul_iff`: compatibility of `ψ` with a polarization
-  does not depend on the polarization.
-* `Representation.IsPolarization.apply_asAlgebraHom_left`: the adjoint identity
-  `Φ(ρ(x) v, w) = Φ(v, ρ*(x*) w)` on the group algebra.
-* `TauCeti.companionCharacter_companionCharacter`: the companion of the companion is `χ`.
-* `Representation.isPolarization_prod_companionCharacter`: the line of `χ` and the line of its
-  companion are paired by a `ν`-polarization.
+* {forward}`Representation.isPolarization_iff_isIntertwiningMap`: a polarization is a nondegenerate
+  form whose right map intertwines $`\rho^c` with $`\psi \otimes \rho^\vee`.
+* {forward}`Representation.IsPolarization.flip`: the transpose of a polarization is a polarization.
+* {forward}`Representation.IsPolarization.smul` and {forward}`Representation.IsPolarization.congr`:
+  unit multiples of a polarization, and its transport along an equivalence of representations, are
+  polarizations.
+* {forward}`Representation.IsPolarization.exists_eq_smul_of_isIntertwiningMap`: uniqueness of
+  polarizations up to a scalar.
+* {forward}`Representation.IsPolarization.exists_mul_self_eq_one_and_flip_eq_smul` and
+  {forward}`Representation.IsPolarization.flip_eq_or_flip_eq_neg`: the sign of a polarization.
+* {forward}`Representation.IsPolarization.flip_eq_neg_smul_iff`: compatibility of $`\psi` with a
+  polarization does not depend on the polarization.
+* {forward}`Representation.IsPolarization.apply_asAlgebraHom_left`: the adjoint identity
+  $`\Phi(\rho(x) v, w) = \Phi(v, \rho^*(x^*) w)` on the group algebra.
+* {forward}`TauCeti.companionCharacter_companionCharacter`: the companion of the companion is
+  $`\chi`.
+* {forward}`Representation.isPolarization_prod_companionCharacter`: the line of $`\chi` and the line
+  of its companion are paired by a $`\nu`-polarization.
 
 ## References
 
-* C. Skinner, E. Urban, *The Iwasawa main conjectures for GL₂*, Invent. Math. 195 (2014),
-  §4.2.2 (polarizations), §4.2.3 (the character `χ' = ν χ⁻ᶜ`) and §4.2.4 (the pairing `Φ` and the
-  involution `x ↦ x*`).
+* C. Skinner, E. Urban, _The Iwasawa main conjectures for GL₂_, Invent. Math. 195 (2014), §4.2.2
+  (polarizations), §4.2.3 (the character $`\chi' = \nu \chi^{-c}`) and §4.2.4 (the pairing $`\Phi`
+  and the involution $`x \mapsto x^*`).
 -/
 
 public section
@@ -94,9 +107,9 @@ section Companion
 
 variable {H M : Type*} [Group H] [CommGroup M] {G : Subgroup H} [G.Normal]
 
-/-- The **companion character** `χ' = ν χ⁻ᶜ` of a character `χ` of the normal subgroup `G` of `H`
-with respect to a character `ν` of `H` and an element `c ∈ H`:
-`χ'(g) = ν(g) χ(c g c⁻¹)⁻¹` (Skinner–Urban, §4.2.3(2)). -/
+/-- The *companion character* $`\chi' = \nu \chi^{-c}` of a character {lean}`χ` of the normal
+subgroup {lean}`G` of {lean}`H` with respect to a character {lean}`ν` of {lean}`H` and an element
+$`c \in H`: $`\chi'(g) = \nu(g) \chi(c g c^{-1})^{-1}` (Skinner–Urban, §4.2.3(2)). -/
 def companionCharacter (c : H) (ν : H →* M) (χ : G →* M) : G →* M :=
   ν.comp G.subtype * (χ.comp (MulAut.conjNormal c).toMonoidHom)⁻¹
 
@@ -107,20 +120,22 @@ theorem companionCharacter_apply (g : G) :
     companionCharacter c ν χ g = ν g * (χ (MulAut.conjNormal c g))⁻¹ :=
   (rfl)
 
-/-- The defining relation of the companion character: `χ'(g) χ(c g c⁻¹) = ν(g)`. -/
+/-- The defining relation of the companion character: $`\chi'(g) \chi(c g c^{-1}) = \nu(g)`. -/
 theorem companionCharacter_mul_apply_conjNormal (g : G) :
     companionCharacter c ν χ g * χ (MulAut.conjNormal c g) = ν g := by
   simp
 
-/-- The companion character is the unique character `χ'` with `χ'(g) χ(c g c⁻¹) = ν(g)`. -/
+/-- The companion character is the unique character {lean}`χ'` with
+$`\chi'(g) \chi(c g c^{-1}) = \nu(g)`. -/
 theorem companionCharacter_eq_iff {χ' : G →* M} :
     companionCharacter c ν χ = χ' ↔ ∀ g, χ' g * χ (MulAut.conjNormal c g) = ν g := by
   refine ⟨fun h g ↦ h ▸ companionCharacter_mul_apply_conjNormal c ν χ g, fun h ↦ ?_⟩
   ext g
   rw [companionCharacter_apply, ← h g, mul_inv_cancel_right]
 
-/-- Taking the companion commutes with a change of coefficients `φ : M →* N`, such as reduction
-modulo an ideal: the companion of `φ ∘ χ` with respect to `φ ∘ ν` is `φ ∘ χ'`. -/
+/-- Taking the companion commutes with a change of coefficients {lean}`φ : M →* N`, such as
+reduction modulo an ideal: the companion of $`\varphi \circ \chi` with respect to
+$`\varphi \circ \nu` is $`\varphi \circ \chi'`. -/
 @[simp]
 theorem companionCharacter_comp {N : Type*} [CommGroup N] (φ : M →* N) :
     φ.comp (companionCharacter c ν χ) = companionCharacter c (φ.comp ν) (φ.comp χ) := by
@@ -129,14 +144,15 @@ theorem companionCharacter_comp {N : Type*} [CommGroup N] (φ : M →* N) :
 
 variable {c}
 
-/-- When `c * c = 1`, the companion character evaluated at `c g c⁻¹` is `ν(g) χ(g)⁻¹`. -/
+/-- When $`c \cdot c = 1`, the companion character evaluated at $`c g c^{-1}` is
+$`\nu(g) \chi(g)^{-1}`. -/
 theorem companionCharacter_apply_conjNormal (hc : c * c = 1) (g : G) :
     companionCharacter c ν χ (MulAut.conjNormal c g) = ν g * (χ g)⁻¹ := by
   rw [companionCharacter_apply, MulAut.conjNormal_conjNormal_of_mul_self_eq_one hc]
   simp [mul_inv_cancel_comm]
 
-/-- **Taking the companion is an involution** when `c * c = 1`: the companion of `χ' = ν χ⁻ᶜ` is
-`χ`. -/
+/-- *Taking the companion is an involution* when $`c \cdot c = 1`: the companion of
+$`\chi' = \nu \chi^{-c}` is {lean}`χ`. -/
 @[simp]
 theorem companionCharacter_companionCharacter (hc : c * c = 1) :
     companionCharacter c ν (companionCharacter c ν χ) = χ := by
@@ -157,31 +173,34 @@ section CommSemiring
 variable {A H V : Type*} [CommSemiring A] [Group H] {G : Subgroup H} [G.Normal]
   [AddCommMonoid V] [Module A V]
 
-/-- A bilinear form `Φ` is a **`ψ`-polarization** of the representation `ρ` of the normal
-subgroup `G` of `H`, relative to `c ∈ H`, if it is nondegenerate and
-`Φ(ρ(g) v, w) = ψ(g) Φ(v, ρ(c g⁻¹ c⁻¹) w)` for all `g ∈ G` (Skinner–Urban, §4.2.2). -/
+/-- A bilinear form {lean}`Φ` is a *{lean}`ψ`-polarization* of the representation {lean}`ρ` of the
+normal subgroup {lean}`G` of {lean}`H`, relative to $`c \in H`, if it is nondegenerate and
+$`\Phi(\rho(g) v, w) = \psi(g) \Phi(v, \rho(c g^{-1} c^{-1}) w)` for all $`g \in G` (Skinner–Urban,
+§4.2.2). -/
 @[mk_iff]
 structure IsPolarization (ρ : Representation A G V) (c : H) (ψ : H →* Aˣ) (Φ : BilinForm A V) :
     Prop where
   /-- A polarization is nondegenerate. -/
   nondegenerate : Φ.Nondegenerate
-  /-- The polarization identity `Φ(ρ(g) v, w) = ψ(g) Φ(v, ρ(c g⁻¹ c⁻¹) w)`. -/
+  /-- The polarization identity $`\Phi(\rho(g) v, w) = \psi(g) \Phi(v, \rho(c g^{-1} c^{-1}) w)`. -/
   apply_left (g : G) (v w : V) :
     Φ (ρ g v) w = (ψ g : A) * Φ v (ρ (MulAut.conjNormal c g⁻¹) w)
 
 variable {ρ : Representation A G V} {c : H} {ψ : H →* Aˣ} {Φ : BilinForm A V}
 
 omit [G.Normal] in
-/-- The functional `ψ(g) · g(Φ(-, w))` of `ψ ⊗ ρ^∨` is `v ↦ ψ(g) Φ(ρ(g⁻¹) v, w)`. -/
+/-- The functional $`\psi(g) \cdot g(\Phi(-, w))` of $`\psi \otimes \rho^\vee` is
+$`v \mapsto \psi(g) \Phi(\rho(g^{-1}) v, w)`. -/
 private theorem charTwist_dual_flip_apply (g : G) (v w : V) :
     charTwist (ψ.comp G.subtype) ρ.dual g (Φ.flip w) v = (ψ g : A) * Φ (ρ g⁻¹ v) w := by
   simp only [charTwist_apply, LinearMap.smul_apply, dual_apply, Module.Dual.transpose_apply,
     LinearMap.coe_comp, Function.comp_apply, LinearMap.BilinForm.flip_apply, MonoidHom.comp_apply,
     Subgroup.coe_subtype, smul_eq_mul]
 
-/-- The right map `w ↦ Φ(-, w)` of a bilinear form intertwines `ρᶜ` with `ψ ⊗ ρ^∨` exactly when
-`Φ` satisfies the polarization identity `Φ(ρ(g) v, w) = ψ(g) Φ(v, ρ(c g⁻¹ c⁻¹) w)`. This holds
-for every bilinear form, not only for nondegenerate ones. -/
+/-- The right map $`w \mapsto \Phi(-, w)` of a bilinear form intertwines $`\rho^c` with
+$`\psi \otimes \rho^\vee` exactly when {lean}`Φ` satisfies the polarization identity
+$`\Phi(\rho(g) v, w) = \psi(g) \Phi(v, \rho(c g^{-1} c^{-1}) w)`. This holds for every bilinear
+form, not only for nondegenerate ones. -/
 theorem isIntertwiningMap_flip_conjNormal_charTwist_dual_iff :
     IsIntertwiningMap (ρ.comp (MulAut.conjNormal c).toMonoidHom)
         (charTwist (ψ.comp G.subtype) ρ.dual) Φ.flip ↔
@@ -196,9 +215,9 @@ theorem isIntertwiningMap_flip_conjNormal_charTwist_dual_iff :
       MulEquiv.coe_toMonoidHom, LinearMap.BilinForm.flip_apply]
     rw [h, inv_inv, InvMemClass.coe_inv, map_inv, Units.mul_inv_cancel_left]
 
-/-- **Polarizations as intertwining maps.** A bilinear form is a `ψ`-polarization of `ρ` exactly
-when it is nondegenerate and its right map `w ↦ Φ(-, w)` intertwines `ρᶜ` with the twist
-`ψ ⊗ ρ^∨` of the dual representation. -/
+/-- *Polarizations as intertwining maps.* A bilinear form is a {lean}`ψ`-polarization of {lean}`ρ`
+exactly when it is nondegenerate and its right map $`w \mapsto \Phi(-, w)` intertwines $`\rho^c`
+with the twist $`\psi \otimes \rho^\vee` of the dual representation. -/
 theorem isPolarization_iff_isIntertwiningMap :
     IsPolarization ρ c ψ Φ ↔ Φ.Nondegenerate ∧
       IsIntertwiningMap (ρ.comp (MulAut.conjNormal c).toMonoidHom)
@@ -207,13 +226,14 @@ theorem isPolarization_iff_isIntertwiningMap :
 
 namespace IsPolarization
 
-/-- The right map `w ↦ Φ(-, w)` of a `ψ`-polarization intertwines `ρᶜ` with `ψ ⊗ ρ^∨`. -/
+/-- The right map $`w \mapsto \Phi(-, w)` of a {lean}`ψ`-polarization intertwines $`\rho^c` with
+$`\psi \otimes \rho^\vee`. -/
 theorem isIntertwiningMap (h : IsPolarization ρ c ψ Φ) :
     IsIntertwiningMap (ρ.comp (MulAut.conjNormal c).toMonoidHom)
       (charTwist (ψ.comp G.subtype) ρ.dual) Φ.flip :=
   (isPolarization_iff_isIntertwiningMap.1 h).2
 
-/-- **The transpose of a polarization is a polarization** when `c * c = 1` (Skinner–Urban,
+/-- *The transpose of a polarization is a polarization* when $`c \cdot c = 1` (Skinner–Urban,
 §4.2.2). -/
 theorem flip (h : IsPolarization ρ c ψ Φ) (hc : c * c = 1) : IsPolarization ρ c ψ Φ.flip := by
   refine ⟨h.nondegenerate.flip, fun g v w ↦ ?_⟩
@@ -226,7 +246,7 @@ theorem flip (h : IsPolarization ρ c ψ Φ) (hc : c * c = 1) : IsPolarization �
   rw [LinearMap.BilinForm.flip_apply, LinearMap.BilinForm.flip_apply, key,
     Units.mul_inv_cancel_left]
 
-/-- A unit multiple of a `ψ`-polarization is a `ψ`-polarization. -/
+/-- A unit multiple of a {lean}`ψ`-polarization is a {lean}`ψ`-polarization. -/
 theorem smul (h : IsPolarization ρ c ψ Φ) {a : A} (ha : IsUnit a) :
     IsPolarization ρ c ψ (a • Φ) := by
   refine ⟨⟨fun v hv ↦ h.nondegenerate.1 v fun w ↦ ha.mul_right_eq_zero.1 (by simpa using hv w),
@@ -234,8 +254,9 @@ theorem smul (h : IsPolarization ρ c ψ Φ) {a : A} (ha : IsUnit a) :
     fun g v w ↦ ?_⟩
   simp [h.apply_left, mul_left_comm]
 
-/-- **Transport of polarizations along an equivalence of representations.** If `e : ρ ≃ ρ'`, then
-`Φ(e⁻¹ -, e⁻¹ -)` is a `ψ`-polarization of `ρ'` whenever `Φ` is a `ψ`-polarization of `ρ`. -/
+/-- *Transport of polarizations along an equivalence of representations.* If
+$`e : \rho \simeq \rho'`, then $`\Phi(e^{-1} -, e^{-1} -)` is a {lean}`ψ`-polarization of {lean}`ρ'`
+whenever {lean}`Φ` is a {lean}`ψ`-polarization of {lean}`ρ`. -/
 theorem congr {W : Type*} [AddCommMonoid W] [Module A W] {ρ' : Representation A G W}
     (h : IsPolarization ρ c ψ Φ) (e : Equiv ρ ρ') :
     IsPolarization ρ' c ψ (LinearMap.BilinForm.congr e.toLinearEquiv Φ) := by
@@ -244,10 +265,11 @@ theorem congr {W : Type*} [AddCommMonoid W] [Module A W] {ρ' : Representation A
     e.symm.toIntertwiningMap.isIntertwining
   simp only [LinearMap.BilinForm.congr_apply, Equiv.coe_symm, he, h.apply_left]
 
-/-- **The adjoint identity on the group algebra** (Skinner–Urban, §4.2.4). For a `ψ`-polarization
-`Φ` of `ρ`, every `x ∈ A[G]` satisfies `Φ(ρ(x) v, w) = Φ(v, ρ*(x*) w)`, where `x ↦ x*` is the
-linear extension of `g ↦ c g⁻¹ c⁻¹` (the antipode followed by conjugation by `c`) and
-`ρ* = ψ⁻¹ ⊗ ρ` is the twist of `ρ` by `ψ⁻¹`. -/
+/-- *The adjoint identity on the group algebra* (Skinner–Urban, §4.2.4). For a
+{lean}`ψ`-polarization {lean}`Φ` of {lean}`ρ`, every $`x \in A[G]` satisfies
+$`\Phi(\rho(x) v, w) = \Phi(v, \rho^*(x^*) w)`, where $`x \mapsto x^*` is the linear extension of
+$`g \mapsto c g^{-1} c^{-1}` (the antipode followed by conjugation by {lean}`c`) and
+$`\rho^* = \psi^{-1} \otimes \rho` is the twist of {lean}`ρ` by $`\psi^{-1}`. -/
 theorem apply_asAlgebraHom_left (h : IsPolarization ρ c ψ Φ) (x : MonoidAlgebra A G)
     (v w : V) :
     Φ (ρ.asAlgebraHom x v) w =
@@ -274,10 +296,11 @@ variable {A H V : Type*} [CommRing A] [Group H] {G : Subgroup H} [G.Normal]
 
 namespace IsPolarization
 
-/-- **Uniqueness of polarizations up to a scalar.** Suppose every endomorphism of `V` commuting
-with `ρ` is a scalar, and `Φ` is a `ψ`-polarization of `ρ` whose right map `V → V^∨` is
-surjective. Then every bilinear form `Φ'` whose right map intertwines `ρᶜ` with `ψ ⊗ ρ^∨` is a
-scalar multiple of `Φ` (Skinner–Urban, §4.2.2). -/
+/-- *Uniqueness of polarizations up to a scalar.* Suppose every endomorphism of {lean}`V` commuting
+with {lean}`ρ` is a scalar, and {lean}`Φ` is a {lean}`ψ`-polarization of {lean}`ρ` whose right map
+$`V \to V^\vee` is surjective. Then every bilinear form {lean}`Φ'` whose right map intertwines
+$`\rho^c` with $`\psi \otimes \rho^\vee` is a scalar multiple of {lean}`Φ` (Skinner–Urban, §4.2.2).
+-/
 theorem exists_eq_smul_of_isIntertwiningMap (h : IsPolarization ρ c ψ Φ)
     (hΦ : Function.Surjective Φ.flip)
     (hρ : Function.Surjective (algebraMap A (IntertwiningMap ρ ρ))) {Φ' : BilinForm A V}
@@ -306,9 +329,10 @@ theorem exists_eq_smul_of_isIntertwiningMap (h : IsPolarization ρ c ψ Φ)
     smul_eq_mul] at this
   simp [← this]
 
-/-- **The sign of a polarization.** If every endomorphism commuting with `ρ` is a scalar and `Φ` is
-a perfect `ψ`-polarization of `ρ` on a nonzero free module, with `c * c = 1`, then `Φᵗ = a Φ` for
-a scalar `a` with `a * a = 1` (Skinner–Urban, §4.2.2). -/
+/-- *The sign of a polarization.* If every endomorphism commuting with {lean}`ρ` is a scalar and
+{lean}`Φ` is a perfect {lean}`ψ`-polarization of {lean}`ρ` on a nonzero free module, with
+$`c \cdot c = 1`, then $`\Phi^t = a \Phi` for a scalar $`a` with $`a \cdot a = 1` (Skinner–Urban,
+§4.2.2). -/
 theorem exists_mul_self_eq_one_and_flip_eq_smul [Module.Free A V] [Nontrivial V]
     (h : IsPolarization ρ c ψ Φ) (hc : c * c = 1) (hΦ : Function.Surjective Φ.flip)
     (hρ : Function.Surjective (algebraMap A (IntertwiningMap ρ ρ))) :
@@ -331,9 +355,10 @@ theorem exists_mul_self_eq_one_and_flip_eq_smul [Module.Free A V] [Nontrivial V]
     Finsupp.single_eq_same, mul_one] at this
   exact this.symm
 
-/-- **Polarizations are symmetric or skew-symmetric.** Over a domain, if every endomorphism
-commuting with `ρ` is a scalar and `Φ` is a perfect `ψ`-polarization of `ρ` on a nonzero free
-module, with `c * c = 1`, then `Φᵗ = Φ` or `Φᵗ = -Φ` (Skinner–Urban, §4.2.2). -/
+/-- *Polarizations are symmetric or skew-symmetric.* Over a domain, if every endomorphism commuting
+with {lean}`ρ` is a scalar and {lean}`Φ` is a perfect {lean}`ψ`-polarization of {lean}`ρ` on a
+nonzero free module, with $`c \cdot c = 1`, then $`\Phi^t = \Phi` or $`\Phi^t = -\Phi`
+(Skinner–Urban, §4.2.2). -/
 theorem flip_eq_or_flip_eq_neg [IsDomain A] [Module.Free A V] [Nontrivial V]
     (h : IsPolarization ρ c ψ Φ) (hc : c * c = 1) (hΦ : Function.Surjective Φ.flip)
     (hρ : Function.Surjective (algebraMap A (IntertwiningMap ρ ρ))) :
@@ -343,10 +368,10 @@ theorem flip_eq_or_flip_eq_neg [IsDomain A] [Module.Free A V] [Nontrivial V]
   · exact Or.inl (by rwa [one_smul] at hflip)
   · exact Or.inr (hflip.trans (neg_one_smul A Φ))
 
-/-- **Compatibility does not depend on the polarization.** If every endomorphism commuting with
-`ρ` is a scalar, then for two perfect `ψ`-polarizations `Φ` and `Φ'` of `ρ`, `ψ` is compatible
-with `Φ`, in the sense that `Φᵗ = -ψ(c) Φ`, exactly when it is compatible with `Φ'`
-(Skinner–Urban, §4.2.2). -/
+/-- *Compatibility does not depend on the polarization.* If every endomorphism commuting with
+{lean}`ρ` is a scalar, then for two perfect {lean}`ψ`-polarizations {lean}`Φ` and {lean}`Φ'` of
+{lean}`ρ`, {lean}`ψ` is compatible with {lean}`Φ`, in the sense that $`\Phi^t = -\psi(c) \Phi`,
+exactly when it is compatible with {lean}`Φ'` (Skinner–Urban, §4.2.2). -/
 theorem flip_eq_neg_smul_iff (h : IsPolarization ρ c ψ Φ) (hΦ : Function.Surjective Φ.flip)
     {Φ' : BilinForm A V} (h' : IsPolarization ρ c ψ Φ') (hΦ' : Function.Surjective Φ'.flip)
     (hρ : Function.Surjective (algebraMap A (IntertwiningMap ρ ρ))) :
@@ -364,10 +389,10 @@ theorem flip_eq_neg_smul_iff (h : IsPolarization ρ c ψ Φ) (hΦ : Function.Sur
 
 end IsPolarization
 
-/-- **The lines of a character and of its companion are paired by a polarization.** For a unit
-`ε`, the form `(a, b), (a', b') ↦ a b' + ε b a'` on `A × A` is a `ν`-polarization of the sum
-`χ ⊕ χ'` of the line of a character `χ` and the line of its companion `χ' = ν χ⁻ᶜ`, when
-`c * c = 1`. -/
+/-- *The lines of a character and of its companion are paired by a polarization.* For a unit
+{lean}`ε`, the form $`(a, b), (a', b') \mapsto a b' + \varepsilon b a'` on $`A \times A` is a
+{lean}`ν`-polarization of the sum $`\chi \oplus \chi'` of the line of a character {lean}`χ` and the
+line of its companion $`\chi' = \nu \chi^{-c}`, when $`c \cdot c = 1`. -/
 theorem isPolarization_prod_companionCharacter (hc : c * c = 1) (ν : H →* Aˣ) (χ : G →* Aˣ)
     {ε : A} (hε : IsUnit ε) :
     IsPolarization ((ofLinearCharacter χ).prod (ofLinearCharacter (companionCharacter c ν χ))) c ν

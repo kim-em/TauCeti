@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every positive root of a positive definite Tits form is a reflection of a simple root
 
-Let `Q` be a finite quiver whose Tits form is positive definite. A **positive root** is a nonzero
-`d : Q → ℤ` with `0 ≤ d` and `titsForm Q d = 1`; the dimension vector of a finite-dimensional
-indecomposable representation is one, by
-`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`. This file proves the root-lattice statement
-that every positive root is carried to a **simple** root `αⱼ = Pi.single j 1` by finitely many
-simple reflections read along a repetition-free word running over all the vertices. Equivalently,
-every positive root lies in the Weyl orbit of a simple one.
+Let $`Q` be a finite quiver whose Tits form is positive definite. A *positive root* is a nonzero
+$`d : Q \to \mathbb{Z}` with $`0 \le d` and $`\operatorname{titsForm}(Q, d) = 1`; the dimension
+vector of a finite-dimensional indecomposable representation is one, by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Root")}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`.
+This file proves the root-lattice statement that every positive root is carried to a *simple* root
+$`\alpha_j`, i.e. {forward_lean (ns := TauCeti)}`(Pi.single j 1 : ℕ → ℤ)` by finitely many simple
+reflections read along a repetition-free word running over all the vertices. Equivalently, every
+positive root lies in the Weyl orbit of a simple one.
 
 This is a prerequisite for the reflection induction in Gabriel's theorem. The reduction records
 that every intermediate vector remains nonnegative, so the reverse word can be transported through
@@ -26,19 +30,19 @@ sink-admissible ordering.
 
 ## Main results
 
-* `TauCeti.vertexPreReflection_apply_self_neg_iff_eq_single`: **a positive root is simple exactly
-  when the reflection at that vertex makes its coordinate there negative.**
-* `TauCeti.exists_vertexPreReflectionList_take_apply_eq_single_and_nonneg`: some number of full
-  passes of the reflection product followed by an initial segment of the word carries a positive
-  root to the simple root at the next vertex of the word, without leaving the nonnegative cone
-  before reaching that root.
-* `TauCeti.titsForm_eq_one_iff_exists_vertexPreReflectionList_single`: consequently the positive
-  roots are exactly the nonnegative reflection images of the simple roots.
+* {forward}`TauCeti.vertexPreReflection_apply_self_neg_iff_eq_single`: *a positive root is simple
+  exactly when the reflection at that vertex makes its coordinate there negative.*
+* {forward}`TauCeti.exists_vertexPreReflectionList_take_apply_eq_single_and_nonneg`: some number of
+  full passes of the reflection product followed by an initial segment of the word carries a
+  positive root to the simple root at the next vertex of the word, without leaving the nonnegative
+  cone before reaching that root.
+* {forward}`TauCeti.titsForm_eq_one_iff_exists_vertexPreReflectionList_single`: consequently the
+  positive roots are exactly the nonnegative reflection images of the simple roots.
 
 ## References
 
-Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and Assem--Simson--
-Skowroński, *Elements of the Representation Theory of Associative Algebras* I, VII.5.
+Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Assem--Simson--
+Skowroński, _Elements of the Representation Theory of Associative Algebras_ I, VII.5.
 -/
 
 public section
@@ -51,9 +55,9 @@ variable (Q : Type u) [Quiver.{v} Q] [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)
 
 /-! ### One reflection detects the simple roots -/
 
-/-- **A single reflection turns a positive root negative exactly at a simple root.** For a
-positive definite Tits form and a nonnegative `d` with `q(d) = 1`, the coordinate of `sᵢ d` at `i`
-is negative precisely when `d` is the simple dimension vector `αᵢ`.
+/-- *A single reflection turns a positive root negative exactly at a simple root.* For a positive
+definite Tits form and a nonnegative {lean}`d` with $`q(d) = 1`, the coordinate of $`s_i d` at
+{lean}`i` is negative precisely when {lean}`d` is the simple dimension vector $`\alpha_i`.
 
 Thus a positive root can leave the positive cone under a simple reflection only when it is the
 corresponding simple root. -/
@@ -110,9 +114,9 @@ theorem vertexPreReflection_apply_self_neg_iff_eq_single (hpd : (titsForm Q).Pos
     rw [vertexPreReflection_single_self Q hloop]
     simp
 
-/-- **A simple reflection keeps a positive root nonnegative unless it is that simple root.** For
-a positive definite Tits form and a nonnegative `d` with `q(d) = 1`, the reflected vector `sᵢ d` is
-nonnegative precisely when `d` is not the simple dimension vector `αᵢ`. -/
+/-- *A simple reflection keeps a positive root nonnegative unless it is that simple root.* For a
+positive definite Tits form and a nonnegative {lean}`d` with $`q(d) = 1`, the reflected vector
+$`s_i d` is nonnegative precisely when {lean}`d` is not the simple dimension vector $`\alpha_i`. -/
 @[simp]
 theorem vertexPreReflection_nonneg_iff_ne_single (hpd : (titsForm Q).PosDef) {i : Q} {d : Q → ℤ}
     (hd : 0 ≤ d) (hroot : titsForm Q d = 1) :
@@ -125,11 +129,12 @@ theorem vertexPreReflection_nonneg_iff_ne_single (hpd : (titsForm Q).PosDef) {i 
 
 /-! ### Reduction of a positive root to a simple root -/
 
-/-- **The first initial segment of a word leaving the positive cone meets a simple root.** For a
-positive definite Tits form, let `x` be a nonnegative vector with `q(x) = 1` and let `l` be a word.
-If some initial segment of `l` carries `x` out of the nonnegative cone, then some initial segment
-`l.take k`, followed in `l` by a vertex `j`, carries `x` to the simple root `αⱼ`, and every initial
-segment of length at most `k` keeps `x` nonnegative. -/
+/-- *The first initial segment of a word leaving the positive cone meets a simple root.* For a
+positive definite Tits form, let {lean}`x` be a nonnegative vector with $`q(x) = 1` and let
+{lean}`l` be a word. If some initial segment of {lean}`l` carries {lean}`x` out of the nonnegative
+cone, then some initial segment {name}`List.take` of $`l` with length $`k`, followed in {lean}`l` by
+a vertex $`j`, carries {lean}`x` to the simple root $`\alpha_j`, and every initial segment of length
+at most $`k` keeps {lean}`x` nonnegative. -/
 theorem exists_vertexPreReflectionList_take_apply_eq_single_of_not_nonneg
     (hpd : (titsForm Q).PosDef) {l : List Q} {x : Q → ℤ} (hx : 0 ≤ x) (hroot : titsForm Q x = 1)
     {m : ℕ} (hm : ¬0 ≤ vertexPreReflectionList Q (l.take m) x) :
@@ -158,10 +163,11 @@ theorem exists_vertexPreReflectionList_take_apply_eq_single_of_not_nonneg
     rw [titsForm_vertexPreReflectionList Q fun i _ ↦ isEmpty_hom_self_of_titsForm_posDef Q hpd i,
       hroot])).mpr hne
 
-/-- **Weyl-orbit reduction with nonnegative intermediate vectors.** For a quiver with positive
-definite Tits form and a repetition-free word `l` running over all the vertices, every positive
-root `d` is carried to a simple root by finitely many full passes of the reflection product
-followed by an initial segment of `l`: the simple root is the one at the vertex `l` reaches next.
+/-- *Weyl-orbit reduction with nonnegative intermediate vectors.* For a quiver with positive
+definite Tits form and a repetition-free word {lean}`l` running over all the vertices, every
+positive root {lean}`d` is carried to a simple root by finitely many full passes of the reflection
+product followed by an initial segment of {lean}`l`: the simple root is the one at the vertex
+{lean}`l` reaches next.
 
 Every intermediate vector in each earlier pass, and every intermediate vector up to the returned
 initial segment in the final pass, is nonnegative. This is the condition needed to reverse the word
@@ -169,8 +175,8 @@ using source reflection functors: none of the intermediate vectors asks for a re
 negative vertex dimension.
 
 No admissibility property of the word for successive reflected quivers is asserted. Reading the
-word backwards exhibits `d` in the Weyl orbit of a simple root, as recorded by
-`TauCeti.titsForm_eq_one_iff_exists_vertexPreReflectionList_single`. -/
+word backwards exhibits {lean}`d` in the Weyl orbit of a simple root, as recorded by
+{forward}`TauCeti.titsForm_eq_one_iff_exists_vertexPreReflectionList_single`. -/
 theorem exists_vertexPreReflectionList_take_apply_eq_single_and_nonneg (hpd : (titsForm Q).PosDef)
     {l : List Q} (hnd : l.Nodup) (hmem : ∀ i : Q, i ∈ l) {d : Q → ℤ}
     (hd : 0 ≤ d) (hroot : titsForm Q d = 1) :
@@ -207,13 +213,14 @@ theorem exists_vertexPreReflectionList_take_apply_eq_single_and_nonneg (hpd : (t
       hroot]) hm
   exact ⟨Nat.find hbad, k, j, hj, heq, fun p hp r _ ↦ hpasses p hp r, hnn⟩
 
-/-- **The positive roots are exactly the nonnegative reflection images of the simple roots.** For a
+/-- *The positive roots are exactly the nonnegative reflection images of the simple roots.* For a
 quiver with positive definite Tits form, a nonnegative dimension vector has Tits norm one if and
 only if it is obtained from a simple dimension vector by a product of simple reflections.
 
-Combined with `TauCeti.titsForm_dimVector_eq_one_of_indecomposable`, this places the dimension
-vector of every finite-dimensional indecomposable representation in the Weyl orbit of a simple
-dimension vector. -/
+Combined with
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Root")}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`,
+this places the dimension vector of every finite-dimensional indecomposable representation in the
+Weyl orbit of a simple dimension vector. -/
 theorem titsForm_eq_one_iff_exists_vertexPreReflectionList_single (hpd : (titsForm Q).PosDef)
     {d : Q → ℤ} (hd : 0 ≤ d) :
     titsForm Q d = 1 ↔

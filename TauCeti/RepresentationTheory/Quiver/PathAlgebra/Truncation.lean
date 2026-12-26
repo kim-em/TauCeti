@@ -8,20 +8,22 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Radical
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Coordinates
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basis of a path algebra truncated by path length
 
-The quotient of a path algebra by the span of paths of length at least `n` has precisely the
+The quotient of a path algebra by the span of paths of length at least $`n` has precisely the
 shorter paths as a basis. When the vertex type is finite, this gives a concrete basis for the
-quotient by the `n`th power of the arrow ideal. It is useful for calculations with bound quivers,
-including the radical-square-zero presentation of the preprojective algebra of `A₂`.
-The paths of length less than two are the trivial paths and the arrows
-(`TauCeti.shortPathTwoEquiv`), so the quotient by the square of the arrow ideal has the vertices
-and the arrows as a basis.
+quotient by the $`n`th power of the arrow ideal. It is useful for calculations with bound quivers,
+including the radical-square-zero presentation of the preprojective algebra of $`A_2`. The paths of
+length less than two are the trivial paths and the arrows ({forward}`TauCeti.shortPathTwoEquiv`), so
+the quotient by the square of the arrow ideal has the vertices and the arrows as a basis.
 
 The construction follows the path-basis description of truncated quiver algebras in
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Chapter II.
 -/
 
@@ -37,11 +39,11 @@ section Coordinates
 
 variable (k : Type w) (Q : Type u) [Semiring k] [Quiver.{v} Q]
 
-/-- Paths of length strictly less than `n`. -/
+/-- Paths of length strictly less than {lean}`n`. -/
 abbrev ShortPath (n : ℕ) := {p : Quiver.TotalPath Q // p.2.2.length < n}
 
-/-- Restricting coordinates to paths shorter than `n` kills exactly the span of paths
-of length at least `n`. -/
+/-- Restricting coordinates to paths shorter than {lean}`n` kills exactly the span of paths
+of length at least {lean}`n`. -/
 theorem ker_pathCoords_eq_pathSpan (n : ℕ) :
     LinearMap.ker (pathCoords k {p : Quiver.TotalPath Q | p.2.2.length < n}) =
       pathSpan k Q n := by
@@ -109,14 +111,14 @@ section ArrowIdeal
 
 variable [Finite Q]
 
-/-- The classes of paths shorter than `n` form a basis of the quotient by `R^n`, where `R` is
-the arrow ideal. -/
+/-- The classes of paths shorter than {lean}`n` form a basis of the quotient by $`R^n`, where $`R`
+is the arrow ideal. -/
 noncomputable def arrowIdealQuotientBasis (n : ℕ) :
     Module.Basis (ShortPath Q n) k (pathAlgebra k Q ⧸ arrowIdeal k Q ^ n) :=
   pathQuotientBasis (s := {p : Quiver.TotalPath Q | p.2.2.length < n})
     (by rw [ker_pathCoords_eq_pathSpan, restrictScalars_arrowIdeal_pow])
 
-/-- A short path's basis vector is its class in the quotient by `R^n`. -/
+/-- A short path's basis vector is its class in the quotient by $`R^n`. -/
 @[simp]
 theorem arrowIdealQuotientBasis_apply (n : ℕ) (p : ShortPath Q n) :
     arrowIdealQuotientBasis k Q n p = Ideal.Quotient.mk _ (ofPath p.val) := by
@@ -129,9 +131,10 @@ theorem arrowIdealQuotientBasis_repr_mk (n : ℕ) (x : pathAlgebra k Q) :
       pathCoords k {p : Quiver.TotalPath Q | p.2.2.length < n} x := by
   rw [arrowIdealQuotientBasis, pathQuotientBasis_repr_ideal_mk]
 
-/-- The `finrank` of a truncated path algebra is `Nat.card` of its short paths. When the quiver
-has finitely many arrows between any two vertices this is the dimension and the number of short
-paths; otherwise both sides may be infinite and hence both equal `0`. -/
+/-- The {name (full := Module.finrank)}`finrank` of a truncated path algebra is {name}`Nat.card` of
+its short paths. When the quiver has finitely many arrows between any two vertices this is the
+dimension and the number of short paths; otherwise both sides may be infinite and hence both equal
+$`0`. -/
 theorem finrank_arrowIdealQuotient [Nontrivial k] (n : ℕ) :
     Module.finrank k (pathAlgebra k Q ⧸ arrowIdeal k Q ^ n) = Nat.card (ShortPath Q n) :=
   Module.finrank_eq_nat_card_basis (arrowIdealQuotientBasis k Q n)

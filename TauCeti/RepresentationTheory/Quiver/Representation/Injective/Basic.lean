@@ -9,82 +9,101 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Basi
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The injective representation at a vertex of a quiver
 
-For a vertex `i` of a quiver `Q`, the representation `Iᵢ` puts the space of *all* `k`-valued
-functions on the paths `j → i` at the vertex `j`, a path `p` acting by precomposition,
-`(p · x) q = x (p.comp q)`. Under the identification of representations with left modules over the
-path algebra it is the `k`-dual `D(eᵢ · kQ)` of the right ideal spanned by the paths ending at `i`.
+For a vertex $`i` of a quiver $`Q`, the representation $`I_i` puts the space of _all_ $`k`-valued
+functions on the paths $`j \to i` at the vertex $`j`, a path $`p` acting by precomposition,
+$`(p \cdot x)(q) = x(\operatorname{comp}(p, q))`. Under the identification of representations with
+left modules over the path algebra it is the $`k`-dual $`D(e_i \cdot kQ)` of the right ideal spanned
+by the paths ending at $`i`.
 
 ## Main definitions
 
-* `TauCeti.indecInjRep k Q i`: the representation `Iᵢ`.
-* `TauCeti.indecInjRepHom`: the morphism `M ⟶ Iᵢ` determined by a linear functional on `M` at `i`.
+* {forward}`TauCeti.indecInjRep` applied to $`k`, $`Q` and $`i`: the representation $`I_i`.
+* {forward}`TauCeti.indecInjRepHom`: the morphism $`M \longrightarrow I_i` determined by a linear
+  functional on $`M` at $`i`.
 
 ## Main results
 
-* `TauCeti.indecInjRepHomEquiv`: `Iᵢ` **represents the dual of evaluation at `i`**, by the
-  `k`-linear isomorphism `(M ⟶ Iᵢ) ≃ₗ[k] Module.Dual k Mᵢ` sending a morphism to the functional
-  reading off its value on the trivial path. This is the universal property from which everything
-  else here follows, and it is dual to `TauCeti.indecProjRepHomEquiv`.
-* `TauCeti.isSplitMono_of_indecInjRep_app_injective`: a morphism out of `Iᵢ` that is injective at
-  `i` is a split monomorphism.
-* `TauCeti.injective_indecInjRep`: `Iᵢ` is an injective object of `TauCeti.QuiverRep k Q`.
-* `TauCeti.dimVector_indecInjRep`: the dimension vector of `Iᵢ` counts the paths into `i`, and
-  `TauCeti.not_isZero_indecInjRep`: `Iᵢ` is nonzero.
-* `TauCeti.finrank_hom_indecInjRep_indecInjRep`: `dim Hom(Iᵢ, Iⱼ)` is the number of paths `j → i`,
-  the same path count as `TauCeti.finrank_hom_indecProjRep_indecProjRep`.
+* {forward}`TauCeti.indecInjRepHomEquiv`: $`I_i` *represents the dual of evaluation at $`i`*, by the
+  $`k`-linear isomorphism $`(M \longrightarrow I_i) \simeq_k \operatorname{Dual}_k(M_i)` sending a
+  morphism to the functional reading off its value on the trivial path. This is the universal
+  property from which everything else here follows, and it is dual to
+  {name}`TauCeti.indecProjRepHomEquiv`.
+* {forward}`TauCeti.isSplitMono_of_indecInjRep_app_injective`: a morphism out of $`I_i` that is
+  injective at $`i` is a split monomorphism.
+* {forward}`TauCeti.injective_indecInjRep`: $`I_i` is an injective object of
+  {name}`TauCeti.QuiverRep` over $`k` and $`Q`.
+* {forward}`TauCeti.dimVector_indecInjRep`: the dimension vector of $`I_i` counts the paths into
+  $`i`, and {forward}`TauCeti.not_isZero_indecInjRep`: $`I_i` is nonzero.
+* {forward}`TauCeti.finrank_hom_indecInjRep_indecInjRep`: $`\dim \operatorname{Hom}(I_i, I_j)` is
+  the number of paths $`j \to i`, the same path count as
+  {name}`TauCeti.finrank_hom_indecProjRep_indecProjRep`.
 
 ## Implementation notes
 
-As with the projectives, indecomposability, which the name `indecInjRep` records, is *not* proved
-here; over an acyclic quiver it is proved in
-`TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable`. What is proved here is
-injectivity, and the universal property that makes `Iᵢ` the representing object of the
-contravariant functor `M ↦ Module.Dual k Mᵢ`; both are independent of any finiteness assumption on
-`Q`, so no such assumption is made.
+As with the projectives, indecomposability, which the name
+{forward (full := TauCeti.indecInjRep)}`indecInjRep` records, is _not_ proved here; over an acyclic
+quiver it is proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable`. What is proved
+here is injectivity, and the universal property that makes $`I_i` the representing object of the
+contravariant functor $`M \mapsto \operatorname{Dual}_k(M_i)`; both are independent of any
+finiteness assumption on $`Q`, so no such assumption is made.
 
-`Iᵢ` puts the **product** `Quiver.Path j i → k` at `j`, not the free module on the paths `j → i`.
-The two agree exactly when there are finitely many paths `j → i`, and the product is the right
-choice: it is the full `k`-dual of the span of the paths ending at `i`, and only the product
-corepresents `Module.Dual k Mᵢ` on representations with infinite-dimensional vertex spaces. The
-dimension count `TauCeti.dimVector_indecInjRep` is nevertheless unconditional, because
-`Module.finrank` of an infinite-dimensional space and `Nat.card` of an infinite type are both `0`.
+$`I_i` puts the *product* $`\operatorname{Path}(j, i) \to k` at $`j`, not the free module on the
+paths $`j \to i`. The two agree exactly when there are finitely many paths $`j \to i`, and the
+product is the right choice: it is the full $`k`-dual of the span of the paths ending at $`i`, and
+only the product corepresents $`\operatorname{Dual}_k(M_i)` on representations with
+infinite-dimensional vertex spaces.
+The dimension count {forward}`TauCeti.dimVector_indecInjRep` is nevertheless unconditional, because
+{name}`Module.finrank` of an infinite-dimensional space and {name}`Nat.card` of an infinite type are
+both $`0`.
 
-Because the vertex spaces are function types rather than `Finsupp`s, no basis is needed to name
-their elements: every lemma below is stated on the value of a function at a path, and `Iᵢ` admits a
-uniform description of the action of a path, `TauCeti.indecInjRep_map_apply`, which
-`TauCeti.indecProjRep_map_basis` can only give on basis vectors.
+Because the vertex spaces are function types rather than {name}`Finsupp`s, no basis is needed to
+name their elements: every lemma below is stated on the value of a function at a path, and $`I_i`
+admits a uniform description of the action of a path, {forward}`TauCeti.indecInjRep_map_apply`,
+which {name}`TauCeti.indecProjRep_map_basis` can only give on basis vectors.
 
-`Iᵢ` is built by `CategoryTheory.Paths.lift`, so only its value on arrows is written down and
-Mathlib supplies functoriality along path concatenation. `indecInjRep` is the one definition here
-that exposes its body: that is what makes `(Iᵢ)_j` *definitionally* the function type
-`Quiver.Path j i → k`, so an element of it can be applied to a path with no transport in the way,
-which is the point of choosing a function type over a `Finsupp` here. The morphism it receives and
-the universal-property equivalence keep their bodies sealed; their characteristic lemmas
-`TauCeti.indecInjRepHom_app_apply`, `TauCeti.indecInjRepHomEquiv_apply` and
-`TauCeti.indecInjRepHomEquiv_symm_apply` are the whole public interface.
+$`I_i` is built by {name}`CategoryTheory.Paths.lift`, so only its value on arrows is written down
+and Mathlib supplies functoriality along path concatenation.
+{forward (full := TauCeti.indecInjRep)}`indecInjRep` is the one definition here that exposes its
+body: that is what makes $`(I_i)_j` _definitionally_ the function type
+$`\operatorname{Path}(j, i) \to k`, so an element of it can be applied to a path with no transport
+in the way, which is the point of choosing a function type over a {name}`Finsupp` here. The
+morphism it receives and the universal-property equivalence keep their bodies sealed; their
+characteristic lemmas {forward}`TauCeti.indecInjRepHom_app_apply`,
+{forward}`TauCeti.indecInjRepHomEquiv_apply` and {forward}`TauCeti.indecInjRepHomEquiv_symm_apply`
+are the whole public interface.
 
-A vertex `i : Q` is used below as an object of the free category `CategoryTheory.Paths Q`, and
-`(Iᵢ)_j` is the function type `Quiver.Path j i → k` only by unfolding `indecInjRep` and
-`CategoryTheory.Paths.lift`. Goals that cross that identification are therefore not reached by
-`ModuleCat.hom_ofHom`, `LinearMap.pi_apply` or `LinearMap.proj_apply`, which have nothing to match
-on; the two proofs inside `TauCeti.indecInjRepHom` and `TauCeti.indecInjRepHomEquiv` that have to
-cross it do so by `change`, and each says in a comment which definitional equality it is recording.
+A vertex $`i : Q` is used below as an object of the free category
+{forward_lean}`CategoryTheory.Paths Q`, and $`(I_i)_j` is the function type
+$`\operatorname{Path}(j, i) \to k` only by unfolding
+{forward (full := TauCeti.indecInjRep)}`indecInjRep` and
+{name}`CategoryTheory.Paths.lift`. Goals that cross that identification are therefore not reached by
+{name}`ModuleCat.hom_ofHom`, {name}`LinearMap.pi_apply` or {name}`LinearMap.proj_apply`, which have
+nothing to match on; the two proofs inside {forward}`TauCeti.indecInjRepHom` and
+{forward}`TauCeti.indecInjRepHomEquiv` that have to cross it do so by {tactic}`change`, and each
+says in a comment which definitional equality it is recording.
 
-The vector space `(Iᵢ)_j` lives in the universe of `Quiver.Path j i → k`, which is larger than the
-universe of `k` unless the vertex and arrow types are small. The vertex simple `Sᵢ` of
-`TauCeti.RepresentationTheory.Quiver.Representation.Simple` is built on `k` itself, so the two
-objects sit in a common category only when those universes agree, and the embedding
-`Sᵢ ↪ Iᵢ` is therefore not stated here, exactly as the surjection `Pᵢ ↠ Sᵢ` is not stated in
-`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Basic`; both are stated in
-`TauCeti.RepresentationTheory.Quiver.Representation.Comparison`, where those universes are aligned.
+The vector space $`(I_i)_j` lives in the universe of $`\operatorname{Path}(j, i) \to k`, which is
+larger than the universe of $`k` unless the vertex and arrow types are small. The vertex simple
+$`S_i` of
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Simple` is built on $`k`
+itself, so the two objects sit in a common category only when those universes agree, and the
+embedding $`S_i \hookrightarrow I_i` is therefore not stated here, exactly as the surjection
+$`P_i \twoheadrightarrow S_i` is not stated in
+{module}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Basic`; both are stated in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Comparison`, where those
+universes are aligned.
 
 ## References
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. III.
 -/
 
@@ -98,10 +117,10 @@ universe u v w
 
 variable (k : Type u) (Q : Type v) [Field k] [Quiver.{w} Q]
 
-/-- **The injective representation at a vertex** `Iᵢ`: the `k`-valued functions on the paths
-`j → i` at the vertex `j`, an arrow acting by prepending itself to a path. Under the identification
-of representations with left modules over the path algebra this is the `k`-dual `D(eᵢ · kQ)` of the
-right ideal spanned by the paths ending at `i`. -/
+/-- *The injective representation at a vertex* $`I_i`: the {lean}`k`-valued functions on the paths
+$`j \to i` at the vertex $`j`, an arrow acting by prepending itself to a path. Under the
+identification of representations with left modules over the path algebra this is the {lean}`k`-dual
+$`D(e_i \cdot kQ)` of the right ideal spanned by the paths ending at {lean}`i`. -/
 @[expose] def indecInjRep (i : Q) : QuiverRep k Q :=
   Paths.lift
     { obj := fun j ↦ ModuleCat.of k (Quiver.Path j i → k)
@@ -110,15 +129,15 @@ right ideal spanned by the paths ending at `i`. -/
 
 variable {k Q}
 
-/-- An arrow acts on `Iᵢ` by prepending it to a path. Private: `indecInjRep_map_apply` is the
-public, element-level form, and is what every later proof uses. -/
+/-- An arrow acts on $`I_i` by prepending it to a path. Private: {forward}`indecInjRep_map_apply` is
+the public, element-level form, and is what every later proof uses. -/
 private theorem indecInjRep_map_toPath (i : Q) {a b : Q} (e : a ⟶ b) :
     (indecInjRep k Q i).map e.toPath
       = ModuleCat.ofHom (LinearMap.funLeft k k fun q : Quiver.Path b i ↦ e.toPath.comp q) :=
   Paths.lift_toPath _ e
 
-/-- **A path acts on `Iᵢ` by precomposition**: the value of `p · x` on a path `q : b → i` is the
-value of `x` on the concatenation `p.comp q`. -/
+/-- *A path acts on $`I_i` by precomposition*: the value of $`p \cdot x` on a path $`q : b \to i` is
+the value of {lean}`x` on the concatenation {lean}`p.comp q`. -/
 @[simp]
 theorem indecInjRep_map_apply (i : Q) {a b : Q} (p : Quiver.Path a b)
     (x : Quiver.Path a i → k) (q : Quiver.Path b i) :
@@ -143,9 +162,9 @@ theorem indecInjRep_map_apply (i : Q) {a b : Q} (p : Quiver.Path a b)
     exact (ih (e.toPath.comp q)).trans
       (congrArg x (Quiver.Path.comp_assoc p e.toPath q).symm)
 
-/-- The dimension of the vector space `Iᵢ` puts at `j` is the number of paths `j → i`. With
-infinitely many such paths both sides are `0`, by the conventions for `Module.finrank` and
-`Nat.card`. -/
+/-- The dimension of the vector space $`I_i` puts at {lean}`j` is the number of paths $`j \to i`.
+With infinitely many such paths both sides are $`0`, by the conventions for {name}`Module.finrank`
+and {name}`Nat.card`. -/
 theorem finrank_indecInjRep_obj (i j : Q) :
     Module.finrank k ((indecInjRep k Q i).obj j) = Nat.card (Quiver.Path j i) := by
   -- `(Iᵢ)_j` is by construction the full `k`-dual of the free module on the paths `j → i`.
@@ -159,16 +178,16 @@ instance finiteDimensional_indecInjRep_obj (i j : Q) [Finite (Quiver.Path j i)] 
     FiniteDimensional k ((indecInjRep k Q i).obj j) :=
   Module.Finite.pi
 
-/-- The dimension vector of `Iᵢ` counts, at each vertex, the paths from it to `i`. Together with
-`TauCeti.dimVector_indecProjRep` this says that the dimension vectors of the injectives are the
-transposes of the dimension vectors of the projectives. -/
+/-- The dimension vector of $`I_i` counts, at each vertex, the paths from it to {lean}`i`. Together
+with {name}`TauCeti.dimVector_indecProjRep` this says that the dimension vectors of the injectives
+are the transposes of the dimension vectors of the projectives. -/
 theorem dimVector_indecInjRep (i j : Q) :
     dimVector (indecInjRep k Q i) j = Nat.card (Quiver.Path j i) := by
   rw [dimVector_apply, Paths.of_obj]
   exact finrank_indecInjRep_obj i j
 
-/-- The dimension vector of `Iᵢ` is the transpose of the dimension vector of `Pⱼ`: both count the
-paths `j → i`. -/
+/-- The dimension vector of $`I_i` is the transpose of the dimension vector of $`P_j`: both count
+the paths $`j \to i`. -/
 theorem dimVector_indecInjRep_eq_dimVector_indecProjRep (i j : Q) :
     dimVector (indecInjRep k Q i) j = dimVector (indecProjRep k Q j) i := by
   rw [dimVector_indecInjRep, dimVector_indecProjRep]
@@ -180,8 +199,9 @@ theorem dimVector_indecInjRep_eq_dimVector_indecProjRep (i j : Q) :
 -- automatically in dependent component types. The explicit `(Paths.of Q).obj` annotations and
 -- `change` steps below expose that canonical object identification without adding a parallel API.
 
-/-- The morphism `M ⟶ Iᵢ` determined by a linear functional `φ` on `M` at the vertex `i`: at the
-vertex `j` it sends `x` to the function reading off `φ` of the action of a path `j → i` on `x`. -/
+/-- The morphism $`M \longrightarrow I_i` determined by a linear functional {lean}`φ` on {lean}`M`
+at the vertex {lean}`i`: at the vertex $`j` it sends $`x` to the function reading off {lean}`φ` of
+the action of a path $`j \to i` on $`x`. -/
 def indecInjRepHom (i : Q) (M : QuiverRep k Q) (φ : Module.Dual k (M.obj ((Paths.of Q).obj i))) :
     M ⟶ indecInjRep k Q i where
   app j := ModuleCat.ofHom (LinearMap.pi fun q : Quiver.Path (V := Q) j i ↦ φ ∘ₗ (M.map q).hom)
@@ -199,8 +219,10 @@ def indecInjRepHom (i : Q) (M : QuiverRep k Q) (φ : Module.Dual k (M.obj ((Path
     rw [indecInjRep_map_apply]
     exact congrArg φ hcomp
 
-/-- The morphism attached to `φ : Module.Dual k Mᵢ` sends `x` at the vertex `j` to the function
-whose value on a path `q : j → i` is `φ` of the action of `q` on `x`. -/
+/-- The morphism attached to {lean}`φ`, a $`k`-linear functional on $`M_i`, sends {lean}`x` at the
+vertex {lean}`j` to the function whose value on a path $`q : j \to i` is {lean}`φ` of the action of
+{lean}`q` on {lean}`x`.
+-/
 @[simp]
 theorem indecInjRepHom_app_apply (i : Q) (M : QuiverRep k Q)
     (φ : Module.Dual k (M.obj ((Paths.of Q).obj i))) (j : Q)
@@ -212,7 +234,7 @@ theorem indecInjRepHom_app_apply (i : Q) (M : QuiverRep k Q)
   -- proofs below.
   (rfl)
 
-/-- **A morphism into `Iᵢ` is determined by its value on the trivial path at `i`**: naturality
+/-- *A morphism into $`I_i` is determined by its value on the trivial path at {lean}`i`*: naturality
 propagates that single functional to every vertex. -/
 theorem hom_indecInjRep_app_apply (i : Q) {M : QuiverRep k Q} (f : M ⟶ indecInjRep k Q i) (j : Q)
     (x : M.obj ((Paths.of Q).obj j)) (q : Quiver.Path j i) :
@@ -231,7 +253,7 @@ theorem hom_indecInjRep_app_apply (i : Q) {M : QuiverRep k Q} (f : M ⟶ indecIn
   rw [Quiver.Path.comp_nil] at hn'
   exact hn'.symm
 
-/-- A morphism into `Iᵢ` is recovered from the functional it induces at `i`. -/
+/-- A morphism into $`I_i` is recovered from the functional it induces at {lean}`i`. -/
 @[simp]
 theorem indecInjRepHom_app_nil_self {i : Q} {M : QuiverRep k Q} (f : M ⟶ indecInjRep k Q i) :
     indecInjRepHom i M
@@ -248,9 +270,10 @@ theorem indecInjRepHom_app_nil_self {i : Q} {M : QuiverRep k Q} (f : M ⟶ indec
   rw [indecInjRepHom_app_apply]
   exact (hom_indecInjRep_app_apply i f j x q).symm
 
-/-- **`Iᵢ` represents the dual of evaluation at `i`.** A morphism into `Iᵢ` is determined by, and
-can be prescribed by, the linear functional reading off its value on the trivial path at `i`; the
-bijection is `k`-linear. This is the exact dual of `TauCeti.indecProjRepHomEquiv`. -/
+/-- *$`I_i` represents the dual of evaluation at {lean}`i`.* A morphism into $`I_i` is determined
+by, and can be prescribed by, the linear functional reading off its value on the trivial path at
+{lean}`i`; the bijection is {lean}`k`-linear. This is the exact dual of
+{name}`TauCeti.indecProjRepHomEquiv`. -/
 def indecInjRepHomEquiv (i : Q) (M : QuiverRep k Q) :
     (M ⟶ indecInjRep k Q i) ≃ₗ[k] Module.Dual k (M.obj i) where
   toFun f := LinearMap.proj Quiver.Path.nil ∘ₗ (f.app ((Paths.of Q).obj i)).hom
@@ -282,17 +305,17 @@ theorem indecInjRepHomEquiv_symm_apply (i : Q) (M : QuiverRep k Q)
     (indecInjRepHomEquiv i M).symm φ = indecInjRepHom i M φ :=
   (rfl)
 
-/-- The universal property is natural in the source: precomposition with `g` corresponds to
-precomposition of functionals with `g` at `i`. -/
+/-- The universal property is natural in the source: precomposition with {lean}`g` corresponds to
+precomposition of functionals with {lean}`g` at {lean}`i`. -/
 theorem indecInjRepHomEquiv_comp (i : Q) {M N : QuiverRep k Q} (g : M ⟶ N)
     (f : N ⟶ indecInjRep k Q i) :
     indecInjRepHomEquiv i M (g ≫ f) =
       indecInjRepHomEquiv i N f ∘ₗ (g.app ((Paths.of Q).obj i)).hom :=
   (rfl)
 
-/-- A morphism out of `Iᵢ` that is injective at `i` is a split monomorphism. The retraction is
-obtained by extending the functional corresponding to the identity of `Iᵢ` across that injective
-component. -/
+/-- A morphism out of $`I_i` that is injective at {lean}`i` is a split monomorphism. The retraction
+is obtained by extending the functional corresponding to the identity of $`I_i` across that
+injective component. -/
 theorem isSplitMono_of_indecInjRep_app_injective {i : Q} {X : QuiverRep k Q}
     (g : indecInjRep k Q i ⟶ X) (hg : Function.Injective (g.app ((Paths.of Q).obj i))) :
     IsSplitMono g := by
@@ -303,9 +326,9 @@ theorem isSplitMono_of_indecInjRep_app_injective {i : Q} {X : QuiverRep k Q}
   rw [indecInjRepHomEquiv_comp, LinearEquiv.apply_symm_apply]
   exact hφ
 
-/-- **The representations `Iᵢ` are injective.** A morphism into `Iᵢ` is a single linear functional
-on the source at `i`, a monomorphism of representations is injective there, and a linear functional
-extends along an injective linear map of vector spaces. -/
+/-- *The representations $`I_i` are injective.* A morphism into $`I_i` is a single linear functional
+on the source at {lean}`i`, a monomorphism of representations is injective there, and a linear
+functional extends along an injective linear map of vector spaces. -/
 instance injective_indecInjRep (i : Q) : Injective (indecInjRep k Q i) where
   factors {X Y} f g _ := by
     have hinj : Function.Injective (g.app ((Paths.of Q).obj i)).hom :=
@@ -315,22 +338,24 @@ instance injective_indecInjRep (i : Q) : Injective (indecInjRep k Q i) where
       rw [indecInjRepHomEquiv_comp, LinearEquiv.apply_symm_apply]
       exact hψ)⟩
 
-/-- Morphisms into `Iᵢ` are as many as the linear functionals on the source at `i`: the dimension
-of `Hom(M, Iᵢ)` is the `i`-th entry of the dimension vector of `M`. -/
+/-- Morphisms into $`I_i` are as many as the linear functionals on the source at {lean}`i`: the
+dimension of $`\operatorname{Hom}(M, I_i)` is the {lean}`i`-th entry of the dimension vector of
+{lean}`M`. -/
 theorem finrank_hom_indecInjRep (i : Q) (M : QuiverRep k Q) :
     Module.finrank k (M ⟶ indecInjRep k Q i) = dimVector M i := by
   rw [dimVector_apply]
   change Module.finrank k (M ⟶ indecInjRep k Q i) = Module.finrank k (M.obj i)
   rw [(indecInjRepHomEquiv i M).finrank_eq, Subspace.dual_finrank_eq]
 
-/-- **The path-counting form of the Cartan matrix, read on injectives**: the dimension of
-`Hom(Iᵢ, Iⱼ)` is the number of paths `j → i`, the same count as for `Hom(Pⱼ, Pᵢ)`. -/
+/-- *The path-counting form of the Cartan matrix, read on injectives*: the dimension of
+$`\operatorname{Hom}(I_i, I_j)` is the number of paths $`j \to i`, the same count as for
+$`\operatorname{Hom}(P_j, P_i)`. -/
 theorem finrank_hom_indecInjRep_indecInjRep (i j : Q) :
     Module.finrank k (indecInjRep k Q i ⟶ indecInjRep k Q j) = Nat.card (Quiver.Path j i) := by
   rw [finrank_hom_indecInjRep, dimVector_indecInjRep]
 
-/-- The representation `Iᵢ` is nonzero: the function that is `1` on every path is a nonzero element
-of `(Iᵢ)_i`, since the trivial path is one of them. -/
+/-- The representation $`I_i` is nonzero: the function that is $`1` on every path is a nonzero
+element of $`(I_i)_i`, since the trivial path is one of them. -/
 theorem not_isZero_indecInjRep (i : Q) : ¬ IsZero (indecInjRep k Q i) := by
   intro h
   let : Subsingleton ((indecInjRep k Q i).obj i) := ModuleCat.subsingleton_of_isZero (h.obj i)

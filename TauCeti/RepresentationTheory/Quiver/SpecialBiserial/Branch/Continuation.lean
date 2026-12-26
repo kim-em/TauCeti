@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.SpecialBiserial.Basic
 import Mathlib.Combinatorics.Quiver.Path.Vertices
 
+set_option doc.verso true
+
 /-!
 # Surviving paths starting with an arrow
 
@@ -16,7 +18,7 @@ arrows are unique modulo the relations, the length determines a surviving path o
 its first arrow is fixed. Thus any two paths on a branch are comparable by extension.
 Neither a bound on the number of branches nor admissibility is required here.
 
-For the successor condition see B. Wald and J. Waschbüsch, *Tame biserial algebras*
+For the successor condition see B. Wald and J. Waschbüsch, _Tame biserial algebras_
 (1985), §1.
 -/
 
@@ -30,7 +32,7 @@ universe u v w
 
 variable {k : Type w} {Q : Type u} [Quiver.{v} Q] [Finite Q]
 
-/-- Paths that can follow the arrow `a` without the composite lying in `I`. The tail
+/-- Paths that can follow the arrow {lean}`a` without the composite lying in {lean}`I`. The tail
 of length zero represents the arrow itself when it survives. -/
 abbrev ArrowTail [Semiring k] (I : Ideal (pathAlgebra k Q)) {i j : Q} (a : i ⟶ j) :=
   {p : Σ t : Q, _root_.Quiver.Path j t //

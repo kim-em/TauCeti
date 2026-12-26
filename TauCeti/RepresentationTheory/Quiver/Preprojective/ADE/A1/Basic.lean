@@ -11,15 +11,17 @@ public import TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.SimpleGraph
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 
+set_option doc.verso true
+
 /-!
-# The preprojective algebra of `A₁`
+# The preprojective algebra of $`A_1`
 
 The one-vertex Dynkin quiver has no arrows. Its doubled path algebra has only the trivial path,
 and the preprojective relation ideal is zero. Thus its preprojective algebra is one-dimensional
 and the relation ideal is admissible. This is the rank-one case of finite-dimensionality for
 finite ADE preprojective algebras.
 
-The convention for this preprojective algebra differs from the zigzag algebra of `A₁`, which is
+The convention for this preprojective algebra differs from the zigzag algebra of $`A_1`, which is
 instead the dual numbers. See Crawley-Boevey, *Quiver algebras, weighted projective lines, and the
 Deligne--Simpson problem*, Section 1, for the preprojective presentation.
 -/
@@ -33,7 +35,7 @@ open _root_.Quiver PathAlgebra DoubledQuiver
 /-- The one-vertex Dynkin diagram, with no edges. -/
 abbrev preprojectiveA1Graph : SimpleGraph (Fin 1) := ⊥
 
-/-- The one-vertex graph is the Bourbaki-numbered `A₁` Dynkin diagram. -/
+/-- The one-vertex graph is the Bourbaki-numbered $`A_1` Dynkin diagram. -/
 theorem preprojectiveA1Graph_eq_diagramGraph_cartanMatrix :
     preprojectiveA1Graph = diagramGraph (DynkinType.A 1).cartanMatrix := by
   ext i j
@@ -44,13 +46,13 @@ theorem preprojectiveA1Graph_eq_diagramGraph_cartanMatrix :
 abbrev preprojectiveA1Quiver := OrientedQuiver preprojectiveA1Graph
   (Orientation.ofLinearOrder preprojectiveA1Graph)
 
-/-- There are no arrows in the `A₁` quiver. -/
+/-- There are no arrows in the $`A_1` quiver. -/
 instance (i j : preprojectiveA1Quiver) : IsEmpty (i ⟶ j) := by
   constructor
   intro e
   simpa [preprojectiveA1Graph] using e.val
 
-/-- The doubled `A₁` quiver also has no arrows. -/
+/-- The doubled $`A_1` quiver also has no arrows. -/
 instance (i j : Symmetrify preprojectiveA1Quiver) : IsEmpty (i ⟶ j) := by
   -- The symmetrification is a type synonym, and its arrow type is a sum.
   change IsEmpty (((show preprojectiveA1Quiver from i) ⟶
@@ -58,7 +60,7 @@ instance (i j : Symmetrify preprojectiveA1Quiver) : IsEmpty (i ⟶ j) := by
     ((show preprojectiveA1Quiver from j) ⟶ (show preprojectiveA1Quiver from i)))
   infer_instance
 
-/-- The doubled `A₁` quiver is acyclic. -/
+/-- The doubled $`A_1` quiver is acyclic. -/
 theorem isAcyclic_symmetrify_preprojectiveA1Quiver :
     Quiver.IsAcyclic (Symmetrify preprojectiveA1Quiver) :=
   Quiver.IsAcyclic.of_isEmpty_hom
@@ -71,7 +73,7 @@ noncomputable instance instFintypePreprojectiveA1Quiver :
 noncomputable instance instFintypePreprojectiveA1QuiverHom (i j : preprojectiveA1Quiver) :
     Fintype (i ⟶ j) := Fintype.ofFinite _
 
-/-- The doubled `A₁` path algebra has no arrow ideal. -/
+/-- The doubled $`A_1` path algebra has no arrow ideal. -/
 @[simp]
 theorem arrowIdeal_preprojectiveA1_eq_bot (k : Type*) [CommRing k] :
     arrowIdeal k (Symmetrify preprojectiveA1Quiver) = ⊥ := by
@@ -87,14 +89,14 @@ theorem preprojectiveIdeal_A1_eq_bot (k : Type*) [CommRing k] :
     simpa [arrowIdeal_preprojectiveA1_eq_bot] using h
   · exact bot_le
 
-/-- The relation ideal of `A₁` is admissible: in fact, both it and the arrow ideal vanish. -/
+/-- The relation ideal of $`A_1` is admissible: in fact, both it and the arrow ideal vanish. -/
 theorem isAdmissibleIdeal_preprojectiveIdeal_A1 (k : Type*) [CommRing k] :
     IsAdmissibleIdeal (preprojectiveIdeal k preprojectiveA1Quiver).asIdeal := by
   simpa only [preprojectiveIdeal_A1_eq_bot] using
     (isAdmissibleIdeal_bot_of_isAcyclic k _
       isAcyclic_symmetrify_preprojectiveA1Quiver)
 
-/-- The preprojective algebra of `A₁` is finite-dimensional over every field. -/
+/-- The preprojective algebra of $`A_1` is finite-dimensional over every field. -/
 noncomputable instance instFiniteDimensionalPreprojectiveAlgebraA1 (k : Type*) [Field k] :
     FiniteDimensional k (preprojectiveAlgebra k preprojectiveA1Quiver) :=
   (isAdmissibleIdeal_preprojectiveIdeal_A1 k).finiteDimensional_quotient
@@ -103,7 +105,7 @@ private noncomputable def vertices : Fin 1 ≃ Symmetrify preprojectiveA1Quiver 
   (OrientedQuiver.vertexEquiv _ _).trans
     (Equiv.ofBijective _ symmetrify_of_obj_bijective)
 
-/-- The doubled `A₁` quiver has exactly one path, its vertex path. -/
+/-- The doubled $`A_1` quiver has exactly one path, its vertex path. -/
 @[simp]
 theorem card_totalPath_preprojectiveA1 :
     Nat.card (Quiver.TotalPath (Symmetrify preprojectiveA1Quiver)) = 1 := by

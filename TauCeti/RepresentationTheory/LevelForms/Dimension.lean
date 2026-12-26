@@ -12,55 +12,66 @@ import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.RingTheory.IntegralDomain
 import TauCeti.RepresentationTheory.Character.Basic
 import TauCeti.RepresentationTheory.LevelForms.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of spaces of level forms
 
-Let `G` be a group with subgroups `Γ` and `J`, and `M` a finite-dimensional vector space over a
-field `K` with a right action `m ∣ u = ρ (op u) m` of `J`. The space of level forms
-`S_Γ(J, M) = Representation.levelForms ρ Γ` is identified, by evaluation at representatives
-`c q` of the classes `q ∈ Γ \ G / J`, with the product of the invariants of the stabilisers
-`S_q = J ∩ (c q)⁻¹ Γ (c q)` (`Representation.levelFormsEquivPi`). For finitely many classes this
-gives the dimension formulas of algebraic modular forms on a group compact at infinity:
+Let $`G` be a group with subgroups $`\Gamma` and $`J`, and $`M` a finite-dimensional vector space
+over a field $`K` with a right action $`m \mid u = \rho(\operatorname{op}(u))(m)` of $`J`. The space
+of level forms $`S_{\Gamma}(J, M) = \operatorname{levelForms}(\rho, \Gamma)` is identified, by
+evaluation at representatives $`c(q)` of the classes $`q \in \Gamma \backslash G / J`, with the
+product of the invariants of the stabilisers $`S_q = J \cap (c q)^{-1} \Gamma (c q)`
+({name}`Representation.levelFormsEquivPi`). For finitely many classes this gives the dimension
+formulas of algebraic modular forms on a group compact at infinity:
 
-* `dim S_Γ(J, M) = ∑_q dim M^{S_q}`;
-* when the stabilisers are finite of order invertible in `K`, the averaging projector gives
-  `dim S_Γ(J, M) = ∑_q |S_q|⁻¹ ∑_{u ∈ S_q} tr(u | M)`;
-* the terms `u = 1` add up to `mass J · dim M`, where `mass J = ∑_q |S_q|⁻¹` is the mass of the
-  class set (`TauCeti.orbitMass J (G ⧸ Γ)`, see `TauCeti.orbitMass_eq_finsum_doubleCoset`); more
-  generally, if a central subgroup `Z ≤ Γ ∩ J` acts on `M` through a character `ω`, the terms
-  `u ∈ Z` add up to `|Z| · mass J · dim M` when `ω = 1` and to `0` otherwise;
-* when every stabiliser is trivial, `dim S_Γ(J, M) = #(Γ \ G / J) · dim M = mass J · dim M`, and
-  for `J' ≤ J` of finite index all of whose stabilisers are trivial,
-  `dim S_Γ(J', M) = [J : J'] · mass J · dim M` by the index formula
-  `TauCeti.orbitMass_eq_relIndex_mul_of_le`.
+* $`\dim S_{\Gamma}(J, M) = \sum_q \dim M^{S_q}`;
+* when the stabilisers are finite of order invertible in $`K`, the averaging projector gives
+  $`\dim S_{\Gamma}(J, M) = \sum_q |S_q|^{-1} \sum_{u \in S_q} \operatorname{tr}(u \mid M)`;
+* the terms $`u = 1` add up to $`\operatorname{mass}(J) \cdot \dim M`, where
+  $`\operatorname{mass}(J) = \sum_q |S_q|^{-1}` is the mass of the class set
+  ($`\operatorname{orbitMass}(J, G / \Gamma)`, see {name}`TauCeti.orbitMass_eq_finsum_doubleCoset`);
+  more generally, if a central subgroup $`Z \le \Gamma \cap J` acts on $`M` through a character
+  $`\omega`, the terms $`u \in Z` add up to $`|Z| \cdot \operatorname{mass}(J) \cdot \dim M` when
+  $`\omega = 1` and to $`0` otherwise;
+* when every stabiliser is trivial,
+  $`\dim S_{\Gamma}(J, M) = \#(\Gamma \backslash G / J) \cdot \dim M = \operatorname{mass}(J) \cdot \dim M`,
+  and for $`J' \le J` of finite index all of whose stabilisers are trivial,
+  $`\dim S_{\Gamma}(J', M) = [J : J'] \cdot \operatorname{mass}(J) \cdot \dim M` by the index
+  formula {name}`TauCeti.orbitMass_eq_relIndex_mul_of_le`.
 
-In Gross's convention the stabilisers are `Γ_i = Γ ∩ t_i J t_i⁻¹`, acting on `M` through
-`γ ↦ ρ(t_i⁻¹ γ t_i)`; conjugation by `t_i = c q` identifies `Γ_i` with `S_q`
-(`TauCeti.natCard_mackeySubgroup_inv_subgroupOf`). Here the stabilisers are taken inside `J`,
-where `M` is a representation, as in `Representation.levelFormsEquivPi`.
+In Gross's convention the stabilisers are $`\Gamma_i = \Gamma \cap t_i J t_i^{-1}`, acting on $`M`
+through $`\gamma \mapsto \rho(t_i^{-1} \gamma t_i)`; conjugation by $`t_i = c q` identifies
+$`\Gamma_i` with $`S_q` ({name}`TauCeti.natCard_mackeySubgroup_inv_subgroupOf`). Here the
+stabilisers are taken inside $`J`, where $`M` is a representation, as in
+{name}`Representation.levelFormsEquivPi`.
 
 ## Main results
 
-* `Representation.finrank_levelForms`: `dim S_Γ(J, M) = ∑_q dim M^{S_q}`.
-* `Representation.natCast_finrank_levelForms`: the character form
-  `dim S_Γ(J, M) = ∑_q |S_q|⁻¹ ∑_{u ∈ S_q} tr(u | M)`.
-* `Representation.natCast_finrank_levelForms_eq_central`: the central-term form.
-* `Representation.natCast_finrank_levelForms_eq_orbitMass_mul_add`: the mass form
-  `dim S_Γ(J, M) = mass J · dim M + ∑_q |S_q|⁻¹ ∑_{u ∈ S_q, u ≠ 1} tr(u | M)`.
-* `Representation.finrank_levelForms_of_mackeySubgroup_eq_bot`,
-  `Representation.finrank_levelForms_eq_orbitMass_mul_of_mackeySubgroup_eq_bot`: the free case.
-* `Representation.finrank_levelForms_eq_relIndex_mul_orbitMass_mul`: the dimension at a level
-  `J' ≤ J` of finite index with trivial stabilisers.
+* {forward}`Representation.finrank_levelForms`: $`\dim S_{\Gamma}(J, M) = \sum_q \dim M^{S_q}`.
+* {forward}`Representation.natCast_finrank_levelForms`: the character form
+  $`\dim S_{\Gamma}(J, M) = \sum_q |S_q|^{-1} \sum_{u \in S_q} \operatorname{tr}(u \mid M)`.
+* {forward}`Representation.natCast_finrank_levelForms_eq_central`: the central-term form.
+* {forward}`Representation.natCast_finrank_levelForms_eq_orbitMass_mul_add`: the mass form
+  $`\dim S_{\Gamma}(J, M) = \operatorname{mass}(J) \cdot \dim M + \sum_q |S_q|^{-1} \sum_{u \in S_q,\, u \ne 1} \operatorname{tr}(u \mid M)`.
+* {forward}`Representation.finrank_levelForms_of_mackeySubgroup_eq_bot`,
+  {forward}`Representation.finrank_levelForms_eq_orbitMass_mul_of_mackeySubgroup_eq_bot`: the free
+  case.
+* {forward}`Representation.finrank_levelForms_eq_relIndex_mul_orbitMass_mul`: the dimension at a
+  level $`J' \le J` of finite index with trivial stabilisers.
 
 ## References
 
-* B. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–8.
+* B. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–8.
 
-The free case is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean`,
-declaration `New.finrank_levelSpace_smoothFormRep`, and file `src/Lib/Adelic/Hecke/ClassSums.lean`,
-declaration `New.card_classes_eq_classSum`.
+The free case is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), file
+[src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean),
+declaration computing the dimension of the level space of smooth forms, and file
+[src/Lib/Adelic/Hecke/ClassSums.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Hecke/ClassSums.lean),
+declaration equating the number of classes with a class sum.
 -/
 
 public section
@@ -75,9 +86,9 @@ variable {G : Type*} [Group G] {J : Subgroup G} (ρ : Representation K Jᵐᵒ�
 variable (c : DoubleCoset.Quotient (Γ : Set G) J → G) (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
 
 include hc in
-/-- **The dimension of the level forms** is the sum over the classes `q ∈ Γ \ G / J` of the
-dimensions of the invariants of the stabilisers `J ∩ (c q)⁻¹ Γ (c q)`, for any representatives
-`c q`. -/
+/-- *The dimension of the level forms* is the sum over the classes $`q \in \Gamma \backslash G / J`
+of the dimensions of the invariants of the stabilisers $`J \cap (c q)^{-1} \Gamma (c q)`, for any
+representatives $`c(q)`. -/
 theorem finrank_levelForms [Finite (DoubleCoset.Quotient (Γ : Set G) J)] [FiniteDimensional K M] :
     finrank K (ρ.levelForms Γ) = ∑ᶠ q, finrank K
       (invariants (ρ.comp (MonoidHom.op ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J).subtype))) := by
@@ -85,10 +96,10 @@ theorem finrank_levelForms [Finite (DoubleCoset.Quotient (Γ : Set G) J)] [Finit
   rw [(levelFormsEquivPi ρ Γ c hc).finrank_eq, finrank_pi_fintype, finsum_eq_sum_of_fintype]
 
 include hc in
-/-- **The dimension of the level forms as a sum of character averages.** With finitely many
-classes and stabilisers `S_q = J ∩ (c q)⁻¹ Γ (c q)` whose orders are finite and nonzero in `K`
-(for instance finite stabilisers in characteristic zero),
-`dim S_Γ(J, M) = ∑_q |S_q|⁻¹ ∑_{u ∈ S_q} tr(u | M)`. -/
+/-- *The dimension of the level forms as a sum of character averages.* With finitely many classes
+and stabilisers $`S_q = J \cap (c q)^{-1} \Gamma (c q)` whose orders are finite and nonzero in
+{lean}`K` (for instance finite stabilisers in characteristic zero),
+$`\dim S_{\Gamma}(J, M) = \sum_q |S_q|^{-1} \sum_{u \in S_q} \operatorname{tr}(u \mid M)`. -/
 theorem natCast_finrank_levelForms [Finite (DoubleCoset.Quotient (Γ : Set G) J)]
     [FiniteDimensional K M]
     (hS : ∀ q, (Nat.card ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J) : K) ≠ 0) :
@@ -99,7 +110,7 @@ theorem natCast_finrank_levelForms [Finite (DoubleCoset.Quotient (Γ : Set G) J)
   exact finsum_congr fun q ↦ natCast_finrank_invariants_comp_op_subtype ρ _ (hS q)
 
 include hc in
-/-- The class-set mass, read in a field of characteristic zero, is `∑_q |S_q|⁻¹`. -/
+/-- The class-set mass, read in a field of characteristic zero, is $`\sum_q |S_q|^{-1}`. -/
 private theorem ratCast_orbitMass [CharZero K] [Finite (DoubleCoset.Quotient (Γ : Set G) J)] :
     ((orbitMass J (G ⧸ Γ) : ℚ) : K) =
       ∑ᶠ q, (Nat.card ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J) : K)⁻¹ := by
@@ -108,9 +119,10 @@ private theorem ratCast_orbitMass [CharZero K] [Finite (DoubleCoset.Quotient (Γ
     finsum_eq_sum_of_fintype]
   simp only [Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
 
-/-- **Splitting off a central subgroup from a trace sum.** If `Z ≤ Γ ∩ J` is central in `G` and
-acts on `M` through a character `ω`, it lies in every stabiliser `S_q = J ∩ (c q)⁻¹ Γ (c q)`, and
-its elements contribute `[ω = 1] · |Z| · dim M` to the trace sum over `S_q`. -/
+/-- *Splitting off a central subgroup from a trace sum.* If $`Z \le \Gamma \cap J` is central in
+{lean}`G` and acts on {lean}`M` through a character {lean}`ω`, it lies in every stabiliser
+$`S_q = J \cap (c q)^{-1} \Gamma (c q)`, and its elements contribute
+$`[\omega = 1] \cdot |Z| \cdot \dim M` to the trace sum over $`S_q`. -/
 private theorem finsum_character_eq_central (q : DoubleCoset.Quotient (Γ : Set G) J)
     [Finite ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J)]
     {Z : Subgroup G} (hZJ : Z ≤ J) (hZΓ : Z ≤ Γ) (hZ : Z ≤ Subgroup.center G) (ω : Z →* K)
@@ -146,11 +158,12 @@ private theorem finsum_character_eq_central (q : DoubleCoset.Quotient (Γ : Set 
     simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
 
 include hc in
-/-- **The dimension of the level forms, central-term form.** Let `Z ≤ Γ ∩ J` be central in `G`
-and act on `M` through a character `ω`, as the centre `Z_G(F) ∩ J` does on an irreducible
-coefficient module. Over a field of characteristic zero, with finitely many classes and finite
-stabilisers `S_q = J ∩ (c q)⁻¹ Γ (c q)`,
-`dim S_Γ(J, M) = [ω = 1] · |Z| · mass J · dim M + ∑_q |S_q|⁻¹ ∑_{u ∈ S_q ∖ Z} tr(u | M)`. -/
+/-- *The dimension of the level forms, central-term form.* Let $`Z \le \Gamma \cap J` be central in
+{lean}`G` and act on {lean}`M` through a character {lean}`ω`, as the centre $`Z_G(F) \cap J` does on
+an irreducible coefficient module. Over a field of characteristic zero, with finitely many classes
+and finite stabilisers $`S_q = J \cap (c q)^{-1} \Gamma (c q)`,
+$`\dim S_{\Gamma}(J, M) = [\omega = 1] \cdot |Z| \cdot \operatorname{mass}(J) \cdot \dim M + \sum_q |S_q|^{-1} \sum_{u \in S_q \setminus Z} \operatorname{tr}(u \mid M)`.
+-/
 theorem natCast_finrank_levelForms_eq_central [CharZero K]
     [Finite (DoubleCoset.Quotient (Γ : Set G) J)] [FiniteDimensional K M]
     (hfin : ∀ q, Finite ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J))
@@ -172,10 +185,10 @@ theorem natCast_finrank_levelForms_eq_central [CharZero K]
   rw [finsum_character_eq_central ρ Γ c q hZJ hZΓ hZ ω hω, mul_add]
 
 include hc in
-/-- **The dimension of the level forms, mass form.** Over a field of characteristic zero, with
-finitely many classes and finite stabilisers `S_q = J ∩ (c q)⁻¹ Γ (c q)`,
-`dim S_Γ(J, M) = mass J · dim M + ∑_q |S_q|⁻¹ ∑_{u ∈ S_q, u ≠ 1} tr(u | M)`: the identity
-elements contribute the mass times the dimension. -/
+/-- *The dimension of the level forms, mass form.* Over a field of characteristic zero, with
+finitely many classes and finite stabilisers $`S_q = J \cap (c q)^{-1} \Gamma (c q)`,
+$`\dim S_{\Gamma}(J, M) = \operatorname{mass}(J) \cdot \dim M + \sum_q |S_q|^{-1} \sum_{u \in S_q,\, u \ne 1} \operatorname{tr}(u \mid M)`:
+the identity elements contribute the mass times the dimension. -/
 theorem natCast_finrank_levelForms_eq_orbitMass_mul_add [CharZero K]
     [Finite (DoubleCoset.Quotient (Γ : Set G) J)] [FiniteDimensional K M]
     (hfin : ∀ q, Finite ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J)) :
@@ -217,9 +230,10 @@ theorem finite_of_finrank_levelForms_pos_of_mackeySubgroup_eq_bot
   exact Module.Finite.of_injective (LinearMap.const (R := K) (ι := Q)) fun _ _ he ↦
     congrFun he (DoubleCoset.mk Γ J 1)
 
-/-- **The dimension of the level forms with trivial stabilisers.** If `Γ ∩ g J g⁻¹` is trivial
-for every `g` and there are finitely many classes, `dim S_Γ(J, M) = #(Γ \ G / J) · dim M`. No
-assumption on the field is needed. -/
+/-- *The dimension of the level forms with trivial stabilisers.* If $`\Gamma \cap g J g^{-1}` is
+trivial for every $`g` and there are finitely many classes,
+$`\dim S_{\Gamma}(J, M) = \#(\Gamma \backslash G / J) \cdot \dim M`. No assumption on the field is
+needed. -/
 theorem finrank_levelForms_of_mackeySubgroup_eq_bot [Finite (DoubleCoset.Quotient (Γ : Set G) J)]
     [FiniteDimensional K M] (h : ∀ g : G, mackeySubgroup g J Γ = ⊥) :
     finrank K (ρ.levelForms Γ) = Nat.card (DoubleCoset.Quotient (Γ : Set G) J) * finrank K M := by
@@ -228,8 +242,8 @@ theorem finrank_levelForms_of_mackeySubgroup_eq_bot [Finite (DoubleCoset.Quotien
     Module.finrank_pi_fintype]
   simp [Nat.card_eq_fintype_card]
 
-/-- **The dimension of the level forms with trivial stabilisers is the mass times the dimension of
-the coefficients**: `dim S_Γ(J, M) = mass J · dim M`. -/
+/-- *The dimension of the level forms with trivial stabilisers is the mass times the dimension of
+the coefficients*: $`\dim S_{\Gamma}(J, M) = \operatorname{mass}(J) \cdot \dim M`. -/
 theorem finrank_levelForms_eq_orbitMass_mul_of_mackeySubgroup_eq_bot
     [Finite (DoubleCoset.Quotient (Γ : Set G) J)] [FiniteDimensional K M]
     (h : ∀ g : G, mackeySubgroup g J Γ = ⊥) :
@@ -237,11 +251,12 @@ theorem finrank_levelForms_eq_orbitMass_mul_of_mackeySubgroup_eq_bot
   rw [finrank_levelForms_of_mackeySubgroup_eq_bot ρ Γ h,
     orbitMass_eq_natCard_of_mackeySubgroup_eq_bot h, Nat.cast_mul]
 
-/-- **The dimension at a smaller level with trivial stabilisers.** For `J' ≤ J` of finite index,
-finitely many classes in `Γ \ G / J`, and `Γ ∩ g J' g⁻¹` trivial for every `g`, the level forms
-of level `J'` with coefficients `M` restricted to `J'` have dimension `[J : J'] · mass J · dim M`.
-The stabilisers `Γ ∩ g J g⁻¹` need not be trivial; they are finite because `J'` has finite index
-in `J`. -/
+/-- *The dimension at a smaller level with trivial stabilisers.* For $`J' \le J` of finite index,
+finitely many classes in $`\Gamma \backslash G / J`, and $`\Gamma \cap g J' g^{-1}` trivial for
+every $`g`, the level forms of level {lean}`J'` with coefficients {lean}`M` restricted to {lean}`J'`
+have dimension $`[J : J'] \cdot \operatorname{mass}(J) \cdot \dim M`. The stabilisers
+$`\Gamma \cap g J g^{-1}` need not be trivial; they are finite because {lean}`J'` has finite index
+in {lean}`J`. -/
 theorem finrank_levelForms_eq_relIndex_mul_orbitMass_mul {J' : Subgroup G} (hle : J' ≤ J)
     [J'.IsFiniteRelIndex J] [Finite (DoubleCoset.Quotient (Γ : Set G) J)] [FiniteDimensional K M]
     (h : ∀ g : G, mackeySubgroup g J' Γ = ⊥) :

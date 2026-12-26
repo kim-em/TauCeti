@@ -8,27 +8,31 @@ module
 public import Mathlib.Algebra.Lie.UniversalEnveloping
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 public import TauCeti.Algebra.Lie.OfAssociative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite associative targets for Lie representations
 
-An injective Lie map from `L` to a finite-dimensional associative algebra `A` gives a faithful
-finite-dimensional representation: let `L` act on `A` by left multiplication. Conversely, a
+An injective Lie map from $`L` to a finite-dimensional associative algebra $`A` gives a faithful
+finite-dimensional representation: let $`L` act on $`A` by left multiplication. Conversely, a
 faithful finite-dimensional representation extends uniquely to an algebra homomorphism from the
-universal enveloping algebra whose restriction to `L` remains injective.
+universal enveloping algebra whose restriction to $`L` remains injective.
 
 Thus existence of a faithful finite-dimensional representation is equivalent to existence of a
 finite-dimensional associative target of the universal enveloping algebra that separates the
-canonical copy of `L`. This interface lets constructions of finite quotients of `U(L)` produce
+canonical copy of $`L`. This interface lets constructions of finite quotients of $`U(L)` produce
 representations without repeating the left-regular argument.
 
 ## Main results
 
-* `TauCeti.ado_of_finiteAssociativeEmbedding`: an associative embedding gives a faithful
+* {forward}`TauCeti.ado_of_finiteAssociativeEmbedding`: an associative embedding gives a faithful
   finite-dimensional representation.
-* `TauCeti.ado_of_finiteEnvelopingTarget`: a finite target of the enveloping algebra gives such a
-  representation.
-* `TauCeti.faithfulRepresentation_iff_finiteEnvelopingTarget`: the finite-target equivalence.
+* {forward}`TauCeti.ado_of_finiteEnvelopingTarget`: a finite target of the enveloping algebra gives
+  such a representation.
+* {forward}`TauCeti.faithfulRepresentation_iff_finiteEnvelopingTarget`: the finite-target
+  equivalence.
 -/
 
 public section
@@ -53,7 +57,7 @@ theorem ado_of_finiteAssociativeEmbedding {A : Type u} [Ring A] [Algebra K A]
     (LieHom.leftRegularRep_injective_iff f).2 hf⟩
 
 /-- A finite-dimensional associative target of the universal enveloping algebra which separates
-the canonical copy of `L` yields a faithful finite-dimensional representation. -/
+the canonical copy of {lean}`L` yields a faithful finite-dimensional representation. -/
 theorem ado_of_finiteEnvelopingTarget {A : Type u} [Ring A] [Algebra K A]
     [FiniteDimensional K A] (q : UniversalEnvelopingAlgebra K L →ₐ[K] A)
     (hq : Function.Injective

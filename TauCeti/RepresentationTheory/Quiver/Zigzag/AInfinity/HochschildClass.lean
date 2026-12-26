@@ -9,154 +9,164 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.IntrinsicFormality.Criterion
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Backtrack
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero quartic Hochschild classes of zigzag algebras
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`). Its Hochschild cohomology `HH^{4, -2}(Z, Z)` is the
-obstruction group for the quartic operations of minimal `A∞` structures on `Z`
-(`TauCeti.AInfinityAlgebra.HochschildVanishesAt`). This file shows that it is nonzero, over every
-nontrivial commutative ring, as soon as some vertex `v` of `G` has four distinct neighbours, for
-example the centre of the affine `D₄` graph, or two vertices of `G` with three distinct neighbours
-each are joined by a walk of a suitable shape, for example the two branch vertices of the affine
-`Dₙ` graphs for `n ≥ 5`. The class is that of the loop operation `TauCeti.zigzagLoopOperation` of
-a single closed walk which goes from a neighbour of `v` to `v`, makes a detour to another neighbour
-and back, and returns.
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`). Its Hochschild cohomology $`HH^{4, -2}(Z, Z)` is the
+obstruction group for the quartic operations of minimal $`A_\infty` structures on $`Z`
+({name}`TauCeti.AInfinityAlgebra.HochschildVanishesAt`). This file shows that it is nonzero, over
+every nontrivial commutative ring, as soon as some vertex $`v` of $`G` has four distinct neighbours,
+for example the centre of the affine $`D_4` graph, or two vertices of $`G` with three distinct
+neighbours each are joined by a walk of a suitable shape, for example the two branch vertices of the
+affine $`D_n` graphs for $`n \ge 5`. The class is that of the loop operation
+{name}`TauCeti.zigzagLoopOperation` of a single closed walk which goes from a neighbour of $`v` to
+$`v`, makes a detour to another neighbour and back, and returns.
 
 ## The detecting cycle
 
-Since `Z` is a symmetric algebra, a Hochschild cochain can be paired with a Hochschild chain by
-means of the trace `TauCeti.zigzagTrace`. Fix a symmetric matrix `a` of weights on pairs of darts
-which vanishes on the pairs of darts with distinct heads. Write `B d e` for the backtrack walk
-`TauCeti.zigzagBacktrackWalk G e.symm d`, that is the darts `e, e.symm, d, d.symm` in product
-order, and `B' d e` for its rotation `e.symm, d, d.symm, e`. The functional
+Since $`Z` is a symmetric algebra, a Hochschild cochain can be paired with a Hochschild chain by
+means of the trace {name}`TauCeti.zigzagTrace`. Fix a symmetric matrix $`a` of weights on pairs of
+darts which vanishes on the pairs of darts with distinct heads. Write $`B(d, e)` for the backtrack
+walk
+{forward_lean}`fun {V : Type} (G : SimpleGraph V) (d e : G.Dart) ↦ TauCeti.zigzagBacktrackWalk G e.symm d`,
+that is the darts $`e, \operatorname{symm}(e), d, \operatorname{symm}(d)` in product order, and
+$`B'(d, e)` for its rotation $`\operatorname{symm}(e), d, \operatorname{symm}(d), e`. The functional
 
-```text
+```
 Λ(F) = ∑ d e, a d e (tr F(B' d e) - tr F(B d e)),
 ```
 
-evaluated on the words of the corresponding arrows (`TauCeti.zigzagBacktrackPairing`), vanishes on
-every Hochschild coboundary of degree zero as soon as the weights satisfy the balance condition
+evaluated on the words of the corresponding arrows ({forward}`TauCeti.zigzagBacktrackPairing`),
+vanishes on every Hochschild coboundary of degree zero as soon as the weights satisfy the balance
+condition
 
-```text
+```
 ∑ d, a d e = a e.symm e.symm    for every dart e
 ```
 
-(`TauCeti.zigzagBacktrackPairing_hochschildDifferential_eq_zero`).
-On a word of four arrows the Hochschild differential of a suspended cochain `φ` is
+({forward}`TauCeti.zigzagBacktrackPairing_hochschildDifferential_eq_zero`).
+On a word of four arrows the Hochschild differential of a suspended cochain $`\varphi` is
 
-```text
+```
 δφ(x₀, x₁, x₂, x₃) = φ(x₀x₁, x₂, x₃) + φ(x₀, x₁x₂, x₃) + φ(x₀, x₁, x₂x₃)
                        - φ(x₀, x₁, x₂) x₃ - x₀ φ(x₁, x₂, x₃)
 ```
 
-(`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod`), and on the words
-above the only nonzero products of consecutive arrows are backtracks, which are volume classes. For
-distinct darts `d` and `e` with head `v`, the outer terms of `B' d e` cancel against those of
-`B d e` and `B e d` by the trace property `tr(xy) = tr(yx)` and the symmetry of `a`, leaving terms
-containing the volume class `x_v`. For `d = e` the two words are the double backtracks
-`d.symm, d, d.symm, d` and `d, d.symm, d, d.symm`, which leave terms containing the volume classes
-at both ends of `d`; this is why the diagonal weight of `e.symm` enters the balance condition at
-`e`. The terms containing volume classes then cancel by the balance condition.
+({forward}`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod`), and on the
+words above the only nonzero products of consecutive arrows are backtracks, which are volume
+classes. For distinct darts $`d` and $`e` with head $`v`, the outer terms of $`B'(d, e)` cancel
+against those of $`B(d, e)` and $`B(e, d)` by the trace property
+$`\operatorname{tr}(xy) = \operatorname{tr}(yx)` and the symmetry of $`a`, leaving terms containing
+the volume class $`x_v`. For $`d = e` the two words are the double backtracks
+$`\operatorname{symm}(d), d, \operatorname{symm}(d), d` and
+$`d, \operatorname{symm}(d), d, \operatorname{symm}(d)`, which leave terms containing the volume
+classes at both ends of $`d`; this is why the diagonal weight of $`\operatorname{symm}(e)` enters
+the balance condition at $`e`. The terms containing volume classes then cancel by the balance
+condition.
 
 The balance condition holds in two situations.
 
-* Four distinct darts `δ i` with a common head, with the weights
+* Four distinct darts $`\delta i` with a common head, with the weights
 
-  ```text
-  a = [ 0 -1  0  1]
-      [-1  0  1  0]
-      [ 0  1  0 -1]
-      [ 1  0 -1  0]
-  ```
+  $$`a = \begin{pmatrix} 0 & -1 & 0 & 1 \\ -1 & 0 & 1 & 0 \\ 0 & 1 & 0 & -1 \\ 1 & 0 & -1 & 0 \end{pmatrix}`
 
-  on the pairs `(δ i, δ j)`, which have zero diagonal and zero row sums.
-* Distinct darts `d` and `e` with a common head `v`, joined by a non-backtracking walk of darts
-  `f 0, …, f n` to distinct darts `d'` and `e'` with a common head `w`. The weights are `1` on the
-  pair `{d, e}` and `-1` on the pairs `{d, (f 0).symm}` and `{e, (f 0).symm}`, then `2 (-1)^t` on
-  the diagonal entry of `(f t).symm` and on the pair `{f t, (f (t + 1)).symm}`, and finally
-  `(-1)^(n + 1)` times the weights `1, -1, -1` on the pairs `{d', e'}`, `{d', f n}`, `{e', f n}`.
-  The balance condition along the walk is a telescoping identity.
+  on the pairs $`(\delta i, \delta j)`, which have zero diagonal and zero row sums.
+* Distinct darts $`d` and $`e` with a common head $`v`, joined by a non-backtracking walk of darts
+  $`f 0, \ldots, f n` to distinct darts $`d'` and $`e'` with a common head $`w`. The weights are
+  $`1` on the pair $`\{d, e\}` and $`-1` on the pairs $`\{d, \operatorname{symm}(f(0))\}` and
+  $`\{e, \operatorname{symm}(f(0))\}`, then $`2 (-1)^t` on the diagonal entry of
+  $`\operatorname{symm}(f(t))` and on the pair $`\{f(t), \operatorname{symm}(f(t + 1))\}`, and
+  finally $`(-1)^{n + 1}` times the weights $`1, -1, -1` on the pairs $`\{d', e'\}`,
+  $`\{d', f(n)\}`, $`\{e', f(n)\}`. The balance condition along the walk is a telescoping identity.
 
-On the other hand `Λ` pairs the obstruction of the loop deformation
-`TauCeti.zigzagLoopAInfinityAlgebra` with coefficients `c`, its operation `m₄`, to
-`∑ d e, a d e (c (B' d e) - c (B d e))` (`TauCeti.zigzagBacktrackPairing_obstruction`). For the
-single walk `B' d e` with coefficient one, for distinct darts `d` and `e`, this is `a d e`, which
-is `1` for the pair `(δ 0, δ 3)` in the first situation and the pair `(d, e)` in the second. So its
-loop operation, a Hochschild cocycle
-(`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`), is not a coboundary
-(`TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single` and
-`not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk`),
-and `HH^{4, -2}(Z, Z) ≠ 0`. In particular this holds for every affine `Dₙ` graph with `n ≥ 4`
-(`TauCeti.not_hochschildVanishesAt_four_affineD`); see
-`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Basic` and
-`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`.
+On the other hand $`\Lambda` pairs the obstruction of the loop deformation
+{name}`TauCeti.zigzagLoopAInfinityAlgebra` with coefficients $`c`, its operation $`m_4`, to
+$`\sum_{d, e} a(d, e) \left(c(B'(d, e)) - c(B(d, e))\right)`
+({forward}`TauCeti.zigzagBacktrackPairing_obstruction`). For the single walk $`B'(d, e)` with
+coefficient one, for distinct darts $`d` and $`e`, this is $`a(d, e)`, which is $`1` for the pair
+$`(\delta 0, \delta 3)` in the first situation and the pair $`(d, e)` in the second. So its loop
+operation, a Hochschild cocycle
+({forward}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`), is not a
+coboundary
+({forward}`TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single`
+and
+{forward (full := TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk)}`not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk`),
+and $`HH^{4, -2}(Z, Z) \ne 0`. In particular this holds for every affine $`D_n` graph with
+$`n \ge 4`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Basic")}`TauCeti.not_hochschildVanishesAt_four_affineD`);
+see {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Basic` and
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`.
 
-This is consistent with `TauCeti.zigzagBacktrackOperation_coboundary`, by which the sum of the loop
-operations of a backtrack walk `B d e` and of its rotation `B' d e` is a coboundary: `Λ` takes
-opposite values on them. In particular the four rotations of one such walk with equal coefficients,
-as in Liu--Wang's affine `D₄` example, have a coboundary as their sum, while a single rotation does
-not.
+This is consistent with {name}`TauCeti.zigzagBacktrackOperation_coboundary`, by which the sum of the
+loop operations of a backtrack walk $`B(d, e)` and of its rotation $`B'(d, e)` is a coboundary:
+$`\Lambda` takes opposite values on them. In particular the four rotations of one such walk with
+equal coefficients, as in Liu--Wang's affine $`D_4` example, have a coboundary as their sum, while a
+single rotation does not.
 
 Kadeishvili's criterion
-`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt` therefore does not
-apply to such zigzag algebras. That the corresponding loop deformation is not `A∞` isomorphic to
-the strict zigzag algebra over every nontrivial commutative ring is proved in
-`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal`.
+{name}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt` therefore does
+not apply to such zigzag algebras. That the corresponding loop deformation is not $`A_\infty`
+isomorphic to the strict zigzag algebra over every nontrivial commutative ring is proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal`.
 
 ## Main definitions
 
-* `TauCeti.zigzagBacktrackPairing`: the functional `Λ` on suspended Hochschild cochains.
+* {forward}`TauCeti.zigzagBacktrackPairing`: the functional $`\Lambda` on suspended Hochschild
+  cochains.
 
 ## Main results
 
-* `TauCeti.zigzagStrictAInfinityAlgebra_taylor_subword_eq_zero_of_ne_two` and
-  `TauCeti.zigzagStrictAInfinityAlgebra_taylor_subword_two`: the Taylor map of the strict zigzag
-  algebra on a block of letters, zero unless the block has two letters.
-* `TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem`: the
+* {forward}`TauCeti.zigzagStrictAInfinityAlgebra_taylor_subword_eq_zero_of_ne_two` and
+  {forward}`TauCeti.zigzagStrictAInfinityAlgebra_taylor_subword_two`: the Taylor map of the strict
+  zigzag algebra on a block of letters, zero unless the block has two letters.
+* {forward}`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem`: the
   Hochschild differential of a degree-zero suspended cochain on a word of letters of path length
   one, of any length at least two.
-* `TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod`: the same on a word
-  of four letters, written out.
-* `TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_homogeneous`: the
+* {forward}`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod`: the same on
+  a word of four letters, written out.
+* {forward}`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_homogeneous`: the
   Hochschild differential of a degree-zero suspended cochain on a word of homogeneous letters of
   any degrees, with the Koszul signs of the collapsed products.
-* `TauCeti.zigzagBacktrackPairing_hochschildDifferential_eq_zero`: `Λ` vanishes on coboundaries
-  when its weights satisfy the balance condition.
-* `TauCeti.obstruction_zigzagLoopAInfinityAlgebra_of_tprod_eq_m`,
-  `TauCeti.obstruction_zigzagLoopAInfinityAlgebra_of_tprod` and
-  `TauCeti.zigzagTrace_obstruction_zigzagLoopAInfinityAlgebra_of_tprod`: the higher operation of a
-  loop deformation on any word as its operation on the Koszul-twisted letters, its value on a word
-  of arrows, in every arity, and the trace of that value.
-* `TauCeti.zigzagBacktrackPairing_obstruction`: the value of `Λ` on the quartic operation of a loop
-  deformation.
-* `TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`: the higher operation of
-  a loop deformation is a Hochschild cocycle, in every arity.
-* `TauCeti.not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra_of_not_exists_eq_obstruction`:
+* {forward}`TauCeti.zigzagBacktrackPairing_hochschildDifferential_eq_zero`: $`\Lambda` vanishes on
+  coboundaries when its weights satisfy the balance condition.
+* {forward}`TauCeti.obstruction_zigzagLoopAInfinityAlgebra_of_tprod_eq_m`,
+  {forward}`TauCeti.obstruction_zigzagLoopAInfinityAlgebra_of_tprod` and
+  {forward}`TauCeti.zigzagTrace_obstruction_zigzagLoopAInfinityAlgebra_of_tprod`: the higher
+  operation of a loop deformation on any word as its operation on the Koszul-twisted letters, its
+  value on a word of arrows, in every arity, and the trace of that value.
+* {forward}`TauCeti.zigzagBacktrackPairing_obstruction`: the value of $`\Lambda` on the quartic
+  operation of a loop deformation.
+* {forward}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`: the higher
+  operation of a loop deformation is a Hochschild cocycle, in every arity.
+* {forward}`TauCeti.not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra_of_not_exists_eq_obstruction`:
   a higher loop operation which is not a coboundary gives a nonzero class in
-  `HH^{n + 2, -n}(Z, Z)`.
-* `TauCeti.exists_zigzagBacktrackPairing_obstruction_single_eq_one` and
-  `TauCeti.exists_zigzagBacktrackPairing_obstruction_single_eq_one_of_walk`: balanced backtrack
-  weights pairing to `1` on a single quartic loop at a four-valent vertex or between two branch
-  vertices.
-* `TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra` and
-  `TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single`:
+  $`HH^{n + 2, -n}(Z, Z)`.
+* {forward}`TauCeti.exists_zigzagBacktrackPairing_obstruction_single_eq_one` and
+  {forward}`TauCeti.exists_zigzagBacktrackPairing_obstruction_single_eq_one_of_walk`: balanced
+  backtrack weights pairing to $`1` on a single quartic loop at a four-valent vertex or between two
+  branch vertices.
+* {forward}`TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra` and
+  {forward}`TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single`:
   quartic loop operations which are not Hochschild coboundaries.
-* `not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk`:
+* {forward (full := TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk)}`not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk`:
   the same at a vertex joined by a walk to another vertex, both with three distinct neighbours.
-* `TauCeti.not_hochschildVanishesAt_four_zigzagStrictAInfinityAlgebra` and
-  `TauCeti.not_hochschildVanishesAt_four_zigzagStrictAInfinityAlgebra_of_walk`:
-  `HH^{4, -2}(Z, Z) ≠ 0` when a vertex of `G` has four distinct neighbours, or two vertices with
+* {forward}`TauCeti.not_hochschildVanishesAt_four_zigzagStrictAInfinityAlgebra` and
+  {forward}`TauCeti.not_hochschildVanishesAt_four_zigzagStrictAInfinityAlgebra_of_walk`:
+  $`HH^{4, -2}(Z, Z) \ne 0` when a vertex of $`G` has four distinct neighbours, or two vertices with
   three distinct neighbours each are joined by a suitable walk.
 
 ## References
 
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
-  algebras*,
-  Section 4, for minimal `A∞` deformations of zigzag algebras and their Hochschild cohomology.
-* J.-L. Loday, *Cyclic Homology*, Chapter 1, for Hochschild chains and cochains and their duality.
+  algebras*, Section 4, for minimal $`A_\infty` deformations of zigzag algebras and their Hochschild
+  cohomology.
+* J.-L. Loday, _Cyclic Homology_, Chapter 1, for Hochschild chains and cochains and their duality.
 -/
 
 public section
@@ -211,8 +221,8 @@ theorem zigzagStrictAInfinityAlgebra_taylor_subword_two {n : ℕ}
     zigzagStrictAInfinityAlgebra_m_two_apply]
   norm_num
 
-/-- A homogeneous cochain `φ` of suspended degree zero maps any subword of elements of path length
-one into path length one. -/
+/-- A homogeneous cochain {lean}`φ` of suspended degree zero maps any subword of elements of path
+length one into path length one. -/
 theorem apply_subword_mem_zigzagIntegerGrade_one
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -227,17 +237,17 @@ theorem apply_subword_mem_zigzagIntegerGrade_one
     zigzagStrictAInfinityAlgebra_grading_piece, zero_add] at h
   exact h
 
-/-- **The Hochschild differential on words of homogeneous letters.** For a suspended cochain `φ`
-of degree zero and letters `x₀, …, x_{n+1}` of path-length degrees `d₀, …, d_{n+1}`,
+/-- *The Hochschild differential on words of homogeneous letters.* For a suspended cochain {lean}`φ`
+of degree zero and letters $`x_0, \ldots, x_{n+1}` of path-length degrees $`d_0, \ldots, d_{n+1}`,
 
-```text
+```
 δφ(x₀, …, x_{n+1}) = τ(φ(x₀, …, x_n)) x_{n+1} + τ(x₀) φ(x₁, …, x_{n+1})
     - ∑_{p ≤ n} (-1)^((d₀ - 1) + ⋯ + (d_{p-1} - 1)) φ(x₀, …, τ(x_p) x_{p+1}, …, x_{n+1}),
 ```
 
-where `τ` is the Koszul twist acting on a homogeneous element of degree `e` by `(-1)^e`. On
+where $`\tau` is the Koszul twist acting on a homogeneous element of degree $`e` by $`(-1)^e`. On
 letters of degree one this is
-`zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem`. -/
+{forward}`zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem`. -/
 theorem zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_homogeneous
     (φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G)
     {n : ℕ} (x : ℕ → nonisolatedZigzagQuotient k G) (d : ℕ → ℤ)
@@ -290,16 +300,16 @@ theorem zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_homogeneous
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Fin.val_zero, Fin.val_last, zero_add]
   abel
 
-/-- **The Hochschild differential on words of arrows of any length.** For a suspended cochain `φ`
-of degree zero and letters `x₀, …, x_{n+1}` of path length one, such as arrows,
+/-- *The Hochschild differential on words of arrows of any length.* For a suspended cochain
+{lean}`φ` of degree zero and letters $`x_0, \ldots, x_{n+1}` of path length one, such as arrows,
 
-```text
+```
 δφ(x₀, …, x_{n+1}) = ∑_{p ≤ n} φ(x₀, …, x_p x_{p+1}, …, x_{n+1})
                        - φ(x₀, …, x_n) x_{n+1} - x₀ φ(x₁, …, x_{n+1}).
 ```
 
 The quartic case, with the words written out, is
-`zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod`. -/
+{forward}`zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod`. -/
 theorem zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -342,10 +352,11 @@ theorem zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_me
   simp only [Finset.sum_neg_distrib, neg_mul, sub_neg_eq_add]
   abel
 
-/-- **The Hochschild differential on words of four letters of path length one.** For a suspended
-cochain `φ` of degree zero and letters `x₀, x₁, x₂, x₃` of path length one, such as arrows,
+/-- *The Hochschild differential on words of four letters of path length one.* For a suspended
+cochain {lean}`φ` of degree zero and letters $`x_0, x_1, x_2, x_3` of path length one, such as
+arrows,
 
-```text
+```
 δφ(x₀, x₁, x₂, x₃) = φ(x₀x₁, x₂, x₃) + φ(x₀, x₁x₂, x₃) + φ(x₀, x₁, x₂x₃)
                        - φ(x₀, x₁, x₂) x₃ - x₀ φ(x₁, x₂, x₃).
 ``` -/
@@ -390,8 +401,8 @@ end Differential
 
 section LoopObstruction
 
-/-- The higher operation of a loop deformation, its operation of arity `n + 2` for `n ≥ 1`, on a
-word of `n + 2` letters is the operation of arity `n + 2` of the loop deformation on the letters
+/-- The higher operation of a loop deformation, its operation of arity $`n + 2` for $`n \ge 1`, on a
+word of $`n + 2` letters is the operation of arity $`n + 2` of the loop deformation on the letters
 twisted by the Koszul signs of the suspension. -/
 theorem obstruction_zigzagLoopAInfinityAlgebra_of_tprod_eq_m {n : ℕ} (hn : 1 ≤ n)
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd)
@@ -409,10 +420,11 @@ theorem obstruction_zigzagLoopAInfinityAlgebra_of_tprod_eq_m {n : ℕ} (hn : 1 �
   dsimp only
   omega
 
-/-- **The higher operation of a loop deformation on arrows.** For `n ≥ 1` and coefficients `c` on
-walks of length `n + 2`, the obstruction of the loop deformation, its operation of arity `n + 2`,
-takes the arrows of `n + 2` darts `w` to the coefficient of `w` times the volume class at the head
-of `w 0`, up to the sign `∏ i, (-1) ^ (n + 1 - i)` of the suspension. -/
+/-- *The higher operation of a loop deformation on arrows.* For $`n \ge 1` and coefficients
+{lean}`c` on walks of length $`n + 2`, the obstruction of the loop deformation, its operation of
+arity $`n + 2`, takes the arrows of $`n + 2` darts {lean}`w` to the coefficient of {lean}`w` times
+the volume class at the head of {lean}`w 0`, up to the sign $`\prod_i (-1)^{n + 1 - i}` of the
+suspension. -/
 theorem obstruction_zigzagLoopAInfinityAlgebra_of_tprod {n : ℕ} (hn : 1 ≤ n)
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd)
     (w : Fin (n + 2) → G.Dart) :
@@ -433,10 +445,10 @@ theorem obstruction_zigzagLoopAInfinityAlgebra_of_tprod {n : ℕ} (hn : 1 ≤ n)
     smul_smul]
   simp [Units.coe_prod]
 
-/-- **The higher operation of a loop deformation under the trace.** For `n ≥ 1` and coefficients
-`c` on walks of length `n + 2`, the trace of the obstruction of the loop deformation, its operation
-of arity `n + 2`, on the arrows of `n + 2` darts `w` is the coefficient of `w` times the sign
-`∏ i, (-1) ^ (n + 1 - i)` of the suspension. -/
+/-- *The higher operation of a loop deformation under the trace.* For $`n \ge 1` and coefficients
+{lean}`c` on walks of length $`n + 2`, the trace of the obstruction of the loop deformation, its
+operation of arity $`n + 2`, on the arrows of $`n + 2` darts {lean}`w` is the coefficient of
+{lean}`w` times the sign $`\prod_i (-1)^{n + 1 - i}` of the suspension. -/
 theorem zigzagTrace_obstruction_zigzagLoopAInfinityAlgebra_of_tprod {n : ℕ} (hn : 1 ≤ n)
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd)
     (w : Fin (n + 2) → G.Dart) :
@@ -446,10 +458,10 @@ theorem zigzagTrace_obstruction_zigzagLoopAInfinityAlgebra_of_tprod {n : ℕ} (h
   rw [obstruction_zigzagLoopAInfinityAlgebra_of_tprod hn, map_smul, zigzagTrace_zigzagVolume,
     smul_eq_mul, mul_one]
 
-/-- **Loop obstructions are Hochschild cocycles.** The obstruction of the loop deformation with
-coefficients `c` on walks of length `n + 2` is a Hochschild cocycle of the strict zigzag algebra,
-since the two agree up to arity `n + 1`. For `n ≥ 1` this obstruction is the operation of arity
-`n + 2` of the loop deformation; for `n = 0` it vanishes. -/
+/-- *Loop obstructions are Hochschild cocycles.* The obstruction of the loop deformation with
+coefficients {lean}`c` on walks of length $`n + 2` is a Hochschild cocycle of the strict zigzag
+algebra, since the two agree up to arity $`n + 1`. For $`n \ge 1` this obstruction is the operation
+of arity $`n + 2` of the loop deformation; for $`n = 0` it vanishes. -/
 theorem hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra {n : ℕ}
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
     (𝒵).hochschildDifferential 1
@@ -473,11 +485,11 @@ theorem hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra {n : ℕ}
     fun z hz ↦ AInfinityAlgebra.taylor_apply_eq_of_forall_m_eq hG
       (fun r hr hrn ↦ hm r hr (by omega)) hz
 
-/-- **A loop obstruction which is not a coboundary gives a nonzero Hochschild class.** If the
-obstruction of a loop deformation in arity `n + 2` (for `n ≥ 1`, its operation of arity `n + 2`), a
-Hochschild cocycle of the strict zigzag algebra by
-`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`, is not the Hochschild
-differential of any suspended cochain of degree zero, then `HH^{n + 2, -n}(Z, Z) ≠ 0`. -/
+/-- *A loop obstruction which is not a coboundary gives a nonzero Hochschild class.* If the
+obstruction of a loop deformation in arity $`n + 2` (for $`n \ge 1`, its operation of arity
+$`n + 2`), a Hochschild cocycle of the strict zigzag algebra by
+{name}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`, is not the Hochschild
+differential of any suspended cochain of degree zero, then $`HH^{n + 2, -n}(Z, Z) \ne 0`. -/
 theorem not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra_of_not_exists_eq_obstruction {n : ℕ}
     (c : (Fin (n + 2) → G.Dart) →₀ k)
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd)
@@ -505,17 +517,19 @@ section Pairing
 variable [Fintype G.Dart]
 
 variable (hns) in
-/-- **The backtrack pairing** with weights `a d e` on pairs of darts: the linear functional on
-suspended Hochschild cochains `F` of the zigzag algebra
+/-- *The backtrack pairing* with weights $`a(d, e)` on pairs of darts: the linear functional on
+suspended Hochschild cochains $`F` of the zigzag algebra
 
-```text
+```
 Λ(F) = ∑ d e, a d e (tr F(B' d e) - tr F(B d e)),
 ```
 
-where `B d e` is the word of the arrows of the backtrack walk
-`TauCeti.zigzagBacktrackWalk G e.symm d`, namely `e, e.symm, d, d.symm`, and `B' d e` that of its
-rotation by one step, namely `e.symm, d, d.symm, e`. It is the pairing, through the trace, with the
-Hochschild chain `∑ d e, a d e (1 ⊗ B' d e - 1 ⊗ B d e)`. -/
+where $`B(d, e)` is the word of the arrows of the backtrack walk
+{forward_lean}`fun {V : Type} (G : SimpleGraph V) (d e : G.Dart) ↦ TauCeti.zigzagBacktrackWalk G e.symm d`,
+namely $`e, \operatorname{symm}(e), d, \operatorname{symm}(d)`, and $`B'(d, e)` that of its rotation
+by one step, namely $`\operatorname{symm}(e), d, \operatorname{symm}(d), e`. It is the pairing,
+through the trace, with the Hochschild chain
+$`\sum_{d, e} a(d, e) \left(1 \otimes B'(d, e) - 1 \otimes B(d, e)\right)`. -/
 noncomputable def zigzagBacktrackPairing (a : Matrix G.Dart G.Dart k) :
     (ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G)
       →ₗ[k] k :=
@@ -546,7 +560,8 @@ private theorem arrows_mem (d₀ d₁ d₂ d₃ : G.Dart) :
   fin_cases i <;> exact zigzagMk_ofArrow_mem_zigzagIntegerGrade_one k G _
 
 /-- The trace of a Hochschild coboundary on the rotated backtrack word
-`e.symm, d, d.symm, e`, for distinct darts `d` and `e` with head `v`. -/
+$`\operatorname{symm}(e), d, \operatorname{symm}(d), e`, for distinct darts {lean}`d` and {lean}`e`
+with head {lean}`v`. -/
 private theorem trace_hochschildDifferential_rotate
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -571,8 +586,9 @@ private theorem trace_hochschildDifferential_rotate
     (PiTensorProduct.tprod k).map_coord_zero (m := ![_, _, 0]) (2 : Fin 3) rfl]
   simp only [map_zero, zero_add, add_zero, map_sub]
 
-/-- The trace of a Hochschild coboundary on the backtrack word `e, e.symm, d, d.symm`, for
-distinct darts `d` and `e` with head `v`. -/
+/-- The trace of a Hochschild coboundary on the backtrack word
+$`e, \operatorname{symm}(e), d, \operatorname{symm}(d)`, for distinct darts {lean}`d` and {lean}`e`
+with head {lean}`v`. -/
 private theorem trace_hochschildDifferential_backtrack
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -604,8 +620,9 @@ private theorem trace_hochschildDifferential_backtrack
 private theorem arrow_symm_symm (d : G.Dart) : 𝔞 d.symm.symm = 𝔞 d :=
   congrArg (fun d : G.Dart ↦ 𝔞 d) d.symm_symm
 
-/-- The trace of a Hochschild coboundary on the double backtrack word `d, d.symm, d, d.symm`,
-whose products of consecutive arrows are the volume classes at the head and at the tail of `d`. -/
+/-- The trace of a Hochschild coboundary on the double backtrack word
+$`d, \operatorname{symm}(d), d, \operatorname{symm}(d)`, whose products of consecutive arrows are
+the volume classes at the head and at the tail of {lean}`d`. -/
 private theorem trace_hochschildDifferential_double
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -647,7 +664,7 @@ private theorem arrows_zigzagBacktrackWalk (d e : G.Dart) :
   fin_cases t <;> exact congrArg (fun d : G.Dart ↦ 𝔞 d) (by simp [zigzagBacktrackWalk_def])
 
 /-- The difference of the traces of a Hochschild coboundary on the rotated backtrack word of
-`d` and `e` and on the backtrack word, for distinct darts with a common head. -/
+{lean}`d` and {lean}`e` and on the backtrack word, for distinct darts with a common head. -/
 private theorem trace_hochschildDifferential_rotate_sub_backtrack
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -673,7 +690,7 @@ private theorem trace_hochschildDifferential_rotate_sub_backtrack
   ring
 
 /-- The difference of the traces of a Hochschild coboundary on the double backtrack words of
-`d.symm` and of `d`. -/
+{lean}`d.symm` and of {lean}`d`. -/
 private theorem trace_hochschildDifferential_double_symm_sub
     {φ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece ((𝒵).grading.shift 1))
@@ -737,10 +754,11 @@ variable [Finite V] {hns : ∀ i : V, ∃ j, G.Adj i j}
 
 local notation "𝒵" => zigzagStrictAInfinityAlgebra k hns
 
-/-- **The backtrack pairing vanishes on Hochschild coboundaries.** Let `a` be a symmetric matrix of
-weights on pairs of darts which vanishes on pairs of darts with distinct heads, and whose column
-sums satisfy the balance condition `∑ d, a d e = a e.symm e.symm` at every dart `e`. Then the
-backtrack pairing with weights `a` vanishes on the Hochschild differential of every suspended
+/-- *The backtrack pairing vanishes on Hochschild coboundaries.* Let {lean}`a` be a symmetric matrix
+of weights on pairs of darts which vanishes on pairs of darts with distinct heads, and whose column
+sums satisfy the balance condition
+$`\sum_d a(d, e) = a(\operatorname{symm}(e), \operatorname{symm}(e))` at every dart $`e`. Then the
+backtrack pairing with weights {lean}`a` vanishes on the Hochschild differential of every suspended
 cochain of degree zero. -/
 theorem zigzagBacktrackPairing_hochschildDifferential_eq_zero {a : Matrix G.Dart G.Dart k}
     (ha : a.IsSymm) (hhead : ∀ d e, d.snd ≠ e.snd → a d e = 0)
@@ -781,10 +799,10 @@ theorem zigzagBacktrackPairing_hochschildDifferential_eq_zero {a : Matrix G.Dart
   rw [Finset.sum_congr rfl fun d _ ↦ Finset.sum_congr rfl fun e _ ↦ key d e]
   exact sum_balanced_cancel ha hbal A B C
 
-/-- **The backtrack pairing of a quartic loop operation.** On the obstruction of the loop
-deformation with coefficients `c`, that is on its quartic operation, the backtrack pairing is
-`∑ d e, a d e (c (B' d e) - c (B d e))`, for `B d e` the backtrack walk of `e.symm` and `d` and
-`B' d e` its rotation by one step. -/
+/-- *The backtrack pairing of a quartic loop operation.* On the obstruction of the loop deformation
+with coefficients {lean}`c`, that is on its quartic operation, the backtrack pairing is
+$`\sum_{d, e} a(d, e) \left(c(B'(d, e)) - c(B(d, e))\right)`, for $`B(d, e)` the backtrack walk of
+$`\operatorname{symm}(e)` and $`d` and $`B'(d, e)` its rotation by one step. -/
 theorem zigzagBacktrackPairing_obstruction (a : Matrix G.Dart G.Dart k)
     (c : (Fin 4 → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
     zigzagBacktrackPairing hns a
@@ -799,12 +817,13 @@ theorem zigzagBacktrackPairing_obstruction (a : Matrix G.Dart G.Dart k)
     zigzagTrace_obstruction_zigzagLoopAInfinityAlgebra_of_tprod (n := 2) one_le_two c hc, hsign,
     Units.val_one, Int.cast_one, one_mul, one_mul]
 
-/-- **Quartic loop operations which are not Hochschild coboundaries.** Let `a` be a symmetric
+/-- *Quartic loop operations which are not Hochschild coboundaries.* Let {lean}`a` be a symmetric
 matrix of weights on pairs of darts which vanishes on pairs of darts with distinct heads and
-satisfies the balance condition `∑ d, a d e = a e.symm e.symm`. If the backtrack pairing of the
-coefficients `c` of a loop deformation is nonzero, its quartic operation, a Hochschild cocycle of
-the strict zigzag algebra by
-`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`, is not the Hochschild
+satisfies the balance condition
+$`\sum_d a(d, e) = a(\operatorname{symm}(e), \operatorname{symm}(e))`. If the backtrack pairing of
+the coefficients {lean}`c` of a loop deformation is nonzero, its quartic operation, a Hochschild
+cocycle of the strict zigzag algebra by
+{name}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`, is not the Hochschild
 differential of any suspended cochain of degree zero. -/
 theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra
     {a : Matrix G.Dart G.Dart k} (ha : a.IsSymm) (hhead : ∀ d e, d.snd ≠ e.snd → a d e = 0)
@@ -827,8 +846,9 @@ end Vanishing
 
 /-! ### Weights built from single-entry matrices -/
 
-/-- The rotation by one step of the backtrack walk of `e.symm` and `d`, for darts `d` and `e` with
-a common head, is a closed walk: a single coefficient on it is supported on closed walks. -/
+/-- The rotation by one step of the backtrack walk of {lean}`e.symm` and {lean}`d`, for darts
+{lean}`d` and {lean}`e` with a common head, is a closed walk: a single coefficient on it is
+supported on closed walks. -/
 theorem fst_eq_snd_of_mem_support_single_rotate_zigzagBacktrackWalk {k : Type w} [Zero k]
     {d e : G.Dart} (h : e.snd = d.snd) (r : k) :
     ∀ w ∈ (Finsupp.single (fun t ↦ zigzagBacktrackWalk G e.symm d (t + 1)) r).support, ∀ i,
@@ -846,9 +866,9 @@ private theorem single_apply_eq_zero_of_snd_ne [DecidableEq V] {x y : G.Dart} (h
 
 variable [Fintype G.Dart]
 
-/-- On the coefficient one on the rotated backtrack walk of `e₀.symm` and `d₀`, for distinct
-darts, the sum computing the backtrack pairing of a quartic loop operation is the weight
-`a d₀ e₀`: no other rotated backtrack walk, and no backtrack walk, is this walk. -/
+/-- On the coefficient one on the rotated backtrack walk of {lean}`e₀.symm` and {lean}`d₀`, for
+distinct darts, the sum computing the backtrack pairing of a quartic loop operation is the weight
+{lean}`a d₀ e₀`: no other rotated backtrack walk, and no backtrack walk, is this walk. -/
 private theorem sum_mul_single_rotate_zigzagBacktrackWalk (a : Matrix G.Dart G.Dart k)
     {d₀ e₀ : G.Dart} (h : d₀ ≠ e₀) :
     ∑ d, ∑ e, a d e *
@@ -878,7 +898,8 @@ private theorem sum_mul_single_rotate_zigzagBacktrackWalk (a : Matrix G.Dart G.D
     exact (h (by rw [h1, ← h0, SimpleGraph.Dart.symm_symm])).elim
   simp [h₀, h₁, ite_and]
 
-/-- The failure of the balance condition `∑ d, a d e = a e.symm e.symm` at each dart `e`. -/
+/-- The failure of the balance condition
+$`\sum_d a(d, e) = a(\operatorname{symm}(e), \operatorname{symm}(e))` at each dart $`e`. -/
 private def balanceDefect : Matrix G.Dart G.Dart k →ₗ[k] G.Dart → k where
   toFun a e := ∑ d, a d e - a e.symm e.symm
   map_add' a b := by
@@ -931,7 +952,7 @@ private theorem fourWeights_sum (j : Fin 4) :
     ∑ i, (fourWeights : Matrix (Fin 4) (Fin 4) k) i j = 0 := by
   fin_cases j <;> simp [fourWeights, Fin.sum_univ_four]
 
-/-- The weights `fourWeights` on four darts `δ i`. -/
+/-- The weights {name}`fourWeights` on four darts $`\delta i`. -/
 private def fourDartWeights [DecidableEq V] (δ : Fin 4 → G.Dart) : Matrix G.Dart G.Dart k :=
   ∑ i, ∑ j, Matrix.single (δ i) (δ j) (fourWeights i j)
 
@@ -975,11 +996,13 @@ variable [Finite V] {hns : ∀ i : V, ∃ j, G.Adj i j}
 
 local notation "𝒵" => zigzagStrictAInfinityAlgebra k hns
 
-/-- **Balanced backtrack weights evaluating to `1` on a single four-valent quartic loop.** Let
-`δ 0, …, δ 3` be four distinct darts with a common head `v`. There is a symmetric matrix `a` of
-weights on pairs of darts, vanishing on pairs with distinct heads and satisfying the balance
-condition `∑ d, a d e = a e.symm e.symm`, whose backtrack pairing with the quartic obstruction of
-the single closed walk `(δ 3).symm, δ 0, (δ 0).symm, δ 3` equals `1`. -/
+/-- *Balanced backtrack weights evaluating to $`1` on a single four-valent quartic loop.* Let
+$`\delta 0, \ldots, \delta 3` be four distinct darts with a common head {lean}`v`. There is a
+symmetric matrix $`a` of weights on pairs of darts, vanishing on pairs with distinct heads and
+satisfying the balance condition
+$`\sum_d a(d, e) = a(\operatorname{symm}(e), \operatorname{symm}(e))`, whose backtrack pairing with
+the quartic obstruction of the single closed walk {lean}`![(δ 3).symm, δ 0, (δ 0).symm, δ 3]` equals
+$`1`. -/
 theorem exists_zigzagBacktrackPairing_obstruction_single_eq_one [Fintype G.Dart]
     {δ : Fin 4 → G.Dart} (hδ : Function.Injective δ) {v : V} (hv : ∀ i, (δ i).snd = v) :
     ∃ a : Matrix G.Dart G.Dart k, a.IsSymm ∧ (∀ d e, d.snd ≠ e.snd → a d e = 0) ∧
@@ -996,12 +1019,12 @@ theorem exists_zigzagBacktrackPairing_obstruction_single_eq_one [Fintype G.Dart]
     sum_mul_single_rotate_zigzagBacktrackWalk _ (hδ.ne (by decide)), fourDartWeights_apply hδ]
   simp [fourWeights]
 
-/-- **A quartic loop operation which is not a Hochschild coboundary.** Let `δ 0, …, δ 3` be four
-distinct darts with a common head `v`, for instance the darts into `v` from four distinct
-neighbours. The loop operation of the closed walk `(δ 3).symm, δ 0, (δ 0).symm, δ 3` (in product
-order), the rotation of the backtrack walk of `(δ 3).symm` and `δ 0`, is a Hochschild cocycle of
-the strict zigzag algebra
-(`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`), and it is not the
+/-- *A quartic loop operation which is not a Hochschild coboundary.* Let
+$`\delta 0, \ldots, \delta 3` be four distinct darts with a common head {lean}`v`, for instance the
+darts into {lean}`v` from four distinct neighbours. The loop operation of the closed walk
+{lean}`![(δ 3).symm, δ 0, (δ 0).symm, δ 3]` (in product order), the rotation of the backtrack walk
+of {lean}`(δ 3).symm` and {lean}`δ 0`, is a Hochschild cocycle of the strict zigzag algebra
+({name}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`), and it is not the
 Hochschild differential of any suspended cochain of degree zero. -/
 theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single
     [Nontrivial k] {δ : Fin 4 → G.Dart} (hδ : Function.Injective δ) {v : V}
@@ -1022,11 +1045,11 @@ theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlge
   exact not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra ha hhead hbal
     _ _ (by rw [h1]; exact one_ne_zero)
 
-/-- **The quartic Hochschild cohomology `HH^{4, -2}` of a zigzag algebra is nonzero** when four
-distinct darts of `G` have a common head, that is when some vertex has four distinct neighbours,
-over every nontrivial commutative ring: some Hochschild cocycle of the strict zigzag algebra of
-suspended degree one, concentrated on words of length four, is not the Hochschild differential of
-a cochain of degree zero. -/
+/-- *The quartic Hochschild cohomology $`HH^{4, -2}` of a zigzag algebra is nonzero* when four
+distinct darts of {lean}`G` have a common head, that is when some vertex has four distinct
+neighbours, over every nontrivial commutative ring: some Hochschild cocycle of the strict zigzag
+algebra of suspended degree one, concentrated on words of length four, is not the Hochschild
+differential of a cochain of degree zero. -/
 theorem not_hochschildVanishesAt_four_zigzagStrictAInfinityAlgebra [Nontrivial k]
     {δ : Fin 4 → G.Dart} (hδ : Function.Injective δ) {v : V} (hv : ∀ i, (δ i).snd = v) :
     ¬(𝒵).HochschildVanishesAt ⟨4, by norm_num⟩ :=
@@ -1051,9 +1074,9 @@ private theorem pairWeights_apply_eq_zero_of_snd_ne {x y : G.Dart} (h : x.snd = 
   rw [pairWeights, Matrix.add_apply, single_apply_eq_zero_of_snd_ne h _ hde,
     single_apply_eq_zero_of_snd_ne h.symm _ hde, add_zero]
 
-/-- The weights detecting a quartic Hochschild class at a vertex `d.snd` with three distinct
-neighbours, joined by the walk of darts `f` to another vertex with three distinct neighbours: the
-backtracks at the two ends, and alternating weights along the walk. -/
+/-- The weights detecting a quartic Hochschild class at a vertex {lean}`d.snd` with three distinct
+neighbours, joined by the walk of darts {lean}`f` to another vertex with three distinct neighbours:
+the backtracks at the two ends, and alternating weights along the walk. -/
 private def branchWeights (d e d' e' : G.Dart) {n : ℕ} (f : Fin (n + 1) → G.Dart) :
     Matrix G.Dart G.Dart k :=
   pairWeights d e - pairWeights d (f 0).symm - pairWeights e (f 0).symm +
@@ -1143,12 +1166,13 @@ variable [Finite V] {hns : ∀ i : V, ∃ j, G.Adj i j}
 
 local notation "𝒵" => zigzagStrictAInfinityAlgebra k hns
 
-/-- **Balanced backtrack weights evaluating to `1` on a single quartic loop at two branch
-vertices.** Under the hypotheses of a non-backtracking walk joining two vertices with three
-distinct neighbours each, there is a symmetric matrix `a` of weights on pairs of darts, vanishing
-on pairs with distinct heads and satisfying the balance condition `∑ d, a d e = a e.symm e.symm`,
-whose backtrack pairing with the quartic obstruction of the single closed walk
-`e.symm, d, d.symm, e` equals `1`. -/
+/-- *Balanced backtrack weights evaluating to $`1` on a single quartic loop at two branch vertices.*
+Under the hypotheses of a non-backtracking walk joining two vertices with three distinct neighbours
+each, there is a symmetric matrix $`a` of weights on pairs of darts, vanishing on pairs with
+distinct heads and satisfying the balance condition
+$`\sum_d a(d, e) = a(\operatorname{symm}(e), \operatorname{symm}(e))`, whose backtrack pairing with
+the quartic obstruction of the single closed walk
+$`\operatorname{symm}(e), d, \operatorname{symm}(d), e` equals $`1`. -/
 theorem exists_zigzagBacktrackPairing_obstruction_single_eq_one_of_walk [Fintype G.Dart]
     {d e d' e' : G.Dart} {n : ℕ} {f : Fin (n + 1) → G.Dart} (hde : d ≠ e)
     (hed : e.snd = d.snd) (hf₀ : (f 0).fst = d.snd) (hdf : d ≠ (f 0).symm)
@@ -1170,15 +1194,16 @@ theorem exists_zigzagBacktrackPairing_obstruction_single_eq_one_of_walk [Fintype
   rw [zigzagBacktrackPairing_obstruction, sum_mul_single_rotate_zigzagBacktrackWalk _ hde,
     branchWeights_apply_self hde hdf hef hf hfd hd' he']
 
-/-- **A quartic loop operation at a vertex joined by a walk to another branch vertex which is not a
-Hochschild coboundary.** Let `d` and `e` be distinct darts with a common head `v`, and let the
-non-backtracking walk of darts `f 0, …, f n` lead from `v`, along neither `d.symm` nor `e.symm`,
-to a vertex `w` without returning to `v`. Let `d'` and `e'` be distinct darts with head `w`, both
-distinct from the last dart `f n` of the walk. Thus `v` and `w` each have three distinct neighbours,
-as do the two branch vertices of the affine `Dₙ` graphs for `n ≥ 5`. The loop operation of the
-closed walk `e.symm, d, d.symm, e` (in product order), the rotation of the backtrack walk of
-`e.symm` and `d`, is a Hochschild cocycle of the strict zigzag algebra
-(`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`), and it is not the
+/-- *A quartic loop operation at a vertex joined by a walk to another branch vertex which is not a
+Hochschild coboundary.* Let {lean}`d` and {lean}`e` be distinct darts with a common head $`v`, and
+let the non-backtracking walk of darts $`f 0, \ldots, f n` lead from $`v`, along neither
+{lean}`d.symm` nor {lean}`e.symm`, to a vertex $`w` without returning to $`v`. Let {lean}`d'` and
+{lean}`e'` be distinct darts with head $`w`, both distinct from the last dart {lean}`f (Fin.last n)`
+of the walk. Thus $`v` and $`w` each have three distinct neighbours, as do the two branch vertices
+of the affine $`D_n` graphs for $`n \ge 5`. The loop operation of the closed walk
+$`\operatorname{symm}(e), d, \operatorname{symm}(d), e` (in product order), the rotation of the
+backtrack walk of {lean}`e.symm` and {lean}`d`, is a Hochschild cocycle of the strict zigzag algebra
+({name}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`), and it is not the
 Hochschild differential of any suspended cochain of degree zero. -/
 theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_single_of_walk
     [Nontrivial k] {d e d' e' : G.Dart} {n : ℕ} {f : Fin (n + 1) → G.Dart} (hde : d ≠ e)
@@ -1204,12 +1229,12 @@ theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlge
   exact not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra ha hhead hbal
     _ _ (by rw [h1]; exact one_ne_zero)
 
-/-- **The quartic Hochschild cohomology `HH^{4, -2}` of a zigzag algebra is nonzero** when `G` has
-two vertices with three distinct neighbours each, joined by a non-backtracking walk which leaves
+/-- *The quartic Hochschild cohomology $`HH^{4, -2}` of a zigzag algebra is nonzero* when {lean}`G`
+has two vertices with three distinct neighbours each, joined by a non-backtracking walk which leaves
 the first through its third neighbour, enters the second through its third neighbour, and does not
 return to the first, over every nontrivial commutative ring. The hypotheses are those of the
-previous theorem, which shows that the loop operation of the walk `e.symm, d, d.symm, e` is not a
-Hochschild coboundary. -/
+previous theorem, which shows that the loop operation of the walk
+$`\operatorname{symm}(e), d, \operatorname{symm}(d), e` is not a Hochschild coboundary. -/
 theorem not_hochschildVanishesAt_four_zigzagStrictAInfinityAlgebra_of_walk [Nontrivial k]
     {d e d' e' : G.Dart} {n : ℕ} {f : Fin (n + 1) → G.Dart} (hde : d ≠ e)
     (hed : e.snd = d.snd) (hf₀ : (f 0).fst = d.snd) (hdf : d ≠ (f 0).symm)

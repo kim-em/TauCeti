@@ -7,42 +7,50 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Coinvariants
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring a representation with the permutation bimodule of a biset
 
-Let `L` be a group, `X` a set with a right action of `L` (written as a left action of `Lᵐᵒᵖ`,
-`x · l = op l • x`) and `ρ` a representation of `L` on a module `V` over a commutative ring `k`.
-The free module `k[X]` is a right module over the group algebra `k[L]`, and this file constructs
-the tensor product
+Let $`L` be a group, $`X` a set with a right action of $`L` (written as a left action of $`L^{mop}`,
+$`x \cdot l = op l \cdot x`) and $`\rho` a representation of $`L` on a module $`V` over a
+commutative ring $`k`. The free module $`k[X]` is a right module over the group algebra $`k[L]`, and
+this file constructs the tensor product
 
-`k[X] ⊗_{k[L]} V`.
+$`k[X] \otimes_{k[L]} V`.
 
-As in Mathlib's induced representation `Representation.IndV`, it is formed as the module of
-coinvariants of a representation of `L` on `k[X] ⊗[k] V`, here `Representation.bisetTprod`, in
-which `l` sends `[x] ⊗ v` to `[x · l⁻¹] ⊗ ρ l v`: its coinvariants are the quotient of
-`k[X] ⊗[k] V` by the balancing relations `(a · l) ⊗ v - a ⊗ ρ l v`
-(`Representation.coinvariantsKer_bisetTprod_eq_span`).
+As in Mathlib's induced representation
+{name (scope := "Mathlib.RepresentationTheory.Induced")}`Representation.IndV`, it is formed as the
+module of coinvariants of a representation of $`L` on $`k[X] \otimes_{k} V`, here
+{forward}`Representation.bisetTprod`, in which $`l` sends $`[x] \otimes v` to
+$`[x \cdot l^{-1}] \otimes \rho l v`: its coinvariants are the quotient of $`k[X] \otimes_{k} V` by
+the balancing relations $`(a \cdot l) \otimes v - a \otimes \rho l v`
+({forward}`Representation.coinvariantsKer_bisetTprod_eq_span`).
 
-When a monoid `G` acts on `X` on the left, commuting with `L`, so that `X` is a `(G, L)`-biset and
-`k[X]` a `(k[G], k[L])`-bimodule, `G` acts on `k[X] ⊗_{k[L]} V` through the first factor
-(`Representation.bisetTensor`), and the construction is a functor from representations of `L` to
-representations of `G` (`TauCeti.bisetTensorFunctor`). Induction, inflation and their composites,
-such as Harish-Chandra induction, are functors of this form.
+When a monoid $`G` acts on $`X` on the left, commuting with $`L`, so that $`X` is a $`(G, L)`-biset
+and $`k[X]` a $`(k[G], k[L])`-bimodule, $`G` acts on $`k[X] \otimes_{k[L]} V` through the first
+factor ({forward}`Representation.bisetTensor`), and the construction is a functor from
+representations of $`L` to representations of $`G` ({forward}`TauCeti.bisetTensorFunctor`).
+Induction, inflation and their composites, such as Harish-Chandra induction, are functors of this
+form.
 
 ## Main definitions
 
-* `Representation.bisetTprod X ρ`: the representation of `L` on `k[X] ⊗[k] V` whose coinvariants
-  are `k[X] ⊗_{k[L]} V`.
-* `Representation.bisetTensor G X ρ`: the representation of `G` on `k[X] ⊗_{k[L]} V`.
-* `Representation.IntertwiningMap.bisetTensor G X f`: the map `k[X] ⊗_{k[L]} V → k[X] ⊗_{k[L]} W`
-  induced by an intertwining map `f : V → W`.
-* `TauCeti.bisetTensorFunctor k G X`: the functor `k[X] ⊗_{k[L]} -` from `Rep k L` to `Rep k G`.
+* {forward}`Representation.bisetTprod` of $`X` and $`\rho`: the representation of $`L` on
+  $`k[X] \otimes_{k} V` whose coinvariants are $`k[X] \otimes_{k[L]} V`.
+* {forward}`Representation.bisetTensor` of $`G`, $`X` and $`\rho`: the representation of $`G` on
+  $`k[X] \otimes_{k[L]} V`.
+* {forward}`Representation.IntertwiningMap.bisetTensor` of $`G`, $`X` and $`f`: the map
+  $`k[X] \otimes_{k[L]} V \to k[X] \otimes_{k[L]} W` induced by an intertwining map $`f : V \to W`.
+* {forward}`TauCeti.bisetTensorFunctor` of $`k`, $`G` and $`X`: the functor
+  $`k[X] \otimes_{k[L]} -` from $`\operatorname{Rep}(k, L)` to $`\operatorname{Rep}(k, G)`.
 
 ## References
 
-* S. Bouc, *Biset functors for finite groups*, Lecture Notes in Math. **1990**, Springer, 2010,
-  Chapters 1 and 2 (the functor `k[X] ⊗_{k[L]} -` attached to a biset `X`).
+* S. Bouc, _Biset functors for finite groups_, Lecture Notes in Math. *1990*, Springer, 2010,
+  Chapters 1 and 2 (the functor $`k[X] \otimes_{k[L]} -` attached to a biset $`X`).
 -/
 
 public noncomputable section
@@ -59,24 +67,26 @@ section Semiring
 variable {k L V : Type*} [CommSemiring k] [Group L] [AddCommMonoid V] [Module k V]
   (X : Type*) [MulAction Lᵐᵒᵖ X]
 
-/-- The representation of `L` on `k[X] ⊗[k] V`, for a right `L`-set `X` and a representation `ρ`
-of `L` on `V`, in which `l` sends `[x] ⊗ v` to `[x · l⁻¹] ⊗ ρ l v`. Its coinvariants are the tensor
-product `k[X] ⊗_{k[L]} V` of the right `k[L]`-module `k[X]` and the left `k[L]`-module `V`. -/
+/-- The representation of {lean}`L` on $`k[X] \otimes_{k} V`, for a right {lean}`L`-set {lean}`X`
+and a representation {lean}`ρ` of {lean}`L` on {lean}`V`, in which $`l` sends $`[x] \otimes v` to
+$`[x \cdot l^{-1}] \otimes \rho l v`. Its coinvariants are the tensor product
+$`k[X] \otimes_{k[L]} V` of the right $`k[L]`-module $`k[X]` and the left $`k[L]`-module {lean}`V`.
+-/
 def bisetTprod (ρ : Representation k L V) : Representation k L (k[X] ⊗[k] V) :=
   tprod ((ofMulAction k Lᵐᵒᵖ X).comp (MulEquiv.inv' L).toMonoidHom) ρ
 
 variable (ρ : Representation k L V)
 
-/-- `Representation.bisetTprod` is the tensor product of the permutation representation of `Lᵐᵒᵖ`
-on `k[X]`, turned into a representation of `L` by inversion, with `ρ`. -/
+/-- {name}`Representation.bisetTprod` is the tensor product of the permutation representation of
+$`L^{mop}` on $`k[X]`, turned into a representation of {lean}`L` by inversion, with {lean}`ρ`. -/
 theorem bisetTprod_def :
     ρ.bisetTprod X = tprod ((ofMulAction k Lᵐᵒᵖ X).comp (MulEquiv.inv' L).toMonoidHom) ρ :=
   (rfl)
 
 variable {X}
 
-/-- The action of `l` under `Representation.bisetTprod` is right translation by `l⁻¹` on `k[X]`
-tensored with the action of `l` on `V`. -/
+/-- The action of {lean}`l` under {name}`Representation.bisetTprod` is right translation by
+$`l^{-1}` on $`k[X]` tensored with the action of {lean}`l` on {lean}`V`. -/
 theorem bisetTprod_apply (l : L) :
     ρ.bisetTprod X l = TensorProduct.map (ofMulAction k Lᵐᵒᵖ X (op l)⁻¹) (ρ l) := by
   simp [bisetTprod_def]
@@ -95,22 +105,24 @@ section Tprod
 
 variable {X : Type*} [MulAction Lᵐᵒᵖ X] (ρ : Representation k L V)
 
-/-- The coinvariant kernel of `Representation.bisetTprod` is spanned by the balancing relations
-`(a · l) ⊗ v - a ⊗ ρ l v` of the tensor product over `k[L]`: the coinvariants are
-`k[X] ⊗_{k[L]} V`. -/
+/-- The coinvariant kernel of {name}`Representation.bisetTprod` is spanned by the balancing
+relations $`(a \cdot l) \otimes v - a \otimes \rho l v` of the tensor product over $`k[L]`: the
+coinvariants are $`k[X] \otimes_{k[L]} V`. -/
 theorem coinvariantsKer_bisetTprod_eq_span :
     Coinvariants.ker (ρ.bisetTprod X) = Submodule.span k {z | ∃ (a : k[X]) (v : V) (l : L),
       z = ofMulAction k Lᵐᵒᵖ X (op l) a ⊗ₜ v - a ⊗ₜ ρ l v} := by
   rw [bisetTprod_def, coinvariantsKer_tprod_eq_span]
   simp
 
-/-- **The balancing relation** in `k[X] ⊗_{k[L]} V`: `(a · l) ⊗ v = a ⊗ ρ l v`. -/
+/-- *The balancing relation* in $`k[X] \otimes_{k[L]} V`:
+$`(a \cdot l) \otimes v = a \otimes \rho l v`. -/
 theorem coinvariants_mk_ofMulAction_op_tmul (l : L) (a : k[X]) (v : V) :
     Coinvariants.mk (ρ.bisetTprod X) (ofMulAction k Lᵐᵒᵖ X (op l) a ⊗ₜ v) =
       Coinvariants.mk (ρ.bisetTprod X) (a ⊗ₜ ρ l v) := by
   rw [← Coinvariants.mk_self_apply (ρ.bisetTprod X) l, bisetTprod_apply_tmul, inv_self_apply]
 
-/-- The balancing relation on a basis vector of `k[X]`: `[x · l] ⊗ v = [x] ⊗ ρ l v`. -/
+/-- The balancing relation on a basis vector of $`k[X]`:
+$`[x \cdot l] \otimes v = [x] \otimes \rho l v`. -/
 @[simp]
 theorem coinvariants_mk_single_op_smul_tmul (l : L) (x : X) (r : k) (v : V) :
     Coinvariants.mk (ρ.bisetTprod X) (single (op l • x) r ⊗ₜ v) =
@@ -124,8 +136,9 @@ section Left
 variable (G : Type*) [Monoid G] (X : Type*) [MulAction Lᵐᵒᵖ X] [MulAction G X]
   [SMulCommClass G Lᵐᵒᵖ X]
 
-/-- For a `(G, L)`-biset `X` and a representation `ρ` of `L` on `V`, the representation of `G` on
-`k[X] ⊗_{k[L]} V` through the first factor: `g • (a ⊗ v) = (g • a) ⊗ v`. -/
+/-- For a $`(G, L)`-biset {lean}`X` and a representation {lean}`ρ` of {lean}`L` on {lean}`V`, the
+representation of {lean}`G` on $`k[X] \otimes_{k[L]} V` through the first factor:
+$`g \cdot (a \otimes v) = (g \cdot a) \otimes v`. -/
 def bisetTensor (ρ : Representation k L V) : Representation k G (ρ.bisetTprod X).Coinvariants where
   toFun g := Coinvariants.map _ _ ⟨(ofMulAction k G X g).rTensor V, fun l ↦ by
     -- The action of `g` on `k[X]` commutes with the right action of `L`, so it is an intertwining
@@ -148,8 +161,9 @@ theorem bisetTensor_mk_tmul (g : G) (a : k[X]) (v : V) :
   simp [bisetTensor]
 
 variable (G X) in
-/-- An intertwining map `f : V → W` of representations of `L` induces an intertwining map
-`k[X] ⊗_{k[L]} V → k[X] ⊗_{k[L]} W` of representations of `G`, by `a ⊗ v ↦ a ⊗ f v`. -/
+/-- An intertwining map $`f : V \to W` of representations of {lean}`L` induces an intertwining map
+$`k[X] \otimes_{k[L]} V \to k[X] \otimes_{k[L]} W` of representations of {lean}`G`, by
+$`a \otimes v \mapsto a \otimes f v`. -/
 def IntertwiningMap.bisetTensor (f : IntertwiningMap ρ σ) :
     IntertwiningMap (ρ.bisetTensor G X) (σ.bisetTensor G X) where
   toLinearMap := Coinvariants.map (ρ.bisetTprod X) (σ.bisetTprod X)
@@ -188,11 +202,12 @@ namespace TauCeti
 variable (k : Type u) [CommRing k] (G : Type v) [Monoid G] {L : Type v'} [Group L] (X : Type x)
   [MulAction Lᵐᵒᵖ X] [MulAction G X] [SMulCommClass G Lᵐᵒᵖ X]
 
-/-- For a `(G, L)`-biset `X`, the functor `k[X] ⊗_{k[L]} -` from representations of `L` to
-representations of `G`: tensoring with the permutation bimodule of `X`.
+/-- For a $`(G, L)`-biset {lean}`X`, the functor $`k[X] \otimes_{k[L]} -` from representations of
+{lean}`L` to representations of {lean}`G`: tensoring with the permutation bimodule of {lean}`X`.
 
-The body is exposed so that `(bisetTensorFunctor k G X).obj M` unfolds to
-`Rep.of (M.ρ.bisetTensor G X)`, which lets isomorphisms out of it be built by `Rep.mkIso`. -/
+The body is exposed so that {forward_lean}`(bisetTensorFunctor k G X).obj M` unfolds to
+{lean}`fun M : Rep k L => Rep.of (M.ρ.bisetTensor G X)`, which lets isomorphisms out of it be built
+by {name}`Rep.mkIso`. -/
 @[expose]
 def bisetTensorFunctor : Rep.{w} k L ⥤ Rep.{max w u x} k G where
   obj M := Rep.of (M.ρ.bisetTensor G X)

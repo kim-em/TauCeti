@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RepresentationTheory.LevelForms.Basic
 
+set_option doc.verso true
+
 /-!
 # Evaluation of level forms at a free level
 
 When the double cosets have trivial stabilizers, the values of a level form at class
 representatives are unconstrained. This realizes the level forms as a product of coefficient
-spaces, which can carry the finite `L²` product when the coefficients are Hermitian.
+spaces, which can carry the finite $`L^2` product when the coefficients are Hermitian.
 -/
 
 public section

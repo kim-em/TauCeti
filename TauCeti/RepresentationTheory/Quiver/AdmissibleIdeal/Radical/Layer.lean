@@ -8,11 +8,13 @@ module
 public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Radical.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
 
+set_option doc.verso true
+
 /-!
 # The first radical layer of a bound quiver algebra
 
-For an admissible ideal `I` of `kQ`, the degree-one part of `kQ` maps isomorphically onto
-`J/J²`, where `J` is the Jacobson radical of `kQ/I`. Thus the classes of the length-one
+For an admissible ideal $`I` of $`kQ`, the degree-one part of $`kQ` maps isomorphically onto
+$`J/J^2`, where $`J` is the Jacobson radical of $`kQ/I`. Thus the classes of the length-one
 paths form a basis of the first radical layer. The identification uses the quotient map
 itself and does not require the relations to be homogeneous.
 
@@ -21,7 +23,7 @@ admissible relations cannot identify arrows even after passing to the radical la
 
 We use the path-length grading and the identification of the radical with the image of
 the arrow ideal. The mathematical reference is Assem–Simson–Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Chapter II, §2.
+_Elements of the Representation Theory of Associative Algebras I_, Chapter II, §2.
 -/
 
 public section
@@ -36,7 +38,7 @@ variable {k : Type w} {Q : Type u} [Field k] [Quiver.{v} Q] [Finite Q]
 variable {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided]
 
 variable (k Q) in
-/-- The first radical layer `J/J²` of a bound quiver algebra, as a module over its base field.
+/-- The first radical layer $`J/J^2` of a bound quiver algebra, as a module over its base field.
 The square is pulled back to the radical before taking the module quotient. -/
 def boundQuiverRadicalLayer (I : Ideal (pathAlgebra k Q)) [I.IsTwoSided] :=
   (Ring.jacobson (pathAlgebra k Q ⧸ I)).restrictScalars k ⧸
@@ -159,7 +161,7 @@ theorem radicalLayerEquiv_apply (h : IsAdmissibleIdeal I) (x : grade k Q 1) :
         (Ring.jacobson (pathAlgebra k Q ⧸ I)).restrictScalars k) :=
   radicalLayerMap_apply h x
 
-/-- The arrow classes form a basis of `J/J²`. -/
+/-- The arrow classes form a basis of $`J/J^2`. -/
 noncomputable def radicalLayerBasis (h : IsAdmissibleIdeal I) :
     Module.Basis (Σ a b : Q, a ⟶ b) k
       (boundQuiverRadicalLayer k Q I) :=
@@ -175,7 +177,7 @@ theorem radicalLayerBasis_apply (h : IsAdmissibleIdeal I) (e : Σ a b : Q, a ⟶
         (Ring.jacobson (pathAlgebra k Q ⧸ I)).restrictScalars k) := by
   simp [radicalLayerBasis, coe_arrowBasis_apply]
 
-/-- The `finrank` of the first radical layer is the number of arrows. For a quiver with
+/-- The {name}`Module.finrank` of the first radical layer is the number of arrows. For a quiver with
 finitely many arrows this is its dimension; if there are infinitely many, both sides are zero. -/
 theorem finrank_radicalLayer (h : IsAdmissibleIdeal I) :
     Module.finrank k (boundQuiverRadicalLayer k Q I) = Nat.card (Σ a b : Q, a ⟶ b) :=

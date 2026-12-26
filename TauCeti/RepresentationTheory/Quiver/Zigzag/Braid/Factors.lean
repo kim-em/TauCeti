@@ -10,20 +10,23 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.OuterFactors
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Corner
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor factors of the zigzag vertex bimodule
 
-The cyclic enveloping-algebra ideal used for `zigzagBraidBimodule` is
-`Z e_i ⊗[k] e_i Z`. The right ideal is represented in `Zᵐᵒᵖ`.
-We identify these presentations using `spanSingletonTensorProductEquiv` and
-`LinearEquiv.ofEq`, and compute the two outer actions on the tensor factors.
+The cyclic enveloping-algebra ideal used for {forward_lean (ns := TauCeti)}`zigzagBraidBimodule` is
+$`Z e_i \otimes_{k} e_i Z`. The right ideal is represented in $`Z^{mop}`. We identify these
+presentations using {forward_lean (ns := TauCeti)}`spanSingletonTensorProductEquiv` and
+{name}`LinearEquiv.ofEq`, and compute the two outer actions on the tensor factors.
 
 This carrier identification is the input for extracting the middle corner from
 balanced products of vertex bimodules. In particular it supplies a prerequisite
 for the self-tensor decomposition used in the inverse braid homotopy equivalence.
 The construction covers isolated vertices of the public componentwise algebra.
-Balanced products extract the middle corner `e_i Z e_j`, leaving the two outer ideal factors.
+Balanced products extract the middle corner $`e_i Z e_j`, leaving the two outer ideal factors.
 -/
 
 public section
@@ -128,7 +131,7 @@ theorem zigzagBraidBimoduleFactorsEquiv_symm_tmul_smul (i : V) (a : Z) (b : Zᵐ
   simpa only [TensorProduct.map_tmul, Algebra.lsmul_apply, op_unop] using
     (zigzagBraidBimoduleFactorsEquiv_symm_map_smul k G i a (unop b) (x ⊗ₜ[k] y)).symm
 
-/-- The generator `e_i ⊗ e_i` of the vertex bimodule, given by the generators of its two
+/-- The generator $`e_i \otimes e_i` of the vertex bimodule, given by the generators of its two
 idempotent-ideal factors. -/
 def zigzagBraidBimoduleVertexGenerator (i : V) : U i :=
   (zigzagBraidBimoduleFactorsEquiv k G i).symm
@@ -152,9 +155,9 @@ private local instance tensorFactorsRightModule (i : V) : Module Zᵐᵒᵖ (U i
 private local instance tensorFactorsLeftModule (i : V) : Module Z (U i) :=
   TauCeti.Algebra.TensorProduct.moduleLeft (k := k) (A := Z) (B := Zᵐᵒᵖ) (U i)
 
-/-- Identify the vertex bimodule with its two idempotent-ideal factors in the opposite order,
-the right ideal first. The right action of `Z` is then the action of `Zᵐᵒᵖ` on the first factor,
-the form in which balanced tensor products over `Z` act. -/
+/-- Identify the vertex bimodule with its two idempotent-ideal factors in the opposite order, the
+right ideal first. The right action of $`Z` is then the action of $`Z^{mop}` on the first factor,
+the form in which balanced tensor products over $`Z` act. -/
 def zigzagBraidBimoduleRightFactorsEquiv (i : V) : U i ≃ₗ[k] R i ⊗[k] L i :=
   (zigzagBraidBimoduleFactorsEquiv k G i).trans (TensorProduct.comm k _ _)
 
@@ -165,9 +168,9 @@ theorem zigzagBraidBimoduleRightFactorsEquiv_apply (i : V) (u : U i) :
     zigzagBraidBimoduleRightFactorsEquiv k G i u =
       TensorProduct.comm k (L i) (R i) (zigzagBraidBimoduleFactorsEquiv k G i u) := (rfl)
 
-/-- The reversed factor identification carries the right action of `Z` on the vertex bimodule to
-the action of `Zᵐᵒᵖ` on the right-ideal factor. It is stated with the restricted `Zᵐᵒᵖ` action,
-the form `BalancedTensorProduct.congr` expects. -/
+/-- The reversed factor identification carries the right action of $`Z` on the vertex bimodule to
+the action of $`Z^{mop}` on the right-ideal factor. It is stated with the restricted $`Z^{mop}`
+action, the form {name}`BalancedTensorProduct.congr` expects. -/
 theorem zigzagBraidBimoduleRightFactorsEquiv_op_smul (i : V) (a : Z) (m : U i) :
     letI := TauCeti.Algebra.TensorProduct.moduleRight (k := k) (A := Z) (B := Zᵐᵒᵖ) (U i)
     zigzagBraidBimoduleRightFactorsEquiv k G i (op a • m) =

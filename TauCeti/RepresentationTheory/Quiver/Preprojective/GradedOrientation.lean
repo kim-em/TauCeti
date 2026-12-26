@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Grading
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation comparisons preserve path length
@@ -19,15 +22,15 @@ orientations.
 
 ## Main results
 
-* `TauCeti.reorientDoubledEquiv_mem_grade`: the doubled-quiver comparison identifies each
+* {forward}`TauCeti.reorientDoubledEquiv_mem_grade`: the doubled-quiver comparison identifies each
   homogeneous path-length piece in both directions.
-* `TauCeti.reorientPreprojectiveAlgebraEquiv_mem_preprojectiveGrade`: the orientation comparison
-  identifies each homogeneous quotient piece in both directions.
+* {forward}`TauCeti.reorientPreprojectiveAlgebraEquiv_mem_preprojectiveGrade`: the orientation
+  comparison identifies each homogeneous quotient piece in both directions.
 
 ## References
 
 The local preprojective relations and orientation comparison follow Crawley-Boevey,
-*Quiver algebras, weighted projective lines, and the Deligne--Simpson problem*, Section 1.
+_Quiver algebras, weighted projective lines, and the Deligne--Simpson problem_, Section 1.
 -/
 
 public section
@@ -43,7 +46,7 @@ section Doubled
 variable (k : Type w) {Q : Type u} [CommSemiring k] [Quiver.{v} Q] [Finite Q]
   (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool)
 
-/-- **The doubled-quiver comparison identifies path-length pieces.** Both prefunctors map each
+/-- *The doubled-quiver comparison identifies path-length pieces.* Both prefunctors map each
 arrow to one arrow, so the path-algebra equivalence and its inverse preserve degree. -/
 @[simp]
 theorem reorientDoubledEquiv_mem_grade {n : ℕ}
@@ -75,10 +78,10 @@ variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
   (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool)
 
-/-- **The orientation comparison identifies the path-length grading.** A quotient class has
-degree `n` exactly when its image in the original orientation has degree `n`. This is kept as an
-explicit characterization since `mem_preprojectiveGrade_iff` already supplies the simp normal
-form for grade membership. -/
+/-- *The orientation comparison identifies the path-length grading.* A quotient class has degree
+{lean}`n` exactly when its image in the original orientation has degree {lean}`n`. This is kept as
+an explicit characterization since {name}`mem_preprojectiveGrade_iff` already supplies the simp
+normal form for grade membership. -/
 theorem reorientPreprojectiveAlgebraEquiv_mem_preprojectiveGrade {n : ℕ}
     {x : preprojectiveAlgebra k (Reorient Q σ)} :
     reorientPreprojectiveAlgebraEquiv k σ x ∈ preprojectiveGrade k Q n ↔

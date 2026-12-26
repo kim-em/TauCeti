@@ -19,57 +19,69 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Kronecker
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import TauCeti.RepresentationTheory.TorsionBy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting equivariant maps into a Higman-projective module
 
-Let `Δ` be a finite group and `V` a finite `R[Δ]`-module killed by a prime `ℓ` that satisfies
-Higman's criterion (`TauCeti.IsHigmanProjective`): some additive `τ` has
-`∑ g, g • τ (g⁻¹ • x) = x`. This file shows that the number of `Δ`-equivariant additive maps from a
-lattice with an action of `Δ` to `V` is invariant under conjugacy over a commutative ring of
-characteristic zero: it only depends on the lattice after extending scalars to such a ring.
+Let $`\Delta` be a finite group and $`V` a finite $`R[\Delta]`-module killed by a prime
+$`\mathcal{l}` that satisfies Higman's criterion ({name}`TauCeti.IsHigmanProjective`): some additive
+$`\tau` has $`\sum_{g} g \cdot \tau(g^{-1} \cdot x) = x`. This file shows that the number of
+$`\Delta`-equivariant additive maps from a lattice with an action of $`\Delta` to $`V` is invariant
+under conjugacy over a commutative ring of characteristic zero: it only depends on the lattice after
+extending scalars to such a ring.
 
-The proof averages with `τ`. On additive maps `f` from a lattice `L` to `V`, the operator
-`f ↦ (x ↦ ∑ g, g • τ (f (g⁻¹ • x)))` is an idempotent whose fixed points are the equivariant maps.
-In a basis of `L` and a basis of `V` over `ZMod ℓ`, the matrix of `1` minus this operator is the
-reduction modulo `ℓ` of the integral matrix `1 - ∑ g, ρ(g⁻¹)ᵀ ⊗ₖ s g`, where `ρ` gives the action
-on `L` and `s g` lifts the matrix of `x ↦ g • τ x`. If two integral actions `ρ` and `ρ'` are
-conjugate after base change to a commutative ring of characteristic zero, then so are their
-averaging matrices, after the same base change. Their integral characteristic polynomials therefore
-agree, and so do the reductions of these polynomials modulo `ℓ`. The kernel of an idempotent is its
-generalized `0`-eigenspace (`Module.End.maxGenEigenspace_zero_eq_ker_of_isIdempotentElem`), so its
-dimension over `ZMod ℓ` is the multiplicity of `0` as a root of the reduced characteristic
-polynomial (`LinearMap.finrank_maxGenEigenspace_eq`), and the number of equivariant maps does not
-change either.
+The proof averages with $`\tau`. On additive maps $`f` from a lattice $`L` to $`V`, the operator
+$`f \mapsto \left(x \mapsto \sum_{g} g \cdot \tau(f(g^{-1} \cdot x))\right)` is an idempotent whose
+fixed points are the equivariant maps. In a basis of $`L` and a basis of $`V` over
+{forward_lean}`ZMod ℓ`, the matrix of $`1` minus this operator is the reduction modulo
+$`\mathcal{l}` of the integral matrix $`1 - \sum_{g} \rho(g^{-1})^{T} \otimes_{k} s(g)`, where
+$`\rho` gives the action on $`L` and $`s(g)` lifts the matrix of $`x \mapsto g \cdot \tau x`. If two
+integral actions $`\rho` and $`\rho'` are conjugate after base change to a commutative ring of
+characteristic zero, then so are their averaging matrices, after the same base change. Their
+integral characteristic polynomials therefore agree, and so do the reductions of these polynomials
+modulo $`\mathcal{l}`. The kernel of an idempotent is its generalized $`0`-eigenspace
+({name}`Module.End.maxGenEigenspace_zero_eq_ker_of_isIdempotentElem`), so its dimension over
+{forward_lean}`ZMod ℓ` is the multiplicity of $`0` as a root of the reduced characteristic
+polynomial ({name}`LinearMap.finrank_maxGenEigenspace_eq`), and the number of equivariant maps does
+not change either.
 
-The main application compares a finitely generated abelian group `A` with an action of `Δ`, taken
-modulo its torsion, with the permutation lattice of a finite `Δ`-set `Z`. Linearly independent
-additive forms `Λ z` on `A`, for `z ∈ Z`, with values in a domain of characteristic zero and
-permuted by `Δ` as `Z` is, identify the two lattices after extending scalars, provided the rank of
-`A` is at most the size of `Z`. This is the shape in which Dirichlet's unit theorem, with the
-logarithmic embeddings as forms, enters counts of Galois cocycles.
+The main application compares a finitely generated abelian group $`A` with an action of $`\Delta`,
+taken modulo its torsion, with the permutation lattice of a finite $`\Delta`-set $`Z`. Linearly
+independent additive forms $`\Lambda z` on $`A`, for $`z \in Z`, with values in a domain of
+characteristic zero and permuted by $`\Delta` as $`Z` is, identify the two lattices after extending
+scalars, provided the rank of $`A` is at most the size of $`Z`. This is the shape in which
+Dirichlet's unit theorem, with the logarithmic embeddings as forms, enters counts of Galois
+cocycles.
 
 ## Main results
 
-Both in the namespace `TauCeti`:
+Both in the namespace TauCeti:
 
-* `IsHigmanProjective.natCard_matrixEquivariant_eq`: two actions of `Δ` on `ℤ^ι` by
-  integral matrices that are conjugate over a commutative ring of characteristic zero have equally
-  many equivariant families `ι → V`.
-* `IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_eq_natCard_equivariant`:
-  given linearly independent forms `Λ z` on `A` permuted by `Δ` as `Z` is, and `rank A ≤ #Z`, the
-  equivariant additive maps `A → V` killing the torsion of `A` are as many as the equivariant maps
-  `Z → V`.
+* {forward (full := TauCeti.IsHigmanProjective.natCard_matrixEquivariant_eq)}`IsHigmanProjective.natCard_matrixEquivariant_eq`:
+  two actions of $`\Delta` on $`\mathbb{Z}^{\iota}` by integral matrices that are conjugate over a
+  commutative ring of characteristic zero have equally many equivariant families $`\iota \to V`.
+* {forward (full := TauCeti.IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_eq_natCard_equivariant)}`IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_eq_natCard_equivariant`:
+  given linearly independent forms $`\Lambda z` on $`A` permuted by $`\Delta` as $`Z` is, and
+  $`\operatorname{rank} A \le \#Z`, the equivariant additive maps $`A \to V` killing the torsion of
+  $`A` are as many as the equivariant maps $`Z \to V`.
 
 ## References
 
-* The statement and the method follow the folder `grh` of https://github.com/lsernau/grh-lean at
+* The statement and the method follow the folder grh of https://github.com/lsernau/grh-lean at
   commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, file
-  `src/Lib/ClassField/GaloisCohomology/TateIndexFormula.lean`: the count of maps from a lattice
-  follows `New.card_hom_lattice_eq_card_equivariant`, the averaging argument identifying the
-  equivariant maps with the fixed points of a norm follows `New.card_invariants_linHom`, and the
-  conjugation of the averaging matrices by a Kronecker product follows
-  `New.charpoly_sum_kronecker_eq_of_perm`.
+  [src/Lib/ClassField/GaloisCohomology/TateIndexFormula.lean][TateIndexFormula]: the count of maps
+  from a lattice follows
+  [New.card\_hom\_lattice\_eq\_card\_equivariant][TateIndexFormula-253], the averaging argument
+  identifying the equivariant maps with the fixed points of a norm follows the source's lemma
+  counting the invariants of the space of linear maps, and the conjugation of the averaging matrices
+  by a Kronecker product follows the source's lemma on characteristic polynomials of sums of
+  Kronecker products.
+
+[TateIndexFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/GaloisCohomology/TateIndexFormula.lean
+[TateIndexFormula-253]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/GaloisCohomology/TateIndexFormula.lean#L253
 -/
 
 noncomputable section
@@ -89,7 +101,7 @@ namespace EquivariantCount
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- The action of `Δ` on `ℤ^ι` by the integral matrices `a`. -/
+/-- The action of {lean}`Δ` on $`\mathbb{Z}^{\iota}` by the integral matrices {lean}`a`. -/
 private def matrixRep (a : Δ →* Matrix ι ι ℤ) : Representation ℤ Δ (ι → ℤ) :=
   (Matrix.toLinAlgEquiv'.toRingEquiv : Matrix ι ι ℤ ≃+* Module.End ℤ (ι → ℤ)).toMonoidHom.comp a
 
@@ -99,7 +111,8 @@ private theorem matrixRep_apply (a : Δ →* Matrix ι ι ℤ) (g : Δ) (x : ι 
   rfl
 
 variable (R) in
-/-- The action of `Δ` on `V` through `R[Δ]`, as a representation over `ℤ`. -/
+/-- The action of {lean}`Δ` on {lean}`V` through $`R[\Delta]`, as a representation over
+$`\mathbb{Z}`. -/
 private def smulRep : Representation ℤ Δ V :=
   (Module.toModuleEnd ℤ (S := R[Δ]) V).toMonoidHom.comp (MonoidAlgebra.of R Δ)
 
@@ -107,9 +120,10 @@ omit [Fintype Δ] in
 private theorem smulRep_apply (g : Δ) (x : V) : smulRep R g x = MonoidAlgebra.of R Δ g • x :=
   rfl
 
-/-- Averaging over `Δ` with `τ`, in the coordinates given by an integral matrix action `a`: the
-norm, for the action of `Δ` on linear maps `ℤ^ι → V`, of the composite with `τ`, transported to
-families `ι → V` through the standard basis of `ℤ^ι`. -/
+/-- Averaging over {lean}`Δ` with {lean}`τ`, in the coordinates given by an integral matrix action
+{lean}`a`: the norm, for the action of {lean}`Δ` on linear maps $`\mathbb{Z}^{\iota} \to V`, of the
+composite with {lean}`τ`, transported to families $`\iota \to V` through the standard basis of
+$`\mathbb{Z}^{\iota}`. -/
 private def average (R : Type*) [Semiring R] [Module R[Δ] V] (τ : V →+ V)
     (a : Δ →* Matrix ι ι ℤ) : Module.End ℤ (ι → V) :=
   ((Pi.basisFun ℤ ι).constr ℤ).symm.conj
@@ -122,7 +136,9 @@ private theorem average_apply_eq_norm (τ : V →+ V) (a : Δ →* Matrix ι ι 
       (τ.toIntLinearMap ∘ₗ (Pi.basisFun ℤ ι).constr ℤ v) (Pi.single j 1) := by
   simp [average, LinearEquiv.conj_apply, LinearMap.llcomp_apply']
 
-/-- The `j`-th coordinate of the average of `v` is `∑ g, g • τ (∑ i, a g⁻¹ i j • v i)`. -/
+/-- The {lean}`j`-th coordinate of the average of {lean}`v` is
+{lean}`∑ g, MonoidAlgebra.of R Δ g • τ (∑ i, a g⁻¹ i j • v i)`.
+-/
 private theorem average_apply (τ : V →+ V) (a : Δ →* Matrix ι ι ℤ) (v : ι → V) (j : ι) :
     average R τ a v j = ∑ g, MonoidAlgebra.of R Δ g • τ (∑ i, a g⁻¹ i j • v i) := by
   rw [average_apply_eq_norm, Representation.norm_linHom_apply]
@@ -153,8 +169,9 @@ private theorem average_eq_self (τ : V →+ V)
   simp only [average_apply, hw]
   exact hτ (w j)
 
-/-- The matrix `1 - ∑ g, (a g⁻¹)ᵀ ⊗ₖ s g`. For an integral matrix action `a` and integral lifts
-`s g` of the matrices of `x ↦ g • τ x`, it lifts the matrix of `1` minus the averaging operator. -/
+/-- The matrix {lean}`1 - ∑ g, (a g⁻¹)ᵀ ⊗ₖ s g`. For an integral matrix action {lean}`a` and
+integral lifts $`s(g)` of the matrices of $`x \mapsto g \cdot \tau x`, it lifts the matrix of $`1`
+minus the averaging operator. -/
 private def avgMatrix {S : Type*} [CommRing S] (a : Δ → Matrix ι ι S) (s : Δ → Matrix κ κ S) :
     Matrix (ι × κ) (ι × κ) S :=
   1 - ∑ g, (a g⁻¹)ᵀ ⊗ₖ s g
@@ -170,8 +187,8 @@ private theorem avgMatrix_map [Finite ι] [Finite κ] {S T : Type*} [CommRing S]
   simp only [RingHom.mapMatrix_apply, map_kronecker, transpose_map]
 
 /-- Integral matrix actions conjugate over a commutative ring of characteristic zero give
-`avgMatrix` the same characteristic polynomial: conjugating `a` by `P` conjugates
-`avgMatrix a s` by `Pᵀ⁻¹ ⊗ₖ 1`. -/
+{name}`avgMatrix` the same characteristic polynomial: conjugating {lean}`a` by {lean}`P` conjugates
+{lean}`avgMatrix a s` by {lean}`Pᵀ⁻¹ ⊗ₖ (1 : Matrix κ κ S)`. -/
 private theorem charpoly_avgMatrix_eq_of_intertwining {S : Type*} [CommRing S] [CharZero S]
     (a a' : Δ →* Matrix ι ι ℤ) (s : Δ → Matrix κ κ ℤ) {P : Matrix ι ι S} (hP : IsUnit P)
     (h : ∀ g, P * (a g).map (Int.castRingHom S) = (a' g).map (Int.castRingHom S) * P) :
@@ -202,7 +219,7 @@ section ZMod
 variable {ℓ : ℕ} [Module (ZMod ℓ) V]
 
 variable (R ℓ) in
-/-- The averaging operator as a `ZMod ℓ`-linear endomorphism. -/
+/-- The averaging operator as a {lean}`ZMod ℓ`-linear endomorphism. -/
 private def averageLin (τ : V →+ V) (a : Δ →* Matrix ι ι ℤ) : Module.End (ZMod ℓ) (ι → V) :=
   (average R τ a).toAddMonoidHom.toZModLinearMap ℓ
 
@@ -228,9 +245,9 @@ private theorem isIdempotentElem_one_sub_averageLin {τ : V →+ V}
   simp only [mul_apply_eq_comp, averageLin_apply]
   exact average_eq_self τ hτ a (average_mem τ a v)
 
-/-- In the basis of `ι → V` built from a basis `c` of `V`, the matrix of `1` minus the averaging
-operator is the reduction of `avgMatrix a s`, for integral lifts `s g` of the matrices of
-`x ↦ g • τ x`. -/
+/-- In the basis of $`\iota \to V` built from a basis {lean}`c` of {lean}`V`, the matrix of $`1`
+minus the averaging operator is the reduction of {lean}`avgMatrix a s`, for integral lifts $`s(g)`
+of the matrices of $`x \mapsto g \cdot \tau x`. -/
 private theorem toMatrix_one_sub_averageLin (τ : V →+ V) (a : Δ →* Matrix ι ι ℤ)
     (c : Basis κ (ZMod ℓ) V) (s : Δ → Matrix κ κ ℤ)
     (hs : ∀ g k k', (s g k' k : ZMod ℓ) = c.repr (MonoidAlgebra.of R Δ g • τ (c k)) k') :
@@ -245,8 +262,8 @@ private theorem toMatrix_one_sub_averageLin (τ : V →+ V) (a : Δ →* Matrix 
     Matrix.sum_apply, hs, fun (r : R[Δ]) (n : ℤ) (x : V) ↦ smul_comm r n x]
 
 /-- The fixed vectors of the averaging operator form a space whose dimension is the multiplicity of
-`0` as a root of the characteristic polynomial of `avgMatrix a s`, after reducing its coefficients
-to `ZMod ℓ`. -/
+$`0` as a root of the characteristic polynomial of {lean}`avgMatrix a s`, after reducing its
+coefficients to {lean}`ZMod ℓ`. -/
 private theorem finrank_ker_one_sub_averageLin [Fact ℓ.Prime] {τ : V →+ V}
     (hτ : ∀ x : V, ∑ g : Δ, MonoidAlgebra.of R Δ g • τ (MonoidAlgebra.of R Δ g⁻¹ • x) = x)
     (a : Δ →* Matrix ι ι ℤ) (c : Basis κ (ZMod ℓ) V) (s : Δ → Matrix κ κ ℤ)
@@ -261,8 +278,8 @@ private theorem finrank_ker_one_sub_averageLin [Fact ℓ.Prime] {τ : V →+ V}
 
 end ZMod
 
-/-- The count of equivariant families in terms of a Higman witness `τ`, for a `ZMod ℓ`-module
-structure on `V`. -/
+/-- The count of equivariant families in terms of a Higman witness {lean}`τ`, for a
+{lean}`ZMod ℓ`-module structure on {lean}`V`. -/
 private theorem natCard_matrixEquivariant_eq_aux {ℓ : ℕ} [Fact ℓ.Prime] [Module (ZMod ℓ) V]
     [Module.Finite (ZMod ℓ) V] {τ : V →+ V}
     (hτ : ∀ x : V, ∑ g : Δ, MonoidAlgebra.of R Δ g • τ (MonoidAlgebra.of R Δ g⁻¹ • x) = x)
@@ -288,13 +305,14 @@ private theorem natCard_matrixEquivariant_eq_aux {ℓ : ℕ} [Fact ℓ.Prime] [M
 end EquivariantCount
 
 open EquivariantCount in
-/-- Let `V` be a finite Higman-projective `R[Δ]`-module killed by a prime `ℓ`, and let `a` and
-`a'` be two actions of `Δ` on `ℤ^ι` by integral matrices that become conjugate over a commutative
-ring of characteristic zero. Then the families `v : ι → V` that are equivariant for `a`, in the
-sense that `∑ i, a g i j • v i = g • v j`, are as many as those equivariant for `a'`.
+/-- Let {lean}`V` be a finite Higman-projective $`R[\Delta]`-module killed by a prime {lean}`ℓ`, and
+let {lean}`a` and {lean}`a'` be two actions of {lean}`Δ` on $`\mathbb{Z}^{\iota}` by integral
+matrices that become conjugate over a commutative ring of characteristic zero. Then the families
+$`v : \iota \to V` that are equivariant for {lean}`a`, in the sense that
+$`\sum_{i} a(g)_{i j} \cdot v_i = g \cdot v_j`, are as many as those equivariant for {lean}`a'`.
 
-Such a family is the image of the standard basis under a `Δ`-equivariant additive map from the
-lattice `ℤ^ι` with the action `a` to `V`. -/
+Such a family is the image of the standard basis under a {lean}`Δ`-equivariant additive map from the
+lattice $`\mathbb{Z}^{\iota}` with the action {lean}`a` to {lean}`V`. -/
 theorem IsHigmanProjective.natCard_matrixEquivariant_eq {ℓ : ℕ} [Fact ℓ.Prime] [Finite V]
     (hℓ : ∀ v : V, ℓ • v = 0) (hV : IsHigmanProjective R Δ V) {S : Type*} [CommRing S]
     [CharZero S] (a a' : Δ →* Matrix ι ι ℤ) {P : Matrix ι ι S} (hP : IsUnit P)
@@ -314,7 +332,8 @@ section Lattice
 
 variable {L : Type*} [AddCommGroup L]
 
-/-- The integral matrices of an action of `Δ` on a lattice `L`, in a basis `b` of `L`. -/
+/-- The integral matrices of an action of {lean}`Δ` on a lattice {lean}`L`, in a basis {lean}`b` of
+{lean}`L`. -/
 private def latticeMatrix (ρ : Δ →* Module.End ℤ L) (b : Basis ι ℤ L) : Δ →* Matrix ι ι ℤ :=
   (LinearMap.toMatrixAlgEquiv b : Module.End ℤ L →* Matrix ι ι ℤ).comp ρ
 
@@ -324,8 +343,8 @@ private theorem latticeMatrix_apply (ρ : Δ →* Module.End ℤ L) (b : Basis �
   simp [latticeMatrix, LinearMap.toMatrixAlgEquiv_apply]
 
 omit [Fintype Δ] in
-/-- A family `v` is equivariant for the matrices of `ρ` in the basis `b` exactly when the
-`ℤ`-linear map sending `b` to `v` is equivariant. -/
+/-- A family {lean}`v` is equivariant for the matrices of {lean}`ρ` in the basis {lean}`b` exactly
+when the $`\mathbb{Z}`-linear map sending {lean}`b` to {lean}`v` is equivariant. -/
 private theorem forall_latticeMatrix_iff (ρ : Δ →* Module.End ℤ L) (b : Basis ι ℤ L)
     (v : ι → V) :
     (∀ g j, ∑ i, latticeMatrix ρ b g i j • v i = MonoidAlgebra.of R Δ g • v j) ↔
@@ -338,8 +357,8 @@ private theorem forall_latticeMatrix_iff (ρ : Δ →* Module.End ℤ L) (b : Ba
   · rw [← key, hf, Basis.constr_basis]
 
 omit [Fintype Δ] in
-/-- Equivariant `ℤ`-linear maps from a lattice with a basis `b` are equivariant families for the
-matrices of the action in the basis `b`. -/
+/-- Equivariant $`\mathbb{Z}`-linear maps from a lattice with a basis {lean}`b` are equivariant
+families for the matrices of the action in the basis {lean}`b`. -/
 private def equivariantLinearMapEquiv (ρ : Δ →* Module.End ℤ L) (b : Basis ι ℤ L) :
     {f : L →ₗ[ℤ] V // ∀ g x, f (ρ g x) = MonoidAlgebra.of R Δ g • f x} ≃
       {v : ι → V // ∀ g j, ∑ i, latticeMatrix ρ b g i j • v i = MonoidAlgebra.of R Δ g • v j} :=
@@ -357,8 +376,8 @@ private theorem torsion_le_ker_toIntLinearMap {f : A →+ V}
     Submodule.torsion ℤ A ≤ LinearMap.ker f.toIntLinearMap :=
   fun x hx ↦ hf x (mem_torsion_int_iff.1 hx)
 
-/-- Equivariant additive maps from `A` killing the torsion of `A` are the equivariant `ℤ`-linear
-maps from the quotient of `A` by its torsion. -/
+/-- Equivariant additive maps from {lean}`A` killing the torsion of {lean}`A` are the equivariant
+$`\mathbb{Z}`-linear maps from the quotient of {lean}`A` by its torsion. -/
 private def torsionEquiv :
     {f : A →+ V // (∀ (g : Δ) a, f (g • a) = MonoidAlgebra.of R Δ g • f a) ∧
         ∀ a, IsOfFinAddOrder a → f a = 0} ≃
@@ -382,8 +401,8 @@ section Forms
 
 variable {A : Type*} [AddCommGroup A] {K : Type*} [Field K] [CharZero K]
 
-/-- An additive form on `A` with values in a field of characteristic zero, as a form on the
-quotient of `A` by its torsion. -/
+/-- An additive form on {lean}`A` with values in a field of characteristic zero, as a form on the
+quotient of {lean}`A` by its torsion. -/
 private def torsionForm (φ : A →+ K) : (A ⧸ Submodule.torsion ℤ A) →ₗ[ℤ] K :=
   (Submodule.torsion ℤ A).liftQ φ.toIntLinearMap φ.toIntLinearMap.torsion_le_ker
 
@@ -401,8 +420,8 @@ private theorem torsionForm_quotientTorsion [DistribMulAction Δ A] {Z : Type*} 
   | H a => simpa [torsionForm_mk] using hΛg g (g⁻¹ • z) a
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- Linearly independent forms on `A` give linearly independent rows of values on a basis of the
-quotient of `A` by its torsion. -/
+/-- Linearly independent forms on {lean}`A` give linearly independent rows of values on a basis of
+the quotient of {lean}`A` by its torsion. -/
 private theorem linearIndependent_torsionForm [Finite ι] {Z : Type*} (Λ : Z → A →+ K)
     (hΛ : LinearIndependent K fun z ↦ ⇑(Λ z)) (b : Basis ι ℤ (A ⧸ Submodule.torsion ℤ A)) :
     LinearIndependent K fun z (i : ι) ↦ torsionForm (Λ z) (b i) := by
@@ -422,8 +441,9 @@ end Forms
 end EquivariantCount
 
 open EquivariantCount in
-/-- `IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_eq_natCard_equivariant` for
-forms with values in a field. -/
+/--
+{forward}`IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_eq_natCard_equivariant`
+for forms with values in a field. -/
 private theorem IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_aux {ℓ : ℕ}
     [Fact ℓ.Prime] [Finite V] (hℓ : ∀ v : V, ℓ • v = 0) (hV : IsHigmanProjective R Δ V)
     {Z : Type*} [Fintype Z] [MulAction Δ Z] {A : Type*} [AddCommGroup A] [DistribMulAction Δ A]
@@ -463,13 +483,14 @@ private theorem IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_k
   exact Nat.card_congr (Equiv.subtypeEquivRight fun v ↦ by simp [ite_smul, inv_smul_eq_iff])
 
 
-/-- **Counting equivariant maps from a lattice into a Higman-projective module.** Let `V` be a
-finite Higman-projective `R[Δ]`-module killed by a prime `ℓ`, let `Z` be a finite `Δ`-set, and let
-`A` be a finitely generated abelian group with an action of `Δ`, of rank at most the size of `Z`.
-Suppose that `A` carries linearly independent additive forms `Λ z`, for `z ∈ Z`, with values in a
-domain of characteristic zero, permuted by `Δ` as `Z` is: `Λ (g • z) (g • a) = Λ z a`. Then the
-equivariant additive maps `A → V` killing the torsion of `A` are as many as the equivariant maps
-`Z → V`. -/
+/-- *Counting equivariant maps from a lattice into a Higman-projective module.* Let {lean}`V` be a
+finite Higman-projective $`R[\Delta]`-module killed by a prime {lean}`ℓ`, let {lean}`Z` be a finite
+{lean}`Δ`-set, and let {lean}`A` be a finitely generated abelian group with an action of {lean}`Δ`,
+of rank at most the size of {lean}`Z`. Suppose that {lean}`A` carries linearly independent additive
+forms $`\Lambda z`, for $`z \in Z`, with values in a domain of characteristic zero, permuted by
+{lean}`Δ` as {lean}`Z` is: $`\Lambda (g \cdot z) (g \cdot a) = \Lambda z a`. Then the equivariant
+additive maps $`A \to V` killing the torsion of {lean}`A` are as many as the equivariant maps
+$`Z \to V`. -/
 theorem IsHigmanProjective.natCard_equivariant_addMonoidHom_torsion_le_ker_eq_natCard_equivariant
     {ℓ : ℕ} [Fact ℓ.Prime] [Finite V] (hℓ : ∀ v : V, ℓ • v = 0) (hV : IsHigmanProjective R Δ V)
     {Z : Type*} [Fintype Z] [MulAction Δ Z] {A : Type*} [AddCommGroup A] [DistribMulAction Δ A]

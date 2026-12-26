@@ -8,73 +8,82 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.EnvelopeAction
 public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Cone
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution.DGBimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochains out of the small resolution of a DG path algebra
 
-Let `(kQ, d)` be a differential graded path algebra, graded by an integer weight `wt` on the
-arrows, whose differential kills the vertex idempotents, and let `N` be a DG `kQ`-bimodule. The
-small resolution of `kQ` (`TauCeti.PathAlgebra.standardDGBimoduleResolution`) is the cone of the
-boundary from the arrow term `⨁_{b : i ⟶ j} kQ eⱼ ⊗_k eᵢ kQ` to the vertex term
-`kQ ⊗_{kQ₀} kQ`. Both terms are free on explicit generators: `∑ᵥ eᵥ ⊗ eᵥ` in degree zero, and the
-universal derivative `∂b` of each arrow `b` in degree `wt b`. This file computes the bimodule
-cochains out of the two terms and assembles them into the Hom complex out of the small
-resolution: the small complex used to compute the Hochschild cohomology of a semifree DG path
-algebra such as the two-dimensional Ginzburg algebra `Π₂(Q)`.
+Let $`(kQ, d)` be a differential graded path algebra, graded by an integer weight
+$`\operatorname{wt}` on the arrows, whose differential kills the vertex idempotents, and let $`N` be
+a DG $`kQ`-bimodule. The small resolution of $`kQ`
+({name}`TauCeti.PathAlgebra.standardDGBimoduleResolution`) is the cone of the boundary from the
+arrow term $`\bigoplus_{b : i \longrightarrow j} kQ e_j \otimes_k e_i kQ` to the vertex term
+$`kQ \otimes_{kQ_0} kQ`. Both terms are free on explicit generators: $`\sum_v e_v \otimes e_v` in
+degree zero, and the universal derivative $`\partial b` of each arrow $`b` in degree
+$`\operatorname{wt}(b)`. This file computes the bimodule cochains out of the two terms and assembles
+them into the Hom complex out of the small resolution: the small complex used to compute the
+Hochschild cohomology of a semifree DG path algebra such as the two-dimensional Ginzburg algebra
+$`\Pi_2(Q)`.
 
-* **The vertex term.** Evaluation at `∑ᵥ eᵥ ⊗ eᵥ` identifies the degree-`p` cochains with the
-  vertex corner `⨁ᵥ eᵥ Nₚ eᵥ` (`TauCeti.PathAlgebra.vertexTensorCochainsEquiv`). Since the
-  generator is a cycle, the differential of cochains becomes the differential of `N`.
-* **The arrow term.** Evaluation at the `∂b` identifies the degree-`p` cochains with the
-  families of elements `m_b ∈ eⱼ N eᵢ` of degree `wt b + p`
-  (`TauCeti.PathAlgebra.arrowTensorCochainsEquiv`).
-  The generator `∂b` is not a cycle: its differential is `∂(d b)`. Accordingly the differential of
-  a cochain `f` at `b` is `d (f(∂b)) - (-1)^p f(∂(d b))`, and `f ∘ ∂` is computed from the `m_b` by
-  the twisted Leibniz rule `f(∂(x y)) = (-1)^(p |x|) x f(∂y) + f(∂x) y`.
-* **The boundary.** Composed with the boundary, a cochain out of the vertex term with value `m`
-  at `∑ᵥ eᵥ ⊗ eᵥ` sends `∂y` to the graded commutator `(-1)^(p |y|) y m - m y`.
-* **The resolution.** Since the resolution is a cone, a degree-`p` cochain `F` out of it is the
-  pair of a degree-`p` cochain out of the vertex term and a degree-`(p - 1)` cochain out of the
-  arrow term (`TauCeti.DGBimoduleCat.coneCochainsEquiv`). So `F` is determined by its value
-  `m ∈ ⨁ᵥ eᵥ Nₚ eᵥ` at `∑ᵥ eᵥ ⊗ eᵥ` and its values `m_b ∈ eⱼ N eᵢ`, of degree `wt b + p - 1`, at
-  the suspended `∂b` (`TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv`). Its
-  differential has vertex coordinate `d m`, and at an arrow `b` of weight `r` the coordinate
-  `d m_b + (-1)^p F(∂(d b)) - (-1)^p ((-1)^(p r) b m - m b)`.
+* *The vertex term.* Evaluation at $`\sum_v e_v \otimes e_v` identifies the degree-$`p` cochains
+  with the vertex corner $`\bigoplus_v e_v N_p e_v`
+  ({forward}`TauCeti.PathAlgebra.vertexTensorCochainsEquiv`). Since the generator is a cycle, the
+  differential of cochains becomes the differential of $`N`.
+* *The arrow term.* Evaluation at the $`\partial b` identifies the degree-$`p` cochains with the
+  families of elements $`m_b \in e_j N e_i` of degree $`\operatorname{wt}(b) + p`
+  ({forward}`TauCeti.PathAlgebra.arrowTensorCochainsEquiv`). The generator $`\partial b` is not a
+  cycle: its differential is $`\partial(d b)`. Accordingly the differential of a cochain $`f` at
+  $`b` is $`d (f(\partial b)) - (-1)^p f(\partial(d b))`, and $`f \circ \partial` is computed from
+  the $`m_b` by the twisted Leibniz rule
+  $`f(\partial(x y)) = (-1)^{p |x|} x f(\partial y) + f(\partial x) y`.
+* *The boundary.* Composed with the boundary, a cochain out of the vertex term with value $`m` at
+  $`\sum_v e_v \otimes e_v` sends $`\partial y` to the graded commutator $`(-1)^{p |y|} y m - m y`.
+* *The resolution.* Since the resolution is a cone, a degree-$`p` cochain $`F` out of it is the pair
+  of a degree-$`p` cochain out of the vertex term and a degree-$`(p - 1)` cochain out of the arrow
+  term ({name}`TauCeti.DGBimoduleCat.coneCochainsEquiv`). So $`F` is determined by its value
+  $`m \in \bigoplus_v e_v N_p e_v` at $`\sum_v e_v \otimes e_v` and its values $`m_b \in e_j N e_i`,
+  of degree $`\operatorname{wt}(b) + p - 1`, at the suspended $`\partial b`
+  ({forward}`TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv`). Its differential has
+  vertex coordinate $`d m`, and at an arrow $`b` of weight $`r` the coordinate
+  $`d m_b + (-1)^p F(\partial(d b)) - (-1)^p ((-1)^{p r} b m - m b)`.
 
-The sign `(-1)^(p |x|)` is that of the Koszul sign rule for bimodule cochains: the cochains
+The sign $`(-1)^{p |x|}` is that of the Koszul sign rule for bimodule cochains: the cochains
 intertwine the action of the enveloping algebra with its Koszul-twisted action
-`TauCeti.DGBimoduleCat.envelopeTwistAction`. The vertex and arrow identifications are the graded,
-Koszul-signed form of the evaluation `Hom(Ae, M) ≃ eM` of
-`IsIdempotentElem.spanSingletonHomEquivSMulTop`. Identifying the cohomology of the complex out of
-the resolution with Hochschild cohomology is not treated here.
+{name}`TauCeti.DGBimoduleCat.envelopeTwistAction`. The vertex and arrow identifications are the
+graded, Koszul-signed form of the evaluation $`\operatorname{Hom}(Ae, M) \simeq eM` of
+{name (scope := "TauCeti.RingTheory.Idempotents.Hom")}`IsIdempotentElem.spanSingletonHomEquivSMulTop`.
+Identifying the cohomology of the complex out of the resolution with Hochschild cohomology is not
+treated here.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.vertexTensorCochainsEquiv`: cochains out of the vertex term as elements of
-  the vertex corner.
-* `TauCeti.PathAlgebra.arrowTensorCochainsEquiv`: cochains out of the arrow term as families
-  of elements of the arrow corners.
-* `TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv`: cochains out of the small
-  resolution as pairs of a vertex corner element and a family of arrow corner elements.
+* {forward}`TauCeti.PathAlgebra.vertexTensorCochainsEquiv`: cochains out of the vertex term as
+  elements of the vertex corner.
+* {forward}`TauCeti.PathAlgebra.arrowTensorCochainsEquiv`: cochains out of the arrow term as
+  families of elements of the arrow corners.
+* {forward}`TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv`: cochains out of the
+  small resolution as pairs of a vertex corner element and a family of arrow corner elements.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.coe_vertexTensorCochainsEquiv_differential` and
-  `TauCeti.PathAlgebra.coe_arrowTensorCochainsEquiv_differential`: the differentials of cochains
-  in these coordinates.
-* `TauCeti.PathAlgebra.arrowTensor_cochain_apply_arrowTensorDerivation_mul`: the twisted Leibniz
-  rule.
-* `TauCeti.PathAlgebra.vertexTensor_cochain_apply_arrowTensorDifferential_arrowTensorDerivation`:
+* {forward}`TauCeti.PathAlgebra.coe_vertexTensorCochainsEquiv_differential` and
+  {forward}`TauCeti.PathAlgebra.coe_arrowTensorCochainsEquiv_differential`: the differentials of
+  cochains in these coordinates.
+* {forward}`TauCeti.PathAlgebra.arrowTensor_cochain_apply_arrowTensorDerivation_mul`: the twisted
+  Leibniz rule.
+* {forward}`TauCeti.PathAlgebra.vertexTensor_cochain_apply_arrowTensorDifferential_arrowTensorDerivation`:
   restriction along the boundary is the graded commutator.
-* `TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_fst` and
-  `TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_snd`: the
+* {forward}`TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_fst` and
+  {forward}`TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_snd`: the
   differential of cochains out of the small resolution.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, J. Reine Angew. Math. 654 (2011), 125--180,
+* B. Keller, _Deformed Calabi--Yau completions_, J. Reine Angew. Math. 654 (2011), 125--180,
   Section 6, for the small resolution of a semifree DG algebra.
-* J. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* J. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   [arXiv:2301.06757](https://arxiv.org/abs/2301.06757), Proposition 3.2, for the small complex
   computing the Hochschild cohomology of a two-dimensional Ginzburg algebra.
 -/
@@ -105,7 +114,7 @@ section Corners
 
 variable {N : DGBimoduleCat hd hd}
 
-/-- The action of `∑ᵥ eᵥ ⊗ eᵥ`, twisted or not, is `m ↦ ∑ᵥ eᵥ m eᵥ`. -/
+/-- The action of $`\sum_v e_v \otimes e_v`, twisted or not, is $`m \mapsto \sum_v e_v m e_v`. -/
 theorem envelopeTwistAction_vertexTensorIdempotent [Fintype Q] (p : ℤ) (m : N) :
     N.envelopeTwistAction p (vertexTensorIdempotent k Q) m =
       ∑ v : Q, vertexIdempotent k v • op (vertexIdempotent k v) • m := by
@@ -113,7 +122,7 @@ theorem envelopeTwistAction_vertexTensorIdempotent [Fintype Q] (p : ℤ) (m : N)
   exact Finset.sum_congr rfl fun v _ ↦ N.envelopeTwistAction_tmul_of_mem_zero p
     (vertexIdempotent_mem_gradeBy_zero (k := k) wt v) _ m
 
-/-- The action of `eⱼ ⊗ eᵢ`, twisted or not, is `m ↦ eⱼ m eᵢ`. -/
+/-- The action of $`e_j \otimes e_i`, twisted or not, is $`m \mapsto e_j m e_i`. -/
 theorem envelopeTwistAction_arrowTensorIdempotent (p : ℤ) (b : Σ i j : Q, i ⟶ j) (m : N) :
     N.envelopeTwistAction p (arrowTensorIdempotent k Q b) m =
       vertexIdempotent k b.2.1 • op (vertexIdempotent k b.1) • m := by
@@ -121,13 +130,13 @@ theorem envelopeTwistAction_arrowTensorIdempotent (p : ℤ) (b : Σ i j : Q, i �
   exact N.envelopeTwistAction_tmul_of_mem_zero p
     (vertexIdempotent_mem_gradeBy_zero (k := k) wt _) _ m
 
-/-- The vertex corner `⨁ᵥ eᵥ N_q eᵥ`. -/
+/-- The vertex corner $`\bigoplus_v e_v N_q e_v`. -/
 theorem mem_envelopeCorner_vertexTensorIdempotent_iff [Fintype Q] {q : ℤ} {m : N} :
     m ∈ N.envelopeCorner (vertexTensorIdempotent k Q) q ↔
       m ∈ N.grading q ∧ ∑ v : Q, vertexIdempotent k v • op (vertexIdempotent k v) • m = m := by
   rw [mem_envelopeCorner_iff, envelopeTwistAction_vertexTensorIdempotent]
 
-/-- The arrow corner `eⱼ N_q eᵢ` of an arrow `b : i ⟶ j`. -/
+/-- The arrow corner $`e_j N_q e_i` of an arrow $`b : i \longrightarrow j`. -/
 theorem mem_envelopeCorner_arrowTensorIdempotent_iff {q : ℤ} {b : Σ i j : Q, i ⟶ j} {m : N} :
     m ∈ N.envelopeCorner (arrowTensorIdempotent k Q b) q ↔
       m ∈ N.grading q ∧ vertexIdempotent k b.2.1 • op (vertexIdempotent k b.1) • m = m := by
@@ -177,7 +186,8 @@ private theorem vertexTensorTwistMap_smul (p : ℤ) (m : N) (u : ℰ)
       N.envelopeTwistAction p u (vertexTensorTwistMap N p m z) := by
   simp [vertexTensorTwistMap, envelopeTwistAction_mul]
 
-/-- The cochain out of the vertex term with value `m` at the generator `∑ᵥ eᵥ ⊗ eᵥ`. -/
+/-- The cochain out of the vertex term with value {lean}`m` at the generator
+$`\sum_v e_v \otimes e_v`. -/
 private noncomputable def vertexTensorCochainOfCorner {p : ℤ}
     (m : N.envelopeCorner (vertexTensorIdempotent k Q) p) :
     dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
@@ -200,9 +210,9 @@ private theorem vertexTensorCochainOfCorner_apply {p : ℤ}
   rw [vertexTensorCochainOfCorner, dgBimoduleCochains.ofEnvelopeTwist_apply,
     vertexTensorTwistMap_apply]
 
-/-- **Cochains out of the vertex term are elements of the vertex corner.** Evaluation at the
-generator `∑ᵥ eᵥ ⊗ eᵥ` identifies the degree-`p` cochains from `kQ ⊗_{kQ₀} kQ` to `N` with
-`⨁ᵥ eᵥ Nₚ eᵥ`. -/
+/-- *Cochains out of the vertex term are elements of the vertex corner.* Evaluation at the generator
+$`\sum_v e_v \otimes e_v` identifies the degree-{lean}`p` cochains from $`kQ \otimes_{kQ_0} kQ` to
+{lean}`N` with $`\bigoplus_v e_v N_p e_v`. -/
 noncomputable def vertexTensorCochainsEquiv (p : ℤ) :
     dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (vertexTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p ≃ₗ[k]
@@ -247,7 +257,7 @@ theorem vertexTensorCochainsEquiv_symm_apply {p : ℤ}
       N.envelopeTwistAction p (z : ℰ) m :=
   vertexTensorCochainOfCorner_apply hdε N m z
 
-/-- **The differential of cochains out of the vertex term is the differential of `N`** on the
+/-- *The differential of cochains out of the vertex term is the differential of {lean}`N`* on the
 vertex corner. -/
 theorem coe_vertexTensorCochainsEquiv_differential {p : ℤ}
     (f : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
@@ -331,8 +341,8 @@ theorem arrowTensor_cochain_apply_smul {p : ℤ}
   rwa [arrowTensorDGBimodule_envelopeTwistAction_zero] at h
 
 include hdε in
-/-- **Cochains out of the arrow term are determined by their values on the universal derivatives
-of the arrows.** -/
+/-- *Cochains out of the arrow term are determined by their values on the universal derivatives
+of the arrows.* -/
 theorem arrowTensor_cochain_ext {p : ℤ}
     {f g : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (arrowTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p}
@@ -347,8 +357,8 @@ theorem arrowTensor_cochain_ext {p : ℤ}
   | add z z' hz hz' => rw [map_add, map_add, hz, hz']
 
 /-- A map out of the arrow term which intertwines the enveloping action with the twisted one, and
-sends the universal derivative of each arrow `b` to degree `wt b + p`, is homogeneous of degree
-`p`. -/
+sends the universal derivative of each arrow $`b` to degree $`\operatorname{wt}(b) + p`, is
+homogeneous of degree {lean}`p`. -/
 private theorem arrowTensor_map_mem_of_smul {p : ℤ} (g : arrowTensorBimodule k Q →ₗ[k] N)
     (hg : ∀ (u : ℰ) z, g (u • z) = N.envelopeTwistAction p u (g z))
     (hgen : ∀ b : Σ i j : Q, i ⟶ j,
@@ -386,8 +396,8 @@ private theorem arrowTensor_map_mem_of_smul {p : ℤ} (g : arrowTensorBimodule k
   exact h.2
 
 include hdε in
-/-- The cochain out of the arrow term with value `m b` at the universal derivative of each
-arrow `b`. -/
+/-- The cochain out of the arrow term with value $`m(b)` at the universal derivative of each
+arrow $`b`. -/
 private noncomputable def arrowTensorCochainOfCorner {p : ℤ}
     (m : ∀ b : Σ i j : Q, i ⟶ j,
       N.envelopeCorner (arrowTensorIdempotent k Q b) (wt b.2.2 + p)) :
@@ -405,8 +415,8 @@ private noncomputable def arrowTensorCochainOfCorner {p : ℤ}
       rw [arrowTensorDGBimodule_envelopeTwistAction_zero]
       exact arrowTensorTwistMap_smul N p _ u z
 
-/-- The cochain built from a family `m` takes the value `m b` at the universal derivative of each
-arrow `b`. -/
+/-- The cochain built from a family {lean}`m` takes the value {lean}`m b` at the universal
+derivative of each arrow {lean}`b`. -/
 private theorem arrowTensorCochainOfCorner_apply_arrowTensorDerivation {p : ℤ}
     (m : ∀ b : Σ i j : Q, i ⟶ j,
       N.envelopeCorner (arrowTensorIdempotent k Q b) (wt b.2.2 + p)) (b : Σ i j : Q, i ⟶ j) :
@@ -416,8 +426,8 @@ private theorem arrowTensorCochainOfCorner_apply_arrowTensorDerivation {p : ℤ}
   exact arrowTensorTwistMap_arrowTensorDerivation_of_mem N m b
 
 include hdε in
-/-- The value of a cochain at the universal derivative of an arrow `b` lies in the corner
-`eⱼ N eᵢ`, in degree `wt b + p`. -/
+/-- The value of a cochain at the universal derivative of an arrow {lean}`b` lies in the corner
+$`e_j N e_i`, in degree $`\operatorname{wt}(b) + p`. -/
 theorem arrowTensor_cochain_apply_mem_envelopeCorner {p : ℤ}
     (f : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (arrowTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p)
@@ -430,10 +440,10 @@ theorem arrowTensor_cochain_apply_mem_envelopeCorner {p : ℤ}
   rw [← envelopeTwistAction_arrowTensorIdempotent p, ← arrowTensor_cochain_apply_smul hdε,
     arrowTensorIdempotent_smul_arrowTensorDerivation]
 
-/-- **Cochains out of the arrow term are families of corner elements.** Evaluation at the
-universal derivatives `∂b` of the arrows identifies the degree-`p` cochains from
-`⨁_{b : i ⟶ j} kQ eⱼ ⊗_k eᵢ kQ` to `N` with the families `(m_b)` of elements `m_b ∈ eⱼ N eᵢ` of
-degree `wt b + p`. -/
+/-- *Cochains out of the arrow term are families of corner elements.* Evaluation at the universal
+derivatives $`\partial b` of the arrows identifies the degree-{lean}`p` cochains from
+$`\bigoplus_{b : i \longrightarrow j} kQ e_j \otimes_k e_i kQ` to {lean}`N` with the families
+$`(m_b)` of elements $`m_b \in e_j N e_i` of degree $`\operatorname{wt}(b) + p`. -/
 noncomputable def arrowTensorCochainsEquiv (p : ℤ) :
     dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (arrowTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p ≃ₗ[k]
@@ -455,8 +465,8 @@ theorem coe_arrowTensorCochainsEquiv_apply {p : ℤ}
     (arrowTensorCochainsEquiv hdε N p f b : N) =
       f.val.val (arrowTensorDerivation k Q (ofArrow b.2.2)) := (rfl)
 
-/-- The inverse of `TauCeti.PathAlgebra.arrowTensorCochainsEquiv` takes the value `m b` at the
-universal derivative of each arrow `b`. -/
+/-- The inverse of {name}`TauCeti.PathAlgebra.arrowTensorCochainsEquiv` takes the value {lean}`m b`
+at the universal derivative of each arrow {lean}`b`. -/
 theorem arrowTensorCochainsEquiv_symm_apply_arrowTensorDerivation {p : ℤ}
     (m : ∀ b : Σ i j : Q, i ⟶ j,
       N.envelopeCorner (arrowTensorIdempotent k Q b) (wt b.2.2 + p)) (b : Σ i j : Q, i ⟶ j) :
@@ -465,9 +475,9 @@ theorem arrowTensorCochainsEquiv_symm_apply_arrowTensorDerivation {p : ℤ}
   arrowTensorCochainOfCorner_apply_arrowTensorDerivation hdε N m b
 
 include hdε in
-/-- **The twisted Leibniz rule.** Composed with the universal derivation, a degree-`p` cochain out
-of the arrow term is a derivation twisted by the Koszul sign: on homogeneous `x` of degree `r`,
-`f(∂(x y)) = (-1)^(p r) x f(∂y) + f(∂x) y`. -/
+/-- *The twisted Leibniz rule.* Composed with the universal derivation, a degree-{lean}`p` cochain
+out of the arrow term is a derivation twisted by the Koszul sign: on homogeneous {lean}`x` of degree
+$`r`, $`f(\partial(x y)) = (-1)^{p r} x f(\partial y) + f(\partial x) y`. -/
 theorem arrowTensor_cochain_apply_arrowTensorDerivation_mul {p : ℤ}
     (f : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (arrowTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p) (x y : 𝒫) :
@@ -478,9 +488,9 @@ theorem arrowTensor_cochain_apply_arrowTensorDerivation_mul {p : ℤ}
   rw [arrowTensorDerivation_mul, map_add, arrowTensor_cochain_apply_smul hdε,
     arrowTensor_cochain_apply_smul hdε, envelopeTwistAction_tmul_one, envelopeTwistAction_one_tmul]
 
-/-- **The differential of cochains out of the arrow term.** At an arrow `b`, the differential of
-a degree-`p` cochain `f` is `d (f(∂b)) - (-1)^p f(∂(d b))`, the second term coming from the twist of
-the differential of the arrow term. -/
+/-- *The differential of cochains out of the arrow term.* At an arrow {lean}`b`, the differential of
+a degree-{lean}`p` cochain {lean}`f` is $`d (f(\partial b)) - (-1)^p f(\partial(d b))`, the second
+term coming from the twist of the differential of the arrow term. -/
 theorem coe_arrowTensorCochainsEquiv_differential {p : ℤ}
     (f : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (arrowTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p)
@@ -502,10 +512,10 @@ variable [Fintype Q] [DecidableEq Q] [∀ i j : Q, DecidableEq (i ⟶ j)]
   (hdε : ∀ i, d (vertexIdempotent k i) = 0) (N : DGBimoduleCat hd hd)
 
 include hdε in
-/-- **Restriction along the boundary is the graded commutator.** A degree-`p` cochain `f` out of
-the vertex term, composed with the boundary of the small resolution, takes the value
-`(-1)^(p r) y m - m y` at the universal derivative `∂y` of an element `y` of degree `r`, where
-`m = f(∑ᵥ eᵥ ⊗ eᵥ)`. -/
+/-- *Restriction along the boundary is the graded commutator.* A degree-{lean}`p` cochain {lean}`f`
+out of the vertex term, composed with the boundary of the small resolution, takes the value
+$`(-1)^{p r} y m - m y` at the universal derivative $`\partial y` of an element {lean}`y` of degree
+$`r`, where $`m = f(\sum_v e_v \otimes e_v)`. -/
 theorem vertexTensor_cochain_apply_arrowTensorDifferential_arrowTensorDerivation {p : ℤ}
     (f : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (vertexTensorDGBimodule hd hdε).grading) (𝒩 := N.grading) p) (y : 𝒫) :
@@ -529,13 +539,14 @@ section Resolution
 variable [Fintype Q] [DecidableEq Q] [∀ i j : Q, DecidableEq (i ⟶ j)]
   (hdε : ∀ i, d (vertexIdempotent k i) = 0) (N : DGBimoduleCat hd hd)
 
-/-- **Cochains out of the small resolution.** A degree-`p` cochain out of the small resolution
-`TauCeti.PathAlgebra.standardDGBimoduleResolution`, the cone of the boundary from the arrow term to
-the vertex term, is determined by its value `m ∈ ⨁ᵥ eᵥ Nₚ eᵥ` at the generator `∑ᵥ eᵥ ⊗ eᵥ` of the
-vertex term and its values `m_b ∈ eⱼ N eᵢ`, of degree `wt b + p - 1`, at the suspended universal
-derivatives `∂b` of the arrows `b : i ⟶ j`. The differential in these coordinates is computed by
-`TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_fst` and
-`TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_snd`. -/
+/-- *Cochains out of the small resolution.* A degree-{lean}`p` cochain out of the small resolution
+{name}`TauCeti.PathAlgebra.standardDGBimoduleResolution`, the cone of the boundary from the arrow
+term to the vertex term, is determined by its value $`m \in \bigoplus_v e_v N_p e_v` at the
+generator $`\sum_v e_v \otimes e_v` of the vertex term and its values $`m_b \in e_j N e_i`, of
+degree $`\operatorname{wt}(b) + p - 1`, at the suspended universal derivatives $`\partial b` of the
+arrows $`b : i \longrightarrow j`. The differential in these coordinates is computed by
+{forward}`TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_fst` and
+{forward}`TauCeti.PathAlgebra.coe_standardDGBimoduleResolutionCochainsEquiv_differential_snd`. -/
 noncomputable def standardDGBimoduleResolutionCochainsEquiv (p : ℤ) :
     dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (standardDGBimoduleResolution hd hdε).grading) (𝒩 := N.grading) p ≃ₗ[k]
@@ -550,7 +561,7 @@ noncomputable def standardDGBimoduleResolutionCochainsEquiv (p : ℤ) :
     ((vertexTensorCochainsEquiv hdε N p).prodCongr (arrowTensorCochainsEquiv hdε N (p - 1)))
 
 /-- The vertex coordinate of a cochain out of the small resolution is its value at the generator
-`∑ᵥ eᵥ ⊗ eᵥ` of the vertex term. -/
+$`\sum_v e_v \otimes e_v` of the vertex term. -/
 @[simp]
 theorem coe_standardDGBimoduleResolutionCochainsEquiv_fst {p : ℤ}
     (F : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
@@ -564,8 +575,8 @@ theorem coe_standardDGBimoduleResolutionCochainsEquiv_fst {p : ℤ}
     LinearEquiv.prodCongr_apply, coe_vertexTensorCochainsEquiv_apply,
     DGBimoduleCat.coneCochainsEquiv_apply_fst_apply]
 
-/-- The coordinate of a cochain out of the small resolution at an arrow `b` is its value at the
-suspended universal derivative `∂b`. -/
+/-- The coordinate of a cochain out of the small resolution at an arrow {lean}`b` is its value at
+the suspended universal derivative $`\partial b`. -/
 @[simp]
 theorem coe_standardDGBimoduleResolutionCochainsEquiv_snd {p : ℤ}
     (F : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
@@ -580,8 +591,8 @@ theorem coe_standardDGBimoduleResolutionCochainsEquiv_snd {p : ℤ}
     LinearEquiv.prodCongr_apply, coe_arrowTensorCochainsEquiv_apply,
     DGBimoduleCat.coneCochainsEquiv_apply_snd_apply]
 
-/-- The inverse of `TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv` takes the value
-`x.1` at the generator `∑ᵥ eᵥ ⊗ eᵥ` of the vertex term. -/
+/-- The inverse of {name}`TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv` takes the
+value {lean}`x.1` at the generator $`\sum_v e_v \otimes e_v` of the vertex term. -/
 @[simp]
 theorem standardDGBimoduleResolutionCochainsEquiv_symm_apply_vertex {p : ℤ}
     (x : N.envelopeCorner (vertexTensorIdempotent k Q) p ×
@@ -593,8 +604,8 @@ theorem standardDGBimoduleResolutionCochainsEquiv_symm_apply_vertex {p : ℤ}
   (coe_standardDGBimoduleResolutionCochainsEquiv_fst hdε N _).symm.trans
     (by rw [LinearEquiv.apply_symm_apply])
 
-/-- The inverse of `TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv` takes the value
-`x.2 b` at the suspended universal derivative `∂b` of each arrow `b`. -/
+/-- The inverse of {name}`TauCeti.PathAlgebra.standardDGBimoduleResolutionCochainsEquiv` takes the
+value {lean}`x.2 b` at the suspended universal derivative $`\partial b` of each arrow {lean}`b`. -/
 theorem standardDGBimoduleResolutionCochainsEquiv_symm_apply_arrow {p : ℤ}
     (x : N.envelopeCorner (vertexTensorIdempotent k Q) p ×
       ∀ b : Σ i j : Q, i ⟶ j,
@@ -606,8 +617,8 @@ theorem standardDGBimoduleResolutionCochainsEquiv_symm_apply_arrow {p : ℤ}
   (coe_standardDGBimoduleResolutionCochainsEquiv_snd hdε N _ b).symm.trans
     (by rw [LinearEquiv.apply_symm_apply])
 
-/-- **The differential on the vertex coordinate** of cochains out of the small resolution is the
-differential of `N`. -/
+/-- *The differential on the vertex coordinate* of cochains out of the small resolution is the
+differential of {lean}`N`. -/
 theorem coe_standardDGBimoduleResolutionCochainsEquiv_differential_fst {p : ℤ}
     (F : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (standardDGBimoduleResolution hd hdε).grading) (𝒩 := N.grading) p) :
@@ -622,17 +633,17 @@ theorem coe_standardDGBimoduleResolutionCochainsEquiv_differential_fst {p : ℤ}
   -- its unfolding to the cone, which `rw` performs and `simp only` does not.
   rw [DGBimoduleCat.coneCochainsEquiv_differential_fst, coe_vertexTensorCochainsEquiv_differential]
 
-/-- **The differential on the arrow coordinates** of cochains out of the small resolution. If a
-degree-`p` cochain `F` has vertex coordinate `m` and arrow coordinates `m_b`, then the coordinate of
-its differential at an arrow `b` of weight `r` is
+/-- *The differential on the arrow coordinates* of cochains out of the small resolution. If a
+degree-{lean}`p` cochain {lean}`F` has vertex coordinate $`m` and arrow coordinates $`m_b`, then the
+coordinate of its differential at an arrow {lean}`b` of weight $`r` is
 
-```text
+```
 d m_b + (-1)^p F(∂(d b)) - (-1)^p ((-1)^(p r) b m - m b),
 ```
 
-where `∂(d b)` is suspended into the arrow summand of the resolution: the differential of `N`, the
-twist of the differential of the arrow term, and the graded commutator with `b` coming from the
-boundary of the resolution. -/
+where $`\partial(d b)` is suspended into the arrow summand of the resolution: the differential of
+{lean}`N`, the twist of the differential of the arrow term, and the graded commutator with {lean}`b`
+coming from the boundary of the resolution. -/
 theorem coe_standardDGBimoduleResolutionCochainsEquiv_differential_snd {p : ℤ}
     (F : dgBimoduleCochains (B := 𝒫) (𝒜 := gradeBy k wt)
       (ℳ := (standardDGBimoduleResolution hd hdε).grading) (𝒩 := N.grading) p)

@@ -7,62 +7,70 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.AffineE6.Basic
 public import TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended Dynkin quiver `E₆~` has infinite representation type
+# The extended Dynkin quiver $`\tilde{E}_6` has infinite representation type
 
-The quiver `TauCeti.Quiver.AffineE6`, whose underlying graph is the extended Dynkin diagram `E₆~`,
-has infinitely many finite-dimensional indecomposable representations over every field
-(`TauCeti.not_isFiniteRepType_affineE6`).
+The quiver {name}`TauCeti.Quiver.AffineE6`, whose underlying graph is the extended Dynkin diagram
+$`\tilde{E}_6`, has infinitely many finite-dimensional indecomposable representations over every
+field ({forward}`TauCeti.not_isFiniteRepType_affineE6`).
 
-The proof reduces to the loop quiver `•↺`, which is already known to have infinite representation
-type (`TauCeti.not_isFiniteRepType_oneLoop`). A representation of `•↺` is a vector space `V` with
-an endomorphism `f`, and `TauCeti.affineE6LoopRep` turns it into the representation of `E₆~` with
-`V × V × V` at the centre, `V × V` at each inner vertex and `V` at each outer vertex. All its
-arrows are injective, so it is a configuration of three flags `Lᵢ ⊆ Pᵢ` of `V × V × V`:
+The proof reduces to the loop quiver $`\bullet\circlearrowleft`, which is already known to have
+infinite representation type ({name}`TauCeti.not_isFiniteRepType_oneLoop`). A representation of
+$`\bullet\circlearrowleft` is a vector space $`V` with an endomorphism $`f`, and
+{forward}`TauCeti.affineE6LoopRep` turns it into the representation of $`\tilde{E}_6` with
+$`V \times V \times V` at the centre, $`V \times V` at each inner vertex and $`V` at each outer
+vertex. All its arrows are injective, so it is a configuration of three flags $`L_i \subseteq P_i`
+of $`V \times V \times V`:
 
-* `L₀ = V × 0 × 0` inside `P₀ = V × V × 0`;
-* `L₁ = 0 × 0 × V` inside `P₁ = 0 × V × V`;
-* `L₂ = {(x, x + f x, f x)}` inside `P₂ = {(a, a + c, c)}`.
+* $`L_0 = V \times 0 \times 0` inside $`P_0 = V \times V \times 0`;
+* $`L_1 = 0 \times 0 \times V` inside $`P_1 = 0 \times V \times V`;
+* $`L_2 = \{(x, x + f(x), f(x))\}` inside $`P_2 = \{(a, a + c, c)\}`.
 
-This construction is fully faithful (`TauCeti.fullyFaithfulAffineE6LoopFunctor`). A morphism
-between two such configurations preserves the first two flags, so its centre component acts on
-the three coordinates separately; preserving `P₂` forces the three coordinate actions to agree,
-and preserving `L₂` forces the common one to commute with the endomorphisms. The construction
+This construction is fully faithful ({forward}`TauCeti.fullyFaithfulAffineE6LoopFunctor`). A
+morphism between two such configurations preserves the first two flags, so its centre component acts
+on the three coordinates separately; preserving $`P_2` forces the three coordinate actions to agree,
+and preserving $`L_2` forces the common one to commute with the endomorphisms. The construction
 therefore preserves indecomposability and reflects isomorphism, and it preserves
-finite-dimensionality, so it embeds the finite-dimensional indecomposables of `•↺`, up to
-isomorphism, in those of `E₆~`. No algebraic closedness and no infinitude of the field is needed:
-the nilpotent Jordan blocks already give infinitely many indecomposables of `•↺` over every field.
+finite-dimensionality, so it embeds the finite-dimensional indecomposables of
+$`\bullet\circlearrowleft`, up to isomorphism, in those of $`\tilde{E}_6`. No algebraic closedness
+and no infinitude of the field is needed: the nilpotent Jordan blocks already give infinitely many
+indecomposables of $`\bullet\circlearrowleft` over every field.
 
 ## Main definitions
 
-* `TauCeti.affineE6LoopRep`: the representation of `E₆~` attached to a representation of `•↺`.
-* `TauCeti.affineE6LoopFunctor`: the same construction, as a functor.
+* {forward}`TauCeti.affineE6LoopRep`: the representation of $`\tilde{E}_6` attached to a
+  representation of $`\bullet\circlearrowleft`.
+* {forward}`TauCeti.affineE6LoopFunctor`: the same construction, as a functor.
 
 ## Main results
 
-* `TauCeti.fullyFaithfulAffineE6LoopFunctor`: the functor is fully faithful.
-* `TauCeti.IsFiniteRepType.oneLoop_of_affineE6`: finite representation type of `E₆~` would force
-  it on `•↺`.
-* `TauCeti.not_isFiniteRepType_affineE6`: `E₆~` has infinite representation type over every field.
+* {forward}`TauCeti.fullyFaithfulAffineE6LoopFunctor`: the functor is fully faithful.
+* {forward}`TauCeti.IsFiniteRepType.oneLoop_of_affineE6`: finite representation type of
+  $`\tilde{E}_6` would force it on $`\bullet\circlearrowleft`.
+* {forward}`TauCeti.not_isFiniteRepType_affineE6`: $`\tilde{E}_6` has infinite representation type
+  over every field.
 
 ## Implementation notes
 
-`TauCeti.affineE6LoopRep` carries `@[expose]` for the reason recorded in
-`TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType`: a functor built by
-`CategoryTheory.Paths.lift` reveals its vertex spaces only through its definition, and the
+{forward}`TauCeti.affineE6LoopRep` carries {attr}`@[expose]` for the reason recorded in
+{module}`TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType`: a functor built by
+{name}`CategoryTheory.Paths.lift` reveals its vertex spaces only through its definition, and the
 components of the functor on morphisms are typed by them.
 
-In the proof of fullness the components of a morphism are recorded as linear maps between
-products of the vertex spaces, so that its six naturality squares, read on elements through
-`CategoryTheory.NatTrans.naturality_apply`, are equations between pairs and triples which `rw`
-and `simp` can take apart coordinatewise.
+In the proof of fullness the components of a morphism are recorded as linear maps between products
+of the vertex spaces, so that its six naturality squares, read on elements through
+{name}`CategoryTheory.NatTrans.naturality_apply`, are equations between pairs and triples which
+{tactic}`rw` and {tactic}`simp` can take apart coordinatewise.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
-* H. Derksen, J. Weyman, *An Introduction to Quiver Representations*, Chapter 4.
+* H. Derksen, J. Weyman, _An Introduction to Quiver Representations_, Chapter 4.
 -/
 
 public section
@@ -75,11 +83,13 @@ universe u w t
 
 variable {k : Type u} [Field k]
 
-/-- **A vector space with an endomorphism, as a representation of `E₆~`.** For a representation
-`M` of `•↺`, with vertex space `V` on which the loop acts by `f`, this is the representation of
-`TauCeti.Quiver.AffineE6` with `V × V × V` at the centre, `V × V` at each inner vertex and `V` at
-each outer vertex. The outer arrows are `x ↦ (x, 0)`, `x ↦ (0, x)` and `x ↦ (x, f x)`, and the
-inner arrows are `(a, b) ↦ (a, b, 0)`, `(b, c) ↦ (0, b, c)` and `(a, c) ↦ (a, a + c, c)`. -/
+/-- *A vector space with an endomorphism, as a representation of $`\tilde{E}_6`.* For a
+representation {lean}`M` of $`\bullet\circlearrowleft`, with vertex space $`V` on which the loop
+acts by $`f`, this is the representation of {name}`TauCeti.Quiver.AffineE6` with
+$`V \times V \times V` at the centre, $`V \times V` at each inner vertex and $`V` at each outer
+vertex. The outer arrows are $`x \mapsto (x, 0)`, $`x \mapsto (0, x)` and $`x \mapsto (x, f x)`, and
+the inner arrows are $`(a, b) \mapsto (a, b, 0)`, $`(b, c) \mapsto (0, b, c)` and
+$`(a, c) \mapsto (a, a + c, c)`. -/
 @[expose]
 noncomputable def affineE6LoopRep (M : QuiverRep.{u, 0, w, t} k Quiver.OneLoop) :
     QuiverRep.{u, 0, 0, t} k Quiver.AffineE6 :=
@@ -105,7 +115,8 @@ noncomputable def affineE6LoopRep (M : QuiverRep.{u, 0, w, t} k Quiver.OneLoop) 
 
 variable {M N : QuiverRep.{u, 0, w, t} k Quiver.OneLoop}
 
-/-- The centre of `TauCeti.affineE6LoopRep M` carries the cube of the vertex space of `M`. -/
+/-- The centre of {lean}`TauCeti.affineE6LoopRep M` carries the cube of the vertex space of
+{lean}`M`. -/
 @[simp]
 theorem affineE6LoopRep_obj_center :
     (affineE6LoopRep M).obj (Quiver.AffineE6.center : Paths Quiver.AffineE6) =
@@ -114,8 +125,8 @@ theorem affineE6LoopRep_obj_center :
         M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :=
   (rfl)
 
-/-- Each inner vertex of `TauCeti.affineE6LoopRep M` carries the square of the vertex space of
-`M`. -/
+/-- Each inner vertex of {lean}`TauCeti.affineE6LoopRep M` carries the square of the vertex space of
+{lean}`M`. -/
 @[simp]
 theorem affineE6LoopRep_obj_inner (i : Fin 3) :
     (affineE6LoopRep M).obj (Quiver.AffineE6.inner i : Paths Quiver.AffineE6) =
@@ -123,7 +134,7 @@ theorem affineE6LoopRep_obj_inner (i : Fin 3) :
         M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :=
   (rfl)
 
-/-- Each outer vertex of `TauCeti.affineE6LoopRep M` carries the vertex space of `M`. -/
+/-- Each outer vertex of {lean}`TauCeti.affineE6LoopRep M` carries the vertex space of {lean}`M`. -/
 @[simp]
 theorem affineE6LoopRep_obj_outer (i : Fin 3) :
     (affineE6LoopRep M).obj (Quiver.AffineE6.outer i : Paths Quiver.AffineE6) =
@@ -146,14 +157,14 @@ theorem affineE6LoopRep_map_outerArrow_one :
         (M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop))) :=
   Paths.lift_toPath _ _
 
-/-- The third outer arrow is the graph of the endomorphism by which the loop acts on `M`. -/
+/-- The third outer arrow is the graph of the endomorphism by which the loop acts on {lean}`M`. -/
 @[simp]
 theorem affineE6LoopRep_map_outerArrow_two :
     (affineE6LoopRep M).map (Quiver.AffineE6.outerArrow 2).toPath =
       ModuleCat.ofHom (LinearMap.id.prod (M.map (Quiver.Hom.toPath Quiver.OneLoop.loop)).hom) :=
   Paths.lift_toPath _ _
 
-/-- The first inner arrow is `(a, b) ↦ (a, b, 0)`. -/
+/-- The first inner arrow is $`(a, b) \mapsto (a, b, 0)`. -/
 @[simp]
 theorem affineE6LoopRep_map_innerArrow_zero :
     (affineE6LoopRep M).map (Quiver.AffineE6.innerArrow 0).toPath =
@@ -162,7 +173,7 @@ theorem affineE6LoopRep_map_innerArrow_zero :
           (M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)))) :=
   Paths.lift_toPath _ _
 
-/-- The second inner arrow is `(b, c) ↦ (0, b, c)`. -/
+/-- The second inner arrow is $`(b, c) \mapsto (0, b, c)`. -/
 @[simp]
 theorem affineE6LoopRep_map_innerArrow_one :
     (affineE6LoopRep M).map (Quiver.AffineE6.innerArrow 1).toPath =
@@ -171,7 +182,7 @@ theorem affineE6LoopRep_map_innerArrow_one :
           M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop))) :=
   Paths.lift_toPath _ _
 
-/-- The third inner arrow is `(a, c) ↦ (a, a + c, c)`. -/
+/-- The third inner arrow is $`(a, c) \mapsto (a, a + c, c)`. -/
 @[simp]
 theorem affineE6LoopRep_map_innerArrow_two :
     (affineE6LoopRep M).map (Quiver.AffineE6.innerArrow 2).toPath =
@@ -181,8 +192,9 @@ theorem affineE6LoopRep_map_innerArrow_two :
         ((LinearMap.fst k _ _ + LinearMap.snd k _ _).prod (LinearMap.snd k _ _))) :=
   Paths.lift_toPath _ _
 
-/-- **A finite-dimensional representation of `•↺` gives a finite-dimensional representation of
-`E₆~`**: the vertex spaces of `TauCeti.affineE6LoopRep M` are powers of the vertex space of `M`. -/
+/-- *A finite-dimensional representation of $`\bullet\circlearrowleft` gives a finite-dimensional
+representation of $`\tilde{E}_6`*: the vertex spaces of {lean}`TauCeti.affineE6LoopRep M` are powers
+of the vertex space of {lean}`M`. -/
 theorem isFinDim_affineE6LoopRep (hM : IsFinDim k Quiver.OneLoop M) :
     IsFinDim k Quiver.AffineE6 (affineE6LoopRep M) := by
   have : FiniteDimensional k (M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :=
@@ -200,8 +212,9 @@ theorem isFinDim_affineE6LoopRep (hM : IsFinDim k Quiver.OneLoop M) :
 
 /-! ### The functor -/
 
-/-- The components of the image of a morphism `φ` of representations of `•↺`: the component `ψ`
-of `φ` at every outer vertex, `ψ × ψ` at the inner vertices and `ψ × ψ × ψ` at the centre. -/
+/-- The components of the image of a morphism {lean}`φ` of representations of
+$`\bullet\circlearrowleft`: the component $`\psi` of {lean}`φ` at every outer vertex,
+$`\psi \times \psi` at the inner vertices and $`\psi \times \psi \times \psi` at the centre. -/
 private noncomputable def loopApp (φ : M ⟶ N) :
     ∀ v : Quiver.AffineE6, (affineE6LoopRep M).obj v ⟶ (affineE6LoopRep N).obj v
   | .center => ModuleCat.ofHom ((φ.app (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)).hom.prodMap
@@ -211,10 +224,10 @@ private noncomputable def loopApp (φ : M ⟶ N) :
       (φ.app (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)).hom)
   | .outer _ => φ.app (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)
 
-/-- The components `loopApp` commute with the arrows of `E₆~`. Both sides of each square are
-computed coordinatewise by the definitions of `TauCeti.affineE6LoopRep` and `loopApp`, so each
-square reduces to linearity of the component of `φ`, except along the third outer arrow, where it
-is naturality of `φ` along the loop. -/
+/-- The components {name}`loopApp` commute with the arrows of $`\tilde{E}_6`. Both sides of each
+square are computed coordinatewise by the definitions of {name}`TauCeti.affineE6LoopRep` and
+{name}`loopApp`, so each square reduces to linearity of the component of {lean}`φ`, except along the
+third outer arrow, where it is naturality of {lean}`φ` along the loop. -/
 private theorem loopApp_naturality (φ : M ⟶ N) {a b : Quiver.AffineE6} (e : a ⟶ b) :
     (affineE6LoopRep M).map e.toPath ≫ loopApp φ b =
       loopApp φ a ≫ (affineE6LoopRep N).map e.toPath := by
@@ -242,9 +255,9 @@ private theorem loopApp_naturality (φ : M ⟶ N) {a b : Quiver.AffineE6} (e : a
   | .outer _, .outer _, e => exact isEmptyElim e
 
 variable (k) in
-/-- **A vector space with an endomorphism, as a representation of `E₆~`, as a functor**: a
-morphism with component `ψ` acts by `ψ` at every outer vertex, by `ψ × ψ` at the inner vertices
-and by `ψ × ψ × ψ` at the centre. -/
+/-- *A vector space with an endomorphism, as a representation of $`\tilde{E}_6`, as a functor*: a
+morphism with component $`\psi` acts by $`\psi` at every outer vertex, by $`\psi \times \psi` at the
+inner vertices and by $`\psi \times \psi \times \psi` at the centre. -/
 noncomputable def affineE6LoopFunctor :
     QuiverRep.{u, 0, w, t} k Quiver.OneLoop ⥤ QuiverRep.{u, 0, 0, t} k Quiver.AffineE6 where
   obj M := affineE6LoopRep M
@@ -256,12 +269,13 @@ noncomputable def affineE6LoopFunctor :
     refine NatTrans.ext (funext fun v ↦ ?_)
     cases v <;> rfl
 
-/-- The functor `TauCeti.affineE6LoopFunctor` sends a representation to its `E₆~` representation. -/
+/-- The functor {name}`TauCeti.affineE6LoopFunctor` sends a representation to its $`\tilde{E}_6`
+representation. -/
 @[simp]
 theorem affineE6LoopFunctor_obj : (affineE6LoopFunctor k).obj M = affineE6LoopRep M :=
   (rfl)
 
-/-- At the centre, `TauCeti.affineE6LoopFunctor` maps a morphism by the triple product of its
+/-- At the centre, {name}`TauCeti.affineE6LoopFunctor` maps a morphism by the triple product of its
 component at the loop vertex, transported to the functor's vertex spaces. -/
 @[simp]
 theorem affineE6LoopFunctor_map_app_center (φ : M ⟶ N) :
@@ -275,8 +289,8 @@ theorem affineE6LoopFunctor_map_app_center (φ : M ⟶ N) :
         affineE6LoopRep_obj_center).symm :=
   (rfl)
 
-/-- At each inner vertex, `TauCeti.affineE6LoopFunctor` maps a morphism by the double product of
-its component at the loop vertex, transported to the functor's vertex spaces. -/
+/-- At each inner vertex, {name}`TauCeti.affineE6LoopFunctor` maps a morphism by the double product
+of its component at the loop vertex, transported to the functor's vertex spaces. -/
 @[simp]
 theorem affineE6LoopFunctor_map_app_inner (φ : M ⟶ N) (i : Fin 3) :
     ((affineE6LoopFunctor k).map φ).app (Quiver.AffineE6.inner i : Paths Quiver.AffineE6) =
@@ -288,8 +302,8 @@ theorem affineE6LoopFunctor_map_app_inner (φ : M ⟶ N) (i : Fin 3) :
         (affineE6LoopRep_obj_inner i)).symm :=
   (rfl)
 
-/-- At each outer vertex, `TauCeti.affineE6LoopFunctor` maps a morphism by its component at the
-loop vertex, transported to the functor's vertex spaces. -/
+/-- At each outer vertex, {name}`TauCeti.affineE6LoopFunctor` maps a morphism by its component at
+the loop vertex, transported to the functor's vertex spaces. -/
 @[simp]
 theorem affineE6LoopFunctor_map_app_outer (φ : M ⟶ N) (i : Fin 3) :
     ((affineE6LoopFunctor k).map φ).app (Quiver.AffineE6.outer i : Paths Quiver.AffineE6) =
@@ -305,7 +319,7 @@ section Full
 
 variable (g : affineE6LoopRep M ⟶ affineE6LoopRep N)
 
-/-- The component of `g` at the centre, as a linear map between cubes. -/
+/-- The component of {lean}`g` at the centre, as a linear map between cubes. -/
 private noncomputable def centerHom :
     M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) ×
         M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) ×
@@ -315,7 +329,7 @@ private noncomputable def centerHom :
         N.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) :=
   (g.app (Quiver.AffineE6.center : Paths Quiver.AffineE6)).hom
 
-/-- The component of `g` at an inner vertex, as a linear map between squares. -/
+/-- The component of {lean}`g` at an inner vertex, as a linear map between squares. -/
 private noncomputable def innerHom (i : Fin 3) :
     M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) ×
         M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) →ₗ[k]
@@ -323,15 +337,15 @@ private noncomputable def innerHom (i : Fin 3) :
         N.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) :=
   (g.app (Quiver.AffineE6.inner i : Paths Quiver.AffineE6)).hom
 
-/-- The component of `g` at an outer vertex, as a linear map between the vertex spaces. -/
+/-- The component of {lean}`g` at an outer vertex, as a linear map between the vertex spaces. -/
 private noncomputable def outerHom (i : Fin 3) :
     M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) →ₗ[k]
       N.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop) :=
   (g.app (Quiver.AffineE6.outer i : Paths Quiver.AffineE6)).hom
 
-/-! The six naturality squares of `g`, read on elements. Each is
-`CategoryTheory.NatTrans.naturality_apply` along one arrow, whose action is the one recorded in
-the docstring of `TauCeti.affineE6LoopRep`. -/
+/-! The six naturality squares of $`g`, read on elements. Each is
+{name}`CategoryTheory.NatTrans.naturality_apply` along one arrow, whose action is the one recorded
+in the docstring of {forward}`TauCeti.affineE6LoopRep`. -/
 
 private theorem innerHom_zero_inl (x : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     innerHom g 0 (x, 0) = (outerHom g 0 x, 0) :=
@@ -362,27 +376,27 @@ private theorem centerHom_innerArrow_two
       (innerHom g 2 (a, c)).1 + (innerHom g 2 (a, c)).2, (innerHom g 2 (a, c)).2) :=
   NatTrans.naturality_apply g (Quiver.AffineE6.innerArrow 2).toPath (a, c)
 
-/-- The centre component of `g` sends the first axis by the first outer component. -/
+/-- The centre component of {lean}`g` sends the first axis by the first outer component. -/
 private theorem centerHom_fst_axis
     (a : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     centerHom g (a, 0, 0) = (outerHom g 0 a, 0, 0) := by
   rw [centerHom_innerArrow_zero, innerHom_zero_inl]
 
-/-- The centre component of `g` sends the third axis by the second outer component. -/
+/-- The centre component of {lean}`g` sends the third axis by the second outer component. -/
 private theorem centerHom_third_axis
     (c : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     centerHom g (0, 0, c) = (0, 0, outerHom g 1 c) := by
   rw [centerHom_innerArrow_one, innerHom_one_inr]
 
-/-- The centre component of `g` is the sum of its values on the three axes. -/
+/-- The centre component of {lean}`g` is the sum of its values on the three axes. -/
 private theorem centerHom_eq_add (a b c : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     centerHom g (a, b, c) =
       centerHom g (a, 0, 0) + centerHom g (0, b, 0) + centerHom g (0, 0, c) := by
   rw [← map_add, ← map_add]
   simp
 
-/-- The centre component of `g` sends the second axis into the second axis: the inner arrows of
-the first two arms see the second axis, and their images miss the third, resp. the first,
+/-- The centre component of {lean}`g` sends the second axis into the second axis: the inner arrows
+of the first two arms see the second axis, and their images miss the third, resp. the first,
 coordinate. -/
 private theorem centerHom_snd_axis_fst
     (b : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
@@ -394,8 +408,8 @@ private theorem centerHom_snd_axis_third
     (centerHom g (0, b, 0)).2.2 = 0 := by
   rw [centerHom_innerArrow_zero]
 
-/-- On the second axis the centre component of `g` acts by the first outer component: the third
-arm sees the diagonal `{(a, a, 0)}` of the first two axes. -/
+/-- On the second axis the centre component of {lean}`g` acts by the first outer component: the
+third arm sees the diagonal $`\{(a, a, 0)\}` of the first two axes. -/
 private theorem centerHom_snd_axis_snd
     (b : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     (centerHom g (0, b, 0)).2.1 = outerHom g 0 b := by
@@ -408,8 +422,8 @@ private theorem centerHom_snd_axis_snd
     add_zero, zero_add] at h1 h2 h3
   rw [h2, ← h1, ← h3, add_zero]
 
-/-- The first two outer components of `g` agree: the third arm sees the diagonal `{(0, c, c)}` of
-the last two axes. -/
+/-- The first two outer components of {lean}`g` agree: the third arm sees the diagonal
+$`\{(0, c, c)\}` of the last two axes. -/
 private theorem outerHom_one (c : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     outerHom g 1 c = outerHom g 0 c := by
   have h := centerHom_innerArrow_two g 0 c
@@ -421,7 +435,8 @@ private theorem outerHom_one (c : M.obj (Quiver.OneLoop.vertex : Paths Quiver.On
     centerHom_snd_axis_snd, add_zero, zero_add] at h1 h2 h3
   rw [h3, ← zero_add (innerHom g 2 (0, c)).2, h1, ← h2]
 
-/-- **The centre component of `g` is `ψ × ψ × ψ` for its first outer component `ψ`.** -/
+/-- *The centre component of {lean}`g` is $`\psi \times \psi \times \psi` for its first outer
+component $`\psi`.* -/
 private theorem centerHom_apply
     (a b c : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     centerHom g (a, b, c) = (outerHom g 0 a, outerHom g 0 b, outerHom g 0 c) := by
@@ -429,7 +444,8 @@ private theorem centerHom_apply
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;>
     simp [centerHom_snd_axis_fst, centerHom_snd_axis_snd, centerHom_snd_axis_third]
 
-/-- **Every inner component of `g` is `ψ × ψ` for its first outer component `ψ`.** -/
+/-- *Every inner component of {lean}`g` is $`\psi \times \psi` for its first outer component
+$`\psi`.* -/
 private theorem innerHom_apply (i : Fin 3)
     (a b : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     innerHom g i (a, b) = (outerHom g 0 a, outerHom g 0 b) := by
@@ -447,8 +463,8 @@ private theorem innerHom_apply (i : Fin 3)
     rw [centerHom_apply] at h
     exact Prod.ext (congrArg Prod.fst h).symm (congrArg (fun p ↦ p.2.2) h).symm
 
-/-- The third outer component of `g` agrees with the first one, and the first one intertwines the
-two loop actions: the third outer arrow is the graph of the loop action. -/
+/-- The third outer component of {lean}`g` agrees with the first one, and the first one intertwines
+the two loop actions: the third outer arrow is the graph of the loop action. -/
 private theorem outerHom_two_and_intertwine
     (x : M.obj (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)) :
     outerHom g 2 x = outerHom g 0 x ∧
@@ -462,7 +478,7 @@ private theorem outerHom_two_and_intertwine
   rw [← h1] at h2
   exact ⟨h1.symm, h2⟩
 
-/-- **Every outer component of `g` is the first one.** -/
+/-- *Every outer component of {lean}`g` is the first one.* -/
 private theorem outerHom_eq (i : Fin 3) : outerHom g i = outerHom g 0 := by
   ext x
   match i with
@@ -470,8 +486,9 @@ private theorem outerHom_eq (i : Fin 3) : outerHom g i = outerHom g 0 := by
   | 1 => exact outerHom_one g x
   | 2 => exact (outerHom_two_and_intertwine g x).1
 
-/-- The morphism of representations of `•↺` underlying `g`: its component at the first outer
-vertex, which commutes with the loop by `outerHom_two_and_intertwine`. -/
+/-- The morphism of representations of $`\bullet\circlearrowleft` underlying {lean}`g`: its
+component at the first outer vertex, which commutes with the loop by
+{name}`outerHom_two_and_intertwine`. -/
 private noncomputable def unloop : M ⟶ N :=
   Paths.liftNatTrans (fun _ ↦ g.app (Quiver.AffineE6.outer 0 : Paths Quiver.AffineE6))
     fun {a b} e ↦ by
@@ -483,9 +500,10 @@ private noncomputable def unloop : M ⟶ N :=
 end Full
 
 variable (k) in
-/-- **The functor `TauCeti.affineE6LoopFunctor` is fully faithful.** A morphism between images is
-determined by its component `ψ` at the first outer vertex: by naturality along the six arrows,
-every other component is `ψ`, `ψ × ψ` or `ψ × ψ × ψ`, and `ψ` commutes with the loop. -/
+/-- *The functor {name}`TauCeti.affineE6LoopFunctor` is fully faithful.* A morphism between images
+is determined by its component $`\psi` at the first outer vertex: by naturality along the six
+arrows, every other component is $`\psi`, $`\psi \times \psi` or $`\psi \times \psi \times \psi`,
+and $`\psi` commutes with the loop. -/
 noncomputable def fullyFaithfulAffineE6LoopFunctor :
     (affineE6LoopFunctor.{u, w, t} k).FullyFaithful where
   preimage {M N} g := unloop g
@@ -505,15 +523,16 @@ noncomputable def fullyFaithfulAffineE6LoopFunctor :
     cases v
     rfl
 
-/-- **The functor `TauCeti.affineE6LoopFunctor` reflects and preserves isomorphism.** -/
+/-- *The functor {name}`TauCeti.affineE6LoopFunctor` reflects and preserves isomorphism.* -/
 @[simp]
 theorem nonempty_affineE6LoopRep_iso_iff :
     Nonempty (affineE6LoopRep M ≅ affineE6LoopRep N) ↔ Nonempty (M ≅ N) :=
   ⟨fun ⟨e⟩ ↦ ⟨(fullyFaithfulAffineE6LoopFunctor k).preimageIso e⟩,
     fun ⟨e⟩ ↦ ⟨(affineE6LoopFunctor k).mapIso e⟩⟩
 
-/-- **The image of an indecomposable representation of `•↺` is indecomposable**: the functor is
-fully faithful, so it matches the idempotent endomorphisms of `M` with those of its image. -/
+/-- *The image of an indecomposable representation of $`\bullet\circlearrowleft` is indecomposable*:
+the functor is fully faithful, so it matches the idempotent endomorphisms of {lean}`M` with those of
+its image. -/
 theorem indecomposable_affineE6LoopRep (hM : Indecomposable M) :
     Indecomposable (affineE6LoopRep M) :=
   (affineE6LoopFunctor k).indecomposable_obj_of_map_bijective hM
@@ -521,10 +540,10 @@ theorem indecomposable_affineE6LoopRep (hM : Indecomposable M) :
 
 /-! ### Infinite representation type -/
 
-/-- **Finite representation type of `E₆~` would force it on the loop quiver**: the functor
-`TauCeti.affineE6LoopFunctor` carries the finite-dimensional indecomposables of `•↺` to
-finite-dimensional indecomposables of `TauCeti.Quiver.AffineE6` and reflects isomorphism among
-them. -/
+/-- *Finite representation type of $`\tilde{E}_6` would force it on the loop quiver*: the functor
+{name}`TauCeti.affineE6LoopFunctor` carries the finite-dimensional indecomposables of
+$`\bullet\circlearrowleft` to finite-dimensional indecomposables of {name}`TauCeti.Quiver.AffineE6`
+and reflects isomorphism among them. -/
 theorem IsFiniteRepType.oneLoop_of_affineE6
     (h : IsFiniteRepType.{u, 0, 0, t} k Quiver.AffineE6) :
     IsFiniteRepType.{u, 0, w, t} k Quiver.OneLoop :=
@@ -532,9 +551,9 @@ theorem IsFiniteRepType.oneLoop_of_affineE6
     (fun _ hM hM' _ ↦ ⟨isFinDim_affineE6LoopRep hM, indecomposable_affineE6LoopRep hM'⟩)
     (fun _ _ _ _ _ _ ↦ nonempty_affineE6LoopRep_iso_iff.mp) (fun _ _ _ _ h _ ↦ h.elim) h
 
-/-- **The extended Dynkin quiver `E₆~` has infinite representation type over every field.** The
-images of the nilpotent Jordan blocks (`TauCeti.oneLoopNilpotentRep`) are infinitely many pairwise
-non-isomorphic finite-dimensional indecomposables. -/
+/-- *The extended Dynkin quiver $`\tilde{E}_6` has infinite representation type over every field.*
+The images of the nilpotent Jordan blocks ({name}`TauCeti.oneLoopNilpotentRep`) are infinitely many
+pairwise non-isomorphic finite-dimensional indecomposables. -/
 theorem not_isFiniteRepType_affineE6 (k : Type u) [Field k] :
     ¬ IsFiniteRepType.{u, 0, 0, u} k Quiver.AffineE6 :=
   fun h ↦ not_isFiniteRepType_oneLoop.{u, 0} k h.oneLoop_of_affineE6

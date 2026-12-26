@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Combinatorics.Quiver.AlternatingSign
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartiteness and the signless preprojective relation
 
-The local preprojective relator of a finite quiver `Q` at a vertex `v` carries a sign,
+The local preprojective relator of a finite quiver $`Q` at a vertex $`v` carries a sign,
 
-```text
+```
 ρ_v = ∑_{head a = v} a a* - ∑_{tail a = v} a* a,
 ```
 
-whereas the signless relator `s_v = ∑_{head a = v} a a* + ∑_{tail a = v} a* a` of the doubled
-quiver `Quiver.Symmetrify Q` — the relation which appears in the quadratic dual of a zigzag
-algebra — carries none. Rescaling the arrows of `Q` by scalars `ε` replaces `ρ` by the gauged
-relator `ρ_ε`, and for a *bipartite* `Q` the colour signs make the corner of `ρ_ε` at every vertex
-a multiple of `s_v`, by `TauCeti.gaugedPreprojectiveRelator_bipartite_vertexCorner_eq_smul`.
+whereas the signless relator
+$`s_v = \sum_{\operatorname{head}(a) = v} a a^* + \sum_{\operatorname{tail}(a) = v} a^* a` of the
+doubled quiver {forward_lean}`Quiver.Symmetrify Q` — the relation which appears in the quadratic
+dual of a zigzag algebra — carries none. Rescaling the arrows of $`Q` by scalars $`\varepsilon`
+replaces $`\rho` by the gauged relator $`\rho_{\varepsilon}`, and for a _bipartite_ $`Q` the colour
+signs make the corner of $`\rho_{\varepsilon}` at every vertex a multiple of $`s_v`, by
+{name}`TauCeti.gaugedPreprojectiveRelator_bipartite_vertexCorner_eq_smul`.
 
 This file proves the obstruction supplied by an odd closed walk. The backtracks at a fixed vertex
-are distinct basis paths, so the corner equation `e_v ρ_ε e_v = c_v • s_v` reads off the gauge:
-`ε_a` is the scalar `c` at the head of `a`, and `-c` at its tail. Hence `c` changes sign along
-every arrow and is a unit at each vertex incident to an arrow as soon as the corresponding value
-of `ε` is a unit. A closed walk of odd length in the doubled quiver therefore forces `2 = 0` in
-the coefficient ring. A loop is the smallest such walk.
+are distinct basis paths, so the corner equation $`e_v \rho_{\varepsilon} e_v = c_v \cdot s_v` reads
+off the gauge: $`\varepsilon_a` is the scalar $`c` at the head of $`a`, and $`-c` at its tail. Hence
+$`c` changes sign along every arrow and is a unit at each vertex incident to an arrow as soon as the
+corresponding value of $`\varepsilon` is a unit. A closed walk of odd length in the doubled quiver
+therefore forces $`2 = 0` in the coefficient ring. A loop is the smallest such walk.
 
 ## Main results
 
-* `TauCeti.gauge_eq_of_vertexCorner_eq_smul`: a cornerwise comparison with the signless relator
-  reads off the gauge at every arrow meeting that vertex.
-* `TauCeti.eq_neg_of_forall_vertexCorner_eq_smul`: the comparison scalars change sign along every
-  arrow.
-* `TauCeti.not_exists_forall_vertexCorner_eq_smul_of_odd_length`: **no unit gauge compares the
-  preprojective relation cornerwise with the signless one when the doubled quiver carries a closed
-  walk of odd length**, unless `2 = 0`.
+* {forward}`TauCeti.gauge_eq_of_vertexCorner_eq_smul`: a cornerwise comparison with the signless
+  relator reads off the gauge at every arrow meeting that vertex.
+* {forward}`TauCeti.eq_neg_of_forall_vertexCorner_eq_smul`: the comparison scalars change sign along
+  every arrow.
+* {forward}`TauCeti.not_exists_forall_vertexCorner_eq_smul_of_odd_length`: *no unit gauge compares
+  the preprojective relation cornerwise with the signless one when the doubled quiver carries a
+  closed walk of odd length*, unless $`2 = 0`.
 
 ## References
 
-S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
 https://arxiv.org/abs/math/0002060, for the signless relation of the quadratic dual of a zigzag
 algebra and its comparison with the preprojective relation of a bipartite graph. The preprojective
 conventions follow Crawley-Boevey, *Quiver algebras, weighted projective lines, and the
@@ -64,9 +69,10 @@ section Gauge
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **A cornerwise comparison of the gauged relator with the signless relator reads off the
-gauge.** If the corner of `ρ_ε` at `v` is the multiple `c • s_v` of the signless relator, then `ε`
-is `c` on every arrow into `v` and `-c` on every arrow out of `v`. -/
+/-- *A cornerwise comparison of the gauged relator with the signless relator reads off the gauge.*
+If the corner of $`\rho_{\varepsilon}` at {lean}`v` is the multiple $`c \cdot s_v` of the signless
+relator, then {lean}`ε` is {lean}`c` on every arrow into {lean}`v` and $`-c` on every arrow out of
+{lean}`v`. -/
 theorem gauge_eq_of_vertexCorner_eq_smul (ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) {v : Q} {c : k}
     (hv : doubledVertexIdempotent k v * gaugedPreprojectiveRelator k ε *
         doubledVertexIdempotent k v
@@ -92,9 +98,9 @@ theorem gauge_eq_of_vertexCorner_eq_smul (ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → 
     rw [← sub_eq_zero_of_eq hv]
     abel
 
-/-- **The comparison scalars change sign along every arrow.** If the corner of the gauged relator
-at every vertex is the corresponding multiple of the signless relator, then the scalars `c` of that
-comparison satisfy `c j = -c i` for every arrow `a : i ⟶ j`. -/
+/-- *The comparison scalars change sign along every arrow.* If the corner of the gauged relator at
+every vertex is the corresponding multiple of the signless relator, then the scalars {lean}`c` of
+that comparison satisfy {lean}`c j = -c i` for every arrow $`a : i \longrightarrow j`. -/
 theorem eq_neg_of_forall_vertexCorner_eq_smul (ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) {c : Q → k}
     (hc : ∀ w : Q, doubledVertexIdempotent k w * gaugedPreprojectiveRelator k ε *
         doubledVertexIdempotent k w
@@ -103,7 +109,7 @@ theorem eq_neg_of_forall_vertexCorner_eq_smul (ε : ∀ ⦃i j : Q⦄, (i ⟶ j)
   rw [← (gauge_eq_of_vertexCorner_eq_smul k ε (hc j)).1 i a,
     (gauge_eq_of_vertexCorner_eq_smul k ε (hc i)).2 j a]
 
-/-- **The comparison scalar at the head of an arrow is the gauge of that arrow**, hence a unit
+/-- *The comparison scalar at the head of an arrow is the gauge of that arrow*, hence a unit
 whenever the gauge is. -/
 theorem isUnit_of_forall_vertexCorner_eq_smul {ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k}
     {i j : Q} (a : i ⟶ j) (hεa : IsUnit (ε a)) {c : Q → k}
@@ -120,11 +126,11 @@ section Obstruction
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **A closed walk of odd length obstructs the signless comparison.** If the doubled quiver has a
-closed walk of odd length at some vertex, then over a coefficient ring in which `2 ≠ 0` no unit
-gauge `ε` makes the corner of `ρ_ε` at every vertex a multiple of the signless relator there.
-This complements the positive bipartite comparison
-`TauCeti.gaugedPreprojectiveRelator_bipartite_vertexCorner_eq_smul`. -/
+/-- *A closed walk of odd length obstructs the signless comparison.* If the doubled quiver has a
+closed walk of odd length at some vertex, then over a coefficient ring in which $`2 \ne 0` no unit
+gauge {lean}`ε` makes the corner of $`\rho_{\varepsilon}` at every vertex a multiple of the signless
+relator there. This complements the positive bipartite comparison
+{name}`TauCeti.gaugedPreprojectiveRelator_bipartite_vertexCorner_eq_smul`. -/
 theorem not_exists_forall_vertexCorner_eq_smul_of_odd_length {ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k}
     (hε : ∀ ⦃i j : Q⦄ (a : i ⟶ j), IsUnit (ε a)) (h2 : (2 : k) ≠ 0) {v : Q}
     (p : Quiver.Path (Symmetrify.of.obj v) (Symmetrify.of.obj v)) (hp : Odd p.length) :
@@ -159,9 +165,9 @@ theorem not_exists_forall_vertexCorner_eq_smul_of_odd_length {ε : ∀ ⦃i j : 
     rw [add_neg_cancel]
   exact h2 (hunit.mul_left_eq_zero.1 h2c)
 
-/-- **A quiver with a loop admits no signless comparison.** A loop is a closed walk of length one
+/-- *A quiver with a loop admits no signless comparison.* A loop is a closed walk of length one
 in the doubled quiver, so it obstructs the comparison over every coefficient ring in which
-`2 ≠ 0`. -/
+$`2 \ne 0`. -/
 theorem not_exists_forall_vertexCorner_eq_smul_of_loop {ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k}
     (hε : ∀ ⦃i j : Q⦄ (a : i ⟶ j), IsUnit (ε a)) (h2 : (2 : k) ≠ 0) {v : Q} (a : v ⟶ v) :
     ¬ ∃ c : Q → k, ∀ w : Q, doubledVertexIdempotent k w * gaugedPreprojectiveRelator k ε *

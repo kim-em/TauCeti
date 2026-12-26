@@ -8,22 +8,25 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.BaseChange.TensorProduct
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Grading
 
+set_option doc.verso true
+
 /-!
 # Graded scalar extension of skew-zigzag algebras
 
-The scalar-extension equivalence of skew-zigzag relation quotients identifies the extension of
-each path-length piece with the corresponding piece over the new coefficient ring. Thus it is
-graded for Mathlib's tensor-product grading `fun n ↦ (skewZigzagGrade k G c n).baseChange l`,
-in which the coefficient algebra has degree zero.
+The scalar-extension equivalence of skew-zigzag relation quotients identifies the extension of each
+path-length piece with the corresponding piece over the new coefficient ring. Thus it is graded for
+Mathlib's tensor-product grading
+$`n \mapsto \operatorname{baseChange}_{l}(\operatorname{skewZigzagGrade}(k, G, c, n))`, in which the
+coefficient algebra has degree zero.
 
 The comparison works over arbitrary commutative-ring algebras, without flatness or injectivity
-of the coefficient map. Both pieces are spanned by the same length-`n` path classes. This also
+of the coefficient map. Both pieces are spanned by the same length-$`n` path classes. This also
 covers disconnected graphs and isolated vertices in the relation quotient; the exceptional
 dual-number factors in the public componentwise ordinary zigzag algebra are a separate object.
 
 ## References
 
-* C. Couture, *Skew-Zigzag Algebras*, Section 3, for the parameterized path-graded presentations.
+* C. Couture, _Skew-Zigzag Algebras_, Section 3, for the parameterized path-graded presentations.
 -/
 
 public section

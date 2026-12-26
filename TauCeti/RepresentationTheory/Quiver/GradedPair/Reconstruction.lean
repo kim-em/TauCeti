@@ -8,58 +8,62 @@ module
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Image
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.PathRank
 import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path ranks of image pairs
 
-Let `P = (V, T)` be a raising or lowering pair in direction `d`, with path ranks
-`R(a, k) = dim T ^ k (Vₐ)`. The degree-`(a + j d.step)` piece of the actual range of `T ^ j` is
-`T ^ j (Vₐ)`, so every coordinate model of that range, and in particular every image model and
-every iterated image, has path ranks `R(a, k + j)` read from degree `a + j d.step`.
+Let $`P = (V, T)` be a raising or lowering pair in direction $`d`, with path ranks
+$`R(a, k) = \dim T^k (V_a)`. The degree-$`(a + j \cdot \operatorname{step}(d))` piece of the actual
+range of $`T^j` is $`T^j (V_a)`, so every coordinate model of that range, and in particular every
+image model and every iterated image, has path ranks $`R(a, k + j)` read from degree
+$`a + j \cdot \operatorname{step}(d)`.
 
-Consequently the path ranks of a pair consist of its grade dimensions `R(a, 0)` together with the
-path ranks of its image (`TauCeti.GradedPair.forall_pathRank_eq_iff`). Two pairs with equal
+Consequently the path ranks of a pair consist of its grade dimensions $`R(a, 0)` together with the
+path ranks of its image ({forward}`TauCeti.GradedPair.forall_pathRank_eq_iff`). Two pairs with equal
 grade dimensions and graded-isomorphic image pairs therefore have the same path ranks; since path
 ranks determine a multisegment through its standard pair, a multisegment is determined by its
 degree dimensions and the image of its standard pair. Comparing grade dimensions is essential:
-the standard raising pairs of `[0, 2] + [1, 1]` and `[0, 2]` have the same image, of type
-`[1, 2]`.
+the standard raising pairs of $`[0, 2] + [1, 1]` and $`[0, 2]` have the same image, of type
+$`[1, 2]`.
 
-For the standard pair of a multisegment `m`, the image of an occurrence `[b, e]` is `[b + 1, e]`
-for a raising operator and `[b, e - 1]` for a lowering one. Accordingly the image of the standard
-raising pair has the path ranks of the standard raising pair of the right truncation of `m`
+For the standard pair of a multisegment $`m`, the image of an occurrence $`[b, e]` is $`[b + 1, e]`
+for a raising operator and $`[b, e - 1]` for a lowering one. Accordingly the image of the standard
+raising pair has the path ranks of the standard raising pair of the right truncation of $`m`
 translated by one, and the image of the standard lowering pair those of the standard lowering
 pair of the right truncation itself.
 
 ## Main results
 
-* `TauCeti.GradedPair.SubmoduleModel.pathRank_range_pow` and
-  `TauCeti.GradedPair.ImageModel.pathRank_add_step`: the path ranks of models of the range of
-  `T ^ j`, in particular of image models.
-* `TauCeti.GradedPair.pathRank_iteratedImage`: the path ranks of the iterated images.
-* `TauCeti.GradedPair.ImageModel.finrank_grade`: the grade dimensions of an image model are the
-  ranks of the degree-one components of `T`.
-* `TauCeti.GradedPair.ImageModel.isomorphic_of_linearEquiv`: a graded intertwining equivalence of
-  the actual ranges of two pairs makes their image models isomorphic.
-* `TauCeti.GradedPair.forall_pathRank_eq_iff`: two pairs have equal path ranks if and only if
-  they have equal grade dimensions and their image pairs have equal path ranks.
-* `TauCeti.GradedPair.pathRank_eq_of_isomorphic_imageModel`: two pairs with equal grade
+* {forward}`TauCeti.GradedPair.SubmoduleModel.pathRank_range_pow` and
+  {forward}`TauCeti.GradedPair.ImageModel.pathRank_add_step`: the path ranks of models of the range
+  of $`T^j`, in particular of image models.
+* {forward}`TauCeti.GradedPair.pathRank_iteratedImage`: the path ranks of the iterated images.
+* {forward}`TauCeti.GradedPair.ImageModel.finrank_grade`: the grade dimensions of an image model are
+  the ranks of the degree-one components of $`T`.
+* {forward}`TauCeti.GradedPair.ImageModel.isomorphic_of_linearEquiv`: a graded intertwining
+  equivalence of the actual ranges of two pairs makes their image models isomorphic.
+* {forward}`TauCeti.GradedPair.forall_pathRank_eq_iff`: two pairs have equal path ranks if and only
+  if they have equal grade dimensions and their image pairs have equal path ranks.
+* {forward}`TauCeti.GradedPair.pathRank_eq_of_isomorphic_imageModel`: two pairs with equal grade
   dimensions and graded-isomorphic image pairs have equal path ranks.
-* `TauCeti.GradedPair.pathRank_eq_of_range_linearEquiv`: the same, with the images given as the
-  actual ranges related by a graded intertwining linear equivalence.
-* `TauCeti.Multisegment.eq_of_isomorphic_imageModel`: a multisegment is determined by its degree
-  dimensions and the isomorphism class of the image of its standard pair;
-  `TauCeti.Multisegment.eq_iff_degreeDimension_eq_and_isomorphic_imageModel` is the
+* {forward}`TauCeti.GradedPair.pathRank_eq_of_range_linearEquiv`: the same, with the images given as
+  the actual ranges related by a graded intertwining linear equivalence.
+* {forward}`TauCeti.Multisegment.eq_of_isomorphic_imageModel`: a multisegment is determined by its
+  degree dimensions and the isomorphism class of the image of its standard pair;
+  {forward}`TauCeti.Multisegment.eq_iff_degreeDimension_eq_and_isomorphic_imageModel` is the
   corresponding characterization of equality.
-* `TauCeti.Multisegment.pathRank_imageModel_standardPair_up`,
-  `TauCeti.Multisegment.pathRank_imageModel_standardPair_down`: path ranks of the images of
+* {forward}`TauCeti.Multisegment.pathRank_imageModel_standardPair_up`,
+  {forward}`TauCeti.Multisegment.pathRank_imageModel_standardPair_down`: path ranks of the images of
   standard pairs.
 
 ## References
 
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1 and Lemma 3.1.
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math. Extra
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math. Extra
   Vol. ICM 1998, III, 409–417, §3, formula (2).
 -/
 
@@ -77,8 +81,8 @@ namespace SubmoduleModel
 
 variable {P : GradedPair S d} {W : Submodule ℂ S.Carrier}
 
-/-- The path ranks of a model of `W` are the ranks of the powers of the ambient operator on the
-grade intersections `W ⊓ S.grade a`. -/
+/-- The path ranks of a model of {lean}`W` are the ranks of the powers of the ambient operator on
+the grade intersections {lean}`W ⊓ S.grade a`. -/
 theorem pathRank_eq (M : P.SubmoduleModel W) (a : ℤ) (k : ℕ) :
     M.pair.pathRank a k = finrank ℂ ((W ⊓ S.grade a).map (P.operator ^ k)) := by
   have hcomm : (P.operator ^ k).comp M.embed = M.embed.comp (M.pair.operator ^ k) :=
@@ -87,8 +91,8 @@ theorem pathRank_eq (M : P.SubmoduleModel W) (a : ℤ) (k : ℕ) :
       ((M.space.grade a).map (M.pair.operator ^ k))).finrank_eq,
     ← Submodule.map_comp, ← hcomm, Submodule.map_comp, M.map_grade]
 
-/-- A model of the range of `P.operator ^ j` has, from degree `a + j * d.step` in `k` steps, the
-path rank of `P` from degree `a` in `k + j` steps. -/
+/-- A model of the range of {lean}`P.operator ^ j` has, from degree {lean}`a + j * d.step` in
+{lean}`k` steps, the path rank of {lean}`P` from degree {lean}`a` in $`k + j` steps. -/
 theorem pathRank_range_pow {j : ℕ} (M : P.SubmoduleModel W)
     (hW : W = LinearMap.range (P.operator ^ j)) (a : ℤ) (k : ℕ) :
     M.pair.pathRank (a + j * d.step) k = P.pathRank a (k + j) := by
@@ -100,14 +104,14 @@ theorem pathRank_range_pow {j : ℕ} (M : P.SubmoduleModel W)
 
 end SubmoduleModel
 
-/-- The `j`-th iterated image of a pair has, from degree `a + j * d.step` in `k` steps, the path
-rank of the pair from degree `a` in `k + j` steps. -/
+/-- The {lean}`j`-th iterated image of a pair has, from degree {lean}`a + j * d.step` in {lean}`k`
+steps, the path rank of the pair from degree {lean}`a` in $`k + j` steps. -/
 theorem pathRank_iteratedImage (P : GradedPair S d) (j : ℕ) (a : ℤ) (k : ℕ) :
     (P.iteratedImage j).pair.pathRank (a + j * d.step) k = P.pathRank a (k + j) :=
   (P.iteratedImage j).pathRank_range_pow rfl a k
 
-/-- An image model has, from degree `a + d.step` in `k` steps, the path rank of the pair from
-degree `a` in `k + 1` steps. -/
+/-- An image model has, from degree {lean}`a + d.step` in {lean}`k` steps, the path rank of the pair
+from degree {lean}`a` in $`k + 1` steps. -/
 theorem ImageModel.pathRank_add_step {P : GradedPair S d} (M : P.ImageModel) (a : ℤ) (k : ℕ) :
     M.pair.pathRank (a + d.step) k = P.pathRank a (k + 1) := by
   simpa using M.pathRank_range_pow (j := 1) (by rw [pow_one]) a k
@@ -116,8 +120,8 @@ namespace ImageModel
 
 variable {P : GradedPair S d}
 
-/-- The degree-`(a + d.step)` piece of an image model has the dimension of the image of the
-degree-`a` piece under the operator. -/
+/-- The degree-{lean}`(a + d.step)` piece of an image model has the dimension of the image of the
+degree-{lean}`a` piece under the operator. -/
 theorem finrank_grade (M : P.ImageModel) (a : ℤ) :
     finrank ℂ (M.space.grade (a + d.step)) = P.pathRank a 1 := by
   rw [← pathRank_zero, M.pathRank_add_step]
@@ -207,8 +211,9 @@ theorem eq_iff_degreeDimension_eq_and_isomorphic_imageModel {m' : Multisegment}
   rintro rfl
   exact ⟨fun _ ↦ rfl, .refl _⟩
 
-/-- The image of the standard raising pair of `m` has the path ranks of the standard raising pair
-of `rightTruncate m` translated by one: the image of an occurrence `[b, e]` is `[b + 1, e]`. -/
+/-- The image of the standard raising pair of {lean}`m` has the path ranks of the standard raising
+pair of {lean}`rightTruncate m` translated by one: the image of an occurrence $`[b, e]` is
+$`[b + 1, e]`. -/
 theorem pathRank_imageModel_standardPair_up (M : (m.standardPair .up).ImageModel) (a : ℤ)
     (k : ℕ) : M.pair.pathRank a k = ((m.rightTruncate.shift 1).standardPair .up).pathRank a k := by
   have hM := M.pathRank_add_step (a - 1) k
@@ -219,8 +224,8 @@ theorem pathRank_imageModel_standardPair_up (M : (m.standardPair .up).ImageModel
   push_cast
   ring
 
-/-- The image of the standard lowering pair of `m` has the path ranks of the standard lowering
-pair of `rightTruncate m`: the image of an occurrence `[b, e]` is `[b, e - 1]`. -/
+/-- The image of the standard lowering pair of {lean}`m` has the path ranks of the standard lowering
+pair of {lean}`rightTruncate m`: the image of an occurrence $`[b, e]` is $`[b, e - 1]`. -/
 theorem pathRank_imageModel_standardPair_down (M : (m.standardPair .down).ImageModel) (a : ℤ)
     (k : ℕ) : M.pair.pathRank a k = (m.rightTruncate.standardPair .down).pathRank a k := by
   have hM := M.pathRank_add_step (a + 1) k

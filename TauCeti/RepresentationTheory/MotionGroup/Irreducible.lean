@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.MotionGroup.Translation
 public import TauCeti.Analysis.Fourier.Translation
 import TauCeti.Analysis.Calculus.FDeriv.Submodule
 
+set_option doc.verso true
+
 /-!
 # Irreducibility of the plane motion group circle model
 
@@ -17,8 +19,8 @@ invariant subspace. Rotations isolate individual Fourier modes. Differentiating 
 translation orbit produces the sum of the two adjacent modes up to a nonzero scalar,
 and rotation invariance separates them again.
 
-Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.2, p. 167, and Miller, *Lie Theory and Special Functions*, Lemma 3.2, pp. 74–75,
+Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
+§4.1.2, p. 167, and Miller, _Lie Theory and Special Functions_, Lemma 3.2, pp. 74–75,
 treat the unitary case. Averaging within the subspace avoids any assumption that its
 orthogonal complement is invariant under translations.
 -/
@@ -62,8 +64,8 @@ private theorem adjacent_sum_mem (hU : IsCircleRealization R U) (hR : R ≠ 0)
   simpa only [ContinuousLinearMap.toSpanSingleton_apply,
     one_smul, Submodule.restrictScalars_mem] using hmem
 
-/-- **Irreducibility of the circle model.** For nonzero complex frequency, every closed
-invariant complex subspace of `L²` is zero or the whole space. -/
+/-- *Irreducibility of the circle model.* For nonzero complex frequency, every closed
+invariant complex subspace of $`L^2` is zero or the whole space. -/
 theorem irreducible (hU : IsCircleRealization R U) (hR : R ≠ 0)
     (V : Submodule ℂ H) (hV : IsClosed (V : Set H))
     (hinv : ∀ g, ∀ v ∈ V, U g v ∈ V) : V = ⊥ ∨ V = ⊤ := by

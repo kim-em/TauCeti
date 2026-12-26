@@ -9,21 +9,23 @@ public import TauCeti.RepresentationTheory.ProjectiveRepresentation.SchurMultipl
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Finite
 import Mathlib.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the Schur multiplier
 
-For a finite group `G` over an algebraically closed field `k`, every class in `H²(G, kˣ)`
-has a normalized factor set taking values in the `|G|`-th roots of unity. Consequently the
+For a finite group $`G` over an algebraically closed field $`k`, every class in $`H^2(G, k^x)`
+has a normalized factor set taking values in the $`|G|`-th roots of unity. Consequently the
 Schur multiplier is finite. This is the finiteness input to the construction of finite
 representation groups.
 
 We use the existing realization of every cohomology class by a twisted regular representation,
-and the invariance of its class under rescaling. No restriction on the characteristic of `k`
-is needed: even when it divides `|G|`, the group of `|G|`-th roots of unity is finite.
+and the invariance of its class under rescaling. No restriction on the characteristic of $`k`
+is needed: even when it divides $`|G|`, the group of $`|G|`-th roots of unity is finite.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapter 2.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapter 2.
 -/
 
 public section
@@ -33,10 +35,11 @@ namespace TauCeti
 variable {k G : Type} [Field k] [IsAlgClosed k] [Group G] [Finite G]
 
 omit [Finite G] in
-/-- Every Schur-multiplier class of a finite group has a factor set whose values are roots of
-unity of order dividing the cardinality of the group. For infinite `G` we have `Nat.card G = 0`,
-the condition `α g h ^ Nat.card G = 1` is vacuous, and the statement only produces a factor set
-of the class. The representative is realized by the twisted regular representation on `G →₀ k`. -/
+/-- Every Schur-multiplier class of a finite group has a factor set whose values are roots of unity
+of order dividing the cardinality of the group. For infinite {lean}`G` we have
+{lean}`Nat.card G = 0`, the condition {lean}`∀ (α : G → G → kˣ) (g h : G), α g h ^ Nat.card G = 1`
+is vacuous, and the statement only produces a factor set of the class. The representative is
+realized by the twisted regular representation on {lean}`G →₀ k`. -/
 theorem exists_isFactorSet_pow_card_eq_one_cohomologyClass_eq (x : schurMultiplier k G) :
     ∃ (α : G → G → kˣ) (_ : IsFactorSet α),
       (∀ g h, α g h ^ Nat.card G = 1) ∧

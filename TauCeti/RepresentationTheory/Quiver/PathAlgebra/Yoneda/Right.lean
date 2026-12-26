@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Homology.Ext.Equivalence
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Opposite.Graded
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Yoneda.Basic
 
+set_option doc.verso true
+
 /-!
 # Graded right Yoneda classes of arrows in a path algebra
 
-An arrow from `i` to `j` gives a right extension from the vertex head at `j` to the shifted
-head at `i`, by transport along the opposite-quiver equivalence. These heads are simple
+An arrow from $`i` to $`j` gives a right extension from the vertex head at $`j` to the shifted
+head at $`i`, by transport along the opposite-quiver equivalence. These heads are simple
 over a field. For consecutive arrows the composable shifted product vanishes, with the
 class of the later arrow applied first.
 -/

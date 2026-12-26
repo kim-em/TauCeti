@@ -9,56 +9,60 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Admissible
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ADE.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ArrowIdealPresentation
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zigzag algebra of `A₂`
+# The zigzag algebra of $`A_2`
 
-The one-edge graph `A₂` is one of the two low-rank exceptions of zigzag theory. Its doubled quiver
+The one-edge graph $`A_2` is one of the two low-rank exceptions of zigzag theory. Its doubled quiver
 has two vertices and one arrow in each direction, so it has no length-two path with distinct
 endpoints and only one backtrack at each vertex: every quadratic zigzag relator vanishes. The
-zigzag algebra of `A₂` is therefore not a quadratic algebra. It is instead the
-**arrow-ideal-cube-zero** quotient
+zigzag algebra of $`A_2` is therefore not a quadratic algebra. It is instead the
+*arrow-ideal-cube-zero* quotient
 
-```text
+```
 Z(A₂) = k DQ / R³,
 ```
 
-of the path algebra of the doubled quiver `DQ` by the cube of its arrow ideal `R`, and the cubic
+of the path algebra of the doubled quiver $`DQ` by the cube of its arrow ideal $`R`, and the cubic
 relations cannot be omitted: the quotient by the quadratic relations alone is the whole path
 algebra of the doubled quiver, which is infinite-dimensional because the doubled quiver has
 oriented cycles.
 
-The graph is read from the Bourbaki-numbered Cartan matrix of `A₂`, and the general theorems then
-give the remaining invariants: dimension `6` (a basis of two idempotents, two arrows and two
-volume classes), centre of dimension `3`, and graded Cartan matrix
+The graph is read from the Bourbaki-numbered Cartan matrix of $`A_2`, and the general theorems then
+give the remaining invariants: dimension $`6` (a basis of two idempotents, two arrows and two
+volume classes), centre of dimension $`3`, and graded Cartan matrix
 
-```text
+```
 C_A₂(q) = [1 + q²    q   ]
           [   q    1 + q²].
 ```
 
 ## Main definitions
 
-* `TauCeti.nonisolatedZigzagQuotientEquivA2` and `TauCeti.zigzagAlgebraEquivA2`: the relation
-  quotient and the public zigzag algebra of `A₂` are the quotient `k DQ / R³`.
+* {forward}`TauCeti.nonisolatedZigzagQuotientEquivA2` and {forward}`TauCeti.zigzagAlgebraEquivA2`:
+  the relation quotient and the public zigzag algebra of $`A_2` are the quotient $`k\,DQ / R^3`.
 
 ## Main results
 
-* `TauCeti.quadraticZigzagIdeal_A2_eq_bot`: every quadratic zigzag relator of `A₂` vanishes.
-* `TauCeti.zigzagIdeal_A2_eq_arrowIdeal_pow_three`: the zigzag ideal of `A₂` is `R³`.
-* `TauCeti.jacobson_pow_three_zigzagAlgebra_A2_eq_bot`: the Jacobson radical of the zigzag algebra
-  of `A₂` has cube zero.
-* `TauCeti.not_module_finite_quotient_quadraticZigzagIdeal_A2`: the quotient by the quadratic
-  relations alone is not a finite module.
-* `TauCeti.quadraticZigzagIdeal_A2_ne_zigzagIdeal_A2`: the quadratic relators do not generate the
-  zigzag ideal.
-* `TauCeti.finrank_zigzagAlgebra_A2`, `TauCeti.finrank_center_zigzagAlgebra_A2` and
-  `TauCeti.zigzagGradedCartanMatrix_A2_eq`: the dimension, the centre dimension and the graded
-  Cartan matrix.
+* {forward}`TauCeti.quadraticZigzagIdeal_A2_eq_bot`: every quadratic zigzag relator of $`A_2`
+  vanishes.
+* {forward}`TauCeti.zigzagIdeal_A2_eq_arrowIdeal_pow_three`: the zigzag ideal of $`A_2` is $`R^3`.
+* {forward}`TauCeti.jacobson_pow_three_zigzagAlgebra_A2_eq_bot`: the Jacobson radical of the zigzag
+  algebra of $`A_2` has cube zero.
+* {forward}`TauCeti.not_module_finite_quotient_quadraticZigzagIdeal_A2`: the quotient by the
+  quadratic relations alone is not a finite module.
+* {forward}`TauCeti.quadraticZigzagIdeal_A2_ne_zigzagIdeal_A2`: the quadratic relators do not
+  generate the zigzag ideal.
+* {forward}`TauCeti.finrank_zigzagAlgebra_A2`, {forward}`TauCeti.finrank_center_zigzagAlgebra_A2`
+  and {forward}`TauCeti.zigzagGradedCartanMatrix_A2_eq`: the dimension, the centre dimension and the
+  graded Cartan matrix.
 
 ## References
 
-The low-rank convention for `A₂` follows Huerfano--Khovanov, *A category for the adjoint
+The low-rank convention for $`A_2` follows Huerfano--Khovanov, *A category for the adjoint
 representation*, Section 3, and Liu--Wang, *A-infinity deformations of zigzag algebras via
 Ginzburg dg algebras*, Section 2.
 -/
@@ -75,25 +79,25 @@ universe w
 
 variable (k : Type w) [CommRing k]
 
-/-- In `A₂` every vertex has at most one neighbour. -/
+/-- In $`A_2` every vertex has at most one neighbour. -/
 theorem subsingleton_neighborSet_A2 (i : Fin 2) :
     (zigzagA2Graph.neighborSet i).Subsingleton := by
   intro j hj j' hj'
   rw [SimpleGraph.mem_neighborSet, zigzagA2Graph_adj] at hj hj'
   omega
 
-/-- **The quadratic zigzag relators of `A₂` all vanish**: there is no length-two path between the
+/-- *The quadratic zigzag relators of $`A_2` all vanish*: there is no length-two path between the
 two distinct nodes, and each node carries a single backtrack. -/
 theorem quadraticZigzagIdeal_A2_eq_bot : quadraticZigzagIdeal k zigzagA2Graph = ⊥ :=
   quadraticZigzagIdeal_eq_bot k subsingleton_neighborSet_A2
 
-/-- **The zigzag ideal of `A₂` is the cube of the arrow ideal**: the zigzag algebra of `A₂` is
+/-- *The zigzag ideal of $`A_2` is the cube of the arrow ideal*: the zigzag algebra of $`A_2` is
 the quotient of its doubled path algebra by the cube of the arrow ideal. -/
 theorem zigzagIdeal_A2_eq_arrowIdeal_pow_three :
     (zigzagIdeal k zigzagA2Graph).asIdeal = arrowIdeal k (DoubledQuiver zigzagA2Graph) ^ 3 :=
   asIdeal_zigzagIdeal_eq_arrowIdeal_pow_three k subsingleton_neighborSet_A2
 
-/-- The zigzag relation quotient of `A₂` is the quotient of its doubled path algebra by the cube
+/-- The zigzag relation quotient of $`A_2` is the quotient of its doubled path algebra by the cube
 of the arrow ideal. -/
 noncomputable def nonisolatedZigzagQuotientEquivA2 :
     nonisolatedZigzagQuotient k zigzagA2Graph ≃ₐ[k]
@@ -109,7 +113,7 @@ theorem nonisolatedZigzagQuotientEquivA2_zigzagMk
   simpa only [nonisolatedZigzagQuotientEquivA2] using
     nonisolatedZigzagQuotientEquivArrowIdealPowThree_zigzagMk k subsingleton_neighborSet_A2 x
 
-/-- **The public zigzag algebra of `A₂`** is the quotient `k DQ / R³` of the path algebra of its
+/-- *The public zigzag algebra of $`A_2`* is the quotient $`k\,DQ / R^3` of the path algebra of its
 doubled quiver. -/
 noncomputable def zigzagAlgebraEquivA2 :
     zigzagAlgebra k zigzagA2Graph ≃ₐ[k]
@@ -118,7 +122,7 @@ noncomputable def zigzagAlgebraEquivA2 :
   (zigzagAlgebraEquivNonisolated k zigzagA2Graph connected_zigzagA2Graph).trans
     (nonisolatedZigzagQuotientEquivA2 k)
 
-/-- The `A₂` comparison evaluates through the unique connected-component factor. -/
+/-- The $`A_2` comparison evaluates through the unique connected-component factor. -/
 @[simp]
 theorem zigzagAlgebraEquivA2_apply (x : zigzagAlgebra k zigzagA2Graph) :
     zigzagAlgebraEquivA2 k x =
@@ -131,7 +135,7 @@ theorem zigzagAlgebraEquivA2_apply (x : zigzagAlgebra k zigzagA2Graph) :
   rw [zigzagAlgebraEquivA2, AlgEquiv.trans_apply,
     zigzagAlgebraEquivNonisolated_apply k zigzagA2Graph connected_zigzagA2Graph x default]
 
-/-- The inverse `A₂` comparison is computed componentwise by the inverse quotient and component
+/-- The inverse $`A_2` comparison is computed componentwise by the inverse quotient and component
 equivalences. -/
 @[simp]
 theorem zigzagAlgebraEquivA2_symm_apply_component
@@ -148,7 +152,7 @@ theorem zigzagAlgebraEquivA2_symm_apply_component
   exact zigzagAlgebraEquivNonisolated_symm_apply_component k zigzagA2Graph
     connected_zigzagA2Graph ((nonisolatedZigzagQuotientEquivA2 k).symm x) C
 
-/-- The inverse `A₂` presentation sends the class of a path-algebra element through the public
+/-- The inverse $`A_2` presentation sends the class of a path-algebra element through the public
 comparison with the zigzag relation quotient. -/
 @[simp]
 theorem zigzagAlgebraEquivA2_symm_mk (x : pathAlgebra k (DoubledQuiver zigzagA2Graph)) :
@@ -159,7 +163,7 @@ theorem zigzagAlgebraEquivA2_symm_mk (x : pathAlgebra k (DoubledQuiver zigzagA2G
   rw [AlgEquiv.symm_apply_eq, zigzagAlgebraEquivA2, AlgEquiv.trans_apply,
     AlgEquiv.apply_symm_apply, nonisolatedZigzagQuotientEquivA2_zigzagMk]
 
-/-- **The Jacobson radical of the zigzag algebra of `A₂` has cube zero.** -/
+/-- *The Jacobson radical of the zigzag algebra of $`A_2` has cube zero.* -/
 theorem jacobson_pow_three_zigzagAlgebra_A2_eq_bot (k : Type w) [Field k] :
     Ring.jacobson (zigzagAlgebra k zigzagA2Graph) ^ 3 = ⊥ := by
   let e := zigzagAlgebraEquivNonisolated k zigzagA2Graph connected_zigzagA2Graph
@@ -178,8 +182,8 @@ theorem jacobson_pow_three_zigzagAlgebra_A2_eq_bot (k : Type w) [Field k] :
     jacobson_pow_three_nonisolatedZigzagQuotient_eq_bot exists_adj_zigzagA2Graph,
     Submodule.restrictScalars_bot]
 
-/-- **The cubic relations of `A₂` cannot be omitted.** Over a nonzero ring, the quotient of the
-doubled path algebra of `A₂` by the quadratic zigzag relations alone is not a finite module: those
+/-- *The cubic relations of $`A_2` cannot be omitted.* Over a nonzero ring, the quotient of the
+doubled path algebra of $`A_2` by the quadratic zigzag relations alone is not a finite module: those
 relations all vanish, and the doubled quiver has oriented cycles. -/
 theorem not_module_finite_quotient_quadraticZigzagIdeal_A2 [Nontrivial k] :
     ¬ Module.Finite k (pathAlgebra k (DoubledQuiver zigzagA2Graph) ⧸
@@ -187,7 +191,7 @@ theorem not_module_finite_quotient_quadraticZigzagIdeal_A2 [Nontrivial k] :
   not_module_finite_quotient_quadraticZigzagIdeal k subsingleton_neighborSet_A2
     (i := 0) (j := 1) (by simp)
 
-/-- **The quadratic relators do not generate the zigzag ideal of `A₂`**: the quotient by the
+/-- *The quadratic relators do not generate the zigzag ideal of $`A_2`*: the quotient by the
 zigzag ideal is a finitely generated module, while the quotient by the quadratic relators is not. -/
 theorem quadraticZigzagIdeal_A2_ne_zigzagIdeal_A2 [Nontrivial k] :
     quadraticZigzagIdeal k zigzagA2Graph ≠ zigzagIdeal k zigzagA2Graph :=
@@ -198,19 +202,19 @@ theorem quadraticZigzagIdeal_A2_ne_zigzagIdeal_A2 [Nontrivial k] :
 
 /-! ### Dimensions and the graded Cartan matrix -/
 
-/-- **The zigzag algebra of `A₂` has dimension `6`**: two idempotents, two arrows and two volume
+/-- *The zigzag algebra of $`A_2` has dimension $`6`*: two idempotents, two arrows and two volume
 classes. -/
 theorem finrank_zigzagAlgebra_A2 [Nontrivial k] :
     Module.finrank k (zigzagAlgebra k zigzagA2Graph) = 6 := by
   rw [finrank_zigzagAlgebra]
   simp
 
-/-- The vertex, arrow and volume basis of the zigzag relation quotient of `A₂` has six
+/-- The vertex, arrow and volume basis of the zigzag relation quotient of $`A_2` has six
 elements. -/
 theorem card_zigzagBasisIndex_A2 : Fintype.card (ZigzagBasisIndex zigzagA2Graph) = 6 := by
   simp [ZigzagBasisIndex, zigzagA2Graph.dart_card_eq_twice_card_edges]
 
-/-- **The centre of the zigzag algebra of `A₂` has dimension `3`**, spanned by `1` and the two
+/-- *The centre of the zigzag algebra of $`A_2` has dimension $`3`*, spanned by $`1` and the two
 volume classes. -/
 @[simp high]
 theorem finrank_center_zigzagAlgebra_A2 [Nontrivial k] :
@@ -218,7 +222,7 @@ theorem finrank_center_zigzagAlgebra_A2 [Nontrivial k] :
   rw [finrank_center_zigzagAlgebra_of_connected k zigzagA2Graph connected_zigzagA2Graph]
   simp
 
-/-- **The graded Cartan matrix of the `A₂` zigzag algebra.** -/
+/-- *The graded Cartan matrix of the $`A_2` zigzag algebra.* -/
 theorem zigzagGradedCartanMatrix_A2_eq (k : Type w) [Field k] :
     zigzagGradedCartanMatrix k zigzagA2Graph = !![1 + X ^ 2, X; X, 1 + X ^ 2] := by
   ext i j

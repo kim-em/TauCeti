@@ -8,78 +8,84 @@ module
 public import TauCeti.Combinatorics.Quiver.Reorient
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation independence of the additive preprojective algebra
 
-The additive preprojective algebra `Π_k(Q)` is built from the *doubled* quiver of `Q`, so it ought
-not to depend on which of the two directions of each edge was chosen as the arrow of `Q`. That
-independence is not a formality: the defining relator
+The additive preprojective algebra $`\Pi_k(Q)` is built from the _doubled_ quiver of $`Q`, so it
+ought not to depend on which of the two directions of each edge was chosen as the arrow of $`Q`.
+That independence is not a formality: the defining relator
 
-```text
+```
 ρ = ∑_a (a a* - a* a)
 ```
 
-pairs each arrow with its formal reverse *with a sign*, and turning an arrow around exchanges the
+pairs each arrow with its formal reverse _with a sign_, and turning an arrow around exchanges the
 two backtracks, hence negates the corresponding summand. This file proves the independence by
 exhibiting the isomorphism which repairs that sign.
 
-Fix a `Bool`-valued labelling `σ` of the arrows of `Q` and let `Reorient Q σ` be the quiver of
-`TauCeti.Reorient`, obtained by turning around exactly the arrows labelled `true`. The two doubled
-quivers are identified by `TauCeti.reorientSymmetrify`, hence the two doubled path algebras by
-`TauCeti.reorientDoubledEquiv`. Under that identification the relator of `Reorient Q σ` becomes the
-*gauged* relator `ρ_ε = ∑_a ε_a (a a* - a* a)` of `Q`, with `ε_a = -1` exactly when `σ` turns `a`
-around
-(`TauCeti.reorientDoubledEquiv_preprojectiveRelator`), and matching the relations one vertex at a
-time (`TauCeti.reorientDoubledEquiv_localPreprojectiveRelator`). Composing with the gauge
-isomorphism of `TauCeti.RepresentationTheory.Quiver.Preprojective.Gauge`, which rescales the
-sign-flipped arrows by `-1` and fixes their formal reverses, gives
+Fix a {name}`Bool`-valued labelling $`\sigma` of the arrows of $`Q` and let
+$`\operatorname{Reorient}(Q, \sigma)` be the quiver of {name}`TauCeti.Reorient`, obtained by turning
+around exactly the arrows labelled {name}`true`. The two doubled quivers are identified by
+{name}`TauCeti.reorientSymmetrify`, hence the two doubled path algebras by
+{forward}`TauCeti.reorientDoubledEquiv`. Under that identification the relator of
+$`\operatorname{Reorient}(Q, \sigma)` becomes the _gauged_ relator
+$`\rho_\varepsilon = \sum_a \varepsilon_a (a a^* - a^* a)` of $`Q`, with $`\varepsilon_a = -1`
+exactly when $`\sigma` turns $`a` around
+({forward}`TauCeti.reorientDoubledEquiv_preprojectiveRelator`), and matching the relations one
+vertex at a time ({forward}`TauCeti.reorientDoubledEquiv_localPreprojectiveRelator`). Composing with
+the gauge isomorphism of {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Gauge`, which
+rescales the sign-flipped arrows by $`-1` and fixes their formal reverses, gives
 
-```text
+```
 Π_k(Reorient Q σ) ≃ₐ[k] Π_k(Q).
 ```
 
-Turning around a single arrow is the case of a labelling supported on one arrow; an arbitrary `σ`
-performs an arbitrary composite of such flips in one step, so the isomorphism above compares `Q`
-with the explicit quiver `Reorient Q σ`. Nothing is assumed about the
-characteristic of `k`: in characteristic two the sign is invisible, and the same statement is
-obtained from the same proof.
+Turning around a single arrow is the case of a labelling supported on one arrow; an arbitrary
+$`\sigma` performs an arbitrary composite of such flips in one step, so the isomorphism above
+compares $`Q` with the explicit quiver $`\operatorname{Reorient}(Q, \sigma)`. Nothing is assumed
+about the characteristic of $`k`: in characteristic two the sign is invisible, and the same
+statement is obtained from the same proof.
 
 ## Main definitions
 
-* `TauCeti.reorientSign` and `TauCeti.reorientSignUnit`: the labelling by `-1` on the arrows `σ`
-  turns around and by `1` elsewhere, valued in `k` and in `kˣ`.
-* `TauCeti.reorientDoubledEquiv`: the isomorphism of doubled path algebras induced by the
+* {forward}`TauCeti.reorientSign` and {forward}`TauCeti.reorientSignUnit`: the labelling by $`-1` on
+  the arrows $`\sigma` turns around and by $`1` elsewhere, valued in $`k` and in $`k^x`.
+* {forward}`TauCeti.reorientDoubledEquiv`: the isomorphism of doubled path algebras induced by the
   comparison of doubled quivers.
-* `TauCeti.reorientPreprojectiveAlgebraEquivGauged`: the reoriented preprojective algebra,
-  presented by the signed relator of `Q`.
-* `TauCeti.reorientPreprojectiveAlgebraEquiv`: **orientation independence**.
+* {forward}`TauCeti.reorientPreprojectiveAlgebraEquivGauged`: the reoriented preprojective algebra,
+  presented by the signed relator of $`Q`.
+* {forward}`TauCeti.reorientPreprojectiveAlgebraEquiv`: *orientation independence*.
 
 ## Main results
 
-* `TauCeti.reorientDoubledEquiv_headBacktrackElem_flip` and
-  `TauCeti.reorientDoubledEquiv_tailBacktrackElem_flip`: turning an arrow around exchanges its two
-  backtracks. This is the sign.
-* `TauCeti.reorientDoubledEquiv_preprojectiveRelator`: the relator of a reorientation is the signed
-  relator of `Q`.
-* `TauCeti.reorientDoubledEquiv_localPreprojectiveRelator`: the same, vertex by vertex.
-* `TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk`: the isomorphism, computed on an
-  arbitrary quotient representative, as the doubled-quiver identification followed by the rescaling
-  by `-1` of the turned-around arrows.
-* `TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk_doubledVertexIdempotent`: the
+* {forward}`TauCeti.reorientDoubledEquiv_headBacktrackElem_flip` and
+  {forward}`TauCeti.reorientDoubledEquiv_tailBacktrackElem_flip`: turning an arrow around exchanges
+  its two backtracks. This is the sign.
+* {forward}`TauCeti.reorientDoubledEquiv_preprojectiveRelator`: the relator of a reorientation is
+  the signed relator of $`Q`.
+* {forward}`TauCeti.reorientDoubledEquiv_localPreprojectiveRelator`: the same, vertex by vertex.
+* {forward}`TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk`: the isomorphism, computed on
+  an arbitrary quotient representative, as the doubled-quiver identification followed by the
+  rescaling by $`-1` of the turned-around arrows.
+* {forward}`TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk_doubledVertexIdempotent`: the
   isomorphism matches the vertex idempotents.
-* `TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_keep` and its three
-  companions: the isomorphism, computed on each of the four kinds of generator. An arrow `σ` leaves
-  alone and its formal reverse are fixed, a turned-around arrow is carried to a formal reverse, and
-  the formal reverse of a turned-around arrow is carried to the negative of an arrow.
+* {forward}`TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_keep` and its three
+  companions: the isomorphism, computed on each of the four kinds of generator. An arrow $`\sigma`
+  leaves alone and its formal reverse are fixed, a turned-around arrow is carried to a formal
+  reverse, and the formal reverse of a turned-around arrow is carried to the negative of an arrow.
 
 ## Implementation notes
 
-The counting step is `TauCeti.reorientDoubledEquiv_preprojectiveRelator`. A turned-around arrow
-`a : j ⟶ i` of `Q` is an arrow `i ⟶ j` of `Reorient Q σ`, so its contribution to the relator of the
-reorientation sits in the `(i, j)` hom set while its contribution to the signed relator of `Q` sits
-in the `(j, i)` one. The two agree only after the two vertex summations are exchanged, which is
-what the transposition step of the proof does; the equality does *not* hold hom set by hom set.
+The counting step is {forward}`TauCeti.reorientDoubledEquiv_preprojectiveRelator`. A turned-around
+arrow $`a : j \longrightarrow i` of $`Q` is an arrow $`i \longrightarrow j` of
+$`\operatorname{Reorient}(Q, \sigma)`, so its contribution to the relator of the reorientation sits
+in the $`(i, j)` hom set while its contribution to the signed relator of $`Q` sits in the $`(j, i)`
+one. The two agree only after the two vertex summations are exchanged, which is what the
+transposition step of the proof does; the equality does _not_ hold hom set by hom set.
 
 ## References
 
@@ -99,18 +105,18 @@ section Sign
 
 variable (k : Type w) {Q : Type u} [One k] [Neg k] [Quiver.{v} Q]
 
-/-- The sign labelling attached to a reorientation: an arrow which `σ` turns around enters the
+/-- The sign labelling attached to a reorientation: an arrow which {lean}`σ` turns around enters the
 preprojective relator with the opposite sign, and every other arrow keeps its sign. -/
 def reorientSign (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool) ⦃i j : Q⦄ (a : i ⟶ j) : k :=
   if σ a then -1 else 1
 
-/-- A turned-around arrow gets the sign `-1`. -/
+/-- A turned-around arrow gets the sign $`-1`. -/
 @[simp]
 theorem reorientSign_of_true {σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool} {i j : Q} {a : i ⟶ j} (h : σ a) :
     reorientSign k σ a = -1 := by
   simp [reorientSign, h]
 
-/-- An arrow `σ` leaves alone keeps the sign `1`. -/
+/-- An arrow {lean}`σ` leaves alone keeps the sign $`1`. -/
 @[simp]
 theorem reorientSign_of_false {σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool} {i j : Q} {a : i ⟶ j}
     (h : ¬ σ a) : reorientSign k σ a = 1 := by
@@ -122,11 +128,11 @@ section SignUnit
 
 variable (k : Type w) {Q : Type u} [Monoid k] [HasDistribNeg k] [Quiver.{v} Q]
 
-/-- The sign labelling, valued in the units of `k`. -/
+/-- The sign labelling, valued in the units of {lean}`k`. -/
 def reorientSignUnit (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool) ⦃i j : Q⦄ (a : i ⟶ j) : kˣ :=
   if σ a then -1 else 1
 
-/-- The sign labelling takes values in `{1, -1}`, so it is its own inverse. -/
+/-- The sign labelling takes values in $`\{1, -1\}`, so it is its own inverse. -/
 @[simp]
 theorem reorientSignUnit_inv (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool) ⦃i j : Q⦄ (a : i ⟶ j) :
     (reorientSignUnit k σ a)⁻¹ = reorientSignUnit k σ a := by
@@ -148,9 +154,9 @@ section Doubled
 variable (k : Type w) {Q : Type u} [CommSemiring k] [Quiver.{v} Q] [Finite Q]
   (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool)
 
-/-- **The isomorphism of doubled path algebras attached to a reorientation**: the path algebra of
-`Symmetrify (Reorient Q σ)` and the path algebra of `Symmetrify Q` are identified along the
-comparison of doubled quivers, which is the identity on vertices. -/
+/-- *The isomorphism of doubled path algebras attached to a reorientation*: the path algebra of
+{lean}`Symmetrify (Reorient Q σ)` and the path algebra of {lean}`Symmetrify Q` are identified along
+the comparison of doubled quivers, which is the identity on vertices. -/
 noncomputable def reorientDoubledEquiv :
     pathAlgebra k (Symmetrify (Reorient Q σ)) ≃ₐ[k] pathAlgebra k (Symmetrify Q) :=
   mapAlgEquiv k (reorientSymmetrify σ) (reorientSymmetrifyInv σ)
@@ -189,8 +195,8 @@ private theorem reorientDoubledEquiv_ofArrowComp {i j l : Symmetrify (Reorient Q
     Prefunctor.mapPath_toPath]
 
 /-- Pushing an arrow of the doubled reoriented quiver along the comparison carries it to the image
-arrow. Deliberately not a `simp` lemma, `TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewriting
-its left-hand side. -/
+arrow. Deliberately not a {tactic}`simp` lemma, {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath`
+already rewriting its left-hand side. -/
 theorem reorientDoubledEquiv_ofArrow {x y : Symmetrify (Reorient Q σ)} (b : x ⟶ y) :
     reorientDoubledEquiv k σ (ofArrow b) = ofArrow ((reorientSymmetrify σ).map b) := by
   rw [reorientDoubledEquiv, mapAlgEquiv_apply, mapAlgHom_ofArrow]
@@ -207,7 +213,7 @@ theorem reorientDoubledEquiv_ofArrow_normalized {x y : Symmetrify (Reorient Q σ
   rw [reorientDoubledEquiv_ofArrow]
   exact (ofArrow_homOfEq _ _ _).symm
 
-/-- An arrow which `σ` leaves alone keeps its head backtrack. -/
+/-- An arrow which {lean}`σ` leaves alone keeps its head backtrack. -/
 @[simp]
 theorem reorientDoubledEquiv_headBacktrackElem_keep {i j : Q} (a : i ⟶ j) (ha : ¬ σ a) :
     reorientDoubledEquiv k σ (headBacktrackElem k (reorientKeep σ a ha))
@@ -217,7 +223,7 @@ theorem reorientDoubledEquiv_headBacktrackElem_keep {i j : Q} (a : i ⟶ j) (ha 
     reorientSymmetrify_map_reverse_of_keep]
   rfl
 
-/-- An arrow which `σ` leaves alone keeps its tail backtrack. -/
+/-- An arrow which {lean}`σ` leaves alone keeps its tail backtrack. -/
 @[simp]
 theorem reorientDoubledEquiv_tailBacktrackElem_keep {i j : Q} (a : i ⟶ j) (ha : ¬ σ a) :
     reorientDoubledEquiv k σ (tailBacktrackElem k (reorientKeep σ a ha))
@@ -265,7 +271,7 @@ section DoubledSub
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Finite Q]
   (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool)
 
-/-- An arrow which `σ` leaves alone contributes its own difference of backtracks. -/
+/-- An arrow which {lean}`σ` leaves alone contributes its own difference of backtracks. -/
 theorem reorientDoubledEquiv_sub_keep {i j : Q} (a : i ⟶ j) (ha : ¬ σ a) :
     reorientDoubledEquiv k σ (headBacktrackElem k (reorientKeep σ a ha)
         - tailBacktrackElem k (reorientKeep σ a ha))
@@ -273,8 +279,8 @@ theorem reorientDoubledEquiv_sub_keep {i j : Q} (a : i ⟶ j) (ha : ¬ σ a) :
   rw [map_sub, reorientDoubledEquiv_headBacktrackElem_keep,
     reorientDoubledEquiv_tailBacktrackElem_keep, reorientSign_of_false k ha, one_smul]
 
-/-- An arrow which `σ` turns around contributes the *negative* of its difference of backtracks:
-turning the arrow around exchanges its head and tail backtracks. -/
+/-- An arrow which {lean}`σ` turns around contributes the _negative_ of its difference of
+backtracks: turning the arrow around exchanges its head and tail backtracks. -/
 theorem reorientDoubledEquiv_sub_flip {i j : Q} (a : j ⟶ i) (ha : σ a) :
     reorientDoubledEquiv k σ (headBacktrackElem k (reorientFlip σ a ha)
         - tailBacktrackElem k (reorientFlip σ a ha))
@@ -292,9 +298,9 @@ section Relator
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)] (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool)
 
-/-- Summing a function of the arrows of `Q` over the hom sets of a reorientation, with the
-arrows `σ` turns around contributing to the transposed hom set, recovers the sum over the arrows of
-`Q`: transposition is undone by exchanging the two vertex summations. -/
+/-- Summing a function of the arrows of {lean}`Q` over the hom sets of a reorientation, with the
+arrows {lean}`σ` turns around contributing to the transposed hom set, recovers the sum over the
+arrows of {lean}`Q`: transposition is undone by exchanging the two vertex summations. -/
 private theorem sum_split_reorient {M : Type*} [AddCommMonoid M] (F : ∀ ⦃i j : Q⦄, (i ⟶ j) → M) :
     (∑ i : Q, ∑ j : Q,
         ((∑ x : {a : i ⟶ j // ¬ σ a}, F x.val) + ∑ y : {a : j ⟶ i // σ a}, F y.val))
@@ -317,10 +323,10 @@ private theorem sum_split_reorient {M : Type*} [AddCommMonoid M] (F : ∀ ⦃i j
           rw [add_comm]
           exact Fintype.sum_subtype_add_sum_subtype _ _
 
-/-- **The preprojective relator of a reorientation is the signed relator of the original
-quiver.** Under the identification of the two doubled path algebras, the relator
-`∑_a (a a* - a* a)` of `Reorient Q σ` becomes `∑_a ε_a (a a* - a* a)`, where `ε` is `-1` exactly on
-the arrows `σ` turns around. -/
+/-- *The preprojective relator of a reorientation is the signed relator of the original quiver.*
+Under the identification of the two doubled path algebras, the relator $`\sum_a (a a^* - a^* a)` of
+{lean}`Reorient Q σ` becomes $`\sum_a \varepsilon_a (a a^* - a^* a)`, where $`\varepsilon` is $`-1`
+exactly on the arrows {lean}`σ` turns around. -/
 theorem reorientDoubledEquiv_preprojectiveRelator :
     reorientDoubledEquiv k σ (preprojectiveRelator k (Reorient Q σ))
       = gaugedPreprojectiveRelator k (reorientSign k σ) := by
@@ -346,9 +352,10 @@ theorem reorientDoubledEquiv_preprojectiveRelator :
   exact sum_split_reorient σ
     (fun _ _ a => reorientSign k σ a • (headBacktrackElem k a - tailBacktrackElem k a))
 
-/-- **The local relations of a reorientation are the local signed relations.** The corner of the
-relator at a vertex `v` of `Reorient Q σ` is carried to the corner at `v` of the signed relator, so
-the identification matches the relations one vertex at a time and not merely their sum. -/
+/-- *The local relations of a reorientation are the local signed relations.* The corner of the
+relator at a vertex {lean}`v` of {lean}`Reorient Q σ` is carried to the corner at {lean}`v` of the
+signed relator, so the identification matches the relations one vertex at a time and not merely
+their sum. -/
 theorem reorientDoubledEquiv_localPreprojectiveRelator (v : Q) :
     reorientDoubledEquiv k σ (localPreprojectiveRelator k (reorientVertex σ v))
       = doubledVertexIdempotent k v * gaugedPreprojectiveRelator k (reorientSign k σ)
@@ -390,10 +397,10 @@ noncomputable def reorientPreprojectiveAlgebraEquivGauged :
       obtain ⟨x, rfl⟩ := preprojectiveMk_surjective k (Reorient Q σ) y
       simp)
 
-/-- **Orientation independence of the additive preprojective algebra.** Turning around any set of
-arrows of `Q` gives an isomorphic preprojective algebra: the doubled quivers are identified, and
-the resulting change of sign in the relator is undone by rescaling the turned-around arrows by
-`-1`. No hypothesis on the characteristic is needed. -/
+/-- *Orientation independence of the additive preprojective algebra.* Turning around any set of
+arrows of {lean}`Q` gives an isomorphic preprojective algebra: the doubled quivers are identified,
+and the resulting change of sign in the relator is undone by rescaling the turned-around arrows by
+$`-1`. No hypothesis on the characteristic is needed. -/
 noncomputable def reorientPreprojectiveAlgebraEquiv :
     preprojectiveAlgebra k (Reorient Q σ) ≃ₐ[k] preprojectiveAlgebra k Q :=
   (reorientPreprojectiveAlgebraEquivGauged k σ).trans
@@ -411,9 +418,10 @@ theorem reorientPreprojectiveAlgebraEquivGauged_preprojectiveMk
     AlgEquiv.toAlgHom_ofAlgHom, preprojectiveLift_preprojectiveMk, AlgHom.comp_apply]
   rfl
 
-/-- **The orientation-independence isomorphism, computed on generators**: it identifies the two
-doubled path algebras and then rescales, by `-1`, exactly the arrows `σ` turns around, leaving
-every formal reverse alone. This is the explicit map, in the form which makes the sign visible. -/
+/-- *The orientation-independence isomorphism, computed on generators*: it identifies the two
+doubled path algebras and then rescales, by $`-1`, exactly the arrows {lean}`σ` turns around,
+leaving every formal reverse alone. This is the explicit map, in the form which makes the sign
+visible. -/
 @[simp]
 theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk
     (x : pathAlgebra k (Symmetrify (Reorient Q σ))) :
@@ -425,9 +433,9 @@ theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk
     preprojectiveAlgebraEquivGauged_symm_gaugedPreprojectiveMk]
   simp only [reorientSignUnit_inv, ← reorientSign_eq_coe_reorientSignUnit]
 
-/-- **The orientation-independence isomorphism matches the vertex idempotents.** Deliberately not
-a `simp` lemma, `TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk` already rewriting its
-left-hand side. -/
+/-- *The orientation-independence isomorphism matches the vertex idempotents.* Deliberately not a
+{tactic}`simp` lemma, {name}`TauCeti.reorientPreprojectiveAlgebraEquiv_preprojectiveMk` already
+rewriting its left-hand side. -/
 theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_doubledVertexIdempotent (v : Q) :
     reorientPreprojectiveAlgebraEquiv k σ (preprojectiveMk k (Reorient Q σ)
         (doubledVertexIdempotent k (reorientVertex σ v)))
@@ -437,13 +445,13 @@ theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_doubledVertexIdempoten
     rescale_vertexIdempotent]
 
 /-! The four equations below compute the isomorphism on the generators of the reoriented algebra,
-which are the arrows of `Symmetrify (Reorient Q σ)`. They are deliberately not `simp` lemmas,
-`TauCeti.PathAlgebra.ofArrow_eq_ofPath` and `Quiver.Symmetrify.of_map` already rewriting their
-left-hand sides. Each proof computes the image through
-`TauCeti.reorientDoubledEquiv_ofArrow_normalized`, so the object map is rewritten explicitly rather
-than discharged by definitional equality. -/
+which are the arrows of $`\operatorname{Symmetrify}(\operatorname{Reorient}(Q, \sigma))`. They are
+deliberately not {tactic}`simp` lemmas, {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` and
+{name}`Quiver.Symmetrify.of_map` already rewriting their left-hand sides. Each proof computes the
+image through {forward}`TauCeti.reorientDoubledEquiv_ofArrow_normalized`, so the object map is
+rewritten explicitly rather than discharged by definitional equality. -/
 
-/-- **The isomorphism fixes an arrow which `σ` leaves alone.** -/
+/-- *The isomorphism fixes an arrow which {lean}`σ` leaves alone.* -/
 theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_keep {i j : Q} (a : i ⟶ j)
     (ha : ¬ σ a) :
     reorientPreprojectiveAlgebraEquiv k σ
@@ -456,7 +464,7 @@ theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_keep {i j : Q}
   rw [reorientPreprojectiveAlgebraEquiv_preprojectiveMk, h, rescale_ofArrow, doubledLabelling_of,
     reorientSign_of_false k ha, one_smul]
 
-/-- **The isomorphism fixes the formal reverse of an arrow which `σ` leaves alone.** -/
+/-- *The isomorphism fixes the formal reverse of an arrow which {lean}`σ` leaves alone.* -/
 theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_reverse_keep {i j : Q}
     (a : i ⟶ j) (ha : ¬ σ a) :
     reorientPreprojectiveAlgebraEquiv k σ (preprojectiveMk k (Reorient Q σ)
@@ -470,9 +478,9 @@ theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_reverse_keep {
   rw [reorientPreprojectiveAlgebraEquiv_preprojectiveMk, h, rescale_ofArrow,
     doubledLabelling_reverse_of, one_smul]
 
-/-- **The isomorphism exchanges a turned-around arrow with a formal reverse**, without a sign: the
-arrow of `Reorient Q σ` carried by a turned-around arrow `a` of `Q` goes to the formal reverse
-of `a`. -/
+/-- *The isomorphism exchanges a turned-around arrow with a formal reverse*, without a sign: the
+arrow of {lean}`Reorient Q σ` carried by a turned-around arrow {lean}`a` of {lean}`Q` goes to the
+formal reverse of {lean}`a`. -/
 theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_flip {i j : Q} (a : j ⟶ i)
     (ha : σ a) :
     reorientPreprojectiveAlgebraEquiv k σ
@@ -485,7 +493,7 @@ theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_flip {i j : Q}
   rw [reorientPreprojectiveAlgebraEquiv_preprojectiveMk, h, rescale_ofArrow,
     doubledLabelling_reverse_of, one_smul]
 
-/-- **The isomorphism negates the formal reverse of a turned-around arrow.** This is the one
+/-- *The isomorphism negates the formal reverse of a turned-around arrow.* This is the one
 generator carrying the sign which repairs the change of orientation; every other generator above is
 carried to a generator on the nose. -/
 theorem reorientPreprojectiveAlgebraEquiv_preprojectiveMk_ofArrow_reverse_flip {i j : Q}

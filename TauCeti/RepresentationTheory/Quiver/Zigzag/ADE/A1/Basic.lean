@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Grading
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan entry of the one-vertex zigzag algebra
@@ -14,12 +17,12 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 The zigzag algebra of the one-vertex graph is the dual numbers, with its infinitesimal generator
 in degree two. Its unique vertex idempotent is the unit, so its sole graded Cartan entry is the
 Hilbert polynomial of the algebra. This file computes that entry from the grading of the public
-componentwise zigzag algebra, including the exceptional `A₁` convention.
+componentwise zigzag algebra, including the exceptional $`A_1` convention.
 
-It also names the unique volume basis vector `TauCeti.zigzagA1Volume`, the element
-corresponding to `ε` under the comparison with the dual numbers.
+It also names the unique volume basis vector {forward}`TauCeti.zigzagA1Volume`, the element
+corresponding to $`\varepsilon` under the comparison with the dual numbers.
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, for the
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, for the
 one-vertex convention and the graded Cartan polynomial.
 -/
 
@@ -35,7 +38,7 @@ section Ring
 
 variable (k : Type u) [CommRing k]
 
-/-- The unique vertex basis element of the public `A₁` zigzag algebra is its unit. -/
+/-- The unique vertex basis element of the public $`A_1` zigzag algebra is its unit. -/
 @[simp]
 theorem zigzagAlgebraBasis_A1_vertex_eq_one :
     zigzagAlgebraBasis k (⊥ : SimpleGraph (Fin 1)) (.inl 0) = 1 := by
@@ -55,14 +58,16 @@ theorem zigzagAlgebraBasis_A1_vertex_eq_one :
 noncomputable def zigzagA1Volume : zigzagAlgebra k (⊥ : SimpleGraph (Fin 1)) :=
   (zigzagAlgebraEquivA1 k).symm DualNumber.eps
 
-/-- Under the comparison with the dual numbers, the `A₁` volume is `ε`. Its `simp` priority is
-high so that it fires before the general unfolding lemma `TauCeti.zigzagAlgebraEquivA1_apply`. -/
+/-- Under the comparison with the dual numbers, the $`A_1` volume is $`\varepsilon`. Its
+{tactic}`simp` priority is high so that it fires before the general unfolding lemma
+{name}`TauCeti.zigzagAlgebraEquivA1_apply`. -/
 @[simp high]
 theorem zigzagAlgebraEquivA1_zigzagA1Volume :
     zigzagAlgebraEquivA1 k (zigzagA1Volume k) = DualNumber.eps :=
   (zigzagAlgebraEquivA1 k).apply_symm_apply DualNumber.eps
 
-/-- The element transported from `ε` is the volume vector in the standard zigzag basis. -/
+/-- The element transported from $`\varepsilon` is the volume vector in the standard zigzag basis.
+-/
 theorem zigzagA1Volume_eq_basis :
     zigzagA1Volume k =
       zigzagAlgebraBasis k (⊥ : SimpleGraph (Fin 1)) (.inr (.inr 0)) := by
@@ -113,7 +118,7 @@ section Field
 
 variable (k : Type u) [Field k]
 
-/-- Each graded part of the public `A₁` algebra has the dimension of the corresponding
+/-- Each graded part of the public $`A_1` algebra has the dimension of the corresponding
 dual-number grade. -/
 theorem finrank_zigzagAlgebraGrade_A1 (n : ℕ) :
     Module.finrank k (zigzagAlgebraGrade k (⊥ : SimpleGraph (Fin 1)) n) =
@@ -151,14 +156,14 @@ theorem finrank_zigzagAlgebraGrade_A1_two :
   rw [finrank_zigzagAlgebraGrade_A1, (dualNumberGradeTwoEquiv k).finrank_eq]
   simp
 
-/-- The one-by-one graded Cartan matrix of the public `A₁` zigzag algebra. Since its vertex
+/-- The one-by-one graded Cartan matrix of the public $`A_1` zigzag algebra. Since its vertex
 idempotent is the unit, the sole graded corner is the whole algebra in each degree. -/
 noncomputable def zigzagA1GradedCartanMatrix : Matrix (Fin 1) (Fin 1) ℤ[X] :=
   Matrix.of fun _ _ =>
     ∑ n ∈ Finset.range 3,
       (Module.finrank k (zigzagAlgebraGrade k (⊥ : SimpleGraph (Fin 1)) n) : ℤ[X]) * X ^ n
 
-/-- The graded Cartan matrix of the one-vertex zigzag algebra is `[1 + q²]`. -/
+/-- The graded Cartan matrix of the one-vertex zigzag algebra is $`[1 + q^2]`. -/
 @[simp]
 theorem zigzagA1GradedCartanMatrix_apply (i j : Fin 1) :
     zigzagA1GradedCartanMatrix k i j = 1 + X ^ 2 := by
@@ -166,7 +171,7 @@ theorem zigzagA1GradedCartanMatrix_apply (i j : Fin 1) :
     Finset.sum_range_succ, Finset.sum_range_one]
   simp [finrank_zigzagAlgebraGrade_A1_zero, finrank_zigzagAlgebraGrade_A1_two]
 
-/-- The `A₁` graded Cartan matrix, written as a one-by-one matrix. -/
+/-- The $`A_1` graded Cartan matrix, written as a one-by-one matrix. -/
 theorem zigzagA1GradedCartanMatrix_eq :
     zigzagA1GradedCartanMatrix k = !![1 + X ^ 2] := by
   ext i j

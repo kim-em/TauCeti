@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Quadratic.Dual
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 public import TauCeti.RingTheory.TwoSidedIdeal.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # Path length on a quadratic dual
 
@@ -18,9 +20,9 @@ the path-length grading. These are the images of the original opposite-path piec
 than a separately graded copy of the algebra. This grading makes comparisons with quadratic
 duals usable in graded resolutions and Hilbert-series calculations.
 
-Quadratic duality and its handedness follow Polishchuk--Positselski, *Quadratic algebras*,
+Quadratic duality and its handedness follow Polishchuk--Positselski, _Quadratic algebras_,
 Chapter 1, Section 2. The grading descends using
-`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`.
+{name}`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`.
 -/
 
 public section
@@ -42,11 +44,11 @@ theorem isHomogeneous_quadraticDualIdeal :
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨2, (mem_opGrade_iff k Q).2 (quadraticOrthogonal_le_grade_two R hx)⟩
 
-/-- The degree-`n` submodule of the actual quadratic dual quotient. -/
+/-- The degree-{lean}`n` submodule of the actual quadratic dual quotient. -/
 noncomputable def quadraticDualGrade (n : ℕ) : Submodule k (quadraticDual k Q R) :=
   TauCeti.GradedAlgebra.quotientPiece (opGrade k Q) (quadraticDualIdeal k Q R).asIdeal n
 
-/-- A degree-`n` class has a representative of opposite path length `n`. -/
+/-- A degree-{lean}`n` class has a representative of opposite path length {lean}`n`. -/
 @[simp]
 theorem mem_quadraticDualGrade_iff {n : ℕ} {x : quadraticDual k Q R} :
     x ∈ quadraticDualGrade k Q R n ↔

@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Normal
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Triple.Differentials
 public import TauCeti.Algebra.Homology.Contraction.FourTerm
 
+set_option doc.verso true
+
 /-!
 # The adjacent braid product contracts to the common evaluation complex
 
@@ -20,9 +22,9 @@ the four-term contraction criterion.
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*,
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_,
   [arXiv:math/0002060](https://arxiv.org/abs/math/0002060), Sections 3 and 4.6, Proposition 7.
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*,
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_,
   [arXiv:math/0006056](https://arxiv.org/abs/math/0006056), Theorem 2.5 for the type-A relation.
 -/
 

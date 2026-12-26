@@ -9,85 +9,92 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Minimal
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A∞` deformations of a zigzag algebra supported on closed walks
+# $`A_\infty` deformations of a zigzag algebra supported on closed walks
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as a cohomologically graded algebra: vertex idempotents in degree `0`, arrows in
-degree `1` and volume classes in degree `2`. This is the regrading of an arrow to bidegree
-`(1, -1)`, read in the cohomological component.
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as a cohomologically graded algebra: vertex idempotents in degree $`0`, arrows
+in degree $`1` and volume classes in degree $`2`. This is the regrading of an arrow to bidegree
+$`(1, -1)`, read in the cohomological component.
 
-A **loop operation** is attached to `n ≥ 1` darts `w 0, …, w (n - 1)` of `G`. It is the
-`n`-linear map
+A *loop operation* is attached to $`n \ge 1` darts $`w 0, \ldots, w (n - 1)` of $`G`. It is the
+$`n`-linear map
 
-```text
+```
 m_w(x₀, …, x_{n-1}) = a_{w 0}(x₀) ⋯ a_{w (n - 1)}(x_{n-1}) · x_v,
 ```
 
-where `a_d` is the coordinate of the arrow of `d` in the vertex-arrow-volume basis and `x_v` is the
-volume class at the head `v` of `w 0`. On arrows it is nonzero only on the word `w` itself. When
-the darts form a closed walk, read in Tau Ceti's later-factor-first order (`w (n - 1)` is traversed
-first, and `(w i).fst = (w (i + 1)).snd` cyclically), the operation is a Hochschild cocycle
-(`TauCeti.zigzagLoopOperation_cocycle`). Its coboundary telescopes, because the arrow coordinate of
-a product only sees the idempotents at the two ends of the arrow
-(`TauCeti.zigzagBasis_coord_dart_mul`). Moreover `m_w ∘ m_w` vanishes, since `m_w` takes values in
-the volume classes, which have no arrow coordinates.
+where $`a_d` is the coordinate of the arrow of $`d` in the vertex-arrow-volume basis and $`x_v` is
+the volume class at the head $`v` of $`w(0)`. On arrows it is nonzero only on the word $`w` itself.
+When the darts form a closed walk, read in Tau Ceti's later-factor-first order ($`w(n - 1)` is
+traversed first, and
+{lean}`∀ {V : Type} {G : SimpleGraph V} {n : ℕ} [NeZero n] (w : Fin n → G.Dart) (i : Fin n), (w i).fst = (w (i + 1)).snd`
+cyclically), the operation is a Hochschild cocycle ({forward}`TauCeti.zigzagLoopOperation_cocycle`).
+Its coboundary telescopes, because the arrow coordinate of a product only sees the idempotents at
+the two ends of the arrow ({name}`TauCeti.zigzagBasis_coord_dart_mul`). Moreover $`m_w \circ m_w`
+vanishes, since $`m_w` takes values in the volume classes, which have no arrow coordinates.
 
-Consequently, for `n ≥ 3`, every finite linear combination `μ` of loop operations of closed walks of
-length `n` gives an `A∞` algebra `TauCeti.zigzagLoopAInfinityAlgebra` on `Z`. Its operations are
-`m₁ = 0`, `m₂` the product, `mₙ = μ`, and `m r = 0` otherwise. It is minimal and strictly unital
-with unit `1`, so it is a strictly unital minimal `A∞` deformation of the strict zigzag algebra. Its
-operation `m r` has cohomological degree `2 - r`, and degree `r - 2` for the Adams grading, which is
-the negative of path length. For walks of length one or two the coefficients are not used: there
-are no closed walks of length one in a simple graph, and the loop operation of a closed walk of
-length two, a backtrack, would change the product rather than add a higher operation.
+Consequently, for $`n \ge 3`, every finite linear combination $`\mu` of loop operations of closed
+walks of length $`n` gives an $`A_\infty` algebra {forward}`TauCeti.zigzagLoopAInfinityAlgebra` on
+$`Z`. Its operations are $`m_1 = 0`, $`m_2` the product, $`m_n = \mu`, and $`m_r = 0` otherwise. It
+is minimal and strictly unital with unit $`1`, so it is a strictly unital minimal $`A_\infty`
+deformation of the strict zigzag algebra. Its operation $`m_r` has cohomological degree $`2 - r`,
+and degree $`r - 2` for the Adams grading, which is the negative of path length. For walks of length
+one or two the coefficients are not used: there are no closed walks of length one in a simple graph,
+and the loop operation of a closed walk of length two, a backtrack, would change the product rather
+than add a higher operation.
 
-Such deformations include the quartic operation of Liu--Wang's Example 4.7 for affine `D₄`; see
-`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`. Longer closed walks give
-higher operations: for instance, closed walks of lengths `6`, `8` and `12` match the path degrees
-of the nonzero cyclic classes of the preprojective algebras of the affine `E₆`, `E₇` and `E₈`
-graphs.
+Such deformations include the quartic operation of Liu--Wang's Example 4.7 for affine $`D_4`; see
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`. Longer closed
+walks give higher operations: for instance, closed walks of lengths $`6`, $`8` and $`12` match the
+path degrees of the nonzero cyclic classes of the preprojective algebras of the affine $`E_6`,
+$`E_7` and $`E_8` graphs.
 
-Some of the quartic deformations are trivial modulo `A∞` isomorphism
-(`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Backtrack`) and, over every nontrivial
-commutative ring, some are not (`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal`).
+Some of the quartic deformations are trivial modulo $`A_\infty` isomorphism
+({module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Backtrack`) and, over every
+nontrivial commutative ring, some are not
+({module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal`).
 
 ## Main definitions
 
-* `TauCeti.zigzagLoopOperation`: the loop operation of `n` darts.
-* `TauCeti.zigzagLoopAInfinityAlgebra`: the `A∞` algebra with `m₂` the product and `mₙ` a
-  linear combination of loop operations of closed walks of length `n`.
-* `TauCeti.zigzagStrictAInfinityAlgebra`: the strict zigzag algebra, the loop deformation with
-  zero coefficients.
+* {forward}`TauCeti.zigzagLoopOperation`: the loop operation of $`n` darts.
+* {forward}`TauCeti.zigzagLoopAInfinityAlgebra`: the $`A_\infty` algebra with $`m_2` the product and
+  $`m_n` a linear combination of loop operations of closed walks of length $`n`.
+* {forward}`TauCeti.zigzagStrictAInfinityAlgebra`: the strict zigzag algebra, the loop deformation
+  with zero coefficients.
 
 ## Main results
 
-* `TauCeti.zigzagLoopOperation_ofArrow`: a loop operation is nonzero on arrows only on its own
-  word, where it is the volume class at the base of the walk.
-* `TauCeti.zigzagLoopOperation_cocycle`: the loop operation of a closed walk is a Hochschild
-  cocycle.
-* `TauCeti.zigzagLoopAInfinityAlgebra_m_two_apply`,
-  `TauCeti.zigzagLoopAInfinityAlgebra_m_eq_linearCombination` and
-  `TauCeti.zigzagLoopAInfinityAlgebra_m_eq_zero`: the operations.
-* `TauCeti.zigzagLoopAInfinityAlgebra_m_mem`: the higher operation takes values in the volume
-  classes.
-* `TauCeti.zigzagLoopAInfinityAlgebra_grading_eq`: the grading depends neither on the
+* {forward}`TauCeti.zigzagLoopOperation_ofArrow`: a loop operation is nonzero on arrows only on its
+  own word, where it is the volume class at the base of the walk.
+* {forward}`TauCeti.zigzagLoopOperation_cocycle`: the loop operation of a closed walk is a
+  Hochschild cocycle.
+* {forward}`TauCeti.zigzagLoopAInfinityAlgebra_m_two_apply`,
+  {forward}`TauCeti.zigzagLoopAInfinityAlgebra_m_eq_linearCombination` and
+  {forward}`TauCeti.zigzagLoopAInfinityAlgebra_m_eq_zero`: the operations.
+* {forward}`TauCeti.zigzagLoopAInfinityAlgebra_m_mem`: the higher operation takes values in the
+  volume classes.
+* {forward}`TauCeti.zigzagLoopAInfinityAlgebra_grading_eq`: the grading depends neither on the
   coefficients nor on the length of the walks.
-* `TauCeti.zigzagStrictAInfinityAlgebra_m_two_apply` and
-  `TauCeti.zigzagStrictAInfinityAlgebra_m_eq_zero`: the strict zigzag algebra has no operation
-  besides the product `m₂`.
-* `TauCeti.isMinimal_zigzagLoopAInfinityAlgebra` and
-  `TauCeti.strictUnit_one_zigzagLoopAInfinityAlgebra`: the algebra is minimal and strictly unital.
-* `TauCeti.isHomogeneous_zigzagLoopAInfinityAlgebra_m_adams`: the Adams degree of `m r` is
-  `r - 2`.
+* {forward}`TauCeti.zigzagStrictAInfinityAlgebra_m_two_apply` and
+  {forward}`TauCeti.zigzagStrictAInfinityAlgebra_m_eq_zero`: the strict zigzag algebra has no
+  operation besides the product $`m_2`.
+* {forward}`TauCeti.isMinimal_zigzagLoopAInfinityAlgebra` and
+  {forward}`TauCeti.strictUnit_one_zigzagLoopAInfinityAlgebra`: the algebra is minimal and strictly
+  unital.
+* {forward}`TauCeti.isHomogeneous_zigzagLoopAInfinityAlgebra_m_adams`: the Adams degree of $`m_r` is
+  $`r - 2`.
 
 ## References
 
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
   algebras*,
-  Section 4, for minimal `A∞` deformations of zigzag algebras and Example 4.7.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the Stasheff
+  Section 4, for minimal $`A_\infty` deformations of zigzag algebras and Example 4.7.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the Stasheff
   identities.
 -/
 
@@ -107,8 +114,8 @@ section
 
 variable [Finite V] (hns : ∀ i : V, ∃ j, G.Adj i j) {n : ℕ} [NeZero n]
 
-/-- The **loop operation** of `n` darts `w`: the product of the `w i`-arrow coordinates of the
-`n` inputs, times the volume class at the head of `w 0`. -/
+/-- The *loop operation* of {lean}`n` darts {lean}`w`: the product of the $`w(i)`-arrow coordinates
+of the {lean}`n` inputs, times the volume class at the head of {lean}`w 0`. -/
 noncomputable def zigzagLoopOperation (w : Fin n → G.Dart) :
     MultilinearMap (RingHom.id k) (fun _ : Fin n ↦ nonisolatedZigzagQuotient k G)
       (nonisolatedZigzagQuotient k G) :=
@@ -117,7 +124,7 @@ noncomputable def zigzagLoopOperation (w : Fin n → G.Dart) :
       (zigzagVolume k G (w 0).snd)
 
 /-- A loop operation is the product of the arrow coordinates of its inputs, times the volume class
-at the head of `w 0`. -/
+at the head of {lean}`w 0`. -/
 @[simp]
 theorem zigzagLoopOperation_apply (w : Fin n → G.Dart)
     (x : Fin n → nonisolatedZigzagQuotient k G) :
@@ -127,8 +134,8 @@ theorem zigzagLoopOperation_apply (w : Fin n → G.Dart)
   simp [zigzagLoopOperation]
 
 open scoped Classical in
-/-- **A loop operation on arrows**: on the arrows of `n` darts `d`, the loop operation of `w` is
-the volume class at the head of `w 0` when `d = w`, and zero otherwise. -/
+/-- *A loop operation on arrows*: on the arrows of {lean}`n` darts {lean}`d`, the loop operation of
+{lean}`w` is the volume class at the head of {lean}`w 0` when $`d = w`, and zero otherwise. -/
 theorem zigzagLoopOperation_ofArrow (w d : Fin n → G.Dart) :
     zigzagLoopOperation k G hns w (fun i ↦ zigzagMk k G (ofArrow (arrow G (d i).adj))) =
       if d = w then zigzagVolume k G (w 0).snd else 0 := by
@@ -147,7 +154,7 @@ section
 
 variable {n : ℕ} [NeZero n]
 
-/-- The darts of `w`, extended periodically to all natural numbers. -/
+/-- The darts of {lean}`w`, extended periodically to all natural numbers. -/
 private def walkNat (w : Fin n → G.Dart) (i : ℕ) : G.Dart :=
   w ⟨i % n, Nat.mod_lt _ (NeZero.pos n)⟩
 
@@ -182,15 +189,15 @@ private theorem evalNat_zigzagLoopOperation (w : Fin n → G.Dart)
   rw [evalNat_def, zigzagLoopOperation_apply, Finset.prod_range]
   simp only [walkNat_coe]
 
-/-- **The loop operation of a closed walk is a Hochschild cocycle.** For a closed walk `w` of
-length `n` and inputs `x 0, …, x n`, with `L = m_w`,
+/-- *The loop operation of a closed walk is a Hochschild cocycle.* For a closed walk {lean}`w` of
+length {lean}`n` and inputs $`x 0, \ldots, x n`, with $`L = m_w`,
 
-```text
+```
 ∑_{p < n} (-1)^p L(x₀, …, x_p x_{p+1}, …, x_n) + (-1)^n L(x₀, …, x_{n-1}) x_n - x₀ L(x₁, …, x_n)
 ```
 
-vanishes. The `p`-th term is the sum of the terms in which the vertex idempotent at the `p`-th or
-`(p + 1)`-st vertex of the walk is inserted, so the alternating sum telescopes. -/
+vanishes. The $`p`-th term is the sum of the terms in which the vertex idempotent at the $`p`-th or
+$`(p + 1)`-st vertex of the walk is inserted, so the alternating sum telescopes. -/
 theorem zigzagLoopOperation_cocycle {w : Fin n → G.Dart}
     (hw : ∀ i, (w i).fst = (w (i + 1)).snd) (x : ℕ → nonisolatedZigzagQuotient k G) :
     ∑ p ∈ Finset.range n, negOnePowCast k (p : ℤ) •
@@ -239,9 +246,9 @@ theorem zigzagLoopOperation_cocycle {w : Fin n → G.Dart}
 
 /-! ### The operations of the deformation -/
 
-/-- The operations of the deformation attached to `c`: the product in arity two, the linear
-combination of loop operations with coefficients `c` in arity `n` when `3 ≤ n`, and zero
-otherwise. -/
+/-- The operations of the deformation attached to {lean}`c`: the product in arity two, the linear
+combination of loop operations with coefficients {lean}`c` in arity {lean}`n` when $`3 \le n`, and
+zero otherwise. -/
 private noncomputable def loopOps (c : (Fin n → G.Dart) →₀ k) (m : ℕ) :
     MultilinearMap (RingHom.id k) (fun _ : Fin m ↦ nonisolatedZigzagQuotient k G)
       (nonisolatedZigzagQuotient k G) :=
@@ -357,7 +364,7 @@ private theorem stasheffTerm_loopOps_self {p t : ℕ} (h : p + 1 + t ≠ 2) (e :
   simp only [replaceBlock_self, evalNat_def]
   exact coord_dart_loopOps c hn d _
 
-/-- **The arity-`n + 1` Stasheff sum**: only the composites of the product with the higher
+/-- *The arity-$`n + 1` Stasheff sum*: only the composites of the product with the higher
 operation remain, with their Stasheff signs. -/
 private theorem stasheffSum_loopOps_succ (hn : 3 ≤ n) (e : ℕ → ℤ)
     (x : ℕ → nonisolatedZigzagQuotient k G) :
@@ -411,7 +418,7 @@ private theorem stasheffSum_loopOps_succ (hn : 3 ≤ n) (e : ℕ → ℤ)
       replaceBlock_of_lt _ _ _ _ zero_lt_one, add_tsub_cancel_left]
   rw [stasheffSum_def, Finset.sum_congr rfl hinner, Finset.sum_add_distrib, hA, hB, add_assoc]
 
-/-- The arity-three identity is associativity, since `m₁` vanishes. -/
+/-- The arity-three identity is associativity, since $`m_1` vanishes. -/
 private theorem stasheffSum_loopOps_three (e : ℕ → ℤ) (x : ℕ → nonisolatedZigzagQuotient k G) :
     stasheffSum (loopOps k G hns c) e x 3 = 0 := by
   have h₁ : loopOps k G hns c 1 = 0 := loopOps_eq_zero c (by decide) fun h ↦ by omega
@@ -421,7 +428,7 @@ private theorem stasheffSum_loopOps_three (e : ℕ → ℤ) (x : ℕ → nonisol
     (loopOps k G hns c 3).map_coord_zero 2 rfl]
   simp [mul_assoc]
 
-/-- **The coboundary of the higher operation vanishes**: the arity-`n + 1` Stasheff identity, with
+/-- *The coboundary of the higher operation vanishes*: the arity-$`n + 1` Stasheff identity, with
 only the product and the higher operation present. -/
 private theorem stasheffSum_loopOps_succ_eq_zero
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) (hn : 3 ≤ n) (e : ℕ → ℤ)
@@ -478,14 +485,15 @@ private theorem stasheffSum_loopOps (hc : ∀ w ∈ c.support, ∀ i, (w i).fst 
   · exact stasheffTerm_eq_zero_of_inner_eq_zero _ _ _
       (loopOps_eq_zero c hs₂ fun h ↦ by omega)
 
-/-! ### The `A∞` algebra -/
+/-! ### The $`A_\infty` algebra -/
 
 variable (hns) in
-/-- **The loop deformation of a zigzag algebra.** For coefficients `c` supported on closed walks
-of length `n ≥ 3`, read in product order, this is the `A∞` algebra on the zigzag quotient of `G`.
-It has the path-length grading, `m₂` the product, `mₙ` the linear combination of the loop
-operations `TauCeti.zigzagLoopOperation` with coefficients `c`, and every other operation zero.
-For `n ≤ 2` the coefficients are not used, and this is the strict zigzag algebra. -/
+/-- *The loop deformation of a zigzag algebra.* For coefficients {lean}`c` supported on closed walks
+of length $`n \ge 3`, read in product order, this is the $`A_\infty` algebra on the zigzag quotient
+of {lean}`G`. It has the path-length grading, $`m_2` the product, $`m_n` the linear combination of
+the loop operations {name}`TauCeti.zigzagLoopOperation` with coefficients {lean}`c`, and every other
+operation zero. For $`n \le 2` the coefficients are not used, and this is the strict zigzag algebra.
+-/
 noncomputable def zigzagLoopAInfinityAlgebra
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
     AInfinityAlgebra k (nonisolatedZigzagQuotient k G) :=
@@ -541,14 +549,14 @@ theorem zigzagLoopAInfinityAlgebra_m_two_apply (x : Fin 2 → nonisolatedZigzagQ
     (zigzagLoopAInfinityAlgebra hns c hc).m 2 x = x 0 * x 1 := by
   rw [zigzagLoopAInfinityAlgebra_m, loopOps_two_apply]
 
-/-- For `n ≥ 3`, the operation of arity `n` of the loop deformation is the linear combination of
-loop operations with coefficients `c`. -/
+/-- For $`n \ge 3`, the operation of arity {lean}`n` of the loop deformation is the linear
+combination of loop operations with coefficients {lean}`c`. -/
 theorem zigzagLoopAInfinityAlgebra_m_eq_linearCombination (hn : 3 ≤ n) :
     (zigzagLoopAInfinityAlgebra hns c hc).m n =
       Finsupp.linearCombination k (zigzagLoopOperation k G hns) c := by
   rw [zigzagLoopAInfinityAlgebra_m, loopOps_self c hn]
 
-/-- The operation of arity `n ≥ 3` of the loop deformation takes values of degree two, in the
+/-- The operation of arity $`n \ge 3` of the loop deformation takes values of degree two, in the
 volume classes. -/
 theorem zigzagLoopAInfinityAlgebra_m_mem (hn : 3 ≤ n) (y : Fin n → nonisolatedZigzagQuotient k G) :
     (zigzagLoopAInfinityAlgebra hns c hc).m n y ∈ zigzagIntegerGrade k G 2 := by
@@ -556,14 +564,14 @@ theorem zigzagLoopAInfinityAlgebra_m_mem (hn : 3 ≤ n) (y : Fin n → nonisolat
   exact Submodule.sum_mem _ fun w _ ↦
     Submodule.smul_mem _ _ (zigzagVolume_mem_zigzagIntegerGrade_two k G _)
 
-/-- Every operation of the loop deformation other than `m₂` and `mₙ` vanishes. -/
+/-- Every operation of the loop deformation other than $`m_2` and $`m_n` vanishes. -/
 theorem zigzagLoopAInfinityAlgebra_m_eq_zero {m : ℕ} (h₂ : m ≠ 2) (hn : m ≠ n) :
     (zigzagLoopAInfinityAlgebra hns c hc).m m = 0 := by
   rw [zigzagLoopAInfinityAlgebra_m, loopOps_eq_zero c h₂ fun h ↦ absurd h hn]
 
-/-- **The higher operation on arrows**: for `n ≥ 3`, on the arrows of `n` darts `d`, the
-operation of arity `n` of the loop deformation is the coefficient `c d` times the volume class at
-the head of `d 0`. -/
+/-- *The higher operation on arrows*: for $`n \ge 3`, on the arrows of {lean}`n` darts {lean}`d`,
+the operation of arity {lean}`n` of the loop deformation is the coefficient {lean}`c d` times the
+volume class at the head of {lean}`d 0`. -/
 theorem zigzagLoopAInfinityAlgebra_m_ofArrow (hn : 3 ≤ n) (d : Fin n → G.Dart) :
     (zigzagLoopAInfinityAlgebra hns c hc).m n
         (fun i ↦ zigzagMk k G (ofArrow (arrow G (d i).adj))) =
@@ -585,8 +593,8 @@ theorem isMinimal_zigzagLoopAInfinityAlgebra :
   rw [zigzagLoopAInfinityAlgebra_m, loopOps_eq_zero c (by decide) fun h ↦ by omega,
     _root_.zero_apply]
 
-/-- **The loop deformation is strictly unital**, with the unit of the zigzag algebra as strict
-unit: the higher operation vanishes when an input is `1`, which has no arrow coordinates. -/
+/-- *The loop deformation is strictly unital*, with the unit of the zigzag algebra as strict
+unit: the higher operation vanishes when an input is $`1`, which has no arrow coordinates. -/
 theorem strictUnit_one_zigzagLoopAInfinityAlgebra :
     (zigzagLoopAInfinityAlgebra hns c hc).StrictUnit 1 := by
   have hone : (1 : nonisolatedZigzagQuotient k G) ∈ zigzagIntegerGrade k G ((0 : ℕ) : ℤ) := by
@@ -599,10 +607,10 @@ theorem strictUnit_one_zigzagLoopAInfinityAlgebra :
   rw [hi]
   exact zigzagBasis_coord_dart_eq_zero_of_mem_zigzagIntegerGrade k G hns d (by decide) hone
 
-/-- **The Adams degree of the loop deformation**: for the Adams grading, the negative of path
-length, in which an arrow has degree `-1`, the operation `m r` is homogeneous of degree `r - 2`.
-Together with its cohomological degree `2 - r`, this is the bidegree `(2 - r, r - 2)` of `m r` when
-each arrow has bidegree `(1, -1)`. -/
+/-- *The Adams degree of the loop deformation*: for the Adams grading, the negative of path length,
+in which an arrow has degree $`-1`, the operation $`m_r` is homogeneous of degree $`r - 2`. Together
+with its cohomological degree $`2 - r`, this is the bidegree $`(2 - r, r - 2)` of $`m_r` when each
+arrow has bidegree $`(1, -1)`. -/
 theorem isHomogeneous_zigzagLoopAInfinityAlgebra_m_adams (r : ℕ) :
     MultilinearMap.IsHomogeneous ((zigzagLoopAInfinityAlgebra hns c hc).m r)
       (fun _ q ↦ zigzagIntegerGrade k G (-q)) (fun q ↦ zigzagIntegerGrade k G (-q))
@@ -618,8 +626,8 @@ theorem isHomogeneous_zigzagLoopAInfinityAlgebra_m_adams (r : ℕ) :
 /-! ### The strict zigzag algebra -/
 
 variable (k hns) in
-/-- **The strict zigzag algebra** as an `A∞` algebra: the loop deformation with zero coefficients,
-graded by path length, with `m₂` the product and every other operation zero. -/
+/-- *The strict zigzag algebra* as an $`A_\infty` algebra: the loop deformation with zero
+coefficients, graded by path length, with $`m_2` the product and every other operation zero. -/
 noncomputable def zigzagStrictAInfinityAlgebra :
     AInfinityAlgebra k (nonisolatedZigzagQuotient k G) :=
   zigzagLoopAInfinityAlgebra hns (0 : (Fin 4 → G.Dart) →₀ k) (by simp)

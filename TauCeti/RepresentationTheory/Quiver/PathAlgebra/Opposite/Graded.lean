@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Module.GradedModule.Opposite
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Opposite.Quiver
 
+set_option doc.verso true
+
 /-!
 # Graded right modules over a directed path algebra
 

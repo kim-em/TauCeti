@@ -7,21 +7,26 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of permutation representations
 
-`Representation.trace_ofMulAction` computes the trace of the linearization of a finite action.
-This generalizes `TauCeti.char_ofMulAction`: over a commutative semiring, each acting element has
-trace equal to its fixed-point count cast into the coefficient semiring.
+{forward}`Representation.trace_ofMulAction` computes the trace of the linearization of a finite
+action. This generalizes
+{name (scope := "TauCeti.RepresentationTheory.Induction.Permutation")}`TauCeti.char_ofMulAction`:
+over a commutative semiring, each acting element has trace equal to its fixed-point count cast into
+the coefficient semiring.
 -/
 
 public section
 
 namespace Representation
 
-/-- The trace of `g` on the permutation module `R[X]` is the number of points fixed by `g`,
-cast into the commutative coefficient semiring `R`. -/
+/-- The trace of {lean}`g` on the permutation module $`R[X]` is the number of points fixed by
+{lean}`g`, cast into the commutative coefficient semiring {lean}`R`. -/
 @[simp]
 theorem trace_ofMulAction (R : Type*) [CommSemiring R] {G X : Type*} [Monoid G]
     [MulAction G X] [Finite X] (g : G) :

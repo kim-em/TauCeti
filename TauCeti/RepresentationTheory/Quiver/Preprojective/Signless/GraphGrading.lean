@@ -10,16 +10,18 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
 
+set_option doc.verso true
+
 /-!
 # Path grading for numerical graph words
 
 For a finite simple graph with vertices labelled by natural numbers, every numerical
-`TauCeti.signlessArrow` is homogeneous of degree one
-(`TauCeti.signlessArrow_mem_signlessPreprojectiveGrade_one`). Consequently, a valley word made from
-these arrows, and more generally the class of any walk given by its vertices, is homogeneous in
-its word length. This packages the graph-word interface to the
-path grading of the signless preprojective algebra. For an arbitrary simple graph, a product of
-`n` backtracks at a common vertex has path degree `2 * n`.
+{name}`TauCeti.signlessArrow` is homogeneous of degree one
+({name}`TauCeti.signlessArrow_mem_signlessPreprojectiveGrade_one`). Consequently, a valley word made
+from these arrows, and more generally the class of any walk given by its vertices, is homogeneous in
+its word length. This packages the graph-word interface to the path grading of the signless
+preprojective algebra. For an arbitrary simple graph, a product of $`n` backtracks at a common
+vertex has path degree $`2 \cdot n`.
 -/
 
 public section
@@ -35,9 +37,9 @@ variable (k : Type u) [CommRing k] {n : ℕ} (G : SimpleGraph (Fin n))
 
 attribute [local instance] signlessPreprojectiveGradedAlgebra
 
-/-- The class of the walk through the vertices `l` is homogeneous of degree one less than the
+/-- The class of the walk through the vertices {lean}`l` is homogeneous of degree one less than the
 number of vertices, its number of steps. This holds for every list, the empty list and lists
-which are not walks having class `0`. -/
+which are not walks having class $`0`. -/
 theorem signlessWord_mem_grade (l : List (Fin n)) :
     signlessWord k G l ∈ signlessPreprojectiveGrade k (DoubledQuiver G) (l.length - 1) := by
   induction l with
@@ -53,8 +55,8 @@ theorem signlessWord_mem_grade (l : List (Fin n)) :
         mul_mem_signlessPreprojectiveGrade k _
           (signlessArrow_mem_signlessPreprojectiveGrade_one k (G := G) i j) ih
 
-/-- A valley word of numerical graph arrows with `s` descents and `r` climbs is homogeneous of
-degree `s + r`. -/
+/-- A valley word of numerical graph arrows with {lean}`s` descents and {lean}`r` climbs is
+homogeneous of degree $`s + r`. -/
 theorem ladderValley_mem_grade (m s r : ℕ) :
     ladderValley (fun w => signlessArrow k G w (w + 1))
         (fun w => signlessArrow k G (w + 1) w) m s r ∈
@@ -80,8 +82,8 @@ theorem ladderValley_mem_grade (m s r : ℕ) :
         mul_mem_signlessPreprojectiveGrade k _
           (signlessArrow_mem_signlessPreprojectiveGrade_one k (G := G) (m + r) (m + r + 1)) ih
 
-/-- A product of backtracks `v → w → v` at a common vertex `v` has path degree twice the number of
-backtracks. -/
+/-- A product of backtracks $`v \to w \to v` at a common vertex {lean}`v` has path degree twice the
+number of backtracks. -/
 theorem list_prod_signlessPreprojectiveMk_backtrackElem_mem_signlessPreprojectiveGrade
     {V : Type*} {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj] {v : V}
     (l : List {w // G.Adj v w}) :

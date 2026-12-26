@@ -9,24 +9,26 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Multiplic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.TensorProduct.Free
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the public zigzag algebra
 
-For a finite simple graph `G` and a commutative-ring algebra `k → l`, the comparison
-`l ⊗[k] zigzagAlgebra k G ≃ₐ[l] zigzagAlgebra l G` preserves the vertex, arrow and volume
-basis. In particular, the volume at an isolated vertex remains the infinitesimal generator
-of its dual-number factor. Disconnected and empty graphs are included, without flatness
-or injectivity assumptions on the coefficient map.
+For a finite simple graph $`G` and a commutative-ring algebra $`k \to l`, the comparison
+$`l \otimes_k \operatorname{zigzagAlgebra}(k, G) \simeq_{l\text{-alg}} \operatorname{zigzagAlgebra}(l, G)`
+preserves the vertex, arrow and volume basis. In particular, the volume at an isolated vertex
+remains the infinitesimal generator of its dual-number factor. Disconnected and empty graphs are
+included, without flatness or injectivity assumptions on the coefficient map.
 
-The comparison uses `Algebra.TensorProduct.basis` and the coefficient-independent
+The comparison uses {name}`Algebra.TensorProduct.basis` and the coefficient-independent
 multiplication table of the componentwise algebra. Its coefficient formula describes all
 pure tensors; its inverse expands an element in the vertex–arrow–volume basis.
 
 ## References
 
-* Huerfano–Khovanov, *A category for the adjoint representation*, Section 3, for zigzag
+* Huerfano–Khovanov, _A category for the adjoint representation_, Section 3, for zigzag
   algebras and the exceptional one-vertex convention.
-* Ehrig–Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2, for the basis
+* Ehrig–Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2, for the basis
   and multiplication table.
 -/
 

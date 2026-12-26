@@ -8,23 +8,26 @@ module
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.OrbitBasis
 public import TauCeti.RepresentationTheory.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of permutation Hecke algebras
 
-For a group acting with finitely many orbits and finite stabilizer orbits, the permutation
-Hecke algebra commutes with arbitrary extension of the coefficient ring. The comparison sends
-`b ⊗ h` to the matrix with entries `b * algebraMap A B (h (x, y))`. In particular, permutation
-centralizers on finite free permutation modules commute with non-flat coefficient extensions.
+For a group acting with finitely many orbits and finite stabilizer orbits, the permutation Hecke
+algebra commutes with arbitrary extension of the coefficient ring. The comparison sends
+$`b \otimes h` to the matrix with entries $`b \cdot \operatorname{algebraMap}_{A,B}(h(x, y))`. In
+particular, permutation centralizers on finite free permutation modules commute with non-flat
+coefficient extensions.
 
 The integral orbit-indicator basis makes the comparison invertible without averaging over the
 group. The group and its permutation set may be infinite.
 
 ## References
 
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3, equation (2),
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, §3, equation (2),
   for the tensor-word centralizer over arbitrary commutative rings.
 -/
 
@@ -51,7 +54,7 @@ private theorem baseChangeLinearEquiv_tmul (b : B) (h : permutationHeckeModule G
 variable [FiniteStabilizerOrbits G S] [Finite (orbitRel.Quotient G S)]
 
 /-- Permutation Hecke algebras commute with arbitrary extension of the coefficient ring.
-The comparison extends each matrix entry along `A → B`. -/
+The comparison extends each matrix entry along $`A \to B`. -/
 def baseChangeAlgEquiv :
     B ⊗[A] permutationHeckeModule G S A ≃ₐ[B] permutationHeckeModule G S B :=
   Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct

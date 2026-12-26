@@ -13,63 +13,75 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
 import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher Hochschild classes and non-formal deformations from matrix representations
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`). This file turns a matrix representation of the signless
-preprojective algebra of a bipartite subgraph of `G` into Hochschild classes and non-formal loop
-deformations of `Z`: a closed walk whose matrix product has nonzero (or unit, or non-even) trace has
-a loop operation which is not a Hochschild coboundary and, under the corresponding obstruction
-hypotheses, defines a minimal `A∞` deformation not isomorphic to `Z`.
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`). This file turns a matrix representation of the
+signless preprojective algebra of a bipartite subgraph of $`G` into Hochschild classes and
+non-formal loop deformations of $`Z`: a closed walk whose matrix product has nonzero (or unit, or
+non-even) trace has a loop operation which is not a Hochschild coboundary and, under the
+corresponding obstruction hypotheses, defines a minimal $`A_\infty` deformation not isomorphic to
+$`Z`.
 
-Let `f` be a copy of a bipartite graph `H` in `G`, not necessarily induced, and let `β x y` be
-matrices on the arrows of `H` satisfying the signless relations `∑_{y ∼ x} β y x * β x y = 0`.
-Extend `β` by zero to `G` (`SimpleGraph.Copy.extendByZero`) and send each dart `d` of `G` to the
-block matrix `E_{d.snd, d.fst} ⊗ β d.fst d.snd`, indexed by pairs of a vertex of `G` and a matrix
-index. These block matrices satisfy the signless relations of `G`, which are the local relations of
-the quadratic dual of `Z`. Twist the trace by the diagonal matrix `D` with the sign `±1` of the
-bipartition of `H` along the copy, and `1` elsewhere:
+Let $`f` be a copy of a bipartite graph $`H` in $`G`, not necessarily induced, and let $`\beta x y`
+be matrices on the arrows of $`H` satisfying the signless relations
+$`\sum_{y \sim x} \beta(y, x) \beta(x, y) = 0`. Extend $`\beta` by zero to $`G`
+({name}`SimpleGraph.Copy.extendByZero`) and send each dart $`d` of $`G` to the block matrix
+$`E_{\operatorname{snd}(d), \operatorname{fst}(d)} \otimes \beta(\operatorname{fst}(d), \operatorname{snd}(d))`,
+indexed by pairs of a vertex of $`G` and a matrix index. These block matrices satisfy the signless
+relations of $`G`, which are the local relations of the quadratic dual of $`Z`. Twist the trace by
+the diagonal matrix $`D` with the sign $`\pm1` of the bipartition of $`H` along the copy, and $`1`
+elsewhere:
 
-```text
+```
 F(Y) = tr(D Y).
 ```
 
-Moving the block matrix of a dart `d` across `D` changes the sign `ε d.fst` into `ε d.snd`, which
-is its negative whenever the block is nonzero, since then `d` is the image of an edge of `H`. So
-`F` is anticyclic on the block matrices, and its word pairing vanishes on Hochschild coboundaries
-(`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic`) while mapping formal
-even-arity obstructions into `2 k`
-(`TauCeti.exists_zigzagWordPairing_obstruction_eq_two_mul_of_anticyclic_of_isFormal`). On the loop
-operation of the image of a closed walk `w` of `H`, of length `n + 2`, it takes the value
-`±tr(β (w 0) ⋯ β (w (n + 1)))`, in Tau Ceti's later-factor-first order.
+Moving the block matrix of a dart $`d` across $`D` changes the sign
+$`\varepsilon(\operatorname{fst}(d))` into $`\varepsilon(\operatorname{snd}(d))`, which is its
+negative whenever the block is nonzero, since then $`d` is the image of an edge of $`H`. So $`F` is
+anticyclic on the block matrices, and its word pairing vanishes on Hochschild coboundaries
+({name}`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic`) while mapping
+formal even-arity obstructions into $`2k`
+({name}`TauCeti.exists_zigzagWordPairing_obstruction_eq_two_mul_of_anticyclic_of_isFormal`). On the
+loop operation of the image of a closed walk $`w` of $`H`, of length $`n + 2`, it takes the value
+$`\pm tr(\beta (w 0) \cdots \beta (w (n + 1)))`, in Tau Ceti's later-factor-first order.
 
-This is the Hochschild and `A∞`-deformation counterpart of
-`TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_trace_ne_zero`, which
-reads the same trace as a nonzero class in the cyclic quotient of the signless preprojective
+This is the Hochschild and $`A_\infty`-deformation counterpart of
+{name}`TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_trace_ne_zero`,
+which reads the same trace as a nonzero class in the cyclic quotient of the signless preprojective
 algebra. Liu and Wang identify that cyclic quotient with the second Hochschild cohomology of the
-two-dimensional Ginzburg algebra, and through derived Koszul duality with the Hochschild classes
-of `Z` which obstruct its intrinsic formality.
+two-dimensional Ginzburg algebra, and through derived Koszul duality with the Hochschild classes of
+$`Z` which obstruct its intrinsic formality.
 
 ## Main results
 
-* `not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_ne_zero` and
-  `not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_eq_one`:
+* {forward (full := TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_ne_zero)}`not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_ne_zero`
+  and
+  {forward (full := TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_eq_one)}`not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_eq_one`:
   the loop operation of the image of a closed walk of a bipartite subgraph with nonzero trace (or,
   over every nontrivial commutative ring, integer trace one) is not a Hochschild coboundary.
-* `not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_ne_zero` and
-  `not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one`: over a `ℚ`-algebra (respectively, over
-  every nontrivial `ℚ`-algebra for integer trace one), the corresponding loop deformation is not
-  formal in any arity `n + 2 ≥ 3`.
-* `not_isFormal_zigzagLoopAInfinityAlgebra_of_not_even_trace` and
-  `not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one_of_not_isUnit_two`: in any even arity
-  `2 r + 2 ≥ 4`, the corresponding loop deformation is not formal whenever its trace is not even
-  (in particular, whenever the integer trace is one and `(2 : k)` is not a unit).
-* `not_isFormal_zigzagLoopAInfinityAlgebra_four_of_isUnit_trace` and
-  `not_isFormal_zigzagLoopAInfinityAlgebra_four_of_trace_eq_one`: in arity four, a unit trace (or
-  integer trace one) gives a non-formal loop deformation over every nontrivial commutative ring.
+* {forward (full := TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_ne_zero)}`not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_ne_zero`
+  and
+  {forward (full := TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one)}`not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one`:
+  over a $`\mathbb{Q}`-algebra (respectively, over every nontrivial $`\mathbb{Q}`-algebra for
+  integer trace one), the corresponding loop deformation is not formal in any arity $`n + 2 \ge 3`.
+* {forward (full := TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_of_not_even_trace)}`not_isFormal_zigzagLoopAInfinityAlgebra_of_not_even_trace`
+  and
+  {forward (full := TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one_of_not_isUnit_two)}`not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one_of_not_isUnit_two`:
+  in any even arity $`2 r + 2 \ge 4`, the corresponding loop deformation is not formal whenever its
+  trace is not even (in particular, whenever the integer trace is one and $`(2 : k)` is not a unit).
+* {forward (full := TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_four_of_isUnit_trace)}`not_isFormal_zigzagLoopAInfinityAlgebra_four_of_isUnit_trace`
+  and
+  {forward (full := TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_four_of_trace_eq_one)}`not_isFormal_zigzagLoopAInfinityAlgebra_four_of_trace_eq_one`:
+  in arity four, a unit trace (or integer trace one) gives a non-formal loop deformation over every
+  nontrivial commutative ring.
 
 ## References
 
@@ -77,7 +89,7 @@ of `Z` which obstruct its intrinsic formality.
   algebras*,
   https://arxiv.org/abs/2301.06757, Sections 3 and 4, for the comparison of zigzag Hochschild
   cohomology with the cyclic quotient of the preprojective algebra.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 6.1, for the
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 6.1, for the
   quadratic dual of the zigzag algebra.
 -/
 
@@ -100,14 +112,14 @@ section Blocks
 
 variable [Fintype V] [DecidableEq V] [DecidableEq m]
 
-/-- The block matrix of the arrow of a dart `d`: the block `β d.fst d.snd` from the block of
-`d.fst` to the block of `d.snd`. -/
+/-- The block matrix of the arrow of a dart {lean}`d`: the block {lean}`β d.fst d.snd` from the
+block of {lean}`d.fst` to the block of {lean}`d.snd`. -/
 private noncomputable def dartMatrix (β : V → V → Matrix m m k) (d : G.Dart) :
     Matrix (V × m) (V × m) k :=
   Matrix.single d.snd d.fst 1 ⊗ₖ β d.fst d.snd
 
 omit [DecidableEq m] in
-/-- The block matrices of the darts satisfy the signless relations when `β` does. -/
+/-- The block matrices of the darts satisfy the signless relations when {lean}`β` does. -/
 private theorem sum_dartMatrix_mul_dartMatrix_symm [DecidableRel G.Adj]
     (β : V → V → Matrix m m k) (hβ : ∀ v, ∑ w ∈ G.neighborFinset v, β w v * β v w = 0) (v : V) :
     ∑ d : G.Dart with d.snd = v, dartMatrix β d * dartMatrix β d.symm = 0 := by
@@ -127,7 +139,7 @@ private theorem sum_dartMatrix_mul_dartMatrix_symm [DecidableRel G.Adj]
     simp [Matrix.sum_apply, Finset.mul_sum]
   rw [hsum, hβ, kronecker_zero]
 
-/-- **The twisted trace is anticyclic** on the block matrices of the darts, for a sign `ε` which
+/-- *The twisted trace is anticyclic* on the block matrices of the darts, for a sign {lean}`ε` which
 changes along every dart carrying a nonzero block. -/
 private theorem trace_twist_mul_dartMatrix (β : V → V → Matrix m m k) (ε : V → k)
     (hε : ∀ d : G.Dart, β d.fst d.snd ≠ 0 → ε d.fst = -ε d.snd) (d : G.Dart)
@@ -144,7 +156,7 @@ private theorem trace_twist_mul_dartMatrix (β : V → V → Matrix m m k) (ε :
   simp
 
 omit [Fintype W] [DecidableRel H.Adj] [Fintype m] [Fintype V] [DecidableEq m] in
-/-- Along a copy, the block matrix of the image of a dart of `H` is the block of the dart. -/
+/-- Along a copy, the block matrix of the image of a dart of {lean}`H` is the block of the dart. -/
 private theorem dartMatrix_extendByZero_mapDart (f : H.Copy G) (β : W → W → Matrix m m k)
     (d : H.Dart) :
     dartMatrix (f.extendByZero β) (f.toHom.mapDart d) =
@@ -152,10 +164,10 @@ private theorem dartMatrix_extendByZero_mapDart (f : H.Copy G) (β : W → W →
   simp [dartMatrix, d.adj]
 
 omit [Fintype W] [DecidableRel H.Adj] in
-/-- Extending a bipartition of `H` by `1` outside a copy `f : H.Copy G` and normalizing the sign
-at `(w 0).snd` produces a linear functional anticyclic on the block matrices of `f.extendByZero β`,
-evaluating to `tr(β (w 0) ⋯ β (w (n + 1)))` on the single walk `f.mapDart ∘ w`, together with the
-block signless relations. -/
+/-- Extending a bipartition of {lean}`H` by $`1` outside a copy {lean}`f : H.Copy G` and normalizing
+the sign at {lean}`(w 0).snd` produces a linear functional anticyclic on the block matrices of
+{lean}`f.extendByZero β`, evaluating to $`tr(\beta (w 0) \cdots \beta (w (n + 1)))` on the single
+walk {lean}`f.toHom.mapDart ∘ w`, together with the block signless relations. -/
 private theorem exists_bipartite_sign_dartMatrix [DecidableRel G.Adj] [H.LocallyFinite]
     (f : H.Copy G) (hH : H.IsBipartite)
     (β : W → W → Matrix m m k) (hβ : ∀ x, ∑ y ∈ H.neighborFinset x, β y x * β x y = 0)
@@ -208,7 +220,7 @@ variable [Finite V] {hns : ∀ i : V, ∃ j, G.Adj i j} [DecidableEq m]
 local notation "𝒵" => zigzagStrictAInfinityAlgebra k hns
 
 omit [DecidableRel H.Adj] [Finite V] [Fintype W] in
-/-- Casting an integer matrix product along `Int.castRingHom k` preserves trace `1`. -/
+/-- Casting an integer matrix product along {lean}`Int.castRingHom k` preserves trace $`1`. -/
 private theorem trace_list_ofFn_mapMatrix_intCast {l : ℕ} (β : W → W → Matrix m m ℤ)
     (w : Fin l → H.Dart) (htr : trace (List.ofFn fun t ↦ β (w t).fst (w t).snd).prod = 1) :
     trace (List.ofFn fun t ↦ (Int.castRingHom k).mapMatrix (β (w t).fst (w t).snd)).prod = 1 := by
@@ -218,14 +230,15 @@ private theorem trace_list_ofFn_mapMatrix_intCast {l : ℕ} (β : W → W → Ma
   rw [hmap, trace_list_prod_map_mapMatrix, htr, map_one]
 
 omit [Fintype W] [DecidableRel H.Adj] in
-/-- **Higher Hochschild classes of a zigzag algebra from a matrix representation of a bipartite
-subgraph.** Let `f` be a copy of a bipartite graph `H` in `G`, not necessarily induced, and let
-`β` be a family of matrices on `H` satisfying the signless relations
-`∑_{y ∼ x} β y x * β x y = 0`. Let `w` be a closed walk of `H` of length `n + 2`, with `n ≥ 1`,
-read in product order, such that `β (w 0) ⋯ β (w (n + 1))` has nonzero trace. Then the loop
-operation of the image of `w` in `G`, the operation of arity `n + 2` of the loop deformation with
-coefficient one on that walk, is a Hochschild cocycle of the strict zigzag algebra of `G`
-(`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`) which is not the
+/-- *Higher Hochschild classes of a zigzag algebra from a matrix representation of a bipartite
+subgraph.* Let {lean}`f` be a copy of a bipartite graph {lean}`H` in {lean}`G`, not necessarily
+induced, and let {lean}`β` be a family of matrices on {lean}`H` satisfying the signless relations
+$`\sum_{y \sim x} \beta(y, x) \beta(x, y) = 0`. Let {lean}`w` be a closed walk of {lean}`H` of
+length $`n + 2`, with $`n \ge 1`, read in product order, such that
+$`\beta (w 0) \cdots \beta (w (n + 1))` has nonzero trace. Then the loop operation of the image of
+{lean}`w` in {lean}`G`, the operation of arity $`n + 2` of the loop deformation with coefficient one
+on that walk, is a Hochschild cocycle of the strict zigzag algebra of {lean}`G`
+({name}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`) which is not the
 Hochschild differential of any suspended cochain of degree zero. -/
 theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_ne_zero
     [H.LocallyFinite] (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m k)
@@ -247,12 +260,12 @@ theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlge
     hn (dartMatrix (f.extendByZero β)) hrel F hanti _ _ (heval ▸ htr)
 
 omit [DecidableRel H.Adj] in
-/-- **Higher Hochschild classes from an integer matrix representation of a bipartite
-subgraph.** An integer matrix family on a bipartite graph `H` which vanishes off the edges and
-satisfies the signless relations, together with a closed walk of `H` of length `n + 2`, with
-`n ≥ 1`, whose matrix product has trace one, gives along any copy of `H` in `G` a loop operation
-of the strict zigzag algebra of `G` which is not a Hochschild coboundary, over every nontrivial
-commutative ring. -/
+/-- *Higher Hochschild classes from an integer matrix representation of a bipartite subgraph.* An
+integer matrix family on a bipartite graph {lean}`H` which vanishes off the edges and satisfies the
+signless relations, together with a closed walk of {lean}`H` of length $`n + 2`, with $`n \ge 1`,
+whose matrix product has trace one, gives along any copy of {lean}`H` in {lean}`G` a loop operation
+of the strict zigzag algebra of {lean}`G` which is not a Hochschild coboundary, over every
+nontrivial commutative ring. -/
 theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_trace_eq_one
     [Nontrivial k] (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m ℤ)
     (h₀ : ∀ x y, ¬H.Adj x y → β x y = 0) (hβ : ∀ x, ∑ y, β y x * β x y = 0) {n : ℕ}
@@ -275,10 +288,10 @@ theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlge
   exact one_ne_zero
 
 omit [Fintype W] [DecidableRel H.Adj] in
-/-- **Non-formal higher loop deformations from a matrix representation over a `ℚ`-algebra.** Over a
-`ℚ`-algebra, a closed walk of length `n + 2` (`n ≥ 1`) in a bipartite subgraph `H` whose matrix
-product in a signless representation has nonzero trace defines a non-formal loop deformation of the
-zigzag algebra of `G`. -/
+/-- *Non-formal higher loop deformations from a matrix representation over a $`\mathbb{Q}`-algebra.*
+Over a $`\mathbb{Q}`-algebra, a closed walk of length $`n + 2` ($`n \ge 1`) in a bipartite subgraph
+{lean}`H` whose matrix product in a signless representation has nonzero trace defines a non-formal
+loop deformation of the zigzag algebra of {lean}`G`. -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_ne_zero [Algebra ℚ k] [H.LocallyFinite]
     (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m k)
     (hβ : ∀ x, ∑ y ∈ H.neighborFinset x, β y x * β x y = 0) {n : ℕ} (hn : 1 ≤ n)
@@ -291,8 +304,8 @@ theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_ne_zero [Algebra ℚ k]
       f hH β hβ hn hw htr)
 
 omit [DecidableRel H.Adj] in
-/-- **Non-formal higher loop deformations from an integer matrix representation over a nontrivial
-`ℚ`-algebra.** -/
+/-- *Non-formal higher loop deformations from an integer matrix representation over a nontrivial
+$`\mathbb{Q}`-algebra.* -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one [Nontrivial k] [Algebra ℚ k]
     (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m ℤ)
     (h₀ : ∀ x y, ¬H.Adj x y → β x y = 0) (hβ : ∀ x, ∑ y, β y x * β x y = 0) {n : ℕ}
@@ -305,9 +318,9 @@ theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one [Nontrivial k] [
       f hH β h₀ hβ hn hw htr)
 
 omit [Fintype W] [DecidableRel H.Adj] in
-/-- **Even-arity non-formality from a matrix representation with non-even trace.** A closed walk of
-even length `2 r + 2` (`r ≥ 1`) in a bipartite subgraph `H` whose matrix product has non-even trace
-defines a non-formal loop deformation of the zigzag algebra of `G`. -/
+/-- *Even-arity non-formality from a matrix representation with non-even trace.* A closed walk of
+even length {lean}`2 * r + 2` ($`r \ge 1`) in a bipartite subgraph {lean}`H` whose matrix product
+has non-even trace defines a non-formal loop deformation of the zigzag algebra of {lean}`G`. -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_not_even_trace [H.LocallyFinite]
     (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m k)
     (hβ : ∀ x, ∑ y ∈ H.neighborFinset x, β y x * β x y = 0) {r : ℕ} (hr : 1 ≤ r)
@@ -322,7 +335,7 @@ theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_not_even_trace [H.LocallyFini
     (dartMatrix (f.extendByZero β)) hrel F hanti _ _ (heval ▸ htr)
 
 omit [DecidableRel H.Adj] in
-/-- **Even-arity non-formality from an integer matrix representation when `2` is not a unit.** -/
+/-- *Even-arity non-formality from an integer matrix representation when $`2` is not a unit.* -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one_of_not_isUnit_two
     (h2 : ¬IsUnit (2 : k)) (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m ℤ)
     (h₀ : ∀ x y, ¬H.Adj x y → β x y = 0) (hβ : ∀ x, ∑ y, β y x * β x y = 0) {r : ℕ}
@@ -338,10 +351,10 @@ theorem not_isFormal_zigzagLoopAInfinityAlgebra_of_trace_eq_one_of_not_isUnit_tw
   exact fun he ↦ h2 (isUnit_of_dvd_one he.two_dvd)
 
 omit [Fintype W] [DecidableRel H.Adj] in
-/-- **Quartic non-formality from a matrix representation, over any nontrivial commutative ring.** A
-closed walk of length four in a bipartite subgraph `H` whose matrix product has unit trace defines a
-non-formal quartic loop deformation of the zigzag algebra of `G` over every nontrivial commutative
-ring `k`. -/
+/-- *Quartic non-formality from a matrix representation, over any nontrivial commutative ring.* A
+closed walk of length four in a bipartite subgraph {lean}`H` whose matrix product has unit trace
+defines a non-formal quartic loop deformation of the zigzag algebra of {lean}`G` over every
+nontrivial commutative ring {lean}`k`. -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_four_of_isUnit_trace [Nontrivial k]
     [H.LocallyFinite]
     (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m k)
@@ -357,8 +370,8 @@ theorem not_isFormal_zigzagLoopAInfinityAlgebra_four_of_isUnit_trace [Nontrivial
     (dartMatrix (f.extendByZero β)) hrel F hanti _ _ (heval ▸ htr)
 
 omit [DecidableRel H.Adj] in
-/-- **Quartic non-formality from an integer matrix representation, over any nontrivial commutative
-ring.** -/
+/-- *Quartic non-formality from an integer matrix representation, over any nontrivial commutative
+ring.* -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_four_of_trace_eq_one [Nontrivial k]
     (f : H.Copy G) (hH : H.IsBipartite) (β : W → W → Matrix m m ℤ)
     (h₀ : ∀ x y, ¬H.Adj x y → β x y = 0) (hβ : ∀ x, ∑ y, β y x * β x y = 0)

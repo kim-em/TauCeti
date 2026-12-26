@@ -8,17 +8,20 @@ module
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Image
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Standard
 public import TauCeti.RepresentationTheory.Quiver.Multisegment.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard interval operators and right truncation
 
 The actual image of a standard lowering operator is the standard pair of the right truncation.
-For a raising operator the same pair must be shifted by one: the image of `[b,e]` has support
-`[b+1,e]`. The embeddings send each surviving block to its original occurrence, preserving
+For a raising operator the same pair must be shifted by one: the image of $`[b,e]` has support
+$`[b+1,e]`. The embeddings send each surviving block to its original occurrence, preserving
 multiplicity, grades and the operator. Singleton blocks contribute no image vectors.
 
-`TauCeti.Multisegment.standardImageModel` supplies these explicit models of the actual ranges;
-comparison with any chosen image model gives the corresponding graded isomorphisms.
+{forward}`TauCeti.Multisegment.standardImageModel` supplies these explicit models of the actual
+ranges; comparison with any chosen image model gives the corresponding graded isomorphisms.
 
 The image dictionary follows Atobe–Kondo–Yasuda, *Local newforms for the general linear groups
 over a non-archimedean local field*, §3.1, pp.15–16, and Lemma 3.3.

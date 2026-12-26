@@ -9,45 +9,49 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.ForgetGradin
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.ExtEuler
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedExtEuler.Pairing
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.ForgetGrading.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graded quiver q-Euler form at `q = 1`
+# The graded quiver q-Euler form at $`q = 1`
 
-Let `Q` be a finite quiver with finite-dimensional path algebra `kQ`, graded by path length. For
-finite-dimensional graded `kQ`-modules `X` and `Y`, evaluating the q-Euler characteristic
-`χ_q(X, Y)` at `q = 1` gives the ordinary Ext-Euler characteristic `χ(X, Y)` of the underlying
-ungraded modules. On Grothendieck groups, the q-Euler form specialized at `q = 1` is the ungraded
-Ext-Euler pairing pulled back along the isomorphism
-`G₀^gr(mod kQ) ⊗ ℤ[q = 1] ≃ G₀(mod kQ)` induced by forgetting the grading.
-The isomorphism and the vertex-dimension comparison are supplied by
-`TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.ForgetGrading`.
+Let $`Q` be a finite quiver with finite-dimensional path algebra $`kQ`, graded by path length. For
+finite-dimensional graded $`kQ`-modules $`X` and $`Y`, evaluating the q-Euler characteristic
+$`\chi_q(X, Y)` at $`q = 1` gives the ordinary Ext-Euler characteristic $`\chi(X, Y)` of the
+underlying ungraded modules. On Grothendieck groups, the q-Euler form specialized at $`q = 1` is the
+ungraded Ext-Euler pairing pulled back along the isomorphism
+$`G_0^{\mathrm{gr}}(\operatorname{mod} kQ) \otimes \mathbb{Z}[q = 1] \simeq G_0(\operatorname{mod} kQ)`
+induced by forgetting the grading. The isomorphism and the vertex-dimension comparison are supplied
+by {module}`TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.ForgetGrading`.
 
 On objects, both sides are computed by Ringel formulas, so no comparison of graded and ungraded
-`Ext` groups is used. The graded formula
-`TauCeti.PathAlgebra.gradedExtEuler_eq_sum_smulGradedDimension` has the idempotent graded
-dimensions `gdim(eᵢ • X)` as coordinates. At `q = 1` these become the
-vertex dimensions `dim_k(eᵢ X)` of the underlying module, and the factor `q⁻¹` on each arrow
-becomes `1`. The result is the ungraded formula `TauCeti.extEuler_eq_eulerForm_dimVector`.
+{name (full := CategoryTheory.Abelian.Ext)}`Ext` groups is used. The graded formula
+{name}`TauCeti.PathAlgebra.gradedExtEuler_eq_sum_smulGradedDimension` has the idempotent graded
+dimensions $`\operatorname{gdim}(e_i \cdot X)` as coordinates. At $`q = 1` these become the
+vertex dimensions $`\dim_k(e_i X)` of the underlying module, and the factor $`q^{-1}` on each arrow
+becomes $`1`. The result is the ungraded formula {name}`TauCeti.extEuler_eq_eulerForm_dimVector`.
 
-The graded/ungraded `Ext` comparison hypothesis `TauCeti.IsGradedExtComparison` gives the same
-numerical identity in general. The identity on Grothendieck groups is the path-algebra case of
-`TauCeti.gradedExtEulerSpecialized_one_eq_extEulerPairing_gradedFiniteModules`, since a
+The graded/ungraded {name (full := CategoryTheory.Abelian.Ext)}`Ext` comparison hypothesis
+{name}`TauCeti.IsGradedExtComparison` gives the same numerical identity in general.
+The identity on Grothendieck groups is the path-algebra case
+of {name}`TauCeti.gradedExtEulerSpecialized_one_eq_extEulerPairing_gradedFiniteModules`, since a
 finite-dimensional path algebra is Noetherian.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.laurentEval_one_gradedExtEuler_eq_extEuler`: `χ_q(X, Y)` at `q = 1` is
-  the Ext-Euler characteristic of the underlying modules.
-* `TauCeti.PathAlgebra.laurentSpecialize_gradedExtEulerForm_eq_extEulerPairing`: the q-Euler
-  form on `G₀^gr(mod kQ)` specialized at `q = 1` is the ungraded Ext-Euler pairing of the classes
-  with their grading forgotten.
+* {forward}`TauCeti.PathAlgebra.laurentEval_one_gradedExtEuler_eq_extEuler`: $`\chi_q(X, Y)` at
+  $`q = 1` is the Ext-Euler characteristic of the underlying modules.
+* {forward}`TauCeti.PathAlgebra.laurentSpecialize_gradedExtEulerForm_eq_extEulerPairing`: the
+  q-Euler form on $`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)` specialized at $`q = 1` is the
+  ungraded Ext-Euler pairing of the classes with their grading forgotten.
 
 ## References
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Section 3, for the Ringel form.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for the graded
-  Grothendieck group, the q-Euler form and its specialization at `q = 1`.
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for the graded
+  Grothendieck group, the q-Euler form and its specialization at $`q = 1`.
 -/
 
 public section
@@ -63,10 +67,10 @@ variable (k : Type (max u v)) (Q : Type u) [Field k] [Quiver.{v} Q]
   [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
   [HasExt.{max u v} (GradedModuleCat.{max u v} (integerGrade k Q))]
 
-/-- **The q-Euler characteristic of graded path-algebra modules at `q = 1` is the ungraded
-Ext-Euler characteristic.** For finite-dimensional graded `kQ`-modules `X` and `Y`, evaluating
-`χ_q(X, Y)` at `q = 1` gives `χ(X, Y)` of the underlying modules. The two admissibility witnesses
-are arbitrary. -/
+/-- *The q-Euler characteristic of graded path-algebra modules at $`q = 1` is the ungraded Ext-Euler
+characteristic.* For finite-dimensional graded $`kQ`-modules {lean}`X` and {lean}`Y`, evaluating
+$`\chi_q(X, Y)` at $`q = 1` gives $`\chi(X, Y)` of the underlying modules. The two admissibility
+witnesses are arbitrary. -/
 theorem laurentEval_one_gradedExtEuler_eq_extEuler
     (X Y : GradedModuleCat.{max u v} (integerGrade k Q)) [Module.Finite k X] [Module.Finite k Y]
     (h : IsGradedEulerAdmissible k (GradedModuleCat.shift (integerGrade k Q)) X Y)
@@ -91,9 +95,9 @@ theorem laurentEval_one_gradedExtEuler_eq_extEuler
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- **The graded quiver q-Euler form at `q = 1` is the ungraded Ext-Euler pairing.** On
-`G₀^gr(mod kQ)` specialized at `q = 1`, the q-Euler form is the Ext-Euler pairing on
-`G₀(mod kQ)` of the classes with their grading forgotten. -/
+/-- *The graded quiver q-Euler form at $`q = 1` is the ungraded Ext-Euler pairing.* On
+$`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)` specialized at $`q = 1`, the q-Euler form is the
+Ext-Euler pairing on $`G_0(\operatorname{mod} kQ)` of the classes with their grading forgotten. -/
 theorem laurentSpecialize_gradedExtEulerForm_eq_extEulerPairing
     (x y : LaurentSpecialization (1 : ℤˣ)
       (LaurentK0.{max u v} (gradedFiniteModulesExactStructure (integerGrade k Q)))) :

@@ -8,30 +8,34 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Opposite.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Gauge
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The opposite of a preprojective algebra
 
 Reversing every path of the doubled quiver preserves each of the two backtracks attached to an
-original arrow. It therefore preserves every gauged preprojective relator `ρ_ε`, whatever the
-labelling `ε`, and descends to an isomorphism from the gauged preprojective algebra to its
-opposite. Specializing to the constant labelling `1` gives the same isomorphism for the additive
-preprojective algebra. On a path class the isomorphism takes the class of the path to the opposite
-of the class of its reverse. The same palindromy fixes the signless local relator of any quiver
-with an involutive reversal, since each of its summands is a backtrack.
+original arrow. It therefore preserves every gauged preprojective relator $`\rho_{\varepsilon}`,
+whatever the labelling $`\varepsilon`, and descends to an isomorphism from the gauged preprojective
+algebra to its opposite. Specializing to the constant labelling $`1` gives the same isomorphism for
+the additive preprojective algebra. On a path class the isomorphism takes the class of the path to
+the opposite of the class of its reverse. The same palindromy fixes the signless local relator of
+any quiver with an involutive reversal, since each of its summands is a backtrack.
 
 ## Main results
 
-* `TauCeti.reverseOpAlgEquiv_gaugedPreprojectiveRelator`: path reversal preserves every gauged
-  preprojective relator, up to passage to the opposite algebra.
-* `TauCeti.reverseOpAlgEquiv_preprojectiveRelator` and
-  `TauCeti.reverseOpAlgEquiv_localPreprojectiveRelator`: the same statement for the preprojective
-  relator and for each local relator.
-* `TauCeti.gaugedPreprojectiveOpAlgEquiv`: every gauged preprojective algebra is isomorphic to its
+* {forward}`TauCeti.reverseOpAlgEquiv_gaugedPreprojectiveRelator`: path reversal preserves every
+  gauged preprojective relator, up to passage to the opposite algebra.
+* {forward}`TauCeti.reverseOpAlgEquiv_preprojectiveRelator` and
+  {forward}`TauCeti.reverseOpAlgEquiv_localPreprojectiveRelator`: the same statement for the
+  preprojective relator and for each local relator.
+* {forward}`TauCeti.gaugedPreprojectiveOpAlgEquiv`: every gauged preprojective algebra is isomorphic
+  to its opposite.
+* {forward}`TauCeti.preprojectiveOpAlgEquiv`: the preprojective algebra is isomorphic to its
   opposite.
-* `TauCeti.preprojectiveOpAlgEquiv`: the preprojective algebra is isomorphic to its opposite.
-* `TauCeti.reverseOpAlgEquiv_signlessPreprojectiveRelator`: path reversal preserves every signless
-  local relator, up to passage to the opposite algebra.
+* {forward}`TauCeti.reverseOpAlgEquiv_signlessPreprojectiveRelator`: path reversal preserves every
+  signless local relator, up to passage to the opposite algebra.
 
 ## References
 
@@ -86,7 +90,7 @@ section Relator
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **Path reversal preserves every gauged preprojective relator**, up to passage to the opposite
+/-- *Path reversal preserves every gauged preprojective relator*, up to passage to the opposite
 path algebra. Both backtracks of every arrow are palindromic, so each signed difference is fixed
 however its coefficient is chosen. -/
 @[simp]
@@ -99,8 +103,8 @@ theorem reverseOpAlgEquiv_gaugedPreprojectiveRelator (ε : ∀ ⦃i j : Q⦄, (i
 
 variable (Q)
 
-/-- **Path reversal preserves the preprojective relator**, up to passage to the opposite path
-algebra. This is the constant labelling `1` of the gauged statement. -/
+/-- *Path reversal preserves the preprojective relator*, up to passage to the opposite path
+algebra. This is the constant labelling $`1` of the gauged statement. -/
 @[simp]
 theorem reverseOpAlgEquiv_preprojectiveRelator :
     reverseOpAlgEquiv k (Symmetrify Q) (preprojectiveRelator k Q) =
@@ -124,7 +128,7 @@ section Signless
 variable (k : Type w) {R : Type u} [CommSemiring k] [Quiver.{v} R] [HasInvolutiveReverse R]
   [Finite R]
 
-/-- **Path reversal preserves every signless local relator**, up to passage to the opposite path
+/-- *Path reversal preserves every signless local relator*, up to passage to the opposite path
 algebra. Each summand traverses an arrow and returns along its reverse, so it is a palindrome. -/
 @[simp]
 theorem reverseOpAlgEquiv_signlessPreprojectiveRelator (v : R) [Fintype (Quiver.Star v)] :
@@ -208,7 +212,7 @@ private theorem gaugedPreprojectiveReverseOpAlgHom_involutive_gaugedPreprojectiv
           gaugedPreprojectiveReverseOpAlgHom_opComm_op_gaugedPreprojectiveMk_ofPath,
           Quiver.TotalPath.reverse_reverse]
 
-/-- **A gauged preprojective algebra is isomorphic to its opposite algebra.** The isomorphism is
+/-- *A gauged preprojective algebra is isomorphic to its opposite algebra.* The isomorphism is
 induced by reversing every path of the doubled quiver, which fixes both backtracks of every arrow
 and hence the gauged relator, whatever the labelling. -/
 noncomputable def gaugedPreprojectiveOpAlgEquiv :
@@ -261,9 +265,9 @@ private theorem preprojectiveAlgebraEquivGaugedOne_op_symm_op
   rw [AlgEquiv.symm_apply_eq, AlgHom.op_apply_apply, AlgEquiv.op_apply_apply,
     AlgHom.op_apply_apply, unop_op, preprojectiveAlgebraEquivGaugedOne_preprojectiveMk]
 
-/-- **The additive preprojective algebra is isomorphic to its opposite algebra.** The isomorphism
-is induced by reversing every path of the doubled quiver; it is the constant labelling `1` of
-`TauCeti.gaugedPreprojectiveOpAlgEquiv`, transported along the identification of the two
+/-- *The additive preprojective algebra is isomorphic to its opposite algebra.* The isomorphism
+is induced by reversing every path of the doubled quiver; it is the constant labelling $`1` of
+{name}`TauCeti.gaugedPreprojectiveOpAlgEquiv`, transported along the identification of the two
 presentations. -/
 noncomputable def preprojectiveOpAlgEquiv :
     preprojectiveAlgebra k Q ≃ₐ[k] (preprojectiveAlgebra k Q)ᵐᵒᵖ :=

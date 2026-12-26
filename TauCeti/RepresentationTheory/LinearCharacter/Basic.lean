@@ -10,84 +10,96 @@ public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Simple.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation.Eigenvector
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional representations from linear characters
 
-A **linear character** of a monoid `G` over a commutative semiring `k` is a multiplicative
-character `χ : G →* kˣ`. It acts on the one-dimensional `k`-module `k` by scalar multiplication.
-This file packages that action as `Representation.ofLinearCharacter χ`, bundles it as an object
-`FDRep.ofLinearCharacter χ` of `FDRep k G`, and records the facts every consumer of a linear
-character needs: over a commutative ring it has rank one, its trace character is `χ` and `g` acts
-with characteristic polynomial `X - χ g`. Over a field it is simple. Restriction along a
-homomorphism pulls `χ` back, and two of these representations are isomorphic exactly when the two
-characters are equal.
+A *linear character* of a monoid $`G` over a commutative semiring $`k` is a multiplicative character
+$`\chi`, a monoid homomorphism from $`G` to the units $`k^\times`. It acts on the one-dimensional
+$`k`-module $`k` by scalar multiplication. This file packages that action as
+{forward}`Representation.ofLinearCharacter` applied to χ, bundles it as an object
+{forward}`FDRep.ofLinearCharacter` applied to χ of {name}`FDRep` for $`G` over $`k`, and records
+the facts every consumer of a linear character needs: over a commutative ring it has rank one,
+its trace character is $`\chi` and $`g` acts with characteristic polynomial $`X - \chi g`. Over a
+field it is simple. Restriction along a homomorphism pulls $`\chi` back, and two of these
+representations are isomorphic exactly when the two characters are equal.
 
 The construction is the common core of the linear characters of the Borel subgroup and of
-`GL₂`; keeping it here avoids separate scalar-action implementations for each group. It is also
-the smallest nonzero representation over a field, and it is what the induction machinery is fed
-in the classical worked examples: `Ind_H^G` of a linear character of a subgroup is a *monomial*
-representation, and its irreducibility is what the Mackey criterion decides.
+$`\operatorname{GL}_2`; keeping it here avoids separate scalar-action implementations for each
+group. It is also the smallest nonzero representation over a field, and it is what the induction
+machinery is fed in the classical worked examples: $`\operatorname{Ind}_H^G` of a linear character
+of a subgroup is a _monomial_ representation, and its irreducibility is what the Mackey criterion
+decides.
 
 ## Main definitions
 
-* `Representation.ofLinearCharacter`: the one-dimensional representation associated to a
+* {forward}`Representation.ofLinearCharacter`: the one-dimensional representation associated to a
   unit-valued multiplicative character.
-* `FDRep.ofLinearCharacter`: the same representation as an object of `FDRep k G`.
-* `Representation.ofLinearCharacterEquivOfDistribMulAction`: the line of a character by which `G`
-  acts on `k`, such as the sign character `ℤˣ →* kˣ`, is that action.
+* {forward}`FDRep.ofLinearCharacter`: the same representation as an object of {name}`FDRep` for
+  $`G` over $`k`.
+* {forward}`Representation.ofLinearCharacterEquivOfDistribMulAction`: the line of a character by
+  which $`G` acts on $`k`, such as the sign character a monoid homomorphism from
+  $`\mathbb{Z}^\times` to $`k^\times`, is that action.
 
 ## Main results
 
-* `Representation.ofLinearCharacter_apply`: the action is multiplication by the character value.
-* `Representation.asAlgebraHom_ofLinearCharacter_apply`: the group algebra acts on the line by the
-  scalars of the algebra map `k[G] → k` extending the character.
-* `Representation.ofLinearCharacter_comp`: restriction of the representation is precomposition of
-  the character.
-* `Representation.ofLinearCharacter_unitsMap_intCastRingHom`: the sign character of `ℤˣ` gives
-  the multiplication action of `ℤˣ` on `k`.
-* `Representation.ofLinearCharacter_injective`: the representation remembers its character.
-* `Representation.ofLinearCharacter_apply_eq_one_iff`: `g` acts trivially exactly when
-  `χ g = 1`.
-* `Representation.ofLinearCharacter_one`: the trivial character carries the trivial
+* {forward}`Representation.ofLinearCharacter_apply`: the action is multiplication by the character
+  value.
+* {forward}`Representation.asAlgebraHom_ofLinearCharacter_apply`: the group algebra acts on the line
+  by the scalars of the algebra map $`k[G] \to k` extending the character.
+* {forward}`Representation.ofLinearCharacter_comp`: restriction of the representation is
+  precomposition of the character.
+* {forward}`Representation.ofLinearCharacter_unitsMap_intCastRingHom`: the sign character of
+  $`\mathbb{Z}^x` gives the multiplication action of $`\mathbb{Z}^x` on $`k`.
+* {forward}`Representation.ofLinearCharacter_injective`: the representation remembers its character.
+* {forward}`Representation.ofLinearCharacter_apply_eq_one_iff`: $`g` acts trivially exactly when
+  $`\chi g = 1`.
+* {forward}`Representation.ofLinearCharacter_one`: the trivial character carries the trivial
   representation.
-* `Representation.char_ofLinearCharacter`: the trace character is the original character, coerced
-  into the coefficient ring. `FDRep.char_ofLinearCharacter` is the bundled form over a field.
-* `Representation.charpoly_ofLinearCharacter_apply`: over a commutative ring, `g` acts with
-  characteristic polynomial `X - χ g`.
-* `Representation.isIrreducible_ofLinearCharacter`: a line has no room for a proper nonzero
+* {forward}`Representation.char_ofLinearCharacter`: the trace character is the original character,
+  coerced into the coefficient ring. {forward}`FDRep.char_ofLinearCharacter` is the bundled form
+  over a field.
+* {forward}`Representation.charpoly_ofLinearCharacter_apply`: over a commutative ring, $`g` acts
+  with characteristic polynomial $`X - \chi g`.
+* {forward}`Representation.isIrreducible_ofLinearCharacter`: a line has no room for a proper nonzero
   subrepresentation.
-* `Representation.nonempty_equiv_ofLinearCharacter_iff`: the lines of two linear characters are
-  equivalent exactly when the characters are equal.
-* `Representation.IsIrreducible.exists_linearCharacter_of_commute`: over an algebraically closed
-  field, an irreducible finite-dimensional representation whose operators commute pairwise acts
-  through a linear character.
-* `Representation.IsIrreducible.nonempty_equiv_ofLinearCharacter_iff`: an irreducible
-  representation is the line of `χ` exactly when each `g` acts by the scalar `χ g`.
-* `Representation.stabilizer_ofLinearCharacter_one` and
-  `Representation.ker_le_stabilizer_ofLinearCharacter`: the stabilizer of `1` is the kernel of
-  `χ`, which fixes every vector.
-* `Representation.mem_invariants_ofLinearCharacter`: a subgroup in the kernel of `χ` fixes every
-  vector of the line, so its invariants are the whole line
-  (`Representation.invariants_ofLinearCharacter_comp_subtype_eq_top`).
-* `FDRep.ofLinearCharacter_def`: the bundled representation is the unbundled one, bundled.
-* `FDRep.finrank_ofLinearCharacter`: it is a line.
-* `FDRep.simple_ofLinearCharacter`: it is a simple object of `FDRep k G`, being a line.
-* `FDRep.actionRes_obj_ofLinearCharacter`: restricting along `f : S →* G` gives the
-  one-dimensional representation of the pulled-back character `χ ∘ f`.
-* `FDRep.nonempty_iso_ofLinearCharacter_iff`: two of these are isomorphic exactly when the two
-  linear characters are equal.
-* `FDRep.exists_character_eq_of_commute`: over an algebraically closed field, an irreducible
-  representation whose operators commute pairwise has a linear character as its character.
+* {forward}`Representation.nonempty_equiv_ofLinearCharacter_iff`: the lines of two linear characters
+  are equivalent exactly when the characters are equal.
+* {forward}`Representation.IsIrreducible.exists_linearCharacter_of_commute`: over an algebraically
+  closed field, an irreducible finite-dimensional representation whose operators commute pairwise
+  acts through a linear character.
+* {forward}`Representation.IsIrreducible.nonempty_equiv_ofLinearCharacter_iff`: an irreducible
+  representation is the line of $`\chi` exactly when each $`g` acts by the scalar $`\chi g`.
+* {forward}`Representation.stabilizer_ofLinearCharacter_one` and
+  {forward}`Representation.ker_le_stabilizer_ofLinearCharacter`: the stabilizer of $`1` is the
+  kernel of $`\chi`, which fixes every vector.
+* {forward}`Representation.mem_invariants_ofLinearCharacter`: a subgroup in the kernel of $`\chi`
+  fixes every vector of the line, so its invariants are the whole line
+  ({forward}`Representation.invariants_ofLinearCharacter_comp_subtype_eq_top`).
+* {forward}`FDRep.ofLinearCharacter_def`: the bundled representation is the unbundled one, bundled.
+* {forward}`FDRep.finrank_ofLinearCharacter`: it is a line.
+* {forward}`FDRep.simple_ofLinearCharacter`: it is a simple object of {name}`FDRep` for $`G` over
+  $`k`, being a line.
+* {forward}`FDRep.actionRes_obj_ofLinearCharacter`: restricting along a monoid homomorphism $`f`
+  from $`S` to $`G` gives the one-dimensional representation of the pulled-back character
+  $`\chi \circ f`.
+* {forward}`FDRep.nonempty_iso_ofLinearCharacter_iff`: two of these are isomorphic exactly when the
+  two linear characters are equal.
+* {forward}`FDRep.exists_character_eq_of_commute`: over an algebraically closed field, an
+  irreducible representation whose operators commute pairwise has a linear character as its
+  character.
 
 ## Implementation notes
 
 Neither definition is exposed: consumers go through the lemmas rather than the body.
-`FDRep.ofLinearCharacter_def` is the defining equation the dependent API is derived from, and with
-Mathlib's `FDRep.of_ρ'` it recovers the action. Since both sides use the carrier `k`,
-`FDRep.actionRes_obj_ofLinearCharacter` is an equality of objects; conjugation, restriction and
-comparison of these objects are computed inside `G →* kˣ` through it and
-`FDRep.nonempty_iso_ofLinearCharacter_iff`.
+{forward}`FDRep.ofLinearCharacter_def` is the defining equation the dependent API is derived from,
+and with Mathlib's {name}`FDRep.of_ρ'` it recovers the action. Since both sides use the carrier
+$`k`, {forward}`FDRep.actionRes_obj_ofLinearCharacter` is an equality of objects; conjugation,
+restriction and comparison of these objects are computed inside the monoid homomorphisms from $`G`
+to $`k^\times` through it and {forward}`FDRep.nonempty_iso_ofLinearCharacter_iff`.
 -/
 
 public section
@@ -100,19 +112,20 @@ namespace Representation
 
 variable {k : Type u} {G : Type v}
 
-/-- **The one-dimensional representation associated to a multiplicative character.** An element
-`g : G` acts on the line `k` by multiplication by the unit `χ g`. -/
+/-- *The one-dimensional representation associated to a multiplicative character.* An element
+$`g : G` acts on the line {lean}`k` by multiplication by the unit $`\chi g`. -/
 def ofLinearCharacter [CommSemiring k] [Monoid G] (χ : G →* kˣ) : Representation k G k :=
   (Algebra.lsmul k k k).toMonoidHom.comp ((Units.coeHom k).comp χ)
 
-/-- The representation associated to `χ` acts by multiplication by `χ`. -/
+/-- The representation associated to {lean}`χ` acts by multiplication by {lean}`χ`. -/
 @[simp]
 theorem ofLinearCharacter_apply [CommSemiring k] [Monoid G] (χ : G →* kˣ) (g : G) (x : k) :
     ofLinearCharacter χ g x = (χ g : k) * x :=
   (rfl)
 
-/-- **The group algebra acts on the line of `χ` by scalars.** An element `x` of `k[G]` acts on
-the line `k` by multiplication by its image under the algebra map `k[G] → k` extending `χ`. -/
+/-- *The group algebra acts on the line of {lean}`χ` by scalars.* An element {lean}`x` of $`k[G]`
+acts on the line {lean}`k` by multiplication by its image under the algebra map $`k[G] \to k`
+extending {lean}`χ`. -/
 @[simp]
 theorem asAlgebraHom_ofLinearCharacter_apply [CommSemiring k] [Monoid G] (χ : G →* kˣ)
     (x : MonoidAlgebra k G) (a : k) :
@@ -123,7 +136,7 @@ theorem asAlgebraHom_ofLinearCharacter_apply [CommSemiring k] [Monoid G] (χ : G
   | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy, add_mul]
   | single g r => simp [mul_assoc]
 
-/-- **Restricting a one-dimensional representation is precomposition of its character.** -/
+/-- *Restricting a one-dimensional representation is precomposition of its character.* -/
 @[simp]
 theorem ofLinearCharacter_comp [CommSemiring k] [Monoid G] {H : Type*} [Monoid H]
     (χ : G →* kˣ) (f : H →* G) :
@@ -134,7 +147,7 @@ theorem ofLinearCharacter_comp [CommSemiring k] [Monoid G] {H : Type*} [Monoid H
   intro x
   rfl
 
-/-- **The one-dimensional representation remembers its multiplicative character.** -/
+/-- *The one-dimensional representation remembers its multiplicative character.* -/
 theorem ofLinearCharacter_injective [CommSemiring k] [Monoid G] :
     Function.Injective (ofLinearCharacter : (G →* kˣ) → Representation k G k) := by
   intro χ ψ h
@@ -144,33 +157,36 @@ theorem ofLinearCharacter_injective [CommSemiring k] [Monoid G] :
   have := congrArg (fun ρ : Representation k G k => ρ g 1) h
   simpa using this
 
-/-- The one-dimensional representation associated to `χ` is trivial exactly on the kernel
-of `χ`. -/
+/-- The one-dimensional representation associated to {lean}`χ` is trivial exactly on the kernel
+of {lean}`χ`. -/
 @[simp]
 theorem ofLinearCharacter_apply_eq_one_iff [CommSemiring k] [Monoid G] (χ : G →* kˣ) {g : G} :
     ofLinearCharacter χ g = 1 ↔ χ g = 1 := by
   refine ⟨fun h ↦ Units.ext ?_, fun h ↦ LinearMap.ext fun x ↦ by simp [h]⟩
   simpa using LinearMap.congr_fun h 1
 
-/-- **The trivial linear character carries the trivial representation.** This is the sanity check
-that fixes the convention: `χ = 1` acts by the scalar `1`. -/
+/-- *The trivial linear character carries the trivial representation.* This is the sanity check
+that fixes the convention: $`\chi = 1` acts by the scalar $`1`. -/
 @[simp]
 theorem ofLinearCharacter_one [CommSemiring k] [Monoid G] :
     ofLinearCharacter (1 : G →* kˣ) = Representation.trivial k G k :=
   MonoidHom.ext fun _ => LinearMap.ext fun x => by simp
 
-/-- **A linear character by which `G` acts on `k` is that action.** If every `g : G` acts on `k` by
-multiplication by `χ g`, the line of `χ` is the action `g • x` of `G` on `k`
-(`Representation.ofDistribMulAction`), through the identity of `k`. For instance the sign character
-`ℤˣ →* kˣ` induced by `ℤ → k` is the action of `ℤˣ` on `k` by signs, and so is its composite
-`TauCeti.uliftIntUnitsSign` with `MulEquiv.ulift`, for the copy `ULift ℤˣ` of `ℤˣ` acting through
-`ULift.down`. -/
+/-- *A linear character by which {lean}`G` acts on {lean}`k` is that action.* If every $`g : G` acts
+on {lean}`k` by multiplication by $`\chi g`, the line of {lean}`χ` is the action $`g \cdot x` of
+{lean}`G` on {lean}`k` ({name}`Representation.ofDistribMulAction`), through the identity of
+{lean}`k`. For instance the sign character {lean}`ℤˣ →* kˣ` induced by $`\mathbb{Z} \to k` is the
+action of $`\mathbb{Z}^x` on {lean}`k` by signs, and so is its composite
+{name (scope := "TauCeti.Algebra.Ring.Int.Units")}`TauCeti.uliftIntUnitsSign` with
+{name}`MulEquiv.ulift`, for the copy {lean}`ULift ℤˣ` of $`\mathbb{Z}^x` acting through
+{name}`ULift.down`. -/
 def ofLinearCharacterEquivOfDistribMulAction [CommSemiring k] [Monoid G] [DistribMulAction G k]
     [SMulCommClass G k k] (χ : G →* kˣ) (hχ : ∀ g x, (χ g : k) * x = g • x) :
     (ofLinearCharacter χ).Equiv (ofDistribMulAction k G k) :=
   .mk (LinearEquiv.refl k k) fun g ↦ LinearMap.ext fun x ↦ hχ g x
 
-/-- The identification `ofLinearCharacterEquivOfDistribMulAction` is the identity of `k`. -/
+/-- The identification {name}`ofLinearCharacterEquivOfDistribMulAction` is the identity of
+{lean}`k`. -/
 @[simp]
 theorem ofLinearCharacterEquivOfDistribMulAction_apply [CommSemiring k] [Monoid G]
     [DistribMulAction G k] [SMulCommClass G k k] (χ : G →* kˣ)
@@ -185,16 +201,17 @@ theorem ker_ofLinearCharacter [CommSemiring k] [Group G] (χ : G →* kˣ) :
   ext g
   simpa only [MonoidHom.mem_ker] using ofLinearCharacter_apply_eq_one_iff χ
 
-/-- **The sign character of `ℤˣ` carries the multiplication action of `ℤˣ`.** Over a commutative
-ring `k`, the character `ℤˣ →* kˣ` induced by `ℤ → k` acts on `k` by `u • a`, so its
-one-dimensional representation is the action of `ℤˣ` on `k`. -/
+/-- *The sign character of $`\mathbb{Z}^x` carries the multiplication action of $`\mathbb{Z}^x`.*
+Over a commutative ring {lean}`k`, the character {lean}`ℤˣ →* kˣ` induced by $`\mathbb{Z} \to k`
+acts on {lean}`k` by $`u \cdot a`, so its one-dimensional representation is the action of
+$`\mathbb{Z}^x` on {lean}`k`. -/
 @[simp]
 theorem ofLinearCharacter_unitsMap_intCastRingHom [CommRing k] :
     ofLinearCharacter (Units.map (Int.castRingHom k : ℤ →* k)) = ofDistribMulAction k ℤˣ k := by
   ext u
   simp [ofLinearCharacter_apply, Units.smul_def]
 
-/-- **The trace character of a one-dimensional representation is its multiplicative character.** -/
+/-- *The trace character of a one-dimensional representation is its multiplicative character.* -/
 @[simp]
 theorem char_ofLinearCharacter [CommRing k] [Monoid G] (χ : G →* kˣ) (g : G) :
     (ofLinearCharacter χ).character g = (χ g : k) := by
@@ -202,8 +219,8 @@ theorem char_ofLinearCharacter [CommRing k] [Monoid G] (χ : G →* kˣ) (g : G)
     LinearMap.ext fun x ↦ by simp [mul_comm]
   simp [character, h]
 
-/-- **The characteristic polynomial of a one-dimensional representation.** The element `g` acts
-on the line `k` with characteristic polynomial `X - χ g`. -/
+/-- *The characteristic polynomial of a one-dimensional representation.* The element {lean}`g` acts
+on the line {lean}`k` with characteristic polynomial $`X - \chi g`. -/
 @[simp]
 theorem charpoly_ofLinearCharacter_apply [CommRing k] [Monoid G] (χ : G →* kˣ) (g : G) :
     (ofLinearCharacter χ g).charpoly = Polynomial.X - Polynomial.C (χ g : k) := by
@@ -216,9 +233,9 @@ instance isIrreducible_ofLinearCharacter [Field k] [Monoid G] (χ : G →* kˣ) 
     (ofLinearCharacter (k := k) χ).IsIrreducible :=
   isIrreducible_of_finrank_eq_one _ (Module.finrank_self k)
 
-/-- **An irreducible representation is the line of a linear character `χ` exactly when every `g`
-acts by the scalar `χ g`.** If it does, a nonzero vector spans an equivariant copy of the line `k`,
-and irreducibility makes this copy everything. -/
+/-- *An irreducible representation is the line of a linear character {lean}`χ` exactly when every
+$`g` acts by the scalar $`\chi g`.* If it does, a nonzero vector spans an equivariant copy of the
+line {lean}`k`, and irreducibility makes this copy everything. -/
 theorem IsIrreducible.nonempty_equiv_ofLinearCharacter_iff [Field k] [Monoid G] {V : Type*}
     [AddCommGroup V] [Module k V] {ρ : Representation k G V} (hρ : ρ.IsIrreducible)
     (χ : G →* kˣ) :
@@ -235,10 +252,10 @@ theorem IsIrreducible.nonempty_equiv_ofLinearCharacter_iff [Field k] [Monoid G] 
   have hf : f ≠ 0 := fun h0 ↦ hv (by simpa [f] using DFunLike.congr_fun h0 1)
   exact (IsIrreducible.nonempty_equiv_of_ne_zero f hf).map (·.symm)
 
-/-- **The lines of two linear characters are equivalent exactly when the characters agree.** An
-equivalence of lines is multiplication by its value `f 1` at `1`, which is a unit, so
-equivariance reads `χ g * f 1 = ψ g * f 1` and that unit cancels; conversely equal characters give
-the identity. -/
+/-- *The lines of two linear characters are equivalent exactly when the characters agree.* An
+equivalence of lines is multiplication by its value $`f(1)` at $`1`, which is a unit, so
+equivariance reads $`\chi(g) \cdot f(1) = \psi(g) \cdot f(1)` and that unit cancels; conversely
+equal characters give the identity. -/
 @[simp]
 theorem nonempty_equiv_ofLinearCharacter_iff [CommSemiring k] [Monoid G] (χ ψ : G →* kˣ) :
     Nonempty ((ofLinearCharacter χ).Equiv (ofLinearCharacter ψ)) ↔ χ = ψ := by
@@ -252,25 +269,26 @@ section Stabilizer
 
 variable [CommSemiring k] [Group G]
 
-/-- The stabilizer of `1` in the representation of a linear character `χ` is the kernel of `χ`. -/
+/-- The stabilizer of $`1` in the representation of a linear character {lean}`χ` is the kernel of
+{lean}`χ`. -/
 @[simp]
 theorem stabilizer_ofLinearCharacter_one (χ : G →* kˣ) :
     (ofLinearCharacter χ).stabilizer 1 = χ.ker := by
   ext g
   simp [mem_stabilizer, Units.val_eq_one]
 
-/-- The kernel of a linear character `χ` fixes every vector of its representation. -/
+/-- The kernel of a linear character {lean}`χ` fixes every vector of its representation. -/
 theorem ker_le_stabilizer_ofLinearCharacter (χ : G →* kˣ) (x : k) :
     χ.ker ≤ (ofLinearCharacter χ).stabilizer x := by
   simpa using (ofLinearCharacter χ).le_stabilizer_smul x 1
 
-/-- A subgroup in the kernel of a linear character `χ` fixes every vector of its line. -/
+/-- A subgroup in the kernel of a linear character {lean}`χ` fixes every vector of its line. -/
 theorem mem_invariants_ofLinearCharacter {k : Type u} [CommRing k] (χ : G →* kˣ)
     {U : Subgroup G} (hU : U ≤ χ.ker) (x : k) :
     x ∈ invariants ((ofLinearCharacter χ).comp U.subtype) := fun u ↦
   mem_stabilizer.1 (ker_le_stabilizer_ofLinearCharacter χ x (hU u.property))
 
-/-- A subgroup in the kernel of a linear character `χ` fixes the whole line of `χ`. -/
+/-- A subgroup in the kernel of a linear character {lean}`χ` fixes the whole line of {lean}`χ`. -/
 theorem invariants_ofLinearCharacter_comp_subtype_eq_top {k : Type u} [CommRing k]
     (χ : G →* kˣ) {U : Subgroup G} (hU : U ≤ χ.ker) :
     invariants ((ofLinearCharacter χ).comp U.subtype) = ⊤ :=
@@ -278,10 +296,10 @@ theorem invariants_ofLinearCharacter_comp_subtype_eq_top {k : Type u} [CommRing 
 
 end Stabilizer
 
-/-- **An irreducible representation whose operators commute acts through a linear character.**
-Over an algebraically closed field, Schur's lemma makes each operator `ρ g` of a finite-dimensional
+/-- *An irreducible representation whose operators commute acts through a linear character.* Over an
+algebraically closed field, Schur's lemma makes each operator $`\rho g` of a finite-dimensional
 irreducible representation whose operators commute pairwise a scalar, and these scalars form a
-linear character `χ` with `ρ g = χ g • id`. -/
+linear character $`\chi` with $`\rho g = \chi g \cdot id`. -/
 theorem IsIrreducible.exists_linearCharacter_of_commute [Field k] [IsAlgClosed k] [Group G]
     {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V] (ρ : Representation k G V)
     [hρ : ρ.IsIrreducible] (hcomm : ∀ g h : G, Commute (ρ g) (ρ h)) :
@@ -301,22 +319,22 @@ namespace FDRep
 
 variable {k : Type u} {G : Type v}
 
-/-- **The one-dimensional representation carrying a linear character, as an object of
-`FDRep k G`.** This is the shape induction consumes. -/
+/-- *The one-dimensional representation carrying a linear character, as an object of
+{lean}`FDRep k G`.* This is the shape induction consumes. -/
 noncomputable def ofLinearCharacter [CommRing k] [Monoid G] (χ : G →* kˣ) : FDRep k G :=
   FDRep.of (Representation.ofLinearCharacter χ)
 
-/-- **The bundled one-dimensional representation is the unbundled one, bundled.** This is the
-defining equation of `FDRep.ofLinearCharacter`; with `FDRep.of_ρ'` it recovers the action, so
+/-- *The bundled one-dimensional representation is the unbundled one, bundled.* This is the defining
+equation of {name}`FDRep.ofLinearCharacter`; with {name}`FDRep.of_ρ'` it recovers the action, so
 consumers never need to unfold the definition. -/
 theorem ofLinearCharacter_def [CommRing k] [Monoid G] (χ : G →* kˣ) :
     ofLinearCharacter (k := k) χ = FDRep.of (Representation.ofLinearCharacter χ) :=
   (rfl)
 
-/-- **Restricting a linear character along a homomorphism pulls the character back.** Both sides
-are the line `k` with `s` acting by the scalar `χ (f s)`, so this is an equality of objects, not
-merely an isomorphism; it is what lets conjugation and restriction of a one-dimensional
-representation be computed inside `G →* kˣ`. -/
+/-- *Restricting a linear character along a homomorphism pulls the character back.* Both sides are
+the line {lean}`k` with $`s` acting by the scalar $`\chi(f(s))`, so this is an equality of objects,
+not merely an isomorphism; it is what lets conjugation and restriction of a one-dimensional
+representation be computed inside {lean}`G →* kˣ`. -/
 @[simp]
 theorem actionRes_obj_ofLinearCharacter [CommRing k] [Monoid G] {S : Type*} [Monoid S]
     (f : S →* G) (χ : G →* kˣ) :
@@ -329,13 +347,13 @@ theorem finrank_ofLinearCharacter [CommRing k] [Monoid G] (χ : G →* kˣ) :
     Module.finrank k (ofLinearCharacter (k := k) χ) = 1 :=
   CommSemiring.finrank_self k
 
-/-- **The character of `FDRep.ofLinearCharacter` is the linear character it was built from.** -/
+/-- *The character of {name}`FDRep.ofLinearCharacter` is the linear character it was built from.* -/
 @[simp]
 theorem char_ofLinearCharacter [Field k] [Monoid G] (χ : G →* kˣ) (g : G) :
     (ofLinearCharacter (k := k) χ).character g = (χ g : k) :=
   Representation.char_ofLinearCharacter χ g
 
-/-- **The one-dimensional representation of a linear character is a simple object**, being a
+/-- *The one-dimensional representation of a linear character is a simple object*, being a
 line. -/
 instance simple_ofLinearCharacter [Field k] [Monoid G] (χ : G →* kˣ) :
     Simple (ofLinearCharacter (k := k) χ) :=
@@ -343,10 +361,10 @@ instance simple_ofLinearCharacter [Field k] [Monoid G] (χ : G →* kˣ) :
     Representation.isIrreducible_ofLinearCharacter χ
   FDRep.simple_of_isIrreducible _
 
-/-- **Two one-dimensional representations are isomorphic exactly when their linear characters
-agree.** The underlying linear equivalence of an isomorphism intertwines the two lines, so this is
-`Representation.nonempty_equiv_ofLinearCharacter_iff`; conversely equal characters give literally
-the same object. -/
+/-- *Two one-dimensional representations are isomorphic exactly when their linear characters agree.*
+The underlying linear equivalence of an isomorphism intertwines the two lines, so this is
+{name}`Representation.nonempty_equiv_ofLinearCharacter_iff`; conversely equal characters give
+literally the same object. -/
 @[simp]
 theorem nonempty_iso_ofLinearCharacter_iff [CommRing k] [Monoid G] (χ ψ : G →* kˣ) :
     Nonempty (ofLinearCharacter (k := k) χ ≅ ofLinearCharacter ψ) ↔ χ = ψ := by
@@ -357,9 +375,9 @@ theorem nonempty_iso_ofLinearCharacter_iff [CommRing k] [Monoid G] (χ ψ : G �
   simpa [LinearEquiv.conj_apply] using
     (DFunLike.congr_fun (FDRep.Iso.conj_ρ e g) (isoToLinearEquiv e v)).symm
 
-/-- **An irreducible representation whose operators commute has a linear character.**  Over an
-algebraically closed field, if the operators of an irreducible representation `W` commute
-pairwise, Schur's lemma makes each a scalar, so `W` is a line and its character is the linear
+/-- *An irreducible representation whose operators commute has a linear character.*  Over an
+algebraically closed field, if the operators of an irreducible representation {lean}`W` commute
+pairwise, Schur's lemma makes each a scalar, so {lean}`W` is a line and its character is the linear
 character of those scalars. -/
 theorem exists_character_eq_of_commute [Field k] [IsAlgClosed k] [Group G] (W : FDRep k G)
     [Simple W] (hcomm : ∀ g h : G, Commute (W.ρ g) (W.ρ h)) :

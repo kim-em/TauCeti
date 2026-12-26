@@ -8,30 +8,33 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.TopDegree
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Defect
 import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The type-`D` Koszul defect at the fork
+# The type-$`D` Koszul defect at the fork
 
-For `n ≥ 3`, the left Koszul kernel at the fork of `Dₙ` is the degree-`2n - 4`
+For $`n \ge 3`, the left Koszul kernel at the fork of $`D_n` is the degree-$`2n - 4`
 line whose source is also the fork. The terminal alternating fork word is nonzero
 over every field, including characteristic two, and every arrow leaving the fork
 kills it. The general one-dimensionality theorem for finite-dimensional
 preprojective algebras therefore determines the degree and source of this kernel.
 
 The outgoing-arrow annihilation theorem is supplied by
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.ForkTopPower`.
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.ForkTopPower`.
 The grading and corner membership of the terminal word come from
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.TopDegree`.
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.TopDegree`.
 Products use later-factor-first order.
 
-As in the existing type-`D` word API, signless quotient carriers use
-`SimpleGraph.neighborSetFintypeOfFinite`; imported callers can select this local instance when
+As in the existing type-$`D` word API, signless quotient carriers use
+{name}`SimpleGraph.neighborSetFintypeOfFinite`; imported callers can select this local instance when
 writing representatives. No restriction is placed on the characteristic.
 
 ## Main results
 
-* `TauCeti.finrank_preprojectiveCorner_inf_iInf_ker_D_fork`: the graded left
-  Koszul kernel at the fork is the line in degree `2n - 4` with source the fork.
+* {forward}`TauCeti.finrank_preprojectiveCorner_inf_iInf_ker_D_fork`: the graded left
+  Koszul kernel at the fork is the line in degree $`2n - 4` with source the fork.
 
 ## References
 
@@ -104,8 +107,8 @@ private theorem exists_ne_zero_mem_preprojectiveCorner_D_fork (hn : 3 ≤ n)
       rescale_ofArrow, map_smul, orientationPathAlgebraEquiv_symm_apply,
       mapAlgHom_ofArrow, smul_mul_assoc, harrow, smul_zero]
 
-/-- For every orientation of `Dₙ`, the graded left Koszul kernel at the fork is
-one-dimensional in degree `2n - 4` with source the fork, and vanishes in every other
+/-- For every orientation of $`D_n`, the graded left Koszul kernel at the fork is
+one-dimensional in degree $`2n - 4` with source the fork, and vanishes in every other
 graded corner. -/
 theorem finrank_preprojectiveCorner_inf_iInf_ker_D_fork (hn : 3 ≤ n)
     (o : Orientation DG) (m : ℕ) (i : OrientedQuiver DG o) :

@@ -9,42 +9,50 @@ public import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `D₄` quiver
+# The $`D_4` quiver
 
-The `D₄` quiver has a central vertex and three outer vertices, with one arrow running from each
-outer vertex into the centre. Its underlying graph is the simply-laced Dynkin diagram `D₄`, the
-smallest one that is not of type `A`, which makes it the standard test of the positive-root count
-beyond type `A`.
+The $`D_4` quiver has a central vertex and three outer vertices, with one arrow running from each
+outer vertex into the centre. Its underlying graph is the simply-laced Dynkin diagram $`D_4`, the
+smallest one that is not of type $`A`, which makes it the standard test of the positive-root count
+beyond type $`A`.
 
 This file constructs the quiver and its combinatorics: the centre is a sink and the outer vertices
 are sources, so the quiver is acyclic and its only nontrivial paths are the three arrows. The
-dimension of its path algebra is computed in `TauCeti.RepresentationTheory.Quiver.D4.PathAlgebra`,
-and its Euler and Tits forms, with the twelve positive roots they cut out, in
-`TauCeti.RepresentationTheory.Quiver.D4.EulerForm`.
+dimension of its path algebra is computed in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.D4.PathAlgebra`, and its Euler and Tits forms,
+with the twelve positive roots they cut out, in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.D4.EulerForm`.
 
 ## Main definitions
 
-* `TauCeti.Quiver.D4`: the vertex type, with constructors `center` and `outer`, and a `Quiver`
-  instance whose only arrows are the three `outer i ⟶ center`.
-* `TauCeti.Quiver.D4.vertexEquiv`: the vertices as `Option (Fin 3)`, the centre being `none`.
-* `TauCeti.Quiver.D4.arrow` and `TauCeti.Quiver.D4.arrowPath`: the arrow attached to an outer
-  vertex, and the length-one path it traces.
+* {forward}`TauCeti.Quiver.D4`: the vertex type, with constructors
+  {forward (full := TauCeti.Quiver.D4.center)}`center` and
+  {forward (full := TauCeti.Quiver.D4.outer)}`outer`, and a {name}`Quiver` instance whose only
+  arrows are the three {forward_lean (ns := TauCeti.Quiver.D4)}`outer i ⟶ center`.
+* {forward}`TauCeti.Quiver.D4.vertexEquiv`: the vertices as {lean}`Option (Fin 3)`, the centre being
+  {name}`none`.
+* {forward}`TauCeti.Quiver.D4.arrow` and {forward}`TauCeti.Quiver.D4.arrowPath`: the arrow attached
+  to an outer vertex, and the length-one path it traces.
 
 ## Main results
 
-* `TauCeti.Quiver.D4.isSink_center` and `TauCeti.Quiver.D4.isSource_outer`: the centre is a sink
-  and each outer vertex is a source.
-* `TauCeti.Quiver.D4.isAcyclic`: the quiver is acyclic, since all of its arrows run the same way.
-* `TauCeti.Quiver.D4.instUniquePathOuterCenter`: the only path from an outer vertex to the centre
-  is the arrow there, so the quiver has seven paths in all.
+* {forward}`TauCeti.Quiver.D4.isSink_center` and {forward}`TauCeti.Quiver.D4.isSource_outer`: the
+  centre is a sink and each outer vertex is a source.
+* {forward}`TauCeti.Quiver.D4.isAcyclic`: the quiver is acyclic, since all of its arrows run the
+  same way.
+* {forward}`TauCeti.Quiver.D4.instUniquePathOuterCenter`: the only path from an outer vertex to the
+  centre is the arrow there, so the quiver has seven paths in all.
 
 ## References
 
-The orientation used here is `outer i ⟶ center`, with all three arrows pointing into the central
-sink. For background on Dynkin quivers, see Derksen--Weyman,
-*An Introduction to Quiver Representations*, and Assem--Simson--Skowroński, *Elements of the
+The orientation used here is {forward_lean (ns := TauCeti.Quiver.D4)}`outer i ⟶ center`, with all
+three arrows pointing into the central sink. For background on Dynkin quivers, see Derksen--Weyman,
+_An Introduction to Quiver Representations_, and Assem--Simson--Skowroński, *Elements of the
 Representation Theory of Associative Algebras I*, Ch. II.
 -/
 
@@ -56,19 +64,19 @@ open _root_.Quiver
 
 namespace Quiver
 
-/-- The `D₄` quiver: a central vertex together with three outer vertices, with one arrow from each
-outer vertex into the centre. Its underlying graph is the Dynkin diagram `D₄`. -/
+/-- The $`D_4` quiver: a central vertex together with three outer vertices, with one arrow from each
+outer vertex into the centre. Its underlying graph is the Dynkin diagram $`D_4`. -/
 inductive D4 : Type
   | /-- The central vertex, the head of every arrow. -/ center : D4
-  | /-- The `i`-th outer vertex, the tail of the `i`-th arrow. -/ outer (i : Fin 3) : D4
+  | /-- The {lean}`i`-th outer vertex, the tail of the {lean}`i`-th arrow. -/ outer (i : Fin 3) : D4
   deriving DecidableEq
 
 namespace D4
 
 /-! ### The four vertices -/
 
-/-- The vertices of the `D₄` quiver as `Option (Fin 3)`: the centre is `none`, and the `i`-th outer
-vertex is `some i`. -/
+/-- The vertices of the $`D_4` quiver as {lean}`Option (Fin 3)`: the centre is {name}`none`, and the
+$`i`-th outer vertex is {forward_lean}`some i`. -/
 def vertexEquiv : D4 ≃ Option (Fin 3) where
   toFun
     | .center => none
@@ -101,7 +109,7 @@ theorem card_eq_four : Fintype.card D4 = 4 := by
   rw [Fintype.card_congr vertexEquiv]
   simp
 
-/-- A sum over the vertices of `D₄` splits into the value at the centre and a sum over the three
+/-- A sum over the vertices of $`D_4` splits into the value at the centre and a sum over the three
 outer vertices. -/
 @[simp]
 theorem sum_univ {M : Type*} [AddCommMonoid M] (f : D4 → M) :
@@ -126,7 +134,7 @@ instance : _root_.Quiver.{1} D4 where
     | .outer _, .center => PUnit
     | _, _ => PEmpty
 
-/-- The arrow running from the `i`-th outer vertex into the centre. -/
+/-- The arrow running from the {lean}`i`-th outer vertex into the centre. -/
 def arrow (i : Fin 3) : outer i ⟶ center := PUnit.unit
 
 instance instUniqueHomOuterCenter (i : Fin 3) : Unique (outer i ⟶ center) :=
@@ -146,11 +154,11 @@ theorem isEmpty_hom_from_center (b : D4) : IsEmpty (center ⟶ b) := by
 theorem isEmpty_hom_to_outer (a : D4) (i : Fin 3) : IsEmpty (a ⟶ outer i) := by
   cases a <;> infer_instance
 
-/-- The centre is a sink: every arrow of `D₄` ends there. -/
+/-- The centre is a sink: every arrow of $`D_4` ends there. -/
 theorem isSink_center : IsSink center :=
   (isSink_iff _).mpr isEmpty_hom_from_center
 
-/-- Each outer vertex is a source: every arrow of `D₄` starts at one. -/
+/-- Each outer vertex is a source: every arrow of $`D_4` starts at one. -/
 theorem isSource_outer (i : Fin 3) : IsSource (outer i) :=
   (isSource_iff _).mpr fun a => isEmpty_hom_to_outer a i
 
@@ -170,7 +178,7 @@ theorem path_center_center_eq_nil (p : Path center center) : p = Path.nil :=
 theorem path_outer_outer_eq_nil (i : Fin 3) (p : Path (outer i) (outer i)) : p = Path.nil :=
   (isSource_outer i).path_self_eq_nil p
 
-/-- The `D₄` quiver is acyclic: all of its arrows run into the centre. -/
+/-- The $`D_4` quiver is acyclic: all of its arrows run into the centre. -/
 theorem isAcyclic : Quiver.IsAcyclic D4 :=
   isAcyclic_def.mpr fun a p => by
     cases a
@@ -218,9 +226,9 @@ instance instFintypePath : ∀ a b : D4, Fintype (Path a b)
       if h : i = j then by subst h; exact Unique.fintype
       else @Fintype.ofIsEmpty _ (isEmpty_path_outer_outer h)
 
-/-- The only path between two outer vertices is the trivial one at a single vertex. The other
-three path counts of `D₄` are read off by `simp` from the `Unique` and `IsEmpty` instances
-above. -/
+/-- The only path between two outer vertices is the trivial one at a single vertex. The other three
+path counts of $`D_4` are read off by {tactic}`simp` from the {name}`Unique` and {name}`IsEmpty`
+instances above. -/
 @[simp]
 theorem card_path_outer_outer (i j : Fin 3) :
     Fintype.card (Path (outer i) (outer j)) = if i = j then 1 else 0 := by

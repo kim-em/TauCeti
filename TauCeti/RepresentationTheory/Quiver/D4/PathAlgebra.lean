@@ -7,24 +7,28 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.D4.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The path algebra of the `D₄` quiver
+# The path algebra of the $`D_4` quiver
 
-The `D₄` quiver has seven paths: the four trivial ones and the three arrows. So its path algebra
-has rank seven over any semiring satisfying the strong rank condition. Over a division ring it
-is seven-dimensional. Finite-dimensionality needs nothing specific to this quiver: it is acyclic,
-so `TauCeti.finiteDimensional_pathAlgebra_of_isAcyclic` applies via `TauCeti.Quiver.D4.isAcyclic`.
+The $`D_4` quiver has seven paths: the four trivial ones and the three arrows. So its path algebra
+has rank seven over any semiring satisfying the strong rank condition. Over a division ring it is
+seven-dimensional. Finite-dimensionality needs nothing specific to this quiver: it is acyclic, so
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Acyclic.PathAlgebra")}`TauCeti.finiteDimensional_pathAlgebra_of_isAcyclic`
+applies via {name}`TauCeti.Quiver.D4.isAcyclic`.
 
 ## Main results
 
-* `TauCeti.Quiver.D4.card_totalPath` and `TauCeti.Quiver.D4.finrank_pathAlgebra`: there are seven
-  paths, so the path algebra has rank seven.
+* {forward}`TauCeti.Quiver.D4.card_totalPath` and {forward}`TauCeti.Quiver.D4.finrank_pathAlgebra`:
+  there are seven paths, so the path algebra has rank seven.
 
 ## References
 
-See Derksen--Weyman, *An Introduction to Quiver Representations*, and
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Derksen--Weyman, _An Introduction to Quiver Representations_, and
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. II.
 -/
 
@@ -38,11 +42,11 @@ universe w
 
 namespace Quiver.D4
 
-/-- The `D₄` quiver has seven paths: the four trivial ones and the three arrows. -/
+/-- The $`D_4` quiver has seven paths: the four trivial ones and the three arrows. -/
 theorem card_totalPath : Fintype.card (Quiver.TotalPath D4) = 7 := by
   simp
 
-/-- The path algebra of the `D₄` quiver has rank seven: four trivial paths and three
+/-- The path algebra of the $`D_4` quiver has rank seven: four trivial paths and three
 arrows. -/
 @[simp]
 theorem finrank_pathAlgebra (k : Type w) [Semiring k] [StrongRankCondition k] :

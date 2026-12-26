@@ -8,21 +8,23 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Corner
 
-/-!
-# Corner normal forms for the type-`A` preprojective algebra
+set_option doc.verso true
 
-In the signless preprojective algebra of the path `0 — ⋯ — (n - 1)`, every path from `a` to
-`b` reduces to a valley word: descend to `m`, then climb to `b`. Reading heights from both
+/-!
+# Corner normal forms for the type-$`A` preprojective algebra
+
+In the signless preprojective algebra of the path $`0 - \cdots - (n - 1)`, every path from $`a` to
+$`b` reduces to a valley word: descend to $`m`, then climb to $`b`. Reading heights from both
 ends shows that only
 
 ```
 max 0 (a + b + 1 - n) ≤ m ≤ min a b
 ```
 
-can survive. The corresponding valley classes span the corner `e_b Π e_a`, over every
+can survive. The corresponding valley classes span the corner $`e_b \Pi e_a`, over every
 commutative ring, with no division and no restriction on characteristic. The reduction preserves
 path length. These finite corner spanning families are the spanning half of the normal-form
-basis needed to compute the socles of type-`A` projectives and a Frobenius functional.
+basis needed to compute the socles of type-$`A` projectives and a Frobenius functional.
 Linear independence and nonvanishing of the listed words are not asserted here.
 
 Products use later-factor-first order: the rightmost arrow is traversed first. The signless
@@ -33,10 +35,10 @@ of this bipartite graph, by the existing sign-rescaling comparison.
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective relations.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius property.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius property.
 
-The reduction uses `TauCeti.ladderValley` and the endpoint-height bounds of
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basic`.
+The reduction uses {name}`TauCeti.ladderValley` and the endpoint-height bounds of
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basic`.
 -/
 
 public section
@@ -54,8 +56,9 @@ local notation "Π" => signlessPreprojectiveAlgebra k (DoubledQuiver AG)
 local notation "π" => signlessPreprojectiveMk k (DoubledQuiver AG)
 local notation "e" => fun a : Fin (DynkinType.A n).rank => π (vertexIdempotent k (vertex AG a))
 
-/-- The valley class from `a` to `b` with bottom `m`, projected to the corner `e_b Π e_a`.
-For `m ≤ min a b`, its word descends `a - m` steps and climbs `b - m` steps. -/
+/-- The valley class from {lean}`a` to {lean}`b` with bottom {lean}`m`, projected to the corner
+$`e_b \Pi e_a`. For {lean}`m ≤ min a b`, its word descends $`a - m` steps and climbs $`b - m` steps.
+-/
 noncomputable def signlessPreprojectiveAValley (a b : Fin (DynkinType.A n).rank) (m : ℕ) : Π :=
   e b * ladderValley (fun w => signlessArrow k AG w (w + 1))
     (fun w => signlessArrow k AG (w + 1) w) m (a.val - m) (b.val - m) * e a
@@ -78,7 +81,7 @@ theorem signlessPreprojectiveAValley_mem_cornerSubmodule
   simp only [← mul_assoc, (hid b).eq]
   simp only [mul_assoc, (hid a).eq]
 
-/-- The valley of length zero at `a` is its vertex idempotent. -/
+/-- The valley of length zero at {lean}`a` is its vertex idempotent. -/
 @[simp]
 theorem signlessPreprojectiveAValley_self (a : Fin (DynkinType.A n).rank) :
     signlessPreprojectiveAValley k a a a.val = e a := by
@@ -110,7 +113,7 @@ theorem signlessPreprojectiveMk_A_ofPath_eq_zero_or_valley {a b : Fin (DynkinTyp
     rw [← map_mul, vertexIdempotent_mul_ofPath]
   rw [← hcorner, h, mul_smul_comm, signlessPreprojectiveAValley_def, hs', hr', mul_assoc]
 
-/-- The bounded valley classes span the entire corner `e_b Π e_a` of the signless type-`A`
+/-- The bounded valley classes span the entire corner $`e_b \Pi e_a` of the signless type-$`A`
 preprojective algebra. This is a spanning statement, not a claim of linear independence. -/
 theorem cornerSubmodule_signlessPreprojective_A_eq_span_valley
     (a b : Fin (DynkinType.A n).rank) :

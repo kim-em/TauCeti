@@ -9,21 +9,23 @@ public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Truncation
 import TauCeti.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Admissibility of presentation kernels
 
 An algebra map from a path algebra has admissible kernel if its arrows land in a nilpotent
-two-sided ideal `J` and the images of the vertices and arrows are linearly independent modulo
-`J²`. Nilpotence kills all sufficiently long paths. Independence modulo `J²` ensures that a
+two-sided ideal $`J` and the images of the vertices and arrows are linearly independent modulo
+$`J^2`. Nilpotence kills all sufficiently long paths. Independence modulo $`J^2` ensures that a
 relation cannot involve paths of length zero or one.
 
 These are the two checks needed for presentations of finite-dimensional basic algebras: take
-`J` to be the Jacobson radical and choose arrows lifting a basis of its first radical layer.
+$`J` to be the Jacobson radical and choose arrows lifting a basis of its first radical layer.
 The criterion itself needs neither finite-dimensionality nor surjectivity of the map, and
 allows infinitely many arrows. In particular it can be used before proving surjectivity.
 
 The argument follows Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Chapter II, §3.
+_Elements of the Representation Theory of Associative Algebras I_, Chapter II, §3.
 It uses the short-path basis of the quotient by an arrow-ideal power.
 -/
 
@@ -42,7 +44,8 @@ section Semiring
 
 variable [CommSemiring k] [Semiring A] [Algebra k A]
 
-/-- If every arrow maps into `J`, the `n`th power of the arrow ideal maps into `J^n`. -/
+/-- If every arrow maps into {lean}`J`, the {lean}`n`th power of the arrow ideal maps into $`J^n`.
+-/
 theorem arrowIdeal_pow_le_comap (f : pathAlgebra k Q →ₐ[k] A) (J : Ideal A)
     (harrows : ∀ (i j : Q) (a : i ⟶ j), f (ofArrow a) ∈ J) (n : ℕ) :
     arrowIdeal k Q ^ n ≤ (J ^ n).comap f := by
@@ -54,8 +57,8 @@ end Semiring
 
 variable [CommRing k] [Ring A] [Algebra k A]
 
-/-- If arrows map into `J` and vertices and arrows are independent modulo `J²`, the preimage
-of `J²` is exactly the square of the arrow ideal. Thus the map identifies the first two path
+/-- If arrows map into {lean}`J` and vertices and arrows are independent modulo $`J^2`, the preimage
+of $`J^2` is exactly the square of the arrow ideal. Thus the map identifies the first two path
 layers with their images, without requiring surjectivity. -/
 theorem comap_sq_eq_arrowIdeal_sq (f : pathAlgebra k Q →ₐ[k] A) (J : Ideal A)
     [J.IsTwoSided]

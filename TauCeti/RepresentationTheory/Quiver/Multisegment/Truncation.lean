@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Multisegment.Basic
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Occurrence labels under right truncation
 
-Right truncation deletes singleton occurrences and shortens every other occurrence exactly once.
-The equivalence `TauCeti.Multisegment.truncationOccurrenceEquiv` matches its occurrence labels
-with the nonsingleton occurrences of the original multisegment, retaining repeated intervals.
-It supplies the labels for embeddings of truncated interval blocks into actual operator images.
+Right truncation deletes singleton occurrences and shortens every other occurrence exactly once. The
+equivalence {forward}`TauCeti.Multisegment.truncationOccurrenceEquiv` matches its occurrence labels
+with the nonsingleton occurrences of the original multisegment, retaining repeated intervals. It
+supplies the labels for embeddings of truncated interval blocks into actual operator images.
 
 The interval convention follows Atobe–Kondo–Yasuda, *Local newforms for the general linear groups
 over a non-archimedean local field*, §3.1, pp.14–15.

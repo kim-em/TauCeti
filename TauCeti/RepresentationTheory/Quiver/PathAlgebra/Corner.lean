@@ -8,16 +8,18 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
+set_option doc.verso true
+
 /-!
 # Corners of path-algebra images
 
 Under a surjective algebra homomorphism, a submodule containing the images of every path
-from `a` to `b` contains the corner cut out by the images of their vertex idempotents.
+from $`a` to $`b` contains the corner cut out by the images of their vertex idempotents.
 This turns reductions of individual paths into spanning statements for corners of relation
 quotients. No finiteness assumption on the quiver or its paths is needed.
 
-The argument is extracted from the type-`A` corner construction in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm`.
+The argument is extracted from the type-$`A` corner construction in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm`.
 -/
 
 public section
@@ -31,8 +33,8 @@ universe u v w z
 variable {k : Type u} [CommSemiring k] {Q : Type v} [Quiver.{w} Q]
   {A : Type z} [Semiring A] [Algebra k A]
 
-/-- A submodule containing all path images from `a` to `b` contains the corresponding corner
-of any surjective image of the path algebra. -/
+/-- A submodule containing all path images from {lean}`a` to {lean}`b` contains the corresponding
+corner of any surjective image of the path algebra. -/
 theorem cornerSubmodule_le_of_ofPath_mem (φ : pathAlgebra k Q →ₙₐ[k] A)
     (hφ : Function.Surjective φ) (a b : Q) (M : Submodule k A)
     (hp : ∀ p : Path a b, φ (ofPath ⟨a, b, p⟩) ∈ M) :

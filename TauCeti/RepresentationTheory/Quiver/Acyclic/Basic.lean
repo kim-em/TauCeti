@@ -10,6 +10,9 @@ public import Mathlib.Data.List.Nodup
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 import TauCeti.Combinatorics.Quiver.Reachable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic quivers
@@ -23,18 +26,20 @@ representations. It is distinct from acyclicity of the underlying undirected gra
 
 ## Main definitions
 
-* `TauCeti.Quiver.IsAcyclic`: every closed path in the quiver is trivial.
+* {forward}`TauCeti.Quiver.IsAcyclic`: every closed path in the quiver is trivial.
 
 ## Main statements
 
-* `TauCeti.Quiver.IsAcyclic.eq_of_paths`: vertices joined by paths in both directions are equal.
-* `TauCeti.Quiver.IsAcyclic.vertices_nodup`: paths in an acyclic quiver visit no vertex twice.
-* `Prefunctor.isAcyclic_of_codomain`: a quiver admitting a prefunctor to an acyclic quiver is
-  acyclic.
-* `Quiver.Path.lt_of_forall_hom_lt`: a function on the vertices that decreases strictly along
-  every arrow decreases strictly along every path of positive length.
-* `TauCeti.Quiver.isAcyclic_of_forall_hom_lt`: a quiver with a function on its vertices that
-  decreases strictly along every arrow is acyclic.
+* {forward}`TauCeti.Quiver.IsAcyclic.eq_of_paths`: vertices joined by paths in both directions are
+  equal.
+* {forward}`TauCeti.Quiver.IsAcyclic.vertices_nodup`: paths in an acyclic quiver visit no vertex
+  twice.
+* {forward}`Prefunctor.isAcyclic_of_codomain`: a quiver admitting a prefunctor to an acyclic quiver
+  is acyclic.
+* {forward}`Quiver.Path.lt_of_forall_hom_lt`: a function on the vertices that decreases strictly
+  along every arrow decreases strictly along every path of positive length.
+* {forward}`TauCeti.Quiver.isAcyclic_of_forall_hom_lt`: a quiver with a function on its vertices
+  that decreases strictly along every arrow is acyclic.
 -/
 
 public section

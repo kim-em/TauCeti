@@ -8,19 +8,22 @@ module
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raw balancing for numerical modular data
 
-`TauCeti.NumericalModularData.RawBalancing` is the inverse-twist balancing identity of numerical
-modular data in the raw convention of Ng–Rowell–Wen, Proposition II.1(10): the two external twists
-appear directly and the summation-index twist is inverted. It is the single raw balancing
-predicate of the library; an admissibility predicate for numerical modular data should state its
-balancing item through it.
+{forward}`TauCeti.NumericalModularData.RawBalancing` is the inverse-twist balancing identity of
+numerical modular data in the raw convention of Ng–Rowell–Wen, Proposition II.1(10): the two
+external twists appear directly and the summation-index twist is inverted. It is the single raw
+balancing predicate of the library; an admissibility predicate for numerical modular data should
+state its balancing item through it.
 
 ## References
 
-* S.-H. Ng, E. C. Rowell, X.-G. Wen, *Classification of modular data up to rank 12*,
+* S.-H. Ng, E. C. Rowell, X.-G. Wen, _Classification of modular data up to rank 12_,
   [arXiv:2308.09670v2](https://arxiv.org/abs/2308.09670v2), Proposition II.1(10).
 -/
 
@@ -38,7 +41,7 @@ def RawBalancing (S : ι → ι → ℂ) (twists : ι → ℂ) (dimensions : ι 
   ∀ i j, S i j = twists i * twists j *
     ∑ k, (fusion i j k : ℂ) * (twists k)⁻¹ * (dimensions k : ℂ)
 
-/-- Unfolding `RawBalancing` into its defining identity. -/
+/-- Unfolding {name}`RawBalancing` into its defining identity. -/
 theorem rawBalancing_iff {S : ι → ι → ℂ} {twists : ι → ℂ} {dimensions : ι → ℝ}
     {fusion : ι → ι → ι → ℕ} :
     RawBalancing S twists dimensions fusion ↔ ∀ i j, S i j = twists i * twists j *

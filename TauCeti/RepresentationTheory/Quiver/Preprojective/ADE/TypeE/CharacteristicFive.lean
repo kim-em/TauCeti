@@ -9,49 +9,53 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Necklace
 import TauCeti.RepresentationTheory.Quiver.Preprojective.CyclicQuotient
 import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.GraphGrading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A degree-ten cyclic class of the `E₈` preprojective algebra in characteristic five
+# A degree-ten cyclic class of the $`E_8` preprojective algebra in characteristic five
 
-In the Bourbaki labelling of `E₈` (`TauCeti.zigzagE8Graph`), the node `3` is the branch node;
-write `y` for the backtrack `3 → 2 → 3` into the arm `2, 0` and `z` for the backtrack
-`3 → 4 → 3` into the long arm `4, 5, 6, 7`. The closed walk `y z⁴`, listed latest vertex first
-as `[3, 2, 3, 4, 3, 4, 3, 4, 3, 4, 3]`, has path degree ten. In characteristic five it is not a
-sum of commutators in the signless preprojective algebra `Π⁺(E₈)`, so its class in the cyclic
-quotient `Π⁺(E₈) / [Π⁺(E₈), Π⁺(E₈)]` is nonzero. Through the bipartite sign rescaling the same
-holds in the additive preprojective algebra of every orientation of `E₈`.
+In the Bourbaki labelling of $`E_8` ({name}`TauCeti.zigzagE8Graph`), the node $`3` is the branch
+node; write $`y` for the backtrack $`3 \to 2 \to 3` into the arm $`2, 0` and $`z` for the backtrack
+$`3 \to 4 \to 3` into the long arm $`4, 5, 6, 7`. The closed walk $`y z^4`, listed latest vertex
+first as $`[3, 2, 3, 4, 3, 4, 3, 4, 3, 4, 3]`, has path degree ten. In characteristic five it is not
+a sum of commutators in the signless preprojective algebra $`\Pi^+(E_8)`, so its class in the cyclic
+quotient $`\Pi^+(E_8) / [\Pi^+(E_8), \Pi^+(E_8)]` is nonzero. Through the bipartite sign rescaling
+the same holds in the additive preprojective algebra of every orientation of $`E_8`.
 
-Five is the bad characteristic special to `E₈`: by
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.CyclicQuotient`, the cyclic quotient
-of `Π⁺(E₈)` is concentrated in degree zero as soon as `2`, `3` and `5` are units, and this
-file shows that the hypothesis on `5` cannot be dropped. Characteristic two is treated in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.BadCharacteristic`. In Liu and
-Wang's comparison, the degree-ten piece of the cyclic quotient is the Hochschild cohomology
-`HH^{2,8}` of the two-dimensional Ginzburg algebra, the space controlling the corresponding
-`A∞` deformations of the zigzag algebra of `E₈`. No Hochschild comparison or nonformality
+Five is the bad characteristic special to $`E_8`: by
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.CyclicQuotient`, the
+cyclic quotient of $`\Pi^+(E_8)` is concentrated in degree zero as soon as $`2`, $`3` and $`5` are
+units, and this file shows that the hypothesis on $`5` cannot be dropped. Characteristic two is
+treated in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.BadCharacteristic`. In
+Liu and Wang's comparison, the degree-ten piece of the cyclic quotient is the Hochschild cohomology
+$`HH^{2,8}` of the two-dimensional Ginzburg algebra, the space controlling the corresponding
+$`A_\infty` deformations of the zigzag algebra of $`E_8`. No Hochschild comparison or nonformality
 statement is proved here.
 
 ## The argument
 
-Positive-degree elements of the finite-dimensional algebra `Π⁺(E₈)` are nilpotent, so traces
-of matrix representations cannot detect them. Instead the class is detected by a necklace
-functional, `TauCeti.signlessNecklaceFunctional`: a weight on the cyclic words of closed walks
-of length ten which satisfies the signless necklace relations `∑_{w ∼ v} W (v w L) = 0` for every
-closed walk `L` of length eight at every vertex `v`. Such weights, taken up to their values on
-necklaces that are not closed walks of `E₈`, correspond to the linear functionals on the degree-ten
-piece of the cyclic quotient. The weight used here was found by solving these
-linear relations over `ZMod 5` by computer; it is supported on `84` necklaces and takes the value
-one on the necklace of `y z⁴`. It is recorded below by integer representatives, indexed by a
-numerical code of the necklace, and its relations, one for each closed walk of length eight, are
-verified modulo five by a single kernel computation over an explicit enumeration of the walks.
+Positive-degree elements of the finite-dimensional algebra $`\Pi^+(E_8)` are nilpotent, so traces of
+matrix representations cannot detect them. Instead the class is detected by a necklace functional,
+{name}`TauCeti.signlessNecklaceFunctional`: a weight on the cyclic words of closed walks of length
+ten which satisfies the signless necklace relations $`\sum_{w \sim v} W(v w L) = 0` for every closed
+walk $`L` of length eight at every vertex $`v`. Such weights, taken up to their values on necklaces
+that are not closed walks of $`E_8`, correspond to the linear functionals on the degree-ten piece of
+the cyclic quotient. The weight used here was found by solving these linear relations over
+{lean}`ZMod 5` by computer; it is supported on $`84` necklaces and takes the value one on the
+necklace of $`y z^4`. It is recorded below by integer representatives, indexed by a numerical code
+of the necklace, and its relations, one for each closed walk of length eight, are verified modulo
+five by a single kernel computation over an explicit enumeration of the walks.
 
 ## Main results
 
-* `TauCeti.signlessWord_E8_cyclicWord_notMem_commutatorSubmodule` and
-  `TauCeti.mkQ_signlessWord_E8_cyclicWord_ne_zero`: when `5 = 0`, it is not a sum of
-  commutators in `Π⁺(E₈)`, and its class in the cyclic quotient is nonzero.
-* `TauCeti.exists_mem_preprojectiveGrade_E8_ten_notMem_commutatorSubmodule`: when `5 = 0`,
-  the preprojective algebra of every orientation of `E₈` has a degree-ten element which is not
+* {forward}`TauCeti.signlessWord_E8_cyclicWord_notMem_commutatorSubmodule` and
+  {forward}`TauCeti.mkQ_signlessWord_E8_cyclicWord_ne_zero`: when $`5 = 0`, it is not a sum of
+  commutators in $`\Pi^+(E_8)`, and its class in the cyclic quotient is nonzero.
+* {forward}`TauCeti.exists_mem_preprojectiveGrade_E8_ten_notMem_commutatorSubmodule`: when $`5 = 0`,
+  the preprojective algebra of every orientation of $`E_8` has a degree-ten element which is not
   a sum of commutators.
 
 ## References
@@ -59,8 +63,8 @@ verified modulo five by a single kernel computation over an explicit enumeration
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, https://arxiv.org/abs/math/0609006, for the cyclic quotient of a Dynkin
   preprojective algebra in positive characteristic.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
-  https://arxiv.org/abs/2301.06757, Theorem 1.1, for the bad characteristics of `E₈` and the
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
+  https://arxiv.org/abs/2301.06757, Theorem 1.1, for the bad characteristics of $`E_8` and the
   role of the cyclic quotient in the deformation theory of zigzag algebras.
 -/
 
@@ -72,9 +76,9 @@ open _root_.Quiver PathAlgebra DoubledQuiver
 
 attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
-/-! ### Walks of the `E₈` graph -/
+/-! ### Walks of the $`E_8` graph -/
 
-/-- The neighbours of each vertex of the Bourbaki-labelled `E₈` graph, in increasing order. -/
+/-- The neighbours of each vertex of the Bourbaki-labelled $`E_8` graph, in increasing order. -/
 private def e8Neighbors (v : Fin 8) : List (Fin 8) :=
   ![[2], [3], [0, 3], [1, 2, 4], [3, 5], [4, 6], [5, 7], [6]] v
 
@@ -88,14 +92,15 @@ private theorem nodup_e8Neighbors (v : Fin 8) : (e8Neighbors v).Nodup := by
   revert v
   decide
 
-/-- The walks with `n` steps from `v` in the `E₈` graph, each listed from `v`. These are plain
-lists rather than the walks of `SimpleGraph.finsetWalkLength`, so that the kernel can evaluate
-the check `e8ListWeight_relations` below without deduplicating finite sets of walks. -/
+/-- The walks with $`n` steps from $`v` in the $`E_8` graph, each listed from $`v`. These are plain
+lists rather than the walks of {name}`SimpleGraph.finsetWalkLength`, so that the kernel can evaluate
+the check {forward}`TauCeti.e8ListWeight_relations` below without deduplicating finite sets of
+walks. -/
 private def e8Walks : ℕ → Fin 8 → List (List (Fin 8))
   | 0, v => [[v]]
   | n + 1, v => (e8Neighbors v).flatMap fun w => (e8Walks n w).map (v :: ·)
 
-/-- Every walk with `n` steps from `v` is enumerated by `e8Walks n v`. -/
+/-- Every walk with {lean}`n` steps from {lean}`v` is enumerated by {lean}`e8Walks n v`. -/
 private theorem mem_e8Walks (n : ℕ) (v : Fin 8) (l : List (Fin 8)) (hl : l.length = n + 1)
     (hv : l.head? = some v) (hc : l.IsChain zigzagE8Graph.Adj) : l ∈ e8Walks n v := by
   induction n generalizing v l with
@@ -123,7 +128,7 @@ private def e8Code (l : List (Fin 8)) : ℕ :=
 private def e8Key (l : List (Fin 8)) : ℕ :=
   (l.cyclicPermutations.map e8Code).foldr max 0
 
-/-- The integer representatives, in `[-2, 2]`, of the nonzero values modulo five of the
+/-- The integer representatives, in $`[-2, 2]`, of the nonzero values modulo five of the
 degree-ten necklace weight, indexed by the keys of their necklaces. -/
 private def e8Table : List (ℕ × ℤ) :=
   [(442867865, -2), (443127449, 2), (590152907, 2), (590164691, -2), (590165195, -2),
@@ -145,7 +150,7 @@ private def e8Table : List (ℕ × ℤ) :=
    (903230181, 1), (903230693, -1), (1051825966, -1), (1051830062, 1)]
 
 /-- The degree-ten necklace weight on lists of vertices: zero off length ten, and otherwise read
-from `e8Table` by the key of the necklace. -/
+from {name}`e8Table` by the key of the necklace. -/
 private def e8ListWeight (l : List (Fin 8)) : ℤ :=
   if l.length = 10 then (e8Table.lookup (e8Key l)).getD 0 else 0
 
@@ -164,7 +169,7 @@ private theorem e8ListWeight_relations : ((List.finRange 8).all fun v => (e8Walk
 
 variable (k : Type*) [CommRing k]
 
-/-- The degree-ten necklace weight of `E₈`, with values in `k`. -/
+/-- The degree-ten necklace weight of $`E_8`, with values in {lean}`k`. -/
 private def e8Weight : Cycle (Fin 8) → k :=
   Quotient.lift (fun l => (e8ListWeight l : k)) fun _ _ h =>
     congrArg _ (e8ListWeight_eq_of_isRotated h)
@@ -212,8 +217,8 @@ private theorem isSignlessNecklaceWeight_e8Weight (h5 : (5 : k) = 0) :
 local notation "Q" => DoubledQuiver zigzagE8Graph
 local notation "Π" => signlessPreprojectiveAlgebra k Q
 
-/-- **In characteristic five, the closed walk `y z⁴` of degree ten is not a sum of commutators**
-in the signless preprojective algebra of `E₈`. -/
+/-- *In characteristic five, the closed walk $`y z^4` of degree ten is not a sum of commutators*
+in the signless preprojective algebra of $`E_8`. -/
 theorem signlessWord_E8_cyclicWord_notMem_commutatorSubmodule [Nontrivial k] (h5 : (5 : k) = 0) :
     signlessWord k zigzagE8Graph [3, 2, 3, 4, 3, 4, 3, 4, 3, 4, 3] ∉ commutatorSubmodule k Π := by
   intro h
@@ -226,8 +231,8 @@ theorem signlessWord_E8_cyclicWord_notMem_commutatorSubmodule [Nontrivial k] (h5
     hw, Int.cast_one] at h₀
   exact one_ne_zero h₀
 
-/-- In characteristic five, the class of the closed walk `y z⁴` in the cyclic quotient of the
-signless preprojective algebra of `E₈` is nonzero. -/
+/-- In characteristic five, the class of the closed walk $`y z^4` in the cyclic quotient of the
+signless preprojective algebra of $`E_8` is nonzero. -/
 theorem mkQ_signlessWord_E8_cyclicWord_ne_zero [Nontrivial k] (h5 : (5 : k) = 0) :
     (commutatorSubmodule k Π).mkQ (signlessWord k zigzagE8Graph [3, 2, 3, 4, 3, 4, 3, 4, 3, 4, 3])
       ≠ 0 := by
@@ -235,8 +240,8 @@ theorem mkQ_signlessWord_E8_cyclicWord_ne_zero [Nontrivial k] (h5 : (5 : k) = 0)
   exact signlessWord_E8_cyclicWord_notMem_commutatorSubmodule k h5
     ((Submodule.Quotient.mk_eq_zero _).mp h)
 
-/-- **In characteristic five, the preprojective algebra of every orientation of `E₈` has a
-degree-ten element which is not a sum of commutators.** -/
+/-- *In characteristic five, the preprojective algebra of every orientation of $`E_8` has a
+degree-ten element which is not a sum of commutators.* -/
 theorem exists_mem_preprojectiveGrade_E8_ten_notMem_commutatorSubmodule [Nontrivial k]
     (h5 : (5 : k) = 0) (o : Orientation zigzagE8Graph) :
     ∃ z : preprojectiveAlgebra k (OrientedQuiver zigzagE8Graph o),

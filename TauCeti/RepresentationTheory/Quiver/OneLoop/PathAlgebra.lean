@@ -9,24 +9,28 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.Polynomial.Basic
 public import TauCeti.RepresentationTheory.Quiver.OneLoop.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path algebra of the one-loop quiver
 
-This file identifies the path algebra of the quiver `TauCeti.Quiver.OneLoop` with one vertex and
-one loop with the additive monoid algebra on `ℕ`, equivalently the polynomial algebra in one
-variable. It also shows that this path algebra is not a finite module over any nontrivial
+This file identifies the path algebra of the quiver {name}`TauCeti.Quiver.OneLoop` with one vertex
+and one loop with the additive monoid algebra on $`\mathbb{N}`, equivalently the polynomial algebra
+in one variable. It also shows that this path algebra is not a finite module over any nontrivial
 semiring; over a division ring, it is infinite-dimensional.
 
 ## Main declarations
 
-* `TauCeti.PathAlgebra.oneLoopRingEquiv`: over any semiring, its path algebra is
-  `AddMonoidAlgebra k ℕ`.
-* `TauCeti.PathAlgebra.oneLoopAlgEquiv`: over a commutative semiring, this is an algebra
+* {forward}`TauCeti.PathAlgebra.oneLoopRingEquiv`: over any semiring, its path algebra is
+  {lean}`∀ (k : Type) [Semiring k], AddMonoidAlgebra k ℕ = AddMonoidAlgebra k ℕ`.
+* {forward}`TauCeti.PathAlgebra.oneLoopAlgEquiv`: over a commutative semiring, this is an algebra
   equivalence sending a path to the monomial of degree its length
-  (`TauCeti.PathAlgebra.oneLoopAlgEquiv_single`, `TauCeti.PathAlgebra.oneLoopAlgEquiv_ofPath`).
-* `TauCeti.not_module_finite_pathAlgebra_oneLoop`: the one-loop path algebra is not a finite
-  module.
+  ({forward}`TauCeti.PathAlgebra.oneLoopAlgEquiv_single`,
+  {forward}`TauCeti.PathAlgebra.oneLoopAlgEquiv_ofPath`).
+* {forward}`TauCeti.not_module_finite_pathAlgebra_oneLoop`: the one-loop path algebra is not a
+  finite module.
 -/
 
 public section
@@ -67,7 +71,7 @@ private theorem oneLoopLinearEquiv_map_mul (f g : pathAlgebra k Quiver.OneLoop) 
       obtain ⟨⟨⟩, ⟨⟩, q⟩ := y
       simp [oneLoopLinearEquiv_single, _root_.Quiver.Path.length_comp, Nat.add_comm]
 
-/-- Over any semiring, the one-loop path algebra is the additive monoid algebra on `ℕ`. -/
+/-- Over any semiring, the one-loop path algebra is the additive monoid algebra on $`\mathbb{N}`. -/
 noncomputable def oneLoopRingEquiv :
     pathAlgebra k Quiver.OneLoop ≃+* AddMonoidAlgebra k ℕ where
   __ := (oneLoopLinearEquiv k).toAddEquiv
@@ -92,7 +96,7 @@ end Semiring
 variable (k : Type w) [CommSemiring k]
 
 /-- The path algebra of the quiver with one vertex and one loop is the additive monoid algebra on
-`ℕ` (equivalently, the polynomial algebra in one variable). -/
+$`\mathbb{N}` (equivalently, the polynomial algebra in one variable). -/
 noncomputable def oneLoopAlgEquiv :
     pathAlgebra k Quiver.OneLoop ≃ₐ[k] AddMonoidAlgebra k ℕ :=
   .ofCommutes (oneLoopRingEquiv k) fun r => by
@@ -100,20 +104,20 @@ noncomputable def oneLoopAlgEquiv :
     exact ((oneLoopLinearEquiv k).map_smul r 1).trans
       (congrArg (r • ·) (map_one (oneLoopRingEquiv k)))
 
-/-- The underlying ring equivalence of `oneLoopAlgEquiv` is `oneLoopRingEquiv`. -/
+/-- The underlying ring equivalence of {name}`oneLoopAlgEquiv` is {name}`oneLoopRingEquiv`. -/
 @[simp]
 theorem oneLoopAlgEquiv_toRingEquiv :
     (oneLoopAlgEquiv k).toRingEquiv = oneLoopRingEquiv k := (rfl)
 
-/-- The isomorphism `oneLoopAlgEquiv` sends a path with coefficient `c` to the monomial of degree
-its length with coefficient `c`. -/
+/-- The isomorphism {name}`oneLoopAlgEquiv` sends a path with coefficient {lean}`c` to the monomial
+of degree its length with coefficient {lean}`c`. -/
 @[simp]
 theorem oneLoopAlgEquiv_single (x : Quiver.TotalPath Quiver.OneLoop) (c : k) :
     oneLoopAlgEquiv k (single x c) = AddMonoidAlgebra.single x.2.2.length c :=
   oneLoopRingEquiv_single k x c
 
 open Polynomial in
-/-- A basis path on the one-loop quiver maps to the power of `X` given by its length. -/
+/-- A basis path on the one-loop quiver maps to the power of {name}`X` given by its length. -/
 @[simp]
 theorem oneLoopAlgEquiv_ofPath (p : Quiver.TotalPath Quiver.OneLoop) :
     oneLoopAlgEquiv k (ofPath p) = (X : k[X]) ^ p.2.2.length := by

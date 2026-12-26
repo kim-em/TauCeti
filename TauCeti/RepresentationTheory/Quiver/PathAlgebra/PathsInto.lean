@@ -10,34 +10,40 @@ public import TauCeti.Combinatorics.Quiver.BoundedPaths
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Corner
 public import TauCeti.RepresentationTheory.Quiver.LastArrow
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths ending at a vertex
 
-For a quiver `R`, `pathsInto k n j` is the span in its path algebra of paths of length `n`
-ending at `j`. This file describes the span through the path-length grading and the vertex
-idempotent, proves its multiplication and last-arrow decomposition, and counts its dimension.
-The last-arrow decomposition is unique: `∑_{b : i ⟶ j} b f_b` determines each `eᵢ f_b`. These
-results apply to path algebras independently of any relations.
+For a quiver $`R`, {forward}`TauCeti.PathAlgebra.pathsInto` applied to $`k`, $`n` and $`j` is the
+span in its path algebra of paths of length $`n` ending at $`j`. This file describes the span
+through the path-length grading and the vertex idempotent, proves its multiplication and last-arrow
+decomposition, and counts its dimension. The last-arrow decomposition is unique:
+$`\sum_{b : i \longrightarrow j} b f_b` determines each $`e_i f_b`. These results apply to path
+algebras independently of any relations.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.pathsInto`: the span of paths of length `n` ending at `j`.
-* `TauCeti.PathAlgebra.mem_pathsInto_iff`: the span is the degree-`n` part of the corner at `j`.
-* `TauCeti.PathAlgebra.pathsBetween`: the degree-`n` part of the corner cut out by two vertices.
-* `TauCeti.PathAlgebra.mem_pathsBetween_iff`: membership in that degree-`n` corner.
-* `TauCeti.PathAlgebra.finrank_pathsBetween`: the dimension of that corner is the number of
+* {forward}`TauCeti.PathAlgebra.pathsInto`: the span of paths of length $`n` ending at $`j`.
+* {forward}`TauCeti.PathAlgebra.mem_pathsInto_iff`: the span is the degree-$`n` part of the corner
+  at $`j`.
+* {forward}`TauCeti.PathAlgebra.pathsBetween`: the degree-$`n` part of the corner cut out by two
+  vertices.
+* {forward}`TauCeti.PathAlgebra.mem_pathsBetween_iff`: membership in that degree-$`n` corner.
+* {forward}`TauCeti.PathAlgebra.finrank_pathsBetween`: the dimension of that corner is the number of
   paths of the prescribed length between the vertices.
-* `TauCeti.PathAlgebra.pathBetweenSuccEquiv`: a path of length `n + 1` is a path of length `n`
-  followed by a last arrow.
-* `TauCeti.PathAlgebra.card_pathBetween_zero` and
-  `TauCeti.PathAlgebra.card_pathBetween_mul_card_arrow_eq`: the last-arrow recursion for the
-  number of paths of a given length between two vertices.
-* `TauCeti.PathAlgebra.mul_mem_pathsInto`: multiplication adds path lengths.
-* `TauCeti.PathAlgebra.exists_eq_sum_ofArrow_mul` and
-  `TauCeti.PathAlgebra.sum_ofArrow_mul_eq_zero_iff`: existence and uniqueness of the last-arrow
-  decomposition.
-* `TauCeti.PathAlgebra.finrank_pathsInto`: its dimension is the number of paths into `j`.
+* {forward}`TauCeti.PathAlgebra.pathBetweenSuccEquiv`: a path of length $`n + 1` is a path of length
+  $`n` followed by a last arrow.
+* {forward}`TauCeti.PathAlgebra.card_pathBetween_zero` and
+  {forward}`TauCeti.PathAlgebra.card_pathBetween_mul_card_arrow_eq`: the last-arrow recursion for
+  the number of paths of a given length between two vertices.
+* {forward}`TauCeti.PathAlgebra.mul_mem_pathsInto`: multiplication adds path lengths.
+* {forward}`TauCeti.PathAlgebra.exists_eq_sum_ofArrow_mul` and
+  {forward}`TauCeti.PathAlgebra.sum_ofArrow_mul_eq_zero_iff`: existence and uniqueness of the
+  last-arrow decomposition.
+* {forward}`TauCeti.PathAlgebra.finrank_pathsInto`: its dimension is the number of paths into $`j`.
 -/
 
 public section
@@ -52,11 +58,11 @@ namespace PathAlgebra
 
 variable {R : Type u} [Quiver.{v} R]
 
-/-- The paths of length `n` ending at `j`, recorded together with their source. -/
+/-- The paths of length {lean}`n` ending at {lean}`j`, recorded together with their source. -/
 abbrev PathInto (R : Type u) [Quiver.{v} R] (n : ℕ) (j : R) : Type _ :=
   {p : Σ s : R, Path s j // p.2.length = n}
 
-/-- The paths of length `n` from `i` to `j`. -/
+/-- The paths of length {lean}`n` from {lean}`i` to {lean}`j`. -/
 abbrev PathBetween (R : Type u) [Quiver.{v} R] (n : ℕ) (i j : R) : Type _ :=
   {p : Path i j // p.length = n}
 
@@ -99,10 +105,10 @@ theorem card_pathBetween_zero [DecidableEq R] (i j : R) :
   · have : IsEmpty (PathBetween R 0 i j) := ⟨fun p => h (Path.eq_of_length_zero p.val p.property)⟩
     exact Nat.card_of_isEmpty
 
-/-- **The last-arrow decomposition of paths of length `n + 1`.** Appending an arrow `l ⟶ j` to a
-path of length `n` from `i` to `l` gives every path of length `n + 1` from `i` to `j`, uniquely.
-This is `TauCeti.pathLastArrowEquiv` restricted to paths of length `n + 1`, where the trivial path
-does not occur. -/
+/-- *The last-arrow decomposition of paths of length $`n + 1`.* Appending an arrow
+$`l \longrightarrow j` to a path of length {lean}`n` from {lean}`i` to $`l` gives every path of
+length $`n + 1` from {lean}`i` to {lean}`j`, uniquely. This is {name}`TauCeti.pathLastArrowEquiv`
+restricted to paths of length $`n + 1`, where the trivial path does not occur. -/
 noncomputable def pathBetweenSuccEquiv (n : ℕ) (i j : R) :
     (Σ l : R, PathBetween R n i l × (l ⟶ j)) ≃ PathBetween R (n + 1) i j :=
   Equiv.ofBijective (fun x => ⟨x.2.1.val.cons x.2.2, by simp [x.2.1.property]⟩) <| by
@@ -124,16 +130,16 @@ noncomputable def pathBetweenSuccEquiv (n : ℕ) (i j : R) :
           Nat.add_right_cancel_iff] at hp
         exact ⟨⟨l, ⟨q, hp⟩, b⟩, Subtype.ext (pathLastArrowEquiv_symm_inr l q b).symm⟩
 
-/-- Appending an arrow to a path of length `n` from `i` to `l` is the path of length `n + 1`
-recorded by `TauCeti.PathAlgebra.pathBetweenSuccEquiv`. -/
+/-- Appending an arrow to a path of length {lean}`n` from {lean}`i` to $`l` is the path of length
+$`n + 1` recorded by {name}`TauCeti.PathAlgebra.pathBetweenSuccEquiv`. -/
 @[simp]
 theorem pathBetweenSuccEquiv_apply (n : ℕ) (i j : R)
     (x : Σ l : R, PathBetween R n i l × (l ⟶ j)) :
     (pathBetweenSuccEquiv n i j x).val = x.2.1.val.cons x.2.2 :=
   (rfl)
 
-/-- Every path of length `n + 1` from `i` to `j` is a unique path of length `n` from `i` to some
-`l`, followed by an arrow `l ⟶ j`. -/
+/-- Every path of length $`n + 1` from {lean}`i` to {lean}`j` is a unique path of length {lean}`n`
+from {lean}`i` to some $`l`, followed by an arrow $`l \longrightarrow j`. -/
 theorem card_pathBetween_mul_card_arrow_eq [Fintype R] [∀ a b : R, Finite (a ⟶ b)]
     (n : ℕ) (i j : R) :
     ∑ l : R, Nat.card (PathBetween R n i l) * Nat.card (l ⟶ j) =
@@ -141,7 +147,8 @@ theorem card_pathBetween_mul_card_arrow_eq [Fintype R] [∀ a b : R, Finite (a �
   rw [← Nat.card_congr (pathBetweenSuccEquiv n i j), Nat.card_sigma]
   exact Finset.sum_congr rfl fun l _ => (Nat.card_prod _ _).symm
 
-/-- The paths of length `n` into `j` are the paths of length `n` from each source vertex. -/
+/-- The paths of length {lean}`n` into {lean}`j` are the paths of length {lean}`n` from each source
+vertex. -/
 private theorem card_pathInto_eq_sum [Fintype R] [∀ a b : R, Finite (a ⟶ b)] (n : ℕ) (j : R) :
     Nat.card (PathInto R n j) = ∑ s : R, Nat.card (PathBetween R n s j) := by
   rw [← Nat.card_sigma]
@@ -149,7 +156,8 @@ private theorem card_pathInto_eq_sum [Fintype R] [∀ a b : R, Finite (a ⟶ b)]
     { toFun := fun p => ⟨p.val.1, p.val.2, p.property⟩
       invFun := fun x => ⟨⟨x.1, x.2.val⟩, x.2.property⟩ }
 
-/-- Every path of length `n + 1` into `j` has a unique last arrow and a length-`n` prefix. -/
+/-- Every path of length $`n + 1` into {lean}`j` has a unique last arrow and a length-{lean}`n`
+prefix. -/
 theorem card_arrow_mul_card_pathInto_eq [Fintype R] [∀ a b : R, Fintype (a ⟶ b)]
     (n : ℕ) (j : R) :
     ∑ i : R, Fintype.card (i ⟶ j) * Nat.card (PathInto R n i) =
@@ -165,19 +173,20 @@ section Semiring
 
 variable [CommSemiring k]
 
-/-- The span of the paths of length `n` ending at `j`: the degree-`n` part of the left corner
-`e_j kR` (`TauCeti.PathAlgebra.mem_pathsInto_iff`). -/
+/-- The span of the paths of length {lean}`n` ending at {lean}`j`: the degree-{lean}`n` part of the
+left corner $`e_j kR` ({forward}`TauCeti.PathAlgebra.mem_pathsInto_iff`). -/
 noncomputable def pathsInto (n : ℕ) (j : R) : Submodule k (pathAlgebra k R) :=
   Submodule.span k
     (Set.range fun p : PathInto R n j => (ofPath ⟨p.val.1, j, p.val.2⟩ : pathAlgebra k R))
 
-/-- The span of paths of length `n` from `i` to `j`: the degree-`n` part of the corner
-`e_j kR e_i`. -/
+/-- The span of paths of length {lean}`n` from {lean}`i` to {lean}`j`: the degree-{lean}`n` part of
+the corner $`e_j kR e_i`. -/
 noncomputable def pathsBetween (n : ℕ) (i j : R) : Submodule k (pathAlgebra k R) :=
   Submodule.span k
     (Set.range fun p : PathBetween R n i j => (ofPath ⟨i, j, p.val⟩ : pathAlgebra k R))
 
-/-- The paths of length `n` from `i` to `j` span `pathsBetween k n i j`, by definition. -/
+/-- The paths of length {lean}`n` from {lean}`i` to {lean}`j` span {lean}`pathsBetween k n i j`, by
+definition. -/
 theorem pathsBetween_def (n : ℕ) (i j : R) :
     pathsBetween k n i j = Submodule.span k
       (Set.range fun p : PathBetween R n i j => (ofPath ⟨i, j, p.val⟩ : pathAlgebra k R)) :=
@@ -185,17 +194,19 @@ theorem pathsBetween_def (n : ℕ) (i j : R) :
 
 variable {k}
 
-/-- A path ending at `j` lies in the span of the paths of its length into `j`. -/
+/-- A path ending at {lean}`j` lies in the span of the paths of its length into {lean}`j`. -/
 theorem ofPath_mem_pathsInto {s j : R} (p : Path s j) :
     (ofPath ⟨s, j, p⟩ : pathAlgebra k R) ∈ pathsInto k p.length j :=
   Submodule.subset_span ⟨⟨⟨s, p⟩, rfl⟩, rfl⟩
 
-/-- A path of length `n` ending at `j` lies in the span of the paths of length `n` into `j`. -/
+/-- A path of length {lean}`n` ending at {lean}`j` lies in the span of the paths of length {lean}`n`
+into {lean}`j`. -/
 theorem ofPath_mem_pathsInto_of_length {s j : R} {n : ℕ} (p : Path s j)
     (hp : p.length = n) : (ofPath ⟨s, j, p⟩ : pathAlgebra k R) ∈ pathsInto k n j :=
   hp ▸ ofPath_mem_pathsInto p
 
-/-- The paths of length `n` into `j` span a subspace of the degree-`n` part of the path algebra. -/
+/-- The paths of length {lean}`n` into {lean}`j` span a subspace of the degree-{lean}`n` part of the
+path algebra. -/
 theorem pathsInto_le_grade (n : ℕ) (j : R) : pathsInto k n j ≤ grade k R n := by
   refine Submodule.span_le.2 ?_
   rintro _ ⟨⟨⟨s, p⟩, hp⟩, rfl⟩
@@ -212,7 +223,7 @@ theorem vertexIdempotent_mul_of_mem_pathsInto {n : ℕ} {j : R} {x : pathAlgebra
   | add y z _ _ hy hz => rw [mul_add, hy, hz]
   | smul c y _ hy => rw [mul_smul_comm, hy]
 
-/-- Projecting a homogeneous element to the corner at `j` gives a path span into `j`. -/
+/-- Projecting a homogeneous element to the corner at {lean}`j` gives a path span into {lean}`j`. -/
 theorem vertexIdempotent_mul_mem_pathsInto {n : ℕ} (j : R) {x : pathAlgebra k R}
     (hx : x ∈ grade k R n) : vertexIdempotent k j * x ∈ pathsInto k n j := by
   rw [grade_eq_span_range] at hx
@@ -229,16 +240,16 @@ theorem vertexIdempotent_mul_mem_pathsInto {n : ℕ} (j : R) {x : pathAlgebra k 
   | add y z _ _ hy hz => rw [mul_add]; exact add_mem hy hz
   | smul c y _ hy => rw [mul_smul_comm]; exact Submodule.smul_mem _ c hy
 
-/-- **The span of the paths of length `n` into `j` is the degree-`n` part of the corner
-`e_j kR`.** -/
+/-- *The span of the paths of length {lean}`n` into {lean}`j` is the degree-{lean}`n` part of the
+corner $`e_j kR`.* -/
 @[simp]
 theorem mem_pathsInto_iff {n : ℕ} {j : R} {x : pathAlgebra k R} :
     x ∈ pathsInto k n j ↔ x ∈ grade k R n ∧ vertexIdempotent k j * x = x :=
   ⟨fun hx => ⟨pathsInto_le_grade n j hx, vertexIdempotent_mul_of_mem_pathsInto hx⟩,
     fun ⟨hx, hjx⟩ => hjx ▸ vertexIdempotent_mul_mem_pathsInto j hx⟩
 
-/-- **The paths of length `n` from `i` to `j` span the degree-`n` part of the corner
-`e_j kR e_i`.** -/
+/-- *The paths of length {lean}`n` from {lean}`i` to {lean}`j` span the degree-{lean}`n` part of the
+corner $`e_j kR e_i`.* -/
 @[simp]
 theorem mem_pathsBetween_iff {n : ℕ} {i j : R} {x : pathAlgebra k R} :
     x ∈ pathsBetween k n i j ↔
@@ -279,7 +290,7 @@ theorem mem_pathsBetween_iff {n : ℕ} {i j : R} {x : pathAlgebra k R} :
     | smul r x _ hx =>
         simpa only [mul_smul_comm, smul_mul_assoc] using Submodule.smul_mem _ r hx
 
-/-- **The paths of fixed length between two vertices form the corresponding graded corner.** -/
+/-- *The paths of fixed length between two vertices form the corresponding graded corner.* -/
 theorem pathsBetween_eq_cornerSubmodule_inf_grade (n : ℕ) (i j : R) :
     pathsBetween k n i j =
       cornerSubmodule k (vertexIdempotent k j) (vertexIdempotent k i) ⊓ grade k R n := by
@@ -287,8 +298,9 @@ theorem pathsBetween_eq_cornerSubmodule_inf_grade (n : ℕ) (i j : R) :
   rw [mem_pathsBetween_iff, Submodule.mem_inf, mem_cornerSubmodule_iff k
     (vertexIdempotent_mul_self (k := k) j) (vertexIdempotent_mul_self (k := k) i), and_comm]
 
-/-- The product of an element of `pathsInto k a i` and one of `pathsInto k c j` lies in
-`pathsInto k (c + a) i`: the paths of the right factor are followed by those of the left one. -/
+/-- The product of an element of {lean}`pathsInto k a i` and one of {lean}`pathsInto k c j` lies in
+{lean}`pathsInto k (c + a) i`: the paths of the right factor are followed by those of the left one.
+-/
 theorem mul_mem_pathsInto {a c : ℕ} {i j : R} {x y : pathAlgebra k R}
     (hx : x ∈ pathsInto k a i) (hy : y ∈ pathsInto k c j) : x * y ∈ pathsInto k (c + a) i := by
   induction hx using Submodule.span_induction with
@@ -310,9 +322,9 @@ theorem mul_mem_pathsInto {a c : ℕ} {i j : R} {x y : pathAlgebra k R}
   | add x z _ _ hx hz => rw [add_mul]; exact add_mem hx hz
   | smul r x _ hx => rw [smul_mul_assoc]; exact Submodule.smul_mem _ r hx
 
-/-- **Last-arrow decomposition.** An element of the span of the paths of length `n + 1` into `j`
-is a sum, over the arrows `b : i ⟶ j`, of `b` times an element of the span of the paths of length
-`n` into `i`. -/
+/-- *Last-arrow decomposition.* An element of the span of the paths of length $`n + 1` into
+{lean}`j` is a sum, over the arrows $`b : i \longrightarrow j`, of $`b` times an element of the span
+of the paths of length {lean}`n` into $`i`. -/
 theorem exists_eq_sum_ofArrow_mul [Fintype R] {n : ℕ} {j : R}
     [∀ i : R, Fintype (i ⟶ j)]
     {x : pathAlgebra k R} (hx : x ∈ pathsInto k (n + 1) j) :
@@ -354,7 +366,7 @@ theorem exists_eq_sum_ofArrow_mul [Fintype R] {n : ℕ} {j : R}
     refine ⟨c • z, fun i b => Submodule.smul_mem _ c (hz i b), ?_⟩
     simp only [Pi.smul_apply, mul_smul_comm, Finset.smul_sum]
 
-/-- An element of the arrow ideal, projected to the corner ending at `v`, is a sum of
+/-- An element of the arrow ideal, projected to the corner ending at {lean}`v`, is a sum of
 incoming arrows times elements ending at their sources. -/
 theorem exists_eq_sum_ofArrow_mul_of_mem_arrowIdeal [Fintype R]
     (v : R) [∀ i : R, Fintype (i ⟶ v)] {f : pathAlgebra k R}
@@ -391,10 +403,10 @@ theorem exists_eq_sum_ofArrow_mul_of_mem_arrowIdeal [Fintype R]
     refine ⟨c • z, fun i b => by simp [hz], ?_⟩
     simp only [mul_smul_comm, heq, Pi.smul_apply, Finset.smul_sum]
 
-/-- **Uniqueness of the last-arrow decomposition.** A sum `∑_{b : i ⟶ j} b f_b` vanishes exactly
-when each `f_b` is killed by the vertex idempotent at the source of `b`: the paths `q` followed by
-distinct arrows `b` into `j` are distinct basis paths. Only the part `eᵢ f_b` of `f_b` on paths
-ending at `i` contributes to `b f_b`. -/
+/-- *Uniqueness of the last-arrow decomposition.* A sum $`\sum_{b : i \longrightarrow j} b f_b`
+vanishes exactly when each $`f_b` is killed by the vertex idempotent at the source of $`b`: the
+paths $`q` followed by distinct arrows $`b` into {lean}`j` are distinct basis paths. Only the part
+$`e_i f_b` of $`f_b` on paths ending at $`i` contributes to $`b f_b`. -/
 theorem sum_ofArrow_mul_eq_zero_iff [Fintype R] [∀ a b : R, Fintype (a ⟶ b)] {j : R}
     {f : (i : R) → (i ⟶ j) → pathAlgebra k R} :
     ∑ i, ∑ b : i ⟶ j, ofArrow b * f i b = 0 ↔ ∀ i b, vertexIdempotent k i * f i b = 0 := by
@@ -435,8 +447,8 @@ instance finiteDimensional_pathsInto [Finite R] [∀ a b : R, Finite (a ⟶ b)] 
     (j : R) : FiniteDimensional k (pathsInto k n j) :=
   FiniteDimensional.span_of_finite k (Set.finite_range _)
 
-/-- The dimension of the span of the paths of length `n` into `j` is the number of such paths:
-distinct paths are linearly independent in the path algebra. -/
+/-- The dimension of the span of the paths of length {lean}`n` into {lean}`j` is the number of such
+paths: distinct paths are linearly independent in the path algebra. -/
 theorem finrank_pathsInto (n : ℕ) (j : R) :
     Module.finrank k (pathsInto k n j) =
       Nat.card {p : Σ s : R, Path s j // p.2.length = n} := by
@@ -450,8 +462,8 @@ instance finiteDimensional_pathsBetween (n : ℕ) (i j : R) [Finite (PathBetween
     FiniteDimensional k (pathsBetween k n i j) :=
   FiniteDimensional.span_of_finite k (Set.finite_range _)
 
-/-- The dimension of the length-`n` corner from `i` to `j` is the number of length-`n` paths
-from `i` to `j`. -/
+/-- The dimension of the length-{lean}`n` corner from {lean}`i` to {lean}`j` is the number of
+length-{lean}`n` paths from {lean}`i` to {lean}`j`. -/
 theorem finrank_pathsBetween (n : ℕ) (i j : R) :
     Module.finrank k (pathsBetween k n i j) = Nat.card (PathBetween R n i j) := by
   have hli : LinearIndependent k

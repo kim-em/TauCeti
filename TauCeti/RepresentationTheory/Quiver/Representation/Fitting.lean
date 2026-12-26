@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 public import TauCeti.CategoryTheory.Adjunction.Additive
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 import TauCeti.CategoryTheory.Functor.RingEquivEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting's lemma for quiver representations
@@ -24,17 +27,17 @@ infinite-dimensional, and the field need not be algebraically closed.
 
 ## Main results
 
-* `TauCeti.QuiverRep.isNilpotent_or_isIso`: Fitting's dichotomy for an endomorphism.
-* `TauCeti.QuiverRep.indecomposable_iff_isLocalRing_end`: a pointwise finite-dimensional
+* {forward}`TauCeti.QuiverRep.isNilpotent_or_isIso`: Fitting's dichotomy for an endomorphism.
+* {forward}`TauCeti.QuiverRep.indecomposable_iff_isLocalRing_end`: a pointwise finite-dimensional
   representation is indecomposable exactly when its endomorphism ring is local.
-* `TauCeti.QuiverRep.isNilpotent_iff_not_isIso`: the non-isomorphisms of an indecomposable
+* {forward}`TauCeti.QuiverRep.isNilpotent_iff_not_isIso`: the non-isomorphisms of an indecomposable
   representation are precisely the nilpotent endomorphisms.
 
 ## References
 
 I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
 Algebras*, Vol. 1, Section I.4. The module-level Fitting theorem is in
-`TauCeti.RingTheory.KrullSchmidt.Indecomposable`.
+{module}`TauCeti.RingTheory.KrullSchmidt.Indecomposable`.
 -/
 
 public section

@@ -9,51 +9,55 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Projective.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedSimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix of a path algebra
 
-Let `Q` be a finite acyclic quiver, so that its path algebra `kQ` is finite-dimensional, and give
-`kQ` its path-length grading. The degree-zero piece is spanned by the vertex idempotents `eᵢ`,
-so the graded vertex projectives `kQ eᵢ` form a basis of `K₀^gr(proj kQ)` over `ℤ[q,q⁻¹]`
-(`TauCeti.gradedIdempotentProjectiveBasis`), just as the graded vertex simples form a basis of
-`G₀^gr(mod kQ)`.
+Let $`Q` be a finite acyclic quiver, so that its path algebra $`kQ` is finite-dimensional, and give
+$`kQ` its path-length grading. The degree-zero piece is spanned by the vertex idempotents $`e_i`, so
+the graded vertex projectives $`\operatorname{kQ}(e_i)` form a basis of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)` over $`\mathbb{Z}[q,q^{-1}]`
+({name}`TauCeti.gradedIdempotentProjectiveBasis`), just as the graded vertex simples form a basis of
+$`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)`.
 
-In these two bases the graded Cartan matrix is the path-counting matrix: the coefficient of `qⁿ`
-in its `(i, j)` entry is the number of paths of length `n` from `j` to `i`, and there are no
-negative powers of `q`. Rows are indexed by simples and columns by projectives, following the
+In these two bases the graded Cartan matrix is the path-counting matrix: the coefficient of $`q^n`
+in its $`(i, j)` entry is the number of paths of length $`n` from $`j` to $`i`, and there are no
+negative powers of $`q`. Rows are indexed by simples and columns by projectives, following the
 left-module convention for Cartan matrices.
 
-Counting paths by their last arrow turns this into a closed formula. If the `(i, j)` entry of `A`
-counts arrows `i ⟶ j`, then the graded Cartan matrix is `(1 - q Aᵀ)⁻¹`. Applying `q ↦ q⁻¹`
-entrywise and transposing, its conjugate transpose inverts `1 - q⁻¹ A`, the matrix of the graded
-Ringel form; this is the input for identifying the q-Euler matrix of the graded vertex simples
-with the inverse conjugate-transposed graded Cartan matrix.
+Counting paths by their last arrow turns this into a closed formula. If the $`(i, j)` entry of $`A`
+counts arrows $`i \longrightarrow j`, then the graded Cartan matrix is $`(1 - q A^T)^{-1}`. Applying
+$`q \mapsto q^{-1}` entrywise and transposing, its conjugate transpose inverts $`1 - q^{-1} A`, the
+matrix of the graded Ringel form; this is the input for identifying the q-Euler matrix of the graded
+vertex simples with the inverse conjugate-transposed graded Cartan matrix.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.gradedVertexProjectiveClassBasis`: the basis `[kQ eᵢ]` of
-  `K₀^gr(proj kQ)`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexProjectiveClassBasis`: the basis
+  $`[\operatorname{kQ}(e_i)]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis`: the
-  coefficient of `qⁿ` in the `(i, j)` entry of the graded Cartan matrix is the number of
-  length-`n` paths `j ⟶ i`.
-* `TauCeti.PathAlgebra.coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis_of_neg`:
+* {forward}`TauCeti.PathAlgebra.coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis`: the
+  coefficient of $`q^n` in the $`(i, j)` entry of the graded Cartan matrix is the number of
+  length-$`n` paths $`j \longrightarrow i`.
+* {forward}`TauCeti.PathAlgebra.coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis_of_neg`:
   negative-degree coefficients vanish.
-* `TauCeti.PathAlgebra.one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one` and
-  `TauCeti.PathAlgebra.gradedCartanMatrix_eq_inv_one_sub_T_smul_transpose`: the graded Cartan
-  matrix is `(1 - q Aᵀ)⁻¹`.
-* `TauCeti.PathAlgebra.gradedCartanMatrix_map_invert_transpose_mul_one_sub_T_neg_smul_eq_one`:
-  its conjugate transpose inverts `1 - q⁻¹ A`.
+* {forward}`TauCeti.PathAlgebra.one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one` and
+  {forward}`TauCeti.PathAlgebra.gradedCartanMatrix_eq_inv_one_sub_T_smul_transpose`: the graded
+  Cartan matrix is $`(1 - q A^T)^{-1}`.
+* {forward}`TauCeti.PathAlgebra.gradedCartanMatrix_map_invert_transpose_mul_one_sub_T_neg_smul_eq_one`:
+  its conjugate transpose inverts $`1 - q^{-1} A`.
 
 ## References
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Section 3, for the Cartan matrix of a path algebra.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the graded
-  Cartan matrix over `ℤ[q,q⁻¹]`.
+  Cartan matrix over $`\mathbb{Z}[q,q^{-1}]`.
 -/
 
 public section
@@ -73,8 +77,9 @@ section Finite
 
 variable [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The vertex-projective basis of `K₀^gr(proj kQ)`** over `ℤ[q,q⁻¹]`, for a finite acyclic
-quiver: its vector at `i` is the class `[kQ eᵢ]` of the graded vertex projective. -/
+/-- *The vertex-projective basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)`* over
+$`\mathbb{Z}[q,q^{-1}]`, for a finite acyclic quiver: its vector at $`i` is the class
+$`[\operatorname{kQ}(e_i)]` of the graded vertex projective. -/
 def gradedVertexProjectiveClassBasis :
     Module.Basis Q (LaurentPolynomial ℤ)
       (LaurentK0.{max u v w}
@@ -86,8 +91,8 @@ def gradedVertexProjectiveClassBasis :
     (fun _ => integerGrade_eq_bot_of_neg k Q)
     (integerGrade_zero_eq_span_range_vertexIdempotent k Q).le vertexIdempotent_ne_zero
 
-/-- The basis vector of `TauCeti.PathAlgebra.gradedVertexProjectiveClassBasis` at `i` is the
-class `[kQ eᵢ]`. -/
+/-- The basis vector of {name}`TauCeti.PathAlgebra.gradedVertexProjectiveClassBasis` at {lean}`i` is
+the class $`[\operatorname{kQ}(e_i)]`. -/
 @[simp]
 theorem gradedVertexProjectiveClassBasis_apply (i : Q) :
     gradedVertexProjectiveClassBasis k Q i = gradedVertexProjectiveClass k Q i := by
@@ -104,9 +109,9 @@ section Fintype
 
 variable [Fintype Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The graded Cartan matrix of a path algebra counts paths by length.** In the bases of graded
-vertex projectives and graded vertex simples, the coefficient of `qⁿ` in the `(i, j)` entry is
-the number of paths of length `n` from `j` to `i`. -/
+/-- *The graded Cartan matrix of a path algebra counts paths by length.* In the bases of graded
+vertex projectives and graded vertex simples, the coefficient of $`q^n` in the $`(i, j)` entry is
+the number of paths of length {lean}`n` from {lean}`j` to {lean}`i`. -/
 theorem coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis (i j : Q) (n : ℕ) :
     (gradedCartanMatrix (integerGrade k Q) (gradedVertexProjectiveClassBasis k Q)
         (gradedVertexSimpleClassBasis k Q) i j).coeff n =
@@ -114,7 +119,7 @@ theorem coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis (i j : Q) (n :
   rw [gradedCartanMatrix_apply, gradedVertexSimpleClassBasis_repr_apply,
     gradedVertexProjectiveClassBasis_apply, coeff_gradedCartanMap_gradedVertexProjectiveClass]
 
-/-- The entries of the graded Cartan matrix of a path algebra have no negative powers of `q`. -/
+/-- The entries of the graded Cartan matrix of a path algebra have no negative powers of $`q`. -/
 theorem coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis_of_neg (i j : Q)
     (d : ℤ) (hd : d < 0) :
     (gradedCartanMatrix (integerGrade k Q) (gradedVertexProjectiveClassBasis k Q)
@@ -123,11 +128,12 @@ theorem coeff_gradedCartanMatrix_gradedVertexProjectiveClassBasis_of_neg (i j : 
     gradedVertexProjectiveClassBasis_apply,
     coeff_gradedCartanMap_gradedVertexProjectiveClass_of_neg k Q i j d hd]
 
-/-- **The graded Cartan matrix of a path algebra inverts `1 - q Aᵀ`**, where the `(i, j)` entry
-of `A` counts arrows `i ⟶ j`, in the bases of graded vertex projectives and graded vertex
-simples. On coefficients of `qⁿ` this is the last-arrow recursion for path counts: the paths of
-length `n + 1` from `j` to `i` are the paths of length `n` from `j` to some `l` followed by an
-arrow `l ⟶ i`, and the only path of length zero is the trivial path. -/
+/-- *The graded Cartan matrix of a path algebra inverts $`1 - q A^T`*, where the $`(i, j)` entry of
+$`A` counts arrows $`i \longrightarrow j`, in the bases of graded vertex projectives and graded
+vertex simples. On coefficients of $`q^n` this is the last-arrow recursion for path counts: the
+paths of length $`n + 1` from $`j` to $`i` are the paths of length $`n` from $`j` to some $`l`
+followed by an arrow $`l \longrightarrow i`, and the only path of length zero is the trivial path.
+-/
 theorem one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one [DecidableEq Q] :
     (1 - (T 1 : LaurentPolynomial ℤ) •
         (Matrix.of fun i j : Q => (Nat.card (i ⟶ j) : LaurentPolynomial ℤ))ᵀ) *
@@ -170,9 +176,9 @@ theorem one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one [DecidableEq Q] :
       have hm : (m : ℤ) + 1 ≠ 0 := by omega
       split_ifs <;> simp [hm]
 
-/-- **The graded Cartan matrix of a path algebra is `(1 - q Aᵀ)⁻¹`**, where the `(i, j)` entry
-of `A` counts arrows `i ⟶ j`, in the bases of graded vertex projectives and graded vertex
-simples. -/
+/-- *The graded Cartan matrix of a path algebra is $`(1 - q A^T)^{-1}`*, where the $`(i, j)` entry
+of $`A` counts arrows $`i \longrightarrow j`, in the bases of graded vertex projectives and graded
+vertex simples. -/
 theorem gradedCartanMatrix_eq_inv_one_sub_T_smul_transpose [DecidableEq Q] :
     gradedCartanMatrix (integerGrade k Q) (gradedVertexProjectiveClassBasis k Q)
         (gradedVertexSimpleClassBasis k Q) =
@@ -180,11 +186,12 @@ theorem gradedCartanMatrix_eq_inv_one_sub_T_smul_transpose [DecidableEq Q] :
         (Matrix.of fun i j : Q => (Nat.card (i ⟶ j) : LaurentPolynomial ℤ))ᵀ)⁻¹ :=
   (Matrix.inv_eq_right_inv (one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one k Q)).symm
 
-/-- **The conjugate-transposed graded Cartan matrix of a path algebra inverts `1 - q⁻¹ A`**,
-where the `(i, j)` entry of `A` counts arrows `i ⟶ j`. This is the conjugate transpose of
-`TauCeti.PathAlgebra.one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one`. The matrix
-`1 - q⁻¹ A` is the graded Ringel matrix, the q-Euler matrix of the graded vertex simples
-(`TauCeti.PathAlgebra.gradedExtEulerForm_basis`). -/
+/-- *The conjugate-transposed graded Cartan matrix of a path algebra inverts $`1 - q^{-1} A`*, where
+the $`(i, j)` entry of $`A` counts arrows $`i \longrightarrow j`. This is the conjugate transpose of
+{name}`TauCeti.PathAlgebra.one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one`. The matrix
+$`1 - q^{-1} A` is the graded Ringel matrix, the q-Euler matrix of the graded vertex simples
+({name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedExtEuler.Pairing")}`TauCeti.PathAlgebra.gradedExtEulerForm_basis`).
+-/
 theorem gradedCartanMatrix_map_invert_transpose_mul_one_sub_T_neg_smul_eq_one [DecidableEq Q] :
     ((gradedCartanMatrix (integerGrade k Q) (gradedVertexProjectiveClassBasis k Q)
         (gradedVertexSimpleClassBasis k Q)).map (invert (R := ℤ)))ᵀ *

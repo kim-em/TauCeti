@@ -18,91 +18,99 @@ import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.GraphGrading
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.RingTheory.Ideal.Span
 import TauCeti.RepresentationTheory.Quiver.Preprojective.Cycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-degree cyclic quotients of preprojective algebras
 
-For a finite quiver `Q` over a commutative ring `k`, the cyclic quotient `Π / [Π, Π]` of the
-preprojective algebra inherits a grading from path length. This file assembles the type-by-type
-results for `Aₙ`, `Dₙ`, `E₆`, `E₇`, and `E₈`, the bad-characteristic cyclic classes in types `D`
-and `E`, the affine-tree cyclic classes, and the cycle matrix representation into the complete
-positive-degree cyclic quotient dichotomy for connected finite simple graphs.
+For a finite quiver $`Q` over a commutative ring $`k`, the cyclic quotient $`\Pi / [\Pi, \Pi]` of
+the preprojective algebra inherits a grading from path length. This file assembles the type-by-type
+results for $`A_n`, $`D_n`, $`E_6`, $`E_7`, and $`E_8`, the bad-characteristic cyclic classes in
+types $`D` and $`E`, the affine-tree cyclic classes, and the cycle matrix representation into the
+complete positive-degree cyclic quotient dichotomy for connected finite simple graphs.
 
-Over a nontrivial commutative ring `k`, for a connected finite simple graph `G`, the graded piece
-of degree `d` of the cyclic quotient `Π⁺(G) / [Π⁺(G), Π⁺(G)]` vanishes for all `d ≥ 3`
-(equivalently, for all `d > 0`) if and only if `G` is isomorphic to the diagram of a valid
-simply-laced Dynkin type `t` whose bad primes (`TauCeti.IsBadPrime`) are all invertible in `k`.
-The same characterization holds for the additive preprojective algebra `Π_k(OrientedQuiver G o)` of
-every orientation `o` of `G`. Over a field `k`, invertibility of every bad prime of `t` is
-equivalent to `¬ IsBadPrime t (ringChar k)` (`TauCeti.forall_isBadPrime_isUnit_iff`).
+Over a nontrivial commutative ring $`k`, for a connected finite simple graph $`G`, the graded piece
+of degree $`d` of the cyclic quotient $`\Pi^+(G) / [\Pi^+(G), \Pi^+(G)]` vanishes for all $`d \ge 3`
+(equivalently, for all $`d > 0`) if and only if $`G` is isomorphic to the diagram of a valid
+simply-laced Dynkin type $`t` whose bad primes ({forward}`TauCeti.IsBadPrime`) are all invertible in
+$`k`. The same characterization holds for the additive preprojective algebra
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` of every orientation $`o` of $`G`. Over a field $`k`,
+invertibility of every bad prime of $`t` is equivalent to
+$`\neg \operatorname{IsBadPrime}(t, \operatorname{ringChar}(k))`
+({forward}`TauCeti.forall_isBadPrime_isUnit_iff`).
 
-The threshold `d ≥ 3` is singled out alongside `d > 0` because in zigzag deformation theory,
-path degree `d = q + 2 ≥ 3` of the cyclic quotient feeds the Hochschild cohomology group
-`HH^{2, q}` of the 2-Calabi--Yau Ginzburg dg algebra for `q > 0`, governing intrinsic formality of
+The threshold $`d \ge 3` is singled out alongside $`d > 0` because in zigzag deformation theory,
+path degree $`d = q + 2 \ge 3` of the cyclic quotient feeds the Hochschild cohomology group
+$`HH^{2, q}` of the 2-Calabi--Yau Ginzburg dg algebra for $`q > 0`, governing intrinsic formality of
 the corresponding zigzag algebra.
 
 ## Bad primes of preprojective cyclic quotients
 
-For a valid Dynkin type `t`, `TauCeti.IsBadPrime t p` records the primes `p` at which the
-positive-degree cyclic quotient of the preprojective algebra of `diagramGraph t.cartanMatrix` fails
-to vanish:
+For a valid Dynkin type $`t`, {forward_lean}`TauCeti.IsBadPrime t p` records the primes $`p` at
+which the positive-degree cyclic quotient of the preprojective algebra of
+$`\operatorname{diagramGraph}(\operatorname{cartanMatrix}(t))` fails to vanish:
 
-* `p = 2` for `Dₙ` (`n ≥ 4`), `E₆`, `E₇`, `E₈`;
-* `p = 3` for `E₆`, `E₇`, `E₈`;
-* `p = 5` for `E₈`;
-* none for `Aₙ` (nor for `Bₙ`, `Cₙ`, `F₄`, `G₂`, whose unweighted `diagramGraph`s are path graphs of
-  type `A`).
+* $`p = 2` for $`D_n` ($`n \ge 4`), $`E_6`, $`E_7`, $`E_8`;
+* $`p = 3` for $`E_6`, $`E_7`, $`E_8`;
+* $`p = 5` for $`E_8`;
+* none for $`A_n` (nor for $`B_n`, $`C_n`, $`F_4`, $`G_2`, whose unweighted
+  {forward_lean (ns := TauCeti.IsBadPrime)}`diagramGraph`s are path graphs of type $`A`).
 
-On valid simply-laced Dynkin types (`A`, `D`, `E`), these coincide with the bad primes of the root
-system (`TauCeti.isBadPrime_iff_dynkinType_isBadPrime_of_isSimplyLaced`) and with the bad
-characteristics in Schedler, Theorem 13.1.1, Etingof--Eu, and Liu--Wang, Theorem 1.1. Because
-`diagramGraph` forgets bond multiplicities, the root-system bad primes of the multiply-laced types
-(`Bₙ`, `Cₙ`, `F₄`, `G₂`) do not obstruct the unweighted preprojective algebra here, so
-`TauCeti.IsBadPrime` is defined in this preprojective module rather than on root systems.
+On valid simply-laced Dynkin types ($`A`, $`D`, $`E`), these coincide with the bad primes of the
+root system ({forward}`TauCeti.isBadPrime_iff_dynkinType_isBadPrime_of_isSimplyLaced`) and with the
+bad characteristics in Schedler, Theorem 13.1.1, Etingof--Eu, and Liu--Wang, Theorem 1.1. Because
+{forward_lean (ns := TauCeti.IsBadPrime)}`diagramGraph` forgets bond multiplicities, the root-system
+bad primes of the multiply-laced types ($`B_n`, $`C_n`, $`F_4`, $`G_2`) do not obstruct the
+unweighted preprojective algebra here, so {forward}`TauCeti.IsBadPrime` is defined in this
+preprojective module rather than on root systems.
 
 ## Main definitions and results
 
-* `TauCeti.IsBadPrime`: the bad primes of `t : DynkinType` for the unweighted preprojective cyclic
-  quotient, `TauCeti.isBadPrime_iff_dynkinType_isBadPrime_of_isSimplyLaced`, and
-  `TauCeti.forall_isBadPrime_isUnit_iff` relating invertibility of bad primes over a field `k` to
-  `¬ IsBadPrime t (ringChar k)`.
-* `TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso`,
-  `TauCeti.preprojectiveGrade_le_commutatorSubmodule_of_iso`, and
-  `TauCeti.finrank_cyclicQuotient_preprojectiveAlgebra_of_iso`: when every bad prime of `t` is a
-  unit in `k`, every positive-degree piece of the signless or oriented preprojective algebra of a
-  graph isomorphic to `diagramGraph t.cartanMatrix` lies in the commutator submodule, the signless
-  commutator submodule equals the augmentation kernel, and both cyclic quotients have dimension
-  `t.rank`.
-* `TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime`,
-  `TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime`, and their
-  non-unit generalizations
-  `exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit`
-  and `exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit`:
-  when `t` is valid and a bad prime `p` of `t` is not a unit in a commutative ring `k` (or
-  `(p : k) = 0` in a nontrivial one), a nonzero cyclic class appears in path degree `4`, `6`,
-  or `10`.
-* `exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_exists_dynkinType_iso`:
-  every connected finite non-Dynkin graph has a nonzero signless cyclic class of degree at
-  least `3`.
-* `TauCeti.forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff`,
-  `TauCeti.forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff`,
-  `TauCeti.forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing`, and
-  `TauCeti.forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing`: **the complete
-  positive-degree cyclic quotient dichotomy for connected finite simple graphs over a nontrivial
-  commutative ring**.
-* `TauCeti.forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_field`,
-  `TauCeti.forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_field`,
-  `TauCeti.forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff`, and
-  `TauCeti.forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff`: **the complete
-  positive-degree cyclic quotient dichotomy over a field `k`**.
+* {forward}`TauCeti.IsBadPrime`: the bad primes of {name}`TauCeti.DynkinType` $`t` for the
+  unweighted preprojective cyclic quotient,
+  {forward}`TauCeti.isBadPrime_iff_dynkinType_isBadPrime_of_isSimplyLaced`, and
+  {forward}`TauCeti.forall_isBadPrime_isUnit_iff` relating invertibility of bad primes over a field
+  $`k` to $`\neg \operatorname{IsBadPrime}(t, \operatorname{ringChar}(k))`.
+* {forward}`TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso`,
+  {forward}`TauCeti.preprojectiveGrade_le_commutatorSubmodule_of_iso`, and
+  {forward}`TauCeti.finrank_cyclicQuotient_preprojectiveAlgebra_of_iso`: when every bad prime of
+  $`t` is a unit in $`k`, every positive-degree piece of the signless or oriented preprojective
+  algebra of a graph isomorphic to $`\operatorname{diagramGraph}(\operatorname{cartanMatrix}(t))`
+  lies in the commutator submodule, the signless commutator submodule equals the augmentation
+  kernel, and both cyclic quotients have dimension {name}`TauCeti.DynkinType.rank` of $`t`.
+* {forward}`TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime`,
+  {forward}`TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime`, and
+  their non-unit generalizations
+  {forward (full := TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit)}`exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit`
+  and
+  {forward (full := TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit)}`exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit`:
+  when $`t` is valid and a bad prime $`p` of $`t` is not a unit in a commutative ring $`k` (or
+  $`(p : k) = 0` in a nontrivial one), a nonzero cyclic class appears in path degree $`4`, $`6`, or
+  $`10`.
+* {forward (full := TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_exists_dynkinType_iso)}`exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_exists_dynkinType_iso`:
+  every connected finite non-Dynkin graph has a nonzero signless cyclic class of degree at least
+  $`3`.
+* {forward}`TauCeti.forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff`,
+  {forward}`TauCeti.forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff`,
+  {forward}`TauCeti.forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing`, and
+  {forward}`TauCeti.forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing`: *the
+  complete positive-degree cyclic quotient dichotomy for connected finite simple graphs over a
+  nontrivial commutative ring*.
+* {forward}`TauCeti.forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_field`,
+  {forward}`TauCeti.forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_field`,
+  {forward}`TauCeti.forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff`, and
+  {forward}`TauCeti.forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff`: *the complete
+  positive-degree cyclic quotient dichotomy over a field $`k`*.
 
 ## References
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, Mosc. Math. J. 7 (2007), https://arxiv.org/abs/math/0609006.
-* T. Schedler, *Zeroth Hochschild homology of preprojective algebras over the integers*, Theorem
+* T. Schedler, _Zeroth Hochschild homology of preprojective algebras over the integers_, Theorem
   13.1.1, https://arxiv.org/abs/0704.3278.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   Theorem 1.1, Proposition 3.2, and Corollary 3.4, https://arxiv.org/abs/2301.06757.
 -/
 
@@ -114,10 +122,10 @@ open _root_.Quiver PathAlgebra DoubledQuiver
 
 /-! ### Bad primes -/
 
-/-- The bad primes of a valid Dynkin type `t` for the cyclic quotient of the unweighted
-preprojective algebra of `diagramGraph t.cartanMatrix`: `2` in types `D` and `E`, `3` in type `E`,
-and `5` in type `E₈`. Non-simply-laced constructors have path-graph diagrams and therefore have no
-bad primes for the unweighted preprojective algebra. -/
+/-- The bad primes of a valid Dynkin type $`t` for the cyclic quotient of the unweighted
+preprojective algebra of $`\operatorname{diagramGraph}(\operatorname{cartanMatrix}(t))`: $`2` in
+types $`D` and $`E`, $`3` in type $`E`, and $`5` in type $`E_8`. Non-simply-laced constructors have
+path-graph diagrams and therefore have no bad primes for the unweighted preprojective algebra. -/
 def IsBadPrime : DynkinType → ℕ → Prop
   | .D _, p => p = 2
   | .E6, p | .E7, p => p = 2 ∨ p = 3
@@ -141,14 +149,14 @@ instance : DecidableRel IsBadPrime := fun t p =>
 @[simp] theorem not_isBadPrime_F4 (p : ℕ) : ¬ IsBadPrime .F4 p := not_false
 @[simp] theorem not_isBadPrime_G2 (p : ℕ) : ¬ IsBadPrime .G2 p := not_false
 
-/-- On simply-laced Dynkin types, the unweighted preprojective bad primes `TauCeti.IsBadPrime`
-agree with the root-system bad primes `TauCeti.DynkinType.IsBadPrime`. -/
+/-- On simply-laced Dynkin types, the unweighted preprojective bad primes {name}`TauCeti.IsBadPrime`
+agree with the root-system bad primes {name}`TauCeti.DynkinType.IsBadPrime`. -/
 theorem isBadPrime_iff_dynkinType_isBadPrime_of_isSimplyLaced {t : DynkinType}
     (hs : t.IsSimplyLaced) (p : ℕ) :
     IsBadPrime t p ↔ t.IsBadPrime p := by
   cases t <;> simp_all
 
-/-- Every bad prime of a Dynkin type is a prime number (`2`, `3`, or `5`). -/
+/-- Every bad prime of a Dynkin type is a prime number ($`2`, $`3`, or $`5`). -/
 theorem IsBadPrime.prime {t : DynkinType} {p : ℕ} (h : IsBadPrime t p) : p.Prime := by
   cases t with
   | D _ =>
@@ -165,7 +173,7 @@ theorem IsBadPrime.prime {t : DynkinType} {p : ℕ} (h : IsBadPrime t p) : p.Pri
     · decide
   | A _ | B _ | C _ | F4 | G2 => cases h
 
-/-- Zero (the `ringChar` of a field of characteristic zero) is never a bad prime. -/
+/-- Zero (the {name}`ringChar` of a field of characteristic zero) is never a bad prime. -/
 @[simp]
 theorem not_isBadPrime_zero (t : DynkinType) : ¬ IsBadPrime t 0 :=
   fun h => Nat.not_prime_zero h.prime
@@ -175,7 +183,7 @@ theorem not_isBadPrime_zero (t : DynkinType) : ¬ IsBadPrime t 0 :=
 theorem not_isBadPrime_one (t : DynkinType) : ¬ IsBadPrime t 1 :=
   fun h => Nat.not_prime_one h.prime
 
-/-- No integer `p ≥ 6` (in particular, no prime `p ≥ 7`) is a bad prime of any Dynkin type. -/
+/-- No integer $`p \ge 6` (in particular, no prime $`p \ge 7`) is a bad prime of any Dynkin type. -/
 theorem not_isBadPrime_of_six_le {t : DynkinType} {p : ℕ} (hp : 6 ≤ p) : ¬ IsBadPrime t p := by
   cases t <;> simp <;> omega
 
@@ -187,9 +195,9 @@ attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
 variable (k : Type*) [CommRing k]
 
-/-- **When every bad prime of `t` is invertible in `k`, every positive-length path in the signless
-preprojective algebra of a graph isomorphic to `diagramGraph t.cartanMatrix` lies in the commutator
-submodule.** -/
+/-- *When every bad prime of {lean}`t` is invertible in {lean}`k`, every positive-length path in the
+signless preprojective algebra of a graph isomorphic to {name}`diagramGraph` of
+{name}`DynkinType.cartanMatrix` of $`t` lies in the commutator submodule.* -/
 theorem signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)] {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (hbad : ∀ p, IsBadPrime t p → IsUnit (p : k))
@@ -226,9 +234,9 @@ theorem signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso
     exact (forall_pos_length_signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_iff_of_iso
       k e').mpr (signlessPreprojectiveMk_A_ofPath_mem_commutatorSubmodule k) x hx
 
-/-- **When every bad prime of `t` is invertible in `k`, the cyclic quotient of the signless
-preprojective algebra of a graph isomorphic to `diagramGraph t.cartanMatrix` vanishes in positive
-path degrees.** -/
+/-- *When every bad prime of {lean}`t` is invertible in {lean}`k`, the cyclic quotient of the
+signless preprojective algebra of a graph isomorphic to {name}`diagramGraph` of
+{name}`DynkinType.cartanMatrix` of $`t` vanishes in positive path degrees.* -/
 theorem signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)] {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (hbad : ∀ p, IsBadPrime t p → IsUnit (p : k))
@@ -238,9 +246,9 @@ theorem signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso
   signlessPreprojectiveGrade_le_commutatorSubmodule k
     (signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso k e hbad) hd
 
-/-- **When every bad prime of `t` is invertible in `k`, the commutator submodule of the signless
-preprojective algebra of a graph isomorphic to `diagramGraph t.cartanMatrix` equals the augmentation
-kernel.** -/
+/-- *When every bad prime of {lean}`t` is invertible in {lean}`k`, the commutator submodule of the
+signless preprojective algebra of a graph isomorphic to {lean}`diagramGraph t.cartanMatrix` equals
+the augmentation kernel.* -/
 theorem commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)] {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (hbad : ∀ p, IsBadPrime t p → IsUnit (p : k)) :
@@ -249,9 +257,9 @@ theorem commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker_of_iso
   commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker k
     (signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso k e hbad)
 
-/-- **When every bad prime of `t` is invertible in a nontrivial commutative ring `k`, the cyclic
-quotient of the signless preprojective algebra of a graph isomorphic to
-`diagramGraph t.cartanMatrix` has dimension `t.rank`.** -/
+/-- *When every bad prime of {lean}`t` is invertible in a nontrivial commutative ring {lean}`k`, the
+cyclic quotient of the signless preprojective algebra of a graph isomorphic to
+{lean}`diagramGraph t.cartanMatrix` has dimension {lean}`t.rank`.* -/
 theorem finrank_cyclicQuotient_signlessPreprojectiveAlgebra_of_iso [Nontrivial k]
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)] {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (hbad : ∀ p, IsBadPrime t p → IsUnit (p : k)) :
@@ -261,9 +269,9 @@ theorem finrank_cyclicQuotient_signlessPreprojectiveAlgebra_of_iso [Nontrivial k
       (signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso k e hbad),
     ← Nat.card_congr (vertexEquiv G), Nat.card_congr e.toEquiv, Nat.card_fin]
 
-/-- **When every bad prime of `t` is invertible in `k`, every positive-length path in the additive
-preprojective algebra of any orientation of a graph isomorphic to `diagramGraph t.cartanMatrix` lies
-in the commutator submodule.** -/
+/-- *When every bad prime of {lean}`t` is invertible in {lean}`k`, every positive-length path in the
+additive preprojective algebra of any orientation of a graph isomorphic to {name}`diagramGraph` of
+{name}`DynkinType.cartanMatrix` of $`t` lies in the commutator submodule.* -/
 theorem preprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G)
@@ -276,9 +284,9 @@ theorem preprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso
   exact hb.coloringBool.preprojectiveMk_ofPath_mem_commutatorSubmodule k o
     (signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso k e hbad) x hx
 
-/-- **When every bad prime of `t` is invertible in `k`, the cyclic quotient of the additive
-preprojective algebra of any orientation of a graph isomorphic to `diagramGraph t.cartanMatrix`
-vanishes in positive path degrees.** -/
+/-- *When every bad prime of {lean}`t` is invertible in {lean}`k`, the cyclic quotient of the
+additive preprojective algebra of any orientation of a graph isomorphic to {name}`diagramGraph` of
+{name}`DynkinType.cartanMatrix` of $`t` vanishes in positive path degrees.* -/
 theorem preprojectiveGrade_le_commutatorSubmodule_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G)
@@ -288,9 +296,9 @@ theorem preprojectiveGrade_le_commutatorSubmodule_of_iso
   preprojectiveGrade_le_commutatorSubmodule k
     (preprojectiveMk_ofPath_mem_commutatorSubmodule_of_iso k e o hbad) hd
 
-/-- **When every bad prime of `t` is invertible in a nontrivial commutative ring `k`, the cyclic
-quotient of the additive preprojective algebra of any orientation of a graph isomorphic to
-`diagramGraph t.cartanMatrix` has dimension `t.rank`.** -/
+/-- *When every bad prime of {lean}`t` is invertible in a nontrivial commutative ring {lean}`k`, the
+cyclic quotient of the additive preprojective algebra of any orientation of a graph isomorphic to
+{lean}`diagramGraph t.cartanMatrix` has dimension {lean}`t.rank`.* -/
 theorem finrank_cyclicQuotient_preprojectiveAlgebra_of_iso [Nontrivial k]
     {V : Type*} [Finite V] {G : SimpleGraph V} {t : DynkinType}
     (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G)
@@ -321,9 +329,10 @@ attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
 variable (k : Type*) [CommRing k]
 
-/-- **At a bad prime `p` of a valid Dynkin type `t`, if `(p : k) = 0` in a nontrivial commutative
-ring `k`, then the signless preprojective algebra of any graph isomorphic to
-`diagramGraph t.cartanMatrix` has a nonzero cyclic class in path degree `4`, `6`, or `10`.** -/
+/-- *At a bad prime {lean}`p` of a valid Dynkin type {lean}`t`, if $`(p : k) = 0` in a nontrivial
+commutative ring {lean}`k`, then the signless preprojective algebra of any graph isomorphic to
+{lean}`diagramGraph t.cartanMatrix` has a nonzero cyclic class in path degree $`4`, $`6`, or $`10`.*
+-/
 theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime
     [Nontrivial k]
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
@@ -380,9 +389,10 @@ theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBa
             signlessWord_mem_grade k zigzagE8Graph [3, 2, 3, 4, 3, 4, 3, 4, 3, 4, 3],
             signlessWord_E8_cyclicWord_notMem_commutatorSubmodule k hp0⟩⟩
 
-/-- **At a bad prime `p` of a valid Dynkin type `t`, if `(p : k) = 0` in a nontrivial commutative
-ring `k`, then the additive preprojective algebra of every orientation of any graph isomorphic to
-`diagramGraph t.cartanMatrix` has a nonzero cyclic class in path degree `4`, `6`, or `10`.** -/
+/-- *At a bad prime {lean}`p` of a valid Dynkin type {lean}`t`, if $`(p : k) = 0` in a nontrivial
+commutative ring {lean}`k`, then the additive preprojective algebra of every orientation of any
+graph isomorphic to {lean}`diagramGraph t.cartanMatrix` has a nonzero cyclic class in path degree
+$`4`, $`6`, or $`10`.* -/
 theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime [Nontrivial k]
     {V : Type*} [Finite V] {G : SimpleGraph V}
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G)
@@ -396,9 +406,9 @@ theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime [
   exact ⟨d, hd, hb.coloringBool.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule k o
     ⟨z, hz, hz0⟩⟩
 
-/-- **When a bad prime of a valid Dynkin diagram is not invertible in a commutative ring `k`, the
-preprojective algebra of every orientation has a nonzero cyclic class in path degree `4`, `6`, or
-`10`.** -/
+/-- *When a bad prime of a valid Dynkin diagram is not invertible in a commutative ring {lean}`k`,
+the preprojective algebra of every orientation has a nonzero cyclic class in path degree $`4`, $`6`,
+or $`10`.* -/
 theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit
     {V : Type*} [Finite V] {G : SimpleGraph V}
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G)
@@ -417,8 +427,9 @@ theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_o
   let _ : Fintype (OrientedQuiver G o) := OrientedQuiver.instFintypeOfFinite G o
   exact preprojectiveGrade_le_commutatorSubmodule_of_ringHom k (Ideal.Quotient.mk I) d hk hz
 
-/-- **When a bad prime of a valid Dynkin diagram is not invertible in a commutative ring `k`, the
-signless preprojective algebra has a nonzero cyclic class in path degree `4`, `6`, or `10`.** -/
+/-- *When a bad prime of a valid Dynkin diagram is not invertible in a commutative ring {lean}`k`,
+the signless preprojective algebra has a nonzero cyclic class in path degree $`4`, $`6`, or $`10`.*
+-/
 theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_isBadPrime_of_not_isUnit
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix)
@@ -443,7 +454,7 @@ section NonDynkin
 
 variable (k : Type*) [CommRing k] [Nontrivial k]
 
-/-- **Every connected finite non-Dynkin graph has a nonzero cyclic class of degree at least three**
+/-- *Every connected finite non-Dynkin graph has a nonzero cyclic class of degree at least three*
 in its signless preprojective algebra, over every nontrivial commutative ring. -/
 theorem
 exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_exists_dynkinType_iso
@@ -476,10 +487,11 @@ section CommRing
 
 variable (k : Type*) [CommRing k] [Nontrivial k]
 
-/-- **The cyclic quotient dichotomy in degrees at least three for signless preprojective algebras**:
-for a connected finite simple graph `G` and a nontrivial commutative ring `k`, every graded piece
-of degree `d ≥ 3` of `Π⁺(G)` lies in the commutator submodule if and only if `G` is isomorphic to
-the diagram of a valid simply-laced Dynkin type whose bad primes are all invertible in `k`. -/
+/-- *The cyclic quotient dichotomy in degrees at least three for signless preprojective algebras*:
+for a connected finite simple graph {lean}`G` and a nontrivial commutative ring {lean}`k`, every
+graded piece of degree $`d \ge 3` of $`\Pi^+(G)` lies in the commutator submodule if and only if
+{lean}`G` is isomorphic to the diagram of a valid simply-laced Dynkin type whose bad primes are all
+invertible in {lean}`k`. -/
 theorem forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     (hG : G.Connected) :
@@ -504,10 +516,11 @@ theorem forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff
         k hG hD
     exact absurd (hvan d hd hx) hx0
 
-/-- **The positive-degree cyclic quotient dichotomy for signless preprojective algebras**: for a
-connected finite simple graph `G` and a nontrivial commutative ring `k`, every positive-degree
-graded piece of `Π⁺(G)` lies in the commutator submodule if and only if `G` is isomorphic to the
-diagram of a valid simply-laced Dynkin type whose bad primes are all invertible in `k`. -/
+/-- *The positive-degree cyclic quotient dichotomy for signless preprojective algebras*: for a
+connected finite simple graph {lean}`G` and a nontrivial commutative ring {lean}`k`, every
+positive-degree graded piece of $`\Pi^+(G)` lies in the commutator submodule if and only if
+{lean}`G` is isomorphic to the diagram of a valid simply-laced Dynkin type whose bad primes are all
+invertible in {lean}`k`. -/
 theorem forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     (hG : G.Connected) :
@@ -521,11 +534,12 @@ theorem forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff
    fun ⟨_, _, _, ⟨e⟩, hgood⟩ _ hd =>
     signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso k e hgood hd⟩
 
-/-- **The cyclic quotient dichotomy in degrees at least three for preprojective algebras of oriented
-graphs**: for a connected finite simple graph `G`, an orientation `o` of `G`, and a nontrivial
-commutative ring `k`, every graded piece of degree `d ≥ 3` of `Π_k(OrientedQuiver G o)` lies in
-the commutator submodule if and only if `G` is isomorphic to the diagram of a valid simply-laced
-Dynkin type whose bad primes are all invertible in `k`. -/
+/-- *The cyclic quotient dichotomy in degrees at least three for preprojective algebras of oriented
+graphs*: for a connected finite simple graph {lean}`G`, an orientation {lean}`o` of {lean}`G`, and a
+nontrivial commutative ring {lean}`k`, every graded piece of degree $`d \ge 3` of
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` lies in the commutator submodule if and only if
+{lean}`G` is isomorphic to the diagram of a valid simply-laced Dynkin type whose bad primes are all
+invertible in {lean}`k`. -/
 theorem forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing
     {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.Connected) (o : Orientation G) :
     (∀ d, 3 ≤ d → preprojectiveGrade k (OrientedQuiver G o) d ≤
@@ -552,11 +566,12 @@ theorem forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRin
   · rintro ⟨t, -, -, ⟨e⟩, hgood⟩ d hd
     exact preprojectiveGrade_le_commutatorSubmodule_of_iso k e o hgood (by omega)
 
-/-- **The positive-degree cyclic quotient dichotomy for preprojective algebras of oriented graphs**:
-for a connected finite simple graph `G`, an orientation `o` of `G`, and a nontrivial commutative
-ring `k`, every positive-degree graded piece of `Π_k(OrientedQuiver G o)` lies in the commutator
-submodule if and only if `G` is isomorphic to the diagram of a valid simply-laced Dynkin type whose
-bad primes are all invertible in `k`. -/
+/-- *The positive-degree cyclic quotient dichotomy for preprojective algebras of oriented graphs*:
+for a connected finite simple graph {lean}`G`, an orientation {lean}`o` of {lean}`G`, and a
+nontrivial commutative ring {lean}`k`, every positive-degree graded piece of
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` lies in the commutator submodule if and only if
+{lean}`G` is isomorphic to the diagram of a valid simply-laced Dynkin type whose bad primes are all
+invertible in {lean}`k`. -/
 theorem forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing
     {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.Connected) (o : Orientation G) :
     (∀ d, 0 < d → preprojectiveGrade k (OrientedQuiver G o) d ≤
@@ -577,8 +592,8 @@ section Field
 
 variable (k : Type*) [Field k]
 
-/-- Over a field `k`, every bad prime of `t` is invertible in `k` if and only if `ringChar k` is
-not a bad prime of `t`. -/
+/-- Over a field {lean}`k`, every bad prime of {lean}`t` is invertible in {lean}`k` if and only if
+{lean}`ringChar k` is not a bad prime of {lean}`t`. -/
 theorem forall_isBadPrime_isUnit_iff {t : DynkinType} :
     (∀ p : ℕ, IsBadPrime t p → IsUnit (p : k)) ↔ ¬ IsBadPrime t (ringChar k) := by
   refine ⟨fun h hbad => ?_, fun hnotbad p hp => ?_⟩
@@ -586,9 +601,10 @@ theorem forall_isBadPrime_isUnit_iff {t : DynkinType} :
   · refine isUnit_iff_ne_zero.mpr fun hp0 => hnotbad ?_
     rwa [CharP.ringChar_of_prime_eq_zero hp.prime hp0]
 
-/-- Over a field `k`, for a graph `G` isomorphic to the standard diagram of a valid Dynkin type `t`,
-every graded piece of path degree `d ≥ 3` of the signless preprojective algebra of `G` lies in the
-commutator submodule if and only if `ringChar k` is not a bad prime of `t`. -/
+/-- Over a field {lean}`k`, for a graph {lean}`G` isomorphic to the standard diagram of a valid
+Dynkin type {lean}`t`, every graded piece of path degree $`d \ge 3` of the signless preprojective
+algebra of {lean}`G` lies in the commutator submodule if and only if {lean}`ringChar k` is not a bad
+prime of {lean}`t`. -/
 theorem forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix) :
@@ -606,9 +622,10 @@ theorem forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of
     omega
   exact hz0 (h d hd3 hz)
 
-/-- Over a field `k`, for a graph `G` isomorphic to the standard diagram of a valid Dynkin type `t`,
-the positive-degree pieces of the signless preprojective algebra of `G` lie in the commutator
-submodule if and only if `ringChar k` is not a bad prime of `t`. -/
+/-- Over a field {lean}`k`, for a graph {lean}`G` isomorphic to the standard diagram of a valid
+Dynkin type {lean}`t`, the positive-degree pieces of the signless preprojective algebra of {lean}`G`
+lie in the commutator submodule if and only if {lean}`ringChar k` is not a bad prime of {lean}`t`.
+-/
 theorem forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix) :
@@ -622,9 +639,10 @@ theorem forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso k e
       ((forall_isBadPrime_isUnit_iff k).mpr hnotbad) hd⟩
 
-/-- Over a field `k`, for any orientation `o` of a graph `G` isomorphic to the standard diagram of
-a valid Dynkin type `t`, every graded piece of path degree `d ≥ 3` of `Π_k(OrientedQuiver G o)` lies
-in the commutator submodule if and only if `ringChar k` is not a bad prime of `t`. -/
+/-- Over a field {lean}`k`, for any orientation {lean}`o` of a graph {lean}`G` isomorphic to the
+standard diagram of a valid Dynkin type {lean}`t`, every graded piece of path degree $`d \ge 3` of
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` lies in the commutator submodule if and only if
+{lean}`ringChar k` is not a bad prime of {lean}`t`. -/
 theorem forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V}
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G) :
@@ -642,9 +660,10 @@ theorem forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     omega
   exact hz0 (h d hd3 hz)
 
-/-- Over a field `k`, for any orientation `o` of a graph `G` isomorphic to the standard diagram of
-a valid Dynkin type `t`, the positive-degree pieces of `Π_k(OrientedQuiver G o)` lie in the
-commutator submodule if and only if `ringChar k` is not a bad prime of `t`. -/
+/-- Over a field {lean}`k`, for any orientation {lean}`o` of a graph {lean}`G` isomorphic to the
+standard diagram of a valid Dynkin type {lean}`t`, the positive-degree pieces of
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` lie in the commutator submodule if and only if
+{lean}`ringChar k` is not a bad prime of {lean}`t`. -/
 theorem forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     {V : Type*} [Finite V] {G : SimpleGraph V}
     {t : DynkinType} (ht : t.Valid) (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G) :
@@ -658,10 +677,10 @@ theorem forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff_of_iso
     preprojectiveGrade_le_commutatorSubmodule_of_iso k e o
       ((forall_isBadPrime_isUnit_iff k).mpr hnotbad) hd⟩
 
-/-- **The cyclic quotient dichotomy in degrees at least three for signless preprojective algebras
-over a field**: every graded piece of degree `d ≥ 3` of `Π⁺(G)` lies in the commutator submodule if
-and only if `G` is isomorphic to the diagram of a valid simply-laced Dynkin type for which
-`ringChar k` is not a bad prime. -/
+/-- *The cyclic quotient dichotomy in degrees at least three for signless preprojective algebras
+over a field*: every graded piece of degree $`d \ge 3` of $`\Pi^+(G)` lies in the commutator
+submodule if and only if {lean}`G` is isomorphic to the diagram of a valid simply-laced Dynkin type
+for which {lean}`ringChar k` is not a bad prime. -/
 theorem forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_field
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     (hG : G.Connected) :
@@ -672,10 +691,10 @@ theorem forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of
   rw [forall_three_le_signlessPreprojectiveGrade_le_commutatorSubmodule_iff k hG]
   simp only [forall_isBadPrime_isUnit_iff]
 
-/-- **The positive-degree cyclic quotient dichotomy for signless preprojective algebras over a
-field**: every positive-degree graded piece of `Π⁺(G)` lies in the commutator submodule if and only
-if `G` is isomorphic to the diagram of a valid simply-laced Dynkin type for which `ringChar k` is
-not a bad prime. -/
+/-- *The positive-degree cyclic quotient dichotomy for signless preprojective algebras over a
+field*: every positive-degree graded piece of $`\Pi^+(G)` lies in the commutator submodule if and
+only if {lean}`G` is isomorphic to the diagram of a valid simply-laced Dynkin type for which
+{lean}`ringChar k` is not a bad prime. -/
 theorem forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_field
     {V : Type*} [Finite V] {G : SimpleGraph V} [∀ i, Fintype (G.neighborSet i)]
     (hG : G.Connected) :
@@ -686,11 +705,12 @@ theorem forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_fiel
   rw [forall_pos_signlessPreprojectiveGrade_le_commutatorSubmodule_iff k hG]
   simp only [forall_isBadPrime_isUnit_iff]
 
-/-- **Characterization of vanishing in path degrees `d ≥ 3` of the cyclic quotient of a
-preprojective algebra.** Over a field `k`, for any connected finite simple graph `G` and any
-orientation `o` of `G`, every graded piece of `Π_k(OrientedQuiver G o)` of path degree `d ≥ 3` lies
-in the commutator submodule if and only if `G` is isomorphic to a valid simply-laced Dynkin diagram
-and `ringChar k` is not a bad prime of its type. -/
+/-- *Characterization of vanishing in path degrees $`d \ge 3` of the cyclic quotient of a
+preprojective algebra.* Over a field {lean}`k`, for any connected finite simple graph {lean}`G` and
+any orientation {lean}`o` of {lean}`G`, every graded piece of
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` of path degree $`d \ge 3` lies in the commutator
+submodule if and only if {lean}`G` is isomorphic to a valid simply-laced Dynkin diagram and
+{lean}`ringChar k` is not a bad prime of its type. -/
 theorem forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff
     {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.Connected) (o : Orientation G) :
     (∀ d : ℕ, 3 ≤ d → preprojectiveGrade k (OrientedQuiver G o) d ≤
@@ -700,10 +720,11 @@ theorem forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff
   rw [forall_three_le_preprojectiveGrade_le_commutatorSubmodule_iff_of_commRing k hG o]
   simp only [forall_isBadPrime_isUnit_iff]
 
-/-- **Characterization of positive-degree vanishing of the cyclic quotient of a preprojective
-algebra.** Over a field `k`, for any connected finite simple graph `G` and any orientation `o` of
-`G`, every positive-degree piece of `Π_k(OrientedQuiver G o)` lies in the commutator submodule if
-and only if `G` is isomorphic to a valid simply-laced Dynkin diagram and `ringChar k` is not a bad
+/-- *Characterization of positive-degree vanishing of the cyclic quotient of a preprojective
+algebra.* Over a field {lean}`k`, for any connected finite simple graph {lean}`G` and any
+orientation {lean}`o` of {lean}`G`, every positive-degree piece of
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` lies in the commutator submodule if and only if
+{lean}`G` is isomorphic to a valid simply-laced Dynkin diagram and {lean}`ringChar k` is not a bad
 prime of its type. -/
 theorem forall_pos_preprojectiveGrade_le_commutatorSubmodule_iff
     {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.Connected) (o : Orientation G) :

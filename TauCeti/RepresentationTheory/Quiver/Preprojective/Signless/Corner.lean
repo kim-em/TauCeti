@@ -8,46 +8,51 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.PathsInto
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Grading
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.KoszulComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded corners of the signless preprojective algebra
 
-For vertices `i` and `j` of a finite quiver `R` with involutive reversal, the graded corner
-`e_j Π_n e_i` of the signless preprojective algebra `Π = Π^s_k(R)` is the span of the classes of
-the paths of length `n` from `i` to `j`; equivalently, it is the intersection of the degree-`n`
-piece with the corner of the two vertex idempotents. Over a field it is finite-dimensional.
+For vertices $`i` and $`j` of a finite quiver $`R` with involutive reversal, the graded corner
+$`e_j \Pi_n e_i` of the signless preprojective algebra $`\Pi = \Pi^s_k(R)` is the span of the
+classes of the paths of length $`n` from $`i` to $`j`; equivalently, it is the intersection of the
+degree-$`n` piece with the corner of the two vertex idempotents. Over a field it is
+finite-dimensional.
 
-Left multiplication by an arrow `b : j ⟶ l` maps `e_j Π_n e_i` to `e_l Π_{n+1} e_i`, and every
-element of `e_l Π_{n+1} e_i` is a sum of such products. The graded form of the middle exactness of
-the Koszul complex `0 → e_v Π → ⨁_{b : j ⟶ v} e_j Π → e_v Π` also holds corner by corner: if
-`∑_b b z_b = 0` with `z_b ∈ e_j Π_n e_i`, then `z_b = b* y` for one `y ∈ e_v Π_{n-1} e_i`.
-These are the graded inputs to the Koszul complexes of zigzag simple modules, whose generators
-are dual to these corners.
+Left multiplication by an arrow $`b : j \longrightarrow l` maps $`e_j \Pi_n e_i` to
+$`e_l \Pi_{n+1} e_i`, and every element of $`e_l \Pi_{n+1} e_i` is a sum of such products. The
+graded form of the middle exactness of the Koszul complex
+$`0 \to e_v \Pi \to \bigoplus_{b : j \longrightarrow v} e_j \Pi \to e_v \Pi` also holds corner by
+corner: if $`\sum_b b z_b = 0` with $`z_b \in e_j \Pi_n e_i`, then $`z_b = b^* y` for one
+$`y \in e_v \Pi_{n-1} e_i`. These are the graded inputs to the Koszul complexes of zigzag simple
+modules, whose generators are dual to these corners.
 
 ## Main definitions
 
-* `TauCeti.signlessPreprojectiveCorner`: the graded corner `e_j Π_n e_i`.
+* {forward}`TauCeti.signlessPreprojectiveCorner`: the graded corner $`e_j \Pi_n e_i`.
 
 ## Main results
 
-* `TauCeti.mem_signlessPreprojectiveCorner_iff`: the graded corner is the degree-`n` part of the
-  corner `e_j Π e_i`.
-* `TauCeti.signlessPreprojectiveCorner_zero_self_eq_span` and
-  `TauCeti.signlessPreprojectiveCorner_zero_eq_bot_of_ne`: the corners in degree zero.
-* `TauCeti.signlessPreprojectiveMk_ofArrow_mul_mem_signlessPreprojectiveCorner`: arrows act on
-  the graded corners.
-* `TauCeti.exists_eq_sum_signlessPreprojectiveMk_ofArrow_mul`: last-arrow decomposition in a
-  graded corner of positive degree.
-* `TauCeti.exists_mem_signlessPreprojectiveCorner_of_sum_ofArrow_mul_eq_zero`: graded middle
-  exactness of the Koszul complex.
+* {forward}`TauCeti.mem_signlessPreprojectiveCorner_iff`: the graded corner is the degree-$`n` part
+  of the corner $`e_j \Pi e_i`.
+* {forward}`TauCeti.signlessPreprojectiveCorner_zero_self_eq_span` and
+  {forward}`TauCeti.signlessPreprojectiveCorner_zero_eq_bot_of_ne`: the corners in degree zero.
+* {forward}`TauCeti.signlessPreprojectiveMk_ofArrow_mul_mem_signlessPreprojectiveCorner`: arrows act
+  on the graded corners.
+* {forward}`TauCeti.exists_eq_sum_signlessPreprojectiveMk_ofArrow_mul`: last-arrow decomposition in
+  a graded corner of positive degree.
+* {forward}`TauCeti.exists_mem_signlessPreprojectiveCorner_of_sum_ofArrow_mul_eq_zero`: graded
+  middle exactness of the Koszul complex.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), Sections 2 and 3, for the graded corners of the vertex Koszul complex.
-* `TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.Basic`, whose
-  `TauCeti.preprojectiveCorner` and associated corner lemmas are adapted here to the signless
-  preprojective algebra.
+* {module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.Basic`, whose
+  {name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.Basic")}`TauCeti.preprojectiveCorner`
+  and associated corner lemmas are adapted here to the signless preprojective algebra.
 -/
 
 public section
@@ -65,8 +70,8 @@ local notation "Π" => signlessPreprojectiveAlgebra k R
 local notation "σ" => signlessPreprojectiveMk k R
 
 variable [Finite R] in
-/-- **The graded corner `e_j Π_n e_i`** of the signless preprojective algebra: the span of the
-classes of the paths of length `n` from `i` to `j`. -/
+/-- *The graded corner $`e_j \Pi_n e_i`* of the signless preprojective algebra: the span of the
+classes of the paths of length {lean}`n` from {lean}`i` to {lean}`j`. -/
 noncomputable def signlessPreprojectiveCorner (n : ℕ) (i j : R) : Submodule k Π :=
   (pathsBetween k n i j).map (σ).toLinearMap
 
@@ -81,7 +86,8 @@ private theorem signlessPreprojectiveMk_vertexIdempotent_mul_self (i : R) :
     σ (vertexIdempotent k i) * σ (vertexIdempotent k i) = σ (vertexIdempotent k i) := by
   rw [← map_mul, vertexIdempotent_mul_self]
 
-/-- **The graded corner `e_j Π_n e_i` is the degree-`n` part of the corner `e_j Π e_i`.** -/
+/-- *The graded corner $`e_j \Pi_n e_i` is the degree-{lean}`n` part of the corner $`e_j \Pi e_i`.*
+-/
 theorem mem_signlessPreprojectiveCorner_iff {n : ℕ} {i j : R} {x : Π} :
     x ∈ signlessPreprojectiveCorner k R n i j ↔ x ∈ signlessPreprojectiveGrade k R n ∧
       σ (vertexIdempotent k j) * x * σ (vertexIdempotent k i) = x := by
@@ -100,14 +106,14 @@ theorem mem_signlessPreprojectiveCorner_iff {n : ℕ} {i j : R} {x : Π} :
     · rw [← mul_assoc, ← mul_assoc, vertexIdempotent_mul_self, mul_assoc _ _ (vertexIdempotent k i),
         vertexIdempotent_mul_self]
 
-/-- An element of `e_j Π_n e_i` is fixed by left multiplication by `e_j`. -/
+/-- An element of $`e_j \Pi_n e_i` is fixed by left multiplication by $`e_j`. -/
 theorem signlessPreprojectiveMk_vertexIdempotent_mul_of_mem_signlessPreprojectiveCorner {n : ℕ}
     {i j : R} {x : Π} (hx : x ∈ signlessPreprojectiveCorner k R n i j) :
     σ (vertexIdempotent k j) * x = x := by
   obtain ⟨-, hc⟩ := mem_signlessPreprojectiveCorner_iff.1 hx
   rw [← hc, ← mul_assoc, ← mul_assoc, signlessPreprojectiveMk_vertexIdempotent_mul_self]
 
-/-- An element of `e_j Π_n e_i` is fixed by right multiplication by `e_i`. -/
+/-- An element of $`e_j \Pi_n e_i` is fixed by right multiplication by $`e_i`. -/
 theorem mul_signlessPreprojectiveMk_vertexIdempotent_of_mem_signlessPreprojectiveCorner {n : ℕ}
     {i j : R} {x : Π} (hx : x ∈ signlessPreprojectiveCorner k R n i j) :
     x * σ (vertexIdempotent k i) = x := by
@@ -115,8 +121,8 @@ theorem mul_signlessPreprojectiveMk_vertexIdempotent_of_mem_signlessPreprojectiv
   rw [← hc, mul_assoc, signlessPreprojectiveMk_vertexIdempotent_mul_self]
 
 variable (k) in
-/-- **The graded corner `e_i Π_0 e_i` is the line of the vertex idempotent `e_i`**, the class of
-the only path of length zero from `i` to `i`. -/
+/-- *The graded corner $`e_i \Pi_0 e_i` is the line of the vertex idempotent $`e_i`*, the class of
+the only path of length zero from {lean}`i` to {lean}`i`. -/
 theorem signlessPreprojectiveCorner_zero_self_eq_span (i : R) :
     signlessPreprojectiveCorner k R 0 i i = k ∙ σ (vertexIdempotent k i) := by
   rw [signlessPreprojectiveCorner, pathsBetween_def, Submodule.map_span, ← Set.range_comp]
@@ -130,7 +136,7 @@ theorem signlessPreprojectiveCorner_zero_self_eq_span (i : R) :
       vertexIdempotent_eq_ofPath]
 
 variable (k) in
-/-- **The graded corner `e_j Π_0 e_i` vanishes for `i ≠ j`**: there is no path of length zero
+/-- *The graded corner $`e_j \Pi_0 e_i` vanishes for $`i \ne j`*: there is no path of length zero
 between distinct vertices. -/
 theorem signlessPreprojectiveCorner_zero_eq_bot_of_ne {i j : R} (h : i ≠ j) :
     signlessPreprojectiveCorner k R 0 i j = ⊥ := by
@@ -139,13 +145,14 @@ theorem signlessPreprojectiveCorner_zero_eq_bot_of_ne {i j : R} (h : i ≠ j) :
     Submodule.map_bot]
 
 variable (k) in
-/-- The vertex idempotent `e_i` lies in the graded corner `e_i Π_0 e_i`. -/
+/-- The vertex idempotent $`e_i` lies in the graded corner $`e_i \Pi_0 e_i`. -/
 theorem signlessPreprojectiveMk_vertexIdempotent_mem_signlessPreprojectiveCorner_zero (i : R) :
     σ (vertexIdempotent k i) ∈ signlessPreprojectiveCorner k R 0 i i := by
   rw [signlessPreprojectiveCorner_zero_self_eq_span]
   exact Submodule.mem_span_singleton_self _
 
-/-- Left multiplication by an arrow `b : j ⟶ l` maps `e_j Π_n e_i` into `e_l Π_{n+1} e_i`. -/
+/-- Left multiplication by an arrow $`b : j \longrightarrow l` maps $`e_j \Pi_n e_i` into
+$`e_l \Pi_{n+1} e_i`. -/
 theorem signlessPreprojectiveMk_ofArrow_mul_mem_signlessPreprojectiveCorner {n : ℕ}
     {i j l : R} (b : j ⟶ l) {x : Π} (hx : x ∈ signlessPreprojectiveCorner k R n i j) :
     σ (ofArrow b) * x ∈ signlessPreprojectiveCorner k R (n + 1) i l := by
@@ -182,8 +189,8 @@ section Fintype
 
 variable [Fintype R] [∀ i j : R, Fintype (i ⟶ j)]
 
-/-- **Last-arrow decomposition in a graded corner.** Every element of `e_v Π_{n+1} e_i` is a sum
-`∑_{b : j ⟶ v} b z_b` with `z_b ∈ e_j Π_n e_i`. -/
+/-- *Last-arrow decomposition in a graded corner.* Every element of $`e_v \Pi_{n+1} e_i` is a sum
+$`\sum_{b : j \longrightarrow v} b z_b` with $`z_b \in e_j \Pi_n e_i`. -/
 theorem exists_eq_sum_signlessPreprojectiveMk_ofArrow_mul {n : ℕ} {i v : R} {x : Π}
     (hx : x ∈ signlessPreprojectiveCorner k R (n + 1) i v) :
     ∃ z : (j : R) → (j ⟶ v) → Π, (∀ j b, z j b ∈ signlessPreprojectiveCorner k R n i j) ∧
@@ -214,9 +221,9 @@ variable {R : Type u} [Quiver.{v} R] [HasInvolutiveReverse R] [Fintype R]
 
 attribute [local instance] signlessPreprojectiveGradedAlgebra
 
-/-- **Graded middle exactness of the Koszul complex.** Let `z_b ∈ e_j Π_n e_i` for the arrows
-`b : j ⟶ v`. If `∑_b b z_b = 0`, then there is `y ∈ e_v Π_{n-1} e_i` with `z_b = b* y` for
-every `b`; for `n = 0` every `z_b` vanishes and `y = 0`. -/
+/-- *Graded middle exactness of the Koszul complex.* Let $`z_b \in e_j \Pi_n e_i` for the arrows
+$`b : j \longrightarrow v`. If $`\sum_b b z_b = 0`, then there is $`y \in e_v \Pi_{n-1} e_i` with
+$`z_b = b^* y` for every $`b`; for $`n = 0` every $`z_b` vanishes and $`y = 0`. -/
 theorem exists_mem_signlessPreprojectiveCorner_of_sum_ofArrow_mul_eq_zero {n : ℕ} {i v : R}
     {z : (j : R) → (j ⟶ v) → signlessPreprojectiveAlgebra k R}
     (hz : ∀ j b, z j b ∈ signlessPreprojectiveCorner k R n i j)

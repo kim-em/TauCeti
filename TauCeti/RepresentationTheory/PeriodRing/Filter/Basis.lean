@@ -8,29 +8,38 @@ module
 public import TauCeti.RepresentationTheory.PeriodRing.Filter.Basic
 
 import TauCeti.LinearAlgebra.Basis.FixedBySemilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of filter-invariant periods
 
-Connects filter-based admissibility (`Representation.periodComparisonFilter`) to `B`-bases of
-`B ⊗[F] V` consisting of `l`-invariant periods (`Representation.periodInvariantsFilter`).
+Connects filter-based admissibility ({name}`Representation.periodComparisonFilter`) to $`B`-bases of
+$`B \otimes_{F} V` consisting of $`l`-invariant periods
+({name}`Representation.periodInvariantsFilter`).
 
 ## Main results
 
-* `Representation.periodComparisonFilter_surjective_of_basis`: any `B`-basis of `B ⊗[F] V`
-  consisting of `l`-invariant periods witnesses surjectivity of `periodComparisonFilter B E l`.
-* `Representation.exists_basis_mem_periodInvariantsFilter`,
-  `Representation.periodComparisonFilter_surjective_iff_exists_basis`: under invariant-fraction
-  divisibility along `l`, an `l`-admissible representation admits a `B`-basis of `l`-invariant
-  periods, and conversely.
+* {forward}`Representation.periodComparisonFilter_surjective_of_basis`: any $`B`-basis of
+  $`B \otimes_{F} V` consisting of $`l`-invariant periods witnesses surjectivity of
+  $`\operatorname{periodComparisonFilter}(B, E, l)`.
+* {forward}`Representation.exists_basis_mem_periodInvariantsFilter`,
+  {forward}`Representation.periodComparisonFilter_surjective_iff_exists_basis`: under
+  invariant-fraction divisibility along $`l`, an $`l`-admissible representation admits a $`B`-basis
+  of $`l`-invariant periods, and conversely.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), §5.2;
-  J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994), 113–184.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.IsAdmissible.exists_basis`).
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), §5.2;
+  J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994), 113–184.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity]
+  (the source's lemma that an admissible representation has a basis).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -46,8 +55,9 @@ variable {F G B E V ι : Type*} [Field F] [CommRing B] [Algebra F B] [AddCommGro
   [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B] [CommSemiring E] [Algebra E B]
   [SMulCommClass F E B] [SMulCommClass G E B] (ρ : Representation F G V) (l : Filter G)
 
-/-- If `B ⊗[F] V` admits a `B`-basis of elements of `periodInvariantsFilter B E l`, then
-`ρ.periodComparisonFilter B E l` is surjective. -/
+/-- If $`B \otimes_{F} V` admits a {lean}`B`-basis of elements of
+$`\operatorname{periodInvariantsFilter}(B, E, l)`, then {lean}`ρ.periodComparisonFilter B E l` is
+surjective. -/
 theorem periodComparisonFilter_surjective_of_basis (b : Basis ι B (B ⊗[F] V))
     (hb : ∀ i, b i ∈ ρ.periodInvariantsFilter B E l) :
     Function.Surjective (ρ.periodComparisonFilter B E l) := by
@@ -63,8 +73,9 @@ variable {F G B E V : Type*} [Field F] [CommRing B] [IsCancelMulZero B] [Algebra
   [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
   (ρ : Representation F G V) (l : Filter G)
 
-/-- **Basis of `l`-invariant periods.** Under invariant-fraction divisibility along `l`, if `ρ` is
-admissible along `l`, then `B ⊗[F] V` has a `B`-basis of `l`-invariant periods. -/
+/-- *Basis of {lean}`l`-invariant periods.* Under invariant-fraction divisibility along {lean}`l`,
+if {lean}`ρ` is admissible along {lean}`l`, then $`B \otimes_{F} V` has a {lean}`B`-basis of
+{lean}`l`-invariant periods. -/
 theorem exists_basis_mem_periodInvariantsFilter
     (hfrac : ∀ ⦃b c : B⦄, c ≠ 0 → (∀ᶠ g in l, (g • b) * c = b * (g • c)) → c ∣ b)
     (hsurj : Function.Surjective (ρ.periodComparisonFilter B E l)) :
@@ -75,8 +86,9 @@ theorem exists_basis_mem_periodInvariantsFilter
       (ρ.periodComparisonFilter_surjective_iff_span_eq_top l).mp hsurj)
   exact ⟨s, b, fun i ↦ (mem_periodInvariantsFilter_iff ρ l).mpr (hb i)⟩
 
-/-- Under invariant-fraction divisibility along `l`, `ρ` is admissible along `l` if and only if
-`B ⊗[F] V` admits a `B`-basis of elements of `periodInvariantsFilter B E l`. -/
+/-- Under invariant-fraction divisibility along {lean}`l`, {lean}`ρ` is admissible along {lean}`l`
+if and only if $`B \otimes_{F} V` admits a {lean}`B`-basis of elements of
+$`\operatorname{periodInvariantsFilter}(B, E, l)`. -/
 theorem periodComparisonFilter_surjective_iff_exists_basis
     (hfrac : ∀ ⦃b c : B⦄, c ≠ 0 → (∀ᶠ g in l, (g • b) * c = b * (g • c)) → c ∣ b) :
     Function.Surjective (ρ.periodComparisonFilter B E l) ↔

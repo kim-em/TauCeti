@@ -8,51 +8,54 @@ module
 public import Mathlib.RingTheory.Artinian.Module
 public import TauCeti.NumberTheory.WeilNumber.Pure
 public import TauCeti.RepresentationTheory.LinearCharacter.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character filtration of a pure representation
 
-Let `ρ` be a representation of a group `G` on a module `U` over a commutative ring `R`, and let
-`χ : G →* Rˣ` be a linear character, with character filtration
-`U_n = 0 ≤ U_(n-1) ≤ ... ≤ U_0` (`Representation.charFiltration`). Each element `g` of `G` acts
-on the graded piece `U_i ⧸ U_(i+1)` by the scalar `χ g ^ i`. So if `ρ g - χ g ^ i` is injective
-on an Artinian module `U`, for a single `g`, that graded piece vanishes; for a
-finite-dimensional representation over a field, this happens as soon as `χ g ^ i` is not an
-eigenvalue of `ρ g`.
+Let $`\rho` be a representation of a group $`G` on a module $`U` over a commutative ring $`R`, and
+let $`\chi`, a monoid homomorphism from $`G` to the units $`R^\times`, be a linear character, with
+character filtration $`U_n = 0 \le U_{n-1} \le \dots \le U_0`
+({name}`Representation.charFiltration`). Each element $`g` of $`G` acts on the graded piece
+$`U_i / U_{i+1}` by the scalar $`\chi g^i`. So if $`\rho g - \chi g^i` is injective on an Artinian
+module $`U`, for a single $`g`, that graded piece vanishes; for a finite-dimensional representation
+over a field, this happens as soon as $`\chi g^i` is not an eigenvalue of $`\rho g`.
 
-Over a field of characteristic zero this combines with purity. Suppose that `ρ g` is pure of
-weight `w` relative to `q`, that is every eigenvalue of `ρ g` in an algebraic closure is a Weil
-`q`-number of weight `w` (`TauCeti.IsPure`), and that `χ g` is a Weil `q`-number of weight `-2`.
-Then `χ g ^ i` has weight `-2 i`, so the graded piece of index `i` vanishes unless `w = -2 i`. If
-moreover the filtration is exhaustive, `U_0 = U`, then `U = 0` unless `w = -2 j` for some `j < n`,
-and in that case `G` acts on `U` through `χ ^ j`. The conclusion is about the whole action, not
-only its semisimplification: purity alone does not exclude a Jordan block, but the exhaustive
-filtration with a single nonzero graded piece does.
+Over a field of characteristic zero this combines with purity. Suppose that $`\rho g` is pure of
+weight $`w` relative to $`q`, that is every eigenvalue of $`\rho g` in an algebraic closure is a
+Weil $`q`-number of weight $`w` ({name}`TauCeti.IsPure`), and that $`\chi g` is a Weil $`q`-number
+of weight $`-2`. Then $`\chi g^i` has weight $`-2i`, so the graded piece of index $`i` vanishes
+unless $`w = -2i`. If moreover the filtration is exhaustive, $`U_0 = U`, then $`U = 0` unless
+$`w = -2j` for some $`j < n`, and in that case $`G` acts on $`U` through $`\chi^j`. The conclusion
+is about the whole action, not only its semisimplification: purity alone does not exclude a Jordan
+block, but the exhaustive filtration with a single nonzero graded piece does.
 
-This is how Fontaine identifies the low-degree `7`-adic cohomology of a smooth proper scheme over
-`ℚ` with good reduction everywhere: `g` is a geometric Frobenius at a prime `ℓ ≠ 7` of good
-reduction, on which the cyclotomic character takes the value `ℓ⁻¹`, of weight `-2`, and the dual of
-the cohomology in degree `m` is pure of weight `-m`. With the filtration exhaustive, the dual
-cohomology vanishes for odd `m`, and in degree `2` it is a sum of copies of the cyclotomic
-character.
+This is how Fontaine identifies the low-degree $`7`-adic cohomology of a smooth proper scheme over
+$`\mathbb{Q}` with good reduction everywhere: $`g` is a geometric Frobenius at a prime
+$`\mathcal{l} \ne 7` of good reduction, on which the cyclotomic character takes the value
+$`\mathcal{l}^{-1}`, of weight $`-2`, and the dual of the cohomology in degree $`m` is pure of
+weight $`-m`. With the filtration exhaustive, the dual cohomology vanishes for odd $`m`, and in
+degree $`2` it is a sum of copies of the cyclotomic character.
 
 ## Main results
 
-* `Representation.charFiltration_succ_eq_of_injective`: if `ρ g - χ g ^ i` is injective on an
-  Artinian module, then `U_(i+1) = U_i`.
-* `Representation.charFiltration_succ_eq_of_not_hasEigenvalue`: for a finite-dimensional
-  representation over a field, the same when `χ g ^ i` is not an eigenvalue of `ρ g`.
-* `Representation.charFiltration_succ_eq_of_isPure`: if `ρ g` is pure of weight `w` and `χ g` is a
-  Weil number of weight `-2`, then `U_(i+1) = U_i` unless `w = -2 i`.
-* `Representation.subsingleton_of_isPure`, `Representation.apply_eq_pow_smul_of_isPure`: with an
-  exhaustive filtration, `U = 0` unless `w = -2 j` for some `j < n`, and if `w = -2 j` then `G`
-  acts on `U` through `χ ^ j`.
+* {forward}`Representation.charFiltration_succ_eq_of_injective`: if $`\rho g - \chi g^i` is
+  injective on an Artinian module, then $`U_{i+1} = U_i`.
+* {forward}`Representation.charFiltration_succ_eq_of_not_hasEigenvalue`: for a finite-dimensional
+  representation over a field, the same when $`\chi g^i` is not an eigenvalue of $`\rho g`.
+* {forward}`Representation.charFiltration_succ_eq_of_isPure`: if $`\rho g` is pure of weight $`w`
+  and $`\chi g` is a Weil number of weight $`-2`, then $`U_{i+1} = U_i` unless $`w = -2i`.
+* {forward}`Representation.subsingleton_of_isPure`,
+  {forward}`Representation.apply_eq_pow_smul_of_isPure`: with an exhaustive filtration, $`U = 0`
+  unless $`w = -2j` for some $`j < n`, and if $`w = -2j` then $`G` acts on $`U` through $`\chi^j`.
 
 ## References
 
-* J.-M. Fontaine, *Schémas propres et lisses sur Z*, Proceedings of the Indo-French Conference on
+* J.-M. Fontaine, _Schémas propres et lisses sur Z_, Proceedings of the Indo-French Conference on
   Geometry (Bombay, 1989), Hindustan Book Agency (1993), 43–56; §2.1.
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2.
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2.
 -/
 
 public section
@@ -70,8 +73,9 @@ section Artinian
 variable {R U : Type*} [CommRing R] [AddCommGroup U] [Module R U] [IsArtinian R U]
   {ρ : Representation R G U} {χ : G →* Rˣ}
 
-/-- If `ρ g - χ g ^ i` is injective on an Artinian module for some `g`, then the graded piece
-`U_i ⧸ U_(i+1)` of the character filtration vanishes, as `g` acts on it by `χ g ^ i`. -/
+/-- If $`\rho g - \chi g^i` is injective on an Artinian module for some {lean}`g`, then the graded
+piece $`U_i / U_{i+1}` of the character filtration vanishes, as {lean}`g` acts on it by
+{lean}`χ g ^ i`. -/
 theorem charFiltration_succ_eq_of_injective {g : G}
     (hg : Function.Injective (ρ g - (χ g : R) ^ i • LinearMap.id : End R U)) :
     ρ.charFiltration χ n (i + 1) = ρ.charFiltration χ n i := by
@@ -95,8 +99,8 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {ρ : Representation K G V} {χ : G →* Kˣ}
 
-/-- If `χ g ^ i` is not an eigenvalue of `ρ g` for some `g`, then the graded piece
-`U_i ⧸ U_(i+1)` of the character filtration of a finite-dimensional representation vanishes. -/
+/-- If {lean}`χ g ^ i` is not an eigenvalue of {lean}`ρ g` for some {lean}`g`, then the graded piece
+$`U_i / U_{i+1}` of the character filtration of a finite-dimensional representation vanishes. -/
 theorem charFiltration_succ_eq_of_not_hasEigenvalue {g : G}
     (hg : ¬End.HasEigenvalue (ρ g) ((χ g : K) ^ i)) :
     ρ.charFiltration χ n (i + 1) = ρ.charFiltration χ n i := by
@@ -108,25 +112,26 @@ theorem charFiltration_succ_eq_of_not_hasEigenvalue {g : G}
 
 variable [Algebra ℚ K] {g : G} {q : ℝ} {w : ℤ}
 
-/-- If `ρ g` is pure of weight `w` relative to `q` and `χ g` is a Weil `q`-number of weight
-`-2`, then the graded piece `U_i ⧸ U_(i+1)` of the character filtration vanishes unless
-`w = -2 i`. -/
+/-- If {lean}`ρ g` is pure of weight {lean}`w` relative to {lean}`q` and {lean}`χ g` is a Weil
+{lean}`q`-number of weight $`-2`, then the graded piece $`U_i / U_{i+1}` of the character filtration
+vanishes unless $`w = -2i`. -/
 theorem charFiltration_succ_eq_of_isPure (hρ : IsPure q w (ρ g))
     (hχ : IsWeilNumber q (-2) (χ g : K)) (hi : w ≠ -2 * i) :
     ρ.charFiltration χ n (i + 1) = ρ.charFiltration χ n i :=
   charFiltration_succ_eq_of_not_hasEigenvalue fun h ↦
     hi (by linear_combination (hρ.isWeilNumber_of_hasEigenvalue h).unique (hχ.pow i))
 
-/-- Let `ρ g` be pure of weight `w` relative to `q`, and `χ g` a Weil `q`-number of weight `-2`.
-If the character filtration is exhaustive, `U_0 = U`, and `w ≠ -2 i` for every `i < n`, then
-`U = 0`. This applies when `w` is odd. -/
+/-- Let {lean}`ρ g` be pure of weight {lean}`w` relative to {lean}`q`, and {lean}`χ g` a Weil
+{lean}`q`-number of weight $`-2`. If the character filtration is exhaustive, $`U_0 = U`, and
+$`w \ne -2 i` for every $`i < n`, then $`U = 0`. This applies when {lean}`w` is odd. -/
 theorem subsingleton_of_isPure (hρ : IsPure q w (ρ g)) (hχ : IsWeilNumber q (-2) (χ g : K))
     (hU : ρ.charFiltration χ n 0 = ⊤) (hw : ∀ i < n, w ≠ -2 * i) : Subsingleton V :=
   subsingleton_of_forall_charFiltration_succ_eq hU fun i hi ↦
     charFiltration_succ_eq_of_isPure hρ hχ (hw i hi)
 
-/-- Let `ρ g` be pure of weight `-2 j` relative to `q`, and `χ g` a Weil `q`-number of weight
-`-2`. If the character filtration is exhaustive, `U_0 = U`, then `G` acts on `U` through `χ ^ j`.
+/-- Let {lean}`ρ g` be pure of weight {lean}`-2 * (j : ℤ)` relative to {lean}`q`, and {lean}`χ g` a
+Weil {lean}`q`-number of weight $`-2`. If the character filtration is exhaustive, $`U_0 = U`, then
+{lean}`G` acts on $`U` through $`\chi^j`.
 -/
 theorem apply_eq_pow_smul_of_isPure {j : ℕ} (hρ : IsPure q (-2 * j) (ρ g))
     (hχ : IsWeilNumber q (-2) (χ g : K)) (hU : ρ.charFiltration χ n 0 = ⊤) (h : G) (u : V) :

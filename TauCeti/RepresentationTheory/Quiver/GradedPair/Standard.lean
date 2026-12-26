@@ -9,57 +9,67 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.Basic
 public import TauCeti.RepresentationTheory.Quiver.Multisegment.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard interval pairs of a multisegment
 
-For a multisegment `m`, the standard graded space `m.standardSpace` has one basis vector for
-every *valid label* `(i, a) : m.StandardIndex`: an occurrence label `i : Fin m.card` together
-with an integer degree `a` in the interval `m.occurrenceInterval i`. The basis vector of `(i, a)`
-lies in degree `a`. Repeated intervals of `m` have different occurrence labels and hence
+For a multisegment $`m`, the standard graded space
+{forward_lean (ns := TauCeti.Multisegment)}`standardSpace m` has one basis vector for every _valid
+label_ $`(i, a)` in {forward}`TauCeti.Multisegment.StandardIndex` of $`m`: an occurrence label
+$`i \in \operatorname{Fin}(\operatorname{card}(m))` together with an integer degree $`a` in the
+interval {forward_lean (ns := TauCeti.Multisegment)}`occurrenceInterval m i`. The basis vector of
+$`(i, a)` lies in degree $`a`. Repeated intervals of $`m` have different occurrence labels and hence
 different basis vectors.
 
 The standard raising operator moves each basis vector one step up inside its interval block and
-kills the last vector of the block; the standard lowering operator moves one step down and kills
-the first vector. Together with the grading these give the standard pairs
-`m.standardPair StepDirection.up` and `m.standardPair StepDirection.down`, the direct sums of the
-interval blocks of `m`. They are the explicit models in which commuting operators of opposite
+kills the last vector of the block; the standard lowering operator moves one step down and kills the
+first vector. Together with the grading these give the standard pairs
+{forward_lean (ns := TauCeti.Multisegment)}`standardPair m StepDirection.up` and
+{forward_lean (ns := TauCeti.Multisegment)}`standardPair m StepDirection.down`, the direct sums of
+the interval blocks of $`m`. They are the explicit models in which commuting operators of opposite
 degree are written in block coordinates.
 
-To state the formulas uniformly, `m.standardVector i a` is the basis vector of `(i, a)` when `a`
-lies in the `i`-th interval and `0` otherwise.
+To state the formulas uniformly, {forward_lean (ns := TauCeti.Multisegment)}`standardVector m i a`
+is the basis vector of $`(i, a)` when $`a` lies in the $`i`-th interval and $`0` otherwise.
 
 ## Main definitions
 
-* `TauCeti.Multisegment.standardSpace`: the graded coordinate space spanned by these labels.
-* `TauCeti.Multisegment.standardBasis`: its basis indexed by the valid labels.
-* `TauCeti.Multisegment.standardVector`: the basis vector of a label, or `0` for an invalid one.
-* `TauCeti.Multisegment.standardGradeBasis`: the basis of the degree-`a` piece indexed by the
-  occurrences containing `a`.
-* `TauCeti.Multisegment.standardPair`: the standard raising or lowering pair of `m`.
+* {forward}`TauCeti.Multisegment.standardSpace`: the graded coordinate space spanned by these
+  labels.
+* {forward}`TauCeti.Multisegment.standardBasis`: its basis indexed by the valid labels.
+* {forward}`TauCeti.Multisegment.standardVector`: the basis vector of a label, or $`0` for an
+  invalid one.
+* {forward}`TauCeti.Multisegment.standardGradeBasis`: the basis of the degree-$`a` piece indexed by
+  the occurrences containing $`a`.
+* {forward}`TauCeti.Multisegment.standardPair`: the standard raising or lowering pair of $`m`.
 
 ## Main results
 
-* `TauCeti.Multisegment.n_standardSpace`: the total dimension is `totalLength m`.
-* `TauCeti.Multisegment.finrank_grade_standardSpace`: the degree-`a` dimension is
-  `degreeDimension m a`.
-* `TauCeti.Multisegment.grade_standardSpace`: the degree-`a` piece is spanned by the degree-`a`
-  standard vectors.
-* `TauCeti.Multisegment.standardVector_eq_zero_iff`: a standard vector vanishes exactly when its
-  degree lies outside its interval.
-* `TauCeti.Multisegment.standardVector_inj`: distinct valid labels give distinct vectors.
-* `TauCeti.Multisegment.mem_grade_standardSpace_iff`: grade membership in the coordinates of
-  `standardBasis m`.
-* `TauCeti.Multisegment.standardPair_operator_standardVector`: on a valid label the operator in
-  direction `d` sends the vector of degree `a` to that of degree `a + d.step`.
-* `TauCeti.Multisegment.standardPair_operator_pow_standardVector`: its `k`-th power moves `k`
-  steps, giving zero once the block is left.
+* {forward}`TauCeti.Multisegment.n_standardSpace`: the total dimension is
+  {forward_lean (ns := TauCeti.Multisegment)}`totalLength m`.
+* {forward}`TauCeti.Multisegment.finrank_grade_standardSpace`: the degree-$`a` dimension is
+  {forward_lean (ns := TauCeti.Multisegment)}`degreeDimension m a`.
+* {forward}`TauCeti.Multisegment.grade_standardSpace`: the degree-$`a` piece is spanned by the
+  degree-$`a` standard vectors.
+* {forward}`TauCeti.Multisegment.standardVector_eq_zero_iff`: a standard vector vanishes exactly
+  when its degree lies outside its interval.
+* {forward}`TauCeti.Multisegment.standardVector_inj`: distinct valid labels give distinct vectors.
+* {forward}`TauCeti.Multisegment.mem_grade_standardSpace_iff`: grade membership in the coordinates
+  of {forward_lean (ns := TauCeti.Multisegment)}`standardBasis m`.
+* {forward}`TauCeti.Multisegment.standardPair_operator_standardVector`: on a valid label the
+  operator in direction $`d` sends the vector of degree $`a` to that of degree
+  {forward_lean (ns := TauCeti.Multisegment)}`(a : ℤ) + StepDirection.step d`.
+* {forward}`TauCeti.Multisegment.standardPair_operator_pow_standardVector`: its $`k`-th power moves
+  $`k` steps, giving zero once the block is left.
 
 ## References
 
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.
-* C. Mœglin, J.-L. Waldspurger, *Sur l'involution de Zelevinski*, J. reine angew. Math. 372
+* C. Mœglin, J.-L. Waldspurger, _Sur l'involution de Zelevinski_, J. reine angew. Math. 372
   (1986), 136–177, §II.1.
 -/
 
@@ -75,17 +85,18 @@ variable (m : Multisegment)
 
 /-! ### The standard space -/
 
-/-- The standard graded space of `m`: one coordinate for each valid label `(i, a)`, placed in
-degree `a`. -/
+/-- The standard graded space of {lean}`m`: one coordinate for each valid label $`(i, a)`, placed in
+degree $`a`. -/
 noncomputable def standardSpace : GradedCoordSpace where
   n := Fintype.card (StandardIndex m)
   degree k := ((Fintype.equivFin (StandardIndex m)).symm k).2
 
-/-- The enumeration of the valid labels of `m` by the coordinates of `m.standardSpace`. -/
+/-- The enumeration of the valid labels of {lean}`m` by the coordinates of {lean}`m.standardSpace`.
+-/
 noncomputable def standardIndexEquiv : StandardIndex m ≃ Fin (standardSpace m).n :=
   Fintype.equivFin (StandardIndex m)
 
-/-- The total dimension of the standard space is the total length of `m`. -/
+/-- The total dimension of the standard space is the total length of {lean}`m`. -/
 @[simp]
 theorem n_standardSpace : (standardSpace m).n = totalLength m :=
   card_standardIndex m
@@ -97,7 +108,7 @@ theorem degree_standardSpace_standardIndexEquiv (x : StandardIndex m) :
   simp only [standardSpace, standardIndexEquiv]
   exact congrArg (fun y : StandardIndex m ↦ (y.2 : ℤ)) ((Fintype.equivFin _).symm_apply_apply x)
 
-/-- The basis of the standard space indexed by the valid labels of `m`. -/
+/-- The basis of the standard space indexed by the valid labels of {lean}`m`. -/
 noncomputable def standardBasis : Basis (StandardIndex m) ℂ (standardSpace m).Carrier :=
   (Pi.basisFun ℂ (Fin (standardSpace m).n)).reindex (standardIndexEquiv m).symm
 
@@ -106,7 +117,7 @@ theorem standardBasis_apply (x : StandardIndex m) :
     standardBasis m x = Pi.single (standardIndexEquiv m x) 1 := by
   simp [standardBasis]
 
-/-- The coefficient of a vector at a valid label in `standardBasis m` is its coordinate at the
+/-- The coefficient of a vector at a valid label in {lean}`standardBasis m` is its coordinate at the
 label's coordinate. -/
 @[simp]
 theorem standardBasis_repr_apply (v : (standardSpace m).Carrier) (x : StandardIndex m) :
@@ -123,8 +134,8 @@ theorem standardBasis_mem_grade (x : StandardIndex m) :
 /-! ### Standard vectors -/
 
 open Classical in
-/-- The standard vector of the label `(i, a)`: the basis vector of `(i, a)` when `a` lies in the
-`i`-th interval of `m`, and `0` otherwise. -/
+/-- The standard vector of the label $`(i, a)`: the basis vector of $`(i, a)` when {lean}`a` lies in
+the {lean}`i`-th interval of {lean}`m`, and $`0` otherwise. -/
 noncomputable def standardVector (i : Fin m.card) (a : ℤ) : (standardSpace m).Carrier :=
   if h : a ∈ occurrenceInterval m i then
     standardBasis m (StandardIndex.mk i a h)
@@ -201,8 +212,8 @@ theorem linearIndependent_standardVector :
   convert (standardBasis m).linearIndependent with x
   exact (standardBasis_eq_standardVector x).symm
 
-/-- A vector lies in the degree-`a` piece of the standard space exactly when its coordinates in
-`standardBasis m` vanish at every label of degree different from `a`. -/
+/-- A vector lies in the degree-{lean}`a` piece of the standard space exactly when its coordinates
+in {lean}`standardBasis m` vanish at every label of degree different from {lean}`a`. -/
 theorem mem_grade_standardSpace_iff {a : ℤ} {v : (standardSpace m).Carrier} :
     v ∈ (standardSpace m).grade a ↔
       ∀ x : StandardIndex m, (x.2 : ℤ) ≠ a → (standardBasis m).repr v x = 0 := by
@@ -210,7 +221,8 @@ theorem mem_grade_standardSpace_iff {a : ℤ} {v : (standardSpace m).Carrier} :
   simp only [degree_standardSpace_standardIndexEquiv, standardBasis_repr_apply]
 
 variable (m) in
-/-- The degree-`a` piece of the standard space is spanned by the standard vectors of degree `a`.
+/-- The degree-{lean}`a` piece of the standard space is spanned by the standard vectors of degree
+{lean}`a`.
 -/
 theorem grade_standardSpace (a : ℤ) :
     (standardSpace m).grade a =
@@ -227,8 +239,8 @@ theorem grade_standardSpace (a : ℤ) :
   · rintro _ ⟨i, rfl⟩
     exact standardVector_mem_grade i a
 
-/-- The degree-`a` piece of the standard space is spanned by the standard vectors of the
-occurrences containing `a`. -/
+/-- The degree-{lean}`a` piece of the standard space is spanned by the standard vectors of the
+occurrences containing {lean}`a`. -/
 private theorem grade_standardSpace_eq_span_mem (m : Multisegment) (a : ℤ) :
     (standardSpace m).grade a = Submodule.span ℂ (Set.range
       fun i : {i : Fin m.card // a ∈ occurrenceInterval m i} ↦ standardVector m i a) := by
@@ -241,7 +253,7 @@ private theorem grade_standardSpace_eq_span_mem (m : Multisegment) (a : ℤ) :
   · rintro _ ⟨i, rfl⟩
     exact ⟨i.val, rfl⟩
 
-/-- The standard vectors of the occurrences containing `a` are linearly independent. -/
+/-- The standard vectors of the occurrences containing {lean}`a` are linearly independent. -/
 theorem linearIndependent_standardVector_mem (m : Multisegment) (a : ℤ) :
     LinearIndependent ℂ
       fun i : {i : Fin m.card // a ∈ occurrenceInterval m i} ↦ standardVector m i a := by
@@ -254,15 +266,15 @@ theorem linearIndependent_standardVector_mem (m : Multisegment) (a : ℤ) :
   simp
 
 variable (m) in
-/-- The basis of the degree-`a` piece of the standard space given by the standard vectors of the
-occurrences of `m` containing `a`. -/
+/-- The basis of the degree-{lean}`a` piece of the standard space given by the standard vectors of
+the occurrences of {lean}`m` containing {lean}`a`. -/
 noncomputable def standardGradeBasis (a : ℤ) :
     Basis {i : Fin m.card // a ∈ occurrenceInterval m i} ℂ ((standardSpace m).grade a) :=
   (Basis.span (linearIndependent_standardVector_mem m a)).map
     (LinearEquiv.ofEq _ _ (grade_standardSpace_eq_span_mem m a).symm)
 
-/-- The basis vector of an occurrence `i` containing `a` in `standardGradeBasis m a` is the
-standard vector of `(i, a)`. -/
+/-- The basis vector of an occurrence {lean}`i` containing {lean}`a` in
+{lean}`standardGradeBasis m a` is the standard vector of $`(i, a)`. -/
 @[simp]
 theorem coe_standardGradeBasis_apply (a : ℤ)
     (i : {i : Fin m.card // a ∈ occurrenceInterval m i}) :
@@ -270,8 +282,8 @@ theorem coe_standardGradeBasis_apply (a : ℤ)
   simp [standardGradeBasis]
 
 variable (m) in
-/-- The degree-`a` dimension of the standard space is the number of occurrences of `m` containing
-`a`. -/
+/-- The degree-{lean}`a` dimension of the standard space is the number of occurrences of {lean}`m`
+containing {lean}`a`. -/
 @[simp]
 theorem finrank_grade_standardSpace (a : ℤ) :
     finrank ℂ ((standardSpace m).grade a) = degreeDimension m a := by
@@ -280,8 +292,8 @@ theorem finrank_grade_standardSpace (a : ℤ) :
 
 /-! ### The standard pairs -/
 
-/-- The linear map sending the basis vector of `(i, a)` to the standard vector of
-`(i, a + d.step)`. -/
+/-- The linear map sending the basis vector of $`(i, a)` to the standard vector of
+$`(i, a + \operatorname{step}(d))`. -/
 private noncomputable def standardOperator (m : Multisegment) (d : StepDirection) :
     Module.End ℂ (standardSpace m).Carrier :=
   (standardBasis m).constr ℂ fun x ↦ standardVector m x.1 (x.2 + d.step)
@@ -308,15 +320,16 @@ private theorem isHomogeneous_standardOperator (m : Multisegment) (d : StepDirec
     exact zero_mem _
 
 variable (m) in
-/-- The standard pair of `m` in direction `d`: on each interval block of `m` the operator moves
-each basis vector one step in direction `d`, and kills the last vector of the block when
-`d = up` and the first vector when `d = down`. -/
+/-- The standard pair of {lean}`m` in direction {lean}`d`: on each interval block of {lean}`m` the
+operator moves each basis vector one step in direction {lean}`d`, and kills the last vector of the
+block when {lean}`d = .up` and the first vector when {lean}`d = .down`. -/
 noncomputable def standardPair (d : StepDirection) : GradedPair (standardSpace m) d where
   operator := standardOperator m d
   isHomogeneous := isHomogeneous_standardOperator m d
 
-/-- The standard operator in direction `d` sends the basis vector of a valid label `(i, a)` to the
-standard vector of `(i, a + d.step)`, which is zero when this step leaves the interval. -/
+/-- The standard operator in direction {lean}`d` sends the basis vector of a valid label $`(i, a)`
+to the standard vector of $`(i, a + \operatorname{step}(d))`, which is zero when this step leaves
+the interval. -/
 @[simp]
 theorem standardPair_operator_standardBasis (d : StepDirection) (x : StandardIndex m) :
     (standardPair m d).operator (standardBasis m x) = standardVector m x.1 (x.2 + d.step) :=
@@ -331,8 +344,8 @@ theorem toMatrix'_standardPair_operator (d : StepDirection) (x y : StandardIndex
   rw [LinearMap.toMatrix'_apply, ← standardBasis_apply, standardPair_operator_standardBasis,
     standardVector_standardIndexEquiv]
 
-/-- On a valid label the standard operator in direction `d` moves the standard vector one step in
-direction `d`; the result is zero when this step leaves the interval. -/
+/-- On a valid label the standard operator in direction {lean}`d` moves the standard vector one step
+in direction {lean}`d`; the result is zero when this step leaves the interval. -/
 @[simp]
 theorem standardPair_operator_standardVector (d : StepDirection) {i : Fin m.card} {a : ℤ}
     (h : a ∈ occurrenceInterval m i) :
@@ -365,9 +378,9 @@ theorem standardPair_down_operator_standardVector_fst (i : Fin m.card) :
     StepDirection.step_down, standardVector_eq_zero_iff, NonemptyInterval.mem_def]
   omega
 
-/-- On a valid label the `k`-th power of the standard operator in direction `d` moves the
-standard vector `k` steps in direction `d`. Since intervals are convex, the result is zero
-exactly when the endpoint `a + k * d.step` lies outside the interval. -/
+/-- On a valid label the {lean}`k`-th power of the standard operator in direction {lean}`d` moves
+the standard vector {lean}`k` steps in direction {lean}`d`. Since intervals are convex, the result
+is zero exactly when the endpoint {lean}`a + k * d.step` lies outside the interval. -/
 @[simp]
 theorem standardPair_operator_pow_standardVector (d : StepDirection) {i : Fin m.card} {a : ℤ}
     (h : a ∈ occurrenceInterval m i) (k : ℕ) :
@@ -388,9 +401,9 @@ theorem standardPair_operator_pow_standardVector (d : StepDirection) {i : Fin m.
       cases d <;> simp only [StepDirection.step_up, StepDirection.step_down] at hk ⊢ <;>
         push_cast <;> omega
 
-/-- The `k`-th power of the standard operator in direction `d` sends the basis vector of a valid
-label `(i, a)` to the standard vector of `(i, a + k * d.step)`, which is zero once the block is
-left. -/
+/-- The {lean}`k`-th power of the standard operator in direction {lean}`d` sends the basis vector of
+a valid label $`(i, a)` to the standard vector of $`(i, a + k \cdot \operatorname{step}(d))`, which
+is zero once the block is left. -/
 @[simp]
 theorem standardPair_operator_pow_standardBasis (d : StepDirection) (x : StandardIndex m)
     (k : ℕ) :

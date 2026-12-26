@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Data.Fintype.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop quiver
 
-The loop quiver `•↺` has a single vertex and a single arrow from it to itself. It is the smallest
-quiver that is not acyclic, which makes it the standard boundary case of the theory: its path
-algebra is the infinite-dimensional `k[X]`
-(`TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra`), and it has infinite representation
-type over every field (`TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType`).
+The loop quiver $`\bullet\circlearrowleft` has a single vertex and a single arrow from it to itself.
+It is the smallest quiver that is not acyclic, which makes it the standard boundary case of the
+theory: its path algebra is the infinite-dimensional $`k[X]`
+({module -checked}`TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra`), and it has infinite
+representation type over every field
+({module -checked}`TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType`).
 
 This file defines the vertex and arrow data and classifies paths by their length, independently
 of the algebra and representation theory.
 
 ## Main definitions
 
-* `TauCeti.Quiver.OneLoop`: the vertex type, a singleton, with a `Quiver` instance whose only
-  arrow type is `PUnit`.
-* `TauCeti.Quiver.OneLoop.loop`: the unique arrow, from the vertex to itself.
-* `TauCeti.Quiver.OneLoop.totalPathEquivNat`: paths are classified by their length.
+* {forward}`TauCeti.Quiver.OneLoop`: the vertex type, a singleton, with a {name}`Quiver` instance
+  whose only arrow type is {name}`PUnit`.
+* {forward}`TauCeti.Quiver.OneLoop.loop`: the unique arrow, from the vertex to itself.
+* {forward}`TauCeti.Quiver.OneLoop.totalPathEquivNat`: paths are classified by their length.
 -/
 
 public section
@@ -83,7 +87,7 @@ def totalPathEquivNat : (Σ a b : OneLoop, _root_.Quiver.Path a b) ≃ ℕ where
 theorem totalPathEquivNat_apply (x : Σ a b : OneLoop, _root_.Quiver.Path a b) :
     totalPathEquivNat x = x.2.2.length := (rfl)
 
-/-- The canonical path associated with `n` has length `n`. -/
+/-- The canonical path associated with {lean}`n` has length {lean}`n`. -/
 @[simp]
 theorem length_totalPathEquivNat_symm (n : ℕ) :
     (totalPathEquivNat.symm n).2.2.length = n :=

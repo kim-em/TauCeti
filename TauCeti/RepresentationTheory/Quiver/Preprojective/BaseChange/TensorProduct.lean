@@ -8,17 +8,20 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.BaseChange.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Tensor-product scalar extension of preprojective algebras
 
-For a finite quiver and an algebra of commutative rings `k → l`, the additive preprojective
+For a finite quiver and an algebra of commutative rings $`k \to l`, the additive preprojective
 algebra commutes with scalar extension:
-`l ⊗[k] Π_k(Q) ≃ₐ[l] Π_l(Q)`. The equivalence sends `a ⊗ x` to `a` times the coefficient
-image of `x`, and its inverse sends each path class to the corresponding unit pure tensor.
-No flatness or injectivity hypothesis is needed, and loops and multiple arrows are retained.
+$`l \otimes_k \Pi_k(Q) \simeq_{\operatorname{Alg}[l]} \Pi_l(Q)`. The equivalence sends
+$`a \otimes x` to $`a` times the coefficient image of $`x`, and its inverse sends each path class to
+the corresponding unit pure tensor. No flatness or injectivity hypothesis is needed, and loops and
+multiple arrows are retained.
 
-The scalar-extension construction is adapted from `Zigzag.BaseChange.TensorProduct`.
-Its inverse uses the shared path-algebra tensor lift to send doubled paths to unit pure
+The scalar-extension construction is adapted from the zigzag algebra's tensor-product base-change
+module. Its inverse uses the shared path-algebra tensor lift to send doubled paths to unit pure
 tensors, then descends through the preprojective relation.
 
 ## References

@@ -11,48 +11,52 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Adjacent
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Projective
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The terms of a zigzag braid complex applied to a vertex projective
 
-Let `Z` be the zigzag algebra of a finite simple graph and `P_j = Z e_j` its graded vertex
-projective. The braid complex `B_i = [U_i ⟶ Z]` has the vertex bimodule
-`U_i = Z e_i ⊗_k e_i Z` in cohomological degree `-1` and the regular bimodule in degree `0`.
-Tensoring over `Z` with `P_j` extracts the corner `e_i Z e_j` from the middle:
+Let $`Z` be the zigzag algebra of a finite simple graph and $`P_j = Z e_j` its graded vertex
+projective. The braid complex $`B_i = [U_i \longrightarrow Z]` has the vertex bimodule
+$`U_i = Z e_i \otimes_k e_i Z` in cohomological degree $`-1` and the regular bimodule in degree $`0`.
+Tensoring over $`Z` with $`P_j` extracts the corner $`e_i Z e_j` from the middle:
 
-```text
+```
 U_i ⊗_Z P_j ≅ Z e_i ⊗_k e_i Z e_j.
 ```
 
-The corner is spanned by `e_i` and the volume `x_i`, of internal degrees `0` and `2`, when
-`j = i`; by the arrow from `j` to `i`, of internal degree `1`, when `j` is adjacent to `i`; and
-it vanishes otherwise. Hence, with `M{d}_p = M_{p-d}`,
+The corner is spanned by $`e_i` and the volume $`x_i`, of internal degrees $`0` and $`2`, when
+$`j = i`; by the arrow from $`j` to $`i`, of internal degree $`1`, when $`j` is adjacent to $`i`;
+and it vanishes otherwise. Hence, with $`M\{d\}_p = M_{p-d}`,
 
-```text
+```
 U_i ⊗_Z P_i ≅ P_i ⊞ P_i{2},    U_i ⊗_Z P_j ≅ P_i{1} (j adjacent to i),
 U_i ⊗_Z P_j = 0 (j ≠ i not adjacent to i),    Z ⊗_Z P_j ≅ P_j,
 ```
 
-as graded left `Z`-modules. These are the terms of the image of `B_i` under `- ⊗_Z P_j`.
+as graded left $`Z`-modules. These are the terms of the image of $`B_i` under $`- \otimes_Z P_j`.
 The calculation covers isolated vertices of the public componentwise algebra.
 
 ## Main definitions
 
-* `TauCeti.zigzagBraidProjectiveTensorCornerEquiv`: the carrier identification
-  `U_i ⊗_Z P_j ≃ e_i Z e_j ⊗_k Z e_i`.
-* `TauCeti.zigzagBraidProjectiveTensorSelfIso`: `U_i ⊗_Z P_i ≅ P_i ⊞ P_i{2}`.
-* `TauCeti.zigzagBraidProjectiveTensorAdjIso`: `U_i ⊗_Z P_j ≅ P_i{1}` for `j` adjacent to `i`.
-* `TauCeti.zigzagBraidProjectiveUnitTensorIso`: `Z ⊗_Z P_j ≅ P_j`.
+* {forward}`TauCeti.zigzagBraidProjectiveTensorCornerEquiv`: the carrier identification
+  $`U_i \otimes_Z P_j \simeq e_i Z e_j \otimes_k Z e_i`.
+* {forward}`TauCeti.zigzagBraidProjectiveTensorSelfIso`: $`U_i \otimes_Z P_i \cong P_i \boxplus P_i\{2\}`.
+* {forward}`TauCeti.zigzagBraidProjectiveTensorAdjIso`: $`U_i \otimes_Z P_j \cong P_i\{1\}` for $`j` adjacent to
+  $`i`.
+* {forward}`TauCeti.zigzagBraidProjectiveUnitTensorIso`: $`Z \otimes_Z P_j \cong P_j`.
 
 ## Main results
 
-* `TauCeti.isZero_zigzagBraidProjectiveTensor`: `U_i ⊗_Z P_j` vanishes when `j ≠ i` is not
-  adjacent to `i`.
+* {forward}`TauCeti.isZero_zigzagBraidProjectiveTensor`: $`U_i \otimes_Z P_j` vanishes when $`j \ne i` is
+  not adjacent to $`i`.
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 4.6.
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*, Section 2e.
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 4.6.
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_, Section 2e.
 -/
 
 public section
@@ -89,8 +93,8 @@ private theorem ridSymm_smul (j : V) (a : Z) (n : L j) :
     (TensorProduct.rid k (L j)).symm (a • n) = a • (TensorProduct.rid k (L j)).symm n := by
   simp [TensorProduct.smul_tmul']
 
-/-- Extract the corner `e_i Z e_j` from the tensor product of the vertex bimodule `U_i` with the
-vertex projective `P_j`, leaving the left ideal `Z e_i` as the other factor. -/
+/-- Extract the corner $`e_i Z e_j` from the tensor product of the vertex bimodule $`U_i` with the
+vertex projective $`P_j`, leaving the left ideal $`Z e_i` as the other factor. -/
 def zigzagBraidProjectiveTensorCornerEquiv (i j : V) :
     T i j ≃ₗ[k] cornerSubmodule k (e i) (e j) ⊗[k] L i :=
   (GradedModuleCat.bimoduleModuleTensorUnderlyingEquiv Γ Γ (U i) (P j)).trans
@@ -101,7 +105,7 @@ def zigzagBraidProjectiveTensorCornerEquiv (i j : V) :
       (TensorProduct.congr (spanSingletonBalancedTensorProductEquivCorner k
         (isIdempotentElem_zigzagAlgebraBasis_inl k G i)) (TensorProduct.rid k (L i)))))
 
-/-- On pure tensors, corner extraction multiplies the right ideal factor of `U_i` into `P_j`. -/
+/-- On pure tensors, corner extraction multiplies the right ideal factor of $`U_i` into $`P_j`. -/
 @[simp]
 theorem zigzagBraidProjectiveTensorCornerEquiv_tmul (i j : V) (l : L i) (r : R i) (n : L j) :
     zigzagBraidProjectiveTensorCornerEquiv k G i j
@@ -117,8 +121,8 @@ theorem zigzagBraidProjectiveTensorCornerEquiv_tmul (i j : V) (l : L i) (r : R i
     TensorProduct.comm_tmul, TensorProduct.rid_symm_apply, BalancedTensorProduct.outerFactors_tmul,
     TensorProduct.congr_tmul, TensorProduct.rid_tmul, one_smul]
 
-/-- The inverse of corner extraction inserts the right generator `e_i` of the vertex bimodule and
-reads the corner element in `P_j`. -/
+/-- The inverse of corner extraction inserts the right generator $`e_i` of the vertex bimodule and
+reads the corner element in $`P_j`. -/
 @[simp]
 theorem zigzagBraidProjectiveTensorCornerEquiv_symm_tmul (i j : V)
     (c : cornerSubmodule k (e i) (e j)) (l : L i) :
@@ -137,18 +141,19 @@ theorem zigzagBraidProjectiveTensorCornerEquiv_symm_tmul (i j : V)
 
 /-! ### Inserting shifted vertex projectives -/
 
-/-- A corner element `c ∈ e_i Z e_j`, read in the vertex projective `P_j = Z e_j`. -/
+/-- A corner element $`c \in e_i Z e_j`, read in the vertex projective $`P_j = Z e_j`. -/
 private def cornerToProjective {i j : V} (c : cornerSubmodule k (e i) (e j)) : L j :=
   ⟨c, mem_span_singleton_of_mem_cornerSubmodule c.property⟩
 
-/-- Insert `P_i` into `U_i ⊗_Z P_j` along a corner element `c`: `z ↦ (z ⊗ e_i) ⊗ c`. -/
+/-- Insert $`P_i` into $`U_i \otimes_Z P_j` along a corner element {lean}`c`:
+$`z \mapsto (z \otimes e_i) \otimes c`. -/
 private def insertCorner {i j : V} (c : cornerSubmodule k (e i) (e j)) : P i →ₗ[Z] T i j :=
   (LinearMap.toSpanSingleton Z (T i j)
     (GradedModuleCat.bimoduleModuleTensorTmul Γ Γ (U i) (P j)
       (zigzagBraidBimoduleVertexGenerator k G i)
       (cornerToProjective k G c))).comp (L i).subtype
 
-/-- The insertion along `c` is the inverse corner extraction of `c ⊗ z`. -/
+/-- The insertion along {lean}`c` is the inverse corner extraction of $`c \otimes z`. -/
 private theorem insertCorner_apply {i j : V} (c : cornerSubmodule k (e i) (e j)) (z : L i) :
     insertCorner k G c z = (zigzagBraidProjectiveTensorCornerEquiv k G i j).symm (c ⊗ₜ[k] z) := by
   have he := isIdempotentElem_zigzagAlgebraBasis_inl k G i
@@ -158,8 +163,8 @@ private theorem insertCorner_apply {i j : V} (c : cornerSubmodule k (e i) (e j))
     zigzagBraidBimoduleFactorsEquiv_symm_tmul_smul, one_smul, smul_spanSingletonGenerator he,
     cornerToProjective]
 
-/-- The insertion along a corner element of internal degree `d` is a graded map
-`P_i{d} ⟶ U_i ⊗_Z P_j`. -/
+/-- The insertion along a corner element of internal degree {lean}`d` is a graded map
+$`P_i\{d\} \longrightarrow U_i \otimes_Z P_j`. -/
 private def insertCornerHom {i j : V} {d : ℤ} (c : cornerSubmodule k (e i) (e j))
     (hc : (c : Z) ∈ zigzagAlgebraIntegerGrade k G d) : (P i).shiftObj d ⟶ T i j :=
   GradedModuleCat.ofHom (insertCorner k G c) <| LinearMap.isHomogeneous_def.2 fun p z hz ↦ by
@@ -191,16 +196,16 @@ private theorem volumeCorner_mem (i : V) :
   simpa using (zigzagAlgebraIntegerGrade_ofNat k G 2).ge
     (zigzagAlgebraBasis_inr_inr_mem_grade_two k G i)
 
-/-- Insert `P_i` along the vertex idempotent of the diagonal corner. -/
+/-- Insert $`P_i` along the vertex idempotent of the diagonal corner. -/
 private def selfInl (i : V) : P i ⟶ T i i :=
   (GradedModuleCat.shiftFunctorZeroIso _).inv.app (P i) ≫
     insertCornerHom k G _ (vertexCorner_mem k G i)
 
-/-- Insert `P_i{2}` along the volume of the diagonal corner. -/
+/-- Insert $`P_i\{2\}` along the volume of the diagonal corner. -/
 private def selfInr (i : V) : (P i).shiftObj 2 ⟶ T i i :=
   insertCornerHom k G _ (volumeCorner_mem k G i)
 
-/-- The diagonal corner coordinates identify `U_i ⊗_Z P_i` with two copies of `Z e_i`. -/
+/-- The diagonal corner coordinates identify $`U_i \otimes_Z P_i` with two copies of $`Z e_i`. -/
 private def selfEquiv (i : V) : T i i ≃ₗ[k] L i × L i :=
   (zigzagBraidProjectiveTensorCornerEquiv k G i i).trans
     ((TensorProduct.congr (zigzagAlgebraSelfCornerEquiv k G i) (LinearEquiv.refl k _)).trans
@@ -234,12 +239,12 @@ private instance isIso_selfDesc (i : V) : IsIso (biprod.desc (selfInl k G i) (se
     apply (selfEquiv k G i).injective
     exact selfEquiv_coprod k G i _
 
-/-- **`U_i ⊗_Z P_i ≅ P_i ⊞ P_i{2}`**: the diagonal corner `e_i Z e_i` is spanned by the vertex
-idempotent, of internal degree `0`, and the volume, of internal degree `2`. -/
+/-- *$`U_i \otimes_Z P_i \cong P_i \boxplus P_i\{2\}`*: the diagonal corner $`e_i Z e_i` is spanned by the vertex
+idempotent, of internal degree $`0`, and the volume, of internal degree $`2`. -/
 def zigzagBraidProjectiveTensorSelfIso (i : V) : T i i ≅ P i ⊞ (P i).shiftObj 2 :=
   (asIso (biprod.desc (selfInl k G i) (selfInr k G i))).symm
 
-/-- The summand `P_i` of `U_i ⊗_Z P_i` is inserted along the vertex idempotent of the diagonal
+/-- The summand $`P_i` of $`U_i \otimes_Z P_i` is inserted along the vertex idempotent of the diagonal
 corner. -/
 @[simp]
 theorem zigzagBraidProjectiveTensorSelfIso_inv_inl (i : V) (z : L i) :
@@ -253,7 +258,7 @@ theorem zigzagBraidProjectiveTensorSelfIso_inv_inl (i : V) (z : L i) :
     GradedModuleCat.hom_shiftFunctorZeroIso_inv_app, LinearMap.id_apply]
   exact insertCornerHom_apply k G _ _ _
 
-/-- The summand `P_i{2}` of `U_i ⊗_Z P_i` is inserted along the volume of the diagonal corner. -/
+/-- The summand $`P_i\{2\}` of $`U_i \otimes_Z P_i` is inserted along the volume of the diagonal corner. -/
 @[simp]
 theorem zigzagBraidProjectiveTensorSelfIso_inv_inr (i : V) (z : L i) :
     (zigzagBraidProjectiveTensorSelfIso k G i).inv.hom
@@ -272,11 +277,11 @@ private theorem arrowCorner_mem {i j : V} (h : G.Adj j i) :
   simpa using (zigzagAlgebraIntegerGrade_ofNat k G 1).ge
     (zigzagAlgebraBasis_inr_inl_mem_grade_one k G (⟨(j, i), h⟩ : G.Dart))
 
-/-- Insert `P_i{1}` along the arrow spanning the adjacent corner. -/
+/-- Insert $`P_i\{1\}` along the arrow spanning the adjacent corner. -/
 private def adjInsert {i j : V} (h : G.Adj j i) : (P i).shiftObj 1 ⟶ T i j :=
   insertCornerHom k G _ (arrowCorner_mem k G h)
 
-/-- The arrow coordinate identifies `U_i ⊗_Z P_j` with `Z e_i` for adjacent `j`. -/
+/-- The arrow coordinate identifies $`U_i \otimes_Z P_j` with $`Z e_i` for adjacent {lean}`j`. -/
 private def adjEquiv {i j : V} (h : G.Adj j i) : T i j ≃ₗ[k] L i :=
   (zigzagBraidProjectiveTensorCornerEquiv k G i j).trans
     ((TensorProduct.congr (zigzagAlgebraAdjacentCornerEquiv k G h) (LinearEquiv.refl k _)).trans
@@ -295,12 +300,13 @@ private instance isIso_adjInsert {i j : V} (h : G.Adj j i) : IsIso (adjInsert k 
   · apply (adjEquiv k G h).injective
     exact adjEquiv_adjInsert k G h _
 
-/-- **`U_i ⊗_Z P_j ≅ P_i{1}` for `j` adjacent to `i`**: the corner `e_i Z e_j` is spanned by the
-arrow from `j` to `i`, of internal degree `1`. -/
+/-- *$`U_i \otimes_Z P_j \cong P_i\{1\}` for {lean}`j` adjacent to {lean}`i`*: the corner $`e_i Z e_j` is spanned
+by the arrow from {lean}`j` to {lean}`i`, of internal degree $`1`. -/
 def zigzagBraidProjectiveTensorAdjIso {i j : V} (h : G.Adj j i) : T i j ≅ (P i).shiftObj 1 :=
   (asIso (adjInsert k G h)).symm
 
-/-- The inverse of the adjacent isomorphism inserts `P_i{1}` along the arrow from `j` to `i`. -/
+/-- The inverse of the adjacent isomorphism inserts $`P_i\{1\}` along the arrow from {lean}`j` to
+{lean}`i`. -/
 @[simp]
 theorem zigzagBraidProjectiveTensorAdjIso_inv_apply {i j : V} (h : G.Adj j i) (z : L i) :
     (zigzagBraidProjectiveTensorAdjIso k G h).inv.hom z =
@@ -310,7 +316,8 @@ theorem zigzagBraidProjectiveTensorAdjIso_inv_apply {i j : V} (h : G.Adj j i) (z
 
 /-! ### Vanishing corners and the regular bimodule -/
 
-/-- **`U_i ⊗_Z P_j = 0` for `j ≠ i` not adjacent to `i`**: the corner `e_i Z e_j` vanishes. -/
+/-- *$`U_i \otimes_Z P_j = 0` for $`j \ne i` not adjacent to {lean}`i`*: the corner $`e_i Z e_j` vanishes.
+-/
 theorem isZero_zigzagBraidProjectiveTensor {i j : V} (hij : i ≠ j) (hadj : ¬ G.Adj i j) :
     IsZero (T i j) := by
   have : Subsingleton (cornerSubmodule k (e i) (e j)) := by
@@ -319,13 +326,13 @@ theorem isZero_zigzagBraidProjectiveTensor {i j : V} (hij : i ≠ j) (hadj : ¬ 
   have := (zigzagBraidProjectiveTensorCornerEquiv k G i j).toEquiv.subsingleton
   exact GradedModuleCat.isZero_of_subsingleton _
 
-/-- **`Z ⊗_Z P_j ≅ P_j`**: the regular bimodule acts as the identity on the vertex projective. -/
+/-- *$`Z \otimes_Z P_j \cong P_j`*: the regular bimodule acts as the identity on the vertex projective. -/
 def zigzagBraidProjectiveUnitTensorIso (j : V) :
     GradedModuleCat.bimoduleModuleTensorObj Γ Γ (zigzagGradedBimodule k G) (P j) ≅ P j :=
   ((GradedModuleCat.bimoduleModuleTensor Γ Γ).mapIso (zigzagGradedBimoduleUnitIso k G).symm).app
       (P j) ≪≫ GradedModuleCat.bimoduleModuleTensorLeftUnitor.{w} Γ (P j)
 
-/-- The identification `Z ⊗_Z P_j ≅ P_j` is the action of `Z` on `P_j`. -/
+/-- The identification $`Z \otimes_Z P_j \cong P_j` is the action of $`Z` on $`P_j`. -/
 @[simp]
 theorem zigzagBraidProjectiveUnitTensorIso_hom_tmul (j : V) (x : zigzagGradedBimodule k G)
     (n : L j) :

@@ -9,51 +9,55 @@ public import TauCeti.Combinatorics.SimpleGraph.Finite
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Isomorphism
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
 import TauCeti.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signless preprojective algebras of induced subgraphs
 
-If `H` is the subgraph of a finite simple graph `G` induced on a set of vertices, killing the
-vertices outside `H` and every arrow incident to them defines a surjective algebra homomorphism
+If $`H` is the subgraph of a finite simple graph $`G` induced on a set of vertices, killing the
+vertices outside $`H` and every arrow incident to them defines a surjective algebra homomorphism
 
-```text
+```
 Π⁺(G) ⟶ Π⁺(H).
 ```
 
-Here `Π⁺` denotes the signless preprojective algebra.  At a retained vertex, the signless
-relation of `G` maps to the relation of `H`; at a deleted vertex it maps to zero.  Composing with
-the graph-isomorphism equivalence `TauCeti.signlessPreprojectiveAlgebraEquiv` extends this
-quotient map to any induced-subgraph embedding `f : G ↪g H`.  Consequently finite-dimensionality
-descends from a graph to each of its induced subgraphs.  In particular, this reduction lets a
-finite-dimensionality calculation for the exceptional diagram `E₈` supply the corresponding
-results for `E₇` and `E₆` after deleting end vertices.
+Here $`\Pi^+` denotes the signless preprojective algebra. At a retained vertex, the signless
+relation of $`G` maps to the relation of $`H`; at a deleted vertex it maps to zero. Composing with
+the graph-isomorphism equivalence {name}`TauCeti.signlessPreprojectiveAlgebraEquiv` extends this
+quotient map to any induced-subgraph embedding $`f : G \hookrightarrow g H`. Consequently
+finite-dimensionality descends from a graph to each of its induced subgraphs. In particular, this
+reduction lets a finite-dimensionality calculation for the exceptional diagram $`E_8` supply the
+corresponding results for $`E_7` and $`E_6` after deleting end vertices.
 
 ## Main definitions
 
-* `TauCeti.signlessPreprojectiveInducedSubgraphHom`: the quotient map from the signless
+* {forward}`TauCeti.signlessPreprojectiveInducedSubgraphHom`: the quotient map from the signless
   preprojective algebra of a graph to that of an induced subgraph.
-* `TauCeti.signlessPreprojectiveEmbeddingHom`: the quotient map `Π⁺(H) →ₐ[k] Π⁺(G)` attached to an
-  induced-subgraph embedding `f : G ↪g H`.
+* {forward}`TauCeti.signlessPreprojectiveEmbeddingHom`: the quotient map $`\Pi^+(H) \to \Pi^+(G)` (a
+  $`k`-algebra homomorphism) attached to an induced-subgraph embedding $`f : G \hookrightarrow g H`.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveInducedSubgraphHom_surjective` and
-  `TauCeti.signlessPreprojectiveEmbeddingHom_surjective`: both restriction maps are surjective.
-* `TauCeti.signlessPreprojectiveInducedSubgraphHom_mem_signlessPreprojectiveGrade`,
-  `TauCeti.signlessPreprojectiveEmbeddingHom_mem_signlessPreprojectiveGrade`,
-  `TauCeti.exists_mem_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom_eq`, and
-  `TauCeti.map_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom`: the restriction maps
-  preserve the path-length grading, and along `f : G ↪g H` the degree-`d` piece of `Π⁺(H)` maps
-  onto the degree-`d` piece of `Π⁺(G)`.
-* `TauCeti.signlessPreprojectiveEmbeddingHom_ofPath_toPath`,
-  `TauCeti.signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_left`,
-  `TauCeti.signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_left`,
-  `TauCeti.signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_right`, and
-  `TauCeti.signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_right`: evaluation of
-  the embedding quotient on arrows inside and outside `Set.range f`.
-* `TauCeti.moduleFinite_signlessPreprojectiveAlgebra_induce` and
-  `TauCeti.moduleFinite_signlessPreprojectiveAlgebra_of_embedding`: finite generation over the
-  coefficient ring descends along induced subgraphs and graph embeddings.
+* {forward}`TauCeti.signlessPreprojectiveInducedSubgraphHom_surjective` and
+  {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_surjective`: both restriction maps are
+  surjective.
+* {forward}`TauCeti.signlessPreprojectiveInducedSubgraphHom_mem_signlessPreprojectiveGrade`,
+  {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_mem_signlessPreprojectiveGrade`,
+  {forward}`TauCeti.exists_mem_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom_eq`, and
+  {forward}`TauCeti.map_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom`: the
+  restriction maps preserve the path-length grading, and along $`f : G \hookrightarrow g H` the
+  degree-$`d` piece of $`\Pi^+(H)` maps onto the degree-$`d` piece of $`\Pi^+(G)`.
+* {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_ofPath_toPath`,
+  {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_left`,
+  {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_left`,
+  {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_right`,
+  and {forward}`TauCeti.signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_right`:
+  evaluation of the embedding quotient on arrows inside and outside {forward_lean}`Set.range f`.
+* {forward}`TauCeti.moduleFinite_signlessPreprojectiveAlgebra_induce` and
+  {forward}`TauCeti.moduleFinite_signlessPreprojectiveAlgebra_of_embedding`: finite generation over
+  the coefficient ring descends along induced subgraphs and graph embeddings.
 
 ## References
 
@@ -279,7 +283,7 @@ private theorem inducedSubgraphPathAlgebraHom_backtrackElem {i j : V} (h : G.Adj
   · rw [← map_mul, ofArrow_symm_mul_ofArrow]
   all_goals simp
 
-/-- The restricted backtrack elements at a vertex of `S` sum to zero. -/
+/-- The restricted backtrack elements at a vertex of {lean}`S` sum to zero. -/
 private theorem sum_inducedSubgraphPathAlgebraHom_backtrackElem_eq_zero {v : V} (hv : v ∈ S)
     [Fintype (G.neighborSet v)] :
     ∑ w : G.neighborSet v,
@@ -475,8 +479,9 @@ theorem signlessPreprojectiveInducedSubgraphHom_mem_signlessPreprojectiveGrade
   rw [inducedSubgraphPathAlgebraHom, liftAlgHom_ofPath]
   exact inducedSubgraphPath_mem_signlessPreprojectiveGrade k G S p
 
-/-- **The induced-subgraph homomorphism is graded-surjective**: the image of the degree-`d` graded
-piece of `Π⁺(G)` is the degree-`d` graded piece of `Π⁺(G.induce S)`. -/
+/-- *The induced-subgraph homomorphism is graded-surjective*: the image of the degree-{lean}`d`
+graded piece of $`\Pi^+(G)` is the degree-{lean}`d` graded piece of
+$`\Pi^+` of the induced subgraph {lean}`G.induce S`. -/
 theorem signlessPreprojectiveGrade_map_signlessPreprojectiveInducedSubgraphHom (d : ℕ) :
     (signlessPreprojectiveGrade k (DoubledQuiver G) d).map
         (signlessPreprojectiveInducedSubgraphHom k G S).toLinearMap =
@@ -524,15 +529,16 @@ variable (k : Type w) [CommRing k] {V : Type u} {W : Type v} [Finite V] [Finite 
   {G : SimpleGraph V} {H : SimpleGraph W} [∀ i, Fintype (G.neighborSet i)]
 
 /-- The surjective algebra homomorphism from the signless preprojective algebra of a finite graph
-`H` to that of an embedded induced subgraph `G`, obtained by restricting to `Set.range f` and
-identifying it with `G` along `f.isoInduceRange.symm`. -/
+{lean}`H` to that of an embedded induced subgraph {lean}`G`, obtained by restricting to
+{lean}`Set.range f` and identifying it with {lean}`G` along {lean}`f.isoInduceRange.symm`. -/
 noncomputable def signlessPreprojectiveEmbeddingHom (f : G ↪g H) :
     signlessPreprojectiveAlgebra k (DoubledQuiver H) →ₐ[k]
       signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   (signlessPreprojectiveAlgebraEquiv k f.isoInduceRange.symm).toAlgHom.comp
     (signlessPreprojectiveInducedSubgraphHom k H (Set.range f))
 
-/-- The induced-embedding homomorphism sends the idempotent at `f i` to the idempotent at `i`. -/
+/-- The induced-embedding homomorphism sends the idempotent at {lean}`f i` to the idempotent at
+{lean}`i`. -/
 @[simp]
 theorem signlessPreprojectiveEmbeddingHom_vertexIdempotent (f : G ↪g H) (i : V) :
     signlessPreprojectiveEmbeddingHom k f
@@ -547,7 +553,7 @@ theorem signlessPreprojectiveEmbeddingHom_vertexIdempotent (f : G ↪g H) (i : V
     signlessPreprojectiveAlgebraEquiv_signlessPreprojectiveMk, pathAlgebraEquiv_vertexIdempotent,
     SimpleGraph.Embedding.isoInduceRange_apply]
 
-/-- The induced-embedding homomorphism kills every vertex idempotent outside `Set.range f`. -/
+/-- The induced-embedding homomorphism kills every vertex idempotent outside {lean}`Set.range f`. -/
 @[simp]
 theorem signlessPreprojectiveEmbeddingHom_vertexIdempotent_of_notMem (f : G ↪g H) {w : W}
     (hw : w ∉ Set.range f) :
@@ -555,9 +561,9 @@ theorem signlessPreprojectiveEmbeddingHom_vertexIdempotent_of_notMem (f : G ↪g
         (signlessPreprojectiveMk k _ (vertexIdempotent k (vertex H w))) = 0 := by
   simp [signlessPreprojectiveEmbeddingHom, hw]
 
-/-- The induced-embedding homomorphism sends the doubled arrow along an image edge of `f` to the
-corresponding doubled arrow of `G`. Deliberately not a `simp` lemma, since
-`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewrites its left-hand side. -/
+/-- The induced-embedding homomorphism sends the doubled arrow along an image edge of {lean}`f` to
+the corresponding doubled arrow of {lean}`G`. Deliberately not a {tactic}`simp` lemma, since
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewrites its left-hand side. -/
 theorem signlessPreprojectiveEmbeddingHom_ofArrow (f : G ↪g H) {i j : V} (h : G.Adj i j) :
     signlessPreprojectiveEmbeddingHom k f
         (signlessPreprojectiveMk k _ (ofArrow (arrow H (f.map_adj_iff.mpr h)))) =
@@ -579,9 +585,9 @@ theorem signlessPreprojectiveEmbeddingHom_ofArrow (f : G ↪g H) {i j : V} (h : 
   intro _
   congr 2
 
-/-- The embedding homomorphism sends the length-one path of an arrow `f i ⟶ f j` to the
-length-one path of `i ⟶ j`. This is the simp-normal form of
-`signlessPreprojectiveEmbeddingHom_ofArrow`. -/
+/-- The embedding homomorphism sends the length-one path of an arrow $`f i \longrightarrow f j` to
+the length-one path of $`i \longrightarrow j`. This is the simp-normal form of
+{name}`signlessPreprojectiveEmbeddingHom_ofArrow`. -/
 @[simp]
 theorem signlessPreprojectiveEmbeddingHom_ofPath_toPath (f : G ↪g H) {i j : V}
     (h : H.Adj (f i) (f j)) :
@@ -594,8 +600,8 @@ theorem signlessPreprojectiveEmbeddingHom_ofPath_toPath (f : G ↪g H) {i j : V}
   exact signlessPreprojectiveEmbeddingHom_ofArrow k f (f.map_adj_iff.mp h)
 
 /-- The embedding homomorphism kills the length-one path of an arrow whose source lies outside
-`Set.range f`. This is the simp-normal form of
-`signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_left`. -/
+{lean}`Set.range f`. This is the simp-normal form of
+{forward}`signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_left`. -/
 @[simp]
 theorem signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_left
     (f : G ↪g H) {u v : W} (h : H.Adj u v) (hu : u ∉ Set.range f) :
@@ -607,10 +613,10 @@ theorem signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_
     AlgEquiv.coe_toAlgHom, signlessPreprojectiveInducedSubgraphHom_ofArrow, dite_eq_right hu,
     map_zero]
 
-/-- The embedding homomorphism kills an arrow whose source lies outside `Set.range f`. This is not
-a simp lemma: `ofArrow` is not in simp-normal form, and
-`signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_left` covers its normal
-form. -/
+/-- The embedding homomorphism kills an arrow whose source lies outside {lean}`Set.range f`. This is
+not a simp lemma: {name}`ofArrow` is not in simp-normal form, and
+{name}`signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_left` covers its
+normal form. -/
 theorem signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_left
     (f : G ↪g H) {u v : W} (h : H.Adj u v) (hu : u ∉ Set.range f) :
     signlessPreprojectiveEmbeddingHom k f
@@ -619,8 +625,8 @@ theorem signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_left
     signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_left k f h hu]
 
 /-- The embedding homomorphism kills the length-one path of an arrow whose target lies outside
-`Set.range f`. This is the simp-normal form of
-`signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_right`. -/
+{lean}`Set.range f`. This is the simp-normal form of
+{forward}`signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_right`. -/
 @[simp]
 theorem signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_right
     (f : G ↪g H) {u v : W} (h : H.Adj u v) (hv : v ∉ Set.range f) :
@@ -634,10 +640,10 @@ theorem signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_
   · rw [dite_eq_left hu, dite_eq_right hv, map_zero]
   · rw [dite_eq_right hu, map_zero]
 
-/-- The embedding homomorphism kills an arrow whose target lies outside `Set.range f`. This is not
-a simp lemma: `ofArrow` is not in simp-normal form, and
-`signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_right` covers its normal
-form. -/
+/-- The embedding homomorphism kills an arrow whose target lies outside {lean}`Set.range f`. This is
+not a simp lemma: {name}`ofArrow` is not in simp-normal form, and
+{name}`signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_right` covers its
+normal form. -/
 theorem signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_right
     (f : G ↪g H) {u v : W} (h : H.Adj u v) (hv : v ∉ Set.range f) :
     signlessPreprojectiveEmbeddingHom k f
@@ -645,8 +651,8 @@ theorem signlessPreprojectiveEmbeddingHom_ofArrow_eq_zero_of_notMem_range_right
   rw [ofArrow_eq_ofPath,
     signlessPreprojectiveEmbeddingHom_ofPath_toPath_eq_zero_of_notMem_range_right k f h hv]
 
-/-- Pushing a basis path of `DoubledQuiver G` forward along `f.toHom` and restricting along
-`signlessPreprojectiveEmbeddingHom k f` recovers its class in `Π⁺(G)`. -/
+/-- Pushing a basis path of {lean}`DoubledQuiver G` forward along {lean}`f.toHom` and restricting
+along {lean}`signlessPreprojectiveEmbeddingHom k f` recovers its class in $`\Pi^+(G)`. -/
 @[simp]
 theorem signlessPreprojectiveEmbeddingHom_ofPath_mapTotalPath (f : G ↪g H)
     (x : Quiver.TotalPath (DoubledQuiver G)) :
@@ -678,8 +684,9 @@ theorem signlessPreprojectiveEmbeddingHom_surjective (f : G ↪g H) :
   (signlessPreprojectiveAlgebraEquiv k f.isoInduceRange.symm).surjective.comp
     (signlessPreprojectiveInducedSubgraphHom_surjective k H (Set.range f))
 
-/-- The restriction homomorphism attached to an induced-subgraph embedding `f : G ↪g H` preserves
-the path-length grading of the signless preprojective algebra. -/
+/-- The restriction homomorphism attached to an induced-subgraph embedding
+$`f : G \hookrightarrow g H` preserves the path-length grading of the signless preprojective
+algebra. -/
 theorem signlessPreprojectiveEmbeddingHom_mem_signlessPreprojectiveGrade (f : G ↪g H) {d : ℕ}
     {x : signlessPreprojectiveAlgebra k (DoubledQuiver H)}
     (hx : x ∈ signlessPreprojectiveGrade k (DoubledQuiver H) d) :
@@ -688,8 +695,9 @@ theorem signlessPreprojectiveEmbeddingHom_mem_signlessPreprojectiveGrade (f : G 
     signlessPreprojectiveAlgebraEquiv_mem_signlessPreprojectiveGrade_iff]
   exact signlessPreprojectiveInducedSubgraphHom_mem_signlessPreprojectiveGrade k H (Set.range f) hx
 
-/-- Every homogeneous element of degree `d` in `Π⁺(G)` lifts along `f : G ↪g H` to a homogeneous
-element of the same degree `d` in `Π⁺(H)`. -/
+/-- Every homogeneous element of degree {lean}`d` in $`\Pi^+(G)` lifts along
+$`f : G \hookrightarrow g H` to a homogeneous element of the same degree {lean}`d` in $`\Pi^+(H)`.
+-/
 theorem exists_mem_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom_eq
     (f : G ↪g H) {d : ℕ} {x : signlessPreprojectiveAlgebra k (DoubledQuiver G)}
     (hx : x ∈ signlessPreprojectiveGrade k (DoubledQuiver G) d) :
@@ -715,8 +723,9 @@ theorem exists_mem_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom_
     obtain ⟨zu, hzu, hfu⟩ := hu
     exact ⟨c • zu, Submodule.smul_mem _ c hzu, by rw [map_smul, map_smul, hfu]⟩
 
-/-- The restriction homomorphism attached to an induced-subgraph embedding `f : G ↪g H` maps each
-degree-`d` piece of `Π⁺(H)` onto the degree-`d` piece of `Π⁺(G)`. -/
+/-- The restriction homomorphism attached to an induced-subgraph embedding
+$`f : G \hookrightarrow g H` maps each degree-{lean}`d` piece of $`\Pi^+(H)` onto the
+degree-{lean}`d` piece of $`\Pi^+(G)`. -/
 theorem map_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom (f : G ↪g H) (d : ℕ) :
     (signlessPreprojectiveGrade k (DoubledQuiver H) d).map
         (signlessPreprojectiveEmbeddingHom k f).toLinearMap =
@@ -729,7 +738,7 @@ theorem map_signlessPreprojectiveGrade_signlessPreprojectiveEmbeddingHom (f : G 
     exact ⟨z, hz, rfl⟩
 
 /-- Finite generation over the coefficient ring descends along any induced-subgraph embedding
-`f : G ↪g H`. -/
+$`f : G \hookrightarrow g H`. -/
 theorem moduleFinite_signlessPreprojectiveAlgebra_of_embedding (f : G ↪g H)
     [Module.Finite k (signlessPreprojectiveAlgebra k (DoubledQuiver H))] :
     Module.Finite k (signlessPreprojectiveAlgebra k (DoubledQuiver G)) :=

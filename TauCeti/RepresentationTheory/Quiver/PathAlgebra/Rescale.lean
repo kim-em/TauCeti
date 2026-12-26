@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the arrows of a path algebra
 
-A labelling of the arrows of a quiver by scalars multiplies out along a path to the *weight* of
+A labelling of the arrows of a quiver by scalars multiplies out along a path to the _weight_ of
 that path, and rescaling every basis path by its weight is an algebra endomorphism of the path
 algebra: weights are multiplicative under concatenation and trivial on the vertex idempotents,
-which is exactly what the universal property `TauCeti.PathAlgebra.liftAlgHom` asks for. Two
-rescalings compose by multiplying labellings, and the constant labelling `1` rescales by the
+which is exactly what the universal property {name}`TauCeti.PathAlgebra.liftAlgHom` asks for. Two
+rescalings compose by multiplying labellings, and the constant labelling $`1` rescales by the
 identity, so a labelling by units rescales by an algebra automorphism, inverted by the labelling
 by inverses.
 
@@ -25,25 +28,27 @@ give the gauge changes used to compare preprojective presentations.
 
 ## Implementation notes
 
-A labelling of the arrows is spelled out as the dependent function type `∀ ⦃a b⦄, (a ⟶ b) → k`
-rather than through Mathlib's `Quiver.Labelling`, which is a non-reducible definition of the same
-type: rewriting with a lemma whose labelling argument is a metavariable of that type fails, since
-the metavariable cannot be applied to an arrow before the definition is unfolded.
+A labelling of the arrows is spelled out as the dependent function type
+$`\forall \{\!\{a\ b\}\!\},\ (a \longrightarrow b) \to k` rather than through Mathlib's
+{name}`Quiver.Labelling`, which is a non-reducible definition of the same type: rewriting with a
+lemma whose labelling argument is a metavariable of that type fails, since the metavariable cannot
+be applied to an arrow before the definition is unfolded.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.rescale`: the algebra endomorphism multiplying each basis path by its
-  weight.
+* {forward}`TauCeti.PathAlgebra.rescale`: the algebra endomorphism multiplying each basis path by
+  its weight.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.rescale_ofArrow`: an arrow is multiplied by its own label.
-* `TauCeti.PathAlgebra.rescale_vertexIdempotent`: the vertex idempotents are fixed.
-* `TauCeti.PathAlgebra.rescale_comp_rescale`: rescalings compose by multiplying labellings.
-* `TauCeti.PathAlgebra.rescale_one`: the constant labelling `1` rescales by the identity.
-* `TauCeti.PathAlgebra.rescale_congr`: pointwise equal labellings give equal rescalings.
-* `TauCeti.PathAlgebra.rescale_mem_gradeBy` and `TauCeti.PathAlgebra.rescale_mem_grade`: rescaling
-  preserves the grading by any arrow weight, in particular the path-length grading.
+* {forward}`TauCeti.PathAlgebra.rescale_ofArrow`: an arrow is multiplied by its own label.
+* {forward}`TauCeti.PathAlgebra.rescale_vertexIdempotent`: the vertex idempotents are fixed.
+* {forward}`TauCeti.PathAlgebra.rescale_comp_rescale`: rescalings compose by multiplying labellings.
+* {forward}`TauCeti.PathAlgebra.rescale_one`: the constant labelling $`1` rescales by the identity.
+* {forward}`TauCeti.PathAlgebra.rescale_congr`: pointwise equal labellings give equal rescalings.
+* {forward}`TauCeti.PathAlgebra.rescale_mem_gradeBy` and
+  {forward}`TauCeti.PathAlgebra.rescale_mem_grade`: rescaling preserves the grading by any arrow
+  weight, in particular the path-length grading.
 -/
 
 public section
@@ -88,9 +93,9 @@ private theorem rescale_hone :
   simp only [_root_.Quiver.Path.weight_nil, one_smul, ← vertexIdempotent_eq_ofPath]
   exact (@one_def k Q _ _ _ (Fintype.ofFinite Q)).symm
 
-/-- The **arrow rescaling** attached to a labelling `c` of the arrows of `Q` by scalars: the algebra
-endomorphism of the path algebra multiplying each basis path by its weight. Equivalently it fixes
-every vertex idempotent and multiplies each arrow by its label. -/
+/-- The *arrow rescaling* attached to a labelling {lean}`c` of the arrows of {lean}`Q` by scalars:
+the algebra endomorphism of the path algebra multiplying each basis path by its weight. Equivalently
+it fixes every vertex idempotent and multiplies each arrow by its label. -/
 noncomputable def rescale : pathAlgebra k Q →ₐ[k] pathAlgebra k Q :=
   liftAlgHom k
     (fun x => _root_.Quiver.Path.weight (fun {_ _} f => c f) x.2.2 • ofPath x)
@@ -124,7 +129,7 @@ theorem rescale_one : rescale (fun _ _ _ => (1 : k)) = AlgHom.id k (pathAlgebra 
     simp only [AlgHom.toLinearMap_apply, coe_pathAlgebraBasis, rescale_ofPath,
       _root_.Quiver.Path.weight_const, one_pow, one_smul, AlgHom.id_apply]
 
-/-- **Rescalings compose by multiplying labellings.** -/
+/-- *Rescalings compose by multiplying labellings.* -/
 @[simp]
 theorem rescale_comp_rescale :
     (rescale c).comp (rescale d) = rescale (fun _ _ e => c e * d e) :=
@@ -147,7 +152,7 @@ theorem rescale_rescale_of_mul_eq_one
   rw [← AlgHom.comp_apply, rescale_comp_rescale,
     rescale_congr _ _ h, rescale_one, AlgHom.id_apply]
 
-/-- **Arrow rescaling is graded for every arrow weight**: it multiplies each basis path by a
+/-- *Arrow rescaling is graded for every arrow weight*: it multiplies each basis path by a
 scalar, so it preserves the span of the paths of any given weight. -/
 theorem rescale_mem_gradeBy {M : Type*} [AddMonoid M] (wt : ∀ {a b : Q}, (a ⟶ b) → M) {m : M}
     {x : pathAlgebra k Q} (hx : x ∈ gradeBy k wt m) : rescale c x ∈ gradeBy k wt m := by
@@ -161,7 +166,7 @@ theorem rescale_mem_gradeBy {M : Type*} [AddMonoid M] (wt : ∀ {a b : Q}, (a �
   | add u v _ _ ihu ihv => rw [map_add]; exact add_mem ihu ihv
   | smul a u _ ih => rw [map_smul]; exact Submodule.smul_mem _ a ih
 
-/-- **Arrow rescaling preserves the path-length grading.** -/
+/-- *Arrow rescaling preserves the path-length grading.* -/
 theorem rescale_mem_grade {n : ℕ} {x : pathAlgebra k Q} (hx : x ∈ grade k Q n) :
     rescale c x ∈ grade k Q n := by
   rw [← gradeBy_const_one] at hx ⊢

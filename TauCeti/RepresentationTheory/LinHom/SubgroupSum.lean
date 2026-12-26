@@ -7,20 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of the conjugation action over a subgroup
 
-Let `ρ` be a representation of a group `G` on `V`, let `σ = Representation.linHom ρ ρ` be the
-conjugation action `σ g f = ρ g ∘ f ∘ ρ g⁻¹` of `G` on `End V`, and let `N` be a finite subgroup
-of `G`. Every value of the sum `S = ∑ n ∈ N, σ n` commutes with the action of `N`. When the
-`N`-equivariant endomorphisms of `V` form a line, as they do by Schur's lemma when `ρ` restricts
-irreducibly to `N` over an algebraically closed field, every value of `S` is therefore a scalar,
-and so is fixed by `σ g` for every `g ∈ G`, not only for `g ∈ N`
-(`Representation.linHom_mul_sum_linHom_eq`).
+Let $`\rho` be a representation of a group $`G` on $`V`, let $`\sigma` =
+{name}`Representation.linHom` $`\rho` $`\rho` be the conjugation action
+$`\sigma g f = \rho g \circ f \circ \rho g^{-1}` of $`G` on $`\operatorname{End} V`, and let $`N` be
+a finite subgroup of $`G`. Every value of the sum $`S = \sum_{n \in N} \sigma(n)` commutes with the
+action of $`N`. When the $`N`-equivariant endomorphisms of $`V` form a line, as they do by Schur's
+lemma when $`\rho` restricts irreducibly to $`N` over an algebraically closed field, every value of
+$`S` is therefore a scalar, and so is fixed by $`\sigma g` for every $`g \in G`, not only for
+$`g \in N` ({forward}`Representation.linHom_mul_sum_linHom_eq`).
 
 This is the step in the proof of Gallagher's correspondence that computes the norm of a character
-on a coset of `N`.
+on a coset of $`N`.
 -/
 
 public section
@@ -31,9 +35,10 @@ open Module
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **Sums of the conjugation action over a subgroup are `G`-invariant under Schur's condition**:
-if the `N`-equivariant endomorphisms of `V` form a line, then `σ g ∘ S = S` for every `g ∈ G`,
-where `σ = Representation.linHom ρ ρ` and `S = ∑ n ∈ N, σ n`. -/
+/-- *Sums of the conjugation action over a subgroup are {lean}`G`-invariant under Schur's
+condition*: if the {lean}`N`-equivariant endomorphisms of {lean}`V` form a line, then
+$`\sigma g \circ S = S` for every $`g \in G`, where $`\sigma` = {name}`Representation.linHom`
+$`\rho` $`\rho` and $`S = \sum_{n \in N} \sigma(n)`. -/
 theorem linHom_mul_sum_linHom_eq (ρ : Representation k G V) (N : Subgroup G) [Fintype N]
     (hfin : finrank k (IntertwiningMap (ρ.comp N.subtype) (ρ.comp N.subtype)) = 1)
     (g : G) : linHom ρ ρ g * ∑ n : N, linHom ρ ρ n = ∑ n : N, linHom ρ ρ n := by

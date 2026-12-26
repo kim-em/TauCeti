@@ -11,53 +11,66 @@ public import Mathlib.RepresentationTheory.Rep.Res
 public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants as Hecke modules, and their left adjoint
 
-Let `U` be a subgroup of a group `G` (in practice a compact open subgroup of a locally profinite
-group) whose double cosets are finite unions of left cosets
-(`TauCeti.FiniteStabilizerOrbits G (G ⧸ U)`), and let `A` be a commutative ring. The `U`-invariants
-`V^U` of a representation `V` of `G` are a right module over the Hecke algebra
-`H(G, U; A) = End_G(A[G ⧸ U])`, through the identification `V^U = Hom_G(A[G ⧸ U], V)` and
-precomposition (`TauCeti.HeckeAlgebraLevel.rightAction`). This file makes this a functor
-`Rep A G ⥤ ModuleCat H(G, U; A)ᵐᵒᵖ`, which after restricting scalars to `A` is the functor of
-`U`-invariants.
+Let $`U` be a subgroup of a group $`G` (in practice a compact open subgroup of a locally profinite
+group) whose double cosets are finite unions of left cosets ({name}`TauCeti.FiniteStabilizerOrbits`
+for $`G` acting on $`G / U`), and let $`A` be a commutative ring. The $`U`-invariants $`V^U` of a
+representation $`V` of $`G` are a right module over the Hecke algebra
+$`H(G, U; A) = \operatorname{End}_G(A[G / U])`, through the identification
+$`V^U = \operatorname{Hom}_G(A[G / U], V)` and precomposition
+({name}`TauCeti.HeckeAlgebraLevel.rightAction`). This file makes this a functor
+$`\operatorname{Rep}(A, G) \to \operatorname{ModuleCat}(H(G, U; A)^{\mathrm{op}})`, which after
+restricting scalars to $`A` is the functor of $`U`-invariants.
 
-It is a right adjoint. Its left adjoint sends a right `H(G, U; A)`-module `M` to the balanced tensor
-product `M ⊗_{H(G, U; A)} A[G ⧸ U]`, on which `G` acts through `A[G ⧸ U]`: the quotient of
-`M ⊗_A A[G ⧸ U]` by the relations `(m h) ⊗ x = m ⊗ (h x)`. A `G`-map
-`M ⊗_{H(G, U; A)} A[G ⧸ U] → V` is determined by the `U`-invariant vectors `f(m ⊗ [U])`, where `[U]`
-is the basis vector of the coset `U`, and these depend `H(G, U; A)`-linearly on `m`. This is the
-tensor-hom adjunction for the `(G, H(G, U; A))`-bimodule `A[G ⧸ U]`: through
-`V^U = Hom_G(A[G ⧸ U], V)` the invariants functor is `Hom_G(A[G ⧸ U], ·)`.
+It is a right adjoint. Its left adjoint sends a right $`H(G, U; A)`-module $`M` to the balanced
+tensor product $`M \otimes_{H(G, U; A)} A[G / U]`, on which $`G` acts through $`A[G / U]`: the
+quotient of $`M \otimes_A A[G / U]` by the relations $`(m h) \otimes x = m \otimes (h x)`. A
+$`G`-map $`M \otimes_{H(G, U; A)} A[G / U] \to V` is determined by the $`U`-invariant vectors
+$`f(m \otimes [U])`, where $`[U]` is the basis vector of the coset $`U`, and these depend
+$`H(G, U; A)`-linearly on $`m`. This is the tensor-hom adjunction for the
+$`(G, H(G, U; A))`-bimodule $`A[G / U]`: through $`V^U = \operatorname{Hom}_G(A[G / U], V)` the
+invariants functor is $`\operatorname{Hom}_G(A[G / U], \cdot)`.
 
 ## Main definitions
 
-* `TauCeti.HeckeAlgebraLevel.invariantsFunctor A U`: the functor `V ↦ V^U` from representations of
-  `G` to right `H(G, U; A)`-modules. Through `V^U = Hom_G(A[G ⧸ U], V)` it is Mathlib's
-  `preadditiveCoyonedaObj` of `A[G ⧸ U]`, read through `H(G, U; A) ≃ End_G(A[G ⧸ U])`; here the
-  module is `V^U` itself.
-* `TauCeti.HeckeAlgebraLevel.invariantsFunctorCompRestrictScalarsIso A U`: after restricting
-  scalars to `A`, it is the functor of `U`-invariants.
-* `TauCeti.HeckeAlgebraLevel.tensorRep A U M`: the representation of `G` on
-  `M ⊗_{H(G, U; A)} A[G ⧸ U]`, functorial in `M` (`TauCeti.HeckeAlgebraLevel.tensorRepMap`).
-* `TauCeti.HeckeAlgebraLevel.tensorRepHomEquiv`: its universal property, `G`-maps
-  `M ⊗_{H(G, U; A)} A[G ⧸ U] → V` are `H(G, U; A)`-linear maps `M → V^U`.
-* `TauCeti.HeckeAlgebraLevel.tensorRepUnit A U M`: the `H(G, U; A)`-linear map
-  `M → (M ⊗_{H(G, U; A)} A[G ⧸ U])^U`, `m ↦ m ⊗ [U]`; the vectors `m ⊗ [U]` generate
-  `M ⊗_{H(G, U; A)} A[G ⧸ U]` (`TauCeti.HeckeAlgebraLevel.eq_top_of_forall_tmul_single_one_mem`).
-* `TauCeti.HeckeAlgebraLevel.tensorFunctor A U`: the functor `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]`, the
-  `A`-module structure of `M` being restriction of scalars (`ModuleCat.moduleOfAlgebra`).
-* `TauCeti.HeckeAlgebraLevel.tensorAdjunction A U`: `tensorFunctor A U ⊣ invariantsFunctor A U`,
-  with unit `m ↦ m ⊗ [U]` (`TauCeti.HeckeAlgebraLevel.tensorAdjunction_unit_app_hom_apply`) and
-  counit `v ⊗ x ↦ φ_v(x)` (`TauCeti.HeckeAlgebraLevel.tensorAdjunction_counit_app_hom_tmul`).
+* {forward}`TauCeti.HeckeAlgebraLevel.invariantsFunctor` applied to $`A` and $`U`: the functor
+  $`V \mapsto V^U` from representations of $`G` to right $`H(G, U; A)`-modules. Through
+  $`V^U = \operatorname{Hom}_G(A[G / U], V)` it is Mathlib's
+  {name}`CategoryTheory.preadditiveCoyonedaObj` of $`A[G / U]`, read through
+  $`H(G, U; A) \simeq \operatorname{End}_G(A[G / U])`; here the module is $`V^U` itself.
+* {forward}`TauCeti.HeckeAlgebraLevel.invariantsFunctorCompRestrictScalarsIso` applied to $`A` and
+  $`U`: after restricting scalars to $`A`, it is the functor of $`U`-invariants.
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorRep` applied to $`A`, $`U` and $`M`: the representation
+  of $`G` on $`M \otimes_{H(G, U; A)} A[G / U]`, functorial in $`M`
+  ({forward}`TauCeti.HeckeAlgebraLevel.tensorRepMap`).
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorRepHomEquiv`: its universal property, $`G`-maps
+  $`M \otimes_{H(G, U; A)} A[G / U] \to V` are $`H(G, U; A)`-linear maps $`M \to V^U`.
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorRepUnit` applied to $`A`, $`U` and $`M`: the
+  $`H(G, U; A)`-linear map $`M \to (M \otimes_{H(G, U; A)} A[G / U])^U`, $`m \mapsto m \otimes [U]`;
+  the vectors $`m \otimes [U]` generate $`M \otimes_{H(G, U; A)} A[G / U]`
+  ({forward}`TauCeti.HeckeAlgebraLevel.eq_top_of_forall_tmul_single_one_mem`).
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorFunctor` applied to $`A` and $`U`: the functor
+  $`M \mapsto M \otimes_{H(G, U; A)} A[G / U]`, the $`A`-module structure of $`M` being restriction
+  of scalars ({name}`ModuleCat.moduleOfAlgebra`).
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorAdjunction` applied to $`A` and $`U`:
+  {forward}`TauCeti.HeckeAlgebraLevel.tensorFunctor` applied to $`A` and $`U` is left adjoint to
+  {forward}`TauCeti.HeckeAlgebraLevel.invariantsFunctor` applied to $`A` and $`U`, with unit
+  $`m \mapsto m \otimes [U]`
+  ({forward}`TauCeti.HeckeAlgebraLevel.tensorAdjunction_unit_app_hom_apply`) and counit
+  $`v \otimes x \mapsto \varphi_v(x)`
+  ({forward}`TauCeti.HeckeAlgebraLevel.tensorAdjunction_counit_app_hom_tmul`).
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §4.2, Lemma 7, p. 19.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.3, pp. 38–39.
 -/
 
@@ -77,9 +90,9 @@ section Functor
 variable (A : Type u) [CommRing A] {G : Type v} [Group G] (U : Subgroup G)
   [FiniteStabilizerOrbits G (G ⧸ U)]
 
-/-- The functor `V ↦ V^U` from representations of `G` to right `H(G, U; A)`-modules, the right
-action being `rightAction` (precomposition through `V^U = Hom_G(A[G ⧸ U], V)`). Morphisms act by
-restriction. -/
+/-- The functor $`V \mapsto V^U` from representations of {lean}`G` to right $`H(G, U; A)`-modules,
+the right action being {name}`rightAction` (precomposition through
+$`V^U = \operatorname{Hom}_G(A[G / U], V)`). Morphisms act by restriction. -/
 @[expose] def invariantsFunctor : Rep.{w} A G ⥤ ModuleCat.{w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ where
   obj V := ModuleCat.of _ (invariants (V.ρ.comp U.subtype))
   map f := ModuleCat.ofHom (invariantsMap U f.hom)
@@ -88,13 +101,14 @@ restriction. -/
 
 variable {A U}
 
-/-- The object `(invariantsFunctor A U).obj V` is `V^U` with the right action of `H(G, U; A)`. -/
+/-- The object {lean}`(invariantsFunctor A U).obj V` is $`V^U` with the right action of
+$`H(G, U; A)`. -/
 theorem invariantsFunctor_obj (V : Rep.{w} A G) :
     (invariantsFunctor A U).obj V = ModuleCat.of _ (invariants (V.ρ.comp U.subtype)) :=
   (rfl)
 
-/-- The map induced by `invariantsFunctor A U` is `invariantsMap U`, the restriction of the
-underlying map of representations to `U`-invariants. -/
+/-- The map induced by {lean}`invariantsFunctor A U` is $`\operatorname{invariantsMap}(U)`, the
+restriction of the underlying map of representations to {lean}`U`-invariants. -/
 @[simp]
 theorem invariantsFunctor_map_hom {V W : Rep.{w} A G} (f : V ⟶ W) :
     ((invariantsFunctor A U).map f).hom = invariantsMap U f.hom :=
@@ -102,9 +116,10 @@ theorem invariantsFunctor_map_hom {V W : Rep.{w} A G} (f : V ⟶ W) :
 
 variable (A U)
 
-/-- **Restricting scalars to `A` recovers the invariants.** After restricting the scalars of the
-right `H(G, U; A)`-module `V^U` along `A → H(G, U; A)ᵐᵒᵖ`, the functor `invariantsFunctor A U` is
-the functor of `U`-invariants: restriction to `U` followed by `Rep.invariantsFunctor`. -/
+/-- *Restricting scalars to {lean}`A` recovers the invariants.* After restricting the scalars of the
+right $`H(G, U; A)`-module $`V^U` along $`A \to H(G, U; A)^{\mathrm{op}}`, the functor
+{lean}`invariantsFunctor A U` is the functor of {lean}`U`-invariants: restriction to {lean}`U`
+followed by {name}`Rep.invariantsFunctor`. -/
 def invariantsFunctorCompRestrictScalarsIso :
     (invariantsFunctor A U : Rep.{w} A G ⥤ _) ⋙
         ModuleCat.restrictScalars (algebraMap A (HeckeAlgebraLevel G U A)ᵐᵒᵖ) ≅
@@ -134,8 +149,9 @@ variable (A : Type u) [CommRing A] {G : Type v} [Group G] (U : Subgroup G)
   [FiniteStabilizerOrbits G (G ⧸ U)] (M : Type*) [AddCommGroup M] [Module A M]
   [Module (HeckeAlgebraLevel G U A)ᵐᵒᵖ M]
 
-/-- The representation of `G` on the balanced tensor product `M ⊗_{H(G, U; A)} A[G ⧸ U]` of a right
-`H(G, U; A)`-module `M` with the permutation module `A[G ⧸ U]`, acting on the second factor. -/
+/-- The representation of {lean}`G` on the balanced tensor product
+$`M \otimes_{H(G, U; A)} A[G / U]` of a right $`H(G, U; A)`-module {lean}`M` with the permutation
+module $`A[G / U]`, acting on the second factor. -/
 def tensorRep : Representation A G
     (BalancedTensorProduct A (HeckeAlgebraLevel G U A) M (MonoidAlgebra A (G ⧸ U))) where
   toFun g := BalancedTensorProduct.map LinearMap.id (ofMulAction A G (G ⧸ U) g)
@@ -145,7 +161,7 @@ def tensorRep : Representation A G
 
 variable {A U M}
 
-/-- `G` acts on `M ⊗_{H(G, U; A)} A[G ⧸ U]` through the second factor. -/
+/-- {lean}`G` acts on $`M \otimes_{H(G, U; A)} A[G / U]` through the second factor. -/
 @[simp]
 theorem tensorRep_tmul (g : G) (m : M) (x : MonoidAlgebra A (G ⧸ U)) :
     tensorRep A U M g (BalancedTensorProduct.tmul A _ m x) =
@@ -153,21 +169,22 @@ theorem tensorRep_tmul (g : G) (m : M) (x : MonoidAlgebra A (G ⧸ U)) :
   simp [tensorRep]
 
 variable (U) in
-/-- The intertwining map `A[G ⧸ U] → M ⊗_{H(G, U; A)} A[G ⧸ U]`, `x ↦ m ⊗ x`. -/
+/-- The intertwining map $`A[G / U] \to M \otimes_{H(G, U; A)} A[G / U]`, $`x \mapsto m \otimes x`.
+-/
 def tmulIntertwiningMap (m : M) :
     (ofMulAction A G (G ⧸ U)).IntertwiningMap (tensorRep A U M) where
   toLinearMap := BalancedTensorProduct.mk A (HeckeAlgebraLevel G U A) m
   isIntertwining' _ := LinearMap.ext fun _ ↦ by simp
 
-/-- `tmulIntertwiningMap U m` sends `x` to `m ⊗ x`. -/
+/-- {lean}`tmulIntertwiningMap (A := A) U m` sends {lean}`x` to $`m \otimes x`. -/
 @[simp]
 theorem tmulIntertwiningMap_apply (m : M) (x : MonoidAlgebra A (G ⧸ U)) :
     tmulIntertwiningMap U m x = BalancedTensorProduct.tmul A _ m x := by
   simp [tmulIntertwiningMap]
 
 variable (A U M) in
-/-- The pure tensors span `M ⊗_{H(G, U; A)} A[G ⧸ U]`: the ranges of the maps
-`tmulIntertwiningMap U m` together span it. -/
+/-- The pure tensors span $`M \otimes_{H(G, U; A)} A[G / U]`: the ranges of the maps
+{name}`tmulIntertwiningMap` applied to $`U` and $`m` together span it. -/
 theorem iSup_range_tmulIntertwiningMap :
     ⨆ m : M, LinearMap.range (tmulIntertwiningMap (A := A) U m).toLinearMap = ⊤ := by
   refine eq_top_iff.2 ?_
@@ -177,9 +194,9 @@ theorem iSup_range_tmulIntertwiningMap :
   | ha x y hx hy => exact Submodule.add_mem _ hx hy
 
 variable (U) in
-/-- **`M ⊗_{H(G, U; A)} A[G ⧸ U]` is generated by the vectors `m ⊗ [U]`**, where `[U]` is the basis
-vector of the coset `U`: a subrepresentation containing all of them is everything, since
-`m ⊗ (g U) = g (m ⊗ [U])`. -/
+/-- *$`M \otimes_{H(G, U; A)} A[G / U]` is generated by the vectors $`m \otimes [U]`*, where $`[U]`
+is the basis vector of the coset {lean}`U`: a subrepresentation containing all of them is
+everything, since $`m \otimes (g U) = g (m \otimes [U])`. -/
 theorem eq_top_of_forall_tmul_single_one_mem {T : Subrepresentation (tensorRep A U M)}
     (hT : ∀ m : M,
       BalancedTensorProduct.tmul A _ m (MonoidAlgebra.single ((1 : G) : G ⧸ U) 1) ∈ T) :
@@ -211,15 +228,16 @@ variable [IsScalarTower A (HeckeAlgebraLevel G U A)ᵐᵒᵖ M] {N : Type*} [Add
   [Module (HeckeAlgebraLevel G U A)ᵐᵒᵖ N] [IsScalarTower A (HeckeAlgebraLevel G U A)ᵐᵒᵖ N]
 
 variable (U) in
-/-- The intertwining map `M ⊗_{H(G, U; A)} A[G ⧸ U] → N ⊗_{H(G, U; A)} A[G ⧸ U]`, `m ⊗ x ↦ φ m ⊗ x`,
-induced by an `H(G, U; A)`-linear map `φ : M → N`. -/
+/-- The intertwining map $`M \otimes_{H(G, U; A)} A[G / U] \to N \otimes_{H(G, U; A)} A[G / U]`,
+$`m \otimes x \mapsto \varphi m \otimes x`, induced by an $`H(G, U; A)`-linear map
+$`\varphi : M \to N`. -/
 def tensorRepMap (φ : M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] N) :
     (tensorRep A U M).IntertwiningMap (tensorRep A U N) where
   toLinearMap := BalancedTensorProduct.map (φ.restrictScalars A) LinearMap.id
     (fun h m ↦ by rw [LinearMap.coe_restrictScalars]; exact φ.map_smul (op h) m) fun _ _ ↦ rfl
   isIntertwining' _ := BalancedTensorProduct.hom_ext fun _ _ ↦ by simp
 
-/-- `tensorRepMap U φ` sends `m ⊗ x` to `φ m ⊗ x`. -/
+/-- {lean}`tensorRepMap U φ` sends $`m \otimes x` to $`\varphi m \otimes x`. -/
 @[simp]
 theorem tensorRepMap_tmul (φ : M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] N) (m : M)
     (x : MonoidAlgebra A (G ⧸ U)) :
@@ -234,9 +252,9 @@ section UniversalProperty
 variable [IsScalarTower A (HeckeAlgebraLevel G U A)ᵐᵒᵖ M] {V : Type*} [AddCommGroup V] [Module A V]
   (ρ : Representation A G V)
 
-/-- The map `M ⊗_{H(G, U; A)} A[G ⧸ U] → V` attached to an `H(G, U; A)`-linear map
-`ψ : M → V^U`, sending `m ⊗ x` to `φ_{ψ m}(x)`, where `φ_v : A[G ⧸ U] → V` is the intertwining map
-sending the coset `g U` to `ρ g v`. -/
+/-- The map $`M \otimes_{H(G, U; A)} A[G / U] \to V` attached to an $`H(G, U; A)`-linear map
+$`\psi : M \to V^U`, sending $`m \otimes x` to $`\varphi_{\psi m}(x)`, where
+$`\varphi_v : A[G / U] \to V` is the intertwining map sending the coset $`g U` to $`\rho g v`. -/
 private def tensorRepLift
     (ψ : M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] invariants (ρ.comp U.subtype)) :
     (tensorRep A U M).IntertwiningMap ρ where
@@ -257,9 +275,10 @@ private theorem tensorRepLift_tmul
       (ρ.ofMulActionQuotientMapEquiv U).symm (ψ m) x := by
   simp [tensorRepLift]
 
-/-- **The universal property of `M ⊗_{H(G, U; A)} A[G ⧸ U]`.** Intertwining maps
-`f : M ⊗_{H(G, U; A)} A[G ⧸ U] → V` correspond to `H(G, U; A)`-linear maps `M → V^U`, `f` going to
-`m ↦ f(m ⊗ [U])`, where `[U]` is the basis vector of the coset `U`. -/
+/-- *The universal property of $`M \otimes_{H(G, U; A)} A[G / U]`.* Intertwining maps
+$`f : M \otimes_{H(G, U; A)} A[G / U] \to V` correspond to $`H(G, U; A)`-linear maps $`M \to V^U`,
+$`f` going to $`m \mapsto f(m \otimes [U])`, where $`[U]` is the basis vector of the coset
+{lean}`U`. -/
 def tensorRepHomEquiv : (tensorRep A U M).IntertwiningMap ρ ≃
     (M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] invariants (ρ.comp U.subtype)) where
   toFun f :=
@@ -278,15 +297,16 @@ def tensorRepHomEquiv : (tensorRep A U M).IntertwiningMap ρ ≃
   right_inv ψ := LinearMap.ext fun m ↦ Subtype.ext <| by
     simp [IntertwiningMap.comp_apply, tensorRepLift_tmul]
 
-/-- `tensorRepHomEquiv ρ f` sends `m` to `f(m ⊗ [U])`. -/
+/-- {lean}`tensorRepHomEquiv ρ f` sends {lean}`m` to $`f(m \otimes [U])`. -/
 @[simp]
 theorem coe_tensorRepHomEquiv_apply (f : (tensorRep A U M).IntertwiningMap ρ) (m : M) :
     (tensorRepHomEquiv ρ f m : V) =
       f (BalancedTensorProduct.tmul A _ m (MonoidAlgebra.single ((1 : G) : G ⧸ U) 1)) := by
   simp [tensorRepHomEquiv, IntertwiningMap.comp_apply]
 
-/-- The intertwining map attached to `ψ : M → V^U` sends `m ⊗ x` to `φ_{ψ m}(x)`, where
-`φ_v : A[G ⧸ U] → V` is the intertwining map sending the coset `g U` to `ρ g v`. -/
+/-- The intertwining map attached to $`\psi : M \to V^U` sends $`m \otimes x` to
+$`\varphi_{\psi m}(x)`, where $`\varphi_v : A[G / U] \to V` is the intertwining map sending the
+coset $`g U` to $`\rho g v`. -/
 @[simp]
 theorem tensorRepHomEquiv_symm_apply_tmul
     (ψ : M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] invariants (ρ.comp U.subtype)) (m : M)
@@ -295,15 +315,15 @@ theorem tensorRepHomEquiv_symm_apply_tmul
       (ρ.ofMulActionQuotientMapEquiv U).symm (ψ m) x :=
   tensorRepLift_tmul ρ ψ m x
 
-/-- **Naturality in `V`**: composing with an intertwining map `g : V → W` corresponds to composing
-with the map `invariantsMap U g : V^U → W^U`. -/
+/-- *Naturality in {lean}`V`*: composing with an intertwining map $`g : V \to W` corresponds to
+composing with the map $`\operatorname{invariantsMap}(U, g) : V^U \to W^U`. -/
 theorem tensorRepHomEquiv_comp {W : Type*} [AddCommGroup W] [Module A W]
     {σ : Representation A G W} (g : ρ.IntertwiningMap σ) (f : (tensorRep A U M).IntertwiningMap ρ) :
     tensorRepHomEquiv σ (g.comp f) = invariantsMap U g ∘ₗ tensorRepHomEquiv ρ f :=
   LinearMap.ext fun m ↦ Subtype.ext <| by simp [IntertwiningMap.comp_apply]
 
-/-- **Naturality in `M`**: precomposing with an `H(G, U; A)`-linear map `φ : N → M` corresponds to
-precomposing with `tensorRepMap U φ`. -/
+/-- *Naturality in {lean}`M`*: precomposing with an $`H(G, U; A)`-linear map $`\varphi : N \to M`
+corresponds to precomposing with {lean}`tensorRepMap U φ`. -/
 theorem tensorRepHomEquiv_symm_comp {N : Type*} [AddCommGroup N] [Module A N]
     [Module (HeckeAlgebraLevel G U A)ᵐᵒᵖ N] [IsScalarTower A (HeckeAlgebraLevel G U A)ᵐᵒᵖ N]
     (ψ : M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] invariants (ρ.comp U.subtype))
@@ -312,13 +332,14 @@ theorem tensorRepHomEquiv_symm_comp {N : Type*} [AddCommGroup N] [Module A N]
   IntertwiningMap.ext <| BalancedTensorProduct.hom_ext fun n x ↦ by simp
 
 variable (A U M) in
-/-- The `H(G, U; A)`-linear map `M → (M ⊗_{H(G, U; A)} A[G ⧸ U])^U`, `m ↦ m ⊗ [U]`: the unit of the
-adjunction between `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` and the invariants of `U`. -/
+/-- The $`H(G, U; A)`-linear map $`M \to (M \otimes_{H(G, U; A)} A[G / U])^U`,
+$`m \mapsto m \otimes [U]`: the unit of the adjunction between
+$`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` and the invariants of {lean}`U`. -/
 def tensorRepUnit :
     M →ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] invariants ((tensorRep A U M).comp U.subtype) :=
   tensorRepHomEquiv (tensorRep A U M) (IntertwiningMap.id _)
 
-/-- `tensorRepUnit A U M` sends `m` to `m ⊗ [U]`. -/
+/-- {lean}`tensorRepUnit A U M` sends {lean}`m` to $`m \otimes [U]`. -/
 @[simp]
 theorem coe_tensorRepUnit_apply (m : M) :
     (tensorRepUnit A U M m :
@@ -337,9 +358,10 @@ variable (A : Type u) [CommRing A] {G : Type v} [Group G] (U : Subgroup G)
 
 attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_moduleOfAlgebra
 
-/-- The functor `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` from right `H(G, U; A)`-modules to representations
-of `G`, the `A`-module structure of `M` being the restriction of scalars along
-`A → H(G, U; A)ᵐᵒᵖ` (`ModuleCat.moduleOfAlgebra`). Morphisms act on the first factor. -/
+/-- The functor $`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` from right $`H(G, U; A)`-modules to
+representations of {lean}`G`, the {lean}`A`-module structure of $`M` being the restriction of
+scalars along $`A \to H(G, U; A)^{\mathrm{op}}` ({name}`ModuleCat.moduleOfAlgebra`). Morphisms act
+on the first factor. -/
 @[expose] def tensorFunctor :
     ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ ⥤ Rep.{max u v w} A G where
   obj M := Rep.of (tensorRep A U M)
@@ -348,20 +370,21 @@ of `G`, the `A`-module structure of `M` being the restriction of scalars along
   map_comp _ _ :=
     Rep.hom_ext (IntertwiningMap.ext (BalancedTensorProduct.hom_ext fun _ _ ↦ by simp))
 
-/-- The object `(tensorFunctor A U).obj M` is the representation `tensorRep A U M`. -/
+/-- The object {lean}`(tensorFunctor A U).obj M` is the representation {lean}`tensorRep A U M`. -/
 theorem tensorFunctor_obj (M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ) :
     (tensorFunctor A U).obj M = Rep.of (tensorRep A U M) :=
   (rfl)
 
-/-- `tensorFunctor A U` acts on morphisms by `tensorRepMap`, `m ⊗ x ↦ f m ⊗ x`. -/
+/-- {lean}`tensorFunctor A U` acts on morphisms by {name}`tensorRepMap`,
+$`m \otimes x \mapsto f m \otimes x`. -/
 @[simp]
 theorem tensorFunctor_map_hom {M N : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ}
     (f : M ⟶ N) : ((tensorFunctor A U).map f).hom = tensorRepMap U f.hom :=
   (rfl)
 
-/-- **`M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` is left adjoint to `V ↦ V^U`**, from right
-`H(G, U; A)`-modules to representations of `G`: the hom-set bijection is `tensorRepHomEquiv`,
-sending a `G`-map `f` to `m ↦ f(m ⊗ [U])`. -/
+/-- *$`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` is left adjoint to $`V \mapsto V^U`*, from right
+$`H(G, U; A)`-modules to representations of {lean}`G`: the hom-set bijection is
+{name}`tensorRepHomEquiv`, sending a {lean}`G`-map $`f` to $`m \mapsto f(m \otimes [U])`. -/
 def tensorAdjunction :
     tensorFunctor A U ⊣ (invariantsFunctor A U : Rep.{max u v w} A G ⥤ _) :=
   Adjunction.mkOfHomEquiv
@@ -370,8 +393,8 @@ def tensorAdjunction :
       homEquiv_naturality_left_symm f g := Rep.hom_ext (tensorRepHomEquiv_symm_comp _ g.hom f.hom)
       homEquiv_naturality_right f g := ModuleCat.hom_ext (tensorRepHomEquiv_comp _ g.hom f.hom) }
 
-/-- The hom-set bijection of `tensorAdjunction A U` is `tensorRepHomEquiv`: it sends a `G`-map `f`
-to `m ↦ f(m ⊗ [U])`. -/
+/-- The hom-set bijection of {lean}`tensorAdjunction A U` is {name}`tensorRepHomEquiv`: it sends a
+{lean}`G`-map {lean}`f` to $`m \mapsto f(m \otimes [U])`. -/
 @[simp]
 theorem tensorAdjunction_homEquiv_apply_hom
     {M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ} {V : Rep.{max u v w} A G}
@@ -381,8 +404,8 @@ theorem tensorAdjunction_homEquiv_apply_hom
   -- `Rep.homEquiv` is `Rep.Hom.hom` and the inverse of `ModuleCat.homEquiv` is `ModuleCat.ofHom`.
   rfl
 
-/-- The inverse hom-set bijection of `tensorAdjunction A U` is the inverse of
-`tensorRepHomEquiv`. -/
+/-- The inverse hom-set bijection of {lean}`tensorAdjunction A U` is the inverse of
+{name}`tensorRepHomEquiv`. -/
 @[simp]
 theorem tensorAdjunction_homEquiv_symm_apply_hom
     {M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ} {V : Rep.{max u v w} A G}
@@ -392,8 +415,8 @@ theorem tensorAdjunction_homEquiv_symm_apply_hom
   -- The inverse of `Rep.homEquiv` is `Rep.ofHom` and `ModuleCat.homEquiv` is `ModuleCat.Hom.hom`.
   rfl
 
-/-- The unit of `tensorAdjunction A U` sends `m` to the `U`-invariant vector `m ⊗ [U]`, where
-`[U]` is the basis vector of the coset `U`. -/
+/-- The unit of {lean}`tensorAdjunction A U` sends {lean}`m` to the {lean}`U`-invariant vector
+$`m \otimes [U]`, where $`[U]` is the basis vector of the coset {lean}`U`. -/
 @[simp]
 theorem tensorAdjunction_unit_app_hom_apply (M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ)
     (m : M) :
@@ -407,9 +430,10 @@ theorem tensorAdjunction_unit_app_hom_apply (M : ModuleCat.{max u v w} (HeckeAlg
   exact (congrArg Subtype.val (LinearMap.congr_fun
     (tensorAdjunction_homEquiv_apply_hom A U (𝟙 _)) m)).trans (coe_tensorRepHomEquiv_apply _ _ _)
 
-/-- The counit of `tensorAdjunction A U` sends `v ⊗ x` to `φ_v(x)`, where `φ_v : A[G ⧸ U] → V` is
-the intertwining map sending the coset `g U` to `ρ g v`. Not a simp lemma: `simp` rewrites the
-composite functors in the type of the left-hand side, after which it no longer applies. -/
+/-- The counit of {lean}`tensorAdjunction A U` sends $`v \otimes x` to $`\varphi_v(x)`, where
+$`\varphi_v : A[G / U] \to V` is the intertwining map sending the coset $`g U` to $`\rho g v`. Not a
+simp lemma: {tactic}`simp` rewrites the composite functors in the type of the left-hand side, after
+which it no longer applies. -/
 theorem tensorAdjunction_counit_app_hom_tmul (V : Rep.{max u v w} A G)
     (v : (invariantsFunctor A U).obj V) (x : MonoidAlgebra A (G ⧸ U)) :
     ((tensorAdjunction A U).counit.app V).hom (BalancedTensorProduct.tmul A _ v x) =

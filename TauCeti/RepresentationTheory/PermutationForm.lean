@@ -8,77 +8,94 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.RepresentationTheory.Submodule
 public import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant form on a permutation representation
 
-A permutation representation `k[X]` of a group `G` on a `G`-set `X` carries a canonical bilinear
-form, the one for which the standard basis `single x 1` is orthonormal: the pairing of `v` and `w`
-is the sum of `v x * w x` over the (finite) support of `v`.  Because the action of a group element
-permutes the standard basis, this **permutation form** is invariant, and the orthogonal complement
-of an invariant submodule is again invariant.
+A permutation representation $`k[X]` of a group $`G` on a $`G`-set $`X` carries a canonical bilinear
+form, the one for which the standard basis {forward_lean (ns := TauCeti)}`MonoidAlgebra.single x 1`
+is orthonormal: the pairing of $`v` and $`w` is the sum of $`v(x) \cdot w(x)` over the (finite)
+support of $`v`. Because the action of a group element permutes the standard basis, this
+*permutation form* is invariant, and the orthogonal complement of an invariant submodule is again
+invariant.
 
-Over a linearly ordered commutative semiring with `ExistsAddOfLE` the form is positive definite,
-so its restriction to *any* submodule is nondegenerate. The `ExistsAddOfLE` assumption says that
-`a ≤ b` implies `b = a + c` for some `c`; it holds for ordered rings and for `ℕ`. Over an ordered
-field, when `X` is finite, the orthogonal complement of a subrepresentation is a genuine
-complement.  This exhibits a canonical invariant complement of a subrepresentation of a
-permutation representation: one that needs no averaging operator and no hypothesis on `G`, and
-whose orthogonality relation is a tool in its own right.  An ordered field has characteristic zero,
-so the complementation statements say nothing about positive characteristic; what they drop
-relative to Maschke's theorem is finiteness of `G` and invertibility of `|G|`.
+Over a linearly ordered commutative semiring with {name}`ExistsAddOfLE` the form is positive
+definite, so its restriction to _any_ submodule is nondegenerate. The {name}`ExistsAddOfLE`
+assumption says that $`a \le b` implies $`b = a + c` for some $`c`; it holds for ordered rings and
+for $`\mathbb{N}`. Over an ordered field, when $`X` is finite, the orthogonal complement of a
+subrepresentation is a genuine complement. This exhibits a canonical invariant complement of a
+subrepresentation of a permutation representation: one that needs no averaging operator and no
+hypothesis on $`G`, and whose orthogonality relation is a tool in its own right. An ordered field
+has characteristic zero, so the complementation statements say nothing about positive
+characteristic; what they drop relative to Maschke's theorem is finiteness of $`G` and invertibility
+of $`|G|`.
 
 ## Main definitions
 
-* `TauCeti.permutationForm`: the bilinear form on `k[X]` making the standard basis orthonormal.
-* `TauCeti.orthogonalSubrepresentation`: the orthogonal complement of a subrepresentation of a
-  permutation representation, as a subrepresentation.
+* {forward}`TauCeti.permutationForm`: the bilinear form on $`k[X]` making the standard basis
+  orthonormal.
+* {forward}`TauCeti.orthogonalSubrepresentation`: the orthogonal complement of a subrepresentation
+  of a permutation representation, as a subrepresentation.
 
 ## Main results
 
-* `TauCeti.permutationForm_single_single`: the standard basis is orthonormal.
-* `TauCeti.permutationForm_isSymm` and `TauCeti.permutationForm_nondegenerate`: the form is
-  symmetric and nondegenerate over any commutative semiring.
-* `TauCeti.permutationForm_ofMulAction_invariant`: the action of a group element preserves the
-  form, and `TauCeti.permutationForm_ofMulAction_left` moves that action across the form by
-  inverting it.
-* `TauCeti.orthogonal_mem_invtSubmodule`: the orthogonal complement of an invariant submodule of a
-  permutation representation is invariant.
-* `TauCeti.permutationForm_self_pos` and `TauCeti.permutationForm_restrict_nondegenerate`: over a
-  linearly ordered commutative semiring with `ExistsAddOfLE` the form is positive definite, hence
-  nondegenerate on every submodule.
-* `TauCeti.isCompl_orthogonalSubrepresentation`: over an ordered field, and for a finite `G`-set,
-  a subrepresentation is complemented by its orthogonal complement.
+* {forward}`TauCeti.permutationForm_single_single`: the standard basis is orthonormal.
+* {forward}`TauCeti.permutationForm_isSymm` and {forward}`TauCeti.permutationForm_nondegenerate`:
+  the form is symmetric and nondegenerate over any commutative semiring.
+* {forward}`TauCeti.permutationForm_ofMulAction_invariant`: the action of a group element preserves
+  the form, and {forward}`TauCeti.permutationForm_ofMulAction_left` moves that action across the
+  form by inverting it.
+* {forward}`TauCeti.orthogonal_mem_invtSubmodule`: the orthogonal complement of an invariant
+  submodule of a permutation representation is invariant.
+* {forward}`TauCeti.permutationForm_self_pos` and
+  {forward}`TauCeti.permutationForm_restrict_nondegenerate`: over a linearly ordered commutative
+  semiring with {name}`ExistsAddOfLE` the form is positive definite, hence nondegenerate on every
+  submodule.
+* {forward}`TauCeti.isCompl_orthogonalSubrepresentation`: over an ordered field, and for a finite
+  $`G`-set, a subrepresentation is complemented by its orthogonal complement.
 
 ## Implementation notes
 
-The form is defined on `MonoidAlgebra k X` rather than on `X →₀ k` because that is the module
-Mathlib's `Representation.ofMulAction` acts on.  Here `X` carries no multiplication and the
-monoid-algebra product plays no role; only the free module on `X` and its standard basis do.  For a
-finite `X` the form is the one with identity Gram matrix, which under the identification of `k[X]`
-with `X → k` is Mathlib's `Matrix.toBilin' 1`; the definition below is stated with `Finsupp.sum` so
-that it needs no finiteness and no `DecidableEq X`.
+The form is defined on {name}`MonoidAlgebra` $`k[X]` rather than on the finitely supported functions
+from $`X` to $`k` because that is the module Mathlib's {name}`Representation.ofMulAction` acts on.
+Here $`X` carries no multiplication and the monoid-algebra product plays no role; only the free
+module on $`X` and its standard basis do. For a finite $`X` the form is the one with identity Gram
+matrix, which under the identification of $`k[X]` with $`X \to k` is Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.BilinearForm")}`Matrix.toBilin'`
+applied to the identity matrix; the definition below is stated with {name}`Finsupp.sum` so that
+it needs no finiteness and no {forward_lean}`DecidableEq X`.
 
-Positive definiteness, not invertibility of `|G|`, is what drives the complementation statements,
+Positive definiteness, not invertibility of $`|G|`, is what drives the complementation statements,
 which is why they ask for an ordered field rather than for a finite group. In particular nothing
 below reproves Maschke's theorem: the content is that the complement can be taken orthogonal, so
 that a submodule and its complement are separated by an explicit pairing.
 
 The orthogonal-complement half of this file is the bilinear-form analogue of the unitary API in
-`TauCeti.RepresentationTheory.Continuous.InvariantComplement`: `ofMulAction_mem_orthogonal`
-corresponds to `ContRepresentation.IsUnitary.apply_mem_orthogonal`, and
-`orthogonal_mem_invtSubmodule`, `orthogonalSubrepresentation`,
-`toSubmodule_orthogonalSubrepresentation` and `isCompl_orthogonalSubrepresentation` to their
-namesakes there, with `IsUnitary.inner_map_right` replaced by `permutationForm_ofMulAction_left`
-and `Submodule.isCompl_orthogonal` by
-`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate`.  The two cannot be unified:
-that file works over an inner-product space, which is unavailable over `ℚ`.
+{module -checked}`TauCeti.RepresentationTheory.Continuous.InvariantComplement`:
+{forward (full := TauCeti.ofMulAction_mem_orthogonal)}`ofMulAction_mem_orthogonal` corresponds to
+{name (scope := "TauCeti.RepresentationTheory.Continuous.InvariantComplement")}`ContRepresentation.IsUnitary.apply_mem_orthogonal`,
+and {forward (full := TauCeti.orthogonal_mem_invtSubmodule)}`orthogonal_mem_invtSubmodule`,
+{forward (full := TauCeti.orthogonalSubrepresentation)}`orthogonalSubrepresentation`,
+{forward (full := TauCeti.toSubmodule_orthogonalSubrepresentation)}`toSubmodule_orthogonalSubrepresentation`
+and
+{forward (full := TauCeti.isCompl_orthogonalSubrepresentation)}`isCompl_orthogonalSubrepresentation`
+to their namesakes there, with
+{name (scope := "TauCeti.RepresentationTheory.Continuous.Unitary.Basic") (full := ContRepresentation.IsUnitary.inner_map_right)}`IsUnitary.inner_map_right`
+replaced by
+{forward (full := TauCeti.permutationForm_ofMulAction_left)}`permutationForm_ofMulAction_left` and
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Basic")}`Submodule.isCompl_orthogonal`
+by {name}`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate`. The two cannot be
+unified: that file works over an inner-product space, which is unavailable over $`\mathbb{Q}`.
 
 ## References
 
-* `TauCeti.RepresentationTheory.Continuous.InvariantComplement`, the unitary orthogonal-complement
-  API this file adapts to a bilinear form, as described in the implementation notes above.
-* G. D. James, *The Representation Theory of the Symmetric Groups*, Chapter 1, where this form is
+* {module -checked}`TauCeti.RepresentationTheory.Continuous.InvariantComplement`, the unitary
+  orthogonal-complement API this file adapts to a bilinear form, as described in the implementation
+  notes above.
+* G. D. James, _The Representation Theory of the Symmetric Groups_, Chapter 1, where this form is
   introduced on the permutation module of a Young subgroup and used for the submodule theorem.
 -/
 
@@ -94,7 +111,7 @@ section Semiring
 
 variable (k : Type*) [CommSemiring k] (X : Type*)
 
-/-- The **permutation form** on `k[X]`: the bilinear form for which the standard basis of `k[X]`
+/-- The *permutation form* on $`k[X]`: the bilinear form for which the standard basis of $`k[X]`
 is orthonormal.  On a pair of elements it is the sum of the products of matching coefficients. -/
 noncomputable def permutationForm : BilinForm k (MonoidAlgebra k X) :=
   Finsupp.lsum k (fun x : X => LinearMap.toSpanSingleton k (MonoidAlgebra k X →ₗ[k] k)
@@ -138,7 +155,7 @@ theorem permutationForm_isSymm : (permutationForm k X).IsSymm :=
 theorem permutationForm_isRefl : (permutationForm k X).IsRefl :=
   permutationForm_isSymm.isRefl
 
-/-- The standard basis of `k[X]` is orthonormal for the permutation form. -/
+/-- The standard basis of $`k[X]` is orthonormal for the permutation form. -/
 theorem permutationForm_single_single (x y : X) [Decidable (x = y)] (a b : k) :
     permutationForm k X (MonoidAlgebra.single x a) (MonoidAlgebra.single y b) =
       if x = y then a * b else 0 := by
@@ -168,7 +185,7 @@ section Ordered
 variable {k : Type*} [CommSemiring k] [LinearOrder k] [IsStrictOrderedRing k]
   [ExistsAddOfLE k] {X : Type*}
 
-/-- Over a linearly ordered commutative semiring with `ExistsAddOfLE`, the permutation form is
+/-- Over a linearly ordered commutative semiring with {name}`ExistsAddOfLE`, the permutation form is
 positive definite. -/
 theorem permutationForm_self_pos {v : MonoidAlgebra k X} (hv : v ≠ 0) :
     0 < permutationForm k X v v := by
@@ -176,7 +193,7 @@ theorem permutationForm_self_pos {v : MonoidAlgebra k X} (hv : v ≠ 0) :
   refine Finset.sum_pos (fun x hx => mul_self_pos.mpr (Finsupp.mem_support_iff.mp hx)) ?_
   exact Finsupp.support_nonempty_iff.mpr (by simpa using hv)
 
-/-- Over a linearly ordered commutative semiring with `ExistsAddOfLE`, an element is isotropic
+/-- Over a linearly ordered commutative semiring with {name}`ExistsAddOfLE`, an element is isotropic
 for the permutation form only if it is zero. -/
 @[simp]
 theorem permutationForm_self_eq_zero_iff {v : MonoidAlgebra k X} :
@@ -199,7 +216,7 @@ section MulAction
 
 variable {k : Type*} [CommSemiring k] {G X : Type*} [Group G] [MulAction G X]
 
-/-- The action of a group element permutes the standard basis of `k[X]`, so it preserves the
+/-- The action of a group element permutes the standard basis of $`k[X]`, so it preserves the
 permutation form. -/
 @[simp]
 theorem permutationForm_ofMulAction_invariant (g : G) (v w : MonoidAlgebra k X) :
@@ -231,7 +248,7 @@ theorem ofMulAction_mem_orthogonal {W : Submodule k (MonoidAlgebra k X)}
   rw [permutationForm_comm, permutationForm_ofMulAction_left, permutationForm_comm]
   exact hv _ (hW g⁻¹ u hu)
 
-/-- **Invariant orthogonal complements.**  The orthogonal complement of an invariant submodule of
+/-- *Invariant orthogonal complements.*  The orthogonal complement of an invariant submodule of
 a permutation representation is again invariant. -/
 theorem orthogonal_mem_invtSubmodule {W : Submodule k (MonoidAlgebra k X)}
     (hW : W ∈ (Representation.ofMulAction k G X).invtSubmodule) :
@@ -267,10 +284,10 @@ section OrderedField
 variable {k : Type*} [Field k] [LinearOrder k] [IsStrictOrderedRing k]
   {G X : Type*} [Group G] [MulAction G X] [Finite X]
 
-/-- **Invariant complements without averaging.**  Over an ordered field a subrepresentation of the
-permutation representation on a finite `G`-set is complemented by its orthogonal complement.  No
-hypothesis on `G` is needed: neither finiteness nor invertibility of `|G|`.  The ordered field is
-of characteristic zero, so this is not a statement about positive characteristic. -/
+/-- *Invariant complements without averaging.* Over an ordered field a subrepresentation of the
+permutation representation on a finite {lean}`G`-set is complemented by its orthogonal complement.
+No hypothesis on {lean}`G` is needed: neither finiteness nor invertibility of $`|G|`. The ordered
+field is of characteristic zero, so this is not a statement about positive characteristic. -/
 theorem isCompl_orthogonalSubrepresentation
     (σ : Subrepresentation (Representation.ofMulAction k G X)) :
     IsCompl σ (orthogonalSubrepresentation σ) :=

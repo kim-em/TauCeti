@@ -10,73 +10,81 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import TauCeti.Analysis.Matrix.TridiagonalToeplitz
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.SineProgressionSum
 public import TauCeti.RepresentationTheory.ModularData.Verlinde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite modular data of type `A₁` at level `k`
+# The finite modular data of type $`A_1` at level $`k`
 
-At level `k` put `ℓ = k + 2`. The `k + 1` labels `a = 0, ..., k` carry the normalized sine matrix
-`S a b = √(2 / ℓ) sin ((a + 1) (b + 1) π / ℓ)` and the ribbon twist
-`θ a = exp (π i a (a + 2) / (2 ℓ))`. The `T`-matrix of the inverse-twist convention has the
-diagonal entries `θ a⁻¹`.
+At level $`k` put $`\mathcal{l} = k + 2`. The $`k + 1` labels $`a = 0, \ldots, k` carry the
+normalized sine matrix $`S a b = \sqrt{2 / \mathcal{l}} \sin ((a + 1) (b + 1) \pi / \mathcal{l})`
+and the ribbon twist $`\theta a = \exp (\pi i a (a + 2) / (2 \mathcal{l}))`. The $`T`-matrix of the
+inverse-twist convention has the diagonal entries $`\theta a^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.QuantumGroupModularData.Labels k`: the labels `Fin (k + 1)`.
-* `TauCeti.QuantumGroupModularData.angle k`: the angle `π / (k + 2)`.
-* `TauCeti.QuantumGroupModularData.normalizedS k`: the normalized sine matrix.
-* `TauCeti.QuantumGroupModularData.twist k`: the ribbon twist `θ`.
-* `TauCeti.QuantumGroupModularData.inverseTwist k`: the inverse twist `θ⁻¹`.
-* `TauCeti.QuantumGroupModularData.FusionAllowed k a b c`: the truncated Clebsch–Gordan condition
-  `|a - b| ≤ c ≤ min (a + b) (2 k - a - b)` with `a + b + c` even.
-* `TauCeti.QuantumGroupModularData.fusionCoefficient k a b c`: the fusion multiplicity `N a b c`,
-  which is `1` under `FusionAllowed k a b c` and `0` otherwise.
+* {forward_lean}`TauCeti.QuantumGroupModularData.Labels k`: the labels {forward_lean}`Fin (k + 1)`.
+* {forward_lean}`TauCeti.QuantumGroupModularData.angle k`: the angle $`\pi / (k + 2)`.
+* {forward_lean}`TauCeti.QuantumGroupModularData.normalizedS k`: the normalized sine matrix.
+* {forward_lean}`TauCeti.QuantumGroupModularData.twist k`: the ribbon twist $`\theta`.
+* {forward_lean}`TauCeti.QuantumGroupModularData.inverseTwist k`: the inverse twist $`\theta^{-1}`.
+* {forward_lean}`TauCeti.QuantumGroupModularData.FusionAllowed k a b c`: the truncated
+  Clebsch–Gordan condition $`|a - b| \le c \le \min (a + b) (2 k - a - b)` with $`a + b + c` even.
+* {forward_lean}`TauCeti.QuantumGroupModularData.fusionCoefficient k a b c`: the fusion multiplicity
+  $`N(a, b, c)`, which is $`1` under
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`FusionAllowed k a b c` and $`0` otherwise.
 
 ## Main statements
 
-* `TauCeti.QuantumGroupModularData.normalizedS_apply_eq_sineVector`: the entries of `normalizedS k`
-  are the entries of the discrete sine vectors `TauCeti.sineVector (k + 1)`, times `√(2 / ℓ)`.
-* `TauCeti.QuantumGroupModularData.isSymm_normalizedS`: `normalizedS k` is symmetric.
-* `TauCeti.QuantumGroupModularData.normalizedS_square`: `S * S = 1`. Equivalently, the discrete
-  sine vectors are orthogonal with squared norm `(k + 2) / 2`.
-* `TauCeti.QuantumGroupModularData.normalizedS_im`: the entries of `normalizedS k` are real.
-* `TauCeti.QuantumGroupModularData.conjTranspose_normalizedS`,
-  `TauCeti.QuantumGroupModularData.normalizedS_mul_conjTranspose`: `Sᴴ = S` and `S * Sᴴ = 1 • 1`,
-  the row-orthogonality hypothesis of the `Matrix.verlinde` API.
-* `TauCeti.QuantumGroupModularData.normalizedS_dotProduct_self_star`: every row of
-  `normalizedS k` has norm `1`.
-* `TauCeti.QuantumGroupModularData.normalizedS_zero_re_pos`,
-  `TauCeti.QuantumGroupModularData.normalizedS_zero_ne_zero`: the entries of the unit row have
-  positive real part, so in particular they are nonzero.
-* `TauCeti.QuantumGroupModularData.twist_pow_eq_one`,
-  `TauCeti.QuantumGroupModularData.inverseTwist_order`: `θ a ^ (4 ℓ) = 1` and
-  `(θ a)⁻¹ ^ (4 ℓ) = 1` for every label `a`, also for `k = 0`.
-* `TauCeti.QuantumGroupModularData.sum_fusionCoefficient_smul`: the labels `c` with `N a b c = 1`
-  are exactly `|a - b|, |a - b| + 2, ..., min (a + b) (2 k - a - b)`.
-* `TauCeti.QuantumGroupModularData.sin_mul_sin_eq_sin_mul_sum_fusionCoefficient`: the truncated
-  Clebsch–Gordan rule for the functions `sin ((a + 1) x) / sin x` at every `x` with
-  `sin (ℓ x) = 0`.
-* `TauCeti.QuantumGroupModularData.normalizedS_apply_mul_normalizedS_apply`: the columns of
-  `normalizedS k` diagonalize the fusion rule, `S a z * S b z = S 0 z * ∑ c, N a b c * S c z`.
-* `TauCeti.QuantumGroupModularData.sum_normalizedS_mul_div_eq_fusionCoefficient`: the Verlinde
-  formula `∑ z, S a z * S b z * S c z / S 0 z = N a b c`.
-* `TauCeti.QuantumGroupModularData.verlinde_normalizedS`: the same statement for the raw Verlinde
-  coefficients `Matrix.verlinde` of `normalizedS k` with unit label `0`.
+* {forward}`TauCeti.QuantumGroupModularData.normalizedS_apply_eq_sineVector`: the entries of
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`normalizedS k` are the entries of the
+  discrete sine vectors {forward_lean}`TauCeti.sineVector (k + 1)`, times $`\sqrt{2 / \mathcal{l}}`.
+* {forward}`TauCeti.QuantumGroupModularData.isSymm_normalizedS`:
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`normalizedS k` is symmetric.
+* {forward}`TauCeti.QuantumGroupModularData.normalizedS_square`: $`S \cdot S = 1`. Equivalently, the
+  discrete sine vectors are orthogonal with squared norm $`(k + 2) / 2`.
+* {forward}`TauCeti.QuantumGroupModularData.normalizedS_im`: the entries of
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`normalizedS k` are real.
+* {forward}`TauCeti.QuantumGroupModularData.conjTranspose_normalizedS`,
+  {forward}`TauCeti.QuantumGroupModularData.normalizedS_mul_conjTranspose`: $`S^H = S` and
+  $`S \cdot S^H = 1 \cdot 1`, the row-orthogonality hypothesis of the {name}`Matrix.verlinde` API.
+* {forward}`TauCeti.QuantumGroupModularData.normalizedS_dotProduct_self_star`: every row of
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`normalizedS k` has norm $`1`.
+* {forward}`TauCeti.QuantumGroupModularData.normalizedS_zero_re_pos`,
+  {forward}`TauCeti.QuantumGroupModularData.normalizedS_zero_ne_zero`: the entries of the unit row
+  have positive real part, so in particular they are nonzero.
+* {forward}`TauCeti.QuantumGroupModularData.twist_pow_eq_one`,
+  {forward}`TauCeti.QuantumGroupModularData.inverseTwist_order`: $`\theta a^{4 \mathcal{l}} = 1` and
+  $`(\theta a{)^{-1}}^{4 \mathcal{l}} = 1` for every label $`a`, also for $`k = 0`.
+* {forward}`TauCeti.QuantumGroupModularData.sum_fusionCoefficient_smul`: the labels $`c` with
+  $`N(a, b, c) = 1` are exactly $`|a - b|, |a - b| + 2, \ldots, \min(a + b, 2 k - a - b)`.
+* {forward}`TauCeti.QuantumGroupModularData.sin_mul_sin_eq_sin_mul_sum_fusionCoefficient`: the
+  truncated Clebsch–Gordan rule for the functions $`\sin((a + 1)(x)) / \sin x` at every $`x` with
+  $`\sin(\mathcal{l}(x)) = 0`.
+* {forward}`TauCeti.QuantumGroupModularData.normalizedS_apply_mul_normalizedS_apply`: the columns of
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`normalizedS k` diagonalize the fusion rule,
+  $`S(a, z) \cdot S(b, z) = S(0, z) \cdot \sum_c N(a, b, c) \cdot S(c, z)`.
+* {forward}`TauCeti.QuantumGroupModularData.sum_normalizedS_mul_div_eq_fusionCoefficient`: the
+  Verlinde formula $`\sum_z S(a, z) \cdot S(b, z) \cdot S(c, z) / S(0, z) = N(a, b, c)`.
+* {forward}`TauCeti.QuantumGroupModularData.verlinde_normalizedS`: the same statement for the raw
+  Verlinde coefficients {name}`Matrix.verlinde` of
+  {forward_lean (ns := TauCeti.QuantumGroupModularData)}`normalizedS k` with unit label $`0`.
 
 ## Implementation notes
 
 The fusion rule rests on the identity
-`sin x * ∑ j < n, sin ((d + 2 j + 1) x) = sin (n x) * sin ((n + d) x)`
-(`Real.sin_mul_sum_sin_add_two_mul`):
-for `a + b ≤ k` the progression is the untruncated Clebsch–Gordan range, and otherwise its end
-points are the reflections `ℓ - (a + 1)` and `ℓ - (b + 1)`, at which `sin (ℓ x) = 0` changes the
-sines only by the sign `-cos (ℓ x) = ±1`. Orthogonality of the sine vectors then gives the
-Verlinde formula.
+$`\sin x \cdot \sum_{j < n} \sin((d + 2 j + 1) x) = \sin(n x) \cdot \sin((n + d) x)`
+({name}`Real.sin_mul_sum_sin_add_two_mul`): for $`a + b \le k` the progression is the untruncated
+Clebsch–Gordan range, and otherwise its end points are the reflections $`\mathcal{l} - (a + 1)` and
+$`\mathcal{l} - (b + 1)`, at which $`\sin(\mathcal{l}(x)) = 0` changes the sines only by the sign
+$`-\cos(\mathcal{l}(x)) = \pm1`. Orthogonality of the sine vectors then gives the Verlinde formula.
 
 ## References
 
-* Stephen F. Sawin, *Quantum groups at roots of unity and modularity*,
+* Stephen F. Sawin, _Quantum groups at roots of unity and modularity_,
   J. Knot Theory Ramifications 15 (2006), 1245-1277; arXiv:math/0308281v2.
-* Erik Verlinde, *Fusion rules and modular transformations in 2D conformal field theory*,
+* Erik Verlinde, _Fusion rules and modular transformations in 2D conformal field theory_,
   Nuclear Phys. B 300 (1988), 360-376.
 -/
 
@@ -101,15 +109,15 @@ def normalizedS (k : ℕ) : Matrix (Labels k) (Labels k) ℂ :=
   fun a b => ((Real.sqrt (2 / ((k : ℝ) + 2)) *
     Real.sin (((a.val : ℝ) + 1) * ((b.val : ℝ) + 1) * angle k)) : ℂ)
 
-/-- The ribbon twist `θ a = exp (π i a (a + 2) / (2 (k + 2)))` of the label `a`. -/
+/-- The ribbon twist $`\theta a = \exp (\pi i a (a + 2) / (2 (k + 2)))` of the label {lean}`a`. -/
 def twist (k : ℕ) (a : Labels k) : ℂ :=
   Complex.exp (Complex.I * (Real.pi : ℂ) * (a.val : ℂ) *
     ((a.val : ℂ) + 2) / (2 * ((k : ℂ) + 2)))
 
-/-- The inverse twist, the diagonal of the `T`-matrix in the inverse-twist convention. -/
+/-- The inverse twist, the diagonal of the $`T`-matrix in the inverse-twist convention. -/
 def inverseTwist (k : ℕ) (a : Labels k) : ℂ := (twist k a)⁻¹
 
-/-- The angle `π / (k + 2)`. -/
+/-- The angle $`\pi / (k + 2)`. -/
 theorem angle_def (k : ℕ) : angle k = π / ((k : ℝ) + 2) :=
   (rfl)
 
@@ -120,7 +128,7 @@ theorem normalizedS_apply (k : ℕ) (a b : Labels k) :
       sin (((a.val : ℝ) + 1) * ((b.val : ℝ) + 1) * angle k) : ℝ) : ℂ) :=
   (Complex.ofReal_mul _ _).symm
 
-/-- The ribbon twist `exp (π i a (a + 2) / (2 (k + 2)))`. -/
+/-- The ribbon twist $`\exp (\pi i a (a + 2) / (2 (k + 2)))`. -/
 theorem twist_def (k : ℕ) (a : Labels k) :
     twist k a = Complex.exp (Complex.I * (π : ℂ) * (a.val : ℂ) *
       ((a.val : ℂ) + 2) / (2 * ((k : ℂ) + 2))) :=
@@ -130,8 +138,8 @@ theorem twist_def (k : ℕ) (a : Labels k) :
 theorem inverseTwist_def (k : ℕ) (a : Labels k) : inverseTwist k a = (twist k a)⁻¹ :=
   (rfl)
 
-/-- The entries of `normalizedS k` are `√(2 / (k + 2))` times the entries of the discrete sine
-vectors on `k + 1` interior points. -/
+/-- The entries of {lean}`normalizedS k` are {lean}`√(2 / (k + 2))` times the entries of the
+discrete sine vectors on $`k + 1` interior points. -/
 theorem normalizedS_apply_eq_sineVector (k : ℕ) (a b : Labels k) :
     normalizedS k a b = ((√(2 / ((k : ℝ) + 2)) * sineVector (k + 1) a b : ℝ) : ℂ) := by
   rw [normalizedS_apply, sineVector_apply, angle_def]
@@ -144,7 +152,7 @@ theorem isSymm_normalizedS (k : ℕ) : (normalizedS k).IsSymm :=
   Matrix.IsSymm.ext fun a b ↦ by
     rw [normalizedS_apply, normalizedS_apply, mul_comm ((b.val : ℝ) + 1)]
 
-/-- The normalized sine matrix is an involution, `S * S = 1`. -/
+/-- The normalized sine matrix is an involution, $`S \cdot S = 1`. -/
 theorem normalizedS_square (k : ℕ) :
     normalizedS k * normalizedS k = 1 := by
   ext a c
@@ -176,20 +184,21 @@ theorem star_normalizedS_apply (k : ℕ) (a b : Labels k) :
     star (normalizedS k a b) = normalizedS k a b :=
   Complex.conj_eq_iff_im.2 (normalizedS_im k a b)
 
-/-- The normalized sine matrix is self-adjoint, `(normalizedS k)ᴴ = normalizedS k`. -/
+/-- The normalized sine matrix is self-adjoint, {lean}`(normalizedS k)ᴴ = normalizedS k`. -/
 @[simp]
 theorem conjTranspose_normalizedS (k : ℕ) : (normalizedS k)ᴴ = normalizedS k :=
   Matrix.ext fun a b ↦ by
     rw [Matrix.conjTranspose_apply, star_normalizedS_apply, (isSymm_normalizedS k).apply a b]
 
-/-- The normalized sine matrix is unitary, `S * Sᴴ = 1`. The right-hand side is written `1 • 1`, the
-form of the row-orthogonality hypothesis `S * Sᴴ = c • 1` of the `Matrix.verlinde` API. -/
+/-- The normalized sine matrix is unitary, $`S \cdot S^H = 1`. The right-hand side is written
+$`1 \cdot 1`, the form of the row-orthogonality hypothesis $`S \cdot S^H = c \cdot 1` of the
+{name}`Matrix.verlinde` API. -/
 theorem normalizedS_mul_conjTranspose (k : ℕ) :
     normalizedS k * (normalizedS k)ᴴ = (1 : ℂ) • 1 := by
   rw [conjTranspose_normalizedS, normalizedS_square, one_smul]
 
-/-- Every row of the normalized sine matrix has norm `1`,
-`normalizedS k a ⬝ᵥ star (normalizedS k a) = 1`. -/
+/-- Every row of the normalized sine matrix has norm $`1`,
+{lean}`normalizedS k a ⬝ᵥ star (normalizedS k a) = 1`. -/
 theorem normalizedS_dotProduct_self_star (k : ℕ) (a : Labels k) :
     normalizedS k a ⬝ᵥ star (normalizedS k a) = 1 :=
   Matrix.dotProduct_self_star_eq_of_mul_conjTranspose_eq_smul_one
@@ -209,7 +218,7 @@ theorem normalizedS_zero_re_pos (k : ℕ) (b : Labels k) : 0 < (normalizedS k 0 
 theorem normalizedS_zero_ne_zero (k : ℕ) (b : Labels k) : normalizedS k 0 b ≠ 0 :=
   fun h ↦ (normalizedS_zero_re_pos k b).ne' (by rw [h, Complex.zero_re])
 
-/-- The `4 (k + 2)`-th power of every ribbon twist of type A1 at level `k` is `1`. -/
+/-- The {lean}`4 * (k + 2)`-th power of every ribbon twist of type A1 at level {lean}`k` is $`1`. -/
 theorem twist_pow_eq_one (k : ℕ) (a : Labels k) : twist k a ^ (4 * (k + 2)) = 1 := by
   have hk : (k : ℂ) + 2 ≠ 0 := by exact_mod_cast (k + 1).succ_ne_zero
   have h : ((4 * (k + 2) : ℕ) : ℂ) * (Complex.I * (π : ℂ) * (a.val : ℂ) *
@@ -227,13 +236,13 @@ theorem inverseTwist_order (k : ℕ) (a : Labels k) :
 
 /-! ### The truncated Clebsch–Gordan rule -/
 
-/-- The truncated Clebsch–Gordan condition on the labels `a`, `b`, `c` at level `k`:
-`|a - b| ≤ c ≤ min (a + b) (2 k - a - b)` and `a + b + c` is even. -/
+/-- The truncated Clebsch–Gordan condition on the labels {lean}`a`, {lean}`b`, {lean}`c` at level
+{lean}`k`: $`|a - b| \le c \le \min (a + b) (2 k - a - b)` and $`a + b + c` is even. -/
 def FusionAllowed (k : ℕ) (a b c : Labels k) : Prop :=
   Nat.dist a.val b.val ≤ c.val ∧ c.val ≤ min (a.val + b.val) (2 * k - a.val - b.val) ∧
     Even (a.val + b.val + c.val)
 
-/-- Unfolding lemma for `FusionAllowed`. -/
+/-- Unfolding lemma for {name}`FusionAllowed`. -/
 theorem fusionAllowed_iff (k : ℕ) (a b c : Labels k) :
     FusionAllowed k a b c ↔ Nat.dist a.val b.val ≤ c.val ∧
       c.val ≤ min (a.val + b.val) (2 * k - a.val - b.val) ∧ Even (a.val + b.val + c.val) :=
@@ -248,43 +257,47 @@ theorem fusionAllowed_comm (k : ℕ) (a b c : Labels k) :
   rw [fusionAllowed_iff, fusionAllowed_iff, Nat.dist_comm, add_comm b.val a.val,
     Nat.sub_right_comm]
 
-/-- The fusion multiplicity `N a b c` of type A1 at level `k`: `1` if `a`, `b`, `c` satisfy the
-truncated Clebsch–Gordan condition `FusionAllowed k a b c`, and `0` otherwise. -/
+/-- The fusion multiplicity $`N(a, b, c)` of type A1 at level {lean}`k`: $`1` if {lean}`a`,
+{lean}`b`, {lean}`c` satisfy the truncated Clebsch–Gordan condition {lean}`FusionAllowed k a b c`,
+and $`0` otherwise. -/
 def fusionCoefficient (k : ℕ) (a b c : Labels k) : ℕ :=
   if FusionAllowed k a b c then 1 else 0
 
-/-- Unfolding lemma for `fusionCoefficient`. -/
+/-- Unfolding lemma for {name}`fusionCoefficient`. -/
 theorem fusionCoefficient_def (k : ℕ) (a b c : Labels k) :
     fusionCoefficient k a b c = if FusionAllowed k a b c then 1 else 0 :=
   (rfl)
 
-/-- The fusion multiplicity `N a b c` is `1` exactly when `FusionAllowed k a b c` holds. -/
+/-- The fusion multiplicity $`N(a, b, c)` is $`1` exactly when {lean}`FusionAllowed k a b c` holds.
+-/
 @[simp]
 theorem fusionCoefficient_eq_one_iff {k : ℕ} {a b c : Labels k} :
     fusionCoefficient k a b c = 1 ↔ FusionAllowed k a b c := by
   rw [fusionCoefficient_def]
   split_ifs with h <;> simp [h]
 
-/-- The fusion multiplicity `N a b c` is `0` exactly when `FusionAllowed k a b c` fails. -/
+/-- The fusion multiplicity $`N(a, b, c)` is $`0` exactly when {lean}`FusionAllowed k a b c` fails.
+-/
 @[simp]
 theorem fusionCoefficient_eq_zero_iff {k : ℕ} {a b c : Labels k} :
     fusionCoefficient k a b c = 0 ↔ ¬FusionAllowed k a b c := by
   rw [fusionCoefficient_def]
   split_ifs with h <;> simp [h]
 
-/-- The type-A1 fusion rule is multiplicity free, `N a b c ≤ 1`. -/
+/-- The type-A1 fusion rule is multiplicity free, $`N a b c \le 1`. -/
 theorem fusionCoefficient_le_one (k : ℕ) (a b c : Labels k) : fusionCoefficient k a b c ≤ 1 := by
   rw [fusionCoefficient_def]
   split_ifs <;> simp
 
-/-- The fusion multiplicities are symmetric in the first two labels, `N a b c = N b a c`. -/
+/-- The fusion multiplicities are symmetric in the first two labels, $`N(a, b, c) = N(b, a, c)`. -/
 theorem fusionCoefficient_comm (k : ℕ) (a b c : Labels k) :
     fusionCoefficient k a b c = fusionCoefficient k b a c := by
   simp only [fusionCoefficient_def, fusionAllowed_comm k a b c]
 
-/-- The labels `c` with `N a b c = 1` are `|a - b|, |a - b| + 2, ..., min (a + b) (2 k - a - b)`,
-an arithmetic progression of `min (min a b) (k - max a b) + 1` terms: summing `N a b c • f c` over
-all labels is summing `f` over this progression. -/
+/-- The labels $`c` with $`N(a, b, c) = 1` are
+$`|a - b|, |a - b| + 2, \ldots, \min(a + b, 2 k - a - b)`, an arithmetic progression of
+{forward_lean}`min (min a b) (k - max a b) + 1` terms: summing $`N a b c \cdot f c` over all labels
+is summing {lean}`f` over this progression. -/
 theorem sum_fusionCoefficient_smul {M : Type*} [AddCommMonoid M] (k : ℕ) (a b : Labels k)
     (f : ℕ → M) :
     ∑ c : Labels k, fusionCoefficient k a b c • f c.val =
@@ -308,8 +321,10 @@ theorem sum_fusionCoefficient_smul {M : Type*} [AddCommMonoid M] (k : ℕ) (a b 
     (fun c ↦ (c - Nat.dist a.val b.val) / 2) ?_ ?_ ?_ ?_ fun _ _ ↦ rfl <;>
     simp only [Finset.mem_range, Finset.mem_filter, P, Nat.even_iff, Nat.dist] <;> omega
 
-/-- The truncated Clebsch–Gordan rule for `U a (x) = sin ((a + 1) x) / sin x`: at every `x` with
-`sin ((k + 2) x) = 0`, `U a (x) * U b (x) = ∑ c, N a b c * U c (x)`, stated without division. -/
+/-- The truncated Clebsch–Gordan rule for $`U_a(x) = \sin((a + 1) x) / \sin x`: at every {lean}`x`
+with $`\sin((k + 2)(x)) = 0`, $`U_a(x) \cdot U_b(x) = \sum_c N(a, b, c) \cdot U_c(x)`, stated
+without division.
+-/
 theorem sin_mul_sin_eq_sin_mul_sum_fusionCoefficient {k : ℕ} {x : ℝ}
     (hx : sin (((k : ℝ) + 2) * x) = 0) (a b : Labels k) :
     sin (((a.val : ℝ) + 1) * x) * sin (((b.val : ℝ) + 1) * x) =
@@ -346,7 +361,7 @@ theorem sin_mul_sin_eq_sin_mul_sum_fusionCoefficient {k : ℕ} {x : ℝ}
     linear_combination (-sin (((a.val : ℝ) + 1) * x) * sin (((b.val : ℝ) + 1) * x)) * hcos
 
 /-- The columns of the normalized sine matrix diagonalize the type-A1 fusion rule:
-`S a z * S b z = S 0 z * ∑ c, N a b c * S c z`. -/
+$`S(a, z) \cdot S(b, z) = S(0, z) \cdot \sum_c N(a, b, c) \cdot S(c, z)`. -/
 theorem normalizedS_apply_mul_normalizedS_apply (k : ℕ) (a b z : Labels k) :
     normalizedS k a z * normalizedS k b z =
       normalizedS k 0 z * ∑ c, (fusionCoefficient k a b c : ℂ) * normalizedS k c z := by
@@ -372,8 +387,9 @@ theorem normalizedS_apply_mul_normalizedS_apply (k : ℕ) (a b z : Labels k) :
   simp only [normalizedS_apply, e, hr, Fin.val_zero, Nat.cast_zero, zero_add, one_mul, hxdef]
   exact_mod_cast key
 
-/-- The Verlinde formula for type A1 at level `k`: the normalized sine matrix recovers the truncated
-Clebsch–Gordan multiplicities, `∑ z, S a z * S b z * S c z / S 0 z = N a b c`. -/
+/-- The Verlinde formula for type A1 at level {lean}`k`: the normalized sine matrix recovers the
+truncated Clebsch–Gordan multiplicities,
+$`\sum_z S(a, z) \cdot S(b, z) \cdot S(c, z) / S(0, z) = N(a, b, c)`. -/
 theorem sum_normalizedS_mul_div_eq_fusionCoefficient (k : ℕ) (a b c : Labels k) :
     ∑ z, normalizedS k a z * normalizedS k b z * normalizedS k c z / normalizedS k 0 z =
       fusionCoefficient k a b c := by
@@ -389,7 +405,7 @@ theorem sum_normalizedS_mul_div_eq_fusionCoefficient (k : ℕ) (a b c : Labels k
   simp_rw [← Finset.mul_sum, ← Matrix.mul_apply, normalizedS_square, Matrix.one_apply]
   simp
 
-/-- The raw Verlinde coefficients of the normalized sine matrix, with unit label `0`, are the
+/-- The raw Verlinde coefficients of the normalized sine matrix, with unit label $`0`, are the
 type-A1 fusion multiplicities. -/
 theorem verlinde_normalizedS (k : ℕ) (a b c : Labels k) :
     (normalizedS k).verlinde 0 a b c = fusionCoefficient k a b c := by

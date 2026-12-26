@@ -9,40 +9,46 @@ public import TauCeti.RepresentationTheory.Quiver.Kronecker.Basic
 public import TauCeti.RepresentationTheory.Quiver.EulerForm
 public import TauCeti.RepresentationTheory.Quiver.Reflection.EulerForm
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler and Tits forms of the generalized Kronecker quiver
 
 This file evaluates the Euler and Tits forms of the generalized Kronecker quiver in the
 coordinates of its two vertices. The arithmetic of the Tits form pins down exactly where the
-boundary of Gabriel's theorem lies: writing `n` for the number of arrows,
+boundary of Gabriel's theorem lies: writing $`n` for the number of arrows,
 
-* `titsForm d = d src ^ 2 + d tgt ^ 2 - n * (d src * d tgt)`;
-* it is positive definite iff `n ≤ 1`;
-* it is positive semidefinite iff `n ≤ 2`, and for `n = 2` it is the perfect square
-  `(d src - d tgt) ^ 2`, whose radical is the line spanned by the constant vector `(1, 1)` -- the
-  null root of the affine root system `Ã₁`.
+* $`\operatorname{titsForm}(d) = d(\operatorname{src})^2 + d(\operatorname{tgt})^2 - n \cdot (d(\operatorname{src}) \cdot d(\operatorname{tgt}))`;
+* it is positive definite iff $`n \le 1`;
+* it is positive semidefinite iff $`n \le 2`, and for $`n = 2` it is the perfect square
+  $`(d(\operatorname{src}) - d(\operatorname{tgt}))^2`, whose radical is the line spanned by the
+  constant vector $`(1, 1)` -- the null root of the affine root system {forward_lean}`Ã₁`.
 
-Since reflecting a quiver changes its orientation but not its underlying graph, the quiver
-reflected at `tgt` has the same Tits form, and hence the same thresholds.
+Since reflecting a quiver changes its orientation but not its underlying graph, the quiver reflected
+at {forward_lean (ns := TauCeti.Quiver.Kronecker)}`tgt` has the same Tits form, and hence the same
+thresholds.
 
 ## Main results
 
-* `TauCeti.Quiver.Kronecker.eulerForm_apply` and `TauCeti.Quiver.Kronecker.titsForm_apply`: the
-  Euler and Tits forms in coordinates.
-* `TauCeti.Quiver.Kronecker.titsForm_posDef_iff` and
-  `TauCeti.Quiver.Kronecker.titsForm_nonneg_iff`: the two thresholds `n ≤ 1` and `n ≤ 2`.
-* `TauCeti.Quiver.Kronecker.titsForm_reflect_posDef`: the quiver reflected at `tgt` has positive
-  definite Tits form under the same threshold `n ≤ 1`.
-* `TauCeti.Quiver.Kronecker.titsForm_eq_zero_iff_exists_smul` and
-  `TauCeti.Quiver.Kronecker.titsForm_eq_one_iff`: for the Kronecker quiver the radical of the Tits
-  form is the line spanned by `(1, 1)`, and the vectors of Tits norm one are those whose two
-  coordinates differ by one.
+* {forward}`TauCeti.Quiver.Kronecker.eulerForm_apply` and
+  {forward}`TauCeti.Quiver.Kronecker.titsForm_apply`: the Euler and Tits forms in coordinates.
+* {forward}`TauCeti.Quiver.Kronecker.titsForm_posDef_iff` and
+  {forward}`TauCeti.Quiver.Kronecker.titsForm_nonneg_iff`: the two thresholds $`n \le 1` and
+  $`n \le 2`.
+* {forward}`TauCeti.Quiver.Kronecker.titsForm_reflect_posDef`: the quiver reflected at
+  {forward_lean (ns := TauCeti.Quiver.Kronecker)}`tgt` has positive definite Tits form under the
+  same threshold $`n \le 1`.
+* {forward}`TauCeti.Quiver.Kronecker.titsForm_eq_zero_iff_exists_smul` and
+  {forward}`TauCeti.Quiver.Kronecker.titsForm_eq_one_iff`: for the Kronecker quiver the radical of
+  the Tits form is the line spanned by $`(1, 1)`, and the vectors of Tits norm one are those whose
+  two coordinates differ by one.
 
 ## References
 
-See Derksen--Weyman, *An Introduction to Quiver Representations*, and Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Ch. II.
+See Derksen--Weyman, _An Introduction to Quiver Representations_, and Assem--Simson--Skowroński,
+_Elements of the Representation Theory of Associative Algebras I_, Ch. II.
 -/
 
 public section
@@ -68,8 +74,8 @@ theorem eulerForm_apply (d e : Kronecker A → ℤ) :
   simp only [sum_univ, card_hom_src_tgt, Fintype.card_eq_zero, Nat.cast_zero]
   ring
 
-/-- The Tits form of the generalized Kronecker quiver on `n` arrows is
-`q(d) = d₁ ^ 2 + d₂ ^ 2 - n * d₁ * d₂`. -/
+/-- The Tits form of the generalized Kronecker quiver on $`n` arrows is
+$`q(d) = d_1^2 + d_2^2 - n \cdot d_1 \cdot d_2`. -/
 -- Deliberately not `@[simp]`: `TauCeti.titsForm_def` is already `simp`, so `simp` rewrites
 -- `titsForm` to `eulerForm` and reaches the same normal form as `eulerForm_apply` above; tagging
 -- this lemma too would only add one that never fires.
@@ -79,14 +85,14 @@ theorem titsForm_apply (d : Kronecker A → ℤ) :
   rw [titsForm_def, eulerForm_apply]
   ring
 
-/-- The Tits form on the constant dimension vector `(1, 1)` is `2 - n`. This single value decides
+/-- The Tits form on the constant dimension vector $`(1, 1)` is $`2 - n`. This single value decides
 both thresholds below. -/
 theorem titsForm_one : titsForm (Kronecker A) 1 = 2 - (Fintype.card A : ℤ) := by
   rw [titsForm_apply, Pi.one_apply, Pi.one_apply]
   ring
 
-/-- Doubling the Tits form splits it into the two pieces `(2 - n) * (d₁ ^ 2 + d₂ ^ 2)` and
-`n * (d₁ - d₂) ^ 2`, both nonnegative as soon as `n ≤ 2`. -/
+/-- Doubling the Tits form splits it into the two pieces $`(2 - n) \cdot (d_1^2 + d_2^2)` and
+$`n \cdot (d_1 - d_2)^2`, both nonnegative as soon as $`n \le 2`. -/
 private theorem two_mul_titsForm (d : Kronecker A → ℤ) :
     2 * titsForm (Kronecker A) d =
       (2 - (Fintype.card A : ℤ)) * (d src ^ 2 + d tgt ^ 2)
@@ -105,8 +111,9 @@ theorem titsForm_nonneg (h : Fintype.card A ≤ 2) (d : Kronecker A → ℤ) :
   linarith
 
 /-- The Tits form of the generalized Kronecker quiver is positive semidefinite exactly when there
-are at most two arrows. Two arrows is the Kronecker quiver `• ⇉ •`, of affine type `Ã₁`, the
-boundary case of Gabriel's theorem; three or more arrows makes the form indefinite. -/
+are at most two arrows. Two arrows is the Kronecker quiver $`\bullet \rightrightarrows \bullet`, of
+affine type {forward_lean}`Ã₁`, the boundary case of Gabriel's theorem; three or more arrows makes
+the form indefinite. -/
 theorem titsForm_nonneg_iff : (∀ d, 0 ≤ titsForm (Kronecker A) d) ↔ Fintype.card A ≤ 2 := by
   refine ⟨fun h => ?_, fun h => titsForm_nonneg h⟩
   have h1 := h 1
@@ -114,7 +121,7 @@ theorem titsForm_nonneg_iff : (∀ d, 0 ≤ titsForm (Kronecker A) d) ↔ Fintyp
   omega
 
 /-- With at most one arrow the Tits form is positive definite: these are the quivers of type
-`A₁ ⊔ A₁` (no arrow) and `A₂` (one arrow). -/
+$`A_1 \sqcup A_1` (no arrow) and $`A_2` (one arrow). -/
 theorem titsForm_posDef (h : Fintype.card A ≤ 1) : (titsForm (Kronecker A)).PosDef := by
   intro d hd
   have hpos : 0 < d src ^ 2 + d tgt ^ 2 := by
@@ -134,8 +141,8 @@ theorem titsForm_posDef (h : Fintype.card A ≤ 1) : (titsForm (Kronecker A)).Po
   linarith
 
 /-- The Tits form of the generalized Kronecker quiver is positive definite exactly when there is at
-most one arrow: no arrow gives the disconnected Dynkin quiver `A₁ ⊔ A₁`, and one arrow gives `A₂`.
-Every other generalized Kronecker quiver falls outside the Dynkin classification. -/
+most one arrow: no arrow gives the disconnected Dynkin quiver $`A_1 \sqcup A_1`, and one arrow gives
+$`A_2`. Every other generalized Kronecker quiver falls outside the Dynkin classification. -/
 theorem titsForm_posDef_iff : (titsForm (Kronecker A)).PosDef ↔ Fintype.card A ≤ 1 := by
   refine ⟨fun h => ?_, titsForm_posDef⟩
   have h1 : (0 : ℤ) < titsForm (Kronecker A) 1 :=
@@ -143,9 +150,9 @@ theorem titsForm_posDef_iff : (titsForm (Kronecker A)).PosDef ↔ Fintype.card A
   rw [titsForm_one] at h1
   omega
 
-/-- With at most one arrow the quiver reflected at `tgt` has positive definite Tits form:
+/-- With at most one arrow the quiver reflected at {name}`tgt` has positive definite Tits form:
 reflecting changes the orientation of a quiver, not its underlying graph, and
-`TauCeti.Quiver.Kronecker.titsForm_posDef` covers the underlying graph. -/
+{name}`TauCeti.Quiver.Kronecker.titsForm_posDef` covers the underlying graph. -/
 theorem titsForm_reflect_posDef (h : Fintype.card A ≤ 1) :
     (titsForm (Reflect (Kronecker A) tgt)).PosDef := by
   intro d hd
@@ -159,7 +166,7 @@ section Two
 variable (h : Fintype.card A = 2)
 include h
 
-/-- The Tits form of the Kronecker quiver is the perfect square `(d₁ - d₂) ^ 2`. -/
+/-- The Tits form of the Kronecker quiver is the perfect square $`(d_1 - d_2)^2`. -/
 theorem titsForm_eq_sq (d : Kronecker A → ℤ) :
     titsForm (Kronecker A) d = (d src - d tgt) ^ 2 := by
   rw [titsForm_apply, h]
@@ -172,7 +179,7 @@ theorem titsForm_eq_zero_iff (d : Kronecker A → ℤ) :
   rw [titsForm_eq_sq h, pow_eq_zero_iff two_ne_zero, sub_eq_zero]
 
 /-- The radical of the Tits form of the Kronecker quiver is the line spanned by the constant vector
-`(1, 1)`: the null root of the affine root system `Ã₁`. -/
+$`(1, 1)`: the null root of the affine root system {forward_lean}`Ã₁`. -/
 theorem titsForm_eq_zero_iff_exists_smul (d : Kronecker A → ℤ) :
     titsForm (Kronecker A) d = 0 ↔ ∃ c : ℤ, d = c • 1 := by
   rw [titsForm_eq_zero_iff h]
@@ -184,17 +191,17 @@ theorem titsForm_eq_zero_iff_exists_smul (d : Kronecker A → ℤ) :
     simp
 
 /-- For the Kronecker quiver the integer vectors of Tits norm one -- the real roots of the affine
-root system `Ã₁`, positive and negative alike -- are exactly those whose two coordinates differ by
-one, that is `(m, m + 1)` and `(m + 1, m)`. -/
+root system {forward_lean}`Ã₁`, positive and negative alike -- are exactly those whose two
+coordinates differ by one, that is $`(m, m + 1)` and $`(m + 1, m)`. -/
 theorem titsForm_eq_one_iff (d : Kronecker A → ℤ) :
     titsForm (Kronecker A) d = 1 ↔ d src = d tgt + 1 ∨ d tgt = d src + 1 := by
   rw [titsForm_eq_sq h, sq_eq_one_iff]
   omega
 
 /-- The Tits form of the Kronecker quiver is not positive definite: it is isotropic on the nonzero
-vector `(1, 1)`. Together with `TauCeti.Quiver.Kronecker.titsForm_nonneg` this says it is positive
-semidefinite but degenerate, which is what places the Kronecker quiver on the boundary of Gabriel's
-dichotomy. -/
+vector $`(1, 1)`. Together with {name}`TauCeti.Quiver.Kronecker.titsForm_nonneg` this says it is
+positive semidefinite but degenerate, which is what places the Kronecker quiver on the boundary of
+Gabriel's dichotomy. -/
 theorem not_titsForm_posDef : ¬ (titsForm (Kronecker A)).PosDef := by
   rw [titsForm_posDef_iff, h]
   omega

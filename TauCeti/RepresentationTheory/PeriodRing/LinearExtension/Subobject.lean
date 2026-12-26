@@ -11,22 +11,28 @@ import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.RepresentationTheory.PeriodRing.ChangeOfRing
 
+set_option doc.verso true
+
 /-!
 # Descent of annihilating polynomials and eventual triviality of linear extensions
 
-Building on `TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic`, we prove descent of
-annihilating polynomials for `ρ.periodLinearExt B E hbij T` along jointly injective families of
-intertwining maps, and prove a filter-eventual triviality criterion when `B ⊗[F] V` is finitely
-generated over `B`.
+Building on {module}`TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic`, we prove
+descent of annihilating polynomials for {name}`Representation.periodLinearExt` of ρ applied to $`B`,
+$`E`, hbij and $`T` along jointly injective families of intertwining maps, and prove a
+filter-eventual triviality criterion when $`B \otimes_{F} V` is finitely generated over $`B`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994),
-  Exp. VIII; O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.IsKilledBy.of_jointly_injective`,
-  `New.Period.IsPotentiallyCrystalline.eventually_linearFrob_eq_one`).
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223 (1994),
+  Exp. VIII; O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity] (the source's descent lemma for
+  annihilators along jointly injective families, the source's lemma on eventual triviality of the
+  linear Frobenius for potentially crystalline representations).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -40,11 +46,12 @@ variable {F G B E V : Type*} [Field F] [CommRing B] [Algebra F B]
   [AddCommGroup V] [Module F V] [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B]
   [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- **Descent of annihilating polynomials along a jointly injective family of intertwining maps.**
-If `f : ∀ i : κ, ρ.IntertwiningMap (τ i)` is jointly injective over `F`, each base-changed map
-intertwines `T` with `T_τ i` on `D_B` and `c` with `c_τ i` along `φ`, and `Q.map φ` annihilates
-`(τ i).periodLinearExt B E (hbij_τ i) (T_τ i)` for every `i`, then `Q` annihilates
-`ρ.periodLinearExt B E hbij T`. -/
+/-- *Descent of annihilating polynomials along a jointly injective family of intertwining maps.* If
+{lean}`f : ∀ i : κ, ρ.IntertwiningMap (τ i)` is jointly injective over {lean}`F`, each base-changed
+map intertwines {lean}`T` with $`T_{\tau} i` on $`D_B` and {lean}`c` with $`c_{\tau} i` along
+{lean}`φ`, and {lean}`Q.map φ` annihilates
+{lean}`fun i => (τ i).periodLinearExt B E (hbij_τ i) (T_τ i)` at $`i` for every $`i`, then {lean}`Q`
+annihilates {lean}`ρ.periodLinearExt B E hbij T`. -/
 theorem eval₂_periodLinearExt_eq_zero_of_jointly_injective {κ R R' : Type*} {S : κ → Type*}
     [∀ i, AddCommGroup (S i)] [∀ i, Module F (S i)] [Semiring R] [Semiring R']
     {ρ : Representation F G V} {τ : ∀ i, Representation F G (S i)}
@@ -82,11 +89,12 @@ theorem eval₂_periodLinearExt_eq_zero_of_jointly_injective {κ R R' : Type*} {
       (fun z ↦ (hT i z).trans <|
         congrArg (fun u ↦ (T_τ i u : B ⊗[F] S i)) (Subtype.ext (periodInvariants.coe_map (f i) z)))
 
-/-- **Eventual triviality of linear extensions on finitely generated base-changed representations.**
-If `B ⊗[F] V` is finitely generated over `B`, `ρ.periodComparison B E` is bijective, and every
-element of `D_B(V)` is eventually fixed by `A i : B ⊗[F] V → B ⊗[F] V` along a filter `ℱ`, then
-eventually every `T : End E (D_B(V))` agreeing with `A i` on `D_B(V)` has `B`-linear extension
-`1`. -/
+/-- *Eventual triviality of linear extensions on finitely generated base-changed representations.*
+If $`B \otimes_{F} V` is finitely generated over {lean}`B`, {lean}`ρ.periodComparison B E` is
+bijective, and every element of $`D_B(V)` is eventually fixed by
+$`A i : B \otimes_{F} V \to B \otimes_{F} V` along a filter {lean}`ℱ`, then eventually every
+$`T : \operatorname{End} E (D_B(V))` agreeing with $`A i` on $`D_B(V)` has {lean}`B`-linear
+extension $`1`. -/
 theorem eventually_periodLinearExt_eq_one [Module.Finite B (B ⊗[F] V)] {ι : Type*} {ℱ : Filter ι}
     {ρ : Representation F G V} (hbij : Function.Bijective (ρ.periodComparison B E))
     (A : ι → B ⊗[F] V → B ⊗[F] V)

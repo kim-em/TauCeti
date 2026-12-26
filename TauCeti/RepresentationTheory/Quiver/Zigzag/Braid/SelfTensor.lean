@@ -11,23 +11,25 @@ public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+
 /-!
 # The graded self-tensor of a zigzag vertex bimodule
 
-The middle factor in the balanced self-tensor of `U_i = Z e_i ⊗[k] e_i Z` is
-`e_i Z e_i`, with vertex and volume basis vectors in internal degrees zero and two.
-Extracting that factor identifies the carrier with two copies of `U_i`.
+The middle factor in the balanced self-tensor of $`U_i = Z e_i \otimes_{k} e_i Z` is
+$`e_i Z e_i`, with vertex and volume basis vectors in internal degrees zero and two.
+Extracting that factor identifies the carrier with two copies of $`U_i`.
 The two insertions are enveloping-algebra linear and have the required degrees, so
 reflection of isomorphisms by the existing graded-module forgetful functor upgrades
-the carrier calculation to `U_i ⊗[Z] U_i ≅ U_i ⊞ U_i{2}`.
+the carrier calculation to $`U_i \otimes_{Z} U_i \cong U_i \boxplus U_i\{2\}`.
 
 This is a prerequisite for the inverse braid homotopy equivalence. It does not
 construct that homotopy. The calculation includes isolated vertices.
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*.
-* B. Keller, *Deriving DG categories*, Section 6.1, for balanced tensor composition.
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_.
+* B. Keller, _Deriving DG categories_, Section 6.1, for balanced tensor composition.
 -/
 
 public section

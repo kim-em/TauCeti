@@ -8,43 +8,49 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Unimodular
 public import TauCeti.RepresentationTheory.Continuous.Transport
 public import TauCeti.RepresentationTheory.Multiplier.Rep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomologous multipliers
 
-Let a group `G` act on `X`, let `α : G → X → R` be a multiplier and let `β : X → R` vanish nowhere.
-The multiplier
+Let a group $`G` act on $`X`, let $`\alpha : G \to X \to R` be a multiplier and let
+$`\beta : X \to R` vanish nowhere. The multiplier
 
-`α'(g, x) = β(x) α(g, x) / β(g⁻¹ • x)`
+$`\alpha'(g, x) = \beta(x) \alpha(g, x) / \beta(g^{-1} \cdot x)`
 
-differs from `α` by the coboundary of `β`. Multiplication by `β` intertwines the multiplier actions
-`(T(g) f)(x) = α(g, x) f(g⁻¹ • x)` of `α` and of `α'`, and `α'` is a multiplier cocycle when `α` is
-(Vilenkin–Klimyk, Vol. 1, §2.2.5 (1), p. 87). When `|β| = 1`, the two multipliers have the same
-modulus and multiplication by `β` is an isometric linear equivalence of `L²(μ)` (a unitary
-operator when `𝕜` is `RCLike`); if moreover the translations
-pull `μ`-null sets back to `μ`-null sets, it carries the multiplier representation
-`TauCeti.multiplierRep μ α` to `TauCeti.multiplierRep μ α'`. The last statement needs no condition
-on `α`: if no representation on `L²(μ)` realizes `α`, then none realizes `α'`, and both
-representations are trivial by convention.
+differs from $`\alpha` by the coboundary of $`\beta`. Multiplication by $`\beta` intertwines the
+multiplier actions $`(T(g) f)(x) = \alpha(g, x) f(g^{-1} \cdot x)` of $`\alpha` and of $`\alpha'`,
+and $`\alpha'` is a multiplier cocycle when $`\alpha` is (Vilenkin–Klimyk, Vol. 1, §2.2.5 (1), p.
+87). When $`|\beta| = 1`, the two multipliers have the same modulus and multiplication by $`\beta`
+is an isometric linear equivalence of $`L^2(\mu)` (a unitary operator when $`\mathbb{k}` is
+{name}`RCLike`); if moreover the translations pull $`\mu`-null sets back to $`\mu`-null sets, it
+carries the multiplier representation {name}`TauCeti.multiplierRep` of $`\mu` and $`\alpha` to
+that of $`\mu` and $`\alpha'`.
+The last statement needs no condition on $`\alpha`: if no representation on $`L^2(\mu)` realizes
+$`\alpha`, then none realizes $`\alpha'`, and both representations are trivial by convention.
 
 ## Main definitions
 
-* `TauCeti.coboundaryTwist β α`: the multiplier `β(x) α(g, x) / β(g⁻¹ • x)`.
+* {forward}`TauCeti.coboundaryTwist` of $`\beta` and $`\alpha`: the multiplier
+  $`\beta(x) \alpha(g, x) / \beta(g^{-1} \cdot x)`.
 
 ## Main results
 
-* `TauCeti.mul_multiplierAction_eq_multiplierAction_coboundaryTwist`: multiplication by `β`
-  intertwines `TauCeti.multiplierAction α` with the action of the twist.
-* `TauCeti.IsMultiplierCocycle.coboundaryTwist`: the twist of a multiplier cocycle is a multiplier
-  cocycle.
-* `TauCeti.norm_coboundaryTwist`: the twist by a unimodular `β` has the modulus of `α`.
-* `TauCeti.multiplierRep_coboundaryTwist`: for unimodular `β`, multiplication by `β` is an
-  isometric linear equivalence between the multiplier representations on `L²(μ)` (a unitary
-  equivalence when `𝕜` is `RCLike`).
+* {forward}`TauCeti.mul_multiplierAction_eq_multiplierAction_coboundaryTwist`: multiplication by
+  $`\beta` intertwines {name}`TauCeti.multiplierAction` of $`\alpha` with the action of the twist.
+* {forward}`TauCeti.IsMultiplierCocycle.coboundaryTwist`: the twist of a multiplier cocycle is a
+  multiplier cocycle.
+* {forward}`TauCeti.norm_coboundaryTwist`: the twist by a unimodular $`\beta` has the modulus of
+  $`\alpha`.
+* {forward}`TauCeti.multiplierRep_coboundaryTwist`: for unimodular $`\beta`, multiplication by
+  $`\beta` is an isometric linear equivalence between the multiplier representations on $`L^2(\mu)`
+  (a unitary equivalence when $`\mathbb{k}` is {name}`RCLike`).
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §2.2.5 (1), p. 87.
 -/
 
@@ -59,7 +65,8 @@ namespace TauCeti
 
 variable {G X R : Type*} [Group G] [MulAction G X]
 
-/-- The multiplier `β(x) α(g, x) / β(g⁻¹ • x)`, which differs from `α` by the coboundary of `β`. -/
+/-- The multiplier $`\beta(x) \alpha(g, x) / \beta(g^{-1} \cdot x)`, which differs from {lean}`α` by
+the coboundary of {lean}`β`. -/
 def coboundaryTwist [Mul R] [Div R] (β : X → R) (α : G → X → R) (g : G) (x : X) : R :=
   β x * α g x / β (g⁻¹ • x)
 
@@ -69,14 +76,14 @@ theorem coboundaryTwist_apply [Mul R] [Div R] (β : X → R) (α : G → X → R
     coboundaryTwist β α g x = β x * α g x / β (g⁻¹ • x) :=
   (rfl)
 
-/-- Twisting by the constant function `1` changes nothing. -/
+/-- Twisting by the constant function $`1` changes nothing. -/
 @[simp]
 theorem coboundaryTwist_one_left [DivInvOneMonoid R] (α : G → X → R) :
     coboundaryTwist 1 α = α := by
   funext g x
   simp
 
-/-- Twisting by `γ` and then by `β` is twisting by `β γ`. -/
+/-- Twisting by {lean}`γ` and then by {lean}`β` is twisting by $`\beta \gamma`. -/
 @[simp]
 theorem coboundaryTwist_coboundaryTwist [DivisionMonoid R] (β γ : X → R) (α : G → X → R) :
     coboundaryTwist β (coboundaryTwist γ α) = coboundaryTwist (β * γ) α := by
@@ -87,8 +94,9 @@ section GroupWithZero
 
 variable [GroupWithZero R] {β : X → R} {α : G → X → R}
 
-/-- **Cohomologous multipliers.** Multiplication by `β` intertwines the multiplier action of `α`
-with that of its twist by `β`, at every point `x` with `β(g⁻¹ • x) ≠ 0`. -/
+/-- *Cohomologous multipliers.* Multiplication by {lean}`β` intertwines the multiplier action of
+{lean}`α` with that of its twist by {lean}`β`, at every point {lean}`x` with
+$`\beta(g^{-1} \cdot x) \ne 0`. -/
 theorem mul_multiplierAction_eq_multiplierAction_coboundaryTwist {g : G} {x : X}
     (hβ : β (g⁻¹ • x) ≠ 0) (f : X → R) :
     β x * multiplierAction α g f x =
@@ -106,7 +114,7 @@ theorem IsMultiplierCocycle.coboundaryTwist (hα : IsMultiplierCocycle α) (hβ 
 
 end GroupWithZero
 
-/-- The twist of `α` by a function of constant modulus `1` has the modulus of `α`. -/
+/-- The twist of {lean}`α` by a function of constant modulus $`1` has the modulus of {lean}`α`. -/
 theorem norm_coboundaryTwist [NormedDivisionRing R] {β : X → R} (hβ : ∀ x, ‖β x‖ = 1)
     (α : G → X → R) (g : G) (x : X) : ‖coboundaryTwist β α g x‖ = ‖α g x‖ := by
   simp [hβ]
@@ -116,8 +124,9 @@ section L2
 variable {𝕜 : Type*} [NormedField 𝕜] [MeasurableSpace X] {μ : Measure X} {α α' : G → X → 𝕜}
   {β : X → 𝕜}
 
-/-- If `β(x) α(g, x) = α'(g, x) β(g⁻¹ • x)` almost everywhere, then multiplication by `β` carries a
-representation realizing `α` to one realizing `α'`. -/
+/-- If $`\beta(x) \alpha(g, x) = \alpha'(g, x) \beta(g^{-1} \cdot x)` almost everywhere, then
+multiplication by {lean}`β` carries a representation realizing {lean}`α` to one realizing
+{lean}`α'`. -/
 private theorem congr_mulUnimodularₗᵢ_ae_eq (hβm : AEStronglyMeasurable β μ)
     (hβ : ∀ᵐ x ∂μ, ‖β x‖ = 1) (hquasi : ∀ g : G, Tendsto (fun x : X ↦ g • x) (ae μ) (ae μ))
     (hαα' : ∀ g, ∀ᵐ x ∂μ, β x * α g x = α' g x * β (g⁻¹ • x))
@@ -136,10 +145,11 @@ private theorem congr_mulUnimodularₗᵢ_ae_eq (hβm : AEStronglyMeasurable β 
   field_simp
   linear_combination f (g⁻¹ • x) * h₃
 
-/-- **Isometric equivalence of cohomologous multiplier representations.** Let the translations pull
-`μ`-null sets back to `μ`-null sets, and let `β` be a.e. strongly measurable with `|β| = 1` almost
-everywhere. Multiplication by `β` on `L²(μ)` carries `multiplierRep μ α` to the multiplier
-representation of the twist of `α` by `β`. -/
+/-- *Isometric equivalence of cohomologous multiplier representations.* Let the translations pull
+{lean}`μ`-null sets back to {lean}`μ`-null sets, and let {lean}`β` be a.e. strongly measurable with
+$`|\beta| = 1` almost everywhere. Multiplication by {lean}`β` on $`L^2(\mu)` carries
+{lean}`multiplierRep μ α` to the multiplier representation of the twist of {lean}`α` by {lean}`β`.
+-/
 theorem multiplierRep_coboundaryTwist (hβm : AEStronglyMeasurable β μ) (hβ : ∀ᵐ x ∂μ, ‖β x‖ = 1)
     (hquasi : ∀ g : G, Tendsto (fun x : X ↦ g • x) (ae μ) (ae μ)) (α : G → X → 𝕜) :
     multiplierRep μ (coboundaryTwist β α) = ContinuousLinearEquiv.congr

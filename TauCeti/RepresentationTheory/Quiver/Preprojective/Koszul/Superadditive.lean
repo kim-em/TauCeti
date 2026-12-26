@@ -10,48 +10,55 @@ public import TauCeti.Algebra.Order.BigOperators.WeightedGrowth
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Resolution
 public import TauCeti.RepresentationTheory.Quiver.Symmetrify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszulity of preprojective algebras over quivers with superadditive weights
 
-Let `Π = Π_k(Q)` be the preprojective algebra of a finite quiver `Q` over a field `k`. The Koszul
-complex of the vertex module `S_v`,
+Let $`\Pi = \Pi_k(Q)` be the preprojective algebra of a finite quiver $`Q` over a field $`k`. The
+Koszul complex of the vertex module $`S_v`,
 
-```text
+```
 0 ⟶ e_v Π ⟶ ⨁_{b : w ⟶ v} e_w Π ⟶ e_v Π ⟶ S_v ⟶ 0,
 ```
 
-is exact except possibly at its left end, whose defect consists of the `y ∈ e_v Π` killed by every
-arrow `b*` of the doubled quiver leaving `v`. This file proves that the defect vanishes as soon as
-`Q` carries a **positive superadditive weight**, a weight `δ` on its vertices with `δ_i > 0` and
-`2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at every vertex. No assumption on the sinks of `Q` or on
-its shape is needed: the condition lives at quiver level. For orientations of a connected simple
-graph, a connected graph which is not a Dynkin diagram produces such a weight
-(`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`, in
-`Koszul/NonDynkin.lean`), so there the Koszul complexes are projective resolutions and the matrix
-Hilbert series of `Π` is `((1 + t²) I - t A)⁻¹`
-(`TauCeti.preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso`,
-`Koszul/NonDynkin.lean`).
+is exact except possibly at its left end, whose defect consists of the $`y \in e_v \Pi` killed by
+every arrow $`b^*` of the doubled quiver leaving $`v`. This file proves that the defect vanishes as
+soon as $`Q` carries a *positive superadditive weight*, a weight $`\delta` on its vertices with
+$`\delta_i > 0` and $`2 \delta_i \le \sum_j (\#(i \to j) + \#(j \to i)) \delta_j` at every vertex.
+No assumption on the sinks of $`Q` or on its shape is needed: the condition lives at quiver level.
+For orientations of a connected simple graph, a connected graph which is not a Dynkin diagram
+produces such a weight
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin")}`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`,
+in {module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin`), so there
+the Koszul complexes are projective resolutions and the matrix Hilbert series of $`\Pi` is
+$`((1 + t^2) I - t A)^{-1}`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin")}`TauCeti.preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso`,
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin`).
 
 ## Main results
 
-* `TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_two_mul_le_sum`: **the Koszul
-  complex of every vertex module is exact at its left end when `Q` carries a positive
-  superadditive weight.**
-* `TauCeti.preprojectiveKoszulLeft_injective_of_two_mul_le_sum`: injectivity of the bundled map.
-* `TauCeti.mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum` and
-  `TauCeti.preprojectiveHilbertSeries_eq_inv_of_two_mul_le_sum`: for such a quiver, with `A` the
-  arrow-count matrix of the doubled quiver, `((1 + t²) I - t A) H = I` and `H = ((1 + t²) I -
-  t A)⁻¹` for the matrix Hilbert series `H` of `Π`, with no hypothesis on sinks.
+* {forward}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_two_mul_le_sum`: *the
+  Koszul complex of every vertex module is exact at its left end when $`Q` carries a positive
+  superadditive weight.*
+* {forward}`TauCeti.preprojectiveKoszulLeft_injective_of_two_mul_le_sum`: injectivity of the bundled
+  map.
+* {forward}`TauCeti.mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum` and
+  {forward}`TauCeti.preprojectiveHilbertSeries_eq_inv_of_two_mul_le_sum`: for such a quiver, with
+  $`A` the arrow-count matrix of the doubled quiver, $`((1 + t^2) I - t A) H = I` and
+  $`H = ((1 + t^2) I - t A)^{-1}` for the matrix Hilbert series $`H` of $`\Pi`, with no hypothesis
+  on sinks.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), for the superadditive weight argument in the non-Dynkin case.
-* I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
+* I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
   Russian Math. Surveys 28 (1973), for reflection at the sources of a quiver and the splitting of
   simple summands from representations on which a reflection is not faithful.
-* I. M. Gelfand and V. A. Ponomarev, *Model algebras and representations of graphs*, Funct. Anal.
+* I. M. Gelfand and V. A. Ponomarev, _Model algebras and representations of graphs_, Funct. Anal.
   Appl. 13 (1979), where the preprojective algebra is introduced through these reflections.
 -/
 /-
@@ -94,8 +101,8 @@ local notation "Π" => preprojectiveAlgebra k Q
 local notation "π" => preprojectiveMk k Q
 local notation "E" => preprojectiveCorner k Q
 
-/-- A splitting of the layers `e_• Π_m e_i` and `e_• Π_{m+1} e_i` of the column `Π e_i` into two
-pieces, vertex by vertex, which every arrow of the doubled quiver respects. -/
+/-- A splitting of the layers $`e_\bullet \Pi_m e_i` and $`e_\bullet \Pi_{m+1} e_i` of the column
+$`\Pi e_i` into two pieces, vertex by vertex, which every arrow of the doubled quiver respects. -/
 private structure IsLayerSplitting (m : ℕ) (i : Symmetrify Q)
     (A B A' B' : Symmetrify Q → Submodule k Π) : Prop where
   inf_eq_bot : ∀ w, A w ⊓ B w = ⊥
@@ -105,8 +112,8 @@ private structure IsLayerSplitting (m : ℕ) (i : Symmetrify Q)
   mul_mem : ∀ {w l : Symmetrify Q} (b : w ⟶ l), ∀ x ∈ A w, π (ofArrow b) * x ∈ A' l
   mul_mem' : ∀ {w l : Symmetrify Q} (b : w ⟶ l), ∀ x ∈ B w, π (ofArrow b) * x ∈ B' l
 
-/-- The layers `m` and `m + 1` of the column `Π e_i` are indecomposable: one of the two pieces of
-every splitting vanishes. -/
+/-- The layers {lean}`m` and $`m + 1` of the column $`\Pi e_i` are indecomposable: one of the two
+pieces of every splitting vanishes. -/
 private def LayersIndecomposable (m : ℕ) (i : Symmetrify Q) : Prop :=
   ∀ A B A' B' : Symmetrify Q → Submodule k Π, IsLayerSplitting k m i A B A' B' →
     (∀ w, A w = ⊥ ∧ A' w = ⊥) ∨ (∀ w, B w = ⊥ ∧ B' w = ⊥)
@@ -123,8 +130,8 @@ private theorem IsLayerSplitting.symm {m : ℕ} {i : Symmetrify Q}
   mul_mem := h.mul_mem'
   mul_mem' := h.mul_mem
 
-/-- If the lower piece `B` of a splitting vanishes, so does the upper piece `B'`, since the layer
-`e_• Π_{m+1} e_i` is spanned by arrow multiples of the layer below it. -/
+/-- If the lower piece {lean}`B` of a splitting vanishes, so does the upper piece {lean}`B'`, since
+the layer $`e_\bullet \Pi_{m+1} e_i` is spanned by arrow multiples of the layer below it. -/
 private theorem IsLayerSplitting.upper_eq_bot {m : ℕ} {i : Symmetrify Q}
     {A B A' B' : Symmetrify Q → Submodule k Π} (h : IsLayerSplitting k m i A B A' B')
     (hB : ∀ w, B w = ⊥) (l : Symmetrify Q) : B' l = ⊥ := by
@@ -140,8 +147,8 @@ private theorem IsLayerSplitting.upper_eq_bot {m : ℕ} {i : Symmetrify Q}
   rwa [h.inf_eq_bot', Submodule.mem_bot] at h0
 
 variable (k) in
-/-- The layers `0` and `1` of every column are indecomposable, since `e_• Π_0 e_i` is the line
-through `e_i`. -/
+/-- The layers $`0` and $`1` of every column are indecomposable, since $`e_\bullet \Pi_0 e_i` is the
+line through $`e_i`. -/
 private theorem layersIndecomposable_zero (i : Symmetrify Q) : LayersIndecomposable k 0 i := by
   classical
   intro A B A' B' h
@@ -172,9 +179,10 @@ private theorem layersIndecomposable_zero (i : Symmetrify Q) : LayersIndecomposa
       · exact (hoff w hw).2
     exact Or.inr fun w => ⟨hB' w, h.upper_eq_bot hB' w⟩
 
-/-- **A nonzero element of the Koszul defect splits off.** If the layers `m` and `m + 1` of the
-column `Π e_i` are indecomposable and a nonzero `y ∈ e_v Π_m e_i` is killed by every arrow leaving
-`v`, then the line through `y` is a summand of the two layers, so the layer `m + 1` vanishes. -/
+/-- *A nonzero element of the Koszul defect splits off.* If the layers {lean}`m` and $`m + 1` of the
+column $`\Pi e_i` are indecomposable and a nonzero $`y \in e_v \Pi_m e_i` is killed by every arrow
+leaving {lean}`v`, then the line through {lean}`y` is a summand of the two layers, so the layer
+$`m + 1` vanishes. -/
 private theorem LayersIndecomposable.preprojectiveCorner_succ_eq_bot {m : ℕ} {i : Symmetrify Q}
     (hI : LayersIndecomposable k m i) {v : Q} {y : Π} (hy : y ∈ E m i (Symmetrify.of.obj v))
     (hy0 : y ≠ 0) (hb : ∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
@@ -229,9 +237,9 @@ private theorem LayersIndecomposable.preprojectiveCorner_succ_eq_bot {m : ℕ} {
     exact absurd hA hy0
   · exact (h l).2
 
-/-- Under injectivity of the Koszul map in degree `m`, a splitting `(A, B, A', B')` of the layers
-`m + 1` and `m + 2` writes every `x ∈ e_v Π_m e_i` as `y₁ + y₂`, where the arrows leaving `v` send
-`y₁` into `A` and `y₂` into `B`. -/
+/-- Under injectivity of the Koszul map in degree {lean}`m`, a splitting $`(A, B, A', B')` of the
+layers $`m + 1` and $`m + 2` writes every $`x \in e_v \Pi_m e_i` as $`y_1 + y_2`, where the arrows
+leaving {lean}`v` send $`y_1` into {lean}`A` and $`y_2` into {lean}`B`. -/
 private theorem IsLayerSplitting.exists_add_eq {m : ℕ} {i : Symmetrify Q}
     {A B A' B' : Symmetrify Q → Submodule k Π} (h : IsLayerSplitting k (m + 1) i A B A' B')
     (hinj : ∀ (v : Q), ∀ y ∈ E m i (Symmetrify.of.obj v),
@@ -288,9 +296,10 @@ private theorem IsLayerSplitting.exists_add_eq {m : ℕ} {i : Symmetrify Q}
     rw [mul_sub, mul_add, hsign w b (hα₁ w b), hsign w b (hβ₂ w b), hαβ, sub_self]
   exact (sub_eq_zero.1 hz).symm
 
-/-- **Indecomposability passes to the next pair of layers.** If the layers `m` and `m + 1` of the
-column `Π e_i` are indecomposable and the Koszul map is injective in degree `m`, then the layers
-`m + 1` and `m + 2` are indecomposable: a splitting of them pulls back along `y ↦ (b* y)_b`. -/
+/-- *Indecomposability passes to the next pair of layers.* If the layers {lean}`m` and $`m + 1` of
+the column $`\Pi e_i` are indecomposable and the Koszul map is injective in degree {lean}`m`, then
+the layers $`m + 1` and $`m + 2` are indecomposable: a splitting of them pulls back along
+$`y \mapsto (b^* y)_b`. -/
 private theorem LayersIndecomposable.succ {m : ℕ} {i : Symmetrify Q}
     (hI : LayersIndecomposable k m i)
     (hinj : ∀ (v : Q), ∀ y ∈ E m i (Symmetrify.of.obj v),
@@ -330,9 +339,11 @@ private theorem LayersIndecomposable.succ {m : ℕ} {i : Symmetrify Q}
   · exact Or.inl fun w => ⟨(h' w).2, h.symm.upper_eq_bot (fun w => (h' w).2) w⟩
   · exact Or.inr fun w => ⟨(h' w).2, h.upper_eq_bot (fun w => (h' w).2) w⟩
 
-/-- The Koszul recursion for weighted dimensions. If the arrows into each vertex `v` carry the
-`(j + 1)`-st layer onto the sum of the `(j + 2)`-nd and `j`-th layers there, and `δ` is
-superadditive, then `2 * s (j + 1) ≤ s (j + 2) + s j` for `s n = ∑ w, δ w * dim (E n i w)`. -/
+/-- The Koszul recursion for weighted dimensions. If the arrows into each vertex $`v` carry the
+$`(j + 1)`-st layer onto the sum of the $`(j + 2)`-nd and {lean}`j`-th layers there, and {lean}`δ`
+is superadditive, then $`2 \cdot s(j + 1) \le s(j + 2) + s(j)` for
+$`s(n) = \sum_w \delta(w) \cdot \dim(E(n, i, w))`.
+-/
 private theorem two_mul_weighted_finrank_le_add {S : Type*} [CommSemiring S] [PartialOrder S]
     [IsOrderedRing S] {δ : Q → S}
     (hδle : ∀ i, 2 * δ i ≤
@@ -405,12 +416,12 @@ private theorem eq_zero_of_mem_preprojectiveCorner_of_two_mul_le_sum {S : Type*}
 
 variable (k)
 
-/-- **Exactness of the Koszul complex at its left end, for a quiver with a positive superadditive
-weight.** Let `δ` be a weight on the vertices of a finite quiver `Q` with `δ_i > 0` and
-`2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at every vertex, that is `(2I - A) δ ≤ 0` for the
-adjacency matrix `A` of the underlying multigraph. If `y = e_v y` in the preprojective algebra of
-`Q` over a field `k`, then `b* y = 0` for every arrow `b` of the doubled quiver into `v` exactly
-when `y = 0`. -/
+/-- *Exactness of the Koszul complex at its left end, for a quiver with a positive superadditive
+weight.* Let {lean}`δ` be a weight on the vertices of a finite quiver {lean}`Q` with $`\delta_i > 0`
+and $`2 \delta_i \le \sum_j (\#(i \to j) + \#(j \to i)) \delta_j` at every vertex, that is
+$`(2I - A) \delta \le 0` for the adjacency matrix $`A` of the underlying multigraph. If $`y = e_v y`
+in the preprojective algebra of {lean}`Q` over a field {lean}`k`, then {forward_lean}`b* y = 0` for
+every arrow $`b` of the doubled quiver into {lean}`v` exactly when $`y = 0`. -/
 theorem forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_two_mul_le_sum {S : Type*}
     [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] {δ : Q → S} (hδ : ∀ i, 0 < δ i)
     (hδle : ∀ i, 2 * δ i ≤
@@ -435,16 +446,17 @@ theorem preprojectiveKoszulLeft_injective_of_two_mul_le_sum {S : Type*} [CommRin
 
 variable [DecidableEq Q]
 
-/-- **The Hilbert series identity for a quiver with a superadditive weight.** Let `δ` be a weight
-on the vertices of a finite quiver `Q` over a strictly ordered commutative ring, positive with
+/-- *The Hilbert series identity for a quiver with a superadditive weight.* Let {lean}`δ` be a
+weight on the vertices of a finite quiver {lean}`Q` over a strictly ordered commutative ring,
+positive with
 
-```text
+```
 2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j
 ```
 
-at every vertex. No hypothesis on the sinks of `Q` is needed: the matrix Hilbert series `H` of `Π`
-satisfies `((1 + X²) I - X A) H = I` for `A_{v,w} = #(w ⟶ v)` the arrow-count matrix of the doubled
-quiver. -/
+at every vertex. No hypothesis on the sinks of {lean}`Q` is needed: the matrix Hilbert series $`H`
+of $`\Pi` satisfies $`((1 + X^2) I - X A) H = I` for $`A_{v,w} = \#(w \to v)` the arrow-count matrix
+of the doubled quiver. -/
 theorem mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum {S : Type*} [CommRing S]
     [LinearOrder S] [IsStrictOrderedRing S] {δ : Q → S} (hδ : ∀ i, 0 < δ i)
     (hδle : ∀ i, 2 * δ i ≤
@@ -456,8 +468,8 @@ theorem mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum {S : Type*} [Com
   (mul_preprojectiveHilbertSeries_eq_one_iff k Q).2 fun v _ hy =>
     (forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_two_mul_le_sum k hδ hδle v hy).1
 
-/-- **The Hilbert series of a preprojective algebra whose quiver carries a superadditive weight**
-is the inverse matrix `H = ((1 + X²) I - X A)⁻¹`, under the same hypothesis on `δ`. -/
+/-- *The Hilbert series of a preprojective algebra whose quiver carries a superadditive weight*
+is the inverse matrix $`H = ((1 + X^2) I - X A)^{-1}`, under the same hypothesis on {lean}`δ`. -/
 theorem preprojectiveHilbertSeries_eq_inv_of_two_mul_le_sum {S : Type*} [CommRing S]
     [LinearOrder S] [IsStrictOrderedRing S] {δ : Q → S} (hδ : ∀ i, 0 < δ i)
     (hδle : ∀ i, 2 * δ i ≤

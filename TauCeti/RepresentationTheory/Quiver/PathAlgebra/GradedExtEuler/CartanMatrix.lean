@@ -7,23 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedCartanMatrix
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedExtEuler.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The q-Euler form of a path algebra and its graded Cartan matrix
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional, graded by path length.
-Two computations of the same lattice meet here. The categorical q-Euler form on `G₀^gr(mod kQ)`
-has matrix `1 - q⁻¹ A` in the basis of graded vertex simples, where the `(i, j)` entry of `A`
-counts arrows `i ⟶ j` (`TauCeti.PathAlgebra.gradedExtEulerForm_basis`). The graded Cartan matrix
-`C`, computed by counting paths, satisfies `(C.map invert)ᵀ (1 - q⁻¹ A) = 1`
-(`TauCeti.PathAlgebra.gradedCartanMatrix_map_invert_transpose_mul_one_sub_T_neg_smul_eq_one`).
-Together they identify `χ_q(Sᵢ, Sⱼ)` with the `(i, j)` entry of `((C.map invert)ᵀ)⁻¹`, the
-path-algebra case of `TauCeti.gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose`,
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional, graded by path length.
+Two computations of the same lattice meet here. The categorical q-Euler form on
+$`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)` has matrix $`1 - q^{-1} A` in the basis of graded vertex
+simples, where the $`(i, j)` entry of $`A` counts arrows $`i \longrightarrow j`
+({name}`TauCeti.PathAlgebra.gradedExtEulerForm_basis`). The graded Cartan matrix $`C`, computed by
+counting paths, satisfies $`(\operatorname{invert}(C))^{T} (1 - q^{-1} A) = 1`, with
+{name}`LaurentPolynomial.invert` applied entrywise to $`C`
+({name}`TauCeti.PathAlgebra.gradedCartanMatrix_map_invert_transpose_mul_one_sub_T_neg_smul_eq_one`).
+Together they identify $`\chi_q(S_i, S_j)` with the $`(i, j)` entry of
+$`((\operatorname{invert}(C))^{T})^{-1}` (with {name}`LaurentPolynomial.invert` applied entrywise),
+the path-algebra case of
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Matrix")}`TauCeti.gradedExtEuler_eq_inv_gradedCartanMatrix_map_invert_transpose`,
 here obtained from the explicit formulas on both sides.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.gradedExtEulerForm_gradedVertexSimpleClassBasis_eq_inv`: the q-Euler
+* {forward}`TauCeti.PathAlgebra.gradedExtEulerForm_gradedVertexSimpleClassBasis_eq_inv`: the q-Euler
   matrix of the graded vertex simples is the inverse of the conjugate-transposed graded Cartan
   matrix.
 
@@ -51,9 +58,10 @@ variable (k : Type w) (Q : Type u) [Field k] [Quiver.{v} Q]
   [Fintype Q] [DecidableEq Q] [Module.Finite k (pathAlgebra k Q)]
   [HasExt.{max u v w} (GradedModuleCat.{max u v w} (integerGrade k Q))]
 
-/-- **The q-Euler matrix of a path algebra is the inverse of its conjugate-transposed graded
-Cartan matrix**: `χ_q(Sᵢ, Sⱼ)` is the `(i, j)` entry of `((C.map invert)ᵀ)⁻¹`, where `C` is the
-graded Cartan matrix in the bases of graded vertex projectives and graded vertex simples. -/
+/-- *The q-Euler matrix of a path algebra is the inverse of its conjugate-transposed graded Cartan
+matrix*: $`\chi_q(S_i, S_j)` is the $`(i, j)` entry of $`((\operatorname{invert}(C))^{T})^{-1}`
+(with {name}`LaurentPolynomial.invert` applied entrywise), where {name}`C` is the graded Cartan
+matrix in the bases of graded vertex projectives and graded vertex simples. -/
 theorem gradedExtEulerForm_gradedVertexSimpleClassBasis_eq_inv (i j : Q) :
     gradedExtEulerForm k Q (gradedVertexSimpleClassBasis k Q i)
         (gradedVertexSimpleClassBasis k Q j) =

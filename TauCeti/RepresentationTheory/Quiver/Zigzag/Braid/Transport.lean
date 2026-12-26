@@ -7,18 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Equivalence.Artin
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer of the zigzag Artin action through a supplied equivalence
 
-An equivalence from the homotopy category of graded zigzag modules to a category `D`
-transports `zigzagBraidArtinAction` to `D`. Its standard generators are represented by
-conjugates of the canonical braid autoequivalences. The existing generic transport API
-supplies the natural intertwining isomorphisms.
+An equivalence from the homotopy category of graded zigzag modules to a category $`D` transports
+{forward_lean (ns := TauCeti)}`zigzagBraidArtinAction` to $`D`. Its standard generators are
+represented by conjugates of the canonical braid autoequivalences. The existing generic transport
+API supplies the natural intertwining isomorphisms.
 
 The source is the cochain homotopy category of graded zigzag modules. The generic
-`Equivalence.autoequivalenceClassCongr_comp_artin_eq_iff` compares the transported action
-with any supplied target action through natural intertwiners of generator functors.
+{name (full := CategoryTheory.Equivalence.autoequivalenceClassCongr_comp_artin_eq_iff)}`Equivalence.autoequivalenceClassCongr_comp_artin_eq_iff`
+compares the transported action with any supplied target action through natural intertwiners of
+generator functors.
 -/
 
 public section

@@ -15,15 +15,19 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Relative.DegreeTwo
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Quadratic.Dual
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Dual.Pi
 import Mathlib.Algebra.Module.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative relations and native quadratic orthogonality
 
-Degree-two path multiplication sends the relative relation subbimodule to the native
-relation space `pathRelations`. Reversing the dual arrow tensors exchanges the order
-of their factors. Under these maps, the native scalar path pairing is the vertex trace
-of the ordered relative pairing. The relative right orthogonal maps onto the entire
-native `quadraticOrthogonal` of `pathRelations`.
+Degree-two path multiplication sends the relative relation subbimodule to the native relation space
+{forward (full := TauCeti.PathAlgebra.ArrowBimodule.pathRelations)}`pathRelations`. Reversing the
+dual arrow tensors exchanges the order of their factors. Under these maps, the native scalar path
+pairing is the vertex trace of the ordered relative pairing. The relative right orthogonal maps onto
+the entire native {forward_lean (ns := TauCeti.PathAlgebra.ArrowBimodule)}`quadraticOrthogonal` of
+{forward (full := TauCeti.PathAlgebra.ArrowBimodule.pathRelations)}`pathRelations`.
 -/
 
 public section
@@ -81,8 +85,8 @@ private def unreverseDualWords : T →ₗ[k] U := by
     e, LinearEquiv.coe_toLinearMap, dualCoordEquiv_symm_smul, dualCoordEquiv_symm_op_smul]
   exact (BalancedTensorProduct.balance k S s _ _).symm
 
-/-- The `k`-linear equivalence from the balanced dual square to the balanced arrow square that
-swaps the two factors and applies `dualCoordEquiv` to each. -/
+/-- The {lean}`k`-linear equivalence from the balanced dual square to the balanced arrow square that
+swaps the two factors and applies {name}`dualCoordEquiv` to each. -/
 def dualReverse : U ≃ₗ[k] T :=
   LinearEquiv.ofLinearMap (reverseDualWords k Q) (unreverseDualWords k Q)
     (BalancedTensorProduct.hom_ext fun _ _ ↦ by simp [reverseDualWords, unreverseDualWords])

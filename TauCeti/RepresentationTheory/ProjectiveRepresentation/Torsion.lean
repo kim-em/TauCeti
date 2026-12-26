@@ -9,26 +9,29 @@ public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Finite
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.RootsOfUnity
 import Mathlib.Algebra.CharP.Reduced
 import Mathlib.GroupTheory.FiniteAbelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic does not divide the order of a factor-set class
 
-Over an algebraically closed field of exponential characteristic `p`, multiplication by `p`
-has trivial kernel on `H²(G, kˣ)`. A class killed by `p` has a normalized representative with
-values in the `p`-th roots of unity, and Frobenius injectivity makes all those values one.
+Over an algebraically closed field of exponential characteristic $`p`, multiplication by $`p`
+has trivial kernel on $`H^2(G, k^x)`. A class killed by $`p` has a normalized representative with
+values in the $`p`-th roots of unity, and Frobenius injectivity makes all those values one.
 Consequently every class of finite order has order nonzero in the coefficient field.
 
 This permits finite cyclic summands of second cohomology to be realized by roots of unity
 of their exact orders, including in positive characteristic. These kernels are used to
 construct finite central stem extensions with bijective character transgression.
 No finiteness assumption on the group is needed for the torsion statements.
-For a finite group, `TauCeti.exists_cyclic_generators_schurMultiplier` decomposes second
+For a finite group, {forward}`TauCeti.exists_cyclic_generators_schurMultiplier` decomposes second
 cohomology into cyclic summands whose orders are nonzero in the field.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
-* `TauCeti.FactorSet.nsmul_eq_zero_iff_exists_factorSet_pow_eq_one`, the root-of-unity
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
+* {name}`TauCeti.FactorSet.nsmul_eq_zero_iff_exists_factorSet_pow_eq_one`, the root-of-unity
   representative criterion.
 -/
 
@@ -76,8 +79,8 @@ theorem schurMultiplier_natCast_addOrderOf_ne_zero (x : schurMultiplier k G)
   · exact hx (zero_dvd_iff.mp (hp ▸ hdiv))
 
 variable (k G) [Finite G] in
-/-- The second cohomology `H²(G, kˣ)` of a finite group has cyclic generators `x i` whose orders
-`n i` are nonzero in `k`, and its cardinality is the product of the orders. -/
+/-- The second cohomology $`H^2(G, k^x)` of a finite group has cyclic generators $`x(i)` whose
+orders $`n(i)` are nonzero in {lean}`k`, and its cardinality is the product of the orders. -/
 theorem exists_cyclic_generators_schurMultiplier :
     ∃ (ι : Type) (_ : Fintype ι) (n : ι → ℕ)
       (x : ι → groupCohomology.H2 (Rep.ofMulDistribMulAction G kˣ)),

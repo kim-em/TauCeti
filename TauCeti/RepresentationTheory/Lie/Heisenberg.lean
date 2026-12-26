@@ -10,26 +10,30 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Cofinite
 public import TauCeti.Algebra.Lie.OfAssociative
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # A faithful truncated enveloping representation of the Heisenberg algebra
 
-For the three-dimensional Heisenberg Lie algebra `𝔥`, the quotient
-`U(𝔥) / (U⁺(𝔥))³` is a finite module over the coefficient ring. Left multiplication by the
-canonical Lie generators gives a faithful representation, and every operator has cube zero.
-In particular the action detects the central generator `z = [x,y]`, which the adjoint action
-kills: `ι z` belongs to the square of the augmentation ideal but not to its cube.
+For the three-dimensional Heisenberg Lie algebra $`\mathfrak{h}`, the quotient
+$`U(\mathfrak{h}) / (U^+(\mathfrak{h}))^3` is a finite module over the coefficient ring. Left
+multiplication by the canonical Lie generators gives a faithful representation, and every operator
+has cube zero. In particular the action detects the central generator $`z = [x,y]`, which the
+adjoint action kills: $`\iota z` belongs to the square of the augmentation ideal but not to its
+cube.
 
-The defining strictly upper triangular matrices certify that the quotient retains `𝔥`:
-any product of three such matrices is zero, so their enveloping map factors through the
-quotient. No assumption on characteristic is needed. Module-finiteness uses
-`TauCeti.UniversalEnvelopingAlgebra.moduleFinite_quotient_pow_of_isIntegral`, with the standard
-Heisenberg basis and the zero images of its generators in `U(𝔥) / U⁺(𝔥)`.
+The defining strictly upper triangular matrices certify that the quotient retains $`\mathfrak{h}`:
+any product of three such matrices is zero, so their enveloping map factors through the quotient. No
+assumption on characteristic is needed. Module-finiteness uses
+{name}`TauCeti.UniversalEnvelopingAlgebra.moduleFinite_quotient_pow_of_isIntegral`, with the
+standard Heisenberg basis and the zero images of its generators in
+$`U(\mathfrak{h}) / U^+(\mathfrak{h})`.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Chapter V, the truncated enveloping construction of faithful
+* N. Jacobson, _Lie Algebras_, Chapter V, the truncated enveloping construction of faithful
   representations of nilpotent Lie algebras.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§1.2 and 17.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§1.2 and 17.
 -/
 
 public section
@@ -146,7 +150,7 @@ theorem heisenbergTruncatedRepresentation_heisenbergZ_ne_zero [Nontrivial R] :
   exact heisenbergTruncatedRepresentation_injective R (h.trans (map_zero _).symm)
 
 /-- The central generator does not lie in the cube of the augmentation ideal, although
-`ι_heisenbergZ_mem_augmentation_toIdeal_sq` puts it in the square. -/
+{name}`ι_heisenbergZ_mem_augmentation_toIdeal_sq` puts it in the square. -/
 theorem ι_heisenbergZ_not_mem_augmentation_toIdeal_cube [Nontrivial R] :
     _root_.UniversalEnvelopingAlgebra.ι R (heisenbergZ R) ∉ I ^ 3 := by
   intro h

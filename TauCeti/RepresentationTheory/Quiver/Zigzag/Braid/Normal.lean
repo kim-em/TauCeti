@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.TensorEvaluation
 public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCone
 
+set_option doc.verso true
+
 /-!
 # A common three-term complex for zigzag braid products
 
 The pair of vertex tensor products maps to the two vertex bimodules by a signed
 evaluation matrix, followed by the sum of the vertex evaluations to the regular
 bimodule. The two composites of factor evaluations agree, so this is a complex.
-For adjacent vertices `i` and `j`, the intended contraction target for
-`B_i B_j B_i` and `B_j B_i B_j` is this common evaluation complex.
+For adjacent vertices $`i` and $`j`, the intended contraction target for
+$`B_i B_j B_i` and $`B_j B_i B_j` is this common evaluation complex.
 The swap isomorphism exchanges the two vertex orders in that common target.
 
 It is constructed as Mathlib's mapping cone of a map from a two-term complex to
@@ -133,7 +135,7 @@ def zigzagBraidNormalComplexXZeroIso (i j : V) :
     (isoZeroBiprod (HomologicalComplex.isZero_double_X _ _ 1 (by decide) (by decide))).symm ≪≫
       HomologicalComplex.singleObjXSelf c 0 Z
 
-/-- The common evaluation complex is supported in cohomological degrees `-2`, `-1`, and `0`. -/
+/-- The common evaluation complex is supported in cohomological degrees $`-2`, $`-1`, and $`0`. -/
 theorem isZero_zigzagBraidNormalComplex_X (i j : V) {n : ℤ}
     (h₂ : n ≠ -2) (h₁ : n ≠ -1) (h₀ : n ≠ 0) :
     IsZero ((zigzagBraidNormalComplex k G i j).X n) := by
@@ -342,7 +344,7 @@ private theorem normalSwapComponentIso_zero (i j : V) :
         (zigzagBraidNormalComplexXZeroIso k G j i).inv := by
   simp [normalSwapComponentIso]
 
-/-- The swap commutes with the differential out of degree `-2`. -/
+/-- The swap commutes with the differential out of degree $`-2`. -/
 private theorem normalSwapComponentIso_comm_minusTwo (i j : V) :
     (normalSwapComponentIso k G i j (-2)).hom ≫ (zigzagBraidNormalComplex k G j i).d (-2) (-1) =
       (zigzagBraidNormalComplex k G i j).d (-2) (-1) ≫
@@ -350,7 +352,7 @@ private theorem normalSwapComponentIso_comm_minusTwo (i j : V) :
   simp only [normalSwapComponentIso_minusTwo, normalSwapComponentIso_minusOne, normal_d_minusTwo,
     Category.assoc, Iso.inv_hom_id_assoc, zigzagBraidNormalFirstDifferential_swap_assoc]
 
-/-- The swap commutes with the differential out of degree `-1`. -/
+/-- The swap commutes with the differential out of degree $`-1`. -/
 private theorem normalSwapComponentIso_comm_minusOne (i j : V) :
     (normalSwapComponentIso k G i j (-1)).hom ≫ (zigzagBraidNormalComplex k G j i).d (-1) 0 =
       (zigzagBraidNormalComplex k G i j).d (-1) 0 ≫ (normalSwapComponentIso k G i j 0).hom := by

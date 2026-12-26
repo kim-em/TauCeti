@@ -9,11 +9,14 @@ public import Mathlib.Combinatorics.Quiver.Symmetric
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Fintype.Sum
 public import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrified quivers
 
-Mathlib's `Quiver.Symmetrify` doubles a quiver by adjoining a formal reverse to every arrow,
+Mathlib's {name}`Quiver.Symmetrify` doubles a quiver by adjoining a formal reverse to every arrow,
 with the same vertices as the original quiver. This file transfers finiteness and decidable
 equality to the doubled vertex type, supplies finite arrow types from those of the original
 quiver, counts them, and records that the inclusion is bijective on vertices. These facts let
@@ -25,13 +28,15 @@ weight is attained by a prefix.
 
 ## Main results
 
-* `TauCeti.card_symmetrify_hom`: the doubled quiver has as many arrows from `i` to `j` as `Q`
-  has from `i` to `j` and from `j` to `i` together.
-* `TauCeti.symmetrify_of_obj`: the doubling inclusion is the identity on vertices.
-* `TauCeti.symmetrify_of_obj_bijective`: the doubling inclusion is bijective on vertices.
-* `TauCeti.reverseArrowWeight`: original arrows have weight zero, formal reverses one.
-* `Quiver.Path.addWeight_reverseArrowWeight_eq_zero_iff`: weight zero characterizes original paths.
-* `Quiver.Path.exists_eq_comp_of_le_reverseArrowWeight`: split a path at any reverse-arrow count.
+* {forward}`TauCeti.card_symmetrify_hom`: the doubled quiver has as many arrows from $`i` to $`j` as
+  $`Q` has from $`i` to $`j` and from $`j` to $`i` together.
+* {forward}`TauCeti.symmetrify_of_obj`: the doubling inclusion is the identity on vertices.
+* {forward}`TauCeti.symmetrify_of_obj_bijective`: the doubling inclusion is bijective on vertices.
+* {forward}`TauCeti.reverseArrowWeight`: original arrows have weight zero, formal reverses one.
+* {forward}`Quiver.Path.addWeight_reverseArrowWeight_eq_zero_iff`: weight zero characterizes
+  original paths.
+* {forward}`Quiver.Path.exists_eq_comp_of_le_reverseArrowWeight`: split a path at any reverse-arrow
+  count.
 -/
 
 public section
@@ -108,7 +113,8 @@ theorem addWeight_reverseArrowWeight_eq_zero_iff {i j : Symmetrify Q} (p : Path 
     refine ((@of Q _).addWeight_mapPath (@reverseArrowWeight Q _) q).trans ?_
     exact (Path.addWeight_const (0 : ℕ) q).trans (nsmul_zero _)
 
-/-- A path with at least `n` formal reverse arrows has a prefix with exactly `n` of them. -/
+/-- A path with at least {lean}`n` formal reverse arrows has a prefix with exactly {lean}`n` of
+them. -/
 theorem exists_eq_comp_of_le_reverseArrowWeight {i j : Symmetrify Q} (p : Path i j) {n : ℕ}
     (hn : n ≤ p.addWeight reverseArrowWeight) :
     ∃ (l : Symmetrify Q) (p₁ : Path i l) (p₂ : Path l j),
@@ -121,20 +127,23 @@ namespace TauCeti
 
 open _root_.Quiver
 
-/-- Typeclass search does not unfold the `Symmetrify` type synonym to reuse `Finite Q`. -/
+/-- Typeclass search does not unfold the {name}`Symmetrify` type synonym to reuse {lean}`Finite Q`.
+-/
 instance instFiniteSymmetrify (Q : Type u) [Finite Q] : Finite (Symmetrify Q) :=
   inferInstanceAs (Finite Q)
 
-/-- Typeclass search does not unfold the `Symmetrify` type synonym to reuse `DecidableEq Q`. -/
+/-- Typeclass search does not unfold the {name}`Symmetrify` type synonym to reuse
+{lean}`DecidableEq Q`. -/
 instance instDecidableEqSymmetrify (Q : Type u) [DecidableEq Q] : DecidableEq (Symmetrify Q) :=
   inferInstanceAs (DecidableEq Q)
 
-/-- Typeclass search does not unfold the `Symmetrify` type synonym to reuse `Fintype Q`. -/
+/-- Typeclass search does not unfold the {name}`Symmetrify` type synonym to reuse {lean}`Fintype Q`.
+-/
 instance instFintypeSymmetrify (Q : Type u) [Fintype Q] : Fintype (Symmetrify Q) :=
   inferInstanceAs (Fintype Q)
 
-/-- The arrows of the doubled quiver between two vertices are the arrows of `Q` in either
-direction, so there are finitely many whenever `Q` has finitely many between each pair. -/
+/-- The arrows of the doubled quiver between two vertices are the arrows of {lean}`Q` in either
+direction, so there are finitely many whenever {lean}`Q` has finitely many between each pair. -/
 instance instFintypeSymmetrifyHom (Q : Type u) [Quiver.{v} Q] [∀ i j : Q, Fintype (i ⟶ j)]
     (x y : Symmetrify Q) : Fintype (x ⟶ y) :=
   -- `show Q from _` retypes the vertices as vertices of `Q`, so that the instance search finds
@@ -142,8 +151,9 @@ instance instFintypeSymmetrifyHom (Q : Type u) [Quiver.{v} Q] [∀ i j : Q, Fint
   inferInstanceAs (Fintype (((show Q from x) ⟶ (show Q from y)) ⊕
     ((show Q from y) ⟶ (show Q from x))))
 
-/-- The arrows of the doubled quiver from `i` to `j` are the arrows of `Q` from `i` to `j` together
-with the formal reverses of the arrows of `Q` from `j` to `i`. -/
+/-- The arrows of the doubled quiver from {lean}`i` to {lean}`j` are the arrows of {lean}`Q` from
+{lean}`i` to {lean}`j` together with the formal reverses of the arrows of {lean}`Q` from {lean}`j`
+to {lean}`i`. -/
 theorem card_symmetrify_hom (Q : Type u) [Quiver.{v} Q] [∀ i j : Q, Fintype (i ⟶ j)] (i j : Q) :
     Fintype.card (Symmetrify.of.obj i ⟶ Symmetrify.of.obj j) =
       Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i) :=
@@ -151,14 +161,14 @@ theorem card_symmetrify_hom (Q : Type u) [Quiver.{v} Q] [∀ i j : Q, Fintype (i
   -- is the sum instance.
   Fintype.card_sum (α := i ⟶ j) (β := j ⟶ i)
 
-/-- The inclusion `Quiver.Symmetrify.of` of a quiver in its doubled quiver is the identity on
-vertices. Mathlib's simp lemma `Quiver.Symmetrify.of_obj` states this with right-hand side `id x`;
-this `id`-free form rewrites a vertex of the doubled quiver directly to the underlying vertex of `Q`
-in `rw` and `simp only`. -/
+/-- The inclusion {name}`Quiver.Symmetrify.of` of a quiver in its doubled quiver is the identity on
+vertices. Mathlib's simp lemma {name}`Quiver.Symmetrify.of_obj` states this with right-hand side
+{lean}`id x`; this {name}`id`-free form rewrites a vertex of the doubled quiver directly to the
+underlying vertex of {lean}`Q` in {tactic}`rw` and {tactic}`simp only`. -/
 theorem symmetrify_of_obj {Q : Type u} [Quiver.{v} Q] (x : Q) :
     (Symmetrify.of (V := Q)).obj x = x := rfl
 
-/-- The inclusion `Quiver.Symmetrify.of` of a quiver in its doubled quiver is the identity on
+/-- The inclusion {name}`Quiver.Symmetrify.of` of a quiver in its doubled quiver is the identity on
 vertices, hence bijective on them. -/
 theorem symmetrify_of_obj_bijective {Q : Type u} [Quiver.{v} Q] :
     Function.Bijective (Symmetrify.of (V := Q)).obj :=

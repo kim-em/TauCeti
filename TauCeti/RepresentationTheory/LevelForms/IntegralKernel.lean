@@ -9,22 +9,31 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.RepresentationTheory.LevelForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-valued kernels for level forms
 
-Riesz representation turns a family of continuous linear tests `L g : M →L[𝕜] 𝕜` that is
-left `Γ`-invariant and right covariant into a vector-valued level form
-(`Representation.levelFormsOfDual`). Level forms can be integrated in an auxiliary variable
-without losing the level laws (`Representation.levelFormsIntegral`), and the stabilizer-weighted
-class-sum pairing of such an integral with a level form is the integral of the pairings
-(`Representation.doubleCosetClassSum_inner_levelFormsIntegral`).
+Riesz representation turns a family of continuous linear tests $`L(g)`, a continuous $`\Bbbk`-linear
+map from $`M` to $`\Bbbk` that is left $`\Gamma`-invariant and right covariant into a vector-valued
+level form ({forward}`Representation.levelFormsOfDual`). Level forms can be integrated in an
+auxiliary variable without losing the level laws ({forward}`Representation.levelFormsIntegral`), and
+the stabilizer-weighted class-sum pairing of such an integral with a level form is the integral of
+the pairings ({forward}`Representation.doubleCosetClassSum_inner_levelFormsIntegral`).
 
-These are the kernel and pairing steps of `New.DescentPair.vectorKernelForm` and
-`New.DescentPair.inner_thetaLift` in `grh/src/New/Determinant/Norms/VectorKernel.lean` and
-`grh/src/New/Determinant/Norms/AdjointThetaLift.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), as adapted in TauCetiProject/TauCeti#50310 by sqrt-of-2.
+These are the kernel and pairing steps of the source's vector kernel form construction
+([New.DescentPair.vectorKernelForm][VectorKernel]) and the source's theta-lift pairing
+lemma ([New.DescentPair.inner\_thetaLift][AdjointThetaLift]) in
+[grh/src/New/Determinant/Norms/VectorKernel.lean][VectorKernel] and
+[grh/src/New/Determinant/Norms/AdjointThetaLift.lean][AdjointThetaLift] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), as adapted in TauCetiProject/TauCeti#50310 by sqrt-of-2.
+
+[VectorKernel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/VectorKernel.lean
+[AdjointThetaLift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -41,9 +50,9 @@ section Dual
 
 variable [InnerProductSpace 𝕜 M] [CompleteSpace M] {ρ : Representation 𝕜 Jᵐᵒᵖ M}
 
-/-- The vector-valued level form whose value at `g` is the Riesz representative of the
-continuous linear test `L g`. The tests are left `Γ`-invariant, and their right covariance
-`L (g * u) (ρ (op u) v) = L g v` is contragredient to the isometric coefficient action. -/
+/-- The vector-valued level form whose value at $`g` is the Riesz representative of the
+continuous linear test $`L(g)`. The tests are left {lean}`Γ`-invariant, and their right covariance
+$`L(g \cdot u, \rho(op u, v)) = L(g, v)` is contragredient to the isometric coefficient action. -/
 def levelFormsOfDual (ρ : Representation 𝕜 Jᵐᵒᵖ M) {Γ : Subgroup G}
     (hρ : ∀ u : J, Isometry (ρ (op u))) (L : G → M →L[𝕜] 𝕜)
     (hleft : ∀ γ ∈ Γ, ∀ g, L (γ * g) = L g)
@@ -89,9 +98,9 @@ section Integral
 
 variable [NormedSpace 𝕜 M] {ρ : Representation 𝕜 Jᵐᵒᵖ M}
 
-/-- The pointwise Bochner integral `g ↦ ∫ x, K x g ∂μ` of a family of level forms, for a
-continuous coefficient action. It is defined for every family: where `x ↦ K x g` is not
-integrable its value is the Bochner junk value `0`, and the level laws still hold. -/
+/-- The pointwise Bochner integral {lean}`fun g ↦ ∫ x, (K x : G → M) g ∂μ` of a family of level
+forms, for a continuous coefficient action. It is defined for every family: where $`x \mapsto K x g`
+is not integrable its value is the Bochner junk value $`0`, and the level laws still hold. -/
 def levelFormsIntegral (ρ : Representation 𝕜 Jᵐᵒᵖ M) {Γ : Subgroup G}
     (hρ : ∀ u : J, Continuous (ρ (op u))) (μ : Measure X) (K : X → ρ.levelForms Γ) :
     ρ.levelForms Γ := by
@@ -118,7 +127,7 @@ variable [InnerProductSpace 𝕜 M] {ρ : Representation 𝕜 Jᵐᵒᵖ M}
 
 /-- Pairing an integrated kernel with a level form gives the integral of the pairings, with the
 same stabilizer weights on both sides. Integrability is only required at the class representatives.
-Taking `K x = f x • θ x` gives the adjoint pairing for a scalar source function `f`. -/
+Taking $`K x = f x \cdot \theta x` gives the adjoint pairing for a scalar source function $`f`. -/
 theorem doubleCosetClassSum_inner_levelFormsIntegral [CompleteSpace M]
     [Finite (DoubleCoset.Quotient (Γ : Set G) J)]
     (hρ : ∀ u : J, Continuous (ρ (op u))) (K : X → ρ.levelForms Γ) (F : ρ.levelForms Γ)
@@ -139,9 +148,9 @@ theorem doubleCosetClassSum_inner_levelFormsIntegral [CompleteSpace M]
     exact ((innerSLFlip 𝕜 ((F : G → M) q.out)).integrable_comp (hK q)).smul
       (𝕜 := ℚ) _
 
-/-- The adjoint pairing for a scalar source function `y`: pairing the integral of `y x • θ x` with
-a level form `F` in the class sum gives the integral of `conj (y x)` times the class-sum pairing
-of `θ x` with `F`. -/
+/-- The adjoint pairing for a scalar source function {lean}`y`: pairing the integral of
+$`y x \cdot \theta x` with a level form {lean}`F` in the class sum gives the integral of
+$`\operatorname{conj}(y(x))` times the class-sum pairing of $`\theta x` with {lean}`F`. -/
 theorem doubleCosetClassSum_inner_levelFormsIntegral_smul [CompleteSpace M]
     [Finite (DoubleCoset.Quotient (Γ : Set G) J)]
     (hρ : ∀ u : J, Continuous (ρ (op u))) (y : X → 𝕜) (θ : X → ρ.levelForms Γ)

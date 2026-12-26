@@ -11,83 +11,86 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic duality for path algebras
 
-A quadratic algebra presented on a quiver `Q` is `kQ / (R)` for a space `R` of `k`-linear
-combinations of paths of length two. Its **quadratic dual** is presented on the opposite quiver by
-the orthogonal complement `R^⊥` of `R` for the pairing which makes the paths of length two an
-orthonormal family: the arrow space of the opposite quiver is dual to the arrow space of `Q`
+A quadratic algebra presented on a quiver $`Q` is $`kQ / (R)` for a space $`R` of $`k`-linear
+combinations of paths of length two. Its *quadratic dual* is presented on the opposite quiver by the
+orthogonal complement $`R^{\perp}` of $`R` for the pairing which makes the paths of length two an
+orthonormal family: the arrow space of the opposite quiver is dual to the arrow space of $`Q`
 through the dual basis of the arrows, and the induced pairing of length-two paths is the diagonal
 one.
 
-The path algebra of the opposite quiver is the opposite algebra `(kQ)ᵐᵒᵖ`, and this file uses the
-latter directly, so that the orthogonal complement `R^⊥` is a space of length-two elements of `kQ`
-and the dual algebra is
+The path algebra of the opposite quiver is the opposite algebra $`(kQ)^{\mathrm{mop}}`, and this
+file uses the latter directly, so that the orthogonal complement $`R^{\perp}` is a space of
+length-two elements of $`kQ` and the dual algebra is
 
-```text
-(kQ)ᵐᵒᵖ / (op R^⊥).
-```
+$$`(kQ)^{\mathrm{mop}} / (\operatorname{op} R^{\perp}).`
 
-Working on the opposite side is not a convention that can be dropped: a length-two path `b a` of
-`Q`, read later-factor-first, pairs with the dual arrows in the order `a* b*`, which is a path of
-the opposite quiver. For a quiver with an involutive reversal of arrows the two sides are
-identified by `TauCeti.PathAlgebra.reverseOpAlgEquiv`, and the dual algebra can then be presented
-back on `Q` itself.
+Working on the opposite side is not a convention that can be dropped: a length-two path $`b a` of
+$`Q`, read later-factor-first, pairs with the dual arrows in the order $`a^* b^*`, which is a path
+of the opposite quiver. For a quiver with an involutive reversal of arrows the two sides are
+identified by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.Opposite.Basic")}`TauCeti.PathAlgebra.reverseOpAlgEquiv`,
+and the dual algebra can then be presented back on $`Q` itself.
 
 The pairing is defined on the whole path algebra, not just on its degree-two piece: it is the
-pairing of `TauCeti.pathAlgebraBasis` with itself, so the coordinate of an element on a path is its
-pairing with that path. Restricting the orthogonality condition to degree two is what
-`TauCeti.PathAlgebra.quadraticOrthogonal` does.
+pairing of {name}`TauCeti.pathAlgebraBasis` with itself, so the coordinate of an element on a path
+is its pairing with that path. Restricting the orthogonality condition to degree two is what
+{forward}`TauCeti.PathAlgebra.quadraticOrthogonal` does.
 
 ## Implementation notes
 
-`TauCeti.PathAlgebra.pathPairing` is `Module.Basis.toDual` of the path basis with the decidable
-equality of paths fixed classically. The pairing and orthogonal complement require no
+{forward}`TauCeti.PathAlgebra.pathPairing` is {name}`Module.Basis.toDual` of the path basis with the
+decidable equality of paths fixed classically. The pairing and orthogonal complement require no
 decidability assumptions. The conditional formula
-`TauCeti.PathAlgebra.pathPairing_ofArrow_mul_ofArrow` uses the caller's decidable equality on
-vertices and indexed arrows.
+{forward}`TauCeti.PathAlgebra.pathPairing_ofArrow_mul_ofArrow` uses the caller's decidable equality
+on vertices and indexed arrows.
 
-Duality here is taken through the path basis: `R^⊥` is the annihilator of `R` inside the
-degree-two part of `kQ` itself, and the degree-one part of `(kQ)ᵐᵒᵖ` is the span of the dual
-arrows. That span is *all* of the dual of the arrow module exactly when the quiver has finitely
-many arrows, `[∀ a b : Q, Finite (a ⟶ b)]`: a free module is identified with its full linear dual
-by its dual basis only in finite rank. Accordingly, the pairing and orthogonal-complement API is
-stated for arbitrary quivers, as `Submodule.dualAnnihilator` carries no finiteness hypothesis,
-while the named quadratic-dual ideal, algebra, and universal-property API assumes finite arrow
-types. That hypothesis delimits
-what those names mean rather than entering their construction, so it is carried as an
-underscore-named instance argument on `TauCeti.PathAlgebra.quadraticDualIdeal`, from which the rest
-of the dual API inherits it. The dual relation ideal needs nothing more, while the quadratic dual
-algebra and its universal property additionally assume `[Finite Q]`, which the unit of the path
-algebra needs.
+Duality here is taken through the path basis: $`R^{\perp}` is the annihilator of $`R` inside the
+degree-two part of $`kQ` itself, and the degree-one part of $`(kQ)^{\mathrm{mop}}` is the span of
+the dual arrows. That span is _all_ of the dual of the arrow module exactly when the quiver has
+finitely many arrows, $`\forall a\, b \in Q,\ \operatorname{Finite}(a \longrightarrow b)`: a free
+module is identified with its full linear dual by its dual basis only in finite rank. Accordingly,
+the pairing and orthogonal-complement API is stated for arbitrary quivers, as
+{name}`Submodule.dualAnnihilator` carries no finiteness hypothesis, while the named quadratic-dual
+ideal, algebra, and universal-property API assumes finite arrow types. That hypothesis delimits what
+those names mean rather than entering their construction, so it is carried as an underscore-named
+instance argument on {forward}`TauCeti.PathAlgebra.quadraticDualIdeal`, from which the rest of the
+dual API inherits it. The dual relation ideal needs nothing more, while the quadratic dual algebra
+and its universal property additionally assume {forward_lean}`[Finite Q]`, which the unit of the
+path algebra needs.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.pathPairing`: the pairing of the path algebra with itself for which the
-  paths are an orthonormal family.
-* `TauCeti.PathAlgebra.quadraticOrthogonal`: the orthogonal complement `R^⊥` inside the degree-two
-  piece.
-* `TauCeti.PathAlgebra.quadraticDualIdeal` and `TauCeti.PathAlgebra.quadraticDual`: the relation
-  ideal of the quadratic dual inside `(kQ)ᵐᵒᵖ`, and the quadratic dual algebra, with quotient map
-  `TauCeti.PathAlgebra.quadraticDualMk` and universal property
-  `TauCeti.PathAlgebra.quadraticDualLift`.
+* {forward}`TauCeti.PathAlgebra.pathPairing`: the pairing of the path algebra with itself for which
+  the paths are an orthonormal family.
+* {forward}`TauCeti.PathAlgebra.quadraticOrthogonal`: the orthogonal complement $`R^{\perp}` inside
+  the degree-two piece.
+* {forward}`TauCeti.PathAlgebra.quadraticDualIdeal` and
+  {forward}`TauCeti.PathAlgebra.quadraticDual`: the relation ideal of the quadratic dual inside
+  $`(kQ)^{\mathrm{mop}}`, and the quadratic dual algebra, with quotient map
+  {forward}`TauCeti.PathAlgebra.quadraticDualMk` and universal property
+  {forward}`TauCeti.PathAlgebra.quadraticDualLift`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.pathPairing_apply_ofPath` and
-  `TauCeti.PathAlgebra.pathPairing_ofPath_apply`: pairing with a path reads off the coordinate on
-  it.
-* `TauCeti.PathAlgebra.pathPairing_ofArrow_mul_ofArrow` computes the pairing of two products of
-  arrows.
-* `TauCeti.PathAlgebra.mem_quadraticOrthogonal_span_iff`: orthogonality to a spanning set of
-  relations suffices.
+* {forward}`TauCeti.PathAlgebra.pathPairing_apply_ofPath` and
+  {forward}`TauCeti.PathAlgebra.pathPairing_ofPath_apply`: pairing with a path reads off the
+  coordinate on it.
+* {forward}`TauCeti.PathAlgebra.pathPairing_ofArrow_mul_ofArrow` computes the pairing of two
+  products of arrows.
+* {forward}`TauCeti.PathAlgebra.mem_quadraticOrthogonal_span_iff`: orthogonality to a spanning set
+  of relations suffices.
 
 ## References
 
 Quadratic duality of quadratic algebras over a semisimple base, in the form used for quiver
-algebras, follows A. Polishchuk and L. Positselski, *Quadratic algebras*, Chapter 1, Section 2.
+algebras, follows A. Polishchuk and L. Positselski, _Quadratic algebras_, Chapter 1, Section 2.
 -/
 
 public section
@@ -106,10 +109,10 @@ section Pairing
 
 variable (k : Type w) (Q : Type u) [CommSemiring k] [Quiver.{v} Q]
 
-/-- The pairing of the path algebra with itself for which the paths of `Q` are an orthonormal
-family: `⟨f, g⟩` is the sum over the paths `x` of the product of the coordinates of `f` and `g` on
-`x`. It realizes the finite-support dual-basis pairing on the degree-two part of the path algebra,
-and so computes the relations of a quadratic dual. -/
+/-- The pairing of the path algebra with itself for which the paths of {lean}`Q` are an orthonormal
+family: $`\langle f, g\rangle` is the sum over the paths $`x` of the product of the coordinates of
+$`f` and $`g` on $`x`. It realizes the finite-support dual-basis pairing on the degree-two part of
+the path algebra, and so computes the relations of a quadratic dual. -/
 noncomputable def pathPairing : pathAlgebra k Q →ₗ[k] Module.Dual k (pathAlgebra k Q) :=
   letI : DecidableEq (Quiver.TotalPath Q) := Classical.decEq _
   (pathAlgebraBasis k Q).toDual
@@ -137,8 +140,9 @@ variable (k Q)
 
 local notation "J" => Σ i j : Q, i ⟶ j
 
-/-- The pairing of `b * a` with `c * d` is `1` when `a = d`, `b = c`, and `a` ends where `b`
-starts. It is `0` otherwise. The arrow products are written with the later arrow first. -/
+/-- The pairing of $`b \cdot a` with $`c \cdot d` is $`1` when $`a = d`, $`b = c`, and {lean}`a`
+ends where {lean}`b` starts. It is $`0` otherwise. The arrow products are written with the later
+arrow first. -/
 theorem pathPairing_ofArrow_mul_ofArrow [DecidableEq Q] [DecidableEq J] (a b c d : J) :
     pathPairing k Q (ofArrow b.2.2 * ofArrow a.2.2) (ofArrow c.2.2 * ofArrow d.2.2) =
       if a = d ∧ b = c ∧ a.2.1 = b.1 then 1 else 0 := by
@@ -173,9 +177,9 @@ section Orthogonal
 
 variable (k : Type w) (Q : Type u) [CommSemiring k] [Quiver.{v} Q]
 
-/-- The **orthogonal complement of a space of quadratic relations**: the degree-two elements of the
-path algebra pairing to zero with every element of `R`. It is the relation space of the quadratic
-dual, read on the path algebra of `Q` rather than of its opposite. -/
+/-- The *orthogonal complement of a space of quadratic relations*: the degree-two elements of the
+path algebra pairing to zero with every element of {lean}`R`. It is the relation space of the
+quadratic dual, read on the path algebra of {lean}`Q` rather than of its opposite. -/
 noncomputable def quadraticOrthogonal (R : Submodule k (pathAlgebra k Q)) :
     Submodule k (pathAlgebra k Q) :=
   grade k Q 2 ⊓ Submodule.comap (pathPairing k Q) R.dualAnnihilator
@@ -189,7 +193,7 @@ theorem mem_quadraticOrthogonal_iff {R : Submodule k (pathAlgebra k Q)}
   simp only [quadraticOrthogonal, Submodule.mem_inf, Submodule.mem_comap,
     Submodule.mem_dualAnnihilator]
 
-/-- **Orthogonality to a spanning set of relations suffices**: for a relation space presented by
+/-- *Orthogonality to a spanning set of relations suffices*: for a relation space presented by
 generators, only the generators have to be tested. -/
 theorem mem_quadraticOrthogonal_span_iff {S : Set (pathAlgebra k Q)} {f : pathAlgebra k Q} :
     f ∈ quadraticOrthogonal k Q (Submodule.span k S) ↔
@@ -219,7 +223,7 @@ variable (k : Type w) (Q : Type u) [CommRing k] [Quiver.{v} Q]
   (R : Submodule k (pathAlgebra k Q))
 
 /-- The relation ideal of the quadratic dual: the two-sided ideal of the opposite path algebra
-generated by the orthogonal complement of `R`. -/
+generated by the orthogonal complement of {lean}`R`. -/
 -- The two-sided span itself mentions no finiteness, so the arrow-finiteness hypothesis that pins
 -- these names to the classical quadratic dual is named with a leading underscore, the convention
 -- for an argument that is deliberately unused in the body. Every declaration below inherits it
@@ -244,8 +248,8 @@ theorem op_mem_quadraticDualIdeal [∀ a b : Q, Finite (a ⟶ b)]
 
 variable (k Q R) [Finite Q]
 
-/-- The **quadratic dual algebra** of the quadratic algebra `kQ / (R)`: the opposite path algebra
-modulo the orthogonal complement of `R`. -/
+/-- The *quadratic dual algebra* of the quadratic algebra $`kQ / (R)`: the opposite path algebra
+modulo the orthogonal complement of {lean}`R`. -/
 noncomputable abbrev quadraticDual [∀ a b : Q, Finite (a ⟶ b)] : Type _ :=
   (pathAlgebra k Q)ᵐᵒᵖ ⧸ (quadraticDualIdeal k Q R).asIdeal
 
@@ -271,7 +275,7 @@ theorem quadraticDualMk_eq_zero_iff [∀ a b : Q, Finite (a ⟶ b)]
 
 variable {k Q R}
 
-/-- **The defining relations of the quadratic dual**: every orthogonal relation dies in it. -/
+/-- *The defining relations of the quadratic dual*: every orthogonal relation dies in it. -/
 @[simp]
 theorem quadraticDualMk_op_eq_zero [∀ a b : Q, Finite (a ⟶ b)]
     {f : pathAlgebra k Q} (hf : f ∈ quadraticOrthogonal k Q R) :
@@ -298,7 +302,7 @@ theorem quadraticDualIdeal_le_ker [∀ a b : Q, Finite (a ⟶ b)]
   rintro _ ⟨x, hx, rfl⟩
   exact (TwoSidedIdeal.mem_ker f).2 (hf x hx)
 
-/-- **The universal property of the quadratic dual**: an algebra map out of the opposite path
+/-- *The universal property of the quadratic dual*: an algebra map out of the opposite path
 algebra which kills every orthogonal relation descends to the quadratic dual. -/
 noncomputable def quadraticDualLift [∀ a b : Q, Finite (a ⟶ b)]
     (hf : ∀ x ∈ quadraticOrthogonal k Q R, f (op x) = 0) :
@@ -306,13 +310,13 @@ noncomputable def quadraticDualLift [∀ a b : Q, Finite (a ⟶ b)]
   Ideal.Quotient.liftₐ _ f fun _ ha =>
     (TwoSidedIdeal.mem_ker f).1 (quadraticDualIdeal_le_ker f hf (TwoSidedIdeal.mem_asIdeal.1 ha))
 
-/-- The lift descends `f`: composing it with the quotient map recovers `f`. -/
+/-- The lift descends {lean}`f`: composing it with the quotient map recovers {lean}`f`. -/
 theorem quadraticDualLift_comp_quadraticDualMk [∀ a b : Q, Finite (a ⟶ b)]
     (hf : ∀ x ∈ quadraticOrthogonal k Q R, f (op x) = 0) :
     (quadraticDualLift f hf).comp (quadraticDualMk k Q R) = f := by
   rw [quadraticDualLift, quadraticDualMk, Ideal.Quotient.liftₐ_comp]
 
-/-- Pointwise, the lift sends the quadratic dual class of `x` to `f x`. -/
+/-- Pointwise, the lift sends the quadratic dual class of {lean}`x` to {lean}`f x`. -/
 @[simp]
 theorem quadraticDualLift_quadraticDualMk [∀ a b : Q, Finite (a ⟶ b)]
     (hf : ∀ x ∈ quadraticOrthogonal k Q R, f (op x) = 0)
@@ -320,7 +324,7 @@ theorem quadraticDualLift_quadraticDualMk [∀ a b : Q, Finite (a ⟶ b)]
     quadraticDualLift f hf (quadraticDualMk k Q R x) = f x :=
   AlgHom.congr_fun (quadraticDualLift_comp_quadraticDualMk f hf) x
 
-/-- The lift is the only algebra map whose composite with the quotient map is `f`. -/
+/-- The lift is the only algebra map whose composite with the quotient map is {lean}`f`. -/
 theorem quadraticDualLift_unique [∀ a b : Q, Finite (a ⟶ b)]
     (hf : ∀ x ∈ quadraticOrthogonal k Q R, f (op x) = 0)
     (g : quadraticDual k Q R →ₐ[k] B) (hg : g.comp (quadraticDualMk k Q R) = f) :

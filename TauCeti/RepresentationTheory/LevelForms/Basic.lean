@@ -20,41 +20,47 @@ set_option doc.verso true
 
 Let $`G` be a group, $`\Gamma` and $`J` subgroups of $`G`, and $`M` a module with a right action of
 $`J`, written $`m \mid u`. Encode the right action as a representation $`\rho` of the opposite group
-$`J^{mop}`, so that `m ∣ u = ρ (op u) m` and $`(m \mid u) \mid v = m \mid (u \cdot v)`. The module
-of *level forms*
+$`J^{mop}`, so that $`m \mid u = \rho(\operatorname{op}(u))(m)` and
+$`(m \mid u) \mid v = m \mid (u \cdot v)`. The module of *level forms*
 
-`S_Γ(J, M) = {f : G → M | f (γ * g * u) = f g ∣ u for all γ ∈ Γ, g ∈ G, u ∈ J}`
+$`S_{\Gamma}(J, M) = \{f : G \to M \mid f(\gamma \cdot g \cdot u) = f(g) \mid u \text{ for all } \gamma \in \Gamma, g \in G, u \in J\}`
 
-is `Representation.levelForms ρ Γ`. It is the common carrier of algebraic modular forms on a
-reductive group which is compact at infinity ($`G` the finite-adelic points, $`\Gamma` the rational
-points, $`J` a compact open level) and of quaternionic forms of any weight on a definite quaternion
-algebra, with algebraic, analytic or integral coefficients. Nothing here uses topology or
-finiteness of class sets or stabilizers: everything follows from the covariance law alone.
+is {forward}`Representation.levelForms` of $`\rho` and $`\Gamma`. It is the common carrier of
+algebraic modular forms on a reductive group which is compact at infinity ($`G` the finite-adelic
+points, $`\Gamma` the rational points, $`J` a compact open level) and of quaternionic forms of any
+weight on a definite quaternion algebra, with algebraic, analytic or integral coefficients.
+Nothing here uses topology or finiteness of class sets or stabilizers: everything follows from
+the covariance law alone.
 
 ## Main definitions and results
 
-* `Representation.levelForms ρ Γ`: the submodule $`S_{\Gamma}(J, M)` of $`G \to M`.
-* `Representation.levelAction ρ`: the left action $`(u \cdot f)(g) = f(g \cdot u) \mid u^{-1}` of
-  $`J` on $`G \to M`; a level form is a $`\Gamma`-invariant function fixed by it
+* {forward}`Representation.levelForms` of $`\rho` and $`\Gamma`: the submodule
+  $`S_{\Gamma}(J, M)` of $`G \to M`.
+* {forward}`Representation.levelAction` of $`\rho`: the left action
+  $`(u \cdot f)(g) = f(g \cdot u) \mid u^{-1}` of $`J` on $`G \to M`; a level form is a
+  $`\Gamma`-invariant function fixed by it
   ({forward}`Representation.mem_levelForms_iff_levelAction`).
 * {forward}`Representation.levelFormsEquivPi`: *evaluation at representatives*. For representatives
-  `c q` of the double cosets `q ∈ Γ \ G / J`, `f ↦ (f (c q))_q` is a linear equivalence from
-  $`S_{\Gamma}(J, M)` onto the product of the invariants $`M^{J \cap (c q)^{-1} \Gamma (c q)}`,
-  where the stabilizer $`J \cap (c q)^{-1} \Gamma (c q)` of the coset $`\Gamma \cdot c(q)` is the
-  Mackey subgroup `TauCeti.mackeySubgroup (c q)⁻¹ Γ J` read inside $`J`. Its inverse sends $`m` to
-  the form with value $`m q \mid u` at $`\gamma \cdot c(q) \cdot u`, which is independent of the
-  factorization because `m q` is invariant under the stabilizer; membership in these invariants is
-  unpacked by {forward}`Representation.mem_invariants_mackeySubgroup_iff`.
+  $`c(q)` of the double cosets $`q \in \Gamma \backslash G / J`, $`f \mapsto (f(c(q)))_q` is a
+  linear equivalence from $`S_{\Gamma}(J, M)` onto the product of the invariants
+  $`M^{J \cap (c q)^{-1} \Gamma (c q)}`, where the stabilizer $`J \cap (c q)^{-1} \Gamma (c q)` of
+  the coset $`\Gamma \cdot c(q)` is the Mackey subgroup $`J \cap c(q)^{-1} \Gamma c(q)` read inside
+  $`J`. Its inverse sends $`m` to the form with value $`m q \mid u` at $`\gamma \cdot c(q) \cdot u`,
+  which is independent of the factorization because $`m(q)` is invariant under the stabilizer;
+  membership in these invariants is unpacked by
+  {forward}`Representation.mem_invariants_mackeySubgroup_iff`.
 * {forward}`Representation.levelFormsMap`: the map on level forms induced by a $`J`-equivariant map
   of coefficients.
 * {forward}`Representation.levelFormsRes`: for $`J' \le J`, restriction
   $`S_{\Gamma}(J, M) \to S_{\Gamma}(J', M)`, the identity on functions; restrictions compose
   ({forward}`Representation.levelFormsRes_comp`).
 * {forward}`Representation.levelFormsTrace`: for $`J' \le J` of finite index, the trace
-  `(tr f) g = ∑_{u J' ∈ J / J'} f (g * u) ∣ u⁻¹`, summed over the left cosets of $`J'` in $`J`: the
-  relative norm {name}`Representation.relNorm` of `levelAction ρ`. It is independent of the
+  $`(\operatorname{tr} f)(g) = \sum_{u J' \in J / J'} f(g \cdot u) \mid u^{-1}`, summed over the
+  left cosets of $`J'` in $`J`: the relative norm {name}`Representation.relNorm` of
+  {forward}`Representation.levelAction` of $`\rho`. It is independent of the
   representatives ({forward}`Representation.levelFormsTrace_apply`).
-* {forward}`Representation.levelFormsTrace_levelFormsRes`: `tr ∘ res = [J : J'] • id`.
+* {forward}`Representation.levelFormsTrace_levelFormsRes`:
+  $`\operatorname{tr} \circ \operatorname{res} = [J : J'] \cdot \operatorname{id}`.
 
 ## References
 
@@ -73,8 +79,9 @@ open TauCeti (mackeySubgroup mem_mackeySubgroup_iff)
 
 namespace Representation
 
-/-- For a representation of an opposite group, read as a right action `m ∣ u = ρ (op u) m`, the
-action composes as $`(m \mid u) \mid v = m \mid (u \cdot v)`. -/
+/-- For a representation of an opposite group, read as a right action
+$`m \mid u = \rho(\operatorname{op}(u))(m)`, the action composes as
+$`(m \mid u) \mid v = m \mid (u \cdot v)`. -/
 theorem apply_op_apply_op {R H M : Type*} [Semiring R] [Monoid H] [AddCommMonoid M] [Module R M]
     (ρ : Representation R Hᵐᵒᵖ M) (u v : H) (m : M) :
     ρ (op v) (ρ (op u) m) = ρ (op (u * v)) m := by
@@ -87,10 +94,10 @@ section Carrier
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable (ρ : Representation R Jᵐᵒᵖ M) (Γ : Subgroup G)
 
-/-- *Level forms.* For a right action `m ∣ u = ρ (op u) m` of a subgroup {lean}`J` of {lean}`G` on
-{lean}`M`, and a subgroup {lean}`Γ` of {lean}`G`, the submodule of functions $`f : G \to M` that are
-invariant under left multiplication by {lean}`Γ` and satisfy $`f(g \cdot u) = f(g) \mid u` for
-$`u \in J`. -/
+/-- *Level forms.* For a right action $`m \mid u = \rho(\operatorname{op}(u))(m)` of a subgroup
+{lean}`J` of {lean}`G` on {lean}`M`, and a subgroup {lean}`Γ` of {lean}`G`, the submodule of
+functions $`f : G \to M` that are invariant under left multiplication by {lean}`Γ` and satisfy
+$`f(g \cdot u) = f(g) \mid u` for $`u \in J`. -/
 def levelForms : Submodule R (G → M) where
   carrier := {f | (∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) ∧ ∀ (u : J) g, f (g * u) = ρ (op u) (f g)}
   add_mem' {f₁ f₂} h₁ h₂ :=
@@ -167,7 +174,8 @@ theorem levelForms_apply_mul_right (f : ρ.levelForms Γ) (u : J) (g : G) :
     (f : G → M) (g * u) = ρ (op u) ((f : G → M) g) :=
   f.property.2 u g
 
-/-- A level form is determined by its values at a set of representatives of `Γ \ G / J`. -/
+/-- A level form is determined by its values at a set of representatives of
+$`\Gamma \backslash G / J`. -/
 theorem levelForms_ext {f f' : ρ.levelForms Γ}
     (c : DoubleCoset.Quotient (Γ : Set G) J → G) (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
     (h : ∀ q, (f : G → M) (c q) = (f' : G → M) (c q)) : f = f' := by
@@ -215,7 +223,7 @@ private theorem apply_eq_of_mul_mul_eq {c : G} {m : M}
 variable (c : DoubleCoset.Quotient (Γ : Set G) J → G)
   (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
 
-/-- The function reconstructed from its values `m q` at the representatives `c q`: its value at
+/-- The function reconstructed from its values $`m(q)` at the representatives $`c(q)`: its value at
 $`g = \gamma \cdot c(q) \cdot u` is $`m q \mid u`, for one chosen factorization. -/
 private noncomputable def ofPi
     (m : (q : DoubleCoset.Quotient (Γ : Set G) J) →
@@ -237,7 +245,8 @@ private theorem ofPi_eq
   exact apply_eq_of_mul_mul_eq (m _).property
     (Γ.exists_eq_mul_doubleCosetRep_mul hc g).choose.1.property hγ (hch.symm.trans hg)
 
-/-- The values `f (c q)` of a level form at the representatives, each fixed by its stabilizer. -/
+/-- The values {lean}`(f : G → M) (c q)` of a level form at the representatives, each fixed by its
+stabilizer. -/
 private def evalPi (f : ρ.levelForms Γ) (q : DoubleCoset.Quotient (Γ : Set G) J) :
     invariants (ρ.comp (MonoidHom.op ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J).subtype)) :=
   ⟨(f : G → M) (c q), mem_invariants_mackeySubgroup_iff.mpr fun u hu ↦ by
@@ -251,12 +260,12 @@ private theorem coe_evalPi (f : ρ.levelForms Γ) (q : DoubleCoset.Quotient (Γ 
   rfl
 
 variable (ρ Γ) in
-/-- *Evaluation at double coset representatives.* For representatives `c q` of the double cosets
-`q ∈ Γ \ G / J`, evaluation `f ↦ (f (c q))_q` identifies the level forms with the product over $`q`
-of the invariants of the stabilizer $`J \cap (c q)^{-1} \Gamma (c q)`, acting on {lean}`M` through
-the level. The inverse sends $`m` to the form with value $`m q \mid u` at
-$`\gamma \cdot c(q) \cdot u` ({forward}`levelFormsEquivPi_symm_apply`). No finiteness of the double
-coset space or of the stabilizers is needed. -/
+/-- *Evaluation at double coset representatives.* For representatives $`c(q)` of the double cosets
+$`q \in \Gamma \backslash G / J`, evaluation $`f \mapsto (f(c(q)))_q` identifies the level forms
+with the product over $`q` of the invariants of the stabilizer $`J \cap (c q)^{-1} \Gamma (c q)`,
+acting on {lean}`M` through the level. The inverse sends $`m` to the form with value $`m q \mid u`
+at $`\gamma \cdot c(q) \cdot u` ({forward}`levelFormsEquivPi_symm_apply`). No finiteness of the
+double coset space or of the stabilizers is needed. -/
 noncomputable def levelFormsEquivPi :
     ρ.levelForms Γ ≃ₗ[R] ((q : DoubleCoset.Quotient (Γ : Set G) J) →
       invariants (ρ.comp (MonoidHom.op ((mackeySubgroup (c q)⁻¹ Γ J).subgroupOf J).subtype)))
@@ -377,10 +386,10 @@ private theorem levelAction_apply_eq_self_of_mem {f : G → M}
 variable [J'.IsFiniteRelIndex J] (ρ Γ h)
 
 /-- *The trace* from a level {lean}`J'` of finite index in {lean}`J` down to {lean}`J`:
-`(tr f) g = ∑_{u J' ∈ J / J'} f (g * u) ∣ u⁻¹`, summed over the left cosets `u J'`. It is the
-relative norm {name}`Representation.relNorm` of $`J' \cap J` in {lean}`J` for {lean}`levelAction ρ`.
-The summand is constant on each left coset, so the sum does not depend on the representatives
-({forward}`levelFormsTrace_apply`). -/
+$`(\operatorname{tr} f)(g) = \sum_{u J' \in J / J'} f(g \cdot u) \mid u^{-1}`, summed over the left
+cosets $`u J'`. It is the relative norm {name}`Representation.relNorm` of $`J' \cap J` in {lean}`J`
+for {lean}`levelAction ρ`. The summand is constant on each left coset, so the sum does not depend on
+the representatives ({forward}`levelFormsTrace_apply`). -/
 noncomputable def levelFormsTrace :
     levelForms (ρ.comp (MonoidHom.op (Subgroup.inclusion h))) Γ →ₗ[R] ρ.levelForms Γ :=
   letI := Fintype.ofFinite (J ⧸ J'.subgroupOf J)
@@ -399,8 +408,9 @@ theorem coe_levelFormsTrace_apply [Fintype (J ⧸ J'.subgroupOf J)]
   congr
   exact Subsingleton.elim _ _
 
-/-- The trace `(tr f) g = ∑_{u J' ∈ J / J'} f (g * u) ∣ u⁻¹`, computed with any choice of
-representatives `s x` of the left cosets $`x` of {lean}`J'` in {lean}`J`. -/
+/-- The trace $`(\operatorname{tr} f)(g) = \sum_{u J' \in J / J'} f(g \cdot u) \mid u^{-1}`,
+computed with any choice of representatives $`s(x)` of the left cosets $`x` of {lean}`J'` in
+{lean}`J`. -/
 theorem levelFormsTrace_apply [Fintype (J ⧸ J'.subgroupOf J)]
     (f : levelForms (ρ.comp (MonoidHom.op (Subgroup.inclusion h))) Γ)
     (s : J ⧸ J'.subgroupOf J → J) (hs : ∀ x, (s x : J ⧸ J'.subgroupOf J) = x) (g : G) :
@@ -411,7 +421,8 @@ theorem levelFormsTrace_apply [Fintype (J ⧸ J'.subgroupOf J)]
   exact congrFun (apply_eq_apply_of_quotientGroup_mk_eq _
     (levelAction_apply_eq_self_of_mem f.property) ((QuotientGroup.out_eq' x).trans (hs x).symm)) g
 
-/-- *Trace after restriction is multiplication by the index*: `tr ∘ res = [J : J'] • id`. -/
+/-- *Trace after restriction is multiplication by the index*:
+$`\operatorname{tr} \circ \operatorname{res} = [J : J'] \cdot \operatorname{id}`. -/
 @[simp]
 theorem levelFormsTrace_levelFormsRes (f : ρ.levelForms Γ) :
     levelFormsTrace ρ Γ h (levelFormsRes ρ Γ h f) = J'.relIndex J • f := by

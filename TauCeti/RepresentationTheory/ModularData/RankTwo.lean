@@ -15,53 +15,64 @@ import Mathlib.Tactic.ComputeDegree
 import TauCeti.Algebra.Field.Basic
 import TauCeti.NumberTheory.Real.GoldenRatio
 import TauCeti.NumberTheory.WeilPolynomial.TwoMulCos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical modular data of rank two
 
 A rank-two numerical input satisfying the core conditions of Ng–Rowell–Wen, Proposition II.1, for
-some `N > 0` such that the twists are `N`-th roots of unity, with natural-number Verlinde
+some $`N > 0` such that the twists are $`N`-th roots of unity, with natural-number Verlinde
 coefficients and the inverse-twist balancing identity, is one of eight explicit data. Each has
-`S = !![1, d; d, -1]`, twists `(1, exp (2πih))` and trivial duality, with
+{forward_lean}`S = !![1, d; d, -1]`, twists $`(1, \exp(2\pi i h))` and trivial duality, with
 
-* `d = 1` or `d = -1`, and `h = 1/4` or `h = 3/4` (the semion and its sign variant);
-* `d = (1 + √5) / 2`, and `h = 2/5` or `h = 3/5` (the Fibonacci data);
-* `d = (1 - √5) / 2`, and `h = 1/5` or `h = 4/5` (the Yang–Lee data).
+* $`d = 1` or $`d = -1`, and $`h = 1/4` or $`h = 3/4` (the semion and its sign variant);
+* $`d = (1 + \sqrt{5}) / 2`, and $`h = 2/5` or $`h = 3/5` (the Fibonacci data);
+* $`d = (1 - \sqrt{5}) / 2`, and $`h = 1/5` or $`h = 4/5` (the Yang–Lee data).
 
 Conversely each of these eight satisfies all three conditions. The hypotheses include no lift,
-Galois or categorical conditions; the proof uses the Galois conjugates of `θ + θ⁻¹` for the
-nontrivial twist `θ`. The dimension signs are retained, so `d = 1` and `d = -1` give distinct data.
+Galois or categorical conditions; the proof uses the Galois conjugates of $`\theta + \theta^{-1}`
+for the nontrivial twist $`\theta`. The dimension signs are retained, so $`d = 1` and $`d = -1` give
+distinct data.
 
 ## Implementation notes
 
-Unitarity of `S` forces `S = !![1, d; d, -1]` with `d` real and nonzero. The Verlinde coefficient
-`N₁₁¹ = (d ^ 2 - 1) / d` is a natural number `m`, and the balancing identity at `(1, 1)` gives
-`θ + θ⁻¹ = -m d` for the nontrivial twist `θ`. Then `t = θ + θ⁻¹` is a root of
-`X ^ 2 + m ^ 2 X - m ^ 2`. Since `θ` is a root of unity, every conjugate of `t` is a real number in
-`[-2, 2]` (`TauCeti.forall_aroots_minpoly_add_inv_of_pow_eq_one`), which forces `m ≤ 1`. The cases
-`m = 0` and `m = 1` are solved explicitly, the latter with the golden ratio `Real.goldenRatio`.
+Unitarity of $`S` forces {forward_lean}`S = !![1, d; d, -1]` with $`d` real and nonzero. The
+Verlinde coefficient $`N_{11}^1 = (d^2 - 1) / d` is a natural number $`m`, and the balancing
+identity at $`(1, 1)` gives $`\theta + \theta^{-1} = -m d` for the nontrivial twist $`\theta`. Then
+$`t = \theta + \theta^{-1}` is a root of $`X^2 + m^2 X - m^2`. Since $`\theta` is a root of unity,
+every conjugate of $`t` is a real number in $`[-2, 2]`
+({name}`TauCeti.forall_aroots_minpoly_add_inv_of_pow_eq_one`), which forces $`m \le 1`. The cases
+$`m = 0` and $`m = 1` are solved explicitly, the latter with the golden ratio
+{name}`Real.goldenRatio`.
 
 ## Main definitions
 
-* `TauCeti.ModularData.rankTwoDatum d h`: the input `S = !![1, d; d, -1]`, `θ = (1, exp (2πih))`.
-* `TauCeti.ModularData.rankTwoMembers`: the eight rank-two data above.
+* {forward_lean}`TauCeti.ModularData.rankTwoDatum d h`: the input
+  {forward_lean}`S = !![1, d; d, -1]`, $`\theta = (1, \exp(2\pi i h))`.
+* {forward}`TauCeti.ModularData.rankTwoMembers`: the eight rank-two data above.
 
 ## Main statements
 
-* `TauCeti.ModularData.rankTwoDatum_dimensionSquared`, `rankTwoDatum_gaussPlus`,
-  `rankTwoDatum_chargeMatrix`: `D² = 1 + d * conj d`, `p⁺ = 1 + d ^ 2 θ` and `C = 1`.
-* `TauCeti.ModularData.rankTwoDatum_twists_one_add_inv`,
-  `TauCeti.ModularData.rankTwoDatum_one_sub_twists_one`: `θ + θ⁻¹ = 2 cos (2πh)`, and replacing
-  `h` by `1 - h` inverts `θ`.
-* `TauCeti.ModularData.mem_rankTwoMembers_iff`: membership in `rankTwoMembers` is equality with
-  one of the eight listed data.
-* `TauCeti.ModularData.mem_rankTwoMembers_iff_exists_coreConditions`: a rank-two input lies in
-  `rankTwoMembers` if and only if it satisfies the core conditions for some positive `N`, has
-  natural-number Verlinde coefficients `n`, and satisfies the balancing identity for `n`.
+* {forward}`TauCeti.ModularData.rankTwoDatum_dimensionSquared`,
+  {forward (full := TauCeti.ModularData.rankTwoDatum_gaussPlus)}`rankTwoDatum_gaussPlus`,
+  {forward (full := TauCeti.ModularData.rankTwoDatum_chargeMatrix)}`rankTwoDatum_chargeMatrix`:
+  $`D^2 = 1 + d \cdot \operatorname{conj}(d)`, $`p^+ = 1 + d^2 \theta` and $`C = 1`.
+* {forward}`TauCeti.ModularData.rankTwoDatum_twists_one_add_inv`,
+  {forward}`TauCeti.ModularData.rankTwoDatum_one_sub_twists_one`:
+  $`\theta + \theta^{-1} = 2 \cos(2\pi h)`, and replacing $`h` by $`1 - h` inverts $`\theta`.
+* {forward}`TauCeti.ModularData.mem_rankTwoMembers_iff`: membership in
+  {forward (full := TauCeti.ModularData.rankTwoMembers)}`rankTwoMembers` is equality with one of the
+  eight listed data.
+* {forward}`TauCeti.ModularData.mem_rankTwoMembers_iff_exists_coreConditions`: a rank-two input lies
+  in {forward (full := TauCeti.ModularData.rankTwoMembers)}`rankTwoMembers` if and only if it
+  satisfies the core conditions for some positive $`N`, has natural-number Verlinde coefficients
+  $`n`, and satisfies the balancing identity for $`n`.
 
 ## References
 
-* S.-H. Ng, E. C. Rowell, X.-G. Wen, *Classification of modular data up to rank 12*,
+* S.-H. Ng, E. C. Rowell, X.-G. Wen, _Classification of modular data up to rank 12_,
   arXiv:2308.09670v2, Proposition II.1 and Appendix G, §1, data (1,1)–(3,2).
 -/
 
@@ -73,8 +84,8 @@ open Matrix Polynomial Complex
 
 namespace TauCeti.ModularData
 
-/-- The rank-two numerical input with `S = !![1, d; d, -1]`, twists `θ = (1, exp (2πih))` and
-trivial duality. -/
+/-- The rank-two numerical input with {forward_lean}`S = !![1, d; d, -1]`, twists
+$`\theta = (1, \exp(2\pi i h))` and trivial duality. -/
 def rankTwoDatum (d : ℂ) (h : ℝ) : NumericalInput 2 where
   S := !![1, d; d, -1]
   twists := ![1, exp ((2 * Real.pi * h : ℝ) * I)]
@@ -101,12 +112,13 @@ theorem rankTwoDatum_dimensions (d : ℂ) (h : ℝ) : (rankTwoDatum d h).dimensi
   ext i
   fin_cases i <;> simp [NumericalInput.dimensions_apply]
 
-/-- The squared global dimension of `rankTwoDatum d h` is `1 + d * conj d`. -/
+/-- The squared global dimension of {lean}`rankTwoDatum d h` is
+$`1 + d \cdot \operatorname{conj}(d)`. -/
 theorem rankTwoDatum_dimensionSquared (d : ℂ) (h : ℝ) :
     (rankTwoDatum d h).dimensionSquared = 1 + d * star d := by
   simp [NumericalInput.dimensionSquared_eq_sum, Fin.sum_univ_two]
 
-/-- The positive Gauss sum of `rankTwoDatum d h` is `1 + d ^ 2 * exp (2πih)`. -/
+/-- The positive Gauss sum of {lean}`rankTwoDatum d h` is $`1 + d^2 \exp(2\pi i h)`. -/
 theorem rankTwoDatum_gaussPlus (d : ℂ) (h : ℝ) :
     (rankTwoDatum d h).gaussPlus = 1 + d ^ 2 * exp ((2 * Real.pi * h : ℝ) * I) := by
   rw [NumericalInput.gaussPlus_eq_sum, Fin.sum_univ_two, rankTwoDatum_dimensions,
@@ -117,14 +129,16 @@ theorem rankTwoDatum_gaussPlus (d : ℂ) (h : ℝ) :
 theorem rankTwoDatum_chargeMatrix (d : ℂ) (h : ℝ) : (rankTwoDatum d h).chargeMatrix = 1 := by
   simp
 
-/-- The nontrivial twist `θ = exp (2πih)` of `rankTwoDatum d h` has `θ + θ⁻¹ = 2 cos (2πh)`. -/
+/-- The nontrivial twist $`\theta = \exp(2\pi i h)` of {lean}`rankTwoDatum d h` has
+$`\theta + \theta^{-1} = 2 \cos(2\pi h)`.
+-/
 theorem rankTwoDatum_twists_one_add_inv (d : ℂ) (h : ℝ) :
     (rankTwoDatum d h).twists 1 + ((rankTwoDatum d h).twists 1)⁻¹ =
       2 * Real.cos (2 * Real.pi * h) := by
   rw [rankTwoDatum_twists_one, ← exp_neg, ofReal_cos, two_cos, neg_mul]
 
-/-- The nontrivial twist of `rankTwoDatum d (1 - h)` is the inverse of that of
-`rankTwoDatum d h`. -/
+/-- The nontrivial twist of {lean}`rankTwoDatum d (1 - h)` is the inverse of that of
+{lean}`rankTwoDatum d h`. -/
 theorem rankTwoDatum_one_sub_twists_one (d : ℂ) (h : ℝ) :
     (rankTwoDatum d (1 - h)).twists 1 = ((rankTwoDatum d h).twists 1)⁻¹ := by
   -- `exp (2πi(1 - h)) = exp (2πi) * exp (-2πih)`
@@ -133,7 +147,7 @@ theorem rankTwoDatum_one_sub_twists_one (d : ℂ) (h : ℝ) :
       push_cast; ring,
     exp_add, exp_two_pi_mul_I, one_mul, exp_neg]
 
-/-- The nontrivial twist of `rankTwoDatum d (k / N)` is an `N`-th root of unity. -/
+/-- The nontrivial twist of {lean}`rankTwoDatum d (k / N)` is an {lean}`N`-th root of unity. -/
 theorem rankTwoDatum_twists_one_pow_eq_one (d : ℂ) (k : ℕ) {N : ℕ} (hN : N ≠ 0) :
     (rankTwoDatum d (k / N)).twists 1 ^ N = 1 := by
   rw [rankTwoDatum_twists_one, ← exp_natCast_mul, exp_eq_one_iff]
@@ -149,7 +163,7 @@ def rankTwoMembers : Set (NumericalInput 2) :=
    rankTwoDatum ((1 - (Real.sqrt 5 : ℂ)) / 2) (4 / 5),
    rankTwoDatum (-1) (1 / 4), rankTwoDatum (-1) (3 / 4)}
 
-/-- Membership in `rankTwoMembers` is equality with one of the eight listed data. -/
+/-- Membership in {name}`rankTwoMembers` is equality with one of the eight listed data. -/
 theorem mem_rankTwoMembers_iff {a : NumericalInput 2} :
     a ∈ rankTwoMembers ↔
       a = rankTwoDatum 1 (1 / 4) ∨ a = rankTwoDatum 1 (3 / 4) ∨
@@ -162,7 +176,7 @@ theorem mem_rankTwoMembers_iff {a : NumericalInput 2} :
 
 /-! ### Roots of unity -/
 
-/-- An integer root `c ∈ [-2, 2]` of `X ^ 2 - m ^ 2 X - m ^ 2` forces `m ≤ 1`. -/
+/-- An integer root $`c \in [-2, 2]` of $`X^2 - m^2 X - m^2` forces $`m \le 1`. -/
 private theorem le_one_of_int_root {c : ℤ} {m : ℕ} (hc : |c| ≤ 2)
     (h : c ^ 2 - (m : ℤ) ^ 2 * c - (m : ℤ) ^ 2 = 0) : m ≤ 1 := by
   have hm2 : (m : ℤ) ^ 2 ≤ 1 := by
@@ -171,9 +185,10 @@ private theorem le_one_of_int_root {c : ℤ} {m : ℕ} (hc : |c| ≤ 2)
     interval_cases c <;> omega
   nlinarith
 
-/-- **Exclusion of large fusion coefficients.** If `θ` is a root of unity and `t = θ + θ⁻¹` is a
-root of `X ^ 2 + m ^ 2 X - m ^ 2`, then `m ≤ 1`. The other root `-m ^ 2 - t` is a conjugate of `t`
-unless `t` is an integer, and every conjugate of `t` is real and lies in `[-2, 2]`. -/
+/-- *Exclusion of large fusion coefficients.* If {lean}`θ` is a root of unity and
+$`t = \theta + \theta^{-1}` is a root of $`X^2 + m^2 X - m^2`, then $`m \le 1`. The other root
+$`-m^2 - t` is a conjugate of $`t` unless $`t` is an integer, and every conjugate of $`t` is real
+and lies in $`[-2, 2]`. -/
 private theorem le_one_of_root_of_pow_eq_one {θ : ℂ} {N : ℕ} (hθ : θ ^ N = 1) (hN : N ≠ 0)
     {m : ℕ} (ht : (θ + θ⁻¹) ^ 2 + m ^ 2 * (θ + θ⁻¹) - m ^ 2 = 0) : m ≤ 1 := by
   set t := θ + θ⁻¹
@@ -225,10 +240,10 @@ private theorem le_one_of_root_of_pow_eq_one {θ : ℂ} {N : ℕ} (hθ : θ ^ N 
     have : (2 : ℝ) ≤ m := by exact_mod_cast (by omega : 2 ≤ m)
     nlinarith
 
-/-! ### The data `rankTwoDatum` -/
+/-! ### The data {forward}`rankTwoDatum` -/
 
-/-- The Verlinde coefficients of `S = !![1, x; x, -1]` for real `x ≠ 0`: the label `0` is a unit,
-`N₁₁⁰ = 1` and `N₁₁¹ = (x ^ 2 - 1) / x`. -/
+/-- The Verlinde coefficients of {forward_lean}`S = !![1, x; x, -1]` for real $`x \ne 0`: the label
+$`0` is a unit, $`N_{11}^0 = 1` and $`N_{11}^1 = (x^2 - 1) / x`. -/
 private theorem verlinde_rankTwo {x : ℝ} (hx : x ≠ 0) (i j k : Fin 2) :
     (!![1, (x : ℂ); x, -1]).verlinde 0 i j k =
       ![![![1, 0], ![0, 1]], ![![0, 1], ![1, ((x : ℂ) ^ 2 - 1) / x]]] i j k := by
@@ -238,8 +253,9 @@ private theorem verlinde_rankTwo {x : ℝ} (hx : x ≠ 0) (i j k : Fin 2) :
     simp [verlinde_def, dotProduct, Fin.sum_univ_two, ← sq, hD, hx'] <;> field_simp <;> ring
 
 
-/-- `rankTwoDatum x h` with a real `x ≠ 0` satisfies the core conditions for `N` when its twist
-`θ = exp (2πih)` is an `N`-th root of unity with `θ ^ 2 + (x ^ 2 - 1) θ + 1 = 0`. -/
+/-- {lean}`rankTwoDatum x h` with a real $`x \ne 0` satisfies the core conditions for {lean}`N` when
+its twist $`\theta = \exp(2\pi i h)` is an {lean}`N`-th root of unity with
+$`\theta^2 + (x^2 - 1) \theta + 1 = 0`. -/
 private theorem rankTwoDatum_coreConditions {x : ℝ} (hx : x ≠ 0) {h : ℝ} {N : ℕ}
     (hθN : (rankTwoDatum x h).twists 1 ^ N = 1)
     (hQ : (rankTwoDatum x h).twists 1 ^ 2 + ((x : ℂ) ^ 2 - 1) * (rankTwoDatum x h).twists 1 +
@@ -285,8 +301,9 @@ private theorem rankTwoDatum_coreConditions {x : ℝ} (hx : x ≠ 0) {h : ℝ} {
         · simp [pow_succ]
           linear_combination (-(θ + x ^ 2 + 1)) * hQ }
 
-/-- `rankTwoDatum x h` with a real `x ≠ 0` satisfies the three rank-two conditions when its twist
-`θ = exp (2πih)` is a root of unity with `θ + θ⁻¹ = -m x`, where `x ^ 2 - 1 = m x`. -/
+/-- {lean}`rankTwoDatum x h` with a real $`x \ne 0` satisfies the three rank-two conditions when its
+twist $`\theta = \exp(2\pi i h)` is a root of unity with $`\theta + \theta^{-1} = -m x`, where
+$`x^2 - 1 = m x`. -/
 private theorem rankTwoDatum_conditions {x : ℝ} (hx : x ≠ 0) {m : ℕ} (hm : x ^ 2 - 1 = m * x)
     {h : ℝ} {N : ℕ} (hN : 0 < N) (hθN : (rankTwoDatum x h).twists 1 ^ N = 1)
     (hθ : (rankTwoDatum x h).twists 1 + ((rankTwoDatum x h).twists 1)⁻¹ = -(m * x)) :
@@ -318,8 +335,8 @@ private theorem rankTwoDatum_conditions {x : ℝ} (hx : x ≠ 0) {m : ℕ} (hm :
 
 /-! ### The classification -/
 
-/-- Under the core conditions in rank two, `S = !![1, x; x, -1]` for a real dimension `x ≠ 0`, and
-the duality is trivial. -/
+/-- Under the core conditions in rank two, {forward_lean}`S = !![1, x; x, -1]` for a real dimension
+$`x \ne 0`, and the duality is trivial. -/
 private theorem exists_S_eq_and_dual_eq {a : NumericalInput 2} {N : ℕ} (ha : a.CoreConditions N) :
     ∃ x : ℝ, x ≠ 0 ∧ a.S = !![1, (x : ℂ); x, -1] ∧ a.dual = 1 := by
   set x := (a.S 0 1).re
@@ -351,9 +368,9 @@ private theorem exists_S_eq_and_dual_eq {a : NumericalInput 2} {N : ℕ} (ha : a
         simpa using ha.involutive_dual.injective (h.trans ha.dual_zero.symm)
       simpa [Fin.ext_iff] using (Fin.eq_one_of_ne_zero _ this)
 
-/-- Under the rank-two conditions, the input is `rankTwoDatum x h` for a real `x ≠ 0`, where the
-twist `θ = exp (2πih)` is nonzero with `θ + θ⁻¹ = -m x` and `x ^ 2 - 1 = m x` for a natural number
-`m ≤ 1`. -/
+/-- Under the rank-two conditions, the input is {forward_lean}`rankTwoDatum x h` for a real
+$`x \ne 0`, where the twist $`\theta = \exp(2\pi i h)` is nonzero with
+$`\theta + \theta^{-1} = -m x` and $`x^2 - 1 = m x` for a natural number $`m \le 1`. -/
 private theorem exists_eq_rankTwoDatum {a : NumericalInput 2} {N : ℕ} (hN : 0 < N)
     (ha : a.CoreConditions N) {n : Fin 2 → Fin 2 → Fin 2 → ℕ}
     (hn : ∀ i j k, a.S.verlinde 0 i j k = n i j k) (hb : a.SourceBalancing n) :
@@ -395,9 +412,9 @@ private theorem exists_eq_rankTwoDatum {a : NumericalInput 2} {N : ℕ} (hN : 0 
     · exact hh
   · simp [hdual]
 
-/-- If the twist `θ` of `a` has the same `θ + θ⁻¹` as that of `rankTwoDatum x h`, then under the
-conclusion of `exists_eq_rankTwoDatum` the input is `rankTwoDatum x h` or
-`rankTwoDatum x (1 - h)`. -/
+/-- If the twist $`\theta` of {lean}`a` has the same $`\theta + \theta^{-1}` as that of
+{lean}`rankTwoDatum x h`, then under the conclusion of {name}`exists_eq_rankTwoDatum` the input is
+{lean}`rankTwoDatum x h` or {lean}`rankTwoDatum x (1 - h)`. -/
 private theorem eq_rankTwoDatum_or {a : NumericalInput 2} {x : ℝ} {c : ℂ} {h : ℝ}
     (heq : ∀ h : ℝ, a.twists 1 = (rankTwoDatum x h).twists 1 → a = rankTwoDatum x h)
     (hθ0 : a.twists 1 ≠ 0) (ht : a.twists 1 + (a.twists 1)⁻¹ = c)
@@ -412,7 +429,8 @@ private theorem eq_rankTwoDatum_or {a : NumericalInput 2} {x : ℝ} {c : ℂ} {h
 
 /-! ### The eight twists -/
 
-/-- The twist `θ = i` of `1/4` has `θ + θ⁻¹ = 0`, written as `-(0 * x)`. -/
+/-- The twist $`\theta = i` of $`1/4` has $`\theta + \theta^{-1} = 0`, written as $`-(0 \cdot x)`.
+-/
 private theorem twists_one_fourth_add_inv (d : ℂ) (x : ℝ) :
     (rankTwoDatum d (1 / 4)).twists 1 + ((rankTwoDatum d (1 / 4)).twists 1)⁻¹ =
       -(((0 : ℕ) : ℂ) * x) := by
@@ -420,7 +438,8 @@ private theorem twists_one_fourth_add_inv (d : ℂ) (x : ℝ) :
     Real.cos_pi_div_two]
   simp
 
-/-- The twist `θ` of `2/5` has `θ + θ⁻¹ = 2 cos (4π/5) = -φ`, for the golden ratio `φ`. -/
+/-- The twist $`\theta` of $`2/5` has $`\theta + \theta^{-1} = 2 \cos (4\pi/5) = -\varphi`, for the
+golden ratio $`\varphi`. -/
 private theorem twists_two_fifths_add_inv (d : ℂ) :
     (rankTwoDatum d (2 / 5)).twists 1 + ((rankTwoDatum d (2 / 5)).twists 1)⁻¹ =
       -(((1 : ℕ) : ℂ) * Real.goldenRatio) := by
@@ -428,8 +447,8 @@ private theorem twists_two_fifths_add_inv (d : ℂ) :
     Nat.cast_one, one_mul]
   exact_mod_cast two_mul_cos_four_pi_div_five_eq_neg_goldenRatio
 
-/-- The twist `θ` of `1/5` has `θ + θ⁻¹ = 2 cos (2π/5) = -ψ`, for the conjugate `ψ` of the golden
-ratio. -/
+/-- The twist $`\theta` of $`1/5` has $`\theta + \theta^{-1} = 2 \cos (2\pi/5) = -\psi`, for the
+conjugate $`\psi` of the golden ratio. -/
 private theorem twists_one_fifth_add_inv (d : ℂ) :
     (rankTwoDatum d (1 / 5)).twists 1 + ((rankTwoDatum d (1 / 5)).twists 1)⁻¹ =
       -(((1 : ℕ) : ℂ) * Real.goldenConj) := by
@@ -513,10 +532,10 @@ private theorem mem_of_conditions {a : NumericalInput 2} {N : ℕ} (hN : 0 < N)
     · rcases eq_rankTwoDatum_or heq hθ0 ht (twists_one_fifth_add_inv _) with rfl | rfl <;>
         norm_num
 
-/-- **Rank-two classification.** A rank-two numerical input is one of the eight data of
-`rankTwoMembers` if and only if it satisfies the core conditions for some `N > 0` (so that the
-twists are `N`-th roots of unity), its Verlinde coefficients are natural numbers `n`, and it
-satisfies the inverse-twist balancing identity for `n`. -/
+/-- *Rank-two classification.* A rank-two numerical input is one of the eight data of
+{name}`rankTwoMembers` if and only if it satisfies the core conditions for some $`N > 0` (so that
+the twists are $`N`-th roots of unity), its Verlinde coefficients are natural numbers $`n`, and it
+satisfies the inverse-twist balancing identity for $`n`. -/
 theorem mem_rankTwoMembers_iff_exists_coreConditions (a : NumericalInput 2) :
     a ∈ rankTwoMembers ↔ (∃ N, 0 < N ∧ a.CoreConditions N) ∧
       ∃ n : Fin 2 → Fin 2 → Fin 2 → ℕ,

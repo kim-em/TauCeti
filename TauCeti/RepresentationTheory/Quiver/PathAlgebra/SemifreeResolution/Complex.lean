@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
+set_option doc.verso true
+
 /-!
 # The small path-algebra resolution as a sequence of complexes
 
@@ -25,8 +27,8 @@ cofibrancy, or Hochschild comparison is asserted here.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   for the small resolution in the Hochschild calculation.
 -/
 

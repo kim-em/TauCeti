@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Relative.Tensor
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
 
+set_option doc.verso true
+
 /-
 Adapted from stages 09 and 12 of the unpublished DGAInfinity-11.1-remaining-milestones
 formalisation by The Tau Ceti contributors.

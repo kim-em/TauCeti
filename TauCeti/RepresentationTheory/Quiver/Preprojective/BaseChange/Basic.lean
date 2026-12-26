@@ -7,30 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.BaseChange
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for additive preprojective algebras
 
 The additive preprojective algebra is defined over a commutative ring, but its presentation has
 integer coefficients: the doubled paths are unchanged and only the coefficients are transported.
-Consequently a ring homomorphism `f : k →+* l` gives a canonical coefficient map
+Consequently a ring homomorphism $`f` from $`k` to $`l` gives a canonical coefficient map
 
-```text
+```
 Π_k(Q) → Π_l(Q).
 ```
 
-This is the presentation-level base-change map.  It is deliberately a semilinear `RingHom`: its
-restriction to scalars is `f`, while the target is naturally an `l`-algebra.  The quotient map is
-characterized on every basis path, so the construction does not silently identify `Π_l(Q)` with a
+This is the presentation-level base-change map. It is deliberately a semilinear {name}`RingHom`: its
+restriction to scalars is $`f`, while the target is naturally an $`l`-algebra. The quotient map is
+characterized on every basis path, so the construction does not silently identify $`\Pi_l(Q)` with a
 tensor product. The tensor-product identification is constructed in
-`Preprojective.BaseChange.TensorProduct`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.TensorProduct`.
 
 The relation is preserved because the global preprojective relator is a sum of differences of
-paths with coefficients `1` and `-1`. The same argument works for loops and parallel arrows,
-which are retained by `Quiver.Symmetrify`.
+paths with coefficients $`1` and $`-1`. The same argument works for loops and parallel arrows,
+which are retained by {name}`Quiver.Symmetrify`.
 
 The conventions follow the presentation and later-factor-first multiplication fixed in
-`Preprojective.Basic`.
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Basic`.
 
 ## References
 
@@ -71,9 +74,9 @@ private noncomputable def preprojectiveBaseChangeAlgHom (f : k →+* l) :
 
 /-- The coefficient base-change map on an additive preprojective algebra.
 
-The map leaves every doubled path unchanged and applies `f` to its coefficients.  It is exposed
-as a `RingHom` because the scalar rings on the two quotient algebras differ; its semilinearity is
-recorded by `RingHom.preprojectiveBaseChange_algebraMap`. -/
+The map leaves every doubled path unchanged and applies {lean}`f` to its coefficients. It is exposed
+as a {name}`RingHom` because the scalar rings on the two quotient algebras differ; its semilinearity
+is recorded by {forward}`RingHom.preprojectiveBaseChange_algebraMap`. -/
 noncomputable def preprojectiveBaseChange (f : k →+* l) :
     preprojectiveAlgebra k Q →+* preprojectiveAlgebra l Q := by
   let _ : Algebra k (preprojectiveAlgebra l Q) :=

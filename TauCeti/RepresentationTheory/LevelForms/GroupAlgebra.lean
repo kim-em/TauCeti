@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 public import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentCoefficients
 
+set_option doc.verso true
+
 /-!
 # Scaled group-algebra actions on lifts of level forms
 
@@ -18,10 +20,13 @@ come from a central idempotent and the representatives preserve the local integr
 condition, the scaled action preserves integrality of the lifted form.
 
 The value formula and integrality preservation correspond to
-`New.Data.lowerChain_goodProjTranslate_apply` and `New.Data.goodProjTranslate_mem_integralForms` in
-[lsernau/grh-lean, `New/UpperBound/Size/ArchimedeanSize.lean`][source].
+[New.Data.lowerChain\_goodProjTranslate\_apply][source-480] and
+[New.Data.goodProjTranslate\_mem\_integralForms][source-497] in
+[lsernau/grh-lean, New/UpperBound/Size/ArchimedeanSize.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
+[source-480]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L480
+[source-497]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L497
 -/
 
 public section
@@ -30,9 +35,9 @@ open TauCeti
 
 namespace Representation
 
-/-- If a lift intertwines `ρ` with right translations by `γ`, then the group-order-scaled
-operator acts on its values by the sum of right translates with scaled coefficients. The
-representatives `γ` need not form a homomorphism. -/
+/-- If a lift intertwines {lean}`ρ` with right translations by {lean}`γ`, then the
+group-order-scaled operator acts on its values by the sum of right translates with scaled
+coefficients. The representatives {lean}`γ` need not form a homomorphism. -/
 theorem lift_card_nsmul_asAlgebraHom_apply {k H G V M : Type*} [CommSemiring k]
     [Monoid H] [Fintype H] [Mul G] [AddCommMonoid V] [Module k V] [AddCommMonoid M] [Module k M]
     (ρ : Representation k H V) (F : V →ₗ[k] G → M) {γ : H → G}
@@ -46,7 +51,7 @@ theorem lift_card_nsmul_asAlgebraHom_apply {k H G V M : Type*} [CommSemiring k]
   exact Finset.sum_congr rfl fun t _ ↦ by rw [← mul_apply_eq_comp, ← map_mul, hF]
 
 /-- Scaling a central idempotent by the group order preserves integrality of the lifted
-form. At each point `g`, the submodule `Λ g` is the local integrality condition; right
+form. At each point {lean}`g`, the submodule {lean}`Λ g` is the local integrality condition; right
 translation by the chosen representatives must carry integral values back into it. -/
 theorem lift_card_nsmul_asAlgebraHom_apply_mem {H G V M : Type*} [Group H] [Fintype H] [Mul G]
     [AddCommMonoid V] [Module ℂ V] [AddCommMonoid M] [Module ℂ M]

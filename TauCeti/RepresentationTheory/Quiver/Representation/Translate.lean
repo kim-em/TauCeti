@@ -8,18 +8,21 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # The Auslander–Reiten translate of a quiver representation
 
-For a quiver with finitely many paths, `arTranslate k Q M hM` is the representation corresponding
-to the translate `ModuleCat.arTranslate` of the path-algebra module of `M`, that is, to `D Tr` of
-a chosen finite minimal projective presentation of that module.
-It is pointwise finite-dimensional, independent of the minimal presentation up to isomorphism,
-and zero exactly when `M` is projective. For indecomposable `M`, it is indecomposable exactly
-when `M` is non-projective, and every nonzero value is non-injective. These properties allow
-the translate to act on isomorphism classes of indecomposables and provide the endpoints of
-almost-split sequences. On non-projective indecomposables, it detects isomorphism classes.
-AR duality and the inverse correspondence are separate results.
+For a quiver with finitely many paths, {forward}`Quiver.Representation.arTranslate` applied to $`k`,
+$`Q`, $`M` and $`hM` is the representation corresponding to the translate
+{name}`ModuleCat.arTranslate` of the path-algebra module of $`M`, that is, to $`D \operatorname{Tr}`
+of a chosen finite minimal projective presentation of that module. It is pointwise
+finite-dimensional, independent of the minimal presentation up to isomorphism, and zero exactly when
+$`M` is projective. For indecomposable $`M`, it is indecomposable exactly when $`M` is
+non-projective, and every nonzero value is non-injective. These properties allow the translate to
+act on isomorphism classes of indecomposables and provide the endpoints of almost-split sequences.
+On non-projective indecomposables, it detects isomorphism classes. AR duality and the inverse
+correspondence are separate results.
 
 The field is arbitrary. Vertex and arrow universes are independent of the field universe.
 The vertex spaces lie in a universe containing the field and the path algebra, as do the
@@ -27,7 +30,7 @@ transpose and its linear dual.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -50,8 +53,9 @@ local notation "kQ" => pathAlgebra k Q
 local notation "E" => quiverRepEquivalence k Q
 local notation "F" => quiverRepFunctor k Q
 
-/-- The Auslander–Reiten translate `τ M = D Tr M` of a pointwise finite-dimensional
-representation: the translate of its path-algebra module, read back as a representation. -/
+/-- The Auslander–Reiten translate $`\tau M = D \operatorname{Tr} M` of a pointwise
+finite-dimensional representation: the translate of its path-algebra module, read back as a
+representation. -/
 noncomputable def arTranslate (M : QuiverRep.{u, v, w, max u v w t} k Q)
     (hM : IsFinDim k Q M) : QuiverRep.{u, v, w, max u v w t} k Q :=
   have := module_finite_pathAlgebra_quiverRepEquivalenceFunctorObj_of_isFinDim k Q M hM
@@ -67,7 +71,7 @@ theorem arTranslate_eq_quiverRepFunctor_obj (M : QuiverRep.{u, v, w, max u v w t
   (rfl)
 
 /-- Any finite minimal projective presentation computes the same translate up to isomorphism.
-This characterizes `arTranslate` without referring to its chosen presentation. -/
+This characterizes {name}`arTranslate` without referring to its chosen presentation. -/
 theorem nonempty_iso_arTranslate (M : QuiverRep.{u, v, w, max u v w t} k Q)
     (hM : IsFinDim k Q M)
     (P : FiniteProjectivePresentation ((E).functor.obj M))

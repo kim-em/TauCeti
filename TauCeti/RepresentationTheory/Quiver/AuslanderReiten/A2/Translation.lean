@@ -8,19 +8,24 @@ module
 public import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.A2.Basic
 public import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Translation
 import TauCeti.RepresentationTheory.Quiver.Kronecker.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Auslander–Reiten translation of `A₂`
+# The Auslander–Reiten translation of $`A_2`
 
-In the coordinates `S₁`, `S₂`, `P₁` of `a2VertexEquiv`, the partial translation sends
-vertex `0` to vertex `1` and is undefined at vertices `1` and `2`. Together with the
-arrow computation in `A2.Basic`, this describes the three-vertex mesh `S₂ → P₁ → S₁`
-with `τ S₁ = S₂`, over every field. The translation is the existing construction by
-minimal projective presentations and scalar duality, computed on actual isomorphism classes.
+In the coordinates $`S_1`, $`S_2`, $`P_1` of
+{forward_lean (ns := TauCeti.IrreducibleMorphismQuiver)}`a2VertexEquiv`, the partial translation
+sends vertex $`0` to vertex $`1` and is undefined at vertices $`1` and $`2`. Together with the arrow
+computation in {module}`TauCeti.RepresentationTheory.Quiver.AuslanderReiten.A2.Basic`, this
+describes the three-vertex mesh $`S_2 \to P_1 \to S_1` with $`\tau S_1 = S_2`, over every field. The
+translation is the existing construction by minimal projective presentations and scalar duality,
+computed on actual isomorphism classes.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras* (1995), IV.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_ (1995), IV.1.
 -/
 
 public section
@@ -33,8 +38,8 @@ universe u
 
 variable (k : Type u) [Field k] (A : Type) [Unique A]
 
-/-- The complete partial translation of the one-arrow quiver: `τ[S₁] = [S₂]`, while
-translation is undefined at the projective vertices `[S₂]` and `[P₁]`. -/
+/-- The complete partial translation of the one-arrow quiver: $`\tau[S_1] = [S_2]`, while
+translation is undefined at the projective vertices $`[S_2]` and $`[P_1]`. -/
 @[simp↓]
 theorem translate_a2VertexEquiv (i : Fin 3) :
     (arTranslation.{u, 0, 0, u} k (Quiver.Kronecker A)).translate (a2VertexEquiv k A i) =

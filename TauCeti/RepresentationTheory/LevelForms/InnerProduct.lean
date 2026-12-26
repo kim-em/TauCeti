@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.LevelForms.ClassSum
 public import TauCeti.RepresentationTheory.LevelForms.L2
 
+set_option doc.verso true
+
 /-!
 # The unweighted inner product of level forms
 
-Evaluation at one representative per double coset identifies level forms with the finite `ℓ²`
-product of their stabilizer-invariant coefficient spaces. At a free level with unitary coefficient
-action the induced inner product is the class sum, with no stabilizer denominators. This is the
-free-level case of the pairing in B. Gross, *Algebraic modular forms*, Israel J. Math. 113
-(1999), §§4–6.
+Evaluation at one representative per double coset identifies level forms with the finite
+$`\mathcal{l}^2` product of their stabilizer-invariant coefficient spaces. At a free level with
+unitary coefficient action the induced inner product is the class sum, with no stabilizer
+denominators. This is the free-level case of the pairing in B. Gross, _Algebraic modular forms_,
+Israel J. Math. 113 (1999), §§4–6.
 -/
 
 public section
@@ -34,16 +36,16 @@ variable (c : DoubleCoset.Quotient (Γ : Set G) J → G)
   (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
 
 /-- The inner product obtained by summing the coefficient inner products at the chosen
-representatives, without stabilizer weights. Use `InnerProductSpace.Core.toNormedAddCommGroup`
-and `InnerProductSpace.ofCore` to install the associated norm and inner product locally. -/
+representatives, without stabilizer weights. Use {name}`InnerProductSpace.Core.toNormedAddCommGroup`
+and {name}`InnerProductSpace.ofCore` to install the associated norm and inner product locally. -/
 @[instance_reducible]
 noncomputable def levelFormsInnerProductCore : InnerProductSpace.Core 𝕜 (ρ.levelForms Γ) := by
   let e := ρ.levelFormsEquivL2 Γ c hc
   exact @InnerProductSpace.toCore 𝕜 _ _ (NormedAddCommGroup.induced _ _ e.toLinearMap e.injective)
     (InnerProductSpace.induced e.toLinearMap)
 
-/-- For the norm from `levelFormsInnerProductCore`, evaluation is a linear isometric
-equivalence onto the `ℓ²` product of the stabilizer-invariant coefficient spaces. -/
+/-- For the norm from {name}`levelFormsInnerProductCore`, evaluation is a linear isometric
+equivalence onto the $`\mathcal{l}^2` product of the stabilizer-invariant coefficient spaces. -/
 noncomputable def levelFormsLinearIsometryEquivPiLp :
     letI := (ρ.levelFormsInnerProductCore Γ c hc).toNormedAddCommGroup
     ρ.levelForms Γ ≃ₗᵢ[𝕜] ρ.levelFormsL2 Γ c := by
@@ -60,7 +62,7 @@ noncomputable def levelFormsLinearIsometryEquivPiLp :
   let := InnerProductSpace.ofCore (ρ.levelFormsInnerProductCore Γ c hc).toCore
   rw [levelFormsLinearIsometryEquivPiLp, LinearEquiv.isometryOfInner_toLinearEquiv]
 
-/-- The `q`th coordinate of the isometric model is the value at the chosen representative. -/
+/-- The {lean}`q`th coordinate of the isometric model is the value at the chosen representative. -/
 @[simp] theorem coe_levelFormsLinearIsometryEquivPiLp_apply (f : ρ.levelForms Γ)
     (q : DoubleCoset.Quotient (Γ : Set G) J) :
     letI := (ρ.levelFormsInnerProductCore Γ c hc).toNormedAddCommGroup
@@ -68,8 +70,8 @@ noncomputable def levelFormsLinearIsometryEquivPiLp :
   simp only [← LinearIsometryEquiv.coe_toLinearEquiv,
     levelFormsLinearIsometryEquivPiLp_toLinearEquiv, coe_levelFormsEquivL2_apply]
 
-/-- The level form reconstructed from an `ℓ²` tuple takes the prescribed value at each chosen
-representative. -/
+/-- The level form reconstructed from an $`\mathcal{l}^2` tuple takes the prescribed value at each
+chosen representative. -/
 @[simp] theorem levelFormsLinearIsometryEquivPiLp_symm_apply_rep
     (z : ρ.levelFormsL2 Γ c) (q : DoubleCoset.Quotient (Γ : Set G) J) :
     letI := (ρ.levelFormsInnerProductCore Γ c hc).toNormedAddCommGroup

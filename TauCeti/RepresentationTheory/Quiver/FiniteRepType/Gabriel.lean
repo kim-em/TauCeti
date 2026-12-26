@@ -7,49 +7,52 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Cycle
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gabriel equivalences
 
-**Gabriel's theorem** says that a finite connected quiver has only finitely many isomorphism classes
+*Gabriel's theorem* says that a finite connected quiver has only finitely many isomorphism classes
 of finite-dimensional indecomposable representations exactly when its underlying graph is a
-Dynkin diagram of type `A`, `D` or `E`, equivalently exactly when its Tits form is positive
+Dynkin diagram of type $`A`, $`D` or $`E`, equivalently exactly when its Tits form is positive
 definite. This file proves both forms of the dichotomy for every finite connected quiver:
 
-* `TauCeti.isFiniteRepType_iff_titsForm_posDef`: finite representation type is equivalent to
-  positive definiteness of the Tits form;
-* `TauCeti.isFiniteRepType_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`: finite
-  representation type is equivalent to the quiver having no loop, at most one arrow between any
-  two vertices, counting both directions, and an underlying graph isomorphic to the diagram of a
-  valid Dynkin type of type `A`, `D` or `E`.
+* {forward}`TauCeti.isFiniteRepType_iff_titsForm_posDef`: finite representation type is equivalent
+  to positive definiteness of the Tits form;
+* {forward}`TauCeti.isFiniteRepType_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`:
+  finite representation type is equivalent to the quiver having no loop, at most one arrow between
+  any two vertices, counting both directions, and an underlying graph isomorphic to the diagram of a
+  valid Dynkin type of type $`A`, $`D` or $`E`.
 
-The two halves of the first form are `TauCeti.isFiniteRepType_of_titsForm_posDef`, where finiteness
-comes from the dimension vectors of indecomposables being positive roots, and
-`TauCeti.IsFiniteRepType.posDef_titsForm_of_connected`, where the extended Dynkin quivers inside a
-quiver that is not of Dynkin type supply infinitely many indecomposables. The second form is the
-first combined with the purely combinatorial
-`TauCeti.titsForm_posDef_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`: the Tits form
-of a quiver with at most one arrow between any two vertices is half the form of the matrix
-`2I - A` of its underlying graph, and that matrix is positive definite for a connected graph
+The two halves of the first form are {name}`TauCeti.isFiniteRepType_of_titsForm_posDef`, where
+finiteness comes from the dimension vectors of indecomposables being positive roots, and
+{name}`TauCeti.IsFiniteRepType.posDef_titsForm_of_connected`, where the extended Dynkin quivers
+inside a quiver that is not of Dynkin type supply infinitely many indecomposables. The second form
+is the first combined with the purely combinatorial
+{forward}`TauCeti.titsForm_posDef_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`: the
+Tits form of a quiver with at most one arrow between any two vertices is half the form of the matrix
+$`2I - A` of its underlying graph, and that matrix is positive definite for a connected graph
 exactly when the graph is a simply-laced Dynkin diagram
-(`SimpleGraph.posDef_graphCartanMatrix_iff`).
+({name}`SimpleGraph.posDef_graphCartanMatrix_iff`).
 
 ## Main results
 
-* `TauCeti.titsForm_posDef_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`: the Tits
-  form of a finite connected quiver is positive definite exactly when the quiver is a simply-laced
-  Dynkin diagram, oriented.
-* `TauCeti.isFiniteRepType_iff_titsForm_posDef`: the Tits form version of **Gabriel's theorem**
-  for finite connected quivers.
-* `TauCeti.isFiniteRepType_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`:
-  the Dynkin diagram version of **Gabriel's theorem** for finite connected quivers.
+* {forward}`TauCeti.titsForm_posDef_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`: the
+  Tits form of a finite connected quiver is positive definite exactly when the quiver is a
+  simply-laced Dynkin diagram, oriented.
+* {forward}`TauCeti.isFiniteRepType_iff_titsForm_posDef`: the Tits form version of *Gabriel's
+  theorem* for finite connected quivers.
+* {forward}`TauCeti.isFiniteRepType_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso`:
+  the Dynkin diagram version of *Gabriel's theorem* for finite connected quivers.
 
 ## Implementation notes
 
 Finite representation type is stated for representations with vertex spaces in the universe of the
 base field, the universe in which the infinite families of indecomposables over the extended
 Dynkin quivers are built. The finiteness proved from a positive definite Tits form holds for vertex
-spaces in a larger universe and descends (`TauCeti.IsFiniteRepType.of_ulift`).
+spaces in a larger universe and descends ({name}`TauCeti.IsFiniteRepType.of_ulift`).
 
 The obstructions include loops, parallel arrows, opposite arrows and cycles of length at least
 three. Opposite arrows require a separate representation-theoretic argument because the
@@ -57,9 +60,9 @@ underlying simple graph records an oriented two-cycle as a single edge.
 
 ## References
 
-* P. Gabriel, *Unzerlegbare Darstellungen I*, Manuscripta Math. **6** (1972), 71--103.
-* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
-  Russian Math. Surveys **28** (1973), 17--32.
+* P. Gabriel, _Unzerlegbare Darstellungen I_, Manuscripta Math. *6* (1972), 71--103.
+* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
+  Russian Math. Surveys *28* (1973), 17--32.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
 -/
@@ -74,10 +77,10 @@ universe u v w
 
 variable {Q : Type v} [_root_.Quiver.{w} Q] [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
 
-/-- **The Tits form of a connected quiver is positive definite exactly when the quiver is an
-oriented simply-laced Dynkin diagram**: when it has no loop, at most one arrow between any two
+/-- *The Tits form of a connected quiver is positive definite exactly when the quiver is an
+oriented simply-laced Dynkin diagram*: when it has no loop, at most one arrow between any two
 vertices, counting both directions, and an underlying graph isomorphic to the diagram of a valid
-Dynkin type of type `A`, `D` or `E`. -/
+Dynkin type of type $`A`, $`D` or $`E`. -/
 theorem titsForm_posDef_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso
     (hconn : (underlyingGraph Q).Connected) :
     (titsForm Q).PosDef ↔
@@ -94,7 +97,7 @@ theorem titsForm_posDef_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_i
 
 variable {k : Type u} [Field k]
 
-/-- **Gabriel's theorem, Tits form version.** A finite connected quiver has finite
+/-- *Gabriel's theorem, Tits form version.* A finite connected quiver has finite
 representation type exactly when its Tits form is positive definite. -/
 theorem isFiniteRepType_iff_titsForm_posDef
     (hconn : (underlyingGraph Q).Connected) :
@@ -104,10 +107,10 @@ theorem isFiniteRepType_iff_titsForm_posDef
       (isFiniteRepType_of_titsForm_posDef.{u, v, w, u} hpd)⟩
 
 omit [Fintype Q] in
-/-- **Gabriel's theorem.** A finite connected quiver has finite
+/-- *Gabriel's theorem.* A finite connected quiver has finite
 representation type exactly when it is an oriented simply-laced Dynkin diagram: when it has no
 loop, at most one arrow between any two vertices, counting both directions, and an underlying
-graph isomorphic to the diagram of a valid Dynkin type of type `A`, `D` or `E`. -/
+graph isomorphic to the diagram of a valid Dynkin type of type $`A`, $`D` or $`E`. -/
 theorem isFiniteRepType_iff_card_hom_add_card_hom_le_one_and_exists_dynkinType_iso [Finite Q]
     (hconn : (underlyingGraph Q).Connected) :
     IsFiniteRepType.{u, v, w, u} k Q ↔

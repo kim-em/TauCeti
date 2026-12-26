@@ -12,12 +12,14 @@ import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import TauCeti.GroupTheory.GroupExtension.Character.Duality
 
+set_option doc.verso true
+
 /-!
 # Finite stem extensions with bijective character transgression
 
 For a finite group over an algebraically closed field of arbitrary characteristic, construct a
 finite central extension whose kernel lies in the commutator subgroup and whose character
-transgression is bijective onto `H²(G, kˣ)`. Thus the character dual of the kernel is exactly
+transgression is bijective onto $`H^2(G, k^x)`. Thus the character dual of the kernel is exactly
 second cohomology, with no surplus kernel characters invisible to projective representations.
 
 Decompose second cohomology into finite cyclic summands. Represent each cyclic generator
@@ -33,13 +35,13 @@ even when the characteristic divides the order of the original group.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 * Mathlib's finite abelian structure theorem:
-  `AddCommGroup.equiv_directSum_zmod_of_finite'`.
+  {name}`AddCommGroup.equiv_directSum_zmod_of_finite'`.
 * The torsion representative theorem:
-  `TauCeti.FactorSet.nsmul_eq_zero_iff_exists_factorSet_pow_eq_one`.
+  {name}`TauCeti.FactorSet.nsmul_eq_zero_iff_exists_factorSet_pow_eq_one`.
 * The stem criterion:
-  `TauCeti.FactorSet.characterTransgression_injective_iff_range_inl_le_commutator_of_isRootableBy`.
+  {name}`TauCeti.FactorSet.characterTransgression_injective_iff_range_inl_le_commutator_of_isRootableBy`.
 -/
 
 public section
@@ -54,7 +56,7 @@ variable (k G : Type) [Field k] [IsAlgClosed k] [Group G] [Finite G]
 
 /-- Every finite group over an algebraically closed field has a finite
 central stem extension with bijective character transgression. In particular, the character
-dual of its kernel is `H²(G, kˣ)`. -/
+dual of its kernel is $`H^2(G, k^x)`. -/
 theorem exists_finite_stem_factorSet_bijective_characterTransgression :
     ∃ (M : Type) (_ : CommGroup M) (_ : Finite M) (α : FactorSet G M),
       (FactorSet.rightHom α).ker ≤ Subgroup.center α.Extension ∧

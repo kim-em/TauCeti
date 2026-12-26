@@ -8,25 +8,27 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm
 import TauCeti.RepresentationTheory.Quiver.Representation.AsModule
 
-/-!
-# Independence of type-`A` preprojective valley words
+set_option doc.verso true
 
-The bounded valley words in each corner of the signless preprojective algebra of `Aₙ`
+/-!
+# Independence of type-$`A` preprojective valley words
+
+The bounded valley words in each corner of the signless preprojective algebra of $`A_n`
 form a basis, whose cardinality gives the dimension of the corner. A rectangular representation
-detects these words: starting at vertex `a`, descents increment the first coordinate and ascents
+detects these words: starting at vertex $`a`, descents increment the first coordinate and ascents
 increment the second. The rectangle has
-`a + 1` rows and `n - a` columns. A descent carries the sign `(-1)^r`, where `r` is the
+$`a + 1` rows and $`n - a` columns. A descent carries the sign $`(-1)^r`, where $`r` is the
 column, so the two backtracks cancel, including in characteristic two.
 
 These corner bases supply the coordinates needed for the Frobenius pairing and projective
-socles of the type-`A` preprojective algebra. Multiplication uses later-factor-first order.
+socles of the type-$`A` preprojective algebra. Multiplication uses later-factor-first order.
 
 ## References
 
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius
   property and projective modules.
 * The valley words and their spanning theorem are those of
-  `TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm`.
+  {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm`.
 -/
 
 public section
@@ -92,8 +94,9 @@ private noncomputable def gridRep (a : Fin (DynkinType.A n).rank) : QuiverRep k 
     map := fun {i j} _ => ModuleCat.ofHom (gridStep k a
       ((vertexEquiv AG).symm i).val ((vertexEquiv AG).symm j).val) }
 
-/-- `Paths.lift` assigns `ModuleCat.of k (Grid k)` to every vertex. Thus its underlying
-`QuiverRep.vertexSpace` reduces to `Grid k`; this equivalence records that identification. -/
+/-- {name}`Paths.lift` assigns {lean}`ModuleCat.of k (Grid k)` to every vertex. Thus its underlying
+{name}`QuiverRep.vertexSpace` reduces to {lean}`Grid k`; this equivalence records that
+identification. -/
 private noncomputable def gridVertexEquiv (a : Fin (DynkinType.A n).rank) (i : Q) :
     Grid k ≃ₗ[k] QuiverRep.vertexSpace k Q (gridRep k a) i :=
   LinearEquiv.refl k _
@@ -285,7 +288,7 @@ private theorem gridDetect_valley (a b : Fin (DynkinType.A n).rank) (m : ℕ)
   rw [gridAction_bounded_valley k a b m hm]
   simp only [gridVector, DirectSum.component.lof_self, LinearEquiv.symm_apply_apply]
 
-/-- The bounded valley classes in a type-`A` corner are linearly independent over every field.
+/-- The bounded valley classes in a type-$`A` corner are linearly independent over every field.
 Together with the corner spanning theorem, this gives the complete corner normal form. -/
 theorem linearIndependent_signlessPreprojectiveAValley_Icc (a b : Fin (DynkinType.A n).rank) :
     LinearIndependent k (fun m : ↥(Finset.Icc (a.val + b.val + 1 - n) (min a.val b.val)) =>
@@ -304,8 +307,8 @@ theorem linearIndependent_signlessPreprojectiveAValley_Icc (a b : Fin (DynkinTyp
   simpa only [Function.comp_def, gridDetect_valley k a b _ (Subtype.property _)] using
     (Finsupp.linearIndependent_single_one (R := k) (ι := ℕ × ℕ)).comp _ hinj
 
-/-- The basis of `e_b Π e_a` consisting of the valleys with
-`a + b + 1 - n ≤ m ≤ min a b`. The lower bound uses natural-number subtraction. -/
+/-- The basis of $`e_b \Pi e_a` consisting of the valleys with
+$`a + b + 1 - n \le m \le \min a b`. The lower bound uses natural-number subtraction. -/
 noncomputable def signlessPreprojectiveACornerBasis (a b : Fin (DynkinType.A n).rank) :
     Module.Basis ↥(Finset.Icc (a.val + b.val + 1 - n) (min a.val b.val)) k
       (cornerSubmodule k (π (vertexIdempotent k (vertex AG b)))
@@ -325,7 +328,7 @@ theorem coe_signlessPreprojectiveACornerBasis_apply (a b : Fin (DynkinType.A n).
   rw [signlessPreprojectiveACornerBasis, Module.Basis.map_apply, Module.Basis.span_apply]
   rfl
 
-/-- The dimension of the type-`A` corner is the number of its bounded valleys. -/
+/-- The dimension of the type-$`A` corner is the number of its bounded valleys. -/
 @[simp]
 theorem finrank_cornerSubmodule_signlessPreprojective_A (a b : Fin (DynkinType.A n).rank) :
     Module.finrank k (cornerSubmodule k (π (vertexIdempotent k (vertex AG b)))

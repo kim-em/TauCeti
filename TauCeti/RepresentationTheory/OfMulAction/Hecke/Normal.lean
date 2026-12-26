@@ -7,40 +7,44 @@ module
 
 public import TauCeti.GroupTheory.QuotientGroup.Basic
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke algebra of a normal level is a group algebra
 
-Let `U` be a normal subgroup of a group `G` and `A` a commutative ring. Then `G` acts on the
-quotient group `Q = G ⧸ U` by left multiplication through `G → Q`, the point stabilizers are all
-equal to `U`, and `U` acts trivially on `Q`, so the stabilizer orbits are points
-(`TauCeti.FiniteStabilizerOrbits.of_normal`). An element `h` of the Hecke algebra
-of level `U`, `H(G, U; A) = Fun_G(Q × Q, A)` (`TauCeti.HeckeAlgebraLevel`), is determined by its
-first row: `h(x, y) = h(1, x⁻¹ y)` by invariance. The matrix product of two such functions is the
-convolution of their first rows, so `h ↦ ∑_q h(1, q) q` is an isomorphism of `A`-algebras
-`H(G, U; A) ≃ₐ[A] A[G ⧸ U]` (`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv`). It sends the
-basis element of the double coset `UgU = gU` to `g U`
-(`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv_indicator_orbit`).
+Let $`U` be a normal subgroup of a group $`G` and $`A` a commutative ring. Then $`G` acts on the
+quotient group $`Q = G / U` by left multiplication through $`G \to Q`, the point stabilizers are all
+equal to $`U`, and $`U` acts trivially on $`Q`, so the stabilizer orbits are points
+({name}`TauCeti.FiniteStabilizerOrbits.of_normal`). An element $`h` of the Hecke algebra of level
+$`U`, $`H(G, U; A) = \operatorname{Fun}_G(Q \times Q, A)` ({name}`TauCeti.HeckeAlgebraLevel`), is
+determined by its first row: $`h(x, y) = h(1, x^{-1} y)` by invariance. The matrix product of two
+such functions is the convolution of their first rows, so $`h \mapsto \sum_q h(1, q) q` is an
+isomorphism of $`A`-algebras $`H(G, U; A) \simeq_{A\text{-alg}} A[G / U]`
+({forward}`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv`). It sends the basis element of the
+double coset $`UgU = gU` to $`g U`
+({forward}`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv_indicator_orbit`).
 
 ## Main definitions
 
-* `TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv`: for `U` normal, the isomorphism
-  `H(G, U; A) ≃ₐ[A] A[G ⧸ U]`, `h ↦ ∑_q h(1, q) q`.
+* {forward}`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv`: for $`U` normal, the isomorphism
+  $`H(G, U; A) \simeq_{A\text{-alg}} A[G / U]`, $`h \mapsto \sum_q h(1, q) q`.
 
 ## Main results
 
-* `TauCeti.HeckeAlgebraLevel.apply_eq_apply_one_inv_mul`: `h(x, y) = h(1, x⁻¹ y)`.
-* `TauCeti.HeckeAlgebraLevel.coeff_toMonoidAlgebraAlgEquiv_apply`,
-  `TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv_symm_apply`: the isomorphism and its inverse
-  on coefficients.
-* `TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv_indicator_orbit`: the isomorphism sends the
-  indicator of the diagonal orbit of `(x, y)` to `x⁻¹ y`.
-* `TauCeti.HeckeAlgebraLevel.coe_rightAction_indicator_orbit`: the basis element of the double
-  coset `UgU = gU` acts on `V^U` by `ρ(g)⁻¹`.
+* {forward}`TauCeti.HeckeAlgebraLevel.apply_eq_apply_one_inv_mul`: $`h(x, y) = h(1, x^{-1} y)`.
+* {forward}`TauCeti.HeckeAlgebraLevel.coeff_toMonoidAlgebraAlgEquiv_apply`,
+  {forward}`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv_symm_apply`: the isomorphism and its
+  inverse on coefficients.
+* {forward}`TauCeti.HeckeAlgebraLevel.toMonoidAlgebraAlgEquiv_indicator_orbit`: the isomorphism
+  sends the indicator of the diagonal orbit of $`(x, y)` to $`x^{-1} y`.
+* {forward}`TauCeti.HeckeAlgebraLevel.coe_rightAction_indicator_orbit`: the basis element of the
+  double coset $`UgU = gU` acts on $`V^U` by $`\rho(g)^{-1}`.
 
 ## References
 
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10).
 -/
 
@@ -56,15 +60,15 @@ namespace HeckeAlgebraLevel
 variable {G : Type*} [Group G] {U : Subgroup G} [U.Normal] {A : Type*} [CommRing A]
 
 /-- An element of the Hecke algebra of a normal level is determined by its first row:
-`h(x, y) = h(1, x⁻¹ y)`. -/
+$`h(x, y) = h(1, x^{-1} y)`. -/
 theorem apply_eq_apply_one_inv_mul (h : HeckeAlgebraLevel G U A) (x y : G ⧸ U) :
     (h : (G ⧸ U) × (G ⧸ U) → A) (x, y) = (h : (G ⧸ U) × (G ⧸ U) → A) (1, x⁻¹ * y) := by
   obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective x
   rw [← PermutationHecke.apply_smul h a⁻¹, QuotientGroup.smul_eq_mk_mul,
     QuotientGroup.smul_eq_mk_mul, QuotientGroup.mk_inv, inv_mul_cancel]
 
-/-- A finitely supported function `f` on `G ⧸ U` gives the element `(x, y) ↦ f(x⁻¹ y)` of the Hecke
-algebra of level `U`. -/
+/-- A finitely supported function {lean}`f` on $`G / U` gives the element
+$`(x, y) \mapsto f(x^{-1} y)` of the Hecke algebra of level {lean}`U`. -/
 private theorem ofMonoidAlgebra_mem (f : MonoidAlgebra A (G ⧸ U)) :
     (fun p : (G ⧸ U) × (G ⧸ U) ↦ f.coeff (p.1⁻¹ * p.2)) ∈ permutationHeckeModule G (G ⧸ U) A := by
   refine PermutationHecke.mem_iff.2 ⟨fun g p ↦ ?_, ?_⟩
@@ -77,7 +81,7 @@ private theorem ofMonoidAlgebra_mem (f : MonoidAlgebra A (G ⧸ U)) :
   refine ⟨(a : G ⧸ U)⁻¹ * y, Finsupp.mem_support_iff.2 hxy, Quotient.sound ⟨a⁻¹, ?_⟩⟩
   simp [QuotientGroup.smul_eq_mk_mul]
 
-/-- The first row `q ↦ h(1, q)` of an element of the Hecke algebra of a normal level, as an
+/-- The first row $`q \mapsto h(1, q)` of an element of the Hecke algebra of a normal level, as an
 element of the group algebra. -/
 private def toMonoidAlgebra : HeckeAlgebraLevel G U A →ₗ[A] MonoidAlgebra A (G ⧸ U) where
   toFun h := MonoidAlgebra.ofCoeff (Finsupp.ofSupportFinite _
@@ -89,7 +93,7 @@ private theorem coeff_toMonoidAlgebra (h : HeckeAlgebraLevel G U A) (q : G ⧸ U
     (toMonoidAlgebra h).coeff q = (h : (G ⧸ U) × (G ⧸ U) → A) (1, q) :=
   (rfl)
 
-/-- The element `(x, y) ↦ f(x⁻¹ y)` of the Hecke algebra of level `U`. -/
+/-- The element $`(x, y) \mapsto f(x^{-1} y)` of the Hecke algebra of level {lean}`U`. -/
 private def ofMonoidAlgebra (f : MonoidAlgebra A (G ⧸ U)) : HeckeAlgebraLevel G U A :=
   ⟨_, ofMonoidAlgebra_mem f⟩
 
@@ -97,7 +101,7 @@ private theorem ofMonoidAlgebra_apply (f : MonoidAlgebra A (G ⧸ U)) (x y : G �
     (ofMonoidAlgebra f : (G ⧸ U) × (G ⧸ U) → A) (x, y) = f.coeff (x⁻¹ * y) :=
   (rfl)
 
-/-- The first row, as an `A`-linear equivalence. -/
+/-- The first row, as an {lean}`A`-linear equivalence. -/
 private def toMonoidAlgebraLinearEquiv :
     HeckeAlgebraLevel G U A ≃ₗ[A] MonoidAlgebra A (G ⧸ U) where
   __ := toMonoidAlgebra
@@ -119,26 +123,27 @@ private theorem toMonoidAlgebra_mul (h₁ h₂ : HeckeAlgebraLevel G U A) :
   · rw [coeff_toMonoidAlgebra, coeff_toMonoidAlgebra, apply_eq_apply_one_inv_mul h₂]
 
 variable (G U A) in
-/-- **The Hecke algebra of a normal level is the group algebra of the quotient**: for `U` normal,
-`h ↦ ∑_q h(1, q) q` is an isomorphism of `A`-algebras `H(G, U; A) ≃ₐ[A] A[G ⧸ U]`. -/
+/-- *The Hecke algebra of a normal level is the group algebra of the quotient*: for {lean}`U`
+normal, $`h \mapsto \sum_q h(1, q) q` is an isomorphism of {lean}`A`-algebras
+$`H(G, U; A) \simeq_{A\text{-alg}} A[G / U]`. -/
 def toMonoidAlgebraAlgEquiv : HeckeAlgebraLevel G U A ≃ₐ[A] MonoidAlgebra A (G ⧸ U) :=
   AlgEquiv.ofLinearEquiv toMonoidAlgebraLinearEquiv toMonoidAlgebra_mul
 
-/-- The coefficient of `q` in the image of `h` is `h(1, q)`. -/
+/-- The coefficient of {lean}`q` in the image of {lean}`h` is $`h(1, q)`. -/
 @[simp]
 theorem coeff_toMonoidAlgebraAlgEquiv_apply (h : HeckeAlgebraLevel G U A) (q : G ⧸ U) :
     (toMonoidAlgebraAlgEquiv G U A h).coeff q = (h : (G ⧸ U) × (G ⧸ U) → A) (1, q) :=
   (rfl)
 
-/-- The inverse sends `f` to `(x, y) ↦ f(x⁻¹ y)`. -/
+/-- The inverse sends {lean}`f` to $`(x, y) \mapsto f(x^{-1} y)`. -/
 @[simp]
 theorem toMonoidAlgebraAlgEquiv_symm_apply (f : MonoidAlgebra A (G ⧸ U)) (x y : G ⧸ U) :
     ((toMonoidAlgebraAlgEquiv G U A).symm f : (G ⧸ U) × (G ⧸ U) → A) (x, y) =
       f.coeff (x⁻¹ * y) :=
   (rfl)
 
-/-- The basis element of the diagonal orbit of `(x, y)`, its indicator, is sent to `x⁻¹ y`. In
-particular the basis element of the double coset `UgU = gU` is sent to `g U`. -/
+/-- The basis element of the diagonal orbit of $`(x, y)`, its indicator, is sent to $`x^{-1} y`. In
+particular the basis element of the double coset $`UgU = gU` is sent to $`g U`. -/
 @[simp]
 theorem toMonoidAlgebraAlgEquiv_indicator_orbit (x y : G ⧸ U) :
     toMonoidAlgebraAlgEquiv G U A ⟨_, PermutationHecke.indicator_orbit_mem (x, y)⟩ =
@@ -153,9 +158,9 @@ theorem toMonoidAlgebraAlgEquiv_indicator_orbit (x y : G ⧸ U) :
   · obtain ⟨a, ha⟩ := QuotientGroup.mk_surjective x⁻¹
     exact ⟨a, by simp [QuotientGroup.smul_eq_mk_mul, ha, h]⟩
 
-/-- **A double coset of a normal level acts on invariants by the inverse.** For `U` normal, the
-basis element of the double coset `UgU = gU`, the indicator of the orbit of `(U, gU)`, acts on
-`V^U` by `v * [UgU] = ρ(g)⁻¹ v`. -/
+/-- *A double coset of a normal level acts on invariants by the inverse.* For {lean}`U` normal, the
+basis element of the double coset $`UgU = gU`, the indicator of the orbit of $`(U, gU)`, acts on
+$`V^U` by $`v * [UgU] = \rho(g)^{-1} v`. -/
 theorem coe_rightAction_indicator_orbit {V : Type*} [AddCommGroup V] [Module A V]
     (ρ : Representation A G V) (g : G) (v : Representation.invariants (ρ.comp U.subtype)) :
     (rightAction ρ (MulOpposite.op ⟨_, PermutationHecke.indicator_orbit_mem

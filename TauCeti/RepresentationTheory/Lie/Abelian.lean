@@ -11,32 +11,35 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A faithful square-zero representation of an abelian Lie algebra
 
-For an abelian Lie algebra `L` over a commutative ring `R`, let `L` act on `R × L` by
+For an abelian Lie algebra $`L` over a commutative ring $`R`, let $`L` act on $`R \times L` by
 
-`x • (a, y) = (0, a • x)`.
+$`x \cdot (a, y) = (0, a \cdot x)`.
 
-Every two operators in this representation have zero composite, while evaluation at `(1, 0)`
+Every two operators in this representation have zero composite, while evaluation at $`(1, 0)`
 recovers the acting element. The representation is therefore faithful and square-zero.
 
-Over a field, this gives an explicit faithful representation of an `n`-dimensional abelian Lie
-algebra by square-zero endomorphisms of an `(n + 1)`-dimensional vector space. It is the basic
+Over a field, this gives an explicit faithful representation of an $`n`-dimensional abelian Lie
+algebra by square-zero endomorphisms of an $`(n + 1)`-dimensional vector space. It is the basic
 abelian model for faithful nilrepresentations.
 
-The construction is the left-regular representation (`LieHom.leftRegularRep`) of the inclusion
-of `L` into the trivial square-zero extension `TrivSqZeroExt R L`.
+The construction is the left-regular representation ({name}`LieHom.leftRegularRep`) of the inclusion
+of $`L` into the trivial square-zero extension {forward_lean}`TrivSqZeroExt R L`.
 
 ## Main definition
 
-* `TauCeti.abelianSquareZeroRepresentation`: the resulting faithful Lie representation.
+* {forward}`TauCeti.abelianSquareZeroRepresentation`: the resulting faithful Lie representation.
 
 ## Main result
 
-* `TauCeti.exists_faithful_squareZeroRepresentation`: a faithful square-zero representation
-  on a vector space of dimension `Module.finrank K L + 1`.
+* {forward}`TauCeti.exists_faithful_squareZeroRepresentation`: a faithful square-zero representation
+  on a vector space of dimension $`\operatorname{finrank}_K(L) + 1`.
 -/
 
 public section
@@ -47,7 +50,7 @@ namespace TauCeti
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The right scalar action on `L` induced by commutativity of `R`. -/
+/-- The right scalar action on {lean}`L` induced by commutativity of {lean}`R`. -/
 private local instance moduleMulOpposite {R : Type u} [CommSemiring R]
     {L : Type v} [AddCommMonoid L] [Module R L] : Module Rᵐᵒᵖ L :=
   Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
@@ -70,9 +73,9 @@ private theorem abelianSquareZeroLieHom_apply [IsLieAbelian L] (x : L) :
     abelianSquareZeroLieHom R L x = TrivSqZeroExt.inr x :=
   (rfl)
 
-/-- The canonical representation of an abelian Lie algebra by square-zero operators on `R × L`.
-The first coordinate records the scalar that the acting element transfers to the second
-coordinate. -/
+/-- The canonical representation of an abelian Lie algebra by square-zero operators on
+$`R \times L`. The first coordinate records the scalar that the acting element transfers to the
+second coordinate. -/
 def abelianSquareZeroRepresentation [IsLieAbelian L] :
     L →ₗ⁅R⁆ Module.End R (R × L) :=
   -- Mathlib exposes `TrivSqZeroExt R L` as `R × L`, with the same additive and scalar
@@ -119,8 +122,9 @@ theorem abelianSquareZeroRepresentation_injective [IsLieAbelian L] :
   (LieHom.leftRegularRep_injective_iff (abelianSquareZeroLieHom R L)).2 fun _ _ h ↦
     TrivSqZeroExt.inr_injective (R := R) (by simpa using h)
 
-/-- Every finite-dimensional abelian Lie algebra `A` has an explicit faithful representation
-whose operators have pairwise-zero products, on a carrier of dimension `finrank K A + 1`. -/
+/-- Every finite-dimensional abelian Lie algebra {lean}`A` has an explicit faithful representation
+whose operators have pairwise-zero products, on a carrier of dimension
+$`\operatorname{finrank}(K, A) + 1`. -/
 theorem exists_faithful_squareZeroRepresentation (K : Type u) [Field K]
     (A : Type v) [LieRing A] [LieAlgebra K A] [IsLieAbelian A] [FiniteDimensional K A] :
     ∃ (V : Type max u v) (_ : AddCommGroup V) (_ : Module K V)

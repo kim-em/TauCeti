@@ -7,31 +7,34 @@ module
 
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Linearization
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root-of-unity representatives of torsion cohomology classes
 
-Over an algebraically closed field, a class in `H²(G, kˣ)` is killed by `n : ℕ` exactly
-when it has a normalized factor-set representative taking values in the `n`-th roots of
-unity. No finiteness assumption on `G` or restriction on the characteristic is needed.
+Over an algebraically closed field, a class in $`H^2(G, k^x)` is killed by $`n : \mathbb{N}` exactly
+when it has a normalized factor-set representative taking values in the $`n`-th roots of
+unity. No finiteness assumption on $`G` or restriction on the characteristic is needed.
 
 For constructing central extensions with prescribed finite cyclic kernels, this allows
-each torsion class to be represented using its own order, rather than the order of `G`.
+each torsion class to be represented using its own order, rather than the order of $`G`.
 The forward implication supplies an explicit normalized scalar rescaling of any given
 representative.
 
-A projective representation with a class killed by `n` therefore linearizes, up to a
-normalized scalar rescaling, on a central extension with kernel the `n`-th roots of unity.
+A projective representation with a class killed by $`n` therefore linearizes, up to a
+normalized scalar rescaling, on a central extension with kernel the $`n`-th roots of unity.
 We use the existing factor-set classification, restriction to roots of unity, and
 linearization constructions.
 
-Generators of second cohomology of prescribed orders `n i` are the transgressions of the
-coordinate characters of one factor set with values in `∏ i, μ_{n i}`
-(`TauCeti.exists_factorSet_surjective_characterTransgression`).
+Generators of second cohomology of prescribed orders $`n(i)` are the transgressions of the
+coordinate characters of one factor set with values in $`\prod_i \mu_{n(i)}`
+({forward}`TauCeti.exists_factorSet_surjective_characterTransgression`).
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 -/
 
 public section
@@ -42,8 +45,8 @@ attribute [local instance] trivialMulDistribMulAction
 
 variable {k G : Type} [Field k] [Group G]
 
-/-- A natural number `n` kills a cohomology class over an algebraically closed field exactly
-when the class has a normalized representative valued in the `n`-th roots of unity. -/
+/-- A natural number {lean}`n` kills a cohomology class over an algebraically closed field exactly
+when the class has a normalized representative valued in the {lean}`n`-th roots of unity. -/
 theorem nsmul_eq_zero_iff_exists_factorSet_pow_eq_one [IsAlgClosed k] {n : ℕ}
     (x : groupCohomology.H2 (Rep.ofMulDistribMulAction G kˣ)) :
     n • x = 0 ↔ ∃ β : FactorSet G kˣ, β.cohomologyClass = x ∧ ∀ p, β p ^ n = 1 := by
@@ -72,8 +75,8 @@ attribute [local instance] trivialMulDistribMulAction
 variable {k G : Type} [Field k] [IsAlgClosed k] [Group G]
   {V : Type*} [AddCommMonoid V] [Module k V]
 
-/-- A projective representation whose class is killed by a natural number `n` linearizes
-on a central extension by the `n`-th roots of unity. The kernel acts by its own scalars,
+/-- A projective representation whose class is killed by a natural number {lean}`n` linearizes
+on a central extension by the {lean}`n`-th roots of unity. The kernel acts by its own scalars,
 and the action at the canonical section agrees with the original lift after a normalized
 scalar rescaling. -/
 theorem IsProjectiveRep.exists_rootsOfUnityExtension_linearization
@@ -103,8 +106,8 @@ theorem IsProjectiveRep.exists_rootsOfUnityExtension_linearization
   simpa only [FactorSet.rightHom_apply, hf] using hπ x
 
 variable (k G) in
-/-- If elements `x i` killed by `n i` generate `H²(G, kˣ)`, then some factor set with values in
-`∏ i, μ_{n i}` has surjective character transgression. -/
+/-- If elements $`x(i)` killed by $`n(i)` generate $`H^2(G, k^x)`, then some factor set with values
+in $`\prod_i \mu_{n(i)}` has surjective character transgression. -/
 theorem exists_factorSet_surjective_characterTransgression {ι : Type} [Fintype ι]
     (n : ι → ℕ)
     (x : ι → groupCohomology.H2 (Rep.ofMulDistribMulAction G kˣ)) (hx : ∀ i, n i • x i = 0)

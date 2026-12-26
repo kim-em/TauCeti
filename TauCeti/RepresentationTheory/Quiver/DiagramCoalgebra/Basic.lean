@@ -10,72 +10,84 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.SubquotientHull
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Corestrict
 public import TauCeti.Algebra.Coalgebra.DirectLimit
 public import TauCeti.RepresentationTheory.Quiver.CompatibleEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagram coalgebra of a representation of a quiver
 
-Let `T` be a representation of a quiver `D` in finite-dimensional vector spaces over a field
-`K`, that is, a prefunctor `D ⥤q ModuleCat K` with finite-dimensional values. For a finite set
-`s` of vertices, the algebra `End(T|s)` of families of endomorphisms of the `T v`, `v ∈ s`,
-commuting with `T f` for every edge `f` between vertices of `s`
-(`Prefunctor.compatibleEnd T s Set.univ`) is finite-dimensional, so its linear dual
-`End(T|s)^∨` is a coalgebra. Restriction `End(T|t) → End(T|s)` for `s ⊆ t` dualizes to a
-coalgebra map `End(T|s)^∨ → End(T|t)^∨`, and Nori's *diagram coalgebra* is the directed colimit
-`A(D,T) = colim_s End(T|s)^∨`.
+Let $`T` be a representation of a quiver $`D` in finite-dimensional vector spaces over a field $`K`,
+that is, a prefunctor $`D \to \operatorname{ModuleCat}(K)` with finite-dimensional values. For a
+finite set $`s` of vertices, the algebra $`\operatorname{End}(T|s)` of families of endomorphisms of
+the $`T(v)`, $`v \in s`, commuting with $`T(f)` for every edge $`f` between vertices of $`s`
+({name}`Prefunctor.compatibleEnd` of $`T`, $`s` and {name}`Set.univ`) is finite-dimensional, so
+its linear dual $`\operatorname{End}(T|s)^\vee` is a coalgebra. Restriction
+$`\operatorname{End}(T|t) \to \operatorname{End}(T|s)` for $`s \subseteq t` dualizes to a coalgebra
+map $`\operatorname{End}(T|s)^\vee \to \operatorname{End}(T|t)^\vee`, and Nori's _diagram coalgebra_
+is the directed colimit $`A(D,T) = \operatorname{colim}_s \operatorname{End}(T|s)^\vee`.
 
-The restriction maps need not be surjective, so the transition maps need not be injective, and
-the stages `End(T|s)^∨` need not embed into `A(D,T)`: `A(D,T)` is the union of their images, not of
-the stages themselves.
+The restriction maps need not be surjective, so the transition maps need not be injective, and the
+stages $`\operatorname{End}(T|s)^\vee` need not embed into $`A(D,T)`: $`A(D,T)` is the union of
+their images, not of the stages themselves.
 
-Each vertex module `T v` is a module over `End(T|s)` for `v ∈ s`, hence a right comodule over
-`End(T|s)^∨`; these comodules are compatible with the transition maps, so `T v` is a finite right
-`A(D,T)`-comodule, independently of `s`. Every `T f` is a morphism of these comodules. This lifts
-`T` to a representation `D ⥤q FGComoduleCat K A(D,T)` whose composite with the forgetful
-functor is `T`, and which sends edges represented by isomorphisms to isomorphisms. Nori's diagram
-category is the category of finite right comodules over `A(D,T)`, and this representation is the
-canonical lift of `T` to it.
+Each vertex module $`T(v)` is a module over $`\operatorname{End}(T|s)` for $`v \in s`, hence a right
+comodule over $`\operatorname{End}(T|s)^\vee`; these comodules are compatible with the transition
+maps, so $`T(v)` is a finite right $`A(D,T)`-comodule, independently of $`s`. Every $`T(f)` is a
+morphism of these comodules. This lifts $`T` to a representation
+$`D \to \operatorname{FGComoduleCat}(K, A(D,T))` whose composite with the forgetful functor is $`T`,
+and which sends edges represented by isomorphisms to isomorphisms. Nori's diagram category is the
+category of finite right comodules over $`A(D,T)`, and this representation is the canonical lift of
+$`T` to it.
 
-The lifted vertices generate the diagram category. A functional on `A(D,T)` restricts on each
-stage to evaluation at some `a ∈ End(T|s)`, and if it kills the matrix coefficients of every
-`T v` then every component of `a` vanishes. So these coefficients span `A(D,T)`, and since
+The lifted vertices generate the diagram category. A functional on $`A(D,T)` restricts on each stage
+to evaluation at some $`a \in \operatorname{End}(T|s)`, and if it kills the matrix coefficients of
+every $`T(v)` then every component of $`a` vanishes. So these coefficients span $`A(D,T)`, and since
 membership in a finite-sum and subquotient hull is cut out by coefficients, every finite
-`A(D,T)`-comodule is a subquotient of a finite direct sum of lifted vertices.
+$`A(D,T)`-comodule is a subquotient of a finite direct sum of lifted vertices.
 
-The stages are indexed by finite sets of vertices with all edges between them; the edge set may
-be infinite, since the vertices alone bound the dimension of `End(T|s)`. For a diagram with no
-vertices the only stage is the dual of the zero algebra, so `A(D,T)` is zero.
+The stages are indexed by finite sets of vertices with all edges between them; the edge set may be
+infinite, since the vertices alone bound the dimension of $`\operatorname{End}(T|s)`. For a diagram
+with no vertices the only stage is the dual of the zero algebra, so $`A(D,T)` is zero.
 
 ## Main definitions
 
-* `Prefunctor.DiagramStage T s`: the dual coalgebra `End(T|s)^∨` of the stage `s`.
-* `Prefunctor.diagramTransition T h`: the transition map `End(T|s)^∨ →ₗc End(T|t)^∨` for
-  `h : s ≤ t`.
-* `Prefunctor.DiagramCoalgebra T`: the diagram coalgebra `A(D,T)`.
-* `Prefunctor.toDiagramCoalgebra T s`: the canonical coalgebra map `End(T|s)^∨ →ₗc A(D,T)`.
-* `Prefunctor.liftDiagramCoalgebra`: the universal property of the colimit.
-* `Prefunctor.diagramComodule T v`: the right `A(D,T)`-comodule structure on `T v`.
-* `Prefunctor.diagramLift T`: the lift `D ⥤q FGComoduleCat K A(D,T)` of `T`.
-* `CategoryTheory.ReflPrefunctor.diagramLift T`: the lift of a representation of a diagram, which
-  sends distinguished identity edges to identities.
+* {forward}`Prefunctor.DiagramStage` of $`T` and $`s`: the dual coalgebra
+  $`\operatorname{End}(T|s)^\vee` of the stage $`s`.
+* {forward}`Prefunctor.diagramTransition` of $`T` and $`h`: the transition map
+  $`\operatorname{End}(T|s)^\vee \to \operatorname{End}(T|t)^\vee`, a coalgebra map, for
+  $`h : s \le t`.
+* {forward}`Prefunctor.DiagramCoalgebra` of $`T`: the diagram coalgebra $`A(D,T)`.
+* {forward}`Prefunctor.toDiagramCoalgebra` of $`T` and $`s`: the canonical coalgebra map from
+  $`\operatorname{End}(T|s)^\vee` to $`A(D,T)`.
+* {forward}`Prefunctor.liftDiagramCoalgebra`: the universal property of the colimit.
+* {forward}`Prefunctor.diagramComodule` of $`T` and $`v`: the right $`A(D,T)`-comodule structure on
+  $`T(v)`.
+* {forward}`Prefunctor.diagramLift` of $`T`: the lift
+  $`D \to \operatorname{FGComoduleCat}(K, A(D,T))` of $`T`.
+* {forward}`CategoryTheory.ReflPrefunctor.diagramLift` of $`T`: the lift of a representation of a
+  diagram, which sends distinguished identity edges to identities.
 
 ## Main results
 
-* `Prefunctor.diagramComodule_coact`: the coaction on `T v` is computed at any stage containing
-  `v`.
-* `Prefunctor.map_comp_diagramComodule_coact`: the map representing an edge is colinear.
-* `Prefunctor.diagramLift_comp_forget`: forgetting the coactions recovers `T`.
-* `Prefunctor.isIso_diagramLift_map`: edges represented by isomorphisms lift to isomorphisms.
-* `Prefunctor.subsingleton_diagramCoalgebra`: the empty diagram has the zero coalgebra.
-* `Prefunctor.iSup_matrixCoefficientSubmodule_diagramComodule_eq_top`: the matrix coefficients of
-  the vertex comodules span `A(D,T)`.
-* `Prefunctor.exists_subquotientHull_diagramLift`: every finite `A(D,T)`-comodule lies in the
-  finite-sum and subquotient hull of `⨁_{v ∈ s} T v` for some finite set `s` of vertices.
+* {forward}`Prefunctor.diagramComodule_coact`: the coaction on $`T(v)` is computed at any stage
+  containing $`v`.
+* {forward}`Prefunctor.map_comp_diagramComodule_coact`: the map representing an edge is colinear.
+* {forward}`Prefunctor.diagramLift_comp_forget`: forgetting the coactions recovers $`T`.
+* {forward}`Prefunctor.isIso_diagramLift_map`: edges represented by isomorphisms lift to
+  isomorphisms.
+* {forward}`Prefunctor.subsingleton_diagramCoalgebra`: the empty diagram has the zero coalgebra.
+* {forward}`Prefunctor.iSup_matrixCoefficientSubmodule_diagramComodule_eq_top`: the matrix
+  coefficients of the vertex comodules span $`A(D,T)`.
+* {forward}`Prefunctor.exists_subquotientHull_diagramLift`: every finite $`A(D,T)`-comodule lies in
+  the finite-sum and subquotient hull of $`\bigoplus_{v \in s} T(v)` for some finite set $`s` of
+  vertices.
 
 ## References
 
-* A. Huber, S. Müller-Stach, *Periods and Nori motives*, Ergebnisse der Mathematik und ihrer
+* A. Huber, S. Müller-Stach, _Periods and Nori motives_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete 65, Springer (2017), §§7.1–7.3.
-* A. Huber, S. Müller-Stach, *On the relation between Nori motives and Kontsevich periods*,
+* A. Huber, S. Müller-Stach, _On the relation between Nori motives and Kontsevich periods_,
   Appendix B (2014).
 -/
 
@@ -91,9 +103,9 @@ variable {K : Type u'} [Field K] {D : Type u} [Quiver.{v} D] (T : D ⥤q ModuleC
 
 /-! ### The stages and transition maps -/
 
-/-- The dual coalgebra `End(T|s)^∨` of the stage `s` of the diagram coalgebra: the convolution
-dual of the algebra `End(T|s)` of compatible endomorphisms on the full subdiagram with vertex set
-`s`. -/
+/-- The dual coalgebra $`\operatorname{End}(T|s)^\vee` of the stage {lean}`s` of the diagram
+coalgebra: the convolution dual of the algebra $`\operatorname{End}(T|s)` of compatible
+endomorphisms on the full subdiagram with vertex set {lean}`s`. -/
 @[expose] def DiagramStage (s : Finset D) : Type (max u w u') :=
   ConvolutionDual K (T.compatibleEnd (s : Set D) Set.univ)
 
@@ -105,17 +117,20 @@ noncomputable instance (s : Finset D) : Module K (T.DiagramStage s) :=
 
 variable [∀ v, Module.Finite K (T.obj v)]
 
-/-- The stage `s` is the dual coalgebra of the finite-dimensional algebra `End(T|s)`. -/
+/-- The stage {lean}`s` is the dual coalgebra of the finite-dimensional algebra
+$`\operatorname{End}(T|s)`. -/
 noncomputable instance (s : Finset D) : Coalgebra K (T.DiagramStage s) :=
   inferInstanceAs (Coalgebra K (ConvolutionDual K (T.compatibleEnd (s : Set D) Set.univ)))
 
-/-- The transition map of the diagram coalgebra from the stage `s` to a larger stage `t`: the
-dual of the restriction map `End(T|t) → End(T|s)`. -/
+/-- The transition map of the diagram coalgebra from the stage {lean}`s` to a larger stage
+{lean}`t`: the dual of the restriction map $`\operatorname{End}(T|t) \to \operatorname{End}(T|s)`.
+-/
 noncomputable def diagramTransition {s t : Finset D} (h : s ≤ t) :
     T.DiagramStage s →ₗc[K] T.DiagramStage t :=
   ConvolutionDual.coalgMap K (T.compatibleEndRestrict (Finset.coe_subset.2 h) subset_rfl)
 
-/-- A transition map evaluates a functional on `End(T|s)` by precomposing with restriction. -/
+/-- A transition map evaluates a functional on $`\operatorname{End}(T|s)` by precomposing with
+restriction. -/
 @[grind =]
 theorem diagramTransition_apply_apply {s t : Finset D} (h : s ≤ t) (φ : T.DiagramStage s)
     (x : T.compatibleEnd (t : Set D) Set.univ) :
@@ -156,8 +171,9 @@ instance : DirectedSystem T.DiagramStage
 /-! ### The diagram coalgebra -/
 
 open scoped Classical in
-/-- **Nori's diagram coalgebra** `A(D,T)`: the directed colimit, over the finite sets `s` of
-vertices of `D`, of the dual coalgebras `End(T|s)^∨`, along `diagramTransition`. -/
+/-- *Nori's diagram coalgebra* $`A(D,T)`: the directed colimit, over the finite sets $`s` of
+vertices of {lean}`D`, of the dual coalgebras $`\operatorname{End}(T|s)^\vee`, along
+{name}`diagramTransition`. -/
 @[expose] def DiagramCoalgebra : Type (max u w u') :=
   Module.DirectLimit T.DiagramStage fun _ _ h ↦ (T.diagramTransition h : T.DiagramStage _ →ₗ[K] _)
 
@@ -173,12 +189,12 @@ noncomputable instance : Module K T.DiagramCoalgebra :=
 
 open scoped Classical in
 /-- The coalgebra structure of the directed colimit of the stages
-(`Module.DirectLimit.instCoalgebra`). -/
+({name}`Module.DirectLimit.instCoalgebra`). -/
 noncomputable instance : Coalgebra K T.DiagramCoalgebra :=
   Module.DirectLimit.instCoalgebra (C := T.DiagramStage) fun _ _ h ↦ T.diagramTransition h
 
 open scoped Classical in
-/-- The canonical coalgebra map from the dual coalgebra of the stage `s` to the diagram
+/-- The canonical coalgebra map from the dual coalgebra of the stage {lean}`s` to the diagram
 coalgebra. -/
 noncomputable def toDiagramCoalgebra (s : Finset D) :
     T.DiagramStage s →ₗc[K] T.DiagramCoalgebra :=
@@ -206,8 +222,8 @@ theorem exists_toDiagramCoalgebra_eq (a : T.DiagramCoalgebra) :
   obtain ⟨s, φ, rfl⟩ := Module.DirectLimit.exists_of a
   exact ⟨s, φ, Module.DirectLimit.ofCoalgHom_apply (C := T.DiagramStage) _ s φ⟩
 
-/-- Two elements coming from the stages `s` and `t` are equal in the diagram coalgebra if and only
-if they have the same image at some stage containing both `s` and `t`. -/
+/-- Two elements coming from the stages {lean}`s` and {lean}`t` are equal in the diagram coalgebra
+if and only if they have the same image at some stage containing both {lean}`s` and {lean}`t`. -/
 theorem toDiagramCoalgebra_eq_toDiagramCoalgebra_iff {s t : Finset D} (φ : T.DiagramStage s)
     (ψ : T.DiagramStage t) :
     T.toDiagramCoalgebra s φ = T.toDiagramCoalgebra t ψ ↔
@@ -234,7 +250,7 @@ theorem toDiagramCoalgebra_eq_toDiagramCoalgebra_iff {s t : Finset D} (φ : T.Di
     rw [← T.toDiagramCoalgebra_diagramTransition_apply hs, h,
       T.toDiagramCoalgebra_diagramTransition_apply]
 
-/-- An element coming from the stage `s` vanishes in the diagram coalgebra if and only if it
+/-- An element coming from the stage {lean}`s` vanishes in the diagram coalgebra if and only if it
 vanishes at some larger stage. -/
 theorem toDiagramCoalgebra_eq_zero_iff {s : Finset D} (φ : T.DiagramStage s) :
     T.toDiagramCoalgebra s φ = 0 ↔ ∃ (t : Finset D) (h : s ≤ t), T.diagramTransition h φ = 0 := by
@@ -242,7 +258,7 @@ theorem toDiagramCoalgebra_eq_zero_iff {s : Finset D} (φ : T.DiagramStage s) :
   simp only [map_zero]
   exact ⟨fun ⟨t, h, _, ht⟩ ↦ ⟨t, h, ht⟩, fun ⟨t, h, ht⟩ ↦ ⟨t, h, h, ht⟩⟩
 
-/-- **The empty diagram.** A quiver without vertices has the zero diagram coalgebra: its only stage
+/-- *The empty diagram.* A quiver without vertices has the zero diagram coalgebra: its only stage
 is the dual of the zero algebra of families indexed by the empty set. -/
 theorem subsingleton_diagramCoalgebra [IsEmpty D] : Subsingleton T.DiagramCoalgebra := by
   have (s : Finset D) : Subsingleton (T.DiagramStage s) :=
@@ -260,8 +276,8 @@ variable {C : Type*} [AddCommMonoid C] [Module K C] [Coalgebra K C]
   (hg : ∀ s t (h : s ≤ t), (g t).comp (T.diagramTransition h) = g s)
 
 open scoped Classical in
-/-- **The universal property of the diagram coalgebra.** A family of coalgebra maps out of the
-stages, compatible with the transition maps, induces a coalgebra map out of `A(D,T)`. -/
+/-- *The universal property of the diagram coalgebra.* A family of coalgebra maps out of the
+stages, compatible with the transition maps, induces a coalgebra map out of $`A(D,T)`. -/
 noncomputable def liftDiagramCoalgebra : T.DiagramCoalgebra →ₗc[K] C :=
   Module.DirectLimit.liftCoalgHom (C := T.DiagramStage) (fun _ _ h ↦ T.diagramTransition h) g hg
 
@@ -292,23 +308,24 @@ theorem diagramCoalgebra_coalgHom_ext {C : Type*} [AddCommMonoid C] [Module K C]
 
 /-! ### The comodules of the vertices -/
 
-/-- For a vertex `v ∈ s`, the right comodule over `End(T|s)^∨` on `T v` defined by the action of
-`End(T|s)` through its component at `v`. -/
+/-- For a vertex $`v \in s`, the right comodule over $`\operatorname{End}(T|s)^\vee` on $`T(v)`
+defined by the action of $`\operatorname{End}(T|s)` through its component at {lean}`v`. -/
 @[implicit_reducible]
 noncomputable def diagramStageComodule {s : Finset D} {v : D} (hv : v ∈ s) :
     Comodule K (T.DiagramStage s) (T.obj v) :=
   Comodule.ofAlgebraAction (T.compatibleEndEval (S := (s : Set D)) ⟨v, hv⟩)
 
-/-- The stage comodule of `T v` is the comodule of the action of `End(T|s)` through its component
-at `v`, regarded over `End(T|s)^∨ = T.DiagramStage s`. -/
+/-- The stage comodule of $`T(v)` is the comodule of the action of $`\operatorname{End}(T|s)`
+through its component at {lean}`v`, regarded over $`\operatorname{End}(T|s)^\vee`, which is
+{lean}`T.DiagramStage s`. -/
 theorem diagramStageComodule_eq {s : Finset D} {v : D} (hv : v ∈ s) :
     T.diagramStageComodule hv =
       Comodule.ofAlgebraAction (T.compatibleEndEval (S := (s : Set D)) ⟨v, hv⟩) :=
   (rfl)
 
 /-- The stage comodules are compatible with the transition maps: corestricting the comodule of
-`T v` at the stage `s` along the transition map to a larger stage `t` gives its comodule at
-`t`. -/
+$`T(v)` at the stage {lean}`s` along the transition map to a larger stage {lean}`t` gives its
+comodule at {lean}`t`. -/
 theorem lTensor_diagramTransition_comp_coact {s t : Finset D} (hst : s ≤ t) {v : D}
     (hv : v ∈ s) :
     (T.diagramTransition hst).toLinearMap.lTensor (T.obj v) ∘ₗ
@@ -327,8 +344,8 @@ theorem lTensor_diagramTransition_comp_coact {s t : Finset D} (hst : s ≤ t) {v
     Comodule.corestrictCoact_eq_lTensor] at hc
   exact hc
 
-/-- For an edge `f : a ⟶ b` between vertices of `s`, the map `T f` is a morphism of the stage
-comodules. -/
+/-- For an edge $`f : a \longrightarrow b` between vertices of {lean}`s`, the map $`T(f)` is a
+morphism of the stage comodules. -/
 theorem map_comp_diagramStageComodule_coact {s : Finset D} {a b : D} (f : a ⟶ b)
     (ha : a ∈ s) (hb : b ∈ s) :
     TensorProduct.map (T.map f).hom LinearMap.id ∘ₗ (T.diagramStageComodule ha).coact =
@@ -336,8 +353,8 @@ theorem map_comp_diagramStageComodule_coact {s : Finset D} {a b : D} (f : a ⟶ 
   (Comodule.map_coact_ofAlgebraAction_iff _ _ _).2 fun x ↦
     T.map_comp_compatibleEndEval f (Set.mem_univ _) ha hb x
 
-/-- Passing from the stage `s` to a larger stage `t` does not change the `A(D,T)`-coaction of
-`T v`. -/
+/-- Passing from the stage {lean}`s` to a larger stage {lean}`t` does not change the
+$`A(D,T)`-coaction of $`T(v)`. -/
 private theorem lTensor_comp_coact_of_le {s t : Finset D} (hst : s ≤ t) {v : D} (hv : v ∈ s) :
     (T.toDiagramCoalgebra s).toLinearMap.lTensor (T.obj v) ∘ₗ
         (T.diagramStageComodule hv).coact =
@@ -347,16 +364,18 @@ private theorem lTensor_comp_coact_of_le {s t : Finset D} (hst : s ≤ t) {v : D
     ← LinearMap.lTensor_comp, ← T.toDiagramCoalgebra_comp_diagramTransition hst]
   simp only [CoalgHom.toLinearMap_eq_ofClass, CoalgHom.comp_toLinearMap]
 
-/-- The right `A(D,T)`-comodule structure on the vertex module `T v`: the comodule of `T v` at
-the stage `{v}`, corestricted along the canonical map to `A(D,T)`. It does not depend on the
-stage (`Prefunctor.diagramComodule_coact`). -/
+/-- The right $`A(D,T)`-comodule structure on the vertex module $`T(v)`: the comodule of $`T(v)` at
+the stage {lean}`({v} : Finset D)`, corestricted along the canonical map to $`A(D,T)`. It does not
+depend on the stage ({forward}`Prefunctor.diagramComodule_coact`). -/
 @[implicit_reducible]
 noncomputable def diagramComodule (v : D) : Comodule K T.DiagramCoalgebra (T.obj v) :=
   letI := T.diagramStageComodule (Finset.mem_singleton_self v)
   Comodule.Corestrict (C := T.DiagramStage {v}) (T.toDiagramCoalgebra {v})
 
-/-- **Finite-piece comodules.** For every stage `s` containing `v`, the coaction of `T v` is the
-coaction of its comodule at the stage `s`, followed by the canonical map to `A(D,T)`. -/
+/-- *Finite-piece comodules.* For every stage {lean}`s` containing {lean}`v`, the coaction of
+$`T(v)` is the coaction of its comodule at the stage {lean}`s`, followed by the canonical map to
+$`A(D,T)`.
+-/
 theorem diagramComodule_coact {s : Finset D} {v : D} (hv : v ∈ s) :
     (T.diagramComodule v).coact =
       (T.toDiagramCoalgebra s).toLinearMap.lTensor (T.obj v) ∘ₗ
@@ -368,8 +387,8 @@ theorem diagramComodule_coact {s : Finset D} {v : D} (hv : v ∈ s) :
   exact (T.lTensor_comp_coact_of_le Finset.subset_union_left _).trans
     (T.lTensor_comp_coact_of_le (Finset.subset_union_right (s₁ := {v})) hv).symm
 
-/-- **Edges are colinear.** For every edge `f : a ⟶ b`, the map `T f` commutes with the
-`A(D,T)`-coactions of `T a` and `T b`. -/
+/-- *Edges are colinear.* For every edge $`f : a \longrightarrow b`, the map $`T(f)` commutes with
+the $`A(D,T)`-coactions of {lean}`T.obj a` and {lean}`T.obj b`. -/
 theorem map_comp_diagramComodule_coact {a b : D} (f : a ⟶ b) :
     TensorProduct.map (T.map f).hom LinearMap.id ∘ₗ (T.diagramComodule a).coact =
       (T.diagramComodule b).coact ∘ₗ (T.map f).hom := by
@@ -383,11 +402,11 @@ theorem map_comp_diagramComodule_coact {a b : D} (f : a ⟶ b) :
   rw [LinearMap.map_comp_lTensor, LinearMap.lTensor_comp_map, LinearMap.comp_id,
     LinearMap.id_comp]
 
-/-! ### The lift of `T` to comodules -/
+/-! ### The lift of $`T` to comodules -/
 
-/-- **The canonical lift.** The lift of `T` to the finite right comodules over the
-diagram coalgebra: a vertex `v` goes to `T v` with the coaction `diagramComodule T v`, and an edge
-`f` to the comodule morphism `T f`. -/
+/-- *The canonical lift.* The lift of {lean}`T` to the finite right comodules over the diagram
+coalgebra: a vertex $`v` goes to $`T(v)` with the coaction {name}`diagramComodule` of $`T` at $`v`,
+and an edge $`f` to the comodule morphism $`T(f)`. -/
 @[expose] noncomputable def diagramLift :
     D ⥤q FGComoduleCat.{u', max u w u', w} K T.DiagramCoalgebra where
   obj v :=
@@ -400,20 +419,20 @@ diagram coalgebra: a vertex `v` goes to `T v` with the coaction `diagramComodule
       { toLinearMap := (T.map f).hom
         map_coact := T.map_comp_diagramComodule_coact f }
 
-/-- The comodule attached to a vertex `v` has the coaction `diagramComodule T v`. -/
+/-- The comodule attached to a vertex {lean}`v` has the coaction {lean}`diagramComodule T v`. -/
 @[simp]
 theorem coact_diagramLift_obj (v : D) :
     Comodule.coact (R := K) (C := T.DiagramCoalgebra) (M := T.diagramLift.obj v) =
       (T.diagramComodule v).coact :=
   (rfl)
 
-/-- The comodule morphism attached to an edge `f` acts as `T f`. -/
+/-- The comodule morphism attached to an edge {lean}`f` acts as $`T(f)`. -/
 @[simp]
 theorem diagramLift_map_apply {a b : D} (f : a ⟶ b) (x : T.diagramLift.obj a) :
     T.diagramLift.map f x = (T.map f).hom x :=
   (rfl)
 
-/-- Forgetting the coactions of the lift of `T` recovers `T`, on underlying types and
+/-- Forgetting the coactions of the lift of {lean}`T` recovers {lean}`T`, on underlying types and
 functions. -/
 theorem diagramLift_comp_forget :
     T.diagramLift ⋙q
@@ -421,8 +440,8 @@ theorem diagramLift_comp_forget :
       T ⋙q (forget (ModuleCat.{w} K)).toPrefunctor :=
   (rfl)
 
-/-- **Invertible edges lift to isomorphisms.** If the map representing an edge `f` is an
-isomorphism, then so is the comodule morphism attached to `f`. -/
+/-- *Invertible edges lift to isomorphisms.* If the map representing an edge {lean}`f` is an
+isomorphism, then so is the comodule morphism attached to {lean}`f`. -/
 theorem isIso_diagramLift_map {a b : D} (f : a ⟶ b) [IsIso (T.map f)] :
     IsIso (T.diagramLift.map f) := by
   -- Reflect the isomorphism `T f` through the forgetful functor of all comodules, then through
@@ -438,8 +457,8 @@ theorem isIso_diagramLift_map {a b : D} (f : a ⟶ b) [IsIso (T.map f)] :
 
 /-! ### Generation by the vertices -/
 
-/-- A matrix coefficient of the comodule of `T v` at a stage `s` evaluates at a compatible
-family `a` by applying the component of `a` at `v` and then the functional. -/
+/-- A matrix coefficient of the comodule of $`T(v)` at a stage {lean}`s` evaluates at a compatible
+family {lean}`a` by applying the component of {lean}`a` at {lean}`v` and then the functional. -/
 theorem diagramStage_matrixCoefficient_apply {s : Finset D} {v : D} (hv : v ∈ s)
     (φ : Module.Dual K (T.obj v)) (y : T.obj v) (a : T.compatibleEnd (s : Set D) Set.univ) :
     (letI := T.diagramStageComodule hv
@@ -448,8 +467,8 @@ theorem diagramStage_matrixCoefficient_apply {s : Finset D} {v : D} (hv : v ∈ 
   -- The stage comodule is by definition the comodule of the evaluation action of `End(T|s)`.
   Comodule.matrixCoefficient_ofAlgebraAction_apply (T.compatibleEndEval ⟨v, hv⟩) φ y a
 
-/-- The matrix coefficients of the comodule of `T v` over `A(D,T)` are the images of its
-matrix coefficients at any stage containing `v`. -/
+/-- The matrix coefficients of the comodule of $`T(v)` over $`A(D,T)` are the images of its
+matrix coefficients at any stage containing {lean}`v`. -/
 theorem matrixCoefficient_diagramComodule {s : Finset D} {v : D} (hv : v ∈ s)
     (φ : Module.Dual K (T.obj v)) (y : T.obj v) :
     (letI := T.diagramComodule v
@@ -460,8 +479,8 @@ theorem matrixCoefficient_diagramComodule {s : Finset D} {v : D} (hv : v ∈ s)
   let := T.diagramStageComodule hv
   exact (T.toDiagramCoalgebra s).matrixCoefficient_eq_of_coact_eq (T.diagramComodule_coact hv) φ y
 
-/-- **Coefficient generation.** The matrix coefficients of the vertex comodules `T v` span the
-diagram coalgebra `A(D,T)`. -/
+/-- *Coefficient generation.* The matrix coefficients of the vertex comodules $`T(v)` span the
+diagram coalgebra $`A(D,T)`. -/
 theorem iSup_matrixCoefficientSubmodule_diagramComodule_eq_top :
     (⨆ v, letI := T.diagramComodule v
       Comodule.matrixCoefficientSubmodule (R := K) (C := T.DiagramCoalgebra) (M := T.obj v)) =
@@ -484,10 +503,10 @@ theorem iSup_matrixCoefficientSubmodule_diagramComodule_eq_top :
   rw [diagramStage_matrixCoefficient_apply] at hc
   rwa [← compatibleEndEval_apply]
 
-/-- **Nori's diagram category is generated by the vertices.** Every finite comodule over the
-diagram coalgebra `A(D,T)` is a quotient of a subobject of a finite direct sum of copies of
-`⨁_{v ∈ s} T v`, for some finite set `s` of vertices, with the coactions of the canonical lift
-`Prefunctor.diagramLift`. -/
+/-- *Nori's diagram category is generated by the vertices.* Every finite comodule over the diagram
+coalgebra $`A(D,T)` is a quotient of a subobject of a finite direct sum of copies of
+$`\bigoplus_{v \in s} T(v)`, for some finite set $`s` of vertices, with the coactions of the
+canonical lift {name}`Prefunctor.diagramLift`. -/
 theorem exists_subquotientHull_diagramLift
     (M : FGComoduleCat.{u', max u w u', w} K T.DiagramCoalgebra) :
     ∃ s : Finset D, subquotientHull (⨁ fun v : s ↦ T.diagramLift.obj v) M := by
@@ -515,9 +534,9 @@ namespace CategoryTheory.ReflPrefunctor
 variable {K : Type u'} [Field K] {D : Type u} [ReflQuiver.{v} D] (T : D ⥤rq ModuleCat.{w} K)
   [∀ v, Module.Finite K (T.obj v)]
 
-/-- **The canonical lift of a diagram representation.** For a representation `T` of a diagram, the
-lift `Prefunctor.diagramLift` sends each distinguished identity edge to an identity, so it is a
-representation of the diagram in the finite right comodules over `A(D,T)`. -/
+/-- *The canonical lift of a diagram representation.* For a representation {lean}`T` of a diagram,
+the lift {name}`Prefunctor.diagramLift` sends each distinguished identity edge to an identity, so it
+is a representation of the diagram in the finite right comodules over $`A(D,T)`. -/
 noncomputable def diagramLift :
     D ⥤rq FGComoduleCat.{u', max u w u', w} K T.DiagramCoalgebra where
   toPrefunctor := T.toPrefunctor.diagramLift

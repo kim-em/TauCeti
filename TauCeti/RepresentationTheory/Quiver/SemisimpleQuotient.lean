@@ -10,58 +10,68 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.RepresentationTheory.Quiver.Radical
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.TrivialCoeff
 public import TauCeti.RingTheory.Semisimple.BasicAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semisimple quotient of a path algebra
 
 Killing the arrows of a quiver leaves its vertices. This file makes that precise at the level of
-algebras: reading off the coordinates of an element of `pathAlgebra k Q` on the trivial paths is an
-algebra homomorphism `TauCeti.PathAlgebra.trivialCoeff` onto the product algebra `Q → k`, and its
-kernel is exactly the arrow ideal. So the arrow ideal is the kernel of a map onto a product of
-copies of the base semiring. Over a commutative ring this induces the equivalence
+algebras: reading off the coordinates of an element of $`\operatorname{pathAlgebra}(k, Q)` on the
+trivial paths is an algebra homomorphism {name}`TauCeti.PathAlgebra.trivialCoeff` onto the product
+algebra $`Q \to k`, and its kernel is exactly the arrow ideal. So the arrow ideal is the kernel of a
+map onto a product of copies of the base semiring. Over a commutative ring this induces the
+equivalence
 
-`pathAlgebra k Q ⧸ arrowIdeal k Q ≃ₐ[k] (Q → k)`.
+a $`k`-algebra isomorphism from
+$`\operatorname{pathAlgebra}(k, Q) / \operatorname{arrowIdeal}(k, Q)` to $`Q \to k`.
 
 Multiplicativity is the one point that needs an argument, and it is the length filtration again:
 concatenation adds lengths, so a product of paths is trivial only when both factors are, and the
-coordinate of `f * g` on the trivial path at `v` is the product of the coordinates of `f` and of
-`g` there.
+coordinate of $`f \cdot g` on the trivial path at $`v` is the product of the coordinates of $`f` and
+of $`g` there.
 
-For a **finite acyclic** quiver over a field the arrow ideal is the Jacobson radical
-(`TauCeti.jacobson_pathAlgebra_eq_arrowIdeal`), so the displayed equivalence becomes
+For a *finite acyclic* quiver over a field the arrow ideal is the Jacobson radical
+({name}`TauCeti.jacobson_pathAlgebra_eq_arrowIdeal`), so the displayed equivalence becomes
 
-`pathAlgebra k Q ⧸ Ring.jacobson (pathAlgebra k Q) ≃ₐ[k] (Q → k)`,
+a $`k`-algebra isomorphism from
+$`\operatorname{pathAlgebra}(k, Q) / \operatorname{jacobson}(\operatorname{pathAlgebra}(k, Q))` to
+$`Q \to k`,
 
 which is the Wedderburn decomposition of the semisimple quotient: one block for each vertex, and
 every block is the base field itself. In particular the semisimple quotient is commutative and
-reduced -- the path algebra of a finite acyclic quiver is a **basic** algebra, with every matrix
+reduced -- the path algebra of a finite acyclic quiver is a *basic* algebra, with every matrix
 block of size one -- and its dimension is the number of vertices.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.trivialCoeff`: the algebra homomorphism `pathAlgebra k Q →ₐ[k] (Q → k)`
-  reading off the coordinates on the trivial paths.
-* `TauCeti.PathAlgebra.quotientArrowIdealAlgEquiv`: the induced equivalence
-  `pathAlgebra k Q ⧸ arrowIdeal k Q ≃ₐ[k] (Q → k)`.
-* `TauCeti.PathAlgebra.quotientJacobsonAlgEquiv`: the same equivalence for a finite acyclic quiver
-  over a field, stated for the Jacobson radical.
+* {name}`TauCeti.PathAlgebra.trivialCoeff`: the $`k`-algebra homomorphism from
+  $`\operatorname{pathAlgebra}(k, Q)` to $`Q \to k` reading off the coordinates on the trivial
+  paths.
+* {forward}`TauCeti.PathAlgebra.quotientArrowIdealAlgEquiv`: the induced equivalence a $`k`-algebra
+  isomorphism from $`\operatorname{pathAlgebra}(k, Q) / \operatorname{arrowIdeal}(k, Q)` to
+  $`Q \to k`.
+* {forward}`TauCeti.PathAlgebra.quotientJacobsonAlgEquiv`: the same equivalence for a finite acyclic
+  quiver over a field, stated for the Jacobson radical.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.trivialCoeff_surjective` and `TauCeti.PathAlgebra.ker_trivialCoeff`: the
-  trivial-coefficient map is onto `Q → k` with kernel the arrow ideal.
-* `TauCeti.PathAlgebra.isSemisimpleRing_quotient_jacobson`,
-  `TauCeti.PathAlgebra.isReduced_quotient_jacobson` and `TauCeti.PathAlgebra.isBasic`: the quotient
-  by the radical is semisimple and reduced, that is, **the path algebra of a finite acyclic quiver
-  is a basic algebra**.
-* `TauCeti.PathAlgebra.finrank_quotient_jacobson`: the semisimple quotient has dimension the number
-  of vertices.
+* {name}`TauCeti.PathAlgebra.trivialCoeff_surjective` and
+  {forward}`TauCeti.PathAlgebra.ker_trivialCoeff`: the trivial-coefficient map is onto $`Q \to k`
+  with kernel the arrow ideal.
+* {forward}`TauCeti.PathAlgebra.isSemisimpleRing_quotient_jacobson`,
+  {forward}`TauCeti.PathAlgebra.isReduced_quotient_jacobson` and
+  {forward}`TauCeti.PathAlgebra.isBasic`: the quotient by the radical is semisimple and reduced,
+  that is, *the path algebra of a finite acyclic quiver is a basic algebra*.
+* {forward}`TauCeti.PathAlgebra.finrank_quotient_jacobson`: the semisimple quotient has dimension
+  the number of vertices.
 
 ## Implementation notes
 
 The trivial-coefficient homomorphism and its characteristic formulas are defined in
-`TauCeti.RepresentationTheory.Quiver.PathAlgebra.TrivialCoeff`; this file identifies its kernel
-and constructs the induced quotient equivalences. The map needs no acyclicity and no field:
+{module}`TauCeti.RepresentationTheory.Quiver.PathAlgebra.TrivialCoeff`; this file identifies its
+kernel and constructs the induced quotient equivalences. The map needs no acyclicity and no field:
 it is stated for a commutative base semiring and a quiver with finitely many vertices, which may
 have infinitely many paths. Acyclicity enters only to identify the arrow ideal with the Jacobson
 radical, which is imported.
@@ -86,7 +96,7 @@ section TrivialCoeff
 
 variable (k : Type w) (Q : Type u) [CommSemiring k] [Quiver.{v} Q] [Finite Q]
 
-/-- **The kernel of the trivial-coefficient homomorphism is the arrow ideal**: an element has all
+/-- *The kernel of the trivial-coefficient homomorphism is the arrow ideal*: an element has all
 its trivial coordinates zero exactly when it is supported on the paths of positive length. -/
 theorem ker_trivialCoeff :
     RingHom.ker (trivialCoeff k Q : pathAlgebra k Q →+* (Q → k)) = arrowIdeal k Q := by
@@ -102,7 +112,7 @@ section Quotient
 
 variable (k : Type w) (Q : Type u) [CommRing k] [Quiver.{v} Q] [Finite Q]
 
-/-- **Killing the arrows leaves the vertices**: the quotient of the path algebra by the arrow ideal
+/-- *Killing the arrows leaves the vertices*: the quotient of the path algebra by the arrow ideal
 is the product of one copy of the base ring for each vertex. -/
 noncomputable def quotientArrowIdealAlgEquiv :
     (pathAlgebra k Q ⧸ arrowIdeal k Q) ≃ₐ[k] (Q → k) :=
@@ -162,8 +172,8 @@ section Jacobson
 
 variable (k : Type w) (Q : Type u) [Field k] [Quiver.{v} Q] [Finite Q]
 
-/-- **The semisimple quotient of the path algebra of a finite acyclic quiver is a product of copies
-of the base field, one for each vertex.** This is its Wedderburn decomposition: every block is the
+/-- *The semisimple quotient of the path algebra of a finite acyclic quiver is a product of copies
+of the base field, one for each vertex.* This is its Wedderburn decomposition: every block is the
 base field, so every block is one-dimensional, matching the vertex simple modules. -/
 noncomputable def quotientJacobsonAlgEquiv (h : Quiver.IsAcyclic Q) :
     (pathAlgebra k Q ⧸ Ring.jacobson (pathAlgebra k Q)) ≃ₐ[k] (Q → k) :=
@@ -192,10 +202,11 @@ theorem isReduced_quotient_jacobson (h : Quiver.IsAcyclic Q) :
   isReduced_of_injective (quotientJacobsonAlgEquiv k Q h).toRingEquiv
     (quotientJacobsonAlgEquiv k Q h).toRingEquiv.injective
 
-/-- **The path algebra of a finite acyclic quiver is a basic algebra.**  This is the previous two
-results read through `TauCeti.IsBasic`: by `TauCeti.isBasic_iff_pi_divisionRing` the quotient by the
-radical is then a product of division rings -- here, one copy of `k` for each vertex -- so the
-vertices index the simple modules and the indecomposable projectives without repetition. -/
+/-- *The path algebra of a finite acyclic quiver is a basic algebra.* This is the previous two
+results read through {name}`TauCeti.IsBasic`: by {name}`TauCeti.isBasic_iff_pi_divisionRing` the
+quotient by the radical is then a product of division rings -- here, one copy of {lean}`k` for each
+vertex -- so the vertices index the simple modules and the indecomposable projectives without
+repetition. -/
 theorem isBasic (h : Quiver.IsAcyclic Q) : IsBasic (pathAlgebra k Q) :=
   (isBasic_def _).mpr
     ⟨isSemisimpleRing_quotient_jacobson k Q h, isReduced_quotient_jacobson k Q h⟩

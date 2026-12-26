@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Root
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.TitsForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indecomposable representations of positive definite quivers are bricks
@@ -18,9 +21,9 @@ from general indecomposables, whose endomorphism rings can contain nonzero nilpo
 
 ## Main results
 
-* `TauCeti.finrank_end_eq_one_of_indecomposable_of_isSinkAdmissible`: the endomorphism
+* {forward}`TauCeti.finrank_end_eq_one_of_indecomposable_of_isSinkAdmissible`: the endomorphism
   dimension for a quiver equipped with a sink-admissible ordering.
-* `TauCeti.finrank_end_eq_one_of_indecomposable`: the result assuming only positive
+* {forward}`TauCeti.finrank_end_eq_one_of_indecomposable`: the result assuming only positive
   definiteness, with the ordering chosen internally.
 
 ## Implementation notes
@@ -31,7 +34,7 @@ annihilating stage finds a representation concentrated at a single vertex, where
 
 ## References
 
-I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*
+I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_
 (1973); I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of
 Associative Algebras*, Vol. I, Chapter VII.
 -/

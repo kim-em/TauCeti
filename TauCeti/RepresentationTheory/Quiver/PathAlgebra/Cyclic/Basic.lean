@@ -9,37 +9,41 @@ public import Mathlib.Data.List.Rotate
 public import TauCeti.Algebra.Algebra.CyclicQuotient
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
 import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators and cyclic classes of paths in a path algebra
 
-In the path algebra `kQ` of a quiver `Q` over a ring `k`, every path between distinct vertices is
-the commutator of itself with its target vertex idempotent, and two closed paths related by
-rotating a factor from the front to the back differ by a commutator. Over a nontrivial commutative
-ring `k`, no closed path lies in the commutator submodule `[kQ, kQ]`: the linear functional sending
-basis paths in the rotation class of a fixed closed path to `1` and all other basis paths to `0`
-vanishes on additive commutators and evaluates to `1` on that closed path.
+In the path algebra $`kQ` of a quiver $`Q` over a ring $`k`, every path between distinct vertices is
+the commutator of itself with its target vertex idempotent, and two closed paths related by rotating
+a factor from the front to the back differ by a commutator. Over a nontrivial commutative ring $`k`,
+no closed path lies in the commutator submodule $`[kQ, kQ]`: the linear functional sending basis
+paths in the rotation class of a fixed closed path to $`1` and all other basis paths to $`0`
+vanishes on additive commutators and evaluates to $`1` on that closed path.
 
-No finiteness hypothesis on the vertex or arrow types of `Q` is needed, since `pathAlgebra k Q` is
-already a non-unital ring and `k`-module for arbitrary quivers.
+No finiteness hypothesis on the vertex or arrow types of $`Q` is needed, since
+$`\operatorname{pathAlgebra}(k, Q)` is already a non-unital ring and $`k`-module for arbitrary
+quivers.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.ofPath_mem_commutatorSubmodule_of_ne`: a basis path with distinct source and
-  target lies in the commutator submodule.
-* `TauCeti.PathAlgebra.ofPath_comp_sub_ofPath_comp_mem_commutatorSubmodule` and
-  `TauCeti.PathAlgebra.ofPath_comp_mem_commutatorSubmodule_comm`: rotating composable paths
+* {forward}`TauCeti.PathAlgebra.ofPath_mem_commutatorSubmodule_of_ne`: a basis path with distinct
+  source and target lies in the commutator submodule.
+* {forward}`TauCeti.PathAlgebra.ofPath_comp_sub_ofPath_comp_mem_commutatorSubmodule` and
+  {forward}`TauCeti.PathAlgebra.ofPath_comp_mem_commutatorSubmodule_comm`: rotating composable paths
   changes a closed path by a commutator.
-* `TauCeti.PathAlgebra.ofPath_notMem_commutatorSubmodule` and
-  `TauCeti.PathAlgebra.vertexIdempotent_notMem_commutatorSubmodule`: over a nontrivial commutative
-  ring, no closed basis path (in particular, no vertex idempotent) lies in the commutator
-  submodule.
-* `TauCeti.PathAlgebra.ofPath_mem_commutatorSubmodule_iff`: over a nontrivial commutative ring, a
-  basis path lies in `[kQ, kQ]` if and only if its endpoints are distinct.
+* {forward}`TauCeti.PathAlgebra.ofPath_notMem_commutatorSubmodule` and
+  {forward}`TauCeti.PathAlgebra.vertexIdempotent_notMem_commutatorSubmodule`: over a nontrivial
+  commutative ring, no closed basis path (in particular, no vertex idempotent) lies in the
+  commutator submodule.
+* {forward}`TauCeti.PathAlgebra.ofPath_mem_commutatorSubmodule_iff`: over a nontrivial commutative
+  ring, a basis path lies in $`[kQ, kQ]` if and only if its endpoints are distinct.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, Section 1.1 and Theorem 3.1.6, for the cyclic quotient of a path
+* J.-L. Loday, _Cyclic Homology_, Section 1.1 and Theorem 3.1.6, for the cyclic quotient of a path
   algebra as the span of cyclic classes of closed paths.
 -/
 
@@ -56,7 +60,7 @@ section Ring
 variable {k : Type w} [Ring k] {Q : Type u} [Quiver.{v} Q]
 
 /-- A basis path between distinct vertices lies in the commutator submodule: it equals the
-commutator `e_b * p - p * e_b` with its target vertex idempotent. -/
+commutator $`e_b \cdot p - p \cdot e_b` with its target vertex idempotent. -/
 theorem ofPath_mem_commutatorSubmodule_of_ne {a b : Q} (p : Path a b) (hab : a ≠ b) :
     (ofPath ⟨a, b, p⟩ : pathAlgebra k Q) ∈ commutatorSubmodule k (pathAlgebra k Q) := by
   have hcomm := mul_sub_mul_mem_commutatorSubmodule k (pathAlgebra k Q)
@@ -64,8 +68,8 @@ theorem ofPath_mem_commutatorSubmodule_of_ne {a b : Q} (p : Path a b) (hab : a �
   rwa [vertexIdempotent_mul_ofPath, ofPath_mul_vertexIdempotent_of_ne _ hab.symm,
     sub_zero] at hcomm
 
-/-- Rotating two composable paths between `a` and `b` changes their closed concatenation by an
-additive commutator. -/
+/-- Rotating two composable paths between {lean}`a` and {lean}`b` changes their closed concatenation
+by an additive commutator. -/
 theorem ofPath_comp_sub_ofPath_comp_mem_commutatorSubmodule {a b : Q} (p : Path a b)
     (q : Path b a) :
     (ofPath ⟨b, b, q.comp p⟩ - ofPath ⟨a, a, p.comp q⟩ : pathAlgebra k Q) ∈
@@ -88,8 +92,8 @@ section ClosedPath
 variable {Q : Type u} [Quiver.{v} Q]
 
 open Classical in
-/-- The linear functional on `pathAlgebra k Q` sending closed basis paths whose arrow sequence is a
-cyclic rotation of `p` to `1` and all other basis paths to `0`. -/
+/-- The linear functional on {lean}`pathAlgebra k Q` sending closed basis paths whose arrow sequence
+is a cyclic rotation of {lean}`p` to $`1` and all other basis paths to $`0`. -/
 private noncomputable def closedPathIndicator (k : Type w) [Semiring k] {a : Q} (p : Path a a) :
     pathAlgebra k Q →ₗ[k] k :=
   liftLinear k fun x =>

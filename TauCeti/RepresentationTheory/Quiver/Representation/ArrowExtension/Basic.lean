@@ -9,21 +9,23 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.Splitting
 public import Mathlib.CategoryTheory.PathCategory.MorphismProperty
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 
+set_option doc.verso true
+
 /-!
 # Extensions from arrow maps
 
-An arrow family `c : HomArrow M N` defines an extension of `M` by `N`: the vertex
-spaces are `Nᵢ × Mᵢ`, and an arrow acts by the upper triangular matrix with diagonal
-entries `N(a)`, `M(a)` and upper right entry `c(a)`. This extension splits exactly
-when `c` belongs to the range of the Hom differential. Changes of vertex splittings
-induce isomorphisms fixing both end terms, with explicit composition and inverse formulas.
+An arrow family $`c` in {forward}`QuiverRep.HomArrow` $`M` $`N` defines an extension of $`M` by
+$`N`: the vertex spaces are $`N_i \times M_i`, and an arrow acts by the upper triangular matrix with
+diagonal entries $`N(a)`, $`M(a)` and upper right entry $`c(a)`. This extension splits exactly when
+$`c` belongs to the range of the Hom differential. Changes of vertex splittings induce isomorphisms
+fixing both end terms, with explicit composition and inverse formulas.
 
 This gives concrete extensions realizing the obstructions in the cokernel of the Hom
 differential, without finiteness or acyclicity assumptions.
 
 ## References
 
-H. Derksen and J. Weyman, *An Introduction to Quiver Representations*, Chapter 1,
+H. Derksen and J. Weyman, _An Introduction to Quiver Representations_, Chapter 1,
 for the description of extensions by arrow maps modulo changes of vertex splittings.
 -/
 
@@ -38,7 +40,7 @@ universe u v w t
 variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q]
 variable (M N : QuiverRep.{u, v, w, t} k Q)
 
-/-- The representation with arrow matrices `[[N(a), c(a)], [0, M(a)]]`. -/
+/-- The representation with arrow matrices $`[[N(a), c(a)], [0, M(a)]]`. -/
 -- The vertex spaces must reduce to products to type the coordinate API.
 @[expose]
 noncomputable def arrowExtension (c : HomArrow M N) : QuiverRep.{u, v, w, t} k Q :=
@@ -103,7 +105,7 @@ theorem arrowExtensionSnd_app_apply (c : HomArrow M N) (i : Q)
     (x : vertexSpace k Q N i × vertexSpace k Q M i) :
     ((arrowExtensionSnd M N c).app ((Paths.of Q).obj i)).hom x = x.2 := (rfl)
 
-/-- The short complex `0 → N → E(c) → M → 0` associated to an arrow family. -/
+/-- The short complex $`0 \to N \to E(c) \to M \to 0` associated to an arrow family. -/
 -- The end terms must reduce to `N` and `M` to type its maps and sections.
 @[expose]
 noncomputable def arrowExtensionComplex (c : HomArrow M N) :

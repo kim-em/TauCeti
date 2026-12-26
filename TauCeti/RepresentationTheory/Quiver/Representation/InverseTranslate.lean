@@ -8,23 +8,27 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # The inverse Auslander–Reiten translate of a quiver representation
 
-For a quiver with finitely many paths, `arInverseTranslate k Q M hM` is the inverse translate
-`Tr D M` of the path-algebra module of `M`, `ModuleCat.arInverseTranslate k k`, read back as a
-representation: the right transpose of a finite minimal presentation of the `k`-dual of the module.
-The result is pointwise finite-dimensional and independent of the presentation up to isomorphism.
+For a quiver with finitely many paths, {forward}`Quiver.Representation.arInverseTranslate` applied
+to $`k`, $`Q`, $`M` and the hypothesis hM is the inverse translate $`\operatorname{Tr}(D, M)` of the
+path-algebra module of $`M`, {name}`ModuleCat.arInverseTranslate` applied to $`k` and $`k`, read
+back as a representation: the right transpose of a finite minimal presentation of the $`k`-dual of
+the module. The result is pointwise finite-dimensional and independent of the presentation up to
+isomorphism.
 
 It vanishes exactly on injectives. For an indecomposable input, it is indecomposable
 exactly when the input is non-injective, and its nonzero values are non-projective.
 These are the endpoint properties needed for inverse translation on isomorphism classes.
-The inverse comparisons with `D Tr` are in
-`TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Recovery.lean`.
+The inverse comparisons with $`D \operatorname{Tr}` are in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Recovery`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -47,8 +51,8 @@ local notation "kQ" => pathAlgebra k Q
 local notation "eRep" => quiverRepEquivalence k Q
 local notation "F" => quiverRepFunctor k Q
 
-/-- The inverse Auslander–Reiten translate `Tr D M` of a pointwise finite-dimensional
-representation: the inverse translate of its path-algebra module, read back as a
+/-- The inverse Auslander–Reiten translate $`\operatorname{Tr}(D, M)` of a pointwise
+finite-dimensional representation: the inverse translate of its path-algebra module, read back as a
 representation. -/
 noncomputable def arInverseTranslate (M : QuiverRep.{u, v, w, max u v w t} k Q)
     (hM : IsFinDim k Q M) : QuiverRep.{u, v, w, max u v w t} k Q :=
@@ -64,7 +68,7 @@ theorem arInverseTranslate_eq_quiverRepFunctor_obj (M : QuiverRep.{u, v, w, max 
       (F).obj (ModuleCat.arInverseTranslate.{u, max u v w, t} k k ((eRep).functor.obj M)) :=
   (rfl)
 
-/-- Any finite minimal presentation of the `k`-dual computes the inverse translate.
+/-- Any finite minimal presentation of the {lean}`k`-dual computes the inverse translate.
 This characterizes the construction independently of its chosen presentation. -/
 theorem nonempty_iso_arInverseTranslate (M : QuiverRep.{u, v, w, max u v w t} k Q)
     (hM : IsFinDim k Q M)

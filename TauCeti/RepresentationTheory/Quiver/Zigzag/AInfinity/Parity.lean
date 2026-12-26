@@ -12,79 +12,91 @@ import Mathlib.Algebra.Ring.Parity
 import TauCeti.Algebra.BigOperators.Finset.Involution
 import TauCeti.Data.List.ProdOfFn
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity of trace pairings on formal deformations of zigzag algebras
 
-Over a ring in which `2` or higher factorials are not invertible, the first obstruction `m_{n+2}`
-of a minimal `A∞` algebra `𝒜` isomorphic to a graded algebra `ℋ` need not be a Hochschild
-coboundary on the nose: normalizing an `A∞` isomorphism `f : 𝒜 ⟶ ℋ` to have linear part the
-identity and writing `ψ = f.taylor - letter` decomposes `m_{n+2}` on every pure word into a
-coboundary `δψ` plus the quadratic sum
+Over a ring in which $`2` or higher factorials are not invertible, the first obstruction $`m_{n+2}`
+of a minimal $`A_\infty` algebra $`\mathcal{A}` isomorphic to a graded algebra $`\mathcal{H}` need
+not be a Hochschild coboundary on the nose: normalizing an $`A_\infty` isomorphism
+$`f : \mathcal{A} \longrightarrow \mathcal{H}` to have linear part the identity and writing
+$`\psi = \operatorname{taylor}(f) - \operatorname{letter}` decomposes $`m_{n+2}` on every pure word
+into a coboundary $`\delta\psi` plus the quadratic sum
 
-```text
+```
 ∑_{2 ≤ d ≤ n} m_ℋ(ψ(x₀, …, x_{d-1}), ψ(x_d, …, x_{n+1}))
 ```
 
-(see `IsMinimal.exists_obstruction_of_tprod_eq_hochschildDifferential_add_sum_of_isIso` in
-`TauCeti.AInfinityAlgebra`).
+(see
+{name (full := TauCeti.AInfinityAlgebra.IsMinimal.exists_obstruction_of_tprod_eq_hochschildDifferential_add_sum_of_isIso)}`IsMinimal.exists_obstruction_of_tprod_eq_hochschildDifferential_add_sum_of_isIso`
+in {name}`TauCeti.AInfinityAlgebra`).
 
-For the strict path-graded zigzag algebra `Z` (`TauCeti.zigzagStrictAInfinityAlgebra`), this file
-shows that anticyclic word pairings satisfying the signless relations in even arity `2 m + 2`
-(`m ≥ 1`) and symmetric, head-preserving, balanced backtrack pairings in arity four send the
-quadratic sum to a multiple of `2`: hence on any formal minimal deformation of `Z` with
-`m₃ = ⋯ = m_{2m+1} = 0` (respectively `m₃ = 0`), such a pairing sends the first obstruction into
-the ideal `(2)`.
-In particular, whenever such a pairing evaluates to a non-even element (for instance a unit when
-`2` is not a unit) on a loop deformation, the deformation cannot be formal — complementing the
-`ℚ`-algebra and `Invertible 2` criteria in `Invariance` and removing all characteristic restrictions
-in arity four.
+For the strict path-graded zigzag algebra $`Z` ({name}`TauCeti.zigzagStrictAInfinityAlgebra`), this
+file shows that anticyclic word pairings satisfying the signless relations in even arity $`2m + 2`
+($`m \ge 1`) and symmetric, head-preserving, balanced backtrack pairings in arity four send the
+quadratic sum to a multiple of $`2`: hence on any formal minimal deformation of $`Z` with
+$`m_3 = \cdots = m_{2m+1} = 0` (respectively $`m_3 = 0`), such a pairing sends the first obstruction
+into the ideal $`(2)`. In particular, whenever such a pairing evaluates to a non-even element (for
+instance a unit when $`2` is not a unit) on a loop deformation, the deformation cannot be formal —
+complementing the $`\mathbb{Q}`-algebra and {lean}`Invertible 2` criteria in the Invariance file and
+removing all characteristic restrictions in arity four.
 
-## Why the quadratic sum pairs to `2 k`
+## Why the quadratic sum pairs to $`2k`
 
-Two involutions combine without dividing by `2`:
+Two involutions combine without dividing by $`2`:
 
-1. **Dart reversal on squares of degree-one elements.** Because `ψ` has suspended degree zero, it
-   maps every nonempty word of arrows to path length one. For any `u, v` with vanishing
+1. *Dart reversal on squares of degree-one elements.* Because $`\psi` has suspended degree zero, it
+   maps every nonempty word of arrows to path length one. For any $`u, v` with vanishing
    vertex-idempotent coordinates, expanding in the vertex-arrow-volume basis shows
-   `tr(u * v) = ∑_d coord_d(u) * coord_{d.symm}(v)` (`TauCeti.zigzagTrace_mul_eq_sum_dart`). For
-   `u = v`, the fixed-point-free involution `d ↦ d.symm` on `G.Dart` groups the sum into pairs of
-   equal terms `coord_d(u) * coord_{d.symm}(u)`, so `tr(u * u) ∈ 2 k` over **every** commutative
-   ring, including characteristic `2` (`TauCeti.even_zigzagTrace_mul_self`).
-2. **Swapping the two blocks of a cut.** In even arity `2 m + 2`:
-   * For `d ≠ m + 1`, cyclically shifting a word by `2 m + 2 - d` steps exchanges the `(d, 2m+2-d)`
-     cut with the `(2m+2-d, d)` cut, commutes the two factors inside `tr`, and multiplies an
-     anticyclic weight `a` by `(-1)^{2m+2-d}`, so the sum of the `d` and `2 m + 2 - d` contributions
-     is `(1 + (-1)^{2m+2-d}) S_d`, which is either `2 S_d` or `0`.
-   * At the midpoint `d = m + 1`, shifting a word by `m + 1` steps is an involution `τ` on words of
-     length `2 m + 2`. Free `τ`-orbits contribute `(1 + (-1)^{m+1})` times one representative, while
-     a `τ`-fixed word has two identical half-words, reducing its contribution to `tr(u * u) ∈ 2 k`.
-   * For the quartic backtrack pairing `TauCeti.zigzagBacktrackPairing` with a symmetric weight
-     matrix `a`, write `B d e` for the backtrack walk `TauCeti.zigzagBacktrackWalk G e.symm d`
-     (`e, e.symm, d, d.symm`) and `B' d e` for its one-step rotation (`e.symm, d, d.symm, e`).
-     Exchanging `(d, e) ↔ (e, d)` swaps the two halves of both `B d e` and `B' d e`, while diagonal
-     pairs `(d, d)` have two identical halves and again reduce to `tr(u * u) ∈ 2 k`.
+   $`\operatorname{tr}(u \cdot v) = \sum_d \operatorname{coord}_d(u) \cdot \operatorname{coord}_{\operatorname{symm}(d)}(v)`
+   ({name}`TauCeti.zigzagTrace_mul_eq_sum_dart`). For $`u = v`, the fixed-point-free involution
+   $`d \mapsto \operatorname{symm}(d)` on {name}`SimpleGraph.Dart` of $`G` groups the sum into pairs
+   of equal terms
+   $`\operatorname{coord}_d(u) \cdot \operatorname{coord}_{\operatorname{symm}(d)}(u)`, so
+   $`\operatorname{tr}(u \cdot u) \in 2k` over *every* commutative ring, including characteristic
+   $`2` ({name}`TauCeti.even_zigzagTrace_mul_self`).
+2. *Swapping the two blocks of a cut.* In even arity $`2m + 2`:
+   * For $`d \ne m + 1`, cyclically shifting a word by $`2m + 2 - d` steps exchanges the
+     $`(d, 2m+2-d)` cut with the $`(2m+2-d, d)` cut, commutes the two factors inside
+     $`\operatorname{tr}`, and multiplies an anticyclic weight $`a` by $`(-1)^{2m+2-d}`, so the sum
+     of the $`d` and $`2m + 2 - d` contributions is $`(1 + (-1)^{2m+2-d}) S_d`, which is either
+     $`2 S_d` or $`0`.
+   * At the midpoint $`d = m + 1`, shifting a word by $`m + 1` steps is an involution $`\tau` on
+     words of length $`2m + 2`. Free $`\tau`-orbits contribute $`(1 + (-1)^{m+1})` times one
+     representative, while a $`\tau`-fixed word has two identical half-words, reducing its
+     contribution to $`\operatorname{tr}(u \cdot u) \in 2k`.
+   * For the quartic backtrack pairing {name}`TauCeti.zigzagBacktrackPairing` with a symmetric
+     weight matrix $`a`, write $`B(d, e)` for the backtrack walk
+     $`\operatorname{zigzagBacktrackWalk}(G, \operatorname{symm}(e), d)`
+     ($`e, \operatorname{symm}(e), d, \operatorname{symm}(d)`) and $`B'(d, e)` for its one-step
+     rotation ($`\operatorname{symm}(e), d, \operatorname{symm}(d), e`). Exchanging
+     $`(d, e) \leftrightarrow (e, d)` swaps the two halves of both $`B(d, e)` and $`B'(d, e)`, while
+     diagonal pairs $`(d, d)` have two identical halves and again reduce to
+     $`\operatorname{tr}(u \cdot u) \in 2k`.
 
 ## Main results
 
-* `TauCeti.exists_zigzagWordPairing_obstruction_eq_two_mul_of_isFormal`: in even arity `2 m + 2`,
-  any anticyclic signless word pairing maps the first obstruction of a formal minimal deformation of
-  `Z` into `2 k`.
-* `TauCeti.exists_zigzagWordPairing_obstruction_eq_two_mul_of_anticyclic_of_isFormal`: the same for
-  word pairings induced by an anticyclic linear functional on a target satisfying the signless
-  preprojective relations.
-* `TauCeti.exists_zigzagBacktrackPairing_obstruction_eq_two_mul_of_isFormal`: in arity four, any
-  balanced symmetric backtrack pairing maps the quartic obstruction of a formal minimal deformation
-  of `Z` with `m₃ = 0` into `2 k`.
+* {forward}`TauCeti.exists_zigzagWordPairing_obstruction_eq_two_mul_of_isFormal`: in even arity
+  $`2m + 2`, any anticyclic signless word pairing maps the first obstruction of a formal minimal
+  deformation of $`Z` into $`2k`.
+* {forward}`TauCeti.exists_zigzagWordPairing_obstruction_eq_two_mul_of_anticyclic_of_isFormal`: the
+  same for word pairings induced by an anticyclic linear functional on a target satisfying the
+  signless preprojective relations.
+* {forward}`TauCeti.exists_zigzagBacktrackPairing_obstruction_eq_two_mul_of_isFormal`: in arity
+  four, any balanced symmetric backtrack pairing maps the quartic obstruction of a formal minimal
+  deformation of $`Z` with $`m_3 = 0` into $`2k`.
 
 ## References
 
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
   algebras*,
-  Section 4, for minimal `A∞` deformations of zigzag algebras.
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+  Section 4, for minimal $`A_\infty` deformations of zigzag algebras.
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Sections 3 and 6.1,
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Sections 3 and 6.1,
   for the Frobenius trace and quadratic dual of a zigzag algebra.
 -/
 
@@ -107,8 +119,8 @@ local notation "𝔞" d:max => zigzagMk k G (ofArrow (arrow G (SimpleGraph.Dart.
 
 section TraceParity
 
-/-- For any homogeneous cochain `ψ` of suspended degree zero, the trace of the square of `ψ` on a
-subword of arrows is even. -/
+/-- For any homogeneous cochain {lean}`ψ` of suspended degree zero, the trace of the square of
+{lean}`ψ` on a subword of arrows is even. -/
 private theorem even_zigzagTrace_mul_self_apply_subword
     {ψ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hψ : LinearMap.IsHomogeneous ψ (gradedPiece ((𝒵).grading.shift 1))
@@ -121,8 +133,8 @@ private theorem even_zigzagTrace_mul_self_apply_subword
       (apply_subword_mem_zigzagIntegerGrade_one hψ
         (fun _ ↦ zigzagMk_ofArrow_mem_zigzagIntegerGrade_one k G _) p d)
 
-/-- For a homogeneous cochain `ψ` of suspended degree zero, the trace of the binary Taylor
-operation of `𝒵` on two subwords of arrows is the negated trace of their product. -/
+/-- For a homogeneous cochain {lean}`ψ` of suspended degree zero, the trace of the binary Taylor
+operation of $`\mathcal{Z}` on two subwords of arrows is the negated trace of their product. -/
 private theorem zigzagTrace_taylor_of_tprod_two_apply_subword
     {ψ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
     (hψ : LinearMap.IsHomogeneous ψ (gradedPiece ((𝒵).grading.shift 1))
@@ -142,10 +154,10 @@ private theorem zigzagTrace_taylor_of_tprod_two_apply_subword
           (fun _ ↦ zigzagMk_ofArrow_mem_zigzagIntegerGrade_one k G _) p₁ d₁)]
   simp
 
-/-- A formal minimal `A∞` algebra with the grading and product of `𝒵` and vanishing operations in
-arities `3, …, n + 1` admits a homogeneous cochain `ψ` of suspended degree zero decomposing the
-trace of its obstruction `m_{n+2}` on arrow words into a Hochschild coboundary minus the quadratic
-cut sum. -/
+/-- A formal minimal $`A_\infty` algebra with the grading and product of $`\mathcal{Z}` and
+vanishing operations in arities $`3, \ldots, n + 1` admits a homogeneous cochain $`\psi` of
+suspended degree zero decomposing the trace of its obstruction $`m_{n+2}` on arrow words into a
+Hochschild coboundary minus the quadratic cut sum. -/
 private theorem exists_obstruction_zigzagTrace_eq_sub_sum_of_isFormal
     {𝒜 : AInfinityAlgebra k (nonisolatedZigzagQuotient k G)} (h𝒜 : 𝒜.IsMinimal)
     (hG : 𝒜.grading = (𝒵).grading) (h₂ : 𝒜.m 2 = (𝒵).m 2) {n : ℕ}
@@ -183,8 +195,8 @@ section WordParity
 variable [Fintype G.Dart]
 
 omit hns [Fintype G.Dart] in
-/-- For a dart word `w` of length `N` rotated by `r`, the complementary cut blocks at `N - r`
-agree with those of `w` at `r` in reverse order. -/
+/-- For a dart word {lean}`w` of length {lean}`N` rotated by {lean}`r`, the complementary cut blocks
+at $`N - r` agree with those of {lean}`w` at {lean}`r` in reverse order. -/
 private theorem subword_comp_finCycle {N : ℕ} (w : Fin N → G.Dart) (r : Fin N) :
     subword k (fun t ↦ 𝔞 (w (finCycle r t))) 0 (N - r) = subword k (fun t ↦ 𝔞 (w t)) r (N - r) ∧
       subword k (fun t ↦ 𝔞 (w (finCycle r t))) (N - r) r = subword k (fun t ↦ 𝔞 (w t)) 0 r := by
@@ -194,8 +206,8 @@ private theorem subword_comp_finCycle {N : ℕ} (w : Fin N → G.Dart) (r : Fin 
   exact ⟨subword_shift_zero_eq k (fun t ↦ 𝔞 (w t)) r,
     subword_shift_right_eq k (fun t ↦ 𝔞 (w t)) r⟩
 
-/-- Reindexing by a cyclic shift of `d` steps relates the `(2 * m + 2 - d, d)` cut to the
-`(d, 2 * m + 2 - d)` cut up to the anticyclicity sign `(-1) ^ d`. -/
+/-- Reindexing by a cyclic shift of {lean}`d` steps relates the $`(2 \cdot m + 2 - d, d)` cut to the
+$`(d, 2 \cdot m + 2 - d)` cut up to the anticyclicity sign $`(-1)^d`. -/
 private theorem sum_word_cut_sub_eq_neg_one_pow_mul {m : ℕ}
     {a : (Fin (2 * m + 2) → G.Dart) → k}
     (hrot : ∀ (u : Fin (2 * m + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
@@ -224,9 +236,9 @@ private theorem sum_word_cut_sub_eq_neg_one_pow_mul {m : ℕ}
   rw [hs0, hs1, zigzagTrace_mul_comm]
   ring
 
-/-- At the midpoint cut `d = m + 1` of a word of length `2 * m + 2`, shifting by `m + 1` steps is
-an involution whose fixed words have two equal half-words and whose two-element orbits pair with
-sign `1 + (-1) ^ (m + 1)`. -/
+/-- At the midpoint cut $`d = m + 1` of a word of length $`2 \cdot m + 2`, shifting by $`m + 1`
+steps is an involution whose fixed words have two equal half-words and whose two-element orbits pair
+with sign $`1 + (-1)^{m + 1}`. -/
 private theorem exists_sum_word_cut_mid_eq_two_mul {m : ℕ}
     {a : (Fin (2 * m + 2) → G.Dart) → k}
     (hrot : ∀ (u : Fin (2 * m + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
@@ -265,8 +277,8 @@ private theorem exists_sum_word_cut_mid_eq_two_mul {m : ℕ}
       mul_assoc, ← one_add_mul]
     exact ((odd_neg_one (α := k)).pow (n := m + 1)).one_add.mul_right _
 
-/-- Summing over all cuts `d ∈ [2, 2 * m]` of words of length `2 * m + 2` produces an element of
-`2 k`. -/
+/-- Summing over all cuts $`d \in [2, 2 \cdot m]` of words of length $`2 \cdot m + 2` produces an
+element of $`2k`. -/
 private theorem exists_sum_Icc_word_cut_eq_two_mul {m : ℕ}
     {a : (Fin (2 * m + 2) → G.Dart) → k}
     (hrot : ∀ (u : Fin (2 * m + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
@@ -292,11 +304,12 @@ private theorem exists_sum_Icc_word_cut_eq_two_mul {m : ℕ}
     rw [AddSubmonoid.mem_even, hS, ← one_add_mul]
     exact ((odd_neg_one (α := k)).pow (n := d)).one_add.mul_right (S d)
 
-/-- **Even-arity word pairings map formal zigzag obstructions into `2 k`.** Let `𝒜` be a minimal
-`A∞` algebra with the grading and binary operation of the strict zigzag algebra `𝒵` and
-`m₃ = ⋯ = m_{2m+1} = 0`, and let the weights `a` on words of `2 m + 2` darts be anticyclic and
-satisfy the signless relation in every consecutive pair of positions. If `𝒜` is formal, then
-`zigzagWordPairing hns (2 * m) a` sends the obstruction `m_{2m+2}` of `𝒜` into `2 k`. -/
+/-- *Even-arity word pairings map formal zigzag obstructions into $`2k`.* Let {lean}`𝒜` be a minimal
+$`A_\infty` algebra with the grading and binary operation of the strict zigzag algebra
+$`\mathcal{Z}` and $`m_3 = \cdots = m_{2m+1} = 0`, and let the weights {lean}`a` on words of
+$`2m + 2` darts be anticyclic and satisfy the signless relation in every consecutive pair of
+positions. If {lean}`𝒜` is formal, then {lean}`zigzagWordPairing hns (2 * m) a` sends the
+obstruction $`m_{2m+2}` of {lean}`𝒜` into $`2k`. -/
 theorem exists_zigzagWordPairing_obstruction_eq_two_mul_of_isFormal [DecidableEq V]
     {𝒜 : AInfinityAlgebra k (nonisolatedZigzagQuotient k G)} (h𝒜 : 𝒜.IsMinimal)
     (hG : 𝒜.grading = (𝒵).grading) (h₂ : 𝒜.m 2 = (𝒵).m 2) {m : ℕ}
@@ -315,8 +328,8 @@ theorem exists_zigzagWordPairing_obstruction_eq_two_mul_of_isFormal [DecidableEq
   obtain ⟨y, hy⟩ := exists_sum_Icc_word_cut_eq_two_mul hrot hψ
   exact ⟨-y, by rw [hy]; ring⟩
 
-/-- **Anticyclic preprojective functionals map formal even-arity zigzag obstructions into
-`2 k`.** -/
+/-- *Anticyclic preprojective functionals map formal even-arity zigzag obstructions into
+$`2k`.* -/
 theorem exists_zigzagWordPairing_obstruction_eq_two_mul_of_anticyclic_of_isFormal [DecidableEq V]
     {B : Type*} [Semiring B] [Module k B]
     {𝒜 : AInfinityAlgebra k (nonisolatedZigzagQuotient k G)} (h𝒜 : 𝒜.IsMinimal)
@@ -339,8 +352,9 @@ section BacktrackParity
 
 variable [Fintype G.Dart]
 
-/-- If a family `W d e` of four-dart words swaps its two length-two halves when `d` and `e` are
-exchanged, then any symmetric matrix `a` pairs the `(2, 2)` quadratic cut of `W` into `2 k`. -/
+/-- If a family $`W(d, e)` of four-dart words swaps its two length-two halves when $`d` and $`e` are
+exchanged, then any symmetric matrix {lean}`a` pairs the $`(2, 2)` quadratic cut of {lean}`W` into
+$`2k`. -/
 private theorem exists_sum_dart_pair_cut_eq_two_mul
     {a : Matrix G.Dart G.Dart k} (ha : a.IsSymm)
     {ψ : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G}
@@ -374,11 +388,12 @@ private theorem exists_sum_dart_pair_cut_eq_two_mul
     rw [ha.apply d e, hsw0 d e, hsw1 d e,
       zigzagTrace_mul_comm k G hns (ψ (subword k (fun t ↦ 𝔞 (W d e t)) 2 2))]
 
-/-- **Balanced backtrack pairings map formal quartic zigzag obstructions into `2 k`.** Let `𝒜` be a
-minimal `A∞` algebra with the grading and binary operation of `𝒵` and `m₃ = 0`, and let `a` be a
-symmetric matrix of weights on pairs of darts vanishing on pairs with distinct heads and satisfying
-`∑ d, a d e = a e.symm e.symm`. If `𝒜` is formal, then `zigzagBacktrackPairing hns a` sends the
-quartic obstruction `m₄` of `𝒜` into `2 k`, over every commutative ring. -/
+/-- *Balanced backtrack pairings map formal quartic zigzag obstructions into $`2k`.* Let {lean}`𝒜`
+be a minimal $`A_\infty` algebra with the grading and binary operation of $`\mathcal{Z}` and
+$`m_3 = 0`, and let {lean}`a` be a symmetric matrix of weights on pairs of darts vanishing on pairs
+with distinct heads and satisfying {lean}`∀ e, ∑ d, a d e = a e.symm e.symm`. If {lean}`𝒜` is
+formal, then {lean}`zigzagBacktrackPairing hns a` sends the quartic obstruction $`m_4` of {lean}`𝒜`
+into $`2k`, over every commutative ring. -/
 theorem exists_zigzagBacktrackPairing_obstruction_eq_two_mul_of_isFormal
     {𝒜 : AInfinityAlgebra k (nonisolatedZigzagQuotient k G)} (h𝒜 : 𝒜.IsMinimal)
     (hG : 𝒜.grading = (𝒵).grading) (h₂ : 𝒜.m 2 = (𝒵).m 2) (h₃ : 𝒜.m 3 = 0)

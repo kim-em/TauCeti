@@ -15,50 +15,56 @@ import Mathlib.Algebra.Category.ModuleCat.Simple
 import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Presentation
 import TauCeti.RingTheory.Idempotents.Jacobson
 import TauCeti.RingTheory.Idempotents.RadicalLayerExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible bound-quiver presentations and the Ext-quiver
 
-Let `A` be a finite-dimensional algebra over a field `k`, with Jacobson radical `J`, equipped with
-a complete family of nonzero orthogonal idempotents `e : Q → A` whose classes span `A ⧸ J` over
-`k`. Choosing lifts in `eⱼ J eᵢ` of a `k`-basis of each `(j, i)`-corner of `J ⧸ J ^ 2` gives a
-quiver structure on `Q` and a surjective algebra homomorphism `f : kQ →ₐ[k] A` with admissible
-kernel (`CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`).
+Let $`A` be a finite-dimensional algebra over a field $`k`, with Jacobson radical $`J`, equipped
+with a complete family of nonzero orthogonal idempotents $`e : Q \to A` whose classes span $`A / J`
+over $`k`. Choosing lifts in $`e_j J e_i` of a $`k`-basis of each $`(j, i)`-corner of $`J / J^2`
+gives a quiver structure on $`Q` and a surjective algebra homomorphism $`f` from $`kQ` to $`A` with
+admissible kernel
+({name}`CompleteOrthogonalIdempotents.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker`).
 
 This file identifies the simple modules and the arrow counts of that presentation:
 
-* each top `Sᵢ = A eᵢ / J (A eᵢ)` restricts along any `k`-algebra map `F : kQ →ₐ[k] A` sending
-  `vertexIdempotent k i` to `e i` and every loop at `i` into `J` to the vertex simple module
-  `TauCeti.vertexSimpleModule k Q i`
-  (`TauCeti.PathAlgebra.nonempty_restrictScalars_quotient_smul_top_iso_vertexSimpleModule`);
-* the tops `Sᵢ` are pairwise non-isomorphic simple modules exhausting all simple left `A`-modules
-  (`CompleteOrthogonalIdempotents.existsUnique_nonempty_linearEquiv_quotient_smul_top`);
-* the number of arrows `i ⟶ j` equals `dimₖ Ext¹_A(Sᵢ, Sⱼ)`, identifying `Q` with the Ext-quiver
-  of `A` (`CompleteOrthogonalIdempotents.exists_admissible_presentation`).
+* each top $`S_i = A e_i / J (A e_i)` restricts along any $`k`-algebra map $`F` from $`kQ` to $`A`
+  sending $`\operatorname{vertexIdempotent}(k, i)` to $`e(i)` and every loop at $`i` into $`J` to
+  the vertex simple module {name}`TauCeti.vertexSimpleModule` of $`k`, $`Q` and $`i`
+  ({forward}`TauCeti.PathAlgebra.nonempty_restrictScalars_quotient_smul_top_iso_vertexSimpleModule`);
+* the tops $`S_i` are pairwise non-isomorphic simple modules exhausting all simple left $`A`-modules
+  ({name}`CompleteOrthogonalIdempotents.existsUnique_nonempty_linearEquiv_quotient_smul_top`);
+* the number of arrows $`i \longrightarrow j` equals $`\dim_k \operatorname{Ext}^1_A(S_i, S_j)`,
+  identifying $`Q` with the Ext-quiver of $`A`
+  ({forward}`CompleteOrthogonalIdempotents.exists_admissible_presentation`).
 
-When `k` is algebraically closed and `A` is basic, the primitive block idempotents of `A ⧸ J` lift
-to such a family `e` (`TauCeti.IsBasic.exists_completeOrthogonalIdempotents`), yielding Gabriel's
-bound-quiver presentation with the Ext-quiver (`TauCeti.exists_admissible_presentation`).
+When $`k` is algebraically closed and $`A` is basic, the primitive block idempotents of $`A / J`
+lift to such a family $`e` ({name}`TauCeti.IsBasic.exists_completeOrthogonalIdempotents`), yielding
+Gabriel's bound-quiver presentation with the Ext-quiver
+({forward}`TauCeti.exists_admissible_presentation`).
 
 ## Main results
 
-* `TauCeti.PathAlgebra.nonempty_restrictScalars_quotient_smul_top_iso_vertexSimpleModule`: for a
-  complete orthogonal idempotent family `e : Q → A` spanning `A ⧸ J` over `k` and a `k`-algebra
-  homomorphism `F : kQ →ₐ[k] A` sending `vertexIdempotent k i` to `e i` and every loop at `i`
-  into `J`, restricting scalars of `A eᵢ / J (A eᵢ)` along `F` is isomorphic to
-  `TauCeti.vertexSimpleModule k Q i`.
-* `CompleteOrthogonalIdempotents.exists_admissible_presentation`: bound-quiver presentation with
-  the Ext-quiver for a split basic finite-dimensional `k`-algebra given by `e : Q → A` over any
-  field `k`.
-* `TauCeti.exists_admissible_presentation`: **Gabriel's bound-quiver presentation with the
-  Ext-quiver** for a basic finite-dimensional algebra over an algebraically closed field.
+* {forward}`TauCeti.PathAlgebra.nonempty_restrictScalars_quotient_smul_top_iso_vertexSimpleModule`:
+  for a complete orthogonal idempotent family $`e : Q \to A` spanning $`A / J` over $`k` and a
+  $`k`-algebra homomorphism $`F` from $`kQ` to $`A` sending $`\operatorname{vertexIdempotent}(k, i)`
+  to $`e(i)` and every loop at $`i` into $`J`, restricting scalars of $`A e_i / J (A e_i)` along
+  $`F` is isomorphic to {name}`TauCeti.vertexSimpleModule` of $`k`, $`Q` and $`i`.
+* {forward}`CompleteOrthogonalIdempotents.exists_admissible_presentation`: bound-quiver presentation
+  with the Ext-quiver for a split basic finite-dimensional $`k`-algebra given by $`e : Q \to A` over
+  any field $`k`.
+* {forward}`TauCeti.exists_admissible_presentation`: *Gabriel's bound-quiver presentation with the
+  Ext-quiver* for a basic finite-dimensional algebra over an algebraically closed field.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, Definition II.2.1, Theorem II.3.7, and Lemma III.2.12 (transposed to left
   modules).
-* P. Gabriel, *Indecomposable representations II*, Symposia Mathematica XI (1973), 81--104.
+* P. Gabriel, _Indecomposable representations II_, Symposia Mathematica XI (1973), 81--104.
 -/
 
 public section
@@ -75,10 +81,11 @@ universe v w
 variable {Q : Type v} [Quiver.{w} Q] [Fintype Q]
   {k : Type (max v w)} [Field k] {A : Type (max v w)} [Ring A] [Algebra k A]
 
-/-- **Restricting the simple top `A eᵢ / J (A eᵢ)` along a path-algebra map recovers the vertex
-simple `Sᵢ`.** Whenever the classes of `e` span `A ⧸ J` over `k`, `e i ∉ J`, and `F : kQ →ₐ[k] A`
-sends `vertexIdempotent k i` to `e i` and every loop at `i` into `J`, restricting scalars of
-`A eᵢ / J (A eᵢ)` along `F` gives a `kQ`-module isomorphic to `TauCeti.vertexSimpleModule k Q i`. -/
+/-- *Restricting the simple top $`A e_i / J (A e_i)` along a path-algebra map recovers the vertex
+simple $`S_i`.* Whenever the classes of {lean}`e` span $`A / J` over {lean}`k`, {lean}`e i ∉ J`, and
+$`F` from $`kQ` to $`A` sends {lean}`vertexIdempotent k i` to {lean}`e i` and every loop at
+{lean}`i` into {lean}`J`, restricting scalars of $`A e_i / J (A e_i)` along {lean}`F` gives a
+$`kQ`-module isomorphic to {lean}`TauCeti.vertexSimpleModule k Q i`. -/
 theorem nonempty_restrictScalars_quotient_smul_top_iso_vertexSimpleModule
     (F : pathAlgebra k Q →ₐ[k] A) (e : Q → A) (he : CompleteOrthogonalIdempotents e)
     (J : Ideal A) [J.IsTwoSided]
@@ -113,13 +120,14 @@ end PathAlgebra
 
 universe u
 
-/-- **Bound-quiver presentation with the Ext-quiver for a split basic finite-dimensional algebra.**
-Given a finite-dimensional `k`-algebra `A` over an arbitrary field `k` and a complete family of
-nonzero orthogonal idempotents `e : Q → A` whose classes span `A ⧸ J` over `k`, there are a finite
-quiver structure on `Q` and a surjective `k`-algebra homomorphism `f : kQ →ₐ[k] A` with admissible
-kernel sending each vertex idempotent to `e i`, under which each projective top
-`Sᵢ = A eᵢ / J (A eᵢ)` restricts along `f` to `TauCeti.vertexSimpleModule k Q i` and the arrow
-counts satisfy `card (i ⟶ j) = dimₖ Ext¹_A(Sᵢ, Sⱼ)`. -/
+/-- *Bound-quiver presentation with the Ext-quiver for a split basic finite-dimensional algebra.*
+Given a finite-dimensional {lean}`k`-algebra {lean}`A` over an arbitrary field {lean}`k` and a
+complete family of nonzero orthogonal idempotents $`e : Q \to A` whose classes span $`A / J` over
+{lean}`k`, there are a finite quiver structure on {lean}`Q` and a surjective {lean}`k`-algebra
+homomorphism $`f` from $`kQ` to $`A` with admissible kernel sending each vertex idempotent to
+$`e(i)`, under which each projective top $`S_i = A e_i / J (A e_i)` restricts along $`f` to
+$`\operatorname{vertexSimpleModule}(k, Q, i)` and the arrow counts satisfy
+$`\operatorname{card} (i \longrightarrow j) = \dim_k \operatorname{Ext}^1_A(S_i, S_j)`. -/
 theorem _root_.CompleteOrthogonalIdempotents.exists_admissible_presentation
     {k A : Type u} [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A]
     {Q : Type u} [Fintype Q] {e : Q → A} (he : CompleteOrthogonalIdempotents e)
@@ -145,11 +153,13 @@ theorem _root_.CompleteOrthogonalIdempotents.exists_admissible_presentation
       ((he.idem i).mem_jacobson_iff.not.mpr (hne i))
   · exact (hcard i j).trans (he.finrank_ext_quotient_smul_top hquot i j (hne j)).symm
 
-/-- **Gabriel's bound-quiver presentation with the Ext-quiver.** A basic finite-dimensional algebra
-`A` over an algebraically closed field `k` admits a finite quiver `Q`, a surjective `k`-algebra
-homomorphism `f : kQ →ₐ[k] A` with admissible kernel, and a family `S : Q → ModuleCat A` of simple
-modules exhausting the simple left `A`-modules without repetition, restricting along `f` to the
-vertex simple `kQ`-modules, and satisfying `card (i ⟶ j) = dimₖ Ext¹_A(Sᵢ, Sⱼ)`. -/
+/-- *Gabriel's bound-quiver presentation with the Ext-quiver.* A basic finite-dimensional algebra
+{lean}`A` over an algebraically closed field {lean}`k` admits a finite quiver $`Q`, a surjective
+{lean}`k`-algebra homomorphism $`f` from $`kQ` to $`A` with admissible kernel, and a family $`S`
+from $`Q` to {name}`ModuleCat` over $`A` of simple modules exhausting the simple left
+{lean}`A`-modules without repetition, restricting along $`f` to the vertex simple $`kQ`-modules, and
+satisfying $`\operatorname{card} (i \longrightarrow j) = \dim_k \operatorname{Ext}^1_A(S_i, S_j)`.
+-/
 theorem exists_admissible_presentation (k A : Type u) [Field k] [IsAlgClosed k] [Ring A]
     [Algebra k A] [FiniteDimensional k A] (hA : IsBasic A) :
     ∃ (Q : Type u) (_ : Quiver Q) (_ : Fintype Q) (_ : ∀ i j : Q, Fintype (i ⟶ j))

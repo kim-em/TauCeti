@@ -8,28 +8,30 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.InducedSubgraph
 import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
 
-/-!
-# The bad characteristic of the type-`D` cyclic quotient
+set_option doc.verso true
 
-For every `n ≥ 4`, the degree-four cyclic quotient of the signless preprojective algebra of
-`Dₙ` is nonzero in characteristic two. Retaining the first four nodes gives an induced
-`D₄` subdiagram. The quotient killing the other nodes sends the closed walk through the fork,
-its adjacent long-arm node, and one fork leaf to the detecting walk in `D₄`.
+/-!
+# The bad characteristic of the type-$`D` cyclic quotient
+
+For every $`n \ge 4`, the degree-four cyclic quotient of the signless preprojective algebra of
+$`D_n` is nonzero in characteristic two. Retaining the first four nodes gives an induced
+$`D_4` subdiagram. The quotient killing the other nodes sends the closed walk through the fork,
+its adjacent long-arm node, and one fork leaf to the detecting walk in $`D_4`.
 
 Over a field, combine this class with the positive-degree vanishing away from characteristic
-two: the degree-four piece consists of commutators exactly when `2 ≠ 0`. The bipartite sign
+two: the degree-four piece consists of commutators exactly when $`2 \ne 0`. The bipartite sign
 rescaling gives both statements for the additive preprojective algebra of every orientation.
 These are statements about zeroth Hochschild homology, not intrinsic formality itself.
 
 Products are in later-factor-first order. The nonvanishing argument works over every nontrivial
-commutative ring with `2 = 0`, without a field hypothesis. As in the neighboring type-`D`
-modules, select `SimpleGraph.neighborSetFintypeOfFinite` when writing signless quotient carriers.
+commutative ring with $`2 = 0`, without a field hypothesis. As in the neighboring type-$`D` modules,
+select {name}`SimpleGraph.neighborSetFintypeOfFinite` when writing signless quotient carriers.
 
 ## References
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, https://arxiv.org/abs/math/0609006.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, for the role of these cyclic classes in bad characteristic.
 -/
 
@@ -73,7 +75,7 @@ variable (k : Type*) [CommRing k] {n : ℕ}
 local notation "G" => diagramGraph (DynkinType.cartanMatrix (DynkinType.D n))
 local notation "Π" => signlessPreprojectiveAlgebra k (DoubledQuiver G)
 
-/-- In characteristic two, the signless preprojective algebra of `Dₙ`, `n ≥ 4`, has a
+/-- In characteristic two, the signless preprojective algebra of $`D_n`, $`n \ge 4`, has a
 homogeneous element of degree four which is not a sum of commutators. -/
 theorem exists_mem_signlessPreprojectiveGrade_D_four_notMem_commutatorSubmodule
     [Nontrivial k] (hn : 4 ≤ n) (h2 : (2 : k) = 0) :
@@ -82,8 +84,8 @@ theorem exists_mem_signlessPreprojectiveGrade_D_four_notMem_commutatorSubmodule
   exists_mem_signlessPreprojectiveGrade_four_notMem_commutatorSubmodule_of_d4_embedding
     k (d4ForkEmbedding hn) h2
 
-/-- In characteristic two, the additive preprojective algebra of every orientation of `Dₙ`,
-`n ≥ 4`, has a degree-four element which is not a sum of commutators. -/
+/-- In characteristic two, the additive preprojective algebra of every orientation of $`D_n`,
+$`n \ge 4`, has a degree-four element which is not a sum of commutators. -/
 theorem exists_mem_preprojectiveGrade_D_four_notMem_commutatorSubmodule
     [Nontrivial k] (hn : 4 ≤ n) (h2 : (2 : k) = 0) (o : Orientation G) :
     ∃ z : preprojectiveAlgebra k (OrientedQuiver G o),
@@ -101,7 +103,7 @@ variable {k : Type*} [Field k] {n : ℕ}
 local notation "G" => diagramGraph (DynkinType.cartanMatrix (DynkinType.D n))
 local notation "Π" => signlessPreprojectiveAlgebra k (DoubledQuiver G)
 
-/-- For `Dₙ`, `n ≥ 4`, the degree-four cyclic quotient vanishes exactly outside
+/-- For $`D_n`, $`n \ge 4`, the degree-four cyclic quotient vanishes exactly outside
 characteristic two. -/
 theorem signlessPreprojectiveGrade_D_four_le_commutatorSubmodule_iff (hn : 4 ≤ n) :
     signlessPreprojectiveGrade k (DoubledQuiver G) 4 ≤ commutatorSubmodule k Π ↔
@@ -113,7 +115,7 @@ theorem signlessPreprojectiveGrade_D_four_le_commutatorSubmodule_iff (hn : 4 ≤
   · exact signlessPreprojectiveGrade_D_le_commutatorSubmodule k
       (isUnit_iff_ne_zero.mpr h2) (by decide)
 
-/-- For every orientation of `Dₙ`, `n ≥ 4`, the degree-four cyclic quotient of the additive
+/-- For every orientation of $`D_n`, $`n \ge 4`, the degree-four cyclic quotient of the additive
 preprojective algebra vanishes exactly outside characteristic two. -/
 theorem preprojectiveGrade_D_four_le_commutatorSubmodule_iff (hn : 4 ≤ n)
     (o : Orientation G) :

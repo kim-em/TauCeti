@@ -6,35 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial-coefficient homomorphism of a path algebra
 
 Reading off the coordinates of an element of a path algebra on the trivial paths gives the
-algebra homomorphism `TauCeti.PathAlgebra.trivialCoeff : pathAlgebra k Q →ₐ[k] (Q → k)`.
+algebra homomorphism {forward}`TauCeti.PathAlgebra.trivialCoeff` from {name}`TauCeti.pathAlgebra`
+$`k` $`Q` to $`Q \to k`, a homomorphism of $`k`-algebras.
 Concatenation adds path lengths, so a product path is trivial exactly when both factors are
 trivial at the same vertex. This makes the coordinate projection multiplicative.
 
-The map needs only a commutative base semiring and finitely many vertices. It is onto: a family
-of coefficients is represented by the corresponding linear combination of vertex idempotents.
-It kills every path of positive length and sends each vertex idempotent to the indicator of
-that vertex. Its kernel is the arrow ideal. Over a commutative ring it induces the equivalence
-`TauCeti.PathAlgebra.quotientArrowIdealAlgEquiv` of the quotient by the arrow ideal with `Q → k`,
-constructed in `TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient`.
+The map needs only a commutative base semiring and finitely many vertices. It is onto: a family of
+coefficients is represented by the corresponding linear combination of vertex idempotents. It kills
+every path of positive length and sends each vertex idempotent to the indicator of that vertex. Its
+kernel is the arrow ideal. Over a commutative ring it induces the equivalence
+{name (scope := "TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient")}`TauCeti.PathAlgebra.quotientArrowIdealAlgEquiv`
+of the quotient by the arrow ideal with $`Q \to k`, constructed in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient`.
 
 ## Main definitions and results
 
-* `TauCeti.PathAlgebra.trivialCoeff`: the trivial-coordinate algebra homomorphism.
-* `TauCeti.PathAlgebra.trivialCoeff_apply`: evaluation on a vertex is the corresponding path
-  coordinate.
-* `TauCeti.PathAlgebra.trivialCoeff_ofPath_of_length_pos` and
-  `TauCeti.PathAlgebra.trivialCoeff_ofArrow`: positive-length paths and arrows map to zero.
-* `TauCeti.PathAlgebra.trivialCoeff_vertexIdempotent`: the vertex idempotent maps to its indicator.
-* `TauCeti.PathAlgebra.trivialCoeff_surjective`: every family of trivial coordinates occurs.
+* {forward}`TauCeti.PathAlgebra.trivialCoeff`: the trivial-coordinate algebra homomorphism.
+* {forward}`TauCeti.PathAlgebra.trivialCoeff_apply`: evaluation on a vertex is the corresponding
+  path coordinate.
+* {forward}`TauCeti.PathAlgebra.trivialCoeff_ofPath_of_length_pos` and
+  {forward}`TauCeti.PathAlgebra.trivialCoeff_ofArrow`: positive-length paths and arrows map to zero.
+* {forward}`TauCeti.PathAlgebra.trivialCoeff_vertexIdempotent`: the vertex idempotent maps to its
+  indicator.
+* {forward}`TauCeti.PathAlgebra.trivialCoeff_surjective`: every family of trivial coordinates
+  occurs.
 
 ## References
 
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. II and III.
 -/
 
@@ -58,7 +65,7 @@ private theorem repr_nil_single_self (v : Q) (c : k) :
   rw [pathAlgebraBasis_repr_single, Finsupp.single_eq_same]
 
 variable {k Q} in
-/-- The coordinate of any other basis path on the trivial path at `v` vanishes. -/
+/-- The coordinate of any other basis path on the trivial path at {lean}`v` vanishes. -/
 private theorem repr_nil_single_of_ne {v : Q} {x : Quiver.TotalPath Q}
     (hx : x ≠ ⟨v, v, Quiver.Path.nil⟩) (c : k) :
     (pathAlgebraBasis k Q).repr (single x c) ⟨v, v, Quiver.Path.nil⟩ = 0 := by
@@ -120,7 +127,7 @@ private theorem repr_nil_mul (v : Q) (f g : pathAlgebra k Q) :
 variable [Finite Q]
 
 variable {k Q} in
-/-- The unit has coordinate `1` on every trivial path. -/
+/-- The unit has coordinate $`1` on every trivial path. -/
 private theorem repr_nil_one (v : Q) :
     (pathAlgebraBasis k Q).repr (1 : pathAlgebra k Q) ⟨v, v, Quiver.Path.nil⟩ = 1 := by
   let := Fintype.ofFinite Q
@@ -138,11 +145,12 @@ section TrivialCoeff
 
 variable (k : Type w) (Q : Type u) [CommSemiring k] [Quiver.{v} Q] [Finite Q]
 
-/-- **The trivial-coefficient homomorphism** of a path algebra: an element is sent to the family of
+/-- *The trivial-coefficient homomorphism* of a path algebra: an element is sent to the family of
 its coordinates on the trivial paths, one for each vertex. Concatenation adds lengths, so this is
 multiplicative. It is surjective with kernel the arrow ideal. Over a commutative ring it induces
-`TauCeti.PathAlgebra.quotientArrowIdealAlgEquiv`, the equivalence of the quotient by the arrow ideal
-with `Q → k` constructed in `TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient`. -/
+{name (scope := "TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient")}`TauCeti.PathAlgebra.quotientArrowIdealAlgEquiv`,
+the equivalence of the quotient by the arrow ideal with $`Q \to k` constructed in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient`. -/
 noncomputable def trivialCoeff : pathAlgebra k Q →ₐ[k] (Q → k) where
   toFun f v := (pathAlgebraBasis k Q).repr f ⟨v, v, Quiver.Path.nil⟩
   map_one' := funext fun v => repr_nil_one v
@@ -170,13 +178,13 @@ theorem trivialCoeff_ofPath_of_length_pos {x : Quiver.TotalPath Q} (hx : 0 < x.2
   exact repr_nil_single_of_ne (fun h => (Nat.ne_of_gt hx) (Quiver.TotalPath.eq_nil_iff.1 h).2) 1
 
 /-- An arrow has all its trivial coordinates zero: the arrows are what the trivial-coefficient
-homomorphism kills. Deliberately not a `simp` lemma, `TauCeti.PathAlgebra.ofArrow_eq_ofPath`
-already rewriting its left-hand side. -/
+homomorphism kills. Deliberately not a {tactic}`simp` lemma,
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewriting its left-hand side. -/
 theorem trivialCoeff_ofArrow {a b : Q} (e : a ⟶ b) : trivialCoeff k Q (ofArrow e) = 0 := by
   rw [ofArrow_eq_ofPath]
   exact trivialCoeff_ofPath_of_length_pos (by simp)
 
-/-- The vertex idempotent at `v` is sent to the indicator of `v`. -/
+/-- The vertex idempotent at {lean}`v` is sent to the indicator of {lean}`v`. -/
 @[simp]
 theorem trivialCoeff_vertexIdempotent [DecidableEq Q] (v : Q) :
     trivialCoeff k Q (vertexIdempotent k v) = Pi.single v 1 := by
@@ -190,8 +198,8 @@ theorem trivialCoeff_vertexIdempotent [DecidableEq Q] (v : Q) :
 
 variable (k Q)
 
-/-- **Every family of scalars is the family of trivial coordinates of an element**: the
-trivial-coefficient homomorphism is onto, a preimage of `c` being `∑ᵥ c v • eᵥ`. -/
+/-- *Every family of scalars is the family of trivial coordinates of an element*: the
+trivial-coefficient homomorphism is onto, a preimage of $`c` being $`\sum_v c(v) \cdot e_v`. -/
 theorem trivialCoeff_surjective : Function.Surjective (trivialCoeff k Q) := by
   let := Fintype.ofFinite Q
   intro c

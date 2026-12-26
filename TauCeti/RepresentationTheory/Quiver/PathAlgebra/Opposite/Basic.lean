@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Opposite
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposites of path algebras
@@ -20,8 +23,8 @@ reversal-invariant relations to the opposite algebra.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.reverseOpAlgEquiv`: the algebra isomorphism from a path algebra to its
-  opposite induced by path reversal.
+* {forward}`TauCeti.PathAlgebra.reverseOpAlgEquiv`: the algebra isomorphism from a path algebra to
+  its opposite induced by path reversal.
 -/
 
 public section
@@ -103,8 +106,8 @@ theorem reverseOpAlgEquiv_vertexIdempotent (a : Q) :
   simpa only [vertexIdempotent_eq_single, ofPath_eq_single, Quiver.TotalPath.reverse_mk,
     Path.reverse] using reverseOpAlgEquiv_ofPath k Q ⟨a, a, Path.nil⟩
 
-/-- Path reversal sends an arrow to the opposite of its reversed arrow. This is not a `simp`
-lemma, since `TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand side. -/
+/-- Path reversal sends an arrow to the opposite of its reversed arrow. This is not a {tactic}`simp`
+lemma, since {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand side. -/
 theorem reverseOpAlgEquiv_ofArrow {a b : Q} (e : a ⟶ b) :
     reverseOpAlgEquiv k Q (ofArrow e) = op (ofArrow (Quiver.reverse e)) := by
   simp

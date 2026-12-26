@@ -9,59 +9,65 @@ public import TauCeti.Algebra.Module.Injective.SelfInjective
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Resolution
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.SelfInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul defect of a finite-dimensional preprojective algebra
 
-Let `Q` be a finite quiver and `Π = Π_k(Q)` its preprojective algebra over a field `k`. The Koszul
-complex of the vertex module `S_v`,
+Let $`Q` be a finite quiver and $`\Pi = \Pi_k(Q)` its preprojective algebra over a field $`k`. The
+Koszul complex of the vertex module $`S_v`,
 
-```text
+```
 0 ⟶ e_v Π ⟶ ⨁_{b : i ⟶ v} e_i Π ⟶ e_v Π ⟶ S_v ⟶ 0,
 ```
 
 is exact except possibly at its left end, whose defect is the kernel
 
-```text
+```
 K_v = {y ∈ e_v Π | b* y = 0 for every arrow b of the doubled quiver into v}
 ```
 
-of the left map `y ↦ (ε_b b* y)_b` (`TauCeti.preprojectiveKoszulLeft`). Since the reverses `b*` are
-all the arrows leaving `v`, `K_v` consists of the elements of `e_v Π` killed by every path of
-positive length on the left. It vanishes at every vertex exactly when these Koszul complexes are
-projective resolutions, as for every orientation of a connected graph which is not a tree
-(`TauCeti.preprojectiveKoszulLeft_injective_of_not_isAcyclic`). This file computes it when `Π` is
-finite-dimensional, which by
-`TauCeti.finiteDimensional_preprojectiveAlgebra_of_iso` covers every orientation of a
-simply-laced Dynkin diagram: **`K_v` is one-dimensional at every vertex**, spanned by a single
-element `y_v` of some graded corner `e_v Π_n e_u`. So the Koszul complex fails to be a resolution
-by exactly a one-dimensional simple module at its left end, concentrated in one degree.
+of the left map $`y \mapsto (\varepsilon_b b^* y)_b` ({name}`TauCeti.preprojectiveKoszulLeft`).
+Since the reverses $`b^*` are all the arrows leaving $`v`, $`K_v` consists of the elements of
+$`e_v \Pi` killed by every path of positive length on the left. It vanishes at every vertex exactly
+when these Koszul complexes are projective resolutions, as for every orientation of a connected
+graph which is not a tree
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.NonTree")}`TauCeti.preprojectiveKoszulLeft_injective_of_not_isAcyclic`).
+This file computes it when $`\Pi` is finite-dimensional, which by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.FiniteDimensional")}`TauCeti.finiteDimensional_preprojectiveAlgebra_of_iso`
+covers every orientation of a simply-laced Dynkin diagram: *$`K_v` is one-dimensional at every
+vertex*, spanned by a single element $`y_v` of some graded corner $`e_v \Pi_n e_u`. So the Koszul
+complex fails to be a resolution by exactly a one-dimensional simple module at its left end,
+concentrated in one degree.
 
 Through the Koszul defect formula
-(`TauCeti.finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`), the dimensions of
-the graded corners `e_v Π_n e_i` of a finite-dimensional preprojective algebra therefore satisfy
-the recursion `dim e_v Π_{m+2} e_i + dim e_v Π_m e_i = ∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i` of a
-Koszul algebra in every degree `m` and at every vertex `i`, except at the single pair `(n, u)`
-attached to `v`, where the left side exceeds the right by one. Brenner, Butler and King's almost
-Koszul property of the Dynkin preprojective algebras asks moreover that every `K_v` sit in the top
-degree of `Π`; that identification of the degree `n` is not proved here.
+({name}`TauCeti.finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`), the
+dimensions of the graded corners $`e_v \Pi_n e_i` of a finite-dimensional preprojective algebra
+therefore satisfy the recursion
+$`\dim e_v \Pi_{m+2} e_i + \dim e_v \Pi_m e_i = \sum_w \#(w \to v) \dim e_w \Pi_{m+1} e_i` of a
+Koszul algebra in every degree $`m` and at every vertex $`i`, except at the single pair $`(n, u)`
+attached to $`v`, where the left side exceeds the right by one. Brenner, Butler and King's almost
+Koszul property of the Dynkin preprojective algebras asks moreover that every $`K_v` sit in the top
+degree of $`\Pi`; that identification of the degree $`n` is not proved here.
 
 ## Main results
 
-* `TauCeti.exists_mem_preprojectiveCorner_forall_exists_eq_smul`: `K_v` is the line through a
-  nonzero element of a graded corner `e_v Π_n e_u`.
-* `TauCeti.finrank_ker_preprojectiveKoszulLeft`: the kernel of the left Koszul map is
+* {forward}`TauCeti.exists_mem_preprojectiveCorner_forall_exists_eq_smul`: $`K_v` is the line
+  through a nonzero element of a graded corner $`e_v \Pi_n e_u`.
+* {forward}`TauCeti.finrank_ker_preprojectiveKoszulLeft`: the kernel of the left Koszul map is
   one-dimensional.
-* `TauCeti.exists_forall_finrank_preprojectiveCorner_inf_iInf_ker_eq`: its graded pieces
-  `K_m(i, v) ⊆ e_v Π_m e_i` all vanish except one, which is one-dimensional.
-* `TauCeti.exists_forall_finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`:
+* {forward}`TauCeti.exists_forall_finrank_preprojectiveCorner_inf_iInf_ker_eq`: its graded pieces
+  $`K_m(i, v) \subseteq e_v \Pi_m e_i` all vanish except one, which is one-dimensional.
+* {forward}`TauCeti.exists_forall_finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner`:
   the dimension recursion with its single defect.
 
 ## References
 
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Sections 3 and 4.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), Sections 2 and 3.
 * M. Ikeda and T. Nakayama, *On some characteristic properties of quasi-Frobenius and regular
   rings*, Proc. Amer. Math. Soc. 5 (1954).
@@ -105,8 +111,8 @@ section Kernel
 
 variable {k} {v : Q} {y : preprojectiveAlgebra k Q}
 
-/-- Every arrow of the doubled quiver kills, on the left, an element of `e_v Π` killed by the
-arrows leaving `v`. -/
+/-- Every arrow of the doubled quiver kills, on the left, an element of $`e_v \Pi` killed by the
+arrows leaving {lean}`v`. -/
 private theorem preprojectiveMk_ofArrow_mul_eq_zero (hy : π (doubledVertexIdempotent k v) * y = y)
     (hb : ∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
       π (ofArrow (Quiver.reverse b)) * y = 0)
@@ -117,8 +123,8 @@ private theorem preprojectiveMk_ofArrow_mul_eq_zero (hy : π (doubledVertexIdemp
   · rw [← hy, ← mul_assoc, ← map_mul, doubledVertexIdempotent_def, ofArrow_eq_ofPath,
       ofPath_mul_vertexIdempotent_of_ne _ (Ne.symm hi), map_zero, zero_mul]
 
-/-- Every path of positive length kills, on the left, an element of `e_v Π` killed by the arrows
-leaving `v`. -/
+/-- Every path of positive length kills, on the left, an element of $`e_v \Pi` killed by the arrows
+leaving {lean}`v`. -/
 private theorem preprojectiveMk_ofPath_mul_eq_zero (hy : π (doubledVertexIdempotent k v) * y = y)
     (hb : ∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
       π (ofArrow (Quiver.reverse b)) * y = 0)
@@ -136,9 +142,9 @@ private theorem preprojectiveMk_ofPath_mul_eq_zero (hy : π (doubledVertexIdempo
     · rw [ih hpos, mul_zero]
 
 variable (k) in
-/-- **Every element acts on the left Koszul kernel by a scalar**: for `r ∈ Π` there is one `t ∈ k`
-with `r y = t y` for every `y ∈ e_v Π` killed by the arrows leaving `v`, namely the coefficient of
-the trivial path at `v` in `r`. -/
+/-- *Every element acts on the left Koszul kernel by a scalar*: for $`r \in \Pi` there is one
+$`t \in k` with $`r y = t y` for every $`y \in e_v \Pi` killed by the arrows leaving {lean}`v`,
+namely the coefficient of the trivial path at {lean}`v` in {lean}`r`. -/
 private theorem exists_forall_mul_eq_smul (v : Q) (r : Π) :
     ∃ t : k, ∀ y : Π, π (doubledVertexIdempotent k v) * y = y →
       (∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
@@ -168,9 +174,9 @@ private theorem exists_forall_mul_eq_smul (v : Q) (r : Π) :
         rw [smul_mul_assoc, preprojectiveMk_ofPath_mul_eq_zero hy hb p hpos, smul_zero,
           zero_smul]⟩
 
-/-- **The left Koszul kernel is generated by any of its nonzero elements**, over a left
-self-injective preprojective algebra: if `y` and `z` lie in `e_v Π` and are killed by the arrows
-leaving `v`, and `y ≠ 0`, then `z ∈ y Π`. -/
+/-- *The left Koszul kernel is generated by any of its nonzero elements*, over a left self-injective
+preprojective algebra: if {lean}`y` and {lean}`z` lie in $`e_v \Pi` and are killed by the arrows
+leaving {lean}`v`, and $`y \ne 0`, then $`z \in y \Pi`. -/
 private theorem exists_eq_mul_of_ne_zero [Module.Injective Π Π] {z : Π}
     (hy : π (doubledVertexIdempotent k v) * y = y)
     (hyb : ∀ (w : Symmetrify Q) (b : w ⟶ Symmetrify.of.obj v),
@@ -193,9 +199,9 @@ end Kernel
 
 section FiniteDimensional
 
-/-- The left Koszul kernel of a finite-dimensional preprojective algebra is nonzero at every
-vertex `v`: some nonzero `y ∈ e_v Π` is killed by the reverse `b*` of every arrow `b` of the doubled
-quiver into `v`. -/
+/-- The left Koszul kernel of a finite-dimensional preprojective algebra is nonzero at every vertex
+{lean}`v`: some nonzero $`y \in e_v \Pi` is killed by the reverse $`b^*` of every arrow $`b` of the
+doubled quiver into {lean}`v`. -/
 private theorem exists_ne_zero_forall_ofArrow_reverse_mul_eq_zero
     [FiniteDimensional k Π] (v : Q) :
     ∃ y : Π, π (doubledVertexIdempotent k v) * y = y ∧ y ≠ 0 ∧
@@ -225,9 +231,9 @@ private theorem exists_ne_zero_forall_ofArrow_reverse_mul_eq_zero
       (preprojectiveMk_mem_preprojectiveGrade k Q (ofArrow_mem_grade_one _)) (by omega)] at h0
   exact preprojectiveMk_vertexIdempotent_ne_zero k (Symmetrify.of.obj v) h0
 
-/-- If `y₁` is killed on the right by every arrow, then right multiplication of its cut-down
-`y₁ e_u` by any element of the preprojective algebra stays on the line spanned by `y₁ e_u`: the
-scalar is the coefficient of `e_u`. -/
+/-- If {lean}`y₁` is killed on the right by every arrow, then right multiplication of its cut-down
+$`y_1 e_u` by any element of the preprojective algebra stays on the line spanned by $`y_1 e_u`: the
+scalar is the coefficient of $`e_u`. -/
 private theorem exists_mul_vertexIdempotent_mul_eq_smul {y₁ : Π}
     (hright : ∀ {i j : Symmetrify Q} (c : i ⟶ j), y₁ * π (ofArrow c) = 0)
     (u : Symmetrify Q) (r : Π) :
@@ -259,10 +265,10 @@ private theorem exists_mul_vertexIdempotent_mul_eq_smul {y₁ : Π}
       · rw [hright, zero_mul, smul_zero, zero_smul]
       · rw [map_zero, mul_zero, zero_mul, smul_zero, zero_smul]
 
-/-- **The left Koszul kernel of a finite-dimensional preprojective algebra is a line.** At every
-vertex `v` there are a degree `n`, a vertex `u` and a nonzero `y ∈ e_v Π_n e_u`, killed by the
-reverse `b*` of every arrow `b` of the doubled quiver into `v`, such that every `z ∈ e_v Π` killed
-by all those `b*` is a scalar multiple of `y`. -/
+/-- *The left Koszul kernel of a finite-dimensional preprojective algebra is a line.* At every
+vertex {lean}`v` there are a degree $`n`, a vertex $`u` and a nonzero $`y \in e_v \Pi_n e_u`, killed
+by the reverse $`b^*` of every arrow $`b` of the doubled quiver into {lean}`v`, such that every
+$`z \in e_v \Pi` killed by all those $`b^*` is a scalar multiple of $`y`. -/
 theorem exists_mem_preprojectiveCorner_forall_exists_eq_smul [FiniteDimensional k Π] (v : Q) :
     ∃ (n : ℕ) (u : Q) (y : Π),
       y ∈ preprojectiveCorner k Q n (Symmetrify.of.obj u) (Symmetrify.of.obj v) ∧ y ≠ 0 ∧
@@ -327,8 +333,8 @@ theorem exists_mem_preprojectiveCorner_forall_exists_eq_smul [FiniteDimensional 
   · obtain ⟨r, rfl⟩ := exists_eq_mul_of_ne_zero hy.1 hy.2 hu hz hzb
     exact hline r
 
-/-- **The kernel of the left Koszul map of a finite-dimensional preprojective algebra is
-one-dimensional**, at every vertex: the Koszul complex of the vertex module `S_v` fails to be a
+/-- *The kernel of the left Koszul map of a finite-dimensional preprojective algebra is
+one-dimensional*, at every vertex: the Koszul complex of the vertex module $`S_v` fails to be a
 resolution by exactly a line at its left end. -/
 theorem finrank_ker_preprojectiveKoszulLeft [FiniteDimensional k Π] (v : Q) :
     Module.finrank k (LinearMap.ker (preprojectiveKoszulLeft k v)) = 1 := by
@@ -361,10 +367,10 @@ theorem finrank_ker_preprojectiveKoszulLeft [FiniteDimensional k Π] (v : Q) :
     exact (mem_preprojectiveRightProjective_iff k _ _).1 x.val.property) ((hmem _).1 x.property)
   exact ⟨t, by ext; simp [y', ht]⟩
 
-/-- **The graded pieces of the left Koszul kernel**: for a finite-dimensional preprojective
-algebra and a vertex `v`, the spaces `K_m(i, v)` of `y ∈ e_v Π_m e_i` killed by the reverse `b*` of
-every arrow `b` of the doubled quiver into `v` all vanish, except for a single pair `(n, u)`, where
-`K_n(u, v)` is one-dimensional. -/
+/-- *The graded pieces of the left Koszul kernel*: for a finite-dimensional preprojective algebra
+and a vertex {lean}`v`, the spaces $`K_m(i, v)` of $`y \in e_v \Pi_m e_i` killed by the reverse
+$`b^*` of every arrow $`b` of the doubled quiver into {lean}`v` all vanish, except for a single pair
+$`(n, u)`, where $`K_n(u, v)` is one-dimensional. -/
 theorem exists_forall_finrank_preprojectiveCorner_inf_iInf_ker_eq [DecidableEq Q]
     [FiniteDimensional k Π] (v : Q) :
     ∃ (n : ℕ) (u : Q), ∀ (m : ℕ) (i : Q),
@@ -440,15 +446,15 @@ theorem finrank_preprojectiveCorner_inf_iInf_ker_eq_of_mem [DecidableEq Q]
   obtain ⟨rfl, rfl⟩ := hnu
   exact hdim m i
 
-/-- **The dimension recursion of a finite-dimensional preprojective algebra.** For every vertex `v`
-there is a single pair `(n, u)` such that
+/-- *The dimension recursion of a finite-dimensional preprojective algebra.* For every vertex
+{lean}`v` there is a single pair $`(n, u)` such that
 
-```text
+```
 dim e_v Π_{m+2} e_i + dim e_v Π_m e_i = ∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i + δ_{(m, i), (n, u)}
 ```
 
-for every degree `m` and every vertex `i`, the sum running over the arrows of the doubled quiver
-into `v`. Away from `(n, u)` this is the recursion of a Koszul algebra. -/
+for every degree $`m` and every vertex $`i`, the sum running over the arrows of the doubled quiver
+into {lean}`v`. Away from $`(n, u)` this is the recursion of a Koszul algebra. -/
 theorem exists_forall_finrank_preprojectiveCorner_add_two_add_finrank_preprojectiveCorner
     [DecidableEq Q] [FiniteDimensional k Π] (v : Q) :
     ∃ (n : ℕ) (u : Q), ∀ (m : ℕ) (i : Q),

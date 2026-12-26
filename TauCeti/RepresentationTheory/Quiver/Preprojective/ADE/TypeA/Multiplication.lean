@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.NormalForm
 
-/-!
-# Multiplication of type-`A` preprojective normal forms
+set_option doc.verso true
 
-In the signless preprojective algebra of `0 — ⋯ — (n - 1)`, left multiplication by an
+/-!
+# Multiplication of type-$`A` preprojective normal forms
+
+In the signless preprojective algebra of $`0 - \cdots - (n - 1)`, left multiplication by an
 arrow extends the end of a valley word. An upward arrow extends its climb. A downward
-arrow pushes the bottom down by one, with sign `(-1)` to the number of climbs; if the
+arrow pushes the bottom down by one, with sign $`(-1)` to the number of climbs; if the
 bottom is already zero, the product vanishes. An arrow with the wrong source also
 annihilates the word.
 
@@ -22,10 +24,10 @@ and for the Frobenius pairing, without assuming independence of the spanning wor
 They hold over any commutative ring, including characteristic two, and use
 later-factor-first path multiplication.
 
-The valley from `a` to `b` with bottom `m`, followed by the valley from `b` to `c` with
-bottom `l`, has formal bottom `m + l - b`. If this is negative, the product vanishes.
+The valley from $`a` to $`b` with bottom $`m`, followed by the valley from $`b` to $`c` with
+bottom $`l`, has formal bottom $`m + l - b`. If this is negative, the product vanishes.
 Otherwise the product is the resulting valley times the sign
-`(-1)^((b-l)*(b-m))`. Products are in later-factor-first order.
+$`(-1)^{(b-l)\cdot(b-m)}`. Products are in later-factor-first order.
 
 These formulas determine multiplication on the corner spanning families over any commutative
 ring, including characteristic two. They supply the products whose top-degree coefficients
@@ -33,13 +35,13 @@ enter a Frobenius functional; no linear independence or nonvanishing is asserted
 
 ## References
 
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin
   Frobenius property and projective socles.
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the
   Deligne--Simpson problem*, Section 1, for the preprojective relations.
 
-The computations use `TauCeti.ladderValley` and its ladder relations, and the
-projected classes `TauCeti.signlessPreprojectiveAValley`.
+The computations use {name}`TauCeti.ladderValley` and its ladder relations, and the
+projected classes {name}`TauCeti.signlessPreprojectiveAValley`.
 -/
 
 public section

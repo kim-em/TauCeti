@@ -9,40 +9,44 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basis
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Corner
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.GraphGrading
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top degree of the type-A preprojective algebra
 
-The signless preprojective algebra of the path `Aₙ` is concentrated in path degrees below `n`.
-This file proves that the bound is sharp: for every vertex `a`, the valley from `a` to the
-opposite vertex `a.rev`, with bottom vertex `0`, is a nonzero element of degree `n - 1`.
+The signless preprojective algebra of the path $`A_n` is concentrated in path degrees below $`n`.
+This file proves that the bound is sharp: for every vertex $`a`, the valley from $`a` to the
+opposite vertex {name}`Fin.rev` $`a`, with bottom vertex $`0`, is a nonzero element of degree
+$`n - 1`.
 
 These top valleys are killed on the left by every arrow. Consequently they give explicit nonzero
-elements in degree `n - 1` of the kernels of the left maps in the vertex Koszul complexes. They
-are the top-degree classes needed to identify the full type-`A` defect in the almost-Koszul
+elements in degree $`n - 1` of the kernels of the left maps in the vertex Koszul complexes. They
+are the top-degree classes needed to identify the full type-$`A` defect in the almost-Koszul
 property of preprojective algebras.
 
-Multiplication is in later-factor-first order. Thus the top valley begins at `a`, ends at `a.rev`,
-and left multiplication appends an arrow at its terminal vertex.
+Multiplication is in later-factor-first order. Thus the top valley begins at $`a`, ends at
+{name}`Fin.rev` $`a`, and left multiplication appends an arrow at its terminal vertex.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveAValley_mem_signlessPreprojectiveCorner`: a valley lies in
+* {forward}`TauCeti.signlessPreprojectiveAValley_mem_signlessPreprojectiveCorner`: a valley lies in
   the graded corner whose degree is its path length.
-* `TauCeti.signlessPreprojectiveGrade_A_eq_bot_of_le`: every degree at least `n` vanishes.
-* `TauCeti.signlessPreprojectiveAValley_zero_ne_zero`: the opposite-vertex valley of length
-  `n - 1` is nonzero.
-* `TauCeti.signlessPreprojectiveATopValley` and
-  `TauCeti.signlessPreprojectiveATopValley_mem_ker`: the top valley as a nonzero element of the
-  left Koszul kernel.
-* `TauCeti.not_injective_signlessPreprojectiveKoszulLeft_A`: the left Koszul map is not injective
-  at any vertex of `Aₙ`.
+* {forward}`TauCeti.signlessPreprojectiveGrade_A_eq_bot_of_le`: every degree at least $`n` vanishes.
+* {forward}`TauCeti.signlessPreprojectiveAValley_zero_ne_zero`: the opposite-vertex valley of length
+  $`n - 1` is nonzero.
+* {forward}`TauCeti.signlessPreprojectiveATopValley` and
+  {forward}`TauCeti.signlessPreprojectiveATopValley_mem_ker`: the top valley as a nonzero element of
+  the left Koszul kernel.
+* {forward}`TauCeti.not_injective_signlessPreprojectiveKoszulLeft_A`: the left Koszul map is not
+  injective at any vertex of $`A_n`.
 
 ## References
 
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Sections 3 and 4.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the type-`A` normal forms and
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the type-$`A` normal forms and
   projective socles.
 -/
 
@@ -67,7 +71,7 @@ section CommRing
 
 variable [CommRing k]
 
-/-- A type-`A` valley belongs to the graded corner whose degree is the number of descents plus
+/-- A type-$`A` valley belongs to the graded corner whose degree is the number of descents plus
 climbs in its defining word. -/
 theorem signlessPreprojectiveAValley_mem_signlessPreprojectiveCorner
     (a b : Fin (DynkinType.A n).rank) (m : ℕ) :
@@ -90,8 +94,8 @@ theorem signlessPreprojectiveAValley_mem_signlessPreprojectiveCorner
 
 /-! ### The sharp top degree -/
 
-/-- Every homogeneous piece of the signless preprojective algebra of `Aₙ` in degree at least
-`n` vanishes. -/
+/-- Every homogeneous piece of the signless preprojective algebra of $`A_n` in degree at least
+{lean}`n` vanishes. -/
 theorem signlessPreprojectiveGrade_A_eq_bot_of_le (d : ℕ) (hd : n ≤ d) :
     signlessPreprojectiveGrade k Q d = ⊥ := by
   rw [eq_bot_iff]
@@ -107,7 +111,7 @@ theorem signlessPreprojectiveGrade_A_eq_bot_of_le (d : ℕ) (hd : n ≤ d) :
   · intro c x _ hx
     rw [map_smul, hx, smul_zero]
 
-/-- The bottom-zero valley from `a` to the opposite vertex has path length `n - 1`. -/
+/-- The bottom-zero valley from {lean}`a` to the opposite vertex has path length $`n - 1`. -/
 theorem signlessPreprojectiveAValley_zero_mem_top_corner
     (a : Fin (DynkinType.A n).rank) :
     signlessPreprojectiveAValley k a a.rev 0 ∈
@@ -127,7 +131,7 @@ section Field
 variable [Field k]
 
 /-- The bottom-zero valley from any vertex to its opposite vertex is nonzero. Hence the path
-degree `n - 1` of the signless preprojective algebra of `Aₙ` is nontrivial. -/
+degree $`n - 1` of the signless preprojective algebra of $`A_n` is nontrivial. -/
 @[simp]
 theorem signlessPreprojectiveAValley_zero_ne_zero
     (a : Fin (DynkinType.A n).rank) :
@@ -145,8 +149,8 @@ theorem signlessPreprojectiveAValley_zero_ne_zero
   rw [coe_signlessPreprojectiveACornerBasis_apply]
   exact hz
 
-/-- The degree `n - 1` piece of the signless preprojective algebra of `Aₙ` is nonzero whenever
-it has a vertex. Combined with `signlessPreprojectiveGrade_A_eq_bot_of_le`, this makes `n - 1`
+/-- The degree $`n - 1` piece of the signless preprojective algebra of $`A_n` is nonzero whenever it
+has a vertex. Combined with {name}`signlessPreprojectiveGrade_A_eq_bot_of_le`, this makes $`n - 1`
 the sharp top path degree. -/
 theorem signlessPreprojectiveGrade_A_top_ne_bot
     (a : Fin (DynkinType.A n).rank) :
@@ -166,7 +170,7 @@ variable [CommRing k]
 /-! ### The top-degree Koszul defect -/
 
 /-- Every arrow leaving the terminal vertex kills the top valley. Its product with that valley
-would have degree `n`, which vanishes. -/
+would have degree {lean}`n`, which vanishes. -/
 @[simp]
 theorem signlessPreprojectiveMk_ofArrow_mul_AValley_zero
     (a : Fin (DynkinType.A n).rank) {i : Q} (c : vertex AG a.rev ⟶ i) :
@@ -182,8 +186,8 @@ theorem signlessPreprojectiveMk_ofArrow_mul_AValley_zero
     Submodule.mem_bot] at hgrade
   exact hgrade
 
-/-- The top valley from `a` to `a.rev`, regarded as an element of the right vertex projective at
-`a.rev`. -/
+/-- The top valley from {lean}`a` to {lean}`a.rev`, regarded as an element of the right vertex
+projective at {lean}`a.rev`. -/
 noncomputable def signlessPreprojectiveATopValley
     (a : Fin (DynkinType.A n).rank) :
     signlessPreprojectiveRightProjective k (vertex AG a.rev) :=
@@ -199,7 +203,7 @@ theorem unop_signlessPreprojectiveATopValley
     unop (signlessPreprojectiveATopValley k a : Πᵐᵒᵖ) =
       signlessPreprojectiveAValley k a a.rev 0 := (rfl)
 
-/-- **The top valley lies in the left Koszul kernel**, in path degree `n - 1`. -/
+/-- *The top valley lies in the left Koszul kernel*, in path degree $`n - 1`. -/
 theorem signlessPreprojectiveATopValley_mem_ker
     (a : Fin (DynkinType.A n).rank) :
     signlessPreprojectiveATopValley k a ∈
@@ -226,8 +230,8 @@ theorem signlessPreprojectiveATopValley_ne_zero
     (congrArg (fun z : signlessPreprojectiveRightProjective k (vertex AG a.rev) =>
       unop (z : Πᵐᵒᵖ)) h)
 
-/-- **The left map in the type-`A` signless preprojective Koszul complex is not injective.** Its
-kernel contains the nonzero top valley from `a` to `a.rev`, in degree `n - 1`. -/
+/-- *The left map in the type-$`A` signless preprojective Koszul complex is not injective.* Its
+kernel contains the nonzero top valley from {lean}`a` to {lean}`a.rev`, in degree $`n - 1`. -/
 theorem not_injective_signlessPreprojectiveKoszulLeft_A
     (a : Fin (DynkinType.A n).rank) :
     ¬ Function.Injective (signlessPreprojectiveKoszulLeft k (vertex AG a.rev)) := by

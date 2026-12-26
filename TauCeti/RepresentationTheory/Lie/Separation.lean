@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.Algebra.Lie.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating a finite-dimensional Lie algebra by representations
@@ -21,8 +24,8 @@ chosen uniformly.
 
 ## Main result
 
-* `TauCeti.exists_faithfulRepresentation_of_pointSeparating`: locally detecting every nonzero
-  element by a finite-dimensional representation produces one faithful finite-dimensional
+* {forward}`TauCeti.exists_faithfulRepresentation_of_pointSeparating`: locally detecting every
+  nonzero element by a finite-dimensional representation produces one faithful finite-dimensional
   representation.
 -/
 

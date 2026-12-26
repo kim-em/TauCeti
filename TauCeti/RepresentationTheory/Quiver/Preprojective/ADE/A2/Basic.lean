@@ -10,22 +10,25 @@ public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Truncation
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ADE.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The preprojective algebra of `A₂`
+# The preprojective algebra of $`A_2`
 
 The doubled one-arrow quiver has two length-two paths, one backtrack at each vertex. Its local
 preprojective relations kill both paths, so the preprojective algebra is the arrow-ideal-square-zero
 quotient. In particular it is finite-dimensional over any field.
 
-Over any commutative ring this quotient is free on the two vertex idempotents and the two
-oppositely oriented arrows, `TauCeti.preprojectiveA2Basis`; the products of these basis vectors are
-recorded by `TauCeti.preprojectiveA2Basis_mul`.
+Over any commutative ring this quotient is free on the two vertex idempotents and the two oppositely
+oriented arrows, {forward}`TauCeti.preprojectiveA2Basis`; the products of these basis vectors are
+recorded by {forward}`TauCeti.preprojectiveA2Basis_mul`.
 
 The orientation is from the smaller to the larger Bourbaki-numbered vertex. The ideal computation
 is over a commutative ring; finite-dimensionality uses a field.
 
-See Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson problem*,
+See Crawley-Boevey, _Quiver algebras, weighted projective lines, and the Deligne--Simpson problem_,
 Section 1, for the preprojective presentation.
 -/
 
@@ -35,19 +38,19 @@ namespace TauCeti
 
 open _root_.Quiver PathAlgebra DoubledQuiver
 
-/-- The source-to-sink orientation of the Bourbaki-numbered `A₂` graph. -/
+/-- The source-to-sink orientation of the Bourbaki-numbered $`A_2` graph. -/
 abbrev preprojectiveA2Quiver := OrientedQuiver zigzagA2Graph
   (Orientation.ofLinearOrder zigzagA2Graph)
 
-/-- The vertex `0` of the chosen `A₂` orientation. -/
+/-- The vertex $`0` of the chosen $`A_2` orientation. -/
 abbrev preprojectiveA2VertexZero : preprojectiveA2Quiver := OrientedQuiver.vertex zigzagA2Graph
   (Orientation.ofLinearOrder zigzagA2Graph) 0
 
-/-- The vertex `1` of the chosen `A₂` orientation. -/
+/-- The vertex $`1` of the chosen $`A_2` orientation. -/
 abbrev preprojectiveA2VertexOne : preprojectiveA2Quiver := OrientedQuiver.vertex zigzagA2Graph
   (Orientation.ofLinearOrder zigzagA2Graph) 1
 
-/-- The unique arrow from vertex `0` to vertex `1` in the chosen `A₂` orientation. -/
+/-- The unique arrow from vertex $`0` to vertex $`1` in the chosen $`A_2` orientation. -/
 def preprojectiveA2Arrow : (OrientedQuiver.vertex zigzagA2Graph
     (Orientation.ofLinearOrder zigzagA2Graph) 0 ⟶
     OrientedQuiver.vertex zigzagA2Graph
@@ -78,11 +81,11 @@ instance : IsEmpty (preprojectiveA2VertexOne ⟶ preprojectiveA2VertexOne) := by
     simpa only [OrientedQuiver.vertexEquiv_symm_vertex] using e.val
   exact (zigzagA2Graph_adj 1 1).mp h (by decide)
 
-/-- Finite enumeration of the vertices of the chosen `A₂` orientation. -/
+/-- Finite enumeration of the vertices of the chosen $`A_2` orientation. -/
 noncomputable instance instFintypePreprojectiveA2Quiver :
     Fintype preprojectiveA2Quiver := Fintype.ofFinite _
 
-/-- Finite enumeration of arrows in the chosen `A₂` orientation. -/
+/-- Finite enumeration of arrows in the chosen $`A_2` orientation. -/
 noncomputable instance instFintypePreprojectiveA2QuiverHom (i j : preprojectiveA2Quiver) :
     Fintype (i ⟶ j) := Fintype.ofFinite _
 
@@ -126,35 +129,35 @@ private theorem headBacktrack_mem_preprojectiveIdeal (k : Type*) [CommRing k] :
   rw [← localPreprojectiveRelator_one]
   exact localPreprojectiveRelator_mem_preprojectiveIdeal k preprojectiveA2VertexOne
 
-/-- The forward arrow in the doubled `A₂` quiver. -/
+/-- The forward arrow in the doubled $`A_2` quiver. -/
 def preprojectiveA2ForwardArrow : (Symmetrify.of.obj preprojectiveA2VertexZero ⟶
     Symmetrify.of.obj preprojectiveA2VertexOne) := Sum.inl preprojectiveA2Arrow
 
-/-- The reverse arrow in the doubled `A₂` quiver. -/
+/-- The reverse arrow in the doubled $`A_2` quiver. -/
 def preprojectiveA2ReverseArrow : (Symmetrify.of.obj preprojectiveA2VertexOne ⟶
     Symmetrify.of.obj preprojectiveA2VertexZero) := Sum.inr preprojectiveA2Arrow
 
 /-- The formal reverse of the forward arrow is the reverse arrow. Not a simp lemma: simp rewrites
-the left side with Mathlib's `Quiver.symmetrify_reverse`. -/
+the left side with Mathlib's {name}`Quiver.symmetrify_reverse`. -/
 theorem reverse_preprojectiveA2ForwardArrow :
     Quiver.reverse preprojectiveA2ForwardArrow = preprojectiveA2ReverseArrow := by
   simp [preprojectiveA2ForwardArrow, preprojectiveA2ReverseArrow, symmetrify_reverse]
   rfl
 
 /-- The formal reverse of the reverse arrow is the forward arrow. Not a simp lemma, for the same
-reason as `TauCeti.reverse_preprojectiveA2ForwardArrow`. -/
+reason as {name}`TauCeti.reverse_preprojectiveA2ForwardArrow`. -/
 theorem reverse_preprojectiveA2ReverseArrow :
     Quiver.reverse preprojectiveA2ReverseArrow = preprojectiveA2ForwardArrow := by
   rw [← reverse_preprojectiveA2ForwardArrow, Quiver.reverse_reverse]
 
-/-- The two vertices of the doubled `A₂` quiver. -/
+/-- The two vertices of the doubled $`A_2` quiver. -/
 noncomputable def preprojectiveA2DoubledVertexEquiv :
     Fin 2 ≃ Symmetrify preprojectiveA2Quiver :=
   (OrientedQuiver.vertexEquiv zigzagA2Graph
     (Orientation.ofLinearOrder zigzagA2Graph)).trans
       (Equiv.ofBijective _ symmetrify_of_obj_bijective)
 
-/-- The vertex numbered zero under `TauCeti.preprojectiveA2DoubledVertexEquiv`. -/
+/-- The vertex numbered zero under {name}`TauCeti.preprojectiveA2DoubledVertexEquiv`. -/
 @[simp]
 theorem preprojectiveA2DoubledVertexEquiv_zero :
     preprojectiveA2DoubledVertexEquiv 0 = Symmetrify.of.obj preprojectiveA2VertexZero := by
@@ -162,7 +165,7 @@ theorem preprojectiveA2DoubledVertexEquiv_zero :
     OrientedQuiver.vertexEquiv_apply]
   rfl
 
-/-- The vertex numbered one under `TauCeti.preprojectiveA2DoubledVertexEquiv`. -/
+/-- The vertex numbered one under {name}`TauCeti.preprojectiveA2DoubledVertexEquiv`. -/
 @[simp]
 theorem preprojectiveA2DoubledVertexEquiv_one :
     preprojectiveA2DoubledVertexEquiv 1 = Symmetrify.of.obj preprojectiveA2VertexOne := by
@@ -171,18 +174,18 @@ theorem preprojectiveA2DoubledVertexEquiv_one :
   rfl
 
 /-- The inverse vertex equivalence sends the doubled vertex zero to zero. Not a simp lemma: simp
-rewrites the left side with Mathlib's `Quiver.Symmetrify.of_obj`. -/
+rewrites the left side with Mathlib's {name}`Quiver.Symmetrify.of_obj`. -/
 theorem preprojectiveA2DoubledVertexEquiv_symm_zero :
     preprojectiveA2DoubledVertexEquiv.symm (Symmetrify.of.obj preprojectiveA2VertexZero) = 0 :=
   (Equiv.symm_apply_eq _).2 preprojectiveA2DoubledVertexEquiv_zero.symm
 
 /-- The inverse vertex equivalence sends the doubled vertex one to one. Not a simp lemma, for the
-same reason as `TauCeti.preprojectiveA2DoubledVertexEquiv_symm_zero`. -/
+same reason as {name}`TauCeti.preprojectiveA2DoubledVertexEquiv_symm_zero`. -/
 theorem preprojectiveA2DoubledVertexEquiv_symm_one :
     preprojectiveA2DoubledVertexEquiv.symm (Symmetrify.of.obj preprojectiveA2VertexOne) = 1 :=
   (Equiv.symm_apply_eq _).2 preprojectiveA2DoubledVertexEquiv_one.symm
 
-/-- Every vertex of the doubled `A₂` quiver is one of its two named vertices. -/
+/-- Every vertex of the doubled $`A_2` quiver is one of its two named vertices. -/
 theorem preprojectiveA2DoubledVertex_cases (i : Symmetrify preprojectiveA2Quiver) :
     i = Symmetrify.of.obj preprojectiveA2VertexZero ∨
       i = Symmetrify.of.obj preprojectiveA2VertexOne := by
@@ -204,7 +207,7 @@ theorem preprojectiveA2DoubledVertex_cases (i : Symmetrify preprojectiveA2Quiver
         (preprojectiveA2DoubledVertexEquiv.apply_symm_apply i).symm
       _ = _ := by rw [h, preprojectiveA2DoubledVertexEquiv_one]
 
-/-- Every arrow of the doubled `A₂` quiver is its forward or reverse arrow. -/
+/-- Every arrow of the doubled $`A_2` quiver is its forward or reverse arrow. -/
 theorem preprojectiveA2DoubledArrow_cases
     {i j : Symmetrify preprojectiveA2Quiver} (e : i ⟶ j) :
     (i = Symmetrify.of.obj preprojectiveA2VertexZero ∧
@@ -252,7 +255,7 @@ theorem preprojectiveA2DoubledArrow_cases
           simpa only [symmetrify_of_obj] using a
         exact isEmptyElim ha
 
-/-- The two vertices of the doubled `A₂` quiver are distinct. -/
+/-- The two vertices of the doubled $`A_2` quiver are distinct. -/
 theorem preprojectiveA2DoubledVertexZero_ne_one :
     (Symmetrify.of.obj preprojectiveA2VertexZero : Symmetrify preprojectiveA2Quiver) ≠
       Symmetrify.of.obj preprojectiveA2VertexOne := by
@@ -331,7 +334,7 @@ private theorem arrowIdeal_sq_le_preprojectiveIdeal (k : Type*) [CommRing k] :
       ofPath_mul_ofPath_of_not_composable h]
     exact Submodule.zero_mem _
 
-/-- **The preprojective relation ideal of `A₂` is the square of the arrow ideal.** The two
+/-- *The preprojective relation ideal of $`A_2` is the square of the arrow ideal.* The two
 local relations kill the two backtracks, which are all the paths of length two in the doubled
 one-edge quiver. -/
 @[simp]
@@ -341,13 +344,13 @@ theorem preprojectiveIdeal_A2_eq_arrowIdeal_sq (k : Type*) [CommRing k] :
   le_antisymm (preprojectiveIdeal_le_arrowIdeal_sq k)
     (arrowIdeal_sq_le_preprojectiveIdeal k)
 
-/-- **The `A₂` preprojective relation ideal is admissible.** -/
+/-- *The $`A_2` preprojective relation ideal is admissible.* -/
 theorem isAdmissibleIdeal_preprojectiveIdeal_A2 (k : Type*) [CommRing k] :
     IsAdmissibleIdeal (preprojectiveIdeal k preprojectiveA2Quiver).asIdeal where
   exists_arrowIdeal_pow_le := ⟨2, (preprojectiveIdeal_A2_eq_arrowIdeal_sq k).ge⟩
   le_arrowIdeal_sq := (preprojectiveIdeal_A2_eq_arrowIdeal_sq k).le
 
-/-- **The preprojective algebra of `A₂` is the arrow-ideal-square-zero quotient** of its doubled
+/-- *The preprojective algebra of $`A_2` is the arrow-ideal-square-zero quotient* of its doubled
 path algebra. -/
 noncomputable def preprojectiveAlgebraEquivA2 (k : Type*) [CommRing k] :
     preprojectiveAlgebra k preprojectiveA2Quiver ≃ₐ[k]
@@ -355,7 +358,7 @@ noncomputable def preprojectiveAlgebraEquivA2 (k : Type*) [CommRing k] :
         arrowIdeal k (Symmetrify preprojectiveA2Quiver) ^ 2 :=
   Ideal.quotientEquivAlgOfEq k (preprojectiveIdeal_A2_eq_arrowIdeal_sq k)
 
-/-- The `A₂` presentation sends a class to the same path-algebra representative in the
+/-- The $`A_2` presentation sends a class to the same path-algebra representative in the
 arrow-ideal-square-zero quotient. -/
 @[simp]
 theorem preprojectiveAlgebraEquivA2_preprojectiveMk (k : Type*) [CommRing k]
@@ -365,7 +368,7 @@ theorem preprojectiveAlgebraEquivA2_preprojectiveMk (k : Type*) [CommRing k]
   rw [preprojectiveMk_apply, preprojectiveAlgebraEquivA2]
   exact Ideal.quotientEquivAlgOfEq_mk k (preprojectiveIdeal_A2_eq_arrowIdeal_sq k) x
 
-/-! ### The path basis -/
+/-! ## The path basis -/
 
 private def a2ShortPath : Fin 4 → ShortPath (Symmetrify preprojectiveA2Quiver) 2
   | 0 => ⟨⟨Symmetrify.of.obj preprojectiveA2VertexZero,
@@ -419,8 +422,8 @@ section Basis
 
 variable (k : Type*) [CommRing k]
 
-/-- The basis of the `A₂` preprojective algebra consisting, in order, of the vertex at `0`, the
-vertex at `1`, the arrow `0 → 1`, and its formal reverse `1 → 0`. -/
+/-- The basis of the $`A_2` preprojective algebra consisting, in order, of the vertex at $`0`, the
+vertex at $`1`, the arrow $`0 \to 1`, and its formal reverse $`1 \to 0`. -/
 noncomputable def preprojectiveA2Basis :
     Module.Basis (Fin 4) k (preprojectiveAlgebra k preprojectiveA2Quiver) :=
   (((arrowIdealQuotientBasis k (Symmetrify preprojectiveA2Quiver) 2).reindex
@@ -467,7 +470,7 @@ theorem preprojectiveA2Basis_three :
           preprojectiveA2ReverseArrow.toPath⟩) := by
   simpa [a2ShortPath] using preprojectiveA2Basis_apply k (3 : Fin 4)
 
-/-- Paths of length at least two vanish in the `A₂` preprojective algebra. -/
+/-- Paths of length at least two vanish in the $`A_2` preprojective algebra. -/
 theorem preprojectiveMk_A2_ofPath_eq_zero_of_two_le
     (p : Quiver.TotalPath (Symmetrify preprojectiveA2Quiver)) (hp : 2 ≤ p.2.2.length) :
     preprojectiveMk k preprojectiveA2Quiver (ofPath p) = 0 := by
@@ -475,8 +478,8 @@ theorem preprojectiveMk_A2_ofPath_eq_zero_of_two_le
     preprojectiveIdeal_A2_eq_arrowIdeal_sq]
   exact Ideal.pow_le_pow_right hp (ofPath_mem_arrowIdeal_pow p)
 
-/-- The partial multiplication operation on indices of `TauCeti.preprojectiveA2Basis`; `none`
-means that the product is zero. -/
+/-- The partial multiplication operation on indices of {name}`TauCeti.preprojectiveA2Basis`;
+{name}`none` means that the product is zero. -/
 def preprojectiveA2BasisMul : Fin 4 → Fin 4 → Option (Fin 4)
   | 0, 0 => some 0
   | 0, 3 => some 3
@@ -493,7 +496,7 @@ theorem preprojectiveA2BasisMul_apply (i j : Fin 4) :
       ![some 2, none, none, none], ![none, some 3, none, none]] i j := by
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- The multiplication table of `TauCeti.preprojectiveA2Basis`. -/
+/-- The multiplication table of {name}`TauCeti.preprojectiveA2Basis`. -/
 @[simp]
 theorem preprojectiveA2Basis_mul (i j : Fin 4) :
     preprojectiveA2Basis k i * preprojectiveA2Basis k j =
@@ -514,7 +517,7 @@ theorem preprojectiveA2Basis_mul (i j : Fin 4) :
 
 end Basis
 
-/-- **The `A₂` preprojective algebra is finite-dimensional** over every field. -/
+/-- *The $`A_2` preprojective algebra is finite-dimensional* over every field. -/
 noncomputable instance instFiniteDimensionalPreprojectiveAlgebraA2 (k : Type*) [Field k] :
     FiniteDimensional k (preprojectiveAlgebra k preprojectiveA2Quiver) :=
   (isAdmissibleIdeal_preprojectiveIdeal_A2 k).finiteDimensional_quotient

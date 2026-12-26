@@ -9,47 +9,56 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.BlockCoordinates
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.GenericLocus
 public import TauCeti.RepresentationTheory.Quiver.Multisegment.EndpointPoset
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent generic ranks of commuting lowering operators
 
-Let `N` be the standard raising operator of a multisegment `m`, and let `L` range over the
-lowering operators of degree `-1` commuting with `N`. This file computes the generic rank of the
-component `L : V_{a + 1} → V_a` between two adjacent grades: it is the matching number of the
-strict endpoint order on the occurrences of the adjacent cut `cutPart m a`, the occurrences of
-`m` containing `a` or `a + 1`. By Dilworth's theorem in the form
-`TauCeti.Multisegment.matchingNumber_cutPart_add_chainWeight`, the generic rank is therefore the
-number of cut occurrences minus the weighted inclusion-chain maximum `chainWeight m a`.
+Let $`N` be the standard raising operator of a multisegment $`m`, and let $`L` range over the
+lowering operators of degree $`-1` commuting with $`N`. This file computes the generic rank of the
+component $`L : V_{a + 1} \to V_a` between two adjacent grades: it is the matching number of the
+strict endpoint order on the occurrences of the adjacent cut
+{forward_lean (ns := TauCeti.Multisegment)}`cutPart m a`, the occurrences of $`m` containing $`a` or
+$`a + 1`. By Dilworth's theorem in the form
+{name}`TauCeti.Multisegment.matchingNumber_cutPart_add_chainWeight`, the generic rank is therefore
+the number of cut occurrences minus the weighted inclusion-chain maximum
+{forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a`.
 
-In the standard bases, the component of `L` from grade `a + 1` to grade `a` is a matrix indexed by
-the cut occurrences. By the block coordinates of `TauCeti.Multisegment.centralizerCoeffEquiv`,
-its entry at a target occurrence `i` and a source occurrence `j` is the independent coefficient of
-the ordered pair `(i, j)` when the interval of `i` precedes that of `j`, contains `a`, and the
-interval of `j` contains `a + 1`, and zero otherwise. On the cut, an edge `i → j` of the strict
-endpoint order automatically satisfies these three conditions, so the possible supports are
-exactly the matrices supported on the endpoint order. Their largest rank is the matching number
-(`TauCeti.Multisegment.rank_le_matchingNumber` and
-`TauCeti.Multisegment.exists_rank_eq_matchingNumber`).
+In the standard bases, the component of $`L` from grade $`a + 1` to grade $`a` is a matrix indexed
+by the cut occurrences. By the block coordinates of
+{name}`TauCeti.Multisegment.centralizerCoeffEquiv`, its entry at a target occurrence $`i` and a
+source occurrence $`j` is the independent coefficient of the ordered pair $`(i, j)` when the
+interval of $`i` precedes that of $`j`, contains $`a`, and the interval of $`j` contains $`a + 1`,
+and zero otherwise. On the cut, an edge $`i \to j` of the strict endpoint order automatically
+satisfies these three conditions, so the possible supports are exactly the matrices supported on the
+endpoint order. Their largest rank is the matching number
+({name}`TauCeti.Multisegment.rank_le_matchingNumber` and
+{name}`TauCeti.Multisegment.exists_rank_eq_matchingNumber`).
 
-Only the single arrow between adjacent grades enters: a coordinate can recur in a power of `L`,
+Only the single arrow between adjacent grades enters: a coordinate can recur in a power of $`L`,
 so nothing is claimed here about longer paths.
 
 ## Main results
 
-* `TauCeti.Multisegment.pathRank_oppositePair_standardPair_up_le_matchingNumber`: every commuting
-  lowering operator has rank at most `matchingNumber (cutPart m a)` from grade `a + 1` to grade
-  `a`.
-* `TauCeti.Multisegment.genericPathRank_standardPair_up_eq_matchingNumber`: the generic rank of
-  this component is `matchingNumber (cutPart m a)`.
-* `TauCeti.Multisegment.genericPathRank_standardPair_up_add_chainWeight`: the generic rank plus
-  the weighted inclusion-chain maximum `chainWeight m a` is the number of occurrences of
-  `cutPart m a`.
+* {forward}`TauCeti.Multisegment.pathRank_oppositePair_standardPair_up_le_matchingNumber`: every
+  commuting lowering operator has rank at most
+  {forward_lean (ns := TauCeti.Multisegment)}`matchingNumber (cutPart m a)` from grade $`a + 1` to
+  grade $`a`.
+* {forward}`TauCeti.Multisegment.genericPathRank_standardPair_up_eq_matchingNumber`: the generic
+  rank of this component is
+  {forward_lean (ns := TauCeti.Multisegment)}`matchingNumber (cutPart m a)`.
+* {forward}`TauCeti.Multisegment.genericPathRank_standardPair_up_add_chainWeight`: the generic rank
+  plus the weighted inclusion-chain maximum
+  {forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a` is the number of occurrences of
+  {forward_lean (ns := TauCeti.Multisegment)}`cutPart m a`.
 
 ## References
 
-* C. Mœglin, J.-L. Waldspurger, *Sur l'involution de Zelevinski*, J. reine angew. Math. 372
+* C. Mœglin, J.-L. Waldspurger, _Sur l'involution de Zelevinski_, J. reine angew. Math. 372
   (1986), 136–177, Lemme II.4, pp. 160–161.
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math.
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math.
   Extra Vol. ICM 1998, III, 409–417, §3, Theorem 1.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, Proposition 3.7.
@@ -65,17 +74,18 @@ variable {m : Multisegment}
 
 /-! ### Labels of the adjacent cut -/
 
-/-- On the adjacent cut, an edge of the strict endpoint order is an allowed block: if two
-intervals meeting `{a, a + 1}` have strictly increasing endpoints, then the first precedes the
-second, contains `a`, and the second contains `a + 1`. -/
+/-- On the adjacent cut, an edge of the strict endpoint order is an allowed block: if two intervals
+meeting {lean}`({a, a + 1} : Set ℤ)` have strictly increasing endpoints, then the first precedes the
+second, contains {lean}`a`, and the second contains $`a + 1`. -/
 private theorem precedes_and_mem_of_endpoint {s t : IntInterval} {a : ℤ}
     (hs : a ∈ s ∨ a + 1 ∈ s) (ht : a ∈ t ∨ a + 1 ∈ t) (h₁ : s.fst < t.fst) (h₂ : s.snd < t.snd) :
     s.Precedes t ∧ a ∈ s ∧ a + 1 ∈ t := by
   simp only [IntInterval.precedes_def, NonemptyInterval.mem_def] at hs ht ⊢
   omega
 
-/-- The occurrence labels of `m` whose intervals meet `{a, a + 1}` carry the multiset
-`cutPart m a`, so they are matched with the labels of `cutPart m a` preserving intervals. -/
+/-- The occurrence labels of {lean}`m` whose intervals meet {lean}`({a, a + 1} : Set ℤ)` carry the
+multiset {lean}`cutPart m a`, so they are matched with the labels of {lean}`cutPart m a` preserving
+intervals. -/
 private theorem exists_cutLabelEquiv (m : Multisegment) (a : ℤ) :
     ∃ σ : Fin (cutPart m a).card ≃
         {i : Fin m.card // a ∈ occurrenceInterval m i ∨ a + 1 ∈ occurrenceInterval m i},
@@ -93,8 +103,8 @@ private theorem exists_cutLabelEquiv (m : Multisegment) (a : ℤ) :
   exact ⟨σ, fun x ↦ congrFun hσ x⟩
 
 variable (m) in
-/-- A matching of the labels of `cutPart m a` with the labels of `m` meeting `{a, a + 1}`,
-preserving intervals. -/
+/-- A matching of the labels of {lean}`cutPart m a` with the labels of {lean}`m` meeting
+{lean}`({a, a + 1} : Set ℤ)`, preserving intervals. -/
 private noncomputable def cutLabelEquiv (a : ℤ) : Fin (cutPart m a).card ≃
     {i : Fin m.card // a ∈ occurrenceInterval m i ∨ a + 1 ∈ occurrenceInterval m i} :=
   Classical.choose (exists_cutLabelEquiv m a)
@@ -105,9 +115,9 @@ private theorem occurrenceInterval_cutLabelEquiv (a : ℤ) (x : Fin (cutPart m a
 
 /-! ### The adjacent component in block coordinates -/
 
-/-- The matrix entry of a commuting lowering operator from the standard vector of `(j, a + 1)` to
-the label `(i, a)` is the block coefficient of `(i, j)` when the interval of `i` precedes that of
-`j` and the two labels are valid, and zero otherwise. -/
+/-- The matrix entry of a commuting lowering operator from the standard vector of $`(j, a + 1)` to
+the label $`(i, a)` is the block coefficient of $`(i, j)` when the interval of {lean}`i` precedes
+that of {lean}`j` and the two labels are valid, and zero otherwise. -/
 private theorem standardCoord_apply_standardVector_add_one (L : (standardPair m .up).centralizer)
     (i j : Fin m.card) (a : ℤ) :
     standardCoord m i a ((L : Module.End ℂ (standardSpace m).Carrier) (standardVector m j (a + 1)))
@@ -127,14 +137,15 @@ private theorem standardCoord_apply_standardVector_add_one (L : (standardPair m 
   · rw [standardVector_of_notMem hj, map_zero, map_zero, dite_eq_right fun h' ↦ hj h'.2.2]
 
 variable (m) in
-/-- The component from grade `a + 1` to grade `a` of a commuting lowering operator, as a matrix
-indexed by the labels of `cutPart m a` through `cutLabelEquiv`. -/
+/-- The component from grade $`a + 1` to grade {lean}`a` of a commuting lowering operator, as a
+matrix indexed by the labels of {lean}`cutPart m a` through {name}`cutLabelEquiv`. -/
 private noncomputable def cutMatrix (L : (standardPair m .up).centralizer) (a : ℤ) :
     Matrix (Fin (cutPart m a).card) (Fin (cutPart m a).card) ℂ :=
   Matrix.of fun x y ↦ standardCoord m (cutLabelEquiv m a x) a
     ((L : Module.End ℂ (standardSpace m).Carrier) (standardVector m (cutLabelEquiv m a y) (a + 1)))
 
-/-- A vector of degree `a` is recovered from its coordinates at the labels of the adjacent cut. -/
+/-- A vector of degree {lean}`a` is recovered from its coordinates at the labels of the adjacent
+cut. -/
 private theorem sum_standardCoord_smul_standardVector {a : ℤ} {v : (standardSpace m).Carrier}
     (hv : v ∈ (standardSpace m).grade a) :
     ∑ x, standardCoord m (cutLabelEquiv m a x) a v • standardVector m (cutLabelEquiv m a x) a =
@@ -156,7 +167,7 @@ private theorem sum_standardCoord_smul_standardVector {a : ℤ} {v : (standardSp
       rw [standardCoord_of_notMem fun h ↦ hb ⟨rfl, h⟩, LinearMap.zero_apply]
     · exact (standardCoord_eq_zero_of_mem_grade hv (Ne.symm hab) k).symm
 
-/-- The path rank of a commuting lowering operator from grade `a + 1` is the rank of its matrix on
+/-- The path rank of a commuting lowering operator from grade $`a + 1` is the rank of its matrix on
 the labels of the adjacent cut. -/
 private theorem pathRank_oppositePair_eq_rank_cutMatrix (L : (standardPair m .up).centralizer)
     (a : ℤ) :
@@ -205,8 +216,9 @@ private theorem pathRank_oppositePair_eq_rank_cutMatrix (L : (standardPair m .up
 
 /-! ### The adjacent generic rank -/
 
-/-- Every lowering operator commuting with the standard raising operator of `m` has rank at most
-the matching number of the adjacent cut `cutPart m a` from grade `a + 1` to grade `a`. -/
+/-- Every lowering operator commuting with the standard raising operator of {lean}`m` has rank at
+most the matching number of the adjacent cut {lean}`cutPart m a` from grade $`a + 1` to grade
+{lean}`a`. -/
 theorem pathRank_oppositePair_standardPair_up_le_matchingNumber
     (L : (standardPair m .up).centralizer) (a : ℤ) :
     ((standardPair m .up).oppositePair L).pathRank (a + 1) 1 ≤ matchingNumber (cutPart m a) := by
@@ -219,8 +231,9 @@ theorem pathRank_oppositePair_standardPair_up_le_matchingNumber
     occurrenceInterval_cutLabelEquiv] at hp
   exact endpointBefore_def.2 ⟨hp.1, hp.2.2⟩
 
-/-- Some lowering operator commuting with the standard raising operator of `m` has rank exactly
-the matching number of the adjacent cut `cutPart m a` from grade `a + 1` to grade `a`. -/
+/-- Some lowering operator commuting with the standard raising operator of {lean}`m` has rank
+exactly the matching number of the adjacent cut {lean}`cutPart m a` from grade $`a + 1` to grade
+{lean}`a`. -/
 private theorem exists_pathRank_oppositePair_standardPair_up_eq_matchingNumber (a : ℤ) :
     ∃ L : (standardPair m .up).centralizer,
       ((standardPair m .up).oppositePair L).pathRank (a + 1) 1 = matchingNumber (cutPart m a) := by
@@ -249,9 +262,9 @@ private theorem exists_pathRank_oppositePair_standardPair_up_eq_matchingNumber (
       ← occurrenceInterval_cutLabelEquiv] at hxy
     exact h (precedes_and_mem_of_endpoint hx hy hxy.1 hxy.2)
 
-/-- **Adjacent generic rank.** The generic rank from grade `a + 1` to grade `a` of the lowering
-operators commuting with the standard raising operator of `m` is the matching number of the strict
-endpoint order on the adjacent cut `cutPart m a`. -/
+/-- *Adjacent generic rank.* The generic rank from grade $`a + 1` to grade {lean}`a` of the lowering
+operators commuting with the standard raising operator of {lean}`m` is the matching number of the
+strict endpoint order on the adjacent cut {lean}`cutPart m a`. -/
 theorem genericPathRank_standardPair_up_eq_matchingNumber (a : ℤ) :
     (standardPair m .up).genericPathRank (a + 1) 1 = matchingNumber (cutPart m a) := by
   refine le_antisymm (((standardPair m .up).genericPathRank_le_iff _ _ _).2 fun L ↦
@@ -259,9 +272,10 @@ theorem genericPathRank_standardPair_up_eq_matchingNumber (a : ℤ) :
   obtain ⟨L, hL⟩ := exists_pathRank_oppositePair_standardPair_up_eq_matchingNumber (m := m) a
   exact hL ▸ (standardPair m .up).pathRank_le_genericPathRank L (a + 1) 1
 
-/-- The generic rank from grade `a + 1` to grade `a` of the lowering operators commuting with the
-standard raising operator of `m`, plus the weighted inclusion-chain maximum `chainWeight m a`, is
-the number of occurrences of `m` containing `a` or `a + 1`. -/
+/-- The generic rank from grade $`a + 1` to grade {lean}`a` of the lowering operators commuting with
+the standard raising operator of {lean}`m`, plus the weighted inclusion-chain maximum
+{lean}`chainWeight m a`, is the number of occurrences of {lean}`m` containing {lean}`a` or $`a + 1`.
+-/
 theorem genericPathRank_standardPair_up_add_chainWeight (a : ℤ) :
     (standardPair m .up).genericPathRank (a + 1) 1 + chainWeight m a = (cutPart m a).card := by
   rw [genericPathRank_standardPair_up_eq_matchingNumber, matchingNumber_cutPart_add_chainWeight]

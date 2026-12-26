@@ -7,19 +7,22 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.NormTwoShell.RootPairing
 public import TauCeti.RepresentationTheory.Quiver.EulerForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root system of a quiver with positive definite Tits form
 
-Let `Q` be a finite connected quiver whose Tits form `q` is positive definite. The Gram matrix
-of the polarized form `B(d, e) = q(d + e) - q(d) - q(e)` in the simple dimension vectors is the
-symmetrized Cartan matrix `2I - (A + Aᵀ)`, `A` the matrix of arrow counts
-(`TauCeti.titsPolarForm_single_single`), and `B(d, d) = 2 q(d)`. So the integral vectors `d`
-with `q(d) = 1` are the norm-two shell of this matrix, and the root system of the norm-two shell
-(`Matrix.PosDef.normTwoShellRootPairing`) makes them the roots of a reduced, crystallographic,
-irreducible rational root system on the vertex space `Q → ℚ`. The vertex vectors `eᵢ` form a
-base, its Cartan matrix is `2I - (A + Aᵀ)`, and the roots are exactly the nonzero integral
-vectors of Tits value one (`TauCeti.exists_rootPairing_titsForm`).
+Let $`Q` be a finite connected quiver whose Tits form $`q` is positive definite. The Gram matrix of
+the polarized form $`B(d, e) = q(d + e) - q(d) - q(e)` in the simple dimension vectors is the
+symmetrized Cartan matrix $`2I - (A + A^T)`, $`A` the matrix of arrow counts
+({name}`TauCeti.titsPolarForm_single_single`), and $`B(d, d) = 2 q(d)`. So the integral vectors $`d`
+with $`q(d) = 1` are the norm-two shell of this matrix, and the root system of the norm-two shell
+({name}`Matrix.PosDef.normTwoShellRootPairing`) makes them the roots of a reduced, crystallographic,
+irreducible rational root system on the vertex space $`Q \to \mathbb{Q}`. The vertex vectors $`e_i`
+form a base, its Cartan matrix is $`2I - (A + A^T)`, and the roots are exactly the nonzero integral
+vectors of Tits value one ({forward}`TauCeti.exists_rootPairing_titsForm`).
 
 This is the root system behind Gabriel's theorem, by which the dimension vectors of the
 indecomposable representations of a Dynkin quiver are the nonnegative integral vectors of Tits
@@ -28,21 +31,22 @@ vertices.
 
 ## Main definitions
 
-* `TauCeti.titsRootPairing`: the rational root pairing of a positive definite Tits form.
-* `TauCeti.titsRootBase` and `TauCeti.titsRootBaseEquiv`: its coordinate base and vertex marking.
+* {forward}`TauCeti.titsRootPairing`: the rational root pairing of a positive definite Tits form.
+* {forward}`TauCeti.titsRootBase` and {forward}`TauCeti.titsRootBaseEquiv`: its coordinate base and
+  vertex marking.
 
 ## Main results
 
-* `TauCeti.diagramGraph_toMatrix_titsPolarForm`: the diagram of this Gram matrix is the underlying
-  graph of `Q`.
-* `TauCeti.exists_rootPairing_titsForm`: **the root system of a connected quiver with positive
-  definite Tits form**, with the vertex vectors as a base.
+* {forward}`TauCeti.diagramGraph_toMatrix_titsPolarForm`: the diagram of this Gram matrix is the
+  underlying graph of $`Q`.
+* {forward}`TauCeti.exists_rootPairing_titsForm`: *the root system of a connected quiver with
+  positive definite Tits form*, with the vertex vectors as a base.
 
 ## References
 
-* I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
+* I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
   Russian Math. Surveys 28 (1973), §2.
-* P. Etingof et al., *Introduction to representation theory*, Definition 5.20 and Remark 5.21.
+* P. Etingof et al., _Introduction to representation theory_, Definition 5.20 and Remark 5.21.
 -/
 
 public noncomputable section
@@ -56,7 +60,7 @@ universe u v
 variable {Q : Type u} [_root_.Quiver.{v} Q] [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
   [DecidableEq Q]
 
-/-- **The diagram of the Gram matrix of the polarized Tits form is the underlying graph** of the
+/-- *The diagram of the Gram matrix of the polarized Tits form is the underlying graph* of the
 quiver: two distinct vertices are joined exactly when there is an arrow between them. -/
 @[simp]
 theorem diagramGraph_toMatrix_titsPolarForm :
@@ -79,9 +83,9 @@ theorem mem_normTwoShell_toMatrix_titsPolarForm (d : Q → ℤ) :
 
 variable (Q) (hpd : (titsForm Q).PosDef)
 
-/-- The rational root pairing whose roots are the integral vectors of Tits value one.
-Its coroot at `d` is the Tits Gram matrix applied to `d`. It is reducible to the root pairing of the
-norm-two shell, so the API of `Matrix.PosDef.normTwoShellRootPairing` applies to it directly. -/
+/-- The rational root pairing whose roots are the integral vectors of Tits value one. Its coroot at
+$`d` is the Tits Gram matrix applied to $`d`. It is reducible to the root pairing of the norm-two
+shell, so the API of {name}`Matrix.PosDef.normTwoShellRootPairing` applies to it directly. -/
 abbrev titsRootPairing :
     RootPairing ((titsPolarForm Q).toMatrix (Pi.basisFun ℤ Q)).normTwoShell ℚ (Q → ℚ) (Q → ℚ) :=
   ((titsForm_posDef_iff_posDef_toMatrix Q).mp hpd).normTwoShellRootPairing ℚ
@@ -136,8 +140,8 @@ theorem root_titsRootBaseEquiv (i : Q) :
   rw [Matrix.PosDef.coe_normTwoShellBaseEquiv_apply,
     Matrix.PosDef.root_normTwoShellRootPairing_normTwoShellSimple]
 
-/-- The Cartan matrix of the marked Tits base is the symmetrized Cartan matrix `2I - (A + Aᵀ)`,
-`A` the matrix of arrow counts. -/
+/-- The Cartan matrix of the marked Tits base is the symmetrized Cartan matrix $`2I - (A + A^T)`,
+$`A` the matrix of arrow counts. -/
 theorem cartanMatrix_titsRootBase (i j : Q) :
     (titsRootBase Q hpd).cartanMatrix (titsRootBaseEquiv Q hpd i) (titsRootBaseEquiv Q hpd j) =
       (if i = j then (2 : ℤ) else 0) - (Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i)) := by
@@ -153,11 +157,12 @@ theorem isIrreducible_titsRootPairing (hconn : (Quiver.underlyingGraph Q).Connec
 
 variable {Q} {hpd}
 
-/-- **The root system of a quiver with positive definite Tits form.** For a nonempty connected
-quiver whose Tits form `q` is positive definite there is a reduced, crystallographic, irreducible
-rational root system on the vertex space `Q → ℚ` with a base indexed by the vertices, the root at
-the vertex `i` being the vertex vector `eᵢ`. Its Cartan matrix is `2I - (A + Aᵀ)`, `A` the matrix
-of arrow counts, and its roots are exactly the nonzero integral vectors `d` with `q(d) = 1`. -/
+/-- *The root system of a quiver with positive definite Tits form.* For a nonempty connected quiver
+whose Tits form $`q` is positive definite there is a reduced, crystallographic, irreducible rational
+root system on the vertex space $`Q \to \mathbb{Q}` with a base indexed by the vertices, the root at
+the vertex $`i` being the vertex vector $`e_i`. Its Cartan matrix is $`2I - (A + A^T)`, $`A` the
+matrix of arrow counts, and its roots are exactly the nonzero integral vectors $`d` with
+$`q(d) = 1`. -/
 theorem exists_rootPairing_titsForm (hconn : (Quiver.underlyingGraph Q).Connected)
     (hpd : (titsForm Q).PosDef) :
     ∃ (ι : Type u) (P : RootPairing ι ℚ (Q → ℚ) (Q → ℚ)) (b : P.Base)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Ext.Projective.FirstBoundary
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Yoneda.Basic
 
+set_option doc.verso true
+
 /-!
 # The sign of the degree-one arrow cocycle of a free path algebra
 

@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.RightProjective
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.RepresentationTheory.Quiver.Zigzag.Dimension
 
+set_option doc.verso true
+
 /-!
 # Exactness of the fixed-term zigzag bimodule tensor actions
 

@@ -7,13 +7,16 @@ module
 
 public import TauCeti.RepresentationTheory.OfMulAction
 public import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-average bases of permutation invariants
 
 For an action on a finite type, normalized orbit sums form a basis of the invariant
 subspace of the rational permutation representation. The acting group need not be finite.
-This basis is the orbit-sum basis `TauCeti.invariantOrbitSumBasis` rescaled by the reciprocal
+This basis is the orbit-sum basis {name}`TauCeti.invariantOrbitSumBasis` rescaled by the reciprocal
 orbit sizes.
 The coordinate of an invariant vector is its constant orbit coefficient times the orbit size.
 The corresponding projection sums the original coefficients on each orbit. For a cyclic action,
@@ -21,13 +24,13 @@ it agrees with averaging over any positive period, including a nonminimal period
 
 ## Main declarations
 
-* `TauCeti.ofMulActionOrbitBasis`: the basis of normalized orbit sums.
-* `TauCeti.ofMulActionOrbitBasis_eq_inv_smul_invariantOrbitSumBasis`: the orbit averages are
-  the orbit sums divided by the orbit sizes.
-* `TauCeti.ofMulActionOrbitProjection`: projection onto the actual invariant subspace.
-* `TauCeti.ofMulActionOrbitBasis_repr_projection`: projection coordinates as native
+* {forward}`TauCeti.ofMulActionOrbitBasis`: the basis of normalized orbit sums.
+* {forward}`TauCeti.ofMulActionOrbitBasis_eq_inv_smul_invariantOrbitSumBasis`: the orbit averages
+  are the orbit sums divided by the orbit sizes.
+* {forward}`TauCeti.ofMulActionOrbitProjection`: projection onto the actual invariant subspace.
+* {forward}`TauCeti.ofMulActionOrbitBasis_repr_projection`: projection coordinates as native
   finitely supported orbit sums.
-* `TauCeti.ofMulActionOrbitProjection_eq_average`: the cyclic averaging formula.
+* {forward}`TauCeti.ofMulActionOrbitProjection_eq_average`: the cyclic averaging formula.
 -/
 
 public noncomputable section
@@ -48,8 +51,8 @@ def ofMulActionOrbitBasis :
     (Units.mk0 (Nat.card O.orbit : ℚ) (Nat.cast_ne_zero.mpr O.card_orbit_ne_zero))⁻¹
 
 variable {Γ I} in
-/-- The normalized orbit average of an orbit `O` is the orbit sum of `O` divided by the size
-of `O`. -/
+/-- The normalized orbit average of an orbit {lean}`O` is the orbit sum of {lean}`O` divided by the
+size of {lean}`O`. -/
 theorem ofMulActionOrbitBasis_eq_inv_smul_invariantOrbitSumBasis (O : orbitRel.Quotient Γ I) :
     ofMulActionOrbitBasis Γ I O = (Nat.card O.orbit : ℚ)⁻¹ • invariantOrbitSumBasis ℚ Γ I O := by
   simp [ofMulActionOrbitBasis, Basis.unitsSMul_apply, Units.smul_def]

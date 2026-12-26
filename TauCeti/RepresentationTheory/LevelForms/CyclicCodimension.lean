@@ -8,17 +8,25 @@ module
 public import TauCeti.RepresentationTheory.LevelForms.Action
 import TauCeti.LinearAlgebra.FixedSubmodule.Codimension
 
+set_option doc.verso true
+
 /-!
 # Codimension of cyclic norm conditions on level forms
 
-A translation has period `n` modulo the level if its `n`th power is the first positive power
+A translation has period $`n` modulo the level if its $`n`th power is the first positive power
 lying in the level. When adjoining the translation leaves the arithmetic stabilizers trivial,
-its fixed space has exactly `1/n` of the original dimension. Consequently, imposing several
+its fixed space has exactly $`1/n` of the original dimension. Consequently, imposing several
 cyclic norm conditions loses at most the sum of those shares, even when the periods differ.
 
-This is the dimension argument of `New.Data.finrank_ker_one_sub_scalingGenerator_le` and
-`New.Data.le_finrank_ramifiedSourceForms` in `grh/src/New/UpperBound/Size/ShortColumns.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+This is the dimension argument of
+[New.Data.finrank\_ker\_one\_sub\_scalingGenerator\_le][finrankLemma] and the
+source's lower bound on the dimension of the ramified source forms in
+[grh/src/New/UpperBound/Size/ShortColumns.lean][ShortColumns] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[finrankLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L857
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,8 +59,8 @@ theorem finrank_le_finrank_iInf_ker_sum_pow_levelFormsAction_add
     rw [mul_comm, ρ.mul_finrank_fixedSubmodule_levelFormsAction_eq_of_isLeast Γ h hn
       (z i) (hz i) (hfree i)])
 
-/-- For translations with the same least positive period `n` modulo the level, the common
-kernel of their cyclic norms loses at most one `1/n` share per translation, provided each
+/-- For translations with the same least positive period {lean}`n` modulo the level, the common
+kernel of their cyclic norms loses at most one $`1/n` share per translation, provided each
 single cyclic enlargement has trivial stabilizers. No freeness of the joint enlargement
 or commutativity of the translations is required. -/
 theorem mul_finrank_iInf_ker_sum_pow_levelFormsAction_ge

@@ -8,28 +8,31 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional preprojective algebras are self-injective
 
-Let `Q` be a finite quiver and `Π = Π_k(Q)` its preprojective algebra over a field `k`. This file
-proves that **if `Π` is finite-dimensional, then it is self-injective**, on both sides, over every
-field. In particular this applies to the preprojective algebra of every orientation of a finite
-simply-laced Dynkin diagram.
+Let $`Q` be a finite quiver and $`\Pi = \Pi_k(Q)` its preprojective algebra over a field $`k`. This
+file proves that *if $`\Pi` is finite-dimensional, then it is self-injective*, on both sides, over
+every field. In particular this applies to the preprojective algebra of every orientation of a
+finite simply-laced Dynkin diagram.
 
 ## Main results
 
-* `TauCeti.moduleInjective_preprojectiveAlgebra_of_finiteDimensional`: a finite-dimensional
+* {forward}`TauCeti.moduleInjective_preprojectiveAlgebra_of_finiteDimensional`: a finite-dimensional
   preprojective algebra is left self-injective.
-* `TauCeti.moduleInjective_op_preprojectiveAlgebra_of_finiteDimensional`: it is right
+* {forward}`TauCeti.moduleInjective_op_preprojectiveAlgebra_of_finiteDimensional`: it is right
   self-injective.
 
 ## References
 
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Section 4, for the self-injectivity of the preprojective
   algebras of Dynkin quivers.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), Section 2, for the Koszul complex of a vertex module.
 -/
 
@@ -64,9 +67,9 @@ the left ideals of `Π` satisfy the ascending chain condition, finitely many suc
 all of `Π`, so `Π` is left self-injective. Right self-injectivity follows by transport along the
 isomorphism `Π ≃ Πᵐᵒᵖ` reversing paths (`TauCeti.preprojectiveOpAlgEquiv`). -/
 
-/-- **The value at a new generator.** Let every arrow `c` leaving `v` move `m` into the left ideal
-`N`, and let `g : N → Π` be a map of left modules. Then there is one `y ∈ e_v Π` with
-`g (c m) = c y` for every such `c`. -/
+/-- *The value at a new generator.* Let every arrow $`c` leaving {lean}`v` move {lean}`m` into the
+left ideal {lean}`N`, and let $`g : N \to \Pi` be a map of left modules. Then there is one
+$`y \in e_v \Pi` with $`g(c m) = c y` for every such $`c`. -/
 private theorem exists_value_of_forall_ofArrow_mul_mem (N : Submodule Π Π) (g : N →ₗ[Π] Π)
     {v : Q} {m : Π}
     (hc : ∀ (w : Symmetrify Q) (c : Symmetrify.of.obj v ⟶ w), π (ofArrow c) * m ∈ N) :
@@ -101,9 +104,10 @@ private theorem exists_value_of_forall_ofArrow_mul_mem (N : Submodule Π Π) (g 
   have h := congrArg (doubledArrowSign k b • ·) (hyz w b)
   simpa only [smul_smul, doubledArrowSign_mul_self, one_smul] using h
 
-/-- **The one-vertex extension is well defined.** Let `m ∈ e_v Π` lie outside the left ideal `N`,
-let every arrow `c` leaving `v` move `m` into `N`, and let `y ∈ e_v Π` satisfy `g (c m) = c y`
-for all of them. If `n + a m = 0` with `n ∈ N`, then `g n + a y = 0`. -/
+/-- *The one-vertex extension is well defined.* Let $`m \in e_v \Pi` lie outside the left ideal
+{lean}`N`, let every arrow $`c` leaving {lean}`v` move {lean}`m` into {lean}`N`, and let
+$`y \in e_v \Pi` satisfy $`g(c m) = c y` for all of them. If $`n + a m = 0` with $`n \in N`, then
+$`g(n) + a y = 0`. -/
 private theorem add_mul_eq_zero_of_add_mul_eq_zero (N : Submodule Π Π) (g : N →ₗ[Π] Π) {v : Q}
     {m y : Π} (hm : π (doubledVertexIdempotent k v) * m = m) (hmN : m ∉ N)
     (hc : ∀ (w : Symmetrify Q) (c : Symmetrify.of.obj v ⟶ w), π (ofArrow c) * m ∈ N)
@@ -158,9 +162,10 @@ private theorem add_mul_eq_zero_of_add_mul_eq_zero (N : Submodule Π Π) (g : N 
     Subtype.ext ((eq_neg_of_add_eq_zero_left hna).trans (congrArg Neg.neg hame))
   rw [hn, map_neg, hgs, mul_assoc, hy, neg_add_cancel]
 
-/-- **The one-vertex extension step.** Let `m ∈ e_v Π` lie outside the left ideal `N`, and let
-every arrow leaving `v` move `m` into `N`. Then every map `N → Π` of left modules extends to
-`N + Π m`, sending `m` to the element `y` of `exists_value_of_forall_ofArrow_mul_mem`. -/
+/-- *The one-vertex extension step.* Let $`m \in e_v \Pi` lie outside the left ideal {lean}`N`, and
+let every arrow leaving {lean}`v` move {lean}`m` into {lean}`N`. Then every map $`N \to \Pi` of left
+modules extends to $`N + \Pi m`, sending {lean}`m` to the element $`y` of
+{name}`exists_value_of_forall_ofArrow_mul_mem`. -/
 private theorem exists_extension_sup_span_singleton (N : Submodule Π Π) (g : N →ₗ[Π] Π) {v : Q}
     {m : Π} (hm : π (doubledVertexIdempotent k v) * m = m) (hmN : m ∉ N)
     (hc : ∀ (w : Symmetrify Q) (c : Symmetrify.of.obj v ⟶ w), π (ofArrow c) * m ∈ N) :
@@ -182,8 +187,8 @@ private theorem exists_extension_sup_span_singleton (N : Submodule Π Π) (g : N
   refine ⟨((⟨N, g⟩ : Π →ₗ.[Π] Π).sup s hcompat).toFun, fun x => ?_⟩
   exact ((LinearPMap.left_le_sup _ s hcompat).2 (x := x) rfl).symm
 
-/-- If `Π` is finite-dimensional, then outside every proper left ideal `N` there is an element of
-some `e_v Π` which every arrow leaving `v` moves into `N`. -/
+/-- If $`\Pi` is finite-dimensional, then outside every proper left ideal {lean}`N` there is an
+element of some $`e_v \Pi` which every arrow leaving $`v` moves into {lean}`N`. -/
 private theorem exists_notMem_of_ne_top [FiniteDimensional k Π] {N : Submodule Π Π}
     (hN : N ≠ ⊤) :
     ∃ (v : Q) (m : Π), π (doubledVertexIdempotent k v) * m = m ∧ m ∉ N ∧
@@ -251,14 +256,14 @@ private theorem moduleBaer_preprojectiveAlgebra [FiniteDimensional k Π] : Modul
       Subtype.ext (Submodule.coe_inclusion le_sup_left ⟨x, hIN hxI⟩).symm
     rw [hx, hh', hh]
 
-/-- **A finite-dimensional preprojective algebra is left self-injective**, over every field.
+/-- *A finite-dimensional preprojective algebra is left self-injective*, over every field.
 This applies to every orientation of a finite simply-laced Dynkin diagram. -/
 theorem moduleInjective_preprojectiveAlgebra_of_finiteDimensional [FiniteDimensional k Π] :
     Module.Injective Π Π :=
   (moduleBaer_preprojectiveAlgebra k).injective
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- **A finite-dimensional preprojective algebra is right self-injective**, over every field.
+/-- *A finite-dimensional preprojective algebra is right self-injective*, over every field.
 This applies to every orientation of a finite simply-laced Dynkin diagram. -/
 theorem moduleInjective_op_preprojectiveAlgebra_of_finiteDimensional [FiniteDimensional k Π] :
     Module.Injective Πᵐᵒᵖ Π :=

@@ -8,33 +8,36 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Betti
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedCartanMatrix
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedResolutionClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Betti Poincaré matrix of a finite acyclic path algebra
 
-For a finite acyclic quiver `Q` over a field `k`, the first-arrow resolution
-`TauCeti.PathAlgebra.gradedVertexSimpleProjectiveResolution` of each graded vertex simple `Sⱼ` is
-a linear (in particular minimal) `TauCeti.GradedProjectiveResolution` of length one. Consequently,
-the Betti Poincaré matrix of any minimal resolutions of the graded vertex simples in the graded
-vertex-projective basis `[kQ eᵢ]` is `B(q, t) = I + q t Aᵀ`, where the `(i, j)` entry of `A` counts
-arrows `i ⟶ j`. Setting `t = -1` recovers `I - q Aᵀ`, the inverse of the graded Cartan matrix
-`C(q) = (I - q Aᵀ)⁻¹`.
+For a finite acyclic quiver $`Q` over a field $`k`, the first-arrow resolution
+{name}`TauCeti.PathAlgebra.gradedVertexSimpleProjectiveResolution` of each graded vertex simple
+$`S_j` is a linear (in particular minimal) {name}`TauCeti.GradedProjectiveResolution` of length one.
+Consequently, the Betti Poincaré matrix of any minimal resolutions of the graded vertex simples in
+the graded vertex-projective basis $`[\operatorname{kQ}(e_i)]` is $`B(q, t) = I + q t A^T`, where
+the $`(i, j)` entry of $`A` counts arrows $`i \longrightarrow j`. Setting $`t = -1` recovers
+$`I - q A^T`, the inverse of the graded Cartan matrix $`C(q) = (I - q A^T)^{-1}`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_gradedVertexSimple` and
-  `TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_gradedVertexSimple_apply`: the Betti
+* {forward}`TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_gradedVertexSimple` and
+  {forward}`TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_gradedVertexSimple_apply`: the Betti
   Poincaré matrix of any minimal resolutions of the graded vertex simples of a finite acyclic
-  path algebra is `I + q t Aᵀ`, with `(i, j)` entry `δᵢⱼ + |j ⟶ i| q t`.
-* `TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_map_eval_neg_one_trunc_two`: evaluating
-  the truncated Betti Poincaré matrix at `t = -1` gives `1 - q Aᵀ`.
+  path algebra is $`I + q t A^T`, with $`(i, j)` entry $`\delta_{ij} + |j \longrightarrow i| q t`.
+* {forward}`TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_map_eval_neg_one_trunc_two`:
+  evaluating the truncated Betti Poincaré matrix at $`t = -1` gives $`1 - q A^T`.
 
 ## References
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Sections 2--3, for the first-arrow resolution of vertex simples.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
-  *Journal of the AMS* **9** (1996), Section 1.2, for linear resolutions and Koszulity of path
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
+  _Journal of the AMS_ *9* (1996), Section 1.2, for linear resolutions and Koszulity of path
   algebras.
 -/
 
@@ -96,10 +99,11 @@ private theorem coeff_one_bettiPoincarePowerSeries_gradedVertexSimpleProjectiveR
   simp_rw [← gradedVertexProjectiveClassBasis_apply k Q]
   rw [Module.Basis.repr_sum_self]
 
-/-- Entrywise form of `TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_gradedVertexSimple`: in
-the graded vertex-projective basis `[kQ eᵢ]`, the `(i, j)` entry of the Betti Poincaré matrix of
-any minimal graded projective resolutions `r` of the graded vertex simples `Sⱼ` is
-`δᵢⱼ + |j ⟶ i| q t`. -/
+/-- Entrywise form of
+{forward}`TauCeti.PathAlgebra.bettiPoincarePowerSeriesMatrix_gradedVertexSimple`: in the graded
+vertex-projective basis $`[\operatorname{kQ}(e_i)]`, the $`(i, j)` entry of the Betti Poincaré
+matrix of any minimal graded projective resolutions {lean}`r` of the graded vertex simples $`S_j` is
+$`\delta_{ij} + |j \longrightarrow i| q t`. -/
 theorem bettiPoincarePowerSeriesMatrix_gradedVertexSimple_apply [DecidableEq Q]
     (r : ∀ l, GradedProjectiveResolution.{w, max u v w, max u v w, max u v w}
       (integerGrade k Q) (gradedVertexSimple k Q l).grading)
@@ -125,10 +129,10 @@ theorem bettiPoincarePowerSeriesMatrix_gradedVertexSimple_apply [DecidableEq Q]
   by_cases hij : i = j <;>
     simp [hij, PowerSeries.monomial_eq_C_mul_X_pow, -map_mul, -map_natCast]
 
-/-- **The Betti Poincaré matrix of a finite acyclic path algebra is `I + q t Aᵀ`.** In the graded
-vertex-projective basis `[kQ eᵢ]`, the Betti Poincaré matrix of any minimal graded projective
-resolutions `r` of the graded vertex simples `Sⱼ` is `1 + (q t) • Aᵀ`, where the `(i, j)` entry
-of `A` counts arrows `i ⟶ j`. -/
+/-- *The Betti Poincaré matrix of a finite acyclic path algebra is $`I + q t A^T`.* In the graded
+vertex-projective basis $`[\operatorname{kQ}(e_i)]`, the Betti Poincaré matrix of any minimal graded
+projective resolutions {lean}`r` of the graded vertex simples $`S_j` is $`1 + (q t) \cdot A^T`,
+where the $`(i, j)` entry of $`A` counts arrows $`i \longrightarrow j`. -/
 theorem bettiPoincarePowerSeriesMatrix_gradedVertexSimple [DecidableEq Q]
     (r : ∀ l, GradedProjectiveResolution.{w, max u v w, max u v w, max u v w}
       (integerGrade k Q) (gradedVertexSimple k Q l).grading)
@@ -142,8 +146,8 @@ theorem bettiPoincarePowerSeriesMatrix_gradedVertexSimple [DecidableEq Q]
     Matrix.one_apply, Matrix.smul_apply, Matrix.transpose_apply, Matrix.of_apply, smul_eq_mul,
     ← map_natCast PowerSeries.C, mul_right_comm, ← map_mul, mul_comm (T 1)]
 
-/-- **Evaluation of the Betti Poincaré matrix of a finite acyclic path algebra at `t = -1`**
-gives `1 - q Aᵀ`, the left and right inverse of the graded Cartan matrix `C(q)`. -/
+/-- *Evaluation of the Betti Poincaré matrix of a finite acyclic path algebra at $`t = -1`*
+gives $`1 - q A^T`, the left and right inverse of the graded Cartan matrix $`C(q)`. -/
 theorem bettiPoincarePowerSeriesMatrix_map_eval_neg_one_trunc_two [DecidableEq Q]
     (r : ∀ l, GradedProjectiveResolution.{w, max u v w, max u v w, max u v w}
       (integerGrade k Q) (gradedVertexSimple k Q l).grading)

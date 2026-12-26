@@ -7,44 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.LeftRegular.Basic
 public import TauCeti.RepresentationTheory.Multiplier.Rep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-regular representations as multiplier representations
 
-Let a group `G` act on a σ-finite measure space `(X, μ)` whose translates have densities `ρ(g, ·)`
-with respect to `μ`, and let `ρ` be a pointwise multiplier cocycle,
-`ρ(gh, x) = ρ(g, x) ρ(h, g⁻¹ • x)` and `ρ(1, x) = 1`. The **quasi-regular representation** of `G` on
-`L²(X, μ)` is
+Let a group $`G` act on a σ-finite measure space $`(X, \mu)` whose translates have densities
+$`\rho(g, \cdot)` with respect to $`\mu`, and let $`\rho` be a pointwise multiplier cocycle,
+$`\rho(gh, x) = \rho(g, x) \rho(h, g^{-1} \cdot x)` and $`\rho(1, x) = 1`. The *quasi-regular
+representation* of $`G` on $`L^2(X, \mu)` is
 
-`(π(g) f)(x) = ρ(g, x)^{1/2} f(g⁻¹ • x)`
+$`(\pi(g) f)(x) = \rho(g, x)^{1/2} f(g^{-1} \cdot x)`
 
 (Wawrzyńczyk, §2.2 (2.2.12)–(2.2.13); Vilenkin–Klimyk, §2.1.6, Examples 1–2). It is the multiplier
-representation `TauCeti.multiplierRep` of the multiplier `√ρ`, and the square root makes it unitary.
-For an invariant measure one may take `ρ = 1`. The resulting representation is the pullback
-`(π(g) f)(x) = f(g⁻¹ • x)`; for `G` acting on itself with a left-invariant measure it is the left
-regular representation `MeasureTheory.Measure.leftRegular`. These two statements need no
-σ-finiteness.
+representation {name}`TauCeti.multiplierRep` of the multiplier $`\sqrt{\rho}`, and the square root
+makes it unitary. For an invariant measure one may take $`\rho = 1`. The resulting representation is
+the pullback $`(\pi(g) f)(x) = f(g^{-1} \cdot x)`; for $`G` acting on itself with a left-invariant
+measure it is the left regular representation {name}`MeasureTheory.Measure.leftRegular`. These two
+statements need no σ-finiteness.
 
 ## Main definitions
 
-* `TauCeti.quasiRegularCocycle 𝕜 ρ`: the multiplier `√ρ`, with values in `𝕜 = ℝ` or `ℂ`.
+* {forward}`TauCeti.quasiRegularCocycle` applied to 𝕜 and ρ: the multiplier $`\sqrt{\rho}`, with
+  values in $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.isMultiplierCocycle_quasiRegularCocycle_iff`: `√ρ` is a multiplier cocycle exactly when
-  `ρ` is.
-* `TauCeti.multiplierRep_quasiRegular_spec`: the multiplier representation of `√ρ` realizes the
-  quasi-regular formula and is unitary.
-* `TauCeti.multiplierRep_one_eq_lpKoopman` and
-  `MeasureTheory.Measure.multiplierRep_one_eq_leftRegular` identify the representation of the
-  constant multiplier `1` with the pullback representation of a measure-preserving action and
+* {forward}`TauCeti.isMultiplierCocycle_quasiRegularCocycle_iff`: $`\sqrt{\rho}` is a multiplier
+  cocycle exactly when $`\rho` is.
+* {forward}`TauCeti.multiplierRep_quasiRegular_spec`: the multiplier representation of
+  $`\sqrt{\rho}` realizes the quasi-regular formula and is unitary.
+* {forward}`TauCeti.multiplierRep_one_eq_lpKoopman` and
+  {forward}`MeasureTheory.Measure.multiplierRep_one_eq_leftRegular` identify the representation of
+  the constant multiplier $`1` with the pullback representation of a measure-preserving action and
   the left regular representation, respectively.
 
 ## References
 
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, §2.2,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, §2.2,
   (2.2.12)–(2.2.13) and Proposition 2.2.4, pp. 108–109.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §2.1.6, Examples 1–2, pp. 77–78.
 -/
 
@@ -64,7 +68,7 @@ section Cocycle
 variable [RCLike 𝕜] {ρ : G → X → ℝ≥0}
 
 variable (𝕜) in
-/-- The multiplier `ρ(g, x)^{1/2}` of the quasi-regular representation. -/
+/-- The multiplier $`\rho(g, x)^{1/2}` of the quasi-regular representation. -/
 def quasiRegularCocycle (ρ : G → X → ℝ≥0) (g : G) (x : X) : 𝕜 :=
   ((NNReal.sqrt (ρ g x) : ℝ) : 𝕜)
 
@@ -73,7 +77,7 @@ theorem quasiRegularCocycle_apply (ρ : G → X → ℝ≥0) (g : G) (x : X) :
     quasiRegularCocycle 𝕜 ρ g x = ((NNReal.sqrt (ρ g x) : ℝ) : 𝕜) :=
   (rfl)
 
-/-- For the constant density `1` the multiplier of the quasi-regular representation is `1`. -/
+/-- For the constant density $`1` the multiplier of the quasi-regular representation is $`1`. -/
 @[simp]
 theorem quasiRegularCocycle_one : quasiRegularCocycle 𝕜 (1 : G → X → ℝ≥0) = 1 := by
   funext g x
@@ -88,7 +92,7 @@ theorem enorm_quasiRegularCocycle_sq (ρ : G → X → ℝ≥0) (g : G) (x : X) 
     simp [quasiRegularCocycle_apply]
   rw [eNorm_eq_nnNorm, h, ← ENNReal.coe_pow, NNReal.sq_sqrt]
 
-/-- The multiplier `√ρ` is a multiplier cocycle exactly when `ρ` is. -/
+/-- The multiplier $`\sqrt{\rho}` is a multiplier cocycle exactly when {lean}`ρ` is. -/
 @[simp]
 theorem isMultiplierCocycle_quasiRegularCocycle_iff [Group G] [MulAction G X] :
     IsMultiplierCocycle (quasiRegularCocycle 𝕜 ρ) ↔ IsMultiplierCocycle ρ := by
@@ -99,10 +103,10 @@ theorem isMultiplierCocycle_quasiRegularCocycle_iff [Group G] [MulAction G X] :
 
 end Cocycle
 
-/-- **The quasi-regular representation.** Let the translations be measurable, let `μ` be a σ-finite
-measure quasi-invariant with a.e.-measurable finite densities `ρ`, and let `ρ` be a multiplier
-cocycle. Then `multiplierRep μ (quasiRegularCocycle 𝕜 ρ)` realizes
-`(π(g) f)(x) = ρ(g, x)^{1/2} f(g⁻¹ • x)` on `L²(μ)` and is unitary. -/
+/-- *The quasi-regular representation.* Let the translations be measurable, let {lean}`μ` be a
+σ-finite measure quasi-invariant with a.e.-measurable finite densities {lean}`ρ`, and let {lean}`ρ`
+be a multiplier cocycle. Then {lean}`multiplierRep μ (quasiRegularCocycle 𝕜 ρ)` realizes
+$`(\pi(g) f)(x) = \rho(g, x)^{1/2} f(g^{-1} \cdot x)` on $`L^2(\mu)` and is unitary. -/
 theorem multiplierRep_quasiRegular_spec [RCLike 𝕜] [Group G] [MulAction G X] [MeasurableSpace X]
     [MeasurableConstSMul G X] {μ : Measure X} [SigmaFinite μ] {ρ : G → X → ℝ≥0}
     (hρ₁ : IsMultiplierCocycle ρ) (hρm : ∀ g, AEMeasurable (ρ g) μ)
@@ -116,15 +120,15 @@ theorem multiplierRep_quasiRegular_spec [RCLike 𝕜] [Group G] [MulAction G X] 
         (NNReal.continuous_sqrt.measurable.comp_aemeasurable (hρm g)))) hρ
     fun g ↦ ae_of_all _ fun x ↦ enorm_quasiRegularCocycle_sq ρ g x
 
-/-- For a measure-preserving action the multiplier representation of the constant multiplier `1` is
-the pullback representation `(π(g) f)(x) = f(g⁻¹ • x)` on `L²(μ)`. -/
+/-- For a measure-preserving action the multiplier representation of the constant multiplier $`1` is
+the pullback representation $`(\pi(g) f)(x) = f(g^{-1} \cdot x)` on $`L^2(\mu)`. -/
 theorem multiplierRep_one_eq_lpKoopman [NormedField 𝕜] [Group G] [MulAction G X]
     [MeasurableSpace X] {μ : Measure X} (hμ : ∀ g : G, MeasurePreserving (g • ·) μ μ) :
     multiplierRep μ (1 : G → X → 𝕜) = lpKoopman 𝕜 𝕜 2 μ hμ :=
   multiplierRep_eq fun g f ↦ (coeFn_lpKoopman g f).trans (.of_eq (by funext x; simp))
 
-/-- **The left regular representation.** For a left-invariant measure on `G` acting on itself, the
-multiplier representation of the constant multiplier `1` is the left regular representation. -/
+/-- *The left regular representation.* For a left-invariant measure on {lean}`G` acting on itself,
+the multiplier representation of the constant multiplier $`1` is the left regular representation. -/
 theorem _root_.MeasureTheory.Measure.multiplierRep_one_eq_leftRegular [NormedField 𝕜] [Group G]
     [MeasurableSpace G] [MeasurableMul G] (μ : Measure G) [μ.IsMulLeftInvariant] :
     multiplierRep μ (1 : G → G → 𝕜) = μ.leftRegular 𝕜 𝕜 2 := by

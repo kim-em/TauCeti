@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective representations in matrix projective linear groups
@@ -17,28 +20,29 @@ linear automorphisms whose products agree up to scalar.  After choosing a finite
 automorphism is an invertible matrix, and quotienting by scalar matrices turns that family into an
 honest homomorphism to Mathlib's projective general linear group.
 
-`TauCeti.IsProjectiveRep.toPGL` performs this passage.  Its value is unchanged when the chosen
-lift is rescaled.  Conversely, every homomorphism to `PGL` admits a normalized lift with a factor
-set, so the basis-free and matrix descriptions carry the same projective actions.
+{forward}`TauCeti.IsProjectiveRep.toPGL` performs this passage. Its value is unchanged when the
+chosen lift is rescaled. Conversely, every homomorphism to $`\operatorname{PGL}` admits a normalized
+lift with a factor set, so the basis-free and matrix descriptions carry the same projective actions.
 
 ## Main definitions
 
-* `TauCeti.IsProjectiveRep.toPGL`: the homomorphism to `PGL` determined by a projective
-  representation after choosing a basis.
+* {forward}`TauCeti.IsProjectiveRep.toPGL`: the homomorphism to $`\operatorname{PGL}` determined by
+  a projective representation after choosing a basis.
 
 ## Main results
 
-* `TauCeti.IsProjectiveRep.toPGL_rescale`: rescaling a lift does not change its map to `PGL`.
-* `TauCeti.IsProjectiveRep.of_toGL_symm`: invertible matrices multiplicative up to scalars give a
-  projective representation, whose image in `PGL` is their image
-  (`TauCeti.IsProjectiveRep.toPGL_toGL_symm_apply`).
-* `MonoidHom.exists_isProjectiveRep_toPGL_eq`: every homomorphism to `PGL` is obtained from a
-  projective representation on any module with a chosen basis of the same size.
+* {forward}`TauCeti.IsProjectiveRep.toPGL_rescale`: rescaling a lift does not change its map to
+  $`\operatorname{PGL}`.
+* {forward}`TauCeti.IsProjectiveRep.of_toGL_symm`: invertible matrices multiplicative up to scalars
+  give a projective representation, whose image in $`\operatorname{PGL}` is their image
+  ({forward}`TauCeti.IsProjectiveRep.toPGL_toGL_symm_apply`).
+* {forward}`MonoidHom.exists_isProjectiveRep_toPGL_eq`: every homomorphism to $`\operatorname{PGL}`
+  is obtained from a projective representation on any module with a chosen basis of the same size.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985), Ch. 1.
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Ch. 11.
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985), Ch. 1.
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Ch. 11.
 -/
 
 public section
@@ -75,15 +79,15 @@ noncomputable def IsProjectiveRep.toPGL (h : IsProjectiveRep ρ α)
     simpa only [mul_apply_eq_comp, LinearEquiv.smulOfUnit_apply, map_smul, Units.smul_def]
       using (h.mul_apply g₁ g₂ x).symm
 
-/-- The homomorphism to `PGL` is represented by the matrix of the chosen lift. -/
+/-- The homomorphism to $`\operatorname{PGL}` is represented by the matrix of the chosen lift. -/
 @[simp]
 theorem IsProjectiveRep.toPGL_apply (h : IsProjectiveRep ρ α)
     (b : Module.Basis ι k V) (g : G) :
     h.toPGL b g = Matrix.ProjGenLinGroup.mk (b.toGL (ρ g)) :=
   (rfl)
 
-/-- Rescaling a projective lift by units does not change the homomorphism to `PGL` that it
-represents. -/
+/-- Rescaling a projective lift by units does not change the homomorphism to $`\operatorname{PGL}`
+that it represents. -/
 theorem IsProjectiveRep.toPGL_rescale (h : IsProjectiveRep ρ α) (b : Module.Basis ι k V)
     (c : G → kˣ) (hc : c 1 = 1) :
     (h.rescale c hc).toPGL b = h.toPGL b := by
@@ -94,14 +98,15 @@ theorem IsProjectiveRep.toPGL_rescale (h : IsProjectiveRep ρ α) (b : Module.Ba
 /-!
 ## Projective representations from matrices
 
-A family of invertible matrices that is normalized and multiplicative up to scalars is, read
-through a basis, a projective representation, and its image in `PGL` is the image of the matrices.
+A family of invertible matrices that is normalized and multiplicative up to scalars is, read through
+a basis, a projective representation, and its image in $`\operatorname{PGL}` is the image of the
+matrices.
 -/
 
-/-- **Matrices multiplicative up to scalars give a projective representation.** When `kˣ` acts
-faithfully on `V`, invertible matrices `A g` with `A 1 = 1` and
-`A g₁ * A g₂ = scalar (α g₁ g₂) * A (g₁ * g₂)`, read through a basis `b`, form a projective
-representation with factor set `α`. -/
+/-- *Matrices multiplicative up to scalars give a projective representation.* When $`k^x` acts
+faithfully on {lean}`V`, invertible matrices $`A(g)` with {lean}`A 1 = 1` and
+$`A(g_1) \cdot A(g_2) = \operatorname{scalar}(\alpha(g_1, g_2)) \cdot A(g_1 \cdot g_2)`, read
+through a basis {lean}`b`, form a projective representation with factor set {lean}`α`. -/
 theorem IsProjectiveRep.of_toGL_symm [FaithfulSMul kˣ V] (b : Module.Basis ι k V) {A : G → GL ι k}
     (h₁ : A 1 = 1)
     (h₂ : ∀ g₁ g₂, A g₁ * A g₂ = Matrix.GeneralLinearGroup.scalar ι (α g₁ g₂) * A (g₁ * g₂)) :
@@ -116,15 +121,15 @@ theorem IsProjectiveRep.of_toGL_symm [FaithfulSMul kˣ V] (b : Module.Basis ι k
   simpa only [mul_apply_eq_comp, LinearEquiv.smulOfUnit_apply, Units.smul_def] using
     DFunLike.congr_fun hmul x
 
-/-- The image in `PGL` of a projective representation read from matrices `A` through a basis `b`
-is the image of `A`. -/
+/-- The image in $`\operatorname{PGL}` of a projective representation read from matrices {lean}`A`
+through a basis {lean}`b` is the image of {lean}`A`. -/
 theorem IsProjectiveRep.toPGL_toGL_symm_apply (b : Module.Basis ι k V) {A : G → GL ι k}
     (h : IsProjectiveRep (fun g ↦ b.toGL.symm (A g)) α) (g : G) :
     h.toPGL b g = Matrix.ProjGenLinGroup.mk (A g) := by
   rw [toPGL_apply, MulEquiv.apply_symm_apply]
 
 /-!
-## Lifting a homomorphism from `PGL`
+## Lifting a homomorphism from $`\operatorname{PGL}`
 
 A representative is chosen for every projective matrix, with the representative of the identity
 fixed to be the identity matrix.  Comparing the representative of a product with the product of
@@ -188,7 +193,7 @@ variable {k G V ι : Type*} [CommRing k] [Monoid G] [AddCommGroup V] [Module k V
 
 /-- Every homomorphism to a matrix projective general linear group is represented by a normalized
 projective lift on any module with a chosen finite basis. This includes the empty basis, where
-`PGL` is trivial and the identity lift has trivial factor set. -/
+$`\operatorname{PGL}` is trivial and the identity lift has trivial factor set. -/
 theorem exists_isProjectiveRep_toPGL_eq (q : G →* PGL(ι, k)) (b : Module.Basis ι k V) :
     ∃ (ρ : G → V ≃ₗ[k] V) (α : G → G → kˣ) (h : IsProjectiveRep ρ α), h.toPGL b = q := by
   cases isEmpty_or_nonempty ι with

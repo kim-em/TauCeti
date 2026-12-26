@@ -10,100 +10,107 @@ public import TauCeti.RepresentationTheory.Quiver.Kronecker.EulerForm
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.Representation
 public import TauCeti.RepresentationTheory.Quiver.Representation.DimensionVector
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The line representations of the generalized Kronecker quiver
 
 Put the base field at both vertices of the generalized Kronecker quiver, let one distinguished
-arrow act by multiplication by a scalar `c` and every other arrow by the identity. This file
-builds that representation, `TauCeti.kroneckerLineRep`. Every member of the family is
+arrow act by multiplication by a scalar $`c` and every other arrow by the identity. This file
+builds that representation, {forward}`TauCeti.kroneckerLineRep`. Every member of the family is
 indecomposable as soon as its scalar is nonzero or the quiver carries an arrow other than the
 distinguished one, and on a quiver carrying such a second arrow the family is pairwise
 non-isomorphic:
 
-`Nonempty (kroneckerLineRep k a₁ c ≅ kroneckerLineRep k a₁ d) ↔ c = d`.
+$`\operatorname{kroneckerLineRep}(k, a_1, c) \cong \operatorname{kroneckerLineRep}(k, a_1, d) \iff c = d`.
 
-Every member of the family has dimension vector `(1, 1)`. So on a quiver with at least two arrows
-the dimension vector of a finite-dimensional indecomposable **does not determine it**, and its
-Tits value is `2 - #arrows`, not `1`. Both facts are sharpness statements: the Gabriel injection
-`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable` and the real-root property
-`TauCeti.titsForm_dimVector_eq_one_of_indecomposable` are proved for a
-quiver whose Tits form is *positive definite* (which forces it to be acyclic), and every
-generalized Kronecker quiver is acyclic, so neither survives the weakening of that hypothesis to
-acyclicity alone. Already the *smallest* such weakening fails, at the Kronecker quiver `• ⇉ •` of
-exactly two arrows: its Tits form
-`TauCeti.Quiver.Kronecker.titsForm_apply` is there the square `(a - b) ^ 2` of
-`TauCeti.Quiver.Kronecker.titsForm_eq_sq`, hence positive semidefinite but not positive definite,
-which is the threshold `TauCeti.Quiver.Kronecker.titsForm_nonneg` records. That threshold is the
-only place semidefiniteness holds: on three or more arrows the form
-`a ^ 2 + b ^ 2 - #arrows * a * b` is indefinite, taking the negative value `2 - #arrows` at
-`(1, 1)`.
+Every member of the family has dimension vector $`(1, 1)`. So on a quiver with at least two arrows
+the dimension vector of a finite-dimensional indecomposable *does not determine it*, and its Tits
+value is $`2 - \#\text{arrows}`, not $`1`. Both facts are sharpness statements: the Gabriel
+injection
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Uniqueness")}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`
+and the real-root property
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Root")}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`
+are proved for a quiver whose Tits form is _positive definite_ (which forces it to be acyclic), and
+every generalized Kronecker quiver is acyclic, so neither survives the weakening of that hypothesis
+to acyclicity alone. Already the _smallest_ such weakening fails, at the Kronecker quiver
+$`\bullet \rightrightarrows \bullet` of exactly two arrows: its Tits form
+{name}`TauCeti.Quiver.Kronecker.titsForm_apply` is there the square $`(a - b)^2` of
+{name}`TauCeti.Quiver.Kronecker.titsForm_eq_sq`, hence positive semidefinite but not positive
+definite, which is the threshold {name}`TauCeti.Quiver.Kronecker.titsForm_nonneg` records. That
+threshold is the only place semidefiniteness holds: on three or more arrows the form
+$`a^2 + b^2 - \#\text{arrows} \cdot a \cdot b` is indefinite, taking the negative value
+$`2 - \#\text{arrows}` at $`(1, 1)`.
 
-The family is the affine chart of the `ℙ¹`-family the Kronecker quiver is known for, and only that
-chart: letting the two arrows of `• ⇉ •` act by a pair of scalars `(c₀, c₁)`, rescaling that pair
-by a unit produces an isomorphic representation, so the classes are the points `[c₀ : c₁]` of the
-projective line. Normalizing the non-distinguished arrows to the identity picks the chart
-`c₁ ≠ 0` and parametrizes it by `c = c₀ / c₁`. Neither the one class this omits -- the point at
-infinity, where the distinguished arrow acts by the identity and every other arrow by zero -- nor
-the exhaustiveness of the resulting list, is built here.
+The family is the affine chart of the $`\mathbb{P}^1`-family the Kronecker quiver is known for, and
+only that chart: letting the two arrows of $`\bullet \rightrightarrows \bullet` act by a pair of
+scalars $`(c_0, c_1)`, rescaling that pair by a unit produces an isomorphic representation, so the
+classes are the points $`[c_0 : c_1]` of the projective line. Normalizing the non-distinguished
+arrows to the identity picks the chart $`c_1 \ne 0` and parametrizes it by $`c = c_0 / c_1`. Neither
+the one class this omits -- the point at infinity, where the distinguished arrow acts by the
+identity and every other arrow by zero -- nor the exhaustiveness of the resulting list, is built
+here.
 
-The member at `c = 0` is the smallest Jordan block `TauCeti.kroneckerJordanRep k a₁ 0` of
-`TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType`, up to the identification of
-`k[X]/(X)` with `k`. That file settles the representation type of the quiver with the blocks of
-every size, which grow in dimension, and records there that the lines below would only settle it
-over an infinite base field. The point of the lines is the other one: they are infinitely many
-indecomposables *at a single dimension vector* when the field is infinite, and already two of
-them over any field at all.
+The member at $`c = 0` is the smallest Jordan block
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType")}`TauCeti.kroneckerJordanRep`
+applied to $`k`, a₁ and $`0` of
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType`, up to the
+identification of $`k[X]/(X)` with $`k`. That file settles the representation type of the quiver
+with the blocks of every size, which grow in dimension, and records there that the lines below would
+only settle it over an infinite base field. The point of the lines is the other one: they are
+infinitely many indecomposables _at a single dimension vector_ when the field is infinite, and
+already two of them over any field at all.
 
 ## Main definitions
 
-* `TauCeti.kroneckerLineRep`: the line `k` at both vertices of the generalized Kronecker quiver,
-  the distinguished arrow acting by a scalar and every other arrow by the identity.
-* `TauCeti.kroneckerLineRepScalar`: the scalar recording a morphism between two line
-  representations, the value at `1` of its component at the source vertex.
-* `TauCeti.kroneckerLineRepHom`: conversely, the morphism of line representations attached to a
-  scalar intertwining the two actions of the distinguished arrow.
+* {forward}`TauCeti.kroneckerLineRep`: the line $`k` at both vertices of the generalized Kronecker
+  quiver, the distinguished arrow acting by a scalar and every other arrow by the identity.
+* {forward}`TauCeti.kroneckerLineRepScalar`: the scalar recording a morphism between two line
+  representations, the value at $`1` of its component at the source vertex.
+* {forward}`TauCeti.kroneckerLineRepHom`: conversely, the morphism of line representations attached
+  to a scalar intertwining the two actions of the distinguished arrow.
 
 ## Main results
 
-* `TauCeti.kroneckerLineRep_hom_app_src_apply`, `TauCeti.kroneckerLineRep_hom_ext` and
-  `TauCeti.kroneckerLineRepScalar_intertwine`: a morphism of line representations is
-  multiplication by its scalar at the source vertex; that scalar determines the morphism as soon
-  as the distinguished arrow acts invertibly or some other arrow exists, and satisfies
-  `c * s = d * s` for the two scalars `c` and `d` of its source and target.
-* `TauCeti.kroneckerLineRepScalar_kroneckerLineRepHom` and
-  `TauCeti.kroneckerLineRepHom_kroneckerLineRepScalar`: the converse identification, on a quiver
-  carrying an arrow other than the distinguished one, of those morphisms with the scalars `s`
-  satisfying `c * s = d * s`.
-* `TauCeti.indecomposable_kroneckerLineRep`: a line representation is indecomposable as soon as
-  its scalar is nonzero or some arrow other than the distinguished one exists; its endomorphisms
-  are recorded faithfully by a single scalar.
-* `TauCeti.nonempty_kroneckerLineRep_iso_iff`: **on a quiver carrying an arrow other than the
-  distinguished one, two of them are isomorphic exactly when their scalars agree.**
-* `TauCeti.dimVector_kroneckerLineRep`: every line representation has dimension vector `1` at
-  both vertices.
-* `TauCeti.exists_indecomposable_dimVector_eq_not_nonempty_iso_kronecker`: **on a generalized
-  Kronecker quiver with two distinct arrows the dimension vector does not determine an
-  indecomposable**:
-  over every field such a quiver carries two non-isomorphic finite-dimensional indecomposables of
-  the same dimension vector.
-* `TauCeti.titsForm_dimVector_kroneckerLineRep`: the Tits value of that common dimension vector is
-  `2 - #arrows`, which is `1` only for the `A₂` quiver.
+* {forward}`TauCeti.kroneckerLineRep_hom_app_src_apply`, {forward}`TauCeti.kroneckerLineRep_hom_ext`
+  and {forward}`TauCeti.kroneckerLineRepScalar_intertwine`: a morphism of line representations is
+  multiplication by its scalar at the source vertex; that scalar determines the morphism as soon as
+  the distinguished arrow acts invertibly or some other arrow exists, and satisfies
+  $`c \cdot s = d \cdot s` for the two scalars $`c` and $`d` of its source and target.
+* {forward}`TauCeti.kroneckerLineRepScalar_kroneckerLineRepHom` and
+  {forward}`TauCeti.kroneckerLineRepHom_kroneckerLineRepScalar`: the converse identification, on a
+  quiver carrying an arrow other than the distinguished one, of those morphisms with the scalars
+  $`s` satisfying $`c \cdot s = d \cdot s`.
+* {forward}`TauCeti.indecomposable_kroneckerLineRep`: a line representation is indecomposable as
+  soon as its scalar is nonzero or some arrow other than the distinguished one exists; its
+  endomorphisms are recorded faithfully by a single scalar.
+* {forward}`TauCeti.nonempty_kroneckerLineRep_iso_iff`: *on a quiver carrying an arrow other than
+  the distinguished one, two of them are isomorphic exactly when their scalars agree.*
+* {forward}`TauCeti.dimVector_kroneckerLineRep`: every line representation has dimension vector $`1`
+  at both vertices.
+* {forward}`TauCeti.exists_indecomposable_dimVector_eq_not_nonempty_iso_kronecker`: *on a
+  generalized Kronecker quiver with two distinct arrows the dimension vector does not determine an
+  indecomposable*: over every field such a quiver carries two non-isomorphic finite-dimensional
+  indecomposables of the same dimension vector.
+* {forward}`TauCeti.titsForm_dimVector_kroneckerLineRep`: the Tits value of that common dimension
+  vector is $`2 - \#\text{arrows}`, which is $`1` only for the $`A_2` quiver.
 
 ## Implementation notes
 
-`TauCeti.kroneckerLineRep` carries `@[expose]`, for the reason
-`TauCeti.RepresentationTheory.Quiver.Kronecker.Representation` records for
-`TauCeti.kroneckerRep`: a functor built by `CategoryTheory.Paths.lift` reveals its value on
-objects only through its definition, so without it every statement below reading a component of a
-morphism as a linear map on `k` fails to elaborate.
+{forward}`TauCeti.kroneckerLineRep` carries {attr}`@[expose]`, for the reason
+{module}`TauCeti.RepresentationTheory.Quiver.Kronecker.Representation` records for
+{name}`TauCeti.kroneckerRep`: a functor built by {name}`CategoryTheory.Paths.lift` reveals its value
+on objects only through its definition, so without it every statement below reading a component of a
+morphism as a linear map on $`k` fails to elaborate.
 
 ## References
 
-The affine chart of the `ℙ¹`-family of indecomposables of dimension vector `(1, 1)` of the
-Kronecker quiver. See Derksen--Weyman, *An Introduction to Quiver Representations*, and
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
-Ch. VIII.
+The affine chart of the $`\mathbb{P}^1`-family of indecomposables of dimension vector $`(1, 1)` of
+the Kronecker quiver. See Derksen--Weyman, _An Introduction to Quiver Representations_, and
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_, Ch.
+VIII.
 -/
 
 public section
@@ -124,9 +131,9 @@ variable {k : Type u} [Field k] {A : Type v}
 -- so no statement in this file mentions the instance.
 open Classical in
 variable (k) in
-/-- **The line representation of the generalized Kronecker quiver at a scalar `c`**: the base field
-at both vertices, with the arrow `a₁` acting by multiplication by `c` and every other arrow by the
-identity. -/
+/-- *The line representation of the generalized Kronecker quiver at a scalar {lean}`c`*: the base
+field at both vertices, with the arrow {lean}`a₁` acting by multiplication by {lean}`c` and every
+other arrow by the identity. -/
 @[expose]
 noncomputable def kroneckerLineRep (a₁ : A) (c : k) : QuiverRep k (Quiver.Kronecker A) :=
   kroneckerRep k (ModuleCat.of k k) (ModuleCat.of k k)
@@ -184,8 +191,8 @@ theorem isFinDim_kroneckerLineRep :
 
 -- Not `@[simp]`: `TauCeti.dimVector_apply` already is, so `simp` unfolds `dimVector` to a
 -- `Module.finrank` before this could fire, exactly as for `TauCeti.dimVector_kroneckerJordanRep`.
-/-- **The dimension vector of a line representation is `1` at both vertices.** The whole family
-therefore sits at the single dimension vector `(1, 1)`. -/
+/-- *The dimension vector of a line representation is $`1` at both vertices.* The whole family
+therefore sits at the single dimension vector $`(1, 1)`. -/
 theorem dimVector_kroneckerLineRep (w : Quiver.Kronecker A) :
     dimVector (kroneckerLineRep k a₁ c) w = 1 := by
   rw [dimVector_apply]
@@ -193,18 +200,19 @@ theorem dimVector_kroneckerLineRep (w : Quiver.Kronecker A) :
 
 /-! ### The morphisms between two line representations -/
 
-/-- **The scalar recording a morphism of line representations**: the value at `1` of its component
-at the source vertex, that component being a linear endomorphism of the base field. The morphism is
-multiplication by this scalar at the source (`TauCeti.kroneckerLineRep_hom_app_src_apply`), the
-scalar determines the morphism whenever `TauCeti.kroneckerLineRep_hom_ext` applies, and it is
-constrained by `TauCeti.kroneckerLineRepScalar_intertwine`; conversely
-`TauCeti.kroneckerLineRepHom` builds the morphism back from a scalar meeting that constraint. -/
+/-- *The scalar recording a morphism of line representations*: the value at $`1` of its component at
+the source vertex, that component being a linear endomorphism of the base field. The morphism is
+multiplication by this scalar at the source ({forward}`TauCeti.kroneckerLineRep_hom_app_src_apply`),
+the scalar determines the morphism whenever {forward}`TauCeti.kroneckerLineRep_hom_ext` applies, and
+it is constrained by {forward}`TauCeti.kroneckerLineRepScalar_intertwine`; conversely
+{forward}`TauCeti.kroneckerLineRepHom` builds the morphism back from a scalar meeting that
+constraint. -/
 noncomputable def kroneckerLineRepScalar
     (e : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) : k :=
   (e.app (Quiver.Kronecker.src : Paths (Quiver.Kronecker A))).hom (1 : k)
 
-/-- **A morphism of line representations acts at the source vertex by multiplication by its
-scalar.** -/
+/-- *A morphism of line representations acts at the source vertex by multiplication by its
+scalar.* -/
 @[simp]
 theorem kroneckerLineRep_hom_app_src_apply
     (e : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) (x : k) :
@@ -222,7 +230,7 @@ theorem kroneckerLineRep_hom_app_src_apply
 -- which elaborates, and the passage from the resulting morphism of `ModuleCat` to its linear map
 -- is `ModuleCat.hom_zero`, `ModuleCat.hom_id` and `ModuleCat.comp_apply`.
 
-/-- The zero morphism has scalar `0`. -/
+/-- The zero morphism has scalar $`0`. -/
 @[simp]
 theorem kroneckerLineRepScalar_zero :
     kroneckerLineRepScalar (0 : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) = 0 := by
@@ -233,7 +241,7 @@ theorem kroneckerLineRepScalar_zero :
         (Quiver.Kronecker.src : Paths (Quiver.Kronecker A)))
   rw [h, ModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- The identity has scalar `1`. -/
+/-- The identity has scalar $`1`. -/
 @[simp]
 theorem kroneckerLineRepScalar_id : kroneckerLineRepScalar (𝟙 (kroneckerLineRep k a₁ c)) = 1 := by
   have h : kroneckerLineRepScalar (𝟙 (kroneckerLineRep k a₁ c)) =
@@ -285,7 +293,7 @@ theorem kroneckerLineRepScalar_sub
     kroneckerLineRepScalar (e - e') = kroneckerLineRepScalar e - kroneckerLineRepScalar e' :=
   (rfl)
 
-/-- **The two components of a morphism of line representations agree**, by naturality along an
+/-- *The two components of a morphism of line representations agree*, by naturality along an
 arrow that acts as the identity on both. -/
 theorem kroneckerLineRep_hom_app_tgt_of_ne (h : a₀ ≠ a₁)
     (e : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) :
@@ -295,8 +303,8 @@ theorem kroneckerLineRep_hom_app_tgt_of_ne (h : a₀ ≠ a₁)
   rw [ite_eq_right h, ite_eq_right h] at hnat
   exact (Category.id_comp _).symm.trans (hnat.trans (Category.comp_id _))
 
-/-- **Naturality along the distinguished arrow**: a morphism from the line at `c` to the line at
-`d` intertwines multiplication by `c` with multiplication by `d`. -/
+/-- *Naturality along the distinguished arrow*: a morphism from the line at {lean}`c` to the line at
+{lean}`d` intertwines multiplication by {lean}`c` with multiplication by {lean}`d`. -/
 private theorem app_tgt_comp_mulLeft (e : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) :
     ModuleCat.ofHom (LinearMap.mulLeft k c) ≫
         e.app (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A)) =
@@ -305,8 +313,8 @@ private theorem app_tgt_comp_mulLeft (e : kroneckerLineRep k a₁ c ⟶ kronecke
   have hnat := kroneckerRep_hom_naturality e a₁
   rwa [ite_eq_left rfl, ite_eq_left rfl] at hnat
 
-/-- **A morphism of line representations is determined by its component at the source vertex when
-the distinguished arrow acts invertibly**: naturality along that arrow computes the component at
+/-- *A morphism of line representations is determined by its component at the source vertex when
+the distinguished arrow acts invertibly*: naturality along that arrow computes the component at
 the target from the one at the source. -/
 private theorem app_tgt_ext_of_ne_zero (hc : c ≠ 0)
     {e e' : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d}
@@ -324,7 +332,7 @@ private theorem app_tgt_ext_of_ne_zero (hc : c ≠ 0)
     congrArg (fun g ↦ (ModuleCat.Hom.hom g) (c⁻¹ * y)) hnat
   rwa [← mul_assoc, mul_inv_cancel₀ hc, one_mul] at hy
 
-/-- **A morphism of line representations is determined by its scalar**, as soon as the
+/-- *A morphism of line representations is determined by its scalar*, as soon as the
 distinguished arrow acts invertibly or some other arrow exists. -/
 @[ext]
 theorem kroneckerLineRep_hom_ext (h : c ≠ 0 ∨ ∃ a : A, a ≠ a₁)
@@ -344,10 +352,10 @@ private theorem kroneckerLineRepScalar_injective (h : c ≠ 0 ∨ ∃ a : A, a �
       (kroneckerLineRepScalar : (kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) → k) :=
   fun _ _ heq ↦ kroneckerLineRep_hom_ext h heq
 
-/-- **On a quiver carrying more than one arrow the scalars of the two lines agree on the scalar of
-any morphism between them**, by naturality along the distinguished arrow. The hypothesis
-`Nontrivial A` is the existence of an arrow other than the distinguished one: it forces the two
-components of the morphism to agree. -/
+/-- *On a quiver carrying more than one arrow the scalars of the two lines agree on the scalar of
+any morphism between them*, by naturality along the distinguished arrow. The hypothesis
+{lean}`Nontrivial A` is the existence of an arrow other than the distinguished one: it forces the
+two components of the morphism to agree. -/
 theorem kroneckerLineRepScalar_intertwine [Nontrivial A]
     (e : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) :
     c * kroneckerLineRepScalar e = d * kroneckerLineRepScalar e := by
@@ -363,9 +371,9 @@ theorem kroneckerLineRepScalar_intertwine [Nontrivial A]
     (kroneckerLineRep_hom_app_src_apply e (c * 1 : k)).symm.trans h1
   rwa [mul_one] at h2
 
-/-- **Multiplication by `s` carries multiplication by `c` to multiplication by `d`** exactly when
-`c * s = d * s`: the square along the distinguished arrow, stated on the base field, where the two
-vertex spaces of a line representation are read. -/
+/-- *Multiplication by {lean}`s` carries multiplication by {lean}`c` to multiplication by {lean}`d`*
+exactly when $`c \cdot s = d \cdot s`: the square along the distinguished arrow, stated on the base
+field, where the two vertex spaces of a line representation are read. -/
 private theorem mulLeft_comp_mulRight {s : k} (hs : c * s = d * s) :
     ModuleCat.ofHom (LinearMap.mulLeft k c) ≫ ModuleCat.ofHom (LinearMap.mulRight k s) =
       ModuleCat.ofHom (LinearMap.mulRight k s) ≫ ModuleCat.ofHom (LinearMap.mulLeft k d) := by
@@ -374,10 +382,10 @@ private theorem mulLeft_comp_mulRight {s : k} (hs : c * s = d * s) :
     LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
   rw [mul_right_comm, hs, mul_assoc, mul_comm s x]
 
-/-- **The morphism of line representations attached to an intertwining scalar**: multiplication by
-`s` at both vertices. Every arrow other than the distinguished one acts by the identity on both
-lines, so naturality there is automatic; along the distinguished one it says exactly that `s`
-carries multiplication by `c` to multiplication by `d`. -/
+/-- *The morphism of line representations attached to an intertwining scalar*: multiplication by
+{lean}`s` at both vertices. Every arrow other than the distinguished one acts by the identity on
+both lines, so naturality there is automatic; along the distinguished one it says exactly that
+{lean}`s` carries multiplication by {lean}`c` to multiplication by {lean}`d`. -/
 noncomputable def kroneckerLineRepHom (s : k) (hs : c * s = d * s) :
     kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d :=
   kroneckerHom (ModuleCat.ofHom (LinearMap.mulRight k s))
@@ -389,7 +397,8 @@ noncomputable def kroneckerLineRepHom (s : k) (hs : c * s = d * s) :
       · rw [kroneckerLineRep_map_arrowPath_of_ne ha, kroneckerLineRep_map_arrowPath_of_ne ha]
         exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-/-- At the source vertex, `TauCeti.kroneckerLineRepHom s hs` is multiplication by `s`. -/
+/-- At the source vertex, {lean}`TauCeti.kroneckerLineRepHom s hs` is multiplication by {lean}`s`.
+-/
 @[simp]
 theorem kroneckerLineRepHom_app_src (s : k) (hs : c * s = d * s) :
     (kroneckerLineRepHom (a₁ := a₁) (c := c) (d := d) s hs).app
@@ -397,7 +406,8 @@ theorem kroneckerLineRepHom_app_src (s : k) (hs : c * s = d * s) :
       ModuleCat.ofHom (LinearMap.mulRight k s) :=
   kroneckerHom_app_src _ _ _
 
-/-- At the target vertex, `TauCeti.kroneckerLineRepHom s hs` is multiplication by `s`. -/
+/-- At the target vertex, {lean}`TauCeti.kroneckerLineRepHom s hs` is multiplication by {lean}`s`.
+-/
 @[simp]
 theorem kroneckerLineRepHom_app_tgt (s : k) (hs : c * s = d * s) :
     (kroneckerLineRepHom (a₁ := a₁) (c := c) (d := d) s hs).app
@@ -405,7 +415,7 @@ theorem kroneckerLineRepHom_app_tgt (s : k) (hs : c * s = d * s) :
       ModuleCat.ofHom (LinearMap.mulRight k s) :=
   kroneckerHom_app_tgt _ _ _
 
-/-- The scalar of `TauCeti.kroneckerLineRepHom s hs` is `s`. -/
+/-- The scalar of {lean}`TauCeti.kroneckerLineRepHom s hs` is {lean}`s`. -/
 @[simp]
 theorem kroneckerLineRepScalar_kroneckerLineRepHom (s : k) (hs : c * s = d * s) :
     kroneckerLineRepScalar (kroneckerLineRepHom (a₁ := a₁) (c := c) (d := d) s hs) = s := by
@@ -415,11 +425,14 @@ theorem kroneckerLineRepScalar_kroneckerLineRepHom (s : k) (hs : c * s = d * s) 
       (kroneckerLineRepHom_app_src (a₁ := a₁) (c := c) (d := d) s hs)
   rw [h, one_mul]
 
-/-- **Every morphism of line representations is the one attached to its scalar.** Together with
-`TauCeti.kroneckerLineRep_hom_ext` this identifies the morphisms `kroneckerLineRep k a₁ c ⟶
-kroneckerLineRep k a₁ d`, on a quiver carrying an arrow other than the distinguished one, with the
-scalars `s` satisfying `c * s = d * s`, mirroring the pair
-`TauCeti.oneLoopRepHom_oneLoopRepScalar` / `TauCeti.oneLoopRep_hom_ext` of the loop quiver. -/
+/-- *Every morphism of line representations is the one attached to its scalar.* Together with
+{name}`TauCeti.kroneckerLineRep_hom_ext` this identifies the morphisms
+{lean}`kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d`, on a quiver carrying an arrow other than
+the distinguished one, with the scalars $`s` satisfying $`c \cdot s = d \cdot s`, mirroring the pair
+{name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType")}`TauCeti.oneLoopRepHom_oneLoopRepScalar`
+/
+{name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType")}`TauCeti.oneLoopRep_hom_ext`
+of the loop quiver. -/
 @[simp]
 theorem kroneckerLineRepHom_kroneckerLineRepScalar [Nontrivial A]
     (e : kroneckerLineRep k a₁ c ⟶ kroneckerLineRep k a₁ d) :
@@ -428,29 +441,30 @@ theorem kroneckerLineRepHom_kroneckerLineRepScalar [Nontrivial A]
 
 /-! ### Indecomposability and the classification -/
 
-/-- **A line representation is indecomposable as soon as its scalar is nonzero or some arrow other
-than the distinguished one exists.** Its endomorphisms are recorded faithfully by their scalar in
-the base field, which is a local ring, so its only idempotent endomorphisms are `0` and the
+/-- *A line representation is indecomposable as soon as its scalar is nonzero or some arrow other
+than the distinguished one exists.* Its endomorphisms are recorded faithfully by their scalar in
+the base field, which is a local ring, so its only idempotent endomorphisms are $`0` and the
 identity.
 
 What forces the two components of an endomorphism to agree is either an arrow other than the
-distinguished one, acting as the identity on both, or the invertibility of the distinguished
-arrow. The hypothesis is not an artefact: over the `A₂` quiver of a single arrow acting by `c = 0`
-nothing relates the two components, and the line is there the direct sum of the two vertex
-simples. That quiver has only the three isomorphism classes counted by
-`TauCeti.card_skeleton_indecomposable_kronecker`, with no room for a family. -/
+distinguished one, acting as the identity on both, or the invertibility of the distinguished arrow.
+The hypothesis is not an artefact: over the $`A_2` quiver of a single arrow acting by $`c = 0`
+nothing relates the two components, and the line is there the direct sum of the two vertex simples.
+That quiver has only the three isomorphism classes counted by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Kronecker.Indecomposable")}`TauCeti.card_skeleton_indecomposable_kronecker`,
+with no room for a family. -/
 theorem indecomposable_kroneckerLineRep (h : c ≠ 0 ∨ ∃ a : A, a ≠ a₁) :
     Indecomposable (kroneckerLineRep k a₁ c) :=
   indecomposable_of_injective_of_isLocalRing kroneckerLineRepScalar
     (kroneckerLineRepScalar_injective h) kroneckerLineRepScalar_zero kroneckerLineRepScalar_id
     fun e ↦ kroneckerLineRepScalar_comp e e
 
-/-- **On a quiver carrying an arrow other than the distinguished one, two isomorphic line
-representations have equal scalars.** An isomorphism has an invertible scalar, and its naturality
-along the distinguished arrow then equates the two scalars. The hypothesis `Nontrivial A` is
-essential: on the `A₂` quiver of the single arrow `a₁` nothing forces the two components of a
-morphism to agree, and the lines at any two nonzero scalars are isomorphic -- by the pair of
-multiplications by `1` and by `d / c`. -/
+/-- *On a quiver carrying an arrow other than the distinguished one, two isomorphic line
+representations have equal scalars.* An isomorphism has an invertible scalar, and its naturality
+along the distinguished arrow then equates the two scalars. The hypothesis {lean}`Nontrivial A` is
+essential: on the $`A_2` quiver of the single arrow {lean}`a₁` nothing forces the two components of
+a morphism to agree, and the lines at any two nonzero scalars are isomorphic -- by the pair of
+multiplications by $`1` and by $`d / c`. -/
 theorem eq_of_nonempty_kroneckerLineRep_iso [Nontrivial A]
     (hiso : Nonempty (kroneckerLineRep k a₁ c ≅ kroneckerLineRep k a₁ d)) : c = d := by
   obtain ⟨e⟩ := hiso
@@ -459,26 +473,27 @@ theorem eq_of_nonempty_kroneckerLineRep_iso [Nontrivial A]
   exact mul_right_cancel₀ (left_ne_zero_of_mul_eq_one hunit)
     (kroneckerLineRepScalar_intertwine e.hom)
 
-/-- **On a quiver carrying an arrow other than the distinguished one, two line representations are
-isomorphic exactly when their scalars agree.** So over an infinite field the isomorphism classes of
-indecomposables at the dimension vector `(1, 1)` are infinite in number, the affine chart of the
-`ℙ¹` of the Kronecker quiver. -/
+/-- *On a quiver carrying an arrow other than the distinguished one, two line representations are
+isomorphic exactly when their scalars agree.* So over an infinite field the isomorphism classes of
+indecomposables at the dimension vector $`(1, 1)` are infinite in number, the affine chart of the
+$`\mathbb{P}^1` of the Kronecker quiver. -/
 @[simp]
 theorem nonempty_kroneckerLineRep_iso_iff [Nontrivial A] :
     Nonempty (kroneckerLineRep k a₁ c ≅ kroneckerLineRep k a₁ d) ↔ c = d :=
   ⟨eq_of_nonempty_kroneckerLineRep_iso, by rintro rfl; exact ⟨Iso.refl _⟩⟩
 
-/-- **On a generalized Kronecker quiver with two distinct arrows the dimension vector does not
-determine an indecomposable.** Over every field such a quiver carries two non-isomorphic
+/-- *On a generalized Kronecker quiver with two distinct arrows the dimension vector does not
+determine an indecomposable.* Over every field such a quiver carries two non-isomorphic
 finite-dimensional indecomposable representations with the same dimension vector, the lines at the
-scalars `0` and `1`.
+scalars $`0` and $`1`.
 
-This is the sharpness of `TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`:
-that theorem holds over a quiver whose Tits form is positive definite (which forces acyclicity),
-and every generalized Kronecker quiver is acyclic, so acyclicity alone does not suffice.
-Specializing `A` to a two-element type gives the boundary case, where the Tits form is still
-positive semidefinite by `TauCeti.Quiver.Kronecker.titsForm_nonneg`; for three or more arrows,
-covered here too, it is indefinite instead. -/
+This is the sharpness of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Uniqueness")}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`:
+that theorem holds over a quiver whose Tits form is positive definite (which forces acyclicity), and
+every generalized Kronecker quiver is acyclic, so acyclicity alone does not suffice. Specializing
+{lean}`A` to a two-element type gives the boundary case, where the Tits form is still positive
+semidefinite by {name}`TauCeti.Quiver.Kronecker.titsForm_nonneg`; for three or more arrows, covered
+here too, it is indefinite instead. -/
 theorem exists_indecomposable_dimVector_eq_not_nonempty_iso_kronecker (k : Type u) [Field k]
     (A : Type v) [Nontrivial A] :
     ∃ M N : QuiverRep.{u, 0, v, u} k (Quiver.Kronecker A),
@@ -492,17 +507,19 @@ theorem exists_indecomposable_dimVector_eq_not_nonempty_iso_kronecker (k : Type 
     funext fun w ↦ (dimVector_kroneckerLineRep w).trans (dimVector_kroneckerLineRep w).symm,
     fun hiso ↦ zero_ne_one (eq_of_nonempty_kroneckerLineRep_iso hiso)⟩
 
-/-- **The Tits value of the dimension vector of a line representation is `2 - #arrows`.** It is
-`1` exactly for the `A₂` quiver of a single arrow, and `0` for the Kronecker quiver `• ⇉ •`.
+/-- *The Tits value of the dimension vector of a line representation is $`2 - \#\text{arrows}`.* It
+is $`1` exactly for the $`A_2` quiver of a single arrow, and $`0` for the Kronecker quiver
+$`\bullet \rightrightarrows \bullet`.
 
-This is the sharpness of `TauCeti.titsForm_dimVector_eq_one_of_indecomposable`: over
-an acyclic quiver whose Tits form is not assumed positive definite, the dimension vector of an
-indecomposable need not have Tits value `1`, that is, need not be a *real* root. It remains a root
+This is the sharpness of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Root")}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`:
+over an acyclic quiver whose Tits form is not assumed positive definite, the dimension vector of an
+indecomposable need not have Tits value $`1`, that is, need not be a _real_ root. It remains a root
 of the Kronecker quiver, an imaginary one: on exactly two arrows -- the boundary case, where the
-form is still positive semidefinite by `TauCeti.Quiver.Kronecker.titsForm_nonneg` -- `(1, 1)` is
-the isotropic null root of `Ã₁` recorded by
-`TauCeti.Quiver.Kronecker.titsForm_eq_zero_iff_exists_smul`, and on three or more arrows, where the
-form is indefinite, its Tits value `2 - #arrows` is negative. -/
+form is still positive semidefinite by {name}`TauCeti.Quiver.Kronecker.titsForm_nonneg` -- $`(1, 1)`
+is the isotropic null root of {forward_lean}`Ã₁` recorded by
+{name}`TauCeti.Quiver.Kronecker.titsForm_eq_zero_iff_exists_smul`, and on three or more arrows,
+where the form is indefinite, its Tits value $`2 - \#\text{arrows}` is negative. -/
 theorem titsForm_dimVector_kroneckerLineRep [Fintype A] :
     titsForm (Quiver.Kronecker A)
         (fun j : Quiver.Kronecker A ↦ (dimVector (kroneckerLineRep k a₁ c) j : ℤ)) =

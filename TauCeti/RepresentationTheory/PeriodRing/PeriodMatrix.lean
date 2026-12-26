@@ -8,32 +8,40 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.RepresentationTheory.PeriodRing.Regular
 import TauCeti.Data.Matrix.Transition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition matrices over regular period rings
 
-Over a regular period ring `B` for `G` with invariant field `E`, we specialize the general
-transition-matrix lifting theorem `Matrix.exists_transition_matrix_of_mul_map_eq` to show that
-`M⁻¹ * N` lifts to an invertible matrix over `E`.
+Over a regular period ring $`B` for $`G` with invariant field $`E`, we specialize the general
+transition-matrix lifting theorem {name}`Matrix.exists_transition_matrix_of_mul_map_eq` to show that
+$`M^{-1} \cdot N` lifts to an invertible matrix over $`E`.
 
 ## Main results
 
-* `TauCeti.IsRegularPeriodRing.exists_transition_matrix`: the transition matrix between two
-  solutions of `R g * g(M) = M` lifts to an invertible matrix over `E`.
+* {forward}`TauCeti.IsRegularPeriodRing.exists_transition_matrix`: the transition matrix between two
+  solutions of $`R(g) \cdot g(M) = M` lifts to an invertible matrix over $`E`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean` (`exists_transition_matrix`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis]
+({forward (full := TauCeti.IsRegularPeriodRing.exists_transition_matrix)}`exists_transition_matrix`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
 -/
 
 public section
 
 namespace TauCeti.IsRegularPeriodRing
 
-/-- Over a regular period ring `B` for `G` with invariant field `E`, the transition matrix
-`M⁻¹ * N` between two solutions of `R g * g(M) = M` lifts to an invertible matrix over `E`. -/
+/-- Over a regular period ring {lean}`B` for {lean}`G` with invariant field {lean}`E`, the
+transition matrix $`M^{-1} \cdot N` between two solutions of $`R(g) \cdot g(M) = M` lifts to an
+invertible matrix over {lean}`E`. -/
 theorem exists_transition_matrix {κ F E G B : Type*} [Fintype κ] [DecidableEq κ]
     [Field F] [Field E] [CommRing B] [Algebra F B] [Algebra E B]
     [Monoid G] [MulSemiringAction G B] (h : IsRegularPeriodRing F E G B)

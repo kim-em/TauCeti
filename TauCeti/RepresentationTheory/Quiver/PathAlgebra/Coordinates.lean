@@ -8,11 +8,13 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
 import TauCeti.LinearAlgebra.Submodule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Restricting path coordinates
 
-Keeping only the coefficients of paths in a set `s` gives a surjection onto the finitely
-supported functions on `s`. If its kernel is an ideal, the classes of the selected paths form
+Keeping only the coefficients of paths in a set $`s` gives a surjection onto the finitely
+supported functions on $`s`. If its kernel is an ideal, the classes of the selected paths form
 a basis of the quotient. The set can consist of all paths below a length bound or of all
 paths surviving a collection of monomial relations.
 -/
@@ -36,7 +38,7 @@ noncomputable def pathCoords : pathAlgebra k Q →ₗ[k] s →₀ k :=
   (Finsupp.lsubtypeDomain s).comp (pathAlgebraBasis k Q).repr.toLinearMap
 
 /-- Applying the coordinate map restricts the path-basis representation. Evaluating at a
-selected path then simplifies by `Finsupp.subtypeDomain_apply`. -/
+selected path then simplifies by {name}`Finsupp.subtypeDomain_apply`. -/
 @[simp]
 theorem pathCoords_apply (x : pathAlgebra k Q) :
     pathCoords k s x = Finsupp.subtypeDomain (fun p => p ∈ s) ((pathAlgebraBasis k Q).repr x) := by

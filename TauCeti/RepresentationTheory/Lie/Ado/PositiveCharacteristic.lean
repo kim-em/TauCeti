@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Domain
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Embedding
 public import TauCeti.RepresentationTheory.Lie.Ado.CharP
 
+set_option doc.verso true
+
 /-!
 # Faithful Lie representations in positive characteristic
 
@@ -25,8 +27,8 @@ The resulting existence statements involve no chosen basis or central generating
 
 ## References
 
-* G. Hochschild, *An Addition to Ado's Theorem*, Proceedings of the American Mathematical Society
-  **17** (1966), 531--533.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proceedings of the American Mathematical Society
+  *17* (1966), 531--533.
 -/
 
 public section
@@ -40,7 +42,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable (K : Type u) (L : Type v) [Field K] [LieRing L] [LieAlgebra K L]
 variable [FiniteDimensional K L]
 
-/-- **Hochschild's strengthening in prime characteristic.** A finite-dimensional Lie algebra
+/-- *Hochschild's strengthening in prime characteristic.* A finite-dimensional Lie algebra
 has a faithful finite-dimensional representation that preserves nilpotence of the adjoint
 action. There is no restriction on the prime, including in characteristics two and three. -/
 theorem exists_faithful_preserving_ad_nilpotence_charP (p : ℕ) [Fact p.Prime] [CharP K p] :
@@ -56,7 +58,7 @@ theorem exists_faithful_preserving_ad_nilpotence_charP (p : ℕ) [Fact p.Prime] 
   exact (UniversalEnvelopingAlgebra.ι_injective K L)
     (by simpa only [map_zero] using (hker x).1 hx)
 
-/-- **Ado's theorem in prime characteristic.** Every finite-dimensional Lie algebra over a
+/-- *Ado's theorem in prime characteristic.* Every finite-dimensional Lie algebra over a
 field of prime characteristic admits a faithful finite-dimensional representation. -/
 theorem adoCharP (p : ℕ) [Fact p.Prime] [CharP K p] :
     ∃ (V : Type (max u v)) (_ : AddCommGroup V) (_ : Module K V)

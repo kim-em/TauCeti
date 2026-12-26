@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedExtEuler.Value
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.FiniteLength
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Ringel formula on all finite graded path-algebra modules
@@ -17,11 +20,11 @@ is graded Euler-admissible. The first-arrow resolutions give admissibility on ve
 internal shifts and graded composition series extend it to every finite graded source.
 
 The categorical q-Euler form on the Laurent Grothendieck group is the graded Ringel form:
-if `xᵢ` and `yᵢ` are the idempotent graded dimensions, then
+if $`x_i` and $`y_i` are the idempotent graded dimensions, then
 
-`χ_q(x,y) = ∑ᵢ invert(xᵢ) yᵢ - q⁻¹ ∑_{a : i ⟶ j} invert(xᵢ) yⱼ`.
+$`\chi_q(x,y) = \sum_i \operatorname{invert}(x_i)\, y_i - q^{-1} \sum_{a : i \to j} \operatorname{invert}(x_i)\, y_j`.
 
-Rows are source vertices and columns are target vertices. The inverse power of `q` records
+Rows are source vertices and columns are target vertices. The inverse power of $`q` records
 the shift of the projectives in the first-arrow resolution, and the involution in the first
 argument records q-antilinearity. Neither the pairing nor its matrix is generally symmetric.
 
@@ -29,11 +32,13 @@ argument records q-antilinearity. Neither the pairing nor its matrix is generall
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Sections 2--3, for the first-arrow resolution and Ringel form.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2,
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2,
   for the q-antilinear convention.
 
-The object-level entries are those of `gradedExtEuler_gradedVertexSimple_gradedVertexSimple`;
-the extension to classes uses `gradedVertexSimpleClassBasis` and Mathlib's sesquilinear
+The object-level entries are those of
+{name (full := TauCeti.PathAlgebra.gradedExtEuler_gradedVertexSimple_gradedVertexSimple)}`gradedExtEuler_gradedVertexSimple_gradedVertexSimple`;
+the extension to classes uses
+{forward_lean (ns := TauCeti.PathAlgebra)}`gradedVertexSimpleClassBasis` and Mathlib's sesquilinear
 matrix evaluation formula.
 -/
 
@@ -67,8 +72,9 @@ theorem isGradedEulerAdmissibleOn_gradedFiniteModules :
     (isExhaustiveGradedSimpleFamily_gradedVertexSimple k Q)).2 fun i j ↦ ?_
   exact isGradedEulerAdmissible_gradedVertexSimple k Q i _
 
-/-- The categorical q-Euler form on `G₀^gr(mod kQ)`, q-antilinear in the first argument
-and q-linear in the second. Admissibility is proved for every finite graded module pair. -/
+/-- The categorical q-Euler form on $`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)`, q-antilinear in the
+first argument and q-linear in the second. Admissibility is proved for every finite graded module
+pair. -/
 def gradedExtEulerForm :
     LaurentK0.{max u v w} (gradedFiniteModulesExactStructure (integerGrade k Q))
       →ₛₗ[(invert (R := ℤ)).toRingEquiv.toRingHom]
@@ -99,8 +105,8 @@ theorem gradedExtEulerForm_of_of
 
 variable [DecidableEq Q]
 
-/-- The q-Euler matrix in the graded vertex-simple basis is `I - q⁻¹ A`, where the
-`(i,j)` entry of `A` counts arrows `i ⟶ j`. -/
+/-- The q-Euler matrix in the graded vertex-simple basis is $`I - q^{-1} A`, where the
+$`(i,j)` entry of $`A` counts arrows $`i \longrightarrow j`. -/
 theorem gradedExtEulerForm_basis (i j : Q) :
     gradedExtEulerForm k Q (gradedVertexSimpleClassBasis k Q i)
       (gradedVertexSimpleClassBasis k Q j) =
@@ -116,8 +122,8 @@ section Fintype
 variable [Fintype Q] [Module.Finite k (pathAlgebra k Q)]
   [HasExt.{max u v w} (GradedModuleCat.{max u v w} (integerGrade k Q))]
 
-/-- **The graded Ringel formula on Grothendieck classes.** The vertex coordinates are the
-idempotent graded dimensions, and the source coordinates are conjugated by `q ↦ q⁻¹`. -/
+/-- *The graded Ringel formula on Grothendieck classes.* The vertex coordinates are the
+idempotent graded dimensions, and the source coordinates are conjugated by $`q \mapsto q^{-1}`. -/
 theorem gradedExtEulerForm_eq_sum
     (x y : LaurentK0.{max u v w} (gradedFiniteModulesExactStructure (integerGrade k Q))) :
     gradedExtEulerForm k Q x y =
@@ -145,8 +151,8 @@ theorem gradedExtEulerForm_eq_sum
       AlgEquiv.coe_toRingEquiv]
     ring
 
-/-- **The graded Ringel formula for finite-dimensional graded modules.** The coordinate at
-vertex `i` is the graded dimension of the image of its vertex idempotent. The formula holds
+/-- *The graded Ringel formula for finite-dimensional graded modules.* The coordinate at
+vertex $`i` is the graded dimension of the image of its vertex idempotent. The formula holds
 for any admissibility witness, without choosing a composition series or support bounds. -/
 theorem gradedExtEuler_eq_sum_smulGradedDimension
     (X Y : GradedModuleCat.{max u v w} (integerGrade k Q))

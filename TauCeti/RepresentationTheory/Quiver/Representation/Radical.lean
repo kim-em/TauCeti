@@ -10,20 +10,24 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.KrullSchmidt
 public import TauCeti.RepresentationTheory.Quiver.Representation.Fitting
 public import TauCeti.RepresentationTheory.Quiver.Representation.HomDifferential
 
+set_option doc.verso true
+
 /-!
 # Dimensions of quiver morphisms modulo the radical
 
-For a pointwise finite-dimensional indecomposable representation `X` and any pointwise
-finite-dimensional representation `Y`, the dimensions of `Hom(X, Y) / rad` and
-`Hom(Y, X) / rad` agree. Both count the copies of `X` in a Krull–Schmidt decomposition of `Y`,
-weighted by the dimension of the residue division algebra of `End(X)`.
+For a pointwise finite-dimensional indecomposable representation $`X` and any pointwise
+finite-dimensional representation $`Y`, the dimensions of
+$`\operatorname{Hom}(X, Y) / \operatorname{rad}` and
+$`\operatorname{Hom}(Y, X) / \operatorname{rad}` agree. Both count the copies of $`X` in a
+Krull–Schmidt decomposition of $`Y`, weighted by the dimension of the residue division algebra of
+$`\operatorname{End}(X)`.
 
 In an almost-split sequence, these dimensions compute the incoming and outgoing arrow
 multiplicities at the two ends. No algebraic closedness or acyclicity is required.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), V.5 and VII.1.
 -/
 
@@ -38,8 +42,8 @@ universe u v w t
 variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q] [Finite Q]
   {X Y : QuiverRep.{u, v, w, t} k Q}
 
-/-- For a finite-dimensional indecomposable `X` and a finite-dimensional `Y`, morphisms in
-either direction have the same dimension modulo the radical. -/
+/-- For a finite-dimensional indecomposable {lean}`X` and a finite-dimensional {lean}`Y`, morphisms
+in either direction have the same dimension modulo the radical. -/
 theorem finrank_quotient_jacobsonRadicalSubmodule_comm (hX : IsFinDim k Q X)
     (hI : Indecomposable X) (hY : IsFinDim k Q Y) :
     Module.finrank k ((X ⟶ Y) ⧸ jacobsonRadicalSubmodule k X Y) =

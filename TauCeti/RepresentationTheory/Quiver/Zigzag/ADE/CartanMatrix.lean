@@ -7,44 +7,47 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ADE.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Cartan matrices of the named ADE zigzag algebras
 
-This file specializes the graded Cartan formula for zigzag algebras to the `D₄` and `E₈`
+This file specializes the graded Cartan formula for zigzag algebras to the $`D_4` and $`E_8`
 graphs, labelled as their standard Cartan matrices, and to the arm-labelled affine
-`E₈ = T_{2,3,6}` graph.  In each case the matrix is
+$`E_8 = T_{2,3,6}` graph.  In each case the matrix is
 
-```text
+```
 (1 + q²) I + q A,
 ```
 
-and the entrywise formulas below record the labels of every edge.  The specialization at `q = -1`
+and the entrywise formulas below record the labels of every edge.  The specialization at $`q = -1`
 of the affine matrix is its generalized Cartan matrix.  This specialized integer matrix is
 singular, with the affine marks as a null vector, although the determinant of the polynomial
-matrix is nonzero (its value at `q = 0` is `1`).
+matrix is nonzero (its value at $`q = 0` is $`1`).
 
 ## Main results
 
-* `TauCeti.zigzagGradedCartanMatrix_D4_eq`,
-  `TauCeti.zigzagGradedCartanMatrix_E8_eq`, and
-  `TauCeti.zigzagGradedCartanMatrix_affineE8_eq`: the three named matrix formulas.
-* `TauCeti.zigzagGradedCartanMatrix_D4_apply`,
-  `TauCeti.zigzagGradedCartanMatrix_E8_apply`, and
-  `TauCeti.zigzagGradedCartanMatrix_affineE8_apply`: their entries in the established node
+* {forward}`TauCeti.zigzagGradedCartanMatrix_D4_eq`,
+  {forward}`TauCeti.zigzagGradedCartanMatrix_E8_eq`, and
+  {forward}`TauCeti.zigzagGradedCartanMatrix_affineE8_eq`: the three named matrix formulas.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_D4_apply`,
+  {forward}`TauCeti.zigzagGradedCartanMatrix_E8_apply`, and
+  {forward}`TauCeti.zigzagGradedCartanMatrix_affineE8_apply`: their entries in the established node
   labellings.
-* `TauCeti.zigzagGradedCartanMatrix_map_eval_neg_one_affineE8`: specialization to the graph
-  Cartan matrix, which `TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix` identifies
+* {forward}`TauCeti.zigzagGradedCartanMatrix_map_eval_neg_one_affineE8`: specialization to the graph
+  Cartan matrix, which {name}`TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix` identifies
   with the affine generalized Cartan matrix.
-* `TauCeti.eval_neg_one_det_zigzagGradedCartanMatrix_affineE8` and
-  `TauCeti.det_zigzagGradedCartanMatrix_affineE8_ne_zero`: the singular specialization and the
-  nonzero polynomial determinant.
+* {forward}`TauCeti.eval_neg_one_det_zigzagGradedCartanMatrix_affineE8` and
+  {forward}`TauCeti.det_zigzagGradedCartanMatrix_affineE8_ne_zero`: the singular specialization and
+  the nonzero polynomial determinant.
 
 ## References
 
-The formula follows Huerfano--Khovanov, *A category for the adjoint representation*, Section 3,
-and Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.  The affine
-`E₈ = T_{2,3,6}` labelling and marks follow Kac, *Infinite dimensional Lie algebras*, Chapter 4.
+The formula follows Huerfano--Khovanov, _A category for the adjoint representation_, Section 3,
+and Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.  The affine
+$`E_8 = T_{2,3,6}` labelling and marks follow Kac, _Infinite dimensional Lie algebras_, Chapter 4.
 -/
 
 public section
@@ -55,7 +58,7 @@ open Polynomial
 
 /-! ### Matrix and entrywise formulas -/
 
-/-- **The graded Cartan matrix of the `D₄` zigzag algebra** is `(1 + q²)I + qA`. -/
+/-- *The graded Cartan matrix of the $`D_4` zigzag algebra* is $`(1 + q^2)I + qA`. -/
 theorem zigzagGradedCartanMatrix_D4_eq (k : Type*) [Field k] :
     zigzagGradedCartanMatrix k zigzagD4Graph =
       (1 + X ^ 2 : ℤ[X]) • (1 : Matrix (Fin 4) (Fin 4) ℤ[X]) +
@@ -63,7 +66,7 @@ theorem zigzagGradedCartanMatrix_D4_eq (k : Type*) [Field k] :
   zigzagGradedCartanMatrix_eq k zigzagD4Graph
     connected_zigzagD4Graph.preconnected.exists_adj_of_nontrivial
 
-/-- **The graded Cartan matrix of the `E₈` zigzag algebra** is `(1 + q²)I + qA`. -/
+/-- *The graded Cartan matrix of the $`E_8` zigzag algebra* is $`(1 + q^2)I + qA`. -/
 theorem zigzagGradedCartanMatrix_E8_eq (k : Type*) [Field k] :
     zigzagGradedCartanMatrix k zigzagE8Graph =
       (1 + X ^ 2 : ℤ[X]) • (1 : Matrix (Fin 8) (Fin 8) ℤ[X]) +
@@ -71,7 +74,7 @@ theorem zigzagGradedCartanMatrix_E8_eq (k : Type*) [Field k] :
   zigzagGradedCartanMatrix_eq k zigzagE8Graph
     connected_zigzagE8Graph.preconnected.exists_adj_of_nontrivial
 
-/-- **The graded Cartan matrix of the affine `E₈` zigzag algebra** is `(1 + q²)I + qA`. -/
+/-- *The graded Cartan matrix of the affine $`E_8` zigzag algebra* is $`(1 + q^2)I + qA`. -/
 theorem zigzagGradedCartanMatrix_affineE8_eq (k : Type*) [Field k] :
     zigzagGradedCartanMatrix k zigzagAffineE8Graph =
       (1 + X ^ 2 : ℤ[X]) • (1 : Matrix (Fin 9) (Fin 9) ℤ[X]) +
@@ -79,9 +82,9 @@ theorem zigzagGradedCartanMatrix_affineE8_eq (k : Type*) [Field k] :
   zigzagGradedCartanMatrix_eq k zigzagAffineE8Graph
     connected_zigzagAffineE8Graph.preconnected.exists_adj_of_nontrivial
 
-/-- **The entries of the `D₄` graded Cartan matrix**, numbered as in `CartanMatrix.D`. The three
-listed pairs are precisely its off-diagonal entries equal to `q`; its diagonal entries are
-`1 + q²`. -/
+/-- *The entries of the $`D_4` graded Cartan matrix*, numbered as in {name}`CartanMatrix.D`. The
+three listed pairs are precisely its off-diagonal entries equal to $`q`; its diagonal entries are
+$`1 + q^2`. -/
 @[simp]
 theorem zigzagGradedCartanMatrix_D4_apply (k : Type*) [Field k] (i j : Fin 4) :
     zigzagGradedCartanMatrix k zigzagD4Graph i j =
@@ -92,8 +95,8 @@ theorem zigzagGradedCartanMatrix_D4_apply (k : Type*) [Field k] (i j : Fin 4) :
     connected_zigzagD4Graph.preconnected.exists_adj_of_nontrivial]
   simp only [zigzagD4Graph_adj]
 
-/-- **The entries of the Bourbaki-labelled `E₈` graded Cartan matrix.** The seven listed pairs
-are precisely its off-diagonal entries equal to `q`; its diagonal entries are `1 + q²`. -/
+/-- *The entries of the Bourbaki-labelled $`E_8` graded Cartan matrix.* The seven listed pairs
+are precisely its off-diagonal entries equal to $`q`; its diagonal entries are $`1 + q^2`. -/
 @[simp]
 theorem zigzagGradedCartanMatrix_E8_apply (k : Type*) [Field k] (i j : Fin 8) :
     zigzagGradedCartanMatrix k zigzagE8Graph i j =
@@ -105,9 +108,9 @@ theorem zigzagGradedCartanMatrix_E8_apply (k : Type*) [Field k] (i j : Fin 8) :
     connected_zigzagE8Graph.preconnected.exists_adj_of_nontrivial]
   simp only [zigzagE8Graph_adj]
 
-/-- **The entries of the arm-labelled affine `E₈ = T_{2,3,6}` graded Cartan matrix.** The
-eight listed pairs are precisely its off-diagonal entries equal to `q`; its diagonal entries are
-`1 + q²`. -/
+/-- *The entries of the arm-labelled affine $`E_8 = T_{2,3,6}` graded Cartan matrix.* The
+eight listed pairs are precisely its off-diagonal entries equal to $`q`; its diagonal entries are
+$`1 + q^2`. -/
 @[simp]
 theorem zigzagGradedCartanMatrix_affineE8_apply (k : Type*) [Field k] (i j : Fin 9) :
     zigzagGradedCartanMatrix k zigzagAffineE8Graph i j =
@@ -121,25 +124,25 @@ theorem zigzagGradedCartanMatrix_affineE8_apply (k : Type*) [Field k] (i j : Fin
 
 /-! ### Symmetry and the affine specialization -/
 
-/-- The `D₄` graded Cartan matrix is symmetric. -/
+/-- The $`D_4` graded Cartan matrix is symmetric. -/
 theorem isSymm_zigzagGradedCartanMatrix_D4 (k : Type*) [Field k] :
     (zigzagGradedCartanMatrix k zigzagD4Graph).IsSymm :=
   isSymm_zigzagGradedCartanMatrix k zigzagD4Graph
 
-/-- The `E₈` graded Cartan matrix is symmetric. -/
+/-- The $`E_8` graded Cartan matrix is symmetric. -/
 theorem isSymm_zigzagGradedCartanMatrix_E8 (k : Type*) [Field k] :
     (zigzagGradedCartanMatrix k zigzagE8Graph).IsSymm :=
   isSymm_zigzagGradedCartanMatrix k zigzagE8Graph
 
-/-- The affine `E₈` graded Cartan matrix is symmetric. -/
+/-- The affine $`E_8` graded Cartan matrix is symmetric. -/
 theorem isSymm_zigzagGradedCartanMatrix_affineE8 (k : Type*) [Field k] :
     (zigzagGradedCartanMatrix k zigzagAffineE8Graph).IsSymm :=
   isSymm_zigzagGradedCartanMatrix k zigzagAffineE8Graph
 
-/-- **At `q = -1`, the affine `E₈` graded Cartan matrix is the affine generalized Cartan
-matrix** `2I - A`. This graph Cartan matrix is identified with
-`TauCeti.AffineDynkinType.E8.cartanMatrix` by
-`TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix`. -/
+/-- *At $`q = -1`, the affine $`E_8` graded Cartan matrix is the affine generalized Cartan
+matrix* $`2I - A`. This graph Cartan matrix is identified with
+{lean}`TauCeti.AffineDynkinType.E8.cartanMatrix` by
+{name}`TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix`. -/
 theorem zigzagGradedCartanMatrix_map_eval_neg_one_affineE8 (k : Type*) [Field k] :
     (zigzagGradedCartanMatrix k zigzagAffineE8Graph).map (eval (-1)) =
       SimpleGraph.graphCartanMatrix zigzagAffineE8Graph ℤ := by
@@ -147,8 +150,8 @@ theorem zigzagGradedCartanMatrix_map_eval_neg_one_affineE8 (k : Type*) [Field k]
     connected_zigzagAffineE8Graph.preconnected.exists_adj_of_nontrivial]
   exact (SimpleGraph.graphCartanMatrix_eq_two_smul_one_sub_adjMatrix zigzagAffineE8Graph).symm
 
-/-- **At `q = -1`, the affine `E₈` graded Cartan matrix is the canonical affine generalized
-Cartan matrix.** -/
+/-- *At $`q = -1`, the affine $`E_8` graded Cartan matrix is the canonical affine generalized
+Cartan matrix.* -/
 @[simp]
 theorem zigzagGradedCartanMatrix_map_eval_neg_one_affineE8_eq_cartanMatrix
     (k : Type*) [Field k] :
@@ -169,9 +172,9 @@ theorem zigzagGradedCartanMatrix_map_eval_neg_one_affineE8_eq_cartanMatrix
   simp only [Fin.cast_inj, Fin.val_cast, zigzagAffineE8Graph_adj,
     AffineDynkinType.graph_E8_adj]
 
-/-- **The affine `E₈` specialization at `q = -1` is singular.** Its determinant vanishes
-because the explicit affine mark vector `(6,3,4,2,5,4,3,2,1)` is a null vector with final
-coordinate `1`. -/
+/-- *The affine $`E_8` specialization at $`q = -1` is singular.* Its determinant vanishes
+because the explicit affine mark vector $`(6,3,4,2,5,4,3,2,1)` is a null vector with final
+coordinate $`1`. -/
 @[simp]
 theorem eval_neg_one_det_zigzagGradedCartanMatrix_affineE8 (k : Type*) [Field k] :
     eval (-1) (zigzagGradedCartanMatrix k zigzagAffineE8Graph).det = 0 := by
@@ -189,8 +192,8 @@ theorem eval_neg_one_det_zigzagGradedCartanMatrix_affineE8 (k : Type*) [Field k]
   · rw [AffineDynkinType.marks_affineNode]
     exact one_mem _
 
-/-- **The affine `E₈` graded Cartan determinant is a nonzero polynomial**, despite vanishing
-at `q = -1`. At `q = 0` the graded Cartan matrix is the identity. -/
+/-- *The affine $`E_8` graded Cartan determinant is a nonzero polynomial*, despite vanishing
+at $`q = -1`. At $`q = 0` the graded Cartan matrix is the identity. -/
 theorem det_zigzagGradedCartanMatrix_affineE8_ne_zero (k : Type*) [Field k] :
     (zigzagGradedCartanMatrix k zigzagAffineE8Graph).det ≠ 0 :=
   det_zigzagGradedCartanMatrix_ne_zero k zigzagAffineE8Graph

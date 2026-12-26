@@ -12,79 +12,93 @@ public import TauCeti.RepresentationTheory.Quiver.Representation.DimensionVector
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 public import TauCeti.RingTheory.Polynomial.Truncated.Basic
 public import Mathlib.CategoryTheory.PathCategory.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop quiver has infinite representation type
 
-A representation of the quiver `•↺` with one vertex and one loop is a vector space together with an
-endomorphism of it. Two families of them are built here. The one-dimensional ones are the scalars:
-for `c` in the base field, `TauCeti.oneLoopRep k c` is the line `k` with the loop acting by
-multiplication by `c`; each is indecomposable, being a line, and two of them are isomorphic only
-when the scalars agree, an isomorphism intertwining the two multiplications on a vector where it
-does not vanish. The nilpotent Jordan blocks `TauCeti.oneLoopNilpotentRep k n` are the truncated
-polynomial algebras `k[X]/(Xⁿ⁺¹)` with the loop acting by multiplication by `X`; they have
-dimension `n + 1`, so they are pairwise non-isomorphic, and each is indecomposable because its
-endomorphisms are the multiplications by its own elements and `k[X]/(Xⁿ⁺¹)` has no idempotent but
-`0` and `1`. They exist over *every* field, so the loop quiver has infinite representation type
-over every field; the scalar family would only settle the case of an infinite base field.
+A representation of the quiver $`\bullet\circlearrowleft` with one vertex and one loop is a vector
+space together with an endomorphism of it. Two families of them are built here. The one-dimensional
+ones are the scalars: for $`c` in the base field, {forward}`TauCeti.oneLoopRep` applied to $`k` and
+$`c` is the line $`k` with the loop acting by multiplication by $`c`; each is indecomposable, being
+a line, and two of them are isomorphic only when the scalars agree, an isomorphism intertwining the
+two multiplications on a vector where it does not vanish. The nilpotent Jordan blocks
+{name}`TauCeti.oneLoopNilpotentRep` applied to $`k` and $`n` are the truncated polynomial algebras
+$`k[X]/(X^{n+1})` with the loop acting by multiplication by $`X`; they have dimension $`n + 1`, so
+they are pairwise non-isomorphic, and each is indecomposable because its endomorphisms are the
+multiplications by its own elements and $`k[X]/(X^{n+1})` has no idempotent but $`0` and $`1`. They
+exist over _every_ field, so the loop quiver has infinite representation type over every field; the
+scalar family would only settle the case of an infinite base field.
 
-This is the boundary case that delimits where the theory of quiver representations needs
-acyclicity: `•↺` is the smallest non-acyclic quiver, its path algebra is the infinite-dimensional
-`k[X]` (`TauCeti.PathAlgebra.oneLoopAlgEquiv`), and its finite-dimensional indecomposables are the
-cyclic torsion `k[X]`-modules `k[X]/(pⁿ)` for `p` irreducible -- the Jordan blocks when `k` is
-algebraically closed -- rather than anything finite.
+This is the boundary case that delimits where the theory of quiver representations needs acyclicity:
+$`\bullet\circlearrowleft` is the smallest non-acyclic quiver, its path algebra is the
+infinite-dimensional $`k[X]`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra")}`TauCeti.PathAlgebra.oneLoopAlgEquiv`),
+and its finite-dimensional indecomposables are the cyclic torsion $`k[X]`-modules $`k[X]/(p^n)` for
+$`p` irreducible -- the Jordan blocks when $`k` is algebraically closed -- rather than anything
+finite.
 
 ## Main declarations
 
-* `TauCeti.oneLoopRep`: the line on which the loop of `•↺` acts by a given scalar.
-* `TauCeti.oneLoopRepScalar`: the scalar by which a morphism between two of them acts.
-* `TauCeti.oneLoopRepHom`: conversely, the morphism attached to an intertwining scalar.
-* `TauCeti.oneLoopNilpotentRep`: the nilpotent Jordan block `k[X]/(Xⁿ⁺¹)`.
+* {forward}`TauCeti.oneLoopRep`: the line on which the loop of $`\bullet\circlearrowleft` acts by a
+  given scalar.
+* {forward}`TauCeti.oneLoopRepScalar`: the scalar by which a morphism between two of them acts.
+* {forward}`TauCeti.oneLoopRepHom`: conversely, the morphism attached to an intertwining scalar.
+* {forward}`TauCeti.oneLoopNilpotentRep`: the nilpotent Jordan block $`k[X]/(X^{n+1})`.
 
 ## Main results
 
-* `TauCeti.indecomposable_oneLoopRep`: the scalar representations are indecomposable.
-* `TauCeti.nonempty_oneLoopRep_iso_iff`: two of them are isomorphic exactly when the scalars agree.
-* `TauCeti.indecomposable_oneLoopNilpotentRep`: the nilpotent Jordan blocks are indecomposable.
-* `TauCeti.nonempty_oneLoopNilpotentRep_iso_iff`: two of them are isomorphic exactly when their
-  sizes agree.
-* `TauCeti.not_isFiniteRepType_oneLoop`: over any field the loop quiver has infinite representation
-  type.
+* {forward}`TauCeti.indecomposable_oneLoopRep`: the scalar representations are indecomposable.
+* {forward}`TauCeti.nonempty_oneLoopRep_iso_iff`: two of them are isomorphic exactly when the
+  scalars agree.
+* {forward}`TauCeti.indecomposable_oneLoopNilpotentRep`: the nilpotent Jordan blocks are
+  indecomposable.
+* {forward}`TauCeti.nonempty_oneLoopNilpotentRep_iso_iff`: two of them are isomorphic exactly when
+  their sizes agree.
+* {forward}`TauCeti.not_isFiniteRepType_oneLoop`: over any field the loop quiver has infinite
+  representation type.
 
 ## Implementation notes
 
-The scalar family runs through `TauCeti.oneLoopRepScalar`, the value at `1` of the single component
-of a morphism: `•↺` has one vertex, so a natural transformation is one linear map, and that linear
-map is an endomorphism of the line `k`, hence multiplication by a scalar. Composition multiplies
-these scalars (in the opposite order), so the morphisms between scalar representations are exactly
-the scalars `s` with `s * c = d * s`: `TauCeti.oneLoopRepHom` builds the morphism from such a
-scalar, `TauCeti.oneLoopRepScalar_oneLoopRepHom` and `TauCeti.oneLoopRep_hom_ext` make the two
-constructions inverse to each other.
+The scalar family runs through {forward}`TauCeti.oneLoopRepScalar`, the value at $`1` of the single
+component of a morphism: $`\bullet\circlearrowleft` has one vertex, so a natural transformation is
+one linear map, and that linear map is an endomorphism of the line $`k`, hence multiplication by a
+scalar. Composition multiplies these scalars (in the opposite order), so the morphisms between
+scalar representations are exactly the scalars $`s` with $`s \cdot c = d \cdot s`:
+{forward}`TauCeti.oneLoopRepHom` builds the morphism from such a scalar,
+{forward}`TauCeti.oneLoopRepScalar_oneLoopRepHom` and {forward}`TauCeti.oneLoopRep_hom_ext` make the
+two constructions inverse to each other.
 
 Indecomposability is proved throughout from
-`TauCeti.indecomposable_of_injective_of_isLocalRing` rather than from the brick criterion: for the
-Jordan blocks the endomorphism algebra is `k[X]/(Xⁿ⁺¹)`, which is not a field, so the brick
-criterion does not apply, and an endomorphism is pinned down instead by its value at `1`
-(`AdjoinRoot.eq_mulRight_of_root_mul`, from `TauCeti.RingTheory.AdjoinRoot.Basic`). That value
-records the endomorphism faithfully in the truncated polynomial algebra, sending `0` to `0`, the
-identity to `1` and squares to squares, and that algebra is local by
-`TauCeti.isLocalRing_adjoinRoot_X_pow` from `TauCeti.RingTheory.Polynomial.Truncated.Basic`; a
-scalar representation is the same criterion read in the base field.
+{name}`TauCeti.indecomposable_of_injective_of_isLocalRing` rather than from the brick criterion: for
+the Jordan blocks the endomorphism algebra is $`k[X]/(X^{n+1})`, which is not a field, so the brick
+criterion does not apply, and an endomorphism is pinned down instead by its value at $`1`
+({name}`AdjoinRoot.eq_mulRight_of_root_mul`, from {module}`TauCeti.RingTheory.AdjoinRoot.Basic`).
+That value records the endomorphism faithfully in the truncated polynomial algebra, sending $`0` to
+$`0`, the identity to $`1` and squares to squares, and that algebra is local by
+{name}`TauCeti.isLocalRing_adjoinRoot_X_pow` from
+{module}`TauCeti.RingTheory.Polynomial.Truncated.Basic`; a scalar representation is the same
+criterion read in the base field.
 
-The quiver `•↺` itself -- `TauCeti.Quiver.OneLoop`, with its `Quiver` instance and its loop
-`TauCeti.Quiver.OneLoop.loop` -- is defined in
-`TauCeti.RepresentationTheory.Quiver.OneLoop.Basic`, which carries the vertex, arrow, and path data;
-the path-algebra results cited under "References" are not imported here.
+The quiver $`\bullet\circlearrowleft` itself -- {name}`TauCeti.Quiver.OneLoop`, with its
+{name}`Quiver` instance and its loop {name}`TauCeti.Quiver.OneLoop.loop` -- is defined in
+{module}`TauCeti.RepresentationTheory.Quiver.OneLoop.Basic`, which carries the vertex, arrow, and
+path data; the path-algebra results cited under "References" are not imported here.
 
-`TauCeti.oneLoopRep` and `TauCeti.oneLoopNilpotentRep` carry `@[expose]` because the vertex space of
-the representation has to reduce to `k`, resp. to `k[X]/(Xⁿ⁺¹)`, for the statements below to
-elaborate at all: a functor built by `CategoryTheory.Paths.lift` reveals its value on objects only
-through its definition, and without it even `TauCeti.oneLoopRep_map_loop_apply` fails to typecheck.
+{forward}`TauCeti.oneLoopRep` and {forward}`TauCeti.oneLoopNilpotentRep` carry {attr}`@[expose]`
+because the vertex space of the representation has to reduce to $`k`, resp. to $`k[X]/(X^{n+1})`,
+for the statements below to elaborate at all: a functor built by {name}`CategoryTheory.Paths.lift`
+reveals its value on objects only through its definition, and without it even
+{forward}`TauCeti.oneLoopRep_map_loop_apply` fails to typecheck.
 
 ## References
 
-The path-algebra side -- that the path algebra is `k[X]` and is infinite-dimensional -- is
-`TauCeti.PathAlgebra.oneLoopAlgEquiv` together with `TauCeti.not_module_finite_pathAlgebra_oneLoop`.
+The path-algebra side -- that the path algebra is $`k[X]` and is infinite-dimensional -- is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra")}`TauCeti.PathAlgebra.oneLoopAlgEquiv`
+together with
+{name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra")}`TauCeti.not_module_finite_pathAlgebra_oneLoop`.
 -/
 
 public section
@@ -97,9 +111,9 @@ universe u w
 
 variable (k : Type u) [Field k]
 
-/-- **The line on which the loop acts by the scalar `c`**: the one-dimensional representation of
-the quiver `•↺` given by the base field at its only vertex, with the loop acting by multiplication
-by `c`. -/
+/-- *The line on which the loop acts by the scalar {lean}`c`*: the one-dimensional representation of
+the quiver $`\bullet\circlearrowleft` given by the base field at its only vertex, with the loop
+acting by multiplication by {lean}`c`. -/
 @[expose]
 def oneLoopRep (c : k) : QuiverRep.{u, 0, w, u} k Quiver.OneLoop :=
   Paths.lift
@@ -108,7 +122,7 @@ def oneLoopRep (c : k) : QuiverRep.{u, 0, w, u} k Quiver.OneLoop :=
 
 variable {k}
 
-/-- The vertex space of `TauCeti.oneLoopRep` is the base field. -/
+/-- The vertex space of {name}`TauCeti.oneLoopRep` is the base field. -/
 @[simp]
 theorem oneLoopRep_obj (c : k) (v : Paths Quiver.OneLoop) :
     (oneLoopRep.{u, w} k c).obj v = ModuleCat.of k k :=
@@ -116,13 +130,14 @@ theorem oneLoopRep_obj (c : k) (v : Paths Quiver.OneLoop) :
 
 -- Not `@[simp]`: `TauCeti.dimVector_apply` together with `TauCeti.oneLoopRep_obj` already reduces
 -- the left-hand side, so tagging this is a simp-normal-form violation (`simpNF`).
-/-- `TauCeti.oneLoopRep k c` is a line: its dimension vector is `1`. -/
+/-- {lean}`TauCeti.oneLoopRep k c` is a line: its dimension vector is $`1`. -/
 theorem dimVector_oneLoopRep (c : k) (v : Quiver.OneLoop) :
     dimVector (oneLoopRep.{u, w} k c) v = 1 := by
   rw [dimVector_apply, oneLoopRep_obj]
   exact Module.finrank_self k
 
-/-- The loop of `•↺` acts on `TauCeti.oneLoopRep k c` by multiplication by `c`. -/
+/-- The loop of $`\bullet\circlearrowleft` acts on {lean}`TauCeti.oneLoopRep k c` by multiplication
+by {lean}`c`. -/
 theorem oneLoopRep_map_loop (c : k) :
     (oneLoopRep.{u, w} k c).map (Quiver.Hom.toPath Quiver.OneLoop.loop) =
       ModuleCat.ofHom (c • LinearMap.id) :=
@@ -134,8 +149,8 @@ theorem oneLoopRep_map_loop_apply (c : k) (x : k) :
   rw [oneLoopRep_map_loop]
   rfl
 
-/-- **The scalar of a morphism of scalar representations of `•↺`**: its single component is an
-endomorphism of the line `k`, hence multiplication by this value at `1`. -/
+/-- *The scalar of a morphism of scalar representations of $`\bullet\circlearrowleft`*: its single
+component is an endomorphism of the line {lean}`k`, hence multiplication by this value at $`1`. -/
 def oneLoopRepScalar {c d : k} (f : oneLoopRep.{u, w} k c ⟶ oneLoopRep.{u, w} k d) : k :=
   (f.app (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)).hom (1 : k)
 
@@ -160,17 +175,18 @@ theorem oneLoopRepScalar_comp {c d e : k} (f : oneLoopRep.{u, w} k c ⟶ oneLoop
     ModuleCat.comp_apply _ _ _
   rw [h, oneLoopRepScalar_apply f, mul_one, oneLoopRepScalar_apply g]
 
-/-- The identity has scalar `1`. -/
+/-- The identity has scalar $`1`. -/
 @[simp]
 theorem oneLoopRepScalar_id (c : k) : oneLoopRepScalar (𝟙 (oneLoopRep.{u, w} k c)) = 1 := (rfl)
 
-/-- The zero morphism has scalar `0`. -/
+/-- The zero morphism has scalar $`0`. -/
 @[simp]
 theorem oneLoopRepScalar_zero (c d : k) :
     oneLoopRepScalar (0 : oneLoopRep.{u, w} k c ⟶ oneLoopRep.{u, w} k d) = 0 := (rfl)
 
-/-- **The morphism of scalar representations attached to an intertwining scalar**: multiplication
-by `s` at the only vertex, which is natural along the loop exactly when `s * c = d * s`. -/
+/-- *The morphism of scalar representations attached to an intertwining scalar*: multiplication by
+{lean}`s` at the only vertex, which is natural along the loop exactly when $`s \cdot c = d \cdot s`.
+-/
 def oneLoopRepHom {c d : k} (s : k) (hs : s * c = d * s) :
     oneLoopRep.{u, w} k c ⟶ oneLoopRep.{u, w} k d :=
   Paths.liftNatTrans (fun _ ↦ ModuleCat.ofHom (s • LinearMap.id)) fun {a b} f ↦ by
@@ -188,14 +204,14 @@ def oneLoopRepHom {c d : k} (s : k) (hs : s * c = d * s) :
     have hcomm : s * (c * 1) = d * (s * 1) := by rw [mul_one, mul_one, hs]
     exact hl.trans (hcomm.trans hr.symm)
 
-/-- The scalar of `TauCeti.oneLoopRepHom s hs` is `s`. -/
+/-- The scalar of {lean}`TauCeti.oneLoopRepHom s hs` is {lean}`s`. -/
 @[simp]
 theorem oneLoopRepScalar_oneLoopRepHom {c d : k} (s : k) (hs : s * c = d * s) :
     oneLoopRepScalar (oneLoopRepHom.{u, w} (c := c) (d := d) s hs) = s := by
   have h : oneLoopRepScalar (oneLoopRepHom.{u, w} (c := c) (d := d) s hs) = s * 1 := (rfl)
   rw [h, mul_one]
 
-/-- **A morphism of scalar representations is determined by its scalar.** The quiver has one
+/-- *A morphism of scalar representations is determined by its scalar.* The quiver has one
 vertex, so a natural transformation is its single component, and that component is multiplication
 by the scalar. -/
 theorem oneLoopRep_hom_ext {c d : k} {f g : oneLoopRep.{u, w} k c ⟶ oneLoopRep.{u, w} k d}
@@ -207,8 +223,9 @@ theorem oneLoopRep_hom_ext {c d : k} {f g : oneLoopRep.{u, w} k c ⟶ oneLoopRep
   apply LinearMap.ext_ring
   exact h
 
-/-- **A morphism intertwines the two loop actions**: naturality along the loop says that its scalar
-`s` satisfies `s * c = d * s`. Over a field this forces `c = d` as soon as `s` is nonzero. -/
+/-- *A morphism intertwines the two loop actions*: naturality along the loop says that its scalar
+$`s` satisfies $`s \cdot c = d \cdot s`. Over a field this forces $`c = d` as soon as $`s` is
+nonzero. -/
 theorem oneLoopRepScalar_intertwine {c d : k}
     (f : oneLoopRep.{u, w} k c ⟶ oneLoopRep.{u, w} k d) :
     oneLoopRepScalar f * c = d * oneLoopRepScalar f := by
@@ -223,30 +240,31 @@ theorem oneLoopRepScalar_intertwine {c d : k}
     oneLoopRep_map_loop_apply d (oneLoopRepScalar f)] at hnat
   exact hnat
 
-/-- **Every morphism of scalar representations is the one attached to its scalar**, so
-`TauCeti.oneLoopRepHom` and `TauCeti.oneLoopRepScalar` identify the morphisms `oneLoopRep k c ⟶
-oneLoopRep k d` with the scalars `s` satisfying `s * c = d * s`. -/
+/-- *Every morphism of scalar representations is the one attached to its scalar*, so
+{name}`TauCeti.oneLoopRepHom` and {name}`TauCeti.oneLoopRepScalar` identify the morphisms
+{lean}`oneLoopRep k c ⟶ oneLoopRep k d` with the scalars $`s` satisfying $`s \cdot c = d \cdot s`.
+-/
 @[simp]
 theorem oneLoopRepHom_oneLoopRepScalar {c d : k}
     (f : oneLoopRep.{u, w} k c ⟶ oneLoopRep.{u, w} k d) :
     oneLoopRepHom (oneLoopRepScalar f) (oneLoopRepScalar_intertwine f) = f :=
   oneLoopRep_hom_ext (oneLoopRepScalar_oneLoopRepHom _ _)
 
-/-- `TauCeti.oneLoopRep k c` is finite-dimensional: it is a line. -/
+/-- {lean}`TauCeti.oneLoopRep k c` is finite-dimensional: it is a line. -/
 theorem isFinDim_oneLoopRep (c : k) : IsFinDim k Quiver.OneLoop (oneLoopRep.{u, w} k c) :=
   isFinDim_iff.mpr fun _ ↦ inferInstanceAs (FiniteDimensional k k)
 
-/-- **`TauCeti.oneLoopRep k c` is indecomposable.** Its only vertex carries a line, so its scalar
-records an endomorphism faithfully in the field `k`, a local ring, sending `0` to `0`, the
-identity to `1` and squares to squares. -/
+/-- *{lean}`TauCeti.oneLoopRep k c` is indecomposable.* Its only vertex carries a line, so its
+scalar records an endomorphism faithfully in the field {lean}`k`, a local ring, sending $`0` to
+$`0`, the identity to $`1` and squares to squares. -/
 theorem indecomposable_oneLoopRep (c : k) : Indecomposable (oneLoopRep.{u, w} k c) :=
   indecomposable_of_injective_of_isLocalRing oneLoopRepScalar
     (fun _ _ h ↦ oneLoopRep_hom_ext h) (oneLoopRepScalar_zero c c) (oneLoopRepScalar_id c)
     fun f ↦ oneLoopRepScalar_comp f f
 
-/-- **Two scalar representations of `•↺` are isomorphic only if their scalars agree.** The scalar of
-an isomorphism is invertible, because the scalars of the two composites multiply to `1`, and
-intertwining then equates the two loop actions. -/
+/-- *Two scalar representations of $`\bullet\circlearrowleft` are isomorphic only if their scalars
+agree.* The scalar of an isomorphism is invertible, because the scalars of the two composites
+multiply to $`1`, and intertwining then equates the two loop actions. -/
 theorem eq_of_nonempty_oneLoopRep_iso {c d : k}
     (h : Nonempty (oneLoopRep.{u, w} k c ≅ oneLoopRep.{u, w} k d)) : c = d := by
   obtain ⟨e⟩ := h
@@ -257,7 +275,8 @@ theorem eq_of_nonempty_oneLoopRep_iso {c d : k}
     exact zero_ne_one h1
   exact mul_left_cancel₀ hne (by rw [oneLoopRepScalar_intertwine e.hom, mul_comm])
 
-/-- Two scalar representations of `•↺` are isomorphic exactly when their scalars agree. -/
+/-- Two scalar representations of $`\bullet\circlearrowleft` are isomorphic exactly when their
+scalars agree. -/
 @[simp]
 theorem nonempty_oneLoopRep_iso_iff {c d : k} :
     Nonempty (oneLoopRep.{u, w} k c ≅ oneLoopRep.{u, w} k d) ↔ c = d :=
@@ -269,8 +288,10 @@ open Polynomial
 
 variable (k)
 
-/-- **The nilpotent Jordan block of size `n + 1`**: the truncated polynomial algebra `k[X]/(Xⁿ⁺¹)`
-at the only vertex of `•↺`, with the loop acting by multiplication by `X`. -/
+/-- *The nilpotent Jordan block of size $`n + 1`*: the truncated polynomial algebra
+$`k[X]/(X^{n+1})` at the only vertex of $`\bullet\circlearrowleft`, with the loop acting by
+multiplication by {name}`X`.
+-/
 @[expose]
 noncomputable def oneLoopNilpotentRep (n : ℕ) : QuiverRep.{u, 0, w, u} k Quiver.OneLoop :=
   Paths.lift
@@ -280,13 +301,15 @@ noncomputable def oneLoopNilpotentRep (n : ℕ) : QuiverRep.{u, 0, w, u} k Quive
 
 variable {k}
 
-/-- The vertex space of `TauCeti.oneLoopNilpotentRep` is `k[X]/(Xⁿ⁺¹)`. -/
+/-- The vertex space of {name}`TauCeti.oneLoopNilpotentRep` is $`k[X]/(X^{n+1})`. -/
 @[simp]
 theorem oneLoopNilpotentRep_obj (n : ℕ) (v : Paths Quiver.OneLoop) :
     (oneLoopNilpotentRep.{u, w} k n).obj v = ModuleCat.of k (AdjoinRoot ((X : k[X]) ^ (n + 1))) :=
   rfl
 
-/-- The loop of `•↺` acts on `TauCeti.oneLoopNilpotentRep k n` by multiplication by the root. -/
+/-- The loop of $`\bullet\circlearrowleft` acts on {lean}`TauCeti.oneLoopNilpotentRep k n` by
+multiplication by the root.
+-/
 theorem oneLoopNilpotentRep_map_loop (n : ℕ) :
     (oneLoopNilpotentRep.{u, w} k n).map (Quiver.Hom.toPath Quiver.OneLoop.loop) =
       ModuleCat.ofHom (LinearMap.mulLeft k (AdjoinRoot.root ((X : k[X]) ^ (n + 1)))) :=
@@ -299,12 +322,13 @@ theorem oneLoopNilpotentRep_map_loop_apply (n : ℕ) (x : AdjoinRoot ((X : k[X])
   rw [oneLoopNilpotentRep_map_loop]
   rfl
 
-/-- `TauCeti.oneLoopNilpotentRep k n` is finite-dimensional: its vertex space is `k[X]/(Xⁿ⁺¹)`. -/
+/-- {lean}`TauCeti.oneLoopNilpotentRep k n` is finite-dimensional: its vertex space is
+$`k[X]/(X^{n+1})`. -/
 theorem isFinDim_oneLoopNilpotentRep (n : ℕ) :
     IsFinDim k Quiver.OneLoop (oneLoopNilpotentRep.{u, w} k n) :=
   isFinDim_iff.mpr fun _ ↦ (monic_X_pow (R := k) (n + 1)).finite_adjoinRoot
 
-/-- The dimension vector of `TauCeti.oneLoopNilpotentRep k n` is `n + 1`. -/
+/-- The dimension vector of {lean}`TauCeti.oneLoopNilpotentRep k n` is $`n + 1`. -/
 theorem dimVector_oneLoopNilpotentRep (n : ℕ) (v : Quiver.OneLoop) :
     dimVector (oneLoopNilpotentRep.{u, w} k n) v = n + 1 := by
   rw [dimVector_apply, oneLoopNilpotentRep_obj]
@@ -312,7 +336,7 @@ theorem dimVector_oneLoopNilpotentRep (n : ℕ) (v : Quiver.OneLoop) :
   exact finrank_quotient_span_eq_natDegree.trans (natDegree_X_pow (n + 1))
 
 /-- The single component of an endomorphism of a nilpotent Jordan block, as a linear map on
-`k[X]/(Xⁿ⁺¹)`. The quiver has one vertex, so a natural transformation is this one linear map. -/
+$`k[X]/(X^{n+1})`. The quiver has one vertex, so a natural transformation is this one linear map. -/
 private noncomputable def oneLoopNilpotentRepApp {n : ℕ}
     (f : oneLoopNilpotentRep.{u, w} k n ⟶ oneLoopNilpotentRep.{u, w} k n) :
     AdjoinRoot ((X : k[X]) ^ (n + 1)) →ₗ[k] AdjoinRoot ((X : k[X]) ^ (n + 1)) :=
@@ -358,11 +382,12 @@ private theorem oneLoopNilpotentRepApp_root_mul {n : ℕ}
   exact h.trans (oneLoopNilpotentRep_map_loop_apply.{u, w} n
     ((f.app (Quiver.OneLoop.vertex : Paths Quiver.OneLoop)).hom x))
 
-/-- **`TauCeti.oneLoopNilpotentRep k n` is indecomposable.** An endomorphism commutes with
-multiplication by the root, hence is multiplication by its value at `1`
-(`TauCeti.AdjoinRoot.eq_mulRight_of_root_mul`), so that value records it faithfully in
-`k[X]/(Xⁿ⁺¹)`, a local ring (`TauCeti.isLocalRing_adjoinRoot_X_pow`), sending `0` to `0`, the
-identity to `1` and squares to squares. -/
+/-- *{lean}`TauCeti.oneLoopNilpotentRep k n` is indecomposable.* An endomorphism commutes with
+multiplication by the root, hence is multiplication by its value at $`1`
+({name (scope := "TauCeti.RingTheory.AdjoinRoot.Basic")}`TauCeti.AdjoinRoot.eq_mulRight_of_root_mul`),
+so that value records it faithfully in $`k[X]/(X^{n+1})`, a local ring
+({name}`TauCeti.isLocalRing_adjoinRoot_X_pow`), sending $`0` to $`0`, the identity to $`1` and
+squares to squares. -/
 theorem indecomposable_oneLoopNilpotentRep (n : ℕ) :
     Indecomposable (oneLoopNilpotentRep.{u, w} k n) := by
   have hmul : ∀ e : oneLoopNilpotentRep.{u, w} k n ⟶ oneLoopNilpotentRep.{u, w} k n,
@@ -381,7 +406,7 @@ theorem indecomposable_oneLoopNilpotentRep (n : ℕ) :
   · rw [oneLoopNilpotentRepApp_comp, LinearMap.comp_apply, hmul e]
     simp
 
-/-- **Nilpotent Jordan blocks of different sizes are non-isomorphic**: their dimension vectors
+/-- *Nilpotent Jordan blocks of different sizes are non-isomorphic*: their dimension vectors
 differ. -/
 theorem eq_of_nonempty_oneLoopNilpotentRep_iso {m n : ℕ}
     (h : Nonempty (oneLoopNilpotentRep.{u, w} k m ≅ oneLoopNilpotentRep.{u, w} k n)) : m = n := by
@@ -398,9 +423,9 @@ theorem nonempty_oneLoopNilpotentRep_iso_iff {m n : ℕ} :
 
 end Nilpotent
 
-/-- **The loop quiver has infinite representation type over every field.** The nilpotent Jordan
-blocks `TauCeti.oneLoopNilpotentRep k n` are finite-dimensional, indecomposable, and pairwise
-non-isomorphic, so `ℕ` indexes an infinite family of them. -/
+/-- *The loop quiver has infinite representation type over every field.* The nilpotent Jordan blocks
+{name}`TauCeti.oneLoopNilpotentRep` applied to $`k` and $`n` are finite-dimensional, indecomposable,
+and pairwise non-isomorphic, so $`\mathbb{N}` indexes an infinite family of them. -/
 theorem not_isFiniteRepType_oneLoop (k : Type u) [Field k] :
     ¬ IsFiniteRepType.{u, 0, w, u} k Quiver.OneLoop :=
   not_isFiniteRepType_of_infinite (M := oneLoopNilpotentRep.{u, w} k) isFinDim_oneLoopNilpotentRep

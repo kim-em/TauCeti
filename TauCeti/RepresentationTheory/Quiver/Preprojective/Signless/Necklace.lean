@@ -8,72 +8,76 @@ module
 public import Mathlib.Data.List.Cycle
 public import TauCeti.Algebra.Algebra.CyclicQuotient
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Necklace functionals on signless preprojective algebras
 
-Let `G` be a simple graph. A closed path of the doubled quiver `TauCeti.DoubledQuiver G` is
-determined by its vertices, and up to the choice of base point by its *necklace*: the cycle
-`Cycle V` of its vertices from the source, the final return to the source omitted. A weight
-`W : Cycle V → k` on necklaces therefore defines a linear functional on the path algebra,
-`TauCeti.DoubledQuiver.necklaceFunctional`, sending every closed path to the weight of its
-necklace and every other path to zero. A product of two paths and the product in the opposite
-order have rotated necklaces, so this functional takes the same value on `x * y` and on `y * x`.
+Let $`G` be a simple graph. A closed path of the doubled quiver
+{forward_lean}`TauCeti.DoubledQuiver G` is determined by its vertices, and up to the choice of base
+point by its _necklace_: the cycle {forward_lean}`Cycle V` of its vertices from the source, the
+final return to the source omitted. A weight {forward_lean}`(W : Cycle V → k)` on necklaces
+therefore defines a linear functional on the path algebra,
+{forward}`TauCeti.DoubledQuiver.necklaceFunctional`, sending every closed path to the weight of its
+necklace and every other path to zero. A product of two paths and the product in the opposite order
+have rotated necklaces, so this functional takes the same value on $`x \cdot y` and on $`y \cdot x`.
 
-By this trace property, the functional kills the signless relation ideal as soon as it kills
-each product `s_v * p` of the signless relator `s_v = ∑_{w ∼ v} (v → w → v)` with a closed path
-`p` at `v`. In terms of weights this is the condition that, for every closed walk at `v` read as
-the list `L` of its vertices from `v` with the final return omitted,
+By this trace property, the functional kills the signless relation ideal as soon as it kills each
+product $`s_v \cdot p` of the signless relator $`s_v = \sum_{w \sim v} (v \to w \to v)` with a
+closed path $`p` at $`v`. In terms of weights this is the condition that, for every closed walk at
+$`v` read as the list $`L` of its vertices from $`v` with the final return omitted,
 
-```text
+```
 ∑_{w ∼ v} W (v w L) = 0.
 ```
 
-The functional then descends to the signless preprojective algebra `Π⁺(G)`, as
-`TauCeti.signlessNecklaceFunctional`, and kills its commutator submodule. A closed path whose
-necklace has nonzero weight therefore has nonzero class in the cyclic quotient
-`Π⁺(G) / [Π⁺(G), Π⁺(G)]`, the zeroth Hochschild homology.
+The functional then descends to the signless preprojective algebra $`\Pi^+(G)`, as
+{forward}`TauCeti.signlessNecklaceFunctional`, and kills its commutator submodule. A closed path
+whose necklace has nonzero weight therefore has nonzero class in the cyclic quotient
+$`\Pi^+(G) / [\Pi^+(G), \Pi^+(G)]`, the zeroth Hochschild homology.
 
-For a finite Dynkin graph, `Π⁺(G)` is finite-dimensional and its elements of positive path
+For a finite Dynkin graph, $`\Pi^+(G)` is finite-dimensional and its elements of positive path
 degree are nilpotent, so they have trace zero in every finite-dimensional representation, and the
 matrix representations of
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.MatrixRepresentation` cannot detect
-cyclic classes in positive degree. Necklace weights can: in a fixed positive degree, the
-weights satisfying the relations, taken up to their values on necklaces that are not closed walks
-of the graph (which the functional never sees), correspond to the dual of that piece of the cyclic
-quotient, and a weight is checked on finitely many closed walks.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.MatrixRepresentation`
+cannot detect cyclic classes in positive degree. Necklace weights can: in a fixed positive degree,
+the weights satisfying the relations, taken up to their values on necklaces that are not closed
+walks of the graph (which the functional never sees), correspond to the dual of that piece of the
+cyclic quotient, and a weight is checked on finitely many closed walks.
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver.necklaceFunctional`: the linear functional on the path algebra of the
-  doubled quiver attached to a weight on necklaces.
-* `TauCeti.IsSignlessNecklaceWeight`: the signless necklace relations on a weight.
-* `TauCeti.signlessNecklaceFunctional`: its descent to the signless preprojective algebra, for a
-  weight satisfying the signless necklace relations.
+* {forward}`TauCeti.DoubledQuiver.necklaceFunctional`: the linear functional on the path algebra of
+  the doubled quiver attached to a weight on necklaces.
+* {forward}`TauCeti.IsSignlessNecklaceWeight`: the signless necklace relations on a weight.
+* {forward}`TauCeti.signlessNecklaceFunctional`: its descent to the signless preprojective algebra,
+  for a weight satisfying the signless necklace relations.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.necklaceFunctional_mul_comm`: the necklace functional is a trace.
-* `TauCeti.DoubledQuiver.necklaceFunctional_eq_zero_of_mem_signlessPreprojectiveIdeal`: under
-  the signless necklace relations it kills the signless relation ideal.
-* `TauCeti.commutatorSubmodule_le_ker_signlessNecklaceFunctional`: the descended functional
+* {forward}`TauCeti.DoubledQuiver.necklaceFunctional_mul_comm`: the necklace functional is a trace.
+* {forward}`TauCeti.DoubledQuiver.necklaceFunctional_eq_zero_of_mem_signlessPreprojectiveIdeal`:
+  under the signless necklace relations it kills the signless relation ideal.
+* {forward}`TauCeti.commutatorSubmodule_le_ker_signlessNecklaceFunctional`: the descended functional
   kills the commutator submodule.
-* `TauCeti.signlessPreprojectiveMk_ofPath_notMem_commutatorSubmodule`: a closed path whose
-  necklace has nonzero weight is not a sum of commutators in `Π⁺(G)`.
-* `TauCeti.signlessNecklaceFunctional_signlessWord`: the value on the class of a closed walk of a
-  graph on `Fin n`, given by its list of vertices.
+* {forward}`TauCeti.signlessPreprojectiveMk_ofPath_notMem_commutatorSubmodule`: a closed path whose
+  necklace has nonzero weight is not a sum of commutators in $`\Pi^+(G)`.
+* {forward}`TauCeti.signlessNecklaceFunctional_signlessWord`: the value on the class of a closed
+  walk of a graph on {forward_lean}`Fin n`, given by its list of vertices.
 
 ## Implementation notes
 
-The descent of the necklace functional through the relation ideal, by induction on the
-two-sided span and the trace property, follows the construction of the `D₄` Frobenius functional
-`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`.
+The descent of the necklace functional through the relation ideal, by induction on the two-sided
+span and the trace property, follows the construction of the $`D_4` Frobenius functional
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.SelfInjective")}`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`.
 
 ## References
 
-* S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3, for the
+* S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3, for the
   signless relation.
-* J.-L. Loday, *Cyclic Homology*, Section 1.1, for the cyclic quotient as zeroth Hochschild
+* J.-L. Loday, _Cyclic Homology_, Section 1.1, for the cyclic quotient as zeroth Hochschild
   homology.
 -/
 
@@ -91,16 +95,16 @@ namespace DoubledQuiver
 
 /-! ### Vertices of closed paths of a doubled quiver -/
 
-/-- The vertices of a closed path at `v` of a doubled quiver, the final return to `v` omitted,
-form a closed walk of the graph at `v`. -/
+/-- The vertices of a closed path at {lean}`v` of a doubled quiver, the final return to {lean}`v`
+omitted, form a closed walk of the graph at {lean}`v`. -/
 private theorem isChain_append_dropLast_vertices {v : V} (p : Path (vertex G v) (vertex G v)) :
     (p.vertices.dropLast.map (vertexEquiv G).symm ++ [v]).IsChain G.Adj := by
   have h := isChain_map_vertices G p
   rwa [← Path.dropLast_append_end_eq, List.map_append, List.map_singleton,
     vertexEquiv_symm_vertex] at h
 
-/-- The vertices of a closed path at `v` of a doubled quiver, the final return omitted, start at
-`v` unless the path is trivial. -/
+/-- The vertices of a closed path at {lean}`v` of a doubled quiver, the final return omitted, start
+at {lean}`v` unless the path is trivial. -/
 private theorem head?_dropLast_vertices {v : V} (p : Path (vertex G v) (vertex G v)) :
     ∀ a ∈ (p.vertices.dropLast.map (vertexEquiv G).symm).head?, a = v := by
   intro a ha
@@ -117,7 +121,7 @@ section PathAlgebra
 variable [CommSemiring k]
 
 open Classical in
-/-- The **necklace functional** of a weight `W` on necklaces of vertices: the linear functional
+/-- The *necklace functional* of a weight {lean}`W` on necklaces of vertices: the linear functional
 on the path algebra of the doubled quiver sending a closed path to the weight of its necklace,
 the cycle of its vertices with the final return omitted, and every other path to zero. -/
 noncomputable def necklaceFunctional (W : Cycle V → k) : pathAlgebra k (DoubledQuiver G) →ₗ[k] k :=
@@ -161,8 +165,8 @@ private theorem necklaceFunctional_ofPath_mul_ofPath (x y : Quiver.TotalPath (Do
       rw [ofPath_mul_ofPath_of_comp, necklaceFunctional_ofPath_of_ne W _ (Ne.symm hda)]
     · rw [ofPath_mul_ofPath_of_not_composable hbc, map_zero]
 
-/-- **The necklace functional is a trace**: it takes the same value on `x * y` and on `y * x`,
-since the necklaces of the two products of paths are rotations of each other. -/
+/-- *The necklace functional is a trace*: it takes the same value on $`x \cdot y` and on
+$`y \cdot x`, since the necklaces of the two products of paths are rotations of each other. -/
 theorem necklaceFunctional_mul_comm (x y : pathAlgebra k (DoubledQuiver G)) :
     necklaceFunctional k G W (x * y) = necklaceFunctional k G W (y * x) := by
   induction x using induction_linear with
@@ -187,11 +191,11 @@ section Signless
 variable [CommRing k] [∀ v, Fintype (G.neighborSet v)] {k G} (W : Cycle V → k)
 
 variable (G) in
-/-- The **signless necklace relations** for a weight `W` on necklaces: for every closed walk at
-`v`, read as the list `L` of its vertices from `v` with the final return to `v` omitted, the
-weights of the necklaces `v w L` over the neighbours `w` of `v` sum to zero. These say that the
-necklace functional kills the product of the signless relator at `v` with every closed path at
-`v`. -/
+/-- The *signless necklace relations* for a weight {lean}`W` on necklaces: for every closed walk at
+$`v`, read as the list $`L` of its vertices from $`v` with the final return to $`v` omitted, the
+weights of the necklaces $`v\,w\,L` over the neighbours $`w` of $`v` sum to zero. These say that the
+necklace functional kills the product of the signless relator at $`v` with every closed path at
+$`v`. -/
 def IsSignlessNecklaceWeight : Prop :=
   ∀ (v : V) (L : List V), (L ++ [v]).IsChain G.Adj → (∀ a ∈ L.head?, a = v) →
     ∑ w : G.neighborSet v, W ((v :: (w : V) :: L : List V) : Cycle V) = 0
@@ -255,7 +259,7 @@ private theorem necklaceFunctional_signlessPreprojectiveRelator_mul
     rw [single_eq_smul_ofPath, mul_smul_comm, map_smul,
       necklaceFunctional_relator_mul_ofPath hW, smul_zero]
 
-/-- **The necklace functional kills the signless relation ideal** when its weight satisfies the
+/-- *The necklace functional kills the signless relation ideal* when its weight satisfies the
 signless necklace relations. -/
 theorem DoubledQuiver.necklaceFunctional_eq_zero_of_mem_signlessPreprojectiveIdeal
     (hW : IsSignlessNecklaceWeight G W) {x : pathAlgebra k (DoubledQuiver G)}
@@ -267,7 +271,7 @@ theorem DoubledQuiver.necklaceFunctional_eq_zero_of_mem_signlessPreprojectiveIde
 variable [Finite V]
 
 variable (k G W) in
-/-- The **signless necklace functional**: for a weight `W` on necklaces satisfying the signless
+/-- The *signless necklace functional*: for a weight {lean}`W` on necklaces satisfying the signless
 necklace relations, the necklace functional descends to the signless preprojective algebra. It
 sends the class of a closed path to the weight of its necklace, and kills commutators. -/
 noncomputable def signlessNecklaceFunctional (hW : IsSignlessNecklaceWeight G W) :
@@ -285,19 +289,19 @@ theorem signlessNecklaceFunctional_signlessPreprojectiveMk (x : pathAlgebra k (D
       necklaceFunctional k G W x :=
   signlessPreprojectiveTraceLift_signlessPreprojectiveMk _ _ _ x
 
-/-- **The signless necklace functional is a trace.** -/
+/-- *The signless necklace functional is a trace.* -/
 theorem signlessNecklaceFunctional_mul_comm
     (x y : signlessPreprojectiveAlgebra k (DoubledQuiver G)) :
     signlessNecklaceFunctional k G W hW (x * y) = signlessNecklaceFunctional k G W hW (y * x) :=
   signlessPreprojectiveTraceLift_mul_comm _ _ _ x y
 
-/-- **The signless necklace functional kills the commutator submodule.** -/
+/-- *The signless necklace functional kills the commutator submodule.* -/
 theorem commutatorSubmodule_le_ker_signlessNecklaceFunctional :
     commutatorSubmodule k (signlessPreprojectiveAlgebra k (DoubledQuiver G)) ≤
       LinearMap.ker (signlessNecklaceFunctional k G W hW) :=
   commutatorSubmodule_le_ker_signlessPreprojectiveTraceLift _ _ _
 
-/-- **A closed path whose necklace has nonzero weight is not a sum of commutators** in the
+/-- *A closed path whose necklace has nonzero weight is not a sum of commutators* in the
 signless preprojective algebra, for a weight satisfying the signless necklace relations: its
 class in the cyclic quotient is nonzero. -/
 theorem signlessPreprojectiveMk_ofPath_notMem_commutatorSubmodule
@@ -312,16 +316,17 @@ theorem signlessPreprojectiveMk_ofPath_notMem_commutatorSubmodule
 
 end Signless
 
-/-! ### Closed walks of a graph on `Fin n` -/
+/-! ### Closed walks of a graph on {forward_lean}`Fin n` -/
 
 section Fin
 
 variable {k} [CommRing k] {n : ℕ} {G : SimpleGraph (Fin n)} [∀ i, Fintype (G.neighborSet i)]
   {W : Cycle (Fin n) → k} (hW : IsSignlessNecklaceWeight G W)
 
-/-- The signless necklace functional on the class `TauCeti.signlessWord` of a closed walk
-`i :: r`, listed latest vertex first and returning to `i`, is the weight of the necklace of the
-reversed list `r`: the walk visits the vertices of `r` in reverse order after leaving `i`. -/
+/-- The signless necklace functional on the class {name}`TauCeti.signlessWord` of a closed walk
+$`i :: r`, listed latest vertex first and returning to {lean}`i`, is the weight of the necklace of
+the reversed list {lean}`r`: the walk visits the vertices of {lean}`r` in reverse order after
+leaving {lean}`i`. -/
 theorem signlessNecklaceFunctional_signlessWord (i : Fin n) (r : List (Fin n))
     (hw : (i :: r).IsChain G.Adj) (hi : (i :: r).getLast (List.cons_ne_nil i r) = i) :
     signlessNecklaceFunctional k G W hW (signlessWord k G (i :: r)) =

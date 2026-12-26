@@ -15,61 +15,69 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplier representations on `L²`
+# Multiplier representations on $`L^2`
 
-Let a group `G` act on a measure space `(X, μ)` and let `α : G → X → 𝕜` be a multiplier cocycle.
-The operators `(T(g) f)(x) = α(g, x) f(g⁻¹ • x)` of `TauCeti.multiplierAction` act on functions;
-this file realizes them on `Lᵖ(X, μ)` and, for `p = 2`, characterizes when the realization is
-unitary.
+Let a group $`G` act on a measure space $`(X, \mu)` and let $`\alpha : G \to X \to \mathbb{k}` be a
+multiplier cocycle. The operators $`(T(g) f)(x) = \alpha(g, x) f(g^{-1} \cdot x)` of
+{name}`TauCeti.multiplierAction` act on functions; this file realizes them on $`L^p(X, \mu)` and,
+for $`p = 2`, characterizes when the realization is unitary.
 
-A representation on `Lᵖ(μ)` that agrees almost everywhere with the multiplier formula is unique
-(`TauCeti.multiplierRep_unique`). It exists as soon as the translations pull `μ`-null sets back
-to `μ`-null sets and the operators map `Lᵖ(μ)` into itself
-(`TauCeti.exists_multiplierRepresentation`); the operators are then bounded by the closed graph
-theorem, since convergence in `Lᵖ` gives almost everywhere convergence along a subsequence.
+A representation on $`L^p(\mu)` that agrees almost everywhere with the multiplier formula is unique
+({forward}`TauCeti.multiplierRep_unique`). It exists as soon as the translations pull $`\mu`-null
+sets back to $`\mu`-null sets and the operators map $`L^p(\mu)` into itself
+({forward}`TauCeti.exists_multiplierRepresentation`); the operators are then bounded by the closed
+graph theorem, since convergence in $`L^p` gives almost everywhere convergence along a subsequence.
 For measurable translations, a quasi-invariant σ-finite measure with a.e.-measurable densities
-`ρ g` (`MeasureTheory.Measure.IsQuasiInvariantWith`) and an a.e.-measurable cocycle, a *unitary*
-realization on `L²(μ)` exists exactly when `|α(g, x)|² = ρ(g, x)` almost everywhere
-(`TauCeti.exists_isUnitary_multiplierAction_iff`): by the change of variables `x = g • y`,
-`‖T(g) f‖² = ∫ |f|² d((|α g|² μ) ∘ (g • ·))`, and these integrals agree with `‖f‖²` for every `f`
-exactly when the measures `|α g|² μ` and `ρ g μ` agree.
+$`\rho g` ({name}`MeasureTheory.Measure.IsQuasiInvariantWith`) and an a.e.-measurable cocycle, a
+_unitary_ realization on $`L^2(\mu)` exists exactly when $`|\alpha(g, x)|^2 = \rho(g, x)` almost
+everywhere ({forward}`TauCeti.exists_isUnitary_multiplierAction_iff`): by the change of variables
+$`x = g \cdot y`, $`\|T(g) f\|^2 = \int |f|^2 \, d((|\alpha(g)|^2 \mu) \circ (g \cdot \cdot))`, and
+these integrals agree with $`\|f\|^2` for every $`f` exactly when the measures $`|\alpha(g)|^2 \mu`
+and $`\rho g \mu` agree.
 
-`TauCeti.multiplierRep μ α` is a chosen representation on `L²(μ)` realizing the formula, when one
-exists, and the trivial representation otherwise (`TauCeti.multiplierRep_of_not_exists`); under
-the unitarity condition it realizes the formula and is unitary (`TauCeti.multiplierRep_spec`).
+{forward}`TauCeti.multiplierRep` μ α is a chosen representation on $`L^2(\mu)` realizing the
+formula, when one exists, and the trivial representation otherwise
+({forward}`TauCeti.multiplierRep_of_not_exists`); under the unitarity condition it realizes the
+formula and is unitary ({forward}`TauCeti.multiplierRep_spec`).
 
 ## Main definitions
 
-* `TauCeti.multiplierRep μ α`: the multiplier representation on `L²(X, μ)`.
+* {forward}`TauCeti.multiplierRep` μ α: the multiplier representation on $`L^2(X, \mu)`.
 
 ## Main results
 
-* `TauCeti.multiplierRep_unique`: uniqueness of the `Lᵖ` realization.
-* `TauCeti.exists_multiplierRepresentation`: existence of the `Lᵖ` realization when the
-  operators map `Lᵖ` into itself, along an action that preserves the null sets.
-* `TauCeti.apply_toLp_eq_toLp_continuousMultiplierRepresentation`: on a compact space,
-  `ContinuousMap.toLp` intertwines an `Lᵖ` realization with the multiplier representation on
+* {forward}`TauCeti.multiplierRep_unique`: uniqueness of the $`L^p` realization.
+* {forward}`TauCeti.exists_multiplierRepresentation`: existence of the $`L^p` realization when the
+  operators map $`L^p` into itself, along an action that preserves the null sets.
+* {forward}`TauCeti.apply_toLp_eq_toLp_continuousMultiplierRepresentation`: on a compact space,
+  {name}`ContinuousMap.toLp` intertwines an $`L^p` realization with the multiplier representation on
   continuous functions, at every element whose inverse action preserves the null sets.
-* `TauCeti.exists_isUnitary_multiplierAction_iff`: the unitarity criterion `|α|² = ρ`.
-* `TauCeti.multiplierRep_spec`: under that criterion, `multiplierRep μ α` realizes the formula and
-  is unitary.
+* {forward}`TauCeti.exists_isUnitary_multiplierAction_iff`: the unitarity criterion
+  $`|\alpha|^2 = \rho`.
+* {forward}`TauCeti.multiplierRep_spec`: under that criterion,
+  {forward (full := TauCeti.multiplierRep)}`multiplierRep` μ α realizes the formula and is unitary.
 
 ## References
 
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, §2.2,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, §2.2,
   (2.2.12)–(2.2.13) and Proposition 2.2.4, pp. 108–109.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §2.1.6.
 
 The proofs of uniqueness, existence and the unitarity criterion are adapted from B. Braams'
-lean-SFVK (<https://github.com/bjbraams/lean-SFVK>),
-`SFVKMathlib/MeasureTheory/Group/Multiplier.lean` (`multiplierRep_unique`,
-`exists_multiplierRepresentation`, `exists_isUnitary_multiplierAction_iff`), generalized from
-`L²` and `ℂ` to `Lᵖ` and a normed field for uniqueness, to `Lᵖ` and a complete nontrivially normed
-field for existence, and to an `RCLike` field for the unitarity criterion, and rebased on the
-quasi-invariance API of Tau Ceti.
+lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`), the file
+SFVKMathlib/MeasureTheory/Group/Multiplier.lean
+({forward (full := TauCeti.multiplierRep_unique)}`multiplierRep_unique`,
+{forward (full := TauCeti.exists_multiplierRepresentation)}`exists_multiplierRepresentation`,
+{forward (full := TauCeti.exists_isUnitary_multiplierAction_iff)}`exists_isUnitary_multiplierAction_iff`),
+generalized from $`L^2` and $`\mathbb{C}` to $`L^p` and a normed field for uniqueness, to $`L^p` and
+a complete nontrivially normed field for existence, and to an {name}`RCLike` field for the unitarity
+criterion, and rebased on the quasi-invariance API of Tau Ceti.
 -/
 
 public section
@@ -87,8 +95,8 @@ section Realization
 
 variable [NormedField 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure X} {α : G → X → 𝕜}
 
-/-- **Uniqueness of the `Lᵖ` realization.** Two representations on `Lᵖ(μ)` that agree almost
-everywhere with the multiplier formula `(T(g) f)(x) = α(g, x) f(g⁻¹ • x)` are equal. -/
+/-- *Uniqueness of the $`L^p` realization.* Two representations on $`L^p(\mu)` that agree almost
+everywhere with the multiplier formula $`(T(g) f)(x) = \alpha(g, x) f(g^{-1} \cdot x)` are equal. -/
 theorem multiplierRep_unique {U V : ContRepresentation 𝕜 G (Lp 𝕜 p μ)}
     (hU : ∀ g f, (U g f : X → 𝕜) =ᵐ[μ] multiplierAction α g f)
     (hV : ∀ g f, (V g f : X → 𝕜) =ᵐ[μ] multiplierAction α g f) : U = V :=
@@ -100,11 +108,11 @@ section ContinuousFunctions
 
 variable [NormedCommRing 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure X} {α : G → X → 𝕜}
 
-/-- **The `Lᵖ` realization on continuous functions.** On a compact space with a finite measure,
-let `g` be an element whose inverse action preserves the null sets. An operator `U g` on `Lᵖ(μ)`
-that agrees almost everywhere with the multiplier formula at `g` acts on the classes of continuous
-functions as `TauCeti.continuousMultiplierRepresentation`, that is, `ContinuousMap.toLp`
-intertwines the two actions of `g`. -/
+/-- *The $`L^p` realization on continuous functions.* On a compact space with a finite measure, let
+{lean}`g` be an element whose inverse action preserves the null sets. An operator {lean}`U g` on
+$`L^p(\mu)` that agrees almost everywhere with the multiplier formula at {lean}`g` acts on the
+classes of continuous functions as {name}`TauCeti.continuousMultiplierRepresentation`, that is,
+{name}`ContinuousMap.toLp` intertwines the two actions of {lean}`g`. -/
 theorem apply_toLp_eq_toLp_continuousMultiplierRepresentation [TopologicalSpace X]
     [CompactSpace X] [BorelSpace X] [SecondCountableTopologyEither X 𝕜]
     [ContinuousConstSMul G X] [IsFiniteMeasure μ] (hα : IsMultiplierCocycle α)
@@ -122,8 +130,8 @@ theorem apply_toLp_eq_toLp_continuousMultiplierRepresentation [TopologicalSpace 
 
 end ContinuousFunctions
 
-/-- The multiplier action preserves a.e. strong measurability if `α g` is a.e.-measurable
-and translation by `g⁻¹` is quasi-measure-preserving. -/
+/-- The multiplier action preserves a.e. strong measurability if {lean}`α g` is a.e.-measurable
+and translation by $`g^{-1}` is quasi-measure-preserving. -/
 theorem aestronglyMeasurable_multiplierAction [RCLike 𝕜] {μ : Measure X} {α : G → X → 𝕜}
     {g : G} {f : X → 𝕜} (hα : AEMeasurable (α g) μ)
     (hq : QuasiMeasurePreserving (g⁻¹ • ·) μ μ) (hf : AEStronglyMeasurable f μ) :
@@ -138,11 +146,11 @@ section Existence
 variable [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {μ : Measure X} {α : G → X → 𝕜}
 
-/-- **Existence of the `Lᵖ` realization.** Let `α` be a multiplier cocycle, and let every
-translation `g • ·` pull `μ`-null sets back to `μ`-null sets (for instance, a
-quasi-measure-preserving action). If the operators `f ↦ α(g, ·) f(g⁻¹ • ·)` map `Lᵖ(μ)` into
-itself, then they are realized by a representation on `Lᵖ(μ)`; they are bounded by the closed
-graph theorem. -/
+/-- *Existence of the $`L^p` realization.* Let {lean}`α` be a multiplier cocycle, and let every
+translation $`g \cdot \cdot` pull {lean}`μ`-null sets back to {lean}`μ`-null sets (for instance, a
+quasi-measure-preserving action). If the operators
+$`f \mapsto \alpha(g, \cdot) f(g^{-1} \cdot \cdot)` map $`L^p(\mu)` into itself, then they are
+realized by a representation on $`L^p(\mu)`; they are bounded by the closed graph theorem. -/
 theorem exists_multiplierRepresentation (hα : IsMultiplierCocycle α)
     (hquasi : ∀ g : G, Tendsto (fun x : X ↦ g • x) (ae μ) (ae μ))
     (hMem : ∀ g (f : Lp 𝕜 p μ), MemLp (multiplierAction α g f) p μ) :
@@ -196,8 +204,8 @@ section Unitary
 
 variable [RCLike 𝕜] [MeasurableConstSMul G X] {μ : Measure X} {α : G → X → 𝕜}
 
-/-- **Change of variables.** The squared `L²` norm of `T(g) f` is that of `f` for the measure
-`|α g|² μ` transported by `x ↦ g⁻¹ • x`. -/
+/-- *Change of variables.* The squared $`L^2` norm of $`T(g) f` is that of {lean}`f` for the measure
+$`|\alpha(g)|^2 \mu` transported by $`x \mapsto g^{-1} \cdot x`. -/
 private theorem lintegral_eNorm_multiplierAction_sq (hαm : ∀ g, AEMeasurable (α g) μ) (g : G)
     (f : X → 𝕜) :
     ∫⁻ x, ‖multiplierAction α g f x‖ₑ ^ 2 ∂μ =
@@ -206,8 +214,8 @@ private theorem lintegral_eNorm_multiplierAction_sq (hαm : ∀ g, AEMeasurable 
     ((hαm g).eNorm.pow_const 2) (Filter.Eventually.of_forall fun x ↦ ENNReal.pow_lt_top (by simp))]
   simp only [multiplierAction_apply, eNorm_mul, mul_pow, Pi.mul_apply, MeasurableEquiv.smul_apply]
 
-/-- If `T(g)` preserves the squared `L²` norm of every `f ∈ L²(μ)`, then the
-transported measure `(|α g|² μ) ∘ (g⁻¹ • ·)⁻¹` is `μ`. -/
+/-- If $`T(g)` preserves the squared $`L^2` norm of every $`f \in L^2(\mu)`, then the
+transported measure $`(|\alpha(g)|^2 \mu) \circ (g^{-1} \cdot \cdot)^{-1}` is {lean}`μ`. -/
 private theorem map_withDensity_eq_of_lintegral_eq [SigmaFinite μ] {ρ : G → X → ℝ≥0∞}
     (hρ : μ.IsQuasiInvariantWith ρ) (g : G)
     (h : ∀ f : Lp 𝕜 2 μ, ∫⁻ x, ‖multiplierAction α g f x‖ₑ ^ 2 ∂μ = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ) :
@@ -235,10 +243,12 @@ private theorem map_withDensity_eq_of_lintegral_eq [SigmaFinite μ] {ρ : G → 
   exact hsets _ (hs.inter (measurableSet_spanningSets μ n))
     ((measure_mono Set.inter_subset_right).trans_lt (measure_spanningSets_lt_top μ n)).ne
 
-/-- **Unitarity criterion.** Let `α` be an a.e.-measurable multiplier cocycle, let the
-translations `g • ·` be measurable, and let `μ` be a σ-finite measure quasi-invariant with
-a.e.-measurable densities `ρ`. Then a unitary representation on `L²(μ)` realizing the multiplier
-formula exists exactly when `|α(g, x)|² = ρ(g, x)` for every `g` and almost every `x`. -/
+/-- *Unitarity criterion.* Let {lean}`α` be an a.e.-measurable multiplier cocycle, let the
+translations $`g \cdot \cdot` be measurable, and let {lean}`μ` be a σ-finite measure quasi-invariant
+with a.e.-measurable densities {lean}`ρ`. Then a unitary representation on $`L^2(\mu)` realizing the
+multiplier formula exists exactly when $`|\alpha(g, x)|^2 = \rho(g, x)` for every $`g` and almost
+every $`x`.
+-/
 theorem exists_isUnitary_multiplierAction_iff [SigmaFinite μ] {ρ : G → X → ℝ≥0∞}
     (hα : IsMultiplierCocycle α) (hαm : ∀ g, AEMeasurable (α g) μ)
     (hρm : ∀ g, AEMeasurable (ρ g) μ) (hρ : μ.IsQuasiInvariantWith ρ) :
@@ -285,17 +295,18 @@ theorem exists_isUnitary_multiplierAction_iff [SigmaFinite μ] {ρ : G → X →
 end Unitary
 
 open scoped Classical in
-/-- The **multiplier representation** on `L²(X, μ)`: a continuous representation whose operators
-agree almost everywhere with `multiplierAction α`, `(T(g) f)(x) = α(g, x) f(g⁻¹ • x)`, when one
-exists (it is then unique, `TauCeti.multiplierRep_unique`), and the trivial representation
-otherwise. -/
+/-- The *multiplier representation* on $`L^2(X, \mu)`: a continuous representation whose operators
+agree almost everywhere with {lean}`multiplierAction α`,
+$`(T(g) f)(x) = \alpha(g, x) f(g^{-1} \cdot x)`, when one exists (it is then unique,
+{name}`TauCeti.multiplierRep_unique`), and the trivial representation otherwise. -/
 def multiplierRep [NormedField 𝕜] (μ : Measure X) (α : G → X → 𝕜) :
     ContRepresentation 𝕜 G (Lp 𝕜 2 μ) :=
   if h : ∃ U : ContRepresentation 𝕜 G (Lp 𝕜 2 μ),
       ∀ g f, (U g f : X → 𝕜) =ᵐ[μ] multiplierAction α g f then h.choose
   else .ofMonoidHom 1
 
-/-- A representation on `L²(μ)` realizing the multiplier formula is `multiplierRep μ α`. -/
+/-- A representation on $`L^2(\mu)` realizing the multiplier formula is {lean}`multiplierRep μ α`.
+-/
 theorem multiplierRep_eq [NormedField 𝕜] {μ : Measure X} {α : G → X → 𝕜}
     {U : ContRepresentation 𝕜 G (Lp 𝕜 2 μ)}
     (hU : ∀ g f, (U g f : X → 𝕜) =ᵐ[μ] multiplierAction α g f) : multiplierRep μ α = U := by
@@ -304,18 +315,18 @@ theorem multiplierRep_eq [NormedField 𝕜] {μ : Measure X} {α : G → X → �
   simp only [multiplierRep, h, ↓reduceDIte]
   exact multiplierRep_unique h.choose_spec hU
 
-/-- If no representation on `L²(μ)` realizes the multiplier formula, then `multiplierRep μ α` is
-the trivial representation. -/
+/-- If no representation on $`L^2(\mu)` realizes the multiplier formula, then
+{lean}`multiplierRep μ α` is the trivial representation. -/
 theorem multiplierRep_of_not_exists [NormedField 𝕜] {μ : Measure X} {α : G → X → 𝕜}
     (h : ¬∃ U : ContRepresentation 𝕜 G (Lp 𝕜 2 μ),
       ∀ g f, (U g f : X → 𝕜) =ᵐ[μ] multiplierAction α g f) :
     multiplierRep μ α = .ofMonoidHom 1 := by
   simp only [multiplierRep, h, ↓reduceDIte]
 
-/-- **The multiplier representation.** Let `α` be an a.e.-measurable multiplier cocycle, let the
-translations `g • ·` be measurable, and let `μ` be a σ-finite measure quasi-invariant with
-densities `ρ`. If `|α(g, x)|² = ρ(g, x)` almost everywhere, then `multiplierRep μ α` realizes the
-multiplier formula and is unitary. -/
+/-- *The multiplier representation.* Let {lean}`α` be an a.e.-measurable multiplier cocycle, let the
+translations $`g \cdot \cdot` be measurable, and let {lean}`μ` be a σ-finite measure quasi-invariant
+with densities {lean}`ρ`. If $`|\alpha(g, x)|^2 = \rho(g, x)` almost everywhere, then
+{lean}`multiplierRep μ α` realizes the multiplier formula and is unitary. -/
 theorem multiplierRep_spec [RCLike 𝕜] [MeasurableConstSMul G X] {μ : Measure X} [SigmaFinite μ]
     {ρ : G → X → ℝ≥0∞} {α : G → X → 𝕜}
     (hα : IsMultiplierCocycle α) (hαm : ∀ g, AEMeasurable (α g) μ)

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.BaseChange
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of skew-zigzag relation quotients
@@ -14,11 +17,12 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basic
 A homomorphism of coefficient rings sends every unit-valued ratio of a skew-zigzag parameter to
 a unit-valued ratio over the target.  The resulting parameter has a canonical coefficient map
 
-```text
+```
 Z_k(G,c) → Z_l(G,c.map f)
 ```
 
-which fixes the doubled paths and applies `f : k →+* l` to their coefficients.  This is the
+which fixes the doubled paths and applies the ring homomorphism $`f \colon k \to l` to their
+coefficients.  This is the
 presentation-level scalar-extension map; it does not identify the target with a tensor product.
 The parameter construction is functorial in the coefficient homomorphism.
 
@@ -27,19 +31,22 @@ the induced map on units is injective, since the parameters only record unit-val
 
 ## Main definitions
 
-* `SimpleGraph.skewZigzagBaseChange`: the induced coefficient map between relation quotients.
+* {forward}`SimpleGraph.skewZigzagBaseChange`: the induced coefficient map between relation
+  quotients.
 
 ## Main results
 
-* `SimpleGraph.skewZigzagBaseChange_skewZigzagMk_ofPath`: scalar extension fixes every doubled path.
-* `SimpleGraph.skewZigzagBaseChange_algebraMap`: scalar coefficients are transported by the given
-  ring homomorphism.
-* `SimpleGraph.skewZigzagBaseChange_id` and `SimpleGraph.skewZigzagBaseChange_comp`: scalar
-  extension is functorial in the coefficient homomorphism.
+* {forward}`SimpleGraph.skewZigzagBaseChange_skewZigzagMk_ofPath`: scalar extension fixes every
+  doubled path.
+* {forward}`SimpleGraph.skewZigzagBaseChange_algebraMap`: scalar coefficients are transported by the
+  given ring homomorphism.
+* {forward}`SimpleGraph.skewZigzagBaseChange_id` and
+  {forward}`SimpleGraph.skewZigzagBaseChange_comp`: scalar extension is functorial in the
+  coefficient homomorphism.
 
-The parameter conventions follow C. Couture, *Skew-Zigzag Algebras*, Sections 3 and 4,
+The parameter conventions follow C. Couture, _Skew-Zigzag Algebras_, Sections 3 and 4,
 https://arxiv.org/abs/1509.08405.  The coefficient-map construction follows
-`TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.Basic`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.Basic`.
 -/
 
 public section
@@ -107,8 +114,8 @@ private noncomputable def skewZigzagBaseChangeAlgHom
 
 /-- The coefficient map on a skew-zigzag relation quotient.
 
-It fixes every doubled path and applies `f` to scalar coefficients.  The codomain carries the
-parameter obtained by applying `f` to every unit-valued ratio. -/
+It fixes every doubled path and applies {lean}`f` to scalar coefficients.  The codomain carries the
+parameter obtained by applying {lean}`f` to every unit-valued ratio. -/
 noncomputable def skewZigzagBaseChange (f : k →+* l) (c : SkewZigzagParameter k G) :
     skewZigzagQuotient k G c →+* skewZigzagQuotient l G (c.map (f : k →* l)) := by
   let _ : Algebra k (skewZigzagQuotient l G (c.map (f : k →* l))) :=

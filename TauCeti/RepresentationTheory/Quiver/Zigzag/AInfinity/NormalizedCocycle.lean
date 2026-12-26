@@ -9,59 +9,63 @@ public import TauCeti.LinearAlgebra.TensorCoalgebra.Degenerate
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.HochschildClass
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Hochschild cocycles of zigzag algebras are loop operations
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`). A suspended Hochschild cochain `F` of degree one
-concentrated on the words of length `n + 2` has arity `n + 2` and internal degree `-n`; these
-cochains carry the obstruction classes in `HH^{n + 2, -n}(Z, Z)` of minimal `A∞` structures on `Z`
-(`TauCeti.AInfinityAlgebra.HochschildVanishesAt`). Call `F` *normalized* relative to the vertex
-idempotents when it vanishes on every word one of whose letters is a vertex idempotent `e_v`
-(`TauCeti.ReducedTensorWords.degenerateWords`). This file shows that for `n ≥ 1` the normalized
-Hochschild cocycles of this bidegree are exactly the operations of arity `n + 2` of the loop
-deformations `TauCeti.zigzagLoopAInfinityAlgebra`: the finite linear combinations of the loop
-operations `TauCeti.zigzagLoopOperation` of closed walks of length `n + 2`.
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`). A suspended Hochschild cochain $`F` of degree one
+concentrated on the words of length $`n + 2` has arity $`n + 2` and internal degree $`-n`; these
+cochains carry the obstruction classes in $`\operatorname{HH}^{n + 2, -n}(Z, Z)` of minimal
+$`A_\infty` structures on $`Z` ({name}`TauCeti.AInfinityAlgebra.HochschildVanishesAt`). Call $`F`
+_normalized_ relative to the vertex idempotents when it vanishes on every word one of whose letters
+is a vertex idempotent $`e_v` ({name}`TauCeti.ReducedTensorWords.degenerateWords`). This file shows
+that for $`n \ge 1` the normalized Hochschild cocycles of this bidegree are exactly the operations
+of arity $`n + 2` of the loop deformations {name}`TauCeti.zigzagLoopAInfinityAlgebra`: the finite
+linear combinations of the loop operations {name}`TauCeti.zigzagLoopOperation` of closed walks of
+length $`n + 2`.
 
-Loop operations vanish on vertex idempotents, which have no arrow coordinate, and they are
-cocycles. For the converse, `F` sends a word of `n + 2` letters of positive path lengths
-`d₀, …, d_{n+1}` to path length `∑ dᵢ - n`. Since `Z` vanishes above path length two, a normalized
-`F` is nonzero only on words of arrows, where it takes values among the volume classes. On the word
-obtained by inserting a vertex idempotent `e` at position `j` into a word `x` of arrows, the
-cocycle condition reads
+Loop operations vanish on vertex idempotents, which have no arrow coordinate, and they are cocycles.
+For the converse, $`F` sends a word of $`n + 2` letters of positive path lengths
+$`d_0, \ldots, d_{n+1}` to path length $`\sum_i d_i - n`. Since $`Z` vanishes above path length two,
+a normalized $`F` is nonzero only on words of arrows, where it takes values among the volume
+classes. On the word obtained by inserting a vertex idempotent $`e` at position $`j` into a word
+$`x` of arrows, the cocycle condition reads
 
-```text
+```
 0 = -e F(x) [j = 0] + F(x) e [j = n + 2] - F(…, x_{j-1} e, x_j, …) [0 < j]
       + F(…, x_{j-1}, e x_j, …) [j < n + 2],
 ```
 
-the only terms which do not keep the letter `e`. Hence the value of `F` on the arrows of darts
-`w` lies in `e_v Z e_{v'}` for the head `v` of `w 0` and the tail `v'` of the last dart, and it
-vanishes unless consecutive darts compose. A volume class lies in such a corner only when
-`v = v'`, so `F` vanishes off the closed walks, and on a closed walk it is the volume class at `v`
-times its volume coordinate there. These coordinates, up to the sign of the suspension, are the
+the only terms which do not keep the letter $`e`. Hence the value of $`F` on the arrows of darts
+$`w` lies in $`e_v Z e_{v'}` for the head $`v` of $`w(0)` and the tail $`v'` of the last dart, and
+it vanishes unless consecutive darts compose. A volume class lies in such a corner only when
+$`v = v'`, so $`F` vanishes off the closed walks, and on a closed walk it is the volume class at
+$`v` times its volume coordinate there. These coordinates, up to the sign of the suspension, are the
 coefficients of the loop deformation.
 
-Whether every Hochschild cocycle of `Z` of this bidegree is cohomologous to a normalized one is
+Whether every Hochschild cocycle of $`Z` of this bidegree is cohomologous to a normalized one is
 not addressed here.
 
 ## Main results
 
-* `TauCeti.degenerateWords_le_ker_obstruction_zigzagLoopAInfinityAlgebra`: the higher operation of
-  a loop deformation is normalized relative to the vertex idempotents.
-* `TauCeti.exists_obstruction_zigzagLoopAInfinityAlgebra_eq_iff`: for `n ≥ 1`, a suspended
-  cochain of degree one concentrated on the words of length `n + 2` is the higher operation of a
-  loop deformation if and only if it is a Hochschild cocycle normalized relative to the vertex
-  idempotents.
+* {forward}`TauCeti.degenerateWords_le_ker_obstruction_zigzagLoopAInfinityAlgebra`: the higher
+  operation of a loop deformation is normalized relative to the vertex idempotents.
+* {forward}`TauCeti.exists_obstruction_zigzagLoopAInfinityAlgebra_eq_iff`: for $`n \ge 1`, a
+  suspended cochain of degree one concentrated on the words of length $`n + 2` is the higher
+  operation of a loop deformation if and only if it is a Hochschild cocycle normalized relative to
+  the vertex idempotents.
 
 ## References
 
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
-  https://arxiv.org/abs/2301.06757, Section 4, for minimal `A∞` deformations of zigzag algebras and
-  their Hochschild cohomology.
-* J.-L. Loday, *Cyclic Homology*, Sections 1.1 and 1.5, for Hochschild cochains and their
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
+  https://arxiv.org/abs/2301.06757, Section 4, for minimal $`A_\infty` deformations of zigzag
+  algebras and their Hochschild cohomology.
+* J.-L. Loday, _Cyclic Homology_, Sections 1.1 and 1.5, for Hochschild cochains and their
   normalization.
 -/
 
@@ -88,8 +92,8 @@ section Insert
 
 variable {M : Type*}
 
-/-- The letters `a 0, …, a (j - 1), e, a j, a (j + 1), …`: the letter `e` inserted at position
-`j` into a natural-indexed family of letters. -/
+/-- The letters $`a 0, \ldots, a (j - 1), e, a j, a (j + 1), \ldots`: the letter {lean}`e` inserted
+at position {lean}`j` into a natural-indexed family of letters. -/
 private def insertLetter (a : ℕ → M) (j : ℕ) (e : M) (i : ℕ) : M :=
   if i < j then a i else if i = j then e else a (i - 1)
 
@@ -134,13 +138,15 @@ local notation "Z" => nonisolatedZigzagQuotient k G
 
 variable {N : ℕ}
 
-/-- A cochain concentrated on the words of length `N` vanishes on the words of other lengths. -/
+/-- A cochain concentrated on the words of length {lean}`N` vanishes on the words of other lengths.
+-/
 private theorem apply_of_ne_of_comp_lengthProj {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 0 < N)
     (hFN : F ∘ₗ lengthProj k Z ⟨N, hN⟩ = F)
     {m : {m : ℕ // 0 < m}} (hm : m.val ≠ N) (t : TensorPower k m.val Z) : F (of k Z m t) = 0 := by
   rw [← hFN, LinearMap.comp_apply, lengthProj_of_of_ne k Z (fun h ↦ hm (by rw [h])), map_zero]
 
-/-- A cochain concentrated on the words of length `N` vanishes on the subwords of other lengths. -/
+/-- A cochain concentrated on the words of length {lean}`N` vanishes on the subwords of other
+lengths. -/
 private theorem apply_subword_of_ne_of_comp_lengthProj {F : ReducedTensorWords k Z →ₗ[k] Z}
     (hN : 0 < N) (hFN : F ∘ₗ lengthProj k Z ⟨N, hN⟩ = F) {n : ℕ} (y : Fin n → Z) (p : ℕ)
     {d : ℕ} (hd : d ≠ N) :
@@ -153,7 +159,7 @@ private theorem apply_subword_of_ne_of_comp_lengthProj {F : ReducedTensorWords k
     · rw [subword_eq_zero_of_lt_add k y (by omega), map_zero]
 
 /-- The letters of a word with a vertex idempotent inserted into letters of path length one are
-homogeneous for the suspended grading, of degree `-1` at the idempotent and `0` elsewhere. -/
+homogeneous for the suspended grading, of degree $`-1` at the idempotent and $`0` elsewhere. -/
 private theorem insertLetter_mem_shift_piece {a : ℕ → Z}
     (ha : ∀ i < N, a i ∈ zigzagIntegerGrade k G 1) {j : ℕ} (hj : j ≤ N) (u : V) :
     ∀ i < N + 1, insertLetter a j (𝔢 u) i ∈
@@ -166,7 +172,8 @@ private theorem insertLetter_mem_shift_piece {a : ℕ → Z}
   · simpa [h₁, h₂] using zigzagVertexIdempotent_mem_zigzagIntegerGrade_zero k G u
   · simpa [h₁, h₂] using ha (i - 1) (by omega)
 
-/-- A cochain of degree one sends a word of `N` letters of path length one to path length two. -/
+/-- A cochain of degree one sends a word of {lean}`N` letters of path length one to path length two.
+-/
 private theorem apply_mem_zigzagIntegerGrade_two {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 0 < N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
       ((𝒵).grading.shift 1).piece 1)
@@ -180,8 +187,9 @@ private theorem apply_mem_zigzagIntegerGrade_two {F : ReducedTensorWords k Z →
   simpa [InternalGrading.shift_piece, zigzagStrictAInfinityAlgebra_grading_piece,
     show (1 : ℤ) + 1 = 2 by norm_num] using h
 
-/-- One term of the `m{F}` half of the Hochschild differential of a normalized cochain on a word
-with an inserted vertex idempotent: the collapse of the block of `d` letters at position `p`. -/
+/-- One term of the $`m\{F\}` half of the Hochschild differential of a normalized cochain on a word
+with an inserted vertex idempotent: the collapse of the block of {lean}`d` letters at position
+{lean}`p`. -/
 private theorem taylor_splice_insertLetter {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 2 ≤ N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
       ((𝒵).grading.shift 1).piece 1)
@@ -246,9 +254,10 @@ private theorem taylor_splice_insertLetter {F : ReducedTensorWords k Z →ₗ[k]
           exact zigzagVertexIdempotent_mem_zigzagIntegerGrade_zero k G u)]
     simp [W, negOnePowCast_neg]
 
-/-- The `m{F}` half of the Hochschild differential of a normalized cochain concentrated on the
-words of length `N`, on a word with a vertex idempotent inserted at position `j` into letters of
-path length one: only the collapses of everything but an idempotent at either end survive. -/
+/-- The $`m\{F\}` half of the Hochschild differential of a normalized cochain concentrated on the
+words of length {lean}`N`, on a word with a vertex idempotent inserted at position {lean}`j` into
+letters of path length one: only the collapses of everything but an idempotent at either end
+survive. -/
 private theorem taylor_gradedCoderiv_insertLetter {F : ReducedTensorWords k Z →ₗ[k] Z}
     (hN : 2 ≤ N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
@@ -273,7 +282,7 @@ private theorem taylor_gradedCoderiv_insertLetter {F : ReducedTensorWords k Z �
     Finset.sum_ite_eq', Finset.mem_range]
   congr 1 <;> split_ifs <;> first | rfl | omega
 
-/-- The Koszul sign of the letters before position `p ≤ j`, none of which is the inserted
+/-- The Koszul sign of the letters before position $`p \le j`, none of which is the inserted
 idempotent, is trivial. -/
 private theorem negOnePowCast_sum_range_of_le {j p : ℕ} (hp : p ≤ j) :
     negOnePowCast k (1 * ∑ i ∈ Finset.range p, if i = j then (-1 : ℤ) else 0) = 1 := by
@@ -281,8 +290,9 @@ private theorem negOnePowCast_sum_range_of_le {j p : ℕ} (hp : p ≤ j) :
     rw [Finset.mem_range] at hi
     exact ite_eq_right (by omega)), mul_zero, negOnePowCast_zero]
 
-/-- One term of the `F{m}` half of the Hochschild differential of a normalized cochain on a word
-with an inserted vertex idempotent: the collapse of the block of `d` letters at position `p`. -/
+/-- One term of the $`F\{m\}` half of the Hochschild differential of a normalized cochain on a word
+with an inserted vertex idempotent: the collapse of the block of {lean}`d` letters at position
+{lean}`p`. -/
 private theorem apply_splice_taylor_insertLetter {F : ReducedTensorWords k Z →ₗ[k] Z}
     (hN : 2 ≤ N) (hFe : ∀ v, degenerateWords k Z (𝔢 v) ≤ LinearMap.ker F)
     {a : ℕ → Z} (ha : ∀ i < N, a i ∈ zigzagIntegerGrade k G 1) {j : ℕ} (hj : j ≤ N) (u : V)
@@ -338,9 +348,9 @@ private theorem apply_splice_taylor_insertLetter {F : ReducedTensorWords k Z →
       ite_eq_right (show ¬(p = p - 1 ∧ 2 = 2 ∧ 0 < p) by omega),
       ite_eq_left (show p = p ∧ 2 = 2 ∧ p < N by omega), zero_add]
 
-/-- The `F{m}` half of the Hochschild differential of a normalized cochain, on a word with a
-vertex idempotent inserted at position `j` into letters of path length one: only the products of
-the idempotent with its two neighbours survive. -/
+/-- The $`F\{m\}` half of the Hochschild differential of a normalized cochain, on a word with a
+vertex idempotent inserted at position {lean}`j` into letters of path length one: only the products
+of the idempotent with its two neighbours survive. -/
 private theorem apply_gradedCoderiv_taylor_insertLetter {F : ReducedTensorWords k Z →ₗ[k] Z}
     (hN : 2 ≤ N) (hFe : ∀ v, degenerateWords k Z (𝔢 v) ≤ LinearMap.ker F)
     {a : ℕ → Z} (ha : ∀ i < N, a i ∈ zigzagIntegerGrade k G 1) {j : ℕ} (hj : j ≤ N) (u : V) :
@@ -361,11 +371,11 @@ private theorem apply_gradedCoderiv_taylor_insertLetter {F : ReducedTensorWords 
     Finset.sum_ite_eq', Finset.mem_range]
   congr 1 <;> split_ifs <;> first | rfl | omega
 
-/-- **The cocycle condition on a word with an inserted vertex idempotent.** For a normalized
-Hochschild cocycle of degree one concentrated on the words of length `N`, inserting a vertex
-idempotent `e` at position `j` into letters `a` of path length one gives
+/-- *The cocycle condition on a word with an inserted vertex idempotent.* For a normalized
+Hochschild cocycle of degree one concentrated on the words of length {lean}`N`, inserting a vertex
+idempotent $`e` at position {lean}`j` into letters {lean}`a` of path length one gives
 
-```text
+```
 0 = -e F(a) [j = 0] + F(a) e [j = N] - F(…, a (j - 1) e, …) [0 < j] + F(…, e a j, …) [j < N].
 ``` -/
 private theorem cocycle_insertLetter {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 2 ≤ N)
@@ -401,7 +411,7 @@ local notation "Z" => nonisolatedZigzagQuotient k G
 
 variable {N : ℕ}
 
-/-- The arrows of `N` darts, as a natural-indexed family of letters. -/
+/-- The arrows of {lean}`N` darts, as a natural-indexed family of letters. -/
 private noncomputable def arrowFamily (w : Fin N → G.Dart) (i : ℕ) : Z :=
   if h : i < N then 𝔞 (w ⟨i, h⟩) else 0
 
@@ -425,8 +435,8 @@ private theorem update_arrowFamily_self (w : Fin N → G.Dart) {p : ℕ} :
     Function.update (arrowFamily (k := k) w) p (arrowFamily w p) = arrowFamily w :=
   Function.update_eq_self _ _
 
-/-- A normalized cocycle on the arrows of a word `w` takes values in the corner of the vertex
-idempotent at the head of `w 0` on the left. -/
+/-- A normalized cocycle on the arrows of a word {lean}`w` takes values in the corner of the vertex
+idempotent at the head of $`w(0)` on the left. -/
 private theorem vertexIdempotent_mul_apply_arrows {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 2 ≤ N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
       ((𝒵).grading.shift 1).piece 1)
@@ -443,7 +453,7 @@ private theorem vertexIdempotent_mul_apply_arrows {F : ReducedTensorWords k Z �
     update_arrowFamily_self, arrowFamily_fin, add_zero, zero_add, neg_add_eq_zero] at h
   exact h
 
-/-- A normalized cocycle on the arrows of a word `w` takes values in the corner of the vertex
+/-- A normalized cocycle on the arrows of a word {lean}`w` takes values in the corner of the vertex
 idempotent at the tail of the last dart on the right. -/
 private theorem apply_arrows_mul_vertexIdempotent {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 2 ≤ N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
@@ -464,8 +474,8 @@ private theorem apply_arrows_mul_vertexIdempotent {F : ReducedTensorWords k Z �
     sub_eq_zero] at h
   exact h
 
-/-- A normalized cocycle vanishes on the arrows of a word `w` two of whose consecutive darts do not
-compose. -/
+/-- A normalized cocycle vanishes on the arrows of a word {lean}`w` two of whose consecutive darts
+do not compose. -/
 private theorem apply_arrows_eq_zero_of_ne {F : ReducedTensorWords k Z →ₗ[k] Z} (hN : 2 ≤ N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
       ((𝒵).grading.shift 1).piece 1)
@@ -493,8 +503,8 @@ section Main
 
 local notation "Z" => nonisolatedZigzagQuotient k G
 
-/-- A normalized cocycle on the arrows of a word `w` is a multiple of the volume class at the head
-of `w 0`, with its volume coordinate there as coefficient. -/
+/-- A normalized cocycle on the arrows of a word {lean}`w` is a multiple of the volume class at the
+head of $`w(0)`, with its volume coordinate there as coefficient. -/
 private theorem apply_arrows_eq_smul_zigzagVolume {N : ℕ} {F : ReducedTensorWords k Z →ₗ[k] Z}
     (hN : 2 ≤ N)
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))
@@ -631,8 +641,8 @@ private theorem obstruction_basis_eq {n : ℕ} (hn : 1 ≤ n) {F : ReducedTensor
   rw [hι, obstruction_zigzagLoopAInfinityAlgebra_of_tprod hn, hcw w]
   exact (apply_arrows_eq_smul_zigzagVolume (by omega) hF hFn hδF hFe w).symm
 
-/-- **Loop operations are normalized relative to the vertex idempotents.** The obstruction of a
-loop deformation, which for `n ≥ 1` is its operation of arity `n + 2` (for `n = 0` it is zero),
+/-- *Loop operations are normalized relative to the vertex idempotents.* The obstruction of a
+loop deformation, which for $`n \ge 1` is its operation of arity $`n + 2` (for $`n = 0` it is zero),
 vanishes on every word one of whose letters is a vertex idempotent. -/
 theorem degenerateWords_le_ker_obstruction_zigzagLoopAInfinityAlgebra {n : ℕ}
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd)
@@ -656,13 +666,13 @@ theorem degenerateWords_le_ker_obstruction_zigzagLoopAInfinityAlgebra {n : ℕ}
   · rw [AInfinityAlgebra.obstruction_def, LinearMap.comp_apply,
       lengthProj_of_of_ne k Z (fun h ↦ hmn (congrArg Subtype.val h)), map_zero]
 
-/-- **Normalized Hochschild cocycles of a zigzag algebra are loop operations.** Let `F` be a
+/-- *Normalized Hochschild cocycles of a zigzag algebra are loop operations.* Let {lean}`F` be a
 suspended Hochschild cochain of degree one of the strict zigzag algebra of a finite graph without
-isolated vertices, concentrated on the words of length `n + 2` with `n ≥ 1`: a cochain of arity
-`n + 2` and internal degree `-n`. Then `F` is a Hochschild cocycle vanishing on every word with a
-vertex idempotent among its letters if and only if it is the operation of arity `n + 2` of a loop
-deformation `TauCeti.zigzagLoopAInfinityAlgebra`, a linear combination of the loop operations
-`TauCeti.zigzagLoopOperation` of closed walks of length `n + 2`. -/
+isolated vertices, concentrated on the words of length $`n + 2` with $`n \ge 1`: a cochain of arity
+$`n + 2` and internal degree $`-n`. Then {lean}`F` is a Hochschild cocycle vanishing on every word
+with a vertex idempotent among its letters if and only if it is the operation of arity $`n + 2` of a
+loop deformation {name}`TauCeti.zigzagLoopAInfinityAlgebra`, a linear combination of the loop
+operations {name}`TauCeti.zigzagLoopOperation` of closed walks of length $`n + 2`. -/
 theorem exists_obstruction_zigzagLoopAInfinityAlgebra_eq_iff {n : ℕ} (hn : 1 ≤ n)
     {F : ReducedTensorWords k Z →ₗ[k] Z}
     (hF : LinearMap.IsHomogeneous F (gradedPiece ((𝒵).grading.shift 1))

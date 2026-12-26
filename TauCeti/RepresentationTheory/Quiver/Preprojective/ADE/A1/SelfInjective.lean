@@ -8,30 +8,32 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.A1.Basic
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
+set_option doc.verso true
+
 /-!
-# Self-injectivity of the preprojective algebra of `A₁`
+# Self-injectivity of the preprojective algebra of $`A_1`
 
 The preprojective algebra of the one-vertex quiver is the coefficient ring. When this ring is
 semisimple, so is the preprojective algebra, and every module over it is injective. In particular,
 its regular module is injective. This supplies the rank-one case of self-injectivity for finite
 ADE preprojective algebras.
 
-The algebra comparison is `TauCeti.preprojectiveAlgebraEquivA1`; the preprojective presentation
-follows Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
-problem*, Section 1.
+The algebra comparison is {name}`TauCeti.preprojectiveAlgebraEquivA1`; the preprojective
+presentation follows Crawley-Boevey, *Quiver algebras, weighted projective lines, and the
+Deligne--Simpson problem*, Section 1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The `A₁` preprojective algebra is semisimple when the coefficient ring is semisimple. -/
+/-- The $`A_1` preprojective algebra is semisimple when the coefficient ring is semisimple. -/
 theorem isSemisimpleRing_preprojectiveAlgebra_A1 (k : Type*) [CommRing k]
     [IsSemisimpleRing k] :
     IsSemisimpleRing (preprojectiveAlgebra k preprojectiveA1Quiver) :=
   (preprojectiveAlgebraEquivA1 k).symm.toRingEquiv.isSemisimpleRing
 
-/-- The regular left module of the `A₁` preprojective algebra is injective. -/
+/-- The regular left module of the $`A_1` preprojective algebra is injective. -/
 theorem moduleInjective_preprojectiveAlgebra_A1 (k : Type*) [CommRing k]
     [IsSemisimpleRing k] :
     Module.Injective (preprojectiveAlgebra k preprojectiveA1Quiver)

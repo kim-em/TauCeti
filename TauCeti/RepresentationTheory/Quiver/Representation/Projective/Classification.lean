@@ -9,27 +9,31 @@ public import TauCeti.Algebra.Category.ModuleCat.Simple
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable
 public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of indecomposable projective quiver representations
 
 For an acyclic quiver with finitely many vertices, every pointwise finite-dimensional
-indecomposable projective representation is a vertex projective `Pᵢ`, at a unique vertex `i`.
+indecomposable projective representation is a vertex projective $`P_i`, at a unique vertex $`i`.
 The field is arbitrary and the arrow sets need not be finite.
 
 Every nonzero finite-dimensional representation has a simple quotient, which acyclicity identifies
-with a vertex simple `Sᵢ`. For a projective representation, the projective cover `Pᵢ ↠ Sᵢ` makes
-`Pᵢ` a retract. Indecomposability forces this nonzero retract to be the whole representation.
-This identifies the projective vertices that must be omitted from the domain of the
-Auslander--Reiten translate.
+with a vertex simple $`S_i`. For a projective representation, the projective cover
+$`P_i \twoheadrightarrow S_i` makes $`P_i` a retract. Indecomposability forces this nonzero retract
+to be the whole representation. This identifies the projective vertices that must be omitted from
+the domain of the Auslander--Reiten translate.
 
 ## Main results
 
-* `TauCeti.exists_epi_simpleRep_of_isFinDim`: a nonzero finite-dimensional representation has a
-  vertex-simple quotient.
-* `TauCeti.existsUnique_iso_indecProjRep_of_projective`: the vertex projectives exhaust the
+* {forward}`TauCeti.exists_epi_simpleRep_of_isFinDim`: a nonzero finite-dimensional representation
+  has a vertex-simple quotient.
+* {forward}`TauCeti.existsUnique_iso_indecProjRep_of_projective`: the vertex projectives exhaust the
   finite-dimensional indecomposable projectives, without repetition.
-* `TauCeti.projective_iff_exists_iso_indecProjRep`: the corresponding projectivity criterion.
+* {forward}`TauCeti.projective_iff_exists_iso_indecProjRep`: the corresponding projectivity
+  criterion.
 
 ## References
 
@@ -38,8 +42,8 @@ Algebras*, Vol. 1, Chapter III, Section 2.
 
 ## Implementation notes
 
-The projective classification uses the coefficient universe `max v w` of the existing
-vertex-projective cover API: in that universe `Pᵢ` and `Sᵢ` belong to the same representation
+The projective classification uses the coefficient universe $`\max(v, w)` of the existing
+vertex-projective cover API: in that universe $`P_i` and $`S_i` belong to the same representation
 category. The simple-quotient theorem does not need this restriction.
 -/
 

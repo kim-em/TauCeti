@@ -7,54 +7,57 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Radical
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertex idempotents of a path algebra are primitive
 
-Let `Q` be a quiver with finitely many vertices and `k` a semiring in which `1` is a primitive
-idempotent — a domain or a local ring, say (`TauCeti.isPrimitiveIdempotent_one`). Then every
-vertex idempotent `eᵥ` of the path algebra `kQ` is primitive: it is not the sum of two nonzero
+Let $`Q` be a quiver with finitely many vertices and $`k` a semiring in which $`1` is a primitive
+idempotent — a domain or a local ring, say ({name}`TauCeti.isPrimitiveIdempotent_one`). Then every
+vertex idempotent $`e_v` of the path algebra $`kQ` is primitive: it is not the sum of two nonzero
 orthogonal idempotents. Read through
-`TauCeti.isPrimitiveIdempotent_iff_isIndecomposableModule`, this says that the left ideal
-`kQ eᵥ` — the indecomposable projective `Pᵥ` — is an indecomposable module, and it is the input to
-the primitive-idempotent decomposition of `1 = ∑ᵥ eᵥ`
-(`TauCeti.PathAlgebra.completeOrthogonalIdempotents_vertexIdempotent`).
+{name}`TauCeti.isPrimitiveIdempotent_iff_isIndecomposableModule`, this says that the left ideal
+$`\operatorname{kQ}(e_v)` — the indecomposable projective $`P_v` — is an indecomposable module, and
+it is the input to the primitive-idempotent decomposition of $`1 = \sum_v e_v`
+({name}`TauCeti.PathAlgebra.completeOrthogonalIdempotents_vertexIdempotent`).
 
-No hypothesis is placed on the paths at `v`: oriented cycles through `v` are allowed. For the
-quiver with a single vertex and a single loop at it, where `kQ` is the polynomial ring `k[X]`
-(`TauCeti.PathAlgebra.oneLoopAlgEquiv`) and the one vertex idempotent is `1`, the statement is that
-`1` is primitive in `k[X]`. Over a coefficient *ring*, where every idempotent has a complement,
-that in turn says that `k[X]` has no idempotent other than `0` and `1`
-(`TauCeti.isPrimitiveIdempotent_one_iff`); over a semiring it is the weaker statement that `1`
-admits no splitting into two nonzero orthogonal idempotents.
+No hypothesis is placed on the paths at $`v`: oriented cycles through $`v` are allowed. For the
+quiver with a single vertex and a single loop at it, where $`kQ` is the polynomial ring $`k[X]`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.PathAlgebra")}`TauCeti.PathAlgebra.oneLoopAlgEquiv`)
+and the one vertex idempotent is $`1`, the statement is that $`1` is primitive in $`k[X]`. Over a
+coefficient _ring_, where every idempotent has a complement, that in turn says that $`k[X]` has no
+idempotent other than $`0` and $`1` ({name}`TauCeti.isPrimitiveIdempotent_one_iff`); over a semiring
+it is the weaker statement that $`1` admits no splitting into two nonzero orthogonal idempotents.
 
-What replaces that hypothesis is the length filtration of the path algebra (`TauCeti.pathSpan`),
-which is where the two coordinate facts this file rests on come from. Reading the coordinate on the
-trivial path at `v` is a multiplicative map `kQ → k` (`TauCeti.pathAlgebraBasis_repr_mul_nil`),
-because a concatenation is that trivial path only when both its factors are; and the arrow ideal —
-the first step of the filtration, the elements whose coordinates on the trivial paths all vanish —
-contains no nonzero idempotent
-(`TauCeti.eq_zero_of_isIdempotentElem_of_mem_pathSpan_one`). Among the trivial paths, only the one
-at `v` can carry a nonzero coordinate of an element of the corner `eᵥ kQ eᵥ`, a vertex idempotent
-on the left confining the coordinates to the paths ending at `v`
-(`TauCeti.pathAlgebraBasis_repr_vertexIdempotent_mul`). So the trivial-path coordinates of
-the two summands of a decomposition of `eᵥ` decompose `1` in `k`, and the summand whose coordinate
-primitivity of `1` kills lies in the arrow ideal, hence is zero.
+What replaces that hypothesis is the length filtration of the path algebra
+({name}`TauCeti.pathSpan`), which is where the two coordinate facts this file rests on come from.
+Reading the coordinate on the trivial path at $`v` is a multiplicative map $`kQ \to k`
+({name}`TauCeti.pathAlgebraBasis_repr_mul_nil`), because a concatenation is that trivial path only
+when both its factors are; and the arrow ideal — the first step of the filtration, the elements
+whose coordinates on the trivial paths all vanish — contains no nonzero idempotent
+({name}`TauCeti.eq_zero_of_isIdempotentElem_of_mem_pathSpan_one`). Among the trivial paths, only the
+one at $`v` can carry a nonzero coordinate of an element of the corner $`e_v \, kQ \, e_v`, a vertex
+idempotent on the left confining the coordinates to the paths ending at $`v`
+({name}`TauCeti.pathAlgebraBasis_repr_vertexIdempotent_mul`). So the trivial-path coordinates of the
+two summands of a decomposition of $`e_v` decompose $`1` in $`k`, and the summand whose coordinate
+primitivity of $`1` kills lies in the arrow ideal, hence is zero.
 
-The acyclic-at-`v` form of the theorem instead computed the corner `eᵥ kQ eᵥ` outright as a copy of
-`k` (`TauCeti.vertexIdempotent_mul_mul_vertexIdempotent`), which is where the path hypothesis was
-needed; that computation plays no part here.
+The acyclic-at-$`v` form of the theorem instead computed the corner $`e_v \, kQ \, e_v` outright as
+a copy of $`k` ({name}`TauCeti.vertexIdempotent_mul_mul_vertexIdempotent`), which is where the path
+hypothesis was needed; that computation plays no part here.
 
 ## Main results
 
-* `TauCeti.isPrimitiveIdempotent_vertexIdempotent`: **a vertex idempotent of the path algebra of a
-  quiver with finitely many vertices is primitive** as soon as `1` is primitive in the coefficient
-  semiring.
-* `TauCeti.isIndecomposableModule_span_singleton_vertexIdempotent`: consequently the left ideal
-  `kQ eᵥ` is an indecomposable `kQ`-module.
+* {forward}`TauCeti.isPrimitiveIdempotent_vertexIdempotent`: *a vertex idempotent of the path
+  algebra of a quiver with finitely many vertices is primitive* as soon as $`1` is primitive in the
+  coefficient semiring.
+* {forward}`TauCeti.isIndecomposableModule_span_singleton_vertexIdempotent`: consequently the left
+  ideal $`\operatorname{kQ}(e_v)` is an indecomposable $`kQ`-module.
 
-Primitivity of `eᵥ` is a semiring-level statement. Additive inverses enter only with the corollary,
-the module characterization asking for a ring.
+Primitivity of $`e_v` is a semiring-level statement. Additive inverses enter only with the
+corollary, the module characterization asking for a ring.
 -/
 
 public section
@@ -72,8 +75,8 @@ section Semiring
 variable [Semiring k]
 
 omit [Finite Q] in
-/-- The coordinate on the trivial path at `v` of an element of the corner `eᵥ kQ eᵥ` is its only
-coordinate on a trivial path: every other trivial path fails to end at `v`. -/
+/-- The coordinate on the trivial path at {lean}`v` of an element of the corner $`e_v \, kQ \, e_v`
+is its only coordinate on a trivial path: every other trivial path fails to end at {lean}`v`. -/
 private theorem mem_pathSpan_one_of_corner {v : Q} {f : pathAlgebra k Q}
     (hf : vertexIdempotent k v * f = f)
     (hv : (pathAlgebraBasis k Q).repr f ⟨v, v, _root_.Quiver.Path.nil⟩ = 0) :
@@ -93,8 +96,8 @@ private theorem mem_pathSpan_one_of_corner {v : Q} {f : pathAlgebra k Q}
       simp [hav]
     exact hx (hf ▸ hcoord)
 
-/-- **A vertex idempotent of a path algebra is primitive.** In a decomposition of `eᵥ` into
-orthogonal idempotents, the two coordinates on the trivial path at `v` decompose `1` in the
+/-- *A vertex idempotent of a path algebra is primitive.* In a decomposition of $`e_v` into
+orthogonal idempotents, the two coordinates on the trivial path at {lean}`v` decompose $`1` in the
 coefficient semiring, so one of them vanishes; the corresponding summand then has no coordinate on
 any trivial path, and an idempotent of the arrow ideal is zero. -/
 theorem isPrimitiveIdempotent_vertexIdempotent (hk : IsPrimitiveIdempotent (1 : k)) (v : Q) :
@@ -127,8 +130,8 @@ theorem isPrimitiveIdempotent_vertexIdempotent (hk : IsPrimitiveIdempotent (1 : 
 
 end Semiring
 
-/-- **The indecomposable projective `Pᵥ = kQ eᵥ` is an indecomposable module**: its generator is a
-primitive idempotent. -/
+/-- *The indecomposable projective $`P_v = \operatorname{kQ}(e_v)` is an indecomposable module*: its
+generator is a primitive idempotent. -/
 theorem isIndecomposableModule_span_singleton_vertexIdempotent [Ring k]
     (hk : IsPrimitiveIdempotent (1 : k)) (v : Q) :
     IsIndecomposableModule (pathAlgebra k Q)

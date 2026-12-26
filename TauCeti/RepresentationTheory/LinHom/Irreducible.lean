@@ -8,19 +8,21 @@ module
 public import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.LinearAlgebra.LinearMap.Submodule
 
+set_option doc.verso true
+
 /-!
 # Irreducibility of the two-sided Hom representation
 
-For finite-dimensional irreducible representations `ρ` of `H` and `σ` of `G` over an
-algebraically closed field, `Hom(V, W)` is irreducible under the action of `G × H` given by
-`(g, h) • f = σ g ∘ f ∘ ρ h⁻¹`. Burnside density makes an invariant subspace stable under
-all precomposition and postcomposition. The result applies to the endomorphism blocks in
-the Peter-Weyl decomposition.
+For finite-dimensional irreducible representations $`\rho` of $`H` and $`\sigma` of $`G` over an
+algebraically closed field, $`\operatorname{Hom}(V, W)` is irreducible under the action of
+$`G \times H` given by $`(g, h) \cdot f = \sigma g \circ f \circ \rho h^{-1}`. Burnside density
+makes an invariant subspace stable under all precomposition and postcomposition. The result applies
+to the endomorphism blocks in the Peter-Weyl decomposition.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Chapter III.
-* `Representation.asAlgebraHom_surjective_of_isIrreducible`: Burnside density.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Chapter III.
+* {name}`Representation.asAlgebraHom_surjective_of_isIrreducible`: Burnside density.
 -/
 
 public section
@@ -35,8 +37,8 @@ variable {k G H V W : Type*} [Field k] [IsAlgClosed k] [Group G] [Group H]
 and target representations are finite-dimensional and irreducible over an algebraically
 closed field. The first group acts on the target and the second on the source.
 
-Both acting types are groups because `Representation.linHom` requires its acting type
-`G × H` to be a group, although the displayed action only inverts the source factor. -/
+Both acting types are groups because {name}`Representation.linHom` requires its acting type
+$`G \times H` to be a group, although the displayed action only inverts the source factor. -/
 theorem isIrreducible_linHom_comp_snd_comp_fst
     (ρ : Representation k H V) (σ : Representation k G W)
     (hρ : ρ.IsIrreducible) (hσ : σ.IsIrreducible) :

@@ -8,31 +8,37 @@ module
 public import TauCeti.GroupTheory.GroupExtension.Cohomology.Map
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.PGL.CentralIsogeny
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.PGL.SchurMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lifting obstruction through `G_D` in the Schur multiplier
+# The lifting obstruction through $`G_D` in the Schur multiplier
 
-Let `q : G →* PGL_ι(R)`, with `ι` nonempty and every unit of `R` having all roots. The obstruction
-`o_D(q) ∈ H²(G, μ_D)` to lifting `q` to `G_D = {A | det A ∈ D}` (`TauCeti.detLiftObstruction`)
-maps, under the inclusion `μ_D → Rˣ` (`MonoidHom.toTrivialMulDistribMulActionHom`, equivariant
-for the trivial actions of `G`), to the class in the Schur multiplier `H²(G, Rˣ)` of any
-projective representation `ρ` with factor set `α` on a module `V` with basis `b` whose image in
-`PGL_ι(R)` is `q` (`TauCeti.map_detLiftObstruction_eq_cohomologyClass`).
+Let $`q` a group homomorphism from $`G` to $`\operatorname{PGL}_{\iota}(R)`, with $`\iota` nonempty
+and every unit of $`R` having all roots. The obstruction $`o_D(q) \in H^2(G, \mu_D)` to lifting $`q`
+to $`G_D = \{A \mid \det A \in D\}` ({name}`TauCeti.detLiftObstruction`) maps, under the inclusion
+$`\mu_D \to R^x` ({name}`MonoidHom.toTrivialMulDistribMulActionHom`, equivariant for the trivial
+actions of $`G`), to the class in the Schur multiplier $`H^2(G, R^x)` of any projective
+representation $`\rho` with factor set $`\alpha` on a module $`V` with basis $`b` whose image in
+$`\operatorname{PGL}_{\iota}(R)` is $`q`
+({forward}`TauCeti.map_detLiftObstruction_eq_cohomologyClass`).
 
-The proof reads a normalized section of the pullback of `G_D → PGL_ι(R)` along `q` as a projective
-representation on `V` through `b` (`TauCeti.IsProjectiveRep.of_toGL_symm`): its factor set is the
-factor set of the section, included into `Rˣ`, and its image in `PGL_ι(R)` is `q`. Two projective
-representations with the same image in `PGL_ι(R)` have the same class
-(`TauCeti.IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq`).
+The proof reads a normalized section of the pullback of $`G_D \to \operatorname{PGL}_{\iota}(R)`
+along $`q` as a projective representation on $`V` through $`b`
+({name}`TauCeti.IsProjectiveRep.of_toGL_symm`): its factor set is the factor set of the section,
+included into $`R^x`, and its image in $`\operatorname{PGL}_{\iota}(R)` is $`q`. Two projective
+representations with the same image in $`\operatorname{PGL}_{\iota}(R)` have the same class
+({name}`TauCeti.IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq`).
 
 ## Main results
 
-* `TauCeti.map_detLiftObstruction_eq_cohomologyClass`: **the image of `o_D(q)` in `H²(G, Rˣ)` is
-  the class of a projective representation lifting `q`.**
+* {forward}`TauCeti.map_detLiftObstruction_eq_cohomologyClass`: *the image of $`o_D(q)` in
+  $`H^2(G, R^x)` is the class of a projective representation lifting $`q`.*
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), proof of Proposition 2.3.4.
 -/
 
@@ -51,9 +57,10 @@ variable (ι : Type*) [Fintype ι] {R : Type} [CommRing R] (D : Subgroup Rˣ) (G
 
 variable {ι D G} [DecidableEq ι] [Nonempty ι] [IsRootableBy Rˣ ℕ]
 
-/-- **The image of `o_D(q)` in the Schur multiplier.** For a projective representation `ρ` on a
-module with basis `b` whose image in `PGL_ι(R)` is `q`, the inclusion `μ_D → Rˣ` carries the
-lifting obstruction `o_D(q) ∈ H²(G, μ_D)` to the class of `ρ` in `H²(G, Rˣ)`. -/
+/-- *The image of $`o_D(q)` in the Schur multiplier.* For a projective representation {lean}`ρ` on a
+module with basis {lean}`b` whose image in $`\operatorname{PGL}_{\iota}(R)` is {lean}`q`, the
+inclusion $`\mu_D \to R^x` carries the lifting obstruction $`o_D(q) \in H^2(G, \mu_D)` to the class
+of {lean}`ρ` in $`H^2(G, R^x)`. -/
 theorem map_detLiftObstruction_eq_cohomologyClass (q : G →* PGL(ι, R)) {V : Type*}
     [AddCommGroup V] [Module R V] (b : Module.Basis ι R V) {ρ : G → V ≃ₗ[R] V}
     {α : G → G → Rˣ} (h : IsProjectiveRep ρ α) (hq : h.toPGL b = q) :

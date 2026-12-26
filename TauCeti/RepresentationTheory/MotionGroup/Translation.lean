@@ -8,18 +8,20 @@ module
 public import TauCeti.RepresentationTheory.MotionGroup.Realization
 import TauCeti.Analysis.Fourier.Monomial
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal translations of the circle model
 
-Translation in direction `β` has generator given by multiplication by `i R cos(ψ - β)`.
-It couples the Fourier mode `n` to its two neighbors. The sum of squares of the two
-coordinate generators acts by the scalar `-R²`. The ladder identity holds pointwise
-and in the norm of `L²`, so it can be used inside closed invariant subspaces.
+Translation in direction $`\beta` has generator given by multiplication by
+$`i R \cos(\psi - \beta)`. It couples the Fourier mode $`n` to its two neighbors. The sum of squares
+of the two coordinate generators acts by the scalar $`-R^2`. The ladder identity holds pointwise and
+in the norm of $`L^2`, so it can be used inside closed invariant subspaces.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.2 (4)–(9), p. 167, and Miller, *Lie Theory and Special Functions*, §3-7, p. 71.
-For the pointwise results see also B. Braams, *lean-SFVK*,
-`SFVK/MotionGroups/MatrixElements.lean`.
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
+§4.1.2 (4)–(9), p. 167, and Miller, _Lie Theory and Special Functions_, §3-7, p. 71.
+For the pointwise results see also B. Braams, _lean-SFVK_,
+the source's matrix-elements file for motion groups.
 -/
 
 public noncomputable section
@@ -34,7 +36,7 @@ local notation "E" => EuclideanSpace ℝ (Fin 2)
 local instance : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
 /-- On the translation subgroup the circle action is multiplication by an exponential
-linear in the signed displacement `t`. -/
+linear in the signed displacement {lean}`t`. -/
 theorem circleAction_translation (R : ℂ) (t β : ℝ) (f : 𝕋 → ℂ) (ψ : 𝕋) :
     circleAction R (planePolar t β 0) f ψ =
       exp (t • (I * R * (⟪planePoint β, (circleSphereHomeomorph ψ : E)⟫_ℝ : ℂ))) * f ψ := by
@@ -52,7 +54,7 @@ theorem hasDerivAt_circleAction_translation (R : ℂ) (β : ℝ) (f : 𝕋 → �
   simp only [circleAction_translation, Complex.exp_eq_exp_ℂ]
   exact (hasDerivAt_exp_smul_const _ t).mul_const (f ψ)
 
-/-- The directional cosine splits the character of index `n` into its two neighbors. -/
+/-- The directional cosine splits the character of index {lean}`n` into its two neighbors. -/
 private theorem translationGenerator_mul_fourier (R : ℂ) (β : ℝ) (n : ℤ) (ψ : 𝕋) :
     I * R * (⟪planePoint β, (circleSphereHomeomorph ψ : E)⟫_ℝ : ℂ) * AddCircle.fourier n ψ =
       I * R / 2 * (exp (-(β * I)) * AddCircle.fourier (n + 1) ψ +
@@ -62,7 +64,7 @@ private theorem translationGenerator_mul_fourier (R : ℂ) (β : ℝ) (n : ℤ) 
   simp only [Int.cast_neg, Int.cast_one, neg_mul, one_mul]
   ring
 
-/-- **Ladder identity.** The derivative of a translated Fourier mode in direction `β`,
+/-- *Ladder identity.* The derivative of a translated Fourier mode in direction {lean}`β`,
 at zero displacement, is a linear combination of the two adjacent modes. -/
 theorem hasDerivAt_circleAction_fourier (R : ℂ) (β : ℝ) (n : ℤ) (ψ : 𝕋) :
     HasDerivAt (fun t : ℝ ↦ circleAction R (planePolar t β 0) (AddCircle.fourier n) ψ)
@@ -81,8 +83,8 @@ private theorem deriv_deriv_circleAction_translation (R : ℂ) (β : ℝ) (f : �
     (((hasDerivAt_exp_smul_const z (0 : ℝ)).mul_const z).mul_const (f ψ)).deriv]
   simp [sq, z]
 
-/-- **Casimir value.** The two coordinate translations have sum of second derivatives
-`-R² f` at the identity, for every function on the circle. -/
+/-- *Casimir value.* The two coordinate translations have sum of second derivatives
+$`-R^2 f` at the identity, for every function on the circle. -/
 theorem circleAction_casimir (R : ℂ) (f : 𝕋 → ℂ) (ψ : 𝕋) :
     deriv (deriv fun t : ℝ ↦ circleAction R (planePolar t 0 0) f ψ) 0 +
       deriv (deriv fun t : ℝ ↦ circleAction R (planePolar t (π / 2) 0) f ψ) 0 =
@@ -93,7 +95,7 @@ theorem circleAction_casimir (R : ℂ) (f : 𝕋 → ℂ) (ψ : 𝕋) :
     Real.cos_sub_pi_div_two, mul_pow, I_sq, ← add_mul, ← mul_add, ← ofReal_pow, ← ofReal_add,
     Real.cos_sq_add_sin_sq, ofReal_one, mul_one, neg_one_mul]
 
-/-- **Ladder identity in L².** The translation orbit of a Fourier vector has a norm
+/-- *Ladder identity in L².* The translation orbit of a Fourier vector has a norm
 derivative at the identity, for arbitrary complex frequency. -/
 theorem IsCircleRealization.hasDerivAt_translation_fourierLp {R : ℂ}
     {U : ContRepresentation ℂ (MotionGroup 2) (Lp ℂ 2 (haarAddCircle (T := 2 * π)))}

@@ -11,41 +11,55 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent cut multisegments and weighted inclusion chains
 
-For an integer degree `a`, the adjacent cut `cutPart m a` retains every occurrence of a
-multisegment `m` containing `a` or `a + 1`, preserving multiplicities. An inclusion chain is a
-finite set of distinct integral intervals forming a chain under interval inclusion
-(`IsChain (· ≤ ·)`), and the chain weight `chainWeight m a` is the maximum multiplicity-weighted
-sum over inclusion chains supported in `cutPart m a`.
+For an integer degree $`a`, the adjacent cut
+{forward_lean (ns := TauCeti.Multisegment)}`cutPart m a` retains every occurrence of a multisegment
+$`m` containing $`a` or $`a + 1`, preserving multiplicities. An inclusion chain is a finite set of
+distinct integral intervals forming a chain under interval inclusion
+({forward_lean (ns := TauCeti.Multisegment)}`IsChain (α := IntInterval) (· ≤ ·)`), and the chain
+weight {forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a` is the maximum
+multiplicity-weighted sum over inclusion chains supported in
+{forward_lean (ns := TauCeti.Multisegment)}`cutPart m a`.
 
-This file builds the API for `cutPart` and `chainWeight`, and proves the peeling decrement and
-additivity identities for the canonical maximal decomposition: whenever `cutPart m a ≠ 0`,
-`chainWeight (maximalPart m) a = 1` and `chainWeight m a = chainWeight (remainder m) a + 1`,
+This file builds the API for {forward (full := TauCeti.Multisegment.cutPart)}`cutPart` and
+{forward (full := TauCeti.Multisegment.chainWeight)}`chainWeight`, and proves the peeling decrement
+and additivity identities for the canonical maximal decomposition: whenever
+{forward_lean (ns := TauCeti.Multisegment)}`cutPart m a ≠ 0`,
+{forward_lean (ns := TauCeti.Multisegment)}`chainWeight (maximalPart m) a = 1` and
+{forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a = chainWeight (remainder m) a + 1`,
 yielding the unconditional identity
-`chainWeight m a = chainWeight (maximalPart m) a + chainWeight (remainder m) a`.
+{forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a = chainWeight (maximalPart m) a + chainWeight (remainder m) a`.
 
 ## Main definitions
 
-* `TauCeti.Multisegment.cutPart`: submultisegment of occurrences containing `a` or `a + 1`.
-* `TauCeti.Multisegment.IsInclusionChain`: finite sets of intervals pairwise comparable by
-  inclusion (`IsChain (· ≤ ·)`).
-* `TauCeti.Multisegment.chainWeight`: maximum multiplicity-weighted inclusion-chain sum in
-  `cutPart m a`.
+* {forward}`TauCeti.Multisegment.cutPart`: submultisegment of occurrences containing $`a` or
+  $`a + 1`.
+* {forward}`TauCeti.Multisegment.IsInclusionChain`: finite sets of intervals pairwise comparable by
+  inclusion ({forward_lean (ns := TauCeti.Multisegment)}`IsChain (α := IntInterval) (· ≤ ·)`).
+* {forward}`TauCeti.Multisegment.chainWeight`: maximum multiplicity-weighted inclusion-chain sum in
+  {forward_lean (ns := TauCeti.Multisegment)}`cutPart m a`.
 
 ## Main results
 
-* `TauCeti.Multisegment.exists_isInclusionChain_weight_eq`: `chainWeight m a` is attained by an
-  inclusion chain in `(cutPart m a).toFinset`.
-* `TauCeti.Multisegment.chainWeight_add_le`: `chainWeight` is subadditive in the multisegment.
-* `TauCeti.Multisegment.chainWeight_maximalPart_of_cutPart_ne_zero`: on any nonempty cut,
-  `chainWeight (maximalPart m) a = 1`.
-* `TauCeti.Multisegment.chainWeight_eq_chainWeight_remainder_add_one`: on any nonempty cut,
-  peeling `maximalPart m` lowers `chainWeight m a` by exactly `1`.
-* `TauCeti.Multisegment.chainWeight_maximalPart_add_remainder`: unconditional additivity
-  `chainWeight m a = chainWeight (maximalPart m) a + chainWeight (remainder m) a`.
+* {forward}`TauCeti.Multisegment.exists_isInclusionChain_weight_eq`:
+  {forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a` is attained by an inclusion chain in
+  {forward_lean (ns := TauCeti.Multisegment)}`(cutPart m a).toFinset`.
+* {forward}`TauCeti.Multisegment.chainWeight_add_le`:
+  {forward (full := TauCeti.Multisegment.chainWeight)}`chainWeight` is subadditive in the
+  multisegment.
+* {forward}`TauCeti.Multisegment.chainWeight_maximalPart_of_cutPart_ne_zero`: on any nonempty cut,
+  {forward_lean (ns := TauCeti.Multisegment)}`chainWeight (maximalPart m) a = 1`.
+* {forward}`TauCeti.Multisegment.chainWeight_eq_chainWeight_remainder_add_one`: on any nonempty cut,
+  peeling {forward_lean (ns := TauCeti.Multisegment)}`maximalPart m` lowers
+  {forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a` by exactly $`1`.
+* {forward}`TauCeti.Multisegment.chainWeight_maximalPart_add_remainder`: unconditional additivity
+  {forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a = chainWeight (maximalPart m) a + chainWeight (remainder m) a`.
 
 ## References
 
@@ -60,33 +74,35 @@ namespace TauCeti.Multisegment
 
 /-! ### Adjacent cut multisegments -/
 
-/-- The full submultisegment of occurrences in `m` containing `a` or `a + 1`. -/
+/-- The full submultisegment of occurrences in {lean}`m` containing {lean}`a` or $`a + 1`. -/
 def cutPart (m : Multisegment) (a : ℤ) : Multisegment :=
   m.filter fun s => a ∈ s ∨ a + 1 ∈ s
 
-/-- `cutPart m a` is the filter of `m` by the intervals containing `a` or `a + 1`. -/
+/-- {lean}`cutPart m a` is the filter of {lean}`m` by the intervals containing {lean}`a` or
+$`a + 1`. -/
 theorem cutPart_eq_filter (m : Multisegment) (a : ℤ) :
     cutPart m a = m.filter fun s => a ∈ s ∨ a + 1 ∈ s :=
   (rfl)
 
-/-- An interval occurs in `cutPart m a` if and only if it occurs in `m` and contains `a` or
-`a + 1`. -/
+/-- An interval occurs in {lean}`cutPart m a` if and only if it occurs in {lean}`m` and contains
+{lean}`a` or $`a + 1`. -/
 theorem mem_cutPart_iff {m : Multisegment} {a : ℤ} {s : IntInterval} :
     s ∈ cutPart m a ↔ s ∈ m ∧ (a ∈ s ∨ a + 1 ∈ s) :=
   Multiset.mem_filter
 
-/-- Retained intervals keep their full multiplicity in `cutPart m a`; omitted intervals have
-multiplicity `0`. -/
+/-- Retained intervals keep their full multiplicity in {lean}`cutPart m a`; omitted intervals have
+multiplicity $`0`. -/
 theorem count_cutPart (m : Multisegment) (a : ℤ) (s : IntInterval) :
     (cutPart m a).count s = if a ∈ s ∨ a + 1 ∈ s then m.count s else 0 :=
   Multiset.count_filter
 
-/-- Every interval meeting `{a, a + 1}` keeps its full multiplicity in `cutPart m a`. -/
+/-- Every interval meeting {lean}`({a, a + 1} : Set ℤ)` keeps its full multiplicity in
+{lean}`cutPart m a`. -/
 theorem count_cutPart_of_mem {m : Multisegment} {a : ℤ} {s : IntInterval}
     (hs : a ∈ s ∨ a + 1 ∈ s) : (cutPart m a).count s = m.count s :=
   Multiset.count_filter_of_pos hs
 
-/-- `cutPart m a` is a submultiset of `m`. -/
+/-- {lean}`cutPart m a` is a submultiset of {lean}`m`. -/
 theorem cutPart_le (m : Multisegment) (a : ℤ) : cutPart m a ≤ m :=
   Multiset.filter_le _ m
 
@@ -99,12 +115,13 @@ theorem cutPart_add (m₁ m₂ : Multisegment) (a : ℤ) :
     cutPart (m₁ + m₂) a = cutPart m₁ a + cutPart m₂ a :=
   Multiset.filter_add _ m₁ m₂
 
-/-- `cutPart` is monotone with respect to submultiset inclusion. -/
+/-- {name}`cutPart` is monotone with respect to submultiset inclusion. -/
 theorem cutPart_mono {m₁ m₂ : Multisegment} (h : m₁ ≤ m₂) (a : ℤ) :
     cutPart m₁ a ≤ cutPart m₂ a :=
   Multiset.filter_le_filter _ h
 
-/-- The cut of `m` decomposes as the sum of the cuts of `maximalPart m` and `remainder m`. -/
+/-- The cut of {lean}`m` decomposes as the sum of the cuts of {lean}`maximalPart m` and
+{lean}`remainder m`. -/
 theorem cutPart_maximalPart_add_remainder (m : Multisegment) (a : ℤ) :
     cutPart (maximalPart m) a + cutPart (remainder m) a = cutPart m a := by
   rw [← cutPart_add, maximalPart_add_remainder]
@@ -122,7 +139,7 @@ theorem cutPart_shift_add (m : Multisegment) (a c : ℤ) :
     exact or_congr Iff.rfl (by rw [add_right_comm])
   simp [hiff]
 
-/-- The cut of `maximalPart m` is empty if and only if the cut of `m` is empty. -/
+/-- The cut of {lean}`maximalPart m` is empty if and only if the cut of {lean}`m` is empty. -/
 theorem cutPart_maximalPart_eq_zero_iff (m : Multisegment) (a : ℤ) :
     cutPart (maximalPart m) a = 0 ↔ cutPart m a = 0 := by
   constructor
@@ -138,7 +155,7 @@ theorem cutPart_maximalPart_eq_zero_iff (m : Multisegment) (a : ℤ) :
   · intro h
     exact le_antisymm ((cutPart_mono (maximalPart_le m) a).trans h.le) (Multiset.zero_le _)
 
-/-- If the cut of `m` is empty, then the cut of `remainder m` is also empty. -/
+/-- If the cut of {lean}`m` is empty, then the cut of {lean}`remainder m` is also empty. -/
 theorem cutPart_remainder_eq_zero_of_cutPart_eq_zero {m : Multisegment} {a : ℤ}
     (h : cutPart m a = 0) : cutPart (remainder m) a = 0 :=
   le_antisymm ((cutPart_mono (remainder_le m) a).trans h.le) (Multiset.zero_le _)
@@ -150,12 +167,13 @@ interval inclusion. -/
 abbrev IsInclusionChain (A : Finset IntInterval) : Prop :=
   IsChain (· ≤ ·) (A : Set IntInterval)
 
-/-- The maximum multiplicity-weighted sum of an inclusion chain in `cutPart m a`. -/
+/-- The maximum multiplicity-weighted sum of an inclusion chain in {lean}`cutPart m a`. -/
 def chainWeight (m : Multisegment) (a : ℤ) : ℕ :=
   ((cutPart m a).toFinset.powerset.filter IsInclusionChain).sup
     fun A => ∑ s ∈ A, (cutPart m a).count s
 
-/-- The multiplicity-weighted sum over any inclusion chain is bounded above by `chainWeight m a`.
+/-- The multiplicity-weighted sum over any inclusion chain is bounded above by
+{lean}`chainWeight m a`.
 -/
 theorem sum_count_le_chainWeight {m : Multisegment} {a : ℤ} {A : Finset IntInterval}
     (hA : IsInclusionChain A) :
@@ -171,7 +189,8 @@ theorem sum_count_le_chainWeight {m : Multisegment} {a : ℤ} {A : Finset IntInt
   exact ⟨fun s hs => Multiset.mem_toFinset.mpr (Finset.mem_filter.mp hs).2,
     hA.mono (Finset.coe_subset.mpr (Finset.filter_subset _ A))⟩
 
-/-- `chainWeight m a` is attained by some inclusion chain in the distinct support of `cutPart m a`.
+/-- {lean}`chainWeight m a` is attained by some inclusion chain in the distinct support of
+{lean}`cutPart m a`.
 -/
 theorem exists_isInclusionChain_weight_eq (m : Multisegment) (a : ℤ) :
     ∃ A ⊆ (cutPart m a).toFinset, IsInclusionChain A ∧
@@ -184,7 +203,7 @@ theorem exists_isInclusionChain_weight_eq (m : Multisegment) (a : ℤ) :
   rw [Finset.mem_filter, Finset.mem_powerset] at hA
   exact ⟨A, hA.1, hA.2, hEq.symm⟩
 
-/-- Upper-bound characterization of `chainWeight m a`. -/
+/-- Upper-bound characterization of {lean}`chainWeight m a`. -/
 theorem chainWeight_le_iff {m : Multisegment} {a : ℤ} {k : ℕ} :
     chainWeight m a ≤ k ↔
       ∀ A ⊆ (cutPart m a).toFinset, IsInclusionChain A →
@@ -197,7 +216,7 @@ theorem chainWeight_le_iff {m : Multisegment} {a : ℤ} {k : ℕ} :
     rw [Finset.mem_filter, Finset.mem_powerset] at hA
     exact h A hA.1 hA.2
 
-/-- `chainWeight m a` is at most the total number of occurrences in `cutPart m a`. -/
+/-- {lean}`chainWeight m a` is at most the total number of occurrences in {lean}`cutPart m a`. -/
 theorem chainWeight_le_card_cutPart (m : Multisegment) (a : ℤ) :
     chainWeight m a ≤ (cutPart m a).card := by
   rw [chainWeight_le_iff]
@@ -207,7 +226,7 @@ theorem chainWeight_le_card_cutPart (m : Multisegment) (a : ℤ) :
         Finset.sum_le_sum_of_subset hsub
     _ = (cutPart m a).card := Multiset.toFinset_sum_count_eq (cutPart m a)
 
-/-- `chainWeight m a` vanishes if and only if `cutPart m a` is empty. -/
+/-- {lean}`chainWeight m a` vanishes if and only if {lean}`cutPart m a` is empty. -/
 @[simp]
 theorem chainWeight_eq_zero_iff (m : Multisegment) (a : ℤ) :
     chainWeight m a = 0 ↔ cutPart m a = 0 := by
@@ -228,12 +247,12 @@ theorem chainWeight_eq_zero_iff (m : Multisegment) (a : ℤ) :
 theorem chainWeight_zero (a : ℤ) : chainWeight 0 a = 0 :=
   (chainWeight_eq_zero_iff 0 a).mpr (cutPart_zero a)
 
-/-- `chainWeight m a` is positive if and only if `cutPart m a` is nonempty. -/
+/-- {lean}`chainWeight m a` is positive if and only if {lean}`cutPart m a` is nonempty. -/
 theorem chainWeight_pos_iff (m : Multisegment) (a : ℤ) :
     0 < chainWeight m a ↔ cutPart m a ≠ 0 := by
   rw [Nat.pos_iff_ne_zero, ne_eq, chainWeight_eq_zero_iff]
 
-/-- `chainWeight` is monotone with respect to submultiset inclusion. -/
+/-- {name}`chainWeight` is monotone with respect to submultiset inclusion. -/
 theorem chainWeight_mono {m₁ m₂ : Multisegment} (h : m₁ ≤ m₂) (a : ℤ) :
     chainWeight m₁ a ≤ chainWeight m₂ a := by
   obtain ⟨A, -, hA, hsum⟩ := exists_isInclusionChain_weight_eq m₁ a
@@ -243,7 +262,7 @@ theorem chainWeight_mono {m₁ m₂ : Multisegment} (h : m₁ ≤ m₂) (a : ℤ
         Finset.sum_le_sum fun s _ => Multiset.count_le_of_le s (cutPart_mono h a)
     _ ≤ chainWeight m₂ a := sum_count_le_chainWeight hA
 
-/-- `chainWeight` is subadditive in the multisegment. -/
+/-- {name}`chainWeight` is subadditive in the multisegment. -/
 theorem chainWeight_add_le (m₁ m₂ : Multisegment) (a : ℤ) :
     chainWeight (m₁ + m₂) a ≤ chainWeight m₁ a + chainWeight m₂ a := by
   obtain ⟨A, -, hA, hsum⟩ := exists_isInclusionChain_weight_eq (m₁ + m₂) a
@@ -254,7 +273,7 @@ theorem chainWeight_add_le (m₁ m₂ : Multisegment) (a : ℤ) :
     _ ≤ chainWeight m₁ a + chainWeight m₂ a :=
         add_le_add (sum_count_le_chainWeight hA) (sum_count_le_chainWeight hA)
 
-/-- Integer translation reindexes `chainWeight` by the same shift. -/
+/-- Integer translation reindexes {name}`chainWeight` by the same shift. -/
 @[simp]
 theorem chainWeight_shift_add (m : Multisegment) (a c : ℤ) :
     chainWeight (shift m c) (a + c) = chainWeight m a := by
@@ -286,7 +305,7 @@ theorem chainWeight_shift_add (m : Multisegment) (a c : ℤ) :
 
 /-! ### Peeling decrement and additivity -/
 
-/-- Every inclusion chain in `cutPart (maximalPart m) a` has weight at most `1`. -/
+/-- Every inclusion chain in {lean}`cutPart (maximalPart m) a` has weight at most $`1`. -/
 theorem chainWeight_maximalPart_le_one (m : Multisegment) (a : ℤ) :
     chainWeight (maximalPart m) a ≤ 1 := by
   rw [chainWeight_le_iff]
@@ -304,7 +323,7 @@ theorem chainWeight_maximalPart_le_one (m : Multisegment) (a : ℤ) :
     _ = A.card := by simp
     _ ≤ 1 := hcard
 
-/-- On any nonempty cut, the canonical maximal part has chain weight `1`. -/
+/-- On any nonempty cut, the canonical maximal part has chain weight $`1`. -/
 theorem chainWeight_maximalPart_of_cutPart_ne_zero {m : Multisegment} {a : ℤ}
     (h : cutPart m a ≠ 0) : chainWeight (maximalPart m) a = 1 := by
   have hle := chainWeight_maximalPart_le_one m a
@@ -312,7 +331,8 @@ theorem chainWeight_maximalPart_of_cutPart_ne_zero {m : Multisegment} {a : ℤ}
     (chainWeight_pos_iff (maximalPart m) a).mpr (mt (cutPart_maximalPart_eq_zero_iff m a).mp h)
   omega
 
-/-- On any nonempty cut, peeling `maximalPart m` reduces `chainWeight m a` by exactly `1`. -/
+/-- On any nonempty cut, peeling {lean}`maximalPart m` reduces {lean}`chainWeight m a` by exactly
+$`1`. -/
 theorem chainWeight_eq_chainWeight_remainder_add_one {m : Multisegment} {a : ℤ}
     (h : cutPart m a ≠ 0) : chainWeight m a = chainWeight (remainder m) a + 1 := by
   refine le_antisymm ?_ ?_
@@ -355,7 +375,7 @@ theorem chainWeight_eq_chainWeight_remainder_add_one {m : Multisegment} {a : ℤ
             rw [← cutPart_maximalPart_add_remainder m a, Multiset.count_add, add_comm]
         _ ≤ chainWeight m a := sum_count_le_chainWeight hChain
 
-/-- Unconditional additivity of `chainWeight` across the canonical maximal decomposition. -/
+/-- Unconditional additivity of {name}`chainWeight` across the canonical maximal decomposition. -/
 theorem chainWeight_maximalPart_add_remainder (m : Multisegment) (a : ℤ) :
     chainWeight m a = chainWeight (maximalPart m) a + chainWeight (remainder m) a := by
   by_cases h : cutPart m a = 0

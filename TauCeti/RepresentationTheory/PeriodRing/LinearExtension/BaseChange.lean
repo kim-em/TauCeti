@@ -8,42 +8,53 @@ module
 public import TauCeti.RepresentationTheory.PeriodRing.BaseChange
 public import TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic
 import TauCeti.LinearAlgebra.End.Aeval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of linear extensions on Fontaine's period invariants
 
-For a representation `ρ : Representation R G V` over an `F`-algebra `R`, a free `R`-algebra `S`
-(with no finiteness hypothesis, covering infinite coefficient-field extensions such as `R = L`,
-`S = ℚ_p^alg` for a finite extension `L/ℚ_p`), and a period ring `B` over `F` with `G`-invariant
-scalar subring `E`, this file shows how `Representation.periodLinearExt` and annihilating
-polynomials behave under scalar extension from `R` to `S`.
+For a representation $`\rho : \operatorname{Representation}(R, G, V)` over an $`F`-algebra $`R`, a
+free $`R`-algebra $`S` (with no finiteness hypothesis, covering infinite coefficient-field
+extensions such as $`R = L`, $`S = \mathbb{Q}_p^{\mathrm{alg}}` for a finite extension
+$`L/\mathbb{Q}_p`), and a period ring $`B` over $`F` with $`G`-invariant scalar subring $`E`, this
+file shows how {name}`Representation.periodLinearExt` and annihilating polynomials behave under
+scalar extension from $`R` to $`S`.
 
-Using an `R`-basis `bS : Module.Basis ι R S`, the equivalence
-`periodBaseChangeEquiv B bS : B ⊗[F] (S ⊗[R] V) ≃ₗ[B] (ι →₀ (B ⊗[F] V))` intertwines
-`periodLinearExt` of any operator `T_S` on `D_B(S ⊗[R] V)` compatible with `T` on `D_B(V)`
-(in particular `periodInvariantsEnd` of `φ ⊗ f.baseChange S`) with the coordinatewise
-`periodLinearExt` of `T`. For `P ∈ R[X]`, `P.map (algebraMap R S)` annihilates the linear
-extension on `S ⊗[R] V` if and only if `P` annihilates it on `V` (provided `ι` is nonempty).
+Using an $`R`-basis $`b_S` of $`S` indexed by $`\iota` (a {name}`Module.Basis`), the $`B`-linear
+equivalence {name}`Representation.periodBaseChangeEquiv` $`B` $`b_S` from
+$`B \otimes_{F} (S \otimes_{R} V)` to $`\iota \to_0 (B \otimes_{F} V)` intertwines
+{forward_lean (ns := Representation)}`periodLinearExt` of any operator $`T_S` on
+$`D_B(S \otimes_{R} V)` compatible with $`T` on $`D_B(V)` (in particular
+{forward_lean (ns := Representation)}`periodInvariantsEnd` of
+$`\varphi \otimes \operatorname{baseChange}_S(f)`) with the coordinatewise
+{forward_lean (ns := Representation)}`periodLinearExt` of $`T`. For $`P \in R[X]`,
+{name}`Polynomial.map` ({name}`algebraMap` $`R` $`S`) $`P` annihilates the linear extension on
+$`S \otimes_{R} V` if and only if $`P` annihilates it on $`V` (provided $`\iota` is nonempty).
 
 ## Main results
 
-* `Representation.periodInvariantsBaseChangeEquiv_periodInvariantsEnd`: coordinatewise action of
-  `periodInvariantsEnd` for `φ ⊗ f.baseChange S` on `D_B(S ⊗[R] V)`.
-* `Representation.periodBaseChangeEquiv_comp_periodLinearExt`,
-  `Representation.periodBaseChangeEquiv_periodLinearExt_apply`,
-  `Representation.periodBaseChangeEquiv_periodLinearExt_periodInvariantsEnd`: compatibility of
-  `periodLinearExt` with scalar extension.
-* `Representation.periodBaseChangeEquiv_eval₂_periodLinearExt`,
-  `Representation.eval₂_map_periodLinearExt_baseChange_eq_zero_iff`: preservation and reflection
-  of annihilating polynomials under scalar extension.
+* {forward}`Representation.periodInvariantsBaseChangeEquiv_periodInvariantsEnd`: coordinatewise
+  action of {forward_lean (ns := Representation)}`periodInvariantsEnd` for $`\varphi \otimes f_S`
+  (with $`f_S` the base change {name}`LinearMap.baseChange` of $`f` to $`S`) on
+  $`D_B(S \otimes_{R} V)`.
+* {forward}`Representation.periodBaseChangeEquiv_comp_periodLinearExt`,
+  {forward}`Representation.periodBaseChangeEquiv_periodLinearExt_apply`,
+  {forward}`Representation.periodBaseChangeEquiv_periodLinearExt_periodInvariantsEnd`: compatibility
+  of {forward_lean (ns := Representation)}`periodLinearExt` with scalar extension.
+* {forward}`Representation.periodBaseChangeEquiv_eval₂_periodLinearExt`,
+  {forward}`Representation.eval₂_map_periodLinearExt_baseChange_eq_zero_iff`: preservation and
+  reflection of annihilating polynomials under scalar extension.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994),
-  Exp. VIII; O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean`.
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223 (1994),
+  Exp. VIII; O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe)
+  (Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/Lib/PadicHodge/Crystalline/Regularity.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicHodge/Crystalline/Regularity.lean).
 -/
 
 public section
@@ -59,8 +70,9 @@ variable {F G R S V ι : Type*} (B E : Type*) [Field F] [CommRing B] [Algebra F 
   [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B]
   [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- `periodInvariantsBaseChangeEquiv` intertwines `periodInvariantsEnd` of `φ ⊗ f.baseChange S`
-with the coordinatewise `periodInvariantsEnd` of `φ ⊗ f`. -/
+/-- {name}`periodInvariantsBaseChangeEquiv` intertwines {name}`periodInvariantsEnd` of
+$`\varphi \otimes \operatorname{baseChange}_S(f)` with the coordinatewise
+{name}`periodInvariantsEnd` of $`\varphi \otimes f`. -/
 theorem periodInvariantsBaseChangeEquiv_periodInvariantsEnd (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (φ : B →ₐ[F] B) (f : Module.End R V)
     (hφE : ∀ e : E, φ (algebraMap E B e) = algebraMap E B e)
@@ -77,7 +89,7 @@ theorem periodInvariantsBaseChangeEquiv_periodInvariantsEnd (bS : Module.Basis �
   ext
   simp
 
-/-- Elementwise compatibility of `periodLinearExt` with `periodBaseChangeEquiv`. -/
+/-- Elementwise compatibility of {name}`periodLinearExt` with {name}`periodBaseChangeEquiv`. -/
 theorem periodBaseChangeEquiv_periodLinearExt_apply (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
     (hbij : Function.Bijective ((ρ.restrictScalars F).periodComparison B E))
@@ -102,9 +114,9 @@ theorem periodBaseChangeEquiv_periodLinearExt_apply (bS : Module.Basis ι R S)
         simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply,
           ← coe_periodInvariantsBaseChangeEquiv_apply B E bS ρ, hT x i]) y
 
-/-- If `T_S` on `D_B(S ⊗[R] V)` corresponds coordinatewise to `T` on `D_B(V)` under
-`periodInvariantsBaseChangeEquiv`, then `periodBaseChangeEquiv` intertwines their `B`-linear
-extensions on `B ⊗[F] (S ⊗[R] V)` and `ι →₀ (B ⊗[F] V)`. -/
+/-- If {lean}`T_S` on $`D_B(S \otimes_{R} V)` corresponds coordinatewise to {lean}`T` on $`D_B(V)`
+under {name}`periodInvariantsBaseChangeEquiv`, then {name}`periodBaseChangeEquiv` intertwines their
+{lean}`B`-linear extensions on $`B \otimes_{F} (S \otimes_{R} V)` and {lean}`ι →₀ (B ⊗[F] V)`. -/
 theorem periodBaseChangeEquiv_comp_periodLinearExt (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
     (hbij : Function.Bijective ((ρ.restrictScalars F).periodComparison B E))
@@ -121,9 +133,9 @@ theorem periodBaseChangeEquiv_comp_periodLinearExt (bS : Module.Basis ι R S)
   LinearMap.ext fun y ↦ Finsupp.ext fun i ↦
     periodBaseChangeEquiv_periodLinearExt_apply B E bS ρ hbij hbijS T T_S hT y i
 
-/-- The `B`-linear extension of `φ ⊗ f.baseChange S` on `B ⊗[F] (S ⊗[R] V)` corresponds
-coordinatewise under `periodBaseChangeEquiv` to the `B`-linear extension of `φ ⊗ f` on
-`B ⊗[F] V`. -/
+/-- The {lean}`B`-linear extension of $`\varphi \otimes \operatorname{baseChange}_S(f)` on
+$`B \otimes_{F} (S \otimes_{R} V)` corresponds coordinatewise under {name}`periodBaseChangeEquiv` to
+the {lean}`B`-linear extension of $`\varphi \otimes f` on $`B \otimes_{F} V`. -/
 theorem periodBaseChangeEquiv_periodLinearExt_periodInvariantsEnd (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
     (hbij : Function.Bijective ((ρ.restrictScalars F).periodComparison B E))
@@ -145,8 +157,9 @@ theorem periodBaseChangeEquiv_periodLinearExt_periodInvariantsEnd (bS : Module.B
   periodBaseChangeEquiv_periodLinearExt_apply B E bS ρ hbij hbijS _ _
     (periodInvariantsBaseChangeEquiv_periodInvariantsEnd B E bS ρ φ f hφE hmem) y i
 
-/-- `periodBaseChangeEquiv` intertwines evaluation of `P.map (algebraMap R S)` at the linear
-extension on `S ⊗[R] V` with coordinatewise evaluation of `P` at the linear extension on `V`. -/
+/-- {name}`periodBaseChangeEquiv` intertwines evaluation of {lean}`P.map (algebraMap R S)` at the
+linear extension on $`S \otimes_{R} V` with coordinatewise evaluation of {lean}`P` at the linear
+extension on {lean}`V`. -/
 theorem periodBaseChangeEquiv_eval₂_periodLinearExt (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
     (hbij : Function.Bijective ((ρ.restrictScalars F).periodComparison B E))
@@ -177,9 +190,9 @@ theorem periodBaseChangeEquiv_eval₂_periodLinearExt (bS : Module.Basis ι R S)
       (fun r ↦ LinearMap.ext fun z ↦
         periodBaseChangeEquiv_lsmul_baseChange_algebraMap B bS r z i) P) y
 
-/-- For a nonempty `R`-basis `bS` of `S`, a polynomial `P ∈ R[X]` mapped to `S[X]` annihilates the
-linear extension of `T_S` on `B ⊗[F] (S ⊗[R] V)` if and only if `P` annihilates the linear
-extension of `T` on `B ⊗[F] V`. -/
+/-- For a nonempty {lean}`R`-basis {lean}`bS` of {lean}`S`, a polynomial $`P \in R[X]` mapped to
+$`S[X]` annihilates the linear extension of {lean}`T_S` on $`B \otimes_{F} (S \otimes_{R} V)` if and
+only if {lean}`P` annihilates the linear extension of {lean}`T` on $`B \otimes_{F} V`. -/
 theorem eval₂_map_periodLinearExt_baseChange_eq_zero_iff [Nonempty ι] (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
     (hbij : Function.Bijective ((ρ.restrictScalars F).periodComparison B E))

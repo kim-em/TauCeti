@@ -8,42 +8,54 @@ module
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Space
 import TauCeti.LinearAlgebra.Graded.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising and lowering operators on finite graded complex spaces
 
-A `TauCeti.GradedPair S d` is an endomorphism of the coordinate graded space `S` which moves every
-grade by one step in the direction `d`: it maps `S.grade a` into `S.grade (a + 1)` when `d = up`
-and into `S.grade (a - 1)` when `d = down`. Such a pair is a representation of the infinite
-linearly oriented type-`A` quiver supported on finitely many vertices, the raising operators being
-the `VN` pairs and the lowering operators the `WL` pairs of Zelevinsky's multisegment duality.
+A {forward_lean}`TauCeti.GradedPair S d` is an endomorphism of the coordinate graded space $`S`
+which moves every grade by one step in the direction $`d`: it maps
+{forward_lean (ns := TauCeti)}`(S : GradedCoordSpace).grade a` into
+{forward_lean (ns := TauCeti)}`(S : GradedCoordSpace).grade (a + 1)` when
+{forward_lean (ns := TauCeti.StepDirection)}`d = up` and into
+{forward_lean (ns := TauCeti)}`(S : GradedCoordSpace).grade (a - 1)` when
+{forward_lean (ns := TauCeti.StepDirection)}`d = down`. Such a pair is a representation of the
+infinite linearly oriented type-$`A` quiver supported on finitely many vertices, the raising
+operators being the $`\mathrm{VN}` pairs and the lowering operators the $`\mathrm{WL}` pairs of
+Zelevinsky's multisegment duality.
 
-A `TauCeti.GradedPairEquiv P Q` is a complex linear equivalence of the underlying spaces which
-preserves every grade in both directions and intertwines the two operators, and
-`TauCeti.GradedPair.Isomorphic` is the resulting isomorphism relation, an equivalence relation
-between pairs on possibly different presentations.
+A {forward_lean}`TauCeti.GradedPairEquiv P Q` is a complex linear equivalence of the underlying
+spaces which preserves every grade in both directions and intertwines the two operators, and
+{forward}`TauCeti.GradedPair.Isomorphic` is the resulting isomorphism relation, an equivalence
+relation between pairs on possibly different presentations.
 
 ## Main definitions
 
-* `TauCeti.StepDirection`: the two directions `up` and `down`, with degree steps `1` and `-1`.
-* `TauCeti.GradedPair`: an endomorphism of a coordinate graded space of degree `d.step`.
-* `TauCeti.GradedPairEquiv`: a grade-preserving linear equivalence intertwining two pairs.
-* `TauCeti.GradedPair.Isomorphic`: existence of a `GradedPairEquiv`.
+* {forward}`TauCeti.StepDirection`: the two directions
+  {forward (full := TauCeti.StepDirection.up)}`up` and
+  {forward (full := TauCeti.StepDirection.down)}`down`, with degree steps $`1` and $`-1`.
+* {forward}`TauCeti.GradedPair`: an endomorphism of a coordinate graded space of degree
+  {forward_lean (ns := TauCeti)}`(d : StepDirection).step`.
+* {forward}`TauCeti.GradedPairEquiv`: a grade-preserving linear equivalence intertwining two pairs.
+* {forward}`TauCeti.GradedPair.Isomorphic`: existence of a
+  {forward (full := TauCeti.GradedPairEquiv)}`GradedPairEquiv`.
 
 ## Main results
 
-* `TauCeti.GradedPair.isNilpotent`: the operator of a pair is nilpotent, since its grading has
-  finite support.
-* `TauCeti.GradedPair.Isomorphic.finrank_grade_eq`: isomorphic pairs have grades of equal
+* {forward}`TauCeti.GradedPair.isNilpotent`: the operator of a pair is nilpotent, since its grading
+  has finite support.
+* {forward}`TauCeti.GradedPair.Isomorphic.finrank_grade_eq`: isomorphic pairs have grades of equal
   dimensions.
-* `TauCeti.GradedPair.isomorphic_zero_iff`: two zero pairs are isomorphic exactly when their
-  grades have equal dimensions.
+* {forward}`TauCeti.GradedPair.isomorphic_zero_iff`: two zero pairs are isomorphic exactly when
+  their grades have equal dimensions.
 
 ## References
 
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.
-* A. V. Zelevinskii, *p-adic analog of the Kazhdan–Lusztig hypothesis*, Funktsional. Anal. i
+* A. V. Zelevinskii, _p-adic analog of the Kazhdan–Lusztig hypothesis_, Funktsional. Anal. i
   Prilozhen. 15:2 (1981), 9–21, §4.
 -/
 
@@ -55,8 +67,8 @@ namespace TauCeti
 
 /-! ### Directions -/
 
-/-- The direction of a degree-one graded operator: `up` raises degree by one, `down` lowers it
-by one. -/
+/-- The direction of a degree-one graded operator: {forward (full := TauCeti.StepDirection.up)}`up`
+raises degree by one, {forward (full := TauCeti.StepDirection.down)}`down` lowers it by one. -/
 inductive StepDirection
   /-- Raise degree by one. -/
   | up
@@ -66,7 +78,8 @@ inductive StepDirection
 
 namespace StepDirection
 
-/-- The degree change of an operator in direction `d`: `1` for `up` and `-1` for `down`. -/
+/-- The degree change of an operator in direction $`d`: $`1` for {name}`up` and $`-1` for
+{name}`down`. -/
 def step : StepDirection → ℤ
   | up => 1
   | down => -1
@@ -107,13 +120,14 @@ end StepDirection
 
 /-! ### Graded pairs -/
 
-/-- A degree-one operator on a coordinate graded space in direction `d`: an endomorphism of
-`S.Carrier` mapping each grade `S.grade a` into `S.grade (a + d.step)`. -/
+/-- A degree-one operator on a coordinate graded space in direction {lean}`d`: an endomorphism of
+{lean}`S.Carrier` mapping each grade {forward_lean (ns := TauCeti)}`(S : GradedCoordSpace).grade a`
+into {lean}`S.grade` applied to $`a +` {lean}`d.step`. -/
 @[ext]
 structure GradedPair (S : GradedCoordSpace) (d : StepDirection) where
   /-- The underlying endomorphism. -/
   operator : Module.End ℂ S.Carrier
-  /-- The operator moves every grade by `d.step`. -/
+  /-- The operator moves every grade by {lean}`d.step`. -/
   isHomogeneous : LinearMap.IsHomogeneous operator S.grade S.grade d.step
 
 namespace GradedPair

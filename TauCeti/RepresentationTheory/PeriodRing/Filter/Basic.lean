@@ -9,48 +9,64 @@ public import Mathlib.Order.Filter.Basic
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 
 import TauCeti.RepresentationTheory.PeriodRing.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filter-based period invariants and admissibility along filters
 
-For a representation `ρ` of a monoid `G` on an `F`-vector space `V`, a period ring `B`, a subring
-`E` of `G`-invariant scalars, and a filter `l : Filter G`, `Representation.periodInvariantsFilter`
-collects the elements of `B ⊗[F] V` fixed by `ρ.periodAction B g` for `l`-almost all `g`. Here
-`l = ⊤` recovers ordinary global admissibility (`Representation.periodComparison`), while taking `l`
-to be the neighbourhood filter of `1` models admissibility after restriction to an open subgroup
-(as used for potential admissibility). `periodInvariantsFilter` is antitone in `l` and sends binary
-suprema to intersections, so admissibility (surjectivity of `periodComparisonFilter`) along `l`
-implies admissibility along every finer filter `l' ≤ l`, and global admissibility (`⊤`) implies
-admissibility along every `l`. Along a compatible monoid homomorphism `φ : G' →* G`, filter-based
-invariants and admissibility for `ρ.comp φ` along `l'` equal those for `ρ` along `l'.map φ`.
+For a representation $`\rho` of a monoid $`G` on an $`F`-vector space $`V`, a period ring $`B`, a
+subring $`E` of $`G`-invariant scalars, and a filter {forward_lean}`(l : Filter G)`,
+{forward}`Representation.periodInvariantsFilter` collects the elements of $`B \otimes_{F} V` fixed
+by $`\operatorname{periodAction}_{\rho}(B, g)` for $`l`-almost all $`g`. Here $`l = \top` recovers
+ordinary global admissibility ({name}`Representation.periodComparison`), while taking $`l` to be the
+neighbourhood filter of $`1` models admissibility after restriction to an open subgroup (as used for
+potential admissibility).
+{forward (full := Representation.periodInvariantsFilter)}`periodInvariantsFilter` is antitone in
+$`l` and sends binary suprema to intersections, so admissibility (surjectivity of
+{forward (full := Representation.periodComparisonFilter)}`periodComparisonFilter`) along $`l`
+implies admissibility along every finer filter $`l' \le l`, and global admissibility ($`\top`)
+implies admissibility along every $`l`. Along a compatible monoid homomorphism $`\varphi` from $`G'`
+to $`G`, filter-based invariants and admissibility for $`\rho \circ \varphi` along $`l'` equal those
+for $`\rho` along $`\operatorname{map}(\varphi, l')`.
 
 ## Main definitions and results
 
-* `Representation.periodInvariantsFilter`, `Representation.mem_periodInvariantsFilter_iff`,
-  `Representation.coe_periodInvariantsFilter`, `Representation.periodInvariantsFilter_top`,
-  `Representation.periodInvariantsFilter_antitone`, `Representation.periodInvariantsFilter_sup`
-* `Representation.periodComparisonFilter`, `Representation.periodComparisonFilter_tmul`,
-  `Representation.range_periodComparisonFilter`,
-  `Representation.periodComparisonFilter_surjective_iff_span_eq_top`
-* `Representation.periodComparisonFilter_surjective_of_le`,
-  `Representation.periodComparisonFilter_injective_top_iff`,
-  `Representation.periodComparisonFilter_surjective_top_iff`,
-  `Representation.periodComparisonFilter_bijective_top_iff`,
-  `Representation.periodComparisonFilter_surjective_of_periodComparison_surjective`
-* `Representation.periodInvariantsFilter_comp`,
-  `Representation.periodComparisonFilter_surjective_comp_iff`,
-  `Representation.periodComparisonFilter_surjective_comp_of_tendsto`,
-  `Representation.eq_of_periodComparisonFilter_surjective_of_tendsto`
+* {forward}`Representation.periodInvariantsFilter`,
+  {forward}`Representation.mem_periodInvariantsFilter_iff`,
+  {forward}`Representation.coe_periodInvariantsFilter`,
+  {forward}`Representation.periodInvariantsFilter_top`,
+  {forward}`Representation.periodInvariantsFilter_antitone`,
+  {forward}`Representation.periodInvariantsFilter_sup`
+* {forward}`Representation.periodComparisonFilter`,
+  {forward}`Representation.periodComparisonFilter_tmul`,
+  {forward}`Representation.range_periodComparisonFilter`,
+  {forward}`Representation.periodComparisonFilter_surjective_iff_span_eq_top`
+* {forward}`Representation.periodComparisonFilter_surjective_of_le`,
+  {forward}`Representation.periodComparisonFilter_injective_top_iff`,
+  {forward}`Representation.periodComparisonFilter_surjective_top_iff`,
+  {forward}`Representation.periodComparisonFilter_bijective_top_iff`,
+  {forward}`Representation.periodComparisonFilter_surjective_of_periodComparison_surjective`
+* {forward}`Representation.periodInvariantsFilter_comp`,
+  {forward}`Representation.periodComparisonFilter_surjective_comp_iff`,
+  {forward}`Representation.periodComparisonFilter_surjective_comp_of_tendsto`,
+  {forward}`Representation.eq_of_periodComparisonFilter_surjective_of_tendsto`
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5;
-  J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994), 113–184.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.fixedPeriods`,
-  `New.Period.IsAdmissible.mono`, `New.Period.IsCrystalline.isPotentiallyCrystalline`,
-  `New.Period.isAdmissible_comp_iff`, `New.Period.IsPotentiallyCrystalline.comp`).
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5;
+  J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994), 113–184.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Basic.lean][Basic] (the source's definition
+  New.Period.fixedPeriods, the source's monotonicity lemma New.Period.IsAdmissible.mono, the
+  source's lemma New.Period.IsCrystalline.isPotentiallyCrystalline, the source's lemma
+  characterizing admissibility of a composition, the source's lemma
+  New.Period.IsPotentiallyCrystalline.comp).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Basic.lean
 -/
 
 public section
@@ -64,7 +80,8 @@ variable {F G : Type*} (B E : Type*) {V : Type*} [Field F] [CommRing B] [Algebra
   [AddCommGroup V] [Module F V] [Monoid G] [MulSemiringAction G B] [SMulCommClass G F B]
   [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- The `E`-submodule of `B ⊗[F] V` fixed by `ρ.periodAction B g` for `l`-almost all `g`. -/
+/-- The {lean}`E`-submodule of $`B \otimes_{F} V` fixed by
+$`\operatorname{periodAction}_{\rho}(B, g)` for {lean}`l`-almost all $`g`. -/
 def periodInvariantsFilter (ρ : Representation F G V) (l : Filter G) : Submodule E (B ⊗[F] V) where
   carrier := {x | ∀ᶠ g in l, ρ.periodAction B g x = x}
   add_mem' hx hy := (hx.and hy).mono fun _ ⟨hx', hy'⟩ ↦ by simp [hx', hy']
@@ -74,81 +91,87 @@ def periodInvariantsFilter (ρ : Representation F G V) (l : Filter G) : Submodul
 
 variable {B E}
 
-/-- Membership in `periodInvariantsFilter B E l`. -/
+/-- Membership in {lean}`ρ.periodInvariantsFilter B E l`. -/
 @[simp] theorem mem_periodInvariantsFilter_iff (ρ : Representation F G V) (l : Filter G)
     {x : B ⊗[F] V} :
     x ∈ ρ.periodInvariantsFilter B E l ↔ ∀ᶠ g in l, ρ.periodAction B g x = x := Iff.rfl
 
-/-- The underlying set of `periodInvariantsFilter B E l`. -/
+/-- The underlying set of {lean}`ρ.periodInvariantsFilter B E l`. -/
 @[simp] theorem coe_periodInvariantsFilter (ρ : Representation F G V) (l : Filter G) :
     (ρ.periodInvariantsFilter B E l : Set (B ⊗[F] V)) =
       {x : B ⊗[F] V | ∀ᶠ g in l, ρ.periodAction B g x = x} := by rfl
 
-/-- At `⊤`, `periodInvariantsFilter` recovers `periodInvariants`. -/
+/-- At $`\top`, {name}`periodInvariantsFilter` recovers {name}`periodInvariants`. -/
 @[simp] theorem periodInvariantsFilter_top (ρ : Representation F G V) :
     ρ.periodInvariantsFilter B E ⊤ = ρ.periodInvariants B E := by ext x; simp
 
-/-- `periodInvariantsFilter` is antitone in the filter `l`. -/
+/-- {name}`periodInvariantsFilter` is antitone in the filter $`l`. -/
 theorem periodInvariantsFilter_antitone (ρ : Representation F G V) :
     Antitone (ρ.periodInvariantsFilter B E) := fun _ _ hle _ hx ↦ hx.filter_mono hle
 
-/-- Periods fixed along `l₁ ⊔ l₂` are those fixed along both `l₁` and `l₂`. -/
+/-- Periods fixed along $`l_1 \sqcup l_2` are those fixed along both {lean}`l₁` and {lean}`l₂`. -/
 theorem periodInvariantsFilter_sup (ρ : Representation F G V) (l₁ l₂ : Filter G) :
     ρ.periodInvariantsFilter B E (l₁ ⊔ l₂) =
       ρ.periodInvariantsFilter B E l₁ ⊓ ρ.periodInvariantsFilter B E l₂ := by ext x; simp
 
 variable (B E) in
-/-- Fontaine's comparison map `B ⊗[E] D_{B,l}(V) → B ⊗[F] V` for periods fixed along `l`. -/
+/-- Fontaine's comparison map $`B \otimes_{E} D_{B,l}(V) \to B \otimes_{F} V` for periods fixed
+along {lean}`l`. -/
 def periodComparisonFilter (ρ : Representation F G V) (l : Filter G) :
     B ⊗[E] ρ.periodInvariantsFilter B E l →ₗ[B] B ⊗[F] V :=
   (ρ.periodInvariantsFilter B E l).subtype.liftBaseChange B
 
-/-- Evaluation of `periodComparisonFilter` on pure tensors. -/
+/-- Evaluation of {name}`periodComparisonFilter` on pure tensors. -/
 @[simp] theorem periodComparisonFilter_tmul (ρ : Representation F G V) (l : Filter G) (b : B)
     (x : ρ.periodInvariantsFilter B E l) :
     ρ.periodComparisonFilter B E l (b ⊗ₜ x) = b • (x : B ⊗[F] V) :=
   LinearMap.liftBaseChange_tmul _ _ _ _
 
-/-- The range of `periodComparisonFilter B E l` is the `B`-span of the `l`-invariant periods. -/
+/-- The range of {lean}`ρ.periodComparisonFilter B E l` is the {lean}`B`-span of the
+{lean}`l`-invariant periods. -/
 theorem range_periodComparisonFilter (ρ : Representation F G V) (l : Filter G) :
     LinearMap.range (ρ.periodComparisonFilter B E l) =
       Submodule.span B (ρ.periodInvariantsFilter B E l : Set (B ⊗[F] V)) := by
   rw [periodComparisonFilter, LinearMap.range_liftBaseChange, Submodule.range_subtype]
 
-/-- Surjectivity of `periodComparisonFilter B E l` equals `l`-invariant periods spanning `B ⊗ V`. -/
+/-- Surjectivity of {lean}`ρ.periodComparisonFilter B E l` equals {lean}`l`-invariant periods
+spanning $`B \otimes V`. -/
 theorem periodComparisonFilter_surjective_iff_span_eq_top (ρ : Representation F G V)
     (l : Filter G) : Function.Surjective (ρ.periodComparisonFilter B E l) ↔
       Submodule.span B (ρ.periodInvariantsFilter B E l : Set (B ⊗[F] V)) = ⊤ := by
   rw [← LinearMap.range_eq_top, range_periodComparisonFilter]
 
-/-- Admissibility along `l` implies admissibility along every finer filter `l' ≤ l`. -/
+/-- Admissibility along {lean}`l` implies admissibility along every finer filter $`l' \le l`. -/
 theorem periodComparisonFilter_surjective_of_le (ρ : Representation F G V) {l l' : Filter G}
     (hle : l' ≤ l) (h : Function.Surjective (ρ.periodComparisonFilter B E l)) :
     Function.Surjective (ρ.periodComparisonFilter B E l') := by
   rw [← LinearMap.range_eq_top, range_periodComparisonFilter] at h ⊢
   exact eq_top_mono (Submodule.span_mono (ρ.periodInvariantsFilter_antitone hle)) h
 
-/-- Injectivity of `periodComparisonFilter B E ⊤` equals injectivity of `periodComparison B E`. -/
+/-- Injectivity of {lean}`ρ.periodComparisonFilter B E ⊤` equals injectivity of
+$`\operatorname{periodComparison}(B, E)`. -/
 theorem periodComparisonFilter_injective_top_iff (ρ : Representation F G V) :
     Function.Injective (ρ.periodComparisonFilter B E ⊤) ↔
       Function.Injective (ρ.periodComparison B E) := by
   rw [periodComparisonFilter, periodComparison_def, periodInvariantsFilter_top]
 
-/-- Surjectivity of `periodComparisonFilter B E ⊤` equals surjectivity of `periodComparison B E`. -/
+/-- Surjectivity of {lean}`ρ.periodComparisonFilter B E ⊤` equals surjectivity of
+$`\operatorname{periodComparison}(B, E)`. -/
 theorem periodComparisonFilter_surjective_top_iff (ρ : Representation F G V) :
     Function.Surjective (ρ.periodComparisonFilter B E ⊤) ↔
       Function.Surjective (ρ.periodComparison B E) := by
   rw [← LinearMap.range_eq_top, range_periodComparisonFilter, periodInvariantsFilter_top,
     ← LinearMap.range_eq_top, range_periodComparison]
 
-/-- Bijectivity of `periodComparisonFilter B E ⊤` equals bijectivity of `periodComparison B E`. -/
+/-- Bijectivity of {lean}`ρ.periodComparisonFilter B E ⊤` equals bijectivity of
+$`\operatorname{periodComparison}(B, E)`. -/
 theorem periodComparisonFilter_bijective_top_iff (ρ : Representation F G V) :
     Function.Bijective (ρ.periodComparisonFilter B E ⊤) ↔
       Function.Bijective (ρ.periodComparison B E) :=
   and_congr (periodComparisonFilter_injective_top_iff ρ)
     (periodComparisonFilter_surjective_top_iff ρ)
 
-/-- Global admissibility implies admissibility along every filter `l`. -/
+/-- Global admissibility implies admissibility along every filter {lean}`l`. -/
 theorem periodComparisonFilter_surjective_of_periodComparison_surjective
     (ρ : Representation F G V) (l : Filter G) (h : Function.Surjective (ρ.periodComparison B E)) :
     Function.Surjective (ρ.periodComparisonFilter B E l) :=
@@ -160,13 +183,15 @@ section Pullback
 variable {G' : Type*} [Monoid G'] [MulSemiringAction G' B] [SMulCommClass G' F B]
   [SMulCommClass G' E B]
 
-/-- `l'`-invariant periods of `ρ.comp φ` equal `(l'.map φ)`-invariant periods of `ρ`. -/
+/-- {lean}`l'`-invariant periods of {lean}`ρ.comp φ` equal {lean}`(l'.map φ)`-invariant periods of
+{lean}`ρ`. -/
 theorem periodInvariantsFilter_comp (ρ : Representation F G V) (φ : G' →* G)
     (hφ : ∀ (g' : G') (b : B), g' • b = φ g' • b) (l' : Filter G') :
     periodInvariantsFilter B E (ρ.comp φ) l' = ρ.periodInvariantsFilter B E (l'.map φ) := by
   ext x; simp [periodAction_comp ρ φ hφ, eventually_map]
 
-/-- `ρ.comp φ` is admissible along `l'` iff `ρ` is admissible along `l'.map φ`. -/
+/-- {lean}`ρ.comp φ` is admissible along {lean}`l'` iff {lean}`ρ` is admissible along
+{lean}`l'.map φ`. -/
 theorem periodComparisonFilter_surjective_comp_iff (ρ : Representation F G V) (φ : G' →* G)
     (hφ : ∀ (g' : G') (b : B), g' • b = φ g' • b) (l' : Filter G') :
     Function.Surjective (periodComparisonFilter B E (ρ.comp φ) l') ↔
@@ -174,7 +199,8 @@ theorem periodComparisonFilter_surjective_comp_iff (ρ : Representation F G V) (
   simp only [← LinearMap.range_eq_top, range_periodComparisonFilter,
     periodInvariantsFilter_comp ρ φ hφ]
 
-/-- If `φ` tends from `l'` to `l` and `ρ` is admissible along `l`, so is `ρ.comp φ` along `l'`. -/
+/-- If {lean}`φ` tends from {lean}`l'` to {lean}`l` and {lean}`ρ` is admissible along {lean}`l`, so
+is {lean}`ρ.comp φ` along {lean}`l'`. -/
 theorem periodComparisonFilter_surjective_comp_of_tendsto (ρ : Representation F G V)
     (φ : G' →* G) (hφ : ∀ (g' : G') (b : B), g' • b = φ g' • b) {l : Filter G} {l' : Filter G'}
     (hφl : Tendsto φ l' l) (h : Function.Surjective (ρ.periodComparisonFilter B E l)) :
@@ -182,9 +208,10 @@ theorem periodComparisonFilter_surjective_comp_of_tendsto (ρ : Representation F
   (periodComparisonFilter_surjective_comp_iff ρ φ hφ l').mpr
     (ρ.periodComparisonFilter_surjective_of_le hφl h)
 
-/-- If `φ : G' →* G` tends from `l'` to `l`, `ρ` is `B`-admissible along `l`, and two `B`-linear
-maps `β'` and `β` out of `B ⊗[F] V` agree with the same map `T` on the `l'`-invariant periods of
-`ρ.comp φ` and the `l`-invariant periods of `ρ` respectively, then `β' = β`. -/
+/-- If {lean}`φ : G' →* G` tends from {lean}`l'` to {lean}`l`, {lean}`ρ` is {lean}`B`-admissible
+along {lean}`l`, and two {lean}`B`-linear maps {lean}`β'` and {lean}`β` out of $`B \otimes_{F} V`
+agree with the same map {lean}`T` on the {lean}`l'`-invariant periods of {lean}`ρ.comp φ` and the
+{lean}`l`-invariant periods of {lean}`ρ` respectively, then $`\beta' = \beta`. -/
 theorem eq_of_periodComparisonFilter_surjective_of_tendsto {W : Type*} [AddCommMonoid W]
     [Module B W] (ρ : Representation F G V) (φ : G' →* G)
     (hφ : ∀ (g' : G') (b : B), g' • b = φ g' • b) {l : Filter G} {l' : Filter G'}

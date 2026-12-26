@@ -7,66 +7,73 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Rescale
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge independence of the additive preprojective algebra
 
-The additive preprojective relator of a finite quiver `Q` is `ρ = ∑_a (a a* - a* a)`, one signed
-commutator for each arrow `a` of `Q`. The choice of sign is a choice of orientation: an arrow and
-its formal reverse enter `ρ` with opposite signs, and reversing the orientation of `a` exchanges
-the two. The basic preprojective module records the whole family of *gauged* relators
+The additive preprojective relator of a finite quiver $`Q` is $`\rho = \sum_a (a a^* - a^* a)`, one
+signed commutator for each arrow $`a` of $`Q`. The choice of sign is a choice of orientation: an
+arrow and its formal reverse enter $`\rho` with opposite signs, and reversing the orientation of
+$`a` exchanges the two. The basic preprojective module records the whole family of _gauged_ relators
 
-```text
+```
 ρ_ε = ∑_a ε_a (a a* - a* a),
 ```
 
-one for each labelling `ε` of the arrows of `Q` by scalars; this file proves that whenever two
-labellings differ by a labelling by units the resulting quotients are isomorphic `k`-algebras. A
-labelling `ε`
-with values in `{1, -1}` records the sign with which each edge of the doubled quiver enters the
-relator, so what is proved here is independence of the presented algebra under a change of those
-signs, for one fixed quiver `Q` and hence one fixed doubled quiver. The isomorphism is the explicit
-arrow rescaling `TauCeti.PathAlgebra.rescale`, which fixes every vertex idempotent and multiplies
-each arrow of `Q` by the unit relating the two labellings; nothing is proved by declaring the
-defining sum to be orientation-free. Comparing `TauCeti.preprojectiveAlgebra k Q` with the
-preprojective algebra of a *reoriented* quiver `Q'` is a different statement, which this file does
-not state and does not prove; see the implementation notes.
+one for each labelling $`\varepsilon` of the arrows of $`Q` by scalars; this file proves that
+whenever two labellings differ by a labelling by units the resulting quotients are isomorphic
+$`k`-algebras. A labelling $`\varepsilon` with values in $`\{1, -1\}` records the sign with which
+each edge of the doubled quiver enters the relator, so what is proved here is independence of the
+presented algebra under a change of those signs, for one fixed quiver $`Q` and hence one fixed
+doubled quiver. The isomorphism is the explicit arrow rescaling {name}`TauCeti.PathAlgebra.rescale`,
+which fixes every vertex idempotent and multiplies each arrow of $`Q` by the unit relating the two
+labellings; nothing is proved by declaring the defining sum to be orientation-free. Comparing
+{name}`TauCeti.preprojectiveAlgebra` of $`k` and $`Q` with the preprojective algebra of a
+_reoriented_ quiver $`Q'` is a different statement, which this file does not state and does not
+prove; see the implementation notes.
 
-The relator is genuinely a sum over the *oriented edges* of the doubled quiver against an
-antisymmetric labelling: `TauCeti.gaugedPreprojectiveRelator_eq_sum_backtracks` rewrites
-`ρ_ε` as the paired contributions of `a` and `a*` for each original arrow `a`, whenever `ε`
-negates under reversal. The `-` sign in `ρ_ε` is exactly the antisymmetry of the labelling.
+The relator is genuinely a sum over the _oriented edges_ of the doubled quiver against an
+antisymmetric labelling: {forward}`TauCeti.gaugedPreprojectiveRelator_eq_sum_backtracks` rewrites
+$`\rho_{\varepsilon}` as the paired contributions of $`a` and $`a^*` for each original arrow $`a`,
+whenever $`\varepsilon` negates under reversal. The $`-` sign in $`\rho_{\varepsilon}` is exactly
+the antisymmetry of the labelling.
 
 ## Main definitions
 
-* `TauCeti.gaugedPreprojectiveRelator`: the gauged relator `ρ_ε`.
-* `TauCeti.gaugedPreprojectiveIdeal`, `TauCeti.gaugedPreprojectiveAlgebra`,
-  `TauCeti.gaugedPreprojectiveMk` and `TauCeti.gaugedPreprojectiveLift`: the quotient it presents,
-  with its quotient map and universal property.
-* `TauCeti.doubledLabelling`: the labelling of the doubled quiver carrying a labelling of `Q` on
-  the arrows of `Q` and `1` on their formal reverses. Rescaling by it is the gauge transformation.
+* {name}`TauCeti.gaugedPreprojectiveRelator`: the gauged relator $`\rho_{\varepsilon}`.
+* {name}`TauCeti.gaugedPreprojectiveIdeal`, {name}`TauCeti.gaugedPreprojectiveAlgebra`,
+  {name}`TauCeti.gaugedPreprojectiveMk` and {name}`TauCeti.gaugedPreprojectiveLift`: the quotient it
+  presents, with its quotient map and universal property.
+* {forward}`TauCeti.doubledLabelling`: the labelling of the doubled quiver carrying a labelling of
+  $`Q` on the arrows of $`Q` and $`1` on their formal reverses. Rescaling by it is the gauge
+  transformation.
 
 ## Main results
 
-* `TauCeti.gaugedPreprojectiveRelator_one`: at the constant labelling `1` the gauged relator is the
-  preprojective relator, so the gauged algebras extend `TauCeti.preprojectiveAlgebra`.
-* `TauCeti.rescale_gaugedPreprojectiveRelator`: rescaling the arrows of `Q` by `u` and fixing their
-  reverses carries `ρ_ε` to `ρ_{uε}`.
-* `TauCeti.gaugedPreprojectiveAlgebraEquiv`: **gauge independence**, two labellings differing by
-  units present isomorphic algebras.
-* `TauCeti.preprojectiveAlgebraEquivGauged`: every unit-valued gauge presents the preprojective
-  algebra itself.
-* `TauCeti.gaugedPreprojectiveRelator_eq_sum_backtracks`: the gauged relator pairs the two
-  oriented-edge backtracks over each original arrow, for antisymmetric `ε`.
+* {name}`TauCeti.gaugedPreprojectiveRelator_one`: at the constant labelling $`1` the gauged relator
+  is the preprojective relator, so the gauged algebras extend {name}`TauCeti.preprojectiveAlgebra`.
+* {forward}`TauCeti.rescale_gaugedPreprojectiveRelator`: rescaling the arrows of $`Q` by $`u` and
+  fixing their reverses carries $`\rho_{\varepsilon}` to $`\rho_{u\varepsilon}`.
+* {forward}`TauCeti.gaugedPreprojectiveAlgebraEquiv`: *gauge independence*, two labellings differing
+  by units present isomorphic algebras.
+* {forward}`TauCeti.preprojectiveAlgebraEquivGauged`: every unit-valued gauge presents the
+  preprojective algebra itself.
+* {forward}`TauCeti.gaugedPreprojectiveRelator_eq_sum_backtracks`: the gauged relator pairs the two
+  oriented-edge backtracks over each original arrow, for antisymmetric $`\varepsilon`.
 
 ## Implementation notes
 
-Reversing the orientation of an arrow of `Q` is here a change of the labelling `ε`, not a change of
-the quiver: the results below establish gauge independence for the labellings of one fixed quiver
-and hence in one fixed doubled path algebra. The reorientation form of orientation independence,
-which compares `Q` with an explicit `Reorient Q σ`, is proved in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Orientation`; it consumes the gauge
-isomorphism below after identifying the two doubled path algebras.
+Reversing the orientation of an arrow of $`Q` is here a change of the labelling $`\varepsilon`, not
+a change of the quiver: the results below establish gauge independence for the labellings of one
+fixed quiver and hence in one fixed doubled path algebra. The reorientation form of orientation
+independence, which compares $`Q` with an explicit
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Orientation")}`TauCeti.Reorient`
+of $`Q` and σ, is proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Orientation`; it consumes the
+gauge isomorphism below after identifying the two doubled path algebras.
 
 ## References
 
@@ -89,10 +96,11 @@ section Relator
 variable (k : Type w) {Q : Type u} [Ring k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **The gauged relator is a sum over the oriented edges of the doubled quiver.** For a labelling
-`ε` which negates under reversal, the right-hand side pairs the two doubled arrows over each arrow
-`a` of `Q`: `a` and its formal reverse `a*` contribute `ε_a (a a*)` and `-ε_a (a* a)`.
-The subtraction in `ρ_ε` is the antisymmetry of `ε`. -/
+/-- *The gauged relator is a sum over the oriented edges of the doubled quiver.* For a labelling
+{lean}`ε` which negates under reversal, the right-hand side pairs the two doubled arrows over each
+arrow $`a` of {lean}`Q`: $`a` and its formal reverse $`a^*` contribute $`\varepsilon_a (a a^*)` and
+$`-\varepsilon_a (a^* a)`. The subtraction in $`\rho_{\varepsilon}` is the antisymmetry of
+{lean}`ε`. -/
 theorem gaugedPreprojectiveRelator_eq_sum_backtracks
     (ε : ∀ ⦃x y : Symmetrify Q⦄, (x ⟶ y) → k)
     (hε : ∀ ⦃i j : Q⦄ (a : i ⟶ j),
@@ -115,9 +123,9 @@ section Labelling
 
 variable [One k]
 
-/-- The **gauge labelling** of the doubled quiver attached to a labelling `u` of the arrows of `Q`:
-it carries `u` on the arrows of `Q` and `1` on their formal reverses. Rescaling by it multiplies
-both backtracks of an arrow `a` by `u a`. -/
+/-- The *gauge labelling* of the doubled quiver attached to a labelling {lean}`u` of the arrows of
+{lean}`Q`: it carries {lean}`u` on the arrows of {lean}`Q` and $`1` on their formal reverses.
+Rescaling by it multiplies both backtracks of an arrow $`a` by $`u(a)`. -/
 def doubledLabelling (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) : ∀ ⦃x y : Symmetrify Q⦄, (x ⟶ y) → k :=
   fun _ _ b => Sum.elim (fun a => u a) (fun _ => 1) b
 
@@ -131,14 +139,14 @@ theorem doubledLabelling_one :
 variable {k}
 
 -- Simplify labels before `Symmetrify.of_map` erases the inclusion and its vertex types.
-/-- The gauge labelling on an arrow of `Q` is the given label. -/
+/-- The gauge labelling on an arrow of {lean}`Q` is the given label. -/
 @[simp↓]
 theorem doubledLabelling_of (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) {i j : Q} (a : i ⟶ j) :
     doubledLabelling k u (Symmetrify.of.map a) = u a := by
   rw [doubledLabelling]
   rfl
 
-/-- The gauge labelling on the formal reverse of an arrow of `Q` is one. -/
+/-- The gauge labelling on the formal reverse of an arrow of {lean}`Q` is one. -/
 @[simp↓]
 theorem doubledLabelling_reverse_of (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) {i j : Q} (a : i ⟶ j) :
     doubledLabelling k u (Quiver.reverse (Symmetrify.of.map a)) = 1 := by
@@ -165,7 +173,8 @@ section RescaleBacktracks
 
 variable [CommSemiring k] [Finite Q]
 
-/-- Rescaling by a gauge labelling multiplies the head backtrack of `a` by the label of `a`. -/
+/-- Rescaling by a gauge labelling multiplies the head backtrack of {lean}`a` by the label of
+{lean}`a`. -/
 @[simp]
 theorem rescale_doubledLabelling_headBacktrackElem (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) {i j : Q}
     (a : i ⟶ j) :
@@ -174,7 +183,8 @@ theorem rescale_doubledLabelling_headBacktrackElem (u : ∀ ⦃i j : Q⦄, (i �
   simp only [map_mul, rescale_ofArrow, doubledLabelling_of, doubledLabelling_reverse_of,
     smul_mul_smul, mul_one]
 
-/-- Rescaling by a gauge labelling multiplies the tail backtrack of `a` by the label of `a`. -/
+/-- Rescaling by a gauge labelling multiplies the tail backtrack of {lean}`a` by the label of
+{lean}`a`. -/
 @[simp]
 theorem rescale_doubledLabelling_tailBacktrackElem (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) {i j : Q}
     (a : i ⟶ j) :
@@ -189,8 +199,9 @@ section RescaleRelator
 
 variable [CommRing k]
 
-/-- **The gauge transformation acts on the gauged relators**: rescaling the arrows of `Q` by `u`
-and fixing their formal reverses carries `ρ_ε` to `ρ_{uε}`. -/
+/-- *The gauge transformation acts on the gauged relators*: rescaling the arrows of {lean}`Q` by
+{lean}`u` and fixing their formal reverses carries $`\rho_{\varepsilon}` to $`\rho_{u\varepsilon}`.
+-/
 theorem rescale_gaugedPreprojectiveRelator [Fintype Q] [∀ i j : Q, Fintype (i ⟶ j)]
     (u ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k) :
     rescale (doubledLabelling k u) (gaugedPreprojectiveRelator k ε)
@@ -233,14 +244,14 @@ section Independence
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **Gauge independence of the preprojective algebra.** Two labellings of the arrows of `Q` which
-differ by a labelling `u` by units present isomorphic algebras: the isomorphism is the arrow
-rescaling by `u`, which fixes every vertex idempotent and multiplies each arrow of `Q` by `u`,
-leaving its formal reverse alone. Taking `u` to be `-1` on one arrow and `1` on the others flips
-the sign with which that arrow enters the relator, which is what reversing its orientation
-produces once the two doubled quivers are identified; that identification is not carried out here,
-so this is a statement about two labellings of the one quiver `Q`, not about two quivers. See the
-implementation notes. -/
+/-- *Gauge independence of the preprojective algebra.* Two labellings of the arrows of {lean}`Q`
+which differ by a labelling {lean}`u` by units present isomorphic algebras: the isomorphism is the
+arrow rescaling by {lean}`u`, which fixes every vertex idempotent and multiplies each arrow of
+{lean}`Q` by {lean}`u`, leaving its formal reverse alone. Taking {lean}`u` to be $`-1` on one arrow
+and $`1` on the others flips the sign with which that arrow enters the relator, which is what
+reversing its orientation produces once the two doubled quivers are identified; that identification
+is not carried out here, so this is a statement about two labellings of the one quiver {lean}`Q`,
+not about two quivers. See the implementation notes. -/
 noncomputable def gaugedPreprojectiveAlgebraEquiv (ε ε' : ∀ ⦃i j : Q⦄, (i ⟶ j) → k)
     (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → kˣ)
     (h : ∀ ⦃i j : Q⦄ (a : i ⟶ j), ε' a = ((u a : kˣ) : k) * ε a) :
@@ -271,7 +282,7 @@ noncomputable def gaugedPreprojectiveAlgebraEquiv (ε ε' : ∀ ⦃i j : Q⦄, (
       simp only [AlgHom.comp_apply, gaugedPreprojectiveLift_gaugedPreprojectiveMk, AlgHom.id_apply,
         rescale_doubledLabelling_rescale_doubledLabelling k _ _ (fun _ _ a => Units.inv_mul (u a))])
 
-/-- **The gauge isomorphism is the arrow rescaling**: on an arbitrary quotient representative,
+/-- *The gauge isomorphism is the arrow rescaling*: on an arbitrary quotient representative,
 it applies the path-algebra rescaling and then the target quotient map. -/
 @[simp]
 theorem gaugedPreprojectiveAlgebraEquiv_gaugedPreprojectiveMk (ε ε' : ∀ ⦃i j : Q⦄, (i ⟶ j) → k)
@@ -299,7 +310,7 @@ theorem gaugedPreprojectiveAlgebraEquiv_symm_gaugedPreprojectiveMk
     rescale_doubledLabelling_rescale_doubledLabelling k _ _
       (fun _ _ a => Units.mul_inv (u a))]
 
-/-- The canonical identification of the original presentation with the constant gauge `1`. -/
+/-- The canonical identification of the original presentation with the constant gauge $`1`. -/
 noncomputable def preprojectiveAlgebraEquivGaugedOne :
     preprojectiveAlgebra k Q ≃ₐ[k]
       gaugedPreprojectiveAlgebra (Q := Q) k (fun _ _ _ => 1) :=
@@ -324,8 +335,8 @@ theorem preprojectiveAlgebraEquivGaugedOne_symm_gaugedPreprojectiveMk
         (gaugedPreprojectiveMk k (fun _ _ _ => 1) x) = preprojectiveMk k Q x := by
   rw [AlgEquiv.symm_apply_eq, preprojectiveAlgebraEquivGaugedOne_preprojectiveMk]
 
-/-- **Every unit-valued gauge presents the preprojective algebra.** In particular a labelling of
-the arrows of `Q` by signs presents `Π_k(Q)` for every choice of signs. -/
+/-- *Every unit-valued gauge presents the preprojective algebra.* In particular a labelling of
+the arrows of {lean}`Q` by signs presents $`\Pi_k(Q)` for every choice of signs. -/
 noncomputable def preprojectiveAlgebraEquivGauged (ε : ∀ ⦃i j : Q⦄, (i ⟶ j) → k)
     (u : ∀ ⦃i j : Q⦄, (i ⟶ j) → kˣ) (h : ∀ ⦃i j : Q⦄ (a : i ⟶ j), ε a = ((u a : kˣ) : k)) :
     preprojectiveAlgebra k Q ≃ₐ[k] gaugedPreprojectiveAlgebra k ε :=

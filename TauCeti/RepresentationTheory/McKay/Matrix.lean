@@ -14,67 +14,75 @@ import TauCeti.RepresentationTheory.RankTwo
 import TauCeti.RepresentationTheory.CharacterTable.TensorGeneration
 import TauCeti.RepresentationTheory.Irreducible.Dual
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The McKay matrix of a representation
 
-Let `G` be a finite group, `k` an algebraically closed field in which `|G|` is invertible, and
-`Zᵢ = TauCeti.irreducibleRepresentation k i` the irreducible representations indexed by the rows
-`i` of the character table, of degrees `δᵢ = TauCeti.characterDegree k i`. The **McKay matrix** of a
-representation `V` has as `(i, j)` entry the multiplicity of `Zⱼ` in `V ⊗ Zᵢ`,
+Let $`G` be a finite group, $`k` an algebraically closed field in which $`|G|` is invertible, and
+$`Z_i = \operatorname{irreducibleRepresentation}(k, i)` the irreducible representations indexed by
+the rows $`i` of the character table, of degrees $`\delta_i = ` {name}`TauCeti.characterDegree`
+applied to $`k` and $`i`. The *McKay matrix* of a representation $`V` has as $`(i, j)` entry the
+multiplicity of $`Z_j` in $`V \otimes Z_i`,
 
-`Mᵢⱼ = dim Hom_G(Zⱼ, V ⊗ Zᵢ)` (`Representation.mcKayMatrix`),
+$`M_{ij} = \dim \operatorname{Hom}_G(Z_j, V \otimes Z_i)` ({forward}`Representation.mcKayMatrix`),
 
-so the source vertex `i` comes first and the target vertex `j` second. It is the adjacency matrix
-of the McKay graph of `V`, whose vertices are the irreducible representations.
+so the source vertex $`i` comes first and the target vertex $`j` second. It is the adjacency matrix
+of the McKay graph of $`V`, whose vertices are the irreducible representations.
 
-Comparing dimensions in `V ⊗ Zᵢ` gives `M δ = d δ` for the positive vector `δ` of degrees and
-`d = dim V`. In characteristic zero the character of `V` determines `M`, the transpose of `M` is
-the McKay matrix of the dual of `V`, and so `M` is symmetric when the character of `V` is invariant
-under inversion; then `d • 1 - M` is positive semidefinite. This applies to a two-dimensional
-representation of determinant one, as the defining representation of a finite subgroup of `SL₂`,
-for which `d = 2`. The McKay matrix describes tensoring with `V` on multiplicity vectors: the
-multiplicities of `V ⊗ W` are the row vector of multiplicities of `W` times `M`, and hence the
-`(i, j)` entry of `M ^ n` is the multiplicity of `Zⱼ` in `V^⊗n ⊗ Zᵢ`.
+Comparing dimensions in $`V \otimes Z_i` gives $`M \delta = d \delta` for the positive vector
+$`\delta` of degrees and $`d = \dim V`. In characteristic zero the character of $`V` determines
+$`M`, the transpose of $`M` is the McKay matrix of the dual of $`V`, and so $`M` is symmetric when
+the character of $`V` is invariant under inversion; then $`d \cdot 1 - M` is positive semidefinite.
+This applies to a two-dimensional representation of determinant one, as the defining representation
+of a finite subgroup of $`\operatorname{SL}_2`, for which $`d = 2`. The McKay matrix describes
+tensoring with $`V` on multiplicity vectors: the multiplicities of $`V \otimes W` are the row vector
+of multiplicities of $`W` times $`M`, and hence the $`(i, j)` entry of $`M^n` is the multiplicity of
+$`Z_j` in $`V^{\otimes n} \otimes Z_i`.
 
-Over `ℂ`, if `V` is faithful, the Burnside–Brauer theorem makes every irreducible representation
-occur in a tensor power of `V`, so the McKay graph is strongly connected and the kernel of
-`d • 1 - M` is the line spanned by `δ`.
+Over $`\mathbb{C}`, if $`V` is faithful, the Burnside–Brauer theorem makes every irreducible
+representation occur in a tensor power of $`V`, so the McKay graph is strongly connected and the
+kernel of $`d \cdot 1 - M` is the line spanned by $`\delta`.
 
 ## Main definitions
 
-* `Representation.mcKayMatrix`: the McKay matrix of a representation.
+* {forward}`Representation.mcKayMatrix`: the McKay matrix of a representation.
 
 ## Main results
 
-* `FDRep.mcKayMatrix_ρ_eq_finrank_hom`: in `FDRep`, `Mᵢⱼ = dim Hom(Zⱼ, V ⊗ Zᵢ)`.
-* `Representation.mcKayMatrix_mulVec_characterDegree`: `M δ = (dim V) δ`, and
-  `Representation.mcKayMatrix_map_natCast_mulVec_characterDegree` for the entries cast to a
+* {forward}`FDRep.mcKayMatrix_ρ_eq_finrank_hom`: in {name}`FDRep`,
+  $`M_{ij} = \dim \operatorname{Hom}(Z_j, V \otimes Z_i)`.
+* {forward}`Representation.mcKayMatrix_mulVec_characterDegree`: $`M \delta = (\dim V) \delta`, and
+  {forward}`Representation.mcKayMatrix_map_natCast_mulVec_characterDegree` for the entries cast to a
   semiring.
-* `Representation.natCast_mcKayMatrix_apply`: `Mᵢⱼ = |G|⁻¹ ∑_g χ_V(g) χᵢ(g) χⱼ(g⁻¹)` in `k`.
-* `Representation.mcKayMatrix_eq_of_character_eq`, `Representation.transpose_mcKayMatrix`,
-  `Representation.isSymm_mcKayMatrix`: in characteristic zero `M` depends only on the character,
-  `Mᵀ` is the McKay matrix of the dual, and `M` is symmetric for a character invariant under
-  inversion; `Representation.isSymm_mcKayMatrix_of_finrank_eq_two` covers two-dimensional
+* {forward}`Representation.natCast_mcKayMatrix_apply`:
+  $`M_{ij} = |G|^{-1} \sum_g \chi_V(g) \chi_i(g) \chi_j(g^{-1})` in $`k`.
+* {forward}`Representation.mcKayMatrix_eq_of_character_eq`,
+  {forward}`Representation.transpose_mcKayMatrix`, {forward}`Representation.isSymm_mcKayMatrix`: in
+  characteristic zero $`M` depends only on the character, $`M^T` is the McKay matrix of the dual,
+  and $`M` is symmetric for a character invariant under inversion;
+  {forward}`Representation.isSymm_mcKayMatrix_of_finrank_eq_two` covers two-dimensional
   representations of determinant one.
-* `Representation.posSemidef_finrank_smul_one_sub_mcKayMatrix`: for such a character,
-  `(dim V) • 1 - M` is positive semidefinite.
-* `Representation.intrinsicMultiplicity_tprod` and
-  `Representation.intrinsicMultiplicity_tprod_tensorPower`: tensoring with `V` and with `V^⊗n`
-  multiplies multiplicity vectors by `M` and by `M ^ n`; `Representation.mcKayMatrix_pow_apply`
-  reads off the entries of `M ^ n`.
-* `FDRep.reflTransGen_mcKayMatrix_ρ_ne_zero`: the McKay graph of a faithful complex
+* {forward}`Representation.posSemidef_finrank_smul_one_sub_mcKayMatrix`: for such a character,
+  $`(\dim V) \cdot 1 - M` is positive semidefinite.
+* {forward}`Representation.intrinsicMultiplicity_tprod` and
+  {forward}`Representation.intrinsicMultiplicity_tprod_tensorPower`: tensoring with $`V` and with
+  $`V^{\otimes n}` multiplies multiplicity vectors by $`M` and by $`M^n`;
+  {forward}`Representation.mcKayMatrix_pow_apply` reads off the entries of $`M^n`.
+* {forward}`FDRep.reflTransGen_mcKayMatrix_ρ_ne_zero`: the McKay graph of a faithful complex
   representation is strongly connected.
-* `FDRep.finrank_smul_one_sub_mcKayMatrix_mulVec_eq_zero_iff`: for a faithful complex
-  representation, the kernel of `(dim V) • 1 - M` is the line spanned by `δ`.
+* {forward}`FDRep.finrank_smul_one_sub_mcKayMatrix_mulVec_eq_zero_iff`: for a faithful complex
+  representation, the kernel of $`(\dim V) \cdot 1 - M` is the line spanned by $`\delta`.
 
 ## References
 
-* J. McKay, *Graphs, singularities, and finite groups*, Proc. Sympos. Pure Math. 37 (1980),
+* J. McKay, _Graphs, singularities, and finite groups_, Proc. Sympos. Pure Math. 37 (1980),
   183–186, Propositions 1–2.
-* R. Steinberg, *Finite subgroups of `SU₂`, Dynkin diagrams and affine Coxeter elements*,
-  Pacific J. Math. 118 (1985), 587–598, §1 (1)–(5).
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 4.3 (Burnside–Brauer).
+* R. Steinberg, _Finite subgroups of $`\operatorname{SU}_2`, Dynkin diagrams and affine Coxeter
+  elements_, Pacific J. Math. 118 (1985), 587–598, §1 (1)–(5).
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 4.3 (Burnside–Brauer).
 -/
 
 public section
@@ -89,22 +97,24 @@ variable {k : Type u} {G : Type v} [Field k] [IsAlgClosed k] [Group G]
   [Invertible (Nat.card G : k)]
 variable {V : Type w} [AddCommGroup V] [Module k V] (ρ : Representation k G V)
 
-/-- **The McKay matrix** of a representation `ρ`: its `(i, j)` entry is the multiplicity
-`dim Hom_G(Zⱼ, ρ ⊗ Zᵢ)` of the `j`-th irreducible representation `Zⱼ` in the tensor product of `ρ`
-with the `i`-th one `Zᵢ`, both taken from the rows of the character table. The source vertex `i`
-is the row index and the target vertex `j` the column index. -/
+/-- *The McKay matrix* of a representation {lean}`ρ`: its $`(i, j)` entry is the multiplicity
+$`\dim \operatorname{Hom}_G(Z_j, \rho \otimes Z_i)` of the $`j`-th irreducible representation $`Z_j`
+in the tensor product of {lean}`ρ` with the $`i`-th one $`Z_i`, both taken from the rows of the
+character table. The source vertex $`i` is the row index and the target vertex $`j` the column
+index. -/
 noncomputable def mcKayMatrix :
     Matrix (Fin (Nat.card (ConjClasses G))) (Fin (Nat.card (ConjClasses G))) ℕ :=
   Matrix.of fun i j ↦ (ρ.tprod (irreducibleRepresentation k i)).intrinsicMultiplicity j
 
-/-- The `(i, j)` entry of the McKay matrix is the multiplicity of `Zⱼ` in `ρ ⊗ Zᵢ`. -/
+/-- The $`(i, j)` entry of the McKay matrix is the multiplicity of $`Z_j` in $`\rho \otimes Z_i`. -/
 @[simp]
 theorem mcKayMatrix_apply (i j : Fin (Nat.card (ConjClasses G))) :
     ρ.mcKayMatrix i j = (ρ.tprod (irreducibleRepresentation k i)).intrinsicMultiplicity j :=
   (rfl)
 
-/-- **The degree vector is an eigenvector of the McKay matrix**: `M δ = (dim ρ) δ` for the vector
-`δ` of degrees of the irreducible representations, as `ρ ⊗ Zᵢ` has dimension `dim ρ · δᵢ`. -/
+/-- *The degree vector is an eigenvector of the McKay matrix*: $`M \delta = (\dim \rho) \delta` for
+the vector $`\delta` of degrees of the irreducible representations, as $`\rho \otimes Z_i` has
+dimension $`\dim \rho \cdot \delta_i`. -/
 theorem mcKayMatrix_mulVec_characterDegree [FiniteDimensional k V] :
     ρ.mcKayMatrix *ᵥ characterDegree k = finrank k V • characterDegree (G := G) k := by
   funext i
@@ -113,8 +123,9 @@ theorem mcKayMatrix_mulVec_characterDegree [FiniteDimensional k V] :
   rw [finrank_tensorProduct, finrank_fin_fun] at h
   simpa [mulVec, dotProduct] using h.symm
 
-/-- **The degree vector is an eigenvector of the cast McKay matrix**: over any semiring `K`, the
-McKay matrix with entries cast to `K` sends the degree vector `δ` to `(dim ρ) • δ`. -/
+/-- *The degree vector is an eigenvector of the cast McKay matrix*: over any semiring {lean}`K`, the
+McKay matrix with entries cast to {lean}`K` sends the degree vector $`\delta` to
+$`(\dim \rho) \cdot \delta`. -/
 theorem mcKayMatrix_map_natCast_mulVec_characterDegree [FiniteDimensional k V]
     {K : Type*} [NonAssocSemiring K] :
     ρ.mcKayMatrix.map (Nat.cast : ℕ → K) *ᵥ (fun i ↦ (characterDegree k i : K)) =
@@ -124,8 +135,9 @@ theorem mcKayMatrix_map_natCast_mulVec_characterDegree [FiniteDimensional k V]
   rw [ρ.mcKayMatrix_mulVec_characterDegree] at h
   simpa [Function.comp_def] using h.symm
 
-/-- **The McKay matrix in terms of characters**: in `k`,
-`Mᵢⱼ = |G|⁻¹ ∑_g χ_ρ(g) χᵢ(g) χⱼ(g⁻¹)`, the character pairing of `χ_ρ χᵢ` with `χⱼ`. -/
+/-- *The McKay matrix in terms of characters*: in {lean}`k`,
+$`M_{ij} = |G|^{-1} \sum_g \chi_{\rho}(g) \chi_i(g) \chi_j(g^{-1})`, the character pairing of
+$`\chi_{\rho} \chi_i` with $`\chi_j`. -/
 theorem natCast_mcKayMatrix_apply [Fintype G] [FiniteDimensional k V]
     (i j : Fin (Nat.card (ConjClasses G))) :
     (ρ.mcKayMatrix i j : k) = (Nat.card G : k)⁻¹ *
@@ -140,7 +152,7 @@ section CharZero
 variable [CharZero k] [FiniteDimensional k V]
 
 variable {ρ} in
-/-- **The McKay matrix depends only on the character**: in characteristic zero, representations
+/-- *The McKay matrix depends only on the character*: in characteristic zero, representations
 with the same character, for instance equivalent ones, have the same McKay matrix. -/
 theorem mcKayMatrix_eq_of_character_eq {W : Type w'} [AddCommGroup W] [Module k W]
     [FiniteDimensional k W] {σ : Representation k G W} (h : ρ.character = σ.character) :
@@ -151,8 +163,9 @@ theorem mcKayMatrix_eq_of_character_eq {W : Type w'} [AddCommGroup W] [Module k 
   exact Nat.cast_injective (R := k)
     (by rw [natCast_mcKayMatrix_apply, natCast_mcKayMatrix_apply, h])
 
-/-- **The transpose of the McKay matrix is the McKay matrix of the dual**: in characteristic
-zero, `Mᵢⱼ(ρ) = Mⱼᵢ(ρ*)`, by the substitution `g ↦ g⁻¹` in the character formula. -/
+/-- *The transpose of the McKay matrix is the McKay matrix of the dual*: in characteristic zero,
+$`M_{ij}(\rho) = M_{ji}(\rho^*)`, by the substitution $`g \mapsto g^{-1}` in the character formula.
+-/
 theorem transpose_mcKayMatrix : ρ.mcKayMatrixᵀ = ρ.dual.mcKayMatrix := by
   have := finite_of_natCast_card_ne_zero (Invertible.ne_zero (Nat.card G : k))
   let := Fintype.ofFinite G
@@ -164,16 +177,17 @@ theorem transpose_mcKayMatrix : ρ.mcKayMatrixᵀ = ρ.dual.mcKayMatrix := by
   simp only [Equiv.inv_apply, inv_inv, char_dual]
   ring
 
-/-- **The McKay matrix of a self-dual character is symmetric**: in characteristic zero, if the
-character of `ρ` is invariant under inversion, as it is for a real or a self-dual representation,
-then `Mᵢⱼ = Mⱼᵢ`. -/
+/-- *The McKay matrix of a self-dual character is symmetric*: in characteristic zero, if the
+character of {lean}`ρ` is invariant under inversion, as it is for a real or a self-dual
+representation, then $`M_{ij} = M_{ji}`. -/
 theorem isSymm_mcKayMatrix (h : ∀ g, ρ.character g⁻¹ = ρ.character g) :
     ρ.mcKayMatrix.IsSymm := by
   rw [IsSymm, transpose_mcKayMatrix]
   exact mcKayMatrix_eq_of_character_eq (funext fun g ↦ by rw [char_dual, h])
 
-/-- **Tensoring with `ρ` multiplies multiplicity vectors by the McKay matrix**: in characteristic
-zero, the multiplicity of `Zⱼ` in `ρ ⊗ σ` is `∑ₗ m_σ(l) Mₗⱼ`. -/
+/-- *Tensoring with {lean}`ρ` multiplies multiplicity vectors by the McKay matrix*: in
+characteristic zero, the multiplicity of $`Z_j` in $`\rho \otimes \sigma` is
+$`\sum_l m_\sigma(l) M_{lj}`. -/
 theorem intrinsicMultiplicity_tprod {W : Type w'} [AddCommGroup W] [Module k W]
     [FiniteDimensional k W] (σ : Representation k G W) :
     (ρ.tprod σ).intrinsicMultiplicity = σ.intrinsicMultiplicity ᵥ* ρ.mcKayMatrix := by
@@ -191,8 +205,9 @@ theorem intrinsicMultiplicity_tprod {W : Type w'} [AddCommGroup W] [Module k W]
   refine Finset.sum_congr rfl fun l _ ↦ Finset.sum_congr rfl fun g _ ↦ ?_
   ring
 
-/-- **Tensoring with `ρ^⊗n` multiplies multiplicity vectors by `M ^ n`**: in characteristic zero,
-the multiplicity of `Zⱼ` in `ρ^⊗n ⊗ σ` is `∑ₗ m_σ(l) (M ^ n)ₗⱼ`, including for `n = 0`. -/
+/-- *Tensoring with {lean}`ρ.tensorPower n` multiplies multiplicity vectors by $`M^n`*: in
+characteristic zero, the multiplicity of $`Z_j` in {lean}`(ρ.tensorPower n).tprod σ` is
+$`\sum_l m_\sigma(l) (M^n)_{lj}`, including for $`n = 0`. -/
 theorem intrinsicMultiplicity_tprod_tensorPower {W : Type w'} [AddCommGroup W] [Module k W]
     [FiniteDimensional k W] (σ : Representation k G W) (n : ℕ) :
     ((ρ.tensorPower n).tprod σ).intrinsicMultiplicity =
@@ -209,8 +224,8 @@ theorem intrinsicMultiplicity_tprod_tensorPower {W : Type w'} [AddCommGroup W] [
     simp only [char_tensor, Pi.mul_apply, char_tensorPower, pow_succ]
     ring
 
-/-- **The powers of the McKay matrix**: in characteristic zero, the `(i, j)` entry of `M ^ n` is
-the multiplicity of `Zⱼ` in `ρ^⊗n ⊗ Zᵢ`. -/
+/-- *The powers of the McKay matrix*: in characteristic zero, the $`(i, j)` entry of $`M^n` is
+the multiplicity of $`Z_j` in $`\rho^{\otimes n} \otimes Z_i`. -/
 theorem mcKayMatrix_pow_apply (n : ℕ) (i j : Fin (Nat.card (ConjClasses G))) :
     (ρ.mcKayMatrix ^ n) i j =
       ((ρ.tensorPower n).tprod (irreducibleRepresentation k i)).intrinsicMultiplicity j := by
@@ -221,9 +236,9 @@ theorem mcKayMatrix_pow_apply (n : ℕ) (i j : Fin (Nat.card (ConjClasses G))) :
     rw [intrinsicMultiplicity_irreducibleRepresentation, Pi.single_apply]
   rw [hZ, single_one_vecMul, row_apply]
 
-/-- **The trivial rows of the powers of the McKay matrix**: in characteristic zero, at an index
-`i` of the trivial character, the `(i, j)` entry of `M ^ n` is the multiplicity of `Zⱼ` in
-`ρ^⊗n`. -/
+/-- *The trivial rows of the powers of the McKay matrix*: in characteristic zero, at an index
+{lean}`i` of the trivial character, the $`(i, j)` entry of $`M^n` is the multiplicity of $`Z_j` in
+{lean}`ρ.tensorPower n`. -/
 theorem mcKayMatrix_pow_apply_of_irreducibleCharacter_eq_one (n : ℕ)
     {i : Fin (Nat.card (ConjClasses G))} (hi : irreducibleCharacter k i = fun _ ↦ 1)
     (j : Fin (Nat.card (ConjClasses G))) :
@@ -233,10 +248,11 @@ theorem mcKayMatrix_pow_apply_of_irreducibleCharacter_eq_one (n : ℕ)
   ext g
   simp [char_tensor, hi]
 
-/-- **The McKay form is positive semidefinite**: in characteristic zero, if the character of `ρ`
-is invariant under inversion, then `(dim ρ) • 1 - M` is positive semidefinite over every linearly
-ordered commutative ring with trivial star, such as `ℤ` or `ℝ`. Here `M` is symmetric with
-nonnegative entries and has the positive eigenvector `δ` with eigenvalue `dim ρ`. -/
+/-- *The McKay form is positive semidefinite*: in characteristic zero, if the character of {lean}`ρ`
+is invariant under inversion, then $`(\dim \rho) \cdot 1 - M` is positive semidefinite over every
+linearly ordered commutative ring with trivial star, such as $`\mathbb{Z}` or $`\mathbb{R}`. Here
+$`M` is symmetric with nonnegative entries and has the positive eigenvector $`\delta` with
+eigenvalue $`\dim \rho`. -/
 theorem posSemidef_finrank_smul_one_sub_mcKayMatrix {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] [StarRing K] [TrivialStar K]
     (h : ∀ g, ρ.character g⁻¹ = ρ.character g) :
@@ -253,7 +269,7 @@ section FinrankTwo
 
 variable [CharZero k]
 
-/-- **The McKay matrix of a two-dimensional representation of determinant one is symmetric.** -/
+/-- *The McKay matrix of a two-dimensional representation of determinant one is symmetric.* -/
 theorem isSymm_mcKayMatrix_of_finrank_eq_two (hV : finrank k V = 2)
     (hdet : ∀ g, LinearMap.det (ρ g) = 1) : ρ.mcKayMatrix.IsSymm :=
   have : FiniteDimensional k V := Module.finite_of_finrank_eq_succ hV
@@ -270,8 +286,8 @@ open Representation
 variable {k : Type u} {G : Type v} [Field k] [IsAlgClosed k] [Group G]
   [Invertible (Nat.card G : k)]
 
-/-- **The McKay matrix in `FDRep`**: for `V : FDRep k G`, the `(i, j)` entry of the McKay matrix
-is the dimension of the space of morphisms `Zⱼ ⟶ V ⊗ Zᵢ`. -/
+/-- *The McKay matrix in {name}`FDRep`*: for {lean}`V : FDRep k G`, the $`(i, j)` entry of the McKay
+matrix is the dimension of the space of morphisms $`Z_j \longrightarrow V \otimes Z_i`. -/
 theorem mcKayMatrix_ρ_eq_finrank_hom (V : FDRep k G) (i j : Fin (Nat.card (ConjClasses G))) :
     mcKayMatrix V.ρ i j = finrank k (FDRep.of (irreducibleRepresentation k j) ⟶
       V ⊗ FDRep.of (irreducibleRepresentation k i)) := by
@@ -282,7 +298,8 @@ theorem mcKayMatrix_ρ_eq_finrank_hom (V : FDRep k G) (i j : Fin (Nat.card (Conj
 variable [Invertible (Nat.card G : ℂ)]
 
 /-- The trivial row of the powers of the McKay matrix of a faithful complex representation is
-positive somewhere in every column: by Burnside–Brauer every `Zⱼ` occurs in some `V^⊗n`. -/
+positive somewhere in every column: by Burnside–Brauer every $`Z_j` occurs in some $`V^{\otimes n}`.
+-/
 private theorem exists_mcKayMatrix_pow_pos (V : FDRep ℂ G) (hV : Function.Injective V.ρ)
     {i₀ : Fin (Nat.card (ConjClasses G))} (hi₀ : irreducibleCharacter ℂ i₀ = fun _ ↦ 1)
     (j : Fin (Nat.card (ConjClasses G))) : ∃ n, 0 < (mcKayMatrix V.ρ ^ n) i₀ j := by
@@ -294,10 +311,10 @@ private theorem exists_mcKayMatrix_pow_pos (V : FDRep ℂ G) (hV : Function.Inje
   rw [of_ρ'] at h
   exact ⟨n, by rwa [mcKayMatrix_pow_apply_of_irreducibleCharacter_eq_one _ _ hi₀, h]⟩
 
-/-- **The McKay graph of a faithful complex representation is strongly connected**: every index
-`j` is reachable from every index `i` along the nonzero entries of the McKay matrix. The input is
-the Burnside–Brauer theorem, by which every irreducible representation occurs in a tensor power
-of a faithful one. -/
+/-- *The McKay graph of a faithful complex representation is strongly connected*: every index
+{lean}`j` is reachable from every index {lean}`i` along the nonzero entries of the McKay matrix. The
+input is the Burnside–Brauer theorem, by which every irreducible representation occurs in a tensor
+power of a faithful one. -/
 theorem reflTransGen_mcKayMatrix_ρ_ne_zero (V : FDRep ℂ G) (hV : Function.Injective V.ρ)
     (i j : Fin (Nat.card (ConjClasses G))) :
     Relation.ReflTransGen (fun a b ↦ mcKayMatrix V.ρ a b ≠ 0) i j := by
@@ -322,9 +339,9 @@ theorem reflTransGen_mcKayMatrix_ρ_ne_zero (V : FDRep ℂ G) (hV : Function.Inj
   exact (reflTransGen_of_pow_apply_ne_zero (n := m) (by rw [hpow]; exact hm.ne')).trans
     (reflTransGen_of_pow_apply_ne_zero hn.ne')
 
-/-- **The kernel of the McKay form**: for a faithful complex representation `V` of dimension `d`,
-a vector `x` over a linearly ordered field lies in the kernel of `d • 1 - M` exactly when it is a
-multiple of the degree vector `δ`. -/
+/-- *The kernel of the McKay form*: for a faithful complex representation {lean}`V` of dimension
+$`d`, a vector {lean}`x` over a linearly ordered field lies in the kernel of $`d \cdot 1 - M`
+exactly when it is a multiple of the degree vector $`\delta`. -/
 theorem finrank_smul_one_sub_mcKayMatrix_mulVec_eq_zero_iff {K : Type*} [Field K]
     [LinearOrder K] [IsStrictOrderedRing K] (V : FDRep ℂ G) (hV : Function.Injective V.ρ)
     (x : Fin (Nat.card (ConjClasses G)) → K) :

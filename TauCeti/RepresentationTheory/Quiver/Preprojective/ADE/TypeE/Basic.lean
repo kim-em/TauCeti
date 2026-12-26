@@ -15,84 +15,87 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Isomorphism
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ADE.Preprojective
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The preprojective algebras of `E₆`, `E₇`, and `E₈` are finite-dimensional
+# The preprojective algebras of $`E_6`, $`E_7`, and $`E_8` are finite-dimensional
 
-In the Bourbaki labelling of `Eₙ` (`n ≥ 4`, Mathlib's `CartanMatrix.E n`), the node `3` is the
-branch node, and three arms leave it: the leaf `1`; the arm `2, 0`; and the long arm
-`4, 5, …, n - 1`. Read each arm as a ladder whose rung `0` is the branch node, so that its rung
-`r` is the node at distance `r` from the branch node. In the signless algebra
-`TauCeti.signlessPreprojectiveAlgebra` of the doubled graph, the relation at each node of an arm
-says that the two backtracks there cancel: these are the ladder relations of
-`TauCeti.Algebra.Ring.LadderValley` at every rung except the bottom one. Write
+In the Bourbaki labelling of $`E_n` ($`n \ge 4`, Mathlib's {forward_lean}`CartanMatrix.E n`), the
+node $`3` is the branch node, and three arms leave it: the leaf $`1`; the arm $`2, 0`; and the long
+arm $`4, 5, \ldots, n - 1`. Read each arm as a ladder whose rung $`0` is the branch node, so that
+its rung $`r` is the node at distance $`r` from the branch node. In the signless algebra
+{name}`TauCeti.signlessPreprojectiveAlgebra` of the doubled graph, the relation at each node of an
+arm says that the two backtracks there cancel: these are the ladder relations of
+{module}`TauCeti.Algebra.Ring.LadderValley` at every rung except the bottom one. Write
 
-* `x`, `y` and `z` for the backtracks from the branch node into the leaf, into the arm `2, 0` and
-  into the long arm.
+* $`x`, $`y` and $`z` for the backtracks from the branch node into the leaf, into the arm $`2, 0`
+  and into the long arm.
 
-A ladder with `N` rungs above the bottom one has nilpotent bottom turn
-(`TauCeti.pow_d_mul_u_eq_zero`), so `x ^ 2 = 0`, `y ^ 3 = 0` and `z ^ (n - 3) = 0`, and the
-relation at the branch node is `x + y + z = 0`.
+A ladder with $`N` rungs above the bottom one has nilpotent bottom turn
+({name}`TauCeti.pow_d_mul_u_eq_zero`), so $`x^2 = 0`, $`y^3 = 0` and $`z^{n - 3} = 0`, and the
+relation at the branch node is $`x + y + z = 0`.
 
-A path is rewritten, one arrow at a time, into one of two normal forms: a valley word on one
-arm which does not reach the branch node; or a word of the shape
-`(climb out of the branch node) · w · (path into the branch node)`, where `w` is a product of
-backtracks at the branch node, and so lies in a power of the span of `x` and `y`. Every
-backtrack added to `w` adds two to the length of the path, while the outer paths have length less
-than `n`. Hence if the `M`-th power of the span of `x` and `y` vanishes, every path of length at
-least `2 n + 2 M` vanishes.
+A path is rewritten, one arrow at a time, into one of two normal forms: a valley word on one arm
+which does not reach the branch node; or a word of the shape
+$`(\text{climb out of the branch node}) \cdot w \cdot (\text{path into the branch node})`, where
+$`w` is a product of backtracks at the branch node, and so lies in a power of the span of $`x` and
+$`y`. Every backtrack added to $`w` adds two to the length of the path, while the outer paths have
+length less than $`n`. Hence if the $`M`-th power of the span of $`x` and $`y` vanishes, every path
+of length at least $`2 n + 2 M` vanishes.
 
-For `E₆` the long arm has two nodes, so `(x + y) ^ 3 = (-z) ^ 3 = 0`, and every product of six
-factors from `{x, y}` vanishes (`TauCeti.span_pair_pow_six_eq_bot`). Hence **every path of
-length at least `24` vanishes** in the signless algebra of `E₆`. The bound `24` is not sharp; the
-sharp bound `h - 1 = 11`, for the Coxeter number `h = 12` of `E₆`, is not proved here.
+For $`E_6` the long arm has two nodes, so $`(x + y)^3 = (-z)^3 = 0`, and every product of six
+factors from $`\{x, y\}` vanishes ({name}`TauCeti.span_pair_pow_six_eq_bot`). Hence *every path of
+length at least $`24` vanishes* in the signless algebra of $`E_6`. The bound $`24` is not sharp; the
+sharp bound $`h - 1 = 11`, for the Coxeter number $`h = 12` of $`E_6`, is not proved here.
 
-For `E₈` the long arm has four nodes, so `(x + y) ^ 5 = (-z) ^ 5 = 0`, and every product of
-fifteen factors from `{x, y}` vanishes (`TauCeti.span_pair_pow_fifteen_eq_bot`). Hence **every
-path of length at least `46` vanishes** in the signless algebra of `E₈`. Again the bound is not
-sharp: the sharp bound is `h - 1 = 29`, for the Coxeter number `h = 30` of `E₈`. The `E₈`
-results are stated for the named Bourbaki-labelled graph `TauCeti.zigzagE8Graph`.
+For $`E_8` the long arm has four nodes, so $`(x + y)^5 = (-z)^5 = 0`, and every product of fifteen
+factors from $`\{x, y\}` vanishes ({name}`TauCeti.span_pair_pow_fifteen_eq_bot`). Hence *every path
+of length at least $`46` vanishes* in the signless algebra of $`E_8`. Again the bound is not sharp:
+the sharp bound is $`h - 1 = 29`, for the Coxeter number $`h = 30` of $`E_8`. The $`E_8` results are
+stated for the named Bourbaki-labelled graph {name}`TauCeti.zigzagE8Graph`.
 
-For `E₇`, the Bourbaki-labelled inclusion into `E₈`, recorded in
-`TauCeti.DynkinType.cartanMatrix_E7_eq_submatrix_E8`, identifies its signless algebra with an
-induced subgraph quotient. This transfers finite dimensionality from `E₈` to `E₇`.
+For $`E_7`, the Bourbaki-labelled inclusion into $`E_8`, recorded in
+{name}`TauCeti.DynkinType.cartanMatrix_E7_eq_submatrix_E8`, identifies its signless algebra with an
+induced subgraph quotient. This transfers finite dimensionality from $`E_8` to $`E_7`.
 
-None of the signless theorems and `FiniteDimensional` instances for `E₆`, `E₇` and `E₈` below
-takes neighborhood `Fintype` parameters: their statements refer to the quotient carrier formed
-with the enumeration `SimpleGraph.neighborSetFintypeOfFinite`, which is a local instance of this
-file.
+None of the signless theorems and {name}`FiniteDimensional` instances for $`E_6`, $`E_7` and $`E_8`
+below takes neighborhood {name}`Fintype` parameters: their statements refer to the quotient carrier
+formed with the enumeration {name}`SimpleGraph.neighborSetFintypeOfFinite`, which is a local
+instance of this file.
 
-The signless algebra of a bipartite graph is the preprojective algebra of each of its
-orientations, by an explicit sign rescaling of the arrows. Thus the same bound holds in the
-preprojective algebra `Π_k(Q)` of every orientation `Q` of `E₆` or `E₈`, over every commutative
-ring; the relation ideal is admissible, and `Π_k(Q)` is finite-dimensional over every field.
+The signless algebra of a bipartite graph is the preprojective algebra of each of its orientations,
+by an explicit sign rescaling of the arrows. Thus the same bound holds in the preprojective algebra
+$`\Pi_k(Q)` of every orientation $`Q` of $`E_6` or $`E_8`, over every commutative ring; the relation
+ideal is admissible, and $`\Pi_k(Q)` is finite-dimensional over every field.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveMk_E6_ofPath_eq_zero_of_le`: paths of length at least `24` vanish
-  in the signless algebra of `E₆`.
-* `TauCeti.preprojectiveMk_E6_ofPath_eq_zero_of_le`: the same in the preprojective algebra of
-  every orientation of `E₆`.
-* `TauCeti.isAdmissibleIdeal_preprojectiveIdeal_E6`: the preprojective relation ideal of every
-  orientation of `E₆` is admissible.
-* `TauCeti.instFiniteDimensionalPreprojectiveAlgebraE6` and
-  `TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraE6`: the preprojective algebra of
-  every orientation of `E₆`, and the signless algebra of `E₆`, are finite-dimensional.
-* `TauCeti.signlessPreprojectiveMk_E8_ofPath_eq_zero_of_le`,
-  `TauCeti.preprojectiveMk_E8_ofPath_eq_zero_of_le`,
-  `TauCeti.isAdmissibleIdeal_preprojectiveIdeal_E8`,
-  `TauCeti.instFiniteDimensionalPreprojectiveAlgebraE8` and
-  `TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraE8`: the same for `E₈`, with the
-  bound `46`.
-* `TauCeti.instFiniteDimensionalPreprojectiveAlgebraE7` and
-  `TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraE7`: the preprojective algebra of
-  every orientation of `E₇`, and the signless algebra of `E₇`, are finite-dimensional.
+* {forward}`TauCeti.signlessPreprojectiveMk_E6_ofPath_eq_zero_of_le`: paths of length at least $`24`
+  vanish in the signless algebra of $`E_6`.
+* {forward}`TauCeti.preprojectiveMk_E6_ofPath_eq_zero_of_le`: the same in the preprojective algebra
+  of every orientation of $`E_6`.
+* {forward}`TauCeti.isAdmissibleIdeal_preprojectiveIdeal_E6`: the preprojective relation ideal of
+  every orientation of $`E_6` is admissible.
+* {forward}`TauCeti.instFiniteDimensionalPreprojectiveAlgebraE6` and
+  {forward}`TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraE6`: the preprojective algebra
+  of every orientation of $`E_6`, and the signless algebra of $`E_6`, are finite-dimensional.
+* {forward}`TauCeti.signlessPreprojectiveMk_E8_ofPath_eq_zero_of_le`,
+  {forward}`TauCeti.preprojectiveMk_E8_ofPath_eq_zero_of_le`,
+  {forward}`TauCeti.isAdmissibleIdeal_preprojectiveIdeal_E8`,
+  {forward}`TauCeti.instFiniteDimensionalPreprojectiveAlgebraE8` and
+  {forward}`TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraE8`: the same for $`E_8`, with
+  the bound $`46`.
+* {forward}`TauCeti.instFiniteDimensionalPreprojectiveAlgebraE7` and
+  {forward}`TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraE7`: the preprojective algebra
+  of every orientation of $`E_7`, and the signless algebra of $`E_7`, are finite-dimensional.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective algebra and its local relations.
-* S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3, for the
+* S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3, for the
   signless relation and its comparison with the preprojective relation of a bipartite graph.
 -/
 
@@ -106,17 +109,17 @@ open _root_.Quiver PathAlgebra DoubledQuiver
 -- `TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation`.
 attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
-/-! ### The arms of the `Eₙ` diagram -/
+/-! ### The arms of the $`E_n` diagram -/
 
-/-- Adjacency of the nodes `i` and `j` of the Bourbaki-labelled `Eₙ` diagram, read on natural
-numbers: the edges are `0 — 2`, `1 — 3` and `i — i + 1` for `i ≥ 2`. -/
+/-- Adjacency of the nodes {lean}`i` and {lean}`j` of the Bourbaki-labelled $`E_n` diagram, read on
+natural numbers: the edges are $`0 - 2`, $`1 - 3` and $`i - (i + 1)` for $`i \ge 2`. -/
 private def EAdj (i j : ℕ) : Prop :=
   i = 0 ∧ j = 2 ∨ j = 0 ∧ i = 2 ∨ i = 1 ∧ j = 3 ∨ j = 1 ∧ i = 3 ∨ 2 ≤ i ∧ i + 1 = j ∨
     2 ≤ j ∧ j + 1 = i
 
-/-- The node at distance `r` from the branch node `3` along the arm `a` of the `Eₙ` diagram: the
-leaf `1` for `a = 0`, the arm `2, 0` for `a = 1`, and the long arm `4, 5, …` for `a = 2`. Beyond
-the end of the two short arms the value is `n`, which is not a node. -/
+/-- The node at distance $`r` from the branch node $`3` along the arm $`a` of the $`E_n` diagram:
+the leaf $`1` for $`a = 0`, the arm $`2, 0` for $`a = 1`, and the long arm $`4, 5, \ldots` for
+$`a = 2`. Beyond the end of the two short arms the value is {lean}`n`, which is not a node. -/
 private def eArm (n : ℕ) : Fin 3 → ℕ → ℕ
   | 0, r => if r = 0 then 3 else if r = 1 then 1 else n
   | 1, r => if r = 0 then 3 else if r = 1 then 2 else if r = 2 then 0 else n
@@ -126,14 +129,14 @@ private def eArm (n : ℕ) : Fin 3 → ℕ → ℕ
 private theorem eArm_zero (n : ℕ) (a : Fin 3) : eArm n a 0 = 3 := by
   fin_cases a <;> simp [eArm]
 
-/-- **The neighbours of a node on an arm** are its neighbours on that arm. -/
+/-- *The neighbours of a node on an arm* are its neighbours on that arm. -/
 private theorem eq_eArm_of_eAdj {n : ℕ} {a : Fin 3} {p j : ℕ} (hp : 0 < p) (hpn : eArm n a p < n)
     (h : EAdj (eArm n a p) j) : j = eArm n a (p + 1) ∨ j = eArm n a (p - 1) := by
   obtain _ | _ | _ | p := p
   · omega
   all_goals fin_cases a <;> simp [eArm, EAdj] at hpn h ⊢ <;> omega
 
-/-- **The neighbours of the branch node** are the first nodes of the three arms. -/
+/-- *The neighbours of the branch node* are the first nodes of the three arms. -/
 private theorem exists_eq_eArm_of_eAdj (n : ℕ) {j : ℕ} (h : EAdj 3 j) : ∃ a, j = eArm n a 1 := by
   simp only [EAdj] at h
   rcases h with h | h | h | h | h | h
@@ -144,7 +147,7 @@ private theorem exists_eq_eArm_of_eAdj (n : ℕ) {j : ℕ} (h : EAdj 3 j) : ∃ 
   · exact ⟨2, by simp [eArm]; omega⟩
   · exact ⟨1, by simp [eArm]; omega⟩
 
-/-- Adjacency in the Bourbaki-labelled `Eₙ` diagram. -/
+/-- Adjacency in the Bourbaki-labelled $`E_n` diagram. -/
 private theorem diagramGraph_E_adj {n : ℕ} (i j : Fin n) :
     (diagramGraph (CartanMatrix.E n)).Adj i j ↔ EAdj i j := by
   rw [diagramGraph_adj]
@@ -160,7 +163,7 @@ private theorem exists_eArm_eq (n : ℕ) {i : ℕ} (hi : i ≠ 3) : ∃ a p, 0 <
     · exact ⟨1, 1, by norm_num, by simp [eArm]⟩
   · exact ⟨2, i - 3, by omega, by simp [eArm]; omega⟩
 
-/-- A node at distance `p` from the branch node has `p < n`. -/
+/-- A node at distance {lean}`p` from the branch node has $`p < n`. -/
 private theorem lt_of_eArm_lt {n : ℕ} (hn : 4 ≤ n) {a : Fin 3} {p : ℕ} (h : eArm n a p < n) :
     p < n := by
   obtain _ | _ | _ | p := p
@@ -174,21 +177,23 @@ variable (k : Type*) [CommRing k] (n : ℕ)
 
 local notation "G" => diagramGraph (CartanMatrix.E n)
 
-/-- The step along the arm `a` away from the branch node, from rung `r` to rung `r + 1`. -/
+/-- The step along the arm {lean}`a` away from the branch node, from rung {lean}`r` to rung
+$`r + 1`. -/
 private noncomputable def eUp (a : Fin 3) (r : ℕ) :
     signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   signlessArrow k G (eArm n a r) (eArm n a (r + 1))
 
-/-- The step along the arm `a` towards the branch node, from rung `r + 1` to rung `r`. -/
+/-- The step along the arm {lean}`a` towards the branch node, from rung $`r + 1` to rung {lean}`r`.
+-/
 private noncomputable def eDown (a : Fin 3) (r : ℕ) :
     signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   signlessArrow k G (eArm n a (r + 1)) (eArm n a r)
 
-/-- The backtrack from the branch node into the arm `a`. -/
+/-- The backtrack from the branch node into the arm {lean}`a`. -/
 private noncomputable def eTurn (a : Fin 3) : signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   eDown k n a 0 * eUp k n a 0
 
-/-- The span of the backtracks from the branch node into the leaf and into the arm `2, 0`. -/
+/-- The span of the backtracks from the branch node into the leaf and into the arm $`2, 0`. -/
 private noncomputable def eSpan : Submodule ℤ (signlessPreprojectiveAlgebra k (DoubledQuiver G)) :=
   Submodule.span ℤ {eTurn k n 0, eTurn k n 1}
 
@@ -199,7 +204,8 @@ private theorem signlessArrow_e_eq_zero {i j : ℕ} (h : ¬(i < n ∧ j < n ∧ 
     signlessArrow k G i j = 0 :=
   signlessArrow_eq_zero k fun hi hj hij => h ⟨hi, hj, (diagramGraph_E_adj _ _).1 hij⟩
 
-/-- The relation at a node `v`, summed over a set `S` of numbers containing its neighbours. -/
+/-- The relation at a node {lean}`v`, summed over a set {lean}`S` of numbers containing its
+neighbours. -/
 private theorem sum_e_relation (v : ℕ) (S : Finset ℕ)
     (hnbr : v < n → ∀ w < n, EAdj v w → w ∈ S) :
     ∑ w ∈ S, signlessArrow k G w v * signlessArrow k G v w = 0 :=
@@ -209,7 +215,7 @@ private theorem sum_e_relation (v : ℕ) (S : Finset ℕ)
 variable (hn : 4 ≤ n)
 include hn
 
-/-- **The ladder relations of the arms.** At every node of an arm, the backtrack away from the
+/-- *The ladder relations of the arms.* At every node of an arm, the backtrack away from the
 branch node cancels the backtrack towards it; beyond the end of the arm both vanish. -/
 private theorem eDown_mul_eUp_add (a : Fin 3) (w : ℕ) :
     eDown k n a (w + 1) * eUp k n a (w + 1) + eUp k n a w * eDown k n a w = 0 := by
@@ -229,7 +235,7 @@ private theorem eDown_mul_eUp_add (a : Fin 3) (w : ℕ) :
     simp only [eDown, eUp, h₁, h₂, zero_mul, add_zero]
 
 omit hn in
-/-- **The relation at the branch node**: the backtracks into the three arms sum to zero. -/
+/-- *The relation at the branch node*: the backtracks into the three arms sum to zero. -/
 private theorem eTurn_add_eTurn_add_eTurn : eTurn k n 0 + eTurn k n 1 + eTurn k n 2 = 0 := by
   have h := sum_e_relation k (n := n) 3 {1, 2, 4} fun _ j _ hj => by
     obtain ⟨a, rfl⟩ := exists_eq_eArm_of_eAdj n hj
@@ -254,12 +260,12 @@ private theorem eTurn_zero_sq : eTurn k n 0 ^ 2 = 0 :=
   pow_d_mul_u_eq_zero (N := 1) (eDown_mul_eUp_add k hn 0)
     (signlessArrow_e_eq_zero k (by simp [eArm]))
 
-/-- The backtrack into the arm `2, 0` cubes to zero. -/
+/-- The backtrack into the arm $`2, 0` cubes to zero. -/
 private theorem eTurn_one_pow_three : eTurn k n 1 ^ 3 = 0 :=
   pow_d_mul_u_eq_zero (N := 2) (eDown_mul_eUp_add k hn 1)
     (signlessArrow_e_eq_zero k (by simp [eArm]))
 
-/-- The backtrack into the long arm `4, …, n - 1` has vanishing `n - 3`-rd power. -/
+/-- The backtrack into the long arm $`4, \ldots, n - 1` has vanishing $`n - 3`-rd power. -/
 private theorem eTurn_two_pow : eTurn k n 2 ^ (n - 3) = 0 := by
   obtain ⟨N, rfl⟩ : ∃ N, n = N + 4 := ⟨n - 4, by omega⟩
   exact pow_d_mul_u_eq_zero (N := N) (eDown_mul_eUp_add k hn 2)
@@ -275,14 +281,14 @@ variable (k : Type*) [CommRing k] (n : ℕ)
 
 local notation "G" => diagramGraph (CartanMatrix.E n)
 
-/-- The **normal forms of a path** from the node `i₀` to the node `j`, of length `L`, whose source
-idempotent is `E`:
+/-- The *normal forms of a path* from the node {lean}`i₀` to the node {lean}`j`, of length
+{lean}`L`, whose source idempotent is {lean}`E`:
 
-* a valley word on one arm `a`, with rungs counted from the branch node, which stays at least one
+* a valley word on one arm $`a`, with rungs counted from the branch node, which stays at least one
   rung away from it;
-* a climb from the branch node to `j` along an arm `a`, after a product `w` of `t` backtracks at
-  the branch node and a multiple of the descent from `i₀` to the branch node along an arm `b`,
-  of length `s₀`. -/
+* a climb from the branch node to {lean}`j` along an arm $`a`, after a product $`w` of $`t`
+  backtracks at the branch node and a multiple of the descent from {lean}`i₀` to the branch node
+  along an arm $`b`, of length $`s_0`. -/
 private def ENormalForm (i₀ j L : ℕ) (E z : signlessPreprojectiveAlgebra k (DoubledQuiver G)) :
     Prop :=
   (∃ (a : Fin 3) (m s r : ℕ) (ε : ℤ), 0 < m ∧ s + r = L ∧ eArm n a (m + s) = i₀ ∧
@@ -372,7 +378,7 @@ private theorem eNormalForm_cons_climb {i₀ j j' L : ℕ}
         Int.cast_comm]
       exact ((Commute.neg_one_left _).pow_left h).left_comm _
 
-/-- **One more arrow keeps a normal form.** -/
+/-- *One more arrow keeps a normal form.* -/
 private theorem eNormalForm_cons {i₀ j j' L : ℕ}
     {E z : signlessPreprojectiveAlgebra k (DoubledQuiver G)} (hi₀ : i₀ < n) (hj : j < n)
     (hadj : EAdj j j') (h : ENormalForm k n i₀ j L E z) :
@@ -381,7 +387,7 @@ private theorem eNormalForm_cons {i₀ j j' L : ℕ}
   · exact eNormalForm_cons_valley k hn hi₀ hj hadj h
   · exact eNormalForm_cons_climb k hn hj hadj h
 
-/-- **Every path has a normal form**, by induction on the path. -/
+/-- *Every path has a normal form*, by induction on the path. -/
 private theorem eNormalForm_ofPath {a b : DoubledQuiver G} (p : Path a b) :
     ENormalForm k n ((vertexEquiv G).symm a) ((vertexEquiv G).symm b) p.length
       (signlessPreprojectiveMk k _ (ofPath ⟨a, a, .nil⟩))
@@ -402,8 +408,8 @@ private theorem eNormalForm_ofPath {a b : DoubledQuiver G} (p : Path a b) :
     exact eNormalForm_cons k hn ((vertexEquiv G).symm a).isLt ((vertexEquiv G).symm b).isLt
       ((diagramGraph_E_adj _ _).1 e.down) ih
 
-/-- **Long paths vanish once long words at the branch node do.** If every product of `M`
-backtracks at the branch node of `Eₙ` vanishes, then every path of length at least `2 n + 2 M`
+/-- *Long paths vanish once long words at the branch node do.* If every product of {lean}`M`
+backtracks at the branch node of $`E_n` vanishes, then every path of length at least $`2 n + 2 M`
 vanishes in the signless algebra. -/
 private theorem signlessPreprojectiveMk_ofPath_eq_zero_of_eSpan_pow {M : ℕ}
     (hM : eSpan k n ^ M = ⊥) (x : Quiver.TotalPath (DoubledQuiver G))
@@ -427,8 +433,8 @@ private theorem signlessPreprojectiveMk_ofPath_eq_zero_of_eSpan_pow {M : ℕ}
 
 end ENormalForm
 
-/-- The two-colouring of a graph with the adjacency of `Eₙ`: the parity along the chain
-`0 — 2 — 3 — 4 — ⋯`, with the leaf `1` coloured like the node `2`. -/
+/-- The two-colouring of a graph with the adjacency of $`E_n`: the parity along the chain
+$`0 - 2 - 3 - 4 - \cdots`, with the leaf $`1` coloured like the node $`2`. -/
 private def eColoring {n : ℕ} (G : SimpleGraph (Fin n))
     (hG : ∀ i j : Fin n, G.Adj i j ↔ EAdj i j) : G.Coloring Bool :=
   SimpleGraph.Coloring.mk (fun i => decide ((if (i : ℕ) ≤ 1 then (i : ℕ) + 1 else i) % 2 = 0))
@@ -438,19 +444,19 @@ private def eColoring {n : ℕ} (G : SimpleGraph (Fin n))
       simp only [ne_eq, decide_eq_decide]
       split_ifs <;> omega
 
-/-! ### The `E₆` diagram -/
+/-! ### The $`E_6` diagram -/
 
-/-- Adjacency in the Bourbaki-labelled `E₆` diagram. -/
+/-- Adjacency in the Bourbaki-labelled $`E_6` diagram. -/
 private theorem diagramGraph_E6_adj (i j : Fin 6) :
     (diagramGraph DynkinType.E6.cartanMatrix).Adj i j ↔ EAdj i j := by
   rw [DynkinType.cartanMatrix_E6]
   exact diagramGraph_E_adj i j
 
-/-- The two-colouring of the `E₆` diagram. -/
+/-- The two-colouring of the $`E_6` diagram. -/
 private def e6Coloring : (diagramGraph DynkinType.E6.cartanMatrix).Coloring Bool :=
   eColoring _ diagramGraph_E6_adj
 
-/-- **Every product of six backtracks at the branch node of `E₆` vanishes.** -/
+/-- *Every product of six backtracks at the branch node of $`E_6` vanishes.* -/
 private theorem eSpan_six_pow_six (k : Type*) [CommRing k] : eSpan k 6 ^ 6 = ⊥ := by
   have hsum : eTurn k 6 0 + eTurn k 6 1 = -eTurn k 6 2 :=
     eq_neg_of_add_eq_zero_left (eTurn_add_eTurn_add_eTurn k)
@@ -462,7 +468,7 @@ section CommRing
 
 variable (k : Type*) [CommRing k]
 
-/-- **Every path of length at least `24` vanishes in the signless algebra of `E₆`.** -/
+/-- *Every path of length at least $`24` vanishes in the signless algebra of $`E_6`.* -/
 -- Not `@[simp]`: plain `simp` first rewrites the diagram's rank inside the left-hand side's
 -- types, after which the lemma no longer matches; use it with `exact`.
 theorem signlessPreprojectiveMk_E6_ofPath_eq_zero_of_le
@@ -480,8 +486,8 @@ theorem signlessPreprojectiveMk_E6_ofPath_eq_zero_of_le
 
 variable (o : Orientation (diagramGraph DynkinType.E6.cartanMatrix))
 
-/-- **Every path of length at least `24` vanishes in the preprojective algebra of `E₆`**, for
-every orientation of the `E₆` graph. -/
+/-- *Every path of length at least $`24` vanishes in the preprojective algebra of $`E_6`*, for
+every orientation of the $`E_6` graph. -/
 -- Not `@[simp]`: plain `simp` first rewrites the diagram's rank inside the left-hand side's
 -- types, after which the lemma no longer matches; use it with `exact`.
 theorem preprojectiveMk_E6_ofPath_eq_zero_of_le
@@ -493,8 +499,8 @@ theorem preprojectiveMk_E6_ofPath_eq_zero_of_le
   SimpleGraph.IsBipartite.preprojectiveMk_ofPath_eq_zero_of_le e6Coloring.colorable k
     (signlessPreprojectiveMk_E6_ofPath_eq_zero_of_le k) o x hx
 
-/-- **The preprojective relation ideal of every orientation of `E₆` is admissible.** It lies in
-the square of the arrow ideal, and it contains every path of length at least `24`. -/
+/-- *The preprojective relation ideal of every orientation of $`E_6` is admissible.* It lies in
+the square of the arrow ideal, and it contains every path of length at least $`24`. -/
 theorem isAdmissibleIdeal_preprojectiveIdeal_E6 :
     IsAdmissibleIdeal
       (preprojectiveIdeal k
@@ -512,15 +518,15 @@ section Field
 
 variable (k : Type*) [Field k]
 
-/-- **The preprojective algebra of `E₆` is finite-dimensional**, for every orientation of the
-`E₆` graph and over every field. -/
+/-- *The preprojective algebra of $`E_6` is finite-dimensional*, for every orientation of the
+$`E_6` graph and over every field. -/
 instance instFiniteDimensionalPreprojectiveAlgebraE6
     (o : Orientation (diagramGraph DynkinType.E6.cartanMatrix)) :
     FiniteDimensional k
       (preprojectiveAlgebra k (OrientedQuiver (diagramGraph DynkinType.E6.cartanMatrix) o)) :=
   (isAdmissibleIdeal_preprojectiveIdeal_E6 k o).finiteDimensional_quotient
 
-/-- **The signless algebra of `E₆` is finite-dimensional** over every field. -/
+/-- *The signless algebra of $`E_6` is finite-dimensional* over every field. -/
 instance instFiniteDimensionalSignlessPreprojectiveAlgebraE6 :
     FiniteDimensional k
       (signlessPreprojectiveAlgebra k (DoubledQuiver (diagramGraph DynkinType.E6.cartanMatrix))) :=
@@ -528,9 +534,9 @@ instance instFiniteDimensionalSignlessPreprojectiveAlgebraE6 :
 
 end Field
 
-/-! ### The `E₈` diagram -/
+/-! ### The $`E_8` diagram -/
 
-/-- **Every product of fifteen backtracks at the branch node of `E₈` vanishes.** -/
+/-- *Every product of fifteen backtracks at the branch node of $`E_8` vanishes.* -/
 private theorem eSpan_eight_pow_fifteen (k : Type*) [CommRing k] : eSpan k 8 ^ 15 = ⊥ := by
   have hsum : eTurn k 8 0 + eTurn k 8 1 = -eTurn k 8 2 :=
     eq_neg_of_add_eq_zero_left (eTurn_add_eTurn_add_eTurn k)
@@ -542,7 +548,7 @@ section CommRing
 
 variable (k : Type*) [CommRing k]
 
-/-- **Every path of length at least `46` vanishes in the signless algebra of `E₈`.** -/
+/-- *Every path of length at least $`46` vanishes in the signless algebra of $`E_8`.* -/
 @[simp]
 theorem signlessPreprojectiveMk_E8_ofPath_eq_zero_of_le
     (x : Quiver.TotalPath (DoubledQuiver zigzagE8Graph)) (hx : 46 ≤ x.2.2.length) :
@@ -558,8 +564,8 @@ theorem signlessPreprojectiveMk_E8_ofPath_eq_zero_of_le
 
 variable (o : Orientation zigzagE8Graph)
 
-/-- **Every path of length at least `46` vanishes in the preprojective algebra of `E₈`**, for
-every orientation of the `E₈` graph. -/
+/-- *Every path of length at least $`46` vanishes in the preprojective algebra of $`E_8`*, for
+every orientation of the $`E_8` graph. -/
 @[simp]
 theorem preprojectiveMk_E8_ofPath_eq_zero_of_le
     (x : Quiver.TotalPath (Symmetrify (OrientedQuiver zigzagE8Graph o)))
@@ -568,8 +574,8 @@ theorem preprojectiveMk_E8_ofPath_eq_zero_of_le
   SimpleGraph.IsBipartite.preprojectiveMk_ofPath_eq_zero_of_le zigzagE8Coloring.colorable k
     (signlessPreprojectiveMk_E8_ofPath_eq_zero_of_le k) o x hx
 
-/-- **The preprojective relation ideal of every orientation of `E₈` is admissible.** It lies in
-the square of the arrow ideal, and it contains every path of length at least `46`. -/
+/-- *The preprojective relation ideal of every orientation of $`E_8` is admissible.* It lies in
+the square of the arrow ideal, and it contains every path of length at least $`46`. -/
 theorem isAdmissibleIdeal_preprojectiveIdeal_E8 :
     IsAdmissibleIdeal (preprojectiveIdeal k (OrientedQuiver zigzagE8Graph o)).asIdeal :=
   isAdmissibleIdeal_iff.2 ⟨⟨46, fun x hx => by
@@ -583,20 +589,20 @@ section Field
 
 variable (k : Type*) [Field k]
 
-/-- **The preprojective algebra of `E₈` is finite-dimensional**, for every orientation of the
-`E₈` graph and over every field. -/
+/-- *The preprojective algebra of $`E_8` is finite-dimensional*, for every orientation of the
+$`E_8` graph and over every field. -/
 instance instFiniteDimensionalPreprojectiveAlgebraE8 (o : Orientation zigzagE8Graph) :
     FiniteDimensional k (preprojectiveAlgebra k (OrientedQuiver zigzagE8Graph o)) :=
   (isAdmissibleIdeal_preprojectiveIdeal_E8 k o).finiteDimensional_quotient
 
-/-- **The signless algebra of `E₈` is finite-dimensional** over every field. -/
+/-- *The signless algebra of $`E_8` is finite-dimensional* over every field. -/
 instance instFiniteDimensionalSignlessPreprojectiveAlgebraE8 :
     FiniteDimensional k (signlessPreprojectiveAlgebra k (DoubledQuiver zigzagE8Graph)) :=
   (zigzagE8SignlessEquivPreprojective k).symm.toLinearEquiv.finiteDimensional
 
 end Field
 
-/-! ### The `E₇` diagram -/
+/-! ### The $`E_7` diagram -/
 
 private abbrev e7Nodes := Set.range (Fin.castAdd 1 : Fin 7 → Fin 8)
 
@@ -624,7 +630,7 @@ private noncomputable def e7Coloring :
 
 variable (k : Type*) [Field k]
 
-/-- The signless preprojective algebra of the Bourbaki-labelled `E₇` diagram is
+/-- The signless preprojective algebra of the Bourbaki-labelled $`E_7` diagram is
 finite-dimensional over every field. -/
 instance instFiniteDimensionalSignlessPreprojectiveAlgebraE7 :
     FiniteDimensional k
@@ -634,7 +640,7 @@ instance instFiniteDimensionalSignlessPreprojectiveAlgebraE7 :
   exact LinearEquiv.finiteDimensional
     (signlessPreprojectiveAlgebraEquiv k e7InducedIso).symm.toLinearEquiv
 
-/-- The additive preprojective algebra of every orientation of `E₇` is finite-dimensional
+/-- The additive preprojective algebra of every orientation of $`E_7` is finite-dimensional
 over every field. -/
 instance instFiniteDimensionalPreprojectiveAlgebraE7
     (o : Orientation (diagramGraph DynkinType.E7.cartanMatrix)) :

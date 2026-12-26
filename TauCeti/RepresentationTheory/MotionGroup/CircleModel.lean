@@ -9,20 +9,26 @@ public import TauCeti.GroupTheory.SpecificGroups.MotionGroup.Polar
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.Circle
 public import TauCeti.RepresentationTheory.Multiplier.Basic
 import TauCeti.Analysis.Matrix.EuclideanLin.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle model of the plane motion group
 
-A motion translates by `a` after rotating through `α`. In the circle model at complex
-frequency `R`, it sends `f(ψ)` to `exp(i R ⟪a, e(ψ)⟫) f(ψ - α)`, where `e` is the unit
-direction parametrized by `circleSphereHomeomorph`. The angular shift rotates the direction
-of the next plane wave, giving the cocycle law for `circleMultiplier`. A half-turn exchanges
-the models at `R` and `-R`.
+A motion translates by $`a` after rotating through $`\alpha`. In the circle model at complex
+frequency $`R`, it sends $`f(\psi)` to $`\exp(i R \langle a, e(\psi) \rangle) f(\psi - \alpha)`,
+where $`e` is the unit direction parametrized by
+{forward_lean (ns := TauCeti.MotionGroup)}`circleSphereHomeomorph`. The angular shift rotates the
+direction of the next plane wave, giving the cocycle law for
+{forward (full := TauCeti.MotionGroup.circleMultiplier)}`circleMultiplier`. A half-turn exchanges
+the models at $`R` and $`-R`.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.2 (1)–(3), p. 166 (their parameter is `i R`), and Miller, *Lie Theory and Special
-Functions*, §3-8 (3.56), p. 73. For a prior formalization see B. Braams, *lean-SFVK*,
-`SFVK/MotionGroups/Basic/CircleModel.lean`. We use `TauCeti.IsMultiplierCocycle` to
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
+§4.1.2 (1)–(3), p. 166 (their parameter is $`i R`), and Miller, *Lie Theory and Special
+Functions*, §3-8 (3.56), p. 73. For a prior formalization see B. Braams, _lean-SFVK_,
+[SFVK/MotionGroups/Basic/CircleModel.lean](https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/MotionGroups/Basic/CircleModel.lean).
+We use {name}`TauCeti.IsMultiplierCocycle` to
 obtain the action laws and to pass to function spaces.
 -/
 
@@ -57,7 +63,7 @@ scoped instance : ContinuousConstSMul (MotionGroup 2) 𝕋 where
     simp only [circleMulAction_smul]
     exact continuous_id.add continuous_const
 
-/-- The plane wave of frequency `R` associated with the translation of `g`. -/
+/-- The plane wave of frequency {lean}`R` associated with the translation of {lean}`g`. -/
 def circleMultiplier (R : ℂ) (g : MotionGroup 2) (ψ : 𝕋) : ℂ :=
   exp (I * R * (⟪g.left.toAdd, (circleSphereHomeomorph ψ : E)⟫_ℝ : ℂ))
 
@@ -129,7 +135,7 @@ theorem circleAction_mul (R : ℂ) (g h : MotionGroup 2) (f : 𝕋 → ℂ) :
   rw [circleAction_eq_multiplierAction]
   exact (isMultiplierCocycle_circleMultiplier R).multiplierAction_mul g h f
 
-/-- A half-turn intertwines the frequencies `R` and `-R`. -/
+/-- A half-turn intertwines the frequencies {lean}`R` and $`-R`. -/
 theorem circleAction_neg (R : ℂ) (g : MotionGroup 2) (f : 𝕋 → ℂ) :
     circleAction (-R) g (fun ψ ↦ f (ψ + (π : 𝕋))) =
       fun ψ ↦ circleAction R g f (ψ + (π : 𝕋)) := by

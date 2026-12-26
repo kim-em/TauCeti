@@ -8,22 +8,24 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 public import TauCeti.RepresentationTheory.Quiver.AffineE8.Basic
 
-/-!
-# The affine `E₈` quiver and zigzag graph
+set_option doc.verso true
 
-The inward-oriented representation quiver for affine `E₈` and the arm-indexed graph
-`TauCeti.AffineDynkinType.E8.graph`, which is also the graph used for its zigzag algebra, are two
-labelings of the same `T₂,₃,₆` diagram. This file gives the explicit graph isomorphism between
-them and identifies the affine node in those labels.
+/-!
+# The affine $`E_8` quiver and zigzag graph
+
+The inward-oriented representation quiver for affine $`E_8` and the arm-indexed graph
+{lean}`TauCeti.AffineDynkinType.E8.graph`, which is also the graph used for its zigzag algebra, are
+two labelings of the same $`T_{2,3,6}` diagram. This file gives the explicit graph isomorphism
+between them and identifies the affine node in those labels.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The arm-coordinate labels on the affine `E₈` quiver, in the numbering of
-`TauCeti.AffineDynkinType.E8.graph`: the centre is `0`, and the short, medium, and long arms are
-numbered outwards. -/
+/-- The arm-coordinate labels on the affine $`E_8` quiver, in the numbering of
+{lean}`TauCeti.AffineDynkinType.E8.graph`: the centre is $`0`, and the short, medium, and long arms
+are numbered outwards. -/
 def affineE8VertexEquiv : Quiver.AffineE8 ≃ Fin 9 where
   toFun
     | .center => 0
@@ -48,80 +50,80 @@ def affineE8VertexEquiv : Quiver.AffineE8 ≃ Fin 9 where
   left_inv v := by cases v <;> rfl
   right_inv i := by fin_cases i <;> rfl
 
-/-- The centre has affine `E₈` graph label `0`. -/
+/-- The centre has affine $`E_8` graph label $`0`. -/
 @[simp] theorem affineE8VertexEquiv_center :
     affineE8VertexEquiv Quiver.AffineE8.center = 0 := (rfl)
 
-/-- The short-arm vertex has affine `E₈` graph label `1`. -/
+/-- The short-arm vertex has affine $`E_8` graph label $`1`. -/
 @[simp] theorem affineE8VertexEquiv_short :
     affineE8VertexEquiv Quiver.AffineE8.short = 1 := (rfl)
 
-/-- The outer medium-arm vertex has affine `E₈` graph label `2`. -/
+/-- The outer medium-arm vertex has affine $`E_8` graph label $`2`. -/
 @[simp] theorem affineE8VertexEquiv_medium4 :
     affineE8VertexEquiv Quiver.AffineE8.medium4 = 2 := (rfl)
 
-/-- The inner medium-arm vertex has affine `E₈` graph label `3`. -/
+/-- The inner medium-arm vertex has affine $`E_8` graph label $`3`. -/
 @[simp] theorem affineE8VertexEquiv_medium2 :
     affineE8VertexEquiv Quiver.AffineE8.medium2 = 3 := (rfl)
 
-/-- The outer long-arm vertex has affine `E₈` graph label `4`. -/
+/-- The outer long-arm vertex has affine $`E_8` graph label $`4`. -/
 @[simp] theorem affineE8VertexEquiv_long5 :
     affineE8VertexEquiv Quiver.AffineE8.long5 = 4 := (rfl)
 
-/-- The next long-arm vertex has affine `E₈` graph label `5`. -/
+/-- The next long-arm vertex has affine $`E_8` graph label $`5`. -/
 @[simp] theorem affineE8VertexEquiv_long4 :
     affineE8VertexEquiv Quiver.AffineE8.long4 = 5 := (rfl)
 
-/-- The middle long-arm vertex has affine `E₈` graph label `6`. -/
+/-- The middle long-arm vertex has affine $`E_8` graph label $`6`. -/
 @[simp] theorem affineE8VertexEquiv_long3 :
     affineE8VertexEquiv Quiver.AffineE8.long3 = 6 := (rfl)
 
-/-- The next long-arm vertex has affine `E₈` graph label `7`. -/
+/-- The next long-arm vertex has affine $`E_8` graph label $`7`. -/
 @[simp] theorem affineE8VertexEquiv_long2 :
     affineE8VertexEquiv Quiver.AffineE8.long2 = 7 := (rfl)
 
-/-- The endpoint of the long arm has affine `E₈` graph label `8`. -/
+/-- The endpoint of the long arm has affine $`E_8` graph label $`8`. -/
 @[simp] theorem affineE8VertexEquiv_long1 :
     affineE8VertexEquiv Quiver.AffineE8.long1 = 8 := (rfl)
 
-/-- Graph label `0` is sent back to the centre. -/
+/-- Graph label $`0` is sent back to the centre. -/
 @[simp] theorem affineE8VertexEquiv_symm_zero :
     affineE8VertexEquiv.symm 0 = Quiver.AffineE8.center := (rfl)
 
-/-- Graph label `1` is sent back to the short-arm vertex. -/
+/-- Graph label $`1` is sent back to the short-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_one :
     affineE8VertexEquiv.symm 1 = Quiver.AffineE8.short := (rfl)
 
-/-- Graph label `2` is sent back to the outer medium-arm vertex. -/
+/-- Graph label $`2` is sent back to the outer medium-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_two :
     affineE8VertexEquiv.symm 2 = Quiver.AffineE8.medium4 := (rfl)
 
-/-- Graph label `3` is sent back to the inner medium-arm vertex. -/
+/-- Graph label $`3` is sent back to the inner medium-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_three :
     affineE8VertexEquiv.symm 3 = Quiver.AffineE8.medium2 := (rfl)
 
-/-- Graph label `4` is sent back to the outer long-arm vertex. -/
+/-- Graph label $`4` is sent back to the outer long-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_four :
     affineE8VertexEquiv.symm 4 = Quiver.AffineE8.long5 := (rfl)
 
-/-- Graph label `5` is sent back to the next long-arm vertex. -/
+/-- Graph label $`5` is sent back to the next long-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_five :
     affineE8VertexEquiv.symm 5 = Quiver.AffineE8.long4 := (rfl)
 
-/-- Graph label `6` is sent back to the middle long-arm vertex. -/
+/-- Graph label $`6` is sent back to the middle long-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_six :
     affineE8VertexEquiv.symm 6 = Quiver.AffineE8.long3 := (rfl)
 
-/-- Graph label `7` is sent back to the next long-arm vertex. -/
+/-- Graph label $`7` is sent back to the next long-arm vertex. -/
 @[simp] theorem affineE8VertexEquiv_symm_seven :
     affineE8VertexEquiv.symm 7 = Quiver.AffineE8.long2 := (rfl)
 
-/-- Graph label `8` is sent back to the endpoint of the long arm. -/
+/-- Graph label $`8` is sent back to the endpoint of the long arm. -/
 @[simp] theorem affineE8VertexEquiv_symm_eight :
     affineE8VertexEquiv.symm 8 = Quiver.AffineE8.long1 := (rfl)
 
-/-- The explicit relabelling identifies the underlying graph of the inward affine `E₈` quiver
-with the affine `E₈` graph, which is also the graph used for its zigzag algebra. -/
+/-- The explicit relabelling identifies the underlying graph of the inward affine $`E_8` quiver
+with the affine $`E_8` graph, which is also the graph used for its zigzag algebra. -/
 def affineE8UnderlyingGraphIso :
     Quiver.underlyingGraph Quiver.AffineE8 ≃g AffineDynkinType.E8.graph where
   toEquiv := affineE8VertexEquiv

@@ -8,23 +8,29 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.A2.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Betti
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedExtEuler.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Cartan, Betti, and Euler conventions for the one-arrow quiver
 
-Give the path algebra of `1 ⟶ 2` its path-length grading and order the vertices source first.
-Its graded Cartan matrix is `[1, 0; q, 1]`: the source projective has a degree-zero source
-simple and a degree-one target simple. The minimal linear resolutions of the vertex simples have
-Betti Poincaré matrix `[1, 0; q t, 1]`, whose evaluation at `t = -1` is `[1, 0; -q, 1]`, the
-inverse of the graded Cartan matrix. The categorical q-Euler matrix of the vertex simples is
-`[1, -q⁻¹; 0, 1]`, not `[1, -q; 0, 1]`, because the pairing is q-antilinear in its first
-variable. The graded Cartan and q-Euler matrices are inverse conjugate transposes (equivalently,
-the q-Euler matrix is the conjugate transpose of `B(q, -1)`).
+Give the path algebra of $`1 \longrightarrow 2` its path-length grading and order the vertices
+source first. Its graded Cartan matrix is $`\begin{pmatrix} 1 & 0 \\ q & 1 \end{pmatrix}`: the
+source projective has a degree-zero source simple and a degree-one target simple. The minimal linear
+resolutions of the vertex simples have Betti Poincaré matrix
+$`\begin{pmatrix} 1 & 0 \\ q t & 1 \end{pmatrix}`, whose evaluation at $`t = -1` is
+$`\begin{pmatrix} 1 & 0 \\ -q & 1 \end{pmatrix}`, the inverse of the graded Cartan matrix. The
+categorical q-Euler matrix of the vertex simples is
+$`\begin{pmatrix} 1 & -q^{-1} \\ 0 & 1 \end{pmatrix}`, not
+$`\begin{pmatrix} 1 & -q \\ 0 & 1 \end{pmatrix}`, because the pairing is q-antilinear in its first
+variable. The graded Cartan and q-Euler matrices are inverse conjugate transposes (equivalently, the
+q-Euler matrix is the conjugate transpose of $`B(q, -1)`).
 
 The results below identify the Cartan and Euler matrices with the actual Laurent Grothendieck-group
 constructions, identify the Betti matrix with the Betti Poincaré matrix of the minimal first-arrow
-resolutions, compute the two columns of the graded Cartan map, verify `C(q) · B(q, -1) = I`,
-and recover the ordinary Cartan and Euler matrices by evaluation at `q = 1`. The Euler-form
+resolutions, compute the two columns of the graded Cartan map, verify $`C(q) \cdot B(q, -1) = I`,
+and recover the ordinary Cartan and Euler matrices by evaluation at $`q = 1`. The Euler-form
 identification uses the finite-support Ext computation from the first-arrow resolutions, not a
 totalized infinite sum.
 
@@ -32,7 +38,7 @@ totalized infinite sum.
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Sections 2--3, for the projective resolutions and Cartan conventions.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for the graded
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for the graded
   Cartan matrix and the q-antilinear convention for the Euler form.
 -/
 
@@ -47,30 +53,30 @@ open scoped Matrix
 
 universe u v
 
-/-- The path-length-graded Cartan matrix of `1 ⟶ 2`, with simples in the rows and projectives
-in the columns, in source-first order. -/
+/-- The path-length-graded Cartan matrix of $`1 \longrightarrow 2`, with simples in the rows and
+projectives in the columns, in source-first order. -/
 def gradedCartanMatrixA2 : Matrix (Fin 2) (Fin 2) (LaurentPolynomial ℤ) :=
   !![1, 0; T 1, 1]
 
-/-- The entries of the graded Cartan matrix of `1 ⟶ 2`. -/
+/-- The entries of the graded Cartan matrix of $`1 \longrightarrow 2`. -/
 @[simp]
 theorem gradedCartanMatrixA2_apply (i j : Fin 2) :
     gradedCartanMatrixA2 i j = !![1, 0; T 1, 1] i j := by
   rw [gradedCartanMatrixA2]
 
-/-- The q-Euler matrix of `1 ⟶ 2`, q-antilinear in the row variable and q-linear in the
-column variable, in source-first order. -/
+/-- The q-Euler matrix of $`1 \longrightarrow 2`, q-antilinear in the row variable and q-linear in
+the column variable, in source-first order. -/
 def gradedEulerMatrixA2 : Matrix (Fin 2) (Fin 2) (LaurentPolynomial ℤ) :=
   !![1, -T (-1); 0, 1]
 
-/-- The entries of the q-Euler matrix of `1 ⟶ 2`. -/
+/-- The entries of the q-Euler matrix of $`1 \longrightarrow 2`. -/
 @[simp]
 theorem gradedEulerMatrixA2_apply (i j : Fin 2) :
     gradedEulerMatrixA2 i j = !![1, -T (-1); 0, 1] i j := by
   rw [gradedEulerMatrixA2]
 
 /-- The conjugate transpose of the graded Cartan matrix is a left inverse of the q-Euler
-matrix. The coefficient involution is `LaurentPolynomial.invert`. -/
+matrix. The coefficient involution is {name}`LaurentPolynomial.invert`. -/
 @[simp]
 theorem gradedCartanMatrixA2_map_invert_transpose_mul_gradedEulerMatrixA2 :
     (gradedCartanMatrixA2.map (invert (R := ℤ)))ᵀ * gradedEulerMatrixA2 = 1 := by
@@ -86,24 +92,25 @@ theorem gradedEulerMatrixA2_mul_gradedCartanMatrixA2_map_invert_transpose :
   mul_eq_one_comm.mp gradedCartanMatrixA2_map_invert_transpose_mul_gradedEulerMatrixA2
 
 /-- The Betti Poincaré matrix of the minimal linear resolutions of the graded vertex simples of
-`1 ⟶ 2`, with projectives in the rows and simples in the columns, in source-first order. -/
+$`1 \longrightarrow 2`, with projectives in the rows and simples in the columns, in source-first
+order. -/
 def gradedBettiMatrixA2 : Matrix (Fin 2) (Fin 2) (PowerSeries (LaurentPolynomial ℤ)) :=
   !![1, 0; PowerSeries.C (T 1) * PowerSeries.X, 1]
 
-/-- The entries of the Betti Poincaré matrix of `1 ⟶ 2`. -/
+/-- The entries of the Betti Poincaré matrix of $`1 \longrightarrow 2`. -/
 @[simp]
 theorem gradedBettiMatrixA2_apply (i j : Fin 2) :
     gradedBettiMatrixA2 i j = !![1, 0; PowerSeries.C (T 1) * PowerSeries.X, 1] i j := by
   rw [gradedBettiMatrixA2]
 
-/-- Setting `q = 1` in the graded Cartan matrix gives the ordinary Cartan matrix. -/
+/-- Setting $`q = 1` in the graded Cartan matrix gives the ordinary Cartan matrix. -/
 @[simp]
 theorem map_laurentEval_one_gradedCartanMatrixA2 :
     gradedCartanMatrixA2.map (laurentEval (1 : ℤˣ)) = cartanMatrixA2 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- Setting `q = 1` in the q-Euler matrix gives the ordinary Euler matrix. -/
+/-- Setting $`q = 1` in the q-Euler matrix gives the ordinary Euler matrix. -/
 @[simp]
 theorem map_laurentEval_one_gradedEulerMatrixA2 :
     gradedEulerMatrixA2.map (laurentEval (1 : ℤˣ)) = eulerMatrixA2 := by
@@ -114,8 +121,9 @@ section Categorical
 
 variable {A : Type v} [Unique A] (k : Type u) [Field k]
 
-/-- The categorical graded Cartan matrix of the one-arrow path algebra is `[1, 0; q, 1]`.
-In particular, the off-diagonal multiplicity is a positive, not a negative, internal shift. -/
+/-- The categorical graded Cartan matrix of the one-arrow path algebra is
+$`\begin{pmatrix} 1 & 0 \\ q & 1 \end{pmatrix}`. In particular, the off-diagonal multiplicity is a
+positive, not a negative, internal shift. -/
 theorem submatrix_gradedCartanMatrix_eq_gradedCartanMatrixA2 :
     (gradedCartanMatrix (PathAlgebra.integerGrade k (Kronecker A))
       (PathAlgebra.gradedVertexProjectiveClassBasis k (Kronecker A))
@@ -156,7 +164,7 @@ theorem gradedCartanMap_gradedVertexProjectiveClass (j : Fin 2) :
   simp only [Matrix.submatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at hs ht
   rw [sum_univ, hs, ht]
 
-/-- The graded Cartan map sends the source projective to `[S₁] + q[S₂]`. This is an equality
+/-- The graded Cartan map sends the source projective to $`[S_1] + q[S_2]`. This is an equality
 of classes in the actual Laurent Grothendieck group of finite graded path-algebra modules. -/
 theorem gradedCartanMap_gradedVertexProjectiveClass_src :
     gradedCartanMap (PathAlgebra.integerGrade k (Kronecker A))
@@ -166,7 +174,7 @@ theorem gradedCartanMap_gradedVertexProjectiveClass_src :
           PathAlgebra.gradedVertexSimpleClassBasis k (Kronecker A) tgt := by
   simpa using gradedCartanMap_gradedVertexProjectiveClass (A := A) k 0
 
-/-- The graded Cartan map sends the target projective to `[S₂]`, without an internal shift. -/
+/-- The graded Cartan map sends the target projective to $`[S_2]`, without an internal shift. -/
 theorem gradedCartanMap_gradedVertexProjectiveClass_tgt :
     gradedCartanMap (PathAlgebra.integerGrade k (Kronecker A))
         (PathAlgebra.gradedVertexProjectiveClass k (Kronecker A) tgt) =
@@ -174,7 +182,7 @@ theorem gradedCartanMap_gradedVertexProjectiveClass_tgt :
   simpa using gradedCartanMap_gradedVertexProjectiveClass (A := A) k 1
 
 /-- The categorical Betti Poincaré matrix of the minimal resolutions of the graded vertex simples
-of the one-arrow path algebra is `[1, 0; q t, 1]`. -/
+of the one-arrow path algebra is $`\begin{pmatrix} 1 & 0 \\ q t & 1 \end{pmatrix}`. -/
 theorem submatrix_bettiPoincarePowerSeriesMatrix_eq_gradedBettiMatrixA2 :
     (bettiPoincarePowerSeriesMatrix
       (fun j => PathAlgebra.gradedVertexSimpleProjectiveResolution k (Kronecker A) j)
@@ -189,8 +197,8 @@ theorem submatrix_bettiPoincarePowerSeriesMatrix_eq_gradedBettiMatrixA2 :
 
 end Categorical
 
-/-- Evaluating the truncated Betti Poincaré matrix of `1 ⟶ 2` at `t = -1` gives
-`!![1, 0; -q, 1]`. -/
+/-- Evaluating the truncated Betti Poincaré matrix of $`1 \longrightarrow 2` at $`t = -1` gives
+{forward_lean}`!![1, 0; -q, 1]`. -/
 theorem gradedBettiMatrixA2_map_eval_neg_one_trunc_two :
     gradedBettiMatrixA2.map (fun P => (PowerSeries.trunc 2 P).eval (-1)) =
       !![1, 0; -T 1, 1] := by
@@ -198,8 +206,8 @@ theorem gradedBettiMatrixA2_map_eval_neg_one_trunc_two :
   simp [gradedBettiMatrixA2_apply, PowerSeries.trunc_one, PowerSeries.trunc_C_mul,
     PowerSeries.trunc_X]
 
-/-- The `t = -1` evaluation of the Betti Poincaré matrix of `1 ⟶ 2` is a left inverse of the
-graded Cartan matrix. -/
+/-- The $`t = -1` evaluation of the Betti Poincaré matrix of $`1 \longrightarrow 2` is a left
+inverse of the graded Cartan matrix. -/
 @[simp]
 theorem gradedBettiMatrixA2_map_eval_neg_one_trunc_two_mul_gradedCartanMatrixA2 :
     gradedBettiMatrixA2.map (fun P => (PowerSeries.trunc 2 P).eval (-1)) *
@@ -210,8 +218,8 @@ theorem gradedBettiMatrixA2_map_eval_neg_one_trunc_two_mul_gradedCartanMatrixA2 
   rw [Matrix.mul_fin_two, Matrix.one_fin_two]
   simp
 
-/-- The graded Cartan matrix and the `t = -1` evaluation of the Betti Poincaré matrix of `1 ⟶ 2`
-satisfy `C(q) · B(q, -1) = I`. -/
+/-- The graded Cartan matrix and the $`t = -1` evaluation of the Betti Poincaré matrix of
+$`1 \longrightarrow 2` satisfy $`C(q) \cdot B(q, -1) = I`. -/
 @[simp]
 theorem gradedCartanMatrixA2_mul_gradedBettiMatrixA2_map_eval_neg_one_trunc_two :
     gradedCartanMatrixA2 *
@@ -222,8 +230,9 @@ variable {A : Type v} [Unique A] (k : Type u) [Field k]
 variable [HasExt.{max u v}
   (GradedModuleCat.{max u v} (PathAlgebra.integerGrade k (Kronecker A)))]
 
-/-- The categorical q-Euler form of the vertex-simple classes has matrix `[1, -q⁻¹; 0, 1]`.
-This computes the pairing from the graded Ext groups, with their proved finiteness and support. -/
+/-- The categorical q-Euler form of the vertex-simple classes has matrix
+$`\begin{pmatrix} 1 & -q^{-1} \\ 0 & 1 \end{pmatrix}`. This computes the pairing from the graded Ext
+groups, with their proved finiteness and support. -/
 theorem gradedExtEulerForm_A2_eq :
     (fun i j : Fin 2 ↦ PathAlgebra.gradedExtEulerForm k (Kronecker A)
       (PathAlgebra.gradedVertexSimpleClassBasis k (Kronecker A) (![src, tgt] i))

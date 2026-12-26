@@ -12,21 +12,24 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Ba
 public import TauCeti.Algebra.Homology.Bifunctor.Support
 public import TauCeti.Algebra.Homology.ComplexShape.Signs
 
+set_option doc.verso true
+
 /-!
 # Tensor composition of zigzag braid bimodules and complexes
 
-The internally graded balanced tensor bifunctor `GradedModuleCat.bimoduleTensor` of the zigzag
-algebra's internal grading composes the actual enveloping-algebra modules used in the
-zigzag braid complexes. Mathlib's cochain totalization supplies the cohomological signs;
-internal degrees add without a further sign.
+The internally graded balanced tensor bifunctor
+{name (full := TauCeti.GradedModuleCat.bimoduleTensor)}`GradedModuleCat.bimoduleTensor` of the
+zigzag algebra's internal grading composes the actual enveloping-algebra modules used in the zigzag
+braid complexes. Mathlib's cochain totalization supplies the cohomological signs; internal degrees
+add without a further sign.
 
 The full tensor product of vertex braid bimodules vanishes at distinct nonadjacent vertices.
-This is the degree-`-2` vanishing needed for the commuting equivalence of braid complexes.
+This is the degree-$`-2` vanishing needed for the commuting equivalence of braid complexes.
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -66,7 +69,7 @@ theorem isZero_zigzagBraidComplexTensor_pair (i j : V) (p q : ℤ)
       ((zigzagBraidComplex k G j).X q)).map_isZero
       (isZero_zigzagBraidComplex_X i (by omega) (by omega))
 
-/-- Every actual braid-complex tensor product is supported in degrees `-2`, `-1`, and `0`. -/
+/-- Every actual braid-complex tensor product is supported in degrees $`-2`, $`-1`, and $`0`. -/
 theorem isZero_zigzagBraidComplexTensor_X (i j : V) (n : ℤ) (h : n < -2 ∨ 0 < n) :
     CategoryTheory.Limits.IsZero ((zigzagBraidComplexTensor k G i j).X n) := by
   apply (CategoryTheory.Limits.IsZero.iff_id_eq_zero _).2
@@ -172,7 +175,7 @@ theorem isZero_zigzagGradedBraidBimodule_tensor_of_ne_of_not_adj
   intro z
   exact Subsingleton.elim _ _
 
-/-- The actual nonadjacent braid-complex product is supported in degrees `-1` and `0`. -/
+/-- The actual nonadjacent braid-complex product is supported in degrees $`-1` and $`0`. -/
 theorem isZero_zigzagBraidComplexTensor_X_of_ne_of_not_adj
     (hij : i ≠ j) (hadj : ¬ G.Adj i j) {d : ℤ} (h₀ : d ≠ -1) (h₁ : d ≠ 0) :
     Limits.IsZero ((zigzagBraidComplexTensor k G i j).X d) := by

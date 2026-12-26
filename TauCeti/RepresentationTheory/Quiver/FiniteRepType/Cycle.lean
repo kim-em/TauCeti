@@ -12,67 +12,69 @@ import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Embedding
 import TauCeti.RepresentationTheory.Quiver.Representation.DimensionVector
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Polynomial.Truncated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles in the underlying graph obstruct finite representation type
 
-A cycle `x 0, x 1, …, x (n + 2)` of pairwise distinct vertices of a quiver `Q`, with an arrow in
-one direction or the other between each `x i` and `x (i + 1)` and between `x (n + 2)` and `x 0`,
-is the extended Dynkin diagram `Ã_{n+2}` in some orientation. This file shows that, whatever the
-orientation, `Q` then has infinite representation type over every field
-(`TauCeti.not_isFiniteRepType_of_injective_of_nonempty_hom_sum`).
+A cycle $`x 0, x 1, \ldots, x (n + 2)` of pairwise distinct vertices of a quiver $`Q`, with an arrow
+in one direction or the other between each $`x(i)` and $`x(i + 1)` and between $`x(n + 2)` and
+$`x(0)`, is the extended Dynkin diagram $`\tilde{A}_{n+2}` in some orientation. This file shows
+that, whatever the orientation, $`Q` then has infinite representation type over every field
+({forward}`TauCeti.not_isFiniteRepType_of_injective_of_nonempty_hom_sum`).
 
-The infinite family lives on the full subquiver of `Q` on the vertices of the cycle. Its `r`-th
-member puts the truncated polynomial algebra `k[X]/(Xʳ⁺¹)` at every vertex of the cycle; an arrow
-between `x (n + 2)` and `x 0`, in either direction, acts by multiplication by `X`, and every other
-arrow by the identity. Naturality along the arrows of the cycle other than the closing one forces
-an endomorphism to have the same component at every vertex, whatever their directions, and
-naturality along the closing arrow then says that this common component commutes with
-multiplication by `X`. So the endomorphism is multiplication by an element of the local ring
-`k[X]/(Xʳ⁺¹)`, and the representation is indecomposable; its dimension vector is constant equal
-to `r + 1` on the cycle, so different members are non-isomorphic.
+The infinite family lives on the full subquiver of $`Q` on the vertices of the cycle. Its $`r`-th
+member puts the truncated polynomial algebra $`k[X]/(X^{r+1})` at every vertex of the cycle; an
+arrow between $`x(n + 2)` and $`x(0)`, in either direction, acts by multiplication by $`X`, and
+every other arrow by the identity. Naturality along the arrows of the cycle other than the closing
+one forces an endomorphism to have the same component at every vertex, whatever their directions,
+and naturality along the closing arrow then says that this common component commutes with
+multiplication by $`X`. So the endomorphism is multiplication by an element of the local ring
+$`k[X]/(X^{r+1})`, and the representation is indecomposable; its dimension vector is constant equal
+to $`r + 1` on the cycle, so different members are non-isomorphic.
 
 Read through the underlying graph, this says that a quiver of finite representation type has a
-forest as underlying graph (`TauCeti.IsFiniteRepType.isAcyclic_underlyingGraph`): the cycles of
-length at least three are the copies of `SimpleGraph.cycleGraph`, which Mathlib's
-`SimpleGraph.isAcyclic_iff_free_cycleGraph` identifies as the obstructions to acyclicity. With the
-tree case of Gabriel's dichotomy (`TauCeti.IsFiniteRepType.posDef_titsForm_of_isTree`) this gives
-the dichotomy's converse half for every finite connected quiver with finitely many arrows between
-any two vertices
-(`TauCeti.IsFiniteRepType.posDef_titsForm_of_connected`).
+forest as underlying graph ({forward}`TauCeti.IsFiniteRepType.isAcyclic_underlyingGraph`): the
+cycles of length at least three are the copies of {name}`SimpleGraph.cycleGraph`, which Mathlib's
+{name}`SimpleGraph.isAcyclic_iff_free_cycleGraph` identifies as the obstructions to acyclicity. With
+the tree case of Gabriel's dichotomy ({name}`TauCeti.IsFiniteRepType.posDef_titsForm_of_isTree`)
+this gives the dichotomy's converse half for every finite connected quiver with finitely many arrows
+between any two vertices ({forward}`TauCeti.IsFiniteRepType.posDef_titsForm_of_connected`).
 
 ## Main results
 
-* `TauCeti.not_isFiniteRepType_of_injective_of_nonempty_hom_sum`: a cycle of length at least three,
-  in any orientation, obstructs finite representation type.
-* `TauCeti.not_isFiniteRepType_of_copy_cycleGraph`: so does a copy of `SimpleGraph.cycleGraph` in
-  the underlying graph.
-* `TauCeti.IsFiniteRepType.isAcyclic_underlyingGraph`: the underlying graph of a quiver of finite
-  representation type is acyclic.
-* `TauCeti.IsFiniteRepType.posDef_titsForm_of_connected`: **a finite connected quiver of finite
-  representation type has a positive definite Tits form.**
+* {forward}`TauCeti.not_isFiniteRepType_of_injective_of_nonempty_hom_sum`: a cycle of length at
+  least three, in any orientation, obstructs finite representation type.
+* {forward}`TauCeti.not_isFiniteRepType_of_copy_cycleGraph`: so does a copy of
+  {name}`SimpleGraph.cycleGraph` in the underlying graph.
+* {forward}`TauCeti.IsFiniteRepType.isAcyclic_underlyingGraph`: the underlying graph of a quiver of
+  finite representation type is acyclic.
+* {forward}`TauCeti.IsFiniteRepType.posDef_titsForm_of_connected`: *a finite connected quiver of
+  finite representation type has a positive definite Tits form.*
 
 ## Implementation notes
 
-The cycles here have length at least three because that is what the underlying simple graph can
-see: a cycle of length two is a pair of opposite arrows `a ⟶ b`, `b ⟶ a`, which the underlying
-graph records as a single edge, and a cycle of length one is a loop, excluded already by
-`TauCeti.IsFiniteRepType.isEmpty_hom_self`. The two-cycle obstruction is proved separately in
-`TauCeti.RepresentationTheory.Quiver.FiniteRepType.TwoCycle`. Length three is also what the
-construction below needs: the closing edge must be the only edge of the cycle joining
-`x (n + 2)` and `x 0`, so that the other arrows can act by the identity.
+The cycles here have length at least three because that is what the underlying simple graph can see:
+a cycle of length two is a pair of opposite arrows $`a \longrightarrow b`, $`b \longrightarrow a`,
+which the underlying graph records as a single edge, and a cycle of length one is a loop, excluded
+already by {name}`TauCeti.IsFiniteRepType.isEmpty_hom_self`. The two-cycle obstruction is proved
+separately in {module}`TauCeti.RepresentationTheory.Quiver.FiniteRepType.TwoCycle`. Length three is
+also what the construction below needs: the closing edge must be the only edge of the cycle joining
+$`x(n + 2)` and $`x(0)`, so that the other arrows can act by the identity.
 
 The construction and the indecomposability argument adapt the nilpotent Jordan blocks on the
-one-loop quiver in `TauCeti/RepresentationTheory/Quiver/OneLoop/FiniteRepType.lean`
-(`oneLoopNilpotentRepApp_root_mul` and `TauCeti.indecomposable_oneLoopNilpotentRep`), with the
-loop spread out around the cycle.
+one-loop quiver in {module}`TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType")}`TauCeti.oneLoopNilpotentRepApp_root_mul`
+and {name}`TauCeti.indecomposable_oneLoopNilpotentRep`), with the loop spread out around the cycle.
 
 The statements are for representations with vertex spaces in the universe of the base field, the
 universe in which the truncated polynomial algebras live.
 
 ## References
 
-* P. Gabriel, *Unzerlegbare Darstellungen I*, Manuscripta Math. **6** (1972), 71--103.
+* P. Gabriel, _Unzerlegbare Darstellungen I_, Manuscripta Math. *6* (1972), 71--103.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
 -/
@@ -89,15 +91,15 @@ variable {k : Type u} [Field k] {Q : Type v} [_root_.Quiver.{w} Q] {n : ℕ}
 
 section CycleRep
 
-/-- A vertex of the full subquiver of `Q` on a family `x : Fin (n + 3) → Q` of vertices, recorded by
-its position on the cycle. -/
+/-- A vertex of the full subquiver of {lean}`Q` on a family {lean}`x : Fin (n + 3) → Q` of vertices,
+recorded by its position on the cycle. -/
 @[ext]
 private structure CycleVertex (x : Fin (n + 3) → Q) where
   /-- The position of the vertex on the cycle. -/
   idx : Fin (n + 3)
 
-/-- The full subquiver of `Q` on the vertices `x i`: its arrows from `a` to `b` are the arrows of
-`Q` from `x a.idx` to `x b.idx`. -/
+/-- The full subquiver of {lean}`Q` on the vertices $`x(i)`: its arrows from $`a` to $`b` are the
+arrows of {lean}`Q` from $`x` at the index of $`a` to $`x` at the index of $`b`. -/
 private instance (x : Fin (n + 3) → Q) : _root_.Quiver.{w} (CycleVertex x) :=
   ⟨fun a b ↦ x a.idx ⟶ x b.idx⟩
 
@@ -109,7 +111,7 @@ private def cycleEmbedding {x : Fin (n + 3) → Q} (hx : Function.Injective x) :
   obj_injective _ _ h := CycleVertex.ext (hx h)
   map_injective := id
 
-/-- The closing edge of the cycle, joining its last vertex `n + 2` to its first vertex `0`. -/
+/-- The closing edge of the cycle, joining its last vertex $`n + 2` to its first vertex $`0`. -/
 private def IsClosing (i j : Fin (n + 3)) : Prop :=
   (i = Fin.last (n + 2) ∧ j = 0) ∨ (i = 0 ∧ j = Fin.last (n + 2))
 
@@ -117,23 +119,24 @@ private instance (i j : Fin (n + 3)) : Decidable (IsClosing i j) := by
   unfold IsClosing
   infer_instance
 
-/-- An edge `{i, i + 1}` of the cycle other than the closing one is not the closing edge, in either
-direction. This uses that the cycle has at least three vertices. -/
+/-- An edge $`\{i, i + 1\}` of the cycle other than the closing one is not the closing edge, in
+either direction. This uses that the cycle has at least three vertices. -/
 private theorem not_isClosing_castSucc_succ (i : Fin (n + 2)) :
     ¬ IsClosing i.castSucc i.succ ∧ ¬ IsClosing i.succ i.castSucc := by
   simp only [IsClosing, Fin.ext_iff, Fin.val_castSucc, Fin.val_succ, Fin.val_last, Fin.val_zero]
   omega
 
 variable (k) in
-/-- The scalar in `k[X]/(Xʳ⁺¹)` by which an arrow from position `i` to position `j` acts: the root
-`X` on the closing edge, `1` elsewhere. -/
+/-- The scalar in $`k[X]/(X^{r+1})` by which an arrow from position {lean}`i` to position {lean}`j`
+acts: the root {name}`X` on the closing edge, $`1` elsewhere. -/
 private noncomputable def cycleWeight (r : ℕ) (i j : Fin (n + 3)) :
     AdjoinRoot ((X : k[X]) ^ (r + 1)) :=
   if IsClosing i j then AdjoinRoot.root _ else 1
 
 variable (k) in
-/-- **The `r`-th member of the infinite family on a cycle**: `k[X]/(Xʳ⁺¹)` at every vertex, with an
-arrow on the closing edge acting by multiplication by `X` and every other arrow by the identity. -/
+/-- *The {lean}`r`-th member of the infinite family on a cycle*: $`k[X]/(X^{r+1})` at every vertex,
+with an arrow on the closing edge acting by multiplication by {name}`X` and every other arrow by the
+identity. -/
 private noncomputable def cycleRep (x : Fin (n + 3) → Q) (r : ℕ) :
     QuiverRep.{u, 0, w, u} k (CycleVertex x) :=
   Paths.lift
@@ -142,7 +145,7 @@ private noncomputable def cycleRep (x : Fin (n + 3) → Q) (r : ℕ) :
 
 variable {x : Fin (n + 3) → Q} {r : ℕ}
 
-/-- An arrow acts on `cycleRep k x r` by multiplication by its weight. -/
+/-- An arrow acts on {lean}`cycleRep k x r` by multiplication by its weight. -/
 private theorem cycleRep_map {a b : CycleVertex x} (e : a ⟶ b) :
     (cycleRep k x r).map (_root_.Quiver.Hom.toPath e) =
       ModuleCat.ofHom (LinearMap.mulLeft k (cycleWeight k r a.idx b.idx)) :=
@@ -156,8 +159,8 @@ private theorem cycleRep_map_apply {a b : CycleVertex x} (e : a ⟶ b)
   rw [cycleRep_map]
   rfl
 
-/-- The component at a vertex of an endomorphism of `cycleRep k x r`, as a linear map on
-`k[X]/(Xʳ⁺¹)`. -/
+/-- The component at a vertex of an endomorphism of {lean}`cycleRep k x r`, as a linear map on
+$`k[X]/(X^{r+1})`. -/
 private noncomputable def cycleApp (f : cycleRep k x r ⟶ cycleRep k x r) (a : CycleVertex x) :
     AdjoinRoot ((X : k[X]) ^ (r + 1)) →ₗ[k] AdjoinRoot ((X : k[X]) ^ (r + 1)) :=
   (f.app (a : Paths (CycleVertex x))).hom
@@ -171,7 +174,7 @@ private theorem cycleApp_id (a : CycleVertex x) :
 private theorem cycleApp_comp (f g : cycleRep k x r ⟶ cycleRep k x r) (a : CycleVertex x) :
     cycleApp (f ≫ g) a = (cycleApp g a).comp (cycleApp f a) := (rfl)
 
-/-- An endomorphism of `cycleRep k x r` is determined by its components. -/
+/-- An endomorphism of {lean}`cycleRep k x r` is determined by its components. -/
 private theorem cycleRep_hom_ext {f g : cycleRep k x r ⟶ cycleRep k x r}
     (h : ∀ a, cycleApp f a = cycleApp g a) : f = g :=
   NatTrans.ext (funext fun a ↦ ModuleCat.hom_ext (h a))
@@ -191,7 +194,7 @@ private theorem cycleApp_weight_mul (f : cycleRep k x r ⟶ cycleRep k x r) {a b
   rw [cycleRep_map_apply] at h
   exact h.trans (cycleRep_map_apply e _)
 
-/-- Along an arrow of weight `1`, an endomorphism has equal components at the two ends. -/
+/-- Along an arrow of weight $`1`, an endomorphism has equal components at the two ends. -/
 private theorem cycleApp_eq_of_hom (f : cycleRep k x r ⟶ cycleRep k x r) {a b : CycleVertex x}
     (e : a ⟶ b) (he : ¬ IsClosing a.idx b.idx) : cycleApp f b = cycleApp f a := by
   ext y
@@ -200,8 +203,8 @@ private theorem cycleApp_eq_of_hom (f : cycleRep k x r ⟶ cycleRep k x r) {a b 
 variable (hx : ∀ i, Nonempty ((x i ⟶ x (i + 1)) ⊕ (x (i + 1) ⟶ x i)))
 include hx
 
-/-- **An endomorphism has the same component at every vertex of the cycle.** Going round the cycle
-from the first vertex, each edge other than the closing one carries an arrow of weight `1`, in one
+/-- *An endomorphism has the same component at every vertex of the cycle.* Going round the cycle
+from the first vertex, each edge other than the closing one carries an arrow of weight $`1`, in one
 direction or the other, and naturality along it equates the components at its two ends. -/
 private theorem cycleApp_eq_first (f : cycleRep k x r ⟶ cycleRep k x r) (a : CycleVertex x) :
     cycleApp f a = cycleApp f ⟨0⟩ := by
@@ -214,8 +217,8 @@ private theorem cycleApp_eq_first (f : cycleRep k x r ⟶ cycleRep k x r) (a : C
     · exact (cycleApp_eq_of_hom f (a := ⟨i.castSucc⟩) (b := ⟨i.succ⟩) e hl).trans ih
     · exact (cycleApp_eq_of_hom f (a := ⟨i.succ⟩) (b := ⟨i.castSucc⟩) e hr).symm.trans ih
 
-/-- **The common component commutes with multiplication by `X`**: naturality along the closing edge,
-in whichever direction its arrow runs, with equal components at its two ends. -/
+/-- *The common component commutes with multiplication by {name}`X`*: naturality along the closing
+edge, in whichever direction its arrow runs, with equal components at its two ends. -/
 private theorem cycleApp_first_root_mul (f : cycleRep k x r ⟶ cycleRep k x r)
     (y : AdjoinRoot ((X : k[X]) ^ (r + 1))) :
     cycleApp f ⟨0⟩ (AdjoinRoot.root _ * y) = AdjoinRoot.root _ * cycleApp f ⟨0⟩ y := by
@@ -228,28 +231,28 @@ private theorem cycleApp_first_root_mul (f : cycleRep k x r ⟶ cycleRep k x r)
     simp only [cycleWeight, IsClosing, and_self, or_true, ↓reduceIte] at h
     rwa [cycleApp_eq_first hx f ⟨Fin.last (n + 2)⟩] at h
 
-/-- **An endomorphism is multiplication by its value at `1`**, at every vertex of the cycle. -/
+/-- *An endomorphism is multiplication by its value at $`1`*, at every vertex of the cycle. -/
 private theorem cycleApp_eq_mulRight (f : cycleRep k x r ⟶ cycleRep k x r) (a : CycleVertex x) :
     cycleApp f a = LinearMap.mulRight k (cycleApp f ⟨0⟩ 1) := by
   rw [cycleApp_eq_first hx f a]
   exact AdjoinRoot.eq_mulRight_of_root_mul (cycleApp_first_root_mul hx f)
 
 omit hx in
-/-- `cycleRep k x r` is finite-dimensional: its vertex spaces are `k[X]/(Xʳ⁺¹)`. -/
+/-- {lean}`cycleRep k x r` is finite-dimensional: its vertex spaces are $`k[X]/(X^{r+1})`. -/
 private theorem isFinDim_cycleRep : IsFinDim k (CycleVertex x) (cycleRep k x r) :=
   isFinDim_iff.mpr fun _ ↦ (monic_X_pow (R := k) (r + 1)).finite_adjoinRoot
 
 omit hx in
-/-- The dimension vector of `cycleRep k x r` is constant equal to `r + 1`. -/
+/-- The dimension vector of {lean}`cycleRep k x r` is constant equal to $`r + 1`. -/
 private theorem dimVector_cycleRep (a : CycleVertex x) : dimVector (cycleRep k x r) a = r + 1 := by
   rw [dimVector_apply]
   -- `AdjoinRoot f` *is* `k[X] ⧸ (f)`, so Mathlib's dimension formula for such a quotient applies.
   exact finrank_quotient_span_eq_natDegree.trans (natDegree_X_pow (r + 1))
 
-/-- **`cycleRep k x r` is indecomposable.** The value at `1` of the component at the first vertex
-records an endomorphism faithfully (`cycleApp_eq_mulRight`) in the local ring `k[X]/(Xʳ⁺¹)`
-(`TauCeti.isLocalRing_adjoinRoot_X_pow`), sending `0` to `0`, the identity to `1` and squares to
-squares. -/
+/-- *{lean}`cycleRep k x r` is indecomposable.* The value at $`1` of the component at the first
+vertex records an endomorphism faithfully ({name}`cycleApp_eq_mulRight`) in the local ring
+$`k[X]/(X^{r+1})` ({name}`TauCeti.isLocalRing_adjoinRoot_X_pow`), sending $`0` to $`0`, the identity
+to $`1` and squares to squares. -/
 private theorem indecomposable_cycleRep : Indecomposable (cycleRep k x r) := by
   have hext : ∀ f g : cycleRep k x r ⟶ cycleRep k x r, cycleApp f ⟨0⟩ 1 = cycleApp g ⟨0⟩ 1 →
       f = g := fun f g h ↦ cycleRep_hom_ext fun a ↦ by
@@ -261,7 +264,7 @@ private theorem indecomposable_cycleRep : Indecomposable (cycleRep k x r) := by
   · rw [cycleApp_comp, LinearMap.comp_apply, cycleApp_eq_mulRight hx f ⟨0⟩]
     simp
 
-/-- **The full subquiver on a cycle of length at least three has infinite representation type.** -/
+/-- *The full subquiver on a cycle of length at least three has infinite representation type.* -/
 private theorem not_isFiniteRepType_cycleVertex :
     ¬ IsFiniteRepType.{u, 0, w, u} k (CycleVertex x) :=
   not_isFiniteRepType_of_infinite (M := cycleRep k x) (fun _ ↦ isFinDim_cycleRep)
@@ -272,19 +275,19 @@ private theorem not_isFiniteRepType_cycleVertex :
 
 end CycleRep
 
-/-- **A cycle of length at least three obstructs finite representation type, in any orientation.**
-If `x 0, …, x (n + 2)` are pairwise distinct vertices of `Q`, with an arrow in one direction or the
-other between `x i` and `x (i + 1)` for each `i`, indices read modulo `n + 3`, then `Q` has infinite
-representation type over every field. -/
+/-- *A cycle of length at least three obstructs finite representation type, in any orientation.* If
+$`x 0, \ldots, x (n + 2)` are pairwise distinct vertices of {lean}`Q`, with an arrow in one
+direction or the other between $`x(i)` and $`x(i + 1)` for each $`i`, indices read modulo $`n + 3`,
+then {lean}`Q` has infinite representation type over every field. -/
 theorem not_isFiniteRepType_of_injective_of_nonempty_hom_sum (x : Fin (n + 3) → Q)
     (hinj : Function.Injective x) (hx : ∀ i, Nonempty ((x i ⟶ x (i + 1)) ⊕ (x (i + 1) ⟶ x i))) :
     ¬ IsFiniteRepType.{u, v, w, u} k Q := fun h ↦
   not_isFiniteRepType_cycleVertex hx (h.of_quiverEmbedding (cycleEmbedding hinj))
 
-/-- **A cycle in the underlying graph obstructs finite representation type.** If the underlying
-graph of `Q` contains a copy of the cycle graph on `n + 3` vertices, then `Q` has infinite
+/-- *A cycle in the underlying graph obstructs finite representation type.* If the underlying graph
+of {lean}`Q` contains a copy of the cycle graph on $`n + 3` vertices, then {lean}`Q` has infinite
 representation type over every field, whatever the directions and multiplicities of the arrows of
-`Q` along the copy. -/
+{lean}`Q` along the copy. -/
 theorem not_isFiniteRepType_of_copy_cycleGraph
     (f : (SimpleGraph.cycleGraph (n + 3)).Copy (underlyingGraph Q)) :
     ¬ IsFiniteRepType.{u, v, w, u} k Q := by
@@ -293,21 +296,24 @@ theorem not_isFiniteRepType_of_copy_cycleGraph
   rw [underlyingGraph_adj] at hadj
   exact nonempty_sum.mpr hadj.2
 
-/-- **The underlying graph of a quiver of finite representation type is a forest**: a cycle in it
-would obstruct finite representation type (`TauCeti.not_isFiniteRepType_of_copy_cycleGraph`). -/
+/-- *The underlying graph of a quiver of finite representation type is a forest*: a cycle in it
+would obstruct finite representation type ({name}`TauCeti.not_isFiniteRepType_of_copy_cycleGraph`).
+-/
 theorem IsFiniteRepType.isAcyclic_underlyingGraph (h : IsFiniteRepType.{u, v, w, u} k Q) :
     (underlyingGraph Q).IsAcyclic := by
   refine SimpleGraph.isAcyclic_iff_free_cycleGraph.mpr fun m hm ⟨f⟩ ↦ ?_
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 3 := ⟨m - 3, by omega⟩
   exact not_isFiniteRepType_of_copy_cycleGraph f h
 
-/-- **Finite representation type of a connected quiver forces a positive definite Tits form.** A
+/-- *Finite representation type of a connected quiver forces a positive definite Tits form.* A
 finite quiver of finite representation type whose underlying graph is connected has a positive
 definite Tits form.
 
-Its underlying graph is acyclic (`TauCeti.IsFiniteRepType.isAcyclic_underlyingGraph`), hence a
-tree, and the tree case is `TauCeti.IsFiniteRepType.posDef_titsForm_of_isTree`. This is the converse
-of `TauCeti.isFiniteRepType_of_titsForm_posDef` for such quivers. -/
+Its underlying graph is acyclic ({name}`TauCeti.IsFiniteRepType.isAcyclic_underlyingGraph`), hence a
+tree, and the tree case is {name}`TauCeti.IsFiniteRepType.posDef_titsForm_of_isTree`. This is the
+converse of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.FiniteRepType.PosDef")}`TauCeti.isFiniteRepType_of_titsForm_posDef`
+for such quivers. -/
 theorem IsFiniteRepType.posDef_titsForm_of_connected [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
     (h : IsFiniteRepType.{u, v, w, u} k Q)
     (hconn : (underlyingGraph Q).Connected) : (titsForm Q).PosDef :=

@@ -9,69 +9,75 @@ public import TauCeti.RepresentationTheory.Quiver.Reflection.DimensionVector
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Iterate
 import TauCeti.LinearAlgebra.Reflection
 import TauCeti.RepresentationTheory.Quiver.Reflection.EulerForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter transformation on the dimension vectors of a quiver
 
-Composing the simple reflections of a finite quiver `Q` at the successive vertices of a word
-`l = [i₁, …, iₙ]` gives the endomorphism `sᵢₙ ∘ ⋯ ∘ sᵢ₁` of the dimension-vector lattice `Q → ℤ`.
-The Coxeter transformation is the case of a word listing every vertex exactly once, taken in a
-sink-admissible order; it is the numerical shadow of the Coxeter functor, the composite of the
-Bernstein-Gelfand-Ponomarev reflection functors at `i₁, …, iₙ`. On an indecomposable representation
-other than the vertex simple at the current sink, and when the source spaces of the incoming arrows
-are finite-dimensional, each reflection functor acts on dimension vectors by the simple reflection
-at its vertex (`TauCeti.dimVector_reflectRep_of_indecomposable`); the excluded vertex simple is
-annihilated instead. Reflecting the quiver itself changes neither the polarized Tits form nor the
-simple reflections built from it
-(`TauCeti.vertexPreReflection_reflect_apply`), so the successive reflections may all be read in
-the original quiver.
+Composing the simple reflections of a finite quiver $`Q` at the successive vertices of a word
+$`l = [i_1, \ldots, i_n]` gives the endomorphism $`s_{in} \circ \cdots \circ s_{i1}` of the
+dimension-vector lattice $`Q \to \mathbb{Z}`. The Coxeter transformation is the case of a word
+listing every vertex exactly once, taken in a sink-admissible order; it is the numerical shadow of
+the Coxeter functor, the composite of the Bernstein-Gelfand-Ponomarev reflection functors at
+$`i_1, \ldots, i_n`. On an indecomposable representation other than the vertex simple at the current
+sink, and when the source spaces of the incoming arrows are finite-dimensional, each reflection
+functor acts on dimension vectors by the simple reflection at its vertex
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Indecomposable")}`TauCeti.dimVector_reflectRep_of_indecomposable`);
+the excluded vertex simple is annihilated instead. Reflecting the quiver itself changes neither the
+polarized Tits form nor the simple reflections built from it
+({name}`TauCeti.vertexPreReflection_reflect_apply`), so the successive reflections may all be read
+in the original quiver.
 
-Following `TauCeti.vertexPreReflection`, the composite is defined for an arbitrary word, and the
-results that need the Coxeter case say so through explicit `List.Nodup` and vertex-exhaustion
-hypotheses.
+Following {name}`TauCeti.vertexPreReflection`, the composite is defined for an arbitrary word, and
+the results that need the Coxeter case say so through explicit {name}`List.Nodup` and
+vertex-exhaustion hypotheses.
 
-The main result is that this composite has **no nonzero fixed vector** once the word runs over
-every vertex without repetition and the polarized Tits form has trivial radical, in particular
-whenever the Tits form is anisotropic, and so for a quiver of ADE type, where the Tits form is
-positive definite and `QuadraticMap.PosDef.anisotropic` applies. This is the engine of the
+The main result is that this composite has *no nonzero fixed vector* once the word runs over every
+vertex without repetition and the polarized Tits form has trivial radical, in particular whenever
+the Tits form is anisotropic, and so for a quiver of ADE type, where the Tits form is positive
+definite and {name}`QuadraticMap.PosDef.anisotropic` applies. This is the engine of the
 Bernstein-Gelfand-Ponomarev proof of Gabriel's theorem that forbids a nonzero dimension vector from
 being carried to itself after a full pass of the Coxeter functor. The finite-orbit argument in
-`TauCeti.exists_vertexPreReflectionList_pow_apply_neg` supplies the descent to a vertex simple
-without first passing through root-system combinatorics.
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Descent")}`TauCeti.exists_vertexPreReflectionList_pow_apply_neg`
+supplies the descent to a vertex simple without first passing through root-system combinatorics.
 
 ## Main definitions and results
 
-* `TauCeti.vertexPreReflectionList`: the composite of the simple reflections along a word in the
-  vertices, as a `ℤ`-linear endomorphism of the dimension-vector lattice. As with
-  `TauCeti.vertexPreReflection`, no hypothesis on the vertices is imposed.
-* `TauCeti.vertexReflectionList`: the same map as a linear automorphism, over a word in loopless
-  vertices, with `TauCeti.vertexReflectionList_symm` identifying its inverse as the automorphism
-  along the reversed word.
-* `TauCeti.vertexPreReflectionList_flatten_replicate`: repeating a word raises its reflection
-  product to the corresponding power, so a run of Coxeter passes is itself a reflection product.
-* `TauCeti.vertexPreReflectionList_reflectList`: the reflection product along a word does not
-  depend on the orientation of the quiver, so it is unchanged by reflecting the quiver along
+* {forward}`TauCeti.vertexPreReflectionList`: the composite of the simple reflections along a word
+  in the vertices, as a $`\mathbb{Z}`-linear endomorphism of the dimension-vector lattice. As with
+  {name}`TauCeti.vertexPreReflection`, no hypothesis on the vertices is imposed.
+* {forward}`TauCeti.vertexReflectionList`: the same map as a linear automorphism, over a word in
+  loopless vertices, with {forward}`TauCeti.vertexReflectionList_symm` identifying its inverse as
+  the automorphism along the reversed word.
+* {forward}`TauCeti.vertexPreReflectionList_flatten_replicate`: repeating a word raises its
+  reflection product to the corresponding power, so a run of Coxeter passes is itself a reflection
+  product.
+* {forward}`TauCeti.vertexPreReflectionList_reflectList`: the reflection product along a word does
+  not depend on the orientation of the quiver, so it is unchanged by reflecting the quiver along
   another word.
-* `TauCeti.nonneg_vertexPreReflectionList_take_append` and
-  `TauCeti.nonneg_vertexPreReflectionList_take_flatten_replicate`: nonnegativity of the
+* {forward}`TauCeti.nonneg_vertexPreReflectionList_take_append` and
+  {forward}`TauCeti.nonneg_vertexPreReflectionList_take_flatten_replicate`: nonnegativity of the
   intermediate vectors along a word is inherited by a concatenation and by a repetition.
-* `TauCeti.nonneg_vertexPreReflectionList_take_reverse`: reading a word with nonnegative
+* {forward}`TauCeti.nonneg_vertexPreReflectionList_take_reverse`: reading a word with nonnegative
   intermediate vectors backwards from its endpoint stays nonnegative.
-* `TauCeti.titsForm_vertexPreReflectionList` and
-  `TauCeti.bijOn_vertexPreReflectionList`: along a word in loopless vertices, the composite
+* {forward}`TauCeti.titsForm_vertexPreReflectionList` and
+  {forward}`TauCeti.bijOn_vertexPreReflectionList`: along a word in loopless vertices, the composite
   preserves the Tits form, and hence permutes each of its level sets, in particular the roots
-  `q(d) = 1`.
-* `TauCeti.titsPolarForm_eq_zero_of_vertexPreReflectionList_eq_self`: a vector fixed by the
+  $`q(d) = 1`.
+* {forward}`TauCeti.titsPolarForm_eq_zero_of_vertexPreReflectionList_eq_self`: a vector fixed by the
   composite along a repetition-free word in all the vertices lies in the radical of the polarized
   Tits form.
-* `TauCeti.vertexPreReflectionList_eq_self_iff`: consequently, once that radical is trivial the only
-  fixed vector is `0`; `TauCeti.vertexPreReflectionList_eq_self_iff_of_anisotropic` is the same
-  statement for an anisotropic Tits form.
+* {forward}`TauCeti.vertexPreReflectionList_eq_self_iff`: consequently, once that radical is trivial
+  the only fixed vector is $`0`;
+  {forward}`TauCeti.vertexPreReflectionList_eq_self_iff_of_anisotropic` is the same statement for an
+  anisotropic Tits form.
 
 ## References
 
-See Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and Derksen--Weyman,
-*An Introduction to Quiver Representations*.
+See Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Derksen--Weyman,
+_An Introduction to Quiver Representations_.
 -/
 
 public section
@@ -84,12 +90,12 @@ universe u v
 
 variable (Q : Type u) [Quiver.{v} Q] [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)] [DecidableEq Q]
 
-/-- The composite of the simple reflections at the vertices of a word, applied in the order in
-which they are listed, so that `l = [i₁, …, iₙ]` gives `sᵢₙ ∘ ⋯ ∘ sᵢ₁`. Over a repetition-free
-word running through all the vertices this is the Coxeter transformation.
+/-- The composite of the simple reflections at the vertices of a word, applied in the order in which
+they are listed, so that $`l = [i_1, \ldots, i_n]` gives $`s_{in} \circ \cdots \circ s_{i1}`. Over a
+repetition-free word running through all the vertices this is the Coxeter transformation.
 
-No hypothesis on the vertices is imposed here, following `TauCeti.vertexPreReflection`; over a
-word in loopless vertices `TauCeti.vertexReflectionList` packages this map as an
+No hypothesis on the vertices is imposed here, following {name}`TauCeti.vertexPreReflection`; over a
+word in loopless vertices {forward}`TauCeti.vertexReflectionList` packages this map as an
 automorphism. -/
 noncomputable def vertexPreReflectionList (l : List Q) : Module.End ℤ (Q → ℤ) :=
   (l.reverse.map (vertexPreReflection Q)).prod
@@ -129,7 +135,7 @@ theorem vertexPreReflectionList_reflectAt (q : _root_.Quiver.{v} Q)
 omit [Quiver Q] [∀ a b : Q, Fintype (a ⟶ b)] in
 /-- The composite of the simple reflections along a word is unchanged by reflecting the quiver
 structure along another word: the word-level form of
-`TauCeti.vertexPreReflectionList_reflectAt`. -/
+{name}`TauCeti.vertexPreReflectionList_reflectAt`. -/
 theorem vertexPreReflectionList_reflectList :
     ∀ (l' : List Q) (q : _root_.Quiver.{v} Q)
       (hq : ∀ a b : Q, Fintype (@_root_.Quiver.Hom Q q a b)) (l : List Q),
@@ -148,7 +154,7 @@ theorem vertexPreReflectionList_append (l₁ l₂ : List Q) :
       = vertexPreReflectionList Q l₂ * vertexPreReflectionList Q l₁ := by
   simp [vertexPreReflectionList, List.map_append, List.prod_append]
 
-/-- Repeating a word `N` times raises its reflection product to the `N`-th power. -/
+/-- Repeating a word {lean}`N` times raises its reflection product to the {lean}`N`-th power. -/
 @[simp]
 theorem vertexPreReflectionList_flatten_replicate (l : List Q) (N : ℕ) :
     vertexPreReflectionList Q (List.replicate N l).flatten = vertexPreReflectionList Q l ^ N := by
@@ -342,11 +348,12 @@ theorem vertexPreReflectionList_reverse_apply_append {l₂ : List Q}
   rw [vertexPreReflectionList_append, mul_apply_eq_comp, ← mul_apply_eq_comp,
     vertexPreReflectionList_reverse_mul Q hl₂, one_apply_eq_self]
 
-/-- **Reading a nonnegative reflection word backwards stays nonnegative.** If every intermediate
-vector of the word `l` applied to `d` is nonnegative, then every intermediate vector of the
-reversed word applied to the endpoint `sˡ d` is nonnegative, being one of the vectors of the
+/-- *Reading a nonnegative reflection word backwards stays nonnegative.* If every intermediate
+vector of the word {lean}`l` applied to {lean}`d` is nonnegative, then every intermediate vector of
+the reversed word applied to the endpoint $`s^l d` is nonnegative, being one of the vectors of the
 forward chain. This is the hypothesis the source-reflection composite of
-`TauCeti.indecomposable_and_dimVector_sourceReflectionFunctorList` asks for. -/
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Source.Composite")}`TauCeti.indecomposable_and_dimVector_sourceReflectionFunctorList`
+asks for. -/
 theorem nonneg_vertexPreReflectionList_take_reverse {l : List Q}
     (hl : ∀ i ∈ l, IsEmpty (i ⟶ i)) {d : Q → ℤ}
     (h : ∀ r ≤ l.length, 0 ≤ vertexPreReflectionList Q (l.take r) d) :
@@ -364,7 +371,7 @@ theorem nonneg_vertexPreReflectionList_take_reverse {l : List Q}
   rwa [List.take_left] at this
 
 /-- The reflection product along a word in loopless vertices permutes every level set of the
-Tits form; at the level `1` this says that it permutes the roots of `Q`. -/
+Tits form; at the level $`1` this says that it permutes the roots of {lean}`Q`. -/
 theorem bijOn_vertexPreReflectionList {l : List Q} (hl : ∀ i ∈ l, IsEmpty (i ⟶ i)) (n : ℤ) :
     Set.BijOn (vertexPreReflectionList Q l) {d : Q → ℤ | titsForm Q d = n}
       {d : Q → ℤ | titsForm Q d = n} := by
@@ -393,7 +400,7 @@ theorem titsPolarForm_single_eq_zero_of_vertexPreReflectionList_eq_self {l : Lis
   exact (Module.list_prod_map_preReflection_apply_eq_self_iff (Pi.linearIndependent_single_one Q ℤ)
     (List.nodup_reverse.mpr hnd)).mp hv i (List.mem_reverse.mpr hi)
 
-/-- A vector fixed by the reflection product along a repetition-free word in *all* the vertices
+/-- A vector fixed by the reflection product along a repetition-free word in _all_ the vertices
 lies in the radical of the polarized Tits form. -/
 theorem titsPolarForm_eq_zero_of_vertexPreReflectionList_eq_self {l : List Q} (hnd : l.Nodup)
     (hmem : ∀ i : Q, i ∈ l) {v : Q → ℤ} (hv : vertexPreReflectionList Q l v = v) (d : Q → ℤ) :
@@ -404,16 +411,17 @@ theorem titsPolarForm_eq_zero_of_vertexPreReflectionList_eq_self {l : List Q} (h
   exact Finset.sum_eq_zero fun i _ ↦ by
     rw [map_smul, LinearMap.smul_apply, smul_eq_mul, hsingle i, mul_zero]
 
-/-- **The Coxeter transformation of a quiver whose polarized Tits form has trivial radical fixes
-only the zero vector**, as soon as the word of vertices it is taken along is repetition-free and
+/-- *The Coxeter transformation of a quiver whose polarized Tits form has trivial radical fixes
+only the zero vector*, as soon as the word of vertices it is taken along is repetition-free and
 exhausts the vertices.
 
 This fixed-point obstruction is one input to the reflection induction behind Gabriel's theorem: no
 nonzero dimension vector survives a full pass of the Coxeter functor unchanged. For a positive
-definite Tits form, `TauCeti.exists_vertexPreReflectionList_pow_apply_neg` combines this obstruction
-with a finite-orbit argument to supply the descent without a separate root-height argument. An
-anisotropic Tits form has trivial radical, which is the form the hypothesis takes in
-`TauCeti.vertexPreReflectionList_eq_self_iff_of_anisotropic`. -/
+definite Tits form,
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Descent")}`TauCeti.exists_vertexPreReflectionList_pow_apply_neg`
+combines this obstruction with a finite-orbit argument to supply the descent without a separate
+root-height argument. An anisotropic Tits form has trivial radical, which is the form the hypothesis
+takes in {forward}`TauCeti.vertexPreReflectionList_eq_self_iff_of_anisotropic`. -/
 theorem vertexPreReflectionList_eq_self_iff
     (hsep : LinearMap.SeparatingRight (titsPolarForm Q)) {l : List Q} (hnd : l.Nodup)
     (hmem : ∀ i : Q, i ∈ l) (v : Q → ℤ) :
@@ -421,11 +429,11 @@ theorem vertexPreReflectionList_eq_self_iff
   ⟨fun hv ↦ hsep v (titsPolarForm_eq_zero_of_vertexPreReflectionList_eq_self Q hnd hmem hv),
     fun hv ↦ by rw [hv, map_zero]⟩
 
-/-- **The Coxeter transformation of a quiver with anisotropic Tits form fixes only the zero
-vector**: a vector in the radical of the polarized form is isotropic, since `⟨v, v⟩ = 2 q(v)`.
+/-- *The Coxeter transformation of a quiver with anisotropic Tits form fixes only the zero vector*:
+a vector in the radical of the polarized form is isotropic, since $`\langle v, v\rangle = 2 q(v)`.
 
 For a quiver of ADE type the Tits form is positive definite, and
-`QuadraticMap.PosDef.anisotropic` supplies the hypothesis. -/
+{name}`QuadraticMap.PosDef.anisotropic` supplies the hypothesis. -/
 theorem vertexPreReflectionList_eq_self_iff_of_anisotropic (hani : (titsForm Q).Anisotropic)
     {l : List Q} (hnd : l.Nodup) (hmem : ∀ i : Q, i ∈ l) (v : Q → ℤ) :
     vertexPreReflectionList Q l v = v ↔ v = 0 := by

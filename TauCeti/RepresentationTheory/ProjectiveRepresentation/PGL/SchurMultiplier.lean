@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.PGL.Basic
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.SchurMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Schur class of a projective representation depends only on its image in `PGL`
+# The Schur class of a projective representation depends only on its image in $`\operatorname{PGL}`
 
-Two projective representations on a module with a finite nonempty basis `b` that have the same
-image `toPGL b` in `PGL_ι(k)` have matrices differing by scalars, so they have the same class in
-the Schur multiplier (`TauCeti.IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq`).
+Two projective representations on a module with a finite nonempty basis $`b` that have the same
+image $`\operatorname{toPGL}(b)` in $`\operatorname{PGL}_{\iota}(k)` have matrices differing by
+scalars, so they have the same class in the Schur multiplier
+({forward}`TauCeti.IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq`).
 
 ## Main results
 
-* `TauCeti.IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq`: projective representations with the
-  same image in `PGL_ι(k)` have the same class in the Schur multiplier.
+* {forward}`TauCeti.IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq`: projective representations with
+  the same image in $`\operatorname{PGL}_{\iota}(k)` have the same class in the Schur multiplier.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace TauCeti
 variable {k G : Type} [CommRing k] [Group G] {V : Type*} [AddCommGroup V] [Module k V]
   {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
-/-- **Projective representations with the same image in `PGL_ι(k)` have the same class** in the
-Schur multiplier: their matrices in the basis `b` differ by scalars. -/
+/-- *Projective representations with the same image in $`\operatorname{PGL}_{\iota}(k)` have the
+same class* in the Schur multiplier: their matrices in the basis {lean}`b` differ by scalars. -/
 theorem IsProjectiveRep.cohomologyClass_eq_of_toPGL_eq {ρ ρ' : G → V ≃ₗ[k] V}
     {α β : G → G → kˣ} (h : IsProjectiveRep ρ α) (h' : IsProjectiveRep ρ' β)
     (b : Module.Basis ι k V) (hb : h'.toPGL b = h.toPGL b) :

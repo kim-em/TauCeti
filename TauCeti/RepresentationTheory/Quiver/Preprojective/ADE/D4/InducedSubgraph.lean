@@ -10,24 +10,26 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.InducedSubgraph
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Isomorphism
 import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.GraphGrading
 
-/-!
-# Characteristic-two cyclic classes from induced `D₄` subdiagrams
+set_option doc.verso true
 
-An induced copy of `D₄` in a finite graph gives a quotient of signless preprojective algebras.
-In characteristic two, lift the degree-four cyclic class of `D₄` along this quotient. Its lift
+/-!
+# Characteristic-two cyclic classes from induced $`D_4` subdiagrams
+
+An induced copy of $`D_4` in a finite graph gives a quotient of signless preprojective algebras.
+In characteristic two, lift the degree-four cyclic class of $`D_4` along this quotient. Its lift
 cannot be a sum of commutators, since algebra homomorphisms preserve sums of commutators.
-This applies in particular to the branching vertices of the finite `D` and `E` diagrams.
+This applies in particular to the branching vertices of the finite $`D` and $`E` diagrams.
 The copy must be induced: an arbitrary graph homomorphism does not give this quotient.
 
 Products use later-factor-first order. The lifted class traverses two distinct backtracks at
 the branch vertex. No field hypothesis is required, only a nontrivial commutative ring with
-`2 = 0`. Quotient carriers use the neighborhood enumerations `Fintype.ofFinite`.
+$`2 = 0`. Quotient carriers use the neighborhood enumerations {name}`Fintype.ofFinite`.
 
 ## References
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, https://arxiv.org/abs/math/0609006.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, for the bad-characteristic cyclic classes.
 -/
 
@@ -41,7 +43,7 @@ attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
 variable (k : Type*) [CommRing k] {V : Type*} [Finite V] {G : SimpleGraph V}
 
-/-- An induced `D₄` subdiagram detects a nonzero degree-four cyclic class in characteristic
+/-- An induced $`D_4` subdiagram detects a nonzero degree-four cyclic class in characteristic
 two. This holds over every nontrivial commutative coefficient ring. -/
 theorem exists_mem_signlessPreprojectiveGrade_four_notMem_commutatorSubmodule_of_d4_embedding
     [Nontrivial k] (f : zigzagD4Graph ↪g G) (h2 : (2 : k) = 0) :

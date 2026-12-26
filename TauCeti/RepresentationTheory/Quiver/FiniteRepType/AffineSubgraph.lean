@@ -8,45 +8,51 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 public import TauCeti.RepresentationTheory.Quiver.AffineE8.Zigzag
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Tree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs which are not Dynkin diagrams contain affine diagrams
 
 A connected finite simple graph which is not a simply-laced Dynkin diagram contains a copy, not
-necessarily induced, of the graph `TauCeti.AffineDynkinType.graph` of a valid affine simply-laced
-diagram other than `Ã₁`. For a tree the copy can be taken of affine type `Dₙ` (`n ≥ 4`), `E₆`,
-`E₇` or `E₈`. So an invariant of graphs which is detected on these affine diagrams and survives
-passing to a larger graph is present on every connected non-Dynkin graph, or on every non-Dynkin
-tree.
+necessarily induced, of the graph {name}`TauCeti.AffineDynkinType.graph` of a valid affine
+simply-laced diagram other than {forward_lean}`Ã₁`. For a tree the copy can be taken of affine type
+$`D_n` ($`n \ge 4`), $`E_6`, $`E_7` or $`E_8`. So an invariant of graphs which is detected on these
+affine diagrams and survives passing to a larger graph is present on every connected non-Dynkin
+graph, or on every non-Dynkin tree.
 
 The extended Dynkin trees already occur in Tau Ceti as the underlying graphs of the quivers
-`TauCeti.Quiver.AffineD m`, `TauCeti.Quiver.AffineE6`, `TauCeti.Quiver.AffineE7` and
-`TauCeti.Quiver.AffineE8`, on which Gabriel's theorem is proved, and the graph-theoretic half of
-that theorem, `SimpleGraph.IsTree.posDef_graphCartanMatrix`, says that a finite tree containing
-none of them is a Dynkin diagram. This file shows that the affine diagrams `Dₘ₊₄`, `E₆`, `E₇` and
-`E₈` of `TauCeti.AffineDynkinType` are contained in those underlying graphs, by explicit vertex
-maps, and restates the forbidden-subgraph theorem in terms of `TauCeti.AffineDynkinType`. A graph
-with a cycle contains the cycle `Ãₙ`
-(`SimpleGraph.exists_isContained_affineDynkinType_A_of_not_isAcyclic`), which gives the statement
-for connected graphs.
+{forward_lean}`TauCeti.Quiver.AffineD m`, {name}`TauCeti.Quiver.AffineE6`,
+{name}`TauCeti.Quiver.AffineE7` and {name}`TauCeti.Quiver.AffineE8`, on which Gabriel's theorem is
+proved, and the graph-theoretic half of that theorem,
+{name}`SimpleGraph.IsTree.posDef_graphCartanMatrix`, says that a finite tree containing none of them
+is a Dynkin diagram. This file shows that the affine diagrams $`D_{m+4}`, $`E_6`, $`E_7` and $`E_8`
+of {name}`TauCeti.AffineDynkinType` are contained in those underlying graphs, by explicit vertex
+maps, and restates the forbidden-subgraph theorem in terms of {name}`TauCeti.AffineDynkinType`. A
+graph with a cycle contains the cycle {forward_lean}`Ãₙ`
+({name}`SimpleGraph.exists_isContained_affineDynkinType_A_of_not_isAcyclic`), which gives the
+statement for connected graphs.
 
 ## Main results
 
-* `TauCeti.AffineDynkinType.graph_D_isContained_underlyingGraph_affineD`,
-  `graph_E6_isContained_underlyingGraph_affineE6`,
-  `graph_E7_isContained_underlyingGraph_affineE7` and
-  `graph_E8_isContained_underlyingGraph_affineE8`: the affine diagrams are contained in the
-  underlying graphs of the extended Dynkin quivers.
-* `SimpleGraph.IsTree.isContained_affineDynkinType_of_not_exists_dynkinType_iso`: a finite tree
-  which is not a Dynkin diagram contains a copy of affine `Dₙ` (`n ≥ 4`), `E₆`, `E₇` or `E₈`.
-* `SimpleGraph.Connected.exists_isContained_affineDynkinType_of_not_exists_dynkinType_iso`: a
-  connected finite graph which is not a Dynkin diagram contains a copy of the graph of a valid
-  affine diagram other than `Ã₁`.
+* {forward}`TauCeti.AffineDynkinType.graph_D_isContained_underlyingGraph_affineD`,
+  {forward (full := TauCeti.AffineDynkinType.graph_E6_isContained_underlyingGraph_affineE6)}`graph_E6_isContained_underlyingGraph_affineE6`,
+  {forward (full := TauCeti.AffineDynkinType.graph_E7_isContained_underlyingGraph_affineE7)}`graph_E7_isContained_underlyingGraph_affineE7`
+  and
+  {forward (full := TauCeti.AffineDynkinType.graph_E8_isContained_underlyingGraph_affineE8)}`graph_E8_isContained_underlyingGraph_affineE8`:
+  the affine diagrams are contained in the underlying graphs of the extended Dynkin quivers.
+* {forward}`SimpleGraph.IsTree.isContained_affineDynkinType_of_not_exists_dynkinType_iso`: a finite
+  tree which is not a Dynkin diagram contains a copy of affine $`D_n` ($`n \ge 4`), $`E_6`, $`E_7`
+  or $`E_8`.
+* {forward}`SimpleGraph.Connected.exists_isContained_affineDynkinType_of_not_exists_dynkinType_iso`:
+  a connected finite graph which is not a Dynkin diagram contains a copy of the graph of a valid
+  affine diagram other than {forward_lean}`Ã₁`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4.
-* V. G. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4 and Table Aff 1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4.
+* V. G. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4 and Table Aff 1.
 -/
 
 public section
@@ -57,9 +63,9 @@ namespace AffineDynkinType
 
 open _root_.TauCeti.Quiver
 
-/-- **Affine `Dₘ₊₄` is contained in the underlying graph of `TauCeti.Quiver.AffineD m`.** The
-chain `1, …, m + 1` of `Dₘ₊₄` goes to the spine, its ends `0` and `m + 2` to the leaves `0` and
-`2`, and the leaves `m + 3` and `m + 4` to the leaves `1` and `3`. -/
+/-- *Affine $`D_{m+4}` is contained in the underlying graph of {lean}`TauCeti.Quiver.AffineD m`.*
+The chain $`1, \ldots, m + 1` of $`D_{m+4}` goes to the spine, its ends $`0` and $`m + 2` to the
+leaves $`0` and $`2`, and the leaves $`m + 3` and $`m + 4` to the leaves $`1` and $`3`. -/
 theorem graph_D_isContained_underlyingGraph_affineD (m : ℕ) :
     (D (m + 4)).graph.IsContained (underlyingGraph (Quiver.AffineD m)) := by
   let φ : Fin (m + 4 + 1) → Quiver.AffineD m := fun i ↦
@@ -89,9 +95,9 @@ theorem graph_D_isContained_underlyingGraph_affineD (m : ℕ) :
       rcases hφ j with ⟨hj, hφj⟩ | ⟨hj, hφj⟩ | ⟨hj, hφj⟩ | ⟨hj, hφj⟩ | ⟨hj, hφj⟩ <;>
       rw [hφi, hφj] <;> simp [Fin.ext_iff] <;> omega
 
-/-- **Affine `E₆` is contained in the underlying graph of `TauCeti.Quiver.AffineE6`.** The
-trivalent node `0` goes to the centre, and the arm `2 k + 1, 2 k + 2` to the inner and outer
-vertices of the arm `k`. -/
+/-- *Affine $`E_6` is contained in the underlying graph of {name}`TauCeti.Quiver.AffineE6`.* The
+trivalent node $`0` goes to the centre, and the arm $`2k + 1, 2k + 2` to the inner and outer
+vertices of the arm $`k`. -/
 theorem graph_E6_isContained_underlyingGraph_affineE6 :
     E6.graph.IsContained (underlyingGraph Quiver.AffineE6) := by
   let φ : Fin 7 → Quiver.AffineE6 :=
@@ -106,9 +112,9 @@ theorem graph_E6_isContained_underlyingGraph_affineE6 :
       | exact Or.inl ⟨Quiver.AffineE6.outerArrow _⟩
       | exact Or.inr ⟨Quiver.AffineE6.outerArrow _⟩
 
-/-- **Affine `E₇` is contained in the underlying graph of `TauCeti.Quiver.AffineE7`.** The
-trivalent node `0` goes to the centre, the leaf `1` to the short vertex, and the arms `2, 3, 4`
-and `5, 6, 7` to the inner, middle and outer vertices of the two long arms. -/
+/-- *Affine $`E_7` is contained in the underlying graph of {name}`TauCeti.Quiver.AffineE7`.* The
+trivalent node $`0` goes to the centre, the leaf $`1` to the short vertex, and the arms $`2, 3, 4`
+and $`5, 6, 7` to the inner, middle and outer vertices of the two long arms. -/
 theorem graph_E7_isContained_underlyingGraph_affineE7 :
     E7.graph.IsContained (underlyingGraph Quiver.AffineE7) := by
   let φ : Fin 8 → Quiver.AffineE7 :=
@@ -127,10 +133,10 @@ theorem graph_E7_isContained_underlyingGraph_affineE7 :
       | exact Or.inl ⟨Quiver.AffineE7.Arrow.outerMiddle _⟩
       | exact Or.inr ⟨Quiver.AffineE7.Arrow.outerMiddle _⟩
 
-/-- **Affine `E₈` is contained in the underlying graph of `TauCeti.Quiver.AffineE8`.** This is
-the graph isomorphism `TauCeti.affineE8UnderlyingGraphIso`, which sends the trivalent node `0` to
-the centre, the leaf `1` to the short vertex, the arm `2, 3` to the medium arm, and the arm
-`4, …, 8` to the long arm, each numbered outwards. -/
+/-- *Affine $`E_8` is contained in the underlying graph of {name}`TauCeti.Quiver.AffineE8`.* This is
+the graph isomorphism {name}`TauCeti.affineE8UnderlyingGraphIso`, which sends the trivalent node
+$`0` to the centre, the leaf $`1` to the short vertex, the arm $`2, 3` to the medium arm, and the
+arm $`4, \ldots, 8` to the long arm, each numbered outwards. -/
 theorem graph_E8_isContained_underlyingGraph_affineE8 :
     E8.graph.IsContained (underlyingGraph Quiver.AffineE8) :=
   affineE8UnderlyingGraphIso.isContained'
@@ -145,9 +151,10 @@ open TauCeti
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- **A finite tree which is not a Dynkin diagram contains affine `Dₙ`, `E₆`, `E₇` or `E₈`.** If
-a finite tree is not isomorphic to the diagram of any valid Dynkin type, then it contains a copy,
-not necessarily induced, of affine `Dₙ` for some `n ≥ 4`, or of affine `E₆`, `E₇` or `E₈`. -/
+/-- *A finite tree which is not a Dynkin diagram contains affine $`D_n`, $`E_6`, $`E_7` or $`E_8`.*
+If a finite tree is not isomorphic to the diagram of any valid Dynkin type, then it contains a copy,
+not necessarily induced, of affine $`D_n` for some $`n \ge 4`, or of affine $`E_6`, $`E_7` or
+$`E_8`. -/
 theorem IsTree.isContained_affineDynkinType_of_not_exists_dynkinType_iso [Finite V]
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
@@ -165,11 +172,11 @@ theorem IsTree.isContained_affineDynkinType_of_not_exists_dynkinType_iso [Finite
   · exact fun h ↦ hE₇ (AffineDynkinType.graph_E7_isContained_underlyingGraph_affineE7.trans h)
   · exact fun h ↦ hE₈ (AffineDynkinType.graph_E8_isContained_underlyingGraph_affineE8.trans h)
 
-/-- **A connected finite graph which is not a Dynkin diagram contains an affine diagram.** If a
+/-- *A connected finite graph which is not a Dynkin diagram contains an affine diagram.* If a
 connected finite simple graph is not isomorphic to the diagram of any valid Dynkin type, then it
 contains a copy, not necessarily induced, of the graph of a valid affine simply-laced diagram other
-than `Ã₁`: a cycle `Ãₙ` with `n ≥ 2` if the graph has a cycle, and otherwise affine `Dₙ`, `E₆`,
-`E₇` or `E₈`. -/
+than {forward_lean}`Ã₁`: a cycle {forward_lean}`Ãₙ` with $`n \ge 2` if the graph has a cycle, and
+otherwise affine $`D_n`, $`E_6`, $`E_7` or $`E_8`. -/
 theorem Connected.exists_isContained_affineDynkinType_of_not_exists_dynkinType_iso [Finite V]
     (hG : G.Connected)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :

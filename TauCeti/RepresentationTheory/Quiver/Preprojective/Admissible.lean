@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Basic
 public import TauCeti.RepresentationTheory.Quiver.Radical
 
+set_option doc.verso true
+
 /-!
 # The quadratic bound on preprojective relations
 
@@ -25,7 +27,7 @@ open _root_.Quiver PathAlgebra
 
 universe u v w
 
-/-- **The preprojective relation ideal is contained in the square of the arrow ideal.**
+/-- *The preprojective relation ideal is contained in the square of the arrow ideal.*
 Every term of the global relator is a backtrack of length two. -/
 theorem preprojectiveIdeal_le_arrowIdeal_sq (k : Type w) {Q : Type u} [CommRing k]
     [Quiver.{v} Q] [Fintype Q] [∀ i j : Q, Fintype (i ⟶ j)] :
@@ -48,7 +50,7 @@ theorem preprojectiveIdeal_le_arrowIdeal_sq (k : Type w) {Q : Type u} [CommRing 
       (ofPath_mem_arrowIdeal_pow _)
   exact sub_mem hhead htail
 
-/-- **The vertex idempotents survive in the preprojective algebra**: over a nontrivial ring the
+/-- *The vertex idempotents survive in the preprojective algebra*: over a nontrivial ring the
 class of a vertex idempotent is nonzero, since the relation ideal lies in the square of the arrow
 ideal, which contains no vertex idempotent. -/
 theorem preprojectiveMk_vertexIdempotent_ne_zero (k : Type w) {Q : Type u} [CommRing k]

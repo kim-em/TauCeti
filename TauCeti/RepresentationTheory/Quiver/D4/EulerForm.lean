@@ -8,46 +8,50 @@ module
 public import TauCeti.RepresentationTheory.Quiver.D4.Basic
 public import TauCeti.RepresentationTheory.Quiver.EulerForm
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler and Tits forms of the `D₄` quiver
+# The Euler and Tits forms of the $`D_4` quiver
 
-This file evaluates the Euler and Tits forms of the `D₄` quiver in the coordinates of its four
-vertices and reads off their positive roots. Writing `c` for the value at the centre and `aᵢ` for
+This file evaluates the Euler and Tits forms of the $`D_4` quiver in the coordinates of its four
+vertices and reads off their positive roots. Writing $`c` for the value at the centre and $`a_i` for
 the values at the three outer vertices,
 
-* `titsForm d = c ^ 2 + ∑ᵢ aᵢ ^ 2 - c * ∑ᵢ aᵢ`, and four times it is the sum of squares
-  `c ^ 2 + ∑ᵢ (2 aᵢ - c) ^ 2`, so the form is **positive definite**: `D₄` is a Dynkin quiver;
-* consequently a dimension vector `d ≥ 0` of Tits norm one has `c ≤ 2`, and the **nonnegative**
-  vectors of Tits norm one are exactly **twelve** in number -- the three outer simple roots, the
-  eight vectors with a `1` at the centre and an arbitrary `0/1` pattern outside (`s = ∅` being the
-  central simple root), and the highest root `(1,1,1;2)`.
+* $`\operatorname{titsForm}(d) = c^2 + \sum_i a_i^2 - c \sum_i a_i`, and four times it is the sum of
+  squares $`c^2 + \sum_i (2 a_i - c)^2`, so the form is *positive definite*: $`D_4` is a Dynkin
+  quiver;
+* consequently a dimension vector $`d \ge 0` of Tits norm one has $`c \le 2`, and the *nonnegative*
+  vectors of Tits norm one are exactly *twelve* in number -- the three outer simple roots, the eight
+  vectors with a $`1` at the centre and an arbitrary $`0/1` pattern outside ($`s = \emptyset` being
+  the central simple root), and the highest root $`(1,1,1;2)`.
 
-Twelve is the number of positive roots of the root system `D₄`, so this is the standard check that
-the positive-root count of a quiver is correct beyond type `A`, where
-`TauCeti.Quiver.Kronecker.EulerForm` already tests it.
+Twelve is the number of positive roots of the root system $`D_4`, so this is the standard check that
+the positive-root count of a quiver is correct beyond type $`A`, where
+the Kronecker quiver's Euler form module already tests it.
 
 ## Main definitions
 
-* `TauCeti.Quiver.D4.rootVector`: the dimension vector with a given value at the centre and a `1`
-  at each outer vertex of a given set. Every positive root has this shape.
-* `TauCeti.Quiver.D4.posRoot`: the twelve positive roots, indexed by
-  `Fin 3 ⊕ Finset (Fin 3) ⊕ Unit`.
+* {forward}`TauCeti.Quiver.D4.rootVector`: the dimension vector with a given value at the centre and
+  a $`1` at each outer vertex of a given set. Every positive root has this shape.
+* {forward}`TauCeti.Quiver.D4.posRoot`: the twelve positive roots, indexed by
+  {lean}`Fin 3 ⊕ Finset (Fin 3) ⊕ Unit`.
 
 ## Main results
 
-* `TauCeti.Quiver.D4.eulerForm_apply` and `TauCeti.Quiver.D4.titsForm_apply`: the two forms in
-  coordinates, and `TauCeti.Quiver.D4.four_mul_titsForm` the sum-of-squares identity behind
-  everything else.
-* `TauCeti.Quiver.D4.titsForm_posDef`: the Tits form of `D₄` is positive definite.
-* `TauCeti.Quiver.D4.titsForm_eq_one_iff_of_nonneg`: a nonnegative dimension vector has Tits norm
-  one exactly when it is one of the listed positive roots.
-* `TauCeti.Quiver.D4.card_positiveRoots`: there are exactly twelve of them.
+* {forward}`TauCeti.Quiver.D4.eulerForm_apply` and {forward}`TauCeti.Quiver.D4.titsForm_apply`: the
+  two forms in coordinates, and {forward}`TauCeti.Quiver.D4.four_mul_titsForm` the sum-of-squares
+  identity behind everything else.
+* {forward}`TauCeti.Quiver.D4.titsForm_posDef`: the Tits form of $`D_4` is positive definite.
+* {forward}`TauCeti.Quiver.D4.titsForm_eq_one_iff_of_nonneg`: a nonnegative dimension vector has
+  Tits norm one exactly when it is one of the listed positive roots.
+* {forward}`TauCeti.Quiver.D4.card_positiveRoots`: there are exactly twelve of them.
 
 ## References
 
-See Derksen--Weyman, *An Introduction to Quiver Representations*, and Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Ch. VII.
+See Derksen--Weyman, _An Introduction to Quiver Representations_, and Assem--Simson--Skowroński,
+_Elements of the Representation Theory of Associative Algebras I_, Ch. VII.
 -/
 
 public section
@@ -60,8 +64,8 @@ namespace Quiver.D4
 
 /-! ### The two forms in coordinates -/
 
-/-- The Euler form of the `D₄` quiver in the coordinates of its four vertices: the three arrows
-contribute the single term `(∑ᵢ dᵢ) · e_center`. -/
+/-- The Euler form of the $`D_4` quiver in the coordinates of its four vertices: the three arrows
+contribute the single term $`\left(\sum_i d_i\right) \cdot e_{\mathrm{center}}`. -/
 -- Deliberately not `@[simp]`: `TauCeti.eulerForm_def` is already `simp` and rewrites `eulerForm`
 -- to its defining sums, which is the normal form this lemma also produces.
 theorem eulerForm_apply (d e : D4 → ℤ) :
@@ -70,8 +74,8 @@ theorem eulerForm_apply (d e : D4 → ℤ) :
   rw [eulerForm_eq_sum_card]
   simp [Finset.sum_mul]
 
-/-- The Tits form of the `D₄` quiver: `q(d) = c ^ 2 + ∑ᵢ aᵢ ^ 2 - c * ∑ᵢ aᵢ` for `c` the value at
-the centre and `aᵢ` the values at the outer vertices. -/
+/-- The Tits form of the $`D_4` quiver: $`q(d) = c^2 + \sum_i a_i^2 - c \sum_i a_i` for $`c` the
+value at the centre and $`a_i` the values at the outer vertices. -/
 -- Deliberately not `@[simp]`, for the same reason as `eulerForm_apply`.
 theorem titsForm_apply (d : D4 → ℤ) :
     titsForm D4 d = d center ^ 2 + ∑ i, d (outer i) ^ 2 - d center * ∑ i, d (outer i) := by
@@ -79,15 +83,15 @@ theorem titsForm_apply (d : D4 → ℤ) :
   simp only [← pow_two]
   ring
 
-/-- **Four times the Tits form of `D₄` is a sum of four squares.** This single identity carries the
-positive definiteness of the form and the bound `c ≤ 2` on the central coordinate of a root. -/
+/-- *Four times the Tits form of $`D_4` is a sum of four squares.* This single identity carries the
+positive definiteness of the form and the bound $`c \le 2` on the central coordinate of a root. -/
 theorem four_mul_titsForm (d : D4 → ℤ) :
     4 * titsForm D4 d = d center ^ 2 + ∑ i, (2 * d (outer i) - d center) ^ 2 := by
   rw [titsForm_apply]
   simp only [Fin.sum_univ_three]
   ring
 
-/-- The Tits form of `D₄` is positive semidefinite. -/
+/-- The Tits form of $`D_4` is positive semidefinite. -/
 theorem titsForm_nonneg (d : D4 → ℤ) : 0 ≤ titsForm D4 d := by
   have hsum : 0 ≤ ∑ i, (2 * d (outer i) - d center) ^ 2 :=
     Finset.sum_nonneg fun i _ => sq_nonneg _
@@ -95,7 +99,7 @@ theorem titsForm_nonneg (d : D4 → ℤ) : 0 ≤ titsForm D4 d := by
   have h := four_mul_titsForm d
   linarith
 
-/-- **The Tits form of `D₄` is positive definite**, so `D₄` is a Dynkin quiver and, by Gabriel's
+/-- *The Tits form of $`D_4` is positive definite*, so $`D_4` is a Dynkin quiver and, by Gabriel's
 dichotomy, of finite representation type. -/
 theorem titsForm_posDef : (titsForm D4).PosDef := by
   intro d hd
@@ -119,8 +123,8 @@ theorem titsForm_posDef : (titsForm D4).PosDef := by
 
 /-! ### The shape of a positive root -/
 
-/-- The dimension vector of `D₄` with the value `c` at the centre and a `1` at each outer vertex
-lying in `s`. Every nonnegative dimension vector of Tits norm one has this shape. -/
+/-- The dimension vector of $`D_4` with the value {lean}`c` at the centre and a $`1` at each outer
+vertex lying in {lean}`s`. Every nonnegative dimension vector of Tits norm one has this shape. -/
 def rootVector (c : ℤ) (s : Finset (Fin 3)) : D4 → ℤ
   | .center => c
   | .outer j => if j ∈ s then 1 else 0
@@ -151,8 +155,8 @@ theorem sum_rootVector_outer (c : ℤ) (s : Finset (Fin 3)) :
   simp only [rootVector_outer]
   rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul, mul_one]
 
-/-- **The Tits form on a root vector.** Because the outer coordinates are `0` or `1`, they are
-their own squares, and `q(rootVector c s) = c ^ 2 + (1 - c) * #s`. -/
+/-- *The Tits form on a root vector.* Because the outer coordinates are $`0` or $`1`, they are
+their own squares, and $`q(\operatorname{rootVector}(c, s)) = c^2 + (1 - c) \cdot \#s`. -/
 theorem titsForm_rootVector (c : ℤ) (s : Finset (Fin 3)) :
     titsForm D4 (rootVector c s) = c ^ 2 + (1 - c) * s.card := by
   have hsq : ∀ j : Fin 3, rootVector c s (outer j) ^ 2 = rootVector c s (outer j) := by
@@ -175,8 +179,8 @@ theorem rootVector_eq_iff {c c' : ℤ} {s s' : Finset (Fin 3)} :
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- A dimension vector all of whose outer coordinates are `0` or `1` is the root vector at its own
-central coordinate and the set of outer vertices where it takes the value `1`. -/
+/-- A dimension vector all of whose outer coordinates are $`0` or $`1` is the root vector at its own
+central coordinate and the set of outer vertices where it takes the value $`1`. -/
 private theorem eq_rootVector_filter {d : D4 → ℤ}
     (hbin : ∀ i, d (outer i) = 0 ∨ d (outer i) = 1) :
     d = rootVector (d center) (Finset.univ.filter fun i => d (outer i) = 1) := by
@@ -198,17 +202,17 @@ private theorem card_filter_eq_sum {d : D4 → ℤ}
 
 /-! ### The twelve positive roots -/
 
-/-- **The central coordinate of a root of `D₄` has absolute value at most `2`**: a dimension vector
-of Tits norm one, not necessarily nonnegative, has `|d center| ≤ 2`. -/
+/-- *The central coordinate of a root of $`D_4` has absolute value at most $`2`*: a dimension vector
+of Tits norm one, not necessarily nonnegative, has {lean}`|d center| ≤ 2`. -/
 theorem abs_center_le_two_of_titsForm_eq_one {d : D4 → ℤ} (h : titsForm D4 d = 1) :
     |d center| ≤ 2 := by
   have hsum : 0 ≤ ∑ i, (2 * d (outer i) - d center) ^ 2 :=
     Finset.sum_nonneg fun i _ => sq_nonneg _
   exact abs_le.mpr ⟨by nlinarith [four_mul_titsForm d], by nlinarith [four_mul_titsForm d]⟩
 
-/-- **The positive roots of `D₄` with central coordinate `0`** are the three outer simple roots:
+/-- *The positive roots of $`D_4` with central coordinate $`0`* are the three outer simple roots:
 a nonnegative dimension vector of Tits norm one vanishing at the centre is a root vector with a
-single `1` outside. -/
+single $`1` outside. -/
 theorem exists_eq_rootVector_zero_of_titsForm_eq_one {d : D4 → ℤ} (hd : 0 ≤ d)
     (h : titsForm D4 d = 1) (hc : d center = 0) :
     ∃ s : Finset (Fin 3), d = rootVector 0 s ∧ s.card = 1 := by
@@ -229,9 +233,9 @@ theorem exists_eq_rootVector_zero_of_titsForm_eq_one {d : D4 → ℤ} (hd : 0 �
     linarith
   exact ⟨_, hc ▸ eq_rootVector_filter hbin, by exact_mod_cast (card_filter_eq_sum hbin).trans hsum⟩
 
-/-- **The positive roots of `D₄` with central coordinate `1`**: a dimension vector of Tits norm one
-with a `1` at the centre, not necessarily nonnegative, is a root vector, that is, has an arbitrary
-`0/1` pattern outside. -/
+/-- *The positive roots of $`D_4` with central coordinate $`1`*: a dimension vector of Tits norm one
+with a $`1` at the centre, not necessarily nonnegative, is a root vector, that is, has an arbitrary
+$`0/1` pattern outside. -/
 theorem exists_eq_rootVector_one_of_titsForm_eq_one {d : D4 → ℤ} (h : titsForm D4 d = 1)
     (hc : d center = 1) : ∃ s : Finset (Fin 3), d = rootVector 1 s := by
   have ht := titsForm_apply d
@@ -246,8 +250,8 @@ theorem exists_eq_rootVector_one_of_titsForm_eq_one {d : D4 → ℤ} (h : titsFo
     exact eq_zero_or_one_of_sq_eq_self (sub_eq_zero.mp hi)
   exact ⟨_, hc ▸ eq_rootVector_filter hbin⟩
 
-/-- **The positive root of `D₄` with central coordinate `2`** is the highest root: a dimension
-vector of Tits norm one with a `2` at the centre, not necessarily nonnegative, has a `1` at every
+/-- *The positive root of $`D_4` with central coordinate $`2`* is the highest root: a dimension
+vector of Tits norm one with a $`2` at the centre, not necessarily nonnegative, has a $`1` at every
 outer vertex. -/
 theorem eq_rootVector_two_of_titsForm_eq_one {d : D4 → ℤ} (h : titsForm D4 d = 1)
     (hc : d center = 2) : d = rootVector 2 Finset.univ := by
@@ -266,10 +270,10 @@ theorem eq_rootVector_two_of_titsForm_eq_one {d : D4 → ℤ} (h : titsForm D4 d
       simp only [rootVector_outer, Finset.mem_univ, ↓reduceIte]
       linarith [pow_eq_zero_iff two_ne_zero |>.mp hi]
 
-/-- **The positive roots of the `D₄` Tits form.** A nonnegative dimension vector has Tits norm one
-exactly when it is a root vector of one of three kinds: an outer simple root (`0` at the centre and
-a single outer `1`), a vector with a `1` at the centre and an arbitrary `0/1` pattern outside, or
-the highest root (`2` at the centre and a `1` at every outer vertex). -/
+/-- *The positive roots of the $`D_4` Tits form.* A nonnegative dimension vector has Tits norm one
+exactly when it is a root vector of one of three kinds: an outer simple root ($`0` at the centre and
+a single outer $`1`), a vector with a $`1` at the centre and an arbitrary $`0/1` pattern outside, or
+the highest root ($`2` at the centre and a $`1` at every outer vertex). -/
 theorem titsForm_eq_one_iff_of_nonneg {d : D4 → ℤ} (hd : 0 ≤ d) :
     titsForm D4 d = 1 ↔ ∃ (c : ℤ) (s : Finset (Fin 3)),
       d = rootVector c s ∧ ((c = 0 ∧ s.card = 1) ∨ c = 1 ∨ (c = 2 ∧ s = Finset.univ)) := by
@@ -292,9 +296,10 @@ theorem titsForm_eq_one_iff_of_nonneg {d : D4 → ℤ} (hd : 0 ≤ d) :
     · ring
     · simp
 
-/-- The twelve positive roots of `D₄`, indexed: `inl i` is the simple root at the `i`-th outer
-vertex, `inr (inl s)` carries a `1` at the centre and a `1` at each outer vertex of `s` (so
-`s = ∅` gives the simple root at the centre), and `inr (inr ())` is the highest root. -/
+/-- The twelve positive roots of $`D_4`, indexed: {name}`Sum.inl` $`i` is the simple root at the
+$`i`-th outer vertex, {name}`Sum.inr` ({name}`Sum.inl` $`s`) carries a $`1` at the centre and a $`1`
+at each outer vertex of $`s` (so $`s = \emptyset` gives the simple root at the centre), and
+{lean}`(Sum.inr (Sum.inr ()) : Fin 3 ⊕ Finset (Fin 3) ⊕ Unit)` is the highest root. -/
 def posRoot : Fin 3 ⊕ Finset (Fin 3) ⊕ Unit → D4 → ℤ
   | .inl i => rootVector 0 {i}
   | .inr (.inl s) => rootVector 1 s
@@ -346,7 +351,7 @@ theorem posRoot_injective : Function.Injective posRoot := by
     exact absurd h.1 (by norm_num)
   · rfl
 
-/-- **The positive roots of `D₄`, as the range of the indexing map.** -/
+/-- *The positive roots of $`D_4`, as the range of the indexing map.* -/
 theorem titsForm_eq_one_iff_exists_posRoot {d : D4 → ℤ} (hd : 0 ≤ d) :
     titsForm D4 d = 1 ↔ ∃ x, posRoot x = d := by
   rw [titsForm_eq_one_iff_of_nonneg hd]
@@ -362,9 +367,9 @@ theorem titsForm_eq_one_iff_exists_posRoot {d : D4 → ℤ} (hd : 0 ≤ d) :
     · exact ⟨1, s, rfl, Or.inr (Or.inl rfl)⟩
     · exact ⟨2, Finset.univ, rfl, Or.inr (Or.inr ⟨rfl, rfl⟩)⟩
 
-/-- **The `D₄` quiver has exactly twelve positive roots**, matching the twelve positive roots of
-the root system `D₄`: the four simple roots, the six further vectors with a `1` at the centre and
-a `1` at one or two outer vertices, the vector `(1,1,1;1)`, and the highest root `(1,1,1;2)`. -/
+/-- *The $`D_4` quiver has exactly twelve positive roots*, matching the twelve positive roots of
+the root system $`D_4`: the four simple roots, the six further vectors with a $`1` at the centre and
+a $`1` at one or two outer vertices, the vector $`(1,1,1;1)`, and the highest root $`(1,1,1;2)`. -/
 theorem card_positiveRoots :
     Nat.card {d : D4 → ℤ // 0 ≤ d ∧ titsForm D4 d = 1} = 12 := by
   have hbij : Function.Bijective

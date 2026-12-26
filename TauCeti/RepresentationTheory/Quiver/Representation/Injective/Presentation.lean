@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 import TauCeti.Algebra.Category.ModuleCat.Injective.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective presentations of finite-dimensional quiver representations
@@ -21,18 +24,21 @@ construction inside the finite-dimensional category. Together with finite projec
 presentations, they provide both sides of the homological structure used by
 Auslander–Reiten duality.
 
-The construction transports `ModuleCat.exists_injectivePresentation_of_finite` along
-`quiverRepEquivalence`. No algebraic closedness assumption is needed.
+The construction transports {name}`ModuleCat.exists_injectivePresentation_of_finite` along
+{forward_lean (ns := TauCeti.QuiverRep)}`quiverRepEquivalence`. No algebraic closedness assumption
+is needed.
 
 This construction dualizes the formalization in
-`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Presentation`, specifically
-`TauCeti.QuiverRep.exists_projectivePresentation_of_isFinDim`,
-`TauCeti.QuiverRep.enoughProjectives_isFinDim`, and
-`CategoryTheory.ObjectProperty.FullSubcategory.projective_iff_projective_obj_of_finite_paths`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Presentation`,
+specifically
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.Projective.Presentation")}`TauCeti.QuiverRep.exists_projectivePresentation_of_isFinDim`,
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.Projective.Presentation")}`TauCeti.QuiverRep.enoughProjectives_isFinDim`,
+and
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.Projective.Presentation")}`CategoryTheory.ObjectProperty.FullSubcategory.projective_iff_projective_obj_of_finite_paths`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections I.2 and V.1.
 -/
 

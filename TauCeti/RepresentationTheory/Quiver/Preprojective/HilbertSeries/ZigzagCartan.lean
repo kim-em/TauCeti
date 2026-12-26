@@ -12,71 +12,80 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Superaddi
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Sinkless
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preprojective Hilbert series as inverse zigzag Cartan matrices
 
-Let `Π = Π_k(Q)` be the preprojective algebra of a finite quiver `Q` over a field `k`, with matrix
-Hilbert series `H(t)` (`TauCeti.preprojectiveHilbertSeries`), and let `A` be the arrow-count matrix
-of the doubled quiver. By `TauCeti.mul_preprojectiveHilbertSeries_eq_one_iff`, the identity
-`((1 + t²) I - t A) H(t) = I` holds exactly when the Koszul complexes of the vertex modules are
-projective resolutions. When `Q` has no sinks, they are
-(`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff`), so
+Let $`\Pi = \Pi_k(Q)` be the preprojective algebra of a finite quiver $`Q` over a field $`k`, with
+matrix Hilbert series $`H(t)` ({name}`TauCeti.preprojectiveHilbertSeries`), and let $`A` be the
+arrow-count matrix of the doubled quiver. By
+{name}`TauCeti.mul_preprojectiveHilbertSeries_eq_one_iff`, the identity
+$`((1 + t^2) I - t A) H(t) = I` holds exactly when the Koszul complexes of the vertex modules are
+projective resolutions. When $`Q` has no sinks, they are
+({name}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff`), so
 
-```text
+```
 H(t) = ((1 + t²) I - t A)⁻¹
 ```
 
 in the ring of matrices of formal power series, and the dimensions of the graded corners obey the
-recursion `dim e_v Π_{m+2} e_i + dim e_v Π_m e_i = ∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i`.
+recursion
+$`\dim e_v \Pi_{m+2} e_i + \dim e_v \Pi_m e_i = \sum_w \#(w \longrightarrow v) \dim e_w \Pi_{m+1} e_i`.
 
-When `Q` is an orientation of a finite simple graph `G` without isolated vertices, `A` is the
-adjacency matrix of `G`, so `(1 + t²) I - t A` is the graded Cartan matrix
-`C_G(q) = (1 + q²) I + q A_G` of the zigzag algebra of `G` (`TauCeti.zigzagGradedCartanMatrix`)
-evaluated at `q = -t`. This compares the inverse quantum Cartan matrix of the zigzag algebra, in the
-power-series completion, with the graded dimensions of the preprojective algebra, which is its
-quadratic dual for bipartite `G`:
+When $`Q` is an orientation of a finite simple graph $`G` without isolated vertices, $`A` is the
+adjacency matrix of $`G`, so $`(1 + t^2) I - t A` is the graded Cartan matrix
+$`C_G(q) = (1 + q^2) I + q A_G` of the zigzag algebra of $`G`
+({name}`TauCeti.zigzagGradedCartanMatrix`) evaluated at $`q = -t`. This compares the inverse quantum
+Cartan matrix of the zigzag algebra, in the power-series completion, with the graded dimensions of
+the preprojective algebra, which is its quadratic dual for bipartite $`G`:
 
-```text
+```
 H_{Π(Q)}(t) = C_G(-t)⁻¹.
 ```
 
-It holds for every orientation of `G` at which every Koszul complex is a resolution. This file
-proves the identity unconditionally as soon as the oriented quiver carries a positive weight `δ`
-satisfying `2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at every vertex of `G`. Orientations without
-sinks are covered separately
-(`TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X`); a
+It holds for every orientation of $`G` at which every Koszul complex is a resolution. This file
+proves the identity unconditionally as soon as the oriented quiver carries a positive weight
+$`\delta` satisfying
+$`2 \delta_i \le \sum_j (\#(i \longrightarrow j) + \#(j \longrightarrow i)) \delta_j` at every
+vertex of $`G`. Orientations without sinks are covered separately
+({forward}`TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X`); a
 connected graph which is not a Dynkin diagram carries such a weight in every orientation
-(`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`), so by the
-theorem of Etingof and Eu the identity holds for every orientation
-(`TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_of_not_exists_dynkinType_iso`,
-module `HilbertSeries/NonDynkin.lean`), covering the non-Dynkin trees, such as `D~ₙ` and `E₆~`,
-`E₇~`, `E₈~`.
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin")}`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`),
+so by the theorem of Etingof and Eu the identity holds for every orientation
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.NonDynkin")}`TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_of_not_exists_dynkinType_iso`,
+module
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.NonDynkin`),
+covering the non-Dynkin trees, such as $`\tilde{D}_n` and $`\tilde{E}_6`, $`\tilde{E}_7`,
+$`\tilde{E}_8`.
 
 ## Main results
 
-* `TauCeti.sum_card_mul_finrank_preprojectiveCorner_eq`: for a quiver without sinks, the dimension
-  recursion of the graded corners holds in every degree.
-* `TauCeti.mul_preprojectiveHilbertSeries_eq_one` and
-  `TauCeti.preprojectiveHilbertSeries_eq_inv`: for a quiver without sinks,
-  `H(t) = ((1 + t²) I - t A)⁻¹`.
-* `TauCeti.zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_iff`:
-  for an orientation of a graph without isolated vertices, `C_G(-t) H(t) = I` exactly when every
+* {forward}`TauCeti.sum_card_mul_finrank_preprojectiveCorner_eq`: for a quiver without sinks, the
+  dimension recursion of the graded corners holds in every degree.
+* {forward}`TauCeti.mul_preprojectiveHilbertSeries_eq_one` and
+  {forward}`TauCeti.preprojectiveHilbertSeries_eq_inv`: for a quiver without sinks,
+  $`H(t) = ((1 + t^2) I - t A)^{-1}`.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_iff`:
+  for an orientation of a graph without isolated vertices, $`C_G(-t) H(t) = I` exactly when every
   Koszul complex of the preprojective algebra is a resolution.
-* `zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum`
-  and `preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_of_two_mul_le_sum`
-  (both namespaced in `TauCeti`): `H_{Π(Q)}(t) = C_G(-t)⁻¹` for an orientation whose oriented
-  quiver carries a positive superadditive weight.
-* `TauCeti.zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one` and
-  `TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X`: for an
-  orientation without sinks, `H_{Π(Q)}(t) = C_G(-t)⁻¹`.
+* {forward (full := TauCeti.zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum)}`zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum`
+  and
+  {forward (full := TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_of_two_mul_le_sum)}`preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_of_two_mul_le_sum`
+  (both namespaced in the namespace TauCeti): $`H_{\Pi(Q)}(t) = C_G(-t)^{-1}` for an orientation
+  whose oriented quiver carries a positive superadditive weight.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one`
+  and {forward}`TauCeti.preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X`:
+  for an orientation without sinks, $`H_{\Pi(Q)}(t) = C_G(-t)^{-1}`.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
-  Res. Lett. 14 (2007), Sections 2 and 3, for the Hilbert series `H(t) = ((1 + t²) I - t A)⁻¹` of
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math. Res.
+  Lett. 14 (2007), Sections 2 and 3, for the Hilbert series $`H(t) = ((1 + t^2) I - t A)^{-1}` of
   the preprojective algebra of a non-Dynkin quiver.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, J. Algebra 246
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, J. Algebra 246
   (2001), for the graded Cartan matrix of the zigzag algebra and its quadratic dual.
 -/
 
@@ -94,14 +103,14 @@ variable (k : Type w) {Q : Type u} [Field k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)] (hQ : ∀ u : Q, ∃ w, Nonempty (u ⟶ w))
 include hQ
 
-/-- **The dimension recursion for a quiver without sinks.** If every vertex of `Q` is the tail of an
-arrow, then for all vertices `i` and `v` and every degree `m`,
+/-- *The dimension recursion for a quiver without sinks.* If every vertex of {lean}`Q` is the tail
+of an arrow, then for all vertices {lean}`i` and {lean}`v` and every degree {lean}`m`,
 
-```text
+```
 ∑_w #(w ⟶ v) dim e_w Π_{m+1} e_i = dim e_v Π_{m+2} e_i + dim e_v Π_m e_i,
 ```
 
-the sum running over the vertices `w` of the doubled quiver. -/
+the sum running over the vertices $`w` of the doubled quiver. -/
 theorem sum_card_mul_finrank_preprojectiveCorner_eq (m : ℕ) (i : Symmetrify Q) (v : Q) :
     ∑ w : Symmetrify Q, Fintype.card (w ⟶ Symmetrify.of.obj v) *
           Module.finrank k (preprojectiveCorner k Q (m + 1) i w) =
@@ -114,9 +123,9 @@ theorem sum_card_mul_finrank_preprojectiveCorner_eq (m : ℕ) (i : Symmetrify Q)
 
 variable [DecidableEq Q]
 
-/-- **The Hilbert series identity for a quiver without sinks.** If every vertex of `Q` is the tail
-of an arrow and `A_{v,w} = #(w ⟶ v)` is the arrow-count matrix of the doubled quiver, then
-`((1 + X²) I - X A) H = I` for the matrix Hilbert series `H` of `Π`. -/
+/-- *The Hilbert series identity for a quiver without sinks.* If every vertex of {lean}`Q` is the
+tail of an arrow and $`A_{v,w} = \#(w \longrightarrow v)` is the arrow-count matrix of the doubled
+quiver, then $`((1 + X^2) I - X A) H = I` for the matrix Hilbert series $`H` of $`\Pi`. -/
 theorem mul_preprojectiveHilbertSeries_eq_one :
     (((1 : ℤ⟦X⟧) + X ^ 2) • (1 : Matrix Q Q ℤ⟦X⟧) -
         (X : ℤ⟦X⟧) • Matrix.of fun v w : Q =>
@@ -125,9 +134,9 @@ theorem mul_preprojectiveHilbertSeries_eq_one :
   (mul_preprojectiveHilbertSeries_eq_one_iff k Q).2 fun v _ hy =>
     (forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff k hQ v hy).1
 
-/-- **The Hilbert series of the preprojective algebra of a quiver without sinks** is the inverse
-matrix `H = ((1 + X²) I - X A)⁻¹`, for `A_{v,w} = #(w ⟶ v)` the arrow-count matrix of the doubled
-quiver. -/
+/-- *The Hilbert series of the preprojective algebra of a quiver without sinks* is the inverse
+matrix $`H = ((1 + X^2) I - X A)^{-1}`, for $`A_{v,w} = \#(w \longrightarrow v)` the arrow-count
+matrix of the doubled quiver. -/
 theorem preprojectiveHilbertSeries_eq_inv :
     preprojectiveHilbertSeries k Q =
       (((1 : ℤ⟦X⟧) + X ^ 2) • (1 : Matrix Q Q ℤ⟦X⟧) -
@@ -143,9 +152,9 @@ open DoubledQuiver
 
 variable (k : Type w) [Field k] {V : Type u} {G : SimpleGraph V} (o : Orientation G)
 
-/-- **Over a graph without isolated vertices, the zigzag graded Cartan matrix at `q = -X` is the
-denominator of the preprojective Hilbert series** of any orientation, read through the
-identification of the vertices of the oriented quiver with those of `G`. -/
+/-- *Over a graph without isolated vertices, the zigzag graded Cartan matrix at $`q = -X` is the
+denominator of the preprojective Hilbert series* of any orientation, read through the
+identification of the vertices of the oriented quiver with those of {lean}`G`. -/
 theorem zigzagGradedCartanMatrix_map_aeval_neg_X_eq_submatrix [Finite V]
     [DecidableEq (OrientedQuiver G o)] (hns : ∀ i : V, ∃ j, G.Adj i j) :
     (zigzagGradedCartanMatrix k G).map (Polynomial.aeval (-X : ℤ⟦X⟧)) =
@@ -162,13 +171,13 @@ theorem zigzagGradedCartanMatrix_map_aeval_neg_X_eq_submatrix [Finite V]
     OrientedQuiver.card_symmetrify_hom, G.adj_comm w v]
   split_ifs <;> simp [sub_eq_add_neg]
 
-/-- **The inverse quantum Cartan comparison, conditionally.** Let `G` be a finite simple graph
-without isolated vertices, `o` an orientation of `G`, and `H` the matrix Hilbert series of the
-preprojective algebra of the oriented quiver, indexed by the vertices of `G`. Then the zigzag graded
-Cartan matrix `C_G(q) = (1 + q²) I + q A_G` evaluated at `q = -X` satisfies `C_G(-X) H = I` exactly
-when at every vertex `v` the only `y ∈ e_v Π` killed by the reverse `b*` of every arrow `b` of the
-doubled quiver into `v` is `0`, that is, exactly when every Koszul complex of `Π` is a projective
-resolution. -/
+/-- *The inverse quantum Cartan comparison, conditionally.* Let {lean}`G` be a finite simple graph
+without isolated vertices, {lean}`o` an orientation of {lean}`G`, and $`H` the matrix Hilbert series
+of the preprojective algebra of the oriented quiver, indexed by the vertices of {lean}`G`. Then the
+zigzag graded Cartan matrix $`C_G(q) = (1 + q^2) I + q A_G` evaluated at $`q = -X` satisfies
+$`C_G(-X) H = I` exactly when at every vertex $`v` the only $`y \in e_v \Pi` killed by the reverse
+$`b^*` of every arrow $`b` of the doubled quiver into $`v` is $`0`, that is, exactly when every
+Koszul complex of $`\Pi` is a projective resolution. -/
 theorem zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_iff
     [Fintype V] [DecidableEq V] (hns : ∀ i : V, ∃ j, G.Adj i j) :
     (zigzagGradedCartanMatrix k G).map (Polynomial.aeval (-X : ℤ⟦X⟧)) *
@@ -191,13 +200,15 @@ theorem zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_
     congrArg (fun M => M.submatrix (OrientedQuiver.vertexEquiv G o).symm
       (OrientedQuiver.vertexEquiv G o).symm) h
 
-/-- **The inverse quantum Cartan comparison with a superadditive weight.** Let `G` be a finite
-simple graph, `o` an orientation of `G`, and suppose the oriented quiver carries a positive weight
-`δ` over a strictly ordered commutative ring with `2 δ i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at
-every vertex. Then `C_G(-X) H = I`, where `H` is the matrix Hilbert series of the preprojective
-algebra of the oriented quiver, indexed by the vertices of `G`. The non-Dynkin hypothesis of the
+/-- *The inverse quantum Cartan comparison with a superadditive weight.* Let {lean}`G` be a finite
+simple graph, {lean}`o` an orientation of {lean}`G`, and suppose the oriented quiver carries a
+positive weight {lean}`δ` over a strictly ordered commutative ring with
+$`2 \delta(i) \le \sum_j (\#(i \longrightarrow j) + \#(j \longrightarrow i)) \delta_j` at every
+vertex. Then $`C_G(-X) H = I`, where $`H` is the matrix Hilbert series of the preprojective algebra
+of the oriented quiver, indexed by the vertices of {lean}`G`. The non-Dynkin hypothesis of the
 theorem of Etingof and Eu implies this condition for every orientation
-(`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`). -/
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.NonDynkin")}`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`).
+-/
 theorem
 zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum
     [Fintype V] [DecidableEq V]
@@ -219,10 +230,10 @@ zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_o
       hy).1
 
 /-- The inverse form of
-`zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum`:
-under the same hypothesis on `δ`, the matrix Hilbert series of the preprojective algebra of the
-oriented quiver, indexed by the vertices of `G`, is `H(X) = C_G(-X)⁻¹` for `C_G(q)` the zigzag
-graded Cartan matrix. -/
+{name}`zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum`:
+under the same hypothesis on {lean}`δ`, the matrix Hilbert series of the preprojective algebra of
+the oriented quiver, indexed by the vertices of {lean}`G`, is $`H(X) = C_G(-X)^{-1}` for $`C_G(q)`
+the zigzag graded Cartan matrix. -/
 theorem preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_of_two_mul_le_sum
     [Fintype V] [DecidableEq V]
     {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
@@ -239,10 +250,10 @@ theorem preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg
 variable (hQ : ∀ u : OrientedQuiver G o, ∃ w, Nonempty (u ⟶ w))
 include hQ
 
-/-- **The inverse quantum Cartan comparison for an orientation without sinks.** If `o` orients
-the finite simple graph `G` so that every vertex is the tail of an arrow, then the zigzag graded
-Cartan matrix of `G` evaluated at `q = -X` is a left inverse of the matrix Hilbert series of the
-preprojective algebra of the oriented quiver: `C_G(-X) H = I`. -/
+/-- *The inverse quantum Cartan comparison for an orientation without sinks.* If {lean}`o` orients
+the finite simple graph {lean}`G` so that every vertex is the tail of an arrow, then the zigzag
+graded Cartan matrix of {lean}`G` evaluated at $`q = -X` is a left inverse of the matrix Hilbert
+series of the preprojective algebra of the oriented quiver: $`C_G(-X) H = I`. -/
 theorem zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one
     [Fintype V] [DecidableEq V] :
     (zigzagGradedCartanMatrix k G).map (Polynomial.aeval (-X : ℤ⟦X⟧)) *
@@ -258,11 +269,11 @@ theorem zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_
   exact (zigzagGradedCartanMatrix_map_aeval_neg_X_mul_preprojectiveHilbertSeries_eq_one_iff k o
     hns).2 fun v _ hy => (forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff k hQ v hy).1
 
-/-- **The Hilbert series of a preprojective algebra is the inverse zigzag Cartan matrix at
-`q = -X`.** If `o` orients the finite simple graph `G` so that every vertex is the tail of an
-arrow, then the matrix Hilbert series of the preprojective algebra of the oriented quiver,
-indexed by the vertices of `G`, is `H(X) = C_G(-X)⁻¹`, where `C_G(q) = (1 + q²) I + q A_G` is the
-graded Cartan matrix of the zigzag algebra of `G`. -/
+/-- *The Hilbert series of a preprojective algebra is the inverse zigzag Cartan matrix at
+$`q = -X`.* If {lean}`o` orients the finite simple graph {lean}`G` so that every vertex is the tail
+of an arrow, then the matrix Hilbert series of the preprojective algebra of the oriented quiver,
+indexed by the vertices of {lean}`G`, is $`H(X) = C_G(-X)^{-1}`, where
+$`C_G(q) = (1 + q^2) I + q A_G` is the graded Cartan matrix of the zigzag algebra of {lean}`G`. -/
 theorem preprojectiveHilbertSeries_eq_inv_zigzagGradedCartanMatrix_map_aeval_neg_X
     [Fintype V] [DecidableEq V] :
     (preprojectiveHilbertSeries k (OrientedQuiver G o)).submatrix

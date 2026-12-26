@@ -8,27 +8,30 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.InducedSubgraph
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.Basic
 import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic two in the exceptional preprojective cyclic quotients
 
-For every `n ≥ 5`, the Bourbaki-labelled graph of `CartanMatrix.E n` contains an induced `D₄`:
-retain the branch vertex `3` and its neighbors `1`, `2`, `4`. Consequently its signless
-preprojective algebra has a nonzero degree-four cyclic class over every nontrivial commutative
-ring of characteristic two. Bipartite sign rescaling gives the same result for the additive
-preprojective algebra of every orientation.
+For every $`n \ge 5`, the Bourbaki-labelled graph of {forward_lean}`CartanMatrix.E n` contains an
+induced $`D_4`: retain the branch vertex $`3` and its neighbors $`1`, $`2`, $`4`. Consequently its
+signless preprojective algebra has a nonzero degree-four cyclic class over every nontrivial
+commutative ring of characteristic two. Bipartite sign rescaling gives the same result for the
+additive preprojective algebra of every orientation.
 
-In particular, this detects characteristic two as a bad characteristic for each of `E₆`, `E₇`
-and `E₈`. It concerns zeroth Hochschild homology; it does not assert intrinsic nonformality.
-The other bad characteristics, three and (for `E₈`) five, require different cyclic classes.
-The statements use the neighborhood enumerations `Fintype.ofFinite`, as in the type-`E`
+In particular, this detects characteristic two as a bad characteristic for each of $`E_6`, $`E_7`
+and $`E_8`. It concerns zeroth Hochschild homology; it does not assert intrinsic nonformality.
+The other bad characteristics, three and (for $`E_8`) five, require different cyclic classes.
+The statements use the neighborhood enumerations {name}`Fintype.ofFinite`, as in the type-$`E`
 finite-dimensionality results.
 
 ## References
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, https://arxiv.org/abs/math/0609006.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, for the exceptional bad characteristics and their role in
   zigzag deformation theory.
 -/
@@ -63,8 +66,8 @@ private def eBranchEmbedding {n : ℕ} (hn : 5 ≤ n) :
 
 variable (k : Type*) [CommRing k] [Nontrivial k] {n : ℕ}
 
-/-- In characteristic two, the signless preprojective algebra of the Bourbaki-labelled `Eₙ`
-graph, `n ≥ 5`, has a degree-four element which is not a sum of commutators. In particular this
+/-- In characteristic two, the signless preprojective algebra of the Bourbaki-labelled $`E_n`
+graph, $`n \ge 5`, has a degree-four element which is not a sum of commutators. In particular this
 applies to each exceptional finite Dynkin diagram. -/
 theorem exists_mem_signlessPreprojectiveGrade_E_four_notMem_commutatorSubmodule
     (hn : 5 ≤ n) (h2 : (2 : k) = 0) :
@@ -76,7 +79,7 @@ theorem exists_mem_signlessPreprojectiveGrade_E_four_notMem_commutatorSubmodule
     k (eBranchEmbedding hn) h2
 
 /-- In characteristic two, the additive preprojective algebra of every orientation of the
-Bourbaki-labelled `Eₙ` graph, `n ≥ 5`, has a nonzero degree-four cyclic class. -/
+Bourbaki-labelled $`E_n` graph, $`n \ge 5`, has a nonzero degree-four cyclic class. -/
 theorem exists_mem_preprojectiveGrade_E_four_notMem_commutatorSubmodule
     (hn : 5 ≤ n) (h2 : (2 : k) = 0) (o : Orientation (diagramGraph (CartanMatrix.E n))) :
     ∃ z : preprojectiveAlgebra k (OrientedQuiver (diagramGraph (CartanMatrix.E n)) o),

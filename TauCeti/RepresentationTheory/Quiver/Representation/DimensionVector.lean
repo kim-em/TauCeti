@@ -15,16 +15,18 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Dimension vectors of quiver representations
 
-The dimension vector of a representation records the `Module.finrank` of its vector space at each
-vertex. No finite-dimensionality is assumed in the definition, so an infinite-dimensional component
-has value `0` by the convention for `Module.finrank`. This file defines dimension vectors and proves
-their fundamental functorial properties: invariance under isomorphism and additivity on biproducts
-and short exact sequences. It also records that, among pointwise finite-dimensional
-representations, only the zero object has vanishing dimension vector, so that an indecomposable
-one has a nonzero dimension vector.
+The dimension vector of a representation records the {name}`Module.finrank` of its vector space at
+each vertex. No finite-dimensionality is assumed in the definition, so an infinite-dimensional
+component has value $`0` by the convention for {name}`Module.finrank`. This file defines dimension
+vectors and proves their fundamental functorial properties: invariance under isomorphism and
+additivity on biproducts and short exact sequences. It also records that, among pointwise
+finite-dimensional representations, only the zero object has vanishing dimension vector, so that an
+indecomposable one has a nonzero dimension vector.
 -/
 
 public section
@@ -38,12 +40,12 @@ universe u v
 
 variable {k : Type u} {Q : Type v} [Field k] [Quiver Q]
 
-/-- The `Module.finrank` dimension vector of a quiver representation, indexed by the vertices of the
-quiver. An infinite-dimensional component has value `0` by convention. -/
+/-- The {name}`Module.finrank` dimension vector of a quiver representation, indexed by the vertices
+of the quiver. An infinite-dimensional component has value $`0` by convention. -/
 noncomputable def dimVector (M : QuiverRep k Q) : Q → ℕ :=
   fun i ↦ Module.finrank k (M.obj ((Paths.of Q).obj i))
 
-/-- The value of the dimension vector at a vertex is the `Module.finrank` of the corresponding
+/-- The value of the dimension vector at a vertex is the {name}`Module.finrank` of the corresponding
 vector space. -/
 @[simp]
 theorem dimVector_apply (M : QuiverRep k Q) (i : Q) :
@@ -116,8 +118,8 @@ theorem dimVector_add_of_shortExact {S : ShortComplex (QuiverRep k Q)} (hS : S.S
       (evaluation_obj_obj (Paths Q) (ModuleCat k) ((Paths.of Q).obj i) S.X₃))
   exact hfin₂.symm.trans (ModuleCat.free_shortExact_finrank_add hSi hfin₁ hfin₃)
 
-/-- **A pointwise finite-dimensional representation with vanishing dimension vector is a zero
-object.** Finite-dimensionality is needed: the convention making `Module.finrank` vanish on an
+/-- *A pointwise finite-dimensional representation with vanishing dimension vector is a zero
+object.* Finite-dimensionality is needed: the convention making {name}`Module.finrank` vanish on an
 infinite-dimensional space would otherwise make the dimension vector of a nonzero representation
 zero. -/
 theorem isZero_of_dimVector_eq_zero {M : QuiverRep k Q}
@@ -129,14 +131,15 @@ theorem isZero_of_dimVector_eq_zero {M : QuiverRep k Q}
     (Module.finrank_zero_iff (R := k) (M := M.obj i)).mp (congrFun h i)
   exact ModuleCat.isZero_of_subsingleton (M.obj i)
 
-/-- **A zero object has vanishing dimension vector**, the converse of
-`TauCeti.isZero_of_dimVector_eq_zero`; no finite-dimensionality is needed in this direction. -/
+/-- *A zero object has vanishing dimension vector*, the converse of
+{name}`TauCeti.isZero_of_dimVector_eq_zero`; no finite-dimensionality is needed in this direction.
+-/
 theorem dimVector_eq_zero_of_isZero {M : QuiverRep k Q} (h : IsZero M) : dimVector M = 0 :=
   (dimVector_eq_of_iso (h.iso (isZero_zero _))).trans dimVector_zero
 
-/-- **A pointwise finite-dimensional indecomposable representation has nonzero dimension vector**,
+/-- *A pointwise finite-dimensional indecomposable representation has nonzero dimension vector*,
 since it is not the zero object. This is the nonvanishing half of the statement that the dimension
-vector of an indecomposable is a *positive* root. -/
+vector of an indecomposable is a _positive_ root. -/
 theorem dimVector_ne_zero_of_indecomposable {M : QuiverRep k Q}
     (hfd : ∀ i : Q, FiniteDimensional k (M.obj ((Paths.of Q).obj i)))
     (hM : Indecomposable M) : dimVector M ≠ 0 :=

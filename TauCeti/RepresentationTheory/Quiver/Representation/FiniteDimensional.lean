@@ -16,49 +16,54 @@ public import Mathlib.LinearAlgebra.DirectSum.Finite
 -- Non-public: monomorphisms and epimorphisms of functors into an abelian category are
 -- monomorphisms and epimorphisms at every object.
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional quiver representations
 
-A representation of a quiver is **pointwise finite-dimensional** when the vector space it puts at
-every vertex is finite-dimensional. This file defines that property, `TauCeti.IsFinDim`, proves
-that it is stable under subobjects and quotients, equips its full subcategory with an abelian
-structure and an exact inclusion, proves essential smallness for a finite vertex set, and shows
-that a path algebra module finite-dimensional over the base field gives such a representation.
+A representation of a quiver is *pointwise finite-dimensional* when the vector space it puts at
+every vertex is finite-dimensional. This file defines that property, {forward}`TauCeti.IsFinDim`,
+proves that it is stable under subobjects and quotients, equips its full subcategory with an abelian
+structure and an exact inclusion, proves essential smallness for a finite vertex set, and shows that
+a path algebra module finite-dimensional over the base field gives such a representation.
 
 ## Main definitions
 
-* `TauCeti.IsFinDim`: a representation is finite-dimensional at every vertex.
+* {forward}`TauCeti.IsFinDim`: a representation is finite-dimensional at every vertex.
 
 ## Main results
 
-* `TauCeti.IsFinDim.of_iso`: pointwise finite-dimensionality transports along an isomorphism.
-* `TauCeti.IsFinDim.of_mono` and `TauCeti.IsFinDim.of_epi`: subobjects and quotients of pointwise
-  finite-dimensional representations are pointwise finite-dimensional.
-* The full subcategory of `IsFinDim` representations is abelian, by Mathlib's abelian
-  full-subcategory construction. Its inclusion preserves finite limits and colimits, by the general
-  instances `CategoryTheory.ObjectProperty.preservesFiniteLimits_ι` and
-  `CategoryTheory.ObjectProperty.preservesFiniteColimits_ι`, so kernels, cokernels and short exact
-  sequences have their ambient pointwise meaning.
-* `TauCeti.isFinDim_biproduct`: finite biproducts of finite-dimensional representations are
+* {forward}`TauCeti.IsFinDim.of_iso`: pointwise finite-dimensionality transports along an
+  isomorphism.
+* {forward}`TauCeti.IsFinDim.of_mono` and {forward}`TauCeti.IsFinDim.of_epi`: subobjects and
+  quotients of pointwise finite-dimensional representations are pointwise finite-dimensional.
+* The full subcategory of {forward (full := TauCeti.IsFinDim)}`IsFinDim` representations is abelian,
+  by Mathlib's abelian full-subcategory construction. Its inclusion preserves finite limits and
+  colimits, by the general instances {name}`CategoryTheory.ObjectProperty.preservesFiniteLimits_ι`
+  and {name}`CategoryTheory.ObjectProperty.preservesFiniteColimits_ι`, so kernels, cokernels and
+  short exact sequences have their ambient pointwise meaning.
+* {forward}`TauCeti.isFinDim_biproduct`: finite biproducts of finite-dimensional representations are
   finite-dimensional.
-* The full subcategory of `IsFinDim` representations is essentially small for finite `Q`.
-* `TauCeti.module_finite_asModule_of_isFinDim`: a pointwise finite-dimensional representation
-  gives a finite module over the path algebra when the vertex set is finite.
-* `TauCeti.module_finite_quiverRepEquivalenceFunctorObj_of_isFinDim`: the module it is carried to
-  by `TauCeti.quiverRepEquivalence` is finite-dimensional over the base field.
-* `TauCeti.isFinDim_quiverRepFunctor_obj`: finite-dimensionality passes from a module to its
-  associated representation.
-* `TauCeti.isFinDim_quiverRepFunctor_obj_iff`: when the path algebra is finite-dimensional, the
-  associated representation is pointwise finite-dimensional exactly when the module is finitely
+* The full subcategory of {forward (full := TauCeti.IsFinDim)}`IsFinDim` representations is
+  essentially small for finite $`Q`.
+* {forward}`TauCeti.module_finite_asModule_of_isFinDim`: a pointwise finite-dimensional
+  representation gives a finite module over the path algebra when the vertex set is finite.
+* {forward}`TauCeti.module_finite_quiverRepEquivalenceFunctorObj_of_isFinDim`: the module it is
+  carried to by {name}`TauCeti.quiverRepEquivalence` is finite-dimensional over the base field.
+* {forward}`TauCeti.isFinDim_quiverRepFunctor_obj`: finite-dimensionality passes from a module to
+  its associated representation.
+* {forward}`TauCeti.isFinDim_quiverRepFunctor_obj_iff`: when the path algebra is finite-dimensional,
+  the associated representation is pointwise finite-dimensional exactly when the module is finitely
   generated.
 
 ## Implementation notes
 
-`IsFinDim` is stated vertex by vertex rather than as a single finiteness of the total space: the
-category of representations is a functor category, with no ambient module to be finite over, and
-over an infinite vertex set the two conditions genuinely differ. Over a finite quiver they agree,
-and that is the setting the theory is meant for.
+{forward (full := TauCeti.IsFinDim)}`IsFinDim` is stated vertex by vertex rather than as a single
+finiteness of the total space: the category of representations is a functor category, with no
+ambient module to be finite over, and over an infinite vertex set the two conditions genuinely
+differ. Over a finite quiver they agree, and that is the setting the theory is meant for.
 
 -/
 
@@ -71,7 +76,7 @@ open scoped ModuleCat
 
 universe u v w t
 
-/-- **Pointwise finite-dimensionality** of a quiver representation: the vector space at every
+/-- *Pointwise finite-dimensionality* of a quiver representation: the vector space at every
 vertex is finite-dimensional. Over a finite quiver this is total finite-dimensionality, and it is
 the finiteness condition under which the indecomposables can be counted; the functor category
 itself contains infinite-dimensional objects. -/
@@ -81,8 +86,8 @@ def IsFinDim (k : Type u) (Q : Type v) [Field k] [Quiver.{w} Q]
 
 variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q]
 
-/-- **The elimination and introduction rule for `TauCeti.IsFinDim`**: it is finite-dimensionality
-at every vertex. -/
+/-- *The elimination and introduction rule for {name}`TauCeti.IsFinDim`*: it is
+finite-dimensionality at every vertex. -/
 @[simp]
 theorem isFinDim_iff {M : QuiverRep.{u, v, w, t} k Q} :
     IsFinDim k Q M ↔ ∀ v : Paths Q, FiniteDimensional k (M.obj v) :=
@@ -95,10 +100,10 @@ theorem IsFinDim.of_iso {M N : QuiverRep.{u, v, w, t} k Q} (h : IsFinDim k Q M) 
   have := h v
   exact (e.app v).toLinearEquiv.finiteDimensional
 
-/-- **A subobject of a pointwise finite-dimensional representation is pointwise
-finite-dimensional.** A monomorphism of representations is a monomorphism at every vertex, hence an
+/-- *A subobject of a pointwise finite-dimensional representation is pointwise
+finite-dimensional.* A monomorphism of representations is a monomorphism at every vertex, hence an
 injective linear map into a finite-dimensional space. The intended instance is a biproduct summand,
-`CategoryTheory.Limits.biproduct.ι` being a split monomorphism. -/
+{name}`CategoryTheory.Limits.biproduct.ι` being a split monomorphism. -/
 theorem IsFinDim.of_mono {M N : QuiverRep.{u, v, w, t} k Q} (hM : IsFinDim k Q M)
     (f : N ⟶ M) [Mono f] : IsFinDim k Q N := by
   rw [isFinDim_iff] at hM ⊢
@@ -206,26 +211,27 @@ variable (k Q) [Finite Q]
 
 /-- Over a finite quiver, the module carried by a representation with finite-dimensional vertex
 spaces is finite-dimensional, being the direct sum of those spaces. This is the quiver counterpart
-of Mathlib's instance `Module.Finite k ρ.asModule` for `Representation.asModule`. -/
+of Mathlib's instance {name}`Module.Finite` over $`k` of the module ρ.asModule for
+{name (scope := "Mathlib.RepresentationTheory.Basic")}`Representation.asModule`. -/
 instance [DecidableEq Q] (M : QuiverRep.{u, v, w, t} k Q)
     [∀ i, Module.Finite k (QuiverRep.vertexSpace k Q M i)] :
     Module.Finite k (QuiverRep.asModule k Q M) :=
   .equiv (QuiverRep.asModuleEquiv k Q M).symm
 
 /-- A pointwise finite-dimensional representation of a finite quiver gives a finite module over
-the path algebra under `QuiverRep.asModule`. -/
+the path algebra under {name}`QuiverRep.asModule`. -/
 theorem module_finite_asModule_of_isFinDim [DecidableEq Q]
     (M : QuiverRep.{u, v, w, t} k Q) (hM : IsFinDim k Q M) :
     Module.Finite (pathAlgebra k Q) (QuiverRep.asModule k Q M) := by
   have (i : Q) : Module.Finite k (QuiverRep.vertexSpace k Q M i) := hM ((Paths.of Q).obj i)
   exact Module.Finite.of_restrictScalars_finite k _ _
 
-/-- **A pointwise finite-dimensional representation of a finite quiver is carried to a
-finite-dimensional module** by `TauCeti.quiverRepEquivalence`.  That module is the direct sum of
+/-- *A pointwise finite-dimensional representation of a finite quiver is carried to a
+finite-dimensional module* by {name}`TauCeti.quiverRepEquivalence`. That module is the direct sum of
 the vertex spaces, so finite-dimensionality at every vertex is finite-dimensionality of the module.
-Finite-dimensionality over `k` is what makes the module Artinian and Noetherian over `kQ`, by
-`isArtinian_of_tower` and `isNoetherian_of_tower`, and so is the route by which a theorem about
-modules of finite length reaches a finite-dimensional representation. -/
+Finite-dimensionality over {lean}`k` is what makes the module Artinian and Noetherian over $`kQ`, by
+{name}`isArtinian_of_tower` and {name}`isNoetherian_of_tower`, and so is the route by which a
+theorem about modules of finite length reaches a finite-dimensional representation. -/
 theorem module_finite_quiverRepEquivalenceFunctorObj_of_isFinDim
     (M : QuiverRep.{u, v, w, t} k Q) (hM : IsFinDim k Q M) :
     Module.Finite k ((quiverRepEquivalence.{u, v, w, t} k Q).functor.obj M) := by

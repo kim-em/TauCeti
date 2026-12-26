@@ -9,15 +9,17 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
 import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
-/-!
-# Corner words for the type-`D` preprojective algebra
+set_option doc.verso true
 
-For `n ≥ 3`, number the nodes of `Dₙ` as in `CartanMatrix.D`, and put `c = n - 3`. The fork leaves
-`0, 1` are attached to the fork `2`, and the long arm is `2, …, c + 2`. The words below either
-stay on the long arm, or pass through `2` with an alternating word in the two leaf backtracks
-between their entry and exit paths. They give finite spanning families for the source/target
-corners of the signless preprojective algebra. Independence is not asserted: the families
-deliberately retain redundant words.
+/-!
+# Corner words for the type-$`D` preprojective algebra
+
+For $`n \ge 3`, number the nodes of $`D_n` as in {name}`CartanMatrix.D`, and put $`c = n - 3`. The
+fork leaves $`0, 1` are attached to the fork $`2`, and the long arm is $`2, \ldots, c + 2`. The
+words below either stay on the long arm, or pass through $`2` with an alternating word in the two
+leaf backtracks between their entry and exit paths. They give finite spanning families for the
+source/target corners of the signless preprojective algebra. Independence is not asserted: the
+families deliberately retain redundant words.
 
 Products are later-factor-first. The entry path is on the right and the exit path on the left.
 The signless presentation agrees with the preprojective presentation of each orientation of this
@@ -27,10 +29,10 @@ bipartite diagram via sign rescaling.
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the local relations.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius property.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius property.
 
-The arm words use `TauCeti.ladderValley`; the alternating backtracks use the construction of
-`TauCeti.Algebra.Algebra.SquareZeroPair`.
+The arm words use {name}`TauCeti.ladderValley`; the alternating backtracks use the construction of
+{module}`TauCeti.Algebra.Algebra.SquareZeroPair`.
 -/
 
 public section
@@ -49,8 +51,8 @@ local notation "π" => signlessPreprojectiveMk k (DoubledQuiver DG)
 local notation "c" => n - 3
 local notation "e" => fun a : Fin (DynkinType.D n).rank => π (vertexIdempotent k (vertex DG a))
 
-/-- The corner word which stays on the long arm, with valley bottom `m` counted from the fork.
-Its path interpretation requires `2 ≤ a, b` and `m ≤ min (a - 2) (b - 2)`. -/
+/-- The corner word which stays on the long arm, with valley bottom {lean}`m` counted from the fork.
+Its path interpretation requires $`2 \le a, b` and $`m \le \min (a - 2) (b - 2)`. -/
 noncomputable def signlessPreprojectiveDValley (a b : Fin (DynkinType.D n).rank) (m : ℕ) : Π :=
   e b * ladderValley (fun r => signlessArrow k DG (r + 2) (r + 3))
     (fun r => signlessArrow k DG (r + 3) (r + 2)) m
@@ -64,7 +66,7 @@ theorem signlessPreprojectiveDValley_def (a b : Fin (DynkinType.D n).rank) (m : 
         (a.val - 2 - m) (b.val - 2 - m) * e a := by
   rw [signlessPreprojectiveDValley]
 
-/-- The zero-length arm word at `a` is its vertex idempotent. -/
+/-- The zero-length arm word at {lean}`a` is its vertex idempotent. -/
 @[simp]
 theorem signlessPreprojectiveDValley_self (a : Fin (DynkinType.D n).rank) :
     signlessPreprojectiveDValley k a a (a.val - 2) = e a := by
@@ -83,9 +85,9 @@ theorem signlessPreprojectiveDValley_mem_cornerSubmodule
   simp only [← mul_assoc, (hid b).eq]
   simp only [mul_assoc, (hid a).eq]
 
-/-- A corner word passing through the fork. With zero backtracks the middle word is `1`;
-with `t > 0` backtracks it is `x * (x + y)^(t - 1)` or `y * (x + y)^(t - 1)`, selected by `l`.
-Here `x, y` are the backtracks into the two fork leaves, each of path length two. -/
+/-- A corner word passing through the fork. With zero backtracks the middle word is $`1`; with
+$`t > 0` backtracks it is $`x \cdot (x + y)^{t - 1}` or $`y \cdot (x + y)^{t - 1}`, selected by
+{lean}`l`. Here $`x, y` are the backtracks into the two fork leaves, each of path length two. -/
 noncomputable def signlessPreprojectiveDBranchWord
     (a b : Fin (DynkinType.D n).rank) (l : Bool) (t : ℕ) : Π :=
   let turn := fun j => signlessArrow k DG j 2 * signlessArrow k DG 2 j
@@ -118,7 +120,7 @@ theorem signlessPreprojectiveDBranchWord_def (a b : Fin (DynkinType.D n).rank) (
           entry * e a := by
   rw [signlessPreprojectiveDBranchWord]
 
-/-- The two longest alternating fork words cancel in every source/target corner of `Dₙ`.
+/-- The two longest alternating fork words cancel in every source/target corner of $`D_n`.
 The exponent counts backtracks, each of arrow length two. -/
 @[simp]
 theorem signlessPreprojectiveDBranchWord_add_eq_zero (hn : 3 ≤ n)
@@ -146,9 +148,9 @@ theorem signlessPreprojectiveDBranchWord_mem_cornerSubmodule
   simp only [← mul_assoc, (hid b).eq]
   simp only [mul_assoc, (hid a).eq]
 
-/-- The explicit finite family of normal words in the corner from `a` to `b`: arm valleys
-away from the fork, fork words with at most `n - 3 + 1` backtracks (`n - 2` when `n ≥ 3`),
-and the empty path at a leaf when `a = b`. The families need not be independent. -/
+/-- The explicit finite family of normal words in the corner from {lean}`a` to {lean}`b`: arm
+valleys away from the fork, fork words with at most $`n - 3 + 1` backtracks ($`n - 2` when
+$`n \ge 3`), and the empty path at a leaf when $`a = b`. The families need not be independent. -/
 noncomputable def signlessPreprojectiveDNormalForms (a b : Fin (DynkinType.D n).rank) : Set Π :=
   (if 2 ≤ a.val ∧ 2 ≤ b.val then
     signlessPreprojectiveDValley k a b ''

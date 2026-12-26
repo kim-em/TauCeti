@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 public import TauCeti.RepresentationTheory.WeightSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of the line of a linear character
 
-The line `Representation.ofLinearCharacter χ` of a linear character `χ : G →* kˣ` has a single
-weight: `G` acts through `χ` on every vector of it, and, over a commutative ring without zero
-divisors, through a different linear character on no nonzero vector of it.
+The line {name}`Representation.ofLinearCharacter` of a linear character $`\chi`, a monoid
+homomorphism from $`G` to $`k^\times` has a single weight: $`G` acts through $`\chi` on every
+vector of it, and, over a commutative ring without zero divisors, through a different linear
+character on no nonzero vector of it.
 
-So in a direct sum of lines of linear characters, the vectors of weight `χ` lie in the summands
-whose character is `χ`; such a sum has a nonzero vector of weight `χ` exactly when `χ` is one of
-its characters. This is how the cancellation of linear characters from semisimple representations
-detects which characters occur.
+So in a direct sum of lines of linear characters, the vectors of weight $`\chi` lie in the summands
+whose character is $`\chi`; such a sum has a nonzero vector of weight $`\chi` exactly when $`\chi`
+is one of its characters. This is how the cancellation of linear characters from semisimple
+representations detects which characters occur.
 
 ## Main results
 
-* `Representation.weightSpace_ofLinearCharacter_self`: every vector of the line of `χ` has
-  weight `χ`.
-* `Representation.weightSpace_ofLinearCharacter_eq_bot`: the line of `ψ` has no nonzero vector on
-  which `G` acts through a different linear character.
-* `Representation.weightSpace_directSum_ofLinearCharacter_ne_bot`: a direct sum of lines has a
-  nonzero vector of weight each of its characters.
-* `Representation.weightSpace_directSum_ofLinearCharacter_eq_bot`: a direct sum of lines has no
-  nonzero vector of weight a linear character other than its characters.
-* `Representation.invariants_ofLinearCharacter_comp_subtype_eq_bot_iff`: over a domain, a subgroup
-  has no nonzero invariant vector on the line of `χ` exactly when it is not contained in the
-  kernel of `χ`.
-* `Representation.finrank_invariants_ofLinearCharacter_comp_subtype`: these invariants have
+* {forward}`Representation.weightSpace_ofLinearCharacter_self`: every vector of the line of $`\chi`
+  has weight $`\chi`.
+* {forward}`Representation.weightSpace_ofLinearCharacter_eq_bot`: the line of $`\psi` has no nonzero
+  vector on which $`G` acts through a different linear character.
+* {forward}`Representation.weightSpace_directSum_ofLinearCharacter_ne_bot`: a direct sum of lines
+  has a nonzero vector of weight each of its characters.
+* {forward}`Representation.weightSpace_directSum_ofLinearCharacter_eq_bot`: a direct sum of lines
+  has no nonzero vector of weight a linear character other than its characters.
+* {forward}`Representation.invariants_ofLinearCharacter_comp_subtype_eq_bot_iff`: over a domain, a
+  subgroup has no nonzero invariant vector on the line of $`\chi` exactly when it is not contained
+  in the kernel of $`\chi`.
+* {forward}`Representation.finrank_invariants_ofLinearCharacter_comp_subtype`: these invariants have
   dimension one or zero accordingly.
 -/
 
@@ -47,8 +51,9 @@ section Monoid
 
 variable [Monoid G]
 
-/-- **The line of `ψ` has no vector of weight `χ ≠ ψ`.** If `ψ` and `χ` are different linear
-characters, no nonzero vector of the line of `ψ` is acted on through `χ`. -/
+/-- *The line of {lean}`ψ` has no vector of weight $`\chi \ne \psi`.* If {lean}`ψ` and {lean}`χ` are
+different linear characters, no nonzero vector of the line of {lean}`ψ` is acted on through
+{lean}`χ`. -/
 @[simp]
 theorem weightSpace_ofLinearCharacter_eq_bot [CommRing k] [NoZeroDivisors k] {ψ χ : G →* kˣ}
     (h : ψ ≠ χ) :
@@ -63,15 +68,15 @@ theorem weightSpace_ofLinearCharacter_eq_bot [CommRing k] [NoZeroDivisors k] {ψ
   have hx' : x * ((ψ g : k) - χ g) = 0 := by linear_combination hx
   exact (mul_eq_zero.mp hx').resolve_right (sub_ne_zero.mpr hg)
 
-/-- Every vector of the line of `χ` is acted on through `χ`. -/
+/-- Every vector of the line of {lean}`χ` is acted on through {lean}`χ`. -/
 @[simp]
 theorem weightSpace_ofLinearCharacter_self [CommSemiring k] (χ : G →* kˣ) :
     (ofLinearCharacter χ).weightSpace ((Units.coeHom k).comp χ) = ⊤ :=
   eq_top_iff.mpr fun x _ ↦ mem_weightSpace.mpr fun g ↦ by
     simp [ofLinearCharacter_apply, mul_comm]
 
-/-- In the direct sum of the lines of a family `ψ` of linear characters, `G` acts through each
-`ψ i` on some nonzero vector: the vector `1` of the summand of `ψ i`. -/
+/-- In the direct sum of the lines of a family {lean}`ψ` of linear characters, {lean}`G` acts
+through each {lean}`ψ i` on some nonzero vector: the vector $`1` of the summand of {lean}`ψ i`. -/
 theorem weightSpace_directSum_ofLinearCharacter_ne_bot [CommSemiring k] [Nontrivial k]
     {ι : Type*} (ψ : ι → G →* kˣ) (i : ι) :
     (directSum fun j ↦ ofLinearCharacter (ψ j)).weightSpace ((Units.coeHom k).comp (ψ i)) ≠ ⊥ := by
@@ -88,8 +93,8 @@ theorem weightSpace_directSum_ofLinearCharacter_ne_bot [CommSemiring k] [Nontriv
     rw [DirectSum.lof_apply, DirectSum.zero_apply] at h0i
     exact one_ne_zero h0i
 
-/-- In the direct sum of the lines of a family `ψ` of linear characters, `G` acts through a linear
-character `χ` different from every `ψ j` on no nonzero vector. -/
+/-- In the direct sum of the lines of a family {lean}`ψ` of linear characters, {lean}`G` acts
+through a linear character {lean}`χ` different from every $`\psi j` on no nonzero vector. -/
 @[simp]
 theorem weightSpace_directSum_ofLinearCharacter_eq_bot [CommRing k] [NoZeroDivisors k]
     {ι : Type*} {ψ : ι → G →* kˣ} {χ : G →* kˣ} (h : ∀ j, ψ j ≠ χ) :
@@ -107,7 +112,7 @@ section Invariants
 variable [Group G] [CommRing k] [IsDomain k]
 
 /-- Over a domain, a subgroup has no nonzero invariant vector on the line of a linear character
-`χ` exactly when it is not contained in the kernel of `χ`. -/
+{lean}`χ` exactly when it is not contained in the kernel of {lean}`χ`. -/
 theorem invariants_ofLinearCharacter_comp_subtype_eq_bot_iff (χ : G →* kˣ) {U : Subgroup G} :
     invariants ((ofLinearCharacter χ).comp U.subtype) = ⊥ ↔ ¬ U ≤ χ.ker := by
   refine ⟨fun h hU ↦ ?_, fun hU ↦ ?_⟩
@@ -118,8 +123,8 @@ theorem invariants_ofLinearCharacter_comp_subtype_eq_bot_iff (χ : G →* kˣ) {
     rw [ofLinearCharacter_comp, ← weightSpace_one, ← MonoidHom.comp_one (Units.coeHom k)]
     exact weightSpace_ofLinearCharacter_eq_bot hne
 
-/-- Over a domain, the invariants of a subgroup on the line of a linear character `χ` have
-dimension one if the subgroup lies in the kernel of `χ`, and zero otherwise. -/
+/-- Over a domain, the invariants of a subgroup on the line of a linear character {lean}`χ` have
+dimension one if the subgroup lies in the kernel of {lean}`χ`, and zero otherwise. -/
 theorem finrank_invariants_ofLinearCharacter_comp_subtype (χ : G →* kˣ) (U : Subgroup G)
     [Decidable (U ≤ χ.ker)] :
     Module.finrank k (invariants ((ofLinearCharacter χ).comp U.subtype)) =

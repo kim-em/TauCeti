@@ -9,79 +9,91 @@ public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import TauCeti.RepresentationTheory.Quiver.Representation.Injective.Basic
 public import TauCeti.RepresentationTheory.Quiver.Representation.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing a vertex simple with its projective and its injective
 
-For a vertex `i` of a quiver `Q` there are three representations attached to `i`: the vertex
-simple `Sᵢ`, the projective `Pᵢ` and the injective `Iᵢ`. This file builds the two comparison
-morphisms that tie them together, `Pᵢ ↠ Sᵢ` and `Sᵢ ↪ Iᵢ`, and proves that the first is an
-epimorphism, the second a monomorphism, and that each is unique up to a scalar.
+For a vertex $`i` of a quiver $`Q` there are three representations attached to $`i`: the vertex
+simple $`S_i`, the projective $`P_i` and the injective $`I_i`. This file builds the two comparison
+morphisms that tie them together, $`P_i \twoheadrightarrow S_i` and $`S_i \hookrightarrow I_i`, and
+proves that the first is an epimorphism, the second a monomorphism, and that each is unique up to a
+scalar.
 
-Both morphisms come from universal properties already available: `Pᵢ` represents evaluation at `i`
-(`TauCeti.indecProjRepHomEquiv`) and `Iᵢ` represents the dual of evaluation at `i`
-(`TauCeti.indecInjRepHomEquiv`), so a morphism `Pᵢ ⟶ Sᵢ` is an element of the line `(Sᵢ)ᵢ` and a
-morphism `Sᵢ ⟶ Iᵢ` is a linear functional on it. The two canonical choices are the generator of
-that line and the functional dual to it, and both are read off the identification
-`TauCeti.simpleRepSelfEquiv` of `(Sᵢ)ᵢ` with the base field.
+Both morphisms come from universal properties already available: $`P_i` represents evaluation at
+$`i` ({name}`TauCeti.indecProjRepHomEquiv`) and $`I_i` represents the dual of evaluation at $`i`
+({name}`TauCeti.indecInjRepHomEquiv`), so a morphism $`P_i \longrightarrow S_i` is an element of the
+line $`(S_i)_i` and a morphism $`S_i \longrightarrow I_i` is a linear functional on it. The two
+canonical choices are the generator of that line and the functional dual to it, and both are read
+off the identification {name}`TauCeti.simpleRepSelfEquiv` of $`(S_i)_i` with the base field.
 
 ## Main definitions
 
-* `TauCeti.indecProjRepToSimpleRep`: the morphism `Pᵢ ⟶ Sᵢ`, sending the trivial path to the
-  generator and killing every path of positive length.
-* `TauCeti.simpleRepToIndecInjRep`: the morphism `Sᵢ ⟶ Iᵢ`, reading off the coefficient of an
-  element of `(Sᵢ)ᵢ` on the trivial path.
+* {forward}`TauCeti.indecProjRepToSimpleRep`: the morphism $`P_i \longrightarrow S_i`, sending the
+  trivial path to the generator and killing every path of positive length.
+* {forward}`TauCeti.simpleRepToIndecInjRep`: the morphism $`S_i \longrightarrow I_i`, reading off
+  the coefficient of an element of $`(S_i)_i` on the trivial path.
 
 ## Main results
 
-* `TauCeti.epi_indecProjRepToSimpleRep`: `Pᵢ ↠ Sᵢ` is an epimorphism, and
-  `TauCeti.mono_simpleRepToIndecInjRep`: `Sᵢ ↪ Iᵢ` is a monomorphism.
-* `TauCeti.indecProjRepToSimpleRep_app_self_apply`: at the vertex `i`, `Pᵢ ↠ Sᵢ` reads off the
-  coefficient of the trivial path.
-* `TauCeti.exists_eq_smul_indecProjRepToSimpleRep` and
-  `TauCeti.exists_eq_smul_simpleRepToIndecInjRep`: every morphism `Pᵢ ⟶ Sᵢ`, respectively
-  `Sᵢ ⟶ Iᵢ`, is a scalar multiple of the canonical one, so each comparison morphism is unique up
-  to a scalar.
+* {forward}`TauCeti.epi_indecProjRepToSimpleRep`: $`P_i \twoheadrightarrow S_i` is an epimorphism,
+  and {forward}`TauCeti.mono_simpleRepToIndecInjRep`: $`S_i \hookrightarrow I_i` is a monomorphism.
+* {forward}`TauCeti.indecProjRepToSimpleRep_app_self_apply`: at the vertex $`i`,
+  $`P_i \twoheadrightarrow S_i` reads off the coefficient of the trivial path.
+* {forward}`TauCeti.exists_eq_smul_indecProjRepToSimpleRep` and
+  {forward}`TauCeti.exists_eq_smul_simpleRepToIndecInjRep`: every morphism
+  $`P_i \longrightarrow S_i`, respectively $`S_i \longrightarrow I_i`, is a scalar multiple of the
+  canonical one, so each comparison morphism is unique up to a scalar.
 
 ## Implementation notes
 
-Only the two comparison morphisms and their formal properties are proved here. That `Pᵢ ↠ Sᵢ` is a
-*projective cover* in the technical sense (a superfluous kernel) and `Sᵢ ↪ Iᵢ` an *injective
-envelope* (an essential extension) is neither true nor claimed in this generality: for the quiver
-with one vertex and one loop the path algebra is `k[X]`, the kernel of `Pᵢ ↠ Sᵢ` is the ideal
-`(X)`, and `(X) + (X - 1) = k[X]` with `(X - 1)` proper, so that kernel is not superfluous. Ruling
-that loop out repairs both halves. The downstream module
-`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover` proves
-`TauCeti.epi_of_epi_comp_indecProjRepToSimpleRep`, that `Pᵢ ↠ Sᵢ` is an essential
-epimorphism, and `TauCeti.RepresentationTheory.Quiver.Representation.Injective.Envelope` proves
-that `Sᵢ ↪ Iᵢ` is an essential monomorphism, under the same local hypothesis
-`∀ p : Quiver.Path i i, p = Quiver.Path.nil`. What is recorded here instead is
-`TauCeti.indecProjRepToSimpleRep_app_basis_eq_zero_of_length_ne_zero`:
-the morphism kills the basis vector of every path of positive length, hence, by linearity, their
-whole span. The technical vocabulary is available as `TauCeti.IsProjectiveCover` on modules,
-`TauCeti.IsEssentialEpi` and `TauCeti.IsEssentialMono` categorically; the two downstream modules
-apply the categorical notions directly to these comparison morphisms.
+Only the two comparison morphisms and their formal properties are proved here. That
+$`P_i \twoheadrightarrow S_i` is a _projective cover_ in the technical sense (a superfluous kernel)
+and $`S_i \hookrightarrow I_i` an *injective envelope* (an essential extension) is neither true nor
+claimed in this generality: for the quiver with one vertex and one loop the path algebra is $`k[X]`,
+the kernel of $`P_i \twoheadrightarrow S_i` is the ideal $`(X)`, and $`(X) + (X - 1) = k[X]` with
+$`(X - 1)` proper, so that kernel is not superfluous. Ruling that loop out repairs both halves. The
+downstream module
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover` proves
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover")}`TauCeti.epi_of_epi_comp_indecProjRepToSimpleRep`,
+that $`P_i \twoheadrightarrow S_i` is an essential epimorphism, and
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Injective.Envelope` proves that
+$`S_i \hookrightarrow I_i` is an essential monomorphism, under the same local hypothesis
+{lean}`∀ {Q : Type} [Quiver Q] (i : Q) (p : Quiver.Path i i), p = Quiver.Path.nil`. What is recorded
+here instead is {forward}`TauCeti.indecProjRepToSimpleRep_app_basis_eq_zero_of_length_ne_zero`: the
+morphism kills the basis vector of every path of positive length, hence, by linearity, their whole
+span. The technical vocabulary is available as
+{name (scope := "TauCeti.Algebra.Module.ProjectiveCover.Basic")}`TauCeti.IsProjectiveCover` on
+modules, {name (scope := "TauCeti.CategoryTheory.Projective.Cover")}`TauCeti.IsEssentialEpi` and
+{name (scope := "TauCeti.CategoryTheory.Injective.Envelope")}`TauCeti.IsEssentialMono`
+categorically; the two downstream modules apply the categorical notions directly to these comparison
+morphisms.
 
-The field lives in the universe `max v w` of the vertices and the arrows here, where the three
-files building `Sᵢ`, `Pᵢ` and `Iᵢ` let its universe be independent. The reason is that the vertex
-spaces of `Pᵢ` and `Iᵢ` are built on `Quiver.Path i j`, so for `k : Type u` they live in
-`max u v w`, whereas `Sᵢ` is built on the field itself and lives in `u`. The three objects
-therefore lie in a common category `TauCeti.QuiverRep k Q` exactly when `v, w ≤ u`, which Lean has
-no way to hypothesize; `u = max v w` is the least such `u`, and stating it that way leaves the
-vertex and the arrow universes independent of each other, so these declarations apply to a quiver
-whose vertices and arrows are in different universes as readily as to one where all three universes
-agree. What they do not cover is a field in a universe strictly larger than the vertices and the
-arrows; reaching that would mean rebuilding `Sᵢ` on a `ULift` of the field, re-indexing every
-existing statement about it. `Sᵢ`, `Pᵢ` and `Iᵢ` themselves are constructed with no relation
-between the universes, and only the statements *comparing* them are restricted here.
+The field lives in the universe $`\max(v, w)` of the vertices and the arrows here, where the three
+files building $`S_i`, $`P_i` and $`I_i` let its universe be independent. The reason is that the
+vertex spaces of $`P_i` and $`I_i` are built on
+{lean}`∀ {Q : Type} [Quiver Q] (i j : Q), Sort _ = Sort _ ∨ Nonempty (Quiver.Path i j)`, so for $`k`
+in universe $`u` they live in $`\max(u, v, w)`, whereas $`S_i` is built on the field itself and
+lives in $`u`. The three objects therefore lie in a common category {name}`TauCeti.QuiverRep` of
+$`k` and $`Q` exactly when $`v, w \le u`, which Lean has no way to hypothesize; $`u = \max(v, w)` is
+the least such $`u`, and stating it that way leaves the vertex and the arrow universes independent
+of each other, so these declarations apply to a quiver whose vertices and arrows are in different
+universes as readily as to one where all three universes agree. What they do not cover is a field in
+a universe strictly larger than the vertices and the arrows; reaching that would mean rebuilding
+$`S_i` on a {name}`ULift` of the field, re-indexing every existing statement about it. $`S_i`,
+$`P_i` and $`I_i` themselves are constructed with no relation between the universes, and only the
+statements _comparing_ them are restricted here.
 
-A vertex `i : Q` is used below as an object of the free category `CategoryTheory.Paths Q`, which is
-`Q` itself only by unfolding a semireducible definition; the `(Paths.of Q).obj` annotations record
-that identification, exactly as in the files this one builds on.
+A vertex $`i : Q` is used below as an object of the free category
+{forward_lean}`CategoryTheory.Paths Q`, which is $`Q` itself only by unfolding a semireducible
+definition; the object-part-of-{name}`CategoryTheory.Paths.of` (for $`Q`) annotations record that
+identification, exactly as in the files this one builds on.
 
 ## References
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. III.
 -/
 
@@ -97,22 +109,22 @@ variable (k : Type (max v w)) {Q : Type v} [Field k] [Quiver.{w} Q]
 
 /-! ### The surjection from a vertex projective onto its vertex simple -/
 
-/-- **The canonical surjection `Pᵢ ↠ Sᵢ`**: under the universal property of `Pᵢ` it is the
-generator of the line `(Sᵢ)ᵢ`. It sends the basis vector of the trivial path to that generator and
-kills the basis vector of every path of positive length. -/
+/-- *The canonical surjection $`P_i \twoheadrightarrow S_i`*: under the universal property of $`P_i`
+it is the generator of the line $`(S_i)_i`. It sends the basis vector of the trivial path to that
+generator and kills the basis vector of every path of positive length. -/
 noncomputable def indecProjRepToSimpleRep (i : Q) : indecProjRep k Q i ⟶ simpleRep k Q i :=
   indecProjRepHom i (simpleRep k Q i) (simpleRepGenerator k i)
 
-/-- The surjection `Pᵢ ↠ Sᵢ` carries the basis vector of a path `p : i → j` to the action of `p` on
-the generator. -/
+/-- The surjection $`P_i \twoheadrightarrow S_i` carries the basis vector of a path $`p : i \to j`
+to the action of {lean}`p` on the generator. -/
 @[simp]
 theorem indecProjRepToSimpleRep_app_basis {i j : Q} (p : Quiver.Path i j) :
     (indecProjRepToSimpleRep k i).app j (indecProjRepBasis k i j p)
       = (simpleRep k Q i).map p (simpleRepGenerator k i) :=
   indecProjRepHom_app_basis i (simpleRep k Q i) (simpleRepGenerator k i) j p
 
-/-- The surjection `Pᵢ ↠ Sᵢ` sends the basis vector of the trivial path to the generator of
-`(Sᵢ)ᵢ`. -/
+/-- The surjection $`P_i \twoheadrightarrow S_i` sends the basis vector of the trivial path to the
+generator of $`(S_i)_i`. -/
 theorem indecProjRepToSimpleRep_app_nil (i : Q) :
     (indecProjRepToSimpleRep k i).app ((Paths.of Q).obj i)
         (indecProjRepBasis k i i Quiver.Path.nil) = simpleRepGenerator k i :=
@@ -121,8 +133,8 @@ theorem indecProjRepToSimpleRep_app_nil (i : Q) :
 -- Not `@[simp]`: `simp` reduces the left-hand side through `indecProjRepHomEquiv_apply` and
 -- `indecProjRepToSimpleRep_app_basis`, so tagging the theorem is a simp-normal-form violation
 -- (`simpNF`). It stays named because it is the universal-property reading of the surjection.
-/-- The surjection `Pᵢ ↠ Sᵢ` is the morphism that the universal property of `Pᵢ` attaches to the
-generator of the line `(Sᵢ)ᵢ`. -/
+/-- The surjection $`P_i \twoheadrightarrow S_i` is the morphism that the universal property of
+$`P_i` attaches to the generator of the line $`(S_i)_i`. -/
 theorem indecProjRepHomEquiv_indecProjRepToSimpleRep (i : Q) :
     indecProjRepHomEquiv i (simpleRep k Q i) (indecProjRepToSimpleRep k i)
       = simpleRepGenerator k i := by
@@ -133,17 +145,18 @@ theorem indecProjRepHomEquiv_indecProjRepToSimpleRep (i : Q) :
 -- lemma could fire and `simpNF` reports "Left-hand side simplifies ... using
 -- simp only [*, TauCeti.indecProjRepToSimpleRep_app_basis]". The `simp` form of this statement is
 -- `simpleRep_map_eq_zero_of_length_ne_zero`, which the proof below is exactly the composite with.
-/-- **The surjection `Pᵢ ↠ Sᵢ` kills every path of positive length**: the basis vector of such a
-path goes to zero, and so, by linearity, does everything in the span of those basis vectors. -/
+/-- *The surjection $`P_i \twoheadrightarrow S_i` kills every path of positive length*: the basis
+vector of such a path goes to zero, and so, by linearity, does everything in the span of those basis
+vectors. -/
 theorem indecProjRepToSimpleRep_app_basis_eq_zero_of_length_ne_zero {i j : Q} (p : Quiver.Path i j)
     (hp : p.length ≠ 0) :
     (indecProjRepToSimpleRep k i).app j (indecProjRepBasis k i j p) = 0 := by
   rw [indecProjRepToSimpleRep_app_basis, simpleRep_map_eq_zero_of_length_ne_zero i p hp]
   rfl
 
-/-- **At the vertex `i`, the surjection `Pᵢ ↠ Sᵢ` reads off the coefficient of the trivial path**:
-an element of `(Pᵢ)ᵢ` goes to that coefficient times the generator of `(Sᵢ)ᵢ`. Every other path
-`i → i` is a cycle of positive length and is killed. -/
+/-- *At the vertex {lean}`i`, the surjection $`P_i \twoheadrightarrow S_i` reads off the coefficient
+of the trivial path*: an element of $`(P_i)_i` goes to that coefficient times the generator of
+$`(S_i)_i`. Every other path $`i \to i` is a cycle of positive length and is killed. -/
 @[simp]
 theorem indecProjRepToSimpleRep_app_self_apply (i : Q)
     (x : (indecProjRep k Q i).obj ((Paths.of Q).obj i)) :
@@ -165,8 +178,8 @@ theorem indecProjRepToSimpleRep_app_self_apply (i : Q)
 -- Kept although the epimorphism instance below no longer goes through it: `Epi` in a functor
 -- category is not by definition componentwise, so this is the element-level statement, and it is
 -- what a computation at a single vertex needs.
-/-- Every component of `Pᵢ ⟶ Sᵢ` is surjective: at `i` because the generator spans, and away from
-`i` because the target vanishes. -/
+/-- Every component of $`P_i \longrightarrow S_i` is surjective: at {lean}`i` because the generator
+spans, and away from {lean}`i` because the target vanishes. -/
 theorem indecProjRepToSimpleRep_app_surjective (i j : Q) :
     Function.Surjective ((indecProjRepToSimpleRep k i).app ((Paths.of Q).obj j)) := by
   rcases eq_or_ne j i with rfl | hj
@@ -185,19 +198,19 @@ theorem indecProjRepToSimpleRep_app_surjective (i j : Q) :
       ModuleCat.subsingleton_of_isZero (isZero_simpleRep_obj (Q := Q) hj)
     exact fun y ↦ ⟨0, Subsingleton.elim _ _⟩
 
-/-- The surjection `Pᵢ ↠ Sᵢ` is nonzero. -/
+/-- The surjection $`P_i \twoheadrightarrow S_i` is nonzero. -/
 theorem indecProjRepToSimpleRep_ne_zero (i : Q) : indecProjRepToSimpleRep k i ≠ 0 := by
   intro h
   refine simpleRepGenerator_ne_zero k i ?_
   rw [← indecProjRepHomEquiv_indecProjRepToSimpleRep k i, h, map_zero]
 
-/-- **`Pᵢ ↠ Sᵢ` is an epimorphism.** It is nonzero, and a nonzero morphism into a simple object is
-an epimorphism; `Sᵢ` is simple by `TauCeti.simpleRep_simple`. -/
+/-- *$`P_i \twoheadrightarrow S_i` is an epimorphism.* It is nonzero, and a nonzero morphism into a
+simple object is an epimorphism; $`S_i` is simple by {name}`TauCeti.simpleRep_simple`. -/
 instance epi_indecProjRepToSimpleRep (i : Q) : Epi (indecProjRepToSimpleRep k i) :=
   CategoryTheory.epi_of_ne_zero_to_simple (indecProjRepToSimpleRep_ne_zero k i)
 
-/-- **The surjection `Pᵢ ↠ Sᵢ` is unique up to a scalar**: `Hom(Pᵢ, Sᵢ)` is the line spanned by
-`TauCeti.indecProjRepToSimpleRep`. -/
+/-- *The surjection $`P_i \twoheadrightarrow S_i` is unique up to a scalar*:
+$`\operatorname{Hom}(P_i, S_i)` is the line spanned by {name}`TauCeti.indecProjRepToSimpleRep`. -/
 theorem exists_eq_smul_indecProjRepToSimpleRep {i : Q} (f : indecProjRep k Q i ⟶ simpleRep k Q i) :
     ∃ c : k, f = c • indecProjRepToSimpleRep k i := by
   obtain ⟨c, hc⟩ := exists_eq_smul_simpleRepGenerator k (indecProjRepHomEquiv i (simpleRep k Q i) f)
@@ -206,13 +219,13 @@ theorem exists_eq_smul_indecProjRepToSimpleRep {i : Q} (f : indecProjRep k Q i �
 
 /-! ### The embedding of a vertex simple into its vertex injective -/
 
-/-- **The canonical embedding `Sᵢ ↪ Iᵢ`**: under the universal property of `Iᵢ` it is the linear
-functional identifying the line `(Sᵢ)ᵢ` with the base field. -/
+/-- *The canonical embedding $`S_i \hookrightarrow I_i`*: under the universal property of $`I_i` it
+is the linear functional identifying the line $`(S_i)_i` with the base field. -/
 noncomputable def simpleRepToIndecInjRep (i : Q) : simpleRep k Q i ⟶ indecInjRep k Q i :=
   indecInjRepHom i (simpleRep k Q i) (simpleRepSelfEquiv k i).toLinearMap
 
-/-- The embedding `Sᵢ ↪ Iᵢ` sends `x` at the vertex `j` to the function whose value on a path
-`q : j → i` is the coefficient of the action of `q` on `x`. -/
+/-- The embedding $`S_i \hookrightarrow I_i` sends {lean}`x` at the vertex {lean}`j` to the function
+whose value on a path $`q : j \to i` is the coefficient of the action of {lean}`q` on {lean}`x`. -/
 @[simp]
 theorem simpleRepToIndecInjRep_app_apply {i j : Q}
     (x : (simpleRep k Q i).obj ((Paths.of Q).obj j)) (q : Quiver.Path j i) :
@@ -220,8 +233,8 @@ theorem simpleRepToIndecInjRep_app_apply {i j : Q}
       = simpleRepSelfEquiv k i ((simpleRep k Q i).map q x) :=
   indecInjRepHom_app_apply i (simpleRep k Q i) (simpleRepSelfEquiv k i).toLinearMap j x q
 
-/-- The embedding `Sᵢ ↪ Iᵢ` is the morphism that the universal property of `Iᵢ` attaches to the
-functional identifying the line `(Sᵢ)ᵢ` with the base field. -/
+/-- The embedding $`S_i \hookrightarrow I_i` is the morphism that the universal property of $`I_i`
+attaches to the functional identifying the line $`(S_i)_i` with the base field. -/
 @[simp]
 theorem indecInjRepHomEquiv_simpleRepToIndecInjRep (i : Q) :
     indecInjRepHomEquiv i (simpleRep k Q i) (simpleRepToIndecInjRep k i)
@@ -233,8 +246,8 @@ theorem indecInjRepHomEquiv_simpleRepToIndecInjRep (i : Q) :
 
 -- Kept for the same reason as `TauCeti.indecProjRepToSimpleRep_app_surjective`: it is the
 -- element-level statement, which the monomorphism instance below does not by itself supply.
-/-- Every component of `Sᵢ ⟶ Iᵢ` is injective: at `i` because the coefficient on the trivial path
-recovers the element, and away from `i` because the source vanishes. -/
+/-- Every component of $`S_i \longrightarrow I_i` is injective: at {lean}`i` because the coefficient
+on the trivial path recovers the element, and away from {lean}`i` because the source vanishes. -/
 theorem simpleRepToIndecInjRep_app_injective (i j : Q) :
     Function.Injective ((simpleRepToIndecInjRep k i).app ((Paths.of Q).obj j)) := by
   rcases eq_or_ne j i with rfl | hj
@@ -251,7 +264,7 @@ theorem simpleRepToIndecInjRep_app_injective (i j : Q) :
       ModuleCat.subsingleton_of_isZero (isZero_simpleRep_obj (Q := Q) hj)
     exact fun x y _ ↦ Subsingleton.elim x y
 
-/-- The embedding `Sᵢ ↪ Iᵢ` is nonzero. -/
+/-- The embedding $`S_i \hookrightarrow I_i` is nonzero. -/
 theorem simpleRepToIndecInjRep_ne_zero (i : Q) : simpleRepToIndecInjRep k i ≠ 0 := by
   intro h
   have hzero : (simpleRepSelfEquiv k i).toLinearMap = 0 := by
@@ -261,13 +274,13 @@ theorem simpleRepToIndecInjRep_ne_zero (i : Q) : simpleRepToIndecInjRep k i ≠ 
       LinearMap.zero_apply] at h1
   exact one_ne_zero h1
 
-/-- **`Sᵢ ↪ Iᵢ` is a monomorphism.** It is nonzero, and a nonzero morphism out of a simple object is
-a monomorphism; `Sᵢ` is simple by `TauCeti.simpleRep_simple`. -/
+/-- *$`S_i \hookrightarrow I_i` is a monomorphism.* It is nonzero, and a nonzero morphism out of a
+simple object is a monomorphism; $`S_i` is simple by {name}`TauCeti.simpleRep_simple`. -/
 instance mono_simpleRepToIndecInjRep (i : Q) : Mono (simpleRepToIndecInjRep k i) :=
   CategoryTheory.mono_of_ne_zero_from_simple (simpleRepToIndecInjRep_ne_zero k i)
 
-/-- **The embedding `Sᵢ ↪ Iᵢ` is unique up to a scalar**: `Hom(Sᵢ, Iᵢ)` is the line spanned by
-`TauCeti.simpleRepToIndecInjRep`. -/
+/-- *The embedding $`S_i \hookrightarrow I_i` is unique up to a scalar*:
+$`\operatorname{Hom}(S_i, I_i)` is the line spanned by {name}`TauCeti.simpleRepToIndecInjRep`. -/
 theorem exists_eq_smul_simpleRepToIndecInjRep {i : Q} (f : simpleRep k Q i ⟶ indecInjRep k Q i) :
     ∃ c : k, f = c • simpleRepToIndecInjRep k i := by
   refine ⟨indecInjRepHomEquiv i (simpleRep k Q i) f (simpleRepGenerator k i),

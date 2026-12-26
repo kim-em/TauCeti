@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Representation.ArrowExtension.Basic
 
+set_option doc.verso true
+
 /-!
 # Classification of extensions by arrow families
 
@@ -22,7 +24,7 @@ alone does not suffice.
 
 ## References
 
-H. Derksen and J. Weyman, *An Introduction to Quiver Representations*, Chapter 1,
+H. Derksen and J. Weyman, _An Introduction to Quiver Representations_, Chapter 1,
 for extensions described by arrow maps modulo changes of vertex splittings.
 -/
 
@@ -249,7 +251,7 @@ variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q]
 variable (M N : QuiverRep.{u, v, w, t} k Q)
 
 /-- The Hom differential is surjective if and only if every short exact sequence with
-quotient `M` and subrepresentation `N` splits. -/
+quotient {lean}`M` and subrepresentation {lean}`N` splits. -/
 theorem homDifferential_surjective_iff_all_extensions_split :
     Function.Surjective (homDifferential M N) ↔
       ∀ (E : QuiverRep.{u, v, w, t} k Q) (f : N ⟶ E) (g : E ⟶ M)

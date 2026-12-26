@@ -8,59 +8,62 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Basic
 public import TauCeti.RepresentationTheory.Quiver.Representation.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of a representation of a doubled quiver
 
-A representation `M` of the doubled quiver `Quiver.Symmetrify Q` assigns to every arrow
-`a : i ⟶ j` of `Q` a linear map `x_a : M_i → M_j`, and to its formal reverse a linear map
-`x_{a*} : M_j → M_i`. Its **moment map** at a vertex `v` is the endomorphism
+A representation $`M` of the doubled quiver {forward_lean}`Quiver.Symmetrify Q` assigns to every
+arrow $`a : i \longrightarrow j` of $`Q` a linear map $`x_a : M_i \to M_j`, and to its formal
+reverse a linear map $`x_{a^*} : M_j \to M_i`. Its *moment map* at a vertex $`v` is the endomorphism
 
-```text
+```
 μ_v(M) = ∑_{head a = v} x_a x_{a*} - ∑_{tail a = v} x_{a*} x_a   of M_v,
 ```
 
-and summed over the vertices it is the commutator expression `μ(M) = ∑_a [x_a, x_{a*}]` acting on
-`⨁_v M_v`. This file compares that formula with the preprojective relation: the preprojective
-relator `ρ = ∑_a (a a* - a* a)` of the path algebra acts on the module `⨁_v M_v` carried by `M` as
-`μ(M)`, and its local relator `ρ_v` acts as `μ_v(M)` on the summand `M_v`. Consequently the action
-of the doubled path algebra on `⨁_v M_v` factors through the preprojective algebra `Π_k(Q)` exactly
-when the moment map vanishes at every vertex, and a representation in the zero fibre of the moment
-map therefore makes `⨁_v M_v` a module over `Π_k(Q)`. No converse construction of a doubled-quiver
-representation from a `Π_k(Q)`-module, and no equivalence of categories, is established here. The
-comparison is purely algebraic: no representation space or quotient by a group action is
-constructed.
+and summed over the vertices it is the commutator expression $`\mu(M) = \sum_a [x_a, x_{a^*}]`
+acting on $`\bigoplus_v M_v`. This file compares that formula with the preprojective relation: the
+preprojective relator $`\rho = \sum_a (a a^* - a^* a)` of the path algebra acts on the module
+$`\bigoplus_v M_v` carried by $`M` as $`\mu(M)`, and its local relator $`\rho_v` acts as $`\mu_v(M)`
+on the summand $`M_v`. Consequently the action of the doubled path algebra on $`\bigoplus_v M_v`
+factors through the preprojective algebra $`\Pi_k(Q)` exactly when the moment map vanishes at every
+vertex, and a representation in the zero fibre of the moment map therefore makes $`\bigoplus_v M_v`
+a module over $`\Pi_k(Q)`. No converse construction of a doubled-quiver representation from a
+$`\Pi_k(Q)`-module, and no equivalence of categories, is established here. The comparison is purely
+algebraic: no representation space or quotient by a group action is constructed.
 
-The products are read in Tau Ceti's later-factor-first convention, in which `a a*` is the loop at
-the head of `a` that traverses `a*` first; so the head term of `μ_v` is the composite `x_a ∘ x_{a*}`
-of linear maps.
+The products are read in Tau Ceti's later-factor-first convention, in which $`a a^*` is the loop at
+the head of $`a` that traverses $`a^*` first; so the head term of $`\mu_v` is the composite
+$`x_a \circ x_{a^*}` of linear maps.
 
 ## Main definitions
 
-* `TauCeti.QuiverRep.momentMap`: the moment map `μ_v(M)` of a representation of the doubled quiver
-  at a vertex.
-* `TauCeti.QuiverRep.preprojectiveToEnd`: the action of `Π_k(Q)` on `⨁_v M_v` carried by a
-  representation of the doubled quiver whose moment map vanishes.
+* {forward}`TauCeti.QuiverRep.momentMap`: the moment map $`\mu_v(M)` of a representation of the
+  doubled quiver at a vertex.
+* {forward}`TauCeti.QuiverRep.preprojectiveToEnd`: the action of $`\Pi_k(Q)` on $`\bigoplus_v M_v`
+  carried by a representation of the doubled quiver whose moment map vanishes.
 
 ## Main results
 
-* `TauCeti.QuiverRep.toEnd_localPreprojectiveRelator`: the local relator `ρ_v` acts as `μ_v(M)` on
-  the summand `M_v` and as zero on the other summands.
-* `TauCeti.QuiverRep.toEnd_preprojectiveRelator`: the global relator acts as the sum of the vertex
-  moment maps.
-* `TauCeti.QuiverRep.toEnd_preprojectiveRelator_eq_sum_lie`: the commutator formula
-  `ρ ↦ ∑_a [x_a, x_{a*}]`.
-* `TauCeti.QuiverRep.toEnd_preprojectiveRelator_eq_zero_iff`: the global relator acts as zero
-  exactly when the moment map vanishes at every vertex.
-* `TauCeti.QuiverRep.exists_algHom_comp_preprojectiveMk_eq_toEnd_iff`: **the action of the
-  doubled path algebra factors through `Π_k(Q)` exactly when the moment map vanishes.**
+* {forward}`TauCeti.QuiverRep.toEnd_localPreprojectiveRelator`: the local relator $`\rho_v` acts as
+  $`\mu_v(M)` on the summand $`M_v` and as zero on the other summands.
+* {forward}`TauCeti.QuiverRep.toEnd_preprojectiveRelator`: the global relator acts as the sum of the
+  vertex moment maps.
+* {forward}`TauCeti.QuiverRep.toEnd_preprojectiveRelator_eq_sum_lie`: the commutator formula
+  $`\rho \mapsto \sum_a [x_a, x_{a^*}]`.
+* {forward}`TauCeti.QuiverRep.toEnd_preprojectiveRelator_eq_zero_iff`: the global relator acts as
+  zero exactly when the moment map vanishes at every vertex.
+* {forward}`TauCeti.QuiverRep.exists_algHom_comp_preprojectiveMk_eq_toEnd_iff`: *the action of the
+  doubled path algebra factors through $`\Pi_k(Q)` exactly when the moment map vanishes.*
 
 ## References
 
-See W. Crawley-Boevey, *Geometry of the moment map for representations of quivers*, Compositio
+See W. Crawley-Boevey, _Geometry of the moment map for representations of quivers_, Compositio
 Math. 126 (2001), and W. Crawley-Boevey, *Quiver algebras, weighted projective lines,
 and the Deligne--Simpson problem*, ICM 2006, Section 1, for the moment map and the identification
-of `Π_k(Q)`-modules with its zero fibre.
+of $`\Pi_k(Q)`-modules with its zero fibre.
 -/
 
 public section
@@ -82,7 +85,8 @@ section Backtrack
 
 variable [Finite Q] [DecidableEq Q]
 
-/-- The head backtrack `a a*` of an arrow `a : i ⟶ j` acts on the summand `M_j` as `x_a x_{a*}`. -/
+/-- The head backtrack $`a a^*` of an arrow $`a : i \longrightarrow j` acts on the summand $`M_j` as
+$`x_a x_{a^*}`. -/
 private theorem toEnd_headBacktrackElem {i j : Q} (a : i ⟶ j) :
     toEnd k (Symmetrify Q) M (headBacktrackElem k a) =
       DirectSum.lof k (Symmetrify Q) (vertexSpace k (Symmetrify Q) M) (Symmetrify.of.obj j) ∘ₗ
@@ -92,7 +96,8 @@ private theorem toEnd_headBacktrackElem {i j : Q} (a : i ⟶ j) :
             (Symmetrify.of.obj j) := by
   rw [headBacktrackElem_def, toEnd_ofPath_mk, mapₗ_comp]
 
-/-- The tail backtrack `a* a` of an arrow `a : i ⟶ j` acts on the summand `M_i` as `x_{a*} x_a`. -/
+/-- The tail backtrack $`a^* a` of an arrow $`a : i \longrightarrow j` acts on the summand $`M_i` as
+$`x_{a^*} x_a`. -/
 private theorem toEnd_tailBacktrackElem {i j : Q} (a : i ⟶ j) :
     toEnd k (Symmetrify Q) M (tailBacktrackElem k a) =
       DirectSum.lof k (Symmetrify Q) (vertexSpace k (Symmetrify Q) M) (Symmetrify.of.obj i) ∘ₗ
@@ -108,10 +113,11 @@ variable [Fintype Q] [∀ i j : Q, Fintype (i ⟶ j)]
 
 /-! ### The moment map at a vertex -/
 
-/-- The **moment map** of a representation `M` of the doubled quiver at a vertex `v` of `Q`: the
-endomorphism `∑_{head a = v} x_a x_{a*} - ∑_{tail a = v} x_{a*} x_a` of the vertex space `M_v`,
-where `x_a` and `x_{a*}` are the linear maps of `M` along an arrow `a` of `Q` and along its formal
-reverse. -/
+/-- The *moment map* of a representation {lean}`M` of the doubled quiver at a vertex {lean}`v` of
+{lean}`Q`: the endomorphism
+$`\sum_{\operatorname{head} a = v} x_a x_{a^*} - \sum_{\operatorname{tail} a = v} x_{a^*} x_a` of
+the vertex space $`M_v`, where $`x_a` and $`x_{a^*}` are the linear maps of {lean}`M` along an arrow
+$`a` of {lean}`Q` and along its formal reverse. -/
 noncomputable def momentMap (v : Q) :
     Module.End k (vertexSpace k (Symmetrify Q) M (Symmetrify.of.obj v)) :=
   (∑ i : Q, ∑ a : (i ⟶ v), mapₗ k (Symmetrify Q) M (Symmetrify.of.map a).toPath ∘ₗ
@@ -133,8 +139,8 @@ theorem momentMap_def (v : Q) :
 
 variable [DecidableEq Q]
 
-/-- **The local preprojective relator acts as the moment map**: `ρ_v` acts on `⨁_u M_u` as
-`μ_v(M)` on the summand `M_v` and as zero on every other summand. -/
+/-- *The local preprojective relator acts as the moment map*: $`\rho_v` acts on $`\bigoplus_u M_u`
+as $`\mu_v(M)` on the summand $`M_v` and as zero on every other summand. -/
 theorem toEnd_localPreprojectiveRelator (v : Q) :
     toEnd k (Symmetrify Q) M (localPreprojectiveRelator k v) =
       DirectSum.lof k (Symmetrify Q) (vertexSpace k (Symmetrify Q) M) (Symmetrify.of.obj v) ∘ₗ
@@ -146,8 +152,8 @@ theorem toEnd_localPreprojectiveRelator (v : Q) :
     toEnd_headBacktrackElem, toEnd_tailBacktrackElem, LinearMap.sub_apply, LinearMap.sum_apply,
     LinearMap.comp_apply]
 
-/-- **The global preprojective relator acts as the moment map**: `ρ` acts on `⨁_v M_v` as the sum
-over the vertices of the moment maps `μ_v(M)`, each on its own summand. -/
+/-- *The global preprojective relator acts as the moment map*: $`\rho` acts on $`\bigoplus_v M_v` as
+the sum over the vertices of the moment maps $`\mu_v(M)`, each on its own summand. -/
 theorem toEnd_preprojectiveRelator :
     toEnd k (Symmetrify Q) M (preprojectiveRelator k Q) =
       ∑ v : Q,
@@ -158,9 +164,9 @@ theorem toEnd_preprojectiveRelator :
   rw [← sum_localPreprojectiveRelator, map_sum]
   exact Finset.sum_congr rfl fun v _ => toEnd_localPreprojectiveRelator k M v
 
-/-- **The commutator formula for the moment map**: the global preprojective relator acts on
-`⨁_v M_v` as `∑_a [x_a, x_{a*}]`, where `x_a` and `x_{a*}` are the actions of an arrow `a` of `Q`
-and of its formal reverse. -/
+/-- *The commutator formula for the moment map*: the global preprojective relator acts on
+$`\bigoplus_v M_v` as $`\sum_a [x_a, x_{a^*}]`, where $`x_a` and $`x_{a^*}` are the actions of an
+arrow $`a` of {lean}`Q` and of its formal reverse. -/
 theorem toEnd_preprojectiveRelator_eq_sum_lie :
     toEnd k (Symmetrify Q) M (preprojectiveRelator k Q) =
       ∑ i : Q, ∑ j : Q, ∑ a : (i ⟶ j),
@@ -170,8 +176,9 @@ theorem toEnd_preprojectiveRelator_eq_sum_lie :
     ofArrow_mul_ofArrow_reverse_eq_headBacktrackElem,
     ofArrow_reverse_mul_ofArrow_eq_tailBacktrackElem]
 
-/-- **The preprojective relation holds in a representation exactly when its moment map vanishes**:
-the global relator acts as zero on `⨁_v M_v` if and only if `μ_v(M) = 0` at every vertex `v`. -/
+/-- *The preprojective relation holds in a representation exactly when its moment map vanishes*: the
+global relator acts as zero on $`\bigoplus_v M_v` if and only if $`\mu_v(M) = 0` at every vertex
+$`v`. -/
 theorem toEnd_preprojectiveRelator_eq_zero_iff :
     toEnd k (Symmetrify Q) M (preprojectiveRelator k Q) = 0 ↔ ∀ v : Q, momentMap k M v = 0 := by
   refine ⟨fun h v => ?_, fun h => by simp [toEnd_preprojectiveRelator, h]⟩
@@ -189,9 +196,9 @@ theorem toEnd_preprojectiveRelator_eq_zero_iff :
 
 /-! ### Representations in the zero fibre are modules over the preprojective algebra -/
 
-/-- The action of the preprojective algebra `Π_k(Q)` on `⨁_v M_v` carried by a representation of
-the doubled quiver whose moment map vanishes at every vertex: the action
-`TauCeti.QuiverRep.toEnd` of the doubled path algebra, which then kills the preprojective
+/-- The action of the preprojective algebra $`\Pi_k(Q)` on $`\bigoplus_v M_v` carried by a
+representation of the doubled quiver whose moment map vanishes at every vertex: the action
+{name}`TauCeti.QuiverRep.toEnd` of the doubled path algebra, which then kills the preprojective
 relation, descended to the quotient. -/
 noncomputable def preprojectiveToEnd (hM : ∀ v : Q, momentMap k M v = 0) :
     preprojectiveAlgebra k Q →ₐ[k]
@@ -199,22 +206,24 @@ noncomputable def preprojectiveToEnd (hM : ∀ v : Q, momentMap k M v = 0) :
   preprojectiveLift (toEnd k (Symmetrify Q) M)
     ((toEnd_preprojectiveRelator_eq_zero_iff k M).2 hM)
 
-/-- The class of a doubled path acts on `⨁_v M_v` as the path itself does. -/
+/-- The class of a doubled path acts on $`\bigoplus_v M_v` as the path itself does. -/
 @[simp]
 theorem preprojectiveToEnd_preprojectiveMk (hM : ∀ v : Q, momentMap k M v = 0)
     (x : pathAlgebra k (Symmetrify Q)) :
     preprojectiveToEnd k M hM (preprojectiveMk k Q x) = toEnd k (Symmetrify Q) M x :=
   preprojectiveLift_preprojectiveMk _ _ x
 
-/-- The action of `Π_k(Q)` is the action of the doubled path algebra, descended along the
+/-- The action of $`\Pi_k(Q)` is the action of the doubled path algebra, descended along the
 quotient map. -/
 theorem preprojectiveToEnd_comp_preprojectiveMk (hM : ∀ v : Q, momentMap k M v = 0) :
     (preprojectiveToEnd k M hM).comp (preprojectiveMk k Q) = toEnd k (Symmetrify Q) M :=
   preprojectiveLift_comp_preprojectiveMk _ _
 
-/-- **The path-algebra action factors through `Π_k(Q)` exactly on the zero fibre of the moment
-map**: the action of the doubled path algebra on `⨁_v M_v` carried by `M` factors through the
-quotient map onto `Π_k(Q)` if and only if the moment map of `M` vanishes at every vertex. -/
+/-- *The path-algebra action factors through $`\Pi_k(Q)` exactly on the zero fibre of the moment
+map*: the action of the doubled path algebra on $`\bigoplus_v M_v` carried by {lean}`M` factors
+through the quotient map onto $`\Pi_k(Q)` if and only if the moment map of {lean}`M` vanishes at
+every vertex.
+-/
 theorem exists_algHom_comp_preprojectiveMk_eq_toEnd_iff :
     (∃ g : preprojectiveAlgebra k Q →ₐ[k]
         Module.End k (DirectSum (Symmetrify Q) (vertexSpace k (Symmetrify Q) M)),

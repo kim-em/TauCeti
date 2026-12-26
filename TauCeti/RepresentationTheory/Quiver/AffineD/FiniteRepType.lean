@@ -7,55 +7,61 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.AffineD.Basic
 public import TauCeti.RepresentationTheory.Quiver.Subspace.FiniteRepType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended Dynkin quiver `D~ₙ` has infinite representation type
+# The extended Dynkin quiver $`\tilde{D}_n` has infinite representation type
 
-The quiver `TauCeti.Quiver.AffineD m`, whose underlying graph is the extended Dynkin diagram
-`D~ₘ₊₄`, has infinitely many finite-dimensional indecomposable representations over every field
-(`TauCeti.not_isFiniteRepType_affineD`).
+The quiver {forward_lean}`TauCeti.Quiver.AffineD m`, whose underlying graph is the extended Dynkin
+diagram $`\tilde{D}_{m+4}`, has infinitely many finite-dimensional indecomposable representations
+over every field ({forward}`TauCeti.not_isFiniteRepType_affineD`).
 
-The proof reduces to the four subspace quiver, the case `m = 0`, which is already known to have
-infinite representation type (`TauCeti.not_isFiniteRepType_subspace_fin_four`). A representation
-`M` of the four subspace quiver is *stretched* along the spine (`TauCeti.affineDStretchRep`): its
-centre space is placed at every spine vertex, with the identity on every spine arrow, and its four
-outer spaces at the four leaves, each leaf arrow acting as the corresponding arrow of `M`.
+The proof reduces to the four subspace quiver, the case $`m = 0`, which is already known to have
+infinite representation type ({name}`TauCeti.not_isFiniteRepType_subspace_fin_four`). A
+representation $`M` of the four subspace quiver is _stretched_ along the spine
+({forward}`TauCeti.affineDStretchRep`): its centre space is placed at every spine vertex, with the
+identity on every spine arrow, and its four outer spaces at the four leaves, each leaf arrow acting
+as the corresponding arrow of $`M`.
 
-Stretching is fully faithful (`TauCeti.fullyFaithfulAffineDStretchFunctor`). A morphism between
-stretched representations commutes with the identity maps along the spine, so its components at
-all the spine vertices agree; that common component, together with the components at the leaves,
-is a morphism of the original representations. Stretching therefore preserves indecomposability
-and reflects isomorphism, and it preserves finite-dimensionality, so it embeds the
-finite-dimensional indecomposables of the four subspace quiver, up to isomorphism, in those of
-`TauCeti.Quiver.AffineD m`.
+Stretching is fully faithful ({forward}`TauCeti.fullyFaithfulAffineDStretchFunctor`). A morphism
+between stretched representations commutes with the identity maps along the spine, so its components
+at all the spine vertices agree; that common component, together with the components at the leaves,
+is a morphism of the original representations. Stretching therefore preserves indecomposability and
+reflects isomorphism, and it preserves finite-dimensionality, so it embeds the finite-dimensional
+indecomposables of the four subspace quiver, up to isomorphism, in those of
+{forward_lean}`TauCeti.Quiver.AffineD m`.
 
 ## Main definitions
 
-* `TauCeti.affineDCollapseFunctor`: the functor collapsing the spine to the four subspace centre.
-* `TauCeti.affineDStretchRep`: a representation of the four subspace quiver, stretched along the
-  spine of `TauCeti.Quiver.AffineD m`.
-* `TauCeti.affineDStretchFunctor`: stretching, as a functor.
+* {forward}`TauCeti.affineDCollapseFunctor`: the functor collapsing the spine to the four subspace
+  centre.
+* {forward}`TauCeti.affineDStretchRep`: a representation of the four subspace quiver, stretched
+  along the spine of {forward_lean}`TauCeti.Quiver.AffineD m`.
+* {forward}`TauCeti.affineDStretchFunctor`: stretching, as a functor.
 
 ## Main results
 
-* `TauCeti.fullyFaithfulAffineDStretchFunctor`: stretching is fully faithful.
-* `TauCeti.IsFiniteRepType.subspace_fin_four_of_affineD`: finite representation type of
-  `TauCeti.Quiver.AffineD m` would force it on the four subspace quiver.
-* `TauCeti.not_isFiniteRepType_affineD`: `TauCeti.Quiver.AffineD m` has infinite representation
-  type over every field.
+* {forward}`TauCeti.fullyFaithfulAffineDStretchFunctor`: stretching is fully faithful.
+* {forward}`TauCeti.IsFiniteRepType.subspace_fin_four_of_affineD`: finite representation type of
+  {forward_lean}`TauCeti.Quiver.AffineD m` would force it on the four subspace quiver.
+* {forward}`TauCeti.not_isFiniteRepType_affineD`: {forward_lean}`TauCeti.Quiver.AffineD m` has
+  infinite representation type over every field.
 
 ## Implementation notes
 
-`TauCeti.affineDCollapseFunctor` and `TauCeti.affineDStretchRep` carry `@[expose]` for the reason
-recorded on `TauCeti.subspaceJordanRep`: the vertex spaces are needed definitionally to state
-the homogeneous arrow equations. Stretching is precomposition with the functor collapsing the
-spine to the centre of the four subspace quiver, using `CategoryTheory.Functor.whiskeringLeft`.
+{forward}`TauCeti.affineDCollapseFunctor` and {forward}`TauCeti.affineDStretchRep` carry
+{attr}`@[expose]` for the reason recorded on {name}`TauCeti.subspaceJordanRep`: the vertex spaces
+are needed definitionally to state the homogeneous arrow equations. Stretching is precomposition
+with the functor collapsing the spine to the centre of the four subspace quiver, using
+{name}`CategoryTheory.Functor.whiskeringLeft`.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
-* H. Derksen, J. Weyman, *An Introduction to Quiver Representations*, Chapter 4.
+* H. Derksen, J. Weyman, _An Introduction to Quiver Representations_, Chapter 4.
 -/
 
 public section
@@ -110,10 +116,10 @@ theorem affineDCollapseFunctor_map_spineArrow (j : Fin m) :
         Quiver.Subspace.center :=
   Paths.lift_toPath _ _
 
-/-- **A representation of the four subspace quiver, stretched along the spine of
-`TauCeti.Quiver.AffineD m`**: the centre space of `M` sits at every spine vertex, with the identity
-on every spine arrow, and the outer space indexed by `i` at the leaf indexed by `i`, whose arrow
-acts as the arrow of `M` from that outer vertex. -/
+/-- *A representation of the four subspace quiver, stretched along the spine of
+{lean}`TauCeti.Quiver.AffineD m`*: the centre space of {lean}`M` sits at every spine vertex, with
+the identity on every spine arrow, and the outer space indexed by $`i` at the leaf indexed by $`i`,
+whose arrow acts as the arrow of {lean}`M` from that outer vertex. -/
 @[expose]
 noncomputable def affineDStretchRep (m : ℕ)
     (M : QuiverRep.{u, 0, 1, t} k (Quiver.Subspace (Fin 4))) :
@@ -122,23 +128,23 @@ noncomputable def affineDStretchRep (m : ℕ)
 
 variable {M N : QuiverRep.{u, 0, 1, t} k (Quiver.Subspace (Fin 4))}
 
-/-- The leaf indexed by `i` of a stretched representation carries the outer space of `M` indexed
-by `i`. -/
+/-- The leaf indexed by {lean}`i` of a stretched representation carries the outer space of {lean}`M`
+indexed by {lean}`i`. -/
 @[simp]
 theorem affineDStretchRep_obj_leaf (i : Fin 4) :
     (affineDStretchRep m M).obj (Quiver.AffineD.leaf i : Paths (Quiver.AffineD m)) =
       M.obj (Quiver.Subspace.outer i : Paths (Quiver.Subspace (Fin 4))) :=
   rfl
 
-/-- Every spine vertex of a stretched representation carries the centre space of `M`. -/
+/-- Every spine vertex of a stretched representation carries the centre space of {lean}`M`. -/
 @[simp]
 theorem affineDStretchRep_obj_spine (j : Fin (m + 1)) :
     (affineDStretchRep m M).obj (Quiver.AffineD.spine j : Paths (Quiver.AffineD m)) =
       M.obj (Quiver.Subspace.center : Paths (Quiver.Subspace (Fin 4))) :=
   rfl
 
-/-- The leaf arrow indexed by `i` acts on a stretched representation as the arrow of `M` from the
-outer vertex indexed by `i`. -/
+/-- The leaf arrow indexed by {lean}`i` acts on a stretched representation as the arrow of {lean}`M`
+from the outer vertex indexed by {lean}`i`. -/
 @[simp]
 theorem affineDStretchRep_map_leafArrow (i : Fin 4) :
     (affineDStretchRep m M).map (Quiver.AffineD.leafArrow m i).toPath =
@@ -152,8 +158,8 @@ theorem affineDStretchRep_map_spineArrow (j : Fin m) :
       𝟙 (M.obj (Quiver.Subspace.center : Paths (Quiver.Subspace (Fin 4)))) :=
   (congrArg M.map (affineDCollapseFunctor_map_spineArrow j)).trans (M.map_id _)
 
-/-- **A stretched representation of a finite-dimensional representation is finite-dimensional**:
-its vertex spaces are vertex spaces of `M`. -/
+/-- *A stretched representation of a finite-dimensional representation is finite-dimensional*:
+its vertex spaces are vertex spaces of {lean}`M`. -/
 theorem isFinDim_affineDStretchRep (hM : IsFinDim k (Quiver.Subspace (Fin 4)) M) :
     IsFinDim k (Quiver.AffineD m) (affineDStretchRep m M) := by
   refine isFinDim_iff.mpr fun v ↦ ?_
@@ -162,7 +168,7 @@ theorem isFinDim_affineDStretchRep (hM : IsFinDim k (Quiver.Subspace (Fin 4)) M)
   | spine _ => exact isFinDim_iff.mp hM (Quiver.Subspace.center : Paths (Quiver.Subspace (Fin 4)))
 
 variable (k m) in
-/-- **Stretching along the spine of `TauCeti.Quiver.AffineD m`, as a functor**: on a morphism it
+/-- *Stretching along the spine of {lean}`TauCeti.Quiver.AffineD m`, as a functor*: on a morphism it
 acts by its centre component at every spine vertex and by its outer components at the leaves. -/
 noncomputable def affineDStretchFunctor :
     QuiverRep.{u, 0, 1, t} k (Quiver.Subspace (Fin 4)) ⥤
@@ -192,15 +198,15 @@ theorem affineDStretchFunctor_map_app_spine (f : M ⟶ N) (j : Fin (m + 1)) :
 
 /-! ### Full faithfulness -/
 
-/-- The component at the spine vertex indexed by `j` of a morphism of stretched representations,
-as a map between the centre spaces. -/
+/-- The component at the spine vertex indexed by {lean}`j` of a morphism of stretched
+representations, as a map between the centre spaces. -/
 private noncomputable def spineApp (g : affineDStretchRep m M ⟶ affineDStretchRep m N)
     (j : Fin (m + 1)) :
     M.obj (Quiver.Subspace.center : Paths (Quiver.Subspace (Fin 4))) ⟶
       N.obj (Quiver.Subspace.center : Paths (Quiver.Subspace (Fin 4))) :=
   g.app (Quiver.AffineD.spine j : Paths (Quiver.AffineD m))
 
-/-- **The spine components of a morphism of stretched representations agree**: naturality along
+/-- *The spine components of a morphism of stretched representations agree*: naturality along
 each spine arrow, which acts by the identity, equates the components at its two ends. -/
 private theorem spineApp_eq (g : affineDStretchRep m M ⟶ affineDStretchRep m N)
     (j : Fin (m + 1)) : spineApp g j = spineApp g 0 := by
@@ -219,8 +225,8 @@ private noncomputable def unstretchApp (g : affineDStretchRep m M ⟶ affineDStr
   | .center => spineApp g 0
   | .outer i => g.app (Quiver.AffineD.leaf i : Paths (Quiver.AffineD m))
 
-/-- The components `unstretchApp` commute with the four arrows: naturality of `g` along a leaf
-arrow, with the spine component at its head replaced by the common one. -/
+/-- The components {name}`unstretchApp` commute with the four arrows: naturality of {lean}`g` along
+a leaf arrow, with the spine component at its head replaced by the common one. -/
 private theorem unstretchApp_naturality (g : affineDStretchRep m M ⟶ affineDStretchRep m N)
     {a b : Quiver.Subspace (Fin 4)} (e : a ⟶ b) :
     M.map e.toPath ≫ unstretchApp g b = unstretchApp g a ≫ N.map e.toPath := by
@@ -236,8 +242,8 @@ private theorem unstretchApp_naturality (g : affineDStretchRep m M ⟶ affineDSt
   | .outer _, .outer _, e => exact isEmptyElim e
 
 variable (k m) in
-/-- **Stretching along the spine of `TauCeti.Quiver.AffineD m` is fully faithful.** A morphism of
-stretched representations has equal components at all the spine vertices, and that common
+/-- *Stretching along the spine of {lean}`TauCeti.Quiver.AffineD m` is fully faithful.* A morphism
+of stretched representations has equal components at all the spine vertices, and that common
 component together with the leaf components is a morphism of the original representations. -/
 noncomputable def fullyFaithfulAffineDStretchFunctor :
     (affineDStretchFunctor.{u, t} k m).FullyFaithful where
@@ -251,17 +257,17 @@ noncomputable def fullyFaithfulAffineDStretchFunctor :
     refine NatTrans.ext (funext fun v ↦ ?_)
     cases v <;> rfl
 
-/-- **Stretching reflects and preserves isomorphism**: two representations of the four subspace
-quiver are isomorphic exactly when their stretches along the spine of `TauCeti.Quiver.AffineD m`
-are. -/
+/-- *Stretching reflects and preserves isomorphism*: two representations of the four subspace quiver
+are isomorphic exactly when their stretches along the spine of {lean}`TauCeti.Quiver.AffineD m` are.
+-/
 @[simp]
 theorem nonempty_affineDStretchRep_iso_iff :
     Nonempty (affineDStretchRep m M ≅ affineDStretchRep m N) ↔ Nonempty (M ≅ N) :=
   ⟨fun ⟨e⟩ ↦ ⟨(fullyFaithfulAffineDStretchFunctor k m).preimageIso e⟩,
     fun ⟨e⟩ ↦ ⟨(affineDStretchFunctor k m).mapIso e⟩⟩
 
-/-- **The stretch of an indecomposable representation is indecomposable**: stretching is fully
-faithful, so it matches the idempotent endomorphisms of `M` with those of its stretch. -/
+/-- *The stretch of an indecomposable representation is indecomposable*: stretching is fully
+faithful, so it matches the idempotent endomorphisms of {lean}`M` with those of its stretch. -/
 theorem indecomposable_affineDStretchRep (hM : Indecomposable M) :
     Indecomposable (affineDStretchRep m M) :=
   (affineDStretchFunctor k m).indecomposable_obj_of_map_bijective hM
@@ -269,10 +275,10 @@ theorem indecomposable_affineDStretchRep (hM : Indecomposable M) :
 
 /-! ### Infinite representation type -/
 
-/-- **Finite representation type of `TauCeti.Quiver.AffineD m` would force it on the four subspace
-quiver**: stretching carries the finite-dimensional indecomposables of the four subspace quiver
-to finite-dimensional indecomposables of `TauCeti.Quiver.AffineD m` and reflects isomorphism
-among them. -/
+/-- *Finite representation type of {lean}`TauCeti.Quiver.AffineD m` would force it on the four
+subspace quiver*: stretching carries the finite-dimensional indecomposables of the four subspace
+quiver to finite-dimensional indecomposables of {lean}`TauCeti.Quiver.AffineD m` and reflects
+isomorphism among them. -/
 theorem IsFiniteRepType.subspace_fin_four_of_affineD
     (h : IsFiniteRepType.{u, 0, 0, t} k (Quiver.AffineD m)) :
     IsFiniteRepType.{u, 0, 1, t} k (Quiver.Subspace (Fin 4)) :=
@@ -280,9 +286,9 @@ theorem IsFiniteRepType.subspace_fin_four_of_affineD
     (fun _ hM hM' _ ↦ ⟨isFinDim_affineDStretchRep hM, indecomposable_affineDStretchRep hM'⟩)
     (fun _ _ _ _ _ _ ↦ nonempty_affineDStretchRep_iso_iff.mp) (fun _ _ _ _ h _ ↦ h.elim) h
 
-/-- **The extended Dynkin quiver `D~ₘ₊₄` has infinite representation type over every field.** The
-stretches along its spine of the Jordan block configurations of four subspaces
-(`TauCeti.subspaceJordanRep`) are infinitely many pairwise non-isomorphic finite-dimensional
+/-- *The extended Dynkin quiver $`\tilde{D}_{m+4}` has infinite representation type over every
+field.* The stretches along its spine of the Jordan block configurations of four subspaces
+({name}`TauCeti.subspaceJordanRep`) are infinitely many pairwise non-isomorphic finite-dimensional
 indecomposables. -/
 theorem not_isFiniteRepType_affineD (k : Type u) [Field k] (m : ℕ) :
     ¬ IsFiniteRepType.{u, 0, 0, u} k (Quiver.AffineD m) :=

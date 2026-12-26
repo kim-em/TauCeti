@@ -8,29 +8,41 @@ module
 public import TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic
 public import TauCeti.RepresentationTheory.PeriodRing.Twist
 import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility of linear extensions on Fontaine's period invariants
 
-Building on `TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic`, we prove compatibility
-properties of `ρ.periodLinearExt B E hbij` applied to `ρ.periodInvariantsEnd B E φ f`:
+Building on {module}`TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic`, we prove
+compatibility properties of $`\operatorname{periodLinearExt}_{\rho}(B, E, hbij)` applied to
+$`\operatorname{periodInvariantsEnd}_{\rho}(B, E, \varphi, f)`:
 
-* `Representation.periodInvariantsEnd_comp` and
-  `Representation.periodLinearExt_periodInvariantsEnd_comp`: composition of invariant-preserving
-  operators `φ ⊗ f` corresponds to multiplication of their `B`-linear extensions.
-* `Representation.periodLinearExt_twist`: under a character twist witnessed by a period unit
-  `u : Bˣ` with `φ (u⁻¹ : Bˣ) = c * (u⁻¹ : Bˣ)`, the `B`-linear extension scales by `c`.
-* `Representation.commute_baseChange_periodLinearExt`: the base change of a `G`-equivariant
-  endomorphism commuting with `f` commutes with the `B`-linear extension of `φ ⊗ f`.
+* {forward}`Representation.periodInvariantsEnd_comp` and
+  {forward}`Representation.periodLinearExt_periodInvariantsEnd_comp`: composition of
+  invariant-preserving operators $`\varphi \otimes f` corresponds to multiplication of their
+  $`B`-linear extensions.
+* {forward}`Representation.periodLinearExt_twist`: under a character twist witnessed by a period
+  unit $`u : B^x` with $`\varphi(u^{-1} : B^x) = c \cdot (u^{-1} : B^x)`, the $`B`-linear extension
+  scales by $`c`.
+* {forward}`Representation.commute_baseChange_periodLinearExt`: the base change of a
+  $`G`-equivariant endomorphism commuting with $`f` commutes with the $`B`-linear extension of
+  $`\varphi \otimes f`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994),
-  Exp. VIII; O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.linearFrob_mul`,
-  `New.Period.commute_coeffEnd_linearFrob`, `New.Period.linearFrob_twist_cyclotomicGp`).
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223 (1994),
+  Exp. VIII; O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity] (the source's lemma on
+  multiplicativity of the linear Frobenius, the source's lemma that the coefficient endomorphism
+  commutes with the linear Frobenius, the source's lemma on the linear Frobenius of a cyclotomic
+  twist).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -44,8 +56,8 @@ variable {F G B E V : Type*} [Field F] [CommRing B] [Algebra F B]
 
 namespace Representation
 
-/-- Composing two semilinear operators `φ₁ ⊗ f₁` and `φ₂ ⊗ f₂` that preserve `D_B(V)` gives the
-composition of their restrictions `periodInvariantsEnd`. -/
+/-- Composing two semilinear operators $`\varphi_1 \otimes f_1` and $`\varphi_2 \otimes f_2` that
+preserve $`D_B(V)` gives the composition of their restrictions {name}`periodInvariantsEnd`. -/
 theorem periodInvariantsEnd_comp (ρ : Representation F G V) (φ₁ φ₂ : B →ₐ[F] B)
     (f₁ f₂ : Module.End F V)
     (hφ₁E : ∀ e : E, φ₁ (algebraMap E B e) = algebraMap E B e)
@@ -65,8 +77,9 @@ theorem periodInvariantsEnd_comp (ρ : Representation F G V) (φ₁ φ₂ : B �
   simp only [LinearMap.comp_apply, periodInvariantsEnd_apply_coe, AlgHom.comp_toLinearMap,
     TensorProduct.map_comp]
 
-/-- The `B`-linear extension of a composite operator `(φ₁ ∘ φ₂) ⊗ (f₁ ∘ f₂)` is the product of
-the `B`-linear extensions of `φ₁ ⊗ f₁` and `φ₂ ⊗ f₂`. -/
+/-- The {lean}`B`-linear extension of a composite operator
+$`(\varphi_1 \circ \varphi_2) \otimes (f_1 \circ f_2)` is the product of the {lean}`B`-linear
+extensions of $`\varphi_1 \otimes f_1` and $`\varphi_2 \otimes f_2`. -/
 theorem periodLinearExt_periodInvariantsEnd_comp (ρ : Representation F G V)
     (hbij : Function.Bijective (ρ.periodComparison B E))
     (φ₁ φ₂ : B →ₐ[F] B) (f₁ f₂ : Module.End F V)
@@ -86,9 +99,10 @@ theorem periodLinearExt_periodInvariantsEnd_comp (ρ : Representation F G V)
         ρ.periodLinearExt B E hbij (ρ.periodInvariantsEnd B E φ₂ f₂ hφ₂E hmem₂) := by
   rw [periodInvariantsEnd_comp, ← Module.End.mul_eq_comp, map_mul]
 
-/-- Under a character twist `σ g v = χ g • ρ g v` witnessed by a unit `u : Bˣ` with
-`g • u = χ g * u`, if `φ : B →ₐ[F] B` scales `u⁻¹` by `c : B`, then the `B`-linear extension
-of `φ ⊗ f` on `σ` equals `c` times its `B`-linear extension on `ρ`. -/
+/-- Under a character twist $`\sigma g v = \chi g \cdot \rho g v` witnessed by a unit $`u : B^x`
+with $`g \cdot u = \chi(g) \cdot u`, if {lean}`φ : B →ₐ[F] B` scales $`u^{-1}` by $`c : B`, then the
+{lean}`B`-linear extension of $`\varphi \otimes f` on {lean}`σ` equals {lean}`c` times its
+{lean}`B`-linear extension on {lean}`ρ`. -/
 theorem periodLinearExt_twist (ρ σ : Representation F G V) {χ : G → F} {u : Bˣ}
     (hu : ∀ g : G, g • (u : B) = algebraMap F B (χ g) * u)
     (hσ : ∀ (g : G) (v : V), σ g v = χ g • ρ g v)
@@ -112,8 +126,8 @@ theorem periodLinearExt_twist (ρ σ : Representation F G V) {χ : G → F} {u :
   simp only [smul_smul, Units.mul_inv, one_smul, mul_left_comm (u : B) c, mul_one] at hmul
   rw [hmul, LinearMap.smul_apply, ρ.periodLinearExt_apply_coe, periodInvariantsEnd_apply_coe]
 
-/-- The base change of a `G`-equivariant endomorphism `g : ρ.IntertwiningMap ρ` that commutes with
-`f` commutes with the `B`-linear extension of `φ ⊗ f`. -/
+/-- The base change of a {lean}`G`-equivariant endomorphism {lean}`g : ρ.IntertwiningMap ρ` that
+commutes with {lean}`f` commutes with the {lean}`B`-linear extension of $`\varphi \otimes f`. -/
 theorem commute_baseChange_periodLinearExt (ρ : Representation F G V)
     (hbij : Function.Bijective (ρ.periodComparison B E))
     (φ : B →ₐ[F] B) (f : Module.End F V) (g : ρ.IntertwiningMap ρ)

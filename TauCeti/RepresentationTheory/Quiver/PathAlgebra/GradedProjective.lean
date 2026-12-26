@@ -9,44 +9,50 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coor
 public import TauCeti.Algebra.Module.GradedModule.Generated
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.PathAlgebra
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.PathsInto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded vertex projectives of a path algebra
 
-Let `kQ` carry its path-length grading, extended by zero from `ℕ` to `ℤ`. The vertex idempotent
-`e_i` has degree zero, so the principal left ideal `kQ e_i` is a graded module. It is finitely
-generated and projective over `kQ`, hence defines a class in the Laurent Grothendieck group
-`K₀^gr(proj kQ)`.
+Let $`kQ` carry its path-length grading, extended by zero from $`\mathbb{N}` to $`\mathbb{Z}`. The
+vertex idempotent $`e_i` has degree zero, so the principal left ideal $`\operatorname{kQ}(e_i)` is a
+graded module. It is finitely generated and projective over $`kQ`, hence defines a class in the
+Laurent Grothendieck group $`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)`.
 
-The image of `[kQ e_j]` under the graded Cartan map has a concrete path-counting description.
-Its `e_i`-coordinate in internal degree `n` is the dimension of the graded corner
-`e_i kQ e_j`, which is the number of paths of length `n` from `j` to `i`. Negative-degree
-coefficients vanish. These formulas are the projective columns needed to compare the graded
-Cartan and Ext-Euler matrices for an acyclic quiver.
+The image of $`[\operatorname{kQ}(e_j)]` under the graded Cartan map has a concrete path-counting
+description. Its $`e_i`-coordinate in internal degree $`n` is the dimension of the graded corner
+$`e_i \, kQ \, e_j`, which is the number of paths of length $`n` from $`j` to $`i`. Negative-degree
+coefficients vanish. These formulas are the projective columns needed to compare the graded Cartan
+and Ext-Euler matrices for an acyclic quiver.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.gradedVertexProjective`: the graded principal left ideal `kQ e_i`.
-* `TauCeti.PathAlgebra.gradedVertexProjectiveSubtype`: its inclusion into the path algebra.
-* `TauCeti.PathAlgebra.gradedVertexProjectiveClass`: its class in `K₀^gr(proj kQ)`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexProjective`: the graded principal left ideal
+  $`\operatorname{kQ}(e_i)`.
+* {forward}`TauCeti.PathAlgebra.gradedVertexProjectiveSubtype`: its inclusion into the path algebra.
+* {forward}`TauCeti.PathAlgebra.gradedVertexProjectiveClass`: its class in
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.isGeneratedInDegree_zero_gradedVertexProjective`: `kQ e_i` is generated in
-  internal degree `0`.
-* `TauCeti.PathAlgebra.coeff_gradedCartanMap_gradedVertexProjectiveClass`: the coefficient in
-  degree `n` of the `(i,j)` graded Cartan column is the number of length-`n` paths `j ⟶ i`.
-* `TauCeti.PathAlgebra.coeff_gradedCartanMap_gradedVertexProjectiveClass_of_neg`: the same
+* {forward}`TauCeti.PathAlgebra.isGeneratedInDegree_zero_gradedVertexProjective`:
+  $`\operatorname{kQ}(e_i)` is generated in internal degree $`0`.
+* {forward}`TauCeti.PathAlgebra.coeff_gradedCartanMap_gradedVertexProjectiveClass`: the coefficient
+  in degree $`n` of the $`(i,j)` graded Cartan column is the number of length-$`n` paths
+  $`j \longrightarrow i`.
+* {forward}`TauCeti.PathAlgebra.coeff_gradedCartanMap_gradedVertexProjectiveClass_of_neg`: the same
   coordinate vanishes in negative degrees.
 
 ## References
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapters II--III, for path algebras, vertex projectives and Cartan matrices.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   projective modules and grading shifts.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", Section 2.2, for the graded
-  Cartan map over `ℤ[q,q⁻¹]`.
+  Cartan map over $`\mathbb{Z}[q,q^{-1}]`.
 -/
 
 public section
@@ -75,8 +81,8 @@ theorem isHomogeneous_span_vertexIdempotent [GradedAlgebra (integerGrade k Q)] (
   subst x
   exact ⟨0, vertexIdempotent_mem_integerGrade_zero k Q i⟩
 
-/-- The graded vertex projective `kQ e_i`, with the grading induced by path length. Use
-`gradedVertexProjectiveSubtype` to view its elements in the path algebra. -/
+/-- The graded vertex projective $`\operatorname{kQ}(e_i)`, with the grading induced by path length.
+Use {forward}`gradedVertexProjectiveSubtype` to view its elements in the path algebra. -/
 noncomputable def gradedVertexProjective (i : Q) :
     GradedModuleCat.{max u v w} (integerGrade k Q) :=
   let _ := integerGradedAlgebra k Q
@@ -84,7 +90,8 @@ noncomputable def gradedVertexProjective (i : Q) :
     (Ideal.span {(vertexIdempotent k i : pathAlgebra k Q)})
     (isHomogeneous_span_vertexIdempotent k Q i)
 
-/-- The graded vertex projective is the degreewise graded principal ideal `kQ e_i`. -/
+/-- The graded vertex projective is the degreewise graded principal ideal $`\operatorname{kQ}(e_i)`.
+-/
 theorem gradedVertexProjective_def (i : Q) :
     gradedVertexProjective k Q i =
       let _ := integerGradedAlgebra k Q
@@ -93,39 +100,42 @@ theorem gradedVertexProjective_def (i : Q) :
         (isHomogeneous_span_vertexIdempotent k Q i) := by
   rw [gradedVertexProjective]
 
-/-- The inclusion of the graded vertex projective `kQ e_i` into the path algebra. -/
+/-- The inclusion of the graded vertex projective $`\operatorname{kQ}(e_i)` into the path algebra.
+-/
 noncomputable def gradedVertexProjectiveSubtype (i : Q) :
     gradedVertexProjective k Q i →ₗ[pathAlgebra k Q] pathAlgebra k Q :=
   (Ideal.span {(vertexIdempotent k i : pathAlgebra k Q)}).subtype
 
-/-- The graded vertex projective `kQ e_i` is, as a module, the left ideal generated by `e_i`. -/
+/-- The graded vertex projective $`\operatorname{kQ}(e_i)` is, as a module, the left ideal generated
+by $`e_i`. -/
 noncomputable def gradedVertexProjectiveEquiv (i : Q) :
     gradedVertexProjective k Q i ≃ₗ[pathAlgebra k Q]
       Ideal.span {(vertexIdempotent k i : pathAlgebra k Q)} :=
   LinearEquiv.refl _ _
 
-/-- The identification of `kQ e_i` with the left ideal generated by `e_i` is compatible with the
-inclusions into the path algebra. -/
+/-- The identification of $`\operatorname{kQ}(e_i)` with the left ideal generated by $`e_i` is
+compatible with the inclusions into the path algebra. -/
 @[simp]
 theorem coe_gradedVertexProjectiveEquiv_apply (i : Q) (x : gradedVertexProjective k Q i) :
     (gradedVertexProjectiveEquiv k Q i x : pathAlgebra k Q) =
       gradedVertexProjectiveSubtype k Q i x :=
   (rfl)
 
-/-- The inclusion of `kQ e_i` into the path algebra is injective. -/
+/-- The inclusion of $`\operatorname{kQ}(e_i)` into the path algebra is injective. -/
 theorem gradedVertexProjectiveSubtype_injective (i : Q) :
     Function.Injective (gradedVertexProjectiveSubtype k Q i) :=
   Subtype.val_injective
 
-/-- The image of `kQ e_i` in the path algebra is the left ideal generated by `e_i`. -/
+/-- The image of $`\operatorname{kQ}(e_i)` in the path algebra is the left ideal generated by
+$`e_i`. -/
 @[simp]
 theorem range_gradedVertexProjectiveSubtype (i : Q) :
     LinearMap.range (gradedVertexProjectiveSubtype k Q i) =
       Ideal.span {(vertexIdempotent k i : pathAlgebra k Q)} :=
   Submodule.range_subtype _
 
-/-- An element of `kQ e_i` has degree `d` exactly when its image in the path algebra has integer
-path degree `d`. -/
+/-- An element of $`\operatorname{kQ}(e_i)` has degree {lean}`d` exactly when its image in the path
+algebra has integer path degree {lean}`d`. -/
 @[simp]
 theorem mem_gradedVertexProjective_piece_iff (i : Q) (d : ℤ)
     (x : gradedVertexProjective k Q i) :
@@ -155,8 +165,8 @@ instance projective_gradedVertexProjective (i : Q) :
   let _ := integerGradedAlgebra k Q
   GradedModuleCat.projective_of_module_projective _
 
-/-- The class of the vertex projective `kQ e_i` in the Laurent Grothendieck group of finite
-graded projective modules. -/
+/-- The class of the vertex projective $`\operatorname{kQ}(e_i)` in the Laurent Grothendieck group
+of finite graded projective modules. -/
 noncomputable def gradedVertexProjectiveClass (i : Q) :
     LaurentK0.{max u v w}
       (gradedFiniteProjectiveModulesExactStructure (integerGrade k Q)) :=
@@ -172,7 +182,8 @@ theorem gradedVertexProjectiveClass_eq (i : Q) :
           gradedFiniteProjectiveModules_gradedVertexProjective k Q i⟩ :=
   (rfl)
 
-/-- The graded vertex projective `kQ eᵢ` is generated as a `kQ`-module in internal degree `0`. -/
+/-- The graded vertex projective $`\operatorname{kQ}(e_i)` is generated as a $`kQ`-module in
+internal degree $`0`. -/
 theorem isGeneratedInDegree_zero_gradedVertexProjective (i : Q) :
     (gradedVertexProjective k Q i).grading.IsGeneratedInDegree (pathAlgebra k Q) 0 := by
   let _ := integerGradedAlgebra k Q
@@ -196,9 +207,9 @@ section FiniteDimensional
 
 variable [Field k] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The graded Cartan column of a vertex projective counts paths by length.** The coefficient
-of `q^n` in the `e_i`-coordinate of the image of `[kQ e_j]` is the number of paths of length `n`
-from `j` to `i`. -/
+/-- *The graded Cartan column of a vertex projective counts paths by length.* The coefficient of
+$`q^n` in the $`e_i`-coordinate of the image of $`[\operatorname{kQ}(e_j)]` is the number of paths
+of length {lean}`n` from {lean}`j` to {lean}`i`. -/
 @[simp]
 theorem coeff_gradedCartanMap_gradedVertexProjectiveClass (i j : Q) (n : ℕ) :
     (gradedIdempotentCoordinate

@@ -12,15 +12,17 @@ public import TauCeti.Algebra.Module.GradedModule.Opposite
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Arrow-weight gradings of the standard bimodule resolution
 
-An integer weight on each arrow of a finite-vertex quiver grades its standard bimodule
-resolution. The vertex term inherits total degree from the enveloping algebra. The generator
-of the summand indexed by an arrow `b` has degree `wt b`, not degree zero: with this convention
+An integer weight on each arrow of a finite-vertex quiver grades its standard bimodule resolution.
+The vertex term inherits total degree from the enveloping algebra. The generator of the summand
+indexed by an arrow $`b` has degree $`\operatorname{wt}(b)`, not degree zero: with this convention
 both the boundary and multiplication preserve degree. The universal derivation also preserves
-degree. In particular, the construction applies separately to the cohomological and Adams
-weights of a Ginzburg algebra.
+degree. In particular, the construction applies separately to the cohomological and Adams weights of
+a Ginzburg algebra.
 
 The arrow-term grading is pulled back along the injective boundary. Exactness identifies its
 image with the kernel of homogeneous multiplication, so the pulled-back pieces really form an
@@ -30,9 +32,9 @@ resolution on a different carrier.
 
 ## References
 
-* D. Happel, *Hochschild cohomology of finite-dimensional algebras*, Lecture Notes in
+* D. Happel, _Hochschild cohomology of finite-dimensional algebras_, Lecture Notes in
   Mathematics 1404 (1989), Section 1, for the standard bimodule resolution.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6, for the graded resolution underlying
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6, for the graded resolution underlying
   the small bimodule resolution of a semifree differential graded algebra.
 -/
 
@@ -89,7 +91,7 @@ theorem isHomogeneous_vertexTensorBimodule :
   rw [add_zero] at hp
   exact hp
 
-/-- The internal total-weight grading of `kQ ⊗_{kQ₀} kQ`. -/
+/-- The internal total-weight grading of $`kQ \otimes_{kQ_0} kQ`. -/
 noncomputable def vertexTensorGrading : InternalGrading k (vertexTensorBimodule k Q) ℤ :=
   (Ξ).submodule (vertexTensorBimodule k Q) (isHomogeneous_vertexTensorBimodule k Q wt)
 
@@ -114,7 +116,7 @@ theorem tmul_mem_vertexTensorGrading {p q : ℤ} {x y : A}
   exact (Γ).tmul_mem_tensorProduct (Γ).opposite hx'
     (((Γ).op_mem_opposite_piece_iff _ _).2 hy')
 
-/-- The generator `∑ᵥ eᵥ ⊗ eᵥ` of the vertex term has degree zero. -/
+/-- The generator $`\sum_v e_v \otimes e_v` of the vertex term has degree zero. -/
 theorem spanSingletonGenerator_mem_vertexTensorGrading_zero :
     (spanSingletonGenerator (vertexTensorIdempotent k Q) : vertexTensorBimodule k Q) ∈
       (vertexTensorGrading k Q wt).piece 0 := by
@@ -141,7 +143,7 @@ private theorem isHomogeneous_envelope_action_one [Finite Q] :
   simpa only [add_sub_cancel, add_zero, AlgHom.id_apply] using hm
 
 /-- Multiplication in the standard resolution preserves total arrow weight. The target grading
-is transported through the canonical identification of the diagonal bimodule with `kQ`. -/
+is transported through the canonical identification of the diagonal bimodule with $`kQ`. -/
 theorem isHomogeneous_vertexTensorMul :
     LinearMap.IsHomogeneous (vertexTensorMul k Q)
       (vertexTensorGrading k Q wt).piece (Δ).piece 0 := by
@@ -151,8 +153,9 @@ theorem isHomogeneous_vertexTensorMul :
   exact (isHomogeneous_envelope_action_one k Q wt).map_mem
     ((mem_vertexTensorGrading_piece_iff k Q wt).1 hz)
 
-/-- Multiplication of the vertex term is onto in each degree: every element of arrow weight `n` of
-the path algebra is the product of an element of the weight-`n` piece of the vertex term. -/
+/-- Multiplication of the vertex term is onto in each degree: every element of arrow weight
+{lean}`n` of the path algebra is the product of an element of the weight-{lean}`n` piece of the
+vertex term. -/
 theorem exists_vertexTensorMul_eq_of_mem {n : ℤ} {a : A} (ha : a ∈ gradeBy k wt n) :
     ∃ z : (vertexTensorGrading k Q wt).piece n,
       vertexTensorMul k Q z = Bimodule.of (AlgHom.id k A) a := by
@@ -165,8 +168,9 @@ theorem exists_vertexTensorMul_eq_of_mem {n : ℤ} {a : A} (ha : a ∈ gradeBy k
 
 variable [DecidableEq Q] [∀ i j : Q, DecidableEq (i ⟶ j)]
 
-/-- The internal arrow-weight grading on `⨁_{b : i ⟶ j} kQ eⱼ ⊗_k eᵢ kQ`, with the generator
-of the `b` summand in degree `wt b`. It is pulled back along the injective boundary. -/
+/-- The internal arrow-weight grading on $`\bigoplus_{b : i \to j} kQ e_j \otimes_k e_i kQ`, with
+the generator of the $`b` summand in degree $`\operatorname{wt}(b)`. It is pulled back along the
+injective boundary. -/
 noncomputable def arrowTensorGrading : InternalGrading k (arrowTensorBimodule k Q) ℤ where
   piece n := ((vertexTensorGrading k Q wt).piece n).comap
     ((arrowTensorDifferential k Q).restrictScalars k)
@@ -195,7 +199,8 @@ theorem isHomogeneous_arrowTensorDifferential :
     simpa only [add_zero, mem_vertexTensorGrading_piece_iff] using
       (mem_arrowTensorGrading_piece_iff k Q wt).1 hz
 
-/-- A pure tensor in the `b` arrow summand has degree `deg x + wt b + deg y`. -/
+/-- A pure tensor in the {lean}`b` arrow summand has degree
+$`\deg x + \operatorname{wt}(b) + \deg y`. -/
 theorem lof_tmul_mem_arrowTensorGrading (b : Σ i j : Q, i ⟶ j) {p q : ℤ} {x y : A}
     (hx : x ∈ gradeBy k wt p) (hy : y ∈ gradeBy k wt q) :
     DirectSum.lof E _ _ b ⟨_, tmul_mem_span_arrowTensorIdempotent b x y⟩ ∈

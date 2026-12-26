@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.Homology.Ext.ShiftedCorner
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Yoneda.Right
 
+set_option doc.verso true
+
 /-!
 # Arrow corners in the whole vertex sum
 
-Inserting a named arrow class into its corner of the biproduct of the vertex heads
-preserves the shifted composition. The right corner has source and target exchanged
-relative to the left corner. `ExtCorner.entry_insert` recovers the original arrow class.
+Inserting a named arrow class into its corner of the biproduct of the vertex heads preserves the
+shifted composition. The right corner has source and target exchanged relative to the left corner.
+{name (full := TauCeti.ExtCorner.entry_insert)}`ExtCorner.entry_insert` recovers the original arrow
+class.
 -/
 
 public noncomputable section

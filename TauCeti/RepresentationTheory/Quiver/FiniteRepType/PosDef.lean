@@ -7,64 +7,70 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.DimensionVector
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A positive definite Tits form forces finite representation type
 
-Let `V` be a finite quiver whose Tits form is positive definite, the numerical side of the ADE
-condition in Gabriel's theorem. This file proves that `V` has finite representation type
-(`TauCeti.isFiniteRepType_of_titsForm_posDef`).
+Let $`V` be a finite quiver whose Tits form is positive definite, the numerical side of the ADE
+condition in Gabriel's theorem. This file proves that $`V` has finite representation type
+({forward}`TauCeti.isFiniteRepType_of_titsForm_posDef`).
 
 The result comes from one map. The dimension vector is constant on isomorphism classes, so it
 descends to the skeleton of the finite-dimensional indecomposables as
-`TauCeti.isoClassDimVector`. That map
-lands in the positive roots, by `TauCeti.titsForm_dimVector_eq_one_of_indecomposable`,
-and is injective, by `TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`; a
-positive definite integral quadratic form takes the value `1` only finitely often, by
-`QuadraticMap.PosDef.finite_setOf_apply_eq`, so the skeleton is finite.
+{name}`TauCeti.isoClassDimVector`. That map
+lands in the positive roots, by {name}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`,
+and is injective, by {name}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`; a
+positive definite integral quadratic form takes the value $`1` only finitely often, by
+{name}`QuadraticMap.PosDef.finite_setOf_apply_eq`, so the skeleton is finite.
 
 This is the affirming half of Gabriel's dichotomy, and the half that the earlier work leaves to be
 read off: the two theorems it consumes were proved for their own sake, one saying that a dimension
 vector of an indecomposable is a root and one that it determines the indecomposable, and neither
 draws the finiteness conclusion. The refuting half, that a quiver outside Dynkin type has infinitely
-many indecomposables, is `TauCeti.not_isFiniteRepType_of_infinite` applied to an explicit family, as
-in `TauCeti.not_isFiniteRepType_kronecker`.
+many indecomposables, is {name}`TauCeti.not_isFiniteRepType_of_infinite` applied to an explicit
+family, as in
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType")}`TauCeti.not_isFiniteRepType_kronecker`.
 
 ## Main definitions
 
-* `TauCeti.isoClassDimVector`: the dimension vector of an isomorphism class of finite-dimensional
-  indecomposable representations, as an integer vector.
+* {name}`TauCeti.isoClassDimVector`: the dimension vector of an isomorphism class of
+  finite-dimensional indecomposable representations, as an integer vector.
 
 ## Main results
 
-* `TauCeti.titsForm_isoClassDimVector_eq_one` and `TauCeti.isoClassDimVector_nonneg`: the dimension
-  vector of a class of indecomposables is a positive root of the Tits form.
-* `TauCeti.isoClassDimVector_injective`: **the Gabriel injection.** Distinct classes of
-  indecomposables have distinct dimension vectors, so `TauCeti.isoClassDimVectorEmbedding` embeds
-  the isomorphism classes into the positive roots.
-* `TauCeti.isFiniteRepType_of_titsForm_posDef`: **a finite quiver with positive definite Tits form
-  has finite representation type.**
+* {forward}`TauCeti.titsForm_isoClassDimVector_eq_one` and {name}`TauCeti.isoClassDimVector_nonneg`:
+  the dimension vector of a class of indecomposables is a positive root of the Tits form.
+* {forward}`TauCeti.isoClassDimVector_injective`: *the Gabriel injection.* Distinct classes of
+  indecomposables have distinct dimension vectors, so {forward}`TauCeti.isoClassDimVectorEmbedding`
+  embeds the isomorphism classes into the positive roots.
+* {forward}`TauCeti.isFiniteRepType_of_titsForm_posDef`: *a finite quiver with positive definite
+  Tits form has finite representation type.*
 
 ## Implementation notes
 
-The isomorphism classes are Mathlib's `CategoryTheory.Skeleton` of the full subcategory of
+The isomorphism classes are Mathlib's {name}`CategoryTheory.Skeleton` of the full subcategory of
 finite-dimensional indecomposable representations, spelled out rather than abbreviated, exactly as
-in `TauCeti.IsFiniteRepType` and in `TauCeti.card_skeleton_indecomposable_kronecker`.
+in {name}`TauCeti.IsFiniteRepType` and in
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Kronecker.Indecomposable")}`TauCeti.card_skeleton_indecomposable_kronecker`.
 
-`TauCeti.isoClassDimVector` reads its representation off through `CategoryTheory.fromSkeleton`
-rather than by a quotient lift. The skeleton is a quotient by definition, but that definition is not
-part of its interface; `CategoryTheory.toSkeleton_fromSkeleton_obj` returns the chosen
-representative to its own class, which is all a map out of the skeleton needs.
+{name}`TauCeti.isoClassDimVector` reads its representation off through
+{name}`CategoryTheory.fromSkeleton` rather than by a quotient lift. The skeleton is a quotient by
+definition, but that definition is not part of its interface;
+{name}`CategoryTheory.toSkeleton_fromSkeleton_obj` returns the chosen representative to its own
+class, which is all a map out of the skeleton needs.
 
-The vertex spaces live in `max v w x` because that is the universe in which the reflection functors
-of `TauCeti.RepresentationTheory.Quiver.Reflection.Basic` produce them: the reflected vertex space
-at a sink is cut out of a product indexed by the arrows there.
+The vertex spaces live in $`\max(v, w, x)` because that is the universe in which the reflection
+functors of {module}`TauCeti.RepresentationTheory.Quiver.Reflection.Basic` produce them: the
+reflected vertex space at a sink is cut out of a product indexed by the arrows there.
 
 ## References
 
 This is the affirming direction of Gabriel's theorem: positive definiteness of the Tits form is
 what forces the indecomposables to be finite in number. See Bernstein--Gelfand--Ponomarev,
-*Coxeter functors and Gabriel's theorem*, and Assem--Simson--Skowroński, *Elements of the
+_Coxeter functors and Gabriel's theorem_, and Assem--Simson--Skowroński, *Elements of the
 Representation Theory of Associative Algebras* I, Ch. VII.
 -/
 
@@ -83,8 +89,8 @@ section Tits
 
 variable [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
 
-/-- **The dimension vector of a class of indecomposables is a root of the Tits form**, the class
-form of `TauCeti.titsForm_dimVector_eq_one_of_indecomposable`. -/
+/-- *The dimension vector of a class of indecomposables is a root of the Tits form*, the class
+form of {name}`TauCeti.titsForm_dimVector_eq_one_of_indecomposable`. -/
 theorem titsForm_isoClassDimVector_eq_one (hpd : (titsForm V).PosDef)
     (X : Skeleton (ObjectProperty.FullSubcategory
       (fun M : QuiverRep.{u, v, w, max v w x} k V ↦ IsFinDim k V M ∧ Indecomposable M))) :
@@ -97,9 +103,9 @@ theorem titsForm_isoClassDimVector_eq_one (hpd : (titsForm V).PosDef)
     hpd ((fromSkeleton _).obj X).obj
     ((fromSkeleton _).obj X).property.2 ((fromSkeleton _).obj X).property.1
 
-/-- **The Gabriel injection.** Over a finite quiver with positive definite Tits form, two
+/-- *The Gabriel injection.* Over a finite quiver with positive definite Tits form, two
 isomorphism classes of finite-dimensional indecomposable representations with the same dimension
-vector coincide. This is `TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`,
+vector coincide. This is {name}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`,
 transported to the skeleton. -/
 theorem isoClassDimVector_injective (hpd : (titsForm V).PosDef) :
     Function.Injective (isoClassDimVector.{u, v, w, x} (k := k) (V := V)) := by
@@ -118,8 +124,8 @@ theorem isoClassDimVector_injective (hpd : (titsForm V).PosDef) :
     ((fromSkeleton _).obj X).property ((fromSkeleton _).obj Y).property).mpr hiso
   rwa [toSkeleton_fromSkeleton_obj, toSkeleton_fromSkeleton_obj] at hcls
 
-/-- **The isomorphism classes of finite-dimensional indecomposable representations embed into the
-positive roots of the Tits form**, by the dimension vector. This is the injective half of the
+/-- *The isomorphism classes of finite-dimensional indecomposable representations embed into the
+positive roots of the Tits form*, by the dimension vector. This is the injective half of the
 Gabriel correspondence, packaged; its surjectivity, that every positive root is the dimension
 vector of an indecomposable, is not proved here. -/
 noncomputable def isoClassDimVectorEmbedding (hpd : (titsForm V).PosDef) :
@@ -139,12 +145,12 @@ theorem coe_isoClassDimVectorEmbedding_apply (hpd : (titsForm V).PosDef)
       {d : V → ℤ // 0 ≤ d ∧ titsForm V d = 1}) : V → ℤ) = isoClassDimVector X :=
   (rfl)
 
-/-- **A finite quiver whose Tits form is positive definite has finite representation type.**
+/-- *A finite quiver whose Tits form is positive definite has finite representation type.*
 This is the affirming direction of Gabriel's dichotomy: the dimension vector embeds the
 isomorphism classes of finite-dimensional indecomposables into the roots of the Tits form, of which
 a positive definite form has only finitely many.
 
-The refuting direction is `TauCeti.not_isFiniteRepType_of_infinite`, which asks instead for an
+The refuting direction is {name}`TauCeti.not_isFiniteRepType_of_infinite`, which asks instead for an
 infinite family of pairwise non-isomorphic indecomposables. -/
 theorem isFiniteRepType_of_titsForm_posDef (hpd : (titsForm V).PosDef) :
     IsFiniteRepType.{u, v, w, max v w x} k V := by

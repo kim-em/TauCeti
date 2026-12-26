@@ -12,21 +12,27 @@ public import TauCeti.Algebra.MonoidAlgebra.Star
 import TauCeti.Algebra.MonoidAlgebra.Parseval
 import TauCeti.RepresentationTheory.AsAlgebraHom
 
+set_option doc.verso true
+
 /-!
 # Projection loss from a compression second moment
 
-For a unitary action `ρ`, the energy of `P` captured by a group-algebra projection `e` is
-controlled by the traces of a model for the compressions `P† ρ(g) P` and the second moment of the
-model error. The factor contributed by the projection in the error term is the square root of
-its identity coefficient, not the size of the group. Applied to the complement of a projection,
-this bounds the discarded energy before the second-moment argument for spanning by translates.
+For a unitary action $`\rho`, the energy of $`P` captured by a group-algebra projection $`e` is
+controlled by the traces of a model for the compressions $`P^\dagger \rho(g) P` and the second
+moment of the model error. The factor contributed by the projection in the error term is the square
+root of its identity coefficient, not the size of the group. Applied to the complement of a
+projection, this bounds the discarded energy before the second-moment argument for spanning by
+translates.
 
 When cancellation is available in the weighted error itself, a separate estimate uses its
 Frobenius seminorm directly, without estimating the individual errors first.
 
 The one-factor estimates address the linear-algebra step of
-`New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le` in
-`grh/src/New/Spanning/Unfolding/Moments.lean` of lsernau/grh-lean (revision `72fead1`).
+[New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_asAlgebraHom\_comp\_sq\_le][Moments-1107] in
+[grh/src/New/Spanning/Unfolding/Moments.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Moments.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[Moments-1107]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L1107
 -/
 
 public section
@@ -75,8 +81,9 @@ theorem sq_frobenius_asAlgebraHom_comp_le_of_weighted_residual (ρ : Representat
   rw [ρ.sq_frobenius_asAlgebraHom_comp_eq_re_sum_trace hρ he P]
   simpa only [map_sum] using sub_le_iff_le_add'.mp h
 
-/-- A weighted model trace bounded by `ε * dim S` and a squared weighted residual bounded by
-`ε² * dim S` give a projection energy of at most `2 * ε * dim S` for `ε ≥ 0`. -/
+/-- A weighted model trace bounded by $`\varepsilon \cdot \dim S` and a squared weighted residual
+bounded by $`\varepsilon^2 \cdot \dim S` give a projection energy of at most
+$`2 \cdot \varepsilon \cdot \dim S` for $`\varepsilon \ge 0`. -/
 theorem sq_frobenius_asAlgebraHom_comp_le_two_mul_of_weighted_residual
     (ρ : Representation 𝕜 G T) (hρ : ∀ g v w, ⟪ρ g v, ρ g w⟫_𝕜 = ⟪v, w⟫_𝕜)
     {e : MonoidAlgebra 𝕜 G} (he : IsStarProjection e) (P : S →ₗ[𝕜] T) (R : G → End 𝕜 S)
@@ -96,10 +103,11 @@ theorem sq_frobenius_asAlgebraHom_comp_le_two_mul_of_weighted_residual
   exact (ρ.sq_frobenius_asAlgebraHom_comp_le_of_weighted_residual hρ he P R).trans
     (by linarith only [htrace, herr])
 
-/-- For a unitary representation and a self-adjoint idempotent `e` in the group algebra,
-`‖ρ(e) P‖_F²` is bounded by the `e`-weighted trace of any model `R g` for `P† ρ(g) P`, plus
-an error given by the compression error's second moment. This also applies to a representation
-restricted to one factor of a product, without any bound on the other factors. -/
+/-- For a unitary representation and a self-adjoint idempotent {lean}`e` in the group algebra,
+$`\|\rho(e) P\|_F^2` is bounded by the {lean}`e`-weighted trace of any model $`R(g)` for
+$`P^\dagger \rho(g) P`, plus an error given by the compression error's second moment. This also
+applies to a representation restricted to one factor of a product, without any bound on the other
+factors. -/
 theorem sq_frobenius_asAlgebraHom_comp_le (ρ : Representation 𝕜 G T)
     (hρ : ∀ g v w, ⟪ρ g v, ρ g w⟫_𝕜 = ⟪v, w⟫_𝕜)
     {e : MonoidAlgebra 𝕜 G} (he : IsStarProjection e) (P : S →ₗ[𝕜] T) (R : G → End 𝕜 S) :

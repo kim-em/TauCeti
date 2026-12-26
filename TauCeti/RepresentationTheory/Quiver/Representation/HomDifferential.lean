@@ -12,11 +12,13 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The Hom differential of quiver representations
 
-The Hom differential sends a family of vertex maps `fᵢ : Mᵢ → Nᵢ` to the arrowwise
-commutativity defects `N(a) fᵢ - fⱼ M(a)`. Its kernel is the space of representation
+The Hom differential sends a family of vertex maps $`f_i : M_i \to N_i` to the arrowwise
+commutativity defects $`N(a) f_i - f_j M(a)`. Its kernel is the space of representation
 morphisms. For finite-dimensional representations of a finite quiver, the difference
 between the dimensions of its kernel and cokernel is the Euler form.
 
@@ -25,7 +27,7 @@ compatible with the arrows. The constructions here require no acyclicity assumpt
 
 ## References
 
-H. Derksen and J. Weyman, *An Introduction to Quiver Representations*, Chapter 1,
+H. Derksen and J. Weyman, _An Introduction to Quiver Representations_, Chapter 1,
 for the vertex-and-arrow Hom differential and the Euler form.
 -/
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Biserial
 public import TauCeti.RepresentationTheory.Quiver.SpecialBiserial.ArrowIdeal
 
+set_option doc.verso true
+
 /-!
 # Special biserial presentations give biserial algebras
 
@@ -16,7 +18,7 @@ Unique continuation makes each arrow ideal uniserial and forces distinct branche
 intersect in zero or a simple module. There are at most two branches. The incoming arrows
 give the corresponding decomposition on the right.
 
-See S. Schroll, *Brauer graph algebras*, Definitions 1.2 and 1.4 and Theorem 1.5.
+See S. Schroll, _Brauer graph algebras_, Definitions 1.2 and 1.4 and Theorem 1.5.
 We work directly with the given presentation over an arbitrary field.
 -/
 

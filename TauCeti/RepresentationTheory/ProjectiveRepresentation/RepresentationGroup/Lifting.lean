@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.RepresentationGroup.Basic
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.PGL.Lifting
 
+set_option doc.verso true
+
 /-!
 # Finite stem extensions lifting all matrix projective representations
 
@@ -17,13 +19,13 @@ The extension is chosen before the matrix size and the projective representation
 lift has the same matrix size. Its projectivization is the pullback of the original action.
 
 The finite stem extension is supplied by
-`TauCeti.exists_finite_stem_factorSet_bijective_characterTransgression`; its universal
+{name}`TauCeti.exists_finite_stem_factorSet_bijective_characterTransgression`; its universal
 lifting property follows from character transgression. The construction works in arbitrary
 characteristic. No identification of its kernel with integral second homology is asserted.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 -/
 
 public section

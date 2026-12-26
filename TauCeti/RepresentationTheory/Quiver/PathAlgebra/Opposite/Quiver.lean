@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Quiver.Opposite
 public import TauCeti.Data.Finite.Opposite
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Path algebra of the opposite quiver
 

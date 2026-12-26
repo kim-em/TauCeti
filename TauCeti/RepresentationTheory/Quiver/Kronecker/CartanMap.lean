@@ -7,19 +7,25 @@ module
 
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.CartanMap.ResolutionClass
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse Cartan map of the generalized Kronecker quiver
 
-For a generalized Kronecker quiver `Kronecker A` with finite arrow type `A`, the first-arrow
-projective resolution `0 ⟶ P_tgt^{⊕ #A} ⟶ P_src ⟶ S_src ⟶ 0` expresses the inverse Cartan
-image of the source vertex simple `[S_src]` in `K₀(proj kQ)` as `[P_src] - (#A) • [P_tgt]`.
-This specializes `TauCeti.PathAlgebra.cartanEquiv_symm_vertexSimpleModuleFG`.
+For a generalized Kronecker quiver {forward_lean (ns := TauCeti.Quiver.Kronecker)}`Kronecker A` with
+finite arrow type $`A`, the first-arrow projective resolution
+$`0 \to P_{\mathrm{tgt}}^{\oplus \#A} \to P_{\mathrm{src}} \to S_{\mathrm{src}} \to 0` expresses the
+inverse Cartan image of the source vertex simple $`[S_{\mathrm{src}}]` in
+$`K_0(\operatorname{proj} kQ)` as $`[P_{\mathrm{src}}] - (\#A) \cdot [P_{\mathrm{tgt}}]`. This
+specializes {name}`TauCeti.PathAlgebra.cartanEquiv_symm_vertexSimpleModuleFG`.
 
 ## Main results
 
-* `TauCeti.Quiver.Kronecker.cartanEquiv_symm_vertexSimpleModuleFG_src`: the inverse of the Cartan
-  equivalence sends `[S_src]` to `[P_src] - (#A) • [P_tgt]`.
+* {forward}`TauCeti.Quiver.Kronecker.cartanEquiv_symm_vertexSimpleModuleFG_src`: the inverse of the
+  Cartan equivalence sends $`[S_{\mathrm{src}}]` to
+  $`[P_{\mathrm{src}}] - (\#A) \cdot [P_{\mathrm{tgt}}]`.
 
 ## References
 
@@ -41,8 +47,8 @@ namespace Quiver.Kronecker
 
 variable {A : Type v}
 
-/-- **The inverse of the Cartan equivalence on the source vertex simple** of a generalized
-Kronecker quiver sends `[S_src]` to `[P_src] - (#A) • [P_tgt]`. -/
+/-- *The inverse of the Cartan equivalence on the source vertex simple* of a generalized Kronecker
+quiver sends $`[S_{\mathrm{src}}]` to $`[P_{\mathrm{src}}] - (\#A) \cdot [P_{\mathrm{tgt}}]`. -/
 theorem cartanEquiv_symm_vertexSimpleModuleFG_src [Finite A] (k : Type v) [Field k] :
     (cartanEquiv (pathAlgebra k (Kronecker A))
         (PathAlgebra.finiteModules_le_admitsFiniteResolution k (Kronecker A))).symm

@@ -8,49 +8,57 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of period invariants and admissibility along monoid homomorphisms
 
-For a monoid homomorphism `φ : G' →* G` compatible with actions on a period ring `B`
-(`g' • b = φ g' • b`) and an `F`-representation `ρ` of `G` on `V`, `G`-invariant periods are
-`G'`-invariant for `ρ.comp φ`, so surjectivity and (for regular `B`) bijectivity of Fontaine's
-comparison map pass to `ρ.comp φ`. For compatible scalar rings `E → E' → B`, inclusion of
-invariants induces `E' ⊗[E] D_B(ρ) →ₗ[E'] D_B(ρ.comp φ)`, which is injective when `B` is faithfully
-flat over `E'` and regular for `G`, and surjective when `B` is regular for `G'` (`E'` a field)
-and `ρ` has surjective comparison map.
+For a monoid homomorphism $`\varphi` from $`G'` to $`G` compatible with actions on a period ring
+$`B` ($`g' \cdot b = \varphi g' \cdot b`) and an $`F`-representation $`\rho` of $`G` on $`V`,
+$`G`-invariant periods are $`G'`-invariant for $`\rho \circ \varphi`, so surjectivity and (for
+regular $`B`) bijectivity of Fontaine's comparison map pass to $`\rho \circ \varphi`. For compatible
+scalar rings $`E \to E' \to B`, inclusion of invariants induces
+$`E' \otimes_E D_B(\rho) \to D_B(\rho \circ \varphi)` ($`E'`-linear), which is injective when $`B`
+is faithfully flat over $`E'` and regular for $`G`, and surjective when $`B` is regular for $`G'`
+($`E'` a field) and $`\rho` has surjective comparison map.
 
 ## Main definitions and results
 
-* `Representation.periodAction_comp`, `Representation.mem_periodInvariants_comp_of_mem`,
-  `Representation.periodInvariants_comp_of_surjective`: diagonal action, inclusion, and equality
-  (for surjective `φ`) of invariants under `ρ.comp φ`.
-* `Representation.periodComparison_surjective_comp`,
-  `Representation.periodComparison_bijective_comp`,
-  `Representation.periodComparison_surjective_comp_iff_of_surjective`,
-  `Representation.periodComparison_injective_comp_iff_of_surjective`,
-  `Representation.periodComparison_bijective_comp_iff_of_surjective`: preservation and (for
-  surjective `φ`) equivalence of surjectivity, injectivity, and bijectivity of Fontaine's
-  comparison map under `ρ.comp φ`.
-* `Representation.periodInvariantsCompBaseChange`,
-  `Representation.coe_periodInvariantsCompBaseChange_tmul`,
-  `Representation.periodComparison_lTensor_periodInvariantsCompBaseChange`,
-  `Representation.periodInvariantsCompBaseChange_injective`,
-  `Representation.periodInvariantsCompBaseChange_surjective`,
-  `Representation.periodInvariantsCompBaseChangeEquiv`: base-change map and isomorphism
-  `E' ⊗[E] D_B(ρ) ≃ₗ[E'] D_B(ρ.comp φ)`, intertwining, injectivity, and surjectivity.
+* {forward}`Representation.periodAction_comp`,
+  {forward}`Representation.mem_periodInvariants_comp_of_mem`,
+  {forward}`Representation.periodInvariants_comp_of_surjective`: diagonal action, inclusion, and
+  equality (for surjective $`\varphi`) of invariants under $`\rho \circ \varphi`.
+* {forward}`Representation.periodComparison_surjective_comp`,
+  {forward}`Representation.periodComparison_bijective_comp`,
+  {forward}`Representation.periodComparison_surjective_comp_iff_of_surjective`,
+  {forward}`Representation.periodComparison_injective_comp_iff_of_surjective`,
+  {forward}`Representation.periodComparison_bijective_comp_iff_of_surjective`: preservation and (for
+  surjective $`\varphi`) equivalence of surjectivity, injectivity, and bijectivity of Fontaine's
+  comparison map under $`\rho \circ \varphi`.
+* {forward}`Representation.periodInvariantsCompBaseChange`,
+  {forward}`Representation.coe_periodInvariantsCompBaseChange_tmul`,
+  {forward}`Representation.periodComparison_lTensor_periodInvariantsCompBaseChange`,
+  {forward}`Representation.periodInvariantsCompBaseChange_injective`,
+  {forward}`Representation.periodInvariantsCompBaseChange_surjective`,
+  {forward}`Representation.periodInvariantsCompBaseChangeEquiv`: base-change map and isomorphism
+  $`E' \otimes_E D_B(\rho) \simeq D_B(\rho \circ \varphi)` ($`E'`-linear), intertwining,
+  injectivity, and surjectivity.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5.
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), 113–184.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994), 113–184.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.isAdmissible_comp_iff`,
-`New.Period.IsPotentiallyCrystalline.comp`), generalized to arbitrary period rings.
+Adapted from [grh-lean](https://github.com/lsernau/grh-lean) at commit
+[647eeedb](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe)
+(Apache 2.0, Copyright 2026 Anthropic, PBC),
+[src/Lib/PadicHodge/Crystalline/Basic.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicHodge/Crystalline/Basic.lean)
+(the source's lemma on admissibility under composition, the source's lemma that potential
+crystallinity is preserved under composition), generalized to arbitrary period rings.
 -/
 
 public section
@@ -69,15 +77,16 @@ variable {F G G' B V : Type*} [CommRing F] [CommRing B] [Algebra F B]
 
 include hφ
 
-/-- The diagonal action of `g' : G'` for `ρ.comp φ` agrees with that of `φ g'` for `ρ`. -/
+/-- The diagonal action of $`g' : G'` for {lean}`ρ.comp φ` agrees with that of {lean}`φ g'` for
+{lean}`ρ`. -/
 theorem periodAction_comp (g' : G') (x : B ⊗[F] V) :
     periodAction B (ρ.comp φ) g' x = ρ.periodAction B (φ g') x := by
   induction x using TensorProduct.inductionOn with
   | tmul b v => simp [hφ]
   | add x y hx hy => simp [hx, hy]
 
-/-- When `φ : G' →* G` is surjective and compatible with the action on `B`, the period invariants
-of `ρ.comp φ` coincide with those of `ρ`. -/
+/-- When {lean}`φ : G' →* G` is surjective and compatible with the action on {lean}`B`, the period
+invariants of {lean}`ρ.comp φ` coincide with those of {lean}`ρ`. -/
 theorem periodInvariants_comp_of_surjective (E : Type*) [CommSemiring E] [Algebra E B]
     [SMulCommClass F E B] [SMulCommClass G E B] [SMulCommClass G' E B]
     (hφ_surj : Function.Surjective φ) :
@@ -86,8 +95,8 @@ theorem periodInvariants_comp_of_surjective (E : Type*) [CommSemiring E] [Algebr
   simp only [mem_periodInvariants_iff, periodAction_comp ρ φ hφ]
   exact (hφ_surj.forall (p := fun g ↦ ρ.periodAction B g x = x)).symm
 
-/-- When `φ : G' →* G` is surjective, surjectivity of Fontaine's comparison map is equivalent for
-`ρ.comp φ` and `ρ`. -/
+/-- When {lean}`φ : G' →* G` is surjective, surjectivity of Fontaine's comparison map is equivalent
+for {lean}`ρ.comp φ` and {lean}`ρ`. -/
 theorem periodComparison_surjective_comp_iff_of_surjective (E : Type*) [CommSemiring E]
     [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B] [SMulCommClass G' E B]
     (hφ_surj : Function.Surjective φ) :
@@ -96,8 +105,8 @@ theorem periodComparison_surjective_comp_iff_of_surjective (E : Type*) [CommSemi
   rw [periodComparison_def, periodComparison_def,
     periodInvariants_comp_of_surjective ρ φ hφ E hφ_surj]
 
-/-- When `φ : G' →* G` is surjective, injectivity of Fontaine's comparison map is equivalent for
-`ρ.comp φ` and `ρ`. -/
+/-- When {lean}`φ : G' →* G` is surjective, injectivity of Fontaine's comparison map is equivalent
+for {lean}`ρ.comp φ` and {lean}`ρ`. -/
 theorem periodComparison_injective_comp_iff_of_surjective (E : Type*) [CommSemiring E]
     [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B] [SMulCommClass G' E B]
     (hφ_surj : Function.Surjective φ) :
@@ -106,8 +115,8 @@ theorem periodComparison_injective_comp_iff_of_surjective (E : Type*) [CommSemir
   rw [periodComparison_def, periodComparison_def,
     periodInvariants_comp_of_surjective ρ φ hφ E hφ_surj]
 
-/-- When `φ : G' →* G` is surjective, bijectivity of Fontaine's comparison map is equivalent for
-`ρ.comp φ` and `ρ`. -/
+/-- When {lean}`φ : G' →* G` is surjective, bijectivity of Fontaine's comparison map is equivalent
+for {lean}`ρ.comp φ` and {lean}`ρ`. -/
 theorem periodComparison_bijective_comp_iff_of_surjective (E : Type*) [CommSemiring E]
     [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B] [SMulCommClass G' E B]
     (hφ_surj : Function.Surjective φ) :
@@ -128,14 +137,15 @@ include hφ
 section Invariants
 variable (E : Type*) [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- Every `G`-invariant period in `B ⊗[F] V` is `G'`-invariant for `ρ.comp φ`. -/
+/-- Every {lean}`G`-invariant period in $`B \otimes_{F} V` is {lean}`G'`-invariant for
+{lean}`ρ.comp φ`. -/
 theorem mem_periodInvariants_comp_of_mem (E' : Type*) [CommSemiring E'] [Algebra E' B]
     [SMulCommClass F E' B] [SMulCommClass G' E' B] {x : B ⊗[F] V}
     (hx : x ∈ ρ.periodInvariants B E) : x ∈ periodInvariants B (ρ.comp φ) E' := by
   rw [mem_periodInvariants_iff] at hx ⊢
   exact fun g' ↦ by rw [periodAction_comp ρ φ hφ, hx]
 
-/-- Restriction along `φ : G' →* G` preserves surjectivity of Fontaine's comparison map. -/
+/-- Restriction along {lean}`φ : G' →* G` preserves surjectivity of Fontaine's comparison map. -/
 theorem periodComparison_surjective_comp (E' : Type*) [CommSemiring E'] [Algebra E' B]
     [SMulCommClass F E' B] [SMulCommClass G' E' B]
     (hsurj : Function.Surjective (ρ.periodComparison B E)) :
@@ -147,7 +157,8 @@ theorem periodComparison_surjective_comp (E' : Type*) [CommSemiring E'] [Algebra
   | add _ _ hz₁ hz₂ =>
     exact hz₁.elim fun w₁ hw₁ ↦ hz₂.elim fun w₂ hw₂ ↦ ⟨w₁ + w₂, by simp [hw₁, hw₂]⟩
 
-/-- For regular `B` over `G'` (invariants `E'`), restriction along `φ` preserves admissibility. -/
+/-- For regular {lean}`B` over {lean}`G'` (invariants {lean}`E'`), restriction along {lean}`φ`
+preserves admissibility. -/
 theorem periodComparison_bijective_comp {E' : Type*} [Field E'] [Algebra E' B]
     [SMulCommClass F E' B] [SMulCommClass G' E' B] (h' : TauCeti.IsRegularPeriodRing F E' G' B)
     (hsurj : Function.Surjective (ρ.periodComparison B E)) :
@@ -161,7 +172,8 @@ variable (B) (E E' : Type*) [CommSemiring E] [CommSemiring E'] [Algebra E E'] [A
   [Algebra E' B] [IsScalarTower E E' B] [SMulCommClass F E B] [SMulCommClass G E B]
   [SMulCommClass F E' B] [SMulCommClass G' E' B]
 
-/-- The canonical `E'`-linear base-change map `E' ⊗[E] D_B(ρ) →ₗ[E'] D_B(ρ.comp φ)`. -/
+/-- The canonical {lean}`E'`-linear base-change map
+$`E' \otimes_E D_B(\rho) \to D_B(\rho \circ \varphi)` ($`E'`-linear). -/
 def periodInvariantsCompBaseChange :
     E' ⊗[E] ρ.periodInvariants B E →ₗ[E'] periodInvariants B (ρ.comp φ) E' :=
   LinearMap.liftBaseChange E'
@@ -170,14 +182,15 @@ def periodInvariantsCompBaseChange :
       map_smul' := fun _ _ ↦ Subtype.ext (by simp) }
 
 variable {B E E'} in
-/-- Underlying element of `periodInvariantsCompBaseChange` on pure tensors. -/
+/-- Underlying element of {name}`periodInvariantsCompBaseChange` on pure tensors. -/
 @[simp]
 theorem coe_periodInvariantsCompBaseChange_tmul (e' : E') (x : ρ.periodInvariants B E) :
     (periodInvariantsCompBaseChange B ρ φ hφ E E' (e' ⊗ₜ x) : B ⊗[F] V) =
       e' • (x : B ⊗[F] V) := by
   simp [periodInvariantsCompBaseChange]
 
-/-- Base-changing `periodInvariantsCompBaseChange` to `B` intertwines the comparison maps. -/
+/-- Base-changing {name}`periodInvariantsCompBaseChange` to {lean}`B` intertwines the comparison
+maps. -/
 theorem periodComparison_lTensor_periodInvariantsCompBaseChange
     (z : B ⊗[E'] (E' ⊗[E] ρ.periodInvariants B E)) :
     periodComparison B (ρ.comp φ) E'
@@ -199,8 +212,8 @@ end BaseChange
 section BaseChangeRegular
 variable {E E' : Type*}
 
-/-- Injectivity of `E' ⊗[E] D_B(ρ) →ₗ[E'] D_B(ρ.comp φ)` for faithfully flat `B` over `E'`
-regular for `G`. -/
+/-- Injectivity of $`E' \otimes_E D_B(\rho) \to D_B(\rho \circ \varphi)` ($`E'`-linear) for
+faithfully flat {lean}`B` over {lean}`E'` regular for {lean}`G`. -/
 theorem periodInvariantsCompBaseChange_injective [Field E] [CommRing E'] [Algebra E E']
     [Algebra E B] [Algebra E' B] [IsScalarTower E E' B] [SMulCommClass F E B] [SMulCommClass G E B]
     [SMulCommClass F E' B] [SMulCommClass G' E' B] [Module.FaithfullyFlat E' B]
@@ -216,8 +229,8 @@ theorem periodInvariantsCompBaseChange_injective [Field E] [CommRing E'] [Algebr
   rw [hcomp]
   exact (ρ.periodComparison_injective h).comp (AlgebraTensorModule.cancelBaseChange ..).injective
 
-/-- Surjectivity of `E' ⊗[E] D_B(ρ) →ₗ[E'] D_B(ρ.comp φ)` for `B` regular over `G'` and `ρ`
-having surjective comparison map. -/
+/-- Surjectivity of $`E' \otimes_E D_B(\rho) \to D_B(\rho \circ \varphi)` ($`E'`-linear) for
+{lean}`B` regular over {lean}`G'` and {lean}`ρ` having surjective comparison map. -/
 theorem periodInvariantsCompBaseChange_surjective [CommSemiring E] [Field E'] [Algebra E E']
     [Algebra E B] [Algebra E' B] [IsScalarTower E E' B] [SMulCommClass F E B] [SMulCommClass G E B]
     [SMulCommClass F E' B] [SMulCommClass G' E' B] (h' : TauCeti.IsRegularPeriodRing F E' G' B)
@@ -233,8 +246,9 @@ theorem periodInvariantsCompBaseChange_surjective [CommSemiring E] [Field E'] [A
   rw [periodComparison_lTensor_periodInvariantsCompBaseChange B ρ φ hφ E E']
   simpa using hu
 
-/-- The canonical `E'`-linear base-change isomorphism `E' ⊗[E] D_B(ρ) ≃ₗ[E'] D_B(ρ.comp φ)` when
-`B` is regular for both `G` and `G'` and `ρ` has surjective comparison map. -/
+/-- The canonical {lean}`E'`-linear base-change isomorphism
+$`E' \otimes_E D_B(\rho) \simeq D_B(\rho \circ \varphi)` ($`E'`-linear) when {lean}`B` is regular
+for both {lean}`G` and {lean}`G'` and {lean}`ρ` has surjective comparison map. -/
 noncomputable def periodInvariantsCompBaseChangeEquiv [Field E] [Field E'] [Algebra E E']
     [Algebra E B] [Algebra E' B] [IsScalarTower E E' B] [SMulCommClass F E B] [SMulCommClass G E B]
     [SMulCommClass F E' B] [SMulCommClass G' E' B] (h : TauCeti.IsRegularPeriodRing F E G B)
@@ -247,8 +261,8 @@ noncomputable def periodInvariantsCompBaseChangeEquiv [Field E] [Field E'] [Alge
      periodInvariantsCompBaseChange_injective ρ φ hφ h,
      periodInvariantsCompBaseChange_surjective ρ φ hφ h' hsurj⟩
 
-/-- Evaluation of `periodInvariantsCompBaseChangeEquiv` agrees with
-`periodInvariantsCompBaseChange`. -/
+/-- Evaluation of {name}`periodInvariantsCompBaseChangeEquiv` agrees with
+{name}`periodInvariantsCompBaseChange`. -/
 @[simp]
 theorem periodInvariantsCompBaseChangeEquiv_apply [Field E] [Field E'] [Algebra E E']
     [Algebra E B] [Algebra E' B] [IsScalarTower E E' B] [SMulCommClass F E B] [SMulCommClass G E B]

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.FiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.SelfInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-injectivity of the preprojective algebras of finite ADE diagrams
@@ -15,19 +18,20 @@ The preprojective algebra of every orientation of a graph isomorphic to a standa
 (as a simple graph, a finite simply-laced Dynkin diagram) is left and right self-injective, over
 every field, characteristic two included. This is the general theorem that finite-dimensional
 preprojective algebras are self-injective
-(`TauCeti.moduleInjective_preprojectiveAlgebra_of_finiteDimensional`), applied to the
-finite-dimensionality of these algebras (`TauCeti.finiteDimensional_preprojectiveAlgebra_of_iso`).
+({name}`TauCeti.moduleInjective_preprojectiveAlgebra_of_finiteDimensional`), applied to the
+finite-dimensionality of these algebras
+({name}`TauCeti.finiteDimensional_preprojectiveAlgebra_of_iso`).
 
 ## Main results
 
-* `TauCeti.moduleInjective_preprojectiveAlgebra_of_iso`: left self-injectivity.
-* `TauCeti.moduleInjective_op_preprojectiveAlgebra_of_iso`: right self-injectivity.
+* {forward}`TauCeti.moduleInjective_preprojectiveAlgebra_of_iso`: left self-injectivity.
+* {forward}`TauCeti.moduleInjective_op_preprojectiveAlgebra_of_iso`: right self-injectivity.
 
 ## References
 
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Section 4.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius property.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius property.
 -/
 
 public section
@@ -38,8 +42,8 @@ open DoubledQuiver
 
 variable (k : Type*) [Field k]
 
-/-- **The preprojective algebra of every orientation of a graph isomorphic to a standard Dynkin
-diagram is left self-injective**, over every field. -/
+/-- *The preprojective algebra of every orientation of a graph isomorphic to a standard Dynkin
+diagram is left self-injective*, over every field. -/
 theorem moduleInjective_preprojectiveAlgebra_of_iso {V : Type*} [Finite V] {G : SimpleGraph V}
     {t : DynkinType} (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G) :
     Module.Injective (preprojectiveAlgebra k (OrientedQuiver G o))
@@ -48,8 +52,8 @@ theorem moduleInjective_preprojectiveAlgebra_of_iso {V : Type*} [Finite V] {G : 
   have := finiteDimensional_preprojectiveAlgebra_of_iso k e o
   moduleInjective_preprojectiveAlgebra_of_finiteDimensional k
 
-/-- **The preprojective algebra of every orientation of a graph isomorphic to a standard Dynkin
-diagram is right self-injective**, over every field. -/
+/-- *The preprojective algebra of every orientation of a graph isomorphic to a standard Dynkin
+diagram is right self-injective*, over every field. -/
 theorem moduleInjective_op_preprojectiveAlgebra_of_iso {V : Type*} [Finite V] {G : SimpleGraph V}
     {t : DynkinType} (e : G ≃g diagramGraph t.cartanMatrix) (o : Orientation G) :
     Module.Injective (preprojectiveAlgebra k (OrientedQuiver G o))ᵐᵒᵖ

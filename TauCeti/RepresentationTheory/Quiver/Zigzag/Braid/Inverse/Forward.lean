@@ -9,22 +9,24 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Inverse.Maps
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.InverseEndpoints
 public import TauCeti.Algebra.Homology.Contraction.ThreeTerm
 
+set_option doc.verso true
+
 /-!
 # The graded braid complex followed by its inverse
 
-The cochain totalization of `Bᵢ ⊗ Bᵢ'` is supported in degrees −1, 0 and 1. Its terms are
-Ui, Z ⊞ (Ui{−2} ⊞ Ui), and Ui{−2}. A sign change in the volume coordinate makes the
-first differential's Ui block the identity; the second differential restricts to the
-identity on Ui{−2}. The three-term cancellation criterion then contracts this complex
-to the regular graded bimodule Z in degree zero:
-`TauCeti.zigzagBraidComplexTensorInverseHomotopyEquiv`. The component comparisons use
-the braid complexes of `TauCeti.zigzagBraidComplex` and the cochain totalization signs.
+The cochain totalization of $`B_i \otimes B_i'` is supported in degrees −1, 0 and 1. Its terms
+are $`U_i`, $`Z \boxplus (U_i\{-2\} \boxplus U_i)`, and $`U_i\{-2\}`. A sign change in the
+volume coordinate makes the first differential's $`U_i` block the identity; the second
+differential restricts to the identity on $`U_i\{-2\}`. The three-term cancellation criterion
+then contracts this complex to the regular graded bimodule Z in degree zero:
+{forward}`TauCeti.zigzagBraidComplexTensorInverseHomotopyEquiv`. The component comparisons use
+the braid complexes of {name}`TauCeti.zigzagBraidComplex` and the cochain totalization signs.
 
 ## References
 
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*, J. Amer. Math.
-  Soc. 15 (2002) (the complexes `R_i` and `R_i'` of the zigzag algebra `A_m`).
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, J. Algebra 246
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_, J. Amer. Math.
+  Soc. 15 (2002) (the complexes $`R_i` and $`R_i'` of the zigzag algebra $`A_m`).
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, J. Algebra 246
   (2001) (zigzag algebras of arbitrary graphs and the same complexes).
 -/
 

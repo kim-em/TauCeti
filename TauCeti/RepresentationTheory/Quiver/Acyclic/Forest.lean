@@ -8,19 +8,22 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.Quiver.UnderlyingGraph
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An orientation of a forest has no oriented cycle
 
 A quiver none of whose arrows has a reverse, in particular one without loops, and whose underlying
-graph `TauCeti.Quiver.underlyingGraph` is acyclic, has no oriented cycle
-(`TauCeti.Quiver.isAcyclic_of_isAcyclic_underlyingGraph`). An oriented cycle would be a closed walk
-in the underlying graph which never turns straight back, since turning back would need an arrow and
-its reverse; in a forest such a walk is a path, and a closed path is trivial.
+graph {name}`TauCeti.Quiver.underlyingGraph` is acyclic, has no oriented cycle
+({forward}`TauCeti.Quiver.isAcyclic_of_isAcyclic_underlyingGraph`). An oriented cycle would be a
+closed walk in the underlying graph which never turns straight back, since turning back would need
+an arrow and its reverse; in a forest such a walk is a path, and a closed path is trivial.
 
 ## Main results
 
-* `TauCeti.Quiver.isAcyclic_of_isAcyclic_underlyingGraph`: an orientation of a forest is an
+* {forward}`TauCeti.Quiver.isAcyclic_of_isAcyclic_underlyingGraph`: an orientation of a forest is an
   acyclic quiver.
 -/
 
@@ -72,7 +75,7 @@ private theorem isChain_edges_pathToWalk {a b : V} (p : Path a b) :
     · exact (hrev d d f).elim f
     · exact (hrev b d e).elim f
 
-/-- **An orientation of a forest has no oriented cycle.** If no arrow of a quiver has a reverse, so
+/-- *An orientation of a forest has no oriented cycle.* If no arrow of a quiver has a reverse, so
 that in particular there is no loop, and the underlying graph is acyclic, then every closed path
 is trivial. -/
 theorem isAcyclic_of_isAcyclic_underlyingGraph (hG : (underlyingGraph V).IsAcyclic) :

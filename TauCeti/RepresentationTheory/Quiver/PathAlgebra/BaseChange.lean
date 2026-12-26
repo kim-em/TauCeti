@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing coefficients in a path algebra
 
-A homomorphism of commutative semirings `f : k →+* l` transports the coefficients of a path
-algebra while leaving its paths fixed.  More generally, if an `l`-algebra homomorphism out of
-`lQ` assigns values to the paths, those same values induce a `k`-algebra homomorphism out of
-`kQ`, where the target is regarded as a `k`-algebra through `f`.
+A homomorphism of commutative semirings $`f` from $`k` to $`l` transports the coefficients of a path
+algebra while leaving its paths fixed.  More generally, if an $`l`-algebra homomorphism out of
+$`lQ` assigns values to the paths, those same values induce a $`k`-algebra homomorphism out of
+$`kQ`, where the target is regarded as a $`k`-algebra through $`f`.
 
 The construction packages the common path-algebra step in base-change maps for relation
-quotients.  The construction `RingHom.pathAlgebraBaseChangeAlgHom` was generalized from
-`TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.Basic`.
+quotients.  The construction {forward}`RingHom.pathAlgebraBaseChangeAlgHom` was generalized from
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.Basic`.
 -/
 
 public section
@@ -52,7 +55,7 @@ private theorem pathAlgebraBaseChangeAlgHom_hone (g : pathAlgebra l Q →ₐ[l] 
   simp only [← vertexIdempotent_eq_ofPath, ← PathAlgebra.one_def, map_one]
 
 /-- Change the coefficients in a path algebra and then apply an algebra homomorphism, leaving
-every path fixed.  The target is regarded as a `k`-algebra through the composite coefficient
+every path fixed.  The target is regarded as a {lean}`k`-algebra through the composite coefficient
 map. -/
 noncomputable def pathAlgebraBaseChangeAlgHom (f : k →+* l)
     (g : pathAlgebra l Q →ₐ[l] B) :
@@ -62,8 +65,8 @@ noncomputable def pathAlgebraBaseChangeAlgHom (f : k →+* l)
   exact liftAlgHom k (fun x ↦ g (ofPath x)) (pathAlgebraBaseChangeAlgHom_hcomp g)
     (pathAlgebraBaseChangeAlgHom_hzero g) (pathAlgebraBaseChangeAlgHom_hone g)
 
-/-- Changing coefficients and applying `g` sends a path over the source ring to the value under
-`g` of the same path over the target ring. -/
+/-- Changing coefficients and applying {lean}`g` sends a path over the source ring to the value
+under {lean}`g` of the same path over the target ring. -/
 @[simp]
 theorem pathAlgebraBaseChangeAlgHom_ofPath (f : k →+* l) (g : pathAlgebra l Q →ₐ[l] B)
     (x : Quiver.TotalPath Q) :

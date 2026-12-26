@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.SpecialBiserial.ArrowIdeal
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.SimpleModule.Socle
 
+set_option doc.verso true
+
 /-!
 # Branch socles and binomial relations
 
@@ -129,7 +131,7 @@ theorem IsLongest.span_le_of_ne_bot (hp : p.IsLongest)
   obtain ⟨r, hr⟩ := hp.exists_smul_linearCombination hs hn
   exact (Submodule.span_singleton_le_iff_mem _ _).mpr (hr ▸ U.smul_mem r hx)
 
-/-- After restriction to `k`, the socle of the arrow ideal is the line spanned by the
+/-- After restriction to {lean}`k`, the socle of the arrow ideal is the line spanned by the
 longest surviving path. -/
 theorem IsLongest.restrictScalars_socle_eq (hp : p.IsLongest) :
     (socle (pathAlgebra k Q ⧸ I) (Ideal.span {Ideal.Quotient.mk I (ofArrow a)})).restrictScalars k =
@@ -206,7 +208,7 @@ variable [Field k] {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided]
   {i j l : Q} {a : i ⟶ j} {b : i ⟶ l} {p : ArrowTail I a}
 
 /-- Under both continuation conditions, restricting a nonzero intersection of distinct
-branches to `k` gives the line spanned by the longest path in the first branch. -/
+branches to {lean}`k` gives the line spanned by the longest path in the first branch. -/
 theorem IsLongest.restrictScalars_inf_eq_span (hp : p.IsLongest)
     (h : HasUniqueContinuation I)
     (hab : (⟨i, j, a⟩ : Σ s t : Q, s ⟶ t) ≠ ⟨i, l, b⟩)

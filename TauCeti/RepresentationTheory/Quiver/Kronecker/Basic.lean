@@ -10,60 +10,78 @@ public import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Basic
 public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Basic.Finite.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Kronecker quiver
 
 The generalized Kronecker quiver has two vertices, a source and a target, and one arrow from the
-source to the target for each element of an arrow type `A`. Taking `A = Fin 2` gives the
-*Kronecker quiver* `• ⇉ •`, the smallest connected acyclic quiver that is not of Dynkin type and
-hence the boundary case of Gabriel's theorem; `A = Fin 1` gives the `A₂` quiver `• → •`. (Dropping
-acyclicity there would be wrong: the one-loop quiver of
-`TauCeti.RepresentationTheory.Quiver.OneLoop.Basic` is connected, smaller, and not of Dynkin
-type.)
+source to the target for each element of an arrow type $`A`. Taking {forward_lean}`A = Fin 2` gives
+the _Kronecker quiver_ $`\bullet \rightrightarrows \bullet`, the smallest connected acyclic quiver
+that is not of Dynkin type and hence the boundary case of Gabriel's theorem;
+{forward_lean}`A = Fin 1` gives the $`A_2` quiver $`\bullet \to \bullet`. (Dropping acyclicity there
+would be wrong: the one-loop quiver of
+{module -checked}`TauCeti.RepresentationTheory.Quiver.OneLoop.Basic` is connected, smaller, and not
+of Dynkin type.)
 
 This file constructs the quiver and classifies its paths: it is acyclic, and its only nontrivial
-paths are the arrows themselves. The equivalence `totalPathEquivArrowSumBool` identifies all
-indexed paths with `A ⊕ Bool`, supporting transport of finiteness, countability and infinitude.
-The same classification is carried out for the quiver reflected
-at its target, which is the generalized Kronecker quiver read the other way round. The dimension
-of its path algebra is computed in `TauCeti.RepresentationTheory.Quiver.Kronecker.PathAlgebra`,
-its Euler and Tits forms in
-`TauCeti.RepresentationTheory.Quiver.Kronecker.EulerForm`. Its representations are built in
-`TauCeti.RepresentationTheory.Quiver.Kronecker.Representation`, and its representation type --
-infinite as soon as there are two arrows -- is settled in
-`TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType`.
+paths are the arrows themselves. The equivalence
+{forward (full := TauCeti.Quiver.Kronecker.totalPathEquivArrowSumBool)}`totalPathEquivArrowSumBool`
+identifies all indexed paths with {forward_lean}`A ⊕ Bool`, supporting transport of finiteness,
+countability and infinitude. The same classification is carried out for the quiver reflected at its
+target, which is the generalized Kronecker quiver read the other way round. The dimension of its
+path algebra is computed in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.PathAlgebra`, its Euler and Tits
+forms in {module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.EulerForm`. Its
+representations are built in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.Representation`, and its
+representation type -- infinite as soon as there are two arrows -- is settled in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType`.
 
 ## Main definitions
 
-* `TauCeti.Quiver.Kronecker A`: the vertex type, with constructors `src` and `tgt` and a `Quiver`
-  instance whose only arrows are `src ⟶ tgt`, indexed by `A`.
-* `TauCeti.Quiver.Kronecker.arrow`: the arrow attached to an element of the arrow type.
-* `TauCeti.Quiver.Kronecker.vertexEquiv`: the two vertices as indices in `Fin 2`, the target first.
-* `TauCeti.Quiver.Kronecker.pathEquivArrow`: the paths from `src` to `tgt` are the arrows.
-* `TauCeti.Quiver.Kronecker.totalPathEquivArrowSumBool`: indexed paths are the arrow type plus
-  two Boolean-labelled trivial paths, with `false` for the target and `true` for the source.
-* `TauCeti.Quiver.Kronecker.reflectHomEquivArrow`: the arrows from `tgt` to `src` of the quiver
-  reflected at `tgt` are the arrows of the original, reversed.
-* `TauCeti.Quiver.Kronecker.reflectPathEquivArrow`: the paths from `tgt` to `src` of the quiver
-  reflected at `tgt` are again the arrows.
+* {forward_lean}`TauCeti.Quiver.Kronecker A`: the vertex type, with constructors
+  {forward (full := TauCeti.Quiver.Kronecker.src)}`src` and
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` and a {name}`Quiver` instance whose only
+  arrows are {forward_lean (ns := TauCeti.Quiver.Kronecker)}`src ⟶ tgt`, indexed by $`A`.
+* {forward}`TauCeti.Quiver.Kronecker.arrow`: the arrow attached to an element of the arrow type.
+* {forward}`TauCeti.Quiver.Kronecker.vertexEquiv`: the two vertices as indices in {lean}`Fin 2`, the
+  target first.
+* {forward}`TauCeti.Quiver.Kronecker.pathEquivArrow`: the paths from
+  {forward (full := TauCeti.Quiver.Kronecker.src)}`src` to
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` are the arrows.
+* {forward}`TauCeti.Quiver.Kronecker.totalPathEquivArrowSumBool`: indexed paths are the arrow type
+  plus two Boolean-labelled trivial paths, with {name}`false` for the target and {name}`true` for
+  the source.
+* {forward}`TauCeti.Quiver.Kronecker.reflectHomEquivArrow`: the arrows from
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` to
+  {forward (full := TauCeti.Quiver.Kronecker.src)}`src` of the quiver reflected at
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` are the arrows of the original, reversed.
+* {forward}`TauCeti.Quiver.Kronecker.reflectPathEquivArrow`: the paths from
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` to
+  {forward (full := TauCeti.Quiver.Kronecker.src)}`src` of the quiver reflected at
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` are again the arrows.
 
 ## Main results
 
-* `TauCeti.Quiver.Kronecker.isAcyclic`: the quiver is acyclic, since all of its arrows run the
-  same way.
-* `TauCeti.Quiver.Kronecker.card_path_src_tgt`: there are as many paths from the source to the
-  target as there are arrows.
-* `TauCeti.Quiver.Kronecker.totalPath_eq_or`: every indexed path is trivial at a vertex or
+* {forward}`TauCeti.Quiver.Kronecker.isAcyclic`: the quiver is acyclic, since all of its arrows run
+  the same way.
+* {forward}`TauCeti.Quiver.Kronecker.card_path_src_tgt`: there are as many paths from the source to
+  the target as there are arrows.
+* {forward}`TauCeti.Quiver.Kronecker.totalPath_eq_or`: every indexed path is trivial at a vertex or
   traces a single arrow, with no finiteness assumption on the arrow type.
-* `TauCeti.Quiver.Kronecker.card_totalPath`: with `n` arrows there are `n + 2` indexed paths.
-* `TauCeti.Quiver.Kronecker.isSink_reflect_src`: reflecting at `tgt` makes the source a sink, so
-  the reflected quiver is the generalized Kronecker quiver with the opposite orientation.
+* {forward}`TauCeti.Quiver.Kronecker.card_totalPath`: with $`n` arrows there are $`n + 2` indexed
+  paths.
+* {forward}`TauCeti.Quiver.Kronecker.isSink_reflect_src`: reflecting at
+  {forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt` makes the source a sink, so the reflected
+  quiver is the generalized Kronecker quiver with the opposite orientation.
 
 ## References
 
-Derksen--Weyman, *An Introduction to Quiver Representations*, and Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Ch. II.
+Derksen--Weyman, _An Introduction to Quiver Representations_, and Assem--Simson--Skowroński,
+_Elements of the Representation Theory of Associative Algebras I_, Ch. II.
 -/
 
 public section
@@ -76,10 +94,13 @@ universe v w
 
 namespace Quiver
 
-/-- The generalized Kronecker quiver on an arrow type `A`: two vertices, a source `src` and a
-target `tgt`, with one arrow `src ⟶ tgt` for each element of `A` and no other arrows. The classical
-Kronecker quiver `• ⇉ •` is the case `A = Fin 2`, and the `A₂` quiver `• → •` is the case
-`A = Fin 1`. -/
+/-- The generalized Kronecker quiver on an arrow type {lean}`A`: two vertices, a source
+{forward (full := TauCeti.Quiver.Kronecker.src)}`src` and a target
+{forward (full := TauCeti.Quiver.Kronecker.tgt)}`tgt`, with one arrow
+{forward_lean (ns := TauCeti.Quiver.Kronecker)}`src ⟶ tgt` for each element of {lean}`A` and no
+other arrows. The classical Kronecker quiver $`\bullet \rightrightarrows \bullet` is the case
+{forward_lean}`A = Fin 2`, and the $`A_2` quiver $`\bullet \to \bullet` is the case
+{forward_lean}`A = Fin 1`. -/
 inductive Kronecker (A : Type v) : Type
   | /-- The source vertex, the tail of every arrow. -/ src : Kronecker A
   | /-- The target vertex, the head of every arrow. -/ tgt : Kronecker A
@@ -111,7 +132,7 @@ instance : Fintype (Kronecker A) where
   elems := {(src : Kronecker A), tgt}
   complete x := by cases x <;> simp
 
-/-- The vertex type is the pair `{src, tgt}`. -/
+/-- The vertex type is the pair {lean}`({src, tgt} : Finset (Kronecker A))`. -/
 theorem univ_eq : (Finset.univ : Finset (Kronecker A)) = {(src : Kronecker A), tgt} :=
   -- The parentheses keep this an ordinary proof term rather than an exported `rfl` theorem, which
   -- would expose the body of the `Fintype` instance.
@@ -135,13 +156,14 @@ theorem eq_zero_iff {M : Type w} [Zero M] {f : Kronecker A → M} :
   · exact h.1
   · exact h.2
 
-/-- The two vertices as indices in `Fin 2`, **the target first**: `tgt` is `0` and `src` is `1`.
+/-- The two vertices as indices in {lean}`Fin 2`, *the target first*: {name}`tgt` is $`0` and
+{name}`src` is $`1`.
 
 The order is the one that makes the path algebra upper triangular rather than lower triangular. In
-`TauCeti.RepresentationTheory.Quiver.Kronecker.UpperTriangular.Basic` a path is sent to the matrix
-unit in the row of its target and the column of its source, because an arrow acts on a left module
-from its source to its target; so the arrows, all of which run from `src` to `tgt`, occupy entries
-above the diagonal exactly when `tgt` comes first. -/
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.UpperTriangular.Basic` a path is
+sent to the matrix unit in the row of its target and the column of its source, because an arrow acts
+on a left module from its source to its target; so the arrows, all of which run from {name}`src` to
+{name}`tgt`, occupy entries above the diagonal exactly when {name}`tgt` comes first. -/
 def vertexEquiv : Kronecker A ≃ Fin 2 where
   toFun
     | .src => 1
@@ -174,10 +196,10 @@ arrows from the source to the target are exactly the elements of the arrow type,
 identification is definitional. -/
 def arrow (a : A) : (src : Kronecker A) ⟶ tgt := a
 
-/-- The arrows from the source to the target are the elements of the arrow type, and `arrow` is
-that identification. This is not `@[simp]`: rewriting `arrow a` to `a` would erase the named
-constructor from every goal, leaving `toPath_arrow` and the `pathEquivArrow` lemmas below unable to
-fire. -/
+/-- The arrows from the source to the target are the elements of the arrow type, and {name}`arrow`
+is that identification. This is not {attr}`@[simp]`: rewriting {lean}`arrow a` to {lean}`a` would
+erase the named constructor from every goal, leaving {forward}`toPath_arrow` and the
+{forward}`pathEquivArrow` lemmas below unable to fire. -/
 theorem arrow_def (a : A) : arrow a = (a : (src : Kronecker A) ⟶ tgt) :=
   -- The parentheses keep this an ordinary proof term rather than an exported `rfl` theorem, which
   -- would force `arrow` to be `@[expose]`.
@@ -282,8 +304,8 @@ theorem arrowPath_surjective : Function.Surjective (arrowPath (A := A)) := by
       | src => exact ⟨e, by rw [path_src_src_eq_nil q]; rfl⟩
       | tgt => exact (isEmpty_hom_from_tgt _).elim e
 
-/-- **Over the `A₂` quiver there is exactly one path from the source to the target**: the arrows
-are the paths `src → tgt`, and there is only one arrow. -/
+/-- *Over the $`A_2` quiver there is exactly one path from the source to the target*: the arrows
+are the paths {lean}`Path (src : Kronecker A) tgt`, and there is only one arrow. -/
 instance instUniquePathSrcTgt [Unique A] : Unique (Path (src : Kronecker A) tgt) where
   default := arrowPath default
   uniq p := by
@@ -314,7 +336,7 @@ theorem arrowPath_pathEquivArrow (p : Path (src : Kronecker A) tgt) :
   rw [← pathEquivArrow_symm_apply, Equiv.symm_apply_apply]
 
 /-- Indexed paths are the arrows together with two trivial paths. The Boolean labels follow the
-vertex order: `false` represents the target, and `true` represents the source. -/
+vertex order: {name}`false` represents the target, and {name}`true` represents the source. -/
 noncomputable def totalPathEquivArrowSumBool : Quiver.TotalPath (Kronecker A) ≃ A ⊕ Bool where
   toFun
     | ⟨.src, .src, _⟩ => .inr true
@@ -343,12 +365,12 @@ theorem totalPathEquivArrowSumBool_arrowPath (a : A) :
     totalPathEquivArrowSumBool ⟨src, tgt, arrowPath a⟩ = Sum.inl a := by
   simp [totalPathEquivArrowSumBool]
 
-/-- The trivial path at the target has Boolean label `false`. -/
+/-- The trivial path at the target has Boolean label {name}`false`. -/
 @[simp]
 theorem totalPathEquivArrowSumBool_tgt_nil :
     totalPathEquivArrowSumBool (A := A) ⟨tgt, tgt, Path.nil⟩ = Sum.inr false := (rfl)
 
-/-- The trivial path at the source has Boolean label `true`. -/
+/-- The trivial path at the source has Boolean label {name}`true`. -/
 @[simp]
 theorem totalPathEquivArrowSumBool_src_nil :
     totalPathEquivArrowSumBool (A := A) ⟨src, src, Path.nil⟩ = Sum.inr true := (rfl)
@@ -358,13 +380,13 @@ theorem totalPathEquivArrowSumBool_src_nil :
 theorem totalPathEquivArrowSumBool_symm_inl (a : A) :
     totalPathEquivArrowSumBool.symm (Sum.inl a) = ⟨src, tgt, arrowPath a⟩ := (rfl)
 
-/-- Boolean label `false` reconstructs the trivial path at the target. -/
+/-- Boolean label {name}`false` reconstructs the trivial path at the target. -/
 @[simp]
 theorem totalPathEquivArrowSumBool_symm_inr_false :
     (totalPathEquivArrowSumBool (A := A)).symm (Sum.inr false) =
       ⟨tgt, tgt, Path.nil⟩ := (rfl)
 
-/-- Boolean label `true` reconstructs the trivial path at the source. -/
+/-- Boolean label {name}`true` reconstructs the trivial path at the source. -/
 @[simp]
 theorem totalPathEquivArrowSumBool_symm_inr_true :
     (totalPathEquivArrowSumBool (A := A)).symm (Sum.inr true) =
@@ -394,14 +416,14 @@ noncomputable instance instFintypePath [Fintype A] : ∀ a b : Kronecker A, Fint
   | .tgt, .tgt => Unique.fintype
 
 /-- There are as many paths from the source to the target as there are arrows: by
-`pathEquivArrow`, each such path is a single arrow. -/
+{name}`pathEquivArrow`, each such path is a single arrow. -/
 @[simp]
 theorem card_path_src_tgt [Fintype A] :
     Fintype.card (Path (src : Kronecker A) tgt) = Fintype.card A :=
   Fintype.card_congr pathEquivArrow
 
-/-- The generalized Kronecker quiver on `n` arrows has `n + 2` paths: the two trivial paths and the
-arrows themselves. -/
+/-- The generalized Kronecker quiver on $`n` arrows has $`n + 2` paths: the two trivial paths and
+the arrows themselves. -/
 -- Prefer this normal form to unfolding `TotalPath` with `Fintype.card_sigma`.
 @[simp high]
 theorem card_totalPath [Fintype A] :
@@ -410,12 +432,13 @@ theorem card_totalPath [Fintype A] :
 
 /-! ### The reflected quiver
 
-A vertex of the quiver reflected at `tgt` has to be written `@IsSink (Reflect (Kronecker A) tgt) _
-src` rather than `IsSink (src : Reflect (Kronecker A) tgt)`: `TauCeti.Quiver.Reflect` is a type
-synonym for the vertex type, so the ascription is discharged definitionally and the quiver
-instance elaborated from it would be the unreflected one. -/
+A vertex of the quiver reflected at {forward}`tgt` has to be written
+{forward_lean}`@IsSink (Reflect (Kronecker A) tgt) _ src` rather than
+{forward_lean}`IsSink (src : Reflect (Kronecker A) tgt)`: {name}`TauCeti.Quiver.Reflect` is a type
+synonym for the vertex type, so the ascription is discharged definitionally and the quiver instance
+elaborated from it would be the unreflected one. -/
 
-/-- **In the reflected quiver the source vertex is a sink.** Reflecting at `tgt` reverses every
+/-- *In the reflected quiver the source vertex is a sink.* Reflecting at {name}`tgt` reverses every
 arrow, so the generalized Kronecker quiver becomes the same quiver read the other way round. -/
 theorem isSink_reflect_src : @IsSink (Reflect (Kronecker A) tgt) _ src :=
   (@isSink_iff (Reflect (Kronecker A) tgt) _ src).mpr fun b ↦ by
@@ -458,15 +481,16 @@ theorem reflectArrowPath_def (a : A) :
   -- would force `reflectArrowPath` to be `@[expose]`.
   (rfl)
 
-/-- The arrows `tgt ⟶ src` of the reflected quiver are the elements of the arrow type: reflecting
-at `tgt` reverses exactly the arrows `src ⟶ tgt`, which are the arrow type itself. -/
+/-- The arrows {lean}`tgt ⟶ src` of the reflected quiver are the elements of the arrow type:
+reflecting at {name}`tgt` reverses exactly the arrows {lean}`src ⟶ tgt`, which are the arrow type
+itself. -/
 private theorem hom_reflect_tgt_src : (@Hom (Reflect (Kronecker A) tgt) _ tgt src) = A :=
   (hom_reflect tgt tgt src).trans (reflectHom_left tgt src)
 
-/-- **The arrows `tgt ⟶ src` of the reflected quiver are the elements of the arrow type**, each
-being the reversal `TauCeti.Quiver.reflectArrow` of the arrow `src ⟶ tgt` it names. This is the
-arrow-level form of the path classification `reflectPathEquivArrow` below, and it is what reads an
-arrow of the reflected quiver back as an arrow of the generalized Kronecker quiver. -/
+/-- *The arrows {lean}`tgt ⟶ src` of the reflected quiver are the elements of the arrow type*, each
+being the reversal {name}`TauCeti.Quiver.reflectArrow` of the arrow {lean}`src ⟶ tgt` it names. This
+is the arrow-level form of the path classification {forward}`reflectPathEquivArrow` below, and it is
+what reads an arrow of the reflected quiver back as an arrow of the generalized Kronecker quiver. -/
 def reflectHomEquivArrow : (@Hom (Reflect (Kronecker A) tgt) _ tgt src) ≃ A :=
   Equiv.cast hom_reflect_tgt_src
 
@@ -476,7 +500,7 @@ theorem reflectHomEquivArrow_reflectArrow (a : A) :
     reflectHomEquivArrow (reflectArrow tgt (arrow a)) = a :=
   cast_reflectArrow tgt (arrow a) hom_reflect_tgt_src
 
-/-- **Every arrow `tgt ⟶ src` of the reflected quiver is a reversed arrow**: reversing the arrow
+/-- *Every arrow {lean}`tgt ⟶ src` of the reflected quiver is a reversed arrow*: reversing the arrow
 it is read back as recovers it. This is the elimination rule that the path classification below
 runs on. -/
 @[simp]
@@ -491,8 +515,8 @@ theorem reflectArrowPath_injective : Function.Injective (reflectArrowPath (A := 
   have h₁ : reflectArrow tgt (arrow a) = reflectArrow tgt (arrow b) := by injection h
   simpa using congrArg reflectHomEquivArrow h₁
 
-/-- **Every path from the target to the source of the reflected quiver is a single reversed
-arrow**: the target is a source there and the source is a sink, so no two arrows compose. -/
+/-- *Every path from the target to the source of the reflected quiver is a single reversed
+arrow*: the target is a source there and the source is a sink, so no two arrows compose. -/
 theorem reflectArrowPath_surjective : Function.Surjective (reflectArrowPath (A := A)) := by
   intro p
   cases p with
@@ -505,9 +529,9 @@ theorem reflectArrowPath_surjective : Function.Surjective (reflectArrowPath (A :
         reflectArrow_arrow_reflectHomEquivArrow]
       rfl
 
-/-- **The paths `tgt → src` of the reflected quiver are the elements of the arrow type**, exactly
-as the paths `src → tgt` of the generalized Kronecker quiver are, by
-`TauCeti.Quiver.Kronecker.pathEquivArrow`. -/
+/-- *The paths {lean}`@Path (Reflect (Kronecker A) tgt) _ tgt src` of the reflected quiver are the
+elements of the arrow type*, exactly as the paths {lean}`Path (src : Kronecker A) tgt` of the
+generalized Kronecker quiver are, by {name}`TauCeti.Quiver.Kronecker.pathEquivArrow`. -/
 noncomputable def reflectPathEquivArrow : @Path (Reflect (Kronecker A) tgt) _ tgt src ≃ A :=
   (Equiv.ofBijective reflectArrowPath
     ⟨reflectArrowPath_injective, reflectArrowPath_surjective⟩).symm
@@ -548,7 +572,7 @@ noncomputable instance instFintypeReflectPath [Fintype A] :
   | .tgt, .tgt => Unique.fintype
 
 /-- The reflected quiver has as many paths from the target to the source as the generalized
-Kronecker quiver has arrows: by `reflectPathEquivArrow`, each such path is a single reversed
+Kronecker quiver has arrows: by {name}`reflectPathEquivArrow`, each such path is a single reversed
 arrow. -/
 @[simp]
 theorem card_path_reflect_tgt_src [Fintype A] :

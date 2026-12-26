@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.BimoduleResolution.Grading
 
+set_option doc.verso true
+
 /-!
 # Graded differentials of the small path-algebra resolution
 

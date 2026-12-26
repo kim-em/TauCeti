@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit
 
+set_option doc.verso true
+
 /-!
 # Evaluation on tensor products of zigzag vertex bimodules
 

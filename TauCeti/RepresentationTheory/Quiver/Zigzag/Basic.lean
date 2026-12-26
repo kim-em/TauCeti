@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import TauCeti.Combinatorics.Quiver.Prefunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubled quivers of simple graphs
@@ -26,26 +29,27 @@ prefunctors.
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver`: the doubled quiver attached to a simple graph.
-* `TauCeti.DoubledQuiver.vertexFinset`: lift a finite set of graph vertices into the doubled
-  quiver.
-* `TauCeti.DoubledQuiver.totalArrowEquivDart`: its arrows are the graph's darts.
-* `TauCeti.DoubledQuiver.edge`: the underlying undirected edge in `Sym2 V` of a doubled-quiver
-  arrow.
-* `TauCeti.DoubledQuiver.map`: the prefunctor induced by a graph homomorphism.
+* {forward}`TauCeti.DoubledQuiver`: the doubled quiver attached to a simple graph.
+* {forward}`TauCeti.DoubledQuiver.vertexFinset`: lift a finite set of graph vertices into the
+  doubled quiver.
+* {forward}`TauCeti.DoubledQuiver.totalArrowEquivDart`: its arrows are the graph's darts.
+* {forward}`TauCeti.DoubledQuiver.edge`: the underlying undirected edge in {forward_lean}`Sym2 V` of
+  a doubled-quiver arrow.
+* {forward}`TauCeti.DoubledQuiver.map`: the prefunctor induced by a graph homomorphism.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.card_hom_eq_adjMatrix`: arrow counts are adjacency-matrix entries.
-* `TauCeti.DoubledQuiver.card_totalArrow_eq_twice_card_edges`: every edge gives two arrows.
-* `TauCeti.DoubledQuiver.map_toHom_comp_symm_toHom` and
-  `TauCeti.DoubledQuiver.map_symm_toHom_comp_toHom`: graph isomorphisms induce inverse prefunctors.
-* `TauCeti.DoubledQuiver.map_obj_bijective`: a graph isomorphism relabels the doubled-quiver
-  vertices bijectively.
+* {forward}`TauCeti.DoubledQuiver.card_hom_eq_adjMatrix`: arrow counts are adjacency-matrix entries.
+* {forward}`TauCeti.DoubledQuiver.card_totalArrow_eq_twice_card_edges`: every edge gives two arrows.
+* {forward}`TauCeti.DoubledQuiver.map_toHom_comp_symm_toHom` and
+  {forward}`TauCeti.DoubledQuiver.map_symm_toHom_comp_toHom`: graph isomorphisms induce inverse
+  prefunctors.
+* {forward}`TauCeti.DoubledQuiver.map_obj_bijective`: a graph isomorphism relabels the
+  doubled-quiver vertices bijectively.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
 -/
 
 public section
@@ -57,7 +61,7 @@ open _root_.Quiver
 universe u v
 
 /-- The doubled quiver of a simple graph. Its vertices are the graph's vertices, and there is one
-arrow `i ⟶ j` for every proof that `i` and `j` are adjacent. -/
+arrow $`i \longrightarrow j` for every proof that $`i` and $`j` are adjacent. -/
 @[expose]
 def DoubledQuiver {V : Type u} (_G : SimpleGraph V) := V
 
@@ -118,7 +122,7 @@ instance [Fintype V] : Fintype (DoubledQuiver G) :=
 instance instDecidableEq [DecidableEq V] : DecidableEq (DoubledQuiver G) :=
   inferInstanceAs (DecidableEq V)
 
-/-- Include a finite set of graph vertices into `DoubledQuiver G`. -/
+/-- Include a finite set of graph vertices into {lean}`DoubledQuiver G`. -/
 def vertexFinset (S : Finset V) : Finset (DoubledQuiver G) :=
   S.map (vertexEquiv G).toEmbedding
 
@@ -136,13 +140,14 @@ theorem vertexFinset_univ [Fintype V] :
     vertexFinset G (Finset.univ : Finset V) = Finset.univ :=
   Finset.map_univ_of_surjective (vertexEquiv G).surjective
 
-/-- Mapping back along `(vertexEquiv G).symm` recovers the original finite set of graph vertices. -/
+/-- Mapping back along {lean}`(vertexEquiv G).symm` recovers the original finite set of graph
+vertices. -/
 @[simp]
 theorem map_symm_vertexFinset (S : Finset V) :
     (vertexFinset G S).map (vertexEquiv G).symm.toEmbedding = S := by
   simp [vertexFinset, Finset.map_map]
 
-/-- Vertex-set inclusion into `DoubledQuiver G` commutes with complementation. -/
+/-- Vertex-set inclusion into {lean}`DoubledQuiver G` commutes with complementation. -/
 theorem vertexFinset_compl [Fintype V] [DecidableEq V] (S : Finset V) :
     vertexFinset G Sᶜ = (vertexFinset G S)ᶜ := by
   ext i
@@ -178,7 +183,7 @@ theorem arrow_down {i j : V} (h : G.Adj i j) :
     Quiver.reverse (arrow G h) = arrow G h.symm := by
   apply Subsingleton.elim
 
-/-- There is an arrow from `i` to `j` exactly when the vertices are adjacent. -/
+/-- There is an arrow from {lean}`i` to {lean}`j` exactly when the vertices are adjacent. -/
 @[simp]
 theorem nonempty_hom_iff {i j : V} :
     Nonempty (vertex G i ⟶ vertex G j) ↔ G.Adj i j := by
@@ -187,7 +192,8 @@ theorem nonempty_hom_iff {i j : V} :
     exact e.down
   · exact fun h => ⟨arrow G h⟩
 
-/-- The arrow type from `i` to `j` is empty exactly when the vertices are not adjacent. -/
+/-- The arrow type from {lean}`i` to {lean}`j` is empty exactly when the vertices are not adjacent.
+-/
 @[simp]
 theorem isEmpty_hom_iff {i j : V} :
     IsEmpty (vertex G i ⟶ vertex G j) ↔ ¬G.Adj i j := by
@@ -234,24 +240,25 @@ theorem reverseTotalArrow_reverseTotalArrow (e : TotalArrow G) :
   obtain ⟨i, j, e⟩ := e
   simp [reverseTotalArrow]
 
-/-- The underlying undirected edge of an arrow in `DoubledQuiver G`, read off through
-`DoubledQuiver.totalArrowEquivDart`. -/
+/-- The underlying undirected edge of an arrow in {lean}`DoubledQuiver G`, read off through
+{name}`DoubledQuiver.totalArrowEquivDart`. -/
 def edge {i j : DoubledQuiver G} (e : i ⟶ j) : Sym2 V :=
   (totalArrowEquivDart G ⟨i, j, e⟩).edge
 
-/-- The underlying undirected edge of `e : i ⟶ j` is the unordered pair of its graph endpoints. -/
+/-- The underlying undirected edge of $`e : i \longrightarrow j` is the unordered pair of its graph
+endpoints. -/
 theorem edge_def {i j : DoubledQuiver G} (e : i ⟶ j) :
     edge G e = s((vertexEquiv G).symm i, (vertexEquiv G).symm j) := by
   rw [edge, totalArrowEquivDart_apply, SimpleGraph.Dart.edge_mk]
 
-/-- The arrow attached to an adjacency proof `h : G.Adj u v` lies over the unordered pair
-`s(u, v)`. -/
+/-- The arrow attached to an adjacency proof {lean}`h : G.Adj u v` lies over the unordered pair
+$`s(u, v)`. -/
 @[simp]
 theorem edge_arrow {u v : V} (h : G.Adj u v) :
     edge G (arrow G h) = s(u, v) := by
   simp [edge_def]
 
-/-- Every arrow of `DoubledQuiver G` lies over an edge of `G`. -/
+/-- Every arrow of {lean}`DoubledQuiver G` lies over an edge of {lean}`G`. -/
 @[simp]
 theorem edge_mem {i j : DoubledQuiver G} (e : i ⟶ j) :
     edge G e ∈ G.edgeSet :=
@@ -263,7 +270,7 @@ theorem not_isDiag_edge {i j : DoubledQuiver G} (e : i ⟶ j) :
     ¬(edge G e).IsDiag :=
   G.not_isDiag_of_mem_edgeSet (edge_mem G e)
 
-/-- Reversing an arrow in `DoubledQuiver G` preserves its underlying undirected edge. -/
+/-- Reversing an arrow in {lean}`DoubledQuiver G` preserves its underlying undirected edge. -/
 @[simp]
 theorem edge_reverse {i j : DoubledQuiver G} (e : i ⟶ j) :
     edge G (Quiver.reverse e) = edge G e := by
@@ -276,15 +283,15 @@ theorem edge_homOfEq {i j i' j' : DoubledQuiver G} (e : i ⟶ j) (hi : i = i') (
   subst hi hj
   rfl
 
-/-- Two total arrows of `DoubledQuiver G` have the same underlying undirected edge if and only if
-they are equal or reverses of one another. -/
+/-- Two total arrows of {lean}`DoubledQuiver G` have the same underlying undirected edge if and only
+if they are equal or reverses of one another. -/
 theorem edge_eq_iff (a b : TotalArrow G) :
     edge G a.2.2 = edge G b.2.2 ↔ a = b ∨ a = reverseTotalArrow G b := by
   rw [edge, edge, SimpleGraph.dart_edge_eq_iff, ← totalArrowEquivDart_reverse,
     (totalArrowEquivDart G).injective.eq_iff, (totalArrowEquivDart G).injective.eq_iff]
 
-/-- At most one arrow leaving a vertex set `S` in `DoubledQuiver G` can lie over any undirected
-edge: the opposite arrow of that edge enters `S`. -/
+/-- At most one arrow leaving a vertex set {lean}`S` in {lean}`DoubledQuiver G` can lie over any
+undirected edge: the opposite arrow of that edge enters {lean}`S`. -/
 theorem edge_injOn_cut (S : Set (DoubledQuiver G)) :
     Set.InjOn (fun a : TotalArrow G ↦ edge G a.2.2) {a | a.1 ∈ S ∧ a.2.1 ∉ S} := by
   rintro ⟨i₁, j₁, e₁⟩ ⟨hi₁, _⟩ ⟨i₂, j₂, e₂⟩ ⟨_, hj₂⟩ hab
@@ -354,8 +361,8 @@ theorem costarEquivNeighborSet_symm_apply (v : V) (w : G.neighborSet v) :
   apply Sigma.ext rfl
   rfl
 
-/-- The number of doubled-quiver arrows from `i` to `j` is the corresponding adjacency-matrix
-entry. -/
+/-- The number of doubled-quiver arrows from {lean}`i` to {lean}`j` is the corresponding
+adjacency-matrix entry. -/
 @[simp]
 theorem card_hom_eq_adjMatrix [DecidableRel G.Adj] (i j : V) :
     Fintype.card (vertex G i ⟶ vertex G j) = G.adjMatrix ℕ i j := by
@@ -378,8 +385,8 @@ theorem card_costar_eq_degree (v : V) [Fintype (G.neighborSet v)] :
   rw [Nat.card_congr (costarEquivNeighborSet G v)]
   simp
 
-/-- A sum over the doubled-quiver arrows entering `vertex G v` is a sum over the neighbours of
-`v`. -/
+/-- A sum over the doubled-quiver arrows entering {lean}`vertex G v` is a sum over the neighbours of
+{lean}`v`. -/
 theorem sum_sum_hom_eq_sum_neighborSet [Fintype V] [DecidableRel G.Adj] {M : Type*}
     [AddCommMonoid M] (v : V) (F : ∀ i : DoubledQuiver G, (i ⟶ vertex G v) → M) :
     ∑ i, ∑ b : i ⟶ vertex G v, F i b =
@@ -463,7 +470,7 @@ theorem map_symm_toHom_comp_toHom {W : Type v} {H : SimpleGraph W} (f : G ≃g H
     map f.symm.toHom ⋙q map f.toHom = Prefunctor.id (DoubledQuiver H) := by
   rw [← map_comp, SimpleGraph.Iso.toHom_comp_symm_toHom, map_id]
 
-/-- **A graph isomorphism relabels the vertices of the doubled quiver bijectively.** -/
+/-- *A graph isomorphism relabels the vertices of the doubled quiver bijectively.* -/
 theorem map_obj_bijective {W : Type v} {H : SimpleGraph W} (e : G ≃g H) :
     Function.Bijective (map e.toHom).obj :=
   (map e.toHom).obj_bijective_of_comp_eq_id _ (map_toHom_comp_symm_toHom e)

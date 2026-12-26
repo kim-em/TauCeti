@@ -7,30 +7,35 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.SelfInjective
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A Koszul defect
 
-For the signless preprojective algebra of `Aₙ`, the kernel of the left vertex Koszul map at
-`a.rev` is precisely the line through the top valley from `a` to `a.rev`. Consequently its
-graded corner dimensions are one in degree `n - 1` at source `a`, and zero everywhere else.
-This identifies both the degree and the vertex permutation of the almost-Koszul defect.
+For the signless preprojective algebra of $`A_n`, the kernel of the left vertex Koszul map at
+{name}`Fin.rev` of $`a` is precisely the line through the top valley from $`a` to {name}`Fin.rev` of
+$`a`. Consequently its graded corner dimensions are one in degree $`n - 1` at source $`a`, and zero
+everywhere else. This identifies both the degree and the vertex permutation of the almost-Koszul
+defect.
 
-The top valleys and the Frobenius functional come from the type-A top-degree and
-self-injectivity modules. Use `mem_ker_signlessPreprojectiveKoszulLeft_A_iff` to express
-elements of the left-end defect of the vertex Koszul complex as scalar multiples of the top
-valley. The finrank formulas give its total dimension and locate its unique nonzero graded
+The top valleys and the Frobenius functional come from the type-A top-degree and self-injectivity
+modules. Use
+{forward (full := TauCeti.mem_ker_signlessPreprojectiveKoszulLeft_A_iff)}`mem_ker_signlessPreprojectiveKoszulLeft_A_iff`
+to express elements of the left-end defect of the vertex Koszul complex as scalar multiples of the
+top valley. The finrank formulas give its total dimension and locate its unique nonzero graded
 corner, specifying the defect degree and vertex permutation.
 
-These statements hold over every field, including characteristic two, and include `A₁`.
+These statements hold over every field, including characteristic two, and include $`A_1`.
 They concern the signless algebra of the doubled graph; no orientation or quadratic zigzag
 presentation is chosen.
 
 ## References
 
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Sections 3 and 4.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the type-A Nakayama permutation.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the type-A Nakayama permutation.
 -/
 
 public section
@@ -113,8 +118,9 @@ private theorem eq_smul_topValley (a : Fin (DynkinType.A n).rank) {x : Π}
       signlessPreprojectiveMk_ofArrow_mul_AValley_zero, smul_zero, sub_self]
   · rw [map_sub, map_smul, hφ, smul_eq_mul, mul_one, sub_self]
 
-/-- The left Koszul kernel of `Aₙ` at `a.rev` is exactly the line through the top valley from
-`a` to `a.rev`. In particular, this determines its Nakayama vertex as well as its generator. -/
+/-- The left Koszul kernel of $`A_n` at {lean}`a.rev` is exactly the line through the top valley
+from {lean}`a` to {lean}`a.rev`. In particular, this determines its Nakayama vertex as well as its
+generator. -/
 theorem mem_ker_signlessPreprojectiveKoszulLeft_A_iff
     (a : Fin (DynkinType.A n).rank)
     (x : signlessPreprojectiveRightProjective k (vertex AG a.rev)) :
@@ -135,7 +141,7 @@ theorem mem_ker_signlessPreprojectiveKoszulLeft_A_iff
       (vertex AG a.rev))).restrictScalars k).smul_mem t
         (signlessPreprojectiveATopValley_mem_ker k a)
 
-/-- The full left Koszul kernel of `Aₙ` at each vertex is one-dimensional. -/
+/-- The full left Koszul kernel of $`A_n` at each vertex is one-dimensional. -/
 @[simp]
 theorem finrank_ker_signlessPreprojectiveKoszulLeft_A
     (a : Fin (DynkinType.A n).rank) :
@@ -147,8 +153,8 @@ theorem finrank_ker_signlessPreprojectiveKoszulLeft_A
   obtain ⟨t, ht⟩ := (mem_ker_signlessPreprojectiveKoszulLeft_A_iff k a x.val).1 x.property
   exact ⟨t, Subtype.ext ht.symm⟩
 
-/-- The graded Koszul defect of `Aₙ` at `a.rev` is the degree-`n - 1` line with source `a`.
-Every other graded corner of the kernel vanishes. -/
+/-- The graded Koszul defect of $`A_n` at {lean}`a.rev` is the degree-$`n - 1` line with source
+{lean}`a`. Every other graded corner of the kernel vanishes. -/
 @[simp]
 theorem finrank_signlessPreprojectiveCorner_inf_iInf_ker_A
     (a : Fin (DynkinType.A n).rank) (m : ℕ) (i : Fin (DynkinType.A n).rank) :

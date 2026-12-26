@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Brick
 public import TauCeti.RepresentationTheory.Quiver.Representation.ArrowExtension.Classification
 
+set_option doc.verso true
+
 /-!
 # Rigidity of indecomposables for positive definite quivers
 
@@ -22,8 +24,8 @@ sections of every short exact sequence with these end terms.
 
 ## References
 
-I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*
-(1973); H. Derksen and J. Weyman, *An Introduction to Quiver Representations*, Chapter 1.
+I. N. Bernstein, I. M. Gelfand and V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_
+(1973); H. Derksen and J. Weyman, _An Introduction to Quiver Representations_, Chapter 1.
 -/
 
 public section

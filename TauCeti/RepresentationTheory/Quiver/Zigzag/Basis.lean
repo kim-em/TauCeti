@@ -8,20 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.RingTheory.FiniteType
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertex, arrow and volume basis of a zigzag algebra
 
-The zigzag relation quotient `TauCeti.nonisolatedZigzagQuotient` of a finite simple graph `G` kills
-every length-two path whose endpoints differ, identifies all the backtracks based at one vertex,
-and kills every path of length at least three. What survives is spanned by the vertex idempotents,
-the oriented edges, and one *volume* class per vertex. This file proves that these classes are a
-basis whenever `G` has no isolated vertex, and reads off the dimension `2|V| + 2|E|`.
+The zigzag relation quotient {name}`TauCeti.nonisolatedZigzagQuotient` of a finite simple graph $`G`
+kills every length-two path whose endpoints differ, identifies all the backtracks based at one
+vertex, and kills every path of length at least three. What survives is spanned by the vertex
+idempotents, the oriented edges, and one _volume_ class per vertex. This file proves that these
+classes are a basis whenever $`G` has no isolated vertex, and reads off the dimension
+$`2|V| + 2|E|`.
 
 Spanning is immediate from the relations. Independence is the substantive half, and is proved by
 exhibiting a coordinate map. The path algebra is free on the paths of the doubled quiver, so a
-`k`-linear map out of it may be prescribed on paths: send a path of length at most one to itself, a
-length-two path returning to its source to a fixed backtrack there, and everything else to `0`.
+$`k`-linear map out of it may be prescribed on paths: send a path of length at most one to itself, a
+length-two path returning to its source to a fixed backtrack there, and everything else to $`0`.
 Sandwiching a relator between two basis paths either produces a path of length at least three or,
 when both outer paths are trivial, the relator itself, so this map kills the relation ideal. It
 therefore separates the candidate basis classes, which it sends to distinct basis paths.
@@ -32,26 +36,27 @@ automatic.
 
 ## Main definitions
 
-* `TauCeti.zigzagVolume`: the volume class of a vertex, the common image of its backtracks.
-* `TauCeti.ZigzagBasisIndex`: one index per vertex, carrying its idempotent, one per dart, carrying
-  its arrow, and one more per vertex, carrying its volume class.
-* `TauCeti.zigzagBasisFun`: the vertex, arrow and volume family.
-* `TauCeti.zigzagBasis`: that family, as a basis of the zigzag relation quotient.
+* {forward}`TauCeti.zigzagVolume`: the volume class of a vertex, the common image of its backtracks.
+* {forward}`TauCeti.ZigzagBasisIndex`: one index per vertex, carrying its idempotent, one per dart,
+  carrying its arrow, and one more per vertex, carrying its volume class.
+* {forward}`TauCeti.zigzagBasisFun`: the vertex, arrow and volume family.
+* {forward}`TauCeti.zigzagBasis`: that family, as a basis of the zigzag relation quotient.
 
 ## Main results
 
-* `TauCeti.linearIndependent_zigzagBasisFun` and `TauCeti.span_range_zigzagBasisFun_eq_top`: the
-  family is independent and spans.
-* `TauCeti.linearIndependent_zigzagVolume`: the volume classes are linearly independent.
-* `TauCeti.zigzagBasis_coord_apply`: the basis coordinates of basis vectors are Kronecker deltas.
-* `TauCeti.finrank_nonisolatedZigzagQuotient`: the dimension is `2|V| + 2|E|`.
-* `TauCeti.finrank_nonisolatedZigzagQuotient_of_preconnected`: the same count for a preconnected
-  graph with at least two vertices.
+* {forward}`TauCeti.linearIndependent_zigzagBasisFun` and
+  {forward}`TauCeti.span_range_zigzagBasisFun_eq_top`: the family is independent and spans.
+* {forward}`TauCeti.linearIndependent_zigzagVolume`: the volume classes are linearly independent.
+* {forward}`TauCeti.zigzagBasis_coord_apply`: the basis coordinates of basis vectors are Kronecker
+  deltas.
+* {forward}`TauCeti.finrank_nonisolatedZigzagQuotient`: the dimension is $`2|V| + 2|E|`.
+* {forward}`TauCeti.finrank_nonisolatedZigzagQuotient_of_preconnected`: the same count for a
+  preconnected graph with at least two vertices.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -98,8 +103,8 @@ variable [Finite V]
 
 open scoped Classical in
 /-- The volume class of a vertex of a simple graph: the common image in the zigzag relation
-quotient of all the backtracks based at that vertex, which `TauCeti.zigzagMk_backtrackElem_eq`
-shows is independent of the incident edge chosen. It is the junk value `0` on an isolated vertex,
+quotient of all the backtracks based at that vertex, which {name}`TauCeti.zigzagMk_backtrackElem_eq`
+shows is independent of the incident edge chosen. It is the junk value $`0` on an isolated vertex,
 which carries no backtrack. -/
 noncomputable def zigzagVolume (i : V) : nonisolatedZigzagQuotient k G :=
   if h : ∃ j, G.Adj i j then zigzagMk k G (backtrackElem G k h.choose_spec) else 0
@@ -117,7 +122,7 @@ theorem zigzagMk_backtrackElem_eq_zigzagVolume {i j : V} (h : G.Adj i j) :
     zigzagMk k G (backtrackElem G k h) = zigzagVolume k G i :=
   (zigzagVolume_eq_zigzagMk_backtrackElem k G h).symm
 
-/-- The volume class of an isolated vertex is the junk value `0`: it carries no backtrack. -/
+/-- The volume class of an isolated vertex is the junk value $`0`: it carries no backtrack. -/
 @[simp]
 theorem zigzagVolume_eq_zero_of_isIsolated {i : V} (h : G.IsIsolated i) :
     zigzagVolume k G i = 0 := by
@@ -185,7 +190,8 @@ private noncomputable def shortCoord (x : Quiver.TotalPath (DoubledQuiver G)) :
   else if x.2.2.length = 2 ∧ x.2.1 = x.1 then ofPath (volumePath G ((vertexEquiv G).symm x.1))
   else 0
 
-/-- The coordinate map of the zigzag relations: the `k`-linear extension of `shortCoord`. -/
+/-- The coordinate map of the zigzag relations: the {lean}`k`-linear extension of
+{name}`shortCoord`. -/
 private noncomputable def shortProj :
     pathAlgebra k (DoubledQuiver G) →ₗ[k] pathAlgebra k (DoubledQuiver G) :=
   liftLinear k (shortCoord k G)
@@ -370,7 +376,7 @@ private theorem linearIndependent_ofPath_zigzagBasisPath (hns : ∀ i : V, ∃ j
     (Sum.map_injective.2 ⟨Function.injective_id,
       Sum.map_injective.2 ⟨Function.injective_id, hdart⟩⟩)
 
-/-- **The vertex, arrow and volume classes are independent.** -/
+/-- *The vertex, arrow and volume classes are independent.* -/
 theorem linearIndependent_zigzagBasisFun (hns : ∀ i : V, ∃ j, G.Adj i j) :
     LinearIndependent k (zigzagBasisFun k G) := by
   rw [linearIndependent_iff]
@@ -403,7 +409,7 @@ theorem linearIndependent_zigzagVolume (hns : ∀ i : V, ∃ j, G.Adj i j) :
 
 end
 
-/-- **The vertex, arrow and volume classes span.** -/
+/-- *The vertex, arrow and volume classes span.* -/
 theorem span_range_zigzagBasisFun_eq_top :
     Submodule.span k (Set.range (zigzagBasisFun k G)) = ⊤ := by
   have key : ∀ x : Quiver.TotalPath (DoubledQuiver G),
@@ -446,9 +452,9 @@ theorem span_range_zigzagBasisFun_eq_top :
   rw [eq_top_iff, ← htop]
   exact Submodule.span_le.2 (Set.range_subset_iff.2 fun x => SetLike.mem_coe.2 (key x))
 
-/-- **The basis of a zigzag algebra.** For a finite simple graph with no isolated vertex the vertex
+/-- *The basis of a zigzag algebra.* For a finite simple graph with no isolated vertex the vertex
 idempotents, the oriented edges, and the volume classes are a basis of the zigzag relation
-quotient. The three blocks are represented by paths of length `0`, `1` and `2`; the path grading
+quotient. The three blocks are represented by paths of length $`0`, $`1` and $`2`; the path grading
 itself is not formalised in this repository, so homogeneity is not stated here. -/
 noncomputable def zigzagBasis (hns : ∀ i : V, ∃ j, G.Adj i j) :
     Module.Basis (ZigzagBasisIndex G) k (nonisolatedZigzagQuotient k G) :=
@@ -480,8 +486,8 @@ theorem zigzagVolume_ne_zero [Nontrivial k] {i j : V} (h : G.Adj i j) :
     (length_backtrackPath G h), vertexEquiv_symm_vertex] at hproj
   exact hne hproj
 
-/-- Scalar multiplication of a class `zigzagMk x` is injective when the coordinate map sends `x` to
-a single path. -/
+/-- Scalar multiplication of a class $`\operatorname{zigzagMk}(x)` is injective when the coordinate
+map sends {lean}`x` to a single path. -/
 private theorem zigzagMk_smul_left_injective_of_shortProj_eq_ofPath
     {x : pathAlgebra k (DoubledQuiver G)} {p : Quiver.TotalPath (DoubledQuiver G)}
     (hp : shortProj k G x = ofPath p) :
@@ -515,8 +521,8 @@ theorem zigzagMk_ofArrow_smul_left_injective (d : G.Dart) :
 
 /-! ### The dimension -/
 
-/-- **The dimension of a zigzag algebra.** A finite simple graph with no isolated vertex has
-`dim Z(G) = 2|V| + 2|E|`: two classes at each vertex and two arrows over each edge. -/
+/-- *The dimension of a zigzag algebra.* A finite simple graph with no isolated vertex has
+$`\dim Z(G) = 2|V| + 2|E|`: two classes at each vertex and two arrows over each edge. -/
 theorem finrank_nonisolatedZigzagQuotient [Nontrivial k] [Fintype V] [DecidableRel G.Adj]
     (hns : ∀ i : V, ∃ j, G.Adj i j) :
     Module.finrank k (nonisolatedZigzagQuotient k G)
@@ -525,8 +531,8 @@ theorem finrank_nonisolatedZigzagQuotient [Nontrivial k] [Fintype V] [DecidableR
   simp only [ZigzagBasisIndex, Fintype.card_sum, G.dart_card_eq_twice_card_edges]
   ring
 
-/-- **The dimension of the zigzag algebra of a preconnected graph.** For a preconnected graph with
-at least two vertices, `dim Z(G) = 2|V| + 2|E|`: preconnectedness leaves no isolated vertex. -/
+/-- *The dimension of the zigzag algebra of a preconnected graph.* For a preconnected graph with
+at least two vertices, $`\dim Z(G) = 2|V| + 2|E|`: preconnectedness leaves no isolated vertex. -/
 theorem finrank_nonisolatedZigzagQuotient_of_preconnected [Nontrivial k] [Fintype V] [Nontrivial V]
     [DecidableRel G.Adj] (hconn : G.Preconnected) :
     Module.finrank k (nonisolatedZigzagQuotient k G)

@@ -9,41 +9,47 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.Shift
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Standard
 public import TauCeti.RepresentationTheory.Quiver.Multisegment.ContainCount
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path ranks of raising and lowering operators
 
-For a raising or lowering pair `P = (V, T)` in direction `d`, the path rank
-`P.pathRank a k` is the dimension of the image `T ^ k (Vₐ)`, that is the rank of the component
-`Vₐ → V_{a + k d.step}` of `T ^ k`. Path ranks are invariant under graded isomorphism.
+For a raising or lowering pair $`P = (V, T)` in direction $`d`, the path rank
+{forward}`TauCeti.GradedPair.pathRank` of $`P`, $`a` and $`k` is the dimension of the image
+$`T^k (V_a)`, that is the rank of the component $`V_a \to V_{a + k \operatorname{step}(d)}` of
+$`T^k`. Path ranks are invariant under graded isomorphism.
 
-On the standard pair of a multisegment `m`, the path rank from degree `a` in `k` steps counts the
-occurrences of `m` containing both `a` and `a + k d.step`: for a raising operator the rank of
-`N ^ (j - i) : Vᵢ → Vⱼ` is the number `containCount m i j` of occurrences containing `[i, j]`,
-and for a lowering operator the same holds for `L ^ (j - i) : Vⱼ → Vᵢ`. By the inclusion–exclusion
-formula `TauCeti.Multisegment.count_eq_containCount_sub`, the path ranks of any pair isomorphic
-to a standard pair determine the multiplicity of every interval, so two standard pairs in the
-same direction are isomorphic exactly when their multisegments are equal.
+On the standard pair of a multisegment $`m`, the path rank from degree $`a` in $`k` steps counts the
+occurrences of $`m` containing both $`a` and $`a + k \operatorname{step}(d)`: for a raising operator
+the rank of $`N^{j - i} : V_i \to V_j` is the number
+{forward_lean (ns := TauCeti.Multisegment)}`containCount m i j` of occurrences containing $`[i, j]`,
+and for a lowering operator the same holds for $`L^{j - i} : V_j \to V_i`. By the
+inclusion–exclusion formula {name}`TauCeti.Multisegment.count_eq_containCount_sub`, the path ranks
+of any pair isomorphic to a standard pair determine the multiplicity of every interval, so two
+standard pairs in the same direction are isomorphic exactly when their multisegments are equal.
 
 ## Main definitions
 
-* `TauCeti.GradedPair.pathRank`: the dimension of the image of a grade under a power of the
+* {forward}`TauCeti.GradedPair.pathRank`: the dimension of the image of a grade under a power of the
   operator.
 
 ## Main results
 
-* `TauCeti.GradedPair.Isomorphic.pathRank_eq`: isomorphic pairs have equal path ranks.
-* `TauCeti.Multisegment.pathRank_standardPair`: the path ranks of a standard pair are its
+* {forward}`TauCeti.GradedPair.Isomorphic.pathRank_eq`: isomorphic pairs have equal path ranks.
+* {forward}`TauCeti.Multisegment.pathRank_standardPair`: the path ranks of a standard pair are its
   containment counts.
-* `TauCeti.GradedPair.Isomorphic.count_eq_pathRank_up`,
-  `TauCeti.GradedPair.Isomorphic.count_eq_pathRank_down`: the multiplicity of an interval in `m`
-  as an alternating sum of four path ranks of any pair isomorphic to a standard pair of `m`.
-* `TauCeti.Multisegment.standardPair_isomorphic_standardPair_iff`: standard pairs in the same
-  direction are isomorphic if and only if their multisegments are equal.
+* {forward}`TauCeti.GradedPair.Isomorphic.count_eq_pathRank_up`,
+  {forward}`TauCeti.GradedPair.Isomorphic.count_eq_pathRank_down`: the multiplicity of an interval
+  in $`m` as an alternating sum of four path ranks of any pair isomorphic to a standard pair of
+  $`m`.
+* {forward}`TauCeti.Multisegment.standardPair_isomorphic_standardPair_iff`: standard pairs in the
+  same direction are isomorphic if and only if their multisegments are equal.
 
 ## References
 
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math. Extra
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math. Extra
   Vol. ICM 1998, III, 409–417, §3, formula (2).
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1 and Lemma 3.1.
@@ -59,9 +65,9 @@ namespace GradedPair
 
 variable {S T : GradedCoordSpace} {d : StepDirection}
 
-/-- The path rank of `P` from degree `a` in `k` steps: the dimension of the image of the
-degree-`a` piece under the `k`-th power of the operator, which is the rank of the component of
-`P.operator ^ k` from degree `a` to degree `a + k * d.step`. -/
+/-- The path rank of {lean}`P` from degree {lean}`a` in {lean}`k` steps: the dimension of the image
+of the degree-{lean}`a` piece under the {lean}`k`-th power of the operator, which is the rank of the
+component of {lean}`P.operator ^ k` from degree {lean}`a` to degree {lean}`a + k * d.step`. -/
 noncomputable def pathRank (P : GradedPair S d) (a : ℤ) (k : ℕ) : ℕ :=
   finrank ℂ ((S.grade a).map (P.operator ^ k))
 
@@ -80,7 +86,8 @@ theorem pathRank_le (P : GradedPair S d) (a : ℤ) (k : ℕ) :
     P.pathRank a k ≤ finrank ℂ (S.grade a) :=
   Submodule.finrank_map_le _ _
 
-/-- Shifting the grading by `c` moves the path ranks from degree `a - c` to degree `a`. -/
+/-- Shifting the grading by {lean}`c` moves the path ranks from degree $`a - c` to degree {lean}`a`.
+-/
 @[simp]
 theorem pathRank_shift (P : GradedPair S d) (c a : ℤ) (k : ℕ) :
     (P.shift c).pathRank a k = P.pathRank (a - c) k := by
@@ -121,9 +128,9 @@ namespace Multisegment
 
 variable (m : Multisegment)
 
-/-- The image of the degree-`a` piece of the standard space under the `k`-th power of the
-standard operator is spanned by the standard vectors of degree `b = a + k * d.step` of the
-occurrences containing both `a` and `b`. -/
+/-- The image of the degree-{lean}`a` piece of the standard space under the {lean}`k`-th power of
+the standard operator is spanned by the standard vectors of degree $`b =` {lean}`a + k * d.step` of
+the occurrences containing both {lean}`a` and $`b`. -/
 private theorem map_grade_standardPair_pow (d : StepDirection) (a : ℤ) (k : ℕ) :
     ((standardSpace m).grade a).map ((standardPair m d).operator ^ k) =
       Submodule.span ℂ (Set.range fun i : {i : Fin m.card //
@@ -145,8 +152,8 @@ private theorem map_grade_standardPair_pow (d : StepDirection) (a : ℤ) (k : �
     exact ⟨standardVector m i a, standardVector_mem_grade i.val a,
       standardPair_operator_pow_standardVector d i.property.1 k⟩
 
-/-- The path rank of the standard pair of `m` from degree `a` in `k` steps is the number of
-occurrences of `m` containing both `a` and `a + k * d.step`. -/
+/-- The path rank of the standard pair of {lean}`m` from degree {lean}`a` in {lean}`k` steps is the
+number of occurrences of {lean}`m` containing both {lean}`a` and {lean}`a + k * d.step`. -/
 @[simp]
 theorem pathRank_standardPair (d : StepDirection) (a : ℤ) (k : ℕ) :
     (standardPair m d).pathRank a k = containCount m a (a + k * d.step) := by
@@ -158,14 +165,14 @@ theorem pathRank_standardPair (d : StepDirection) (a : ℤ) (k : ℕ) :
   rw [GradedPair.pathRank_def, map_grade_standardPair_pow, finrank_span_eq_card hli,
     Fintype.card_subtype, card_filter_mem_mem_occurrenceInterval]
 
-/-- The rank of `N ^ k : Vₐ → V_{a + k}` for the standard raising operator of `m` counts the
-occurrences containing `[a, a + k]`. -/
+/-- The rank of $`N^k : V_a \to V_{a + k}` for the standard raising operator of {lean}`m` counts the
+occurrences containing $`[a, a + k]`. -/
 theorem pathRank_standardPair_up (a : ℤ) (k : ℕ) :
     (standardPair m .up).pathRank a k = containCount m a (a + k) := by
   rw [pathRank_standardPair, StepDirection.step_up, mul_one]
 
-/-- The rank of `L ^ k : Vₐ → V_{a - k}` for the standard lowering operator of `m` counts the
-occurrences containing `[a - k, a]`. -/
+/-- The rank of $`L^k : V_a \to V_{a - k}` for the standard lowering operator of {lean}`m` counts
+the occurrences containing $`[a - k, a]`. -/
 theorem pathRank_standardPair_down (a : ℤ) (k : ℕ) :
     (standardPair m .down).pathRank a k = containCount m (a - k) a := by
   rw [pathRank_standardPair, StepDirection.step_down, containCount_comm, mul_neg_one,
@@ -197,9 +204,10 @@ namespace GradedPair
 
 variable {S : GradedCoordSpace} {m : Multisegment}
 
-/-- If a raising pair `P` is isomorphic to the standard pair of `m`, the multiplicity of
-`[i, i + k]` in `m` is `R(i, i + k) - R(i - 1, i + k) - R(i, i + k + 1) + R(i - 1, i + k + 1)`,
-where `R(i, j)` is the rank of the component `Vᵢ → Vⱼ` of `P.operator ^ (j - i)`. -/
+/-- If a raising pair {lean}`P` is isomorphic to the standard pair of {lean}`m`, the multiplicity of
+$`[i, i + k]` in {lean}`m` is
+$`R(i, i + k) - R(i - 1, i + k) - R(i, i + k + 1) + R(i - 1, i + k + 1)`, where $`R(i, j)` is the
+rank of the component $`V_i \to V_j` of {lean}`P.operator` raised to the power $`j - i`. -/
 theorem Isomorphic.count_eq_pathRank_up {P : GradedPair S .up}
     (h : P.Isomorphic (m.standardPair .up)) (i : ℤ) (k : ℕ) :
     (m.count ⟨(i, i + k), by omega⟩ : ℤ) = P.pathRank i k - P.pathRank (i - 1) (k + 1) -
@@ -210,9 +218,10 @@ theorem Isomorphic.count_eq_pathRank_up {P : GradedPair S .up}
   simp only [h.pathRank_eq, Multisegment.pathRank_standardPair_up, h₁, h₂, h₃,
     Multisegment.count_eq_containCount_sub]
 
-/-- If a lowering pair `P` is isomorphic to the standard pair of `m`, the multiplicity of
-`[j - k, j]` in `m` is `R(j - k, j) - R(j - k - 1, j) - R(j - k, j + 1) + R(j - k - 1, j + 1)`,
-where `R(i, j)` is the rank of the component `Vⱼ → Vᵢ` of `P.operator ^ (j - i)`. -/
+/-- If a lowering pair {lean}`P` is isomorphic to the standard pair of {lean}`m`, the multiplicity
+of $`[j - k, j]` in {lean}`m` is
+$`R(j - k, j) - R(j - k - 1, j) - R(j - k, j + 1) + R(j - k - 1, j + 1)`, where $`R(i, j)` is the
+rank of the component $`V_j \to V_i` of {lean}`P.operator` raised to the power $`j - i`. -/
 theorem Isomorphic.count_eq_pathRank_down {P : GradedPair S .down}
     (h : P.Isomorphic (m.standardPair .down)) (j : ℤ) (k : ℕ) :
     (m.count ⟨(j - k, j), by omega⟩ : ℤ) = P.pathRank j k - P.pathRank j (k + 1) -

@@ -13,84 +13,102 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective representation at a vertex of a quiver
 
-For a vertex `i` of a quiver `Q`, the representation `Pᵢ` puts the free `k`-module on the paths
-`i → j` at the vertex `j`, an arrow `e : a ⟶ b` acting by appending `e` to a path. Under the
-identification of representations with left modules over the path algebra it is the left ideal
-`kQ · eᵢ`, whose basis is the paths starting at `i`.
+For a vertex $`i` of a quiver $`Q`, the representation $`P_i` puts the free $`k`-module on the paths
+$`i \to j` at the vertex $`j`, an arrow $`e : a \longrightarrow b` acting by appending $`e` to a
+path. Under the identification of representations with left modules over the path algebra it is the
+left ideal $`kQ \cdot e_i`, whose basis is the paths starting at $`i`.
 
 ## Main definitions
 
-* `TauCeti.indecProjRep k Q i`: the representation `Pᵢ`.
-* `TauCeti.indecProjRepBasis`: the paths `i → j` as a `k`-basis of `(Pᵢ)_j`.
-* `TauCeti.indecProjRepHom`: the morphism `Pᵢ ⟶ M` determined by an element of `M` at `i`.
+* {forward}`TauCeti.indecProjRep` applied to $`k`, $`Q` and $`i`: the representation $`P_i`.
+* {forward}`TauCeti.indecProjRepBasis`: the paths $`i \to j` as a $`k`-basis of $`(P_i)_j`.
+* {forward}`TauCeti.indecProjRepHom`: the morphism $`P_i \longrightarrow M` determined by an element
+  of $`M` at $`i`.
 
 ## Main results
 
-* `TauCeti.indecProjRepHomEquiv`: `Pᵢ` **represents evaluation at `i`**, by the `k`-linear
-  isomorphism `(Pᵢ ⟶ M) ≃ₗ[k] Mᵢ` sending a morphism to the image of the trivial path. This is the
-  universal property from which everything else here follows.
-* `TauCeti.projective_indecProjRep`: `Pᵢ` is a projective object of `TauCeti.QuiverRep k Q`.
-* `TauCeti.dimVector_indecProjRep`: the dimension vector of `Pᵢ` counts the paths out of `i`, and
-  `TauCeti.not_isZero_indecProjRep`: `Pᵢ` is nonzero.
-* `TauCeti.finrank_hom_indecProjRep_indecProjRep`: `dim Hom(Pᵢ, Pⱼ)` is the number of paths
-  `j → i`, the path-counting form of the Cartan matrix of a path algebra. Its acyclic consequence,
-  that `Pᵢ` is then a brick, is in
-  `TauCeti.RepresentationTheory.Quiver.Representation.Projective.Acyclic`.
-* `TauCeti.isSplitEpi_of_app_eq_indecProjRepBasis_nil`: `Pᵢ` is **generated** by the basis vector
-  of the trivial path, so a morphism into `Pᵢ` hitting that vector is a split epimorphism, and
-  `TauCeti.eq_id_of_app_indecProjRepBasis_nil_eq_self`: an endomorphism of `Pᵢ` fixing it is the
-  identity. `TauCeti.exists_eq_smul_indecProjRepBasis_nil`: when the trivial path is the only path
-  `i → i`, the vertex space `(Pᵢ)ᵢ` is the line that vector spans. These are the `Pᵢ`-side
-  ingredients of the projective cover `Pᵢ ↠ Sᵢ` in
-  `TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover`.
+* {forward}`TauCeti.indecProjRepHomEquiv`: $`P_i` *represents evaluation at $`i`*, by the
+  $`k`-linear isomorphism $`(P_i \longrightarrow M) \simeq_{k} M_i` sending a morphism to the image
+  of the trivial path. This is the universal property from which everything else here follows.
+* {forward}`TauCeti.projective_indecProjRep`: $`P_i` is a projective object of
+  {name}`TauCeti.QuiverRep` of $`k` and $`Q`.
+* {forward}`TauCeti.dimVector_indecProjRep`: the dimension vector of $`P_i` counts the paths out of
+  $`i`, and {forward}`TauCeti.not_isZero_indecProjRep`: $`P_i` is nonzero.
+* {forward}`TauCeti.finrank_hom_indecProjRep_indecProjRep`: $`\dim \operatorname{Hom}(P_i, P_j)` is
+  the number of paths $`j \to i`, the path-counting form of the Cartan matrix of a path algebra. Its
+  acyclic consequence, that $`P_i` is then a brick, is in
+  {module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Acyclic`.
+* {forward}`TauCeti.isSplitEpi_of_app_eq_indecProjRepBasis_nil`: $`P_i` is *generated* by the basis
+  vector of the trivial path, so a morphism into $`P_i` hitting that vector is a split epimorphism,
+  and {forward}`TauCeti.eq_id_of_app_indecProjRepBasis_nil_eq_self`: an endomorphism of $`P_i`
+  fixing it is the identity. {forward}`TauCeti.exists_eq_smul_indecProjRepBasis_nil`: when the
+  trivial path is the only path $`i \to i`, the vertex space $`(P_i)_i` is the line that vector
+  spans. These are the $`P_i`-side ingredients of the projective cover $`P_i \twoheadrightarrow S_i`
+  in {module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover`.
 
 ## Implementation notes
 
-Indecomposability, which the name `indecProjRep` records, is *not* proved here; over an acyclic
-quiver it is proved in `TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable`. What is
-proved here is projectivity, and the universal property that makes `Pᵢ` the representable functor at
-`i`; both are independent of any finiteness assumption on `Q`, so no such assumption is made.
+Indecomposability, which the name {forward (full := TauCeti.indecProjRep)}`indecProjRep` records, is
+_not_ proved here; over an acyclic quiver it is proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable`. What is proved
+here is projectivity, and the universal property that makes $`P_i` the representable functor at
+$`i`; both are independent of any finiteness assumption on $`Q`, so no such assumption is made.
 
-`Pᵢ` is built by `CategoryTheory.Paths.lift`: a representation of `Q` is a functor out of the free
-category on `Q`, so a module at each vertex and a map along each arrow suffice, and Mathlib
-supplies functoriality along path concatenation. No definition here exposes its body. Downstream
-names an element of `(Pᵢ)_j` through the basis `indecProjRepBasis`, indexed by the paths `i → j`,
+$`P_i` is built by {name}`CategoryTheory.Paths.lift`: a representation of $`Q` is a functor out of
+the free category on $`Q`, so a module at each vertex and a map along each arrow suffice, and
+Mathlib supplies functoriality along path concatenation. No definition here exposes its body.
+Downstream names an element of $`(P_i)_j` through the basis
+{forward (full := TauCeti.indecProjRepBasis)}`indecProjRepBasis`, indexed by the paths $`i \to j`,
 and every public lemma — on the action of a path, on the morphism attached to an element of the
 target, on the universal property — is stated on those basis vectors; anyone who wants the
-underlying free module has the explicit transport `(indecProjRepBasis k i j).repr`. The lemmas that
-name finitely supported functions directly are private to this file.
+underlying free module has the explicit transport {name}`Module.Basis.repr` of
+{forward (full := TauCeti.indecProjRepBasis)}`indecProjRepBasis` at $`k`, $`i`, $`j`. The lemmas
+that name finitely supported functions directly are private to this file.
 
-Read as a functor composite, `Pᵢ` is the free-module image of the covariant representable at `i`,
-`CategoryTheory.coyoneda.obj (Opposite.op i) ⋙ ModuleCat.free k`. That composite is *not* what is
-written below, for a universe reason: `ModuleCat.free` exists only as `Type u ⥤ ModuleCat.{u} k` for
-`k : Type u`, so composing it with the representable `Paths Q ⥤ Type (max v w)` forces
-`max v w = u`, collapsing the vertex and arrow universes into the universe of the field, and
-interposing `CategoryTheory.uliftFunctor` only weakens that to `max v w ≤ u` while re-indexing the
-basis by `ULift (Quiver.Path i j)`. The `Finsupp` API underlying that composite is reused directly
-instead, at the level where it is universe-polymorphic: `ModuleCat.free` acts by
-`Finsupp.lmapDomain`, which is the map below, and its adjunction bijection is the `Finsupp.sum` map
-`Finsupp.linearCombination` used for `indecProjRepHom`.
+Read as a functor composite, $`P_i` is the free-module image of the covariant representable at $`i`:
+{name}`CategoryTheory.coyoneda` at {name}`Opposite.op` of $`i`, composed with
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Adjunctions")}`ModuleCat.free`
+at $`k`. That composite is _not_ what is written below, for a universe reason:
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Adjunctions")}`ModuleCat.free`
+exists only as
+$`\mathrm{Type}_u \to \operatorname{ModuleCat}_u(k)` for $`k : \mathrm{Type}_u`, so composing it
+with the representable $`\operatorname{Paths}(Q) \to \mathrm{Type}_{\max(v, w)}` forces
+$`\max(v, w) = u`, collapsing the vertex and arrow universes into the universe of the field, and
+interposing {name}`CategoryTheory.uliftFunctor` only weakens that to $`\max v w \le u` while
+re-indexing the basis by {name}`ULift` of {name}`Quiver.Path` from $`i` to $`j`. The {name}`Finsupp`
+API underlying that composite is reused directly instead, at the level where it is
+universe-polymorphic:
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Adjunctions")}`ModuleCat.free`
+acts by {name}`Finsupp.lmapDomain`, which is the map below,
+and its adjunction bijection is the {name}`Finsupp.sum` map {name}`Finsupp.linearCombination` used
+for {forward (full := TauCeti.indecProjRepHom)}`indecProjRepHom`.
 
-A vertex `i : Q` is used below as an object of the free category `CategoryTheory.Paths Q`, which is
-`Q` itself only by unfolding a semireducible definition. Goals about the action of a path are
-therefore not type-correct at `instances` transparency, where `rw` and `simp` build their motives;
-the one proof that has to reach the underlying statement about finitely supported functions does so
-by `change`, and says so in a comment.
+A vertex $`i : Q` is used below as an object of the free category
+{forward_lean}`CategoryTheory.Paths Q`, which is $`Q` itself only by unfolding a semireducible
+definition. Goals about the action of a path are therefore not type-correct at
+{name}`Lean.Meta.TransparencyMode.instances` transparency, where {tactic}`rw` and {tactic}`simp`
+build their motives; the one proof that has to reach the underlying statement about finitely
+supported functions does so by {tactic}`change`, and says so in a comment.
 
-The vector space `(Pᵢ)_j` lives in the universe of `Quiver.Path i j →₀ k`, which is larger than
-the universe of `k` unless the vertex and arrow types are small. The vertex simple `Sᵢ` of
-`TauCeti.RepresentationTheory.Quiver.Representation.Simple` is built on `k` itself, so the two
-objects sit in a common category only when those universes agree, and the surjection
-`Pᵢ ↠ Sᵢ` is therefore not stated here, but in
-`TauCeti.RepresentationTheory.Quiver.Representation.Comparison`, where those universes are aligned.
+The vector space $`(P_i)_j` lives in the universe of finitely supported functions ({name}`Finsupp`)
+from {name}`Quiver.Path` from $`i` to $`j` into $`k`, which is larger than the universe of $`k`
+unless the vertex and arrow types are small. The vertex simple $`S_i` of
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Simple` is built on $`k`
+itself, so the two objects sit in a common category only when those universes agree, and the
+surjection $`P_i \twoheadrightarrow S_i` is therefore not stated here, but in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Comparison`, where those
+universes are aligned.
 
 ## References
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. III.
 -/
 
@@ -104,9 +122,10 @@ universe u v w
 
 variable (k : Type u) (Q : Type v) [Field k] [Quiver.{w} Q]
 
-/-- **The projective representation at a vertex** `Pᵢ`: the free `k`-module on the paths `i → j`
-at the vertex `j`, an arrow acting by appending itself to a path. Under the identification of
-representations with left modules over the path algebra this is the left ideal `kQ · eᵢ`. -/
+/-- *The projective representation at a vertex* $`P_i`: the free {lean}`k`-module on the paths
+$`i \to j` at the vertex $`j`, an arrow acting by appending itself to a path. Under the
+identification of representations with left modules over the path algebra this is the left ideal
+$`kQ \cdot e_i`. -/
 noncomputable def indecProjRep (i : Q) : QuiverRep k Q :=
   Paths.lift
     { obj := fun j ↦ ModuleCat.of k (Quiver.Path i j →₀ k)
@@ -115,15 +134,16 @@ noncomputable def indecProjRep (i : Q) : QuiverRep k Q :=
 
 variable {k Q}
 
-/-- An arrow acts on `Pᵢ` by appending it to a path. Private: its statement names the underlying
-finitely supported functions, which the public API hides behind `indecProjRepBasis`. -/
+/-- An arrow acts on $`P_i` by appending it to a path. Private: its statement names the underlying
+finitely supported functions, which the public API hides behind {forward}`indecProjRepBasis`. -/
 private theorem indecProjRep_map_toPath (i : Q) {a b : Q} (e : a ⟶ b) :
     (indecProjRep k Q i).map e.toPath
       = ModuleCat.ofHom (Finsupp.lmapDomain k k fun p : Quiver.Path i a ↦ p.cons e) :=
   Paths.lift_toPath _ e
 
-/-- A path carries the basis element of `q : Quiver.Path i a` in `(Pᵢ)_a` to the basis element of
-the concatenation `q.comp p`. Private: `indecProjRep_map_basis` is its public form. -/
+/-- A path carries the basis element of {lean}`q : Quiver.Path i a` in $`(P_i)_a` to the basis
+element of the concatenation {lean}`q.comp p`. Private: {forward}`indecProjRep_map_basis` is its
+public form. -/
 private theorem indecProjRep_map_single (i : Q) {a b : Q} (p : Quiver.Path a b)
     (q : Quiver.Path i a) (c : k) :
     (indecProjRep k Q i).map p (Finsupp.single q c) = Finsupp.single (q.comp p) c := by
@@ -147,8 +167,9 @@ private theorem indecProjRep_map_single (i : Q) {a b : Q} (p : Quiver.Path a b)
     rw [ih, indecProjRep_map_toPath]
     exact Finsupp.mapDomain_single
 
-/-- A path acts on `Pᵢ` by concatenation on the right. Private: it is the `Finsupp.lmapDomain`
-form of `indecProjRep_map_basis`, used below to get at `Finsupp.lmapDomain_linearCombination`. -/
+/-- A path acts on $`P_i` by concatenation on the right. Private: it is the
+{name}`Finsupp.lmapDomain` form of {forward}`indecProjRep_map_basis`, used below to get at
+{name}`Finsupp.lmapDomain_linearCombination`. -/
 private theorem indecProjRep_map (i : Q) {a b : Q} (p : Quiver.Path a b) :
     (indecProjRep k Q i).map p
       = ModuleCat.ofHom (Finsupp.lmapDomain k k fun q : Quiver.Path i a ↦ q.comp p) := by
@@ -162,15 +183,15 @@ private theorem indecProjRep_map (i : Q) {a b : Q} (p : Quiver.Path a b) :
   rw [Finsupp.mapDomain_single, indecProjRep_map_single]
 
 variable (k) in
-/-- The paths `i → j` are a `k`-basis of the vector space that `Pᵢ` puts at `j`. This is the handle
-on `(Pᵢ)_j`: the construction of `Pᵢ` is opaque, and the lemmas below name the elements of `(Pᵢ)_j`
-through this basis. -/
+/-- The paths $`i \to j` are a {lean}`k`-basis of the vector space that $`P_i` puts at {lean}`j`.
+This is the handle on $`(P_i)_j`: the construction of $`P_i` is opaque, and the lemmas below name
+the elements of $`(P_i)_j` through this basis. -/
 noncomputable def indecProjRepBasis (i j : Q) :
     Module.Basis (Quiver.Path i j) k ((indecProjRep k Q i).obj j) :=
   Finsupp.basisSingleOne
 
-/-- **A path acts on `Pᵢ` by concatenation**: it carries the basis vector of a path `q : i → a` to
-the basis vector of the concatenation `q.comp p`. -/
+/-- *A path acts on $`P_i` by concatenation*: it carries the basis vector of a path $`q : i \to a`
+to the basis vector of the concatenation {lean}`q.comp p`. -/
 @[simp]
 theorem indecProjRep_map_basis (i : Q) {a b : Q} (p : Quiver.Path a b) (q : Quiver.Path i a) :
     (indecProjRep k Q i).map p (indecProjRepBasis k i a q) = indecProjRepBasis k i b (q.comp p) :=
@@ -180,8 +201,9 @@ instance finiteDimensional_indecProjRep_obj (i j : Q) [Finite (Quiver.Path i j)]
     FiniteDimensional k ((indecProjRep k Q i).obj j) :=
   Module.Finite.of_basis (indecProjRepBasis k i j)
 
-/-- The dimension vector of `Pᵢ` counts, at each vertex, the paths from `i` to it. With infinitely
-many paths `i → j` both sides are `0`, by the conventions for `Module.finrank` and `Nat.card`. -/
+/-- The dimension vector of $`P_i` counts, at each vertex, the paths from {lean}`i` to it. With
+infinitely many paths $`i \to j` both sides are $`0`, by the conventions for {name}`Module.finrank`
+and {name}`Nat.card`. -/
 theorem dimVector_indecProjRep (i j : Q) :
     dimVector (indecProjRep k Q i) j = Nat.card (Quiver.Path i j) := by
   rw [dimVector_apply, Paths.of_obj, Module.finrank_eq_nat_card_basis (indecProjRepBasis k i j)]
@@ -193,8 +215,9 @@ theorem dimVector_indecProjRep (i j : Q) :
 -- automatically in dependent component types. The explicit `(Paths.of Q).obj` annotations and
 -- `change` steps below expose that canonical object identification without adding a parallel API.
 
-/-- The morphism `Pᵢ ⟶ M` determined by an element `x` of `M` at the vertex `i`: it sends the basis
-element of a path `p : i → j` to the image of `x` under the action of `p`. -/
+/-- The morphism $`P_i \longrightarrow M` determined by an element {lean}`x` of {lean}`M` at the
+vertex {lean}`i`: it sends the basis element of a path $`p : i \to j` to the image of {lean}`x`
+under the action of $`p`. -/
 noncomputable def indecProjRepHom (i : Q) (M : QuiverRep k Q) (x : M.obj ((Paths.of Q).obj i)) :
     indecProjRep k Q i ⟶ M where
   app j := ModuleCat.ofHom (Finsupp.linearCombination k fun p : Quiver.Path i j ↦ M.map p x)
@@ -207,8 +230,8 @@ noncomputable def indecProjRepHom (i : Q) (M : QuiverRep k Q) (x : M.obj ((Paths
       (v := fun q : Quiver.Path i a ↦ M.map q x) (v' := fun r : Quiver.Path i b ↦ M.map r x)
       (fun q : Quiver.Path i a ↦ q.comp p) (M.map p).hom hcomp)
 
-/-- The morphism attached to `x : Mᵢ` sends the basis vector of a path `p` to the action of `p`
-on `x`. -/
+/-- The morphism attached to $`x : M_i` sends the basis vector of a path {lean}`p` to the action of
+{lean}`p` on {lean}`x`. -/
 @[simp]
 theorem indecProjRepHom_app_basis (i : Q) (M : QuiverRep k Q)
     (x : M.obj ((Paths.of Q).obj i)) (j : Q) (p : Quiver.Path i j) :
@@ -222,14 +245,15 @@ theorem indecProjRepHom_app_basis (i : Q) (M : QuiverRep k Q)
 -- the definitional identification of the vertex `i` with `(Paths.of Q).obj i`; tagging the theorem
 -- is therefore a simp-normal-form violation (`simpNF`). It remains named because it is one half of
 -- the universal property below.
-/-- The morphism attached to `x : Mᵢ` sends the basis vector of the trivial path back to `x`. -/
+/-- The morphism attached to $`x : M_i` sends the basis vector of the trivial path back to
+{lean}`x`. -/
 theorem indecProjRepHom_app_nil (i : Q) (M : QuiverRep k Q) (x : M.obj ((Paths.of Q).obj i)) :
     (indecProjRepHom i M x).app ((Paths.of Q).obj i)
       (indecProjRepBasis k i i Quiver.Path.nil) = x :=
   (indecProjRepHom_app_basis i M x i .nil).trans (by simp)
 
-/-- A morphism out of `Pᵢ` is determined by the image of the basis vector of the trivial path
-at `i`. -/
+/-- A morphism out of $`P_i` is determined by the image of the basis vector of the trivial path
+at {lean}`i`. -/
 @[simp]
 theorem indecProjRepHom_app_nil_self {i : Q} {M : QuiverRep k Q} (f : indecProjRep k Q i ⟶ M) :
     indecProjRepHom i M (f.app i (indecProjRepBasis k i i Quiver.Path.nil)) = f := by
@@ -248,9 +272,9 @@ theorem indecProjRepHom_app_nil_self {i : Q} {M : QuiverRep k Q} (f : indecProjR
     f.app ((Paths.of Q).obj j) (indecProjRepBasis k i j p)
   exact (indecProjRepHom_app_basis i M _ j p).trans h.symm
 
-/-- **`Pᵢ` represents evaluation at `i`.** A morphism out of `Pᵢ` is determined by, and can be
-prescribed by, the image of the basis vector of the trivial path at `i`; the bijection is
-`k`-linear. -/
+/-- *$`P_i` represents evaluation at {lean}`i`.* A morphism out of $`P_i` is determined by, and can
+be prescribed by, the image of the basis vector of the trivial path at {lean}`i`; the bijection is
+{lean}`k`-linear. -/
 noncomputable def indecProjRepHomEquiv (i : Q) (M : QuiverRep k Q) :
     (indecProjRep k Q i ⟶ M) ≃ₗ[k] M.obj i where
   toFun f := f.app ((Paths.of Q).obj i) (indecProjRepBasis k i i Quiver.Path.nil)
@@ -260,8 +284,8 @@ noncomputable def indecProjRepHomEquiv (i : Q) (M : QuiverRep k Q) :
   left_inv f := indecProjRepHom_app_nil_self f
   right_inv x := indecProjRepHom_app_nil i M x
 
-/-- The basis vector of the trivial path is the element of `Pᵢ` at `i` that the universal property
-picks out. -/
+/-- The basis vector of the trivial path is the element of $`P_i` at {lean}`i` that the universal
+property picks out. -/
 @[simp]
 theorem indecProjRepHomEquiv_apply (i : Q) (M : QuiverRep k Q) (f : indecProjRep k Q i ⟶ M) :
     indecProjRepHomEquiv i M f =
@@ -275,8 +299,8 @@ theorem indecProjRepHomEquiv_symm_apply (i : Q) (M : QuiverRep k Q)
 
 -- Not `@[simp]`: `simp` already proves this from `indecProjRepHomEquiv_apply` and
 -- `CategoryTheory.NatTrans.comp_app`, so tagging it is a `simpNF` violation.
-/-- The universal property is natural in the target: postcomposition with `g` corresponds to
-applying `g` at `i`. -/
+/-- The universal property is natural in the target: postcomposition with {lean}`g` corresponds to
+applying {lean}`g` at {lean}`i`. -/
 theorem indecProjRepHomEquiv_comp (i : Q) {M N : QuiverRep k Q} (f : indecProjRep k Q i ⟶ M)
     (g : M ⟶ N) :
     indecProjRepHomEquiv i N (f ≫ g) =
@@ -286,11 +310,13 @@ theorem indecProjRepHomEquiv_comp (i : Q) {M N : QuiverRep k Q} (f : indecProjRe
 /-! ### Generation by the basis vector of the trivial path -/
 
 variable (k) in
-/-- **`(Pᵢ)ᵢ` is a line when the trivial path is the only path `i → i`**: it is then spanned by
-the basis vector of that path. This is the hypothesis on `Q` that makes `Pᵢ ↠ Sᵢ` a projective
-cover in `TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover`, and it fails for
-the one-loop quiver, where `(Pᵢ)ᵢ` is `k[X]`. Only closed paths at `i` matter, so an acyclic `Q`
-supplies the hypothesis as `hQ.eq_nil`. -/
+/-- *$`(P_i)_i` is a line when the trivial path is the only path $`i \to i`*: it is then spanned by
+the basis vector of that path. This is the hypothesis on {lean}`Q` that makes
+$`P_i \twoheadrightarrow S_i` a projective cover in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.Projective.Cover`, and it fails
+for the one-loop quiver, where $`(P_i)_i` is $`k[X]`. Only closed paths at {lean}`i` matter, so an
+acyclic {lean}`Q` supplies the hypothesis as the acyclicity hypothesis applied to closed paths at
+$`i`. -/
 theorem exists_eq_smul_indecProjRepBasis_nil (i : Q)
     (h : ∀ p : Quiver.Path i i, p = Quiver.Path.nil) (v : (indecProjRep k Q i).obj i) :
     ∃ c : k, v = c • indecProjRepBasis k i i Quiver.Path.nil := by
@@ -306,10 +332,10 @@ theorem exists_eq_smul_indecProjRepBasis_nil (i : Q)
   exact ⟨c, hc.symm⟩
 
 variable (k) in
-/-- **An endomorphism of `Pᵢ` fixing the basis vector of the trivial path is the identity.** A
-morphism out of `Pᵢ` is determined by the image of that basis vector
-(`TauCeti.indecProjRepHom_app_nil_self`), and the identity is the morphism attached to the basis
-vector itself. -/
+/-- *An endomorphism of $`P_i` fixing the basis vector of the trivial path is the identity.* A
+morphism out of $`P_i` is determined by the image of that basis vector
+({name}`TauCeti.indecProjRepHom_app_nil_self`), and the identity is the morphism attached to the
+basis vector itself. -/
 theorem eq_id_of_app_indecProjRepBasis_nil_eq_self {i : Q}
     (f : indecProjRep k Q i ⟶ indecProjRep k Q i)
     (hf : f.app ((Paths.of Q).obj i) (indecProjRepBasis k i i Quiver.Path.nil)
@@ -323,10 +349,11 @@ theorem eq_id_of_app_indecProjRepBasis_nil_eq_self {i : Q}
     _ = 𝟙 (indecProjRep k Q i) := indecProjRepHom_app_nil_self (𝟙 (indecProjRep k Q i))
 
 variable (k) in
-/-- **`Pᵢ` is generated by the basis vector of the trivial path**: a morphism into `Pᵢ` whose
-image at `i` contains that basis vector is a *split* epimorphism. The splitting is the morphism
-that the universal property of `Pᵢ` attaches to a preimage, and the composite is the identity by
-`TauCeti.eq_id_of_app_indecProjRepBasis_nil_eq_self`. No hypothesis on the quiver is needed. -/
+/-- *$`P_i` is generated by the basis vector of the trivial path*: a morphism into $`P_i` whose
+image at {lean}`i` contains that basis vector is a _split_ epimorphism. The splitting is the
+morphism that the universal property of $`P_i` attaches to a preimage, and the composite is the
+identity by {name}`TauCeti.eq_id_of_app_indecProjRepBasis_nil_eq_self`. No hypothesis on the quiver
+is needed. -/
 theorem isSplitEpi_of_app_eq_indecProjRepBasis_nil {i : Q} {X : QuiverRep k Q}
     (g : X ⟶ indecProjRep k Q i) {x : X.obj ((Paths.of Q).obj i)}
     (hx : g.app ((Paths.of Q).obj i) x = indecProjRepBasis k i i Quiver.Path.nil) :
@@ -335,9 +362,9 @@ theorem isSplitEpi_of_app_eq_indecProjRepBasis_nil {i : Q} {X : QuiverRep k Q}
   rw [← indecProjRepHomEquiv_apply, indecProjRepHomEquiv_comp, indecProjRepHomEquiv_apply,
     indecProjRepHom_app_nil, hx]
 
-/-- **The representations `Pᵢ` are projective.** A morphism out of `Pᵢ` lifts along any
-epimorphism, because it is determined by a single element of the target at `i` and an epimorphism
-of representations is surjective there. -/
+/-- *The representations $`P_i` are projective.* A morphism out of $`P_i` lifts along any
+epimorphism, because it is determined by a single element of the target at {lean}`i` and an
+epimorphism of representations is surjective there. -/
 instance projective_indecProjRep (i : Q) : Projective (indecProjRep k Q i) where
   factors {E X} f e he := by
     obtain ⟨y, hy⟩ :=
@@ -349,21 +376,21 @@ instance projective_indecProjRep (i : Q) : Projective (indecProjRep k Q i) where
       indecProjRepHomEquiv i X f
     rw [LinearEquiv.apply_symm_apply, hy]
 
-/-- Morphisms out of `Pᵢ` are as many as the elements of the target at `i`: the dimension of
-`Hom(Pᵢ, M)` is the `i`-th entry of the dimension vector of `M`. -/
+/-- Morphisms out of $`P_i` are as many as the elements of the target at {lean}`i`: the dimension of
+$`\operatorname{Hom}(P_i, M)` is the {lean}`i`-th entry of the dimension vector of {lean}`M`. -/
 theorem finrank_hom_indecProjRep (i : Q) (M : QuiverRep k Q) :
     Module.finrank k (indecProjRep k Q i ⟶ M) = dimVector M i := by
   rw [dimVector_apply]
   exact (indecProjRepHomEquiv i M).finrank_eq
 
-/-- **The path-counting form of the Cartan matrix of a path algebra**: the dimension of
-`Hom(Pᵢ, Pⱼ)` is the number of paths `j → i`. -/
+/-- *The path-counting form of the Cartan matrix of a path algebra*: the dimension of
+$`\operatorname{Hom}(P_i, P_j)` is the number of paths $`j \to i`. -/
 theorem finrank_hom_indecProjRep_indecProjRep (i j : Q) :
     Module.finrank k (indecProjRep k Q i ⟶ indecProjRep k Q j) = Nat.card (Quiver.Path j i) := by
   rw [finrank_hom_indecProjRep, dimVector_indecProjRep]
 
-/-- The representation `Pᵢ` is nonzero: the basis vector of the trivial path at `i` is a nonzero
-element of `(Pᵢ)_i`. -/
+/-- The representation $`P_i` is nonzero: the basis vector of the trivial path at {lean}`i` is a
+nonzero element of $`(P_i)_i`. -/
 theorem not_isZero_indecProjRep (i : Q) : ¬ IsZero (indecProjRep k Q i) := by
   intro h
   let := ModuleCat.subsingleton_of_isZero (h.obj i)

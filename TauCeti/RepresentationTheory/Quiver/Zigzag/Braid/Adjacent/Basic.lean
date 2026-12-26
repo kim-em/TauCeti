@@ -8,19 +8,21 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Corner
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Adjacent
 
+set_option doc.verso true
+
 /-!
 # The middle tensor factor at adjacent zigzag vertices
 
-At adjacent vertices `i` and `j`, multiplication identifies the balanced product
-`e_i Z ⊗[Z] Z e_j` with the corner `e_i Z e_j`. The corner has one basis vector,
-the arrow from `j` to `i`, so its arrow coordinate identifies the balanced product
+At adjacent vertices $`i` and $`j`, multiplication identifies the balanced product
+$`e_i Z \otimes_{Z} Z e_j` with the corner $`e_i Z e_j`. The corner has one basis vector,
+the arrow from $`j` to $`i`, so its arrow coordinate identifies the balanced product
 with the ground ring. The pure-tensor formula records the order of multiplication
 in Tau Ceti's later-factor-first path convention.
 
 This is the middle factor in the product of adjacent vertex bimodules
-`(Z e_i ⊗[k] e_i Z) ⊗[Z] (Z e_j ⊗[k] e_j Z)`.
+$`(Z e_i \otimes_{k} e_i Z) \otimes_{Z} (Z e_j \otimes_{k} e_j Z)`.
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
 -/
 
 public section

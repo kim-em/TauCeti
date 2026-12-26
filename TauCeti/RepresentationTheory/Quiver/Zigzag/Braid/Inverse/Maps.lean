@@ -9,11 +9,13 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.SelfTensor
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Unit
 public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Shift
 
+set_option doc.verso true
+
 /-!
 # Shifted self-tensor maps for graded inverse braid complexes
 
 The diagonal corner has a vertex and a volume summand. After internal shift by −2,
-these give Ui{−2} ⊞ Ui in either tensor order. Evaluation on the vertex insertion and
+these give Ui\{−2\} ⊞ Ui in either tensor order. Evaluation on the vertex insertion and
 coevaluation followed by the volume projection give identity blocks. These maps are
 the graded input to cancellation of the actual three-term inverse products. The proofs
 use a cyclic generator of Ui, balanced tensor composition and the diagonal corner
@@ -81,7 +83,7 @@ private theorem shiftTwoMinusTwoIso_hom (i : V) :
     (shiftTwoMinusTwoIso k G i).hom.hom = LinearMap.id := by
   simp [shiftTwoMinusTwoIso]
 
-/-- The internally shifted right self-tensor decomposes as Ui{−2} ⊞ Ui. -/
+/-- The internally shifted right self-tensor decomposes as Ui\{−2\} ⊞ Ui. -/
 def zigzagBraidSelfTensorShiftRightIso (i : V) :
     GradedModuleCat.bimoduleTensorObj Γ Γ Γ (U i) ((U i).shiftObj (-2)) ≅
       (U i).shiftObj (-2) ⊞ U i := by
@@ -363,7 +365,7 @@ private theorem tensorShiftSecond_inv_tmul (i : V) (m n : U i) :
   simp only [Iso.app_hom, GradedModuleCat.hom_shiftFunctorZeroIso_hom_app,
     GradedModuleCat.hom_id, LinearMap.id_apply]
 
-/-- The shifted degree-zero insertion into Ui tensor_Z Ui{−2}. -/
+/-- The shifted degree-zero insertion into Ui tensor\_Z Ui\{−2\}. -/
 def zigzagBraidSelfTensorShiftRightInl (i : V) :
     (U i).shiftObj (-2) ⟶ GradedModuleCat.bimoduleTensorObj Γ Γ Γ (U i) ((U i).shiftObj (-2)) :=
   (GradedModuleCat.shiftFunctor (𝒜 := (zigzagEnvelopingGrading k G).piece) (-2)).map
@@ -453,7 +455,7 @@ private theorem tensorShiftFirst_hom_tmul (i : V) (m n : U i) :
     GradedModuleCat.hom_id, LinearMap.id_apply]
   exact GradedModuleCat.bimoduleTensorShiftIso_hom_tmul Γ Γ Γ (U i) (U i) (-2) 0 m n
 
-/-- The internally shifted left self-tensor decomposes as Ui{−2} ⊞ Ui. -/
+/-- The internally shifted left self-tensor decomposes as Ui\{−2\} ⊞ Ui. -/
 def zigzagBraidSelfTensorShiftLeftIso (i : V) :
     GradedModuleCat.bimoduleTensorObj Γ Γ Γ ((U i).shiftObj (-2)) (U i) ≅
       (U i).shiftObj (-2) ⊞ U i := by
@@ -602,7 +604,7 @@ private theorem tensorShiftFirst_inv_tmul (i : V) (m n : U i) :
   simp only [Iso.app_hom, GradedModuleCat.hom_shiftFunctorZeroIso_hom_app,
     GradedModuleCat.hom_id, LinearMap.id_apply]
 
-/-- The shifted degree-zero insertion into Ui{−2} tensor_Z Ui. -/
+/-- The shifted degree-zero insertion into Ui\{−2\} tensor\_Z Ui. -/
 def zigzagBraidSelfTensorShiftLeftInl (i : V) :
     (U i).shiftObj (-2) ⟶ GradedModuleCat.bimoduleTensorObj Γ Γ Γ ((U i).shiftObj (-2)) (U i) :=
   (GradedModuleCat.shiftFunctor (-2)).map (zigzagBraidSelfTensorInl k G i) ≫

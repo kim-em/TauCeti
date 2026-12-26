@@ -9,15 +9,17 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Basic
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedSimple
 
+set_option doc.verso true
+
 /-!
 # Graded Yoneda classes of arrows in a path algebra
 
-The first-arrow resolution sends the projection onto the summand for an arrow `i ⟶ j`,
-followed by the shifted vertex quotient, to an extension from `Sᵢ` to `Sⱼ{1}`, where `Sᵢ`
-is the vertex head (simple over a field). This class is nonzero over a nontrivial coefficient
-ring. The product for consecutive arrows vanishes because the source vertex head has
-projective dimension at most one. Graded composition shifts the class of the second arrow by
-one.
+The first-arrow resolution sends the projection onto the summand for an arrow
+$`i \longrightarrow j`, followed by the shifted vertex quotient, to an extension from $`S_i` to
+$`S_j\{1\}`, where $`S_i` is the vertex head (simple over a field). This class is nonzero over a
+nontrivial coefficient ring. The product for consecutive arrows vanishes because the source vertex
+head has projective dimension at most one. Graded composition shifts the class of the second arrow
+by one.
 -/
 
 public noncomputable section
@@ -82,7 +84,7 @@ theorem d_comp_gradedVertexResolutionFirst_comp_arrowSummandProjection {i j : Q}
 variable [HasExt.{t} (GradedModuleCat.{max u v w} (integerGrade k Q))]
 
 /-- The degree-one class extracted from the first-arrow resolution by projecting onto
-the shifted summand corresponding to `a` and then taking its head. -/
+the shifted summand corresponding to {lean}`a` and then taking its head. -/
 def gradedArrowExtClass {i j : Q} [Finite ((l : Q) × (i ⟶ l))] (a : i ⟶ j) :
     Ext.{t} (gradedVertexSimple k Q i) ((gradedVertexSimple k Q j).shiftObj 1) 1 :=
   (gradedVertexSimpleProjectiveResolution k Q i).toProjectiveResolution.extMk
@@ -118,8 +120,9 @@ theorem gradedArrowExtClass_ne_zero [Nontrivial k] {i j : Q}
   obtain ⟨x, hx⟩ := arrowSummandProjection_surjective k a y
   exact hy (by simpa only [hc, GradedModuleCat.hom_zero, LinearMap.zero_apply] using hx.symm)
 
-/-- In the full path algebra the Yoneda product for `i ⟶ j ⟶ l` is zero. In composition order
-the factor for `a` is applied first and the factor for `b` is shifted to start at `Sⱼ{1}`. -/
+/-- In the full path algebra the Yoneda product for $`i \longrightarrow j \longrightarrow l` is
+zero. In composition order the factor for {lean}`a` is applied first and the factor for {lean}`b` is
+shifted to start at $`S_j\{1\}`. -/
 theorem gradedArrowExtClass_comp_mapExactFunctor_eq_zero {i j l : Q}
     [Finite ((m : Q) × (i ⟶ m))] [Finite ((m : Q) × (j ⟶ m))]
     (a : i ⟶ j) (b : j ⟶ l) :

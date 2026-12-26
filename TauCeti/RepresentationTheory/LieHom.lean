@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations by Lie algebra morphisms
 
-A representation `Ad` of a monoid `K` on a Lie algebra `L` acts by Lie algebra morphisms
-(`Representation.IsLieAction Ad`) when `Ad k ⁅x, y⁆ = ⁅Ad k x, Ad k y⁆` for all `k`, `x` and
-`y`. Each `Ad k` is then a Lie algebra morphism (`Representation.toLieHom`), and these morphisms
-compose as the monoid does. This is how a group acting on a Lie algebra by automorphisms, as `K`
-acts on `𝔤` in a pair `(𝔤, K)`, enters the functoriality of Lie algebra cochains.
+A representation $`\operatorname{Ad}` of a monoid $`K` on a Lie algebra $`L` acts by Lie algebra
+morphisms ({forward}`Representation.IsLieAction` of $`Ad`) when
+$`\operatorname{Ad}(k)([x, y]) = [\operatorname{Ad}(k)(x), \operatorname{Ad}(k)(y)]` for all $`k`,
+$`x` and $`y`. Each $`\operatorname{Ad}(k)` is then a Lie algebra morphism
+({forward}`Representation.toLieHom`), and these morphisms compose as the monoid does. This is how a
+group acting on a Lie algebra by automorphisms, as $`K` acts on $`\mathfrak{g}` in a pair
+$`(\mathfrak{g}, K)`, enters the functoriality of Lie algebra cochains.
 
 ## Main definitions
 
-* `Representation.IsLieAction Ad`: `K` acts on `L` by Lie algebra morphisms. By
-  `Representation.IsLieAction.of_lieEquiv`, this holds when every `Ad k` underlies a Lie algebra
-  automorphism.
-* `Representation.toLieHom`: the action of `k` in a representation by Lie algebra morphisms, as a
-  Lie algebra morphism.
+* {forward}`Representation.IsLieAction` of $`Ad`: $`K` acts on $`L` by Lie algebra morphisms. By
+  {forward}`Representation.IsLieAction.of_lieEquiv`, this holds when every $`\operatorname{Ad}(k)`
+  underlies a Lie algebra automorphism.
+* {forward}`Representation.toLieHom`: the action of $`k` in a representation by Lie algebra
+  morphisms, as a Lie algebra morphism.
 -/
 
 public section
@@ -32,20 +37,20 @@ namespace Representation
 
 variable {R K L : Type*} [CommRing R] [Monoid K] [LieRing L] [LieAlgebra R L]
 
-/-- A representation `Ad` of a monoid `K` on a Lie algebra `L` **acts by Lie algebra morphisms**
-when every `Ad k` preserves the Lie bracket. -/
+/-- A representation {lean}`Ad` of a monoid {lean}`K` on a Lie algebra {lean}`L` *acts by Lie
+algebra morphisms* when every $`\operatorname{Ad}(k)` preserves the Lie bracket. -/
 class IsLieAction (Ad : Representation R K L) : Prop where
-  /-- Every `Ad k` preserves the Lie bracket. -/
+  /-- Every {lean}`Ad k` preserves the Lie bracket. -/
   map_lie (k : K) (x y : L) : Ad k ⁅x, y⁆ = ⁅Ad k x, Ad k y⁆
 
-/-- A representation whose operators are the linear maps underlying Lie algebra morphisms `φ k`
-acts by Lie algebra morphisms. -/
+/-- A representation whose operators are the linear maps underlying Lie algebra morphisms
+$`\varphi k` acts by Lie algebra morphisms. -/
 theorem IsLieAction.of_lieHom {Ad : Representation R K L} (φ : K → L →ₗ⁅R⁆ L)
     (h : ∀ k x, φ k x = Ad k x) : IsLieAction Ad where
   map_lie k x y := by simp only [← h, LieHom.map_lie]
 
 /-- A representation whose operators are the linear maps underlying Lie algebra automorphisms
-`φ k` acts by Lie algebra morphisms. -/
+$`\varphi k` acts by Lie algebra morphisms. -/
 theorem IsLieAction.of_lieEquiv {Ad : Representation R K L} (φ : K → L ≃ₗ⁅R⁆ L)
     (h : ∀ k x, φ k x = Ad k x) : IsLieAction Ad :=
   .of_lieHom (fun k ↦ (φ k : L →ₗ⁅R⁆ L)) h
@@ -54,7 +59,7 @@ theorem IsLieAction.of_lieEquiv {Ad : Representation R K L} (φ : K → L ≃ₗ
 instance IsLieAction.instTrivial : IsLieAction (Representation.trivial R K L) :=
   .of_lieHom (fun _ ↦ 1) fun _ _ ↦ rfl
 
-/-- Restricting a representation by Lie algebra morphisms along a monoid morphism `f` gives a
+/-- Restricting a representation by Lie algebra morphisms along a monoid morphism {lean}`f` gives a
 representation by Lie algebra morphisms. -/
 instance IsLieAction.comp {K' : Type*} [Monoid K'] (Ad : Representation R K L) [IsLieAction Ad]
     (f : K' →* K) : IsLieAction (Ad.comp f) where
@@ -62,7 +67,8 @@ instance IsLieAction.comp {K' : Type*} [Monoid K'] (Ad : Representation R K L) [
 
 variable (Ad : Representation R K L) [IsLieAction Ad]
 
-/-- The action of `k` in a representation by Lie algebra morphisms, as a Lie algebra morphism. -/
+/-- The action of {lean}`k` in a representation by Lie algebra morphisms, as a Lie algebra morphism.
+-/
 def toLieHom (k : K) : L →ₗ⁅R⁆ L :=
   { Ad k with map_lie' := IsLieAction.map_lie k _ _ }
 
@@ -70,7 +76,7 @@ def toLieHom (k : K) : L →ₗ⁅R⁆ L :=
 theorem toLieHom_apply (k : K) (x : L) : Ad.toLieHom k x = Ad k x :=
   (rfl)
 
-/-- The identity of `K` acts by the identity Lie algebra morphism. -/
+/-- The identity of {lean}`K` acts by the identity Lie algebra morphism. -/
 @[simp]
 theorem toLieHom_one : Ad.toLieHom 1 = LieHom.id :=
   LieHom.ext fun x ↦ by simp

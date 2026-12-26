@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Quadratic.Dual
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Truncation
 
+set_option doc.verso true
+
 /-!
 # Double orthogonals of quadratic path relations
 
@@ -92,7 +94,7 @@ private theorem gradeTwoPairing_isSymm : (gradeTwoPairing k Q).IsSymm := by
   · rw [gradeTwoPairing_basis_ne k Q h,
       gradeTwoPairing_basis_ne k Q (Ne.symm h)]
 
-/-- **Quadratic orthogonal complementation is involutive** for a finite quiver over a field.
+/-- *Quadratic orthogonal complementation is involutive* for a finite quiver over a field.
 The relation space must be contained in degree two; the ambient path algebra itself need not be
 finite-dimensional. -/
 theorem quadraticOrthogonal_quadraticOrthogonal (R : Submodule k (pathAlgebra k Q))

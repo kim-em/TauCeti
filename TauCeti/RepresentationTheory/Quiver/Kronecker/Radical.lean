@@ -15,30 +15,33 @@ import TauCeti.Algebra.Category.FGModuleCat.InfiniteRadical
 import TauCeti.Algebra.Category.FGModuleCat.KrullSchmidt
 import TauCeti.RepresentationTheory.Quiver.FiniteRepType.PathAlgebra
 import TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded length and infinite radical for Kronecker algebras
 
 The path algebra of a generalized Kronecker quiver with a finite set of at least two arrows is a
 finite-dimensional algebra of infinite representation type
-(`TauCeti.not_isRepresentationFinite_kronecker`, from
-`TauCeti.not_isFiniteRepType_kronecker` transported along
-`TauCeti.isFiniteRepType_iff_isRepresentationFinite_pathAlgebra`). It is therefore the control
+({forward}`TauCeti.not_isRepresentationFinite_kronecker`, from
+{name}`TauCeti.not_isFiniteRepType_kronecker` transported along
+{name}`TauCeti.isFiniteRepType_iff_isRepresentationFinite_pathAlgebra`). It is therefore the control
 example for the Harada–Sai lemma and Auslander's radical criterion:
 
 * no power of the radical of its category of finitely generated modules vanishes
-  (`TauCeti.jacobsonRadicalIdeal_pow_ne_bot_kronecker`, by
-  `TauCeti.isRepresentationFinite_iff_exists_jacobsonRadicalIdeal_pow_eq_bot`);
+  ({forward}`TauCeti.jacobsonRadicalIdeal_pow_ne_bot_kronecker`, by
+  {name}`TauCeti.isRepresentationFinite_iff_exists_jacobsonRadicalIdeal_pow_eq_bot`);
 * some nonzero morphism lies in every power of the radical
-  (`TauCeti.exists_ne_zero_mem_all_jacobsonRadicalIdeal_pow_kronecker`, by
-  `TauCeti.isRepresentationFinite_iff_forall_mem_jacobsonRadicalIdeal_pow`);
+  ({forward}`TauCeti.exists_ne_zero_mem_all_jacobsonRadicalIdeal_pow_kronecker`, by
+  {name}`TauCeti.isRepresentationFinite_iff_forall_mem_jacobsonRadicalIdeal_pow`);
 * its finitely generated indecomposable modules have unbounded composition length
-  (`TauCeti.exists_lt_length_indecomposable_kronecker`), since a length bound `b` would make the
-  `(2 ^ b - 1)`-th power of the radical vanish
-  (`FGModuleCat.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`).
+  ({forward}`TauCeti.exists_lt_length_indecomposable_kronecker`), since a length bound $`b` would
+  make the $`(2^b - 1)`-th power of the radical vanish
+  ({name}`FGModuleCat.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`).
 
 The two-arrow case is the Kronecker algebra. See Auslander, Reiten and Smalø,
-*Representation Theory of Artin Algebras*, §VIII.7, pp. 302–305, for the path-algebra description
+_Representation Theory of Artin Algebras_, §VIII.7, pp. 302–305, for the path-algebra description
 and the regular family over an algebraically closed field.
 -/
 

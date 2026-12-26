@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Lie.Killing.AdNilpotent
 public import TauCeti.Algebra.Lie.SemiDirect.AdNilpotent
 public import TauCeti.Algebra.Lie.Solvable.Basic
 public import Mathlib.RingTheory.Algebraic.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ad-nilpotent elements in finite-dimensional representations
@@ -20,44 +23,45 @@ algebra with nondegenerate Killing form acts nilpotently in every finite-dimensi
 representation. This is the semisimple part of the nilpotence-preservation argument in
 Hochschild's strengthening of Ado's theorem.
 
-The Killing form supplies `t` with `⁅x, t⁆ = x`. Applying a representation gives a nonzero
-commutator eigenvalue for the operator representing `x`. This operator is algebraic because
+The Killing form supplies $`t` with $`[x, t] = x`. Applying a representation gives a nonzero
+commutator eigenvalue for the operator representing $`x`. This operator is algebraic because
 the representation is finite dimensional, so the associative derivation result proves it
-nilpotent. Neither algebraic closedness nor a choice of `sl₂`-triple is needed.
+nilpotent. Neither algebraic closedness nor a choice of $`sl_2`-triple is needed.
 
-For a Killing Lie subalgebra `S` of a finite-dimensional `L`, apply the result to the restricted
-adjoint action on `L` and the restricted action on a finite-dimensional `L`-module `M`.
-Nilpotence of `ad_S s` implies nilpotence of `ad_L s` and of the action of `s` on `M`. These
-applications use the subalgebra and its Killing form, without requiring a decomposition of `L`.
+For a Killing Lie subalgebra $`S` of a finite-dimensional $`L`, apply the result to the restricted
+adjoint action on $`L` and the restricted action on a finite-dimensional $`L`-module $`M`.
+Nilpotence of $`ad_S s` implies nilpotence of $`ad_L s` and of the action of $`s` on $`M`. These
+applications use the subalgebra and its Killing form, without requiring a decomposition of $`L`.
 
-For an arbitrary finite-dimensional `L` in characteristic zero, the same conclusion holds on every
-finite-dimensional `L`-module on which the nilradical acts nilpotently. Given a Levi complement
-`S`, a Lie subalgebra complementary to the solvable radical `R`, write an `ad`-nilpotent `x` as
-`r + s` with `r ∈ R` and `s ∈ S`. The component `s` is `ad`-nilpotent in `S`, and `S ≅ L ⧸ R` is
-Killing, so `s` acts nilpotently on `L` and on the module. The nilpotent-extension lemma, applied
-on `L` to the span of `s` and the nilradical `N` and then to its extension by `x`, which normalizes
-it because `⁅L, R⁆ ≤ N`, shows that `r = x - s` is `ad`-nilpotent; the radical criterion gives
-`r ∈ N`. On the module, `s` and `N` act nilpotently, hence so does `x = s + r`.
+For an arbitrary finite-dimensional $`L` in characteristic zero, the same conclusion holds on every
+finite-dimensional $`L`-module on which the nilradical acts nilpotently. Given a Levi complement
+$`S`, a Lie subalgebra complementary to the solvable radical $`R`, write an
+{name}`LieAlgebra.ad`-nilpotent $`x` as $`r + s` with $`r \in R` and $`s \in S`. The component $`s`
+is {name}`LieAlgebra.ad`-nilpotent in $`S`, and $`S \cong L / R` is Killing, so $`s` acts
+nilpotently on $`L` and on the module. The nilpotent-extension lemma, applied on $`L` to the span of
+$`s` and the nilradical $`N` and then to its extension by $`x`, which normalizes it because
+$`[L, R] \le N`, shows that $`r = x - s` is {name}`LieAlgebra.ad`-nilpotent; the radical criterion
+gives $`r \in N`. On the module, $`s` and $`N` act nilpotently, hence so does $`x = s + r`.
 
 ## Main results
 
-* `TauCeti.isNilpotent_apply_of_lie_eq_smul`: a nonzero adjoint eigenvalue forces nilpotence
-  in every finite-dimensional representation.
-* `TauCeti.isNilpotent_toEnd_of_isNilpotent_ad`: ad-nilpotence in a finite-dimensional Killing
-  Lie algebra implies nilpotence in every finite-dimensional Lie module.
-* `TauCeti.isNilpotent_apply_of_isNilpotent_ad`: the same result for an explicit Lie
+* {forward}`TauCeti.isNilpotent_apply_of_lie_eq_smul`: a nonzero adjoint eigenvalue forces
+  nilpotence in every finite-dimensional representation.
+* {forward}`TauCeti.isNilpotent_toEnd_of_isNilpotent_ad`: ad-nilpotence in a finite-dimensional
+  Killing Lie algebra implies nilpotence in every finite-dimensional Lie module.
+* {forward}`TauCeti.isNilpotent_apply_of_isNilpotent_ad`: the same result for an explicit Lie
   homomorphism into an endomorphism algebra.
-* `LieHom.isNilpotent_apply_iff_isNilpotent_ad`: under a faithful representation, ad-nilpotence
-  is detected by nilpotence of the image.
-* `LieSubalgebra.isNilpotent_toEnd_of_isNilpotent_ad_of_isCompl_radical`: in characteristic
-  zero, an `ad`-nilpotent element acts nilpotently on every finite-dimensional module on which the
-  nilradical acts nilpotently.
-* `LieSubalgebra.isNilpotent_apply_of_isNilpotent_ad_of_isCompl_radical`: the same result for an
-  explicit Lie homomorphism into an endomorphism algebra.
+* {forward}`LieHom.isNilpotent_apply_iff_isNilpotent_ad`: under a faithful representation,
+  ad-nilpotence is detected by nilpotence of the image.
+* {forward}`LieSubalgebra.isNilpotent_toEnd_of_isNilpotent_ad_of_isCompl_radical`: in characteristic
+  zero, an {name}`LieAlgebra.ad`-nilpotent element acts nilpotently on every finite-dimensional
+  module on which the nilradical acts nilpotently.
+* {forward}`LieSubalgebra.isNilpotent_apply_of_isNilpotent_ad_of_isCompl_radical`: the same result
+  for an explicit Lie homomorphism into an endomorphism algebra.
 
 ## References
 
-* G. Hochschild, *An Addition to Ado's Theorem*, Proc. Amer. Math. Soc. **17** (1966), 531–533.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proc. Amer. Math. Soc. *17* (1966), 531–533.
 -/
 
 public section
@@ -133,10 +137,11 @@ section Radical
 
 variable [LieRingModule L M] [LieModule K L M] [FiniteDimensional K L]
 
-/-- **Hochschild's nilpotence theorem** in characteristic zero: if the nilradical of a
-finite-dimensional Lie algebra `L` acts nilpotently on a finite-dimensional `L`-module `M`, then
-so does every `ad`-nilpotent element of `L`. The Lie subalgebra `S` is any Levi complement, that
-is, any complement of the solvable radical; the conclusion does not depend on it. -/
+/-- *Hochschild's nilpotence theorem* in characteristic zero: if the nilradical of a
+finite-dimensional Lie algebra {lean}`L` acts nilpotently on a finite-dimensional {lean}`L`-module
+{lean}`M`, then so does every {name}`ad`-nilpotent element of {lean}`L`. The Lie subalgebra
+{lean}`S` is any Levi complement, that is, any complement of the solvable radical; the conclusion
+does not depend on it. -/
 theorem isNilpotent_toEnd_of_isNilpotent_ad_of_isCompl_radical (S : LieSubalgebra K L)
     (hS : IsCompl (radical K L).toSubmodule S.toSubmodule)
     (hM : ∀ n ∈ LieAlgebra.nilradical K L, IsNilpotent (toEnd K L M n)) {x : L}
@@ -188,9 +193,9 @@ theorem isNilpotent_toEnd_of_isNilpotent_ad_of_isCompl_radical (S : LieSubalgebr
 
 end Radical
 
-/-- The form of `isNilpotent_toEnd_of_isNilpotent_ad_of_isCompl_radical` for an explicit Lie
+/-- The form of {name}`isNilpotent_toEnd_of_isNilpotent_ad_of_isCompl_radical` for an explicit Lie
 homomorphism into an endomorphism algebra: if every element of the nilradical has nilpotent image,
-then so does every `ad`-nilpotent element. -/
+then so does every {name}`ad`-nilpotent element. -/
 theorem isNilpotent_apply_of_isNilpotent_ad_of_isCompl_radical [FiniteDimensional K L]
     (S : LieSubalgebra K L) (hS : IsCompl (radical K L).toSubmodule S.toSubmodule)
     {ρ : L →ₗ⁅K⁆ Module.End K M} (hρ : ∀ n ∈ LieAlgebra.nilradical K L, IsNilpotent (ρ n))

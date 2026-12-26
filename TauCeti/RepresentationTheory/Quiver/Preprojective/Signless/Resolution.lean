@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.Idempotents.Projective
 public import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Algebra.DirectSum.Module
 
+set_option doc.verso true
+
 /-!
 # Projective resolutions over the signless preprojective algebra
 
@@ -24,20 +26,21 @@ is one copy of the base ring, as detected by the vertex augmentation.
 
 Right modules are left modules over the ordinary opposite algebra. The vertex projectives are
 principal left ideals in that opposite algebra, so their projectivity follows from
-`IsIdempotentElem.projective_span_singleton`. Products in the original algebra are
-later-factor-first: the two maps are `y ↦ (reverse b * y)_b` and `(z_b) ↦ ∑ b z_b`.
-No bipartiteness or characteristic hypothesis is used. In particular this construction applies
-to the signless quadratic dual on odd cycles without identifying it with the signed algebra.
-The resolution here is ungraded.
+{name}`IsIdempotentElem.projective_span_singleton`. Products in the original algebra are
+later-factor-first: the two maps are $`y \mapsto (\operatorname{reverse}(b) \cdot y)_b` and
+$`(z_b) \mapsto \sum_b z_b`. No bipartiteness or characteristic hypothesis is used. In particular
+this construction applies to the signless quadratic dual on odd cycles without identifying it with
+the signed algebra. The resolution here is ungraded.
 
-The chain-complex assembly uses `TauCeti.ModuleCatLengthTwo`, shared with the signed
-preprojective resolution; the relations and exactness are those of the signless Koszul complex.
+The chain-complex assembly uses the length-two complexes of
+{module}`TauCeti.Algebra.Homology.ModuleCat.LengthTwo`, shared with the signed preprojective
+resolution; the relations and exactness are those of the signless Koszul complex.
 
 ## References
 
-* S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+* S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
   for the signless quadratic dual.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_,
   Sections 2 and 3, for the vertex Koszul complex.
 -/
 
@@ -69,7 +72,8 @@ local notation "Π" => signlessPreprojectiveAlgebra k R
 local notation "π" => signlessPreprojectiveMk k R
 local notation "e" => fun i : R => π (vertexIdempotent k i)
 
-/-- The right vertex projective `e_i Π`, as the principal left ideal of `op e_i` in `Πᵐᵒᵖ`. -/
+/-- The right vertex projective $`e_i \Pi`, as the principal left ideal of $`op e_i` in
+$`\Pi^{mop}`. -/
 noncomputable def signlessPreprojectiveRightProjective (i : R) : Ideal Πᵐᵒᵖ :=
   Ideal.span {op (e i)}
 
@@ -79,7 +83,7 @@ private theorem isIdempotentElem_op_signlessVertexIdempotent (i : R) :
   simpa only [unop_mul, unop_op, ← map_mul] using
     congrArg π (vertexIdempotent_mul_self (k := k) i)
 
-/-- Membership in the right vertex projective is the left corner identity in `Π`. -/
+/-- Membership in the right vertex projective is the left corner identity in $`\Pi`. -/
 @[simp]
 theorem mem_signlessPreprojectiveRightProjective_iff (i : R) (x : Πᵐᵒᵖ) :
     x ∈ signlessPreprojectiveRightProjective k i ↔ e i * unop x = unop x := by
@@ -107,7 +111,8 @@ private theorem arrow_mul_mem_signlessRightProjective {i j : R} (b : i ⟶ j)
   rw [mem_signlessPreprojectiveRightProjective_iff, unop_mul, unop_op, ← mul_assoc,
     ← map_mul, vertexIdempotent_mul_ofArrow, ite_eq_left rfl]
 
-/-- The reverse-arrow map of the signless Koszul complex, `y ↦ (reverse b * y)_b`. -/
+/-- The reverse-arrow map of the signless Koszul complex,
+$`y \mapsto (\operatorname{reverse}(b) \cdot y)_b`. -/
 noncomputable def signlessPreprojectiveKoszulLeft (v : R) :
     signlessPreprojectiveRightProjective k v →ₗ[Πᵐᵒᵖ] signlessPreprojectiveKoszulMiddle k v where
   toFun y i b := ⟨(y : Πᵐᵒᵖ) * op (π (ofArrow (reverse b))),
@@ -115,7 +120,7 @@ noncomputable def signlessPreprojectiveKoszulLeft (v : R) :
   map_add' x y := by ext i b; simp [add_mul]
   map_smul' a y := by ext i b; simp [mul_assoc]
 
-/-- The incoming-arrow map of the signless Koszul complex, `(z_b) ↦ ∑ b z_b`. -/
+/-- The incoming-arrow map of the signless Koszul complex, $`(z_b) \mapsto \sum_b z_b`. -/
 noncomputable def signlessPreprojectiveKoszulRight (v : R) :
     signlessPreprojectiveKoszulMiddle k v →ₗ[Πᵐᵒᵖ] signlessPreprojectiveRightProjective k v where
   toFun z := ⟨∑ i, ∑ b : i ⟶ v, (z i b : Πᵐᵒᵖ) * op (π (ofArrow b)),
@@ -124,7 +129,8 @@ noncomputable def signlessPreprojectiveKoszulRight (v : R) :
   map_add' x y := by ext; simp [add_mul, Finset.sum_add_distrib]
   map_smul' a y := by ext; simp [mul_assoc, Finset.mul_sum]
 
-/-- Under `unop`, each component of the left Koszul map is multiplication by the reverse arrow. -/
+/-- Under {name}`unop`, each component of the left Koszul map is multiplication by the reverse
+arrow. -/
 @[simp]
 theorem unop_signlessPreprojectiveKoszulLeft_apply (v : R)
     (y : signlessPreprojectiveRightProjective k v) (i : R) (b : i ⟶ v) :
@@ -132,7 +138,7 @@ theorem unop_signlessPreprojectiveKoszulLeft_apply (v : R)
       π (ofArrow (reverse b)) * unop (y : Πᵐᵒᵖ) := by
   exact unop_mul _ _
 
-/-- Under `unop`, the right Koszul map is the sum of incoming-arrow multiplications. -/
+/-- Under {name}`unop`, the right Koszul map is the sum of incoming-arrow multiplications. -/
 @[simp]
 theorem unop_signlessPreprojectiveKoszulRight_apply (v : R)
     (z : signlessPreprojectiveKoszulMiddle k v) :
@@ -150,7 +156,7 @@ noncomputable def signlessPreprojectiveVertexAugmentation (v : R) :
   (LinearMap.range (signlessPreprojectiveKoszulRight k v)).mkQ
 
 /-- The vertex augmentation is the quotient-class map.
-Use this formula explicitly: keeping the augmentation folded lets `simp` apply its
+Use this formula explicitly: keeping the augmentation folded lets {tactic}`simp` apply its
 zero criterion and coefficient-equivalence formula. -/
 theorem signlessPreprojectiveVertexAugmentation_apply (v : R)
     (x : signlessPreprojectiveRightProjective k v) :
@@ -211,7 +217,7 @@ private theorem range_signlessKoszulRight_restrictScalars_eq_ker_coeff (v : R) :
     LinearMap.mem_ker, signlessPreprojectiveVertexAugmentation_eq_zero_iff,
     LinearMap.mem_ker, signlessVertexCoeff_apply]
 
-/-- The underlying coefficient module of the right vertex module is one copy of `k`,
+/-- The underlying coefficient module of the right vertex module is one copy of {lean}`k`,
 identified by its vertex coefficient. -/
 noncomputable def signlessPreprojectiveVertexModuleEquiv (v : R) :
     signlessPreprojectiveVertexModule k v ≃ₗ[k] k :=
@@ -309,8 +315,8 @@ theorem signlessPreprojectiveKoszulLeft_injective {σ : ∀ v : R, Quiver.Star v
 
 /-! ### The augmented chain complex -/
 
-/-- The right-module Koszul chain complex, supported in degrees zero, one and two.
-Its term identifications and differential formulas are those of `ModuleCatLengthTwo.complex`. -/
+/-- The right-module Koszul chain complex, supported in degrees zero, one and two. Its term
+identifications and differential formulas are those of {name}`ModuleCatLengthTwo.complex`. -/
 noncomputable def signlessPreprojectiveKoszulComplex (v : R) :
     ChainComplex (ModuleCat.{max u v w} Πᵐᵒᵖ) ℕ :=
   ModuleCatLengthTwo.complex (signlessPreprojectiveKoszulLeft k v)
@@ -328,8 +334,8 @@ theorem signlessPreprojectiveKoszulComplex_def (v : R) :
 /-- Injectivity of the left Koszul map gives a length-two projective resolution of the
 right vertex module of the signless preprojective algebra.
 The term identifications and augmentation formula are supplied by
-`ModuleCatLengthTwo.projectiveResolutionXIso` and
-`ModuleCatLengthTwo.projectiveResolution_π_f_zero`. -/
+{name}`ModuleCatLengthTwo.projectiveResolutionXIso` and
+{name}`ModuleCatLengthTwo.projectiveResolution_π_f_zero`. -/
 noncomputable def signlessPreprojectiveKoszulProjectiveResolution (v : R)
     (hinj : Function.Injective (signlessPreprojectiveKoszulLeft k v)) :
     ProjectiveResolution (ModuleCat.of Πᵐᵒᵖ (signlessPreprojectiveVertexModule k v)) :=

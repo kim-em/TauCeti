@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.ModularData.Defs
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Comparing raw and categorical balancing conventions
 
@@ -25,9 +27,9 @@ twist appears directly. Thus the two references use opposite twist conventions.
 
 ## References
 
-* S.-H. Ng, E. C. Rowell, X.-G. Wen, *Classification of modular data up to rank 12*,
+* S.-H. Ng, E. C. Rowell, X.-G. Wen, _Classification of modular data up to rank 12_,
   [arXiv:2308.09670v2](https://arxiv.org/abs/2308.09670v2), Proposition II.1(10).
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories* (2015),
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_ (2015),
   Proposition 8.13.8.
 -/
 
@@ -45,16 +47,16 @@ def CategoricalBalancing (S : ι → ι → ℂ) (twists : ι → ℂ)
   ∀ i j, S i j = (twists i)⁻¹ * (twists j)⁻¹ *
     ∑ k, (fusion i j k : ℂ) * twists k * (dimensions k : ℂ)
 
-/-- Unfolding `CategoricalBalancing` into its defining identity. -/
+/-- Unfolding {name}`CategoricalBalancing` into its defining identity. -/
 theorem categoricalBalancing_iff {S : ι → ι → ℂ} {twists : ι → ℂ} {dimensions : ι → ℝ}
     {fusion : ι → ι → ι → ℕ} :
     CategoricalBalancing S twists dimensions fusion ↔ ∀ i j, S i j =
       (twists i)⁻¹ * (twists j)⁻¹ * ∑ k, (fusion i j k : ℂ) * twists k * (dimensions k : ℂ) :=
   Iff.rfl
 
-/-- If `SRaw` satisfies raw balancing and `SCategorical` satisfies categorical balancing with the
-same real dimensions, fusion coefficients, and twists whose conjugates are their inverses, then
-`SRaw i j = star (SCategorical i j)` for every `i` and `j`. -/
+/-- If {lean}`SRaw` satisfies raw balancing and {lean}`SCategorical` satisfies categorical balancing
+with the same real dimensions, fusion coefficients, and twists whose conjugates are their inverses,
+then {lean}`SRaw i j = star (SCategorical i j)` for every {lean}`i` and {lean}`j`. -/
 theorem eq_star_of_rawBalancing_of_categoricalBalancing
     {SRaw SCategorical : ι → ι → ℂ} {twists : ι → ℂ}
     {dimensions : ι → ℝ} {fusion : ι → ι → ι → ℕ}

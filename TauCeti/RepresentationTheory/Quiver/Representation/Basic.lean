@@ -10,31 +10,37 @@ public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.CategoryTheory.PathCategory.Basic
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations of a quiver
 
-A representation of a quiver over a ring `k` assigns a `k`-module to every vertex and a linear map
+A representation of a quiver over a ring $`k` assigns a $`k`-module to every vertex and a linear map
 to every arrow, compatibly with path composition. This is precisely a functor from Mathlib's free
 path category to its category of modules. Over a field the vertex modules are vector spaces, the
 classical setting.
 
 This file introduces the standard abbreviation, finite biproducts of representations, and the fact
 that the trivial path acts as the identity. It also names the vertex spaces as a family
-`TauCeti.QuiverRep.vertexSpace` indexed by the vertices, with `TauCeti.QuiverRep.mapₗ` the
-structure maps between them; that is what a construction indexed by the vertices — a direct sum, a
-product — needs, since instance search does not see the objects of `CategoryTheory.Paths Q` as
-vertices when it is asked for a *family* of instances over `Q` (see the implementation notes). The
-equivalence with modules over the path algebra is `TauCeti.quiverRepEquivalence`, built in
-`TauCeti.RepresentationTheory.Quiver.Representation.AsModule`.
+{forward}`TauCeti.QuiverRep.vertexSpace` indexed by the vertices, with
+{forward}`TauCeti.QuiverRep.mapₗ` the structure maps between them; that is what a construction
+indexed by the vertices — a direct sum, a product — needs, since instance search does not see the
+objects of {forward_lean}`CategoryTheory.Paths Q` as vertices when it is asked for a _family_ of
+instances over $`Q` (see the implementation notes). The equivalence with modules over the path
+algebra is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.AsModule")}`TauCeti.quiverRepEquivalence`,
+built in {module -checked}`TauCeti.RepresentationTheory.Quiver.Representation.AsModule`.
 
 ## Implementation notes
 
-A representation is a functor out of `CategoryTheory.Paths Q`, whose objects are vertices only
-after unfolding the semireducible `CategoryTheory.Paths`. Instance search does not see through
-that when it is asked for the *family* `∀ v : Q, AddCommMonoid (M.obj v)`, although it succeeds at
-each individual vertex; naming the family as `TauCeti.QuiverRep.vertexSpace` and giving it its two
-instances by `inferInstanceAs` is what makes such a family usable.
+A representation is a functor out of {forward_lean}`CategoryTheory.Paths Q`, whose objects are
+vertices only after unfolding the semireducible {name}`CategoryTheory.Paths`. Instance search does
+not see through that when it is asked for the _family_
+$`\forall v \in Q,\ \operatorname{AddCommMonoid}(M(v))`, although it succeeds at each individual
+vertex; naming the family as {forward}`TauCeti.QuiverRep.vertexSpace` and giving it its two
+instances by {name}`inferInstanceAs` is what makes such a family usable.
 -/
 
 public section
@@ -45,7 +51,7 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u v w t
 
-/-- The category of representations of a quiver `Q` over a ring `k`. -/
+/-- The category of representations of a quiver {lean}`Q` over a ring {lean}`k`. -/
 abbrev QuiverRep (k : Type u) (Q : Type v) [Ring k] [Quiver Q] :=
   Paths Q ⥤ ModuleCat k
 
@@ -53,15 +59,15 @@ abbrev QuiverRep (k : Type u) (Q : Type v) [Ring k] [Quiver Q] :=
 instance {k : Type u} {Q : Type v} [Ring k] [Quiver.{w} Q] :
     HasFiniteBiproducts (QuiverRep k Q) := HasFiniteBiproducts.of_hasFiniteProducts
 
-/-- **The trivial path acts as the identity.** In the free path category `Quiver.Path.nil` is the
-identity morphism, so a representation carries it to the identity map. Stated separately because
-`Quiver.Path.nil` is what appears when a path is taken apart, while `CategoryTheory.Functor.map_id`
-is phrased in terms of `𝟙`: the two agree only by unfolding the semireducible
-`CategoryTheory.Paths`, so `simp only [Functor.map_id]` makes no progress on a goal about
-`Quiver.Path.nil`, and `simp` cannot compute the action of the trivial path without this lemma.
-Mathlib states the same restatement for
-functors of the form `CategoryTheory.Paths.lift φ`, as `CategoryTheory.Paths.lift_nil`; that lemma
-does not apply to a general representation. -/
+/-- *The trivial path acts as the identity.* In the free path category {name}`Quiver.Path.nil` is
+the identity morphism, so a representation carries it to the identity map. Stated separately because
+{name}`Quiver.Path.nil` is what appears when a path is taken apart, while
+{name}`CategoryTheory.Functor.map_id` is phrased in terms of $`𝟙`: the two agree only by unfolding
+the semireducible {name}`CategoryTheory.Paths`, so {tactic}`simp only [Functor.map_id]` makes no
+progress on a goal about {name}`Quiver.Path.nil`, and {tactic}`simp` cannot compute the action of
+the trivial path without this lemma. Mathlib states the same restatement for functors of the form
+{name}`CategoryTheory.Paths.lift` φ for a prefunctor φ, as {name}`CategoryTheory.Paths.lift_nil`;
+that lemma does not apply to a general representation. -/
 @[simp]
 theorem QuiverRep.map_nil {k : Type u} {Q : Type v} [Ring k] [Quiver.{w} Q] (M : QuiverRep k Q)
     (a : Q) : M.map (Quiver.Path.nil : Quiver.Path a a) = 𝟙 (M.obj a) :=
@@ -73,7 +79,8 @@ theorem QuiverRep.map_nil {k : Type u} {Q : Type v} [Ring k] [Quiver.{w} Q] (M :
 -- an element of `M.obj a` there usually carries the type `M.obj ((Paths.of Q).obj a)`, which is
 -- not type-correct at the transparency `rw` and `simp` use to build a motive, so they cannot
 -- rewrite it in place.
-/-- The element-level form of `TauCeti.QuiverRep.map_nil`: the trivial path fixes every element. -/
+/-- The element-level form of {name}`TauCeti.QuiverRep.map_nil`: the trivial path fixes every
+element. -/
 theorem QuiverRep.map_nil_apply {k : Type u} {Q : Type v} [Ring k] [Quiver.{w} Q]
     (M : QuiverRep k Q) (a : Q) (x : M.obj a) :
     M.map (Quiver.Path.nil : Quiver.Path a a) x = x := by
@@ -111,15 +118,15 @@ noncomputable def mapₗ {a b : Q} (p : Quiver.Path a b) :
 theorem mapₗ_apply {a b : Q} (p : Quiver.Path a b) (z : vertexSpace k Q M a) :
     mapₗ k Q M p z = (M.map p) z := (rfl)
 
-/-- **The trivial path acts as the identity**, the element-level
-`TauCeti.QuiverRep.map_nil_apply` read as an equation of linear maps. -/
+/-- *The trivial path acts as the identity*, the element-level
+{name}`TauCeti.QuiverRep.map_nil_apply` read as an equation of linear maps. -/
 @[simp]
 theorem mapₗ_nil (a : Q) : mapₗ k Q M (Quiver.Path.nil : Quiver.Path a a) = LinearMap.id :=
   -- `mapₗ_apply` and `LinearMap.id_apply` hold by `rfl`, so the pointwise statement is
   -- `map_nil_apply`
   LinearMap.ext (map_nil_apply M a)
 
-/-- **Concatenation of paths composes the structure maps**, the functoriality of a representation
+/-- *Concatenation of paths composes the structure maps*, the functoriality of a representation
 read on the retyped maps. -/
 theorem mapₗ_comp {a b c : Q} (p : Quiver.Path a b) (q : Quiver.Path b c) :
     mapₗ k Q M (p.comp q) = (mapₗ k Q M q).comp (mapₗ k Q M p) :=

@@ -15,34 +15,38 @@ import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.Basic
 import Mathlib.Algebra.CharP.Basic
 import Mathlib.Data.List.Rotate
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Degree-six cyclic classes from `E₆` in characteristic three
+# Degree-six cyclic classes from $`E_6` in characteristic three
 
-Let `x` be the backtrack `3 → 1 → 3` and `y` the backtrack `3 → 2 → 3`.
-The branch-node word `y²x`, represented by the latest-vertex-first list
-`[3, 2, 3, 2, 3, 1, 3]`, survives modulo additive commutators in characteristic three.
+Let $`x` be the backtrack $`3 \to 1 \to 3` and $`y` the backtrack $`3 \to 2 \to 3`.
+The branch-node word $`y^2x`, represented by the latest-vertex-first list
+$`[3, 2, 3, 2, 3, 1, 3]`, survives modulo additive commutators in characteristic three.
 A linear functional supported on ten necklaces of length six detects it.
 The necklace weights annihilate the local preprojective relations and are invariant under
 rotation, so the functional descends to the cyclic quotient.
 
-Passing to an induced `E₆` subdiagram via `TauCeti.signlessPreprojectiveEmbeddingHom` lifts this
-obstruction to any finite simple graph containing an induced copy of `E₆` (paralleling the induced
-`D₄` lift in `TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.InducedSubgraph`), and in
-particular to `CartanMatrix.E n` for every `n ≥ 6` (covering `E₆`, `E₇`, and `E₈`) and to the
-additive preprojective algebra of every orientation thereof.
+Passing to an induced $`E_6` subdiagram via {name}`TauCeti.signlessPreprojectiveEmbeddingHom` lifts
+this obstruction to any finite simple graph containing an induced copy of $`E_6` (paralleling the
+induced $`D_4` lift in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.D4.InducedSubgraph`), and in
+particular to {forward_lean}`CartanMatrix.E n` for every $`n \ge 6` (covering $`E_6`, $`E_7`, and
+$`E_8`) and to the additive preprojective algebra of every orientation thereof.
 
-The functional is the signless necklace functional `TauCeti.signlessNecklaceFunctional` of this
-weight, which descends to the cyclic quotient once the weight satisfies the signless necklace
-relations (`TauCeti.IsSignlessNecklaceWeight`). The cycle-weight construction and the
-noncommutator proof follow the characteristic-five `E₈` formalization in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.CharacteristicFive`.
+The functional is the signless necklace functional {name}`TauCeti.signlessNecklaceFunctional` of
+this weight, which descends to the cyclic quotient once the weight satisfies the signless necklace
+relations ({name}`TauCeti.IsSignlessNecklaceWeight`). The cycle-weight construction and the
+noncommutator proof follow the characteristic-five $`E_8` formalization in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeE.CharacteristicFive`.
 
 ## References
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, https://arxiv.org/abs/math/0609006.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   Theorem 1.1 and Proposition 3.2, https://arxiv.org/abs/2301.06757.
 -/
 
@@ -158,8 +162,8 @@ private theorem e6Weight_backtrack (v a b c : Fin 6)
   · exact e6Weight_backtrack_4 a b c ha hb hc hd
   · exact e6Weight_backtrack_5 a b c ha hb hc hd
 
-/-- The necklace weights of the closed walks `v, w, v, a, b, c` over the neighbours `w` of `v`
-sum to zero. -/
+/-- The necklace weights of the closed walks $`v, w, v, a, b, c` over the neighbours $`w` of
+{lean}`v` sum to zero. -/
 private theorem e6Weight_sum_neighborSet (v a b c : Fin 6) [Fintype ((G).neighborSet v)]
     (ha : (G).Adj v a) (hb : (G).Adj a b) (hc : (G).Adj b c) (hd : (G).Adj c v) :
     ∑ w : (G).neighborSet v, e6Weight [v, (w : Fin 6), v, a, b, c] = 0 := by
@@ -176,7 +180,7 @@ local notation "Q" => DoubledQuiver G
 local notation "Π" => signlessPreprojectiveAlgebra k Q
 local notation "π" => signlessPreprojectiveMk k Q
 
-/-- The degree-six necklace weight of `E₆`, with values in `k`. -/
+/-- The degree-six necklace weight of $`E_6`, with values in {lean}`k`. -/
 private def e6W : Cycle (Fin 6) → k :=
   Quotient.lift (fun l => ZMod.castHom (dvd_refl 3) k (e6Weight l)) fun _ _ h =>
     congrArg _ (e6Weight_rotated h)
@@ -205,7 +209,7 @@ private theorem isSignlessNecklaceWeight_e6W :
       e6Weight_eq_zero_of_length (by simp only [List.length_cons]; omega)
     simp [e6W_coe, hzero]
 
-/-- In characteristic three the degree-six branch-node word `y²x` is not a sum of
+/-- In characteristic three the degree-six branch-node word $`y^2x` is not a sum of
 commutators. The neighbourhood enumeration is retained as data in the quotient carrier. -/
 theorem signlessWord_E6_cyclicWord_not_mem_commutatorSubmodule :
     let := neighborFintype;
@@ -248,7 +252,7 @@ private theorem exists_preprojective_E6_cyclicClass (o : Orientation G)
     k o ⟨_, signlessWord_mem_grade k G [3, 2, 3, 2, 3, 1, 3],
       signlessWord_E6_cyclicWord_not_mem_commutatorSubmodule k neighborFintype⟩
 
-/-- Every orientation of `E₆` has a degree-six class outside the commutator submodule in
+/-- Every orientation of $`E_6` has a degree-six class outside the commutator submodule in
 characteristic three, with the caller's vertex and arrow enumerations retained. -/
 theorem exists_mem_preprojectiveGrade_E6_six_notMem_commutatorSubmodule
     (o : Orientation (diagramGraph DynkinType.E6.cartanMatrix))
@@ -287,7 +291,7 @@ private def e6PrefixEmbedding {n : ℕ} (hn : 6 ≤ n) :
 
 variable (k : Type*) [CommRing k]
 
-/-- An induced `E₆` subdiagram detects a nonzero degree-six cyclic class over every nontrivial
+/-- An induced $`E_6` subdiagram detects a nonzero degree-six cyclic class over every nontrivial
 commutative ring of characteristic three. -/
 theorem exists_mem_signlessPreprojectiveGrade_six_notMem_commutatorSubmodule_of_e6_embedding
     [Nontrivial k] {V : Type*} [Finite V] {H : SimpleGraph V} (f : G ↪g H) (h3 : (3 : k) = 0) :
@@ -303,9 +307,9 @@ theorem exists_mem_signlessPreprojectiveGrade_six_notMem_commutatorSubmodule_of_
   rw [← hfz]
   exact map_mem_commutatorSubmodule (signlessPreprojectiveEmbeddingHom k f) hcomm
 
-/-- In characteristic three, the signless preprojective algebra of the Bourbaki-labelled `Eₙ`
-graph, `n ≥ 6`, has a homogeneous degree-six element which is not a sum of commutators. In
-particular this applies to `E₆`, `E₇`, and `E₈`. -/
+/-- In characteristic three, the signless preprojective algebra of the Bourbaki-labelled $`E_n`
+graph, $`n \ge 6`, has a homogeneous degree-six element which is not a sum of commutators. In
+particular this applies to $`E_6`, $`E_7`, and $`E_8`. -/
 theorem exists_mem_signlessPreprojectiveGrade_E_six_notMem_commutatorSubmodule
     [Nontrivial k] {n : ℕ} (hn : 6 ≤ n) (h3 : (3 : k) = 0) :
     ∃ z : signlessPreprojectiveAlgebra k (DoubledQuiver (diagramGraph (CartanMatrix.E n))),
@@ -316,7 +320,7 @@ theorem exists_mem_signlessPreprojectiveGrade_E_six_notMem_commutatorSubmodule
     k (e6PrefixEmbedding hn) h3
 
 /-- In characteristic three, the additive preprojective algebra of every orientation of the
-Bourbaki-labelled `Eₙ` graph, `n ≥ 6`, has a degree-six element which is not a sum of
+Bourbaki-labelled $`E_n` graph, $`n \ge 6`, has a degree-six element which is not a sum of
 commutators. -/
 theorem exists_mem_preprojectiveGrade_E_six_notMem_commutatorSubmodule
     [Nontrivial k] {n : ℕ} (hn : 6 ≤ n) (h3 : (3 : k) = 0)

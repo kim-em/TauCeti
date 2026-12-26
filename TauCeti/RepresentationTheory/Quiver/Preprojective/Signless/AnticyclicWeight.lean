@@ -13,56 +13,61 @@ import TauCeti.Algebra.MonoidAlgebra.Basis
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
 import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
 import TauCeti.RepresentationTheory.Quiver.PathAlgebra.OfArrows
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anticyclic word weights and the cyclic quotient of the signless preprojective algebra
 
-Let `G` be a finite simple graph. Consider weights `a` on the words
-`w = (w 0, …, w (n + 1))` of `n + 2` darts of `G` which satisfy two conditions:
+Let $`G` be a finite simple graph. Consider weights $`a` on the words
+$`w = (w 0, \ldots, w (n + 1))` of $`n + 2` darts of $`G` which satisfy two conditions:
 
-* **anticyclicity**: `a (u, e) = -a (e, u)`, moving the first dart of a word to the end changes
+* *anticyclicity*: $`a(u, e) = -a(e, u)`, moving the first dart of a word to the end changes
   the sign;
-* **the signless relation**: for every vertex `v`, the weights of the words beginning with a
-  backtrack `d, d.symm` based at `v` sum to zero over the darts `d` with head `v`.
+* *the signless relation*: for every vertex $`v`, the weights of the words beginning with a
+  backtrack $`d`, $`d` reversed ({name}`SimpleGraph.Dart.symm`) based at $`v` sum to zero over the
+  darts $`d` with head $`v`.
 
-Such weights pair with the degree-`(n + 2)` part of the cyclic quotient of the signless
-preprojective algebra `Π⁺(G)`. This file proves the half of that duality which shows that weights
-vanish: if `G` is bipartite and every element of `Π⁺(G)` of path degree `n + 2` is a sum of
-commutators, then every such weight vanishes on every closed walk of length `n + 2`.
+Such weights pair with the degree-$`(n + 2)` part of the cyclic quotient of the signless
+preprojective algebra $`\Pi^+(G)`. This file proves the half of that duality which shows that
+weights vanish: if $`G` is bipartite and every element of $`\Pi^+(G)` of path degree $`n + 2` is a
+sum of commutators, then every such weight vanishes on every closed walk of length $`n + 2`.
 
 ## Implementation notes
 
-Fix a sign `ε v = ±1` changing along every edge (`SimpleGraph.IsBipartite.exists_sign`). Send the
-vertex idempotent at `v` to the matrix unit `E_vv` and the arrow of a dart `d` to
-`E_{d.snd, d.fst} X_d` in the matrix algebra over the monoid algebra of the free monoid on the
-darts. On these matrices consider the functional
+Fix a sign $`\varepsilon v = \pm1` changing along every edge
+({name}`SimpleGraph.IsBipartite.exists_sign`). Send the vertex idempotent at $`v` to the matrix unit
+$`E_{vv}` and the arrow of a dart $`d` to $`E_{\operatorname{snd}(d), \operatorname{fst}(d)} X_d` in
+the matrix algebra over the monoid algebra of the free monoid on the darts. On these matrices
+consider the functional
 
-```text
+```
 F(M) = ∑ v, ε v · a(M v v),
 ```
 
-where `a` is extended linearly to the monoid algebra, with value zero on the words whose length
-is not `n + 2`. Anticyclicity of `a` and the sign change of `ε` along every edge make `F` a trace
-against the image of the path algebra, and the signless relation makes it kill the signless
-relators. So `F` descends to a linear functional on `Π⁺(G)` vanishing on commutators
-(`TauCeti.signlessPreprojectiveTraceLift`). On the class of a closed walk `w` it takes the value
-`± a w`, which therefore vanishes as soon as that class is a sum of commutators.
+where $`a` is extended linearly to the monoid algebra, with value zero on the words whose length is
+not $`n + 2`. Anticyclicity of $`a` and the sign change of $`\varepsilon` along every edge make $`F`
+a trace against the image of the path algebra, and the signless relation makes it kill the signless
+relators. So $`F` descends to a linear functional on $`\Pi^+(G)` vanishing on commutators
+({name}`TauCeti.signlessPreprojectiveTraceLift`). On the class of a closed walk $`w` it takes the
+value $`\pm a w`, which therefore vanishes as soon as that class is a sum of commutators.
 
 ## Main results
 
-* `SimpleGraph.IsBipartite.eq_zero_of_le_commutatorSubmodule_of_anticyclic`: on a bipartite
-  graph whose signless preprojective algebra is spanned by commutators in degree `n + 2`, an
+* {forward}`SimpleGraph.IsBipartite.eq_zero_of_le_commutatorSubmodule_of_anticyclic`: on a bipartite
+  graph whose signless preprojective algebra is spanned by commutators in degree $`n + 2`, an
   anticyclic weight satisfying the signless relation vanishes on every closed walk of length
-  `n + 2`.
+  $`n + 2`.
 
 ## References
 
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, Sections 3 and 4, for the comparison of zigzag Hochschild
   cohomology with the cyclic quotient of the preprojective algebra.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 4, for the
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 4, for the
   signless relation of the quadratic dual of the zigzag algebra.
-* J.-L. Loday, *Cyclic Homology*, Section 1.1, for the cyclic quotient as zeroth Hochschild
+* J.-L. Loday, _Cyclic Homology_, Section 1.1, for the cyclic quotient as zeroth Hochschild
   homology.
 -/
 
@@ -82,8 +87,8 @@ section FreeWeight
 
 variable {n : ℕ} (a : (Fin (n + 2) → G.Dart) → k)
 
-/-- The weight `a` on words of `n + 2` darts, read on the free monoid on the darts: the value of
-`a` on a word of length `n + 2`, and zero on the words of other lengths. -/
+/-- The weight {lean}`a` on words of $`n + 2` darts, read on the free monoid on the darts: the value
+of {lean}`a` on a word of length $`n + 2`, and zero on the words of other lengths. -/
 private noncomputable def freeWeight (l : FreeMonoid G.Dart) : k :=
   if h : l.toList.length = n + 2 then a fun i ↦ l.toList[(i : ℕ)]'(by rw [h]; exact i.isLt)
   else 0
@@ -98,7 +103,7 @@ private theorem freeWeight_of_length_ne {l : FreeMonoid G.Dart} (h : l.toList.le
 
 variable {a}
 
-/-- Anticyclicity of `a`, read on the free monoid. -/
+/-- Anticyclicity of {lean}`a`, read on the free monoid. -/
 private theorem freeWeight_mul_of
     (hrot : ∀ (u : Fin (n + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
     (l : FreeMonoid G.Dart) (e : G.Dart) :
@@ -117,7 +122,7 @@ private theorem freeWeight_mul_of
     rw [hs, hc, freeWeight_ofList_ofFn, freeWeight_ofList_ofFn, hrot]
   · rw [freeWeight_of_length_ne, freeWeight_of_length_ne, neg_zero] <;> simp <;> omega
 
-/-- The signless relation of `a` in the first two positions, read on the free monoid. -/
+/-- The signless relation of {lean}`a` in the first two positions, read on the free monoid. -/
 private theorem sum_freeWeight_of_mul_of_mul [Fintype G.Dart] [DecidableEq V]
     (hrel : ∀ (u : Fin n → G.Dart) (v : V),
       ∑ d : G.Dart with d.snd = v, a (Fin.cons d (Fin.cons d.symm u)) = 0)
@@ -149,7 +154,7 @@ local notation "𝔵" d:max => MonoidAlgebra.single (FreeMonoid.of d) (1 : k)
 
 variable {n : ℕ} (a : (Fin (n + 2) → G.Dart) → k)
 
-/-- The linear extension of `freeWeight a` to the monoid algebra of the free monoid. -/
+/-- The linear extension of {lean}`freeWeight a` to the monoid algebra of the free monoid. -/
 private noncomputable def wordFunctional : 𝒲 →ₗ[k] k :=
   (MonoidAlgebra.basis _ k).constr k (freeWeight a)
 
@@ -196,8 +201,8 @@ local notation "𝔵" d:max => MonoidAlgebra.single (FreeMonoid.of d) (1 : k)
 
 variable (k G) in
 /-- The representation of the doubled path algebra by matrices over the monoid algebra of the free
-monoid on the darts: the vertex idempotent at `v` goes to `E_vv`, and the arrow of a dart `d` to
-`E_{d.snd, d.fst} X_d`. -/
+monoid on the darts: the vertex idempotent at $`v` goes to $`E_{vv}`, and the arrow of a dart $`d`
+to $`E_{\operatorname{snd}(d), \operatorname{fst}(d)} X_d`. -/
 private noncomputable def dartWordHom : pathAlgebra k (DoubledQuiver G) →ₐ[k] Matrix V V 𝒲 :=
   liftAlgHomOfArrows k
     (fun v ↦ Matrix.single ((vertexEquiv G).symm v) ((vertexEquiv G).symm v) 1)
@@ -215,7 +220,7 @@ private theorem dartWordHom_ofArrow (d : G.Dart) :
     dartWordHom k G (ofArrow (arrow G d.adj)) = Matrix.single d.snd d.fst (𝔵 d) := by
   simp [dartWordHom, ofArrow_eq_ofPath, vertexEquiv_symm_vertex]
 
-/-- The image of a backtrack at `v` along the neighbour `w`. -/
+/-- The image of a backtrack at {lean}`v` along the neighbour {lean}`w`. -/
 private theorem dartWordHom_backtrackElem {v w : V} (h : G.Adj v w) :
     dartWordHom k G (backtrackElem G k h) =
       Matrix.single v v
@@ -238,7 +243,8 @@ private theorem range_dartWordHom :
 
 variable {n : ℕ} (a : (Fin (n + 2) → G.Dart) → k) (ε : V → k)
 
-/-- The `ε`-twisted trace `F(M) = ∑ v, ε v · a(M v v)` of a matrix over the monoid algebra. -/
+/-- The {lean}`ε`-twisted trace $`F(M) = \sum_v \varepsilon(v) \cdot a(M_{vv})` of a matrix over the
+monoid algebra. -/
 private noncomputable def twistedTrace : Matrix V V 𝒲 →ₗ[k] k where
   toFun M := ∑ v, ε v * wordFunctional a (M v v)
   map_add' M N := by simp [mul_add, Finset.sum_add_distrib]
@@ -268,7 +274,7 @@ private theorem twistedTrace_single_mul (M : Matrix V V 𝒲) (i j : V) (x : �
 
 variable {a ε}
 
-/-- **The twisted trace is a trace against the image of the path algebra**, for an anticyclic
+/-- *The twisted trace is a trace against the image of the path algebra*, for an anticyclic
 weight and a sign changing along every edge. -/
 private theorem twistedTrace_mul_dartWordHom_comm
     (hrot : ∀ (u : Fin (n + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
@@ -327,7 +333,7 @@ private theorem dartWordHom_prod_map (d : G.Dart) (l : List G.Dart)
       Matrix.single_mul_single_same, MonoidAlgebra.single_mul_single, mul_one,
       List.getLast_cons_cons, ← FreeMonoid.ofList_cons]
 
-/-- The image of the product of the arrows of a closed walk of length `n + 2` is the matrix unit
+/-- The image of the product of the arrows of a closed walk of length $`n + 2` is the matrix unit
 at its base, with the word of the walk as coefficient. -/
 private theorem dartWordHom_prod_ofFn {n : ℕ} (w : Fin (n + 2) → G.Dart)
     (hw : ∀ i, (w i).fst = (w (i + 1)).snd) :
@@ -381,13 +387,13 @@ namespace SimpleGraph.IsBipartite
 variable {k : Type*} [CommRing k] {V : Type*} [Finite V] {G : SimpleGraph V} [Fintype G.Dart]
   [DecidableEq V] [∀ v, Fintype (G.neighborSet v)]
 
-/-- **Anticyclic weights vanish on closed walks when the cyclic quotient does.** Let `G` be a
-finite bipartite graph whose signless preprojective algebra `Π⁺(G)` has every element of path
-degree `n + 2` in the span of the commutators. Let `a` be a weight on the words of `n + 2` darts
-which is anticyclic, `a (u, e) = -a (e, u)`, and satisfies the signless relation in the first two
-positions: for every vertex `v`, the weights of the words beginning with a backtrack `d, d.symm`
-based at `v` sum to zero over the darts `d` with head `v`. Then `a` vanishes on every closed walk
-of length `n + 2`. -/
+/-- *Anticyclic weights vanish on closed walks when the cyclic quotient does.* Let {lean}`G` be a
+finite bipartite graph whose signless preprojective algebra $`\Pi^+(G)` has every element of path
+degree $`n + 2` in the span of the commutators. Let {lean}`a` be a weight on the words of $`n + 2`
+darts which is anticyclic, $`a(u, e) = -a(e, u)`, and satisfies the signless relation in the first
+two positions: for every vertex $`v`, the weights of the words beginning with a backtrack $`d`, $`d`
+reversed ({name}`SimpleGraph.Dart.symm`) based at $`v` sum to zero over the darts $`d` with head
+$`v`. Then {lean}`a` vanishes on every closed walk of length $`n + 2`. -/
 theorem eq_zero_of_le_commutatorSubmodule_of_anticyclic (hG : G.IsBipartite) {n : ℕ}
     (hcomm : signlessPreprojectiveGrade k (DoubledQuiver G) (n + 2) ≤
       commutatorSubmodule k (signlessPreprojectiveAlgebra k (DoubledQuiver G)))

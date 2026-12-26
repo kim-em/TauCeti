@@ -8,59 +8,66 @@ module
 public import TauCeti.RepresentationTheory.Lie.EnvelopingExtension.Nilpotent
 public import TauCeti.RepresentationTheory.Lie.CofiniteKernel
 public import TauCeti.Algebra.Lie.UniversalEnveloping.CofiniteRefinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending nilrepresentations across split ideal extensions
 
-Let `ψ : H →ₗ⁅K⁆ LieDerivation K S S` define a split extension `S ⋊⁅ψ⁆ H` of Lie algebras over a
-field, with `S` finite-dimensional, and let `σ` be a finite-dimensional representation of `S`. This
-file extends `σ` to a finite-dimensional representation `ρ` of `S ⋊⁅ψ⁆ H` that keeps control of
-the kernel and of nilpotence on `S`:
+Let $`\psi`, a Lie algebra homomorphism over $`K` from $`H` to the derivations {name}`LieDerivation`
+of $`S`, define a split extension $`S \rtimes_{\psi} H` of Lie algebras over a field, with $`S`
+finite-dimensional, and let $`\sigma` be a finite-dimensional representation of $`S`. This file
+extends $`\sigma` to a finite-dimensional representation $`\rho` of $`S \rtimes_{\psi} H` that keeps
+control of the kernel and of nilpotence on $`S`:
 
-* every element of `S` killed by `ρ` is killed by `σ`;
-* an element of `S` acts nilpotently under `ρ` exactly when it does under `σ`.
+* every element of $`S` killed by $`\rho` is killed by $`\sigma`;
+* an element of $`S` acts nilpotently under $`\rho` exactly when it does under $`\sigma`.
 
-The construction works whenever every derivation `ψ h` takes values in a Lie ideal `N` of `S` that
-acts nilpotently under `σ`. The kernel `I` of the enveloping-algebra extension of `σ` is a cofinite
-two-sided ideal of `U(S)`, and a power of `I ⊔ N.envelopingIdeal` refines it to a cofinite ideal `J`
-stable under the lifted derivations. The representation is then the multiplication-plus-derivation
-action of `S ⋊⁅ψ⁆ H` on `U(S) ⧸ J`.
+The construction works whenever every derivation $`\psi h` takes values in a Lie ideal $`N` of $`S`
+that acts nilpotently under $`\sigma`. The kernel $`I` of the enveloping-algebra extension of
+$`\sigma` is a cofinite two-sided ideal of $`U(S)`, and a power of the join of $`I` and
+{name}`LieIdeal.envelopingIdeal` of $`N` refines it to a cofinite ideal $`J` stable under the lifted
+derivations. The representation is then the multiplication-plus-derivation action
+of $`S \rtimes_{\psi} H` on $`U(S) / J`.
 
-Two choices of `N` give the two cases of Fulton–Harris, Proposition E.5:
+Two choices of $`N` give the two cases of Fulton–Harris, Proposition E.5:
 
-* in characteristic zero, every derivation of a solvable `S` takes values in its nilradical, so a
-  nilrepresentation of `S` extends; the extension is again a nilrepresentation when the nilradical
-  of `S ⋊⁅ψ⁆ H` lies in that of `S`;
-* in any characteristic, when `S ⋊⁅ψ⁆ H` is nilpotent, a representation of `S` by nilpotent
-  operators extends to one of `S ⋊⁅ψ⁆ H` by nilpotent operators.
+* in characteristic zero, every derivation of a solvable $`S` takes values in its nilradical, so a
+  nilrepresentation of $`S` extends; the extension is again a nilrepresentation when the nilradical
+  of $`S \rtimes_{\psi} H` lies in that of $`S`;
+* in any characteristic, when $`S \rtimes_{\psi} H` is nilpotent, a representation of $`S` by
+  nilpotent operators extends to one of $`S \rtimes_{\psi} H` by nilpotent operators.
 
 Iterating these extensions along a flag of ideals is how a faithful nilrepresentation of the centre
 grows into a representation of the whole Lie algebra in the proof of Ado's theorem.
 
-Each theorem also has an internal form, for a Lie algebra `L` with an ideal `S` and a Lie
-subalgebra `H` whose underlying submodules are complementary. The internal statements mention no
-equivalence `L ≃ S ⋊ H`: they compose the extensions above with the inverse of the recognition
-isomorphism `LieIdeal.semiDirectSumEquiv`, which carries `s : S`, viewed in `L`, to `inl s`.
+Each theorem also has an internal form, for a Lie algebra $`L` with an ideal $`S` and a Lie
+subalgebra $`H` whose underlying submodules are complementary. The internal statements mention no
+equivalence $`L \simeq S \rtimes H`: they compose the extensions above with the inverse of the
+recognition isomorphism {name}`LieIdeal.semiDirectSumEquiv`, which carries $`s : S`, viewed in $`L`,
+to $`\operatorname{inl}(s)`.
 
 ## Main results
 
-* `TauCeti.exists_semiDirectSum_rep_of_forall_mem`: the extension for derivations with values in a
-  Lie ideal acting nilpotently.
-* `TauCeti.exists_semiDirectSum_rep_of_isSolvable`: in characteristic zero, a nilrepresentation of a
-  solvable ideal extends, and the extension is a nilrepresentation when the nilradical of the
-  extension lies in that of the ideal.
-* `TauCeti.exists_semiDirectSum_rep_of_isNilpotent`: on a nilpotent split extension, a
+* {forward}`TauCeti.exists_semiDirectSum_rep_of_forall_mem`: the extension for derivations with
+  values in a Lie ideal acting nilpotently.
+* {forward}`TauCeti.exists_semiDirectSum_rep_of_isSolvable`: in characteristic zero, a
+  nilrepresentation of a solvable ideal extends, and the extension is a nilrepresentation when the
+  nilradical of the extension lies in that of the ideal.
+* {forward}`TauCeti.exists_semiDirectSum_rep_of_isNilpotent`: on a nilpotent split extension, a
   representation by nilpotent operators extends to one by nilpotent operators.
-* `LieIdeal.exists_rep_of_isCompl_of_forall_mem`, `LieIdeal.exists_rep_of_isCompl_of_isSolvable`
-  and `LieIdeal.exists_rep_of_isCompl_of_isNilpotent`: the internal forms, building from a
-  representation `σ` of a complemented ideal `S` of `L` a representation of `L` on a possibly
-  different module, keeping the same control of the kernel and of nilpotence on `S`.
+* {forward}`LieIdeal.exists_rep_of_isCompl_of_forall_mem`,
+  {forward}`LieIdeal.exists_rep_of_isCompl_of_isSolvable` and
+  {forward}`LieIdeal.exists_rep_of_isCompl_of_isNilpotent`: the internal forms, building from a
+  representation $`\sigma` of a complemented ideal $`S` of $`L` a representation of $`L` on a
+  possibly different module, keeping the same control of the kernel and of nilpotence on $`S`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   Proposition E.5.
-* S. Asgarli, [*Ado's Theorem*](https://personal.math.ubc.ca/~reichst/Ado%27s-Theorem.pdf),
+* S. Asgarli, [_Ado's Theorem_](https://personal.math.ubc.ca/~reichst/Ado%27s-Theorem.pdf),
   Proposition 2.
 -/
 
@@ -82,9 +89,9 @@ variable {K : Type u} {S : Type v} {H : Type w} {V : Type x}
   [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   (ψ : H →ₗ⁅K⁆ LieDerivation K S S)
 
-/-- The enveloping ideal behind the extensions in this file: a cofinite two-sided ideal of `U(S)`,
-stable under the lifted derivations `ψ h`, contained in the kernel of the enveloping extension of
-`σ`, and with the same nilpotent generators as `σ`. -/
+/-- The enveloping ideal behind the extensions in this file: a cofinite two-sided ideal of $`U(S)`,
+stable under the lifted derivations $`\psi h`, contained in the kernel of the enveloping extension
+of {lean}`σ`, and with the same nilpotent generators as {lean}`σ`. -/
 private theorem exists_stable_envelopingIdeal (N : LieIdeal K S) (σ : S →ₗ⁅K⁆ Module.End K V)
     (hσ : ∀ s ∈ N, IsNilpotent (σ s)) (hψ : ∀ h s, ψ h s ∈ N) :
     ∃ (J : Ideal (UniversalEnvelopingAlgebra K S)) (_ : J.IsTwoSided)
@@ -107,12 +114,13 @@ private theorem exists_stable_envelopingIdeal (N : LieIdeal K S) (σ : S →ₗ�
     N.exists_cofinite_refinement_stableDerivations I fun s hs ↦ (hI s).mpr (hσ s hs)
   exact ⟨_, inferInstance, fun h ↦ hstable (ψ h) (hψ h), hfin, hle, fun s ↦ by rw [hnil, hI]⟩
 
-/-- A finite-dimensional representation `σ` of `S` extends to a finite-dimensional representation
-`ρ` of the split extension `S ⋊⁅ψ⁆ H`, provided every derivation `ψ h` takes values in a Lie ideal
-`N` of `S` whose elements act nilpotently under `σ`. The extension detects every direction of `S`
-that `σ` detects, an element of `S` acts nilpotently under `ρ` exactly when it does under `σ`, and
-when all of `S` acts nilpotently under `σ`, every element whose derivation is locally nilpotent acts
-nilpotently under `ρ`. -/
+/-- A finite-dimensional representation {lean}`σ` of {lean}`S` extends to a finite-dimensional
+representation $`\rho` of the split extension {lean}`S ⋊⁅ψ⁆ H`, provided every derivation $`\psi h`
+takes values in a Lie ideal {lean}`N` of {lean}`S` whose elements act nilpotently under {lean}`σ`.
+The extension detects every direction of {lean}`S` that {lean}`σ` detects, an element of {lean}`S`
+acts nilpotently under $`\rho` exactly when it does under {lean}`σ`, and when all of {lean}`S` acts
+nilpotently under {lean}`σ`, every element whose derivation is locally nilpotent acts nilpotently
+under $`\rho`. -/
 theorem exists_semiDirectSum_rep_of_forall_mem (N : LieIdeal K S) (σ : S →ₗ⁅K⁆ Module.End K V)
     (hσ : ∀ s ∈ N, IsNilpotent (σ s)) (hψ : ∀ h s, ψ h s ∈ N) :
     ∃ (W : Type (max u v)) (_ : AddCommGroup W) (_ : Module K W) (_ : FiniteDimensional K W)
@@ -129,11 +137,11 @@ theorem exists_semiDirectSum_rep_of_forall_mem (N : LieIdeal K S) (σ : S →ₗ
   rw [SemiDirectSum.inl_eq_mk, envelopingQuotientRep_mk_zero, LinearMap.isNilpotent_mulLeft_iff,
     hJnil]
 
-/-- **Extension of nilrepresentations across a split solvable ideal.** In characteristic zero, a
-finite-dimensional representation of a solvable `S` on which the nilradical acts nilpotently extends
-to a finite-dimensional representation `ρ` of `S ⋊⁅ψ⁆ H` that detects every direction of `S`
-detected by `σ`. When the nilradical of `S ⋊⁅ψ⁆ H` lies in the image of the nilradical of `S`, the
-extension is again a nilrepresentation. -/
+/-- *Extension of nilrepresentations across a split solvable ideal.* In characteristic zero, a
+finite-dimensional representation of a solvable {lean}`S` on which the nilradical acts nilpotently
+extends to a finite-dimensional representation $`\rho` of {lean}`S ⋊⁅ψ⁆ H` that detects every
+direction of {lean}`S` detected by {lean}`σ`. When the nilradical of {lean}`S ⋊⁅ψ⁆ H` lies in the
+image of the nilradical of {lean}`S`, the extension is again a nilrepresentation. -/
 theorem exists_semiDirectSum_rep_of_isSolvable [CharZero K] [IsSolvable S]
     (σ : S →ₗ⁅K⁆ Module.End K V) (hσ : ∀ s ∈ LieAlgebra.nilradical K S, IsNilpotent (σ s))
     (hnr : (LieAlgebra.nilradical K (S ⋊⁅ψ⁆ H)).toSubmodule ≤
@@ -148,10 +156,10 @@ theorem exists_semiDirectSum_rep_of_isSolvable [CharZero K] [IsSolvable S]
   obtain ⟨s, hs, rfl⟩ := Submodule.mem_map.mp (hnr hy)
   exact (hρ s).mpr (hσ s hs)
 
-/-- **Extension of nilpotent representations across a nilpotent split extension.** Over any field,
-if `S ⋊⁅ψ⁆ H` is nilpotent, a finite-dimensional representation of `S` by nilpotent operators
-extends to a finite-dimensional representation of `S ⋊⁅ψ⁆ H` by nilpotent operators that detects
-every direction of `S` detected by `σ`. -/
+/-- *Extension of nilpotent representations across a nilpotent split extension.* Over any field, if
+{lean}`S ⋊⁅ψ⁆ H` is nilpotent, a finite-dimensional representation of {lean}`S` by nilpotent
+operators extends to a finite-dimensional representation of {lean}`S ⋊⁅ψ⁆ H` by nilpotent operators
+that detects every direction of {lean}`S` detected by {lean}`σ`. -/
 theorem exists_semiDirectSum_rep_of_isNilpotent [LieRing.IsNilpotent (S ⋊⁅ψ⁆ H)]
     (σ : S →ₗ⁅K⁆ Module.End K V) (hσ : ∀ s, IsNilpotent (σ s)) :
     ∃ (W : Type (max u v)) (_ : AddCommGroup W) (_ : Module K W) (_ : FiniteDimensional K W)
@@ -169,18 +177,21 @@ section Internal
 
 /-! ### The internal form
 
-The theorems above, read for a Lie algebra `L` presented internally by an ideal `S` and a
-complementary Lie subalgebra `H`, through the recognition isomorphism
-`LieIdeal.semiDirectSumEquiv S H hc : ↥S ⋊⁅(LieIdeal.ad S).comp H.incl⁆ ↥H ≃ₗ⁅K⁆ L`, where
-`hc : IsCompl S.toSubmodule H.toSubmodule`. No equivalence appears in the statements. -/
+The theorems above, read for a Lie algebra $`L` presented internally by an ideal $`S` and a
+complementary Lie subalgebra $`H`, through the recognition isomorphism
+{name}`LieIdeal.semiDirectSumEquiv` $`S\ H\ hc`, a Lie algebra isomorphism over $`K` from
+$`S \rtimes_{\operatorname{ad}_S \circ \iota_H} H` to $`L` (with $`\iota_H` the inclusion of $`H`),
+where $`hc` states {name}`IsCompl` for the underlying submodules of $`S` and $`H`. No equivalence
+appears in the statements. -/
 
 variable {K : Type u} {L : Type v} {V : Type x}
   [Field K] [LieRing L] [LieAlgebra K L]
   [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 omit [FiniteDimensional K V] in
-/-- Transport of the kernel control of a representation of `↥S ⋊ ↥H` to `L`, along the inverse
-of the recognition isomorphism, which carries `s : S`, viewed in `L`, to `inl s`. -/
+/-- Transport of the kernel control of a representation of
+{lean}`↥S ⋊⁅(LieIdeal.ad S).comp H.incl⁆ ↥H` to {lean}`L`, along the inverse of the recognition
+isomorphism, which carries $`s : S`, viewed in {lean}`L`, to {name}`SemiDirectSum.inl` $`s`. -/
 private theorem ker_comp_semiDirectSumEquiv_symm_le {S : LieIdeal K L} {H : LieSubalgebra K L}
     (hc : IsCompl S.toSubmodule H.toSubmodule) {W : Type*} [AddCommGroup W] [Module K W]
     (ρ : (↥S ⋊⁅(LieIdeal.ad S).comp H.incl⁆ ↥H) →ₗ⁅K⁆ Module.End K W)
@@ -190,12 +201,12 @@ private theorem ker_comp_semiDirectSumEquiv_symm_le {S : LieIdeal K L} {H : LieS
     rw [LieHom.mem_ker, LieHom.comp_apply, ← LieIdeal.semiDirectSumEquiv_symm_coe_left S H hc]
     exact hs
 
-/-- **Extension across a complemented ideal, internal form.** Let `S` be a finite-dimensional ideal
-of `L` and `H` a complementary Lie subalgebra whose brackets with `S` lie in a Lie ideal `N` of `S`
-acting nilpotently under a finite-dimensional representation `σ` of `S`. Then there is a
-finite-dimensional representation `ρ` of `L`, on a possibly different module, that detects every
-direction of `S` detected by `σ`, and under which an element of `S` acts nilpotently exactly when
-it does under `σ`. -/
+/-- *Extension across a complemented ideal, internal form.* Let {lean}`S` be a finite-dimensional
+ideal of {lean}`L` and {lean}`H` a complementary Lie subalgebra whose brackets with {lean}`S` lie in
+a Lie ideal {lean}`N` of {lean}`S` acting nilpotently under a finite-dimensional representation
+{lean}`σ` of {lean}`S`. Then there is a finite-dimensional representation $`\rho` of {lean}`L`, on a
+possibly different module, that detects every direction of {lean}`S` detected by {lean}`σ`, and
+under which an element of {lean}`S` acts nilpotently exactly when it does under {lean}`σ`. -/
 theorem _root_.LieIdeal.exists_rep_of_isCompl_of_forall_mem (S : LieIdeal K L)
     [FiniteDimensional K S] {H : LieSubalgebra K L} (hc : IsCompl S.toSubmodule H.toSubmodule)
     (N : LieIdeal K S) (σ : S →ₗ⁅K⁆ Module.End K V) (hσ : ∀ s ∈ N, IsNilpotent (σ s))
@@ -210,16 +221,16 @@ theorem _root_.LieIdeal.exists_rep_of_isCompl_of_forall_mem (S : LieIdeal K L)
       rw [LieHom.comp_apply, LieEquiv.coe_toLieHom, LieIdeal.semiDirectSumEquiv_symm_coe_left,
         hiff]⟩
 
-/-- **Extension of nilrepresentations across a complemented solvable ideal, internal form.** In
-characteristic zero, let `S` be a solvable ideal of a finite-dimensional Lie algebra `L` containing
-the nilradical of `L`, complemented by a Lie subalgebra `H`. A finite-dimensional representation
-`σ` of `S` on which the nilradical of `S` acts nilpotently yields a finite-dimensional
-nilrepresentation `ρ` of `L`, on a possibly different module, that detects every direction of `S`
-detected by `σ`.
+/-- *Extension of nilrepresentations across a complemented solvable ideal, internal form.* In
+characteristic zero, let {lean}`S` be a solvable ideal of a finite-dimensional Lie algebra {lean}`L`
+containing the nilradical of {lean}`L`, complemented by a Lie subalgebra {lean}`H`. A
+finite-dimensional representation {lean}`σ` of {lean}`S` on which the nilradical of {lean}`S` acts
+nilpotently yields a finite-dimensional nilrepresentation $`\rho` of {lean}`L`, on a possibly
+different module, that detects every direction of {lean}`S` detected by {lean}`σ`.
 
-The hypothesis `nilradical K L ≤ S` says that the nilradicals of `L` and `S` coincide as subsets of
-`L`, the nilradical of `S` being the part of the nilradical of `L` inside `S`
-(`LieIdeal.restrict_nilradical`). -/
+The hypothesis $`\operatorname{nilradical}(K, L) \le S` says that the nilradicals of {lean}`L` and
+{lean}`S` coincide as subsets of {lean}`L`, the nilradical of {lean}`S` being the part of the
+nilradical of {lean}`L` inside {lean}`S` ({name}`LieIdeal.restrict_nilradical`). -/
 theorem _root_.LieIdeal.exists_rep_of_isCompl_of_isSolvable [CharZero K] [FiniteDimensional K L]
     (S : LieIdeal K L) [IsSolvable S] {H : LieSubalgebra K L}
     (hc : IsCompl S.toSubmodule H.toSubmodule) (hS : LieAlgebra.nilradical K L ≤ S)
@@ -235,11 +246,12 @@ theorem _root_.LieIdeal.exists_rep_of_isCompl_of_isSolvable [CharZero K] [Finite
   lift x to S using hS hx
   exact (hiff x).mpr (hσ x (hnil.mpr hx))
 
-/-- **Extension of nilpotent representations across a complemented ideal of a nilpotent Lie
-algebra, internal form.** Over any field, let `S` be a finite-dimensional ideal of a nilpotent Lie
-algebra `L`, complemented by a Lie subalgebra `H`. A finite-dimensional representation `σ` of `S`
-by nilpotent endomorphisms yields a finite-dimensional representation of `L`, on a possibly
-different module, by nilpotent endomorphisms that detects every direction of `S` detected by `σ`. -/
+/-- *Extension of nilpotent representations across a complemented ideal of a nilpotent Lie algebra,
+internal form.* Over any field, let {lean}`S` be a finite-dimensional ideal of a nilpotent Lie
+algebra {lean}`L`, complemented by a Lie subalgebra {lean}`H`. A finite-dimensional representation
+{lean}`σ` of {lean}`S` by nilpotent endomorphisms yields a finite-dimensional representation of
+{lean}`L`, on a possibly different module, by nilpotent endomorphisms that detects every direction
+of {lean}`S` detected by {lean}`σ`. -/
 theorem _root_.LieIdeal.exists_rep_of_isCompl_of_isNilpotent [LieRing.IsNilpotent L]
     (S : LieIdeal K L) [FiniteDimensional K S] {H : LieSubalgebra K L}
     (hc : IsCompl S.toSubmodule H.toSubmodule) (σ : S →ₗ⁅K⁆ Module.End K V)

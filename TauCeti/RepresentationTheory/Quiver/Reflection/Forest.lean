@@ -7,26 +7,29 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.Forest
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Admissible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of a forest and reflections at sinks
 
 Reflecting a quiver at a sink reverses the arrows incident to the sink and preserves the
-underlying multigraph (`Quiver.nonempty_reflectList_sum_hom_equiv`). When the underlying
-simple graph is a finite forest, `Quiver.exists_isSinkAdmissible_reflectList_equiv` gives a
+underlying multigraph ({name}`Quiver.nonempty_reflectList_sum_hom_equiv`). When the underlying
+simple graph is a finite forest, {forward}`Quiver.exists_isSinkAdmissible_reflectList_equiv` gives a
 converse for orientations without loops or opposing arrows. All parallel arrows along one
 edge must point the same way, but their number may be arbitrary.
 
-To reverse the arrows from `u` to `w`, delete their common edge from the forest. The component
-of `w` has no outgoing arrows and admits a sink ordering. Reflecting along this ordering
+To reverse the arrows from $`u` to $`w`, delete their common edge from the forest. The component
+of $`w` has no outgoing arrows and admits a sink ordering. Reflecting along this ordering
 reverses precisely the arrows over the deleted edge. We repeat this operation on edges
 where the two orientations disagree.
 
 ## References
 
-* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*,
-  Russian Math. Surveys **28** (1973), 17--32.
-* H. Derksen, J. Weyman, *An Introduction to Quiver Representations*, Chapter 4.
+* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_,
+  Russian Math. Surveys *28* (1973), 17--32.
+* H. Derksen, J. Weyman, _An Introduction to Quiver Representations_, Chapter 4.
 -/
 
 public section

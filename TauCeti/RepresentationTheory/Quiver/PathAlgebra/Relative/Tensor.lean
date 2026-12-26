@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.OfArrows
 public import TauCeti.RingTheory.Idempotents.Combination
 import TauCeti.Algebra.Group.Pi.Lemmas
 
+set_option doc.verso true
+
 /-
 Adapted from stages 09 and 12 of the unpublished DGAInfinity-11.1-remaining-milestones
 formalisation by The Tau Ceti contributors.

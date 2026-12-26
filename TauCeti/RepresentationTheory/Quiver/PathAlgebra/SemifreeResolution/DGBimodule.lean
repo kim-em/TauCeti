@@ -11,21 +11,23 @@ public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution
 import TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution.Grading
 import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # The augmented DG bimodule resolution of a DG path algebra
 
-For a finite-vertex quiver and a DG path algebra whose differential kills the vertex
-idempotents, the standard arrow and vertex tensor terms are DG bimodules for the original
-outer actions and the arrow-weight grading. This lifts the scalar cone
-`PathAlgebra.standardResolution` and its augmentation. Their boundary
-is a DG bimodule map. Its cone augments to the diagonal bimodule by multiplication, and
-this augmentation is a quasi-isomorphism. The construction applies to the uncompleted
-two-dimensional Ginzburg algebra, where the suspended generator has degree `-1` for a
-doubled arrow and `-2` for an added loop.
+For a finite-vertex quiver and a DG path algebra whose differential kills the vertex idempotents,
+the standard arrow and vertex tensor terms are DG bimodules for the original outer actions and the
+arrow-weight grading. This lifts the scalar cone
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution.Cone")}`PathAlgebra.standardResolution`
+and its augmentation. Their boundary is a DG bimodule map. Its cone augments to the diagonal
+bimodule by multiplication, and this augmentation is a quasi-isomorphism. The construction applies
+to the uncompleted two-dimensional Ginzburg algebra, where the suspended generator has degree $`-1`
+for a doubled arrow and $`-2` for an added loop.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg
   dg algebras*, Proposition 3.2 ([arXiv:2301.06757](https://arxiv.org/abs/2301.06757)).
 -/
@@ -311,7 +313,7 @@ theorem standardDGBimoduleResolution_eq_cone :
   (rfl)
 
 /-- The differential of a suspended universal derivative has arrow component
-`-∂(d x)` and vertex component the boundary of `∂ x`. -/
+$`-\partial(d x)` and vertex component the boundary of $`\partial x`. -/
 theorem standardDGBimoduleResolution_differential_shiftEquiv_symm_arrowTensorDerivation (x : 𝒜) :
     (standardDGBimoduleResolution hd hdε).differential
         (((arrowTensorDGBimodule hd hdε).shiftEquiv 1).symm (arrowTensorDerivation k Q x), 0) =

@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Extension
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Finite
 
+set_option doc.verso true
+
 /-!
 # A common finite extension lifting projective representations
 
-For a finite group `G` over an algebraically closed field `k`, a single finite central
-extension lifts every projective representation of `G`, up to a normalized scalar rescaling.
-The extension depends only on `k` and `G`, not on the representation or its dimension.
+For a finite group $`G` over an algebraically closed field $`k`, a single finite central
+extension lifts every projective representation of $`G`, up to a normalized scalar rescaling.
+The extension depends only on $`k` and $`G`, not on the representation or its dimension.
 
-Take the product of the groups of `|G|`-th roots of unity indexed by all normalized factor
+Take the product of the groups of $`|G|`-th roots of unity indexed by all normalized factor
 sets with values in those roots. Evaluation is a factor set valued in this finite product.
 Each projective representation can be rescaled to one of the indexing factor sets, so
 evaluation at that coordinate supplies its linearization.
@@ -25,7 +27,7 @@ the Schur multiplier; no minimality or containment in the commutator subgroup is
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 -/
 
 public section
@@ -39,8 +41,8 @@ section
 variable (k G : Type*) [CommMonoid k] [Group G]
 
 /-- The evaluation factor set with one root-of-unity coordinate for each normalized
-root-of-unity factor set of `G`. Its extension simultaneously linearizes projective
-representations when `G` is finite and `k` is algebraically closed. -/
+root-of-unity factor set of {lean}`G`. Its extension simultaneously linearizes projective
+representations when {lean}`G` is finite and {lean}`k` is algebraically closed. -/
 noncomputable def projectiveLiftingFactorSet :
     FactorSet G (FactorSet G (rootsOfUnity (Nat.card G) k) → rootsOfUnity (Nat.card G) k) where
   toFun p α := α p
@@ -86,8 +88,8 @@ variable {k G : Type*} [Field k] [Group G]
   {V : Type*} [AddCommMonoid V] [Module k V]
 
 /-- Every projective representation of a group over an algebraically closed field lifts to the
-same central extension, which is finite when `G` is finite. On every element of the extension,
-the lift agrees up to a scalar with the original representation at its image in `G`. In
+same central extension, which is finite when {lean}`G` is finite. On every element of the extension,
+the lift agrees up to a scalar with the original representation at its image in {lean}`G`. In
 particular, the kernel acts by scalars. -/
 theorem IsProjectiveRep.exists_commonExtension_linearization [IsAlgClosed k]
     {ρ : G → V ≃ₗ[k] V} {α : G → G → kˣ} (hρ : IsProjectiveRep ρ α) :

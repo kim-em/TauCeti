@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.RepresentationTheory.LevelForms.Basic
 
+set_option doc.verso true
+
 /-!
 # The unweighted class-sum model of level forms
 
 Evaluation at double coset representatives realizes level forms as a product of stabilizer
-invariants. Equip that product with its `ℓ²` inner product to obtain the unweighted class sum,
-which is the usual class-sum pairing at levels with trivial stabilizers.
+invariants. Equip that product with its $`\mathcal{l}^2` inner product to obtain the unweighted
+class sum, which is the usual class-sum pairing at levels with trivial stabilizers.
 -/
 
 public section
@@ -25,8 +27,9 @@ namespace Representation
 
 variable {G : Type*} [Group G] {J : Subgroup G} {R M : Type*}
 
-/-- The `ℓ²` product of the stabilizer-invariant coefficient spaces at the representatives `c`.
-For normed coefficients and finitely many classes it carries the class-sum norm. -/
+/-- The $`\mathcal{l}^2` product of the stabilizer-invariant coefficient spaces at the
+representatives {lean}`c`. For normed coefficients and finitely many classes it carries the
+class-sum norm. -/
 abbrev levelFormsL2 [CommRing R] [AddCommGroup M] [Module R M]
     (ρ : Representation R Jᵐᵒᵖ M) (Γ : Subgroup G)
     (c : DoubleCoset.Quotient (Γ : Set G) J → G) :=
@@ -37,20 +40,21 @@ variable [CommRing R] [AddCommGroup M] [Module R M]
   (ρ : Representation R Jᵐᵒᵖ M) (Γ : Subgroup G)
   (c : DoubleCoset.Quotient (Γ : Set G) J → G)
 
-/-- Evaluation at representatives identifies level forms with their `ℓ²` model. -/
+/-- Evaluation at representatives identifies level forms with their $`\mathcal{l}^2` model. -/
 noncomputable def levelFormsEquivL2 (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q) :
     ρ.levelForms Γ ≃ₗ[R] ρ.levelFormsL2 Γ c :=
   (ρ.levelFormsEquivPi Γ c hc).trans (WithLp.linearEquiv 2 R _).symm
 
-/-- Evaluation in the `ℓ²` model gives the original coefficient at the representative. -/
+/-- Evaluation in the $`\mathcal{l}^2` model gives the original coefficient at the representative.
+-/
 @[simp] theorem coe_levelFormsEquivL2_apply (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
     (f : ρ.levelForms Γ) (q : DoubleCoset.Quotient (Γ : Set G) J) :
     ((ρ.levelFormsEquivL2 Γ c hc f).ofLp q : M) = (f : G → M) (c q) := by
   simp only [levelFormsEquivL2, LinearEquiv.trans_apply, WithLp.coe_symm_linearEquiv,
     WithLp.ofLp_toLp, coe_levelFormsEquivPi_apply]
 
-/-- The form reconstructed from an `ℓ²` tuple `z` takes the value `ρ (op u) (z.ofLp q)`
-at `γ * c q * u` for `γ ∈ Γ` and `u ∈ J`. -/
+/-- The form reconstructed from an $`\mathcal{l}^2` tuple {lean}`z` takes the value
+{lean}`ρ (op u) (z.ofLp q)` at {lean}`γ * c q * u` for $`\gamma \in \Gamma` and $`u \in J`. -/
 theorem levelFormsEquivL2_symm_apply (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
     (z : ρ.levelFormsL2 Γ c) (q : DoubleCoset.Quotient (Γ : Set G) J)
     {γ : G} (hγ : γ ∈ Γ) (u : J) :
@@ -58,7 +62,8 @@ theorem levelFormsEquivL2_symm_apply (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
   simpa only [levelFormsEquivL2, LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
     WithLp.coe_linearEquiv] using levelFormsEquivPi_symm_apply c hc z.ofLp q hγ u
 
-/-- The form recovered from an `ℓ²` tuple takes the prescribed value at each representative. -/
+/-- The form recovered from an $`\mathcal{l}^2` tuple takes the prescribed value at each
+representative. -/
 @[simp] theorem levelFormsEquivL2_symm_apply_rep (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q)
     (z : ρ.levelFormsL2 Γ c) (q : DoubleCoset.Quotient (Γ : Set G) J) :
     ((ρ.levelFormsEquivL2 Γ c hc).symm z : G → M) (c q) = (z.ofLp q : M) := by

@@ -20,28 +20,33 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 public import TauCeti.RepresentationTheory.Tensor.Power
 -- `PiTensorProduct.toMatrix_map` computes the entries of a tensor power.
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of a representation
 
-The **matrix coefficient** of a representation `ρ` at a linear form `ξ` and a vector `x` is the
-function `g ↦ ξ (ρ g x)` on the group. If `ξ` and `x` are invariant under an element `k`, then it
-does not change when `g` is conjugated by `k`. For a representation of a power `I → G` and a
-diagonal element this is invariance under simultaneous conjugation. So, if `ξ` and `x` are fixed by
-every diagonal element, the coefficient is a function on tuples up to simultaneous conjugation.
+The *matrix coefficient* of a representation $`\rho` at a linear form $`\xi` and a vector $`x` is
+the function $`g \mapsto \xi(\rho(g)(x))` on the group. If $`\xi` and $`x` are invariant under an
+element $`k`, then it does not change when $`g` is conjugated by $`k`. For a representation of a
+power $`I \to G` and a diagonal element this is invariance under simultaneous conjugation. So, if
+$`\xi` and $`x` are fixed by every diagonal element, the coefficient is a function on tuples up to
+simultaneous conjugation.
 
-The matrix coefficients of a representation `ρ` against a basis `b` of its carrier are the
-functions `g ↦ LinearMap.toMatrix b b (ρ g) i j` on the group.  A property of a representation is
-often expressed by asking that all of them lie in some fixed algebra `A` of functions on the group:
-that they are polynomial in the entries of `g`, say, or bounded, or continuous.
+The matrix coefficients of a representation $`\rho` against a basis $`b` of its carrier are the
+functions $`g \mapsto M(g)_{i j}`, with $`M(g)` the matrix {name}`LinearMap.toMatrix` of $`\rho(g)`
+against $`b` and $`b`, on the group. A property of a representation is often expressed by asking
+that all of them lie in some fixed algebra $`A` of functions on the group: that they are polynomial
+in the entries of $`g`, say, or bounded, or continuous.
 
-This file also collects the closure properties of such a condition that hold for *every* subalgebra
-`A`, so that a proof of the condition never has to be repeated for each choice:
+This file also collects the closure properties of such a condition that hold for _every_ subalgebra
+$`A`, so that a proof of the condition never has to be repeated for each choice:
 
 * a surjective intertwining map carries the condition from source to target, because a basis vector
   of the target lifts to a vector of the source, and the entries against the target basis are then
   fixed linear combinations of the entries against the source basis, with coefficients read off the
-  lift and independent of `g`;
+  lift and independent of $`g`;
 * changing the basis of a single representation is the special case of the identity map, so the
   condition is basis independent;
 * against the basis of pure tensors of basis vectors, the matrix coefficients of a tensor power of a
@@ -50,34 +55,36 @@ This file also collects the closure properties of such a condition that hold for
   are the products of matrix coefficients of the two factors.
 
 All but the last need only a commutative semiring of scalars; the tensor-product entries are read
-off `TensorProduct.toMatrix_map`, which Mathlib states over a commutative ring.
+off {name}`TensorProduct.toMatrix_map`, which Mathlib states over a commutative ring.
 
 ## Main results
 
-* `Representation.matrixCoefficient`: the function `g ↦ ξ (ρ g x)`.
-* `Representation.matrixCoefficient_conj`: invariance under conjugation by an element that fixes
-  the linear form and the vector.
-* `Representation.matrixCoefficient_conj_const`: the same for simultaneous conjugation of tuples.
-* `Representation.matrixCoefficient_tprod`: the coefficient of a tensor product of representations
-  at pure tensors is the product of the coefficients.
-* `Representation.toMatrix_apply_eq_matrixCoefficient`: the entries of the matrix of `ρ g` against
-  a basis are the matrix coefficients at the coordinate forms and the basis vectors.
-* `Representation.toMatrix_mem_of_toMatrix_mem_of_surjective`: the matrix coefficients of a
+* {forward}`Representation.matrixCoefficient`: the function $`g \mapsto \xi(\rho(g)(x))`.
+* {forward}`Representation.matrixCoefficient_conj`: invariance under conjugation by an element that
+  fixes the linear form and the vector.
+* {forward}`Representation.matrixCoefficient_conj_const`: the same for simultaneous conjugation of
+  tuples.
+* {forward}`Representation.matrixCoefficient_tprod`: the coefficient of a tensor product of
+  representations at pure tensors is the product of the coefficients.
+* {forward}`Representation.toMatrix_apply_eq_matrixCoefficient`: the entries of the matrix of
+  $`\rho g` against a basis are the matrix coefficients at the coordinate forms and the basis
+  vectors.
+* {forward}`Representation.toMatrix_mem_of_toMatrix_mem_of_surjective`: the matrix coefficients of a
   quotient representation stay inside any subalgebra containing those of the source.
-* `Representation.toMatrix_mem_of_toMatrix_mem`: changing basis keeps the matrix
+* {forward}`Representation.toMatrix_mem_of_toMatrix_mem`: changing basis keeps the matrix
   coefficients inside any subalgebra.
-* `Representation.toMatrix_tensorPower` and
-  `Representation.toMatrix_tensorPower_mem`: the matrix coefficients of a tensor power are
+* {forward}`Representation.toMatrix_tensorPower` and
+  {forward}`Representation.toMatrix_tensorPower_mem`: the matrix coefficients of a tensor power are
   products of matrix coefficients, hence stay inside any subalgebra containing those of the
   representation.
-* `Representation.toMatrix_tprod` and `Representation.toMatrix_tprod_mem`: the
+* {forward}`Representation.toMatrix_tprod` and {forward}`Representation.toMatrix_tprod_mem`: the
   matrix coefficients of a tensor product are products of matrix coefficients, hence stay inside
   any subalgebra containing those of the two factors.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
-  arXiv:2102.13459 (2021), Section VIII.3, for coefficients of representations of `I → G`.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
+  arXiv:2102.13459 (2021), Section VIII.3, for coefficients of representations of $`I \to G`.
 -/
 
 public section
@@ -95,8 +102,8 @@ section Monoid
 
 variable [Monoid G] (ρ : Representation R G V) (ξ ξ' : Module.Dual R V) (x x' : V)
 
-/-- The matrix coefficient of a representation at a linear form `ξ` and a vector `x`: the function
-`g ↦ ξ (ρ g x)`. -/
+/-- The matrix coefficient of a representation at a linear form {lean}`ξ` and a vector {lean}`x`:
+the function $`g \mapsto \xi(\rho(g)(x))`. -/
 def matrixCoefficient (g : G) : R := ξ (ρ g x)
 
 /-- The value of a matrix coefficient. -/
@@ -147,12 +154,13 @@ theorem matrixCoefficient_trivial (g : G) :
     (Representation.trivial R G V).matrixCoefficient ξ x g = ξ x := by
   simp [matrixCoefficient_apply]
 
-/-- If `k` fixes the vector, then right multiplication by `k` does not change the coefficient. -/
+/-- If {lean}`k` fixes the vector, then right multiplication by {lean}`k` does not change the
+coefficient. -/
 theorem matrixCoefficient_mul_right {k : G} (hx : ρ k x = x) (g : G) :
     ρ.matrixCoefficient ξ x (g * k) = ρ.matrixCoefficient ξ x g := by
   simp [matrixCoefficient_apply, hx]
 
-/-- If `k` fixes the linear form, then left multiplication by `k` does not change the
+/-- If {lean}`k` fixes the linear form, then left multiplication by {lean}`k` does not change the
 coefficient. -/
 theorem matrixCoefficient_mul_left {k : G} (hξ : ξ ∘ₗ ρ k = ξ) (g : G) :
     ρ.matrixCoefficient ξ x (k * g) = ρ.matrixCoefficient ξ x g := by
@@ -166,7 +174,7 @@ theorem matrixCoefficient_tprod (σ : Representation R G U) (η : Module.Dual R 
       ρ.matrixCoefficient ξ x g * σ.matrixCoefficient η y g := by
   simp [matrixCoefficient_apply]
 
-/-- The entries of the matrix of `ρ g` against a basis are the matrix coefficients at the
+/-- The entries of the matrix of {lean}`ρ g` against a basis are the matrix coefficients at the
 coordinate forms and the basis vectors. -/
 theorem toMatrix_apply_eq_matrixCoefficient {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι R V) (g : G) (i j : ι) :
@@ -179,8 +187,8 @@ section Group
 
 variable [Group G]
 
-/-- If `k` fixes the linear form and the vector, then conjugation by `k` does not change the
-matrix coefficient. -/
+/-- If {lean}`k` fixes the linear form and the vector, then conjugation by {lean}`k` does not change
+the matrix coefficient. -/
 theorem matrixCoefficient_conj (ρ : Representation R G V) {ξ : Module.Dual R V} {x : V} {k : G}
     (hξ : ξ ∘ₗ ρ k = ξ) (hx : ρ k x = x) (g : G) :
     ρ.matrixCoefficient ξ x (k * g * k⁻¹) = ρ.matrixCoefficient ξ x g := by
@@ -188,8 +196,8 @@ theorem matrixCoefficient_conj (ρ : Representation R G V) {ξ : Module.Dual R V
     simpa using congrArg (ρ k⁻¹) hx.symm
   rw [matrixCoefficient_mul_right ρ ξ x hx', matrixCoefficient_mul_left ρ ξ x hξ]
 
-/-- If the diagonal element of `h` fixes the linear form and the vector, then simultaneous
-conjugation of a tuple by `h` does not change the matrix coefficient. -/
+/-- If the diagonal element of {lean}`h` fixes the linear form and the vector, then simultaneous
+conjugation of a tuple by {lean}`h` does not change the matrix coefficient. -/
 theorem matrixCoefficient_conj_const {I : Type*} (ρ : Representation R (I → G) V)
     {ξ : Module.Dual R V} {x : V} {h : G} (hξ : ξ ∘ₗ ρ (Function.const I h) = ξ)
     (hx : ρ (Function.const I h) x = x) (g : I → G) :
@@ -209,10 +217,11 @@ variable {k : Type u} [CommSemiring k] {G : Type z} [Monoid G] {W : Type v} [Add
   [Module k W]
 variable {V : Type y} [AddCommMonoid V] [Module k V]
 
-/-- **The matrix coefficients of a quotient representation stay inside any subalgebra of
-functions.**  If `σ` is the image of `ρ` under a surjective intertwining map, and every matrix
-coefficient of `ρ` against a basis of the source lies in a subalgebra `A` of the functions on the
-group, then so does every matrix coefficient of `σ` against a basis of the target. -/
+/-- *The matrix coefficients of a quotient representation stay inside any subalgebra of functions.*
+If {lean}`σ` is the image of {lean}`ρ` under a surjective intertwining map, and every matrix
+coefficient of {lean}`ρ` against a basis of the source lies in a subalgebra {lean}`A` of the
+functions on the group, then so does every matrix coefficient of {lean}`σ` against a basis of the
+target. -/
 theorem toMatrix_mem_of_toMatrix_mem_of_surjective (A : Subalgebra k (G → k))
     {ι : Type w} [Fintype ι] [DecidableEq ι] {κ : Type x} [Fintype κ] [DecidableEq κ]
     (b : Module.Basis ι k W) (c : Module.Basis κ k V)
@@ -243,9 +252,9 @@ theorem toMatrix_mem_of_toMatrix_mem_of_surjective (A : Subalgebra k (G → k))
   exact Subalgebra.sum_mem _ fun p _ =>
     Subalgebra.sum_mem _ fun l _ => Subalgebra.smul_mem _ (h p l) _
 
-/-- **Changing basis keeps the matrix coefficients inside any subalgebra of functions**: if every
-matrix coefficient of `ρ` against one basis lies in a subalgebra `A` of the functions on the group,
-so does every matrix coefficient against any other basis. -/
+/-- *Changing basis keeps the matrix coefficients inside any subalgebra of functions*: if every
+matrix coefficient of {lean}`ρ` against one basis lies in a subalgebra {lean}`A` of the functions on
+the group, so does every matrix coefficient against any other basis. -/
 theorem toMatrix_mem_of_toMatrix_mem (A : Subalgebra k (G → k))
     {ι : Type w} [Fintype ι] [DecidableEq ι] {κ : Type x} [Fintype κ] [DecidableEq κ]
     (b : Module.Basis ι k W) (c : Module.Basis κ k W)
@@ -254,8 +263,9 @@ theorem toMatrix_mem_of_toMatrix_mem (A : Subalgebra k (G → k))
     (fun g => LinearMap.toMatrix c c (ρ g) i j) ∈ A :=
   toMatrix_mem_of_toMatrix_mem_of_surjective A b c (.id ρ) (fun v => ⟨v, rfl⟩) h i j
 
-/-- Against the basis of pure tensors of basis vectors, a matrix coefficient of the `d`-fold tensor
-power of `ρ` is the product of the `d` matrix coefficients of `ρ` listed by the two indices. -/
+/-- Against the basis of pure tensors of basis vectors, a matrix coefficient of the {lean}`d`-fold
+tensor power of {lean}`ρ` is the product of the {lean}`d` matrix coefficients of {lean}`ρ` listed by
+the two indices. -/
 theorem toMatrix_tensorPower {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι k W)
     (ρ : Representation k G W) (d : ℕ) (g : G) (i j : Fin d → ι) :
     LinearMap.toMatrix (Basis.piTensorProduct fun _ : Fin d => b)
@@ -264,7 +274,7 @@ theorem toMatrix_tensorPower {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Mo
   rw [_root_.Representation.tensorPower_apply, PiTensorProduct.toMatrix_map,
     Matrix.kroneckerPi_apply]
 
-/-- **The matrix coefficients of a tensor power stay inside any subalgebra of functions**
+/-- *The matrix coefficients of a tensor power stay inside any subalgebra of functions*
 containing those of the representation. -/
 theorem toMatrix_tensorPower_mem (A : Subalgebra k (G → k))
     {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι k W)
@@ -300,7 +310,7 @@ theorem toMatrix_tprod {ι : Type w} [Fintype ι] [DecidableEq ι]
   rw [Representation.tprod_apply, TensorProduct.toMatrix_map]
   simp [Matrix.kroneckerMap_apply]
 
-/-- **The matrix coefficients of a tensor product stay inside any subalgebra of functions**
+/-- *The matrix coefficients of a tensor product stay inside any subalgebra of functions*
 containing those of the two factors. -/
 theorem toMatrix_tprod_mem (A : Subalgebra k (G → k))
     {ι : Type w} [Fintype ι] [DecidableEq ι] {κ : Type x} [Fintype κ] [DecidableEq κ]

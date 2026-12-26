@@ -10,92 +10,112 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.IntrinsicFormality.Crit
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Loop.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Idempotents
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Minimal `A∞` deformations and intrinsic formality of zigzag algebras
+# Minimal $`A_\infty` deformations and intrinsic formality of zigzag algebras
 
-For any finite simple graph `G` and commutative ring `k`, the public componentwise zigzag algebra
-`TauCeti.zigzagAlgebra k G` carries the signed path-length grading
-`TauCeti.zigzagAlgebraIntegerGrade` (including the dual-number degree-two generator on
+For any finite simple graph $`G` and commutative ring $`k`, the public componentwise zigzag algebra
+{name}`TauCeti.zigzagAlgebra` of $`k` and $`G` carries the signed path-length grading
+{name}`TauCeti.zigzagAlgebraIntegerGrade` (including the dual-number degree-two generator on
 isolated-vertex components). Regarded as a differential graded algebra with zero differential, it
-becomes the strict `A∞` algebra `TauCeti.zigzagAlgebraStrictAInfinityAlgebra k G`.
+becomes the strict $`A_\infty` algebra {forward}`TauCeti.zigzagAlgebraStrictAInfinityAlgebra` of
+$`k` and $`G`.
 
-Following Liu and Wang (Section 4), a **minimal strictly unital `A∞` deformation** of
-`zigzagAlgebra k G` (`TauCeti.IsZigzagAInfinityDeformation`) is an `A∞` algebra structure `𝒜` on the
-carrier `zigzagAlgebra k G` whose internal grading is `zigzagAlgebraIntegerGrade k G`, whose unary
-operation `m₁` vanishes, whose binary operation `m₂` is the associative multiplication of
-`zigzagAlgebra k G`, and for which `1` is a strict unit. Strict unitality is essential already for
-the one-vertex graph `A₁`: there `zigzagAlgebra k G ≅ k[ε]/(ε²)` with `|ε| = 2`, so degree counting
-alone permits operations such as `m₄(ε, ε, 1, 1)` in degree `2`, whereas strict unitality forces
-every operation `mₙ` (`n ≥ 3`) to vanish in every characteristic
-(`TauCeti.IsZigzagAInfinityDeformation.m_eq_zero_of_subsingleton`).
+Following Liu and Wang (Section 4), a *minimal strictly unital $`A_\infty` deformation* of
+$`\operatorname{zigzagAlgebra}(k, G)` ({forward}`TauCeti.IsZigzagAInfinityDeformation`) is an
+$`A_\infty` algebra structure $`\mathcal{A}` on the carrier $`\operatorname{zigzagAlgebra}(k, G)`
+whose internal grading is $`\operatorname{zigzagAlgebraIntegerGrade}(k, G)`, whose unary operation
+$`m_1` vanishes, whose binary operation $`m_2` is the associative multiplication of
+$`\operatorname{zigzagAlgebra}(k, G)`, and for which $`1` is a strict unit. Strict unitality is
+essential already for the one-vertex graph $`A_1`: there
+$`\operatorname{zigzagAlgebra}(k, G) \cong k[\varepsilon]/(\varepsilon^2)` with
+$`|\varepsilon| = 2`, so degree counting alone permits operations such as
+$`m_4(\varepsilon, \varepsilon, 1, 1)` in degree $`2`, whereas strict unitality forces every
+operation $`m_n` ($`n \ge 3`) to vanish in every characteristic
+({forward}`TauCeti.IsZigzagAInfinityDeformation.m_eq_zero_of_subsingleton`).
 
-The path-graded zigzag algebra is **intrinsically formal**
-(`TauCeti.IsZigzagAlgebraIntrinsicallyFormal k G`) when every minimal strictly unital `A∞`
-deformation on `zigzagAlgebra k G` is formal, equivalently `A∞` isomorphic to
-`zigzagAlgebraStrictAInfinityAlgebra k G`. Because `zigzagAlgebraEquiv` and
-`zigzagAlgebraEquivNonisolated` are graded algebra isomorphisms, minimal strictly unital
-deformations and their formality pull back along graph isomorphisms (`SimpleGraph.Iso`) and, on
-connected graphs with at least two vertices, correspond to minimal strictly unital deformations on
-the relation quotient `nonisolatedZigzagQuotient k G`. In particular:
+The path-graded zigzag algebra is *intrinsically formal*
+({forward}`TauCeti.IsZigzagAlgebraIntrinsicallyFormal` of $`k` and $`G`) when every minimal strictly
+unital $`A_\infty` deformation on $`\operatorname{zigzagAlgebra}(k, G)` is formal, equivalently
+$`A_\infty` isomorphic to {forward}`TauCeti.zigzagAlgebraStrictAInfinityAlgebra` of $`k` and $`G`.
+Because {forward_lean (ns := TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal)}`zigzagAlgebraEquiv`
+and
+{forward_lean (ns := TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal)}`zigzagAlgebraEquivNonisolated`
+are graded algebra isomorphisms, minimal strictly unital deformations and their formality pull back
+along graph isomorphisms ({name}`SimpleGraph.Iso`) and, on connected graphs with at least two
+vertices, correspond to minimal strictly unital deformations on the relation quotient
+$`\operatorname{nonisolatedZigzagQuotient}(k, G)`. In particular:
 
-* When `V` is a subsingleton (the Dynkin `A₁` graph and the empty graph), `zigzagAlgebra k G` has no
-  nontrivial minimal strictly unital `A∞` deformations and is intrinsically formal over every
-  commutative ring (`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_subsingleton`).
+* When $`V` is a subsingleton (the Dynkin $`A_1` graph and the empty graph),
+  $`\operatorname{zigzagAlgebra}(k, G)` has no nontrivial minimal strictly unital $`A_\infty`
+  deformations and is intrinsically formal over every commutative ring
+  ({forward}`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_subsingleton`).
 * On any connected graph with at least two vertices, vanishing of the Hochschild obstruction groups
-  `HH^{n, 2 - n}` (`n ≥ 3`) of `zigzagStrictAInfinityAlgebra` implies intrinsic formality over every
-  commutative ring
-  (`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt_nonisolated`).
+  $`\operatorname{HH}^{n, 2 - n}` ($`n \ge 3`) of
+  {forward_lean (ns := TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal)}`zigzagStrictAInfinityAlgebra`
+  implies intrinsic formality over every commutative ring
+  ({forward}`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt_nonisolated`).
 * On any connected graph with at least two vertices, a non-formal loop deformation on
-  `nonisolatedZigzagQuotient` transports to a non-formal minimal strictly unital `A∞` deformation on
-  `zigzagAlgebra k G`, refuting intrinsic formality
-  (`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isFormal_zigzagLoopAInfinityAlgebra`);
+  {forward_lean (ns := TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal)}`nonisolatedZigzagQuotient`
+  transports to a non-formal minimal strictly unital $`A_\infty` deformation on
+  $`\operatorname{zigzagAlgebra}(k, G)`, refuting intrinsic formality
+  ({forward}`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isFormal_zigzagLoopAInfinityAlgebra`);
   for the resulting degree, affine, and non-Dynkin tree non-formality theorems (and Liu--Wang's
-  Example 4.7) see `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal`,
-  `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`,
-  `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Basic`,
-  `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.E`, and
-  `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Tree`.
+  Example 4.7) see
+  {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal`,
+  {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Four`,
+  {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Basic`,
+  {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.E`, and
+  {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Tree`.
 
 ## Main definitions
 
-* `TauCeti.zigzagAlgebraStrictAInfinityAlgebra`: the public zigzag algebra `zigzagAlgebra k G` as a
-  minimal strictly unital `A∞` algebra with `m₂` the product and all other operations zero.
-* `TauCeti.IsZigzagAInfinityDeformation`: minimal strictly unital `A∞` deformations of the
-  path-graded public zigzag algebra `zigzagAlgebra k G`.
-* `TauCeti.zigzagAlgebraLoopAInfinityAlgebra`: loop deformations transported along
-  `zigzagAlgebraEquivNonisolated` to `zigzagAlgebra k G` on connected graphs with at least two
-  vertices.
-* `TauCeti.IsZigzagAlgebraIntrinsicallyFormal`: intrinsic formality of the path-graded public zigzag
-  algebra with respect to minimal strictly unital `A∞` deformations.
+* {forward}`TauCeti.zigzagAlgebraStrictAInfinityAlgebra`: the public zigzag algebra
+  $`\operatorname{zigzagAlgebra}(k, G)` as a minimal strictly unital $`A_\infty` algebra with $`m_2`
+  the product and all other operations zero.
+* {forward}`TauCeti.IsZigzagAInfinityDeformation`: minimal strictly unital $`A_\infty` deformations
+  of the path-graded public zigzag algebra $`\operatorname{zigzagAlgebra}(k, G)`.
+* {forward}`TauCeti.zigzagAlgebraLoopAInfinityAlgebra`: loop deformations transported along
+  {forward_lean (ns := TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal)}`zigzagAlgebraEquivNonisolated`
+  to $`\operatorname{zigzagAlgebra}(k, G)` on connected graphs with at least two vertices.
+* {forward}`TauCeti.IsZigzagAlgebraIntrinsicallyFormal`: intrinsic formality of the path-graded
+  public zigzag algebra with respect to minimal strictly unital $`A_\infty` deformations.
 
 ## Main results
 
-* `TauCeti.IsZigzagAInfinityDeformation.isFormal_iff_exists_isIso`: a minimal strictly unital
-  deformation is formal if and only if it is `A∞` isomorphic to
-  `zigzagAlgebraStrictAInfinityAlgebra k G`.
-* `TauCeti.IsZigzagAInfinityDeformation.m_eq_zero_of_subsingleton` and
-  `TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_subsingleton`: on a graph with at most one vertex
-  (`A₁` or empty), every minimal strictly unital `A∞` deformation is strict, hence formal, over any
-  commutative ring.
-* `TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt` and
-  `TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt_nonisolated`:
-  Kadeishvili's vanishing criterion for `IsZigzagAlgebraIntrinsicallyFormal`.
-* `TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isFormal_zigzagLoopAInfinityAlgebra`: any
-  non-formal loop deformation on `nonisolatedZigzagQuotient` refutes
-  `IsZigzagAlgebraIntrinsicallyFormal` on a connected graph with at least two vertices.
-* `SimpleGraph.Iso.isZigzagAlgebraIntrinsicallyFormal_iff`: invariance of
-  `IsZigzagAlgebraIntrinsicallyFormal` under graph isomorphism (across arbitrary vertex universes).
+* {forward}`TauCeti.IsZigzagAInfinityDeformation.isFormal_iff_exists_isIso`: a minimal strictly
+  unital deformation is formal if and only if it is $`A_\infty` isomorphic to
+  $`\operatorname{zigzagAlgebraStrictAInfinityAlgebra}(k, G)`.
+* {forward}`TauCeti.IsZigzagAInfinityDeformation.m_eq_zero_of_subsingleton` and
+  {forward}`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_subsingleton`: on a graph with at most one
+  vertex ($`A_1` or empty), every minimal strictly unital $`A_\infty` deformation is strict, hence
+  formal, over any commutative ring.
+* {forward}`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt` and
+  {forward}`TauCeti.isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt_nonisolated`:
+  Kadeishvili's vanishing criterion for
+  {forward (full := TauCeti.IsZigzagAlgebraIntrinsicallyFormal)}`IsZigzagAlgebraIntrinsicallyFormal`.
+* {forward}`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isFormal_zigzagLoopAInfinityAlgebra`:
+  any non-formal loop deformation on
+  {forward_lean (ns := TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal)}`nonisolatedZigzagQuotient`
+  refutes
+  {forward (full := TauCeti.IsZigzagAlgebraIntrinsicallyFormal)}`IsZigzagAlgebraIntrinsicallyFormal`
+  on a connected graph with at least two vertices.
+* {forward}`SimpleGraph.Iso.isZigzagAlgebraIntrinsicallyFormal_iff`: invariance of
+  {forward (full := TauCeti.IsZigzagAlgebraIntrinsicallyFormal)}`IsZigzagAlgebraIntrinsicallyFormal`
+  under graph isomorphism (across arbitrary vertex universes).
 
 ## References
 
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, Section 4.
-* M. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3, for the
-  path-length grading and the `A₁` dual-number convention.
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+* M. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3, for the
+  path-length grading and the $`A_1` dual-number convention.
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1--3.4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1--3.4.
 -/
 
 public section
@@ -106,68 +126,72 @@ attribute [local instance] zigzagAlgebraIntegerGradedAlgebra
 
 universe u v w
 
-/-! ### The strict `A∞` algebra of the public zigzag algebra -/
+/-! ### The strict $`A_\infty` algebra of the public zigzag algebra -/
 
 section Strict
 
 variable (k : Type w) [CommRing k] {V : Type u} [Finite V] (G : SimpleGraph V)
 
-/-- **The strict `A∞` algebra of the public zigzag algebra** `zigzagAlgebra k G`: the signed
-path-length graded algebra `zigzagAlgebraIntegerGrade k G` regarded as a differential graded algebra
-with zero differential, so `m₂` is multiplication and `mₙ = 0` for `n ≠ 2`. -/
+/-- *The strict $`A_\infty` algebra of the public zigzag algebra* {lean}`zigzagAlgebra k G`: the
+signed path-length graded algebra {lean}`zigzagAlgebraIntegerGrade k G` regarded as a differential
+graded algebra with zero differential, so $`m_2` is multiplication and $`m_n = 0` for $`n \ne 2`. -/
 noncomputable def zigzagAlgebraStrictAInfinityAlgebra : AInfinityAlgebra k (zigzagAlgebra k G) :=
   (isDGAlgebra_zero (zigzagAlgebraIntegerGrade k G)).toIsNonUnitalDGAlgebra.toAInfinityAlgebra
 
-/-- The internal grading of `zigzagAlgebraStrictAInfinityAlgebra` is
-`zigzagAlgebraInternalGrading`. -/
+/-- The internal grading of {name}`zigzagAlgebraStrictAInfinityAlgebra` is
+{name}`zigzagAlgebraInternalGrading`. -/
 @[simp]
 theorem zigzagAlgebraStrictAInfinityAlgebra_grading :
     (zigzagAlgebraStrictAInfinityAlgebra k G).grading = zigzagAlgebraInternalGrading k G := by
   ext p
   simp [zigzagAlgebraStrictAInfinityAlgebra]
 
-/-- The graded pieces of `zigzagAlgebraStrictAInfinityAlgebra` are `zigzagAlgebraIntegerGrade`. -/
+/-- The graded pieces of {name}`zigzagAlgebraStrictAInfinityAlgebra` are
+{name}`zigzagAlgebraIntegerGrade`. -/
 theorem zigzagAlgebraStrictAInfinityAlgebra_grading_piece :
     (zigzagAlgebraStrictAInfinityAlgebra k G).grading.piece = zigzagAlgebraIntegerGrade k G :=
   congrArg InternalGrading.piece (zigzagAlgebraStrictAInfinityAlgebra_grading k G)
 
-/-- The unary operation of `zigzagAlgebraStrictAInfinityAlgebra` vanishes. -/
+/-- The unary operation of {name}`zigzagAlgebraStrictAInfinityAlgebra` vanishes. -/
 @[simp]
 theorem zigzagAlgebraStrictAInfinityAlgebra_m_one_apply (x : Fin 1 → zigzagAlgebra k G) :
     (zigzagAlgebraStrictAInfinityAlgebra k G).m 1 x = 0 := by
   simp [zigzagAlgebraStrictAInfinityAlgebra]
 
-/-- The differential of `zigzagAlgebraStrictAInfinityAlgebra` vanishes. -/
+/-- The differential of {name}`zigzagAlgebraStrictAInfinityAlgebra` vanishes. -/
 @[simp]
 theorem zigzagAlgebraStrictAInfinityAlgebra_differential :
     (zigzagAlgebraStrictAInfinityAlgebra k G).differential = 0 := by
   simp [zigzagAlgebraStrictAInfinityAlgebra]
 
-/-- The binary operation of `zigzagAlgebraStrictAInfinityAlgebra` is the algebra product. -/
+/-- The binary operation of {name}`zigzagAlgebraStrictAInfinityAlgebra` is the algebra product. -/
 @[simp]
 theorem zigzagAlgebraStrictAInfinityAlgebra_m_two_apply (x : Fin 2 → zigzagAlgebra k G) :
     (zigzagAlgebraStrictAInfinityAlgebra k G).m 2 x = x 0 * x 1 := by
   simp [zigzagAlgebraStrictAInfinityAlgebra]
 
-/-- The bilinear multiplication of `zigzagAlgebraStrictAInfinityAlgebra` is `LinearMap.mul`. -/
+/-- The bilinear multiplication of {name}`zigzagAlgebraStrictAInfinityAlgebra` is
+{name}`LinearMap.mul`. -/
 @[simp]
 theorem zigzagAlgebraStrictAInfinityAlgebra_mul :
     (zigzagAlgebraStrictAInfinityAlgebra k G).mul = LinearMap.mul k (zigzagAlgebra k G) := by
   simp [zigzagAlgebraStrictAInfinityAlgebra]
 
-/-- Every operation of `zigzagAlgebraStrictAInfinityAlgebra` of arity at least three vanishes. -/
+/-- Every operation of {name}`zigzagAlgebraStrictAInfinityAlgebra` of arity at least three vanishes.
+-/
 theorem zigzagAlgebraStrictAInfinityAlgebra_m_of_three_le {n : ℕ} (hn : 3 ≤ n) :
     (zigzagAlgebraStrictAInfinityAlgebra k G).m n = 0 :=
   (isDGAlgebra_zero (zigzagAlgebraIntegerGrade k G)).toIsNonUnitalDGAlgebra
     |>.toAInfinityAlgebra_m_of_three_le hn
 
-/-- Simp-normal form for vanishing of higher operations of `zigzagAlgebraStrictAInfinityAlgebra`. -/
+/-- Simp-normal form for vanishing of higher operations of
+{name}`zigzagAlgebraStrictAInfinityAlgebra`. -/
 @[simp]
 theorem zigzagAlgebraStrictAInfinityAlgebra_m_add_three (n : ℕ) :
     (zigzagAlgebraStrictAInfinityAlgebra k G).m (n + 3) = 0 :=
   zigzagAlgebraStrictAInfinityAlgebra_m_of_three_le k G (by omega)
 
-/-- Every operation of `zigzagAlgebraStrictAInfinityAlgebra` other than `m₂` vanishes. -/
+/-- Every operation of {name}`zigzagAlgebraStrictAInfinityAlgebra` other than $`m_2` vanishes. -/
 theorem zigzagAlgebraStrictAInfinityAlgebra_m_eq_zero {n : ℕ} (hn : n ≠ 2) :
     (zigzagAlgebraStrictAInfinityAlgebra k G).m n = 0 := by
   rcases n with _ | _ | _ | n
@@ -176,42 +200,44 @@ theorem zigzagAlgebraStrictAInfinityAlgebra_m_eq_zero {n : ℕ} (hn : n ≠ 2) :
   · exact absurd rfl hn
   · exact zigzagAlgebraStrictAInfinityAlgebra_m_add_three k G n
 
-/-- The strict `A∞` algebra `zigzagAlgebraStrictAInfinityAlgebra` is minimal. -/
+/-- The strict $`A_\infty` algebra {name}`zigzagAlgebraStrictAInfinityAlgebra` is minimal. -/
 theorem isMinimal_zigzagAlgebraStrictAInfinityAlgebra :
     (zigzagAlgebraStrictAInfinityAlgebra k G).IsMinimal :=
   (AInfinityAlgebra.isMinimal_def _).mpr (zigzagAlgebraStrictAInfinityAlgebra_differential k G)
 
-/-- The identity `1` is a strict unit of `zigzagAlgebraStrictAInfinityAlgebra`. -/
+/-- The identity $`1` is a strict unit of {name}`zigzagAlgebraStrictAInfinityAlgebra`. -/
 theorem strictUnit_one_zigzagAlgebraStrictAInfinityAlgebra :
     (zigzagAlgebraStrictAInfinityAlgebra k G).StrictUnit 1 :=
   (isDGAlgebra_zero (zigzagAlgebraIntegerGrade k G)).strictUnit_one
 
-/-- The strict `A∞` algebra `zigzagAlgebraStrictAInfinityAlgebra` is formal. -/
+/-- The strict $`A_\infty` algebra {name}`zigzagAlgebraStrictAInfinityAlgebra` is formal. -/
 theorem isFormal_zigzagAlgebraStrictAInfinityAlgebra :
     (zigzagAlgebraStrictAInfinityAlgebra k G).IsFormal :=
   IsNonUnitalDGAlgebra.isFormal_toAInfinityAlgebra_zero (zigzagAlgebraIntegerGrade k G)
 
 end Strict
 
-/-! ### Minimal strictly unital `A∞` deformations -/
+/-! ### Minimal strictly unital $`A_\infty` deformations -/
 
-/-- A **minimal strictly unital `A∞` deformation** of the path-graded public zigzag algebra
-`zigzagAlgebra k G`: an `A∞` algebra structure `𝒜` on `zigzagAlgebra k G` with the signed
-path-length grading `zigzagAlgebraIntegerGrade k G`, zero unary operation (`m₁ = 0`), binary
-operation `m₂` equal to the multiplication of `zigzagAlgebra k G`, and `1` as a strict unit. -/
+/-- A *minimal strictly unital $`A_\infty` deformation* of the path-graded public zigzag algebra
+{lean}`zigzagAlgebra k G`: an $`A_\infty` algebra structure {lean}`𝒜` on {lean}`zigzagAlgebra k G`
+with the signed path-length grading {lean}`zigzagAlgebraIntegerGrade k G`, zero unary operation
+($`m_1 = 0`), binary operation $`m_2` equal to the multiplication of {lean}`zigzagAlgebra k G`, and
+$`1` as a strict unit. -/
 structure IsZigzagAInfinityDeformation (k : Type w) [CommRing k] {V : Type u} [Finite V]
     (G : SimpleGraph V) (𝒜 : AInfinityAlgebra k (zigzagAlgebra k G)) : Prop where
-  /-- The internal grading is the signed path-length grading of `zigzagAlgebra k G`. -/
+  /-- The internal grading is the signed path-length grading of {lean}`zigzagAlgebra k G`. -/
   grading_piece : 𝒜.grading.piece = zigzagAlgebraIntegerGrade k G
-  /-- The unary operation `m₁` vanishes. -/
+  /-- The unary operation $`m_1` vanishes. -/
   isMinimal : 𝒜.IsMinimal
-  /-- The binary operation `m₂` is the associative multiplication of `zigzagAlgebra k G`. -/
+  /-- The binary operation $`m_2` is the associative multiplication of {lean}`zigzagAlgebra k G`. -/
   m_two : ∀ x : Fin 2 → zigzagAlgebra k G, 𝒜.m 2 x = x 0 * x 1
-  /-- The identity `1` of `zigzagAlgebra k G` is a strict unit for the `A∞` operations. -/
+  /-- The identity $`1` of {lean}`zigzagAlgebra k G` is a strict unit for the $`A_\infty`
+  operations. -/
   strictUnit : 𝒜.StrictUnit 1
 
-/-- The strict `A∞` algebra `zigzagAlgebraStrictAInfinityAlgebra` is the trivial minimal strictly
-unital `A∞` deformation of `zigzagAlgebra k G`. -/
+/-- The strict $`A_\infty` algebra {name}`zigzagAlgebraStrictAInfinityAlgebra` is the trivial
+minimal strictly unital $`A_\infty` deformation of {lean}`zigzagAlgebra k G`. -/
 theorem isZigzagAInfinityDeformation_zigzagAlgebraStrictAInfinityAlgebra
     (k : Type w) [CommRing k] {V : Type u} [Finite V] (G : SimpleGraph V) :
     IsZigzagAInfinityDeformation k G (zigzagAlgebraStrictAInfinityAlgebra k G) where
@@ -225,50 +251,53 @@ namespace IsZigzagAInfinityDeformation
 variable {k : Type w} [CommRing k] {V : Type u} [Finite V] {G : SimpleGraph V}
   {𝒜 : AInfinityAlgebra k (zigzagAlgebra k G)}
 
-/-- The bundled `InternalGrading` of a minimal strictly unital zigzag `A∞` deformation is
-`zigzagAlgebraInternalGrading k G`. -/
+/-- The bundled {name}`InternalGrading` of a minimal strictly unital zigzag $`A_\infty` deformation
+is {lean}`zigzagAlgebraInternalGrading k G`. -/
 theorem grading_eq (h : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜.grading = zigzagAlgebraInternalGrading k G :=
   InternalGrading.ext (congrFun h.grading_piece)
 
-/-- A minimal strictly unital zigzag `A∞` deformation has the same grading as
-`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
+/-- A minimal strictly unital zigzag $`A_\infty` deformation has the same grading as
+{lean}`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
 theorem grading_eq_zigzagAlgebraStrictAInfinityAlgebra (h : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜.grading = (zigzagAlgebraStrictAInfinityAlgebra k G).grading :=
   h.grading_eq.trans (zigzagAlgebraStrictAInfinityAlgebra_grading k G).symm
 
-/-- The unary operation of a minimal strictly unital zigzag `A∞` deformation vanishes. -/
+/-- The unary operation of a minimal strictly unital zigzag $`A_\infty` deformation vanishes. -/
 theorem m_one_apply (h : IsZigzagAInfinityDeformation k G 𝒜) (x : Fin 1 → zigzagAlgebra k G) :
     𝒜.m 1 x = 0 :=
   h.isMinimal.m_one x
 
-/-- The differential of a minimal strictly unital zigzag `A∞` deformation vanishes. -/
+/-- The differential of a minimal strictly unital zigzag $`A_\infty` deformation vanishes. -/
 theorem differential_eq_zero (h : IsZigzagAInfinityDeformation k G 𝒜) : 𝒜.differential = 0 :=
   (AInfinityAlgebra.isMinimal_def _).mp h.isMinimal
 
-/-- On `![x, y]`, `m₂` of a minimal strictly unital zigzag `A∞` deformation is `x * y`. -/
+/-- On {lean}`![x, y]`, $`m_2` of a minimal strictly unital zigzag $`A_\infty` deformation is
+$`x \cdot y`.
+-/
 theorem m_two_pair (h : IsZigzagAInfinityDeformation k G 𝒜) (x y : zigzagAlgebra k G) :
     𝒜.m 2 ![x, y] = x * y :=
   h.m_two ![x, y]
 
-/-- A minimal strictly unital zigzag `A∞` deformation has the same binary operation as
-`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
+/-- A minimal strictly unital zigzag $`A_\infty` deformation has the same binary operation as
+{lean}`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
 theorem m_two_eq_zigzagAlgebraStrictAInfinityAlgebra (h : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜.m 2 = (zigzagAlgebraStrictAInfinityAlgebra k G).m 2 :=
   MultilinearMap.ext fun x ↦
     (h.m_two x).trans (zigzagAlgebraStrictAInfinityAlgebra_m_two_apply k G x).symm
 
-/-- The bilinear multiplication of a minimal strictly unital zigzag `A∞` deformation is
-`LinearMap.mul`. -/
+/-- The bilinear multiplication of a minimal strictly unital zigzag $`A_\infty` deformation is
+{name}`LinearMap.mul`. -/
 theorem mul_eq (h : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜.mul = LinearMap.mul k (zigzagAlgebra k G) :=
   LinearMap.ext fun x ↦ LinearMap.ext fun y ↦ by
     rw [AInfinityAlgebra.mul_apply, LinearMap.mul_apply', h.m_two_pair]
 
-/-- **Adams degree of higher operations**: for the Adams grading
-`q ↦ zigzagAlgebraIntegerGrade k G (-q)` (the negative of path length, placing arrows in bidegree
-`(1, -1)`), each operation `𝒜.m n` of a minimal strictly unital zigzag `A∞` deformation is
-homogeneous of Adams degree `n - 2`, hence of bidegree `(2 - n, n - 2)`. -/
+/-- *Adams degree of higher operations*: for the Adams grading
+{lean}`fun q : ℤ ↦ zigzagAlgebraIntegerGrade k G (-q)` (the negative of path length, placing arrows
+in bidegree $`(1, -1)`), each operation {lean}`𝒜.m n` of a minimal strictly unital zigzag
+$`A_\infty` deformation is homogeneous of Adams degree $`n - 2`, hence of bidegree
+$`(2 - n, n - 2)`. -/
 theorem isHomogeneous_m_adams (h : IsZigzagAInfinityDeformation k G 𝒜) (n : ℕ) :
     MultilinearMap.IsHomogeneous (𝒜.m n)
       (fun _ q ↦ zigzagAlgebraIntegerGrade k G (-q))
@@ -286,8 +315,8 @@ theorem isHomogeneous_m_adams (h : IsZigzagAInfinityDeformation k G 𝒜) (n : �
     convert hout using 2
     ring
 
-/-- A minimal strictly unital zigzag `A∞` deformation whose operations above arity two vanish is
-equal to `zigzagAlgebraStrictAInfinityAlgebra k G`. -/
+/-- A minimal strictly unital zigzag $`A_\infty` deformation whose operations above arity two vanish
+is equal to {lean}`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
 theorem eq_zigzagAlgebraStrictAInfinityAlgebra (h : IsZigzagAInfinityDeformation k G 𝒜)
     (hm : ∀ n, 3 ≤ n → 𝒜.m n = 0) :
     𝒜 = zigzagAlgebraStrictAInfinityAlgebra k G := by
@@ -299,14 +328,15 @@ theorem eq_zigzagAlgebraStrictAInfinityAlgebra (h : IsZigzagAInfinityDeformation
   unfold zigzagAlgebraStrictAInfinityAlgebra
   congr 1
 
-/-- A minimal strictly unital zigzag `A∞` deformation whose operations above arity two vanish is
-formal. -/
+/-- A minimal strictly unital zigzag $`A_\infty` deformation whose operations above arity two vanish
+is formal. -/
 theorem isFormal_of_forall_m_eq_zero (h : IsZigzagAInfinityDeformation k G 𝒜)
     (hm : ∀ n, 3 ≤ n → 𝒜.m n = 0) : 𝒜.IsFormal :=
   h.isMinimal.isFormal hm
 
-/-- **Formality via `A∞` isomorphism**: a minimal strictly unital zigzag `A∞` deformation is formal
-if and only if it is `A∞` isomorphic to `zigzagAlgebraStrictAInfinityAlgebra k G`. -/
+/-- *Formality via $`A_\infty` isomorphism*: a minimal strictly unital zigzag $`A_\infty`
+deformation is formal if and only if it is $`A_\infty` isomorphic to
+{lean}`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
 theorem isFormal_iff_exists_isIso (h : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜.IsFormal ↔ ∃ f : AInfinityHom 𝒜 (zigzagAlgebraStrictAInfinityAlgebra k G), f.IsIso :=
   h.isMinimal.isFormal_iff_exists_isIso
@@ -323,8 +353,8 @@ section Pullback
 
 variable {k : Type w} [CommRing k] {V : Type u} [Finite V] {G : SimpleGraph V}
 
-/-- Pull back an `A∞` algebra structure along a graded `k`-algebra equivalence out of
-`zigzagAlgebra k G`. -/
+/-- Pull back an $`A_\infty` algebra structure along a graded {lean}`k`-algebra equivalence out of
+{lean}`zigzagAlgebra k G`. -/
 private noncomputable def comapZigzagAlgEquiv {B : Type*} [Ring B] [Algebra k B]
     (ℬ : AInfinityAlgebra k B) (φ : zigzagAlgebra k G ≃ₐ[k] B)
     (hφ : ∀ (p : ℤ) (x : zigzagAlgebra k G),
@@ -383,8 +413,8 @@ private theorem isZigzagAInfinityDeformation_comapZigzagAlgEquiv {B : Type*} [Ri
 
 /-! #### Transport along graph isomorphisms -/
 
-/-- Pull back a minimal strictly unital zigzag `A∞` deformation along a graph isomorphism
-`e : G ≃g H`, using `TauCeti.zigzagAlgebraEquiv`. -/
+/-- Pull back a minimal strictly unital zigzag $`A_\infty` deformation along a graph isomorphism
+$`e : G \simeq g H`, using {name}`TauCeti.zigzagAlgebraEquiv`. -/
 noncomputable def IsZigzagAInfinityDeformation.comapGraphIso {W : Type v} [Finite W]
     {H : SimpleGraph W} {ℬ : AInfinityAlgebra k (zigzagAlgebra k H)}
     (h : IsZigzagAInfinityDeformation k H ℬ) (e : G ≃g H) :
@@ -392,7 +422,9 @@ noncomputable def IsZigzagAInfinityDeformation.comapGraphIso {W : Type v} [Finit
   comapZigzagAlgEquiv ℬ (zigzagAlgebraEquiv k G e) fun p x ↦ by
     rw [h.grading_piece, zigzagAlgebraEquiv_mem_zigzagAlgebraIntegerGrade_iff]
 
-/-- The internal grading of `comapGraphIso` is `zigzagAlgebraInternalGrading k G`. -/
+/-- The internal grading of
+{name (full := TauCeti.IsZigzagAInfinityDeformation.comapGraphIso)}`comapGraphIso` is
+{lean}`zigzagAlgebraInternalGrading k G`. -/
 @[simp]
 theorem IsZigzagAInfinityDeformation.comapGraphIso_grading {W : Type v} [Finite W]
     {H : SimpleGraph W} {ℬ : AInfinityAlgebra k (zigzagAlgebra k H)}
@@ -400,7 +432,9 @@ theorem IsZigzagAInfinityDeformation.comapGraphIso_grading {W : Type v} [Finite 
     (h.comapGraphIso e).grading = zigzagAlgebraInternalGrading k G :=
   comapZigzagAlgEquiv_grading ℬ (zigzagAlgebraEquiv k G e) _
 
-/-- `zigzagAlgebraEquiv` intertwines every operation of `comapGraphIso` with that of `ℬ`. -/
+/-- {name}`zigzagAlgebraEquiv` intertwines every operation of
+{name (full := TauCeti.IsZigzagAInfinityDeformation.comapGraphIso)}`comapGraphIso` with that of
+{lean}`ℬ`. -/
 @[simp]
 theorem IsZigzagAInfinityDeformation.zigzagAlgebraEquiv_comapGraphIso_m {W : Type v} [Finite W]
     {H : SimpleGraph W} {ℬ : AInfinityAlgebra k (zigzagAlgebra k H)}
@@ -410,7 +444,8 @@ theorem IsZigzagAInfinityDeformation.zigzagAlgebraEquiv_comapGraphIso_m {W : Typ
       ℬ.m n (fun i ↦ zigzagAlgebraEquiv k G e (x i)) :=
   apply_comapZigzagAlgEquiv_m ℬ (zigzagAlgebraEquiv k G e) _ n x
 
-/-- Explicit formula for each operation of `comapGraphIso`. -/
+/-- Explicit formula for each operation of
+{name (full := TauCeti.IsZigzagAInfinityDeformation.comapGraphIso)}`comapGraphIso`. -/
 theorem IsZigzagAInfinityDeformation.comapGraphIso_m_apply {W : Type v} [Finite W]
     {H : SimpleGraph W} {ℬ : AInfinityAlgebra k (zigzagAlgebra k H)}
     (h : IsZigzagAInfinityDeformation k H ℬ) (e : G ≃g H) (n : ℕ)
@@ -419,7 +454,7 @@ theorem IsZigzagAInfinityDeformation.comapGraphIso_m_apply {W : Type v} [Finite 
       (zigzagAlgebraEquiv k G e).symm (ℬ.m n (fun i ↦ zigzagAlgebraEquiv k G e (x i))) := by
   rw [← h.zigzagAlgebraEquiv_comapGraphIso_m e n x, AlgEquiv.symm_apply_apply]
 
-/-- Pulling back along a graph isomorphism preserves minimal strictly unital zigzag `A∞`
+/-- Pulling back along a graph isomorphism preserves minimal strictly unital zigzag $`A_\infty`
 deformations. -/
 theorem IsZigzagAInfinityDeformation.isZigzagAInfinityDeformation_comapGraphIso {W : Type v}
     [Finite W] {H : SimpleGraph W} {ℬ : AInfinityAlgebra k (zigzagAlgebra k H)}
@@ -428,7 +463,7 @@ theorem IsZigzagAInfinityDeformation.isZigzagAInfinityDeformation_comapGraphIso 
   isZigzagAInfinityDeformation_comapZigzagAlgEquiv ℬ (zigzagAlgebraEquiv k G e) _
     h.isMinimal h.m_two h.strictUnit
 
-/-- Pulling back a minimal strictly unital zigzag `A∞` deformation along a graph isomorphism
+/-- Pulling back a minimal strictly unital zigzag $`A_\infty` deformation along a graph isomorphism
 preserves and reflects formality. -/
 @[simp]
 theorem IsZigzagAInfinityDeformation.isFormal_comapGraphIso_iff {W : Type v} [Finite W]
@@ -439,9 +474,9 @@ theorem IsZigzagAInfinityDeformation.isFormal_comapGraphIso_iff {W : Type v} [Fi
 
 /-! #### Loop deformations on the public algebra of a connected nontrivial graph -/
 
-/-- **Loop `A∞` deformation of the public zigzag algebra** on a connected graph `G` with at least
-two vertices: the pullback of `TauCeti.zigzagLoopAInfinityAlgebra` along the canonical graded
-algebra isomorphism `TauCeti.zigzagAlgebraEquivNonisolated`. -/
+/-- *Loop $`A_\infty` deformation of the public zigzag algebra* on a connected graph {lean}`G` with
+at least two vertices: the pullback of {name}`TauCeti.zigzagLoopAInfinityAlgebra` along the
+canonical graded algebra isomorphism {name}`TauCeti.zigzagAlgebraEquivNonisolated`. -/
 noncomputable def zigzagAlgebraLoopAInfinityAlgebra (hconn : G.Connected) [Nontrivial V]
     {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
@@ -452,8 +487,8 @@ noncomputable def zigzagAlgebraLoopAInfinityAlgebra (hconn : G.Connected) [Nontr
       rw [zigzagLoopAInfinityAlgebra_grading_piece,
         zigzagAlgebraEquivNonisolated_mem_zigzagIntegerGrade_iff]
 
-/-- The internal grading of `zigzagAlgebraLoopAInfinityAlgebra` is
-`zigzagAlgebraInternalGrading k G`. -/
+/-- The internal grading of {name}`zigzagAlgebraLoopAInfinityAlgebra` is
+{lean}`zigzagAlgebraInternalGrading k G`. -/
 @[simp]
 theorem zigzagAlgebraLoopAInfinityAlgebra_grading (hconn : G.Connected) [Nontrivial V]
     {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
@@ -461,8 +496,8 @@ theorem zigzagAlgebraLoopAInfinityAlgebra_grading (hconn : G.Connected) [Nontriv
     (zigzagAlgebraLoopAInfinityAlgebra hconn c hc).grading = zigzagAlgebraInternalGrading k G :=
   comapZigzagAlgEquiv_grading _ _ _
 
-/-- `zigzagAlgebraEquivNonisolated` intertwines every operation of
-`zigzagAlgebraLoopAInfinityAlgebra` with that of `zigzagLoopAInfinityAlgebra`. -/
+/-- {name}`zigzagAlgebraEquivNonisolated` intertwines every operation of
+{name}`zigzagAlgebraLoopAInfinityAlgebra` with that of {name}`zigzagLoopAInfinityAlgebra`. -/
 @[simp]
 theorem zigzagAlgebraEquivNonisolated_zigzagAlgebraLoopAInfinityAlgebra_m (hconn : G.Connected)
     [Nontrivial V] {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
@@ -473,7 +508,7 @@ theorem zigzagAlgebraEquivNonisolated_zigzagAlgebraLoopAInfinityAlgebra_m (hconn
         (fun i ↦ zigzagAlgebraEquivNonisolated k G hconn (x i)) :=
   apply_comapZigzagAlgEquiv_m _ _ _ m x
 
-/-- Explicit formula for each operation of `zigzagAlgebraLoopAInfinityAlgebra`. -/
+/-- Explicit formula for each operation of {name}`zigzagAlgebraLoopAInfinityAlgebra`. -/
 theorem zigzagAlgebraLoopAInfinityAlgebra_m_apply (hconn : G.Connected) [Nontrivial V]
     {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) (m : ℕ)
@@ -485,8 +520,8 @@ theorem zigzagAlgebraLoopAInfinityAlgebra_m_apply (hconn : G.Connected) [Nontriv
   rw [← zigzagAlgebraEquivNonisolated_zigzagAlgebraLoopAInfinityAlgebra_m hconn c hc m x,
     AlgEquiv.symm_apply_apply]
 
-/-- Every loop deformation `zigzagAlgebraLoopAInfinityAlgebra` on a connected nontrivial graph is a
-minimal strictly unital `A∞` deformation of `zigzagAlgebra k G`. -/
+/-- Every loop deformation {name}`zigzagAlgebraLoopAInfinityAlgebra` on a connected nontrivial graph
+is a minimal strictly unital $`A_\infty` deformation of {lean}`zigzagAlgebra k G`. -/
 theorem isZigzagAInfinityDeformation_zigzagAlgebraLoopAInfinityAlgebra (hconn : G.Connected)
     [Nontrivial V] {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
@@ -496,8 +531,8 @@ theorem isZigzagAInfinityDeformation_zigzagAlgebraLoopAInfinityAlgebra (hconn : 
     (zigzagLoopAInfinityAlgebra_m_two_apply c hc)
     (strictUnit_one_zigzagLoopAInfinityAlgebra c hc)
 
-/-- Formality of `zigzagAlgebraLoopAInfinityAlgebra` on the public zigzag algebra agrees with
-formality of `zigzagLoopAInfinityAlgebra` on the relation quotient. -/
+/-- Formality of {name}`zigzagAlgebraLoopAInfinityAlgebra` on the public zigzag algebra agrees with
+formality of {name}`zigzagLoopAInfinityAlgebra` on the relation quotient. -/
 @[simp]
 theorem isFormal_zigzagAlgebraLoopAInfinityAlgebra_iff (hconn : G.Connected) [Nontrivial V]
     {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
@@ -506,7 +541,8 @@ theorem isFormal_zigzagAlgebraLoopAInfinityAlgebra_iff (hconn : G.Connected) [No
       (zigzagLoopAInfinityAlgebra hconn.preconnected.exists_adj_of_nontrivial c hc).IsFormal :=
   isFormal_comapZigzagAlgEquiv_iff _ _ _
 
-/-- Every operation of `zigzagAlgebraLoopAInfinityAlgebra` other than `m₂` and `mₙ` vanishes. -/
+/-- Every operation of {name}`zigzagAlgebraLoopAInfinityAlgebra` other than $`m_2` and $`m_n`
+vanishes. -/
 theorem zigzagAlgebraLoopAInfinityAlgebra_m_eq_zero (hconn : G.Connected) [Nontrivial V]
     {n : ℕ} [NeZero n] (c : (Fin n → G.Dart) →₀ k)
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) {m : ℕ} (h₂ : m ≠ 2) (hn : m ≠ n) :
@@ -519,15 +555,15 @@ end Pullback
 
 /-! ### Intrinsic formality of the public zigzag algebra -/
 
-/-- The path-graded public zigzag algebra `zigzagAlgebra k G` is **intrinsically formal** when every
-minimal strictly unital `A∞` deformation (`TauCeti.IsZigzagAInfinityDeformation`) on
-`zigzagAlgebra k G` is formal. -/
+/-- The path-graded public zigzag algebra {lean}`zigzagAlgebra k G` is *intrinsically formal* when
+every minimal strictly unital $`A_\infty` deformation ({name}`TauCeti.IsZigzagAInfinityDeformation`)
+on {lean}`zigzagAlgebra k G` is formal. -/
 def IsZigzagAlgebraIntrinsicallyFormal (k : Type w) [CommRing k] {V : Type u} [Finite V]
     (G : SimpleGraph V) : Prop :=
   ∀ 𝒜 : AInfinityAlgebra k (zigzagAlgebra k G),
     IsZigzagAInfinityDeformation k G 𝒜 → 𝒜.IsFormal
 
-/-- Unfolding `IsZigzagAlgebraIntrinsicallyFormal`. -/
+/-- Unfolding {name}`IsZigzagAlgebraIntrinsicallyFormal`. -/
 theorem isZigzagAlgebraIntrinsicallyFormal_def (k : Type w) [CommRing k] {V : Type u} [Finite V]
     (G : SimpleGraph V) :
     IsZigzagAlgebraIntrinsicallyFormal k G ↔
@@ -539,23 +575,23 @@ section IntrinsicFormality
 
 variable {k : Type w} [CommRing k] {V : Type u} [Finite V] {G : SimpleGraph V}
 
-/-- Every minimal strictly unital `A∞` deformation of an intrinsically formal zigzag algebra is
-formal. -/
+/-- Every minimal strictly unital $`A_\infty` deformation of an intrinsically formal zigzag algebra
+is formal. -/
 theorem IsZigzagAlgebraIntrinsicallyFormal.isFormal (h : IsZigzagAlgebraIntrinsicallyFormal k G)
     {𝒜 : AInfinityAlgebra k (zigzagAlgebra k G)} (h𝒜 : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜.IsFormal :=
   h 𝒜 h𝒜
 
-/-- Every minimal strictly unital `A∞` deformation of an intrinsically formal zigzag algebra is
-`A∞` isomorphic to `zigzagAlgebraStrictAInfinityAlgebra k G`. -/
+/-- Every minimal strictly unital $`A_\infty` deformation of an intrinsically formal zigzag algebra
+is $`A_\infty` isomorphic to {lean}`zigzagAlgebraStrictAInfinityAlgebra k G`. -/
 theorem IsZigzagAlgebraIntrinsicallyFormal.exists_isIso
     (h : IsZigzagAlgebraIntrinsicallyFormal k G)
     {𝒜 : AInfinityAlgebra k (zigzagAlgebra k G)} (h𝒜 : IsZigzagAInfinityDeformation k G 𝒜) :
     ∃ f : AInfinityHom 𝒜 (zigzagAlgebraStrictAInfinityAlgebra k G), f.IsIso :=
   h𝒜.isFormal_iff_exists_isIso.mp (h.isFormal h𝒜)
 
-/-- Unitality-free intrinsic formality of `zigzagAlgebraStrictAInfinityAlgebra k G` implies
-`IsZigzagAlgebraIntrinsicallyFormal k G`. -/
+/-- Unitality-free intrinsic formality of {lean}`zigzagAlgebraStrictAInfinityAlgebra k G` implies
+{lean}`IsZigzagAlgebraIntrinsicallyFormal k G`. -/
 theorem AInfinityAlgebra.IsIntrinsicallyFormal.isZigzagAlgebraIntrinsicallyFormal
     (h : (zigzagAlgebraStrictAInfinityAlgebra k G).IsIntrinsicallyFormal) :
     IsZigzagAlgebraIntrinsicallyFormal k G :=
@@ -564,9 +600,9 @@ theorem AInfinityAlgebra.IsIntrinsicallyFormal.isZigzagAlgebraIntrinsicallyForma
     h𝒜.isMinimal
     h𝒜.m_two_eq_zigzagAlgebraStrictAInfinityAlgebra
 
-/-- **Kadeishvili's vanishing criterion for the public zigzag algebra**, over any commutative ring:
-if `HH^{n, 2 - n}` of `zigzagAlgebraStrictAInfinityAlgebra k G` vanishes for all `n ≥ 3`, then
-`zigzagAlgebra k G` is intrinsically formal. -/
+/-- *Kadeishvili's vanishing criterion for the public zigzag algebra*, over any commutative ring: if
+$`\operatorname{HH}^{n, 2 - n}` of {lean}`zigzagAlgebraStrictAInfinityAlgebra k G` vanishes for all
+$`n \ge 3`, then {lean}`zigzagAlgebra k G` is intrinsically formal. -/
 theorem isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt
     (hHH : ∀ n (hn : 3 ≤ n),
       (zigzagAlgebraStrictAInfinityAlgebra k G).HochschildVanishesAt ⟨n, by omega⟩) :
@@ -578,9 +614,10 @@ theorem isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt
       h𝒜.grading_eq_zigzagAlgebraStrictAInfinityAlgebra
       h𝒜.m_two_eq_zigzagAlgebraStrictAInfinityAlgebra hHH
 
-/-- **Kadeishvili's vanishing criterion via the relation quotient**, over any commutative ring: on a
-connected graph `G` with at least two vertices, if `HH^{n, 2 - n}` of `zigzagStrictAInfinityAlgebra`
-vanishes for all `n ≥ 3`, then `zigzagAlgebra k G` is intrinsically formal. -/
+/-- *Kadeishvili's vanishing criterion via the relation quotient*, over any commutative ring: on a
+connected graph {lean}`G` with at least two vertices, if $`\operatorname{HH}^{n, 2 - n}` of
+{name}`zigzagStrictAInfinityAlgebra` vanishes for all $`n \ge 3`, then {lean}`zigzagAlgebra k G` is
+intrinsically formal. -/
 theorem isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt_nonisolated
     (hconn : G.Connected) [Nontrivial V] {hns : ∀ i : V, ∃ j, G.Adj i j}
     (hHH : ∀ n (hn : 3 ≤ n),
@@ -620,13 +657,14 @@ theorem isZigzagAlgebraIntrinsicallyFormal_of_forall_hochschildVanishesAt_noniso
         (fun _ hn ↦ zigzagStrictAInfinityAlgebra_m_eq_zero (by omega))
         (𝒜.comap_grading _ _ _ _ _) hℬtwo hHH
 
-/-! ### Intrinsic formality of `A₁` and graphs with at most one vertex -/
+/-! ### Intrinsic formality of $`A_1` and graphs with at most one vertex -/
 
-/-- **Vanishing of higher operations on graphs with at most one vertex**: when `V` is a subsingleton
-(the Dynkin `A₁` graph or the empty graph), every minimal strictly unital `A∞` deformation of
-`zigzagAlgebra k G` has `mₙ = 0` for all `n ≥ 3`, over any commutative ring. Indeed there are no
-darts, any vertex basis vector equals `1` and is killed by strict unitality, and `n ≥ 3` volume
-inputs of degree `2` map into degree `n + 2 ≥ 5`, where `zigzagAlgebraIntegerGrade` vanishes. -/
+/-- *Vanishing of higher operations on graphs with at most one vertex*: when {lean}`V` is a
+subsingleton (the Dynkin $`A_1` graph or the empty graph), every minimal strictly unital $`A_\infty`
+deformation of {lean}`zigzagAlgebra k G` has $`m_n = 0` for all $`n \ge 3`, over any commutative
+ring. Indeed there are no darts, any vertex basis vector equals $`1` and is killed by strict
+unitality, and $`n \ge 3` volume inputs of degree $`2` map into degree $`n + 2 \ge 5`, where
+{name}`zigzagAlgebraIntegerGrade` vanishes. -/
 theorem IsZigzagAInfinityDeformation.m_eq_zero_of_subsingleton [Subsingleton V]
     {𝒜 : AInfinityAlgebra k (zigzagAlgebra k G)} (h : IsZigzagAInfinityDeformation k G 𝒜)
     {n : ℕ} (hn : 3 ≤ n) : 𝒜.m n = 0 := by
@@ -658,16 +696,17 @@ theorem IsZigzagAInfinityDeformation.m_eq_zero_of_subsingleton [Subsingleton V]
       Submodule.mem_bot] at hout
     exact hout
 
-/-- When `V` is a subsingleton, the strict `A∞` algebra is the unique minimal strictly unital `A∞`
-deformation of `zigzagAlgebra k G`. -/
+/-- When {lean}`V` is a subsingleton, the strict $`A_\infty` algebra is the unique minimal strictly
+unital $`A_\infty` deformation of {lean}`zigzagAlgebra k G`. -/
 theorem IsZigzagAInfinityDeformation.eq_zigzagAlgebraStrictAInfinityAlgebra_of_subsingleton
     [Subsingleton V] {𝒜 : AInfinityAlgebra k (zigzagAlgebra k G)}
     (h : IsZigzagAInfinityDeformation k G 𝒜) :
     𝒜 = zigzagAlgebraStrictAInfinityAlgebra k G :=
   h.eq_zigzagAlgebraStrictAInfinityAlgebra fun _ hn ↦ h.m_eq_zero_of_subsingleton hn
 
-/-- **Intrinsic formality of `A₁` and empty graphs**: when `V` is a subsingleton, the path-graded
-public zigzag algebra `zigzagAlgebra k G` is intrinsically formal over every commutative ring. -/
+/-- *Intrinsic formality of $`A_1` and empty graphs*: when {lean}`V` is a subsingleton, the
+path-graded public zigzag algebra {lean}`zigzagAlgebra k G` is intrinsically formal over every
+commutative ring. -/
 theorem isZigzagAlgebraIntrinsicallyFormal_of_subsingleton (k : Type w) [CommRing k]
     {V : Type u} [Finite V] [Subsingleton V] (G : SimpleGraph V) :
     IsZigzagAlgebraIntrinsicallyFormal k G :=
@@ -675,9 +714,10 @@ theorem isZigzagAlgebraIntrinsicallyFormal_of_subsingleton (k : Type w) [CommRin
 
 /-! ### Connected non-formality criteria on the public zigzag algebra -/
 
-/-- On a connected nontrivial graph, any non-formal loop deformation on `nonisolatedZigzagQuotient`
-yields a non-formal minimal strictly unital `A∞` deformation on `zigzagAlgebra k G`, refuting
-`IsZigzagAlgebraIntrinsicallyFormal k G`. -/
+/-- On a connected nontrivial graph, any non-formal loop deformation on
+{name}`nonisolatedZigzagQuotient` yields a non-formal minimal strictly unital $`A_\infty`
+deformation on {lean}`zigzagAlgebra k G`, refuting {lean}`IsZigzagAlgebraIntrinsicallyFormal k G`.
+-/
 theorem not_isZigzagAlgebraIntrinsicallyFormal_of_not_isFormal_zigzagLoopAInfinityAlgebra
     (hconn : G.Connected) [Nontrivial V] {n : ℕ} [NeZero n]
     {c : (Fin n → G.Dart) →₀ k} {hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd}
@@ -698,7 +738,7 @@ namespace SimpleGraph.Iso
 
 universe u v w
 
-/-- **Intrinsic formality of the public zigzag algebra is invariant under graph isomorphism**, even
+/-- *Intrinsic formality of the public zigzag algebra is invariant under graph isomorphism*, even
 across distinct vertex universes. -/
 theorem isZigzagAlgebraIntrinsicallyFormal_iff (k : Type w) [CommRing k]
     {V : Type u} {W : Type v} [Finite V] [Finite W] {G : SimpleGraph V} {H : SimpleGraph W}

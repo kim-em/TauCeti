@@ -9,17 +9,19 @@ public import TauCeti.RepresentationTheory.Quiver.Kronecker.Irreducible
 public import TauCeti.RepresentationTheory.Quiver.Representation.IrreducibleMorphism
 import Mathlib.CategoryTheory.Preadditive.Schur
 
-/-!
-# The arrow spaces of the `A₂` Auslander--Reiten mesh
+set_option doc.verso true
 
-For the one-arrow quiver, the space `rad(M, N) / rad²(M, N)` between indecomposables
-has dimension one precisely for `S₂ → P₁` and `P₁ → S₁`, and vanishes for every other
-pair. Thus the two maps of the almost-split sequence account for the entire mesh,
-including their multiplicities. The formula is invariant under isomorphisms of both
-representations and holds over every field.
+/-!
+# The arrow spaces of the $`A_2` Auslander--Reiten mesh
+
+For the one-arrow quiver, the space $`\operatorname{rad}(M, N) / \operatorname{rad}^2(M, N)` between
+indecomposables has dimension one precisely for $`S_2 \to P_1` and $`P_1 \to S_1`, and vanishes for
+every other pair. Thus the two maps of the almost-split sequence account for the entire mesh,
+including their multiplicities. The formula is invariant under isomorphisms of both representations
+and holds over every field.
 
 See Assem, Simson and Skowroński, *Elements of the Representation Theory of
-Associative Algebras I*, IV.1, for the `A₂` mesh and its arrow spaces.
+Associative Algebras I*, IV.1, for the $`A_2` mesh and its arrow spaces.
 -/
 
 public section
@@ -116,7 +118,7 @@ private theorem hom_P₁_S₁_finrank : Module.finrank k (P₁ (k := k) (A := A)
   rw [finrank_hom_indecProjRep, dimVector_simpleRep]
   simp
 
-/-- The irreducible morphism space `S₂ → P₁` is one-dimensional over any field. -/
+/-- The irreducible morphism space $`S_2 \to P_1` is one-dimensional over any field. -/
 @[simp]
 theorem finrank_irreducibleMorphismSpace_simpleRep_tgt_indecProjRep_src :
     Module.finrank k (irreducibleMorphismSpace k (simpleRep k (Quiver.Kronecker A) tgt)
@@ -129,7 +131,7 @@ theorem finrank_irreducibleMorphismSpace_simpleRep_tgt_indecProjRep_src :
   rw [hom_S₂_P₁_finrank] at hle
   exact Nat.le_antisymm hle (Nat.succ_le_of_lt hpos)
 
-/-- The irreducible morphism space `P₁ → S₁` is one-dimensional over any field. -/
+/-- The irreducible morphism space $`P_1 \to S_1` is one-dimensional over any field. -/
 @[simp]
 theorem finrank_irreducibleMorphismSpace_indecProjRep_src_simpleRep_src :
     Module.finrank k (irreducibleMorphismSpace k (indecProjRep k (Quiver.Kronecker A) src)
@@ -143,9 +145,9 @@ theorem finrank_irreducibleMorphismSpace_indecProjRep_src_simpleRep_src :
   exact Nat.le_antisymm hle (Nat.succ_le_of_lt hpos)
 
 open scoped Classical in
-/-- The complete `A₂` arrow-space calculation: between indecomposable representations,
-`rad / rad²` has dimension one exactly for the pairs `S₂ → P₁` and `P₁ → S₁`.
-All other pairs, including the three diagonal pairs, have dimension zero. -/
+/-- The complete $`A_2` arrow-space calculation: between indecomposable representations,
+$`\operatorname{rad} / \operatorname{rad}^2` has dimension one exactly for the pairs $`S_2 \to P_1`
+and $`P_1 \to S_1`. All other pairs, including the three diagonal pairs, have dimension zero. -/
 @[simp]
 theorem finrank_irreducibleMorphismSpace_kronecker
     (M N : QuiverRep k (Quiver.Kronecker A)) (hM : Indecomposable M) (hN : Indecomposable N) :

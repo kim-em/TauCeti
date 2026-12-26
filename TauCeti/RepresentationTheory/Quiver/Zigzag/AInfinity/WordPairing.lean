@@ -7,106 +7,116 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.HochschildClass
 import TauCeti.Data.List.ProdOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace pairings detecting Hochschild classes of zigzag algebras in every arity
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`). A minimal `A∞` deformation of `Z` whose first higher
-operation is `m_{n+2}` has that operation as its obstruction, a Hochschild cocycle in
-`HH^{n+2, -n}(Z, Z)`. This file gives a supply of linear functionals on suspended Hochschild
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`). A minimal $`A_\infty` deformation of $`Z` whose
+first higher operation is $`m_{n+2}` has that operation as its obstruction, a Hochschild cocycle in
+$`HH^{n+2, -n}(Z, Z)`. This file gives a supply of linear functionals on suspended Hochschild
 cochains which vanish on all coboundaries of degree zero, so that a cocycle on which one of them is
 nonzero is not a coboundary.
 
 ## The word pairing
 
-Fix weights `a w` on the words `w = (w 0, …, w (n + 1))` of `n + 2` darts of `G`. The **word
-pairing** (`TauCeti.zigzagWordPairing`) is
+Fix weights $`a(w)` on the words $`w = (w 0, \ldots, w (n + 1))` of $`n + 2` darts of $`G`. The
+*word pairing* ({forward}`TauCeti.zigzagWordPairing`) is
 
-```text
+```
 Λ_a(F) = ∑ w, a w · tr F(a_{w 0}, …, a_{w (n+1)}),
 ```
 
-where `a_d` is the arrow of the dart `d` and `tr` is the Frobenius trace
-`TauCeti.zigzagTrace`, nonzero exactly on the volume classes. It vanishes on every Hochschild
-coboundary of degree zero (`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero`) as soon as
-the weights satisfy two conditions.
+where $`a_d` is the arrow of the dart $`d` and $`\operatorname{tr}` is the Frobenius trace
+{name}`TauCeti.zigzagTrace`, nonzero exactly on the volume classes. It vanishes on every Hochschild
+coboundary of degree zero ({forward}`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero`) as
+soon as the weights satisfy two conditions.
 
-* **Anticyclicity**: moving the first dart of a word to the end changes the sign of its weight,
-  `a (u, e) = -a (e, u)`.
-* **The signless relation in every position**: for every vertex `v`, the sum of the weights of the
-  words carrying the backtrack `d, d.symm` based at `v` in two given consecutive positions, over
-  all darts `d` with head `v`, vanishes.
+* *Anticyclicity*: moving the first dart of a word to the end changes the sign of its weight,
+  $`a(u, e) = -a(e, u)`.
+* *The signless relation in every position*: for every vertex $`v`, the sum of the weights of the
+  words carrying the backtrack $`d` followed by its reverse dart ({name}`SimpleGraph.Dart.symm` of
+  $`d`) based at $`v` in two given consecutive positions, over all darts $`d` with head $`v`,
+  vanishes.
 
-On a word of arrows the Hochschild differential of a degree-zero suspended cochain `φ` is
+On a word of arrows the Hochschild differential of a degree-zero suspended cochain $`\varphi` is
 
-```text
+```
 δφ(x₀, …, x_{n+1}) = ∑_p φ(x₀, …, x_p x_{p+1}, …, x_{n+1})
                        - φ(x₀, …, x_n) x_{n+1} - x₀ φ(x₁, …, x_{n+1})
 ```
 
-(`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem`). The two
-outer terms cancel in `Λ_a` by the trace property `tr(xy) = tr(yx)` and anticyclicity. In an inner
-term the product of two arrows is the volume class `x_v` when they form a backtrack based at `v`,
-and zero otherwise, so the inner terms cancel by the signless relation.
+({name}`TauCeti.zigzagStrictAInfinityAlgebra_hochschildDifferential_apply_of_tprod_of_mem`). The two
+outer terms cancel in $`\Lambda_a` by the trace property
+$`\operatorname{tr}(xy) = \operatorname{tr}(yx)` and anticyclicity. In an inner term the product of
+two arrows is the volume class $`x_v` when they form a backtrack based at $`v`, and zero otherwise,
+so the inner terms cancel by the signless relation.
 
 ## Weights from preprojective functionals
 
-The second condition says that `a` vanishes on the signless preprojective relation
-`∑_{d.snd = v} d d.symm` in every position, which is the local relation of the quadratic dual of
-`Z` found by Huerfano and Khovanov. Accordingly, let `β` send each dart to an element of a
-semiring `B` with a `k`-module structure, such as a `k`-algebra, such that
-`∑_{d.snd = v} β d * β d.symm = 0` at every vertex `v`: for example the classes of the arrows in the
-signless preprojective algebra `TauCeti.signlessPreprojectiveAlgebra`, or their matrices in one of
-its representations. Let `f` be a linear functional on `B` which is **anticyclic on the arrows**:
-`f (y * β e) = -f (β e * y)`. Then the weights `a w = f (β (w 0) ⋯ β (w (n + 1)))` satisfy both
-conditions, and `Λ_a` vanishes on coboundaries
-(`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic`).
+The second condition says that $`a` vanishes on the signless preprojective relation
+$`\sum_{\operatorname{snd}(d) = v} d \, \operatorname{symm}(d)` in every position, which is the
+local relation of the quadratic dual of $`Z` found by Huerfano and Khovanov. Accordingly, let
+$`\beta` send each dart to an element of a semiring $`B` with a $`k`-module structure, such as a
+$`k`-algebra, such that
+$`\sum_{\operatorname{snd}(d) = v} \beta(d) \cdot \beta(\operatorname{symm}(d)) = 0` at every vertex
+$`v`: for example the classes of the arrows in the signless preprojective algebra
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Signless")}`TauCeti.signlessPreprojectiveAlgebra`,
+or their matrices in one of its representations. Let $`f` be a linear functional on $`B` which is
+*anticyclic on the arrows*: $`f(y \cdot \beta(e)) = -f(\beta(e) \cdot y)`. Then the weights
+$`a w = f (\beta (w 0) \cdots \beta (w (n + 1)))` satisfy both conditions, and $`\Lambda_a` vanishes
+on coboundaries ({forward}`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic`).
 
-For instance, on a bipartite graph with a sign `ε v = ±1` changing along every edge, the element
-`s = ∑ ε v e_v` of the signless preprojective algebra anticommutes with every arrow, so
-`f y = g (s * y)` is anticyclic on the arrows for every linear functional `g` vanishing on
-commutators. In this way cyclic classes of signless preprojective algebras in positive degree are
-paired with Hochschild classes of `Z`.
+For instance, on a bipartite graph with a sign $`\varepsilon v = \pm1` changing along every edge,
+the element $`s = \sum \varepsilon(v) e_v` of the signless preprojective algebra anticommutes with
+every arrow, so $`f(y) = g(s \cdot y)` is anticyclic on the arrows for every linear functional $`g`
+vanishing on commutators. In this way cyclic classes of signless preprojective algebras in positive
+degree are paired with Hochschild classes of $`Z`.
 
-The backtrack pairing `TauCeti.zigzagBacktrackPairing` is the word pairing of length four with
+The backtrack pairing {name}`TauCeti.zigzagBacktrackPairing` is the word pairing of length four with
 weights supported on backtrack walks.
 
 ## Loop operations
 
-On the loop deformation `TauCeti.zigzagLoopAInfinityAlgebra` with coefficients `c` on closed walks
-of length `n + 2`, the word pairing takes the value `± ∑ w, a w * c w`
-(`TauCeti.zigzagWordPairing_obstruction`), the sign coming from the suspension. So the loop
-operation of a single closed walk `w` is not a coboundary as soon as
-`f (β (w 0) ⋯ β (w (n + 1))) ≠ 0` for weights given by an anticyclic functional `f`.
+On the loop deformation {name}`TauCeti.zigzagLoopAInfinityAlgebra` with coefficients $`c` on closed
+walks of length $`n + 2`, the word pairing takes the value $`\pm \sum_w a(w) \cdot c(w)`
+({forward}`TauCeti.zigzagWordPairing_obstruction`), the sign coming from the suspension. So the loop
+operation of a single closed walk $`w` is not a coboundary as soon as
+$`f (\beta (w 0) \cdots \beta (w (n + 1))) \ne 0` for weights given by an anticyclic functional
+$`f`.
 
 ## Main definitions
 
-* `TauCeti.zigzagWordPairing`: the word pairing `Λ_a` on suspended Hochschild cochains.
+* {forward}`TauCeti.zigzagWordPairing`: the word pairing $`\Lambda_a` on suspended Hochschild
+  cochains.
 
 ## Main results
 
-* `TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero`: `Λ_a` vanishes on coboundaries of
-  degree zero when its weights are anticyclic and satisfy the signless relation in every position.
-* `TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic`: the same for the
-  weights given by an anticyclic functional on an algebra receiving the signless relations.
-* `TauCeti.not_exists_hochschildDifferential_eq_of_zigzagWordPairing_ne_zero`: a cochain on which
-  such a pairing is nonzero is not a Hochschild coboundary of degree zero.
-* `TauCeti.zigzagWordPairing_obstruction`: the value of `Λ_a` on the higher operation of a loop
-  deformation.
-* `not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_anticyclic`: a
-  higher loop operation on which an anticyclic functional is nonzero is not a coboundary.
+* {forward}`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero`: $`\Lambda_a` vanishes on
+  coboundaries of degree zero when its weights are anticyclic and satisfy the signless relation in
+  every position.
+* {forward}`TauCeti.zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic`: the same for
+  the weights given by an anticyclic functional on an algebra receiving the signless relations.
+* {forward}`TauCeti.not_exists_hochschildDifferential_eq_of_zigzagWordPairing_ne_zero`: a cochain on
+  which such a pairing is nonzero is not a Hochschild coboundary of degree zero.
+* {forward}`TauCeti.zigzagWordPairing_obstruction`: the value of $`\Lambda_a` on the higher
+  operation of a loop deformation.
+* {forward (full := TauCeti.not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_anticyclic)}`not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_anticyclic`:
+  a higher loop operation on which an anticyclic functional is nonzero is not a coboundary.
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 6.1, for the
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 6.1, for the
   quadratic dual of the zigzag algebra.
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
   algebras*,
   Sections 3 and 4, for the comparison of zigzag Hochschild cohomology with the cyclic quotient of
   the preprojective algebra.
-* J.-L. Loday, *Cyclic Homology*, Chapter 1, for Hochschild chains and cochains and their duality.
+* J.-L. Loday, _Cyclic Homology_, Chapter 1, for Hochschild chains and cochains and their duality.
 -/
 
 public section
@@ -131,15 +141,15 @@ section Pairing
 variable [Fintype G.Dart]
 
 variable (hns) in
-/-- **The word pairing** with weights `a w` on the words of `n + 2` darts: the linear functional on
-suspended Hochschild cochains `F` of the zigzag algebra
+/-- *The word pairing* with weights $`a(w)` on the words of $`n + 2` darts: the linear functional on
+suspended Hochschild cochains $`F` of the zigzag algebra
 
-```text
+```
 Λ_a(F) = ∑ w, a w · tr F(a_{w 0}, …, a_{w (n+1)}),
 ```
 
-where `a_d` is the arrow of the dart `d`. It is the pairing, through the trace, with the Hochschild
-chain `∑ w, a w (1 ⊗ a_{w 0} ⊗ ⋯ ⊗ a_{w (n+1)})`. -/
+where $`a_d` is the arrow of the dart $`d`. It is the pairing, through the trace, with the
+Hochschild chain $`\sum_w a(w) (1 \otimes a_{w(0)} \otimes \cdots \otimes a_{w(n+1)})`. -/
 noncomputable def zigzagWordPairing (n : ℕ) (a : (Fin (n + 2) → G.Dart) → k) :
     (ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G)
       →ₗ[k] k :=
@@ -155,9 +165,10 @@ theorem zigzagWordPairing_apply (n : ℕ) (a : (Fin (n + 2) → G.Dart) → k)
     := by
   simp [zigzagWordPairing, LinearMap.sum_apply]
 
-/-- **The word pairing of a higher loop operation.** For `n ≥ 1` and coefficients `c` on walks of
-length `n + 2`, the word pairing `Λ_a` of the operation of arity `n + 2` of the loop deformation is
-`∑ w, a w * c w`, up to the sign `∏ i, (-1) ^ (n + 1 - i)` of the suspension. -/
+/-- *The word pairing of a higher loop operation.* For $`n \ge 1` and coefficients {lean}`c` on
+walks of length $`n + 2`, the word pairing $`\Lambda_a` of the operation of arity $`n + 2` of the
+loop deformation is {lean}`∑ w, a w * c w`, up to the sign
+{lean}`∏ i : Fin (n + 2), (-1 : ℤ) ^ (n + 1 - (i : ℕ))` of the suspension. -/
 theorem zigzagWordPairing_obstruction {n : ℕ} (hn : 1 ≤ n) (a : (Fin (n + 2) → G.Dart) → k)
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
     zigzagWordPairing hns n a
@@ -170,7 +181,7 @@ theorem zigzagWordPairing_obstruction {n : ℕ} (hn : 1 ≤ n) (a : (Fin (n + 2)
   ring
 
 /-- The outer terms of the Hochschild differential cancel in the word pairing of anticyclic
-weights. Here `α` stands for the arrows, abstracted so that words can be rewritten freely. -/
+weights. Here {lean}`α` stands for the arrows, abstracted so that words can be rewritten freely. -/
 private theorem sum_trace_outer_eq_zero {n : ℕ} {a : (Fin (n + 2) → G.Dart) → k}
     (hrot : ∀ (u : Fin (n + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
     (α : G.Dart → nonisolatedZigzagQuotient k G)
@@ -200,9 +211,9 @@ private theorem sum_trace_outer_eq_zero {n : ℕ} {a : (Fin (n + 2) → G.Dart) 
 
 variable [DecidableEq V]
 
-/-- The inner terms of the Hochschild differential at the position `p` cancel in the word pairing
-of weights satisfying the signless relation there. Here `α` stands for the arrows, abstracted so
-that words can be rewritten freely; only the products of two arrows enter. -/
+/-- The inner terms of the Hochschild differential at the position {lean}`p` cancel in the word
+pairing of weights satisfying the signless relation there. Here {lean}`α` stands for the arrows,
+abstracted so that words can be rewritten freely; only the products of two arrows enter. -/
 private theorem sum_trace_inner_eq_zero {n : ℕ} {a : (Fin (n + 2) → G.Dart) → k} (p : Fin (n + 1))
     (hrel : ∀ (u : Fin n → G.Dart) (v : V),
       ∑ d : G.Dart with d.snd = v, a (Fin.insertNth p.castSucc d (Fin.insertNth p d.symm u)) = 0)
@@ -233,12 +244,12 @@ private theorem sum_trace_inner_eq_zero {n : ℕ} {a : (Fin (n + 2) → G.Dart) 
   rw [Finset.sum_congr rfl fun d hd ↦ by rw [(Finset.mem_filter.1 hd).2], ← Finset.sum_mul,
     hrel u v, zero_mul]
 
-/-- **The word pairing vanishes on Hochschild coboundaries.** Let the weights `a` on words of
-`n + 2` darts be anticyclic, `a (u, e) = -a (e, u)`, and satisfy the signless relation in every
-pair of consecutive positions: for every vertex `v`, the weights of the words carrying a backtrack
-`d, d.symm` based at `v` in the positions `p` and `p + 1`, summed over the darts `d` with head
-`v`, add up to zero. Then the word pairing `Λ_a` vanishes on the Hochschild differential of every
-suspended cochain of degree zero. -/
+/-- *The word pairing vanishes on Hochschild coboundaries.* Let the weights {lean}`a` on words of
+$`n + 2` darts be anticyclic, $`a(u, e) = -a(e, u)`, and satisfy the signless relation in every pair
+of consecutive positions: for every vertex $`v`, the weights of the words carrying a backtrack $`d`
+followed by its reverse dart ({name}`SimpleGraph.Dart.symm` of $`d`) based at $`v` in the positions
+$`p` and $`p + 1`, summed over the darts $`d` with head $`v`, add up to zero. Then the word pairing
+$`\Lambda_a` vanishes on the Hochschild differential of every suspended cochain of degree zero. -/
 theorem zigzagWordPairing_hochschildDifferential_eq_zero {n : ℕ}
     {a : (Fin (n + 2) → G.Dart) → k}
     (hrot : ∀ (u : Fin (n + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
@@ -257,10 +268,10 @@ theorem zigzagWordPairing_hochschildDifferential_eq_zero {n : ℕ}
     (zigzagMk_ofArrow_mul_ofArrow_symm k G) φ, sub_sub,
     sum_trace_outer_eq_zero hrot (fun d ↦ 𝔞 d) φ, sub_zero]
 
-/-- **A cochain detected by a word pairing is not a coboundary.** If the weights `a` are anticyclic
-and satisfy the signless relation in every pair of consecutive positions, and the word pairing
-`Λ_a` does not vanish on `F`, then `F` is not the Hochschild differential of a suspended cochain of
-degree zero. -/
+/-- *A cochain detected by a word pairing is not a coboundary.* If the weights {lean}`a` are
+anticyclic and satisfy the signless relation in every pair of consecutive positions, and the word
+pairing $`\Lambda_a` does not vanish on {lean}`F`, then {lean}`F` is not the Hochschild differential
+of a suspended cochain of degree zero. -/
 theorem not_exists_hochschildDifferential_eq_of_zigzagWordPairing_ne_zero {n : ℕ}
     {a : (Fin (n + 2) → G.Dart) → k}
     (hrot : ∀ (u : Fin (n + 1) → G.Dart) (e : G.Dart), a (Fin.snoc u e) = -a (Fin.cons e u))
@@ -285,16 +296,17 @@ variable {B : Type*} [Semiring B] [Module k B]
 
 variable [Fintype G.Dart] [DecidableEq V]
 
-/-- **Weights from an anticyclic functional.** Let `β` send each dart to an element of a semiring
-`B` with a `k`-module structure, such that the signless relation
-`∑_{d.snd = v} β d * β d.symm = 0` holds at every vertex `v`, and let `f` be a linear functional on
-`B` which is anticyclic on these elements: `f (y * β e) = -f (β e * y)`. Then the word pairing with
-weights `a w = f (β (w 0) ⋯ β (w (n + 1)))` vanishes on the Hochschild differential of every
+/-- *Weights from an anticyclic functional.* Let {lean}`β` send each dart to an element of a
+semiring {lean}`B` with a {lean}`k`-module structure, such that the signless relation
+$`\sum_{\operatorname{snd}(d) = v} \beta(d) \cdot \beta(\operatorname{symm}(d)) = 0` holds at every
+vertex $`v`, and let {lean}`f` be a linear functional on {lean}`B` which is anticyclic on these
+elements: $`f(y \cdot \beta(e)) = -f(\beta(e) \cdot y)`. Then the word pairing with weights
+$`a w = f (\beta (w 0) \cdots \beta (w (n + 1)))` vanishes on the Hochschild differential of every
 suspended cochain of degree zero.
 
-For the signless preprojective algebra of a bipartite graph and `β` the classes of the arrows, `f`
-can be a functional vanishing on commutators, twisted by the element `∑ ε v e_v` for a sign `ε`
-changing along every edge. -/
+For the signless preprojective algebra of a bipartite graph and {lean}`β` the classes of the arrows,
+{lean}`f` can be a functional vanishing on commutators, twisted by the element
+$`\sum \varepsilon(v) e_v` for a sign $`\varepsilon` changing along every edge. -/
 theorem zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic {n : ℕ}
     (β : G.Dart → B) (hβ : ∀ v : V, ∑ d : G.Dart with d.snd = v, β d * β d.symm = 0)
     (f : B →ₗ[k] k) (hf : ∀ (e : G.Dart) (y : B), f (y * β e) = -f (β e * y))
@@ -309,13 +321,15 @@ theorem zigzagWordPairing_hochschildDifferential_eq_zero_of_anticyclic {n : ℕ}
       SimpleGraph.Dart.symm (hβ v) p u)
     hφ
 
-/-- **Higher loop operations detected by an anticyclic functional are not coboundaries.** Let `β`
-satisfy the signless relations `∑_{d.snd = v} β d * β d.symm = 0` and let `f` be a linear
-functional anticyclic on the `β e`. For `n ≥ 1` and coefficients `c` on closed walks of length
-`n + 2`, if `∑ w, f (β (w 0) ⋯ β (w (n + 1))) * c w ≠ 0`, then the operation of arity `n + 2` of
-the loop deformation with coefficients `c`, a Hochschild cocycle of the strict zigzag algebra by
-`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`, is not the Hochschild
-differential of any suspended cochain of degree zero. -/
+/-- *Higher loop operations detected by an anticyclic functional are not coboundaries.* Let
+{lean}`β` satisfy the signless relations
+$`\sum_{\operatorname{snd}(d) = v} \beta(d) \cdot \beta(\operatorname{symm}(d)) = 0` and let
+{lean}`f` be a linear functional anticyclic on the $`\beta e`. For $`n \ge 1` and coefficients
+{lean}`c` on closed walks of length $`n + 2`, if
+$`\sum_w f(\beta(w(0)) \cdots \beta(w(n + 1))) \cdot c(w) \ne 0`, then the operation of arity
+$`n + 2` of the loop deformation with coefficients {lean}`c`, a Hochschild cocycle of the strict
+zigzag algebra by {name}`TauCeti.hochschildDifferential_obstruction_zigzagLoopAInfinityAlgebra`, is
+not the Hochschild differential of any suspended cochain of degree zero. -/
 theorem not_exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_of_anticyclic
     {n : ℕ} (hn : 1 ≤ n) (β : G.Dart → B)
     (hβ : ∀ v : V, ∑ d : G.Dart with d.snd = v, β d * β d.symm = 0)

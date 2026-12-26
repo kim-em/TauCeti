@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Quoti
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.UniformBound
 public import TauCeti.Algebra.Category.GradedModuleCat.HomLaurentSupport
 
+set_option doc.verso true
+
 /-!
 # Graded Euler admissibility of quiver vertex simples
 
@@ -24,7 +26,7 @@ cohomological degree two on.
 
 This is the finiteness step needed before computing the graded Ringel form from the
 first-arrow resolution. The resolution follows Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Chapter III,
+_Elements of the Representation Theory of Associative Algebras I_, Chapter III,
 Sections 2--3; the q-Euler convention follows Dancso--Licata, *Koszul algebras and
 flow lattices*, Section 2.2.
 -/
@@ -82,8 +84,8 @@ theorem isGradedEulerAdmissible_gradedVertexSimple (i : Q)
     (isGradedEulerAdmissible_gradedVertexProjective k Q i Y)
 
 omit [∀ a b : Q, Finite (a ⟶ b)] in
-/-- **A finite graded module over a finite-dimensional path algebra has projective dimension at
-most one in the graded category.** Equivalently, its graded Ext groups into any target vanish from
+/-- *A finite graded module over a finite-dimensional path algebra has projective dimension at
+most one in the graded category.* Equivalently, its graded Ext groups into any target vanish from
 cohomological degree two on, uniformly in the internal degree. -/
 theorem isGradedExtBoundedBy_two_of_finite_source [FiniteDimensional k (pathAlgebra k Q)]
     (X Y : GradedModuleCat.{max u v w} (integerGrade k Q)) [Module.Finite k X] :

@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Path-algebra maps into scalar extensions
 
-For a finite quiver, a `k`-algebra homomorphism `q : kQ →ₐ[k] A` induces an `l`-algebra
-homomorphism `lQ →ₐ[l] l ⊗[k] A`, sending each path to the unit pure tensor of its image under
-`q`. This construction depends only on the path-algebra homomorphism, so relation-quotient
+For a finite quiver, a $`k`-algebra homomorphism $`q` from $`kQ` to $`A` induces an $`l`-algebra
+homomorphism from $`lQ` to $`l \otimes_k A`, sending each path to the unit pure tensor of its image
+under $`q`. This construction depends only on the path-algebra homomorphism, so relation-quotient
 comparisons can share it before checking their particular relations.
 
 The construction and its path equation are extracted from the skew-zigzag scalar-extension
-comparison in `TauCeti.RepresentationTheory.Quiver.Zigzag.BaseChange.TensorProduct`.
+comparison in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.BaseChange.TensorProduct`.
 -/
 
 public section

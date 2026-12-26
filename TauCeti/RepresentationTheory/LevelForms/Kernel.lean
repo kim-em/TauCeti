@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.LevelForms.Basic
 import Mathlib.LinearAlgebra.BilinearMap
 import TauCeti.Algebra.Group.Subgroup.Prod
 
+set_option doc.verso true
+
 /-!
 # Kernel lifts of level forms
 
@@ -20,10 +22,13 @@ codomain, its weighted class sum is a target form, linear in both the kernel and
 form. At a finer source level the same operator is computed by dividing the finer class sum
 by the relative index.
 
-The class-sum formula follows `New.Data.homX` in `New/UpperBound/Objects/Columns.lean` of
+The class-sum formula follows the definition New.Data.homX in
+[New/UpperBound/Objects/Columns.lean][Columns] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src), as adapted in
 TauCetiProject/TauCeti#49972 by sqrt-of-2. This module treats
 only the construction from an equivariant kernel, not the analytic construction of theta kernels.
+
+[Columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean
 -/
 
 public noncomputable section
@@ -39,9 +44,9 @@ section Kernels
 
 variable {N : Type*} [AddCommMonoid N] [Module k N]
 
-/-- Kernels from level forms for `(Γ, J, ρ)` to those for `(Δ, L, σ)`. These are level forms
-on `G × H` with coefficients in linear maps, on which the source level acts by inverse
-precomposition and the target level by postcomposition. -/
+/-- Kernels from level forms for $`(\Gamma, J, \rho)` to those for $`(\Delta, L, \sigma)`. These are
+level forms on $`G \times H` with coefficients in linear maps, on which the source level acts by
+inverse precomposition and the target level by postcomposition. -/
 def levelFormsKernels (ρ : Representation k Jᵐᵒᵖ M) (σ : Representation k Lᵐᵒᵖ N)
     (Γ : Subgroup G) (Δ : Subgroup H) : Submodule k (G × H → M →ₗ[k] N) :=
   let r := (J.prodEquiv L).toMonoidHom
@@ -131,8 +136,8 @@ private theorem kernelLiftValue_apply [Finite (DoubleCoset.Quotient (Γ : Set G)
   (rfl)
 
 /-- Integrate the evaluation of an equivariant kernel against a source form by the
-stabilizer-weighted class sum, normalized at the source level `J`. The resulting target
-form depends linearly on the kernel and on the source form. As in `doubleCosetClassSum`,
+stabilizer-weighted class sum, normalized at the source level {lean}`J`. The resulting target
+form depends linearly on the kernel and on the source form. As in {name}`doubleCosetClassSum`,
 classes with infinite stabilizers have weight zero. -/
 def levelFormsKernelLift (ρ : Representation k Jᵐᵒᵖ M) (σ : Representation k Lᵐᵒᵖ W)
     (Γ : Subgroup G) (Δ : Subgroup H) [Finite (DoubleCoset.Quotient (Γ : Set G) J)] :

@@ -8,19 +8,21 @@ module
 public import TauCeti.RepresentationTheory.Quiver.TwoLoop.GradedExt
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.ForgetGrading.ExtZero
 
+set_option doc.verso true
+
 /-!
 # Degree-zero Ext for the two-loop quotient
 
-For the cyclic module `X = kQ / (x yⁿ : n ≥ 0)` and the vertex simple `S`, forgetting the
+For the cyclic module $`X = kQ / (x y^n : n \ge 0)` and the vertex simple $`S`, forgetting the
 path-length grading identifies the sum of the internally graded degree-zero Ext spaces with
 ungraded degree-zero Ext. Both are one-dimensional: only internal degree zero contributes.
 Together with the failure in degree one, this shows why checking Hom alone cannot establish an
 Ext comparison.
 
-The computation uses the cokernel presentation of `X`: every map from the regular module to a
-shift of `S` kills the defining ideal, because all its generators act by zero on `S`. The
-comparison itself is `TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv`, applied using finite
-generation of `X`; no Noetherian hypothesis is needed in degree zero.
+The computation uses the cokernel presentation of $`X`: every map from the regular module to a
+shift of $`S` kills the defining ideal, because all its generators act by zero on $`S`. The
+comparison itself is {name}`TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv`, applied using finite
+generation of $`X`; no Noetherian hypothesis is needed in degree zero.
 -/
 
 public section
@@ -70,7 +72,7 @@ private def homRegularEquiv (j : ℤ) :
       (SetLike.one_mem_graded _) _ _).trans
       (LinearEquiv.ofEq _ _ (one_smul _ _)))
 
-/-- A map from the cyclic quotient to `S{j}` vanishes unless `j = 0`. -/
+/-- A map from the cyclic quotient to $`S\{j\}` vanishes unless $`j = 0`. -/
 theorem subsingleton_hom_gradedXyWordQuotient_shiftObj (j : ℤ) (hj : j ≠ 0) :
     Subsingleton (gradedXyWordQuotient k ⟶
       (gradedVertexSimple k TwoLoop vertex).shiftObj j) := by
@@ -118,7 +120,7 @@ private def gradedExtZeroHomEquiv (j : ℤ) :
   (Ext.linearEquiv₀ (R := k)).trans
     (GradedModuleCat.homShiftPowEquiv (integerGrade k TwoLoop) _ _ j)
 
-/-- The internally graded degree-zero Ext space is `k` in internal degree zero and vanishes
+/-- The internally graded degree-zero Ext space is {lean}`k` in internal degree zero and vanishes
 in every other internal degree. -/
 @[simp]
 theorem finrank_gradedExt_zero (j : ℤ) :

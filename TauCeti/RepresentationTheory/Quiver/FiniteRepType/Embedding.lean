@@ -7,34 +7,38 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Basic
 public import TauCeti.RepresentationTheory.Quiver.Representation.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite representation type passes to subquivers
 
-If a quiver `Q'` embeds in a quiver `Q` (`TauCeti.QuiverEmbedding`) and `Q` has finite
-representation type, then so does `Q'` (`TauCeti.IsFiniteRepType.of_quiverEmbedding`): extension
-by zero along the embedding carries the finite-dimensional indecomposable representations of `Q'`
-to finite-dimensional indecomposable representations of `Q`, and it reflects isomorphism, so it
-embeds the isomorphism classes of the one into those of the other.
+If a quiver $`Q'` embeds in a quiver $`Q` ({name}`TauCeti.QuiverEmbedding`) and $`Q` has finite
+representation type, then so does $`Q'` ({forward}`TauCeti.IsFiniteRepType.of_quiverEmbedding`):
+extension by zero along the embedding carries the finite-dimensional indecomposable representations
+of $`Q'` to finite-dimensional indecomposable representations of $`Q`, and it reflects isomorphism,
+so it embeds the isomorphism classes of the one into those of the other.
 
 Read contrapositively, a quiver containing a subquiver of infinite representation type has
 infinite representation type itself. This is the reduction by which the non-Dynkin half of
 Gabriel's theorem is proved: a finite connected quiver whose underlying graph is not a Dynkin
 diagram contains a subquiver whose graph is an extended Dynkin diagram, and each has infinitely
 many indecomposables. Applications to loops and parallel arrows are in
-`TauCeti.RepresentationTheory.Quiver.FiniteRepType.Obstructions`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.FiniteRepType.Obstructions`.
 
 ## Main results
 
-* `TauCeti.IsFiniteRepType.of_quiverEmbedding`: finite representation type passes to subquivers.
-* `TauCeti.isFiniteRepType_iff_of_homEquiv`: finite representation type is invariant under
+* {forward}`TauCeti.IsFiniteRepType.of_quiverEmbedding`: finite representation type passes to
+  subquivers.
+* {forward}`TauCeti.isFiniteRepType_iff_of_homEquiv`: finite representation type is invariant under
   equivalences of the arrow types on a fixed vertex type, even across universes.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
-* H. Derksen, J. Weyman, *An Introduction to Quiver Representations*, Chapter 4.
+* H. Derksen, J. Weyman, _An Introduction to Quiver Representations_, Chapter 4.
 -/
 
 public section
@@ -47,13 +51,14 @@ universe u v w v' w' t
 
 variable {k : Type u} [Field k] {Q' : Type v'} [Quiver.{w'} Q'] {Q : Type v} [Quiver.{w} Q]
 
-/-- **Finite representation type passes to subquivers.** If `Q'` embeds in a quiver `Q` of finite
-representation type then `Q'` has finite representation type: extension by zero carries the
-finite-dimensional indecomposables of `Q'` to finite-dimensional indecomposables of `Q`, and
-non-isomorphic ones to non-isomorphic ones.
+/-- *Finite representation type passes to subquivers.* If {lean}`Q'` embeds in a quiver {lean}`Q` of
+finite representation type then {lean}`Q'` has finite representation type: extension by zero carries
+the finite-dimensional indecomposables of {lean}`Q'` to finite-dimensional indecomposables of
+{lean}`Q`, and non-isomorphic ones to non-isomorphic ones.
 
-The representations of `Q` are taken with vertex spaces in the universe `max v' t`, where those
-of `Q'` live in `t` and the vertices of `Q'` in `v'`; the extension by zero lands there. -/
+The representations of {lean}`Q` are taken with vertex spaces in the universe $`\max(v', t)`, where
+those of {lean}`Q'` live in $`t` and the vertices of {lean}`Q'` in $`v'`; the extension by zero
+lands there. -/
 theorem IsFiniteRepType.of_quiverEmbedding (h : IsFiniteRepType.{u, v, w, max v' t} k Q)
     (φ : QuiverEmbedding Q' Q) : IsFiniteRepType.{u, v', w', t} k Q' := by
   let P : ObjectProperty (QuiverRep.{u, v', w', t} k Q') :=

@@ -13,57 +13,63 @@ public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Admissible
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Path reduction in the type-`D` preprojective algebra
+# Path reduction in the type-$`D` preprojective algebra
 
-Number the nodes of `Dₙ` (`n ≥ 3`) as in `CartanMatrix.D`, and write `c = n - 3`. The two leaves
-`0` and `1` are attached to the branch node `2`, and the nodes `2, 3, …, c + 2` form the long
-arm. In the signless algebra `TauCeti.signlessPreprojectiveAlgebra` of the doubled graph write
+Number the nodes of $`D_n` ($`n \ge 3`) as in {name}`CartanMatrix.D`, and write $`c = n - 3`. The
+two leaves $`0` and $`1` are attached to the branch node $`2`, and the nodes $`2, 3, \ldots, c + 2`
+form the long arm. In the signless algebra {name}`TauCeti.signlessPreprojectiveAlgebra` of the
+doubled graph write
 
-* `x` and `y` for the backtracks `2 → 1 → 2` and `2 → 0 → 2`, and
-* `q` for the backtrack `2 → 3 → 2` into the long arm.
+* $`x` and $`y` for the backtracks $`2 \to 1 \to 2` and $`2 \to 0 \to 2`, and
+* $`q` for the backtrack $`2 \to 3 \to 2` into the long arm.
 
-The relation at a leaf says that the backtrack from the leaf vanishes, so `x * x = 0` and
-`y * y = 0`, and the relation at the branch node says `x + y + q = 0`. Along the long arm, read
-from the branch node, the relations are the ladder relations of
-`TauCeti.Algebra.Ring.LadderValley` at every rung except the bottom one, and the ladder has only
-`c` rungs; hence `q ^ (c + 1) = 0` (`TauCeti.pow_d_mul_u_eq_zero`). So `(x + y) ^ (c + 1) = 0`,
-and every product of `c + 2` factors from `{x, y}` vanishes (`TauCeti.span_pair_pow_succ_eq_bot`).
+The relation at a leaf says that the backtrack from the leaf vanishes, so $`x \cdot x = 0` and
+$`y \cdot y = 0`, and the relation at the branch node says $`x + y + q = 0`. Along the long arm,
+read from the branch node, the relations are the ladder relations of
+{module}`TauCeti.Algebra.Ring.LadderValley` at every rung except the bottom one, and the ladder has
+only $`c` rungs; hence $`q^{c + 1} = 0` ({name}`TauCeti.pow_d_mul_u_eq_zero`). So
+$`(x + y)^{c + 1} = 0`, and every product of $`c + 2` factors from $`\{x, y\}` vanishes
+({name}`TauCeti.span_pair_pow_succ_eq_bot`).
 
-A path is then rewritten, one arrow at a time, into one of the following normal forms: a valley
-word on the long arm which does not reach the branch node; or a word of the shape
-`(path out of 2) · w · (path into 2)`, where `w` lies in a power of the span of `{x, y}` and the
-outer paths are the direct paths into and out of the branch node, with the entry allowed an
-integer scalar, and have length at most `c + 1`. A long enough path has `w` in a power of degree
-at least `c + 2`, so **every path of length at least `4 n` vanishes**. Below rank three the diagram
-has no edges, and the same bound holds trivially. The bound `4 n` is not sharp; the sharp bound
-`h - 1`, for the Coxeter number `h = 2 n - 2` of `Dₙ`, is not proved here.
+A path is then rewritten, one arrow at a time, into one of the following normal forms: a valley word
+on the long arm which does not reach the branch node; or a word of the shape
+$`(\text{path out of } 2) \cdot w \cdot (\text{path into } 2)`, where $`w` lies in a power of the
+span of $`\{x, y\}` and the outer paths are the direct paths into and out of the branch node, with
+the entry allowed an integer scalar, and have length at most $`c + 1`. A long enough path has $`w`
+in a power of degree at least $`c + 2`, so *every path of length at least $`4 n` vanishes*. Below
+rank three the diagram has no edges, and the same bound holds trivially. The bound $`4 n` is not
+sharp; the sharp bound $`h - 1`, for the Coxeter number $`h = 2 n - 2` of $`D_n`, is not proved
+here.
 
-The signless algebra of a bipartite graph is the preprojective algebra of each of its
-orientations, by an explicit sign rescaling of the arrows. Thus the same bound holds in the
-preprojective algebra `Π_k(Q)` of every orientation `Q` of `Dₙ`, over every commutative ring; the
-relation ideal is admissible, and `Π_k(Q)` is finite-dimensional over every field.
+The signless algebra of a bipartite graph is the preprojective algebra of each of its orientations,
+by an explicit sign rescaling of the arrows. Thus the same bound holds in the preprojective algebra
+$`\Pi_k(Q)` of every orientation $`Q` of $`D_n`, over every commutative ring; the relation ideal is
+admissible, and $`\Pi_k(Q)` is finite-dimensional over every field.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveMk_D_ofPath_eq_zero_of_le`: paths of length at least `4 n` vanish
-  in the signless algebra of `Dₙ`.
-* `TauCeti.preprojectiveMk_D_ofPath_eq_zero_of_le`: the same in the preprojective algebra of every
-  orientation of `Dₙ`.
-* `TauCeti.isAdmissibleIdeal_preprojectiveIdeal_D`: the preprojective relation ideal of every
-  orientation of `Dₙ` is admissible.
-* `TauCeti.instFiniteDimensionalPreprojectiveAlgebraD` and
-  `TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraD`: the preprojective algebra of
-  every orientation of `Dₙ`, and the signless algebra of `Dₙ`, are finite-dimensional.
+* {forward}`TauCeti.signlessPreprojectiveMk_D_ofPath_eq_zero_of_le`: paths of length at least $`4 n`
+  vanish in the signless algebra of $`D_n`.
+* {forward}`TauCeti.preprojectiveMk_D_ofPath_eq_zero_of_le`: the same in the preprojective algebra
+  of every orientation of $`D_n`.
+* {forward}`TauCeti.isAdmissibleIdeal_preprojectiveIdeal_D`: the preprojective relation ideal of
+  every orientation of $`D_n` is admissible.
+* {forward}`TauCeti.instFiniteDimensionalPreprojectiveAlgebraD` and
+  {forward}`TauCeti.instFiniteDimensionalSignlessPreprojectiveAlgebraD`: the preprojective algebra
+  of every orientation of $`D_n`, and the signless algebra of $`D_n`, are finite-dimensional.
 
 ## References
 
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective algebra and its local relations.
-* S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 6.1, for the
+* S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 6.1, for the
   signless relation and its comparison with the preprojective relation of a bipartite graph.
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the finite-Dynkin Frobenius property.
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the finite-Dynkin Frobenius property.
 -/
 
 public section
@@ -82,16 +88,17 @@ section ForkGraph
 
 variable (k : Type*) [CommRing k] {n : ℕ} (G : SimpleGraph (Fin n)) (c : ℕ)
 
-/-- The step away from the branch node `2` along the long arm, from rung `r` (the node `r + 2`) to
-rung `r + 1`. It vanishes from rung `c` on. -/
+/-- The step away from the branch node $`2` along the long arm, from rung {lean}`r` (the node
+$`r + 2`) to rung $`r + 1`. It vanishes from rung $`c` on. -/
 private noncomputable def forkUp (r : ℕ) : signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   signlessArrow k G (r + 2) (r + 3)
 
-/-- The step towards the branch node `2` along the long arm, from rung `r + 1` to rung `r`. -/
+/-- The step towards the branch node $`2` along the long arm, from rung $`r + 1` to rung {lean}`r`.
+-/
 private noncomputable def forkDown (r : ℕ) : signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   signlessArrow k G (r + 3) (r + 2)
 
-/-- The backtrack `2 → l → 2` from the branch node into the vertex `l`. -/
+/-- The backtrack $`2 \to l \to 2` from the branch node into the vertex {lean}`l`. -/
 private noncomputable def forkTurn (l : ℕ) : signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   signlessArrow k G l 2 * signlessArrow k G 2 l
 
@@ -100,22 +107,22 @@ private noncomputable def forkSpan :
     Submodule ℤ (signlessPreprojectiveAlgebra k (DoubledQuiver G)) :=
   Submodule.span ℤ {forkTurn k G 1, forkTurn k G 0}
 
-/-- The direct path from `i` into the branch node, followed by its source idempotent. -/
+/-- The direct path from {lean}`i` into the branch node, followed by its source idempotent. -/
 private noncomputable def forkEntry (i : ℕ)
     (E : signlessPreprojectiveAlgebra k (DoubledQuiver G)) :=
   if 2 ≤ i then ladderValley (forkUp k G) (forkDown k G) 0 (i - 2) 0 * E
   else signlessArrow k G i 2 * E
 
-/-- An invariant bounding the length `L` of a path from the vertex `i₀` to the vertex `j` whose
-source idempotent is `E`: the element `z` is one of
+/-- An invariant bounding the length {lean}`L` of a path from the vertex {lean}`i₀` to the vertex
+{lean}`j` whose source idempotent is {lean}`E`: the element {lean}`z` is one of
 
 * an integer multiple of a valley word on the long arm, with rungs counted from the branch node,
   which stays at least one rung away from it;
-* a climb from the branch node to `j` on the long arm, after an element `w` of
-  `forkSpan k G ^ t` and an integer multiple `D` of the direct path into the branch node, where
-  `L` is `2 * t` plus the length of the climb plus at most `c + 1`;
-* the arrow from the branch node to the leaf `j`, after such `w` and `D`, where `L` is
-  `2 * t + 1` plus at most `c + 1`;
+* a climb from the branch node to {lean}`j` on the long arm, after an element $`w` of
+  $`\operatorname{forkSpan}(k, G)^t` and an integer multiple $`D` of the direct path into the branch
+  node, where {lean}`L` is $`2 \cdot t` plus the length of the climb plus at most $`c + 1`;
+* the arrow from the branch node to the leaf {lean}`j`, after such $`w` and $`D`, where {lean}`L` is
+  $`2 \cdot t + 1` plus at most $`c + 1`;
 * the empty path at a leaf. -/
 private def ForkNormalForm (i₀ j L : ℕ) (E z : signlessPreprojectiveAlgebra k (DoubledQuiver G)) :
     Prop :=
@@ -135,7 +142,8 @@ variable (hn : n = c + 3)
 include hn hG
 
 omit hn in
-/-- The relation at a vertex `v`, summed over a set `S` of vertices containing its neighbours. -/
+/-- The relation at a vertex {lean}`v`, summed over a set {lean}`S` of vertices containing its
+neighbours. -/
 private theorem sum_fork_relation (v : ℕ) (S : Finset ℕ)
     (hnbr : ∀ w < n, w ∉ S → ¬(v + 1 = w ∧ 2 ≤ v ∨ w + 1 = v ∧ 2 ≤ w ∨ v = 2 ∧ w < 2 ∨
       w = 2 ∧ v < 2)) :
@@ -156,7 +164,7 @@ private theorem forkUp_self_eq_zero : forkUp k G c = 0 :=
   signlessArrow_fork_eq_zero k hG (by omega)
 
 omit hn in
-/-- **The ladder relations of the long arm.** At every vertex of the long arm other than the
+/-- *The ladder relations of the long arm.* At every vertex of the long arm other than the
 branch node, the backtrack away from the branch node cancels the backtrack towards it. -/
 private theorem forkDown_mul_forkUp_add (w : ℕ) :
     forkDown k G (w + 1) * forkUp k G (w + 1) + forkUp k G w * forkDown k G w = 0 := by
@@ -168,7 +176,7 @@ private theorem forkDown_mul_forkUp_add (w : ℕ) :
   rwa [show w + 1 + 3 = w + 4 by omega, show w + 1 + 2 = w + 3 by omega]
 
 omit hn in
-/-- **The relation at a leaf**: the backtrack from a leaf `l` vanishes. -/
+/-- *The relation at a leaf*: the backtrack from a leaf {lean}`l` vanishes. -/
 private theorem signlessArrow_mul_signlessArrow_leaf {l : ℕ} (hl : l < 2) :
     signlessArrow k G 2 l * signlessArrow k G l 2 = 0 := by
   have h := sum_fork_relation k hG l {2}
@@ -176,7 +184,7 @@ private theorem signlessArrow_mul_signlessArrow_leaf {l : ℕ} (hl : l < 2) :
   rwa [Finset.sum_singleton] at h
 
 omit hn in
-/-- **The relation at the branch node**: the backtrack into the long arm and the backtracks into
+/-- *The relation at the branch node*: the backtrack into the long arm and the backtracks into
 the two leaves sum to zero. -/
 private theorem forkDown_mul_forkUp_add_forkTurn :
     forkDown k G 0 * forkUp k G 0 + (forkTurn k G 1 + forkTurn k G 0) = 0 := by
@@ -205,7 +213,7 @@ private theorem forkTurn_add_eq_neg_forkDown_mul_forkUp :
     forkTurn k G 1 + forkTurn k G 0 = -(forkDown k G 0 * forkUp k G 0) :=
   eq_neg_of_add_eq_zero_right (forkDown_mul_forkUp_add_forkTurn k hG)
 
-/-- The sum of the two leaf backtracks has vanishing `(c + 1)`-st power. -/
+/-- The sum of the two leaf backtracks has vanishing $`(c + 1)`-st power. -/
 private theorem forkTurn_add_pow_eq_zero :
     (forkTurn k G 1 + forkTurn k G 0) ^ (c + 1) = 0 := by
   -- The backtrack into the long arm is nilpotent, since the long arm has `c` rungs.
@@ -213,7 +221,7 @@ private theorem forkTurn_add_pow_eq_zero :
     pow_d_mul_u_eq_zero (forkDown_mul_forkUp_add k hG) (forkUp_self_eq_zero k hn hG)
   rw [forkTurn_add_eq_neg_forkDown_mul_forkUp k hG, neg_pow, hq, mul_zero]
 
-/-- The first long-arm arrow kills the `c`-th power of the sum of the leaf backtracks. -/
+/-- The first long-arm arrow kills the {lean}`c`-th power of the sum of the leaf backtracks. -/
 private theorem forkUp_mul_forkTurn_add_pow_eq_zero (hc : 0 < c) :
     forkUp k G 0 * (forkTurn k G 1 + forkTurn k G 0) ^ c = 0 := by
   have hrel (r : ℕ) := forkDown_mul_forkUp_add k hG r
@@ -229,7 +237,7 @@ private theorem forkUp_mul_forkTurn_add_pow_eq_zero (hc : 0 < c) :
   rw [forkTurn_add_eq_neg_forkDown_mul_forkUp k hG, neg_pow, ← mul_assoc,
     ((Commute.neg_one_right (forkUp k G 0)).pow_right c).eq, mul_assoc, hu, mul_zero]
 
-/-- **Every product of `c + 2` backtracks into the leaves vanishes.** -/
+/-- *Every product of $`c + 2` backtracks into the leaves vanishes.* -/
 private theorem forkSpan_pow_eq_bot {t : ℕ} (ht : c + 2 ≤ t) : forkSpan k G ^ t = ⊥ := by
   rw [← Submodule.zero_eq_bot]
   refine pow_eq_zero_of_le ht ?_
@@ -348,7 +356,7 @@ private theorem forkNormalForm_cons_leaf {i₀ j j' L : ℕ}
   · rw [Nat.sub_self, ladderValley_zero_zero, one_mul, forkTurn]
     simp only [mul_assoc]
 
-/-- **One more arrow keeps a normal form.** -/
+/-- *One more arrow keeps a normal form.* -/
 private theorem forkNormalForm_cons {i₀ j j' L : ℕ}
     {E z : signlessPreprojectiveAlgebra k (DoubledQuiver G)} (hi₀ : i₀ < n)
     (hadj : j + 1 = j' ∧ 2 ≤ j ∨ j' + 1 = j ∧ 2 ≤ j' ∨ j = 2 ∧ j' < 2 ∨ j' = 2 ∧ j < 2)
@@ -365,7 +373,7 @@ private theorem forkNormalForm_cons {i₀ j j' L : ℕ}
     · rw [Nat.sub_self, ladderValley_zero_zero, one_mul, one_mul]
     · exact ⟨1, by rw [one_smul, forkEntry, ite_eq_right (by omega)]⟩
 
-/-- **Every path has a normal form**, by induction on the path. -/
+/-- *Every path has a normal form*, by induction on the path. -/
 private theorem forkNormalForm_ofPath {a b : DoubledQuiver G} (p : Path a b) :
     ForkNormalForm k G c ((vertexEquiv G).symm a) ((vertexEquiv G).symm b) p.length
       (signlessPreprojectiveMk k _ (ofPath ⟨a, a, .nil⟩))
@@ -390,8 +398,9 @@ private theorem forkNormalForm_ofPath {a b : DoubledQuiver G} (p : Path a b) :
       Path.length_cons]
     exact forkNormalForm_cons k hn hG ((vertexEquiv G).symm a).isLt (hG _ _ e.down) ih
 
-/-- **Every path of length at least `4 n` vanishes** in the signless algebra of a graph on
-`Fin (c + 3)` made of a long arm `2, …, c + 2` and two leaves `0`, `1` attached to `2`. -/
+/-- *Every path of length at least $`4 n` vanishes* in the signless algebra of a graph on
+{lean}`Fin (c + 3)` made of a long arm $`2, \ldots, c + 2` and two leaves $`0`, $`1` attached to
+$`2`. -/
 private theorem signlessPreprojectiveMk_ofPath_eq_zero_of_fork
     (x : Quiver.TotalPath (DoubledQuiver G)) (hx : 4 * n ≤ x.2.2.length) :
     signlessPreprojectiveMk k _ (ofPath x) = 0 := by
@@ -413,10 +422,10 @@ private theorem signlessPreprojectiveMk_ofPath_eq_zero_of_fork
 
 end ForkGraph
 
-/-! ### The `Dₙ` diagram -/
+/-! ### The $`D_n` diagram -/
 
-/-- The two-colouring of `Dₙ`: the parity along the long arm, with the leaf `0` coloured like the
-leaf `1`. -/
+/-- The two-colouring of $`D_n`: the parity along the long arm, with the leaf $`0` coloured like the
+leaf $`1`. -/
 private def dColoring (n : ℕ) : (diagramGraph (DynkinType.D n).cartanMatrix).Coloring Bool :=
   SimpleGraph.Coloring.mk (fun i => decide (max (i : ℕ) 1 % 2 = 0)) fun {i j} h => by
     by_cases hn : 3 ≤ n
@@ -429,7 +438,7 @@ section CommRing
 
 variable (k : Type*) [CommRing k] {n : ℕ}
 
-/-- **Every path of length at least `4 n` vanishes in the signless algebra of `Dₙ`.** -/
+/-- *Every path of length at least $`4 n` vanishes in the signless algebra of $`D_n`.* -/
 -- Not `@[simp]`: plain `simp` first rewrites the diagram's rank inside the left-hand side's
 -- types, after which the lemma no longer matches; use it with `exact`.
 theorem signlessPreprojectiveMk_D_ofPath_eq_zero_of_le
@@ -450,8 +459,8 @@ theorem signlessPreprojectiveMk_D_ofPath_eq_zero_of_le
 
 variable (o : Orientation (diagramGraph (DynkinType.D n).cartanMatrix))
 
-/-- **Every path of length at least `4 n` vanishes in the preprojective algebra of `Dₙ`**, for
-every orientation of the `Dₙ` graph. -/
+/-- *Every path of length at least $`4 n` vanishes in the preprojective algebra of $`D_n`*, for
+every orientation of the $`D_n` graph. -/
 -- Not `@[simp]`: plain `simp` first rewrites the diagram's rank inside the left-hand side's
 -- types, after which the lemma no longer matches; use it with `exact`.
 theorem preprojectiveMk_D_ofPath_eq_zero_of_le
@@ -469,8 +478,8 @@ theorem preprojectiveMk_D_ofPath_eq_zero_of_le
   exact signlessPreprojectiveMk_D_ofPath_eq_zero_of_le k _
     (by rwa [Prefunctor.length_mapTotalPath])
 
-/-- **The preprojective relation ideal of every orientation of `Dₙ` is admissible.** It lies in
-the square of the arrow ideal, and it contains every path of length at least `4 n`. -/
+/-- *The preprojective relation ideal of every orientation of $`D_n` is admissible.* It lies in
+the square of the arrow ideal, and it contains every path of length at least $`4 n`. -/
 theorem isAdmissibleIdeal_preprojectiveIdeal_D :
     IsAdmissibleIdeal
       (preprojectiveIdeal k
@@ -488,15 +497,15 @@ section Field
 
 variable (k : Type*) [Field k] {n : ℕ}
 
-/-- **The preprojective algebra of `Dₙ` is finite-dimensional**, for every orientation of the
-`Dₙ` graph and over every field. -/
+/-- *The preprojective algebra of $`D_n` is finite-dimensional*, for every orientation of the
+$`D_n` graph and over every field. -/
 instance instFiniteDimensionalPreprojectiveAlgebraD
     (o : Orientation (diagramGraph (DynkinType.D n).cartanMatrix)) :
     FiniteDimensional k
       (preprojectiveAlgebra k (OrientedQuiver (diagramGraph (DynkinType.D n).cartanMatrix) o)) :=
   (isAdmissibleIdeal_preprojectiveIdeal_D k o).finiteDimensional_quotient
 
-/-- **The signless algebra of `Dₙ` is finite-dimensional** over every field. -/
+/-- *The signless algebra of $`D_n` is finite-dimensional* over every field. -/
 instance instFiniteDimensionalSignlessPreprojectiveAlgebraD :
     FiniteDimensional k
       (signlessPreprojectiveAlgebra k

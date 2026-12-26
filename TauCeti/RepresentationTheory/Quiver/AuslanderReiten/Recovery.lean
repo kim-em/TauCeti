@@ -8,23 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Representation.Translate
 public import TauCeti.RepresentationTheory.Quiver.Representation.InverseTranslate
 
+set_option doc.verso true
+
 /-!
 # Inverse identities for Auslander–Reiten translates of quiver representations
 
-For a quiver with finitely many paths, `Tr D` recovers a non-projective indecomposable
-representation from its `D Tr` translate. Conversely, `D Tr` recovers a non-injective
-indecomposable from its `Tr D` translate. Thus the explicit inverse translate realizes
-the inverse of the correspondence on indecomposable isomorphism classes.
+For a quiver with finitely many paths, $`\operatorname{Tr} D` recovers a non-projective
+indecomposable representation from its $`D \operatorname{Tr}` translate. Conversely,
+$`D \operatorname{Tr}` recovers a non-injective indecomposable from its $`\operatorname{Tr} D`
+translate. Thus the explicit inverse translate realizes the inverse of the correspondence on
+indecomposable isomorphism classes.
 
 The identities are isomorphisms of actual representations. They are the identities
-`ModuleCat.nonempty_iso_arInverseTranslate_arTranslate` and
-`ModuleCat.nonempty_iso_arTranslate_arInverseTranslate` for the path algebra, transported through
-the equivalence with its modules. The base field is arbitrary; neither algebraic closedness nor
-finite representation type is needed.
+{name}`ModuleCat.nonempty_iso_arInverseTranslate_arTranslate` and
+{name}`ModuleCat.nonempty_iso_arTranslate_arInverseTranslate` for the path algebra, transported
+through the equivalence with its modules. The base field is arbitrary; neither algebraic closedness
+nor finite representation type is needed.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -59,8 +62,8 @@ private theorem nonempty_iso_quiverRepFunctor_obj_functor_obj
   ⟨by simpa only [quiverRepEquivalence_inverse, Functor.comp_obj, Functor.id_obj] using
     ((E).unitIso.app M).symm⟩
 
-/-- The inverse translate `Tr D` recovers every finite-dimensional non-projective
-indecomposable representation from its `D Tr` translate. -/
+/-- The inverse translate $`\operatorname{Tr} D` recovers every finite-dimensional non-projective
+indecomposable representation from its $`D \operatorname{Tr}` translate. -/
 theorem nonempty_iso_arInverseTranslate_arTranslate
     (M : QuiverRep.{u, v, w, max u v w t} k Q) (hM : IsFinDim k Q M)
     (hiM : Indecomposable M) (hpM : ¬ Projective M) :
@@ -81,8 +84,8 @@ theorem nonempty_iso_arInverseTranslate_arTranslate
   rw [arInverseTranslate_eq_quiverRepFunctor_obj]
   exact ⟨(F).mapIso (a ≪≫ b) ≪≫ cM⟩
 
-/-- The translate `D Tr` recovers every finite-dimensional non-injective indecomposable
-representation from its `Tr D` inverse translate. -/
+/-- The translate $`D \operatorname{Tr}` recovers every finite-dimensional non-injective
+indecomposable representation from its $`\operatorname{Tr} D` inverse translate. -/
 theorem nonempty_iso_arTranslate_arInverseTranslate
     (N : QuiverRep.{u, v, w, max u v w t} k Q) (hN : IsFinDim k Q N)
     (hiN : Indecomposable N) (hinj : ¬ Injective N) :

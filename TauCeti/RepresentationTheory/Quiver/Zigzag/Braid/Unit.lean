@@ -8,23 +8,32 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Unit
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Tensor
 public import Mathlib.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit identifications for the actual graded zigzag bimodule
 
-The existing graded zigzag bimodule is the regular unit for balanced tensor composition.
-It is identified with the universe-lifted regular graded unit, the unit of the graded
-bimodule setting of the zigzag algebra. The resulting left and right unit isomorphisms
-identify the mixed terms in tensor products of braid complexes. Their pure-tensor formulas
-express the two restricted enveloping-algebra actions. The constructions specialize
-`GradedModuleCat.bimoduleTensorLeftUnitor` and `GradedModuleCat.bimoduleTensorRightUnitor`
-using `ULift.moduleEquiv`.
+The existing graded zigzag bimodule is the regular unit for balanced tensor composition. It is
+identified with the universe-lifted regular graded unit, the unit of the graded bimodule setting of
+the zigzag algebra. The resulting left and right unit isomorphisms identify the mixed terms in
+tensor products of braid complexes. Their pure-tensor formulas express the two restricted
+enveloping-algebra actions. The constructions specialize
+{name (full := TauCeti.GradedModuleCat.bimoduleTensorLeftUnitor)}`GradedModuleCat.bimoduleTensorLeftUnitor`
+and
+{name (full := TauCeti.GradedModuleCat.bimoduleTensorRightUnitor)}`GradedModuleCat.bimoduleTensorRightUnitor`
+using {name}`ULift.moduleEquiv`.
 
-The unit complex of the graded bimodule setting of the zigzag algebra, the regular graded
-zigzag bimodule in cohomological degree zero, is `zigzagBraidUnitComplex`;
-`zigzagBraidUnitComplexHomotopyEquiv` identifies it with the unit complex of that setting.
-The `hom` and the `inv` of that equivalence are characterised by
-`zigzagBraidUnitComplexHomotopyEquiv_hom` and `zigzagBraidUnitComplexHomotopyEquiv_inv`.
+The unit complex of the graded bimodule setting of the zigzag algebra, the regular graded zigzag
+bimodule in cohomological degree zero, is
+{forward (full := TauCeti.zigzagBraidUnitComplex)}`zigzagBraidUnitComplex`;
+{forward (full := TauCeti.zigzagBraidUnitComplexHomotopyEquiv)}`zigzagBraidUnitComplexHomotopyEquiv`
+identifies it with the unit complex of that setting. The $`\hom` and the `inv` of that equivalence
+are characterised by
+{forward (full := TauCeti.zigzagBraidUnitComplexHomotopyEquiv_hom)}`zigzagBraidUnitComplexHomotopyEquiv_hom`
+and
+{forward (full := TauCeti.zigzagBraidUnitComplexHomotopyEquiv_inv)}`zigzagBraidUnitComplexHomotopyEquiv_inv`.
 -/
 
 public section
@@ -48,7 +57,7 @@ local notation "F" => (GradedModuleCat.bimoduleTensor Γ Γ Γ :
 
 attribute [local instance] zigzagAlgebraIntegerGradedAlgebra
 
-/-- The existing graded zigzag bimodule is the regular graded unit, at the lift universe `w`
+/-- The existing graded zigzag bimodule is the regular graded unit, at the lift universe $`w`
 of the ground ring. This is the unit of the graded bimodule setting of the zigzag algebra, so
 the single isomorphism serves both the unit identifications of the braid complexes and the
 unit complex of that setting. -/
@@ -78,7 +87,7 @@ abbrev zigzagBraidUnitComplex :
 /-- The regular graded zigzag bimodule is the unit complex of the graded bimodule setting of
 the zigzag algebra: the homotopy equivalence between the regular graded bimodule in
 cohomological degree zero and the unit complex of that setting. It is the transport of
-`zigzagGradedBimoduleUnitIso` to the single-degree complex. -/
+{name}`zigzagGradedBimoduleUnitIso` to the single-degree complex. -/
 def zigzagBraidUnitComplexHomotopyEquiv :
     HomotopyEquiv (zigzagBraidUnitComplex k G)
       (gradedBimoduleUnitComplex k (zigzagAlgebraInternalGrading k G)) :=
@@ -90,18 +99,18 @@ def zigzagBraidUnitComplexHomotopyEquiv :
 -- syntactically `rfl` is tagged `@[defeq]`, and the module system refuses to export a
 -- `@[defeq]` theorem whose proof needs the body of a definition that is not exposed.
 
-/-- The `hom` of the unit-complex homotopy equivalence of the zigzag setting is the map of
+/-- The $`\hom` of the unit-complex homotopy equivalence of the zigzag setting is the map of
 the single-degree complex induced by the inverse of the unit isomorphism. This is the
-characterisation that lets a consumer compute the `hom` of the unit comparison. -/
+characterisation that lets a consumer compute the $`\hom` of the unit comparison. -/
 @[simp]
 theorem zigzagBraidUnitComplexHomotopyEquiv_hom :
     (zigzagBraidUnitComplexHomotopyEquiv k G).hom =
       (HomologicalComplex.single (GradedModuleCat.{max u w} (zigzagEnvelopingGrading k G).piece)
         c 0).map (zigzagGradedBimoduleUnitIso k G).inv := (rfl)
 
-/-- The `inv` of the unit-complex homotopy equivalence of the zigzag setting is the map of
+/-- The {name}`inv` of the unit-complex homotopy equivalence of the zigzag setting is the map of
 the single-degree complex induced by the unit isomorphism. This is the characterisation that
-lets a consumer compute the `inv` of the unit comparison. -/
+lets a consumer compute the {name}`inv` of the unit comparison. -/
 @[simp]
 theorem zigzagBraidUnitComplexHomotopyEquiv_inv :
     (zigzagBraidUnitComplexHomotopyEquiv k G).inv =

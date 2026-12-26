@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.FinitePaths
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic reflected quivers
@@ -17,12 +20,13 @@ acyclicity. These results support the sink-admissible reflection-functor constru
 
 ## Main results
 
-* `TauCeti.Quiver.IsAcyclic.exists_isSink`: a nonempty finite acyclic quiver has a sink.
-* `TauCeti.Quiver.IsAcyclic.exists_isSource`: a nonempty finite acyclic quiver has a source.
-* `TauCeti.Quiver.IsAcyclic.reflect_of_isSink`: reflecting an acyclic quiver at a sink leaves it
-  acyclic.
-* `TauCeti.Quiver.IsAcyclic.reflect_of_isSource`: reflecting an acyclic quiver at a source leaves it
-  acyclic.
+* {forward}`TauCeti.Quiver.IsAcyclic.exists_isSink`: a nonempty finite acyclic quiver has a sink.
+* {forward}`TauCeti.Quiver.IsAcyclic.exists_isSource`: a nonempty finite acyclic quiver has a
+  source.
+* {forward}`TauCeti.Quiver.IsAcyclic.reflect_of_isSink`: reflecting an acyclic quiver at a sink
+  leaves it acyclic.
+* {forward}`TauCeti.Quiver.IsAcyclic.reflect_of_isSource`: reflecting an acyclic quiver at a source
+  leaves it acyclic.
 -/
 
 public section
@@ -39,7 +43,7 @@ namespace Quiver
 
 /-- A nonempty finite acyclic quiver has a sink: were every vertex to carry an outgoing arrow,
 paths could be extended indefinitely, past the bound of
-`TauCeti.Quiver.IsAcyclic.length_lt_card`. -/
+{name}`TauCeti.Quiver.IsAcyclic.length_lt_card`. -/
 theorem IsAcyclic.exists_isSink [Finite V] [Nonempty V] (h : IsAcyclic V) :
     ∃ i : V, IsSink i := by
   let : Fintype V := Fintype.ofFinite V

@@ -8,27 +8,29 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.ForkTopPower
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Corner
 
-/-!
-# The top surviving degree of the type-`D` preprojective algebra
+set_option doc.verso true
 
-For `n ≥ 3`, the terminal alternating word at the fork of the signless preprojective algebra
-of `Dₙ` is homogeneous of path degree `2n - 4`, two less than the Coxeter number
-`h = 2n - 2`. Since the fork word is nonzero over every field, the degree-`2n - 4` piece and
+/-!
+# The top surviving degree of the type-$`D` preprojective algebra
+
+For $`n \ge 3`, the terminal alternating word at the fork of the signless preprojective algebra
+of $`D_n` is homogeneous of path degree $`2n - 4`, two less than the Coxeter number
+$`h = 2n - 2`. Since the fork word is nonzero over every field, the degree-$`2n - 4` piece and
 the corresponding fork corner are nonzero. In particular, an actual path of that length in
 the diagram survives the preprojective quotient.
 
 This supplies the lower half of the sharp top-degree calculation. The complementary assertion
-that every path of length at least `2n - 3` vanishes is separate; the current general type-`D`
-reduction only gives the coarser bound `4n`.
+that every path of length at least $`2n - 3` vanishes is separate; the current general type-$`D`
+reduction only gives the coarser bound $`4n`.
 
 The terminal fork word and its nonvanishing are proved in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.ForkTopPower`. The grading and
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.ForkTopPower`. The grading and
 path-spanning description of graded corners come from
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Corner`.
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Corner`.
 
 ## References
 
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the top degree of a finite-Dynkin
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the top degree of a finite-Dynkin
   preprojective algebra.
 -/
 
@@ -63,7 +65,7 @@ private theorem forkBacktrack_mem_grade_two (l : Bool) :
       (signlessArrow_mem_signlessPreprojectiveGrade_one k _ _)
       (signlessArrow_mem_signlessPreprojectiveGrade_one k _ _)
 
-/-- The terminal alternating fork word of `Dₙ` is homogeneous of path degree `2n - 4`. -/
+/-- The terminal alternating fork word of $`D_n` is homogeneous of path degree $`2n - 4`. -/
 theorem signlessPreprojectiveDForkTopWord_mem_grade (hn : 3 ≤ n) :
     signlessPreprojectiveDForkWords k hn (.inr ()) ∈
       signlessPreprojectiveGrade k Q (2 * n - 4) := by
@@ -80,7 +82,7 @@ theorem signlessPreprojectiveDForkTopWord_mem_grade (hn : 3 ≤ n) :
     omega
   exact hdegree ▸ SetLike.mul_mem_graded hx hp
 
-/-- The terminal fork word belongs to the degree-`2n - 4` corner at the fork vertex. -/
+/-- The terminal fork word belongs to the degree-$`2n - 4` corner at the fork vertex. -/
 theorem signlessPreprojectiveDForkTopWord_mem_corner (hn : 3 ≤ n) :
     signlessPreprojectiveDForkWords k hn (.inr ()) ∈
       signlessPreprojectiveCorner k Q (2 * n - 4)
@@ -105,7 +107,7 @@ variable (k : Type*) [Field k] {n : ℕ}
 local notation "DG" => diagramGraph (DynkinType.cartanMatrix (DynkinType.D n))
 local notation "Q" => DoubledQuiver DG
 
-/-- The path-degree `2n - 4` piece of the signless preprojective algebra of `Dₙ` is nonzero. -/
+/-- The path-degree $`2n - 4` piece of the signless preprojective algebra of $`D_n` is nonzero. -/
 theorem signlessPreprojectiveGrade_D_top_ne_bot (hn : 3 ≤ n) :
     signlessPreprojectiveGrade k Q (2 * n - 4) ≠ ⊥ := by
   rw [Submodule.ne_bot_iff]
@@ -113,7 +115,7 @@ theorem signlessPreprojectiveGrade_D_top_ne_bot (hn : 3 ≤ n) :
     signlessPreprojectiveDForkTopWord_mem_grade k hn,
     signlessPreprojectiveDForkTopWord_ne_zero k hn⟩
 
-/-- The degree-`2n - 4` corner at the fork of the signless preprojective algebra of `Dₙ`
+/-- The degree-$`2n - 4` corner at the fork of the signless preprojective algebra of $`D_n`
 is nonzero. -/
 theorem signlessPreprojectiveCorner_D_fork_top_ne_bot (hn : 3 ≤ n) :
     signlessPreprojectiveCorner k Q (2 * n - 4)
@@ -124,7 +126,7 @@ theorem signlessPreprojectiveCorner_D_fork_top_ne_bot (hn : 3 ≤ n) :
     signlessPreprojectiveDForkTopWord_mem_corner k hn,
     signlessPreprojectiveDForkTopWord_ne_zero k hn⟩
 
-/-- An actual path of length `2n - 4` survives in the signless preprojective algebra of `Dₙ`. -/
+/-- An actual path of length $`2n - 4` survives in the signless preprojective algebra of $`D_n`. -/
 theorem exists_signlessPreprojectiveMk_D_path_top_ne_zero (hn : 3 ≤ n) :
     ∃ p : Quiver.TotalPath Q, p.2.2.length = 2 * n - 4 ∧
       signlessPreprojectiveMk k Q (ofPath p) ≠ 0 :=

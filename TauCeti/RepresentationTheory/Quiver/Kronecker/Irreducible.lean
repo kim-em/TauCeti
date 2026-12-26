@@ -8,13 +8,16 @@ module
 public import TauCeti.CategoryTheory.AlmostSplit.Irreducible.Basic
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.AlmostSplit
 
-/-!
-# The irreducible maps of the `A₂` Auslander--Reiten sequence
+set_option doc.verso true
 
-The inclusion `S₂ ⟶ P₁` and projection `P₁ ⟶ S₁` in the almost-split sequence of the
-one-arrow quiver are irreducible. They supply the two displayed arrows in the three-vertex
-Auslander--Reiten mesh of `A₂`. The results apply the general criteria for minimal almost-split
-maps; this file does not construct the Auslander--Reiten quiver or count all of its arrows.
+/-!
+# The irreducible maps of the $`A_2` Auslander--Reiten sequence
+
+The inclusion $`S_2 \longrightarrow P_1` and projection $`P_1 \longrightarrow S_1` in the
+almost-split sequence of the one-arrow quiver are irreducible. They supply the two displayed arrows
+in the three-vertex Auslander--Reiten mesh of $`A_2`. The results apply the general criteria for
+minimal almost-split maps; this file does not construct the Auslander--Reiten quiver or count all of
+its arrows.
 
 See Assem, Simson and Skowroński, *Elements of the Representation Theory of Associative
 Algebras I*, IV.1, for this mesh and its irreducible maps.
@@ -75,7 +78,7 @@ private theorem end_eq_id_of_kroneckerARSequence_g_comp
   exact hproj.symm.trans
     ((congrArg (simpleRepSelfEquiv k src) happ).trans hproj')
 
-/-- The inclusion `S₂ ⟶ P₁` in the `A₂` almost-split sequence is irreducible. -/
+/-- The inclusion $`S_2 \longrightarrow P_1` in the $`A_2` almost-split sequence is irreducible. -/
 theorem isIrreducibleMorphism_kroneckerARSequence_f :
     IsIrreducibleMorphism (kroneckerARSequence k A).f := by
   have hf := isLeftAlmostSplit_kroneckerARSequence_f k A
@@ -84,7 +87,7 @@ theorem isIrreducibleMorphism_kroneckerARSequence_f :
       rw [end_eq_id_of_comp_kroneckerARSequence_f u hu]
       infer_instance)
 
-/-- The projection `P₁ ⟶ S₁` in the `A₂` almost-split sequence is irreducible. -/
+/-- The projection $`P_1 \longrightarrow S_1` in the $`A_2` almost-split sequence is irreducible. -/
 theorem isIrreducibleMorphism_kroneckerARSequence_g :
     IsIrreducibleMorphism (kroneckerARSequence k A).g := by
   have hg := isRightAlmostSplit_kroneckerARSequence_g k A

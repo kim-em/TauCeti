@@ -7,45 +7,50 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-degree centralizers of graded pairs
 
-For a graded pair `P` in direction `d`, its *opposite-degree centralizer* `P.centralizer` is the
-complex subspace of endomorphisms `L` of the underlying space which move every grade by one step
-in the opposite direction and commute with the operator of `P`. For a raising operator `N` these
-are the lowering operators `L` with `N L = L N` of Zelevinsky's multisegment duality: generic
-elements of this subspace define the dual multisegment.
+For a graded pair $`P` in direction $`d`, its _opposite-degree centralizer_
+{forward}`TauCeti.GradedPair.centralizer` of $`P` is the complex subspace of endomorphisms $`L` of
+the underlying space which move every grade by one step in the opposite direction and commute with
+the operator of $`P`. For a raising operator $`N` these are the lowering operators $`L` with
+$`N L = L N` of Zelevinsky's multisegment duality: generic elements of this subspace define the dual
+multisegment.
 
-Each element `L` of the centralizer is itself the operator of a pair in the reversed direction,
-`P.oppositePair L`, on the same graded space. A graded equivalence of pairs conjugates the
-centralizers onto each other, and commutativity makes the actual range of the operator of `P`
-stable under every element of its centralizer, so that each element restricts to an element of
-the centralizer of any image model of `P`.
+Each element $`L` of the centralizer is itself the operator of a pair in the reversed direction,
+{forward}`TauCeti.GradedPair.oppositePair` of $`P` and $`L`, on the same graded space. A graded
+equivalence of pairs conjugates the centralizers onto each other, and commutativity makes the actual
+range of the operator of $`P` stable under every element of its centralizer, so that each element
+restricts to an element of the centralizer of any image model of $`P`.
 
 ## Main definitions
 
-* `TauCeti.GradedPair.centralizer`: the opposite-degree centralizer of a pair.
-* `TauCeti.GradedPair.oppositePair`: the pair in the reversed direction given by an element of
-  the centralizer.
-* `TauCeti.GradedPairEquiv.centralizerEquiv`: conjugation by a graded equivalence, as a linear
-  equivalence of centralizers.
-* `TauCeti.GradedPair.SubmoduleModel.restrictCentralizer`: restriction of the centralizer of a pair
-  to the centralizer of an image model.
-* `TauCeti.GradedPair.restrictCentralizerIterated`: successive restriction to power images.
+* {forward}`TauCeti.GradedPair.centralizer`: the opposite-degree centralizer of a pair.
+* {forward}`TauCeti.GradedPair.oppositePair`: the pair in the reversed direction given by an element
+  of the centralizer.
+* {forward}`TauCeti.GradedPairEquiv.centralizerEquiv`: conjugation by a graded equivalence, as a
+  linear equivalence of centralizers.
+* {forward}`TauCeti.GradedPair.SubmoduleModel.restrictCentralizer`: restriction of the centralizer
+  of a pair to the centralizer of an image model.
+* {forward}`TauCeti.GradedPair.restrictCentralizerIterated`: successive restriction to power images.
 
 ## Main results
 
-* `TauCeti.GradedPair.mem_centralizer_iff`: membership is homogeneity of degree `-d.step` together
-  with commutation with the operator.
-* `TauCeti.GradedPair.SubmoduleModel.embed_restrictCentralizer_apply`: the embedding of an image
-  model intertwines a restricted element with the original one.
+* {forward}`TauCeti.GradedPair.mem_centralizer_iff`: membership is homogeneity of degree
+  {forward_lean (ns := TauCeti)}`-(d : StepDirection).step` together with commutation with the
+  operator.
+* {forward}`TauCeti.GradedPair.SubmoduleModel.embed_restrictCentralizer_apply`: the embedding of an
+  image model intertwines a restricted element with the original one.
 
 ## References
 
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Documenta
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Documenta
   Mathematica, Extra Volume ICM 1998, III, 409–417, §2.
 -/
 
@@ -61,14 +66,14 @@ variable {S T : GradedCoordSpace} {d : StepDirection}
 
 /-! ### The centralizer -/
 
-/-- The opposite-degree centralizer of a pair `P` in direction `d`: the endomorphisms which are
-homogeneous of degree `-d.step` and commute with the operator of `P`. -/
+/-- The opposite-degree centralizer of a pair {lean}`P` in direction {lean}`d`: the endomorphisms
+which are homogeneous of degree {lean}`-d.step` and commute with the operator of {lean}`P`. -/
 def centralizer (P : GradedPair S d) : Submodule ℂ (Module.End ℂ S.Carrier) :=
   LinearMap.homogeneousSubmodule S.grade S.grade (-d.step) ⊓
     Subalgebra.toSubmodule (Subalgebra.centralizer ℂ {P.operator})
 
-/-- An endomorphism lies in the opposite-degree centralizer of `P` exactly when it has degree
-`-d.step` and commutes with the operator of `P`. -/
+/-- An endomorphism lies in the opposite-degree centralizer of {lean}`P` exactly when it has degree
+{lean}`-d.step` and commutes with the operator of {lean}`P`. -/
 @[simp]
 theorem mem_centralizer_iff {P : GradedPair S d} {L : Module.End ℂ S.Carrier} :
     L ∈ P.centralizer ↔
@@ -78,7 +83,7 @@ theorem mem_centralizer_iff {P : GradedPair S d} {L : Module.End ℂ S.Carrier} 
     forall_eq]
   exact and_congr_right fun _ ↦ eq_comm
 
-/-- An element of the centralizer has degree `-d.step`. -/
+/-- An element of the centralizer has degree {lean}`-d.step`. -/
 theorem isHomogeneous_of_mem_centralizer {P : GradedPair S d} {L : Module.End ℂ S.Carrier}
     (hL : L ∈ P.centralizer) : LinearMap.IsHomogeneous L S.grade S.grade (-d.step) :=
   (mem_centralizer_iff.1 hL).1
@@ -96,7 +101,7 @@ theorem apply_operator_of_mem_centralizer {P : GradedPair S d} {L : Module.End �
 /-! ### The opposite pair -/
 
 /-- The pair in the reversed direction on the same graded space whose operator is an element of
-the opposite-degree centralizer of `P`. -/
+the opposite-degree centralizer of {lean}`P`. -/
 def oppositePair (P : GradedPair S d) (L : P.centralizer) : GradedPair S d.reverse where
   operator := L
   isHomogeneous := by
@@ -121,7 +126,7 @@ namespace GradedPairEquiv
 
 variable {S T : GradedCoordSpace} {d : StepDirection} {P : GradedPair S d} {Q : GradedPair T d}
 
-/-- Conjugation by a graded equivalence maps the centralizer of `P` into that of `Q`. -/
+/-- Conjugation by a graded equivalence maps the centralizer of {lean}`P` into that of {lean}`Q`. -/
 theorem conj_mem_centralizer (e : GradedPairEquiv P Q) {L : Module.End ℂ S.Carrier}
     (hL : L ∈ P.centralizer) : e.toLinearEquiv.conj L ∈ Q.centralizer := by
   obtain ⟨hhom, hcomm⟩ := GradedPair.mem_centralizer_iff.1 hL
@@ -143,13 +148,13 @@ noncomputable def centralizerEquiv (e : GradedPairEquiv P Q) :
   left_inv L := Subtype.ext <| LinearMap.ext fun v ↦ by simp
   right_inv L := Subtype.ext <| LinearMap.ext fun w ↦ by simp
 
-/-- The conjugate of `L` is `e ∘ L ∘ e⁻¹`. -/
+/-- The conjugate of {lean}`L` is $`e \circ L \circ e^{-1}`. -/
 theorem coe_centralizerEquiv_apply (e : GradedPairEquiv P Q) (L : P.centralizer) :
     (e.centralizerEquiv L : Module.End ℂ T.Carrier) = e.toLinearEquiv.conj L :=
   (rfl)
 
-/-- Conjugation is characterized by intertwining: the conjugate of `L` applied to `e v` is `e`
-applied to `L v`. -/
+/-- Conjugation is characterized by intertwining: the conjugate of {lean}`L` applied to {lean}`e v`
+is {lean}`e` applied to {lean}`(L : Module.End ℂ S.Carrier) v`. -/
 @[simp]
 theorem centralizerEquiv_apply_apply (e : GradedPairEquiv P Q) (L : P.centralizer)
     (v : S.Carrier) :
@@ -171,8 +176,9 @@ variable {S : GradedCoordSpace} {d : StepDirection} {P : GradedPair S d}
 
 namespace SubmoduleModel
 
-/-- The restriction of an element of the centralizer of `P` to an image model `M`: the endomorphism
-of the model carrier corresponding to the restriction of `L` to the actual range. -/
+/-- The restriction of an element of the centralizer of {lean}`P` to an image model {lean}`M`: the
+endomorphism of the model carrier corresponding to the restriction of {lean}`L` to the actual range.
+-/
 private noncomputable def restrictEnd (M : P.ImageModel) (L : P.centralizer) :
     Module.End ℂ M.space.Carrier :=
   M.equiv.symm.toLinearMap ∘ₗ
@@ -197,8 +203,8 @@ private theorem restrictEnd_mem_centralizer (M : P.ImageModel) (L : P.centralize
   · simp only [mul_apply_eq_comp, embed_restrictEnd_apply, embed_operator]
     exact apply_operator_of_mem_centralizer L.property _
 
-/-- Restriction of the opposite-degree centralizer of `P` to the opposite-degree centralizer of an
-image model of `P`. -/
+/-- Restriction of the opposite-degree centralizer of {lean}`P` to the opposite-degree centralizer
+of an image model of {lean}`P`. -/
 noncomputable def restrictCentralizer (M : P.ImageModel) :
     P.centralizer →ₗ[ℂ] M.pair.centralizer where
   toFun L := ⟨M.restrictEnd L, M.restrictEnd_mem_centralizer L⟩
@@ -207,7 +213,7 @@ noncomputable def restrictCentralizer (M : P.ImageModel) :
   map_smul' c L := Subtype.ext <| LinearMap.ext fun v ↦ M.embed_injective <| by
     simp [embed_restrictEnd_apply]
 
-/-- The embedding of an image model intertwines the restriction of `L` with `L`. -/
+/-- The embedding of an image model intertwines the restriction of {lean}`L` with {lean}`L`. -/
 @[simp]
 theorem embed_restrictCentralizer_apply (M : P.ImageModel) (L : P.centralizer)
     (v : M.space.Carrier) :
@@ -215,8 +221,8 @@ theorem embed_restrictCentralizer_apply (M : P.ImageModel) (L : P.centralizer)
       (L : Module.End ℂ S.Carrier) (M.embed v) :=
   M.embed_restrictEnd_apply L v
 
-/-- The restriction of `L` is the unique endomorphism of the model carrier intertwined with `L`
-by the embedding. -/
+/-- The restriction of {lean}`L` is the unique endomorphism of the model carrier intertwined with
+{lean}`L` by the embedding. -/
 theorem restrictCentralizer_eq_iff (M : P.ImageModel) (L : P.centralizer)
     (L' : M.pair.centralizer) :
     M.restrictCentralizer L = L' ↔
@@ -231,7 +237,7 @@ end SubmoduleModel
 variable (P : GradedPair S d)
 
 /-- Restrict the same ambient opposite operator successively to the images of the powers
-of the operator of `P`, starting with the identity restriction at power zero. -/
+of the operator of {lean}`P`, starting with the identity restriction at power zero. -/
 noncomputable def restrictCentralizerIterated :
     (k : ℕ) → P.centralizer →ₗ[ℂ] (P.iteratedImage k).pair.centralizer
   | 0 => LinearMap.id
@@ -251,7 +257,7 @@ theorem restrictCentralizerIterated_succ (k : ℕ) :
         P.restrictCentralizerIterated k :=
   (rfl)
 
-/-- The embedding onto the range of the `k`-th power intertwines the iterated restriction
+/-- The embedding onto the range of the {lean}`k`-th power intertwines the iterated restriction
 with the original opposite operator. -/
 @[simp]
 theorem embed_restrictCentralizerIterated_apply (k : ℕ) (L : P.centralizer)

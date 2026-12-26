@@ -9,30 +9,33 @@ public import Mathlib.Algebra.Lie.SemiDirect
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Derivation.Nilpotent
 public import TauCeti.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+
 /-!
 # Representations of split extensions on enveloping quotients
 
-Let `ψ : H →ₗ⁅R⁆ LieDerivation R S S` define a split Lie extension, and let `J` be a two-sided
-ideal of `U(S)` preserved by the lifted derivations. On `U(S)/J`, the element `(s, h)` acts as
-left multiplication by the class of `ι(s)` plus the derivation induced by `ψ(h)`. This gives a
-representation of `S ⋊⁅ψ⁆ H`. Evaluating at the unit shows that its kernel on `S` consists
-exactly of those `s` with `ι(s) ∈ J`.
+Let $`\psi`, an $`R`-Lie algebra homomorphism from $`H` to the Lie derivations {name}`LieDerivation`
+$`R, S, S`, define a split Lie extension, and let $`J` be a two-sided ideal of $`U(S)` preserved by
+the lifted derivations. On $`U(S)/J`, the element $`(s, h)` acts as left multiplication by the class
+of $`\iota(s)` plus the derivation induced by $`\psi(h)`. This gives a representation of
+$`S \rtimes_{\psi} H`. Evaluating at the unit shows that its kernel on $`S` consists exactly of
+those $`s` with $`\iota(s) \in J`.
 
-In particular, if `J` is contained in the kernel of the enveloping extension of a starting
-representation `σ` of `S`, the new representation detects every direction detected by `σ`.
-When the quotient is finite dimensional, this is the kernel control needed to extend
-finite-dimensional representations through split ideal extensions. If `ψ(h)` is locally nilpotent on
-`S` and the quotient is finitely generated over `R`, the element `(0, h)` also acts nilpotently on
-the quotient.
+In particular, if $`J` is contained in the kernel of the enveloping extension of a starting
+representation $`\sigma` of $`S`, the new representation detects every direction detected by
+$`\sigma`. When the quotient is finite dimensional, this is the kernel control needed to extend
+finite-dimensional representations through split ideal extensions. If $`\psi(h)` is locally
+nilpotent on $`S` and the quotient is finitely generated over $`R`, the element $`(0, h)` also acts
+nilpotently on the quotient.
 
-The construction uses `TauCeti.UniversalEnvelopingAlgebra.envelopingDerivationHom` to lift the
-acting derivations and `TauCeti.derivationQuotientHom` to descend them to the quotient.
+The construction uses {name}`TauCeti.UniversalEnvelopingAlgebra.envelopingDerivationHom` to lift the
+acting derivations and {name}`TauCeti.derivationQuotientHom` to descend them to the quotient.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   Proposition E.5, for the multiplication-plus-derivation construction.
-* S. Asgarli, [*Ado's Theorem*](https://personal.math.ubc.ca/~reichst/Ado%27s-Theorem.pdf),
+* S. Asgarli, [_Ado's Theorem_](https://personal.math.ubc.ca/~reichst/Ado%27s-Theorem.pdf),
   Proposition 2, for the split-extension argument and its kernel control.
 -/
 
@@ -57,7 +60,7 @@ variable (ψ : H →ₗ⁅R⁆ LieDerivation R S S)
   (hJ : ∀ h : H, envelopingDerivation R S (ψ h) ∈
     stableDerivations R (J.restrictScalars R))
 
-/-- The action of `H` by derivations on a stable two-sided enveloping quotient. -/
+/-- The action of {lean}`H` by derivations on a stable two-sided enveloping quotient. -/
 noncomputable def envelopingQuotientDerivation : H →ₗ⁅R⁆ derivationLieAlgebra R (U ⧸ J) :=
   (derivationQuotientHom R J).comp
     { ((envelopingDerivationHom R S).comp ψ).toLinearMap.codRestrict
@@ -88,7 +91,7 @@ theorem envelopingQuotientDerivation_apply_ι (h : H) (s : S) :
   rw [envelopingQuotientDerivation_apply_mk, envelopingDerivation_ι]
 
 /-- The representation of a split extension on a stable enveloping quotient, by left
-multiplication for `S` and descended derivations for `H`. -/
+multiplication for {lean}`S` and descended derivations for {lean}`H`. -/
 noncomputable def envelopingQuotientRep : (S ⋊⁅ψ⁆ H) →ₗ⁅R⁆ Module.End R (U ⧸ J) :=
   let q : S →ₗ⁅R⁆ (U ⧸ J) :=
     ((Ideal.Quotient.mkₐ R J : U →ₐ[R] U ⧸ J) : U →ₗ⁅R⁆ U ⧸ J).comp
@@ -149,8 +152,8 @@ theorem envelopingQuotientRep_zero_mk (h : H) :
   intro a
   simp only [envelopingQuotientRep_apply, map_zero, zero_mul, zero_add]
 
-/-- Refining the enveloping kernel of a representation preserves all directions it detects:
-the kernel of the new action restricted to `S` lies in the starting representation's kernel. -/
+/-- Refining the enveloping kernel of a representation preserves all directions it detects: the
+kernel of the new action restricted to {lean}`S` lies in the starting representation's kernel. -/
 theorem ker_envelopingQuotientRep_comp_inl_le {V : Type*} [AddCommGroup V] [Module R V]
     (σ : S →ₗ⁅R⁆ Module.End R V)
     (hker : J ≤

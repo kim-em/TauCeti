@@ -8,26 +8,28 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 public import TauCeti.RepresentationTheory.Quiver.AffineE8.Basic
 
-/-!
-# Deleting the affine vertex of the `E₈` quiver
+set_option doc.verso true
 
-The inward quiver of affine type `E₈` is the tree with arms of lengths one, two and five. Removing
-the outer vertex of the five-edge arm leaves the finite `E₈` diagram. This file gives the explicit
+/-!
+# Deleting the affine vertex of the $`E_8` quiver
+
+The inward quiver of affine type $`E_8` is the tree with arms of lengths one, two and five. Removing
+the outer vertex of the five-edge arm leaves the finite $`E_8` diagram. This file gives the explicit
 Bourbaki relabelling as a graph isomorphism, so the finite subdiagram can be used directly with
 the finite-type root-system APIs.
 
-The labels follow Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Plate VII.
+The labels follow Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Plate VII.
 -/
 
 public section
 
 namespace TauCeti.Quiver.AffineE8
 
-/-- The finite vertices of the inward affine `E₈` quiver, obtained by deleting the endpoint of its
+/-- The finite vertices of the inward affine $`E_8` quiver, obtained by deleting the endpoint of its
 long arm. -/
 abbrev DeletedVertex := {v : AffineE8 // v ≠ .long1}
 
-/-- The Bourbaki-labelled finite `E₈` vertex represented in the affine quiver after deleting its
+/-- The Bourbaki-labelled finite $`E_8` vertex represented in the affine quiver after deleting its
 affine vertex. -/
 def bourbakiVertex : Fin 8 → DeletedVertex
   | 0 => ⟨.medium2, by decide⟩
@@ -47,11 +49,12 @@ def bourbakiVertex : Fin 8 → DeletedVertex
         ⟨.long3, by decide⟩, ⟨.long2, by decide⟩] : Fin 8 → DeletedVertex) i := by
   fin_cases i <;> rfl
 
-/-- The graph of the finite vertices left after deleting `long1` from the affine `E₈` quiver. -/
+/-- The graph of the finite vertices left after deleting {name}`long1` from the affine $`E_8`
+quiver. -/
 def deletedGraph : SimpleGraph DeletedVertex :=
   (Quiver.underlyingGraph AffineE8).induce {v : AffineE8 | v ≠ AffineE8.long1}
 
-/-- Adjacency in the deleted graph is inherited from the affine `E₈` quiver. -/
+/-- Adjacency in the deleted graph is inherited from the affine $`E_8` quiver. -/
 @[simp] theorem deletedGraph_adj (u v : DeletedVertex) :
     deletedGraph.Adj u v ↔ (Quiver.underlyingGraph AffineE8).Adj u.val v.val :=
   SimpleGraph.induce_adj
@@ -80,9 +83,9 @@ private theorem nonempty_hom_iff (a b : AffineE8) : Nonempty (a ⟶ b) ↔
     · exact ⟨.long4⟩
     · exact ⟨.long5⟩
 
-/-- **Deleting the affine vertex from the affine `E₈` quiver gives the finite Bourbaki `E₈`
-diagram.** The isomorphism sends finite nodes `0,1,2,3,4,5,6,7` to
-`medium2, short, medium4, center, long5, long4, long3, long2`, respectively. -/
+/-- *Deleting the affine vertex from the affine $`E_8` quiver gives the finite Bourbaki $`E_8`
+diagram.* The isomorphism sends finite nodes $`0,1,2,3,4,5,6,7` to
+medium2, short, medium4, center, long5, long4, long3, long2, respectively. -/
 def deletedGraphIso :
     diagramGraph (CartanMatrix.E 8) ≃g deletedGraph where
   toEquiv :=

@@ -6,59 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterating the reflection of a quiver along a list of vertices
 
 Reflecting a quiver at a vertex reverses the arrows meeting that vertex. Iterating a reflection
-changes the quiver, not the vertex type, so the carrier here is the quiver *structure* rather than
-the type synonym `TauCeti.Quiver.Reflect`: the reflection at the second vertex has to be taken with
-respect to the structure produced by the first. Accordingly `TauCeti.Quiver.reflectAt` repackages
-`TauCeti.Quiver.reflectHom` as an operation on `Quiver` structures on a fixed vertex type — it has
-the arrows of `Reflect V i`, by `TauCeti.Quiver.hom_reflectAt_eq_hom_reflect` — and
-`TauCeti.Quiver.reflectList` folds it along a list.
+changes the quiver, not the vertex type, so the carrier here is the quiver _structure_ rather than
+the type synonym {name}`TauCeti.Quiver.Reflect`: the reflection at the second vertex has to be taken
+with respect to the structure produced by the first. Accordingly {forward}`TauCeti.Quiver.reflectAt`
+repackages {name}`TauCeti.Quiver.reflectHom` as an operation on {name}`Quiver` structures on a fixed
+vertex type — it has the arrows of {forward_lean (ns := TauCeti.Quiver.IsSink)}`Reflect V i`, by
+{forward}`TauCeti.Quiver.hom_reflectAt_eq_hom_reflect` — and {forward}`TauCeti.Quiver.reflectList`
+folds it along a list.
 
 ## Main definitions
 
-* `TauCeti.Quiver.reflectAt`: reflection at a vertex, as an operation on quiver structures.
-* `TauCeti.Quiver.reflectList`: reflection at each vertex of a list, in order.
-* `TauCeti.Quiver.fintypeHomReflectList`: arrow-finiteness transported along `reflectList`, the
-  iterated counterpart of `TauCeti.Quiver.instFintypeReflectHom`.
+* {forward}`TauCeti.Quiver.reflectAt`: reflection at a vertex, as an operation on quiver structures.
+* {forward}`TauCeti.Quiver.reflectList`: reflection at each vertex of a list, in order.
+* {forward}`TauCeti.Quiver.fintypeHomReflectList`: arrow-finiteness transported along
+  {forward (full := TauCeti.Quiver.reflectList)}`reflectList`, the iterated counterpart of
+  {name}`TauCeti.Quiver.instFintypeReflectHom`.
 
 ## Main results
 
-* `TauCeti.Quiver.reflectAt_reflectAt`: reflecting twice at the same vertex returns the quiver
-  structure it started from.
-* `TauCeti.Quiver.reflectList_reverse_reflectList`: reflecting along a list and then along its
-  reverse returns the original quiver structure.
-* `Quiver.nonempty_reflectList_sum_hom_equiv`: reflecting along any list keeps the arrows
+* {forward}`TauCeti.Quiver.reflectAt_reflectAt`: reflecting twice at the same vertex returns the
+  quiver structure it started from.
+* {forward}`TauCeti.Quiver.reflectList_reverse_reflectList`: reflecting along a list and then along
+  its reverse returns the original quiver structure.
+* {forward}`Quiver.nonempty_reflectList_sum_hom_equiv`: reflecting along any list keeps the arrows
   joining two vertices in either direction, so it changes the orientation of a quiver but not its
   underlying multigraph.
-* `Quiver.isEmpty_reflectList_hom_of_reflectList_hom`: reflection along any list
+* {forward}`Quiver.isEmpty_reflectList_hom_of_reflectList_hom`: reflection along any list
   preserves the absence of opposing arrows between two vertices.
-* `TauCeti.Quiver.hom_reflectList` and `TauCeti.Quiver.hom_reflectList_of_not_iff`: reflecting
-  along a repetition-free list reverses exactly the arrows joining a vertex of the list to a
-  vertex outside it.
-* `TauCeti.Quiver.reflectList_eq_self`: reflecting once at every vertex restores the original
-  quiver structure, with `TauCeti.Quiver.hom_reflectList_of_forall_mem` the same statement on
-  arrow types.
+* {forward}`TauCeti.Quiver.hom_reflectList` and
+  {forward}`TauCeti.Quiver.hom_reflectList_of_not_iff`: reflecting along a repetition-free list
+  reverses exactly the arrows joining a vertex of the list to a vertex outside it.
+* {forward}`TauCeti.Quiver.reflectList_eq_self`: reflecting once at every vertex restores the
+  original quiver structure, with {forward}`TauCeti.Quiver.hom_reflectList_of_forall_mem` the same
+  statement on arrow types.
 
 ## Implementation notes
 
-All three definitions are `@[expose]`d. A module that iterates the reflection of *representations*
-needs the reductions `reflectList q (i :: l) = reflectList (reflectAt q i) l` and
-`(a ⟶ b) = TauCeti.Quiver.reflectHom i a b` in `reflectAt q i` to hold definitionally, so that a
+All three definitions are {attr}`@[expose]`d. A module that iterates the reflection of
+_representations_ needs the reductions
+{forward_lean (ns := TauCeti.Quiver.IsSink)}`reflectList q (i :: l) = reflectList (reflectAt q i) l`
+and $`(a \longrightarrow b) = \operatorname{reflectHom}(i, a, b)` in
+{forward_lean (ns := TauCeti.Quiver.IsSink)}`reflectAt q i` to hold definitionally, so that a
 recursive construction typechecks against the quiver structure its predecessor produced; the same
-goes for the recursion of `fintypeHomReflectList` along the list.
+goes for the recursion of
+{forward (full := TauCeti.Quiver.fintypeHomReflectList)}`fintypeHomReflectList` along the list.
 
 ## References
 
 The lists along which this iteration is sink-admissible are studied in
-`TauCeti.RepresentationTheory.Quiver.Reflection.Admissible`. A sink-admissible list may be empty,
-may repeat a vertex and need not exhaust the vertices; it is along a sink-admissible ordering — a
-sink-admissible list that is repetition-free and contains every vertex — that the reflection
-functors compose into the Coxeter functor. See Bernstein--Gelfand--Ponomarev, *Coxeter functors and
-Gabriel's theorem*.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Admissible`. A sink-admissible list
+may be empty, may repeat a vertex and need not exhaust the vertices; it is along a sink-admissible
+ordering — a sink-admissible list that is repetition-free and contains every vertex — that the
+reflection functors compose into the Coxeter functor. See Bernstein--Gelfand--Ponomarev, *Coxeter
+functors and Gabriel's theorem*.
 -/
 
 public section
@@ -75,21 +83,23 @@ namespace Quiver
 
 /-! ### Reflection as an operation on quiver structures -/
 
-/-- Reflection at the vertex `i`, as an operation on the quiver structures carried by a fixed
-vertex type: `reflectAt q i` has the arrows of `q` with every arrow incident to `i` reversed.
-Unlike the type synonym `TauCeti.Quiver.Reflect`, this form iterates, which is what a sequence of
-reflections needs. -/
+/-- Reflection at the vertex {lean}`i`, as an operation on the quiver structures carried by a fixed
+vertex type: {lean}`reflectAt q i` has the arrows of {lean}`q` with every arrow incident to
+{lean}`i` reversed. Unlike the type synonym {name}`TauCeti.Quiver.Reflect`, this form iterates,
+which is what a sequence of reflections needs. -/
 @[expose, instance_reducible]
 noncomputable def reflectAt (q : _root_.Quiver.{v} V) (i : V) : _root_.Quiver.{v} V :=
   ⟨@reflectHom V q i⟩
 
-/-- The arrows of `reflectAt q i` are the ones computed by `TauCeti.Quiver.reflectHom`. -/
+/-- The arrows of {lean}`reflectAt q i` are the ones computed by {name}`TauCeti.Quiver.reflectHom`.
+-/
 @[simp]
 theorem hom_reflectAt (q : _root_.Quiver.{v} V) (i a b : V) :
     @_root_.Quiver.Hom V (reflectAt q i) a b = @reflectHom V q i a b :=
   (rfl)
 
-/-- `reflectAt` reproduces the quiver carried by the type synonym `TauCeti.Quiver.Reflect`. -/
+/-- {name}`reflectAt` reproduces the quiver carried by the type synonym
+{name}`TauCeti.Quiver.Reflect`. -/
 theorem hom_reflectAt_eq_hom_reflect [q : _root_.Quiver.{v} V] (i a b : V) :
     @_root_.Quiver.Hom V (reflectAt q i) a b = @_root_.Quiver.Hom (Reflect V i) _ a b :=
   (hom_reflectAt q i a b).trans (hom_reflect i a b).symm
@@ -108,10 +118,10 @@ theorem IsSource.isSink_reflectAt {q : _root_.Quiver.{v} V} {i : V} (h : @IsSour
   exact ((@isSource_iff V q i).mp h b).elim
     (cast ((hom_reflectAt q i i b).trans (@reflectHom_left V q i b)) e)
 
-/-- **Reflection at a vertex is an involution.** Reflecting twice at the same vertex reverses the
-arrows meeting it twice, returning the quiver structure it started from. Since `reflectAt` carries
-the arrows of the type synonym `TauCeti.Quiver.Reflect`, the arrow types agree by
-`TauCeti.Quiver.hom_reflect_reflect`. -/
+/-- *Reflection at a vertex is an involution.* Reflecting twice at the same vertex reverses the
+arrows meeting it twice, returning the quiver structure it started from. Since {name}`reflectAt`
+carries the arrows of the type synonym {name}`TauCeti.Quiver.Reflect`, the arrow types agree by
+{name}`TauCeti.Quiver.hom_reflect_reflect`. -/
 @[simp]
 theorem reflectAt_reflectAt (q : _root_.Quiver.{v} V) (i : V) :
     reflectAt (reflectAt q i) i = q :=
@@ -150,10 +160,10 @@ theorem reflectList_reverse_reflectList (q : _root_.Quiver.{v} V) :
         reflectList_reverse_reflectList,
         reflectList_cons, reflectList_nil, reflectAt_reflectAt]
 
-/-- **The arrows of an iteratively reflected quiver are finite in number** whenever those of the
+/-- *The arrows of an iteratively reflected quiver are finite in number* whenever those of the
 original one are: reflection only reverses arrows. This is the iterated counterpart of
-`TauCeti.Quiver.instFintypeReflectHom`, recursive along the list because the reflection at each
-vertex is taken with respect to the structure the previous one produced. -/
+{name}`TauCeti.Quiver.instFintypeReflectHom`, recursive along the list because the reflection at
+each vertex is taken with respect to the structure the previous one produced. -/
 @[expose, instance_reducible]
 noncomputable def fintypeHomReflectList :
     ∀ (l : List V) (q : _root_.Quiver.{v} V)
@@ -165,9 +175,9 @@ noncomputable def fintypeHomReflectList :
 
 /-! ### The underlying multigraph -/
 
-/-- **Reflection at a vertex keeps the arrows joining two vertices**, only redistributing them
-between the two directions: the arrows running from `a` to `b` or from `b` to `a` are the same
-before and after the reflection. -/
+/-- *Reflection at a vertex keeps the arrows joining two vertices*, only redistributing them between
+the two directions: the arrows running from {lean}`a` to {lean}`b` or from {lean}`b` to {lean}`a`
+are the same before and after the reflection. -/
 theorem _root_.Quiver.nonempty_reflectAt_sum_hom_equiv (q : _root_.Quiver.{v} V) (i a b : V) :
     Nonempty ((@_root_.Quiver.Hom V (reflectAt q i) a b ⊕ @_root_.Quiver.Hom V (reflectAt q i) b a)
       ≃ (@_root_.Quiver.Hom V q a b ⊕ @_root_.Quiver.Hom V q b a)) := by
@@ -187,7 +197,7 @@ theorem _root_.Quiver.nonempty_reflectAt_sum_hom_equiv (q : _root_.Quiver.{v} V)
     · rw [@reflectHom_of_ne_of_ne V q i a b hai hbi, @reflectHom_of_ne_of_ne V q i b a hbi hai]
       exact ⟨Equiv.refl _⟩
 
-/-- **Reflection along any list keeps the underlying multigraph**: the arrows joining two vertices,
+/-- *Reflection along any list keeps the underlying multigraph*: the arrows joining two vertices,
 in either direction, are the same before and after the reflections. -/
 theorem _root_.Quiver.nonempty_reflectList_sum_hom_equiv :
     ∀ (q : _root_.Quiver.{v} V) (l : List V) (a b : V),
@@ -202,8 +212,8 @@ theorem _root_.Quiver.nonempty_reflectList_sum_hom_equiv :
 
 /-! ### Reflecting along a repetition-free list -/
 
-/-- The induction behind `TauCeti.Quiver.hom_reflectList`. Both directions are proved at once
-because peeling off the head of the list exchanges them: the head lies on the list and every
+/-- The induction behind {forward}`TauCeti.Quiver.hom_reflectList`. Both directions are proved at
+once because peeling off the head of the list exchanges them: the head lies on the list and every
 vertex it is joined to changes side. -/
 private theorem hom_reflectList_aux :
     ∀ l : List V, l.Nodup → ∀ (q : _root_.Quiver.{v} V) (a b : V),
@@ -250,7 +260,7 @@ private theorem hom_reflectList_aux :
         · rw [(ih hnd (reflectAt q i) a b).2 h, hom_reflectAt,
             @reflectHom_of_ne_of_ne V q i b a hbi hai]
 
-/-- **Reflecting along a repetition-free list.** An arrow joining two vertices that are both on
+/-- *Reflecting along a repetition-free list.* An arrow joining two vertices that are both on
 the list, or both off it, survives: each of its ends is reversed the same number of times. -/
 theorem hom_reflectList (q : _root_.Quiver.{v} V) {l : List V} (hl : l.Nodup) {a b : V}
     (h : a ∈ l ↔ b ∈ l) :
@@ -264,15 +274,15 @@ theorem hom_reflectList_of_not_iff (q : _root_.Quiver.{v} V) {l : List V} (hl : 
     @_root_.Quiver.Hom V (reflectList q l) a b = @_root_.Quiver.Hom V q b a :=
   (hom_reflectList_aux l hl q a b).2 h
 
-/-- **Reflecting once at every vertex restores the quiver.** Both ends of every arrow are met by a
+/-- *Reflecting once at every vertex restores the quiver.* Both ends of every arrow are met by a
 reflection, so every arrow is reversed twice. This is the arrow-type form; the equality of quiver
-structures itself is `TauCeti.Quiver.reflectList_eq_self`. -/
+structures itself is {forward}`TauCeti.Quiver.reflectList_eq_self`. -/
 theorem hom_reflectList_of_forall_mem (q : _root_.Quiver.{v} V) {l : List V} (hl : l.Nodup)
     (hall : ∀ v : V, v ∈ l) (a b : V) :
     @_root_.Quiver.Hom V (reflectList q l) a b = @_root_.Quiver.Hom V q a b :=
   hom_reflectList q hl (iff_of_true (hall a) (hall b))
 
-/-- **Reflecting once at every vertex returns the quiver structure it started from.** In
+/-- *Reflecting once at every vertex returns the quiver structure it started from.* In
 particular the composite of the reflections along a full sink-admissible ordering — the
 combinatorial shadow of the Coxeter functor — is an operation from the quiver to itself, not to
 some other orientation. -/
@@ -289,8 +299,9 @@ namespace Quiver
 
 open TauCeti.Quiver
 
-/-- Suppose no arrow from `a` to `b` has an opposing arrow in `q`. After reflecting along any
-list, even one with repetitions, an arrow from `a` to `b` rules out every arrow from `b` to `a`. -/
+/-- Suppose no arrow from {lean}`a` to {lean}`b` has an opposing arrow in {lean}`q`. After
+reflecting along any list, even one with repetitions, an arrow from {lean}`a` to {lean}`b` rules out
+every arrow from {lean}`b` to {lean}`a`. -/
 theorem isEmpty_reflectList_hom_of_reflectList_hom {V : Type*} (q : Quiver V) (l : List V)
     {a b : V} (h : q.Hom a b → IsEmpty (q.Hom b a)) (x : (reflectList q l).Hom a b) :
     IsEmpty ((reflectList q l).Hom b a) := by

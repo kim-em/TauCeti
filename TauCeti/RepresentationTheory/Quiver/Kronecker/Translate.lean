@@ -10,20 +10,23 @@ public import TauCeti.RepresentationTheory.Quiver.Kronecker.Injective
 import TauCeti.RepresentationTheory.Quiver.Kronecker.AlmostSplit
 import Mathlib.Algebra.Category.ModuleCat.Injective
 
+set_option doc.verso true
+
 /-!
 # Auslander–Reiten translation for the one-arrow quiver
 
-For the quiver `1 → 2`, the translate defined by a minimal projective presentation and Matlis
-duality sends the source simple `S₁` to the target simple `S₂`. This identifies the `D Tr`
-construction with the left endpoint of the almost-split sequence `0 → S₂ → P₁ → S₁ → 0`.
+For the quiver $`1 \to 2`, the translate defined by a minimal projective presentation and Matlis
+duality sends the source simple $`S_1` to the target simple $`S_2`. This identifies the
+$`D \operatorname{Tr}` construction with the left endpoint of the almost-split sequence
+$`0 \to S_2 \to P_1 \to S_1 \to 0`.
 
-The vertex injectives are identified as `I₁ ≅ S₁` and `I₂ ≅ P₁`. Thus among the three
-indecomposables only `S₂` is non-injective, which determines the nonzero translate of `S₁`.
+The vertex injectives are identified as $`I_1 \cong S_1` and $`I_2 \cong P_1`. Thus among the three
+indecomposables only $`S_2` is non-injective, which determines the nonzero translate of $`S_1`.
 All statements hold over an arbitrary field.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras* (1995), IV.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_ (1995), IV.1.
 -/
 
 public section
@@ -41,8 +44,8 @@ variable (k : Type u) [Field k] (A : Type) [Unique A]
 attribute [local instance] ModuleCat.moduleOfAlgebraModule
   ModuleCat.isScalarTower_of_algebra_moduleCat
 
-/-- The `D Tr` Auslander–Reiten translate of the source simple of `1 → 2` is the target simple.
-In particular it is the left endpoint of `kroneckerARSequence`. -/
+/-- The $`D \operatorname{Tr}` Auslander–Reiten translate of the source simple of $`1 \to 2` is the
+target simple. In particular it is the left endpoint of {name}`kroneckerARSequence`. -/
 theorem nonempty_iso_arTranslate_simpleRep_src_kronecker
     (hS : IsFinDim k (Quiver.Kronecker A) (simpleRep k (Quiver.Kronecker A) src)) :
     Nonempty (arTranslate k (Quiver.Kronecker A) (simpleRep k (Quiver.Kronecker A) src) hS ≅

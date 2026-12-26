@@ -28,13 +28,14 @@ single translation with a positive return to $`J'`, adjoining it alone gives the
 formula with the least positive period in place of $`[J : J']`.
 
 The fixed-space argument is the one used for scalar translations in
-`New.Data.finrank_ker_one_sub_scalingGenerator_le` of
+[New.Data.finrank\_ker\_one\_sub\_scalingGenerator\_le][finrankLemma] of
 [grh-lean](https://github.com/lsernau/grh-lean)
 ([72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
 [New/UpperBound/Size/ShortColumns.lean][ShortColumns]).
 
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 [ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[finrankLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L857
 -/
 
 public section

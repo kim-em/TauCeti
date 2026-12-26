@@ -10,23 +10,25 @@ public import TauCeti.CategoryTheory.AlmostSplit.Equivalence
 import TauCeti.CategoryTheory.AlmostSplit.Uniqueness
 public import TauCeti.RepresentationTheory.Quiver.Representation.Translate
 
+set_option doc.verso true
+
 /-!
 # Almost-split sequences realizing the quiver translate
 
 For a quiver with finitely many paths, every pointwise finite-dimensional non-projective
-indecomposable representation `M` ends an almost-split sequence `0 → τ M → E → M → 0`,
-where `τ M` is the Auslander–Reiten translate `D Tr M`. Its middle term is pointwise
-finite-dimensional. Every almost-split sequence with finite-dimensional right endpoint has
+indecomposable representation $`M` ends an almost-split sequence $`0 \to \tau M \to E \to M \to 0`,
+where $`\tau M` is the Auslander–Reiten translate $`D \operatorname{Tr} M`. Its middle term is
+pointwise finite-dimensional. Every almost-split sequence with finite-dimensional right endpoint has
 left endpoint isomorphic to that translate.
 
 The sequences are almost split in the ambient category of all representations: the lifting
 properties include infinite-dimensional test representations. No finite representation type or
 algebraic closedness hypothesis is required. The construction transports
-`ModuleCat.exists_isAlmostSplit_arTranslate` through the path-algebra equivalence.
+{name}`ModuleCat.exists_isAlmostSplit_arTranslate` through the path-algebra equivalence.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section V.1.
 -/
 
@@ -49,7 +51,7 @@ local notation "E" => quiverRepEquivalence k Q
 local notation "F" => quiverRepFunctor k Q
 
 /-- Every pointwise finite-dimensional non-projective indecomposable ends an almost-split
-sequence with left endpoint `D Tr M` and pointwise finite-dimensional middle term.
+sequence with left endpoint $`D \operatorname{Tr} M` and pointwise finite-dimensional middle term.
 Both lifting properties hold in the category of all representations. -/
 theorem exists_isAlmostSplit_arTranslate
     (M : QuiverRep.{u, v, w, max u v w t} k Q) (hM : IsFinDim k Q M)
@@ -133,7 +135,7 @@ variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q]
   {S : ShortComplex (QuiverRep.{u, v, w, max u v w t} k Q)}
 
 /-- The left endpoint of an almost-split sequence ending at a pointwise finite-dimensional
-representation is isomorphic to its `D Tr` translate. -/
+representation is isomorphic to its $`D \operatorname{Tr}` translate. -/
 theorem nonempty_iso_arTranslate (hS : S.IsAlmostSplit) (hM : IsFinDim k Q S.X₃) :
     Nonempty (S.X₁ ≅ arTranslate.{u, v, w, t} k Q S.X₃ hM) := by
   obtain ⟨B, i, p, h, _, hT⟩ := QuiverRep.exists_isAlmostSplit_arTranslate.{u, v, w, t} S.X₃ hM

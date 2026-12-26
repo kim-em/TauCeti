@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.BaseChange.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basis
 
+set_option doc.verso true
+
 /-!
 # Coefficient maps on skew-zigzag bases
 

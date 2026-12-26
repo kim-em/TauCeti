@@ -16,8 +16,9 @@ set_option doc.verso true
 Fix a finite family of linear forms $`F(j)` on $`V`; in Littelmann's path model they are the simple
 coroots $`\langle -, \alpha_j^\vee \rangle`. A path $`\pi` starting at $`0` _hits a wall_ when one
 of its running heights $`t \mapsto F(j)(\pi(t))` reaches $`-1`, that is when the shifted path
-$`\rho + \pi` meets a wall of the dominant chamber. `TauCeti.PLPath.wallHit F π` is the first point
-of $`\pi` at which this happens, or {name}`none` if every height stays above $`-1`
+$`\rho + \pi` meets a wall of the dominant chamber. The value of
+{forward}`TauCeti.PLPath.wallHit` at $`F` and $`\pi` is the first point of $`\pi` at which this
+happens, or {name}`none` if every height stays above $`-1`
 ({forward}`TauCeti.PLPath.wallHit_eq_none_iff`). It is computed on segment lists by
 {forward}`TauCeti.PLPath.listWallHit`, and does not depend on the presentation.
 

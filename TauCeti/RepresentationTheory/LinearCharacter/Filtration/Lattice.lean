@@ -8,48 +8,53 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import TauCeti.RepresentationTheory.LinearCharacter.Filtration.Basic
 public import TauCeti.RepresentationTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character filtration of a lattice and of its finite levels
 
-Let `ρ` be a representation of a group `G` on a module `U` over a commutative ring `R`, and let
-`χ : G →* Rˣ` be a linear character. The terms `U_i` of the character filtration
-`Representation.charFiltration` are cut out by linear congruences in `U`, so they can be computed
-level by level. For a family of `G`-stable submodules `N k` with trivial intersection, `U_i` is the
-intersection of the preimages of the corresponding terms for the quotient representations on
-`U ⧸ N k`. In particular, if `U` is `I`-adically separated for an ideal `I`, the filtration of `U`
-is recovered from those of the finite levels `U ⧸ I ^ m U`, and the filtration of `U` is
-exhaustive, `U_i = U`, as soon as it is exhaustive at every level.
+Let $`\rho` be a representation of a group $`G` on a module $`U` over a commutative ring $`R`, and
+let a monoid homomorphism $`\chi` from $`G` to $`R^\times` be a linear character. The terms $`U_i`
+of the character filtration {name}`Representation.charFiltration` are cut out by linear congruences
+in $`U`, so they can be computed level by level. For a family of $`G`-stable submodules $`N(k)` with
+trivial intersection, $`U_i` is the intersection of the preimages of the corresponding terms for the
+quotient representations on $`U / N k`. In particular, if $`U` is $`I`-adically separated for an
+ideal $`I`, the filtration of $`U` is recovered from those of the finite levels $`U / I^m U`, and
+the filtration of $`U` is exhaustive, $`U_i = U`, as soon as it is exhaustive at every level.
 
-The filtration of `U` then controls the filtration of every representation spanned by an image of
-`U`: if `S` is an `R`-algebra, `σ` is a representation of `G` over `S` on `V` and `f : U → V` is an
-intertwining map from `ρ` to `σ` read over `R` (`Representation.restrictScalars`) whose image spans
-`V` over `S`, then `V_i` contains the `S`-span of `f (U_i)`, for the image of `χ` in `Sˣ`. Taking
-`R = ℤ_p`, `S = ℚ_p`, `V` a finite-dimensional `p`-adic representation and `U` a `G`-stable lattice
-in it, which is `p`-adically separated, an exhaustive filtration on every `U ⧸ p ^ m U` gives an
-exhaustive filtration on `V`. Fontaine passes from finite Galois modules of `p`-power order to
-`p`-adic representations of the absolute Galois group of `ℚ` by choosing compatible witnesses at the
-finite levels, using compactness of inverse limits of finite sets. The argument here avoids that
-choice: the defining congruences are linear, so each term is an intersection of preimages.
+The filtration of $`U` then controls the filtration of every representation spanned by an image of
+$`U`: if $`S` is an $`R`-algebra, $`\sigma` is a representation of $`G` over $`S` on $`V` and
+$`f : U \to V` is an intertwining map from $`\rho` to $`\sigma` read over $`R`
+({name}`Representation.restrictScalars`) whose image spans $`V` over $`S`, then $`V_i` contains the
+$`S`-span of $`f (U_i)`, for the image of $`\chi` in $`S^x`. Taking $`R = \mathbb{Z}_p`,
+$`S = \mathbb{Q}_p`, $`V` a finite-dimensional $`p`-adic representation and $`U` a $`G`-stable
+lattice in it, which is $`p`-adically separated, an exhaustive filtration on every $`U / p^m U`
+gives an exhaustive filtration on $`V`. Fontaine passes from finite Galois modules of $`p`-power
+order to $`p`-adic representations of the absolute Galois group of $`\mathbb{Q}` by choosing
+compatible witnesses at the finite levels, using compactness of inverse limits of finite sets. The
+argument here avoids that choice: the defining congruences are linear, so each term is an
+intersection of preimages.
 
 ## Main results
 
-* `Representation.charFiltration_eq_iInf_comap_mkQ`: for `G`-stable submodules `N k` with
-  `⨅ k, N k = ⊥`, the filtration of `U` is the intersection of the preimages of the filtrations of
-  the quotients `U ⧸ N k`.
-* `Representation.charFiltration_eq_iInf_comap_pow_smul_top`: the same for the levels
-  `U ⧸ I ^ m U` of an `I`-adically separated module.
-* `Representation.charFiltration_eq_top_of_isHausdorff`: exhaustiveness at every finite level
-  gives exhaustiveness on an `I`-adically separated module.
-* `Representation.span_image_charFiltration_le`,
-  `Representation.charFiltration_eq_top_of_span_range_eq_top`: the filtration passes to a
-  representation over an `R`-algebra spanned by an image of `U`.
-* `Representation.charFiltration_eq_top_of_isHausdorff_of_span_range_eq_top`: the combination,
-  from the finite levels of a lattice to the representation it spans.
+* {forward}`Representation.charFiltration_eq_iInf_comap_mkQ`: for $`G`-stable submodules $`N(k)`
+  with $`\inf_k N(k) = \bot`, the filtration of $`U` is the intersection of the preimages of the
+  filtrations of the quotients $`U / N k`.
+* {forward}`Representation.charFiltration_eq_iInf_comap_pow_smul_top`: the same for the levels
+  $`U / I^m U` of an $`I`-adically separated module.
+* {forward}`Representation.charFiltration_eq_top_of_isHausdorff`: exhaustiveness at every finite
+  level gives exhaustiveness on an $`I`-adically separated module.
+* {forward}`Representation.span_image_charFiltration_le`,
+  {forward}`Representation.charFiltration_eq_top_of_span_range_eq_top`: the filtration passes to a
+  representation over an $`R`-algebra spanned by an image of $`U`.
+* {forward}`Representation.charFiltration_eq_top_of_isHausdorff_of_span_range_eq_top`: the
+  combination, from the finite levels of a lattice to the representation it spans.
 
 ## References
 
-* J.-M. Fontaine, *Schémas propres et lisses sur Z*, Proceedings of the Indo-French Conference on
+* J.-M. Fontaine, _Schémas propres et lisses sur Z_, Proceedings of the Indo-French Conference on
   Geometry (Bombay, 1989), Hindustan Book Agency (1993), 43–56; §2.1, Proposition 1 and §2.2.
 -/
 
@@ -66,9 +71,9 @@ section Quotient
 
 variable {ι : Type*}
 
-/-- If `G`-stable submodules `N k` of `U` meet in `0`, each term of the character filtration of
-`U` is the intersection of the preimages of the corresponding terms for the quotient
-representations on the `U ⧸ N k`. -/
+/-- If {lean}`G`-stable submodules $`N(k)` of {lean}`U` meet in $`0`, each term of the character
+filtration of {lean}`U` is the intersection of the preimages of the corresponding terms for the
+quotient representations on the $`U / N k`. -/
 theorem charFiltration_eq_iInf_comap_mkQ (N : ι → Submodule R U)
     (hN : ∀ k g, N k ≤ (N k).comap (ρ g)) (hN0 : ⨅ k, N k = ⊥) (n i : ℕ) :
     ρ.charFiltration χ n i =
@@ -79,8 +84,9 @@ theorem charFiltration_eq_iInf_comap_mkQ (N : ι → Submodule R U)
       rw [← Submodule.mem_bot R, ← hN0, Submodule.mem_iInf]
       exact fun k ↦ (Submodule.Quotient.mk_eq_zero _).1 (hu k)) n i
 
-/-- If `G`-stable submodules `N k` of `U` meet in `0` and the character filtration of each
-quotient `U ⧸ N k` has `i`-th term everything, then so does the character filtration of `U`. -/
+/-- If {lean}`G`-stable submodules $`N(k)` of {lean}`U` meet in $`0` and the character filtration of
+each quotient $`U / N k` has {lean}`i`-th term everything, then so does the character filtration of
+{lean}`U`. -/
 theorem charFiltration_eq_top_of_forall_quotient (N : ι → Submodule R U)
     (hN : ∀ k g, N k ≤ (N k).comap (ρ g)) (hN0 : ⨅ k, N k = ⊥) {n i : ℕ}
     (h : ∀ k, (ρ.quotient (N k) (hN k)).charFiltration χ n i = ⊤) :
@@ -95,8 +101,8 @@ section Adic
 
 variable (I : Ideal R)
 
-/-- On an `I`-adically separated module, each term of the character filtration is the
-intersection of the preimages of the corresponding terms for the finite levels `U ⧸ I ^ m U`. -/
+/-- On an {lean}`I`-adically separated module, each term of the character filtration is the
+intersection of the preimages of the corresponding terms for the finite levels $`U / I^m U`. -/
 theorem charFiltration_eq_iInf_comap_pow_smul_top [IsHausdorff I U] (n i : ℕ) :
     ρ.charFiltration χ n i =
       ⨅ m : ℕ, ((ρ.quotientSMulTop (I ^ m)).charFiltration χ n i).comap
@@ -104,8 +110,9 @@ theorem charFiltration_eq_iInf_comap_pow_smul_top [IsHausdorff I U] (n i : ℕ) 
   simp only [quotientSMulTop_def]
   exact charFiltration_eq_iInf_comap_mkQ _ _ (IsHausdorff.iInf_pow_smul ‹_›) n i
 
-/-- On an `I`-adically separated module, if the character filtration of every finite level
-`U ⧸ I ^ m U` has `i`-th term everything, then so does the character filtration of `U`. -/
+/-- On an {lean}`I`-adically separated module, if the character filtration of every finite level
+$`U / I^m U` has {lean}`i`-th term everything, then so does the character filtration of {lean}`U`.
+-/
 theorem charFiltration_eq_top_of_isHausdorff [IsHausdorff I U] {n i : ℕ}
     (h : ∀ m : ℕ, (ρ.quotientSMulTop (I ^ m)).charFiltration χ n i = ⊤) :
     ρ.charFiltration χ n i = ⊤ := by
@@ -121,9 +128,10 @@ section Span
 variable {S V : Type*} [CommRing S] [Algebra R S] [AddCommGroup V] [Module R V] [Module S V]
   [IsScalarTower R S V] {σ : Representation S G V}
 
-/-- Let `f` be an intertwining map from `ρ` to a representation `σ` over an `R`-algebra `S`, read
-over `R`. Then the `S`-span of the image of each term `U_i` of the character filtration of
-`χ` lies in the corresponding term of the filtration of `σ` for the image of `χ` in `Sˣ`. -/
+/-- Let {lean}`f` be an intertwining map from {lean}`ρ` to a representation {lean}`σ` over an
+{lean}`R`-algebra {lean}`S`, read over {lean}`R`. Then the {lean}`S`-span of the image of each term
+$`U_i` of the character filtration of {lean}`χ` lies in the corresponding term of the filtration of
+{lean}`σ` for the image of {lean}`χ` in $`S^x`. -/
 theorem span_image_charFiltration_le (f : IntertwiningMap ρ (σ.restrictScalars R)) (n i : ℕ) :
     Submodule.span S (f '' ρ.charFiltration χ n i) ≤
       σ.charFiltration ((Units.map (algebraMap R S : R →* S)).comp χ) n i :=
@@ -131,9 +139,10 @@ theorem span_image_charFiltration_le (f : IntertwiningMap ρ (σ.restrictScalars
     (map_charFiltration_le_restrictScalars f n i
       (Submodule.mem_map.2 ⟨u, hu, (IntertwiningMap.toLinearMap_apply _ _ f u).trans hfu⟩))
 
-/-- Let `f` be an intertwining map from `ρ` to a representation `σ` over an `R`-algebra `S`, read
-over `R`, whose image spans `V` over `S`. If the character filtration of `U` has `i`-th
-term everything, then so does the filtration of `V` for the image of `χ` in `Sˣ`. -/
+/-- Let {lean}`f` be an intertwining map from {lean}`ρ` to a representation {lean}`σ` over an
+{lean}`R`-algebra {lean}`S`, read over {lean}`R`, whose image spans {lean}`V` over {lean}`S`. If the
+character filtration of {lean}`U` has {lean}`i`-th term everything, then so does the filtration of
+{lean}`V` for the image of {lean}`χ` in $`S^x`. -/
 theorem charFiltration_eq_top_of_span_range_eq_top (f : IntertwiningMap ρ (σ.restrictScalars R))
     (hspan : Submodule.span S (Set.range f) = ⊤) {n i : ℕ}
     (h : ρ.charFiltration χ n i = ⊤) :
@@ -142,13 +151,14 @@ theorem charFiltration_eq_top_of_span_range_eq_top (f : IntertwiningMap ρ (σ.r
     (Submodule.span_mono ?_).trans (span_image_charFiltration_le f n i)
   simp [h]
 
-/-- **From the finite levels of a lattice to the representation it spans.** Let `U` be
-`I`-adically separated and let `f` be an intertwining map from `ρ` to a representation `σ` over
-an `R`-algebra `S`, read over `R`, whose image spans `V` over `S`. If the character
-filtration of every finite level `U ⧸ I ^ m U` has `i`-th term everything, then so does the
-filtration of `V` for the image of `χ` in `Sˣ`. For a `G`-stable `ℤ_p`-lattice in a
-finite-dimensional `ℚ_p`-representation this deduces `V_0 = V` from `(U ⧸ p ^ m U)_0 = U ⧸ p ^ m U`
-for every `m`. -/
+/-- *From the finite levels of a lattice to the representation it spans.* Let {lean}`U` be
+{lean}`I`-adically separated and let {lean}`f` be an intertwining map from {lean}`ρ` to a
+representation {lean}`σ` over an {lean}`R`-algebra {lean}`S`, read over {lean}`R`, whose image spans
+{lean}`V` over {lean}`S`. If the character filtration of every finite level $`U / I^m U` has
+{lean}`i`-th term everything, then so does the filtration of {lean}`V` for the image of {lean}`χ` in
+$`S^x`. For a {lean}`G`-stable $`\mathbb{Z}_p`-lattice in a finite-dimensional
+$`\mathbb{Q}_p`-representation this deduces $`V_0 = V` from $`(U / p^m U)_0 = U / p^m U` for every
+$`m`. -/
 theorem charFiltration_eq_top_of_isHausdorff_of_span_range_eq_top (I : Ideal R) [IsHausdorff I U]
     (f : IntertwiningMap ρ (σ.restrictScalars R)) (hspan : Submodule.span S (Set.range f) = ⊤)
     {n i : ℕ}

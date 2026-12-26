@@ -9,21 +9,24 @@ public import TauCeti.RepresentationTheory.Quiver.Reflection.Indecomposable
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Source.Basic
 import Mathlib.CategoryTheory.PathCategory.MorphismProperty
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Source reflection preserves indecomposability
 
-The Bernstein--Gelfand--Ponomarev reflection `C⁻ᵢ` at a source `i` replaces `Mᵢ` by the
+The Bernstein--Gelfand--Ponomarev reflection $`C^-_i` at a source $`i` replaces $`M_i` by the
 cokernel of the outgoing map
 
-`Mᵢ → ∏_{a : i ⟶ b} M_b`.
+$`M_i \to \prod_{a : i \longrightarrow b} M_b`.
 
 This file proves that source reflection is fully faithful on morphisms whose target has injective
 outgoing map, and full on all morphisms. Faithfulness follows directly from naturality of the
 outgoing map. For fullness, a morphism of reflected representations determines the components away
-from `i`. Naturality along the reversed arrows says that their product map carries the range of the
+from $`i`. Naturality along the reversed arrows says that their product map carries the range of the
 outgoing map of the source into the range for the target. A linear section of the surjection of the
-target's vertex space onto that range then recovers the missing component at `i`.
+target's vertex space onto that range then recovers the missing component at $`i`.
 
 The finite-arrow hypothesis is essential to this argument: it lets a vector in the product be
 written as the sum of its coordinate vectors, so naturality along each reversed arrow determines
@@ -36,31 +39,32 @@ admissible reflection sequence.
 
 ## Main results
 
-* `TauCeti.sourceReflectionFunctor_map_surjective`: source reflection is full.
-* `TauCeti.sourceReflectionFunctor_map_injective` and
-  `TauCeti.sourceReflectionFunctor_map_bijective`: source reflection is faithful, hence fully
-  faithful, when the outgoing map of the target is injective.
-* `TauCeti.nonempty_iso_of_nonempty_iso_sourceReflectRep`: source reflection reflects
+* {forward}`TauCeti.sourceReflectionFunctor_map_surjective`: source reflection is full.
+* {forward}`TauCeti.sourceReflectionFunctor_map_injective` and
+  {forward}`TauCeti.sourceReflectionFunctor_map_bijective`: source reflection is faithful, hence
+  fully faithful, when the outgoing map of the target is injective.
+* {forward}`TauCeti.nonempty_iso_of_nonempty_iso_sourceReflectRep`: source reflection reflects
   isomorphisms under injectivity of both outgoing maps.
-* `TauCeti.indecomposable_sourceReflectRep`: source reflection preserves indecomposability when
-  the outgoing map is injective.
+* {forward}`TauCeti.indecomposable_sourceReflectRep`: source reflection preserves indecomposability
+  when the outgoing map is injective.
 
 ## Implementation notes
 
-A vertex `i : Q` is used both as an object of `CategoryTheory.Paths` and as a vertex of
-`TauCeti.Quiver.Reflect Q i`, identifications that hold only by unfolding semireducible
-definitions, so a goal mentioning both is not type-correct at the transparency `rw` and `simp`
-build motives with. Every step that strips a conjugation by `eqToHom` is therefore factored
-through the general transport lemmas `TauCeti.eqToHom_conjugate_inj` and
-`TauCeti.eqToHom_conjugate_vertical_square_iff_horizontal_square` of
-`TauCeti.CategoryTheory.EqToHom`, which `subst` the object equalities away in an abstract category,
-where no such identification is in play.
+A vertex $`i : Q` is used both as an object of {name}`CategoryTheory.Paths` and as a vertex of
+{forward_lean}`TauCeti.Quiver.Reflect Q i`, identifications that hold only by unfolding
+semireducible definitions, so a goal mentioning both is not type-correct at the transparency
+{tactic}`rw` and {tactic}`simp` build motives with. Every step that strips a conjugation by
+{name}`CategoryTheory.eqToHom` is therefore factored through the general transport lemmas
+{name}`TauCeti.eqToHom_conjugate_inj` and
+{name}`TauCeti.eqToHom_conjugate_vertical_square_iff_horizontal_square` of
+{module}`TauCeti.CategoryTheory.EqToHom`, which {tactic}`subst` the object equalities away in an
+abstract category, where no such identification is in play.
 
 ## References
 
-See Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and Derksen--Weyman,
-*An Introduction to Quiver Representations*, Ch. 2. The formal template is the sink-side argument
-in `TauCeti.RepresentationTheory.Quiver.Reflection.FullyFaithful`.
+See Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Derksen--Weyman,
+_An Introduction to Quiver Representations_, Ch. 2. The formal template is the sink-side argument
+in {module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.FullyFaithful`.
 -/
 
 public section
@@ -92,7 +96,7 @@ private theorem sourceReflectObj_of_ne (hi : IsSource i) {j : Q} (hj : j ≠ i) 
 
 /-! ### Faithfulness -/
 
-/-- **Source reflection is faithful** on morphisms whose target has injective outgoing map. -/
+/-- *Source reflection is faithful* on morphisms whose target has injective outgoing map. -/
 theorem sourceReflectionFunctor_map_injective (hi : IsSource i)
     (hinj : Function.Injective (outgoingMap N i)) :
     Function.Injective fun η : M ⟶ N ↦ (sourceReflectionFunctor i hi).map η := by
@@ -133,8 +137,8 @@ private noncomputable def sourceHomQuot :
   (eqToHom (sourceReflectObj_self M hi).symm ≫ θ.app i ≫
     eqToHom (sourceReflectObj_self N hi)).hom
 
-/-- `TauCeti.sourceHomQuot` is the underlying linear map of the component of `θ` at the source,
-conjugated by the two transports of the vertex spaces there. -/
+/-- {name}`TauCeti.sourceHomQuot` is the underlying linear map of the component of {lean}`θ` at the
+source, conjugated by the two transports of the vertex spaces there. -/
 private theorem sourceHomQuot_apply
     (q : ((e : Σ b : Q, (i ⟶ b)) → M.obj e.1) ⧸ LinearMap.range (outgoingMap M i)) :
     sourceHomQuot θ q =
@@ -217,8 +221,8 @@ private theorem sourceHomQuot_mk [Finite (Σ b : Q, (i ⟶ b))]
   rw [sourceHomQuot_mk_single θ e.2 (f e)]
   congr 2
 
-/-- The coordinatewise map sends the image of the outgoing map of `M` into the image of the
-outgoing map of `N`. -/
+/-- The coordinatewise map sends the image of the outgoing map of {lean}`M` into the image of the
+outgoing map of {lean}`N`. -/
 private theorem sourceHomPi_outgoingMap_mem_range [Finite (Σ b : Q, (i ⟶ b))] (y : M.obj i) :
     sourceHomPi θ (outgoingMap M i y) ∈ LinearMap.range (outgoingMap N i) := by
   have hq : (LinearMap.range (outgoingMap N i)).mkQ
@@ -230,7 +234,7 @@ private theorem sourceHomPi_outgoingMap_mem_range [Finite (Σ b : Q, (i ⟶ b))]
 
 /-- The missing component at the source, recovered by composing the coordinatewise map, corestricted
 to the image of the outgoing map of the target, with a linear section of the surjection of the
-source of `N` onto that image. -/
+source of {lean}`N` onto that image. -/
 private noncomputable def sourceHomSource [Finite (Σ b : Q, (i ⟶ b))] :
     M.obj i →ₗ[k] N.obj i :=
   (LinearMap.exists_rightInverse_of_surjective (outgoingMap N i).rangeRestrict
@@ -266,7 +270,7 @@ private theorem sourceHomPreimageApp_of_ne [Finite (Σ b : Q, (i ⟶ b))]
   simp [sourceHomPreimageApp, hj]
 
 /-- Every coordinate of the outgoing product is indexed by an arrow out of the source, so on that
-product the reconstructed morphism acts coordinatewise as `TauCeti.sourceHomPi`. -/
+product the reconstructed morphism acts coordinatewise as {name}`TauCeti.sourceHomPi`. -/
 private theorem sourceHomPreimageApp_coord [Finite (Σ b : Q, (i ⟶ b))]
     (f : (e : Σ b : Q, (i ⟶ b)) → M.obj e.1) :
     (fun e ↦ sourceHomPreimageApp θ e.1 (f e)) = sourceHomPi θ f :=
@@ -333,12 +337,12 @@ private theorem sourceReflectionFunctor_map_sourceHomPreimage [Finite (Σ b : Q,
 
 variable (hi)
 
-/-- **Source reflection is full.** -/
+/-- *Source reflection is full.* -/
 theorem sourceReflectionFunctor_map_surjective [Finite (Σ b : Q, (i ⟶ b))] :
     Function.Surjective fun η : M ⟶ N ↦ (sourceReflectionFunctor i hi).map η :=
   fun θ ↦ ⟨sourceHomPreimage (θ := θ), sourceReflectionFunctor_map_sourceHomPreimage θ⟩
 
-/-- **Source reflection is fully faithful** on morphisms whose target has injective outgoing
+/-- *Source reflection is fully faithful* on morphisms whose target has injective outgoing
 map. -/
 theorem sourceReflectionFunctor_map_bijective [Finite (Σ b : Q, (i ⟶ b))]
     (hinj : Function.Injective (outgoingMap N i)) :
@@ -346,7 +350,7 @@ theorem sourceReflectionFunctor_map_bijective [Finite (Σ b : Q, (i ⟶ b))]
   ⟨sourceReflectionFunctor_map_injective hi hinj,
     sourceReflectionFunctor_map_surjective hi⟩
 
-/-- **Source reflection reflects isomorphisms** when both outgoing maps are injective. -/
+/-- *Source reflection reflects isomorphisms* when both outgoing maps are injective. -/
 theorem nonempty_iso_of_nonempty_iso_sourceReflectRep
     [Finite (Σ b : Q, (i ⟶ b))]
     (hinjM : Function.Injective (outgoingMap M i))
@@ -366,7 +370,7 @@ theorem nonempty_iso_of_nonempty_iso_sourceReflectRep
     simp only [Functor.map_comp, hf, hg]
     exact θ'.inv_hom_id.trans ((sourceReflectionFunctor i hi).map_id N).symm
 
-/-- **Reflection at a source preserves indecomposability** when the outgoing map is injective. -/
+/-- *Reflection at a source preserves indecomposability* when the outgoing map is injective. -/
 theorem indecomposable_sourceReflectRep [Finite (Σ b : Q, (i ⟶ b))]
     (hM : Indecomposable M)
     (hinj : Function.Injective (outgoingMap M i)) : Indecomposable (sourceReflectRep M hi) := by

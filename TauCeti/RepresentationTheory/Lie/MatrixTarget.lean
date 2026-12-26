@@ -9,24 +9,28 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix targets for Lie representations
 
-A faithful representation `ρ : L →ₗ⁅K⁆ Module.End K V` on a finite free module becomes an
-injective Lie homomorphism `L →ₗ⁅K⁆ Matrix (Fin n) (Fin n) K` once a basis of `V` is chosen, and
-conversely a matrix algebra acts faithfully on its coordinate space. So the endomorphism and matrix
-formulations of faithfulness are interchangeable. Over a field the freeness of `V` is automatic, so
-this compares finite-dimensional faithful representations with matrix embeddings.
+A faithful representation $`\rho`, a Lie $`K`-algebra homomorphism from $`L` to
+$`\operatorname{End}_K(V)`, on a finite free module becomes an injective Lie homomorphism from $`L`
+to $`\operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), K)` once a basis of $`V` is
+chosen, and conversely a matrix algebra acts faithfully on its coordinate space. So the endomorphism
+and matrix formulations of faithfulness are interchangeable. Over a field the freeness of $`V` is
+automatic, so this compares finite-dimensional faithful representations with matrix embeddings.
 
-The dictionary is a statement about two existentials and needs no finiteness of `L`, so it is
+The dictionary is a statement about two existentials and needs no finiteness of $`L`, so it is
 independent of any construction of a faithful representation; a construction supplying one
 formulation reads off the other by rewriting.
 
 ## Main result
 
-* `TauCeti.faithfulRepresentation_iff_exists_injective_lieHom_matrix`: the endomorphism and matrix
-  formulations of a faithful representation on a finite free module agree.
+* {forward}`TauCeti.faithfulRepresentation_iff_exists_injective_lieHom_matrix`: the endomorphism and
+  matrix formulations of a faithful representation on a finite free module agree.
 -/
 
 public section
@@ -39,11 +43,11 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (K : Type u) (L : Type v) [CommRing K] [LieRing L] [LieAlgebra K L]
 
-/-- **The matrix and endomorphism formulations of faithfulness agree.** A faithful representation
-on a finite free module becomes an injective Lie homomorphism into a matrix algebra once a basis of
-the carrier is chosen, and conversely a matrix algebra acts faithfully on the coordinate space,
-lifted to any universe containing `K`. No finiteness of `L` is needed: this is a dictionary between
-two existential statements. -/
+/-- *The matrix and endomorphism formulations of faithfulness agree.* A faithful representation on a
+finite free module becomes an injective Lie homomorphism into a matrix algebra once a basis of the
+carrier is chosen, and conversely a matrix algebra acts faithfully on the coordinate space, lifted
+to any universe containing {lean}`K`. No finiteness of {lean}`L` is needed: this is a dictionary
+between two existential statements. -/
 theorem faithfulRepresentation_iff_exists_injective_lieHom_matrix :
     (∃ (V : Type (max u w)) (_ : AddCommGroup V) (_ : Module K V) (_ : Module.Free K V)
         (_ : Module.Finite K V) (ρ : L →ₗ⁅K⁆ Module.End K V), Function.Injective ρ) ↔

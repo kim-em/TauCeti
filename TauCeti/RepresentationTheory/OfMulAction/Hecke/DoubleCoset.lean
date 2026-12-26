@@ -12,61 +12,69 @@ public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Map
 import TauCeti.GroupTheory.DoubleCoset.Orbits
 import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 import TauCeti.NumberTheory.HeckeRing.LinearExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke algebra of a level is the double-coset Hecke ring
 
-Let `U` be a subgroup of a group `G` commensurated by every element of `G`
-(`IsHeckeTriple (⊤ : Submonoid G) U U`), for instance a compact open subgroup of a locally
-profinite group (`IsHeckeTriple.top_of_isCompact_of_isOpen`), and let `A` be a commutative ring.
-There are two Hecke algebras of the pair `(G, U)` over `A`:
+Let $`U` be a subgroup of a group $`G` commensurated by every element of $`G`
+({name}`IsHeckeTriple` for the submonoid $`\top` of $`G` and the subgroups $`U`, $`U`), for
+instance a compact open subgroup of a locally profinite group
+({name}`IsHeckeTriple.top_of_isCompact_of_isOpen`), and let $`A` be a commutative ring. There
+are two Hecke algebras of the pair $`(G, U)` over $`A`:
 
-* the Hecke algebra of level `U`, `H(G, U; A) = Fun_G(G/U × G/U, A)`
-  (`TauCeti.HeckeAlgebraLevel`), whose elements are `G`-invariant kernels on `G/U × G/U` supported
-  on finitely many orbits, multiplied as matrices, and which is the endomorphism algebra of the
-  permutation module `A[G/U]`;
-* the double-coset Hecke ring `𝕋 (⊤ : Submonoid G) U A` of Shimura, free on the double cosets
-  `UgU` with the product `[D₁] * [D₂] = ∑_D m(D₁, D₂; D) [D]` given by Shimura's multiplicities.
+* the Hecke algebra of level $`U`, $`H(G, U; A) = \operatorname{Fun}_G(G/U \times G/U, A)`
+  ({name}`TauCeti.HeckeAlgebraLevel`), whose elements are $`G`-invariant kernels on
+  $`G/U \times G/U` supported on finitely many orbits, multiplied as matrices, and which is the
+  endomorphism algebra of the permutation module $`A[G/U]`;
+* the double-coset Hecke ring $`\mathbb{T}(\top, U, A)` of Shimura, free on the double cosets $`UgU`
+  with the product $`[D_1] \cdot [D_2] = \sum_D m(D_1, D_2; D) [D]` given by Shimura's
+  multiplicities.
 
-This file identifies them: `TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv` is an isomorphism of
-`A`-algebras `H(G, U; A) ≃ₐ[A] 𝕋 (⊤ : Submonoid G) U A`, reading off the coefficient of `UgU` as
-the value of a kernel at `(U, gU)`. It sends the indicator of the diagonal orbit of `(U, gU)`,
-the basis element `[UgU]` of `H(G, U; A)`, to the basis element of the double coset of `g`
-(`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_indicator_orbit`).
+This file identifies them: {forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv` is an
+isomorphism of $`A`-algebras $`H(G, U; A) \simeq_{A\text{-alg}} \mathbb{T}(\top, U, A)`, reading off
+the coefficient of $`UgU` as the value of a kernel at $`(U, gU)`. It sends the indicator of the
+diagonal orbit of $`(U, gU)`, the basis element $`[UgU]` of $`H(G, U; A)`, to the basis element of
+the double coset of $`g` ({forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_indicator_orbit`).
 
-The orbits of `G` on `G/U × G/U` are the double cosets: `(xU, yU)` lies in the orbit of `(U, gU)`
-exactly when `x⁻¹ y ∈ U g U`. The structure constants of `H(G, U; A)` are then Shimura's
-multiplicities (`TauCeti.HeckeAlgebraLevel.indicator_orbit_mul_indicator_orbit_apply`): the entry
-at `(U, ξU)` of `[U g₁ U] * [U g₂ U]` counts the left cosets `yU ⊆ U g₁ U` with
-`y⁻¹ ξ ∈ U g₂ U`, and these are the cosets `σᵢ g₁ U` of Shimura's decomposition
-`U g₁ U = ⊔ᵢ σᵢ g₁ U` counted by `DoubleCoset.multiplicity_eq_card_filter`.
+The orbits of $`G` on $`G/U \times G/U` are the double cosets: $`(xU, yU)` lies in the orbit of
+$`(U, gU)` exactly when $`x^{-1} y \in U g U`. The structure constants of $`H(G, U; A)` are then
+Shimura's multiplicities
+({forward}`TauCeti.HeckeAlgebraLevel.indicator_orbit_mul_indicator_orbit_apply`): the entry at
+$`(U, \xi U)` of $`[U(g_1, U)] \cdot [U(g_2, U)]` counts the left cosets $`yU \subseteq U g_1 U`
+with $`y^{-1} \xi \in U g_2 U`, and these are the cosets $`\sigma_i g_1 U` of Shimura's
+decomposition $`U g_1 U = \bigsqcup_i \sigma_i g_1 U` counted by
+{name}`DoubleCoset.multiplicity_eq_card_filter`.
 
 The comparison is compatible with the action on invariants: through it, the basis element of a
-double coset `D` acts on the `U`-invariants of a representation by the Hecke sum of `D`
-(`TauCeti.HeckeAlgebraLevel.coe_rightAction_toHeckeRingAlgEquiv_symm_single`), and it commutes
-with every change of coefficients (`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_map`).
+double coset $`D` acts on the $`U`-invariants of a representation by the Hecke sum of $`D`
+({forward}`TauCeti.HeckeAlgebraLevel.coe_rightAction_toHeckeRingAlgEquiv_symm_single`), and it
+commutes with every change of coefficients
+({forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_map`).
 
 ## Main definitions
 
-* `TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv`: the isomorphism
-  `H(G, U; A) ≃ₐ[A] 𝕋 (⊤ : Submonoid G) U A`.
+* {forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv`: the isomorphism
+  $`H(G, U; A) \simeq_{A\text{-alg}} \mathbb{T}(\top, U, A)`.
 
 ## Main results
 
-* `TauCeti.HeckeAlgebraLevel.indicator_orbit_mul_indicator_orbit_apply`: the structure constants
-  of `H(G, U; A)` are Shimura's multiplicities.
-* `TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_apply`,
-  `TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_apply_mk`: the coefficient of `UgU` is the value
-  at `(U, gU)`, for every representative `g`.
-* `TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_indicator_orbit`,
-  `TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_symm_single_mk`: `[UgU]` corresponds to the
-  double coset of `g`.
+* {forward}`TauCeti.HeckeAlgebraLevel.indicator_orbit_mul_indicator_orbit_apply`: the structure
+  constants of $`H(G, U; A)` are Shimura's multiplicities.
+* {forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_apply`,
+  {forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_apply_mk`: the coefficient of $`UgU` is
+  the value at $`(U, gU)`, for every representative $`g`.
+* {forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_indicator_orbit`,
+  {forward}`TauCeti.HeckeAlgebraLevel.toHeckeRingAlgEquiv_symm_single_mk`: $`[UgU]` corresponds to
+  the double coset of $`g`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Chapter 3, §3.1
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Chapter 3, §3.1
   and Proposition 3.2 (the double-coset Hecke ring and its multiplicities).
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10)
   (the Hecke algebra of a permutation module).
 -/
@@ -85,8 +93,8 @@ namespace HeckeAlgebraLevel
 
 variable {A : Type*} [CommRing A]
 
-/-- An element of `H(G, U; A)` takes the same value at `(xU, yU)` as at `(U, gU)` whenever
-`x⁻¹ y ∈ U g U`: the two pairs lie in one diagonal orbit. -/
+/-- An element of $`H(G, U; A)` takes the same value at $`(xU, yU)` as at $`(U, gU)` whenever
+$`x^{-1} y \in U g U`: the two pairs lie in one diagonal orbit. -/
 theorem apply_mk_mk_of_inv_mul_mem_doubleCoset (h : HeckeAlgebraLevel G U A) {g x y : G}
     (hxy : x⁻¹ * y ∈ doubleCoset g (U : Set G) U) :
     (h : (G ⧸ U) × (G ⧸ U) → A) ((x : G ⧸ U), (y : G ⧸ U)) =
@@ -95,8 +103,8 @@ theorem apply_mk_mk_of_inv_mul_mem_doubleCoset (h : HeckeAlgebraLevel G U A) {g 
   rw [← hk]
   exact (PermutationHecke.mem_iff.1 h.property).1 k _
 
-/-- The values of `h` on the slice `{(U, gU)}` along the representatives of the double cosets
-have finite support: distinct double cosets give distinct diagonal orbits. -/
+/-- The values of {lean}`h` on the slice $`\{(U, gU)\}` along the representatives of the double
+cosets have finite support: distinct double cosets give distinct diagonal orbits. -/
 private theorem finite_support_coeff (h : HeckeAlgebraLevel G U A) :
     (Function.support fun D : HeckeCoset (⊤ : Submonoid G) U U ↦
       (h : (G ⧸ U) × (G ⧸ U) → A) (((1 : G) : G ⧸ U), ((D.rep : G) : G ⧸ U))).Finite := by
@@ -110,8 +118,8 @@ private theorem finite_support_coeff (h : HeckeAlgebraLevel G U A) :
   exact ((PermutationHecke.mem_iff.1 h.property).2.preimage hf.injOn).subset fun D hD ↦ ⟨_, hD, rfl⟩
 
 variable (G U A) in
-/-- The coefficients of `h ∈ H(G, U; A)` along the double cosets: the coefficient of `D` is the
-value of `h` at `(U, rep D · U)`. -/
+/-- The coefficients of $`h \in H(G, U; A)` along the double cosets: the coefficient of $`D` is the
+value of $`h` at $`(U, \operatorname{rep}(D) \cdot U)`. -/
 private def coeff : HeckeAlgebraLevel G U A →ₗ[A] 𝕋 (⊤ : Submonoid G) U A where
   toFun h := HeckeCosetModule.of (Finsupp.ofSupportFinite _ (finite_support_coeff h))
   map_add' _ _ := HeckeCosetModule.ext fun _ ↦ by simp [Finsupp.ofSupportFinite_coe]
@@ -123,8 +131,8 @@ private theorem coeff_apply (h : HeckeAlgebraLevel G U A)
       (h : (G ⧸ U) × (G ⧸ U) → A) (((1 : G) : G ⧸ U), ((D.rep : G) : G ⧸ U)) := by
   simp [coeff, Finsupp.ofSupportFinite_coe]
 
-/-- An element of `H(G, U; A)` is determined by its coefficients, since every pair of cosets lies
-in the diagonal orbit of `(U, rep D · U)` for some double coset `D`. -/
+/-- An element of $`H(G, U; A)` is determined by its coefficients, since every pair of cosets lies
+in the diagonal orbit of $`(U, \operatorname{rep}(D) \cdot U)` for some double coset $`D`. -/
 private theorem coeff_injective : Function.Injective (coeff G U A) := by
   intro h₁ h₂ he
   refine Subtype.ext (funext fun p ↦ ?_)
@@ -145,8 +153,8 @@ private theorem coeff_indicator_orbit (g : G) :
     HeckeCoset.rep_mem_doubleCoset_iff (g := ⟨g, Submonoid.mem_top g⟩)]
 
 variable (G U A) in
-/-- The inverse of `coeff`: the double coset `D` goes to the basis element `[D]`, the indicator of
-the diagonal orbit of `(U, rep D · U)`. -/
+/-- The inverse of {name}`coeff`: the double coset $`D` goes to the basis element $`[D]`, the
+indicator of the diagonal orbit of $`(U, \operatorname{rep}(D) \cdot U)`. -/
 private def ofCoeff : 𝕋 (⊤ : Submonoid G) U A →ₗ[A] HeckeAlgebraLevel G U A :=
   Finsupp.linearCombination A fun D : HeckeCoset (⊤ : Submonoid G) U U ↦
     ⟨_, PermutationHecke.indicator_orbit_mem (((1 : G) : G ⧸ U), ((D.rep : G) : G ⧸ U))⟩
@@ -171,10 +179,10 @@ private theorem ofCoeff_coeff (h : HeckeAlgebraLevel G U A) :
 
 variable [IsHeckeTriple (⊤ : Submonoid G) U U]
 
-/-- **The structure constants of `H(G, U; A)` are Shimura's multiplicities.** The entry at
-`(U, ξU)` of the product of the basis elements `[U g₁ U]` and `[U g₂ U]` (the indicators of the
-diagonal orbits of `(U, g₁U)` and `(U, g₂U)`) is the multiplicity `m(g₁, g₂; ξ)`: both count the
-left cosets `yU ⊆ U g₁ U` with `y⁻¹ ξ ∈ U g₂ U`. -/
+/-- *The structure constants of $`H(G, U; A)` are Shimura's multiplicities.* The entry at
+$`(U, \xi U)` of the product of the basis elements $`[U g_1 U]` and $`[U g_2 U]` (the indicators of
+the diagonal orbits of $`(U, g_1U)` and $`(U, g_2U)`) is the multiplicity $`m(g_1, g_2; \xi)`: both
+count the left cosets $`yU \subseteq U g_1 U` with $`y^{-1} \xi \in U g_2 U`. -/
 theorem indicator_orbit_mul_indicator_orbit_apply (g₁ g₂ ξ : G) :
     ((⟨_, PermutationHecke.indicator_orbit_mem (((1 : G) : G ⧸ U), (g₁ : G ⧸ U))⟩ *
       ⟨_, PermutationHecke.indicator_orbit_mem (((1 : G) : G ⧸ U), (g₂ : G ⧸ U))⟩ :
@@ -245,15 +253,16 @@ private theorem linearEquiv_mul (h₁ h₂ : HeckeAlgebraLevel G U A) :
     ofCoeff_mul, ofCoeff_coeff, ofCoeff_coeff]
 
 variable (G U A) in
-/-- **The Hecke algebra of level `U` is the double-coset Hecke ring.** For `U` commensurated by
-`G`, reading off the value of a kernel at `(U, gU)` as the coefficient of the double coset `UgU`
-is an isomorphism of `A`-algebras `H(G, U; A) ≃ₐ[A] 𝕋 (⊤ : Submonoid G) U A`, from the matrix
-product of kernels to Shimura's product of double cosets. -/
+/-- *The Hecke algebra of level {lean}`U` is the double-coset Hecke ring.* For {lean}`U`
+commensurated by {lean}`G`, reading off the value of a kernel at $`(U, gU)` as the coefficient of
+the double coset $`UgU` is an isomorphism of {lean}`A`-algebras
+$`H(G, U; A) \simeq_{A\text{-alg}} \mathbb{T}(\top, U, A)`, from the matrix product of kernels to
+Shimura's product of double cosets. -/
 def toHeckeRingAlgEquiv : HeckeAlgebraLevel G U A ≃ₐ[A] 𝕋 (⊤ : Submonoid G) U A :=
   AlgEquiv.ofLinearEquiv (linearEquiv G U A) linearEquiv_mul
 
-/-- The coefficient of a double coset `D` is the value at `(U, gU)` for the chosen representative
-`g` of `D`. -/
+/-- The coefficient of a double coset {lean}`D` is the value at $`(U, gU)` for the chosen
+representative $`g` of {lean}`D`. -/
 -- Not `@[simp]`: its right-hand side introduces the arbitrary `rep`. The `@[simp]` form is
 -- `toHeckeRingAlgEquiv_apply_mk`, at an explicit representative.
 theorem toHeckeRingAlgEquiv_apply (h : HeckeAlgebraLevel G U A)
@@ -262,8 +271,8 @@ theorem toHeckeRingAlgEquiv_apply (h : HeckeAlgebraLevel G U A)
       (h : (G ⧸ U) × (G ⧸ U) → A) (((1 : G) : G ⧸ U), ((D.rep : G) : G ⧸ U)) := by
   rw [toHeckeRingAlgEquiv, AlgEquiv.ofLinearEquiv_apply, linearEquiv_apply, coeff_apply]
 
-/-- The coefficient of the double coset `UgU` is the value at `(U, gU)`, for every
-representative `g`. -/
+/-- The coefficient of the double coset $`UgU` is the value at $`(U, gU)`, for every
+representative {lean}`g`. -/
 @[simp]
 theorem toHeckeRingAlgEquiv_apply_mk (h : HeckeAlgebraLevel G U A) (g : G) :
     toHeckeRingAlgEquiv G U A h (HeckeCoset.mk U U ⟨g, Submonoid.mem_top g⟩) =
@@ -271,8 +280,8 @@ theorem toHeckeRingAlgEquiv_apply_mk (h : HeckeAlgebraLevel G U A) (g : G) :
   rw [toHeckeRingAlgEquiv_apply]
   exact (apply_mk_mk_of_inv_mul_mem_doubleCoset h (x := 1) (by simp)).symm
 
-/-- The basis element `[UgU]` of `H(G, U; A)`, the indicator of the diagonal orbit of `(U, gU)`,
-corresponds to the double coset of `g`. -/
+/-- The basis element $`[UgU]` of $`H(G, U; A)`, the indicator of the diagonal orbit of $`(U, gU)`,
+corresponds to the double coset of {lean}`g`. -/
 @[simp]
 theorem toHeckeRingAlgEquiv_indicator_orbit (g : G) :
     toHeckeRingAlgEquiv G U A
@@ -280,15 +289,15 @@ theorem toHeckeRingAlgEquiv_indicator_orbit (g : G) :
       HeckeCosetModule.single A (HeckeCoset.mk U U ⟨g, Submonoid.mem_top g⟩) 1 :=
   coeff_indicator_orbit g
 
-/-- The inverse comparison sends `c` times a double coset `D` to `c` times the indicator of the
-diagonal orbit of `(U, gU)`, for the chosen representative `g` of `D`. -/
+/-- The inverse comparison sends {lean}`c` times a double coset {lean}`D` to {lean}`c` times the
+indicator of the diagonal orbit of $`(U, gU)`, for the chosen representative $`g` of {lean}`D`. -/
 theorem toHeckeRingAlgEquiv_symm_single (D : HeckeCoset (⊤ : Submonoid G) U U) (c : A) :
     (toHeckeRingAlgEquiv G U A).symm (HeckeCosetModule.single A D c) =
       c • ⟨_, PermutationHecke.indicator_orbit_mem (((1 : G) : G ⧸ U), ((D.rep : G) : G ⧸ U))⟩ :=
   ofCoeff_single D c
 
-/-- The inverse comparison sends `c` times the double coset of `g` to `c` times the indicator of
-the diagonal orbit of `(U, gU)`, for every representative `g`. -/
+/-- The inverse comparison sends {lean}`c` times the double coset of {lean}`g` to {lean}`c` times
+the indicator of the diagonal orbit of $`(U, gU)`, for every representative {lean}`g`. -/
 @[simp]
 theorem toHeckeRingAlgEquiv_symm_single_mk (g : G) (c : A) :
     (toHeckeRingAlgEquiv G U A).symm
@@ -297,8 +306,8 @@ theorem toHeckeRingAlgEquiv_symm_single_mk (g : G) (c : A) :
   rw [AlgEquiv.symm_apply_eq, map_smul, toHeckeRingAlgEquiv_indicator_orbit,
     HeckeCosetModule.smul_single_one]
 
-/-- The comparison commutes with change of coefficients along `f : A →+* B`: the coefficients
-of `PermutationHecke.map f h` are the images under `f` of those of `h`. -/
+/-- The comparison commutes with change of coefficients along {lean}`f : A →+* B`: the coefficients
+of {lean}`PermutationHecke.map f h` are the images under {lean}`f` of those of {lean}`h`. -/
 theorem toHeckeRingAlgEquiv_map {B : Type*} [CommRing B] (f : A →+* B)
     (h : HeckeAlgebraLevel G U A) (D : HeckeCoset (⊤ : Submonoid G) U U) :
     toHeckeRingAlgEquiv G U B (PermutationHecke.map f h) D = f (toHeckeRingAlgEquiv G U A h D) := by
@@ -309,9 +318,10 @@ section RightAction
 
 variable {V : Type*} [AddCommGroup V] [Module A V] (ρ : Representation A G V)
 
-/-- **The comparison is compatible with the action on invariants.** The element of
-`H(G, U; A)` corresponding to a double coset `D` acts on a `U`-invariant vector `v` by the Hecke
-sum of `D` applied to `q_v : δ_x ↦ ρ(x)⁻¹ v` and evaluated on `δ_1`. -/
+/-- *The comparison is compatible with the action on invariants.* The element of $`H(G, U; A)`
+corresponding to a double coset {lean}`D` acts on a {lean}`U`-invariant vector {lean}`v` by the
+Hecke sum of {lean}`D` applied to $`q_v : \delta_x \mapsto \rho(x)^{-1} v` and evaluated on
+$`\delta_1`. -/
 theorem coe_rightAction_toHeckeRingAlgEquiv_symm_single (D : HeckeCoset (⊤ : Submonoid G) U U)
     (v : Representation.invariants (ρ.comp U.subtype)) :
     (rightAction ρ (MulOpposite.op

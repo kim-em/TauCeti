@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RepresentationTheory.Quiver.SpecialBiserial.Branch.Continuation
 
+set_option doc.verso true
+
 /-!
 # Path bases for arrow ideals
 
@@ -18,10 +20,10 @@ completing its shortest term to a longest path. All longer terms vanish. This wo
 branch by branch even for nonmonomial relations, without a global bound on path lengths.
 
 The index of a basis vector records the tail after the initial arrow. Its length is
-one less than the length of the full path, so a longest tail of length `n` gives
-dimension `n + 1`.
+one less than the length of the full path, so a longest tail of length $`n` gives
+dimension $`n + 1`.
 
-See Wald and Waschbüsch, *Tame biserial algebras* (1985), §1, for the special biserial
+See Wald and Waschbüsch, _Tame biserial algebras_ (1985), §1, for the special biserial
 setting.
 -/
 
@@ -55,7 +57,7 @@ noncomputable def vector (p : ArrowTail I a) :
 theorem vector_val (p : ArrowTail I a) : p.vector.val = Ideal.Quotient.mk I p.fullPath := by rfl
 
 /-- Multiplication by a path class on the left multiplies the tail before reduction
-modulo `I`, with zero product for incompatible endpoints. -/
+modulo {lean}`I`, with zero product for incompatible endpoints. -/
 theorem mk_ofPath_mul_vector_val (x : Quiver.TotalPath Q) (q : ArrowTail I a) :
     Ideal.Quotient.mk I (ofPath x) * q.vector.val =
       Ideal.Quotient.mk I (ofPath x * ofPath ⟨j, q.val.1, q.val.2⟩ * ofArrow a) := by
@@ -122,7 +124,7 @@ section Length
 
 variable [Semiring k] {I : Ideal (pathAlgebra k Q)} {i j : Q} {a : i ⟶ j}
 
-/-- A longest surviving path on the branch of `a`, measured after the initial arrow. -/
+/-- A longest surviving path on the branch of {lean}`a`, measured after the initial arrow. -/
 abbrev IsLongest (p : ArrowTail I a) : Prop :=
   ∀ q : ArrowTail I a, q.val.2.length ≤ p.val.2.length
 
@@ -177,8 +179,8 @@ variable [Field k] {I : Ideal (pathAlgebra k Q)} [I.IsTwoSided]
   {i j : Q} {a : i ⟶ j} {p : ArrowTail I a}
 
 include hs in
-/-- With unique successors, every nonzero formal `k`-linear combination of branch vectors
-has a left multiple equal to the longest surviving path vector `p.vector`. -/
+/-- With unique successors, every nonzero formal {lean}`k`-linear combination of branch vectors
+has a left multiple equal to the longest surviving path vector {lean}`p.vector`. -/
 theorem IsLongest.exists_smul_linearCombination (hp : p.IsLongest)
     {l : ArrowTail I a →₀ k} (hn : l ≠ 0) :
     ∃ r : pathAlgebra k Q ⧸ I, r • Finsupp.linearCombination k vector l = p.vector := by
@@ -207,8 +209,9 @@ theorem IsLongest.exists_smul_linearCombination (hp : p.IsLongest)
     rw [smul_comm (Ideal.Quotient.mk I _), hp.smul_vector_eq_zero x t hl, smul_zero]
 
 include hs in
-/-- With unique successors and a longest surviving path on the branch of `a`, the surviving
-path classes starting with `a` are linearly independent over `k`, even for nonmonomial `I`. -/
+/-- With unique successors and a longest surviving path on the branch of {lean}`a`, the surviving
+path classes starting with {lean}`a` are linearly independent over {lean}`k`, even for nonmonomial
+{lean}`I`. -/
 theorem IsLongest.linearIndependent_vector (hp : p.IsLongest) :
     LinearIndependent k (vector (I := I) (a := a)) := by
   refine linearIndependent_iff.mpr fun l hl ↦ ?_

@@ -6,35 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient change for Hecke algebras of permutation modules
 
-Let `G` act on a set `S`, and let `f : A →+* B` be a homomorphism of commutative rings. Applying
-`f` to the values of a diagonally invariant function `h : S × S → A` whose support is a finite
-union of orbits gives such a function with values in `B`: this is the coefficient change
-`TauCeti.PermutationHecke.map f : Fun_G(S × S, A) → Fun_G(S × S, B)`. It is `f`-semilinear,
-functorial in `f`, multiplicative for the matrix product and unital, so it is a ring homomorphism
-`TauCeti.PermutationHecke.mapRingHom f` when `S` has finitely many orbits. It sends the indicator
-of an orbit to the indicator of the same orbit, and acts on columns by `Finsupp.mapRange`.
-The semilinear coefficient map and its functoriality already work over arbitrary semirings.
+Let $`G` act on a set $`S`, and let $`f` (a ring homomorphism from $`A` to $`B`) be a homomorphism
+of commutative rings. Applying $`f` to the values of a diagonally invariant function
+$`h : S \times S \to A` whose support is a finite union of orbits gives such a function with values
+in $`B`: this is the coefficient change {forward}`TauCeti.PermutationHecke.map` $`f`, a map
+$`\operatorname{Fun}_G(S \times S, A) \to \operatorname{Fun}_G(S \times S, B)`. It is
+$`f`-semilinear, functorial in $`f`, multiplicative for the matrix product and unital, so it is a
+ring homomorphism {forward}`TauCeti.PermutationHecke.mapRingHom` $`f` when $`S` has finitely many
+orbits. It sends the indicator of an orbit to the indicator of the same orbit, and acts on columns
+by {name}`Finsupp.mapRange`. The semilinear coefficient map and its functoriality already work
+over arbitrary semirings.
 
 ## Main definitions
 
-* `TauCeti.PermutationHecke.map f`: the coefficient change `Fun_G(S × S, A) → Fun_G(S × S, B)`.
-* `TauCeti.PermutationHecke.mapRingHom f`: the coefficient change as a ring homomorphism.
+* {forward}`TauCeti.PermutationHecke.map` $`f`: the coefficient change
+  $`\operatorname{Fun}_G(S \times S, A) \to \operatorname{Fun}_G(S \times S, B)`.
+* {forward}`TauCeti.PermutationHecke.mapRingHom` $`f`: the coefficient change as a ring
+  homomorphism.
 
 ## Main results
 
-* `TauCeti.PermutationHecke.map_mul`, `TauCeti.PermutationHecke.map_one`: the coefficient change
-  is multiplicative and unital.
-* `TauCeti.PermutationHecke.map_indicator_orbit`: the coefficient change of an orbit indicator is
-  the orbit indicator.
-* `TauCeti.PermutationHecke.column_map`: columns change by `Finsupp.mapRange f`.
+* {forward}`TauCeti.PermutationHecke.map_mul`, {forward}`TauCeti.PermutationHecke.map_one`: the
+  coefficient change is multiplicative and unital.
+* {forward}`TauCeti.PermutationHecke.map_indicator_orbit`: the coefficient change of an orbit
+  indicator is the orbit indicator.
+* {forward}`TauCeti.PermutationHecke.column_map`: columns change by {name}`Finsupp.mapRange` applied
+  to $`f`.
 
 ## References
 
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10).
 -/
 
@@ -50,8 +58,10 @@ namespace PermutationHecke
 variable {G S : Type*} [Group G] [MulAction G S] {A B : Type*} [Semiring A] [Semiring B]
   (f : A →+* B)
 
-/-- **Coefficient change** `Fun_G(S × S, A) → Fun_G(S × S, B)` along `f : A →+* B`: apply `f` to
-the values. The support can only shrink, so it is still a finite union of orbits. -/
+/-- *Coefficient change*
+$`\operatorname{Fun}_G(S \times S, A) \to \operatorname{Fun}_G(S \times S, B)` along
+{lean}`f : A →+* B`: apply {lean}`f` to the values. The support can only shrink, so it is still a
+finite union of orbits. -/
 def map : permutationHeckeModule G S A →ₛₗ[f] permutationHeckeModule G S B where
   toFun h := ⟨f ∘ (h : S × S → A),
     mem_iff.2 ⟨fun g p ↦ congrArg f ((mem_iff.1 h.property).1 g p),
@@ -80,7 +90,8 @@ theorem map_indicator_orbit (p : S × S) :
 theorem map_id (h : permutationHeckeModule G S A) : map (RingHom.id A) h = h :=
   (rfl)
 
-/-- Coefficient changes compose: changing along `f` and then `g` is changing along `g.comp f`. -/
+/-- Coefficient changes compose: changing along {lean}`f` and then {lean}`g` is changing along
+{lean}`g.comp f`. -/
 @[simp]
 theorem map_map {C : Type*} [Semiring C] (g : B →+* C) (h : permutationHeckeModule G S A) :
     map g (map f h) = map (g.comp f) h :=
@@ -113,8 +124,9 @@ theorem map_one : map f (1 : permutationHeckeModule G S A) = 1 := by
   refine Subtype.ext (funext fun ⟨x, y⟩ ↦ ?_)
   simp [one_apply, Finsupp.single_apply, apply_ite f]
 
-/-- The coefficient change `Fun_G(S × S, A) → Fun_G(S × S, B)` along `f : A →+* B`, as a ring
-homomorphism. -/
+/-- The coefficient change
+$`\operatorname{Fun}_G(S \times S, A) \to \operatorname{Fun}_G(S \times S, B)` along
+{lean}`f : A →+* B`, as a ring homomorphism. -/
 def mapRingHom : permutationHeckeModule G S A →+* permutationHeckeModule G S B where
   toFun := map f
   map_one' := map_one f
@@ -122,7 +134,8 @@ def mapRingHom : permutationHeckeModule G S A →+* permutationHeckeModule G S B
   map_zero' := (map f).map_zero
   map_add' := (map f).map_add
 
-/-- `mapRingHom f` is `map f`. -/
+/-- {name (full := TauCeti.PermutationHecke.mapRingHom)}`mapRingHom` $`f` is
+{name (full := TauCeti.PermutationHecke.map)}`map` $`f`. -/
 @[simp]
 theorem mapRingHom_apply (h : permutationHeckeModule G S A) : mapRingHom f h = map f h :=
   (rfl)

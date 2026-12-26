@@ -16,98 +16,124 @@ public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.Subrepresentation
 import Mathlib.NumberTheory.Padics.ProperSpace
 import TauCeti.NumberTheory.Padics.PadicNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kirillov function spaces of the mirabolic group
 
-Let `P = P(ℚ_p)` be the mirabolic group of matrices `(a b; 0 1)`, realised as the affine group
-`TauCeti.AffineGroup ℚ_[p]`, and let `Γ = ℤ_pˣ`. Let `X` be an `L`-module with an `L`-linear action
-`σ` of `Γ`. A function `φ : ℚ_pˣ → X` is `Γ`-equivariant when `φ (a x) = σ_a (φ x)` for `a ∈ ℤ_pˣ`.
-Following Dospinescu and Le Bras, put
+Let $`P = P(\mathbb{Q}_p)` be the mirabolic group of matrices
+$`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}`, realised as the affine group
+{name}`TauCeti.AffineGroup` of $`\mathbb{Q}_p` ({name}`Padic` at $`p` in Lean), and let
+$`\Gamma = \mathbb{Z}_p^x`. Let $`X` be an $`L`-module with an $`L`-linear action $`\sigma` of
+$`\Gamma`. A function $`\varphi : \mathbb{Q}_p^x \to X` is $`\Gamma`-equivariant when
+$`\varphi(a x) = \sigma_a(\varphi(x))` for $`a \in \mathbb{Z}_p^x`. Following Dospinescu and Le
+Bras, put
 
-* `LP(ℚ_pˣ, X)^Γ` (`Representation.kirillovFunctions σ`): the `Γ`-equivariant functions whose
-  support has compact closure in `ℚ_p`, so that `0` may be a limit point of the support;
-* `LP_c(ℚ_pˣ, X)^Γ` (`Representation.compactKirillovFunctions σ`): those with compact support in
-  `ℚ_pˣ`.
+* $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` ({forward}`Representation.kirillovFunctions`
+  applied to σ): the $`\Gamma`-equivariant functions whose support has compact closure in
+  $`\mathbb{Q}_p`, so that $`0` may be a limit point of the support;
+* $`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}`
+  ({forward}`Representation.compactKirillovFunctions` applied to σ): those with compact support in
+  $`\mathbb{Q}_p^x`.
 
-Since `ℚ_pˣ = ⋃_j p^j ℤ_pˣ`, a `Γ`-equivariant function is determined by its values at the powers
-`p^j`, and every family of values occurs (`Representation.kirillovExtension`). The first condition
-says that these values vanish for `j ≪ 0`, the second that only finitely many are nonzero, so that
-evaluation identifies `LP_c(ℚ_pˣ, X)^Γ` with `⊕_{j ∈ ℤ} X`.
+Since $`\mathbb{Q}_p^x = \bigcup_j p^j \mathbb{Z}_p^x`, a $`\Gamma`-equivariant function is
+determined by its values at the powers $`p^j`, and every family of values occurs
+({forward}`Representation.kirillovExtension`). The first condition says that these values vanish for
+$`j \ll 0`, the second that only finitely many are nonzero, so that evaluation identifies
+$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` with $`\bigoplus_{j \in \mathbb{Z}} X`.
 
-The group `P` acts on functions through an action `τ` of the additive group of `ℚ_p` on `X`, by
-`((a b; 0 1) φ)(x) = τ(b x) (φ (a x))` (`Representation.kirillovAction τ`). When `τ` is
-compatible with `σ`, in the sense that `σ_a τ(y) = τ(a y) σ_a`, both function spaces are
-`P`-stable. In the Kirillov model of a representation of `GL₂(ℚ_p)`, `X` is a module over
-`L_∞[[t]]` with a semilinear action of `Γ` on which `t` is locally nilpotent, and
-`τ(y) = ε(y) e^{t y}` for the additive character `ε` of `ℚ_p` attached to a compatible system of
-`p`-power roots of unity; the exponential is a finite sum at each vector
-(`AddChar.kirillovTwist`).
+The group $`P` acts on functions through an action $`\tau` of the additive group of $`\mathbb{Q}_p`
+on $`X`, by
+$`\left(\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \varphi\right)(x) = \tau(b x)(\varphi(a x))`
+({forward}`Representation.kirillovAction` applied to τ). When $`\tau` is compatible with $`\sigma`,
+in the sense that $`\sigma_a \tau(y) = \tau(a y) \sigma_a`, both function spaces are $`P`-stable. In
+the Kirillov model of a representation of $`\operatorname{GL}_2(\mathbb{Q}_p)`, $`X` is a module
+over $`L_{\infty}[[t]]` with a semilinear action of $`\Gamma` on which $`t` is locally nilpotent,
+and $`\tau(y) = \varepsilon(y) e^{t y}` for the additive character $`\varepsilon` of $`\mathbb{Q}_p`
+attached to a compatible system of $`p`-power roots of unity; the exponential is a finite sum at
+each vector ({forward}`AddChar.kirillovTwist`).
 
-Under this action `u(b) = (1 b; 0 1)` multiplies the value at `x` by `ε(b x) e^{t b x}`. The
-character `ε` is trivial on `ℤ_p`, and `ε(p⁻¹) - 1` is a unit of `L_∞[[t]]`, since `ε(p⁻¹)` is a
-primitive `p`-th root of unity. Hence a function fixed by every `u(b)` is zero, and a function is
-fixed by the open subgroup `u(p^N ℤ_p)` exactly when `t` kills its values and it vanishes outside
-the ball of radius `p^N`. On a function with values killed by `t`, `u(b)` multiplies the value at
-`x` by `ε(b x)` alone, as in the smooth Kirillov model.
+Under this action $`u(b) = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}` multiplies the value at
+$`x` by $`\varepsilon(b x) e^{t b x}`. The character $`\varepsilon` is trivial on $`\mathbb{Z}_p`,
+and $`\varepsilon(p^{-1}) - 1` is a unit of $`L_{\infty}[[t]]`, since $`\varepsilon(p^{-1})` is a
+primitive $`p`-th root of unity. Hence a function fixed by every $`u(b)` is zero, and a function is
+fixed by the open subgroup $`u(p^N \mathbb{Z}_p)` exactly when $`t` kills its values and it vanishes
+outside the ball of radius $`p^N`. On a function with values killed by $`t`, $`u(b)` multiplies the
+value at $`x` by $`\varepsilon(b x)` alone, as in the smooth Kirillov model.
 
 ## Main definitions
 
-* `Representation.kirillovFunctions σ` and `Representation.compactKirillovFunctions σ`: the spaces
-  `LP(ℚ_pˣ, X)^Γ ⊇ LP_c(ℚ_pˣ, X)^Γ`.
-* `Representation.kirillovExtension σ f`: the `Γ`-equivariant function with value `f j` at `p^j`.
-* `Representation.compactKirillovFunctionsEquiv σ`: evaluation at the powers of `p`,
-  `LP_c(ℚ_pˣ, X)^Γ ≃ ⊕_{j ∈ ℤ} X`.
-* `Representation.kirillovAction τ`: the action `φ ↦ (x ↦ τ(b x) (φ (a x)))` of `P` on all
-  functions `ℚ_pˣ → X`, defined for the affine group of any commutative ring.
-* `Representation.kirillovSubrep` and `Representation.compactKirillovSubrep`: the two function
-  spaces as subrepresentations of `kirillovAction τ`.
-* `Representation.kirillovMap` and `Representation.compactKirillovMap`: the `P`-equivariant maps
-  induced by a map of coefficients commuting with `σ` and `τ`.
-* `AddChar.kirillovTwist ε t ht`: the action `y ↦ ε(y) e^{t y}` of `ℚ_p` (or of any commutative
-  semiring `F` with an additive character `ε`) on a module over `K` on which `t ∈ K` is locally
-  nilpotent.
+* {forward}`Representation.kirillovFunctions` applied to σ and
+  {forward}`Representation.compactKirillovFunctions` applied to σ: the spaces
+  $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma} \supseteq \operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}`.
+* {forward}`Representation.kirillovExtension` applied to σ and f: the $`\Gamma`-equivariant function
+  with value $`f(j)` at $`p^j`.
+* {forward}`Representation.compactKirillovFunctionsEquiv` applied to σ: evaluation at the powers of
+  $`p`, $`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma} \simeq \bigoplus_{j \in \mathbb{Z}} X`.
+* {forward}`Representation.kirillovAction` applied to τ: the action
+  $`\varphi \mapsto (x \mapsto \tau(b x)(\varphi(a x)))` of $`P` on all functions
+  $`\mathbb{Q}_p^x \to X`, defined for the affine group of any commutative ring.
+* {forward}`Representation.kirillovSubrep` and {forward}`Representation.compactKirillovSubrep`: the
+  two function spaces as subrepresentations of {forward}`Representation.kirillovAction` applied to
+  τ.
+* {forward}`Representation.kirillovMap` and {forward}`Representation.compactKirillovMap`: the
+  $`P`-equivariant maps induced by a map of coefficients commuting with $`\sigma` and $`\tau`.
+* {forward}`AddChar.kirillovTwist` applied to $`\varepsilon`, $`t` and a nilpotence hypothesis:
+  the action $`y \mapsto \varepsilon(y) e^{t y}` of $`\mathbb{Q}_p` (or of any commutative
+  semiring $`F` with an additive character $`\varepsilon`) on a module over $`K` on which
+  $`t \in K` is locally nilpotent.
 
 ## Main results
 
-* `Representation.kirillovExtension_eq`: a `Γ`-equivariant function is the equivariant extension
-  of its values at the powers of `p`; hence `Representation.ext_of_mem_kirillovFunctions`.
-* `Representation.support_kirillovExtension`: the support of an equivariant extension is the union
-  of the shells `p^j ℤ_pˣ` with `f j ≠ 0`.
-* `Representation.mem_kirillovFunctions_iff_bddBelow` and
-  `Representation.mem_compactKirillovFunctions_iff_finite`: the support conditions in terms of the
-  values `φ (p^j)`.
-* `Representation.compactKirillovFunctions_lt_kirillovFunctions`: `LP_c ⊊ LP` when `X ≠ 0`.
-* `Representation.compactKirillovSubrep_le_kirillovSubrep`: `LP_c ⊆ LP` is an inclusion of
-  `P`-representations.
-* `AddChar.kirillovTwist_apply_eq_sum`: `ε(y) e^{t y}` is the truncated exponential series at a
-  vector killed by `t^k`.
-* `AddChar.apply_kirillovTwist_apply`: `ε(y) e^{t y}` is compatible with a `Γ`-action that
-  multiplies `t` and the argument of `ε` by the cyclotomic character, so it defines the action of
-  `P` on `LP` and `LP_c`; `AddChar.map_kirillovTwist_apply`: it commutes with linear maps over
-  `K`.
-* `AddChar.kirillovTwist_apply_eq_self_iff_smul_eq_zero`: if `ε(y) = 1` and `y` is a unit,
-  `ε(y) e^{t y}` fixes exactly the vectors killed by `t`;
-  `AddChar.eq_zero_of_kirillovTwist_apply_eq_self`: if `ε(y) - 1` is a unit, it fixes only `0`.
-* `AddChar.eq_zero_of_sum_kirillovTwist_pow_apply_eq_zero`: if `∑ᵢ ε(yᵢ)` is a unit, every power
-  of `∑ᵢ ε(yᵢ) e^{t yᵢ}` is injective; `AddChar.sum_kirillovTwist_pow_apply_eq_zero`: if
-  `∑ᵢ ε(yᵢ) = 0`, then `(∑ᵢ ε(yᵢ) e^{t yᵢ})^k` kills the vectors killed by `t^k`.
-* `Representation.sum_kirillovAction_inl_pow_apply`: a polynomial `(∑ᵢ u(bᵢ))^k` in the unipotent
-  elements acts on the value at `x` by `(∑ᵢ τ(bᵢ x))^k`;
-  `Representation.kirillovAction_padicPhi_zpow_apply`: `diag(p^m, 1)` acts by `x ↦ φ (p^m x)`.
-* `Representation.eq_zero_of_forall_kirillovAction_inl_eq_self`: no nonzero function is fixed by
-  the whole unipotent subgroup `u(ℚ_p)`, once some `τ(y)` fixes no nonzero vector.
-* `Representation.forall_kirillovAction_inl_eq_self_iff`: for `ε` trivial on `ℤ_p` with
-  `ε(p⁻¹) - 1` a unit, the functions fixed by `u(p^N ℤ_p)` are those with values killed by `t`
-  that vanish for `‖x‖ > p^N`; hence (`Representation.exists_forall_kirillovAction_inl_eq_self_iff`)
-  a function with bounded support, such as one in `LP(ℚ_pˣ, X)^Γ`, is fixed by an open subgroup
-  of `u(ℚ_p)` exactly when `t` kills its values.
+* {forward}`Representation.kirillovExtension_eq`: a $`\Gamma`-equivariant function is the
+  equivariant extension of its values at the powers of $`p`; hence
+  {forward}`Representation.ext_of_mem_kirillovFunctions`.
+* {forward}`Representation.support_kirillovExtension`: the support of an equivariant extension is
+  the union of the shells $`p^j \mathbb{Z}_p^x` with $`f j \ne 0`.
+* {forward}`Representation.mem_kirillovFunctions_iff_bddBelow` and
+  {forward}`Representation.mem_compactKirillovFunctions_iff_finite`: the support conditions in terms
+  of the values $`\varphi (p^j)`.
+* {forward}`Representation.compactKirillovFunctions_lt_kirillovFunctions`:
+  $`\operatorname{LP}_c \subsetneq \operatorname{LP}` when $`X \ne 0`.
+* {forward}`Representation.compactKirillovSubrep_le_kirillovSubrep`:
+  $`\operatorname{LP}_c \subseteq \operatorname{LP}` is an inclusion of $`P`-representations.
+* {forward}`AddChar.kirillovTwist_apply_eq_sum`: $`\varepsilon(y) e^{t y}` is the truncated
+  exponential series at a vector killed by $`t^k`.
+* {forward}`AddChar.apply_kirillovTwist_apply`: $`\varepsilon(y) e^{t y}` is compatible with a
+  $`\Gamma`-action that multiplies $`t` and the argument of $`\varepsilon` by the cyclotomic
+  character, so it defines the action of $`P` on $`\operatorname{LP}` and $`\operatorname{LP}_c`;
+  {forward}`AddChar.map_kirillovTwist_apply`: it commutes with linear maps over $`K`.
+* {forward}`AddChar.kirillovTwist_apply_eq_self_iff_smul_eq_zero`: if $`\varepsilon(y) = 1` and $`y`
+  is a unit, $`\varepsilon(y) e^{t y}` fixes exactly the vectors killed by $`t`;
+  {forward}`AddChar.eq_zero_of_kirillovTwist_apply_eq_self`: if $`\varepsilon(y) - 1` is a unit, it
+  fixes only $`0`.
+* {forward}`AddChar.eq_zero_of_sum_kirillovTwist_pow_apply_eq_zero`: if $`\sum_i \varepsilon(y_i)`
+  is a unit, every power of $`\sum_i \varepsilon(y_i) e^{t y_i}` is injective;
+  {forward}`AddChar.sum_kirillovTwist_pow_apply_eq_zero`: if $`\sum_i \varepsilon(y_i) = 0`, then
+  $`\left(\sum_i \varepsilon(y_i) e^{t y_i}\right)^k` kills the vectors killed by $`t^k`.
+* {forward}`Representation.sum_kirillovAction_inl_pow_apply`: a polynomial
+  $`\left(\sum_i u(b_i)\right)^k` in the unipotent elements acts on the value at $`x` by
+  $`\left(\sum_i \tau(b_i x)\right)^k`;
+  {forward}`Representation.kirillovAction_padicPhi_zpow_apply`: $`\operatorname{diag}(p^m, 1)` acts
+  by $`x \mapsto \varphi(p^m x)`.
+* {forward}`Representation.eq_zero_of_forall_kirillovAction_inl_eq_self`: no nonzero function is
+  fixed by the whole unipotent subgroup $`u(\mathbb{Q}_p)`, once some $`\tau(y)` fixes no nonzero
+  vector.
+* {forward}`Representation.forall_kirillovAction_inl_eq_self_iff`: for $`\varepsilon` trivial on
+  $`\mathbb{Z}_p` with $`\varepsilon(p^{-1}) - 1` a unit, the functions fixed by
+  $`u(p^N \mathbb{Z}_p)` are those with values killed by $`t` that vanish for $`\|x\| > p^N`; hence
+  ({forward}`Representation.exists_forall_kirillovAction_inl_eq_self_iff`) a function with bounded
+  support, such as one in $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`, is fixed by an open
+  subgroup of $`u(\mathbb{Q}_p)` exactly when $`t` kills its values.
 
 ## References
 
 * G. Dospinescu, A.-C. Le Bras, *Revêtements du demi-plan de Drinfeld et correspondance de
   Langlands p-adique*, Ann. of Math. 186 (2017), §7.3.
-* P. Colmez, *Représentations de `GL₂(ℚ_p)` et `(φ, Γ)`-modules*, Astérisque 330 (2010), §VI.
+* P. Colmez, _Représentations de $`\operatorname{GL}_2(\mathbb{Q}_p)` et
+  $`(\varphi, \Gamma)`-modules_, Astérisque 330 (2010), §VI.
 -/
 
 public noncomputable section
@@ -118,14 +144,16 @@ namespace Representation
 
 variable {p : ℕ} [Fact p.Prime] {L X : Type*} [CommSemiring L] [AddCommMonoid X] [Module L X]
 
-/-! ### `Γ`-equivariant functions on `ℚ_pˣ` -/
+/-! # $`\Gamma`-equivariant functions on $`\mathbb{Q}_p^x` -/
 
 section Functions
 
 variable (σ : Representation L ℤ_[p]ˣ X)
 
-/-- **The space `LP(ℚ_pˣ, X)^Γ`.** The functions `φ : ℚ_pˣ → X` with `φ (a x) = σ_a (φ x)` for
-`a ∈ ℤ_pˣ` whose support has compact closure in `ℚ_p`; `0` may be a limit point of the support. -/
+/-- *The space $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`.* The functions
+$`\varphi : \mathbb{Q}_p^x \to X` with $`\varphi(a x) = \sigma_a(\varphi(x))` for
+$`a \in \mathbb{Z}_p^x` whose support has compact closure in $`\mathbb{Q}_p`; $`0` may be a limit
+point of the support. -/
 def kirillovFunctions : Submodule L (ℚ_[p]ˣ → X) where
   carrier := {φ | (∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) ∧
     IsCompact (closure (((↑) : ℚ_[p]ˣ → ℚ_[p]) '' support φ))}
@@ -137,8 +165,9 @@ def kirillovFunctions : Submodule L (ℚ_[p]ˣ → X) where
     hφ.2.closure_of_subset <| (Set.image_mono (support_const_smul_subset c φ)).trans
       subset_closure⟩
 
-/-- **The space `LP_c(ℚ_pˣ, X)^Γ`.** The functions `φ : ℚ_pˣ → X` with `φ (a x) = σ_a (φ x)` for
-`a ∈ ℤ_pˣ` with compact support in `ℚ_pˣ`. -/
+/-- *The space $`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}`.* The functions
+$`\varphi : \mathbb{Q}_p^x \to X` with $`\varphi(a x) = \sigma_a(\varphi(x))` for
+$`a \in \mathbb{Z}_p^x` with compact support in $`\mathbb{Q}_p^x`. -/
 def compactKirillovFunctions : Submodule L (ℚ_[p]ˣ → X) where
   carrier := {φ | (∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) ∧
     HasCompactSupport φ}
@@ -148,15 +177,16 @@ def compactKirillovFunctions : Submodule L (ℚ_[p]ˣ → X) where
 
 variable {σ}
 
-/-- Membership in `LP(ℚ_pˣ, X)^Γ`: `Γ`-equivariance and compact closure of the support in
-`ℚ_p`. -/
+/-- Membership in $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`: $`\Gamma`-equivariance and
+compact closure of the support in $`\mathbb{Q}_p`. -/
 theorem mem_kirillovFunctions_iff {φ : ℚ_[p]ˣ → X} :
     φ ∈ σ.kirillovFunctions ↔
       (∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) ∧
         IsCompact (closure (((↑) : ℚ_[p]ˣ → ℚ_[p]) '' support φ)) :=
   Iff.rfl
 
-/-- Membership in `LP_c(ℚ_pˣ, X)^Γ`: `Γ`-equivariance and compact support in `ℚ_pˣ`. -/
+/-- Membership in $`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}`: $`\Gamma`-equivariance and
+compact support in $`\mathbb{Q}_p^x`. -/
 theorem mem_compactKirillovFunctions_iff {φ : ℚ_[p]ˣ → X} :
     φ ∈ σ.compactKirillovFunctions ↔
       (∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) ∧
@@ -164,8 +194,9 @@ theorem mem_compactKirillovFunctions_iff {φ : ℚ_[p]ˣ → X} :
   Iff.rfl
 
 variable (σ) in
-/-- **The equivariant extension of shell values.** The `Γ`-equivariant function on `ℚ_pˣ` with value
-`f j` at `p^j`: it sends `x = p^{v(x)} u`, `u ∈ ℤ_pˣ`, to `σ_u (f (v(x)))`. -/
+/-- *The equivariant extension of shell values.* The $`\Gamma`-equivariant function on
+$`\mathbb{Q}_p^x` with value $`f(j)` at $`p^j`: it sends $`x = p^{v(x)} u`, $`u \in \mathbb{Z}_p^x`,
+to $`\sigma_u (f (v(x)))`. -/
 def kirillovExtension (f : ℤ → X) (x : ℚ_[p]ˣ) : X :=
   σ (padicUnitPart p x) (f (x : ℚ_[p]).valuation)
 
@@ -173,28 +204,29 @@ theorem kirillovExtension_apply (f : ℤ → X) (x : ℚ_[p]ˣ) :
     σ.kirillovExtension f x = σ (padicUnitPart p x) (f (x : ℚ_[p]).valuation) :=
   (rfl)
 
-/-- The equivariant extension of `f` takes the value `f j` at `p^j`. -/
+/-- The equivariant extension of {lean}`f` takes the value {lean}`f j` at $`p^j`. -/
 @[simp]
 theorem kirillovExtension_padicPrimeUnit_zpow (f : ℤ → X) (j : ℤ) :
     σ.kirillovExtension f (padicPrimeUnit p ^ j) = f j := by
   simp [kirillovExtension_apply]
 
-/-- The equivariant extension is `Γ`-equivariant. -/
+/-- The equivariant extension is $`\Gamma`-equivariant. -/
 @[simp]
 theorem kirillovExtension_padicIntUnitsInclusion_mul (f : ℤ → X) (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ) :
     σ.kirillovExtension f (padicIntUnitsInclusion p a * x) = σ a (σ.kirillovExtension f x) := by
   rw [kirillovExtension_apply, kirillovExtension_apply, valuation_coe_padicIntUnitsInclusion_mul,
     map_mul, padicUnitPart_padicIntUnitsInclusion, map_mul, _root_.mul_apply_eq_comp]
 
-/-- **A `Γ`-equivariant function is determined by its values at the powers of `p`.** It is the
-equivariant extension of the family `φ (p^j)`. -/
+/-- *A $`\Gamma`-equivariant function is determined by its values at the powers of {lean}`p`.* It is
+the equivariant extension of the family $`\varphi (p^j)`. -/
 theorem kirillovExtension_eq {φ : ℚ_[p]ˣ → X}
     (hφ : ∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) :
     σ.kirillovExtension (fun j ↦ φ (padicPrimeUnit p ^ j)) = φ := funext fun x ↦ by
   have := hφ (padicUnitPart p x) (padicPrimeUnit p ^ (x : ℚ_[p]).valuation)
   rwa [mul_comm, padicPrimeUnit_zpow_mul_padicIntUnitsInclusion_padicUnitPart, eq_comm] at this
 
-/-- Two functions in `LP(ℚ_pˣ, X)^Γ` with the same values at the powers of `p` are equal. -/
+/-- Two functions in $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` with the same values at the
+powers of {lean}`p` are equal. -/
 theorem ext_of_mem_kirillovFunctions {φ ψ : ℚ_[p]ˣ → X} (hφ : φ ∈ σ.kirillovFunctions)
     (hψ : ψ ∈ σ.kirillovFunctions)
     (h : ∀ j : ℤ, φ (padicPrimeUnit p ^ j) = ψ (padicPrimeUnit p ^ j)) :
@@ -202,8 +234,8 @@ theorem ext_of_mem_kirillovFunctions {φ ψ : ℚ_[p]ˣ → X} (hφ : φ ∈ σ.
   rw [← kirillovExtension_eq (mem_kirillovFunctions_iff.1 hφ).1,
     ← kirillovExtension_eq (mem_kirillovFunctions_iff.1 hψ).1, funext h]
 
-/-- The support of the equivariant extension of `f` consists of the shells `p^j ℤ_pˣ` with
-`f j ≠ 0`. -/
+/-- The support of the equivariant extension of {lean}`f` consists of the shells
+$`p^j \mathbb{Z}_p^x` with $`f j \ne 0`. -/
 theorem support_kirillovExtension (f : ℤ → X) :
     support (σ.kirillovExtension f) = (fun x : ℚ_[p]ˣ ↦ (x : ℚ_[p]).valuation) ⁻¹' support f := by
   ext x
@@ -211,7 +243,8 @@ theorem support_kirillovExtension (f : ℤ → X) :
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, map_zero]⟩
   rw [← inv_self_apply σ (padicUnitPart p x) (f _), h, map_zero]
 
-/-- The equivariant extension of `f` lies in `LP(ℚ_pˣ, X)^Γ` exactly when `f j = 0` for `j ≪ 0`. -/
+/-- The equivariant extension of {lean}`f` lies in $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`
+exactly when $`f(j) = 0` for $`j \ll 0`. -/
 theorem kirillovExtension_mem_kirillovFunctions_iff (f : ℤ → X) :
     σ.kirillovExtension f ∈ σ.kirillovFunctions ↔ BddBelow (support f) := by
   have hp : (1 : ℝ) < p := Nat.one_lt_cast.2 (Fact.out : p.Prime).one_lt
@@ -235,8 +268,8 @@ theorem kirillovExtension_mem_kirillovFunctions_iff (f : ℤ → X) :
     rw [mem_closedBall_zero_iff, Padic.norm_eq_zpow_neg_valuation x.ne_zero]
     exact zpow_le_zpow_right₀ hp.le (neg_le_neg (hN ((support_kirillovExtension f).subset hx)))
 
-/-- The equivariant extension of `f` lies in `LP_c(ℚ_pˣ, X)^Γ` exactly when `f` has finite
-support. -/
+/-- The equivariant extension of {lean}`f` lies in
+$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` exactly when {lean}`f` has finite support. -/
 theorem kirillovExtension_mem_compactKirillovFunctions_iff (f : ℤ → X) :
     σ.kirillovExtension f ∈ σ.compactKirillovFunctions ↔ (support f).Finite := by
   refine ⟨fun h ↦ ?_, fun h ↦
@@ -255,8 +288,9 @@ theorem kirillovExtension_mem_compactKirillovFunctions_iff (f : ℤ → X) :
     exact hx (Set.mem_biUnion ((support_kirillovExtension f).subset hx')
       ⟨padicUnitPart p x, padicPrimeUnit_zpow_mul_padicIntUnitsInclusion_padicUnitPart x⟩)
 
-/-- **The support condition of `LP(ℚ_pˣ, X)^Γ`.** A `Γ`-equivariant function lies in
-`LP(ℚ_pˣ, X)^Γ` exactly when its values at `p^j` vanish for `j ≪ 0`. -/
+/-- *The support condition of $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`.* A
+$`\Gamma`-equivariant function lies in $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` exactly when
+its values at $`p^j` vanish for $`j \ll 0`. -/
 theorem mem_kirillovFunctions_iff_bddBelow {φ : ℚ_[p]ˣ → X} :
     φ ∈ σ.kirillovFunctions ↔
       (∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) ∧
@@ -267,8 +301,9 @@ theorem mem_kirillovFunctions_iff_bddBelow {φ : ℚ_[p]ˣ → X} :
     exact h
   · rwa [← kirillovExtension_mem_kirillovFunctions_iff (σ := σ), kirillovExtension_eq hφ] at h
 
-/-- **The support condition of `LP_c(ℚ_pˣ, X)^Γ`.** A `Γ`-equivariant function lies in
-`LP_c(ℚ_pˣ, X)^Γ` exactly when only finitely many of its values at the powers of `p` are nonzero. -/
+/-- *The support condition of $`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}`.* A
+$`\Gamma`-equivariant function lies in $`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` exactly
+when only finitely many of its values at the powers of {lean}`p` are nonzero. -/
 theorem mem_compactKirillovFunctions_iff_finite {φ : ℚ_[p]ˣ → X} :
     φ ∈ σ.compactKirillovFunctions ↔
       (∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x)) ∧
@@ -282,15 +317,18 @@ theorem mem_compactKirillovFunctions_iff_finite {φ : ℚ_[p]ˣ → X} :
 
 variable (σ)
 
-/-- `LP_c(ℚ_pˣ, X)^Γ ⊆ LP(ℚ_pˣ, X)^Γ`. -/
+/-- $`\mathrm{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma} \subseteq \mathrm{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`.
+-/
 theorem compactKirillovFunctions_le_kirillovFunctions :
     σ.compactKirillovFunctions ≤ σ.kirillovFunctions := fun _ h ↦
   have h := mem_compactKirillovFunctions_iff_finite.1 h
   mem_kirillovFunctions_iff_bddBelow.2 ⟨h.1, h.2.bddBelow⟩
 
-/-- **`LP_c(ℚ_pˣ, X)^Γ ⊊ LP(ℚ_pˣ, X)^Γ` as soon as `X ≠ 0`.** For `v ≠ 0`, the equivariant
-extension of the family equal to `v` at every `j ≥ 0` and to `0` at every `j < 0` has support with
-closure `ℤ_p ∖ {0} ∪ {0}`, compact in `ℚ_p` but not in `ℚ_pˣ`. -/
+/-- *$`\mathrm{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma} \subsetneq \mathrm{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`
+as soon as $`X \ne 0`.* For $`v \ne 0`, the equivariant extension of the family equal to $`v` at
+every $`j \ge 0` and to $`0` at every $`j < 0` has support with closure
+$`\mathbb{Z}_p \setminus \{0\} \cup \{0\}`, compact in $`\mathbb{Q}_p` but not in $`\mathbb{Q}_p^x`.
+-/
 theorem compactKirillovFunctions_lt_kirillovFunctions [Nontrivial X] :
     σ.compactKirillovFunctions < σ.kirillovFunctions := by
   obtain ⟨v, hv⟩ := exists_ne (0 : X)
@@ -302,9 +340,10 @@ theorem compactKirillovFunctions_lt_kirillovFunctions [Nontrivial X] :
   rw [← h, kirillovExtension_mem_compactKirillovFunctions_iff, hsupp] at hmem
   exact Set.Ici_infinite 0 hmem
 
-/-- **`LP_c(ℚ_pˣ, X)^Γ ≅ ⊕_{j ∈ ℤ} X`.** Evaluation at the powers `p^j` identifies the compactly
-supported Kirillov functions with the finitely supported families indexed by `ℤ`; the inverse is
-the equivariant extension (`Representation.coe_compactKirillovFunctionsEquiv_symm_apply`). -/
+/-- *$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma} \simeq_L \bigoplus_{j \in \mathbb{Z}} X`.*
+Evaluation at the powers $`p^j` identifies the compactly supported Kirillov functions with the
+finitely supported families indexed by $`\mathbb{Z}`; the inverse is the equivariant extension
+({forward}`Representation.coe_compactKirillovFunctionsEquiv_symm_apply`). -/
 def compactKirillovFunctionsEquiv : σ.compactKirillovFunctions ≃ₗ[L] (ℤ →₀ X) where
   toFun φ := Finsupp.ofSupportFinite (fun j ↦ (φ : ℚ_[p]ˣ → X) (padicPrimeUnit p ^ j))
     (mem_compactKirillovFunctions_iff_finite.1 φ.property).2
@@ -324,13 +363,14 @@ def compactKirillovFunctionsEquiv : σ.compactKirillovFunctions ≃ₗ[L] (ℤ �
     ext j
     simp [Finsupp.ofSupportFinite_coe]
 
-/-- The coordinates of `φ ∈ LP_c(ℚ_pˣ, X)^Γ` are its values at the powers of `p`. -/
+/-- The coordinates of $`\varphi \in \operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` are its values
+at the powers of {lean}`p`. -/
 @[simp]
 theorem compactKirillovFunctionsEquiv_apply (φ : σ.compactKirillovFunctions) (j : ℤ) :
     σ.compactKirillovFunctionsEquiv φ j = (φ : ℚ_[p]ˣ → X) (padicPrimeUnit p ^ j) :=
   (rfl)
 
-/-- The function with coordinates `f` is the equivariant extension of `f`. -/
+/-- The function with coordinates {lean}`f` is the equivariant extension of {lean}`f`. -/
 @[simp]
 theorem coe_compactKirillovFunctionsEquiv_symm_apply (f : ℤ →₀ X) :
     ((σ.compactKirillovFunctionsEquiv.symm f : σ.compactKirillovFunctions) : ℚ_[p]ˣ → X) =
@@ -339,13 +379,15 @@ theorem coe_compactKirillovFunctionsEquiv_symm_apply (f : ℤ →₀ X) :
 
 end Functions
 
-/-! ### The action of the mirabolic group -/
+/-! # The action of the mirabolic group -/
 
 section Action
 
-/-- **The Kirillov action of the affine group.** For a commutative ring `F` and an action `τ` of
-the additive group of `F` on `X`, the matrix `(a b; 0 1)` sends `φ : Fˣ → X` to
-`x ↦ τ(b x) (φ (a x))`. For `F = ℚ_p` this is the action of `P(ℚ_p)`. -/
+/-- *The Kirillov action of the affine group.* For a commutative ring {lean}`F` and an action
+{lean}`τ` of the additive group of {lean}`F` on {lean}`X`, the matrix
+$`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}` sends $`\varphi : F^x \to X` to
+$`x \mapsto \tau(b x)(\varphi(a x))`. For $`F = \mathbb{Q}_p` this is the action of
+$`P(\mathbb{Q}_p)`. -/
 def kirillovAction {F : Type*} [CommRing F] (τ : Representation L (Multiplicative F) X) :
     Representation L (AffineGroup F) (Fˣ → X) where
   toFun g :=
@@ -371,14 +413,16 @@ theorem kirillovAction_apply_apply {F : Type*} [CommRing F]
     kirillovAction τ g φ x = τ (ofAdd (g.left.toAdd * x)) (φ (g.right * x)) :=
   (rfl)
 
-/-- `u(b) = (1 b; 0 1)` acts on the value at `x` by `τ(b x)`. -/
+/-- $`u(b) = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}` acts on the value at {lean}`x` by
+$`\tau(b x)`. -/
 theorem kirillovAction_inl_apply {F : Type*} [CommRing F]
     (τ : Representation L (Multiplicative F) X) (b : F) (φ : Fˣ → X) (x : Fˣ) :
     kirillovAction τ (inl (ofAdd b)) φ x = τ (ofAdd (b * x)) (φ x) := by
   rw [kirillovAction_apply_apply, left_inl, right_inl, toAdd_ofAdd, one_mul]
 
-/-- **Polynomials in the unipotent elements act pointwise.** Under the Kirillov action,
-`(∑ᵢ u(bᵢ))^k` acts on the value at `x` by `(∑ᵢ τ(bᵢ x))^k`. -/
+/-- *Polynomials in the unipotent elements act pointwise.* Under the Kirillov action,
+$`\left(\sum_i u(b_i)\right)^k` acts on the value at {lean}`x` by
+$`\left(\sum_i \tau(b_i x)\right)^k`. -/
 theorem sum_kirillovAction_inl_pow_apply {F ι : Type*} [CommRing F]
     (τ : Representation L (Multiplicative F) X) (s : Finset ι) (b : ι → F) (k : ℕ)
     (φ : Fˣ → X) (x : Fˣ) :
@@ -390,7 +434,9 @@ theorem sum_kirillovAction_inl_pow_apply {F ι : Type*} [CommRing F]
     simp only [pow_succ', mul_apply_eq_comp, LinearMap.sum_apply, Finset.sum_apply,
       kirillovAction_inl_apply, ih]
 
-/-- `diag(p^m, 1)` acts on functions on `ℚ_pˣ` by `φ ↦ (x ↦ φ (p^m x))`. -/
+/-- $`\operatorname{diag}(p^m, 1)` acts on functions on $`\mathbb{Q}_p^x` by
+$`\varphi \mapsto (x \mapsto \varphi(p^m x))`.
+-/
 theorem kirillovAction_padicPhi_zpow_apply (τ : Representation L (Multiplicative ℚ_[p]) X)
     (m : ℤ) (φ : ℚ_[p]ˣ → X) (x : ℚ_[p]ˣ) :
     kirillovAction τ (AffineGroup.padicPhi p ^ m) φ x = φ (padicPrimeUnit p ^ m * x) := by
@@ -403,7 +449,8 @@ variable (σ : Representation L ℤ_[p]ˣ X) {τ : Representation L (Multiplicat
     σ a (τ (ofAdd y) v) = τ (ofAdd (((a : ℤ_[p]) : ℚ_[p]) * y)) (σ a v))
 
 include h in
-/-- The Kirillov action preserves `Γ`-equivariance when `σ_a τ(y) = τ(a y) σ_a`. -/
+/-- The Kirillov action preserves $`\Gamma`-equivariance when
+$`\sigma_a \tau(y) = \tau(a y) \sigma_a`. -/
 private theorem kirillovAction_apply_padicIntUnitsInclusion_mul (g : AffineGroup ℚ_[p])
     {φ : ℚ_[p]ˣ → X}
     (hφ : ∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x))
@@ -412,14 +459,15 @@ private theorem kirillovAction_apply_padicIntUnitsInclusion_mul (g : AffineGroup
   rw [kirillovAction_apply_apply, kirillovAction_apply_apply, h, ← hφ, Units.val_mul,
     coe_padicIntUnitsInclusion_apply, mul_left_comm g.left.toAdd, mul_left_comm g.right]
 
-/-- The support of the translate `g φ` lies in `g.right⁻¹` times the support of `φ`. -/
+/-- The support of the translate $`g \varphi` lies in {lean}`g.right⁻¹` times the support of
+{lean}`φ`. -/
 private theorem support_kirillovAction_apply_subset (g : AffineGroup ℚ_[p]) (φ : ℚ_[p]ˣ → X) :
     support (kirillovAction τ g φ) ⊆ support (φ ∘ (g.right * ·)) := fun x hx ↦ by
   simp only [mem_support, comp_apply] at hx ⊢
   exact fun h0 ↦ hx (by simp [h0])
 
 include h in
-/-- **`LP(ℚ_pˣ, X)^Γ` is `P`-stable.** -/
+/-- *$`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` is $`P`-stable.* -/
 theorem kirillovAction_apply_mem_kirillovFunctions (g : AffineGroup ℚ_[p]) {φ : ℚ_[p]ˣ → X}
     (hφ : φ ∈ σ.kirillovFunctions) : kirillovAction τ g φ ∈ σ.kirillovFunctions := by
   rw [mem_kirillovFunctions_iff] at hφ ⊢
@@ -431,7 +479,7 @@ theorem kirillovAction_apply_mem_kirillovFunctions (g : AffineGroup ℚ_[p]) {φ
   simp
 
 include h in
-/-- **`LP_c(ℚ_pˣ, X)^Γ` is `P`-stable.** -/
+/-- *$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` is $`P`-stable.* -/
 theorem kirillovAction_apply_mem_compactKirillovFunctions (g : AffineGroup ℚ_[p])
     {φ : ℚ_[p]ˣ → X} (hφ : φ ∈ σ.compactKirillovFunctions) :
     kirillovAction τ g φ ∈ σ.compactKirillovFunctions := by
@@ -440,14 +488,14 @@ theorem kirillovAction_apply_mem_compactKirillovFunctions (g : AffineGroup ℚ_[
     (hφ.2.comp_homeomorph (Homeomorph.mulLeft g.right)).mono
       (support_kirillovAction_apply_subset g φ)⟩
 
-/-- **`LP(ℚ_pˣ, X)^Γ` as a representation of `P(ℚ_p)`**, for an action `τ` of `ℚ_p` with
-`σ_a τ(y) = τ(a y) σ_a`. -/
+/-- *$`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` as a representation of $`P(\mathbb{Q}_p)`*,
+for an action {lean}`τ` of $`\mathbb{Q}_p` with $`\sigma_a \tau(y) = \tau(a y) \sigma_a`. -/
 def kirillovSubrep : Subrepresentation (kirillovAction τ) where
   toSubmodule := σ.kirillovFunctions
   apply_mem_toSubmodule g _ hφ := kirillovAction_apply_mem_kirillovFunctions σ h g hφ
 
-/-- **`LP_c(ℚ_pˣ, X)^Γ` as a representation of `P(ℚ_p)`**, for an action `τ` of `ℚ_p` with
-`σ_a τ(y) = τ(a y) σ_a`. -/
+/-- *$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` as a representation of $`P(\mathbb{Q}_p)`*,
+for an action {lean}`τ` of $`\mathbb{Q}_p` with $`\sigma_a \tau(y) = \tau(a y) \sigma_a`. -/
 def compactKirillovSubrep : Subrepresentation (kirillovAction τ) where
   toSubmodule := σ.compactKirillovFunctions
   apply_mem_toSubmodule g _ hφ := kirillovAction_apply_mem_compactKirillovFunctions σ h g hφ
@@ -461,14 +509,15 @@ theorem toSubmodule_compactKirillovSubrep :
     (σ.compactKirillovSubrep h).toSubmodule = σ.compactKirillovFunctions :=
   (rfl)
 
-/-- **`LP_c(ℚ_pˣ, X)^Γ ⊆ LP(ℚ_pˣ, X)^Γ` is an inclusion of `P`-representations.** -/
+/-- *$`\mathrm{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma} \subseteq \mathrm{LP}(\mathbb{Q}_p^x, X)^{\Gamma}`
+is an inclusion of $`P`-representations.* -/
 theorem compactKirillovSubrep_le_kirillovSubrep :
     σ.compactKirillovSubrep h ≤ σ.kirillovSubrep h := by
   rw [← Subrepresentation.toSubmodule_le_toSubmodule, toSubmodule_compactKirillovSubrep,
     toSubmodule_kirillovSubrep]
   exact compactKirillovFunctions_le_kirillovFunctions σ
 
-/-! ### Functoriality in the coefficients -/
+/-! # Functoriality in the coefficients -/
 
 variable {X' : Type*} [AddCommMonoid X'] [Module L X']
   {τ' : Representation L (Multiplicative ℚ_[p]) X'}
@@ -477,7 +526,9 @@ variable {σ' : Representation L ℤ_[p]ˣ X'} {f : X →ₗ[L] X'}
   (hfσ : ∀ (a : ℤ_[p]ˣ) (v : X), f (σ a v) = σ' a (f v))
 
 include hfσ in
-/-- A `Γ`-equivariant map of coefficients maps `LP(ℚ_pˣ, X)^Γ` into `LP(ℚ_pˣ, X')^Γ`. -/
+/-- A $`\Gamma`-equivariant map of coefficients maps
+$`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` into
+$`\operatorname{LP}(\mathbb{Q}_p^x, X')^{\Gamma}`. -/
 theorem comp_mem_kirillovFunctions {φ : ℚ_[p]ˣ → X} (hφ : φ ∈ σ.kirillovFunctions) :
     f ∘ φ ∈ σ'.kirillovFunctions := by
   rw [mem_kirillovFunctions_iff] at hφ ⊢
@@ -485,7 +536,9 @@ theorem comp_mem_kirillovFunctions {φ : ℚ_[p]ˣ → X} (hφ : φ ∈ σ.kiril
     (Set.image_mono (support_comp_subset (map_zero f) φ)).trans subset_closure⟩
 
 include hfσ in
-/-- A `Γ`-equivariant map of coefficients maps `LP_c(ℚ_pˣ, X)^Γ` into `LP_c(ℚ_pˣ, X')^Γ`. -/
+/-- A $`\Gamma`-equivariant map of coefficients maps
+$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}` into
+$`\operatorname{LP}_c(\mathbb{Q}_p^x, X')^{\Gamma}`. -/
 theorem comp_mem_compactKirillovFunctions {φ : ℚ_[p]ˣ → X}
     (hφ : φ ∈ σ.compactKirillovFunctions) : f ∘ φ ∈ σ'.compactKirillovFunctions := by
   rw [mem_compactKirillovFunctions_iff] at hφ ⊢
@@ -495,8 +548,9 @@ variable (h' : ∀ (a : ℤ_[p]ˣ) (y : ℚ_[p]) (v : X'),
     σ' a (τ' (ofAdd y) v) = τ' (ofAdd (((a : ℤ_[p]) : ℚ_[p]) * y)) (σ' a v))
   (hfτ : ∀ (y : ℚ_[p]) (v : X), f (τ (ofAdd y) v) = τ' (ofAdd y) (f v))
 
-/-- **The `P`-equivariant map `LP(ℚ_pˣ, X)^Γ → LP(ℚ_pˣ, X')^Γ`** induced by a map of coefficients
-commuting with the actions of `Γ` and of `ℚ_p`. -/
+/-- *The $`P`-equivariant map
+$`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma} \to \operatorname{LP}(\mathbb{Q}_p^x, X')^{\Gamma}`*
+induced by a map of coefficients commuting with the actions of $`\Gamma` and of $`\mathbb{Q}_p`. -/
 def kirillovMap :
     IntertwiningMap (σ.kirillovSubrep h).toRepresentation
       (σ'.kirillovSubrep h').toRepresentation where
@@ -513,8 +567,9 @@ theorem coe_kirillovMap_apply (φ : (σ.kirillovSubrep h).toSubmodule) :
       f ∘ (φ : ℚ_[p]ˣ → X) :=
   (rfl)
 
-/-- **The `P`-equivariant map `LP_c(ℚ_pˣ, X)^Γ → LP_c(ℚ_pˣ, X')^Γ`** induced by a map of
-coefficients commuting with the actions of `Γ` and of `ℚ_p`. -/
+/-- *The $`P`-equivariant map
+$`\mathrm{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma} \to \mathrm{LP}_c(\mathbb{Q}_p^x, X')^{\Gamma}`*
+induced by a map of coefficients commuting with the actions of $`\Gamma` and of $`\mathbb{Q}_p`. -/
 def compactKirillovMap :
     IntertwiningMap (σ.compactKirillovSubrep h).toRepresentation
       (σ'.compactKirillovSubrep h').toRepresentation where
@@ -535,7 +590,7 @@ end Action
 
 end Representation
 
-/-! ### The coefficient action `ε(y) e^{t y}` -/
+/-! # The coefficient action $`\varepsilon(y) e^{t y}` -/
 
 namespace AddChar
 
@@ -545,10 +600,11 @@ variable {F K X : Type*} [CommSemiring F] [CommSemiring K] [Algebra F K] [AddCom
   [Module K X] [Module ℚ X] {t : K} (ht : ∀ v : X, ∃ n, t ^ n • v = 0)
 
 variable (ε : AddChar F K) (t) in
-/-- **The coefficient action `y ↦ ε(y) e^{t y}`.** For an additive character `ε` of `F` with
-values in an `F`-algebra `K` and an element `t ∈ K` acting locally nilpotently on the `K`-module
-`X`, the element `y ∈ F` acts by `ε(y) e^{t y}`, where the exponential series is a finite sum at
-each vector (`AddChar.kirillovTwist_apply_eq_sum`). The Kirillov model uses `F = ℚ_p`. -/
+/-- *The coefficient action $`y \mapsto \varepsilon(y) e^{t y}`.* For an additive character
+{lean}`ε` of {lean}`F` with values in an {lean}`F`-algebra {lean}`K` and an element $`t \in K`
+acting locally nilpotently on the {lean}`K`-module {lean}`X`, the element $`y \in F` acts by
+$`\varepsilon(y) e^{t y}`, where the exponential series is a finite sum at each vector
+({forward}`AddChar.kirillovTwist_apply_eq_sum`). The Kirillov model uses $`F = \mathbb{Q}_p`. -/
 def kirillovTwist : Representation K (Multiplicative F) X where
   toFun y := ε y.toAdd • (Module.End.locallyNilpotentExp _
     (exists_pow_lsmul_smul_apply_eq_zero ht y.toAdd)).toLinearMap
@@ -564,14 +620,14 @@ def kirillovTwist : Representation K (Multiplicative F) X where
 
 variable (ε : AddChar F K)
 
-/-- The action of `y` is `ε(y)` times the exponential of `y t`. -/
+/-- The action of {lean}`y` is $`\varepsilon(y)` times the exponential of {lean}`y • t`. -/
 theorem kirillovTwist_apply (y : F) (v : X) :
     ε.kirillovTwist t ht (ofAdd y) v =
       ε y • Module.End.locallyNilpotentExp _ (exists_pow_lsmul_smul_apply_eq_zero ht y) v :=
   (rfl)
 
-/-- **`ε(y) e^{t y}` as a truncated series.** At a vector `v` killed by `t ^ k`,
-`ε(y) e^{t y} v = ε(y) ∑_{i < k} (y t)^i v / i!`. -/
+/-- *$`\varepsilon(y) e^{t y}` as a truncated series.* At a vector {lean}`v` killed by $`t^k`,
+$`\varepsilon(y) e^{t y} v = \varepsilon(y) \sum_{i < k} (y t)^i v / i!`. -/
 theorem kirillovTwist_apply_eq_sum {v : X} {k : ℕ} (hk : t ^ k • v = 0) (y : F) :
     ε.kirillovTwist t ht (ofAdd y) v =
       ε y • ∑ i ∈ Finset.range k, (i.factorial : ℚ)⁻¹ • ((y • t) ^ i • v) := by
@@ -579,8 +635,8 @@ theorem kirillovTwist_apply_eq_sum {v : X} {k : ℕ} (hk : t ^ k • v = 0) (y :
     (lsmul_smul_pow_apply_eq_zero hk y)]
   simp only [← map_pow, Algebra.lsmul_coe]
 
-/-- **Naturality.** A `K`-linear map intertwines the actions `ε(y) e^{t y}` on its source and
-target. -/
+/-- *Naturality.* A {lean}`K`-linear map intertwines the actions $`\varepsilon(y) e^{t y}` on its
+source and target. -/
 theorem map_kirillovTwist_apply {X' : Type*} [AddCommGroup X'] [Module K X'] [Module ℚ X']
     (ht' : ∀ v : X', ∃ n, t ^ n • v = 0) (f : X →ₗ[K] X') (y : F) (v : X) :
     f (ε.kirillovTwist t ht (ofAdd y) v) = ε.kirillovTwist t ht' (ofAdd y) (f v) := by
@@ -588,10 +644,13 @@ theorem map_kirillovTwist_apply {X' : Type*} [AddCommGroup X'] [Module K X'] [Mo
     Module.End.map_locallyNilpotentExp _ _ (exists_pow_lsmul_smul_apply_eq_zero ht' y) f
       (fun w ↦ by simp only [Algebra.lsmul_coe, map_smul]) v]
 
-/-- **Compatibility with `Γ`.** Let `σ` act on `X` so that `σ_a (y t v) = (a y) t σ_a v` and
-`σ_a (ε(y) v) = ε(a y) σ_a v`, as for a semilinear action of `ℤ_pˣ` through the cyclotomic
-character. Then `σ_a ε(y) e^{t y} = ε(a y) e^{t a y} σ_a`, the compatibility under which the
-Kirillov action preserves `LP(ℚ_pˣ, X)^Γ` and `LP_c(ℚ_pˣ, X)^Γ`. -/
+/-- *Compatibility with $`\Gamma`.* Let {lean}`σ` act on {lean}`X` so that
+$`\sigma_a(y t v) = (a y) t \sigma_a v` and
+$`\sigma_a (\varepsilon(y) v) = \varepsilon(a y) \sigma_a v`, as for a semilinear action of
+$`\mathbb{Z}_p^x` through the cyclotomic character. Then
+$`\sigma_a \varepsilon(y) e^{t y} = \varepsilon(a y) e^{t a y} \sigma_a`, the compatibility under
+which the Kirillov action preserves $`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` and
+$`\operatorname{LP}_c(\mathbb{Q}_p^x, X)^{\Gamma}`. -/
 theorem apply_kirillovTwist_apply {p : ℕ} [Fact p.Prime] [Algebra ℚ_[p] K]
     (ε : AddChar ℚ_[p] K) {L : Type*} [CommSemiring L] [Module L X]
     (σ : Representation L ℤ_[p]ˣ X)
@@ -606,22 +665,23 @@ theorem apply_kirillovTwist_apply {p : ℕ} [Fact p.Prime] [Algebra ℚ_[p] K]
     Module.End.map_locallyNilpotentExp _ _ (exists_pow_lsmul_smul_apply_eq_zero ht _) (σ a)
       (fun w ↦ by simpa only [Algebra.lsmul_coe] using hσt a y w) v]
 
-/-! ### Fixed vectors of `ε(y) e^{t y}` -/
+/-! # Fixed vectors of $`\varepsilon(y) e^{t y}` -/
 
-/-- **On vectors killed by `t`, `ε(y) e^{t y}` is the scalar `ε(y)`.** -/
+/-- *On vectors killed by {lean}`t`, $`\varepsilon(y) e^{t y}` is the scalar $`\varepsilon(y)`.* -/
 theorem kirillovTwist_apply_of_smul_eq_zero {v : X} (hv : t • v = 0) (y : F) :
     ε.kirillovTwist t ht (ofAdd y) v = ε y • v := by
   rw [kirillovTwist_apply_eq_sum ht ε (k := 1) (by rwa [pow_one]) y]
   simp
 
-/-- **`t` preserves the vectors fixed by `ε(y) e^{t y}`.** If `ε(y) e^{t y}` fixes `v`, it also
-fixes `t v`. -/
+/-- *{lean}`t` preserves the vectors fixed by $`\varepsilon(y) e^{t y}`.* If
+$`\varepsilon(y) e^{t y}` fixes {lean}`v`, it also fixes {lean}`t • v`. -/
 theorem kirillovTwist_apply_smul_eq_self {y : F} {v : X}
     (hv : ε.kirillovTwist t ht (ofAdd y) v = v) :
     ε.kirillovTwist t ht (ofAdd y) (t • v) = t • v := by
   rw [map_smul, hv]
 
-/-- **If `ε(y) = 1` and `y` is a unit, `ε(y) e^{t y}` fixes exactly the vectors killed by `t`.** -/
+/-- *If $`\varepsilon(y) = 1` and {lean}`y` is a unit, $`\varepsilon(y) e^{t y}` fixes exactly the
+vectors killed by {lean}`t`.* -/
 theorem kirillovTwist_apply_eq_self_iff_smul_eq_zero {y : F} (hy : IsUnit y) (hεy : ε y = 1)
     {v : X} : ε.kirillovTwist t ht (ofAdd y) v = v ↔ t • v = 0 := by
   refine ⟨fun hv ↦ ?_, fun hv ↦ by rw [kirillovTwist_apply_of_smul_eq_zero ht ε hv, hεy, one_smul]⟩
@@ -642,26 +702,29 @@ theorem kirillovTwist_apply_eq_self_iff_smul_eq_zero {y : F} (hy : IsUnit y) (h�
       simpa [Algebra.smul_def, mul_smul] using hv
     exact ((hy.map (algebraMap F K)).smul_left_cancel).1 (hyt.trans (smul_zero _).symm)
 
-/-! ### Sums of coefficient actions -/
+/-! # Sums of coefficient actions -/
 
 section Sum
 
 variable {ι : Type*} (s : Finset ι) (y : ι → F)
 
-/-- **On vectors killed by `t`, `∑ᵢ ε(yᵢ) e^{t yᵢ}` is the scalar `∑ᵢ ε(yᵢ)`.** -/
+/-- *On vectors killed by {lean}`t`, $`\sum_i \varepsilon(y_i) e^{t y_i}` is the scalar
+$`\sum_i \varepsilon(y_i)`.* -/
 theorem sum_kirillovTwist_apply_of_smul_eq_zero {v : X} (hv : t • v = 0) :
     (∑ i ∈ s, ε.kirillovTwist t ht (ofAdd (y i))) v = (∑ i ∈ s, ε (y i)) • v := by
   simp [LinearMap.sum_apply, kirillovTwist_apply_of_smul_eq_zero ht ε hv, Finset.sum_smul]
 
 variable {s y}
 
-/-- **`∑ᵢ ε(yᵢ) e^{t yᵢ}` is injective when `∑ᵢ ε(yᵢ)` is a unit.** -/
+/-- *$`\sum_i \varepsilon(y_i) e^{t y_i}` is injective when $`\sum_i \varepsilon(y_i)` is a unit.*
+-/
 theorem eq_zero_of_sum_kirillovTwist_apply_eq_zero (hs : IsUnit (∑ i ∈ s, ε (y i))) {v : X}
     (hv : (∑ i ∈ s, ε.kirillovTwist t ht (ofAdd (y i))) v = 0) : v = 0 :=
   Module.End.eq_zero_of_apply_eq_zero_of_forall_smul_eq_zero ht _ hs
     (fun _ hw ↦ sum_kirillovTwist_apply_of_smul_eq_zero ht ε s y hw) hv
 
-/-- **Every power of `∑ᵢ ε(yᵢ) e^{t yᵢ}` is injective when `∑ᵢ ε(yᵢ)` is a unit.** -/
+/-- *Every power of $`\sum_i \varepsilon(y_i) e^{t y_i}` is injective when
+$`\sum_i \varepsilon(y_i)` is a unit.* -/
 theorem eq_zero_of_sum_kirillovTwist_pow_apply_eq_zero (hs : IsUnit (∑ i ∈ s, ε (y i))) {k : ℕ}
     {v : X} (hv : ((∑ i ∈ s, ε.kirillovTwist t ht (ofAdd (y i))) ^ k) v = 0) : v = 0 := by
   induction k generalizing v with
@@ -670,7 +733,8 @@ theorem eq_zero_of_sum_kirillovTwist_pow_apply_eq_zero (hs : IsUnit (∑ i ∈ s
     rw [pow_succ', mul_apply_eq_comp] at hv
     exact ih (eq_zero_of_sum_kirillovTwist_apply_eq_zero ht ε hs hv)
 
-/-- **`(∑ᵢ ε(yᵢ) e^{t yᵢ})^k` kills the vectors killed by `t^k` when `∑ᵢ ε(yᵢ) = 0`.** -/
+/-- *$`\left(\sum_i \varepsilon(y_i) e^{t y_i}\right)^k` kills the vectors killed by $`t^k` when
+$`\sum_i \varepsilon(y_i) = 0`.* -/
 theorem sum_kirillovTwist_pow_apply_eq_zero (hs : ∑ i ∈ s, ε (y i) = 0) {k : ℕ} {v : X}
     (hv : t ^ k • v = 0) : ((∑ i ∈ s, ε.kirillovTwist t ht (ofAdd (y i))) ^ k) v = 0 := by
   induction k generalizing v with
@@ -692,7 +756,7 @@ namespace AddChar
 variable {F K X : Type*} [CommSemiring F] [CommRing K] [Algebra F K] [AddCommGroup X]
   [Module K X] [Module ℚ X] {t : K} (ht : ∀ v : X, ∃ n, t ^ n • v = 0) (ε : AddChar F K)
 
-/-- **`ε(y) e^{t y}` fixes no nonzero vector when `ε(y) - 1` is a unit.** -/
+/-- *$`\varepsilon(y) e^{t y}` fixes no nonzero vector when $`\varepsilon(y) - 1` is a unit.* -/
 theorem eq_zero_of_kirillovTwist_apply_eq_self {y : F} (hy : IsUnit (ε y - 1)) {v : X}
     (hv : ε.kirillovTwist t ht (ofAdd y) v = v) : v = 0 :=
   -- `ε(y) e^{t y} - 1` acts on the vectors killed by `t` by the unit `ε(y) - 1`.
@@ -705,7 +769,7 @@ theorem eq_zero_of_kirillovTwist_apply_eq_self {y : F} (hy : IsUnit (ε y - 1)) 
 
 end AddChar
 
-/-! ### Functions fixed by unipotent elements -/
+/-! # Functions fixed by unipotent elements -/
 
 namespace Representation
 
@@ -713,11 +777,12 @@ section General
 
 variable {L X : Type*} [CommSemiring L] [AddCommMonoid X] [Module L X]
 
-/-- **No nonzero function is fixed by the whole unipotent subgroup.** If some `τ(y)` fixes no
-nonzero vector of `X`, then the only function `Fˣ → X` fixed by every `u(b) = (1 b; 0 1)` under the
-Kirillov action is zero, since `u(y x⁻¹)` acts on the value at `x` by `τ(y)`. For the coefficient
-action `ε(y) e^{t y}` the hypothesis holds as soon as `ε(y) - 1` is a unit
-(`AddChar.eq_zero_of_kirillovTwist_apply_eq_self`). -/
+/-- *No nonzero function is fixed by the whole unipotent subgroup.* If some $`\tau(y)` fixes no
+nonzero vector of {lean}`X`, then the only function $`F^x \to X` fixed by every
+$`u(b) = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}` under the Kirillov action is zero, since
+$`u(y x^{-1})` acts on the value at $`x` by $`\tau(y)`. For the coefficient action
+$`\varepsilon(y) e^{t y}` the hypothesis holds as soon as $`\varepsilon(y) - 1` is a unit
+({name}`AddChar.eq_zero_of_kirillovTwist_apply_eq_self`). -/
 theorem eq_zero_of_forall_kirillovAction_inl_eq_self {F : Type*} [CommRing F]
     {τ : Representation L (Multiplicative F) X} {y : F} (hτ : ∀ v, τ (ofAdd y) v = v → v = 0)
     {φ : Fˣ → X} (hφ : ∀ b : F, kirillovAction τ (inl (ofAdd b)) φ = φ) : φ = 0 := funext fun x ↦
@@ -733,8 +798,9 @@ variable {p : ℕ} [Fact p.Prime] {K X : Type*} [CommSemiring K] [Algebra ℚ_[p
   [AddCommGroup X] [Module K X] [Module ℚ X] {t : K} (ht : ∀ v : X, ∃ n, t ^ n • v = 0)
   (ε : AddChar ℚ_[p] K)
 
-/-- If `ε` is trivial on `ℤ_p`, a function `ℚ_pˣ → X` fixed by `u(p^N ℤ_p)` under the Kirillov
-action of `ε(y) e^{t y}` takes values killed by `t`. -/
+/-- If {lean}`ε` is trivial on $`\mathbb{Z}_p`, a function $`\mathbb{Q}_p^x \to X` fixed by
+$`u(p^N \mathbb{Z}_p)` under the Kirillov action of $`\varepsilon(y) e^{t y}` takes values killed by
+{lean}`t`. -/
 theorem smul_apply_eq_zero_of_forall_kirillovAction_inl_eq_self
     (hε : ∀ c : ℤ_[p], ε c = 1) {N : ℤ} {φ : ℚ_[p]ˣ → X}
     (hφ : ∀ c : ℤ_[p], kirillovAction (ε.kirillovTwist t ht)
@@ -753,8 +819,9 @@ theorem smul_apply_eq_zero_of_forall_kirillovAction_inl_eq_self
   simpa only [kirillovAction_inl_apply, PadicInt.coe_pow, PadicInt.coe_natCast] using
     congr_fun (hφ ((p : ℤ_[p]) ^ m)) x
 
-/-- If `ε` is trivial on `ℤ_p`, a function `ℚ_pˣ → X` whose values are killed by `t` and vanish
-for `‖x‖ > p^N` is fixed by `u(p^N ℤ_p)` under the Kirillov action of `ε(y) e^{t y}`. -/
+/-- If {lean}`ε` is trivial on $`\mathbb{Z}_p`, a function $`\mathbb{Q}_p^x \to X` whose values are
+killed by {lean}`t` and vanish for $`\|x\| > p^N` is fixed by $`u(p^N \mathbb{Z}_p)` under the
+Kirillov action of $`\varepsilon(y) e^{t y}`. -/
 theorem kirillovAction_kirillovTwist_inl_zpow_mul_eq_self (hε : ∀ c : ℤ_[p], ε c = 1) {N : ℤ}
     {φ : ℚ_[p]ˣ → X} (htφ : ∀ x, t • φ x = 0)
     (hφ : ∀ x : ℚ_[p]ˣ, φ x ≠ 0 → ‖(x : ℚ_[p])‖ ≤ (p : ℝ) ^ N) (c : ℤ_[p]) :
@@ -770,10 +837,11 @@ theorem kirillovAction_kirillovTwist_inl_zpow_mul_eq_self (hε : ∀ c : ℤ_[p]
       (Padic.norm_p_zpow_mul_le_one_iff.2 (hφ x hx))).trans c.norm_le_one
   rw [ε.kirillovTwist_apply_of_smul_eq_zero ht (htφ x), hε ⟨_, hy⟩, one_smul]
 
-/-- **The `u`-smooth functions with bounded support.** If `ε` is trivial on `ℤ_p`, a function
-`ℚ_pˣ → X` with bounded support, such as one in `LP(ℚ_pˣ, X)^Γ` (whose support has compact, hence
-bounded, closure), is fixed by some open subgroup `u(p^N ℤ_p)` of the unipotent subgroup under the
-Kirillov action of `ε(y) e^{t y}` exactly when `t` kills all its values. -/
+/-- *The $`u`-smooth functions with bounded support.* If {lean}`ε` is trivial on $`\mathbb{Z}_p`, a
+function $`\mathbb{Q}_p^x \to X` with bounded support, such as one in
+$`\operatorname{LP}(\mathbb{Q}_p^x, X)^{\Gamma}` (whose support has compact, hence bounded,
+closure), is fixed by some open subgroup $`u(p^N \mathbb{Z}_p)` of the unipotent subgroup under the
+Kirillov action of $`\varepsilon(y) e^{t y}` exactly when {lean}`t` kills all its values. -/
 theorem exists_forall_kirillovAction_inl_eq_self_iff (hε : ∀ c : ℤ_[p], ε c = 1)
     {φ : ℚ_[p]ˣ → X} (hφ : Bornology.IsBounded (((↑) : ℚ_[p]ˣ → ℚ_[p]) '' support φ)) :
     (∃ N : ℤ, ∀ c : ℤ_[p], kirillovAction (ε.kirillovTwist t ht)
@@ -795,8 +863,9 @@ variable {p : ℕ} [Fact p.Prime] {K X : Type*} [CommRing K] [Algebra ℚ_[p] K]
   [AddCommGroup X] [Module K X] [Module ℚ X] {t : K} (ht : ∀ v : X, ∃ n, t ^ n • v = 0)
   (ε : AddChar ℚ_[p] K)
 
-/-- If `ε(p⁻¹) - 1` is a unit, a function `ℚ_pˣ → X` fixed by `u(p^N ℤ_p)` under the Kirillov
-action of `ε(y) e^{t y}` vanishes at every `x` with `‖x‖ > p^N`. -/
+/-- If $`\varepsilon(p^{-1}) - 1` is a unit, a function $`\mathbb{Q}_p^x \to X` fixed by
+$`u(p^N \mathbb{Z}_p)` under the Kirillov action of $`\varepsilon(y) e^{t y}` vanishes at every
+{lean}`x` with $`\|x\| > p^N`. -/
 theorem apply_eq_zero_of_forall_kirillovAction_inl_eq_self
     (hε : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {N : ℤ} {φ : ℚ_[p]ˣ → X}
     (hφ : ∀ c : ℤ_[p], kirillovAction (ε.kirillovTwist t ht)
@@ -829,10 +898,11 @@ theorem apply_eq_zero_of_forall_kirillovAction_inl_eq_self
   rw [← hyx]
   exact h
 
-/-- **The functions fixed by `u(p^N ℤ_p)`.** Let `ε` be trivial on `ℤ_p` with `ε(p⁻¹) - 1` a unit,
-as for the additive character attached to a compatible system of `p`-power roots of unity. A
-function `ℚ_pˣ → X` is fixed by every `u(p^N c)`, `c ∈ ℤ_p`, under the Kirillov action of
-`ε(y) e^{t y}` exactly when its values are killed by `t` and vanish for `‖x‖ > p^N`. -/
+/-- *The functions fixed by $`u(p^N \mathbb{Z}_p)`.* Let {lean}`ε` be trivial on $`\mathbb{Z}_p`
+with $`\varepsilon(p^{-1}) - 1` a unit, as for the additive character attached to a compatible
+system of {lean}`p`-power roots of unity. A function $`\mathbb{Q}_p^x \to X` is fixed by every
+$`u(p^N c)`, $`c \in \mathbb{Z}_p`, under the Kirillov action of $`\varepsilon(y) e^{t y}` exactly
+when its values are killed by {lean}`t` and vanish for $`\|x\| > p^N`. -/
 theorem forall_kirillovAction_inl_eq_self_iff (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {N : ℤ} {φ : ℚ_[p]ˣ → X} :
     (∀ c : ℤ_[p], kirillovAction (ε.kirillovTwist t ht)

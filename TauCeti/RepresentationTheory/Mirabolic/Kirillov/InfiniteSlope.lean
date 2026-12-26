@@ -11,56 +11,69 @@ public import TauCeti.RepresentationTheory.RestrictScalars
 import Mathlib.NumberTheory.Padics.ProperSpace
 import TauCeti.Topology.MetricSpace.Annulus
 import TauCeti.NumberTheory.Padics.AddChar.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kirillov functions of infinite slope
 
-Let `X` be a module over a commutative `ℚ_p`-algebra `K`, let `t ∈ K` act locally nilpotently on
-`X`, and let `ε` be an additive character of `ℚ_p` with values in `K`. The mirabolic group
-`P = P(ℚ_p)` acts on the functions `φ : ℚ_pˣ → X` by the Kirillov action
-`((a b; 0 1) φ)(x) = ε(b x) e^{t b x} φ(a x)` (`Representation.kirillovAction` of
-`AddChar.kirillovTwist`), read as a representation over any field `L` acting on `X` compatibly with
-`K`. This file computes its vectors of infinite slope (`Representation.infiniteSlope`).
+Let $`X` be a module over a commutative $`\mathbb{Q}_p`-algebra $`K`, let $`t \in K` act locally
+nilpotently on $`X`, and let $`\varepsilon` be an additive character of $`\mathbb{Q}_p` with values
+in $`K`. The mirabolic group $`P = P(\mathbb{Q}_p)` acts on the functions
+$`\varphi : \mathbb{Q}_p^x \to X` by the Kirillov action
+$`\left(\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \varphi\right)(x) = \varepsilon(b x) e^{t b x} \varphi(a x)`
+({name}`Representation.kirillovAction` of {name}`AddChar.kirillovTwist`), read as a representation
+over any field $`L` acting on $`X` compatibly with $`K`. This file computes its vectors of infinite
+slope ({name}`Representation.infiniteSlope`).
 
-Write `T_n(x) = ∑_{i < p^n} ε(i x) e^{t i x}`. The operator `(∑_{i < p^n} u(i))^k diag(p^m, 1)` of
-the infinite-slope condition sends `φ` to `x ↦ T_n(x)^k φ(p^m x)`. Assume that `ε` is trivial on
-`ℤ_p` and that `ε(p⁻¹) - 1` is a unit of `K`, as for the character of `ℚ_p` with values in
-`L_∞ = L(μ_{p^∞})` attached to a compatible system of `p`-power roots of unity. Then `ε(z) - 1` is a
-unit whenever `‖z‖ > 1` (`AddChar.isUnit_sub_one_of_one_lt_norm`). On vectors killed by `t`,
-`T_n(x)` is the scalar `∑_{i < p^n} ε(i x)`, which is
+Write $`T_n(x) = \sum_{i < p^n} \varepsilon(i x) e^{t i x}`. The operator
+$`\left(\sum_{i < p^n} u(i)\right)^k \operatorname{diag}(p^m, 1)` of the infinite-slope condition
+sends $`\varphi` to $`x \mapsto T_n(x)^k \varphi(p^m x)`. Assume that $`\varepsilon` is trivial on
+$`\mathbb{Z}_p` and that $`\varepsilon(p^{-1}) - 1` is a unit of $`K`, as for the character of
+$`\mathbb{Q}_p` with values in $`L_{\infty} = L(\mu_{p^{\infty}})` attached to a compatible system
+of $`p`-power roots of unity. Then $`\varepsilon(z) - 1` is a unit whenever $`\|z\| > 1`
+({name}`AddChar.isUnit_sub_one_of_one_lt_norm`). On vectors killed by $`t`, $`T_n(x)` is the scalar
+$`\sum_{i < p^n} \varepsilon(i x)`, which is
 
-* `p^n`, a unit, when `x ∈ ℤ_p`;
-* a unit when `‖x‖ > p^n`, since `(ε(x) - 1) ∑_{i < p^n} ε(x)^i = ε(p^n x) - 1`;
-* zero when `1 < ‖x‖ ≤ p^n`, for the same reason
+* $`p^n`, a unit, when $`x \in \mathbb{Z}_p`;
+* a unit when $`\|x\| > p^n`, since
+  $`(\varepsilon(x) - 1) \sum_{i < p^n} \varepsilon(x)^i = \varepsilon(p^n x) - 1`;
+* zero when $`1 < \|x\| \le p^n`, for the same reason
 
-(`AddChar.isUnit_sum_range_of_norm_le_one`, `AddChar.isUnit_sum_range_of_lt_norm` and
-`AddChar.sum_range_nat_mul_eq_zero_of_one_lt_norm`).
+({name}`AddChar.isUnit_sum_range_of_norm_le_one`, {name}`AddChar.isUnit_sum_range_of_lt_norm` and
+{name}`AddChar.sum_range_nat_mul_eq_zero_of_one_lt_norm`).
 
-Since `t` is locally nilpotent, `T_n(x)` is injective in the first two cases and kills every vector
-killed by `t^k` after `k` steps in the third. Hence a function of infinite slope vanishes outside a
-compact subset of `ℚ_pˣ`, and conversely a `Γ`-equivariant function supported on finitely many
-shells `p^j ℤ_pˣ` has infinite slope. Inside `LP(ℚ_pˣ, X)^Γ` the vectors of infinite slope are thus
-exactly the compactly supported functions `LP_c(ℚ_pˣ, X)^Γ`. This is the function-side half of the
-identification of the `P`-finite vectors of infinite slope of a representation of `GL₂(ℚ_p)` with
-the compactly supported functions of its Kirillov model.
+Since $`t` is locally nilpotent, $`T_n(x)` is injective in the first two cases and kills every
+vector killed by $`t^k` after $`k` steps in the third. Hence a function of infinite slope vanishes
+outside a compact subset of $`\mathbb{Q}_p^x`, and conversely a $`\Gamma`-equivariant function
+supported on finitely many shells $`p^j \mathbb{Z}_p^x` has infinite slope. Inside
+$`\operatorname{LP}(\mathbb{Q}_p^\times, X)^\Gamma` the vectors of infinite slope are thus exactly
+the compactly supported functions $`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma`. This is the
+function-side half of the identification of the $`P`-finite vectors of infinite slope of a
+representation of $`\operatorname{GL}_2(\mathbb{Q}_p)` with the compactly supported functions of its
+Kirillov model.
 
 ## Main results
 
-* `Representation.hasCompactSupport_of_mem_infiniteSlope`: a function `ℚ_pˣ → X` of infinite slope
-  has compact support in `ℚ_pˣ`.
-  Hence (`Representation.mem_compactKirillovFunctions_of_mem_infiniteSlope`) a `Γ`-equivariant
-  function of infinite slope lies in `LP_c(ℚ_pˣ, X)^Γ`.
-* `Representation.compactKirillovFunctions_le_infiniteSlope`: every function in
-  `LP_c(ℚ_pˣ, X)^Γ` has infinite slope.
-* `Representation.infiniteSlope_inf_kirillovFunctions` and
-  `Representation.mem_infiniteSlope_iff_mem_compactKirillovFunctions`: the functions of infinite
-  slope in `LP(ℚ_pˣ, X)^Γ` form `LP_c(ℚ_pˣ, X)^Γ`.
+* {forward}`Representation.hasCompactSupport_of_mem_infiniteSlope`: a function
+  $`\mathbb{Q}_p^x \to X` of infinite slope has compact support in $`\mathbb{Q}_p^x`. Hence
+  ({forward}`Representation.mem_compactKirillovFunctions_of_mem_infiniteSlope`) a
+  $`\Gamma`-equivariant function of infinite slope lies in
+  $`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma`.
+* {forward}`Representation.compactKirillovFunctions_le_infiniteSlope`: every function in
+  $`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma` has infinite slope.
+* {forward}`Representation.infiniteSlope_inf_kirillovFunctions` and
+  {forward}`Representation.mem_infiniteSlope_iff_mem_compactKirillovFunctions`: the functions of
+  infinite slope in $`\operatorname{LP}(\mathbb{Q}_p^\times, X)^\Gamma` form
+  $`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma`.
 
 ## References
 
 * G. Dospinescu, A.-C. Le Bras, *Revêtements du demi-plan de Drinfeld et correspondance de
   Langlands p-adique*, Ann. of Math. 186 (2017), Définition 7.4, Remarque 7.5 and Proposition 7.6.
-* P. Colmez, *Représentations de `GL₂(ℚ_p)` et `(φ, Γ)`-modules*, Astérisque 330 (2010), §VI.
+* P. Colmez, _Représentations de $`\operatorname{GL}_2(\mathbb{Q}_p)` et
+  $`(\varphi, \Gamma)`-modules_, Astérisque 330 (2010), §VI.
 -/
 
 public section
@@ -77,8 +90,9 @@ variable {p : ℕ} [Fact p.Prime] {L K X : Type*} [Field L] [CommRing K] [Algebr
   [AddCommGroup X] [Module K X] [Module ℚ X] [Module L X] [LinearMap.CompatibleSMul X X L K]
   {t : K} (ht : ∀ v : X, ∃ n, t ^ n • v = 0) {ε : AddChar ℚ_[p] K}
 
-/-- The infinite-slope operator `(∑_{i < p^n} u(i))^k diag(p^m, 1)` of the Kirillov action of
-`ε(y) e^{t y}` acts on the value at `x` by `T_n(x)^k` after the dilation by `p^m`. -/
+/-- The infinite-slope operator $`\left(\sum_{i < p^n} u(i)\right)^k \operatorname{diag}(p^m, 1)` of
+the Kirillov action of $`\varepsilon(y) e^{t y}` acts on the value at {lean}`x` by $`T_n(x)^k` after
+the dilation by $`p^m`. -/
 private lemma sum_pow_apply_padicPhi_zpow_apply (n k : ℕ) (m : ℤ) (φ : ℚ_[p]ˣ → X)
     (x : ℚ_[p]ˣ) :
     ((∑ i ∈ range (p ^ n),
@@ -94,9 +108,10 @@ private lemma sum_pow_apply_padicPhi_zpow_apply (n k : ℕ) (m : ℤ) (φ : ℚ_
   ext w
   simp [LinearMap.sum_apply]
 
-/-- **A function of infinite slope has compact support in `ℚ_pˣ`.** Let `ε` be trivial on `ℤ_p`
-with `ε(p⁻¹) - 1` a unit. A function `φ : ℚ_pˣ → X` of infinite slope for the Kirillov
-action of `ε(y) e^{t y}` vanishes near `0` and near `∞`. -/
+/-- *A function of infinite slope has compact support in $`\mathbb{Q}_p^x`.* Let {lean}`ε` be
+trivial on $`\mathbb{Z}_p` with $`\varepsilon(p^{-1}) - 1` a unit. A function
+$`\varphi : \mathbb{Q}_p^x \to X` of infinite slope for the Kirillov action of
+$`\varepsilon(y) e^{t y}` vanishes near $`0` and near $`\infty`. -/
 theorem hasCompactSupport_of_mem_infiniteSlope (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {φ : ℚ_[p]ˣ → X}
     (hφ : φ ∈ (kirillovAction ((ε.kirillovTwist t ht).restrictScalars L)).infiniteSlope) :
@@ -122,7 +137,8 @@ theorem hasCompactSupport_of_mem_infiniteSlope (hε : ∀ c : ℤ_[p], ε c = 1)
 
 variable (σ : Representation L ℤ_[p]ˣ X)
 
-/-- **A `Γ`-equivariant function of infinite slope lies in `LP_c(ℚ_pˣ, X)^Γ`.** -/
+/-- *A $`\Gamma`-equivariant function of infinite slope lies in
+$`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma`.* -/
 theorem mem_compactKirillovFunctions_of_mem_infiniteSlope (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {φ : ℚ_[p]ˣ → X}
     (hφσ : ∀ (a : ℤ_[p]ˣ) (x : ℚ_[p]ˣ), φ (padicIntUnitsInclusion p a * x) = σ a (φ x))
@@ -132,9 +148,10 @@ theorem mem_compactKirillovFunctions_of_mem_infiniteSlope (hε : ∀ c : ℤ_[p]
 
 variable {σ}
 
-/-- **Every function in `LP_c(ℚ_pˣ, X)^Γ` has infinite slope** for the Kirillov action of
-`τ(y) = ε(y) e^{t y}`, when `ε` is trivial on `ℤ_p` with `ε(p⁻¹) - 1` a unit and
-`σ_a τ(y) = τ(a y) σ_a`. -/
+/-- *Every function in $`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma` has infinite slope* for
+the Kirillov action of $`\tau(y) = \varepsilon(y) e^{t y}`, when {lean}`ε` is trivial on
+$`\mathbb{Z}_p` with $`\varepsilon(p^{-1}) - 1` a unit and $`\sigma_a \tau(y) = \tau(a y) \sigma_a`.
+-/
 theorem compactKirillovFunctions_le_infiniteSlope (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1))
     (h : ∀ (a : ℤ_[p]ˣ) (y : ℚ_[p]) (v : X),
@@ -183,9 +200,10 @@ theorem compactKirillovFunctions_le_infiniteSlope (hε : ∀ c : ℤ_[p], ε c =
   · rw [hnorm, ← zpow_natCast]
     exact zpow_le_zpow_right₀ hp.le (by omega)
 
-/-- **The functions of infinite slope in `LP(ℚ_pˣ, X)^Γ` form `LP_c(ℚ_pˣ, X)^Γ`.** Let `ε` be
-trivial on `ℤ_p` with `ε(p⁻¹) - 1` a unit, and let `σ_a τ(y) = τ(a y) σ_a` for
-`τ(y) = ε(y) e^{t y}`. -/
+/-- *The functions of infinite slope in $`\operatorname{LP}(\mathbb{Q}_p^\times, X)^\Gamma` form
+$`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma`.* Let {lean}`ε` be trivial on $`\mathbb{Z}_p`
+with $`\varepsilon(p^{-1}) - 1` a unit, and let $`\sigma_a \tau(y) = \tau(a y) \sigma_a` for
+$`\tau(y) = \varepsilon(y) e^{t y}`. -/
 theorem infiniteSlope_inf_kirillovFunctions (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1))
     (h : ∀ (a : ℤ_[p]ˣ) (y : ℚ_[p]) (v : X),
@@ -198,8 +216,8 @@ theorem infiniteSlope_inf_kirillovFunctions (hε : ∀ c : ℤ_[p], ε c = 1)
     (le_inf (compactKirillovFunctions_le_infiniteSlope ht hε hεp h)
       (compactKirillovFunctions_le_kirillovFunctions σ))
 
-/-- **A function in `LP(ℚ_pˣ, X)^Γ` has infinite slope exactly when it lies in
-`LP_c(ℚ_pˣ, X)^Γ`.** -/
+/-- *A function in $`\operatorname{LP}(\mathbb{Q}_p^\times, X)^\Gamma` has infinite slope exactly
+when it lies in $`\operatorname{LP}_c(\mathbb{Q}_p^\times, X)^\Gamma`.* -/
 theorem mem_infiniteSlope_iff_mem_compactKirillovFunctions (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1))
     (h : ∀ (a : ℤ_[p]ˣ) (y : ℚ_[p]) (v : X),

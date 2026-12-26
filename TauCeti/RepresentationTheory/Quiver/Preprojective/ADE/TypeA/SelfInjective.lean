@@ -8,52 +8,58 @@ module
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Basis
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeA.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The preprojective algebra of `Aₙ` is Frobenius and self-injective
+# The preprojective algebra of $`A_n` is Frobenius and self-injective
 
-Let `Π` be the signless preprojective algebra of the Bourbaki-labelled path
-`0 — 1 — ⋯ — (n - 1)`, over a field `k`. Its corner `e_b Π e_a` has the basis of valley classes
-`TauCeti.signlessPreprojectiveAValley k a b m` with `a + b + 1 - n ≤ m ≤ min a b`
-(`TauCeti.signlessPreprojectiveACornerBasis`): the valley of bottom `m` descends from `a` to `m`
-and climbs back to `b`, so it has length `(a - m) + (b - m)`. Write `a' = n - 1 - a`
-(`Fin.rev a`). The corner `e_{a'} Π e_a` contains the valley of bottom `0`, of length `n - 1`,
-which descends from `a` to `0` and climbs to `a'`.
+Let $`\Pi` be the signless preprojective algebra of the Bourbaki-labelled path
+$`0 \;\text{—}\; 1 \;\text{—}\; \cdots \;\text{—}\; (n - 1)`, over a field $`k`. Its corner
+$`e_b \Pi e_a` has the basis of valley classes {name}`TauCeti.signlessPreprojectiveAValley` applied
+to $`k`, $`a`, $`b`, $`m` with $`a + b + 1 - n \le m \le \min a b`
+({name}`TauCeti.signlessPreprojectiveACornerBasis`): the valley of bottom $`m` descends from $`a` to
+$`m` and climbs back to $`b`, so it has length $`(a - m) + (b - m)`. Write $`a' = n - 1 - a`
+({forward_lean}`Fin.rev a`). The corner $`e_{a'} \Pi e_a` contains the valley of bottom $`0`, of
+length $`n - 1`, which descends from $`a` to $`0` and climbs to $`a'`.
 
-The functional `TauCeti.signlessPreprojectiveAFrobeniusFunctional` takes `x` to the sum over the
-vertices `a` of the coefficient of this bottom-`0` valley in the component `e_{a'} x e_a`. A valley
-`v` from `a` to `b` of bottom `m` pairs with the valley from `b` to `a'` of bottom `b - m`: by the
-product formula `TauCeti.signlessPreprojectiveAValley_mul`, the product of the latter with a valley
-from `a` to `b` of bottom `m'` vanishes for `m' < m` and is, up to sign, the valley from `a` to
-`a'` of bottom `m' - m` otherwise. So the functional takes this product to `±1` when `m' = m` and
-to `0` otherwise, and the Gram matrix of `(x, y) ↦ φ (x * y)` between the corners `e_{a'} Π e_b` and
-`e_b Π e_a` is a signed permutation matrix. Hence `φ` is a Frobenius functional, over every field,
-characteristic two included, and `Π` is left and right self-injective. Since `Aₙ` is bipartite,
-`Π` is the preprojective algebra of each orientation of `Aₙ` up to a sign rescaling of the arrows,
-so these preprojective algebras are self-injective as well.
+The functional {forward}`TauCeti.signlessPreprojectiveAFrobeniusFunctional` takes $`x` to the sum
+over the vertices $`a` of the coefficient of this bottom-$`0` valley in the component
+$`e_{a'} x e_a`. A valley $`v` from $`a` to $`b` of bottom $`m` pairs with the valley from $`b` to
+$`a'` of bottom $`b - m`: by the product formula {name}`TauCeti.signlessPreprojectiveAValley_mul`,
+the product of the latter with a valley from $`a` to $`b` of bottom $`m'` vanishes for $`m' < m` and
+is, up to sign, the valley from $`a` to $`a'` of bottom $`m' - m` otherwise. So the functional takes
+this product to $`\pm1` when $`m' = m` and to $`0` otherwise, and the Gram matrix of
+$`(x, y) \mapsto \varphi(x \cdot y)` between the corners $`e_{a'} \Pi e_b` and $`e_b \Pi e_a` is a
+signed permutation matrix. Hence $`\varphi` is a Frobenius functional, over every field,
+characteristic two included, and $`\Pi` is left and right self-injective. Since $`A_n` is bipartite,
+$`\Pi` is the preprojective algebra of each orientation of $`A_n` up to a sign rescaling of the
+arrows, so these preprojective algebras are self-injective as well.
 
-The vertex `a'` paired with `a` is the image of `a` under the Nakayama permutation
-`a ↦ n - 1 - a` of type `A`; socles of the vertex projectives are not computed here.
+The vertex $`a'` paired with $`a` is the image of $`a` under the Nakayama permutation
+$`a \mapsto n - 1 - a` of type $`A`; socles of the vertex projectives are not computed here.
 
 ## Main definitions
 
-* `TauCeti.signlessPreprojectiveAFrobeniusFunctional`: the Frobenius functional.
+* {forward}`TauCeti.signlessPreprojectiveAFrobeniusFunctional`: the Frobenius functional.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveAFrobeniusFunctional_valley`: its value on each basis valley.
-* `TauCeti.isFrobeniusFunctional_signlessPreprojectiveAFrobeniusFunctional`: it is a Frobenius
-  functional.
-* `TauCeti.moduleInjective_signlessPreprojectiveAlgebra_A` and
-  `TauCeti.moduleInjective_op_signlessPreprojectiveAlgebra_A`: the signless algebra of `Aₙ` is
-  left and right self-injective.
-* `TauCeti.moduleInjective_preprojectiveAlgebra_A` and
-  `TauCeti.moduleInjective_op_preprojectiveAlgebra_A`: the preprojective algebra of every
-  orientation of `Aₙ` is left and right self-injective.
+* {forward}`TauCeti.signlessPreprojectiveAFrobeniusFunctional_valley`: its value on each basis
+  valley.
+* {forward}`TauCeti.isFrobeniusFunctional_signlessPreprojectiveAFrobeniusFunctional`: it is a
+  Frobenius functional.
+* {forward}`TauCeti.moduleInjective_signlessPreprojectiveAlgebra_A` and
+  {forward}`TauCeti.moduleInjective_op_signlessPreprojectiveAlgebra_A`: the signless algebra of
+  $`A_n` is left and right self-injective.
+* {forward}`TauCeti.moduleInjective_preprojectiveAlgebra_A` and
+  {forward}`TauCeti.moduleInjective_op_preprojectiveAlgebra_A`: the preprojective algebra of every
+  orientation of $`A_n` is left and right self-injective.
 
 ## References
 
-* C. M. Ringel, *The preprojective algebra of a quiver*, for the Frobenius property of the
+* C. M. Ringel, _The preprojective algebra of a quiver_, for the Frobenius property of the
   preprojective algebras of finite Dynkin type and their Nakayama permutation.
 * W. Crawley-Boevey, *Quiver algebras, weighted projective lines, and the Deligne--Simpson
   problem*, Section 1, for the preprojective algebra and its local relations.
@@ -78,7 +84,7 @@ local notation "e" => fun a : Fin (DynkinType.A n).rank => π (vertexIdempotent 
 
 /-! ### Vertex idempotents and corners -/
 
-/-- The vertex idempotents of `Π`, indexed by the vertices of `Aₙ`, are a complete orthogonal
+/-- The vertex idempotents of $`\Pi`, indexed by the vertices of $`A_n`, are a complete orthogonal
 family. -/
 private theorem completeOrthogonalIdempotents_e :
     CompleteOrthogonalIdempotents (e : Fin (DynkinType.A n).rank → Π) := by
@@ -88,7 +94,7 @@ private theorem completeOrthogonalIdempotents_e :
   ext a
   simp only [Function.comp_apply, vertexEquiv_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
 
-/-- The bottom `0` is an admissible bottom for valleys from `a` to `n - 1 - a`. -/
+/-- The bottom $`0` is an admissible bottom for valleys from {lean}`a` to $`n - 1 - a`. -/
 private theorem zero_mem_Icc_rev (a : Fin (DynkinType.A n).rank) :
     0 ∈ Finset.Icc (a.val + a.rev.val + 1 - n) (min a.val a.rev.val) := by
   have := a.isLt
@@ -98,8 +104,8 @@ private theorem zero_mem_Icc_rev (a : Fin (DynkinType.A n).rank) :
 
 /-! ### The socle coefficients and the Frobenius functional -/
 
-/-- The coefficient of the bottom-`0` valley in the component of an element in the corner from
-`a` to `n - 1 - a`. -/
+/-- The coefficient of the bottom-$`0` valley in the component of an element in the corner from
+{lean}`a` to $`n - 1 - a`. -/
 private noncomputable def socleCoeff (a : Fin (DynkinType.A n).rank) : Π →ₗ[k] k :=
   FunLike.evalLinearMap k (↥(Finset.Icc (a.val + a.rev.val + 1 - n) (min a.val a.rev.val)) →₀ k)
       ⟨0, zero_mem_Icc_rev a⟩ ∘ₗ
@@ -126,8 +132,8 @@ private theorem socleCoeff_eq_zero (a : Fin (DynkinType.A n).rank) {y : Π}
     (h : e a.rev * y * e a = 0) : socleCoeff k a y = 0 := by
   rw [socleCoeff_congr k a (y' := 0) (by rw [h, mul_zero, zero_mul]), map_zero]
 
-/-- On the corner from `a` to `n - 1 - a`, the socle coefficient of a basis valley is `1` for the
-valley of bottom `0`, and `0` otherwise. -/
+/-- On the corner from {lean}`a` to $`n - 1 - a`, the socle coefficient of a basis valley is $`1`
+for the valley of bottom $`0`, and $`0` otherwise. -/
 private theorem socleCoeff_valley_rev (a : Fin (DynkinType.A n).rank) {m : ℕ}
     (hm : m ∈ Finset.Icc (a.val + a.rev.val + 1 - n) (min a.val a.rev.val)) :
     socleCoeff k a (signlessPreprojectiveAValley k a a.rev m) = if m = 0 then 1 else 0 := by
@@ -143,15 +149,15 @@ private theorem socleCoeff_valley_rev (a : Fin (DynkinType.A n).rank) {m : ℕ}
   rw [socleCoeff_apply, hv, Module.Basis.repr_self, Finsupp.single_apply]
   simp only [Subtype.ext_iff, eq_comm (a := m)]
 
-/-- **The Frobenius functional of the signless preprojective algebra of `Aₙ`.** For each vertex
-`a`, it reads the coefficient of the valley of bottom `0` from `a` to `n - 1 - a`, a path of
-length `n - 1`, in the component of its argument in the corner `e_{n - 1 - a} Π e_a`, and it
+/-- *The Frobenius functional of the signless preprojective algebra of $`A_n`.* For each vertex
+$`a`, it reads the coefficient of the valley of bottom $`0` from $`a` to $`n - 1 - a`, a path of
+length $`n - 1`, in the component of its argument in the corner $`e_{n - 1 - a} \Pi e_a`, and it
 adds these coefficients. -/
 noncomputable def signlessPreprojectiveAFrobeniusFunctional : Π →ₗ[k] k :=
   ∑ a, socleCoeff k a
 
-/-- **The Frobenius functional on the valley basis.** It takes the value `1` on the valley of
-bottom `0` from `a` to `n - 1 - a`, and vanishes on every other basis valley. -/
+/-- *The Frobenius functional on the valley basis.* It takes the value $`1` on the valley of
+bottom $`0` from {lean}`a` to $`n - 1 - a`, and vanishes on every other basis valley. -/
 theorem signlessPreprojectiveAFrobeniusFunctional_valley (a b : Fin (DynkinType.A n).rank) {m : ℕ}
     (hm : m ∈ Finset.Icc (a.val + b.val + 1 - n) (min a.val b.val)) :
     signlessPreprojectiveAFrobeniusFunctional k (signlessPreprojectiveAValley k a b m) =
@@ -176,8 +182,8 @@ theorem signlessPreprojectiveAFrobeniusFunctional_valley (a b : Fin (DynkinType.
 
 /-! ### The Gram matrix -/
 
-/-- Pairing against an element of the corner from `b` to `n - 1 - a` only sees the component of
-the second factor in the corner from `a` to `b`. -/
+/-- Pairing against an element of the corner from {lean}`b` to $`n - 1 - a` only sees the component
+of the second factor in the corner from {lean}`a` to {lean}`b`. -/
 private theorem signlessPreprojectiveAFrobeniusFunctional_mul_eq (a b : Fin (DynkinType.A n).rank)
     {x : Π} (hx : x ∈ cornerSubmodule k (e a.rev) (e b)) (y : Π) :
     signlessPreprojectiveAFrobeniusFunctional k (x * y) =
@@ -194,9 +200,9 @@ private theorem signlessPreprojectiveAFrobeniusFunctional_mul_eq (a b : Fin (Dyn
         he.ortho (Fin.rev_injective.ne ha), zero_mul]
     simp only [← mul_assoc, hx0, zero_mul]
 
-/-- **The Gram matrix is a signed permutation matrix.** The valley from `b` to `n - 1 - a` of
-bottom `b - m` pairs with the valley from `a` to `b` of bottom `m'` to a sign if `m' = m`, and to
-`0` otherwise. -/
+/-- *The Gram matrix is a signed permutation matrix.* The valley from {lean}`b` to $`n - 1 - a` of
+bottom $`b - m` pairs with the valley from {lean}`a` to {lean}`b` of bottom {lean}`m'` to a sign if
+$`m' = m`, and to $`0` otherwise. -/
 private theorem signlessPreprojectiveAFrobeniusFunctional_valley_mul_valley
     (a b : Fin (DynkinType.A n).rank) {m m' : ℕ}
     (hm : m ∈ Finset.Icc (a.val + b.val + 1 - n) (min a.val b.val))
@@ -227,8 +233,8 @@ private theorem signlessPreprojectiveAFrobeniusFunctional_valley_mul_valley
 
 /-! ### The Frobenius property -/
 
-/-- **The signless algebra of `Aₙ` is Frobenius**: `(x, y) ↦ φ (x * y)` is nondegenerate on both
-sides, over every field. -/
+/-- *The signless algebra of $`A_n` is Frobenius*: $`(x, y) \mapsto \varphi(x \cdot y)` is
+nondegenerate on both sides, over every field. -/
 theorem isFrobeniusFunctional_signlessPreprojectiveAFrobeniusFunctional :
     (signlessPreprojectiveAFrobeniusFunctional k (n := n)).IsFrobeniusFunctional := by
   classical
@@ -261,15 +267,15 @@ theorem isFrobeniusFunctional_signlessPreprojectiveAFrobeniusFunctional :
     _ = ∑ a, ∑ b, e b * y * e a := by simp only [Finset.sum_mul, Finset.mul_sum]
     _ = 0 := by simp only [hcorner, Finset.sum_const_zero]
 
-/-- **The signless algebra of `Aₙ` is left self-injective** over every field. -/
+/-- *The signless algebra of $`A_n` is left self-injective* over every field. -/
 theorem moduleInjective_signlessPreprojectiveAlgebra_A : Module.Injective Π Π :=
   (isFrobeniusFunctional_signlessPreprojectiveAFrobeniusFunctional k).moduleInjective_self
 
-/-- **The signless algebra of `Aₙ` is right self-injective** over every field. -/
+/-- *The signless algebra of $`A_n` is right self-injective* over every field. -/
 theorem moduleInjective_op_signlessPreprojectiveAlgebra_A : Module.Injective Πᵐᵒᵖ Π :=
   (isFrobeniusFunctional_signlessPreprojectiveAFrobeniusFunctional k).moduleInjective_op_self
 
-/-! ### Every orientation of `Aₙ` -/
+/-! ### Every orientation of $`A_n` -/
 
 section Orientation
 
@@ -277,8 +283,8 @@ attribute [local instance] RingHomInvPair.of_ringEquiv
 
 variable (o : Orientation (diagramGraph (DynkinType.A n).cartanMatrix))
 
-/-- The signless algebra of the bipartite `Aₙ` graph is the preprojective algebra of each of its
-orientations, through the sign rescaling read from the parity colouring of `Aₙ`. -/
+/-- The signless algebra of the bipartite $`A_n` graph is the preprojective algebra of each of its
+orientations, through the sign rescaling read from the parity colouring of $`A_n`. -/
 private noncomputable def aSignlessEquivPreprojective :
     Π ≃ₐ[k] preprojectiveAlgebra k (OrientedQuiver AG o) :=
   (orientationSignlessPreprojectiveAlgebraEquiv o k).trans
@@ -286,7 +292,7 @@ private noncomputable def aSignlessEquivPreprojective :
       (c := fun i => diagramGraphAColoring n ((OrientedQuiver.vertexEquiv _ o).symm i))
       fun _ _ a => (diagramGraphAColoring n).valid a.val)
 
-/-- **The preprojective algebra of every orientation of `Aₙ` is left self-injective** over every
+/-- *The preprojective algebra of every orientation of $`A_n` is left self-injective* over every
 field. -/
 theorem moduleInjective_preprojectiveAlgebra_A :
     Module.Injective (preprojectiveAlgebra k (OrientedQuiver AG o))
@@ -295,7 +301,7 @@ theorem moduleInjective_preprojectiveAlgebra_A :
   .of_ringEquiv (aSignlessEquivPreprojective k o).toRingEquiv
     (aSignlessEquivPreprojective k o).toRingEquiv.toSemilinearEquiv
 
-/-- **The preprojective algebra of every orientation of `Aₙ` is right self-injective** over every
+/-- *The preprojective algebra of every orientation of $`A_n` is right self-injective* over every
 field. -/
 theorem moduleInjective_op_preprojectiveAlgebra_A :
     Module.Injective (preprojectiveAlgebra k (OrientedQuiver AG o))ᵐᵒᵖ

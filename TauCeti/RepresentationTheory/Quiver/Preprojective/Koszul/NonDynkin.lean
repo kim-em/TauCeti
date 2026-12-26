@@ -12,59 +12,63 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.Ba
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.FiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.InfiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Superadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszulity of the preprojective algebras of non-Dynkin quivers
 
-Let `Π = Π_k(Q)` be the preprojective algebra of a finite quiver over a field `k`. The Koszul
-complex of the vertex module `S_v`,
+Let $`\Pi = \Pi_k(Q)` be the preprojective algebra of a finite quiver over a field $`k`. The Koszul
+complex of the vertex module $`S_v`,
 
-```text
+```
 0 ⟶ e_v Π ⟶ ⨁_{b : w ⟶ v} e_w Π ⟶ e_v Π ⟶ S_v ⟶ 0,
 ```
 
-is exact except possibly at its left end, whose defect consists of the `y ∈ e_v Π` killed by every
-arrow `b*` of the doubled quiver leaving `v`. A connected simple graph which is not a Dynkin
-diagram carries, in every orientation, a **positive superadditive weight**: a weight `δ` on the
-vertices of the oriented quiver with `δ_i > 0` and
-`2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at every vertex
-(`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`). Such a weight
-makes the quiver-level Koszul machinery of
-`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_two_mul_le_sum`
-(`Koszul/Superadditive.lean`) exact, so for every orientation of a connected non-Dynkin graph,
-trees such as `D~ₙ`, `E₆~`, `E₇~` and `E₈~` included, the Koszul complexes are projective
-resolutions and the matrix Hilbert series of `Π` is `((1 + t²) I - t A)⁻¹`. This is the theorem of
-Etingof and Eu; for orientations of graphs which are not trees it is already
-`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_isAcyclic`.
+is exact except possibly at its left end, whose defect consists of the $`y \in e_v \Pi` killed by
+every arrow $`b^*` of the doubled quiver leaving $`v`. A connected simple graph which is not a
+Dynkin diagram carries, in every orientation, a *positive superadditive weight*: a weight $`\delta`
+on the vertices of the oriented quiver with $`\delta_i > 0` and
+$`2 \delta_i \le \sum_j (\#(i \to j) + \#(j \to i)) \delta_j` at every vertex
+({forward}`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`). Such a
+weight makes the quiver-level Koszul machinery of
+{name}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_two_mul_le_sum`
+({module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Superadditive`) exact, so for
+every orientation of a connected non-Dynkin graph, trees such as $`\tilde{D}_n`, $`\tilde{E}_6`,
+$`\tilde{E}_7` and $`\tilde{E}_8` included, the Koszul complexes are projective resolutions and the
+matrix Hilbert series of $`\Pi` is $`((1 + t^2) I - t A)^{-1}`. This is the theorem of Etingof and
+Eu; for orientations of graphs which are not trees it is already
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.NonTree")}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_isAcyclic`.
 
 ## Main results
 
-* `TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`: every
+* {forward}`TauCeti.exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso`: every
   orientation of a connected graph which is not a Dynkin diagram carries a positive superadditive
   weight on its oriented quiver.
-* `TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_exists_dynkinType_iso`:
-  **the Koszul complex of every vertex module of every such orientation is exact at its left
-  end.**
-* `TauCeti.preprojectiveKoszulLeft_injective_of_not_exists_dynkinType_iso`: injectivity of the
-  bundled map.
-* `TauCeti.isLinear_preprojectiveGradedKoszulResolution_of_not_exists_dynkinType_iso`: the graded
-  Koszul complexes are then linear projective resolutions.
-* `TauCeti.mul_preprojectiveHilbertSeries_eq_one_of_not_exists_dynkinType_iso` and
-  `TauCeti.preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso`: **the matrix Hilbert
-  series of the preprojective algebra of a connected non-Dynkin graph in every orientation is
-  `((1 + t²) I - t A)⁻¹`.**
+* {forward}`TauCeti.forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_exists_dynkinType_iso`:
+  *the Koszul complex of every vertex module of every such orientation is exact at its left end.*
+* {forward}`TauCeti.preprojectiveKoszulLeft_injective_of_not_exists_dynkinType_iso`: injectivity of
+  the bundled map.
+* {forward}`TauCeti.isLinear_preprojectiveGradedKoszulResolution_of_not_exists_dynkinType_iso`: the
+  graded Koszul complexes are then linear projective resolutions.
+* {forward}`TauCeti.mul_preprojectiveHilbertSeries_eq_one_of_not_exists_dynkinType_iso` and
+  {forward}`TauCeti.preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso`: *the matrix
+  Hilbert series of the preprojective algebra of a connected non-Dynkin graph in every orientation
+  is $`((1 + t^2) I - t A)^{-1}`.*
 
-* `forall_preprojectiveKoszulLeft_injective_iff` and
-  `forall_preprojectiveKoszulLeft_injective_iff_not_finiteDimensional`: **the Koszulity dichotomy
-  for preprojective algebras of oriented graphs**: the left Koszul differential is injective at
-  every vertex if and only if the graph is not a Dynkin diagram, and if and only if the
-  preprojective algebra is infinite-dimensional.
+* {forward (full := TauCeti.forall_preprojectiveKoszulLeft_injective_iff)}`forall_preprojectiveKoszulLeft_injective_iff`
+  and
+  {forward (full := TauCeti.forall_preprojectiveKoszulLeft_injective_iff_not_finiteDimensional)}`forall_preprojectiveKoszulLeft_injective_iff_not_finiteDimensional`:
+  *the Koszulity dichotomy for preprojective algebras of oriented graphs*: the left Koszul
+  differential is injective at every vertex if and only if the graph is not a Dynkin diagram, and if
+  and only if the preprojective algebra is infinite-dimensional.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
   Res. Lett. 14 (2007), for the theorem.
-* I. M. Gelfand and V. A. Ponomarev, *Model algebras and representations of graphs*, Funct. Anal.
+* I. M. Gelfand and V. A. Ponomarev, _Model algebras and representations of graphs_, Funct. Anal.
   Appl. 13 (1979), where the preprojective algebra is introduced.
 -/
 
@@ -103,11 +107,12 @@ theorem exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso :
   simp only [e, OrientedQuiver.vertexEquiv_apply, OrientedQuiver.vertexEquiv_symm_vertex]
   exact (hδle i).trans_eq (OrientedQuiver.sum_card_hom_add_card_hom_mul G o δ i).symm
 
-/-- **Exactness of the Koszul complex at its left end, for a connected non-Dynkin graph.** Let `G`
-be a connected finite simple graph which is not isomorphic to the diagram of any valid Dynkin type,
-and `o` any orientation of `G`. If `y = e_v y` in the preprojective algebra of `o` over a field
-`k`, then `b* y = 0` for every arrow `b` of the doubled quiver into `v` exactly when `y = 0`. This
-covers the non-Dynkin trees, such as the affine diagrams `D~ₙ`, `E₆~`, `E₇~` and `E₈~`. -/
+/-- *Exactness of the Koszul complex at its left end, for a connected non-Dynkin graph.* Let
+{lean}`G` be a connected finite simple graph which is not isomorphic to the diagram of any valid
+Dynkin type, and {lean}`o` any orientation of {lean}`G`. If $`y = e_v y` in the preprojective
+algebra of {lean}`o` over a field {lean}`k`, then {forward_lean}`b* y = 0` for every arrow $`b` of
+the doubled quiver into {lean}`v` exactly when $`y = 0`. This covers the non-Dynkin trees, such as
+the affine diagrams $`\tilde{D}_n`, $`\tilde{E}_6`, $`\tilde{E}_7` and $`\tilde{E}_8`. -/
 theorem forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_not_exists_dynkinType_iso
     (v : OrientedQuiver G o) {y : preprojectiveAlgebra k (OrientedQuiver G o)}
     (hy : preprojectiveMk k (OrientedQuiver G o) (doubledVertexIdempotent k v) * y = y) :
@@ -137,8 +142,8 @@ theorem isLinear_preprojectiveGradedKoszulResolution_of_not_exists_dynkinType_is
 
 variable [DecidableEq (OrientedQuiver G o)]
 
-/-- For every orientation of a connected non-Dynkin graph, `((1 + X²) I - X A) H = I`, where `A`
-counts doubled arrows and `H` is the matrix Hilbert series of the preprojective algebra. -/
+/-- For every orientation of a connected non-Dynkin graph, $`((1 + X^2) I - X A) H = I`, where $`A`
+counts doubled arrows and $`H` is the matrix Hilbert series of the preprojective algebra. -/
 theorem mul_preprojectiveHilbertSeries_eq_one_of_not_exists_dynkinType_iso :
     (((1 : PowerSeries ℤ) + PowerSeries.X ^ 2) •
         (1 : Matrix (OrientedQuiver G o) (OrientedQuiver G o) (PowerSeries ℤ)) -
@@ -149,9 +154,9 @@ theorem mul_preprojectiveHilbertSeries_eq_one_of_not_exists_dynkinType_iso :
     exists_pos_two_mul_le_sum_orientedQuiver_of_not_exists_dynkinType_iso hG hD o
   exact mul_preprojectiveHilbertSeries_eq_one_of_two_mul_le_sum k hδ hδle
 
-/-- **The Hilbert series of the preprojective algebra of a connected non-Dynkin graph.** For every
+/-- *The Hilbert series of the preprojective algebra of a connected non-Dynkin graph.* For every
 orientation of a connected finite simple graph which is not a Dynkin diagram, the matrix Hilbert
-series of its preprojective algebra over any field is `((1 + X²) I - X A)⁻¹`. -/
+series of its preprojective algebra over any field is $`((1 + X^2) I - X A)^{-1}`. -/
 theorem preprojectiveHilbertSeries_eq_inv_of_not_exists_dynkinType_iso :
     preprojectiveHilbertSeries k (OrientedQuiver G o) =
       (((1 : PowerSeries ℤ) + PowerSeries.X ^ 2) •
@@ -180,10 +185,10 @@ theorem exists_not_preprojectiveKoszulLeft_injective_of_finiteDimensional
     exists_ne_zero_forall_preprojectiveMk_ofArrow_reverse_mul_eq_zero k Q
   exact ⟨v, fun h => hy0 ((preprojectiveKoszulLeft_injective_iff k v).1 h y hy hb)⟩
 
-/-- **The Koszulity dichotomy for preprojective algebras of oriented graphs**: for a connected
-finite simple graph `G` and any orientation `o` of `G`, the left Koszul differential of
-`Π_k(OrientedQuiver G o)` is injective at every vertex if and only if `G` is not isomorphic to the
-diagram of any valid Dynkin type. -/
+/-- *The Koszulity dichotomy for preprojective algebras of oriented graphs*: for a connected finite
+simple graph {lean}`G` and any orientation {lean}`o` of {lean}`G`, the left Koszul differential of
+$`\Pi_k` = {lean}`preprojectiveAlgebra k (OrientedQuiver G o)` is injective at every vertex if and
+only if {lean}`G` is not isomorphic to the diagram of any valid Dynkin type. -/
 theorem forall_preprojectiveKoszulLeft_injective_iff (hG : G.Connected) (o : Orientation G) :
     (∀ v : OrientedQuiver G o, Function.Injective (preprojectiveKoszulLeft k v)) ↔
       ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix) := by
@@ -196,9 +201,10 @@ theorem forall_preprojectiveKoszulLeft_injective_iff (hG : G.Connected) (o : Ori
     exists_not_preprojectiveKoszulLeft_injective_of_finiteDimensional k (Q := OrientedQuiver G o)
   exact hv (h v)
 
-/-- For a connected finite simple graph `G` and any orientation `o` of `G`, the left Koszul
-differential of `Π_k(OrientedQuiver G o)` is injective at every vertex if and only if
-`Π_k(OrientedQuiver G o)` is infinite-dimensional. -/
+/-- For a connected finite simple graph {lean}`G` and any orientation {lean}`o` of {lean}`G`, the
+left Koszul differential of $`\Pi_k` = {lean}`preprojectiveAlgebra k (OrientedQuiver G o)` is
+injective at every vertex if and only if $`\Pi_k` =
+{lean}`preprojectiveAlgebra k (OrientedQuiver G o)` is infinite-dimensional. -/
 theorem forall_preprojectiveKoszulLeft_injective_iff_not_finiteDimensional
     (hG : G.Connected) (o : Orientation G) :
     (∀ v : OrientedQuiver G o, Function.Injective (preprojectiveKoszulLeft k v)) ↔

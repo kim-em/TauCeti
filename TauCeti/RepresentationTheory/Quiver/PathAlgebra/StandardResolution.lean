@@ -11,61 +11,72 @@ public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 import TauCeti.Algebra.Module.Projective.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard resolution of a module over a path algebra
 
-Let `A = kQ` be the path algebra of a quiver `Q` with finitely many vertices over a commutative
-ring `k`, with vertex idempotents `eᵥ`. Every left `A`-module `M` has the **standard resolution**
+Let $`A = kQ` be the path algebra of a quiver $`Q` with finitely many vertices over a commutative
+ring $`k`, with vertex idempotents $`e_v`. Every left $`A`-module $`M` has the *standard resolution*
 
-```text
+```
 0 ⟶ ⨁_{b : i ⟶ j} A eⱼ ⊗_k eᵢ M ⟶ ⨁_v A eᵥ ⊗_k eᵥ M ⟶ M ⟶ 0,
 x ⊗ m ↦ x b ⊗ m - x ⊗ b m   (from the component of `b`),
 x ⊗ m ↦ x m,
 ```
 
-a short exact sequence of `A`-modules. Its two left terms are projective when `M` is projective
-over `k`, so over a field every `A`-module has projective dimension at most one, and all
-`Extⁿ_A(M, N)` with `n ≥ 2` vanish: a path algebra over a field is hereditary. Neither acyclicity
-of `Q` nor any finiteness of `M` is needed, and there may be infinitely many arrows; the one-loop
-quiver, whose path algebra is the polynomial ring `k[X]`, is included.
+a short exact sequence of $`A`-modules. Its two left terms are projective when $`M` is projective
+over $`k`, so over a field every $`A`-module has projective dimension at most one, and all
+$`\operatorname{Ext}^n_A(M, N)` with $`n \ge 2` vanish: a path algebra over a field is hereditary.
+Neither acyclicity of $`Q` nor any finiteness of $`M` is needed, and there may be infinitely many
+arrows; the one-loop quiver, whose path algebra is the polynomial ring $`k[X]`, is included.
 
-Both left terms are realized inside the modules `A ⊗_k M` and `(Σ i j, i ⟶ j) →₀ A ⊗_k M`, as
-ranges of `A`-linear idempotents. The vertex term is the range of `x ⊗ m ↦ ∑ᵥ x eᵥ ⊗ eᵥ m`
-(`TauCeti.PathAlgebra.standardVertexTerm`), and the arrow term the range of `x ⊗ m ↦ x eⱼ ⊗ eᵢ m`
-on the component of each arrow `b : i ⟶ j` (`TauCeti.PathAlgebra.standardArrowTerm`). As direct
-summands of modules `A ⊗_k V` with `V` projective over `k`, both are projective.
+Both left terms are realized inside the modules $`A \otimes_k M` and
+$`(\Sigma\, i\, j,\ i \longrightarrow j) \to_0 A \otimes_k M`, as ranges of $`A`-linear idempotents.
+The vertex term is the range of $`x \otimes m \mapsto \sum_v x e_v \otimes e_v m`
+({forward}`TauCeti.PathAlgebra.standardVertexTerm`), and the arrow term the range of
+$`x \otimes m \mapsto x e_j \otimes e_i m` on the component of each arrow $`b : i \longrightarrow j`
+({forward}`TauCeti.PathAlgebra.standardArrowTerm`). As direct summands of modules $`A \otimes_k V`
+with $`V` projective over $`k`, both are projective.
 
-Exactness is proved with a contracting homotopy of `k`-modules. For a path `q = bₙ ⋯ b₁` it
-sends `q ⊗ m` to `∑ᵣ bₙ ⋯ bᵣ₊₁ ⊗ bᵣ₋₁ ⋯ b₁ m` in the component of `bᵣ`. The differential undoes
-it up to the telescoping boundary `q ⊗ m - eₜ ⊗ q m`, and it undoes the differential exactly.
+Exactness is proved with a contracting homotopy of $`k`-modules. For a path $`q = b_n \cdots b_1` it
+sends $`q \otimes m` to $`\sum_r b_n \cdots b_{r+1} \otimes b_{r-1} \cdots b_1 m` in the component
+of $`b_r`. The differential undoes it up to the telescoping boundary
+$`q \otimes m - e_t \otimes q m`, and it undoes the differential exactly.
 
-Mathematically, the sequence is the standard bimodule resolution of `A`
-(`TauCeti.PathAlgebra.exact_arrowTensorDifferential_vertexTensorMul`) tensored over `A` with `M`.
-It is written out directly, so that no tensor product over the noncommutative ring `A` is needed.
+Mathematically, the sequence is the standard bimodule resolution of $`A`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.BimoduleResolution.Basic")}`TauCeti.PathAlgebra.exact_arrowTensorDifferential_vertexTensorMul`)
+tensored over $`A` with $`M`. It is written out directly, so that no tensor product over the
+noncommutative ring $`A` is needed.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.standardVertexTerm`, `TauCeti.PathAlgebra.standardArrowTerm`: the terms
-  `⨁_v A eᵥ ⊗_k eᵥ M` and `⨁_{b : i ⟶ j} A eⱼ ⊗_k eᵢ M`.
-* `TauCeti.PathAlgebra.standardDifferential`: the map `x ⊗ m ↦ x b ⊗ m - x ⊗ b m` between them.
-* `TauCeti.PathAlgebra.standardAugmentation`: the action map `x ⊗ m ↦ x m` onto `M`.
+* {forward}`TauCeti.PathAlgebra.standardVertexTerm`,
+  {forward}`TauCeti.PathAlgebra.standardArrowTerm`: the terms $`\bigoplus_v A e_v \otimes_k e_v M`
+  and $`\bigoplus_{b : i \longrightarrow j} A e_j \otimes_k e_i M`.
+* {forward}`TauCeti.PathAlgebra.standardDifferential`: the map
+  $`x \otimes m \mapsto x b \otimes m - x \otimes b m` between them.
+* {forward}`TauCeti.PathAlgebra.standardAugmentation`: the action map $`x \otimes m \mapsto x m`
+  onto $`M`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.standardDifferential_injective`,
-  `TauCeti.PathAlgebra.exact_standardDifferential_standardAugmentation` and
-  `TauCeti.PathAlgebra.standardAugmentation_surjective`: **the standard resolution is a short
-  exact sequence**, with projective terms by the instances on `standardVertexTerm` and
-  `standardArrowTerm`.
-* `TauCeti.hasProjectiveDimensionLT_two_pathAlgebra`: **path algebras are hereditary**: every
+* {forward}`TauCeti.PathAlgebra.standardDifferential_injective`,
+  {forward}`TauCeti.PathAlgebra.exact_standardDifferential_standardAugmentation` and
+  {forward}`TauCeti.PathAlgebra.standardAugmentation_surjective`: *the standard resolution is a
+  short exact sequence*, with projective terms by the instances on
+  {forward (full := TauCeti.PathAlgebra.standardVertexTerm)}`standardVertexTerm` and
+  {forward (full := TauCeti.PathAlgebra.standardArrowTerm)}`standardArrowTerm`.
+* {forward}`TauCeti.hasProjectiveDimensionLT_two_pathAlgebra`: *path algebras are hereditary*: every
   module over the path algebra over a field of a quiver with finitely many vertices has
   projective dimension at most one.
-* `TauCeti.subsingleton_ext_pathAlgebra`: `Extⁿ(M, N) = 0` for `n ≥ 2`.
+* {forward}`TauCeti.subsingleton_ext_pathAlgebra`: $`\operatorname{Ext}^n(M, N) = 0` for $`n \ge 2`.
 
 ## References
 
-* W. Crawley-Boevey, *Lectures on representations of quivers*, Section 1, the standard
+* W. Crawley-Boevey, _Lectures on representations of quivers_, Section 1, the standard
   resolution and its consequence (1).
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Section VII.1, for the finite acyclic case.
@@ -102,8 +113,9 @@ section Terms
 
 /-! ### The vertex term -/
 
-/-- The `kQ`-linear idempotent `x ⊗ m ↦ ∑ᵥ x eᵥ ⊗ eᵥ m` of `kQ ⊗_k M`, whose range is the
-vertex term `⨁_v kQ eᵥ ⊗_k eᵥ M` of the standard resolution. -/
+/-- The $`kQ`-linear idempotent $`x \otimes m \mapsto \sum_v x e_v \otimes e_v m` of
+$`kQ \otimes_k M`, whose range is the vertex term $`\bigoplus_v kQ e_v \otimes_k e_v M` of the
+standard resolution. -/
 noncomputable def standardVertexProjection : 𝒜 ⊗[k] M →ₗ[𝒜] 𝒜 ⊗[k] M :=
   ∑ v : Q, AlgebraTensorModule.map (LinearMap.toSpanSingleton 𝒜 𝒜 (ε v))
     (Algebra.lsmul k k M (ε v))
@@ -130,8 +142,8 @@ theorem isIdempotentElem_standardVertexProjection :
 
 variable (k Q M)
 
-/-- The vertex term `⨁_v kQ eᵥ ⊗_k eᵥ M` of the standard resolution, the range of the vertex
-projection on `kQ ⊗_k M`. -/
+/-- The vertex term $`\bigoplus_v kQ e_v \otimes_k e_v M` of the standard resolution, the range of
+the vertex projection on $`kQ \otimes_k M`. -/
 noncomputable def standardVertexTerm : Submodule 𝒜 (𝒜 ⊗[k] M) :=
   LinearMap.range (standardVertexProjection k Q M)
 
@@ -147,8 +159,8 @@ theorem standardVertexProjection_mem_standardVertexTerm (z : 𝒜 ⊗[k] M) :
     standardVertexProjection k Q M z ∈ standardVertexTerm k Q M :=
   ⟨z, rfl⟩
 
-/-- The vertex term is projective when `M` is projective over `k`, as a direct summand of
-`kQ ⊗_k M`. -/
+/-- The vertex term is projective when {lean}`M` is projective over {lean}`k`, as a direct summand
+of $`kQ \otimes_k M`. -/
 instance [Module.Projective k M] : Module.Projective 𝒜 (standardVertexTerm k Q M) :=
   Module.Projective.of_isCompl
     (LinearMap.IsIdempotentElem.isCompl isIdempotentElem_standardVertexProjection)
@@ -157,9 +169,11 @@ instance [Module.Projective k M] : Module.Projective 𝒜 (standardVertexTerm k 
 
 variable (k Q M)
 
-/-- The `kQ`-linear idempotent of the finitely supported families `(Σ i j, i ⟶ j) →₀ kQ ⊗_k M`
-acting by `x ⊗ m ↦ x eⱼ ⊗ eᵢ m` on the component of each arrow `b : i ⟶ j`. Its range is the
-arrow term `⨁_{b : i ⟶ j} kQ eⱼ ⊗_k eᵢ M` of the standard resolution. -/
+/-- The $`kQ`-linear idempotent of the finitely supported families
+$`(\Sigma\, i\, j,\ i \longrightarrow j) \to_0 kQ \otimes_k M` acting by
+$`x \otimes m \mapsto x e_j \otimes e_i m` on the component of each arrow
+$`b : i \longrightarrow j`. Its range is the arrow term
+$`\bigoplus_{b : i \longrightarrow j} kQ e_j \otimes_k e_i M` of the standard resolution. -/
 noncomputable def standardArrowProjection : (𝓕) →ₗ[𝒜] 𝓕 :=
   Finsupp.lsum ℕ fun b ↦ Finsupp.lsingle b ∘ₗ
     AlgebraTensorModule.map (LinearMap.toSpanSingleton 𝒜 𝒜 (ε b.2.1))
@@ -190,8 +204,8 @@ theorem isIdempotentElem_standardArrowProjection :
 
 variable (k Q M)
 
-/-- The arrow term `⨁_{b : i ⟶ j} kQ eⱼ ⊗_k eᵢ M` of the standard resolution, the range of the
-arrow projection. -/
+/-- The arrow term $`\bigoplus_{b : i \longrightarrow j} kQ e_j \otimes_k e_i M` of the standard
+resolution, the range of the arrow projection. -/
 noncomputable def standardArrowTerm : Submodule 𝒜 (𝓕) :=
   LinearMap.range (standardArrowProjection k Q M)
 
@@ -207,8 +221,8 @@ theorem standardArrowProjection_mem_standardArrowTerm (y : 𝓕) :
     standardArrowProjection k Q M y ∈ standardArrowTerm k Q M :=
   ⟨y, rfl⟩
 
-/-- The arrow term is projective when `M` is projective over `k`, as a direct summand of
-`(Σ i j, i ⟶ j) →₀ kQ ⊗_k M`. -/
+/-- The arrow term is projective when {lean}`M` is projective over {lean}`k`, as a direct summand of
+$`(\Sigma\, i\, j,\ i \longrightarrow j) \to_0 kQ \otimes_k M`. -/
 instance [Module.Projective k M] : Module.Projective 𝒜 (standardArrowTerm k Q M) :=
   -- Not `Module.Projective.of_isCompl` as for the vertex term: it needs the `AddCommGroup`
   -- structure of the finsupp, which does not unify with its `AddCommMonoid` structure here.
@@ -222,8 +236,8 @@ end Terms
 
 section Ambient
 
-/-- The differential `x ⊗ m ↦ x b ⊗ m - x ⊗ b m` on the component of each arrow `b`, defined on
-all of `(Σ i j, i ⟶ j) →₀ kQ ⊗_k M`. -/
+/-- The differential $`x \otimes m \mapsto x b \otimes m - x \otimes b m` on the component of each
+arrow $`b`, defined on all of $`(\Sigma\, i\, j,\ i \longrightarrow j) \to_0 kQ \otimes_k M`. -/
 noncomputable def standardArrowDifferential : (𝓕) →ₗ[𝒜] 𝒜 ⊗[k] M :=
   Finsupp.lsum ℕ fun b ↦
     AlgebraTensorModule.map (LinearMap.toSpanSingleton 𝒜 𝒜 (ofArrow b.2.2 : 𝒜)) LinearMap.id -
@@ -246,9 +260,9 @@ section Homotopy
 
 variable {k Q M}
 
-/-- The contracting homotopy on `q ⊗ m`, for a path `q`: the sum, over the factorizations
-`q = q'' c q'` with `c` an arrow, of `q'' ⊗ q' m` in the component of `c`. It is defined by
-recursion on the last arrow of `q`. -/
+/-- The contracting homotopy on $`q \otimes m`, for a path $`q`: the sum, over the factorizations
+$`q = q'' c q'` with $`c` an arrow, of $`q'' \otimes q' m` in the component of $`c`. It is defined
+by recursion on the last arrow of $`q`. -/
 private noncomputable def homotopyPath : {s t : Q} → Quiver.Path s t → M →ₗ[k] 𝓕
   | _, _, .nil => 0
   | _, t, .cons q c => Algebra.lsmul k k 𝓕 (ofArrow c : 𝒜) ∘ₗ homotopyPath q +
@@ -264,7 +278,8 @@ private theorem homotopyPath_cons {s t t' : Q} (q : Quiver.Path s t) (c : t ⟶ 
       Finsupp.single ⟨t, t', c⟩ (ε t' ⊗ₜ[k] ((ofPath ⟨s, t, q⟩ : 𝒜) • m)) := by
   simp [homotopyPath]
 
-/-- The homotopy on `q ⊗ m` only sees the component `eₛ m` at the source `s` of `q`. -/
+/-- The homotopy on $`q \otimes m` only sees the component $`e_s m` at the source {lean}`s` of
+{lean}`q`. -/
 private theorem homotopyPath_vertexIdempotent_smul {s t : Q} (q : Quiver.Path s t) (m : M) :
     homotopyPath q (ε s • m) = homotopyPath (k := k) q m := by
   induction q with
@@ -272,7 +287,8 @@ private theorem homotopyPath_vertexIdempotent_smul {s t : Q} (q : Quiver.Path s 
   | cons q c ih =>
     rw [homotopyPath_cons, homotopyPath_cons, ih, smul_smul, ofPath_mul_vertexIdempotent]
 
-/-- The homotopy on a path whose first arrow is `c : i ⟶ j` splits off the term of `c`. -/
+/-- The homotopy on a path whose first arrow is $`c : i \longrightarrow j` splits off the term of
+{lean}`c`. -/
 private theorem homotopyPath_toPath_comp {i j t : Q} (c : i ⟶ j) (q : Quiver.Path j t) (m : M) :
     homotopyPath (c.toPath.comp q) m = homotopyPath q ((ofArrow c : 𝒜) • m) +
       Finsupp.single ⟨i, j, c⟩ ((ofPath ⟨j, t, q⟩ : 𝒜) ⊗ₜ[k] (ε i • m)) := by
@@ -286,8 +302,10 @@ private theorem homotopyPath_toPath_comp {i j t : Q} (c : i ⟶ j) (q : Quiver.P
       ofPath_mul_ofPath_of_comp]
     abel
 
-/-- The contracting homotopy `kQ ⊗_k M → (Σ i j, i ⟶ j) →₀ kQ ⊗_k M` of `k`-modules, sending
-`q ⊗ m`, for a path `q`, to `homotopyPath q m`. -/
+/-- The contracting homotopy
+$`kQ \otimes_k M \to ((\Sigma\, i\, j,\ i \longrightarrow j) \to_0 kQ \otimes_k M)` of
+{lean}`k`-modules, sending $`q \otimes m`, for a path $`q`, to $`\operatorname{homotopyPath}(q, m)`.
+-/
 private noncomputable def homotopy : 𝒜 ⊗[k] M →ₗ[k] 𝓕 :=
   TensorProduct.lift
     (liftLinear k fun q : Quiver.TotalPath Q ↦ homotopyPath (k := k) (M := M) q.2.2)
@@ -296,7 +314,8 @@ private theorem homotopy_ofPath_tmul {s t : Q} (q : Quiver.Path s t) (m : M) :
     homotopy ((ofPath ⟨s, t, q⟩ : 𝒜) ⊗ₜ[k] m) = homotopyPath q m := by
   simp [homotopy]
 
-/-- The boundary of the homotopy on `q ⊗ m` telescopes to `q ⊗ eₛ m - eₜ ⊗ q m`. -/
+/-- The boundary of the homotopy on $`q \otimes m` telescopes to
+$`q \otimes e_s m - e_t \otimes q m`. -/
 private theorem standardArrowDifferential_homotopyPath {s t : Q} (q : Quiver.Path s t)
     (m : M) :
     standardArrowDifferential k Q M (homotopyPath q m) =
@@ -309,7 +328,8 @@ private theorem standardArrowDifferential_homotopyPath {s t : Q} (q : Quiver.Pat
       ofArrow_mul_vertexIdempotent_self, vertexIdempotent_mul_ofArrow_self]
     abel
 
-/-- The vertex projection of `q ⊗ m`, for a path `q` from `s`, is `q ⊗ eₛ m`. -/
+/-- The vertex projection of $`q \otimes m`, for a path {lean}`q` from {lean}`s`, is
+$`q \otimes e_s m`. -/
 private theorem standardVertexProjection_ofPath_tmul {s t : Q} (q : Quiver.Path s t)
     (m : M) :
     standardVertexProjection k Q M ((ofPath ⟨s, t, q⟩ : 𝒜) ⊗ₜ[k] m) =
@@ -318,7 +338,8 @@ private theorem standardVertexProjection_ofPath_tmul {s t : Q} (q : Quiver.Path 
     ofPath_mul_vertexIdempotent]
   rw [ofPath_mul_vertexIdempotent_of_ne _ hv, zero_tmul]
 
-/-- The vertex projection of `1 ⊗ q m`, for a path `q` to `t`, is `eₜ ⊗ q m`. -/
+/-- The vertex projection of $`1 \otimes q m`, for a path {lean}`q` to {lean}`t`, is
+$`e_t \otimes q m`. -/
 private theorem standardVertexProjection_one_tmul_ofPath_smul {s t : Q}
     (q : Quiver.Path s t) (m : M) :
     standardVertexProjection k Q M ((1 : 𝒜) ⊗ₜ[k] ((ofPath ⟨s, t, q⟩ : 𝒜) • m)) =
@@ -327,8 +348,9 @@ private theorem standardVertexProjection_one_tmul_ofPath_smul {s t : Q}
     one_mul, smul_smul, vertexIdempotent_mul_ofPath]
   rw [smul_smul, vertexIdempotent_mul_ofPath_of_ne _ hv, zero_smul, tmul_zero]
 
-/-- **The differential after the homotopy** is the identity on the vertex term, up to the
-boundary term `π (1 ⊗ x m)` of the augmentation: `d (h z) = π z - π (1 ⊗ ε z)`. -/
+/-- *The differential after the homotopy* is the identity on the vertex term, up to the boundary
+term $`\pi(1 \otimes x m)` of the augmentation: $`d(h(z)) = \pi(z) - \pi(1 \otimes \varepsilon(z))`.
+-/
 private theorem standardArrowDifferential_homotopy (z : 𝒜 ⊗[k] M) :
     standardArrowDifferential k Q M (homotopy z) =
       standardVertexProjection k Q M z -
@@ -346,7 +368,7 @@ private theorem standardArrowDifferential_homotopy (z : 𝒜 ⊗[k] M) :
       standardVertexProjection_ofPath_tmul, standardVertexProjection_one_tmul_ofPath_smul]
   exact LinearMap.congr_fun key z
 
-/-- **The homotopy after the differential** is the arrow projection: `h (d y) = π y`. -/
+/-- *The homotopy after the differential* is the arrow projection: $`h(d(y)) = \pi(y)`. -/
 private theorem homotopy_standardArrowDifferential (y : 𝓕) :
     homotopy (standardArrowDifferential k Q M y) = standardArrowProjection k Q M y := by
   classical
@@ -383,7 +405,7 @@ section Exactness
 
 variable {k Q M}
 
-/-- The augmentation vanishes on the image of the differential: `x b m - x (b m) = 0`. -/
+/-- The augmentation vanishes on the image of the differential: $`x b m - x (b m) = 0`. -/
 private theorem tensorSMul_standardArrowDifferential (y : 𝓕) :
     tensorSMul k 𝒜 M (standardArrowDifferential k Q M y) = 0 := by
   induction y using Finsupp.induction_linear with
@@ -394,7 +416,7 @@ private theorem tensorSMul_standardArrowDifferential (y : 𝓕) :
     | add z z' hz hz' => rw [Finsupp.single_add, map_add, map_add, hz, hz', add_zero]
     | tmul x m => simp [mul_smul]
 
-/-- The augmentation is unchanged by the vertex projection, since `∑ᵥ eᵥ = 1`. -/
+/-- The augmentation is unchanged by the vertex projection, since $`\sum_v e_v = 1`. -/
 private theorem tensorSMul_standardVertexProjection (z : 𝒜 ⊗[k] M) :
     tensorSMul k 𝒜 M (standardVertexProjection k Q M z) = tensorSMul k 𝒜 M z := by
   induction z using TensorProduct.inductionOn with
@@ -420,33 +442,36 @@ private theorem standardArrowDifferential_mem_standardVertexTerm {y : 𝓕}
 
 variable (k Q M)
 
-/-- The differential `⨁_{b : i ⟶ j} kQ eⱼ ⊗_k eᵢ M → ⨁_v kQ eᵥ ⊗_k eᵥ M` of the standard
-resolution, `x ⊗ m ↦ x b ⊗ m - x ⊗ b m` on the component of `b`. -/
+/-- The differential
+$`\bigoplus_{b : i \longrightarrow j} kQ e_j \otimes_k e_i M \to \bigoplus_v kQ e_v \otimes_k e_v M`
+of the standard resolution, $`x \otimes m \mapsto x b \otimes m - x \otimes b m` on the component of
+$`b`. -/
 noncomputable def standardDifferential : standardArrowTerm k Q M →ₗ[𝒜] standardVertexTerm k Q M :=
   ((standardArrowDifferential k Q M).domRestrict _).codRestrict _ fun y ↦
     standardArrowDifferential_mem_standardVertexTerm y.property
 
-/-- The augmentation `⨁_v kQ eᵥ ⊗_k eᵥ M → M` of the standard resolution, `x ⊗ m ↦ x m`. -/
+/-- The augmentation $`\bigoplus_v kQ e_v \otimes_k e_v M \to M` of the standard resolution,
+$`x \otimes m \mapsto x m`. -/
 noncomputable def standardAugmentation : standardVertexTerm k Q M →ₗ[𝒜] M :=
   (tensorSMul k 𝒜 M).domRestrict _
 
 variable {k Q M}
 
 /-- The differential of the standard resolution is the restriction of
-`standardArrowDifferential`. -/
+{name}`standardArrowDifferential`. -/
 @[simp]
 theorem coe_standardDifferential (y : standardArrowTerm k Q M) :
     ((standardDifferential k Q M y : standardVertexTerm k Q M) : 𝒜 ⊗[k] M) =
       standardArrowDifferential k Q M y :=
   (rfl)
 
-/-- The augmentation of the standard resolution is the restriction of `TauCeti.tensorSMul`. -/
+/-- The augmentation of the standard resolution is the restriction of {name}`TauCeti.tensorSMul`. -/
 @[simp]
 theorem standardAugmentation_apply (z : standardVertexTerm k Q M) :
     standardAugmentation k Q M z = tensorSMul k 𝒜 M z :=
   (rfl)
 
-/-- **The differential of the standard resolution is injective.** -/
+/-- *The differential of the standard resolution is injective.* -/
 theorem standardDifferential_injective : Function.Injective (standardDifferential k Q M) := by
   intro y y' h
   have h' : standardArrowDifferential k Q M y = standardArrowDifferential k Q M y' := by
@@ -455,7 +480,7 @@ theorem standardDifferential_injective : Function.Injective (standardDifferentia
     ← mem_standardArrowTerm_iff.1 y'.property, ← homotopy_standardArrowDifferential,
     ← homotopy_standardArrowDifferential, h']
 
-/-- **The standard resolution is exact in the middle**: the kernel of the augmentation is the
+/-- *The standard resolution is exact in the middle*: the kernel of the augmentation is the
 image of the differential. -/
 theorem exact_standardDifferential_standardAugmentation :
     Function.Exact (standardDifferential k Q M) (standardAugmentation k Q M) := by
@@ -475,8 +500,8 @@ theorem exact_standardDifferential_standardAugmentation :
     rw [standardAugmentation_apply, coe_standardDifferential]
     exact tensorSMul_standardArrowDifferential (y : 𝓕)
 
-/-- **The augmentation of the standard resolution is surjective**: `m` is the image of
-`∑ᵥ eᵥ ⊗ eᵥ m`. -/
+/-- *The augmentation of the standard resolution is surjective*: $`m` is the image of
+$`\sum_v e_v \otimes e_v m`. -/
 theorem standardAugmentation_surjective : Function.Surjective (standardAugmentation k Q M) :=
   fun m ↦ ⟨⟨_, standardVertexProjection_mem_standardVertexTerm (1 ⊗ₜ m)⟩, by
     rw [standardAugmentation_apply, tensorSMul_standardVertexProjection, tensorSMul_tmul, one_smul]⟩
@@ -511,7 +536,7 @@ private theorem hasProjectiveDimensionLT_two_of_isScalarTower (N : Type max u v 
   have : Module.Projective (pathAlgebra k Q) K := Module.Projective.of_equiv e.symm
   exact projective_iff_hasProjectiveDimensionLT_one.1 inferInstance
 
-/-- **Path algebras are hereditary.** Every module over the path algebra of a quiver with finitely
+/-- *Path algebras are hereditary.* Every module over the path algebra of a quiver with finitely
 many vertices, over a field, has projective dimension at most one. The quiver may have oriented
 cycles and infinitely many arrows, and the module need not be finitely generated. -/
 instance hasProjectiveDimensionLT_two_pathAlgebra [Small.{t} (pathAlgebra k Q)]
@@ -525,8 +550,9 @@ instance hasProjectiveDimensionLT_two_pathAlgebra [Small.{t} (pathAlgebra k Q)]
   exact ModuleCat.hasProjectiveDimensionLE_of_linearEquiv.{max u v w t, t}
     (M := ModuleCat.of (pathAlgebra k Q) N) (ULift.moduleEquiv (R := pathAlgebra k Q)) 1
 
-/-- **Higher `Ext` vanishes over a path algebra**: for modules `M` and `N` over the path algebra
-of a quiver with finitely many vertices over a field, `Extⁿ(M, N) = 0` for every `n ≥ 2`. -/
+/-- *Higher $`\operatorname{Ext}` vanishes over a path algebra*: for modules {lean}`M` and {lean}`N`
+over the path algebra of a quiver with finitely many vertices over a field,
+$`\operatorname{Ext}^n(M, N) = 0` for every $`n \ge 2`. -/
 theorem subsingleton_ext_pathAlgebra [Small.{t} (pathAlgebra k Q)]
     (M N : ModuleCat.{t} (pathAlgebra k Q)) {n : ℕ} (hn : 2 ≤ n) :
     Subsingleton (Abelian.Ext M N n) :=

@@ -10,27 +10,30 @@ public import TauCeti.Algebra.Category.ModuleCat.RepresentationFinite
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Gabriel
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite representation type of a quiver and of its path algebra
 
 For a quiver with finitely many paths, the quiver has finite representation type
-(`TauCeti.IsFiniteRepType`) exactly when its path algebra is representation-finite
-(`TauCeti.IsRepresentationFinite`). The equivalence `TauCeti.quiverRepEquivalence` between
-representations and path-algebra modules matches pointwise finite-dimensional representations
-with finitely generated modules, and preserves indecomposability, so it identifies the two
-skeletons of indecomposables.
+({name}`TauCeti.IsFiniteRepType`) exactly when its path algebra is representation-finite
+({name}`TauCeti.IsRepresentationFinite`). The equivalence {name}`TauCeti.quiverRepEquivalence`
+between representations and path-algebra modules matches pointwise finite-dimensional
+representations with finitely generated modules, and preserves indecomposability, so it identifies
+the two skeletons of indecomposables.
 
-With Gabriel's theorem (`TauCeti.isFiniteRepType_iff_titsForm_posDef`) this gives the
+With Gabriel's theorem ({name}`TauCeti.isFiniteRepType_iff_titsForm_posDef`) this gives the
 classification of the representation-finite path algebras: for a connected quiver with finitely
 many paths, the path algebra is representation-finite exactly when the Tits form is positive
-definite (`TauCeti.isRepresentationFinite_pathAlgebra_iff_titsForm_posDef`).
+definite ({forward}`TauCeti.isRepresentationFinite_pathAlgebra_iff_titsForm_posDef`).
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. I (2006), Chapters III and VII.
-* P. Gabriel, *Unzerlegbare Darstellungen I*, Manuscripta Math. **6** (1972), 71--103.
+* P. Gabriel, _Unzerlegbare Darstellungen I_, Manuscripta Math. *6* (1972), 71--103.
 -/
 
 public section
@@ -60,7 +63,7 @@ theorem isFiniteRepType_iff_isRepresentationFinite_pathAlgebra :
   rw [isFiniteRepType_iff, isRepresentationFinite_iff]
   exact (E.indecomposableEquivalence hfin).skeletonIsoCat.objEquiv.finite_iff
 
-/-- **Gabriel's theorem for path algebras.** For a finite connected quiver with finitely many paths,
+/-- *Gabriel's theorem for path algebras.* For a finite connected quiver with finitely many paths,
 the path algebra is representation-finite exactly when the Tits form is positive definite. -/
 theorem isRepresentationFinite_pathAlgebra_iff_titsForm_posDef [Fintype Q]
     [∀ a b : Q, Fintype (a ⟶ b)] (hconn : (Quiver.underlyingGraph Q).Connected) :

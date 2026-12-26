@@ -8,45 +8,56 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Affine.Tree
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.D.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Affine.E
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher Hochschild classes and non-formality of non-Dynkin trees
 
 Every finite tree which is not isomorphic to a Dynkin diagram contains a copy of an affine diagram
-`Dₙ` (`n ≥ 4`), `E₆`, `E₇` or `E₈`
-(`SimpleGraph.IsTree.isContained_affineDynkinType_of_not_exists_dynkinType_iso`). Combining the
-corresponding matrix-trace detections gives both a nonzero Hochschild class `HH^{n, 2 - n}` in
-arity `n ∈ {4, 6, 8, 12}` over every nontrivial commutative ring, and — both over every nontrivial
-`ℚ`-algebra and over every commutative ring `k` in which `(2 : k)` is not a unit (in particular in
-characteristic `2` and over `ℤ`) — a non-formal minimal strictly unital single-walk loop
-deformation in that arity. Hence neither the strict zigzag algebra on the relation quotient nor the
-public path-graded zigzag algebra `TauCeti.zigzagAlgebra k G` of a finite non-Dynkin tree is
-intrinsically formal (`SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal` and
-`SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isUnit_two`, the non-Dynkin
-implication of Liu and Wang's Theorem 1.1).
+$`D_n` ($`n \ge 4`), $`E_6`, $`E_7` or $`E_8`
+({name}`SimpleGraph.IsTree.isContained_affineDynkinType_of_not_exists_dynkinType_iso`). Combining
+the corresponding matrix-trace detections gives both a nonzero Hochschild class $`HH^{n, 2 - n}` in
+arity $`n \in \{4, 6, 8, 12\}` over every nontrivial commutative ring, and — both over every
+nontrivial $`\mathbb{Q}`-algebra and over every commutative ring $`k` in which $`(2 : k)` is not a
+unit (in particular in characteristic $`2` and over $`\mathbb{Z}`) — a non-formal minimal strictly
+unital single-walk loop deformation in that arity. Hence neither the strict zigzag algebra on the
+relation quotient nor the public path-graded zigzag algebra {name}`TauCeti.zigzagAlgebra` over
+$`k` of a finite non-Dynkin tree $`G` is intrinsically formal
+({forward}`SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal` and
+{forward}`SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isUnit_two`, the
+non-Dynkin implication of Liu and Wang's Theorem 1.1).
 
 ## Main results
 
-* `SimpleGraph.IsTree.exists_not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra`: over every
-  nontrivial commutative ring, a finite non-Dynkin tree has `HH^{n, 2 - n} ≠ 0` for some
-  `n ∈ {4, 6, 8, 12}`.
-* `SimpleGraph.IsTree.exists_not_isFormal_zigzagLoopAInfinityAlgebra`,
-  `SimpleGraph.IsTree.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra` (and their
-  `_of_not_isUnit_two` companions): over every nontrivial `ℚ`-algebra or when `(2 : k)` is not a
-  unit, some single-walk loop deformation in arity `4`, `6`, `8` or `12` is not formal and the
-  strict zigzag algebra is not intrinsically formal.
-* `SimpleGraph.IsTree.exists_isZigzagAInfinityDeformation_not_isFormal` and
-  `SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal` (and their `_of_not_isUnit_two`
-  companions): over every nontrivial `ℚ`-algebra or when `(2 : k)` is not a unit, every finite
-  non-Dynkin tree admits a non-formal `IsZigzagAInfinityDeformation` and fails
-  `IsZigzagAlgebraIntrinsicallyFormal`.
+* {forward}`SimpleGraph.IsTree.exists_not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra`: over
+  every nontrivial commutative ring, a finite non-Dynkin tree has $`HH^{n, 2 - n} \ne 0` for some
+  $`n \in \{4, 6, 8, 12\}`.
+* {forward}`SimpleGraph.IsTree.exists_not_isFormal_zigzagLoopAInfinityAlgebra`,
+  {forward}`SimpleGraph.IsTree.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra` (and their
+  companions
+  {forward}`SimpleGraph.IsTree.exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_not_isUnit_two`
+  and
+  {forward}`SimpleGraph.IsTree.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isUnit_two`):
+  over every nontrivial $`\mathbb{Q}`-algebra or when $`(2 : k)`
+  is not a unit, some single-walk loop deformation in arity $`4`, $`6`, $`8` or $`12` is not formal
+  and the strict zigzag algebra is not intrinsically formal.
+* {forward}`SimpleGraph.IsTree.exists_isZigzagAInfinityDeformation_not_isFormal` and
+  {forward}`SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal` (and their companions
+  {forward}`SimpleGraph.IsTree.exists_isZigzagAInfinityDeformation_not_isFormal_of_not_isUnit_two`
+  and {forward}`SimpleGraph.IsTree.not_isZigzagAlgebraIntrinsicallyFormal_of_not_isUnit_two`):
+  over every nontrivial $`\mathbb{Q}`-algebra or when $`(2 : k)`
+  is not a unit, every finite non-Dynkin tree admits a non-formal
+  {name}`TauCeti.IsZigzagAInfinityDeformation` and fails
+  {name}`TauCeti.IsZigzagAlgebraIntrinsicallyFormal`.
 
 ## References
 
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
   algebras*,
   https://arxiv.org/abs/2301.06757, Theorem 1.1 and Sections 3--4.
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27.
 -/
 
@@ -59,12 +70,13 @@ open TauCeti
 variable {k : Type*} [CommRing k] {V : Type*} [Finite V] {G : SimpleGraph V}
   {hns : ∀ i : V, ∃ j, G.Adj i j}
 
-/-- **The zigzag algebra of a non-Dynkin tree has a nonzero higher Hochschild class.** If a finite
-tree `G` is not isomorphic to the diagram of any valid Dynkin type, then over every nontrivial
-commutative ring the Hochschild cohomology `HH^{n, 2 - n}` of the strict zigzag algebra of `G` is
-nonzero for some `n ∈ {4, 6, 8, 12}`: some loop operation of a closed walk of length `n` is a
-Hochschild cocycle which is not a coboundary. In particular Kadeishvili's criterion
-`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt` does not apply. -/
+/-- *The zigzag algebra of a non-Dynkin tree has a nonzero higher Hochschild class.* If a finite
+tree {lean}`G` is not isomorphic to the diagram of any valid Dynkin type, then over every nontrivial
+commutative ring the Hochschild cohomology $`HH^{n, 2 - n}` of the strict zigzag algebra of
+{lean}`G` is nonzero for some $`n \in \{4, 6, 8, 12\}`: some loop operation of a closed walk of
+length $`n` is a Hochschild cocycle which is not a coboundary. In particular Kadeishvili's criterion
+{name}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt` does not
+apply. -/
 theorem exists_not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra [Nontrivial k] (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
     ∃ n : {n : ℕ // 1 < n}, (n : ℕ) ∈ ({4, 6, 8, 12} : Finset ℕ) ∧
@@ -82,8 +94,8 @@ theorem exists_not_hochschildVanishesAt_zigzagStrictAInfinityAlgebra [Nontrivial
   · exact ⟨⟨12, by norm_num⟩, by simp,
       not_hochschildVanishesAt_twelve_zigzagStrictAInfinityAlgebra h⟩
 
-/-- Common `Dₙ / E₆ / E₇ / E₈` case split for single-walk non-formality on non-Dynkin trees,
-parameterized by single-walk non-formality along copies of affine `E₆`, `E₇` and `E₈`. -/
+/-- Common $`D_n / E_6 / E_7 / E_8` case split for single-walk non-formality on non-Dynkin trees,
+parameterized by single-walk non-formality along copies of affine $`E_6`, $`E_7` and $`E_8`. -/
 private theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_affineE [Nontrivial k]
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix))
@@ -123,10 +135,11 @@ private theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_affineE [Nontr
     exact ⟨12, inferInstance, by simp, fun t ↦ f.toHom.mapDart (affineE8Walk t),
       fun i ↦ congrArg f (affineE8Walk_fst_eq_snd i), hE8 f⟩
 
-/-- **A non-Dynkin tree admits a non-formal single-walk loop deformation in arity `4`, `6`, `8` or
-`12`** over every nontrivial `ℚ`-algebra: if a finite tree `G` is not isomorphic to the diagram of
-any valid Dynkin type, then for some `n ∈ {4, 6, 8, 12}` there is a closed walk of length `n` whose
-single-walk loop deformation of the strict zigzag algebra of `G` is not formal. -/
+/-- *A non-Dynkin tree admits a non-formal single-walk loop deformation in arity $`4`, $`6`, $`8` or
+$`12`* over every nontrivial $`\mathbb{Q}`-algebra: if a finite tree {lean}`G` is not isomorphic to
+the diagram of any valid Dynkin type, then for some $`n \in \{4, 6, 8, 12\}` there is a closed walk
+of length $`n` whose single-walk loop deformation of the strict zigzag algebra of {lean}`G` is not
+formal. -/
 theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra [Nontrivial k] [Algebra ℚ k] (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
     ∃ (n : ℕ) (_ : NeZero n), n ∈ ({4, 6, 8, 12} : Finset ℕ) ∧
@@ -138,9 +151,9 @@ theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra [Nontrivial k] [Algebra �
     not_isFormal_zigzagLoopAInfinityAlgebra_affineE7Walk
     not_isFormal_zigzagLoopAInfinityAlgebra_affineE8Walk
 
-/-- **A non-Dynkin tree admits a non-formal single-walk loop deformation in arity `4`, `6`, `8` or
-`12`** over every commutative ring in which `(2 : k)` is not a unit (in particular in
-characteristic `2` and over `ℤ`). -/
+/-- *A non-Dynkin tree admits a non-formal single-walk loop deformation in arity $`4`, $`6`, $`8` or
+$`12`* over every commutative ring in which $`(2 : k)` is not a unit (in particular in
+characteristic $`2` and over $`\mathbb{Z}`). -/
 theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_not_isUnit_two (h2 : ¬IsUnit (2 : k))
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
@@ -154,8 +167,8 @@ theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_not_isUnit_two (h2 : �
     (not_isFormal_zigzagLoopAInfinityAlgebra_affineE7Walk_of_not_isUnit_two h2)
     (not_isFormal_zigzagLoopAInfinityAlgebra_affineE8Walk_of_not_isUnit_two h2)
 
-/-- **The strict zigzag algebra of a non-Dynkin tree is not intrinsically formal** over every
-nontrivial `ℚ`-algebra (in particular over every field of characteristic zero). -/
+/-- *The strict zigzag algebra of a non-Dynkin tree is not intrinsically formal* over every
+nontrivial $`\mathbb{Q}`-algebra (in particular over every field of characteristic zero). -/
 theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra [Nontrivial k] [Algebra ℚ k]
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
@@ -164,8 +177,8 @@ theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra [Nontrivial k] [A
     hG.exists_not_isFormal_zigzagLoopAInfinityAlgebra (k := k) (hns := hns) hD
   exact not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isFormal hnf
 
-/-- **The strict zigzag algebra of a non-Dynkin tree is not intrinsically formal** whenever
-`(2 : k)` is not a unit (for instance in characteristic `2` or over `ℤ`). -/
+/-- *The strict zigzag algebra of a non-Dynkin tree is not intrinsically formal* whenever
+$`(2 : k)` is not a unit (for instance in characteristic $`2` or over $`\mathbb{Z}`). -/
 theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isUnit_two
     (h2 : ¬IsUnit (2 : k)) (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
@@ -174,8 +187,9 @@ theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isUnit_two
     hG.exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_not_isUnit_two (hns := hns) h2 hD
   exact not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isFormal hnf
 
-/-- Transport a non-formal loop deformation of the strict zigzag algebra on a non-Dynkin tree to
-a non-formal `IsZigzagAInfinityDeformation` of the public zigzag algebra `zigzagAlgebra k G`. -/
+/-- Transport a non-formal loop deformation of the strict zigzag algebra on a non-Dynkin tree to a
+non-formal {name}`IsZigzagAInfinityDeformation` of the public zigzag algebra
+{lean}`zigzagAlgebra k G`. -/
 private theorem exists_isZigzagAInfinityDeformation_not_isFormal_of_exists_loop
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix))
@@ -193,9 +207,9 @@ private theorem exists_isZigzagAInfinityDeformation_not_isFormal_of_exists_loop
     isZigzagAInfinityDeformation_zigzagAlgebraLoopAInfinityAlgebra hG.connected c hc,
     (isFormal_zigzagAlgebraLoopAInfinityAlgebra_iff hG.connected c hc).not.mpr hnf⟩
 
-/-- **Every finite non-Dynkin tree admits a non-formal minimal strictly unital `A∞` deformation** of
-its public zigzag algebra `zigzagAlgebra k G`, over any nontrivial `ℚ`-algebra (in particular over
-any field of characteristic zero). -/
+/-- *Every finite non-Dynkin tree admits a non-formal minimal strictly unital $`A_\infty`
+deformation* of its public zigzag algebra {lean}`zigzagAlgebra k G`, over any nontrivial
+$`\mathbb{Q}`-algebra (in particular over any field of characteristic zero). -/
 theorem exists_isZigzagAInfinityDeformation_not_isFormal [Nontrivial k] [Algebra ℚ k]
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
@@ -206,9 +220,9 @@ theorem exists_isZigzagAInfinityDeformation_not_isFormal [Nontrivial k] [Algebra
       hG.exists_not_isFormal_zigzagLoopAInfinityAlgebra (k := k) (hns := hns) hD
     ⟨n, hn, Finsupp.single w (1 : k), fst_eq_snd_of_mem_support_single hw 1, hnf⟩
 
-/-- **Every finite non-Dynkin tree admits a non-formal minimal strictly unital `A∞` deformation** of
-its public zigzag algebra `zigzagAlgebra k G` whenever `(2 : k)` is not a unit (for instance in
-characteristic `2` or over `ℤ`). -/
+/-- *Every finite non-Dynkin tree admits a non-formal minimal strictly unital $`A_\infty`
+deformation* of its public zigzag algebra {lean}`zigzagAlgebra k G` whenever $`(2 : k)` is not a
+unit (for instance in characteristic $`2` or over $`\mathbb{Z}`). -/
 theorem exists_isZigzagAInfinityDeformation_not_isFormal_of_not_isUnit_two (h2 : ¬IsUnit (2 : k))
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
@@ -219,17 +233,17 @@ theorem exists_isZigzagAInfinityDeformation_not_isFormal_of_not_isUnit_two (h2 :
       hG.exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_not_isUnit_two (hns := hns) h2 hD
     ⟨n, hn, Finsupp.single w (1 : k), fst_eq_snd_of_mem_support_single hw 1, hnf⟩
 
-/-- **The public zigzag algebra of a finite non-Dynkin tree is not intrinsically formal**, over any
-nontrivial `ℚ`-algebra (in particular over any field of characteristic zero). This proves the
-non-Dynkin implication of Liu and Wang's Theorem 1.1 on `TauCeti.zigzagAlgebra k G`. -/
+/-- *The public zigzag algebra of a finite non-Dynkin tree is not intrinsically formal*, over any
+nontrivial $`\mathbb{Q}`-algebra (in particular over any field of characteristic zero). This proves
+the non-Dynkin implication of Liu and Wang's Theorem 1.1 on {lean}`TauCeti.zigzagAlgebra k G`. -/
 theorem not_isZigzagAlgebraIntrinsicallyFormal [Nontrivial k] [Algebra ℚ k] (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
     ¬IsZigzagAlgebraIntrinsicallyFormal k G := by
   obtain ⟨𝒜, h𝒜, hnf⟩ := hG.exists_isZigzagAInfinityDeformation_not_isFormal (k := k) hD
   exact fun hf ↦ hnf (hf.isFormal h𝒜)
 
-/-- **The public zigzag algebra of a finite non-Dynkin tree is not intrinsically formal** whenever
-`(2 : k)` is not a unit (for instance in characteristic `2` or over `ℤ`). -/
+/-- *The public zigzag algebra of a finite non-Dynkin tree is not intrinsically formal* whenever
+$`(2 : k)` is not a unit (for instance in characteristic $`2` or over $`\mathbb{Z}`). -/
 theorem not_isZigzagAlgebraIntrinsicallyFormal_of_not_isUnit_two (h2 : ¬IsUnit (2 : k))
     (hG : G.IsTree)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :

@@ -9,12 +9,14 @@ public import TauCeti.Data.Sigma.Basic
 public import TauCeti.RepresentationTheory.Quiver.OneLoop.Basic
 public import TauCeti.RepresentationTheory.Quiver.SpecialBiserial.Basic
 
+set_option doc.verso true
+
 /-!
 # String and gentle presentations on the one-loop quiver
 
-The relation killing the path of length `n ≥ 2` gives a string presentation of the
-truncated polynomial algebra. For `n = 2` this presentation is gentle. Over a nonzero
-ring, for `n ≥ 3` it has a nonzero relation ideal containing no path of length two,
+The relation killing the path of length $`n \ge 2` gives a string presentation of the
+truncated polynomial algebra. For $`n = 2` this presentation is gentle. Over a nonzero
+ring, for $`n \ge 3` it has a nonzero relation ideal containing no path of length two,
 so it cannot be gentle.
 -/
 

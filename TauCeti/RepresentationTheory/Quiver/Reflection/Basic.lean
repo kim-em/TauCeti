@@ -7,48 +7,51 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Data.Fintype.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sinks, sources, and the reflection of a quiver at a vertex
 
-Reflecting a quiver `V` at a vertex `i` reverses every arrow incident to `i` and leaves the
+Reflecting a quiver $`V` at a vertex $`i` reverses every arrow incident to $`i` and leaves the
 remaining arrows alone. This is the change of orientation underlying the
-Bernstein-Gelfand-Ponomarev reflection functors, which carry representations of `V` to
+Bernstein-Gelfand-Ponomarev reflection functors, which carry representations of $`V` to
 representations of the reflected quiver.
 
-The reflected quiver is `TauCeti.Quiver.Reflect V i`, a type synonym for the vertex type `V`
-carrying the reversed arrows; its arrow types are computed by `TauCeti.Quiver.reflectHom`.
-Reflection is applied at a **sink** (a vertex with no outgoing arrow) or, dually, at a **source**,
-and it exchanges the two: reflecting at a sink turns it into a source
-(`TauCeti.Quiver.IsSink.isSource_reflect`). Preservation of acyclicity and the existence of sinks
-and sources in finite acyclic quivers are proved in
-`TauCeti.RepresentationTheory.Quiver.Reflection.Acyclic`.
+The reflected quiver is {forward_lean}`TauCeti.Quiver.Reflect V i`, a type synonym for the vertex
+type $`V` carrying the reversed arrows; its arrow types are computed by
+{forward}`TauCeti.Quiver.reflectHom`. Reflection is applied at a *sink* (a vertex with no outgoing
+arrow) or, dually, at a *source*, and it exchanges the two: reflecting at a sink turns it into a
+source ({forward}`TauCeti.Quiver.IsSink.isSource_reflect`). Preservation of acyclicity and the
+existence of sinks and sources in finite acyclic quivers are proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Acyclic`.
 
 ## Main definitions
 
-* `TauCeti.Quiver.IsSink`, `TauCeti.Quiver.IsSource`: a vertex with no outgoing, respectively no
-  incoming, arrow.
-* `TauCeti.Quiver.reflectHom`: the arrow types of the quiver obtained by reversing every arrow
-  incident to a given vertex.
-* `TauCeti.Quiver.Reflect`: that quiver, on the same vertex type.
-* `TauCeti.Quiver.reflectArrow` and `TauCeti.Quiver.reflectArrowSource`: an arrow into,
-  respectively out of, `i`, read in the opposite direction in the reflected quiver.
-* `TauCeti.Quiver.reflectArrowOfNeOfNe`: an arrow of `V` between two vertices other than `i`, read
-  as an arrow of the reflected quiver.
+* {forward}`TauCeti.Quiver.IsSink`, {forward}`TauCeti.Quiver.IsSource`: a vertex with no outgoing,
+  respectively no incoming, arrow.
+* {forward}`TauCeti.Quiver.reflectHom`: the arrow types of the quiver obtained by reversing every
+  arrow incident to a given vertex.
+* {forward}`TauCeti.Quiver.Reflect`: that quiver, on the same vertex type.
+* {forward}`TauCeti.Quiver.reflectArrow` and {forward}`TauCeti.Quiver.reflectArrowSource`: an arrow
+  into, respectively out of, $`i`, read in the opposite direction in the reflected quiver.
+* {forward}`TauCeti.Quiver.reflectArrowOfNeOfNe`: an arrow of $`V` between two vertices other than
+  $`i`, read as an arrow of the reflected quiver.
 
 ## Main results
 
-* `TauCeti.Quiver.IsSink.isSource_reflect`: reflecting at a sink turns it into a source.
-* `TauCeti.Quiver.IsSink.path_self_eq_nil`: a closed path at a sink is the trivial one, with
-  `TauCeti.Quiver.IsSource.path_self_eq_nil` its dual.
-* `TauCeti.Quiver.hom_reflect_reflect`: reflecting twice at the same vertex restores the original
-  arrows, so reflection at a vertex is an involution.
+* {forward}`TauCeti.Quiver.IsSink.isSource_reflect`: reflecting at a sink turns it into a source.
+* {forward}`TauCeti.Quiver.IsSink.path_self_eq_nil`: a closed path at a sink is the trivial one,
+  with {forward}`TauCeti.Quiver.IsSource.path_self_eq_nil` its dual.
+* {forward}`TauCeti.Quiver.hom_reflect_reflect`: reflecting twice at the same vertex restores the
+  original arrows, so reflection at a vertex is an involution.
 
 ## References
 
-This file supplies the reflected quiver `TauCeti.Quiver.Reflect V i` that the reflection functors
-map into. See Derksen--Weyman, *An Introduction to Quiver Representations*, and
-Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*.
+This file supplies the reflected quiver {forward_lean}`TauCeti.Quiver.Reflect V i` that the
+reflection functors map into. See Derksen--Weyman, _An Introduction to Quiver Representations_, and
+Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_.
 -/
 
 public section
@@ -63,11 +66,11 @@ variable {V : Type u} [_root_.Quiver.{v} V]
 
 /-! ### Sinks and sources -/
 
-/-- A vertex of a quiver is a *sink* if no arrow leaves it. -/
+/-- A vertex of a quiver is a _sink_ if no arrow leaves it. -/
 def Quiver.IsSink (i : V) : Prop :=
   ∀ b : V, IsEmpty (i ⟶ b)
 
-/-- A vertex of a quiver is a *source* if no arrow enters it. -/
+/-- A vertex of a quiver is a _source_ if no arrow enters it. -/
 def Quiver.IsSource (i : V) : Prop :=
   ∀ a : V, IsEmpty (a ⟶ i)
 
@@ -120,7 +123,7 @@ theorem IsSource.eq_of_path {i a : V} (h : IsSource i) (p : Path a i) : a = i :=
   | cons _ e => exact (h.isEmpty_hom _).elim e
 
 /-- A closed path at a sink is the trivial one: its last arrow would have to be a loop at the
-sink. This is the form `TauCeti.Quiver.IsSink.eq_of_path` takes once its conclusion has been
+sink. This is the form {name}`TauCeti.Quiver.IsSink.eq_of_path` takes once its conclusion has been
 substituted, and it is what says that a sink acts on a representation only through the identity. -/
 theorem IsSink.path_self_eq_nil {i : V} (h : IsSink i) (p : Path i i) : p = Path.nil := by
   cases p with
@@ -137,25 +140,28 @@ theorem IsSource.path_self_eq_nil {i : V} (h : IsSource i) (p : Path i i) : p = 
 
 /-! ### The arrows of the reflected quiver -/
 
-/-- The arrows from `a` to `b` in the quiver obtained from `V` by reversing every arrow incident
-to the vertex `i`. Arrows between two vertices other than `i` are untouched, an arrow `b ⟶ i`
-becomes an arrow `i ⟶ b`, and the loops at `i` are reversed among themselves. -/
+/-- The arrows from {lean}`a` to {lean}`b` in the quiver obtained from {lean}`V` by reversing every
+arrow incident to the vertex {lean}`i`. Arrows between two vertices other than {lean}`i` are
+untouched, an arrow $`b \longrightarrow i` becomes an arrow $`i \longrightarrow b`, and the loops at
+{lean}`i` are reversed among themselves. -/
 noncomputable def reflectHom (i a b : V) : Type v :=
   letI := Classical.decEq V
   if a = i then (if b = i then (i ⟶ i) else (b ⟶ i))
   else (if b = i then (i ⟶ a) else (a ⟶ b))
 
-/-- The arrows out of `i` in the reflected quiver are the arrows into `i` in the original one. -/
+/-- The arrows out of {lean}`i` in the reflected quiver are the arrows into {lean}`i` in the
+original one. -/
 @[simp]
 theorem reflectHom_left (i b : V) : reflectHom i i b = (b ⟶ i) := by
   by_cases hb : b = i <;> simp [reflectHom, hb]
 
-/-- The arrows into `i` in the reflected quiver are the arrows out of `i` in the original one. -/
+/-- The arrows into {lean}`i` in the reflected quiver are the arrows out of {lean}`i` in the
+original one. -/
 @[simp]
 theorem reflectHom_right (i a : V) : reflectHom i a i = (i ⟶ a) := by
   by_cases ha : a = i <;> simp [reflectHom, ha]
 
-/-- Away from `i` the reflected quiver has the arrows of the original one. -/
+/-- Away from {lean}`i` the reflected quiver has the arrows of the original one. -/
 @[simp]
 theorem reflectHom_of_ne_of_ne {i a b : V} (ha : a ≠ i) (hb : b ≠ i) :
     reflectHom i a b = (a ⟶ b) := by
@@ -176,8 +182,8 @@ noncomputable instance instFintypeReflectHom [∀ a b : V, Fintype (a ⟶ b)] (i
 
 /-! ### The reflected quiver -/
 
-/-- The reflection of a quiver at a vertex `i`: a type synonym for the vertex type, carrying the
-quiver in which every arrow incident to `i` is reversed. -/
+/-- The reflection of a quiver at a vertex $`i`: a type synonym for the vertex type, carrying the
+quiver in which every arrow incident to $`i` is reversed. -/
 @[expose] def Reflect (V : Type u) (_i : V) : Type u := V
 
 noncomputable instance reflectQuiver (i : V) : _root_.Quiver.{v} (Reflect V i) :=
@@ -197,61 +203,66 @@ noncomputable instance (i : V) [∀ a b : V, Fintype (a ⟶ b)] (a b : Reflect V
   instFintypeReflectHom i a b
 
 /-- The arrow types of the reflected quiver are the ones computed by
-`TauCeti.Quiver.reflectHom`. -/
+{name}`TauCeti.Quiver.reflectHom`. -/
 @[simp]
 theorem hom_reflect (i : V) (a b : Reflect V i) : (a ⟶ b) = reflectHom i a b :=
   rfl
 
 /-! ### The arrows of the reflected quiver, named
 
-An arrow of the reflected quiver is a *cast* of an arrow of `V`, because `TauCeti.Quiver.reflectHom`
-is an `if` on equality with `i`. The two casts that the reflection of a representation at a sink
-uses are named here, together with their computation rules and the matching elimination rules,
-which read an arbitrary arrow of the reflected quiver as one of the two. -/
+An arrow of the reflected quiver is a _cast_ of an arrow of $`V`, because
+{forward}`TauCeti.Quiver.reflectHom` is an {tactic}`if` on equality with $`i`. The two casts that
+the reflection of a representation at a sink uses are named here, together with their computation
+rules and the matching elimination rules, which read an arbitrary arrow of the reflected quiver as
+one of the two. -/
 
-/-- An arrow `b ⟶ i` of `V`, read as the reversed arrow `i ⟶ b` of the reflected quiver. -/
+/-- An arrow $`b \longrightarrow i` of {lean}`V`, read as the reversed arrow $`i \longrightarrow b`
+of the reflected quiver. -/
 def reflectArrow (i : V) {b : V} (e : b ⟶ i) :
     @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) i b :=
   cast ((hom_reflect i i b).trans (reflectHom_left i b)).symm e
 
-/-- An arrow `i ⟶ b` of `V`, read as the reversed arrow `b ⟶ i` of the reflected quiver. This is
-the source-side counterpart of `TauCeti.Quiver.reflectArrow`. -/
+/-- An arrow $`i \longrightarrow b` of {lean}`V`, read as the reversed arrow $`b \longrightarrow i`
+of the reflected quiver. This is the source-side counterpart of {name}`TauCeti.Quiver.reflectArrow`.
+-/
 def reflectArrowSource (i : V) {b : V} (e : i ⟶ b) :
     @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) b i :=
   cast ((hom_reflect i b i).trans (reflectHom_right i b)).symm e
 
-/-- An arrow `a ⟶ b` of `V` between two vertices other than `i`, read as an arrow of the reflected
-quiver, where it is untouched. -/
+/-- An arrow $`a \longrightarrow b` of {lean}`V` between two vertices other than {lean}`i`, read as
+an arrow of the reflected quiver, where it is untouched. -/
 def reflectArrowOfNeOfNe {i a b : V} (ha : a ≠ i) (hb : b ≠ i) (e : a ⟶ b) :
     @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) a b :=
   cast ((hom_reflect i a b).trans (reflectHom_of_ne_of_ne ha hb)).symm e
 
-/-- Casting a reversed arrow back to `V` recovers the arrow it came from. Stated for an arbitrary
-proof of the type equality, since the definition of a reflected representation produces its own. -/
+/-- Casting a reversed arrow back to {lean}`V` recovers the arrow it came from. Stated for an
+arbitrary proof of the type equality, since the definition of a reflected representation produces
+its own. -/
 @[simp]
 theorem cast_reflectArrow (i : V) {b : V} (e : b ⟶ i)
     (h : @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) i b = (b ⟶ i)) :
     cast h (reflectArrow i e) = e :=
   (cast_cast _ _ _).trans (cast_eq _ _)
 
-/-- Casting a source-side reversed arrow back to `V` recovers the arrow it came from. -/
+/-- Casting a source-side reversed arrow back to {lean}`V` recovers the arrow it came from. -/
 @[simp]
 theorem cast_reflectArrowSource (i : V) {b : V} (e : i ⟶ b)
     (h : @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) b i = (i ⟶ b)) :
     cast h (reflectArrowSource i e) = e :=
   (cast_cast _ _ _).trans (cast_eq _ _)
 
-/-- Casting an arrow away from `i` back to `V` recovers the arrow it came from. -/
+/-- Casting an arrow away from {lean}`i` back to {lean}`V` recovers the arrow it came from. -/
 @[simp]
 theorem cast_reflectArrowOfNeOfNe {i a b : V} (ha : a ≠ i) (hb : b ≠ i) (e : a ⟶ b)
     (h : @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) a b = (a ⟶ b)) :
     cast h (reflectArrowOfNeOfNe ha hb e) = e :=
   (cast_cast _ _ _).trans (cast_eq _ _)
 
-/-- **Every arrow out of `i` in the reflected quiver is a reversed arrow.** Reading such an arrow
-back as an arrow of `V` and reflecting it again recovers it, so a case analysis on the endpoints
-lets `TauCeti.Quiver.reflectArrow` eliminate an arbitrary arrow `i ⟶ b` of the reflected quiver.
-Stated for an arbitrary proof of the type equality, like `TauCeti.Quiver.cast_reflectArrow`. -/
+/-- *Every arrow out of {lean}`i` in the reflected quiver is a reversed arrow.* Reading such an
+arrow back as an arrow of {lean}`V` and reflecting it again recovers it, so a case analysis on the
+endpoints lets {name}`TauCeti.Quiver.reflectArrow` eliminate an arbitrary arrow
+$`i \longrightarrow b` of the reflected quiver. Stated for an arbitrary proof of the type equality,
+like {name}`TauCeti.Quiver.cast_reflectArrow`. -/
 @[simp]
 theorem reflectArrow_cast (i : V) {b : V}
     (e : @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) i b)
@@ -259,7 +270,7 @@ theorem reflectArrow_cast (i : V) {b : V}
     reflectArrow i (cast h e) = e :=
   (cast_cast _ _ _).trans (cast_eq _ _)
 
-/-- **Every arrow into `i` in the reflected quiver is a source-side reversed arrow.** -/
+/-- *Every arrow into {lean}`i` in the reflected quiver is a source-side reversed arrow.* -/
 @[simp]
 theorem reflectArrowSource_cast (i : V) {b : V}
     (e : @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) b i)
@@ -267,10 +278,10 @@ theorem reflectArrowSource_cast (i : V) {b : V}
     reflectArrowSource i (cast h e) = e :=
   (cast_cast _ _ _).trans (cast_eq _ _)
 
-/-- **Every arrow of the reflected quiver away from `i` is an untouched arrow.** Reading such an
-arrow back as an arrow of `V` and reflecting it again recovers it, so
-`TauCeti.Quiver.reflectArrowOfNeOfNe` eliminates an arbitrary arrow `a ⟶ b` of the reflected quiver
-with `a ≠ i` and `b ≠ i`. -/
+/-- *Every arrow of the reflected quiver away from {lean}`i` is an untouched arrow.* Reading such an
+arrow back as an arrow of {lean}`V` and reflecting it again recovers it, so
+{name}`TauCeti.Quiver.reflectArrowOfNeOfNe` eliminates an arbitrary arrow $`a \longrightarrow b` of
+the reflected quiver with $`a \ne i` and $`b \ne i`. -/
 @[simp]
 theorem reflectArrowOfNeOfNe_cast {i a b : V} (ha : a ≠ i) (hb : b ≠ i)
     (e : @_root_.Quiver.Hom (Reflect V i) (reflectQuiver i) a b)
@@ -278,13 +289,15 @@ theorem reflectArrowOfNeOfNe_cast {i a b : V} (ha : a ≠ i) (hb : b ≠ i)
     reflectArrowOfNeOfNe ha hb (cast h e) = e :=
   (cast_cast _ _ _).trans (cast_eq _ _)
 
-/-- Reflecting at a sink turns it into a source: no arrow of the reflected quiver enters `i`. -/
+/-- Reflecting at a sink turns it into a source: no arrow of the reflected quiver enters {lean}`i`.
+-/
 theorem IsSink.isSource_reflect {i : V} (h : IsSink i) : @IsSource (Reflect V i) _ i :=
   (@isSource_iff (Reflect V i) _ i).mpr fun a ↦
     -- an arrow `a ⟶ i` of the reflected quiver is an arrow `i ⟶ a` of `V`
     (hom_reflect i a i).trans (reflectHom_right i a) ▸ h.isEmpty_hom a
 
-/-- Reflecting at a source turns it into a sink: no arrow of the reflected quiver leaves `i`. -/
+/-- Reflecting at a source turns it into a sink: no arrow of the reflected quiver leaves {lean}`i`.
+-/
 theorem IsSource.isSink_reflect {i : V} (h : IsSource i) : @IsSink (Reflect V i) _ i :=
   (@isSink_iff (Reflect V i) _ i).mpr fun b ↦
     -- an arrow `i ⟶ b` of the reflected quiver is an arrow `b ⟶ i` of `V`
@@ -305,21 +318,23 @@ theorem hom_reflect_reflect (i a b : V) :
 
 /-! ### Arrow counts in the reflected quiver
 
-These are stated for arbitrary `Fintype` instances on the arrow types involved, so they apply
-both to `TauCeti.Quiver.instFintypeReflectHom` and to the instance on the arrows of
-`TauCeti.Quiver.Reflect`, and need no finiteness of the other arrow types. -/
+These are stated for arbitrary {name}`Fintype` instances on the arrow types involved, so they apply
+both to {forward}`TauCeti.Quiver.instFintypeReflectHom` and to the instance on the arrows of
+{forward}`TauCeti.Quiver.Reflect`, and need no finiteness of the other arrow types. -/
 
-/-- The reflected quiver has as many arrows `i ⟶ b` as the original has arrows `b ⟶ i`. -/
+/-- The reflected quiver has as many arrows $`i \longrightarrow b` as the original has arrows
+$`b \longrightarrow i`. -/
 theorem card_reflectHom_left (i b : V) [Fintype (reflectHom i i b)] [Fintype (b ⟶ i)] :
     Fintype.card (reflectHom i i b) = Fintype.card (b ⟶ i) :=
   Fintype.card_congr' (reflectHom_left i b)
 
-/-- The reflected quiver has as many arrows `a ⟶ i` as the original has arrows `i ⟶ a`. -/
+/-- The reflected quiver has as many arrows $`a \longrightarrow i` as the original has arrows
+$`i \longrightarrow a`. -/
 theorem card_reflectHom_right (i a : V) [Fintype (reflectHom i a i)] [Fintype (i ⟶ a)] :
     Fintype.card (reflectHom i a i) = Fintype.card (i ⟶ a) :=
   Fintype.card_congr' (reflectHom_right i a)
 
-/-- Away from `i` the reflected quiver has the same arrow counts as the original. -/
+/-- Away from {lean}`i` the reflected quiver has the same arrow counts as the original. -/
 theorem card_reflectHom_of_ne_of_ne {i a b : V} (ha : a ≠ i) (hb : b ≠ i)
     [Fintype (reflectHom i a b)] [Fintype (a ⟶ b)] :
     Fintype.card (reflectHom i a b) = Fintype.card (a ⟶ b) :=
@@ -339,7 +354,7 @@ theorem card_reflectHom_add_swap (i a b : V) [Fintype (reflectHom i a b)]
       rw [card_reflectHom_right, card_reflectHom_left, Nat.add_comm]
     · rw [card_reflectHom_of_ne_of_ne ha hb, card_reflectHom_of_ne_of_ne hb ha]
 
-/-- Reflecting at a sink leaves no arrow into `i`. -/
+/-- Reflecting at a sink leaves no arrow into {lean}`i`. -/
 theorem card_reflectHom_right_of_isSink {i : V} (h : IsSink i) (a : V)
     [Fintype (reflectHom i a i)] : Fintype.card (reflectHom i a i) = 0 :=
   have := h.isEmpty_hom a

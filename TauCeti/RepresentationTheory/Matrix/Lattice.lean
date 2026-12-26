@@ -11,34 +11,47 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.Algebra.Group.Hom.Conj
 import TauCeti.Algebra.Group.Hom.Lift
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices in matrix representations
 
-Let `K` be a commutative algebra over a commutative ring `O`. A representation
-`u : G →* Matrix n n O` is a *lattice in* `r : G →* Matrix n n K` (`MonoidHom.IsLatticeIn`) if
-one `P ∈ GL n K` conjugates every `r g` to the image of `u g` in `Matrix n n K`. This is the
-matrix form of an integral model: for a continuous representation on a vector space with a
-stable lattice `Λ`, `TauCeti.GaloisLattice.IntegralModel` records `Λ`, and
-`TauCeti.GaloisLattice.IntegralModel.toGL` is the matrix form in a basis of `Λ`.
+Let $`K` be a commutative algebra over a commutative ring $`O`. A representation $`u`, a monoid hom
+from $`G` to {forward_lean}`Matrix n n O`, is a _lattice in_ $`r`, a monoid hom from $`G` to
+{forward_lean}`Matrix n n K` ({forward}`MonoidHom.IsLatticeIn`) if one
+$`P \in \operatorname{GL} n K` conjugates every $`r(g)` to the image of $`u(g)` in
+{forward_lean}`Matrix n n K`. This is the matrix form of an integral model: for a continuous
+representation on a vector space with a stable lattice $`\Lambda`,
+{name (scope := "TauCeti.RepresentationTheory.Continuous.IntegralModel.Basic")}`TauCeti.GaloisLattice.IntegralModel`
+records $`\Lambda`, and
+{name (scope := "TauCeti.RepresentationTheory.Continuous.IntegralModel.Matrix")}`TauCeti.GaloisLattice.IntegralModel.toGL`
+is the matrix form in a basis of $`\Lambda`.
 
 ## Main definitions
 
-* `MonoidHom.IsLatticeIn`: `u` is conjugate to `r` in `GL n K`.
+* {forward}`MonoidHom.IsLatticeIn`: $`u` is conjugate to $`r` in $`\operatorname{GL}(n, K)`.
 
 ## Main results
 
-* `MonoidHom.isLatticeIn_iff`: the defining property of `MonoidHom.IsLatticeIn`.
-* `MonoidHom.IsLatticeIn.charpoly_eq_map`: a lattice has the same characteristic polynomials.
-* `MonoidHom.exists_conj_apply_eq_map_of_mem`: if the entries of all `P⁻¹ * r g * P` lie in a
-  subalgebra `A`, then `P` conjugates `r` to a representation with entries in `A`.
+* {forward}`MonoidHom.isLatticeIn_iff`: the defining property of {forward}`MonoidHom.IsLatticeIn`.
+* {forward}`MonoidHom.IsLatticeIn.charpoly_eq_map`: a lattice has the same characteristic
+  polynomials.
+* {forward}`MonoidHom.exists_conj_apply_eq_map_of_mem`: if the entries of all
+  $`P^{-1} \cdot r(g) \cdot P` lie in a subalgebra $`A`, then $`P` conjugates $`r` to a
+  representation with entries in $`A`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`, declarations
-`New.Selmer.IsLatticeIn`, `New.Selmer.IsLatticeIn.charpoly_eq_map`.
+[grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations],
+declarations the source's New.Selmer.IsLatticeIn (here {forward}`MonoidHom.IsLatticeIn`), the
+source's New.Selmer.IsLatticeIn.charpoly_eq_map (here
+{forward}`MonoidHom.IsLatticeIn.charpoly_eq_map`).
+
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
 -/
 
 public section
@@ -53,28 +66,30 @@ variable {O K : Type*} [CommRing O] [CommRing K]
 
 variable [Algebra O K]
 
-/-- The representation `u` with entries in `O` is a *lattice in* `r`: there is one `P ∈ GL n K`
-with `P⁻¹ * r g * P = u g` for every `g`, where `u g` is read in `K` through `algebraMap O K`. -/
+/-- The representation {lean}`u` with entries in {lean}`O` is a _lattice in_ {lean}`r`: there is one
+$`P \in \operatorname{GL} n K` with $`P^{-1} \cdot r(g) \cdot P = u(g)` for every $`g`, where
+$`u(g)` is read in {lean}`K` through {lean}`algebraMap O K`. -/
 def IsLatticeIn [Monoid G] (u : G →* Matrix n n O) (r : G →* Matrix n n K) : Prop :=
   ∃ P : GL n K, ∀ g, (P⁻¹).val * r g * P.val = (u g).map (algebraMap O K)
 
-/-- The defining property of `MonoidHom.IsLatticeIn`: one `P ∈ GL n K` conjugates every `r g` to
-the image of `u g`. -/
+/-- The defining property of {name}`MonoidHom.IsLatticeIn`: one $`P \in \operatorname{GL} n K`
+conjugates every $`r(g)` to the image of $`u(g)`. -/
 theorem isLatticeIn_iff [Monoid G] {u : G →* Matrix n n O} {r : G →* Matrix n n K} :
     u.IsLatticeIn r ↔ ∃ P : GL n K, ∀ g, (P⁻¹).val * r g * P.val = (u g).map (algebraMap O K) :=
   (Iff.rfl)
 
-/-- If `u` is a lattice in `r`, then the characteristic polynomial of `r g` is the image of that
-of `u g`. -/
+/-- If {lean}`u` is a lattice in {lean}`r`, then the characteristic polynomial of {lean}`r g` is the
+image of that of {lean}`u g`. -/
 theorem IsLatticeIn.charpoly_eq_map [Monoid G] {u : G →* Matrix n n O} {r : G →* Matrix n n K}
     (h : u.IsLatticeIn r) (g : G) :
     (r g).charpoly = (u g).charpoly.map (algebraMap O K) := by
   obtain ⟨P, hP⟩ := h
   rw [← charpoly_map, ← hP g, coe_units_inv, charpoly_units_conj']
 
-/-- If the entries of `P⁻¹ * r g * P` lie in a subalgebra `A` for every `g`, then there is a
-representation `u` with entries in `A` and `P⁻¹ * r g * P = u g` in `Matrix n n K`; in particular
-`u.IsLatticeIn r` (`MonoidHom.isLatticeIn_iff`). -/
+/-- If the entries of $`P^{-1} \cdot r(g) \cdot P` lie in a subalgebra {lean}`A` for every $`g`,
+then there is a representation $`u` with entries in {lean}`A` and
+$`P^{-1} \cdot r(g) \cdot P = u(g)` in {lean}`Matrix n n K`; in particular $`u` is a lattice in
+{lean}`r` ({name}`MonoidHom.IsLatticeIn`) ({name}`MonoidHom.isLatticeIn_iff`). -/
 theorem exists_conj_apply_eq_map_of_mem [Monoid G] {R : Type*} [CommRing R] [Algebra R K]
     {A : Subalgebra R K} (r : G →* Matrix n n K) (P : GL n K)
     (h : ∀ g i j, ((P⁻¹).val * r g * P.val) i j ∈ A) :

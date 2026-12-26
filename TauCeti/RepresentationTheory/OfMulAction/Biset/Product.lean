@@ -8,55 +8,64 @@ module
 public import TauCeti.GroupTheory.GroupAction.BisetProduct
 public import TauCeti.RepresentationTheory.OfMulAction.Biset.Tensor
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of two permutation modules is the permutation module of the balanced product
 
-Let `H` be a group, `X` a set with a right action of `H` (written as a left action of `Hᵐᵒᵖ`,
-`x · h = op h • x`) and `Y` a set with a left action of `H`. Over a commutative ring `k`, the free
-module `k[X]` is a right module over the group algebra `k[H]` and `k[Y]` is a left module, and
+Let $`H` be a group, $`X` a set with a right action of $`H` (written as a left action of $`H^{mop}`,
+$`x \cdot h = op h \cdot x`) and $`Y` a set with a left action of $`H`. Over a commutative ring
+$`k`, the free module $`k[X]` is a right module over the group algebra $`k[H]` and $`k[Y]` is a left
+module, and
 
-`k[X] ⊗_{k[H]} k[Y] ≃ k[X ×_H Y]`, `[x] ⊗ [y] ↦ [⟦x, y⟧]`,
+$`k[X] \otimes_{k[H]} k[Y] \simeq k[X \times_H Y]`, $`[x] \otimes [y] \mapsto [[\![x, y]\!]]`,
 
-where `X ×_H Y` is the balanced product `TauCeti.BisetProduct H X Y`: tensoring permutation
-bimodules is composition of bisets. No finiteness is assumed.
+where $`X \times_H Y` is the balanced product {name}`TauCeti.BisetProduct` applied to $`H`, $`X` and
+$`Y`: tensoring permutation bimodules is composition of bisets. No finiteness is assumed.
 
-As in Mathlib's induced representation `Representation.IndV` and its functor
-`Rep.coinvariantsTensor`, the tensor product over `k[H]` is formed as the module of coinvariants
-of a representation of `H` on `k[X] ⊗[k] k[Y]`. Here it is `Representation.bisetTprod` applied to
-the permutation representation `Representation.ofMulAction k H Y`, in which `h` sends `[x] ⊗ [y]`
-to `[x · h⁻¹] ⊗ [h • y]`: its coinvariants are the quotient of `k[X] ⊗[k] k[Y]` by the submodule
-spanned by the balancing relations `(a · h) ⊗ b - a ⊗ (h • b)`
-(`Representation.coinvariantsKer_bisetTprod_eq_span`).
+As in Mathlib's induced representation
+{name (scope := "Mathlib.RepresentationTheory.Induced")}`Representation.IndV` and its functor
+{name}`Rep.coinvariantsTensor`, the tensor product over $`k[H]` is formed as the module of
+coinvariants of a representation of $`H` on $`k[X] \otimes_{k} k[Y]`. Here it is
+{name}`Representation.bisetTprod` applied to the permutation representation
+{name}`Representation.ofMulAction` applied to $`k`, $`H` and $`Y`, in which $`h` sends
+$`[x] \otimes [y]` to $`[x \cdot h^{-1}] \otimes [h \cdot y]`: its coinvariants are the quotient of
+$`k[X] \otimes_{k} k[Y]` by the submodule spanned by the balancing relations
+$`(a \cdot h) \otimes b - a \otimes (h \cdot b)`
+({name}`Representation.coinvariantsKer_bisetTprod_eq_span`).
 
-A left action on `X` commuting with the right action of `H` acts on both sides, through the first
-tensor factor (`Representation.bisetTensor`) and through `TauCeti.BisetProduct`'s residual left
-action, and the equivalence intertwines the two; likewise for a right action on `Y` commuting with
-the left action of `H`. So for an `(L, H)`-biset `X` and an `(H, M)`-biset `Y` the equivalence is
-an isomorphism of `(k[L], k[M])`-bimodules. This is the step that turns a decomposition of a biset
-into pieces `X ×_H Y` into a decomposition of its permutation bimodule into tensor products, as in
-the proof of the Mackey formula for Harish-Chandra induction and restriction.
+A left action on $`X` commuting with the right action of $`H` acts on both sides, through the first
+tensor factor ({name}`Representation.bisetTensor`) and through {name}`TauCeti.BisetProduct`'s
+residual left action, and the equivalence intertwines the two; likewise for a right action on $`Y`
+commuting with the left action of $`H`. So for an $`(L, H)`-biset $`X` and an $`(H, M)`-biset $`Y`
+the equivalence is an isomorphism of $`(k[L], k[M])`-bimodules. This is the step that turns a
+decomposition of a biset into pieces $`X \times_H Y` into a decomposition of its permutation
+bimodule into tensor products, as in the proof of the Mackey formula for Harish-Chandra induction
+and restriction.
 
 ## Main definitions
 
-* `TauCeti.BisetProduct.coinvariantsTprodLEquiv k H X Y`: the equivalence
-  `k[X] ⊗_{k[H]} k[Y] ≃ₗ[k] k[X ×_H Y]`.
-* `TauCeti.BisetProduct.coinvariantsTprodRight k H X Y M`: the representation of `Mᵐᵒᵖ` on
-  `k[X] ⊗_{k[H]} k[Y]` through the second factor. It commutes with the representation
-  `Representation.bisetTensor` of `L` through the first factor
-  (`TauCeti.BisetProduct.commute_bisetTensor_coinvariantsTprodRight`).
-* `TauCeti.BisetProduct.coinvariantsTprodLeftEquiv`,
-  `TauCeti.BisetProduct.coinvariantsTprodRightEquiv`: the equivalence as an equivalence of
-  representations of `L` and of `Mᵐᵒᵖ`, with the permutation representations on `X ×_H Y`.
+* {forward}`TauCeti.BisetProduct.coinvariantsTprodLEquiv` applied to $`k`, $`H`, $`X`, $`Y`: the
+  equivalence $`k[X] \otimes_{k[H]} k[Y] \simeq_{k} k[X \times_H Y]` of $`k`-modules.
+* {forward}`TauCeti.BisetProduct.coinvariantsTprodRight` applied to $`k`, $`H`, $`X`, $`Y`, $`M`:
+  the representation of $`M^{mop}` on $`k[X] \otimes_{k[H]} k[Y]` through the second factor. It
+  commutes with the representation {name}`Representation.bisetTensor` of $`L` through the first
+  factor ({forward}`TauCeti.BisetProduct.commute_bisetTensor_coinvariantsTprodRight`).
+* {forward}`TauCeti.BisetProduct.coinvariantsTprodLeftEquiv`,
+  {forward}`TauCeti.BisetProduct.coinvariantsTprodRightEquiv`: the equivalence as an equivalence of
+  representations of $`L` and of $`M^{mop}`, with the permutation representations on
+  $`X \times_H Y`.
 
 ## References
 
-* S. Bouc, *Biset functors for finite groups*, Lecture Notes in Math. **1990**, Springer, 2010,
-  Chapters 1 and 2 (the permutation bimodule of a biset, the composition `X ×_H Y` of bisets, and
-  the isomorphism `k[X] ⊗_{k[H]} k[Y] ≃ k[X ×_H Y]`).
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations* (2015),
+* S. Bouc, _Biset functors for finite groups_, Lecture Notes in Math. *1990*, Springer, 2010,
+  Chapters 1 and 2 (the permutation bimodule of a biset, the composition $`X \times_H Y` of bisets,
+  and the isomorphism $`k[X] \otimes_{k[H]} k[Y] \simeq k[X \times_H Y]`).
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_ (2015),
   §9, Theorem 9.6 and Lemmas 9.9–9.11 (the Mackey formula from a decomposition of the biset
-  `U\G/V`).
+  $`U\backslash G/V`).
 -/
 
 public noncomputable section
@@ -71,7 +80,8 @@ variable {k H X Y : Type*} [CommRing k] [Group H] [MulAction Hᵐᵒᵖ X] [MulA
 /-! ### The linearization equivalence -/
 
 variable (k H X Y) in
-/-- The `k`-bilinear map `k[X] × k[Y] → k[X ×_H Y]`, `([x], [y]) ↦ [⟦x, y⟧]`. -/
+/-- The {lean}`k`-bilinear map $`k[X] \times k[Y] \to k[X \times_H Y]`,
+$`([x], [y]) \mapsto [[\![x, y]\!]]`. -/
 private def linearizationBilin : k[X] →ₗ[k] k[Y] →ₗ[k] k[BisetProduct H X Y] :=
   Finsupp.linearCombination k (fun x ↦ mapDomainLinearMap k k (mk H x)) ∘ₗ
     (coeffLinearEquiv k).toLinearMap
@@ -81,7 +91,8 @@ private theorem linearizationBilin_single_single (x : X) (y : Y) (r s : k) :
   simp [linearizationBilin]
 
 variable (k H X Y) in
-/-- The `k`-linear map `k[X ×_H Y] → k[X] ⊗_{k[H]} k[Y]`, `[⟦x, y⟧] ↦ [x] ⊗ [y]`. -/
+/-- The {lean}`k`-linear map $`k[X \times_H Y] \to k[X] \otimes_{k[H]} k[Y]`,
+$`[[\![x, y]\!]] \mapsto [x] \otimes [y]`. -/
 private def linearizationInv :
     k[BisetProduct H X Y] →ₗ[k] ((ofMulAction k H Y).bisetTprod X).Coinvariants :=
   Finsupp.linearCombination k
@@ -96,10 +107,10 @@ private theorem linearizationInv_single_mk (x : X) (y : Y) (r : k) :
   simp [linearizationInv, ← map_smul, TensorProduct.smul_tmul']
 
 variable (k H X Y) in
-/-- **Linearization of the balanced product of bisets**: for a right `H`-set `X` and a left
-`H`-set `Y`, the tensor product `k[X] ⊗_{k[H]} k[Y]` of the two permutation modules, formed as the
-coinvariants of `Representation.bisetTprod`, is the free module `k[X ×_H Y]` on the balanced
-product, by `[x] ⊗ [y] ↦ [⟦x, y⟧]`. -/
+/-- *Linearization of the balanced product of bisets*: for a right {lean}`H`-set {lean}`X` and a
+left {lean}`H`-set {lean}`Y`, the tensor product $`k[X] \otimes_{k[H]} k[Y]` of the two permutation
+modules, formed as the coinvariants of {name}`Representation.bisetTprod`, is the free module
+$`k[X \times_H Y]` on the balanced product, by $`[x] \otimes [y] \mapsto [[\![x, y]\!]]`. -/
 def coinvariantsTprodLEquiv :
     ((ofMulAction k H Y).bisetTprod X).Coinvariants ≃ₗ[k] k[BisetProduct H X Y] :=
   LinearEquiv.ofLinearMap
@@ -133,8 +144,10 @@ section Left
 
 variable (k H X Y) (L : Type*) [Monoid L] [MulAction L X] [SMulCommClass L Hᵐᵒᵖ X]
 
-/-- The linearization `k[X] ⊗_{k[H]} k[Y] ≃ k[X ×_H Y]` is an equivalence of representations of
-`L`, for a left action of `L` on `X` commuting with the right action of `H`. -/
+/-- The linearization $`k[X] \otimes_{k[H]} k[Y] \simeq k[X \times_H Y]` is an equivalence of
+representations of {lean}`L`, for a left action of {lean}`L` on {lean}`X` commuting with the right
+action of {lean}`H`.
+-/
 def coinvariantsTprodLeftEquiv :
     ((ofMulAction k H Y).bisetTensor L X).Equiv (ofMulAction k L (BisetProduct H X Y)) :=
   .mk (coinvariantsTprodLEquiv k H X Y) fun l ↦ by
@@ -161,9 +174,9 @@ section Right
 
 variable (k H X Y) (M : Type*) [Monoid M] [MulAction Mᵐᵒᵖ Y] [SMulCommClass H Mᵐᵒᵖ Y]
 
-/-- A right action of `M` on `Y`, written as a left action of `Mᵐᵒᵖ`, commuting with the left
-action of `H` gives a representation of `Mᵐᵒᵖ` on `k[X] ⊗_{k[H]} k[Y]`, through the second factor:
-`(a ⊗ b) · m = a ⊗ (b · m)`. -/
+/-- A right action of {lean}`M` on {lean}`Y`, written as a left action of $`M^{mop}`, commuting with
+the left action of {lean}`H` gives a representation of $`M^{mop}` on $`k[X] \otimes_{k[H]} k[Y]`,
+through the second factor: $`(a \otimes b) \cdot m = a \otimes (b \cdot m)`. -/
 def coinvariantsTprodRight :
     Representation k Mᵐᵒᵖ ((ofMulAction k H Y).bisetTprod X).Coinvariants where
   toFun m := Coinvariants.map _ _ ⟨(ofMulAction k Mᵐᵒᵖ Y m).lTensor _, fun h ↦ by
@@ -184,8 +197,9 @@ theorem coinvariantsTprodRight_mk_tmul (m : Mᵐᵒᵖ) (a : k[X]) (b : k[Y]) :
   simp [coinvariantsTprodRight]
 
 variable (k H X Y M) in
-/-- The linearization `k[X] ⊗_{k[H]} k[Y] ≃ k[X ×_H Y]` is an equivalence of representations of
-`Mᵐᵒᵖ`, for a right action of `M` on `Y` commuting with the left action of `H`. -/
+/-- The linearization $`k[X] \otimes_{k[H]} k[Y] \simeq k[X \times_H Y]` is an equivalence of
+representations of $`M^{mop}`, for a right action of {lean}`M` on {lean}`Y` commuting with the left
+action of {lean}`H`. -/
 def coinvariantsTprodRightEquiv :
     (coinvariantsTprodRight k H X Y M).Equiv (ofMulAction k Mᵐᵒᵖ (BisetProduct H X Y)) :=
   .mk (coinvariantsTprodLEquiv k H X Y) fun m ↦ by
@@ -202,8 +216,8 @@ theorem coinvariantsTprodRightEquiv_symm_apply (z : k[BisetProduct H X Y]) :
     (coinvariantsTprodRightEquiv k H X Y M).symm z = (coinvariantsTprodLEquiv k H X Y).symm z :=
   (rfl)
 
-/-- The left and right actions on `k[X] ⊗_{k[H]} k[Y]` commute: for an `(L, H)`-biset `X` and an
-`(H, M)`-biset `Y` it is a `(k[L], k[M])`-bimodule. -/
+/-- The left and right actions on $`k[X] \otimes_{k[H]} k[Y]` commute: for an $`(L, H)`-biset
+{lean}`X` and an $`(H, M)`-biset {lean}`Y` it is a $`(k[L], k[M])`-bimodule. -/
 theorem commute_bisetTensor_coinvariantsTprodRight {L : Type*} [Monoid L]
     [MulAction L X] [SMulCommClass L Hᵐᵒᵖ X] (l : L) (m : Mᵐᵒᵖ) :
     Commute ((ofMulAction k H Y).bisetTensor L X l) (coinvariantsTprodRight k H X Y M m) := by

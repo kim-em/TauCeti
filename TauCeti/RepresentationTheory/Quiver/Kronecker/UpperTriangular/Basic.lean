@@ -7,44 +7,50 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.PathAlgebra
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The path algebra of the `A₂` quiver
+# The path algebra of the $`A_2` quiver
 
-The `A₂` quiver `• → •` is the generalized Kronecker quiver on a one-element arrow type. Its path
-algebra has the two trivial paths and the single arrow as a basis, and this file identifies it with
-the algebra of upper-triangular `2 × 2` matrices over a commutative semiring. This algebra has
-finite rank three when the base satisfies the strong rank condition.
+The $`A_2` quiver $`\bullet \to \bullet` is the generalized Kronecker quiver on a one-element arrow
+type. Its path algebra has the two trivial paths and the single arrow as a basis, and this file
+identifies it with the algebra of upper-triangular $`2 \times 2` matrices over a commutative
+semiring. This algebra has finite rank three when the base satisfies the strong rank condition.
 
-The identification sends a path from `a` to `b` to the matrix unit `E_{b,a}`, in the row of its
-*target* and the column of its *source*: with the *later factor first* convention of
-`TauCeti.pathAlgebra`, an arrow acts on a left module by carrying the component at its source to
-the component at its target, so it is the target that indexes the row. The single arrow runs from
-`src` to `tgt`, so the matrices are upper triangular exactly when `tgt` is indexed **before**
-`src`; that is the ordering `TauCeti.Quiver.Kronecker.vertexEquiv` fixes.
+The identification sends a path from $`a` to $`b` to the matrix unit $`E_{b,a}`, in the row of its
+_target_ and the column of its _source_: with the _later factor first_ convention of
+{name}`TauCeti.pathAlgebra`, an arrow acts on a left module by carrying the component at its source
+to the component at its target, so it is the target that indexes the row. The single arrow runs from
+{forward_lean (ns := TauCeti.Quiver.Kronecker)}`src` to
+{forward_lean (ns := TauCeti.Quiver.Kronecker)}`tgt`, so the matrices are upper triangular exactly
+when {forward_lean (ns := TauCeti.Quiver.Kronecker)}`tgt` is indexed *before*
+{forward_lean (ns := TauCeti.Quiver.Kronecker)}`src`; that is the ordering
+{name}`TauCeti.Quiver.Kronecker.vertexEquiv` fixes.
 
 ## Main definitions
 
-* `TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv`: the path algebra of the `A₂` quiver as the
-  algebra of upper-triangular `2 × 2` matrices, that is, `Matrix.blockTriangularSubalgebra` for
-  the identity ordering of `Fin 2`.
+* {forward}`TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv`: the path algebra of the $`A_2` quiver
+  as the algebra of upper-triangular $`2 \times 2` matrices, that is,
+  {name}`Matrix.blockTriangularSubalgebra` for the identity ordering of {lean}`Fin 2`.
 
 ## Main results
 
-* `TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_symm_apply`: the inverse identification reads
-  a matrix off as the combination of the three paths given by its entries on and above the
+* {forward}`TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_symm_apply`: the inverse identification
+  reads a matrix off as the combination of the three paths given by its entries on and above the
   diagonal.
-* `TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_vertexIdempotent_tgt`,
-  `TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_vertexIdempotent_src` and
-  `TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_ofArrow`: the identification sends the two
-  vertex idempotents to the two diagonal matrix units and the arrow to the off-diagonal one.
-* `TauCeti.Quiver.Kronecker.finrank_blockTriangularSubalgebra_eq_three`: the algebra of
-  upper-triangular `2 × 2` matrices has finite rank three, transporting
-  `TauCeti.Quiver.Kronecker.finrank_pathAlgebra_eq_three` along the identification.
+* {forward}`TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_vertexIdempotent_tgt`,
+  {forward}`TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_vertexIdempotent_src` and
+  {forward}`TauCeti.Quiver.Kronecker.upperTriangularAlgEquiv_ofArrow`: the identification sends the
+  two vertex idempotents to the two diagonal matrix units and the arrow to the off-diagonal one.
+* {forward}`TauCeti.Quiver.Kronecker.finrank_blockTriangularSubalgebra_eq_three`: the algebra of
+  upper-triangular $`2 \times 2` matrices has finite rank three, transporting
+  {name}`TauCeti.Quiver.Kronecker.finrank_pathAlgebra_eq_three` along the identification.
 
 ## References
 
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. II.
 -/
 
@@ -78,27 +84,28 @@ private theorem toMatrixUnit_mul_toMatrixUnit_of_comp {a b c : Kronecker A} (p :
     toMatrixUnit k ⟨a, b, p⟩ * toMatrixUnit k ⟨c, a, q⟩ = toMatrixUnit k ⟨c, b, q.comp p⟩ := by
   rw [toMatrixUnit, toMatrixUnit, toMatrixUnit, Matrix.single_mul_single_same, one_mul]
 
-/-- Two paths that do not meet go to matrix units whose product vanishes, since `vertexEquiv` is
-injective. -/
+/-- Two paths that do not meet go to matrix units whose product vanishes, since {name}`vertexEquiv`
+is injective. -/
 private theorem toMatrixUnit_mul_toMatrixUnit_of_not_composable
     {x y : Quiver.TotalPath (Kronecker A)} (h : y.2.1 ≠ x.1) :
     toMatrixUnit k x * toMatrixUnit k y = 0 := by
   have hne : vertexEquiv x.1 ≠ vertexEquiv y.2.1 := fun hc => h (vertexEquiv.injective hc).symm
   rw [toMatrixUnit, toMatrixUnit, Matrix.single_mul_single_of_ne (h := hne)]
 
-/-- The two trivial paths go to the two diagonal matrix units, which sum to the identity matrix.
-The enumeration is left an argument, so that the sum can be taken over the one
-`TauCeti.PathAlgebra.liftAlgHom` asks for it over: `TauCeti.Quiver.Kronecker.vertexEquiv` transports
-the sum to the one over `Fin 2` whichever it is. -/
+/-- The two trivial paths go to the two diagonal matrix units, which sum to the identity matrix. The
+enumeration is left an argument, so that the sum can be taken over the one
+{name}`TauCeti.PathAlgebra.liftAlgHom` asks for it over:
+{name}`TauCeti.Quiver.Kronecker.vertexEquiv` transports the sum to the one over {lean}`Fin 2`
+whichever it is. -/
 private theorem sum_toMatrixUnit_nil (fq : Fintype (Kronecker A)) :
     ∑ v ∈ @Finset.univ (Kronecker A) fq,
         toMatrixUnit k (⟨v, v, Path.nil⟩ : Quiver.TotalPath (Kronecker A)) = 1 :=
   (Fintype.sum_equiv vertexEquiv _ (fun i => Matrix.single i i (1 : k)) fun _ => rfl).trans
     Matrix.sum_single_one
 
-/-- The path algebra of the generalized Kronecker quiver as `2 × 2` matrices: a path goes to the
-matrix unit in the row of its target and the column of its source. This is the universal property
-`TauCeti.PathAlgebra.liftAlgHom` applied to `toMatrixUnit`. -/
+/-- The path algebra of the generalized Kronecker quiver as $`2 \times 2` matrices: a path goes to
+the matrix unit in the row of its target and the column of its source. This is the universal
+property {name}`TauCeti.PathAlgebra.liftAlgHom` applied to {name}`toMatrixUnit`. -/
 private noncomputable def toMatrixAlgHom :
     pathAlgebra k (Kronecker A) →ₐ[k] Matrix (Fin 2) (Fin 2) k :=
   PathAlgebra.liftAlgHom k (toMatrixUnit k) (toMatrixUnit_mul_toMatrixUnit_of_comp k)
@@ -121,8 +128,8 @@ section AlgEquiv
 
 variable (k : Type w) [CommSemiring k]
 
-/-- The linear map assembling a matrix into a combination of the three paths of the `A₂` quiver.
-It inverts `toMatrixAlgHom` on the upper-triangular matrices, discarding the entry below the
+/-- The linear map assembling a matrix into a combination of the three paths of the $`A_2` quiver.
+It inverts {name}`toMatrixAlgHom` on the upper-triangular matrices, discarding the entry below the
 diagonal, which no path reaches. -/
 private noncomputable def ofMatrixLinear :
     Matrix (Fin 2) (Fin 2) k →ₗ[k] pathAlgebra k (Kronecker A) where
@@ -165,9 +172,9 @@ private theorem blockTriangular_toMatrixAlgHom (f : pathAlgebra k (Kronecker A))
     rcases totalPath_eq_or x with rfl | ⟨a, rfl⟩ | rfl <;>
       simpa [toMatrixAlgHom_single] using Matrix.blockTriangular_single (by norm_num) c
 
-/-- **The path algebra of the `A₂` quiver is the algebra of upper-triangular `2 × 2` matrices.**
-A path goes to the matrix unit in the row of its target and the column of its source, so the two
-vertex idempotents go to the two diagonal matrix units and the arrow to the entry above the
+/-- *The path algebra of the $`A_2` quiver is the algebra of upper-triangular $`2 \times 2`
+matrices.* A path goes to the matrix unit in the row of its target and the column of its source, so
+the two vertex idempotents go to the two diagonal matrix units and the arrow to the entry above the
 diagonal. -/
 noncomputable def upperTriangularAlgEquiv :
     pathAlgebra k (Kronecker A) ≃ₐ[k] Matrix.blockTriangularSubalgebra k k (id : Fin 2 → Fin 2) :=
@@ -217,8 +224,9 @@ theorem upperTriangularAlgEquiv_vertexIdempotent_src :
 /-- The arrow goes to the matrix unit above the diagonal: it is the arrow that makes the algebra
 triangular rather than diagonal.
 
-This is not `@[simp]`: its left-hand side is not in simp-normal form, since `ofArrow_eq_ofPath`
-and `toPath_arrow` rewrite an arrow to the length-one path it traces. -/
+This is not {attr}`@[simp]`: its left-hand side is not in simp-normal form, since
+{name (full := TauCeti.PathAlgebra.ofArrow_eq_ofPath)}`ofArrow_eq_ofPath` and {name}`toPath_arrow`
+rewrite an arrow to the length-one path it traces. -/
 theorem upperTriangularAlgEquiv_ofArrow (a : A) :
     (upperTriangularAlgEquiv (A := A) k (PathAlgebra.ofArrow (arrow a)) :
         Matrix (Fin 2) (Fin 2) k) = Matrix.single 0 1 1 := by
@@ -233,7 +241,7 @@ section StrongRankCondition
 
 variable (k : Type w) [CommSemiring k] [StrongRankCondition k]
 
-/-- The algebra of upper-triangular `2 × 2` matrices has finite rank three over a commutative
+/-- The algebra of upper-triangular $`2 \times 2` matrices has finite rank three over a commutative
 semiring satisfying the strong rank condition. -/
 theorem finrank_blockTriangularSubalgebra_eq_three :
     Module.finrank k (Matrix.blockTriangularSubalgebra k k (id : Fin 2 → Fin 2)) = 3 := by

@@ -8,22 +8,26 @@ module
 public import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Translation
 public import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Quiver
 public import TauCeti.RepresentationTheory.Quiver.Representation.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation on the quiver of irreducible morphisms of a quiver
 
-For a quiver with finitely many paths, the Auslander–Reiten translate `D Tr` of pointwise
-finite-dimensional representations, `TauCeti.arTranslate`, is an Auslander–Reiten translation
-in the sense of `TauCeti.ARTranslation` (`TauCeti.arTranslation`). Its partial translation
-`(arTranslation k Q).translate` on the quiver of irreducible morphisms is therefore undefined
-exactly at projective classes, and it is a bijection from the non-projective classes onto the
-non-injective ones (`TauCeti.ARTranslation.existsUnique_translate_eq_some_iff`).
+For a quiver with finitely many paths, the Auslander–Reiten translate $`D \operatorname{Tr}` of
+pointwise finite-dimensional representations, {name}`TauCeti.arTranslate`, is an Auslander–Reiten
+translation in the sense of {name}`TauCeti.ARTranslation` ({forward}`TauCeti.arTranslation`). Its
+partial translation {name}`TauCeti.ARTranslation.translate` of {forward}`TauCeti.arTranslation` for
+$`k` and $`Q` on the quiver of irreducible morphisms is therefore undefined exactly at projective
+classes, and it is a bijection from the non-projective classes onto the non-injective ones
+({name}`TauCeti.ARTranslation.existsUnique_translate_eq_some_iff`).
 
 No algebraic closedness or representation-finiteness assumption is needed.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections IV.1 and VII.1.
 -/
 

@@ -8,75 +8,78 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.CyclicQuotient
 import all TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cyclic quotient of the type-`D` preprojective algebra
+# The cyclic quotient of the type-$`D` preprojective algebra
 
-The cyclic quotient `Π / [Π, Π]` of an algebra is its zeroth Hochschild homology. For the
-preprojective algebra `Π(Q)` of a quiver `Q` whose underlying graph is a tree, Liu and Wang
-identify its degree-`(q + 2)` piece with the second Hochschild cohomology `HH^{2,q}` of the
-two-dimensional Ginzburg algebra `Π₂(Q)`, which controls the `A∞` deformations of the zigzag
-algebra of the tree. This file shows that for `Dₙ` the cyclic quotient is concentrated in path
-degree zero, where it is free on the vertices, over every commutative ring in which `2` is a unit.
+The cyclic quotient $`\Pi / [\Pi, \Pi]` of an algebra is its zeroth Hochschild homology. For the
+preprojective algebra $`\Pi(Q)` of a quiver $`Q` whose underlying graph is a tree, Liu and Wang
+identify its degree-$`(q + 2)` piece with the second Hochschild cohomology $`HH^{2,q}` of the
+two-dimensional Ginzburg algebra $`\Pi_2(Q)`, which controls the $`A_\infty` deformations of the
+zigzag algebra of the tree. This file shows that for $`D_n` the cyclic quotient is concentrated in
+path degree zero, where it is free on the vertices, over every commutative ring in which $`2` is a
+unit.
 
 ## The argument
 
-Number the nodes as in `CartanMatrix.D`, so that `2` is the branch node, and write `x` and `y`
-for the backtracks from it into the two leaves `1` and `0`, and `q` for its backtrack into the
-long arm, so that `x * x = 0`, `y * y = 0` and `x + y + q = 0`. Every path is, by the normal
-forms of `TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic`, a multiple of a
-valley word on the long arm, or a path through the branch node with a word `w` in `x` and `y` in
-its middle.
-A path between distinct vertices is a commutator with its target idempotent. A closed path is
-treated by rotating one of its factors from the front to the back:
+Number the nodes as in {name}`CartanMatrix.D`, so that $`2` is the branch node, and write $`x` and
+$`y` for the backtracks from it into the two leaves $`1` and $`0`, and $`q` for its backtrack into
+the long arm, so that $`x \cdot x = 0`, $`y \cdot y = 0` and $`x + y + q = 0`. Every path is, by the
+normal forms of {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basic`, a
+multiple of a valley word on the long arm, or a path through the branch node with a word $`w` in
+$`x` and $`y` in its middle. A path between distinct vertices is a commutator with its target
+idempotent. A closed path is treated by rotating one of its factors from the front to the back:
 
 * a closed valley word on the long arm, which does not reach the branch node, rotates, by the
-  ladder relations of the arm, into a power of `q`
-  (`TauCeti.ladderValley_mem_commutatorSubmodule_of_u_eq_zero`);
-* the powers of `q` are sums of commutators, since `q ^ j` rotates into `±` the `j`-th power of
+  ladder relations of the arm, into a power of $`q`
+  ({name}`TauCeti.ladderValley_mem_commutatorSubmodule_of_u_eq_zero`);
+* the powers of $`q` are sums of commutators, since $`q^j` rotates into $`\pm` the $`j`-th power of
   the backtrack at the next vertex of the arm, and the backtrack at its far end vanishes
-  (`TauCeti.pow_d_mul_u_mem_commutatorSubmodule`);
-* a closed path through the branch node rotates into `w` times a power of `x + y = -q` or times
-  `x` or `y`, a nonempty word in `x` and `y`.
+  ({name}`TauCeti.pow_d_mul_u_mem_commutatorSubmodule`);
+* a closed path through the branch node rotates into $`w` times a power of $`x + y = -q` or times
+  $`x` or $`y`, a nonempty word in $`x` and $`y`.
 
-The words in `x` and `y` are spanned by the alternating words `x (x + y) ^ t` and
-`y (x + y) ^ t`. The backtrack `x` rotates into the backtrack at its leaf, which is zero. For odd
-`t` the word `x (x + y) ^ t` and its rotation `(x + y) ^ t x` sum to the power `(x + y) ^ (t + 1)`,
-so twice the word is a sum of commutators (`TauCeti.mul_add_pow_mem_commutatorSubmodule`). This is
-the only place where `2` must be a unit. Characteristic two is the bad characteristic of type `D`
-in Liu and Wang's intrinsic formality theorem; the nonvanishing of the cyclic quotient in positive
-degrees in characteristic two is not proved here.
+The words in $`x` and $`y` are spanned by the alternating words $`x (x + y)^t` and $`y (x + y)^t`.
+The backtrack $`x` rotates into the backtrack at its leaf, which is zero. For odd $`t` the word
+$`x (x + y)^t` and its rotation $`(x + y)^t x` sum to the power $`(x + y)^{t + 1}`, so twice the
+word is a sum of commutators ({name}`TauCeti.mul_add_pow_mem_commutatorSubmodule`). This is the only
+place where $`2` must be a unit. Characteristic two is the bad characteristic of type $`D` in Liu
+and Wang's intrinsic formality theorem; the nonvanishing of the cyclic quotient in positive degrees
+in characteristic two is not proved here.
 
-Consequently the commutator submodule of `Π⁺(Dₙ)` is exactly the kernel of the augmentation onto
-the vertex coefficients, and the augmentation induces `Π⁺(Dₙ) / [Π⁺(Dₙ), Π⁺(Dₙ)] ≃ k^{Dₙ}`.
-Through the bipartite sign rescaling, the same vanishing holds for the additive preprojective
-algebra of every orientation of `Dₙ`.
-These consequences, and the case of a path between distinct vertices, do not depend on the graph;
-they are in `TauCeti.RepresentationTheory.Quiver.Preprojective.CyclicQuotient`.
+Consequently the commutator submodule of $`\Pi^+(D_n)` is exactly the kernel of the augmentation
+onto the vertex coefficients, and the augmentation induces
+$`\Pi^+(D_n) / [\Pi^+(D_n), \Pi^+(D_n)] \simeq k^{D_n}`. Through the bipartite sign rescaling, the
+same vanishing holds for the additive preprojective algebra of every orientation of $`D_n`. These
+consequences, and the case of a path between distinct vertices, do not depend on the graph; they are
+in {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.CyclicQuotient`.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule`: if `2` is a unit, every path
-  of positive length in `Π⁺(Dₙ)` lies in `[Π⁺(Dₙ), Π⁺(Dₙ)]`.
-* `TauCeti.signlessPreprojectiveGrade_D_le_commutatorSubmodule`: if `2` is a unit, every piece of
-  positive path degree of `Π⁺(Dₙ)` lies in `[Π⁺(Dₙ), Π⁺(Dₙ)]`.
-* `TauCeti.commutatorSubmodule_signlessPreprojectiveAlgebra_D_eq_ker`: if `2` is a unit, the
-  commutator submodule is the kernel of the augmentation.
-* `TauCeti.finrank_cyclicQuotient_signlessPreprojectiveAlgebra_D`: over a nontrivial commutative
-  ring in which `2` is a unit, the cyclic quotient of `Π⁺(Dₙ)` has dimension `n`.
-* `TauCeti.preprojectiveMk_D_ofPath_mem_commutatorSubmodule` and
-  `TauCeti.preprojectiveGrade_D_le_commutatorSubmodule`: the same vanishing in positive degrees for
-  the preprojective algebra `Π(Q)` of every orientation `Q` of `Dₙ`.
+* {forward}`TauCeti.signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule`: if $`2` is a unit,
+  every path of positive length in $`\Pi^+(D_n)` lies in $`[\Pi^+(D_n), \Pi^+(D_n)]`.
+* {forward}`TauCeti.signlessPreprojectiveGrade_D_le_commutatorSubmodule`: if $`2` is a unit, every
+  piece of positive path degree of $`\Pi^+(D_n)` lies in $`[\Pi^+(D_n), \Pi^+(D_n)]`.
+* {forward}`TauCeti.commutatorSubmodule_signlessPreprojectiveAlgebra_D_eq_ker`: if $`2` is a unit,
+  the commutator submodule is the kernel of the augmentation.
+* {forward}`TauCeti.finrank_cyclicQuotient_signlessPreprojectiveAlgebra_D`: over a nontrivial
+  commutative ring in which $`2` is a unit, the cyclic quotient of $`\Pi^+(D_n)` has dimension $`n`.
+* {forward}`TauCeti.preprojectiveMk_D_ofPath_mem_commutatorSubmodule` and
+  {forward}`TauCeti.preprojectiveGrade_D_le_commutatorSubmodule`: the same vanishing in positive
+  degrees for the preprojective algebra $`\Pi(Q)` of every orientation $`Q` of $`D_n`.
 
 ## References
 
 * P. Etingof and C.-H. Eu, *Hochschild and cyclic homology of preprojective algebras of ADE
   quivers*, Mosc. Math. J. 7 (2007), https://arxiv.org/abs/math/0609006, for the cyclic quotient
   of the preprojective algebra of a Dynkin quiver.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, for the role of the cyclic quotient in the deformation theory
   of zigzag algebras and for the bad characteristics.
-* J.-L. Loday, *Cyclic Homology*, Section 1.1, for the cyclic quotient as zeroth Hochschild
+* J.-L. Loday, _Cyclic Homology_, Section 1.1, for the cyclic quotient as zeroth Hochschild
   homology.
 -/
 
@@ -117,7 +120,7 @@ private theorem forkTurn_add_pow_succ_mem_commutatorSubmodule (t : ℕ) :
   exact neg_one_pow_mul_mem_commutatorSubmodule (pow_d_mul_u_mem_commutatorSubmodule k
     (forkDown_mul_forkUp_add k hG) (forkUp_self_eq_zero k hn hG) t.succ_pos) (t + 1)
 
-/-- If `2` is a unit, every element of a positive power of the span of the two leaf backtracks
+/-- If $`2` is a unit, every element of a positive power of the span of the two leaf backtracks
 is a sum of commutators. -/
 private theorem mem_commutatorSubmodule_of_mem_forkSpan_pow (h2 : IsUnit (2 : k)) {t : ℕ}
     (ht : 0 < t) {w : Π} (hw : w ∈ forkSpan k G ^ t) : w ∈ commutatorSubmodule k Π := by
@@ -147,9 +150,10 @@ private theorem forkSpan_pow_succ_mul_vertexIdempotent {t : ℕ} {w : Π}
     rw [mul_assoc, add_mul, smul_mul_assoc, smul_mul_assoc, hturn, hturn]
   · rw [add_mul, ha, hb]
 
-/-- A closed path from a vertex `a` of the long arm through the branch node, with a word `w` in
-the leaf backtracks in its middle, is a sum of commutators when `2` is a unit: rotating its climb
-from the branch node back to `a` to the end leaves `w` times a positive power of `x + y`. -/
+/-- A closed path from a vertex {lean}`a` of the long arm through the branch node, with a word
+{lean}`w` in the leaf backtracks in its middle, is a sum of commutators when $`2` is a unit:
+rotating its climb from the branch node back to {lean}`a` to the end leaves {lean}`w` times a
+positive power of $`x + y`. -/
 private theorem ladderValley_mul_mul_forkEntry_mem_commutatorSubmodule (h2 : IsUnit (2 : k))
     {a : Fin n} {h t : ℕ} (hh : (a : ℕ) - 2 = h + 1) {w : Π} (hw : w ∈ forkSpan k G ^ t) :
     ladderValley (forkUp k G) (forkDown k G) 0 0 (h + 1) * w *
@@ -179,7 +183,7 @@ private theorem ladderValley_mul_mul_forkEntry_mem_commutatorSubmodule (h2 : IsU
   rw [mul_assoc, mul_mem_commutatorSubmodule_comm, mul_assoc, mul_assoc, heX, hYX, mul_smul_comm]
   exact zsmul_mem hlow _
 
-/-- A path through the branch node from a vertex of the long arm is a sum of commutators, when `2`
+/-- A path through the branch node from a vertex of the long arm is a sum of commutators, when $`2`
 is a unit. -/
 private theorem ofPath_mem_commutatorSubmodule_of_branch_of_le
     (h2 : IsUnit (2 : k)) {a : Fin n} (p : Path (vertex G a) (vertex G a)) (hp : 0 < p.length)
@@ -218,7 +222,7 @@ private theorem ofPath_mem_commutatorSubmodule_of_branch_of_le
     rw [hz, hD, hh, mul_smul_comm]
     exact zsmul_mem (ladderValley_mul_mul_forkEntry_mem_commutatorSubmodule k hn hG h2 hh hw) ε
 
-/-- A path through the branch node from a leaf is a sum of commutators, when `2` is a unit. -/
+/-- A path through the branch node from a leaf is a sum of commutators, when $`2` is a unit. -/
 private theorem ofPath_mem_commutatorSubmodule_of_branch_of_gt
     (h2 : IsUnit (2 : k)) {a : Fin n} (p : Path (vertex G a) (vertex G a))
     {t : ℕ} {w D : Π} (hw : w ∈ forkSpan k G ^ t) (hj : (a : ℕ) < 2) {ε : ℤ}
@@ -244,7 +248,7 @@ private theorem ofPath_mem_commutatorSubmodule_of_branch_of_gt
   rw [hz, mul_assoc, mul_mem_commutatorSubmodule_comm, hWX]
   exact zsmul_mem hlow ε
 
-/-- **Every closed path of positive length is a sum of commutators**, when `2` is a unit. -/
+/-- *Every closed path of positive length is a sum of commutators*, when $`2` is a unit. -/
 private theorem signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_fork
     (h2 : IsUnit (2 : k)) {a : Fin n} (p : Path (vertex G a) (vertex G a)) (hp : 0 < p.length) :
     π (ofPath ⟨_, _, p⟩) ∈ commutatorSubmodule k Π := by
@@ -275,7 +279,7 @@ private theorem signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_fork
 
 end ForkGraph
 
-/-! ### The `Dₙ` diagram -/
+/-! ### The $`D_n` diagram -/
 
 variable (k : Type*) {n : ℕ}
 
@@ -288,8 +292,8 @@ section CommRing
 
 variable [CommRing k]
 
-/-- **Every path of positive length in the signless algebra of `Dₙ` is a sum of commutators**,
-over every commutative ring in which `2` is a unit. -/
+/-- *Every path of positive length in the signless algebra of $`D_n` is a sum of commutators*,
+over every commutative ring in which $`2` is a unit. -/
 theorem signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule (h2 : IsUnit (2 : k))
     (x : Quiver.TotalPath Q) (hx : 0 < x.2.2.length) :
     σ (ofPath x) ∈ commutatorSubmodule k Π := by
@@ -312,15 +316,15 @@ theorem signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule (h2 : IsUnit (2
   · exact signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_ne k p
       fun h => hab (vertex_injective DG h)
 
-/-- **The cyclic quotient of the signless algebra of `Dₙ` vanishes in positive degrees** when `2`
+/-- *The cyclic quotient of the signless algebra of $`D_n` vanishes in positive degrees* when $`2`
 is a unit: every homogeneous piece of positive path degree lies in the commutator submodule. -/
 theorem signlessPreprojectiveGrade_D_le_commutatorSubmodule (h2 : IsUnit (2 : k)) {d : ℕ}
     (hd : 0 < d) : signlessPreprojectiveGrade k Q d ≤ commutatorSubmodule k Π :=
   signlessPreprojectiveGrade_le_commutatorSubmodule k
     (signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule k h2) hd
 
-/-- **The commutator submodule of the signless algebra of `Dₙ` is the augmentation kernel** when
-`2` is a unit. The augmentation onto the commutative algebra of vertex coefficients kills
+/-- *The commutator submodule of the signless algebra of $`D_n` is the augmentation kernel* when
+$`2` is a unit. The augmentation onto the commutative algebra of vertex coefficients kills
 commutators, and every element of its kernel is a combination of paths of positive length. -/
 theorem commutatorSubmodule_signlessPreprojectiveAlgebra_D_eq_ker (h2 : IsUnit (2 : k)) :
     commutatorSubmodule k Π =
@@ -328,8 +332,8 @@ theorem commutatorSubmodule_signlessPreprojectiveAlgebra_D_eq_ker (h2 : IsUnit (
   commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker k
     (signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule k h2)
 
-/-- **The cyclic quotient of the signless algebra of `Dₙ` has dimension `n`** over every
-nontrivial commutative ring in which `2` is a unit, one for each vertex. -/
+/-- *The cyclic quotient of the signless algebra of $`D_n` has dimension {lean}`n`* over every
+nontrivial commutative ring in which $`2` is a unit, one for each vertex. -/
 theorem finrank_cyclicQuotient_signlessPreprojectiveAlgebra_D [Nontrivial k]
     (h2 : IsUnit (2 : k)) : Module.finrank k (cyclicQuotient k Π) = n := by
   rw [finrank_cyclicQuotient_signlessPreprojectiveAlgebra k
@@ -344,8 +348,8 @@ section Orientation
 
 variable [CommRing k] (o : Orientation (diagramGraph (DynkinType.D n).cartanMatrix))
 
-/-- **Every path of positive length in the preprojective algebra of an orientation of `Dₙ` is a
-sum of commutators**, over every commutative ring in which `2` is a unit. -/
+/-- *Every path of positive length in the preprojective algebra of an orientation of $`D_n` is a
+sum of commutators*, over every commutative ring in which $`2` is a unit. -/
 theorem preprojectiveMk_D_ofPath_mem_commutatorSubmodule (h2 : IsUnit (2 : k))
     (x : Quiver.TotalPath (Symmetrify (OrientedQuiver DG o))) (hx : 0 < x.2.2.length) :
     preprojectiveMk k (OrientedQuiver DG o) (ofPath x) ∈
@@ -353,8 +357,8 @@ theorem preprojectiveMk_D_ofPath_mem_commutatorSubmodule (h2 : IsUnit (2 : k))
   (dColoring n).preprojectiveMk_ofPath_mem_commutatorSubmodule k o
     (signlessPreprojectiveMk_D_ofPath_mem_commutatorSubmodule k h2) x hx
 
-/-- **The cyclic quotient of the preprojective algebra of an orientation of `Dₙ` vanishes in
-positive degrees** when `2` is a unit: every homogeneous piece of positive path degree lies in the
+/-- *The cyclic quotient of the preprojective algebra of an orientation of $`D_n` vanishes in
+positive degrees* when $`2` is a unit: every homogeneous piece of positive path degree lies in the
 commutator submodule. -/
 theorem preprojectiveGrade_D_le_commutatorSubmodule (h2 : IsUnit (2 : k)) {d : ℕ} (hd : 0 < d) :
     preprojectiveGrade k (OrientedQuiver DG o) d ≤

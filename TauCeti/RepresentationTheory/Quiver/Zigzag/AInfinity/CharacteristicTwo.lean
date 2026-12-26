@@ -10,65 +10,70 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.NonFormal
 import TauCeti.Combinatorics.SimpleGraph.Copy
 import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-formal quartic deformations of zigzag algebras in characteristic two
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`), over a nontrivial commutative ring `k` in which
-`2 = 0`. This file shows that if some vertex `v` of `G` has three distinct neighbours, then a
-quartic loop deformation of `Z` is not formal, so `Z` is not intrinsically formal.
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`), over a nontrivial commutative ring $`k` in which
+$`2 = 0`. This file shows that if some vertex $`v` of $`G` has three distinct neighbours, then a
+quartic loop deformation of $`Z` is not formal, so $`Z` is not intrinsically formal.
 
 Over every nontrivial commutative ring, a vertex with four neighbours, or two vertices with three
 neighbours each joined by a walk, already give non-formal quartic deformations
-(`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_four_le_degree`,
-`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_three_le_degree`). A single
-trivalent vertex is what the Dynkin diagrams `Dₙ`, `E₆`, `E₇` and `E₈` have, and for them `2` is a
-bad prime. By Liu and Wang's theorem, the zigzag algebra of a finite tree is intrinsically formal
-exactly when the tree is a Dynkin diagram and the characteristic is not a bad prime of its type.
-This file proves the failure of intrinsic formality at the bad prime `2`
-(`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_isBadPrime_two`).
+({name}`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_four_le_degree`,
+{name}`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_three_le_degree`). A single
+trivalent vertex is what the Dynkin diagrams $`D_n`, $`E_6`, $`E_7` and $`E_8` have, and for them
+$`2` is a bad prime. By Liu and Wang's theorem, the zigzag algebra of a finite tree is intrinsically
+formal exactly when the tree is a Dynkin diagram and the characteristic is not a bad prime of its
+type. This file proves the failure of intrinsic formality at the bad prime $`2`
+({forward}`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_isBadPrime_two`).
 
 ## The detecting functional
 
-Number `D₄` as in `CartanMatrix.D 4`, with branch node `2` and leaves `0`, `1`, `3`. Three distinct
-neighbours `a`, `b`, `c` of `v` give a copy of `D₄` in `G`, sending `2` to `v` and the leaves to
-`a`, `b`, `c`. Send each dart of `G` to the class in the signless preprojective algebra `Π⁺(D₄)`
-of the corresponding arrow of `D₄` if the dart is the image of one, and to zero otherwise. These
-classes satisfy the signless relations of `G`, which are the local relations of the quadratic dual
-of `Z`, because the copy carries the relations of `D₄` and the classes vanish off the copy.
+Number $`D_4` as in {lean}`CartanMatrix.D 4`, with branch node $`2` and leaves $`0`, $`1`, $`3`.
+Three distinct neighbours $`a`, $`b`, $`c` of $`v` give a copy of $`D_4` in $`G`, sending $`2` to
+$`v` and the leaves to $`a`, $`b`, $`c`. Send each dart of $`G` to the class in the signless
+preprojective algebra $`\Pi^+(D_4)` of the corresponding arrow of $`D_4` if the dart is the image of
+one, and to zero otherwise. These classes satisfy the signless relations of $`G`, which are the
+local relations of the quadratic dual of $`Z`, because the copy carries the relations of $`D_4` and
+the classes vanish off the copy.
 
-When `2 = 0`, the Frobenius functional `φ` of `Π⁺(D₄)`
-(`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`) is symmetric
-(`TauCeti.isSymmetricFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional`). Since
-`-x = x`, it is then anticyclic on the arrow classes, which is what the quartic obstruction theory
-of `TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_of_anticyclic_four` asks for. On the closed
-walk `3 → 2 → 1 → 2 → 3` through two distinct leaves it takes the value `1`, so the loop deformation
-of the image of this walk in `G` is not formal. Since `φ` is symmetric, the same value shows that
-the class of the walk in the cyclic quotient of `Π⁺(D₄)` is nonzero: this is the degree-four
-phenomenon behind the bad prime `2` of type `D` (compare
-`TauCeti.signlessWord_D4_cyclicWord_not_mem_commutatorSubmodule`).
+When $`2 = 0`, the Frobenius functional $`\varphi` of $`\Pi^+(D_4)`
+({name}`TauCeti.signlessPreprojectiveD4FrobeniusFunctional`) is symmetric
+({name}`TauCeti.isSymmetricFrobeniusFunctional_signlessPreprojectiveD4FrobeniusFunctional`). Since
+$`-x = x`, it is then anticyclic on the arrow classes, which is what the quartic obstruction theory
+of {name}`TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_of_anticyclic_four` asks for. On the
+closed walk $`3 \to 2 \to 1 \to 2 \to 3` through two distinct leaves it takes the value $`1`, so the
+loop deformation of the image of this walk in $`G` is not formal. Since $`\varphi` is symmetric, the
+same value shows that the class of the walk in the cyclic quotient of $`\Pi^+(D_4)` is nonzero: this
+is the degree-four phenomenon behind the bad prime $`2` of type $`D` (compare
+{name}`TauCeti.signlessWord_D4_cyclicWord_not_mem_commutatorSubmodule`).
 
 ## Main results
 
-* `TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_single_of_two_eq_zero`: when `2 = 0`, for three
-  distinct darts `δ 0`, `δ 1`, `δ 2` with a common head, the loop deformation of the single closed
-  walk `(δ 2).symm, δ 0, (δ 0).symm, δ 2` (in product order) is not formal.
-* `TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero`,
-  `TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero_of_three_le_degree`
-  and `TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_two_eq_zero_of_three_le_degree`: when
-  `2 = 0`, the strict and public zigzag algebras of a graph with a vertex of degree at least three
-  are not intrinsically formal (connected in the public case).
-* `TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_isBadPrime_two`: when `2 = 0` and `2` is a
-  bad prime of a valid Dynkin type `t`, that is for `t` of type `D` or `E`, the zigzag algebra of a
-  graph isomorphic to the diagram of `t` is not intrinsically formal.
+* {forward}`TauCeti.not_isFormal_zigzagLoopAInfinityAlgebra_single_of_two_eq_zero`: when $`2 = 0`,
+  for three distinct darts $`\delta 0`, $`\delta 1`, $`\delta 2` with a common head, the loop
+  deformation of the single closed walk $`\delta 2` reversed (its {name}`SimpleGraph.Dart.symm`),
+  $`\delta 0`, $`\delta 0` reversed, $`\delta 2` (in product order) is not formal.
+* {forward}`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero`,
+  {forward}`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero_of_three_le_degree`
+  and {forward}`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_two_eq_zero_of_three_le_degree`:
+  when $`2 = 0`, the strict and public zigzag algebras of a graph with a vertex of degree at least
+  three are not intrinsically formal (connected in the public case).
+* {forward}`TauCeti.not_isZigzagAlgebraIntrinsicallyFormal_of_isBadPrime_two`: when $`2 = 0` and
+  $`2` is a bad prime of a valid Dynkin type $`t`, that is for $`t` of type $`D` or $`E`, the zigzag
+  algebra of a graph isomorphic to the diagram of $`t` is not intrinsically formal.
 
 ## References
 
 * Junyang Liu and Zhengfang Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
   algebras*, https://arxiv.org/abs/2301.06757, Theorem 1.1 and Section 4.
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27, for the obstruction method.
 -/
 
@@ -82,12 +87,12 @@ universe u w
 
 variable {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V}
 
-/-! ### A copy of `D₄` at a trivalent vertex -/
+/-! ### A copy of $`D_4` at a trivalent vertex -/
 
 section Copy
 
-/-- The copy of `D₄` in `G` sending the branch node `2` to `v` and the leaves `0`, `1`, `3` to
-`a`, `b`, `c`. -/
+/-- The copy of $`D_4` in {lean}`G` sending the branch node $`2` to {lean}`v` and the leaves $`0`,
+$`1`, $`3` to {lean}`a`, {lean}`b`, {lean}`c`. -/
 private def d4Copy {v a b c : V} (ha : G.Adj a v) (hb : G.Adj b v) (hc : G.Adj c v)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : zigzagD4Graph.Copy G where
   toHom := ⟨![a, b, v, c], fun {i j} h ↦ by
@@ -111,13 +116,14 @@ attribute [local instance] SimpleGraph.neighborSetFintypeOfFinite
 
 variable [Finite V] {hns : ∀ i : V, ∃ j, G.Adj i j}
 
-/-- **A non-formal quartic deformation of a zigzag algebra in characteristic two.** Let `2 = 0`
-in the nontrivial commutative ring `k`, and let `δ 0`, `δ 1`, `δ 2` be three distinct darts with a
-common head `v`, for instance the darts into `v` from three distinct neighbours. The loop
-deformation whose quartic operation is the loop operation of the single closed walk
-`(δ 2).symm, δ 0, (δ 0).symm, δ 2` (in product order) is a minimal, strictly unital `A∞`
+/-- *A non-formal quartic deformation of a zigzag algebra in characteristic two.* Let $`2 = 0` in
+the nontrivial commutative ring {lean}`k`, and let {lean}`δ 0`, {lean}`δ 1`, {lean}`δ 2` be three
+distinct darts with a common head {lean}`v`, for instance the darts into {lean}`v` from three
+distinct neighbours. The loop deformation whose quartic operation is the loop operation of the
+single closed walk $`\delta 2` reversed (its {name}`SimpleGraph.Dart.symm`), $`\delta 0`,
+$`\delta 0` reversed, $`\delta 2` (in product order) is a minimal, strictly unital $`A_\infty`
 structure on the zigzag algebra, with its grading and product, which is not formal: it is not
-`A∞` isomorphic to the strict zigzag algebra. -/
+$`A_\infty` isomorphic to the strict zigzag algebra. -/
 theorem not_isFormal_zigzagLoopAInfinityAlgebra_single_of_two_eq_zero [Nontrivial k]
     (h2 : (2 : k) = 0) {δ : Fin 3 → G.Dart} (hδ : Function.Injective δ) {v : V}
     (hv : ∀ i, (δ i).snd = v) :
@@ -179,18 +185,18 @@ variable [Finite V] {hns : ∀ i : V, ∃ j, G.Adj i j}
 
 local notation "𝒵" => zigzagStrictAInfinityAlgebra k hns
 
-/-- **The zigzag algebra of a graph with a trivalent vertex is not intrinsically formal in
-characteristic two**: when `2 = 0` in the nontrivial commutative ring `k` and three distinct darts
-of `G` have a common head, some `A∞` algebra whose cohomology algebra is the path-graded zigzag
-algebra is not formal. -/
+/-- *The zigzag algebra of a graph with a trivalent vertex is not intrinsically formal in
+characteristic two*: when $`2 = 0` in the nontrivial commutative ring {lean}`k` and three distinct
+darts of {lean}`G` have a common head, some $`A_\infty` algebra whose cohomology algebra is the
+path-graded zigzag algebra is not formal. -/
 theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero [Nontrivial k]
     (h2 : (2 : k) = 0) {δ : Fin 3 → G.Dart} (hδ : Function.Injective δ) {v : V}
     (hv : ∀ i, (δ i).snd = v) : ¬(𝒵).IsIntrinsicallyFormal :=
   not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isFormal
     (not_isFormal_zigzagLoopAInfinityAlgebra_single_of_two_eq_zero h2 hδ hv)
 
-/-- **In characteristic two, a graph with a vertex of degree at least three admits a non-formal
-quartic loop deformation**, over every nontrivial commutative ring in which `2 = 0`. -/
+/-- *In characteristic two, a graph with a vertex of degree at least three admits a non-formal
+quartic loop deformation*, over every nontrivial commutative ring in which $`2 = 0`. -/
 theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_two_eq_zero_of_three_le_degree
     [Nontrivial k] (h2 : (2 : k) = 0) {v : V} [Fintype (G.neighborSet v)] (hv : 3 ≤ G.degree v) :
     ∃ (c : (Fin 4 → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd),
@@ -201,10 +207,10 @@ theorem exists_not_isFormal_zigzagLoopAInfinityAlgebra_of_two_eq_zero_of_three_l
     (δ := fun i ↦ ⟨((ι i : V), v), (ι i).property.symm⟩)
     (fun i j h ↦ ι.injective (Subtype.ext (congrArg (·.fst) h))) (v := v) fun _ ↦ rfl⟩
 
-/-- **In characteristic two, the zigzag algebra of a graph with a vertex of degree at least three
-is not intrinsically formal**, over every nontrivial commutative ring in which `2 = 0`. This is
-`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero` for the darts into
-`v` from three distinct neighbours. -/
+/-- *In characteristic two, the zigzag algebra of a graph with a vertex of degree at least three is
+not intrinsically formal*, over every nontrivial commutative ring in which $`2 = 0`. This is
+{name}`TauCeti.not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero` for the darts
+into {lean}`v` from three distinct neighbours. -/
 theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero_of_three_le_degree
     [Nontrivial k] (h2 : (2 : k) = 0) {v : V} [Fintype (G.neighborSet v)] (hv : 3 ≤ G.degree v) :
     ¬(𝒵).IsIntrinsicallyFormal := by
@@ -213,10 +219,10 @@ theorem not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_two_eq_zero_of
       (k := k) (hns := hns) h2 hv
   exact not_isIntrinsicallyFormal_zigzagStrictAInfinityAlgebra_of_not_isFormal hnf
 
-/-- **In characteristic two, connected graphs with a vertex of degree at least three are not
-intrinsically formal**: the public path-graded zigzag algebra `TauCeti.zigzagAlgebra k G` has a
-non-formal minimal strictly unital `A∞` deformation whenever `2 = 0` in the nontrivial commutative
-ring `k`. -/
+/-- *In characteristic two, connected graphs with a vertex of degree at least three are not
+intrinsically formal*: the public path-graded zigzag algebra {lean}`TauCeti.zigzagAlgebra k G` has a
+non-formal minimal strictly unital $`A_\infty` deformation whenever $`2 = 0` in the nontrivial
+commutative ring {lean}`k`. -/
 theorem not_isZigzagAlgebraIntrinsicallyFormal_of_two_eq_zero_of_three_le_degree [Nontrivial k]
     (h2 : (2 : k) = 0) (hconn : G.Connected) {v : V} [Fintype (G.neighborSet v)]
     (hv : 3 ≤ G.degree v) : ¬IsZigzagAlgebraIntrinsicallyFormal k G := by
@@ -226,8 +232,9 @@ theorem not_isZigzagAlgebraIntrinsicallyFormal_of_two_eq_zero_of_three_le_degree
       (k := k) (hns := hconn.preconnected.exists_adj_of_nontrivial) h2 hv
   exact not_isZigzagAlgebraIntrinsicallyFormal_of_not_isFormal_zigzagLoopAInfinityAlgebra hconn hnf
 
-/-- Transport of the characteristic-two non-formality along an isomorphism `e : G ≃g H` onto a
-connected graph `H` with three distinct neighbours `x 0`, `x 1`, `x 2` of a vertex `b`. -/
+/-- Transport of the characteristic-two non-formality along an isomorphism $`e : G \simeq g H` onto
+a connected graph {lean}`H` with three distinct neighbours {lean}`x 0`, {lean}`x 1`, {lean}`x 2` of
+a vertex {lean}`b`. -/
 private theorem not_isZigzagAlgebraIntrinsicallyFormal_of_iso_of_two_eq_zero [Nontrivial k]
     (h2 : (2 : k) = 0) {W : Type*} {H : SimpleGraph W} (hH : H.Connected) (e : G ≃g H) {b : W}
     {x : Fin 3 → W} (hx : Function.Injective x) (hadj : ∀ i, H.Adj (x i) b) :
@@ -239,12 +246,13 @@ private theorem not_isZigzagAlgebraIntrinsicallyFormal_of_iso_of_two_eq_zero [No
       (δ := δ) (fun i j h ↦ hx (e.symm.injective (congrArg (·.fst) h))) (v := e.symm b)
       fun _ ↦ rfl)
 
-/-- **Liu and Wang's theorem at the bad prime two: the zigzag algebras of `Dₙ`, `E₆`, `E₇` and
-`E₈` are not intrinsically formal in characteristic two.** Let `t` be a valid Dynkin type for which
-`2` is a bad prime (`TauCeti.IsBadPrime`), that is a type `D` or `E`, and let `2 = 0` in the
-nontrivial commutative ring `k`. Then the public path-graded zigzag algebra
-`TauCeti.zigzagAlgebra k G` of any graph `G` isomorphic to the diagram of `t` has a non-formal
-minimal strictly unital `A∞` deformation. The trivalent node of the diagram supplies it. -/
+/-- *Liu and Wang's theorem at the bad prime two: the zigzag algebras of $`D_n`, $`E_6`, $`E_7` and
+$`E_8` are not intrinsically formal in characteristic two.* Let {lean}`t` be a valid Dynkin type for
+which $`2` is a bad prime ({name}`TauCeti.IsBadPrime`), that is a type $`D` or $`E`, and let
+$`2 = 0` in the nontrivial commutative ring {lean}`k`. Then the public path-graded zigzag algebra
+{lean}`TauCeti.zigzagAlgebra k G` of any graph {lean}`G` isomorphic to the diagram of {lean}`t` has
+a non-formal minimal strictly unital $`A_\infty` deformation. The trivalent node of the diagram
+supplies it. -/
 theorem not_isZigzagAlgebraIntrinsicallyFormal_of_isBadPrime_two [Nontrivial k]
     (h2 : (2 : k) = 0) {t : DynkinType} (ht : t.Valid) (hp : IsBadPrime t 2)
     (e : G ≃g diagramGraph t.cartanMatrix) : ¬IsZigzagAlgebraIntrinsicallyFormal k G := by

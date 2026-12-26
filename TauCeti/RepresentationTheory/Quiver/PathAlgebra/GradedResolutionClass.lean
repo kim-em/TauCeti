@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Quiver.Star
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedSimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of a graded quiver vertex simple
@@ -16,11 +19,13 @@ as the class of the vertex projective minus the class of the direct sum of shift
 indexed by outgoing arrows. This is the resolution identity behind the graded Cartan inverse
 and the q-Euler form for a path algebra. The path-length shift is retained in the kernel term.
 
-In `K₀^gr(proj kQ)`, `TauCeti.PathAlgebra.laurentK0_gradedArrowSum_eq_sum` expresses the arrow
-kernel class `[⨁_{a : j ⟶ i} (kQ eᵢ){1}]` explicitly as `∑ i, |j ⟶ i| q [kQ eᵢ]`.
+In $`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)`,
+{forward}`TauCeti.PathAlgebra.laurentK0_gradedArrowSum_eq_sum` expresses the arrow kernel class
+$`\left[\bigoplus_{a : j \to i} (kQ e_i)\{1\}\right]` explicitly as
+$`\sum_i |j \to i|\, q\, [kQ e_i]`.
 
 The resolution is the graded form of the projective resolution in Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Chapter III, Section 2.
+_Elements of the Representation Theory of Associative Algebras I_, Chapter III, Section 2.
 -/
 
 public section
@@ -39,8 +44,8 @@ section ArrowSumClass
 
 variable [CommRing k] [Fintype Q]
 
-/-- The class of the arrow kernel `⨁_{a : j ⟶ i} (kQ eᵢ){1}` in `K₀^gr(proj kQ)` is
-`∑ i, |j ⟶ i| q [kQ eᵢ]`. -/
+/-- The class of the arrow kernel $`\bigoplus_{a : j \to i} (kQ e_i)\{1\}` in
+$`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)` is $`\sum_i |j \to i|\, q\, [kQ e_i]`. -/
 theorem laurentK0_gradedArrowSum_eq_sum (j : Q) [Finite ((i : Q) × (j ⟶ i))] :
     LaurentK0.of.{max u v w}
         (gradedFiniteProjectiveModulesExactStructure (integerGrade k Q))
@@ -70,9 +75,9 @@ section SimpleClass
 
 variable [Field k] [Finite Q]
 
-/-- The first-arrow resolution expresses a graded vertex simple in `G₀^gr(mod kQ)` as its
-projective cover minus the shifted direct sum of vertex projectives at the heads of its outgoing
-arrows. -/
+/-- The first-arrow resolution expresses a graded vertex simple in
+$`G_0^{\mathrm{gr}}(\operatorname{mod} kQ)` as its projective cover minus the shifted direct sum of
+vertex projectives at the heads of its outgoing arrows. -/
 theorem laurentK0_gradedVertexSimple_eq_projective_sub_arrowSum (i : Q)
     [Finite ((j : Q) × (i ⟶ j))] :
     LaurentK0.of.{max u v w} (gradedFiniteModulesExactStructure (integerGrade k Q))

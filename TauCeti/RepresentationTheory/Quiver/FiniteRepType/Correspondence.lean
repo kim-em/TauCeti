@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.PosDef
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gabriel correspondence for positive definite quivers
@@ -15,31 +18,31 @@ For a finite quiver with positive definite Tits form, the dimension vector gives
 between the isomorphism classes of finite-dimensional indecomposable representations and the
 nonnegative integral vectors of Tits norm one.
 
-The injective half is `TauCeti.isoClassDimVectorEmbedding`: an indecomposable is determined up to
-isomorphism by its dimension vector. The surjective half is
-`TauCeti.exists_indecomposable_dimVector_eq`: every positive root is realized by an
-indecomposable. This file assembles the two halves into an equivalence, and therefore identifies
-the number of indecomposable isomorphism classes with the number of positive roots.
+The injective half is {name}`TauCeti.isoClassDimVectorEmbedding`: an indecomposable is determined up
+to isomorphism by its dimension vector. The surjective half is
+{name}`TauCeti.exists_indecomposable_dimVector_eq`: every positive root is realized by an
+indecomposable. This file assembles the two halves into an equivalence, and therefore identifies the
+number of indecomposable isomorphism classes with the number of positive roots.
 
 No algebraic-closedness hypothesis is needed: the reflection-functor construction works over an
 arbitrary field.
 
 ## Main definitions
 
-* `TauCeti.gabrielIndecomposableEquivPositiveRoot`: the Gabriel correspondence for a quiver with
-  positive definite Tits form.
+* {forward}`TauCeti.gabrielIndecomposableEquivPositiveRoot`: the Gabriel correspondence for a quiver
+  with positive definite Tits form.
 
 ## Main results
 
-* `TauCeti.coe_gabrielIndecomposableEquivPositiveRoot_apply` and
-  `TauCeti.isoClassDimVector_gabrielIndecomposableEquivPositiveRoot_symm_apply`: both directions of
-  the correspondence are computed by the dimension vector.
-* `TauCeti.card_skeleton_indecomposable_eq_card_positiveRoots`: the two sides of the
+* {forward}`TauCeti.coe_gabrielIndecomposableEquivPositiveRoot_apply` and
+  {forward}`TauCeti.isoClassDimVector_gabrielIndecomposableEquivPositiveRoot_symm_apply`: both
+  directions of the correspondence are computed by the dimension vector.
+* {forward}`TauCeti.card_skeleton_indecomposable_eq_card_positiveRoots`: the two sides of the
   correspondence have the same cardinality.
 
 ## References
 
-* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, *Coxeter functors and Gabriel's theorem*.
+* I. N. Bernstein, I. M. Gelfand, V. A. Ponomarev, _Coxeter functors and Gabriel's theorem_.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
 -/
@@ -55,7 +58,7 @@ universe u v w x
 variable {k : Type u} {V : Type v} [Field k] [Quiver.{w} V]
   [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
 
-/-- **The dimension-vector embedding is onto the positive roots.** Every nonnegative integral
+/-- *The dimension-vector embedding is onto the positive roots.* Every nonnegative integral
 vector of Tits norm one is realized by a finite-dimensional indecomposable representation, whose
 class maps back to that vector. -/
 theorem isoClassDimVectorEmbedding_surjective (hpd : (titsForm V).PosDef) :
@@ -72,7 +75,7 @@ theorem isoClassDimVectorEmbedding_surjective (hpd : (titsForm V).PosDef) :
   rw [coe_isoClassDimVectorEmbedding_apply, isoClassDimVector_toSkeleton M
     (isFinDim_iff.mp hfd) hM, hdim]
 
-/-- **Gabriel's correspondence for a positive definite quiver.** The dimension vector is an
+/-- *Gabriel's correspondence for a positive definite quiver.* The dimension vector is an
 equivalence from the isomorphism classes of finite-dimensional indecomposable representations to
 the nonnegative integral vectors of Tits norm one. -/
 noncomputable def gabrielIndecomposableEquivPositiveRoot (hpd : (titsForm V).PosDef) :
@@ -104,8 +107,8 @@ theorem isoClassDimVector_gabrielIndecomposableEquivPositiveRoot_symm_apply
       (d : V → ℤ) := by
   rw [← coe_gabrielIndecomposableEquivPositiveRoot_apply hpd, Equiv.apply_symm_apply]
 
-/-- **A positive definite quiver has as many indecomposable isomorphism classes as positive
-roots.** -/
+/-- *A positive definite quiver has as many indecomposable isomorphism classes as positive
+roots.* -/
 theorem card_skeleton_indecomposable_eq_card_positiveRoots (hpd : (titsForm V).PosDef) :
     Nat.card (Skeleton (ObjectProperty.FullSubcategory
         (fun M : QuiverRep.{u, v, w, max u v w x} k V ↦

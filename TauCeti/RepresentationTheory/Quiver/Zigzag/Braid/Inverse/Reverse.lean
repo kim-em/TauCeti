@@ -8,23 +8,27 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Inverse.Maps
 public import TauCeti.Algebra.Homology.Contraction.ThreeTerm
 
+set_option doc.verso true
+
 /-!
 # The inverse graded braid complex followed by the braid complex
 
-The cochain tensor product `Bᵢ' ⊗ Bᵢ` has the same three graded terms as `Bᵢ ⊗ Bᵢ'`
-(`TauCeti.zigzagBraidComplexTensorInverseHomotopyEquiv`). The second-factor differential
-carries the cochain sign `(-1) ^ p`, which is `-1` on the block out of the `(1, -1)` summand,
-so the Ui{−2} coordinate of the middle term is negated. The two differential blocks are then
-identities, and the three-term cancellation criterion contracts the totalization to the regular
-graded bimodule in degree zero: `TauCeti.zigzagBraidInverseTensorComplexHomotopyEquiv`. The
+The cochain tensor product $`B_i' \otimes B_i` has the same three graded terms as
+$`B_i \otimes B_i'`
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Inverse.Forward")}`TauCeti.zigzagBraidComplexTensorInverseHomotopyEquiv`).
+The second-factor differential carries the cochain sign $`(-1)^p`, which is $`-1` on the block
+out of the $`(1, -1)` summand, so the $`U_i\{-2\}` coordinate of the middle term is negated. The
+two differential blocks are then identities, and the three-term cancellation criterion contracts
+the totalization to the regular graded bimodule in degree zero:
+{forward}`TauCeti.zigzagBraidInverseTensorComplexHomotopyEquiv`. The
 result includes arbitrary finite graphs and commutative coefficient rings, including isolated
 vertices.
 
 ## References
 
-* M. Khovanov and P. Seidel, *Quivers, Floer cohomology, and braid group actions*, J. Amer. Math.
-  Soc. 15 (2002) (the complexes `R_i` and `R_i'` of the zigzag algebra `A_m`).
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, J. Algebra 246
+* M. Khovanov and P. Seidel, _Quivers, Floer cohomology, and braid group actions_, J. Amer. Math.
+  Soc. 15 (2002) (the complexes $`R_i` and $`R_i'` of the zigzag algebra $`A_m`).
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, J. Algebra 246
   (2001) (zigzag algebras of arbitrary graphs and the same complexes).
 -/
 

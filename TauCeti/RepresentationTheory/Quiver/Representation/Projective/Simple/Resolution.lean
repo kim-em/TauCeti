@@ -9,42 +9,51 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.RepresentationTheory.Quiver.FirstArrow
 public import TauCeti.RepresentationTheory.Quiver.Representation.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective resolution of a vertex simple
 
-Let `i` be a vertex of a quiver `Q` with finitely many arrows out of it. A path out of `i` is
-either trivial or an arrow `e : i ⟶ j` followed by a path out of `j`, and this decomposition is
-unique. Consequently the kernel of the surjection `Pᵢ ↠ Sᵢ`, which is spanned by the paths of
-positive length, is the direct sum of the projectives `Pⱼ` over the arrows `e : i ⟶ j`, embedded
-by prefixing `e`. This gives the short exact sequence
+Let $`i` be a vertex of a quiver $`Q` with finitely many arrows out of it. A path out of $`i` is
+either trivial or an arrow $`e : i \longrightarrow j` followed by a path out of $`j`, and this
+decomposition is unique. Consequently the kernel of the surjection $`P_i \twoheadrightarrow S_i`,
+which is spanned by the paths of positive length, is the direct sum of the projectives $`P_j` over
+the arrows $`e : i \longrightarrow j`, embedded by prefixing $`e`. This gives the short exact
+sequence
 
-```text
+```
 0 ⟶ ⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ ⟶ Sᵢ ⟶ 0
 ```
 
-of representations, a projective resolution of `Sᵢ` of length at most one. No acyclicity is
-needed: cycles through `i` lie in the kernel of `Pᵢ ↠ Sᵢ` and are accounted for by the summands
-`Pⱼ`. For example, for the quiver `1 ⟶ 2` it is `0 ⟶ P₂ ⟶ P₁ ⟶ S₁ ⟶ 0`, while `S₂ = P₂`
-because no arrow leaves `2`.
+of representations, a projective resolution of $`S_i` of length at most one. No acyclicity is
+needed: cycles through $`i` lie in the kernel of $`P_i \twoheadrightarrow S_i` and are accounted for
+by the summands $`P_j`. For example, for the quiver $`1 \longrightarrow 2` it is
+$`0 \longrightarrow P_2 \longrightarrow P_1 \longrightarrow S_1 \longrightarrow 0`, while
+$`S_2 = P_2` because no arrow leaves $`2`.
 
 Every invariant additive on short exact sequences therefore satisfies
-`[Sᵢ] = [Pᵢ] - ∑_{e : i ⟶ j} [Pⱼ]`: this is how Euler characteristics computed on the projectives
-`Pᵢ` pass to the simples.
+$`[S_i] = [P_i] - \sum_{e : i \longrightarrow j} [P_j]`: this is how Euler characteristics computed
+on the projectives $`P_i` pass to the simples.
 
 ## Main definitions
 
-* `TauCeti.indecProjRepArrowHom`: the morphism `Pⱼ ⟶ Pᵢ` of an arrow `e : i ⟶ j`, prefixing `e`
-  to a path out of `j`.
-* `TauCeti.arrowSumToIndecProjRep`: the morphism `⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ` assembled from them.
+* {forward}`TauCeti.indecProjRepArrowHom`: the morphism $`P_j \longrightarrow P_i` of an arrow
+  $`e : i \longrightarrow j`, prefixing $`e` to a path out of $`j`.
+* {forward}`TauCeti.arrowSumToIndecProjRep`: the morphism
+  $`\bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i` assembled from them.
 
 ## Main results
 
-* `TauCeti.indecProjRepBasis_repr_indecProjRepArrowHom_app`: in the path bases, the morphism of
-  an arrow `e` is the map `q ↦ e.toPath.comp q` on paths.
-* `TauCeti.mono_arrowSumToIndecProjRep`: `⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ` is a monomorphism.
-* `TauCeti.shortExact_arrowSumToIndecProjRep`: **the sequence
-  `0 ⟶ ⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ ⟶ Sᵢ ⟶ 0` is short exact.**
+* {forward}`TauCeti.indecProjRepBasis_repr_indecProjRepArrowHom_app`: in the path bases, the
+  morphism of an arrow $`e` is the map $`q \mapsto e \cdot q`, prefixing $`e` to $`q` (via
+  {name}`Quiver.Hom.toPath` and {name}`Quiver.Path.comp`) on paths.
+* {forward}`TauCeti.mono_arrowSumToIndecProjRep`:
+  $`\bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i` is a monomorphism.
+* {forward}`TauCeti.shortExact_arrowSumToIndecProjRep`: *the sequence
+  $`0 \longrightarrow \bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i \longrightarrow S_i \longrightarrow 0`
+  is short exact.*
 
 ## References
 
@@ -64,14 +73,15 @@ section ArrowHom
 
 variable (k : Type u) {Q : Type v} [Field k] [Quiver.{w} Q]
 
-/-- **The morphism of an arrow**: for `e : i ⟶ j`, the morphism `Pⱼ ⟶ Pᵢ` prefixing `e` to every
-path out of `j`. Under the universal property of `Pⱼ` it is the element `e` of `(Pᵢ)ⱼ`. -/
+/-- *The morphism of an arrow*: for $`e : i \longrightarrow j`, the morphism
+$`P_j \longrightarrow P_i` prefixing {lean}`e` to every path out of {lean}`j`. Under the universal
+property of $`P_j` it is the element {lean}`e` of $`(P_i)_j`. -/
 noncomputable def indecProjRepArrowHom {i j : Q} (e : i ⟶ j) :
     indecProjRep k Q j ⟶ indecProjRep k Q i :=
   indecProjRepHom j (indecProjRep k Q i) (indecProjRepBasis k i j e.toPath)
 
-/-- The morphism of an arrow `e` sends the basis vector of a path `q` to that of `e` followed by
-`q`. -/
+/-- The morphism of an arrow {lean}`e` sends the basis vector of a path {lean}`q` to that of
+{lean}`e` followed by {lean}`q`. -/
 @[simp]
 theorem indecProjRepArrowHom_app_basis {i j b : Q} (e : i ⟶ j) (q : Quiver.Path j b) :
     (indecProjRepArrowHom k e).app b (indecProjRepBasis k j b q)
@@ -79,8 +89,9 @@ theorem indecProjRepArrowHom_app_basis {i j b : Q} (e : i ⟶ j) (q : Quiver.Pat
   (indecProjRepHom_app_basis j (indecProjRep k Q i) _ b q).trans
     (indecProjRep_map_basis i q e.toPath)
 
-/-- **The morphism of an arrow in the path bases**: it moves the coordinates along the injection
-`q ↦ e.toPath.comp q` of paths. -/
+/-- *The morphism of an arrow in the path bases*: it moves the coordinates along the injection
+$`q \mapsto e \cdot q`, prefixing $`e` to $`q` (via {name}`Quiver.Hom.toPath` and
+{name}`Quiver.Path.comp`) of paths. -/
 theorem indecProjRepBasis_repr_indecProjRepArrowHom_app {i j b : Q} (e : i ⟶ j)
     (x : (indecProjRep k Q j).obj ((Paths.of Q).obj b)) :
     (indecProjRepBasis k i b).repr ((indecProjRepArrowHom k e).app b x)
@@ -96,8 +107,8 @@ theorem indecProjRepBasis_repr_indecProjRepArrowHom_app {i j b : Q} (e : i ⟶ j
       simp [Finsupp.mapDomain_single]
   exact LinearMap.congr_fun key x
 
-/-- The coordinate of the image of `x` under the morphism of `e`, at `e` followed by `q`, is the
-coordinate of `x` at `q`. -/
+/-- The coordinate of the image of {lean}`x` under the morphism of {lean}`e`, at {lean}`e` followed
+by {lean}`q`, is the coordinate of {lean}`x` at {lean}`q`. -/
 @[simp]
 theorem indecProjRepBasis_repr_indecProjRepArrowHom_app_comp {i j b : Q} (e : i ⟶ j)
     (x : (indecProjRep k Q j).obj ((Paths.of Q).obj b)) (q : Quiver.Path j b) :
@@ -106,8 +117,8 @@ theorem indecProjRepBasis_repr_indecProjRepArrowHom_app_comp {i j b : Q} (e : i 
   rw [indecProjRepBasis_repr_indecProjRepArrowHom_app]
   exact Finsupp.mapDomain_apply_of_injective (Quiver.Path.comp_injective_right _) _ q
 
-/-- The image of the morphism of an arrow `e` has no coordinate at a path starting with a
-different arrow `e'`. -/
+/-- The image of the morphism of an arrow {lean}`e` has no coordinate at a path starting with a
+different arrow {lean}`e'`. -/
 @[simp]
 theorem indecProjRepBasis_repr_indecProjRepArrowHom_app_comp_of_ne {i j j' b : Q} (e : i ⟶ j)
     (e' : i ⟶ j') (h : (⟨j, e⟩ : (a : Q) × (i ⟶ a)) ≠ ⟨j', e'⟩)
@@ -122,9 +133,9 @@ theorem indecProjRepBasis_repr_indecProjRepArrowHom_app_comp_of_ne {i j j' b : Q
       ((congrArg (pathFirstArrowEquiv i b) hr).trans (pathFirstArrowEquiv_toPath_comp e' q))))
   exact h (congrArg _ (Prod.ext_iff.mp (eq_of_heq hh)).1)
 
-/-- **The arrow morphisms out of a vertex are jointly injective**: at every vertex `b`, a family of
-vectors whose images under the arrow morphisms sum to zero is zero. The image of the morphism of
-`e` is spanned by the paths beginning with `e`, and paths beginning with different arrows are
+/-- *The arrow morphisms out of a vertex are jointly injective*: at every vertex {lean}`b`, a family
+of vectors whose images under the arrow morphisms sum to zero is zero. The image of the morphism of
+$`e` is spanned by the paths beginning with $`e`, and paths beginning with different arrows are
 different. -/
 private theorem eq_zero_of_sum_indecProjRepArrowHom_app_eq_zero {i : Q}
     [Fintype ((j : Q) × (i ⟶ j))]
@@ -145,20 +156,22 @@ private theorem eq_zero_of_sum_indecProjRepArrowHom_app_eq_zero {i : Q}
 
 variable (i : Q) [Finite ((j : Q) × (i ⟶ j))]
 
-/-- **The kernel of `Pᵢ ↠ Sᵢ` as a direct sum**: the morphism `⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ` whose
-component at `e` is the morphism `TauCeti.indecProjRepArrowHom` prefixing `e`. -/
+/-- *The kernel of $`P_i \twoheadrightarrow S_i` as a direct sum*: the morphism
+$`\bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i` whose component at $`e` is the
+morphism {name}`TauCeti.indecProjRepArrowHom` prefixing $`e`. -/
 noncomputable def arrowSumToIndecProjRep :
     (⨁ fun a : (j : Q) × (i ⟶ j) ↦ indecProjRep k Q a.1) ⟶ indecProjRep k Q i :=
   biproduct.desc fun a ↦ indecProjRepArrowHom k a.2
 
-/-- The component of `⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ` at an arrow is the morphism of that arrow. -/
+/-- The component of $`\bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i` at an arrow is
+the morphism of that arrow. -/
 @[reassoc (attr := simp)]
 theorem ι_arrowSumToIndecProjRep (a : (j : Q) × (i ⟶ j)) :
     biproduct.ι (fun a : (j : Q) × (i ⟶ j) ↦ indecProjRep k Q a.1) a ≫ arrowSumToIndecProjRep k i
       = indecProjRepArrowHom k a.2 :=
   biproduct.ι_desc _ a
 
-/-- **`⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ` is a monomorphism.** -/
+/-- *$`\bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i` is a monomorphism.* -/
 instance mono_arrowSumToIndecProjRep : Mono (arrowSumToIndecProjRep k i) := by
   have := Fintype.ofFinite ((j : Q) × (i ⟶ j))
   refine Preadditive.mono_of_cancel_zero _ fun {T} g hg ↦ biproduct.hom_ext _ _ fun a ↦ ?_
@@ -184,8 +197,8 @@ section Resolution
 variable (k : Type (max v w)) {Q : Type v} [Field k] [Quiver.{w} Q]
   (i : Q) [Finite ((j : Q) × (i ⟶ j))]
 
-/-- The composite `⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ ⟶ Sᵢ` vanishes: a path beginning with an arrow has
-positive length. -/
+/-- The composite $`\bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i \longrightarrow S_i`
+vanishes: a path beginning with an arrow has positive length. -/
 @[reassoc (attr := simp)]
 theorem arrowSumToIndecProjRep_comp_indecProjRepToSimpleRep :
     arrowSumToIndecProjRep k i ≫ indecProjRepToSimpleRep k i = 0 := by
@@ -197,9 +210,11 @@ theorem arrowSumToIndecProjRep_comp_indecProjRepToSimpleRep :
   rw [indecProjRepArrowHom_app_basis, map_zero]
   exact indecProjRepToSimpleRep_app_basis_eq_zero_of_length_ne_zero k _ (by simp)
 
-/-- **The projective resolution of a vertex simple**: for a vertex `i` with finitely many arrows
-out of it, the sequence `0 ⟶ ⨁_{e : i ⟶ j} Pⱼ ⟶ Pᵢ ⟶ Sᵢ ⟶ 0` is short exact. Both nonzero terms
-before `Sᵢ` are projective, so `Sᵢ` has projective dimension at most one. -/
+/-- *The projective resolution of a vertex simple*: for a vertex {lean}`i` with finitely many arrows
+out of it, the sequence
+$`0 \longrightarrow \bigoplus_{e : i \longrightarrow j} P_j \longrightarrow P_i \longrightarrow S_i \longrightarrow 0`
+is short exact. Both nonzero terms before $`S_i` are projective, so $`S_i` has projective dimension
+at most one. -/
 theorem shortExact_arrowSumToIndecProjRep :
     (ShortComplex.mk _ _ (arrowSumToIndecProjRep_comp_indecProjRepToSimpleRep k i)).ShortExact where
   exact := by

@@ -20,32 +20,39 @@ import TauCeti.LinearAlgebra.End.FiniteOrder
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.Translation
 import TauCeti.RepresentationTheory.OfGL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A uniform bound for the level of a low-rank congruence representation
 
-Let `ρ` be a representation of `SL₂(ℤ/n)` on a finite-dimensional vector space over a field in
-which `n` is invertible, and suppose that the translation `t = ρ !![1, 1; 0, 1]` has exact order
-`n`. For a unit `u` modulo `n`, the translation is conjugate to its `u²`-th power
-(`Matrix.SpecialLinearGroup.isConj_transvection_one_pow_val_sq`), so `λ ↦ λ^(u²)` sends eigenvalues
-of `t` to eigenvalues of `t`. After extending scalars to an algebraic closure, if `p^e ∣ n` with `p`
-prime and `e > 0`, some eigenvalue has order divisible by `p^e`
-(`Module.End.exists_hasEigenvalue_pow_dvd_orderOf`), and distinct squares of units modulo `p^e` give
-distinct eigenvalues. So the number of square units modulo `p^e` is at most the dimension. This part
-holds for `SL_N(ℤ/n)` and a transvection with parameter `1` in place of the translation. For
-dimension at most `12` it bounds the prime powers dividing `n`, and `n` divides
-`2^6 · 3^3 · 5^2 · 7 · 11 · 13 · 17 · 19 · 23` (`TauCeti.ModularData.level_dvd`).
+Let $`\rho` be a representation of $`\operatorname{SL}_2(\mathbb{Z}/n)` on a finite-dimensional
+vector space over a field in which $`n` is invertible, and suppose that the translation
+$`t = \rho\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` has exact order $`n`. For a unit $`u` modulo
+$`n`, the translation is conjugate to its $`u^2`-th power
+({name}`Matrix.SpecialLinearGroup.isConj_transvection_one_pow_val_sq`), so
+$`\lambda \mapsto \lambda^{u^2}` sends eigenvalues of $`t` to eigenvalues of $`t`. After extending
+scalars to an algebraic closure, if $`p^e \mid n` with $`p` prime and $`e > 0`, some eigenvalue has
+order divisible by $`p^e` ({name}`Module.End.exists_hasEigenvalue_pow_dvd_orderOf`), and distinct
+squares of units modulo $`p^e` give distinct eigenvalues. So the number of square units modulo
+$`p^e` is at most the dimension. This part holds for $`\operatorname{SL}_N(\mathbb{Z}/n)` and a
+transvection with parameter $`1` in place of the translation. For dimension at most $`12` it bounds
+the prime powers dividing $`n`, and $`n` divides
+$`2^6 \cdot 3^3 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19 \cdot 23`
+({forward}`TauCeti.ModularData.level_dvd`).
 
 ## Main results
 
-* `TauCeti.ModularData.hasEigenvalue_pow_val_sq`: `μ ↦ μ ^ (u²)` sends eigenvalues of a transvection
-  with parameter `1`, such as the translation, to eigenvalues of the same transvection.
-* `TauCeti.ModularData.length_le_finrank_of_nodup_map_sq`: the square-unit bound.
-* `TauCeti.ModularData.level_dvd`: the uniform level bound in dimension at most `12`.
+* {forward}`TauCeti.ModularData.hasEigenvalue_pow_val_sq`: $`\mu \mapsto \mu^{u^2}` sends
+  eigenvalues of a transvection with parameter $`1`, such as the translation, to eigenvalues of the
+  same transvection.
+* {forward}`TauCeti.ModularData.length_le_finrank_of_nodup_map_sq`: the square-unit bound.
+* {forward}`TauCeti.ModularData.level_dvd`: the uniform level bound in dimension at most $`12`.
 
 ## References
 
-* S.-H. Ng, E. C. Rowell and X.-G. Wen, *Classification of modular data up to rank 12*,
+* S.-H. Ng, E. C. Rowell and X.-G. Wen, _Classification of modular data up to rank 12_,
   arXiv:2308.09670v2, II.4.
 -/
 
@@ -57,10 +64,11 @@ open Matrix Matrix.SpecialLinearGroup Module
 
 variable {n : ℕ} {N : Type*} [Fintype N] [DecidableEq N] {i j : N}
 
-/-- For every unit `u` modulo `n`, `μ ↦ μ ^ (u²)` sends eigenvalues of a transvection with parameter
-`1` to eigenvalues of the same transvection in every representation of `SL_N(ℤ/n)`. This follows
-because the transvection is conjugate to its `u²`-th power. For `SL₂(ℤ/n)` this
-applies to the translation `!![1, 1; 0, 1]`. -/
+/-- For every unit {lean}`u` modulo {lean}`n`, $`\mu \mapsto \mu^{u^2}` sends eigenvalues of a
+transvection with parameter $`1` to eigenvalues of the same transvection in every representation of
+$`\operatorname{SL}_N(\mathbb{Z}/n)`. This follows because the transvection is conjugate to its
+$`u^2`-th power. For $`\operatorname{SL}_2(\mathbb{Z}/n)` this applies to the translation
+{lean}`!![1, 1; 0, 1]`. -/
 theorem hasEigenvalue_pow_val_sq {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]
     (F : SpecialLinearGroup N (ZMod n) →* End K V) (hij : i ≠ j) {μ : K}
     (hμ : (F (transvection hij 1)).HasEigenvalue μ) (u : (ZMod n)ˣ) :
@@ -77,7 +85,8 @@ theorem hasEigenvalue_pow_val_sq {K V : Type*} [CommRing K] [AddCommGroup V] [Mo
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The square-unit bound `length_le_finrank_of_nodup_map_sq` over an algebraically closed field. -/
+/-- The square-unit bound {forward}`length_le_finrank_of_nodup_map_sq` over an algebraically closed
+field. -/
 private theorem length_le_finrank_of_nodup_map_sq_of_isAlgClosed
     [FiniteDimensional K V] [IsAlgClosed K]
     (F : SpecialLinearGroup N (ZMod n) →* End K V) (hij : i ≠ j)
@@ -122,11 +131,12 @@ private theorem length_le_finrank_of_nodup_map_sq_of_isAlgClosed
     _ ≤ finrank K V := End.ncard_spectrum_le_finrank _
 
 open scoped TensorProduct in
-/-- **The square-unit bound.** Let `F` be a representation of `SL_N(ℤ/n)` on a
-finite-dimensional vector space over a field in which `n` is invertible, such that a transvection
-with parameter `1` (for `SL₂(ℤ/n)`, the translation `!![1, 1; 0, 1]`) has exact order `n`. If
-`p ^ e ∣ n` for a prime `p` and `e > 0`, then a list of natural numbers prime to `p` whose squares
-are distinct modulo `p ^ e` has length at most the dimension. -/
+/-- *The square-unit bound.* Let {lean}`F` be a representation of
+$`\operatorname{SL}_N(\mathbb{Z}/n)` on a finite-dimensional vector space over a field in which
+{lean}`n` is invertible, such that a transvection with parameter $`1` (for
+$`\operatorname{SL}_2(\mathbb{Z}/n)`, the translation {lean}`!![1, 1; 0, 1]`) has exact order
+{lean}`n`. If $`p^e \mid n` for a prime {lean}`p` and $`e > 0`, then a list of natural numbers prime
+to {lean}`p` whose squares are distinct modulo $`p^e` has length at most the dimension. -/
 theorem length_le_finrank_of_nodup_map_sq [FiniteDimensional K V]
     (F : SpecialLinearGroup N (ZMod n) →* End K V) (hij : i ≠ j)
     (hF : orderOf (F (transvection hij 1)) = n) (hnK : (n : K) ≠ 0) {p e : ℕ} (hp : p.Prime)
@@ -142,9 +152,10 @@ theorem length_le_finrank_of_nodup_map_sq [FiniteDimensional K V]
     (by simpa using (map_ne_zero (algebraMap K (AlgebraicClosure K))).2 hnK) hp he hpe hxs hsq
   rwa [finrank_baseChange] at h
 
-/-- The prime powers excluded by the square-unit bound in dimension at most `12`: if `p ^ k` does
-not divide `2^6 · 3^3 · 5^2 · 7 · 11 · 13 · 17 · 19 · 23`, then for some `0 < j ≤ k` there are
-thirteen numbers prime to `p` with distinct squares modulo `p ^ j`. -/
+/-- The prime powers excluded by the square-unit bound in dimension at most $`12`: if $`p^k` does
+not divide $`2^6 \cdot 3^3 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19 \cdot 23`, then for
+some $`0 < j \le k` there are thirteen numbers prime to {lean}`p` with distinct squares modulo
+$`p^j`. -/
 private theorem exists_nodup_sq_of_not_dvd {p k : ℕ} (hp : p.Prime)
     (hk : ¬p ^ k ∣ 2 ^ 6 * 3 ^ 3 * 5 ^ 2 * 7 * 11 * 13 * 17 * 19 * 23) :
     ∃ j, 0 < j ∧ j ≤ k ∧ ∃ xs : List ℕ, 12 < xs.length ∧ (∀ x ∈ xs, x.Coprime p) ∧
@@ -188,10 +199,11 @@ private theorem exists_nodup_sq_of_not_dvd {p k : ℕ} (hp : p.Prime)
       (ZMod.natCast_eq_zero_iff _ _).1 (by rw [Nat.cast_add, h, neg_add_cancel])
     exact absurd (Nat.le_of_dvd (by omega) hxy') (by omega)
 
-/-- **A uniform bound for the level** (Ng–Rowell–Wen, Section II.4). Let `ρ` be a representation
-of `SL₂(ℤ/n)` of dimension at most `12` over a field in which `n` is invertible (for instance any
-field of characteristic zero, with `n ≠ 0`), in which the translation `!![1, 1; 0, 1]` has exact
-order `n`. Then `n` divides `2^6 · 3^3 · 5^2 · 7 · 11 · 13 · 17 · 19 · 23`. -/
+/-- *A uniform bound for the level* (Ng–Rowell–Wen, Section II.4). Let {lean}`ρ` be a representation
+of $`\operatorname{SL}_2(\mathbb{Z}/n)` of dimension at most $`12` over a field in which {lean}`n`
+is invertible (for instance any field of characteristic zero, with $`n \ne 0`), in which the
+translation {lean}`!![1, 1; 0, 1]` has exact order {lean}`n`. Then {lean}`n` divides
+$`2^6 \cdot 3^3 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19 \cdot 23`. -/
 theorem level_dvd {K ι : Type*} [Field K] [Fintype ι]
     [DecidableEq ι] (n : ℕ) (hnK : (n : K) ≠ 0) (hr : Fintype.card ι ≤ 12)
     (ρ : SpecialLinearGroup (Fin 2) (ZMod n) →* GL ι K)

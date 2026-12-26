@@ -9,25 +9,27 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Action
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Module.QuasiIso
 
+set_option doc.verso true
+
 /-!
 # The derived vertex autoequivalences
 
 The positive and inverse vertex tensor functors on the homotopy category of unbounded
 cochain complexes of internally graded zigzag modules descend through the standard
-localization `DerivedCategory.Qh`. The two descended functors form an autoequivalence
-of the ordinary derived category of graded modules supplied by `HasDerivedCategory`.
+localization {name}`DerivedCategory.Qh`. The two descended functors form an autoequivalence
+of the ordinary derived category of graded modules supplied by {name}`HasDerivedCategory`.
 
 The inverse functor is the separately descended inverse tensor functor. The unit identifies
 the identity functor with the positive functor followed by the inverse, and the counit
 identifies the inverse followed by the positive functor with the identity. The lifting
-isomorphisms express compatibility of both descended functors with `DerivedCategory.Qh`.
+isomorphisms express compatibility of both descended functors with {name}`DerivedCategory.Qh`.
 
 The internal integer grading belongs to the graded modules; the independent external
 integer index is the cohomological degree of their cochain complexes. The derived category
-is formed from these complexes in `GradedModuleCat`, whose differentials preserve the
+is formed from these complexes in {name}`TauCeti.GradedModuleCat`, whose differentials preserve the
 internal grading. The coefficient ring, finite graph and module universe are those of
 the vertex homotopy autoequivalence, with the derived category chosen through the supplied
-`HasDerivedCategory` interface.
+{name}`HasDerivedCategory` interface.
 -/
 
 public section
@@ -147,7 +149,8 @@ instance zigzagBraidDerivedInverseFunctorLifting (i : V) :
   (inverseLocalizer k G i).liftingLocalizedFunctor
     _root_.DerivedCategory.Qh.{z} _root_.DerivedCategory.Qh.{z}
 
-/-- The existing vertex homotopy autoequivalence descends, with its inverse, through `Qh`. -/
+/-- The existing vertex homotopy autoequivalence descends, with its inverse, through
+{name}`DerivedCategory.Qh`. -/
 def zigzagBraidDerivedAutoequivalence (i : V) :
     _root_.DerivedCategory.{z} (GradedModuleCat.{max u w} (Γ).piece) ≌
       _root_.DerivedCategory.{z} (GradedModuleCat.{max u w} (Γ).piece) :=

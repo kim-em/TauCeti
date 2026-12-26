@@ -8,36 +8,40 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.InverseTranslate.Tensor
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.StandardResolution
 import TauCeti.RingTheory.MatlisDuality.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse Auslander–Reiten translate of a path algebra
 
-Let `Q` be a quiver with finitely many paths, that is a finite quiver without oriented cycles, and
-`k` a field, so that the path algebra `kQ` is a finite-dimensional hereditary algebra
-(`TauCeti.hasProjectiveDimensionLT_two_pathAlgebra`). With the duality `D = Hom_k(-, k)`, the dual
-`D(kQ)` of the regular module has a projective resolution `0 → P₁ → P₀ → D(kQ) → 0` by finitely
-generated projective modules, and the inverse Auslander–Reiten translate of every finitely
-generated `kQ`-module `M` is
+Let $`Q` be a quiver with finitely many paths, that is a finite quiver without oriented cycles, and
+$`k` a field, so that the path algebra $`kQ` is a finite-dimensional hereditary algebra
+({name}`TauCeti.hasProjectiveDimensionLT_two_pathAlgebra`). With the duality
+$`D = \operatorname{Hom}_k(-, k)`, the dual $`D(kQ)` of the regular module has a projective
+resolution $`0 \to P_1 \to P_0 \to D(kQ) \to 0` by finitely generated projective modules, and the
+inverse Auslander–Reiten translate of every finitely generated $`kQ`-module $`M` is
 
-`τ⁻ M ≃ Ext¹_{kQ}(D(kQ), M) ≃ Tr (D(kQ)) ⊗_{kQ} M`,
+$`\tau^- M \simeq \operatorname{Ext}^1_{kQ}(D(kQ), M) \simeq \operatorname{Tr}(D(kQ)) \otimes_{kQ} M`,
 
-where `Tr (D(kQ))` is the Auslander–Reiten transpose of the resolution
-(`TauCeti.PathAlgebra.exists_forall_nonempty_linearEquiv_arInverseTranslate_balancedTensorProduct`).
-Without a choice of resolution, `τ⁻ M ≃ Ext¹_{kQ}(D(kQ), kQ) ⊗_{kQ} M`, where `kQ` acts on the
-right of `Ext¹_{kQ}(D(kQ), kQ)` through right multiplication on the regular module
-(`TauCeti.PathAlgebra.nonempty_linearEquiv_arInverseTranslate_regularExtTensor`).
-These are `k`-linear equivalences constructed for each `M` separately. They are a step towards the
-hereditary description `τ⁻ ≅ Ext¹_{kQ}(D(kQ), kQ) ⊗_{kQ} -` of the inverse translate as a functor,
-through which the preprojective algebra of `Q` is the tensor algebra of the bimodule
-`Ext¹_{kQ}(D(kQ), kQ)`.
+where $`\operatorname{Tr}(D(kQ))` is the Auslander–Reiten transpose of the resolution
+({forward}`TauCeti.PathAlgebra.exists_forall_nonempty_linearEquiv_arInverseTranslate_balancedTensorProduct`).
+Without a choice of resolution,
+$`\tau^- M \simeq \operatorname{Ext}^1_{kQ}(D(kQ), kQ) \otimes_{kQ} M`, where $`kQ` acts on the
+right of $`\operatorname{Ext}^1_{kQ}(D(kQ), kQ)` through right multiplication on the regular module
+({forward}`TauCeti.PathAlgebra.nonempty_linearEquiv_arInverseTranslate_regularExtTensor`). These are
+$`k`-linear equivalences constructed for each $`M` separately. They are a step towards the
+hereditary description $`\tau^- \cong \operatorname{Ext}^1_{kQ}(D(kQ), kQ) \otimes_{kQ} -` of the
+inverse translate as a functor, through which the preprojective algebra of $`Q` is the tensor
+algebra of the bimodule $`\operatorname{Ext}^1_{kQ}(D(kQ), kQ)`.
 
 ## References
 
-* J. Grant, *The Nakayama automorphism of a self-injective preprojective algebra*,
+* J. Grant, _The Nakayama automorphism of a self-injective preprojective algebra_,
   https://arxiv.org/abs/1906.11817, Proposition 2.5.
 * W. Crawley-Boevey, *Preprojective algebras, differential operators and a Conze embedding for
   deformations of Kleinian singularities*, Comment. Math. Helv. 74 (1999), Lemma 2.2.
-* C. M. Ringel, *The preprojective algebra of a quiver*, in *Algebras and modules II*, CMS Conf.
+* C. M. Ringel, _The preprojective algebra of a quiver_, in _Algebras and modules II_, CMS Conf.
   Proc. 24 (1998), 467--480.
 -/
 
@@ -54,11 +58,12 @@ attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_mod
 
 variable (k : Type u) (Q : Type v) [Field k] [Quiver.{w} Q] [Finite (Quiver.TotalPath Q)]
 
-/-- **The inverse Auslander–Reiten translate of a path algebra is a tensor product.** For a quiver
-`Q` with finitely many paths and a field `k`, the dual `D(kQ)` of the regular module has a finite
-projective resolution `0 → P₁ → P₀ → D(kQ) → 0`, and for every finitely generated `kQ`-module `M`
-the inverse translate `τ⁻ M` is `k`-linearly equivalent to the tensor product with `M` of the
-Auslander–Reiten transpose `Tr (D(kQ))` of this resolution. -/
+/-- *The inverse Auslander–Reiten translate of a path algebra is a tensor product.* For a quiver
+{lean}`Q` with finitely many paths and a field {lean}`k`, the dual $`D(kQ)` of the regular module
+has a finite projective resolution $`0 \to P_1 \to P_0 \to D(kQ) \to 0`, and for every finitely
+generated $`kQ`-module $`M` the inverse translate $`\tau^- M` is {lean}`k`-linearly equivalent to
+the tensor product with $`M` of the Auslander–Reiten transpose $`\operatorname{Tr}(D(kQ))` of this
+resolution. -/
 theorem exists_forall_nonempty_linearEquiv_arInverseTranslate_balancedTensorProduct :
     ∃ P : FiniteProjectivePresentation (ModuleCat.matlisDualOpObj k k
         (ModuleCat.of (pathAlgebra k Q)ᵐᵒᵖ (ULift.{max u v w t} (pathAlgebra k Q)))),
@@ -72,11 +77,12 @@ theorem exists_forall_nonempty_linearEquiv_arInverseTranslate_balancedTensorProd
     k k (length_quotient_linearMap_self_eq_one k)
 
 open scoped ModuleCat.LeftRegularExt in
-/-- **The inverse Auslander–Reiten translate of a path algebra is tensoring with
-`Ext¹_{kQ}(D(kQ), kQ)`.** For a quiver `Q` with finitely many paths and a field `k`, the inverse
-translate `τ⁻ M` of every finitely generated `kQ`-module `M` is `k`-linearly equivalent to
-`Ext¹_{kQ}(D(kQ), kQ) ⊗_{kQ} M`, where `kQ` acts on the right of `Ext¹_{kQ}(D(kQ), kQ)` through
-right multiplication on the regular module. -/
+/-- *The inverse Auslander–Reiten translate of a path algebra is tensoring with
+$`\operatorname{Ext}^1_{kQ}(D(kQ), kQ)`.* For a quiver {lean}`Q` with finitely many paths and a
+field {lean}`k`, the inverse translate $`\tau^- M` of every finitely generated $`kQ`-module
+{lean}`M` is {lean}`k`-linearly equivalent to
+$`\operatorname{Ext}^1_{kQ}(D(kQ), kQ) \otimes_{kQ} M`, where $`kQ` acts on the right of
+$`\operatorname{Ext}^1_{kQ}(D(kQ), kQ)` through right multiplication on the regular module. -/
 theorem nonempty_linearEquiv_arInverseTranslate_regularExtTensor
     (M : ModuleCat.{max u v w t} (pathAlgebra k Q)) [Module.Finite (pathAlgebra k Q) M] :
     Nonempty (ModuleCat.arInverseTranslate.{u, max u v w, max u v w t} k k M ≃ₗ[k]

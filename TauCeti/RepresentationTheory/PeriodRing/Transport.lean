@@ -8,17 +8,20 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Transport
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 
+set_option doc.verso true
+
 /-!
 # Transporting period maps along representation equivalences
 
-If a `K`-linear period map `J : K ⊗[k] V₁ →ₗ[K] H` intertwines Fontaine's diagonal action
-`ρ₁.periodAction K g` with `β : H → H`, then its transport
-`(e.toLinearEquiv.baseChange k K V₁ V₂).congrLeft H K J` along `e : Representation.Equiv ρ₁ ρ₂`
-intertwines `ρ₂.periodAction K g` with `β`.
+If a $`K`-linear period map $`J \colon K \otimes_k V_1 \to H` intertwines Fontaine's diagonal action
+$`\operatorname{periodAction}_{\rho_1}(K, g)` with $`\beta : H \to H`, then its transport
+$`\operatorname{congrLeft}_{H,K}(\operatorname{baseChange}_{k,K,V_1,V_2}(e), J)` along $`e`, a
+{name}`Representation.Equiv` from $`\rho_1` to $`\rho_2` intertwines
+$`\operatorname{periodAction}_{\rho_2}(K, g)` with $`\beta`.
 
 ## Provenance
 
-* Inspired by the period-map transport architecture in `grh-lean`
+* Inspired by the period-map transport architecture in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -28,10 +31,10 @@ open scoped TensorProduct
 
 namespace Representation.Equiv
 
-/-- If a period map `J : K ⊗[k] V₁ →ₗ[K] H` intertwines Fontaine's diagonal action
-`ρ₁.periodAction K g` with `β : H → H`, then its transport
-`(e.toLinearEquiv.baseChange k K V₁ V₂).congrLeft H K J` along `e : Representation.Equiv ρ₁ ρ₂`
-intertwines `ρ₂.periodAction K g` with `β`. -/
+/-- If a period map {lean}`J : K ⊗[k] V₁ →ₗ[K] H` intertwines Fontaine's diagonal action
+{lean}`ρ₁.periodAction K g` with $`\beta : H \to H`, then its transport
+{lean}`(e.toLinearEquiv.baseChange k K V₁ V₂).congrLeft H K J` along
+{lean}`e : Representation.Equiv ρ₁ ρ₂` intertwines {lean}`ρ₂.periodAction K g` with {lean}`β`. -/
 theorem congrLeft_baseChange_periodAction {k K G V₁ V₂ H : Type*}
     [CommSemiring k] [CommSemiring K] [Algebra k K] [Monoid G]
     [MulSemiringAction G K] [SMulCommClass G k K]

@@ -13,89 +13,110 @@ public import TauCeti.RepresentationTheory.RestrictScalars
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.FreeModule.Basic
 import TauCeti.Data.Finsupp.MapRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of period invariants and admissibility
 
-For a representation `ρ : Representation R G V` over an `F`-algebra `R`, a free `R`-algebra `S`
-(with no finiteness hypothesis, covering infinite coefficient-field extensions such as
-`E ⊆ ℚ_p^alg`), and a period ring `B` over `F` with `G`-invariant scalar subring `E`, any
-`R`-basis `bS` of `S` identifies `B ⊗[F] (S ⊗[R] V)` with `ι →₀ (B ⊗[F] V)` compatibly with the
+For a representation $`\rho : \operatorname{Representation}(R, G, V)` over an $`F`-algebra $`R`, a
+free $`R`-algebra $`S` (with no finiteness hypothesis, covering infinite coefficient-field
+extensions such as $`E \subseteq \mathbb{Q}_p^{\mathrm{alg}}`), and a period ring $`B` over $`F`
+with $`G`-invariant scalar subring $`E`, any $`R`-basis $`bS` of $`S` identifies
+$`B \otimes_{F} (S \otimes_{R} V)` with $`\iota \to_0 (B \otimes_{F} V)` compatibly with the
 diagonal period action.
 
-Because finitely supported functions have finite support, membership in `periodInvariantsFilter`
-for any filter `l` on `G` is checked coordinatewise, yielding an `E`-linear equivalence
-`periodInvariantsFilterBaseChangeEquiv` between `D_{B,l}(S ⊗[R] V)` and `ι →₀ D_{B,l}(V)`.
-Under this identification, `periodComparisonFilter` on `S ⊗[R] V` corresponds to
-`Finsupp.mapRange.linearMap` of `periodComparisonFilter` on `V`. Consequently, for any nontrivial
-free `R`-algebra `S`, injectivity, surjectivity, and bijectivity of `periodComparisonFilter` (for
-arbitrary `l`) and of `periodComparison` (globally or over any family of subgroups) are preserved
-and reflected by scalar extension from `R` to `S`.
+Because finitely supported functions have finite support, membership in
+{forward_lean (ns := Representation)}`periodInvariantsFilter` for any filter $`l` on $`G` is checked
+coordinatewise, yielding an $`E`-linear equivalence
+{forward (full := Representation.periodInvariantsFilterBaseChangeEquiv)}`periodInvariantsFilterBaseChangeEquiv`
+between $`D_{B,l}(S \otimes_{R} V)` and $`\iota \to_0 D_{B,l}(V)`. Under this identification,
+{forward_lean (ns := Representation)}`periodComparisonFilter` on $`S \otimes_{R} V` corresponds to
+{name}`Finsupp.mapRange.linearMap` of {forward_lean (ns := Representation)}`periodComparisonFilter`
+on $`V`. Consequently, for any nontrivial free $`R`-algebra $`S`, injectivity, surjectivity, and
+bijectivity of {forward_lean (ns := Representation)}`periodComparisonFilter` (for arbitrary $`l`)
+and of {forward_lean (ns := Representation)}`periodComparison` (globally or over any family of
+subgroups) are preserved and reflected by scalar extension from $`R` to $`S`.
 
 ## Main definitions
 
-* `Representation.periodBaseChangeEquiv`: `B ⊗[F] (S ⊗[R] V) ≃ₗ[B] (ι →₀ (B ⊗[F] V))` induced by
-  an `R`-basis `bS : Module.Basis ι R S` (with `periodBaseChangeEquiv_tmul` and
-  `periodBaseChangeEquiv_symm_single`).
-* `Representation.periodInvariantsFilterBaseChangeEquiv`:
-  `D_{B,l}(S ⊗[R] V) ≃ₗ[E] (ι →₀ D_{B,l}(V))` for any filter `l` on `G` (with
-  `coe_periodInvariantsFilterBaseChangeEquiv_apply` and
-  `coe_periodInvariantsFilterBaseChangeEquiv_symm_apply`).
-* `Representation.periodInvariantsBaseChangeEquiv`:
-  `D_B(S ⊗[R] V) ≃ₗ[E] (ι →₀ D_B(V))` for global period invariants (with
-  `coe_periodInvariantsBaseChangeEquiv_apply` and
-  `coe_periodInvariantsBaseChangeEquiv_symm_apply`).
-* `Representation.periodComparisonFilterBaseChangeDomainEquiv`:
-  `B ⊗[E] D_{B,l}(S ⊗[R] V) ≃ₗ[B] (ι →₀ (B ⊗[E] D_{B,l}(V)))` (with
-  `periodComparisonFilterBaseChangeDomainEquiv_tmul`).
-* `Representation.periodInvariantsCancelBaseChange`: for a scalar tower `R → F → B`,
-  `(ρ.baseChange F).periodInvariants B E ≃ₗ[E] ρ.periodInvariants B E` induced by
-  `AlgebraTensorModule.cancelBaseChange R F B B T` (with `coe_periodInvariantsCancelBaseChange`
-  and `coe_periodInvariantsCancelBaseChange_symm`).
+* {forward}`Representation.periodBaseChangeEquiv`:
+  $`B \otimes_{F} (S \otimes_{R} V) \simeq_{B} (\iota \to_0 (B \otimes_{F} V))`, a $`B`-linear
+  equivalence induced by an $`R`-basis $`bS` of type {name}`Module.Basis` $`\iota` $`R` $`S` (with
+  {forward (full := Representation.periodBaseChangeEquiv_tmul)}`periodBaseChangeEquiv_tmul` and
+  {forward (full := Representation.periodBaseChangeEquiv_symm_single)}`periodBaseChangeEquiv_symm_single`).
+* {forward}`Representation.periodInvariantsFilterBaseChangeEquiv`:
+  $`D_{B,l}(S \otimes_{R} V) \simeq_{E} (\iota \to_0 D_{B,l}(V))`, an $`E`-linear equivalence for
+  any filter $`l` on $`G` (with
+  {forward (full := Representation.coe_periodInvariantsFilterBaseChangeEquiv_apply)}`coe_periodInvariantsFilterBaseChangeEquiv_apply`
+  and
+  {forward (full := Representation.coe_periodInvariantsFilterBaseChangeEquiv_symm_apply)}`coe_periodInvariantsFilterBaseChangeEquiv_symm_apply`).
+* {forward}`Representation.periodInvariantsBaseChangeEquiv`:
+  $`D_B(S \otimes_{R} V) \simeq_{E} (\iota \to_0 D_B(V))`, an $`E`-linear equivalence for global
+  period invariants (with
+  {forward (full := Representation.coe_periodInvariantsBaseChangeEquiv_apply)}`coe_periodInvariantsBaseChangeEquiv_apply`
+  and
+  {forward (full := Representation.coe_periodInvariantsBaseChangeEquiv_symm_apply)}`coe_periodInvariantsBaseChangeEquiv_symm_apply`).
+* {forward}`Representation.periodComparisonFilterBaseChangeDomainEquiv`:
+  $`B \otimes_{E} D_{B,l}(S \otimes_{R} V) \simeq_{B} (\iota \to_0 (B \otimes_{E} D_{B,l}(V)))`, a
+  $`B`-linear equivalence (with
+  {forward (full := Representation.periodComparisonFilterBaseChangeDomainEquiv_tmul)}`periodComparisonFilterBaseChangeDomainEquiv_tmul`).
+* {forward}`Representation.periodInvariantsCancelBaseChange`: for a scalar tower $`R \to F \to B`,
+  an $`E`-linear equivalence from {name}`Representation.periodInvariants` $`B` $`E` of
+  {name}`Representation.baseChange` of $`\rho` to $`F`, to {name}`Representation.periodInvariants`
+  $`B` $`E` of $`\rho` induced by
+  {name (full := TensorProduct.AlgebraTensorModule.cancelBaseChange)}`AlgebraTensorModule.cancelBaseChange`
+  applied to $`R`, $`F`, $`B`, $`B`, $`T` (with
+  {forward (full := Representation.coe_periodInvariantsCancelBaseChange)}`coe_periodInvariantsCancelBaseChange`
+  and
+  {forward (full := Representation.coe_periodInvariantsCancelBaseChange_symm)}`coe_periodInvariantsCancelBaseChange_symm`).
 
 ## Main results
 
-* `Representation.periodBaseChangeEquiv_periodAction`,
-  `Representation.periodBaseChangeEquiv_tensorMap_baseChange`,
-  `Representation.periodBaseChangeEquiv_lsmul_baseChange_algebraMap`,
-  `Representation.tensorMap_baseChange_mem_periodInvariants`,
-  `Representation.mem_periodInvariantsFilter_baseChange_iff`: equivariance, operator/scalar
-  compatibility, and coordinatewise characterization of `l`-invariant periods under scalar
+* {forward}`Representation.periodBaseChangeEquiv_periodAction`,
+  {forward}`Representation.periodBaseChangeEquiv_tensorMap_baseChange`,
+  {forward}`Representation.periodBaseChangeEquiv_lsmul_baseChange_algebraMap`,
+  {forward}`Representation.tensorMap_baseChange_mem_periodInvariants`,
+  {forward}`Representation.mem_periodInvariantsFilter_baseChange_iff`: equivariance, operator/scalar
+  compatibility, and coordinatewise characterization of $`l`-invariant periods under scalar
   extension.
-* `Representation.periodBaseChangeEquiv_periodComparisonFilter_apply`,
-  `Representation.periodBaseChangeEquiv_comp_periodComparisonFilter`: compatibility of
-  `periodComparisonFilter` with `periodBaseChangeEquiv` and `Finsupp.mapRange.linearMap`.
-* `Representation.periodComparisonFilter_baseChange_injective_iff`,
-  `Representation.periodComparisonFilter_baseChange_surjective_iff`,
-  `Representation.periodComparisonFilter_baseChange_bijective_iff`: preservation and reflection
-  of filter admissibility under free nontrivial scalar extension.
-* `Representation.periodComparison_baseChange_injective_iff`,
-  `Representation.periodComparison_baseChange_surjective_iff`,
-  `Representation.periodComparison_baseChange_bijective_iff`,
-  `Representation.exists_subgroup_periodComparison_baseChange_bijective_iff`: global and
+* {forward}`Representation.periodBaseChangeEquiv_periodComparisonFilter_apply`,
+  {forward}`Representation.periodBaseChangeEquiv_comp_periodComparisonFilter`: compatibility of
+  {forward_lean (ns := Representation)}`periodComparisonFilter` with
+  {forward (full := Representation.periodBaseChangeEquiv)}`periodBaseChangeEquiv` and
+  {name}`Finsupp.mapRange.linearMap`.
+* {forward}`Representation.periodComparisonFilter_baseChange_injective_iff`,
+  {forward}`Representation.periodComparisonFilter_baseChange_surjective_iff`,
+  {forward}`Representation.periodComparisonFilter_baseChange_bijective_iff`: preservation and
+  reflection of filter admissibility under free nontrivial scalar extension.
+* {forward}`Representation.periodComparison_baseChange_injective_iff`,
+  {forward}`Representation.periodComparison_baseChange_surjective_iff`,
+  {forward}`Representation.periodComparison_baseChange_bijective_iff`,
+  {forward}`Representation.exists_subgroup_periodComparison_baseChange_bijective_iff`: global and
   potential admissibility criteria under scalar extension.
-* `Representation.cancelBaseChange_periodAction`,
-  `Representation.cancelBaseChange_symm_periodAction`,
-  `Representation.cancelBaseChange_periodComparison_apply`,
-  `Representation.cancelBaseChange_comp_periodComparison`,
-  `Representation.periodComparison_baseChange_injective_iff_of_isScalarTower`,
-  `Representation.periodComparison_baseChange_surjective_iff_of_isScalarTower`,
-  `Representation.periodComparison_baseChange_bijective_iff_of_isScalarTower`,
-  `Representation.span_periodInvariants_baseChange_eq_top_iff`,
-  `Representation.periodComparison_baseChange_surjective_iff_span_eq_top_of_isScalarTower`:
-  scalar-tower cancellation (`R → F → B`) for the diagonal action, `periodComparison`, and the
-  `B`-spanning condition.
+* {forward}`Representation.cancelBaseChange_periodAction`,
+  {forward}`Representation.cancelBaseChange_symm_periodAction`,
+  {forward}`Representation.cancelBaseChange_periodComparison_apply`,
+  {forward}`Representation.cancelBaseChange_comp_periodComparison`,
+  {forward}`Representation.periodComparison_baseChange_injective_iff_of_isScalarTower`,
+  {forward}`Representation.periodComparison_baseChange_surjective_iff_of_isScalarTower`,
+  {forward}`Representation.periodComparison_baseChange_bijective_iff_of_isScalarTower`,
+  {forward}`Representation.span_periodInvariants_baseChange_eq_top_iff`,
+  {forward}`Representation.periodComparison_baseChange_surjective_iff_span_eq_top_of_isScalarTower`:
+  scalar-tower cancellation ($`R \to F \to B`) for the diagonal action,
+  {forward_lean (ns := Representation)}`periodComparison`, and the $`B`-spanning condition.
 
 ## Provenance
 
 Original formalization with no external formal source; formalizes the coefficient-extension
-invariance of period invariants and admissibility in the `Representation.periodInvariantsFilter`
-and `Representation.periodComparison` framework.
+invariance of period invariants and admissibility in the
+{name}`Representation.periodInvariantsFilter` and {name}`Representation.periodComparison` framework.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5.
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994), Exp. III.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994), Exp. III.
 -/
 
 public section
@@ -112,8 +133,8 @@ variable {F R S V ι : Type*} [CommSemiring F] [CommSemiring R] [Algebra F R]
   [AddCommMonoid V] [Module R V] [Module F V] [IsScalarTower F R V]
   (B : Type*) [CommSemiring B] [Algebra F B]
 
-/-- An `R`-basis `bS : Module.Basis ι R S` induces a `B`-linear coordinate equivalence
-`B ⊗[F] (S ⊗[R] V) ≃ₗ[B] (ι →₀ (B ⊗[F] V))`. -/
+/-- An {lean}`R`-basis {lean}`bS : Module.Basis ι R S` induces a {lean}`B`-linear coordinate
+equivalence {lean}`B ⊗[F] (S ⊗[R] V) ≃ₗ[B] (ι →₀ (B ⊗[F] V))`. -/
 noncomputable def periodBaseChangeEquiv (bS : Module.Basis ι R S) :
     B ⊗[F] (S ⊗[R] V) ≃ₗ[B] (ι →₀ (B ⊗[F] V)) := by
   classical
@@ -123,7 +144,7 @@ noncomputable def periodBaseChangeEquiv (bS : Module.Basis ι R S) :
   exact (AlgebraTensorModule.congr (LinearEquiv.refl B B) eV).trans
     (TensorProduct.finsuppRight F B B V ι)
 
-/-- Evaluation of `periodBaseChangeEquiv` on pure tensors. -/
+/-- Evaluation of {name}`periodBaseChangeEquiv` on pure tensors. -/
 @[simp]
 theorem periodBaseChangeEquiv_tmul (bS : Module.Basis ι R S) (b : B) (s : S) (v : V) (i : ι) :
     periodBaseChangeEquiv B bS (b ⊗ₜ[F] (s ⊗ₜ[R] v)) i = b ⊗ₜ[F] (bS.repr s i • v) := by
@@ -131,7 +152,8 @@ theorem periodBaseChangeEquiv_tmul (bS : Module.Basis ι R S) (b : B) (s : S) (v
   simp [periodBaseChangeEquiv, TensorProduct.finsuppRight_apply_tmul_apply,
     TensorProduct.finsuppScalarLeft_apply_tmul_apply]
 
-/-- Action of `(periodBaseChangeEquiv B bS).symm` on a single-coordinate pure tensor. -/
+/-- Action of {lean}`(periodBaseChangeEquiv (F := F) (V := V) B bS).symm` on a single-coordinate
+pure tensor. -/
 @[simp]
 theorem periodBaseChangeEquiv_symm_single (bS : Module.Basis ι R S) (i : ι) (b : B) (v : V) :
     (periodBaseChangeEquiv B bS).symm (Finsupp.single i (b ⊗ₜ[F] v)) =
@@ -140,8 +162,9 @@ theorem periodBaseChangeEquiv_symm_single (bS : Module.Basis ι R S) (i : ι) (b
   simp [periodBaseChangeEquiv, TensorProduct.finsuppRight_symm_apply_single,
     TensorProduct.finsuppScalarLeft_symm_apply_single]
 
-/-- `periodBaseChangeEquiv` intertwines `φ ⊗ f.baseChange S` on `B ⊗[F] (S ⊗[R] V)` with the
-coordinatewise action of `φ ⊗ f` on `B ⊗[F] V`. -/
+/-- {name}`periodBaseChangeEquiv` intertwines $`\varphi \otimes` {lean}`f.baseChange S` on
+$`B \otimes_{F} (S \otimes_{R} V)` with the coordinatewise action of $`\varphi \otimes f` on
+$`B \otimes_{F} V`. -/
 @[simp]
 theorem periodBaseChangeEquiv_tensorMap_baseChange (bS : Module.Basis ι R S)
     (φ : B →ₐ[F] B) (f : Module.End R V) (x : B ⊗[F] (S ⊗[R] V)) (i : ι) :
@@ -155,8 +178,9 @@ theorem periodBaseChangeEquiv_tensorMap_baseChange (bS : Module.Basis ι R S)
     | add _ _ hw₁ hw₂ => simp only [TensorProduct.tmul_add, map_add, add_apply, hw₁, hw₂]
   | add _ _ hx₁ hx₂ => simp [hx₁, hx₂]
 
-/-- `periodBaseChangeEquiv` intertwines scalar multiplication by `algebraMap R S r` on
-`B ⊗[F] (S ⊗[R] V)` with coordinatewise scalar multiplication by `r` on `B ⊗[F] V`. -/
+/-- {name}`periodBaseChangeEquiv` intertwines scalar multiplication by {lean}`algebraMap R S r` on
+$`B \otimes_{F} (S \otimes_{R} V)` with coordinatewise scalar multiplication by {lean}`r` on
+$`B \otimes_{F} V`. -/
 @[simp]
 theorem periodBaseChangeEquiv_lsmul_baseChange_algebraMap (bS : Module.Basis ι R S)
     (r : R) (x : B ⊗[F] (S ⊗[R] V)) (i : ι) :
@@ -188,8 +212,8 @@ variable {F R S G V ι : Type*} [Field F] [CommSemiring R] [Algebra F R]
   [Monoid G] (B : Type*) [CommRing B] [Algebra F B] [MulSemiringAction G B]
   [SMulCommClass G F B]
 
-/-- `periodBaseChangeEquiv` intertwines the diagonal period action on `S ⊗[R] V` with the
-coordinatewise diagonal period action on `V`. -/
+/-- {name}`periodBaseChangeEquiv` intertwines the diagonal period action on $`S \otimes_{R} V` with
+the coordinatewise diagonal period action on {lean}`V`. -/
 @[simp]
 theorem periodBaseChangeEquiv_periodAction (bS : Module.Basis ι R S) (ρ : Representation R G V)
     (g : G) (x : B ⊗[F] (S ⊗[R] V)) (i : ι) :
@@ -206,8 +230,8 @@ theorem periodBaseChangeEquiv_periodAction (bS : Module.Basis ι R S) (ρ : Repr
 
 variable (E : Type*) [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- Membership in `periodInvariantsFilter B E l` for `S ⊗[R] V` is checked coordinatewise along
-any `R`-basis of `S`. -/
+/-- Membership in $`\operatorname{periodInvariantsFilter}(B, E, l)` for $`S \otimes_{R} V` is
+checked coordinatewise along any {lean}`R`-basis of {lean}`S`. -/
 theorem mem_periodInvariantsFilter_baseChange_iff (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G) (x : B ⊗[F] (S ⊗[R] V)) :
     x ∈ ((ρ.baseChange S).restrictScalars F).periodInvariantsFilter B E l ↔
@@ -225,7 +249,8 @@ theorem mem_periodInvariantsFilter_baseChange_iff (bS : Module.Basis ι R S)
     · exact hg i hi
     · rw [Finsupp.notMem_support_iff.mp hi, map_zero]
 
-/-- If `φ ⊗ f` preserves `D_B(ρ)`, then `φ ⊗ f.baseChange S` preserves `D_B(ρ.baseChange S)`. -/
+/-- If $`\varphi \otimes f` preserves $`D_B(\rho)`, then $`\varphi \otimes` {lean}`f.baseChange S`
+preserves $`D_B` of {lean}`ρ.baseChange S`. -/
 theorem tensorMap_baseChange_mem_periodInvariants (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (φ : B →ₐ[F] B) (f : Module.End R V)
     (hmem : ∀ x ∈ (ρ.restrictScalars F).periodInvariants B E,
@@ -240,8 +265,9 @@ theorem tensorMap_baseChange_mem_periodInvariants (bS : Module.Basis ι R S)
   rw [periodInvariantsFilter_top (B := B) (E := E), periodBaseChangeEquiv_tensorMap_baseChange]
   exact hmem _ ((periodInvariantsFilter_top (B := B) (E := E) (ρ := ρ.restrictScalars F)) ▸ hx i)
 
-/-- `periodBaseChangeEquiv` restricts to an `E`-linear equivalence between `l`-invariant periods of
-`S ⊗[R] V` and finitely supported families of `l`-invariant periods of `V`. -/
+/-- {name}`periodBaseChangeEquiv` restricts to an {lean}`E`-linear equivalence between
+{lean}`l`-invariant periods of $`S \otimes_{R} V` and finitely supported families of
+{lean}`l`-invariant periods of {lean}`V`. -/
 noncomputable def periodInvariantsFilterBaseChangeEquiv (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G) :
     ((ρ.baseChange S).restrictScalars F).periodInvariantsFilter B E l ≃ₗ[E]
@@ -263,7 +289,7 @@ noncomputable def periodInvariantsFilterBaseChangeEquiv (bS : Module.Basis ι R 
   left_inv x := Subtype.ext <| (periodBaseChangeEquiv B bS).injective <| by ext i; simp
   right_inv y := by ext i; simp
 
-/-- Evaluation of `periodInvariantsFilterBaseChangeEquiv` at coordinate `i`. -/
+/-- Evaluation of {name}`periodInvariantsFilterBaseChangeEquiv` at coordinate {lean}`i`. -/
 @[simp]
 theorem coe_periodInvariantsFilterBaseChangeEquiv_apply (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G)
@@ -272,8 +298,8 @@ theorem coe_periodInvariantsFilterBaseChangeEquiv_apply (bS : Module.Basis ι R 
       periodBaseChangeEquiv B bS x.val i := by
   rfl
 
-/-- Evaluation of `(periodInvariantsFilterBaseChangeEquiv B E bS ρ l).symm` as an element of
-`B ⊗[F] (S ⊗[R] V)`. -/
+/-- Evaluation of {lean}`(periodInvariantsFilterBaseChangeEquiv (F := F) B E bS ρ l).symm` as an
+element of $`B \otimes_{F} (S \otimes_{R} V)`. -/
 @[simp]
 theorem coe_periodInvariantsFilterBaseChangeEquiv_symm_apply (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G)
@@ -282,8 +308,9 @@ theorem coe_periodInvariantsFilterBaseChangeEquiv_symm_apply (bS : Module.Basis 
       (periodBaseChangeEquiv B bS).symm (y.mapRange Subtype.val rfl) := by
   rfl
 
-/-- `periodBaseChangeEquiv` restricts to an `E`-linear equivalence between global period invariants
-of `S ⊗[R] V` and finitely supported families of global period invariants of `V`. -/
+/-- {name}`periodBaseChangeEquiv` restricts to an {lean}`E`-linear equivalence between global period
+invariants of $`S \otimes_{R} V` and finitely supported families of global period invariants of
+{lean}`V`. -/
 noncomputable def periodInvariantsBaseChangeEquiv (bS : Module.Basis ι R S)
     (ρ : Representation R G V) :
     ((ρ.baseChange S).restrictScalars F).periodInvariants B E ≃ₗ[E]
@@ -292,7 +319,7 @@ noncomputable def periodInvariantsBaseChangeEquiv (bS : Module.Basis ι R S)
     ((periodInvariantsFilterBaseChangeEquiv B E bS ρ ⊤).trans
       (Finsupp.mapRange.linearEquiv (LinearEquiv.ofEq _ _ (periodInvariantsFilter_top _))))
 
-/-- Evaluation of `periodInvariantsBaseChangeEquiv` at coordinate `i`. -/
+/-- Evaluation of {name}`periodInvariantsBaseChangeEquiv` at coordinate {lean}`i`. -/
 @[simp]
 theorem coe_periodInvariantsBaseChangeEquiv_apply (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
@@ -301,8 +328,8 @@ theorem coe_periodInvariantsBaseChangeEquiv_apply (bS : Module.Basis ι R S)
       periodBaseChangeEquiv B bS x.val i := by
   simp [periodInvariantsBaseChangeEquiv]
 
-/-- Evaluation of `(periodInvariantsBaseChangeEquiv B E bS ρ).symm` as an element of
-`B ⊗[F] (S ⊗[R] V)`. -/
+/-- Evaluation of {lean}`(periodInvariantsBaseChangeEquiv (F := F) B E bS ρ).symm` as an element of
+$`B \otimes_{F} (S \otimes_{R} V)`. -/
 @[simp]
 theorem coe_periodInvariantsBaseChangeEquiv_symm_apply (bS : Module.Basis ι R S)
     (ρ : Representation R G V)
@@ -312,8 +339,8 @@ theorem coe_periodInvariantsBaseChangeEquiv_symm_apply (bS : Module.Basis ι R S
   refine (periodBaseChangeEquiv B bS).injective (Finsupp.ext fun i ↦ ?_)
   simp [← coe_periodInvariantsBaseChangeEquiv_apply B E bS ρ]
 
-/-- The `B`-linear equivalence on the domain of `periodComparisonFilter` induced by an `R`-basis
-of `S`. -/
+/-- The {lean}`B`-linear equivalence on the domain of {name}`periodComparisonFilter` induced by an
+{lean}`R`-basis of {lean}`S`. -/
 noncomputable def periodComparisonFilterBaseChangeDomainEquiv (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G) :
     B ⊗[E] ((ρ.baseChange S).restrictScalars F).periodInvariantsFilter B E l ≃ₗ[B]
@@ -323,7 +350,7 @@ noncomputable def periodComparisonFilterBaseChangeDomainEquiv (bS : Module.Basis
     (periodInvariantsFilterBaseChangeEquiv B E bS ρ l)).trans
     (TensorProduct.finsuppRight E B B _ ι)
 
-/-- Evaluation of `periodComparisonFilterBaseChangeDomainEquiv` on pure tensors. -/
+/-- Evaluation of {name}`periodComparisonFilterBaseChangeDomainEquiv` on pure tensors. -/
 @[simp]
 theorem periodComparisonFilterBaseChangeDomainEquiv_tmul (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G) (b : B)
@@ -333,8 +360,8 @@ theorem periodComparisonFilterBaseChangeDomainEquiv_tmul (bS : Module.Basis ι R
   classical
   simp [periodComparisonFilterBaseChangeDomainEquiv, TensorProduct.finsuppRight_apply_tmul_apply]
 
-/-- `periodComparisonFilter` on `S ⊗[R] V` corresponds under `periodBaseChangeEquiv` to the
-coordinatewise `periodComparisonFilter` on `V`. -/
+/-- {name}`periodComparisonFilter` on $`S \otimes_{R} V` corresponds under
+{name}`periodBaseChangeEquiv` to the coordinatewise {name}`periodComparisonFilter` on {lean}`V`. -/
 @[simp]
 theorem periodBaseChangeEquiv_periodComparisonFilter_apply (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G)
@@ -349,8 +376,8 @@ theorem periodBaseChangeEquiv_periodComparisonFilter_apply (bS : Module.Basis ι
     simp [periodComparisonFilter_tmul, map_smul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- Function-level factorization of `periodComparisonFilter` on `S ⊗[R] V` through
-`periodBaseChangeEquiv` and `Finsupp.mapRange.linearMap`. -/
+/-- Function-level factorization of {name}`periodComparisonFilter` on $`S \otimes_{R} V` through
+{name}`periodBaseChangeEquiv` and {name}`Finsupp.mapRange.linearMap`. -/
 theorem periodBaseChangeEquiv_comp_periodComparisonFilter (bS : Module.Basis ι R S)
     (ρ : Representation R G V) (l : Filter G) :
     ⇑(periodBaseChangeEquiv B bS) ∘
@@ -371,8 +398,9 @@ variable {F R S G V : Type*} [Field F] [CommSemiring R] [Algebra F R]
   [Monoid G] (B E : Type*) [CommRing B] [Algebra F B] [MulSemiringAction G B]
   [SMulCommClass G F B] [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- For a nontrivial free `R`-algebra `S`, injectivity of `periodComparisonFilter B E l` is
-preserved and reflected by scalar extension from `R` to `S`. -/
+/-- For a nontrivial free {lean}`R`-algebra {lean}`S`, injectivity of
+$`\operatorname{periodComparisonFilter}(B, E, l)` is preserved and reflected by scalar extension
+from {lean}`R` to {lean}`S`. -/
 theorem periodComparisonFilter_baseChange_injective_iff (ρ : Representation R G V) (l : Filter G) :
     Function.Injective (((ρ.baseChange S).restrictScalars F).periodComparisonFilter B E l) ↔
       Function.Injective ((ρ.restrictScalars F).periodComparisonFilter B E l) := by
@@ -382,8 +410,9 @@ theorem periodComparisonFilter_baseChange_injective_iff (ρ : Representation R G
     periodBaseChangeEquiv_comp_periodComparisonFilter B E bS ρ l, EquivLike.injective_comp]
   exact Finsupp.mapRange_injective_iff (map_zero _)
 
-/-- For a nontrivial free `R`-algebra `S`, surjectivity of `periodComparisonFilter B E l` is
-preserved and reflected by scalar extension from `R` to `S`. -/
+/-- For a nontrivial free {lean}`R`-algebra {lean}`S`, surjectivity of
+$`\operatorname{periodComparisonFilter}(B, E, l)` is preserved and reflected by scalar extension
+from {lean}`R` to {lean}`S`. -/
 theorem periodComparisonFilter_baseChange_surjective_iff (ρ : Representation R G V) (l : Filter G) :
     Function.Surjective (((ρ.baseChange S).restrictScalars F).periodComparisonFilter B E l) ↔
       Function.Surjective ((ρ.restrictScalars F).periodComparisonFilter B E l) := by
@@ -393,40 +422,44 @@ theorem periodComparisonFilter_baseChange_surjective_iff (ρ : Representation R 
     periodBaseChangeEquiv_comp_periodComparisonFilter B E bS ρ l, EquivLike.surjective_comp]
   exact Finsupp.mapRange_surjective_iff (map_zero _)
 
-/-- For a nontrivial free `R`-algebra `S`, bijectivity of `periodComparisonFilter B E l` is
-preserved and reflected by scalar extension from `R` to `S`. -/
+/-- For a nontrivial free {lean}`R`-algebra {lean}`S`, bijectivity of
+$`\operatorname{periodComparisonFilter}(B, E, l)` is preserved and reflected by scalar extension
+from {lean}`R` to {lean}`S`. -/
 theorem periodComparisonFilter_baseChange_bijective_iff (ρ : Representation R G V) (l : Filter G) :
     Function.Bijective (((ρ.baseChange S).restrictScalars F).periodComparisonFilter B E l) ↔
       Function.Bijective ((ρ.restrictScalars F).periodComparisonFilter B E l) :=
   and_congr (periodComparisonFilter_baseChange_injective_iff B E ρ l)
     (periodComparisonFilter_baseChange_surjective_iff B E ρ l)
 
-/-- For a nontrivial free `R`-algebra `S`, injectivity of `periodComparison B E` is preserved and
-reflected by scalar extension from `R` to `S`. -/
+/-- For a nontrivial free {lean}`R`-algebra {lean}`S`, injectivity of
+$`\operatorname{periodComparison}(B, E)` is preserved and reflected by scalar extension from
+{lean}`R` to {lean}`S`. -/
 theorem periodComparison_baseChange_injective_iff (ρ : Representation R G V) :
     Function.Injective (((ρ.baseChange S).restrictScalars F).periodComparison B E) ↔
       Function.Injective ((ρ.restrictScalars F).periodComparison B E) := by
   rw [← periodComparisonFilter_injective_top_iff, ← periodComparisonFilter_injective_top_iff,
     periodComparisonFilter_baseChange_injective_iff]
 
-/-- For a nontrivial free `R`-algebra `S`, surjectivity of `periodComparison B E` is preserved and
-reflected by scalar extension from `R` to `S`. -/
+/-- For a nontrivial free {lean}`R`-algebra {lean}`S`, surjectivity of
+$`\operatorname{periodComparison}(B, E)` is preserved and reflected by scalar extension from
+{lean}`R` to {lean}`S`. -/
 theorem periodComparison_baseChange_surjective_iff (ρ : Representation R G V) :
     Function.Surjective (((ρ.baseChange S).restrictScalars F).periodComparison B E) ↔
       Function.Surjective ((ρ.restrictScalars F).periodComparison B E) := by
   rw [← periodComparisonFilter_surjective_top_iff, ← periodComparisonFilter_surjective_top_iff,
     periodComparisonFilter_baseChange_surjective_iff]
 
-/-- For a nontrivial free `R`-algebra `S`, bijectivity of `periodComparison B E` is preserved and
-reflected by scalar extension from `R` to `S`. -/
+/-- For a nontrivial free {lean}`R`-algebra {lean}`S`, bijectivity of
+$`\operatorname{periodComparison}(B, E)` is preserved and reflected by scalar extension from
+{lean}`R` to {lean}`S`. -/
 theorem periodComparison_baseChange_bijective_iff (ρ : Representation R G V) :
     Function.Bijective (((ρ.baseChange S).restrictScalars F).periodComparison B E) ↔
       Function.Bijective ((ρ.restrictScalars F).periodComparison B E) :=
   and_congr (periodComparison_baseChange_injective_iff B E ρ)
     (periodComparison_baseChange_surjective_iff B E ρ)
 
-/-- Potential admissibility (admissibility after restriction to some subgroup in a family `P`) is
-preserved and reflected by nontrivial free scalar extension. -/
+/-- Potential admissibility (admissibility after restriction to some subgroup in a family {lean}`P`)
+is preserved and reflected by nontrivial free scalar extension. -/
 theorem exists_subgroup_periodComparison_baseChange_bijective_iff {G : Type*} [Group G]
     [MulSemiringAction G B] [SMulCommClass G F B] [SMulCommClass G E B]
     (ρ : Representation R G V) (P : Subgroup G → Prop) :
@@ -453,8 +486,8 @@ variable {R G T : Type*} (F B : Type*) [CommSemiring R] [CommSemiring F] [Algebr
   [Monoid G] [MulSemiringAction G B] [SMulCommClass G R B] [SMulCommClass G F B]
   [AddCommMonoid T] [Module R T]
 
-/-- `AlgebraTensorModule.cancelBaseChange R F B B T` intertwines the diagonal `G`-actions on
-`B ⊗[F] (F ⊗[R] T)` and `B ⊗[R] T`. -/
+/-- {lean}`AlgebraTensorModule.cancelBaseChange R F B B T` intertwines the diagonal
+{lean}`G`-actions on $`B \otimes_{F} (F \otimes_{R} T)` and $`B \otimes_{R} T`. -/
 theorem cancelBaseChange_periodAction (ρ : Representation R G T) (g : G)
     (x : B ⊗[F] (F ⊗[R] T)) :
     AlgebraTensorModule.cancelBaseChange R F B B T ((ρ.baseChange F).periodAction B g x) =
@@ -466,8 +499,8 @@ theorem cancelBaseChange_periodAction (ρ : Representation R G T) (g : G)
     | add y₁ y₂ hy₁ hy₂ => simp only [tmul_add, map_add, hy₁, hy₂]
   | add x₁ x₂ hx₁ hx₂ => simp [map_add, hx₁, hx₂]
 
-/-- `(AlgebraTensorModule.cancelBaseChange R F B B T).symm` intertwines the diagonal `G`-actions
-on `B ⊗[R] T` and `B ⊗[F] (F ⊗[R] T)`. -/
+/-- {lean}`(AlgebraTensorModule.cancelBaseChange R F B B T).symm` intertwines the diagonal
+{lean}`G`-actions on $`B \otimes_{R} T` and $`B \otimes_{F} (F \otimes_{R} T)`. -/
 theorem cancelBaseChange_symm_periodAction (ρ : Representation R G T) (g : G) (x : B ⊗[R] T) :
     (AlgebraTensorModule.cancelBaseChange R F B B T).symm (ρ.periodAction B g x) =
       (ρ.baseChange F).periodAction B g
@@ -478,8 +511,8 @@ theorem cancelBaseChange_symm_periodAction (ρ : Representation R G T) (g : G) (
 variable (E : Type*) [CommSemiring E] [Algebra E B] [SMulCommClass R E B] [SMulCommClass F E B]
   [SMulCommClass G E B]
 
-/-- Scalar-tower cancellation induces an `E`-linear equivalence between the period invariants of
-`ρ.baseChange F` and those of `ρ`. -/
+/-- Scalar-tower cancellation induces an {lean}`E`-linear equivalence between the period invariants
+of {lean}`ρ.baseChange F` and those of {lean}`ρ`. -/
 def periodInvariantsCancelBaseChange (ρ : Representation R G T) :
     (ρ.baseChange F).periodInvariants B E ≃ₗ[E] ρ.periodInvariants B E :=
   ((AlgebraTensorModule.cancelBaseChange R F B B T).restrictScalars E).ofSubmodules
@@ -492,21 +525,22 @@ def periodInvariantsCancelBaseChange (ρ : Representation R G T) :
       rw [cancelBaseChange_symm_periodAction, h g]
     · rw [← cancelBaseChange_symm_periodAction, h g]
 
-/-- Underlying value of `periodInvariantsCancelBaseChange`. -/
+/-- Underlying value of {name}`periodInvariantsCancelBaseChange`. -/
 @[simp]
 theorem coe_periodInvariantsCancelBaseChange (ρ : Representation R G T)
     (x : (ρ.baseChange F).periodInvariants B E) :
     (periodInvariantsCancelBaseChange F B E ρ x : B ⊗[R] T) =
       AlgebraTensorModule.cancelBaseChange R F B B T x.val := by rfl
 
-/-- Underlying value of `(periodInvariantsCancelBaseChange F B E ρ).symm`. -/
+/-- Underlying value of {lean}`(periodInvariantsCancelBaseChange F B E ρ).symm`. -/
 @[simp]
 theorem coe_periodInvariantsCancelBaseChange_symm (ρ : Representation R G T)
     (y : ρ.periodInvariants B E) :
     ((periodInvariantsCancelBaseChange F B E ρ).symm y : B ⊗[F] (F ⊗[R] T)) =
       (AlgebraTensorModule.cancelBaseChange R F B B T).symm y.val := by rfl
 
-/-- Scalar-tower cancellation intertwines the comparison maps of `ρ.baseChange F` and `ρ`. -/
+/-- Scalar-tower cancellation intertwines the comparison maps of {lean}`ρ.baseChange F` and
+{lean}`ρ`. -/
 theorem cancelBaseChange_periodComparison_apply (ρ : Representation R G T)
     (z : B ⊗[E] (ρ.baseChange F).periodInvariants B E) :
     AlgebraTensorModule.cancelBaseChange R F B B T ((ρ.baseChange F).periodComparison B E z) =
@@ -521,8 +555,8 @@ theorem cancelBaseChange_periodComparison_apply (ρ : Representation R G T)
     simp
   exact LinearMap.congr_fun h z
 
-/-- Function-level factorization of `periodComparison` on `F ⊗[R] T` through
-`AlgebraTensorModule.cancelBaseChange` and `periodInvariantsCancelBaseChange`. -/
+/-- Function-level factorization of {name}`periodComparison` on $`F \otimes_{R} T` through
+{name}`AlgebraTensorModule.cancelBaseChange` and {name}`periodInvariantsCancelBaseChange`. -/
 theorem cancelBaseChange_comp_periodComparison (ρ : Representation R G T) :
     ⇑(AlgebraTensorModule.cancelBaseChange R F B B T) ∘
         ⇑((ρ.baseChange F).periodComparison B E) =
@@ -530,28 +564,31 @@ theorem cancelBaseChange_comp_periodComparison (ρ : Representation R G T) :
         (periodInvariantsCancelBaseChange F B E ρ)) :=
   funext (cancelBaseChange_periodComparison_apply F B E ρ)
 
-/-- Injectivity of `periodComparison` is invariant under scalar-tower cancellation `R → F → B`. -/
+/-- Injectivity of {name}`periodComparison` is invariant under scalar-tower cancellation
+$`R \to F \to B`. -/
 theorem periodComparison_baseChange_injective_iff_of_isScalarTower (ρ : Representation R G T) :
     Function.Injective ((ρ.baseChange F).periodComparison B E) ↔
       Function.Injective (ρ.periodComparison B E) := by
   rw [← EquivLike.comp_injective _ (AlgebraTensorModule.cancelBaseChange R F B B T),
     cancelBaseChange_comp_periodComparison F B E ρ, EquivLike.injective_comp]
 
-/-- Surjectivity of `periodComparison` is invariant under scalar-tower cancellation `R → F → B`. -/
+/-- Surjectivity of {name}`periodComparison` is invariant under scalar-tower cancellation
+$`R \to F \to B`. -/
 theorem periodComparison_baseChange_surjective_iff_of_isScalarTower (ρ : Representation R G T) :
     Function.Surjective ((ρ.baseChange F).periodComparison B E) ↔
       Function.Surjective (ρ.periodComparison B E) := by
   rw [← EquivLike.comp_surjective _ (AlgebraTensorModule.cancelBaseChange R F B B T),
     cancelBaseChange_comp_periodComparison F B E ρ, EquivLike.surjective_comp]
 
-/-- Bijectivity of `periodComparison` is invariant under scalar-tower cancellation `R → F → B`. -/
+/-- Bijectivity of {name}`periodComparison` is invariant under scalar-tower cancellation
+$`R \to F \to B`. -/
 theorem periodComparison_baseChange_bijective_iff_of_isScalarTower (ρ : Representation R G T) :
     Function.Bijective ((ρ.baseChange F).periodComparison B E) ↔
       Function.Bijective (ρ.periodComparison B E) :=
   (periodComparison_baseChange_injective_iff_of_isScalarTower F B E ρ).and
     (periodComparison_baseChange_surjective_iff_of_isScalarTower F B E ρ)
 
-/-- The `B`-spanning condition for period invariants is invariant under `R → F → B`. -/
+/-- The {lean}`B`-spanning condition for period invariants is invariant under $`R \to F \to B`. -/
 theorem span_periodInvariants_baseChange_eq_top_iff (ρ : Representation R G T) :
     Submodule.span B ((ρ.baseChange F).periodInvariants B E : Set (B ⊗[F] (F ⊗[R] T))) = ⊤ ↔
       Submodule.span B (ρ.periodInvariants B E : Set (B ⊗[R] T)) = ⊤ :=
@@ -559,8 +596,8 @@ theorem span_periodInvariants_baseChange_eq_top_iff (ρ : Representation R G T) 
     (periodComparison_baseChange_surjective_iff_of_isScalarTower F B E ρ).trans
       (ρ.periodComparison_surjective_iff_span_eq_top B E)
 
-/-- Surjectivity of `periodComparison` on `ρ.baseChange F` is equivalent to `ρ.periodInvariants B E`
-spanning `B ⊗[R] T` over `B`. -/
+/-- Surjectivity of {name}`periodComparison` on {lean}`ρ.baseChange F` is equivalent to
+{lean}`ρ.periodInvariants B E` spanning $`B \otimes_{R} T` over {lean}`B`. -/
 theorem periodComparison_baseChange_surjective_iff_span_eq_top_of_isScalarTower
     (ρ : Representation R G T) :
     Function.Surjective ((ρ.baseChange F).periodComparison B E) ↔

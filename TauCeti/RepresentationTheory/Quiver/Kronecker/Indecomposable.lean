@@ -10,84 +10,94 @@ public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Basic
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.Representation
 public import TauCeti.RepresentationTheory.Quiver.Representation.Indecomposable
 public import TauCeti.RepresentationTheory.Quiver.Representation.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The three indecomposable representations of the `A₂` quiver
+# The three indecomposable representations of the $`A_2` quiver
 
-The `A₂` quiver `• → •` is the generalized Kronecker quiver on a one-element arrow type. This file
-classifies its finite-dimensional indecomposable representations: there are exactly three, the two
-vertex simples `S₁ = (k → 0)` and `S₂ = (0 → k)` and the vertex projective
-`P₁ = kQ·e₁ = (k →^{id} k)`, of dimension vectors `(1,0)`, `(0,1)` and `(1,1)` -- the three
-positive roots of `A₂`. In particular the `A₂` quiver has **finite representation type**, the
-positive half of Gabriel's dichotomy at the smallest Dynkin diagram, mirroring
-`TauCeti.not_isFiniteRepType_kronecker` on the other side of the boundary.
+The $`A_2` quiver $`\bullet \to \bullet` is the generalized Kronecker quiver on a one-element arrow
+type. This file classifies its finite-dimensional indecomposable representations: there are exactly
+three, the two vertex simples $`S_1 = (k \to 0)` and $`S_2 = (0 \to k)` and the vertex projective
+$`P_1 = kQ \cdot e_1 = (k \xrightarrow{\operatorname{id}} k)`, of dimension vectors $`(1,0)`,
+$`(0,1)` and $`(1,1)` -- the three positive roots of $`A_2`. In particular the $`A_2` quiver has
+*finite representation type*, the positive half of Gabriel's dichotomy at the smallest Dynkin
+diagram, mirroring
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType")}`TauCeti.not_isFiniteRepType_kronecker`
+on the other side of the boundary.
 
-The proof needs no reflection functor and no Krull-Schmidt theory. Indecomposability of an object
-in a category where idempotents split is exactly the triviality of its idempotent endomorphisms
-(`TauCeti.indecomposable_iff_idempotent_eq_zero_or_id`), and an endomorphism of a representation of
-the generalized Kronecker quiver is a pair of endomorphisms of the two vertex spaces intertwining
-the action of every arrow. Feeding three linear projections into that dichotomy settles the
-classification:
+The proof needs no reflection functor and no Krull-Schmidt theory. Indecomposability of an object in
+a category where idempotents split is exactly the triviality of its idempotent endomorphisms
+({name}`TauCeti.indecomposable_iff_idempotent_eq_zero_or_id`), and an endomorphism of a
+representation of the generalized Kronecker quiver is a pair of endomorphisms of the two vertex
+spaces intertwining the action of every arrow. Feeding three linear projections into that dichotomy
+settles the classification:
 
-* the projection onto the kernel of the arrow, paired with `0` at the target, forces the arrow to
-  be **injective** once the target is nonzero;
-* the projection onto a complement of the range of the arrow, paired with `0` at the source, forces
-  it to be **surjective** once the source is nonzero;
+* the projection onto the kernel of the arrow, paired with $`0` at the target, forces the arrow to
+  be *injective* once the target is nonzero;
+* the projection onto a complement of the range of the arrow, paired with $`0` at the source, forces
+  it to be *surjective* once the source is nonzero;
 * with the arrow then invertible, conjugating an arbitrary idempotent of the source through it
   produces an intertwining pair, so the source -- and hence the target -- has no proper nonzero
-  subspace and is a **line**.
+  subspace and is a *line*.
 
 Finite-dimensionality is therefore a conclusion, not a hypothesis: an indecomposable
-representation of the `A₂` quiver is automatically finite-dimensional.
+representation of the $`A_2` quiver is automatically finite-dimensional.
 
 The list is exact, not merely exhaustive: the three dimension vectors are distinct, so the three
 representations are pairwise non-isomorphic, and the skeleton of the finite-dimensional
-indecomposables is counted by `Fin 3`.
+indecomposables is counted by {lean}`Fin 3`.
 
 ## Main results
 
-* `TauCeti.eq_zero_or_eq_id_of_indecomposable_kronecker`: an indecomposable representation of the
-  generalized Kronecker quiver admits no nontrivial intertwining pair of idempotents.
-* `TauCeti.ker_map_arrowPath_eq_bot`, `TauCeti.range_map_arrowPath_eq_top` and
-  `TauCeti.isIso_map_arrowPath`: over the `A₂` quiver the arrow of an indecomposable
+* {forward}`TauCeti.eq_zero_or_eq_id_of_indecomposable_kronecker`: an indecomposable representation
+  of the generalized Kronecker quiver admits no nontrivial intertwining pair of idempotents.
+* {forward}`TauCeti.ker_map_arrowPath_eq_bot`, {forward}`TauCeti.range_map_arrowPath_eq_top` and
+  {forward}`TauCeti.isIso_map_arrowPath`: over the $`A_2` quiver the arrow of an indecomposable
   representation is injective as soon as its target is nonzero and surjective as soon as its
   source is, hence an isomorphism when neither vertex space vanishes.
-* `TauCeti.finrank_src_eq_one_of_isZero_tgt`, `TauCeti.finrank_tgt_eq_one_of_isZero_src`,
-  `TauCeti.finrank_src_eq_one_of_not_isZero` and `TauCeti.finrank_tgt_eq_one_of_not_isZero`: the
-  nonzero vertex spaces of an indecomposable representation are lines.
-* `TauCeti.nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecomposable_kronecker`:
-  **every indecomposable representation of the `A₂` quiver is `S₁`, `S₂` or `P₁`.**
-* `TauCeti.not_nonempty_simpleRep_indecProjRep_iso`: a vertex simple of the `A₂` quiver is not
-  `P₁`, which with `TauCeti.not_nonempty_simpleRep_iso` makes the three pairwise non-isomorphic.
-* `TauCeti.indecomposableKroneckerEquiv`: the explicit enumeration of these classes by `Fin 3`.
-* `TauCeti.card_skeleton_indecomposable_kronecker`: **the `A₂` quiver has exactly three
-  finite-dimensional indecomposable representations up to isomorphism.**
+* {forward}`TauCeti.finrank_src_eq_one_of_isZero_tgt`,
+  {forward}`TauCeti.finrank_tgt_eq_one_of_isZero_src`,
+  {forward}`TauCeti.finrank_src_eq_one_of_not_isZero` and
+  {forward}`TauCeti.finrank_tgt_eq_one_of_not_isZero`: the nonzero vertex spaces of an
+  indecomposable representation are lines.
+* {forward}`TauCeti.nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecomposable_kronecker`:
+  *every indecomposable representation of the $`A_2` quiver is $`S_1`, $`S_2` or $`P_1`.*
+* {forward}`TauCeti.not_nonempty_simpleRep_indecProjRep_iso`: a vertex simple of the $`A_2` quiver
+  is not $`P_1`, which with {name}`TauCeti.not_nonempty_simpleRep_iso` makes the three pairwise
+  non-isomorphic.
+* {forward}`TauCeti.indecomposableKroneckerEquiv`: the explicit enumeration of these classes by
+  {lean}`Fin 3`.
+* {forward}`TauCeti.card_skeleton_indecomposable_kronecker`: *the $`A_2` quiver has exactly three
+  finite-dimensional indecomposable representations up to isomorphism.*
 
 The finite representation type read off that count is
-`TauCeti.isFiniteRepType_kronecker`, in
-`TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType` beside its negative counterpart.
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType")}`TauCeti.isFiniteRepType_kronecker`,
+in {module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.FiniteRepType` beside its
+negative counterpart.
 
 ## Implementation notes
 
 The pair of a linear map at each vertex intertwining every arrow is turned into a morphism of
-representations by `TauCeti.kroneckerHom`, in
-`TauCeti.RepresentationTheory.Quiver.Kronecker.Representation`, and into an isomorphism by
-`TauCeti.kroneckerIso` there: neither needs indecomposability, so neither lives here.
+representations by {name}`TauCeti.kroneckerHom`, in
+{module}`TauCeti.RepresentationTheory.Quiver.Kronecker.Representation`, and into an isomorphism by
+{name}`TauCeti.kroneckerIso` there: neither needs indecomposability, so neither lives here.
 
-The classification is stated for an arrow type in `Type`, not in an arbitrary universe. That is
-what puts the three comparison objects in the same universe as the representation: the vertex
-simple `TauCeti.simpleRep` puts the base field itself at its vertex, while `TauCeti.indecProjRep`
-puts the paths of the quiver into a `Finsupp`, and only for a `Type`-valued arrow type do the two
-land in one universe. The idempotent dichotomy and the structure results below carry an arbitrary
-arrow universe, and the `[Unique A]` hypothesis is spelled only where a single arrow is genuinely
-used.
+The classification is stated for an arrow type in {lean}`Type`, not in an arbitrary universe. That
+is what puts the three comparison objects in the same universe as the representation: the vertex
+simple {name}`TauCeti.simpleRep` puts the base field itself at its vertex, while
+{name}`TauCeti.indecProjRep` puts the paths of the quiver into a {name}`Finsupp`, and only for a
+{lean}`Type`-valued arrow type do the two land in one universe. The idempotent dichotomy and the
+structure results below carry an arbitrary arrow universe, and the {forward_lean}`[Unique A]`
+hypothesis is spelled only where a single arrow is genuinely used.
 
 ## References
 
 The path-algebra counterpart of this classification is
-`TauCeti.RepresentationTheory.Quiver.Kronecker.UpperTriangular.Basic`. See
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
-Ch. II and VII, and Schiffler, *Quiver Representations*, Ch. 2.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Kronecker.UpperTriangular.Basic`. See
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
+Ch. II and VII, and Schiffler, _Quiver Representations_, Ch. 2.
 -/
 
 public section
@@ -112,9 +122,9 @@ variable {ρ : QuiverRep.{u, 0, v, t} k (Quiver.Kronecker A)}
   {q : ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A)) ⟶
     ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A))}
 
-/-- **An indecomposable representation of the generalized Kronecker quiver admits no nontrivial
-pair of intertwining idempotents.** The intertwining hypothesis is explicit: it is not determined
-by the idempotency hypotheses, which name only `p` and `q`. -/
+/-- *An indecomposable representation of the generalized Kronecker quiver admits no nontrivial
+pair of intertwining idempotents.* The intertwining hypothesis is explicit: it is not determined
+by the idempotency hypotheses, which name only {lean}`p` and {lean}`q`. -/
 theorem eq_zero_or_eq_id_of_indecomposable_kronecker (hind : Indecomposable ρ)
     (w : ∀ a, ρ.map (Quiver.Kronecker.arrowPath a) ≫ q
       = p ≫ ρ.map (Quiver.Kronecker.arrowPath a))
@@ -144,8 +154,9 @@ end Endomorphism
 
 section Structure
 
-/-- A module carrying no idempotent endomorphism other than `0` and the identity, and not itself
-zero, is a line: its submodules are only `⊥` and `⊤`, so it is a simple module. -/
+/-- A module carrying no idempotent endomorphism other than $`0` and the identity, and not itself
+zero, is a line: its submodules are only {lean}`(⊥ : Submodule k M)` and
+{lean}`(⊤ : Submodule k M)`, so it is a simple module. -/
 private theorem finrank_eq_one_of_trivial_idempotent (M : ModuleCat.{t} k) (hM : ¬ IsZero M)
     (h : ∀ pr : ↥M →ₗ[k] ↥M, pr ∘ₗ pr = pr → pr = 0 ∨ pr = LinearMap.id) :
     Module.finrank k M = 1 := by
@@ -169,9 +180,9 @@ private theorem isZero_of_isZero_obj
   Functor.isZero ρ fun x ↦ by cases x; exacts [hsrc, htgt]
 
 omit [Unique A] in
-/-- **A vertex space of an indecomposable representation of the generalized Kronecker quiver whose
-partner vanishes is a line.** With the target zero, every idempotent of the source intertwines
-every arrow trivially, so indecomposability leaves only `0` and the identity. -/
+/-- *A vertex space of an indecomposable representation of the generalized Kronecker quiver whose
+partner vanishes is a line.* With the target zero, every idempotent of the source intertwines
+every arrow trivially, so indecomposability leaves only $`0` and the identity. -/
 theorem finrank_src_eq_one_of_isZero_tgt (hind : Indecomposable ρ)
     (htgt : IsZero (ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A)))) :
     Module.finrank k (ρ.obj (Quiver.Kronecker.src : Paths (Quiver.Kronecker A))) = 1 := by
@@ -188,8 +199,8 @@ theorem finrank_src_eq_one_of_isZero_tgt (hind : Indecomposable ρ)
   · exact Or.inr (by simpa using congrArg ModuleCat.Hom.hom h1)
 
 omit [Unique A] in
-/-- The mirror of `TauCeti.finrank_src_eq_one_of_isZero_tgt`: with the source zero, the target of
-an indecomposable representation of the generalized Kronecker quiver is a line. -/
+/-- The mirror of {name}`TauCeti.finrank_src_eq_one_of_isZero_tgt`: with the source zero, the target
+of an indecomposable representation of the generalized Kronecker quiver is a line. -/
 theorem finrank_tgt_eq_one_of_isZero_src (hind : Indecomposable ρ)
     (hsrc : IsZero (ρ.obj (Quiver.Kronecker.src : Paths (Quiver.Kronecker A)))) :
     Module.finrank k (ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A))) = 1 := by
@@ -205,8 +216,8 @@ theorem finrank_tgt_eq_one_of_isZero_src (hind : Indecomposable ρ)
   · exact Or.inl (by simpa using congrArg ModuleCat.Hom.hom h0)
   · exact Or.inr (by simpa using congrArg ModuleCat.Hom.hom h1)
 
-/-- **The arrow of an indecomposable representation of the `A₂` quiver whose target vertex space is
-nonzero is injective.** The projection onto its kernel, paired with `0` at the target, is an
+/-- *The arrow of an indecomposable representation of the $`A_2` quiver whose target vertex space is
+nonzero is injective.* The projection onto its kernel, paired with $`0` at the target, is an
 idempotent pair; the identity is excluded because the target does not vanish. Nothing is assumed at
 the source, so this is stronger than the case of two nonzero vertex spaces. -/
 theorem ker_map_arrowPath_eq_bot (hind : Indecomposable ρ)
@@ -232,10 +243,10 @@ theorem ker_map_arrowPath_eq_bot (hind : Indecomposable ρ)
     rw [← Submodule.range_projection hC, hpr, LinearMap.range_zero]
   · exact absurd ((IsZero.iff_id_eq_zero _).mpr h1.symm) htgt
 
-/-- **The arrow of an indecomposable representation of the `A₂` quiver whose source vertex space is
-nonzero is surjective**, the mirror of `TauCeti.ker_map_arrowPath_eq_bot`: the projection onto a
-complement of its range, paired with `0` at the source, is an idempotent pair, and the identity is
-excluded because the source does not vanish. Nothing is assumed at the target, so this too is
+/-- *The arrow of an indecomposable representation of the $`A_2` quiver whose source vertex space is
+nonzero is surjective*, the mirror of {name}`TauCeti.ker_map_arrowPath_eq_bot`: the projection onto
+a complement of its range, paired with $`0` at the source, is an idempotent pair, and the identity
+is excluded because the source does not vanish. Nothing is assumed at the target, so this too is
 stronger than the case of two nonzero vertex spaces. -/
 theorem range_map_arrowPath_eq_top (hind : Indecomposable ρ)
     (hsrc : ¬ IsZero (ρ.obj (Quiver.Kronecker.src : Paths (Quiver.Kronecker A)))) :
@@ -263,9 +274,9 @@ theorem range_map_arrowPath_eq_top (hind : Indecomposable ρ)
     exact this.symm
   · exact absurd ((IsZero.iff_id_eq_zero _).mpr h1.symm) hsrc
 
-/-- **The arrow of an indecomposable representation of the `A₂` quiver with both vertex spaces
-nonzero is an isomorphism**, by `TauCeti.ker_map_arrowPath_eq_bot` and
-`TauCeti.range_map_arrowPath_eq_top`. -/
+/-- *The arrow of an indecomposable representation of the $`A_2` quiver with both vertex spaces
+nonzero is an isomorphism*, by {name}`TauCeti.ker_map_arrowPath_eq_bot` and
+{name}`TauCeti.range_map_arrowPath_eq_top`. -/
 theorem isIso_map_arrowPath (hind : Indecomposable ρ)
     (hsrc : ¬ IsZero (ρ.obj (Quiver.Kronecker.src : Paths (Quiver.Kronecker A))))
     (htgt : ¬ IsZero (ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A)))) :
@@ -274,11 +285,11 @@ theorem isIso_map_arrowPath (hind : Indecomposable ρ)
   exact ⟨LinearMap.ker_eq_bot.mp (ker_map_arrowPath_eq_bot hind htgt),
     LinearMap.range_eq_top.mp (range_map_arrowPath_eq_top hind hsrc)⟩
 
-/-- **A nonzero source vertex space of an indecomposable representation of the `A₂` quiver is a
-line**; for the target vertex space see `TauCeti.finrank_tgt_eq_one_of_not_isZero`. With the target
-zero this is `TauCeti.finrank_src_eq_one_of_isZero_tgt`; otherwise the arrow is an isomorphism by
-`TauCeti.isIso_map_arrowPath`, and conjugating an idempotent of the source through it produces an
-intertwining idempotent pair. -/
+/-- *A nonzero source vertex space of an indecomposable representation of the $`A_2` quiver is a
+line*; for the target vertex space see {forward}`TauCeti.finrank_tgt_eq_one_of_not_isZero`. With the
+target zero this is {name}`TauCeti.finrank_src_eq_one_of_isZero_tgt`; otherwise the arrow is an
+isomorphism by {name}`TauCeti.isIso_map_arrowPath`, and conjugating an idempotent of the source
+through it produces an intertwining idempotent pair. -/
 theorem finrank_src_eq_one_of_not_isZero (hind : Indecomposable ρ)
     (hsrc : ¬ IsZero (ρ.obj (Quiver.Kronecker.src : Paths (Quiver.Kronecker A)))) :
     Module.finrank k (ρ.obj (Quiver.Kronecker.src : Paths (Quiver.Kronecker A))) = 1 := by
@@ -301,10 +312,10 @@ theorem finrank_src_eq_one_of_not_isZero (hind : Indecomposable ρ)
   · exact Or.inl (by simpa using congrArg ModuleCat.Hom.hom h0)
   · exact Or.inr (by simpa using congrArg ModuleCat.Hom.hom h1)
 
-/-- **A nonzero target vertex space of an indecomposable representation of the `A₂` quiver is a
-line**, the companion of `TauCeti.finrank_src_eq_one_of_not_isZero`. With the source zero this is
-`TauCeti.finrank_tgt_eq_one_of_isZero_src`; otherwise the arrow is an isomorphism, so it carries
-the dimension of the source to the dimension of the target. -/
+/-- *A nonzero target vertex space of an indecomposable representation of the $`A_2` quiver is a
+line*, the companion of {name}`TauCeti.finrank_src_eq_one_of_not_isZero`. With the source zero this
+is {name}`TauCeti.finrank_tgt_eq_one_of_isZero_src`; otherwise the arrow is an isomorphism, so it
+carries the dimension of the source to the dimension of the target. -/
 theorem finrank_tgt_eq_one_of_not_isZero (hind : Indecomposable ρ)
     (htgt : ¬ IsZero (ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A)))) :
     Module.finrank k (ρ.obj (Quiver.Kronecker.tgt : Paths (Quiver.Kronecker A))) = 1 := by
@@ -322,7 +333,7 @@ section A2
 
 variable {A : Type} [Unique A]
 
-/-- Two lines over `k` are isomorphic in `ModuleCat k`. -/
+/-- Two lines over {lean}`k` are isomorphic in {lean}`ModuleCat k`. -/
 private noncomputable def isoOfFinrankEqOne {M N : ModuleCat.{u} k}
     (hM : Module.finrank k M = 1) (hN : Module.finrank k N = 1) : M ≅ N :=
   have : Module.Finite k (M : Type u) := Module.finite_of_finrank_eq_succ hM
@@ -336,7 +347,7 @@ private theorem not_isZero_of_finrank_eq_one {M : ModuleCat.{u} k}
   simp [Module.finrank_zero_of_subsingleton] at h
 
 omit [Unique A] in
-/-- The vertex simple `Sᵢ` is a line at `i`. -/
+/-- The vertex simple $`S_i` is a line at {lean}`i`. -/
 private theorem finrank_simpleRep_obj_self (i : Quiver.Kronecker A) :
     Module.finrank k ((simpleRep k (Quiver.Kronecker A) i).obj (i : Paths (Quiver.Kronecker A)))
       = 1 := by
@@ -344,7 +355,7 @@ private theorem finrank_simpleRep_obj_self (i : Quiver.Kronecker A) :
   exact Module.finrank_self k
 
 omit [Unique A] in
-/-- The projective `P₁` of the `A₂` quiver is a line at the source: the trivial path is the only
+/-- The projective $`P_1` of the $`A_2` quiver is a line at the source: the trivial path is the only
 path from the source to itself. -/
 private theorem finrank_indecProjRep_obj_src :
     Module.finrank k ((indecProjRep k (Quiver.Kronecker A) Quiver.Kronecker.src).obj
@@ -354,7 +365,7 @@ private theorem finrank_indecProjRep_obj_src :
   rw [dimVector_apply, Paths.of_obj] at h
   rw [h, Nat.card_unique]
 
-/-- The projective `P₁` of the `A₂` quiver is a line at the target: its single arrow is the only
+/-- The projective $`P_1` of the $`A_2` quiver is a line at the target: its single arrow is the only
 path from the source to the target. -/
 private theorem finrank_indecProjRep_obj_tgt :
     Module.finrank k ((indecProjRep k (Quiver.Kronecker A) Quiver.Kronecker.src).obj
@@ -364,16 +375,16 @@ private theorem finrank_indecProjRep_obj_tgt :
   rw [dimVector_apply, Paths.of_obj] at h
   rw [h, Nat.card_congr Quiver.Kronecker.pathEquivArrow, Nat.card_unique]
 
-/-- **Every indecomposable representation of the `A₂` quiver is one of the three**: the two vertex
-simples `S₁`, `S₂` and the projective `P₁ = kQ·e₁`, of dimension vectors `(1,0)`, `(0,1)` and
-`(1,1)` -- the three positive roots of `A₂`. That the three are pairwise non-isomorphic, so that
-this list is exact rather than merely exhaustive, is
-`TauCeti.not_nonempty_simpleRep_indecProjRep_iso` together with
-`TauCeti.not_nonempty_simpleRep_iso`; the resulting count is
-`TauCeti.card_skeleton_indecomposable_kronecker`.
+/-- *Every indecomposable representation of the $`A_2` quiver is one of the three*: the two vertex
+simples $`S_1`, $`S_2` and the projective $`P_1 = kQ \cdot e_1`, of dimension vectors $`(1,0)`,
+$`(0,1)` and $`(1,1)` -- the three positive roots of $`A_2`. That the three are pairwise
+non-isomorphic, so that this list is exact rather than merely exhaustive, is
+{forward}`TauCeti.not_nonempty_simpleRep_indecProjRep_iso` together with
+{name}`TauCeti.not_nonempty_simpleRep_iso`; the resulting count is
+{forward}`TauCeti.card_skeleton_indecomposable_kronecker`.
 
 No finite-dimensionality is assumed: it is a conclusion. If the target vanishes, every idempotent
-of the source intertwines the arrow, so the source is a line and the representation is `S₁`;
+of the source intertwines the arrow, so the source is a line and the representation is $`S_1`;
 mirror-image if the source vanishes. Otherwise the arrow is injective and surjective, because the
 projections onto its kernel and onto a complement of its range extend to idempotent endomorphisms,
 so conjugation through it turns an idempotent of the source into an intertwining pair and both
@@ -412,10 +423,11 @@ theorem nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecompo
   obtain rfl : a = default := Subsingleton.elim a default
   simp only [Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom, IsIso.hom_inv_id_assoc]
 
-/-- **A vertex simple of the `A₂` quiver is not the projective `P₁`**: the vertex where `Sᵢ`
-vanishes is one where `P₁` is a line, `P₁` having dimension vector `(1,1)`. With
-`TauCeti.not_nonempty_simpleRep_iso` this makes the three representations of the classification
-`TauCeti.nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecomposable_kronecker`
+/-- *A vertex simple of the $`A_2` quiver is not the projective $`P_1`*: the vertex where $`S_i`
+vanishes is one where $`P_1` is a line, $`P_1` having dimension vector $`(1,1)`. With
+{name}`TauCeti.not_nonempty_simpleRep_iso` this makes the three representations of the
+classification
+{name}`TauCeti.nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecomposable_kronecker`
 pairwise non-isomorphic. -/
 theorem not_nonempty_simpleRep_indecProjRep_iso (i : Quiver.Kronecker A) :
     ¬ Nonempty (simpleRep k (Quiver.Kronecker A) i ≅
@@ -436,7 +448,7 @@ theorem not_nonempty_simpleRep_indecProjRep_iso (i : Quiver.Kronecker A) :
     exact zero_ne_one h1
 
 variable (k A) in
-/-- The three indecomposable representations of the `A₂` quiver, listed by `Fin 3`. -/
+/-- The three indecomposable representations of the $`A_2` quiver, listed by {lean}`Fin 3`. -/
 private noncomputable def indecRep (i : Fin 3) : QuiverRep k (Quiver.Kronecker A) :=
   match i with
   | 0 => simpleRep k (Quiver.Kronecker A) Quiver.Kronecker.src
@@ -444,7 +456,8 @@ private noncomputable def indecRep (i : Fin 3) : QuiverRep k (Quiver.Kronecker A
   | _ => indecProjRep k (Quiver.Kronecker A) Quiver.Kronecker.src
 
 /-- Each of the three is a finite-dimensional indecomposable: the vertex simples because a simple
-object is indecomposable, the projective by `TauCeti.indecomposable_indecProjRep_of_isAcyclic`. -/
+object is indecomposable, the projective by
+{name}`TauCeti.indecomposable_indecProjRep_of_isAcyclic`. -/
 private theorem isFinDim_and_indecomposable_indecRep (i : Fin 3) :
     IsFinDim k (Quiver.Kronecker A) (indecRep k A i) ∧ Indecomposable (indecRep k A i) := by
   have hS : ∀ j : Quiver.Kronecker A,
@@ -463,7 +476,7 @@ private theorem isFinDim_and_indecomposable_indecRep (i : Fin 3) :
   · exact hP
 
 variable (k A) in
-/-- The isomorphism classes of the three indecomposable representations of the `A₂` quiver. -/
+/-- The isomorphism classes of the three indecomposable representations of the $`A_2` quiver. -/
 private noncomputable def indecClass (i : Fin 3) :
     Skeleton (ObjectProperty.FullSubcategory (fun M : QuiverRep k (Quiver.Kronecker A) ↦
       IsFinDim k (Quiver.Kronecker A) M ∧ Indecomposable M)) :=
@@ -500,11 +513,12 @@ private theorem indecClass_injective : Function.Injective (indecClass k A) := by
       | exact absurd hiso (hSP _)
       | exact absurd (hiso.map Iso.symm) (hSP _)
 
-/-- **The `A₂` quiver has exactly three finite-dimensional indecomposable representations up to
-isomorphism**: the classification
-`TauCeti.nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecomposable_kronecker`
-exhibits `S₁`, `S₂` and `P₁` as an exhaustive list, and their dimension vectors `(1,0)`, `(0,1)` and
-`(1,1)` keep them pairwise non-isomorphic, so the skeleton is counted by `Fin 3`. -/
+/-- *The $`A_2` quiver has exactly three finite-dimensional indecomposable representations up to
+isomorphism*: the classification
+{name}`TauCeti.nonempty_iso_simpleRep_src_or_simpleRep_tgt_or_indecProjRep_of_indecomposable_kronecker`
+exhibits $`S_1`, $`S_2` and $`P_1` as an exhaustive list, and their dimension vectors $`(1,0)`,
+$`(0,1)` and $`(1,1)` keep them pairwise non-isomorphic, so the skeleton is counted by
+{lean}`Fin 3`. -/
 theorem card_skeleton_indecomposable_kronecker (k : Type u) [Field k] (A : Type) [Unique A] :
     Nat.card (Skeleton (ObjectProperty.FullSubcategory
       (fun M : QuiverRep.{u, 0, 0, u} k (Quiver.Kronecker A) ↦
@@ -513,8 +527,8 @@ theorem card_skeleton_indecomposable_kronecker (k : Type u) [Field k] (A : Type)
     Nat.card_eq_fintype_card, Fintype.card_fin]
 
 variable (k A) in
-/-- The finite-dimensional indecomposable classes of the one-arrow quiver, listed as `S₁`,
-`S₂`, `P₁`. -/
+/-- The finite-dimensional indecomposable classes of the one-arrow quiver, listed as $`S_1`,
+$`S_2`, $`P_1`. -/
 noncomputable def indecomposableKroneckerEquiv : Fin 3 ≃
     Skeleton (ObjectProperty.FullSubcategory
       (fun M : QuiverRep.{u, 0, 0, u} k (Quiver.Kronecker A) ↦

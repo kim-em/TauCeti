@@ -14,66 +14,70 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.PathAlgebra
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Augmentation
 import TauCeti.RepresentationTheory.Quiver.Preprojective.BaseChange.Basic
 import TauCeti.RepresentationTheory.Quiver.Preprojective.InducedSubgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic quotients of preprojective algebras from their paths
 
-The cyclic quotient `Π / [Π, Π]` of a preprojective algebra is spanned by the classes of paths.
-This file collects the steps of a vanishing argument for the cyclic quotient in positive degrees
-which do not depend on the graph: once every path of positive length is known to be a sum of
+The cyclic quotient $`\Pi / [\Pi, \Pi]` of a preprojective algebra is spanned by the classes of
+paths. This file collects the steps of a vanishing argument for the cyclic quotient in positive
+degrees which do not depend on the graph: once every path of positive length is known to be a sum of
 commutators, the same holds for the graded pieces of positive degree, the commutator submodule is
 the kernel of the augmentation, so that the cyclic quotient is the module of vertex coefficients,
 and, for a two-coloured graph, the vanishing, as well as a homogeneous class outside the
 commutators, transfers to the additive preprojective algebra of every orientation. Vanishing of a
 graded piece of the additive cyclic quotient also transfers along any coefficient ring homomorphism
-via `RingHom.preprojectiveBaseChange`, and vanishing of a graded piece of the signless cyclic
-quotient descends along any induced-subgraph embedding `f : G ↪g H`. Conversely, any closed path in
-a quiver or in one of its reorientations yields a homogeneous element of the same path degree in
-`Π_k(Q)` outside `[Π_k(Q), Π_k(Q)]`, via the retraction
-`TauCeti.preprojectiveToPathAlgebra`. The only paths which need a graph-specific argument are the
-closed ones: a path between distinct vertices is a commutator with its target idempotent.
+via {name}`RingHom.preprojectiveBaseChange`, and vanishing of a graded piece of the signless cyclic
+quotient descends along any induced-subgraph embedding $`f : G \hookrightarrow g H`. Conversely, any
+closed path in a quiver or in one of its reorientations yields a homogeneous element of the same
+path degree in $`\Pi_k(Q)` outside $`[\Pi_k(Q), \Pi_k(Q)]`, via the retraction
+{name}`TauCeti.preprojectiveToPathAlgebra`. The only paths which need a graph-specific argument are
+the closed ones: a path between distinct vertices is a commutator with its target idempotent.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_ne`: a path between distinct
-  vertices is a sum of commutators.
-* `TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule` and
-  `TauCeti.preprojectiveGrade_le_commutatorSubmodule`: if every path of positive length is a sum of
-  commutators, then so is every graded piece of positive degree.
-* `TauCeti.preprojectiveGrade_le_commutatorSubmodule_of_ringHom`: vanishing of a graded piece of
-  the cyclic quotient transfers along any coefficient ring homomorphism.
-* `TauCeti.commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker`: if every path of positive
-  length is a sum of commutators, the commutator submodule is the augmentation kernel.
-* `TauCeti.signlessPreprojectiveCyclicQuotientEquiv` and
-  `TauCeti.finrank_cyclicQuotient_signlessPreprojectiveAlgebra`: in that case the augmentation
-  identifies the cyclic quotient with the module of vertex coefficients, of dimension the number of
-  vertices over a nontrivial ring.
-* `TauCeti.forall_pos_length_signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_iff_of_iso` and
-  `TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_iff_of_iso`: graph
-  isomorphisms preserve and reflect positive-length path vanishing and the existence of nonzero
-  homogeneous cyclic classes in the signless preprojective algebra.
-* `TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_of_embedding` and
-  `TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_iso`: vanishing of each graded
-  piece of the signless cyclic quotient descends along induced-subgraph embeddings and is invariant
-  under graph isomorphisms.
-* `TauCeti.pathAlgebraToPreprojective_ofPath_notMem_commutatorSubmodule` and
-  `TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_reorient`: over a nontrivial
-  commutative ring, any closed path in `Q` or in a reorientation of `Q` yields a homogeneous
-  element of the same path degree in `Π_k(Q)` outside the commutator submodule.
-* `SimpleGraph.Coloring.preprojectiveMk_ofPath_mem_commutatorSubmodule`: for a two-coloured graph,
-  the vanishing for paths of positive length transfers from the signless algebra to the additive
-  preprojective algebra of every orientation.
-* `SimpleGraph.Coloring.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule`: for a
+* {forward}`TauCeti.signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_ne`: a path between
+  distinct vertices is a sum of commutators.
+* {forward}`TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule` and
+  {forward}`TauCeti.preprojectiveGrade_le_commutatorSubmodule`: if every path of positive length is
+  a sum of commutators, then so is every graded piece of positive degree.
+* {forward}`TauCeti.preprojectiveGrade_le_commutatorSubmodule_of_ringHom`: vanishing of a graded
+  piece of the cyclic quotient transfers along any coefficient ring homomorphism.
+* {forward}`TauCeti.commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker`: if every path of
+  positive length is a sum of commutators, the commutator submodule is the augmentation kernel.
+* {forward}`TauCeti.signlessPreprojectiveCyclicQuotientEquiv` and
+  {forward}`TauCeti.finrank_cyclicQuotient_signlessPreprojectiveAlgebra`: in that case the
+  augmentation identifies the cyclic quotient with the module of vertex coefficients, of dimension
+  the number of vertices over a nontrivial ring.
+* {forward}`TauCeti.forall_pos_length_signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_iff_of_iso`
+  and
+  {forward}`TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_iff_of_iso`:
+  graph isomorphisms preserve and reflect positive-length path vanishing and the existence of
+  nonzero homogeneous cyclic classes in the signless preprojective algebra.
+* {forward}`TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_of_embedding` and
+  {forward}`TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_iso`: vanishing of each
+  graded piece of the signless cyclic quotient descends along induced-subgraph embeddings and is
+  invariant under graph isomorphisms.
+* {forward}`TauCeti.pathAlgebraToPreprojective_ofPath_notMem_commutatorSubmodule` and
+  {forward}`TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_reorient`: over a
+  nontrivial commutative ring, any closed path in $`Q` or in a reorientation of $`Q` yields a
+  homogeneous element of the same path degree in $`\Pi_k(Q)` outside the commutator submodule.
+* {forward}`SimpleGraph.Coloring.preprojectiveMk_ofPath_mem_commutatorSubmodule`: for a two-coloured
+  graph, the vanishing for paths of positive length transfers from the signless algebra to the
+  additive preprojective algebra of every orientation.
+* {forward}`SimpleGraph.Coloring.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule`: for a
   two-coloured graph, a homogeneous signless class outside the commutators gives one of the same
   degree for every orientation.
-* `SimpleGraph.Coloring.preprojectiveGrade_le_commutatorSubmodule_iff` and
-  `SimpleGraph.IsBipartite.preprojectiveGrade_le_commutatorSubmodule_iff`: for a two-coloured or
-  bipartite graph, vanishing of a graded piece agrees between the signless algebra and every
-  orientation.
+* {forward}`SimpleGraph.Coloring.preprojectiveGrade_le_commutatorSubmodule_iff` and
+  {forward}`SimpleGraph.IsBipartite.preprojectiveGrade_le_commutatorSubmodule_iff`: for a
+  two-coloured or bipartite graph, vanishing of a graded piece agrees between the signless algebra
+  and every orientation.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, Section 1.1, for the cyclic quotient as zeroth Hochschild
+* J.-L. Loday, _Cyclic Homology_, Section 1.1, for the cyclic quotient as zeroth Hochschild
   homology.
 -/
 
@@ -93,8 +97,8 @@ variable (k : Type w) [CommRing k] {R : Type u} [Quiver.{v} R] [HasReverse R] [F
 local notation "Π" => signlessPreprojectiveAlgebra k R
 local notation "π" => signlessPreprojectiveMk k R
 
-/-- **A path between distinct vertices is a sum of commutators**: it is the commutator
-`e_b * p - p * e_b` of the path `p` with its target idempotent `e_b`. -/
+/-- *A path between distinct vertices is a sum of commutators*: it is the commutator
+$`e_b \cdot p - p \cdot e_b` of the path {lean}`p` with its target idempotent $`e_b`. -/
 theorem signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_ne {a b : R} (p : Path a b)
     (hab : a ≠ b) : π (ofPath ⟨a, b, p⟩) ∈ commutatorSubmodule k Π := by
   have hcomm := mul_sub_mul_mem_commutatorSubmodule k Π
@@ -102,8 +106,8 @@ theorem signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule_of_ne {a b : R} (
   rwa [← map_mul, ← map_mul, vertexIdempotent_mul_ofPath,
     ofPath_mul_vertexIdempotent_of_ne _ hab.symm, map_zero, sub_zero] at hcomm
 
-/-- **If every path of positive length is a sum of commutators, then so is every graded piece of
-positive degree** of the signless algebra. -/
+/-- *If every path of positive length is a sum of commutators, then so is every graded piece of
+positive degree* of the signless algebra. -/
 theorem signlessPreprojectiveGrade_le_commutatorSubmodule
     (h : ∀ x : Quiver.TotalPath R, 0 < x.2.2.length → π (ofPath x) ∈ commutatorSubmodule k Π)
     {d : ℕ} (hd : 0 < d) : signlessPreprojectiveGrade k R d ≤ commutatorSubmodule k Π := by
@@ -115,8 +119,8 @@ theorem signlessPreprojectiveGrade_le_commutatorSubmodule
   rintro _ ⟨⟨p, hp⟩, rfl⟩
   exact h p (hp ▸ hd)
 
-/-- **If every path of positive length is a sum of commutators, then the commutator submodule of
-the signless algebra is the augmentation kernel.** The augmentation onto the commutative algebra of
+/-- *If every path of positive length is a sum of commutators, then the commutator submodule of
+the signless algebra is the augmentation kernel.* The augmentation onto the commutative algebra of
 vertex coefficients kills commutators, and every element of its kernel is a combination of paths
 of positive length. -/
 theorem commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker
@@ -138,8 +142,8 @@ theorem commutatorSubmodule_signlessPreprojectiveAlgebra_eq_ker
     rw [map_smul, coe_pathAlgebraBasis]
     exact Submodule.smul_mem _ _ (h x (mem_arrowIdeal_iff.1 hf x (Finsupp.mem_support_iff.1 hx)))
 
-/-- **If every path of positive length is a sum of commutators, then the cyclic quotient of the
-signless algebra is the module of vertex coefficients**, by the augmentation. -/
+/-- *If every path of positive length is a sum of commutators, then the cyclic quotient of the
+signless algebra is the module of vertex coefficients*, by the augmentation. -/
 noncomputable def signlessPreprojectiveCyclicQuotientEquiv
     (h : ∀ x : Quiver.TotalPath R, 0 < x.2.2.length → π (ofPath x) ∈ commutatorSubmodule k Π) :
     cyclicQuotient k Π ≃ₗ[k] (R → k) :=
@@ -155,8 +159,8 @@ theorem signlessPreprojectiveCyclicQuotientEquiv_mk
       signlessPreprojectiveAugmentation k x :=
   (rfl)
 
-/-- **If every path of positive length is a sum of commutators, then the cyclic quotient of the
-signless algebra has dimension the number of vertices** over every nontrivial commutative ring. -/
+/-- *If every path of positive length is a sum of commutators, then the cyclic quotient of the
+signless algebra has dimension the number of vertices* over every nontrivial commutative ring. -/
 theorem finrank_cyclicQuotient_signlessPreprojectiveAlgebra [Nontrivial k]
     (h : ∀ x : Quiver.TotalPath R, 0 < x.2.2.length → π (ofPath x) ∈ commutatorSubmodule k Π) :
     Module.finrank k (cyclicQuotient k Π) = Nat.card R := by
@@ -200,8 +204,8 @@ theorem forall_pos_length_signlessPreprojectiveMk_ofPath_mem_commutatorSubmodule
       exact hH _ (by rwa [Prefunctor.length_mapTotalPath])
     simpa only [AlgEquiv.symm_apply_apply] using map_mem_commutatorSubmodule E.symm hmap
 
-/-- A graph isomorphism preserves and reflects the existence of a nonzero degree-`d` cyclic class
-in the signless preprojective algebra. -/
+/-- A graph isomorphism preserves and reflects the existence of a nonzero degree-{lean}`d` cyclic
+class in the signless preprojective algebra. -/
 theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_iff_of_iso
     (e : G ≃g H) {d : ℕ} :
     (∃ z ∈ signlessPreprojectiveGrade k (DoubledQuiver G) d,
@@ -229,8 +233,8 @@ section Preprojective
 variable (k : Type w) [CommRing k] {Q : Type u} [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- **If every path of positive length is a sum of commutators, then so is every graded piece of
-positive degree** of the preprojective algebra. -/
+/-- *If every path of positive length is a sum of commutators, then so is every graded piece of
+positive degree* of the preprojective algebra. -/
 theorem preprojectiveGrade_le_commutatorSubmodule
     (h : ∀ x : Quiver.TotalPath (Symmetrify Q), 0 < x.2.2.length →
       preprojectiveMk k Q (ofPath x) ∈ commutatorSubmodule k (preprojectiveAlgebra k Q))
@@ -245,9 +249,10 @@ theorem preprojectiveGrade_le_commutatorSubmodule
   rintro _ ⟨⟨p, hp⟩, rfl⟩
   exact h p (hp ▸ hd)
 
-/-- **Vanishing of a graded piece of the cyclic quotient transfers along any coefficient ring
-homomorphism**, via `RingHom.preprojectiveBaseChange`: each path of length `d` over `l` is the
-base-change image of the same path over `k`, and ring homomorphisms preserve commutators. -/
+/-- *Vanishing of a graded piece of the cyclic quotient transfers along any coefficient ring
+homomorphism*, via {name}`RingHom.preprojectiveBaseChange`: each path of length {lean}`d` over
+{lean}`l` is the base-change image of the same path over {lean}`k`, and ring homomorphisms preserve
+commutators. -/
 theorem preprojectiveGrade_le_commutatorSubmodule_of_ringHom {l : Type*} [CommRing l]
     (f : k →+* l) (d : ℕ)
     (h : preprojectiveGrade k Q d ≤ commutatorSubmodule k (preprojectiveAlgebra k Q)) :
@@ -266,8 +271,8 @@ theorem preprojectiveGrade_le_commutatorSubmodule_of_ringHom {l : Type*} [CommRi
   simpa only [SetLike.mem_coe, Submodule.mem_comap, AlgHom.toLinearMap_apply,
     RingHom.preprojectiveBaseChange_preprojectiveMk_ofPath] using hmap
 
-/-- Over a nontrivial commutative ring, the image in `Π_k(Q)` of any closed basis path of `Q`
-does not lie in the commutator submodule `[Π_k(Q), Π_k(Q)]`. -/
+/-- Over a nontrivial commutative ring, the image in $`\Pi_k(Q)` of any closed basis path of
+{lean}`Q` does not lie in the commutator submodule $`[\Pi_k(Q), \Pi_k(Q)]`. -/
 theorem pathAlgebraToPreprojective_ofPath_notMem_commutatorSubmodule [Nontrivial k]
     {a : Q} (p : Path a a) :
     pathAlgebraToPreprojective k Q (ofPath ⟨a, a, p⟩) ∉
@@ -277,8 +282,8 @@ theorem pathAlgebraToPreprojective_ofPath_notMem_commutatorSubmodule [Nontrivial
   rw [preprojectiveToPathAlgebra_pathAlgebraToPreprojective] at hret
   exact ofPath_notMem_commutatorSubmodule p hret
 
-/-- Any closed path in a reorientation of `Q` produces a homogeneous element of the same path
-degree in `Π_k(Q)` outside the commutator submodule over a nontrivial commutative ring. -/
+/-- Any closed path in a reorientation of {lean}`Q` produces a homogeneous element of the same path
+degree in $`\Pi_k(Q)` outside the commutator submodule over a nontrivial commutative ring. -/
 theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_reorient [Nontrivial k]
     (σ : ∀ ⦃i j : Q⦄, (i ⟶ j) → Bool) {a : Reorient Q σ} (p : Path a a) :
     ∃ x ∈ preprojectiveGrade k Q p.length,
@@ -297,9 +302,9 @@ section Isomorphism
 
 open DoubledQuiver
 
-/-- **Vanishing of a graded piece of the signless cyclic quotient descends to induced subgraphs**:
-for any graph embedding `f : G ↪g H`, if the degree-`d` piece of `Π⁺(H)` lies in the commutator
-submodule, then so does the degree-`d` piece of `Π⁺(G)`. -/
+/-- *Vanishing of a graded piece of the signless cyclic quotient descends to induced subgraphs*: for
+any graph embedding $`f : G \hookrightarrow g H`, if the degree-{lean}`d` piece of $`\Pi^+(H)` lies
+in the commutator submodule, then so does the degree-{lean}`d` piece of $`\Pi^+(G)`. -/
 theorem signlessPreprojectiveGrade_le_commutatorSubmodule_of_embedding (k : Type w) [CommRing k]
     {U V : Type*} [Finite U] [Finite V] {G : SimpleGraph U} {H : SimpleGraph V}
     [∀ i, Fintype (G.neighborSet i)] [instH : ∀ j, Fintype (H.neighborSet j)]
@@ -316,8 +321,8 @@ theorem signlessPreprojectiveGrade_le_commutatorSubmodule_of_embedding (k : Type
   obtain ⟨y, hy, rfl⟩ := hx
   exact map_mem_commutatorSubmodule (signlessPreprojectiveEmbeddingHom k f) (hH hy)
 
-/-- **Vanishing of a graded piece of the signless cyclic quotient is invariant under graph
-isomorphism.** -/
+/-- *Vanishing of a graded piece of the signless cyclic quotient is invariant under graph
+isomorphism.* -/
 theorem signlessPreprojectiveGrade_le_commutatorSubmodule_iff_of_iso (k : Type w) [CommRing k]
     {V W : Type*} [Finite V] [Finite W] {G : SimpleGraph V} {H : SimpleGraph W}
     [∀ i, Fintype (G.neighborSet i)] [∀ j, Fintype (H.neighborSet j)]
@@ -345,7 +350,7 @@ attribute [local instance] Fintype.ofFinite
 
 variable {V : Type u} {G : SimpleGraph V} (k : Type w) [CommRing k] [Finite V]
 
-/-- **The vanishing of cyclic classes of paths transfers to every orientation.** If every path of
+/-- *The vanishing of cyclic classes of paths transfers to every orientation.* If every path of
 positive length in the signless algebra of a two-coloured graph is a sum of commutators, then so is
 every path of positive length in the additive preprojective algebra of each of its orientations:
 the bipartite sign rescaling identifies the two algebras and rescales each path by a sign. -/
@@ -365,10 +370,10 @@ theorem preprojectiveMk_ofPath_mem_commutatorSubmodule (C : G.Coloring Bool) (o 
   have hmap := map_mem_commutatorSubmodule e hsymm
   rwa [AlgEquiv.apply_symm_apply] at hmap
 
-/-- **Nonzero cyclic classes transfer to every orientation.** A homogeneous element of degree `d`
-of the signless algebra of a two-coloured graph which is not a sum of commutators gives one of the
-same degree in the additive preprojective algebra of each of its orientations: the bipartite sign
-rescaling identifies the two algebras and preserves the grading. -/
+/-- *Nonzero cyclic classes transfer to every orientation.* A homogeneous element of degree
+{lean}`d` of the signless algebra of a two-coloured graph which is not a sum of commutators gives
+one of the same degree in the additive preprojective algebra of each of its orientations: the
+bipartite sign rescaling identifies the two algebras and preserves the grading. -/
 theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule (C : G.Coloring Bool)
     (o : Orientation G) {d : ℕ}
     (h : ∃ z : signlessPreprojectiveAlgebra k (DoubledQuiver G),
@@ -386,8 +391,8 @@ end Paths
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- **For a two-coloured graph, vanishing of a graded piece of the cyclic quotient agrees between
-the signless algebra and the additive preprojective algebra of every orientation.** -/
+/-- *For a two-coloured graph, vanishing of a graded piece of the cyclic quotient agrees between
+the signless algebra and the additive preprojective algebra of every orientation.* -/
 theorem preprojectiveGrade_le_commutatorSubmodule_iff (C : G.Coloring Bool)
     (k : Type w) [CommRing k] [Finite V]
     [inst : ∀ i, Fintype (G.neighborSet i)] (o : Orientation G) (d : ℕ) :
@@ -415,8 +420,8 @@ universe u w
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- **For a bipartite graph, vanishing of a graded piece of the cyclic quotient agrees between the
-signless algebra and the additive preprojective algebra of every orientation.** -/
+/-- *For a bipartite graph, vanishing of a graded piece of the cyclic quotient agrees between the
+signless algebra and the additive preprojective algebra of every orientation.* -/
 theorem preprojectiveGrade_le_commutatorSubmodule_iff (hG : G.IsBipartite)
     (k : Type w) [CommRing k] [Finite V]
     [∀ i, Fintype (G.neighborSet i)] (o : Orientation G) (d : ℕ) :

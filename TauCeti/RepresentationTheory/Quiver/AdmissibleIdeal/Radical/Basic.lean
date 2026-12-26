@@ -9,24 +9,26 @@ public import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 public import TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient
 import TauCeti.RingTheory.Jacobson.Basic
 
+set_option doc.verso true
+
 /-!
 # The radical of a bound quiver algebra
 
-For an admissible ideal `I` in the path algebra `kQ`, the Jacobson radical of `kQ ⧸ I`
-contains the image of the arrow ideal, with equality when `k` has zero Jacobson radical.
-Over a field the semisimple quotient is therefore the product `Q → k`, with one copy
+For an admissible ideal $`I` in the path algebra $`kQ`, the Jacobson radical of $`kQ / I`
+contains the image of the arrow ideal, with equality when $`k` has zero Jacobson radical.
+Over a field the semisimple quotient is therefore the product $`Q \to k`, with one copy
 of the field for each vertex. In particular every bound quiver algebra over a field
 is basic. These identifications supply the vertex coordinates for the simple modules and
 the radical filtration used in presentations of finite-dimensional algebras.
 
-Unlike the corresponding assertion for `kQ` itself, the radical identification needs no
+Unlike the corresponding assertion for $`kQ` itself, the radical identification needs no
 acyclicity: admissibility makes every image of an element of the arrow ideal nilpotent.
 Only the vertex set must be finite; finiteness of the arrow types is not needed here.
 
-The constructions use `TauCeti.PathAlgebra.trivialCoeff` and its kernel computation,
-and `TauCeti.IsAdmissibleIdeal.isNilpotent_mk_of_mem_arrowIdeal`.
+The constructions use {name}`TauCeti.PathAlgebra.trivialCoeff` and its kernel computation,
+and {name}`TauCeti.IsAdmissibleIdeal.isNilpotent_mk_of_mem_arrowIdeal`.
 The mathematical reference is Assem–Simson–Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Chapter II, §2.
+_Elements of the Representation Theory of Associative Algebras I_, Chapter II, §2.
 -/
 
 public section
@@ -76,7 +78,7 @@ theorem mk_mem_jacobson_iff_of_jacobson_eq_bot (h : IsAdmissibleIdeal I)
     Ideal.Quotient.mk I a ∈ Ring.jacobson (pathAlgebra k Q ⧸ I) ↔ a ∈ arrowIdeal k Q := by
   rw [h.jacobson_eq_map_arrowIdeal hk, Ideal.mem_quotient_iff_mem h.le_arrowIdeal]
 
-/-- Over a semisimple base, including a field, `simp` can test radical membership
+/-- Over a semisimple base, including a field, {tactic}`simp` can test radical membership
 without a separate proof that the base has zero Jacobson radical. -/
 @[simp]
 theorem mk_mem_jacobson_iff [IsSemisimpleRing k] (h : IsAdmissibleIdeal I)

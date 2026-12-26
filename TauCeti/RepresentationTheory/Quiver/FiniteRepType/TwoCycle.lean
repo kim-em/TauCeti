@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.FiniteRepType.Embedding
 import TauCeti.RepresentationTheory.Quiver.OneLoop.FiniteRepType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite arrows obstruct finite representation type
@@ -16,16 +19,16 @@ quiver has infinite representation type over every field, including finite field
 cycle obstruction that the underlying simple graph cannot detect: that graph records a two-cycle
 as a single edge.
 
-Put the nilpotent Jordan block `k[X]/(Xⁿ⁺¹)` at both vertices, let the forward arrows act as the
-identity, and let the reverse arrows act by multiplication by `X`. The identity arrow forces
+Put the nilpotent Jordan block $`k[X]/(X^{n+1})` at both vertices, let the forward arrows act as the
+identity, and let the reverse arrows act by multiplication by $`X`. The identity arrow forces
 an endomorphism to have equal components, and the reverse arrow forces that component to commute
-with `X`. Thus its idempotents are exactly those of the existing one-loop Jordan block. These
+with $`X`. Thus its idempotents are exactly those of the existing one-loop Jordan block. These
 representations are indecomposable and have distinct dimension vectors. Extension by zero then
 gives the obstruction in any quiver containing opposite arrows.
 
 ## Main result
 
-* `TauCeti.not_isFiniteRepType_of_opposite_hom`: opposite arrows between distinct vertices
+* {forward}`TauCeti.not_isFiniteRepType_of_opposite_hom`: opposite arrows between distinct vertices
   obstruct finite representation type.
 
 ## References
@@ -33,7 +36,7 @@ gives the obstruction in any quiver containing opposite arrows.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
 
-The construction uses `TauCeti.oneLoopNilpotentRep` and its indecomposability theorem; the
+The construction uses {name}`TauCeti.oneLoopNilpotentRep` and its indecomposability theorem; the
 Jordan-block endomorphism calculation is reused rather than repeated.
 -/
 

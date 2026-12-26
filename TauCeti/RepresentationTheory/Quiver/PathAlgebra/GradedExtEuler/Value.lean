@@ -10,18 +10,20 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The q-Euler values of graded quiver vertex simples
 
 For the path-length grading on a path algebra, the first-arrow resolution computes
 
-`χ_q(Sᵢ, Y) = gdim(eᵢ Y) - q⁻¹ ∑_{a : i ⟶ j} gdim(eⱼ Y)`.
+$`\chi_q(S_i, Y) = \operatorname{gdim}(e_i Y) - q^{-1} \sum_{a : i \to j} \operatorname{gdim}(e_j Y)`.
 
-In particular, `χ_q(Sᵢ, Sⱼ) = δᵢⱼ - q⁻¹ # {a : i ⟶ j}`. The inverse power of `q`
-comes from the shift by one of the source projectives in the arrow kernel: the form is
+In particular, $`\chi_q(S_i, S_j) = \delta_{ij} - q^{-1} \# \{a : i \to j\}`. The inverse power of
+$`q` comes from the shift by one of the source projectives in the arrow kernel: the form is
 q-antilinear in its first variable. The general formula needs a finite quiver with finitely many
-arrows and a finite-dimensional target. The simple-pair specialization uses finite-dimensionality
-of the path algebra to obtain finite arrow sets and finite-dimensional vertex simples.
+arrows and a finite-dimensional target. The simple-pair specialization uses finite-dimensionality of
+the path algebra to obtain finite arrow sets and finite-dimensional vertex simples.
 
 These are object-level values, computed with explicit Euler-admissibility witnesses. They
 supply the entries for comparing the graded categorical pairing with the graded quiver form.
@@ -76,7 +78,7 @@ variable (k : Type w) (Q : Type u) [Field k] [Quiver.{v} Q] [Fintype Q]
   [∀ a b : Q, Fintype (a ⟶ b)]
   [HasExt.{t} (GradedModuleCat.{max u v w} (integerGrade k Q))]
 
-/-- The q-Euler value of the arrow kernel is `q⁻¹` times the sum of the idempotent graded
+/-- The q-Euler value of the arrow kernel is $`q^{-1}` times the sum of the idempotent graded
 dimensions at the targets of the arrows. Each arrow is counted separately. -/
 theorem gradedExtEuler_gradedArrowSum (i : Q)
     (Y : GradedModuleCat.{max u v w} (integerGrade k Q)) [Module.Finite k Y]
@@ -98,7 +100,7 @@ theorem gradedExtEuler_gradedArrowSum (i : Q)
   rw [gradedExtEuler_gradedVertexProjective k Q a.1 Y (hP a.1)] at hval
   simpa only [GradedModuleCat.shift_functor_obj] using hval
 
-/-- **The graded first-arrow Euler formula.** Pairing a vertex simple against a finite-dimensional
+/-- *The graded first-arrow Euler formula.* Pairing a vertex simple against a finite-dimensional
 graded module subtracts the shifted outgoing-arrow coordinates from its own vertex coordinate. -/
 theorem gradedExtEuler_gradedVertexSimple (i : Q)
     (Y : GradedModuleCat.{max u v w} (integerGrade k Q)) [Module.Finite k Y]
@@ -120,8 +122,9 @@ end Values
 variable (k : Type w) (Q : Type u) [Field k] [Quiver.{v} Q] [Finite Q]
   [HasExt.{t} (GradedModuleCat.{max u v w} (integerGrade k Q))]
 
-/-- **The q-Euler matrix entries in the graded vertex-simple basis** are
-`δᵢⱼ - q⁻¹ # {arrows i ⟶ j}`. Rows are source vertices and columns are target vertices. -/
+/-- *The q-Euler matrix entries in the graded vertex-simple basis* are
+$`\delta_{ij} - q^{-1} \# \{\text{arrows } i \to j\}`. Rows are source vertices and columns are
+target vertices. -/
 @[simp]
 theorem gradedExtEuler_gradedVertexSimple_gradedVertexSimple
     [FiniteDimensional k (pathAlgebra k Q)] [DecidableEq Q] (i j : Q)

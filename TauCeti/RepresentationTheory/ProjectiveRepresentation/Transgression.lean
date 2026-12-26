@@ -9,25 +9,28 @@ public import TauCeti.GroupTheory.GroupExtension.Character.Duality
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.CommonExtension
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Finite
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjective character transgression for the common lifting extension
 
-Every second-cohomology class in `H²(G, kˣ)` is obtained by pushing the common lifting factor set
+Every second-cohomology class in $`H^2(G, k^x)` is obtained by pushing the common lifting factor set
 forward along a character of its kernel. Together with the extension criterion in
-`TauCeti.FactorSet.characterTransgression_eq_iff`, this describes both the image and
+{name}`TauCeti.FactorSet.characterTransgression_eq_iff`, this describes both the image and
 the fibers of its character transgression. The kernel characters that extend to the
 whole group are exactly those invisible to second cohomology.
 
-Over an algebraically closed field whose characteristic does not divide `|G|`,
-`projectiveLiftingCohomologyEquiv` identifies second cohomology
-with the character dual of the part of the common lifting kernel lying in the commutator
-subgroup. This is the kernel comparison needed when reducing the common lifting extension
-to a Schur cover. No stem property of the common extension is asserted.
+Over an algebraically closed field whose characteristic does not divide $`|G|`,
+{forward (full := TauCeti.projectiveLiftingCohomologyEquiv)}`projectiveLiftingCohomologyEquiv`
+identifies second cohomology with the character dual of the part of the common lifting kernel lying
+in the commutator subgroup. This is the kernel comparison needed when reducing the common lifting
+extension to a Schur cover. No stem property of the common extension is asserted.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapters 2–3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapters 2–3.
 -/
 
 public section
@@ -39,8 +42,8 @@ attribute [local instance] trivialMulDistribMulAction
 variable (k G : Type) [Field k] [IsAlgClosed k] [Group G] [Finite G]
 
 omit [Finite G] in
-/-- The character transgression of the common lifting extension, which is finite when `G` is
-finite, is surjective onto `H²(G, kˣ)`, in arbitrary characteristic. -/
+/-- The character transgression of the common lifting extension, which is finite when {lean}`G` is
+finite, is surjective onto $`H^2(G, k^x)`, in arbitrary characteristic. -/
 theorem projectiveLiftingFactorSet_characterTransgression_surjective :
     Function.Surjective
       ((projectiveLiftingFactorSet k G).characterTransgression (A := kˣ)) := by

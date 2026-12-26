@@ -15,41 +15,47 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.RepresentationTheory.Character.Twist
 import TauCeti.RepresentationTheory.PeriodRing.Admissible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight vectors in character-twisted semilinear direct sums
 
 This file develops the abstract weight-extraction step for Hodge–Tate decompositions: given a
-semilinear `G`-action on a graded tensor product `⨁ a : ℤ, K ⊗[F] V a` of free `F`-modules `V a`
-where `g : G` acts on the `a`-th summand by `c ⊗ₜ v ↦ ((χ g ^ (-a) : Fˣ) • g • c) ⊗ₜ v`, the
-Tate–Sen invariants property implies that the weight-`h` vectors are precisely the elements
-`DirectSum.of _ h (1 ⊗ₜ[F] v)` for `v : V h`, and that their `K`-span is the `h`-th summand. In the
-motivating p-adic Hodge theory instance (`K = ℂ_p`, `F = ℚ_p`, `G = Gal(ℚ_pᵃˡᵍ/ℚ_p)`, `χ` the
-cyclotomic character), once a Hodge–Tate decomposition
-`ℂ_p ⊗_{ℚ_p} H^n_ét ≅ ⨁ a, ℂ_p(-a) ⊗_{ℚ_p} V a` is given, this identifies the `h`-th summand from
-the `G`-module structure.
+semilinear $`G`-action on a graded tensor product $`\bigoplus a : \mathbb{Z}, K \otimes_{F} V a` of
+free $`F`-modules $`V(a)` where $`g : G` acts on the $`a`-th summand by
+$`c \otimes v \mapsto (\chi(g)^{-a} \cdot g \cdot c) \otimes v`, the Tate–Sen invariants property
+implies that the weight-$`h` vectors are precisely the elements {name}`DirectSum.of` at $`h` of
+$`1 \otimes_F v` for $`v \in V(h)`, and that their $`K`-span is the $`h`-th summand. In the
+motivating p-adic Hodge theory instance ($`K = \mathbb{C}_p`, $`F = \mathbb{Q}_p`,
+$`G = \operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)`, $`\chi` the cyclotomic character), once
+a Hodge–Tate decomposition
+$`\mathbb{C}_p \otimes_{\mathbb{Q}_p} H^n_{\text{ét}} \cong \bigoplus_a \mathbb{C}_p(-a) \otimes_{\mathbb{Q}_p} V(a)`
+is given, this identifies the $`h`-th summand from the $`G`-module structure.
 
-Here `K(r)` denotes `K` equipped with the `r`-twisted `G`-action `c ↦ (χ g ^ r : Fˣ) • g • c`.
-A vector `w : ⨁ a : ℤ, K ⊗[F] V a` is called a **weight-`h` vector** (following the negative
-exponent convention of Hodge–Tate weights) if it lies in the weight space
-`(χ.twistedDirectSumRep V).weightSpace ((Units.coeHom F).comp (χ ^ (-h)))`, i.e.,
-`χ.twistedDirectSumRep V g w = (χ g ^ (-h) : Fˣ) • w` for all `g : G`.
+Here $`K(r)` denotes $`K` equipped with the $`r`-twisted $`G`-action
+$`c \mapsto (\chi g^r : F^x) \cdot g \cdot c`. A vector
+$`w : \bigoplus a : \mathbb{Z}, K \otimes_{F} V a` is called a *weight-$`h` vector* (following the
+negative exponent convention of Hodge–Tate weights) if it lies in the weight space
+$`\operatorname{weightSpace}(\operatorname{twistedDirectSumRep}(\chi, V), g \mapsto \chi(g)^{-h})`,
+i.e., $`\operatorname{twistedDirectSumRep}(\chi, V)(g)(w) = \chi(g)^{-h} \cdot w` for all $`g : G`.
 
-When each `V a` is free over `F`, we establish:
-* `MonoidHom.apply_eq_zero_of_mem_weightSpace_twistedDirectSumRep`: under `K(r) ^ G = 0` for
-  `r ≠ 0`, every weight-`h` vector vanishes in degrees `a ≠ h`.
-* `MonoidHom.mem_weightSpace_twistedDirectSumRep_iff`: under `K ^ G ⊆ F` and `K(r) ^ G = 0` for
-  `r ≠ 0`, a vector `w` has weight `h` if and only if `w = DirectSum.of _ h (1 ⊗ₜ[F] v)` for some
-  `v : V h`.
-* `MonoidHom.span_weightSpace_twistedDirectSumRep_eq_range_lof`: under `K(r) ^ G = 0` for `r ≠ 0`,
-  the `K`-span of the weight-`h` space equals the `h`-th summand.
-* `MonoidHom.eq_zero_of_mem_weightSpace_twistedDirectSumRep_of_subsingleton`: under `K(r) ^ G = 0`
-  for `r ≠ 0`, if `V h` is a subsingleton then every weight-`h` vector is zero.
+When each $`V(a)` is free over $`F`, we establish:
+* {forward}`MonoidHom.apply_eq_zero_of_mem_weightSpace_twistedDirectSumRep`: under $`K(r)^G = 0` for
+  $`r \ne 0`, every weight-$`h` vector vanishes in degrees $`a \ne h`.
+* {forward}`MonoidHom.mem_weightSpace_twistedDirectSumRep_iff`: under $`K^G \subseteq F` and
+  $`K(r)^G = 0` for $`r \ne 0`, a vector $`w` has weight $`h` if and only if
+  $`w` equals {name}`DirectSum.of` at $`h` of $`1 \otimes_F v` for some $`v \in V(h)`.
+* {forward}`MonoidHom.span_weightSpace_twistedDirectSumRep_eq_range_lof`: under $`K(r)^G = 0` for
+  $`r \ne 0`, the $`K`-span of the weight-$`h` space equals the $`h`-th summand.
+* {forward}`MonoidHom.eq_zero_of_mem_weightSpace_twistedDirectSumRep_of_subsingleton`: under
+  $`K(r)^G = 0` for $`r \ne 0`, if $`V(h)` is a subsingleton then every weight-$`h` vector is zero.
 
 ## References
 
-* P. Scholze, *p-adic Hodge theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013), Cor. 1.8.
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (1967), §3.
+* P. Scholze, _p-adic Hodge theory for rigid-analytic varieties_, Forum Math. Pi 1 (2013), Cor. 1.8.
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (1967), §3.
 -/
 
 public section
@@ -63,8 +69,8 @@ section CommSemiring
 variable {G F K : Type*} [Monoid G] [CommSemiring F] [CommSemiring K] [Algebra F K]
   [MulSemiringAction G K] [SMulCommClass G F K]
 
-/-- On `K ⊗[F] W`, the `F`-linear period representation of `G` twisted by `(χ g) ^ (-a)`:
-`c ⊗ₜ v ↦ ((χ g ^ (-a) : Fˣ) • g • c) ⊗ₜ v`. -/
+/-- On $`K \otimes_{F} W`, the {lean}`F`-linear period representation of {lean}`G` twisted by
+$`(\chi g)^{-a}`: $`c \otimes v \mapsto (\chi(g)^{-a} \cdot g \cdot c) \otimes v`. -/
 noncomputable def twistedTensorRep (χ : G →* Fˣ) (a : ℤ) {W : Type*} [AddCommMonoid W]
     [Module F W] : Representation F G (K ⊗[F] W) :=
   Representation.periodRepresentation K
@@ -76,13 +82,15 @@ theorem twistedTensorRep_tmul (χ : G →* Fˣ) (a : ℤ) {W : Type*} [AddCommMo
     χ.twistedTensorRep a g (c ⊗ₜ[F] v) = ((χ g ^ (-a) : Fˣ) • g • c) ⊗ₜ[F] v := by
   simp [twistedTensorRep, TensorProduct.tmul_smul, TensorProduct.smul_tmul', Units.smul_def]
 
-/-- `χ.twistedTensorRep a` is `K`-semilinear along the action of `G` on `K`. -/
+/-- {name}`MonoidHom.twistedTensorRep` applied to {lean}`χ` and $`a` is {lean}`K`-semilinear along
+the action of {lean}`G` on {lean}`K`. -/
 theorem twistedTensorRep_smul (χ : G →* Fˣ) (a : ℤ) {W : Type*} [AddCommMonoid W] [Module F W]
     (g : G) (b : K) (x : K ⊗[F] W) :
     χ.twistedTensorRep a g (b • x) = (g • b) • χ.twistedTensorRep a g x :=
   Representation.periodRepresentation_smul _ g b x
 
-/-- Coordinates of `χ.twistedTensorRep a g t` in a base-changed `F`-basis of `W`. -/
+/-- Coordinates of {lean}`χ.twistedTensorRep a g t` in a base-changed {lean}`F`-basis of {lean}`W`.
+-/
 theorem baseChange_repr_twistedTensorRep (χ : G →* Fˣ) (a : ℤ) {W ι : Type*} [AddCommMonoid W]
     [Module F W] (b : Module.Basis ι F W) (g : G) (t : K ⊗[F] W) (s : ι) :
     (b.baseChange K).repr (χ.twistedTensorRep a g t) s =
@@ -95,8 +103,8 @@ theorem baseChange_repr_twistedTensorRep (χ : G →* Fˣ) (a : ℤ) {W ι : Typ
 
 variable (χ : G →* Fˣ) (V : ℤ → Type*) [∀ a, AddCommMonoid (V a)] [∀ a, Module F (V a)]
 
-/-- The `F`-linear representation of `G` on `⨁ a : ℤ, K ⊗[F] V a` acting on the `a`-th summand by
-`χ.twistedTensorRep a`. -/
+/-- The {lean}`F`-linear representation of {lean}`G` on {lean}`⨁ a : ℤ, K ⊗[F] V a` acting on the
+$`a`-th summand by {name}`MonoidHom.twistedTensorRep` applied to {lean}`χ` and $`a`. -/
 noncomputable def twistedDirectSumRep : Representation F G (⨁ a : ℤ, K ⊗[F] V a) :=
   Representation.directSum fun a ↦ χ.twistedTensorRep a
 
@@ -111,14 +119,16 @@ theorem twistedDirectSumRep_apply (g : G) (w : ⨁ a : ℤ, K ⊗[F] V a) (a : �
     (χ.twistedDirectSumRep V g w) a = χ.twistedTensorRep a g (w a) := by
   simp [twistedDirectSumRep]
 
-/-- `χ.twistedDirectSumRep V` is `K`-semilinear along the action of `G` on `K`. -/
+/-- {lean}`χ.twistedDirectSumRep (K := K) V` is {lean}`K`-semilinear along the action of {lean}`G`
+on {lean}`K`. -/
 theorem twistedDirectSumRep_smul (g : G) (b : K) (w : ⨁ a : ℤ, K ⊗[F] V a) :
     χ.twistedDirectSumRep V g (b • w) = (g • b) • χ.twistedDirectSumRep V g w := by
   ext a
   simp [DirectSum.smul_apply, twistedTensorRep_smul]
 
-/-- Every element `DirectSum.of _ h (1 ⊗ₜ[F] v)` lies in the weight-`h` space of
-`χ.twistedDirectSumRep V`. -/
+/-- Every element {lean}`DirectSum.of (fun a ↦ K ⊗[F] V a) h ((1 : K) ⊗ₜ[F] v)`
+lies in the weight-{lean}`h` space of
+{lean}`χ.twistedDirectSumRep (K := K) V`. -/
 theorem of_one_tmul_mem_weightSpace_twistedDirectSumRep (h : ℤ) (v : V h) :
     DirectSum.of (fun a ↦ K ⊗[F] V a) h ((1 : K) ⊗ₜ[F] v) ∈
       (χ.twistedDirectSumRep V).weightSpace ((Units.coeHom F).comp (χ ^ (-h))) := by
@@ -127,8 +137,8 @@ theorem of_one_tmul_mem_weightSpace_twistedDirectSumRep (h : ℤ) (v : V h) :
   simp [← DirectSum.lof_eq_of F, twistedTensorRep_tmul, Units.smul_def,
     ← TensorProduct.smul_tmul']
 
-/-- Coordinates of a weight-`h` vector in a base-changed `F`-basis of `V a` are invariant under
-the `(h - a)`-twisted `G`-action. -/
+/-- Coordinates of a weight-{lean}`h` vector in a base-changed {lean}`F`-basis of {lean}`V a` are
+invariant under the $`(h - a)`-twisted {lean}`G`-action. -/
 theorem baseChange_repr_smul_eq_of_mem_weightSpace_twistedDirectSumRep {h : ℤ}
     {w : ⨁ a : ℤ, K ⊗[F] V a}
     (hw : w ∈ (χ.twistedDirectSumRep V).weightSpace ((Units.coeHom F).comp (χ ^ (-h))))
@@ -152,9 +162,10 @@ variable {G F K : Type*} [Monoid G] [CommSemiring F] [CommSemiring K] [Algebra F
   (χ : G →* Fˣ) (V : ℤ → Type*) [∀ a, AddCommMonoid (V a)] [∀ a, Module F (V a)]
   [∀ a, Module.Free F (V a)]
 
-/-- For free `F`-modules `V a` and under `K(r) ^ G = 0` for `r ≠ 0`, a weight-`h` vector
-(`w ∈ (χ.twistedDirectSumRep V).weightSpace ((Units.coeHom F).comp (χ ^ (-h)))`) vanishes in every
-degree `a ≠ h`. -/
+/-- For free {lean}`F`-modules {lean}`V a` and under $`K(r)^G = 0` for $`r \ne 0`, a
+weight-{lean}`h` vector
+({lean}`w ∈ (χ.twistedDirectSumRep V).weightSpace ((Units.coeHom F).comp (χ ^ (-h)))`) vanishes in
+every degree $`a \ne h`. -/
 theorem apply_eq_zero_of_mem_weightSpace_twistedDirectSumRep
     (hinv : ∀ r : ℤ, r ≠ 0 → ∀ c : K, (∀ g : G, (χ g ^ r : Fˣ) • g • c = c) → c = 0)
     {h : ℤ} {w : ⨁ a : ℤ, K ⊗[F] V a}
@@ -165,9 +176,10 @@ theorem apply_eq_zero_of_mem_weightSpace_twistedDirectSumRep
   simpa using hinv (h - a) (sub_ne_zero.mpr ha.symm) _
     (χ.baseChange_repr_smul_eq_of_mem_weightSpace_twistedDirectSumRep V hw a b s)
 
-/-- For free `F`-modules `V a` and under the Tate–Sen invariants hypotheses (`K ^ G ⊆ F` and
-`K(r) ^ G = 0` for `r ≠ 0`), a vector `w : ⨁ a : ℤ, K ⊗[F] V a` lies in the weight-`h` space of
-`χ.twistedDirectSumRep V` if and only if `w = DirectSum.of _ h (1 ⊗ₜ[F] v)` for some `v : V h`. -/
+/-- For free {lean}`F`-modules $`V(a)` and under the Tate–Sen invariants hypotheses
+($`K^G \subseteq F` and $`K(r)^G = 0` for $`r \ne 0`), a vector {lean}`w : ⨁ a : ℤ, K ⊗[F] V a` lies
+in the weight-{lean}`h` space of {lean}`χ.twistedDirectSumRep (K := K) V` if and only if
+$`w` equals {name}`DirectSum.of` at $`h` of $`1 \otimes_F v` for some $`v \in V(h)`. -/
 theorem mem_weightSpace_twistedDirectSumRep_iff
     (hinv0 : ∀ c : K, (∀ g : G, g • c = c) → c ∈ Set.range (algebraMap F K))
     (hinv : ∀ r : ℤ, r ≠ 0 → ∀ c : K, (∀ g : G, (χ g ^ r : Fˣ) • g • c = c) → c = 0)
@@ -191,8 +203,9 @@ theorem mem_weightSpace_twistedDirectSumRep_iff
   · rw [χ.apply_eq_zero_of_mem_weightSpace_twistedDirectSumRep V hinv hw hah,
       DirectSum.of_eq_of_ne _ _ _ hah]
 
-/-- For free `F`-modules `V a` and under `K(r) ^ G = 0` for `r ≠ 0`, the `K`-span of the
-weight-`h` space of `χ.twistedDirectSumRep V` equals the `h`-th summand. -/
+/-- For free {lean}`F`-modules $`V(a)` and under $`K(r)^G = 0` for $`r \ne 0`, the {lean}`K`-span of
+the weight-{lean}`h` space of {lean}`χ.twistedDirectSumRep (K := K) V` equals the {lean}`h`-th
+summand. -/
 theorem span_weightSpace_twistedDirectSumRep_eq_range_lof
     (hinv : ∀ r : ℤ, r ≠ 0 → ∀ c : K, (∀ g : G, (χ g ^ r : Fˣ) • g • c = c) → c = 0) (h : ℤ) :
     Submodule.span K (((χ.twistedDirectSumRep (K := K) V).weightSpace
@@ -219,8 +232,9 @@ theorem span_weightSpace_twistedDirectSumRep_eq_range_lof
     | add t₁ t₂ h₁ h₂ =>
       rw [map_add]; exact Submodule.add_mem _ h₁ h₂
 
-/-- For free `F`-modules `V a` and under `K(r) ^ G = 0` for `r ≠ 0`, if `V h` is a subsingleton,
-then every weight-`h` vector of `χ.twistedDirectSumRep V` is zero. -/
+/-- For free {lean}`F`-modules $`V(a)` and under $`K(r)^G = 0` for $`r \ne 0`, if {lean}`V h` is a
+subsingleton, then every weight-{lean}`h` vector of {lean}`χ.twistedDirectSumRep (K := K) V` is
+zero. -/
 theorem eq_zero_of_mem_weightSpace_twistedDirectSumRep_of_subsingleton
     (hinv : ∀ r : ℤ, r ≠ 0 → ∀ c : K, (∀ g : G, (χ g ^ r : Fˣ) • g • c = c) → c = 0)
     (h : ℤ) [Subsingleton (V h)] {w : ⨁ a : ℤ, K ⊗[F] V a}

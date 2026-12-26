@@ -10,38 +10,45 @@ public import Mathlib.RepresentationTheory.Rep.Iso
 public import TauCeti.RepresentationTheory.RelativeNorm
 import TauCeti.RepresentationTheory.GroupAlgebra.TraceSplit
 import TauCeti.RepresentationTheory.Rep.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations whose identity is a norm
 
-Let `ρ` be a representation of a finite group `G` on a `k`-module `V`. The group acts on
-`End_k(V)` by conjugation (`Representation.linHom ρ ρ`), and the norm of this action sends `φ` to
-`x ↦ ∑ g, ρ g (φ (ρ g⁻¹ x))`. When the identity of `V` is such a norm, `V` is a direct summand of
-the induced module `k[G] ⊗_k V`; if moreover `V` is projective over `k`, then `V` is a
-projective `k[G]`-module. This is the easy direction of Higman's criterion, and the way the
-theorem of Nakayama and Rim produces projective modules (Serre, *Local Fields*, IX §§3–5).
+Let $`\rho` be a representation of a finite group $`G` on a $`k`-module $`V`. The group acts on
+$`\operatorname{End}_k(V)` by conjugation ($`\operatorname{linHom}(\rho, \rho)`), and the norm of
+this action sends $`\varphi` to $`x \mapsto \sum_{g} \rho(g)(\varphi(\rho(g^{-1})(x)))`. When the
+identity of $`V` is such a norm, $`V` is a direct summand of the induced module $`k[G] \otimes_k V`;
+if moreover $`V` is projective over $`k`, then $`V` is a projective $`k[G]`-module. This is the easy
+direction of Higman's criterion, and the way the theorem of Nakayama and Rim produces projective
+modules (Serre, _Local Fields_, IX §§3–5).
 
-Whether the identity is a norm can be decided one prime divisor of `|G|` at a time: if for every
-such prime `p` some subgroup of index prime to `p` has the identity as a norm, then so does `G`.
+Whether the identity is a norm can be decided one prime divisor of $`|G|` at a time: if for every
+such prime $`p` some subgroup of index prime to $`p` has the identity as a norm, then so does $`G`.
 
 ## Main statements
 
-* `Representation.norm_linHom_apply`: the norm of the action on linear maps between two
-  representations, including conjugation on `End_k(V)`.
-* `Representation.index_nsmul_id_mem_range_norm_linHom`: if the identity is an `H`-norm, then
-  `[G : H]` times the identity is a `G`-norm.
-* `Representation.id_mem_range_norm_linHom_of_forall_prime`: if for every prime divisor `p` of
-  `|G|` the identity is a norm for a subgroup of index prime to `p`, then it is a `G`-norm.
-* `Representation.id_mem_range_norm_linHom_iff_exists_sumOfConjugates_eq_id`: the identity is a
-  norm exactly when the identity of the `k[G]`-module `ρ.asModule` is a sum of conjugates.
-* `Rep.projective_of_id_mem_range_norm_linHom`,
-  `Rep.moduleProjective_of_id_mem_range_norm_linHom`: a representation that is projective over
-  `k` and whose identity is a norm is projective, in `Rep k G` and as a `k[G]`-module.
+* {forward}`Representation.norm_linHom_apply`: the norm of the action on linear maps between two
+  representations, including conjugation on $`\operatorname{End}_k(V)`.
+* {forward}`Representation.index_nsmul_id_mem_range_norm_linHom`: if the identity is an $`H`-norm,
+  then $`[G : H]` times the identity is a $`G`-norm.
+* {forward}`Representation.id_mem_range_norm_linHom_of_forall_prime`: if for every prime divisor
+  $`p` of $`|G|` the identity is a norm for a subgroup of index prime to $`p`, then it is a
+  $`G`-norm.
+* {forward}`Representation.id_mem_range_norm_linHom_iff_exists_sumOfConjugates_eq_id`: the identity
+  is a norm exactly when the identity of the $`k[G]`-module {name}`Representation.asModule` of
+  $`\rho` is a sum of conjugates.
+* {forward}`Rep.projective_of_id_mem_range_norm_linHom`,
+  {forward}`Rep.moduleProjective_of_id_mem_range_norm_linHom`: a representation that is projective
+  over $`k` and whose identity is a norm is projective, in $`\operatorname{Rep}(k, G)` and as a
+  $`k[G]`-module.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IX, §§3–5.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §8.
+* J.-P. Serre, _Local Fields_, Chapter IX, §§3–5.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §8.
 -/
 
 public section
@@ -55,15 +62,16 @@ section Semiring
 variable {k G V : Type*} [CommSemiring k] [Group G] [Fintype G] [AddCommMonoid V] [Module k V]
   (ρ : Representation k G V)
 
-/-- The norm of the action of `G` on linear maps from `ρ` to `σ` sends `φ` to
-`x ↦ ∑ g, σ g (φ (ρ g⁻¹ x))`. -/
+/-- The norm of the action of {lean}`G` on linear maps from {lean}`ρ` to {lean}`σ` sends {lean}`φ`
+to {lean}`fun x => ∑ g, σ g (φ (ρ g⁻¹ x))`. -/
 theorem norm_linHom_apply {W : Type*} [AddCommMonoid W] [Module k W]
     (σ : Representation k G W) (φ : V →ₗ[k] W) (x : V) :
     (linHom ρ σ).norm φ x = ∑ g : G, σ g (φ (ρ g⁻¹ x)) := by
   simp [Representation.norm, linHom_apply]
 
-/-- If the identity of `V` is the norm of `φ` for the conjugation action of a subgroup `H`, then
-`[G : H]` times the identity is the norm of `φ` for the conjugation action of `G`. -/
+/-- If the identity of {lean}`V` is the norm of $`\varphi` for the conjugation action of a subgroup
+{lean}`H`, then $`[G : H]` times the identity is the norm of $`\varphi` for the conjugation action
+of {lean}`G`. -/
 theorem index_nsmul_id_mem_range_norm_linHom (H : Subgroup G) [Fintype H]
     (h : LinearMap.id ∈ LinearMap.range (Representation.norm ((linHom ρ ρ).comp H.subtype))) :
     H.index • LinearMap.id ∈ LinearMap.range (linHom ρ ρ).norm := by
@@ -84,9 +92,9 @@ end Semiring
 variable {k G V : Type*} [CommSemiring k] [Group G] [Fintype G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V)
 
-/-- **The identity is a norm if it is one at every relevant prime.** If for every prime divisor `p`
-of `|G|` the identity of `V` is a norm for the conjugation action of a subgroup of index prime to
-`p`, then it is a norm for the conjugation action of `G`. -/
+/-- *The identity is a norm if it is one at every relevant prime.* If for every prime divisor $`p`
+of $`|G|` the identity of {lean}`V` is a norm for the conjugation action of a subgroup of index
+prime to $`p`, then it is a norm for the conjugation action of {lean}`G`. -/
 theorem id_mem_range_norm_linHom_of_forall_prime
     (h : ∀ p : ℕ, p.Prime → p ∣ Fintype.card G →
       ∃ (H : Subgroup G) (_ : Fintype H), ¬ p ∣ H.index ∧
@@ -126,8 +134,9 @@ section Ring
 variable {k G V : Type*} [CommRing k] [Group G] [Fintype G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V)
 
-/-- The identity of `V` is a norm for the conjugation action exactly when the identity of the
-`k[G]`-module `ρ.asModule` is the sum of the conjugates of a `k`-linear endomorphism. -/
+/-- The identity of {lean}`V` is a norm for the conjugation action exactly when the identity of the
+$`k[G]`-module {lean}`ρ.asModule` is the sum of the conjugates of a {lean}`k`-linear endomorphism.
+-/
 theorem id_mem_range_norm_linHom_iff_exists_sumOfConjugates_eq_id :
     LinearMap.id ∈ LinearMap.range (linHom ρ ρ).norm ↔
       ∃ φ : ρ.asModule →ₗ[k] ρ.asModule, φ.sumOfConjugates G = LinearMap.id := by
@@ -159,8 +168,8 @@ namespace Rep
 
 open CategoryTheory
 
-/-- A representation that is projective over `k` and whose identity is a norm is a projective
-`k[G]`-module. -/
+/-- A representation that is projective over {lean}`k` and whose identity is a norm is a projective
+$`k[G]`-module. -/
 theorem moduleProjective_of_id_mem_range_norm_linHom {k G : Type u} [CommRing k] [Group G]
     [Fintype G] (A : Rep.{u} k G) [Module.Projective k A.V]
     (h : LinearMap.id ∈ LinearMap.range (Representation.linHom A.ρ A.ρ).norm) :
@@ -170,8 +179,9 @@ theorem moduleProjective_of_id_mem_range_norm_linHom {k G : Type u} [CommRing k]
     (Representation.id_mem_range_norm_linHom_iff_exists_sumOfConjugates_eq_id A.ρ).1 h
   exact TauCeti.moduleProjective_of_sumOfConjugates_eq_id hφ
 
-/-- **A representation whose identity is a norm is projective.** If `A` is projective over `k` and
-`id_A = ∑ g, A.ρ g ∘ φ ∘ A.ρ g⁻¹` for a `k`-linear `φ`, then `A` is projective. -/
+/-- *A representation whose identity is a norm is projective.* If {lean}`A` is projective over
+{lean}`k` and $`\operatorname{id}_A = \sum_{g} \rho_A(g) \circ \varphi \circ \rho_A(g^{-1})` for a
+{lean}`k`-linear $`\varphi`, then {lean}`A` is projective. -/
 theorem projective_of_id_mem_range_norm_linHom {k G : Type u} [CommRing k] [Group G] [Fintype G]
     (A : Rep.{u} k G) [Module.Projective k A.V]
     (h : LinearMap.id ∈ LinearMap.range (Representation.linHom A.ρ A.ρ).norm) : Projective A :=

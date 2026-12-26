@@ -8,35 +8,41 @@ module
 public import TauCeti.RepresentationTheory.Quiver.TypeA.Interval
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Uniqueness
 public import TauCeti.RepresentationTheory.Quiver.TypeA.EulerForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The indecomposable representations of a linearly oriented type-A quiver
 
 Over any field, every finite-dimensional indecomposable representation of the linearly oriented
-quiver `LineQuiver n` is isomorphic to an interval representation `LineQuiver.intervalRep k a b`
-with `a ≤ b`. Together with `LineQuiver.indecomposable_intervalRep` and
-`LineQuiver.nonempty_intervalRep_iso_iff`, this says that the nonempty intervals of the vertex
-order index the isomorphism classes of finite-dimensional indecomposables, each class exactly
-once.
+quiver {forward_lean (ns := TauCeti.LineQuiver)}`LineQuiver n` is isomorphic to an interval
+representation {name (full := TauCeti.LineQuiver.intervalRep)}`LineQuiver.intervalRep` over $`k` on
+$`[a, b]` with $`a \le b`. Together with
+{name (full := TauCeti.LineQuiver.indecomposable_intervalRep)}`LineQuiver.indecomposable_intervalRep`
+and
+{name (full := TauCeti.LineQuiver.nonempty_intervalRep_iso_iff)}`LineQuiver.nonempty_intervalRep_iso_iff`,
+this says that the nonempty intervals of the vertex order index the isomorphism classes of
+finite-dimensional indecomposables, each class exactly once.
 
-This is Gabriel's correspondence specialized to type `A`. The positive roots enumerated in
-`TauCeti.RepresentationTheory.Quiver.TypeA.EulerForm` are the interval indicators. Gabriel's
-uniqueness theorem (`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`) identifies an
+This is Gabriel's correspondence specialized to type $`A`. The positive roots enumerated in
+{module}`TauCeti.RepresentationTheory.Quiver.TypeA.EulerForm` are the interval indicators. Gabriel's
+uniqueness theorem ({name}`TauCeti.nonempty_iso_of_dimVector_eq_of_indecomposable`) identifies an
 indecomposable with the interval representation of the same dimension vector.
 
 ## Main results
 
-* `TauCeti.LineQuiver.exists_iso_intervalRep`: every finite-dimensional indecomposable
+* {forward}`TauCeti.LineQuiver.exists_iso_intervalRep`: every finite-dimensional indecomposable
   representation is isomorphic to a nonempty interval representation.
-* `TauCeti.LineQuiver.indecomposable_and_isFinDim_iff`: the finite-dimensional indecomposables are
-  exactly the representations isomorphic to nonempty interval representations.
+* {forward}`TauCeti.LineQuiver.indecomposable_and_isFinDim_iff`: the finite-dimensional
+  indecomposables are exactly the representations isomorphic to nonempty interval representations.
 
 ## References
 
-* P. Gabriel, *Unzerlegbare Darstellungen I*, Manuscripta Math. **6** (1972), 71--103.
+* P. Gabriel, _Unzerlegbare Darstellungen I_, Manuscripta Math. *6* (1972), 71--103.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Volume I, Chapter VII.
-* R. Schiffler, *Quiver Representations*, Chapter 3.
+* R. Schiffler, _Quiver Representations_, Chapter 3.
 -/
 
 public section
@@ -57,9 +63,9 @@ theorem isFinDim_intervalRep (a b : LineQuiver n) :
 
 variable {k : Type u} [Field k]
 
-/-- Every finite-dimensional indecomposable representation of the linearly oriented `Aₙ` quiver
-is isomorphic to `intervalRep k a b` for some `a ≤ b`. The interval is unique by
-`TauCeti.LineQuiver.nonempty_intervalRep_iso_iff`. -/
+/-- Every finite-dimensional indecomposable representation of the linearly oriented $`A_n` quiver is
+isomorphic to $`\operatorname{intervalRep}(k, a, b)` for some $`a \le b`. The interval is unique by
+{name}`TauCeti.LineQuiver.nonempty_intervalRep_iso_iff`. -/
 theorem exists_iso_intervalRep {M : QuiverRep k (LineQuiver n)} (hM : Indecomposable M)
     (hfd : IsFinDim k (LineQuiver n) M) :
     ∃ a b : LineQuiver n, a ≤ b ∧ Nonempty (M ≅ intervalRep k a b) := by
@@ -73,8 +79,8 @@ theorem exists_iso_intervalRep {M : QuiverRep k (LineQuiver n)} (hM : Indecompos
   simp only [Function.comp_apply] at hj
   exact_mod_cast hj
 
-/-- **The finite-dimensional indecomposable representations of the linearly oriented `Aₙ` quiver
-are exactly the nonempty interval representations**, up to isomorphism. -/
+/-- *The finite-dimensional indecomposable representations of the linearly oriented $`A_n` quiver
+are exactly the nonempty interval representations*, up to isomorphism. -/
 theorem indecomposable_and_isFinDim_iff {M : QuiverRep k (LineQuiver n)} :
     Indecomposable M ∧ IsFinDim k (LineQuiver n) M ↔
       ∃ a b : LineQuiver n, a ≤ b ∧ Nonempty (M ≅ intervalRep k a b) := by

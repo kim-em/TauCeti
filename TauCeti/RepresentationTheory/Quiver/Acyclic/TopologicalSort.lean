@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Preorder.Finite
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological sorting of an acyclic quiver
@@ -16,13 +19,13 @@ arrow runs from an earlier entry to a later one.
 
 ## Main results
 
-* `TauCeti.Quiver.IsAcyclic.exists_pairwise_isEmpty_hom`: every finite set of vertices of an
-  acyclic quiver has a topological ordering, along which no arrow runs forwards.
+* {forward}`TauCeti.Quiver.IsAcyclic.exists_pairwise_isEmpty_hom`: every finite set of vertices of
+  an acyclic quiver has a topological ordering, along which no arrow runs forwards.
 
 ## Applications
 
 This ordering is the input to the sink-admissible orderings of
-`TauCeti.RepresentationTheory.Quiver.Reflection.Admissible`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Admissible`.
 -/
 
 public section
@@ -53,7 +56,7 @@ private theorem exists_isEmpty_hom_mem (h : IsAcyclic V) {s : Finset V} (hs : s.
   obtain rfl : i = b := h.eq_of_paths e.toPath p
   exact (h.isEmpty_hom_self i).elim e
 
-/-- **Topological sorting.** Every finite set of vertices of an acyclic quiver can be listed without
+/-- *Topological sorting.* Every finite set of vertices of an acyclic quiver can be listed without
 repetition so that no arrow runs from an earlier entry to a later one. -/
 theorem IsAcyclic.exists_pairwise_isEmpty_hom (h : IsAcyclic V) (s : Finset V) :
     ∃ l : List V, l.Nodup ∧ (∀ v : V, v ∈ l ↔ v ∈ s) ∧

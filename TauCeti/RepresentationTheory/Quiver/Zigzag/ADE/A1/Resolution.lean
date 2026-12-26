@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Ext.DualNumbers
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.ADE.A1.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic resolution for the one-vertex zigzag algebra
@@ -15,25 +18,25 @@ The zigzag algebra of the one-vertex graph is the dual numbers.  Transporting th
 periodic resolution along this algebra equivalence gives an explicit projective resolution of
 its residue module:
 
-```text
+```
 ⋯ ⟶ Z(A₁) --v₀--> Z(A₁) --v₀--> Z(A₁) ⟶ k ⟶ 0.
 ```
 
-Here `v₀` is the unique volume basis vector.  This file records both the transported
+Here $`v_0` is the unique volume basis vector.  This file records both the transported
 resolution and its intrinsic description in terms of the regular zigzag module and
-multiplication by `v₀`.
+multiplication by $`v_0`.
 
 ## Main definitions
 
-* `TauCeti.zigzagA1Residue`: the residue module of the one-vertex zigzag algebra.
-* `TauCeti.zigzagA1Proj`: the quotient map from the regular module onto the residue module.
-* `TauCeti.zigzagA1ProjectiveResolution`: its periodic projective resolution.
-* `TauCeti.zigzagA1ProjectiveResolutionXIso`: the identification of every term with the
+* {forward}`TauCeti.zigzagA1Residue`: the residue module of the one-vertex zigzag algebra.
+* {forward}`TauCeti.zigzagA1Proj`: the quotient map from the regular module onto the residue module.
+* {forward}`TauCeti.zigzagA1ProjectiveResolution`: its periodic projective resolution.
+* {forward}`TauCeti.zigzagA1ProjectiveResolutionXIso`: the identification of every term with the
   regular module.
 
 ## References
 
-* Ruth Stella Huerfano and Mikhail Khovanov, *A category for the adjoint representation*,
+* Ruth Stella Huerfano and Mikhail Khovanov, _A category for the adjoint representation_,
   Journal of Algebra 246 (2001), Section 3.
 -/
 
@@ -63,7 +66,7 @@ noncomputable abbrev zigzagA1Free :
   ModuleCat.of _ (zigzagAlgebra k (⊥ : SimpleGraph (Fin 1)))
 
 /-- The residue module of the one-vertex zigzag algebra, obtained from
-`k[ε]/(ε)` by change of rings along `TauCeti.zigzagAlgebraEquivA1`. -/
+$`k[\varepsilon]/(\varepsilon)` by change of rings along {name}`TauCeti.zigzagAlgebraEquivA1`. -/
 noncomputable abbrev zigzagA1Residue :
     ModuleCat.{u} (zigzagAlgebra k (⊥ : SimpleGraph (Fin 1))) :=
   (zigzagA1Restriction k).obj (dualNumberResidue k)
@@ -85,7 +88,7 @@ theorem zigzagA1VolumeMul_apply (x : zigzagA1Free k) :
     (zigzagA1VolumeMul k).hom x = x * zigzagA1Volume k :=
   (rfl)
 
-/-- Transporting multiplication by `ε` gives multiplication by the `A₁` volume. -/
+/-- Transporting multiplication by $`\varepsilon` gives multiplication by the $`A_1` volume. -/
 @[reassoc]
 theorem zigzagA1FreeIso_naturality :
     (zigzagA1Restriction k).map (dualNumberEpsSmul k) ≫ (zigzagA1FreeIso k).hom =
@@ -109,7 +112,7 @@ theorem zigzagA1FreeIso_naturality :
   simp [-zigzagAlgebraEquivA1_apply, mul_comm]
 
 /-- The quotient map from the regular one-vertex zigzag module onto its residue module,
-transported from `TauCeti.dualNumberProj`. -/
+transported from {name}`TauCeti.dualNumberProj`. -/
 noncomputable def zigzagA1Proj : zigzagA1Free k ⟶ zigzagA1Residue k :=
   (zigzagA1FreeIso k).inv ≫ (zigzagA1Restriction k).map (dualNumberProj k)
 
@@ -148,8 +151,8 @@ theorem zigzagA1ProjectiveResolution_complex_d (n : ℕ) :
     Category.assoc, ← zigzagA1FreeIso_naturality_assoc]
   simp
 
-/-- The augmentation of the transported resolution is `TauCeti.zigzagA1Proj`, read through
-`TauCeti.zigzagA1ProjectiveResolutionXIso`. -/
+/-- The augmentation of the transported resolution is {name}`TauCeti.zigzagA1Proj`, read through
+{name}`TauCeti.zigzagA1ProjectiveResolutionXIso`. -/
 @[simp]
 theorem zigzagA1ProjectiveResolution_π_f_zero :
     (zigzagA1ProjectiveResolutionXIso k 0).inv ≫ (zigzagA1ProjectiveResolution k).π.f 0 =

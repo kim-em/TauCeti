@@ -16,58 +16,72 @@ import Mathlib.Algebra.Order.Group.OrderIso
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.List.OfFn
 import Mathlib.Order.Interval.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral intervals and multisegments
 
-An integral segment is a nonempty closed integer interval `[b, e]` (`b ≤ e`), realized by
-specializing Mathlib's `NonemptyInterval ℤ`. Its length is the positive integer point count
-`e - b + 1`, translation shifts both endpoints by a fixed integer, and right shortening sends
-`[b, e]` to `[b, e - 1]` when `b < e` and deletes singletons (`none`).
+An integral segment is a nonempty closed integer interval $`[b, e]` ($`b \le e`), realized by
+specializing Mathlib's {lean}`NonemptyInterval ℤ`. Its length is the positive integer point count
+$`e - b + 1`, translation shifts both endpoints by a fixed integer, and right shortening sends
+$`[b, e]` to $`[b, e - 1]` when $`b < e` and deletes singletons ({name}`none`).
 
-A multisegment is a finite multiset of integral intervals (`Multiset IntInterval`). Repeated
-intervals remain distinct occurrences: `degreeDimension` counts occurrences containing a given
-integer degree, `totalLength` sums their positive lengths, `rightTruncate` shortens every
-occurrence while dropping singletons, `shift` translates every occurrence, and
-`occurrenceInterval` indexes the occurrences by `Fin m.card` without collapsing multiplicities.
+A multisegment is a finite multiset of integral intervals
+({forward_lean (ns := TauCeti.IntInterval.Precedes)}`Multiset IntInterval`). Repeated intervals
+remain distinct occurrences:
+{forward (full := TauCeti.Multisegment.degreeDimension)}`degreeDimension` counts occurrences
+containing a given integer degree, {forward (full := TauCeti.Multisegment.totalLength)}`totalLength`
+sums their positive lengths, {forward (full := TauCeti.Multisegment.rightTruncate)}`rightTruncate`
+shortens every occurrence while dropping singletons,
+{forward_lean (ns := TauCeti.IntInterval.Precedes)}`shift` translates every occurrence, and
+{forward (full := TauCeti.Multisegment.occurrenceInterval)}`occurrenceInterval` indexes the
+occurrences by
+{forward_lean (ns := TauCeti.Multisegment)}`Fin (Multiset.card (m : Multiset TauCeti.IntInterval))`
+without collapsing multiplicities.
 
 ## Main definitions
 
-* `TauCeti.IntInterval`: nonempty closed integer intervals (`NonemptyInterval ℤ`).
-* `TauCeti.IntInterval.length`: positive point count `e - b + 1` of an integral interval.
-* `TauCeti.IntInterval.shift`: integer translation of an integral interval.
-* `TauCeti.IntInterval.shorten`: optional right shortening deleting singletons.
-* `TauCeti.IntInterval.extendRight`: right extension `[b, e] ↦ [b, e + 1]`, the unique preimage
-  under `shorten`.
-* `TauCeti.IntInterval.Precedes`: the endpoint relation `s₁ < t₁ ≤ s₂ + 1 ≤ t₂` of `[s₁, s₂]`
-  and `[t₁, t₂]`.
-* `TauCeti.Multisegment`: finite multisets of integral intervals.
-* `TauCeti.Multisegment.degreeDimension`: number of occurrences containing a given degree.
-* `TauCeti.Multisegment.supportDegrees`: finite set of degrees covered by at least one occurrence.
-* `TauCeti.Multisegment.totalLength`: sum of lengths of all occurrences.
-* `TauCeti.Multisegment.rightTruncate`: right shortening applied to every occurrence.
-* `TauCeti.Multisegment.shift`: integer translation applied to every occurrence.
-* `TauCeti.Multisegment.occurrenceInterval`: finite indexing of occurrences by `Fin m.card`.
-* `TauCeti.Multisegment.StandardIndex`: occurrence–degree labels `(i, a)` with `a` in the
-  `i`-th occurrence.
+* {forward}`TauCeti.IntInterval`: nonempty closed integer intervals ({lean}`NonemptyInterval ℤ`).
+* {forward}`TauCeti.IntInterval.length`: positive point count $`e - b + 1` of an integral interval.
+* {forward}`TauCeti.IntInterval.shift`: integer translation of an integral interval.
+* {forward}`TauCeti.IntInterval.shorten`: optional right shortening deleting singletons.
+* {forward}`TauCeti.IntInterval.extendRight`: right extension $`[b, e] \mapsto [b, e + 1]`, the
+  unique preimage under {forward (full := TauCeti.IntInterval.shorten)}`shorten`.
+* {forward}`TauCeti.IntInterval.Precedes`: the endpoint relation $`s_1 < t_1 \le s_2 + 1 \le t_2` of
+  $`[s_1, s_2]` and $`[t_1, t_2]`.
+* {forward}`TauCeti.Multisegment`: finite multisets of integral intervals.
+* {forward}`TauCeti.Multisegment.degreeDimension`: number of occurrences containing a given degree.
+* {forward}`TauCeti.Multisegment.supportDegrees`: finite set of degrees covered by at least one
+  occurrence.
+* {forward}`TauCeti.Multisegment.totalLength`: sum of lengths of all occurrences.
+* {forward}`TauCeti.Multisegment.rightTruncate`: right shortening applied to every occurrence.
+* {forward}`TauCeti.Multisegment.shift`: integer translation applied to every occurrence.
+* {forward}`TauCeti.Multisegment.occurrenceInterval`: finite indexing of occurrences by
+  {forward_lean (ns := TauCeti.Multisegment)}`Fin (Multiset.card (m : Multiset TauCeti.IntInterval))`.
+* {forward}`TauCeti.Multisegment.StandardIndex`: occurrence–degree labels $`(i, a)` with $`a` in the
+  $`i`-th occurrence.
 
 ## Main results
 
-* `TauCeti.IntInterval.shorten_shift`: right shortening commutes with integer translation.
-* `TauCeti.Multisegment.sum_degreeDimension_eq_totalLength`: the sum of degree dimensions over
-  any finite set containing the support equals `totalLength`.
-* `TauCeti.Multisegment.totalLength_rightTruncate_add_card`: right truncation decreases
-  `totalLength` by the occurrence cardinality.
-* `TauCeti.Multisegment.rightTruncate_shift`: right truncation commutes with translation.
-* `TauCeti.Multisegment.card_filter_occurrenceInterval_eq`: occurrence labels recover exact
+* {forward}`TauCeti.IntInterval.shorten_shift`: right shortening commutes with integer translation.
+* {forward}`TauCeti.Multisegment.sum_degreeDimension_eq_totalLength`: the sum of degree dimensions
+  over any finite set containing the support equals
+  {forward (full := TauCeti.Multisegment.totalLength)}`totalLength`.
+* {forward}`TauCeti.Multisegment.totalLength_rightTruncate_add_card`: right truncation decreases
+  {forward (full := TauCeti.Multisegment.totalLength)}`totalLength` by the occurrence cardinality.
+* {forward}`TauCeti.Multisegment.rightTruncate_shift`: right truncation commutes with translation.
+* {forward}`TauCeti.Multisegment.card_filter_occurrenceInterval_eq`: occurrence labels recover exact
   interval multiplicities and are invariant under label permutations.
-* `TauCeti.Multisegment.card_standardIndex`: there are `totalLength m` occurrence–degree labels.
+* {forward}`TauCeti.Multisegment.card_standardIndex`: there are
+  {forward_lean (ns := TauCeti.Multisegment.StandardIndex)}`totalLength m` occurrence–degree labels.
 
 ## References
 
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §§2.1, 2.3, 3.1.
-* C. Mœglin, J.-L. Waldspurger, *Sur l'involution de Zelevinski*, J. reine angew. Math. 372
+* C. Mœglin, J.-L. Waldspurger, _Sur l'involution de Zelevinski_, J. reine angew. Math. 372
   (1986), 136–177, Lemme II.4 (precedence of intervals).
 -/
 
@@ -75,21 +89,21 @@ public section
 
 namespace TauCeti
 
-/-- A nonempty closed integer interval `[b, e]` with `b ≤ e`, modeling an integral segment. -/
+/-- A nonempty closed integer interval $`[b, e]` with $`b \le e`, modeling an integral segment. -/
 abbrev IntInterval := NonemptyInterval ℤ
 
 namespace IntInterval
 
 /-! ### Length -/
 
-/-- The length of `[b, e]` is its positive integer point count `e - b + 1`. -/
+/-- The length of $`[b, e]` is its positive integer point count $`e - b + 1`. -/
 def length (s : IntInterval) : ℕ :=
   (s.snd - s.fst + 1).toNat
 
-/-- Explicit formula for `IntInterval.length`. -/
+/-- Explicit formula for {name}`IntInterval.length`. -/
 theorem length_def (s : IntInterval) : s.length = (s.snd - s.fst + 1).toNat := (rfl)
 
-/-- Coerced to `ℤ`, the length of `[b, e]` is `e - b + 1`. -/
+/-- Coerced to $`\mathbb{Z}`, the length of $`[b, e]` is $`e - b + 1`. -/
 theorem coe_length (s : IntInterval) : (s.length : ℤ) = s.snd - s.fst + 1 := by
   have := s.fst_le_snd
   rw [length_def]
@@ -102,25 +116,26 @@ theorem length_pos (s : IntInterval) : 0 < s.length := by
   have := s.fst_le_snd
   omega
 
-/-- A singleton interval has length `1`. -/
+/-- A singleton interval has length $`1`. -/
 @[simp]
 theorem length_pure (a : ℤ) : IntInterval.length (NonemptyInterval.pure a) = 1 := by
   have h := IntInterval.coe_length (NonemptyInterval.pure a)
   simp only [NonemptyInterval.pure_fst, NonemptyInterval.pure_snd] at h
   omega
 
-/-- An integral interval has length `1` if and only if it is a singleton. -/
+/-- An integral interval has length $`1` if and only if it is a singleton. -/
 theorem length_eq_one_iff (s : IntInterval) : s.length = 1 ↔ s.fst = s.snd := by
   have := s.coe_length
   omega
 
-/-- The length of `[b, e]` equals the cardinality of the integer interval `Finset.Icc b e`. -/
+/-- The length of $`[b, e]` equals the cardinality of the integer interval {name}`Finset.Icc` $`b`
+$`e`. -/
 theorem length_eq_card_Icc (s : IntInterval) : s.length = (Finset.Icc s.fst s.snd).card := by
   rw [Int.card_Icc, length_def]
   congr 1
   omega
 
-/-- The length of `[b, e]` equals the cardinality of its underlying set of integers. -/
+/-- The length of $`[b, e]` equals the cardinality of its underlying set of integers. -/
 theorem length_eq_ncard (s : IntInterval) : s.length = (s : Set ℤ).ncard := by
   rw [NonemptyInterval.coe_def, Set.ncard_Icc, length_eq_card_Icc]
 
@@ -142,19 +157,19 @@ theorem length_strictMono {s t : IntInterval} (h : s < t) : s.length < t.length 
 
 /-! ### Translation -/
 
-/-- Translate `[b, e]` by an integer `c` to `[b + c, e + c]`. -/
+/-- Translate $`[b, e]` by an integer {lean}`c` to $`[b + c, e + c]`. -/
 def shift (s : IntInterval) (c : ℤ) : IntInterval :=
   s.map (OrderIso.addRight c).toOrderEmbedding.toOrderHom
 
-/-- The left endpoint of `s.shift c` is `s.fst + c`. -/
+/-- The left endpoint of {lean}`s.shift c` is {lean}`s.fst + c`. -/
 @[simp, grind =]
 theorem fst_shift (s : IntInterval) (c : ℤ) : (s.shift c).fst = s.fst + c := (rfl)
 
-/-- The right endpoint of `s.shift c` is `s.snd + c`. -/
+/-- The right endpoint of {lean}`s.shift c` is {lean}`s.snd + c`. -/
 @[simp, grind =]
 theorem snd_shift (s : IntInterval) (c : ℤ) : (s.shift c).snd = s.snd + c := (rfl)
 
-/-- Translating by `0` fixes an interval. -/
+/-- Translating by $`0` fixes an interval. -/
 @[simp]
 theorem shift_zero (s : IntInterval) : s.shift 0 = s :=
   NonemptyInterval.ext (Prod.ext (by simp) (by simp))
@@ -178,18 +193,18 @@ theorem length_shift (s : IntInterval) (c : ℤ) : (s.shift c).length = s.length
   simp only [fst_shift, snd_shift] at h1
   omega
 
-/-- An integer `a + c` lies in `s.shift c` if and only if `a` lies in `s`. -/
+/-- An integer $`a + c` lies in {lean}`s.shift c` if and only if {lean}`a` lies in {lean}`s`. -/
 @[simp]
 theorem add_mem_shift_iff (s : IntInterval) (a c : ℤ) : a + c ∈ s.shift c ↔ a ∈ s := by
   simp only [NonemptyInterval.mem_def, fst_shift, snd_shift]
   omega
 
-/-- Membership in `s.shift c` is shifted by `-c`. -/
+/-- Membership in {lean}`s.shift c` is shifted by $`-c`. -/
 theorem mem_shift_iff (s : IntInterval) (a c : ℤ) : a ∈ s.shift c ↔ a - c ∈ s := by
   simpa using add_mem_shift_iff s (a - c) c
 
-/-- An interval contains `a` or `a + 1` if and only if it starts at most at `a + 1` and ends at
-least at `a`. -/
+/-- An interval contains {lean}`a` or $`a + 1` if and only if it starts at most at $`a + 1` and ends
+at least at {lean}`a`. -/
 theorem mem_or_add_one_mem_iff (s : IntInterval) (a : ℤ) :
     a ∈ s ∨ a + 1 ∈ s ↔ s.fst ≤ a + 1 ∧ a ≤ s.snd := by
   have := s.fst_le_snd
@@ -209,11 +224,12 @@ theorem shift_injective (c : ℤ) : Function.Injective (fun s : IntInterval => s
 
 /-! ### Right shortening and extension -/
 
-/-- Shorten `[b, e]` on the right to `[b, e - 1]` when `b < e`, deleting singletons (`none`). -/
+/-- Shorten $`[b, e]` on the right to $`[b, e - 1]` when $`b < e`, deleting singletons
+({name}`none`). -/
 def shorten (s : IntInterval) : Option IntInterval :=
   if h : s.fst < s.snd then some ⟨(s.fst, s.snd - 1), by omega⟩ else none
 
-/-- Right shortening returns `none` precisely on singleton intervals. -/
+/-- Right shortening returns {name}`none` precisely on singleton intervals. -/
 theorem shorten_eq_none_iff (s : IntInterval) : s.shorten = none ↔ s.fst = s.snd := by
   have := s.fst_le_snd
   unfold shorten
@@ -224,13 +240,13 @@ theorem shorten_eq_none_iff (s : IntInterval) : s.shorten = none ↔ s.fst = s.s
 theorem shorten_pure (a : ℤ) : IntInterval.shorten (NonemptyInterval.pure a) = none :=
   (shorten_eq_none_iff _).mpr rfl
 
-/-- Right shortening of a nonsingleton `[b, e]` (`b < e`) is `some [b, e - 1]`. -/
+/-- Right shortening of a nonsingleton $`[b, e]` ($`b < e`) is {forward_lean}`some [b, e - 1]`. -/
 theorem shorten_of_lt {s : IntInterval} (h : s.fst < s.snd) :
     s.shorten = some ⟨(s.fst, s.snd - 1), by omega⟩ := by
   unfold shorten
   simp [h]
 
-/-- Characterization of `s.shorten = some t` by endpoints. -/
+/-- Characterization of {lean}`s.shorten = some t` by endpoints. -/
 theorem shorten_eq_some_iff (s t : IntInterval) :
     s.shorten = some t ↔ s.fst < s.snd ∧ t.fst = s.fst ∧ t.snd = s.snd - 1 := by
   unfold shorten
@@ -244,14 +260,15 @@ theorem shorten_eq_some_iff (s t : IntInterval) :
       exact congrArg some (NonemptyInterval.ext (Prod.ext h1.symm h2.symm))
   · exact ⟨by rintro ⟨⟩, fun ⟨hlt, _⟩ => (h hlt).elim⟩
 
-/-- Membership in a shortened interval `t` (`s.shorten = some t`) is `s.fst ≤ a < s.snd`. -/
+/-- Membership in a shortened interval {lean}`t` ({lean}`s.shorten = some t`) is
+{lean}`s.fst ≤ a ∧ a < s.snd`. -/
 theorem mem_of_shorten_eq_some {s t : IntInterval} (h : s.shorten = some t) (a : ℤ) :
     a ∈ t ↔ s.fst ≤ a ∧ a < s.snd := by
   obtain ⟨_, h1, h2⟩ := (shorten_eq_some_iff s t).mp h
   rw [NonemptyInterval.mem_def, h1, h2]
   omega
 
-/-- A point belongs to a surviving shortening of `[b, e]` exactly when it lies in `[b, e)`.
+/-- A point belongs to a surviving shortening of $`[b, e]` exactly when it lies in $`[b, e)`.
 Both conditions are false for a singleton. -/
 @[simp]
 theorem exists_shorten_eq_some_and_mem_iff (s : IntInterval) (a : ℤ) :
@@ -262,7 +279,7 @@ theorem exists_shorten_eq_some_and_mem_iff (s : IntInterval) (a : ℤ) :
     simp [he]
   | some t => simp [mem_of_shorten_eq_some h]
 
-/-- Right shortening decreases interval length by `1`. -/
+/-- Right shortening decreases interval length by $`1`. -/
 theorem length_of_shorten_eq_some {s t : IntInterval} (h : s.shorten = some t) :
     t.length + 1 = s.length := by
   obtain ⟨_, h1, h2⟩ := (shorten_eq_some_iff s t).mp h
@@ -270,7 +287,7 @@ theorem length_of_shorten_eq_some {s t : IntInterval} (h : s.shorten = some t) :
   have := t.coe_length
   omega
 
-/-- Counting a deleted singleton as zero, right shortening always decreases length by `1`. -/
+/-- Counting a deleted singleton as zero, right shortening always decreases length by $`1`. -/
 @[simp, grind =]
 theorem getD_map_length_shorten_add_one (s : IntInterval) :
     (s.shorten.map length).getD 0 + 1 = s.length := by
@@ -290,26 +307,27 @@ theorem shorten_shift (s : IntInterval) (c : ℤ) :
     have h' : (s.shift c).fst = (s.shift c).snd := by simp [hEq]
     rw [(shorten_eq_none_iff _).mpr h', (shorten_eq_none_iff _).mpr hEq, Option.map_none]
 
-/-- Extend `[b, e]` on the right to `[b, e + 1]`; this is the unique preimage under `shorten`. -/
+/-- Extend $`[b, e]` on the right to $`[b, e + 1]`; this is the unique preimage under
+{name}`shorten`. -/
 def extendRight (t : IntInterval) : IntInterval :=
   ⟨(t.fst, t.snd + 1), by have := t.fst_le_snd; omega⟩
 
-/-- The left endpoint of `t.extendRight` is `t.fst`. -/
+/-- The left endpoint of {lean}`t.extendRight` is {lean}`t.fst`. -/
 @[simp, grind =]
 theorem fst_extendRight (t : IntInterval) : t.extendRight.fst = t.fst := (rfl)
 
-/-- The right endpoint of `t.extendRight` is `t.snd + 1`. -/
+/-- The right endpoint of {lean}`t.extendRight` is {lean}`t.snd + 1`. -/
 @[simp, grind =]
 theorem snd_extendRight (t : IntInterval) : t.extendRight.snd = t.snd + 1 := (rfl)
 
-/-- Shortening `t.extendRight` always returns `some t`. -/
+/-- Shortening {lean}`t.extendRight` always returns {lean}`some t`. -/
 @[simp]
 theorem shorten_extendRight (t : IntInterval) : t.extendRight.shorten = some t := by
   rw [shorten_eq_some_iff]
   have := t.fst_le_snd
   exact ⟨by simp; omega, by simp, by simp⟩
 
-/-- `s.shorten = some t` holds if and only if `s = t.extendRight`. -/
+/-- {lean}`s.shorten = some t` holds if and only if {lean}`s = t.extendRight`. -/
 theorem shorten_eq_some_iff_eq_extendRight (s t : IntInterval) :
     s.shorten = some t ↔ s = t.extendRight := by
   rw [shorten_eq_some_iff]
@@ -355,10 +373,10 @@ theorem le_of_shorten_eq_some {s t : IntInterval} (h : s.shorten = some t) : t �
 
 /-! ### Precedence of intervals -/
 
-/-- The interval `s = [s₁, s₂]` precedes `t = [t₁, t₂]` when `s₁ < t₁ ≤ s₂ + 1 ≤ t₂`: both
-endpoints of `s` lie strictly below those of `t`, and `t` begins no later than just after the
-end of `s`. These are exactly the pairs of interval blocks of a raising operator admitting a
-nonzero commuting lowering block from `t` to `s`. -/
+/-- The interval $`s = [s_1, s_2]` precedes $`t = [t_1, t_2]` when $`s_1 < t_1 \le s_2 + 1 \le t_2`:
+both endpoints of {lean}`s` lie strictly below those of {lean}`t`, and {lean}`t` begins no later
+than just after the end of {lean}`s`. These are exactly the pairs of interval blocks of a raising
+operator admitting a nonzero commuting lowering block from {lean}`t` to {lean}`s`. -/
 def Precedes (s t : IntInterval) : Prop :=
   s.fst < t.fst ∧ t.fst ≤ s.snd + 1 ∧ s.snd < t.snd
 
@@ -395,12 +413,13 @@ namespace Multisegment
 
 /-! ### Degree dimensions and total length -/
 
-/-- The degree-`a` dimension of a multisegment `m`: the number of interval occurrences
-containing `a`. -/
+/-- The degree-{lean}`a` dimension of a multisegment {lean}`m`: the number of interval occurrences
+containing {lean}`a`. -/
 def degreeDimension (m : Multisegment) (a : ℤ) : ℕ :=
   m.countP (a ∈ ·)
 
-/-- `degreeDimension` equals the cardinality of the submultiset of occurrences containing `a`. -/
+/-- {name}`degreeDimension` equals the cardinality of the submultiset of occurrences containing
+{lean}`a`. -/
 theorem degreeDimension_eq_card_filter (m : Multisegment) (a : ℤ) :
     degreeDimension m a = (m.filter (a ∈ ·)).card :=
   Multiset.countP_eq_card_filter (a ∈ ·) m
@@ -424,17 +443,20 @@ theorem degreeDimension_add (m₁ m₂ : Multisegment) (a : ℤ) :
     degreeDimension (m₁ + m₂) a = degreeDimension m₁ a + degreeDimension m₂ a :=
   Multiset.countP_add (a ∈ ·) m₁ m₂
 
-/-- `degreeDimension m a` is positive if and only if some occurrence of `m` contains `a`. -/
+/-- {lean}`degreeDimension m a` is positive if and only if some occurrence of {lean}`m` contains
+{lean}`a`. -/
 theorem degreeDimension_pos_iff (m : Multisegment) (a : ℤ) :
     0 < degreeDimension m a ↔ ∃ s ∈ m, a ∈ s :=
   Multiset.countP_pos
 
-/-- `degreeDimension m a` vanishes if and only if no occurrence of `m` contains `a`. -/
+/-- {lean}`degreeDimension m a` vanishes if and only if no occurrence of {lean}`m` contains
+{lean}`a`. -/
 theorem degreeDimension_eq_zero_iff (m : Multisegment) (a : ℤ) :
     degreeDimension m a = 0 ↔ ∀ s ∈ m, a ∉ s :=
   Multiset.countP_eq_zero
 
-/-- `degreeDimension m a` is the multiplicity-weighted sum over distinct intervals containing `a`.
+/-- {lean}`degreeDimension m a` is the multiplicity-weighted sum over distinct intervals containing
+{lean}`a`.
 -/
 theorem degreeDimension_eq_sum_count (m : Multisegment) (a : ℤ) :
     degreeDimension m a = ∑ s ∈ m.toFinset with a ∈ s, m.count s := by
@@ -445,16 +467,17 @@ theorem degreeDimension_eq_sum_count (m : Multisegment) (a : ℤ) :
   refine Finset.sum_congr rfl fun s hs => ?_
   exact Multiset.count_filter_of_pos (Finset.mem_filter.mp hs).2
 
-/-- The finite set of integer degrees lying in at least one interval of `m`. -/
+/-- The finite set of integer degrees lying in at least one interval of {lean}`m`. -/
 def supportDegrees (m : Multisegment) : Finset ℤ :=
   m.toFinset.biUnion fun s => Finset.Icc s.fst s.snd
 
-/-- Membership in `supportDegrees m` is equivalent to lying in some occurrence of `m`. -/
+/-- Membership in {lean}`supportDegrees m` is equivalent to lying in some occurrence of {lean}`m`.
+-/
 theorem mem_supportDegrees_iff {m : Multisegment} {a : ℤ} :
     a ∈ supportDegrees m ↔ ∃ s ∈ m, a ∈ s := by
   simp [supportDegrees, NonemptyInterval.mem_def]
 
-/-- Membership in `supportDegrees m` is equivalent to positive degree dimension. -/
+/-- Membership in {lean}`supportDegrees m` is equivalent to positive degree dimension. -/
 theorem mem_supportDegrees_iff_degreeDimension_pos {m : Multisegment} {a : ℤ} :
     a ∈ supportDegrees m ↔ 0 < degreeDimension m a :=
   mem_supportDegrees_iff.trans (degreeDimension_pos_iff m a).symm
@@ -469,7 +492,7 @@ theorem supportDegrees_add (m₁ m₂ : Multisegment) :
   ext a
   simp [mem_supportDegrees_iff, or_and_right, exists_or]
 
-/-- The total length of `m`: the sum of positive lengths of all interval occurrences. -/
+/-- The total length of {lean}`m`: the sum of positive lengths of all interval occurrences. -/
 def totalLength (m : Multisegment) : ℕ :=
   (m.map IntInterval.length).sum
 
@@ -492,7 +515,7 @@ theorem totalLength_add (m₁ m₂ : Multisegment) :
   simp [totalLength]
 
 /-- Total length is at least the number of interval occurrences, since every interval has
-length at least `1`. -/
+length at least $`1`. -/
 theorem card_le_totalLength (m : Multisegment) : m.card ≤ totalLength m := by
   induction m using Multiset.induction_on with
   | empty => simp
@@ -508,8 +531,8 @@ theorem totalLength_eq_zero_iff (m : Multisegment) : totalLength m = 0 ↔ m = 0
   have := card_le_totalLength m
   omega
 
-/-- Summing `degreeDimension m a` over any finite set of integers covering all intervals of `m`
-recovers `totalLength m`. -/
+/-- Summing {forward_lean}`degreeDimension m a` over any finite set of integers covering all
+intervals of {lean}`m` recovers {lean}`totalLength m`. -/
 theorem sum_degreeDimension_eq_totalLength (m : Multisegment) {F : Finset ℤ}
     (hF : ∀ s ∈ m, ∀ a ∈ s, a ∈ F) :
     ∑ a ∈ F, degreeDimension m a = totalLength m := by
@@ -530,18 +553,19 @@ theorem sum_degreeDimension_eq_totalLength (m : Multisegment) {F : Finset ℤ}
     simp only [Finset.mem_filter, Finset.mem_Icc, NonemptyInterval.mem_def, and_iff_right_iff_imp]
     exact fun ha => hFs (Finset.mem_Icc.mpr ha)
 
-/-- Summing `degreeDimension m a` over `supportDegrees m` equals `totalLength m`. -/
+/-- Summing {forward_lean}`degreeDimension m a` over {lean}`supportDegrees m` equals
+{lean}`totalLength m`. -/
 theorem sum_supportDegrees_degreeDimension (m : Multisegment) :
     ∑ a ∈ supportDegrees m, degreeDimension m a = totalLength m :=
   sum_degreeDimension_eq_totalLength m fun s hs _ ha => mem_supportDegrees_iff.mpr ⟨s, hs, ha⟩
 
 /-! ### Right truncation -/
 
-/-- Shorten every occurrence of `m` on the right and delete every singleton occurrence. -/
+/-- Shorten every occurrence of {lean}`m` on the right and delete every singleton occurrence. -/
 def rightTruncate (m : Multisegment) : Multisegment :=
   m.filterMap IntInterval.shorten
 
-/-- `rightTruncate` expressed via `Multiset.bind`. -/
+/-- {name}`rightTruncate` expressed via {name}`Multiset.bind`. -/
 theorem rightTruncate_eq_bind (m : Multisegment) :
     rightTruncate m = m.bind fun s => match s.shorten with
       | none => 0
@@ -585,12 +609,14 @@ theorem rightTruncate_mono {m₁ m₂ : Multisegment} (h : m₁ ≤ m₂) :
     rightTruncate m₁ ≤ rightTruncate m₂ :=
   Multiset.filterMap_le_filterMap _ h
 
-/-- Membership in `rightTruncate m` is existence of a preimage under `IntInterval.shorten`. -/
+/-- Membership in {lean}`rightTruncate m` is existence of a preimage under
+{name}`IntInterval.shorten`. -/
 theorem mem_rightTruncate_iff {m : Multisegment} {t : IntInterval} :
     t ∈ rightTruncate m ↔ ∃ s ∈ m, s.shorten = some t :=
   Multiset.mem_filterMap IntInterval.shorten m
 
-/-- Membership in `rightTruncate m` is equivalent to membership of `t.extendRight` in `m`. -/
+/-- Membership in {lean}`rightTruncate m` is equivalent to membership of {lean}`t.extendRight` in
+{lean}`m`. -/
 theorem mem_rightTruncate_iff_extendRight_mem {m : Multisegment} {t : IntInterval} :
     t ∈ rightTruncate m ↔ t.extendRight ∈ m := by
   rw [mem_rightTruncate_iff]
@@ -598,7 +624,8 @@ theorem mem_rightTruncate_iff_extendRight_mem {m : Multisegment} {t : IntInterva
       rwa [← (IntInterval.shorten_eq_some_iff_eq_extendRight s t).mp h],
     fun ht => ⟨t.extendRight, ht, IntInterval.shorten_extendRight t⟩⟩
 
-/-- The multiplicity of `t` in `rightTruncate m` is the multiplicity of `t.extendRight` in `m`. -/
+/-- The multiplicity of {lean}`t` in {lean}`rightTruncate m` is the multiplicity of
+{lean}`t.extendRight` in {lean}`m`. -/
 theorem count_rightTruncate (m : Multisegment) (t : IntInterval) :
     (rightTruncate m).count t = m.count t.extendRight := by
   induction m using Multiset.induction_on with
@@ -625,7 +652,7 @@ theorem card_rightTruncate_le (m : Multisegment) : (rightTruncate m).card ≤ m.
     rw [rightTruncate_cons, Multiset.card_cons]
     cases s.shorten <;> simp <;> omega
 
-/-- Right truncation decreases `totalLength m` by precisely `m.card`. -/
+/-- Right truncation decreases {lean}`totalLength m` by precisely {lean}`m.card`. -/
 theorem totalLength_rightTruncate_add_card (m : Multisegment) :
     totalLength (rightTruncate m) + m.card = totalLength m := by
   induction m using Multiset.induction_on with
@@ -637,7 +664,7 @@ theorem totalLength_rightTruncate_add_card (m : Multisegment) :
     cases t <;> simp only [Option.map_none, Option.map_some, Option.getD_none,
       Option.getD_some, totalLength_cons] at hs ⊢ <;> omega
 
-/-- Right truncation strictly decreases `totalLength` for every nonempty multisegment. -/
+/-- Right truncation strictly decreases {name}`totalLength` for every nonempty multisegment. -/
 theorem totalLength_rightTruncate_lt {m : Multisegment} (hm : m ≠ 0) :
     totalLength (rightTruncate m) < totalLength m := by
   have := totalLength_rightTruncate_add_card m
@@ -646,7 +673,7 @@ theorem totalLength_rightTruncate_lt {m : Multisegment} (hm : m ≠ 0) :
 
 /-! ### Translation -/
 
-/-- Translate every interval occurrence of `m` by an integer `c`. -/
+/-- Translate every interval occurrence of {lean}`m` by an integer {lean}`c`. -/
 def shift (m : Multisegment) (c : ℤ) : Multisegment :=
   m.map (·.shift c)
 
@@ -680,13 +707,13 @@ theorem shift_shift (m : Multisegment) (c d : ℤ) : shift (shift m c) d = shift
 theorem card_shift (m : Multisegment) (c : ℤ) : (shift m c).card = m.card :=
   Multiset.card_map _ _
 
-/-- Membership in `shift m c` at a shifted interval. -/
+/-- Membership in {lean}`shift m c` at a shifted interval. -/
 @[simp]
 theorem shift_mem_shift_iff {m : Multisegment} {s : IntInterval} {c : ℤ} :
     s.shift c ∈ shift m c ↔ s ∈ m := by
   simp [shift, (IntInterval.shift_injective c).eq_iff]
 
-/-- Membership in `shift m c`. -/
+/-- Membership in {lean}`shift m c`. -/
 theorem mem_shift_iff {m : Multisegment} {s : IntInterval} {c : ℤ} :
     s ∈ shift m c ↔ s.shift (-c) ∈ m := by
   simpa using shift_mem_shift_iff (m := m) (s := s.shift (-c)) (c := c)
@@ -697,7 +724,8 @@ theorem count_shift_shift (m : Multisegment) (s : IntInterval) (c : ℤ) :
     (shift m c).count (s.shift c) = m.count s :=
   Multiset.count_map_eq_count' _ m (IntInterval.shift_injective c) s
 
-/-- The multiplicity of `s` in `shift m c` equals the multiplicity of `s.shift (-c)` in `m`. -/
+/-- The multiplicity of {lean}`s` in {lean}`shift m c` equals the multiplicity of
+{lean}`s.shift (-c)` in {lean}`m`. -/
 theorem count_shift (m : Multisegment) (s : IntInterval) (c : ℤ) :
     (shift m c).count s = m.count (s.shift (-c)) := by
   simpa using count_shift_shift m (s.shift (-c)) c
@@ -714,7 +742,8 @@ theorem degreeDimension_shift_add (m : Multisegment) (a c : ℤ) :
     degreeDimension (shift m c) (a + c) = degreeDimension m a := by
   simp [degreeDimension_eq_card_filter, shift, Multiset.filter_map]
 
-/-- The degree-`a` dimension of `shift m c` equals the degree-`(a - c)` dimension of `m`. -/
+/-- The degree-{lean}`a` dimension of {lean}`shift m c` equals the degree-$`(a - c)` dimension of
+{lean}`m`. -/
 theorem degreeDimension_shift (m : Multisegment) (a c : ℤ) :
     degreeDimension (shift m c) a = degreeDimension m (a - c) := by
   simpa using degreeDimension_shift_add m (a - c) c
@@ -729,18 +758,19 @@ theorem rightTruncate_shift (m : Multisegment) (c : ℤ) :
 
 /-! ### Occurrence indexing -/
 
-/-- A fixed occurrence-sensitive indexing of the intervals of `m` by `Fin m.card`, obtained from
-`Multiset.toList`. Distinct indices may carry equal intervals. -/
+/-- A fixed occurrence-sensitive indexing of the intervals of {lean}`m` by {lean}`Fin m.card`,
+obtained from {name}`Multiset.toList`. Distinct indices may carry equal intervals. -/
 noncomputable def occurrenceInterval (m : Multisegment) (i : Fin m.card) : IntInterval :=
   m.toList[i.val]'(by simp)
 
-/-- Every occurrence label indexes an interval occurring in `m`. -/
+/-- Every occurrence label indexes an interval occurring in {lean}`m`. -/
 theorem occurrenceInterval_mem (m : Multisegment) (i : Fin m.card) :
     occurrenceInterval m i ∈ m := by
   rw [← Multiset.mem_toList]
   exact List.getElem_mem _
 
-/-- Mapping `occurrenceInterval m` over all indices `Fin m.card` recovers the multiset `m`. -/
+/-- Mapping {lean}`occurrenceInterval m` over all indices {lean}`Fin m.card` recovers the multiset
+{lean}`m`. -/
 theorem map_univ_occurrenceInterval (m : Multisegment) :
     (Finset.univ : Finset (Fin m.card)).val.map (occurrenceInterval m) = m := by
   rw [Fin.univ_val_map]
@@ -764,13 +794,13 @@ theorem card_filter_occurrenceInterval_perm (m : Multisegment) (σ : Equiv.Perm 
   rw [Multiset.count, Multiset.countP_map, Finset.card_def, Finset.filter_val]
   exact congrArg Multiset.card (Multiset.filter_congr fun _ _ => eq_comm)
 
-/-- The number of occurrence labels carrying `s` equals the multiplicity `m.count s`. -/
+/-- The number of occurrence labels carrying {lean}`s` equals the multiplicity {lean}`m.count s`. -/
 theorem card_filter_occurrenceInterval_eq (m : Multisegment) (s : IntInterval) :
     (Finset.univ.filter fun i : Fin m.card => occurrenceInterval m i = s).card = m.count s :=
   card_filter_occurrenceInterval_perm m 1 s
 
-/-- The labels carrying an interval of a finite set `B` are as many as the occurrences of the
-intervals of `B`, counted with multiplicity. -/
+/-- The labels carrying an interval of a finite set {lean}`B` are as many as the occurrences of the
+intervals of {lean}`B`, counted with multiplicity. -/
 theorem card_filter_occurrenceInterval_mem (m : Multisegment) (B : Finset IntInterval) :
     (Finset.univ.filter fun i : Fin m.card => occurrenceInterval m i ∈ B).card =
       ∑ s ∈ B, m.count s := by
@@ -783,14 +813,15 @@ theorem card_filter_occurrenceInterval_mem (m : Multisegment) (B : Finset IntInt
   exact congrArg Finset.card
     (Finset.filter_congr fun i _ => ⟨And.right, fun h => ⟨h ▸ hs, h⟩⟩)
 
-/-- Summing interval lengths over all occurrence labels equals `totalLength m`. -/
+/-- Summing interval lengths over all occurrence labels equals {lean}`totalLength m`. -/
 theorem sum_length_occurrenceInterval (m : Multisegment) :
     ∑ i : Fin m.card, (occurrenceInterval m i).length = totalLength m := by
   conv_rhs =>
     rw [totalLength, ← map_univ_occurrenceInterval m, Multiset.map_map, Finset.sum_map_val]
   exact Finset.sum_congr rfl fun _ _ => rfl
 
-/-- Counting occurrence labels whose interval contains `a` gives `degreeDimension m a`. -/
+/-- Counting occurrence labels whose interval contains {lean}`a` gives {lean}`degreeDimension m a`.
+-/
 theorem card_filter_mem_occurrenceInterval (m : Multisegment) (a : ℤ) :
     (Finset.univ.filter fun i : Fin m.card => a ∈ occurrenceInterval m i).card =
       degreeDimension m a := by
@@ -800,24 +831,25 @@ theorem card_filter_mem_occurrenceInterval (m : Multisegment) (a : ℤ) :
   rw [Finset.card_def, Finset.filter_val]
   exact congrArg Multiset.card (Multiset.filter_congr fun _ _ => Iff.rfl)
 
-/-- The occurrence–degree labels of `m`: an occurrence label `i` together with a degree in the
-interval `m.occurrenceInterval i`. They index the standard basis of the standard graded space
-of `m`. -/
+/-- The occurrence–degree labels of {lean}`m`: an occurrence label $`i` together with a degree in
+the interval {lean}`m.occurrenceInterval` applied to $`i`. They index the standard basis of the
+standard graded space of {lean}`m`. -/
 abbrev StandardIndex (m : Multisegment) : Type :=
   Σ i : Fin m.card, Set.Icc (occurrenceInterval m i).fst (occurrenceInterval m i).snd
 
-/-- The occurrence–degree label `(i, a)` of a degree `a` in the `i`-th occurrence of `m`. -/
+/-- The occurrence–degree label $`(i, a)` of a degree {lean}`a` in the {lean}`i`-th occurrence of
+{lean}`m`. -/
 def StandardIndex.mk {m : Multisegment} (i : Fin m.card) (a : ℤ)
     (h : a ∈ occurrenceInterval m i) : StandardIndex m :=
   ⟨i, a, Set.mem_Icc.2 (NonemptyInterval.mem_def.1 h)⟩
 
-/-- The occurrence of the label `(i, a)` is `i`. -/
+/-- The occurrence of the label $`(i, a)` is {lean}`i`. -/
 @[simp]
 theorem StandardIndex.fst_mk {m : Multisegment} (i : Fin m.card) (a : ℤ)
     (h : a ∈ occurrenceInterval m i) : (StandardIndex.mk i a h).1 = i :=
   (rfl)
 
-/-- The degree of the label `(i, a)` is `a`. -/
+/-- The degree of the label $`(i, a)` is {lean}`a`. -/
 @[simp]
 theorem StandardIndex.coe_snd_mk {m : Multisegment} (i : Fin m.card) (a : ℤ)
     (h : a ∈ occurrenceInterval m i) : ((StandardIndex.mk i a h).2 : ℤ) = a :=
@@ -834,8 +866,8 @@ theorem StandardIndex.mk_fst_snd {m : Multisegment} (x : StandardIndex m) :
     StandardIndex.mk x.1 x.2 x.mem_occurrenceInterval = x :=
   (rfl)
 
-/-- The number of occurrence–degree labels is the total length of `m`. It takes precedence over
-`Fintype.card_sigma`, which would expand the count into a sum over occurrences. -/
+/-- The number of occurrence–degree labels is the total length of {lean}`m`. It takes precedence
+over {name}`Fintype.card_sigma`, which would expand the count into a sum over occurrences. -/
 @[simp high]
 theorem card_standardIndex (m : Multisegment) :
     Fintype.card (StandardIndex m) = totalLength m := by

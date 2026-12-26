@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 public import TauCeti.Data.Fin.Basic
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.KoszulComplex
 
+set_option doc.verso true
+
 /-!
 # The signless preprojective Koszul complex of a cycle
 
@@ -39,7 +41,7 @@ private theorem forall_signlessPreprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_c
     (fun w => cycleGraph_adj_add_one hm w)
     (fun w => add_one_add_one_ne_self hm w) v hy
 
-/-- **Exactness at the left end of the signless preprojective Koszul complex of a cycle.** For a
+/-- *Exactness at the left end of the signless preprojective Koszul complex of a cycle.* For a
 cycle graph with at least three vertices, an element of the vertex corner annihilated by every
 incoming reverse arrow is zero. -/
 theorem forall_signlessPreprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_cycleGraph

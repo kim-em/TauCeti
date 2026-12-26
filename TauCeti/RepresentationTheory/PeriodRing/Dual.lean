@@ -8,26 +8,34 @@ module
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for Fontaine's period invariants and admissible representations
 
-For a representation `ρ` of a group `G` on an `F`-vector space `V` and a regular period ring `B`
-with field of invariants `E` (`TauCeti.IsRegularPeriodRing`), the scalar-extended evaluation
-pairing `TauCeti.Module.Dual.baseChangeEvaluation` is `G`-equivariant
-(`Representation.baseChangeEvaluation_periodAction`) and induces an `E`-linear map
-`Representation.periodInvariantsDual : D_B(V*) →ₗ[E] Module.Dual E (D_B(V))`. For
-finite-dimensional `B`-admissible `ρ`, `periodInvariantsDual` is bijective
-(`periodInvariantsDual_bijective`) and `ρ.dual` is `B`-admissible
-(`periodComparison_bijective_dual`).
+For a representation $`\rho` of a group $`G` on an $`F`-vector space $`V` and a regular period ring
+$`B` with field of invariants $`E` ({name}`TauCeti.IsRegularPeriodRing`), the scalar-extended
+evaluation pairing {name}`TauCeti.Module.Dual.baseChangeEvaluation` is $`G`-equivariant
+({forward}`Representation.baseChangeEvaluation_periodAction`) and induces an $`E`-linear map
+{forward}`Representation.periodInvariantsDual` from $`D_B(V^*)` to the $`E`-dual of $`D_B(V)`.
+For finite-dimensional $`B`-admissible $`\rho`,
+{forward (full := Representation.periodInvariantsDual)}`periodInvariantsDual` is bijective
+({forward (full := Representation.periodInvariantsDual_bijective)}`periodInvariantsDual_bijective`)
+and the dual representation of $`\rho` is $`B`-admissible
+({forward (full := Representation.periodComparison_bijective_dual)}`periodComparison_bijective_dual`).
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Section 5.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, Chapter 2.
-* Adapted from `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/PadicHodge/Crystalline/Regularity.lean`.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Section 5.
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, Chapter 2.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -40,7 +48,8 @@ namespace Representation
 variable {F G B V : Type*} [Field F] [CommRing B] [Algebra F B] [AddCommGroup V] [Module F V]
   [Group G] [MulSemiringAction G B] [SMulCommClass G F B]
 
-/-- The scalar-extended evaluation pairing is `G`-equivariant for `ρ.dual` and `ρ`. -/
+/-- The scalar-extended evaluation pairing is {lean}`G`-equivariant for {lean}`ρ.dual` and
+{lean}`ρ`. -/
 theorem baseChangeEvaluation_periodAction (ρ : Representation F G V) (g : G)
     (x : B ⊗[F] Module.Dual F V) (y : B ⊗[F] V) :
     TauCeti.Module.Dual.baseChangeEvaluation (R := F) (A := B) (M := V)
@@ -53,8 +62,8 @@ theorem baseChangeEvaluation_periodAction (ρ : Representation F G V) (g : G)
     | add _ _ h₁ h₂ => simp only [map_add, h₁, h₂, smul_add]
   | add _ _ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, smul_add]
 
-/-- Evaluating `ρ.dual.periodAction B g x` on `z` agrees with `g`-shifting the evaluation of `x`
-on `ρ.periodAction B g⁻¹ z`. -/
+/-- Evaluating {lean}`ρ.dual.periodAction B g x` on {lean}`z` agrees with {lean}`g`-shifting the
+evaluation of {lean}`x` on {lean}`ρ.periodAction B g⁻¹ z`. -/
 theorem baseChangeEvaluation_periodAction_apply (ρ : Representation F G V) (g : G)
     (x : B ⊗[F] Module.Dual F V) (z : B ⊗[F] V) :
     TauCeti.Module.Dual.baseChangeEvaluation (R := F) (A := B) (M := V)
@@ -68,9 +77,9 @@ section Invariants
 
 variable {E : Type*} [CommSemiring E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- An element of `B ⊗[F] Module.Dual F V` is `G`-invariant for `ρ.dual` if and only if its
-associated `B`-linear functional `baseChangeEvaluation x` is `G`-equivariant for
-`ρ.periodAction B`. -/
+/-- An element of {lean}`B ⊗[F] Module.Dual F V` is {lean}`G`-invariant for {lean}`ρ.dual` if and
+only if its associated {lean}`B`-linear functional $`\operatorname{baseChangeEvaluation}(x)` is
+{lean}`G`-equivariant for {lean}`ρ.periodAction B`. -/
 theorem mem_periodInvariants_dual_iff (ρ : Representation F G V) (x : B ⊗[F] Module.Dual F V) :
     x ∈ ρ.dual.periodInvariants B E ↔
       ∀ (g : G) (z : B ⊗[F] V),
@@ -90,7 +99,8 @@ end Invariants
 
 variable {E : Type*} [Field E] [Algebra E B] [SMulCommClass F E B] [SMulCommClass G E B]
 
-/-- The canonical `E`-linear map `D_B(V*) →ₗ[E] Module.Dual E (D_B(V))`. -/
+/-- The canonical {lean}`E`-linear map from $`D_B(V^*)` to the $`E`-dual {name}`Module.Dual` of
+$`D_B(V)`. -/
 noncomputable def periodInvariantsDual (ρ : Representation F G V)
     (h : TauCeti.IsRegularPeriodRing F E G B) :
     ρ.dual.periodInvariants B E →ₗ[E] Module.Dual E (ρ.periodInvariants B E) :=
@@ -105,8 +115,8 @@ noncomputable def periodInvariantsDual (ρ : Representation F G V)
       rw [← baseChangeEvaluation_periodAction ρ g x.val y.val,
         ρ.dual.mem_periodInvariants_iff.mp x.prop g, ρ.mem_periodInvariants_iff.mp y.prop g]
 
-/-- The image of `periodInvariantsDual h x y` in `B` is the scalar-extended evaluation pairing of
-`x` and `y`. -/
+/-- The image of {lean}`ρ.periodInvariantsDual h x y` in {lean}`B` is the scalar-extended evaluation
+pairing of {lean}`x` and {lean}`y`. -/
 @[simp]
 theorem algebraMap_periodInvariantsDual (ρ : Representation F G V)
     (h : TauCeti.IsRegularPeriodRing F E G B)
@@ -119,7 +129,8 @@ theorem algebraMap_periodInvariantsDual (ρ : Representation F G V)
     (Algebra.linearMap E B) (algebraMap E B).injective
     (TauCeti.Module.Dual.baseChangeEvaluation (R := F) (A := B) (M := V)) _ x y
 
-/-- For finite-dimensional `B`-admissible `ρ`, `periodInvariantsDual` is bijective. -/
+/-- For finite-dimensional {lean}`B`-admissible {lean}`ρ`, {name}`periodInvariantsDual` is
+bijective. -/
 theorem periodInvariantsDual_bijective [FiniteDimensional F V] (ρ : Representation F G V)
     (h : TauCeti.IsRegularPeriodRing F E G B) (hbij : Function.Bijective (ρ.periodComparison B E)) :
     Function.Bijective (ρ.periodInvariantsDual h) := by
@@ -157,7 +168,7 @@ theorem periodInvariantsDual_bijective [FiniteDimensional F V] (ρ : Representat
         rw [algebraMap_periodInvariantsDual, ← TauCeti.Module.Dual.baseChangeEvaluationEquiv_apply,
           D.apply_symm_apply, hφ_inv])⟩
 
-/-- The dual of a finite-dimensional `B`-admissible representation is `B`-admissible. -/
+/-- The dual of a finite-dimensional {lean}`B`-admissible representation is {lean}`B`-admissible. -/
 theorem periodComparison_bijective_dual [FiniteDimensional F V] (ρ : Representation F G V)
     (h : TauCeti.IsRegularPeriodRing F E G B) (hbij : Function.Bijective (ρ.periodComparison B E)) :
     Function.Bijective (ρ.dual.periodComparison B E) := by

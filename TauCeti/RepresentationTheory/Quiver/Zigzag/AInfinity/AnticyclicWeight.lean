@@ -8,41 +8,45 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.CyclicQuotient
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.WordPairing
 import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.AnticyclicWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anticyclic word weights on Dynkin graphs
 
-Let `G` be a finite simple graph. The word pairings of `TauCeti.zigzagWordPairing` detect
-Hochschild classes of the zigzag algebra of `G` through weights `a` on the words of `n + 2` darts
+Let $`G` be a finite simple graph. The word pairings of {name}`TauCeti.zigzagWordPairing` detect
+Hochschild classes of the zigzag algebra of $`G` through weights $`a` on the words of $`n + 2` darts
 which are anticyclic and satisfy the signless relation. On a bipartite graph whose signless
-preprojective algebra `Π⁺(G)` is spanned by commutators in degree `n + 2`, such weights vanish on
-every closed walk of length `n + 2`
-(`SimpleGraph.IsBipartite.eq_zero_of_le_commutatorSubmodule_of_anticyclic`).
+preprojective algebra $`\Pi^+(G)` is spanned by commutators in degree $`n + 2`, such weights vanish
+on every closed walk of length $`n + 2`
+({name}`SimpleGraph.IsBipartite.eq_zero_of_le_commutatorSubmodule_of_anticyclic`).
 
-For a graph isomorphic to the diagram `diagramGraph t.cartanMatrix` of a Dynkin type `t` whose bad
-primes are invertible in `k`, every element of `Π⁺(G)` of positive degree is a sum of commutators
-(`TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso`). Dynkin diagrams are trees,
-hence bipartite, so every anticyclic weight satisfying the signless relation vanishes on the
+For a graph isomorphic to the diagram $`\operatorname{diagramGraph}(\operatorname{cartanMatrix}(t))`
+of a Dynkin type $`t` whose bad primes are invertible in $`k`, every element of $`\Pi^+(G)` of
+positive degree is a sum of commutators
+({name}`TauCeti.signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso`). Dynkin diagrams are
+trees, hence bipartite, so every anticyclic weight satisfying the signless relation vanishes on the
 closed walks, and every word pairing of this kind vanishes on the higher operations of the loop
-deformations `TauCeti.zigzagLoopAInfinityAlgebra`. Thus these pairings cannot detect a nonzero
-Hochschild class of a loop operation in good characteristic, in contrast with the non-Dynkin
-trees of `TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Tree`.
+deformations {name}`TauCeti.zigzagLoopAInfinityAlgebra`. Thus these pairings cannot detect a nonzero
+Hochschild class of a loop operation in good characteristic, in contrast with the non-Dynkin trees
+of {module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.Tree`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_iso_diagramGraph_of_anticyclic`: on a graph isomorphic to a Dynkin diagram
-  whose bad primes are units, an anticyclic weight satisfying the signless relation vanishes on
-  every closed walk of length `n + 2`.
-* `TauCeti.zigzagWordPairing_obstruction_eq_zero_of_iso`: on such a graph, the word pairings of
-  anticyclic weights satisfying the signless relation vanish on the higher operations of all loop
-  deformations.
+* {forward}`TauCeti.eq_zero_of_iso_diagramGraph_of_anticyclic`: on a graph isomorphic to a Dynkin
+  diagram whose bad primes are units, an anticyclic weight satisfying the signless relation vanishes
+  on every closed walk of length $`n + 2`.
+* {forward}`TauCeti.zigzagWordPairing_obstruction_eq_zero_of_iso`: on such a graph, the word
+  pairings of anticyclic weights satisfying the signless relation vanish on the higher operations of
+  all loop deformations.
 
 ## References
 
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, Sections 3 and 4, for the comparison of zigzag Hochschild
   cohomology with the cyclic quotient of the preprojective algebra.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 4, for the
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 4, for the
   signless relation of the quadratic dual of the zigzag algebra.
 -/
 
@@ -53,11 +57,11 @@ namespace TauCeti
 variable {k : Type*} [CommRing k] {V : Type*} [Finite V] {G : SimpleGraph V} [Fintype G.Dart]
   [DecidableEq V]
 
-/-- **Anticyclic weights vanish on the closed walks of a Dynkin graph in good characteristic.** Let
-`G` be isomorphic to the diagram of a Dynkin type `t` whose bad primes are all units in `k`. Then
-every weight `a` on the words of `n + 2` darts which is anticyclic, `a (u, e) = -a (e, u)`, and
-satisfies the signless relation in the first two positions vanishes on every closed walk of length
-`n + 2`. -/
+/-- *Anticyclic weights vanish on the closed walks of a Dynkin graph in good characteristic.* Let
+{lean}`G` be isomorphic to the diagram of a Dynkin type {lean}`t` whose bad primes are all units in
+{lean}`k`. Then every weight {lean}`a` on the words of $`n + 2` darts which is anticyclic,
+$`a(u, e) = -a(e, u)`, and satisfies the signless relation in the first two positions vanishes on
+every closed walk of length $`n + 2`. -/
 theorem eq_zero_of_iso_diagramGraph_of_anticyclic {t : DynkinType}
     (hbad : ∀ p, IsBadPrime t p → IsUnit (p : k)) (e : G ≃g diagramGraph t.cartanMatrix)
     {n : ℕ} {a : (Fin (n + 2) → G.Dart) → k}
@@ -71,12 +75,13 @@ theorem eq_zero_of_iso_diagramGraph_of_anticyclic {t : DynkinType}
     (SimpleGraph.Colorable.of_hom e.toHom t.isBipartite_diagramGraph_cartanMatrix)
     (signlessPreprojectiveGrade_le_commutatorSubmodule_of_iso k e hbad (by omega)) hrot hrel hw
 
-/-- **Word pairings of anticyclic weights vanish on the loop operations of a Dynkin graph in good
-characteristic.** Let `G` be isomorphic to the diagram of a Dynkin type `t` whose bad primes are
-all units in `k`, and let `a` be a weight on the words of `n + 2` darts, `n ≥ 1`, which is
-anticyclic and satisfies the signless relation in the first two positions. Then the word pairing
-`Λ_a` vanishes on the operation of arity `n + 2` of every loop deformation of the strict zigzag
-algebra of `G`. So no such pairing shows that this operation is not a Hochschild coboundary. -/
+/-- *Word pairings of anticyclic weights vanish on the loop operations of a Dynkin graph in good
+characteristic.* Let {lean}`G` be isomorphic to the diagram of a Dynkin type {lean}`t` whose bad
+primes are all units in {lean}`k`, and let {lean}`a` be a weight on the words of $`n + 2` darts,
+$`n \ge 1`, which is anticyclic and satisfies the signless relation in the first two positions. Then
+the word pairing $`\Lambda_a` vanishes on the operation of arity $`n + 2` of every loop deformation
+of the strict zigzag algebra of {lean}`G`. So no such pairing shows that this operation is not a
+Hochschild coboundary. -/
 theorem zigzagWordPairing_obstruction_eq_zero_of_iso {hns : ∀ i : V, ∃ j, G.Adj i j}
     {t : DynkinType} (hbad : ∀ p, IsBadPrime t p → IsUnit (p : k))
     (e : G ≃g diagramGraph t.cartanMatrix) {n : ℕ} (hn : 1 ≤ n)

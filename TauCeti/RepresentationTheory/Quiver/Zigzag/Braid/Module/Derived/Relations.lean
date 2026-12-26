@@ -7,20 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Module.Derived.Basic
 
+set_option doc.verso true
+
 /-!
 # The commuting and braid isomorphisms on the derived category
 
 The positive derived vertex tensor functors on the ordinary derived category of internally
 graded zigzag modules commute naturally at distinct nonadjacent vertices. At adjacent vertices,
-the words with vertex sequences `i,j,i` and `j,i,j` are naturally isomorphic.
+the words with vertex sequences $`i,j,i` and $`j,i,j` are naturally isomorphic.
 
-Comparisons with the standard localization `DerivedCategory.Qh` identify derived tensor words
+Comparisons with the standard localization {name}`DerivedCategory.Qh` identify derived tensor words
 of length two and three with the corresponding homotopy words after localization. On the image
 of a homotopy object, each descended commuting or braid component is the image of the original
 homotopy component, conjugated by these word-comparison isomorphisms.
 
 These statements use a commutative coefficient ring, a finite simple graph and the supplied
-`HasDerivedCategory` interface. The internal grading of the modules and the external
+{name}`HasDerivedCategory` interface. The internal grading of the modules and the external
 cohomological degree of their cochain complexes remain independent.
 -/
 
@@ -54,7 +56,8 @@ private def vertexQhSquare (i : V) :
   CatCommSq.mk (Localization.Lifting.iso _ (HomotopyCategory.quasiIso
     (GradedModuleCat.{max u w} (Γ).piece) c) _ _)
 
-/-- The two-vertex derived tensor word agrees with its homotopy word through `Qh`. -/
+/-- The two-vertex derived tensor word agrees with its homotopy word through
+{name (full := DerivedCategory.Qh)}`Qh`. -/
 def zigzagBraidDerivedFunctorCompQhIso (i j : V) :
     _root_.DerivedCategory.Qh.{z} (C := GradedModuleCat.{max u w} (Γ).piece) ⋙
         (zigzagBraidDerivedFunctor k G i ⋙ zigzagBraidDerivedFunctor k G j) ≅
@@ -63,7 +66,8 @@ def zigzagBraidDerivedFunctorCompQhIso (i j : V) :
   letI := CatCommSq.vComp' (vertexQhSquare k G i) (vertexQhSquare k G j)
   exact CatCommSq.iso _ _ _ _
 
-/-- The three-vertex derived tensor word agrees with its homotopy word through `Qh`. -/
+/-- The three-vertex derived tensor word agrees with its homotopy word through
+{name (full := DerivedCategory.Qh)}`Qh`. -/
 def zigzagBraidDerivedFunctorTripleQhIso (i j l : V) :
     _root_.DerivedCategory.Qh.{z} (C := GradedModuleCat.{max u w} (Γ).piece) ⋙
         (zigzagBraidDerivedFunctor k G i ⋙
@@ -108,8 +112,9 @@ def zigzagBraidDerivedFunctorBraidIso {i j : V} (h : G.Adj i j) :
         _root_.DerivedCategory.Qh.{z} ≪≫
       (zigzagBraidDerivedFunctorTripleQhIso k G j i j).symm)
 
-/-- On a homotopy image, the descended commuting component is the `Qh`-image of the
-homotopy component transported by the two-vertex word-comparison isomorphisms. -/
+/-- On a homotopy image, the descended commuting component is the
+{name (full := DerivedCategory.Qh)}`Qh`-image of the homotopy component transported by the
+two-vertex word-comparison isomorphisms. -/
 @[simp]
 theorem zigzagBraidDerivedFunctorCommIso_hom_app_Qh_obj {i j : V} (hij : i ≠ j)
     (hadj : ¬ G.Adj i j) (X : HomotopyCategory (GradedModuleCat.{max u w} (Γ).piece) c) :
@@ -121,8 +126,9 @@ theorem zigzagBraidDerivedFunctorCommIso_hom_app_Qh_obj {i j : V} (hij : i ≠ j
         (zigzagBraidDerivedFunctorCompQhIso k G j i).inv.app X := by
   simp [zigzagBraidDerivedFunctorCommIso]
 
-/-- On a homotopy image, the descended braid component is the `Qh`-image of the
-homotopy component transported by the three-vertex word-comparison isomorphisms. -/
+/-- On a homotopy image, the descended braid component is the
+{name (full := DerivedCategory.Qh)}`Qh`-image of the homotopy component transported by the
+three-vertex word-comparison isomorphisms. -/
 @[simp]
 theorem zigzagBraidDerivedFunctorBraidIso_hom_app_Qh_obj {i j : V} (h : G.Adj i j)
     (X : HomotopyCategory (GradedModuleCat.{max u w} (Γ).piece) c) :

@@ -7,27 +7,29 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.NormalForm
 
+set_option doc.verso true
+
 /-!
-# Reduced spanning words at the type-`D` fork
+# Reduced spanning words at the type-$`D` fork
 
-For the signless preprojective algebra of the `Dₙ` diagram numbered as in `CartanMatrix.D`, let
-`2` be the fork vertex, put `c = n - 3`, and let `x, y` be the two leaf backtracks at the fork. The
-corner `e_2 Π e_2` is spanned by its unit, the two alternating words of each length `1, …, c`,
-and just one alternating word of length `c + 1`. Here length counts backtracks, not arrows. The
-two longest words sum to zero, because `(x + y)^(c + 1) = 0`. Thus there are `2 n - 4` spanning
-indices.
+For the signless preprojective algebra of the $`D_n` diagram numbered as in {name}`CartanMatrix.D`,
+let $`2` be the fork vertex, put $`c = n - 3`, and let $`x, y` be the two leaf backtracks at the
+fork. The corner $`e_2 \Pi e_2` is spanned by its unit, the two alternating words of each length
+$`1, \ldots, c`, and just one alternating word of length $`c + 1`. Here length counts backtracks,
+not arrows. The two longest words sum to zero, because $`(x + y)^{c + 1} = 0`. Thus there are
+$`2 n - 4` spanning indices.
 
-These are the fork-corner coordinates for the Frobenius pairing. This file proves spanning and
-the resulting dimension upper bound. Linear independence over a field is proved in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basis`. The longest
+These are the fork-corner coordinates for the Frobenius pairing. This file proves spanning and the
+resulting dimension upper bound. Linear independence over a field is proved in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basis`. The longest
 word relation holds in every source/target corner and over every commutative ring, including
-characteristic two. As in the existing type-`D` word API, quotient carriers use
-`SimpleGraph.neighborSetFintypeOfFinite`; imported callers can select it as a local instance when
-writing path-algebra representatives explicitly.
+characteristic two. As in the existing type-$`D` word API, quotient carriers use
+{name}`SimpleGraph.neighborSetFintypeOfFinite`; imported callers can select it as a local instance
+when writing path-algebra representatives explicitly.
 
-The path reduction is reused from the type-`D` normal forms. See Crawley-Boevey,
-*Quiver algebras, weighted projective lines, and the Deligne--Simpson problem*, Section 1,
-for the local relations, and Ringel, *The preprojective algebra of a quiver*, for the
+The path reduction is reused from the type-$`D` normal forms. See Crawley-Boevey,
+_Quiver algebras, weighted projective lines, and the Deligne--Simpson problem_, Section 1,
+for the local relations, and Ringel, _The preprojective algebra of a quiver_, for the
 finite-Dynkin Frobenius property.
 -/
 
@@ -47,7 +49,7 @@ local notation "π" => signlessPreprojectiveMk k (DoubledQuiver DG)
 local notation "c" => n - 3
 local notation "e" => fun a : Fin (DynkinType.D n).rank => π (vertexIdempotent k (vertex DG a))
 
-/-- The fork vertex of the `Dₙ` diagram, numbered as in `CartanMatrix.D`. -/
+/-- The fork vertex of the $`D_n` diagram, numbered as in {name}`CartanMatrix.D`. -/
 def preprojectiveDForkVertex (n : ℕ) (hn : 3 ≤ n) : Fin (DynkinType.D n).rank :=
   ⟨2, by rw [DynkinType.rank_D]; omega⟩
 
@@ -56,8 +58,10 @@ theorem preprojectiveDForkVertex_val (hn : 3 ≤ n) :
     (preprojectiveDForkVertex n hn).val = 2 := (rfl)
 
 /-- The reduced family of fork-corner words: the empty word, two alternating words for each
-backtrack length `1, …, n - 3`, and one word of length `n - 2`. Over a field they are linearly
-independent, by `TauCeti.linearIndependent_signlessPreprojectiveDForkWords`. -/
+backtrack length $`1, \ldots, n - 3`, and one word of length $`n - 2`. Over a field they are
+linearly independent, by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basis")}`TauCeti.linearIndependent_signlessPreprojectiveDForkWords`.
+-/
 noncomputable def signlessPreprojectiveDForkWords (hn : 3 ≤ n) :
     Option (Bool × Fin c) ⊕ Unit → Π
   | .inl none => e (preprojectiveDForkVertex n hn)
@@ -129,7 +133,7 @@ theorem signlessPreprojectiveDForkWords_mem_cornerSubmodule (hn : 3 ≤ n)
   · exact signlessPreprojectiveDBranchWord_mem_cornerSubmodule k _ _ true (c + 1)
 
 /-- The reduced family spans the entire fork corner of the signless preprojective algebra of
-`Dₙ`. It has `2 n - 4` indices; the two longest words are represented by just one index. -/
+$`D_n`. It has $`2 n - 4` indices; the two longest words are represented by just one index. -/
 theorem cornerSubmodule_signlessPreprojective_D_fork_eq_span (hn : 3 ≤ n) :
     cornerSubmodule k (e (preprojectiveDForkVertex n hn)) (e (preprojectiveDForkVertex n hn)) =
       Submodule.span k (Set.range (signlessPreprojectiveDForkWords k hn)) := by
@@ -148,9 +152,10 @@ theorem cornerSubmodule_signlessPreprojective_D_fork_eq_span (hn : 3 ≤ n) :
     rintro z ⟨i, rfl⟩
     exact signlessPreprojectiveDForkWords_mem_cornerSubmodule k hn i
 
-/-- The natural-number rank of the fork corner is at most `2 n - 4`, over every nontrivial
-commutative ring. Over a field it is equal to `2 n - 4`, by
-`TauCeti.finrank_cornerSubmodule_signlessPreprojective_D_fork`. -/
+/-- The natural-number rank of the fork corner is at most $`2 n - 4`, over every nontrivial
+commutative ring. Over a field it is equal to $`2 n - 4`, by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.TypeD.Basis")}`TauCeti.finrank_cornerSubmodule_signlessPreprojective_D_fork`.
+-/
 theorem finrank_cornerSubmodule_signlessPreprojective_D_fork_le [Nontrivial k] (hn : 3 ≤ n) :
     Module.finrank k
       (cornerSubmodule k (e (preprojectiveDForkVertex n hn)) (e (preprojectiveDForkVertex n hn))) ≤

@@ -9,6 +9,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Relative.Pairing
 
+set_option doc.verso true
+
 /-!
 # The relative right quadratic dual as a quotient of the opposite path algebra
 

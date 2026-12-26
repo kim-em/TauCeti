@@ -7,20 +7,25 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Quiver
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.ArrowSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The underlying Auslander–Reiten quiver of `A₂`
+# The underlying Auslander–Reiten quiver of $`A_2`
 
 For the one-arrow quiver, the quiver of irreducible morphisms is the three-vertex mesh
-`S₂ → P₁ → S₁`. The equivalence `a2VertexEquiv` lists its actual vertices, which are isomorphism
-classes of finite-dimensional indecomposable representations, in the order `S₁`, `S₂`, `P₁`.
-The arrow-count formula identifies both displayed arrows with multiplicity one and excludes every
-other arrow,
-including loops. It holds over every field.
+$`S_2 \to P_1 \to S_1`. The equivalence
+{forward (full := TauCeti.IrreducibleMorphismQuiver.a2VertexEquiv)}`a2VertexEquiv` lists its actual
+vertices, which are isomorphism classes of finite-dimensional indecomposable representations, in the
+order $`S_1`, $`S_2`, $`P_1`. The arrow-count formula identifies both displayed arrows with
+multiplicity one and excludes every other arrow, including loops. It holds over every field.
 
-This assembles the classification in `Kronecker.Indecomposable` and the irreducible-space
-calculation in `Kronecker.ArrowSpace` with the basis-indexed quiver in `AuslanderReiten.Quiver`.
-It describes the underlying quiver; it does not define the partial Auslander–Reiten translation.
+This assembles the classification in
+{module}`TauCeti.RepresentationTheory.Quiver.Kronecker.Indecomposable` and the irreducible-space
+calculation in {module}`TauCeti.RepresentationTheory.Quiver.Kronecker.ArrowSpace` with the
+basis-indexed quiver in {module}`TauCeti.RepresentationTheory.Quiver.AuslanderReiten.Quiver`. It
+describes the underlying quiver; it does not define the partial Auslander–Reiten translation.
 
 ## References
 
@@ -38,12 +43,12 @@ universe u
 
 variable (k : Type u) [Field k] (A : Type) [Unique A]
 
-/-- The vertices of the one-arrow irreducible-morphism quiver, listed as `S₁`, `S₂`, `P₁`. -/
+/-- The vertices of the one-arrow irreducible-morphism quiver, listed as $`S_1`, $`S_2`, $`P_1`. -/
 noncomputable def a2VertexEquiv :
     Fin 3 ≃ IrreducibleMorphismQuiver k (IsFinDim.{u, 0, 0, u} k (Quiver.Kronecker A)) :=
   (indecomposableKroneckerEquiv k A).trans equivSkeleton.symm
 
-/-- Vertex zero is the class of the source simple `S₁`. -/
+/-- Vertex zero is the class of the source simple $`S_1`. -/
 @[simp]
 theorem a2VertexEquiv_zero :
     a2VertexEquiv k A 0 = of k
@@ -53,7 +58,7 @@ theorem a2VertexEquiv_zero :
   simp only [a2VertexEquiv, Equiv.trans_apply, indecomposableKroneckerEquiv_zero]
   exact equivSkeleton_symm_toSkeleton _
 
-/-- Vertex one is the class of the target simple `S₂`. -/
+/-- Vertex one is the class of the target simple $`S_2`. -/
 @[simp]
 theorem a2VertexEquiv_one :
     a2VertexEquiv k A 1 = of k
@@ -63,7 +68,7 @@ theorem a2VertexEquiv_one :
   simp only [a2VertexEquiv, Equiv.trans_apply, indecomposableKroneckerEquiv_one]
   exact equivSkeleton_symm_toSkeleton _
 
-/-- Vertex two is the class of the source projective `P₁`. -/
+/-- Vertex two is the class of the source projective $`P_1`. -/
 @[simp]
 theorem a2VertexEquiv_two :
     a2VertexEquiv k A 2 = of k
@@ -73,7 +78,7 @@ theorem a2VertexEquiv_two :
   simp only [a2VertexEquiv, Equiv.trans_apply, indecomposableKroneckerEquiv_two]
   exact equivSkeleton_symm_toSkeleton _
 
-/-- With vertices listed as `S₁`, `S₂`, `P₁`, the only arrows are `1 → 2` and `2 → 0`,
+/-- With vertices listed as $`S_1`, $`S_2`, $`P_1`, the only arrows are $`1 \to 2` and $`2 \to 0`,
 each with multiplicity one. -/
 @[simp↓]
 theorem card_arrows_a2VertexEquiv (i j : Fin 3) :

@@ -6,51 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.WordPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loop operations of zigzag algebras which are Hochschild coboundaries
 
-Let `Z` be the zigzag algebra of a finite simple graph `G` with no isolated vertex, graded by path
-length and regarded as an `A∞` algebra whose only operation is the product
-(`TauCeti.zigzagStrictAInfinityAlgebra`). For coefficients `c` on closed walks of `n + 2` darts,
-`n ≥ 1`, the operation of arity `n + 2` of the loop deformation
-`TauCeti.zigzagLoopAInfinityAlgebra` is a Hochschild cocycle of `Z`. The word pairings of
-`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.WordPairing` show that it is not a coboundary
-as soon as `∑ w, a w * c w ≠ 0` for weights `a` on words of darts which are anticyclic and satisfy
-the signless preprojective relation in every pair of consecutive positions. This file proves the
-converse over a field: if every such pairing vanishes on `c`, the loop operation is the Hochschild
-differential of a suspended cochain of degree zero concentrated in arity `n + 1`. So the word
-pairings detect exactly the Hochschild classes of loop operations. This is a step towards Liu and
-Wang's comparison of zigzag Hochschild cohomology with the cyclic quotient of the preprojective
-algebra; identifying the weights with functionals on that cyclic quotient, and treating Hochschild
-classes other than those of loop operations, is not done here.
+Let $`Z` be the zigzag algebra of a finite simple graph $`G` with no isolated vertex, graded by path
+length and regarded as an $`A_\infty` algebra whose only operation is the product
+({name}`TauCeti.zigzagStrictAInfinityAlgebra`). For coefficients $`c` on closed walks of $`n + 2`
+darts, $`n \ge 1`, the operation of arity $`n + 2` of the loop deformation
+{name}`TauCeti.zigzagLoopAInfinityAlgebra` is a Hochschild cocycle of $`Z`. The word pairings of
+{module}`TauCeti.RepresentationTheory.Quiver.Zigzag.AInfinity.WordPairing` show that it is not a
+coboundary as soon as $`\sum_w a(w) c(w) \ne 0` for weights $`a` on words of darts which are
+anticyclic and satisfy the signless preprojective relation in every pair of consecutive positions.
+This file proves the converse over a field: if every such pairing vanishes on $`c`, the loop
+operation is the Hochschild differential of a suspended cochain of degree zero concentrated in arity
+$`n + 1`. So the word pairings detect exactly the Hochschild classes of loop operations. This is a
+step towards Liu and Wang's comparison of zigzag Hochschild cohomology with the cyclic quotient of
+the preprojective algebra; identifying the weights with functionals on that cyclic quotient, and
+treating Hochschild classes other than those of loop operations, is not done here.
 
 ## Coordinate cochains
 
-The proof works with the cochains `C_{β, z}(x₀, …) = κ_{β 0}(x₀) ⋯ κ_{β (r-1)}(x_{r-1}) · z`, for
-`κ_b` the coordinates in the vertex-arrow-volume basis; loop operations are of this form. When `β`
-is a walk of arrows and volume classes, the coboundary of `C_{β, z}` telescopes, as the coordinate
-of a product splits off the idempotents at the ends of each slot. The surviving terms give two
-families of coboundaries: for a walk `u` and an arrow `b` parallel to it, the sum of the loop
-operations of `(u, b.symm)` and its rotation `(b.symm, u)`; and for a closed word with one volume
-class `x_v` in a slot, the sum of the loop operations of the words with `x_v` replaced by a
-backtrack `d, d.symm` at `v`. These span the relations dual to the two conditions on the weights,
-and a linear-algebra duality over a field gives the converse.
+The proof works with the cochains
+$`C_{\beta, z}(x_0, \ldots) = \kappa_{\beta 0}(x_0) \cdots \kappa_{\beta (r-1)}(x_{r-1}) \cdot z`,
+for $`\kappa_b` the coordinates in the vertex-arrow-volume basis; loop operations are of this form.
+When $`\beta` is a walk of arrows and volume classes, the coboundary of $`C_{\beta, z}` telescopes,
+as the coordinate of a product splits off the idempotents at the ends of each slot. The surviving
+terms give two families of coboundaries: for a walk $`u` and an arrow $`b` parallel to it, the sum
+of the loop operations of $`(u, \bar b)` and its rotation $`(\bar b, u)`; and for a closed word with
+one volume class $`x_v` in a slot, the sum of the loop operations of the words with $`x_v` replaced
+by a backtrack $`d` followed by its reversal {name}`SimpleGraph.Dart.symm` $`d` at $`v`. These span
+the relations dual to the two conditions on the weights, and a linear-algebra duality over a field
+gives the converse.
 
 ## Main results
 
-* `TauCeti.exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_iff`: over a
-  field, a loop operation of arity at least three is a Hochschild coboundary exactly when every
-  word pairing with anticyclic weights satisfying the signless relations vanishes on it.
+* {forward}`TauCeti.exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_iff`:
+  over a field, a loop operation of arity at least three is a Hochschild coboundary exactly when
+  every word pairing with anticyclic weights satisfying the signless relations vanishes on it.
 
 ## References
 
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   https://arxiv.org/abs/2301.06757, Sections 3 and 4, for the comparison of zigzag Hochschild
   cohomology with the cyclic quotient of the preprojective algebra.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 4, for the
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 4, for the
   quadratic dual of the zigzag algebra.
-* J.-L. Loday, *Cyclic Homology*, Chapter 1, for Hochschild chains and cochains and their duality.
+* J.-L. Loday, _Cyclic Homology_, Chapter 1, for Hochschild chains and cochains and their duality.
 -/
 
 public section
@@ -80,12 +85,12 @@ private theorem natExt_of_lt {m : ℕ} (w : Fin m → G.Dart) (d₀ : G.Dart) {i
 private theorem natExt_self {m : ℕ} (w : Fin m → G.Dart) (d₀ : G.Dart) : natExt w d₀ m = d₀ := by
   simp [natExt]
 
-/-- The darts of `natExt u d` below the length of `u` do not depend on the default. -/
+/-- The darts of {lean}`natExt u d` below the length of {lean}`u` do not depend on the default. -/
 private theorem natExt_eq_natExt {m : ℕ} (u : Fin m → G.Dart) (d d' : G.Dart) {i : ℕ}
     (hi : i < m) : natExt u d i = natExt u d' i := by
   rw [natExt_of_lt _ _ hi, natExt_of_lt _ _ hi]
 
-/-- A word of `n + 2` darts read at the natural number `n + 2` gives back its first dart. -/
+/-- A word of $`n + 2` darts read at the natural number $`n + 2` gives back its first dart. -/
 private theorem natExt_self_eq_natExt_zero {n : ℕ} (w : Fin (n + 2) → G.Dart) :
     natExt w (w 0) (n + 2) = natExt w (w 0) 0 := by
   rw [natExt_self, natExt_of_lt _ _ (by omega), Fin.mk_zero]
@@ -94,7 +99,8 @@ private theorem natExt_self_eq_natExt_zero {n : ℕ} (w : Fin (n + 2) → G.Dart
 private def IsClosedWord {N : ℕ} [NeZero N] (w : Fin N → G.Dart) : Prop :=
   ∀ i, (w i).fst = (w (i + 1)).snd
 
-/-- The word `u` with the backtrack `d, d.symm` inserted at the positions `p` and `p + 1`. -/
+/-- The word {lean}`u` with the backtrack $`d` followed by its reversal
+{name}`SimpleGraph.Dart.symm` $`d` inserted at the positions {lean}`p` and $`p + 1`. -/
 private def backtrackWord {n : ℕ} (p : Fin (n + 1)) (d : G.Dart) (u : Fin n → G.Dart) :
     Fin (n + 2) → G.Dart :=
   Fin.insertNth p.castSucc d (Fin.insertNth p d.symm u)
@@ -163,7 +169,8 @@ private theorem isClosedWord_snoc_iff {n : ℕ} (u : Fin (n + 1) → G.Dart) (e 
   rw [h]
   exact isClosedWord_comp_add_iff (Fin.cons e u : Fin (n + 2) → G.Dart) 1
 
-/-- The word with the backtrack `d, d.symm` inserted at the positions `p` and `p + 1`. -/
+/-- The word with the backtrack $`d` followed by its reversal {name}`SimpleGraph.Dart.symm` $`d`
+inserted at the positions {lean}`p` and $`p + 1`. -/
 private theorem natExt_backtrackWord {n : ℕ} (p : Fin (n + 1)) (d : G.Dart)
     (u : Fin n → G.Dart) (d₀ : G.Dart) {i : ℕ} (hi : i < n + 2) :
     natExt (backtrackWord p d u) d₀ i =
@@ -188,7 +195,7 @@ private theorem natExt_backtrackWord {n : ℕ} (p : Fin (n + 1)) (d : G.Dart)
         natExt_of_lt _ _ (by omega)]
       congr 1
 
-/-- **Closedness of a backtrack insertion only depends on the head of the backtrack.** -/
+/-- *Closedness of a backtrack insertion only depends on the head of the backtrack.* -/
 private theorem isClosedWord_backtrackWord {n : ℕ} (p : Fin (n + 1)) (u : Fin n → G.Dart)
     {d₀ d : G.Dart} (hd : d.snd = d₀.snd) (h : IsClosedWord (backtrackWord p d₀ u)) :
     IsClosedWord (backtrackWord p d u) := by
@@ -232,34 +239,36 @@ private theorem isClosedWord_backtrackWord {n : ℕ} (p : Fin (n + 1)) (u : Fin 
     simp [hd]
   · rw [hfst i hi hip hip', hW₀ i hi, hsnd (i + 1) (by omega) (by omega)]
 
-/-- The basis index `b` sits in a slot from `t` to `s` of a word, read in product order: it is the
-arrow of a dart from `t` to `s`, or the volume class at `s = t`. -/
+/-- The basis index $`b` sits in a slot from {lean}`t` to {lean}`s` of a word, read in product
+order: it is the arrow of a dart from {lean}`t` to {lean}`s`, or the volume class at $`s = t`. -/
 private def IsSlot (s t : V) : ZigzagBasisIndex G → Prop
   | .inl _ => False
   | .inr (.inl d) => d.snd = s ∧ d.fst = t
   | .inr (.inr v) => v = s ∧ v = t
 
-/-- The sign of the prefix of length `p` of a word of basis indices. -/
+/-- The sign of the prefix of length {lean}`p` of a word of basis indices. -/
 private def prefixSign (k : Type*) [CommRing k] (β : ℕ → ZigzagBasisIndex G) (p : ℕ) : k :=
   negOnePowCast k (∑ j ∈ Finset.range p, (zigzagBasisDegree G (β j) - 1))
 
-/-- The word `β` with the slot `p` replaced by the backtrack `d, d.symm`. -/
+/-- The word {lean}`β` with the slot {lean}`p` replaced by the backtrack $`d` followed by its
+reversal {name}`SimpleGraph.Dart.symm` $`d`. -/
 private def insertBacktrack (β : ℕ → ZigzagBasisIndex G) (p : ℕ) (d : G.Dart) :
     ℕ → ZigzagBasisIndex G := fun i ↦
   if i < p then β i else if i = p then .inr (.inl d) else if i = p + 1 then .inr (.inl d.symm)
     else β (i - 1)
 
-/-- The slot word of a word `W` carrying a backtrack at the positions `p` and `p + 1`: the darts of
-`W`, with the backtrack replaced by the volume class at its head `v`. -/
+/-- The slot word of a word {lean}`W` carrying a backtrack at the positions {lean}`p` and $`p + 1`:
+the darts of {lean}`W`, with the backtrack replaced by the volume class at its head {lean}`v`. -/
 private def relatorWord (W : ℕ → G.Dart) (p : ℕ) (v : V) : ℕ → ZigzagBasisIndex G := fun i ↦
   if i < p then .inr (.inl (W i)) else if i = p then .inr (.inr v) else .inr (.inl (W (i + 1)))
 
-/-- The vertices through which the slot word `relatorWord W p v` passes. -/
+/-- The vertices through which the slot word {name}`TauCeti.relatorWord` applied to {lean}`W`,
+{lean}`p` and $`v` passes. -/
 private def relatorVertex (W : ℕ → G.Dart) (p : ℕ) : ℕ → V := fun i ↦
   if i ≤ p then (W i).snd else (W (i + 1)).snd
 
-/-- The slot word of a closed word carrying the backtrack `d₀, d₀.symm` at the positions `p` and
-`p + 1` is a walk of arrows and one volume class. -/
+/-- The slot word of a closed word carrying the backtrack {lean}`d₀`, {lean}`d₀.symm` at the
+positions {lean}`p` and $`p + 1` is a walk of arrows and one volume class. -/
 private theorem isSlot_relatorWord {n p : ℕ} {W : ℕ → G.Dart} {d₀ : G.Dart}
     (hW : ∀ i < n + 2, (W i).fst = (W (i + 1)).snd) (hWp : W p = d₀)
     (hWp' : W (p + 1) = d₀.symm) (hp : p ≤ n) :
@@ -355,8 +364,8 @@ local notation "κ" => Module.Basis.coord (zigzagBasis k G hns)
 local notation "𝔞" d:max => zigzagMk k G (ofArrow (arrow G (SimpleGraph.Dart.adj d)))
 
 variable (hns) in
-/-- The cochain of arity `r` which multiplies the `β i`-coordinates of its inputs and scales `z`
-by the product. -/
+/-- The cochain of arity {lean}`r` which multiplies the $`\beta i`-coordinates of its inputs and
+scales {lean}`z` by the product. -/
 private noncomputable def coordCochain (r : ℕ) (hr : 0 < r) (β : ℕ → ZigzagBasisIndex G)
     (z : nonisolatedZigzagQuotient k G) :
     ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G :=
@@ -371,7 +380,7 @@ private theorem coordCochain_of_tprod {r : ℕ} (hr : 0 < r) (β : ℕ → Zigza
   rw [coordCochain, LinearMap.comp_apply, ReducedTensorWords.component_of]
   simp
 
-/-- A coordinate cochain on the word of the first `r` letters of a natural-indexed family. -/
+/-- A coordinate cochain on the word of the first {lean}`r` letters of a natural-indexed family. -/
 private theorem coordCochain_of_tprod_nat {r : ℕ} (hr : 0 < r) (β : ℕ → ZigzagBasisIndex G)
     (z : nonisolatedZigzagQuotient k G) (x : ℕ → nonisolatedZigzagQuotient k G) :
     coordCochain hns r hr β z (of k _ ⟨r, hr⟩ (PiTensorProduct.tprod k fun j : Fin r ↦ x j)) =
@@ -393,15 +402,15 @@ private theorem coordCochain_comp_lengthProj {r : ℕ} (hr : 0 < r) (β : ℕ �
   simp only [coordCochain, LinearMap.comp_apply, lengthProj_apply]
   rw [ReducedTensorWords.component_of]
 
-/-- A coordinate cochain of arity `r` only reads the first `r` indices of its word. -/
+/-- A coordinate cochain of arity {lean}`r` only reads the first {lean}`r` indices of its word. -/
 private theorem coordCochain_congr {r : ℕ} (hr : 0 < r) {β β' : ℕ → ZigzagBasisIndex G}
     (h : ∀ i < r, β i = β' i) (z : nonisolatedZigzagQuotient k G) :
     coordCochain hns r hr β z = coordCochain hns r hr β' z := by
   have : (fun i : Fin r ↦ κ (β i)) = fun i : Fin r ↦ κ (β' i) := funext fun i ↦ by rw [h i i.isLt]
   simp only [coordCochain, this]
 
-/-- A coordinate cochain is homogeneous: its suspended degree `q` is the degree of `z`, shifted,
-minus the shifted degrees of the coordinates it reads. -/
+/-- A coordinate cochain is homogeneous: its suspended degree {lean}`q` is the degree of {lean}`z`,
+shifted, minus the shifted degrees of the coordinates it reads. -/
 private theorem isHomogeneous_coordCochain {r : ℕ} (hr : 0 < r) (β : ℕ → ZigzagBasisIndex G)
     {z : nonisolatedZigzagQuotient k G} {e : ℤ} (hz : z ∈ zigzagIntegerGrade k G e) (q : ℤ)
     (hq : e - 1 = ∑ i ∈ Finset.range r, (zigzagBasisDegree G (β i) - 1) + q) :
@@ -438,8 +447,8 @@ private theorem isHomogeneous_coordCochain {r : ℕ} (hr : 0 < r) (β : ℕ → 
     rw [map_smul]
     exact Submodule.smul_mem _ _ hu
 
-/-- Two cochains concentrated on the words of length `N` agree as soon as they agree on the words
-of homogeneous letters. -/
+/-- Two cochains concentrated on the words of length {lean}`N` agree as soon as they agree on the
+words of homogeneous letters. -/
 private theorem eq_of_forall_of_tprod {N : ℕ} (hN : 0 < N)
     {F F' : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k]
       nonisolatedZigzagQuotient k G}
@@ -510,14 +519,14 @@ private theorem negOnePowCast_sum_mul_prod (β : ℕ → ZigzagBasisIndex G)
       _ = _ := by rw [ih', h]; ring
 
 variable (hns) in
-/-- The `q`-th telescoping term of the coboundary of a coordinate cochain of arity `n + 1`: the
-coordinates of the word with the idempotent at the `q`-th vertex inserted. -/
+/-- The {lean}`q`-th telescoping term of the coboundary of a coordinate cochain of arity $`n + 1`:
+the coordinates of the word with the idempotent at the {lean}`q`-th vertex inserted. -/
 private noncomputable def telescopeTerm (β : ℕ → ZigzagBasisIndex G) (vtx : ℕ → V)
     (x : ℕ → nonisolatedZigzagQuotient k G) (n q : ℕ) : k :=
   (∏ i ∈ Finset.range q, κ (β i) (x i)) * κ (.inl (vtx q)) (x q) *
     ∏ i ∈ Finset.Ico q (n + 1), κ (β i) (x (i + 1))
 
-/-- The coordinates of a word with the block at `p` collapsed. -/
+/-- The coordinates of a word with the block at {lean}`p` collapsed. -/
 private theorem prod_coord_replaceBlock (β : ℕ → ZigzagBasisIndex G)
     (x : ℕ → nonisolatedZigzagQuotient k G) {n p : ℕ} (hp : p < n + 1)
     (e : nonisolatedZigzagQuotient k G) :
@@ -554,14 +563,14 @@ private theorem prod_coord_insertBacktrack (β : ℕ → ZigzagBasisIndex G) {n 
       ↓reduceIte, Nat.add_sub_cancel]
 
 variable (hns) in
-/-- The loop cochain of a word of `n + 2` darts. -/
+/-- The loop cochain of a word of $`n + 2` darts. -/
 private noncomputable def loopCochain {n : ℕ} (w : Fin (n + 2) → G.Dart) :
     ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k] nonisolatedZigzagQuotient k G :=
   coordCochain hns (n + 2) (by omega) (fun i ↦ .inr (.inl (natExt w (w 0) i)))
     (zigzagVolume k G (w 0).snd)
 
 variable (k hns) in
-/-- The admissible primitives: suspended cochains of degree zero concentrated in arity `n + 1`. -/
+/-- The admissible primitives: suspended cochains of degree zero concentrated in arity $`n + 1`. -/
 private def IsZigzagCoboundary (n : ℕ)
     (F : ReducedTensorWords k (nonisolatedZigzagQuotient k G) →ₗ[k]
       nonisolatedZigzagQuotient k G) : Prop :=
@@ -597,8 +606,8 @@ private theorem IsZigzagCoboundary.smul {n : ℕ} {F} (hF : IsZigzagCoboundary k
   exact ⟨r • φ, hφ.smul r, by rw [LinearMap.smul_comp, hφl],
     AInfinityAlgebra.hochschildDifferential_smul _ _ _ _⟩
 
-/-- **The higher operation of a loop deformation** is, up to the sign of the suspension, the linear
-combination of the loop cochains with coefficients `c`. -/
+/-- *The higher operation of a loop deformation* is, up to the sign of the suspension, the linear
+combination of the loop cochains with coefficients {lean}`c`. -/
 private theorem obstruction_zigzagLoopAInfinityAlgebra_eq {n : ℕ} (hn : 1 ≤ n)
     (c : (Fin (n + 2) → G.Dart) →₀ k) (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :
     (zigzagLoopAInfinityAlgebra hns c hc).obstruction 𝒵 ⟨n + 2, by omega⟩ =
@@ -670,8 +679,8 @@ private theorem coord_koszulTwist_mul_of_isSlot {s t : V} {b : ZigzagBasisIndex 
     simp [Finset.sum_neg_distrib]
     ring
 
-/-- **The inner terms of the coboundary of a coordinate cochain telescope.** For a word `β` of
-arrows and volume classes forming a walk through the vertices `vtx`, the signed sum of the
+/-- *The inner terms of the coboundary of a coordinate cochain telescope.* For a word {lean}`β` of
+arrows and volume classes forming a walk through the vertices {lean}`vtx`, the signed sum of the
 coordinates of the collapsed words reduces to the two extreme telescoping terms and the backtrack
 terms of the volume slots. -/
 private theorem sum_prefixSign_mul_prod_coord_replaceBlock {n : ℕ} (β : ℕ → ZigzagBasisIndex G)
@@ -719,7 +728,7 @@ private theorem sum_prefixSign_mul_prod_coord_replaceBlock {n : ℕ} (β : ℕ �
     Finset.sum_range_sub' (fun p ↦ prefixSign k β p * telescopeTerm hns β vtx x n p)]
   simp [prefixSign]
 
-/-- **The coboundary of a coordinate cochain** on a word of homogeneous letters. -/
+/-- *The coboundary of a coordinate cochain* on a word of homogeneous letters. -/
 private theorem hochschildDifferential_coordCochain_apply {n : ℕ} (β : ℕ → ZigzagBasisIndex G)
     (vtx : ℕ → V) (hβ : ∀ i ≤ n, IsSlot (vtx i) (vtx (i + 1)) (β i))
     (z : nonisolatedZigzagQuotient k G) (x : ℕ → nonisolatedZigzagQuotient k G) (d : ℕ → ℤ)
@@ -745,10 +754,10 @@ private theorem hochschildDifferential_coordCochain_apply {n : ℕ} (β : ℕ �
   simp only [add_comm 1]
 
 omit [Fintype G.Dart] [DecidableEq V] in
-/-- **Rotation coboundaries.** For a walk `u 0, …, u n` (in product order) and an arrow `b`
-parallel to it, the coboundary of the cochain reading the arrow coordinates of `u` and returning
-`b` is minus the sum of the loop cochains of the two closed walks obtained by closing `u` up with
-`b.symm` at either end. -/
+/-- *Rotation coboundaries.* For a walk $`u 0, \ldots, u n` (in product order) and an arrow
+{lean}`b` parallel to it, the coboundary of the cochain reading the arrow coordinates of {lean}`u`
+and returning {lean}`b` is minus the sum of the loop cochains of the two closed walks obtained by
+closing {lean}`u` up with {lean}`b.symm` at either end. -/
 private theorem hochschildDifferential_coordCochain_arrow {n : ℕ} (u : ℕ → G.Dart) (vtx : ℕ → V)
     (hu : ∀ i ≤ n, (u i).snd = vtx i ∧ (u i).fst = vtx (i + 1)) (b : G.Dart)
     (hb₀ : b.snd = vtx 0) (hb₁ : b.fst = vtx (n + 1)) :
@@ -793,10 +802,11 @@ private theorem hochschildDifferential_coordCochain_arrow {n : ℕ} (u : ℕ →
     negOnePowCast_one]
   module
 
-/-- **Relator coboundaries.** For a closed word `β` of arrows with a single volume class `x_v` in
-the slot `p`, the coboundary of the cochain reading the coordinates of `β` and returning the
-volume class at its base is the sum of the loop cochains of the words in which the slot `p` is
-replaced by a backtrack `d, d.symm` at `v`. -/
+/-- *Relator coboundaries.* For a closed word {lean}`β` of arrows with a single volume class $`x_v`
+in the slot {lean}`p`, the coboundary of the cochain reading the coordinates of {lean}`β` and
+returning the volume class at its base is the sum of the loop cochains of the words in which the
+slot {lean}`p` is replaced by a backtrack $`d` followed by its reversal
+{name}`SimpleGraph.Dart.symm` $`d` at {lean}`v`. -/
 private theorem hochschildDifferential_coordCochain_volume {n p : ℕ} (hp : p ≤ n)
     (β : ℕ → ZigzagBasisIndex G) (vtx : ℕ → V) (hβ : ∀ i ≤ n, IsSlot (vtx i) (vtx (i + 1)) (β i))
     (v : V) (hβp : β p = .inr (.inr v)) (hβa : ∀ i ≤ n, i ≠ p → zigzagBasisDegree G (β i) = 1)
@@ -846,8 +856,8 @@ private theorem hochschildDifferential_coordCochain_volume {n p : ℕ} (hp : p �
   module
 
 omit [Fintype G.Dart] [DecidableEq V] in
-/-- **The rotation coboundaries.** For a closed word `(u, e)`, the sum of the loop cochains of the
-word and of its rotation `(e, u)` is a coboundary. -/
+/-- *The rotation coboundaries.* For a closed word $`(u, e)`, the sum of the loop cochains of the
+word and of its rotation $`(e, u)` is a coboundary. -/
 private theorem isZigzagCoboundary_loopCochain_snoc_add_cons {n : ℕ} (u : Fin (n + 1) → G.Dart)
     (e : G.Dart) (h : IsClosedWord (Fin.snoc u e : Fin (n + 2) → G.Dart)) :
     IsZigzagCoboundary k hns n (loopCochain hns (Fin.snoc u e : Fin (n + 2) → G.Dart) +
@@ -894,9 +904,9 @@ private theorem isZigzagCoboundary_loopCochain_snoc_add_cons {n : ℕ} (u : Fin 
     refine coordCochain_congr _ (fun i hi ↦ ?_) _
     rw [natExt_cons u e _ hi, SimpleGraph.Dart.symm_symm]
 
-/-- **The relator coboundaries.** If inserting the backtrack `d₀, d₀.symm` at the positions `p` and
-`p + 1` of `u` gives a closed word, then the sum of the loop cochains of all the backtrack
-insertions with the same head is a coboundary. -/
+/-- *The relator coboundaries.* If inserting the backtrack {lean}`d₀`, {lean}`d₀.symm` at the
+positions {lean}`p` and $`p + 1` of {lean}`u` gives a closed word, then the sum of the loop cochains
+of all the backtrack insertions with the same head is a coboundary. -/
 private theorem isZigzagCoboundary_sum_loopCochain_insertNth {n : ℕ} (p : Fin (n + 1))
     (u : Fin n → G.Dart) (d₀ : G.Dart) (h : IsClosedWord (backtrackWord p d₀ u)) :
     IsZigzagCoboundary k hns n
@@ -931,7 +941,7 @@ private theorem isZigzagCoboundary_sum_loopCochain_insertNth {n : ℕ} (p : Fin 
 
 variable (k G) in
 /-- The relations spanned by rotations and by backtrack insertions among the closed words of
-`n + 2` darts. -/
+$`n + 2` darts. -/
 private noncomputable def loopRelations (n : ℕ) : Submodule k ((Fin (n + 2) → G.Dart) →₀ k) :=
   Submodule.span k
     ({c | ∃ (u : Fin (n + 1) → G.Dart) (e : G.Dart),
@@ -1008,9 +1018,9 @@ private theorem sum_closedWeights_insertNth {n : ℕ}
     rw [closedWeights, ite_eq_right fun hcl ↦ hex ⟨d, (Finset.mem_filter.1 hd).2, hcl⟩]
 
 omit [Finite V] in
-/-- **Coefficients orthogonal to every word pairing are relations.** If `∑ w, a w * c w = 0` for
-all anticyclic weights `a` satisfying the signless relations, then `c`, supported on closed words,
-lies in the span of the rotation and relator relations. -/
+/-- *Coefficients orthogonal to every word pairing are relations.* If $`\sum_w a(w) c(w) = 0` for
+all anticyclic weights $`a` satisfying the signless relations, then {lean}`c`, supported on closed
+words, lies in the span of the rotation and relator relations. -/
 private theorem mem_loopRelations_of_forall {n : ℕ} {c : (Fin (n + 2) → G.Dart) →₀ k}
     (hc : ∀ w ∈ c.support, IsClosedWord w)
     (h : ∀ a : (Fin (n + 2) → G.Dart) → k,
@@ -1034,13 +1044,13 @@ private theorem mem_loopRelations_of_forall {n : ℕ} {c : (Fin (n + 2) → G.Da
         rw [closedWeights, ite_eq_left (hc w hw), mul_comm]
     _ = 0 := h _ (closedWeights_snoc hf') (sum_closedWeights_insertNth hf')
 
-/-- **Loop operations are Hochschild coboundaries exactly when no word pairing detects them.**
-Over a field, let `c` be coefficients on closed walks of `n + 2` darts, `n ≥ 1`, so that the
-operation of arity `n + 2` of the loop deformation `zigzagLoopAInfinityAlgebra hns c hc` is a
+/-- *Loop operations are Hochschild coboundaries exactly when no word pairing detects them.* Over a
+field, let {lean}`c` be coefficients on closed walks of $`n + 2` darts, $`n \ge 1`, so that the
+operation of arity $`n + 2` of the loop deformation {lean}`zigzagLoopAInfinityAlgebra hns c hc` is a
 Hochschild cocycle of the strict zigzag algebra. It is the Hochschild differential of a suspended
-cochain of degree zero, which may be taken concentrated in arity `n + 1`, if and only if
-`∑ w, a w * c w = 0` for all weights `a` on words of `n + 2` darts which are anticyclic and satisfy
-the signless relation in every pair of consecutive positions. -/
+cochain of degree zero, which may be taken concentrated in arity $`n + 1`, if and only if
+$`\sum_w a(w) c(w) = 0` for all weights $`a` on words of $`n + 2` darts which are anticyclic and
+satisfy the signless relation in every pair of consecutive positions. -/
 theorem exists_hochschildDifferential_eq_obstruction_zigzagLoopAInfinityAlgebra_iff {n : ℕ}
     (hn : 1 ≤ n) (c : (Fin (n + 2) → G.Dart) →₀ k)
     (hc : ∀ w ∈ c.support, ∀ i, (w i).fst = (w (i + 1)).snd) :

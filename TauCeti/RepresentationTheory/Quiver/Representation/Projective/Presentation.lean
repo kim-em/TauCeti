@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Representation.FiniteDimensional
 import TauCeti.Algebra.Category.FGModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective presentations of finite-dimensional quiver representations
@@ -19,12 +22,13 @@ are exactly the ambient projective representations that belong to it.
 These presentations allow almost-split factorization properties in the finite-dimensional
 category to be tested against projective epimorphisms without leaving that category.
 
-The construction uses `quiverRepEquivalence` and Mathlib's `ProjectivePresentation`, transporting
-the finite projective presentations of `FGModuleCat` to quiver representations.
+The construction uses {forward_lean (ns := TauCeti.QuiverRep)}`quiverRepEquivalence` and Mathlib's
+{name}`CategoryTheory.ProjectivePresentation`, transporting the finite projective presentations of
+{name}`FGModuleCat` to quiver representations.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections I.2 and V.1.
 -/
 

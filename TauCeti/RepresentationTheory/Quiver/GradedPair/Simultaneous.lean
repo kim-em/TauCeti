@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Quiver.GradedPair.GenericLocus
 public import TauCeti.RepresentationTheory.Quiver.GradedPair.Restriction
 import Mathlib.Algebra.CharZero.Infinite
 
+set_option doc.verso true
+
 /-!
 # Simultaneous generic restrictions on iterated images
 

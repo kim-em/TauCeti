@@ -7,41 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.EulerForm
 public import Mathlib.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple reflections on the dimension vectors of a quiver
 
-For a vertex `i` of a finite quiver `Q`, the simple reflection `sᵢ` is the reflection of the
-dimension-vector lattice `Q → ℤ` that negates the simple dimension vector `αᵢ = Pi.single i 1`
-and fixes the hyperplane orthogonal to it for the polarized Tits form. It is the numerical
-shadow of the Bernstein-Gelfand-Ponomarev reflection functor at `i`, and the generator of the
-Weyl group action under which the roots of the Tits form are stable.
+For a vertex $`i` of a finite quiver $`Q`, the simple reflection $`s_i` is the reflection of the
+dimension-vector lattice $`Q \to \mathbb{Z}` that negates the simple dimension vector
+$`\alpha_i`, the function {name}`Pi.single` $`i` $`1`, and fixes the hyperplane orthogonal to it for
+the polarized Tits form. It is
+the numerical shadow of the Bernstein-Gelfand-Ponomarev reflection functor at $`i`, and the
+generator of the Weyl group action under which the roots of the Tits form are stable.
 
-The reflection is built from Mathlib's `Module.preReflection`, taking the linear form to be the
-polarized Tits form paired with `αᵢ`. Following that naming, `TauCeti.vertexPreReflection` is
-available with no hypothesis on `i`, while the reflection identities need `q(αᵢ) = 1`,
-equivalently that `i` carries no loop; `TauCeti.vertexReflection` is the automorphism obtained
-at such a loopless vertex. In an acyclic quiver every vertex is loopless, by
-`TauCeti.Quiver.IsAcyclic.isEmpty_hom_self`.
+The reflection is built from Mathlib's {name}`Module.preReflection`, taking the linear form to be
+the polarized Tits form paired with $`\alpha_i`. Following that naming,
+{forward}`TauCeti.vertexPreReflection` is available with no hypothesis on $`i`, while the reflection
+identities need $`q(\alpha_i) = 1`, equivalently that $`i` carries no loop;
+{forward}`TauCeti.vertexReflection` is the automorphism obtained at such a loopless vertex. In an
+acyclic quiver every vertex is loopless, by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Acyclic.Basic")}`TauCeti.Quiver.IsAcyclic.isEmpty_hom_self`.
 
-The reflection of the quiver itself, which reverses the arrows at `i`, is
-`TauCeti.Quiver.Reflect` in `TauCeti.RepresentationTheory.Quiver.Reflection.Basic`;
-`TauCeti.RepresentationTheory.Quiver.Reflection.EulerForm` relates the two.
+The reflection of the quiver itself, which reverses the arrows at $`i`, is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Reflection.Basic")}`TauCeti.Quiver.Reflect` in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.Basic`;
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Reflection.EulerForm` relates the two.
 
 ## Main definitions and results
 
-* `TauCeti.vertexPreReflection`: the map `sᵢ`, as a `ℤ`-linear endomorphism of the
-  dimension-vector lattice, defined at every vertex.
-* `TauCeti.vertexReflection`: the same map at a loopless vertex, where it is a genuine
+* {forward}`TauCeti.vertexPreReflection`: the map $`s_i`, as a $`\mathbb{Z}`-linear endomorphism of
+  the dimension-vector lattice, defined at every vertex.
+* {forward}`TauCeti.vertexReflection`: the same map at a loopless vertex, where it is a genuine
   reflection, packaged as a linear automorphism.
-* `TauCeti.titsForm_vertexPreReflection`: the simple reflection at a loopless vertex preserves
-  the Tits form; `TauCeti.titsPolarForm_vertexPreReflection` is the bilinear counterpart.
-* `TauCeti.bijOn_vertexPreReflection`: consequently the simple reflection permutes each level set
-  of the Tits form, in particular the roots `q(d) = 1`.
+* {forward}`TauCeti.titsForm_vertexPreReflection`: the simple reflection at a loopless vertex
+  preserves the Tits form; {forward}`TauCeti.titsPolarForm_vertexPreReflection` is the bilinear
+  counterpart.
+* {forward}`TauCeti.bijOn_vertexPreReflection`: consequently the simple reflection permutes each
+  level set of the Tits form, in particular the roots $`q(d) = 1`.
 
 ## References
 
-See Derksen--Weyman, *An Introduction to Quiver Representations*.
+See Derksen--Weyman, _An Introduction to Quiver Representations_.
 -/
 
 public section
@@ -54,13 +61,13 @@ universe u v
 
 variable (Q : Type u) [Quiver.{v} Q] [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)] [DecidableEq Q]
 
-/-- The simple reflection `sᵢ` at a vertex `i`, acting on dimension vectors by
-`d ↦ d - ⟨αᵢ, d⟩ αᵢ` for the polarized Tits form and the simple dimension vector
-`αᵢ = Pi.single i 1`.
+/-- The simple reflection $`s_i` at a vertex {lean}`i`, acting on dimension vectors by
+$`d \mapsto d - \langle\alpha_i, d\rangle \alpha_i` for the polarized Tits form and the simple
+dimension vector $`\alpha_i`, given by {name}`Pi.single` applied to $`i` and $`1`.
 
-No hypothesis on `i` is imposed here, following `Module.preReflection`; the reflection identities
-hold at a loopless vertex, where `⟨αᵢ, αᵢ⟩ = 2`, and there `vertexReflection` packages this map
-as an automorphism. -/
+No hypothesis on {lean}`i` is imposed here, following {name}`Module.preReflection`; the reflection
+identities hold at a loopless vertex, where $`\langle\alpha_i, \alpha_i\rangle = 2`, and there
+{forward}`vertexReflection` packages this map as an automorphism. -/
 noncomputable def vertexPreReflection (i : Q) : Module.End ℤ (Q → ℤ) :=
   Module.preReflection (Pi.single i 1) (titsPolarForm Q (Pi.single i 1))
 
@@ -69,7 +76,7 @@ theorem vertexPreReflection_apply (i : Q) (d : Q → ℤ) :
     vertexPreReflection Q i d = d - titsPolarForm Q (Pi.single i 1) d • Pi.single i 1 :=
   Module.preReflection_apply _ _ _
 
-/-- Away from `i`, the simple reflection at `i` leaves a dimension vector unchanged. -/
+/-- Away from {lean}`i`, the simple reflection at {lean}`i` leaves a dimension vector unchanged. -/
 theorem vertexPreReflection_apply_of_ne (i : Q) (d : Q → ℤ) {v : Q} (hv : v ≠ i) :
     vertexPreReflection Q i d v = d v := by
   rw [vertexPreReflection_apply]
@@ -85,7 +92,8 @@ theorem vertexPreReflection_apply_self (i : Q) (d : Q → ℤ) :
   ring
 
 /-- At a loopless vertex the reflected coordinate is the classical formula
-`-dᵢ + ∑_{v ≠ i} (#(i ⟶ v) + #(v ⟶ i)) d_v`, the sum running over the neighbours of `i`. -/
+$`-d_i + \sum_{v \ne i} \left(\#(i \longrightarrow v) + \#(v \longrightarrow i)\right) d_v`, the sum
+running over the neighbours of {lean}`i`. -/
 theorem vertexPreReflection_apply_self_of_isEmpty {i : Q} (h : IsEmpty (i ⟶ i)) (d : Q → ℤ) :
     vertexPreReflection Q i d i
       = -d i + ∑ v ∈ Finset.univ.erase i,
@@ -103,8 +111,8 @@ theorem vertexPreReflection_single_self {i : Q} (h : IsEmpty (i ⟶ i)) :
     vertexPreReflection Q i (Pi.single i 1) = -Pi.single i 1 :=
   Module.preReflection_apply_self (titsPolarForm_single_self_of_isEmpty Q h)
 
-/-- The simple reflection at `i` adds a multiple of `αᵢ` to any other simple dimension vector, the
-multiple being the number of arrows joining the two vertices in either direction. -/
+/-- The simple reflection at {lean}`i` adds a multiple of $`\alpha_i` to any other simple dimension
+vector, the multiple being the number of arrows joining the two vertices in either direction. -/
 theorem vertexPreReflection_single_of_ne (i : Q) {j : Q} (hj : j ≠ i) :
     vertexPreReflection Q i (Pi.single j 1)
       = Pi.single j 1
@@ -112,8 +120,8 @@ theorem vertexPreReflection_single_of_ne (i : Q) {j : Q} (hj : j ≠ i) :
   rw [vertexPreReflection_apply, titsPolarForm_single_single, ite_eq_right (Ne.symm hj), mul_zero,
     zero_sub, neg_smul, sub_neg_eq_add]
 
-/-- The simple reflection fixes every dimension vector orthogonal to `αᵢ` for the polarized Tits
-form. -/
+/-- The simple reflection fixes every dimension vector orthogonal to $`\alpha_i` for the polarized
+Tits form. -/
 theorem vertexPreReflection_apply_of_titsPolarForm_eq_zero (i : Q) {d : Q → ℤ}
     (hd : titsPolarForm Q (Pi.single i 1) d = 0) :
     vertexPreReflection Q i d = d := by
@@ -166,7 +174,7 @@ theorem titsPolarForm_vertexPreReflection {i : Q} (h : IsEmpty (i ⟶ i)) (d e :
   linarith
 
 /-- The simple reflection at a loopless vertex permutes every level set of the Tits form; taking
-the level `1` this says that it permutes the roots of `Q`. -/
+the level $`1` this says that it permutes the roots of {lean}`Q`. -/
 theorem bijOn_vertexPreReflection {i : Q} (h : IsEmpty (i ⟶ i)) (n : ℤ) :
     Set.BijOn (vertexPreReflection Q i) {d : Q → ℤ | titsForm Q d = n}
       {d : Q → ℤ | titsForm Q d = n} := by

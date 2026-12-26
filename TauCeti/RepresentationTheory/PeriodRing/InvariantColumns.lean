@@ -8,71 +8,83 @@ module
 public import TauCeti.RepresentationTheory.PeriodRing.Admissible
 
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with invariant columns for representations over period rings
 
-For a representation `ρ` of a monoid `G` on a module `T` with finite basis `e : Basis ι R T` over a
-commutative semiring `R`, a matrix `M : Matrix ι κ B` over an `R`-algebra `B` with a `G`-action has
-**invariant columns** (`Representation.HasInvariantColumns`) when
-`(LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·) = M` for every `g : G`.
+For a representation $`\rho` of a monoid $`G` on a module $`T` with finite basis
+$`e : \operatorname{Basis}(\iota, R, T)` over a commutative semiring $`R`, a matrix
+$`M : \operatorname{Matrix}(\iota, \kappa, B)` over an $`R`-algebra $`B` with a $`G`-action has
+*invariant columns* ({forward}`Representation.HasInvariantColumns`) when
+$`\operatorname{map}(\operatorname{toMatrix}(e, e, \rho(g)), \operatorname{algebraMap}(R, B)) \cdot \operatorname{map}(M, g \cdot) = M`
+for every $`g : G`.
 
-Geometrically, when `B` is a commutative semiring with a `MulSemiringAction G B` commuting with
-`R` (`SMulCommClass G R B`), this matrix equation means that the columns
-`∑ i, M i j • (1 ⊗ₜ e i)` in `B ⊗[R] T` are fixed by the diagonal `G`-action `g ⊗ ρ g`,
-implemented as `TensorProduct.map (MulSemiringAction.toAlgHom R B g).toLinearMap (ρ g)`
-(`Representation.hasInvariantColumns_iff_tensorProduct_map`), which agrees directly with
-`Representation.periodAction` in `TauCeti.RepresentationTheory.PeriodRing.Admissible`
-(`Representation.periodAction_apply`,
-`Representation.hasInvariantColumns_iff_mem_periodInvariants`).
-Thus an invertible matrix `M : GL ι B` with invariant columns is a period matrix expressing a
-`B`-basis of `G`-invariant vectors of `B ⊗[R] T` in the base-changed basis `e.baseChange B`; its
-existence is equivalent to having such a `B`-basis of invariants and, when `B` is a commutative
-ring and the `E`-module of period invariants is free, holds in particular whenever `ρ` is
-`B`-admissible (`Function.Bijective (ρ.periodComparison B E)`). Given an invertible period
-matrix `M`, the equivariance of an `R`-linear functional `f : T →ₗ[R] B` reduces to `G`-invariance
-of its frame-coordinate row `(f ∘ e) ᵥ* M`, and the rows of `M⁻¹` yield a dual frame of
-`G`-equivariant functionals.
+Geometrically, when $`B` is a commutative semiring with a {name}`MulSemiringAction` of $`G` on $`B`
+commuting with $`R` ({name}`SMulCommClass` for $`G`, $`R` and $`B`), this matrix equation means that
+the columns $`\sum_i M_{ij} \cdot (1 \otimes e_i)` in $`B \otimes_{R} T` are fixed by the diagonal
+$`G`-action $`g \otimes \rho g`, implemented as $`g \otimes \rho(g)`
+({forward}`Representation.hasInvariantColumns_iff_tensorProduct_map`), which agrees directly with
+{name}`Representation.periodAction` in {module}`TauCeti.RepresentationTheory.PeriodRing.Admissible`
+({name}`Representation.periodAction_apply`,
+{forward}`Representation.hasInvariantColumns_iff_mem_periodInvariants`). Thus an invertible matrix
+$`M : \operatorname{GL} \iota B` with invariant columns is a period matrix expressing a $`B`-basis
+of $`G`-invariant vectors of $`B \otimes_{R} T` in the base-changed basis
+{name}`Module.Basis.baseChange` of $`e` to $`B`; its existence is equivalent to having such a
+$`B`-basis of invariants and, when $`B` is a commutative ring and the $`E`-module of period
+invariants is free, holds in particular whenever $`\rho` is $`B`-admissible (bijectivity of
+{name}`Representation.periodComparison` of $`\rho` for $`B` and $`E`). Given an invertible period
+matrix $`M`, the equivariance of an $`R`-linear functional $`f` from $`T` to $`B` reduces to
+$`G`-invariance of its frame-coordinate row $`(f \circ e) \cdot M`, and the rows of $`M^{-1}` yield
+a dual frame of $`G`-equivariant functionals.
 
 ## Main definitions and results
 
-* `Representation.HasInvariantColumns`, `Representation.hasInvariantColumns_iff`: the
-  invariant-columns predicate `(ρ g) * (g • M) = M` and its characterization.
-* `Representation.HasInvariantColumns.map`, `Representation.HasInvariantColumns.mul_right`:
-  stability under `G`-equivariant `R`-algebra homomorphisms and right multiplication by `G`-fixed
-  matrices.
-* `Representation.baseChange_equivFun_tensorProduct_map_sum_smul` and
-  `Representation.hasInvariantColumns_iff_tensorProduct_map`: coordinate action of `g ⊗ ρ g` on
-  columns `∑ i, M i j • (1 ⊗ₜ e i)` and the resulting equivalence with `HasInvariantColumns`.
-* `Representation.exists_gl_hasInvariantColumns_of_basis`,
-  `Representation.HasInvariantColumns.exists_invariant_basis`: equivalence between invertible
-  invariant-column matrices `M : GL ι B` and `B`-bases `u` of `G`-invariant vectors of `B ⊗[R] T`
-  satisfying `u j = ∑ i, M.val i j • (1 ⊗ₜ e i)`.
-* `Representation.forall_apply_eq_smul_iff_vecMul_eq`,
-  `Representation.HasInvariantColumns.forall_apply_eq_smul_iff`,
-  `Representation.HasInvariantColumns.constr_inv_apply_smul`: equivariance of functionals
-  `T →ₗ[R] B` via frame coordinates `(f ∘ e) ᵥ* M`, and `G`-equivariance of the dual-frame
-  functionals defined by rows of `M⁻¹`.
-* `Representation.hasInvariantColumns_iff_mem_periodInvariants`,
-  `Representation.exists_gl_hasInvariantColumns_of_periodComparison_bijective`: link to
-  `Representation.periodAction` and `Representation.periodInvariants`, and, over a commutative ring
-  `B`, existence of an invertible period matrix with its invariant `B`-basis whenever `ρ` is
-  `B`-admissible and its `E`-module of period invariants is free.
+* {forward}`Representation.HasInvariantColumns`, {forward}`Representation.hasInvariantColumns_iff`:
+  the invariant-columns predicate $`(\rho(g)) \cdot (g \cdot M) = M` and its characterization.
+* {forward}`Representation.HasInvariantColumns.map`,
+  {forward}`Representation.HasInvariantColumns.mul_right`: stability under $`G`-equivariant
+  $`R`-algebra homomorphisms and right multiplication by $`G`-fixed matrices.
+* {forward}`Representation.baseChange_equivFun_tensorProduct_map_sum_smul` and
+  {forward}`Representation.hasInvariantColumns_iff_tensorProduct_map`: coordinate action of
+  $`g \otimes \rho g` on columns $`\sum_i M_{ij} \cdot (1 \otimes e_i)` and the resulting
+  equivalence with {forward (full := Representation.HasInvariantColumns)}`HasInvariantColumns`.
+* {forward}`Representation.exists_gl_hasInvariantColumns_of_basis`,
+  {forward}`Representation.HasInvariantColumns.exists_invariant_basis`: equivalence between
+  invertible invariant-column matrices $`M : \operatorname{GL} \iota B` and $`B`-bases $`u` of
+  $`G`-invariant vectors of $`B \otimes_{R} T` satisfying
+  $`u_j = \sum_i M_{ij} \cdot (1 \otimes e_i)`.
+* {forward}`Representation.forall_apply_eq_smul_iff_vecMul_eq`,
+  {forward}`Representation.HasInvariantColumns.forall_apply_eq_smul_iff`,
+  {forward}`Representation.HasInvariantColumns.constr_inv_apply_smul`: equivariance of functionals
+  $`R`-linear maps from $`T` to $`B` via frame coordinates $`(f \circ e) \cdot M`, and
+  $`G`-equivariance of the dual-frame functionals defined by rows of $`M^{-1}`.
+* {forward}`Representation.hasInvariantColumns_iff_mem_periodInvariants`,
+  {forward}`Representation.exists_gl_hasInvariantColumns_of_periodComparison_bijective`: link to
+  {name}`Representation.periodAction` and {name}`Representation.periodInvariants`, and, over a
+  commutative ring $`B`, existence of an invertible period matrix with its invariant $`B`-basis
+  whenever $`\rho` is $`B`-admissible and its $`E`-module of period invariants is free.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), 113–184.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Section 5.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994), 113–184.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Section 5.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean` (`New.Period.HasInvariantColumns`,
-`New.Period.IsCrystalline.exists_hasInvariantColumns`, `New.Period.HasInvariantColumns.frobTwist`)
-and `src/Lib/PadicHodge/Kisin/FrameTheorem.lean`
-(`New.Lift.KummerChart.JumpLattice.equivariant_iff_basisValues`, `mem_forms_iff`, and the
-inverse-row functional construction in `phiInvToBdR_frobE_pow_mul_mem_of_forall_crysForms`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis] (the source's
+invariant-columns predicate, the source's existence lemma for crystalline representations, the
+source's Frobenius-twist lemma) and [src/Lib/PadicHodge/Kisin/FrameTheorem.lean][FrameTheorem] (the
+source's equivariance criterion via basis values, the source's membership criterion for forms, and
+the inverse-row functional construction in the source's auxiliary lemma on crystalline forms).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
+[FrameTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/FrameTheorem.lean
 -/
 
 public section
@@ -87,33 +99,37 @@ section Basic
 variable {R G T ι : Type*} [CommSemiring R] [Monoid G] [AddCommMonoid T] [Module R T]
   [Fintype ι] [DecidableEq ι]
 
-/-- A matrix `M : Matrix ι κ B` has **invariant columns** for `ρ` in a finite basis
-`e : Basis ι R T` if `(LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·) = M`
-for every `g : G`.
+/-- A matrix {lean}`M : Matrix ι κ B` has *invariant columns* for {lean}`ρ` in a finite basis
+{lean}`e : Basis ι R T` if
+$`\operatorname{map}(\operatorname{toMatrix}(e, e, \rho(g)), \operatorname{algebraMap}(R, B)) \cdot \operatorname{map}(M, g \cdot) = M`
+for every $`g : G`.
 
-Equivalently, when `B` is a commutative semiring with a `MulSemiringAction G B` satisfying
-`SMulCommClass G R B`, the columns `∑ i, M i j • (1 ⊗ₜ e i)` are fixed by
-`TensorProduct.map (MulSemiringAction.toAlgHom R B g).toLinearMap (ρ g)` on `B ⊗[R] T`
-(`hasInvariantColumns_iff_tensorProduct_map`), which agrees with `Representation.periodAction`
-(`periodAction_apply`,
-`hasInvariantColumns_iff_mem_periodInvariants`). Thus an invertible `M : GL ι B` is a period
-matrix for a `B`-basis of `G`-invariant vectors (existing in particular over a commutative ring `B`
-for any `B`-admissible representation whose `E`-module of period invariants is free, via
-`Representation.periodComparison`) and yields a dual frame of `G`-equivariant
-functionals. -/
+Equivalently, when {lean}`B` is a commutative semiring with a {lean}`MulSemiringAction G B`
+satisfying {lean}`SMulCommClass G R B`, the columns $`\sum_i M_{ij} \cdot (1 \otimes e_i)` are fixed
+by the map {name}`TensorProduct.map` of {name}`MulSemiringAction.toAlgHom` for $`R`, $`B`, $`g` (as
+a linear map, {name}`AlgHom.toLinearMap`) and $`\rho(g)` on $`B \otimes_{R} T`
+({forward}`hasInvariantColumns_iff_tensorProduct_map`), which agrees with
+{name}`Representation.periodAction` ({name}`periodAction_apply`,
+{forward}`hasInvariantColumns_iff_mem_periodInvariants`). Thus an invertible {lean}`M : GL ι B` is a
+period matrix for a {lean}`B`-basis of {lean}`G`-invariant vectors (existing in particular over a
+commutative ring {lean}`B` for any {lean}`B`-admissible representation whose $`E`-module of period
+invariants is free, via {name}`Representation.periodComparison`) and yields a dual frame of
+{lean}`G`-equivariant functionals. -/
 def HasInvariantColumns (ρ : Representation R G T) (e : Basis ι R T)
     {κ B : Type*} [Semiring B] [Algebra R B] [SMul G B] (M : Matrix ι κ B) : Prop :=
   ∀ g : G, (LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·) = M
 
-/-- `M` has invariant columns for `(ρ, e)` iff
-`(LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·) = M` for every `g : G`. -/
+/-- {lean}`M` has invariant columns for $`(\rho, e)` iff
+$`\operatorname{map}(\operatorname{toMatrix}(e, e, \rho(g)), \operatorname{algebraMap}(R, B)) \cdot \operatorname{map}(M, g \cdot) = M`
+for every $`g : G`. -/
 theorem hasInvariantColumns_iff {ρ : Representation R G T} {e : Basis ι R T}
     {κ B : Type*} [Semiring B] [Algebra R B] [SMul G B] {M : Matrix ι κ B} :
     ρ.HasInvariantColumns e M ↔
       ∀ g : G, (LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·) = M :=
   Iff.rfl
 
-/-- An `R`-algebra homomorphism commuting with the `G`-action preserves `HasInvariantColumns`. -/
+/-- An {lean}`R`-algebra homomorphism commuting with the {lean}`G`-action preserves
+{name}`HasInvariantColumns`. -/
 theorem HasInvariantColumns.map {ρ : Representation R G T} {e : Basis ι R T}
     {κ B B' : Type*} [Semiring B] [Algebra R B] [SMul G B]
     [Semiring B'] [Algebra R B'] [SMul G B'] {M : Matrix ι κ B}
@@ -124,7 +140,7 @@ theorem HasInvariantColumns.map {ρ : Representation R G T} {e : Basis ι R T}
   rw [Matrix.map_mul (f := φ)] at h
   simpa only [Matrix.map_map, Function.comp_def, AlgHom.commutes, hφ] using h
 
-/-- Right multiplication by a `G`-fixed matrix preserves `HasInvariantColumns`. -/
+/-- Right multiplication by a {lean}`G`-fixed matrix preserves {name}`HasInvariantColumns`. -/
 theorem HasInvariantColumns.mul_right {ρ : Representation R G T} {e : Basis ι R T}
     {κ μ B : Type*} [Fintype κ] [Semiring B] [Algebra R B] [MulSemiringAction G B]
     {M : Matrix ι κ B} {Y : Matrix κ μ B}
@@ -144,8 +160,10 @@ variable {R G T ι B : Type*} [CommSemiring R] [Monoid G] [AddCommMonoid T] [Mod
   [Fintype ι] [DecidableEq ι] [CommSemiring B] [Algebra R B] [MulSemiringAction G B]
   [SMulCommClass G R B]
 
-/-- Applying `g ⊗ ρ g` to the `j`-th column `∑ i, M i j • (1 ⊗ₜ e i)` produces the `j`-th column
-of `(LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·)` in `e.baseChange B`. -/
+/-- Applying $`g \otimes \rho g` to the {lean}`j`-th column $`\sum_i M_{ij} \cdot (1 \otimes e_i)`
+produces the {lean}`j`-th column of
+{lean}`(LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * M.map (g • ·)` in
+{lean}`e.baseChange B`. -/
 theorem baseChange_equivFun_tensorProduct_map_sum_smul {κ : Type*} (ρ : Representation R G T)
     (e : Basis ι R T) (M : Matrix ι κ B) (g : G) (j : κ) :
     (e.baseChange B).equivFun
@@ -156,8 +174,8 @@ theorem baseChange_equivFun_tensorProduct_map_sum_smul {κ : Type*} (ρ : Repres
   ext k
   simp [Matrix.mulVec, dotProduct, Matrix.mul_apply, MulSemiringAction.toAlgHom_apply]
 
-/-- `M` has invariant columns for `(ρ, e)` iff each column vector `∑ i, M i j • (1 ⊗ₜ e i)` in
-`B ⊗[R] T` is fixed by `g ⊗ ρ g`. -/
+/-- {lean}`M` has invariant columns for $`(\rho, e)` iff each column vector
+$`\sum_i M_{ij} \cdot (1 \otimes e_i)` in $`B \otimes_{R} T` is fixed by $`g \otimes \rho g`. -/
 theorem hasInvariantColumns_iff_tensorProduct_map {κ : Type*} (ρ : Representation R G T)
     (e : Basis ι R T) (M : Matrix ι κ B) :
     ρ.HasInvariantColumns e M ↔
@@ -168,8 +186,9 @@ theorem hasInvariantColumns_iff_tensorProduct_map {κ : Type*} (ρ : Representat
     baseChange_equivFun_tensorProduct_map_sum_smul, e.baseChange_equivFun_sum_smul, funext_iff]
   exact ⟨fun h g j k ↦ congrFun₂ (h g) k j, fun h g ↦ Matrix.ext fun k j ↦ h g j k⟩
 
-/-- A `B`-basis `u` of `G`-invariant vectors of `B ⊗[R] T` indexed by `ι` yields `M : GL ι B` with
-invariant columns representing `u` in `e.baseChange B`. -/
+/-- A {lean}`B`-basis {lean}`u` of {lean}`G`-invariant vectors of $`B \otimes_{R} T` indexed by
+{lean}`ι` yields $`M : \operatorname{GL} \iota B` with invariant columns representing {lean}`u` in
+{lean}`e.baseChange B`. -/
 theorem exists_gl_hasInvariantColumns_of_basis (ρ : Representation R G T) (e : Basis ι R T)
     (u : Basis ι B (B ⊗[R] T))
     (hu : ∀ (g : G) (j : ι),
@@ -187,8 +206,9 @@ theorem exists_gl_hasInvariantColumns_of_basis (ρ : Representation R G T) (e : 
   rw [hvec]
   exact hu g j
 
-/-- Conversely, `M : GL ι B` with invariant columns yields a `B`-basis `u` of `G`-invariant vectors
-whose elements are the columns `∑ i, M.val i j • (1 ⊗ₜ e i)`. -/
+/-- Conversely, {lean}`M : GL ι B` with invariant columns yields a {lean}`B`-basis $`u` of
+{lean}`G`-invariant vectors whose elements are the columns $`\sum_i M_{ij} \cdot (1 \otimes e_i)`.
+-/
 theorem HasInvariantColumns.exists_invariant_basis {ρ : Representation R G T} {e : Basis ι R T}
     {M : Matrix.GeneralLinearGroup ι B} (hM : ρ.HasInvariantColumns e M.val) :
     ∃ u : Basis ι B (B ⊗[R] T),
@@ -206,8 +226,9 @@ theorem HasInvariantColumns.exists_invariant_basis {ρ : Representation R G T} {
   rw [hcol]
   exact (hasInvariantColumns_iff_tensorProduct_map ρ e M.val).mp hM g j
 
-/-- For a unit matrix `A` with `(ρ g) * (g • A) = A`, two functionals `f, f' : T →ₗ[R] B` satisfy
-`f' (ρ g t) = g • f t` for all `t` iff `(f' ∘ e) ᵥ* A = g • ((f ∘ e) ᵥ* A)`. -/
+/-- For a unit matrix {lean}`A` with $`(\rho(g)) \cdot (g \cdot A) = A`, two functionals $`f, f'`,
+$`R`-linear maps from $`T` to $`B`, satisfy $`f'(\rho(g)(t)) = g \cdot f(t)` for all $`t` iff
+{lean}`(f' ∘ e) ᵥ* A = g • ((f ∘ e) ᵥ* A)`. -/
 theorem forall_apply_eq_smul_iff_vecMul_eq (ρ : Representation R G T) (e : Basis ι R T)
     (g : G) {A : Matrix ι ι B} (hA : IsUnit A)
     (hcol : (LinearMap.toMatrix e e (ρ g)).map (algebraMap R B) * A.map (g • ·) = A)
@@ -243,15 +264,16 @@ theorem forall_apply_eq_smul_iff_vecMul_eq (ρ : Representation R G T) (e : Basi
   simpa only [LinearMap.comp_apply, AlgHom.toLinearMap_apply,
     MulSemiringAction.toAlgHom_apply] using LinearMap.congr_fun heq t
 
-/-- For a unit matrix `M` with invariant columns, `f : T →ₗ[R] B` is `G`-equivariant iff its
-frame-coordinate row `(f ∘ e) ᵥ* M` is fixed by every `g : G`. -/
+/-- For a unit matrix {lean}`M` with invariant columns, {lean}`f : T →ₗ[R] B` is
+{lean}`G`-equivariant iff its frame-coordinate row {lean}`(f ∘ e) ᵥ* M` is fixed by every $`g : G`.
+-/
 theorem HasInvariantColumns.forall_apply_eq_smul_iff {ρ : Representation R G T} {e : Basis ι R T}
     {M : Matrix ι ι B} (hM : ρ.HasInvariantColumns e M) (hM_unit : IsUnit M) (f : T →ₗ[R] B) :
     (∀ (g : G) (t : T), f (ρ g t) = g • f t) ↔ ∀ g : G, g • ((f ∘ e) ᵥ* M) = (f ∘ e) ᵥ* M :=
   forall_congr' fun g ↦ (forall_apply_eq_smul_iff_vecMul_eq ρ e g hM_unit (hM g) f f).trans eq_comm
 
-/-- For `M : GL ι B` with invariant columns and `ν : ι`, the dual-frame functional
-`e.constr R (M⁻¹.val ν)` is `G`-equivariant. -/
+/-- For {lean}`M : GL ι B` with invariant columns and $`\nu : \iota`, the dual-frame functional
+{lean}`e.constr R (M⁻¹.val ν)` is {lean}`G`-equivariant. -/
 theorem HasInvariantColumns.constr_inv_apply_smul {ρ : Representation R G T} {e : Basis ι R T}
     {M : Matrix.GeneralLinearGroup ι B} (hM : ρ.HasInvariantColumns e M.val) (ν : ι) (g : G)
     (t : T) :
@@ -269,8 +291,8 @@ theorem HasInvariantColumns.constr_inv_apply_smul {ρ : Representation R G T} {e
 
 end Action
 
-/-- `M : Matrix ι κ B` has invariant columns for `(ρ, e)` iff each column
-`∑ i, M i j • (1 ⊗ₜ e i)` lies in `ρ.periodInvariants B E`. -/
+/-- {lean}`M : Matrix ι κ B` has invariant columns for $`(\rho, e)` iff each column
+$`\sum_i M_{ij} \cdot (1 \otimes e_i)` lies in {lean}`ρ.periodInvariants B E`. -/
 theorem hasInvariantColumns_iff_mem_periodInvariants {F E G V ι κ B : Type*} [CommSemiring F]
     [CommSemiring E] [Monoid G] [AddCommMonoid V] [Module F V] [Fintype ι] [DecidableEq ι]
     [CommSemiring B] [Algebra F B] [MulSemiringAction G B] [SMulCommClass G F B] [Algebra E B]
@@ -281,10 +303,11 @@ theorem hasInvariantColumns_iff_mem_periodInvariants {F E G V ι κ B : Type*} [
   simp only [mem_periodInvariants_iff, periodAction_apply]
   exact forall_comm
 
-/-- A `B`-admissible representation (`Function.Bijective (ρ.periodComparison B E)`) with finite
-basis `e : Basis ι F V` and free `E`-module of invariants `ρ.periodInvariants B E` admits an
-invertible matrix `M : GL ι B` with invariant columns together with the `B`-basis `u` of
-`ρ.periodInvariants B E`-elements that its columns represent. -/
+/-- A {lean}`B`-admissible representation ({lean}`Function.Bijective (ρ.periodComparison B E)`) with
+finite basis {lean}`e : Basis ι F V` and free {lean}`E`-module of invariants
+{lean}`ρ.periodInvariants B E` admits an invertible matrix $`M : \operatorname{GL} \iota B` with
+invariant columns together with the {lean}`B`-basis $`u` of {lean}`ρ.periodInvariants B E`-elements
+that its columns represent. -/
 theorem exists_gl_hasInvariantColumns_of_periodComparison_bijective
     {F E G V ι B : Type*} [CommSemiring F] [CommSemiring E] [Monoid G] [AddCommMonoid V]
     [Module F V] [Fintype ι] [DecidableEq ι] [CommRing B] [Algebra F B]

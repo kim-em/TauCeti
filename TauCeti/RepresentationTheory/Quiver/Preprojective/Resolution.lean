@@ -10,30 +10,32 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Sinkless
 import Mathlib.Algebra.DirectSum.Module
 
+set_option doc.verso true
+
 /-!
 # Projective resolutions of preprojective vertex modules
 
-For a finite quiver `Q`, write `Π = Π_k(Q)`. The right vertex projective `e_v Π` consists of
-path classes ending at `v`. Right modules are represented as left modules over `Πᵐᵒᵖ`.
+For a finite quiver $`Q`, write $`\Pi = \Pi_k(Q)`. The right vertex projective $`e_v \Pi` consists
+of path classes ending at $`v`. Right modules are represented as left modules over $`\Pi^{mop}`.
 This file bundles the two maps of the preprojective Koszul complex as right-module maps:
 
-`e_v Π → ⨁_{b : i → v} e_i Π → e_v Π`,
+$`e_v \Pi \to \bigoplus_{b : i \to v} e_i \Pi \to e_v \Pi`,
 
-with formulas `y ↦ (ε_b b* y)_b` and `(z_b) ↦ ∑_b b z_b`. Multiplication is
-later-factor-first. The finite direct sum is implemented as a dependent function space.
-The cokernel is the vertex augmentation module: the kernel of its quotient map is precisely
-the positive path-degree part of `e_v Π`.
+with formulas $`y \mapsto (\varepsilon_b b^* y)_b` and $`(z_b) \mapsto \sum_b b z_b`. Multiplication
+is later-factor-first. The finite direct sum is implemented as a dependent function space. The
+cokernel is the vertex augmentation module: the kernel of its quotient map is precisely the positive
+path-degree part of $`e_v \Pi`.
 
-The middle exactness is valid over every commutative ring and for every finite quiver.
-When every vertex of `Q` has an outgoing arrow, the first map is injective and the augmented
-complex is a length-two projective resolution. The construction uses the exactness theorems in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex` and the injectivity theorem in
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Sinkless`. This is an ungraded resolution;
-internal shifts and linearity are not asserted here.
+The middle exactness is valid over every commutative ring and for every finite quiver. When every
+vertex of $`Q` has an outgoing arrow, the first map is injective and the augmented complex is a
+length-two projective resolution. The construction uses the exactness theorems in
+{module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Koszul.Complex` and the injectivity
+theorem in {module}`TauCeti.RepresentationTheory.Quiver.Preprojective.Sinkless`. This is an ungraded
+resolution; internal shifts and linearity are not asserted here.
 
 ## References
 
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_,
   Math. Res. Lett. 14 (2007), Sections 2 and 3.
 -/
 
@@ -52,11 +54,11 @@ local notation "Π" => preprojectiveAlgebra k Q
 local notation "π" => preprojectiveMk k Q
 local notation "e" => fun i : Symmetrify Q => π (vertexIdempotent k i)
 
-/-- The right vertex projective `e_i Π`, realized inside `Π` with opposite scalars. -/
+/-- The right vertex projective $`e_i \Pi`, realized inside $`\Pi` with opposite scalars. -/
 noncomputable def preprojectiveRightProjective (i : Symmetrify Q) : Submodule Πᵐᵒᵖ Π :=
   LinearMap.range (LinearMap.mulLeft Πᵐᵒᵖ (e i))
 
-/-- A path class belongs to `e_i Π` exactly when left multiplication by `e_i` fixes it. -/
+/-- A path class belongs to $`e_i \Pi` exactly when left multiplication by $`e_i` fixes it. -/
 @[simp]
 theorem mem_preprojectiveRightProjective_iff (i : Symmetrify Q) (x : Π) :
     x ∈ preprojectiveRightProjective k i ↔ e i * x = x := by
@@ -77,7 +79,8 @@ instance (i : Symmetrify Q) : Module.Projective Πᵐᵒᵖ (preprojectiveRightP
   ext x
   exact (mem_preprojectiveRightProjective_iff k i x).1 x.property
 
-/-- The middle projective of the Koszul complex at `v`, indexed by doubled arrows into `v`. -/
+/-- The middle projective of the Koszul complex at {lean}`v`, indexed by doubled arrows into
+{lean}`v`. -/
 abbrev preprojectiveKoszulMiddle (v : Q) :=
   (i : Symmetrify Q) → (i ⟶ Symmetrify.of.obj v) → preprojectiveRightProjective k i
 
@@ -95,7 +98,7 @@ private theorem arrow_mul_mem_rightProjective {i j : Symmetrify Q} (b : i ⟶ j)
   rw [mem_preprojectiveRightProjective_iff, ← mul_assoc, ← map_mul,
     vertexIdempotent_mul_ofArrow, ite_eq_left rfl]
 
-/-- The first Koszul differential, `y ↦ (ε_b b* y)_b`. -/
+/-- The first Koszul differential, $`y \mapsto (\varepsilon_b b^* y)_b`. -/
 noncomputable def preprojectiveKoszulLeft (v : Q) :
     preprojectiveRightProjective k (Symmetrify.of.obj v) →ₗ[Πᵐᵒᵖ]
       preprojectiveKoszulMiddle k v where
@@ -109,7 +112,7 @@ noncomputable def preprojectiveKoszulLeft (v : Q) :
     ext i b
     simp [MulOpposite.smul_eq_mul_unop, mul_assoc]
 
-/-- The second Koszul differential, `(z_b) ↦ ∑_b b z_b`. -/
+/-- The second Koszul differential, $`(z_b) \mapsto \sum_b b z_b`. -/
 noncomputable def preprojectiveKoszulRight (v : Q) :
     preprojectiveKoszulMiddle k v →ₗ[Πᵐᵒᵖ]
       preprojectiveRightProjective k (Symmetrify.of.obj v) where
@@ -158,7 +161,7 @@ theorem range_preprojectiveKoszulLeft_eq_ker_right (v : Q) :
     exact ⟨⟨y, (mem_preprojectiveRightProjective_iff k _ _).2 hy⟩,
       funext fun i => funext fun b => Subtype.ext (hzy i b).symm⟩
 
-/-- The vertex augmentation module, the cokernel of the incoming-arrow map on `e_v Π`.
+/-- The vertex augmentation module, the cokernel of the incoming-arrow map on $`e_v \Pi`.
 Its quotient kernel is precisely the positive path-degree part. -/
 abbrev preprojectiveVertexModule (v : Q) :=
   preprojectiveRightProjective k (Symmetrify.of.obj v) ⧸
@@ -206,8 +209,8 @@ theorem preprojectiveVertexAugmentation_surjective (v : Q) :
     Function.Surjective (preprojectiveVertexAugmentation k v) :=
   Submodule.mkQ_surjective _
 
-/-- The left Koszul differential is injective exactly when no nonzero element of `e_v Π`
-is annihilated by every doubled arrow leaving `v`. The signs in the differential are units,
+/-- The left Koszul differential is injective exactly when no nonzero element of $`e_v \Pi`
+is annihilated by every doubled arrow leaving {lean}`v`. The signs in the differential are units,
 including in characteristic two. -/
 theorem preprojectiveKoszulLeft_injective_iff (v : Q) :
     Function.Injective (preprojectiveKoszulLeft k v) ↔
@@ -245,8 +248,8 @@ theorem preprojectiveKoszulLeft_injective (hQ : ∀ u : Q, ∃ w, Nonempty (u �
 
 /-! ### The augmented chain complex -/
 
-/-- The right-module Koszul chain complex, supported in degrees zero, one and two.
-Its term identifications and differential formulas are those of `ModuleCatLengthTwo.complex`. -/
+/-- The right-module Koszul chain complex, supported in degrees zero, one and two. Its term
+identifications and differential formulas are those of {name}`ModuleCatLengthTwo.complex`. -/
 noncomputable def preprojectiveKoszulComplex (v : Q) :
     ChainComplex (ModuleCat.{max u v w} Πᵐᵒᵖ) ℕ :=
   ModuleCatLengthTwo.complex (preprojectiveKoszulLeft k v) (preprojectiveKoszulRight k v)
@@ -263,8 +266,8 @@ theorem preprojectiveKoszulComplex_def (v : Q) :
 homological degrees zero, one and two, with the Koszul maps as differentials. This is a
 resolution over the opposite algebra, hence of right preprojective modules.
 The term identifications and augmentation formula are supplied by
-`ModuleCatLengthTwo.projectiveResolutionXIso` and
-`ModuleCatLengthTwo.projectiveResolution_π_f_zero`. -/
+{name}`ModuleCatLengthTwo.projectiveResolutionXIso` and
+{name}`ModuleCatLengthTwo.projectiveResolution_π_f_zero`. -/
 noncomputable def preprojectiveKoszulProjectiveResolution
     (hQ : ∀ u : Q, ∃ w, Nonempty (u ⟶ w)) (v : Q) :
     ProjectiveResolution (ModuleCat.of Πᵐᵒᵖ (preprojectiveVertexModule k v)) :=

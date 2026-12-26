@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Grading
 
+set_option doc.verso true
+
 /-!
 # The path-length grading of the signless preprojective algebra
 
@@ -35,7 +37,8 @@ theorem isHomogeneous_signlessPreprojectiveIdeal :
   obtain ⟨v, rfl⟩ := hx
   exact ⟨2, signlessPreprojectiveRelator_mem_grade_two k v⟩
 
-/-- The degree-`n` piece of the signless preprojective algebra, induced from the path algebra. -/
+/-- The degree-{lean}`n` piece of the signless preprojective algebra, induced from the path algebra.
+-/
 noncomputable def signlessPreprojectiveGrade (n : ℕ) :
     Submodule k (signlessPreprojectiveAlgebra k R) :=
   TauCeti.GradedAlgebra.quotientPiece (grade k R) (signlessPreprojectiveIdeal k R).asIdeal n

@@ -7,60 +7,65 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded derivations of a path algebra, freely determined by the arrows
 
-Give every arrow `e` of a finite quiver `Q` an integer degree `wt e`. The path algebra `kQ` is then
-`ℤ`-graded by `TauCeti.PathAlgebra.gradeBy k wt`, and a *degree `+1` graded derivation* of `kQ` is a
-`k`-linear endomorphism `d` obeying the signed Leibniz rule
+Give every arrow $`e` of a finite quiver $`Q` an integer degree $`\operatorname{wt}(e)`. The path
+algebra $`kQ` is then $`\mathbb{Z}`-graded by {name}`TauCeti.PathAlgebra.gradeBy` at $`k` and
+$`\operatorname{wt}`, and a _degree $`+1` graded derivation_ of $`kQ` is a $`k`-linear
+endomorphism $`d` obeying the signed Leibniz rule
 
-```text
-d (x * y) = d x * y + (-1) ^ p • (x * d y)
+$$`d(x y) = d(x)\, y + (-1)^p \, (x \, d(y))`
+
+for a left factor $`x` homogeneous of degree $`p`.
+
+Such a derivation is free on the arrows. An assignment $`f` sending an arrow
+$`e : a \longrightarrow b` into the corner $`e_b (kQ) e_a` extends to the graded derivation
+{forward}`TauCeti.PathAlgebra.liftDerivation`, which kills every vertex idempotent and takes the
+value $`f(e)` on $`e`, and it is the only one. Its value on a path is read off from the recursion
+
 ```
-
-for a left factor `x` homogeneous of degree `p`.
-
-Such a derivation is free on the arrows. An assignment `f` sending an arrow `e : a ⟶ b` into the
-corner `e_b (kQ) e_a` extends to the graded derivation `TauCeti.PathAlgebra.liftDerivation`, which
-kills every vertex idempotent and takes the value `f e` on `e`, and it is the only one. Its value on
-a path is read off from the recursion
-
-```text
 d (e ⬝ p) = f e ⬝ p + (-1) ^ (wt e) • (e ⬝ d p),
 ```
 
-which the later-factor-first multiplication of Tau Ceti turns into an induction along `cons`.
+which the later-factor-first multiplication of Tau Ceti turns into an induction along
+{name}`Quiver.Path.cons`.
 
-The derivation is graded for *every* arrow weight at once: if a second weight `g`, valued in any
-additive commutative monoid, gives `f e` the degree `g e + δ` for one fixed shift `δ`, then `d`
-raises the `g`-degree by `δ`. Taking `g = wt` and `δ = 1` is the cohomological statement, and a
-second weight with `δ = 0` is the Adams grading of a differential graded path algebra.
+The derivation is graded for _every_ arrow weight at once: if a second weight $`g`, valued in any
+additive commutative monoid, gives $`f(e)` the degree $`g e + \delta` for one fixed shift $`\delta`,
+then $`d` raises the $`g`-degree by $`\delta`. Taking $`g = \operatorname{wt}` and $`\delta = 1` is
+the cohomological statement, and a second weight with $`\delta = 0` is the Adams grading of a
+differential graded path algebra.
 
-Finally, `d ∘ d` is again a derivation, an unsigned one, so it vanishes as soon as it vanishes on
-the arrows; together with the two previous paragraphs this packages `d` as the differential of a
+Finally, $`d \circ d` is again a derivation, an unsigned one, so it vanishes as soon as it vanishes
+on the arrows; together with the two previous paragraphs this packages $`d` as the differential of a
 differential graded algebra.
 
 ## Main definitions
 
-* `TauCeti.PathAlgebra.liftDerivation`: the graded derivation of `kQ` extending an assignment `f` of
-  a corner element to each arrow.
+* {forward}`TauCeti.PathAlgebra.liftDerivation`: the graded derivation of $`kQ` extending an
+  assignment $`f` of a corner element to each arrow.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.liftDerivation_ofArrow`: the derivation extends the assignment.
-* `TauCeti.PathAlgebra.liftDerivation_mul`: **the graded Leibniz rule**.
-* `TauCeti.PathAlgebra.liftDerivation_unique`: **a graded derivation is determined by its values on
-  the arrows** and its vanishing on the vertex idempotents.
-* `TauCeti.PathAlgebra.liftDerivation_mem_gradeBy`: the derivation shifts the grading by an
+* {forward}`TauCeti.PathAlgebra.liftDerivation_ofArrow`: the derivation extends the assignment.
+* {forward}`TauCeti.PathAlgebra.liftDerivation_mul`: *the graded Leibniz rule*.
+* {forward}`TauCeti.PathAlgebra.liftDerivation_unique`: *a graded derivation is determined by its
+  values on the arrows* and its vanishing on the vertex idempotents.
+* {forward}`TauCeti.PathAlgebra.liftDerivation_mem_gradeBy`: the derivation shifts the grading by an
   arbitrary arrow weight by a fixed amount, provided the assignment does.
-* `TauCeti.PathAlgebra.liftDerivation_sq_zero`: the square of the derivation vanishes as soon
-  as it vanishes on the arrows.
-* `TauCeti.PathAlgebra.isDGAlgebra_liftDerivation`: **the resulting differential graded algebra**.
+* {forward}`TauCeti.PathAlgebra.liftDerivation_sq_zero`: the square of the derivation vanishes as
+  soon as it vanishes on the arrows.
+* {forward}`TauCeti.PathAlgebra.isDGAlgebra_liftDerivation`: *the resulting differential graded
+  algebra*.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.5, and T. Etgü and Y. Lekili, *Koszul
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.5, and T. Etgü and Y. Lekili, *Koszul
   duality patterns in Floer theory*, Section 4, where the differential of a Ginzburg differential
   graded algebra is prescribed on the arrows of a quiver and extended by the Leibniz rule.
 -/
@@ -73,8 +78,8 @@ universe u v w
 
 namespace PathAlgebra
 
-/-- The value of `TauCeti.PathAlgebra.liftDerivation` on a basis path. The recursion is along the
-last arrow of the path, which the later-factor-first multiplication writes first. -/
+/-- The value of {forward}`TauCeti.PathAlgebra.liftDerivation` on a basis path. The recursion is
+along the last arrow of the path, which the later-factor-first multiplication writes first. -/
 private noncomputable def liftDerivationPath (k : Type w) [CommRing k] {Q : Type u} [Quiver.{v} Q]
     (wt : ∀ {a b : Q}, (a ⟶ b) → ℤ) (f : ∀ {a b : Q}, (a ⟶ b) → pathAlgebra k Q) :
     ∀ {a b : Q}, _root_.Quiver.Path a b → pathAlgebra k Q
@@ -103,9 +108,10 @@ section Lift
 variable (k : Type w) [CommRing k] {Q : Type u} [Quiver.{v} Q] [Finite Q]
   (wt : ∀ {a b : Q}, (a ⟶ b) → ℤ) (f : ∀ {a b : Q}, (a ⟶ b) → pathAlgebra k Q)
 
-/-- **The graded derivation of a path algebra extending an assignment on arrows.** Arrows are given
-the integer degrees `wt`, and `f e` is the value of the derivation on the arrow `e`; for the Leibniz
-rule to hold, `f e` must lie in the corner of `kQ` cut out by the endpoints of `e`. -/
+/-- *The graded derivation of a path algebra extending an assignment on arrows.* Arrows are given
+the integer degrees {lean}`wt`, and $`f(e)` is the value of the derivation on the arrow $`e`; for
+the Leibniz rule to hold, $`f(e)` must lie in the corner of $`kQ` cut out by the endpoints of $`e`.
+-/
 noncomputable def liftDerivation : pathAlgebra k Q →ₗ[k] pathAlgebra k Q :=
   liftLinear k fun x => liftDerivationPath k wt f x.2.2
 
@@ -136,8 +142,8 @@ private theorem vertexIdempotent_mul_liftDerivation_ofPath (x : Quiver.TotalPath
         ofArrow_eq_ofPath, vertexIdempotent_mul_ofPath]
 
 include hfr in
-/-- **The derivation extends the assignment on arrows.**  Deliberately not a `simp` lemma:
-`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already normalizes its left-hand side. -/
+/-- *The derivation extends the assignment on arrows.*  Deliberately not a {tactic}`simp` lemma:
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already normalizes its left-hand side. -/
 theorem liftDerivation_ofArrow {a b : Q} (e : a ⟶ b) :
     liftDerivation k wt f (ofArrow e) = f e := by
   have h : (ofPath ⟨a, b, (_root_.Quiver.Path.nil).cons e⟩ : pathAlgebra k Q) = ofArrow e := by
@@ -147,7 +153,7 @@ theorem liftDerivation_ofArrow {a b : Q} (e : a ⟶ b) :
     smul_zero, add_zero, ← vertexIdempotent_eq_ofPath, hfr e]
 
 include hfl in
-/-- **A vertex idempotent passes through the derivation**: it is a cycle of degree `0`. -/
+/-- *A vertex idempotent passes through the derivation*: it is a cycle of degree $`0`. -/
 private theorem liftDerivation_vertexIdempotent_mul (v : Q) (z : pathAlgebra k Q) :
     liftDerivation k wt f (vertexIdempotent k v * z) =
       vertexIdempotent k v * liftDerivation k wt f z := by
@@ -166,7 +172,7 @@ private theorem liftDerivation_vertexIdempotent_mul (v : Q) (z : pathAlgebra k Q
           vertexIdempotent_mul_vertexIdempotent_of_ne hv, zero_mul]
 
 include hfl hfr in
-/-- **The Leibniz rule against an arrow.** -/
+/-- *The Leibniz rule against an arrow.* -/
 theorem liftDerivation_ofArrow_mul {b c : Q} (e : b ⟶ c) (z : pathAlgebra k Q) :
     liftDerivation k wt f (ofArrow e * z) =
       f e * z + (wt e).negOnePow • (ofArrow e * liftDerivation k wt f z) := by
@@ -189,7 +195,7 @@ theorem liftDerivation_ofArrow_mul {b c : Q} (e : b ⟶ c) (z : pathAlgebra k Q)
           ofPath_mul_vertexIdempotent_of_ne _ hb, zero_mul, zero_add, smul_zero]
 
 include hfl hfr in
-/-- **The Leibniz rule against a basis path**, with the sign given by the weight of the path. -/
+/-- *The Leibniz rule against a basis path*, with the sign given by the weight of the path. -/
 private theorem liftDerivation_ofPath_mul (x : Quiver.TotalPath Q) (y : pathAlgebra k Q) :
     liftDerivation k wt f (ofPath x * y) =
       liftDerivation k wt f (ofPath x) * y +
@@ -208,8 +214,8 @@ private theorem liftDerivation_ofPath_mul (x : Quiver.TotalPath Q) (y : pathAlge
       rw [mul_comm (wt e).negOnePow, ← add_assoc]
 
 include hfl hfr in
-/-- **The graded Leibniz rule**: on a homogeneous left factor of degree `m`, the derivation obeys
-the Koszul sign rule. -/
+/-- *The graded Leibniz rule*: on a homogeneous left factor of degree {lean}`m`, the derivation
+obeys the Koszul sign rule. -/
 theorem liftDerivation_mul {m : ℤ} {x : pathAlgebra k Q} (hx : x ∈ gradeBy k wt m)
     (y : pathAlgebra k Q) :
     liftDerivation k wt f (x * y) =
@@ -247,10 +253,11 @@ private theorem liftDerivationPath_mem_gradeBy
         exact h ▸ gradeBy_mul_gradeBy_le _ _
           (Submodule.mul_mem_mul (ofArrow_mem_gradeBy g e) ih)
 
-/-- **The derivation shifts every arrow grading by a fixed amount**, provided the assignment does:
-if `f e` is homogeneous of degree `g e + δ` for the arrow weight `g`, then the derivation raises the
-`g`-degree by `δ`.  With `g = wt` and `δ = 1` this is the cohomological degree of a differential;
-with a second weight and `δ = 0` it is the invariance of an Adams grading. -/
+/-- *The derivation shifts every arrow grading by a fixed amount*, provided the assignment does: if
+$`f(e)` is homogeneous of degree $`g e + \delta` for the arrow weight {lean}`g`, then the derivation
+raises the {lean}`g`-degree by {lean}`δ`. With $`g = \operatorname{wt}` and $`\delta = 1` this is
+the cohomological degree of a differential; with a second weight and $`\delta = 0` it is the
+invariance of an Adams grading. -/
 theorem liftDerivation_mem_gradeBy
     (hg : ∀ {a b : Q} (e : a ⟶ b), f e ∈ gradeBy k g (g e + δ))
     {m : M} {x : pathAlgebra k Q} (hx : x ∈ gradeBy k g m) :
@@ -265,8 +272,8 @@ theorem liftDerivation_mem_gradeBy
   | add u v _ _ ihu ihv => rw [map_add]; exact add_mem ihu ihv
   | smul r u _ ih => rw [map_smul]; exact Submodule.smul_mem _ r ih
 
-/-- **A graded derivation is determined by vanishing on the vertex idempotents together with its
-values on the arrows.** -/
+/-- *A graded derivation is determined by vanishing on the vertex idempotents together with its
+values on the arrows.* -/
 theorem liftDerivation_unique (D : pathAlgebra k Q →ₗ[k] pathAlgebra k Q)
     (hvertex : ∀ v : Q, D (vertexIdempotent k v) = 0)
     (hleibniz : ∀ {m : ℤ} {x : pathAlgebra k Q}, x ∈ gradeBy k wt m → ∀ y : pathAlgebra k Q,
@@ -303,7 +310,7 @@ variable (hf : ∀ {a b : Q} (e : a ⟶ b), f e ∈ gradeBy k wt (wt e + 1))
 include hfl hfr hf hsq in
 /-- The square of the derivation is an ordinary, unsigned derivation: the two signs of the graded
 Leibniz rule cancel.  This is the induction step of
-`TauCeti.PathAlgebra.liftDerivation_sq_zero`. -/
+{forward}`TauCeti.PathAlgebra.liftDerivation_sq_zero`. -/
 private theorem liftDerivation_sq_zero_ofArrow_mul {b c : Q} (e : b ⟶ c)
     (z : pathAlgebra k Q) :
     liftDerivation k wt f (liftDerivation k wt f (ofArrow e * z)) =
@@ -314,7 +321,7 @@ private theorem liftDerivation_sq_zero_ofArrow_mul {b c : Q} (e : b ⟶ c)
     smul_smul, Int.units_mul_self, one_smul, ← add_assoc, neg_add_cancel, zero_add]
 
 include hfl hfr hf hsq in
-/-- **The square of the derivation vanishes** as soon as it vanishes on the arrows. -/
+/-- *The square of the derivation vanishes* as soon as it vanishes on the arrows. -/
 theorem liftDerivation_sq_zero (z : pathAlgebra k Q) :
     liftDerivation k wt f (liftDerivation k wt f z) = 0 := by
   have hpath : ∀ x : Quiver.TotalPath Q,
@@ -331,8 +338,8 @@ theorem liftDerivation_sq_zero (z : pathAlgebra k Q) :
   | single x r => rw [single_eq_smul_ofPath, map_smul, map_smul, hpath, smul_zero]
 
 include hfl hfr hf hsq in
-/-- **The path algebra, graded by the arrow degrees `wt`, is a differential graded algebra** with
-differential `TauCeti.PathAlgebra.liftDerivation`. -/
+/-- *The path algebra, graded by the arrow degrees {lean}`wt`, is a differential graded algebra*
+with differential {name}`TauCeti.PathAlgebra.liftDerivation`. -/
 theorem isDGAlgebra_liftDerivation :
     IsDGAlgebra (gradeBy k wt) (liftDerivation k wt f) where
   map_mem hx := liftDerivation_mem_gradeBy k wt f wt 1 hf hx

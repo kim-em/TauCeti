@@ -10,32 +10,43 @@ public import Mathlib.Order.Antichain
 public import Mathlib.Order.Minimal
 import Mathlib.Data.Multiset.AddSub
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical maximal peeling of multisegments
 
-Given a multisegment `m`, its canonical maximal part `maximalPart m` keeps **one** copy of each
-distinct interval of `m` that is inclusion-maximal among all intervals occurring in `m`. The
-remainder `remainder m := m - maximalPart m` retains every non-maximal occurrence together with
-any excess copies of repeated maximal intervals, so `maximalPart m + remainder m = m`.
+Given a multisegment $`m`, its canonical maximal part
+{forward_lean (ns := TauCeti.Multisegment)}`maximalPart m` keeps *one* copy of each distinct
+interval of $`m` that is inclusion-maximal among all intervals occurring in $`m`. The remainder
+{forward_lean (ns := TauCeti.Multisegment)}`remainder m`, defined as
+{forward_lean (ns := TauCeti.Multisegment)}`m - maximalPart m`, retains every non-maximal occurrence
+together with any excess copies of repeated maximal intervals, so
+{forward_lean (ns := TauCeti.Multisegment)}`maximalPart m + remainder m = m`.
 
-This file builds the multiplicity-sensitive API of the canonical maximal split and proves that
-right truncation commutes with both `maximalPart` and `remainder`.
+This file builds the multiplicity-sensitive API of the canonical maximal split and proves that right
+truncation commutes with both {forward (full := TauCeti.Multisegment.maximalPart)}`maximalPart` and
+{forward (full := TauCeti.Multisegment.remainder)}`remainder`.
 
 ## Main definitions
 
-* `TauCeti.Multisegment.maximalPart`: one copy of each distinct inclusion-maximal interval of `m`.
-* `TauCeti.Multisegment.remainder`: the multiset difference `m - maximalPart m`.
+* {forward}`TauCeti.Multisegment.maximalPart`: one copy of each distinct inclusion-maximal interval
+  of $`m`.
+* {forward}`TauCeti.Multisegment.remainder`: the multiset difference
+  {forward_lean (ns := TauCeti.Multisegment)}`m - maximalPart m`.
 
 ## Main results
 
-* `TauCeti.Multisegment.maximalPart_add_remainder`: `maximalPart m + remainder m = m`.
-* `TauCeti.Multisegment.exists_le_mem_maximalPart`: every occurrence lies inside an
-  inclusion-maximal interval of `m`.
-* `TauCeti.Multisegment.maximalPart_shift` and `TauCeti.Multisegment.remainder_shift`:
-  translation commutes with canonical maximal peeling.
-* `TauCeti.Multisegment.maximalPart_rightTruncate` and
-  `TauCeti.Multisegment.remainder_rightTruncate`: right truncation commutes with canonical
+* {forward}`TauCeti.Multisegment.maximalPart_add_remainder`:
+  {forward_lean (ns := TauCeti.Multisegment)}`maximalPart m + remainder m = m`.
+* {forward}`TauCeti.Multisegment.exists_le_mem_maximalPart`: every occurrence lies inside an
+  inclusion-maximal interval of $`m`.
+* {forward}`TauCeti.Multisegment.maximalPart_shift` and
+  {forward}`TauCeti.Multisegment.remainder_shift`: translation commutes with canonical maximal
+  peeling.
+* {forward}`TauCeti.Multisegment.maximalPart_rightTruncate` and
+  {forward}`TauCeti.Multisegment.remainder_rightTruncate`: right truncation commutes with canonical
   maximal peeling.
 
 ## References
@@ -50,7 +61,7 @@ namespace TauCeti.Multisegment
 
 /-! ### Canonical maximal part and remainder -/
 
-/-- One copy of each distinct inclusion-maximal interval occurring in `m`. -/
+/-- One copy of each distinct inclusion-maximal interval occurring in {lean}`m`. -/
 def maximalPart (m : Multisegment) : Multisegment :=
   (m.toFinset.filter fun s => ∀ t ∈ m.toFinset, s ≤ t → s = t).val
 
@@ -58,13 +69,13 @@ def maximalPart (m : Multisegment) : Multisegment :=
 def remainder (m : Multisegment) : Multisegment :=
   m - maximalPart m
 
-/-- An interval belongs to `maximalPart m` if and only if it occurs in `m` and is maximal for
-inclusion among all intervals of `m`. -/
+/-- An interval belongs to {lean}`maximalPart m` if and only if it occurs in {lean}`m` and is
+maximal for inclusion among all intervals of {lean}`m`. -/
 theorem mem_maximalPart_iff {m : Multisegment} {s : IntInterval} :
     s ∈ maximalPart m ↔ s ∈ m ∧ ∀ t ∈ m, s ≤ t → s = t := by
   simp [maximalPart]
 
-/-- Membership in `maximalPart m` is equivalent to `Maximal (· ∈ m)`. -/
+/-- Membership in {lean}`maximalPart m` is equivalent to {lean}`Maximal (· ∈ m)`. -/
 theorem mem_maximalPart_iff_maximal {m : Multisegment} {s : IntInterval} :
     s ∈ maximalPart m ↔ Maximal (· ∈ m) s := by
   rw [mem_maximalPart_iff]
@@ -74,25 +85,25 @@ theorem mem_maximalPart_iff_maximal {m : Multisegment} {s : IntInterval} :
   · rintro ⟨hs, hmax⟩
     exact ⟨hs, fun t ht hst => le_antisymm hst (hmax ht hst)⟩
 
-/-- Every distinct inclusion-maximal interval appears at most once in `maximalPart m`. -/
+/-- Every distinct inclusion-maximal interval appears at most once in {lean}`maximalPart m`. -/
 theorem nodup_maximalPart (m : Multisegment) : (maximalPart m).Nodup :=
   Finset.nodup _
 
-/-- The multiplicity of any interval in `maximalPart m` is at most `1`. -/
+/-- The multiplicity of any interval in {lean}`maximalPart m` is at most $`1`. -/
 theorem count_maximalPart_le_one (m : Multisegment) (s : IntInterval) :
     (maximalPart m).count s ≤ 1 :=
   Multiset.nodup_iff_count_le_one.mp (nodup_maximalPart m) s
 
-/-- The multiplicity of `s` in `maximalPart m` is `1` when `s` is inclusion-maximal in `m` and
-`0` otherwise. -/
+/-- The multiplicity of {lean}`s` in {lean}`maximalPart m` is $`1` when {lean}`s` is
+inclusion-maximal in {lean}`m` and $`0` otherwise. -/
 theorem count_maximalPart (m : Multisegment) (s : IntInterval) :
     (maximalPart m).count s = if s ∈ m ∧ ∀ t ∈ m, s ≤ t → s = t then 1 else 0 := by
   split_ifs with h
   · exact Multiset.count_eq_one_of_mem (nodup_maximalPart m) (mem_maximalPart_iff.mpr h)
   · exact Multiset.count_eq_zero.mpr (mt mem_maximalPart_iff.mp h)
 
-/-- An interval has multiplicity `1` in `maximalPart m` if and only if it is inclusion-maximal
-in `m`. -/
+/-- An interval has multiplicity $`1` in {lean}`maximalPart m` if and only if it is
+inclusion-maximal in {lean}`m`. -/
 theorem count_maximalPart_eq_one_iff {m : Multisegment} {s : IntInterval} :
     (maximalPart m).count s = 1 ↔ s ∈ m ∧ ∀ t ∈ m, s ≤ t → s = t := by
   rw [count_maximalPart]
@@ -100,7 +111,7 @@ theorem count_maximalPart_eq_one_iff {m : Multisegment} {s : IntInterval} :
   · exact ⟨fun _ => h, fun _ => rfl⟩
   · exact ⟨by simp, fun h' => (h h').elim⟩
 
-/-- `maximalPart m` is a submultiset of `m`. -/
+/-- {lean}`maximalPart m` is a submultiset of {lean}`m`. -/
 theorem maximalPart_le (m : Multisegment) : maximalPart m ≤ m := by
   rw [Multiset.le_iff_count]
   intro s
@@ -109,16 +120,16 @@ theorem maximalPart_le (m : Multisegment) : maximalPart m ≤ m := by
   · exact Multiset.count_pos.mpr h.1
   · exact Nat.zero_le _
 
-/-- `remainder m` is a submultiset of `m`. -/
+/-- {lean}`remainder m` is a submultiset of {lean}`m`. -/
 theorem remainder_le (m : Multisegment) : remainder m ≤ m :=
   Multiset.sub_le_self m (maximalPart m)
 
-/-- `maximalPart m` and `remainder m` decompose `m` as a multiset sum. -/
+/-- {lean}`maximalPart m` and {lean}`remainder m` decompose {lean}`m` as a multiset sum. -/
 @[simp]
 theorem maximalPart_add_remainder (m : Multisegment) : maximalPart m + remainder m = m :=
   add_tsub_cancel_of_le (maximalPart_le m)
 
-/-- Explicit multiplicity of `s` in `remainder m`. -/
+/-- Explicit multiplicity of {lean}`s` in {lean}`remainder m`. -/
 theorem count_remainder (m : Multisegment) (s : IntInterval) :
     (remainder m).count s = m.count s - (maximalPart m).count s :=
   Multiset.count_sub s m (maximalPart m)
@@ -144,26 +155,26 @@ theorem maximalPart_singleton (s : IntInterval) : maximalPart {s} = {s} := by
 theorem remainder_singleton (s : IntInterval) : remainder {s} = 0 := by
   simp [remainder]
 
-/-- Comparable elements of `maximalPart m` are equal. -/
+/-- Comparable elements of {lean}`maximalPart m` are equal. -/
 theorem eq_of_mem_maximalPart_of_le {m : Multisegment} {s t : IntInterval}
     (hs : s ∈ maximalPart m) (ht : t ∈ maximalPart m) (hst : s ≤ t) : s = t :=
   (mem_maximalPart_iff.mp hs).2 t (mem_maximalPart_iff.mp ht).1 hst
 
-/-- The distinct intervals of `maximalPart m` form an antichain for interval inclusion. -/
+/-- The distinct intervals of {lean}`maximalPart m` form an antichain for interval inclusion. -/
 theorem isAntichain_maximalPart (m : Multisegment) :
     IsAntichain (· ≤ ·) ((maximalPart m).toFinset : Set IntInterval) := by
   intro s hs t ht hne hst
   exact hne (eq_of_mem_maximalPart_of_le (Multiset.mem_toFinset.mp hs)
     (Multiset.mem_toFinset.mp ht) hst)
 
-/-- Every occurrence of `m` is contained in an interval of `maximalPart m`. -/
+/-- Every occurrence of {lean}`m` is contained in an interval of {lean}`maximalPart m`. -/
 theorem exists_le_mem_maximalPart {m : Multisegment} {s : IntInterval} (hs : s ∈ m) :
     ∃ t ∈ maximalPart m, s ≤ t := by
   obtain ⟨t, hst, hmax⟩ := m.toFinset.exists_le_maximal (Multiset.mem_toFinset.mpr hs)
   refine ⟨t, mem_maximalPart_iff_maximal.mpr ?_, hst⟩
   simpa only [Multiset.mem_toFinset] using hmax
 
-/-- `maximalPart m` is empty if and only if `m` is empty. -/
+/-- {lean}`maximalPart m` is empty if and only if {lean}`m` is empty. -/
 @[simp]
 theorem maximalPart_eq_zero_iff (m : Multisegment) : maximalPart m = 0 ↔ m = 0 := by
   constructor

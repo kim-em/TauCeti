@@ -17,6 +17,9 @@ public import TauCeti.RepresentationTheory.Quiver.FirstArrow
 public import TauCeti.RepresentationTheory.Quiver.LastArrow
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler and Tits forms of a finite quiver
@@ -24,26 +27,28 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 The Euler form records the oriented incidence data of a finite quiver. Its diagonal,
 the Tits form, is the numerical form used by reflection functors and Gabriel's theorem.
 
-`TauCeti.eulerForm_card_path_left` evaluates the Euler form against the vector counting the paths
-out of a vertex `i`: it is evaluation at `i`, the last-arrow recursion for path counts cancelling
-the arrow sum. `TauCeti.eulerForm_card_path_right` is the mirror statement on the right-hand
-argument, for the vector counting the paths *into* a vertex, and rests on the first-arrow recursion
-instead. Together the two statements say that, when every pair of vertices is joined by finitely
-many paths, the Euler form is a perfect pairing over `ℤ` (`TauCeti.isPerfPair_eulerForm`): the
-two families of path-count vectors are its dual bases to the standard basis.
+{forward}`TauCeti.eulerForm_card_path_left` evaluates the Euler form against the vector counting the
+paths out of a vertex $`i`: it is evaluation at $`i`, the last-arrow recursion for path counts
+cancelling the arrow sum. {forward}`TauCeti.eulerForm_card_path_right` is the mirror statement on
+the right-hand argument, for the vector counting the paths _into_ a vertex, and rests on the
+first-arrow recursion instead. Together the two statements say that, when every pair of vertices is
+joined by finitely many paths, the Euler form is a perfect pairing over $`\mathbb{Z}`
+({forward}`TauCeti.isPerfPair_eulerForm`): the two families of path-count vectors are its dual bases
+to the standard basis.
 
-The last section evaluates both forms on the simple dimension vectors `αᵢ = Pi.single i 1`;
-in particular `TauCeti.titsPolarForm_single_single` computes the Gram matrix of the polarized
-Tits form as `2·I - (A + Aᵀ)`, for `A` the matrix of arrow counts, and
-`TauCeti.titsForm_posDef_iff_posDef_toMatrix` says that the Tits form is positive definite exactly
-when this matrix is. When there is no loop and at most one arrow between any two vertices, counting
-both directions, `A + Aᵀ` is the adjacency matrix of the underlying graph, so the Gram matrix is
-the matrix `2I - A` of that graph (`TauCeti.toMatrix_titsPolarForm_eq_graphCartanMatrix`), and
-positive definiteness of the Tits form is a property of the underlying graph alone
-(`TauCeti.titsForm_posDef_iff_posDef_graphCartanMatrix`). A positive definite Tits form forces this
-arrow condition (`TauCeti.card_hom_add_card_hom_le_one_of_titsForm_posDef`).
+The last section evaluates both forms on the simple dimension vectors $`\alpha_i = e_i`; in
+particular {forward}`TauCeti.titsPolarForm_single_single` computes the Gram matrix of the polarized
+Tits form as $`2\cdot I - (A + A^T)`, for $`A` the matrix of arrow counts, and
+{forward}`TauCeti.titsForm_posDef_iff_posDef_toMatrix` says that the Tits form is positive definite
+exactly when this matrix is. When there is no loop and at most one arrow between any two vertices,
+counting both directions, $`A + A^T` is the adjacency matrix of the underlying graph, so the Gram
+matrix is the matrix $`2I - A` of that graph
+({forward}`TauCeti.toMatrix_titsPolarForm_eq_graphCartanMatrix`), and positive definiteness of the
+Tits form is a property of the underlying graph alone
+({forward}`TauCeti.titsForm_posDef_iff_posDef_graphCartanMatrix`). A positive definite Tits form
+forces this arrow condition ({forward}`TauCeti.card_hom_add_card_hom_le_one_of_titsForm_posDef`).
 
-See Derksen--Weyman, *An Introduction to Quiver Representations*.
+See Derksen--Weyman, _An Introduction to Quiver Representations_.
 -/
 
 namespace TauCeti
@@ -140,12 +145,13 @@ public theorem titsPolarForm_comm (d e : Q → ℤ) :
   simpa only [titsPolarForm, QuadraticMap.polarBilin_apply_apply] using
     QuadraticMap.polar_comm (titsForm Q) d e
 
-/-! ### The Euler form against a path-count vector -/
+/-! ## The Euler form against a path-count vector -/
 
-/-- **The Euler form against a path-count vector is evaluation.** Pairing the vector counting the
-paths out of `i` against any `e : Q → ℤ` returns `eᵢ`: at each vertex `b` the path count `#(i → b)`
-cancels the arrow-weighted sum `∑ₐ #(a ⟶ b) · #(i → a)` up to the trivial path, by the last-arrow
-recursion `TauCeti.card_path_eq_ite_add_sum_lastArrow`. -/
+/-- *The Euler form against a path-count vector is evaluation.* Pairing the vector counting the
+paths out of {lean}`i` against any $`e : Q \to \mathbb{Z}` returns $`e_i`: at each vertex $`b` the
+path count $`\#(i \to b)` cancels the arrow-weighted sum
+$`\sum_a \#(a \longrightarrow b) \cdot \#(i \to a)` up to the trivial path, by the last-arrow
+recursion {name}`TauCeti.card_path_eq_ite_add_sum_lastArrow`. -/
 public theorem eulerForm_card_path_left (i : Q) [∀ a : Q, Finite (Quiver.Path i a)] (e : Q → ℤ) :
     eulerForm Q (fun v ↦ (Nat.card (Quiver.Path i v) : ℤ)) e = e i := by
   classical
@@ -171,11 +177,12 @@ public theorem eulerForm_card_path_left (i : Q) [∀ a : Q, Finite (Quiver.Path 
     Finset.sum_congr rfl fun b _ ↦ by rw [← sub_mul, key b]]
   simp
 
-/-- **The Euler form against a path-count vector on the right is evaluation.** Pairing any
-`d : Q → ℤ` against the vector counting the paths into `i` returns `dᵢ`: at each vertex `a` the path
-count `#(a → i)` cancels the arrow-weighted sum `∑_b #(a ⟶ b) · #(b → i)` up to the trivial path, by
-the first-arrow recursion `TauCeti.card_path_eq_ite_add_sum_firstArrow`. This is the mirror image of
-`TauCeti.eulerForm_card_path_left`, and the Euler form is not symmetric, so neither statement
+/-- *The Euler form against a path-count vector on the right is evaluation.* Pairing any
+$`d : Q \to \mathbb{Z}` against the vector counting the paths into {lean}`i` returns $`d_i`: at each
+vertex $`a` the path count $`\#(a \to i)` cancels the arrow-weighted sum
+$`\sum_b \#(a \longrightarrow b) \cdot \#(b \to i)` up to the trivial path, by the first-arrow
+recursion {name}`TauCeti.card_path_eq_ite_add_sum_firstArrow`. This is the mirror image of
+{name}`TauCeti.eulerForm_card_path_left`, and the Euler form is not symmetric, so neither statement
 follows from the other. -/
 public theorem eulerForm_card_path_right (d : Q → ℤ) (i : Q)
     [∀ a : Q, Finite (Quiver.Path a i)] :
@@ -200,11 +207,12 @@ public theorem eulerForm_card_path_right (d : Q → ℤ) (i : Q)
     Finset.sum_congr rfl fun a _ ↦ by rw [← mul_sub, key a]]
   simp
 
-/-- **The Euler form of a quiver with finitely many paths is a perfect pairing over `ℤ`**: both
-curried maps `(Q → ℤ) → Dual ℤ (Q → ℤ)` are bijective, so its Gram matrix `δᵢⱼ - #(i ⟶ j)` is
-unimodular. The vectors counting the paths out of the vertices form the basis dual, under the
-Euler form, to the standard basis (`TauCeti.eulerForm_card_path_left`), and the vectors counting
-the paths into the vertices do so on the other side (`TauCeti.eulerForm_card_path_right`). -/
+/-- *The Euler form of a quiver with finitely many paths is a perfect pairing over $`\mathbb{Z}`*:
+both curried maps {lean}`(Q → ℤ) →ₗ[ℤ] Module.Dual ℤ (Q → ℤ)` are bijective, so its Gram matrix
+$`\delta_{ij} - \#(i \longrightarrow j)` is unimodular. The vectors counting the paths out of the
+vertices form the basis dual, under the Euler form, to the standard basis
+({name}`TauCeti.eulerForm_card_path_left`), and the vectors counting the paths into the vertices do
+so on the other side ({name}`TauCeti.eulerForm_card_path_right`). -/
 public instance isPerfPair_eulerForm [∀ a b : Q, Finite (Quiver.Path a b)] :
     (eulerForm Q).IsPerfPair := by
   classical
@@ -225,7 +233,7 @@ public instance isPerfPair_eulerForm [∀ a b : Q, Finite (Quiver.Path a b)] :
 
 variable [DecidableEq Q]
 
-/-- The Euler form with a simple dimension vector on the left counts the arrows out of `i`. -/
+/-- The Euler form with a simple dimension vector on the left counts the arrows out of {lean}`i`. -/
 public theorem eulerForm_single_left (i : Q) (e : Q → ℤ) :
     eulerForm Q (Pi.single i 1) e = e i - ∑ b : Q, (Fintype.card (i ⟶ b) : ℤ) * e b := by
   have h₁ : ∑ v : Q, (Pi.single i 1 : Q → ℤ) v * e v = e i := by
@@ -240,7 +248,7 @@ public theorem eulerForm_single_left (i : Q) (e : Q → ℤ) :
   rw [eulerForm_def, h₁, Finset.sum_congr rfl fun a _ ↦ h₂ a]
   simp [Pi.single_apply, ite_mul, Finset.sum_ite_eq']
 
-/-- The Euler form with a simple dimension vector on the right counts the arrows into `j`. -/
+/-- The Euler form with a simple dimension vector on the right counts the arrows into {lean}`j`. -/
 public theorem eulerForm_single_right (d : Q → ℤ) (j : Q) :
     eulerForm Q d (Pi.single j 1) = d j - ∑ a : Q, (Fintype.card (a ⟶ j) : ℤ) * d a := by
   have h₁ : ∑ v : Q, d v * (Pi.single j 1 : Q → ℤ) v = d j := by
@@ -257,7 +265,8 @@ public theorem eulerForm_single_right (d : Q → ℤ) (j : Q) :
     simp
   rw [eulerForm_def, h₁, Finset.sum_congr rfl fun a _ ↦ h₂ a]
 
-/-- The Euler form in the simple dimension vectors: `⟨αᵢ, αⱼ⟩ = δᵢⱼ - #(i ⟶ j)`. -/
+/-- The Euler form in the simple dimension vectors:
+$`\langle \alpha_i, \alpha_j \rangle = \delta_{ij} - \#(i \longrightarrow j)`. -/
 public theorem eulerForm_single_single (i j : Q) :
     eulerForm Q (Pi.single i 1) (Pi.single j 1)
       = (if i = j then 1 else 0) - (Fintype.card (i ⟶ j) : ℤ) := by
@@ -271,8 +280,8 @@ public theorem titsForm_single (i : Q) :
   simp
 
 omit [DecidableEq Q] in
-/-- **A positive definite Tits form has no loops.** The simple dimension vector `αᵢ` has
-`q(αᵢ) = 1 - #(i ⟶ i)`, which a loop at `i` makes non-positive. -/
+/-- *A positive definite Tits form has no loops.* The simple dimension vector $`\alpha_i` has
+$`q(\alpha_i) = 1 - \#(i \longrightarrow i)`, which a loop at {lean}`i` makes non-positive. -/
 public theorem isEmpty_hom_self_of_titsForm_posDef (hpd : (titsForm Q).PosDef) (i : Q) :
     IsEmpty (i ⟶ i) := by
   classical
@@ -282,7 +291,8 @@ public theorem isEmpty_hom_self_of_titsForm_posDef (hpd : (titsForm Q).PosDef) (
   rw [← Fintype.card_eq_zero_iff]
   omega
 
-/-- A loopless vertex has a simple dimension vector of Tits norm one, that is, `αᵢ` is a root. -/
+/-- A loopless vertex has a simple dimension vector of Tits norm one, that is, $`\alpha_i` is a
+root. -/
 public theorem titsForm_single_of_isEmpty {i : Q} (h : IsEmpty (i ⟶ i)) :
     titsForm Q (Pi.single i 1) = 1 := by
   rw [titsForm_single, Fintype.card_eq_zero_iff.mpr h]
@@ -303,7 +313,8 @@ public theorem titsPolarForm_single_right (d : Q → ℤ) (i : Q) :
   rw [titsPolarForm_comm, titsPolarForm_single_left]
 
 /-- The Gram matrix of the polarized Tits form in the simple dimension vectors is
-`2·I - (A + Aᵀ)`, for `A` the matrix of arrow counts: the symmetrized Cartan matrix of `Q`. -/
+$`2\cdot I - (A + A^T)`, for $`A` the matrix of arrow counts: the symmetrized Cartan matrix of
+{lean}`Q`. -/
 public theorem titsPolarForm_single_single (i j : Q) :
     titsPolarForm Q (Pi.single i 1) (Pi.single j 1)
       = 2 * (if i = j then 1 else 0)
@@ -315,9 +326,9 @@ public theorem titsPolarForm_single_single (i j : Q) :
   · rw [ite_eq_right hij, ite_eq_right hij.symm]
     ring
 
-/-- The entries of the Gram matrix `2I - (A + Aᵀ)` of the polarized Tits form, `A` the matrix of
-arrow counts: the diagonal entry at `i` is `2 - 2 * #(i ⟶ i)` and the off-diagonal entry at
-`(i, j)` is `-(#(i ⟶ j) + #(j ⟶ i))`. -/
+/-- The entries of the Gram matrix $`2I - (A + A^T)` of the polarized Tits form, $`A` the matrix of
+arrow counts: the diagonal entry at {lean}`i` is $`2 - 2 \cdot \#(i \longrightarrow i)` and the
+off-diagonal entry at $`(i, j)` is $`-(\#(i \longrightarrow j) + \#(j \longrightarrow i))`. -/
 public theorem toMatrix_titsPolarForm_apply (i j : Q) :
     (titsPolarForm Q).toMatrix (Pi.basisFun ℤ Q) i j =
       (if i = j then (2 : ℤ) else 0) - (Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i)) := by
@@ -330,8 +341,8 @@ public theorem toMatrix_titsPolarForm_apply_nonpos_of_ne (i j : Q) (hij : i ≠ 
   rw [toMatrix_titsPolarForm_apply, ite_eq_right hij]
   omega
 
-/-- A loopless vertex has `⟨αᵢ, αᵢ⟩ = 2` for the polarized Tits form: the normalization that
-makes the simple reflection at `i` an involution. -/
+/-- A loopless vertex has $`\langle\alpha_i, \alpha_i\rangle = 2` for the polarized Tits form: the
+normalization that makes the simple reflection at {lean}`i` an involution. -/
 public theorem titsPolarForm_single_self_of_isEmpty {i : Q} (h : IsEmpty (i ⟶ i)) :
     titsPolarForm Q (Pi.single i 1) (Pi.single i 1) = 2 := by
   rw [titsPolarForm_single_single, Fintype.card_eq_zero_iff.mpr h]
@@ -343,15 +354,16 @@ public theorem dotProduct_toMatrix_titsPolarForm_mulVec (d e : Q → ℤ) :
   rw [LinearMap.BilinForm.dotProduct_toMatrix_mulVec, Pi.basisFun_equivFun,
     LinearEquiv.refl_symm, LinearEquiv.refl_apply, LinearEquiv.refl_apply]
 
-/-- **The Gram matrix of the polarized Tits form computes twice the Tits form**:
-`d ⬝ᵥ B *ᵥ d = 2 q(d)` for `B = 2I - (A + Aᵀ)`. -/
+/-- *The Gram matrix of the polarized Tits form computes twice the Tits form*:
+$`d \cdot B d = 2 q(d)` for $`B = 2I - (A + A^T)`. -/
 public theorem dotProduct_toMatrix_titsPolarForm_mulVec_self (d : Q → ℤ) :
     d ⬝ᵥ ((titsPolarForm Q).toMatrix (Pi.basisFun ℤ Q)).mulVec d = 2 * titsForm Q d := by
   rw [dotProduct_toMatrix_titsPolarForm_mulVec, titsPolarForm_def, titsForm_def, two_mul]
 
-/-- **The Tits form is positive definite exactly when the Gram matrix `2·I - (A + Aᵀ)` of its
-polarization is**, the matrix being taken in the simple dimension vectors, as computed by
-`TauCeti.titsPolarForm_single_single`. The polarized form takes the value `2 q(d)` at `(d, d)`. -/
+/-- *The Tits form is positive definite exactly when the Gram matrix $`2\cdot I - (A + A^T)` of its
+polarization is*, the matrix being taken in the simple dimension vectors, as computed by
+{name}`TauCeti.titsPolarForm_single_single`. The polarized form takes the value $`2 q(d)` at
+$`(d, d)`. -/
 public theorem titsForm_posDef_iff_posDef_toMatrix :
     (titsForm Q).PosDef ↔ ((titsPolarForm Q).toMatrix (Pi.basisFun ℤ Q)).PosDef := by
   rw [← LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix _ _
@@ -367,9 +379,10 @@ public theorem toMatrix_titsPolarForm_apply_self_of_posDef (hpd : (titsForm Q).P
   exact titsPolarForm_single_self_of_isEmpty Q (isEmpty_hom_self_of_titsForm_posDef Q hpd i)
 
 omit [DecidableEq Q] in
-/-- **A positive definite Tits form allows at most one arrow between two vertices**, counting both
-directions, and no loop: `q(αᵢ + αⱼ) = 2 - #(i ⟶ j) - #(j ⟶ i)` for distinct `i` and `j`, and
-`q(αᵢ) = 1 - #(i ⟶ i)`. -/
+/-- *A positive definite Tits form allows at most one arrow between two vertices*, counting both
+directions, and no loop:
+$`q(\alpha_i + \alpha_j) = 2 - \#(i \longrightarrow j) - \#(j \longrightarrow i)` for distinct
+{lean}`i` and {lean}`j`, and $`q(\alpha_i) = 1 - \#(i \longrightarrow i)`. -/
 public theorem card_hom_add_card_hom_le_one_of_titsForm_posDef (hpd : (titsForm Q).PosDef)
     (i j : Q) : Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i) ≤ 1 := by
   classical
@@ -386,10 +399,10 @@ public theorem card_hom_add_card_hom_le_one_of_titsForm_posDef (hpd : (titsForm 
 
 variable [DecidableRel (Quiver.underlyingGraph Q).Adj]
 
-/-- **The Gram matrix of the Tits form of a simple quiver is `2I - A` of its underlying graph.** If
+/-- *The Gram matrix of the Tits form of a simple quiver is $`2I - A` of its underlying graph.* If
 there is no loop and at most one arrow between any two vertices, counting both directions, then the
-matrix `2·I - (A + Aᵀ)` of the polarized Tits form in the simple dimension vectors is the matrix
-`2I - A` of the underlying graph. -/
+matrix $`2\cdot I - (A + A^T)` of the polarized Tits form in the simple dimension vectors is the
+matrix $`2I - A` of the underlying graph. -/
 public theorem toMatrix_titsPolarForm_eq_graphCartanMatrix
     (h : ∀ i j : Q, Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i) ≤ 1) :
     (titsPolarForm Q).toMatrix (Pi.basisFun ℤ Q) =
@@ -405,10 +418,10 @@ public theorem toMatrix_titsPolarForm_eq_graphCartanMatrix
     ← Fintype.card_pos_iff]
   split_ifs <;> omega
 
-/-- **For a simple quiver the Tits form is positive definite exactly when `2I - A` of the
-underlying graph is.** If there is no loop and at most one arrow between any two vertices, counting
-both directions, then twice the Tits form is the form of the matrix `2I - A` of the underlying
-graph (`TauCeti.toMatrix_titsPolarForm_eq_graphCartanMatrix`). -/
+/-- *For a simple quiver the Tits form is positive definite exactly when $`2I - A` of the
+underlying graph is.* If there is no loop and at most one arrow between any two vertices, counting
+both directions, then twice the Tits form is the form of the matrix $`2I - A` of the underlying
+graph ({name}`TauCeti.toMatrix_titsPolarForm_eq_graphCartanMatrix`). -/
 public theorem titsForm_posDef_iff_posDef_graphCartanMatrix
     (h : ∀ i j : Q, Fintype.card (i ⟶ j) + Fintype.card (j ⟶ i) ≤ 1) :
     (titsForm Q).PosDef ↔ ((Quiver.underlyingGraph Q).graphCartanMatrix ℚ).PosDef := by

@@ -13,26 +13,28 @@ public import Mathlib.Algebra.Polynomial.Module.FiniteDimensional
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+set_option doc.verso true
+
 /-!
 # Cyclic primary models for indecomposable loop representations
 
 Every finite-dimensional indecomposable representation of the one-loop quiver
-has a cyclic primary polynomial module `k[X]/(pⁿ)`, where `p` is irreducible and
-`n` is positive. Over an algebraically closed field, `p` can be replaced by
-`X - C a`. Thus the loop operator is conjugate to multiplication by the root
-on `k[X]/((X - a)ⁿ)`, the cyclic model of a Jordan block.
+has a cyclic primary polynomial module $`k[X]/(p^n)`, where $`p` is irreducible and
+$`n` is positive. Over an algebraically closed field, $`p` can be replaced by
+$`X - C(a)`. Thus the loop operator is conjugate to multiplication by the root
+on $`k[X]/((X - a)^n)`, the cyclic model of a Jordan block.
 
 The statements give linear equivalences intertwining the loop operators. They establish that the
 cyclic primary models exhaust the finite-dimensional indecomposables; uniqueness
 of the parameters is not asserted here.
 
-The proof uses `Module.AEval.isTorsion_of_finiteDimensional` and
-`TauCeti.exists_linearEquiv_quotient_pow_of_isIndecomposableModule`.
+The proof uses {name}`Module.AEval.isTorsion_of_finiteDimensional` and
+{name}`TauCeti.exists_linearEquiv_quotient_pow_of_isIndecomposableModule`.
 
 ## References
 
-* P. Etingof et al., *Introduction to Representation Theory*, Section 2.1.
-* S. Lang, *Algebra*, Chapter III, the structure theorem over a principal ideal domain.
+* P. Etingof et al., _Introduction to Representation Theory_, Section 2.1.
+* S. Lang, _Algebra_, Chapter III, the structure theorem over a principal ideal domain.
 -/
 
 public section
@@ -60,7 +62,7 @@ theorem exists_oneLoopModule_equiv_quotient_pow
     ((TauCeti.indecomposable_iff_isIndecomposableModule _).mp hi')
 
 /-- Every finite-dimensional indecomposable loop operator is conjugate to
-multiplication by the root on a cyclic primary quotient `k[X]/(pⁿ)`. -/
+multiplication by the root on a cyclic primary quotient $`k[X]/(p^n)`. -/
 theorem exists_oneLoop_equiv_adjoinRoot_pow
     (hfin : IsFinDim k Quiver.OneLoop M) (hi : Indecomposable M) :
     ∃ p : k[X], Irreducible p ∧ ∃ n : ℕ, 0 < n ∧

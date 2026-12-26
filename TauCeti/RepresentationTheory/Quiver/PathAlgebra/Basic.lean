@@ -13,89 +13,110 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.RingTheory.Adjoin.Basic
 public import Mathlib.RingTheory.Idempotents
 import Mathlib.RingTheory.Finiteness.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path algebras of quivers
 
-The path algebra `kQ` of a quiver `Q` over a semiring `k` is the free `k`-module on the paths of
-`Q`, with the product of two paths their concatenation when they are composable and `0` otherwise.
+The path algebra $`kQ` of a quiver $`Q` over a semiring $`k` is the free $`k`-module on the paths of
+$`Q`, with the product of two paths their concatenation when they are composable and $`0` otherwise.
 
-The path index `TauCeti.Quiver.TotalPath` and its partial concatenation are developed in
-`TauCeti.Combinatorics.Quiver.TotalPath`, independently of the coefficient semiring.
+The path index {name}`TauCeti.Quiver.TotalPath` and its partial concatenation are developed in
+{module}`TauCeti.Combinatorics.Quiver.TotalPath`, independently of the coefficient semiring.
 
-Paths are concatenated in the *later factor first* order: for `p : Path a b` and `q : Path c a`,
-the product of the corresponding basis elements is the basis element of `q.comp p : Path c b`.
-With this convention an arrow `α : i ⟶ j` satisfies `eⱼ * α = α = α * eᵢ` for the vertex
-idempotents `e`, so left multiplication by `α` carries the `i`-component of a left module to its
-`j`-component: representations of `Q` are left `kQ`-modules.
+Paths are concatenated in the _later factor first_ order: for $`p : \operatorname{Path}(a, b)` and
+$`q : \operatorname{Path}(c, a)`, the product of the corresponding basis elements is the basis
+element of $`\operatorname{comp}(q, p) : \operatorname{Path}(c, b)`. With this convention an arrow
+$`\alpha : i \longrightarrow j` satisfies $`e_j \cdot \alpha = \alpha = \alpha \cdot e_i` for the
+vertex idempotents $`e`, so left multiplication by $`\alpha` carries the $`i`-component of a left
+module to its $`j`-component: representations of $`Q` are left $`kQ`-modules.
 
 ## Main definitions
 
-* `TauCeti.pathAlgebra k Q`: the path algebra, with `TauCeti.PathAlgebra.single` its basis
-  elements. For any quiver it is a non-unital semiring or ring, associative or not, whenever `k`
-  is, with scalars from `k` passing through products (on both sides when `k` is commutative), and
-  it carries `Semiring`, `Ring` and `Algebra k` structures once the vertex type is `Finite`,
-  finiteness being what makes the unit `1 = ∑ᵥ eᵥ` exist.
-* `TauCeti.PathAlgebra.vertexIdempotent`: the idempotent `eᵥ` given by the trivial path at `v`.
-* `TauCeti.pathAlgebraBasis`: the paths of `Q` as a `k`-basis of `kQ`.
-* `TauCeti.PathAlgebra.liftNonUnitalAlgHom`: extends a multiplicative assignment on paths to a
-  non-unital algebra homomorphism, for any quiver and a possibly non-associative target.
-* `TauCeti.PathAlgebra.liftAlgHom`: **the unital universal property of the path algebra**,
-  extending an assignment of elements of a `k`-algebra to the basis paths to an algebra
-  homomorphism out of `kQ`, the only one doing so by `TauCeti.PathAlgebra.liftAlgHom_unique`.
+* {forward}`TauCeti.pathAlgebra` of $`k` and $`Q`: the path algebra, with
+  {forward}`TauCeti.PathAlgebra.single` its basis elements. For any quiver it is a non-unital
+  semiring or ring, associative or not, whenever $`k` is, with scalars from $`k` passing through
+  products (on both sides when $`k` is commutative), and it carries {name}`Semiring`, {name}`Ring`
+  and {forward_lean}`Algebra k` structures once the vertex type is {name}`Finite`, finiteness being
+  what makes the unit $`1 = \sum_v e_v` exist.
+* {forward}`TauCeti.PathAlgebra.vertexIdempotent`: the idempotent $`e_v` given by the trivial path
+  at $`v`.
+* {forward}`TauCeti.pathAlgebraBasis`: the paths of $`Q` as a $`k`-basis of $`kQ`.
+* {forward}`TauCeti.PathAlgebra.liftNonUnitalAlgHom`: extends a multiplicative assignment on paths
+  to a non-unital algebra homomorphism, for any quiver and a possibly non-associative target.
+* {forward}`TauCeti.PathAlgebra.liftAlgHom`: *the unital universal property of the path algebra*,
+  extending an assignment of elements of a $`k`-algebra to the basis paths to an algebra
+  homomorphism out of $`kQ`, the only one doing so by
+  {forward}`TauCeti.PathAlgebra.liftAlgHom_unique`.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.single_mul_single`: the defining product of two basis paths.
-* `TauCeti.PathAlgebra.one_def`: the vertex idempotents sum to `1`; they are
-  orthogonal by `TauCeti.PathAlgebra.vertexIdempotent_mul_vertexIdempotent_of_ne`, idempotent by
-  `TauCeti.PathAlgebra.vertexIdempotent_mul_self` and nonzero by
-  `TauCeti.PathAlgebra.vertexIdempotent_ne_zero`. The first three are bundled as
-  `TauCeti.PathAlgebra.completeOrthogonalIdempotents_vertexIdempotent`.
-* `TauCeti.module_finite_pathAlgebra` and `TauCeti.finrank_pathAlgebra`: `kQ` is a free module of
-  rank the number of paths of `Q`, with `TauCeti.pathAlgebraBasis_repr_single` reading off the
-  coordinates of a basis path and `TauCeti.linearIndependent_ofPath` recording that the
-  path basis is linearly independent. Over a nonzero `k` the finiteness is an equivalence,
-  `TauCeti.module_finite_pathAlgebra_iff`; the specialization to a finite acyclic
-  quiver, whose paths are finite, is `TauCeti.finiteDimensional_pathAlgebra_of_isAcyclic` in
-  `TauCeti.RepresentationTheory.Quiver.Acyclic.PathAlgebra`.
-* `TauCeti.vertexIdempotent_mul_mul_vertexIdempotent`: when the trivial path is the only path from
-  `v` to itself, `eᵥ f eᵥ` is the coefficient of `f` on that path, times `eᵥ`, so the corner
-  `eᵥ kQ eᵥ` is a copy of `k`. This is what makes the trivial paths visible to a two-sided ideal.
-* `TauCeti.pathAlgebraBasis_repr_mul_nil`: the coordinate on the trivial path at `v` is
+* {forward}`TauCeti.PathAlgebra.single_mul_single`: the defining product of two basis paths.
+* {forward}`TauCeti.PathAlgebra.one_def`: the vertex idempotents sum to $`1`; they are orthogonal by
+  {forward}`TauCeti.PathAlgebra.vertexIdempotent_mul_vertexIdempotent_of_ne`, idempotent by
+  {forward}`TauCeti.PathAlgebra.vertexIdempotent_mul_self` and nonzero by
+  {forward}`TauCeti.PathAlgebra.vertexIdempotent_ne_zero`. The first three are bundled as
+  {forward}`TauCeti.PathAlgebra.completeOrthogonalIdempotents_vertexIdempotent`.
+* {forward}`TauCeti.module_finite_pathAlgebra` and {forward}`TauCeti.finrank_pathAlgebra`: $`kQ` is
+  a free module of rank the number of paths of $`Q`, with
+  {forward}`TauCeti.pathAlgebraBasis_repr_single` reading off the coordinates of a basis path and
+  {forward}`TauCeti.linearIndependent_ofPath` recording that the path basis is linearly independent.
+  Over a nonzero $`k` the finiteness is an equivalence,
+  {forward}`TauCeti.module_finite_pathAlgebra_iff`; the specialization to a finite acyclic quiver,
+  whose paths are finite, is
+  {name (scope := "TauCeti.RepresentationTheory.Quiver.Acyclic.PathAlgebra")}`TauCeti.finiteDimensional_pathAlgebra_of_isAcyclic`
+  in {module -checked}`TauCeti.RepresentationTheory.Quiver.Acyclic.PathAlgebra`.
+* {forward}`TauCeti.vertexIdempotent_mul_mul_vertexIdempotent`: when the trivial path is the only
+  path from $`v` to itself, $`e_v f e_v` is the coefficient of $`f` on that path, times $`e_v`, so
+  the corner $`e_v \, kQ \, e_v` is a copy of $`k`. This is what makes the trivial paths visible to
+  a two-sided ideal.
+* {forward}`TauCeti.pathAlgebraBasis_repr_mul_nil`: the coordinate on the trivial path at $`v` is
   multiplicative, a product of paths being that trivial path only when both factors are
-  (`TauCeti.Quiver.TotalPath.eq_nil_iff_of_mul?_eq_some`).
-* `TauCeti.PathAlgebra.sum_mul_ofArrow_eq_zero_iff`: uniqueness of the first-arrow decomposition
-  `∑_a f_a a`.
-* `TauCeti.PathAlgebra.adjoin_vertexIdempotents_union_arrows`: the vertex idempotents and arrows
-  generate the path algebra.
+  ({name}`TauCeti.Quiver.TotalPath.eq_nil_iff_of_mul?_eq_some`).
+* {forward}`TauCeti.PathAlgebra.sum_mul_ofArrow_eq_zero_iff`: uniqueness of the first-arrow
+  decomposition $`\sum_a f_a a`.
+* {forward}`TauCeti.PathAlgebra.adjoin_vertexIdempotents_union_arrows`: the vertex idempotents and
+  arrows generate the path algebra.
 
 ## Implementation notes
 
-`pathAlgebra k Q` is a semireducible type synonym for `Quiver.TotalPath Q →₀ k`, following the
-pattern of `MonoidAlgebra`: were it reducible, instance search would unfold it and pick up the
-*pointwise* multiplication of `Finsupp`. The multiplication is therefore introduced as an
-operation `mul'` on `Quiver.TotalPath Q →₀ k` (with `singleOption` naming the product of two basis
-paths, which is a basis path or `0`), where the `Finsupp` API applies without friction; the ring
-axioms are proved there and transferred definitionally.
+{forward (full := TauCeti.pathAlgebra)}`pathAlgebra` of $`k` and $`Q` is a semireducible type
+synonym for the finitely supported functions from
+{name (full := TauCeti.Quiver.TotalPath)}`Quiver.TotalPath` of $`Q` to $`k`, following the pattern
+of {name}`MonoidAlgebra`: were it reducible, instance search would unfold it and pick up the
+_pointwise_ multiplication of {name}`Finsupp`. The multiplication is therefore introduced as an
+operation {forward}`TauCeti.PathAlgebra.mul'` on the finitely supported functions from
+{name (full := TauCeti.Quiver.TotalPath)}`Quiver.TotalPath` of $`Q` to $`k` (with
+{forward}`TauCeti.PathAlgebra.singleOption` naming the product of two basis paths, which is a basis
+path or $`0`), where the {name}`Finsupp` API applies without friction; the ring axioms are proved
+there and transferred definitionally.
 
-That whole layer is private. The exposed `Mul` instance spells out the same operation because it
-cannot mention a private declaration; `mul_def` records their definitional agreement. The ring
-axioms reach the structure instances through a `by exact` for the same reason. `pathAlgebra` is the
-only definition whose body is `@[expose]`d, because the transported instances unfold it; every other
-definition here is opaque downstream, which sees the path algebra through its algebraic structure
-and the lemmas below
-(`ofPath_eq_single` and `vertexIdempotent_eq_single` for the basis elements, `single_mul_single`
-and the `mul?` lemmas for products) rather than through the `Finsupp` representation.
+That whole layer is private. The exposed {name}`Mul` instance spells out the same operation because
+it cannot mention a private declaration; {forward (full := TauCeti.PathAlgebra.mul_def)}`mul_def`
+records their definitional agreement. The ring axioms reach the structure instances through
+an {tactic}`exact` tactic block for the same reason.
+{forward (full := TauCeti.pathAlgebra)}`pathAlgebra` is the only definition whose body is
+{attr}`@[expose]`d, because the transported instances unfold it; every
+other definition here is opaque downstream, which sees the path algebra through its algebraic
+structure and the lemmas below
+({forward (full := TauCeti.PathAlgebra.ofPath_eq_single)}`ofPath_eq_single` and
+{forward (full := TauCeti.PathAlgebra.vertexIdempotent_eq_single)}`vertexIdempotent_eq_single` for
+the basis elements, {forward (full := TauCeti.PathAlgebra.single_mul_single)}`single_mul_single` and
+the {name (full := TauCeti.Quiver.TotalPath.mul?)}`mul?` lemmas for products) rather than through
+the {name}`Finsupp` representation.
 
-Since `Finset.univ` is data, the unit is the sum of the vertex idempotents over a `Fintype`
-structure chosen internally by `Fintype.ofFinite`; the unital instances therefore ask only for
-`[Finite Q]`, and `one_def` identifies `1` with the sum over *any* `Fintype Q` a caller supplies.
+Since {name}`Finset.univ` is data, the unit is the sum of the vertex idempotents over a
+{name}`Fintype` structure chosen internally by {name}`Fintype.ofFinite`; the unital instances
+therefore ask only for {forward_lean}`[Finite Q]`, and
+{forward (full := TauCeti.PathAlgebra.one_def)}`one_def` identifies $`1` with the sum over _any_
+{forward_lean}`Fintype Q` a caller supplies.
 
 ## References
 
 Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Ch. II.
+_Elements of the Representation Theory of Associative Algebras I_, Ch. II.
 -/
 
 public section
@@ -108,12 +129,12 @@ universe u v w t
 
 /-! ### The path algebra -/
 
-/-- The path algebra of a quiver `Q` over `k`: the free `k`-module on the paths of `Q`, with
-multiplication the concatenation of composable paths in the *later factor first* order, and `0` on
-non-composable pairs.
+/-- The path algebra of a quiver {lean}`Q` over {lean}`k`: the free {lean}`k`-module on the paths of
+{lean}`Q`, with multiplication the concatenation of composable paths in the _later factor first_
+order, and $`0` on non-composable pairs.
 
 This is a semireducible type synonym so that instance search does not confuse the path
-multiplication with the pointwise multiplication of `Finsupp`. -/
+multiplication with the pointwise multiplication of {name}`Finsupp`. -/
 @[expose] def pathAlgebra (k : Type w) (Q : Type u) [Zero k] [Quiver.{v} Q] : Type _ :=
   Quiver.TotalPath Q →₀ k
 
@@ -138,7 +159,7 @@ noncomputable instance : Inhabited (pathAlgebra k Q) :=
 noncomputable def single (x : Quiver.TotalPath Q) (c : k) : pathAlgebra k Q :=
   Finsupp.single x c
 
-/-- A basis path is the corresponding `Finsupp.single`, read through the type synonym. -/
+/-- A basis path is the corresponding {name}`Finsupp.single`, read through the type synonym. -/
 private theorem single_def (x : Quiver.TotalPath Q) (c : k) :
     (single x c : pathAlgebra k Q) = Finsupp.single x c := rfl
 
@@ -152,7 +173,7 @@ theorem single_add (x : Quiver.TotalPath Q) (c d : k) :
     (single x (c + d) : pathAlgebra k Q) = single x c + single x d :=
   Finsupp.single_add x c d
 
-/-- Additive induction on the path algebra: it suffices to treat `0`, sums, and basis paths. -/
+/-- Additive induction on the path algebra: it suffices to treat $`0`, sums, and basis paths. -/
 @[elab_as_elim]
 theorem induction_linear {motive : pathAlgebra k Q → Prop} (f : pathAlgebra k Q)
     (zero : motive 0) (add : ∀ f g, motive f → motive g → motive (f + g))
@@ -187,8 +208,8 @@ section Zero
 
 variable [Zero k]
 
-/-- `Finsupp.single` at an optional index, the zero function at `none`. It spells the product of
-two basis paths uniformly: a single path when they are composable, and `0` otherwise. -/
+/-- {name}`Finsupp.single` at an optional index, the zero function at {name}`none`. It spells the
+product of two basis paths uniformly: a single path when they are composable, and $`0` otherwise. -/
 private noncomputable def singleOption (o : Option (Quiver.TotalPath Q)) (c : k) :
     Quiver.TotalPath Q →₀ k :=
   o.elim 0 fun x => Finsupp.single x c
@@ -210,13 +231,13 @@ private theorem singleOption_zero (o : Option (Quiver.TotalPath Q)) :
 
 end Zero
 
-/-- `singleOption` is additive in its coefficient. -/
+/-- {name}`singleOption` is additive in its coefficient. -/
 private theorem singleOption_add [AddZeroClass k]
     (o : Option (Quiver.TotalPath Q)) (c d : k) :
     singleOption o (c + d) = singleOption o c + singleOption o d := by
   cases o <;> simp [Finsupp.single_add]
 
-/-- `singleOption` absorbs scalars into its coefficient. -/
+/-- {name}`singleOption` absorbs scalars into its coefficient. -/
 private theorem smul_singleOption [MulZeroClass k] (r : k)
     (o : Option (Quiver.TotalPath Q)) (c : k) :
     r • singleOption o c = singleOption o (r * c) := by
@@ -333,8 +354,8 @@ noncomputable instance : Mul (pathAlgebra k Q) :=
     f.sum fun x a => g.sum fun y b =>
       (x.mul? y).elim 0 fun z => Finsupp.single z (a * b)⟩
 
-/-- The multiplication of the path algebra is `mul'`, read through the type synonym. This is the
-only place the identification is used; every product below is computed from it. -/
+/-- The multiplication of the path algebra is {name}`mul'`, read through the type synonym. This is
+the only place the identification is used; every product below is computed from it. -/
 private theorem mul_def (f g : pathAlgebra k Q) : f * g = mul' f g := rfl
 
 -- The axioms below are the `mul'` lemmas above, which are private: an instance body is exposed,
@@ -348,7 +369,7 @@ noncomputable instance : NonUnitalNonAssocSemiring (pathAlgebra k Q) where
 /-! ### Products of basis paths -/
 
 /-- The defining product of two basis paths: their concatenation, later factor first, when they
-are composable, and `0` otherwise. -/
+are composable, and $`0` otherwise. -/
 @[simp]
 theorem single_mul_single (x y : Quiver.TotalPath Q) (a b : k) :
     (single x a * single y b : pathAlgebra k Q)
@@ -394,9 +415,9 @@ theorem single_eq_smul_ofPath (x : Quiver.TotalPath Q) (c : k) :
     (single x c : pathAlgebra k Q) = c • ofPath x := by
   rw [ofPath_eq_single, smul_single, mul_one]
 
-/-- **The defining product of two basis paths**: their concatenation, later factor first, when
-they are composable, and `0` otherwise. This is `TauCeti.PathAlgebra.single_mul_single` read on the
-path basis. -/
+/-- *The defining product of two basis paths*: their concatenation, later factor first, when they
+are composable, and $`0` otherwise. This is {name}`TauCeti.PathAlgebra.single_mul_single` read on
+the path basis. -/
 theorem ofPath_mul_ofPath (x y : Quiver.TotalPath Q) :
     (ofPath x * ofPath y : pathAlgebra k Q) = (x.mul? y).elim 0 fun z => ofPath z := by
   simp only [ofPath_eq_single, single_mul_single, mul_one]
@@ -554,8 +575,8 @@ noncomputable instance : Semiring (pathAlgebra k Q) where
     | single x r => exact single_mul_one x r
 
 variable (k Q) in
-/-- **The vertex idempotents are a complete orthogonal family of idempotents**: they are
-idempotent, pairwise orthogonal, and sum to `1`. This bundles `TauCeti.PathAlgebra.one_def`
+/-- *The vertex idempotents are a complete orthogonal family of idempotents*: they are
+idempotent, pairwise orthogonal, and sum to $`1`. This bundles {name}`TauCeti.PathAlgebra.one_def`
 with the orthogonality and idempotency above. -/
 theorem completeOrthogonalIdempotents_vertexIdempotent [Fintype Q] :
     CompleteOrthogonalIdempotents fun v : Q => (vertexIdempotent k v : pathAlgebra k Q) where
@@ -631,7 +652,7 @@ section Basis
 
 variable (k : Type w) (Q : Type u) [Semiring k] [Quiver.{v} Q]
 
-/-- The paths of `Q` are a `k`-basis of the path algebra. -/
+/-- The paths of {lean}`Q` are a {lean}`k`-basis of the path algebra. -/
 noncomputable def pathAlgebraBasis :
     Module.Basis (Quiver.TotalPath Q) k (pathAlgebra k Q) :=
   Finsupp.basisSingleOne
@@ -643,20 +664,20 @@ theorem coe_pathAlgebraBasis :
       = fun x : Quiver.TotalPath Q => (PathAlgebra.ofPath x : pathAlgebra k Q) :=
   Finsupp.coe_basisSingleOne
 
-/-- The path algebra of a quiver with finitely many paths is a finite `k`-module. -/
+/-- The path algebra of a quiver with finitely many paths is a finite {lean}`k`-module. -/
 instance module_finite_pathAlgebra [Finite (Quiver.TotalPath Q)] :
     Module.Finite k (pathAlgebra k Q) :=
   Module.Finite.of_basis (pathAlgebraBasis k Q)
 
-/-- The path algebra of a quiver with finitely many paths is small in any universe in which `k`
-is small, since it is a finite `k`-module. -/
+/-- The path algebra of a quiver with finitely many paths is small in any universe in which
+{lean}`k` is small, since it is a finite {lean}`k`-module. -/
 instance small_pathAlgebra [Small.{t} k] [Finite (Quiver.TotalPath Q)] :
     Small.{t} (pathAlgebra k Q) :=
   Module.Finite.small.{t} k _
 
-/-- **The path algebra is a finite module exactly when the quiver has finitely many paths**, over a
-nonzero base ring. Over the zero ring the path algebra is the zero module however many paths `Q`
-has. -/
+/-- *The path algebra is a finite module exactly when the quiver has finitely many paths*, over a
+nonzero base ring. Over the zero ring the path algebra is the zero module however many paths
+{lean}`Q` has. -/
 theorem module_finite_pathAlgebra_iff [Nontrivial k] :
     Module.Finite k (pathAlgebra k Q) ↔ Finite (Quiver.TotalPath Q) :=
   ⟨fun _ => Module.Finite.finite_basis (pathAlgebraBasis k Q),
@@ -676,8 +697,8 @@ theorem pathAlgebraBasis_repr_single (x : Quiver.TotalPath Q) (c : k) :
   simp [PathAlgebra.single_eq_smul_ofPath, ← coe_pathAlgebraBasis]
 
 open PathAlgebra in
-/-- **The coordinates of `eᵥ f`**: left multiplication by the vertex idempotent at `v` keeps the
-coordinates of `f` on the paths ending at `v` and kills the others. -/
+/-- *The coordinates of $`e_v f`*: left multiplication by the vertex idempotent at {lean}`v` keeps
+the coordinates of {lean}`f` on the paths ending at {lean}`v` and kills the others. -/
 @[simp]
 theorem pathAlgebraBasis_repr_vertexIdempotent_mul [DecidableEq Q] (v : Q) (f : pathAlgebra k Q)
     (x : Quiver.TotalPath Q) :
@@ -705,8 +726,8 @@ theorem pathAlgebraBasis_repr_vertexIdempotent_mul [DecidableEq Q] (v : Q) (f : 
       · rfl
 
 open PathAlgebra in
-/-- **The coordinates of `f eᵥ`**: right multiplication by the vertex idempotent at `v` keeps the
-coordinates of `f` on the paths starting at `v` and kills the others. -/
+/-- *The coordinates of $`f e_v`*: right multiplication by the vertex idempotent at {lean}`v` keeps
+the coordinates of {lean}`f` on the paths starting at {lean}`v` and kills the others. -/
 @[simp]
 theorem pathAlgebraBasis_repr_mul_vertexIdempotent [DecidableEq Q] (v : Q) (f : pathAlgebra k Q)
     (x : Quiver.TotalPath Q) :
@@ -734,10 +755,12 @@ theorem pathAlgebraBasis_repr_mul_vertexIdempotent [DecidableEq Q] (v : Q) (f : 
       · rfl
 
 open PathAlgebra in
-/-- **Multiplying on both sides by a vertex idempotent reads off a coordinate.** When the trivial
-path is the only path from `v` to itself, `eᵥ f eᵥ` is the coordinate of `f` on that path, times
-`eᵥ`, so that the corner `eᵥ kQ eᵥ` is a copy of `k`. An acyclic quiver supplies the hypothesis
-through `TauCeti.Quiver.IsAcyclic.eq_nil`. -/
+/-- *Multiplying on both sides by a vertex idempotent reads off a coordinate.* When the trivial path
+is the only path from {lean}`v` to itself, $`e_v f e_v` is the coordinate of {lean}`f` on that path,
+times $`e_v`, so that the corner $`e_v \, kQ \, e_v` is a copy of {lean}`k`. An acyclic quiver
+supplies the hypothesis through
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Acyclic.Basic")}`TauCeti.Quiver.IsAcyclic.eq_nil`.
+-/
 theorem vertexIdempotent_mul_mul_vertexIdempotent (v : Q)
     (h : ∀ p : _root_.Quiver.Path v v, p = _root_.Quiver.Path.nil) (f : pathAlgebra k Q) :
     vertexIdempotent k v * f * vertexIdempotent k v
@@ -760,10 +783,10 @@ theorem vertexIdempotent_mul_mul_vertexIdempotent (v : Q)
       simp [Quiver.TotalPath.mul?_eq_none, hb]
 
 open PathAlgebra in
-/-- **The coordinate on a trivial path is multiplicative.** Concatenation adds lengths, so a
-product of basis paths is the trivial path at `v` only when both factors are that same trivial
-path (`TauCeti.Quiver.TotalPath.eq_nil_iff_of_mul?_eq_some`); the coordinate of `f * g` on it is
-therefore the product of the coordinates of `f` and of `g` on it. -/
+/-- *The coordinate on a trivial path is multiplicative.* Concatenation adds lengths, so a product
+of basis paths is the trivial path at {lean}`v` only when both factors are that same trivial path
+({name}`TauCeti.Quiver.TotalPath.eq_nil_iff_of_mul?_eq_some`); the coordinate of $`f \cdot g` on it
+is therefore the product of the coordinates of {lean}`f` and of {lean}`g` on it. -/
 @[simp]
 theorem pathAlgebraBasis_repr_mul_nil (v : Q) (f g : pathAlgebra k Q) :
     (pathAlgebraBasis k Q).repr (f * g) ⟨v, v, _root_.Quiver.Path.nil⟩
@@ -813,11 +836,11 @@ section LiftLinear
 variable (k : Type w) {Q : Type u} {B : Type*} [Semiring k] [Quiver.{v} Q]
   [AddCommMonoid B] [Module k B] (F : Quiver.TotalPath Q → B)
 
-/-- The `k`-linear map extending an assignment of module elements to the basis paths. Its
-multiplicative upgrade `TauCeti.PathAlgebra.liftNonUnitalAlgHom` is available when the assignment
-concatenates composable paths and annihilates products of paths that do not meet. For finite vertex
-types, `TauCeti.PathAlgebra.liftAlgHom` also preserves the unit when the trivial paths map to a
-decomposition of the target unit. -/
+/-- The {lean}`k`-linear map extending an assignment of module elements to the basis paths. Its
+multiplicative upgrade {forward}`TauCeti.PathAlgebra.liftNonUnitalAlgHom` is available when the
+assignment concatenates composable paths and annihilates products of paths that do not meet. For
+finite vertex types, {forward}`TauCeti.PathAlgebra.liftAlgHom` also preserves the unit when the
+trivial paths map to a decomposition of the target unit. -/
 noncomputable def liftLinear : pathAlgebra k Q →ₗ[k] B :=
   (pathAlgebraBasis k Q).constr ℕ F
 
@@ -845,7 +868,7 @@ variable (k : Type w) {Q : Type u} {B : Type*} [Semiring k] [Quiver.{v} Q]
 variable (hone : letI := Fintype.ofFinite Q; ∑ v : Q, F ⟨v, v, _root_.Quiver.Path.nil⟩ = 1)
 
 include hone in
-/-- The linear extension of an assignment sending the trivial paths to a decomposition of `1`
+/-- The linear extension of an assignment sending the trivial paths to a decomposition of $`1`
 preserves the unit. -/
 @[simp]
 theorem liftLinear_one : liftLinear k F (1 : pathAlgebra k Q) = 1 := by
@@ -907,10 +930,10 @@ theorem liftLinear_mul (f g : pathAlgebra k Q) :
       · rw [single_mul_single_of_not_composable hy, map_zero, liftLinear_single, liftLinear_single,
           smul_mul_smul_comm, hzero hy, smul_zero]
 
-/-- Extend a path assignment respecting concatenation and vanishing on noncomposable products
-to a non-unital algebra homomorphism. This is the path-algebra analogue of
-`MonoidAlgebra.liftMagma`: the quiver may have infinitely many vertices, and the target need not
-have a unit or associative multiplication. -/
+/-- Extend a path assignment respecting concatenation and vanishing on noncomposable products to a
+non-unital algebra homomorphism. This is the path-algebra analogue of
+{name}`MonoidAlgebra.liftMagma`: the quiver may have infinitely many vertices, and the target need
+not have a unit or associative multiplication. -/
 noncomputable def liftNonUnitalAlgHom : pathAlgebra k Q →ₙₐ[k] B where
   toAddMonoidHom := (liftLinear k F).toAddMonoidHom
   map_smul' := map_smul (liftLinear k F)
@@ -954,17 +977,18 @@ variable [Finite Q]
   (hone : letI := Fintype.ofFinite Q; ∑ v : Q, F ⟨v, v, _root_.Quiver.Path.nil⟩ = 1)
 
 include hcomp hzero hone in
-/-- **The universal property of the path algebra**: an assignment `F` of elements of a `k`-algebra
-`B` to the basis paths extends to a `k`-algebra homomorphism `kQ →ₐ[k] B` as soon as it turns the
-three defining products of `kQ` into products in `B` — composable paths concatenate (`hcomp`,
-later factor first, as `TauCeti.PathAlgebra.single_mul_single_of_comp` multiplies them), paths that
-do not meet annihilate one another (`hzero`), and the trivial paths give a decomposition of the
-unit (`hone`), as `TauCeti.PathAlgebra.one_def` says of the vertex idempotents. -/
+/-- *The universal property of the path algebra*: an assignment {lean}`F` of elements of a
+{lean}`k`-algebra {lean}`B` to the basis paths extends to a {lean}`k`-algebra homomorphism from
+$`kQ` to $`B` as soon as it turns the three defining products of $`kQ` into products in {lean}`B` —
+composable paths concatenate ({lean}`hcomp`, later factor first, as
+{name}`TauCeti.PathAlgebra.single_mul_single_of_comp` multiplies them), paths that do not meet
+annihilate one another ({lean}`hzero`), and the trivial paths give a decomposition of the unit
+({lean}`hone`), as {name}`TauCeti.PathAlgebra.one_def` says of the vertex idempotents. -/
 noncomputable def liftAlgHom : pathAlgebra k Q →ₐ[k] B :=
   AlgHom.ofLinearMap (liftLinear k F) (liftLinear_one k F hone)
     (map_mul (liftNonUnitalAlgHom k F hcomp hzero))
 
-/-- **The lift extends the assignment**: a basis path goes to the element it was assigned. -/
+/-- *The lift extends the assignment*: a basis path goes to the element it was assigned. -/
 @[simp]
 theorem liftAlgHom_ofPath (x : Quiver.TotalPath Q) :
     liftAlgHom k F hcomp hzero hone (ofPath x) = F x :=
@@ -979,28 +1003,28 @@ theorem coe_liftAlgHom :
     (liftAlgHom_ofPath k F hcomp hzero hone x).trans
       (liftNonUnitalAlgHom_ofPath k F hcomp hzero x).symm
 
-/-- The lift is `k`-linear, so a scaled basis path scales the element it was assigned. -/
+/-- The lift is {lean}`k`-linear, so a scaled basis path scales the element it was assigned. -/
 @[simp]
 theorem liftAlgHom_single (x : Quiver.TotalPath Q) (c : k) :
     liftAlgHom k F hcomp hzero hone (single x c) = c • F x :=
   liftLinear_single k F x c
 
-/-- **Algebra homomorphisms out of a path algebra are determined by their values on the paths.**
-This is `TauCeti.PathAlgebra.liftAlgHom_unique` in the form which
-compares two given homomorphisms, with no assignment `F` to name. -/
+/-- *Algebra homomorphisms out of a path algebra are determined by their values on the paths.*
+This is {forward}`TauCeti.PathAlgebra.liftAlgHom_unique` in the form which
+compares two given homomorphisms, with no assignment $`F` to name. -/
 @[ext high]
 theorem algHom_ext ⦃f g : pathAlgebra k Q →ₐ[k] B⦄ (h : ∀ x, f (ofPath x) = g (ofPath x)) :
     f = g :=
   AlgHom.ext fun x ↦ DFunLike.congr_fun
     (nonUnitalAlgHom_ext k (f := f.toNonUnitalAlgHom) (g := g.toNonUnitalAlgHom) h) x
 
-/-- **The lift is the only one**: an algebra homomorphism out of `kQ` taking the value `F x` on
-each basis path is `TauCeti.PathAlgebra.liftAlgHom`. -/
+/-- *The lift is the only one*: an algebra homomorphism out of $`kQ` taking the value $`F(x)` on
+each basis path is {name}`TauCeti.PathAlgebra.liftAlgHom`. -/
 theorem liftAlgHom_unique (G : pathAlgebra k Q →ₐ[k] B) (hG : ∀ x, G (ofPath x) = F x) :
     G = liftAlgHom k F hcomp hzero hone :=
   algHom_ext k fun x ↦ (hG x).trans (liftAlgHom_ofPath k F hcomp hzero hone x).symm
 
-/-- **Algebra isomorphisms out of a path algebra are determined by their values on the paths.** -/
+/-- *Algebra isomorphisms out of a path algebra are determined by their values on the paths.* -/
 @[ext high]
 theorem algEquiv_ext ⦃f g : pathAlgebra k Q ≃ₐ[k] B⦄
     (h : ∀ x, f (ofPath x) = g (ofPath x)) : f = g :=
@@ -1038,7 +1062,7 @@ section StrongRankCondition
 
 variable (k : Type w) (Q : Type u) [Semiring k] [StrongRankCondition k] [Quiver.{v} Q]
 
-/-- The finite rank of the path algebra is the number of paths of `Q`. If there are infinitely
+/-- The finite rank of the path algebra is the number of paths of {lean}`Q`. If there are infinitely
 many paths, both sides are zero. -/
 theorem finrank_pathAlgebra :
     Module.finrank k (pathAlgebra k Q) = Nat.card (Quiver.TotalPath Q) :=
@@ -1070,19 +1094,21 @@ theorem vertexIdempotent_mul_ofArrow [DecidableEq Q] (u : Q) {i j : Q} (b : i �
     exact vertexIdempotent_mul_ofPath _
   · exact vertexIdempotent_mul_ofPath_of_ne _ (Ne.symm h)
 
-/-- The vertex idempotent at the target of an arrow is a left unit for it. This is not a `simp`
-lemma, since `TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand side. -/
+/-- The vertex idempotent at the target of an arrow is a left unit for it. This is not a
+{tactic}`simp` lemma, since {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand
+side. -/
 theorem vertexIdempotent_mul_ofArrow_self {i j : Q} (b : i ⟶ j) :
     vertexIdempotent k j * ofArrow b = (ofArrow b : pathAlgebra k Q) :=
   vertexIdempotent_mul_ofPath _
 
-/-- The vertex idempotent at the source of an arrow is a right unit for it. This is not a `simp`
-lemma, since `TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand side. -/
+/-- The vertex idempotent at the source of an arrow is a right unit for it. This is not a
+{tactic}`simp` lemma, since {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand
+side. -/
 theorem ofArrow_mul_vertexIdempotent_self {i j : Q} (b : i ⟶ j) :
     ofArrow b * vertexIdempotent k i = (ofArrow b : pathAlgebra k Q) :=
   ofPath_mul_vertexIdempotent _
 
-/-- **Extending a path by an arrow.** In the later-factor-first convention the new arrow is the
+/-- *Extending a path by an arrow.* In the later-factor-first convention the new arrow is the
 left factor, so the product is the path with that arrow consed on. -/
 theorem ofArrow_mul_ofPath {a b c : Q} (e : b ⟶ c) (p : _root_.Quiver.Path a b) :
     (ofArrow e : pathAlgebra k Q) * ofPath ⟨a, b, p⟩ = ofPath ⟨a, c, p.cons e⟩ := by
@@ -1107,7 +1133,8 @@ section ArrowCoordinates
 variable {k : Type w} {Q : Type u} [Semiring k] [Quiver.{v} Q]
 
 /-- The coordinates of an arrow times a basis path: the basis path extended by the arrow. This is
-not a `simp` lemma, since `TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand side. -/
+not a {tactic}`simp` lemma, since {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its
+left-hand side. -/
 theorem pathAlgebraBasis_repr_ofArrow_mul_single {i j s : Q} (b : i ⟶ j)
     (p : _root_.Quiver.Path s i) (c : k) :
     (pathAlgebraBasis k Q).repr (ofArrow b * single ⟨s, i, p⟩ c) =
@@ -1115,8 +1142,8 @@ theorem pathAlgebraBasis_repr_ofArrow_mul_single {i j s : Q} (b : i ⟶ j)
   rw [ofArrow_eq_ofPath, ofPath_eq_single, single_mul_single_of_comp, one_mul,
     _root_.Quiver.Path.comp_toPath_eq_cons, pathAlgebraBasis_repr_single]
 
-/-- The simp-normal form of `TauCeti.PathAlgebra.pathAlgebraBasis_repr_ofArrow_mul_single`, in
-which `TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
+/-- The simp-normal form of {name}`TauCeti.PathAlgebra.pathAlgebraBasis_repr_ofArrow_mul_single`, in
+which {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
 @[simp]
 theorem pathAlgebraBasis_repr_ofPath_toPath_mul_single {i j s : Q} (b : i ⟶ j)
     (p : _root_.Quiver.Path s i) (c : k) :
@@ -1124,8 +1151,8 @@ theorem pathAlgebraBasis_repr_ofPath_toPath_mul_single {i j s : Q} (b : i ⟶ j)
       Finsupp.single (⟨s, j, p.cons b⟩ : Quiver.TotalPath Q) c :=
   pathAlgebraBasis_repr_ofArrow_mul_single b p c
 
-/-- **Reading off a coordinate through the last arrow**: the coordinate of `b f` on the path `q`
-followed by `b` is the coordinate of `f` on `q`. -/
+/-- *Reading off a coordinate through the last arrow*: the coordinate of $`b f` on the path
+{lean}`q` followed by {lean}`b` is the coordinate of {lean}`f` on {lean}`q`. -/
 theorem pathAlgebraBasis_repr_ofArrow_mul_cons {i j s : Q} (b : i ⟶ j)
     (q : _root_.Quiver.Path s i) (f : pathAlgebra k Q) :
     (pathAlgebraBasis k Q).repr (ofArrow b * f) ⟨s, j, q.cons b⟩ =
@@ -1146,8 +1173,8 @@ theorem pathAlgebraBasis_repr_ofArrow_mul_cons {i j s : Q} (b : i ⟶ j)
       intro he
       exact h (congrArg (fun x : Quiver.TotalPath Q => x.2.1) he).symm
 
-/-- The simp-normal form of `TauCeti.PathAlgebra.pathAlgebraBasis_repr_ofArrow_mul_cons`, in which
-`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
+/-- The simp-normal form of {name}`TauCeti.PathAlgebra.pathAlgebraBasis_repr_ofArrow_mul_cons`, in
+which {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
 @[simp]
 theorem pathAlgebraBasis_repr_ofPath_toPath_mul_cons {i j s : Q} (b : i ⟶ j)
     (q : _root_.Quiver.Path s i) (f : pathAlgebra k Q) :
@@ -1155,8 +1182,8 @@ theorem pathAlgebraBasis_repr_ofPath_toPath_mul_cons {i j s : Q} (b : i ⟶ j)
       (pathAlgebraBasis k Q).repr f ⟨s, i, q⟩ :=
   pathAlgebraBasis_repr_ofArrow_mul_cons b q f
 
-/-- A path ending in the arrow `b` has coordinate zero in `b' f` for every other arrow `b'` with
-the same target. -/
+/-- A path ending in the arrow {lean}`b` has coordinate zero in $`b' f` for every other arrow
+{lean}`b'` with the same target. -/
 theorem pathAlgebraBasis_repr_ofArrow_mul_cons_of_ne {i i' j s : Q} (b : i ⟶ j) (b' : i' ⟶ j)
     (hb : (⟨i', b'⟩ : Σ a, a ⟶ j) ≠ ⟨i, b⟩) (q : _root_.Quiver.Path s i) (f : pathAlgebra k Q) :
     (pathAlgebraBasis k Q).repr (ofArrow b' * f) ⟨s, j, q.cons b⟩ = 0 := by
@@ -1173,8 +1200,10 @@ theorem pathAlgebraBasis_repr_ofArrow_mul_cons_of_ne {i i' j s : Q} (b : i ⟶ j
     · rw [ofArrow_eq_ofPath, ofPath_eq_single, single_mul_single_of_not_composable h,
         map_zero, FunLike.coe_zero, Pi.zero_apply]
 
-/-- The simp-normal form of `TauCeti.PathAlgebra.pathAlgebraBasis_repr_ofArrow_mul_cons_of_ne`, in
-which `TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow `b'` as its length-one path. -/
+/-- The simp-normal form of
+{name}`TauCeti.PathAlgebra.pathAlgebraBasis_repr_ofArrow_mul_cons_of_ne`, in which
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow {lean}`b'` as its length-one
+path. -/
 @[simp]
 theorem pathAlgebraBasis_repr_ofPath_toPath_mul_cons_of_ne {i i' j s : Q} (b : i ⟶ j)
     (b' : i' ⟶ j) (hb : (⟨i', b'⟩ : Σ a, a ⟶ j) ≠ ⟨i, b⟩) (q : _root_.Quiver.Path s i)
@@ -1183,7 +1212,8 @@ theorem pathAlgebraBasis_repr_ofPath_toPath_mul_cons_of_ne {i i' j s : Q} (b : i
   pathAlgebraBasis_repr_ofArrow_mul_cons_of_ne b b' hb q f
 
 /-- The coordinates of a basis path times an arrow: the arrow followed by the basis path. This is
-not a `simp` lemma, since `TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its left-hand side. -/
+not a {tactic}`simp` lemma, since {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` rewrites its
+left-hand side. -/
 theorem pathAlgebraBasis_repr_single_mul_ofArrow {i j t : Q} (a : i ⟶ j)
     (p : _root_.Quiver.Path j t) (c : k) :
     (pathAlgebraBasis k Q).repr (single ⟨j, t, p⟩ c * ofArrow a) =
@@ -1191,8 +1221,8 @@ theorem pathAlgebraBasis_repr_single_mul_ofArrow {i j t : Q} (a : i ⟶ j)
   rw [ofArrow_eq_ofPath, ofPath_eq_single, single_mul_single_of_comp, mul_one,
     pathAlgebraBasis_repr_single]
 
-/-- The simp-normal form of `TauCeti.PathAlgebra.pathAlgebraBasis_repr_single_mul_ofArrow`, in
-which `TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
+/-- The simp-normal form of {name}`TauCeti.PathAlgebra.pathAlgebraBasis_repr_single_mul_ofArrow`, in
+which {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
 @[simp]
 theorem pathAlgebraBasis_repr_single_mul_ofPath_toPath {i j t : Q} (a : i ⟶ j)
     (p : _root_.Quiver.Path j t) (c : k) :
@@ -1200,8 +1230,8 @@ theorem pathAlgebraBasis_repr_single_mul_ofPath_toPath {i j t : Q} (a : i ⟶ j)
       Finsupp.single (⟨i, t, a.toPath.comp p⟩ : Quiver.TotalPath Q) c :=
   pathAlgebraBasis_repr_single_mul_ofArrow a p c
 
-/-- **Reading off a coordinate through the first arrow**: the coordinate of `f a` on the arrow `a`
-followed by the path `q` is the coordinate of `f` on `q`. -/
+/-- *Reading off a coordinate through the first arrow*: the coordinate of $`f a` on the arrow
+{lean}`a` followed by the path {lean}`q` is the coordinate of {lean}`f` on {lean}`q`. -/
 theorem pathAlgebraBasis_repr_mul_ofArrow_toPath_comp {i j t : Q} (a : i ⟶ j)
     (q : _root_.Quiver.Path j t) (f : pathAlgebra k Q) :
     (pathAlgebraBasis k Q).repr (f * ofArrow a) ⟨i, t, a.toPath.comp q⟩ =
@@ -1223,8 +1253,9 @@ theorem pathAlgebraBasis_repr_mul_ofArrow_toPath_comp {i j t : Q} (a : i ⟶ j)
       intro he
       exact h (congrArg (fun x : Quiver.TotalPath Q => x.1) he).symm
 
-/-- The simp-normal form of `TauCeti.PathAlgebra.pathAlgebraBasis_repr_mul_ofArrow_toPath_comp`, in
-which `TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
+/-- The simp-normal form of
+{name}`TauCeti.PathAlgebra.pathAlgebraBasis_repr_mul_ofArrow_toPath_comp`, in which
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow as its length-one path. -/
 @[simp]
 theorem pathAlgebraBasis_repr_mul_ofPath_toPath_toPath_comp {i j t : Q} (a : i ⟶ j)
     (q : _root_.Quiver.Path j t) (f : pathAlgebra k Q) :
@@ -1232,8 +1263,8 @@ theorem pathAlgebraBasis_repr_mul_ofPath_toPath_toPath_comp {i j t : Q} (a : i �
       (pathAlgebraBasis k Q).repr f ⟨j, t, q⟩ :=
   pathAlgebraBasis_repr_mul_ofArrow_toPath_comp a q f
 
-/-- A path beginning with the arrow `a` has coordinate zero in `f a'` for every other arrow `a'`
-with the same source. -/
+/-- A path beginning with the arrow {lean}`a` has coordinate zero in $`f a'` for every other arrow
+{lean}`a'` with the same source. -/
 theorem pathAlgebraBasis_repr_mul_ofArrow_toPath_comp_of_ne {i j j' t : Q} (a : i ⟶ j)
     (a' : i ⟶ j') (ha : (⟨j', a'⟩ : Σ c, i ⟶ c) ≠ ⟨j, a⟩) (q : _root_.Quiver.Path j t)
     (f : pathAlgebra k Q) :
@@ -1252,8 +1283,9 @@ theorem pathAlgebraBasis_repr_mul_ofArrow_toPath_comp_of_ne {i j j' t : Q} (a : 
         map_zero, FunLike.coe_zero, Pi.zero_apply]
 
 /-- The simp-normal form of
-`TauCeti.PathAlgebra.pathAlgebraBasis_repr_mul_ofArrow_toPath_comp_of_ne`, in which
-`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow `a'` as its length-one path. -/
+{name}`TauCeti.PathAlgebra.pathAlgebraBasis_repr_mul_ofArrow_toPath_comp_of_ne`, in which
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` has written the arrow {lean}`a'` as its length-one
+path. -/
 @[simp]
 theorem pathAlgebraBasis_repr_mul_ofPath_toPath_toPath_comp_of_ne {i j j' t : Q} (a : i ⟶ j)
     (a' : i ⟶ j') (ha : (⟨j', a'⟩ : Σ c, i ⟶ c) ≠ ⟨j, a⟩) (q : _root_.Quiver.Path j t)
@@ -1261,10 +1293,10 @@ theorem pathAlgebraBasis_repr_mul_ofPath_toPath_toPath_comp_of_ne {i j j' t : Q}
     (pathAlgebraBasis k Q).repr (f * ofPath ⟨i, j', a'.toPath⟩) ⟨i, t, a.toPath.comp q⟩ = 0 :=
   pathAlgebraBasis_repr_mul_ofArrow_toPath_comp_of_ne a a' ha q f
 
-/-- **Uniqueness of the first-arrow decomposition.** A sum `∑_{a : i ⟶ j} f_a a` vanishes exactly
-when each `f_a` is killed by the vertex idempotent at the target of `a`: distinct arrows `a` out of
-`i` followed by paths `q` are distinct basis paths. Only the part `f_a eⱼ` of `f_a` on paths
-starting at `j` contributes to `f_a a`. -/
+/-- *Uniqueness of the first-arrow decomposition.* A sum $`\sum_{a : i \longrightarrow j} f_a a`
+vanishes exactly when each $`f_a` is killed by the vertex idempotent at the target of $`a`: distinct
+arrows $`a` out of {lean}`i` followed by paths $`q` are distinct basis paths. Only the part
+$`f_a e_j` of $`f_a` on paths starting at $`j` contributes to $`f_a a`. -/
 theorem sum_mul_ofArrow_eq_zero_iff {i : Q} [Fintype ((j : Q) × (i ⟶ j))]
     {f : (j : Q) × (i ⟶ j) → pathAlgebra k Q} :
     ∑ a, f a * ofArrow a.2 = 0 ↔ ∀ a, f a * vertexIdempotent k a.1 = 0 := by
@@ -1327,8 +1359,8 @@ open scoped TensorProduct
 
 variable {k : Type w} {Q : Type u} [CommSemiring k] [Quiver.{v} Q]
 
-/-- Two `k`-linear maps out of the enveloping algebra `kQ ⊗[k] kQᵐᵒᵖ` agree once they agree on the
-`x ⊗ q`, for paths `q`. -/
+/-- Two {lean}`k`-linear maps out of the enveloping algebra $`kQ \otimes_k kQ^{\mathrm{mop}}` agree
+once they agree on the $`x \otimes q`, for paths $`q`. -/
 @[ext]
 theorem tensorProduct_op_linearMap_ext {M : Type*} [AddCommMonoid M] [Module k M]
     {f g : pathAlgebra k Q ⊗[k] (pathAlgebra k Q)ᵐᵒᵖ →ₗ[k] M}

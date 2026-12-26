@@ -7,59 +7,64 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Representation
 import Mathlib.CategoryTheory.PathCategory.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflecting a representation at a source
 
 This file constructs the source-side Bernstein--Gelfand--Ponomarev reflection functor. For a
-source `i`, the linear map
+source $`i`, the linear map
 
-`Mᵢ → ∏_{a : i ⟶ b} M_b`
+$`M_i \to \prod_{a : i \longrightarrow b} M_b`
 
-collects the actions of all arrows leaving `i`. The reflected representation agrees with `M` away
-from `i`, replaces `Mᵢ` by the cokernel of this map, and lets a reversed arrow act by inserting
+collects the actions of all arrows leaving $`i`. The reflected representation agrees with $`M` away
+from $`i`, replaces $`M_i` by the cokernel of this map, and lets a reversed arrow act by inserting
 its coordinate and passing to the quotient. The construction is functorial because a morphism of
 representations gives a commuting square of outgoing maps.
 
-The target is the product over the arrows leaving `i`, not a direct sum: a linear map into a direct
+The target is the product over the arrows leaving $`i`, not a direct sum: a linear map into a direct
 sum must produce finitely supported families, which need not hold when infinitely many arrows leave
-`i`, whereas the arrow actions always assemble into a map to the product. Over a finite quiver the
-product and direct sum agree by `DirectSum.linearEquivFunOnFintype`, so `TauCeti.outgoingMap` is
-then the direct-sum map `Mᵢ → ⨁_{a : i ⟶ b} M_b` of the BGP construction. The arrow-count and
-dimension-vector results below therefore carry the relevant finiteness hypotheses.
+$`i`, whereas the arrow actions always assemble into a map to the product. Over a finite quiver the
+product and direct sum agree by {name}`DirectSum.linearEquivFunOnFintype`, so
+{forward}`TauCeti.outgoingMap` is then the direct-sum map $`M_i \to \bigoplus_{a : i \to b} M_b` of
+the BGP construction. The arrow-count and dimension-vector results below therefore carry the
+relevant finiteness hypotheses.
 
 When the outgoing map is injective, the quotient dimension is the simple reflection of the old
-dimension vector. This is the dual of the surjectivity condition on `TauCeti.incomingSum` in the
-sink-side construction.
+dimension vector. This is the dual of the surjectivity condition on {name}`TauCeti.incomingSum` in
+the sink-side construction.
 
 ## Main definitions
 
-* `TauCeti.outgoingMap`: the map collecting all arrows out of a vertex.
-* `TauCeti.sourceReflectRep`: reflection of a representation at a source.
-* `TauCeti.sourceReflectionFunctor`: the BGP reflection functor at a source.
+* {forward}`TauCeti.outgoingMap`: the map collecting all arrows out of a vertex.
+* {forward}`TauCeti.sourceReflectRep`: reflection of a representation at a source.
+* {forward}`TauCeti.sourceReflectionFunctor`: the BGP reflection functor at a source.
 
 ## Main results
 
-* `TauCeti.sourceReflectRep_obj_self` and `TauCeti.sourceReflectRep_obj_of_ne` compute the vertex
-  spaces.
-* `TauCeti.sourceReflectRep_map_reflectArrowSource` computes the action of a reversed arrow.
-* `TauCeti.sourceReflectionFunctor_map_app_self_mk` computes reflection on morphisms at the
+* {forward}`TauCeti.sourceReflectRep_obj_self` and {forward}`TauCeti.sourceReflectRep_obj_of_ne`
+  compute the vertex spaces.
+* {forward}`TauCeti.sourceReflectRep_map_reflectArrowSource` computes the action of a reversed
+  arrow.
+* {forward}`TauCeti.sourceReflectionFunctor_map_app_self_mk` computes reflection on morphisms at the
   reflected vertex.
-* `TauCeti.sourceReflectionFunctor_additive` records that source reflection is additive.
-* `TauCeti.outgoingMap_not_injective` shows that the injectivity hypothesis below is not
+* {forward}`TauCeti.sourceReflectionFunctor_additive` records that source reflection is additive.
+* {forward}`TauCeti.outgoingMap_not_injective` shows that the injectivity hypothesis below is not
   automatic: it fails at the vertex simple.
-* `TauCeti.dimVector_sourceReflectRep` identifies the new dimension vector with the simple
+* {forward}`TauCeti.dimVector_sourceReflectRep` identifies the new dimension vector with the simple
   reflection when the outgoing map is injective.
-* `TauCeti.finiteDimensional_sourceReflectRep_obj` shows that source reflection preserves
+* {forward}`TauCeti.finiteDimensional_sourceReflectRep_obj` shows that source reflection preserves
   finite-dimensional vertex spaces.
 
 ## References
 
-See Bernstein--Gelfand--Ponomarev, *Coxeter functors and Gabriel's theorem*, and
-Derksen--Weyman, *An Introduction to Quiver Representations*, Ch. 2. The formal template for this
-dual construction is the sink-side API in
-`TauCeti.RepresentationTheory.Quiver.Reflection.Representation`, especially `TauCeti.incomingSum`,
-`TauCeti.reflectRep`, and `TauCeti.reflectionFunctor`.
+See Bernstein--Gelfand--Ponomarev, _Coxeter functors and Gabriel's theorem_, and Derksen--Weyman,
+_An Introduction to Quiver Representations_, Ch. 2. The formal template for this dual construction
+is the sink-side API in {module}`TauCeti.RepresentationTheory.Quiver.Reflection.Representation`,
+especially {name}`TauCeti.incomingSum`, {name}`TauCeti.reflectRep`, and
+{name}`TauCeti.reflectionFunctor`.
 -/
 
 public section
@@ -77,27 +82,27 @@ variable {k : Type u} {Q : Type v} [Field k] [Quiver.{w} Q]
 
 section OutgoingMap
 
-/-- **The map collecting the arrows out of a vertex.** Its coordinate at `e : i ⟶ b` is the
-action of `e`, so this is the product of the arrow actions over the arrows leaving `i`; for a
-finite quiver that product is the direct sum of the BGP construction. No hypothesis on `i` is
-imposed: the map is defined at every vertex, and it is the reflection that needs `i` to be a
-source. Its range is quotiented out in `TauCeti.sourceReflectRep`. -/
+/-- *The map collecting the arrows out of a vertex.* Its coordinate at $`e : i \longrightarrow b` is
+the action of $`e`, so this is the product of the arrow actions over the arrows leaving {lean}`i`;
+for a finite quiver that product is the direct sum of the BGP construction. No hypothesis on
+{lean}`i` is imposed: the map is defined at every vertex, and it is the reflection that needs
+{lean}`i` to be a source. Its range is quotiented out in {forward}`TauCeti.sourceReflectRep`. -/
 noncomputable def outgoingMap (M : QuiverRep.{u, v, w, max v w x} k Q) (i : Q) :
     M.obj i →ₗ[k] ((e : Σ b : Q, (i ⟶ b)) → M.obj e.1) :=
   LinearMap.pi fun e ↦ (M.map e.2.toPath).hom
 
-/-- The coordinate of `TauCeti.outgoingMap` at an arrow is the action of that arrow. -/
+/-- The coordinate of {name}`TauCeti.outgoingMap` at an arrow is the action of that arrow. -/
 @[simp]
 theorem outgoingMap_apply (M : QuiverRep.{u, v, w, max v w x} k Q) (i : Q) (y : M.obj i)
     (e : Σ b : Q, (i ⟶ b)) :
     outgoingMap M i y e = (M.map e.2.toPath).hom y := by
   simp [outgoingMap]
 
-/-- **The map collecting the arrows out of `i` need not be injective.** It fails to be whenever
-every vertex space at the target of an arrow out of `i` vanishes while the space at `i` does not,
-which is what the vertex simple `Sᵢ` does at a source: no arrow out of a source is a loop, so `Sᵢ`
-vanishes at every target of such an arrow. This is why the injectivity hypothesis of
-`TauCeti.dimVector_sourceReflectRep` cannot be dropped. -/
+/-- *The map collecting the arrows out of {lean}`i` need not be injective.* It fails to be whenever
+every vertex space at the target of an arrow out of {lean}`i` vanishes while the space at {lean}`i`
+does not, which is what the vertex simple $`S_i` does at a source: no arrow out of a source is a
+loop, so $`S_i` vanishes at every target of such an arrow. This is why the injectivity hypothesis of
+{forward}`TauCeti.dimVector_sourceReflectRep` cannot be dropped. -/
 theorem outgoingMap_not_injective (M : QuiverRep.{u, v, w, max v w x} k Q) (i : Q)
     (h : ∀ b : Q, (i ⟶ b) → Subsingleton (M.obj b)) (hne : Nontrivial (M.obj i)) :
     ¬ Function.Injective (outgoingMap M i) := by
@@ -110,8 +115,8 @@ theorem outgoingMap_not_injective (M : QuiverRep.{u, v, w, max v w x} k Q) (i : 
 
 variable [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)]
 
-/-- The target of `TauCeti.outgoingMap` has dimension
-`∑_b #(i ⟶ b) · dim M_b`. -/
+/-- The target of {name}`TauCeti.outgoingMap` has dimension
+$`\sum_b \#(i \to b) \cdot \dim M_b`. -/
 theorem finrank_pi_outgoing (M : QuiverRep.{u, v, w, max v w x} k Q) (i : Q)
     (hM : ∀ e : Σ b : Q, (i ⟶ b), FiniteDimensional k (M.obj e.1)) :
     Module.finrank k ((e : Σ b : Q, (i ⟶ b)) → M.obj e.1)
@@ -130,8 +135,8 @@ end OutgoingMap
 section SourceReflectRep
 
 open scoped Classical in
-/-- The vertex spaces of source reflection: the quotient by the range of the outgoing map at `i`,
-and the old vertex spaces elsewhere. -/
+/-- The vertex spaces of source reflection: the quotient by the range of the outgoing map at
+{lean}`i`, and the old vertex spaces elsewhere. -/
 private noncomputable def sourceReflectRepObj
     (M : QuiverRep.{u, v, w, max v w x} k Q) (i j : Q) : ModuleCat.{max v w x} k :=
   if j = i then ModuleCat.of k
@@ -150,7 +155,7 @@ private theorem sourceReflectRepObj_of_ne
 
 open scoped Classical in
 /-- The prefunctor underlying source reflection. A reversed arrow inserts one coordinate into the
-product and passes to the quotient; an arrow away from `i` acts as before. -/
+product and passes to the quotient; an arrow away from {lean}`i` acts as before. -/
 private noncomputable def sourceReflectPrefunctor
     (M : QuiverRep.{u, v, w, max v w x} k Q) {i : Q} (hi : IsSource i) :
     Reflect Q i ⥤q ModuleCat.{max v w x} k where
@@ -175,8 +180,8 @@ private noncomputable def sourceReflectPrefunctor
         M.map (cast ((hom_reflect i a b).trans (reflectHom_of_ne_of_ne ha hb)) e).toPath ≫
         eqToHom (sourceReflectRepObj_of_ne M i hb).symm
 
-/-- **The reflection of a representation at a source** `i`. It agrees with `M` away from `i` and
-puts the cokernel of `TauCeti.outgoingMap M i` at `i`. -/
+/-- *The reflection of a representation at a source* {lean}`i`. It agrees with {lean}`M` away from
+{lean}`i` and puts the cokernel of {lean}`TauCeti.outgoingMap M i` at {lean}`i`. -/
 noncomputable def sourceReflectRep (M : QuiverRep.{u, v, w, max v w x} k Q) {i : Q}
     (hi : IsSource i) : QuiverRep k (Reflect Q i) :=
   Paths.lift (sourceReflectPrefunctor M hi)
@@ -205,7 +210,7 @@ theorem sourceReflectRep_obj_of_ne {j : Q} (h : j ≠ i) :
   (sourceReflectRep_obj M hi j).trans (sourceReflectRepObj_of_ne M i h)
 
 open scoped Classical in
-/-- **A source-side reversed arrow acts by insertion followed by the quotient map.** -/
+/-- *A source-side reversed arrow acts by insertion followed by the quotient map.* -/
 @[simp]
 theorem sourceReflectRep_map_reflectArrowSource {b : Q} (e : i ⟶ b) :
     (sourceReflectRep M hi).map (reflectArrowSource i e).toPath =
@@ -233,7 +238,7 @@ theorem sourceReflectRep_map_reflectArrowOfNeOfNe {a b : Q}
   conv_lhs => rw [cast_reflectArrowOfNeOfNe]
   rfl
 
-/-- The coordinatewise map on the products indexed by arrows out of `i`. -/
+/-- The coordinatewise map on the products indexed by arrows out of {lean}`i`. -/
 private def outgoingCoordMap {M N : QuiverRep.{u, v, w, max v w x} k Q}
     (η : M ⟶ N) (i : Q) :
     ((e : Σ b : Q, (i ⟶ b)) → M.obj e.1) →ₗ[k]
@@ -431,7 +436,7 @@ private theorem sourceReflectRepMap_comp
       sourceReflectRepMapApp_of_ne _ _ hj]
     exact (eqToHom_conjugate_eq_comp_iff _ _ (sourceReflectRep_obj_of_ne _ hi hj) _ _ _).mpr rfl
 
-/-- **The BGP reflection functor at a source.** It uses the quotient map induced by each morphism
+/-- *The BGP reflection functor at a source.* It uses the quotient map induced by each morphism
 at the reflected vertex and leaves all other components unchanged. -/
 noncomputable def sourceReflectionFunctor (i : Q) (hi : IsSource i) :
     QuiverRep.{u, v, w, max v w x} k Q ⥤ QuiverRep k (Reflect Q i) where
@@ -445,7 +450,7 @@ private theorem sourceReflectionFunctor_obj_def (i : Q) (hi : IsSource i)
     (sourceReflectionFunctor i hi).obj M = sourceReflectRep M hi :=
   rfl
 
-/-- The source reflection functor sends `M` to `TauCeti.sourceReflectRep M hi`. -/
+/-- The source reflection functor sends {lean}`M` to {lean}`TauCeti.sourceReflectRep M hi`. -/
 @[simp]
 theorem sourceReflectionFunctor_obj (i : Q) (hi : IsSource i)
     (M : QuiverRep.{u, v, w, max v w x} k Q) :
@@ -473,7 +478,7 @@ private theorem outgoingQuotMap_add
     rw [h]
     exact map_add _ _ _
 
-/-- **The source reflection functor is additive.** The map induced on the quotient is additive in
+/-- *The source reflection functor is additive.* The map induced on the quotient is additive in
 the original morphism, coordinate by coordinate. -/
 instance sourceReflectionFunctor_additive (i : Q) (hi : IsSource i) :
     (sourceReflectionFunctor (k := k) i hi).Additive where
@@ -567,7 +572,7 @@ theorem dimVector_sourceReflectRep_of_ne {j : Q} (h : j ≠ i) :
   exact congrArg (fun X : ModuleCat.{max v w x} k ↦ Module.finrank k X)
     (sourceReflectRep_obj_of_ne M hi h)
 
-/-- **The dimension of the reflected space at the source.** If the outgoing map is injective,
+/-- *The dimension of the reflected space at the source.* If the outgoing map is injective,
 the dimension of its cokernel plus the old source dimension is the total dimension at the targets
 of outgoing arrows. -/
 theorem dimVector_sourceReflectRep_self_add
@@ -589,7 +594,7 @@ theorem dimVector_sourceReflectRep_self_add
   exact Finset.sum_congr rfl fun b _ ↦ congrArg (Fintype.card (i ⟶ b) * ·)
     (dimVector_apply M b).symm
 
-/-- **Source reflection acts on dimension vectors by the simple reflection.** -/
+/-- *Source reflection acts on dimension vectors by the simple reflection.* -/
 theorem dimVector_sourceReflectRep [DecidableEq Q]
     (hM : ∀ e : Σ b : Q, (i ⟶ b), FiniteDimensional k (M.obj e.1))
     (hinj : Function.Injective (outgoingMap M i)) :
@@ -614,7 +619,7 @@ theorem dimVector_sourceReflectRep [DecidableEq Q]
   · rw [vertexPreReflection_apply_of_ne Q i _ hj, dimVector_sourceReflectRep_of_ne M hi hj]
 
 omit [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)] in
-/-- **Source reflection preserves finite-dimensionality** of every vertex space. -/
+/-- *Source reflection preserves finite-dimensionality* of every vertex space. -/
 theorem finiteDimensional_sourceReflectRep_obj
     [Finite (Σ b : Q, (i ⟶ b))]
     (h : ∀ a : Q, FiniteDimensional k (M.obj a)) (j : Q) :

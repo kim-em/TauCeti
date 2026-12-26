@@ -10,54 +10,61 @@ public import TauCeti.Combinatorics.SimpleGraph.Copy
 public import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.MatrixRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero cyclic classes from cycles in simple graphs
 
-Let `G` be a finite simple graph containing a copy `c` of the cycle graph `cycleGraph m` (`m ≥ 3`),
-not necessarily induced. Over every nontrivial commutative ring `k`, both the signless
-preprojective algebra `Π⁺(G)` and the additive preprojective algebra `Π_k(OrientedQuiver G o)` of
-**every** orientation `o` of `G` contain a homogeneous element of path degree `m` which does not
-lie in the commutator submodule `[Π, Π]`: its class in the cyclic quotient `Π / [Π, Π]` is
-nonzero. Note that when `m` is odd `G` is not bipartite, so when `2 ≠ 0` no cornerwise unit-gauge
-comparison of relators exists
-(`TauCeti.DoubledQuiver.Orientation.not_exists_forall_vertexCorner_eq_smul_of_not_isBipartite`) and
-the bipartite isomorphism is unavailable; nevertheless the matrix representation constructed here
-factors through both quotients directly.
+Let $`G` be a finite simple graph containing a copy $`c` of the cycle graph
+$`\operatorname{cycleGraph}(m)` ($`m \ge 3`), not necessarily induced. Over every nontrivial
+commutative ring $`k`, both the signless preprojective algebra $`\Pi^+(G)` and the additive
+preprojective algebra $`\Pi_k(\operatorname{OrientedQuiver}(G, o))` of *every* orientation $`o` of
+$`G` contain a homogeneous element of path degree $`m` which does not lie in the commutator
+submodule $`[\Pi, \Pi]`: its class in the cyclic quotient $`\Pi / [\Pi, \Pi]` is nonzero. Note that
+when $`m` is odd $`G` is not bipartite, so when $`2 \ne 0` no cornerwise unit-gauge comparison of
+relators exists
+({name}`TauCeti.DoubledQuiver.Orientation.not_exists_forall_vertexCorner_eq_smul_of_not_isBipartite`)
+and the bipartite isomorphism is unavailable; nevertheless the matrix representation constructed
+here factors through both quotients directly.
 
 ## The unidirectional cycle representation
 
-Put a one-dimensional block `k` at every vertex of `G`. Along each directed step `c i → c (i + 1)`
-of the `m`-cycle assign the identity `1 × 1` matrix, and assign `0` to the reverse step
-`c (i + 1) → c i` as well as to every other pair of vertices via `SimpleGraph.Copy.extendByZero`.
-Since `m ≥ 3`, `i + 1 + 1 ≠ i` (`TauCeti.add_one_add_one_ne_self`), so at least one factor of every
-two-step backtrack `β w v * β v w` vanishes. Hence every individual backtrack acts by `0`, so both
-the signless local relations `∑_{w ∼ v} β w v * β v w = 0` and the signed local preprojective
-relations hold termwise for every orientation `o` of `G`. Meanwhile the closed `m`-step cycle walk
-`c 0 → c 1 → ⋯ → c (m - 1) → c 0` acts as the block unit `E_{c 0, c 0}` of trace `1 ≠ 0`, which
-cannot be a sum of commutators (`TauCeti.trace_map_eq_zero_of_mem_commutatorSubmodule`).
+Put a one-dimensional block $`k` at every vertex of $`G`. Along each directed step
+$`c i \to c (i + 1)` of the $`m`-cycle assign the identity $`1 \times 1` matrix, and assign $`0` to
+the reverse step $`c (i + 1) \to c i` as well as to every other pair of vertices via
+{name}`SimpleGraph.Copy.extendByZero`. Since $`m \ge 3`, $`i + 1 + 1 \ne i`
+({name}`TauCeti.add_one_add_one_ne_self`), so at least one factor of every two-step backtrack
+$`\beta(w, v) \cdot \beta(v, w)` vanishes. Hence every individual backtrack acts by $`0`, so both
+the signless local relations $`\sum_{w \sim v} \beta(w, v) \cdot \beta(v, w) = 0` and the signed
+local preprojective relations hold termwise for every orientation $`o` of $`G`. Meanwhile the closed
+$`m`-step cycle walk $`c 0 \to c 1 \to \cdots \to c (m - 1) \to c 0` acts as the block unit
+$`E_{c 0, c 0}` of trace $`1 \ne 0`, which cannot be a sum of commutators
+({name}`TauCeti.trace_map_eq_zero_of_mem_commutatorSubmodule`).
 
-Combining this with `SimpleGraph.isAcyclic_iff_free_cycleGraph` shows that any finite simple graph
-which is not acyclic has a nonzero cyclic class in some path degree `d ≥ 3` in both its signless
-and oriented preprojective algebras.
+Combining this with {name}`SimpleGraph.isAcyclic_iff_free_cycleGraph` shows that any finite simple
+graph which is not acyclic has a nonzero cyclic class in some path degree $`d \ge 3` in both its
+signless and oriented preprojective algebras.
 
 ## Main results
 
-* `TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_cycleGraph` and
-  `TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_cycleGraph`: a copy of an
-  `m`-cycle (`m ≥ 3`) in `G` produces a degree-`m` element outside the commutator submodule in
-  `Π⁺(G)` and in `Π_k(OrientedQuiver G o)` for every orientation `o`.
-* `TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_isAcyclic`: if
-  `G` is not acyclic, some graded piece of `Π⁺(G)` of degree `d ≥ 3` is not contained in the
-  commutator submodule. The oriented analogue is
-  `TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_not_isAcyclic` in
-  `TauCeti.RepresentationTheory.Quiver.Preprojective.Affine`.
+* {forward}`TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_cycleGraph`
+  and {forward}`TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_cycleGraph`: a
+  copy of an $`m`-cycle ($`m \ge 3`) in $`G` produces a degree-$`m` element outside the commutator
+  submodule in $`\Pi^+(G)` and in $`\Pi_k(\operatorname{OrientedQuiver}(G, o))` for every
+  orientation $`o`.
+* {forward}`TauCeti.exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_isAcyclic`:
+  if $`G` is not acyclic, some graded piece of $`\Pi^+(G)` of degree $`d \ge 3` is not contained in
+  the commutator submodule. The oriented analogue is
+  {name (scope := "TauCeti.RepresentationTheory.Quiver.Preprojective.Affine")}`TauCeti.exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_not_isAcyclic`
+  in {module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Affine`.
 
 ## References
 
-* T. Schedler, *Zeroth Hochschild homology of preprojective algebras over the integers*,
+* T. Schedler, _Zeroth Hochschild homology of preprojective algebras over the integers_,
   Theorem 13.1.1, https://arxiv.org/abs/0704.3278 (arXiv v3).
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   Corollary 3.4, https://arxiv.org/abs/2301.06757.
 -/
 
@@ -74,8 +81,8 @@ section CycleCopy
 
 variable (k : Type w) [CommRing k]
 
-/-- The `1 × 1` matrix assigned to a directed pair `(i, j)` of `Fin m`: `1` on the forward step
-`i → i + 1` and `0` everywhere else. -/
+/-- The $`1 \times 1` matrix assigned to a directed pair $`(i, j)` of {lean}`Fin m`: $`1` on the
+forward step $`i \to i + 1` and $`0` everywhere else. -/
 private def cycleMatrix (m : ℕ) [NeZero m] (i j : Fin m) : Matrix Unit Unit k :=
   if j = i + 1 then 1 else 0
 
@@ -104,8 +111,8 @@ private theorem sum_extendByZero_cycleMatrix_mul {V : Type u} {G : SimpleGraph V
   c.sum_extendByZero_mul_extendByZero _ (mul_zero 0)
     (fun i => Finset.sum_eq_zero fun j _ => cycleMatrix_mul_cycleMatrix k hm i j) v
 
-/-- The `r`-step forward walk `c 0 → c 1 → ⋯ → c r` in the doubled path algebra of `G`, written in
-later-factor-first multiplication order. -/
+/-- The $`r`-step forward walk $`c 0 \to c 1 \to \cdots \to c r` in the doubled path algebra of
+{lean}`G`, written in later-factor-first multiplication order. -/
 private noncomputable def cycleWalkElem {V : Type u} {G : SimpleGraph V} {m : ℕ} [NeZero m]
     (hm : 3 ≤ m) (c : (cycleGraph m).Copy G) : ℕ → pathAlgebra k (DoubledQuiver G)
   | 0 => vertexIdempotent k (vertex G (c 0))
@@ -182,9 +189,10 @@ private theorem cycleOrientedPathRep_localPreprojectiveRelator {V : Type u} [Fin
   simp only [cycleOrientedPathRep, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, hsymm_mul, map_smul,
     signlessMatrixRepresentation_ofArrow_mul_reverse k hm c, smul_zero]
 
-/-- **A copy of an `m`-cycle (`m ≥ 3`) produces a nonzero signless cyclic class in degree `m`.**
-Over every nontrivial commutative ring, a copy of `cycleGraph m` (`m ≥ 3`) in `G` yields an element
-of path degree `m` in `Π⁺(G)` outside the commutator submodule. -/
+/-- *A copy of an {lean}`m`-cycle ($`m \ge 3`) produces a nonzero signless cyclic class in degree
+{lean}`m`.* Over every nontrivial commutative ring, a copy of {lean}`cycleGraph m` ($`m \ge 3`) in
+{lean}`G` yields an element of path degree {lean}`m` in $`\Pi^+(G)` outside the commutator
+submodule. -/
 theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_cycleGraph
     [Nontrivial k] {V : Type u} [Finite V] {G : SimpleGraph V}
     [inst : ∀ i, Fintype (G.neighborSet i)] {m : ℕ} (hm : 3 ≤ m) (c : (cycleGraph m).Copy G) :
@@ -203,10 +211,11 @@ theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_cycl
       (sum_extendByZero_cycleMatrix_mul k hm c)) hcomm
   simp [signlessMatrixRepresentation_cycleWalkElem, trace_kronecker] at htr
 
-/-- **A copy of an `m`-cycle (`m ≥ 3`) produces a nonzero preprojective cyclic class in degree `m`
-for every orientation.** Over every nontrivial commutative ring and for every orientation `o` of `G`
-(including odd `m` on non-bipartite graphs), a copy of `cycleGraph m` (`m ≥ 3`) in `G` yields an
-element of path degree `m` in `Π_k(OrientedQuiver G o)` outside the commutator submodule. -/
+/-- *A copy of an {lean}`m`-cycle ($`m \ge 3`) produces a nonzero preprojective cyclic class in
+degree {lean}`m` for every orientation.* Over every nontrivial commutative ring and for every
+orientation {lean}`o` of {lean}`G` (including odd {lean}`m` on non-bipartite graphs), a copy of
+{lean}`cycleGraph m` ($`m \ge 3`) in {lean}`G` yields an element of path degree {lean}`m` in
+$`\Pi_k(\operatorname{OrientedQuiver}(G, o))` outside the commutator submodule. -/
 theorem exists_mem_preprojectiveGrade_notMem_commutatorSubmodule_of_cycleGraph
     [Nontrivial k] {V : Type u} [Finite V] {G : SimpleGraph V} (o : Orientation G)
     {m : ℕ} (hm : 3 ≤ m) (c : (cycleGraph m).Copy G) :
@@ -235,9 +244,9 @@ private theorem exists_cycleGraph_isContained_of_not_isAcyclic {V : Type u} {G :
     (hG : ¬ G.IsAcyclic) : ∃ m ≥ 3, cycleGraph m ⊑ G := by
   simpa only [isAcyclic_iff_free_cycleGraph, not_forall, SimpleGraph.not_free, exists_prop] using hG
 
-/-- **Non-acyclic graphs have nonzero signless cyclic classes in degree at least three.** If a
-finite simple graph `G` is not acyclic, then over every nontrivial commutative ring some element of
-path degree `d ≥ 3` of `Π⁺(G)` does not lie in the commutator submodule. -/
+/-- *Non-acyclic graphs have nonzero signless cyclic classes in degree at least three.* If a finite
+simple graph {lean}`G` is not acyclic, then over every nontrivial commutative ring some element of
+path degree $`d \ge 3` of $`\Pi^+(G)` does not lie in the commutator submodule. -/
 theorem exists_mem_signlessPreprojectiveGrade_notMem_commutatorSubmodule_of_not_isAcyclic
     [Nontrivial k] {V : Type u} [Finite V] {G : SimpleGraph V}
     [∀ i, Fintype (G.neighborSet i)] (hG : ¬ G.IsAcyclic) :

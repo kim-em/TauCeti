@@ -8,24 +8,28 @@ module
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.OfMulAction
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for invariants of permutation representations
 
-Let a group `I` act on a set `X`. Over a commutative ring `k`, the invariants of the permutation
-representation `k[X]` are free on the finite orbits, with the orbit sums as basis
-(`TauCeti.invariantFiniteOrbitSumBasis`). Hence for every commutative `k`-algebra `B`, flat or
-not, the comparison map `B ⊗_k k[X]^I → (B ⊗_k k[X])^I` (`Representation.invariantsBaseChangeMap`)
-is bijective (`Representation.invariantsBaseChangeMap_ofMulAction_bijective`): after identifying
-`B ⊗_k k[X]` with `B[X]` (`TauCeti.baseChangeOfMulActionEquiv`), it sends the base change of the
-orbit-sum basis over `k` to the orbit-sum basis over `B`. For subgroups `U, U'` of a group `G`
-this gives `B ⊗ A[G/U']^U ≅ (B ⊗ A[G/U'])^U`, the permutation-module case of change of
-coefficients for smooth representations.
+Let a group $`I` act on a set $`X`. Over a commutative ring $`k`, the invariants of the permutation
+representation $`k[X]` are free on the finite orbits, with the orbit sums as basis
+({name}`TauCeti.invariantFiniteOrbitSumBasis`). Hence for every commutative $`k`-algebra $`B`, flat
+or not, the comparison map $`B \otimes_k k[X]^I \to (B \otimes_k k[X])^I`
+({name}`Representation.invariantsBaseChangeMap`) is bijective
+({forward}`Representation.invariantsBaseChangeMap_ofMulAction_bijective`): after identifying
+$`B \otimes_k k[X]` with $`B[X]` ({name}`TauCeti.baseChangeOfMulActionEquiv`), it sends the base
+change of the orbit-sum basis over $`k` to the orbit-sum basis over $`B`. For subgroups $`U, U'` of
+a group $`G` this gives $`B \otimes A[G/U']^U \cong (B \otimes A[G/U'])^U`, the permutation-module
+case of change of coefficients for smooth representations.
 
 ## Main results
 
-* `Representation.invariantsBaseChangeMap_ofMulAction_bijective`: for any commutative
-  `k`-algebra `B`, `B ⊗_k k[X]^I → (B ⊗_k k[X])^I` is bijective.
+* {forward}`Representation.invariantsBaseChangeMap_ofMulAction_bijective`: for any commutative
+  $`k`-algebra $`B`, $`B \otimes_k k[X]^I \to (B \otimes_k k[X])^I` is bijective.
 -/
 
 public section
@@ -36,10 +40,10 @@ namespace Representation
 
 variable {k B I X : Type*} [CommRing k] [CommRing B] [Algebra k B] [Group I] [MulAction I X]
 
-/-- **Change of coefficients commutes with the invariants of a permutation representation.**
-For a group `I` acting on a set `X` and any commutative `k`-algebra `B`, flat or not, the
-comparison map `B ⊗_k k[X]^I → (B ⊗_k k[X])^I` is bijective: both sides are free on the finite
-orbits, and the map matches the orbit sums. -/
+/-- *Change of coefficients commutes with the invariants of a permutation representation.* For a
+group {lean}`I` acting on a set {lean}`X` and any commutative {lean}`k`-algebra {lean}`B`, flat or
+not, the comparison map $`B \otimes_k k[X]^I \to (B \otimes_k k[X])^I` is bijective: both sides are
+free on the finite orbits, and the map matches the orbit sums. -/
 theorem invariantsBaseChangeMap_ofMulAction_bijective :
     Function.Bijective (invariantsBaseChangeMap (A := B) (ofMulAction k I X)) := by
   let e := (baseChangeOfMulActionEquiv k B I X).invariantsLinearEquiv

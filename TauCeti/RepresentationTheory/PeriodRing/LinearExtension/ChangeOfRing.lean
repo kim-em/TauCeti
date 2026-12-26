@@ -8,32 +8,44 @@ module
 public import TauCeti.RepresentationTheory.PeriodRing.ChangeOfRing
 public import TauCeti.RepresentationTheory.PeriodRing.LinearExtension.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of period ring for linear extensions on Fontaine's period invariants
 
-Given a change of period ring `ι : B₁ →ₐ[F] B₂` (such as `B_cris ↪ B_max`), this file relates
-`B₂`-linear operators on `B₂ ⊗[F] V` built via `Representation.periodLinearExt` to semilinear
-operators on the `B₁`-period invariants `D_{B₁}(ρ) = ρ.periodInvariants B₁ E`.
+Given a change of period ring $`\iota`, an $`F`-algebra homomorphism from $`B_1` to $`B_2` (such as
+$`B_{\mathrm{cris}} \hookrightarrow B_{\max}`), this file relates $`B_2`-linear operators on
+$`B_2 \otimes_{F} V` built via {name}`Representation.periodLinearExt` to semilinear operators on the
+$`B_1`-period invariants $`D_{B_1}(\rho)`, given by {name}`Representation.periodInvariants` of
+$`\rho` with $`B_1` and $`E`.
 
 ## Main results
 
-* `Representation.rTensor_periodLinearExt`: a `G`-equivariant `ι : B₁ →ₐ[F] B₂` intertwines
-  `ρ.periodLinearExt B₁ E₁` and `ρ.periodLinearExt B₂ E₂` whenever `ι ⊗ id` intertwines the
-  underlying endomorphisms of `D_{B₁}(ρ)` and `D_{B₂}(ρ)`.
-* `Representation.sum_baseChange_comp_eq_zero_iff_periodInvariants`: when `ι : B₁ →ₐ[F] B₂` is
-  injective, `ι ⊗ id` maps `D_{B₁}(ρ)` onto `D_{B₂}(ρ)`, `D_{B₂}(ρ)` spans `B₂ ⊗[F] V`, and each
-  `β i` agrees with `(ι ⊗ id) ∘ (φ i ⊗ id)` on the image of `D_{B₁}(ρ)` under `ι ⊗ id`, a finite
-  sum `∑ i ∈ s, (u i).baseChange B₂ ∘ₗ β i` vanishes on `B₂ ⊗[F] V` if and only if
-  `∑ i ∈ s, (φ i ⊗ u i)` vanishes on `D_{B₁}(ρ)`.
-* `Representation.sum_baseChange_comp_periodLinearExt_eq_zero_iff`: specialization to
-  `β i = ρ.periodLinearExt B₂ E₂ hbij (ρ.periodInvariantsEnd B₂ E₂ ((φ₂ i).comp (γ i)) (ρ (γ i)) …)`
-  with `ι ∘ φ₁ i = φ₂ i ∘ ι`.
+* {forward}`Representation.rTensor_periodLinearExt`: a $`G`-equivariant $`\iota`, an $`F`-algebra
+  homomorphism from $`B_1` to $`B_2` intertwines {name}`Representation.periodLinearExt` of
+  $`\rho` with $`B_1` and $`E_1` and {name}`Representation.periodLinearExt` of $`\rho` with $`B_2`
+  and $`E_2` whenever $`\iota \otimes id` intertwines the underlying endomorphisms of
+  $`D_{B_1}(\rho)` and $`D_{B_2}(\rho)`.
+* {forward}`Representation.sum_baseChange_comp_eq_zero_iff_periodInvariants`: when $`\iota`, an
+  $`F`-algebra homomorphism from $`B_1` to $`B_2` is injective, $`\iota \otimes id` maps
+  $`D_{B_1}(\rho)` onto $`D_{B_2}(\rho)`, $`D_{B_2}(\rho)` spans $`B_2 \otimes_{F} V`, and each
+  $`\beta i` agrees with $`(\iota \otimes id) \circ (\varphi i \otimes id)` on the image of
+  $`D_{B_1}(\rho)` under $`\iota \otimes id`, a finite sum
+  $`\sum_{i \in s} \operatorname{baseChange}_{B_2}(u(i)) \circ \beta(i)` vanishes on
+  $`B_2 \otimes_{F} V` if and only if $`\sum_{i \in s} (\varphi(i) \otimes u(i))` vanishes on
+  $`D_{B_1}(\rho)`.
+* {forward}`Representation.sum_baseChange_comp_periodLinearExt_eq_zero_iff`: specialization to
+  $`\beta(i)` equal to {name}`Representation.periodLinearExt` of $`\rho` with $`B_2` and $`E_2`
+  applied to {name}`Representation.periodInvariantsEnd` of $`\rho` with $`B_2` and $`E_2` for
+  $`\varphi_2(i) \circ \gamma(i)` and $`\rho(\gamma(i))`,
+  with $`\iota \circ \varphi_1 i = \varphi_2 i \circ \iota`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994),
-  Exp. VIII; O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223 (1994),
+  Exp. VIII; O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
 -/
 
 public section
@@ -49,9 +61,9 @@ variable {F G B₁ B₂ E₁ E₂ V : Type*} [Field F] [CommRing B₁] [Algebra 
   [CommSemiring E₁] [Algebra E₁ B₁] [SMulCommClass F E₁ B₁] [SMulCommClass G E₁ B₁]
   [CommSemiring E₂] [Algebra E₂ B₂] [SMulCommClass F E₂ B₂] [SMulCommClass G E₂ B₂]
 
-/-- If `ι : B₁ →ₐ[F] B₂` is `G`-equivariant and `ι ⊗ id` intertwines `T₁` on `D_{B₁}(ρ)` with `T₂`
-on `D_{B₂}(ρ)`, then `ι ⊗ id` intertwines their linear extensions `periodLinearExt` on all of
-`B₁ ⊗[F] V`. -/
+/-- If {lean}`ι : B₁ →ₐ[F] B₂` is {lean}`G`-equivariant and $`\iota \otimes id` intertwines
+{lean}`T₁` on $`D_{B_1}(\rho)` with {lean}`T₂` on $`D_{B_2}(\rho)`, then $`\iota \otimes id`
+intertwines their linear extensions {name}`periodLinearExt` on all of $`B_1 \otimes_{F} V`. -/
 theorem rTensor_periodLinearExt (ρ : Representation F G V)
     (ι : B₁ →ₐ[F] B₂) (hι : ∀ (g : G) (b : B₁), g • ι b = ι (g • b))
     (hbij₁ : Function.Bijective (ρ.periodComparison B₁ E₁))
@@ -74,10 +86,12 @@ theorem rTensor_periodLinearExt (ρ : Representation F G V)
       ⟨ι.toLinearMap.rTensor V x.val, rTensor_mem_periodInvariants ρ ι hι E₁ E₂ x.prop⟩]
   | add _ _ hz₁ hz₂ => simp [hz₁, hz₂]
 
-/-- Under an injective period-ring map `ι : B₁ →ₐ[F] B₂` sending `D_{B₁}(ρ)` onto `D_{B₂}(ρ)`
-with `D_{B₂}(ρ)` spanning `B₂ ⊗[F] V`, provided each `β i` agrees with `(ι ⊗ id) ∘ (φ i ⊗ id)` on
-the image of `D_{B₁}(ρ)` under `ι ⊗ id`, a finite sum `∑ i ∈ s, (u i).baseChange B₂ ∘ₗ β i`
-vanishes on `B₂ ⊗[F] V` if and only if `∑ i ∈ s, (φ i ⊗ u i)` vanishes on `D_{B₁}(ρ)`. -/
+/-- Under an injective period-ring map {lean}`ι : B₁ →ₐ[F] B₂` sending $`D_{B_1}(\rho)` onto
+$`D_{B_2}(\rho)` with $`D_{B_2}(\rho)` spanning $`B_2 \otimes_{F} V`, provided each $`\beta i`
+agrees with $`(\iota \otimes id) \circ (\varphi i \otimes id)` on the image of $`D_{B_1}(\rho)`
+under $`\iota \otimes id`, a finite sum {lean}`∑ i ∈ s, (u i).baseChange B₂ ∘ₗ β i` vanishes on
+$`B_2 \otimes_{F} V` if and only if $`\sum_{i \in s} (\varphi(i) \otimes u(i))` vanishes on
+$`D_{B_1}(\rho)`. -/
 theorem sum_baseChange_comp_eq_zero_iff_periodInvariants {W α : Type*}
     [AddCommGroup W] [Module F W]
     (ρ : Representation F G V) (ι : B₁ →ₐ[F] B₂) (hι_inj : Function.Injective ι)
@@ -114,8 +128,9 @@ theorem sum_baseChange_comp_eq_zero_iff_periodInvariants {W α : Type*}
     obtain ⟨x, hx, hxy⟩ := hsurj_inv y.val y.prop
     rw [LinearMap.zero_apply, ← hxy, heval x hx, hinv x hx, map_zero]
 
-/-- Specialization of `sum_baseChange_comp_eq_zero_iff_periodInvariants` to `B₂`-linear extensions
-of Frobenius-twisted operators `(φ₂ i ∘ γ i) ⊗ ρ (γ i)` compatible with `ι ∘ φ₁ i = φ₂ i ∘ ι`. -/
+/-- Specialization of {name}`sum_baseChange_comp_eq_zero_iff_periodInvariants` to {lean}`B₂`-linear
+extensions of Frobenius-twisted operators $`(\varphi_2(i) \circ \gamma(i)) \otimes \rho(\gamma(i))`
+compatible with $`\iota \circ \varphi_1 i = \varphi_2 i \circ \iota`. -/
 theorem sum_baseChange_comp_periodLinearExt_eq_zero_iff {W α : Type*}
     [AddCommGroup W] [Module F W]
     (ρ : Representation F G V) (ι : B₁ →ₐ[F] B₂) (hι_inj : Function.Injective ι)

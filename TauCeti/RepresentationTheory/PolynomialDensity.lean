@@ -12,19 +12,21 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import TauCeti.Topology.Algebra.Group.Connected
 
+set_option doc.verso true
+
 /-!
 # Matrix coefficients on subgroups of finite index
 
-Let `G` be preconnected. Suppose every polynomial in matrix coefficients of `ρ` that
-vanishes on `W` vanishes on `G`. Let `J` be a subgroup of finite index in `W`.
-Then each continuous matrix coefficient that is constant on `J` is constant on `G`,
+Let $`G` be preconnected. Suppose every polynomial in matrix coefficients of $`\rho` that
+vanishes on $`W` vanishes on $`G`. Let $`J` be a subgroup of finite index in $`W`.
+Then each continuous matrix coefficient that is constant on $`J` is constant on $`G`,
 provided all the matrix coefficients are continuous.
 
 The common level sets at the identity define a closed submonoid. Its translates by
-representatives of `W / J` cover `G`. Otherwise a product of separating equations
-would vanish on `W` and have a nonzero value at a point outside the cover.
-Every representative has a positive power in `J`. Thus each translate that contains
-the identity lies in the submonoid. The submonoid is open, so it equals `G`.
+representatives of $`W / J` cover $`G`. Otherwise a product of separating equations
+would vanish on $`W` and have a nonzero value at a point outside the cover.
+Every representative has a positive power in $`J`. Thus each translate that contains
+the identity lies in the submonoid. The submonoid is open, so it equals $`G`.
 
 ## References
 
@@ -33,7 +35,7 @@ references motivate this finite index step.
 
 * S. G. Dani and G. A. Margulis, *Limit distributions of orbits of unipotent flows and
   values of quadratic forms*, Advances in Soviet Mathematics 16, Part I (1993), Theorem 5.1.
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Ph.D. thesis,
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Ph.D. thesis,
   Tata Institute of Fundamental Research (1994), Notation 2.15 and Proposition 2.16.
 -/
 
@@ -46,7 +48,7 @@ namespace Representation
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
   {W : Subgroup G} {J : Subgroup W} {ρ : Representation k G V}
 
-/-- Elements where each matrix coefficient that is constant on `J` has its value at one. -/
+/-- Elements where each matrix coefficient that is constant on {lean}`J` has its value at one. -/
 private def matrixCoefficientHull (ρ : Representation k G V) (J : Subgroup W) : Submonoid G where
   carrier := {a | ∀ (v : V) (L : V →ₗ[k] k), (∀ b ∈ J,
     L (ρ b.val v) = L v) → L (ρ a v) = L v}
@@ -115,11 +117,11 @@ private theorem isClosed_matrixCoefficientHull [TopologicalSpace k] [T1Space k]
 
 variable [SeparatelyContinuousMul G]
 
-/-- Let `G` be preconnected and suppose all matrix coefficients of `ρ` are continuous.
-If polynomial identities in these coefficients extend from `W` to `G`, a coefficient
-that is constant on a subgroup of finite index in `W` is constant on `G`.
+/-- Let {lean}`G` be preconnected and suppose all matrix coefficients of {lean}`ρ` are continuous.
+If polynomial identities in these coefficients extend from {lean}`W` to {lean}`G`, a coefficient
+that is constant on a subgroup of finite index in {lean}`W` is constant on {lean}`G`.
 This applies, for example, to the adjoint action of a preconnected group when the image
-of `W` is Zariski dense in the adjoint image of the group. -/
+of {lean}`W` is Zariski dense in the adjoint image of the group. -/
 theorem matrixCoefficient_eq_of_finiteIndex [IsDomain k] [TopologicalSpace k] [T1Space k]
     [PreconnectedSpace G] [J.FiniteIndex]
     (hc : ∀ (v : V) (L : V →ₗ[k] k), Continuous (fun g ↦ L (ρ g v)))

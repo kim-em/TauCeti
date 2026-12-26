@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Module.Cop
 public import TauCeti.Algebra.Homology.Bifunctor.TwoTermSupport
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Braid.Basic
 
+set_option doc.verso true
+
 /-!
 # The two support sequences of the zigzag braid tensor action
 
@@ -79,7 +81,7 @@ private def inverseSupport (i : V) : TwoTermSupport (Bimod k G) where
   support j := isZero_zigzagBraidInverseComplex_X i
 
 /-- The natural two-support sequence of the positive braid tensor action has outer functors
-`T_Z` and `T_U[1]`. The maps are chain maps, natural in every module complex. -/
+$`T_Z` and $`T_U[1]`. The maps are chain maps, natural in every module complex. -/
 def zigzagBraidTensorSupportSequence (i : V) :
     ShortComplex (CochainComplex
       (GradedModuleCat.{max v u w} (Γ).piece) ℤ ⥤
@@ -89,7 +91,7 @@ def zigzagBraidTensorSupportSequence (i : V) :
     ((tensor.{u, v, w} k G).mapBifunctorSingleRowNatIso (zigzagGradedBraidBimodule k G i) (-1))
 
 /-- The natural two-support sequence of the inverse braid tensor action has outer functors
-`T_(U{-2})[-1]` and `T_Z`, with distinct internal and cohomological shifts. -/
+$`T_{U\{-2\}}[-1]` and $`T_Z`, with distinct internal and cohomological shifts. -/
 def zigzagBraidInverseTensorSupportSequence (i : V) :
     ShortComplex (CochainComplex
       (GradedModuleCat.{max v u w} (Γ).piece) ℤ ⥤

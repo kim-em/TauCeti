@@ -10,63 +10,77 @@ public import TauCeti.Order.Dilworth
 public import TauCeti.RepresentationTheory.Quiver.Multisegment.CutWeight
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoint order on occurrences of a multisegment
 
-The occurrences of a multisegment `q`, labelled by `Fin q.card` through `occurrenceInterval`,
-carry the strict endpoint order `endpointBefore q`: the label `i` lies before `j` when both
-endpoints of its interval are strictly smaller than those of the interval of `j`. Different
-labels carrying the same interval are incomparable, as are labels whose intervals share an
+The occurrences of a multisegment $`q`, labelled by $`\operatorname{Fin}(\operatorname{card}(q))`
+through {forward_lean (ns := TauCeti.Multisegment)}`occurrenceInterval`, carry the strict endpoint
+order {forward_lean (ns := TauCeti.Multisegment)}`endpointBefore q`: the label $`i` lies before $`j`
+when both endpoints of its interval are strictly smaller than those of the interval of $`j`.
+Different labels carrying the same interval are incomparable, as are labels whose intervals share an
 endpoint.
 
-This file defines the largest size `antichainWidth q` of an antichain of labels and the largest
-size `matchingNumber q` of a matching in the split bipartite graph of the endpoint order, and
-proves that they add up to the number of occurrences, by Fulkerson's form of Dilworth's theorem.
+This file defines the largest size {forward_lean (ns := TauCeti.Multisegment)}`antichainWidth q` of
+an antichain of labels and the largest size
+{forward_lean (ns := TauCeti.Multisegment)}`matchingNumber q` of a matching in the split bipartite
+graph of the endpoint order, and proves that they add up to the number of occurrences, by
+Fulkerson's form of Dilworth's theorem.
 
-Two labels are incomparable for the endpoint order exactly when their intervals are comparable
-for inclusion. So endpoint antichains are inclusion chains in which every interval may be taken
-with all its copies, and on the adjacent cut `cutPart m a` the antichain width is the weighted
-chain maximum `chainWeight m a`. This identifies `chainWeight m a` with the number of occurrences
-of `cutPart m a` minus its matching number.
+Two labels are incomparable for the endpoint order exactly when their intervals are comparable for
+inclusion. So endpoint antichains are inclusion chains in which every interval may be taken with all
+its copies, and on the adjacent cut {forward_lean (ns := TauCeti.Multisegment)}`cutPart m a` the
+antichain width is the weighted chain maximum
+{forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a`. This identifies
+{forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a` with the number of occurrences of
+{forward_lean (ns := TauCeti.Multisegment)}`cutPart m a` minus its matching number.
 
 The matching number is also a maximal matrix rank: a square matrix over a field indexed by the
-labels, whose nonzero entries `(i, j)` all satisfy `endpointBefore q i j`, has rank at most
-`matchingNumber q`, and the `0`/`1` matrix of a maximum matching attains it. These bounds are meant
-for an adjacent cut `q = cutPart m a`. There, in standard block coordinates, the component from
-grade `a + 1` to grade `a` of an operator of degree `-1` commuting with a raising operator of type
-`m` is such a matrix once its rows (the cut occurrences containing `a`) and columns (those
-containing `a + 1`) are padded with zero rows and columns for the cut occurrences missing the
-respective grade. The padding adds no allowed entries: if `endpointBefore q i j` holds on the cut,
-then the interval of `i` contains `a` and that of `j` contains `a + 1`. For an arbitrary `q`, a
-matrix supported on the endpoint order need not come from a graded operator.
+labels, whose nonzero entries $`(i, j)` all satisfy
+{forward_lean (ns := TauCeti.Multisegment)}`endpointBefore q i j`, has rank at most
+{forward_lean (ns := TauCeti.Multisegment)}`matchingNumber q`, and the $`0`/$`1` matrix of a maximum
+matching attains it. These bounds are meant for an adjacent cut
+{forward_lean (ns := TauCeti.Multisegment)}`q = cutPart m a`. There, in standard block coordinates,
+the component from grade $`a + 1` to grade $`a` of an operator of degree $`-1` commuting with a
+raising operator of type $`m` is such a matrix once its rows (the cut occurrences containing $`a`)
+and columns (those containing $`a + 1`) are padded with zero rows and columns for the cut
+occurrences missing the respective grade. The padding adds no allowed entries: if
+{forward_lean (ns := TauCeti.Multisegment)}`endpointBefore q i j` holds on the cut, then the
+interval of $`i` contains $`a` and that of $`j` contains $`a + 1`. For an arbitrary $`q`, a matrix
+supported on the endpoint order need not come from a graded operator.
 
 ## Main definitions
 
-* `TauCeti.Multisegment.endpointBefore`: the strict endpoint order on occurrence labels.
-* `TauCeti.Multisegment.antichainWidth`: the largest size of an endpoint antichain of labels.
-* `TauCeti.Multisegment.matchingNumber`: the largest size of a matching in the split bipartite
-  graph of the endpoint order.
+* {forward}`TauCeti.Multisegment.endpointBefore`: the strict endpoint order on occurrence labels.
+* {forward}`TauCeti.Multisegment.antichainWidth`: the largest size of an endpoint antichain of
+  labels.
+* {forward}`TauCeti.Multisegment.matchingNumber`: the largest size of a matching in the split
+  bipartite graph of the endpoint order.
 
 ## Main results
 
-* `TauCeti.Multisegment.le_or_le_iff_not_endpointBefore`: two labels are incomparable for the
-  endpoint order if and only if their intervals are comparable for inclusion.
-* `TauCeti.Multisegment.matchingNumber_add_antichainWidth`: the matching number and the antichain
-  width add up to the number of occurrences.
-* `TauCeti.Multisegment.antichainWidth_cutPart`: the antichain width of the adjacent cut
-  `cutPart m a` is the weighted inclusion-chain maximum `chainWeight m a`.
-* `TauCeti.Multisegment.rank_le_matchingNumber` and
-  `TauCeti.Multisegment.exists_rank_eq_matchingNumber`: `matchingNumber q` is the largest rank of a
-  matrix whose nonzero entries lie in the endpoint order.
+* {forward}`TauCeti.Multisegment.le_or_le_iff_not_endpointBefore`: two labels are incomparable for
+  the endpoint order if and only if their intervals are comparable for inclusion.
+* {forward}`TauCeti.Multisegment.matchingNumber_add_antichainWidth`: the matching number and the
+  antichain width add up to the number of occurrences.
+* {forward}`TauCeti.Multisegment.antichainWidth_cutPart`: the antichain width of the adjacent cut
+  {forward_lean (ns := TauCeti.Multisegment)}`cutPart m a` is the weighted inclusion-chain maximum
+  {forward_lean (ns := TauCeti.Multisegment)}`chainWeight m a`.
+* {forward}`TauCeti.Multisegment.rank_le_matchingNumber` and
+  {forward}`TauCeti.Multisegment.exists_rank_eq_matchingNumber`:
+  {forward_lean (ns := TauCeti.Multisegment)}`matchingNumber q` is the largest rank of a matrix
+  whose nonzero entries lie in the endpoint order.
 
 ## References
 
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, Proposition 3.7.
-* C. Mœglin, J.-L. Waldspurger, *Sur l'involution de Zelevinski*, J. Reine Angew. Math. 372
+* C. Mœglin, J.-L. Waldspurger, _Sur l'involution de Zelevinski_, J. Reine Angew. Math. 372
   (1986), 136–177, §II.1 and Lemma II.4.
-* D. R. Fulkerson, *Note on Dilworth's decomposition theorem for partially ordered sets*, Proc.
+* D. R. Fulkerson, _Note on Dilworth's decomposition theorem for partially ordered sets_, Proc.
   Amer. Math. Soc. 7 (1956), 701–702.
 -/
 
@@ -80,8 +94,9 @@ variable {q : Multisegment}
 
 /-! ### The endpoint order -/
 
-/-- The label `i` lies before `j` in the strict endpoint order when both endpoints of the interval
-of `i` are strictly smaller than the corresponding endpoints of the interval of `j`. -/
+/-- The label {lean}`i` lies before {lean}`j` in the strict endpoint order when both endpoints of
+the interval of {lean}`i` are strictly smaller than the corresponding endpoints of the interval of
+{lean}`j`. -/
 def endpointBefore (q : Multisegment) (i j : Fin q.card) : Prop :=
   (occurrenceInterval q i).fst < (occurrenceInterval q j).fst ∧
     (occurrenceInterval q i).snd < (occurrenceInterval q j).snd
@@ -109,7 +124,8 @@ theorem le_or_le_iff_not_endpointBefore {i j : Fin q.card} :
 /-! ### Antichain width and matching number -/
 
 open Classical in
-/-- The largest number of occurrence labels of `q` forming an antichain for the endpoint order.
+/-- The largest number of occurrence labels of {lean}`q` forming an antichain for the endpoint
+order.
 -/
 noncomputable def antichainWidth (q : Multisegment) : ℕ :=
   ((univ : Finset (Fin q.card)).powerset.filter
@@ -117,19 +133,19 @@ noncomputable def antichainWidth (q : Multisegment) : ℕ :=
 
 open Classical in
 /-- The largest number of edges of a matching in the split bipartite graph of the endpoint order
-on the occurrence labels of `q`. A label may be used once as a first and once as a second
+on the occurrence labels of {lean}`q`. A label may be used once as a first and once as a second
 coordinate. -/
 noncomputable def matchingNumber (q : Multisegment) : ℕ :=
   ((univ : Finset (Fin q.card × Fin q.card)).powerset.filter
     (IsSplitMatching (endpointBefore q) univ)).sup card
 
-/-- Every endpoint antichain of labels has at most `antichainWidth q` labels. -/
+/-- Every endpoint antichain of labels has at most {lean}`antichainWidth q` labels. -/
 theorem card_le_antichainWidth {A : Finset (Fin q.card)}
     (hA : IsAntichain (endpointBefore q) (A : Set (Fin q.card))) : #A ≤ antichainWidth q := by
   classical
   exact le_sup (f := card) (mem_filter.2 ⟨mem_powerset.2 (subset_univ A), hA⟩)
 
-/-- Some endpoint antichain of labels has exactly `antichainWidth q` labels. -/
+/-- Some endpoint antichain of labels has exactly {lean}`antichainWidth q` labels. -/
 theorem exists_isAntichain_card_eq_antichainWidth (q : Multisegment) :
     ∃ A : Finset (Fin q.card), IsAntichain (endpointBefore q) (A : Set (Fin q.card)) ∧
       #A = antichainWidth q := by
@@ -140,7 +156,8 @@ theorem exists_isAntichain_card_eq_antichainWidth (q : Multisegment) :
       ⟨empty_mem_powerset _, by simp⟩⟩ (card (α := Fin q.card))
   exact ⟨A, (mem_filter.1 hA).2, by rw [antichainWidth, hcard]⟩
 
-/-- Upper bounds on `antichainWidth q` are upper bounds on all endpoint antichains of labels. -/
+/-- Upper bounds on {lean}`antichainWidth q` are upper bounds on all endpoint antichains of labels.
+-/
 theorem antichainWidth_le_iff {k : ℕ} :
     antichainWidth q ≤ k ↔
       ∀ A : Finset (Fin q.card), IsAntichain (endpointBefore q) (A : Set (Fin q.card)) →
@@ -149,13 +166,13 @@ theorem antichainWidth_le_iff {k : ℕ} :
   obtain ⟨A, hA, hcard⟩ := exists_isAntichain_card_eq_antichainWidth q
   exact hcard ▸ h A hA
 
-/-- Every split-graph matching of the endpoint order has at most `matchingNumber q` edges. -/
+/-- Every split-graph matching of the endpoint order has at most {lean}`matchingNumber q` edges. -/
 theorem card_le_matchingNumber {E : Finset (Fin q.card × Fin q.card)}
     (hE : IsSplitMatching (endpointBefore q) univ E) : #E ≤ matchingNumber q := by
   classical
   exact le_sup (f := card) (mem_filter.2 ⟨mem_powerset.2 (subset_univ E), hE⟩)
 
-/-- Some split-graph matching of the endpoint order has exactly `matchingNumber q` edges. -/
+/-- Some split-graph matching of the endpoint order has exactly {lean}`matchingNumber q` edges. -/
 theorem exists_isSplitMatching_card_eq_matchingNumber (q : Multisegment) :
     ∃ E : Finset (Fin q.card × Fin q.card), IsSplitMatching (endpointBefore q) univ E ∧
       #E = matchingNumber q := by
@@ -165,7 +182,7 @@ theorem exists_isSplitMatching_card_eq_matchingNumber (q : Multisegment) :
     (card (α := Fin q.card × Fin q.card))
   exact ⟨E, (mem_filter.1 hE).2, by rw [matchingNumber, hcard]⟩
 
-/-- Upper bounds on `matchingNumber q` are upper bounds on all split-graph matchings of the
+/-- Upper bounds on {lean}`matchingNumber q` are upper bounds on all split-graph matchings of the
 endpoint order. -/
 theorem matchingNumber_le_iff {k : ℕ} :
     matchingNumber q ≤ k ↔
@@ -212,9 +229,9 @@ theorem matchingNumber_zero : matchingNumber 0 = 0 :=
 
 /-! ### Invariance under relabeling -/
 
-/-- Relabeling the occurrences by a permutation `σ` does not change the antichain width: the
-antichains of the endpoint order of the relabeled family `occurrenceInterval q ∘ σ` have the same
-upper bounds as those of `endpointBefore q`. -/
+/-- Relabeling the occurrences by a permutation {lean}`σ` does not change the antichain width: the
+antichains of the endpoint order of the relabeled family {lean}`occurrenceInterval q ∘ σ` have the
+same upper bounds as those of {lean}`endpointBefore q`. -/
 theorem antichainWidth_le_iff_perm (σ : Equiv.Perm (Fin q.card)) {k : ℕ} :
     antichainWidth q ≤ k ↔
       ∀ A : Finset (Fin q.card),
@@ -227,9 +244,9 @@ theorem antichainWidth_le_iff_perm (σ : Equiv.Perm (Fin q.card)) {k : ℕ} :
   · rw [← card_map σ.symm.toEmbedding]
     exact h _ (by simpa using hA.image σ.symm fun _ _ => by simp)
 
-/-- Relabeling the occurrences by a permutation `σ` does not change the matching number: the
-split-graph matchings of the endpoint order of the relabeled family `occurrenceInterval q ∘ σ` have
-the same upper bounds as those of `endpointBefore q`. -/
+/-- Relabeling the occurrences by a permutation {lean}`σ` does not change the matching number: the
+split-graph matchings of the endpoint order of the relabeled family {lean}`occurrenceInterval q ∘ σ`
+have the same upper bounds as those of {lean}`endpointBefore q`. -/
 theorem matchingNumber_le_iff_perm (σ : Equiv.Perm (Fin q.card)) {k : ℕ} :
     matchingNumber q ≤ k ↔
       ∀ E : Finset (Fin q.card × Fin q.card),
@@ -253,9 +270,9 @@ theorem isAntichain_filter_occurrenceInterval_mem {B : Finset IntInterval}
   simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hi hj
   exact (le_or_le_iff_not_endpointBefore.1 (hB.total hi hj)).1
 
-/-- The intervals carried by an endpoint antichain of labels form an inclusion chain in the
-support of `q`, whose occurrences counted with multiplicity are at least as many as the labels of
-the antichain. -/
+/-- The intervals carried by an endpoint antichain of labels form an inclusion chain in the support
+of {lean}`q`, whose occurrences counted with multiplicity are at least as many as the labels of the
+antichain. -/
 theorem exists_isInclusionChain_card_le_sum_count {A : Finset (Fin q.card)}
     (hA : IsAntichain (endpointBefore q) (A : Set (Fin q.card))) :
     ∃ B ⊆ q.toFinset, IsInclusionChain B ∧ #A ≤ ∑ s ∈ B, q.count s := by
@@ -272,7 +289,7 @@ theorem exists_isInclusionChain_card_le_sum_count {A : Finset (Fin q.card)}
     exact card_le_card fun i hi => mem_filter.2 ⟨mem_univ i, mem_image_of_mem _ hi⟩
 
 /-- On the adjacent cut, the antichain width of the endpoint order is the weighted inclusion-chain
-maximum `chainWeight m a`. -/
+maximum {lean}`chainWeight m a`. -/
 theorem antichainWidth_cutPart (m : Multisegment) (a : ℤ) :
     antichainWidth (cutPart m a) = chainWeight m a := by
   refine le_antisymm (antichainWidth_le_iff.2 fun A hA => ?_) ?_
@@ -283,23 +300,25 @@ theorem antichainWidth_cutPart (m : Multisegment) (a : ℤ) :
     exact card_le_antichainWidth (isAntichain_filter_occurrenceInterval_mem hB)
 
 /-- On the adjacent cut, the matching number of the endpoint order is the number of occurrences
-minus the weighted inclusion-chain maximum `chainWeight m a`. -/
+minus the weighted inclusion-chain maximum {lean}`chainWeight m a`. -/
 theorem matchingNumber_cutPart_add_chainWeight (m : Multisegment) (a : ℤ) :
     matchingNumber (cutPart m a) + chainWeight m a = (cutPart m a).card := by
   rw [← antichainWidth_cutPart, matchingNumber_add_antichainWidth]
 
 /-! ### Matrices supported on the endpoint order -/
 
-/-- A matrix over a field indexed by the occurrence labels of `q`, whose nonzero entries `(i, j)`
-all satisfy `endpointBefore q i j`, has rank at most `matchingNumber q`. -/
+/-- A matrix over a field indexed by the occurrence labels of {lean}`q`, whose nonzero entries
+$`(i, j)` all satisfy {forward_lean}`endpointBefore q i j`, has rank at most
+{lean}`matchingNumber q`. -/
 theorem rank_le_matchingNumber {K : Type*} [Field K] {A : Matrix (Fin q.card) (Fin q.card) K}
     (hA : ∀ i j, A i j ≠ 0 → endpointBefore q i j) : A.rank ≤ matchingNumber q := by
   obtain ⟨E, hE, h₁, h₂, hcard⟩ := A.exists_matching_card_eq_rank
   exact hcard ▸ card_le_matchingNumber
     ⟨fun e _ => by simp, fun e he => hA _ _ (hE e he), h₁, h₂⟩
 
-/-- Some matrix over a field indexed by the occurrence labels of `q`, whose nonzero entries `(i, j)`
-all satisfy `endpointBefore q i j`, has rank exactly `matchingNumber q`. -/
+/-- Some matrix over a field indexed by the occurrence labels of {lean}`q`, whose nonzero entries
+$`(i, j)` all satisfy {forward_lean}`endpointBefore q i j`, has rank exactly
+{lean}`matchingNumber q`. -/
 theorem exists_rank_eq_matchingNumber (K : Type*) [Field K] (q : Multisegment) :
     ∃ A : Matrix (Fin q.card) (Fin q.card) K, (∀ i j, A i j ≠ 0 → endpointBefore q i j) ∧
       A.rank = matchingNumber q := by

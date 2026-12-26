@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.SemifreeResolution.Complex
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShortExact
 
+set_option doc.verso true
+
 /-!
 # The augmented small resolution of a DG path algebra
 
 For an arrow-weight-graded path algebra with a DG differential killing the vertex
 idempotents, the cone of the arrow-to-vertex boundary is quasi-isomorphic to the path
-algebra. Its degree `n` term is the sum of the arrow term in degree `n + 1` and the
-vertex term in degree `n`. In particular, an arrow of weight `r` gives a suspended
-universal differential in degree `r - 1`.
+algebra. Its degree $`n` term is the sum of the arrow term in degree $`n + 1` and the
+vertex term in degree $`n`. In particular, an arrow of weight $`r` gives a suspended
+universal differential in degree $`r - 1`.
 
 The augmentation is multiplication on the vertex term and zero on the suspended arrow
 term. The suspended universal derivation records the cone differential, including the
@@ -23,13 +25,13 @@ minus sign on the arrow-term differential. These are underlying complexes of sca
 modules: no DG bimodule structure or cofibrancy assertion is made here. The construction
 applies, in particular, to the non-completed two-dimensional Ginzburg DG algebra.
 
-The quasi-isomorphism uses Mathlib's `CochainComplex.mappingCone.quasiIso_descShortComplex`
+The quasi-isomorphism uses Mathlib's {name}`CochainComplex.mappingCone.quasiIso_descShortComplex`
 and the degreewise exact standard path-algebra sequence.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.
-* Y. Liu and Z. Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg algebras*,
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.
+* Y. Liu and Z. Wang, _A-infinity deformations of zigzag algebras via Ginzburg dg algebras_,
   for the small resolution used to compute Hochschild cohomology.
 -/
 
@@ -95,7 +97,7 @@ instance quasiIso_standardResolutionAugmentation :
       (ShortComplex.shortExact_of_iso e (shortExact_standardResolutionSequence k Q wt d hd hdε))
 
 /-- The universal derivation into the suspended arrow term of the small resolution,
-as a cochain of degree `-1`. -/
+as a cochain of degree $`-1`. -/
 noncomputable def standardResolutionDerivation :
     Cochain K (standardResolution k Q wt d hd hdε) (-1) :=
   (Cochain.ofHom (arrowTensorDerivationComplexHom k Q wt d hd hdε)).comp
