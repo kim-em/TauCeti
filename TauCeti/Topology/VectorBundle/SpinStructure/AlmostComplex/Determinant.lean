@@ -7,48 +7,56 @@ module
 
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Basic
 public import TauCeti.Topology.VectorBundle.SpinStructure.ExtendDeterminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant line of the canonical `Spinᶜ` structure of a complex structure
+# The determinant line of the canonical $`\mathrm{Spin}^c` structure of a complex structure
 
-Let `E → X` be a rank-four real vector bundle with fibre inner products and a continuous fibrewise
-orthogonal complex structure `J`, and let `𝔰` be its canonical `Spinᶜ` structure
-(`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), the extension of the unitary frame
-bundle `P` along the lift `σ : U(ℝ⁴, J₀) → Spinᶜ(4)` (`TauCeti.unitarySpinCLift`, bundled as the
-continuous homomorphism `TauCeti.unitarySpinCLiftContinuousMonoidHom`) for a unitary frame `e` of
-the model complex structure `J₀`.
+Let $`E \to X` be a rank-four real vector bundle with fibre inner products and a continuous
+fibrewise orthogonal complex structure $`J`, and let $`\mathfrak{s}` be its canonical
+$`\mathrm{Spin}^c` structure ({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), the
+extension of the unitary frame bundle $`P` along the lift
+$`\sigma : U(\mathbb{R}^4, J_0) \to \mathrm{Spin}^c(4)` ({name}`TauCeti.unitarySpinCLift`, bundled
+as the continuous homomorphism {name}`TauCeti.unitarySpinCLiftContinuousMonoidHom`) for a unitary
+frame $`e` of the model complex structure $`J_0`.
 
-The determinant character of `σ` is the complex determinant (`TauCeti.det_unitarySpinCLift`), so
-the determinant line of `𝔰` is the line bundle `P ×_{det_ℂ} ℂ` associated to the unitary frames by
-the complex determinant of the unitary matrix in the frame `e`
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv`, with the action computed in
-`TauCeti.toComplex_smul_unitarySpinCLiftContinuousMonoidHom`), and the first Chern class of `𝔰`
-is that of this line bundle
-(`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure`). The line
-`P ×_{det_ℂ} ℂ` is identified with the anticanonical line `Λ²_ℂ (E, J)` in
-`TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical`.
+The determinant character of $`\sigma` is the complex determinant
+({name}`TauCeti.det_unitarySpinCLift`), so the determinant line of $`\mathfrak{s}` is the line
+bundle $`P \times_{\det_{\mathbb{C}}} \mathbb{C}` associated to the unitary frames by the complex
+determinant of the unitary matrix in the frame $`e`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv`, with the action computed
+in {forward}`TauCeti.toComplex_smul_unitarySpinCLiftContinuousMonoidHom`), and the first Chern class
+of $`\mathfrak{s}` is that of this line bundle
+({forward}`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure`). The line
+$`P \times_{\det_{\mathbb{C}}} \mathbb{C}` is identified with the anticanonical line
+$`\Lambda^2_{\mathbb{C}} (E, J)` in
+{module -checked}`TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv`: the fibrewise identification of
-  the determinant line of the canonical `Spinᶜ` structure with `P ×_{det_ℂ} ℂ`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv`: the fibrewise
+  identification of the determinant line of the canonical $`\mathrm{Spin}^c` structure with
+  $`P \times_{\det_{\mathbb{C}}} \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.toComplex_smul_unitarySpinCLiftContinuousMonoidHom`: a unitary transformation `g` of
-  `(ℝ⁴, J₀)` acts on the model of `P ×_{det_ℂ} ℂ` by the determinant of its unitary matrix in the
-  frame `e`.
-* `TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv_mk_inl` and
-  `TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv_symm_mk`: the identification sends
-  `[[p, 1], w]` to `[p, w]`.
-* `TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineEquiv`: it is continuous on
-  total spaces.
-* `TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure`: the first Chern class
-  of the canonical `Spinᶜ` structure is that of `P ×_{det_ℂ} ℂ`.
+* {forward}`TauCeti.toComplex_smul_unitarySpinCLiftContinuousMonoidHom`: a unitary transformation
+  $`g` of $`(\mathbb{R}^4, J_0)` acts on the model of $`P \times_{\det_{\mathbb{C}}} \mathbb{C}` by
+  the determinant of its unitary matrix in the frame $`e`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv_mk_inl` and
+  {forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv_symm_mk`: the
+  identification sends $`[[p, 1], w]` to $`[p, w]`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineEquiv`: it is
+  continuous on total spaces.
+* {forward}`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure`: the first Chern
+  class of the canonical $`\mathrm{Spin}^c` structure is that of
+  $`P \times_{\det_{\mathbb{C}}} \mathbb{C}`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
@@ -68,9 +76,10 @@ variable {J₀ : unitary (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace �
   (h₀ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 0) = e 1)
   (h₂ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 2) = e 3)
 
-/-- **The determinant character of the canonical lift is the complex determinant**: a unitary
-transformation `g` of `(ℝ⁴, J₀)` acts on the model of `P ×_{det_ℂ} ℂ` by the determinant of its
-unitary matrix in the frame `e`. -/
+/-- *The determinant character of the canonical lift is the complex determinant*: a unitary
+transformation {lean}`g` of $`(\mathbb{R}^4, J_0)` acts on the model of
+$`P \times_{\det_{\mathbb{C}}} \mathbb{C}` by the determinant of its unitary matrix in the frame
+{lean}`e`. -/
 theorem toComplex_smul_unitarySpinCLiftContinuousMonoidHom (g : Subgroup.centralizer {J₀})
     (w : SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)) :
     SpinCStructure.LiftDeterminantModel.toComplex (g • w) =
@@ -96,9 +105,10 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [Nor
   (h₀ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 0) = e 1)
   (h₂ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 2) = e 3)
 
-/-- **The determinant line of the canonical `Spinᶜ` structure**, at a fibre: it is identified with
-the line `P ×_{det_ℂ} ℂ` associated to the unitary frames `P` by the complex determinant, by
-`[[p, 1], w] ↦ [p, w]` (`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv_mk_inl`). -/
+/-- *The determinant line of the canonical $`\mathrm{Spin}^c` structure*, at a fibre: it is
+identified with the line $`P \times_{\det_{\mathbb{C}}} \mathbb{C}` associated to the unitary frames
+$`P` by the complex determinant, by $`[[p, 1], w] \mapsto [p, w]`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv_mk_inl`). -/
 def canonicalDeterminantLineEquiv (x : X) :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).determinantLine x ≃L[ℂ]
       AssociatedBundle (Subgroup.centralizer {J₀}) (unitaryFrameLift hJ hJ₂ hJ₀ hF).P
@@ -108,7 +118,7 @@ def canonicalDeterminantLineEquiv (x : X) :
     (toSpecialOrthogonal_comp_unitarySpinCLift hJ₀ e h₀ h₂)
     x
 
-/-- The identification of determinant lines sends `[[p, 1], w]` to `[p, w]`. -/
+/-- The identification of determinant lines sends $`[[p, 1], w]` to $`[p, w]`. -/
 @[simp]
 theorem canonicalDeterminantLineEquiv_mk_inl {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (w : SpinCStructure.DeterminantModel 4) :
@@ -121,7 +131,7 @@ theorem canonicalDeterminantLineEquiv_mk_inl {x : X} (p : (unitaryFrameLift hJ h
     (toSpecialOrthogonal_comp_unitarySpinCLift hJ₀ e h₀ h₂)
     p w
 
-/-- The inverse identification of determinant lines sends `[p, w]` to `[[p, 1], w]`. -/
+/-- The inverse identification of determinant lines sends $`[p, w]` to $`[[p, 1], w]`. -/
 @[simp]
 theorem canonicalDeterminantLineEquiv_symm_mk {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (w : SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)) :
@@ -134,7 +144,7 @@ theorem canonicalDeterminantLineEquiv_symm_mk {x : X} (p : (unitaryFrameLift hJ 
     (toSpecialOrthogonal_comp_unitarySpinCLift hJ₀ e h₀ h₂)
     p w
 
-/-- **The identification of determinant lines is continuous** on total spaces. -/
+/-- *The identification of determinant lines is continuous* on total spaces. -/
 theorem continuous_canonicalDeterminantLineEquiv :
     Continuous fun v : TotalSpace (SpinCStructure.DeterminantModel 4)
         (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).determinantLine ↦
@@ -145,9 +155,9 @@ theorem continuous_canonicalDeterminantLineEquiv :
     (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)
     (toSpecialOrthogonal_comp_unitarySpinCLift hJ₀ e h₀ h₂)
 
-/-- **The first Chern class of the canonical `Spinᶜ` structure** of a complex structure is the
-first Chern class of the line bundle `P ×_{det_ℂ} ℂ` associated to the unitary frames by the
-complex determinant. -/
+/-- *The first Chern class of the canonical $`\mathrm{Spin}^c` structure* of a complex structure is
+the first Chern class of the line bundle $`P \times_{\det_{\mathbb{C}}} \mathbb{C}` associated to
+the unitary frames by the complex determinant. -/
 theorem firstChernClass_canonicalSpinCStructure :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).firstChernClass =
       lineFirstChernClass

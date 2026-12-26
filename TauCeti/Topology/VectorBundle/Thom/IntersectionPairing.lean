@@ -9,79 +9,91 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Inters
 public import TauCeti.Topology.VectorBundle.Thom.PoincareDual
 public import TauCeti.Topology.VectorBundle.Thom.IntegralCoefficients
 public import TauCeti.Topology.VectorBundle.Thom.Tube.Intersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral intersection numbers with the core of a tube
 
-Let `X` be a closed manifold of dimension `m` with a homological orientation, and write
-`[X]_ℤ` for its fundamental class with chain coefficients `ℤ`
-(`TauCeti.HomologicalOrientation.intFundamentalClass`). Let `B` be a closed connected manifold
-of dimension `p` with a homological orientation, `E → B` a real vector bundle of rank `n`,
-`n + p = m`, and `Φ : E → X` a tube around `f : B → X`, that is, an open embedding restricting to
-`f` on the zero section, with closed image `f(B)`. For an integral Thom class `u` of `E`, write
-`η = i_!(u) ∈ Hⁿ(X; ℤ)` for its tubular extension (`TauCeti.tubeExtension`) and
-`i^! : Hₘ(X; ℤ) → Hₚ(B; ℤ)` for the shriek map of the tube (`TauCeti.tubeShriek`). This file
-reads the duality between `η` and the core `f_*[B]_ℤ` in the integral Poincaré duality of `X` and
-its intersection pairing (`TauCeti.HomologicalOrientation.poincareDualEquiv`,
-`TauCeti.HomologicalOrientation.intersectionPairing`).
+Let $`X` be a closed manifold of dimension $`m` with a homological orientation, and write
+$`[X]_{\mathbb{Z}}` for its fundamental class with chain coefficients $`\mathbb{Z}`
+({name}`TauCeti.HomologicalOrientation.intFundamentalClass`). Let $`B` be a closed connected
+manifold of dimension $`p` with a homological orientation, $`E \to B` a real vector bundle of rank
+$`n`, $`n + p = m`, and $`\Phi : E \to X` a tube around $`f : B \to X`, that is, an open embedding
+restricting to $`f` on the zero section, with closed image $`f(B)`. For an integral Thom class $`u`
+of $`E`, write $`\eta = i_!(u) \in H^n(X; \mathbb{Z})` for its tubular extension
+({name}`TauCeti.tubeExtension`) and $`i^! : H_m(X; \mathbb{Z}) \to H_p(B; \mathbb{Z})` for the
+shriek map of the tube ({name}`TauCeti.tubeShriek`). This file reads the duality between $`\eta` and
+the core $`f_*[B]_{\mathbb{Z}}` in the integral Poincaré duality of $`X` and its intersection
+pairing ({name}`TauCeti.HomologicalOrientation.poincareDualEquiv`,
+{name}`TauCeti.HomologicalOrientation.intersectionPairing`).
 
-* **The sign of the tube.** The shriek image `i^![X]_ℤ` is a fundamental class of `B`
-  (`TauCeti.isFundamentalClass_tubeShriek`), so it is `[B]_ℤ` or `-[B]_ℤ`
-  (`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`). Which one occurs depends on how the
-  tube, the orientation of `X`, the orientation of `B` and the Thom class fit together. Replacing
-  `u` by the Thom class `-u` changes the sign, so some Thom class has `i^![X]_ℤ = [B]_ℤ` as soon
-  as `E` has one (`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`).
-* **Poincaré duality.** The Poincaré dual `[X]_ℤ ⌢ η` of `η` is `f_* i^![X]_ℤ`
-  (`TauCeti.poincareDualEquiv_tubeExtension`), hence `±f_*[B]_ℤ`.
-* **Intersection numbers with the core.** When `n = p`, so that `m = 2n`, the intersection number
-  of `f_* i^![X]_ℤ` with any class `y ∈ Hₙ(X; ℤ)` is `(-1)^(n n) ⟨η, y⟩`
-  (`TauCeti.intersectionPairing_map_tubeShriek`). For a Thom class, the intersection number of the
-  core `f_*[B]_ℤ` with `y` is therefore `±(-1)^(n n) ⟨η, y⟩`
-  (`TauCeti.intersectionPairing_map_intFundamentalClass_eq_or_eq_neg`), with the sign `+` when
-  `i^![X]_ℤ = [B]_ℤ` (`TauCeti.intersectionPairing_map_intFundamentalClass_of_tubeShriek_eq`).
-* **Intersection numbers as sums of local terms.** Let `B` be connected of dimension `n`, `u` a
-  Thom class with coefficients `ULift ℤ`, such as the Thom class of an orientation
-  (`TauCeti.VectorBundleOrientation.thomClass`), and `g : N → X` a map from a closed oriented
-  `n`-manifold. Up to sign, `f_*[B]_ℤ · g_*[N]_ℤ` is the evaluation of the tubular extension of `u`
-  on `g_*[N]`
-  (`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_evalFundamentalClass`), since
-  the tubular extension of the integral image of `u` is Poincaré dual to `±f_*[B]_ℤ`. Hence, by
-  `TauCeti.Topology.VectorBundle.Thom.Tube.Intersection`:
-  - when `g⁻¹(f(B))` is finite, the intersection number is, up to sign, the sum of the local
-    evaluations of `u` at the points of `g⁻¹(f(B))`
-    (`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`). These are the
-    local intersection numbers of `g` with `f` up to one sign that does not depend on the point but
-    is fixed by `u`, through whether the shriek map of the tube for the integral image of `u` sends
-    `[X]_ℤ` to `[B]_ℤ` or to `-[B]_ℤ`;
-  - when these local evaluations are all positive, `g⁻¹(f(B))` has at most
-    `|f_*[B]_ℤ · g_*[N]_ℤ|` points
-    (`TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`), so `g` misses `f(B)` as
-    soon as the intersection number vanishes
-    (`TauCeti.disjoint_range_of_intersectionPairing_map_intFundamentalClass_eq_zero`);
-  - for surfaces in a four-manifold, the same holds in the intersection form on `H₂(X; ℤ)`
-    (`TauCeti.card_le_abs_intersectionForm_mapFundamentalClass`,
-    `TauCeti.disjoint_range_of_intersectionForm_mapFundamentalClass_eq_zero`).
+* *The sign of the tube.* The shriek image $`i^![X]_{\mathbb{Z}}` is a fundamental class of $`B`
+  ({name}`TauCeti.isFundamentalClass_tubeShriek`), so it is $`[B]_{\mathbb{Z}}` or
+  $`-[B]_{\mathbb{Z}}` ({forward}`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`). Which one
+  occurs depends on how the tube, the orientation of $`X`, the orientation of $`B` and the Thom
+  class fit together. Replacing $`u` by the Thom class $`-u` changes the sign, so some Thom class
+  has $`i^![X]_{\mathbb{Z}} = [B]_{\mathbb{Z}}` as soon as $`E` has one
+  ({forward}`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`).
+* *Poincaré duality.* The Poincaré dual $`[X]_{\mathbb{Z}} \frown \eta` of $`\eta` is
+  $`f_* i^![X]_{\mathbb{Z}}` ({forward}`TauCeti.poincareDualEquiv_tubeExtension`), hence
+  $`\pm f_*[B]_{\mathbb{Z}}`.
+* *Intersection numbers with the core.* When $`n = p`, so that $`m = 2n`, the intersection number of
+  $`f_* i^![X]_{\mathbb{Z}}` with any class $`y \in H_n(X; \mathbb{Z})` is
+  $`(-1)^{n n} \langle\eta, y\rangle` ({forward}`TauCeti.intersectionPairing_map_tubeShriek`). For a
+  Thom class, the intersection number of the core $`f_*[B]_{\mathbb{Z}}` with $`y` is therefore
+  $`\pm(-1)^{n n} \langle\eta, y\rangle`
+  ({forward}`TauCeti.intersectionPairing_map_intFundamentalClass_eq_or_eq_neg`), with the sign $`+`
+  when $`i^![X]_{\mathbb{Z}} = [B]_{\mathbb{Z}}`
+  ({forward}`TauCeti.intersectionPairing_map_intFundamentalClass_of_tubeShriek_eq`).
+* *Intersection numbers as sums of local terms.* Let $`B` be connected of dimension $`n`, $`u` a
+  Thom class with coefficients {lean}`ULift ℤ`, such as the Thom class of an orientation
+  ({name}`TauCeti.VectorBundleOrientation.thomClass`), and $`g : N \to X` a map from a closed
+  oriented $`n`-manifold. Up to sign, $`f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}` is the
+  evaluation of the tubular extension of $`u` on $`g_*[N]`
+  ({forward}`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_evalFundamentalClass`),
+  since the tubular extension of the integral image of $`u` is Poincaré dual to
+  $`\pm f_*[B]_{\mathbb{Z}}`. Hence, by
+  {module}`TauCeti.Topology.VectorBundle.Thom.Tube.Intersection`:
+  - when $`g^{-1}(f(B))` is finite, the intersection number is, up to sign, the sum of the local
+    evaluations of $`u` at the points of $`g^{-1}(f(B))`
+    ({forward}`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`). These
+    are the local intersection numbers of $`g` with $`f` up to one sign that does not depend on the
+    point but is fixed by $`u`, through whether the shriek map of the tube for the integral image of
+    $`u` sends $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}` or to $`-[B]_{\mathbb{Z}}`;
+  - when these local evaluations are all positive, $`g^{-1}(f(B))` has at most
+    $`|f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}|` points
+    ({forward}`TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`), so $`g` misses
+    $`f(B)` as soon as the intersection number vanishes
+    ({forward}`TauCeti.disjoint_range_of_intersectionPairing_map_intFundamentalClass_eq_zero`);
+  - for surfaces in a four-manifold, the same holds in the intersection form on
+    $`H_2(X; \mathbb{Z})` ({forward}`TauCeti.card_le_abs_intersectionForm_mapFundamentalClass`,
+    {forward}`TauCeti.disjoint_range_of_intersectionForm_mapFundamentalClass_eq_zero`).
 
   In Taubes's count of embedded pseudoholomorphic curves this shows that distinct images on a
-  square-zero ray are disjoint, once the local intersection numbers of two distinct `J`-holomorphic
+  square-zero ray are disjoint, once the local intersection numbers of two distinct $`J`-holomorphic
   curves are known to be positive. The positivity of the local evaluations must be checked for the
-  class `u` compatible with the orientations, whose integral image has shriek map sending `[X]_ℤ`
-  to `[B]_ℤ` (either a given Thom class or its negative,
-  `TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`); it is not proved here.
-* **The self-intersection.** When `n = p`, the self-intersection number of the core is the Euler
-  number of `u` on the shriek image of `[X]_ℤ`:
+  class $`u` compatible with the orientations, whose integral image has shriek map sending
+  $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}` (either a given Thom class or its negative,
+  {forward}`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`); it is not proved here.
+* *The self-intersection.* When $`n = p`, the self-intersection number of the core is the Euler
+  number of $`u` on the shriek image of $`[X]_{\mathbb{Z}}`:
 
-  `f_*[B]_ℤ · f_*[B]_ℤ = ⟨e(u), i^![X]_ℤ⟩`
+  $`f_*[B]_{\mathbb{Z}} \cdot f_*[B]_{\mathbb{Z}} = \langle e(u), i^![X]_{\mathbb{Z}} \rangle`
 
-  (`TauCeti.intersectionPairing_map_intFundamentalClass_self`). The sign of `i^![X]_ℤ = ±[B]_ℤ`
-  enters once, since the self-intersection is quadratic in the class. So
-  `f_*[B]_ℤ · f_*[B]_ℤ = ⟨e(u), [B]_ℤ⟩` for a Thom class with `i^![X]_ℤ = [B]_ℤ`
-  (`TauCeti.intersectionPairing_map_intFundamentalClass_self_of_tubeShriek_eq`).
-* **Four-manifolds.** For a closed oriented four-manifold and a surface `B`, the same holds in the
-  intersection form on `H₂(X; ℤ)` (`TauCeti.HomologicalOrientation.intersectionForm`), the form in
-  which classes of embedded surfaces are paired: a class `x` read with chain coefficients `ℤ` as
-  `f_*[B]_ℤ` has `x · x = ⟨e(u), i^![X]_ℤ⟩`
-  (`TauCeti.intersectionForm_self_eq_singularKronecker_eulerClass_tubeShriek`).
+  ({forward}`TauCeti.intersectionPairing_map_intFundamentalClass_self`). The sign of
+  $`i^![X]_{\mathbb{Z}} = \pm[B]_{\mathbb{Z}}` enters once, since the self-intersection is quadratic
+  in the class. So
+  $`f_*[B]_{\mathbb{Z}} \cdot f_*[B]_{\mathbb{Z}} = \langle e(u), [B]_{\mathbb{Z}} \rangle` for a
+  Thom class with $`i^![X]_{\mathbb{Z}} = [B]_{\mathbb{Z}}`
+  ({forward}`TauCeti.intersectionPairing_map_intFundamentalClass_self_of_tubeShriek_eq`).
+* *Four-manifolds.* For a closed oriented four-manifold and a surface $`B`, the same holds in the
+  intersection form on $`H_2(X; \mathbb{Z})`
+  ({name}`TauCeti.HomologicalOrientation.intersectionForm`), the form in which classes of embedded
+  surfaces are paired: a class $`x` read with chain coefficients $`\mathbb{Z}` as
+  $`f_*[B]_{\mathbb{Z}}` has $`x \cdot x = \langle e(u), i^![X]_{\mathbb{Z}} \rangle`
+  ({forward}`TauCeti.intersectionForm_self_eq_singularKronecker_eulerClass_tubeShriek`).
 
 For a closed oriented surface embedded in a closed oriented four-manifold, with its normal bundle
 and a tube from the tubular neighbourhood theorem, this is the identification of the
@@ -93,33 +105,37 @@ and is not made here.
 
 ## Main results
 
-* `TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`: `i^![X]_ℤ = ±[B]_ℤ`.
-* `TauCeti.poincareDualEquiv_tubeExtension`: `PD(η) = f_* i^![X]_ℤ`.
-* `TauCeti.intersectionPairing_map_tubeShriek`: `f_* i^![X]_ℤ · y = (-1)^(n n) ⟨η, y⟩`.
-* `TauCeti.intersectionPairing_map_intFundamentalClass_eq_or_eq_neg`:
-  `f_*[B]_ℤ · y = ±(-1)^(n n) ⟨η, y⟩`.
-* `TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`: the intersection
-  number `f_*[B]_ℤ · g_*[N]_ℤ` is, up to sign, the sum of the local evaluations of `u`.
-* `TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`,
-  `TauCeti.disjoint_range_of_intersectionPairing_map_intFundamentalClass_eq_zero`: with positive
-  local evaluations of `u`, the intersection number bounds the number of intersection points,
-  and a zero intersection number forces disjointness.
-* `TauCeti.card_le_abs_intersectionForm_mapFundamentalClass`,
-  `TauCeti.disjoint_range_of_intersectionForm_mapFundamentalClass_eq_zero`: the same for surfaces
-  in a four-manifold, in the intersection form on `H₂(X; ℤ)`.
-* `TauCeti.intersectionPairing_map_intFundamentalClass_self`:
-  `f_*[B]_ℤ · f_*[B]_ℤ = ⟨e(u), i^![X]_ℤ⟩`.
-* `TauCeti.intersectionForm_self_eq_singularKronecker_eulerClass_tubeShriek`: the same in the
-  intersection form of a four-manifold.
+* {forward}`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`:
+  $`i^![X]_{\mathbb{Z}} = \pm[B]_{\mathbb{Z}}`.
+* {forward}`TauCeti.poincareDualEquiv_tubeExtension`:
+  $`\operatorname{PD}(\eta) = f_* i^![X]_{\mathbb{Z}}`.
+* {forward}`TauCeti.intersectionPairing_map_tubeShriek`:
+  $`f_* i^![X]_{\mathbb{Z}} \cdot y = (-1)^{n n} \langle \eta, y \rangle`.
+* {forward}`TauCeti.intersectionPairing_map_intFundamentalClass_eq_or_eq_neg`:
+  $`f_*[B]_{\mathbb{Z}} \cdot y = \pm(-1)^{n n} \langle \eta, y \rangle`.
+* {forward}`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`: the
+  intersection number $`f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}` is, up to sign, the sum of
+  the local evaluations of $`u`.
+* {forward}`TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`,
+  {forward}`TauCeti.disjoint_range_of_intersectionPairing_map_intFundamentalClass_eq_zero`: with
+  positive local evaluations of $`u`, the intersection number bounds the number of intersection
+  points, and a zero intersection number forces disjointness.
+* {forward}`TauCeti.card_le_abs_intersectionForm_mapFundamentalClass`,
+  {forward}`TauCeti.disjoint_range_of_intersectionForm_mapFundamentalClass_eq_zero`: the same for
+  surfaces in a four-manifold, in the intersection form on $`H_2(X; \mathbb{Z})`.
+* {forward}`TauCeti.intersectionPairing_map_intFundamentalClass_self`:
+  $`f_*[B]_{\mathbb{Z}} \cdot f_*[B]_{\mathbb{Z}} = \langle e(u), i^![X]_{\mathbb{Z}} \rangle`.
+* {forward}`TauCeti.intersectionForm_self_eq_singularKronecker_eulerClass_tubeShriek`: the same in
+  the intersection form of a four-manifold.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11, Corollary 11.4 and Theorem 11.11 (the Thom class of the normal bundle is
   dual to the submanifold, and its Euler number is the self-intersection).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer (1982), §6.
-* G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer (1993),
+* G. E. Bredon, _Topology and Geometry_, Graduate Texts in Mathematics 139, Springer (1993),
   Chapter VI, §11 (intersection numbers as sums of local intersection numbers).
 -/
 
@@ -148,10 +164,11 @@ variable {B : Type} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [Nor
   (hΦ : IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f))
   (hn : finrank ℝ F = n)
 
-/-- **The shriek image of the integral fundamental class is `±[B]_ℤ`.** For a tube `Φ` around
-`f : B → X` from a closed connected oriented `p`-manifold into a closed oriented `m`-manifold, and
-an integral Thom class `u` of a bundle of rank `n` with `n + p = m`, the shriek map of the tube
-sends `[X]_ℤ` to `[B]_ℤ` or to `-[B]_ℤ`. -/
+/-- *The shriek image of the integral fundamental class is $`\pm[B]_{\mathbb{Z}}`.* For a tube
+{lean}`Φ` around $`f : B \to X` from a closed connected oriented {lean}`p`-manifold into a closed
+oriented {lean}`m`-manifold, and an integral Thom class {lean}`u` of a bundle of rank {lean}`n` with
+$`n + p = m`, the shriek map of the tube sends $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}` or to
+$`-[B]_{\mathbb{Z}}`. -/
 theorem tubeShriek_intFundamentalClass_eq_or_eq_neg (oB : HomologicalOrientation B EB p)
     (hp : finrank ℝ EB = p) (h : n + p = m)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n}
@@ -165,10 +182,11 @@ theorem tubeShriek_intFundamentalClass_eq_or_eq_neg (oB : HomologicalOrientation
     (isFundamentalClass_tubeShriek hm hp h hΦ hΦf hf hu
       (oB.isFundamentalClass_intFundamentalClass hp) (oX.isFundamentalClass_intFundamentalClass hm))
 
-/-- **A Thom class compatible with the orientations.** If a bundle `E` of rank `n` has an integral
-Thom class, then for a tube `Φ` around `f : B → X` from a closed connected oriented `p`-manifold
-into a closed oriented `m`-manifold, `n + p = m`, it has one whose shriek map sends `[X]_ℤ` to
-`[B]_ℤ`: either the given class or its negative. -/
+/-- *A Thom class compatible with the orientations.* If a bundle {lean}`E` of rank {lean}`n` has an
+integral Thom class, then for a tube {lean}`Φ` around $`f : B \to X` from a closed connected
+oriented {lean}`p`-manifold into a closed oriented {lean}`m`-manifold, $`n + p = m`, it has one
+whose shriek map sends $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}`: either the given class or its
+negative. -/
 theorem exists_isThomClass_tubeShriek_intFundamentalClass_eq (oB : HomologicalOrientation B EB p)
     (hp : finrank ℝ EB = p) (h : n + p = m)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n}
@@ -184,11 +202,12 @@ theorem exists_isThomClass_tubeShriek_intFundamentalClass_eq (oB : HomologicalOr
     · simp [h']
 
 omit [T2Space B] [CompactSpace B] [ConnectedSpace B] in
-/-- **The tubular extension of a relative class is Poincaré dual to its shriek image.** For a tube
-`Φ` around `f : B → X` into a closed oriented `m`-manifold and a relative class
-`u ∈ Hⁿ(E, E₀; ℤ)`, `n + p = m`, the Poincaré dual `[X]_ℤ ⌢ η` of its tubular extension `η` is
-`f_* i^![X]_ℤ`. For a Thom class and a closed connected oriented core, `i^![X]_ℤ = ±[B]_ℤ`
-(`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`). -/
+/-- *The tubular extension of a relative class is Poincaré dual to its shriek image.* For a tube
+{lean}`Φ` around $`f : B \to X` into a closed oriented {lean}`m`-manifold and a relative class
+$`u \in H^n(E, E_0; \mathbb{Z})`, $`n + p = m`, the Poincaré dual $`[X]_{\mathbb{Z}} \frown \eta` of
+its tubular extension $`\eta` is $`f_* i^![X]_{\mathbb{Z}}`. For a Thom class and a closed connected
+oriented core, $`i^![X]_{\mathbb{Z}} = \pm[B]_{\mathbb{Z}}`
+({name}`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`). -/
 theorem poincareDualEquiv_tubeExtension (h : n + p = m)
     (u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n) :
     oX.poincareDualEquiv hm h
@@ -201,11 +220,12 @@ theorem poincareDualEquiv_tubeExtension (h : n + p = m)
   exact singularCap_tubeExtension_apply F E _ hΦ hΦf hf h u _
 
 omit [T2Space B] [CompactSpace B] [ConnectedSpace B] in
-/-- **Intersection numbers with the shriek image of the core.** For a tube `Φ` around `f : B → X`
-into a closed oriented `2n`-manifold and a relative class `u ∈ Hⁿ(E, E₀; ℤ)`, the intersection
-number of `f_* i^![X]_ℤ` with any class `y ∈ Hₙ(X; ℤ)` is the evaluation of the tubular extension
-`η` of `u` on `y`, up to the sign `(-1)^(n n)` of the intersection pairing:
-`f_* i^![X]_ℤ · y = (-1)^(n n) ⟨η, y⟩`. -/
+/-- *Intersection numbers with the shriek image of the core.* For a tube {lean}`Φ` around
+$`f : B \to X` into a closed oriented $`2n`-manifold and a relative class
+$`u \in H^n(E, E_0; \mathbb{Z})`, the intersection number of $`f_* i^![X]_{\mathbb{Z}}` with any
+class $`y \in H_n(X; \mathbb{Z})` is the evaluation of the tubular extension $`\eta` of {lean}`u` on
+{lean}`y`, up to the sign $`(-1)^{n n}` of the intersection pairing:
+$`f_* i^![X]_{\mathbb{Z}} \cdot y = (-1)^{n n} \langle \eta, y \rangle`. -/
 theorem intersectionPairing_map_tubeShriek (h : n + n = m)
     (u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -220,12 +240,14 @@ theorem intersectionPairing_map_tubeShriek (h : n + n = m)
   rw [← poincareDualEquiv_tubeExtension oX hm hΦ hΦf hf h u,
     HomologicalOrientation.intersectionPairing_poincareDualEquiv_left]
 
-/-- **Intersection numbers with the core of a tube.** For a tube `Φ` around `f : B → X` from a
-closed connected oriented `n`-manifold into a closed oriented `2n`-manifold and an integral Thom
-class `u` of a bundle of rank `n`, the intersection number of the core `f_*[B]_ℤ` with any class
-`y ∈ Hₙ(X; ℤ)` is, up to sign, the evaluation of the tubular extension `η` of `u` on `y`:
-`f_*[B]_ℤ · y = ± (-1)^(n n) ⟨η, y⟩`, with the sign `+` when `i^![X]_ℤ = [B]_ℤ`
-(`TauCeti.intersectionPairing_map_intFundamentalClass_of_tubeShriek_eq`). -/
+/-- *Intersection numbers with the core of a tube.* For a tube {lean}`Φ` around $`f : B \to X` from
+a closed connected oriented {lean}`n`-manifold into a closed oriented $`2n`-manifold and an integral
+Thom class {lean}`u` of a bundle of rank {lean}`n`, the intersection number of the core
+$`f_*[B]_{\mathbb{Z}}` with any class $`y \in H_n(X; \mathbb{Z})` is, up to sign, the evaluation of
+the tubular extension $`\eta` of {lean}`u` on {lean}`y`:
+$`f_*[B]_{\mathbb{Z}} \cdot y = \pm (-1)^{n n} \langle \eta, y \rangle`, with the sign $`+` when
+$`i^![X]_{\mathbb{Z}} = [B]_{\mathbb{Z}}`
+({forward}`TauCeti.intersectionPairing_map_intFundamentalClass_of_tubeShriek_eq`). -/
 theorem intersectionPairing_map_intFundamentalClass_eq_or_eq_neg
     (oB : HomologicalOrientation B EB n) (hp : finrank ℝ EB = n) (h : n + n = m)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n}
@@ -250,11 +272,13 @@ theorem intersectionPairing_map_intFundamentalClass_eq_or_eq_neg
   · exact Or.inr (by rw [h', map_neg, LinearMap.map_neg₂, neg_neg])
 
 omit [ConnectedSpace B] in
-/-- **Intersection numbers with the core of a tube, for a compatible Thom class.** If the shriek
-map of `u ∈ Hⁿ(E, E₀; ℤ)` sends `[X]_ℤ` to `[B]_ℤ`, as it does for one of a Thom class and its
-negative (`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`), then the intersection
-number of the core with any class `y ∈ Hₙ(X; ℤ)` is `f_*[B]_ℤ · y = (-1)^(n n) ⟨η, y⟩` for the
-tubular extension `η` of `u`. -/
+/-- *Intersection numbers with the core of a tube, for a compatible Thom class.* If the shriek map
+of $`u \in H^n(E, E_0; \mathbb{Z})` sends $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}`, as it does for
+one of a Thom class and its negative
+({name}`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`), then the intersection number
+of the core with any class $`y \in H_n(X; \mathbb{Z})` is
+$`f_*[B]_{\mathbb{Z}} \cdot y = (-1)^{n n} \langle \eta, y \rangle` for the tubular extension
+$`\eta` of {lean}`u`. -/
 theorem intersectionPairing_map_intFundamentalClass_of_tubeShriek_eq
     (oB : HomologicalOrientation B EB n) (hp : finrank ℝ EB = n) (h : n + n = m)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n}
@@ -270,11 +294,13 @@ theorem intersectionPairing_map_intFundamentalClass_of_tubeShriek_eq
           y := by
   rw [← hsh, intersectionPairing_map_tubeShriek oX hm hΦ hΦf hf h u y]
 
-/-- **The self-intersection of the core of a tube is an Euler number.** For a tube `Φ` around
-`f : B → X` from a closed connected oriented `n`-manifold into a closed oriented `2n`-manifold,
-and an integral Thom class `u` of a bundle of rank `n`, the self-intersection number of
-`f_*[B]_ℤ` is the Euler number of `u` on the shriek image of `[X]_ℤ`:
-`f_*[B]_ℤ · f_*[B]_ℤ = ⟨e(u), i^![X]_ℤ⟩`, where `i^![X]_ℤ = ±[B]_ℤ`. -/
+/-- *The self-intersection of the core of a tube is an Euler number.* For a tube {lean}`Φ` around
+$`f : B \to X` from a closed connected oriented {lean}`n`-manifold into a closed oriented
+$`2n`-manifold, and an integral Thom class {lean}`u` of a bundle of rank {lean}`n`, the
+self-intersection number of $`f_*[B]_{\mathbb{Z}}` is the Euler number of {lean}`u` on the shriek
+image of $`[X]_{\mathbb{Z}}`:
+$`f_*[B]_{\mathbb{Z}} \cdot f_*[B]_{\mathbb{Z}} = \langle e(u), i^![X]_{\mathbb{Z}} \rangle`, where
+$`i^![X]_{\mathbb{Z}} = \pm[B]_{\mathbb{Z}}`. -/
 theorem intersectionPairing_map_intFundamentalClass_self (oB : HomologicalOrientation B EB n)
     (hp : finrank ℝ EB = n) (h : n + n = m)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n}
@@ -308,11 +334,12 @@ theorem intersectionPairing_map_intFundamentalClass_self (oB : HomologicalOrient
     TopCat.singularCupPairing_apply]
   exact singularKronecker_singularCup_tubeExtension_self F E hΦ hΦf hf h u _
 
-/-- **The self-intersection of the core of a tube, for a compatible Thom class.** If the shriek
-map of an integral Thom class `u` sends `[X]_ℤ` to `[B]_ℤ`, as it does for one of `u` and `-u`
-(`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`), then the self-intersection
-number of the core is the Euler number of `u` on `[B]_ℤ`:
-`f_*[B]_ℤ · f_*[B]_ℤ = ⟨e(u), [B]_ℤ⟩`. -/
+/-- *The self-intersection of the core of a tube, for a compatible Thom class.* If the shriek map of
+an integral Thom class {lean}`u` sends $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}`, as it does for
+one of {lean}`u` and $`-u` ({name}`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`),
+then the self-intersection number of the core is the Euler number of {lean}`u` on
+$`[B]_{\mathbb{Z}}`:
+$`f_*[B]_{\mathbb{Z}} \cdot f_*[B]_{\mathbb{Z}} = \langle e(u), [B]_{\mathbb{Z}} \rangle`. -/
 theorem intersectionPairing_map_intFundamentalClass_self_of_tubeShriek_eq
     (oB : HomologicalOrientation B EB n) (hp : finrank ℝ EB = n) (h : n + n = m)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n}
@@ -329,11 +356,12 @@ theorem intersectionPairing_map_intFundamentalClass_self_of_tubeShriek_eq
         (oB.intFundamentalClass hp) := by
   rw [intersectionPairing_map_intFundamentalClass_self oX hm hΦ hΦf hf hn oB hp h hu, hsh]
 
-/-- **The self-intersection of an embedded surface in a four-manifold is an Euler number.** For a
-closed oriented four-manifold `X`, a tube `Φ` around `f : B → X` from a closed connected oriented
-surface and an integral Thom class `u` of a bundle of rank two, a class `x ∈ H₂(X; ℤ)` read with
-chain coefficients `ℤ` as `f_*[B]_ℤ` has intersection number `x · x = ⟨e(u), i^![X]_ℤ⟩` in the
-intersection form of `X`. -/
+/-- *The self-intersection of an embedded surface in a four-manifold is an Euler number.* For a
+closed oriented four-manifold {lean}`X`, a tube {lean}`Φ` around $`f : B \to X` from a closed
+connected oriented surface and an integral Thom class {lean}`u` of a bundle of rank two, a class
+$`x \in H_2(X; \mathbb{Z})` read with chain coefficients $`\mathbb{Z}` as $`f_*[B]_{\mathbb{Z}}` has
+intersection number $`x \cdot x = \langle e(u), i^![X]_{\mathbb{Z}} \rangle` in the intersection
+form of {lean}`X`. -/
 theorem intersectionForm_self_eq_singularKronecker_eulerClass_tubeShriek (h : 2 + 2 = m)
     (hn : finrank ℝ F = 2) (oB : HomologicalOrientation B EB 2) (hp : finrank ℝ EB = 2)
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2}
@@ -373,12 +401,13 @@ variable {n : ℕ} (oB : HomologicalOrientation B EB n) (hp : finrank ℝ EB = n
   (oN : HomologicalOrientation N G n) (hN : finrank ℝ G = n) (hF : finrank ℝ F = n)
   (h : n + n = m)
 
-/-- **The intersection number with the core of a tube is the evaluation of its tubular extension.**
-Let `Φ` be a tube around `f : B → X` from a closed connected oriented `n`-manifold into a closed
-oriented `2n`-manifold, on a bundle with a Thom class `u` with coefficients `ULift ℤ`, such as the
-Thom class of an orientation (`TauCeti.VectorBundleOrientation.thomClass`). For a map `g : N → X`
-from a closed oriented `n`-manifold, the intersection number `f_*[B]_ℤ · g_*[N]_ℤ` is, up to sign,
-the evaluation of the tubular extension of `u` on `g_*[N]`. -/
+/-- *The intersection number with the core of a tube is the evaluation of its tubular extension.*
+Let {lean}`Φ` be a tube around $`f : B \to X` from a closed connected oriented {lean}`n`-manifold
+into a closed oriented $`2n`-manifold, on a bundle with a Thom class {lean}`u` with coefficients
+{lean}`ULift ℤ`, such as the Thom class of an orientation
+({name}`TauCeti.VectorBundleOrientation.thomClass`). For a map $`g : N \to X` from a closed oriented
+{lean}`n`-manifold, the intersection number $`f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}` is, up
+to sign, the evaluation of the tubular extension of {lean}`u` on $`g_*[N]`. -/
 theorem abs_intersectionPairing_map_intFundamentalClass_eq_abs_evalFundamentalClass
     {u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) n}
@@ -406,16 +435,18 @@ theorem abs_intersectionPairing_map_intFundamentalClass_eq_abs_evalFundamentalCl
     simp [abs_mul]
 
 
-/-- **The intersection number with the core of a tube is a sum of local intersection numbers.**
-Let `Φ` be a tube around `f : B → X` from a closed connected oriented `n`-manifold into a closed
-oriented `2n`-manifold, on a bundle with a Thom class `u` with coefficients `ULift ℤ`. If a map
-`g : N → X` from a closed oriented `n`-manifold meets the core `f(B)` in finitely many points, then
-the intersection number `f_*[B]_ℤ · g_*[N]_ℤ` is, up to sign, the sum over `z ∈ g⁻¹(f(B))` of the
-local evaluations at `z` of the class of `(X, X ∖ f(B))` corresponding to `u`
-(`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`). These local evaluations of `u`
-are the local intersection numbers of `g` with `f` only up to one sign that does not depend on `z`
-but is fixed by `u`: whether the shriek map of the tube for the integral image of `u` sends `[X]_ℤ`
-to `[B]_ℤ` or to `-[B]_ℤ` (`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`). -/
+/-- *The intersection number with the core of a tube is a sum of local intersection numbers.* Let
+{lean}`Φ` be a tube around $`f : B \to X` from a closed connected oriented {lean}`n`-manifold into a
+closed oriented $`2n`-manifold, on a bundle with a Thom class {lean}`u` with coefficients
+{lean}`ULift ℤ`. If a map $`g : N \to X` from a closed oriented {lean}`n`-manifold meets the core
+$`f(B)` in finitely many points, then the intersection number
+$`f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}` is, up to sign, the sum over $`z \in g^{-1}(f(B))`
+of the local evaluations at $`z` of the class of $`(X, X \setminus f(B))` corresponding to {lean}`u`
+({name}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`). These local evaluations of
+{lean}`u` are the local intersection numbers of {lean}`g` with {lean}`f` only up to one sign that
+does not depend on $`z` but is fixed by {lean}`u`: whether the shriek map of the tube for the
+integral image of {lean}`u` sends $`[X]_{\mathbb{Z}}` to $`[B]_{\mathbb{Z}}` or to
+$`-[B]_{\mathbb{Z}}` ({name}`TauCeti.tubeShriek_intFundamentalClass_eq_or_eq_neg`). -/
 theorem abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval
     (hZ : (g ⁻¹' range f).Finite)
     {u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -434,14 +465,15 @@ theorem abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval
   -- `AddEquiv.ulift` is `ULift.down`, as an additive equivalence.
   exact congrArg abs (map_sum (AddEquiv.ulift (α := ℤ)) _ hZ.toFinset)
 
-/-- **Positive local evaluations bound the intersection number with the core.** In the setting of
-`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`, if the local
-evaluation of `u` along `g` at every point of the finite set `g⁻¹(f(B))` is positive, then
-`g⁻¹(f(B))` has at most `|f_*[B]_ℤ · g_*[N]_ℤ|` points. The local evaluations of `u` are the local
-intersection numbers of `g` with `f` only up to one global sign fixed by `u`, so positivity of the
-local intersection numbers is the hypothesis `hpos` for the Thom class compatible with the
-orientations, the one of `u` and `-u` whose integral image has shriek map sending `[X]_ℤ` to
-`[B]_ℤ` (`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`). -/
+/-- *Positive local evaluations bound the intersection number with the core.* In the setting of
+{name}`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`, if the local
+evaluation of {lean}`u` along {lean}`g` at every point of the finite set $`g^{-1}(f(B))` is
+positive, then $`g^{-1}(f(B))` has at most $`|f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}|`
+points. The local evaluations of {lean}`u` are the local intersection numbers of {lean}`g` with
+{lean}`f` only up to one global sign fixed by {lean}`u`, so positivity of the local intersection
+numbers is the hypothesis {lean}`hpos` for the Thom class compatible with the orientations, the one
+of {lean}`u` and $`-u` whose integral image has shriek map sending $`[X]_{\mathbb{Z}}` to
+$`[B]_{\mathbb{Z}}` ({name}`TauCeti.exists_isThomClass_tubeShriek_intFundamentalClass_eq`). -/
 theorem card_le_abs_intersectionPairing_map_intFundamentalClass (hZ : (g ⁻¹' range f).Finite)
     {u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) n}
@@ -459,12 +491,14 @@ theorem card_le_abs_intersectionPairing_map_intFundamentalClass (hZ : (g ⁻¹' 
   exact (oN.card_le_evalFundamentalClass_tubeExtension hΦ hΦf hf g hN hZ u hpos).trans
     (le_abs_self _)
 
-/-- **Zero intersection number with positive local evaluations forces disjointness.** In the
-setting of `TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`, if `g`
-meets the core `f(B)` in finitely many points, at each of which the local evaluation of `u` along
-`g` is positive, and the intersection number `f_*[B]_ℤ · g_*[N]_ℤ` vanishes, then `g` misses
-`f(B)`. As explained at `TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`, the
-local evaluations of `u` are the local intersection numbers up to one global sign fixed by `u`. -/
+/-- *Zero intersection number with positive local evaluations forces disjointness.* In the setting
+of {name}`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`, if
+{lean}`g` meets the core $`f(B)` in finitely many points, at each of which the local evaluation of
+{lean}`u` along {lean}`g` is positive, and the intersection number
+$`f_*[B]_{\mathbb{Z}} \cdot g_*[N]_{\mathbb{Z}}` vanishes, then {lean}`g` misses $`f(B)`. As
+explained at {name}`TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`, the local
+evaluations of {lean}`u` are the local intersection numbers up to one global sign fixed by
+{lean}`u`. -/
 theorem disjoint_range_of_intersectionPairing_map_intFundamentalClass_eq_zero
     (hZ : (g ⁻¹' range f).Finite)
     {u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -491,14 +525,15 @@ variable (oB : HomologicalOrientation B EB 2) (hp : finrank ℝ EB = 2)
   (oN : HomologicalOrientation N G 2) (hN : finrank ℝ G = 2) (hF : finrank ℝ F = 2)
   (h : 2 + 2 = m)
 
-/-- **Positive local evaluations bound the intersection number of surfaces.** Let `Φ` be a tube
-around `f : B → X` from a closed connected oriented surface into a closed oriented four-manifold,
-on a plane bundle with a Thom class `u` with coefficients `ULift ℤ`, and let `x ∈ H₂(X; ℤ)` be the
-class `f_*[B]`. If a map `g : N → X` from a closed oriented surface meets the core `f(B)` in
-finitely many points, at each of which the local evaluation of `u` along `g` is positive, then it
-meets `f(B)` in at most `|x · g_*[N]|` points, for the intersection form of `X`. These local
-evaluations are the local intersection numbers of `g` with `f` only up to one global sign fixed by
-`u` (see `TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`). -/
+/-- *Positive local evaluations bound the intersection number of surfaces.* Let {lean}`Φ` be a tube
+around $`f : B \to X` from a closed connected oriented surface into a closed oriented four-manifold,
+on a plane bundle with a Thom class {lean}`u` with coefficients {lean}`ULift ℤ`, and let
+$`x \in H_2(X; \mathbb{Z})` be the class $`f_*[B]`. If a map $`g : N \to X` from a closed oriented
+surface meets the core $`f(B)` in finitely many points, at each of which the local evaluation of
+{lean}`u` along {lean}`g` is positive, then it meets $`f(B)` in at most $`|x \cdot g_*[N]|` points,
+for the intersection form of {lean}`X`. These local evaluations are the local intersection numbers
+of {lean}`g` with {lean}`f` only up to one global sign fixed by {lean}`u` (see
+{name}`TauCeti.card_le_abs_intersectionPairing_map_intFundamentalClass`). -/
 theorem card_le_abs_intersectionForm_mapFundamentalClass {x : secondHomology X}
     (hx : (uliftIntHomologyIso (TopCat.of X) 2).hom.hom x =
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (𝟙_ (ModuleCat.{0} ℤ))).map
@@ -515,9 +550,10 @@ theorem card_le_abs_intersectionForm_mapFundamentalClass {x : secondHomology X}
   exact card_le_abs_intersectionPairing_map_intFundamentalClass oX hm hΦ hΦf hf g oB hp oN hN hF h
     hZ hu hpos
 
-/-- **Surfaces with zero intersection number and positive local evaluations are disjoint.** In the
-setting of `TauCeti.card_le_abs_intersectionForm_mapFundamentalClass`, if
-`x · g_*[N] = 0` in the intersection form of `X`, then `g` misses the core `f(B)`. -/
+/-- *Surfaces with zero intersection number and positive local evaluations are disjoint.* In the
+setting of {name}`TauCeti.card_le_abs_intersectionForm_mapFundamentalClass`, if
+$`x \cdot g_*[N] = 0` in the intersection form of {lean}`X`, then {lean}`g` misses the core $`f(B)`.
+-/
 theorem disjoint_range_of_intersectionForm_mapFundamentalClass_eq_zero {x : secondHomology X}
     (hx : (uliftIntHomologyIso (TopCat.of X) 2).hom.hom x =
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (𝟙_ (ModuleCat.{0} ℤ))).map

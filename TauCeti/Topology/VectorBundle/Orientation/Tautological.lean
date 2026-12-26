@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Topology.VectorBundle.Orientation.Cover
 
+set_option doc.verso true
+
 /-!
 # The tautological orientation over an orientation cover
 
 Pulling a real vector bundle back to its orientation cover gives a canonically oriented
-bundle: over `(b, o)`, use the orientation `o`. Its local constancy is precisely the open-sheet
+bundle: over $`(b, o)`, use the orientation $`o`. Its local constancy is precisely the open-sheet
 condition in the topology of the orientation cover. No orientation of the original bundle is
 required. This supplies, in particular, the orientation of the tautological bundle on finite
 oriented Grassmannians.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §9.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §9.
 -/
 
 public section

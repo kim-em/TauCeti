@@ -15,6 +15,8 @@ import TauCeti.Topology.VectorBundle.Riemannian.Existence
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
 
+set_option doc.verso true
+
 /-!
 # Extending continuous Riemannian metrics from a closed set
 

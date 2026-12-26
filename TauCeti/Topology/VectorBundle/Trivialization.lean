@@ -18,133 +18,144 @@ import Mathlib.Topology.VectorBundle.FiniteDimensional
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Topology.FiberBundle.Trivialization
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivializations over the whole base
 
-A trivialization `e` of a fibre bundle `E` whose base set is the whole base is a homeomorphism
-`E ≃ₜ B × F` (`Bundle.Trivialization.toHomeomorphOfBaseSetEqUniv`), which is `e` with inverse
-the partial inverse of `e` (`Bundle.Trivialization.coe_toHomeomorphOfBaseSetEqUniv`,
-`Bundle.Trivialization.coe_toHomeomorphOfBaseSetEqUniv_symm`).
-Read through `Bundle.Trivial.homeomorphProd`, it is a homeomorphism of total spaces
-`E ≃ₜ TotalSpace F (Bundle.Trivial B F)` onto the trivial bundle
-(`Bundle.Trivialization.homeomorphTrivial`). It covers the identity of the base, sends `v` to the
-fibre coordinate of `e v`, and its inverse is the partial inverse of `e`
-(`Bundle.Trivialization.homeomorphTrivial_apply`,
-`Bundle.Trivialization.homeomorphTrivial_symm_apply`). For a linear trivialization of a
-vector bundle over a nontrivially normed field `𝕜`, on the fibre over `b` it is the continuous
-linear equivalence `e.continuousLinearEquivAt 𝕜 b`, with inverse its symmetric
-(`Bundle.Trivialization.homeomorphTrivial_apply_eq_continuousLinearEquivAt`,
-`Bundle.Trivialization.homeomorphTrivial_symm_apply_eq_continuousLinearEquivAt`).
+A trivialization $`e` of a fibre bundle $`E` whose base set is the whole base is a homeomorphism
+$`E \simeq_t B \times F` ({forward}`Bundle.Trivialization.toHomeomorphOfBaseSetEqUniv`), which is
+$`e` with inverse the partial inverse of $`e`
+({forward}`Bundle.Trivialization.coe_toHomeomorphOfBaseSetEqUniv`,
+{forward}`Bundle.Trivialization.coe_toHomeomorphOfBaseSetEqUniv_symm`). Read through
+{name}`Bundle.Trivial.homeomorphProd`, it is a homeomorphism of total spaces
+$`E \simeq_t \operatorname{TotalSpace}(F, \operatorname{Trivial}(B, F))` onto the trivial bundle
+({forward}`Bundle.Trivialization.homeomorphTrivial`). It covers the identity of the base, sends $`v`
+to the fibre coordinate of $`e(v)`, and its inverse is the partial inverse of $`e`
+({forward}`Bundle.Trivialization.homeomorphTrivial_apply`,
+{forward}`Bundle.Trivialization.homeomorphTrivial_symm_apply`). For a linear trivialization of a
+vector bundle over a nontrivially normed field $`\mathbb{k}`, on the fibre over $`b` it is the
+continuous linear equivalence {name}`Bundle.Trivialization.continuousLinearEquivAt` of $`e` over 𝕜
+at $`b`, with inverse its symmetric
+({forward}`Bundle.Trivialization.homeomorphTrivial_apply_eq_continuousLinearEquivAt`,
+{forward}`Bundle.Trivialization.homeomorphTrivial_symm_apply_eq_continuousLinearEquivAt`).
 
-For scalar coordinates `q : F ≃L[𝕜] 𝕜` of a rank-one model,
-`Bundle.Trivialization.scalarCoordChange` computes the actual scalar transition. Its
-application, nonvanishing, identity and cocycle laws follow from the native linear changes.
-For a bundle modelled on a division semiring `𝕜` equipped with a topology,
-`Bundle.Trivialization.coordRatio` reads the ratio of two vectors in a fibre through a linear
-trivialization. For `v ≠ 0` over the base set, it gives the unique scalar `c` with `w = c • v`
-(`Bundle.Trivialization.eq_coordRatio_smul`, `Bundle.Trivialization.coordRatio_eq_of_eq_smul`).
-So over the base sets of two trivializations the ratio is the same in both
-(`Bundle.Trivialization.coordRatio_eq_coordRatio`).
+For scalar coordinates $`q`, a continuous $`\mathbb{k}`-linear equivalence from $`F` to
+$`\mathbb{k}`, of a rank-one model, {forward}`Bundle.Trivialization.scalarCoordChange` computes the
+actual scalar transition. Its application, nonvanishing, identity and cocycle laws follow from the
+native linear changes. For a bundle modelled on a division semiring $`\mathbb{k}` equipped with a
+topology, {forward}`Bundle.Trivialization.coordRatio` reads the ratio of two vectors in a fibre
+through a linear trivialization. For $`v \ne 0` over the base set, it gives the unique scalar $`c`
+with $`w = c \cdot v` ({forward}`Bundle.Trivialization.eq_coordRatio_smul`,
+{forward}`Bundle.Trivialization.coordRatio_eq_of_eq_smul`). So over the base sets of two
+trivializations the ratio is the same in both
+({forward}`Bundle.Trivialization.coordRatio_eq_coordRatio`).
 
 The fibre coordinate of a continuous section in any trivialization is continuous on its base set
-(`Bundle.Trivialization.continuousOn_snd_apply_mk`). A vector in the source of a trivialization is
-recovered from its image (`Bundle.Trivialization.mk_symm_apply_self`), it depends continuously on
-its coordinates over the base set (`Bundle.Trivialization.continuousAt_mk_symm`), and there a
-linear trivialization sends the zero coordinate to the zero vector
-(`Bundle.Trivialization.mk_symm_zero`).
+({forward}`Bundle.Trivialization.continuousOn_snd_apply_mk`). A vector in the source of a
+trivialization is recovered from its image ({forward}`Bundle.Trivialization.mk_symm_apply_self`), it
+depends continuously on its coordinates over the base set
+({forward}`Bundle.Trivialization.continuousAt_mk_symm`), and there a linear trivialization sends the
+zero coordinate to the zero vector ({forward}`Bundle.Trivialization.mk_symm_zero`).
 
-Any linear trivialization sends a vector over its base set to a nonzero vector
-exactly when the vector is nonzero (`Bundle.Trivialization.snd_apply_ne_zero_iff`,
-`Bundle.Trivialization.snd_apply_eq_zero_iff`), and likewise
-for its inverse over the base set (`Bundle.Trivialization.symm_apply_ne_zero_iff`); both commute
-with scalar multiplication over the base set (`Bundle.Trivialization.snd_apply_mk_smul`,
-`Bundle.Trivialization.symm_apply_smul`). Near a point whose image under a map continuous there
-lies in the base set, a linear pretrivialization, in particular a linear trivialization, carries a
-fibrewise operation on sections along that map to an operation on their coordinates, provided every
-linear equivalence from a fibre to the model fibre carries the first operation to the second; the
-sum and the difference are examples
-(`Bundle.Pretrivialization.snd_apply_mk_op_eventuallyEq_and_eq`). Over the base set, the
-fibrewise linear inverse `e.symmₗ R b` of a linear trivialization is the inverse of the fibrewise
-linear equivalence (`Bundle.Trivialization.coe_linearEquivAt_symm`), hence injective
-(`Bundle.Trivialization.symmₗ_injective`). For two linear
-trivializations whose base sets contain `b`, the fibre equivalence `E_b ≃ F` of the second is that
-of the first followed by the coordinate change from the first to the second
-(`Bundle.Trivialization.continuousLinearEquivAt_trans_coordChangeL`). Over the base set, the
-continuous fibre equivalence forgets to the linear one
-(`Bundle.Trivialization.continuousLinearEquivAt_toLinearEquiv`). Linear coordinate changes
+Any linear trivialization sends a vector over its base set to a nonzero vector exactly when the
+vector is nonzero ({forward}`Bundle.Trivialization.snd_apply_ne_zero_iff`,
+{forward}`Bundle.Trivialization.snd_apply_eq_zero_iff`), and likewise for its inverse over the base
+set ({forward}`Bundle.Trivialization.symm_apply_ne_zero_iff`); both commute with scalar
+multiplication over the base set ({forward}`Bundle.Trivialization.snd_apply_mk_smul`,
+{forward}`Bundle.Trivialization.symm_apply_smul`). Near a point whose image under a map continuous
+there lies in the base set, a linear pretrivialization, in particular a linear trivialization,
+carries a fibrewise operation on sections along that map to an operation on their coordinates,
+provided every linear equivalence from a fibre to the model fibre carries the first operation to the
+second; the sum and the difference are examples
+({forward}`Bundle.Pretrivialization.snd_apply_mk_op_eventuallyEq_and_eq`). Over the base set, the
+fibrewise linear inverse {name}`Bundle.Trivialization.symmₗ` of a linear trivialization is the
+inverse of the fibrewise linear equivalence
+({forward}`Bundle.Trivialization.coe_linearEquivAt_symm`), hence injective
+({forward}`Bundle.Trivialization.symmₗ_injective`). For two linear trivializations whose base sets
+contain $`b`, the fibre equivalence $`E_b \simeq F` of the second is that of the first followed by
+the coordinate change from the first to the second
+({forward}`Bundle.Trivialization.continuousLinearEquivAt_trans_coordChangeL`). Over the base set,
+the continuous fibre equivalence forgets to the linear one
+({forward}`Bundle.Trivialization.continuousLinearEquivAt_toLinearEquiv`). Linear coordinate changes
 satisfy the identity and cocycle laws over the relevant base sets
-(`Bundle.Trivialization.coordChangeL_same_apply`,
-`Bundle.Trivialization.coordChangeL_coordChangeL_apply`), equal the identity outside the overlap
-(`Bundle.Trivialization.coordChangeL_of_notMem`), and send the coordinate of a point in
-the first trivialization to its coordinate in the second
-(`Bundle.Trivialization.coordChangeL_apply_snd`); in finite dimension over a complete nontrivially
-normed field, the coordinate change between any two linear trivializations is continuous on the
-overlap as a map into `F →L[𝕜] F` (`Bundle.Trivialization.continuousOn_coordChangeL`); the
-fibrewise inverse of the second, after the
-coordinate change from the first, is the fibrewise inverse of the first
-(`Bundle.Trivialization.symmL_coordChangeL`). Convergence in the total space of a vector bundle
-is convergence of base points and of fibre coordinates in any linear trivialization over the limit
-point (`Bundle.Trivialization.tendsto_mk_nhds_mk_iff`). Over the base set, pulling continuous
-linear maps on the model fibre back to a fibre through a linear trivialization is injective
-(`Bundle.Trivialization.injective_comp_continuousLinearMapAt`), and a linear map between the
-fibres of two vector bundles is determined by its readings in linear trivializations of both
-(`Bundle.Trivialization.linearMap_ext`); endomorphisms of a fibre that commute still commute
-when read in such a trivialization
-(`Bundle.Trivialization.continuousLinearMapAt_symm_comm_of_commute`). Between Banach model fibres,
-a continuous linear map reading a bijective linear map of fibres in such frames is invertible, and
-its inverse reads the inverse of the fibre map
-(`Bundle.Trivialization.isInvertible_of_bijective_conj`,
-`Bundle.Trivialization.inverse_apply_of_bijective_conj`); conversely, a fibre map read by an
-invertible map is bijective (`Bundle.Trivialization.bijective_of_isInvertible_conj`).
+({forward}`Bundle.Trivialization.coordChangeL_same_apply`,
+{forward}`Bundle.Trivialization.coordChangeL_coordChangeL_apply`), equal the identity outside the
+overlap ({forward}`Bundle.Trivialization.coordChangeL_of_notMem`), and send the coordinate of a
+point in the first trivialization to its coordinate in the second
+({forward}`Bundle.Trivialization.coordChangeL_apply_snd`); in finite dimension over a complete
+nontrivially normed field, the coordinate change between any two linear trivializations is
+continuous on the overlap as a map into the continuous $`\mathbb{k}`-linear endomorphisms of $`F`
+({forward}`Bundle.Trivialization.continuousOn_coordChangeL`); the fibrewise inverse of the second,
+after the coordinate change from the first, is the fibrewise inverse of the first
+({forward}`Bundle.Trivialization.symmL_coordChangeL`). Convergence in the total space of a vector
+bundle is convergence of base points and of fibre coordinates in any linear trivialization over the
+limit point ({forward}`Bundle.Trivialization.tendsto_mk_nhds_mk_iff`). Over the base set, pulling
+continuous linear maps on the model fibre back to a fibre through a linear trivialization is
+injective ({forward}`Bundle.Trivialization.injective_comp_continuousLinearMapAt`), and a linear map
+between the fibres of two vector bundles is determined by its readings in linear trivializations of
+both ({forward}`Bundle.Trivialization.linearMap_ext`); endomorphisms of a fibre that commute still
+commute when read in such a trivialization
+({forward}`Bundle.Trivialization.continuousLinearMapAt_symm_comm_of_commute`). Between Banach model
+fibres, a continuous linear map reading a bijective linear map of fibres in such frames is
+invertible, and its inverse reads the inverse of the fibre map
+({forward}`Bundle.Trivialization.isInvertible_of_bijective_conj`,
+{forward}`Bundle.Trivialization.inverse_apply_of_bijective_conj`); conversely, a fibre map read by
+an invertible map is bijective ({forward}`Bundle.Trivialization.bijective_of_isInvertible_conj`).
 
 Transport through a preferred fibre equivalence also shows that a family spanning a fibre with
-nontrivial model has a nonzero member (`VectorBundle.exists_ne_zero_of_span_range_eq_top`).
+nontrivial model has a nonzero member ({forward}`VectorBundle.exists_ne_zero_of_span_range_eq_top`).
 The family and fibre may be infinite, with no continuity or manifold assumption on the family.
 
 Membership in both chart base sets gives membership in their product base set
-(`Bundle.Trivialization.mem_prod_baseSet`), also for pulled-back charts
-(`Bundle.Trivialization.mem_prod_pullback_baseSet`). For linear product charts the fibre
+({forward}`Bundle.Trivialization.mem_prod_baseSet`), also for pulled-back charts
+({forward}`Bundle.Trivialization.mem_prod_pullback_baseSet`). For linear product charts the fibre
 linear equivalence is the product of the two chart equivalences
-(`Bundle.Trivialization.linearEquivAt_prod`).
+({forward}`Bundle.Trivialization.linearEquivAt_prod`).
 
 We also record the product trivialization's fibrewise inverse
-(`Bundle.Trivialization.prod_symm_apply'`), the preferred trivialization of a direct-sum fibre
-bundle (`FiberBundle.trivializationAt_prod`), and scalar restriction of linear trivializations
-and coordinate changes (`Bundle.Trivialization.isLinear_restrictScalars`,
-`Bundle.Trivialization.restrictScalars_coordChangeL`). A trivialization that is linear over two
-fields has the same continuous linear map at every point over either field
-(`Bundle.Trivialization.coe_continuousLinearMapAt_eq_coe_continuousLinearMapAt`); when the two
-scalar actions are compatible, the one over `𝕜'` is the scalar restriction of the one over `𝕜`,
-including its zero extension off the base set
-(`Bundle.Trivialization.restrictScalars_continuousLinearMapAt`); over the base set its
-continuous `𝕜`-linear inverse commutes with the scalars of `𝕜'`
-(`Bundle.Trivialization.symmL_apply_smul`). Subspaces of the fibres of a
-vector bundle with finite-dimensional model fibre are closed (`VectorBundle.isClosed_submodule`).
+({forward}`Bundle.Trivialization.prod_symm_apply'`), the preferred trivialization of a direct-sum
+fibre bundle ({forward}`FiberBundle.trivializationAt_prod`), and scalar restriction of linear
+trivializations and coordinate changes ({forward}`Bundle.Trivialization.isLinear_restrictScalars`,
+{forward}`Bundle.Trivialization.restrictScalars_coordChangeL`). A trivialization that is linear over
+two fields has the same continuous linear map at every point over either field
+({forward}`Bundle.Trivialization.coe_continuousLinearMapAt_eq_coe_continuousLinearMapAt`); when the
+two scalar actions are compatible, the one over $`\mathbb{k}'` is the scalar restriction of the one
+over $`\mathbb{k}`, including its zero extension off the base set
+({forward}`Bundle.Trivialization.restrictScalars_continuousLinearMapAt`); over the base set its
+continuous $`\mathbb{k}`-linear inverse commutes with the scalars of $`\mathbb{k}'`
+({forward}`Bundle.Trivialization.symmL_apply_smul`). Subspaces of the fibres of a vector bundle with
+finite-dimensional model fibre are closed ({forward}`VectorBundle.isClosed_submodule`).
 
 Reconstruction at equal base points agrees with the equality cast between fibres
-(`Bundle.Trivialization.symmL_continuousLinearMapAt_eq_cast`), and over the base set a fibre
-vector is the combination of the frame vectors `e⁻¹ bⱼ` with the coordinates of its reading in a
-basis `(bⱼ)` of the model fibre (`Bundle.Trivialization.sum_repr_smul_symmL`). Likewise a linear
-map between the fibres of two vector bundles is reassembled from its matrix entries in two
-trivializations (`Bundle.Trivialization.sum_sum_coord_smul_symm`). In finite dimension, the reading
-`e'_b ∘ L ∘ e_b⁻¹` of such a linear map `L` in two linear trivializations is a continuous linear
-map of model fibres, linear in `L` (`Bundle.Trivialization.frameReading`), and changing the
-trivializations conjugates it by the coordinate changes
-(`Bundle.Trivialization.frameReading_apply_eq_coordChangeL`).
+({forward}`Bundle.Trivialization.symmL_continuousLinearMapAt_eq_cast`), and over the base set a
+fibre vector is the combination of the frame vectors $`e^{-1} b_j` with the coordinates of its
+reading in a basis $`(b_j)` of the model fibre
+({forward}`Bundle.Trivialization.sum_repr_smul_symmL`). Likewise a linear map between the fibres of
+two vector bundles is reassembled from its matrix entries in two trivializations
+({forward}`Bundle.Trivialization.sum_sum_coord_smul_symm`). In finite dimension, the reading
+$`e'_b \circ L \circ e_b^{-1}` of such a linear map $`L` in two linear trivializations is a
+continuous linear map of model fibres, linear in $`L`
+({forward}`Bundle.Trivialization.frameReading`), and changing the trivializations conjugates it by
+the coordinate changes ({forward}`Bundle.Trivialization.frameReading_apply_eq_coordChangeL`).
 
-A vector bundle whose model fibre `F` has dimension one (`hF : finrank 𝕜 F = 1`) is a line bundle.
-In a fibre `E b` a nonzero vector `v` is a basis, and `TauCeti.VectorBundle.lineCoord hF hv :
-E b ≃L[𝕜] 𝕜` is the coordinate along it, so that `w = lineCoord hF hv w • v`. Along a continuous
-section `s` that vanishes nowhere these coordinates form a continuous function on the total space
-(`TauCeti.VectorBundle.continuous_lineCoord`). For the model fibre `𝕜` they give a linear
-trivialization over the whole base (`TauCeti.VectorBundle.sectionTrivialization`), with inverse
-`(b, c) ↦ c • s b`. Conversely, a linear trivialization `e` over the whole base of a bundle with
-nontrivial model fibre gives the nowhere-vanishing continuous section `b ↦ e.symm b v₀` for any
-nonzero `v₀` (`Bundle.Trivialization.exists_continuous_forall_ne_zero_of_baseSet_eq_univ`).
-So a vector bundle with model fibre `𝕜` has a linear trivialization over the whole base exactly
-when it has a continuous section that vanishes nowhere
-(`TauCeti.VectorBundle.exists_trivialization_baseSet_eq_univ_iff_exists_continuous_forall_ne_zero`).
+A vector bundle whose model fibre $`F` has dimension one (hypothesis hF:
+$`\operatorname{finrank}(\mathbb{k}, F) = 1`) is a line bundle. In a fibre $`E(b)` a nonzero vector
+$`v` is a basis, and $`\operatorname{lineCoord}(hF, hv)`, a continuous $`\mathbb{k}`-linear
+equivalence from $`E(b)` to $`\mathbb{k}`, is the coordinate along it, so that
+$`w = \operatorname{lineCoord}(hF, hv, w) \cdot v`. Along a continuous section $`s` that vanishes
+nowhere these coordinates form a continuous function on the total space
+({forward}`TauCeti.VectorBundle.continuous_lineCoord`). For the model fibre $`\mathbb{k}` they give
+a linear trivialization over the whole base ({forward}`TauCeti.VectorBundle.sectionTrivialization`),
+with inverse $`(b, c) \mapsto c \cdot s b`. Conversely, a linear trivialization $`e` over the whole
+base of a bundle with nontrivial model fibre gives the nowhere-vanishing continuous section
+$`b \mapsto e^{-1}_b(v_0)` for any nonzero $`v_0`
+({forward}`Bundle.Trivialization.exists_continuous_forall_ne_zero_of_baseSet_eq_univ`). So a vector
+bundle with model fibre $`\mathbb{k}` has a linear trivialization over the whole base exactly when
+it has a continuous section that vanishes nowhere
+({forward}`TauCeti.VectorBundle.exists_trivialization_baseSet_eq_univ_iff_exists_continuous_forall_ne_zero`).
 -/
 
 public section
@@ -160,14 +171,15 @@ variable {B : Type*} [TopologicalSpace B] (R : Type*) [Semiring R] {F : Type*} [
   [AddCommMonoid F] [Module R F] {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module R (E b)]
   (e : Pretrivialization F (π F E)) [e.IsLinear R]
 
-/-- Let `e` be a pretrivialization that is linear on the fibres, such as a linear trivialization
-read through `Bundle.Trivialization.toPretrivialization`, and `b` a map continuous at `x₀` within
-`u`, with `b x₀` in the base set of `e`. For a fibrewise operation `op` that every linear
-equivalence `E y ≃ₗ[R] F` carries to `opF`, the `e`-coordinate of `op (s x) (t x)` is `opF` of the
-`e`-coordinates of `s x` and `t x`, both for `x` near `x₀` within `u` and at `x₀` itself. Only
-linear equivalences are needed because over the base set `e` is the linear equivalence
-`e.linearEquivAt R`. No topology on the total space is needed. This is the coordinate step in the
-regularity of fibrewise sums and differences of sections along a map. -/
+/-- Let {lean}`e` be a pretrivialization that is linear on the fibres, such as a linear
+trivialization read through {name}`Bundle.Trivialization.toPretrivialization`, and {lean}`b` a map
+continuous at {lean}`x₀` within {lean}`u`, with {lean}`b x₀` in the base set of {lean}`e`. For a
+fibrewise operation {lean}`op` that every linear equivalence $`E(y) \simeq_{R} F` carries to
+{lean}`opF`, the {lean}`e`-coordinate of $`\operatorname{op}(s(x), t(x))` is {lean}`opF` of the
+{lean}`e`-coordinates of $`s(x)` and $`t(x)`, both for $`x` near {lean}`x₀` within {lean}`u` and at
+{lean}`x₀` itself. Only linear equivalences are needed because over the base set {lean}`e` is the
+linear equivalence {lean}`e.linearEquivAt R`. No topology on the total space is needed. This is the
+coordinate step in the regularity of fibrewise sums and differences of sections along a map. -/
 theorem snd_apply_mk_op_eventuallyEq_and_eq {X : Type*} [TopologicalSpace X] {b : X → B}
     {s t : ∀ x, E (b x)} {u : Set X} {x₀ : X} {op : ∀ y, E y → E y → E y} {opF : F → F → F}
     (hop : ∀ y (g : E y ≃ₗ[R] F) v w, g (op y v w) = opF (g v) (g w))
@@ -189,8 +201,8 @@ namespace Bundle.Trivialization
 variable {B : Type*} [TopologicalSpace B] {F : Type*} [TopologicalSpace F] {E : B → Type*}
   [TopologicalSpace (TotalSpace F E)] (e : Trivialization F (π F E))
 
-/-- A trivialization over the whole base is a homeomorphism `E ≃ₜ B × F` of the total space onto
-the product. -/
+/-- A trivialization over the whole base is a homeomorphism $`E \simeq_t B \times F` of the total
+space onto the product. -/
 def toHomeomorphOfBaseSetEqUniv (he : e.baseSet = Set.univ) : TotalSpace F E ≃ₜ B × F :=
   e.toHomeomorphOfSourceEqUnivTargetEqUniv (by simp [e.source_eq, he])
     (by simp [e.target_eq, he])
@@ -210,7 +222,7 @@ theorem coe_toHomeomorphOfBaseSetEqUniv_symm (he : e.baseSet = Set.univ) :
   rw [toHomeomorphOfBaseSetEqUniv,
     OpenPartialHomeomorph.toHomeomorphOfSourceEqUnivTargetEqUniv_symm_apply]
 
-/-- The homeomorphism `E ≃ₜ B × F` of a trivialization over the whole base, read as a
+/-- The homeomorphism $`E \simeq_t B \times F` of a trivialization over the whole base, read as a
 homeomorphism onto the total space of the trivial bundle. -/
 def homeomorphTrivial (he : e.baseSet = Set.univ) :
     TotalSpace F E ≃ₜ TotalSpace F (Bundle.Trivial B F) :=
@@ -242,7 +254,7 @@ theorem mk_symm_apply_self [∀ b, Zero (E b)] {v : TotalSpace F E} (hv : v ∈ 
     (⟨(e v).1, e.symm (e v).1 (e v).2⟩ : TotalSpace F E) = v := by
   rw [e.coe_fst hv, e.symm_apply_apply_mk (e.mem_source.1 hv)]
 
-/-- The vector of coordinates `(x, w)` in a trivialization depends continuously on `(x, w)` near
+/-- The vector of coordinates $`(x, w)` in a trivialization depends continuously on $`(x, w)` near
 every point over the base set. -/
 theorem continuousAt_mk_symm [∀ b, Zero (E b)] {b : B} (hb : b ∈ e.baseSet) (w : F) :
     ContinuousAt (fun z : B × F ↦ (⟨z.1, e.symm z.1 z.2⟩ : TotalSpace F E)) (b, w) :=
@@ -277,7 +289,7 @@ theorem symm_apply_ne_zero_iff {b : B} (hb : b ∈ e.baseSet) {w : F} :
 
 include R in
 /-- A linear trivialization over the whole base gives a continuous section that vanishes nowhere,
-as soon as the model fibre is nontrivial: `b ↦ e.symm b v₀` for a fixed nonzero `v₀`. -/
+as soon as the model fibre is nontrivial: $`b \mapsto e^{-1}_b(v_0)` for a fixed nonzero $`v_0`. -/
 theorem exists_continuous_forall_ne_zero_of_baseSet_eq_univ [Nontrivial F]
     (he : e.baseSet = Set.univ) :
     ∃ s : ∀ b, E b, (Continuous fun b ↦ TotalSpace.mk' F b (s b)) ∧ ∀ b, s b ≠ 0 := by
@@ -340,7 +352,7 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {F : Type*} [NormedAddCom
 
 /-- In finite dimension over a complete nontrivially normed field, the coordinate change between
 any two linear trivializations is continuous on the overlap of their base sets as a map into
-`F →L[𝕜] F`. -/
+{lean}`F →L[𝕜] F`. -/
 theorem continuousOn_coordChangeL [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     (e e' : Trivialization F (π F E)) [e.IsLinear 𝕜] [e'.IsLinear 𝕜] :
     ContinuousOn (fun x ↦ (e.coordChangeL 𝕜 e' x : F →L[𝕜] F)) (e.baseSet ∩ e'.baseSet) :=
@@ -368,9 +380,9 @@ theorem continuousLinearEquivAt_toLinearEquiv {b : B} (hb : b ∈ e.baseSet) :
     (e.linearEquivAt_apply b hb v).symm
 
 variable {𝕜} in
-/-- **A vector in a frame.** Over the base set of a linear trivialization `e`, a vector `v` of the
-fibre is the combination of the frame vectors `e⁻¹ bⱼ`, for a basis `(bⱼ)` of the model fibre, with
-the coordinates of `e v` in that basis. -/
+/-- *A vector in a frame.* Over the base set of a linear trivialization {lean}`e`, a vector
+{lean}`v` of the fibre is the combination of the frame vectors $`e^{-1} b_j`, for a basis $`(b_j)`
+of the model fibre, with the coordinates of {lean}`e v` in that basis. -/
 theorem sum_repr_smul_symmL {ι : Type*} [Fintype ι] (b : Module.Basis ι 𝕜 F) {x : B}
     (hx : x ∈ e.baseSet) (v : E x) :
     ∑ j, b.repr (e.continuousLinearMapAt 𝕜 x v) j • e.symmL 𝕜 x (b j) = v := by
@@ -392,9 +404,10 @@ theorem homeomorphTrivial_symm_apply_eq_continuousLinearEquivAt (he : e.baseSet 
   rw [Homeomorph.symm_apply_eq, homeomorphTrivial_apply_eq_continuousLinearEquivAt 𝕜]
   exact congrArg (TotalSpace.mk' F w.proj) (ContinuousLinearEquiv.apply_symm_apply _ _).symm
 
-/-- **Convergence in a vector bundle, read in a linear trivialization.** Vectors `ξ i` over points
-`x i` converge in the total space to a vector `ξ₀` over a point `x₀` of the base set of `e`
-exactly when `x i → x₀` and the fibre coordinates `e (x i) (ξ i)` converge to those of `ξ₀`. -/
+/-- *Convergence in a vector bundle, read in a linear trivialization.* Vectors $`\xi i` over points
+$`x(i)` converge in the total space to a vector {lean}`ξ₀` over a point {lean}`x₀` of the base set
+of {lean}`e` exactly when $`x i \to x_0` and the fibre coordinates $`e(x(i), \xi(i))` converge to
+those of {lean}`ξ₀`. -/
 theorem tendsto_mk_nhds_mk_iff {ι : Type*} {l : Filter ι} {x : ι → B} {x₀ : B}
     {ξ : ∀ i, E (x i)} {ξ₀ : E x₀} (hx₀ : x₀ ∈ e.baseSet) :
     Filter.Tendsto (fun i ↦ TotalSpace.mk' F (x i) (ξ i)) l (𝓝 (TotalSpace.mk' F x₀ ξ₀)) ↔
@@ -408,8 +421,8 @@ theorem tendsto_mk_nhds_mk_iff {ι : Type*} {l : Filter ι} {x : ι → B} {x₀
   exact Filter.tendsto_congr' (hb.mono fun i hi ↦
     (e.continuousLinearMapAt_apply_of_mem (R := 𝕜) hi _).symm)
 
-/-- Over the base set of a linear trivialization `e`, pulling continuous linear maps on the model
-fibre back to the fibre over `b` through `e` is injective. -/
+/-- Over the base set of a linear trivialization {lean}`e`, pulling continuous linear maps on the
+model fibre back to the fibre over {lean}`b` through {lean}`e` is injective. -/
 theorem injective_comp_continuousLinearMapAt {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {b : B} (hb : b ∈ e.baseSet) :
     Function.Injective fun c : F →L[𝕜] G ↦ c ∘L e.continuousLinearMapAt 𝕜 b := by
@@ -417,9 +430,10 @@ theorem injective_comp_continuousLinearMapAt {G : Type*} [NormedAddCommGroup G] 
   ext v
   simpa [e.continuousLinearMapAt_symmL hb] using DFunLike.congr_fun h (e.symmL 𝕜 b v)
 
-/-- **Linear maps between fibres are determined in frames.** For linear trivializations `e` of `E`
-and `e'` of `E'` whose base sets contain `b`, two linear maps `E_b → E'_b` are equal when they
-agree on every vector `e⁻¹ v` after reading in `e'`. -/
+/-- *Linear maps between fibres are determined in frames.* For linear trivializations {lean}`e` of
+{lean}`E` and {lean}`e'` of {lean}`E'` whose base sets contain {lean}`b`, two linear maps
+$`E_b \to E'_b` are equal when they agree on every vector $`e^{-1} v` after reading in {lean}`e'`.
+-/
 theorem linearMap_ext {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] {E' : B → Type*}
     [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommMonoid (E' b)] [∀ b, Module 𝕜 (E' b)]
     [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E'] (e' : Trivialization F' (π F' E'))
@@ -433,9 +447,9 @@ theorem linearMap_ext {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
     ← e'.symmL_continuousLinearMapAt (R := 𝕜) hb' (A' _), h]
 
 variable {𝕜} in
-/-- **Commuting fibre endomorphisms, read in a frame.** If two endomorphisms `f` and `g` of the
-fibre `E x` commute, then so do their readings `e ∘ f ∘ e⁻¹` and `e ∘ g ∘ e⁻¹` in a linear
-trivialization `e` of `E` over `x`. -/
+/-- *Commuting fibre endomorphisms, read in a frame.* If two endomorphisms {lean}`f` and {lean}`g`
+of the fibre {lean}`E x` commute, then so do their readings $`e \circ f \circ e^{-1}` and
+$`e \circ g \circ e^{-1}` in a linear trivialization {lean}`e` of {lean}`E` over {lean}`x`. -/
 theorem continuousLinearMapAt_symm_comm_of_commute {x : B} {f g : E x →ₗ[𝕜] E x}
     (hfg : Commute f g) (hx : x ∈ e.baseSet) (v : F) :
     e.continuousLinearMapAt 𝕜 x (f (e.symm x (e.continuousLinearMapAt 𝕜 x (g (e.symm x v))))) =
@@ -446,9 +460,10 @@ theorem continuousLinearMapAt_symm_comm_of_commute {x : B} {f g : E x →ₗ[�
   rw [hst, hst, ← mul_apply_eq_comp, hfg.eq, mul_apply_eq_comp]
 
 variable {𝕜} in
-/-- **A linear map in frames.** Over the common base set of linear trivializations `e` of `E` and
-`e'` of `E'`, a linear map `L : E_x → E'_x` is reassembled from its matrix entries
-`b'ⱼ*(e'ₓ (L (e⁻¹ₓ bₖ)))` in bases `(bₖ)` of `F` and `(b'ⱼ)` of `F'`. -/
+/-- *A linear map in frames.* Over the common base set of linear trivializations {lean}`e` of
+{lean}`E` and {lean}`e'` of {lean}`E'`, a linear map $`L : E_x \to E'_x` is reassembled from its
+matrix entries $`b'_j\cdot(e'_x(L(e^{-1}_x(b_k))))` in bases $`(b_k)` of {lean}`F` and $`(b'_j)` of
+{lean}`F'`. -/
 theorem sum_sum_coord_smul_symm {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
     {E' : B → Type*} [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommMonoid (E' b)]
     [∀ b, Module 𝕜 (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E']
@@ -475,8 +490,8 @@ variable {𝕜} [CompleteSpace F] {F' : Type*} [NormedAddCommGroup F'] [NormedSp
   {S : E b →ₗ[𝕜] E' b} {A : F →L[𝕜] F'}
 
 omit [CompleteSpace F] [CompleteSpace F'] in
-/-- In frames over `b`, a map `A` reading a fibre map `S` is `S` conjugated by the fibre
-equivalences at `b`. -/
+/-- In frames over {lean}`b`, a map {lean}`A` reading a fibre map {lean}`S` is {lean}`S` conjugated
+by the fibre equivalences at {lean}`b`. -/
 private theorem coe_eq_comp_comp_of_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
     (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) :
     ⇑A = ⇑(e'.continuousLinearEquivAt 𝕜 b hb') ∘ S ∘
@@ -485,10 +500,10 @@ private theorem coe_eq_comp_comp_of_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.
   rw [hA, Function.comp_apply, Function.comp_apply, continuousLinearEquivAt_symm_apply,
     e'.coe_continuousLinearEquivAt_eq (R := 𝕜) hb']
 
-/-- **A map reading a bijection in frames is invertible.** For linear trivializations `e` of `E`
-and `e'` of `E'` whose base sets contain `b`, with Banach model fibres, a continuous linear map
-`A : F → F'` reading a bijective linear map `S : E_b → E'_b` in these frames,
-`A v = e'_b (S (e_b⁻¹ v))`, is invertible. -/
+/-- *A map reading a bijection in frames is invertible.* For linear trivializations {lean}`e` of
+{lean}`E` and {lean}`e'` of {lean}`E'` whose base sets contain {lean}`b`, with Banach model fibres,
+a continuous linear map $`A : F \to F'` reading a bijective linear map $`S : E_b \to E'_b` in these
+frames, $`A(v) = e'_b(S(e_b^{-1}(v)))`, is invertible. -/
 theorem isInvertible_of_bijective_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
     (hS : Function.Bijective S) (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) :
     A.IsInvertible := by
@@ -498,10 +513,11 @@ theorem isInvertible_of_bijective_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.ba
     (hS.comp (e.continuousLinearEquivAt 𝕜 b hb).symm.bijective)
 
 omit [CompleteSpace F] [CompleteSpace F'] in
-/-- **A fibre map read by an invertible map in frames is bijective.** For linear trivializations
-`e` of `E` and `e'` of `E'` whose base sets contain `b`, a linear map `S : E_b → E'_b` read in
-these frames by an invertible continuous linear map `A : F → F'`, `A v = e'_b (S (e_b⁻¹ v))`, is
-bijective: the converse of `Bundle.Trivialization.isInvertible_of_bijective_conj`. -/
+/-- *A fibre map read by an invertible map in frames is bijective.* For linear trivializations
+{lean}`e` of {lean}`E` and {lean}`e'` of {lean}`E'` whose base sets contain {lean}`b`, a linear map
+$`S : E_b \to E'_b` read in these frames by an invertible continuous linear map $`A : F \to F'`,
+$`A(v) = e'_b(S(e_b^{-1}(v)))`, is bijective: the converse of
+{name}`Bundle.Trivialization.isInvertible_of_bijective_conj`. -/
 theorem bijective_of_isInvertible_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
     (hA' : A.IsInvertible) (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) :
     Function.Bijective S := by
@@ -510,10 +526,11 @@ theorem bijective_of_isInvertible_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.ba
     (e'.continuousLinearEquivAt 𝕜 b hb').bijective.of_comp_iff',
     Function.Bijective.of_comp_iff _ (e.continuousLinearEquivAt 𝕜 b hb).symm.bijective] at h
 
-/-- **The inverse of a map reading a bijection in frames.** For linear trivializations `e` of `E`
-and `e'` of `E'` whose base sets contain `b`, with Banach model fibres, let a continuous linear map
-`A : F → F'` read a bijective linear map `S : E_b → E'_b` in these frames,
-`A v = e'_b (S (e_b⁻¹ v))`. Then the inverse of `A` reads a right inverse `S'` of `S`. -/
+/-- *The inverse of a map reading a bijection in frames.* For linear trivializations {lean}`e` of
+{lean}`E` and {lean}`e'` of {lean}`E'` whose base sets contain {lean}`b`, with Banach model fibres,
+let a continuous linear map $`A : F \to F'` read a bijective linear map $`S : E_b \to E'_b` in these
+frames, $`A(v) = e'_b(S(e_b^{-1}(v)))`. Then the inverse of {lean}`A` reads a right inverse
+{lean}`S'` of {lean}`S`. -/
 theorem inverse_apply_of_bijective_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
     (hS : Function.Bijective S) {S' : E' b →ₗ[𝕜] E b} (hSS' : ∀ y, S (S' y) = y)
     (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) (w : F') :
@@ -528,9 +545,10 @@ end Conj
 
 variable (e' : Trivialization F (π F E)) [e'.IsLinear 𝕜] {b : B}
 
-/-- **The fibre equivalences of two trivializations differ by the coordinate change**: for linear
-trivializations `e` and `e'` whose base sets contain `b`, the equivalence `E_b ≃ F` given by `e`,
-followed by the coordinate change from `e` to `e'`, is the one given by `e'`. -/
+/-- *The fibre equivalences of two trivializations differ by the coordinate change*: for linear
+trivializations {lean}`e` and {lean}`e'` whose base sets contain {lean}`b`, the equivalence
+$`E_b \simeq F` given by {lean}`e`, followed by the coordinate change from {lean}`e` to {lean}`e'`,
+is the one given by {lean}`e'`. -/
 theorem continuousLinearEquivAt_trans_coordChangeL (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet) :
     (e.continuousLinearEquivAt 𝕜 b hb).trans (e.coordChangeL 𝕜 e' b) =
       e'.continuousLinearEquivAt 𝕜 b hb' := by
@@ -538,8 +556,9 @@ theorem continuousLinearEquivAt_trans_coordChangeL (hb : b ∈ e.baseSet) (hb' :
   ext x
   simp only [ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- Over the intersection of the base sets of two linear trivializations `e'` and `e`, the
-fibrewise inverse `e.symmL` after the coordinate change from `e'` to `e` is `e'.symmL`. -/
+/-- Over the intersection of the base sets of two linear trivializations {lean}`e'` and {lean}`e`,
+the fibrewise inverse {lean}`e.symmL 𝕜` after the coordinate change from {lean}`e'` to {lean}`e` is
+{lean}`e'.symmL 𝕜`. -/
 theorem symmL_coordChangeL (hb : b ∈ e'.baseSet ∩ e.baseSet) (v : F) :
     e.symmL 𝕜 b (e'.coordChangeL 𝕜 e b v) = e'.symmL 𝕜 b v := by
   rw [e'.coordChangeL_apply e hb, e.symmL_apply hb.2, e.symm_apply_apply_mk hb.2,
@@ -561,9 +580,9 @@ theorem coordChangeL_same_apply {b : B} (hb : b ∈ e.baseSet) (v : F) :
 
 variable (e' : Trivialization F (π F E)) [e'.IsLinear 𝕜] {b : B}
 
-/-- **Cocycle law for linear coordinate changes**: over the intersection of three base sets, the
-coordinate change from `e` to `e'` followed by the one from `e'` to `e''` is the coordinate change
-from `e` to `e''`. -/
+/-- *Cocycle law for linear coordinate changes*: over the intersection of three base sets, the
+coordinate change from {lean}`e` to {lean}`e'` followed by the one from {lean}`e'` to {lean}`e''` is
+the coordinate change from {lean}`e` to {lean}`e''`. -/
 @[simp]
 theorem coordChangeL_coordChangeL_apply (e'' : Trivialization F (π F E)) [e''.IsLinear 𝕜]
     (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet) (hb'' : b ∈ e''.baseSet) (v : F) :
@@ -572,8 +591,8 @@ theorem coordChangeL_coordChangeL_apply (e'' : Trivialization F (π F E)) [e''.I
     e.coordChangeL_apply' e'' ⟨hb, hb''⟩]
   exact e.coordChange_coordChange e' e'' hb hb' v
 
-/-- The linear coordinate change from `e` to `e'` sends the coordinate of a point in `e` to its
-coordinate in `e'`. -/
+/-- The linear coordinate change from {lean}`e` to {lean}`e'` sends the coordinate of a point in
+{lean}`e` to its coordinate in {lean}`e'`. -/
 theorem coordChangeL_apply_snd {p : TotalSpace F E} (hb : p.proj ∈ e.baseSet)
     (hb' : p.proj ∈ e'.baseSet) : e.coordChangeL 𝕜 e' p.proj (e p).2 = (e' p).2 := by
   rw [e.coordChangeL_apply' e' ⟨hb, hb'⟩]
@@ -589,23 +608,24 @@ variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [∀ b, TopologicalSpac
   [∀ b, AddCommMonoid (E' b)] [∀ b, Module 𝕜 (E' b)] [∀ b, TopologicalSpace (E' b)]
   [FiberBundle F' E'] (e' : Trivialization F' (π F' E')) [e'.IsLinear 𝕜]
 
-/-- The reading `e'_b ∘ L ∘ e_b⁻¹ : F → F'` of a linear map `L : E_b → E'_b` in the frames of
-linear trivializations `e` of `E` and `e'` of `E'`, as a linear function of `L`. -/
+/-- The reading $`e'_b \circ L \circ e_b^{-1} : F \to F'` of a linear map $`L : E_b \to E'_b` in the
+frames of linear trivializations {lean}`e` of {lean}`E` and {lean}`e'` of {lean}`E'`, as a linear
+function of $`L`. -/
 def frameReading (b : B) : (E b →ₗ[𝕜] E' b) →ₗ[𝕜] F →L[𝕜] F' where
   toFun L := LinearMap.toContinuousLinearMap
     ((e'.continuousLinearMapAt 𝕜 b).toLinearMap ∘ₗ L ∘ₗ (e.symmL 𝕜 b).toLinearMap)
   map_add' L L' := by ext; simp
   map_smul' a L := by ext; simp
 
-/-- The reading of `L` in frames sends `v` to `e'_b (L (e_b⁻¹ v))`. -/
+/-- The reading of {lean}`L` in frames sends {lean}`v` to $`e'_b(L(e_b^{-1}(v)))`. -/
 @[simp]
 theorem frameReading_apply (b : B) (L : E b →ₗ[𝕜] E' b) (v : F) :
     e.frameReading 𝕜 e' b L v = e'.continuousLinearMapAt 𝕜 b (L (e.symmL 𝕜 b v)) :=
   (rfl)
 
-/-- **Change of frames.** Over the base sets of linear trivializations `e`, `e₀` of `E` and `e'`,
-`e₀'` of `E'`, the reading of a linear map in `e₀`, `e₀'` is its reading in `e`, `e'` between the
-coordinate changes. -/
+/-- *Change of frames.* Over the base sets of linear trivializations {lean}`e`, {lean}`e₀` of
+{lean}`E` and {lean}`e'`, {lean}`e₀'` of {lean}`E'`, the reading of a linear map in {lean}`e₀`,
+{lean}`e₀'` is its reading in {lean}`e`, {lean}`e'` between the coordinate changes. -/
 theorem frameReading_apply_eq_coordChangeL (e₀ : Trivialization F (π F E)) [e₀.IsLinear 𝕜]
     (e₀' : Trivialization F' (π F' E')) [e₀'.IsLinear 𝕜] {b : B}
     (hb : b ∈ e₀.baseSet ∩ e.baseSet) (hb' : b ∈ e'.baseSet ∩ e₀'.baseSet) (L : E b →ₗ[𝕜] E' b)
@@ -624,7 +644,8 @@ namespace Bundle.Trivialization
 
 variable {B : Type*} [TopologicalSpace B]
 
-/-- Over `e₁.baseSet ∩ e₂.baseSet`, the fibrewise inverse `(e₁.prod e₂).symm` acts componentwise. -/
+/-- Over {lean}`e₁.baseSet ∩ e₂.baseSet`, the fibrewise inverse {lean}`(e₁.prod e₂).symm` acts
+componentwise. -/
 theorem prod_symm_apply' {F₁ F₂ : Type*} {E₁ E₂ : B → Type*} [TopologicalSpace F₁]
     [TopologicalSpace F₂] [TopologicalSpace (TotalSpace F₁ E₁)]
     [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)]
@@ -685,8 +706,8 @@ theorem linearEquivAt_prod
 
 end LinearProduct
 
-/-- The preferred trivialization of `E₁ ×ᵇ E₂` at `b` is `(trivializationAt F₁ E₁ b).prod
-(trivializationAt F₂ E₂ b)`. -/
+/-- The preferred trivialization of {lean}`E₁ ×ᵇ E₂` at {lean}`b` is
+{lean}`(trivializationAt F₁ E₁ b).prod (trivializationAt F₂ E₂ b)`. -/
 theorem _root_.FiberBundle.trivializationAt_prod (F₁ : Type*) (E₁ : B → Type*) (F₂ : Type*)
     (E₂ : B → Type*) [TopologicalSpace F₁] [TopologicalSpace F₂]
     [TopologicalSpace (TotalSpace F₁ E₁)] [TopologicalSpace (TotalSpace F₂ E₂)]
@@ -697,7 +718,8 @@ theorem _root_.FiberBundle.trivializationAt_prod (F₁ : Type*) (E₁ : B → Ty
   -- `FiberBundle.prod` defines `trivializationAt'` directly as `(trivializationAt F₁ E₁ b).prod …`.
   (rfl)
 
-/-- A `𝕜`-linear trivialization is also `𝕜'`-linear for any compatible scalar action `𝕜'`. -/
+/-- A {lean}`𝕜`-linear trivialization is also {lean}`𝕜'`-linear for any compatible scalar action
+{lean}`𝕜'`. -/
 theorem isLinear_restrictScalars (𝕜' 𝕜 : Type*) [Semiring 𝕜'] [Semiring 𝕜] [SMul 𝕜' 𝕜]
     {F : Type*} {E : B → Type*} [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)]
     [AddCommMonoid F] [Module 𝕜' F] [Module 𝕜 F] [IsScalarTower 𝕜' 𝕜 F]
@@ -708,8 +730,8 @@ theorem isLinear_restrictScalars (𝕜' 𝕜 : Type*) [Semiring 𝕜'] [Semiring
     { map_add := (e.linear 𝕜 hb).map_add
       map_smul r v := by rw [← smul_one_smul 𝕜 r v, (e.linear 𝕜 hb).map_smul, smul_one_smul] }
 
-/-- Restricting scalars of a `𝕜`-linear coordinate change recovers the `𝕜'`-linear coordinate
-change. -/
+/-- Restricting scalars of a {lean}`𝕜`-linear coordinate change recovers the {lean}`𝕜'`-linear
+coordinate change. -/
 theorem restrictScalars_coordChangeL (𝕜' 𝕜 : Type*)
     [NontriviallyNormedField 𝕜'] [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜' 𝕜]
     {F : Type*} {E : B → Type*} [NormedAddCommGroup F] [NormedSpace 𝕜' F] [NormedSpace 𝕜 F]
@@ -722,9 +744,11 @@ theorem restrictScalars_coordChangeL (𝕜' 𝕜 : Type*)
   · ext v; simp [Trivialization.coordChangeL_apply' e e' hb]
   · ext v; simp [Trivialization.coordChangeL, hb]
 
-/-- A trivialization that is linear over both `𝕜'` and `𝕜` has the same continuous linear map at
-every point over either field. In particular the `𝕜'`-linear map of a trivialization of a
-`VectorBundle 𝕜 F E`, restricted to `𝕜'` by `VectorBundle.restrictScalars`, is `𝕜`-linear. -/
+/-- A trivialization that is linear over both {lean}`𝕜'` and {lean}`𝕜` has the same continuous
+linear map at every point over either field. In particular the {lean}`𝕜'`-linear map of a
+trivialization of a {lean}`VectorBundle 𝕜 F E`, restricted to {lean}`𝕜'` by
+{name (scope := "TauCeti.Topology.VectorBundle.RestrictScalars")}`VectorBundle.restrictScalars`, is
+{lean}`𝕜`-linear. -/
 theorem coe_continuousLinearMapAt_eq_coe_continuousLinearMapAt (𝕜' 𝕜 : Type*)
     [NontriviallyNormedField 𝕜'] [NontriviallyNormedField 𝕜] {F : Type*} {E : B → Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜' F] [NormedSpace 𝕜 F] [∀ x, AddCommMonoid (E x)]
@@ -735,9 +759,9 @@ theorem coe_continuousLinearMapAt_eq_coe_continuousLinearMapAt (𝕜' 𝕜 : Typ
   ext v
   simp only [continuousLinearMapAt_apply, coe_linearMapAt]
 
-/-- The fibre-coordinate map of a trivialization over `𝕜'` is the scalar restriction of the
-fibre-coordinate map over `𝕜`, including its zero extension off the base set. Only compatibility
-of the two scalar actions is needed, not a field extension. -/
+/-- The fibre-coordinate map of a trivialization over {lean}`𝕜'` is the scalar restriction of the
+fibre-coordinate map over {lean}`𝕜`, including its zero extension off the base set. Only
+compatibility of the two scalar actions is needed, not a field extension. -/
 @[simp]
 theorem restrictScalars_continuousLinearMapAt (𝕜' 𝕜 : Type*)
     [NontriviallyNormedField 𝕜'] [NontriviallyNormedField 𝕜] {F : Type*} {E : B → Type*}
@@ -749,9 +773,9 @@ theorem restrictScalars_continuousLinearMapAt (𝕜' 𝕜 : Type*)
   DFunLike.coe_injective
     (coe_continuousLinearMapAt_eq_coe_continuousLinearMapAt 𝕜' 𝕜 e b).symm
 
-/-- Over its base set, the continuous `𝕜`-linear inverse of a trivialization commutes with
-scalar multiplication by any ring `𝕜'` over which the trivialization is also linear, for example
-the real scalars of a complex vector bundle that is also a real one. -/
+/-- Over its base set, the continuous {lean}`𝕜`-linear inverse of a trivialization commutes with
+scalar multiplication by any ring {lean}`𝕜'` over which the trivialization is also linear, for
+example the real scalars of a complex vector bundle that is also a real one. -/
 theorem symmL_apply_smul {𝕜' 𝕜 : Type*} [Semiring 𝕜'] [NontriviallyNormedField 𝕜]
     {F : Type*} {E : B → Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [Module 𝕜' F]
     [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜' (E x)] [∀ x, Module 𝕜 (E x)]
@@ -770,7 +794,8 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {B : Type*} [TopologicalS
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
 
 /-- The fibres of a topological vector bundle are topological additive groups: the preferred
-trivialization at `b` restricts to a linear homeomorphism of the fibre onto the model fibre. -/
+trivialization at {lean}`b` restricts to a linear homeomorphism of the fibre onto the model fibre.
+-/
 protected theorem isTopologicalAddGroup [∀ x, AddCommGroup (E x)] [∀ x, Module 𝕜 (E x)]
     [VectorBundle 𝕜 F E] (b : B) : IsTopologicalAddGroup (E b) :=
   let e := (trivializationAt F E b).continuousLinearEquivAt 𝕜 b
@@ -778,7 +803,8 @@ protected theorem isTopologicalAddGroup [∀ x, AddCommGroup (E x)] [∀ x, Modu
   e.toHomeomorph.isInducing.isTopologicalAddGroup e
 
 /-- The fibres of a topological vector bundle have continuous scalar multiplication: the preferred
-trivialization at `b` restricts to a linear homeomorphism of the fibre onto the model fibre. -/
+trivialization at {lean}`b` restricts to a linear homeomorphism of the fibre onto the model fibre.
+-/
 protected theorem continuousSMul [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)]
     [VectorBundle 𝕜 F E] (b : B) : ContinuousSMul 𝕜 (E b) :=
   let e := (trivializationAt F E b).continuousLinearEquivAt 𝕜 b
@@ -786,8 +812,8 @@ protected theorem continuousSMul [∀ x, AddCommMonoid (E x)] [∀ x, Module �
   e.toHomeomorph.isInducing.continuousSMul continuous_id fun {c x} ↦ e.map_smul c x
 
 /-- A subspace of a fibre of a topological vector bundle with finite-dimensional model fibre over a
-complete field is closed: the preferred trivialization at `b` maps it onto a finite-dimensional
-subspace of the model fibre. -/
+complete field is closed: the preferred trivialization at {lean}`b` maps it onto a
+finite-dimensional subspace of the model fibre. -/
 theorem isClosed_submodule [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [∀ x, AddCommGroup (E x)]
     [∀ x, Module 𝕜 (E x)] [VectorBundle 𝕜 F E] (b : B) (L : Submodule 𝕜 (E b)) :
     IsClosed (L : Set (E b)) := by
@@ -816,7 +842,7 @@ theorem continuous_mk_symmL [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
   · intro x
     simp only [Function.comp_apply, e.symmL_apply (he x)]
 
-/-- The scalar change from a rank-one coordinate of `e` to one of `e'`. The coordinate
+/-- The scalar change from a rank-one coordinate of {lean}`e` to one of {lean}`e'`. The coordinate
 isomorphisms allow any one-dimensional normed model, with no normalization of its basis. -/
 def scalarCoordChange (q q' : F ≃L[𝕜] 𝕜) (x : B) : 𝕜 :=
   q' (e.coordChangeL 𝕜 e' x (q.symm 1))
@@ -868,7 +894,7 @@ theorem scalarCoordChange_mul_scalarCoordChange (e'' : Trivialization F (π F V)
     (e'.apply_coordChangeL_eq_scalarCoordChange_mul e'' q' q'' x
       (e.coordChangeL 𝕜 e' x (q.symm 1))).symm
 
-/-! ### Ratios of vectors in a line bundle -/
+/-! ## Ratios of vectors in a line bundle -/
 
 section LineBundle
 
@@ -877,47 +903,50 @@ variable {𝕜 : Type*} [DivisionSemiring 𝕜] [TopologicalSpace 𝕜] {B : Typ
   [∀ x, AddCommMonoid (L x)] [∀ x, Module 𝕜 (L x)]
   (e : Trivialization 𝕜 (π 𝕜 L)) [e.IsLinear 𝕜] {x : B}
 
-/-- In a bundle with model fibre `𝕜`, the ratio `w / v` of two vectors of a fibre, read in a
-trivialization `e`. Over `e.baseSet` it is the scalar `c` with `w = c • v`, for `v ≠ 0`. -/
+/-- In a bundle with model fibre {lean}`𝕜`, the ratio $`w / v` of two vectors of a fibre, read in a
+trivialization {lean}`e`. Over {lean}`e.baseSet` it is the scalar $`c` with $`w = c \cdot v`, for
+$`v \ne 0`. -/
 def coordRatio (v w : L x) : 𝕜 :=
   e.linearMapAt 𝕜 x w / e.linearMapAt 𝕜 x v
 
-/-- The defining equation of `Bundle.Trivialization.coordRatio`. -/
+/-- The defining equation of {name}`Bundle.Trivialization.coordRatio`. -/
 theorem coordRatio_def (v w : L x) :
     e.coordRatio v w = e.linearMapAt 𝕜 x w / e.linearMapAt 𝕜 x v :=
   (rfl)
 
-/-- Over the base set of a trivialization, `coordRatio` is the ratio of the fibre coordinates. -/
+/-- Over the base set of a trivialization, {name}`coordRatio` is the ratio of the fibre coordinates.
+-/
 theorem coordRatio_eq_div_snd (hx : x ∈ e.baseSet) (v w : L x) :
     e.coordRatio v w = (e ⟨x, w⟩).2 / (e ⟨x, v⟩).2 := by
   rw [coordRatio_def, e.coe_linearMapAt_of_mem hx]
 
-/-- The ratio of a vector to `0`, read in a trivialization, is `0`. -/
+/-- The ratio of a vector to $`0`, read in a trivialization, is $`0`. -/
 @[simp]
 theorem coordRatio_zero_left (w : L x) : e.coordRatio 0 w = 0 := by
   rw [coordRatio_def, map_zero, div_zero]
 
-/-- The ratio of `0` to a vector, read in a trivialization, is `0`. -/
+/-- The ratio of $`0` to a vector, read in a trivialization, is $`0`. -/
 @[simp]
 theorem coordRatio_zero_right (v : L x) : e.coordRatio v 0 = 0 := by
   rw [coordRatio_def, map_zero, zero_div]
 
-/-- The ratio read in a trivialization is linear in its second argument: scaling `w` by `c`
-scales its ratio to `v` by `c`. -/
+/-- The ratio read in a trivialization is linear in its second argument: scaling {lean}`w` by
+{lean}`c` scales its ratio to {lean}`v` by {lean}`c`. -/
 @[simp]
 theorem coordRatio_smul_right (v w : L x) (c : 𝕜) :
     e.coordRatio v (c • w) = c * e.coordRatio v w := by
   rw [coordRatio_def, coordRatio_def, map_smul, smul_eq_mul, mul_div_assoc]
 
-/-- Over the base set of a trivialization of a bundle with model fibre `𝕜`, the ratio of a
-nonzero vector to itself, read in the trivialization, is `1`. -/
+/-- Over the base set of a trivialization of a bundle with model fibre {lean}`𝕜`, the ratio of a
+nonzero vector to itself, read in the trivialization, is $`1`. -/
 @[simp]
 theorem coordRatio_self (hx : x ∈ e.baseSet) {v : L x} (hv : v ≠ 0) : e.coordRatio v v = 1 := by
   rw [coordRatio_def, e.linearMapAt_def_of_mem hx, LinearEquiv.coe_toLinearMap]
   exact div_self ((e.linearEquivAt 𝕜 x hx).map_ne_zero_iff.mpr hv)
 
-/-- Over the base set of a trivialization of a bundle with model fibre `𝕜`, every vector `w` is
-the multiple of a nonzero vector `v` by their ratio read in the trivialization. -/
+/-- Over the base set of a trivialization of a bundle with model fibre {lean}`𝕜`, every vector
+{lean}`w` is the multiple of a nonzero vector {lean}`v` by their ratio read in the trivialization.
+-/
 theorem eq_coordRatio_smul (hx : x ∈ e.baseSet) {v : L x} (hv : v ≠ 0) (w : L x) :
     w = e.coordRatio v w • v := by
   apply (e.linearEquivAt 𝕜 x hx).injective
@@ -925,14 +954,14 @@ theorem eq_coordRatio_smul (hx : x ∈ e.baseSet) {v : L x} (hv : v ≠ 0) (w : 
     LinearEquiv.coe_toLinearMap]
   exact (div_mul_cancel₀ _ ((e.linearEquivAt 𝕜 x hx).map_ne_zero_iff.mpr hv)).symm
 
-/-- Over the base set of a trivialization of a bundle with model fibre `𝕜`, the ratio of
-`w = c • v` to a nonzero vector `v`, read in the trivialization, is `c`. -/
+/-- Over the base set of a trivialization of a bundle with model fibre {lean}`𝕜`, the ratio of
+$`w = c \cdot v` to a nonzero vector {lean}`v`, read in the trivialization, is {lean}`c`. -/
 theorem coordRatio_eq_of_eq_smul (hx : x ∈ e.baseSet) {v : L x} (hv : v ≠ 0) {w : L x} {c : 𝕜}
     (hw : w = c • v) : e.coordRatio v w = c := by
   rw [hw, coordRatio_smul_right, coordRatio_self e hx hv, mul_one]
 
-/-- Over the base sets of two trivializations of a bundle with model fibre `𝕜`, the ratio of two
-vectors does not depend on the trivialization it is read in. -/
+/-- Over the base sets of two trivializations of a bundle with model fibre {lean}`𝕜`, the ratio of
+two vectors does not depend on the trivialization it is read in. -/
 theorem coordRatio_eq_coordRatio (e' : Trivialization 𝕜 (π 𝕜 L)) [e'.IsLinear 𝕜]
     (hx : x ∈ e.baseSet) (hx' : x ∈ e'.baseSet) (v w : L x) :
     e.coordRatio v w = e'.coordRatio v w := by
@@ -980,10 +1009,11 @@ section Fibre
 
 variable {b : B} {v : E b} (hv : v ≠ 0)
 
-/-- **The coordinate along a nonzero vector of a line.** A fibre `E b` of a vector bundle whose
-model fibre `F` has dimension one is a line, so a nonzero vector `v ∈ E b` is a basis: every
-`w ∈ E b` is `c • v` for a unique scalar `c`. This is the continuous linear equivalence `w ↦ c`,
-with inverse `c ↦ c • v` (`TauCeti.VectorBundle.lineCoord_symm_apply`). -/
+/-- *The coordinate along a nonzero vector of a line.* A fibre {lean}`E b` of a vector bundle whose
+model fibre {lean}`F` has dimension one is a line, so a nonzero vector $`v \in E b` is a basis:
+every $`w \in E b` is $`c \cdot v` for a unique scalar $`c`. This is the continuous linear
+equivalence $`w \mapsto c`, with inverse $`c \mapsto c \cdot v`
+({forward}`TauCeti.VectorBundle.lineCoord_symm_apply`). -/
 def lineCoord : E b ≃L[𝕜] 𝕜 :=
   letI := FiberBundle.t2Space F E b
   letI := VectorBundle.isTopologicalAddGroup 𝕜 F E b
@@ -1010,7 +1040,7 @@ theorem lineCoord_apply_smul (c : 𝕜) : lineCoord hF hv (c • v) = c := by
 theorem lineCoord_self : lineCoord hF hv v = 1 := by
   simpa using lineCoord_apply_smul hF hv (1 : 𝕜)
 
-/-- Every vector of the line is its coordinate times `v`. -/
+/-- Every vector of the line is its coordinate times {lean}`v`. -/
 @[simp]
 theorem lineCoord_smul_self (w : E b) : lineCoord hF hv w • v = w := by
   rw [← lineCoord_symm_apply hF hv, ContinuousLinearEquiv.symm_apply_apply]
@@ -1020,9 +1050,9 @@ theorem lineCoord_eq_iff {w : E b} {c : 𝕜} : lineCoord hF hv w = c ↔ w = c 
 
 end Fibre
 
-/-- **The coordinate along a nowhere-vanishing section is continuous.** If `s` is a continuous
-section of a line bundle vanishing nowhere, the coordinate `v ↦ c` of `v = c • s(π v)` is a
-continuous function on the total space. -/
+/-- *The coordinate along a nowhere-vanishing section is continuous.* If {lean}`s` is a continuous
+section of a line bundle vanishing nowhere, the coordinate $`v \mapsto c` of $`v = c \cdot s(\pi v)`
+is a continuous function on the total space. -/
 theorem continuous_lineCoord {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b))
     (hs₀ : ∀ b, s b ≠ 0) :
     Continuous fun v : TotalSpace F E ↦ lineCoord hF (hs₀ v.proj) v.snd := by
@@ -1040,10 +1070,10 @@ variable [TopologicalSpace (TotalSpace 𝕜 E)] [FiberBundle 𝕜 E] [VectorBund
 variable {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.mk' 𝕜 b (s b)) (hs₀ : ∀ b, s b ≠ 0)
 include hs
 
-/-- **A nowhere-vanishing section trivializes a line bundle.** A continuous section `s` of a vector
-bundle with model fibre `𝕜` that vanishes nowhere gives a linear trivialization over the whole base,
-sending `c • s b` to `(b, c)`: its inverse is `(b, c) ↦ c • s b`
-(`TauCeti.VectorBundle.sectionTrivialization_symm_apply`). -/
+/-- *A nowhere-vanishing section trivializes a line bundle.* A continuous section {lean}`s` of a
+vector bundle with model fibre {lean}`𝕜` that vanishes nowhere gives a linear trivialization over
+the whole base, sending $`c \cdot s b` to $`(b, c)`: its inverse is $`(b, c) \mapsto c \cdot s b`
+({forward}`TauCeti.VectorBundle.sectionTrivialization_symm_apply`). -/
 def sectionTrivialization : Trivialization 𝕜 (π 𝕜 E) where
   toFun v := (v.proj, lineCoord (Module.finrank_self 𝕜) (hs₀ v.proj) v.snd)
   invFun q := ⟨q.1, q.2 • s q.1⟩
@@ -1085,9 +1115,9 @@ theorem sectionTrivialization_symm_apply (b : B) (c : 𝕜) :
     (sectionTrivialization hs hs₀).symm_apply_apply_mk (mem_univ b) (c • s b)
 
 omit hs in
-/-- **Line bundles with a nowhere-vanishing section are trivial.** A vector bundle with model fibre
-`𝕜` has a linear trivialization over the whole base exactly when it has a continuous section that
-vanishes nowhere. -/
+/-- *Line bundles with a nowhere-vanishing section are trivial.* A vector bundle with model fibre
+{lean}`𝕜` has a linear trivialization over the whole base exactly when it has a continuous section
+that vanishes nowhere. -/
 theorem exists_trivialization_baseSet_eq_univ_iff_exists_continuous_forall_ne_zero :
     (∃ e : Trivialization 𝕜 (π 𝕜 E), e.IsLinear 𝕜 ∧ e.baseSet = univ) ↔
       ∃ s : ∀ b, E b, (Continuous fun b ↦ TotalSpace.mk' 𝕜 b (s b)) ∧ ∀ b, s b ≠ 0 :=

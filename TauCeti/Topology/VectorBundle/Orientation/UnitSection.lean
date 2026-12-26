@@ -8,60 +8,67 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.OrientedFrame
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Lift
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.UnitSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positively oriented frames adapted to a unit section
 
-Let `E → B` be an oriented vector bundle with fibre inner products, with orientation `s`, let `o`
-be an orientation of the model space `V`, and let `σ` be a section of `E`. The positively oriented
-orthonormal frames sending a vector `v₀` of `V` to `σ` form the set
-`TauCeti.OrthonormalFrameBundle.orientedSectionFrames s o σ v₀`, the intersection of the
-positively oriented frames (`TauCeti.OrthonormalFrameBundle.orientedFrames`) and the frames adapted
-to `σ` (`TauCeti.OrthonormalFrameBundle.sectionFrames`). An orthogonal transformation keeps such a
-frame in the set exactly when it is special orthogonal and fixes `v₀`
-(`TauCeti.OrthonormalFrameBundle.smul_mem_orientedSectionFrames_iff`), so the special orthogonal
-stabilizer `SO(N - 1)` of `v₀` (`TauCeti.specialOrthogonalStabilizer`) acts on them on the right,
-freely and transitively on fibres.
+Let $`E \to B` be an oriented vector bundle with fibre inner products, with orientation $`s`, let
+$`o` be an orientation of the model space $`V`, and let $`\sigma` be a section of $`E`. The
+positively oriented orthonormal frames sending a vector $`v_0` of $`V` to $`\sigma` form the set
+{forward}`TauCeti.OrthonormalFrameBundle.orientedSectionFrames` of $`s`, $`o`, $`\sigma` and
+$`v_0`, the intersection of the positively oriented frames
+({name}`TauCeti.OrthonormalFrameBundle.orientedFrames`) and the frames adapted to $`\sigma`
+({name}`TauCeti.OrthonormalFrameBundle.sectionFrames`). An orthogonal transformation keeps
+such a frame in the set exactly when it is special orthogonal and fixes $`v_0`
+({forward}`TauCeti.OrthonormalFrameBundle.smul_mem_orientedSectionFrames_iff`), so the special
+orthogonal stabilizer $`\operatorname{SO}(N - 1)` of $`v_0`
+({name}`TauCeti.specialOrthogonalStabilizer`) acts on them on the right, freely and transitively on
+fibres.
 
-For `V = ℝᴺ` with `N ≥ 2`, a unit vector `v₀` and a continuous section `σ` of unit vectors, these
-frames are locally trivial with fibre `SO(N - 1)`, equivariantly
-(`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_orientedSectionFrames`). The frames
-adapted to `σ` are locally trivial with fibre the stabilizer `O(N - 1)` of `v₀`
-(`exists_trivialization_sectionFrames`), and a fixed reflection `r` of `ℝᴺ` fixing `v₀`, which
-exists since `N ≥ 2` (`Unitary.exists_det_eq_neg_one_apply_eq_self`), corrects a local adapted
-frame into the positively oriented ones
-(`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_inter_orientedFrames`). Hence the
-frames form a lift of the orthonormal frame bundle along `SO(N - 1) ⊆ O(N)`
-(`TauCeti.OrthonormalFrameBundle.orientedSectionFrameLift`): the reduction of the structure group
-to `SO(N - 1)` given by the orientation and the section.
+For $`V = \mathbb{R}^N` with $`N \ge 2`, a unit vector $`v_0` and a continuous section $`\sigma` of
+unit vectors, these frames are locally trivial with fibre $`\operatorname{SO}(N - 1)`, equivariantly
+({forward}`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_orientedSectionFrames`). The
+frames adapted to $`\sigma` are locally trivial with fibre the stabilizer $`O(N - 1)` of $`v_0`
+({name (full := TauCeti.OrthonormalFrameBundle.exists_trivialization_sectionFrames)}`exists_trivialization_sectionFrames`),
+and a fixed reflection $`r` of $`\mathbb{R}^N` fixing $`v_0`, which exists since $`N \ge 2`
+({name}`Unitary.exists_det_eq_neg_one_apply_eq_self`), corrects a local adapted frame into the
+positively oriented ones
+({name}`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_inter_orientedFrames`). Hence the
+frames form a lift of the orthonormal frame bundle along $`\operatorname{SO}(N - 1) \subseteq O(N)`
+({forward}`TauCeti.OrthonormalFrameBundle.orientedSectionFrameLift`): the reduction of the structure
+group to $`\operatorname{SO}(N - 1)` given by the orientation and the section.
 
-For `N = 3` this is the `SO(2)`-reduction of the tangent bundle of an oriented Riemannian
-three-manifold given by a unit vector field, whose orthogonal planes form an oriented plane field.
-The hypothesis `N ≥ 2` is needed: in rank one the unique frame adapted to `σ` need not be
-positively oriented.
+For $`N = 3` this is the $`\operatorname{SO}(2)`-reduction of the tangent bundle of an oriented
+Riemannian three-manifold given by a unit vector field, whose orthogonal planes form an oriented
+plane field. The hypothesis $`N \ge 2` is needed: in rank one the unique frame adapted to $`\sigma`
+need not be positively oriented.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.orientedSectionFrames s o σ v₀`: the positively oriented
-  orthonormal frames sending `v₀` to `σ`.
-* `TauCeti.OrthonormalFrameBundle.orientedSectionFrameLift`: for a continuous unit section of a
-  bundle of rank `N ≥ 2`, these frames as a lift along `SO(N - 1) ⊆ O(N)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.orientedSectionFrames` of $`s`, $`o`, $`\sigma` and
+  $`v_0`: the positively oriented orthonormal frames sending $`v_0` to $`\sigma`.
+* {forward}`TauCeti.OrthonormalFrameBundle.orientedSectionFrameLift`: for a continuous unit section
+  of a bundle of rank $`N \ge 2`, these frames as a lift along
+  $`\operatorname{SO}(N - 1) \subseteq O(N)`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.smul_mem_orientedSectionFrames_iff`: an orthogonal
+* {forward}`TauCeti.OrthonormalFrameBundle.smul_mem_orientedSectionFrames_iff`: an orthogonal
   transformation keeps an oriented adapted frame oriented and adapted exactly when it is special
-  orthogonal and fixes `v₀`.
-* `TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_orientedSectionFrames`: for a
-  continuous unit section in rank `N ≥ 2`, the oriented adapted frames are a locally trivial
-  reduction to the special orthogonal stabilizer of `v₀`.
+  orthogonal and fixes $`v_0`.
+* {forward}`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_orientedSectionFrames`: for a
+  continuous unit section in rank $`N \ge 2`, the oriented adapted frames are a locally trivial
+  reduction to the special orthogonal stabilizer of $`v_0`.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5 (reduction of the structure group).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §12 (oriented bundles and the structure group `SO(n)`).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §12 (oriented bundles and the structure group $`\operatorname{SO}(n)`).
 -/
 
 public section
@@ -83,9 +90,9 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {ι : Type*}
   (s : VectorBundleOrientation F E ι) (o : Orientation ℝ V ι) (σ : ∀ b, E b) (v₀ : V)
 
-/-- The positively oriented orthonormal frames adapted to the section `σ`: those transporting the
-orientation `o` of `V` to the orientation `s` of the fibre and sending `v₀` to the value of `σ` at
-their base point. -/
+/-- The positively oriented orthonormal frames adapted to the section {lean}`σ`: those transporting
+the orientation {lean}`o` of {lean}`V` to the orientation {lean}`s` of the fibre and sending
+{lean}`v₀` to the value of {lean}`σ` at their base point. -/
 def orientedSectionFrames : Set (OrthonormalFrameBundle ℝ F E V) :=
   sectionFrames F σ v₀ ∩ orientedFrames s o
 
@@ -98,9 +105,9 @@ theorem mem_orientedSectionFrames_iff {p : OrthonormalFrameBundle ℝ F E V} :
 
 variable [Fintype ι] [CompleteSpace V]
 
-/-- An orthogonal transformation keeps a positively oriented frame adapted to `σ` positively
-oriented and adapted exactly when it is special orthogonal and fixes `v₀`, provided `card ι` is the
-dimension of `V`. -/
+/-- An orthogonal transformation keeps a positively oriented frame adapted to {lean}`σ` positively
+oriented and adapted exactly when it is special orthogonal and fixes {lean}`v₀`, provided
+$`\operatorname{card} \iota` is the dimension of {lean}`V`. -/
 theorem smul_mem_orientedSectionFrames_iff (hι : Fintype.card ι = finrank ℝ V)
     {p : OrthonormalFrameBundle ℝ F E V} (hp : p ∈ orientedSectionFrames s o σ v₀)
     {g : unitary (V →L[ℝ] V)} :
@@ -110,9 +117,9 @@ theorem smul_mem_orientedSectionFrames_iff (hι : Fintype.card ι = finrank ℝ 
     ← mem_specialOrthogonalGroup_iff, MulAction.mem_stabilizer_iff, Submonoid.smul_def,
     ContinuousLinearMap.smul_def]
 
-/-- The orthogonal transformations carrying a positively oriented frame adapted to `σ` to such a
-frame are those of the special orthogonal stabilizer of `v₀`, which therefore acts on these frames
-on the right, freely and transitively on fibres. -/
+/-- The orthogonal transformations carrying a positively oriented frame adapted to {lean}`σ` to such
+a frame are those of the special orthogonal stabilizer of {lean}`v₀`, which therefore acts on these
+frames on the right, freely and transitively on fibres. -/
 instance [Fact (Fintype.card ι = finrank ℝ V)] :
     SMulMemIff (specialOrthogonalStabilizer V v₀) (orientedSectionFrames s o σ v₀) :=
   ⟨smul_mem_orientedSectionFrames_iff Fact.out⟩
@@ -133,13 +140,13 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   (s : VectorBundleOrientation F E ι) (o : Orientation ℝ (EuclideanSpace ℝ (Fin N)) ι)
   {σ : ∀ b, E b} {v₀ : EuclideanSpace ℝ (Fin N)}
 
-/-- **The positively oriented frames adapted to a continuous unit section are locally trivial.**
-For a bundle of rank `N ≥ 2` with continuous fibre norms, a continuous section `σ` of unit vectors
-and a unit vector `v₀` of `ℝᴺ`, the positively oriented orthonormal frames sending `v₀` to `σ` are
-a locally trivial reduction to the special orthogonal stabilizer `SO(N - 1)` of `v₀`. The frames
-adapted to `σ` are a locally trivial reduction to the stabilizer of `v₀`, which contains a
-reflection of determinant `-1` since `N ≥ 2`
-(`Unitary.exists_det_eq_neg_one_apply_eq_self`). -/
+/-- *The positively oriented frames adapted to a continuous unit section are locally trivial.* For a
+bundle of rank $`N \ge 2` with continuous fibre norms, a continuous section {lean}`σ` of unit
+vectors and a unit vector {lean}`v₀` of $`\mathbb{R}^N`, the positively oriented orthonormal frames
+sending {lean}`v₀` to {lean}`σ` are a locally trivial reduction to the special orthogonal stabilizer
+$`\operatorname{SO}(N - 1)` of {lean}`v₀`. The frames adapted to {lean}`σ` are a locally trivial
+reduction to the stabilizer of {lean}`v₀`, which contains a reflection of determinant $`-1` since
+$`N \ge 2` ({name}`Unitary.exists_det_eq_neg_one_apply_eq_self`). -/
 theorem isLocallyTrivialReduction_orientedSectionFrames
     (hσ : Continuous fun y ↦ (⟨y, σ y⟩ : TotalSpace F E)) (hσ₁ : ∀ y, ‖σ y‖ = 1)
     (hv₀ : ‖v₀‖ = 1) (hN : 2 ≤ N) (hF : finrank ℝ F = N) :
@@ -176,10 +183,11 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
 
 variable (s : VectorBundleOrientation F E ι) (o : Orientation ℝ (EuclideanSpace ℝ (Fin N)) ι)
 
-/-- **The positively oriented frames adapted to a unit section** of an oriented bundle of rank
-`N ≥ 2`, as a lift of the orthonormal frame bundle along `SO(N - 1) ⊆ O(N)`, where `SO(N - 1)` is
-the special orthogonal stabilizer of the unit vector `v₀`: the reduction of the structure group to
-`SO(N - 1)` given by the orientation and the section. -/
+/-- *The positively oriented frames adapted to a unit section* of an oriented bundle of rank
+$`N \ge 2`, as a lift of the orthonormal frame bundle along
+$`\operatorname{SO}(N - 1) \subseteq O(N)`, where $`\operatorname{SO}(N - 1)` is the special
+orthogonal stabilizer of the unit vector {lean}`v₀`: the reduction of the structure group to
+$`\operatorname{SO}(N - 1)` given by the orientation and the section. -/
 @[expose] def orientedSectionFrameLift
     (hσ : Continuous fun x ↦ (⟨x, σ x⟩ : TotalSpace F E)) (hσ₁ : ∀ x, ‖σ x‖ = 1)
     (hv₀ : ‖v₀‖ = 1) (hN : 2 ≤ N) (hF : finrank ℝ F = N) :

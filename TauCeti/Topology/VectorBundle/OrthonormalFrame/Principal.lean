@@ -8,68 +8,86 @@ module
 public import TauCeti.LinearAlgebra.Dimension.FactFinrank
 public import TauCeti.Topology.FiberBundle.Principal.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthonormal frame bundle as a principal bundle
 
-Let `E → B` be a vector bundle over an `RCLike` field `𝕜` with finite-dimensional model fibre `F`
-and fibre inner products with continuous norm, and let `V` be an inner product space with the
-dimension of `F`. The orthonormal frames of `E` modelled on `V` form
-`TauCeti.OrthonormalFrameBundle 𝕜 F E V`, a type of pairs of a base point and a frame. This file
-presents the same frames as the fibres of a bundle `TauCeti.OrthonormalFrameBundle.Fiber 𝕜 F E V`
-over `B`, with fibre over `b` the frames `V ≃ₗᵢ[𝕜] E b`, so that Mathlib's fibre bundle API and
-Tau Ceti's principal bundle API (`TauCeti.PrincipalBundle`) apply. For `𝕜 = ℂ` this is the unitary
-frame bundle of a Hermitian vector bundle, a principal `U(n)`-bundle; for `𝕜 = ℝ` it is the
-orthonormal frame bundle of a Riemannian vector bundle, a principal `O(n)`-bundle. In both cases
-the structure group is `unitary (V →L[𝕜] V)` with its operator-norm topology, acting on the right
-by precomposition.
+Let $`E \to B` be a vector bundle over an {name}`RCLike` field $`\mathbb{k}` with finite-dimensional
+model fibre $`F` and fibre inner products with continuous norm, and let $`V` be an inner product
+space with the dimension of $`F`. The orthonormal frames of $`E` modelled on $`V` form
+$`\operatorname{OrthonormalFrameBundle}(\mathbb{k}, F, E, V)`, a type of pairs of a base point and a
+frame. This file presents the same frames as the fibres of a bundle
+$`\operatorname{Fiber}(\mathbb{k}, F, E, V)`
+({forward}`TauCeti.OrthonormalFrameBundle.Fiber`) over $`B`, with fibre over $`b` the frames given
+by the $`\mathbb{k}`-linear isometric equivalences from $`V` to $`E(b)`, so that Mathlib's fibre
+bundle API and Tau Ceti's principal bundle API ({name}`TauCeti.PrincipalBundle`) apply. For
+$`\mathbb{k} = \mathbb{C}` this is the unitary frame bundle of a Hermitian vector bundle, a
+principal $`U(n)`-bundle; for $`\mathbb{k} = \mathbb{R}` it is the orthonormal frame bundle of a
+Riemannian vector bundle, a principal $`O(n)`-bundle. In both cases the structure group is the
+unitary group {name}`unitary` of the continuous $`\mathbb{k}`-linear endomorphisms of $`V` with its
+operator-norm topology, acting on the right by precomposition.
 
-The total space of `Fiber 𝕜 F E V` is identified with `OrthonormalFrameBundle 𝕜 F E V`
-(`TauCeti.OrthonormalFrameBundle.totalSpaceHomeomorph`) and carries the topology making this a
-homeomorphism, the topology of pointwise convergence of frames. Each fibre carries the subspace
-topology. The model fibre `F` is a parameter of `Fiber` because the topology of the total space of
-`E`, and hence of the frames, is read through it.
+The total space of $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` is identified with
+$`\operatorname{OrthonormalFrameBundle}(\mathbb{k}, F, E, V)`
+({forward}`TauCeti.OrthonormalFrameBundle.totalSpaceHomeomorph`) and carries the topology making
+this a homeomorphism, the topology of pointwise convergence of frames. Each fibre carries the
+subspace topology. The model fibre $`F` is a parameter of
+{forward (full := TauCeti.OrthonormalFrameBundle.Fiber)}`Fiber` because the topology of the total
+space of $`E`, and hence of the frames, is read through it.
 
-Every trivialization of the frame bundle transports to a trivialization of `Fiber 𝕜 F E V`
-(`Bundle.Trivialization.orthonormalFrameBundleFiber`), which is equivariant exactly when the
-original one is equivariant over its base set. In particular the trivializations by Gram–Schmidt
-local frames (`Bundle.Trivialization.orthonormalFrameBundle`) give equivariant trivializations. The
-fibre bundle structure (`TauCeti.OrthonormalFrameBundle.instFiberBundleFiber`) takes as atlas the
-Gram–Schmidt trivializations over the trivializations in the atlas of `E`, with preferred
-trivialization at `x` the one over the preferred trivialization of `E` at `x`, so it is a principal
-bundle (`TauCeti.OrthonormalFrameBundle.instPrincipalBundleFiber`). The division map of any
-principal bundle structure on `Fiber 𝕜 F E V` sends two frames `φ, ψ` of `E b` to the unitary
-transformation `φ⁻¹ ∘ ψ` (`TauCeti.OrthonormalFrameBundle.division_eq`). The dimension condition
-is supplied as an instance `Fact (Module.finrank 𝕜 V = Module.finrank 𝕜 F)`, which holds by
-instance when `V = F` (`TauCeti.instFactFinrankEqSelf`).
+Every trivialization of the frame bundle transports to a trivialization of
+$`\operatorname{Fiber}(\mathbb{k}, F, E, V)`
+({forward}`Bundle.Trivialization.orthonormalFrameBundleFiber`), which is equivariant exactly when
+the original one is equivariant over its base set. In particular the trivializations by Gram–Schmidt
+local frames ({name}`Bundle.Trivialization.orthonormalFrameBundle`) give equivariant
+trivializations. The fibre bundle structure
+({forward}`TauCeti.OrthonormalFrameBundle.instFiberBundleFiber`) takes as atlas the Gram–Schmidt
+trivializations over the trivializations in the atlas of $`E`, with preferred trivialization at $`x`
+the one over the preferred trivialization of $`E` at $`x`, so it is a principal bundle
+({forward}`TauCeti.OrthonormalFrameBundle.instPrincipalBundleFiber`). The division map of any
+principal bundle structure on $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` sends two frames
+$`\varphi, \psi` of $`E(b)` to the unitary transformation $`\varphi^{-1} \circ \psi`
+({forward}`TauCeti.OrthonormalFrameBundle.division_eq`). The dimension condition is supplied as an
+instance of {name}`Fact` stating
+$`\operatorname{finrank}_{\mathbb{k}} V = \operatorname{finrank}_{\mathbb{k}} F`
+({name}`Module.finrank`), which holds by instance when $`V = F`
+({name}`TauCeti.instFactFinrankEqSelf`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.Fiber 𝕜 F E V b`: the orthonormal frames of `E b` modelled on `V`.
-* `TauCeti.OrthonormalFrameBundle.totalSpaceHomeomorph`: the total space of `Fiber 𝕜 F E V` is
-  homeomorphic to `OrthonormalFrameBundle 𝕜 F E V`.
-* `Bundle.Trivialization.orthonormalFrameBundleFiber`: a trivialization of the frame bundle as a
-  trivialization of `Fiber 𝕜 F E V`.
-* `TauCeti.OrthonormalFrameBundle.instFiberBundleFiber`,
-  `TauCeti.OrthonormalFrameBundle.instPrincipalBundleFiber`: `Fiber 𝕜 F E V` is a principal bundle
-  with structure group `unitary (V →L[𝕜] V)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.Fiber`: its fibre
+  $`\operatorname{Fiber}(\mathbb{k}, F, E, V)(b)` over $`b` is the orthonormal frames of $`E(b)`
+  modelled on $`V`.
+* {forward}`TauCeti.OrthonormalFrameBundle.totalSpaceHomeomorph`: the total space of
+  $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` is homeomorphic to
+  $`\operatorname{OrthonormalFrameBundle}(\mathbb{k}, F, E, V)`.
+* {forward}`Bundle.Trivialization.orthonormalFrameBundleFiber`: a trivialization of the frame bundle
+  as a trivialization of $`\operatorname{Fiber}(\mathbb{k}, F, E, V)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.instFiberBundleFiber`,
+  {forward}`TauCeti.OrthonormalFrameBundle.instPrincipalBundleFiber`:
+  $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` is a principal bundle with structure group
+  {name}`unitary` of the continuous $`\mathbb{k}`-linear operators on $`V`.
 
 ## Main results
 
-* `Bundle.Trivialization.isEquivariant_orthonormalFrameBundleFiber_iff`: a trivialization of the
-  frame bundle gives an equivariant trivialization of `Fiber 𝕜 F E V` exactly when it is
-  equivariant over its base set.
-* `TauCeti.OrthonormalFrameBundle.division_eq`: the division map is `φ⁻¹ ∘ ψ`.
-* `TauCeti.OrthonormalFrameBundle.continuous_trivialFrame`: the identity frames
-  `TauCeti.OrthonormalFrameBundle.trivialFrame` form a continuous global section of the frame
-  bundle of a trivial bundle.
+* {forward}`Bundle.Trivialization.isEquivariant_orthonormalFrameBundleFiber_iff`: a trivialization
+  of the frame bundle gives an equivariant trivialization of
+  $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` exactly when it is equivariant over its base set.
+* {forward}`TauCeti.OrthonormalFrameBundle.division_eq`: the division map is
+  $`\varphi^{-1} \circ \psi`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_trivialFrame`: the identity frames
+  {forward}`TauCeti.OrthonormalFrameBundle.trivialFrame` form a continuous global section of the
+  frame bundle of a trivial bundle.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 4 (principal bundles) and Chapter 5, §§4–5 (the principal bundle of orthonormal
   frames).
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience (1963),
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience (1963),
   Chapter I, §5.
 -/
 
@@ -85,16 +103,17 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : Type*} {F : Type*} {E : B → Type*}
 
 namespace TauCeti.OrthonormalFrameBundle
 
-/-- The fibre over `b` of the orthonormal frame bundle of `E` modelled on `V`, as a family over the
-base: the linear isometric equivalences `V ≃ₗᵢ[𝕜] E b`. The model fibre `F` of `E` determines the
-topology of the total space (`TauCeti.OrthonormalFrameBundle.totalSpaceHomeomorph`). -/
+/-- The fibre over {lean}`b` of the orthonormal frame bundle of {lean}`E` modelled on {lean}`V`, as
+a family over the base: the linear isometric equivalences {lean}`V ≃ₗᵢ[𝕜] E b`. The model fibre
+{lean}`F` of {lean}`E` determines the topology of the total space
+({forward}`TauCeti.OrthonormalFrameBundle.totalSpaceHomeomorph`). -/
 @[ext]
 structure Fiber (𝕜 : Type*) [RCLike 𝕜] (F : Type*) (E : B → Type*)
     [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace 𝕜 (E x)] (V : Type*)
     [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (b : B) where
-  /-- Regard an orthonormal frame of `E b` as a point of the fibre over `b`. -/
+  /-- Regard an orthonormal frame of {lean}`E b` as a point of the fibre over {lean}`b`. -/
   ofFrame ::
-  /-- The orthonormal frame of `E b` underlying a point of the fibre over `b`. -/
+  /-- The orthonormal frame of {lean}`E b` underlying a point of the fibre over {lean}`b`. -/
   frame : V ≃ₗᵢ[𝕜] E b
 
 namespace Fiber
@@ -104,20 +123,20 @@ namespace Fiber
 theorem ofFrame_frame {b : B} (φ : Fiber 𝕜 F E V b) : ofFrame φ.frame = φ :=
   rfl
 
-/-- The frame carried by `ofFrame φ` is `φ`. -/
+/-- The frame carried by {lean}`ofFrame φ` is {lean}`φ`. -/
 @[simp]
 theorem frame_ofFrame {b : B} (φ : V ≃ₗᵢ[𝕜] E b) : (ofFrame φ : Fiber 𝕜 F E V b).frame = φ :=
   rfl
 
 variable [CompleteSpace V]
 
-/-- The right action of the unitary group `unitary (V →L[𝕜] V)` on the frames of a fibre by
-precomposition: `op g` carries the frame `φ` to `φ ∘ g`. -/
+/-- The right action of the unitary group {lean}`unitary (V →L[𝕜] V)` on the frames of a fibre by
+precomposition: $`\operatorname{op} g` carries the frame $`\varphi` to $`\varphi \circ g`. -/
 instance instSMul (b : B) : SMul (unitary (V →L[𝕜] V))ᵐᵒᵖ (Fiber 𝕜 F E V b) where
   smul g φ := ofFrame ((Unitary.linearIsometryEquiv g.unop).trans φ.frame)
 
-/-- The right precomposition action of `unitary (V →L[𝕜] V)` on `Fiber 𝕜 F E V b` is a monoid
-action. -/
+/-- The right precomposition action of {lean}`unitary (V →L[𝕜] V)` on {lean}`Fiber 𝕜 F E V b` is a
+monoid action. -/
 instance instMulAction (b : B) : MulAction (unitary (V →L[𝕜] V))ᵐᵒᵖ (Fiber 𝕜 F E V b) where
   -- By the definition of `smul`, both sides of each action law are points `ofFrame _`, so
   -- `congrArg ofFrame` reduces the law to an identity of linear isometric equivalences. In
@@ -134,7 +153,7 @@ theorem frame_smul_apply {b : B} (g : (unitary (V →L[𝕜] V))ᵐᵒᵖ) (φ :
     (g • φ).frame v = φ.frame ((g.unop : V →L[𝕜] V) v) :=
   rfl
 
-/-- The action reads a vector back through the adjoint `g⋆ = g⁻¹` of the unitary
+/-- The action reads a vector back through the adjoint $`g^\star = g^{-1}` of the unitary
 transformation. -/
 @[simp]
 theorem frame_smul_symm_apply {b : B} (g : (unitary (V →L[𝕜] V))ᵐᵒᵖ) (φ : Fiber 𝕜 F E V b)
@@ -149,8 +168,8 @@ section TotalSpace
 
 variable [CompleteSpace V]
 
-/-- The total space of `Fiber 𝕜 F E V` is the type `OrthonormalFrameBundle 𝕜 F E V` of pairs of a
-base point and a frame. -/
+/-- The total space of {lean}`Fiber 𝕜 F E V` is the type {lean}`OrthonormalFrameBundle 𝕜 F E V` of
+pairs of a base point and a frame. -/
 def totalSpaceEquiv :
     TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) ≃ OrthonormalFrameBundle 𝕜 F E V where
   toFun p := ⟨p.proj, p.snd.frame⟩
@@ -159,7 +178,7 @@ def totalSpaceEquiv :
   right_inv _ := rfl
 
 /-- The identification of the total space with the frame bundle sends a point of the fibre over
-`b` to the pair of `b` and its frame. -/
+$`b` to the pair of $`b` and its frame. -/
 @[simp]
 theorem totalSpaceEquiv_apply (p : TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)) :
     totalSpaceEquiv p = ⟨p.proj, p.snd.frame⟩ :=
@@ -192,18 +211,19 @@ theorem totalSpaceEquiv_symm_smul (g : (unitary (V →L[𝕜] V))ᵐᵒᵖ)
 
 variable [TopologicalSpace (TotalSpace F E)]
 
-/-- The topology on the total space of `Fiber 𝕜 F E V` making `totalSpaceEquiv` a homeomorphism
-onto the orthonormal frame bundle with its topology of pointwise convergence of frames. -/
+/-- The topology on the total space of {lean}`Fiber 𝕜 F E V` making {name}`totalSpaceEquiv` a
+homeomorphism onto the orthonormal frame bundle with its topology of pointwise convergence of
+frames. -/
 instance instTopologicalSpaceTotalSpace :
     TopologicalSpace (TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)) :=
   .induced totalSpaceEquiv inferInstance
 
-/-- Each fibre of `Fiber 𝕜 F E V` carries the subspace topology of the total space. -/
+/-- Each fibre of {lean}`Fiber 𝕜 F E V` carries the subspace topology of the total space. -/
 instance instTopologicalSpaceFiber (b : B) : TopologicalSpace (Fiber 𝕜 F E V b) :=
   .induced (TotalSpace.mk (F := unitary (V →L[𝕜] V)) b) inferInstance
 
-/-- The total space of `Fiber 𝕜 F E V` is homeomorphic to the orthonormal frame bundle
-`OrthonormalFrameBundle 𝕜 F E V`. -/
+/-- The total space of {lean}`Fiber 𝕜 F E V` is homeomorphic to the orthonormal frame bundle
+{lean}`OrthonormalFrameBundle 𝕜 F E V`. -/
 def totalSpaceHomeomorph :
     TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) ≃ₜ OrthonormalFrameBundle 𝕜 F E V :=
   totalSpaceEquiv.toHomeomorphOfIsInducing ⟨rfl⟩
@@ -230,8 +250,8 @@ open TauCeti TauCeti.OrthonormalFrameBundle
 
 variable [CompleteSpace V] [TopologicalSpace (TotalSpace F E)] [TopologicalSpace B]
 
-/-- A trivialization of the orthonormal frame bundle, as a trivialization of `Fiber 𝕜 F E V`: it
-reads a frame `φ` of `E b` as `t ⟨b, φ⟩`. -/
+/-- A trivialization of the orthonormal frame bundle, as a trivialization of {lean}`Fiber 𝕜 F E V`:
+it reads a frame $`\varphi` of $`E(b)` as $`t \langle b, \varphi\rangle`. -/
 def orthonormalFrameBundleFiber
     (t : Trivialization (unitary (V →L[𝕜] V)) (proj : OrthonormalFrameBundle 𝕜 F E V → B)) :
     Trivialization (unitary (V →L[𝕜] V)) (π (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)) :=
@@ -255,9 +275,9 @@ theorem orthonormalFrameBundleFiber_symm_apply (q : B × unitary (V →L[𝕜] V
 theorem baseSet_orthonormalFrameBundleFiber : (orthonormalFrameBundleFiber t).baseSet = t.baseSet :=
   (rfl)
 
-/-- A trivialization of the frame bundle gives an equivariant trivialization of `Fiber 𝕜 F E V`
-exactly when, over its base set, it intertwines the right action of the unitary group on frames
-with right multiplication on the fibre coordinate. -/
+/-- A trivialization of the frame bundle gives an equivariant trivialization of
+{lean}`Fiber 𝕜 F E V` exactly when, over its base set, it intertwines the right action of the
+unitary group on frames with right multiplication on the fibre coordinate. -/
 theorem isEquivariant_orthonormalFrameBundleFiber_iff :
     (orthonormalFrameBundleFiber t).IsEquivariant ↔
       ∀ p : OrthonormalFrameBundle 𝕜 F E V, p.proj ∈ t.baseSet →
@@ -266,8 +286,8 @@ theorem isEquivariant_orthonormalFrameBundleFiber_iff :
     (baseSet_orthonormalFrameBundleFiber t) proj_totalSpaceEquiv
     (orthonormalFrameBundleFiber_apply t) fun g p ↦ totalSpaceEquiv_smul (op g) p
 
-/-- The Gram–Schmidt trivialization of the frame bundle over a linear trivialization of `E` gives
-an equivariant trivialization of `Fiber 𝕜 F E V`. -/
+/-- The Gram–Schmidt trivialization of the frame bundle over a linear trivialization of {lean}`E`
+gives an equivariant trivialization of {lean}`Fiber 𝕜 F E V`. -/
 instance isEquivariant_orthonormalFrameBundleFiber_orthonormalFrameBundle [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [FiberBundle F E] [VectorBundle 𝕜 F E] [ContinuousFiberNorm F E]
     [FiniteDimensional 𝕜 V] (e : Trivialization F (π F E)) [e.IsLinear 𝕜] {ι : Type*} [Fintype ι]
@@ -288,16 +308,16 @@ variable [CompleteSpace V] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [ContinuousFiberNorm F E] [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 V]
 
 variable (𝕜 F E V) in
-/-- The preferred trivialization of `Fiber 𝕜 F E V` at `x`: the Gram–Schmidt trivialization of the
-frame bundle over the preferred trivialization of `E` at `x`, for the standard orthonormal basis of
-`V` and a basis of `F` indexed alike. -/
+/-- The preferred trivialization of {lean}`Fiber 𝕜 F E V` at {lean}`x`: the Gram–Schmidt
+trivialization of the frame bundle over the preferred trivialization of {lean}`E` at {lean}`x`, for
+the standard orthonormal basis of {lean}`V` and a basis of {lean}`F` indexed alike. -/
 def trivializationAtFiber (h : Module.finrank 𝕜 V = Module.finrank 𝕜 F) (x : B) :
     Trivialization (unitary (V →L[𝕜] V)) (π (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)) :=
   ((trivializationAt F E x).orthonormalFrameBundle
     (Module.finBasisOfFinrankEq 𝕜 F h.symm) (stdOrthonormalBasis 𝕜 V)).orthonormalFrameBundleFiber
 
-/-- The preferred trivialization of `Fiber 𝕜 F E V` at `x` transports the Gram–Schmidt
-trivialization of the frame bundle over the preferred trivialization of `E` at `x`. -/
+/-- The preferred trivialization of {lean}`Fiber 𝕜 F E V` at {lean}`x` transports the Gram–Schmidt
+trivialization of the frame bundle over the preferred trivialization of {lean}`E` at {lean}`x`. -/
 theorem trivializationAtFiber_def (h : Module.finrank 𝕜 V = Module.finrank 𝕜 F) (x : B) :
     trivializationAtFiber 𝕜 F E V h x =
       ((trivializationAt F E x).orthonormalFrameBundle (Module.finBasisOfFinrankEq 𝕜 F h.symm)
@@ -331,11 +351,12 @@ instance isEquivariant_trivializationAtFiber (h : Module.finrank 𝕜 V = Module
 
 variable [hV : Fact (Module.finrank 𝕜 V = Module.finrank 𝕜 F)]
 
-/-- When `V` has the dimension of the finite-dimensional model fibre `F`, the orthonormal frames
-`Fiber 𝕜 F E V` form a fibre bundle with fibre the unitary group of `V`. Its atlas consists of the
-Gram–Schmidt trivializations over the trivializations in the atlas of `E`, for all bases of `F` and
-orthonormal bases of `V` indexed by `Fin (Module.finrank 𝕜 V)`, and its preferred trivialization at
-`x` is `trivializationAtFiber`, the one over the preferred trivialization of `E` at `x`. -/
+/-- When {lean}`V` has the dimension of the finite-dimensional model fibre {lean}`F`, the
+orthonormal frames {lean}`Fiber 𝕜 F E V` form a fibre bundle with fibre the unitary group of
+{lean}`V`. Its atlas consists of the Gram–Schmidt trivializations over the trivializations in the
+atlas of {lean}`E`, for all bases of {lean}`F` and orthonormal bases of {lean}`V` indexed by
+{lean}`Fin (Module.finrank 𝕜 V)`, and its preferred trivialization at $`x` is
+{name}`trivializationAtFiber`, the one over the preferred trivialization of {lean}`E` at $`x`. -/
 instance instFiberBundleFiber : FiberBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) where
   totalSpaceMk_isInducing' _ := ⟨rfl⟩
   trivializationAtlas' :=
@@ -354,26 +375,27 @@ theorem trivializationAt_fiber (x : B) :
       trivializationAtFiber 𝕜 F E V hV.out x :=
   rfl
 
-/-- The preferred trivialization of `Fiber 𝕜 F E V` at `x` has the base set of the preferred
-trivialization of `E` at `x`. -/
+/-- The preferred trivialization of {lean}`Fiber 𝕜 F E V` at {lean}`x` has the base set of the
+preferred trivialization of {lean}`E` at {lean}`x`. -/
 @[simp]
 theorem baseSet_trivializationAt_fiber (x : B) :
     (trivializationAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) x).baseSet =
       (trivializationAt F E x).baseSet :=
   baseSet_trivializationAtFiber hV.out x
 
-/-- When `V` has the dimension of the finite-dimensional model fibre `F`, the orthonormal frames
-`Fiber 𝕜 F E V` form a principal bundle with structure group the unitary group of `V`, acting on
-the right by precomposition. -/
+/-- When {lean}`V` has the dimension of the finite-dimensional model fibre {lean}`F`, the
+orthonormal frames {lean}`Fiber 𝕜 F E V` form a principal bundle with structure group the unitary
+group of {lean}`V`, acting on the right by precomposition. -/
 instance instPrincipalBundleFiber : PrincipalBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) where
   isEquivariant_trivialization' _ ht := by
     obtain ⟨e, _, c, b, rfl⟩ := ht.out
     infer_instance
 
 variable (F) in
-/-- The Gram–Schmidt frame at `y` of the preferred trivialization of `E` at `b`, for the bases used
-by `TauCeti.OrthonormalFrameBundle.trivializationAtFiber`: the frame in which the preferred
-trivialization of `Fiber 𝕜 F E V` at `b` reads frames over its base set. -/
+/-- The Gram–Schmidt frame at {lean}`y` of the preferred trivialization of {lean}`E` at {lean}`b`,
+for the bases used by {name}`TauCeti.OrthonormalFrameBundle.trivializationAtFiber`: the frame in
+which the preferred trivialization of {lean}`Fiber 𝕜 F E V` at {lean}`b` reads frames over its base
+set. -/
 abbrev chartFrame (b y : B) : V ≃ₗᵢ[𝕜] E y :=
   (trivializationAt F E b).orthonormalFrameAt (Module.finBasisOfFinrankEq 𝕜 F hV.out.symm)
     (stdOrthonormalBasis 𝕜 V) y
@@ -388,9 +410,9 @@ variable [CompleteSpace V] [TopologicalSpace B]
   [PrincipalBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)]
 
 /-- For any principal bundle structure on the orthonormal frames, such as
-`TauCeti.OrthonormalFrameBundle.instPrincipalBundleFiber`, the division map sends two frames
-`φ, ψ` of `E b` to the unitary transformation `φ⁻¹ ∘ ψ` of `V`
-(`TauCeti.OrthonormalFrameBundle.frameDivision`). -/
+{name}`TauCeti.OrthonormalFrameBundle.instPrincipalBundleFiber`, the division map sends two frames
+$`\varphi, \psi` of {lean}`E b` to the unitary transformation $`\varphi^{-1} \circ \psi` of
+{lean}`V` ({name}`TauCeti.OrthonormalFrameBundle.frameDivision`). -/
 theorem division_eq {b : B} (φ ψ : Fiber 𝕜 F E V b) :
     PrincipalBundle.division (unitary (V →L[𝕜] V)) φ ψ = frameDivision φ.frame ψ.frame := by
   refine PrincipalBundle.division_eq_iff.2 (Fiber.ext ?_)
@@ -402,11 +424,11 @@ end Division
 section Trivial
 
 variable (B) in
-/-- The identity frame of the trivial bundle `B × V` at each point. -/
+/-- The identity frame of the trivial bundle $`B \times V` at each point. -/
 def trivialFrame (b : B) : Fiber 𝕜 V (Trivial B V) V b :=
   .ofFrame (LinearIsometryEquiv.refl 𝕜 V)
 
-/-- The identity frame of the trivial bundle is the identity of `V`. -/
+/-- The identity frame of the trivial bundle is the identity of {lean}`V`. -/
 @[simp]
 theorem frame_trivialFrame (b : B) : (trivialFrame B b : Fiber 𝕜 V (Trivial B V) V b).frame =
     LinearIsometryEquiv.refl 𝕜 V :=
@@ -414,7 +436,7 @@ theorem frame_trivialFrame (b : B) : (trivialFrame B b : Fiber 𝕜 V (Trivial B
 
 variable [CompleteSpace V] [TopologicalSpace B]
 
-/-- The identity frames form a continuous global section of the frame bundle of `B × V`. -/
+/-- The identity frames form a continuous global section of the frame bundle of $`B \times V`. -/
 theorem continuous_trivialFrame :
     Continuous fun b ↦
       TotalSpace.mk' (unitary (V →L[𝕜] V)) b (trivialFrame (𝕜 := 𝕜) (V := V) B b) :=
@@ -440,8 +462,9 @@ variable [CompleteSpace V] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [ContinuousFiberNorm F E] [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 V]
   [Fact (Module.finrank 𝕜 V = Module.finrank 𝕜 F)]
 
-/-- A trivialization belongs to the atlas of the orthonormal frame bundle `Fiber 𝕜 F E V` exactly
-when it is the Gram–Schmidt trivialization over a trivialization in the atlas of `E`. -/
+/-- A trivialization belongs to the atlas of the orthonormal frame bundle {lean}`Fiber 𝕜 F E V`
+exactly when it is the Gram–Schmidt trivialization over a trivialization in the atlas of {lean}`E`.
+-/
 theorem memTrivializationAtlas_orthonormalFrameBundleFiber_iff
     (t : Trivialization (unitary (V →L[𝕜] V)) (π (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V))) :
     MemTrivializationAtlas t ↔
@@ -451,8 +474,8 @@ theorem memTrivializationAtlas_orthonormalFrameBundleFiber_iff
         t = (e.orthonormalFrameBundle c b).orthonormalFrameBundleFiber :=
   ⟨fun h ↦ h.out, fun h ↦ ⟨h⟩⟩
 
-/-- The Gram–Schmidt trivialization of `Fiber 𝕜 F E V` over a trivialization in the atlas of `E`
-belongs to the atlas of the orthonormal frame bundle. -/
+/-- The Gram–Schmidt trivialization of {lean}`Fiber 𝕜 F E V` over a trivialization in the atlas of
+{lean}`E` belongs to the atlas of the orthonormal frame bundle. -/
 instance memTrivializationAtlas_orthonormalFrameBundleFiber_orthonormalFrameBundle
     (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
     (c : Module.Basis (Fin (Module.finrank 𝕜 V)) 𝕜 F)

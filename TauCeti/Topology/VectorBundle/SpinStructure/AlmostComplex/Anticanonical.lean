@@ -11,66 +11,77 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Determinant
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant line of the canonical `Spinᶜ` structure is the anticanonical line
+# The determinant line of the canonical $`\operatorname{Spin}^c` structure is the anticanonical line
 
-Let `E → X` be a rank-four real vector bundle with fibre inner products and a continuous fibrewise
-orthogonal complex structure `J`, and let `𝔰` be its canonical `Spinᶜ` structure
-(`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), built from the unitary frames `P` of
-`(E, J)` and a unitary frame `e` of the model `(ℝ⁴, J₀)`, `J₀ e₀ = e₁` and `J₀ e₂ = e₃`. Its
-determinant line is the line `P ×_{det_ℂ} ℂ` associated to the unitary frames by the complex
-determinant (`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv`). This file identifies
-it with the **anticanonical line** `K⁻¹ = Λ²_ℂ (E, J)`, the determinant line of `E` regarded as a
-complex vector bundle `Jc.Fiber` through a continuous complex structure `Jc` agreeing with `J`
-(`TauCeti.Bundle.ContinuousComplexStructure`, `TauCeti.DetBundle`). For an almost Hermitian
-four-manifold, with `E` its tangent bundle, this is the identification `L_can ≃ K⁻¹` of the
-determinant line of the canonical `Spinᶜ` structure.
+Let $`E \to X` be a rank-four real vector bundle with fibre inner products and a continuous
+fibrewise orthogonal complex structure $`J`, and let $`\mathfrak{s}` be its canonical
+$`\operatorname{Spin}^c` structure ({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`),
+built from the unitary frames $`P` of $`(E, J)` and a unitary frame $`e` of the model
+$`(\mathbb{R}^4, J_0)`, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`. Its determinant line is the line
+$`P \times_{\det_{\mathbb{C}}} \mathbb{C}` associated to the unitary frames by the complex
+determinant ({name}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquiv`). This file
+identifies it with the *anticanonical line* $`K^{-1} = \Lambda^2_{\mathbb{C}} (E, J)`, the
+determinant line of $`E` regarded as a complex vector bundle
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`Jc` through a continuous complex
+structure $`J_c` agreeing with $`J` ({name}`TauCeti.Bundle.ContinuousComplexStructure`,
+{name}`TauCeti.DetBundle`). For an almost Hermitian four-manifold, with $`E` its tangent bundle,
+this is the identification $`L_{\mathrm{can}} \simeq K^{-1}` of the determinant line of the
+canonical $`\operatorname{Spin}^c` structure.
 
-A unitary frame `p` over `x` gives the basis `(p e₀, p e₂)` of the complex vector space
-`(E x, J x)` (`TauCeti.OrthonormalFrameBundle.unitaryFrameBasis`), whose wedge `p e₀ ∧ p e₂`
-(`TauCeti.OrthonormalFrameBundle.unitaryFrameWedge`) is a nonzero vector of `Λ²_ℂ (E x, J x)`.
-Changing the frame by a unitary transformation `g` of `(ℝ⁴, J₀)` changes this basis by the unitary
-matrix of `g` in the model frame `e`
-(`OrthonormalBasis.coe_centralizerToUnitaryGroup_apply_eq_inner`), so it multiplies the wedge by
-the complex determinant of `g` (`TauCeti.OrthonormalFrameBundle.unitaryFrameWedge_smul`), the
-character defining `P ×_{det_ℂ} ℂ`. Hence `[p, w] ↦ w (p e₀ ∧ p e₂)` is a well-defined complex
-linear isomorphism `P ×_{det_ℂ} ℂ ≃ Λ²_ℂ (E, J)` on every fibre
-(`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv`). It is continuous on total spaces, because
-the wedge of continuously varying frames is continuous
-(`TauCeti.DetBundle.continuous_totalSpaceMk_ιMulti`). Consequently the first Chern class of the
-canonical `Spinᶜ` structure is the first Chern class `c₁(E, J)` of the complex vector bundle
-`(E, J)`
-(`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`),
+A unitary frame $`p` over $`x` gives the basis $`(p e_0, p e_2)` of the complex vector space
+$`(E(x), J(x))` ({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameBasis`), whose wedge
+$`p e_0 \land p e_2` ({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameWedge`) is a nonzero
+vector of $`\Lambda^2_{\mathbb{C}} (E(x), J(x))`. Changing the frame by a unitary transformation
+$`g` of $`(\mathbb{R}^4, J_0)` changes this basis by the unitary matrix of $`g` in the model frame
+$`e` ({name}`OrthonormalBasis.coe_centralizerToUnitaryGroup_apply_eq_inner`), so it multiplies the
+wedge by the complex determinant of $`g`
+({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameWedge_smul`), the character defining
+$`P \times_{\det_{\mathbb{C}}} \mathbb{C}`. Hence $`[p, w] \mapsto w (p e_0 \land p e_2)` is a
+well-defined complex linear isomorphism
+$`P \times_{\det_{\mathbb{C}}} \mathbb{C} \simeq \Lambda^2_{\mathbb{C}} (E, J)` on every fibre
+({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv`). It is continuous on total spaces,
+because the wedge of continuously varying frames is continuous
+({name}`TauCeti.DetBundle.continuous_totalSpaceMk_ιMulti`). Consequently the first Chern class of
+the canonical $`\operatorname{Spin}^c` structure is the first Chern class $`c_1(E, J)` of the
+complex vector bundle $`(E, J)`
+({forward}`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`),
 the first Chern class of its anticanonical line.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.unitaryFrameBasis`: the complex basis `(p e₀, p e₂)` of
-  `(E x, J x)` given by a unitary frame `p`.
-* `TauCeti.OrthonormalFrameBundle.unitaryFrameWedge`: its wedge `p e₀ ∧ p e₂` in `Λ²_ℂ (E x, J x)`.
-* `TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv`: the isomorphism
-  `P ×_{det_ℂ} ℂ ≃ Λ²_ℂ (E, J)`, `[p, w] ↦ w (p e₀ ∧ p e₂)`.
-* `TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`: the isomorphism of the
-  determinant line of the canonical `Spinᶜ` structure with `Λ²_ℂ (E, J)`,
-  `[[p, 1], w] ↦ w (p e₀ ∧ p e₂)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameBasis`: the complex basis $`(p e_0, p e_2)`
+  of $`(E(x), J(x))` given by a unitary frame $`p`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameWedge`: its wedge $`p e_0 \land p e_2` in
+  $`\Lambda^2_{\mathbb{C}} (E(x), J(x))`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv`: the isomorphism
+  $`P \times_{\det_{\mathbb{C}}} \mathbb{C} \simeq \Lambda^2_{\mathbb{C}} (E, J)`,
+  $`[p, w] \mapsto w (p e_0 \land p e_2)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`: the isomorphism
+  of the determinant line of the canonical $`\operatorname{Spin}^c` structure with
+  $`\Lambda^2_{\mathbb{C}} (E, J)`, $`[[p, 1], w] \mapsto w (p e_0 \land p e_2)`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.unitaryFrameWedge_smul`: the wedge of `p • g` is `det_ℂ g` times
-  the wedge of `p`.
-* `TauCeti.OrthonormalFrameBundle.continuous_unitaryFrameWedge`,
-  `TauCeti.OrthonormalFrameBundle.continuous_unitaryFrameDetEquiv`,
-  `TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineEquivDetBundle`: continuity on
-  total spaces.
-* `TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`:
-  `c₁(𝔰) = c₁(E, J)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameWedge_smul`: the wedge of $`p \cdot g` is
+  $`\det_{\mathbb{C}} g` times the wedge of $`p`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_unitaryFrameWedge`,
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_unitaryFrameDetEquiv`,
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineEquivDetBundle`:
+  continuity on total spaces.
+* {forward}`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`:
+  $`c_1(\mathfrak{s}) = c_1(E, J)`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D
-  (the canonical `Spinᶜ` structure of an almost complex manifold has determinant line `K⁻¹`).
-* C. Okonek, A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D (the
+  canonical $`\operatorname{Spin}^c` structure of an almost complex manifold has determinant line
+  $`K^{-1}`).
+* C. Okonek, A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.4.
 -/
@@ -100,7 +111,7 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [Nor
   {Jc : Bundle.ContinuousComplexStructure F E} (hJc : ∀ x v, Jc x v = J x v)
 
 include hJc in
-/-- A unitary frame `p` carries the model complex structure `J₀` to `Jc`. -/
+/-- A unitary frame {lean}`p` carries the model complex structure {lean}`J₀` to {lean}`Jc`. -/
 private theorem almostComplexStructureAt_frame_apply {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (v : EuclideanSpace ℝ (Fin 4)) :
     Jc.almostComplexStructureAt x (p.val.frame v) =
@@ -109,9 +120,9 @@ private theorem almostComplexStructureAt_frame_apply {x : X}
   exact (mk_mem_unitaryFrames_iff.1 p.property v).symm
 
 include h₀ h₂ hJc in
-/-- **The complex frame of a unitary frame.** A unitary frame `p` over `x` with values `p e₀,
-p e₁, p e₂, p e₃` on the model frame `e`, `J₀ e₀ = e₁` and `J₀ e₂ = e₃`, gives the basis
-`(p e₀, p e₂)` of the complex vector space `(E x, J x)`. -/
+/-- *The complex frame of a unitary frame.* A unitary frame {lean}`p` over {lean}`x` with values
+$`p e_0, p e_1, p e_2, p e_3` on the model frame {lean}`e`, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`,
+gives the basis $`(p e_0, p e_2)` of the complex vector space {lean}`(E x, J x)`. -/
 def unitaryFrameBasis {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     Basis (Fin 2) ℂ (Jc.Fiber x) :=
   AlmostComplexStructure.basisOfOrthonormalBasisFinFour (J := Jc.almostComplexStructureAt x)
@@ -120,7 +131,7 @@ def unitaryFrameBasis {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     (by simp [almostComplexStructureAt_frame_apply hJc, h₂])
 
 include h₀ h₂ hJc in
-/-- The vectors of the complex frame of `p` are `p e₀` and `p e₂`. -/
+/-- The vectors of the complex frame of {lean}`p` are $`p e_0` and $`p e_2`. -/
 @[simp]
 theorem unitaryFrameBasis_apply {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (j : Fin 2) :
     unitaryFrameBasis h₀ h₂ hJc p j = p.val.frame (e ⟨2 * j.val, by omega⟩) := by
@@ -131,8 +142,8 @@ theorem unitaryFrameBasis_apply {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF
       (J := Jc.almostComplexStructureAt x) (e := e.map p.val.frame) _ _).trans (by simp)
 
 include h₀ h₂ hJc in
-/-- The `k`-th coordinate of `p v` in the complex frame of `p` is
-`⟪e (2k), v⟫ + i ⟪e (2k + 1), v⟫`. -/
+/-- The {lean}`k`-th coordinate of $`p v` in the complex frame of {lean}`p` is
+$`\langle e(2k), v \rangle + i \langle e(2k + 1), v \rangle`. -/
 @[simp]
 theorem unitaryFrameBasis_repr_frame_apply {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (v : EuclideanSpace ℝ (Fin 4)) (k : Fin 2) :
@@ -147,7 +158,7 @@ theorem unitaryFrameBasis_repr_frame_apply {x : X} (p : (unitaryFrameLift hJ hJ�
       (J := Jc.almostComplexStructureAt x) (e := e.map p.val.frame) _ _ _).trans
       (by simp)
 
-/-- The frame of `p • g` is the frame of `p` precomposed with `g`. -/
+/-- The frame of $`p \cdot g` is the frame of {lean}`p` precomposed with {lean}`g`. -/
 private theorem frame_smul {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (g : Subgroup.centralizer {J₀}) (v : EuclideanSpace ℝ (Fin 4)) :
     (op g • p).val.frame v = p.val.frame (((g : unitary (EuclideanSpace ℝ (Fin 4) →L[ℝ]
@@ -155,8 +166,9 @@ private theorem frame_smul {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x
   Fiber.frame_smul_apply _ _ _
 
 include h₀ h₂ hJc in
-/-- **The complex frame changes by the unitary matrix of the rotation.** The matrix of the complex
-frame of `p • g` in that of `p` is the unitary matrix of `g` in the model frame `e`. -/
+/-- *The complex frame changes by the unitary matrix of the rotation.* The matrix of the complex
+frame of $`p \cdot g` in that of {lean}`p` is the unitary matrix of {lean}`g` in the model frame
+{lean}`e`. -/
 theorem unitaryFrameBasis_toMatrix_unitaryFrameBasis_smul {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (g : Subgroup.centralizer {J₀}) :
     (unitaryFrameBasis h₀ h₂ hJc p).toMatrix (unitaryFrameBasis h₀ h₂ hJc (op g • p)) =
@@ -174,15 +186,17 @@ private theorem finrank_model_eq_two (hF : finrank ℝ F = 4) : finrank ℂ G = 
   omega
 
 include h₀ h₂ hJc in
-/-- **The wedge of a unitary frame**: `p e₀ ∧ p e₂` in the complex determinant line
-`Λ²_ℂ (E x, J x)`, the fibre of `TauCeti.DetBundle ℂ G Jc.Fiber` over `x`. -/
+/-- *The wedge of a unitary frame*: $`p e_0 \land p e_2` in the complex determinant line
+$`\Lambda^2_{\mathbb{C}} (E(x), J(x))`, the fibre of {lean}`TauCeti.DetBundle ℂ G Jc.Fiber` over
+{lean}`x`. -/
 def unitaryFrameWedge {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     DetBundle ℂ G Jc.Fiber x :=
   (DetBundle.linearEquiv ℂ G Jc.Fiber x).symm (exteriorPower.ιMulti ℂ (finrank ℂ G)
     ((unitaryFrameBasis h₀ h₂ hJc p).reindex (finCongr (finrank_model_eq_two hF).symm)))
 
 include h₀ h₂ hJc in
-/-- The wedge of a unitary frame `p` is `p e₀ ∧ p e₂`, the wedge of the vectors `p (e (2i))`. -/
+/-- The wedge of a unitary frame {lean}`p` is $`p e_0 \land p e_2`, the wedge of the vectors
+$`p(e(2i))`. -/
 theorem unitaryFrameWedge_eq_ιMulti {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     unitaryFrameWedge (G := G) h₀ h₂ hJc p =
       (DetBundle.linearEquiv ℂ G Jc.Fiber x).symm (exteriorPower.ιMulti ℂ (finrank ℂ G)
@@ -198,9 +212,9 @@ theorem unitaryFrameWedge_eq_ιMulti {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ�
   rfl
 
 include h₀ h₂ hJc in
-/-- **The wedge of a unitary frame transforms by the complex determinant**: the wedge of `p • g`
-is `det_ℂ g` times the wedge of `p`, `det_ℂ g` the determinant of the unitary matrix of `g` in the
-model frame `e`. -/
+/-- *The wedge of a unitary frame transforms by the complex determinant*: the wedge of $`p \cdot g`
+is $`\det_{\mathbb{C}} g` times the wedge of {lean}`p`, $`\det_{\mathbb{C}} g` the determinant of
+the unitary matrix of {lean}`g` in the model frame {lean}`e`. -/
 theorem unitaryFrameWedge_smul {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (g : Subgroup.centralizer {J₀}) :
     unitaryFrameWedge (G := G) h₀ h₂ hJc (op g • p) =
@@ -228,8 +242,9 @@ theorem unitaryFrameWedge_ne_zero {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ 
 
 include hJc in
 variable (hJ hJ₂ hJ₀ hF e) in
-/-- The complex linear map `[p, w] ↦ w (p e₀ ∧ p e₂)` from `P ×_{det_ℂ} ℂ` to `Λ²_ℂ (E x, J x)`,
-descended from the unitary frames (`unitaryFrameDetLinearMap_mk`). -/
+/-- The complex linear map $`[p, w] \mapsto w (p e_0 \land p e_2)` from
+$`P \times_{\det_{\mathbb{C}}} \mathbb{C}` to $`\Lambda^2_{\mathbb{C}} (E(x), J(x))`, descended from
+the unitary frames ({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameDetLinearMap_mk`). -/
 private def unitaryFrameDetLinearMap (x : X) :
     AssociatedBundle (Subgroup.centralizer {J₀}) (unitaryFrameLift hJ hJ₂ hJ₀ hF).P
         (SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)) x
@@ -239,7 +254,7 @@ private def unitaryFrameDetLinearMap (x : X) :
       SpinCStructure.LiftDeterminantModel.toComplex.toLinearEquiv.toLinearMap
 
 include hJc in
-/-- The comparison sends `[p, w]` to `w (p e₀ ∧ p e₂)`, in every unitary frame `p`. -/
+/-- The comparison sends $`[p, w]` to $`w (p e_0 \land p e_2)`, in every unitary frame {lean}`p`. -/
 private theorem unitaryFrameDetLinearMap_mk {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (w : SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)) :
     unitaryFrameDetLinearMap (G := G) hJ hJ₂ hJ₀ hF e h₀ h₂ hJc x (AssociatedBundle.mk _ p w) =
@@ -273,8 +288,8 @@ private theorem continuous_frame_apply (v : EuclideanSpace ℝ (Fin 4)) :
 
 
 include h₀ h₂ hJc in
-/-- **The wedge of unitary frames is continuous** on the total space of the unitary frame
-bundle, with values in the total space of `Λ²_ℂ (E, J)`. -/
+/-- *The wedge of unitary frames is continuous* on the total space of the unitary frame
+bundle, with values in the total space of $`\Lambda^2_{\mathbb{C}} (E, J)`. -/
 theorem continuous_unitaryFrameWedge :
     Continuous fun p : TotalSpace (Subgroup.centralizer {J₀}) (unitaryFrameLift hJ hJ₂ hJ₀ hF).P ↦
       TotalSpace.mk' ℂ p.proj (unitaryFrameWedge (G := G) h₀ h₂ hJc p.snd) := by
@@ -288,9 +303,10 @@ theorem continuous_unitaryFrameWedge :
 variable (hJ hJ₂ hJ₀ hF e)
 
 include hJc in
-/-- **The determinant line `P ×_{det_ℂ} ℂ` is the anticanonical line** `Λ²_ℂ (E, J)`, at a
-fibre: the complex linear isomorphism sending `[p, w]` to `w (p e₀ ∧ p e₂)` in every unitary frame
-`p` (`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv_mk`). -/
+/-- *The determinant line $`P \times_{\det_{\mathbb{C}}} \mathbb{C}` is the anticanonical line*
+$`\Lambda^2_{\mathbb{C}} (E, J)`, at a fibre: the complex linear isomorphism sending $`[p, w]` to
+$`w (p e_0 \land p e_2)` in every unitary frame $`p`
+({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv_mk`). -/
 def unitaryFrameDetEquiv (x : X) :
     AssociatedBundle (Subgroup.centralizer {J₀}) (unitaryFrameLift hJ hJ₂ hJ₀ hF).P
         (SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)) x
@@ -310,7 +326,7 @@ def unitaryFrameDetEquiv (x : X) :
 
 variable {hJ hJ₂ hJ₀ hF e}
 
-/-- The anticanonical comparison sends `[p, w]` to `w (p e₀ ∧ p e₂)`. -/
+/-- The anticanonical comparison sends $`[p, w]` to $`w (p e_0 \land p e_2)`. -/
 @[simp]
 theorem unitaryFrameDetEquiv_mk {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (w : SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂)) :
@@ -322,7 +338,7 @@ theorem unitaryFrameDetEquiv_mk {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF
   -- rewrite lemma for the coercion of such a `ContinuousLinearEquiv` structure instance.
   rfl
 
-/-- **The anticanonical comparison is continuous** on total spaces. -/
+/-- *The anticanonical comparison is continuous* on total spaces. -/
 theorem continuous_unitaryFrameDetEquiv :
     Continuous fun v : TotalSpace
         (SpinCStructure.LiftDeterminantModel (unitarySpinCLiftContinuousMonoidHom hJ₀ e h₀ h₂))
@@ -339,12 +355,12 @@ theorem continuous_unitaryFrameDetEquiv :
 
 variable (hJ hJ₂ hJ₀ hF e)
 
-/-- **The determinant line of the canonical `Spinᶜ` structure is the anticanonical line**
-`Λ²_ℂ (E, J)`, at a fibre: the complex linear isomorphism sending `[[p, 1], w]` to
-`w (p e₀ ∧ p e₂)` for every unitary frame `p`
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle_mk_inl`). It is continuous
-on total spaces
-(`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineEquivDetBundle`). -/
+/-- *The determinant line of the canonical $`\operatorname{Spin}^c` structure is the anticanonical
+line* $`\Lambda^2_{\mathbb{C}} (E, J)`, at a fibre: the complex linear isomorphism sending
+$`[[p, 1], w]` to $`w (p e_0 \land p e_2)` for every unitary frame $`p`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle_mk_inl`). It is
+continuous on total spaces
+({forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineEquivDetBundle`). -/
 def canonicalDeterminantLineEquivDetBundle (x : X) :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).determinantLine x ≃L[ℂ]
       DetBundle ℂ G Jc.Fiber x :=
@@ -353,8 +369,8 @@ def canonicalDeterminantLineEquivDetBundle (x : X) :
 
 variable {hJ hJ₂ hJ₀ hF e}
 
-/-- The identification of the determinant line with `Λ²_ℂ (E, J)` sends `[[p, 1], w]` to
-`w (p e₀ ∧ p e₂)`. -/
+/-- The identification of the determinant line with $`\Lambda^2_{\mathbb{C}} (E, J)` sends
+$`[[p, 1], w]` to $`w (p e_0 \land p e_2)`. -/
 @[simp]
 theorem canonicalDeterminantLineEquivDetBundle_mk_inl {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (w : SpinCStructure.DeterminantModel 4) :
@@ -363,8 +379,8 @@ theorem canonicalDeterminantLineEquivDetBundle_mk_inl {x : X}
       SpinCStructure.DeterminantModel.toComplex w • unitaryFrameWedge (G := G) h₀ h₂ hJc p := by
   simp [canonicalDeterminantLineEquivDetBundle]
 
-/-- **The identification of the determinant line with `Λ²_ℂ (E, J)` is continuous** on total
-spaces. -/
+/-- *The identification of the determinant line with $`\Lambda^2_{\mathbb{C}} (E, J)` is continuous*
+on total spaces. -/
 theorem continuous_canonicalDeterminantLineEquivDetBundle :
     Continuous fun v : TotalSpace (SpinCStructure.DeterminantModel 4)
         (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).determinantLine ↦
@@ -374,9 +390,9 @@ theorem continuous_canonicalDeterminantLineEquivDetBundle :
     (continuous_canonicalDeterminantLineEquiv hJ hJ₂ hJ₀ hF e h₀ h₂)).congr fun _ ↦ (rfl)
 
 include hJc in
-/-- **The first Chern class of the canonical `Spinᶜ` structure** of a complex structure `J` is the
-first Chern class `c₁(E, J)` of `E` as a complex vector bundle, that of its anticanonical line
-`Λ²_ℂ (E, J)`. -/
+/-- *The first Chern class of the canonical $`\operatorname{Spin}^c` structure* of a complex
+structure {lean}`J` is the first Chern class $`c_1(E, J)` of {lean}`E` as a complex vector bundle,
+that of its anticanonical line $`\Lambda^2_{\mathbb{C}} (E, J)`. -/
 theorem firstChernClass_canonicalSpinCStructure_eq_firstChernClass :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).firstChernClass =
       TauCeti.firstChernClass G Jc.Fiber := by

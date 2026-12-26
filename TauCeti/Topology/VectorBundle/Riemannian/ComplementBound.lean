@@ -8,24 +8,29 @@ module
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Topology.VectorBundle.Complementary.Projection
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly bounded projections onto complementary bundle subspaces
 
-Let `E` be a continuous Riemannian vector bundle with finite-dimensional model fibre, and let
-`V x` and `W x` be complementary subspaces of the fibres over the points `x` of a compact set
-`Λ`, whose carriers are closed over `Λ`. Then the projections onto `V x` along `W x` are bounded
-by one constant for all `x ∈ Λ` (`TauCeti.BundleSubspace.exists_norm_projection_le`).
+Let $`E` be a continuous Riemannian vector bundle with finite-dimensional model fibre, and let
+$`V(x)` and $`W(x)` be complementary subspaces of the fibres over the points $`x` of a compact set
+$`\Lambda`, whose carriers are closed over $`\Lambda`. Then the projections onto $`V(x)` along
+$`W(x)` are bounded by one constant for all $`x \in \Lambda`
+({forward}`TauCeti.BundleSubspace.exists_norm_projection_le`).
 
-Near each point `x₀ ∈ Λ`, the projection in the trivialization at `x₀` is continuous
-(`TauCeti.BundleSubspace.continuousAt_projectionInCoordinates`), so its norm is bounded near
-`x₀`, and the coordinate maps of this trivialization and their inverses have norms bounded near
-`x₀` (`eventually_norm_trivializationAt_lt`, `eventually_norm_symmL_trivializationAt_lt`). This
-bounds the fibre projections near `x₀`, and compactness of `Λ` makes the bound uniform.
+Near each point $`x_0 \in \Lambda`, the projection in the trivialization at $`x_0` is continuous
+({name}`TauCeti.BundleSubspace.continuousAt_projectionInCoordinates`), so its norm is bounded near
+$`x_0`, and the coordinate maps of this trivialization and their inverses have norms bounded near
+$`x_0` ({name}`eventually_norm_trivializationAt_lt`,
+{name}`eventually_norm_symmL_trivializationAt_lt`). This bounds the fibre projections near $`x_0`,
+and compactness of $`\Lambda` makes the bound uniform.
 
 ## Main results
 
-* `TauCeti.BundleSubspace.exists_norm_projection_le`: the uniform bound.
+* {forward}`TauCeti.BundleSubspace.exists_norm_projection_le`: the uniform bound.
 -/
 
 public section
@@ -74,9 +79,9 @@ private theorem exists_eventually_norm_projection_le (x₀ : Λ) :
     _ = C₂ * R * C₁ * ‖u‖ := by ring
 
 include hV hW in
-/-- **Uniformly bounded projections.** Over a compact set `Λ`, the projections onto `V x` along
-a complementary `W x` are bounded by one constant for all `x ∈ Λ`, when both families have
-closed carriers over `Λ`. -/
+/-- *Uniformly bounded projections.* Over a compact set {lean}`Λ`, the projections onto $`V(x)`
+along a complementary $`W(x)` are bounded by one constant for all $`x \in \Lambda`, when both
+families have closed carriers over {lean}`Λ`. -/
 theorem exists_norm_projection_le (hΛ : IsCompact Λ) :
     ∃ C, 0 < C ∧ ∀ x : Λ, ∀ u : E (x : B), ‖(V x).projection (W x) (hcompl x) u‖ ≤ C * ‖u‖ := by
   have : CompactSpace Λ := isCompact_iff_compactSpace.mp hΛ

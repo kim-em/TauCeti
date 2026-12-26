@@ -19,21 +19,25 @@ import TauCeti.Topology.VectorBundle.Riemannian.Basic
 import TauCeti.Topology.VectorBundle.Riemannian.Existence
 import TauCeti.Topology.VectorBundle.Riemannian.FiniteDimensional
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant Riemannian metrics by Haar averaging
 
-Let a compact group `G` act continuously on a real vector bundle `E → M` with finite-dimensional
-fibres, by linear isomorphisms of the fibres covering an action on `M`
-(`TauCeti.LinearBundleAction`), and let `μ` be a nonzero finite left-invariant measure on `G`, such
-as its Haar measure. Averaging a continuous Riemannian metric `h` over `G`,
-`h_G y (u, v) = ∫ h (g⁻¹ • y) (g⁻¹ • u, g⁻¹ • v) dμ(g)`, gives a continuous Riemannian metric
-(`TauCeti.LinearBundleAction.averageMetric`) for which every element of `G` acts isometrically
-(`TauCeti.LinearBundleAction.inner_averageMetric_apply_apply`). Read with the fibres carrying this
-metric, the action is an isometric bundle action
-(`TauCeti.LinearBundleAction.toIsometricBundleAction`). Over a normal paracompact base some
+Let a compact group $`G` act continuously on a real vector bundle $`E \to M` with finite-dimensional
+fibres, by linear isomorphisms of the fibres covering an action on $`M`
+({name}`TauCeti.LinearBundleAction`), and let $`\mu` be a nonzero finite left-invariant measure on
+$`G`, such as its Haar measure. Averaging a continuous Riemannian metric $`h` over $`G`,
+$`h_G(y)(u, v) = \int h(g^{-1} \cdot y)(g^{-1} \cdot u, g^{-1} \cdot v) \, d\mu(g)`, gives a
+continuous Riemannian metric ({forward}`TauCeti.LinearBundleAction.averageMetric`) for which every
+element of $`G` acts isometrically
+({forward}`TauCeti.LinearBundleAction.inner_averageMetric_apply_apply`). Read with the fibres
+carrying this metric, the action is an isometric bundle action
+({forward}`TauCeti.LinearBundleAction.toIsometricBundleAction`). Over a normal paracompact base some
 continuous Riemannian metric exists, so every such action preserves a continuous Riemannian metric
-(`TauCeti.LinearBundleAction.exists_inner_apply_apply_eq`).
+({forward}`TauCeti.LinearBundleAction.exists_inner_apply_apply_eq`).
 
 Continuity of the averaged metric is checked in charts: read in a trivialization, the averaged form
 is a parametric integral, over the compact group, of a function continuous in the base point and
@@ -41,29 +45,30 @@ the group element jointly.
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.averageMetric`: the `μ`-average of a continuous Riemannian metric
-  over the action.
-* `TauCeti.LinearBundleAction.toIsometricBundleAction`: the action, isometric for the averaged
-  metric.
+* {forward}`TauCeti.LinearBundleAction.averageMetric`: the $`\mu`-average of a continuous Riemannian
+  metric over the action.
+* {forward}`TauCeti.LinearBundleAction.toIsometricBundleAction`: the action, isometric for the
+  averaged metric.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.averageMetric_inner_apply`: the averaged metric is the integral of
-  the metrics moved by the group.
-* `TauCeti.LinearBundleAction.inner_averageMetric_apply_apply`: the averaged metric is invariant.
-* `TauCeti.LinearBundleAction.averageMetric_inner_of_forall`: averaging with a probability measure
-  fixes an invariant metric.
-* `TauCeti.LinearBundleAction.averageMetric_inner_smul_I`: for an action by complex-linear maps on
-  a complex bundle, averaging keeps invariance under multiplication by `i`.
-* `TauCeti.LinearBundleAction.exists_inner_apply_apply_eq`: a continuous linear action of a compact
-  group on a vector bundle of finite rank over a normal paracompact space preserves a continuous
-  Riemannian metric.
+* {forward}`TauCeti.LinearBundleAction.averageMetric_inner_apply`: the averaged metric is the
+  integral of the metrics moved by the group.
+* {forward}`TauCeti.LinearBundleAction.inner_averageMetric_apply_apply`: the averaged metric is
+  invariant.
+* {forward}`TauCeti.LinearBundleAction.averageMetric_inner_of_forall`: averaging with a probability
+  measure fixes an invariant metric.
+* {forward}`TauCeti.LinearBundleAction.averageMetric_inner_smul_I`: for an action by complex-linear
+  maps on a complex bundle, averaging keeps invariance under multiplication by $`i`.
+* {forward}`TauCeti.LinearBundleAction.exists_inner_apply_apply_eq`: a continuous linear action of a
+  compact group on a vector bundle of finite rank over a normal paracompact space preserves a
+  continuous Riemannian metric.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (invariant metrics on
-  `G`-vector bundles over compact groups).
-* M. F. Atiyah, *K-theory*, Benjamin, 1967, §1.6.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 (invariant metrics on
+  $`G`-vector bundles over compact groups).
+* M. F. Atiyah, _K-theory_, Benjamin, 1967, §1.6.
 -/
 
 public section
@@ -87,7 +92,8 @@ variable {M F : Type*} [TopologicalSpace M] [NormedAddCommGroup F] [NormedSpace 
   (h : ContinuousRiemannianMetric F E)
 
 omit [FiniteDimensional ℝ F] [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- The metric `h` on two vectors over `y`, moved back by `g`, depends continuously on `g`. -/
+/-- The metric {lean}`h` on two vectors over {lean}`y`, moved back by $`g`, depends continuously on
+$`g`. -/
 private theorem continuous_inner_symm (y : M) (u v : E y) :
     Continuous fun g : G ↦ h.inner (g⁻¹ • y) ((Φ g y).symm u) ((Φ g y).symm v) := by
   have hmove (w : E y) : Continuous fun g : G ↦ TotalSpace.mk' F (g⁻¹ • y) ((Φ g y).symm w) :=
@@ -100,8 +106,9 @@ private theorem integrable_inner_symm (y : M) (u v : E y) :
   (continuous_inner_symm Φ h y u v).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-/-- The averaged form on the fibre over `y`, `(u, v) ↦ ∫ h (g⁻¹ • y) ((Φ g y)⁻¹ u, (Φ g y)⁻¹ v)`,
-as a continuous bilinear map on the finite-dimensional fibre. -/
+/-- The averaged form on the fibre over {lean}`y`,
+$`(u, v) \mapsto \int h(g^{-1} \cdot y)((\Phi(g, y))^{-1}(u), (\Phi(g, y))^{-1}(v))`, as a
+continuous bilinear map on the finite-dimensional fibre. -/
 private def averageForm (y : M) : E y →L[ℝ] E y →L[ℝ] ℝ :=
   have := VectorBundle.finiteDimensional ℝ F E y
   LinearMap.toContinuousBilinearMap <| LinearMap.mk₂ ℝ
@@ -153,11 +160,12 @@ private theorem continuous_averageForm :
 
 variable [NeZero μ]
 
-/-- **The Haar average of a continuous Riemannian metric.** For a continuous linear action `Φ` of a
-compact group `G` on a vector bundle of finite rank, a nonzero finite measure `μ` on `G` and a
-continuous Riemannian metric `h`, the continuous Riemannian metric
-`h_G y (u, v) = ∫ h (g⁻¹ • y) ((Φ g y)⁻¹ u, (Φ g y)⁻¹ v) dμ(g)`. When `μ` is left-invariant, the
-action is isometric for `h_G` (`TauCeti.LinearBundleAction.inner_averageMetric_apply_apply`). -/
+/-- *The Haar average of a continuous Riemannian metric.* For a continuous linear action {lean}`Φ`
+of a compact group {lean}`G` on a vector bundle of finite rank, a nonzero finite measure {lean}`μ`
+on {lean}`G` and a continuous Riemannian metric {lean}`h`, the continuous Riemannian metric
+$`h_G(y)(u, v) = \int h(g^{-1} \cdot y)((\Phi(g, y))^{-1}(u), (\Phi(g, y))^{-1}(v)) \, d\mu(g)`.
+When {lean}`μ` is left-invariant, the action is isometric for $`h_G`
+({forward}`TauCeti.LinearBundleAction.inner_averageMetric_apply_apply`). -/
 def averageMetric : ContinuousRiemannianMetric F E where
   inner := averageForm Φ μ h
   symm y u v := by simp_rw [averageForm_apply, h.symm]
@@ -174,14 +182,15 @@ def averageMetric : ContinuousRiemannianMetric F E where
     simpa [hR] using R.isVonNBounded y
   continuous := continuous_averageForm Φ μ h
 
-/-- The averaged metric is the integral of the metric `h` on the vectors moved back by the group. -/
+/-- The averaged metric is the integral of the metric {lean}`h` on the vectors moved back by the
+group. -/
 theorem averageMetric_inner_apply (y : M) (u v : E y) :
     (Φ.averageMetric μ h).inner y u v =
       ∫ g, h.inner (g⁻¹ • y) ((Φ g y).symm u) ((Φ g y).symm v) ∂μ :=
   averageForm_apply Φ μ h y u v
 
-/-- **The averaged metric is invariant.** For a left-invariant measure `μ`, every element `k` of
-the group acts isometrically for the averaged metric. -/
+/-- *The averaged metric is invariant.* For a left-invariant measure {lean}`μ`, every element
+{lean}`k` of the group acts isometrically for the averaged metric. -/
 theorem inner_averageMetric_apply_apply [MeasurableMul G] [μ.IsMulLeftInvariant] (k : G) (y : M)
     (u v : E (k⁻¹ • y)) :
     (Φ.averageMetric μ h).inner y (Φ k y u) (Φ k y v) =
@@ -197,8 +206,8 @@ theorem inner_averageMetric_apply_apply [MeasurableMul G] [μ.IsMulLeftInvariant
   exact (WithFiberMetric.inner_eq h _ _ _).symm.trans
     (huv.trans (WithFiberMetric.inner_eq h _ _ _))
 
-/-- **Averaging fixes invariant metrics.** If the action is isometric for `h`, then averaging `h`
-with a probability measure gives back `h`. -/
+/-- *Averaging fixes invariant metrics.* If the action is isometric for {lean}`h`, then averaging
+{lean}`h` with a probability measure gives back {lean}`h`. -/
 theorem averageMetric_inner_of_forall [IsProbabilityMeasure μ]
     (hh : ∀ (k : G) (y : M) (u v : E (k⁻¹ • y)), h.inner y (Φ k y u) (Φ k y v) =
       h.inner (k⁻¹ • y) u v) :
@@ -210,9 +219,9 @@ theorem averageMetric_inner_of_forall [IsProbabilityMeasure μ]
     rw [← hh g y, ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
   simp [hconst]
 
-/-- **Averaging over complex-linear actions keeps `i`-invariance.** If the fibre maps of the action
-commute with multiplication by `i` and `h` is invariant under multiplication by `i`, so is the
-averaged metric. -/
+/-- *Averaging over complex-linear actions keeps $`i`-invariance.* If the fibre maps of the action
+commute with multiplication by $`i` and {lean}`h` is invariant under multiplication by $`i`, so is
+the averaged metric. -/
 theorem averageMetric_inner_smul_I [∀ x, Module ℂ (E x)]
     (hI : ∀ (k : G) (y : M) (u : E (k⁻¹ • y)), Φ k y (Complex.I • u) = Complex.I • Φ k y u)
     (hh : ∀ (y : M) (u v : E y), h.inner y (Complex.I • u) (Complex.I • v) = h.inner y u v)
@@ -230,8 +239,8 @@ section Isometric
 
 variable [MeasurableMul G] [μ.IsMulLeftInvariant]
 
-/-- The fibre maps of `Φ`, read between the copies of the fibres carrying the averaged metric, as
-linear isometries. -/
+/-- The fibre maps of {lean}`Φ`, read between the copies of the fibres carrying the averaged metric,
+as linear isometries. -/
 private def averageIsometry (g : G) (y : M) :
     WithFiberMetric (Φ.averageMetric μ h) (g⁻¹ • y) →ₗᵢ[ℝ]
       WithFiberMetric (Φ.averageMetric μ h) y :=
@@ -252,9 +261,9 @@ private theorem averageIsometry_apply (g : G) (y : M)
     Function.comp_apply, LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_toLinearEquiv]
   rw [WithFiberMetric.toWithFiberMetric_symm_apply, WithFiberMetric.toWithFiberMetric_apply]
 
-/-- **The action is isometric for the averaged metric.** For a left-invariant measure `μ`, the
-action `Φ` read on the fibres of `E` carrying the averaged metric
-(`TauCeti.WithFiberMetric (Φ.averageMetric μ h)`) is an isometric bundle action. -/
+/-- *The action is isometric for the averaged metric.* For a left-invariant measure {lean}`μ`, the
+action {lean}`Φ` read on the fibres of {lean}`E` carrying the averaged metric
+({lean}`TauCeti.WithFiberMetric (Φ.averageMetric μ h)`) is an isometric bundle action. -/
 def toIsometricBundleAction :
     IsometricBundleAction ℝ F (WithFiberMetric (Φ.averageMetric μ h)) G where
   toFun := averageIsometry Φ μ h
@@ -274,7 +283,7 @@ def toIsometricBundleAction :
     -- `continuousLinearMapAt` and `symmL`.
     rfl
 
-/-- The isometric action applies the fibre maps of `Φ`. -/
+/-- The isometric action applies the fibre maps of {lean}`Φ`. -/
 @[simp]
 theorem toIsometricBundleAction_apply (g : G) (y : M) (u : E (g⁻¹ • y)) :
     Φ.toIsometricBundleAction μ h g y
@@ -286,7 +295,7 @@ theorem toIsometricBundleAction_apply (g : G) (y : M) (u : E (g⁻¹ • y)) :
 end Isometric
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- **Invariant metrics exist.** A continuous linear action of a compact group on a real vector
+/-- *Invariant metrics exist.* A continuous linear action of a compact group on a real vector
 bundle of finite rank over a normal paracompact space preserves some continuous Riemannian
 metric. -/
 theorem exists_inner_apply_apply_eq [IsTopologicalGroup G] [NormalSpace M]

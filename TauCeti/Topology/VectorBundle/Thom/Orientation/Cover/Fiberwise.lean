@@ -13,75 +13,91 @@ import all TauCeti.Topology.VectorBundle.EulerClass
 import all TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
 import all TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Basic
 import all TauCeti.Topology.VectorBundle.Thom.Sign.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lift to the orientation cover along fibrewise isomorphisms
 
-Let `E → B` and `E' → B'` be real vector bundles, let `g : B' → B` be a continuous map, and let
-`φ b' : E'_{b'} ≃ E_{g b'}` be a fibrewise isomorphism whose total-space map is continuous, with map
-of Thom pairs `Φ : (E', E'₀) ⟶ (E, E₀)` (`TauCeti.thomPairMapOfFiberwise`). Transporting
-orientations by `φ` is a map of orientation double covers over `g`
-(`TauCeti.VectorBundleOrientationCover.map`) commuting with the deck involutions. Let `P` and `P'`
-be the pull-backs of `E` and `E'` to their orientation covers. Applying `φ` on every fibre lifts
-the map of covers to a map of Thom pairs `Ψ : (P', P'₀) ⟶ (P, P₀)`
-(`TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise`). It lies over `Φ`
-(`coverThomPairMapOfFiberwise_comp_coverThomPairMap`) and commutes with the lifted deck
-involutions (`deckThomPairMap_comp_coverThomPairMapOfFiberwise`), so it is equivariant for the
-actions of `ℤˣ` of which `(P, P₀) ⟶ (E, E₀)` and `(P', P'₀) ⟶ (E', E'₀)` are the quotients
-(`coverThomPairMapOfFiberwise_fst_smul`). Unqualified names here are in the namespace
-`TauCeti.VectorBundleOrientationCover`.
+Let $`E \to B` and $`E' \to B'` be real vector bundles, let $`g : B' \to B` be a continuous map, and
+let $`\varphi b' : E'_{b'} \simeq E_{g b'}` be a fibrewise isomorphism whose total-space map is
+continuous, with map of Thom pairs $`\Phi : (E', E'_0) \longrightarrow (E, E_0)`
+({name}`TauCeti.thomPairMapOfFiberwise`). Transporting orientations by $`\varphi` is a map of
+orientation double covers over $`g` ({name}`TauCeti.VectorBundleOrientationCover.map`) commuting
+with the deck involutions. Let $`P` and $`P'` be the pull-backs of $`E` and $`E'` to their
+orientation covers. Applying $`\varphi` on every fibre lifts the map of covers to a map of Thom
+pairs $`\Psi : (P', P'_0) \longrightarrow (P, P_0)`
+({forward}`TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise`). It lies over $`\Phi`
+({forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise_comp_coverThomPairMap)}`coverThomPairMapOfFiberwise_comp_coverThomPairMap`)
+and commutes with the lifted deck involutions
+({forward (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_comp_coverThomPairMapOfFiberwise)}`deckThomPairMap_comp_coverThomPairMapOfFiberwise`),
+so it is equivariant for the actions of $`\mathbb{Z}^x` of which
+$`(P, P_0) \longrightarrow (E, E_0)` and $`(P', P'_0) \longrightarrow (E', E'_0)` are the quotients
+({forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise_fst_smul)}`coverThomPairMapOfFiberwise_fst_smul`).
+Unqualified names here are in the namespace {name}`TauCeti.VectorBundleOrientationCover`.
 
-Over the identity of a common base `B`, for bundles with the same model fibre `F` of dimension `r`,
-the chain map `Λ : C(P, P₀; R) ⟶ C(E, E₀; π^*o(E))` to orientation-twisted chains
-(`thomPairSignChainMap`), through which twisted cochains of `(E, E₀)` lift to cochains of
-`(P, P₀)` negated by the deck involution, is natural along `φ`: `Ψ_* ≫ Λ = Λ' ≫ Φ_*`, with the
-coefficients of `Φ_*` read through the isomorphism `Φ^*π^*o(E) ≅ π'^*o(E')` of the pulled-back
-orientation systems (`TauCeti.thomPairSignLocalSystemIsoOfFiberwise`)
-(`singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap`). Dually, lifting
-a twisted cochain of `(E, E₀)` to `(P, P₀)` and pulling it back along `Ψ` is pulling it back along
-`Φ` and lifting it to `(P', P'₀)`, at the level of cochains
-(`thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise`) and of
-cohomology (`thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise`).
-The Thom class with coefficients in the orientation system is natural along `Φ`
-(`TauCeti.twistedCohomologyMap_thomPairMapOfFiberwise_twistedThomClass`), so `Ψ` pulls the lift of
-the twisted Thom class of `E` back to the lift of that of `E'`
-(`singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass`).
+Over the identity of a common base $`B`, for bundles with the same model fibre $`F` of dimension
+$`r`, the chain map $`\Lambda : C(P, P_0; R) \to C(E, E_0; \pi^*o(E))` to orientation-twisted chains
+({name (full := TauCeti.VectorBundleOrientationCover.thomPairSignChainMap)}`thomPairSignChainMap`),
+through which twisted cochains of $`(E, E_0)` lift to cochains of $`(P, P_0)` negated by the deck
+involution, is natural along $`\varphi`: $`\Lambda \circ \Psi_* = \Phi_* \circ \Lambda'`, with the
+coefficients of $`\Phi_*` read through the isomorphism $`\Phi^*\pi^*o(E) \cong \pi'^*o(E')` of the
+pulled-back orientation systems ({name}`TauCeti.thomPairSignLocalSystemIsoOfFiberwise`)
+({forward (full := TauCeti.VectorBundleOrientationCover.singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap)}`singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap`).
+Dually, lifting a twisted cochain of $`(E, E_0)` to $`(P, P_0)` and pulling it back along $`\Psi` is
+pulling it back along $`\Phi` and lifting it to $`(P', P'_0)`, at the level of cochains
+({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise)}`thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise`)
+and of cohomology
+({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise)}`thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise`).
+The Thom class with coefficients in the orientation system is natural along $`\Phi`
+({name}`TauCeti.twistedCohomologyMap_thomPairMapOfFiberwise_twistedThomClass`), so $`\Psi` pulls the
+lift of the twisted Thom class of $`E` back to the lift of that of $`E'`
+({forward (full := TauCeti.VectorBundleOrientationCover.singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass)}`singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass`).
 
 The lifts of cocycles representing the twisted Thom classes are the deck-equivariant cocycles from
-which the Thom isomorphisms `Hₚ₊ᵣ(E, E₀; R) ≅ Hₚ(B; o(E) ⊗ R)` with coefficients in the
-orientation local systems are descended, over every commutative ring `R`, `ℤ` included
-(`thomPairSingularHomologyIsoTwistedHomologyOfClass`). So these statements relate the cocycles
-used for `E` and for `E'` along `Ψ`, which is how the two Thom isomorphisms are compared along `φ`
-(`thomPairSingularHomologyIsoTwistedHomologyOfClass_thomPairMapOfFiberwise`, in
-`TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Naturality`), for instance for the negative
-normal bundles of a Morse–Bott critical submanifold built from two choices of data. Since `Ψ` is
-the linear isomorphism `φ b'` on each fibre, it also pulls Thom classes back to Thom classes
-(`TauCeti.IsThomClass.coverThomPairMapOfFiberwise`).
+which the Thom isomorphisms $`H_{p+r}(E, E_0; R) \cong H_p(B; o(E) \otimes R)` with coefficients in
+the orientation local systems are descended, over every commutative ring $`R`, $`\mathbb{Z}`
+included
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Naturality")}`TauCeti.thomPairSingularHomologyIsoTwistedHomologyOfClass`).
+So these statements relate the cocycles used for $`E` and for $`E'` along $`\Psi`, which is how the
+two Thom isomorphisms are compared along $`\varphi`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Naturality")}`TauCeti.thomPairSingularHomologyIsoTwistedHomologyOfClass_thomPairMapOfFiberwise`,
+in {module -checked}`TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Naturality`), for instance
+for the negative normal bundles of a Morse–Bott critical submanifold built from two choices of data.
+Since $`\Psi` is the linear isomorphism $`\varphi b'` on each fibre, it also pulls Thom classes back
+to Thom classes ({forward}`TauCeti.IsThomClass.coverThomPairMapOfFiberwise`).
 
 ## Main definitions and results
 
-In the namespace `TauCeti.VectorBundleOrientationCover`:
+In the namespace {name}`TauCeti.VectorBundleOrientationCover`:
 
-* `coverThomPairMapOfFiberwise`: the map `Ψ` of Thom pairs of the pull-backs to the orientation
-  covers.
-* `coverThomPairMapOfFiberwise_comp_coverThomPairMap`: `Ψ` lies over `Φ`, and
-  `coverThomPairMapOfFiberwise_fst_comp_thomPairProj`: it covers the map of orientation covers.
-* `deckThomPairMap_comp_coverThomPairMapOfFiberwise` and `coverThomPairMapOfFiberwise_fst_smul`:
-  `Ψ` commutes with the lifted deck involutions, and so with the actions of `ℤˣ`.
-* `singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap`: naturality of
-  the chain map to orientation-twisted chains.
-* `thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise` and
-  `thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise`: naturality of
-  the lift of twisted cochains and of twisted cohomology.
-* `singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass`:
-  `Ψ` pulls the lifted twisted Thom class of `E` back to that of `E'`.
-* `TauCeti.IsThomClass.coverThomPairMapOfFiberwise`: `Ψ` pulls Thom classes back to Thom classes.
+* {forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise)}`coverThomPairMapOfFiberwise`:
+  the map $`\Psi` of Thom pairs of the pull-backs to the orientation covers.
+* {forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise_comp_coverThomPairMap)}`coverThomPairMapOfFiberwise_comp_coverThomPairMap`:
+  $`\Psi` lies over $`\Phi`, and
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise_fst_comp_thomPairProj)}`coverThomPairMapOfFiberwise_fst_comp_thomPairProj`:
+  it covers the map of orientation covers.
+* {forward (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_comp_coverThomPairMapOfFiberwise)}`deckThomPairMap_comp_coverThomPairMapOfFiberwise`
+  and
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMapOfFiberwise_fst_smul)}`coverThomPairMapOfFiberwise_fst_smul`:
+  $`\Psi` commutes with the lifted deck involutions, and so with the actions of $`\mathbb{Z}^x`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap)}`singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap`:
+  naturality of the chain map to orientation-twisted chains.
+* {forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise)}`thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise`
+  and
+  {forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise)}`thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise`:
+  naturality of the lift of twisted cochains and of twisted cohomology.
+* {forward (full := TauCeti.VectorBundleOrientationCover.singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass)}`singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass`:
+  $`\Psi` pulls the lifted twisted Thom class of $`E` back to that of $`E'`.
+* {forward}`TauCeti.IsThomClass.coverThomPairMapOfFiberwise`: $`\Psi` pulls Thom classes back to
+  Thom classes.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (Thom classes and bundle maps) and §12 (the orientation double cover).
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 7 (the Thom class with local
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 7 (the Thom class with local
   coefficients).
 -/
 
@@ -109,29 +125,30 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   {φ : ∀ b', E' b' ≃L[ℝ] E (g b')}
   (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
 
-/-- The map of orientation covers induced by `φ`, written out on the points of the cover. The body
-of `TauCeti.VectorBundleOrientationCover.map` is not exposed outside its module, so only here is the
-base point of the image of `p` definitionally `g p.proj`; this is what lets `φ` lift it to the
-pull-back bundles. -/
+/-- The map of orientation covers induced by {lean}`φ`, written out on the points of the cover. The
+body of {name}`TauCeti.VectorBundleOrientationCover.map` is not exposed outside its module, so only
+here is the base point of the image of $`p` definitionally $`g` applied to the base point of $`p`;
+this is what lets {lean}`φ` lift it to the pull-back bundles. -/
 private def coverMap :
     C(VectorBundleOrientationCover F' E' ι, VectorBundleOrientationCover F E ι) :=
   ⟨fun p ↦ ⟨g p.proj, Orientation.map ι (φ p.proj).toLinearEquiv p.orientation⟩,
     (map hι hφ).continuous.congr fun p ↦ map_mk hι hφ p.proj p.orientation⟩
 
-/-- The map `coverMap` is the map of orientation covers `TauCeti.VectorBundleOrientationCover.map`
-of `φ`. -/
+/-- The map {name}`coverMap` is the map of orientation covers
+{name}`TauCeti.VectorBundleOrientationCover.map` of {lean}`φ`. -/
 private theorem coverMap_eq : coverMap hι hφ = map hι hφ :=
   ContinuousMap.ext fun p ↦ (map_mk hι hφ p.proj p.orientation).symm
 
-/-- Over a point `p` of the orientation cover of `E'`, the lift of `φ` is `φ` on the fibre over the
-base point of `p`, which is also the fibre of the pull-back of `E` over `coverMap p`. -/
+/-- Over a point {lean}`p` of the orientation cover of {lean}`E'`, the lift of {lean}`φ` is
+{lean}`φ` on the fibre over the base point of {lean}`p`, which is also the fibre of the pull-back of
+{lean}`E` over {lean}`coverMap hι hφ p`. -/
 private def coverFiberEquiv (p : VectorBundleOrientationCover F' E' ι) :
     ((projection : C(VectorBundleOrientationCover F' E' ι, B')) *ᵖ E') p ≃L[ℝ]
       ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) (coverMap hι hφ p) :=
   φ p.proj
 
 include hφ in
-/-- The lift of `φ` to the pull-backs is continuous on total spaces. -/
+/-- The lift of {lean}`φ` to the pull-backs is continuous on total spaces. -/
 private theorem continuous_totalSpaceMk_coverMap :
     Continuous fun v : TotalSpace F'
         ((projection : C(VectorBundleOrientationCover F' E' ι, B')) *ᵖ E') ↦
@@ -143,11 +160,12 @@ private theorem continuous_totalSpaceMk_coverMap :
     (hφ.comp (Pullback.continuous_lift F' E' _))
 
 variable (F E E' ι) in
-/-- **The map of Thom pairs of orientation covers induced by a fibrewise isomorphism.** For a
-fibrewise isomorphism `φ b' : E'_{b'} ≃ E_{g b'}` over a continuous map `g : B' → B` with
-continuous total-space map, the map `(P', P'₀) ⟶ (P, P₀)` between the Thom pairs of the pull-backs
-of `E'` and `E` to their orientation double covers which sends a vector `x` of `E'_{b'}` over an
-orientation `o` of `E'_{b'}` to the vector `φ b' x` of `E_{g b'}` over the orientation `φ b' o`. -/
+/-- *The map of Thom pairs of orientation covers induced by a fibrewise isomorphism.* For a
+fibrewise isomorphism $`\varphi b' : E'_{b'} \simeq E_{g b'}` over a continuous map $`g : B' \to B`
+with continuous total-space map, the map $`(P', P'_0) \longrightarrow (P, P_0)` between the Thom
+pairs of the pull-backs of {lean}`E'` and {lean}`E` to their orientation double covers which sends a
+vector $`x` of $`E'_{b'}` over an orientation $`o` of $`E'_{b'}` to the vector $`\varphi b' x` of
+$`E_{g b'}` over the orientation $`\varphi b' o`. -/
 def coverThomPairMapOfFiberwise :
     thomPair F' ((projection : C(VectorBundleOrientationCover F' E' ι, B')) *ᵖ E') ⟶
       thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) :=
@@ -155,8 +173,9 @@ def coverThomPairMapOfFiberwise :
 
 -- Not a simp lemma: simp rewrites the coercion of the bundled projection in the pull-back on the
 -- left-hand side, so it is not in simp normal form.
-/-- The map `coverThomPairMapOfFiberwise` sends a vector `x` of `E'_{b'}` over an orientation `o`
-of `E'_{b'}` to the vector `φ b' x` over the orientation `φ b' o`. -/
+/-- The map {name}`coverThomPairMapOfFiberwise` sends a vector $`x` of $`E'_{b'}` over an
+orientation $`o` of $`E'_{b'}` to the vector $`\varphi b' x` over the orientation $`\varphi b' o`.
+-/
 theorem coverThomPairMapOfFiberwise_fst_apply
     (v : TotalSpace F' ((projection : C(VectorBundleOrientationCover F' E' ι, B')) *ᵖ E')) :
     TopPair.Hom.fst (coverThomPairMapOfFiberwise F E E' ι hι hφ) v =
@@ -166,17 +185,18 @@ theorem coverThomPairMapOfFiberwise_fst_apply
   thomPairMapOfFiberwise_fst_apply _ v
 
 -- Not a simp lemma, for the same reason as `coverThomPairMapOfFiberwise_fst_apply`.
-/-- The map `coverThomPairMapOfFiberwise` lies over the map of orientation covers induced by `φ`
-(`TauCeti.VectorBundleOrientationCover.map`). -/
+/-- The map {name}`coverThomPairMapOfFiberwise` lies over the map of orientation covers induced by
+{lean}`φ` ({name}`TauCeti.VectorBundleOrientationCover.map`). -/
 theorem coverThomPairMapOfFiberwise_fst_proj
     (v : TotalSpace F' ((projection : C(VectorBundleOrientationCover F' E' ι, B')) *ᵖ E')) :
     (TopPair.Hom.fst (coverThomPairMapOfFiberwise F E E' ι hι hφ) v).proj = map hι hφ v.proj :=
   (congrArg TotalSpace.proj (thomPairMapOfFiberwise_fst_apply _ v)).trans
     (DFunLike.congr_fun (coverMap_eq hι hφ) v.proj)
 
-/-- The map `coverThomPairMapOfFiberwise` covers the map of orientation covers induced by `φ`
-(`TauCeti.VectorBundleOrientationCover.map`): followed by the projection to the orientation cover
-of `E`, it is the projection to the orientation cover of `E'` followed by that map. -/
+/-- The map {name}`coverThomPairMapOfFiberwise` covers the map of orientation covers induced by
+{lean}`φ` ({name}`TauCeti.VectorBundleOrientationCover.map`): followed by the projection to the
+orientation cover of {lean}`E`, it is the projection to the orientation cover of {lean}`E'` followed
+by that map. -/
 theorem coverThomPairMapOfFiberwise_fst_comp_thomPairProj :
     TopPair.Hom.fst (coverThomPairMapOfFiberwise F E E' ι hι hφ) ≫
         thomPairProj F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) =
@@ -184,10 +204,10 @@ theorem coverThomPairMapOfFiberwise_fst_comp_thomPairProj :
         TopCat.ofHom (map hι hφ) :=
   ConcreteCategory.hom_ext _ _ (coverThomPairMapOfFiberwise_fst_proj hι hφ)
 
-/-- **The lift of `φ` covers the map of Thom pairs of `φ`.** Followed by the projection
-`(P, P₀) ⟶ (E, E₀)`, the map `coverThomPairMapOfFiberwise` is the projection
-`(P', P'₀) ⟶ (E', E'₀)` followed by the map of Thom pairs `TauCeti.thomPairMapOfFiberwise` of
-`φ`. -/
+/-- *The lift of {lean}`φ` covers the map of Thom pairs of {lean}`φ`.* Followed by the projection
+$`(P, P_0) \longrightarrow (E, E_0)`, the map {name}`coverThomPairMapOfFiberwise` is the projection
+$`(P', P'_0) \longrightarrow (E', E'_0)` followed by the map of Thom pairs
+{name}`TauCeti.thomPairMapOfFiberwise` of {lean}`φ`. -/
 @[reassoc]
 theorem coverThomPairMapOfFiberwise_comp_coverThomPairMap :
     coverThomPairMapOfFiberwise F E E' ι hι hφ ≫ coverThomPairMap F E ι =
@@ -199,8 +219,8 @@ theorem coverThomPairMapOfFiberwise_comp_coverThomPairMap :
   -- of `TauCeti.thomPairMapOfFiberwise` and `Bundle.Pullback.lift`, which `erw` closes by `rfl`.
   erw [coverThomPairMap_fst_apply, coverThomPairMapOfFiberwise_fst_apply]
 
-/-- **The lift of `φ` commutes with the lifted deck involutions**: transporting orientations by `φ`
-commutes with reversing them. -/
+/-- *The lift of {lean}`φ` commutes with the lifted deck involutions*: transporting orientations by
+{lean}`φ` commutes with reversing them. -/
 @[reassoc]
 theorem deckThomPairMap_comp_coverThomPairMapOfFiberwise :
     deckThomPairMap F' E' ι ≫ coverThomPairMapOfFiberwise F E E' ι hι hφ =
@@ -220,8 +240,9 @@ section UnitsAction
 -- is stated.
 attribute [local instance] instMulActionUnitsIntThomPairFst
 
-/-- The lift of `φ` is equivariant for the actions `thomPairFstMulAction` of `ℤˣ` on the total
-spaces of the Thom pairs of the pull-backs, in which `-1` acts by the lifted deck involution. -/
+/-- The lift of {lean}`φ` is equivariant for the actions {name}`thomPairFstMulAction` of
+$`\mathbb{Z}^x` on the total spaces of the Thom pairs of the pull-backs, in which $`-1` acts by the
+lifted deck involution. -/
 theorem coverThomPairMapOfFiberwise_fst_smul (u : ℤˣ)
     (v : (thomPair F' ((projection : C(VectorBundleOrientationCover F' E' ι, B')) *ᵖ E')).fst) :
     TopPair.Hom.fst (coverThomPairMapOfFiberwise F E E' ι hι hφ) (u • v) =
@@ -249,10 +270,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   {φ : ∀ b', E' b' ≃L[ℝ] E (g b')}
   (hφ : Continuous fun v : TotalSpace F E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
 
-/-- **The lift of a fibrewise isomorphism pulls Thom classes back to Thom classes.** The pull-back
-of a Thom class of the pull-back of `E` to its orientation cover along the lift
-`coverThomPairMapOfFiberwise` of `φ` is a Thom class of the pull-back of `E'` to its orientation
-cover: on each fibre the lift is the linear isomorphism `φ b'`. -/
+/-- *The lift of a fibrewise isomorphism pulls Thom classes back to Thom classes.* The pull-back of
+a Thom class of the pull-back of {lean}`E` to its orientation cover along the lift
+{name}`coverThomPairMapOfFiberwise` of {lean}`φ` is a Thom class of the pull-back of {lean}`E'` to
+its orientation cover: on each fibre the lift is the linear isomorphism $`\varphi b'`. -/
 theorem _root_.TauCeti.IsThomClass.coverThomPairMapOfFiberwise {C : Type*} [Category C]
     [Limits.HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {M : C}
     {u : TopPair.singularCohomology
@@ -278,9 +299,9 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   (R : Type w) [CommRing R]
 
 /-- The changes of coefficients on the two sides of the naturality square of
-`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` agree: over a vector `v` of the
-pull-back of `E'`, both send `r` to the element of the fibre of `o(E)` whose value at the
-transported orientation `φ v.proj` is `r`. -/
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` agree: over a vector $`v` of the
+pull-back of {lean}`E'`, both send $`r` to the element of the fibre of $`o(E)` whose value at the
+transported orientation $`\varphi` at the base point of $`v` is $`r`. -/
 private theorem pullbackThomPairSignLocalSystemIso_inv_coverThomPairMapOfFiberwise :
     (LocalCoefficientSystem.pullbackConstantIso
         (TopPair.Hom.fst (coverThomPairMapOfFiberwise F E E' ι (g := ContinuousMap.id B) hι hφ)).hom
@@ -348,12 +369,13 @@ private theorem pullbackThomPairSignLocalSystemIso_inv_coverThomPairMapOfFiberwi
       (signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply hι R v.as
         r)).symm.trans (liftFiberEquiv_eqToHom_apply hι rfl _ rfl _ _ _).symm
 
-/-- **Naturality of the chain map to orientation-twisted chains.** For a fibrewise isomorphism
-`φ b : E'_b ≃ E_b` with map of Thom pairs `Φ` and lift `Ψ` to the Thom pairs of the pull-backs to
-the orientation covers (`coverThomPairMapOfFiberwise`), pushing chains forward along `Ψ` and then
-applying `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` of `E` is applying that of
-`E'` and then pushing forward along `Φ`, with coefficients read through the isomorphism
-`Φ^*π^*o(E) ≅ π'^*o(E')` of `TauCeti.thomPairSignLocalSystemIsoOfFiberwise`. -/
+/-- *Naturality of the chain map to orientation-twisted chains.* For a fibrewise isomorphism
+$`\varphi b : E'_b \simeq E_b` with map of Thom pairs $`\Phi` and lift $`\Psi` to the Thom pairs of
+the pull-backs to the orientation covers ({name}`coverThomPairMapOfFiberwise`), pushing chains
+forward along $`\Psi` and then applying
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` of {lean}`E` is applying that of
+{lean}`E'` and then pushing forward along $`\Phi`, with coefficients read through the isomorphism
+$`\Phi^*\pi^*o(E) \cong \pi'^*o(E')` of {name}`TauCeti.thomPairSignLocalSystemIsoOfFiberwise`. -/
 @[reassoc]
 theorem singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignChainMap :
     TopPair.singularChainComplexMap
@@ -387,10 +409,11 @@ theorem singularChainComplexMap_coverThomPairMapOfFiberwise_comp_thomPairSignCha
 
 variable (k : Type*) [Ring k] [Linear k (ModuleCat.{w} R)] (M : ModuleCat.{w} R)
 
-/-- **Naturality of the lift of orientation-twisted cochains.** Lifting a cochain of `(E, E₀)`
-twisted by `π^*o(E)` to the Thom pair of the orientation cover of `E` and pulling it back along the
-lift `Ψ` of `φ` is pulling it back along the map of Thom pairs `Φ` of `φ`, reading it with
-coefficients in `π'^*o(E')`, and lifting it to the Thom pair of the orientation cover of `E'`. -/
+/-- *Naturality of the lift of orientation-twisted cochains.* Lifting a cochain of $`(E, E_0)`
+twisted by $`\pi^*o(E)` to the Thom pair of the orientation cover of {lean}`E` and pulling it back
+along the lift $`\Psi` of {lean}`φ` is pulling it back along the map of Thom pairs $`\Phi` of
+{lean}`φ`, reading it with coefficients in $`\pi'^*o(E')`, and lifting it to the Thom pair of the
+orientation cover of {lean}`E'`. -/
 theorem thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise :
     thomPairSignCochainMap F E hι R k M ≫
         TopPair.singularCochainComplexMap
@@ -409,8 +432,8 @@ theorem thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOf
   -- tries `rfl`.
   rfl
 
-/-- **Naturality of the lift of orientation-twisted cohomology**: the cohomology form of
-`thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise`. -/
+/-- *Naturality of the lift of orientation-twisted cohomology*: the cohomology form of
+{name}`thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise`. -/
 theorem thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfFiberwise (n : ℕ) :
     thomPairSignCohomologyMap F E hι R k M n ≫
         TopPair.singularCohomologyMap
@@ -425,10 +448,11 @@ theorem thomPairSignCohomologyMap_comp_singularCohomologyMap_coverThomPairMapOfF
     thomPairSignCochainMap_comp_singularCochainComplexMap_coverThomPairMapOfFiberwise,
     HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_comp]
 
-/-- **The lifted twisted Thom classes correspond.** The lift `Ψ` of a fibrewise isomorphism
-`φ b : E'_b ≃ E_b` pulls the lift to the orientation cover of the Thom class
-`U ∈ Hʳ(E, E₀; π^*o(E), R)` with coefficients in the orientation system back to the lift of the
-corresponding class of `E'`, both normalized by the same orientation `ω` of the model fibre. -/
+/-- *The lifted twisted Thom classes correspond.* The lift $`\Psi` of a fibrewise isomorphism
+$`\varphi b : E'_b \simeq E_b` pulls the lift to the orientation cover of the Thom class
+$`U \in H^r(E, E_0; \pi^*o(E), R)` with coefficients in the orientation system back to the lift of
+the corresponding class of {lean}`E'`, both normalized by the same orientation {lean}`ω` of the
+model fibre. -/
 theorem singularCohomologyMap_coverThomPairMapOfFiberwise_thomPairSignCohomologyMap_twistedThomClass
     (ω : Orientation ℝ F ι) :
     TopPair.singularCohomologyMap

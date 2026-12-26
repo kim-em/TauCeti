@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.CanonicalLine
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.FirstChernClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant line of the twisted canonical `Spinᶜ` structure
+# The determinant line of the twisted canonical $`\operatorname{Spin}^c` structure
 
-Let `s_ω` be the canonical `Spinᶜ` structure of a rank-four bundle with an orthogonal complex
-structure `J` (`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), and let `L` be a
-principal `U(1)`-bundle over the same base, with Hermitian line `E = L ×_{U(1)} ℂ`. The
-determinant line of the twist `s_ω ⊗ E = s_ω.twist L` is `L(s_ω)_x ⊗ (E_x ⊗ E_x)`
-(`TauCeti.SpinCStructure.determinantLineTwistEquiv`), and `L(s_ω)` is the anticanonical line
-`K⁻¹ = Λ²_ℂ (E, J)` (`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`).
-This file combines the two:
+Let $`s_{\omega}` be the canonical $`\operatorname{Spin}^c` structure of a rank-four bundle with an
+orthogonal complex structure $`J` ({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`),
+and let $`L` be a principal $`U(1)`-bundle over the same base, with Hermitian line
+$`E = L \times_{U(1)} \mathbb{C}`. The determinant line of the twist
+$`s_{\omega} \otimes E = \operatorname{twist}(s_{\omega}, L)` is
+$`L(s_{\omega})_x \otimes (E_x \otimes E_x)`
+({name}`TauCeti.SpinCStructure.determinantLineTwistEquiv`), and $`L(s_{\omega})` is the
+anticanonical line $`K^{-1} = \Lambda^2_{\mathbb{C}} (E, J)`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`). This file combines
+the two:
 
-`L(s_ω ⊗ E)_x ≃ K⁻¹_x ⊗ (E_x ⊗ E_x)`
+$`L(s_{\omega} \otimes E)_x \simeq K^{-1}_x \otimes (E_x \otimes E_x)`
 
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv`), continuous on total
-spaces. The twist keeps the line `E` itself, not only its first Chern class.
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv`), continuous on total
+spaces. The twist keeps the line $`E` itself, not only its first Chern class.
 
-**The label.** With `κ = c₁(K)` the first Chern class of the canonical line `K`
-(`TauCeti.OrthonormalFrameBundle.canonicalLine`) and `e = c₁(E)`, the first Chern class of
-`s_ω ⊗ E` is
+*The label.* With $`\kappa = c_1(K)` the first Chern class of the canonical line $`K`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalLine`) and $`e = c_1(E)`, the first Chern class of
+$`s_{\omega} \otimes E` is
 
-`l = c₁(s_ω ⊗ E) = -κ + 2 e`
+$`l = c_1(s_{\omega} \otimes E) = -\kappa + 2 e`
 
-(`TauCeti.OrthonormalFrameBundle.firstChernClass_twist_canonicalSpinCStructure`): the twist adds
-`2 e` (`TauCeti.SpinCStructure.firstChernClass_twist`), and `c₁(s_ω) = -κ`
-(`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine`). This is a statement about the
-actual line `E`, a principal `U(1)`-bundle, so every torsion class of `H²(X; ℤ)` is kept.
+({forward}`TauCeti.OrthonormalFrameBundle.firstChernClass_twist_canonicalSpinCStructure`): the twist
+adds $`2 e` ({name}`TauCeti.SpinCStructure.firstChernClass_twist`), and $`c_1(s_{\omega}) = -\kappa`
+({name}`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine`). This is a statement
+about the actual line $`E`, a principal $`U(1)`-bundle, so every torsion class of
+$`H^2(X; \mathbb{Z})` is kept.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv`:
-  `L(s_ω ⊗ E)_x ≃ K⁻¹_x ⊗ (E_x ⊗ E_x)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv`:
+  $`L(s_{\omega} \otimes E)_x \simeq K^{-1}_x \otimes (E_x \otimes E_x)`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv_mk`: the comparison in
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv_mk`: the comparison in
   frames.
-* `TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineTwistEquiv`: continuity on
-  total spaces.
-* `TauCeti.OrthonormalFrameBundle.firstChernClass_twist_canonicalSpinCStructure`:
-  `c₁(s_ω ⊗ E) = -κ + 2 e`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineTwistEquiv`:
+  continuity on total spaces.
+* {forward}`TauCeti.OrthonormalFrameBundle.firstChernClass_twist_canonicalSpinCStructure`:
+  $`c_1(s_{\omega} \otimes E) = -\kappa + 2 e`.
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5
-  (`L = K⁻¹E²` for the twisted canonical structure).
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5
+  ($`L = K^{-1}E^2` for the twisted canonical structure).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -98,13 +105,14 @@ local notation "𝔰" => canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂
 local notation "τL" x:max => SpinCStructure.determinantLineTwistEquiv L (𝔰) x
 
 variable (hJ hJ₂ hJ₀ hF e h₀ h₂) in
-/-- **The determinant line of the twisted canonical `Spinᶜ` structure** `s_ω ⊗ E` is
-`K⁻¹ ⊗ E²`: the comparison `L(s_ω ⊗ E)_x ≃ L(s_ω)_x ⊗ (E_x ⊗ E_x)`
-(`TauCeti.SpinCStructure.determinantLineTwistEquiv`), followed by the identification
-`L(s_ω)_x ≃ K⁻¹_x = Λ²_ℂ (E x, J x)`
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`) on the first factor. Its
-forward map is continuous on total spaces
-(`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineTwistEquiv`). -/
+/-- *The determinant line of the twisted canonical $`\operatorname{Spin}^c` structure*
+$`s_{\omega} \otimes E` is $`K^{-1} \otimes E^2`: the comparison
+$`L(s_{\omega} \otimes E)_x \simeq L(s_{\omega})_x \otimes (E_x \otimes E_x)`
+({name}`TauCeti.SpinCStructure.determinantLineTwistEquiv`), followed by the identification
+$`L(s_{\omega})_x \simeq K^{-1}_x = \Lambda^2_{\mathbb{C}} (E x, J x)`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`) on the first factor.
+Its forward map is continuous on total spaces
+({forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalDeterminantLineTwistEquiv`). -/
 def canonicalDeterminantLineTwistEquiv (x : X) :
     ((𝔰).twist L).determinantLine x ≃L[ℂ]
       DetBundle ℂ G Jc.Fiber x ⊗[ℂ]
@@ -117,8 +125,8 @@ def canonicalDeterminantLineTwistEquiv (x : X) :
 local notation "δ" x:max =>
   canonicalDeterminantLineTwistEquiv (G := G) hJ hJ₂ hJ₀ hF e h₀ h₂ hJc L x
 
-/-- **The determinant line of the twist on pure tensors**: `w ⊗ t ↦ w' ⊗ t`, where `w'` is the
-image of `w` in `K⁻¹_x`. -/
+/-- *The determinant line of the twist on pure tensors*: $`w \otimes t \mapsto w' \otimes t`, where
+$`w'` is the image of {lean}`w` in $`K^{-1}_x`. -/
 @[simp]
 theorem canonicalDeterminantLineTwistEquiv_determinantLineTwistEquiv_symm_tmul (x : X)
     (w : (𝔰).determinantLine x)
@@ -127,8 +135,9 @@ theorem canonicalDeterminantLineTwistEquiv_determinantLineTwistEquiv_symm_tmul (
       canonicalDeterminantLineEquivDetBundle (G := G) hJ hJ₂ hJ₀ hF e h₀ h₂ hJc x w ⊗ₜ[ℂ] t := by
   simp [canonicalDeterminantLineTwistEquiv]
 
-/-- **The determinant line of the twist in a frame**:
-`[[(p, q), h], w] ↦ w' ⊗ ([q, 1] ⊗ [q, 1])`, where `w'` is the image of `[p, h w]` in `K⁻¹_x`. -/
+/-- *The determinant line of the twist in a frame*:
+$`[[(p, q), h], w] \mapsto w' \otimes ([q, 1] \otimes [q, 1])`, where $`w'` is the image of
+$`[p, h w]` in $`K^{-1}_x`. -/
 theorem canonicalDeterminantLineTwistEquiv_mk {x : X} (p : (𝔰).P x) (q : L x) (h : SpinC)
     (w : SpinCStructure.DeterminantModel 4) :
     (δ x) (AssociatedBundle.mk (P := Extend (FiberProd (𝔰).P L) μ hμ) SpinC
@@ -140,7 +149,7 @@ theorem canonicalDeterminantLineTwistEquiv_mk {x : X} (p : (𝔰).P x) (q : L x)
     (SpinCStructure.determinantLineTwistEquiv_mk L (𝔰) p q h w).symm)).symm.trans
     (canonicalDeterminantLineTwistEquiv_determinantLineTwistEquiv_symm_tmul hJc L x _ _)
 
-/-- **The determinant line comparison of the twist is continuous** on total spaces. -/
+/-- *The determinant line comparison of the twist is continuous* on total spaces. -/
 theorem continuous_canonicalDeterminantLineTwistEquiv :
     Continuous fun v : TotalSpace (SpinCStructure.DeterminantModel 4)
         ((𝔰).twist L).determinantLine ↦
@@ -164,9 +173,10 @@ theorem continuous_canonicalDeterminantLineTwistEquiv :
 /-! ### The first Chern class -/
 
 omit [FiniteDimensional ℝ F] in
-/-- **The label of the twisted canonical `Spinᶜ` structure**: the determinant line of
-`s_ω ⊗ E = s_ω.twist L` is `K⁻¹ ⊗ E²`, so its first Chern class is `l = -κ + 2 e`, where `κ` is the
-first Chern class of the canonical line `K` and `e` that of the Hermitian line `E` of `L`. -/
+/-- *The label of the twisted canonical $`\operatorname{Spin}^c` structure*: the determinant line of
+$`s_{\omega} \otimes E = \operatorname{twist}(s_{\omega}, L)` is $`K^{-1} \otimes E^2`, so its first
+Chern class is $`l = -\kappa + 2 e`, where $`\kappa` is the first Chern class of the canonical line
+$`K` and {lean}`e` that of the Hermitian line {lean}`E` of {lean}`L`. -/
 theorem firstChernClass_twist_canonicalSpinCStructure :
     ((𝔰).twist L).firstChernClass =
       -lineFirstChernClass ℂ (canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂) (finrank_self ℂ) +

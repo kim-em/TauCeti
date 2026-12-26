@@ -9,51 +9,56 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 public import TauCeti.Topology.VectorBundle.Riemannian.Basic
 public import TauCeti.Topology.VectorBundle.Riemannian.WithFiberMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the metric of a Riemannian vector bundle
 
-Let `E → B` be a continuous Riemannian vector bundle with finite-dimensional fibres, and let `h` be
-a second continuous Riemannian metric on `E`. In each fibre, the inverse square root of the Riesz
-operator of `h` for the given inner product, `(h.inner b).metricChangeTransport`, is an isometry
-from the given inner product to `h`
-(`Bundle.ContinuousRiemannianMetric.inner_metricChangeTransport_metricChangeTransport`). It
-therefore carries orthonormal frames of the given metric to orthonormal frames of `h`, and its
+Let $`E \to B` be a continuous Riemannian vector bundle with finite-dimensional fibres, and let $`h`
+be a second continuous Riemannian metric on $`E`. In each fibre, the inverse square root of the
+Riesz operator of $`h` for the given inner product,
+$`\operatorname{metricChangeTransport}(\operatorname{inner}(h, b))`, is an isometry from the given
+inner product to $`h`
+({forward}`Bundle.ContinuousRiemannianMetric.inner_metricChangeTransport_metricChangeTransport`). It
+therefore carries orthonormal frames of the given metric to orthonormal frames of $`h`, and its
 inverse is the square root of the same Riesz operator.
 
 This file proves that these fibrewise transports form a continuous family: applying them in every
 fibre is a continuous map of the total space
-(`Bundle.ContinuousRiemannianMetric.continuous_metricChangeTransport`), and so is applying their
-inverses. Together they give a homeomorphism of the total space over the identity of `B`
-(`Bundle.ContinuousRiemannianMetric.metricChangeHomeomorph`), linear on each fibre, which is an
-isometry from the given metric to `h`. The construction uses no chart: it is defined fibrewise from
-the two metrics alone, over an arbitrary topological base.
+({forward}`Bundle.ContinuousRiemannianMetric.continuous_metricChangeTransport`), and so is applying
+their inverses. Together they give a homeomorphism of the total space over the identity of $`B`
+({forward}`Bundle.ContinuousRiemannianMetric.metricChangeHomeomorph`), linear on each fibre, which
+is an isometry from the given metric to $`h`. The construction uses no chart: it is defined
+fibrewise from the two metrics alone, over an arbitrary topological base.
 
-Read with values in the copy `TauCeti.WithFiberMetric h` of `E` whose fibres carry `h` as their
-inner product, the transports are linear isometric equivalences `E b ≃ₗᵢ[ℝ] WithFiberMetric h b`
-(`Bundle.ContinuousRiemannianMetric.metricChangeIsometry`), continuous in both directions on total
-spaces.
+Read with values in the copy {name}`TauCeti.WithFiberMetric` $`h` of $`E` whose fibres carry $`h` as
+their inner product, the transports are linear isometric equivalences
+$`E(b) \simeq_{\ell i[\mathbb{R}]} \operatorname{WithFiberMetric}(h, b)`
+({forward}`Bundle.ContinuousRiemannianMetric.metricChangeIsometry`), continuous in both directions
+on total spaces.
 
 Continuity is checked in the Gram–Schmidt orthonormal frames of linear trivializations. Read in such
-a frame `σ`, the transport of `h` is the transport of the bilinear form `h` read in `σ`, by the
-naturality `ContinuousLinearMap.metricChangeTransport_bilinearComp`; that bilinear form varies
-continuously with the base point, and the transport is continuous in it
-(`ContinuousLinearMap.continuousOn_metricChangeTransport`).
+a frame $`\sigma`, the transport of $`h` is the transport of the bilinear form $`h` read in
+$`\sigma`, by the naturality {name}`ContinuousLinearMap.metricChangeTransport_bilinearComp`; that
+bilinear form varies continuously with the base point, and the transport is continuous in it
+({name}`ContinuousLinearMap.continuousOn_metricChangeTransport`).
 
 ## Main declarations
 
-* `Bundle.ContinuousRiemannianMetric.inner_metricChangeTransport_metricChangeTransport`: the
-  fibrewise transport is an isometry from the given metric to `h`.
-* `Bundle.ContinuousRiemannianMetric.continuous_metricChangeTransport`: the transport is continuous
-  on the total space.
-* `Bundle.ContinuousRiemannianMetric.metricChangeHomeomorph`: the transport as a homeomorphism of
-  the total space, with inverse the fibrewise square root.
-* `Bundle.ContinuousRiemannianMetric.metricChangeIsometry`: the transport as a fibrewise isometry
-  from the given metric to `h`.
+* {forward}`Bundle.ContinuousRiemannianMetric.inner_metricChangeTransport_metricChangeTransport`:
+  the fibrewise transport is an isometry from the given metric to $`h`.
+* {forward}`Bundle.ContinuousRiemannianMetric.continuous_metricChangeTransport`: the transport is
+  continuous on the total space.
+* {forward}`Bundle.ContinuousRiemannianMetric.metricChangeHomeomorph`: the transport as a
+  homeomorphism of the total space, with inverse the fibrewise square root.
+* {forward}`Bundle.ContinuousRiemannianMetric.metricChangeIsometry`: the transport as a fibrewise
+  isometry from the given metric to $`h`.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974, §2
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974, §2
   (Euclidean vector bundles and their orthonormal frames).
 -/
 
@@ -82,7 +87,7 @@ theorem isStrictlyPositive_continuousLinearMapOfBilin_inner (b : B) :
   isStrictlyPositive_continuousLinearMapOfBilin_iff.2 ⟨h.symm b, h.pos b⟩
 
 omit [IsContinuousRiemannianBundle F E] in
-/-- The metric change transport of `h` is an isometry from the given metric to `h`. -/
+/-- The metric change transport of {lean}`h` is an isometry from the given metric to {lean}`h`. -/
 @[simp]
 theorem inner_metricChangeTransport_metricChangeTransport (b : B) (u v : E b) :
     h.inner b ((h.inner b).metricChangeTransport u) ((h.inner b).metricChangeTransport v) =
@@ -91,8 +96,8 @@ theorem inner_metricChangeTransport_metricChangeTransport (b : B) (u v : E b) :
     (h.isStrictlyPositive_continuousLinearMapOfBilin_inner b) u v
 
 omit [∀ b, FiniteDimensional ℝ (E b)] [IsContinuousRiemannianBundle F E] in
-/-- Read in a local orthonormal frame, the metric `h` is a continuous family of bilinear forms on
-the model. -/
+/-- Read in a local orthonormal frame, the metric {lean}`h` is a continuous family of bilinear forms
+on the model. -/
 theorem continuous_inner_bilinearComp_orthonormalFrame [ContinuousFiberNorm F E]
     (e : Trivialization F (π F E))
     [e.IsLinear ℝ] {n : ℕ} (c : Module.Basis (Fin n) ℝ F) :
@@ -111,15 +116,15 @@ theorem continuous_inner_bilinearComp_orthonormalFrame [ContinuousFiberNorm F E]
     (fun y ↦ (σ y : EuclideanSpace ℝ (Fin n) →L[ℝ] E y)) hσ
 
 omit [∀ b, FiniteDimensional ℝ (E b)] [IsContinuousRiemannianBundle F E] in
-/-- Read in an orthonormal frame, `h` is again an inner product. -/
+/-- Read in an orthonormal frame, {lean}`h` is again an inner product. -/
 private theorem isStrictlyPositive_inner_bilinearComp {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {b : B} (σ : V ≃ₗᵢ[ℝ] E b) :
     IsStrictlyPositive ((h.inner b).bilinearComp (σ : V →L[ℝ] E b) (σ : V →L[ℝ] E b))♯ :=
   isStrictlyPositive_continuousLinearMapOfBilin_iff.2
     ⟨fun _ _ ↦ h.symm b _ _, fun _ hw ↦ h.pos b _ (σ.map_ne_zero_iff.2 hw)⟩
 
-/-- **Continuity of the metric change transport.** Applying in each fibre the metric change
-transport of a second continuous Riemannian metric `h` is a continuous map of the total space. -/
+/-- *Continuity of the metric change transport.* Applying in each fibre the metric change transport
+of a second continuous Riemannian metric {lean}`h` is a continuous map of the total space. -/
 theorem continuous_metricChangeTransport :
     Continuous fun p : TotalSpace F E ↦
       (⟨p.proj, (h.inner p.proj).metricChangeTransport p.snd⟩ : TotalSpace F E) := by
@@ -137,7 +142,7 @@ theorem continuous_metricChangeTransport :
   simp [ContinuousLinearMap.metricChangeTransport_bilinearComp _
     (h.isStrictlyPositive_continuousLinearMapOfBilin_inner y.2)]
 
-/-- The inverse transport, the square root of the Riesz operator of `h` in each fibre, is a
+/-- The inverse transport, the square root of the Riesz operator of {lean}`h` in each fibre, is a
 continuous map of the total space. -/
 private theorem continuous_sqrt_continuousLinearMapOfBilin_inner :
     Continuous fun p : TotalSpace F E ↦
@@ -153,10 +158,11 @@ private theorem continuous_sqrt_continuousLinearMapOfBilin_inner :
   ext w
   simp [ContinuousLinearMap.sqrt_continuousLinearMapOfBilin_bilinearComp]
 
-/-- The **metric change homeomorphism** of a second continuous Riemannian metric `h`: the
-homeomorphism of the total space applying in each fibre the metric change transport of `h`, a
-linear isometry from the given metric to `h` (`inner_metricChangeTransport_metricChangeTransport`).
-Its inverse applies the square root of the Riesz operator of `h` in each fibre. -/
+/-- The *metric change homeomorphism* of a second continuous Riemannian metric {lean}`h`: the
+homeomorphism of the total space applying in each fibre the metric change transport of {lean}`h`, a
+linear isometry from the given metric to {lean}`h`
+({name}`inner_metricChangeTransport_metricChangeTransport`). Its inverse applies the square root of
+the Riesz operator of {lean}`h` in each fibre. -/
 noncomputable def metricChangeHomeomorph : TotalSpace F E ≃ₜ TotalSpace F E where
   toFun p := ⟨p.proj, (h.inner p.proj).metricChangeTransport p.snd⟩
   invFun p := ⟨p.proj, CFC.sqrt (h.inner p.proj)♯ p.snd⟩
@@ -169,24 +175,25 @@ noncomputable def metricChangeHomeomorph : TotalSpace F E ≃ₜ TotalSpace F E 
   continuous_toFun := h.continuous_metricChangeTransport
   continuous_invFun := h.continuous_sqrt_continuousLinearMapOfBilin_inner
 
-/-- The metric change homeomorphism applies the metric change transport of `h` in each fibre. -/
+/-- The metric change homeomorphism applies the metric change transport of {lean}`h` in each fibre.
+-/
 @[simp]
 theorem metricChangeHomeomorph_apply (p : TotalSpace F E) :
     h.metricChangeHomeomorph p = ⟨p.proj, (h.inner p.proj).metricChangeTransport p.snd⟩ :=
   (rfl)
 
 /-- The inverse of the metric change homeomorphism applies the square root of the Riesz operator of
-`h` in each fibre. -/
+{lean}`h` in each fibre. -/
 @[simp]
 theorem metricChangeHomeomorph_symm_apply (p : TotalSpace F E) :
     h.metricChangeHomeomorph.symm p = ⟨p.proj, CFC.sqrt (h.inner p.proj)♯ p.snd⟩ :=
   (rfl)
 
 omit [IsContinuousRiemannianBundle F E] in
-/-- The **metric change isometry** of a second continuous Riemannian metric `h`: on the fibre over
-`b`, the inverse square root of the Riesz operator of `h` for the given inner product, a linear
-isometric equivalence from the given inner product to the copy `WithFiberMetric h b` of the fibre
-carrying `h`. -/
+/-- The *metric change isometry* of a second continuous Riemannian metric {lean}`h`: on the fibre
+over {lean}`b`, the inverse square root of the Riesz operator of {lean}`h` for the given inner
+product, a linear isometric equivalence from the given inner product to the copy
+{lean}`WithFiberMetric h b` of the fibre carrying {lean}`h`. -/
 noncomputable def metricChangeIsometry (b : B) : E b ≃ₗᵢ[ℝ] WithFiberMetric h b :=
   (((h.inner b).metricChangeEquiv
       (h.isStrictlyPositive_continuousLinearMapOfBilin_inner b)).toLinearEquiv.trans
@@ -194,7 +201,7 @@ noncomputable def metricChangeIsometry (b : B) : E b ≃ₗᵢ[ℝ] WithFiberMet
     simp
 
 omit [IsContinuousRiemannianBundle F E] in
-/-- The metric change isometry applies the metric change transport of `h`. -/
+/-- The metric change isometry applies the metric change transport of {lean}`h`. -/
 @[simp]
 theorem metricChangeIsometry_apply (b : B) (v : E b) :
     h.metricChangeIsometry b v =
@@ -202,8 +209,8 @@ theorem metricChangeIsometry_apply (b : B) (v : E b) :
   simp [metricChangeIsometry]
 
 omit [IsContinuousRiemannianBundle F E] in
-/-- As a linear equivalence, the metric change isometry is the metric change equivalence of `h`
-followed by the identification of `E b` with its copy carrying `h`. -/
+/-- As a linear equivalence, the metric change isometry is the metric change equivalence of
+{lean}`h` followed by the identification of {lean}`E b` with its copy carrying {lean}`h`. -/
 theorem toLinearEquiv_metricChangeIsometry (b : B) :
     (h.metricChangeIsometry b).toLinearEquiv =
       ((h.inner b).metricChangeEquiv
@@ -213,7 +220,7 @@ theorem toLinearEquiv_metricChangeIsometry (b : B) :
 
 omit [IsContinuousRiemannianBundle F E] in
 /-- The inverse of the metric change isometry applies the square root of the Riesz operator of
-`h`. -/
+{lean}`h`. -/
 @[simp]
 theorem metricChangeIsometry_symm_apply (b : B) (v : WithFiberMetric h b) :
     (h.metricChangeIsometry b).symm v =

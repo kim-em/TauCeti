@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Analysis.Matrix.SpecialOrthogonal
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal frames adapted to a unit section
 
-Let `E → B` be a vector bundle with fibre inner products and `σ` a section of `E`. For a vector
-`v₀` of the model space `V`, an orthonormal frame `φ : V ≃ₗᵢ[ℝ] E b` is *adapted to `σ`* when it
-sends `v₀` to `σ b`. The adapted frames form the set
-`TauCeti.OrthonormalFrameBundle.sectionFrames F σ v₀`. An orthogonal transformation `g` of `V`
-keeps an adapted frame adapted exactly when it fixes `v₀`
-(`TauCeti.OrthonormalFrameBundle.smul_mem_sectionFrames_iff`), so the stabilizer of `v₀` in the
-orthogonal group acts on the adapted frames on the right, freely and transitively on fibres
-(`TauCeti.OrthonormalFrameBundle.SMulMemIff`).
+Let $`E \to B` be a vector bundle with fibre inner products and $`\sigma` a section of $`E`. For a
+vector $`v_0` of the model space $`V`, an orthonormal frame $`\varphi`, a real linear isometric
+equivalence from $`V` to $`E(b)`, is _adapted to $`\sigma`_ when it sends $`v_0` to $`\sigma b`. The
+adapted frames form the set
+{forward}`TauCeti.OrthonormalFrameBundle.sectionFrames` of $`F`, $`\sigma` and $`v_0`. An
+orthogonal transformation $`g` of $`V` keeps an adapted frame adapted exactly when it fixes $`v_0`
+({forward}`TauCeti.OrthonormalFrameBundle.smul_mem_sectionFrames_iff`), so the stabilizer of $`v_0`
+in the orthogonal group acts on the adapted frames on the right, freely and transitively on fibres
+({name}`TauCeti.OrthonormalFrameBundle.SMulMemIff`).
 
-For `V = ℝᴺ`, a unit vector `v₀` and a continuous section `σ` of unit vectors of a bundle of rank
-`N` with continuous fibre norms, the adapted frames are locally trivial with fibre the stabilizer
-`O(N - 1)` of `v₀`, equivariantly for its action
-(`TauCeti.OrthonormalFrameBundle.exists_trivialization_sectionFrames`). Over the base set of a
-local Gram–Schmidt frame `τ`, the section read in that frame is a continuous unit vector
-`u y = τ_y⁻¹ (σ y)`, and composing `τ_y` with a rotation taking `v₀` to `u y` adapts it. The
-rotation `TauCeti.sphereRotation v₀ (u y)` depends continuously on `u y` away from `-v₀`; near a
-point where `u = -v₀`, compose instead the rotation taking `-v₀` to `u y` with `-1`.
+For $`V = \mathbb{R}^N`, a unit vector $`v_0` and a continuous section $`\sigma` of unit vectors of
+a bundle of rank $`N` with continuous fibre norms, the adapted frames are locally trivial with fibre
+the stabilizer $`O(N - 1)` of $`v_0`, equivariantly for its action
+({forward}`TauCeti.OrthonormalFrameBundle.exists_trivialization_sectionFrames`). Over the base set
+of a local Gram–Schmidt frame $`\tau`, the section read in that frame is a continuous unit vector
+$`u(y) = \tau_y^{-1}(\sigma(y))`, and composing $`\tau_y` with a rotation taking $`v_0` to $`u(y)`
+adapts it. The rotation $`\operatorname{sphereRotation}(v_0, u(y))` depends continuously on $`u(y)`
+away from $`-v_0`; near a point where $`u = -v_0`, compose instead the rotation taking $`-v_0` to
+$`u(y)` with $`-1`.
 
 This is the reduction of the structure group used to restrict structures along a boundary: for
-`E = W ⊕ ℝ` with the unit section of the trivial summand, and `v₀` the last basis vector of
-`ℝᴺ`, the adapted frames are the frames of `W ⊕ ℝ` coming from frames of `W`.
+$`E = W \oplus \mathbb{R}` with the unit section of the trivial summand, and $`v_0` the last basis
+vector of $`\mathbb{R}^N`, the adapted frames are the frames of $`W \oplus \mathbb{R}` coming from
+frames of $`W`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.sectionFrames F σ v₀`: the orthonormal frames sending `v₀` to
-  the section `σ`.
-* The instance `TauCeti.OrthonormalFrameBundle.SMulMemIff (MulAction.stabilizer _ v₀)
-  (sectionFrames F σ v₀)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.sectionFrames` of $`F`, $`\sigma` and $`v_0`: the
+  orthonormal frames sending $`v_0` to the section $`\sigma`.
+* The instance of {name}`TauCeti.OrthonormalFrameBundle.SMulMemIff` for the stabilizer of $`v_0`
+  (via {name}`MulAction.stabilizer`) acting on
+  {forward}`TauCeti.OrthonormalFrameBundle.sectionFrames` of $`F`, $`\sigma` and $`v_0`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.smul_mem_sectionFrames_iff`: an orthogonal transformation keeps
-  an adapted frame adapted exactly when it fixes `v₀`.
-* `TauCeti.OrthonormalFrameBundle.exists_trivialization_sectionFrames`: for a continuous unit
-  section, the adapted frames are locally trivial with fibre the stabilizer of `v₀`.
+* {forward}`TauCeti.OrthonormalFrameBundle.smul_mem_sectionFrames_iff`: an orthogonal transformation
+  keeps an adapted frame adapted exactly when it fixes $`v_0`.
+* {forward}`TauCeti.OrthonormalFrameBundle.exists_trivialization_sectionFrames`: for a continuous
+  unit section, the adapted frames are locally trivial with fibre the stabilizer of $`v_0`.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5 (reduction of the structure group).
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §2 (restriction of Spin structures to hypersurfaces).
 -/
 
@@ -70,8 +77,8 @@ variable {B : Type*} (F : Type*) {E : B → Type*} [∀ x, NormedAddCommGroup (E
   [∀ x, InnerProductSpace ℝ (E x)] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (σ : ∀ b, E b) (v₀ : V)
 
-/-- The orthonormal frames adapted to the section `σ`: those sending `v₀` to the value of `σ` at
-their base point. -/
+/-- The orthonormal frames adapted to the section {lean}`σ`: those sending {lean}`v₀` to the value
+of {lean}`σ` at their base point. -/
 def sectionFrames : Set (OrthonormalFrameBundle ℝ F E V) :=
   {p | p.frame v₀ = σ p.proj}
 
@@ -82,15 +89,16 @@ theorem mem_sectionFrames_iff {p : OrthonormalFrameBundle ℝ F E V} :
     p ∈ sectionFrames F σ v₀ ↔ p.frame v₀ = σ p.proj :=
   Iff.rfl
 
-/-- The frame `φ` over `y` is adapted to `σ` when it sends `v₀` to `σ y`. -/
+/-- The frame {lean}`φ` over {lean}`y` is adapted to {lean}`σ` when it sends {lean}`v₀` to
+{lean}`σ y`. -/
 theorem mk_mem_sectionFrames_iff {y : B} {φ : V ≃ₗᵢ[ℝ] E y} :
     (⟨y, φ⟩ : OrthonormalFrameBundle ℝ F E V) ∈ sectionFrames F σ v₀ ↔ φ v₀ = σ y :=
   Iff.rfl
 
 variable [CompleteSpace V]
 
-/-- An orthogonal transformation keeps a frame adapted to `σ` adapted exactly when it fixes
-`v₀`. -/
+/-- An orthogonal transformation keeps a frame adapted to {lean}`σ` adapted exactly when it fixes
+{lean}`v₀`. -/
 theorem smul_mem_sectionFrames_iff {p : OrthonormalFrameBundle ℝ F E V}
     (hp : p ∈ sectionFrames F σ v₀) {g : unitary (V →L[ℝ] V)} :
     op g • p ∈ sectionFrames F σ v₀ ↔ g ∈ MulAction.stabilizer (unitary (V →L[ℝ] V)) v₀ := by
@@ -98,9 +106,9 @@ theorem smul_mem_sectionFrames_iff {p : OrthonormalFrameBundle ℝ F E V}
   rw [← hp, p.frame.injective.eq_iff, MulAction.mem_stabilizer_iff, Submonoid.smul_def,
     ContinuousLinearMap.smul_def]
 
-/-- The orthogonal transformations carrying a frame adapted to `σ` to an adapted frame are those
-fixing `v₀`, which therefore act on the adapted frames on the right, freely and transitively on
-fibres. -/
+/-- The orthogonal transformations carrying a frame adapted to {lean}`σ` to an adapted frame are
+those fixing {lean}`v₀`, which therefore act on the adapted frames on the right, freely and
+transitively on fibres. -/
 instance : SMulMemIff (MulAction.stabilizer (unitary (V →L[ℝ] V)) v₀) (sectionFrames F σ v₀) :=
   ⟨smul_mem_sectionFrames_iff⟩
 
@@ -117,8 +125,8 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
   [ContinuousFiberNorm F E] {σ : ∀ b, E b} {v₀ : EuclideanSpace ℝ (Fin N)}
 
-/-- Over an open set on which a continuous correction `c` sends `v₀` to the section read in the
-local Gram–Schmidt frame of `e`, the adapted frames are trivial. -/
+/-- Over an open set on which a continuous correction {lean}`c` sends {lean}`v₀` to the section read
+in the local Gram–Schmidt frame of {lean}`e`, the adapted frames are trivial. -/
 private theorem exists_trivialization_of_correction (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     (cF : Module.Basis (Fin N) ℝ F) {U : Set B} (hUe : U ⊆ e.baseSet) (hU : IsOpen U)
     {c : B → unitary (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N))}
@@ -144,10 +152,11 @@ private theorem exists_trivialization_of_correction (e : Trivialization F (π F 
   exact ⟨t, ht ▸ hx, fun g p hp ↦
     SMulMemIff.apply_smul_eq_of_apply_mk_eq fun hgp ↦ hteq g p hgp (ht ▸ hp)⟩
 
-/-- **The frames adapted to a continuous unit section are locally trivial.** For a bundle of rank
-`N` with continuous fibre norms, a continuous section `σ` of unit vectors and a unit vector `v₀`
-of `ℝᴺ`, the orthonormal frames sending `v₀` to `σ` are locally trivial with fibre the stabilizer
-`O(N - 1)` of `v₀`, by trivializations equivariant for its right action. -/
+/-- *The frames adapted to a continuous unit section are locally trivial.* For a bundle of rank
+{lean}`N` with continuous fibre norms, a continuous section {lean}`σ` of unit vectors and a unit
+vector {lean}`v₀` of $`\mathbb{R}^N`, the orthonormal frames sending {lean}`v₀` to {lean}`σ` are
+locally trivial with fibre the stabilizer $`O(N - 1)` of {lean}`v₀`, by trivializations equivariant
+for its right action. -/
 theorem exists_trivialization_sectionFrames
     (hσ : Continuous fun y ↦ (⟨y, σ y⟩ : TotalSpace F E)) (hσ₁ : ∀ y, ‖σ y‖ = 1)
     (hv₀ : ‖v₀‖ = 1) (hF : finrank ℝ F = N) (x : B) :

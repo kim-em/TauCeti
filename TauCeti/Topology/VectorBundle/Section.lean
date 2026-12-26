@@ -11,6 +11,9 @@ public import Mathlib.Topology.VectorBundle.Basic
 import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous sections of vector bundles and partitions of unity
@@ -18,38 +21,43 @@ import TauCeti.Topology.VectorBundle.Trivialization
 This file develops the arithmetic of continuous sections of a topological vector bundle and uses
 it to glue local sections along a partition of unity.
 
-A section `s : Π x, E x` is continuous when `x ↦ TotalSpace.mk' F x (s x)` is continuous.
-Over the base set of a trivialization `e`, this is equivalent to continuity of the coordinate
-function `x ↦ (e ⟨x, s x⟩).2` (`Bundle.Trivialization.continuousAt_section_iff` and
-`Bundle.Trivialization.continuousOn_section_iff`), with no atlas or linearity assumption on `e`.
-Sums, finite sums, scalar multiples by continuous functions and locally finite sums of continuous
-sections are continuous (`ContinuousAt.add_section`, `ContinuousAt.smul_section`,
-`ContinuousAt.sum_section`, `Continuous.finsum_section_of_locallyFinite`; for global scalar
-multiples use `Continuous.smul_totalSpace`), and a function with
-closed support inside an open set multiplies a section continuous on that set into a globally
-continuous section (`ContinuousOn.smul_section_of_tsupport`). For global continuity of
-fibrewise sums and differences along a varying base map from another space, use
-`Continuous.add_totalSpace`, `Continuous.sub_totalSpace` and `Continuous.sum_totalSpace`.
-The continuous sections form `TauCeti.VectorBundle.continuousSectionsSubmodule`.
+A section $`s : \Pi x, E x` is continuous when the map $`x \mapsto \langle x, s(x)\rangle` into the
+total space (built with {name}`Bundle.TotalSpace.mk'`) is continuous. Over the base set
+of a trivialization $`e`, this is equivalent to continuity of the coordinate function
+$`x \mapsto \operatorname{pr}_2(e(\langle x, s(x)\rangle))`
+({forward}`Bundle.Trivialization.continuousAt_section_iff` and
+{forward}`Bundle.Trivialization.continuousOn_section_iff`), with no atlas or linearity assumption on
+$`e`. Sums, finite sums, scalar multiples by continuous functions and locally finite sums of
+continuous sections are continuous ({forward}`ContinuousAt.add_section`,
+{forward}`ContinuousAt.smul_section`, {forward}`ContinuousAt.sum_section`,
+{forward}`Continuous.finsum_section_of_locallyFinite`; for global scalar multiples use
+{name}`Continuous.smul_totalSpace`), and a function with closed support inside an open set
+multiplies a section continuous on that set into a globally continuous section
+({forward}`ContinuousOn.smul_section_of_tsupport`). For global continuity of fibrewise sums and
+differences along a varying base map from another space, use {forward}`Continuous.add_totalSpace`,
+{forward}`Continuous.sub_totalSpace` and {forward}`Continuous.sum_totalSpace`. The continuous
+sections form {forward}`TauCeti.VectorBundle.continuousSectionsSubmodule`.
 
 A linear trivialization reconstructs a section from arbitrary model coordinates by
-`Bundle.Trivialization.sectionFromCoordinates`, with the two coordinate inverse laws on its base
-set. This construction is purely topological and requires no manifold structure.
+{forward}`Bundle.Trivialization.sectionFromCoordinates`, with the two coordinate inverse laws on its
+base set. This construction is purely topological and requires no manifold structure.
 
-The main result, `TauCeti.exists_continuous_section_forall_mem_convex_of_local`, is the bundle form
-of `exists_continuous_forall_mem_convex_of_local`: over a normal paracompact base, if convex
-fibrewise conditions can be met by sections that are continuous near each point, then they are met
-by a single global continuous section. This is how continuous fibre metrics, and other
-fibrewise-convex structures on bundles over paracompact bases, are constructed.
-Its affine counterpart `TauCeti.exists_continuous_section_map_eq_of_local` solves a fibrewise
-linear equation `A x (s x) = c x` globally once it is solvable locally; it applies to bundles over
-any normed `ℝ`-algebra, in particular to complex bundles. Local solutions can be built from
-single vectors with `FiberBundle.continuousOn_extend`: Mathlib's extension `FiberBundle.extend` of
-a vector of a fibre is a section continuous near its base point.
+The main result, {forward}`TauCeti.exists_continuous_section_forall_mem_convex_of_local`, is the
+bundle form of {name}`exists_continuous_forall_mem_convex_of_local`: over a normal paracompact base,
+if convex fibrewise conditions can be met by sections that are continuous near each point, then they
+are met by a single global continuous section. This is how continuous fibre metrics, and other
+fibrewise-convex structures on bundles over paracompact bases, are constructed. Its affine
+counterpart {forward}`TauCeti.exists_continuous_section_map_eq_of_local` solves a fibrewise linear
+equation $`A(x)(s(x)) = c(x)` globally once it is solvable locally; it applies to bundles over any
+normed $`\mathbb{R}`-algebra, in particular to complex bundles. Local solutions can be built from
+single vectors with {forward}`FiberBundle.continuousOn_extend`: Mathlib's extension
+{name}`FiberBundle.extend` of a vector of a fibre is a section continuous near its base point.
 
 The statements and proofs are the continuous counterparts of Mathlib's smooth section API
-`ContMDiffWithinAt.add_section`, `ContMDiffOn.smul_section_of_tsupport` and
-`exists_contMDiffSection_forall_mem_convex_of_local`.
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection")}`ContMDiffWithinAt.add_section`,
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection")}`ContMDiffOn.smul_section_of_tsupport`
+and
+{name (scope := "Mathlib.Geometry.Manifold.PartitionOfUnity")}`exists_contMDiffSection_forall_mem_convex_of_local`.
 -/
 
 public section
@@ -62,24 +70,24 @@ namespace Bundle.Trivialization
 variable {B F : Type*} [TopologicalSpace B] [TopologicalSpace F] {E : B → Type*}
   [TopologicalSpace (TotalSpace F E)] (e : Trivialization F (π F E)) {s : ∀ x, E x}
 
-/-- Within the base set of a trivialization `e`, a section is continuous at a point within a set
-exactly when its coordinate function read in `e` is. -/
+/-- Within the base set of a trivialization {lean}`e`, a section is continuous at a point within a
+set exactly when its coordinate function read in {lean}`e` is. -/
 theorem continuousWithinAt_section_iff {a : Set B} {x₀ : B} (hx₀ : x₀ ∈ e.baseSet) :
     ContinuousWithinAt (fun x ↦ TotalSpace.mk' F x (s x)) a x₀ ↔
       ContinuousWithinAt (fun x ↦ (e ⟨x, s x⟩).2) a x₀ := by
   rw [ContinuousWithinAt, e.tendsto_nhds_iff (e.mem_source.mpr hx₀)]
   exact and_iff_right (tendsto_nhdsWithin_of_tendsto_nhds continuousAt_id)
 
-/-- Within the base set of a trivialization `e`, a section is continuous at a point exactly when
-its coordinate function read in `e` is. -/
+/-- Within the base set of a trivialization {lean}`e`, a section is continuous at a point exactly
+when its coordinate function read in {lean}`e` is. -/
 theorem continuousAt_section_iff {x₀ : B} (hx₀ : x₀ ∈ e.baseSet) :
     ContinuousAt (fun x ↦ TotalSpace.mk' F x (s x)) x₀ ↔
       ContinuousAt (fun x ↦ (e ⟨x, s x⟩).2) x₀ := by
   simp_rw [← continuousWithinAt_univ]
   exact e.continuousWithinAt_section_iff hx₀
 
-/-- On a subset of the base set of a trivialization `e`, a section is continuous exactly when its
-coordinate function read in `e` is. -/
+/-- On a subset of the base set of a trivialization {lean}`e`, a section is continuous exactly when
+its coordinate function read in {lean}`e` is. -/
 theorem continuousOn_section_iff {a : Set B} (ha : a ⊆ e.baseSet) :
     ContinuousOn (fun x ↦ TotalSpace.mk' F x (s x)) a ↔
       ContinuousOn (fun x ↦ (e ⟨x, s x⟩).2) a :=
@@ -256,9 +264,9 @@ theorem ContinuousOn.smul_section (hf : ContinuousOn f u)
     ContinuousOn (fun x ↦ TotalSpace.mk' F x (f x • s x)) u :=
   fun x hx ↦ (hf x hx).smul_section (hs x hx)
 
-/-- The product `f • s` of a continuous scalar function `f` and a section `s` is continuous as soon
-as `s` is continuous on an open set containing the closed support of `f`. This is the vector
-bundle analogue of `continuous_of_tsupport`. -/
+/-- The product $`f \cdot s` of a continuous scalar function {lean}`f` and a section {lean}`s` is
+continuous as soon as {lean}`s` is continuous on an open set containing the closed support of
+{lean}`f`. This is the vector bundle analogue of {name}`continuous_of_tsupport`. -/
 theorem ContinuousOn.smul_section_of_tsupport (hf : Continuous f) (hu : IsOpen u)
     (hfu : tsupport f ⊆ u) (hs : ContinuousOn (fun x ↦ TotalSpace.mk' F x (s x)) u) :
     Continuous fun x ↦ TotalSpace.mk' F x (f x • s x) := by
@@ -304,8 +312,8 @@ theorem Continuous.finsum_section_of_locallyFinite
   rw [finsum_eq_sum_of_support_subset _ fun i hi ↦ hfin.mem_toFinset.mpr ⟨y, hi, hy⟩]
 
 omit [VectorBundle 𝕜 F E] in
-/-- The section with constant coordinates `v` in a linear trivialization `e` is continuous on the
-base set of `e`. -/
+/-- The section with constant coordinates {lean}`v` in a linear trivialization {lean}`e` is
+continuous on the base set of {lean}`e`. -/
 theorem Bundle.Trivialization.continuousOn_mk_symmL (e : Trivialization F (π F E))
     [e.IsLinear 𝕜] (v : F) :
     ContinuousOn (fun x ↦ TotalSpace.mk' F x (e.symmL 𝕜 x v)) e.baseSet :=
@@ -349,9 +357,10 @@ variable {B : Type*} (F : Type*) [TopologicalSpace B] [TopologicalSpace F] {E : 
   [∀ x, Zero (E x)] [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E]
 
-/-- The extension `FiberBundle.extend F v₀` of a vector `v₀ ∈ E x₀`, which has constant coordinates
-in the trivialization at `x₀`, is a section continuous on the base set of that trivialization, an
-open neighbourhood of `x₀` (`FiberBundle.mem_baseSet_trivializationAt'`). -/
+/-- The extension {lean}`FiberBundle.extend F v₀` of a vector $`v_0 \in E x_0`, which has constant
+coordinates in the trivialization at {lean}`x₀`, is a section continuous on the base set of that
+trivialization, an open neighbourhood of {lean}`x₀`
+({name}`FiberBundle.mem_baseSet_trivializationAt'`). -/
 theorem continuousOn_extend {x₀ : B} (v₀ : E x₀) :
     ContinuousOn (fun x ↦ TotalSpace.mk' F x (extend F v₀ x)) (trivializationAt F E x₀).baseSet :=
   (trivializationAt F E x₀).continuousOn_symm_prodMk_left.congr fun x hx ↦ by
@@ -369,10 +378,10 @@ variable {B F : Type*} [TopologicalSpace B] [NormalSpace B] [ParacompactSpace B]
   [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)] [∀ x, TopologicalSpace (E x)]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- Let `E` be a real vector bundle over a normal paracompact space and `t x ⊆ E x` a family of
-convex sets. If near each point some section, continuous there, lies in `t`, then a single
-continuous global section lies in `t` everywhere. This is the vector bundle version of
-`exists_continuous_forall_mem_convex_of_local`. -/
+/-- Let {lean}`E` be a real vector bundle over a normal paracompact space and $`t x \subseteq E x` a
+family of convex sets. If near each point some section, continuous there, lies in {lean}`t`, then a
+single continuous global section lies in {lean}`t` everywhere. This is the vector bundle version of
+{name}`exists_continuous_forall_mem_convex_of_local`. -/
 theorem exists_continuous_section_forall_mem_convex_of_local (t : ∀ x, Set (E x))
     (ht : ∀ x, Convex ℝ (t x))
     (H : ∀ x₀ : B, ∃ U ∈ 𝓝 x₀, ∃ s : ∀ x, E x,
@@ -400,10 +409,11 @@ variable {𝕜 B F : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ �
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle 𝕜 F E]
   {G : B → Type*} [∀ x, AddCommMonoid (G x)] [∀ x, Module 𝕜 (G x)]
 
-/-- Let `A x : E x → G x` be a family of linear maps out of the fibres of a vector bundle over a
-normal paracompact space, and `c x ∈ G x`. If near each point the equation `A x (s x) = c x` has
-a solution `s` which is a section continuous there, then it has a global continuous solution.
-The scalar field `𝕜` may be any normed `ℝ`-algebra, for instance `ℝ` or `ℂ`. -/
+/-- Let $`A x : E x \to G x` be a family of linear maps out of the fibres of a vector bundle over a
+normal paracompact space, and $`c x \in G x`. If near each point the equation $`A(x)(s(x)) = c(x)`
+has a solution $`s` which is a section continuous there, then it has a global continuous solution.
+The scalar field {lean}`𝕜` may be any normed $`\mathbb{R}`-algebra, for instance $`\mathbb{R}` or
+$`\mathbb{C}`. -/
 theorem exists_continuous_section_map_eq_of_local (A : ∀ x, E x →ₗ[𝕜] G x) (c : ∀ x, G x)
     (H : ∀ x₀ : B, ∃ U ∈ 𝓝 x₀, ∃ s : ∀ x, E x,
       ContinuousOn (fun x ↦ TotalSpace.mk' F x (s x)) U ∧ ∀ y ∈ U, A y (s y) = c y) :

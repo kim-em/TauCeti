@@ -9,55 +9,60 @@ public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 public import TauCeti.Topology.VectorBundle.Thom.Isomorphism
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom isomorphism in rank zero
 
-Let `E → B` be a real vector bundle of rank `0`, or more generally a fibre bundle with a chosen
-point `0` in each fibre whose model fibre `F` is a real normed space of dimension `0`. Every fibre
-`E_b` is then a point (`TauCeti.subsingleton_fiber_of_subsingleton`), so the bundle has no nonzero
-vectors (`TauCeti.zeroSectionCompl_eq_empty_of_subsingleton`) and its Thom pair is `(E, ∅)`.
-The projection `π : E → B` is a continuous open bijection, hence a homeomorphism
-(`TauCeti.isIso_thomPairProj_of_subsingleton`).
+Let $`E \to B` be a real vector bundle of rank $`0`, or more generally a fibre bundle with a chosen
+point $`0` in each fibre whose model fibre $`F` is a real normed space of dimension $`0`. Every
+fibre $`E_b` is then a point ({name}`TauCeti.subsingleton_fiber_of_subsingleton`), so the bundle has
+no nonzero vectors ({forward}`TauCeti.zeroSectionCompl_eq_empty_of_subsingleton`) and its Thom pair
+is $`(E, \emptyset)`. The projection $`\pi : E \to B` is a continuous open bijection, hence a
+homeomorphism ({forward}`TauCeti.isIso_thomPairProj_of_subsingleton`).
 
-A Thom class `u ∈ H⁰(E, ∅; K)` restricts on each fibre pair `(E_b, ∅)` to a generator of
-`H⁰(E_b; K) ≅ K`, that is, to a unit. So its image in `H⁰(E; K)` has a unit value at every point,
-hence is invertible for the cup product (`TauCeti.exists_singularCup_eq_one`), and the cup product
-with it is bijective. The Thom map `a ↦ π^*a ⌣ u` is this cup product composed with the pull-back
-along the homeomorphism `π` and the identification `Hᵖ(E, ∅) ≅ Hᵖ(E)`, so it is bijective in
-every degree and for every module of coefficients
-(`TauCeti.IsThomClass.bijective_thomMap_of_finrank_eq_zero`).
+A Thom class $`u \in H^0(E, \emptyset; K)` restricts on each fibre pair $`(E_b, \emptyset)` to a
+generator of $`H^0(E_b; K) \cong K`, that is, to a unit. So its image in $`H^0(E; K)` has a unit
+value at every point, hence is invertible for the cup product
+({name}`TauCeti.exists_singularCup_eq_one`), and the cup product with it is bijective. The Thom map
+$`a \mapsto \pi^*a \smile u` is this cup product composed with the pull-back along the homeomorphism
+$`\pi` and the identification $`H^p(E, \emptyset) \cong H^p(E)`, so it is bijective in every degree
+and for every module of coefficients
+({forward}`TauCeti.IsThomClass.bijective_thomMap_of_finrank_eq_zero`).
 
 Such a class exists for every commutative ring of coefficients, with no orientation
-(`TauCeti.exists_isThomClass_of_finrank_eq_zero`): the class of the constant cocycle `1`.
+({forward}`TauCeti.exists_isThomClass_of_finrank_eq_zero`): the class of the constant cocycle $`1`.
 
-For a real vector bundle of rank zero, the Euler class map `Hⁿ(E, E₀) ⟶ Hⁿ(B)`, restriction to
-`Hⁿ(E)` followed by pull-back along the zero section, is an isomorphism in every degree and for
-all coefficients (`TauCeti.isIso_eulerClass_of_subsingleton`): in rank zero a relative class is
-the same thing as its Euler class. A degree-zero class restricts to a generator of
-`H⁰(E_b, ∅; K) ≅ K` on the fibre over `b` exactly when its Euler class takes a unit value at `b`
-(`TauCeti.span_singularCohomologyMap_fiberThomPairMap_eq_top_iff`). Hence the Thom classes of a
-rank-zero bundle are the classes whose Euler classes are units of `H⁰(B; K)`, the functions on
-path components with values in `Kˣ` (`TauCeti.isThomClass_iff_forall_isUnit`).
+For a real vector bundle of rank zero, the Euler class map $`H^n(E, E_0) \longrightarrow H^n(B)`,
+restriction to $`H^n(E)` followed by pull-back along the zero section, is an isomorphism in every
+degree and for all coefficients ({forward}`TauCeti.isIso_eulerClass_of_subsingleton`): in rank zero
+a relative class is the same thing as its Euler class. A degree-zero class restricts to a generator
+of $`H^0(E_b, \emptyset; K) \cong K` on the fibre over $`b` exactly when its Euler class takes a
+unit value at $`b` ({forward}`TauCeti.span_singularCohomologyMap_fiberThomPairMap_eq_top_iff`).
+Hence the Thom classes of a rank-zero bundle are the classes whose Euler classes are units of
+$`H^0(B; K)`, the functions on path components with values in $`K^x`
+({forward}`TauCeti.isThomClass_iff_forall_isUnit`).
 
-This is the rank-zero case of the Thom isomorphism `Hᵖ(B; M) ≅ Hᵖ⁺ʳ(E, E₀; M)`. It is the case of
-the negative normal bundle of a Morse–Bott critical submanifold of index `0`, a family of local
-minima, whose negative disc bundle is its zero section.
+This is the rank-zero case of the Thom isomorphism $`H^p(B; M) \cong H^{p+r}(E, E_0; M)`. It is the
+case of the negative normal bundle of a Morse–Bott critical submanifold of index $`0`, a family of
+local minima, whose negative disc bundle is its zero section.
 
 ## Main results
 
-* `TauCeti.IsThomClass.bijective_thomMap_of_finrank_eq_zero`: the Thom isomorphism in cohomology
-  for a bundle of rank zero, with coefficients in any module.
-* `TauCeti.exists_isThomClass_of_finrank_eq_zero`: a bundle of rank zero has a Thom class with
-  coefficients in any commutative ring.
-* `TauCeti.isIso_eulerClass_of_subsingleton`: in rank zero the Euler class map is an
+* {forward}`TauCeti.IsThomClass.bijective_thomMap_of_finrank_eq_zero`: the Thom isomorphism in
+  cohomology for a bundle of rank zero, with coefficients in any module.
+* {forward}`TauCeti.exists_isThomClass_of_finrank_eq_zero`: a bundle of rank zero has a Thom class
+  with coefficients in any commutative ring.
+* {forward}`TauCeti.isIso_eulerClass_of_subsingleton`: in rank zero the Euler class map is an
   isomorphism.
-* `TauCeti.isThomClass_iff_forall_isUnit`: in rank zero a class is a Thom class exactly when its
-  Euler class takes unit values.
+* {forward}`TauCeti.isThomClass_iff_forall_isUnit`: in rank zero a class is a Thom class exactly
+  when its Euler class takes unit values.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Theorem 10.4.
 -/
 
@@ -83,7 +88,7 @@ theorem zeroSectionCompl_eq_empty_of_subsingleton : zeroSectionCompl F E = ∅ :
     have := subsingleton_fiber_of_subsingleton F E v.proj
     (mem_zeroSectionCompl.1 hv) (Subsingleton.elim _ _)
 
-/-- For a bundle whose model fibre is a point, the Thom pair `(E, E₀)` has empty subspace. -/
+/-- For a bundle whose model fibre is a point, the Thom pair $`(E, E_0)` has empty subspace. -/
 theorem isEmpty_thomPair_snd_of_subsingleton : IsEmpty (thomPair F E).snd :=
   Set.isEmpty_coe_sort.2 (zeroSectionCompl_eq_empty_of_subsingleton F E)
 
@@ -112,9 +117,9 @@ variable {K : Type w} [CommRing K]
 -- passes between the two forms, never inside a rewrite.
 
 omit [NormedSpace ℝ F] in
-/-- In rank zero, the restriction of a class `u ∈ H⁰(E, ∅; K)` to a fibre pair `(E_b, ∅)` generates
-exactly when the restriction to `E_b` of its image in `H⁰(E; K)` generates, since
-`H⁰(E_b, ∅; K) ≅ H⁰(E_b; K)`. -/
+/-- In rank zero, the restriction of a class $`u \in H^0(E, \emptyset; K)` to a fibre pair
+$`(E_b, \emptyset)` generates exactly when the restriction to $`E_b` of its image in $`H^0(E; K)`
+generates, since $`H^0(E_b, \emptyset; K) \cong H^0(E_b; K)`. -/
 private theorem span_singularCohomologyMap_fiber_eq_top_iff [Subsingleton F]
     (u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0)
     (b : B) :
@@ -128,8 +133,9 @@ private theorem span_singularCohomologyMap_fiber_eq_top_iff [Subsingleton F]
   exact (asIso (Q.singularCohomologyπ _ K _ 0)).toLinearEquiv.span_singleton_apply_eq_top_iff
 
 omit [NormedSpace ℝ F] in
-/-- In rank zero, a class `u ∈ H⁰(E, ∅; K)` restricting to a generator of `H⁰(E_b, ∅; K) ≅ K` on
-every fibre, as a Thom class does, has a unit value at every point of `E`. -/
+/-- In rank zero, a class $`u \in H^0(E, \emptyset; K)` restricting to a generator of
+$`H^0(E_b, \emptyset; K) \cong K` on every fibre, as a Thom class does, has a unit value at every
+point of {lean}`E`. -/
 private theorem isUnit_singularCohomologyZeroEval_of_subsingleton [Subsingleton F]
     {u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0}
     (hgen : ∀ b, Submodule.span K
@@ -149,9 +155,9 @@ private theorem isUnit_singularCohomologyZeroEval_of_subsingleton [Subsingleton 
     singularCohomologyZeroEval_naturality, hy, smul_eq_mul] at this
   exact IsUnit.of_mul_eq_one c (mul_comm c _ ▸ this)
 
-/-- **The Thom isomorphism in rank zero.** For a bundle of rank zero and a Thom class `u`, the Thom
-map `a ↦ π^*a ⌣ u` is a bijection `Hᵖ(B; M) ≅ Hᵖ(E, E₀; M)` in every degree, for every `K`-module
-`M` of coefficients. -/
+/-- *The Thom isomorphism in rank zero.* For a bundle of rank zero and a Thom class {lean}`u`, the
+Thom map $`a \mapsto \pi^*a \smile u` is a bijection $`H^p(B; M) \cong H^p(E, E_0; M)` in every
+degree, for every {lean}`K`-module {lean}`M` of coefficients. -/
 theorem IsThomClass.bijective_thomMap_of_finrank_eq_zero (hF : finrank ℝ F = 0)
     {u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F)}
     (hu : IsThomClass F E u) (M : ModuleCat.{w} K) {p m : ℕ} (h : p + finrank ℝ F = m) :
@@ -171,8 +177,9 @@ theorem IsThomClass.bijective_thomMap_of_finrank_eq_zero (hF : finrank ℝ F = 0
     (isUnit_singularCohomologyZeroEval_of_subsingleton (u := u) hgen) M h
 
 variable (F E) in
-/-- **A bundle of rank zero has a Thom class** with coefficients in any commutative ring `K`, with
-no orientation: the class of `H⁰(E, ∅; K) ≅ H⁰(E; K)` of the constant cocycle `1`. -/
+/-- *A bundle of rank zero has a Thom class* with coefficients in any commutative ring {lean}`K`,
+with no orientation: the class of $`H^0(E, \emptyset; K) \cong H^0(E; K)` of the constant cocycle
+$`1`. -/
 theorem exists_isThomClass_of_finrank_eq_zero [FiniteDimensional ℝ F] (hF : finrank ℝ F = 0)
     (K : Type w) [CommRing K] :
     ∃ u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
@@ -209,9 +216,9 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [NormedAddCommGroup F] [N
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   [Subsingleton F]
 
-/-- **In rank zero the Euler class map is an isomorphism** `Hⁿ(E, E₀) ≅ Hⁿ(B)` in every degree:
-`E₀` is empty, so restriction `Hⁿ(E, E₀) ⟶ Hⁿ(E)` is an isomorphism, and so is pull-back along
-the zero section. -/
+/-- *In rank zero the Euler class map is an isomorphism* $`H^n(E, E_0) \cong H^n(B)` in every
+degree: $`E_0` is empty, so restriction $`H^n(E, E_0) \longrightarrow H^n(E)` is an isomorphism, and
+so is pull-back along the zero section. -/
 instance isIso_eulerClass_of_subsingleton {C : Type u} [Category.{v} C]
     [Limits.HasCoproducts.{w} C] [Abelian C] (R : C) (k : Type*) [Ring k] [Linear k C] (M : C)
     (n : ℕ) :
@@ -222,9 +229,9 @@ instance isIso_eulerClass_of_subsingleton {C : Type u} [Category.{v} C]
 
 variable {F E} {K : Type w} [CommRing K]
 
-/-- **The fibre generators in rank zero.** A degree-zero relative class `u ∈ H⁰(E, E₀; K)`
-restricts to a generator of `H⁰(E_b, E_b ∖ {0}; K) ≅ K` on the fibre over `b` exactly when its
-Euler class takes a unit value at `b`. -/
+/-- *The fibre generators in rank zero.* A degree-zero relative class $`u \in H^0(E, E_0; K)`
+restricts to a generator of $`H^0(E_b, E_b \setminus \{0\}; K) \cong K` on the fibre over {lean}`b`
+exactly when its Euler class takes a unit value at {lean}`b`. -/
 theorem span_singularCohomologyMap_fiberThomPairMap_eq_top_iff
     (u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0)
     (b : B) :
@@ -246,9 +253,9 @@ theorem span_singularCohomologyMap_fiberThomPairMap_eq_top_iff
   exact congrArg (singularCohomologyZeroEval · _)
     ((fiberThomPairMap_fst_apply F E b 0).trans (zeroSectionHom_apply F E b).symm)
 
-/-- **The Thom classes in rank zero.** A degree-zero relative class `u ∈ H⁰(E, E₀; K)` of a bundle
-with zero model fibre, read in the degree `finrank ℝ F = 0`, is a Thom class exactly when its
-Euler class takes unit values at every point. -/
+/-- *The Thom classes in rank zero.* A degree-zero relative class $`u \in H^0(E, E_0; K)` of a
+bundle with zero model fibre, read in the degree {lean}`finrank ℝ F = 0`, is a Thom class exactly
+when its Euler class takes unit values at every point. -/
 theorem isThomClass_iff_forall_isUnit
     (u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0) :
     IsThomClass F E ((finrank_zero_of_subsingleton (R := ℝ) (M := F)).symm ▸ u :

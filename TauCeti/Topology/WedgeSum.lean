@@ -10,57 +10,65 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wedge sum of a family of pointed spaces
 
-The wedge sum `⋁ᵢ Xᵢ` of a family of pointed spaces `(Xᵢ, xᵢ)` is the disjoint union of the
-`Xᵢ` with all the base points `xᵢ` identified to a single wedge point, carrying the quotient
-topology.  A wedge of circles is the basic example: its fundamental group is the free group on
-the circles, computed from the Seifert--van Kampen theorem in
-`TauCeti.AlgebraicTopology.FundamentalGroup.WedgeSum`.
+The wedge sum $`\bigvee_i X_i` of a family of pointed spaces $`(X_i, x_i)` is the disjoint union of
+the $`X_i` with all the base points $`x_i` identified to a single wedge point, carrying the quotient
+topology. A wedge of circles is the basic example: its fundamental group is the free group on the
+circles, computed from the Seifert--van Kampen theorem in
+{module -checked}`TauCeti.AlgebraicTopology.FundamentalGroup.WedgeSum`.
 
 The wedge point is added as a separate point before taking the quotient, so the wedge sum of the
-empty family is a point rather than empty.  Concretely the wedge sum is the quotient of
-`Unit ⊕ Σ i, X i` by the kernel of the normalization which replaces each base point by the extra
-point; the quotient presentation is private, and the wedge sum is used through the wedge point
-`TauCeti.WedgeSum.base`, the inclusions `TauCeti.WedgeSum.incl` of the summands, which points they
-identify (`TauCeti.WedgeSum.incl_eq_incl_iff`), the induction principle `TauCeti.WedgeSum.ind` and
-the universal property `TauCeti.WedgeSum.lift`.
+empty family is a point rather than empty. Concretely the wedge sum is the quotient of
+$`\operatorname{Unit} \oplus \Sigma_i X_i` by the kernel of the normalization which replaces each
+base point by the extra point; the quotient presentation is private, and the wedge sum is used
+through the wedge point {forward}`TauCeti.WedgeSum.base`, the inclusions
+{forward}`TauCeti.WedgeSum.incl` of the summands, which points they identify
+({forward}`TauCeti.WedgeSum.incl_eq_incl_iff`), the induction principle
+{forward}`TauCeti.WedgeSum.ind` and the universal property {forward}`TauCeti.WedgeSum.lift`.
 
 ## Main declarations
 
-* `TauCeti.WedgeSum`: the wedge sum of a family of pointed spaces, with its wedge point
-  `TauCeti.WedgeSum.base` and the inclusions `TauCeti.WedgeSum.incl` of the summands.
-* `TauCeti.WedgeSum.isOpen_iff`, `TauCeti.WedgeSum.isClosed_iff`,
-  `TauCeti.WedgeSum.continuous_iff`: a set is open (closed) and a map is continuous exactly when
-  its preimage (composition) on every summand is.
-* `TauCeti.WedgeSum.isOpen_image_incl`: an open subset of a summand avoiding its base point is
-  open in the wedge sum.
-* `TauCeti.WedgeSum.lift`: the universal property, with `TauCeti.WedgeSum.hom_ext`, and
-  `TauCeti.WedgeSum.liftProd`, its form for maps out of `Z × ⋁ᵢ Xᵢ`, which builds homotopies out
-  of a wedge sum.
-* `TauCeti.WedgeSum.homotopyRelOfIncl` and `TauCeti.WedgeSum.homotopicRel_iff`: two maps out of a
-  wedge sum are homotopic relative to a set containing the wedge point exactly when they agree at
-  the wedge point and their restrictions to every summand are homotopic relative to its preimage.
-* `TauCeti.WedgeSum.proj`: the retraction of a wedge sum onto one summand, collapsing the others
-  to the base point. The retractions separate points, so a wedge sum of Hausdorff spaces is
+* {forward}`TauCeti.WedgeSum`: the wedge sum of a family of pointed spaces, with its wedge point
+  {forward}`TauCeti.WedgeSum.base` and the inclusions {forward}`TauCeti.WedgeSum.incl` of the
+  summands.
+* {forward}`TauCeti.WedgeSum.isOpen_iff`, {forward}`TauCeti.WedgeSum.isClosed_iff`,
+  {forward}`TauCeti.WedgeSum.continuous_iff`: a set is open (closed) and a map is continuous exactly
+  when its preimage (composition) on every summand is.
+* {forward}`TauCeti.WedgeSum.isOpen_image_incl`: an open subset of a summand avoiding its base point
+  is open in the wedge sum.
+* {forward}`TauCeti.WedgeSum.lift`: the universal property, with
+  {forward}`TauCeti.WedgeSum.hom_ext`, and {forward}`TauCeti.WedgeSum.liftProd`, its form for maps
+  out of $`Z \times \bigvee_i X_i`, which builds homotopies out of a wedge sum.
+* {forward}`TauCeti.WedgeSum.homotopyRelOfIncl` and {forward}`TauCeti.WedgeSum.homotopicRel_iff`:
+  two maps out of a wedge sum are homotopic relative to a set containing the wedge point exactly
+  when they agree at the wedge point and their restrictions to every summand are homotopic relative
+  to its preimage.
+* {forward}`TauCeti.WedgeSum.proj`: the retraction of a wedge sum onto one summand, collapsing the
+  others to the base point. The retractions separate points, so a wedge sum of Hausdorff spaces is
   Hausdorff, and show every summand inclusion is a topological embedding
-  (`TauCeti.WedgeSum.isEmbedding_incl`), closed exactly when every other base point is closed
-  (`TauCeti.WedgeSum.isClosedEmbedding_incl_iff`).
-* `TauCeti.WedgeSum.subtypeVal`, `TauCeti.WedgeSum.isEmbedding_subtypeVal`, and
-  `TauCeti.WedgeSum.isOpenEmbedding_subtypeVal_iff`: the wedge sum of subsets containing the base
-  points embeds into the whole wedge sum, and is an open subspace exactly when every subset is open.
+  ({forward}`TauCeti.WedgeSum.isEmbedding_incl`), closed exactly when every other base point is
+  closed ({forward}`TauCeti.WedgeSum.isClosedEmbedding_incl_iff`).
+* {forward}`TauCeti.WedgeSum.subtypeVal`, {forward}`TauCeti.WedgeSum.isEmbedding_subtypeVal`, and
+  {forward}`TauCeti.WedgeSum.isOpenEmbedding_subtypeVal_iff`: the wedge sum of subsets containing
+  the base points embeds into the whole wedge sum, and is an open subspace exactly when every subset
+  is open.
 * A finite wedge sum of compact spaces is compact, as a quotient of their disjoint union.
-* `TauCeti.WedgeSum.locallyPathConnectedSpace`: a wedge sum of locally path-connected spaces is
-  locally path-connected.
-* `TauCeti.WedgeSum.homotopicRel_id_const_iff` and `TauCeti.WedgeSum.contractibleSpace`: a wedge
-  sum deformation retracts onto its wedge point exactly when every summand deformation retracts
-  onto its base point, and in particular is then contractible.
+* {forward}`TauCeti.WedgeSum.locallyPathConnectedSpace`: a wedge sum of locally path-connected
+  spaces is locally path-connected.
+* {forward}`TauCeti.WedgeSum.homotopicRel_id_const_iff` and
+  {forward}`TauCeti.WedgeSum.contractibleSpace`: a wedge sum deformation retracts onto its wedge
+  point exactly when every summand deformation retracts onto its base point, and in particular is
+  then contractible.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, the wedge sum in "Operations on spaces".
 -/
 
@@ -76,20 +84,21 @@ universe u v w
 
 variable {ι : Type u} {X : ι → Type v} [∀ i, TopologicalSpace (X i)]
 
-/-- The normal form of a point of `Unit ⊕ Σ i, X i` for the wedge sum: the extra point and every
-base point `x i` are sent to `none`, and every other point to itself.  Two points have the same
-normal form exactly when the wedge sum identifies them. -/
+/-- The normal form of a point of {lean}`Unit ⊕ Σ i, X i` for the wedge sum: the extra point and
+every base point $`x_i` are sent to {name}`none`, and every other point to itself. Two points have
+the same normal form exactly when the wedge sum identifies them. -/
 private def wedgeNormalize (x : ∀ i, X i) (a : Unit ⊕ Σ i, X i) : Option (Σ i, X i) :=
   open Classical in a.elim (fun _ => none) fun p => if p.2 = x p.1 then none else some p
 
-/-- The **wedge sum** of the pointed spaces `(X i, x i)`: their disjoint union with all the base
+/-- The *wedge sum* of the pointed spaces $`(X_i, x_i)`: their disjoint union with all the base
 points identified to one wedge point.  It carries the quotient topology, and the wedge sum of the
 empty family is a point.
 
 The presentation as a quotient is private: points of the wedge sum come from
-`TauCeti.WedgeSum.base` and `TauCeti.WedgeSum.incl`, which points they identify from
-`TauCeti.WedgeSum.incl_eq_incl_iff` and `TauCeti.WedgeSum.incl_eq_base_iff`, maps out of it from
-`TauCeti.WedgeSum.lift`, and statements about all of its points from `TauCeti.WedgeSum.ind`. -/
+{forward}`TauCeti.WedgeSum.base` and {forward}`TauCeti.WedgeSum.incl`, which points they identify
+from {forward}`TauCeti.WedgeSum.incl_eq_incl_iff` and {forward}`TauCeti.WedgeSum.incl_eq_base_iff`,
+maps out of it from {forward}`TauCeti.WedgeSum.lift`, and statements about all of its points from
+{forward}`TauCeti.WedgeSum.ind`. -/
 def WedgeSum (x : ∀ i, X i) : Type max u v :=
   Quotient (Setoid.ker (wedgeNormalize x))
 
@@ -97,8 +106,8 @@ namespace WedgeSum
 
 variable {x : ∀ i, X i}
 
-/-! The topology is transported from the private quotient; the instance is `@[no_expose]`, which
-is what lets its body name the private constant. -/
+/-! The topology is transported from the private quotient; the instance is {attr}`@[no_expose]`,
+which is what lets its body name the private constant. -/
 
 @[no_expose] instance : TopologicalSpace (WedgeSum x) :=
   inferInstanceAs (TopologicalSpace (Quotient (Setoid.ker (wedgeNormalize x))))
@@ -107,7 +116,7 @@ is what lets its body name the private constant. -/
 def base (x : ∀ i, X i) : WedgeSum x :=
   Quotient.mk _ (.inl ())
 
-/-- The inclusion of the `i`-th summand into the wedge sum. -/
+/-- The inclusion of the {lean}`i`-th summand into the wedge sum. -/
 def incl (x : ∀ i, X i) (i : ι) : C(X i, WedgeSum x) :=
   ⟨fun y => Quotient.mk _ (.inr ⟨i, y⟩), continuous_quot_mk.comp (by fun_prop)⟩
 
@@ -197,7 +206,7 @@ instance [IsEmpty ι] : Subsingleton (WedgeSum x) :=
   have : ∀ i, Subsingleton (X i) := isEmptyElim
   inferInstance
 
-/-- **The wedge sum is a quotient of `Unit ⊕ Σ i, X i`.** -/
+/-- *The wedge sum is a quotient of {lean}`Unit ⊕ Σ i, X i`.* -/
 theorem isQuotientMap_sumElim :
     IsQuotientMap (Sum.elim (fun _ : Unit => base x) fun q : Σ i, X i => incl x q.1 q.2) := by
   have h : (Sum.elim (fun _ : Unit => base x) fun q : Σ i, X i => incl x q.1 q.2) =
@@ -223,9 +232,9 @@ theorem continuous_iff {Y : Type w} [TopologicalSpace Y] {f : WedgeSum x → Y} 
   simp only [continuous_def, isOpen_iff, preimage_comp]
   exact ⟨fun h i s hs => h s hs i, fun h s hs i => h i s hs⟩
 
-/-- **Open sets of a summand away from its base point are open in the wedge sum.**  The image of an
-open subset of the `i`-th summand which does not contain the base point `x i` is open: it meets no
-other summand, and in the `i`-th summand it is the set itself. -/
+/-- *Open sets of a summand away from its base point are open in the wedge sum.* The image of an
+open subset of the {lean}`i`-th summand which does not contain the base point {lean}`x i` is open:
+it meets no other summand, and in the {lean}`i`-th summand it is the set itself. -/
 theorem isOpen_image_incl {i : ι} {S : Set (X i)} (hS : IsOpen S) (hx : x i ∉ S) :
     IsOpen (incl x i '' S) := by
   refine isOpen_iff.2 fun j => ?_
@@ -240,7 +249,7 @@ section Lift
 
 variable {Y : Type w} [TopologicalSpace Y]
 
-/-- **The universal property of the wedge sum.**  Maps out of the summands which send every base
+/-- *The universal property of the wedge sum.*  Maps out of the summands which send every base
 point to the same point assemble into a map out of the wedge sum. -/
 def lift (f : ∀ i, C(X i, Y)) (y : Y) (hf : ∀ i, f i (x i) = y) : C(WedgeSum x, Y) :=
   ⟨Quotient.lift (Sum.elim (fun _ => y) fun q => f q.1 q.2) fun a b hab => by
@@ -268,7 +277,7 @@ lemma lift_comp_incl (f : ∀ i, C(X i, Y)) (y : Y) (hf : ∀ i, f i (x i) = y) 
     (lift f y hf).comp (incl x i) = f i :=
   ContinuousMap.ext fun _ => lift_incl f y hf i _
 
-/-- **Extensionality for maps out of the wedge sum.**  Two maps out of the wedge sum which agree
+/-- *Extensionality for maps out of the wedge sum.*  Two maps out of the wedge sum which agree
 at the wedge point and on every summand are equal. -/
 @[ext]
 theorem hom_ext {f g : C(WedgeSum x, Y)} (hbase : f (base x) = g (base x))
@@ -278,11 +287,11 @@ theorem hom_ext {f g : C(WedgeSum x, Y)} (hbase : f (base x) = g (base x))
   | base => exact hbase
   | incl i y => exact DFunLike.congr_fun (h i) y
 
-/-- **Maps out of `Z × ⋁ᵢ Xᵢ`.**  When `(Z, Y)` is a locally compact pair (for instance when `Z`
-is locally compact, or weakly locally compact with `Y` an `R₁` space), maps `Z × X i → Y` which
-agree on `Z × {x i}` with a common map `Z → Y` assemble into a map out of the product of `Z` with
-the wedge sum.  For `Z = I` this builds homotopies out of a wedge sum from homotopies of the
-summands which keep the base points together. -/
+/-- *Maps out of $`Z \times \bigvee_i X_i`.* When $`(Z, Y)` is a locally compact pair (for instance
+when {lean}`Z` is locally compact, or weakly locally compact with {lean}`Y` an $`R_1` space), maps
+$`Z \times X i \to Y` which agree on $`Z \times \{x_i\}` with a common map $`Z \to Y` assemble into
+a map out of the product of {lean}`Z` with the wedge sum. For $`Z = I` this builds homotopies out of
+a wedge sum from homotopies of the summands which keep the base points together. -/
 def liftProd {Z : Type*} [TopologicalSpace Z] [LocallyCompactPair Z Y] (f : ∀ i, C(Z × X i, Y))
     (g : C(Z, Y)) (hf : ∀ i z, f i (z, x i) = g z) : C(Z × WedgeSum x, Y) :=
   let F : C(WedgeSum x, C(Z, Y)) :=
@@ -301,10 +310,12 @@ lemma liftProd_base {Z : Type*} [TopologicalSpace Z] [LocallyCompactPair Z Y]
     (f : ∀ i, C(Z × X i, Y)) (g : C(Z, Y)) (hf : ∀ i z, f i (z, x i) = g z) (z : Z) :
     liftProd f g hf (z, base x) = g z := (rfl)
 
-/-- **Gluing relative homotopies over a wedge sum.**  For a subset `S` containing the wedge point,
-homotopies of the restrictions of two maps `f g : ⋁ᵢ Xᵢ → Y` to the summands, relative to the
-preimages of `S`, glue to a homotopy of `f` and `g` relative to `S`.  The maps must agree at the
-wedge point, which is not implied by the homotopies when the family is empty. -/
+/-- *Gluing relative homotopies over a wedge sum.* For a subset {lean}`S` containing the wedge
+point, homotopies of the restrictions of two maps $`f, g : \bigvee_i X_i \to Y` to the summands,
+relative to the preimages of {lean}`S`, glue to a homotopy of {lean}`f` and {lean}`g` relative to
+{lean}`S`. The maps must agree at the wedge point, which is not implied by the homotopies when the
+family is empty.
+-/
 def homotopyRelOfIncl {f g : C(WedgeSum x, Y)} {S : Set (WedgeSum x)} (hS : base x ∈ S)
     (hbase : f (base x) = g (base x))
     (H : ∀ i, (f.comp (incl x i)).HomotopyRel (g.comp (incl x i)) (incl x i ⁻¹' S)) :
@@ -337,10 +348,10 @@ lemma homotopyRelOfIncl_apply_base {f g : C(WedgeSum x, Y)} {S : Set (WedgeSum x
     (H : ∀ i, (f.comp (incl x i)).HomotopyRel (g.comp (incl x i)) (incl x i ⁻¹' S))
     (t : unitInterval) : homotopyRelOfIncl hS hbase H (t, base x) = f (base x) := (rfl)
 
-/-- **Relative homotopy of maps out of a wedge sum is detected on the summands.**  For any subset
-`S` containing the wedge point, two maps out of a wedge sum are homotopic relative to `S` exactly
-when they agree at the wedge point and their restrictions to every summand are homotopic relative
-to its preimage. -/
+/-- *Relative homotopy of maps out of a wedge sum is detected on the summands.* For any subset
+{lean}`S` containing the wedge point, two maps out of a wedge sum are homotopic relative to
+{lean}`S` exactly when they agree at the wedge point and their restrictions to every summand are
+homotopic relative to its preimage. -/
 theorem homotopicRel_iff {f g : C(WedgeSum x, Y)} {S : Set (WedgeSum x)} (hS : base x ∈ S) :
     f.HomotopicRel g S ↔
       f (base x) = g (base x) ∧
@@ -352,8 +363,8 @@ end Lift
 
 section Proj
 
-/-- The retraction of the wedge sum onto its `i`-th summand, collapsing every other summand to
-the base point `x i`. -/
+/-- The retraction of the wedge sum onto its {lean}`i`-th summand, collapsing every other summand to
+the base point {lean}`x i`. -/
 def proj (x : ∀ i, X i) (i : ι) : C(WedgeSum x, X i) :=
   open Classical in
   lift (fun j => if h : j = i then h ▸ ContinuousMap.id (X j) else ContinuousMap.const _ (x i))
@@ -380,12 +391,12 @@ lemma proj_comp_incl (i : ι) : (proj x i).comp (incl x i) = ContinuousMap.id (X
   ext z
   simp
 
-/-- **Every summand embeds into the wedge sum**, with `TauCeti.WedgeSum.proj` as a continuous left
-inverse. -/
+/-- *Every summand embeds into the wedge sum*, with {name}`TauCeti.WedgeSum.proj` as a continuous
+left inverse. -/
 theorem isEmbedding_incl (i : ι) : IsEmbedding (incl x i) :=
   Function.LeftInverse.isEmbedding (proj_incl_self i) (proj x i).continuous (incl x i).continuous
 
-/-- **When a summand is closed in the wedge sum.**  The `i`-th summand inclusion is a closed
+/-- *When a summand is closed in the wedge sum.*  The {lean}`i`-th summand inclusion is a closed
 embedding exactly when the base point of every other summand is closed. -/
 theorem isClosedEmbedding_incl_iff (i : ι) :
     IsClosedEmbedding (incl x i) ↔ ∀ j ≠ i, IsClosed {x j} := by
@@ -418,8 +429,8 @@ theorem proj_injective : Function.Injective fun w : WedgeSum x => fun i => proj 
         have hz : x j = z := by simpa [Ne.symm hij] using h' j
         rw [hy, ← hz, incl_apply_self, incl_apply_self]
 
-/-- A point of the wedge sum whose retraction onto the `i`-th summand is not the base point lies in
-the `i`-th summand. -/
+/-- A point of the wedge sum whose retraction onto the {lean}`i`-th summand is not the base point
+lies in the {lean}`i`-th summand. -/
 theorem incl_proj_of_proj_ne {i : ι} {w : WedgeSum x} (hw : proj x i w ≠ x i) :
     incl x i (proj x i w) = w := by
   induction w using ind with
@@ -430,7 +441,7 @@ theorem incl_proj_of_proj_ne {i : ι} {w : WedgeSum x} (hw : proj x i w ≠ x i)
       rw [proj_incl_self]
     · exact absurd (proj_incl_of_ne hj z) hw
 
-/-- **The wedge sum of Hausdorff spaces is Hausdorff**: the retractions onto the summands
+/-- *The wedge sum of Hausdorff spaces is Hausdorff*: the retractions onto the summands
 separate its points. -/
 instance [∀ i, T2Space (X i)] : T2Space (WedgeSum x) :=
   .of_injective_continuous proj_injective (continuous_pi fun i => (proj x i).continuous)
@@ -441,7 +452,7 @@ section Subspace
 
 variable {S : ∀ i, Set (X i)} (hS : ∀ i, x i ∈ S i)
 
-/-- The map from the wedge sum of subsets `S i ∋ x i` of the summands into the wedge sum of the
+/-- The map from the wedge sum of subsets $`S i \ni x i` of the summands into the wedge sum of the
 summands, induced by the inclusions. -/
 def subtypeVal : C(WedgeSum fun i => (⟨x i, hS i⟩ : S i), WedgeSum x) :=
   lift (fun i => (incl x i).comp (ContinuousMap.subtypeVal (S i))) (base x) fun _ =>
@@ -464,8 +475,8 @@ lemma proj_subtypeVal (i : ι) (w : WedgeSum fun i => (⟨x i, hS i⟩ : S i)) :
       simp
     · simp [hj]
 
-/-- A point of a summand lies in the image of the wedge sum of the subsets `S i ∋ x i` exactly
-when it lies in `S i`. -/
+/-- A point of a summand lies in the image of the wedge sum of the subsets $`S i \ni x i` exactly
+when it lies in {lean}`S i`. -/
 lemma incl_mem_range_subtypeVal_iff {i : ι} {z : X i} :
     incl x i z ∈ range (subtypeVal hS) ↔ z ∈ S i := by
   refine ⟨fun ⟨w, hw⟩ => ?_, fun hz => ⟨incl _ i ⟨z, hz⟩, rfl⟩⟩
@@ -492,8 +503,8 @@ lemma subtypeVal_injective : Function.Injective (subtypeVal hS) := fun _ _ hvw =
   proj_injective <| funext fun i => Subtype.ext <| by
     simpa [proj_subtypeVal] using congrArg (proj x i) hvw
 
-/-- **The wedge sum of subspaces embeds into the wedge sum.**  For arbitrary subsets `S i ∋ x i`
-of the summands, `TauCeti.WedgeSum.subtypeVal` is a topological embedding. -/
+/-- *The wedge sum of subspaces embeds into the wedge sum.*  For arbitrary subsets $`S i \ni x i`
+of the summands, {name}`TauCeti.WedgeSum.subtypeVal` is a topological embedding. -/
 theorem isEmbedding_subtypeVal : IsEmbedding (subtypeVal hS) := by
   refine (isEmbedding_iff _).2 ⟨(isInducing_iff _).2 (TopologicalSpace.ext_iff.2 fun O => ?_),
     subtypeVal_injective hS⟩
@@ -528,8 +539,10 @@ theorem isEmbedding_subtypeVal : IsEmbedding (subtypeVal hS) := by
     simpa only [mem_preimage, subtypeVal_incl] using
       (Set.ext_iff.1 (hVpre i) a).trans (Set.ext_iff.1 (hU i) a)
 
-/-- **A wedge of open neighbourhoods is an open subspace.**  For subsets `S i ∋ x i` of the
-summands, `TauCeti.WedgeSum.subtypeVal` is an open embedding exactly when every `S i` is open. -/
+/-- *A wedge of open neighbourhoods is an open subspace.* For subsets $`S i \ni x i` of the
+summands, {name}`TauCeti.WedgeSum.subtypeVal` is an open embedding exactly when every $`S_i` is
+open.
+-/
 theorem isOpenEmbedding_subtypeVal_iff :
     IsOpenEmbedding (subtypeVal hS) ↔ ∀ i, IsOpen (S i) := by
   rw [isOpenEmbedding_iff, and_iff_right (isEmbedding_subtypeVal hS), isOpen_iff]
@@ -537,12 +550,12 @@ theorem isOpenEmbedding_subtypeVal_iff :
 
 end Subspace
 
-/-- **A finite wedge sum of compact spaces is compact**, as a quotient of the compact space
-`Unit ⊕ Σ i, X i`. -/
+/-- *A finite wedge sum of compact spaces is compact*, as a quotient of the compact space
+{lean}`Unit ⊕ Σ i, X i`. -/
 instance [Finite ι] [∀ i, CompactSpace (X i)] : CompactSpace (WedgeSum x) :=
   isQuotientMap_sumElim.surjective.compactSpace isQuotientMap_sumElim.continuous
 
-/-- **The wedge sum of path-connected spaces is path connected.** -/
+/-- *The wedge sum of path-connected spaces is path connected.* -/
 instance [∀ i, PathConnectedSpace (X i)] : PathConnectedSpace (WedgeSum x) := by
   have h (w : WedgeSum x) : Joined (base x) w := by
     induction w using ind with
@@ -552,14 +565,14 @@ instance [∀ i, PathConnectedSpace (X i)] : PathConnectedSpace (WedgeSum x) := 
       exact (PathConnectedSpace.joined (x i) y).map (incl x i).continuous
   exact ⟨⟨base x⟩, fun v w => (h v).symm.trans (h w)⟩
 
-/-- **A wedge sum of locally path-connected spaces is locally path-connected**, as a quotient of
+/-- *A wedge sum of locally path-connected spaces is locally path-connected*, as a quotient of
 the disjoint union of a point and the summands. -/
 instance locallyPathConnectedSpace [∀ i, LocallyPathConnectedSpace (X i)] :
     LocallyPathConnectedSpace (WedgeSum x) :=
   isQuotientMap_sumElim.locallyPathConnectedSpace
 
-/-- **A wedge sum deformation retracts onto its wedge point exactly when every summand
-deformation retracts onto its base point.** -/
+/-- *A wedge sum deformation retracts onto its wedge point exactly when every summand
+deformation retracts onto its base point.* -/
 theorem homotopicRel_id_const_iff :
     (ContinuousMap.id (WedgeSum x)).HomotopicRel (.const (WedgeSum x) (base x)) {base x} ↔
       ∀ i, (ContinuousMap.id (X i)).HomotopicRel (.const (X i) (x i)) {x i} := by
@@ -570,7 +583,7 @@ theorem homotopicRel_id_const_iff :
   · simpa [ContinuousMap.comp_const] using (h i).comp_continuousMap (proj x i)
   · simpa [ContinuousMap.comp_const] using (h i).comp_continuousMap (incl x i)
 
-/-- **A wedge sum of spaces which deformation retract onto their base points is contractible.** -/
+/-- *A wedge sum of spaces which deformation retract onto their base points is contractible.* -/
 theorem contractibleSpace
     (H : ∀ i, (ContinuousMap.id (X i)).HomotopicRel (.const (X i) (x i)) {x i}) :
     ContractibleSpace (WedgeSum x) :=

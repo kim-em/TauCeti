@@ -9,79 +9,87 @@ public import TauCeti.AlgebraicTopology.Cohomology.Excision
 public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
 public import TauCeti.Topology.VectorBundle.Thom.Homology
 public import TauCeti.Topology.VectorBundle.Thom.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gysin map of a tube, the self-intersection formula and the cap formula
 
-Let `E → B` be a vector bundle with Thom pair `(E, E₀)`, `E₀` the complement of the zero section,
-and let `f : B → X` be a map into a space `X` with closed image. A **tube** around `f` is an open
-embedding `Φ : E → X` of the total space restricting to `f` on the zero section; the tubular
-neighbourhood theorem (`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`) supplies
-one with `E` the normal bundle for every smooth embedding into a Hausdorff second countable
-manifold. This file constructs, from a tube, the Gysin map of `f` and proves its
-self-intersection and projection formulas, and constructs the shriek map of `f` in homology and
+Let $`E \to B` be a vector bundle with Thom pair $`(E, E_0)`, $`E_0` the complement of the zero
+section, and let $`f : B \to X` be a map into a space $`X` with closed image. A *tube* around $`f`
+is an open embedding $`\Phi : E \to X` of the total space restricting to $`f` on the zero section;
+the tubular neighbourhood theorem
+({name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.Existence")}`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`)
+supplies one with $`E` the normal bundle for every smooth embedding into a Hausdorff second
+countable manifold. This file constructs, from a tube, the Gysin map of $`f` and proves its
+self-intersection and projection formulas, and constructs the shriek map of $`f` in homology and
 proves the cap formula relating the two.
 
-* **The Thom pair as a neighbourhood pair.** `Φ` carries `E₀` off the image of `f`, so it is a map
-  of pairs `(E, E₀) ⟶ (X, X ∖ f(B))` (`TauCeti.tubePairMap`). By excision of the closed set `f(B)`
-  to the open set `Φ(E)` it induces isomorphisms `Hⁿ(X, X ∖ f(B)) ≅ Hⁿ(E, E₀)` on relative
-  cohomology with arbitrary coefficients (`TauCeti.tubeCohomologyIso`).
-* **The tubular extension.** Composing the inverse with the map to absolute cohomology gives
-  `Hⁿ(E, E₀) ⟶ Hⁿ(X)` (`TauCeti.tubeExtension`). Its classes vanish on `X ∖ f(B)`
-  (`TauCeti.tubeExtension_comp_singularCohomologyMap_map`) and pull back along `Φ` to their images
-  in `Hⁿ(E)` (`TauCeti.tubeExtension_comp_singularCohomologyMap`). Pulled back along `f`, which
-  is `Φ` composed with the zero section, a relative class becomes its Euler class
-  (`TauCeti.tubeExtension_comp_singularCohomologyMap_eq_eulerClass`). For the Thom class of an
-  orientation `o` this is `f^* i_!(1) = e(E, o)`
-  (`TauCeti.VectorBundleOrientation.singularCohomologyMap_tubeExtension_thomClass`).
-* **The Gysin map.** For a relative class `u ∈ Hⁿ(E, E₀; K)`, such as a Thom class, the Gysin
-  map `i_! : Hᵖ(B; M) ⟶ Hᵖ⁺ⁿ(X; M)` is the Thom map `a ↦ π^*a ⌣ u` followed by the tubular
-  extension (`TauCeti.tubeGysinMap`). It sends `1` to the tubular extension of `u`
-  (`TauCeti.tubeGysinMap_one`) and satisfies
+* *The Thom pair as a neighbourhood pair.* $`\Phi` carries $`E_0` off the image of $`f`, so it is a
+  map of pairs $`(E, E_0) \longrightarrow (X, X \setminus f(B))` ({forward}`TauCeti.tubePairMap`).
+  By excision of the closed set $`f(B)` to the open set $`\Phi(E)` it induces isomorphisms
+  $`H^n(X, X \setminus f(B)) \cong H^n(E, E_0)` on relative cohomology with arbitrary coefficients
+  ({forward}`TauCeti.tubeCohomologyIso`).
+* *The tubular extension.* Composing the inverse with the map to absolute cohomology gives
+  $`H^n(E, E_0) \longrightarrow H^n(X)` ({forward}`TauCeti.tubeExtension`). Its classes vanish on
+  $`X \setminus f(B)` ({forward}`TauCeti.tubeExtension_comp_singularCohomologyMap_map`) and pull
+  back along $`\Phi` to their images in $`H^n(E)`
+  ({forward}`TauCeti.tubeExtension_comp_singularCohomologyMap`). Pulled back along $`f`, which is
+  $`\Phi` composed with the zero section, a relative class becomes its Euler class
+  ({forward}`TauCeti.tubeExtension_comp_singularCohomologyMap_eq_eulerClass`). For the Thom class of
+  an orientation $`o` this is $`f^* i_!(1) = e(E, o)`
+  ({forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_tubeExtension_thomClass`).
+* *The Gysin map.* For a relative class $`u \in H^n(E, E_0; K)`, such as a Thom class, the Gysin map
+  $`i_! : H^p(B; M) \longrightarrow H^{p+n}(X; M)` is the Thom map $`a \mapsto \pi^* a \smile u`
+  followed by the tubular extension ({forward}`TauCeti.tubeGysinMap`). It sends $`1` to the tubular
+  extension of $`u` ({forward}`TauCeti.tubeGysinMap_one`) and satisfies
 
-  `f^* i_!(a) = a ⌣ e(u)`  (the self-intersection formula,
-  `TauCeti.singularCohomologyMap_tubeGysinMap`),
-  `i_!(f^* c ⌣ a) = c ⌣ i_!(a)`  (the projection formula, `TauCeti.tubeGysinMap_singularCup`).
+  $`f^* i_!(a) = a \smile e(u)` (the self-intersection formula,
+  {forward}`TauCeti.singularCohomologyMap_tubeGysinMap`), $`i_!(f^* c \smile a) = c \smile i_!(a)`
+  (the projection formula, {forward}`TauCeti.tubeGysinMap_singularCup`).
 
-  The projection formula rests on `Φ^* = π^* f^*` on cohomology
-  (`TauCeti.singularCohomologyMap_tubeHom`): `Φ` is `f ∘ π` after composing with the zero section,
-  which induces the inverse of `π^*`.
-* **The shriek map and the cap formula.** Dually, excision in homology
-  (`TauCeti.isIso_singularHomologyMap_tubePairMap`) identifies `Hₘ(E, E₀)` with
-  `Hₘ(X, X ∖ f(B))`, and the shriek map `i^! : Hₘ(X; A) ⟶ Hₚ(B; A)` of `u`
-  (`TauCeti.tubeShriek`) restricts a class to `Hₘ(X, X ∖ f(B))`, reads it in `Hₘ(E, E₀)` and
-  applies the homology Thom map `x ↦ π_*(x ⌢ u)` (`TauCeti.homologyThomMap`). Capping with the
-  tubular extension of `u` is pushing forward its shriek image:
+  The projection formula rests on $`\Phi^* = \pi^* f^*` on cohomology
+  ({forward}`TauCeti.singularCohomologyMap_tubeHom`): $`\Phi` is $`f \circ \pi` after composing with
+  the zero section, which induces the inverse of $`\pi^*`.
+* *The shriek map and the cap formula.* Dually, excision in homology
+  ({forward}`TauCeti.isIso_singularHomologyMap_tubePairMap`) identifies $`H_m(E, E_0)` with
+  $`H_m(X, X \setminus f(B))`, and the shriek map $`i^! : H_m(X; A) \longrightarrow H_p(B; A)` of
+  $`u` ({forward}`TauCeti.tubeShriek`) restricts a class to $`H_m(X, X \setminus f(B))`, reads it in
+  $`H_m(E, E_0)` and applies the homology Thom map $`x \mapsto \pi_*(x \frown u)`
+  ({name}`TauCeti.homologyThomMap`). Capping with the tubular extension of $`u` is pushing forward
+  its shriek image:
 
-  `z ⌢ i_!(u) = f_* i^!(z)`  (`TauCeti.singularCap_tubeExtension`),
-  `⟨i_!(u) ⌣ β, z⟩ = ⟨f^*β, i^!(z)⟩`  (`TauCeti.singularKronecker_singularCup_tubeExtension`),
-  `⟨i_!(u) ⌣ i_!(u), z⟩ = ⟨e(u), i^!(z)⟩`
-  (`TauCeti.singularKronecker_singularCup_tubeExtension_self`).
+  $`z \frown i_!(u) = f_* i^!(z)` ({forward}`TauCeti.singularCap_tubeExtension`),
+  $`\langle i_!(u) \smile \beta, z\rangle = \langle f^*\beta, i^!(z)\rangle`
+  ({forward}`TauCeti.singularKronecker_singularCup_tubeExtension`),
+  $`\langle i_!(u) \smile i_!(u), z\rangle = \langle e(u), i^!(z)\rangle`
+  ({forward}`TauCeti.singularKronecker_singularCup_tubeExtension_self`).
 
-  Here `Φ_* = f_* π_*` on homology (`TauCeti.singularHomologyFunctor_map_tubeHom`), since the
-  total space deformation retracts onto the zero section. For a framed tube and the class pulled
-  back by its Pontryagin–Thom collapse, the cap formula is
-  `TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`.
+  Here $`\Phi_* = f_* \pi_*` on homology ({forward}`TauCeti.singularHomologyFunctor_map_tubeHom`),
+  since the total space deformation retracts onto the zero section. For a framed tube and the class
+  pulled back by its Pontryagin–Thom collapse, the cap formula is
+  {name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.Cap")}`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`.
 
-All of this is relative to the given tube, which need not be compatible with any orientation.
-Let `u` be a Thom class of a bundle of rank `n`, `X` an `m`-manifold with a fundamental class and
-`B` a connected Hausdorff `p`-manifold with a fundamental class, `n + p = m`. Then the shriek map
-of `u` sends the fundamental class of `X` to some fundamental class of `B`
-(`TauCeti.isFundamentalClass_tubeShriek` in `TauCeti.Topology.VectorBundle.Thom.PoincareDual`), so
-`i_!(1)` is Poincaré dual to its image by the cap formula, and for `n + n = m` its cup square on
-`[X]` is the Euler number of `u` on that class
-(`TauCeti.singularKronecker_singularCup_tubeExtension_self` above). Which fundamental class occurs
-depends on the orientations. The invariance of the Gysin map under homotopies and rescalings of
-the tube, and its base change along commuting squares of tubes, are in
-`TauCeti.Topology.VectorBundle.Thom.Tube.Naturality`; its independence of an arbitrary choice of
-tube is not proved.
+All of this is relative to the given tube, which need not be compatible with any orientation. Let
+$`u` be a Thom class of a bundle of rank $`n`, $`X` an $`m`-manifold with a fundamental class and
+$`B` a connected Hausdorff $`p`-manifold with a fundamental class, $`n + p = m`. Then the shriek map
+of $`u` sends the fundamental class of $`X` to some fundamental class of $`B`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.PoincareDual")}`TauCeti.isFundamentalClass_tubeShriek`
+in {module -checked}`TauCeti.Topology.VectorBundle.Thom.PoincareDual`), so $`i_!(1)` is Poincaré
+dual to its image by the cap formula, and for $`n + n = m` its cup square on $`[X]` is the Euler
+number of $`u` on that class ({forward}`TauCeti.singularKronecker_singularCup_tubeExtension_self`
+above). Which fundamental class occurs depends on the orientations. The invariance of the Gysin map
+under homotopies and rescalings of the tube, and its base change along commuting squares of tubes,
+are in {module -checked}`TauCeti.Topology.VectorBundle.Thom.Tube.Naturality`; its independence of an
+arbitrary choice of tube is not proved.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer (1982), §6 (the Thom class of a normal bundle as the dual of a submanifold and the
   projection formula).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11 (the self-intersection of the diagonal and the Euler class of the normal
   bundle).
 -/
@@ -108,8 +116,8 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) (E : B → Type w) [∀ b
   {Φ : C(TotalSpace F E, X)}
 
 variable {F E} in
-/-- An injective map of the total space restricting to `f` on the zero section carries the
-nonzero vectors off the image of `f`. -/
+/-- An injective map of the total space restricting to {lean}`f` on the zero section carries the
+nonzero vectors off the image of {lean}`f`. -/
 theorem mapsTo_zeroSectionCompl_compl_range (hΦ : Function.Injective Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) : MapsTo Φ (zeroSectionCompl F E) (range f)ᶜ := by
   rintro v hv ⟨b, hb⟩
@@ -127,8 +135,8 @@ omit [TopologicalSpace B] in
 theorem tubeHom_apply (v : TotalSpace F E) : tubeHom F E Φ v = Φ v :=
   (rfl)
 
-/-- **The map of pairs of a tube.** An injective map `Φ : E → X` restricting to `f` on the zero
-section, as a map of pairs `(E, E₀) ⟶ (X, X ∖ f(B))`. -/
+/-- *The map of pairs of a tube.* An injective map $`\Phi : E \to X` restricting to {lean}`f` on the
+zero section, as a map of pairs $`(E, E_0) \longrightarrow (X, X \setminus f(B))`. -/
 def tubePairMap (Φ : C(TotalSpace F E, X)) (hΦ : Function.Injective Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) :
     thomPair F E ⟶ TopPair.ofSubset (X := TopCat.of X) (range f)ᶜ :=
@@ -146,9 +154,10 @@ theorem tubePairMap_eq_ofSubsetMap (hΦ : Function.Injective Φ)
       (Y := TopCat.of X) (TopCat.ofHom Φ) (mapsTo_zeroSectionCompl_compl_range hΦ hΦf) :=
   (rfl)
 
-/-- **Excision onto a tube.** For an open embedding `Φ : E → X` restricting on the zero section
-to a map `f` with closed image, the map of pairs `(E, E₀) ⟶ (X, X ∖ f(B))` induces isomorphisms
-on relative singular cohomology. -/
+/-- *Excision onto a tube.* For an open embedding $`\Phi : E \to X` restricting on the zero section
+to a map {lean}`f` with closed image, the map of pairs
+$`(E, E_0) \longrightarrow (X, X \setminus f(B))` induces isomorphisms on relative singular
+cohomology. -/
 theorem isIso_singularCohomologyMap_tubePairMap (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
@@ -164,9 +173,9 @@ theorem isIso_singularCohomologyMap_tubePairMap (hΦ : Topology.IsOpenEmbedding 
     rintro _ ⟨b, rfl⟩
     exact ⟨_, hΦf b⟩
 
-/-- **The Thom pair of a tube is its neighbourhood pair**: for an open embedding `Φ : E → X`
-restricting on the zero section to a map `f` with closed image, pulling back along `Φ` is an
-isomorphism `Hⁿ(X, X ∖ f(B)) ≅ Hⁿ(E, E₀)`. -/
+/-- *The Thom pair of a tube is its neighbourhood pair*: for an open embedding $`\Phi : E \to X`
+restricting on the zero section to a map {lean}`f` with closed image, pulling back along {lean}`Φ`
+is an isomorphism $`H^n(X, X \setminus f(B)) \cong H^n(E, E_0)`. -/
 def tubeCohomologyIso (hΦ : Topology.IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
     (hf : IsClosed (range f)) (n : ℕ) :
     (TopPair.ofSubset (X := TopCat.of X) (range f)ᶜ).singularCohomology R k M n ≅
@@ -181,9 +190,9 @@ theorem tubeCohomologyIso_hom (hΦ : Topology.IsOpenEmbedding Φ)
       TopPair.singularCohomologyMap (tubePairMap F E Φ hΦ.injective hΦf) n :=
   (rfl)
 
-/-- **The tubular extension** `Hⁿ(E, E₀) ⟶ Hⁿ(X)` of a tube `Φ : E → X` around `f`: a relative
-class of the Thom pair, read as a class of `(X, X ∖ f(B))` through the tube, then forgotten to an
-absolute class of `X`. -/
+/-- *The tubular extension* $`H^n(E, E_0) \longrightarrow H^n(X)` of a tube $`\Phi : E \to X` around
+{lean}`f`: a relative class of the Thom pair, read as a class of $`(X, X \setminus f(B))` through
+the tube, then forgotten to an absolute class of {lean}`X`. -/
 def tubeExtension (hΦ : Topology.IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
     (hf : IsClosed (range f)) (n : ℕ) :
     (thomPair F E).singularCohomology R k M n ⟶ (TopCat.of X).singularCohomology R k M n :=
@@ -196,8 +205,8 @@ theorem tubeExtension_def (hΦ : Topology.IsOpenEmbedding Φ)
       (TopPair.ofSubset (X := TopCat.of X) (range f)ᶜ).singularCohomologyπ R k M n :=
   (rfl)
 
-/-- The tubular extension of `u` is the image in absolute cohomology of the class of
-`(X, X ∖ f(B))` corresponding to `u` under the excision isomorphism of the tube. -/
+/-- The tubular extension of {lean}`u` is the image in absolute cohomology of the class of
+$`(X, X \setminus f(B))` corresponding to {lean}`u` under the excision isomorphism of the tube. -/
 theorem tubeExtension_apply (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n : ℕ}
     (u : (thomPair F E).singularCohomology R k M n) :
@@ -208,8 +217,8 @@ theorem tubeExtension_apply (hΦ : Topology.IsOpenEmbedding Φ)
   -- `(X, X ∖ f(B))` only after unfolding, so `rw [ConcreteCategory.comp_apply]` cannot match.
   ConcreteCategory.comp_apply _ _ _
 
-/-- **The tubular extension of a class pulled back from `(X, X ∖ f(B))`** is the image of that
-class in absolute cohomology. -/
+/-- *The tubular extension of a class pulled back from $`(X, X \setminus f(B))`* is the image of
+that class in absolute cohomology. -/
 @[simp]
 theorem tubeExtension_singularCohomologyMap_tubePairMap (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n : ℕ}
@@ -222,7 +231,7 @@ theorem tubeExtension_singularCohomologyMap_tubePairMap (hΦ : Topology.IsOpenEm
   (ConcreteCategory.comp_apply _ _ _).trans
     (congrArg _ ((tubeCohomologyIso R k M F E hΦ hΦf hf n).hom_inv_id_apply c))
 
-/-- **The tubular extension pulled back along the tube** is the image in `Hⁿ(E)` of the relative
+/-- *The tubular extension pulled back along the tube* is the image in $`H^n(E)` of the relative
 class. -/
 @[reassoc (attr := simp)]
 theorem tubeExtension_comp_singularCohomologyMap (hΦ : Topology.IsOpenEmbedding Φ)
@@ -237,7 +246,7 @@ theorem tubeExtension_comp_singularCohomologyMap (hΦ : Topology.IsOpenEmbedding
   -- `TopCat.of X` only after unfolding, so `rw [Category.assoc]` cannot match.
   exact (Category.assoc _ _ _).trans ((Iso.inv_comp_eq _).2 h)
 
-/-- **The tubular extension pulled back along the tube**, applied to a relative class. -/
+/-- *The tubular extension pulled back along the tube*, applied to a relative class. -/
 @[simp]
 theorem singularCohomologyMap_tubeHom_tubeExtension (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n : ℕ}
@@ -248,7 +257,7 @@ theorem singularCohomologyMap_tubeHom_tubeExtension (hΦ : Topology.IsOpenEmbedd
   (ConcreteCategory.comp_apply _ _ _).symm.trans
     (congrArg (fun g ↦ g u) (tubeExtension_comp_singularCohomologyMap R k M F E hΦ hΦf hf n))
 
-/-- **Classes of the tubular extension vanish off the core**: restricted to `X ∖ f(B)`, the
+/-- *Classes of the tubular extension vanish off the core*: restricted to $`X \setminus f(B)`, the
 tubular extension of every relative class is zero. -/
 @[reassoc (attr := simp)]
 theorem tubeExtension_comp_singularCohomologyMap_map (hΦ : Topology.IsOpenEmbedding Φ)
@@ -261,7 +270,7 @@ theorem tubeExtension_comp_singularCohomologyMap_map (hΦ : Topology.IsOpenEmbed
   (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·)
     (TopPair.singularCohomologyπ_comp_singularCohomologyMap _ R k M n)).trans comp_zero
 
-/-- **Classes of the tubular extension vanish off the core**, applied to a relative class. -/
+/-- *Classes of the tubular extension vanish off the core*, applied to a relative class. -/
 @[simp]
 theorem singularCohomologyMap_map_tubeExtension (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n : ℕ}
@@ -282,15 +291,15 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [NormedAddCommGroup F] [N
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ : C(TotalSpace F E, X)}
 
-/-- A map restricting to `f` on the zero section is `f` after the zero section. -/
+/-- A map restricting to {lean}`f` on the zero section is {lean}`f` after the zero section. -/
 private theorem zeroSectionHom_comp_tubeHom (hΦf : ∀ b, Φ (zeroSection F E b) = f b) :
     zeroSectionHom F E ≫ tubeHom F E Φ = TopCat.ofHom f :=
   TopCat.ext fun b ↦ by
     rw [ConcreteCategory.comp_apply, zeroSectionHom_apply, tubeHom_apply]
     exact hΦf b
 
-/-- **A tube pulls back as its core after the projection**: for a map `Φ : E → X` of the total
-space of a real vector bundle restricting to `f` on the zero section, `Φ^* = π^* f^*` on
+/-- *A tube pulls back as its core after the projection*: for a map $`\Phi : E \to X` of the total
+space of a real vector bundle restricting to {lean}`f` on the zero section, $`\Phi^* = \pi^* f^*` on
 cohomology. -/
 theorem singularCohomologyMap_tubeHom (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (n : ℕ) :
     TopCat.singularCohomologyMap (R := R) (k := k) (M := M) (tubeHom F E Φ) n =
@@ -300,8 +309,8 @@ theorem singularCohomologyMap_tubeHom (hΦf : ∀ b, Φ (zeroSection F E b) = f 
     singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj,
     Category.comp_id]
 
-/-- **The self-intersection formula for relative classes.** Pulled back along the core `f` of a
-tube, the tubular extension of a relative class `u ∈ Hⁿ(E, E₀)` is its Euler class. -/
+/-- *The self-intersection formula for relative classes.* Pulled back along the core {lean}`f` of a
+tube, the tubular extension of a relative class $`u \in H^n(E, E_0)` is its Euler class. -/
 @[reassoc (attr := simp)]
 theorem tubeExtension_comp_singularCohomologyMap_eq_eulerClass (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (n : ℕ) :
@@ -312,8 +321,9 @@ theorem tubeExtension_comp_singularCohomologyMap_eq_eulerClass (hΦ : Topology.I
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ _) (tubeExtension_comp_singularCohomologyMap R k M F E hΦ hΦf hf n))
 
-/-- **The self-intersection formula for relative classes**, applied to a relative class: pulled
-back along the core `f` of a tube, the tubular extension of `u ∈ Hⁿ(E, E₀)` is its Euler class. -/
+/-- *The self-intersection formula for relative classes*, applied to a relative class: pulled back
+along the core {lean}`f` of a tube, the tubular extension of $`u \in H^n(E, E_0)` is its Euler
+class. -/
 @[simp]
 theorem singularCohomologyMap_tubeExtension (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n : ℕ}
@@ -333,10 +343,11 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [TopologicalSpace F] (E :
   [FiberBundle F E] {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ : C(TotalSpace F E, X)}
   {K : Type w} [CommRing K] (M : ModuleCat.{w} K)
 
-/-- **The Gysin map of a tube.** For a tube `Φ : E → X` around `f` and a relative class
-`u ∈ Hⁿ(E, E₀; K)`, such as a Thom class, the map `i_! : Hᵖ(B; M) ⟶ Hᵐ(X; M)`, `p + n = m`, sending
-`a` to the tubular extension of `π^*a ⌣ u`: the Thom map of `u` (`TauCeti.thomMap`) followed by
-`TauCeti.tubeExtension`. It is `K`-bilinear in `u` and `a`. -/
+/-- *The Gysin map of a tube.* For a tube $`\Phi : E \to X` around {lean}`f` and a relative class
+$`u \in H^n(E, E_0; K)`, such as a Thom class, the map $`i_! : H^p(B; M) \longrightarrow H^m(X; M)`,
+$`p + n = m`, sending $`a` to the tubular extension of $`\pi^* a \smile u`: the Thom map of $`u`
+({name}`TauCeti.thomMap`) followed by {name}`TauCeti.tubeExtension`. It is {lean}`K`-bilinear in
+$`u` and $`a`. -/
 def tubeGysinMap (hΦ : Topology.IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
     (hf : IsClosed (range f)) (n p m : ℕ) (h : p + n = m) :
     (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n →ₗ[K]
@@ -356,11 +367,12 @@ theorem tubeGysinMap_apply (hΦ : Topology.IsOpenEmbedding Φ)
       tubeExtension (ModuleCat.of K K) K M F E hΦ hΦf hf m (thomMap F E M n p m h u a) :=
   (rfl)
 
-/-- **The Gysin map sends `1` to the tubular extension of `u`.** For a Thom class `u` this is the
-class `i_!(1)` of the given tube. For an `m`-manifold `X` and a connected Hausdorff `p`-manifold
-`B`, both with fundamental classes, and `n + p = m`, it is Poincaré dual to the image `f_* x` of
-the fundamental class `x = i^![X]` of `B` (`TauCeti.isFundamentalClass_tubeShriek` and
-`TauCeti.singularCap_tubeExtension_apply`). -/
+/-- *The Gysin map sends $`1` to the tubular extension of {lean}`u`.* For a Thom class {lean}`u`
+this is the class $`i_!(1)` of the given tube. For an $`m`-manifold {lean}`X` and a connected
+Hausdorff $`p`-manifold {lean}`B`, both with fundamental classes, and $`n + p = m`, it is Poincaré
+dual to the image $`f_* x` of the fundamental class $`x = i^![X]` of {lean}`B`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.PoincareDual")}`TauCeti.isFundamentalClass_tubeShriek`
+and {forward}`TauCeti.singularCap_tubeExtension_apply`). -/
 @[simp]
 theorem tubeGysinMap_one (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n : ℕ} (h : 0 + n = n)
@@ -381,9 +393,9 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [NormedAddCommGroup F] [N
   {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ : C(TotalSpace F E, X)}
   {K : Type w} [CommRing K] {M : ModuleCat.{w} K}
 
-/-- **The projection formula**: `i_!(f^* c ⌣ a) = c ⌣ i_!(a)` for `c ∈ H^q(X; K)` and
-`a ∈ Hᵖ(B; M)`. The Gysin map of a tube is linear over the cohomology of `X`, acting on that of
-`B` through `f`. -/
+/-- *The projection formula*: $`i_!(f^* c \smile a) = c \smile i_!(a)` for $`c \in H^q(X; K)` and
+$`a \in H^p(B; M)`. The Gysin map of a tube is linear over the cohomology of {lean}`X`, acting on
+that of {lean}`B` through {lean}`f`. -/
 theorem tubeGysinMap_singularCup (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p q r m s : ℕ}
     (h : p + n = m) (hqp : q + p = r)
@@ -434,9 +446,9 @@ theorem tubeGysinMap_singularCup (hΦ : Topology.IsOpenEmbedding Φ)
   exact (tubeExtension_singularCohomologyMap_tubePairMap _ _ _ F E hΦ hΦf hf _).trans
     (TopPair.singularCohomologyπ_singularCup _ _ _ _ _ _ _ _ _ _)
 
-/-- **The self-intersection formula**: `f^* i_!(a) = a ⌣ e(u)`. Pulled back along the core of the
-tube, the Gysin map is the cup product with the Euler class of `u`; for the Thom class of an
-oriented bundle, with the Euler class of the bundle. -/
+/-- *The self-intersection formula*: $`f^* i_!(a) = a \smile e(u)`. Pulled back along the core of
+the tube, the Gysin map is the cup product with the Euler class of {lean}`u`; for the Thom class of
+an oriented bundle, with the Euler class of the bundle. -/
 @[simp]
 theorem singularCohomologyMap_tubeGysinMap (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p m : ℕ} (h : p + n = m)
@@ -458,12 +470,13 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F]
   {n : ℕ} (o : VectorBundleOrientation F E (Fin (n + 1))) (hF : Module.finrank ℝ F = n + 1)
   {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ : C(TotalSpace F E, X)}
 
-/-- **The self-intersection formula for an oriented bundle**, `f^* i_!(1) = e(E, o)`: the tubular
-extension of the Thom class of an oriented real vector bundle, pulled back along the core `f` of a
-tube, is the Euler class of the bundle.
+/-- *The self-intersection formula for an oriented bundle*, $`f^* i_!(1) = e(E, o)`: the tubular
+extension of the Thom class of an oriented real vector bundle, pulled back along the core {lean}`f`
+of a tube, is the Euler class of the bundle.
 
-Priority `high`, so that `simp` reaches `o.eulerClass hF` rather than first unfolding through
-`TauCeti.singularCohomologyMap_tubeExtension` to the Euler class map applied to the Thom class. -/
+Priority high, so that {tactic}`simp` reaches {lean}`o.eulerClass hF` rather than first unfolding
+through {name}`TauCeti.singularCohomologyMap_tubeExtension` to the Euler class map applied to the
+Thom class. -/
 @[simp high]
 theorem singularCohomologyMap_tubeExtension_thomClass (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) :
@@ -482,9 +495,10 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (N : C)
   [TopologicalSpace (TotalSpace F E)] {X : Type w} [TopologicalSpace X] {f : C(B, X)}
   {Φ : C(TotalSpace F E, X)}
 
-/-- **Excision onto a tube in homology.** For an open embedding `Φ : E → X` restricting on the zero
-section to a map `f` with closed image, the map of pairs `(E, E₀) ⟶ (X, X ∖ f(B))` induces
-isomorphisms on relative singular homology. -/
+/-- *Excision onto a tube in homology.* For an open embedding $`\Phi : E \to X` restricting on the
+zero section to a map {lean}`f` with closed image, the map of pairs
+$`(E, E_0) \longrightarrow (X, X \setminus f(B))` induces isomorphisms on relative singular
+homology. -/
 theorem isIso_singularHomologyMap_tubePairMap (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (tubePairMap F E Φ hΦ.injective hΦf) N n) := by
@@ -502,17 +516,19 @@ theorem isIso_singularHomologyMap_tubePairMap (hΦ : Topology.IsOpenEmbedding Φ
 variable [TopologicalSpace F] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] {K : Type w}
   [CommRing K] (A : ModuleCat.{w} K)
 
-/-- **The shriek map of a tube** `i^! : Hₘ(X; A) ⟶ Hₚ(B; A)`, `n + p = m`, of a tube `Φ : E → X`
-around `f` and a relative class `u ∈ Hⁿ(E, E₀; K)`: a class of `X` is restricted to
-`Hₘ(X, X ∖ f(B))`, read in `Hₘ(E, E₀)` through the tube by excision
-(`TauCeti.isIso_singularHomologyMap_tubePairMap`), and sent to `Hₚ(B)` by the homology Thom map
-`x ↦ π_*(x ⌢ u)` (`TauCeti.homologyThomMap`). It is `K`-linear in `u`. For a Thom class `u` the
-last map is the Thom isomorphism in homology, and `i^!` is the homological umkehr map of `f`, the
-counterpart for an arbitrary tube of the shriek map of a framed tube
-(`TauCeti.IsFramedTube.shriek`). Unlike the shriek map of a map of closed oriented manifolds
-through Poincaré duality (`TauCeti.HomologicalOrientation.shriek`), it needs no duality or
-compactness, only the tube; their comparison for a tube compatible with the orientations is not
-made here. -/
+/-- *The shriek map of a tube* $`i^! : H_m(X; A) \longrightarrow H_p(B; A)`, $`n + p = m`, of a tube
+$`\Phi : E \to X` around {lean}`f` and a relative class $`u \in H^n(E, E_0; K)`: a class of
+{lean}`X` is restricted to $`H_m(X, X \setminus f(B))`, read in $`H_m(E, E_0)` through the tube by
+excision ({name}`TauCeti.isIso_singularHomologyMap_tubePairMap`), and sent to $`H_p(B)` by the
+homology Thom map $`x \mapsto \pi_*(x \frown u)` ({name}`TauCeti.homologyThomMap`). It is
+{lean}`K`-linear in $`u`. For a Thom class $`u` the last map is the Thom isomorphism in homology,
+and $`i^!` is the homological umkehr map of {lean}`f`, the counterpart for an arbitrary tube of the
+shriek map of a framed tube
+({name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.FundamentalClass")}`TauCeti.IsFramedTube.shriek`).
+Unlike the shriek map of a map of closed oriented manifolds through Poincaré duality
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Shriek")}`TauCeti.HomologicalOrientation.shriek`),
+it needs no duality or compactness, only the tube; their comparison for a tube compatible with the
+orientations is not made here. -/
 def tubeShriek (hΦ : Topology.IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
     (hf : IsClosed (range f)) (n p m : ℕ) (h : n + p = m) :
     (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n →ₗ[K]
@@ -526,8 +542,8 @@ def tubeShriek (hΦ : Topology.IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSectio
 
 variable {A}
 
-/-- The shriek map of a tube is the restriction to `(X, X ∖ f(B))`, the inverse of excision onto
-the tube, and the homology Thom map. -/
+/-- The shriek map of a tube is the restriction to $`(X, X \setminus f(B))`, the inverse of excision
+onto the tube, and the homology Thom map. -/
 theorem tubeShriek_apply (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p m : ℕ}
     (h : n + p = m)
@@ -542,9 +558,9 @@ theorem tubeShriek_apply (hΦ : Topology.IsOpenEmbedding Φ)
   simp only [tubeShriek, LinearMap.comp_apply, Linear.leftComp_apply]
   exact Category.assoc _ _ _
 
-/-- **The shriek map of a tube is the homology Thom map of the class it determines**: if the
-restriction of `z ∈ Hₘ(X; A)` to `Hₘ(X, X ∖ f(B))` is the image under the tube of
-`x ∈ Hₘ(E, E₀; A)`, then `i^!(z) = π_*(x ⌢ u)`. -/
+/-- *The shriek map of a tube is the homology Thom map of the class it determines*: if the
+restriction of $`z \in H_m(X; A)` to $`H_m(X, X \setminus f(B))` is the image under the tube of
+$`x \in H_m(E, E_0; A)`, then $`i^!(z) = \pi_*(x \frown u)`. -/
 theorem tubeShriek_eq_of_singularHomologyπ_eq (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p m : ℕ}
     (h : n + p = m)
@@ -576,9 +592,9 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (N : C)
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ : C(TotalSpace F E, X)}
 
-/-- **A tube pushes forward as its core after the projection**: for a map `Φ : E → X` of the total
-space of a real vector bundle restricting to `f` on the zero section, `Φ_* = f_* π_*` on
-homology. -/
+/-- *A tube pushes forward as its core after the projection*: for a map $`\Phi : E \to X` of the
+total space of a real vector bundle restricting to {lean}`f` on the zero section,
+$`\Phi_* = f_* \pi_*` on homology. -/
 theorem singularHomologyFunctor_map_tubeHom (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (n : ℕ) :
     ((AlgebraicTopology.singularHomologyFunctor C n).obj N).map (tubeHom F E Φ) =
       ((AlgebraicTopology.singularHomologyFunctor C n).obj N).map (thomPairProj F E) ≫
@@ -588,11 +604,13 @@ theorem singularHomologyFunctor_map_tubeHom (hΦf : ∀ b, Φ (zeroSection F E b
 
 variable {K : Type w} [CommRing K] (A : ModuleCat.{w} K)
 
-/-- **The cap formula of a tube**, `z ⌢ i_!(u) = f_* i^!(z)`: for a tube `Φ : E → X` around `f`
-and a relative class `u ∈ Hⁿ(E, E₀; K)`, capping a class `z ∈ Hₘ(X; A)` with the tubular extension
-of `u` (`TauCeti.tubeExtension`) is pushing forward along `f` its image under the shriek map of
-the tube (`TauCeti.tubeShriek`). For a framed tube and the class pulled back by its
-Pontryagin–Thom collapse, this is `TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`. -/
+/-- *The cap formula of a tube*, $`z \frown i_!(u) = f_* i^!(z)`: for a tube $`\Phi : E \to X`
+around {lean}`f` and a relative class $`u \in H^n(E, E_0; K)`, capping a class $`z \in H_m(X; A)`
+with the tubular extension of {lean}`u` ({name}`TauCeti.tubeExtension`) is pushing forward along
+{lean}`f` its image under the shriek map of the tube ({name}`TauCeti.tubeShriek`). For a framed tube
+and the class pulled back by its Pontryagin–Thom collapse, this is
+{name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.Cap")}`TauCeti.IsFramedTube.singularCap_pontryaginThomCollapse`.
+-/
 theorem singularCap_tubeExtension (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p m : ℕ}
     (h : n + p = m)
@@ -635,7 +653,7 @@ theorem singularCap_tubeExtension (hΦ : Topology.IsOpenEmbedding Φ)
   -- restriction to `(X, X ∖ f(B))` written in two definitionally equal ways.
   exact ConcreteCategory.hom_ext _ _ fun _ ↦ rfl
 
-/-- **The cap formula of a tube**, applied to a class: `z ⌢ i_!(u) = f_* i^!(z)`. -/
+/-- *The cap formula of a tube*, applied to a class: $`z \frown i_!(u) = f_* i^!(z)`. -/
 theorem singularCap_tubeExtension_apply (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p m : ℕ}
     (h : n + p = m)
@@ -648,12 +666,13 @@ theorem singularCap_tubeExtension_apply (hΦ : Topology.IsOpenEmbedding Φ)
         (TopCat.ofHom f) (tubeShriek F E A hΦ hΦf hf n p m h u z) := by
   rw [singularCap_tubeExtension, ConcreteCategory.comp_apply]
 
-/-- **The cap formula of a tube in Kronecker form**, `⟨i_!(u) ⌣ β, z⟩ = ⟨f^*β, i^!(z)⟩`: for a
-tube `Φ : E → X` around `f`, a relative class `u ∈ Hⁿ(E, E₀; K)` and a class `β ∈ Hᵖ(X; A, N)`,
-the cup product of the tubular extension of `u` with `β`, evaluated on `z ∈ Hₘ(X; A)`, is `f^*β`
-evaluated on the image of `z` under the shriek map of the tube. When `i^!` sends a fundamental
-class of `X` to one of `B`, this says that the tubular extension of `u` is Poincaré dual to the
-image of `B`. -/
+/-- *The cap formula of a tube in Kronecker form*,
+$`\langle i_!(u) \smile \beta, z\rangle = \langle f^*\beta, i^!(z)\rangle`: for a tube
+$`\Phi : E \to X` around {lean}`f`, a relative class $`u \in H^n(E, E_0; K)` and a class
+$`\beta \in H^p(X; A, N)`, the cup product of the tubular extension of {lean}`u` with {lean}`β`,
+evaluated on $`z \in H_m(X; A)`, is $`f^*\beta` evaluated on the image of $`z` under the shriek map
+of the tube. When $`i^!` sends a fundamental class of {lean}`X` to one of {lean}`B`, this says that
+the tubular extension of {lean}`u` is Poincaré dual to the image of {lean}`B`. -/
 theorem singularKronecker_singularCup_tubeExtension (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n p m : ℕ}
     (h : n + p = m)
@@ -667,12 +686,15 @@ theorem singularKronecker_singularCup_tubeExtension (hΦ : Topology.IsOpenEmbedd
   rw [← TopCat.singularCap_comp_singularKronecker, singularCap_tubeExtension, Category.assoc,
     TopCat.singularKronecker_naturality]
 
-/-- **The cup square of a tubular extension is the Euler number on the shriek image.** For a tube
-`Φ : E → X` around `f` and any `u ∈ Hⁿ(E, E₀; K)` with `n + n = m`, the cup square of the tubular
-extension `η` of `u`, evaluated on a class `z ∈ Hₘ(X; K)`, is the Euler class of `u` evaluated on
-the shriek image `i^!(z)`: `⟨η ⌣ η, z⟩ = ⟨e(u), i^!(z)⟩`. When moreover `u` is a Thom class, `z`
-is a fundamental class and the hypotheses of `TauCeti.isFundamentalClass_tubeShriek` hold, this is
-the self-intersection number of `f_* i^!(z)`, the image of a fundamental class of the core. -/
+/-- *The cup square of a tubular extension is the Euler number on the shriek image.* For a tube
+$`\Phi : E \to X` around {lean}`f` and any $`u \in H^n(E, E_0; K)` with $`n + n = m`, the cup square
+of the tubular extension $`\eta` of {lean}`u`, evaluated on a class $`z \in H_m(X; K)`, is the Euler
+class of {lean}`u` evaluated on the shriek image $`i^!(z)`:
+$`\langle \eta \smile \eta, z\rangle = \langle e(u), i^!(z)\rangle`. When moreover {lean}`u` is a
+Thom class, {lean}`z` is a fundamental class and the hypotheses of
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.PoincareDual")}`TauCeti.isFundamentalClass_tubeShriek`
+hold, this is the self-intersection number of $`f_* i^!(z)`, the image of a fundamental class of the
+core. -/
 theorem singularKronecker_singularCup_tubeExtension_self (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) {n m : ℕ} (h : n + n = m)
     (u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)

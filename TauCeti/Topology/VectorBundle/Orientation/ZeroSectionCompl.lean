@@ -11,47 +11,52 @@ public import TauCeti.Topology.VectorBundle.Trivialization
 public import TauCeti.Topology.VectorBundle.ZeroSection
 import TauCeti.LinearAlgebra.Orientation.Basis
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonzero vectors of a line bundle and its orientation double cover
 
-Let `E → B` be a real vector bundle of rank one and `E₀` the complement of its zero section
-(`TauCeti.zeroSectionCompl`). A nonzero vector `v` of a fibre orients that fibre, by the one-vector
-basis `(v)`. This gives a continuous map over `B` from `E₀` to the orientation double cover of `E`
-(`TauCeti.zeroSectionComplOrientation`), which carries `v ↦ -v` to the deck involution
-(`TauCeti.zeroSectionComplOrientation_neg`). Two nonzero vectors have the same image exactly when
-one is a positive multiple of the other (`TauCeti.zeroSectionComplOrientation_eq_iff`), so the
-fibres of the map are the open half-lines of `E`, which are connected.
+Let $`E \to B` be a real vector bundle of rank one and $`E_0` the complement of its zero section
+({name}`TauCeti.zeroSectionCompl`). A nonzero vector $`v` of a fibre orients that fibre, by the
+one-vector basis $`(v)`. This gives a continuous map over $`B` from $`E_0` to the orientation double
+cover of $`E` ({forward}`TauCeti.zeroSectionComplOrientation`), which carries $`v \mapsto -v` to the
+deck involution ({forward}`TauCeti.zeroSectionComplOrientation_neg`). Two nonzero vectors have the
+same image exactly when one is a positive multiple of the other
+({forward}`TauCeti.zeroSectionComplOrientation_eq_iff`), so the fibres of the map are the open
+half-lines of $`E`, which are connected.
 
-The map is a continuous open surjection (`TauCeti.isOpenMap_zeroSectionComplOrientation`): near
-the orientation of `v`, the vector over each point whose coordinate in the preferred
-trivialization is the coordinate of `v` is a continuous local section through `v`. So it is a
-quotient map with connected fibres, and it identifies the connected components of `E₀` with those
+The map is a continuous open surjection ({forward}`TauCeti.isOpenMap_zeroSectionComplOrientation`):
+near the orientation of $`v`, the vector over each point whose coordinate in the preferred
+trivialization is the coordinate of $`v` is a continuous local section through $`v`. So it is a
+quotient map with connected fibres, and it identifies the connected components of $`E_0` with those
 of the orientation double cover
-(`TauCeti.preimage_connectedComponent_zeroSectionComplOrientation`). In particular `E₀` is
-connected exactly when the orientation double cover is
-(`TauCeti.connectedSpace_zeroSectionCompl_iff`), and over a connected base a line bundle is
+({forward}`TauCeti.preimage_connectedComponent_zeroSectionComplOrientation`). In particular $`E_0`
+is connected exactly when the orientation double cover is
+({forward}`TauCeti.connectedSpace_zeroSectionCompl_iff`), and over a connected base a line bundle is
 orientable exactly when the complement of its zero section is disconnected
-(`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl`).
+({forward}`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl`).
 
 Unlike the identification of the unit sphere bundle with the orientation double cover
-(`TauCeti.sphereBundleOrientationHomeomorph`), no fibre metric is needed.
+({name (scope := "TauCeti.Topology.VectorBundle.SphereBundle.Orientation")}`TauCeti.sphereBundleOrientationHomeomorph`),
+no fibre metric is needed.
 
 ## Main results
 
-* `TauCeti.zeroSectionComplOrientation`: the orientation map from the nonzero vectors of a line
-  bundle to its orientation double cover.
-* `TauCeti.isQuotientMap_zeroSectionComplOrientation`: it is a quotient map, with connected fibres
-  (`TauCeti.isConnected_preimage_zeroSectionComplOrientation`).
-* `TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl`: over a
-  connected base, a line bundle is orientable exactly when the complement of its zero section is
+* {forward}`TauCeti.zeroSectionComplOrientation`: the orientation map from the nonzero vectors of a
+  line bundle to its orientation double cover.
+* {forward}`TauCeti.isQuotientMap_zeroSectionComplOrientation`: it is a quotient map, with connected
+  fibres ({forward}`TauCeti.isConnected_preimage_zeroSectionComplOrientation`).
+* {forward}`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl`: over
+  a connected base, a line bundle is orientable exactly when the complement of its zero section is
   disconnected.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover of a vector bundle).
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15, "The Orientation Covering".
 -/
 
@@ -68,9 +73,9 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   (hF : finrank ℝ F = 1)
 
-/-- In rank one a nonzero vector `v` orients its fibre: the map from the nonzero vectors of a line
-bundle to its orientation double cover sending `v` to the orientation of its fibre in which `v`
-is positive, that is, the orientation of the one-vector basis `(v)`. -/
+/-- In rank one a nonzero vector $`v` orients its fibre: the map from the nonzero vectors of a line
+bundle to its orientation double cover sending $`v` to the orientation of its fibre in which $`v`
+is positive, that is, the orientation of the one-vector basis $`(v)`. -/
 def zeroSectionComplOrientation :
     C(zeroSectionCompl F E, VectorBundleOrientationCover F E (Fin 1)) where
   toFun v := ⟨(v : TotalSpace F E).proj,
@@ -82,8 +87,8 @@ def zeroSectionComplOrientation :
         simp only [FiniteDimensional.basisSingleton_apply]
         exact continuous_subtypeVal
 
-/-- The orientation map sends a nonzero vector `v` over `b` to the orientation of `E_b` given by
-the basis `(v)`. -/
+/-- The orientation map sends a nonzero vector {lean}`v` over $`b` to the orientation of $`E_b`
+given by the basis $`(v)`. -/
 theorem zeroSectionComplOrientation_apply (v : zeroSectionCompl F E) :
     zeroSectionComplOrientation hF v = ⟨(v : TotalSpace F E).proj,
       (FiniteDimensional.basisSingleton (Fin 1) ((VectorBundle.finrank_eq ℝ F E _).trans hF)
@@ -114,8 +119,8 @@ theorem zeroSectionComplOrientation_smul {b : B} {x : E b} (hx : x ≠ 0) {c : �
   rw [zeroSectionComplOrientation_apply, zeroSectionComplOrientation_apply]
   exact VectorBundleOrientationCover.mk_eq_mk_iff.2 (orientation_basisSingleton_smul_of_pos _ hc _)
 
-/-- Read in a linear trivialization `e`, the orientation given by a nonzero vector `v` is the
-orientation of the one-vector basis `(e v)` of the model fibre. -/
+/-- Read in a linear trivialization {lean}`e`, the orientation given by a nonzero vector {lean}`v`
+is the orientation of the one-vector basis {lean}`(e v)` of the model fibre. -/
 theorem mapOrientation_orientation_zeroSectionComplOrientation (e : Trivialization F (π F E))
     [e.IsLinear ℝ] {v : zeroSectionCompl F E}
     (hv : (zeroSectionComplOrientation hF v).proj ∈ e.baseSet) :
@@ -140,7 +145,7 @@ theorem zeroSectionComplOrientation_surjective :
   · exact ⟨_, by
       rw [zeroSectionComplOrientation_neg hF hx, h, VectorBundleOrientationCover.deck_deck]⟩
 
-/-- **The fibres of the orientation map are the open half-lines.** Two nonzero vectors give the
+/-- *The fibres of the orientation map are the open half-lines.* Two nonzero vectors give the
 same orientation exactly when the first is a positive multiple of the second. -/
 theorem zeroSectionComplOrientation_eq_iff {v w : zeroSectionCompl F E} :
     zeroSectionComplOrientation hF w = zeroSectionComplOrientation hF v ↔
@@ -167,8 +172,8 @@ theorem zeroSectionComplOrientation_eq_iff {v w : zeroSectionCompl F E} :
         (smul_ne_zero hc.ne' (mem_zeroSectionCompl.1 hx))⟩ := Subtype.ext h
     exact zeroSectionComplOrientation_smul hF (mem_zeroSectionCompl.1 hx) hc
 
-/-- The fibres of the orientation map are connected: the fibre through `v` is the open half-line of
-the positive multiples of `v`. -/
+/-- The fibres of the orientation map are connected: the fibre through $`v` is the open half-line of
+the positive multiples of $`v`. -/
 theorem isConnected_preimage_zeroSectionComplOrientation
     (p : VectorBundleOrientationCover F E (Fin 1)) :
     IsConnected (zeroSectionComplOrientation hF ⁻¹' {p}) := by
@@ -256,9 +261,9 @@ theorem isQuotientMap_zeroSectionComplOrientation :
   (isOpenMap_zeroSectionComplOrientation hF).isQuotientMap
     (zeroSectionComplOrientation hF).continuous (zeroSectionComplOrientation_surjective hF)
 
-/-- **The components of the nonzero vectors of a line bundle.** The connected component of a
-nonzero vector `v` consists of the nonzero vectors whose orientations lie in the connected
-component of the orientation of `v` in the orientation double cover. -/
+/-- *The components of the nonzero vectors of a line bundle.* The connected component of a
+nonzero vector {lean}`v` consists of the nonzero vectors whose orientations lie in the connected
+component of the orientation of {lean}`v` in the orientation double cover. -/
 theorem preimage_connectedComponent_zeroSectionComplOrientation (v : zeroSectionCompl F E) :
     zeroSectionComplOrientation hF ⁻¹' connectedComponent (zeroSectionComplOrientation hF v) =
       connectedComponent v :=
@@ -279,8 +284,8 @@ theorem connectedSpace_zeroSectionCompl_iff :
       (isConnected_preimage_zeroSectionComplOrientation hF) isClosed_univ h
 
 include hF in
-/-- **A line bundle is orientable exactly when the complement of its zero section is
-disconnected.** Over a connected base, a real vector bundle of rank one has an orientation exactly
+/-- *A line bundle is orientable exactly when the complement of its zero section is
+disconnected.* Over a connected base, a real vector bundle of rank one has an orientation exactly
 when its nonzero vectors do not form a connected space. -/
 theorem nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl
     [ConnectedSpace B] :

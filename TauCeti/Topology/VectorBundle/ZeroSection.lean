@@ -9,28 +9,32 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Compactness.SigmaCompact
 import TauCeti.Topology.FiberBundle.Countable
 import TauCeti.Topology.FiberBundle.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero section and the zeros of a section
 
-The zero section `Bundle.zeroSection F E : B → TotalSpace F E` of a bundle whose fibres have a
-zero is injective (`Bundle.zeroSection_injective`). The image of a section `s` meets the image of
-the zero section exactly over the zeros of `s` (`Bundle.range_mk_inter_range_zeroSection`): two
-sections of a bundle meet only over the points where they agree. No topology or linear structure
-is used for these.
+The zero section {name}`Bundle.zeroSection` $`F` $`E`, a map from $`B` to {name}`Bundle.TotalSpace`
+$`F` $`E`, of a bundle whose fibres have a zero is injective
+({forward}`Bundle.zeroSection_injective`). The image of a section $`s` meets the image of the zero
+section exactly over the zeros of $`s` ({forward}`Bundle.range_mk_inter_range_zeroSection`): two
+sections of a bundle meet only over the points where they agree. No topology or linear structure is
+used for these.
 
-The nonzero vectors form the complement of the zero section (`TauCeti.zeroSectionCompl`,
-`TauCeti.zeroSectionCompl_eq_compl_range`). In a real topological vector bundle they form an open
-set (`TauCeti.isOpen_zeroSectionCompl`), so a continuous section is nonzero on an open set
-(`Continuous.isOpen_setOf_ne_zero`), and a continuous map to the total space meets the zero
-section in a closed set (`Continuous.isClosed_setOf_snd_eq_zero`). The nonzero vectors are
-σ-compact when the base and the model fibre are locally compact and second countable
-(`TauCeti.isSigmaCompact_zeroSectionCompl`). The base and the fibres may lie in different
+The nonzero vectors form the complement of the zero section ({forward}`TauCeti.zeroSectionCompl`,
+{forward}`TauCeti.zeroSectionCompl_eq_compl_range`). In a real topological vector bundle they form
+an open set ({forward}`TauCeti.isOpen_zeroSectionCompl`), so a continuous section is nonzero on an
+open set ({forward}`Continuous.isOpen_setOf_ne_zero`), and a continuous map to the total space meets
+the zero section in a closed set ({forward}`Continuous.isClosed_setOf_snd_eq_zero`). The nonzero
+vectors are σ-compact when the base and the model fibre are locally compact and second countable
+({forward}`TauCeti.isSigmaCompact_zeroSectionCompl`). The base and the fibres may lie in different
 universes.
 
 A fibrewise linear equivalence carrying one section to another, over an equivalence of subsets
 containing all zeros of both sections, identifies their zero sets
-(`TauCeti.sectionZeroEquivOfEquiv`, via `TauCeti.sectionZero_iff_of_fiberEquiv`).
+({forward}`TauCeti.sectionZeroEquivOfEquiv`, via {forward}`TauCeti.sectionZero_iff_of_fiberEquiv`).
 -/
 
 public section
@@ -46,8 +50,8 @@ variable (F E) in
 theorem zeroSection_injective : Function.Injective (zeroSection F E) :=
   Function.LeftInverse.injective (g := TotalSpace.proj) fun _ ↦ rfl
 
-/-- **A section meets the zero section over its zeros.** The image of a section `s` of a bundle
-meets the image of the zero section exactly in the zero vectors over the points where `s`
+/-- *A section meets the zero section over its zeros.* The image of a section {lean}`s` of a bundle
+meets the image of the zero section exactly in the zero vectors over the points where {lean}`s`
 vanishes. -/
 theorem range_mk_inter_range_zeroSection (s : ∀ x, E x) :
     range (fun x ↦ TotalSpace.mk' F x (s x)) ∩ range (zeroSection F E) =
@@ -70,7 +74,7 @@ section Compl
 
 variable {B : Type*} (F : Type*) (E : B → Type*) [∀ b, Zero (E b)]
 
-/-- The complement `E₀` of the zero section in the total space of a bundle: its nonzero
+/-- The complement $`E_0` of the zero section in the total space of a bundle: its nonzero
 vectors. -/
 def zeroSectionCompl : Set (TotalSpace F E) :=
   {v | v.snd ≠ 0}

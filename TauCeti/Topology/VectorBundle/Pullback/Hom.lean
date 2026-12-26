@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of hom sections between pullback bundles
 
-A field `A x : V (f x) →L W (f x)` of linear maps along a continuous map `f` is at the same time a
-section of the hom bundle between the pullbacks `f *ᵖ V` and `f *ᵖ W`, and a map into the hom
-bundle between `V` and `W` lying over `f`. The two readings have the same continuity
-(`Bundle.Pullback.continuousAt_hom_section_iff`, with the global form
-`Bundle.Pullback.continuous_hom_section_iff`): the hom coordinates between the pullbacks are the
-original hom coordinates at the image points
-(`Bundle.Pullback.eventually_inCoordinates_pullback_eq`). For instance, a continuous section `J` of
-the endomorphism bundle of `V` pulls back to the continuous section `x ↦ J (f x)` of the
-endomorphism bundle of `f *ᵖ V`. This is the topological counterpart of
-`Bundle.Pullback.contMDiffAt_hom_section_iff`.
+A field $`A(x) : V(f(x)) \to_L W(f(x))` of linear maps along a continuous map $`f` is at the same
+time a section of the hom bundle between the pullbacks {forward_lean}`f *ᵖ V` and
+{forward_lean}`f *ᵖ W`, and a map into the hom bundle between $`V` and $`W` lying over $`f`. The two
+readings have the same continuity ({forward}`Bundle.Pullback.continuousAt_hom_section_iff`, with the
+global form {forward}`Bundle.Pullback.continuous_hom_section_iff`): the hom coordinates between the
+pullbacks are the original hom coordinates at the image points
+({forward}`Bundle.Pullback.eventually_inCoordinates_pullback_eq`). For instance, a continuous
+section $`J` of the endomorphism bundle of $`V` pulls back to the continuous section
+$`x \mapsto J(f(x))` of the endomorphism bundle of {forward_lean}`f *ᵖ V`. This is the topological
+counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Pullback")}`Bundle.Pullback.contMDiffAt_hom_section_iff`.
 -/
 
 public section
@@ -41,8 +45,8 @@ variable {𝕜 B X F G K : Type*} [NontriviallyNormedField 𝕜]
   [FunLike K X B] [ContinuousMapClass K X B]
 
 omit [∀ b, IsTopologicalAddGroup (W b)] [∀ b, ContinuousSMul 𝕜 (W b)] in
-/-- Near each point `x₀`, the hom coordinates between the pullbacks along `f` are the original hom
-coordinates at the image points. -/
+/-- Near each point {lean}`x₀`, the hom coordinates between the pullbacks along {lean}`f` are the
+original hom coordinates at the image points. -/
 theorem eventually_inCoordinates_pullback_eq (f : K) (x₀ : X) :
     ∀ᶠ y in 𝓝 x₀, ∀ ℓ : V (f y) →L[𝕜] W (f y),
       ContinuousLinearMap.inCoordinates F ((f : X → B) *ᵖ V) G ((f : X → B) *ᵖ W) x₀ y x₀ y ℓ =
@@ -56,8 +60,8 @@ theorem eventually_inCoordinates_pullback_eq (f : K) (x₀ : X) :
         (FiberBundle.mem_baseSet_trivializationAt G W (f x₀)))] with y hyV hyW ℓ
   exact ContinuousLinearMap.inCoordinates_pullback_of_mem f f x₀ y ℓ hyV hyW
 
-/-- A section of the hom bundle between two pullbacks along `f` is continuous at a point exactly
-when its field of maps along `f` is continuous there in the original hom bundle. -/
+/-- A section of the hom bundle between two pullbacks along {lean}`f` is continuous at a point
+exactly when its field of maps along {lean}`f` is continuous there in the original hom bundle. -/
 theorem continuousAt_hom_section_iff (f : K) {x : X} (A : ∀ x, V (f x) →L[𝕜] W (f x)) :
     ContinuousAt
         (fun x ↦ TotalSpace.mk' (F →L[𝕜] G)
@@ -73,8 +77,8 @@ theorem continuousAt_hom_section_iff (f : K) {x : X} (A : ∀ x, V (f x) →L[�
   exact ⟨fun h ↦ ⟨(map_continuous f).continuousAt, h.2.congr heq⟩,
     fun h ↦ ⟨continuousAt_id, h.2.congr heq.symm⟩⟩
 
-/-- A section of the hom bundle between two pullbacks along `f` is continuous exactly when its
-field of maps along `f` is continuous in the original hom bundle. -/
+/-- A section of the hom bundle between two pullbacks along {lean}`f` is continuous exactly when its
+field of maps along {lean}`f` is continuous in the original hom bundle. -/
 theorem continuous_hom_section_iff (f : K) (A : ∀ x, V (f x) →L[𝕜] W (f x)) :
     Continuous
         (fun x ↦ TotalSpace.mk' (F →L[𝕜] G)

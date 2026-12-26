@@ -12,74 +12,85 @@ public import TauCeti.AlgebraicTopology.Singular.Transfer.Sign
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom isomorphism with coefficients in the orientation local system
 
-Let `E → B` be a real vector bundle of rank `r`, with Thom pair `(E, E₀)`, and let `o(E)` be its
-orientation local system (`TauCeti.VectorBundleOrientationCover.signLocalSystem`). For a
-commutative ring `K` in which `2` is invertible, for instance `ℚ` or any field of characteristic
-other than `2`, this file proves the Thom isomorphism with orientation-twisted coefficients
+Let $`E \to B` be a real vector bundle of rank $`r`, with Thom pair $`(E, E_0)`, and let $`o(E)` be
+its orientation local system ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`). For a
+commutative ring $`K` in which $`2` is invertible, for instance $`\mathbb{Q}` or any field of
+characteristic other than $`2`, this file proves the Thom isomorphism with orientation-twisted
+coefficients
 
-`Hₚ₊ᵣ(E, E₀; K) ≃ Hₚ(B; o(E) ⊗ K)`
+$`H_{p+r}(E, E_0; K) \simeq H_p(B; o(E) \otimes K)`
 
-(`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`), with no
-orientation of `E` and over any base. For a non-orientable bundle the twist cannot be dropped: for
-the Möbius line over the circle, `H₁(E, E₀; ℚ) = 0` while `H₀(S¹; ℚ) = ℚ`. When `2 = 0` in `K`,
-as for `ZMod 2`, the twist disappears and the untwisted Thom isomorphism holds instead
-(`TauCeti.exists_isThomClass_of_two_eq_zero` with `TauCeti.homologyThomIso`).
+({forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`), with
+no orientation of $`E` and over any base. For a non-orientable bundle the twist cannot be dropped:
+for the Möbius line over the circle, $`H_1(E, E_0; \mathbb{Q}) = 0` while
+$`H_0(S^1; \mathbb{Q}) = \mathbb{Q}`. When $`2 = 0` in $`K`, as for {lean}`ZMod 2`, the twist
+disappears and the untwisted Thom isomorphism holds instead
+({name}`TauCeti.exists_isThomClass_of_two_eq_zero` with {name}`TauCeti.homologyThomIso`).
 
-The proof passes through the orientation double cover `B'` of `E`, with its deck involution `σ`
-reversing orientations, and the pull-back `E'` of `E` to `B'`, oriented by the tautological
-orientation. It composes three isomorphisms.
+The proof passes through the orientation double cover $`B'` of $`E`, with its deck involution
+$`\sigma` reversing orientations, and the pull-back $`E'` of $`E` to $`B'`, oriented by the
+tautological orientation. It composes three isomorphisms.
 
-* The relative transfer. The Thom pair `(E', E'₀)` is a double cover of `(E, E₀)`, the quotient by
-  the action of `ℤˣ` whose element `-1` acts by the lift `δ` of `σ`
-  (`TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_lift`). Its relative transfer
-  `t : Hₘ(E, E₀; K) ⟶ Hₘ(E', E'₀; K)` (`TauCeti.VectorBundleOrientationCover.thomPairTransfer`)
-  sends a relative simplex to the sum of its two lifts; writing `q` for the map of Thom pairs
-  induced by the covering, it satisfies `q_* ∘ t = 2`, `t ∘ q_* = 1 + δ_*` and `δ_* ∘ t = t`. With
-  `2` invertible, the transfer identifies `Hₘ(E, E₀; K)` with the classes of `Hₘ(E', E'₀; K)` fixed
-  by `δ_*`
-  (`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`); this is
-  `TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivDeckInvariants`.
-* The Thom isomorphism of the oriented bundle `E'` anticommutes with the involutions, so it carries
-  the `δ_*`-fixed classes onto the classes of `Hₚ(B'; K)` negated by `σ_*`
-  (`TauCeti.VectorBundleOrientationCover.homologyThomMapDeckEquiv`).
-* With `2` invertible, the classes of `Hₚ(B'; K)` negated by `σ_*` are the homology of `B` with
-  coefficients in the sign local system of `σ` (`IsCoveringMap.signHomologyLinearEquiv`), which is
-  `o(E)` by definition.
+* The relative transfer. The Thom pair $`(E', E'_0)` is a double cover of $`(E, E_0)`, the quotient
+  by the action of $`\mathbb{Z}^x` whose element $`-1` acts by the lift $`\delta` of $`\sigma`
+  ({name}`TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_lift`). Its relative transfer
+  $`t : H_m(E, E_0; K) \longrightarrow H_m(E', E'_0; K)`
+  ({forward}`TauCeti.VectorBundleOrientationCover.thomPairTransfer`) sends a relative simplex to the
+  sum of its two lifts; writing $`q` for the map of Thom pairs induced by the covering, it satisfies
+  $`q_* \circ t = 2`, $`t \circ q_* = 1 + \delta_*` and $`\delta_* \circ t = t`. With $`2`
+  invertible, the transfer identifies $`H_m(E, E_0; K)` with the classes of $`H_m(E', E'_0; K)`
+  fixed by $`\delta_*` ({name}`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`); this
+  is {forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivDeckInvariants`.
+* The Thom isomorphism of the oriented bundle $`E'` anticommutes with the involutions, so it carries
+  the $`\delta_*`-fixed classes onto the classes of $`H_p(B'; K)` negated by $`\sigma_*`
+  ({name}`TauCeti.VectorBundleOrientationCover.homologyThomMapDeckEquiv`).
+* With $`2` invertible, the classes of $`H_p(B'; K)` negated by $`\sigma_*` are the homology of $`B`
+  with coefficients in the sign local system of $`\sigma`
+  ({name}`IsCoveringMap.signHomologyLinearEquiv`), which is $`o(E)` by definition.
 
-Dually, for an injective `K`-module `N`, for instance any vector space over a field of
-characteristic other than `2`, the universal coefficient theorem identifies both cohomologies with
-the duals `Hom(-, N)` of the homologies above, so the twisted Thom isomorphism transposes to
-cohomology: `Hᵖ⁺ʳ(E, E₀; K, N) ≃ Hᵖ(B; o(E) ⊗ K, N)`
-(`TauCeti.VectorBundleOrientationCover.thomPairSingularCohomologyEquivTwistedCohomology`).
+Dually, for an injective $`K`-module $`N`, for instance any vector space over a field of
+characteristic other than $`2`, the universal coefficient theorem identifies both cohomologies with
+the duals $`\operatorname{Hom}(-, N)` of the homologies above, so the twisted Thom isomorphism
+transposes to cohomology: $`H^{p+r}(E, E_0; K, N) \simeq H^p(B; o(E) \otimes K, N)`
+({forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularCohomologyEquivTwistedCohomology`).
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientationCover.thomPairTransfer`: the relative transfer of the double cover
-  `(E', E'₀) → (E, E₀)`, with the transfer relations
-  `thomPairTransfer_comp_singularHomologyMap_pullbackThomPairMap` (`q_* ∘ t = 2`),
-  `singularHomologyMap_pullbackThomPairMap_comp_thomPairTransfer` (`t ∘ q_* = 1 + δ_*`) and
-  `thomPairTransfer_comp_singularHomologyMap_deckThomPairMap` (`δ_* ∘ t = t`); with `2` invertible
-  it is injective (`injective_thomPairTransfer`) with range the `δ_*`-fixed classes
-  (`range_thomPairTransfer`).
-* `TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivDeckInvariants`: the transfer
-  `Hₘ(E, E₀; K) ≃ {x ∈ Hₘ(E', E'₀; K) | δ_* x = x}`, for a ring `K` in which `2` is invertible.
-* `TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`: the twisted
-  Thom isomorphism `Hₚ₊ᵣ(E, E₀; K) ≃ Hₚ(B; o(E) ⊗ K)` for a commutative ring `K` in which `2` is
-  invertible.
-* `TauCeti.VectorBundleOrientationCover.thomPairSingularCohomologyEquivTwistedCohomology`: its
-  transpose `Hᵖ⁺ʳ(E, E₀; K, N) ≃ Hᵖ(B; o(E) ⊗ K, N)` for an injective `K`-module `N`, characterized
-  by `twistedKronecker_thomPairSingularCohomologyEquivTwistedCohomology`.
+* {forward}`TauCeti.VectorBundleOrientationCover.thomPairTransfer`: the relative transfer of the
+  double cover $`(E', E'_0) \to (E, E_0)`, with the transfer relations
+  {forward (full := TauCeti.VectorBundleOrientationCover.thomPairTransfer_comp_singularHomologyMap_pullbackThomPairMap)}`thomPairTransfer_comp_singularHomologyMap_pullbackThomPairMap`
+  ($`q_* \circ t = 2`),
+  {forward (full := TauCeti.VectorBundleOrientationCover.singularHomologyMap_pullbackThomPairMap_comp_thomPairTransfer)}`singularHomologyMap_pullbackThomPairMap_comp_thomPairTransfer`
+  ($`t \circ q_* = 1 + \delta_*`) and
+  {forward (full := TauCeti.VectorBundleOrientationCover.thomPairTransfer_comp_singularHomologyMap_deckThomPairMap)}`thomPairTransfer_comp_singularHomologyMap_deckThomPairMap`
+  ($`\delta_* \circ t = t`); with $`2` invertible it is injective
+  ({forward (full := TauCeti.VectorBundleOrientationCover.injective_thomPairTransfer)}`injective_thomPairTransfer`)
+  with range the $`\delta_*`-fixed classes
+  ({forward (full := TauCeti.VectorBundleOrientationCover.range_thomPairTransfer)}`range_thomPairTransfer`).
+* {forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivDeckInvariants`: the
+  transfer $`H_m(E, E_0; K) \simeq \{x \in H_m(E', E'_0; K) \mid \delta_* x = x\}`, for a ring $`K`
+  in which $`2` is invertible.
+* {forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`: the
+  twisted Thom isomorphism $`H_{p+r}(E, E_0; K) \simeq H_p(B; o(E) \otimes K)` for a commutative
+  ring $`K` in which $`2` is invertible.
+* {forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularCohomologyEquivTwistedCohomology`:
+  its transpose $`H^{p+r}(E, E_0; K, N) \simeq H^p(B; o(E) \otimes K, N)` for an injective
+  $`K`-module $`N`, characterized by
+  {forward (full := TauCeti.VectorBundleOrientationCover.twistedKronecker_thomPairSingularCohomologyEquivTwistedCohomology)}`twistedKronecker_thomPairSingularCohomologyEquivTwistedCohomology`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (the Thom isomorphism) and §12 (the orientation double cover and twisted
   coefficients).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.G (the transfer,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.G (the transfer,
   Proposition 3G.1), Section 3.H (local coefficients and the orientation double cover) and
   Section 4.D (the Thom isomorphism).
 -/
@@ -102,16 +113,16 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
 attribute [local instance] pullbackMulAction
 
 variable (F E ι) in
-/-- The map from the total space of the pull-back of `E` to its orientation cover to the total
-space of `E`, as a morphism of topological spaces. -/
+/-- The map from the total space of the pull-back of {lean}`E` to its orientation cover to the total
+space of {lean}`E`, as a morphism of topological spaces. -/
 abbrev liftHom :
     TopCat.of (TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) ⟶
       TopCat.of (TotalSpace F E) :=
   TopCat.ofHom ⟨Pullback.lift _, Pullback.continuous_lift F E _⟩
 
 variable (F E ι) in
-/-- The preimage of the nonzero vectors of `E` in the pull-back is the set of its nonzero vectors,
-so the pair it forms is the Thom pair of the pull-back. -/
+/-- The preimage of the nonzero vectors of {lean}`E` in the pull-back is the set of its nonzero
+vectors, so the pair it forms is the Thom pair of the pull-back. -/
 def preimageThomPairIso :
     TopPair.ofSubset (liftHom F E ι ⁻¹' zeroSectionCompl F E) ≅
       thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) :=
@@ -119,7 +130,7 @@ def preimageThomPairIso :
     rw [Homeomorph.refl_apply]
     exact Set.ext_iff.1 (preimage_pullbackLift_zeroSectionCompl (F := F) (E := E) _) v
 
-/-- The isomorphism `preimageThomPairIso` is the identity on total spaces. -/
+/-- The isomorphism {name}`preimageThomPairIso` is the identity on total spaces. -/
 -- Not `@[simp]`: simp rewrites the coercion of the continuous map on the left-hand side, so the
 -- statement is not in simp normal form.
 theorem preimageThomPairIso_hom_fst_apply
@@ -130,13 +141,13 @@ theorem preimageThomPairIso_hom_fst_apply
     TopPair.ofSubsetMap_fst_apply, TopCat.hom_id, ContinuousMap.coe_id]
   exact id_eq v
 
-/-- The underlying map of the inverse of `preimageThomPairIso` is the identity. -/
+/-- The underlying map of the inverse of {name}`preimageThomPairIso` is the identity. -/
 private theorem preimageThomPairIso_inv_fst :
     TopPair.Hom.fst (preimageThomPairIso F E ι).inv = 𝟙 _ :=
   (congrArg TopPair.Hom.fst (TopPair.ofSubsetIso_inv _ _)).trans (TopPair.ofSubsetMap_fst _ _)
 
-/-- The map of pairs induced by the covering is `TauCeti.pullbackThomPairMap`, read through
-`preimageThomPairIso`. -/
+/-- The map of pairs induced by the covering is {name}`TauCeti.pullbackThomPairMap`, read through
+{name}`preimageThomPairIso`. -/
 private theorem pullbackThomPairMap_eq_preimageThomPairIso_inv_comp :
     pullbackThomPairMap F E (projection : C(VectorBundleOrientationCover F E ι, B)) =
       (preimageThomPairIso F E ι).inv ≫
@@ -154,14 +165,14 @@ variable [Fintype ι] [FiniteDimensional ℝ F] (hι : Fintype.card ι = finrank
 
 variable (F E) in
 include hι in
-/-- The pull-back of `E` to its orientation cover is the quotient of its total space by the action
-of `ℤˣ` (`isQuotientCoveringMap_lift`), read on `liftHom`. -/
+/-- The pull-back of {lean}`E` to its orientation cover is the quotient of its total space by the
+action of $`\mathbb{Z}^x` ({name}`isQuotientCoveringMap_lift`), read on {name}`liftHom`. -/
 theorem isQuotientCoveringMap_liftHom :
     IsQuotientCoveringMap (liftHom F E ι) ℤˣ :=
   isQuotientCoveringMap_lift hι
 
-/-- The unit `-1` acts on the pair `(E', p⁻¹ E₀)` by the lift of the deck involution to the Thom
-pair `(E', E'₀)`. -/
+/-- The unit $`-1` acts on the pair $`(E', p^{-1} E_0)` by the lift of the deck involution to the
+Thom pair $`(E', E'_0)`. -/
 private theorem ofSubsetMap_neg_one_comp_preimageThomPairIso_hom :
     TopPair.ofSubsetMap (TopCat.ofHom ⟨((-1 : ℤˣ) • · :
         TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) → _),
@@ -181,10 +192,10 @@ section CommRing
 variable {K : Type w} [CommRing K]
 
 variable (E K) in
-/-- **The transfer of the orientation double cover on Thom pairs.** The relative transfer
-`Hₘ(E, E₀; K) ⟶ Hₘ(E', E'₀; K)` of the double cover of the Thom pair of `E` by the Thom pair of its
-pull-back `E'` to the orientation cover: it sends a relative singular simplex to the sum of its two
-lifts. -/
+/-- *The transfer of the orientation double cover on Thom pairs.* The relative transfer
+$`H_m(E, E_0; K) \longrightarrow H_m(E', E'_0; K)` of the double cover of the Thom pair of {lean}`E`
+by the Thom pair of its pull-back $`E'` to the orientation cover: it sends a relative singular
+simplex to the sum of its two lifts. -/
 def thomPairTransfer (m : ℕ) :
     (thomPair F E).singularHomology (ModuleCat.of K K) m ⟶
       (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).singularHomology
@@ -195,8 +206,8 @@ def thomPairTransfer (m : ℕ) :
       (ModuleCat.of K K)) m ≫
     TopPair.singularHomologyMap (preimageThomPairIso F E ι).hom (ModuleCat.of K K) m
 
-/-- **The transfer formula on Thom pairs.** The transfer of the orientation double cover followed by
-the map of Thom pairs `(E', E'₀) ⟶ (E, E₀)` is multiplication by `2`. -/
+/-- *The transfer formula on Thom pairs.* The transfer of the orientation double cover followed by
+the map of Thom pairs $`(E', E'_0) \longrightarrow (E, E_0)` is multiplication by $`2`. -/
 theorem thomPairTransfer_comp_singularHomologyMap_pullbackThomPairMap (m : ℕ) :
     thomPairTransfer E hι K m ≫ TopPair.singularHomologyMap
       (pullbackThomPairMap F E (projection : C(VectorBundleOrientationCover F E ι, B)))
@@ -223,9 +234,9 @@ theorem thomPairTransfer_comp_singularHomologyMap_pullbackThomPairMap (m : ℕ) 
         hG.finite_fiber (zeroSectionCompl F E) (ModuleCat.of K K) m fun b ↦
           (hG.natCard_fiber b).trans (Nat.card_eq_fintype_card.trans Fintype.card_units_int)
 
-/-- **The transfer of a projected class is its symmetrization.** The map of Thom pairs
-`(E', E'₀) ⟶ (E, E₀)` followed by the transfer of the orientation double cover is `1 + δ_*`, for
-the lift `δ` of the deck involution. -/
+/-- *The transfer of a projected class is its symmetrization.* The map of Thom pairs
+$`(E', E'_0) \longrightarrow (E, E_0)` followed by the transfer of the orientation double cover is
+$`1 + \delta_*`, for the lift $`\delta` of the deck involution. -/
 theorem singularHomologyMap_pullbackThomPairMap_comp_thomPairTransfer (m : ℕ) :
     TopPair.singularHomologyMap
       (pullbackThomPairMap F E (projection : C(VectorBundleOrientationCover F E ι, B)))
@@ -268,8 +279,8 @@ theorem singularHomologyMap_pullbackThomPairMap_comp_thomPairTransfer (m : ℕ) 
   simp only [thomPairTransfer, Category.assoc]
   rfl
 
-/-- **The transfer is invariant under the deck involution.** The transfer of the orientation
-double cover followed by the lift `δ` of the deck involution is the transfer. -/
+/-- *The transfer is invariant under the deck involution.* The transfer of the orientation
+double cover followed by the lift $`\delta` of the deck involution is the transfer. -/
 theorem thomPairTransfer_comp_singularHomologyMap_deckThomPairMap (m : ℕ) :
     thomPairTransfer E hι K m ≫ TopPair.singularHomologyMap (deckThomPairMap F E ι)
       (ModuleCat.of K K) m = thomPairTransfer E hι K m := by
@@ -283,8 +294,8 @@ theorem thomPairTransfer_comp_singularHomologyMap_deckThomPairMap (m : ℕ) :
 
 variable [Invertible (2 : K)]
 
-/-- **The transfer is injective when `2` is invertible**, since projecting a transferred class
-back multiplies it by `2`. -/
+/-- *The transfer is injective when $`2` is invertible*, since projecting a transferred class
+back multiplies it by $`2`. -/
 theorem injective_thomPairTransfer (m : ℕ) :
     Function.Injective (thomPairTransfer E hι K m).hom := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -298,9 +309,10 @@ theorem injective_thomPairTransfer (m : ℕ) :
   have h₂ : (2 : ℕ) • x = 0 := h.symm.trans ((congrArg _ hx).trans (map_zero _))
   rw [← one_smul K x, ← invOf_mul_self (2 : K), mul_smul, ofNat_smul_eq_nsmul K 2, h₂, smul_zero]
 
-/-- **The transferred classes are the deck-invariant classes when `2` is invertible.** A class
-`c ∈ Hₘ(E', E'₀; K)` is the transfer of a class of `Hₘ(E, E₀; K)` exactly when `δ_* c = c` for the
-lift `δ` of the deck involution: such a class is the transfer of half its projection. -/
+/-- *The transferred classes are the deck-invariant classes when $`2` is invertible.* A class
+$`c \in H_m(E', E'_0; K)` is the transfer of a class of $`H_m(E, E_0; K)` exactly when
+$`\delta_* c = c` for the lift $`\delta` of the deck involution: such a class is the transfer of
+half its projection. -/
 theorem range_thomPairTransfer (m : ℕ) :
     LinearMap.range (thomPairTransfer E hι K m).hom =
       LinearMap.ker ((TopPair.singularHomologyMap (deckThomPairMap F E ι) (ModuleCat.of K K)
@@ -323,11 +335,12 @@ theorem range_thomPairTransfer (m : ℕ) :
     rw [map_smul, h, hy, ← two_smul K y, smul_smul, invOf_mul_self, one_smul]
 
 variable (K) in
-/-- **The transfer lands on the classes fixed by the lifted deck involution.** Let `δ` be the lift
-of the deck involution to the Thom pair `(E', E'₀)` and `K` a ring in which `2` is invertible. The
-isomorphism of the pair `(E', p⁻¹ E₀)` with `(E', E'₀)` (`preimageThomPairIso`) carries the range of
-the relative transfer `Hₘ(E, E₀; K) ⟶ Hₘ(E', p⁻¹ E₀; K)` onto the classes of `Hₘ(E', E'₀; K)` fixed
-by `δ_*`. -/
+/-- *The transfer lands on the classes fixed by the lifted deck involution.* Let $`\delta` be the
+lift of the deck involution to the Thom pair $`(E', E'_0)` and {lean}`K` a ring in which $`2` is
+invertible. The isomorphism of the pair $`(E', p^{-1} E_0)` with $`(E', E'_0)`
+({name}`preimageThomPairIso`) carries the range of the relative transfer
+$`H_m(E, E_0; K) \longrightarrow H_m(E', p^{-1} E_0; K)` onto the classes of $`H_m(E', E'_0; K)`
+fixed by $`\delta_*`. -/
 theorem map_range_pairTransfer_eq_ker_sub_id (m : ℕ) :
     (LinearMap.range (((HomologicalComplex.homologyFunctor _ _ m).mapCone
         ((isQuotientCoveringMap_liftHom F E hι).pairTransferCone (zeroSectionCompl F E)
@@ -361,10 +374,10 @@ theorem map_range_pairTransfer_eq_ker_sub_id (m : ℕ) :
       exact (congrArg _ (e.apply_symm_apply y)).trans (hy.trans (e.apply_symm_apply y).symm)
 
 variable (F E ι K) in
-/-- **The relative transfer of the orientation cover.** Let `E'` be the pull-back of `E` to its
-orientation double cover, `δ` the lift to its Thom pair of the deck involution, and `K` a ring in
-which `2` is invertible. The transfer of the double cover `(E', E'₀) → (E, E₀)` identifies
-`Hₘ(E, E₀; K)` with the classes of `Hₘ(E', E'₀; K)` fixed by `δ_*`. -/
+/-- *The relative transfer of the orientation cover.* Let $`E'` be the pull-back of {lean}`E` to its
+orientation double cover, $`\delta` the lift to its Thom pair of the deck involution, and {lean}`K`
+a ring in which $`2` is invertible. The transfer of the double cover $`(E', E'_0) \to (E, E_0)`
+identifies $`H_m(E, E_0; K)` with the classes of $`H_m(E', E'_0; K)` fixed by $`\delta_*`. -/
 def thomPairSingularHomologyEquivDeckInvariants (m : ℕ) :
     ((thomPair F E).singularHomology (ModuleCat.of K K) m : ModuleCat.{w} K) ≃ₗ[K]
       LinearMap.ker ((TopPair.singularHomologyMap (deckThomPairMap F E ι) (ModuleCat.of K K)
@@ -378,11 +391,11 @@ def thomPairSingularHomologyEquivDeckInvariants (m : ℕ) :
       (TopPair.singularHomologyMapIso (ModuleCat.of K K) (preimageThomPairIso F E ι)
         m).toLinearEquiv _ _ (map_range_pairTransfer_eq_ker_sub_id hι K m))
 
-/-- **The relative transfer of the orientation cover, as a value.** The class
-`thomPairSingularHomologyEquivDeckInvariants F E ι hι K m x` is the transfer `thomPairTransfer` of
-`x`: the leg of the transfer cone (`IsQuotientCoveringMap.pairTransferCone`) to
-`Hₘ(E', p⁻¹ E₀; K)`, carried to `Hₘ(E', E'₀; K)` by the isomorphism of pairs
-`preimageThomPairIso`. -/
+/-- *The relative transfer of the orientation cover, as a value.* The class
+{lean}`thomPairSingularHomologyEquivDeckInvariants F E ι hι K m x` is the transfer
+{name}`thomPairTransfer` of {lean}`x`: the leg of the transfer cone
+({name}`IsQuotientCoveringMap.pairTransferCone`) to $`H_m(E', p^{-1} E_0; K)`, carried to
+$`H_m(E', E'_0; K)` by the isomorphism of pairs {name}`preimageThomPairIso`. -/
 theorem coe_thomPairSingularHomologyEquivDeckInvariants_apply {m : ℕ}
     (x : ((thomPair F E).singularHomology (ModuleCat.of K K) m : ModuleCat.{w} K)) :
     (thomPairSingularHomologyEquivDeckInvariants F E ι hι K m x :
@@ -401,18 +414,19 @@ variable (ω : Orientation ℝ F ι)
     (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F)} (hg : Submodule.span K {g} = ⊤)
   {p m : ℕ} (h : finrank ℝ F + p = m)
 
-/-- **The Thom isomorphism with coefficients in the orientation local system.** Let `E → B` be a
-real vector bundle of rank `r`, `o(E)` its orientation local system, and `K` a commutative ring in
-which `2` is invertible, for instance `ℚ`. Then `Hₘ(E, E₀; K) ≃ Hₚ(B; o(E) ⊗ K)` for `m = r + p`,
-with no orientation of `E` and over any base.
+/-- *The Thom isomorphism with coefficients in the orientation local system.* Let $`E \to B` be a
+real vector bundle of rank $`r`, $`o(E)` its orientation local system, and {lean}`K` a commutative
+ring in which $`2` is invertible, for instance $`\mathbb{Q}`. Then
+$`H_m(E, E_0; K) \simeq H_p(B; o(E) \otimes K)` for $`m = r + p`, with no orientation of {lean}`E`
+and over any base.
 
-The isomorphism passes through the orientation double cover `B'` of `E` and the pull-back `E'` of
-`E` to it: it is the relative transfer onto the deck-invariant classes of `Hₘ(E', E'₀; K)`
-(`thomPairSingularHomologyEquivDeckInvariants`), followed by the Thom isomorphism of the
-tautologically oriented bundle `E'`, normalized by an orientation `ω` of the model fibre and a
-generator `g` of `Hʳ(F, F ∖ {0}; K)`, onto the deck-anti-invariant classes of `Hₚ(B'; K)`
-(`homologyThomMapDeckEquiv`), which are the classes of `Hₚ(B; o(E) ⊗ K)`
-(`IsCoveringMap.signHomologyLinearEquiv`). -/
+The isomorphism passes through the orientation double cover $`B'` of {lean}`E` and the pull-back
+$`E'` of {lean}`E` to it: it is the relative transfer onto the deck-invariant classes of
+$`H_m(E', E'_0; K)` ({name}`thomPairSingularHomologyEquivDeckInvariants`), followed by the Thom
+isomorphism of the tautologically oriented bundle $`E'`, normalized by an orientation {lean}`ω` of
+the model fibre and a generator {lean}`g` of $`H^r(F, F \setminus \{0\}; K)`, onto the
+deck-anti-invariant classes of $`H_p(B'; K)` ({name}`homologyThomMapDeckEquiv`), which are the
+classes of $`H_p(B; o(E) \otimes K)` ({name}`IsCoveringMap.signHomologyLinearEquiv`). -/
 def thomPairSingularHomologyEquivTwistedHomology :
     ((thomPair F E).singularHomology (ModuleCat.of K K) m : ModuleCat.{w} K) ≃ₗ[K]
       LocalCoefficientSystem.twistedHomology (signLocalSystem F E K hι) p :=
@@ -423,11 +437,12 @@ def thomPairSingularHomologyEquivTwistedHomology :
         (σ := (deck (F := F) (E := E) (ι := ι)).toContinuousMap)
         proj_comp_deck (fun q ↦ deck_deck q) (isQuotientCoveringMap_proj hι).finite_fiber p).symm)
 
-/-- **The twisted Thom isomorphism read on the orientation cover.** Reading a class of
-`Hₚ(B; o(E) ⊗ K)` on the orientation cover `B'` (`IsCoveringMap.signHomologyToCover`), the image
-of `x ∈ Hₘ(E, E₀; K)` under `thomPairSingularHomologyEquivTwistedHomology` is the homology Thom
-map of the tautological Thom class of the pull-back `E'`, applied to the transfer of `x`
-(`thomPairTransfer`). -/
+/-- *The twisted Thom isomorphism read on the orientation cover.* Reading a class of
+$`H_p(B; o(E) \otimes K)` on the orientation cover $`B'`
+({name}`IsCoveringMap.signHomologyToCover`), the image of $`x \in H_m(E, E_0; K)` under
+{name}`thomPairSingularHomologyEquivTwistedHomology` is the homology Thom map of the tautological
+Thom class of the pull-back $`E'`, applied to the transfer of {lean}`x` ({name}`thomPairTransfer`).
+-/
 theorem signHomologyToCover_thomPairSingularHomologyEquivTwistedHomology
     (x : ((thomPair F E).singularHomology (ModuleCat.of K K) m : ModuleCat.{w} K)) :
     (IsCoveringMap.signHomologyToCover (E := TopCat.of (VectorBundleOrientationCover F E ι))
@@ -453,12 +468,12 @@ theorem signHomologyToCover_thomPairSingularHomologyEquivTwistedHomology
 
 variable (F E K) in
 include h in
-/-- **The Thom isomorphism with coefficients in the orientation local system, unnormalized.** Let
-`E → B` be a real vector bundle of rank `r`, `o(E)` its orientation local system, and `K` a
-commutative ring in which `2` is invertible. Then `Hₘ(E, E₀; K) ≃ Hₚ(B; o(E) ⊗ K)` for
-`m = r + p`, with no orientation of `E` and over any base. This forgets the normalization of
-`thomPairSingularHomologyEquivTwistedHomology` by an orientation of the model fibre and a generator
-of `Hʳ(F, F ∖ {0}; K)`, both of which always exist. -/
+/-- *The Thom isomorphism with coefficients in the orientation local system, unnormalized.* Let
+$`E \to B` be a real vector bundle of rank $`r`, $`o(E)` its orientation local system, and {lean}`K`
+a commutative ring in which $`2` is invertible. Then $`H_m(E, E_0; K) \simeq H_p(B; o(E) \otimes K)`
+for $`m = r + p`, with no orientation of {lean}`E` and over any base. This forgets the normalization
+of {name}`thomPairSingularHomologyEquivTwistedHomology` by an orientation of the model fibre and a
+generator of $`H^r(F, F \setminus \{0\}; K)`, both of which always exist. -/
 theorem nonempty_singularHomology_thomPair_linearEquiv_twistedHomology :
     Nonempty (((thomPair F E).singularHomology (ModuleCat.of K K) m : ModuleCat.{w} K) ≃ₗ[K]
       LocalCoefficientSystem.twistedHomology (signLocalSystem F E K hι) p) := by
@@ -470,10 +485,10 @@ theorem nonempty_singularHomology_thomPair_linearEquiv_twistedHomology :
 
 variable (F E K) in
 include h in
-/-- **The dimension of the homology of the Thom pair is a twisted Betti number of the base.** For a
-real vector bundle `E → B` of rank `r`, orientable or not, and a commutative ring `K` in which `2`
-is invertible, `dim Hₘ(E, E₀; K) = dim Hₚ(B; o(E) ⊗ K)` whenever `r + p = m`, where `o(E)` is the
-orientation local system of `E`. -/
+/-- *The dimension of the homology of the Thom pair is a twisted Betti number of the base.* For a
+real vector bundle $`E \to B` of rank $`r`, orientable or not, and a commutative ring {lean}`K` in
+which $`2` is invertible, $`\dim H_m(E, E_0; K) = \dim H_p(B; o(E) \otimes K)` whenever
+$`r + p = m`, where $`o(E)` is the orientation local system of {lean}`E`. -/
 theorem finrank_singularHomology_thomPair_eq_finrank_twistedHomology :
     finrank K ((thomPair F E).singularHomology (ModuleCat.of K K) m : ModuleCat.{w} K) =
       finrank K (LocalCoefficientSystem.twistedHomology (signLocalSystem F E K hι) p) :=
@@ -483,18 +498,19 @@ theorem finrank_singularHomology_thomPair_eq_finrank_twistedHomology :
 
 variable (N : ModuleCat.{w} K) [Injective N]
 
-/-- **The Thom isomorphism in cohomology with coefficients in the orientation local system.** Let
-`E → B` be a real vector bundle of rank `r`, `o(E)` its orientation local system, `K` a commutative
-ring in which `2` is invertible and `N` an injective `K`-module, for instance any vector space over
-a field of characteristic other than `2` (`Module.injective_of_isSemisimpleRing`). Then
-`Hᵐ(E, E₀; K, N) ≃ Hᵖ(B; o(E) ⊗ K, N)` for `m = r + p`, with no orientation of `E` and over any
-base.
+/-- *The Thom isomorphism in cohomology with coefficients in the orientation local system.* Let
+$`E \to B` be a real vector bundle of rank $`r`, $`o(E)` its orientation local system, {lean}`K` a
+commutative ring in which $`2` is invertible and {lean}`N` an injective {lean}`K`-module, for
+instance any vector space over a field of characteristic other than $`2`
+({name (scope := "Mathlib.RingTheory.SimpleModule.InjectiveProjective")}`Module.injective_of_isSemisimpleRing`).
+Then $`H^m(E, E_0; K, N) \simeq H^p(B; o(E) \otimes K, N)` for $`m = r + p`, with no orientation of
+{lean}`E` and over any base.
 
 It is the transpose of the twisted Thom isomorphism in homology
-(`thomPairSingularHomologyEquivTwistedHomology`): with injective values both cohomologies are the
-duals `Hom(-, N)` of the corresponding homologies, by the universal coefficient theorem
-(`TopPair.singularKronecker_bijective` and
-`TauCeti.LocalCoefficientSystem.twistedKronecker_bijective`). -/
+({name}`thomPairSingularHomologyEquivTwistedHomology`): with injective values both cohomologies are
+the duals $`\operatorname{Hom}(-, N)` of the corresponding homologies, by the universal coefficient
+theorem ({name}`TopPair.singularKronecker_bijective` and
+{name}`TauCeti.LocalCoefficientSystem.twistedKronecker_bijective`). -/
 def thomPairSingularCohomologyEquivTwistedCohomology :
     (thomPair F E).singularCohomology (ModuleCat.of K K) K N m ≃ₗ[K]
       (signLocalSystem F E K hι).twistedCohomology K N p :=
@@ -502,11 +518,12 @@ def thomPairSingularCohomologyEquivTwistedCohomology :
     ((Linear.homCongr K (thomPairSingularHomologyEquivTwistedHomology hι ω hg h).toModuleIso
       (Iso.refl N)).trans ((signLocalSystem F E K hι).twistedKroneckerEquiv K p).symm)
 
-/-- **The twisted Thom isomorphism in cohomology is dual to the one in homology**: evaluating the
-image of `α ∈ Hᵐ(E, E₀; K, N)` in `Hᵖ(B; o(E) ⊗ K, N)` on a twisted class is evaluating `α` on the
-class of `Hₘ(E, E₀; K)` that `thomPairSingularHomologyEquivTwistedHomology` sends to it. This
-characterizes `thomPairSingularCohomologyEquivTwistedCohomology`, since the twisted Kronecker map
-is injective for injective values. -/
+/-- *The twisted Thom isomorphism in cohomology is dual to the one in homology*: evaluating the
+image of $`\alpha \in H^m(E, E_0; K, N)` in $`H^p(B; o(E) \otimes K, N)` on a twisted class is
+evaluating {lean}`α` on the class of $`H_m(E, E_0; K)` that
+{name}`thomPairSingularHomologyEquivTwistedHomology` sends to it. This characterizes
+{name}`thomPairSingularCohomologyEquivTwistedCohomology`, since the twisted Kronecker map is
+injective for injective values. -/
 @[simp]
 theorem twistedKronecker_thomPairSingularCohomologyEquivTwistedCohomology
     (α : (thomPair F E).singularCohomology (ModuleCat.of K K) K N m) :

@@ -10,119 +10,141 @@ public import TauCeti.Topology.VectorBundle.Associated.Circle
 public import TauCeti.Topology.VectorBundle.SpinStructure.ChargeConjugation
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Basic
 import TauCeti.Topology.VectorBundle.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Charge conjugation and twisting of `Spinᶜ` structures
+# Charge conjugation and twisting of $`\operatorname{Spin}^c` structures
 
-Let `s` be a `Spinᶜ` structure with principal `Spinᶜ(n)`-bundle `P` and determinant line `L`.
-Its charge conjugate `s.chargeConj` (`TauCeti.SpinCStructure.chargeConj`) is the extension of `s`
-along the automorphism `χ : [g, z] ↦ [g, z⁻¹]` of `Spinᶜ(n)`, and its twist by a principal
-`U(1)`-bundle `Q` (`TauCeti.SpinCStructure.twist`) is `s ⊗ E` for the Hermitian line `E` of `Q`,
-with principal bundle `(P ×_X Q) ×_μ Spinᶜ(n)`, where `μ ([s, z], w) = [s, z w]` is
-multiplication by the central circle. At the level of structure groups, charge conjugation is
-multiplication by the inverse determinant, `χ(g) = g [1, (det g)⁻¹]`
-(`CliffordAlgebra.spinCGroup.chargeConj_eq_mul_ofCircle_inv_det`). This file proves the
-corresponding equivalences of `Spinᶜ` structures:
+Let $`s` be a $`\operatorname{Spin}^c` structure with principal $`\operatorname{Spin}^c(n)`-bundle
+$`P` and determinant line $`L`. Its charge conjugate {name}`TauCeti.SpinCStructure.chargeConj` of
+$`s` ({name}`TauCeti.SpinCStructure.chargeConj`) is the extension of $`s` along the automorphism
+$`\chi : [g, z] \mapsto [g, z^{-1}]` of $`\operatorname{Spin}^c(n)`, and its twist by a principal
+$`U(1)`-bundle $`Q` ({name}`TauCeti.SpinCStructure.twist`) is $`s \otimes E` for the Hermitian line
+$`E` of $`Q`, with principal bundle $`(P \times_X Q) \times_{\mu} \operatorname{Spin}^c(n)`, where
+$`\mu ([s, z], w) = [s, z w]` is multiplication by the central circle. At the level of structure
+groups, charge conjugation is multiplication by the inverse determinant,
+$`\chi(g) = g [1, (\det g)^{-1}]`
+({name}`CliffordAlgebra.spinCGroup.chargeConj_eq_mul_ofCircle_inv_det`). This file proves the
+corresponding equivalences of $`\operatorname{Spin}^c` structures:
 
-* **`conj s ≃ s ⊗ L⁻¹`.** The extension `P ×_{det⁻¹} U(1)` of `P` along the inverse determinant
-  character (`TauCeti.SpinCStructure.inverseDeterminantBundle`) is the principal `U(1)`-bundle
-  with transition functions `(det g_αβ)⁻¹`, those of `L⁻¹`, and `s.chargeConj` is equivalent to
-  the twist of `s` by it
-  (`TauCeti.SpinCStructure.chargeConjEquivTwist`), by `[p, 1] ↦ [(p, [p, 1]), 1]`.
-* **`conj (s ⊗ E) ≃ s ⊗ (L⁻¹ ⊗ E⁻¹)`.** For a principal `U(1)`-bundle `Q`, the extension
-  `(P ×_X Q) ×_ψ U(1)` of the fibre product of `P` and `Q` along
-  `ψ (g, w) = (det g * w)⁻¹` (`TauCeti.SpinCStructure.inverseDeterminantTwistBundle`) is the
-  principal `U(1)`-bundle with transition functions `(det g_αβ)⁻¹ w_αβ⁻¹`, those of
-  `L⁻¹ ⊗ E⁻¹`.
-  The charge conjugate of `s.twist Q` is equivalent to the twist of `s` by it
-  (`TauCeti.SpinCStructure.twistChargeConjEquivTwist`), by
-  `[[(p, q), 1], 1] ↦ [(p, [(p, q), 1]), 1]`. The group-level input is
-  `χ (g [1, w]) = g [1, (det g)⁻¹ w⁻¹]` (`CliffordAlgebra.spinCGroup.chargeConj_mul_ofCircle`).
-* **`conj (s ⊗ E) ≃ conj s ⊗ E⁻¹`.** An inverse of a principal `U(1)`-bundle `L` is presented by
-  a principal `U(1)`-bundle `L'` with a continuous fibrewise map `ψ : L → L'` inverting the
-  action, `ψ (l • w) = ψ l • w⁻¹`: for instance the unit circle bundle of the dual of the
-  Hermitian line of `L`, or the extension of structure group of `L` along the inversion of
-  `U(1)`, with `ψ = [·, 1]`. Then `(s.twist L).chargeConj ≃ s.chargeConj.twist L'`
-  (`TauCeti.SpinCStructure.chargeConjTwistEquiv`), by
-  `[[(p, l), a], h] ↦ [([p, 1], ψ l), χ(a) h]`
-  (`TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_mk`). The identity behind it is
-  `χ (μ (a, w)) = μ (χ a, w⁻¹)`, since `χ [1, w] = [1, w⁻¹]`
-  (`CliffordAlgebra.spinCGroup.chargeConj_mulCircle`): the map `(p, l) ↦ [([p, 1], ψ l), 1]` from
-  `P ×_X L` is equivariant along `χ ∘ μ`, and extending along `μ` and then along `χ` is extending
-  along `χ ∘ μ` (`TauCeti.OrthonormalFrameLift.extendCompEquiv`). For `L'` the inverse bundle
-  `E⁻¹ = E ×_{z ↦ z⁻¹} U(1)` (`TauCeti.PrincipalBundle.Inverse`) this is
-  `TauCeti.SpinCStructure.chargeConjTwistEquivInverse`.
-* **`conj (s ⊗ E) ≃ s ⊗ ((P ×_{det⁻¹} U(1)) ⊗ E⁻¹)`.** With the tensor product
-  `A ⊗ B = (A ×_X B) ×_{(a, b) ↦ a b} U(1)` of principal `U(1)`-bundles
-  (`TauCeti.PrincipalBundle.Tensor`), the charge conjugate of `s.twist E` is equivalent to the
-  twist of `s` by the tensor product of the inverse determinant bundle with `E⁻¹`
-  (`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`), by
-  `[[(p, e), a], h] ↦ [(p, [([p, 1], [e, 1]), 1]), χ a h]`. This is the second equivalence with
-  `L⁻¹ ⊗ E⁻¹` presented as a tensor product of the two circle bundles.
+* *$`\operatorname{conj}(s) \simeq s \otimes L^{-1}`.* The extension $`P \times_{\det^{-1}} U(1)` of
+  $`P` along the inverse determinant character
+  ({forward}`TauCeti.SpinCStructure.inverseDeterminantBundle`) is the principal $`U(1)`-bundle with
+  transition functions $`(\det g_{\alpha}\beta)^{-1}`, those of $`L^{-1}`, and
+  {name}`TauCeti.SpinCStructure.chargeConj` of $`s` is equivalent to the twist of $`s` by it
+  ({forward}`TauCeti.SpinCStructure.chargeConjEquivTwist`), by $`[p, 1] \mapsto [(p, [p, 1]), 1]`.
+* *$`\operatorname{conj}(s \otimes E) \simeq s \otimes (L^{-1} \otimes E^{-1})`.* For a principal
+  $`U(1)`-bundle $`Q`, the extension $`(P \times_X Q) \times_{\psi} U(1)` of the fibre product of
+  $`P` and $`Q` along $`\psi(g, w) = (\det g \cdot w)^{-1}`
+  ({forward}`TauCeti.SpinCStructure.inverseDeterminantTwistBundle`) is the principal $`U(1)`-bundle
+  with transition functions $`(\det g_{\alpha}\beta)^{-1} w_{\alpha}\beta^{-1}`, those of
+  $`L^{-1} \otimes E^{-1}`. The charge conjugate of $`s \otimes Q` is equivalent to the twist of
+  $`s` by it ({forward}`TauCeti.SpinCStructure.twistChargeConjEquivTwist`), by
+  $`[[(p, q), 1], 1] \mapsto [(p, [(p, q), 1]), 1]`. The group-level input is
+  $`\chi (g [1, w]) = g [1, (\det g)^{-1} w^{-1}]`
+  ({name}`CliffordAlgebra.spinCGroup.chargeConj_mul_ofCircle`).
+* *$`\operatorname{conj}(s \otimes E) \simeq \operatorname{conj}(s) \otimes E^{-1}`.* An inverse of
+  a principal $`U(1)`-bundle $`L` is presented by a principal $`U(1)`-bundle $`L'` with a continuous
+  fibrewise map $`\psi : L \to L'` inverting the action, $`\psi (l \cdot w) = \psi l \cdot w^{-1}`:
+  for instance the unit circle bundle of the dual of the Hermitian line of $`L`, or the extension of
+  structure group of $`L` along the inversion of $`U(1)`, with $`\psi = [\cdot, 1]`. Then
+  $`\operatorname{conj}(s \otimes L) \simeq \operatorname{conj}(s) \otimes L'`
+  ({forward}`TauCeti.SpinCStructure.chargeConjTwistEquiv`), by
+  $`[[(p, l), a], h] \mapsto [([p, 1], \psi l), \chi(a) h]`
+  ({forward}`TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_mk`). The identity behind it is
+  $`\chi(\mu(a, w)) = \mu(\chi(a), w^{-1})`, since $`\chi [1, w] = [1, w^{-1}]`
+  ({name}`CliffordAlgebra.spinCGroup.chargeConj_mulCircle`): the map
+  $`(p, l) \mapsto [([p, 1], \psi l), 1]` from $`P \times_X L` is equivariant along
+  $`\chi \circ \mu`, and extending along $`\mu` and then along $`\chi` is extending along
+  $`\chi \circ \mu` ({name}`TauCeti.OrthonormalFrameLift.extendCompEquiv`). For $`L'` the inverse
+  bundle $`E^{-1} = E \times_{z \mapsto z^{-1}} U(1)` ({name}`TauCeti.PrincipalBundle.Inverse`) this
+  is {forward}`TauCeti.SpinCStructure.chargeConjTwistEquivInverse`.
+* *$`\operatorname{conj}(s\otimes E) \simeq s \otimes ((P \times_{\det^{-1}} U(1))\otimes E^{-1})`.*
+  With the tensor product $`A \otimes B = (A \times_X B) \times_{(a, b) \mapsto a b} U(1)` of
+  principal $`U(1)`-bundles ({name}`TauCeti.PrincipalBundle.Tensor`), the charge conjugate of
+  $`s \otimes E` is equivalent to the twist of $`s` by the tensor product of the inverse determinant
+  bundle with $`E^{-1}` ({forward}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`), by
+  $`[[(p, e), a], h] \mapsto [(p, [([p, 1], [e, 1]), 1]), \chi a h]`. This is the second equivalence
+  with $`L^{-1} \otimes E^{-1}` presented as a tensor product of the two circle bundles.
 
-All these equivalences preserve frames, as equivalences of `Spinᶜ` structures do.
+All these equivalences preserve frames, as equivalences of $`\operatorname{Spin}^c` structures do.
 
-**The twisting lines.** The twisting bundles of the first and fourth equivalences are identified
-with the expected Hermitian lines. The Hermitian line of `P ×_{det⁻¹} U(1)` is the conjugate of the
-determinant line `L`, by `[p, w] ↦ [[p, 1], conj w]`
-(`TauCeti.SpinCStructure.inverseDeterminantLineEquiv`), and the Hermitian line of
-`(P ×_{det⁻¹} U(1)) ⊗ E⁻¹` is the conjugate of `L ⊗ E`, by
-`[[([p, 1], [e, 1]), 1], w] ↦ [p, conj w] ⊗ [e, 1]`
-(`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`), both continuously on total spaces in both
-directions. The inputs are the lines of inverses and tensor products of circle bundles
-(`TauCeti.PrincipalBundle.inverseLineEquiv`, `TauCeti.PrincipalBundle.tensorLineEquiv`).
+*The twisting lines.* The twisting bundles of the first and fourth equivalences are identified with
+the expected Hermitian lines. The Hermitian line of $`P \times_{\det^{-1}} U(1)` is the conjugate of
+the determinant line $`L`, by $`[p, w] \mapsto [[p, 1], \operatorname{conj}(w)]`
+({forward}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv`), and the Hermitian line of
+$`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}` is the conjugate of $`L \otimes E`, by
+$`[[([p, 1], [e, 1]), 1], w] \mapsto [p, \operatorname{conj}(w)] \otimes [e, 1]`
+({forward}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`), both continuously on total spaces in
+both directions. The inputs are the lines of inverses and tensor products of circle bundles
+({name}`TauCeti.PrincipalBundle.inverseLineEquiv`, {name}`TauCeti.PrincipalBundle.tensorLineEquiv`).
 
-For the canonical `Spinᶜ` structure `s_ω` of an almost Hermitian four-manifold, whose determinant
-line is the anticanonical line `K⁻¹`
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`), the fourth gives
-Taubes's isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`, which compares the Seiberg–Witten
-equations of the labels `E` and `K ⊗ E⁻¹` (Taubes, *GR = SW*), once `P ×_{det⁻¹} U(1)` is
-identified with the circle bundle of `K`; that is
-`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`. The third is the step
-`conj(s_ω ⊗ E) ≃ conj(s_ω) ⊗ E⁻¹` of the same identification.
+For the canonical $`\operatorname{Spin}^c` structure $`s_{\omega}` of an almost Hermitian
+four-manifold, whose determinant line is the anticanonical line $`K^{-1}`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical")}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`),
+the fourth gives Taubes's isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`, which
+compares the Seiberg–Witten equations of the labels $`E` and $`K \otimes E^{-1}` (Taubes, _GR =
+SW_), once $`P \times_{\det^{-1}} U(1)` is identified with the circle bundle of $`K`; that is
+{name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`.
+The third is the step
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq \operatorname{conj}(s_{\omega}) \otimes E^{-1}`
+of the same identification.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.inverseDeterminantBundle`: the principal `U(1)`-bundle
-  `P ×_{det⁻¹} U(1)` with the transition functions of the inverse determinant line.
-* `TauCeti.SpinCStructure.chargeConjEquivTwist`: the equivalence `s.chargeConj ≃ s ⊗ L⁻¹`.
-* `TauCeti.SpinCStructure.inverseDeterminantTwistBundle`: the principal `U(1)`-bundle
-  `(P ×_X Q) ×_ψ U(1)` with the transition functions of `L⁻¹ ⊗ E⁻¹`.
-* `TauCeti.SpinCStructure.twistChargeConjEquivTwist`: the equivalence
-  `(s ⊗ E).chargeConj ≃ s ⊗ (L⁻¹ ⊗ E⁻¹)`.
-* `TauCeti.SpinCStructure.chargeConjTwistEquiv`: the equivalence
-  `(s.twist L).chargeConj ≃ s.chargeConj.twist L'` for an inverse `L'` of `L`.
-* `TauCeti.SpinCStructure.chargeConjTwistEquivInverse`: the equivalence
-  `(s.twist E).chargeConj ≃ s.chargeConj.twist E⁻¹` for the inverse bundle `E⁻¹`.
-* `TauCeti.SpinCStructure.chargeConjTwistEquivTwist`: the equivalence
-  `(s.twist E).chargeConj ≃ s.twist ((P ×_{det⁻¹} U(1)) ⊗ E⁻¹)`.
-* `TauCeti.SpinCStructure.inverseDeterminantLineEquiv`: the conjugate-linear isomorphism from the
-  determinant line to the Hermitian line of `P ×_{det⁻¹} U(1)`.
-* `TauCeti.SpinCStructure.chargeConjTwistLineEquiv`: the conjugate-linear isomorphism from the
-  Hermitian line of `(P ×_{det⁻¹} U(1)) ⊗ E⁻¹` to `L ⊗ E`.
+* {forward}`TauCeti.SpinCStructure.inverseDeterminantBundle`: the principal $`U(1)`-bundle
+  $`P \times_{\det^{-1}} U(1)` with the transition functions of the inverse determinant line.
+* {forward}`TauCeti.SpinCStructure.chargeConjEquivTwist`: the equivalence
+  $`\operatorname{conj}(s) \simeq s \otimes L^{-1}`.
+* {forward}`TauCeti.SpinCStructure.inverseDeterminantTwistBundle`: the principal $`U(1)`-bundle
+  $`(P \times_X Q) \times_{\psi} U(1)` with the transition functions of $`L^{-1} \otimes E^{-1}`.
+* {forward}`TauCeti.SpinCStructure.twistChargeConjEquivTwist`: the equivalence
+  $`\operatorname{conj}(s \otimes E) \simeq s \otimes (L^{-1} \otimes E^{-1})`.
+* {forward}`TauCeti.SpinCStructure.chargeConjTwistEquiv`: the equivalence
+  $`\operatorname{conj}(s \otimes L) \simeq \operatorname{conj}(s) \otimes L'` for an inverse $`L'`
+  of $`L`.
+* {forward}`TauCeti.SpinCStructure.chargeConjTwistEquivInverse`: the equivalence
+  $`\operatorname{conj}(s \otimes E) \simeq \operatorname{conj}(s) \otimes E^{-1}` for the inverse
+  bundle $`E^{-1}`.
+* {forward}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`: the equivalence
+  $`\operatorname{conj}(s \otimes E) \simeq s \otimes ((P \times_{\det^{-1}} U(1)) \otimes E^{-1})`.
+* {forward}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv`: the conjugate-linear isomorphism
+  from the determinant line to the Hermitian line of $`P \times_{\det^{-1}} U(1)`.
+* {forward}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`: the conjugate-linear isomorphism from
+  the Hermitian line of $`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}` to $`L \otimes E`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_mk`,
-  `TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_inl`: the formula of
-  `chargeConjTwistEquiv` in frames, and likewise `chargeConjTwistEquivInverse_toEquiv_mk`,
-  `chargeConjTwistEquivTwist_toEquiv_mk` and their `_toEquiv_inl` versions.
-* `TauCeti.SpinCStructure.inverseDeterminantLineEquiv_mk`,
-  `TauCeti.SpinCStructure.chargeConjTwistLineEquiv_inl`: the formulas `[p, w] ↦ [[p, 1], conj w]`
-  and `[[([p, 1], [e, 1]), 1], w] ↦ [p, conj w] ⊗ [e, 1]`, with inverses
-  `TauCeti.SpinCStructure.inverseDeterminantLineEquiv_symm_mk` (at `[p, 1]`,
-  `TauCeti.SpinCStructure.inverseDeterminantLineEquiv_symm_inl`) and
-  `TauCeti.SpinCStructure.chargeConjTwistLineEquiv_symm_tmul`.
-* `TauCeti.SpinCStructure.continuous_inverseDeterminantLineEquiv`,
-  `TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv` and their `_symm` versions:
-  continuity on total spaces.
+* {forward}`TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_mk`,
+  {forward}`TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_inl`: the formula of
+  {forward (full := TauCeti.SpinCStructure.chargeConjTwistEquiv)}`chargeConjTwistEquiv` in frames,
+  and likewise
+  {forward (full := TauCeti.SpinCStructure.chargeConjTwistEquivInverse_toEquiv_mk)}`chargeConjTwistEquivInverse_toEquiv_mk`,
+  {forward (full := TauCeti.SpinCStructure.chargeConjTwistEquivTwist_toEquiv_mk)}`chargeConjTwistEquivTwist_toEquiv_mk`
+  and their ({forward}`TauCeti.SpinCStructure.chargeConjTwistEquivInverse_toEquiv_inl`,
+  {forward}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist_toEquiv_inl`) versions.
+* {forward}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv_mk`,
+  {forward}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv_inl`: the formulas
+  $`[p, w] \mapsto [[p, 1], \operatorname{conj}(w)]` and
+  $`[[([p, 1], [e, 1]), 1], w] \mapsto [p, \operatorname{conj}(w)] \otimes [e, 1]`, with inverses
+  {forward}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv_symm_mk` (at $`[p, 1]`,
+  {forward}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv_symm_inl`) and
+  {forward}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv_symm_tmul`.
+* {forward}`TauCeti.SpinCStructure.continuous_inverseDeterminantLineEquiv`,
+  {forward}`TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv` and their
+  ({forward}`TauCeti.SpinCStructure.continuous_inverseDeterminantLineEquiv_symm`,
+  {forward}`TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv_symm`) versions: continuity
+  on total spaces.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -189,22 +211,23 @@ local notation "hψ" => spinCGroup.continuous_inv_det_comp_fst_mul_snd (realClif
 
 /-! ### Charge conjugation is the twist by the inverse determinant -/
 
-/-- The **inverse determinant circle bundle** of a `Spinᶜ` structure `s` with principal bundle `P`:
-the extension `P ×_{det⁻¹} U(1)` of `P` along the character `g ↦ (det g)⁻¹`. Its transition
-functions are `(det g_αβ)⁻¹`, the inverses of those of the determinant line `P ×_det ℂ` of `s`. -/
+/-- The *inverse determinant circle bundle* of a $`\operatorname{Spin}^c` structure {lean}`s` with
+principal bundle $`P`: the extension $`P \times_{\det^{-1}} U(1)` of $`P` along the character
+$`g \mapsto (\det g)^{-1}`. Its transition functions are $`(\det g_{\alpha}\beta)^{-1}`, the
+inverses of those of the determinant line $`P \times_{\det} \mathbb{C}` of {lean}`s`. -/
 abbrev inverseDeterminantBundle (s : SpinCStructure F V n) : X → Type :=
   Extend s.P δ hδ
 
 variable (s : SpinCStructure F V n)
 
-/-- The comparison map `p ↦ [(p, [p, 1]), 1]` from the principal bundle of `s` to that of its twist
-by the inverse determinant bundle. -/
+/-- The comparison map $`p \mapsto [(p, [p, 1]), 1]` from the principal bundle of {lean}`s` to that
+of its twist by the inverse determinant bundle. -/
 private def inverseDeterminantTwistMap (x : X) (p : s.P x) :
     (s.twist s.inverseDeterminantBundle).P x :=
   Extend.inl μ hμ (P := (s.fiberProd Circle s.inverseDeterminantBundle).P)
     (FiberProd.mk p (Extend.inl δ hδ p))
 
-/-- The comparison map is equivariant along charge conjugation: `χ g = g [1, (det g)⁻¹]`. -/
+/-- The comparison map is equivariant along charge conjugation: $`\chi g = g [1, (\det g)^{-1}]`. -/
 private theorem inverseDeterminantTwistMap_smul (x : X) (p : s.P x) (g : SpinC) :
     inverseDeterminantTwistMap s x (op g • p) = op (χ g) • inverseDeterminantTwistMap s x p := by
   rw [inverseDeterminantTwistMap, inverseDeterminantTwistMap, Extend.inl_smul]
@@ -225,18 +248,18 @@ private theorem continuous_inverseDeterminantTwistMap :
   (Extend.continuous_inl (FiberProd s.P s.inverseDeterminantBundle) μ hμ).comp
     (continuous_id.totalSpaceMk_fiberProdMk (Extend.continuous_inl s.P δ hδ))
 
-/-- **Charge conjugation is twisting by the inverse determinant**: the charge conjugate of a
-`Spinᶜ` structure `s` is equivalent to the twist of `s` by the principal `U(1)`-bundle
-`P ×_{det⁻¹} U(1)`, which has the transition functions of the inverse of its determinant line:
-`conj s ≃ s ⊗ L⁻¹`, by
-`[p, h] ↦ [(p, [p, 1]), h]`. -/
+/-- *Charge conjugation is twisting by the inverse determinant*: the charge conjugate of a
+$`\operatorname{Spin}^c` structure {lean}`s` is equivalent to the twist of {lean}`s` by the
+principal $`U(1)`-bundle $`P \times_{\det^{-1}} U(1)`, which has the transition functions of the
+inverse of its determinant line: $`\operatorname{conj}(s) \simeq s \otimes L^{-1}`, by
+$`[p, h] \mapsto [(p, [p, 1]), h]`. -/
 def chargeConjEquivTwist : s.chargeConj.Equiv (s.twist s.inverseDeterminantBundle) :=
   s.extendSpinCEquivOfEquivariant χ hχ hπχ (s.twist s.inverseDeterminantBundle)
     (inverseDeterminantTwistMap s) (inverseDeterminantTwistMap_smul s)
     (continuous_inverseDeterminantTwistMap s) fun x p ↦ s.toFrame_twist_inl _ _ _ _ _ x p _
 
-/-- **The comparison of charge conjugate and twist at `[p, 1]`**: it sends `[p, 1]` to
-`[(p, [p, 1]), 1]`. -/
+/-- *The comparison of charge conjugate and twist at $`[p, 1]`*: it sends $`[p, 1]` to
+$`[(p, [p, 1]), 1]`. -/
 @[simp]
 theorem chargeConjEquivTwist_toEquiv_inl (x : X) (p : s.P x) :
     s.chargeConjEquivTwist.toEquiv x (Extend.inl χ hχ p) =
@@ -244,8 +267,8 @@ theorem chargeConjEquivTwist_toEquiv_inl (x : X) (p : s.P x) :
         (FiberProd.mk p (Extend.inl δ hδ p)) :=
   OrthonormalFrameLift.extendSpinCEquivOfEquivariant_toEquiv_inl ..
 
-/-- **The comparison of charge conjugate and twist at `[p, h]`**: it sends `[p, h]` to
-`[(p, [p, 1]), h]`. -/
+/-- *The comparison of charge conjugate and twist at $`[p, h]`*: it sends $`[p, h]` to
+$`[(p, [p, 1]), h]`. -/
 @[simp]
 theorem chargeConjEquivTwist_toEquiv_mk (x : X) (p : s.P x) (h : SpinC) :
     s.chargeConjEquivTwist.toEquiv x (Extend.mk χ hχ p h) =
@@ -255,7 +278,8 @@ theorem chargeConjEquivTwist_toEquiv_mk (x : X) (p : s.P x) (h : SpinC) :
 
 /-! ### The line of the inverse determinant bundle -/
 
-/-- Complex conjugation from the determinant model to `ℂ`, `w ↦ conj w`. -/
+/-- Complex conjugation from the determinant model to $`\mathbb{C}`,
+$`w \mapsto \operatorname{conj}(w)`. -/
 private def determinantModelConj : DeterminantModel n ≃L⋆[ℂ] ℂ :=
   DeterminantModel.conj.trans DeterminantModel.toComplex.toContinuousLinearEquiv
 
@@ -265,26 +289,29 @@ private theorem determinantModelConj_apply (w : DeterminantModel n) :
   simp [determinantModelConj]
 
 /-- Conjugation intertwines the determinant character with its inverse:
-`conj (det g w) = (det g)⁻¹ conj w`, since `det g` lies on the circle. -/
+$`\operatorname{conj}(\det g \cdot w) = (\det g)^{-1} \operatorname{conj}(w)`, since $`\det g` lies
+on the circle. -/
 private theorem determinantModelConj_smul (g : SpinC) (w : DeterminantModel n) :
     determinantModelConj (g • w) = δ g • determinantModelConj w := by
   rw [determinantModelConj_apply, determinantModelConj_apply, DeterminantModel.toComplex_smul]
   -- Multiplication by a point of the circle is its action on `ℂ` by definition.
   exact Circle.starRingEnd_smul _ _
 
-/-- **The line of the inverse determinant bundle is the conjugate of the determinant line**: for
-a `Spinᶜ` structure `s` with principal bundle `P` and determinant line `L = P ×_det ℂ`, the map
-`[p, w] ↦ [[p, 1], conj w]` is a fibrewise conjugate-linear isomorphism from `L` to the Hermitian
-line of the inverse determinant bundle `P ×_{det⁻¹} U(1)`
-(`TauCeti.SpinCStructure.inverseDeterminantLineEquiv_mk`). So that circle bundle, by which charge
-conjugation twists `s` (`TauCeti.SpinCStructure.chargeConjEquivTwist`), is the circle bundle of
-the conjugate of `L`, which for a Hermitian line is `L⁻¹`. -/
+/-- *The line of the inverse determinant bundle is the conjugate of the determinant line*: for a
+$`\operatorname{Spin}^c` structure {lean}`s` with principal bundle $`P` and determinant line
+$`L = P \times_{\det} \mathbb{C}`, the map $`[p, w] \mapsto [[p, 1], \operatorname{conj}(w)]` is a
+fibrewise conjugate-linear isomorphism from $`L` to the Hermitian line of the inverse determinant
+bundle $`P \times_{\det^{-1}} U(1)`
+({forward}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv_mk`). So that circle bundle, by which
+charge conjugation twists {lean}`s` ({name}`TauCeti.SpinCStructure.chargeConjEquivTwist`), is the
+circle bundle of the conjugate of $`L`, which for a Hermitian line is $`L^{-1}`. -/
 def inverseDeterminantLineEquiv (x : X) :
     s.determinantLine x ≃L⋆[ℂ] AssociatedBundle Circle s.inverseDeterminantBundle ℂ x :=
   Extend.associatedEquivOfEquivariant δ hδ determinantModelConj determinantModelConj_smul x
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The line of the inverse determinant bundle in a frame**: `[p, w] ↦ [[p, 1], conj w]`. -/
+/-- *The line of the inverse determinant bundle in a frame*:
+$`[p, w] \mapsto [[p, 1], \operatorname{conj}(w)]`. -/
 @[simp]
 theorem inverseDeterminantLineEquiv_mk {x : X} (p : s.P x) (w : DeterminantModel n) :
     s.inverseDeterminantLineEquiv x (AssociatedBundle.mk SpinC p w) =
@@ -294,7 +321,8 @@ theorem inverseDeterminantLineEquiv_mk {x : X} (p : s.P x) (w : DeterminantModel
     determinantModelConj_apply]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The inverse identification in a frame**: `[[p, h], w] ↦ [p, conj (h w)]`. -/
+/-- *The inverse identification in a frame*: $`[[p, h], w] \mapsto [p, \operatorname{conj}(h w)]`.
+-/
 @[simp]
 theorem inverseDeterminantLineEquiv_symm_mk {x : X} (p : s.P x) (h : Circle) (w : ℂ) :
     (s.inverseDeterminantLineEquiv x).symm (AssociatedBundle.mk Circle (Extend.mk δ hδ p h) w) =
@@ -307,7 +335,8 @@ theorem inverseDeterminantLineEquiv_symm_mk {x : X} (p : s.P x) (h : Circle) (w 
     smul_eq_mul, starRingEnd_self_apply]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The inverse identification at `[p, 1]`**: `[[p, 1], w] ↦ [p, conj w]`. -/
+/-- *The inverse identification at $`[p, 1]`*: $`[[p, 1], w] \mapsto [p, \operatorname{conj}(w)]`.
+-/
 @[simp]
 theorem inverseDeterminantLineEquiv_symm_inl {x : X} (p : s.P x) (w : ℂ) :
     (s.inverseDeterminantLineEquiv x).symm (AssociatedBundle.mk Circle (Extend.inl δ hδ p) w) =
@@ -315,7 +344,7 @@ theorem inverseDeterminantLineEquiv_symm_inl {x : X} (p : s.P x) (w : ℂ) :
   simp [Extend.inl_def]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The line of the inverse determinant bundle is identified continuously** on total spaces. -/
+/-- *The line of the inverse determinant bundle is identified continuously* on total spaces. -/
 theorem continuous_inverseDeterminantLineEquiv :
     Continuous fun v : TotalSpace (DeterminantModel n) s.determinantLine ↦
       TotalSpace.mk' ℂ (E := AssociatedBundle Circle s.inverseDeterminantBundle ℂ) v.proj
@@ -324,7 +353,7 @@ theorem continuous_inverseDeterminantLineEquiv :
     determinantModelConj_smul
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The inverse identification is continuous** on total spaces. -/
+/-- *The inverse identification is continuous* on total spaces. -/
 theorem continuous_inverseDeterminantLineEquiv_symm :
     Continuous fun v : TotalSpace ℂ (AssociatedBundle Circle s.inverseDeterminantBundle ℂ) ↦
       TotalSpace.mk' (DeterminantModel n) (E := s.determinantLine) v.proj
@@ -337,23 +366,25 @@ theorem continuous_inverseDeterminantLineEquiv_symm :
 variable (Q : X → Type) [TopologicalSpace (TotalSpace Circle Q)] [∀ x, TopologicalSpace (Q x)]
   [FiberBundle Circle Q] [∀ x, MulAction Circleᵐᵒᵖ (Q x)] [PrincipalBundle Circle Q]
 
-/-- The **inverse determinant circle bundle of a twist**, for a `Spinᶜ` structure `s` with
-principal bundle `P` and determinant line `L`, and a principal `U(1)`-bundle `Q` with line `E`: the
-extension `(P ×_X Q) ×_ψ U(1)` of the fibre product of `P` and `Q` along the character
-`ψ (g, w) = (det g * w)⁻¹`. Its transition functions are `(det g_αβ)⁻¹ w_αβ⁻¹`, those of
-`L⁻¹ ⊗ E⁻¹`. -/
+/-- The *inverse determinant circle bundle of a twist*, for a $`\operatorname{Spin}^c` structure
+{lean}`s` with principal bundle $`P` and determinant line $`L`, and a principal $`U(1)`-bundle
+{lean}`Q` with line $`E`: the extension $`(P \times_X Q) \times_{\psi} U(1)` of the fibre product of
+$`P` and {lean}`Q` along the character $`\psi(g, w) = (\det g \cdot w)^{-1}`. Its transition
+functions are $`(\det g_{\alpha}\beta)^{-1} w_{\alpha}\beta^{-1}`, those of
+$`L^{-1} \otimes E^{-1}`. -/
 abbrev inverseDeterminantTwistBundle : X → Type :=
   Extend (FiberProd s.P Q) ψ hψ
 
-/-- The comparison map `(p, q) ↦ [(p, [(p, q), 1]), 1]` from the fibre product of `P` and `Q` to
-the principal bundle of the twist of `s` by `(P ×_X Q) ×_ψ U(1)`. -/
+/-- The comparison map $`(p, q) \mapsto [(p, [(p, q), 1]), 1]` from the fibre product of $`P` and
+{lean}`Q` to the principal bundle of the twist of {lean}`s` by $`(P \times_X Q) \times_{\psi} U(1)`.
+-/
 private def twistChargeConjTwistMap (x : X) (z : FiberProd s.P Q x) :
     (s.twist (s.inverseDeterminantTwistBundle Q)).P x :=
   Extend.inl μ hμ (P := (s.fiberProd Circle (s.inverseDeterminantTwistBundle Q)).P)
     (FiberProd.mk z.fst (Extend.inl ψ hψ z))
 
-/-- The comparison map is equivariant along `χ ∘ μ`:
-`χ (g [1, w]) = g [1, (det g * w)⁻¹]`. -/
+/-- The comparison map is equivariant along $`\chi \circ \mu`:
+$`\chi(g [1, w]) = g [1, (\det g \cdot w)^{-1}]`. -/
 private theorem twistChargeConjTwistMap_smul (x : X) (z : FiberProd s.P Q x)
     (g : SpinC × Circle) :
     twistChargeConjTwistMap s Q x (op g • z) =
@@ -381,18 +412,23 @@ private theorem continuous_twistChargeConjTwistMap :
     (FiberProd.continuous_totalSpaceMk_fst.totalSpaceMk_fiberProdMk
       (Extend.continuous_inl (FiberProd s.P Q) ψ hψ))
 
-/-- **The charge conjugate of a twist**: for a `Spinᶜ` structure `s` with principal bundle `P`
-and determinant line `L`, and a principal `U(1)`-bundle `Q` with line `E`, the charge conjugate of
-`s ⊗ E` is equivalent to the twist of `s` by the principal `U(1)`-bundle `(P ×_X Q) ×_ψ U(1)`,
-which has the transition functions of `L⁻¹ ⊗ E⁻¹`: `conj (s ⊗ E) ≃ s ⊗ (L⁻¹ ⊗ E⁻¹)`, by
-`[[(p, q), 1], h] ↦ [(p, [(p, q), 1]), h]`. The analogous equivalence with `L⁻¹ ⊗ E⁻¹`
-presented as a tensor product of circle bundles is
-`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`. For the canonical `Spinᶜ` structure `s_ω` of
-an almost Hermitian four-manifold, where `L = K⁻¹`, composing that one with the twist by
-`L⁻¹ ⊗ E⁻¹ ≃ K ⊗ E⁻¹`, the tensor product (`TauCeti.PrincipalBundle.Equiv.extend` of
-`TauCeti.PrincipalBundle.Equiv.fiberProd`) of
-`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle` with the identity,
-gives `TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`. -/
+/-- *The charge conjugate of a twist*: for a $`\operatorname{Spin}^c` structure {lean}`s` with
+principal bundle $`P` and determinant line $`L`, and a principal $`U(1)`-bundle {lean}`Q` with line
+$`E`, the charge conjugate of $`s \otimes E` is equivalent to the twist of {lean}`s` by the
+principal $`U(1)`-bundle $`(P \times_X Q) \times_{\psi} U(1)`, which has the transition functions of
+$`L^{-1} \otimes E^{-1}`:
+$`\operatorname{conj}(s \otimes E) \simeq s \otimes (L^{-1} \otimes E^{-1})`, by
+$`[[(p, q), 1], h] \mapsto [(p, [(p, q), 1]), h]`. The analogous equivalence with
+$`L^{-1} \otimes E^{-1}` presented as a tensor product of circle bundles is
+{forward}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`. For the canonical
+$`\operatorname{Spin}^c` structure $`s_{\omega}` of an almost Hermitian four-manifold, where
+$`L = K^{-1}`, composing that one with the twist by
+$`L^{-1} \otimes E^{-1} \simeq K \otimes E^{-1}`, the tensor product
+({name}`TauCeti.PrincipalBundle.Equiv.extend` of {name}`TauCeti.PrincipalBundle.Equiv.fiberProd`) of
+{name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`
+with the identity, gives
+{name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`.
+-/
 def twistChargeConjEquivTwist :
     (s.twist Q).chargeConj.Equiv (s.twist (s.inverseDeterminantTwistBundle Q)) :=
   ((s.fiberProd Circle Q).extendCompEquiv μ hμ hπμ
@@ -407,8 +443,8 @@ def twistChargeConjEquivTwist :
       (continuous_twistChargeConjTwistMap s Q)
       fun x z ↦ s.toFrame_twist_inl _ _ _ _ _ x z.fst _)
 
-/-- **The comparison of the charge conjugate of a twist with a twist at `[[(p, q), 1], 1]`**: it
-sends `[[(p, q), 1], 1]` to `[(p, [(p, q), 1]), 1]`. -/
+/-- *The comparison of the charge conjugate of a twist with a twist at $`[[(p, q), 1], 1]`*: it
+sends $`[[(p, q), 1], 1]` to $`[(p, [(p, q), 1]), 1]`. -/
 @[simp]
 theorem twistChargeConjEquivTwist_toEquiv_inl (x : X) (p : s.P x) (q : Q x) :
     (s.twistChargeConjEquivTwist Q).toEquiv x
@@ -427,8 +463,8 @@ theorem twistChargeConjEquivTwist_toEquiv_inl (x : X) (p : s.P x) (q : Q x) :
     (congrArg _ (_root_.Equiv.symm_apply_apply _ _))).trans ?_
   exact OrthonormalFrameLift.extendSpinCEquivOfEquivariant_toEquiv_inl ..
 
-/-- **The comparison of the charge conjugate of a twist with a twist at `[[(p, q), 1], h]`**: it
-sends `[[(p, q), 1], h]` to `[(p, [(p, q), 1]), h]`. -/
+/-- *The comparison of the charge conjugate of a twist with a twist at $`[[(p, q), 1], h]`*: it
+sends $`[[(p, q), 1], h]` to $`[(p, [(p, q), 1]), h]`. -/
 @[simp]
 theorem twistChargeConjEquivTwist_toEquiv_mk (x : X) (p : s.P x) (q : Q x) (h : SpinC) :
     (s.twistChargeConjEquivTwist Q).toEquiv x
@@ -442,8 +478,8 @@ theorem twistChargeConjEquivTwist_toEquiv_mk (x : X) (p : s.P x) (q : Q x) (h : 
     ((congrArg (op h • ·) (twistChargeConjEquivTwist_toEquiv_inl s Q x p q)).trans
       (Extend.smul_inl μ hμ _ h))
 
-/-- **The comparison of the charge conjugate of a twist with a twist at `[[(p, q), k], h]`**: it
-sends `[[(p, q), k], h]` to `[(p, [(p, q), 1]), χ k * h]`. -/
+/-- *The comparison of the charge conjugate of a twist with a twist at $`[[(p, q), k], h]`*: it
+sends $`[[(p, q), k], h]` to $`[(p, [(p, q), 1]), \chi(k) \cdot h]`. -/
 @[simp]
 theorem twistChargeConjEquivTwist_toEquiv_mk_mk (x : X) (p : s.P x) (q : Q x) (k h : SpinC) :
     (s.twistChargeConjEquivTwist Q).toEquiv x
@@ -456,8 +492,8 @@ theorem twistChargeConjEquivTwist_toEquiv_mk_mk (x : X) (p : s.P x) (q : Q x) (k
     (Extend.mk_smul χ hχ _ k h))).trans ?_
   exact twistChargeConjEquivTwist_toEquiv_mk s Q x p q _
 
-/-- **The comparison of the charge conjugate of a twist with a twist at `[[(p, q), k], 1]`**: it
-sends `[[(p, q), k], 1]` to `[(p, [(p, q), 1]), χ k]`. -/
+/-- *The comparison of the charge conjugate of a twist with a twist at $`[[(p, q), k], 1]`*: it
+sends $`[[(p, q), k], 1]` to $`[(p, [(p, q), 1]), \chi k]`. -/
 @[simp]
 theorem twistChargeConjEquivTwist_toEquiv_inl_mk (x : X) (p : s.P x) (q : Q x) (k : SpinC) :
     (s.twistChargeConjEquivTwist Q).toEquiv x
@@ -477,16 +513,18 @@ variable {L : X → Type} [TopologicalSpace (TotalSpace Circle L)] [∀ x, Topol
   {L' : X → Type} [TopologicalSpace (TotalSpace Circle L')] [∀ x, TopologicalSpace (L' x)]
   [FiberBundle Circle L'] [∀ x, MulAction Circleᵐᵒᵖ (L' x)] [PrincipalBundle Circle L']
 
-/-- The comparison map `(p, l) ↦ [([p, 1], ψ l), 1]` from the fibre product `P ×_X L` to the
-principal bundle of `s.chargeConj.twist L'`. -/
+/-- The comparison map $`(p, l) \mapsto [([p, 1], \psi l), 1]` from the fibre product
+$`P \times_X L` to the principal bundle of {lean}`s.chargeConj.twist L'`. -/
 private def chargeConjTwistMap (s : SpinCStructure F V n) (ψ : ∀ x, L x → L' x) (x : X)
     (z : (s.fiberProd Circle L).P x) : (s.chargeConj.twist L').P x :=
   Extend.inl μ hμ (P := (s.chargeConj.fiberProd Circle L').P)
     (FiberProd.mk (Extend.inl χ hχ (FiberProd.fst (P := s.P) (Q := L) z))
       (ψ x (FiberProd.snd (P := s.P) (Q := L) z)))
 
-/-- The comparison map `(p, l) ↦ [([p, 1], ψ l), 1]` is equivariant along `χ ∘ μ` when `ψ`
-inverts the action of `U(1)`, since `χ (μ (a, w)) = μ (χ a, w⁻¹)`. -/
+/-- The comparison map $`(p, l) \mapsto [([p, 1], \psi l), 1]` is equivariant along
+$`\chi \circ \mu` when {lean}`ψ` inverts the action of $`U(1)`, since
+$`\chi(\mu(a, w)) = \mu(\chi(a), w^{-1})`.
+-/
 private theorem chargeConjTwistMap_smul (s : SpinCStructure F V n) (ψ : ∀ x, L x → L' x)
     (hψ : ∀ x (l : L x) (w : Circle), ψ x (op w • l) = op w⁻¹ • ψ x l) (x : X)
     (z : (s.fiberProd Circle L).P x) (g : spinCGroup (realCliffordForm n 0) hQ × Circle) :
@@ -499,11 +537,12 @@ private theorem chargeConjTwistMap_smul (s : SpinCStructure F V n) (ψ : ∀ x, 
       (congrArg (fun k ↦ op k • chargeConjTwistMap s ψ x z)
         (spinCGroup.chargeConj_mulCircle _ hQ g.1 g.2).symm))
 
-/-- **The charge conjugate of a twist is the twist of the charge conjugate by the inverse
-bundle**: `(s.twist L).chargeConj ≃ s.chargeConj.twist L'` for a principal `U(1)`-bundle `L'`
-inverse to `L`, in the sense of a continuous fibrewise map `ψ : L → L'` with
-`ψ (l • w) = ψ l • w⁻¹`. It sends `[[(p, l), a], h]` to `[([p, 1], ψ l), χ(a) h]`
-(`TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_mk`). -/
+/-- *The charge conjugate of a twist is the twist of the charge conjugate by the inverse bundle*:
+$`\operatorname{conj}(s \otimes L) \simeq \operatorname{conj}(s) \otimes L'` for a principal
+$`U(1)`-bundle {lean}`L'` inverse to {lean}`L`, in the sense of a continuous fibrewise map
+$`\psi : L \to L'` with $`\psi (l \cdot w) = \psi l \cdot w^{-1}`. It sends $`[[(p, l), a], h]` to
+$`[([p, 1], \psi l), \chi(a) h]`
+({forward}`TauCeti.SpinCStructure.chargeConjTwistEquiv_toEquiv_mk`). -/
 def chargeConjTwistEquiv (s : SpinCStructure F V n) (ψ : ∀ x, L x → L' x)
     (hψ : ∀ x (l : L x) (w : Circle), ψ x (op w • l) = op w⁻¹ • ψ x l)
     (hψc : Continuous fun l : TotalSpace Circle L ↦
@@ -524,8 +563,8 @@ def chargeConjTwistEquiv (s : SpinCStructure F V n) (ψ : ∀ x, L x → L' x)
       fun x z ↦ (s.chargeConj.toFrame_twist_inl _ _ _ _ _ x _ _).trans
         (s.toFrame_chargeConj_inl x _))
 
-/-- **The equivalence `(s.twist L).chargeConj ≃ s.chargeConj.twist L'` in frames**:
-`[[(p, l), a], h] ↦ [([p, 1], ψ l), χ(a) h]`. -/
+/-- *The equivalence $`\operatorname{conj}(s \otimes L) \simeq \operatorname{conj}(s) \otimes L'` in
+frames*: $`[[(p, l), a], h] \mapsto [([p, 1], \psi l), \chi(a) h]`. -/
 @[simp]
 theorem chargeConjTwistEquiv_toEquiv_mk (s : SpinCStructure F V n) (ψ : ∀ x, L x → L' x)
     (hψ : ∀ x (l : L x) (w : Circle), ψ x (op w • l) = op w⁻¹ • ψ x l)
@@ -548,8 +587,8 @@ theorem chargeConjTwistEquiv_toEquiv_mk (s : SpinCStructure F V n) (ψ : ∀ x, 
     (OrthonormalFrameLift.extendEquivOfEquivariant_toEquiv_mk (ρ' := πᶜ) ..).trans
       (Extend.smul_inl μ hμ (P := (s.chargeConj.fiberProd Circle L').P) _ _)
 
-/-- **The equivalence `(s.twist L).chargeConj ≃ s.chargeConj.twist L'` at `[[(p, l), 1], 1]`**:
-it is sent to `[([p, 1], ψ l), 1]`. -/
+/-- *The equivalence $`\operatorname{conj}(s \otimes L) \simeq \operatorname{conj}(s) \otimes L'` at
+$`[[(p, l), 1], 1]`*: it is sent to $`[([p, 1], \psi l), 1]`. -/
 @[simp]
 theorem chargeConjTwistEquiv_toEquiv_inl (s : SpinCStructure F V n) (ψ : ∀ x, L x → L' x)
     (hψ : ∀ x (l : L x) (w : Circle), ψ x (op w • l) = op w⁻¹ • ψ x l)
@@ -598,19 +637,21 @@ local notation "hτ" => map_continuous (ContinuousMonoidHom.mul Circle)
 variable (E : X → Type) [TopologicalSpace (TotalSpace Circle E)] [∀ x, TopologicalSpace (E x)]
   [FiberBundle Circle E] [∀ x, MulAction Circleᵐᵒᵖ (E x)] [PrincipalBundle Circle E]
 
-/-- **Charge conjugation inverts the twisting line**: for a `Spinᶜ` structure `s` and a principal
-`U(1)`-bundle `E`, the charge conjugate of the twist `s ⊗ E` is equivalent to the twist of the
-charge conjugate `s.chargeConj` by the inverse bundle `E⁻¹ = E ×_{z ↦ z⁻¹} U(1)`
-(`TauCeti.PrincipalBundle.Inverse`). This is `TauCeti.SpinCStructure.chargeConjTwistEquiv` for the
-map `e ↦ [e, 1]`. The equivalence sends `[[(p, e), a], h]` to `[([p, 1], [e, 1]), χ a h]`
-(`TauCeti.SpinCStructure.chargeConjTwistEquivInverse_toEquiv_mk`). -/
+/-- *Charge conjugation inverts the twisting line*: for a $`\operatorname{Spin}^c` structure
+{lean}`s` and a principal $`U(1)`-bundle {lean}`E`, the charge conjugate of the twist $`s \otimes E`
+is equivalent to the twist of the charge conjugate {lean}`s.chargeConj` by the inverse bundle
+$`E^{-1} = E \times_{z \mapsto z^{-1}} U(1)` ({name}`TauCeti.PrincipalBundle.Inverse`). This is
+{name}`TauCeti.SpinCStructure.chargeConjTwistEquiv` for the map $`e \mapsto [e, 1]`. The equivalence
+sends $`[[(p, e), a], h]` to $`[([p, 1], [e, 1]), \chi a h]`
+({forward}`TauCeti.SpinCStructure.chargeConjTwistEquivInverse_toEquiv_mk`). -/
 def chargeConjTwistEquivInverse (s : SpinCStructure F V n) :
     (s.twist E).chargeConj.Equiv (s.chargeConj.twist (Inverse Circle E)) :=
   s.chargeConjTwistEquiv (fun _ e ↦ Extend.inl ν hν e) (fun _ e w ↦ Extend.inl_smul ν hν e w)
     (Extend.continuous_inl E ν hν)
 
-/-- **The equivalence `(s.twist E).chargeConj ≃ s.chargeConj.twist E⁻¹` in a frame**: it sends
-`[[(p, e), a], h]` to `[([p, 1], [e, 1]), χ a h]`. -/
+/-- *The equivalence
+$`\operatorname{conj}(s \otimes E) \simeq \operatorname{conj}(s) \otimes E^{-1}` in a frame*: it
+sends $`[[(p, e), a], h]` to $`[([p, 1], [e, 1]), \chi a h]`. -/
 @[simp]
 theorem chargeConjTwistEquivInverse_toEquiv_mk (s : SpinCStructure F V n) (x : X) (p : s.P x)
     (e : E x) (a h : SpinC) :
@@ -620,8 +661,9 @@ theorem chargeConjTwistEquivInverse_toEquiv_mk (s : SpinCStructure F V n) (x : X
         (FiberProd.mk (Extend.inl χ hχ p) (Extend.inl ν hν e)) (χ a * h) :=
   chargeConjTwistEquiv_toEquiv_mk ..
 
-/-- **The equivalence `(s.twist E).chargeConj ≃ s.chargeConj.twist E⁻¹` at `[[(p, e), 1], 1]`**: it
-sends `[[(p, e), 1], 1]` to `[([p, 1], [e, 1]), 1]`. -/
+/-- *The equivalence
+$`\operatorname{conj}(s \otimes E) \simeq \operatorname{conj}(s) \otimes E^{-1}` at
+$`[[(p, e), 1], 1]`*: it sends $`[[(p, e), 1], 1]` to $`[([p, 1], [e, 1]), 1]`. -/
 @[simp]
 theorem chargeConjTwistEquivInverse_toEquiv_inl (s : SpinCStructure F V n) (x : X) (p : s.P x)
     (e : E x) :
@@ -631,11 +673,12 @@ theorem chargeConjTwistEquivInverse_toEquiv_inl (s : SpinCStructure F V n) (x : 
         (FiberProd.mk (Extend.inl χ hχ p) (Extend.inl ν hν e)) :=
   chargeConjTwistEquiv_toEquiv_inl ..
 
-/-- An equivalence out of the charge conjugate of the twist `s ⊗ E`. Extending `P ×_X E` along `μ`
-and then along `χ` is extending it along `χ ∘ μ` (`TauCeti.OrthonormalFrameLift.extendCompEquiv`),
-so a continuous frame-preserving map `f` from `P ×_X E` to the principal bundle of `t` that
-intertwines `g` with `χ (μ g)` induces `(s.twist E).chargeConj ≃ t`, sending `[[z, a], h]` to
-`f z • χ a h`. -/
+/-- An equivalence out of the charge conjugate of the twist $`s \otimes E`. Extending
+$`P \times_X E` along $`\mu` and then along $`\chi` is extending it along $`\chi \circ \mu`
+({name}`TauCeti.OrthonormalFrameLift.extendCompEquiv`), so a continuous frame-preserving map
+{lean}`f` from $`P \times_X E` to the principal bundle of {lean}`t` that intertwines $`g` with
+$`\chi(\mu(g))` induces {lean}`(s.twist E).chargeConj.Equiv t`, sending $`[[z, a], h]` to
+$`f z \cdot \chi a h`. -/
 private def chargeConjTwistEquivOfEquivariant (s t : SpinCStructure F V n)
     (f : ∀ x, FiberProd s.P E x → t.P x)
     (hf : ∀ x (z : FiberProd s.P E x) (g : SpinC × Circle),
@@ -655,8 +698,8 @@ private def chargeConjTwistEquivOfEquivariant (s t : SpinCStructure F V n)
       spinCGroup.norm_toLp_toSpecialOrthogonal_apply spinCGroup.continuous_toSpecialOrthogonal_apply
       t f hf hfc hft)
 
-/-- The equivalence `TauCeti.SpinCStructure.chargeConjTwistEquivOfEquivariant` sends `[[z, a], h]`
-to `f z • χ a h`. -/
+/-- The equivalence {name}`TauCeti.SpinCStructure.chargeConjTwistEquivOfEquivariant` sends
+$`[[z, a], h]` to $`f z \cdot \chi a h`. -/
 private theorem chargeConjTwistEquivOfEquivariant_toEquiv_mk (s t : SpinCStructure F V n)
     (f : ∀ x, FiberProd s.P E x → t.P x)
     (hf : ∀ x (z : FiberProd s.P E x) (g : SpinC × Circle),
@@ -679,9 +722,9 @@ private theorem chargeConjTwistEquivOfEquivariant_toEquiv_mk (s t : SpinCStructu
     (s.fiberProd Circle E).extendEquivOfEquivariant_toEquiv_mk (ρ' := πᶜ) (x := x) (p := z) ..
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- The map `(p, e) ↦ [(p, [([p, 1], [e, 1]), 1]), 1]` from `P ×_X E` to the principal bundle of
-the twist of `s` by `(P ×_{det⁻¹} U(1)) ⊗ E⁻¹` intertwines `(g, w)` with
-`χ (g [1, w]) = g [1, (det g)⁻¹ w⁻¹]`. -/
+/-- The map $`(p, e) \mapsto [(p, [([p, 1], [e, 1]), 1]), 1]` from $`P \times_X E` to the principal
+bundle of the twist of {lean}`s` by $`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}` intertwines
+$`(g, w)` with $`\chi (g [1, w]) = g [1, (\det g)^{-1} w^{-1}]`. -/
 private theorem inl_fiberProdMk_inl_fiberProdMk_smul (s : SpinCStructure F V n) {x : X}
     (z : FiberProd s.P E x) (g : SpinC × Circle) :
     Extend.inl μ hμ
@@ -698,19 +741,23 @@ private theorem inl_fiberProdMk_inl_fiberProdMk_smul (s : SpinCStructure F V n) 
     Extend.smul_inl]
   simp [spinCGroup.chargeConj_mul_ofCircle]
 
-/-- **The charge conjugate of a twist, through the tensor product**: for a `Spinᶜ` structure `s`
-with principal bundle `P` and a principal `U(1)`-bundle `E`, the charge conjugate of `s ⊗ E` is
-equivalent to the twist of `s` by the tensor product `(P ×_{det⁻¹} U(1)) ⊗ E⁻¹` of the inverse
-determinant bundle of `s` (`TauCeti.SpinCStructure.inverseDeterminantBundle`) with the inverse of
-`E` (`TauCeti.PrincipalBundle.Tensor`, `TauCeti.PrincipalBundle.Inverse`). The equivalence sends
-`[[(p, e), a], h]` to `[(p, [([p, 1], [e, 1]), 1]), χ a h]`
-(`TauCeti.SpinCStructure.chargeConjTwistEquivTwist_toEquiv_mk`); it is well defined because
-`χ (g [1, w]) = g [1, (det g)⁻¹ w⁻¹]`. The Hermitian line of `(P ×_{det⁻¹} U(1)) ⊗ E⁻¹` is
-identified with the conjugate of `L ⊗ E` (`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`). For
-the canonical `Spinᶜ` structure `s_ω` of an almost Hermitian four-manifold, the inverse
-determinant bundle is the circle bundle of the canonical line `K`, and this becomes Taubes's
-isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`
-(`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`). -/
+/-- *The charge conjugate of a twist, through the tensor product*: for a $`\operatorname{Spin}^c`
+structure {lean}`s` with principal bundle $`P` and a principal $`U(1)`-bundle {lean}`E`, the charge
+conjugate of $`s \otimes E` is equivalent to the twist of {lean}`s` by the tensor product
+$`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}` of the inverse determinant bundle of {lean}`s`
+({name}`TauCeti.SpinCStructure.inverseDeterminantBundle`) with the inverse of {lean}`E`
+({name}`TauCeti.PrincipalBundle.Tensor`, {name}`TauCeti.PrincipalBundle.Inverse`). The equivalence
+sends $`[[(p, e), a], h]` to $`[(p, [([p, 1], [e, 1]), 1]), \chi a h]`
+({forward}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist_toEquiv_mk`); it is well defined because
+$`\chi (g [1, w]) = g [1, (\det g)^{-1} w^{-1}]`. The Hermitian line of
+$`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}` is identified with the conjugate of $`L \otimes E`
+({forward}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`). For the canonical
+$`\operatorname{Spin}^c` structure $`s_{\omega}` of an almost Hermitian four-manifold, the inverse
+determinant bundle is the circle bundle of the canonical line $`K`, and this becomes Taubes's
+isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`).
+-/
 def chargeConjTwistEquivTwist (s : SpinCStructure F V n) :
     (s.twist E).chargeConj.Equiv
       (s.twist (Tensor Circle s.inverseDeterminantBundle (Inverse Circle E))) :=
@@ -733,8 +780,9 @@ def chargeConjTwistEquivTwist (s : SpinCStructure F V n) :
             ((Extend.continuous_inl E ν hν).comp FiberProd.continuous_totalSpaceMk_snd)))))
     (fun x z ↦ s.toFrame_twist_inl _ _ _ _ _ x (FiberProd.fst (P := s.P) (Q := E) z) _)
 
-/-- **The equivalence `(s.twist E).chargeConj ≃ s.twist ((P ×_{det⁻¹} U(1)) ⊗ E⁻¹)` in a frame**:
-it sends `[[(p, e), a], h]` to `[(p, [([p, 1], [e, 1]), 1]), χ a h]`. -/
+/-- *The equivalence
+$`\operatorname{conj}(s \otimes E) \simeq s \otimes ((P \times_{\det^{-1}} U(1)) \otimes E^{-1})` in
+a frame*: it sends $`[[(p, e), a], h]` to $`[(p, [([p, 1], [e, 1]), 1]), \chi a h]`. -/
 @[simp]
 theorem chargeConjTwistEquivTwist_toEquiv_mk (s : SpinCStructure F V n) (x : X) (p : s.P x)
     (e : E x) (a h : SpinC) :
@@ -748,8 +796,9 @@ theorem chargeConjTwistEquivTwist_toEquiv_mk (s : SpinCStructure F V n) (x : X) 
   (chargeConjTwistEquivOfEquivariant_toEquiv_mk E s _ _ _ _ _ x _ a h).trans
     (Extend.smul_inl μ hμ _ _)
 
-/-- **The equivalence `(s.twist E).chargeConj ≃ s.twist ((P ×_{det⁻¹} U(1)) ⊗ E⁻¹)` at
-`[[(p, e), 1], 1]`**: it sends `[[(p, e), 1], 1]` to `[(p, [([p, 1], [e, 1]), 1]), 1]`. -/
+/-- *The equivalence
+$`\operatorname{conj}(s \otimes E) \simeq s \otimes ((P \times_{\det^{-1}} U(1)) \otimes E^{-1})` at
+$`[[(p, e), 1], 1]`*: it sends $`[[(p, e), 1], 1]` to $`[(p, [([p, 1], [e, 1]), 1]), 1]`. -/
 @[simp]
 theorem chargeConjTwistEquivTwist_toEquiv_inl (s : SpinCStructure F V n) (x : X) (p : s.P x)
     (e : E x) :
@@ -765,8 +814,8 @@ theorem chargeConjTwistEquivTwist_toEquiv_inl (s : SpinCStructure F V n) (x : X)
 /-! ### The twisting line of the charge conjugate of a twist -/
 
 /-- The twisting-line identification as a conjugate-linear equivalence, before continuity:
-`[[(a, e'), h], w] ↦ Φ [a, h w] ⊗ Φ' [e', 1]` for the inverse identifications `Φ` and `Φ'` of
-the two lines. -/
+$`[[(a, e'), h], w] \mapsto \Phi [a, h w] \otimes \Phi' [e', 1]` for the inverse identifications
+$`\Phi` and $`\Phi'` of the two lines. -/
 private def chargeConjTwistLineLinearEquiv (s : SpinCStructure F V n) (x : X) :
     AssociatedBundle Circle (Tensor Circle s.inverseDeterminantBundle (Inverse Circle E)) ℂ x
       ≃ₛₗ[starRingEnd ℂ] s.determinantLine x ⊗[ℂ] AssociatedBundle Circle E ℂ x :=
@@ -774,28 +823,33 @@ private def chargeConjTwistLineLinearEquiv (s : SpinCStructure F V n) (x : X) :
     (TensorProduct.congr (s.inverseDeterminantLineEquiv x).symm.toLinearEquiv
       (inverseLineEquiv E x).symm.toLinearEquiv)
 
-/-- **The twisting line of the charge conjugate of a twist**: for a `Spinᶜ` structure `s` with
-determinant line `L` and a principal `U(1)`-bundle `E` with Hermitian line `E ×_{U(1)} ℂ`, the
-Hermitian line of the circle bundle `(P ×_{det⁻¹} U(1)) ⊗ E⁻¹`, by which
-`TauCeti.SpinCStructure.chargeConjTwistEquivTwist` twists `s` to obtain the charge conjugate of
-`s ⊗ E`, is fibrewise conjugate-linearly isomorphic to `L ⊗ (E ×_{U(1)} ℂ)`, by
-`[[([p, 1], [e, 1]), 1], w] ↦ [p, conj w] ⊗ [e, 1]`
-(`TauCeti.SpinCStructure.chargeConjTwistLineEquiv_inl`), and continuously on total spaces
-(`TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv`,
-`TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv_symm`). So the twisting line is the
-conjugate of `L ⊗ E`.
+/-- *The twisting line of the charge conjugate of a twist*: for a $`\operatorname{Spin}^c` structure
+{lean}`s` with determinant line $`L` and a principal $`U(1)`-bundle {lean}`E` with Hermitian line
+$`E \times_{U(1)} \mathbb{C}`, the Hermitian line of the circle bundle
+$`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}`, by which
+{name}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist` twists {lean}`s` to obtain the charge
+conjugate of $`s \otimes E`, is fibrewise conjugate-linearly isomorphic to
+$`L \otimes (E \times_{U(1)} \mathbb{C})`, by
+$`[[([p, 1], [e, 1]), 1], w] \mapsto [p, \operatorname{conj}(w)] \otimes [e, 1]`
+({forward}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv_inl`), and continuously on total spaces
+({forward}`TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv`,
+{forward}`TauCeti.SpinCStructure.continuous_chargeConjTwistLineEquiv_symm`). So the twisting line is
+the conjugate of $`L \otimes E`.
 
-Remark: for the canonical `Spinᶜ` structure `s_ω` of an almost Hermitian four-manifold, whose
-determinant line is the anticanonical line `K⁻¹`
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`), the twisting line is
-then the conjugate of `K⁻¹ ⊗ E`, which for Hermitian lines is `K ⊗ E⁻¹`, the line of Taubes's
-isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`
-(`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`, at the level of
-circle bundles). There the twisting circle bundle is the tensor product of the canonical circle
-bundle with the inverse of the circle bundle of `E`. Its line is the tensor product of the
-canonical line `K` with the conjugate of `E` (`TauCeti.PrincipalBundle.tensorLineEquiv`,
-`TauCeti.PrincipalBundle.inverseLineEquiv`), and `K` is the conjugate of the anticanonical line
-`K⁻¹` (`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`). -/
+Remark: for the canonical $`\operatorname{Spin}^c` structure $`s_{\omega}` of an almost Hermitian
+four-manifold, whose determinant line is the anticanonical line $`K^{-1}`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical")}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`),
+the twisting line is then the conjugate of $`K^{-1} \otimes E`, which for Hermitian lines is
+$`K \otimes E^{-1}`, the line of Taubes's isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`,
+at the level of circle bundles). There the twisting circle bundle is the tensor product of the
+canonical circle bundle with the inverse of the circle bundle of {lean}`E`. Its line is the tensor
+product of the canonical line $`K` with the conjugate of {lean}`E`
+({name}`TauCeti.PrincipalBundle.tensorLineEquiv`, {name}`TauCeti.PrincipalBundle.inverseLineEquiv`),
+and $`K` is the conjugate of the anticanonical line $`K^{-1}`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.CanonicalLine")}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`).
+-/
 def chargeConjTwistLineEquiv (s : SpinCStructure F V n) (x : X) :
     AssociatedBundle Circle (Tensor Circle s.inverseDeterminantBundle (Inverse Circle E)) ℂ x
       ≃L⋆[ℂ] s.determinantLine x ⊗[ℂ] AssociatedBundle Circle E ℂ x where
@@ -806,9 +860,9 @@ def chargeConjTwistLineEquiv (s : SpinCStructure F V n) (x : X) :
     (s.chargeConjTwistLineLinearEquiv E x).symm.toLinearMap
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The twisting line of the charge conjugate of a twist in a frame**: it sends
-`[[(a, e'), h], w]` to the tensor product of the images of `[a, h w]` and `[e', 1]` in `L` and in
-`E ×_{U(1)} ℂ`. -/
+/-- *The twisting line of the charge conjugate of a twist in a frame*: it sends $`[[(a, e'), h], w]`
+to the tensor product of the images of $`[a, h w]` and $`[e', 1]` in $`L` and in
+$`E \times_{U(1)} \mathbb{C}`. -/
 @[simp]
 theorem chargeConjTwistLineEquiv_mk (s : SpinCStructure F V n) {x : X}
     (a : s.inverseDeterminantBundle x) (e' : Inverse Circle E x) (h : Circle) (w : ℂ) :
@@ -819,8 +873,8 @@ theorem chargeConjTwistLineEquiv_mk (s : SpinCStructure F V n) {x : X}
   simp [chargeConjTwistLineEquiv, chargeConjTwistLineLinearEquiv]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The twisting line of the charge conjugate of a twist at `[([p, 1], [e, 1]), 1]`**: it sends
-`[[([p, 1], [e, 1]), 1], w]` to `[p, conj w] ⊗ [e, 1]`. -/
+/-- *The twisting line of the charge conjugate of a twist at $`[([p, 1], [e, 1]), 1]`*: it sends
+$`[[([p, 1], [e, 1]), 1], w]` to $`[p, \operatorname{conj}(w)] \otimes [e, 1]`. -/
 @[simp]
 theorem chargeConjTwistLineEquiv_inl (s : SpinCStructure F V n) {x : X} (p : s.P x) (e : E x)
     (w : ℂ) :
@@ -832,8 +886,8 @@ theorem chargeConjTwistLineEquiv_inl (s : SpinCStructure F V n) {x : X} (p : s.P
   simp [Extend.inl_def, chargeConjTwistLineEquiv_mk]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The inverse twisting-line identification on pure tensors**: it sends `[p, a] ⊗ [e, c]` to
-`[[([p, 1], [e, 1]), 1], conj (a c)]`. -/
+/-- *The inverse twisting-line identification on pure tensors*: it sends $`[p, a] \otimes [e, c]` to
+$`[[([p, 1], [e, 1]), 1], \operatorname{conj}(a(c))]`. -/
 @[simp]
 theorem chargeConjTwistLineEquiv_symm_tmul (s : SpinCStructure F V n) {x : X} (p : s.P x)
     (e : E x) (a : DeterminantModel n) (c : ℂ) :
@@ -850,7 +904,7 @@ theorem chargeConjTwistLineEquiv_symm_tmul (s : SpinCStructure F V n) {x : X} (p
   exact DeterminantModel.toComplex.injective (by simp [mul_comm])
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The twisting line of the charge conjugate of a twist is identified continuously** on total
+/-- *The twisting line of the charge conjugate of a twist is identified continuously* on total
 spaces. -/
 theorem continuous_chargeConjTwistLineEquiv (s : SpinCStructure F V n) :
     Continuous fun v : TotalSpace ℂ
@@ -884,7 +938,7 @@ theorem continuous_chargeConjTwistLineEquiv (s : SpinCStructure F V n) :
   exact hc.congr fun y ↦ congrArg (TotalSpace.mk _) (chargeConjTwistLineEquiv_mk ..).symm
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **The inverse twisting-line identification is continuous** on total spaces. -/
+/-- *The inverse twisting-line identification is continuous* on total spaces. -/
 theorem continuous_chargeConjTwistLineEquiv_symm (s : SpinCStructure F V n) :
     Continuous fun v : TotalSpace (ProjectiveTensor ℂ (DeterminantModel n) ℂ)
         (fun x ↦ s.determinantLine x ⊗[ℂ] AssociatedBundle Circle E ℂ x) ↦

@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise scalar multiplication on a topological vector bundle
 
-Scalar multiplication in the fibres of a topological vector bundle `E → B` is jointly continuous as
-a map `𝕜 × TotalSpace F E → TotalSpace F E`: in a linear trivialization it becomes scalar
-multiplication in the model fibre `F`. Consequently a continuous map into the total space,
-rescaled fibrewise by a continuous scalar function, is again continuous. This is the topological
-counterpart of `ContMDiff.smul_totalSpace`, needing no charts on the base, and it supplies, for
-instance, the straight-line homotopy `t • s` from the zero section to a section `s` over an
-arbitrary topological space. Scaling every vector by `t ∈ [0, 1]` contracts the total space of a
-real vector bundle onto its zero section, so the projection is a homotopy equivalence with homotopy
-inverse the zero section (`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`).
+Scalar multiplication in the fibres of a topological vector bundle $`E \to B` is jointly continuous
+as a map {forward_lean}`fun (p : 𝕜 × Bundle.TotalSpace F E) => (p.2 : Bundle.TotalSpace F E)`: in a
+linear trivialization it becomes scalar multiplication in the model fibre $`F`. Consequently a
+continuous map into the total space, rescaled fibrewise by a continuous scalar function, is again
+continuous. This is the topological counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Scalar")}`ContMDiff.smul_totalSpace`,
+needing no charts on the base, and it supplies, for instance, the straight-line homotopy
+$`t \cdot s` from the zero section to a section $`s` over an arbitrary topological space. Scaling
+every vector by $`t \in [0, 1]` contracts the total space of a real vector bundle onto its zero
+section, so the projection is a homotopy equivalence with homotopy inverse the zero section
+({forward}`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`).
 
 Conversely, the scalar function is recovered continuously from the two maps: if one map into the
-total space is a scalar multiple of another, nonzero at a point, and both are continuous there,
-then so is the scalar (`TauCeti.VectorBundle.continuousAt_of_eventually_eq_smul`). This is how a
+total space is a scalar multiple of another, nonzero at a point, and both are continuous there, then
+so is the scalar ({forward}`TauCeti.VectorBundle.continuousAt_of_eventually_eq_smul`). This is how a
 reparametrization factor between two vector fields along a curve is shown to be continuous.
 -/
 
@@ -58,9 +63,10 @@ theorem continuous_smul :
   have hb : p.2.proj ∈ e.baseSet := e.mem_source.1 hp
   simp only [TotalSpace.mk', e.apply_eq_prod_continuousLinearEquivAt 𝕜 _ hb, map_smul]
 
-/-- **Continuity of a fibrewise scalar factor.** Let `φ` and `ψ` be maps into the total space of a
-vector bundle, continuous at `x₀`, with `ψ x = c x • φ x` in the fibre over `(φ x).proj` near `x₀`.
-If `φ x₀` is a nonzero vector, then the scalar function `c` is continuous at `x₀`. -/
+/-- *Continuity of a fibrewise scalar factor.* Let {lean}`φ` and {lean}`ψ` be maps into the total
+space of a vector bundle, continuous at {lean}`x₀`, with $`\psi x = c x \cdot \varphi x` in the
+fibre over {lean}`fun x => (φ x).proj` near {lean}`x₀`. If {lean}`φ x₀` is a nonzero vector, then
+the scalar function {lean}`c` is continuous at {lean}`x₀`. -/
 theorem continuousAt_of_eventually_eq_smul {c : X → 𝕜}
     {φ ψ : X → TotalSpace F E} {x₀ : X} (hφ : ContinuousAt φ x₀) (hψ : ContinuousAt ψ x₀)
     (hψφ : ∀ᶠ x in 𝓝 x₀, ψ x = TotalSpace.mk' F (φ x).proj (c x • (φ x).snd))
@@ -99,11 +105,12 @@ theorem Continuous.smul_totalSpace {c : X → 𝕜} {φ : X → TotalSpace F E} 
     (hφ : Continuous φ) : Continuous fun x ↦ TotalSpace.mk' F (φ x).proj (c x • (φ x).snd) :=
   (TauCeti.VectorBundle.continuous_smul 𝕜 F E).comp (hc.prodMk hφ)
 
-/-- **A bounded fibrewise rescaling is continuous.** Let `φ` be a continuous map into the total
-space of a vector bundle and `c` a bounded scalar function which is continuous at every point
-where `φ` takes a nonzero value. Then `φ` rescaled fibrewise by `c` is continuous. No continuity of
-`c` is needed at the zeros of `φ`: there the rescaled vector tends to zero because `c` is bounded.
-This covers radial retractions, whose scalar factor jumps where the vector vanishes. -/
+/-- *A bounded fibrewise rescaling is continuous.* Let {lean}`φ` be a continuous map into the total
+space of a vector bundle and {lean}`c` a bounded scalar function which is continuous at every point
+where {lean}`φ` takes a nonzero value. Then {lean}`φ` rescaled fibrewise by {lean}`c` is continuous.
+No continuity of {lean}`c` is needed at the zeros of {lean}`φ`: there the rescaled vector tends to
+zero because {lean}`c` is bounded. This covers radial retractions, whose scalar factor jumps where
+the vector vanishes. -/
 theorem Continuous.smul_totalSpace_of_norm_le {c : X → 𝕜} {φ : X → TotalSpace F E} {C : ℝ}
     (hφ : Continuous φ) (hcC : ∀ x, ‖c x‖ ≤ C) (hc : ∀ x, (φ x).snd ≠ 0 → ContinuousAt c x) :
     Continuous fun x ↦ TotalSpace.mk' F (φ x).proj (c x • (φ x).snd) := by
@@ -147,10 +154,10 @@ variable {B F : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace 
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
 variable (F) in
-/-- **The total space of a real vector bundle is homotopy equivalent to the base**: the projection
-`E → B` is a homotopy equivalence, with homotopy inverse the zero section. The homotopy from the
-projection followed by the zero section to the identity of `E` is the fibrewise scaling
-`(t, v) ↦ t • v`. -/
+/-- *The total space of a real vector bundle is homotopy equivalent to the base*: the projection
+$`E \to B` is a homotopy equivalence, with homotopy inverse the zero section. The homotopy from the
+projection followed by the zero section to the identity of {lean}`E` is the fibrewise scaling
+$`(t, v) \mapsto t \cdot v`. -/
 def totalSpaceHomotopyEquiv : TotalSpace F E ≃ₕ B where
   toFun := ⟨π F E, FiberBundle.continuous_proj F E⟩
   invFun := ⟨zeroSection F E, Trivialization.continuous_zeroSection ℝ⟩

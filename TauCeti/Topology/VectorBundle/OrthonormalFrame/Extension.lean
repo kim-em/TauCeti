@@ -8,52 +8,63 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.FiberBundle.Principal.Extension
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a lift of the orthonormal frame bundle along a structure group homomorphism
 
-Let `s` be a lift of the orthonormal frame bundle of a real vector bundle `E` along
-`ρ : G →* GL(ℝⁿ)` (`TauCeti.OrthonormalFrameLift`), with principal `G`-bundle `P`. Let
-`σ : G →* H` be a continuous homomorphism and `ρ' : H →* GL(ℝⁿ)` a homomorphism by Euclidean
-isometries, continuous in the sense that `h ↦ ρ' h v` is continuous for every `v`, with
-`ρ' ∘ σ = ρ`. The **extension** `s.extend σ hσ ρ' …` is the lift along `ρ'` whose principal
-`H`-bundle is the extension of structure group `P ×_σ H` (`TauCeti.PrincipalBundle.Extend`) and
-whose frame map sends `[p, h]` to the frame of `p` composed with `ρ' h`. It is characterized by
-`TauCeti.OrthonormalFrameLift.toFrame_extend_inl`: the frame of `[p, 1]` is the frame of `p`.
+Let $`s` be a lift of the orthonormal frame bundle of a real vector bundle $`E` along $`\rho` (a
+monoid homomorphism from $`G` to $`\operatorname{GL}(\mathbb{R}^n)`)
+({name}`TauCeti.OrthonormalFrameLift`), with principal $`G`-bundle $`P`. Let $`\sigma` (a monoid
+homomorphism from $`G` to $`H`) be a continuous homomorphism and $`\rho'` (a monoid homomorphism
+from $`H` to $`\operatorname{GL}(\mathbb{R}^n)`) a homomorphism by Euclidean isometries, continuous
+in the sense that $`h \mapsto \rho' h v` is continuous for every $`v`, with
+$`\rho' \circ \sigma = \rho`. The *extension* $`s` extended along $`\sigma` (with continuity proof
+hσ) and $`\rho'` is the lift along $`\rho'` whose principal $`H`-bundle is the
+extension of structure group $`P \times_\sigma H` ({name}`TauCeti.PrincipalBundle.Extend`) and whose
+frame map sends $`[p, h]` to the frame of $`p` composed with $`\rho' h`. It is characterized by
+{forward}`TauCeti.OrthonormalFrameLift.toFrame_extend_inl`: the frame of $`[p, 1]` is the frame of
+$`p`.
 
-This is how a lift is induced from a reduction of the structure group. The canonical `Spinᶜ`
-structure of an almost Hermitian four-manifold is the extension of its unitary frame bundle, a
-lift along `U(2) ⊆ SO(4)`, along the canonical homomorphism `U(2) → Spinᶜ(4)`
-(`TauCeti.SeibergWitten.unitaryLift`); the Spin structure and the `Spinᶜ` structure it induces are
-related by the homomorphism `Spin(n) → Spinᶜ(n)` in the same way.
+This is how a lift is induced from a reduction of the structure group. The canonical
+$`\operatorname{Spin}^c` structure of an almost Hermitian four-manifold is the extension of its
+unitary frame bundle, a lift along $`U(2) \subseteq \operatorname{SO}(4)`, along the canonical
+homomorphism $`U(2) \to \operatorname{Spin}^c(4)`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.UnitaryLift")}`TauCeti.SeibergWitten.unitaryLift`);
+the Spin structure and the $`\operatorname{Spin}^c` structure it induces are related by the
+homomorphism $`\operatorname{Spin}(n) \to \operatorname{Spin}^c(n)` in the same way.
 
 The extension has the universal property of the extension of structure group
-(`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`): a lift `t` along `ρ'` receiving a
-continuous `σ`-equivariant map from `P` that preserves frames is equivalent to `s.extend …`. As
-consequences, equivalences of lifts extend to equivalences of the extensions
-(`TauCeti.OrthonormalFrameLift.Equiv.extend`), and extending along `σ` and then along `τ` is
-extending along `τ ∘ σ` (`TauCeti.OrthonormalFrameLift.extendCompEquiv`).
+({forward}`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`): a lift $`t` along $`\rho'`
+receiving a continuous $`\sigma`-equivariant map from $`P` that preserves frames is equivalent to
+the extension of $`s`. As consequences, equivalences of lifts extend to equivalences of the
+extensions ({forward}`TauCeti.OrthonormalFrameLift.Equiv.extend`), and extending along $`\sigma` and
+then along $`\tau` is extending along $`\tau \circ \sigma`
+({forward}`TauCeti.OrthonormalFrameLift.extendCompEquiv`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.extend`: the extension of a lift along a structure group
+* {forward}`TauCeti.OrthonormalFrameLift.extend`: the extension of a lift along a structure group
   homomorphism.
-* `TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`: the equivalence of the extension with
-  any lift receiving an equivariant frame-preserving map.
+* {forward}`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`: the equivalence of the extension
+  with any lift receiving an equivariant frame-preserving map.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameLift.toFrame_extend_inl` and
-  `TauCeti.OrthonormalFrameLift.frameAt_extend_inl`: the frame of `[p, 1]` is the frame of `p`.
-* `TauCeti.OrthonormalFrameLift.toFrame_extend_mk`: the frame of `[p, h]` is the frame of `p`
-  composed with `ρ' h`.
+* {forward}`TauCeti.OrthonormalFrameLift.toFrame_extend_inl` and
+  {forward}`TauCeti.OrthonormalFrameLift.frameAt_extend_inl`: the frame of $`[p, 1]` is the frame of
+  $`p`.
+* {forward}`TauCeti.OrthonormalFrameLift.toFrame_extend_mk`: the frame of $`[p, h]` is the frame of
+  $`p` composed with $`\rho' h`.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5 (reductions and extensions of the structure group).
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D
-  (the `Spinᶜ` structure induced by a `U(n)` reduction).
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D
+  (the $`\operatorname{Spin}^c` structure induced by a $`U(n)` reduction).
 -/
 
 public section
@@ -80,10 +91,10 @@ variable (s : OrthonormalFrameLift F E n G ρ) (σ : G →* H) (hσ : Continuous
   (hσρ : ρ'.comp σ = ρ) (hρ'n : ∀ h v, ‖WithLp.toLp 2 (ρ' h v)‖ = ‖WithLp.toLp 2 v‖)
   (hρ'c : ∀ v, Continuous fun h ↦ ρ' h v)
 
-/-- The map to frames of the extension of a lift (`TauCeti.OrthonormalFrameLift.extend`): the
-class `[p₀, h]`, for the reference point `p₀` of the fibre of `P`, is sent to the frame of `p₀`
-composed with `ρ' h`. Every class `[p, h]` is sent to the frame of `p` composed with `ρ' h`
-(`TauCeti.OrthonormalFrameLift.toFrame_extend_mk`). -/
+/-- The map to frames of the extension of a lift ({forward}`TauCeti.OrthonormalFrameLift.extend`):
+the class $`[p_0, h]`, for the reference point $`p_0` of the fibre of {name}`P`, is sent to the
+frame of $`p_0` composed with $`\rho' h`. Every class $`[p, h]` is sent to the frame of $`p`
+composed with $`\rho' h` ({forward}`TauCeti.OrthonormalFrameLift.toFrame_extend_mk`). -/
 noncomputable def extendToFrame (z : TotalSpace H (Extend s.P σ hσ)) :
     OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n)) :=
   let p₀ : s.P z.proj := (FiberBundle.homeomorphAt G s.P z.proj).symm 1
@@ -97,7 +108,7 @@ theorem proj_extendToFrame (z : TotalSpace H (Extend s.P σ hσ)) :
     (s.extendToFrame σ hσ hρ'n z).proj = z.proj :=
   s.proj_toFrame _
 
-/-- Unfolds the frame map of the extension at the vector `v`. -/
+/-- Unfolds the frame map of the extension at the vector {lean}`v`. -/
 private theorem totalSpaceMk_extendToFrame (x : X) (z : Extend s.P σ hσ x) (v : Fin n → ℝ) :
     TotalSpace.mk' F (extendToFrame s σ hσ hρ'n ⟨x, z⟩).proj
         ((extendToFrame s σ hσ hρ'n ⟨x, z⟩).frame (WithLp.toLp 2 v)) =
@@ -109,7 +120,8 @@ private theorem totalSpaceMk_extendToFrame (x : X) (z : Extend s.P σ hσ x) (v 
   rw [extendToFrame, LinearIsometryEquiv.trans_apply, LinearEquiv.toEuclideanIsometry_toLp]
 
 include hσρ in
-/-- The frame map of the extension sends `[p, h]` to the frame of `p` composed with `ρ' h`. -/
+/-- The frame map of the extension sends $`[p, h]` to the frame of {lean}`p` composed with
+{lean}`ρ' h`. -/
 private theorem extendToFrame_mk (x : X) (p : s.P x) (h : H) (v : Fin n → ℝ) :
     TotalSpace.mk' F (extendToFrame s σ hσ hρ'n ⟨x, Extend.mk σ hσ p h⟩).proj
         ((extendToFrame s σ hσ hρ'n ⟨x, Extend.mk σ hσ p h⟩).frame (WithLp.toLp 2 v)) =
@@ -142,12 +154,15 @@ theorem continuous_extendToFrame : Continuous (extendToFrame s σ hσ hρ'n) := 
   refine hw.congr fun q ↦ ?_
   simpa using (extendToFrame_mk s σ hσ hσρ hρ'n q.1.proj q.1.snd q.2 (WithLp.ofLp w)).symm
 
-/-- The **extension of a lift** `s` of the orthonormal frame bundle along `ρ` to a lift along
-`ρ'`, through a continuous homomorphism `σ : G →* H` with `ρ' ∘ σ = ρ`, where `ρ'` acts by
-Euclidean isometries, continuously in the group variable. Its principal bundle is the extension of
-structure group `P ×_σ H` of the principal bundle `P` of `s`, and the frame of `[p, h]` is the frame
-of `p` composed with `ρ' h` (`TauCeti.OrthonormalFrameLift.toFrame_extend_mk`). Its body is exposed
-so that the fibre `(s.extend …).P x` unfolds to `Extend s.P σ hσ x` downstream. -/
+/-- The *extension of a lift* {lean}`s` of the orthonormal frame bundle along {lean}`ρ` to a lift
+along {lean}`ρ'`, through a continuous homomorphism {lean}`σ : G →* H` with
+$`\rho' \circ \sigma = \rho`, where {lean}`ρ'` acts by Euclidean isometries, continuously in the
+group variable. Its principal bundle is the extension of structure group $`P \times_\sigma H` of the
+principal bundle {name}`P` of {lean}`s`, and the frame of $`[p, h]` is the frame of $`p` composed
+with $`\rho' h` ({forward}`TauCeti.OrthonormalFrameLift.toFrame_extend_mk`). Its body is exposed so
+that the fibre over $`x` of the principal bundle {name (full := TauCeti.OrthonormalFrameLift.P)}`P`
+of {forward}`TauCeti.OrthonormalFrameLift.extend` applied to {lean}`s` unfolds to
+{lean}`Extend s.P σ hσ` at $`x` downstream. -/
 @[expose]
 noncomputable def extend : OrthonormalFrameLift F E n H ρ' where
   P := Extend s.P σ hσ
@@ -165,8 +180,8 @@ bundle of the lift. -/
 theorem extend_P : (s.extend σ hσ hσρ hρ'n hρ'c).P = Extend s.P σ hσ :=
   (rfl)
 
-/-- **The frame of `[p, h]`** in the extension of a lift is the frame of `p` composed with
-`ρ' h`. -/
+/-- *The frame of $`[p, h]`* in the extension of a lift is the frame of {lean}`p` composed with
+{lean}`ρ' h`. -/
 theorem toFrame_extend_mk (x : X) (p : s.P x) (h : H) (v : Fin n → ℝ) :
     TotalSpace.mk' F ((s.extend σ hσ hσρ hρ'n hρ'c).toFrame ⟨x, Extend.mk σ hσ p h⟩).proj
         (((s.extend σ hσ hσρ hρ'n hρ'c).toFrame ⟨x, Extend.mk σ hσ p h⟩).frame
@@ -175,14 +190,14 @@ theorem toFrame_extend_mk (x : X) (p : s.P x) (h : H) (v : Fin n → ℝ) :
         ((s.toFrame ⟨x, p⟩).frame (WithLp.toLp 2 (ρ' h v))) :=
   extendToFrame_mk s σ hσ hσρ hρ'n x p h v
 
-/-- **The frame of `[p, 1]`** in the extension of a lift is the frame of `p`. -/
+/-- *The frame of $`[p, 1]`* in the extension of a lift is the frame of {lean}`p`. -/
 @[simp]
 theorem toFrame_extend_inl (x : X) (p : s.P x) :
     (s.extend σ hσ hσρ hρ'n hρ'c).toFrame ⟨x, Extend.inl σ hσ p⟩ = s.toFrame ⟨x, p⟩ :=
   OrthonormalFrameBundle.ext_totalSpaceMk fun v ↦ by
     rw [Extend.inl_def, toFrame_extend_mk, map_one, FunLike.coe_one_eq_id, id_eq]
 
-/-- **The frame of `E x` at `[p, 1]`** in the extension of a lift is the frame at `p`. -/
+/-- *The frame of {lean}`E x` at $`[p, 1]`* in the extension of a lift is the frame at {lean}`p`. -/
 @[simp]
 theorem frameAt_extend_inl {x : X} (p : s.P x) :
     (s.extend σ hσ hσρ hρ'n hρ'c).frameAt (Extend.inl σ hσ p) = s.frameAt p := by
@@ -202,9 +217,10 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBun
   (hρ'n : ∀ h v, ‖WithLp.toLp 2 (ρ' h v)‖ = ‖WithLp.toLp 2 v‖)
   (hρ'c : ∀ v, Continuous fun h ↦ ρ' h v)
 
-/-- **Universal property of the extension of a lift.** A lift `t` along `ρ'` receiving a
-continuous `σ`-equivariant fibrewise map `φ` from the principal bundle of `s` that preserves frames
-is equivalent to the extension of `s` along `σ`, by `[p, h] ↦ φ p • h`. -/
+/-- *Universal property of the extension of a lift.* A lift {lean}`t` along {lean}`ρ'` receiving a
+continuous {lean}`σ`-equivariant fibrewise map {lean}`φ` from the principal bundle of {lean}`s` that
+preserves frames is equivalent to the extension of {lean}`s` along {lean}`σ`, by
+$`[p, h] \mapsto \varphi p \cdot h`. -/
 noncomputable def extendEquivOfEquivariant (t : OrthonormalFrameLift F E n H ρ')
     (φ : ∀ x, s.P x → t.P x) (hφ : ∀ x (p : s.P x) (g : G), φ x (op g • p) = op (σ g) • φ x p)
     (hφc : Continuous fun p : TotalSpace G s.P ↦ (⟨p.proj, φ p.proj p.snd⟩ : TotalSpace H t.P))
@@ -247,8 +263,8 @@ theorem extendEquivOfEquivariant_toEquiv_inl (t : OrthonormalFrameLift F E n H �
   simp only [extendEquivOfEquivariant, Extend.principalEquivOfEquivariant_toEquiv]
   exact Extend.equivOfEquivariant_inl σ hσ φ hφ p
 
-/-- **Equivalences of lifts extend**: an equivalence `s ≃ t` of lifts along `ρ` induces an
-equivalence of their extensions along `σ`, sending `[p, h]` to `[φ p, h]`. -/
+/-- *Equivalences of lifts extend*: an equivalence $`s \simeq t` of lifts along {lean}`ρ` induces an
+equivalence of their extensions along {lean}`σ`, sending $`[p, h]` to $`[\varphi p, h]`. -/
 noncomputable def Equiv.extend {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t) :
     (s.extend σ hσ hσρ hρ'n hρ'c).Equiv (t.extend σ hσ hσρ hρ'n hρ'c) where
   toPrincipalBundleEquiv := φ.toPrincipalBundleEquiv.extend σ hσ
@@ -330,11 +346,12 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBun
   (hτρ : ρ''.comp τ = ρ') (hρ''n : ∀ k v, ‖WithLp.toLp 2 (ρ'' k v)‖ = ‖WithLp.toLp 2 v‖)
   (hρ''c : ∀ v, Continuous fun k ↦ ρ'' k v)
 
-/-- **Extending along `σ` and then along `τ` is extending along `τ ∘ σ`**: the extension along
-`τ ∘ σ` is equivalent to the extension along `τ` of the extension along `σ`, by
-`[p, k] ↦ [[p, 1], k]`. On principal bundles this is the inverse of
-`TauCeti.PrincipalBundle.Extend.compEquiv`, so its values are given by
-`TauCeti.PrincipalBundle.Extend.compEquiv_symm_mk` and `compEquiv_symm_inl`. -/
+/-- *Extending along {lean}`σ` and then along {lean}`τ` is extending along $`\tau \circ \sigma`*:
+the extension along $`\tau \circ \sigma` is equivalent to the extension along {lean}`τ` of the
+extension along {lean}`σ`, by $`[p, k] \mapsto [[p, 1], k]`. On principal bundles this is the
+inverse of {name}`TauCeti.PrincipalBundle.Extend.compEquiv`, so its values are given by
+{name}`TauCeti.PrincipalBundle.Extend.compEquiv_symm_mk` and
+{name (full := TauCeti.PrincipalBundle.Extend.compEquiv_symm_inl)}`compEquiv_symm_inl`. -/
 noncomputable def extendCompEquiv :
     (s.extend (τ.comp σ) (hτ.comp hσ) (by rw [← MonoidHom.comp_assoc, hτρ, hσρ]) hρ''n
         hρ''c).Equiv
@@ -377,8 +394,8 @@ theorem extendCompEquiv_toEquiv_inl (x : X) (p : s.P x) :
     Extend.compPrincipalEquiv_toEquiv]
   exact Extend.compEquiv_symm_inl σ hσ τ hτ p
 
-/-- The inverse of `TauCeti.OrthonormalFrameLift.extendCompEquiv` sends `[[p, h], k]` to
-`[p, τ h * k]`. -/
+/-- The inverse of {name}`TauCeti.OrthonormalFrameLift.extendCompEquiv` sends $`[[p, h], k]` to
+$`[p, \tau(h) \cdot k]`. -/
 theorem extendCompEquiv_symm_toEquiv_mk_mk (x : X) (p : s.P x) (h : H) (k : K) :
     (s.extendCompEquiv σ hσ hσρ hρ'n hρ'c τ hτ hτρ hρ''n hρ''c).symm.toEquiv x
         (Extend.mk τ hτ (Extend.mk σ hσ p h) k) =

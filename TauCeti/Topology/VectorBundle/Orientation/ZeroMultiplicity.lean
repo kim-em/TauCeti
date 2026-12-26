@@ -8,80 +8,93 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Local.ZeroClass
 public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
 import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative Euler class of a section vanishing to order `m`
+# The relative Euler class of a section vanishing to order $`m`
 
-Let `E → B` be an oriented real plane bundle with model fibre `ℂ`, such as a complex line bundle
-with its complex orientation, and let `s` be a continuous section nonzero off a set `Z`. Its
-relative Euler class is the pull-back `s^* U ∈ H²(B, B ∖ Z; ℤ)` of the Thom class, whose image in
-`H²(B; ℤ)` is the Euler class of `E`
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_singularCohomologyπ_thomPairMapOfNeZero`). This file
-computes it locally, in a linear trivialization `e` reading the orientation of every fibre over a
-set `V` as the complex orientation of `ℂ`, and then globally, from the components of the zero set.
+Let $`E \to B` be an oriented real plane bundle with model fibre $`\mathbb{C}`, such as a complex
+line bundle with its complex orientation, and let $`s` be a continuous section nonzero off a set
+$`Z`. Its relative Euler class is the pull-back $`s^* U \in H^2(B, B \setminus Z; \mathbb{Z})` of
+the Thom class, whose image in $`H^2(B; \mathbb{Z})` is the Euler class of $`E`
+({name}`TauCeti.VectorBundleOrientation.eulerClass_eq_singularCohomologyπ_thomPairMapOfNeZero`).
+This file computes it locally, in a linear trivialization $`e` reading the orientation of every
+fibre over a set $`V` as the complex orientation of $`\mathbb{C}`, and then globally, from the
+components of the zero set.
 
-**Locally.** Let `Z'` be a set with `V ∩ Z ⊆ Z'`, for instance `Z` itself, or the part of `Z`
-lying near a given component.
+*Locally.* Let $`Z'` be a set with $`V \cap Z \subseteq Z'`, for instance $`Z` itself, or the part
+of $`Z` lying near a given component.
 
-* Restricted to `(V, V ∖ Z')`, the relative Euler class of `s` is the zero class
-  (`ContinuousMap.zeroClass`) of its fibre coordinate `x ↦ (e (s x)).2`
-  (`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_zeroClass_fiberCoord`).
-* Consequently, if the fibre coordinate of `s` on `V` is `u * g ^ m` for a function `u` vanishing
-  nowhere, so that `s` vanishes to order `m` along the zero set of `g`, the restricted relative
-  Euler class is `m` times the zero class of `g`
-  (`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_nsmul_zeroClass`).
+* Restricted to $`(V, V \setminus Z')`, the relative Euler class of $`s` is the zero class
+  ({name}`ContinuousMap.zeroClass`) of its fibre coordinate
+  $`x \mapsto \operatorname{pr}_2(e(s(x)))`
+  ({forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_zeroClass_fiberCoord`).
+* Consequently, if the fibre coordinate of $`s` on $`V` is $`u \cdot g^m` for a function $`u`
+  vanishing nowhere, so that $`s` vanishes to order $`m` along the zero set of $`g`, the restricted
+  relative Euler class is $`m` times the zero class of $`g`
+  ({forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_nsmul_zeroClass`).
 
 The same computation works without a trivialization along a continuous frame. If a map
-`ψ : X → E` reads `ψ x = Φ x (c x)` in a continuous frame `Φ x : ℂ ≃ E_(π (ψ x))` carrying the
-complex orientation to the orientation of each fibre, the pull-back of the Thom class along `ψ` is
-the zero class of the coordinate `c` (`TauCeti.VectorBundleOrientation.`
-`singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass`).
+$`\psi : X \to E` reads $`\psi(x) = \Phi(x)(c(x))` in a continuous frame
+$`\Phi(x) : \mathbb{C} \simeq E_{\pi(\psi(x))}` carrying the complex orientation to the orientation
+of each fibre, the pull-back of the Thom class along $`\psi` is the zero class of the coordinate
+$`c` (in the namespace TauCeti.VectorBundleOrientation:
+{forward (full := TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass)}`singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass`).
 Over a contractible paracompact space such as a disc, every map to a complex line bundle has a
-continuous complex frame along it (`TauCeti.exists_continuous_frame_coordinate`), which carries the
-complex orientation to the canonical orientation of each fibre.
+continuous complex frame along it
+({name (scope := "TauCeti.Topology.VectorBundle.Contractible")}`TauCeti.exists_continuous_frame_coordinate`),
+which carries the complex orientation to the canonical orientation of each fibre.
 
-**Globally.** Let the zeros of `s` lie in the union of finitely many pairwise disjoint closed sets
-`Z i`, each with an open neighbourhood `V i` meeting the union of the `Z j` only in `Z i`, over
-which `s` has the local form `u i * g i ^ m i`. By excision the zero class of `g i` on
-`(V i, V i ∖ Z i)` is the restriction of a unique class `c i ∈ H²(B, B ∖ Z i; ℤ)`. Then the
-relative Euler class of `s` is `∑ i, m i • c i`
-(`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_sum_nsmul`), and the Euler
-class of `E` is the image of this sum in `H²(B; ℤ)`
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul`). The local pieces are added by the
-splitting of relative classes supported on disjoint closed sets
-(`TopCat.eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`).
+*Globally.* Let the zeros of $`s` lie in the union of finitely many pairwise disjoint closed sets
+$`Z_i`, each with an open neighbourhood $`V_i` meeting the union of the $`Z_j` only in $`Z_i`, over
+which $`s` has the local form $`u_i \cdot g_i^{m_i}`. By excision the zero class of $`g_i` on
+$`(V i, V i \setminus Z i)` is the restriction of a unique class
+$`c_i \in H^2(B, B \setminus Z_i; \mathbb{Z})`. Then the relative Euler class of $`s` is
+$`\sum_i m_i \cdot c_i`
+({forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_sum_nsmul`), and the
+Euler class of $`E` is the image of this sum in $`H^2(B; \mathbb{Z})`
+({forward}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul`). The local pieces are added by
+the splitting of relative classes supported on disjoint closed sets
+({name}`TopCat.eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`).
 
-So the Euler class of `E` is the weighted sum of the classes `c i` extending the zero classes of
-the defining functions `g i` of the components. This is one step towards the identity
-`c₁(E) = PD(Σ mₐ Cₐ)` for a complex line bundle with a section vanishing to order `mₐ` along
-components `Cₐ`. When each component is the core of a framed tube and the defining function `g i`
-is close to the normal coordinate of the tube, `‖g i (τ i (x, v)) - v‖ < ‖v‖` for `v ≠ 0` near
-the zero section (for instance when the derivative of `g i` along the fibres of the tube exists
-near the core, is continuous at the core and is the identity there,
-`TauCeti.IsFramedTube.eventually_norm_sub_lt_of_hasFDerivAt`), the class `c i` can be taken to
-be the class pulled back by the Pontryagin–Thom collapse of the tube, its Thom class
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`). When
-moreover there are finitely many cores, with compact sources, pairwise disjoint tubes and a closed
-union, the base is Hausdorff, and the local form `u i * g i ^ m i` holds in complex-linear
-trivializations `e i` (`(e i).IsLinear ℂ`), a complex line `E` is isomorphic to the line bundle
-`O(Σ mₐ Cₐ)` of the cores (`TauCeti.exists_continuousLinearEquiv_tubeDivisorCore`, in a later
-file).
+So the Euler class of $`E` is the weighted sum of the classes $`c_i` extending the zero classes of
+the defining functions $`g_i` of the components. This is one step towards the identity
+$`c_1(E) = \operatorname{PD}(\Sigma m_a C_a)` for a complex line bundle with a section vanishing to
+order $`m_a` along components $`C_a`. When each component is the core of a framed tube and the
+defining function $`g_i` is close to the normal coordinate of the tube,
+$`\|g i (\tau i (x, v)) - v\| < \|v\|` for $`v \ne 0` near the zero section (for instance when the
+derivative of $`g_i` along the fibres of the tube exists near the core, is continuous at the core
+and is the identity there,
+{name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.ZeroClass")}`TauCeti.IsFramedTube.eventually_norm_sub_lt_of_hasFDerivAt`),
+the class $`c_i` can be taken to be the class pulled back by the Pontryagin–Thom collapse of the
+tube, its Thom class
+({name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.EulerClass")}`TauCeti.VectorBundleOrientation.eulerClass_eq_sum_nsmul_pontryaginThomCollapse`).
+When moreover there are finitely many cores, with compact sources, pairwise disjoint tubes and a
+closed union, the base is Hausdorff, and the local form $`u_i \cdot g_i^{m_i}` holds in
+complex-linear trivializations $`e_i` ($`e_i` satisfies {name}`Bundle.Trivialization.IsLinear` over
+$`\mathbb{C}`), a complex line $`E` is isomorphic to the line bundle $`O(\Sigma m_a C_a)` of the
+cores
+({name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.DivisorLine")}`TauCeti.exists_continuousLinearEquiv_tubeDivisorCore`,
+in a later file).
 
 The comparison with the zero class rests on the description of the Thom class over an oriented
-trivializing set as the pull-back of the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` along the fibre
-coordinate (`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairOver_thomClass`), and
-the multiplicity on the multiplicity law of the zero class (`ContinuousMap.zeroClass_mul_pow`). The
-version in a frame instead reads the pull-back of the Thom class along the frame as a class of the
-Thom pair of the product bundle `X × ℂ`, which is determined by its restrictions to the fibres
-(`TauCeti.singularCohomology_prodThomPair_ext`), so that it is the generator of
-`H²(ℂ, ℂ ∖ {0}; ℤ)` pulled back along the projection to `ℂ`
-(`TauCeti.VectorBundleOrientation.singularCohomologyMap_frame_thomClass`).
+trivializing set as the pull-back of the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` along the fibre coordinate
+({name}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairOver_thomClass`), and the
+multiplicity on the multiplicity law of the zero class ({name}`ContinuousMap.zeroClass_mul_pow`).
+The version in a frame instead reads the pull-back of the Thom class along the frame as a class of
+the Thom pair of the product bundle $`X \times \mathbb{C}`, which is determined by its restrictions
+to the fibres ({name}`TauCeti.singularCohomology_prodThomPair_ext`), so that it is the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` pulled back along the projection to
+$`\mathbb{C}` ({forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_frame_thomClass`).
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 and §12 (the Euler class of a section and the Poincaré dual of its zero set).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 5.
 -/
 
@@ -101,13 +114,15 @@ variable {B : Type} [TopologicalSpace B] {E : B → Type} [TopologicalSpace (Tot
   {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.mk' ℂ b (s b))
   (e : Trivialization ℂ (π ℂ E)) [e.IsLinear ℝ]
 
-/-- **The relative Euler class in a local trivialization is the zero class of the fibre
-coordinate.** Let `e` be a linear trivialization of the oriented plane bundle `E` reading the
-orientation of every fibre over a set `V` as the complex orientation of `ℂ`, and let `s` be a
-continuous section nonzero off `Z`. For a set `Z'` with `V ∩ Z ⊆ Z'`, the relative Euler class
-`s^* U ∈ H²(B, B ∖ Z; ℤ)`, restricted to the pair `(V, V ∖ Z')`, is the zero class of the fibre
-coordinate `x ↦ (e (s x)).2` of `s`. The case `Z' = Z` is the restriction along the excision map
-`(V, V ∖ Z) ⟶ (B, B ∖ Z)`; a smaller `Z'` isolates the zeros of `s` lying in `V`. -/
+/-- *The relative Euler class in a local trivialization is the zero class of the fibre coordinate.*
+Let {lean}`e` be a linear trivialization of the oriented plane bundle {lean}`E` reading the
+orientation of every fibre over a set {lean}`V` as the complex orientation of $`\mathbb{C}`, and let
+{lean}`s` be a continuous section nonzero off {lean}`Z`. For a set {lean}`Z'` with
+$`V \cap Z \subseteq Z'`, the relative Euler class $`s^* U \in H^2(B, B \setminus Z; \mathbb{Z})`,
+restricted to the pair $`(V, V \setminus Z')`, is the zero class of the fibre coordinate
+$`x \mapsto \operatorname{pr}_2(e(s(x)))` of {lean}`s`. The case $`Z' = Z` is the restriction along
+the excision map $`(V, V \setminus Z) \longrightarrow (B, B \setminus Z)`; a smaller {lean}`Z'`
+isolates the zeros of {lean}`s` lying in {lean}`V`. -/
 theorem singularCohomologyMap_thomClass_eq_zeroClass_fiberCoord {Z : Set B}
     (hZ : ∀ b ∉ Z, s b ≠ 0) {V Z' : Set B} (hVZ : V ∩ Z'ᶜ ⊆ Zᶜ) (hVe : V ⊆ e.baseSet)
     (ho : ∀ b (hb : b ∈ V), e.mapOrientation (Fin 2) (hVe hb) (o b) = Complex.orientation) :
@@ -131,13 +146,14 @@ theorem singularCohomologyMap_thomClass_eq_zeroClass_fiberCoord {Z : Set B}
     o.singularCohomologyMap_thomPairMapOfNeZero_thomClass Complex.finrank_real_complex hs e hVe ho
       hVZ', ContinuousMap.zeroClass_def]
 
-/-- **The relative Euler class of a section vanishing to order `m`.** Let `e` be a linear
-trivialization of the oriented plane bundle `E` reading the orientation of every fibre over a set
-`V` as the complex orientation of `ℂ`, and let `s` be a continuous section nonzero off `Z`. Let
-`Z'` be a set with `V ∩ Z ⊆ Z'`. If on `V` the fibre coordinate of `s` is `u * g ^ m`, for
-continuous functions `u` vanishing nowhere and `g` nonzero off `Z'`, then the relative Euler class
-`s^* U ∈ H²(B, B ∖ Z; ℤ)`, restricted to the pair `(V, V ∖ Z')`, is `m` times the zero class of
-`g`. -/
+/-- *The relative Euler class of a section vanishing to order {lean}`m`.* Let {lean}`e` be a linear
+trivialization of the oriented plane bundle {lean}`E` reading the orientation of every fibre over a
+set {lean}`V` as the complex orientation of $`\mathbb{C}`, and let {lean}`s` be a continuous section
+nonzero off {lean}`Z`. Let {lean}`Z'` be a set with $`V \cap Z \subseteq Z'`. If on {lean}`V` the
+fibre coordinate of {lean}`s` is $`u \cdot g^m`, for continuous functions {lean}`u` vanishing
+nowhere and {lean}`g` nonzero off {lean}`Z'`, then the relative Euler class
+$`s^* U \in H^2(B, B \setminus Z; \mathbb{Z})`, restricted to the pair $`(V, V \setminus Z')`, is
+{lean}`m` times the zero class of {lean}`g`. -/
 theorem singularCohomologyMap_thomClass_eq_nsmul_zeroClass {Z : Set B}
     (hZ : ∀ b ∉ Z, s b ≠ 0) {V Z' : Set B} (hVZ : V ∩ Z'ᶜ ⊆ Zᶜ) (hVe : V ⊆ e.baseSet)
     (ho : ∀ b (hb : b ∈ V), e.mapOrientation (Fin 2) (hVe hb) (o b) = Complex.orientation)
@@ -154,18 +170,18 @@ theorem singularCohomologyMap_thomClass_eq_nsmul_zeroClass {Z : Set B}
 
 /-! ### Assembly over the components of the zero set -/
 
-/-- **The relative Euler class of a section is the weighted sum of the zero classes of its
-components.** Let `s` be a continuous section of the oriented plane bundle `E`, nonzero off the
-union of finitely many pairwise disjoint closed sets `Z i`. Suppose that each `Z i` has an open
-neighbourhood `V i` meeting the union of the `Z j` only in `Z i`, with a linear trivialization
-`e i` over `V i` reading the orientation as the complex one, in which the fibre coordinate of `s`
-is `u i * g i ^ m i`, for `u i` vanishing nowhere and `g i` nonzero off `Z i`. Let
-`c i ∈ H²(B, B ∖ Z i; ℤ)` be the class restricting to the zero class of `g i` on
-`(V i, V i ∖ Z i)`; it exists and is unique by excision
-(`TopPair.surjective_singularCohomologyMap_excisionMap_of_isClosed_subset`,
-`TopPair.injective_singularCohomologyMap_excisionMap_of_isClosed_subset`). Then the relative Euler
-class `s^* U ∈ H²(B, B ∖ ⋃ i, Z i; ℤ)` is `∑ i, m i • c i`, each `c i` restricted to
-`H²(B, B ∖ ⋃ i, Z i; ℤ)`. -/
+/-- *The relative Euler class of a section is the weighted sum of the zero classes of its
+components.* Let {lean}`s` be a continuous section of the oriented plane bundle {lean}`E`, nonzero
+off the union of finitely many pairwise disjoint closed sets $`Z_i`. Suppose that each $`Z_i` has an
+open neighbourhood $`V_i` meeting the union of the $`Z_j` only in $`Z_i`, with a linear
+trivialization $`e_i` over $`V_i` reading the orientation as the complex one, in which the fibre
+coordinate of {lean}`s` is $`u_i \cdot g_i^{m_i}`, for $`u_i` vanishing nowhere and $`g_i` nonzero
+off $`Z_i`. Let $`c_i \in H^2(B, B \setminus Z_i; \mathbb{Z})` be the class restricting to the zero
+class of $`g_i` on $`(V i, V i \setminus Z i)`; it exists and is unique by excision
+({name}`TopPair.surjective_singularCohomologyMap_excisionMap_of_isClosed_subset`,
+{name}`TopPair.injective_singularCohomologyMap_excisionMap_of_isClosed_subset`). Then the relative
+Euler class $`s^* U \in H^2(B, B \setminus \bigcup_i Z_i; \mathbb{Z})` is $`\sum_i m_i \cdot c_i`,
+each $`c_i` restricted to $`H^2(B, B \setminus \bigcup_i Z_i; \mathbb{Z})`. -/
 theorem singularCohomologyMap_thomClass_eq_sum_nsmul {ι : Type*} [Fintype ι] {Z : ι → Set B}
     (hZc : ∀ i, IsClosed (Z i)) (hZd : Pairwise (Disjoint on Z)) (hZ : ∀ b ∉ ⋃ i, Z i, s b ≠ 0)
     {V : ι → Set B} (hV : ∀ i, IsOpen (V i)) (hZV : ∀ i, Z i ⊆ V i)
@@ -190,12 +206,12 @@ theorem singularCohomologyMap_thomClass_eq_sum_nsmul {ι : Type*} [Fintype ι] {
   rw [map_nsmul, hc i, o.singularCohomologyMap_thomClass_eq_nsmul_zeroClass hs (e i) hZ (hVZ i)
     (hVe i) (ho i) (u i) (g i) (hu i) (hg i) (m i) (hsug i)]
 
-/-- **The Euler class of a plane bundle is the weighted sum of the zero classes of a section.**
-Under the hypotheses of
-`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_sum_nsmul`, the Euler class of
-`E` is `∑ i, m i • c i`, each `c i ∈ H²(B, B ∖ Z i; ℤ)` mapped to `H²(B; ℤ)`: the Euler class is
-computed by the zeros of a section, counted with their multiplicities, one component of the zero
-set at a time. -/
+/-- *The Euler class of a plane bundle is the weighted sum of the zero classes of a section.* Under
+the hypotheses of
+{name}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_sum_nsmul`, the Euler
+class of {lean}`E` is $`\sum_i m_i \cdot c_i`, each $`c_i \in H^2(B, B \setminus Z_i; \mathbb{Z})`
+mapped to $`H^2(B; \mathbb{Z})`: the Euler class is computed by the zeros of a section, counted with
+their multiplicities, one component of the zero set at a time. -/
 theorem eulerClass_eq_sum_nsmul (hs : Continuous fun b ↦ TotalSpace.mk' ℂ b (s b)) {ι : Type*}
     [Fintype ι] {Z : ι → Set B} (hZc : ∀ i, IsClosed (Z i)) (hZd : Pairwise (Disjoint on Z))
     (hZ : ∀ b ∉ ⋃ i, Z i, s b ≠ 0)
@@ -224,12 +240,13 @@ theorem eulerClass_eq_sum_nsmul (hs : Continuous fun b ↦ TotalSpace.mk' ℂ b 
   exact congrArg (m i • ·) (TopCat.singularCohomologyπ_singularCohomologyComplRestrict_apply
     (Set.subset_iUnion Z i) 2 (c i))
 
-/-- **The Thom class read in a continuous frame.** Let `Φ x : ℂ ≃ E_(g x)` be a continuous frame of
-the oriented plane bundle `E` along a map `g : X → B`, carrying the complex orientation of `ℂ` to
-the orientation of every fibre. The frame is a map of pairs
-`(X × ℂ, X × (ℂ ∖ {0})) ⟶ (E, E₀)`, `(x, w) ↦ Φ x w`, and it pulls the Thom class back to the
-generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation, pulled back along the
-projection to `ℂ`. -/
+/-- *The Thom class read in a continuous frame.* Let $`\Phi x : \mathbb{C} \simeq E_{g x}` be a
+continuous frame of the oriented plane bundle {lean}`E` along a map $`g : X \to B`, carrying the
+complex orientation of $`\mathbb{C}` to the orientation of every fibre. The frame is a map of pairs
+$`(X \times \mathbb{C}, X \times (\mathbb{C} \setminus \{0\})) \longrightarrow (E, E_0)`,
+$`(x, w) \mapsto \Phi x w`, and it pulls the Thom class back to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation,
+pulled back along the projection to $`\mathbb{C}`. -/
 theorem singularCohomologyMap_frame_thomClass {X : Type} [TopologicalSpace X] (g : X → B)
     (Φ : ∀ x, ℂ ≃L[ℝ] E (g x))
     (hΦ : Continuous fun q : X × ℂ ↦ TotalSpace.mk' ℂ (g q.1) (Φ q.1 q.2))
@@ -270,13 +287,15 @@ theorem singularCohomologyMap_frame_thomClass {X : Type} [TopologicalSpace X] (g
     ← TopPair.singularCohomologyMap_comp_apply, prodThomPairFiberMap_comp_prodThomPairSnd,
     TopPair.singularCohomologyMap_id, ConcreteCategory.id_apply]
 
-/-- **The relative Euler class of a map read in a continuous frame is the zero class of its
-coordinate.** Let `ψ : X → E` be a continuous map to the total space of the oriented plane bundle
-`E`, nonzero off a set `S`, and let `Φ x : ℂ ≃ E_(π (ψ x))` be a continuous frame of `E` along
-`ψ`, carrying the complex orientation of `ℂ` to the orientation of every fibre, in which
-`ψ x = Φ x (c x)`. Then the pull-back `ψ^* U ∈ H²(X, X ∖ S; ℤ)` of the Thom class along `ψ`, as a
-map of pairs `(X, X ∖ S) ⟶ (E, E₀)`, is the zero class of the coordinate `c`. No trivialization of
-`E` over the image of `ψ` is needed. -/
+/-- *The relative Euler class of a map read in a continuous frame is the zero class of its
+coordinate.* Let $`\psi : X \to E` be a continuous map to the total space of the oriented plane
+bundle {lean}`E`, nonzero off a set {lean}`S`, and let
+$`\Phi(x) : \mathbb{C} \simeq E_{\pi(\psi(x))}` be a continuous frame of {lean}`E` along {lean}`ψ`,
+carrying the complex orientation of $`\mathbb{C}` to the orientation of every fibre, in which
+$`\psi(x) = \Phi(x)(c(x))`. Then the pull-back $`\psi^* U \in H^2(X, X \setminus S; \mathbb{Z})` of
+the Thom class along {lean}`ψ`, as a map of pairs $`(X, X \setminus S) \longrightarrow (E, E_0)`, is
+the zero class of the coordinate {lean}`c`. No trivialization of {lean}`E` over the image of
+{lean}`ψ` is needed. -/
 theorem singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass {X : Type}
     [TopologicalSpace X] (ψ : C(X, TotalSpace ℂ E)) {S : Set X} (hS : ∀ x ∉ S, (ψ x).snd ≠ 0)
     (Φ : ∀ x, ℂ ≃L[ℝ] E (ψ x).proj)

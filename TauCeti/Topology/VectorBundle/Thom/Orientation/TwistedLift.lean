@@ -9,69 +9,83 @@ public import TauCeti.Algebra.Ring.Int.Units
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient
 public import TauCeti.Topology.VectorBundle.Thom.EquivariantCap
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.ChainMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifted orientation-twisted cocycles and the equivariant Thom quasi-isomorphism
 
-Let `E → B` be a real vector bundle of rank `r`, `B'` its orientation double cover, whose points
-are the pairs `p = (b, o)` of a point `b` of `B` and an orientation `o` of `E_b`, and `E'` the
-pull-back of `E` to `B'`. The units `ℤˣ` act on `B'`, `-1` reversing the orientation, and on the
-Thom pair `(E', E'₀)`, `-1` acting by the lift `δ` of the deck involution
-(`neg_one_smul_eq_deckThomPairMap_fst`). Let `R` be any commutative ring, `ℤ` included. Twisted
-cochains of `(E, E₀)` with coefficients in the orientation system `π^*o(E)` lift to cochains of
-`(E', E'₀)` (`thomPairSignCochainMap`). This file shows that the lifted cocycles are the input of
-the equivariant form of the homology Thom isomorphism of `E'`
-(`TauCeti.quasiIso_singularChainsRepCap_thomPair`):
+Let $`E \to B` be a real vector bundle of rank $`r`, $`B'` its orientation double cover, whose
+points are the pairs $`p = (b, o)` of a point $`b` of $`B` and an orientation $`o` of $`E_b`, and
+$`E'` the pull-back of $`E` to $`B'`. The units $`\mathbb{Z}^x` act on $`B'`, $`-1` reversing the
+orientation, and on the Thom pair $`(E', E'_0)`, $`-1` acting by the lift $`\delta` of the deck
+involution
+({name (full := TauCeti.VectorBundleOrientationCover.neg_one_smul_eq_deckThomPairMap_fst)}`neg_one_smul_eq_deckThomPairMap_fst`).
+Let $`R` be any commutative ring, $`\mathbb{Z}` included. Twisted cochains of $`(E, E_0)` with
+coefficients in the orientation system $`\pi^*o(E)` lift to cochains of $`(E', E'_0)`
+({name (full := TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap)}`thomPairSignCochainMap`).
+This file shows that the lifted cocycles are the input of the equivariant form of the homology Thom
+isomorphism of $`E'` ({name}`TauCeti.quasiIso_singularChainsRepCap_thomPair`):
 
-* **Lifted cochains are semi-invariant.** The lift of any twisted cochain `θ` is negated by `δ` at
-  the level of cochains, so `u ∈ ℤˣ` multiplies it by `u`
-  (`isSemiInvariantCochain_thomPairSignCochainMap_f`), and so is the lift of any twisted cocycle
-  (`isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap`). This holds on the nose, not only in
-  cohomology, which is what the equivariant cap product needs; for cochains that are not cocycles
-  it is what makes cohomologous lifted cocycles equivariantly homotopic
-  (`TopPair.singularChainsRepCapHomotopy`).
-* **The equivariant Thom quasi-isomorphism.** Consequently, for a twisted cocycle `φ` whose lifted
-  class is a Thom class of `E'`, the equivariant cap product with the lift of `φ`,
-  `C(E', E'₀; R) ⟶ (R_sign ⊗ C(B'; R))[r]`, is a quasi-isomorphism of complexes of representations
-  of `ℤˣ` (`quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap`).
+* *Lifted cochains are semi-invariant.* The lift of any twisted cochain $`\theta` is negated by
+  $`\delta` at the level of cochains, so $`u \in \mathbb{Z}^x` multiplies it by $`u`
+  ({forward (full := TauCeti.VectorBundleOrientationCover.isSemiInvariantCochain_thomPairSignCochainMap_f)}`isSemiInvariantCochain_thomPairSignCochainMap_f`),
+  and so is the lift of any twisted cocycle
+  ({forward (full := TauCeti.VectorBundleOrientationCover.isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap)}`isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap`).
+  This holds on the nose, not only in cohomology, which is what the equivariant cap product needs;
+  for cochains that are not cocycles it is what makes cohomologous lifted cocycles equivariantly
+  homotopic ({name}`TopPair.singularChainsRepCapHomotopy`).
+* *The equivariant Thom quasi-isomorphism.* Consequently, for a twisted cocycle $`\varphi` whose
+  lifted class is a Thom class of $`E'`, the equivariant cap product with the lift of $`\varphi`,
+  $`C(E', E'_0; R) \longrightarrow (R_{\mathrm{sign}} \otimes C(B'; R))[r]`, is a quasi-isomorphism
+  of complexes of representations of $`\mathbb{Z}^x`
+  ({forward (full := TauCeti.VectorBundleOrientationCover.quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap)}`quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap`).
 
-The action of `ℤˣ` on `(E', E'₀)` is free, and `(E, E₀)` is its quotient
-(`isQuotientCoveringMap_pullbackThomPairMap_fst`), so the relative chains of `(E', E'₀)` and the
-chains of `B'` twisted by the sign representation are complexes of projective representations.
-Taking coinvariants of this quasi-isomorphism therefore identifies the relative homology of
-`(E, E₀)` with the homology of `B` with coefficients in the local system of the sign
-representation (`TopPair.twistedHomologyIsoHomologyCoinvariantsTensorObj`), which is `o(E)`
-(`associatedLocalSystemSignIso`). That identification is not carried out here. Over a ring in
-which `2` is invertible the twisted Thom isomorphism is proved by a transfer instead
-(`thomPairSingularHomologyEquivTwistedHomology`); the argument here needs no such hypothesis.
+The action of $`\mathbb{Z}^x` on $`(E', E'_0)` is free, and $`(E, E_0)` is its quotient
+({name (full := TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_pullbackThomPairMap_fst)}`isQuotientCoveringMap_pullbackThomPairMap_fst`),
+so the relative chains of $`(E', E'_0)` and the chains of $`B'` twisted by the sign representation
+are complexes of projective representations. Taking coinvariants of this quasi-isomorphism therefore
+identifies the relative homology of $`(E, E_0)` with the homology of $`B` with coefficients in the
+local system of the sign representation
+({name}`TopPair.twistedHomologyIsoHomologyCoinvariantsTensorObj`), which is $`o(E)` (the isomorphism
+between the local system associated with the sign representation and the orientation system). That
+identification is not carried out here. Over a ring in which $`2` is invertible the twisted Thom
+isomorphism is proved by a transfer instead
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.TwistedHomology")}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`);
+the argument here needs no such hypothesis.
 
-The base, the fibres and the ring lie in any common universe `w`. The cap product with a
+The base, the fibres and the ring lie in any common universe $`w`. The cap product with a
 semi-invariant cocycle needs the acting group in that universe, so the units act through their copy
-`ULift ℤˣ`, and the sign character is `TauCeti.uliftIntUnitsSign : ULift ℤˣ →* Rˣ`.
+{lean}`ULift ℤˣ`, and the sign character is {name}`TauCeti.uliftIntUnitsSign`, a monoid homomorphism
+from {lean}`ULift ℤˣ` to the units $`R^\times`.
 
 ## Main results
 
-In the namespace `TauCeti.VectorBundleOrientationCover`:
+In the namespace {name}`TauCeti.VectorBundleOrientationCover`:
 
-* `isSemiInvariantCochain_thomPairSignCochainMap_f`: lifted cochains are semi-invariant for the
-  sign character of `ℤˣ`.
-* `isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap`: lifted cocycles are semi-invariant
-  for the sign character of `ℤˣ`.
-* `isThomClass_homologyπ_cyclesMap_thomPairSignCochainMap`: if the lifted class of a twisted
-  cocycle is a Thom class, so is the class of its lift, read in the cochains of `(E', E'₀)`.
-* `quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap`: the equivariant cap product
-  with the lift of a twisted cocycle whose lifted class is a Thom class is a quasi-isomorphism.
-* `exists_isSemiInvariantCocycle_isThomClass`: over every base and every commutative ring, `E'`
-  has a semi-invariant cocycle representing a Thom class, the lift of a cocycle representing the
-  Thom class with coefficients in the orientation system.
+* {forward (full := TauCeti.VectorBundleOrientationCover.isSemiInvariantCochain_thomPairSignCochainMap_f)}`isSemiInvariantCochain_thomPairSignCochainMap_f`:
+  lifted cochains are semi-invariant for the sign character of $`\mathbb{Z}^x`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap)}`isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap`:
+  lifted cocycles are semi-invariant for the sign character of $`\mathbb{Z}^x`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.isThomClass_homologyπ_cyclesMap_thomPairSignCochainMap)}`isThomClass_homologyπ_cyclesMap_thomPairSignCochainMap`:
+  if the lifted class of a twisted cocycle is a Thom class, so is the class of its lift, read in the
+  cochains of $`(E', E'_0)`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap)}`quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap`:
+  the equivariant cap product with the lift of a twisted cocycle whose lifted class is a Thom class
+  is a quasi-isomorphism.
+* {forward (full := TauCeti.VectorBundleOrientationCover.exists_isSemiInvariantCocycle_isThomClass)}`exists_isSemiInvariantCocycle_isThomClass`:
+  over every base and every commutative ring, $`E'` has a semi-invariant cocycle representing a Thom
+  class, the lift of a cocycle representing the Thom class with coefficients in the orientation
+  system.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (the Thom isomorphism) and §12 (the orientation double cover).
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 5, Section 7 (the Thom
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 5, Section 7 (the Thom
   isomorphism with local coefficients).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.H (local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.H (local
   coefficients and the orientation double cover).
 -/
 
@@ -102,10 +116,11 @@ attribute [local instance] instMulActionUnitsIntThomPairFst instMulActionUnitsIn
 -- `TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient`.
 attribute [local instance] thomPairFstMulAction thomPairSndMulAction
 
-/-- **Lifted cochains are semi-invariant for the sign character.** A relative cochain `θ` of
-`(E, E₀)` with coefficients in the orientation system lifts to a cochain of the Thom pair
-`(E', E'₀)` of the orientation cover (`thomPairSignCochainMap`) on which the unit `u` of `ℤˣ`
-acts by multiplication by `u`: the lifted deck involution negates it at the level of cochains. -/
+/-- *Lifted cochains are semi-invariant for the sign character.* A relative cochain {lean}`θ` of
+$`(E, E_0)` with coefficients in the orientation system lifts to a cochain of the Thom pair
+$`(E', E'_0)` of the orientation cover ({name}`thomPairSignCochainMap`) on which the unit $`u` of
+$`\mathbb{Z}^x` acts by multiplication by $`u`: the lifted deck involution negates it at the level
+of cochains. -/
 theorem isSemiInvariantCochain_thomPairSignCochainMap_f {n : ℕ}
     (θ : ((thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) R
       (ModuleCat.of R R)).X n) :
@@ -146,11 +161,11 @@ theorem isSemiInvariantCochain_thomPairSignCochainMap_f {n : ℕ}
     -- As in the case `1`, the two sides differ only in the instances of the composites.
     rfl
 
-/-- **Lifted cocycles are semi-invariant for the sign character.** A relative cocycle `φ` of
-`(E, E₀)` with coefficients in the orientation system lifts to a cocycle of the Thom pair
-`(E', E'₀)` of the orientation cover (`thomPairSignCochainMap`) on which the unit `u` of `ℤˣ`
-acts by multiplication by `u`: its underlying cochain is the lift of the underlying cochain of `φ`
-(`isSemiInvariantCochain_thomPairSignCochainMap_f`). -/
+/-- *Lifted cocycles are semi-invariant for the sign character.* A relative cocycle {lean}`φ` of
+$`(E, E_0)` with coefficients in the orientation system lifts to a cocycle of the Thom pair
+$`(E', E'_0)` of the orientation cover ({name}`thomPairSignCochainMap`) on which the unit $`u` of
+$`\mathbb{Z}^x` acts by multiplication by $`u`: its underlying cochain is the lift of the underlying
+cochain of {lean}`φ` ({name}`isSemiInvariantCochain_thomPairSignCochainMap_f`). -/
 theorem isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap {n : ℕ}
     (φ : ((thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) R
       (ModuleCat.of R R)).cycles n) :
@@ -162,10 +177,10 @@ theorem isSemiInvariantCocycle_cyclesMap_thomPairSignCochainMap {n : ℕ}
   rw [iCycles_cyclesMap_thomPairSignCochainMap, ← thomPairSignCochainMap_f_apply]
   exact isSemiInvariantCochain_thomPairSignCochainMap_f hι R _
 
-/-- If the lifted class `thomPairSignCohomologyMap [φ]` of a relative cocycle `φ` of `(E, E₀)` with
-coefficients in the orientation system is a Thom class of the bundle `E'` pulled back to the
-orientation cover, then so is the class of the lifted cocycle, read in the cochains of the Thom
-pair `(E', E'₀)`. -/
+/-- If the lifted class, the image under {name}`thomPairSignCohomologyMap` of the class $`[\varphi]`
+of a relative cocycle {lean}`φ` of $`(E, E_0)` with coefficients in the orientation system, is a
+Thom class of the bundle $`E'` pulled back to the orientation cover, then so is the class of the
+lifted cocycle, read in the cochains of the Thom pair $`(E', E'_0)`. -/
 theorem isThomClass_homologyπ_cyclesMap_thomPairSignCochainMap
     {φ : ((thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) R
       (ModuleCat.of R R)).cycles (finrank ℝ F)}
@@ -182,12 +197,13 @@ theorem isThomClass_homologyπ_cyclesMap_thomPairSignCochainMap
   rwa [← ConcreteCategory.comp_apply, thomPairSignCohomologyMap_def,
     HomologicalComplex.homologyπ_naturality, ConcreteCategory.comp_apply] at hφ
 
-/-- **The equivariant Thom quasi-isomorphism of the orientation cover.** Let `φ` be a relative
-cocycle of `(E, E₀)` of degree `r` with coefficients in the orientation system, whose lifted class
-`thomPairSignCohomologyMap [φ]` is a Thom class of the bundle `E'` pulled back to the orientation
-cover. Its lift to `(E', E'₀)` is a semi-invariant cocycle, so the equivariant cap product with it,
-`C(E', E'₀; R) ⟶ (R_sign ⊗ C(B'; R))[r]`, is a quasi-isomorphism of complexes of representations
-of `ℤˣ`. -/
+/-- *The equivariant Thom quasi-isomorphism of the orientation cover.* Let {lean}`φ` be a relative
+cocycle of $`(E, E_0)` of degree $`r` with coefficients in the orientation system, whose lifted
+class, the image under {name}`thomPairSignCohomologyMap` of $`[\varphi]`, is a Thom class of the
+bundle $`E'` pulled back to the orientation cover. Its lift to $`(E', E'_0)` is a semi-invariant
+cocycle, so the equivariant cap product with it,
+$`C(E', E'_0; R) \longrightarrow (R_{\mathrm{sign}} \otimes C(B'; R))[r]`, is a quasi-isomorphism
+of complexes of representations of $`\mathbb{Z}^x`. -/
 theorem quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap
     (φ : ((thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) R
       (ModuleCat.of R R)).cycles (finrank ℝ F))
@@ -203,12 +219,12 @@ theorem quasiIso_singularChainsRepCap_cyclesMap_thomPairSignCochainMap
     (isThomClass_homologyπ_cyclesMap_thomPairSignCochainMap hι R hφ)
 
 include hι in
-/-- **A semi-invariant Thom cocycle of the orientation cover.** Over an arbitrary base and for every
-commutative ring `R`, the Thom pair `(E', E'₀)` of the pull-back of `E` to its orientation double
-cover has a relative cocycle of degree `r` which is semi-invariant for the sign character of `ℤˣ`
-(acting through `ULift ℤˣ`) and whose class is a Thom class of `E'`: the lift of a cocycle
-representing the Thom class with coefficients in the orientation system
-(`TauCeti.twistedThomClass`). -/
+/-- *A semi-invariant Thom cocycle of the orientation cover.* Over an arbitrary base and for every
+commutative ring {lean}`R`, the Thom pair $`(E', E'_0)` of the pull-back of {lean}`E` to its
+orientation double cover has a relative cocycle of degree $`r` which is semi-invariant for the sign
+character of $`\mathbb{Z}^x` (acting through {lean}`ULift ℤˣ`) and whose class is a Thom class of
+$`E'`: the lift of a cocycle representing the Thom class with coefficients in the orientation system
+({name}`TauCeti.twistedThomClass`). -/
 theorem exists_isSemiInvariantCocycle_isThomClass [FiniteDimensional ℝ F] :
     ∃ φ : ((thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)
         ).singularCochainComplex (ModuleCat.of R R) R (ModuleCat.of R R)).cycles (finrank ℝ F),

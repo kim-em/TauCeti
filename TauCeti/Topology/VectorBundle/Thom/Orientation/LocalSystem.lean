@@ -11,101 +11,118 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
 import TauCeti.Topology.Connected.PathConnected
 import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-degree homology of a Thom pair and the orientation local system
 
-Let `E → B` be a real vector bundle of rank `r` with Thom pair `(E, E₀)`, `E₀` the complement of
-the zero section. This file identifies the first relative homology group of the Thom pair that can
-be nonzero with the zeroth homology of the base twisted by the orientation local system `o(E)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`), for any ring `K`:
+Let $`E \to B` be a real vector bundle of rank $`r` with Thom pair $`(E, E_0)`, $`E_0` the
+complement of the zero section. This file identifies the first relative homology group of the Thom
+pair that can be nonzero with the zeroth homology of the base twisted by the orientation local
+system $`o(E)` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), for any ring $`K`:
 
-`Hᵣ(E, E₀; K) ≅ H₀(B; o(E) ⊗ K)`
+$`H_r(E, E_0; K) \cong H_0(B; o(E) \otimes K)`
 
-(`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀`). This is the
-bottom degree of the Thom isomorphism with twisted coefficients, `Hⱼ(E, E₀; K) ≅ Hⱼ₋ᵣ(B; o(E))`;
-all degrees are `TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`
-when `2` is invertible in a commutative ring `K`. No orientation of the bundle and no condition on
-the base are needed, and the rank may be zero. An orientation of the bundle trivializes `o(E)`
-(`TauCeti.VectorBundleOrientation.signLocalSystemIso`), which turns the right-hand side into
-`H₀(B; K)`. Without one the twist matters: over a path-connected, locally path-connected base,
-`H₀(B; o(E))` with integral coefficients is `ℤ` for an orientable bundle and `ℤ/2` for a
-nonorientable one, such as the Möbius line over the circle. When `2 = 0` in `K`, as for `ZMod 2`,
-the twist disappears (`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfTwoEqZero`); for
-commutative rings whose only unit is `1` the untwisted form is
-`TauCeti.thomPairSingularHomologyFinrankIso`. With coefficients `ModuleCat.of K K` for a ring `K`
-in the universe of the base and `ι : Type`, the same group is
-`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology`, described by the generators
-`TauCeti.orientedFiberGenerator` of the orientations of the fibres. Across a critical level of a
-Morse–Bott function the relative homology of the sublevels is that of the Thom pair of the negative
-normal bundle, so its lowest group is the zeroth homology of the critical submanifold twisted by the
-orientation of the negative normal bundle.
+({forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀`). This
+is the bottom degree of the Thom isomorphism with twisted coefficients,
+$`H_j(E, E_0; K) \cong H_{j-r}(B; o(E))`; all degrees are
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.TwistedHomology")}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`
+when $`2` is invertible in a commutative ring $`K`. No orientation of the bundle and no condition on
+the base are needed, and the rank may be zero. An orientation of the bundle trivializes $`o(E)`
+({name}`TauCeti.VectorBundleOrientation.signLocalSystemIso`), which turns the right-hand side into
+$`H_0(B; K)`. Without one the twist matters: over a path-connected, locally path-connected base,
+$`H_0(B; o(E))` with integral coefficients is $`\mathbb{Z}` for an orientable bundle and
+$`\mathbb{Z}/2` for a nonorientable one, such as the Möbius line over the circle. When $`2 = 0` in
+$`K`, as for {lean}`ZMod 2`, the twist disappears
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfTwoEqZero`); for commutative rings
+whose only unit is $`1` the untwisted form is
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.RankDegreeHomology")}`TauCeti.thomPairSingularHomologyFinrankIso`.
+With coefficients {name}`ModuleCat.of` applied to $`K` and $`K` for a ring $`K` in the universe of
+the base and {forward_lean}`(ι : Type)`, the same group is
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.RankDegreeHomology")}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology`,
+described by the generators {name}`TauCeti.orientedFiberGenerator` of the orientations of the
+fibres. Across a critical level of a Morse–Bott function the relative homology of the sublevels is
+that of the Thom pair of the negative normal bundle, so its lowest group is the zeroth homology of
+the critical submanifold twisted by the orientation of the negative normal bundle.
 
-The coefficients are `ModuleCat.of K (ULift K)`, lifted to the universe of the fibres of `o(E)`, so
-`K` and the index type `ι` of orientations may live in any universe; for `K = ℤ` and `ι = Fin r`
-these are the integral coefficients `ModuleCat.of ℤ (ULift ℤ)` of singular homology.
+The coefficients are {name}`ModuleCat.of` over $`K` of {name}`ULift` $`K`, lifted to the universe of
+the fibres of $`o(E)`, so $`K` and the index type $`\iota` of orientations may live in any universe;
+for $`K = \mathbb{Z}` and {forward_lean}`ι = Fin r` these are the integral coefficients
+{lean}`ModuleCat.of ℤ (ULift ℤ)` of singular homology.
 
 ## The identification on the fibres
 
-The fibre of `o(E)` over `b` consists of the functions `φ` on the two orientations of `E_b` with
-`φ (-ω) = -φ ω`, and `Hᵣ(E_b, E_b ∖ {0}; K)` is a free `K`-module of rank one. Fix an orientation
-`ωF` of the model fibre `F` and the point class `K ≅ Hᵣ(F, F ∖ {0}; K)`
-(`TauCeti.complZeroPairPointHom`). A linear trivialization `e` at `b` identifies `E_b` with `F`,
-and so identifies the fibre of `o(E)`, by evaluation at the orientation that `e` reads as `ωF`, and
-`Hᵣ(E_b, E_b ∖ {0}; K)` with `K`. This identification does not depend on `e`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_hom`): another
-trivialization changes both identifications by the sign of the determinant of the coordinate
-change, since a linear automorphism acts on `Hᵣ(F, F ∖ {0})` by the sign of its determinant
-(`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`; for the fibre maps of two
-trivializations, `singularHomologyMap_complZeroPairIso_inv_eq_of_mapOrientation_eq` and its `_neg`
-variant in `Bundle.Trivialization`). The only remaining choice is `ωF`, and `-ωF` gives the
-opposite identification
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_neg_hom`).
+The fibre of $`o(E)` over $`b` consists of the functions $`\varphi` on the two orientations of
+$`E_b` with $`\varphi (-\omega) = -\varphi \omega`, and $`H_r(E_b, E_b \setminus \{0\}; K)` is a
+free $`K`-module of rank one. Fix an orientation $`\omega_F` of the model fibre $`F` and the point
+class $`K \cong H_r(F, F \setminus \{0\}; K)` ({name}`TauCeti.complZeroPairPointHom`). A linear
+trivialization $`e` at $`b` identifies $`E_b` with $`F`, and so identifies the fibre of $`o(E)`, by
+evaluation at the orientation that $`e` reads as $`\omega_F`, and
+$`H_r(E_b, E_b \setminus \{0\}; K)` with $`K`. This identification does not depend on $`e`
+({forward}`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_hom`):
+another trivialization changes both identifications by the sign of the determinant of the coordinate
+change, since a linear automorphism acts on $`H_r(F, F \setminus \{0\})` by the sign of its
+determinant ({name}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`; for the fibre maps
+of two trivializations,
+{name (full := Bundle.Trivialization.singularHomologyMap_complZeroPairIso_inv_eq_of_mapOrientation_eq)}`singularHomologyMap_complZeroPairIso_inv_eq_of_mapOrientation_eq`
+and its negated variant
+{name (full := Bundle.Trivialization.singularHomologyMap_complZeroPairIso_inv_eq_neg_of_mapOrientation_eq_neg)}`singularHomologyMap_complZeroPairIso_inv_eq_neg_of_mapOrientation_eq_neg`
+in {name}`Bundle.Trivialization`). The only remaining choice is $`\omega_F`, and $`-\omega_F` gives
+the opposite identification
+({forward}`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_neg_hom`).
 
 ## The proof
 
 The identifications on the fibres followed by the inclusions of the fibre pairs form a cocone from
-`o(E)` to `Hᵣ(E, E₀; K)` (`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyCocone`):
-the class of an orientation `ω` of a fibre, the image of the function with value `1` at `ω`, is
+$`o(E)` to $`H_r(E, E_0; K)`
+({forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyCocone`): the class of an
+orientation $`\omega` of a fibre, the image of the function with value $`1` at $`\omega`, is
 constant along paths in the orientation double cover, because inside a sheet of a trivialization it
-is the image of a fixed class of `Hᵣ(F, F ∖ {0})` under fibre inclusions that induce the same map
-on relative singular homology along paths in the base set (in `Bundle.Trivialization`,
-`singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn`), and
-transport in `o(E)` follows lifts of paths to the cover. This cocone is a colimit
-(`TauCeti.VectorBundleOrientationCover.isColimitThomPairSingularHomologyCocone`): a cocone with
-point `T` gives morphisms `Hᵣ(E_b, E_b ∖ {0}; K) ⟶ T` that are constant along paths when read in a
-trivialization, because the orientations read as `ωF` form a section of the double cover over its
-base set, which lifts paths
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem_map_mk_signLocalSystemFiberEquiv_symm`); such
-morphisms factor uniquely through `Hᵣ(E, E₀; K)`
-(`TauCeti.existsUnique_singularHomology_thomPair_fac`). Zeroth homology with local coefficients is
-also the colimit of the local system
-(`TauCeti.LocalCoefficientSystem.isColimitTwistedHomology₀Cocone`), and the two colimits are
+is the image of a fixed class of $`H_r(F, F \setminus \{0\})` under fibre inclusions that induce the
+same map on relative singular homology along paths in the base set (in
+{name}`Bundle.Trivialization`,
+{name (full := Bundle.Trivialization.singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn)}`singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn`),
+and transport in $`o(E)` follows lifts of paths to the cover. This cocone is a colimit
+({forward}`TauCeti.VectorBundleOrientationCover.isColimitThomPairSingularHomologyCocone`): a cocone
+with point $`T` gives morphisms $`H_r(E_b, E_b \setminus \{0\}; K) \to T` that are constant along
+paths when read in a trivialization, because the orientations read as $`\omega_F` form a section of
+the double cover over its base set, which lifts paths
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem_map_mk_signLocalSystemFiberEquiv_symm`);
+such morphisms factor uniquely through $`H_r(E, E_0; K)`
+({name}`TauCeti.existsUnique_singularHomology_thomPair_fac`). Zeroth homology with local
+coefficients is also the colimit of the local system
+({name}`TauCeti.LocalCoefficientSystem.isColimitTwistedHomology₀Cocone`), and the two colimits are
 isomorphic.
 
 ## Main definitions and results
 
-* `TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology`: the
-  identification of the fibre of `o(E)` over `b` with `Hᵣ(E_b, E_b ∖ {0}; K)`, read in any linear
-  trivialization at `b` (`signLocalSystemFiberIsoSingularHomology_hom` and
-  `signLocalSystemFiberIsoSingularHomology_inv`).
-* `TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyCocone`,
-  `TauCeti.VectorBundleOrientationCover.isColimitThomPairSingularHomologyCocone`: `Hᵣ(E, E₀; K)` is
-  the colimit of `o(E)` over the fundamental groupoid of the base.
-* `TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀`:
-  `Hᵣ(E, E₀; K) ≅ H₀(B; o(E))`, with its values on the fibre classes and on the classes of
-  coefficients at points, in the namespace `TauCeti.VectorBundleOrientationCover`:
-  `singularHomologyMap_fiberThomPairMap_thomPairSingularHomologyIsoTwistedHomology₀_hom` and
-  `ιTwistedHomology₀_thomPairSingularHomologyIsoTwistedHomology₀_inv`; reversing `ωF` negates it
-  (`thomPairSingularHomologyIsoTwistedHomology₀_neg_hom`).
+* {forward}`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology`: the
+  identification of the fibre of $`o(E)` over $`b` with $`H_r(E_b, E_b \setminus \{0\}; K)`, read in
+  any linear trivialization at $`b`
+  ({forward (full := TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_hom)}`signLocalSystemFiberIsoSingularHomology_hom`
+  and
+  {forward (full := TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_inv)}`signLocalSystemFiberIsoSingularHomology_inv`).
+* {forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyCocone`,
+  {forward}`TauCeti.VectorBundleOrientationCover.isColimitThomPairSingularHomologyCocone`:
+  $`H_r(E, E_0; K)` is the colimit of $`o(E)` over the fundamental groupoid of the base.
+* {forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀`:
+  $`H_r(E, E_0; K) \cong H_0(B; o(E))`, with its values on the fibre classes and on the classes of
+  coefficients at points, in the namespace {name}`TauCeti.VectorBundleOrientationCover`:
+  {forward (full := TauCeti.VectorBundleOrientationCover.singularHomologyMap_fiberThomPairMap_thomPairSingularHomologyIsoTwistedHomology₀_hom)}`singularHomologyMap_fiberThomPairMap_thomPairSingularHomologyIsoTwistedHomology₀_hom`
+  and
+  {forward (full := TauCeti.VectorBundleOrientationCover.ιTwistedHomology₀_thomPairSingularHomologyIsoTwistedHomology₀_inv)}`ιTwistedHomology₀_thomPairSingularHomologyIsoTwistedHomology₀_inv`;
+  reversing $`\omega_F` negates it
+  ({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀_neg_hom)}`thomPairSingularHomologyIsoTwistedHomology₀_neg_hom`).
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12 (the Thom isomorphism and the orientation double cover).
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients and the orientation system) and
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients and the orientation system) and
   Section 4.D, Theorem 4D.10 (the Thom isomorphism).
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 7.
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 7.
 -/
 
 public noncomputable section
@@ -124,9 +141,10 @@ variable (K : Type u) [Ring K] {B : Type w} [TopologicalSpace B] {F : Type w}
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   {ι : Type uι} [Fintype ι] (hι : Fintype.card ι = finrank ℝ F) (ωF : Orientation ℝ F ι)
 
-/-- The identification of the fibre of `o(E)` over `b` with `Hᵣ(E_b, E_b ∖ {0}; K)` read in a
-linear trivialization `e`: evaluate at the orientation of `E_b` that `e` reads as `ωF`, then carry
-the point class `K ≅ Hᵣ(F, F ∖ {0}; K)` to the fibre by `e`. -/
+/-- The identification of the fibre of $`o(E)` over {lean}`b` with
+$`H_r(E_b, E_b \setminus \{0\}; K)` read in a linear trivialization {lean}`e`: evaluate at the
+orientation of $`E_b` that {lean}`e` reads as {lean}`ωF`, then carry the point class
+$`K \cong H_r(F, F \setminus \{0\}; K)` to the fibre by {lean}`e`. -/
 private def fiberIsoAt (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B}
     (hb : b ∈ e.baseSet) :
     (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b) ≅
@@ -149,7 +167,7 @@ private theorem fiberIsoAt_hom (e : Trivialization F (π F E)) [e.IsLinear ℝ] 
 
 omit [FiniteDimensional ℝ F] in
 /-- Evaluation at the opposite orientation, read in the lifted coefficients, is the negative of
-evaluation at `o`. -/
+evaluation at {lean}`o`. -/
 private theorem ofHom_signLocalSystemFiberEquiv_neg_trans {b : B} (o : Orientation ℝ (E b) ι) :
     ModuleCat.ofHom (signLocalSystemFiberEquiv (R := K) hι (-o) ≪≫ₗ
         ULift.moduleEquiv.{u, u, max w uι}.symm).toLinearMap =
@@ -161,9 +179,9 @@ private theorem ofHom_signLocalSystemFiberEquiv_neg_trans {b : B} (o : Orientati
         LinearEquiv.trans_apply,
     signLocalSystemFiberEquiv_neg, map_neg]
 
-/-- **The identification does not depend on the trivialization.** Two linear trivializations
-whose base sets contain `b` give the same identification of the fibre of `o(E)` over `b` with
-`Hᵣ(E_b, E_b ∖ {0}; K)`. -/
+/-- *The identification does not depend on the trivialization.* Two linear trivializations whose
+base sets contain {lean}`b` give the same identification of the fibre of $`o(E)` over {lean}`b` with
+$`H_r(E_b, E_b \setminus \{0\}; K)`. -/
 private theorem fiberIsoAt_eq (e e' : Trivialization F (π F E)) [e.IsLinear ℝ] [e'.IsLinear ℝ]
     {b : B} (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet) :
     fiberIsoAt K hι ωF e hb = fiberIsoAt K hι ωF e' hb' := by
@@ -184,12 +202,13 @@ private theorem fiberIsoAt_eq (e e' : Trivialization F (π F E)) [e.IsLinear ℝ
       Preadditive.comp_neg, neg_neg]
 
 variable (E) in
-/-- **The fibre of the orientation local system is the top local homology of the fibre.** The
-fibre of the orientation local system `o(E)` over `b` is identified with `Hᵣ(E_b, E_b ∖ {0}; K)`:
-in any linear trivialization `e` at `b`, evaluate at the orientation of `E_b` that `e` reads as
-`ωF`, then carry the point class `K ≅ Hᵣ(F, F ∖ {0}; K)` to the fibre by `e`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_hom`). The result
-does not depend on `e`. -/
+/-- *The fibre of the orientation local system is the top local homology of the fibre.* The fibre of
+the orientation local system $`o(E)` over {lean}`b` is identified with
+$`H_r(E_b, E_b \setminus \{0\}; K)`: in any linear trivialization $`e` at {lean}`b`, evaluate at the
+orientation of $`E_b` that $`e` reads as {lean}`ωF`, then carry the point class
+$`K \cong H_r(F, F \setminus \{0\}; K)` to the fibre by $`e`
+({forward}`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology_hom`). The
+result does not depend on $`e`. -/
 def signLocalSystemFiberIsoSingularHomology (b : B) :
     (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b) ≅
       (TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularHomology
@@ -201,9 +220,9 @@ private theorem signLocalSystemFiberIsoSingularHomology_eq (e : Trivialization F
     signLocalSystemFiberIsoSingularHomology K E hι ωF b = fiberIsoAt K hι ωF e hb :=
   fiberIsoAt_eq K hι ωF _ e _ hb
 
-/-- In any linear trivialization `e` at `b`, the identification evaluates at the orientation of
-`E_b` that `e` reads as `ωF`, then carries the point class `K ≅ Hᵣ(F, F ∖ {0}; K)` to the fibre by
-`e`. -/
+/-- In any linear trivialization {lean}`e` at {lean}`b`, the identification evaluates at the
+orientation of $`E_b` that {lean}`e` reads as {lean}`ωF`, then carries the point class
+$`K \cong H_r(F, F \setminus \{0\}; K)` to the fibre by {lean}`e`. -/
 theorem signLocalSystemFiberIsoSingularHomology_hom (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {b : B} (hb : b ∈ e.baseSet) :
     (signLocalSystemFiberIsoSingularHomology K E hι ωF b).hom =
@@ -214,9 +233,10 @@ theorem signLocalSystemFiberIsoSingularHomology_hom (e : Trivialization F (π F 
             (ModuleCat.of K (ULift.{max w uι} K)) (finrank ℝ F) := by
   rw [signLocalSystemFiberIsoSingularHomology_eq K hι ωF e hb, fiberIsoAt_hom]
 
-/-- In any linear trivialization `e` at `b`, the inverse identification carries the fibre to
-`Hᵣ(F, F ∖ {0}; K)` by `e`, reads it in `K` through the point class, and takes the element of the
-fibre of `o(E)` with that value at the orientation of `E_b` that `e` reads as `ωF`. -/
+/-- In any linear trivialization {lean}`e` at {lean}`b`, the inverse identification carries the
+fibre to $`H_r(F, F \setminus \{0\}; K)` by {lean}`e`, reads it in {lean}`K` through the point
+class, and takes the element of the fibre of $`o(E)` with that value at the orientation of $`E_b`
+that {lean}`e` reads as {lean}`ωF`. -/
 theorem signLocalSystemFiberIsoSingularHomology_inv (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {b : B} (hb : b ∈ e.baseSet) :
     (signLocalSystemFiberIsoSingularHomology K E hι ωF b).inv =
@@ -229,7 +249,7 @@ theorem signLocalSystemFiberIsoSingularHomology_inv (e : Trivialization F (π F 
     Iso.trans_inv, TopPair.singularHomologyMapIso_inv, Iso.symm_inv, asIso_inv,
     LinearEquiv.toModuleIso_inv, LinearEquiv.trans_symm, LinearEquiv.symm_symm, Category.assoc]
 
-/-- Reversing the orientation `ωF` of the model fibre negates the identification. -/
+/-- Reversing the orientation {lean}`ωF` of the model fibre negates the identification. -/
 @[simp]
 theorem signLocalSystemFiberIsoSingularHomology_neg_hom (b : B) :
     (signLocalSystemFiberIsoSingularHomology K E hι (-ωF) b).hom =
@@ -240,7 +260,7 @@ theorem signLocalSystemFiberIsoSingularHomology_neg_hom (b : B) :
       (FiberBundle.mem_baseSet_trivializationAt' b), Trivialization.mapOrientation_symm_neg,
     ofHom_signLocalSystemFiberEquiv_neg_trans, Preadditive.neg_comp]
 
-/-- Reversing the orientation `ωF` of the model fibre negates the inverse identification. -/
+/-- Reversing the orientation {lean}`ωF` of the model fibre negates the inverse identification. -/
 @[simp]
 theorem signLocalSystemFiberIsoSingularHomology_neg_inv (b : B) :
     (signLocalSystemFiberIsoSingularHomology K E hι (-ωF) b).inv =
@@ -250,8 +270,8 @@ theorem signLocalSystemFiberIsoSingularHomology_neg_inv (b : B) :
 /-! ### The cocone -/
 
 variable (E) in
-/-- The structure map at `b` of the cocone: the identification of the fibre of `o(E)` with
-`Hᵣ(E_b, E_b ∖ {0}; K)` followed by the inclusion of the fibre pair. -/
+/-- The structure map at {lean}`b` of the cocone: the identification of the fibre of $`o(E)` with
+$`H_r(E_b, E_b \setminus \{0\}; K)` followed by the inclusion of the fibre pair. -/
 private def leg (b : B) :
     (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b) ⟶
       (thomPair F E).singularHomology (ModuleCat.of K (ULift.{max w uι} K)) (finrank ℝ F) :=
@@ -259,15 +279,15 @@ private def leg (b : B) :
     TopPair.singularHomologyMap (fiberThomPairMap F E b) (ModuleCat.of K (ULift.{max w uι} K))
       (finrank ℝ F)
 
-/-- The class in `Hᵣ(E, E₀; K)` of a point `(b, ω)` of the orientation double cover: the image of
-the function with value `1` at `ω`. -/
+/-- The class in $`H_r(E, E_0; K)` of a point $`(b, \omega)` of the orientation double cover: the
+image of the function with value $`1` at $`\omega`. -/
 private def fiberClass (p : VectorBundleOrientationCover F E ι) :
     ((thomPair F E).singularHomology (ModuleCat.of K (ULift.{max w uι} K)) (finrank ℝ F) :
       ModuleCat K) :=
   (leg K E hι ωF p.proj).hom ((signLocalSystemFiberEquiv hι p.orientation).symm 1)
 
-/-- The structure map at `b` evaluates at any orientation `o` of `E_b` and multiplies the class of
-`(b, o)`. -/
+/-- The structure map at {lean}`b` evaluates at any orientation {lean}`o` of $`E_b` and multiplies
+the class of $`(b, o)`. -/
 private theorem leg_apply (b : B) (o : Orientation ℝ (E b) ι)
     (ψ : (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b)) :
     (leg K E hι ωF b).hom ψ = signLocalSystemFiberEquiv hι o ψ • fiberClass K hι ωF ⟨b, o⟩ := by
@@ -276,8 +296,8 @@ private theorem leg_apply (b : B) (o : Orientation ℝ (E b) ι)
   conv_lhs => rw [h]
   rw [map_smul, fiberClass]
 
-/-- The point class `K ≅ Hᵣ(F, F ∖ {0}; K)` carried into `Hᵣ(E, E₀; K)` by the fibre over `b` of
-a linear trivialization. -/
+/-- The point class $`K \cong H_r(F, F \setminus \{0\}; K)` carried into $`H_r(E, E_0; K)` by the
+fibre over {lean}`b` of a linear trivialization. -/
 private abbrev trivializationClass (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B}
     (hb : b ∈ e.baseSet) :
     ((thomPair F E).singularHomology (ModuleCat.of K (ULift.{max w uι} K)) (finrank ℝ F) :
@@ -287,8 +307,8 @@ private abbrev trivializationClass (e : Trivialization F (π F E)) [e.IsLinear �
     (complZeroPairPointHom (ModuleCat.of K (ULift.{max w uι} K)) F (finrank ℝ F) rfl
       (ULift.up 1))
 
-/-- In a trivialization reading the orientation of `p` as `ωF`, the class of `p` is the point
-class carried by the trivialization. -/
+/-- In a trivialization reading the orientation of {lean}`p` as {lean}`ωF`, the class of {lean}`p`
+is the point class carried by the trivialization. -/
 private theorem fiberClass_of_eq (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {p : VectorBundleOrientationCover F E ι} (hp : p.proj ∈ e.baseSet)
     (ho : e.mapOrientation ι hp p.orientation = ωF) :
@@ -299,8 +319,8 @@ private theorem fiberClass_of_eq (e : Trivialization F (π F E)) [e.IsLinear ℝ
     trivializationClass, TopPair.singularHomologyMap_comp]
   simp
 
-/-- In a trivialization reading the orientation of `p` as `-ωF`, the class of `p` is minus the
-point class carried by the trivialization. -/
+/-- In a trivialization reading the orientation of {lean}`p` as {lean}`-ωF`, the class of {lean}`p`
+is minus the point class carried by the trivialization. -/
 private theorem fiberClass_of_eq_neg (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {p : VectorBundleOrientationCover F E ι} (hp : p.proj ∈ e.baseSet)
     (ho : e.mapOrientation ι hp p.orientation = -ωF) :
@@ -311,7 +331,7 @@ private theorem fiberClass_of_eq_neg (e : Trivialization F (π F E)) [e.IsLinear
     TopPair.singularHomologyMap_comp]
   simp
 
-/-- **The class of an orientation is constant along paths in the orientation double cover.** -/
+/-- *The class of an orientation is constant along paths in the orientation double cover.* -/
 private theorem fiberClass_eq_of_joined {p q : VectorBundleOrientationCover F E ι}
     (hpq : Joined p q) : fiberClass K hι ωF p = fiberClass K hι ωF q := by
   obtain ⟨Γ⟩ := hpq
@@ -345,8 +365,8 @@ private theorem fiberClass_eq_of_joined {p q : VectorBundleOrientationCover F E 
   · rw [fiberClass_of_eq_neg K hι ωF e ha (hao.trans h),
       fiberClass_of_eq_neg K hι ωF e hb (hbo.trans h), hκ]
 
-/-- **The fibre classes are compatible with transport in `o(E)`.** The identification of the
-fibre of `o(E)` with `Hᵣ(E_b, E_b ∖ {0}; K)`, followed by the inclusion of the fibre pair, is
+/-- *The fibre classes are compatible with transport in $`o(E)`.* The identification of the fibre of
+$`o(E)` with $`H_r(E_b, E_b \setminus \{0\}; K)`, followed by the inclusion of the fibre pair, is
 compatible with transport along paths in the base: the class of an orientation of a fibre is
 constant along paths in the orientation double cover. -/
 @[reassoc]
@@ -376,10 +396,10 @@ theorem signLocalSystem_map_comp_signLocalSystemFiberIsoSingularHomology_hom_com
     fiberClass_eq_of_joined K hι ωF hj]
 
 variable (E) in
-/-- **The cocone of fibre classes.** The identifications of the fibres of the orientation local
-system `o(E)` with the groups `Hᵣ(E_b, E_b ∖ {0}; K)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology`), followed by the
-inclusions of the fibre pairs, form a cocone from `o(E)` to `Hᵣ(E, E₀; K)`. -/
+/-- *The cocone of fibre classes.* The identifications of the fibres of the orientation local system
+$`o(E)` with the groups $`H_r(E_b, E_b \setminus \{0\}; K)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology`), followed by
+the inclusions of the fibre pairs, form a cocone from $`o(E)` to $`H_r(E, E_0; K)`. -/
 -- The cocone point must compute to the homology of the Thom pair in the signatures comparing the
 -- structure maps with the fibre inclusions.
 @[expose]
@@ -401,7 +421,7 @@ theorem thomPairSingularHomologyCocone_pt :
   (rfl)
 
 variable (E) in
-/-- The structure map of the cocone at `x` is the identification of the fibre followed by the
+/-- The structure map of the cocone at {lean}`x` is the identification of the fibre followed by the
 inclusion of the fibre pair. -/
 @[simp]
 theorem thomPairSingularHomologyCocone_ι_app (x : FundamentalGroupoid (TopCat.of B)) :
@@ -412,9 +432,9 @@ theorem thomPairSingularHomologyCocone_ι_app (x : FundamentalGroupoid (TopCat.o
   (rfl)
 
 variable (E) in
-/-- **`Hᵣ(E, E₀; K)` is the colimit of the orientation local system.** The cocone of fibre classes
-(`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyCocone`) exhibits `Hᵣ(E, E₀; K)` as
-the colimit of `o(E)` over the fundamental groupoid of the base. -/
+/-- *$`H_r(E, E_0; K)` is the colimit of the orientation local system.* The cocone of fibre classes
+({name}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyCocone`) exhibits
+$`H_r(E, E_0; K)` as the colimit of $`o(E)` over the fundamental groupoid of the base. -/
 def isColimitThomPairSingularHomologyCocone :
     IsColimit (thomPairSingularHomologyCocone K E hι ωF) :=
   IsColimit.ofExistsUnique fun s ↦ by
@@ -464,24 +484,25 @@ def isColimitThomPairSingularHomologyCocone :
       exact (Category.assoc _ _ _).symm
 
 variable (E) in
-/-- **The rank-degree homology of the Thom pair is the zeroth homology twisted by the orientation
-local system.** For a real vector bundle `E → B` of rank `r` and a ring `K`,
-`Hᵣ(E, E₀; K) ≅ H₀(B; o(E) ⊗ K)`, where `o(E)` is the orientation local system. The isomorphism
-depends on an orientation `ωF` of the model fibre, through the identification of each fibre of
-`o(E)` with `Hᵣ(E_b, E_b ∖ {0}; K)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology`); the opposite
+/-- *The rank-degree homology of the Thom pair is the zeroth homology twisted by the orientation
+local system.* For a real vector bundle $`E \to B` of rank $`r` and a ring {lean}`K`,
+$`H_r(E, E_0; K) \cong H_0(B; o(E) \otimes K)`, where $`o(E)` is the orientation local system. The
+isomorphism depends on an orientation {lean}`ωF` of the model fibre, through the identification of
+each fibre of $`o(E)` with $`H_r(E_b, E_b \setminus \{0\}; K)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemFiberIsoSingularHomology`); the opposite
 orientation gives the opposite isomorphism
-(`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀_neg_hom`). The
-base is arbitrary and the bundle need not be orientable. -/
+({forward}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀_neg_hom`).
+The base is arbitrary and the bundle need not be orientable. -/
 def thomPairSingularHomologyIsoTwistedHomology₀ :
     (thomPair F E).singularHomology (ModuleCat.of K (ULift.{max w uι} K)) (finrank ℝ F) ≅
       LocalCoefficientSystem.twistedHomology (signLocalSystem F E K hι) 0 :=
   (isColimitThomPairSingularHomologyCocone K E hι ωF).coconePointUniqueUpToIso
     (LocalCoefficientSystem.isColimitTwistedHomology₀Cocone _)
 
-/-- **The isomorphism on the fibres.** The inclusion of the fibre pair over `b`, followed by
-`Hᵣ(E, E₀; K) ≅ H₀(B; o(E))`, is the identification of `Hᵣ(E_b, E_b ∖ {0}; K)` with the fibre of
-`o(E)` over `b`, followed by the class of a coefficient at `b` in twisted zeroth homology. -/
+/-- *The isomorphism on the fibres.* The inclusion of the fibre pair over {lean}`b`, followed by
+$`H_r(E, E_0; K) \cong H_0(B; o(E))`, is the identification of $`H_r(E_b, E_b \setminus \{0\}; K)`
+with the fibre of $`o(E)` over {lean}`b`, followed by the class of a coefficient at {lean}`b` in
+twisted zeroth homology. -/
 @[reassoc (attr := simp)]
 theorem singularHomologyMap_fiberThomPairMap_thomPairSingularHomologyIsoTwistedHomology₀_hom
     (b : B) :
@@ -494,9 +515,9 @@ theorem singularHomologyMap_fiberThomPairMap_thomPairSingularHomologyIsoTwistedH
   exact (isColimitThomPairSingularHomologyCocone K E hι ωF).comp_coconePointUniqueUpToIso_hom
     (LocalCoefficientSystem.isColimitTwistedHomology₀Cocone _) (FundamentalGroupoid.mk b)
 
-/-- The class of a coefficient at `b` in twisted zeroth homology corresponds, under
-`H₀(B; o(E)) ≅ Hᵣ(E, E₀; K)`, to its image in `Hᵣ(E_b, E_b ∖ {0}; K)` followed by the inclusion of
-the fibre pair. -/
+/-- The class of a coefficient at {lean}`b` in twisted zeroth homology corresponds, under
+$`H_0(B; o(E)) \cong H_r(E, E_0; K)`, to its image in $`H_r(E_b, E_b \setminus \{0\}; K)` followed
+by the inclusion of the fibre pair. -/
 @[reassoc (attr := simp)]
 theorem ιTwistedHomology₀_thomPairSingularHomologyIsoTwistedHomology₀_inv (b : B) :
     LocalCoefficientSystem.ιTwistedHomology₀ (signLocalSystem F E K hι) b ≫
@@ -509,14 +530,14 @@ theorem ιTwistedHomology₀_thomPairSingularHomologyIsoTwistedHomology₀_inv (
   exact (isColimitThomPairSingularHomologyCocone K E hι ωF).comp_coconePointUniqueUpToIso_inv
     (LocalCoefficientSystem.isColimitTwistedHomology₀Cocone _) (FundamentalGroupoid.mk b)
 
-/-- Reversing the orientation `ωF` of the model fibre negates the isomorphism. -/
+/-- Reversing the orientation {lean}`ωF` of the model fibre negates the isomorphism. -/
 @[simp]
 theorem thomPairSingularHomologyIsoTwistedHomology₀_neg_hom :
     (thomPairSingularHomologyIsoTwistedHomology₀ K E hι (-ωF)).hom =
       -(thomPairSingularHomologyIsoTwistedHomology₀ K E hι ωF).hom :=
   singularHomology_thomPair_hom_ext fun b ↦ by simp
 
-/-- Reversing the orientation `ωF` of the model fibre negates the inverse isomorphism. -/
+/-- Reversing the orientation {lean}`ωF` of the model fibre negates the inverse isomorphism. -/
 @[simp]
 theorem thomPairSingularHomologyIsoTwistedHomology₀_neg_inv :
     (thomPairSingularHomologyIsoTwistedHomology₀ K E hι (-ωF)).inv =

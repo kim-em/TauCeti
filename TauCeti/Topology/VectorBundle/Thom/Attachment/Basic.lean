@@ -10,66 +10,74 @@ public import TauCeti.Topology.VectorBundle.Thom.Attachment.Single
 import Mathlib.Logic.Equiv.Fin.Basic
 import TauCeti.AlgebraicTopology.Cohomology.Triple
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching finite families of disc bundles and Thom-pair decompositions
 
-Let `Eᵢ → Bᵢ` (`i : ι`, `[Finite ι]`) be a finite family of real vector bundles equipped with fibre
-gauges `ρᵢ : TotalSpace (F i) (E i) → ℝ` (`TauCeti.IsFiberGauge`), with disc bundles
-`D_{ρᵢ}(Eᵢ) = {ρᵢ ≤ 1}` and sphere bundles `S_{ρᵢ}(Eᵢ) = {ρᵢ = 1}` (`TauCeti.gaugeDiscBundle`,
-`TauCeti.gaugeSphereBundle`). This covers unit fibre norms (`TauCeti.isFiberGauge_norm`),
-rescalings by continuous positive radius functions `rᵢ : Bᵢ → ℝ`
-(`TauCeti.IsFiberGauge.div_comp_proj`), and quadratic-form / Morse–Bott normal Hessian gauges
-(`TauCeti.isFiberGauge_sqrt`).
+Let $`E_i \to B_i` ($`i : \iota`, {forward_lean}`[Finite ι]`) be a finite family of real vector
+bundles equipped with fibre gauges $`\rho_i : \operatorname{TotalSpace}(F(i), E(i)) \to \mathbb{R}`
+({name}`TauCeti.IsFiberGauge`), with disc bundles $`D_{\rho_i}(E_i) = \{\rho_i \le 1\}` and sphere
+bundles $`S_{\rho_i}(E_i) = \{\rho_i = 1\}` ({name}`TauCeti.gaugeDiscBundle`,
+{name}`TauCeti.gaugeSphereBundle`). This covers unit fibre norms
+({name}`TauCeti.isFiberGauge_norm`), rescalings by continuous positive radius functions
+$`r_i : B_i \to \mathbb{R}` ({name}`TauCeti.IsFiberGauge.div_comp_proj`), and quadratic-form /
+Morse–Bott normal Hessian gauges ({name}`TauCeti.isFiberGauge_sqrt`).
 
-Suppose `Z` is obtained from a closed subset `X` by attaching `D_{ρᵢ}(Eᵢ)` along `S_{ρᵢ}(Eᵢ)`
-through closed embeddings `fᵢ : (D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ)) ⟶ (Z, X)` whose open disc interiors
-`fᵢ(D_{ρᵢ}(Eᵢ)) \ X` are pairwise disjoint (while their attaching sphere images inside `X` may
-overlap arbitrarily). This file proves that the maps `fᵢ` induce direct-sum decompositions on
-relative singular homology and cohomology in every degree, and identifies each summand with the
-Thom pair `(Eᵢ, (Eᵢ)₀)`:
+Suppose $`Z` is obtained from a closed subset $`X` by attaching $`D_{\rho_i}(E_i)` along
+$`S_{\rho_i}(E_i)` through closed embeddings
+$`f_i : (D_{\rho_i}(E_i), S_{\rho_i}(E_i)) \longrightarrow (Z, X)` whose open disc interiors
+$`f_i(D_{\rho_i}(E_i)) \setminus X` are pairwise disjoint (while their attaching sphere images
+inside $`X` may overlap arbitrarily). This file proves that the maps $`f_i` induce direct-sum
+decompositions on relative singular homology and cohomology in every degree, and identifies each
+summand with the Thom pair $`(E_i, (E_i)_0)`:
 
-* **Direct-sum isomorphism on relative singular homology**
-  (`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles`,
-  `TauCeti.singularHomologyIsoThomPairsOfAttachGaugeDiscBundles`):
-  `⨁ᵢ Hₙ(Eᵢ, (Eᵢ)₀; R) ≅ Hₙ(Z, X; R)`.
-* **Direct-sum isomorphism on relative singular cohomology**
-  (`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_gaugeDiscBundles`,
-  `TauCeti.singularCohomologyIsoThomPairsOfAttachGaugeDiscBundles`):
-  `Hⁿ(Z, X; R, M) ≅ ⨁ᵢ Hⁿ(Eᵢ, (Eᵢ)₀; R, M)`.
-* **Ambient strong deformation retract**
-  (`TauCeti.singularHomologyIsoThomPairsOfDeformationRetractAttachGaugeDiscBundles`): when `Y`
-  contains `Z` and strong deformation retracts onto `Z`, `⨁ᵢ Hₙ(Eᵢ, (Eᵢ)₀; R) ≅ Hₙ(Y, X; R)`, and
-  the attaching maps followed by the inclusion into `(Y, X)` induce isomorphisms
-  `⨁ᵢ Hₙ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ); R) ≅ Hₙ(Y, X; R)` and
-  `Hⁿ(Y, X; R, M) ≅ ⨁ᵢ Hⁿ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ); R, M)`
-  (`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles`,
-  `TauCeti.isIso_biproductLift_singularCohomologyMap_of_homotopyRel_attach_gaugeDiscBundles`).
-  The same holds when the disc bundles are given by maps `gᵢ` into an ambient space whose
+* *Direct-sum isomorphism on relative singular homology*
+  ({forward}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles`,
+  {forward}`TauCeti.singularHomologyIsoThomPairsOfAttachGaugeDiscBundles`):
+  $`\bigoplus_i H_n(E_i, (E_i)_0; R) \cong H_n(Z, X; R)`.
+* *Direct-sum isomorphism on relative singular cohomology*
+  ({forward}`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_gaugeDiscBundles`,
+  {forward}`TauCeti.singularCohomologyIsoThomPairsOfAttachGaugeDiscBundles`):
+  $`H^n(Z, X; R, M) \cong \bigoplus_i H^n(E_i, (E_i)_0; R, M)`.
+* *Ambient strong deformation retract*
+  ({forward}`TauCeti.singularHomologyIsoThomPairsOfDeformationRetractAttachGaugeDiscBundles`): when
+  $`Y` contains $`Z` and strong deformation retracts onto $`Z`,
+  $`\bigoplus_i H_n(E_i, (E_i)_0; R) \cong H_n(Y, X; R)`, and the attaching maps followed by the
+  inclusion into $`(Y, X)` induce isomorphisms
+  $`\bigoplus_i H_n(D_{\rho_i}(E_i), S_{\rho_i}(E_i); R) \cong H_n(Y, X; R)` and
+  $`H^n(Y, X; R, M) \cong \bigoplus_i H^n(D_{\rho_i}(E_i), S_{\rho_i}(E_i); R, M)`
+  ({forward}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles`,
+  {forward}`TauCeti.isIso_biproductLift_singularCohomologyMap_of_homotopyRel_attach_gaugeDiscBundles`).
+  The same holds when the disc bundles are given by maps $`g_i` into an ambient space whose
   restrictions to the disc bundles are closed embeddings
-  (`TauCeti.exists_isIso_of_homotopyRel_attach_gaugeDiscBundles`).
-* **A single attached disc bundle**
-  (`TauCeti.exists_isIso_of_homotopyRel_attach_discBundle`,
-  `TauCeti.exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle`,
-  `TauCeti.exists_isIso_singularCohomologyMap_of_homotopyRel_attach_discBundle`): if a space `T`
-  strong deformation retracts onto a closed subset `A` with a disc bundle attached along `S_ρ(E)`
-  by a closed embedding of `D_ρ(E)` into `T`, then the relative homology and cohomology of `(T, A)`
-  are those of `(D_ρ(E), S_ρ(E))`. This is the case of a family indexed by `Unit`.
+  ({forward}`TauCeti.exists_isIso_of_homotopyRel_attach_gaugeDiscBundles`).
+* *A single attached disc bundle* ({forward}`TauCeti.exists_isIso_of_homotopyRel_attach_discBundle`,
+  {forward}`TauCeti.exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle`,
+  {forward}`TauCeti.exists_isIso_singularCohomologyMap_of_homotopyRel_attach_discBundle`): if a
+  space $`T` strong deformation retracts onto a closed subset $`A` with a disc bundle attached along
+  $`S_{\rho}(E)` by a closed embedding of $`D_{\rho}(E)` into $`T`, then the relative homology and
+  cohomology of $`(T, A)` are those of $`(D_{\rho}(E), S_{\rho}(E))`. This is the case of a family
+  indexed by {name}`Unit`.
 
-For a family indexed by `Option α`, let `X'` be the union of `X` with the images of `f (some j)`.
-Because each `f (some j)` is a closed embedding and `α` is finite, `X'` is closed in `Z`, and the
-remaining bundle `f none` meets `X'` only along its sphere bundle. In the long exact sequence of the
-triple `(Z, X', X)`, the map from `(D_{ρ_none}(E_none), S_{ρ_none}(E_none))` into `(Z, X)` lifts
-the isomorphism onto `(Z, X')` in every degree, splitting the triple sequence in both homology
-(`TauCeti.TopTriple.isIso_biprod_desc_singularHomology`) and cohomology
-(`TauCeti.TopTriple.isIso_biprod_lift_singularCohomology`).
+For a family indexed by {forward_lean}`Option α`, let $`X'` be the union of $`X` with the images of
+$`f(\operatorname{some}(j))`. Because each $`f(\operatorname{some}(j))` is a closed embedding and
+$`\alpha` is finite, $`X'` is closed in $`Z`, and the remaining bundle $`f(\operatorname{none})`
+meets $`X'` only along its sphere bundle. In the long exact sequence of the triple $`(Z, X', X)`,
+the map from
+$`(D_{\rho_{\mathrm{none}}}(E_{\mathrm{none}}), S_{\rho_{\mathrm{none}}}(E_{\mathrm{none}}))` into
+$`(Z, X)` lifts the isomorphism onto $`(Z, X')` in every degree, splitting the triple sequence in
+both homology ({name}`TauCeti.TopTriple.isIso_biprod_desc_singularHomology`) and cohomology
+({name}`TauCeti.TopTriple.isIso_biprod_lift_singularCohomology`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §3 and §5.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), §2.1 and §4.D.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), §2.1 and §4.D.
 -/
 
 noncomputable section
@@ -343,12 +351,14 @@ variable {Z : Type w} [TopologicalSpace Z] {X : Set Z}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Attaching a finite family of gauge disc bundles induces direct-sum isomorphisms on relative
-singular homology.** Let `Eᵢ → Bᵢ` (`i : ι`, `[Finite ι]`) be real vector bundles equipped with
-fibre gauges `ρᵢ`, `X` a closed subset of `Z`, and `fᵢ : (D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ)) ⟶ (Z, X)` closed
-embeddings whose images meet `X` only along `S_{ρᵢ}(Eᵢ)`, whose open disc interiors
-`fᵢ(D_{ρᵢ}(Eᵢ)) \ X` are pairwise disjoint, and which together with `X` cover `Z`. Then
-`⨁ᵢ Hₙ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ); R) ⟶ Hₙ(Z, X; R)` is an isomorphism in every degree. -/
+/-- *Attaching a finite family of gauge disc bundles induces direct-sum isomorphisms on relative
+singular homology.* Let $`E_i \to B_i` ($`i : \iota`, {lean}`[Finite ι]`) be real vector bundles
+equipped with fibre gauges $`\rho_i`, {lean}`X` a closed subset of {lean}`Z`, and
+$`f_i : (D_{\rho_i}(E_i), S_{\rho_i}(E_i)) \longrightarrow (Z, X)` closed embeddings whose images
+meet {lean}`X` only along $`S_{\rho_i}(E_i)`, whose open disc interiors
+$`f_i(D_{\rho_i}(E_i)) \setminus X` are pairwise disjoint, and which together with {lean}`X` cover
+{lean}`Z`. Then $`\bigoplus_i H_n(D_{\rho_i}(E_i), S_{\rho_i}(E_i); R) \longrightarrow H_n(Z, X; R)`
+is an isomorphism in every degree. -/
 theorem isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles
     [HasFiniteBiproducts C] (R : C) (n : ℕ) :
     IsIso (biproduct.desc fun i ↦ TopPair.singularHomologyMap (f i) R n) := by
@@ -358,10 +368,11 @@ theorem isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles
     (isIso_biproductDesc_fin R n m (D.reindex e.symm))
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Attaching a finite family of gauge disc bundles induces direct-sum isomorphisms on relative
-singular cohomology.** Under the hypotheses of
-`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles`,
-`Hⁿ(Z, X; R, M) ⟶ ⨁ᵢ Hⁿ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ); R, M)` is an isomorphism in every degree. -/
+/-- *Attaching a finite family of gauge disc bundles induces direct-sum isomorphisms on relative
+singular cohomology.* Under the hypotheses of
+{name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles`,
+$`H^n(Z, X; R, M) \longrightarrow \bigoplus_i H^n(D_{\rho_i}(E_i), S_{\rho_i}(E_i); R, M)` is an
+isomorphism in every degree. -/
 theorem isIso_biproductLift_singularCohomologyMap_of_attach_gaugeDiscBundles
     (R : C) (k : Type*) [Ring k] [Linear k C] (M : C) (n : ℕ) :
     IsIso (biproduct.lift fun i ↦
@@ -371,8 +382,8 @@ theorem isIso_biproductLift_singularCohomologyMap_of_attach_gaugeDiscBundles
   exact (isIso_biproductLift_iff_of_equiv e.symm).1
     (isIso_biproductLift_fin R k M n m (D.reindex e.symm))
 
-/-- **Thom-pair homology decomposition of a finite gauge disc-bundle attachment**:
-`⨁ᵢ Hₙ(Eᵢ, (Eᵢ)₀; R) ≅ Hₙ(Z, X; R)`. -/
+/-- *Thom-pair homology decomposition of a finite gauge disc-bundle attachment*:
+$`\bigoplus_i H_n(E_i, (E_i)_0; R) \cong H_n(Z, X; R)`. -/
 def singularHomologyIsoThomPairsOfAttachGaugeDiscBundles [HasFiniteBiproducts C] (R : C) (n : ℕ) :
     (⨁ fun i ↦ (thomPair (F i) (E i)).singularHomology R n) ≅
       (TopPair.ofSubset (X := TopCat.of Z) X).singularHomology R n :=
@@ -396,8 +407,8 @@ theorem singularHomologyMap_gaugeDiscSpherePairMap_comp_ι_isoThomPairs_hom
     hρ hf hX hfX hdisj hfcover R n
   simp [singularHomologyIsoThomPairsOfAttachGaugeDiscBundles]
 
-/-- **Thom-pair cohomology decomposition of a finite gauge disc-bundle attachment**:
-`Hⁿ(Z, X; R, M) ≅ ⨁ᵢ Hⁿ(Eᵢ, (Eᵢ)₀; R, M)`. -/
+/-- *Thom-pair cohomology decomposition of a finite gauge disc-bundle attachment*:
+$`H^n(Z, X; R, M) \cong \bigoplus_i H^n(E_i, (E_i)_0; R, M)`. -/
 def singularCohomologyIsoThomPairsOfAttachGaugeDiscBundles
     (R : C) (k : Type*) [Ring k] [Linear k C] (M : C) (n : ℕ) :
     (TopPair.ofSubset (X := TopCat.of Z) X).singularCohomology R k M n ≅
@@ -506,13 +517,14 @@ private lemma union_iUnion_range_comp_ofSubsetPreimageValIso_inv :
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] [HasFiniteBiproducts C]
 
-/-- **Thom-pair homology across an ambient strong deformation retract onto an attached disc-bundle
-complex.** Let `X ⊆ Z ⊆ Y` be nested subsets of `M` such that `X` is closed in `Z`, `Z` is obtained
-from `X` by attaching a finite family of gauge disc bundles `D_{ρᵢ}(Eᵢ)` along `S_{ρᵢ}(Eᵢ)`, and
-`Y` strong deformation retracts onto `Z`. Then `⨁ᵢ Hₙ(Eᵢ, (Eᵢ)₀; R) ≅ Hₙ(Y, X; R)`. Across a
-Morse–Bott critical level `c`, taking `X = {g ≤ c - ε}`, `Y = {g ≤ c + ε}` and `Z` the lower
-sublevel union the attached negative disc bundles computes the relative homology of the sublevel
-pair. -/
+/-- *Thom-pair homology across an ambient strong deformation retract onto an attached disc-bundle
+complex.* Let $`X \subseteq Z \subseteq Y` be nested subsets of {lean}`M` such that {lean}`X` is
+closed in {lean}`Z`, {lean}`Z` is obtained from {lean}`X` by attaching a finite family of gauge disc
+bundles $`D_{\rho_i}(E_i)` along $`S_{\rho_i}(E_i)`, and {lean}`Y` strong deformation retracts onto
+{lean}`Z`. Then $`\bigoplus_i H_n(E_i, (E_i)_0; R) \cong H_n(Y, X; R)`. Across a Morse–Bott critical
+level $`c`, taking $`X = \{g \le c - \varepsilon\}`, $`Y = \{g \le c + \varepsilon\}` and {lean}`Z`
+the lower sublevel union the attached negative disc bundles computes the relative homology of the
+sublevel pair. -/
 def singularHomologyIsoThomPairsOfDeformationRetractAttachGaugeDiscBundles (R : C) (n : ℕ) :
     (⨁ fun i ↦ (thomPair (F i) (E i)).singularHomology R n) ≅
       (TopPair.ofInclusion (X := TopCat.of M) (hXZ.trans hZY)).singularHomology R n :=
@@ -546,12 +558,13 @@ theorem singularHomologyMap_gaugeDiscSpherePairMap_comp_ι_isoDeformationRetract
     ← TopPair.singularHomologyMap_comp]
 
 include hρ hf hX hfX hdisj hfcover G in
-/-- **Attaching a finite family of gauge disc bundles inside an ambient strong deformation retract
-induces direct-sum isomorphisms on relative singular homology.** Let `X ⊆ Z ⊆ Y` be nested subsets
-of `M` such that `X` is closed in `Z`, `Z` is obtained from `X` by attaching a finite family of
-gauge disc bundles `D_{ρᵢ}(Eᵢ)` along `S_{ρᵢ}(Eᵢ)` through `fᵢ`, and `Y` strong deformation
-retracts onto `Z`. Then the maps `fᵢ` followed by the inclusion `(Z, X) ⟶ (Y, X)` induce an
-isomorphism `⨁ᵢ Hₙ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ); R) ≅ Hₙ(Y, X; R)` in every degree. -/
+/-- *Attaching a finite family of gauge disc bundles inside an ambient strong deformation retract
+induces direct-sum isomorphisms on relative singular homology.* Let $`X \subseteq Z \subseteq Y` be
+nested subsets of {lean}`M` such that {lean}`X` is closed in {lean}`Z`, {lean}`Z` is obtained from
+{lean}`X` by attaching a finite family of gauge disc bundles $`D_{\rho_i}(E_i)` along
+$`S_{\rho_i}(E_i)` through $`f_i`, and {lean}`Y` strong deformation retracts onto {lean}`Z`. Then
+the maps $`f_i` followed by the inclusion $`(Z, X) \longrightarrow (Y, X)` induce an isomorphism
+$`\bigoplus_i H_n(D_{\rho_i}(E_i), S_{\rho_i}(E_i); R) \cong H_n(Y, X; R)` in every degree. -/
 theorem isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles
     (R : C) (n : ℕ) :
     IsIso (biproduct.desc fun i ↦ TopPair.singularHomologyMap
@@ -574,11 +587,11 @@ theorem isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscB
 
 omit [HasFiniteBiproducts C] in
 include hρ hf hX hfX hdisj hfcover G in
-/-- **Attaching a finite family of gauge disc bundles inside an ambient strong deformation retract
-induces direct-sum isomorphisms on relative singular cohomology.** Under the hypotheses of
-`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles`, the maps
-`fᵢ` followed by the inclusion `(Z, X) ⟶ (Y, X)` induce an isomorphism
-`Hⁿ(Y, X; R, N) ≅ ⨁ᵢ Hⁿ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ); R, N)` in every degree. -/
+/-- *Attaching a finite family of gauge disc bundles inside an ambient strong deformation retract
+induces direct-sum isomorphisms on relative singular cohomology.* Under the hypotheses of
+{name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles`, the
+maps $`f_i` followed by the inclusion $`(Z, X) \longrightarrow (Y, X)` induce an isomorphism
+$`H^n(Y, X; R, N) \cong \bigoplus_i H^n(D_{\rho_i}(E_i), S_{\rho_i}(E_i); R, N)` in every degree. -/
 theorem isIso_biproductLift_singularCohomologyMap_of_homotopyRel_attach_gaugeDiscBundles
     (R : C) (k : Type*) [Ring k] [Linear k C] (N : C) (n : ℕ) :
     IsIso (biproduct.lift fun i ↦ TopPair.singularCohomologyMap (R := R) (k := k) (M := N)
@@ -618,11 +631,13 @@ omit [Finite ι] [∀ i, TopologicalSpace (B i)] [∀ i, NormedAddCommGroup (F i
   [∀ i, NormedSpace ℝ (F i)] [∀ i b, AddCommGroup (E i b)] [∀ i b, Module ℝ (E i b)]
   [∀ i b, TopologicalSpace (E i b)] [∀ i, FiberBundle (F i) (E i)]
   [∀ i, VectorBundle ℝ (F i) (E i)] in
-/-- Attaching finitely many disc bundles, for subsets of an ambient space: if each `gᵢ` restricts
-to a closed embedding of `D_{ρᵢ}(Eᵢ)` with image `Dᵢ`, sending a point of `D_{ρᵢ}(Eᵢ)` into `A`
-exactly when it lies in `S_{ρᵢ}(Eᵢ)`, the images being pairwise disjoint outside `A`, then for
-`A ⊆ Z ⊆ A ∪ ⋃ᵢ Dᵢ` with every `Dᵢ ⊆ Z` the `gᵢ` induce maps of pairs
-`(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ)) ⟶ (Z, A)` which attach the disc bundles to `A` inside `Z`. -/
+/-- Attaching finitely many disc bundles, for subsets of an ambient space: if each $`g_i` restricts
+to a closed embedding of $`D_{\rho_i}(E_i)` with image $`D_i`, sending a point of $`D_{\rho_i}(E_i)`
+into {lean}`A` exactly when it lies in $`S_{\rho_i}(E_i)`, the images being pairwise disjoint
+outside {lean}`A`, then for $`A \subseteq Z \subseteq A \cup \bigcup_i D_i` with every
+$`D_i \subseteq Z` the $`g_i` induce maps of pairs
+$`(D_{\rho_i}(E_i), S_{\rho_i}(E_i)) \longrightarrow (Z, A)` which attach the disc bundles to
+{lean}`A` inside {lean}`Z`. -/
 private lemma exists_attach_gaugeDiscBundles_subset {Z : Set Y} (hAZ : A ⊆ Z)
     (hDZ : ∀ i, D i ⊆ Z) (hZ : Z ⊆ A ∪ ⋃ i, D i)
     (hg : ∀ i, IsClosedEmbedding ((gaugeDiscBundle (ρ i)).domRestrict (g i)))
@@ -668,19 +683,21 @@ private lemma exists_attach_gaugeDiscBundles_subset {Z : Set Y} (hAZ : A ⊆ Z)
     exact mem_iUnion.2 ⟨i, ⟨v, hv⟩, (congrFun (hfst i) ⟨v, hv⟩).trans (Subtype.ext hvz)⟩
 
 include hρ in
-/-- **A strong deformation retract onto finitely many attached disc bundles.** Let `ρᵢ` be fibre
-gauges on real vector bundles `Eᵢ → Bᵢ` (`i : ι`, `[Finite ι]`), let `A ⊆ T` be subsets of a space
-`Y` with `A` closed, and let each `gᵢ` restrict to a closed embedding of the disc bundle
-`D_{ρᵢ}(Eᵢ)` into `Y` with image a subset `Dᵢ` of `T`, sending a point of `D_{ρᵢ}(Eᵢ)` into `A`
-exactly when it lies in the sphere bundle `S_{ρᵢ}(Eᵢ)`, the images being pairwise disjoint outside
-`A`. If `T` strong deformation retracts onto `A ∪ ⋃ᵢ Dᵢ`, through a retraction `r` and a homotopy
-`G` from it to the identity fixing `A ∪ ⋃ᵢ Dᵢ`, then the `gᵢ` induce maps of pairs
-`ψᵢ : (D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ)) ⟶ (T, A)` which together induce isomorphisms
-`⨁ᵢ Hₙ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ)) ≅ Hₙ(T, A)` on relative singular homology and
-`Hⁿ(T, A) ≅ ⨁ᵢ Hⁿ(D_{ρᵢ}(Eᵢ), S_{ρᵢ}(Eᵢ))` on relative singular cohomology, with arbitrary
-coefficients, in every degree.
+/-- *A strong deformation retract onto finitely many attached disc bundles.* Let $`\rho_i` be fibre
+gauges on real vector bundles $`E_i \to B_i` ($`i : \iota`, {lean}`[Finite ι]`), let
+$`A \subseteq T` be subsets of a space {lean}`Y` with {lean}`A` closed, and let each $`g_i` restrict
+to a closed embedding of the disc bundle $`D_{\rho_i}(E_i)` into {lean}`Y` with image a subset
+$`D_i` of {lean}`T`, sending a point of $`D_{\rho_i}(E_i)` into {lean}`A` exactly when it lies in
+the sphere bundle $`S_{\rho_i}(E_i)`, the images being pairwise disjoint outside {lean}`A`. If
+{lean}`T` strong deformation retracts onto $`A \cup \bigcup_i D_i`, through a retraction {lean}`r`
+and a homotopy {lean}`G` from it to the identity fixing $`A \cup \bigcup_i D_i`, then the $`g_i`
+induce maps of pairs $`\psi_i : (D_{\rho_i}(E_i), S_{\rho_i}(E_i)) \longrightarrow (T, A)` which
+together induce isomorphisms $`\bigoplus_i H_n(D_{\rho_i}(E_i), S_{\rho_i}(E_i)) \cong H_n(T, A)` on
+relative singular homology and $`H^n(T, A) \cong \bigoplus_i H^n(D_{\rho_i}(E_i), S_{\rho_i}(E_i))`
+on relative singular cohomology, with arbitrary coefficients, in every degree.
 
-For a single disc bundle this is `TauCeti.exists_isIso_of_homotopyRel_attach_discBundle`. -/
+For a single disc bundle this is {forward}`TauCeti.exists_isIso_of_homotopyRel_attach_discBundle`.
+-/
 theorem exists_isIso_of_homotopyRel_attach_gaugeDiscBundles (hAT : A ⊆ T) (hA : IsClosed A)
     (hg : ∀ i, IsClosedEmbedding ((gaugeDiscBundle (ρ i)).domRestrict (g i)))
     (hgD : ∀ i, g i '' gaugeDiscBundle (ρ i) = D i) (hDT : ∀ i, D i ⊆ T)
@@ -738,11 +755,11 @@ variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b,
     {x | (x : Y) ∈ A ∪ D})
 
 include hρ hA hg hgD hDT hgA G in
-/-- **A deformation retract onto a disc bundle attachment, in homology and cohomology.** Under the
-hypotheses of `TauCeti.exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle`, `g`
-induces a single map of pairs `(D_ρ(E), S_ρ(E)) ⟶ (T, A)` which is an isomorphism on relative
-singular homology and on relative singular cohomology, with arbitrary coefficients, in every
-degree. -/
+/-- *A deformation retract onto a disc bundle attachment, in homology and cohomology.* Under the
+hypotheses of {forward}`TauCeti.exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle`,
+{lean}`g` induces a single map of pairs $`(D_{\rho}(E), S_{\rho}(E)) \longrightarrow (T, A)` which
+is an isomorphism on relative singular homology and on relative singular cohomology, with arbitrary
+coefficients, in every degree. -/
 theorem exists_isIso_of_homotopyRel_attach_discBundle :
     ∃ ψ : gaugeDiscSpherePair ρ ⟶ TopPair.ofInclusion (X := TopCat.of Y) hAT,
       (∀ v : gaugeDiscBundle ρ, Subtype.val (TopPair.Hom.fst ψ v) = g v) ∧
@@ -766,15 +783,16 @@ theorem exists_isIso_of_homotopyRel_attach_discBundle :
     rwa [isIso_biproductLift_iff_of_unique] at h₁
 
 include hρ hA hg hgD hDT hgA G in
-/-- **A deformation retract onto a disc bundle attachment.** Let `ρ` be a fibre gauge on a real
-vector bundle `E → B`, for instance a fibre norm which is continuous on the total space, let
-`A ⊆ T` be subsets of a space `Y` with `A` closed, and let `g` restrict to a closed embedding of the
-disc bundle `D_ρ(E)` into `Y` with image a subset `D` of `T`, sending a point of `D_ρ(E)` into `A`
-exactly when it lies in the sphere bundle `S_ρ(E)`. If `T` strong deformation retracts onto
-`A ∪ D`, through a retraction `r` and a homotopy `G` from it to the identity fixing `A ∪ D`, then
-`g` induces a map of pairs `(D_ρ(E), S_ρ(E)) ⟶ (T, A)` which is an isomorphism
-`Hₙ(D_ρ(E), S_ρ(E)) ≅ Hₙ(T, A)` on relative singular homology, with coefficients in any abelian
-category with coproducts, in every degree. -/
+/-- *A deformation retract onto a disc bundle attachment.* Let {lean}`ρ` be a fibre gauge on a real
+vector bundle $`E \to B`, for instance a fibre norm which is continuous on the total space, let
+$`A \subseteq T` be subsets of a space {lean}`Y` with {lean}`A` closed, and let {lean}`g` restrict
+to a closed embedding of the disc bundle $`D_{\rho}(E)` into {lean}`Y` with image a subset {lean}`D`
+of {lean}`T`, sending a point of $`D_{\rho}(E)` into {lean}`A` exactly when it lies in the sphere
+bundle $`S_{\rho}(E)`. If {lean}`T` strong deformation retracts onto $`A \cup D`, through a
+retraction {lean}`r` and a homotopy {lean}`G` from it to the identity fixing $`A \cup D`, then
+{lean}`g` induces a map of pairs $`(D_{\rho}(E), S_{\rho}(E)) \longrightarrow (T, A)` which is an
+isomorphism $`H_n(D_{\rho}(E), S_{\rho}(E)) \cong H_n(T, A)` on relative singular homology, with
+coefficients in any abelian category with coproducts, in every degree. -/
 theorem exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle :
     ∃ ψ : gaugeDiscSpherePair ρ ⟶ TopPair.ofInclusion (X := TopCat.of Y) hAT,
       (∀ v : gaugeDiscBundle ρ, Subtype.val (TopPair.Hom.fst ψ v) = g v) ∧
@@ -786,10 +804,11 @@ theorem exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle :
   exact ⟨ψ, hψ, hhom⟩
 
 include hρ hA hg hgD hDT hgA G in
-/-- **A deformation retract onto a disc bundle attachment, in cohomology.** Under the hypotheses of
-`TauCeti.exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle`, `g` induces a map of
-pairs `(D_ρ(E), S_ρ(E)) ⟶ (T, A)` which is an isomorphism `Hⁿ(T, A) ≅ Hⁿ(D_ρ(E), S_ρ(E))` on
-relative singular cohomology, with arbitrary coefficients, in every degree. -/
+/-- *A deformation retract onto a disc bundle attachment, in cohomology.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularHomologyMap_of_homotopyRel_attach_discBundle`, {lean}`g` induces
+a map of pairs $`(D_{\rho}(E), S_{\rho}(E)) \longrightarrow (T, A)` which is an isomorphism
+$`H^n(T, A) \cong H^n(D_{\rho}(E), S_{\rho}(E))` on relative singular cohomology, with arbitrary
+coefficients, in every degree. -/
 theorem exists_isIso_singularCohomologyMap_of_homotopyRel_attach_discBundle :
     ∃ ψ : gaugeDiscSpherePair ρ ⟶ TopPair.ofInclusion (X := TopCat.of Y) hAT,
       (∀ v : gaugeDiscBundle ρ, Subtype.val (TopPair.Hom.fst ψ v) = g v) ∧

@@ -7,37 +7,46 @@ module
 
 public import TauCeti.Topology.VectorBundle.Pullback
 public import TauCeti.Topology.VectorBundle.SpinStructure.Reflection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orientation reversal of `Spinᶜ` structures commutes with pullback
+# Orientation reversal of $`\mathrm{Spin}^c` structures commutes with pullback
 
-For a `Spinᶜ` structure `s` on a real vector bundle `V → X` with fibre inner products, a continuous
-map `g : Y → X` and an orthogonal transformation `f` of `ℝⁿ`, precomposing with `f` commutes with
-pulling back along `g`: `(g^* s).precompIsometry f ≃ g^* (s.precompIsometry f)`
-(`TauCeti.SpinCStructure.precompIsometryPullbackEquiv`). Both principal bundles are, over `y ∈ Y`,
-the extension `P_{g y} ×_σ Spinᶜ(n)`; the equivalence is the identity `[p, h] ↦ [p, h]`,
-obtained from the universal property of the extension
-(`TauCeti.OrthonormalFrameLift.extendSpinCEquivOfEquivariant`) applied to `p ↦ [p, 1]`, which
-preserves frames (`TauCeti.SpinCStructure.toFrame_pullback_precompIsometry_inl`). In particular
-orientation reversal commutes with pullback (`TauCeti.SpinCStructure.reversePullbackEquiv`).
+For a $`\mathrm{Spin}^c` structure $`s` on a real vector bundle $`V \to X` with fibre inner
+products, a continuous map $`g : Y \to X` and an orthogonal transformation $`f` of $`\mathbb{R}^n`,
+precomposing with $`f` commutes with pulling back along $`g`:
+$`\operatorname{precompIsometry}(g^* s, f) \simeq g^* \operatorname{precompIsometry}(s, f)`
+({forward}`TauCeti.SpinCStructure.precompIsometryPullbackEquiv`). Both principal bundles are, over
+$`y \in Y`, the extension $`P_{g(y)} \times_\sigma \mathrm{Spin}^c(n)`; the equivalence is the
+identity $`[p, h] \mapsto [p, h]`, obtained from the universal property of the extension
+({name}`TauCeti.OrthonormalFrameLift.extendSpinCEquivOfEquivariant`) applied to $`p \mapsto [p, 1]`,
+which preserves frames ({forward}`TauCeti.SpinCStructure.toFrame_pullback_precompIsometry_inl`). In
+particular orientation reversal commutes with pullback
+({forward}`TauCeti.SpinCStructure.reversePullbackEquiv`).
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.precompIsometryPullbackEquiv`:
-  `(g^* s).precompIsometry f ≃ g^* (s.precompIsometry f)`.
-* `TauCeti.SpinCStructure.reversePullbackEquiv`: `(g^* s).reverse ≃ g^* s.reverse`.
+* {forward}`TauCeti.SpinCStructure.precompIsometryPullbackEquiv`:
+  $`\operatorname{precompIsometry}(g^* s, f) \simeq g^* \operatorname{precompIsometry}(s, f)`.
+* {forward}`TauCeti.SpinCStructure.reversePullbackEquiv`:
+  $`\operatorname{reverse}(g^* s) \simeq g^* \operatorname{reverse}(s)`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.toFrame_pullback_precompIsometry_inl`: the frame of `[p, 1]` in
-  `g^* (s.precompIsometry f)` is the frame of `p` in `g^* s` precomposed with `f`.
-* `TauCeti.SpinCStructure.precompIsometryPullbackEquiv_toEquiv_mk`,
-  `TauCeti.SpinCStructure.reversePullbackEquiv_toEquiv_mk`: the equivalences send `[p, h]` to
-  `[p, h]`, and in particular (`_toEquiv_inl`) `[p, 1]` to `[p, 1]`.
+* {forward}`TauCeti.SpinCStructure.toFrame_pullback_precompIsometry_inl`: the frame of $`[p, 1]` in
+  $`g^* \operatorname{precompIsometry}(s, f)` is the frame of $`p` in $`g^* s` precomposed with
+  $`f`.
+* {forward}`TauCeti.SpinCStructure.precompIsometryPullbackEquiv_toEquiv_mk`,
+  {forward}`TauCeti.SpinCStructure.reversePullbackEquiv_toEquiv_mk`: the equivalences send $`[p, h]`
+  to $`[p, h]`, and in particular $`[p, 1]` to $`[p, 1]`; see
+  {forward}`TauCeti.SpinCStructure.precompIsometryPullbackEquiv_toEquiv_inl` and
+  {forward}`TauCeti.SpinCStructure.reversePullbackEquiv_toEquiv_inl`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
@@ -57,8 +66,10 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] {n : ℕ} [NeZero n]
   {Y : Type*} [TopologicalSpace Y] {K : Type*} [FunLike K Y X] [ContinuousMapClass K Y X]
 
-/-- **The frame of `[p, 1]`** in the pullback of the precomposition of a `Spinᶜ` structure `s`
-with `f` is the frame of `p` in the pullback of `s`, precomposed with `f`. -/
+/-- *The frame of $`[p, 1]`* in the pullback of the precomposition of a $`\mathrm{Spin}^c` structure
+{lean}`s` with {lean}`f` is the frame of {lean}`p` in the pullback of {lean}`s`, precomposed with
+{lean}`f`.
+-/
 theorem toFrame_pullback_precompIsometry_inl (g : K)
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (s : SpinCStructure F V n) (y : Y) (p : s.P (g y)) :
@@ -79,9 +90,10 @@ theorem toFrame_pullback_precompIsometry_inl (g : K)
       (⟨q.proj, (realCliffordIsometryEquivEuclidean f).trans q.frame⟩ :
         OrthonormalFrameBundle ℝ F ((g : Y → X) *ᵖ V) (EuclideanSpace ℝ (Fin n)))) hs)).symm
 
-/-- **Precomposition commutes with pullback**: for a continuous map `g : Y → X`,
-`(g^* s).precompIsometry f ≃ g^* (s.precompIsometry f)`. Over `y`, both principal bundles are
-`P_{g y} ×_σ Spinᶜ(n)`, and the equivalence is `[p, h] ↦ [p, h]`. -/
+/-- *Precomposition commutes with pullback*: for a continuous map $`g : Y \to X`,
+$`\operatorname{precompIsometry}(g^* s, f) \simeq g^* \operatorname{precompIsometry}(s, f)`. Over
+$`y`, both principal bundles are $`P_{g(y)} \times_\sigma \mathrm{Spin}^c(n)`, and the equivalence
+is $`[p, h] \mapsto [p, h]`. -/
 def precompIsometryPullbackEquiv (g : K)
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (s : SpinCStructure F V n) :
@@ -95,8 +107,9 @@ def precompIsometryPullbackEquiv (g : K)
       (g : Y → X))
     (toFrame_pullback_precompIsometry_inl g f s)
 
-/-- The equivalence `(g^* s).precompIsometry f ≃ g^* (s.precompIsometry f)` sends `[p, h]` to
-`[p, h]`. -/
+/-- The equivalence
+$`\operatorname{precompIsometry}(g^* s, f) \simeq g^* \operatorname{precompIsometry}(s, f)` sends
+$`[p, h]` to $`[p, h]`. -/
 theorem precompIsometryPullbackEquiv_toEquiv_mk (g : K)
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (s : SpinCStructure F V n) (y : Y) (p : s.P (g y))
@@ -109,8 +122,9 @@ theorem precompIsometryPullbackEquiv_toEquiv_mk (g : K)
   unfold precompIsometryPullbackEquiv
   exact (extendSpinCEquivOfEquivariant_toEquiv_mk ..).trans (Extend.smul_inl _ _ p h)
 
-/-- The equivalence `(g^* s).precompIsometry f ≃ g^* (s.precompIsometry f)` sends `[p, 1]` to
-`[p, 1]`. -/
+/-- The equivalence
+$`\operatorname{precompIsometry}(g^* s, f) \simeq g^* \operatorname{precompIsometry}(s, f)` sends
+$`[p, 1]` to $`[p, 1]`. -/
 theorem precompIsometryPullbackEquiv_toEquiv_inl (g : K)
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (s : SpinCStructure F V n) (y : Y) (p : s.P (g y)) :
@@ -121,13 +135,14 @@ theorem precompIsometryPullbackEquiv_toEquiv_inl (g : K)
   unfold precompIsometryPullbackEquiv
   apply extendSpinCEquivOfEquivariant_toEquiv_inl
 
-/-- **Orientation reversal commutes with pullback**: for a continuous map `g : Y → X`,
-`(g^* s).reverse ≃ g^* s.reverse`. -/
+/-- *Orientation reversal commutes with pullback*: for a continuous map $`g : Y \to X`,
+$`\operatorname{reverse}(g^* s) \simeq g^* \operatorname{reverse}(s)`. -/
 def reversePullbackEquiv (g : K) (s : SpinCStructure F V n) :
     (SpinCStructure.reverse (s.pullback g)).Equiv (s.reverse.pullback g) :=
   precompIsometryPullbackEquiv g _ s
 
-/-- The equivalence `(g^* s).reverse ≃ g^* s.reverse` sends `[p, h]` to `[p, h]`. -/
+/-- The equivalence $`\operatorname{reverse}(g^* s) \simeq g^* \operatorname{reverse}(s)` sends
+$`[p, h]` to $`[p, h]`. -/
 theorem reversePullbackEquiv_toEquiv_mk (g : K) (s : SpinCStructure F V n) (y : Y)
     (p : s.P (g y)) (h : spinCGroup (realCliffordForm n 0)
       (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0))) :
@@ -138,7 +153,8 @@ theorem reversePullbackEquiv_toEquiv_mk (g : K) (s : SpinCStructure F V n) (y : 
         (continuous_precompIsometryHom _) p h :=
   precompIsometryPullbackEquiv_toEquiv_mk g _ s y p h
 
-/-- The equivalence `(g^* s).reverse ≃ g^* s.reverse` sends `[p, 1]` to `[p, 1]`. -/
+/-- The equivalence $`\operatorname{reverse}(g^* s) \simeq g^* \operatorname{reverse}(s)` sends
+$`[p, 1]` to $`[p, 1]`. -/
 theorem reversePullbackEquiv_toEquiv_inl (g : K) (s : SpinCStructure F V n) (y : Y)
     (p : s.P (g y)) :
     (reversePullbackEquiv g s).toEquiv y

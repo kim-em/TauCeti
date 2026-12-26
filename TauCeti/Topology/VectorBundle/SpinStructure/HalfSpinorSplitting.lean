@@ -9,86 +9,99 @@ public import TauCeti.Topology.VectorBundle.SpinStructure.Spinor
 import TauCeti.LinearAlgebra.Alternating.TopDegree
 import TauCeti.Topology.FiberBundle.Prod
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting of a half-spinor bundle by a nonvanishing section
 
-Let `s` be a `Spinᶜ` structure of rank four whose half-spinor bundle `W^ε`
-(`TauCeti.SpinCStructure.halfSpinorBundle`) has complex rank two, with determinant line `L`
-(`TauCeti.SpinCStructure.determinantLine`), and let `ω` be a nonzero alternating form on the model
-half-spinors, so that `(ψ₁, ψ₂) ↦ ω(ψ₁, ψ₂)` descends to the alternating map
-`W^ε_x × W^ε_x → L_x` identifying `⋀² W^ε_x` with `L_x`
-(`TauCeti.SpinCStructure.halfSpinorDetAlternatingMap`,
-`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`). This file shows that a nonzero vector
-`v ∈ W^ε_x` splits the fibre as `W^ε_x ≃ ℂ ⊕ L_x`, the line spanned by `v` and its complement:
+Let $`s` be a $`\mathrm{Spin}^c` structure of rank four whose half-spinor bundle $`W^{\varepsilon}`
+({name}`TauCeti.SpinCStructure.halfSpinorBundle`) has complex rank two, with determinant line $`L`
+({name}`TauCeti.SpinCStructure.determinantLine`), and let $`\omega` be a nonzero alternating form on
+the model half-spinors, so that $`(\psi_1, \psi_2) \mapsto \omega(\psi_1, \psi_2)` descends to the
+alternating map $`W^{\varepsilon}_x \times W^{\varepsilon}_x \to L_x` identifying
+$`\bigwedge^2 W^{\varepsilon}_x` with $`L_x`
+({name}`TauCeti.SpinCStructure.halfSpinorDetAlternatingMap`,
+{name}`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`). This file shows that a nonzero vector
+$`v \in W^{\varepsilon}_x` splits the fibre as $`W^{\varepsilon}_x \simeq \mathbb{C} \oplus L_x`,
+the line spanned by $`v` and its complement:
 
-`ψ ↦ (⟪v, ψ⟫, ω(v, ψ))`
+$`\psi \mapsto (\langle v, \psi \rangle, \omega(v, \psi))`
 
-is a complex linear isomorphism `W^ε_x ≃ ℂ × L_x` (`TauCeti.SpinCStructure.halfSpinorEquivProd`).
-It sends `v` to `(‖v‖², 0)` (`TauCeti.SpinCStructure.halfSpinorEquivProd_self`). The second
-component vanishes exactly on the line of `v`, because a nonzero alternating form of degree two on
-a space of dimension two vanishes on `(v, ψ)` only when `ψ` is a multiple of `v`
-(`TauCeti.SpinCStructure.halfSpinorDetAlternatingMap_eq_zero_iff`, from
-`AlternatingMap.map_eq_zero_iff_exists_smul_eq`), and the first vanishes on the orthogonal
-complement of `v`; so the map is injective, and both sides have complex dimension two.
+is a complex linear isomorphism $`W^{\varepsilon}_x \simeq \mathbb{C} \times L_x`
+({forward}`TauCeti.SpinCStructure.halfSpinorEquivProd`). It sends $`v` to $`(\|v\|^2, 0)`
+({forward}`TauCeti.SpinCStructure.halfSpinorEquivProd_self`). The second component vanishes exactly
+on the line of $`v`, because a nonzero alternating form of degree two on a space of dimension two
+vanishes on $`(v, \psi)` only when $`\psi` is a multiple of $`v`
+({forward}`TauCeti.SpinCStructure.halfSpinorDetAlternatingMap_eq_zero_iff`, from
+{name}`AlternatingMap.map_eq_zero_iff_exists_smul_eq`), and the first vanishes on the orthogonal
+complement of $`v`; so the map is injective, and both sides have complex dimension two.
 
-A nowhere-vanishing section `u` of `W^ε` thus splits every fibre as `ℂ ⊕ L`, and when `u` is
-continuous the two components of the splittings by its values are continuous on the total space
-of `W^ε` (`TauCeti.SpinCStructure.continuous_fst_halfSpinorEquivProd`,
-`TauCeti.SpinCStructure.continuous_snd_halfSpinorEquivProd`). Since the fibres are
+A nowhere-vanishing section $`u` of $`W^{\varepsilon}` thus splits every fibre as
+$`\mathbb{C} \oplus L`, and when $`u` is continuous the two components of the splittings by its
+values are continuous on the total space of $`W^{\varepsilon}`
+({forward}`TauCeti.SpinCStructure.continuous_fst_halfSpinorEquivProd`,
+{forward}`TauCeti.SpinCStructure.continuous_snd_halfSpinorEquivProd`). Since the fibres are
 finite-dimensional, the inverse of a continuous family of fibrewise linear isomorphisms is
-continuous as well (`TauCeti.bundleHomeomorph`), so the splittings form an isomorphism of
-topological vector bundles `W^ε ≃ 1 ⊕ L` onto the sum of the trivial line bundle and the
-determinant line (`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`). On sections this says that
-a section `ψ` of `W^ε` is continuous exactly when its components `⟪u, ψ⟫` and `ω(u, ψ)` are
-(`TauCeti.SpinCStructure.continuous_totalSpaceMk_iff_halfSpinorEquivProd`), and that a continuous
-function `a` and a continuous section `l` of `L` give the continuous section of `W^ε` with
-components `(a, l)` (`TauCeti.SpinCStructure.continuous_halfSpinorEquivProd_symm`).
+continuous as well ({name}`TauCeti.bundleHomeomorph`), so the splittings form an isomorphism of
+topological vector bundles $`W^{\varepsilon} \simeq 1 \oplus L` onto the sum of the trivial line
+bundle and the determinant line ({forward}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`). On
+sections this says that a section $`\psi` of $`W^{\varepsilon}` is continuous exactly when its
+components $`\langle u, \psi \rangle` and $`\omega(u, \psi)` are
+({forward}`TauCeti.SpinCStructure.continuous_totalSpaceMk_iff_halfSpinorEquivProd`), and that a
+continuous function $`a` and a continuous section $`l` of $`L` give the continuous section of
+$`W^{\varepsilon}` with components $`(a, l)`
+({forward}`TauCeti.SpinCStructure.continuous_halfSpinorEquivProd_symm`).
 
-The inverse sends `(a, 0)` to `(a / ‖v‖²) • v`
-(`TauCeti.SpinCStructure.halfSpinorEquivProd_symm_mk_zero`), so every `ψ` decomposes as
-`ψ = (⟪v, ψ⟫ / ‖v‖²) v + β` with `β` in the complementary summand
-(`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`).
+The inverse sends $`(a, 0)` to $`(a / \|v\|^2) \cdot v`
+({forward}`TauCeti.SpinCStructure.halfSpinorEquivProd_symm_mk_zero`), so every $`\psi` decomposes as
+$`\psi = (\langle v, \psi \rangle / \|v\|^2) v + \beta` with $`\beta` in the complementary summand
+({forward}`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`).
 
-For the canonical `Spinᶜ` structure of an almost Hermitian four-manifold and its canonical spinor
-`u₀`, this splits each fibre `W⁺_x` as `ℂ ⊕ K⁻¹_x`, the line spanned by `u₀(x)` and the fibre of
-the anticanonical line, in which Taubes writes a positive spinor as `α u₀ + β`
-(`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd`, in
-`TauCeti.Analysis.PDE.SeibergWitten.Bundle.CanonicalSpinor`), and the bundle isomorphism
-`W⁺ ≃ 1 ⊕ K⁻¹` (`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorProdHomeomorph`).
+For the canonical $`\mathrm{Spin}^c` structure of an almost Hermitian four-manifold and its
+canonical spinor $`u_0`, this splits each fibre $`W^+_x` as $`\mathbb{C} \oplus K^{-1}_x`, the line
+spanned by $`u_0(x)` and the fibre of the anticanonical line, in which Taubes writes a positive
+spinor as $`\alpha u_0 + \beta`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.CanonicalSpinor")}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd`,
+in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.CanonicalSpinor`), and the bundle
+isomorphism $`W^+ \simeq 1 \oplus K^{-1}`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.CanonicalSpinor")}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorProdHomeomorph`).
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.halfSpinorEquivProd`: the isomorphism `W^ε_x ≃ ℂ × L_x`,
-  `ψ ↦ (⟪v, ψ⟫, ω(v, ψ))`, of a nonzero vector `v ∈ W^ε_x`.
-* `TauCeti.SpinCStructure.halfSpinorProdHomeomorph`: the bundle isomorphism `W^ε ≃ 1 ⊕ L` given
-  by a continuous nowhere-vanishing section.
+* {forward}`TauCeti.SpinCStructure.halfSpinorEquivProd`: the isomorphism
+  $`W^{\varepsilon}_x \simeq \mathbb{C} \times L_x`,
+  $`\psi \mapsto (\langle v, \psi \rangle, \omega(v, \psi))`, of a nonzero vector
+  $`v \in W^{\varepsilon}_x`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`: the bundle isomorphism
+  $`W^{\varepsilon} \simeq 1 \oplus L` given by a continuous nowhere-vanishing section.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.halfSpinorDetAlternatingMap_eq_zero_iff`: `ω(v, ψ) = 0` for a nonzero
-  `v` exactly when `ψ` is a multiple of `v`.
-* `TauCeti.SpinCStructure.halfSpinorEquivProd_apply`,
-  `TauCeti.SpinCStructure.halfSpinorEquivProd_self`: the formula of the splitting, and its value
-  `(‖v‖², 0)` on `v`.
-* `TauCeti.SpinCStructure.halfSpinorEquivProd_symm_mk_zero`,
-  `TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`: the inverse on the trivial
-  summand, and the decomposition `ψ = (⟪v, ψ⟫ / ‖v‖²) v + β`.
-* `TauCeti.SpinCStructure.continuous_fst_halfSpinorEquivProd`,
-  `TauCeti.SpinCStructure.continuous_snd_halfSpinorEquivProd`: for a continuous nowhere-vanishing
-  section, continuity of the two components on total spaces.
-* `TauCeti.SpinCStructure.continuous_totalSpaceMk_halfSpinorEquivProd`: for a continuous
-  nowhere-vanishing section, continuity of the splitting from the total space of `W^ε` to that of
-  `1 ⊕ L`.
-* `TauCeti.SpinCStructure.continuous_totalSpaceMk_iff_halfSpinorEquivProd`,
-  `TauCeti.SpinCStructure.continuous_halfSpinorEquivProd_symm`: a section is continuous exactly
-  when its two components are, and continuous components give a continuous section.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDetAlternatingMap_eq_zero_iff`: $`\omega(v, \psi) = 0`
+  for a nonzero $`v` exactly when $`\psi` is a multiple of $`v`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorEquivProd_apply`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorEquivProd_self`: the formula of the splitting, and its
+  value $`(\|v\|^2, 0)` on $`v`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorEquivProd_symm_mk_zero`,
+  {forward}`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`: the inverse on the
+  trivial summand, and the decomposition $`\psi = (\langle v, \psi \rangle / \|v\|^2) v + \beta`.
+* {forward}`TauCeti.SpinCStructure.continuous_fst_halfSpinorEquivProd`,
+  {forward}`TauCeti.SpinCStructure.continuous_snd_halfSpinorEquivProd`: for a continuous
+  nowhere-vanishing section, continuity of the two components on total spaces.
+* {forward}`TauCeti.SpinCStructure.continuous_totalSpaceMk_halfSpinorEquivProd`: for a continuous
+  nowhere-vanishing section, continuity of the splitting from the total space of $`W^{\varepsilon}`
+  to that of $`1 \oplus L`.
+* {forward}`TauCeti.SpinCStructure.continuous_totalSpaceMk_iff_halfSpinorEquivProd`,
+  {forward}`TauCeti.SpinCStructure.continuous_halfSpinorEquivProd_symm`: a section is continuous
+  exactly when its two components are, and continuous components give a continuous section.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5.
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5.
 -/
 
 public section
@@ -119,9 +132,10 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
 local notation "hpos" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm 4 0)
 local notation "SpinC" => spinCGroup (realCliffordForm 4 0) hpos
 
-/-- **The determinant pairing vanishes exactly on parallel pairs.** For a nonzero alternating form
-`ω` on the model half-spinors of complex dimension two and a nonzero `v ∈ W^ε_x`, the determinant
-pairing `ω(v, ψ) ∈ L_x` vanishes exactly when `ψ` is a multiple of `v`. -/
+/-- *The determinant pairing vanishes exactly on parallel pairs.* For a nonzero alternating form
+{lean}`ω` on the model half-spinors of complex dimension two and a nonzero
+$`v \in W^{\varepsilon}_x`, the determinant pairing $`\omega(v, \psi) \in L_x` vanishes exactly when
+{lean}`ψ` is a multiple of {lean}`v`. -/
 theorem halfSpinorDetAlternatingMap_eq_zero_iff (hω : ω ≠ 0) {x : X}
     {v : s.halfSpinorBundle o hQ b ρ hρ ε x} (hv : v ≠ 0) (ψ : s.halfSpinorBundle o hQ b ρ hρ ε x) :
     s.halfSpinorDetAlternatingMap h₂ ω x ![v, ψ] = 0 ↔ ∃ a : ℂ, a • v = ψ := by
@@ -140,8 +154,8 @@ theorem halfSpinorDetAlternatingMap_eq_zero_iff (hω : ω ≠ 0) {x : X}
   simp only [← AssociatedBundle.mk_smul_scalar, hmk.eq_iff]
 
 variable (h₂ s ω) in
-/-- The continuous linear map `ψ ↦ (⟪v, ψ⟫, ω(v, ψ))` underlying
-`TauCeti.SpinCStructure.halfSpinorEquivProd`. -/
+/-- The continuous linear map $`\psi \mapsto (\langle v, \psi \rangle, \omega(v, \psi))` underlying
+{forward}`TauCeti.SpinCStructure.halfSpinorEquivProd`. -/
 private def halfSpinorProdMap {x : X} (v : s.halfSpinorBundle o hQ b ρ hρ ε x) :
     s.halfSpinorBundle o hQ b ρ hρ ε x →L[ℂ] ℂ × s.determinantLine x :=
   (innerSL ℂ v).prod (AssociatedBundle.bilinearMap (P := s.P) (halfSpinorDetPairing ω)
@@ -171,20 +185,22 @@ private theorem bijective_halfSpinorProdMap (hω : ω ≠ 0) {x : X}
   rw [finrank_halfSpinorBundle, h₂, Module.finrank_prod, finrank_self, finrank_determinantLine]
 
 variable (h₂ s) in
-/-- **The splitting of a half-spinor fibre by a nonzero vector.** For a `Spinᶜ` structure of rank
-four whose half-spinors have complex rank two, a nonzero alternating form `ω` on the model
-half-spinors and a nonzero `v ∈ W^ε_x`, the complex linear isomorphism `W^ε_x ≃ ℂ × L_x`,
-`ψ ↦ (⟪v, ψ⟫, ω(v, ψ))` (`TauCeti.SpinCStructure.halfSpinorEquivProd_apply`), onto the trivial
-line and the determinant line. Applied to the values of a continuous nowhere-vanishing section,
-its components are continuous on total spaces
-(`TauCeti.SpinCStructure.continuous_fst_halfSpinorEquivProd`,
-`TauCeti.SpinCStructure.continuous_snd_halfSpinorEquivProd`). -/
+/-- *The splitting of a half-spinor fibre by a nonzero vector.* For a $`\mathrm{Spin}^c` structure
+of rank four whose half-spinors have complex rank two, a nonzero alternating form {lean}`ω` on the
+model half-spinors and a nonzero $`v \in W^{\varepsilon}_x`, the complex linear isomorphism
+$`W^{\varepsilon}_x \simeq \mathbb{C} \times L_x`,
+$`\psi \mapsto (\langle v, \psi \rangle, \omega(v, \psi))`
+({forward}`TauCeti.SpinCStructure.halfSpinorEquivProd_apply`), onto the trivial line and the
+determinant line. Applied to the values of a continuous nowhere-vanishing section, its components
+are continuous on total spaces
+({forward}`TauCeti.SpinCStructure.continuous_fst_halfSpinorEquivProd`,
+{forward}`TauCeti.SpinCStructure.continuous_snd_halfSpinorEquivProd`). -/
 def halfSpinorEquivProd (hω : ω ≠ 0) {x : X} {v : s.halfSpinorBundle o hQ b ρ hρ ε x}
     (hv : v ≠ 0) : s.halfSpinorBundle o hQ b ρ hρ ε x ≃L[ℂ] ℂ × s.determinantLine x :=
   (LinearEquiv.ofBijective (halfSpinorProdMap h₂ s ω v : _ →ₗ[ℂ] _)
     (bijective_halfSpinorProdMap hω hv)).toContinuousLinearEquiv
 
-/-- The splitting by `v` sends `ψ` to `(⟪v, ψ⟫, ω(v, ψ))`. -/
+/-- The splitting by {lean}`v` sends {lean}`ψ` to $`(\langle v, \psi \rangle, \omega(v, \psi))`. -/
 @[simp]
 theorem halfSpinorEquivProd_apply (hω : ω ≠ 0) {x : X} {v : s.halfSpinorBundle o hQ b ρ hρ ε x}
     (hv : v ≠ 0) (ψ : s.halfSpinorBundle o hQ b ρ hρ ε x) :
@@ -193,7 +209,8 @@ theorem halfSpinorEquivProd_apply (hω : ω ≠ 0) {x : X} {v : s.halfSpinorBund
   simp only [halfSpinorEquivProd, LinearEquiv.coe_toContinuousLinearEquiv',
     LinearEquiv.ofBijective_apply, ContinuousLinearMap.coe_coe, halfSpinorProdMap_apply]
 
-/-- **The vector spans the trivial summand**: the splitting by `v` sends `v` to `(‖v‖², 0)`. -/
+/-- *The vector spans the trivial summand*: the splitting by {lean}`v` sends {lean}`v` to
+$`(\|v\|^2, 0)`. -/
 theorem halfSpinorEquivProd_self (hω : ω ≠ 0) {x : X} {v : s.halfSpinorBundle o hQ b ρ hρ ε x}
     (hv : v ≠ 0) : s.halfSpinorEquivProd h₂ hω hv v = ((‖v‖ : ℂ) ^ 2, 0) := by
   rw [halfSpinorEquivProd_apply,
@@ -201,8 +218,8 @@ theorem halfSpinorEquivProd_self (hω : ω ≠ 0) {x : X} {v : s.halfSpinorBundl
       zero_ne_one]
   simp
 
-/-- **The inverse of the splitting on the trivial summand**: the splitting by `v` sends
-`(a / ‖v‖²) • v` to `(a, 0)`. -/
+/-- *The inverse of the splitting on the trivial summand*: the splitting by {lean}`v` sends
+$`(a / \|v\|^2) \cdot v` to $`(a, 0)`. -/
 @[simp]
 theorem halfSpinorEquivProd_symm_mk_zero (hω : ω ≠ 0) {x : X}
     {v : s.halfSpinorBundle o hQ b ρ hρ ε x} (hv : v ≠ 0) (a : ℂ) :
@@ -210,9 +227,9 @@ theorem halfSpinorEquivProd_symm_mk_zero (hω : ω ≠ 0) {x : X}
   rw [ContinuousLinearEquiv.symm_apply_eq, map_smul, halfSpinorEquivProd_self]
   simp [hv]
 
-/-- **The inverse of the splitting, trivial component**: `(s.halfSpinorEquivProd h₂ hω hv).symm z`
-has inner product `z.1` with `v`; in particular the complementary summand `symm (0, l)` is
-orthogonal to `v`. -/
+/-- *The inverse of the splitting, trivial component*:
+{lean}`(s.halfSpinorEquivProd h₂ hω hv).symm z` has inner product {lean}`z.1` with {lean}`v`; in
+particular the complementary summand $`\operatorname{symm}(0, l)` is orthogonal to {lean}`v`. -/
 @[simp]
 theorem inner_halfSpinorEquivProd_symm (hω : ω ≠ 0) {x : X}
     {v : s.halfSpinorBundle o hQ b ρ hρ ε x} (hv : v ≠ 0) (z : ℂ × s.determinantLine x) :
@@ -220,8 +237,8 @@ theorem inner_halfSpinorEquivProd_symm (hω : ω ≠ 0) {x : X}
   simpa using congrArg Prod.fst
     (halfSpinorEquivProd_apply (h₂ := h₂) hω hv ((s.halfSpinorEquivProd h₂ hω hv).symm z)).symm
 
-/-- **The inverse of the splitting, determinant-line component**: the determinant pairing of `v`
-with `(s.halfSpinorEquivProd h₂ hω hv).symm z` is `z.2`. -/
+/-- *The inverse of the splitting, determinant-line component*: the determinant pairing of {lean}`v`
+with {lean}`(s.halfSpinorEquivProd h₂ hω hv).symm z` is {lean}`z.2`. -/
 @[simp]
 theorem halfSpinorDetAlternatingMap_halfSpinorEquivProd_symm (hω : ω ≠ 0) {x : X}
     {v : s.halfSpinorBundle o hQ b ρ hρ ε x} (hv : v ≠ 0) (z : ℂ × s.determinantLine x) :
@@ -229,9 +246,10 @@ theorem halfSpinorDetAlternatingMap_halfSpinorEquivProd_symm (hω : ω ≠ 0) {x
   simpa using congrArg Prod.snd
     (halfSpinorEquivProd_apply (h₂ := h₂) hω hv ((s.halfSpinorEquivProd h₂ hω hv).symm z)).symm
 
-/-- **The decomposition along `v`**: every `ψ ∈ W^ε_x` is `α v + β`, with `α = ⟪v, ψ⟫ / ‖v‖²` and
-`β` the vector of the complementary summand whose determinant-line component is `ω(v, ψ)`
-(`TauCeti.SpinCStructure.halfSpinorEquivProd_apply`). -/
+/-- *The decomposition along {lean}`v`*: every $`\psi \in W^{\varepsilon}_x` is $`\alpha v + \beta`,
+with $`\alpha = \langle v, \psi \rangle / \|v\|^2` and $`\beta` the vector of the complementary
+summand whose determinant-line component is $`\omega(v, \psi)`
+({name}`TauCeti.SpinCStructure.halfSpinorEquivProd_apply`). -/
 theorem smul_add_halfSpinorEquivProd_symm_zero (hω : ω ≠ 0) {x : X}
     {v : s.halfSpinorBundle o hQ b ρ hρ ε x} (hv : v ≠ 0)
     (ψ : s.halfSpinorBundle o hQ b ρ hρ ε x) :
@@ -242,8 +260,8 @@ theorem smul_add_halfSpinorEquivProd_symm_zero (hω : ω ≠ 0) {x : X}
     ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply, Prod.mk_add_mk,
     add_zero, zero_add]
 
-/-- **The trivial component of the splitting is continuous** on the total space of `W^ε`, for the
-splittings by the values of a continuous nowhere-vanishing section `u`. -/
+/-- *The trivial component of the splitting is continuous* on the total space of $`W^{\varepsilon}`,
+for the splittings by the values of a continuous nowhere-vanishing section {lean}`u`. -/
 theorem continuous_fst_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
     Continuous fun z : TotalSpace (o.HalfSpinModel hQ b ρ hρ ε) (s.halfSpinorBundle o hQ b ρ hρ ε) ↦
@@ -252,9 +270,9 @@ theorem continuous_fst_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠
   exact (hc.comp (FiberBundle.continuous_proj _ _)).inner_bundle_of_continuousFiberNorm
     continuous_id
 
-/-- **The determinant-line component of the splitting is continuous** from the total space of
-`W^ε` to that of `L`, for the splittings by the values of a continuous nowhere-vanishing section
-`u`. -/
+/-- *The determinant-line component of the splitting is continuous* from the total space of
+$`W^{\varepsilon}` to that of $`L`, for the splittings by the values of a continuous
+nowhere-vanishing section {lean}`u`. -/
 theorem continuous_snd_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
     Continuous fun z : TotalSpace (o.HalfSpinModel hQ b ρ hρ ε) (s.halfSpinorBundle o hQ b ρ hρ ε) ↦
@@ -265,10 +283,11 @@ theorem continuous_snd_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠
     continuous_id).congr fun z ↦ ?_
   rw [halfSpinorEquivProd_apply, bilinearMap_halfSpinorDetPairing_apply]
 
-/-- **The splitting is continuous on total spaces**: for the splittings by the values of a
-continuous nowhere-vanishing section `u`, the map sending `ψ ∈ W^ε_x` to
-`(⟪u x, ψ⟫, ω(u x, ψ))` in the fibre `ℂ × L_x` of the sum of the trivial line bundle and the
-determinant line is continuous from the total space of `W^ε` to that of `1 ⊕ L`. -/
+/-- *The splitting is continuous on total spaces*: for the splittings by the values of a continuous
+nowhere-vanishing section {lean}`u`, the map sending $`\psi \in W^{\varepsilon}_x` to
+$`(\langle u(x), \psi \rangle, \omega(u(x), \psi))` in the fibre $`\mathbb{C} \times L_x` of the sum
+of the trivial line bundle and the determinant line is continuous from the total space of
+$`W^{\varepsilon}` to that of $`1 \oplus L`. -/
 theorem continuous_totalSpaceMk_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
     Continuous fun z : TotalSpace (o.HalfSpinModel hQ b ρ hρ ε) (s.halfSpinorBundle o hQ b ρ hρ ε) ↦
@@ -279,13 +298,14 @@ theorem continuous_totalSpaceMk_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x
     continuous_snd_halfSpinorEquivProd (h₂ := h₂) hω hu hc⟩
 
 variable (h₂ s) in
-/-- **The splitting `W^ε ≃ 1 ⊕ L` of a half-spinor bundle by a nowhere-vanishing section**, as an
-isomorphism of topological vector bundles: the homeomorphism of total spaces that sends `ψ ∈ W^ε_x`
-to `(⟪u x, ψ⟫, ω(u x, ψ))` in the fibre `ℂ × L_x` of the sum of the trivial line bundle and the
-determinant line (`TauCeti.SpinCStructure.halfSpinorProdHomeomorph_apply`). It is the fibrewise
-splitting `TauCeti.SpinCStructure.halfSpinorEquivProd` by the values of a continuous
-nowhere-vanishing section `u`; its inverse is continuous because the fibres are
-finite-dimensional. -/
+/-- *The splitting $`W^{\varepsilon} \simeq 1 \oplus L` of a half-spinor bundle by a
+nowhere-vanishing section*, as an isomorphism of topological vector bundles: the homeomorphism of
+total spaces that sends $`\psi \in W^{\varepsilon}_x` to
+$`(\langle u(x), \psi \rangle, \omega(u(x), \psi))` in the fibre $`\mathbb{C} \times L_x` of the sum
+of the trivial line bundle and the determinant line
+({forward}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph_apply`). It is the fibrewise splitting
+{name}`TauCeti.SpinCStructure.halfSpinorEquivProd` by the values of a continuous nowhere-vanishing
+section {lean}`u`; its inverse is continuous because the fibres are finite-dimensional. -/
 def halfSpinorProdHomeomorph (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
     TotalSpace (o.HalfSpinModel hQ b ρ hρ ε) (s.halfSpinorBundle o hQ b ρ hρ ε) ≃ₜ
@@ -293,7 +313,8 @@ def halfSpinorProdHomeomorph (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
   bundleHomeomorph (fun x ↦ s.halfSpinorEquivProd h₂ hω (hu x))
     (continuous_totalSpaceMk_halfSpinorEquivProd (h₂ := h₂) hω hu hc)
 
-/-- The bundle isomorphism `W^ε ≃ 1 ⊕ L` is the fibrewise splitting by the values of `u`. -/
+/-- The bundle isomorphism $`W^{\varepsilon} \simeq 1 \oplus L` is the fibrewise splitting by the
+values of {lean}`u`. -/
 @[simp]
 theorem halfSpinorProdHomeomorph_apply (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x))
@@ -302,8 +323,8 @@ theorem halfSpinorProdHomeomorph_apply (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
       ⟨z.proj, s.halfSpinorEquivProd h₂ hω (hu z.proj) z.snd⟩ :=
   bundleHomeomorph_apply _ _ z
 
-/-- The inverse of the bundle isomorphism `W^ε ≃ 1 ⊕ L` is the inverse of the fibrewise splitting
-by the values of `u`. -/
+/-- The inverse of the bundle isomorphism $`W^{\varepsilon} \simeq 1 \oplus L` is the inverse of the
+fibrewise splitting by the values of {lean}`u`. -/
 @[simp]
 theorem halfSpinorProdHomeomorph_symm_apply (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x))
@@ -312,10 +333,12 @@ theorem halfSpinorProdHomeomorph_symm_apply (hω : ω ≠ 0) (hu : ∀ x, u x �
       ⟨z.proj, (s.halfSpinorEquivProd h₂ hω (hu z.proj)).symm z.snd⟩ :=
   bundleHomeomorph_symm_apply _ _ z
 
-/-- **A section of `W^ε` is continuous exactly when its two components are**: for the splitting
-by a continuous nowhere-vanishing section `u`, a section `ψ` of `W^ε` is continuous if and only if
-its trivial component `x ↦ ⟪u x, ψ x⟫` is continuous and its component `x ↦ ω(u x, ψ x)` is a
-continuous section of the determinant line. -/
+/-- *A section of $`W^{\varepsilon}` is continuous exactly when its two components are*: for the
+splitting by a continuous nowhere-vanishing section {lean}`u`, a section {lean}`ψ` of
+$`W^{\varepsilon}` is continuous if and only if its trivial component
+$`x \mapsto \langle u(x), \psi(x) \rangle` is continuous and its component
+$`x \mapsto \omega(u x, \psi x)` is a continuous section of the determinant line.
+-/
 theorem continuous_totalSpaceMk_iff_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x))
     {ψ : ∀ x, s.halfSpinorBundle o hQ b ρ hρ ε x} :
@@ -327,11 +350,12 @@ theorem continuous_totalSpaceMk_iff_halfSpinorEquivProd (hω : ω ≠ 0) (hu : �
     (continuous_totalSpaceMk_halfSpinorEquivProd (h₂ := h₂) hω hu hc)).trans <|
     FiberBundle.Prod.continuous_trivial_prod_iff.trans (and_iff_right continuous_id)
 
-/-- **Continuous components give a continuous section of `W^ε`**: for the splitting by a
-continuous nowhere-vanishing section `u`, a continuous function `a` and a continuous section `l` of
-the determinant line give the continuous section of `W^ε` with components `(a x, l x)`, that is,
-`(a x / ‖u x‖²) u x + β x` with `β x` the vector of the complementary summand of component `l x`
-(`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`). -/
+/-- *Continuous components give a continuous section of $`W^{\varepsilon}`*: for the splitting by a
+continuous nowhere-vanishing section {lean}`u`, a continuous function {lean}`a` and a continuous
+section {lean}`l` of the determinant line give the continuous section of $`W^{\varepsilon}` with
+components $`(a(x), l(x))`, that is, $`(a(x) / \|u(x)\|^2) u(x) + \beta(x)` with $`\beta x` the
+vector of the complementary summand of component $`l(x)`
+({name}`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`). -/
 theorem continuous_halfSpinorEquivProd_symm (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : Continuous fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x))
     {a : X → ℂ} {l : ∀ x, s.determinantLine x} (ha : Continuous a)

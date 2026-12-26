@@ -8,39 +8,43 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibres of a vector bundle carrying a chosen metric
 
-A continuous Riemannian metric `g` on a real vector bundle `E` is data, and the fibres `E b` may
-already carry a norm that `g` does not induce: for instance the fibres of the bundle of
+A continuous Riemannian metric $`g` on a real vector bundle $`E` is data, and the fibres $`E(b)` may
+already carry a norm that $`g` does not induce: for instance the fibres of the bundle of
 alternating forms on a Riemannian manifold carry the operator norm, while their natural metric
-is the Gram inner product. Installing `g` as an inner product on `E b` would give two
+is the Gram inner product. Installing $`g` as an inner product on $`E(b)` would give two
 non-defeq norms on one type.
 
-`TauCeti.WithFiberMetric g` is instead a copy of the fibres of `E`, with the same topology,
-addition, scalar action and bundle structure, on which `g` is the inner product, through
-Mathlib's `RiemannianBundle` mechanism. The metric `g` selects the inner product instance on
-the copy. The underlying type `WithFiberMetric g b` unfolds to `E b` definitionally, whatever
-the metric. The bundle trivializations give continuity of addition and scalar multiplication
-on the copied fibres. With the `Bundle` scope open, the copy is a continuous Riemannian bundle
-and its fibre norm is continuous. This lets us form spaces of square-integrable sections
-using the metric `g`. The identity
-`TauCeti.WithFiberMetric.toWithFiberMetric` transports vectors of `E` to the copy.
+{forward}`TauCeti.WithFiberMetric` $`g` is instead a copy of the fibres of $`E`, with the same
+topology, addition, scalar action and bundle structure, on which $`g` is the inner product, through
+Mathlib's {forward_lean (ns := Bundle.Trivialization)}`RiemannianBundle` mechanism. The metric $`g`
+selects the inner product instance on the copy. The underlying type
+{forward}`TauCeti.WithFiberMetric` applied to $`g` and $`b` unfolds to $`E(b)` definitionally,
+whatever the metric. The bundle trivializations give continuity of addition and scalar
+multiplication on the copied fibres. With the Bundle scope open, the copy is a continuous Riemannian
+bundle and its fibre norm is continuous. This lets us form spaces of square-integrable sections
+using the metric $`g`. The identity {forward}`TauCeti.WithFiberMetric.toWithFiberMetric` transports
+vectors of $`E` to the copy.
 
 ## Main definitions
 
-* `TauCeti.WithFiberMetric g`: the fibres of `E` carrying the inner product `g`.
-* `TauCeti.WithFiberMetric.toWithFiberMetric`: the identity of a fibre of `E`, as a continuous
-  linear equivalence onto the copy.
-* `Bundle.Trivialization.withFiberMetric`: a trivialization of `E`, as a trivialization of the
-  copy.
-* `TauCeti.WithFiberMetric.metricChange`: the identity of a fibre, as a continuous linear
-  equivalence from the copy carrying a metric `g` to the copy carrying a metric `h`.
+* {forward}`TauCeti.WithFiberMetric` $`g`: the fibres of $`E` carrying the inner product $`g`.
+* {forward}`TauCeti.WithFiberMetric.toWithFiberMetric`: the identity of a fibre of $`E`, as a
+  continuous linear equivalence onto the copy.
+* {forward}`Bundle.Trivialization.withFiberMetric`: a trivialization of $`E`, as a trivialization of
+  the copy.
+* {forward}`TauCeti.WithFiberMetric.metricChange`: the identity of a fibre, as a continuous linear
+  equivalence from the copy carrying a metric $`g` to the copy carrying a metric $`h`.
 
 ## Main results
 
-* `TauCeti.WithFiberMetric.inner_toWithFiberMetric`: the inner product of the copy is `g`.
+* {forward}`TauCeti.WithFiberMetric.inner_toWithFiberMetric`: the inner product of the copy is $`g`.
 -/
 
 public section
@@ -60,9 +64,9 @@ variable {B : Type*} [TopologicalSpace B]
 
 -- The copy must unfold to `E b` and its instances to those of `E`, so that sections of `E` are
 -- sections of the copy and the inner product of the copy computes as `g`.
-/-- The fibre at `b` of the vector bundle `E`, carrying the inner product of the continuous
-Riemannian metric `g`: a copy of `E b` with its topology, addition and scalar action, on which
-`g` does not compete with any norm already present on `E b`. -/
+/-- The fibre at {lean}`b` of the vector bundle {lean}`E`, carrying the inner product of the
+continuous Riemannian metric $`g`: a copy of {lean}`E b` with its topology, addition and scalar
+action, on which $`g` does not compete with any norm already present on {lean}`E b`. -/
 @[expose] def WithFiberMetric (_g : ContinuousRiemannianMetric F E) (b : B) : Type _ :=
   E b
 
@@ -79,12 +83,12 @@ instance (b : B) : AddCommGroup (WithFiberMetric g b) :=
 instance (b : B) : Module ℝ (WithFiberMetric g b) :=
   inferInstanceAs (Module ℝ (E b))
 
-/-- The fibres of the copy are finite-dimensional when those of `E` are. -/
+/-- The fibres of the copy are finite-dimensional when those of {lean}`E` are. -/
 instance instFiniteDimensional [∀ b, FiniteDimensional ℝ (E b)] (b : B) :
     FiniteDimensional ℝ (WithFiberMetric g b) :=
   inferInstanceAs (FiniteDimensional ℝ (E b))
 
-/-- The total space of the copy is the total space of `E`. -/
+/-- The total space of the copy is the total space of {lean}`E`. -/
 instance : TopologicalSpace (TotalSpace F (WithFiberMetric g)) :=
   inferInstanceAs (TopologicalSpace (TotalSpace F E))
 
@@ -105,44 +109,44 @@ instance (b : B) : ContinuousConstSMul ℝ (WithFiberMetric g b) :=
   have := VectorBundle.continuousSMul ℝ F (WithFiberMetric g) b
   ContinuousSMul.continuousConstSMul
 
-/-- The inner product on the fibres of the copy is `g`. -/
+/-- The inner product on the fibres of the copy is {lean}`g`. -/
 instance : RiemannianBundle (WithFiberMetric g) :=
   ⟨g.toRiemannianMetric⟩
 
-/-- The inner product of the copy carrying `g` is `g`. -/
+/-- The inner product of the copy carrying {lean}`g` is {lean}`g`. -/
 theorem inner_eq (b : B) (u v : WithFiberMetric g b) : ⟪u, v⟫_ℝ = g.inner b u v :=
   -- The inner product from `RiemannianBundle` is defined by the chosen metric.
   (rfl)
 
-/-- The metric `g` varies continuously, so the copy is a continuous Riemannian bundle. -/
+/-- The metric {lean}`g` varies continuously, so the copy is a continuous Riemannian bundle. -/
 instance : IsContinuousRiemannianBundle F (WithFiberMetric g) :=
   ⟨⟨g.inner, g.continuous, inner_eq g⟩⟩
 
-/-- The identity of the fibre `E b`, as a continuous linear equivalence onto the copy carrying
-the metric `g`. -/
+/-- The identity of the fibre {lean}`E b`, as a continuous linear equivalence onto the copy carrying
+the metric {lean}`g`. -/
 def toWithFiberMetric (b : B) : E b ≃L[ℝ] WithFiberMetric g b :=
   ContinuousLinearEquiv.refl ℝ (E b)
 
 -- Use these identities for explicit rewriting: simplifying away the transport loses the
 -- fibre copy in inferred types and can prevent matching lemmas about its metric and norm.
-/-- Transport to the fibre carrying `g` preserves the underlying vector. -/
+/-- Transport to the fibre carrying {lean}`g` preserves the underlying vector. -/
 theorem toWithFiberMetric_apply (b : B) (v : E b) :
     toWithFiberMetric g b v = v :=
   (rfl)
 
-/-- Transport back from the fibre carrying `g` preserves the underlying vector. -/
+/-- Transport back from the fibre carrying {lean}`g` preserves the underlying vector. -/
 theorem toWithFiberMetric_symm_apply (b : B) (v : WithFiberMetric g b) :
     (toWithFiberMetric g b).symm v = v :=
   (rfl)
 
-/-- The inner product of the copy is the metric `g`. -/
+/-- The inner product of the copy is the metric {lean}`g`. -/
 @[simp]
 theorem inner_toWithFiberMetric (b : B) (v w : E b) :
     ⟪toWithFiberMetric g b v, toWithFiberMetric g b w⟫_ℝ = g.inner b v w := by
   rw [inner_eq, toWithFiberMetric_apply, toWithFiberMetric_apply]
 
-/-- A trivialization of `E`, as a trivialization of the copy carrying `g`: both bundles have the
-same total space and the same topology. -/
+/-- A trivialization of {lean}`E`, as a trivialization of the copy carrying {lean}`g`: both bundles
+have the same total space and the same topology. -/
 def _root_.Bundle.Trivialization.withFiberMetric (e : Trivialization F (π F E)) :
     Trivialization F (π F (WithFiberMetric g)) :=
   e
@@ -181,13 +185,13 @@ instance (e : Trivialization F (π F E)) [e.IsLinear ℝ] : (e.withFiberMetric g
   ⟨fun _ hb ↦ e.linear ℝ hb⟩
 
 /-- The trivialization of the copy lies in its atlas when the original trivialization lies in the
-atlas of `E`: both bundles have the same fibre bundle structure. -/
+atlas of {lean}`E`: both bundles have the same fibre bundle structure. -/
 instance (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
     MemTrivializationAtlas (e.withFiberMetric g) :=
   ⟨MemTrivializationAtlas.out (e := e)⟩
 
-/-- A map into the total space of `E` is continuous exactly when it is continuous into the total
-space of the copy: both total spaces carry the same topology. -/
+/-- A map into the total space of {lean}`E` is continuous exactly when it is continuous into the
+total space of the copy: both total spaces carry the same topology. -/
 theorem continuous_totalSpaceMk_toWithFiberMetric_iff {X : Type*} [TopologicalSpace X]
     {p : X → B} {s : ∀ x, E (p x)} :
     Continuous (fun x ↦ TotalSpace.mk' F (E := WithFiberMetric g) (p x)
@@ -195,8 +199,8 @@ theorem continuous_totalSpaceMk_toWithFiberMetric_iff {X : Type*} [TopologicalSp
       Continuous (fun x ↦ TotalSpace.mk' F (p x) (s x)) :=
   Iff.rfl
 
-/-- The identity of total spaces, from the copy carrying `g` back to `E`, is continuous: both total
-spaces carry the same topology. -/
+/-- The identity of total spaces, from the copy carrying {lean}`g` back to {lean}`E`, is continuous:
+both total spaces carry the same topology. -/
 theorem continuous_totalSpaceMk_toWithFiberMetric_symm :
     Continuous fun v : TotalSpace F (WithFiberMetric g) ↦
       TotalSpace.mk' F v.proj ((toWithFiberMetric g v.proj).symm v.snd) :=
@@ -204,9 +208,9 @@ theorem continuous_totalSpaceMk_toWithFiberMetric_symm :
 
 variable (h h' : ContinuousRiemannianMetric F E)
 
-/-- The **change of metric** on the fibre over `b`: the identity of `E b`, as a continuous linear
-equivalence from the copy carrying `g` to the copy carrying `h`. It is not an isometry unless
-`g = h` on the fibre. -/
+/-- The *change of metric* on the fibre over {lean}`b`: the identity of {lean}`E b`, as a continuous
+linear equivalence from the copy carrying {lean}`g` to the copy carrying {lean}`h`. It is not an
+isometry unless $`g = h` on the fibre. -/
 def metricChange (b : B) : WithFiberMetric g b ≃L[ℝ] WithFiberMetric h b :=
   ContinuousLinearEquiv.refl ℝ (E b)
 
@@ -216,25 +220,27 @@ def metricChange (b : B) : WithFiberMetric g b ≃L[ℝ] WithFiberMetric h b :=
 theorem metricChange_apply (b : B) (v : WithFiberMetric g b) : metricChange g h b v = v :=
   (rfl)
 
-/-- The inverse of the change of metric from `g` to `h` is the change of metric from `h` to `g`. -/
+/-- The inverse of the change of metric from {lean}`g` to {lean}`h` is the change of metric from
+{lean}`h` to {lean}`g`. -/
 @[simp]
 theorem metricChange_symm (b : B) : (metricChange g h b).symm = metricChange h g b :=
   (rfl)
 
-/-- Changing the metric from `g` to itself is the identity. -/
+/-- Changing the metric from {lean}`g` to itself is the identity. -/
 @[simp]
 theorem metricChange_self (b : B) :
     metricChange g g b = ContinuousLinearEquiv.refl ℝ (WithFiberMetric g b) :=
   (rfl)
 
-/-- Changing the metric from `g` to `h` and then to `h'` is changing it from `g` to `h'`. -/
+/-- Changing the metric from {lean}`g` to {lean}`h` and then to {lean}`h'` is changing it from
+{lean}`g` to {lean}`h'`. -/
 @[simp]
 theorem metricChange_trans (b : B) :
     (metricChange g h b).trans (metricChange h h' b) = metricChange g h' b :=
   (rfl)
 
-/-- The `h`-inner product of the images under the change of metric is the `h`-inner product of
-the vectors. -/
+/-- The {lean}`h`-inner product of the images under the change of metric is the {lean}`h`-inner
+product of the vectors. -/
 @[simp]
 theorem inner_metricChange (b : B) (u v : WithFiberMetric g b) :
     ⟪metricChange g h b u, metricChange g h b v⟫_ℝ = h.inner b u v := by

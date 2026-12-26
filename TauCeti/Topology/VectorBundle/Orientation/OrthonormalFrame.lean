@@ -9,58 +9,64 @@ public import TauCeti.Analysis.InnerProductSpace.Orientation
 public import TauCeti.Topology.VectorBundle.Orientation.Cover
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 import TauCeti.Analysis.Normed.Module.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation double cover as a quotient of the orthonormal frame bundle
 
-Let `E → B` be a continuous Riemannian vector bundle with model fibre `F` of rank `n ≥ 1`, and let
-`V` be an `n`-dimensional real inner product space with an orientation `o`. An orthonormal frame
-`V ≃ₗᵢ[ℝ] E b` transports `o` to an orientation of the fibre `E b`, which defines a map
-`TauCeti.OrthonormalFrameBundle.toOrientationCover o` from the orthonormal frame bundle to the
-orientation double cover of `E`.
+Let $`E \to B` be a continuous Riemannian vector bundle with model fibre $`F` of rank $`n \ge 1`,
+and let $`V` be an $`n`-dimensional real inner product space with an orientation $`o`. An
+orthonormal frame a real linear isometric equivalence from $`V` to $`E(b)` transports $`o` to an
+orientation of the fibre $`E(b)`, which defines a map
+{forward}`TauCeti.OrthonormalFrameBundle.toOrientationCover` applied to $`o` from the orthonormal
+frame bundle to the orientation double cover of $`E`.
 
-Acting on a frame by an orthogonal transformation `g` of `V` keeps its orientation when
-`det g > 0` and reverses it when `det g < 0`, so two frames have the same orientation exactly when
-they differ by an element of the special orthogonal group of `V`
-(`TauCeti.OrthonormalFrameBundle.toOrientationCover_eq_toOrientationCover_iff`). The map is
+Acting on a frame by an orthogonal transformation $`g` of $`V` keeps its orientation when
+$`\det g > 0` and reverses it when $`\det g < 0`, so two frames have the same orientation exactly
+when they differ by an element of the special orthogonal group of $`V`
+({forward}`TauCeti.OrthonormalFrameBundle.toOrientationCover_eq_toOrientationCover_iff`). The map is
 continuous, because the frames read in a trivialization form a continuous family of linear maps,
-whose determinant sign is locally constant; it is open, because a local orthonormal frame through
-a given frame is a continuous local section; and it is surjective, because every orientation of a
+whose determinant sign is locally constant; it is open, because a local orthonormal frame through a
+given frame is a continuous local section; and it is surjective, because every orientation of a
 fibre is the image of a positively oriented orthonormal basis. So the orientation double cover is
 homeomorphic to the quotient of the orthonormal frame bundle by the right action of the special
-orthogonal group (`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph`). Reversing `o`
-composes this homeomorphism with the deck involution
-(`TauCeti.OrthonormalFrameBundle.toOrientationCover_neg`).
+orthogonal group ({forward}`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph`). Reversing
+$`o` composes this homeomorphism with the deck involution
+({forward}`TauCeti.OrthonormalFrameBundle.toOrientationCover_neg`).
 
-In rank `0` there is a single frame over each point while the fibre has two orientations, so the
-nonemptiness of the index type `ι` is needed for surjectivity.
+In rank $`0` there is a single frame over each point while the fibre has two orientations, so the
+nonemptiness of the index type $`\iota` is needed for surjectivity.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.toOrientationCover`: the orientation of the fibre determined by
-  an orthonormal frame and an orientation of the model space.
-* `TauCeti.OrthonormalFrameBundle.orientedRel`: the relation of differing by a special orthogonal
-  transformation.
-* `TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph`: the homeomorphism from the quotient
-  of the orthonormal frame bundle by `orientedRel` onto the orientation double cover.
+* {forward}`TauCeti.OrthonormalFrameBundle.toOrientationCover`: the orientation of the fibre
+  determined by an orthonormal frame and an orientation of the model space.
+* {forward}`TauCeti.OrthonormalFrameBundle.orientedRel`: the relation of differing by a special
+  orthogonal transformation.
+* {forward}`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph`: the homeomorphism from the
+  quotient of the orthonormal frame bundle by
+  {forward (full := TauCeti.OrthonormalFrameBundle.orientedRel)}`orientedRel` onto the orientation
+  double cover.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.toOrientationCover_eq_toOrientationCover_iff`: two frames have
-  the same orientation exactly when they differ by a special orthogonal transformation.
-* `TauCeti.OrthonormalFrameBundle.continuous_toOrientationCover`,
-  `TauCeti.OrthonormalFrameBundle.isOpenMap_toOrientationCover`,
-  `TauCeti.OrthonormalFrameBundle.surjective_toOrientationCover`: the map to the orientation double
-  cover is continuous, open and surjective.
+* {forward}`TauCeti.OrthonormalFrameBundle.toOrientationCover_eq_toOrientationCover_iff`: two frames
+  have the same orientation exactly when they differ by a special orthogonal transformation.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_toOrientationCover`,
+  {forward}`TauCeti.OrthonormalFrameBundle.isOpenMap_toOrientationCover`,
+  {forward}`TauCeti.OrthonormalFrameBundle.surjective_toOrientationCover`: the map to the
+  orientation double cover is continuous, open and surjective.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §§9, 12 (orientations, the orientation double cover, and the oriented
-  structure group `SO(n)`).
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+  structure group $`\operatorname{SO}(n)`).
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 6, §2 (reduction of the structure group of the orthonormal frame bundle to
-  `SO(n)` by an orientation).
+  $`\operatorname{SO}(n)` by an orientation).
 -/
 
 public section
@@ -77,7 +83,7 @@ variable {B : Type*} {F : Type*} {E : B → Type*}
 namespace TauCeti.OrthonormalFrameBundle
 
 /-- The orientation of the fibre determined by an orthonormal frame: the frame transports the
-orientation `o` of the model space `V` to the fibre over its base point. -/
+orientation {lean}`o` of the model space {lean}`V` to the fibre over its base point. -/
 def toOrientationCover (o : Orientation ℝ V ι) (p : OrthonormalFrameBundle ℝ F E V) :
     VectorBundleOrientationCover F E ι :=
   ⟨p.proj, Orientation.map ι p.frame.toLinearEquiv o⟩
@@ -105,8 +111,8 @@ section Action
 
 variable [CompleteSpace V]
 
-/-- Acting on a frame by an orthogonal transformation `g` amounts to transporting the orientation
-of the model space along `g` first. -/
+/-- Acting on a frame by an orthogonal transformation {lean}`g` amounts to transporting the
+orientation of the model space along {lean}`g` first. -/
 theorem toOrientationCover_smul (o : Orientation ℝ V ι) (g : unitary (V →L[ℝ] V))
     (p : OrthonormalFrameBundle ℝ F E V) :
     toOrientationCover o (op g • p) =
@@ -139,9 +145,9 @@ theorem toOrientationCover_eq_toOrientationCover_iff (hι : Fintype.card ι = fi
   exact (o.map_eq_iff_det_pos_of_card_eq_finrank _ hι).1 h'.symm
 
 variable (F E V) in
-/-- The relation on orthonormal frames of differing by a special orthogonal transformation of `V`,
-that is, an orthogonal transformation of positive determinant. Its quotient is the orientation
-double cover (`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph`). -/
+/-- The relation on orthonormal frames of differing by a special orthogonal transformation of
+{lean}`V`, that is, an orthogonal transformation of positive determinant. Its quotient is the
+orientation double cover ({forward}`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph`). -/
 def orientedRel : Setoid (OrthonormalFrameBundle ℝ F E V) where
   r p q := ∃ g : unitary (V →L[ℝ] V), 0 < (g : V →L[ℝ] V).det ∧ q = op g • p
   -- By `toOrientationCover_eq_toOrientationCover_iff`, for any orientation of `V`, the relation
@@ -158,14 +164,14 @@ def orientedRel : Setoid (OrthonormalFrameBundle ℝ F E V) where
     exact ⟨fun p ↦ (h p p).1 rfl, fun {p q} hpq ↦ (h q p).1 ((h p q).2 hpq).symm,
       fun {p q r} hpq hqr ↦ (h p r).1 (((h p q).2 hpq).trans ((h q r).2 hqr))⟩
 
-/-- Unfolds `orientedRel`: two frames are related when they differ by an orthogonal
+/-- Unfolds {name}`orientedRel`: two frames are related when they differ by an orthogonal
 transformation of positive determinant. -/
 theorem orientedRel_iff {p q : OrthonormalFrameBundle ℝ F E V} :
     orientedRel F E V p q ↔ ∃ g : unitary (V →L[ℝ] V), 0 < (g : V →L[ℝ] V).det ∧ q = op g • p :=
   Iff.rfl
 
-/-- The relation `orientedRel` is the kernel of the map to the orientation double cover, for any
-orientation of `V`. -/
+/-- The relation {name}`orientedRel` is the kernel of the map to the orientation double cover, for
+any orientation of {lean}`V`. -/
 theorem orientedRel_eq_ker (hι : Fintype.card ι = finrank ℝ V) (o : Orientation ℝ V ι) :
     orientedRel F E V = Setoid.ker (toOrientationCover o) :=
   Setoid.ext fun _ _ ↦ (toOrientationCover_eq_toOrientationCover_iff hι o).symm
@@ -192,7 +198,7 @@ theorem toOrientationCover_smul_of_det_neg [CompleteSpace V] (hι : Fintype.card
   rw [toOrientationCover_smul, (o.map_eq_neg_iff_det_neg _ hι).2 hg, toOrientationCover_neg]
 
 omit [VectorBundle ℝ F E] in
-/-- Read in a linear trivialization `e`, the orientation transported by the frames is locally
+/-- Read in a linear trivialization {lean}`e`, the orientation transported by the frames is locally
 constant. -/
 private theorem eventually_mapOrientation_eq (hι : Fintype.card ι = finrank ℝ V)
     (o : Orientation ℝ V ι) (e : Trivialization F (π F E)) [e.IsLinear ℝ]
@@ -229,9 +235,9 @@ theorem continuous_toOrientationCover (hι : Fintype.card ι = finrank ℝ V)
       filter_upwards [eventually_mapOrientation_eq hι o _ h₀] with q ⟨hq, hq'⟩
       exact VectorBundleOrientationCover.mem_sheet_iff.2 ⟨hq, hq'.trans hp₀⟩
 
-/-- Over a point of the base, every orientation of the fibre is transported from `o` by some
-orthonormal frame, provided the rank `card ι` is positive and equal to the dimension of `V` and of
-the model fibre. -/
+/-- Over a point of the base, every orientation of the fibre is transported from {lean}`o` by some
+orthonormal frame, provided the rank $`\operatorname{card} \iota` is positive and equal to the
+dimension of {lean}`V` and of the model fibre. -/
 theorem surjective_toOrientationCover [Nonempty ι] (hι : Fintype.card ι = finrank ℝ V)
     (hF : Fintype.card ι = finrank ℝ F) (o : Orientation ℝ V ι) :
     Function.Surjective (toOrientationCover o : OrthonormalFrameBundle ℝ F E V → _) := by
@@ -244,7 +250,7 @@ theorem surjective_toOrientationCover [Nonempty ι] (hι : Fintype.card ι = fin
 variable [ContinuousFiberNorm F E]
 
 /-- The map from the orthonormal frame bundle to the orientation double cover is open, provided
-`V` is finite-dimensional of dimension `card ι`. -/
+{lean}`V` is finite-dimensional of dimension $`\operatorname{card} \iota`. -/
 theorem isOpenMap_toOrientationCover [FiniteDimensional ℝ V] (hι : Fintype.card ι = finrank ℝ V)
     (o : Orientation ℝ V ι) :
     IsOpenMap (toOrientationCover o : OrthonormalFrameBundle ℝ F E V → _) := by
@@ -290,8 +296,9 @@ theorem isOpenMap_toOrientationCover [FiniteDimensional ℝ V] (hι : Fintype.ca
         rw [map_congr (eventually_of_mem hN fun q hq ↦ hq), map_id']
     _ ≤ map (toOrientationCover o) (𝓝 p₀) := tendsto_map.comp hsc
 
-/-- When `card ι` is positive and equal to the dimension of `V` and of the model fibre, the map
-from the orthonormal frame bundle to the orientation double cover is an open quotient map. -/
+/-- When $`\operatorname{card} \iota` is positive and equal to the dimension of {lean}`V` and of the
+model fibre, the map from the orthonormal frame bundle to the orientation double cover is an open
+quotient map. -/
 theorem isOpenQuotientMap_toOrientationCover [Nonempty ι] (hι : Fintype.card ι = finrank ℝ V)
     (hF : Fintype.card ι = finrank ℝ F) (o : Orientation ℝ V ι) :
     IsOpenQuotientMap (toOrientationCover o : OrthonormalFrameBundle ℝ F E V → _) where
@@ -301,12 +308,14 @@ theorem isOpenQuotientMap_toOrientationCover [Nonempty ι] (hι : Fintype.card �
     have : FiniteDimensional ℝ V := Module.finite_of_finrank_pos (hι ▸ Fintype.card_pos)
     isOpenMap_toOrientationCover hι o
 
-/-- The orientation double cover of `E` is the quotient of the orthonormal frame bundle by the
-right action of the special orthogonal group of `V`: when `card ι` is positive and equal to the
-dimension of `V` and of the model fibre, transporting the orientation `o` of `V` along frames
-descends to a homeomorphism from the quotient by `orientedRel` onto the orientation double cover.
-It sends the class of a frame `p` to `toOrientationCover o p`
-(`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph_mk`). -/
+/-- The orientation double cover of {lean}`E` is the quotient of the orthonormal frame bundle by the
+right action of the special orthogonal group of {lean}`V`: when $`\operatorname{card} \iota` is
+positive and equal to the dimension of {lean}`V` and of the model fibre, transporting the
+orientation {lean}`o` of {lean}`V` along frames descends to a homeomorphism from the quotient by
+{name}`orientedRel` onto the orientation double cover. It sends the class of a frame $`p` to
+$`\operatorname{toOrientationCover}(o, p)`
+({forward}`TauCeti.OrthonormalFrameBundle.orientationCoverHomeomorph_mk`).
+-/
 def orientationCoverHomeomorph [CompleteSpace V] [Nonempty ι]
     (hι : Fintype.card ι = finrank ℝ V) (hF : Fintype.card ι = finrank ℝ F)
     (o : Orientation ℝ V ι) :
@@ -315,8 +324,8 @@ def orientationCoverHomeomorph [CompleteSpace V] [Nonempty ι]
     (Topology.IsQuotientMap.homeomorph (f := ⟨_, continuous_toOrientationCover hι o⟩)
       (isOpenQuotientMap_toOrientationCover hι hF o).isQuotientMap)
 
-/-- The homeomorphism `orientationCoverHomeomorph` sends the class of a frame to the orientation
-it transports. -/
+/-- The homeomorphism {name}`orientationCoverHomeomorph` sends the class of a frame to the
+orientation it transports. -/
 @[simp]
 theorem orientationCoverHomeomorph_mk [CompleteSpace V] [Nonempty ι]
     (hι : Fintype.card ι = finrank ℝ V) (hF : Fintype.card ι = finrank ℝ F)

@@ -7,46 +7,49 @@ module
 
 public import TauCeti.Topology.VectorBundle.Orientation.Comap
 public import TauCeti.Topology.VectorBundle.Orientation.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation double cover of a fibrewise isomorphism
 
-Let `E' → B'` and `E → B` be real vector bundles with model fibres `F'` and `F`, let `g : B' → B`
-be a continuous map, and let `φ b' : E'_{b'} ≃ E_{g b'}` be a family of continuous linear
-equivalences whose total-space map `v ↦ (g (π v), φ (π v) v)` is continuous. Sending an
-orientation `o` of `E'_{b'}` to its image under `φ b'`, an orientation of `E_{g b'}`, is a
-continuous map of orientation double covers (`TauCeti.VectorBundleOrientationCover.map`) over
-`g`, commuting with the deck involutions that reverse orientations
-(`TauCeti.VectorBundleOrientationCover.map_deck`). It is continuous because, near each point, `φ`
-carries the orientations that a trivialization of `E'` reads alike to orientations that a
-trivialization of `E` reads alike
-(`TauCeti.VectorBundleOrientation.eventually_mapOrientation_map_eq`), so the preimage of a sheet
-is open.
+Let $`E' \to B'` and $`E \to B` be real vector bundles with model fibres $`F'` and $`F`, let
+$`g : B' \to B` be a continuous map, and let $`\varphi b' : E'_{b'} \simeq E_{g b'}` be a family of
+continuous linear equivalences whose total-space map $`v \mapsto (g(\pi(v)), \varphi(\pi(v), v))` is
+continuous. Sending an orientation $`o` of $`E'_{b'}` to its image under $`\varphi b'`, an
+orientation of $`E_{g b'}`, is a continuous map of orientation double covers
+({forward}`TauCeti.VectorBundleOrientationCover.map`) over $`g`, commuting with the deck involutions
+that reverse orientations ({forward}`TauCeti.VectorBundleOrientationCover.map_deck`). It is
+continuous because, near each point, $`\varphi` carries the orientations that a trivialization of
+$`E'` reads alike to orientations that a trivialization of $`E` reads alike
+({name}`TauCeti.VectorBundleOrientation.eventually_mapOrientation_map_eq`), so the preimage of a
+sheet is open.
 
-Over the identity of a common base, the map of covers carries orientations of `E'` to orientations
-of `E`. With the transport `TauCeti.VectorBundleOrientation.comap` in the other direction, this
-shows that `E'` is orientable if and only if `E` is
-(`TauCeti.VectorBundleOrientation.nonempty_iff_of_fiberwise`), without asking the inverse of `φ`
-to be continuous on total spaces. The map of covers also induces an isomorphism of orientation
-local systems `o(E) ≅ o(E')`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`, in
-`TauCeti.Topology.VectorBundle.Orientation.LocalSystem`).
+Over the identity of a common base, the map of covers carries orientations of $`E'` to orientations
+of $`E`. With the transport {name}`TauCeti.VectorBundleOrientation.comap` in the other direction,
+this shows that $`E'` is orientable if and only if $`E` is
+({forward}`TauCeti.VectorBundleOrientation.nonempty_iff_of_fiberwise`), without asking the inverse
+of $`\varphi` to be continuous on total spaces. The map of covers also induces an isomorphism of
+orientation local systems $`o(E) \cong o(E')`
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.LocalSystem")}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`,
+in {module -checked}`TauCeti.Topology.VectorBundle.Orientation.LocalSystem`).
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientationCover.map`: the map of orientation double covers induced by a
-  fibrewise isomorphism.
+* {forward}`TauCeti.VectorBundleOrientationCover.map`: the map of orientation double covers induced
+  by a fibrewise isomorphism.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientationCover.map_deck`: the map of covers commutes with the deck
+* {forward}`TauCeti.VectorBundleOrientationCover.map_deck`: the map of covers commutes with the deck
   involutions.
-* `TauCeti.VectorBundleOrientation.nonempty_iff_of_fiberwise`: isomorphic bundles over the same
-  base are orientable together.
+* {forward}`TauCeti.VectorBundleOrientation.nonempty_iff_of_fiberwise`: isomorphic bundles over the
+  same base are orientable together.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (orientation-preserving bundle maps) and §12 (the orientation double
   cover).
 -/
@@ -77,8 +80,8 @@ variable {B : Type*} [TopologicalSpace B]
   (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
 
 include hι hφ in
-/-- The points of the orientation double cover of `E'` whose image under `φ` lies on a sheet of
-the orientation double cover of `E` form an open set. -/
+/-- The points of the orientation double cover of {lean}`E'` whose image under {lean}`φ` lies on a
+sheet of the orientation double cover of {lean}`E` form an open set. -/
 private theorem isOpen_setOf_mk_map_mem_sheet (b : B) (o : Orientation ℝ F ι) :
     IsOpen {p : VectorBundleOrientationCover F' E' ι |
       (⟨g p.proj, Orientation.map ι (φ p.proj).toLinearEquiv p.orientation⟩ :
@@ -98,28 +101,29 @@ private theorem isOpen_setOf_mk_map_mem_sheet (b : B) (o : Orientation ℝ F ι)
   obtain ⟨hq', hqc⟩ := mem_sheet_iff.1 hqc
   exact mem_sheet_iff.2 ⟨hq, (hqS hq' hq _ hqc).trans hpo⟩
 
-/-- **The map of orientation double covers induced by a fibrewise isomorphism.** For a fibrewise
-isomorphism `φ b' : E'_{b'} ≃ E_{g b'}` over a continuous map `g : B' → B`, with continuous
-total-space map, the continuous map sending an orientation of `E'_{b'}` to its image under `φ b'`,
-an orientation of `E_{g b'}`. This needs `ι` to have cardinality the rank of `E'`. -/
+/-- *The map of orientation double covers induced by a fibrewise isomorphism.* For a fibrewise
+isomorphism $`\varphi b' : E'_{b'} \simeq E_{g b'}` over a continuous map $`g : B' \to B`, with
+continuous total-space map, the continuous map sending an orientation of $`E'_{b'}` to its image
+under $`\varphi b'`, an orientation of $`E_{g b'}`. This needs {lean}`ι` to have cardinality the
+rank of {lean}`E'`. -/
 def map : C(VectorBundleOrientationCover F' E' ι, VectorBundleOrientationCover F E ι) where
   toFun p := ⟨g p.proj, Orientation.map ι (φ p.proj).toLinearEquiv p.orientation⟩
   continuous_toFun := continuous_of_isOpen_preimage_sheet (g.continuous.comp continuous_proj)
     (isOpen_setOf_mk_map_mem_sheet hι hφ)
 
-/-- The map of orientation double covers induced by `φ` sends an orientation of `E'_{b'}` to its
-image under `φ b'`. -/
+/-- The map of orientation double covers induced by {lean}`φ` sends an orientation of $`E'_{b'}` to
+its image under {lean}`φ b'`. -/
 @[simp]
 theorem map_mk (b' : B') (o : Orientation ℝ (E' b') ι) :
     map hι hφ ⟨b', o⟩ = ⟨g b', Orientation.map ι (φ b').toLinearEquiv o⟩ :=
   (rfl)
 
-/-- The map of orientation double covers induced by `φ` lies over `g`. -/
+/-- The map of orientation double covers induced by {lean}`φ` lies over {lean}`g`. -/
 @[simp]
 theorem proj_map (p : VectorBundleOrientationCover F' E' ι) : (map hι hφ p).proj = g p.proj :=
   (rfl)
 
-/-- The map of orientation double covers induced by `φ` commutes with the deck involutions,
+/-- The map of orientation double covers induced by {lean}`φ` commutes with the deck involutions,
 which reverse orientations. -/
 @[simp]
 theorem map_deck (p : VectorBundleOrientationCover F' E' ι) :
@@ -142,11 +146,12 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ b, Module ℝ (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E'] [VectorBundle ℝ F' E']
   {ι : Type*} [Fintype ι] {φ : ∀ b, E' b ≃L[ℝ] E b}
 
-/-- **Isomorphic bundles are orientable together.** If `φ b : E'_b ≃ E_b` is a fibrewise
-isomorphism with continuous total-space map, then `E'` is orientable if and only if `E` is. An
-orientation of `E` transports back to `E'` (`TauCeti.VectorBundleOrientation.comap`), and the
-images under `φ` of an orientation of `E'` vary continuously in the orientation double cover of
-`E` (`TauCeti.VectorBundleOrientationCover.map`), so they orient `E`. -/
+/-- *Isomorphic bundles are orientable together.* If $`\varphi b : E'_b \simeq E_b` is a fibrewise
+isomorphism with continuous total-space map, then {lean}`E'` is orientable if and only if {lean}`E`
+is. An orientation of {lean}`E` transports back to {lean}`E'`
+({name}`TauCeti.VectorBundleOrientation.comap`), and the images under {lean}`φ` of an orientation of
+{lean}`E'` vary continuously in the orientation double cover of {lean}`E`
+({name}`TauCeti.VectorBundleOrientationCover.map`), so they orient {lean}`E`. -/
 theorem nonempty_iff_of_fiberwise (hι' : Fintype.card ι = finrank ℝ F')
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F v.proj (φ v.proj v.snd)) :
     Nonempty (VectorBundleOrientation F' E' ι) ↔ Nonempty (VectorBundleOrientation F E ι) :=

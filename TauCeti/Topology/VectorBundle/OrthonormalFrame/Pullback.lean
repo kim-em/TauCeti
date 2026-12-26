@@ -7,27 +7,29 @@ module
 
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of orthonormal frame bundles
 
-An orthonormal frame of the fibre of `f *ᵖ E` at `x` is precisely a frame of `E` at `f x`.
-`TauCeti.OrthonormalFrameBundle.pullbackHomeomorph` identifies the frame bundle of the
-pullback with the topological fibre product of `f` and the frame-bundle projection.
-The comparison respects the base point, frame evaluation and the right unitary action.
-The canonical map to the original frame bundle is `pullbackLift`.
+An orthonormal frame of the fibre of {forward_lean}`f *ᵖ E` at $`x` is precisely a frame of $`E` at
+$`f(x)`. {forward}`TauCeti.OrthonormalFrameBundle.pullbackHomeomorph` identifies the frame bundle of
+the pullback with the topological fibre product of $`f` and the frame-bundle projection. The
+comparison respects the base point, frame evaluation and the right unitary action. The canonical map
+to the original frame bundle is
+{forward (full := TauCeti.OrthonormalFrameBundle.pullbackLift)}`pullbackLift`.
 
 The comparison uses the pointwise topology on frames and Mathlib's induced topology on
-`Bundle.TotalSpace F (f *ᵖ E)`. Consequently it needs neither finite-dimensionality nor
-local triviality, and even works for a base map not assumed continuous. For a continuous
-map of bases and a Riemannian or Hermitian vector bundle it is the usual frame-bundle pullback
-square.
-In particular, the construction includes zero-dimensional fibres without choosing an
-orientation sign.
+{forward_lean}`Bundle.TotalSpace F (f *ᵖ E)`. Consequently it needs neither finite-dimensionality
+nor local triviality, and even works for a base map not assumed continuous. For a continuous map of
+bases and a Riemannian or Hermitian vector bundle it is the usual frame-bundle pullback square. In
+particular, the construction includes zero-dimensional fibres without choosing an orientation sign.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Chapter 4 (pullbacks of principal bundles).
+* D. Husemoller, _Fibre Bundles_, third edition, Chapter 4 (pullbacks of principal bundles).
 -/
 
 public section
@@ -128,7 +130,8 @@ theorem pullbackHomeomorph_apply (f : B' → B)
     pullbackHomeomorph f p = ⟨(p.proj, pullbackLift f p), proj_pullbackLift f p⟩ :=
   (rfl)
 
-/-- The inverse comparison views a frame at `f x` as a frame of the pullback fibre at `x`. -/
+/-- The inverse comparison views a frame at {lean}`f x` as a frame of the pullback fibre at
+{lean}`x`. -/
 @[simp]
 theorem pullbackHomeomorph_symm_mk (f : B' → B) (x : B') (φ : V ≃ₗᵢ[𝕜] E (f x)) :
     (pullbackHomeomorph (𝕜 := 𝕜) (F := F) f).symm ⟨(x, ⟨f x, φ⟩), rfl⟩ = ⟨x, φ⟩ :=

@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Topology.FiberBundle.Pullback
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductions of the orthonormal frame bundle commute with pullback
 
-Let `E → X` be a real vector bundle with fibre inner products, `H` a subgroup of `O(n)` and `S` a
-set of orthonormal frames of `E` modelled on `ℝⁿ` forming a locally trivial reduction to `H`, so
-that it is a lift of the orthonormal frame bundle (`TauCeti.OrthonormalFrameBundle.reductionLift`).
-For a continuous map `f : Y → X`, a frame of the pullback bundle `f *ᵖ E` at `y` is a frame of `E`
-at `f y` (`TauCeti.OrthonormalFrameBundle.pullbackLift`). If a locally trivial reduction `S'` of
-the frames of `f *ᵖ E` consists of exactly the frames at `y` that lie in `S` as frames of `E` at
-`f y`, then the reduction lift of `S'` is the pullback of the reduction lift of `S`
-(`TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv`). Over `y`, both principal bundles are
-the frames of `S` over `f y`, and the equivalence keeps the frame.
+Let $`E \to X` be a real vector bundle with fibre inner products, $`H` a subgroup of $`O(n)` and
+$`S` a set of orthonormal frames of $`E` modelled on $`\mathbb{R}^n` forming a locally trivial
+reduction to $`H`, so that it is a lift of the orthonormal frame bundle
+({name}`TauCeti.OrthonormalFrameBundle.reductionLift`). For a continuous map $`f : Y \to X`, a frame
+of the pullback bundle {forward_lean}`f *ᵖ E` at $`y` is a frame of $`E` at $`f(y)`
+({name}`TauCeti.OrthonormalFrameBundle.pullbackLift`). If a locally trivial reduction $`S'` of the
+frames of {forward_lean}`f *ᵖ E` consists of exactly the frames at $`y` that lie in $`S` as frames
+of $`E` at $`f(y)`, then the reduction lift of $`S'` is the pullback of the reduction lift of $`S`
+({forward}`TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv`). Over $`y`, both principal
+bundles are the frames of $`S` over $`f(y)`, and the equivalence keeps the frame.
 
 Reductions defined by a fibrewise condition, such as the frames adapted to a section or the
 positively oriented frames, pull back in this way: the frames adapted to the pulled-back data are
-the pullbacks of the adapted frames. This is how the `Spinᶜ` structure of an oriented plane field
-is compared with its pullback.
+the pullbacks of the adapted frames. This is how the $`\operatorname{Spin}^c` structure of an
+oriented plane field is compared with its pullback.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv`: the reduction lift of `S'` is
-  equivalent to the pullback of the reduction lift of `S`.
+* {forward}`TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv`: the reduction lift of $`S'`
+  is equivalent to the pullback of the reduction lift of $`S`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.frame_reductionLiftPullbackEquiv_toEquiv`,
-  `TauCeti.OrthonormalFrameBundle.frame_reductionLiftPullbackEquiv_toEquiv_symm`: the
+* {forward}`TauCeti.OrthonormalFrameBundle.frame_reductionLiftPullbackEquiv_toEquiv`,
+  {forward}`TauCeti.OrthonormalFrameBundle.frame_reductionLiftPullbackEquiv_toEquiv_symm`: the
   equivalence and its inverse keep the frame.
 -/
 
@@ -64,7 +68,7 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
     (⟨y, φ⟩ : OrthonormalFrameBundle ℝ F ((f : Y → X) *ᵖ E) (EuclideanSpace ℝ (Fin n))) ∈ S' ↔
       (⟨f y, φ⟩ : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n))) ∈ S)
 
-/-- The frames of `S'` over `y` are the frames of `S` over `f y`. -/
+/-- The frames of {lean}`S'` over {lean}`y` are the frames of {lean}`S` over {lean}`f y`. -/
 @[simps apply symm_apply]
 private def reductionFiberPullbackEquiv (y : Y) : ReductionFiber S' y ≃ ReductionFiber S (f y) where
   toFun φ := ⟨.ofFrame φ.val.frame, (hSS' _ _).1 φ.property⟩
@@ -72,11 +76,12 @@ private def reductionFiberPullbackEquiv (y : Y) : ReductionFiber S' y ≃ Reduct
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **Reductions of the orthonormal frame bundle commute with pullback.** If a locally trivial
-reduction `S'` of the frames of `f *ᵖ E` consists of exactly the frames at `y` which, as frames of
-`E` at `f y`, lie in a locally trivial reduction `S` of the frames of `E`, then the reduction
-lift of `S'` is equivalent to the pullback along `f` of the reduction lift of `S`. Over `y`, a
-frame of `S'` is sent to the same frame, read as a frame of `S` over `f y`. -/
+/-- *Reductions of the orthonormal frame bundle commute with pullback.* If a locally trivial
+reduction {lean}`S'` of the frames of {lean}`f *ᵖ E` consists of exactly the frames at $`y` which,
+as frames of {lean}`E` at $`f(y)`, lie in a locally trivial reduction {lean}`S` of the frames of
+{lean}`E`, then the reduction lift of {lean}`S'` is equivalent to the pullback along {lean}`f` of
+the reduction lift of {lean}`S`. Over $`y`, a frame of {lean}`S'` is sent to the same frame, read as
+a frame of {lean}`S` over $`f(y)`. -/
 def reductionLiftPullbackEquiv : (reductionLift hS').Equiv ((reductionLift hS).pullback f) where
   toEquiv := reductionFiberPullbackEquiv f hSS'
   continuous_toFun := by
@@ -110,14 +115,14 @@ def reductionLiftPullbackEquiv : (reductionLift hS').Equiv ((reductionLift hS).p
   map_smul _ _ _ := rfl
   toFrame_map y φ := OrthonormalFrameLift.toFrame_pullback_mk _ f y _ (reductionLift_toFrame hS _)
 
-/-- The equivalence of `TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv` keeps the
+/-- The equivalence of {name}`TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv` keeps the
 frame. -/
 theorem frame_reductionLiftPullbackEquiv_toEquiv {y : Y} (φ : ReductionFiber S' y) :
     ((reductionLiftPullbackEquiv hS f hS' hSS').toEquiv y φ).val.frame = φ.val.frame :=
   (rfl)
 
-/-- The inverse of the equivalence of `TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv`
-keeps the frame. -/
+/-- The inverse of the equivalence of
+{name}`TauCeti.OrthonormalFrameBundle.reductionLiftPullbackEquiv` keeps the frame. -/
 theorem frame_reductionLiftPullbackEquiv_toEquiv_symm {y : Y} (φ : ReductionFiber S (f y)) :
     (((reductionLiftPullbackEquiv hS f hS' hSS').toEquiv y).symm φ).val.frame = φ.val.frame :=
   (rfl)

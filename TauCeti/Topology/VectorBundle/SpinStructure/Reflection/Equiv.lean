@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.SpinStructure.Reflection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and involutivity of orientation reversal
 
-The precomposition `s.precompIsometry f` of a `Spinᶜ` structure with an isometry `f` of `ℝⁿ`
-(`TauCeti.SpinCStructure.precompIsometry`) is functorial in `s`: an equivalence `s ≃ t` induces an
-equivalence `s.precompIsometry f ≃ t.precompIsometry f`, by `[p, h] ↦ [φ p, h]`. It is also
-functorial in `f`. Precomposing with `f` and then with `g` is precomposing with `f ∘ g`: the
-principal bundle of the double precomposition is
-`(P ×_{σ_f} Spinᶜ(n)) ×_{σ_g} Spinᶜ(n) ≅ P ×_{σ_g σ_f} Spinᶜ(n) = P ×_{σ_{f ∘ g}} Spinᶜ(n)`, and
-this identification, `[[p, h], k] ↦ [p, σ_g(h) k]`, preserves frames because
-`π(h) g = g π(σ_g h)`. Precomposing with the identity gives back `s`, by `[p, h] ↦ p · h`. In
-particular orientation reversal is functorial and involutive:
-`s.reverse.reverse ≃ s` (`TauCeti.SpinCStructure.reverseReverseEquiv`).
+The precomposition $`\operatorname{precompIsometry}(s, f)` of a $`\mathrm{Spin}^c` structure with an
+isometry $`f` of $`\mathbb{R}^n` ({name}`TauCeti.SpinCStructure.precompIsometry`) is functorial in
+$`s`: an equivalence $`s \simeq t` induces an equivalence
+$`\operatorname{precompIsometry}(s, f) \simeq \operatorname{precompIsometry}(t, f)`, by
+$`[p, h] \mapsto [\varphi p, h]`. It is also functorial in $`f`. Precomposing with $`f` and then
+with $`g` is precomposing with $`f \circ g`: the principal bundle of the double precomposition is
+$`(P \times_{\sigma_f} \mathrm{Spin}^c(n)) \times_{\sigma_g} \mathrm{Spin}^c(n) \cong P \times_{\sigma_g \sigma_f} \mathrm{Spin}^c(n) = P \times_{\sigma_{f \circ g}} \mathrm{Spin}^c(n)`,
+and this identification, $`[[p, h], k] \mapsto [p, \sigma_g(h) k]`, preserves frames because
+$`\pi(h) g = g \pi(\sigma_g h)`. Precomposing with the identity gives back $`s`, by
+$`[p, h] \mapsto p \cdot h`. In particular orientation reversal is functorial and involutive:
+$`\operatorname{reverse}(\operatorname{reverse}(s)) \simeq s`
+({forward}`TauCeti.SpinCStructure.reverseReverseEquiv`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.Equiv.precompIsometry`,
-  `TauCeti.OrthonormalFrameLift.Equiv.reverse`: equivalences of `Spinᶜ` structures induce
-  equivalences of their precompositions and orientation reversals.
-* `TauCeti.SpinCStructure.precompIsometryPrecompIsometryEquiv`:
-  `(s.precompIsometry f).precompIsometry g ≃ s.precompIsometry (f ∘ g)`.
-* `TauCeti.SpinCStructure.precompIsometryEquivOfEqRefl`: `s.precompIsometry f ≃ s` when `f` is the
-  identity.
-* `TauCeti.SpinCStructure.reverseReverseEquiv`: `s.reverse.reverse ≃ s`.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.precompIsometry`,
+  {forward}`TauCeti.OrthonormalFrameLift.Equiv.reverse`: equivalences of $`\mathrm{Spin}^c`
+  structures induce equivalences of their precompositions and orientation reversals.
+* {forward}`TauCeti.SpinCStructure.precompIsometryPrecompIsometryEquiv`:
+  $`\operatorname{precompIsometry}(\operatorname{precompIsometry}(s, f), g) \simeq \operatorname{precompIsometry}(s, f \circ g)`.
+* {forward}`TauCeti.SpinCStructure.precompIsometryEquivOfEqRefl`:
+  $`\operatorname{precompIsometry}(s, f) \simeq s` when $`f` is the identity.
+* {forward}`TauCeti.SpinCStructure.reverseReverseEquiv`:
+  $`\operatorname{reverse}(\operatorname{reverse}(s)) \simeq s`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
@@ -62,8 +68,9 @@ namespace OrthonormalFrameLift
 
 open SpinCStructure
 
-/-- **Precomposition is functorial**: an equivalence `s ≃ t` of `Spinᶜ` structures induces an
-equivalence of their precompositions with `f`, by `[p, h] ↦ [φ p, h]`. -/
+/-- *Precomposition is functorial*: an equivalence $`s \simeq t` of $`\mathrm{Spin}^c` structures
+induces an equivalence of their precompositions with {lean}`f`, by $`[p, h] \mapsto [\varphi p, h]`.
+-/
 noncomputable def Equiv.precompIsometry
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     {s t : SpinCStructure F V n} (φ : s.Equiv t) :
@@ -88,8 +95,8 @@ theorem Equiv.precompIsometry_toEquiv_mk
     (φ.precomp (realCliffordIsometryEquivEuclidean f) _ _) x p h).trans ?_
   exact congrArg (Extend.mk _ _ · h) (DFunLike.congr_fun (Equiv.precomp_toEquiv φ _ _ _ x) p)
 
-/-- **Orientation reversal is functorial**: an equivalence `s ≃ t` induces an equivalence
-`s.reverse ≃ t.reverse`. -/
+/-- *Orientation reversal is functorial*: an equivalence $`s \simeq t` induces an equivalence
+{lean}`s.reverse.Equiv t.reverse`. -/
 noncomputable def Equiv.reverse {s t : SpinCStructure F V n} (φ : s.Equiv t) :
     s.reverse.Equiv t.reverse :=
   φ.precompIsometry _
@@ -113,11 +120,12 @@ namespace SpinCStructure
 
 open OrthonormalFrameLift
 
-/-- **Precomposing twice is precomposing with the composite**:
-`(s.precompIsometry f).precompIsometry g ≃ s.precompIsometry (f ∘ g)`, by
-`[[p, h], k] ↦ [p, σ_g(h) k]`, where `σ_g` is the automorphism of `Spinᶜ(n)` induced by `g`
-(`TauCeti.SpinCStructure.precompIsometryHom`). Frames match because `π(h) g = g π(σ_g h)`
-(`TauCeti.SpinCStructure.toSpecialOrthogonal_precompIsometryHom_apply`). -/
+/-- *Precomposing twice is precomposing with the composite*:
+$`\operatorname{precompIsometry}(\operatorname{precompIsometry}(s, f), g) \simeq \operatorname{precompIsometry}(s, f \circ g)`,
+by $`[[p, h], k] \mapsto [p, \sigma_g(h) k]`, where $`\sigma_g` is the automorphism of
+$`\mathrm{Spin}^c(n)` induced by {lean}`g` ({name}`TauCeti.SpinCStructure.precompIsometryHom`).
+Frames match because $`\pi(h) g = g \pi(\sigma_g h)`
+({name}`TauCeti.SpinCStructure.toSpecialOrthogonal_precompIsometryHom_apply`). -/
 noncomputable def precompIsometryPrecompIsometryEquiv
     (f g : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (s : SpinCStructure F V n) :
@@ -196,10 +204,12 @@ theorem precompIsometryPrecompIsometryEquiv_toEquiv_mk
   rw [Extend.inl_def, Extend.compEquiv_mk, mul_one, Extend.congrEquiv_mk]
   exact Extend.smul_mk _ _ _ _ _
 
-/-- **Precomposing with the identity gives back the structure**: if `f` is the identity of
-`ℝⁿ`, then `s.precompIsometry f ≃ s`, by `[p, h] ↦ p · h`. The isometry is a variable with
-`hf : f = refl`, rather than `refl` itself, so that this applies without casts to isometries that
-are only propositionally the identity, such as `f ∘ f` for an involution `f`. -/
+/-- *Precomposing with the identity gives back the structure*: if {lean}`f` is the identity of
+$`\mathbb{R}^n`, then $`\operatorname{precompIsometry}(s, f) \simeq s`, by
+$`[p, h] \mapsto p \cdot h`. The isometry is a variable with {lean}`hf` :
+{lean}`f = QuadraticMap.IsometryEquiv.refl _`, rather than {name}`refl` itself, so that this applies
+without casts to isometries that are only propositionally the identity, such as $`f \circ f` for an
+involution {lean}`f`. -/
 noncomputable def precompIsometryEquivOfEqRefl
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (hf : f = QuadraticMap.IsometryEquiv.refl _) (s : SpinCStructure F V n) :
@@ -233,8 +243,10 @@ theorem precompIsometryEquivOfEqRefl_toEquiv_mk
   unfold precompIsometryEquivOfEqRefl
   exact extendSpinCEquivOfEquivariant_toEquiv_mk ..
 
-/-- **Orientation reversal is involutive**: `s.reverse.reverse ≃ s`, by
-`[[p, h], k] ↦ p · σ(h) k` for the automorphism `σ` of `Spinᶜ(n)` induced by the reflection. -/
+/-- *Orientation reversal is involutive*:
+$`\operatorname{reverse}(\operatorname{reverse}(s)) \simeq s`, by
+$`[[p, h], k] \mapsto p \cdot \sigma(h) k` for the automorphism $`\sigma` of $`\mathrm{Spin}^c(n)`
+induced by the reflection. -/
 noncomputable def reverseReverseEquiv (s : SpinCStructure F V n) : s.reverse.reverse.Equiv s :=
   (precompIsometryPrecompIsometryEquiv _ _ s).trans (precompIsometryEquivOfEqRefl _
     (DFunLike.ext _ _ fun v ↦ realCliffordCoordReflection_involutive 0 v) s)

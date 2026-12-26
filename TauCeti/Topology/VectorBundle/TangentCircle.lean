@@ -9,15 +9,18 @@ public import TauCeti.Geometry.Sphere.TangentCircle
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent circles in a vector bundle
 
-The point `TauCeti.tangentCircle p u q θ` is a linear combination of `p`, `q` and `u` whose
-coefficients involve only `θ` and the norm `‖q - p‖`. So in a vector bundle whose fibres are
-inner product spaces with continuous fibre norm (`TauCeti.ContinuousFiberNorm`), tangent circles
-of continuously varying vectors vary continuously in the total space
-(`Continuous.tangentCircle_totalSpace`).
+The point $`\operatorname{tangentCircle}(p, u, q, \theta)` is a linear combination of $`p`, $`q` and
+$`u` whose coefficients involve only $`\theta` and the norm $`\|q - p\|`. So in a vector bundle
+whose fibres are inner product spaces with continuous fibre norm
+({name}`TauCeti.ContinuousFiberNorm`), tangent circles of continuously varying vectors vary
+continuously in the total space ({forward}`Continuous.tangentCircle_totalSpace`).
 -/
 
 public section
@@ -30,10 +33,10 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [TauCeti.ContinuousFiberNorm F E]
   {Y : Type*} [TopologicalSpace Y] {b : Y → B} {p u q : ∀ y, E (b y)} {θ : Y → ℝ}
 
-/-- **Tangent circles in a vector bundle vary continuously.** If the vectors `p y`, `u y`, `q y`
-of the fibre over `b y` depend continuously on `y` in the total space, and the angle `θ y` is
-continuous, then so does the point `tangentCircle (p y) (u y) (q y) (θ y)`. The coefficients of
-the circle are continuous because the fibre norm is. -/
+/-- *Tangent circles in a vector bundle vary continuously.* If the vectors $`p(y)`, $`u(y)`, $`q(y)`
+of the fibre over $`b(y)` depend continuously on $`y` in the total space, and the angle $`\theta y`
+is continuous, then so does the point $`\operatorname{tangentCircle}(p(y), u(y), q(y), \theta(y))`.
+The coefficients of the circle are continuous because the fibre norm is. -/
 theorem Continuous.tangentCircle_totalSpace
     (hp : Continuous fun y ↦ TotalSpace.mk' F (b y) (p y))
     (hu : Continuous fun y ↦ TotalSpace.mk' F (b y) (u y))

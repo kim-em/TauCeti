@@ -7,20 +7,27 @@ module
 
 public import TauCeti.Topology.VectorBundle.Trivialization
 public import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar restriction and linearity upgrades of topological vector bundles
 
-Along a normed field extension `𝕜' ⊆ 𝕜`, scalar restriction `(G →L[𝕜] G) → (G →L[𝕜'] G)` is an
-isometry. Consequently, any `VectorBundle 𝕜 G W` restricts to a `VectorBundle 𝕜' G W` sharing the
-exact same total-space topology and trivialization atlas (`VectorBundle.restrictScalars`), and
-conversely any `VectorBundle 𝕜' G W` whose atlas trivializations are `𝕜`-linear upgrades to a
-`VectorBundle 𝕜 G W` (`VectorBundle.ofLinear`).
+Along a normed field extension $`\mathbb{k}' \subseteq \mathbb{k}`, scalar restriction from
+continuous $`\mathbb{k}`-linear to continuous $`\mathbb{k}'`-linear endomorphisms of $`G` is an
+isometry. Consequently, any $`\mathbb{k}`-{name}`VectorBundle` $`W` with fibre $`G` restricts to
+a $`\mathbb{k}'`-{name}`VectorBundle` sharing the exact same total-space topology and
+trivialization atlas ({forward}`VectorBundle.restrictScalars`), and conversely any
+$`\mathbb{k}'`-{name}`VectorBundle` whose atlas trivializations are $`\mathbb{k}`-linear upgrades
+to a $`\mathbb{k}`-{name}`VectorBundle`
+({forward}`VectorBundle.ofLinear`).
 
-For a vector-bundle core `Z` over `𝕜'`, the restricted structure has the same fibres and atlas
-(`VectorBundleCore.vectorBundleRestrictScalars`, with the opt-in fibre action
-`VectorBundleCore.moduleFiberRestrictScalars`), and its atlas transitions are the scalar
-restrictions of the core transitions (`VectorBundleCore.localTriv_coordChangeL_restrictScalars`).
+For a vector-bundle core $`Z` over $`\mathbb{k}'`, the restricted structure has the same fibres and
+atlas ({forward}`VectorBundleCore.vectorBundleRestrictScalars`, with the opt-in fibre action
+{forward}`VectorBundleCore.moduleFiberRestrictScalars`), and its atlas transitions are the scalar
+restrictions of the core transitions
+({forward}`VectorBundleCore.localTriv_coordChangeL_restrictScalars`).
 -/
 
 public section
@@ -37,8 +44,9 @@ variable {B : Type*} [TopologicalSpace B] (𝕜' 𝕜 : Type*)
   (W : B → Type*) [∀ x, AddCommMonoid (W x)] [∀ x, Module 𝕜' (W x)] [∀ x, Module 𝕜 (W x)]
   [TopologicalSpace (TotalSpace G W)] [∀ x, TopologicalSpace (W x)] [FiberBundle G W]
 
-/-- Restrict a `VectorBundle 𝕜 G W` to a `VectorBundle 𝕜' G W` along a normed field extension
-`𝕜' ⊆ 𝕜`, keeping the exact same total-space topology and trivialization atlas. -/
+/-- Restrict a {lean}`VectorBundle 𝕜 G W` to a {lean}`VectorBundle 𝕜' G W` along a normed field
+extension $`\mathbb{k}' \subseteq \mathbb{k}`, keeping the exact same total-space topology and
+trivialization atlas. -/
 theorem restrictScalars [∀ x, IsScalarTower 𝕜' 𝕜 (W x)] [VectorBundle 𝕜 G W] :
     VectorBundle 𝕜' G W where
   trivialization_linear' e _ := Trivialization.isLinear_restrictScalars 𝕜' 𝕜 e
@@ -49,8 +57,9 @@ theorem restrictScalars [∀ x, IsScalarTower 𝕜' 𝕜 (W x)] [VectorBundle �
       |>.comp_continuousOn (continuousOn_coordChange 𝕜 e e')).congr fun b _ ↦
       (Trivialization.restrictScalars_coordChangeL 𝕜' 𝕜 e e').symm
 
-/-- Upgrade a `VectorBundle 𝕜' G W` to `VectorBundle 𝕜 G W` along a normed field extension
-`𝕜' ⊆ 𝕜` once every trivialization in the atlas is `𝕜`-linear. -/
+/-- Upgrade a {lean}`VectorBundle 𝕜' G W` to {lean}`VectorBundle 𝕜 G W` along a normed field
+extension $`\mathbb{k}' \subseteq \mathbb{k}` once every trivialization in the atlas is
+{lean}`𝕜`-linear. -/
 theorem ofLinear [VectorBundle 𝕜' G W]
     (hlin : ∀ e : Trivialization G (π G W), MemTrivializationAtlas e → e.IsLinear 𝕜) :
     VectorBundle 𝕜 G W where

@@ -9,29 +9,35 @@ public import TauCeti.Topology.VectorBundle.EulerClass
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thom-pair homology of vector bundles over subsingleton and point bases
 
-Let `E → B` be a real vector bundle of finite rank `r = finrank ℝ F`. When the base `B` is a
-subsingleton, the fibre inclusion `(E_b, E_b ∖ {0}) ⟶ (E, E₀)` is an isomorphism of topological
-pairs (`TauCeti.isIso_fiberThomPairMap_of_subsingleton`), so choosing a linear isomorphism between
-the fibre `E b` and `ℝʳ` yields an isomorphism of topological pairs from the punctured Euclidean
-space `(ℝʳ, ℝʳ ∖ {0})` to the Thom pair `(E, E₀)` (`TauCeti.fiberEuclideanPairIso`).
+Let $`E \to B` be a real vector bundle of finite rank $`r = \operatorname{finrank}(\mathbb{R}, F)`.
+When the base $`B` is a subsingleton, the fibre inclusion $`(E_b, E_b \setminus \{0\}) \to (E, E_0)`
+is an isomorphism of topological pairs ({name}`TauCeti.isIso_fiberThomPairMap_of_subsingleton`), so
+choosing a linear isomorphism between the fibre $`E_b` and $`\mathbb{R}^r` yields an isomorphism of
+topological pairs from the punctured Euclidean space $`(\mathbb{R}^r, \mathbb{R}^r \setminus \{0\})`
+to the Thom pair $`(E, E_0)` ({forward}`TauCeti.fiberEuclideanPairIso`).
 
-As a consequence, with arbitrary abelian coefficients `R` (requiring no filtered-colimit
+As a consequence, with arbitrary abelian coefficients $`R` (requiring no filtered-colimit
 hypotheses):
 
-* `TauCeti.isZero_singularHomology_thomPair_of_subsingleton_of_ne`: `Hₙ(E, E₀; R) = 0` for every
-  `n ≠ finrank ℝ F` when `Subsingleton B` (including the empty-base case).
-* `TauCeti.singularHomologyThomPairIsoOfUnique`: over a one-point base (`Unique B`),
-  `Hᵣ(E, E₀; R) ≅ R` in the rank degree `r = finrank ℝ F`.
+* {forward}`TauCeti.isZero_singularHomology_thomPair_of_subsingleton_of_ne`: $`H_n(E, E_0; R) = 0`
+  for every $`n \ne \operatorname{finrank}(\mathbb{R}, F)` when {forward_lean}`Subsingleton B`
+  (including the empty-base case).
+* {forward}`TauCeti.singularHomologyThomPairIsoOfUnique`: over a one-point base
+  ({forward_lean}`Unique B`), $`H_r(E, E_0; R) \cong R` in the rank degree
+  $`r = \operatorname{finrank}(\mathbb{R}, F)`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §3.
 -/
 
@@ -45,10 +51,11 @@ universe uF w v u
 
 namespace TauCeti
 
-/-- Over a subsingleton base `B`, choosing a linear equivalence of the fibre `E b` with
-`EuclideanSpace ℝ (ULift.{w} (Fin (finrank ℝ F)))` yields an isomorphism of topological pairs
-`(ℝʳ, ℝʳ ∖ {0}) ≅ (E, E₀)`, factoring through the fibre inclusion `fiberThomPairMap F E b`.
-Because no orientation is assumed on `E`, this isomorphism depends on the choice of coordinates. -/
+/-- Over a subsingleton base {lean}`B`, choosing a linear equivalence of the fibre {lean}`E b` with
+{lean}`EuclideanSpace ℝ (ULift.{w} (Fin (finrank ℝ F)))` yields an isomorphism of topological pairs
+$`(\mathbb{R}^r, \mathbb{R}^r \setminus \{0\}) \cong (E, E_0)`, factoring through the fibre
+inclusion {lean}`fiberThomPairMap F E b`. Because no orientation is assumed on {lean}`E`, this
+isomorphism depends on the choice of coordinates. -/
 def fiberEuclideanPairIso
     {B : Type w} [TopologicalSpace B] [Subsingleton B]
     (F : Type uF) [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -63,7 +70,8 @@ def fiberEuclideanPairIso
       (finrank_euclideanSpace_ulift_fin _).symm).toContinuousLinearEquiv).complZeroPairIso.symm ≪≫
     asIso (fiberThomPairMap F E b)
 
-/-- `fiberEuclideanPairIso` sends the origin of `ℝʳ` to the zero vector of the fibre over `b`. -/
+/-- {name}`fiberEuclideanPairIso` sends the origin of $`\mathbb{R}^r` to the zero vector of the
+fibre over {lean}`b`. -/
 @[simp]
 theorem fiberEuclideanPairIso_hom_fst_zero
     {B : Type w} [TopologicalSpace B] [Subsingleton B]
@@ -85,7 +93,8 @@ theorem fiberEuclideanPairIso_hom_fst_zero
       (ContinuousLinearEquiv.complZeroPairIso_inv_fst_apply e 0).trans (map_zero e.symm)).trans
       (fiberThomPairMap_fst_apply F E b 0)
 
-/-- The inverse of `fiberEuclideanPairIso` sends the zero vector of the fibre over `b` to `0`. -/
+/-- The inverse of {name}`fiberEuclideanPairIso` sends the zero vector of the fibre over {lean}`b`
+to $`0`. -/
 @[simp]
 theorem fiberEuclideanPairIso_inv_fst_zero
     {B : Type w} [TopologicalSpace B] [Subsingleton B]
@@ -102,8 +111,8 @@ theorem fiberEuclideanPairIso_inv_fst_zero
       rw [← TopPair.Hom.fst_comp, Iso.hom_inv_id, TopPair.Hom.fst_id]
       rfl
 
-/-- Over a subsingleton base, the relative singular homology of the Thom pair `(E, E₀)` vanishes
-in every degree `n ≠ finrank ℝ F`, for arbitrary abelian coefficients with coproducts (without
+/-- Over a subsingleton base, the relative singular homology of the Thom pair $`(E, E_0)` vanishes
+in every degree {lean}`n ≠ finrank ℝ F`, for arbitrary abelian coefficients with coproducts (without
 filtered-colimit hypotheses). -/
 theorem isZero_singularHomology_thomPair_of_subsingleton_of_ne
     {B : Type w} [TopologicalSpace B] [Subsingleton B]
@@ -123,12 +132,13 @@ theorem isZero_singularHomology_thomPair_of_subsingleton_of_ne
     exact TopPair.isZero_singularHomology_of_surjective_map (thomPair F E) R
       (fun v ↦ isEmptyElim v.proj) n
 
-/-- Over a one-point base (`Unique B`), the relative singular homology of the Thom pair `(E, E₀)`
-in the rank degree `finrank ℝ F` is isomorphic to one copy of the coefficients `R`, obtained by
-choosing a linear equivalence of the unique fibre with `ℝ^(dim F)` (`LinearEquiv.ofFinrankEq`) and
-applying `TauCeti.singularHomologyComplSingletonFinrankIso`. Because no orientation is assumed on
-`E`, this isomorphism depends up to sign on that choice of coordinates; invariants such as
-`Module.finrank` are independent of the choice. -/
+/-- Over a one-point base ({lean}`Unique B`), the relative singular homology of the Thom pair
+$`(E, E_0)` in the rank degree {lean}`finrank ℝ F` is isomorphic to one copy of the coefficients
+{lean}`R`, obtained by choosing a linear equivalence of the unique fibre with $`\mathbb{R}^{\dim F}`
+({name}`LinearEquiv.ofFinrankEq`) and applying
+{name}`TauCeti.singularHomologyComplSingletonFinrankIso`. Because no orientation is assumed on
+{lean}`E`, this isomorphism depends up to sign on that choice of coordinates; invariants such as
+{name}`Module.finrank` are independent of the choice. -/
 def singularHomologyThomPairIsoOfUnique
     {B : Type w} [TopologicalSpace B] [Unique B]
     (F : Type uF) [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

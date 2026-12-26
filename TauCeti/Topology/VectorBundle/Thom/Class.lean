@@ -10,132 +10,144 @@ public import TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic
 public import TauCeti.Topology.Category.TopPair.ContinuousLinearEquiv
 public import TauCeti.Topology.VectorBundle.EulerClass
 public import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thom classes of trivial and trivializable bundles
 
-The trivial bundle `B × F → B` with finite-dimensional real fibre `F` of rank `r` has Thom pair
-`(B × F, B × (F ∖ {0}))`, and the projection to the fibre is a map of pairs
-`(B × F, B × (F ∖ {0})) ⟶ (F, F ∖ {0})` (`TauCeti.trivialThomPairMap`). Restricted to the fibre over
-any point, it is the identity of `(F, F ∖ {0})`. So the pull-back `p^* u` of a class
-`u ∈ Hʳ(F, F ∖ {0})` restricts to `u` on every fibre, and it is a Thom class
-(`TauCeti.IsThomClass`) exactly when `u` generates `Hʳ(F, F ∖ {0})`, provided the base is nonempty
-(`TauCeti.isThomClass_singularCohomologyMap_trivialThomPairMap_iff`).
+The trivial bundle $`B \times F \to B` with finite-dimensional real fibre $`F` of rank $`r` has Thom
+pair $`(B \times F, B \times (F \setminus \{0\}))`, and the projection to the fibre is a map of
+pairs $`(B \times F, B \times (F \setminus \{0\})) \longrightarrow (F, F \setminus \{0\})`
+({forward}`TauCeti.trivialThomPairMap`). Restricted to the fibre over any point, it is the identity
+of $`(F, F \setminus \{0\})`. So the pull-back $`p^* u` of a class
+$`u \in H^r(F, F \setminus \{0\})` restricts to $`u` on every fibre, and it is a Thom class
+({name}`TauCeti.IsThomClass`) exactly when $`u` generates $`H^r(F, F \setminus \{0\})`, provided the
+base is nonempty ({forward}`TauCeti.isThomClass_singularCohomologyMap_trivialThomPairMap_iff`).
 
-With coefficients in a commutative ring `k`, the local cohomology `Hʳ(F, F ∖ {0}; k, k)` is one
-copy of `k` (`TauCeti.singularCohomologyComplSingletonFinrankEquivSelf`), so it has a generator,
-and every trivial bundle has a Thom class (`TauCeti.exists_isThomClass_trivial`). This is the local
+With coefficients in a commutative ring $`k`, the local cohomology
+$`H^r(F, F \setminus \{0\}; k, k)` is one copy of $`k`
+({name}`TauCeti.singularCohomologyComplSingletonFinrankEquivSelf`), so it has a generator, and every
+trivial bundle has a Thom class ({forward}`TauCeti.exists_isThomClass_trivial`). This is the local
 model of the Thom isomorphism: a vector bundle is locally trivial, and an orientation selects a
 compatible family of these local Thom classes.
 
-A trivialization `e` of a real vector bundle `E` over the whole base is linear on the fibres, so it
-gives an isomorphism of Thom pairs `(E, E₀) ≅ (B × F, B × (F ∖ {0}))`
-(`Bundle.Trivialization.thomPairIso`), restricting on each fibre to the linear isomorphism
-`E_b ≅ F` (`Bundle.Trivialization.fiberThomPairMap_comp_thomPairIso_hom`). Pulling back along it
-identifies the Thom classes of `E` with those of the trivial bundle
-(`Bundle.Trivialization.isThomClass_singularCohomologyMap_thomPairIso_hom_iff`), so a bundle with
-a global trivialization has a Thom class (`Bundle.Trivialization.exists_isThomClass`). Any
-trivialization pulls back to a global trivialization of the restriction of `E` to its base set, so
-these restrictions have Thom classes (`Bundle.Trivialization.exists_isThomClass_pullback_baseSet`):
-these are the local Thom classes over trivializing open sets that the Mayer–Vietoris argument of
-Milnor and Stasheff (§10) glues to a Thom class of a general oriented bundle. The gluing over
-finite trivializing covers is in `TauCeti.Topology.VectorBundle.MayerVietoris.Basic`.
+A trivialization $`e` of a real vector bundle $`E` over the whole base is linear on the fibres, so
+it gives an isomorphism of Thom pairs $`(E, E_0) \cong (B \times F, B \times (F \setminus \{0\}))`
+({forward}`Bundle.Trivialization.thomPairIso`), restricting on each fibre to the linear isomorphism
+$`E_b \cong F` ({forward}`Bundle.Trivialization.fiberThomPairMap_comp_thomPairIso_hom`). Pulling
+back along it identifies the Thom classes of $`E` with those of the trivial bundle
+({forward}`Bundle.Trivialization.isThomClass_singularCohomologyMap_thomPairIso_hom_iff`), so a
+bundle with a global trivialization has a Thom class
+({forward}`Bundle.Trivialization.exists_isThomClass`). Any trivialization pulls back to a global
+trivialization of the restriction of $`E` to its base set, so these restrictions have Thom classes
+({forward}`Bundle.Trivialization.exists_isThomClass_pullback_baseSet`): these are the local Thom
+classes over trivializing open sets that the Mayer–Vietoris argument of Milnor and Stasheff (§10)
+glues to a Thom class of a general oriented bundle. The gluing over finite trivializing covers is in
+{module -checked}`TauCeti.Topology.VectorBundle.MayerVietoris.Basic`.
 
-The gluing works with the Thom pair `(E|_W, E₀|_W)` of the restriction of `E` to a subset `W` of
-the base (`TauCeti.thomPairOver`). When `W` lies in the base set of a linear trivialization `e`,
-the trivialization identifies this pair with the Thom pair `(W × F, W × (F ∖ {0}))` of the product
-bundle (`Bundle.Trivialization.thomPairOverIso`), which on the fibre over `b ∈ W` is the
-isomorphism of fibre pairs given by `e` at `b`
-(`Bundle.Trivialization.fiberThomPairOverMap_comp_thomPairOverIso_hom`). Pulling back a class of
-`(F, F ∖ {0})` along it gives classes over `W` with prescribed restrictions to the fibres
-(`Bundle.Trivialization.exists_singularCohomology_thomPairOver_fiber`), and a class over `W` in the
-top degree is determined by those restrictions
-(`Bundle.Trivialization.singularCohomology_thomPairOver_ext`).
-A continuous map `f : X → E` over `W`, nonzero off a set `S ⊆ X`, such as a section on `W`, is a
-map of pairs `(X, X ∖ S) ⟶ (E|_W, E₀|_W)` (`TauCeti.thomPairOverMapOfNeZero`), which `e` reads as
-its fibre coordinate `x ↦ (e (f x)).2` (`TauCeti.thomPairOverMapOfNeZero_comp_thomPairOverIso`);
-for a section `s` this is `TauCeti.fiberCoord`.
-In homology, a class of `(F, F ∖ {0})` read through `e` as a class of the fibre pair over `b`
-has an image in `H_d(E|_W, E₀|_W)`, `d = dim F`, which does not change as `b` moves along a path in
-`W` within the base set of `e` (in `Bundle.Trivialization`,
-`singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn`).
+The gluing works with the Thom pair $`(E|_W, E_0|_W)` of the restriction of $`E` to a subset $`W` of
+the base ({name}`TauCeti.thomPairOver`). When $`W` lies in the base set of a linear trivialization
+$`e`, the trivialization identifies this pair with the Thom pair
+$`(W \times F, W \times (F \setminus \{0\}))` of the product bundle
+({forward}`Bundle.Trivialization.thomPairOverIso`), which on the fibre over $`b \in W` is the
+isomorphism of fibre pairs given by $`e` at $`b`
+({forward}`Bundle.Trivialization.fiberThomPairOverMap_comp_thomPairOverIso_hom`). Pulling back a
+class of $`(F, F \setminus \{0\})` along it gives classes over $`W` with prescribed restrictions to
+the fibres ({forward}`Bundle.Trivialization.exists_singularCohomology_thomPairOver_fiber`), and a
+class over $`W` in the top degree is determined by those restrictions
+({forward}`Bundle.Trivialization.singularCohomology_thomPairOver_ext`). A continuous map
+$`f : X \to E` over $`W`, nonzero off a set $`S \subseteq X`, such as a section on $`W`, is a map of
+pairs $`(X, X \setminus S) \longrightarrow (E|_W, E_0|_W)`
+({forward}`TauCeti.thomPairOverMapOfNeZero`), which $`e` reads as its fibre coordinate
+$`x \mapsto (e(f(x)))_2` ({forward}`TauCeti.thomPairOverMapOfNeZero_comp_thomPairOverIso`); for a
+section $`s` this is {forward}`TauCeti.fiberCoord`. In homology, a class of
+$`(F, F \setminus \{0\})` read through $`e` as a class of the fibre pair over $`b` has an image in
+$`H_d(E|_W, E_0|_W)`, $`d = \dim F`, which does not change as $`b` moves along a path in $`W` within
+the base set of $`e` (in {name}`Bundle.Trivialization`,
+{forward (full := Bundle.Trivialization.singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn)}`singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn`).
 
-The Thom pair of the trivial bundle is that of the product bundle `B × F`
-(`TauCeti.trivialThomPairIso`), whose cohomology is computed up to the rank in
-`TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic`. With coefficients `Hom(C(-; R), M)` for
-`k`-modules `R` and `M`, `R` projective, this gives the two facts about a trivializable bundle that
-the gluing uses: `Hⁿ(E, E₀) = 0` for `n < r`
-(`Bundle.Trivialization.isZero_singularCohomology_thomPair`), and a class of `Hʳ(E, E₀)`, for
-instance a Thom class, is determined by its restrictions to the fibres
-(`Bundle.Trivialization.singularCohomology_thomPair_ext`).
+The Thom pair of the trivial bundle is that of the product bundle $`B \times F`
+({forward}`TauCeti.trivialThomPairIso`), whose cohomology is computed up to the rank in
+{module}`TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic`. With coefficients
+$`\operatorname{Hom}(C(-; R), M)` for $`k`-modules $`R` and $`M`, $`R` projective, this gives the
+two facts about a trivializable bundle that the gluing uses: $`H^n(E, E_0) = 0` for $`n < r`
+({forward}`Bundle.Trivialization.isZero_singularCohomology_thomPair`), and a class of
+$`H^r(E, E_0)`, for instance a Thom class, is determined by its restrictions to the fibres
+({forward}`Bundle.Trivialization.singularCohomology_thomPair_ext`).
 
-Two linear trivializations whose base sets contain `b` read a class of `(F, F ∖ {0})` as classes of
-the fibre pair over `b` differing by the sign of the determinant of their coordinate change at `b`
-(`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`): an invertible
-linear map acts on `Hⁿ(F, F ∖ {0})` by the sign of its determinant. This is the transition rule
-for the fibre classes of an oriented bundle. When `2 = 0` in the coefficients the sign is invisible,
-and any two linear trivializations read a class of `(F, F ∖ {0})` as the same class of the fibre
-pair (`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero`). In
-homology, the maps `Hₙ(E_b, E_b ∖ {0}) ⟶ Hₙ(F, F ∖ {0})` induced by the two trivializations differ
-by the same sign
-(`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul`).
+Two linear trivializations whose base sets contain $`b` read a class of $`(F, F \setminus \{0\})` as
+classes of the fibre pair over $`b` differing by the sign of the determinant of their coordinate
+change at $`b`
+({forward}`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`): an
+invertible linear map acts on $`H^n(F, F \setminus \{0\})` by the sign of its determinant. This is
+the transition rule for the fibre classes of an oriented bundle. When $`2 = 0` in the coefficients
+the sign is invisible, and any two linear trivializations read a class of $`(F, F \setminus \{0\})`
+as the same class of the fibre pair
+({forward}`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero`). In
+homology, the maps $`H_n(E_b, E_b \setminus \{0\}) \longrightarrow H_n(F, F \setminus \{0\})`
+induced by the two trivializations differ by the same sign
+({forward}`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul`).
 
 ## Main definitions and results
 
-* `TauCeti.trivialThomPairMap`: the projection of the Thom pair of the trivial bundle onto the
-  fibre pair `(F, F ∖ {0})`.
-* `TauCeti.fiberThomPairMap_comp_trivialThomPairMap`: the projection restricts to the identity on
-  every fibre.
-* `TauCeti.isThomClass_singularCohomologyMap_trivialThomPairMap_iff`: the pull-back of a class of
-  the fibre pair is a Thom class iff that class generates.
-* `TauCeti.exists_isThomClass_trivial`: the trivial bundle has a Thom class with coefficients in
-  any commutative ring.
-* `Bundle.Trivialization.thomPairIso`: the isomorphism of Thom pairs given by a trivialization over
-  the whole base.
-* `Bundle.Trivialization.isThomClass_singularCohomologyMap_thomPairIso_hom_iff`: it identifies the
-  Thom classes of the bundle with those of the trivial bundle.
-* `Bundle.Trivialization.exists_isThomClass`: a bundle with a global trivialization has a Thom
-  class.
-* `Bundle.Trivialization.exists_isThomClass_pullback_baseSet`: the restriction of a bundle to the
-  base set of any trivialization has a Thom class.
-* `TauCeti.trivialThomPairIso`: the Thom pair of the trivial bundle is that of the product bundle.
-* `Bundle.Trivialization.isZero_singularCohomology_thomPair`: the relative cohomology of the Thom
-  pair of a trivializable bundle vanishes below the rank.
-* `Bundle.Trivialization.singularCohomology_thomPair_ext`: a class of a trivializable bundle in
-  degree the rank is determined by its restrictions to the fibres.
-* `Bundle.Trivialization.thomPairOverIso`: over a subset of the base set of a linear
+* {forward}`TauCeti.trivialThomPairMap`: the projection of the Thom pair of the trivial bundle onto
+  the fibre pair $`(F, F \setminus \{0\})`.
+* {forward}`TauCeti.fiberThomPairMap_comp_trivialThomPairMap`: the projection restricts to the
+  identity on every fibre.
+* {forward}`TauCeti.isThomClass_singularCohomologyMap_trivialThomPairMap_iff`: the pull-back of a
+  class of the fibre pair is a Thom class iff that class generates.
+* {forward}`TauCeti.exists_isThomClass_trivial`: the trivial bundle has a Thom class with
+  coefficients in any commutative ring.
+* {forward}`Bundle.Trivialization.thomPairIso`: the isomorphism of Thom pairs given by a
+  trivialization over the whole base.
+* {forward}`Bundle.Trivialization.isThomClass_singularCohomologyMap_thomPairIso_hom_iff`: it
+  identifies the Thom classes of the bundle with those of the trivial bundle.
+* {forward}`Bundle.Trivialization.exists_isThomClass`: a bundle with a global trivialization has a
+  Thom class.
+* {forward}`Bundle.Trivialization.exists_isThomClass_pullback_baseSet`: the restriction of a bundle
+  to the base set of any trivialization has a Thom class.
+* {forward}`TauCeti.trivialThomPairIso`: the Thom pair of the trivial bundle is that of the product
+  bundle.
+* {forward}`Bundle.Trivialization.isZero_singularCohomology_thomPair`: the relative cohomology of
+  the Thom pair of a trivializable bundle vanishes below the rank.
+* {forward}`Bundle.Trivialization.singularCohomology_thomPair_ext`: a class of a trivializable
+  bundle in degree the rank is determined by its restrictions to the fibres.
+* {forward}`Bundle.Trivialization.thomPairOverIso`: over a subset of the base set of a linear
   trivialization, the Thom pair of the restriction is the Thom pair of a product bundle.
-* `Bundle.Trivialization.exists_singularCohomology_thomPairOver_fiber`: local classes over a
-  trivializing set with prescribed restrictions to the fibres.
-* `Bundle.Trivialization.singularCohomology_thomPairOver_ext`: over a trivializing set, a class in
-  the top degree is determined on the fibres.
-* `TauCeti.fiberCoord`: the fibre coordinate `x ↦ (e (s x)).2` of a section `s` in a linear
-  trivialization `e`, on a set `U` inside its base set.
-* `TauCeti.thomPairOverMapOfNeZero`: a map into the total space over `W`, nonzero off a set `S`,
-  as a map of pairs into the Thom pair of `E` over `W`.
-* `TauCeti.thomPairOverMapOfNeZero_comp`: followed by the inclusion into the Thom pair of `E`, it
-  is `TauCeti.thomPairMapOfNeZero`;
-  `TauCeti.thomPairOverMapOfNeZero_comp_thomPairOverIso`: read in a linear trivialization `e`, it
-  is the fibre coordinate of the map.
-* `singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn` (in
-  `Bundle.Trivialization`): in homology, the fibre classes read through a trivialization are
-  constant along paths in `W` within its base set.
-* `Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`: fibre classes
-  read in two trivializations differ by the sign of the coordinate change.
-* `Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero`: when
-  `2 = 0` in the coefficients, fibre classes read in two trivializations agree.
-* `Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul`: the maps on
-  the homology of the fibre pairs induced by two linear trivializations differ by the same sign.
-* `TauCeti.fiberCohomologyEquivSelf`: with coefficients in a commutative ring `K`, the top-degree
-  cohomology of a fibre pair `(E_b, E_b ∖ {0})` is a copy of `K`.
-* `TauCeti.IsThomClass.ne_zero`: over a nonempty base, a Thom class with coefficients in a
+* {forward}`Bundle.Trivialization.exists_singularCohomology_thomPairOver_fiber`: local classes over
+  a trivializing set with prescribed restrictions to the fibres.
+* {forward}`Bundle.Trivialization.singularCohomology_thomPairOver_ext`: over a trivializing set, a
+  class in the top degree is determined on the fibres.
+* {forward}`TauCeti.fiberCoord`: the fibre coordinate $`x \mapsto (e(s(x)))_2` of a section $`s` in
+  a linear trivialization $`e`, on a set $`U` inside its base set.
+* {forward}`TauCeti.thomPairOverMapOfNeZero`: a map into the total space over $`W`, nonzero off a
+  set $`S`, as a map of pairs into the Thom pair of $`E` over $`W`.
+* {forward}`TauCeti.thomPairOverMapOfNeZero_comp`: followed by the inclusion into the Thom pair of
+  $`E`, it is {name}`TauCeti.thomPairMapOfNeZero`;
+  {forward}`TauCeti.thomPairOverMapOfNeZero_comp_thomPairOverIso`: read in a linear trivialization
+  $`e`, it is the fibre coordinate of the map.
+* {forward (full := Bundle.Trivialization.singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn)}`singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn`
+  (in {name}`Bundle.Trivialization`): in homology, the fibre classes read through a trivialization
+  are constant along paths in $`W` within its base set.
+* {forward}`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`:
+  fibre classes read in two trivializations differ by the sign of the coordinate change.
+* {forward}`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero`:
+  when $`2 = 0` in the coefficients, fibre classes read in two trivializations agree.
+* {forward}`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul`: the
+  maps on the homology of the fibre pairs induced by two linear trivializations differ by the same
+  sign.
+* {forward}`TauCeti.fiberCohomologyEquivSelf`: with coefficients in a commutative ring $`K`, the
+  top-degree cohomology of a fibre pair $`(E_b, E_b \setminus \{0\})` is a copy of $`K`.
+* {forward}`TauCeti.IsThomClass.ne_zero`: over a nonempty base, a Thom class with coefficients in a
   nontrivial ring is nonzero.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (the Thom isomorphism, first for trivial bundles).
-* A. Hatcher, *Vector Bundles and K-Theory*, §4.D (Thom classes).
+* A. Hatcher, _Vector Bundles and K-Theory_, §4.D (Thom classes).
 -/
 
 public section
@@ -155,8 +167,9 @@ section Projection
 
 variable [TopologicalSpace F] [Zero F]
 
-/-- The projection `(B × F, B × (F ∖ {0})) ⟶ (F, F ∖ {0})` of the Thom pair of the trivial bundle
-onto its fibre pair. -/
+/-- The projection
+$`(B \times F, B \times (F \setminus \{0\})) \longrightarrow (F, F \setminus \{0\})` of the Thom
+pair of the trivial bundle onto its fibre pair. -/
 def trivialThomPairMap :
     thomPair F (Bundle.Trivial B F) ⟶ TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F) :=
   TopPair.ofSubsetMap
@@ -171,14 +184,14 @@ theorem trivialThomPairMap_fst_apply (v : TotalSpace F (Bundle.Trivial B F)) :
   exact TopPair.ofSubsetMap_fst_apply _ _ _
 
 /-- The projection of the Thom pair of the trivial bundle onto its fibre pair restricts to the
-identity of `(F, F ∖ {0})` on the fibre over every point. -/
+identity of $`(F, F \setminus \{0\})` on the fibre over every point. -/
 theorem fiberThomPairMap_comp_trivialThomPairMap (b : B) :
     fiberThomPairMap F (Bundle.Trivial B F) b ≫ trivialThomPairMap B F = 𝟙 _ := by
   refine TopPair.hom_ext_of_fst _ (TopCat.ext fun v ↦ ?_)
   exact (congrArg _ (fiberThomPairMap_fst_apply F _ b v)).trans (trivialThomPairMap_fst_apply B F _)
 
-/-- The pull-back of a class `u ∈ Hⁿ(F, F ∖ {0})` along the projection of the Thom pair of the
-trivial bundle restricts to `u` on the fibre over every point. -/
+/-- The pull-back of a class $`u \in H^n(F, F \setminus \{0\})` along the projection of the Thom
+pair of the trivial bundle restricts to {lean}`u` on the fibre over every point. -/
 theorem singularCohomologyMap_fiberThomPairMap_trivialThomPairMap (b : B) {n : ℕ}
     (u : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R k M n) :
     TopPair.singularCohomologyMap (fiberThomPairMap F (Bundle.Trivial B F) b) n
@@ -191,8 +204,9 @@ end Projection
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The Thom pair of the trivial bundle `Bundle.Trivial B F` is the Thom pair
-`(B × F, B × (F ∖ {0}))` of the product bundle, through `Bundle.Trivial.homeomorphProd`. -/
+/-- The Thom pair of the trivial bundle {lean}`Bundle.Trivial B F` is the Thom pair
+$`(B \times F, B \times (F \setminus \{0\}))` of the product bundle, through
+{name}`Bundle.Trivial.homeomorphProd`. -/
 def trivialThomPairIso :
     thomPair F (Bundle.Trivial B F) ≅ prodThomPair B F :=
   TopPair.ofSubsetIso (X := TopCat.of (TotalSpace F (Bundle.Trivial B F)))
@@ -216,7 +230,7 @@ theorem trivialThomPairIso_inv_fst_apply (p : B × F) :
 
 omit [NormedSpace ℝ F] in
 /-- The identification of the Thom pair of the trivial bundle with that of the product bundle
-carries the fibre over `b` to the fibre over `b`. -/
+carries the fibre over {lean}`b` to the fibre over {lean}`b`. -/
 @[reassoc (attr := simp)]
 theorem fiberThomPairMap_comp_trivialThomPairIso_hom (b : B) :
     fiberThomPairMap F (Bundle.Trivial B F) b ≫ (trivialThomPairIso B F).hom =
@@ -225,10 +239,10 @@ theorem fiberThomPairMap_comp_trivialThomPairIso_hom (b : B) :
   exact (congrArg _ (fiberThomPairMap_fst_apply F _ b x)).trans
     ((trivialThomPairIso_hom_fst_apply B F _).trans (prodThomPairFiberMap_fst_apply F b x).symm)
 
-/-- **Thom classes of the trivial bundle**: over a nonempty base, the pull-back of a class
-`u ∈ Hʳ(F, F ∖ {0})`, for `r = finrank ℝ F`, along the projection of the Thom pair onto the fibre
-pair is a Thom class of the trivial bundle exactly when `u` generates `Hʳ(F, F ∖ {0})` and `F` is
-finite-dimensional. -/
+/-- *Thom classes of the trivial bundle*: over a nonempty base, the pull-back of a class
+$`u \in H^r(F, F \setminus \{0\})`, for $`r = \operatorname{finrank}(\mathbb{R}, F)`, along the
+projection of the Thom pair onto the fibre pair is a Thom class of the trivial bundle exactly when
+{lean}`u` generates $`H^r(F, F \setminus \{0\})` and {lean}`F` is finite-dimensional. -/
 theorem isThomClass_singularCohomologyMap_trivialThomPairMap_iff [Nonempty B]
     (u : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R k M
       (finrank ℝ F)) :
@@ -238,9 +252,9 @@ theorem isThomClass_singularCohomologyMap_trivialThomPairMap_iff [Nonempty B]
   simp only [isThomClass_iff, singularCohomologyMap_fiberThomPairMap_trivialThomPairMap]
   exact and_congr_right fun _ ↦ ⟨fun h ↦ h (Classical.arbitrary B), fun h _ ↦ h⟩
 
-/-- **The trivial bundle has a Thom class** with coefficients in any commutative ring `K`: the
-pull-back of a generator of the local cohomology `Hʳ(F, F ∖ {0}; K, K) ≅ K` along the projection
-onto the fibre pair. -/
+/-- *The trivial bundle has a Thom class* with coefficients in any commutative ring {lean}`K`: the
+pull-back of a generator of the local cohomology $`H^r(F, F \setminus \{0\}; K, K) \cong K` along
+the projection onto the fibre pair. -/
 theorem exists_isThomClass_trivial (K : Type w) [CommRing K] [FiniteDimensional ℝ F] :
     ∃ u : (thomPair F (Bundle.Trivial B F)).singularCohomology (ModuleCat.of K K) K
         (ModuleCat.of K K) (finrank ℝ F), IsThomClass F (Bundle.Trivial B F) u := by
@@ -265,9 +279,10 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {B : Type w} [Topological
   [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
   (e : Trivialization F (π F E)) [e.IsLinear 𝕜]
 
-/-- A trivialization over the whole base, as an isomorphism `(E, E₀) ≅ (B × F, B × (F ∖ {0}))` of
-the Thom pair of `E` with the Thom pair of the trivial bundle: it is linear on the fibres, so it
-carries the nonzero vectors onto the nonzero vectors. -/
+/-- A trivialization over the whole base, as an isomorphism
+$`(E, E_0) \cong (B \times F, B \times (F \setminus \{0\}))` of the Thom pair of {lean}`E` with the
+Thom pair of the trivial bundle: it is linear on the fibres, so it carries the nonzero vectors onto
+the nonzero vectors. -/
 def thomPairIso (he : e.baseSet = Set.univ) :
     thomPair F E ≅ thomPair F (Bundle.Trivial B F) :=
   TopPair.ofSubsetIso (X := TopCat.of (TotalSpace F E))
@@ -289,8 +304,8 @@ theorem thomPairIso_inv_fst_apply (he : e.baseSet = Set.univ)
   rw [thomPairIso, TopPair.ofSubsetIso_inv]
   exact TopPair.ofSubsetMap_fst_apply _ _ _
 
-/-- On the fibre over `b`, the isomorphism of Thom pairs given by a trivialization over the whole
-base is the isomorphism of fibre pairs given by the trivialization at `b`. -/
+/-- On the fibre over {lean}`b`, the isomorphism of Thom pairs given by a trivialization over the
+whole base is the isomorphism of fibre pairs given by the trivialization at {lean}`b`. -/
 theorem fiberThomPairMap_comp_thomPairIso_hom (he : e.baseSet = Set.univ) (b : B) :
     fiberThomPairMap F E b ≫ (e.thomPairIso 𝕜 he).hom =
       (e.continuousLinearEquivAt 𝕜 b (he ▸ Set.mem_univ b)).complZeroPairIso.hom ≫
@@ -315,8 +330,8 @@ variable (R : Type*) [Semiring R] {B : Type w} [TopologicalSpace B] {F : Type w}
   [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)] [∀ b, Module R (E b)]
   (e : Trivialization F (π F E)) [e.IsLinear R] {W : Set B} (hW : W ⊆ e.baseSet)
 
-/-- The map of pairs `(E|_W, E₀|_W) ⟶ (W × F, W × (F ∖ {0}))` given by a linear trivialization
-whose base set contains `W`. -/
+/-- The map of pairs $`(E|_W, E_0|_W) \longrightarrow (W \times F, W \times (F \setminus \{0\}))`
+given by a linear trivialization whose base set contains {lean}`W`. -/
 private def thomPairOverHom : thomPairOver F E W ⟶ prodThomPair W F :=
   TopPair.ofHom (TopCat.isoOfHomeo (e.preimageHomeomorph hW)).hom
     (TopCat.ofHom ⟨fun v ↦ ⟨e.preimageHomeomorph hW ⟨v.val, v.property.1⟩, by
@@ -324,9 +339,9 @@ private def thomPairOverHom : thomPairOver F E W ⟶ prodThomPair W F :=
         (e.snd_apply_ne_zero_iff R (hW v.property.1)).2 (mem_zeroSectionCompl.1 v.property.2)⟩,
       by fun_prop⟩) (by ext; rfl)
 
-/-- Over a subset `W` of the base set of a linear trivialization `e`, the trivialization identifies
-the Thom pair `(E|_W, E₀|_W)` of the restriction with the Thom pair `(W × F, W × (F ∖ {0}))` of the
-product bundle. -/
+/-- Over a subset {lean}`W` of the base set of a linear trivialization {lean}`e`, the trivialization
+identifies the Thom pair $`(E|_W, E_0|_W)` of the restriction with the Thom pair
+$`(W \times F, W \times (F \setminus \{0\}))` of the product bundle. -/
 def thomPairOverIso : thomPairOver F E W ≅ prodThomPair W F :=
   have : IsIso (TopPair.Hom.fst (e.thomPairOverHom R hW)) := (TopCat.isoOfHomeo _).isIso_hom
   have := TopPair.isIso_of_isIso_fst_of_surjective_snd (e.thomPairOverHom R hW) fun p ↦ by
@@ -359,8 +374,9 @@ theorem thomPairOverIso_inv_snd_apply (p : (prodThomPair W F).snd) :
   (congrArg Subtype.val ((TopPair.Hom.w_apply (e.thomPairOverIso R hW).inv p).trans
     (e.thomPairOverIso_inv_fst_apply R hW p.val)) :)
 
-/-- The trivialization isomorphism `(E|_W, E₀|_W) ≅ (W × F, W × (F ∖ {0}))` commutes with the
-projections `TauCeti.thomPairOverProj` and `TauCeti.prodThomPairProj` onto `W`. -/
+/-- The trivialization isomorphism
+$`(E|_W, E_0|_W) \cong (W \times F, W \times (F \setminus \{0\}))` commutes with the projections
+{name}`TauCeti.thomPairOverProj` and {name}`TauCeti.prodThomPairProj` onto {lean}`W`. -/
 @[reassoc]
 theorem thomPairOverIso_hom_fst_comp_prodThomPairProj
     [∀ b, TopologicalSpace (E b)] [FiberBundle F E] :
@@ -379,9 +395,10 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {B : Type w} [Topological
   [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
   (e : Trivialization F (π F E)) [e.IsLinear 𝕜] {W : Set B} (hW : W ⊆ e.baseSet)
 
-/-- On the fibre over a point `b ∈ W`, the identification of `(E|_W, E₀|_W)` with the Thom pair of
-the product bundle `W × F` is the isomorphism of fibre pairs `(E_b, E_b ∖ {0}) ≅ (F, F ∖ {0})`
-given by the trivialization at `b`. -/
+/-- On the fibre over a point $`b \in W`, the identification of $`(E|_W, E_0|_W)` with the Thom pair
+of the product bundle $`W \times F` is the isomorphism of fibre pairs
+$`(E_b, E_b \setminus \{0\}) \cong (F, F \setminus \{0\})` given by the trivialization at {lean}`b`.
+-/
 @[reassoc]
 theorem fiberThomPairOverMap_comp_thomPairOverIso_hom {b : B} (hb : b ∈ W) :
     fiberThomPairOverMap F E hb ≫ (e.thomPairOverIso 𝕜 hW).hom =
@@ -399,9 +416,10 @@ theorem fiberThomPairOverMap_comp_thomPairOverIso_hom {b : B} (hb : b ∈ W) :
     ContinuousLinearEquiv.complZeroPairIso_hom_fst_apply,
     prodThomPairFiberMap_fst_apply, continuousLinearEquivAt_apply]
 
-/-- The inverse form of `Bundle.Trivialization.fiberThomPairOverMap_comp_thomPairOverIso_hom`: on
-the fibre over `b ∈ W`, the identification of the Thom pair of `W × F` with `(E|_W, E₀|_W)` is the
-inverse of the isomorphism of fibre pairs given by the trivialization at `b`. -/
+/-- The inverse form of {name}`Bundle.Trivialization.fiberThomPairOverMap_comp_thomPairOverIso_hom`:
+on the fibre over $`b \in W`, the identification of the Thom pair of $`W \times F` with
+$`(E|_W, E_0|_W)` is the inverse of the isomorphism of fibre pairs given by the trivialization at
+{lean}`b`. -/
 @[reassoc]
 theorem prodThomPairFiberMap_comp_thomPairOverIso_inv (b : W) :
     prodThomPairFiberMap F b ≫ (e.thomPairOverIso 𝕜 hW).inv =
@@ -411,12 +429,12 @@ theorem prodThomPairFiberMap_comp_thomPairOverIso_inv (b : W) :
     e.fiberThomPairOverMap_comp_thomPairOverIso_hom 𝕜 hW b.property]
 
 include hW in
-/-- **Local classes over a trivializing set.** For `W` contained in the base set of a linear
-trivialization, every class `g ∈ Hⁿ(F, F ∖ {0})` pulls back, along the trivialization followed by
-the projection to the fibre, to a class of `Hⁿ(E|_W, E₀|_W)` whose restriction to the fibre pair
-over each `b ∈ W` is the image of `g` under the isomorphism of fibre pairs
-`(E_b, E_b ∖ {0}) ≅ (F, F ∖ {0})` given by the trivialization. For `g` a generator in degree
-`dim F` these are local Thom classes. -/
+/-- *Local classes over a trivializing set.* For {lean}`W` contained in the base set of a linear
+trivialization, every class $`g \in H^n(F, F \setminus \{0\})` pulls back, along the trivialization
+followed by the projection to the fibre, to a class of $`H^n(E|_W, E_0|_W)` whose restriction to the
+fibre pair over each $`b \in W` is the image of {lean}`g` under the isomorphism of fibre pairs
+$`(E_b, E_b \setminus \{0\}) \cong (F, F \setminus \{0\})` given by the trivialization. For
+{lean}`g` a generator in degree $`\dim F` these are local Thom classes. -/
 theorem exists_singularCohomology_thomPairOver_fiber {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {M : C}
     {n : ℕ} (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R k M n) :
@@ -440,10 +458,11 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   (e : Trivialization F (π F E)) [e.IsLinear ℝ] {C : Type u} [Category.{v} C]
   [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **Fibre classes read in a trivialization are constant along paths in its base set**: for
-points `b` and `b'` joined by a path in `W` within the base set of a linear trivialization `e`, a
-class of `H_d(F, F ∖ {0})`, `d = dim F`, read as a class of the fibre pair over `b` or over `b'`
-through `e`, has the same image in `H_d(E|_W, E₀|_W)`. -/
+/-- *Fibre classes read in a trivialization are constant along paths in its base set*: for points
+{lean}`b` and {lean}`b'` joined by a path in {lean}`W` within the base set of a linear
+trivialization {lean}`e`, a class of $`H_d(F, F \setminus \{0\})`, $`d = \dim F`, read as a class of
+the fibre pair over {lean}`b` or over {lean}`b'` through {lean}`e`, has the same image in
+$`H_d(E|_W, E_0|_W)`. -/
 theorem singularHomologyMap_complZeroPairIso_inv_comp_fiberThomPairOverMap_eq_of_joinedIn
     {W : Set B} {b b' : B} (h : JoinedIn (W ∩ e.baseSet) b b') (d : ℕ) (hd : finrank ℝ F = d) :
     TopPair.singularHomologyMap
@@ -481,10 +500,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   [Module.Projective K R']
 
 include hW in
-/-- **Classes over a trivializing set in the top degree are determined on the fibres**: for `W`
+/-- *Classes over a trivializing set in the top degree are determined on the fibres*: for {lean}`W`
 contained in the base set of a linear trivialization, two classes of
-`Hʳ(E|_W, E₀|_W; R, M)`, `r = dim F` and `R` projective, whose restrictions to the fibre pair
-`(E_b, E_b ∖ {0})` over every point `b ∈ W` agree, are equal. -/
+$`H^r(E|_W, E_0|_W; R, M)`, $`r = \dim F` and $`R` projective, whose restrictions to the fibre pair
+$`(E_b, E_b \setminus \{0\})` over every point $`b \in W` agree, are equal. -/
 theorem singularCohomology_thomPairOver_ext
     {u v : (thomPairOver F E W).singularCohomology R' K M' (finrank ℝ F)}
     (h : ∀ b (hb : b ∈ W), TopPair.singularCohomologyMap (fiberThomPairOverMap F E hb) _ u =
@@ -508,10 +527,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   [∀ b, AddCommMonoid (E b)] [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
   (e : Trivialization F (π F E)) [e.IsLinear ℝ]
 
-/-- **Thom classes of a trivializable bundle.** For a trivialization of `E` over the whole base,
-the pull-back of a class `u` of the Thom pair of the trivial bundle `B × F` along the isomorphism
-of Thom pairs `(E, E₀) ≅ (B × F, B × (F ∖ {0}))` is a Thom class of `E` exactly when `u` is a Thom
-class of the trivial bundle. -/
+/-- *Thom classes of a trivializable bundle.* For a trivialization of {lean}`E` over the whole base,
+the pull-back of a class {lean}`u` of the Thom pair of the trivial bundle $`B \times F` along the
+isomorphism of Thom pairs $`(E, E_0) \cong (B \times F, B \times (F \setminus \{0\}))` is a Thom
+class of {lean}`E` exactly when {lean}`u` is a Thom class of the trivial bundle. -/
 theorem isThomClass_singularCohomologyMap_thomPairIso_hom_iff (he : e.baseSet = Set.univ)
     {u : (thomPair F (Bundle.Trivial B F)).singularCohomology R k M (finrank ℝ F)} :
     IsThomClass F E (TopPair.singularCohomologyMap (e.thomPairIso ℝ he).hom _ u) ↔
@@ -531,17 +550,17 @@ theorem isThomClass_singularCohomologyMap_thomPairIso_hom_iff (he : e.baseSet = 
 
 variable [FiniteDimensional ℝ F]
 
-/-- **A trivializable bundle has a Thom class** with coefficients in any commutative ring `K`: the
-pull-back of a Thom class of the trivial bundle along a trivialization over the whole base. -/
+/-- *A trivializable bundle has a Thom class* with coefficients in any commutative ring {lean}`K`:
+the pull-back of a Thom class of the trivial bundle along a trivialization over the whole base. -/
 theorem exists_isThomClass (he : e.baseSet = Set.univ) (K : Type w) [CommRing K] :
     ∃ u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
         (finrank ℝ F), IsThomClass F E u := by
   obtain ⟨u, hu⟩ := exists_isThomClass_trivial B F K
   exact ⟨_, (e.isThomClass_singularCohomologyMap_thomPairIso_hom_iff he).2 hu⟩
 
-/-- **Local Thom classes.** Over the base set `U` of any trivialization, the restriction
-`E|_U`, the pullback of `E` along the inclusion `U → B`, has a Thom class with coefficients in any
-commutative ring `K`. -/
+/-- *Local Thom classes.* Over the base set $`U` of any trivialization, the restriction $`E|_U`, the
+pullback of {lean}`E` along the inclusion $`U \to B`, has a Thom class with coefficients in any
+commutative ring {lean}`K`. -/
 theorem exists_isThomClass_pullback_baseSet (K : Type w) [CommRing K] :
     ∃ u : (thomPair F ((⇑(ContinuousMap.subtypeVal e.baseSet)) *ᵖ E)).singularCohomology
         (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F),
@@ -554,9 +573,9 @@ section ProdThomPair
 variable {K : Type*} [CommRing K] [Linear K (ModuleCat.{w} K)] (R' M' : ModuleCat.{w} K)
   [Module.Projective K R']
 
-/-- **The relative cohomology of the Thom pair of a trivializable bundle vanishes below the
-rank**: for a trivialization of `E` over the whole base, `Hⁿ(E, E₀; R, M) = 0` for
-`n < dim F`. -/
+/-- *The relative cohomology of the Thom pair of a trivializable bundle vanishes below the
+rank*: for a trivialization of {lean}`E` over the whole base, $`H^n(E, E_0; R, M) = 0` for
+$`n < \dim F`. -/
 theorem isZero_singularCohomology_thomPair (he : e.baseSet = Set.univ) {n : ℕ}
     (hn : n < finrank ℝ F) : IsZero ((thomPair F E).singularCohomology R' K M' n) :=
   (isZero_singularCohomology_prodThomPair R' M' B F hn).of_iso
@@ -564,10 +583,10 @@ theorem isZero_singularCohomology_thomPair (he : e.baseSet = Set.univ) {n : ℕ}
       (e.thomPairIso ℝ he ≪≫ trivialThomPairIso B F).op).symm
 
 variable {R' M'} in
-/-- **Classes of a trivializable bundle in the top degree are determined on the fibres**: for a
-trivialization of `E` over the whole base, two classes of `Hʳ(E, E₀; R, M)`, `r = dim F`, whose
-restrictions to the fibre pair `(E_b, E_b ∖ {0})` over every point `b` agree, are equal. In
-particular a Thom class of `E` is determined by its restrictions to the fibres. -/
+/-- *Classes of a trivializable bundle in the top degree are determined on the fibres*: for a
+trivialization of {lean}`E` over the whole base, two classes of $`H^r(E, E_0; R, M)`, $`r = \dim F`,
+whose restrictions to the fibre pair $`(E_b, E_b \setminus \{0\})` over every point $`b` agree, are
+equal. In particular a Thom class of {lean}`E` is determined by its restrictions to the fibres. -/
 theorem singularCohomology_thomPair_ext (he : e.baseSet = Set.univ)
     {u v : (thomPair F E).singularCohomology R' K M' (finrank ℝ F)}
     (h : ∀ b, TopPair.singularCohomologyMap (fiberThomPairMap F E b) _ u =
@@ -597,11 +616,11 @@ section CoordChange
 variable (e' : Trivialization F (π F E)) [e'.IsLinear ℝ] {K : Type*} [CommRing K]
   {R' : ModuleCat.{w} K} {M' : ModuleCat.{w} K} [Module.Projective K R']
 
-/-- **Fibre classes read in two trivializations differ by the sign of the coordinate change**: for
-linear trivializations `e` and `e'` whose base sets contain `b`, pulling back a class
-`g ∈ Hⁿ(F, F ∖ {0}; R, M)` to the fibre pair `(E_b, E_b ∖ {0})` along `e'` gives the pull-back
-along `e` multiplied by the sign of the determinant of the coordinate change from `e` to `e'` at
-`b`. -/
+/-- *Fibre classes read in two trivializations differ by the sign of the coordinate change*: for
+linear trivializations {lean}`e` and {lean}`e'` whose base sets contain {lean}`b`, pulling back a
+class $`g \in H^n(F, F \setminus \{0\}; R, M)` to the fibre pair $`(E_b, E_b \setminus \{0\})` along
+{lean}`e'` gives the pull-back along {lean}`e` multiplied by the sign of the determinant of the
+coordinate change from {lean}`e` to {lean}`e'` at {lean}`b`. -/
 theorem singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul {b : B} (hb : b ∈ e.baseSet)
     (hb' : b ∈ e'.baseSet) {n : ℕ}
     (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R' K M' n) :
@@ -618,11 +637,12 @@ theorem singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul {b : B} (hb 
   rw [ContinuousLinearEquiv.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul
     (e.continuousLinearEquivAt ℝ b hb), h]
 
-/-- **In characteristic two, fibre classes do not depend on the trivialization**: if `2 = 0` in
-`K`, then for linear trivializations `e` and `e'` whose base sets contain `b`, pulling back a class
-`g ∈ Hⁿ(F, F ∖ {0}; R, M)` to the fibre pair `(E_b, E_b ∖ {0})` along `e'` gives the pull-back
-along `e`. The two differ by the sign of the determinant of the coordinate change, and `-1` acts
-as `1` on a `K`-module. -/
+/-- *In characteristic two, fibre classes do not depend on the trivialization*: if $`2 = 0` in
+{lean}`K`, then for linear trivializations {lean}`e` and {lean}`e'` whose base sets contain
+{lean}`b`, pulling back a class $`g \in H^n(F, F \setminus \{0\}; R, M)` to the fibre pair
+$`(E_b, E_b \setminus \{0\})` along {lean}`e'` gives the pull-back along {lean}`e`. The two differ
+by the sign of the determinant of the coordinate change, and $`-1` acts as $`1` on a
+{lean}`K`-module. -/
 theorem singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero (h2 : (2 : K) = 0) {b : B}
     (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet) {n : ℕ}
     (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R' K M' n) :
@@ -638,11 +658,12 @@ theorem singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero (h2 : (2 : 
       h2, zero_smul]
   · rw [sign_pos h, SignType.coe_one, one_zsmul]
 
-/-- **Fibre classes read in two trivializations differ by the sign of the coordinate change**, in
-homology: for linear trivializations `e` and `e'` whose base sets contain `b`, the map
-`Hₙ(E_b, E_b ∖ {0}) ⟶ Hₙ(F, F ∖ {0})` induced by `e'` is the one induced by `e`, multiplied by
-the sign of the determinant of the coordinate change from `e` to `e'` at `b`. This is the homology
-counterpart of `Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`.
+/-- *Fibre classes read in two trivializations differ by the sign of the coordinate change*, in
+homology: for linear trivializations {lean}`e` and {lean}`e'` whose base sets contain {lean}`b`, the
+map $`H_n(E_b, E_b \setminus \{0\}) \longrightarrow H_n(F, F \setminus \{0\})` induced by {lean}`e'`
+is the one induced by {lean}`e`, multiplied by the sign of the determinant of the coordinate change
+from {lean}`e` to {lean}`e'` at {lean}`b`. This is the homology counterpart of
+{name}`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`.
 -/
 theorem singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul {b : B} (hb : b ∈ e.baseSet)
     (hb' : b ∈ e'.baseSet) (R : C) (n : ℕ) :
@@ -679,8 +700,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b))
   (e : Trivialization F (π F E)) [e.IsLinear ℝ]
 
-/-- The fibre coordinate `x ↦ (e (s x)).2` of a section `s` in a trivialization `e`, on a set `U`
-inside the base set of `e`. -/
+/-- The fibre coordinate $`x \mapsto (e(s(x)))_2` of a section {lean}`s` in a trivialization
+{lean}`e`, on a set {lean}`U` inside the base set of {lean}`e`. -/
 def fiberCoord {U : Set B} (hUe : U ⊆ e.baseSet) : C(U, F) :=
   ⟨fun x ↦ (e (TotalSpace.mk' F x.val (s x.val))).2,
     continuous_snd.comp ((e.continuousOn.comp_continuous (hs.comp continuous_subtypeVal)
@@ -708,9 +729,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   [∀ b, Module ℝ (E b)] {X : Type w} [TopologicalSpace X] (f : C(X, TotalSpace F E)) {W : Set B}
   (hfW : ∀ x, (f x).proj ∈ W) {S : Set X} (hS : ∀ x ∉ S, (f x).snd ≠ 0)
 
-/-- A continuous map `f : X → E` lying over a set `W` of the base and nonzero off a set `S ⊆ X`,
-as a map of pairs `(X, X ∖ S) ⟶ (E|_W, E₀|_W)` into the Thom pair of `E` over `W`. For a section
-`s` restricted to `W`, this is `s` as a map of pairs into the Thom pair over `W`. -/
+/-- A continuous map $`f : X \to E` lying over a set {lean}`W` of the base and nonzero off a set
+$`S \subseteq X`, as a map of pairs $`(X, X \setminus S) \longrightarrow (E|_W, E_0|_W)` into the
+Thom pair of {lean}`E` over {lean}`W`. For a section $`s` restricted to {lean}`W`, this is $`s` as a
+map of pairs into the Thom pair over {lean}`W`. -/
 def thomPairOverMapOfNeZero : TopPair.ofSubset (Sᶜ : Set (TopCat.of X)) ⟶ thomPairOver F E W :=
   TopPair.ofHom
     (TopCat.ofHom ⟨fun x ↦ ⟨f x, hfW x⟩, f.continuous.subtype_mk _⟩)
@@ -734,8 +756,8 @@ theorem thomPairOverMapOfNeZero_snd_apply (x : (TopPair.ofSubset (Sᶜ : Set (To
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, Module ℝ (E b)] in
-/-- Followed by the inclusion of the Thom pair over `W` into the Thom pair of `E`, the map `f` is
-the map of pairs `(X, X ∖ S) ⟶ (E, E₀)` it defines. -/
+/-- Followed by the inclusion of the Thom pair over {lean}`W` into the Thom pair of {lean}`E`, the
+map {lean}`f` is the map of pairs $`(X, X \setminus S) \longrightarrow (E, E_0)` it defines. -/
 theorem thomPairOverMapOfNeZero_comp :
     thomPairOverMapOfNeZero f hfW hS ≫ thomPairOverMap F E (subset_univ W) ≫
         (thomPairOverUnivIso F E).hom =
@@ -747,15 +769,16 @@ theorem thomPairOverMapOfNeZero_comp :
     rfl)
 
 include hfW hS in
-/-- Read in a linear trivialization `e` whose base set contains `W`, the fibre coordinate
-`σ x = (e (f x)).2` of `f` is nonzero off `S`. -/
+/-- Read in a linear trivialization {lean}`e` whose base set contains {lean}`W`, the fibre
+coordinate {lean}`σ x = (e (f x)).2` of {lean}`f` is nonzero off {lean}`S`. -/
 theorem mapsTo_compl_of_eq_trivialization_snd (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     (hW : W ⊆ e.baseSet) {σ : X → F} (hσ : ∀ x, σ x = (e (f x)).2) : MapsTo σ Sᶜ {0}ᶜ :=
   fun x hx h0 ↦ (e.snd_apply_ne_zero_iff ℝ (hW (hfW x))).2 (hS x hx)
     ((hσ x).symm.trans (mem_singleton_iff.1 h0))
 
-/-- Read in a linear trivialization `e` whose base set contains `W`, the map `f` is its fibre
-coordinate `σ x = (e (f x)).2`, as a map of pairs `(X, X ∖ S) ⟶ (F, F ∖ {0})`. -/
+/-- Read in a linear trivialization {lean}`e` whose base set contains {lean}`W`, the map {lean}`f`
+is its fibre coordinate $`\sigma(x) = (e(f(x)))_2`, as a map of pairs
+$`(X, X \setminus S) \longrightarrow (F, F \setminus \{0\})`. -/
 theorem thomPairOverMapOfNeZero_comp_thomPairOverIso (e : Trivialization F (π F E))
     [e.IsLinear ℝ] (hW : W ⊆ e.baseSet) (σ : C(X, F)) (hσ : ∀ x, σ x = (e (f x)).2) :
     thomPairOverMapOfNeZero f hfW hS ≫ (e.thomPairOverIso ℝ hW).hom ≫ prodThomPairSnd W F =
@@ -776,8 +799,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
 variable (F E) in
-/-- The top-degree cohomology `Hʳ(E_b, E_b ∖ {0}; K, K)`, `r = dim F`, of a fibre pair is a copy of
-the coefficient ring `K`, through the preferred trivialization at `b`. -/
+/-- The top-degree cohomology $`H^r(E_b, E_b \setminus \{0\}; K, K)`, $`r = \dim F`, of a fibre pair
+is a copy of the coefficient ring {lean}`K`, through the preferred trivialization at {lean}`b`. -/
 def fiberCohomologyEquivSelf [FiniteDimensional ℝ F] (K : Type w) [CommRing K] (b : B) :
     (TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularCohomology
       (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F) ≃ₗ[K] K :=
@@ -787,9 +810,9 @@ def fiberCohomologyEquivSelf [FiniteDimensional ℝ F] (K : Type w) [CommRing K]
     (singularCohomologyComplSingletonFinrankEquivSelf (ModuleCat.of K K)
       (OpenPartialHomeomorph.refl F) (mem_univ (0 : F)))
 
-/-- **A Thom class is nonzero** over a nonempty base, with coefficients in a nontrivial commutative
-ring `K`: it restricts on every fibre to a generator of `Hʳ(E_b, E_b ∖ {0}; K, K) ≅ K`, `r = dim F`,
-which is not zero. -/
+/-- *A Thom class is nonzero* over a nonempty base, with coefficients in a nontrivial commutative
+ring {lean}`K`: it restricts on every fibre to a generator of
+$`H^r(E_b, E_b \setminus \{0\}; K, K) \cong K`, $`r = \dim F`, which is not zero. -/
 theorem IsThomClass.ne_zero [Nonempty B] {K : Type w} [CommRing K] [Nontrivial K]
     {u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F)}
     (hu : IsThomClass F E u) : u ≠ 0 := by

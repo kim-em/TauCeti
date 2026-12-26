@@ -7,80 +7,90 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.Similarity
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero count for sections solving a Cauchy–Riemann inequality
 
-Let `s` be a continuous section of an oriented real plane bundle `E → M` with fibre `ℂ`, over an
-oriented surface `M` charted on `ℂ`. Read near a point `z` in a linear trivialization `e` and a
-chart `φ`, the section becomes a function `f y = (e (s (φ⁻¹ y))).2` of `y ∈ ℂ`. Suppose that `f` is
-of class `C¹` on an open set `Ω ∋ φ z` and satisfies the Cauchy–Riemann inequality
+Let $`s` be a continuous section of an oriented real plane bundle $`E \to M` with fibre
+$`\mathbb{C}`, over an oriented surface $`M` charted on $`\mathbb{C}`. Read near a point $`z` in a
+linear trivialization $`e` and a chart $`\varphi`, the section becomes a function
+$`f(y) = e(s(\varphi^{-1}(y)))_2` of $`y \in \mathbb{C}`. Suppose that $`f` is of class $`C^1` on an
+open set $`\Omega \ni \varphi z` and satisfies the Cauchy–Riemann inequality
 
-`‖\bar∂ f‖ ≤ K ‖f‖`
+$`\|\bar\partial f\| \le K \|f\|`
 
-on `Ω`, for a locally bounded function `K`. This is what a section in the kernel of a real
-Cauchy–Riemann operator `D` on a complex line bundle looks like in a holomorphic chart and a
-complex frame: there `D` reads as `\bar∂ + Z` with a bounded real-linear zeroth-order term `Z`
-(`TauCeti.FiniteBundleAtlas.chartZeroOrder`), so `‖\bar∂ f‖ = ‖Z f‖ ≤ ‖Z‖ ‖f‖`. The statements here
-take the inequality in coordinates as their hypothesis; reading it off a bundle operator is not done
-in this file. The section need not be holomorphic, but its zeros behave as if it were:
+on $`\Omega`, for a locally bounded function $`K`. This is what a section in the kernel of a real
+Cauchy–Riemann operator $`D` on a complex line bundle looks like in a holomorphic chart and a
+complex frame: there $`D` reads as $`\bar\partial + Z` with a bounded real-linear zeroth-order term
+$`Z`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.CovariantDerivative")}`TauCeti.FiniteBundleAtlas.chartZeroOrder`),
+so $`\|\bar\partial f\| = \|Z f\| \le \|Z\| \|f\|`. The statements here take the inequality in
+coordinates as their hypothesis; reading it off a bundle operator is not done in this file. The
+section need not be holomorphic, but its zeros behave as if it were:
 
-* **Positive local indices.** By the similarity principle (here in the scalar form
-  `TauCeti.exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le`), near `φ z` the function `f`
-  is `v * σ` for a function `v` continuous and nonzero at `φ z` and a function `σ` analytic at
-  `φ z`. So, in oriented coordinates, the local index of `s` at `z` is the order of vanishing of
-  `σ` at `φ z` (`sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul` in the namespace
-  `TauCeti.VectorBundleOrientation`), which is nonnegative, and positive at an isolated zero
-  (`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_norm_conjWirtingerDeriv_le`). The factor `v`
-  is a complex number: a real-linear factor could reverse orientations, as complex conjugation,
-  of local index `-1`, does.
-* **The zero count.** On a compact surface, a section with finitely many zeros, each satisfying the
-  inequality in oriented coordinates, has at most `⟨e(E), [M]⟩` zeros
-  (`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le` in the namespace
-  `TauCeti.VectorBundleOrientation`): the Euler number is the sum of their local indices, each at
-  least `1`. In particular the Euler number is nonnegative.
-* **Unique continuation.** On a connected compact surface, a section satisfying the inequality in
+* *Positive local indices.* By the similarity principle (here in the scalar form
+  {name}`TauCeti.exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le`), near $`\varphi z` the
+  function $`f` is $`v \cdot \sigma` for a function $`v` continuous and nonzero at $`\varphi z` and
+  a function $`\sigma` analytic at $`\varphi z`. So, in oriented coordinates, the local index of
+  $`s` at $`z` is the order of vanishing of $`\sigma` at $`\varphi z`
+  ({name (full := TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul)}`sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul`
+  in the namespace {name}`TauCeti.VectorBundleOrientation`), which is nonnegative, and positive at
+  an isolated zero
+  ({forward}`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_norm_conjWirtingerDeriv_le`). The
+  factor $`v` is a complex number: a real-linear factor could reverse orientations, as complex
+  conjugation, of local index $`-1`, does.
+* *The zero count.* On a compact surface, a section with finitely many zeros, each satisfying the
+  inequality in oriented coordinates, has at most $`\langle e(E), [M]\rangle` zeros
+  ({forward (full := TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le)}`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le`
+  in the namespace {name}`TauCeti.VectorBundleOrientation`): the Euler number is the sum of their
+  local indices, each at least $`1`. In particular the Euler number is nonnegative.
+* *Unique continuation.* On a connected compact surface, a section satisfying the inequality in
   coordinates around every point either vanishes identically or has finitely many zeros
-  (`TauCeti.finite_setOf_section_eq_zero_of_norm_conjWirtingerDeriv_le`): near each point it
-  vanishes identically or has no other zero, by the similarity principle, and the set of points
+  ({forward}`TauCeti.finite_setOf_section_eq_zero_of_norm_conjWirtingerDeriv_le`): near each point
+  it vanishes identically or has no other zero, by the similarity principle, and the set of points
   near which it vanishes is open and closed
-  (`TauCeti.finite_setOf_eq_zero_of_forall_eventually`).
+  ({name (scope := "TauCeti.Topology.DiscreteSubset")}`TauCeti.finite_setOf_eq_zero_of_forall_eventually`).
 
 Together: a section satisfying the inequality in coordinates everywhere which vanishes on a finite
-set of more than `⟨e(E), [M]⟩` points vanishes identically
-(`TauCeti.VectorBundleOrientation.eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard`), and no such
-section is nonzero when `⟨e(E), [M]⟩ < 0`. The intended application is to the kernel of a real
-Cauchy–Riemann operator, a linear space whose elements satisfy the inequality: on it, evaluation
-at `⟨e(E), [M]⟩ + 1` distinct points is injective.
+set of more than $`\langle e(E), [M]\rangle` points vanishes identically
+({forward}`TauCeti.VectorBundleOrientation.eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard`),
+and no such section is nonzero when $`\langle e(E), [M]\rangle < 0`. The intended application is to
+the kernel of a real Cauchy–Riemann operator, a linear space whose elements satisfy the inequality:
+on it, evaluation at $`\langle e(E), [M]\rangle + 1` distinct points is injective.
 
-The global statements are corollaries of their forms for sections that are locally holomorphic
-up to a unit, in `TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Holomorphic`
-(`TauCeti.finite_setOf_section_eq_zero_of_eventually_eq_mul` and the `_of_eventually_eq_mul`
-statements in the namespace `TauCeti.VectorBundleOrientation`), with the factorization given by
-the similarity principle `TauCeti.exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le`.
+The global statements are corollaries of their forms for sections that are locally holomorphic up to
+a unit, in {module}`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Holomorphic`
+({name}`TauCeti.finite_setOf_section_eq_zero_of_eventually_eq_mul` and the
+{lit}`_of_eventually_eq_mul` statements in the namespace {name}`TauCeti.VectorBundleOrientation`),
+with the factorization given by the similarity principle
+{name}`TauCeti.exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le`.
 
 ## Main results
 
-* `Bundle.Trivialization.eventually_eq_zero_or_eventually_ne_zero_of_norm_conjWirtingerDeriv_le`:
-  a section satisfying the inequality near `z` vanishes near `z` or has no zero near `z` other than
-  `z`.
-* `TauCeti.VectorBundleOrientation.sectionIndex_nonneg_of_norm_conjWirtingerDeriv_le` and
-  `TauCeti.VectorBundleOrientation.sectionIndex_pos_of_norm_conjWirtingerDeriv_le`: its local index
-  is nonnegative, and positive at an isolated zero.
-* `ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le` and
-  `evalFundamentalClass_eulerClass_nonneg_of_norm_conjWirtingerDeriv_le`, in the namespace
-  `TauCeti.VectorBundleOrientation`: the number of zeros is at most the Euler number, which is
-  therefore nonnegative.
-* `TauCeti.finite_setOf_section_eq_zero_of_norm_conjWirtingerDeriv_le`: on a connected compact
-  surface, a section which is not identically zero has finitely many zeros, by
-  `TauCeti.finite_setOf_eq_zero_of_forall_eventually`, which needs only that near every point the
-  section vanishes identically or has no other zero.
-* `TauCeti.VectorBundleOrientation.eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard`: a section
-  vanishing on a finite set of more points than the Euler number vanishes identically.
+* {forward}`Bundle.Trivialization.eventually_eq_zero_or_eventually_ne_zero_of_norm_conjWirtingerDeriv_le`:
+  a section satisfying the inequality near $`z` vanishes near $`z` or has no zero near $`z` other
+  than $`z`.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_nonneg_of_norm_conjWirtingerDeriv_le` and
+  {forward}`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_norm_conjWirtingerDeriv_le`: its
+  local index is nonnegative, and positive at an isolated zero.
+* {forward (full := TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le)}`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le`
+  and
+  {forward (full := TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_norm_conjWirtingerDeriv_le)}`evalFundamentalClass_eulerClass_nonneg_of_norm_conjWirtingerDeriv_le`,
+  in the namespace {name}`TauCeti.VectorBundleOrientation`: the number of zeros is at most the Euler
+  number, which is therefore nonnegative.
+* {forward}`TauCeti.finite_setOf_section_eq_zero_of_norm_conjWirtingerDeriv_le`: on a connected
+  compact surface, a section which is not identically zero has finitely many zeros, by
+  {name (scope := "TauCeti.Topology.DiscreteSubset")}`TauCeti.finite_setOf_eq_zero_of_forall_eventually`,
+  which needs only that near every point the section vanishes identically or has no other zero.
+* {forward}`TauCeti.VectorBundleOrientation.eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard`: a
+  section vanishing on a finite set of more points than the Euler number vanishes identically.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52 (2012), Theorem 2.3.5 (the similarity principle) and the proof of
   Theorem C.1.10 (iii) (the zeros of a section in the kernel of a real Cauchy–Riemann operator on a
   line bundle are isolated, of positive order, and counted by the first Chern number).
@@ -103,12 +113,14 @@ variable {M : Type} [TopologicalSpace M] {E : M → Type} [TopologicalSpace (Tot
   [∀ x, AddCommMonoid (E x)] [∀ x, Module ℝ (E x)] (e : Trivialization ℂ (π ℂ E))
   [e.IsLinear ℝ] (φ : OpenPartialHomeomorph M ℂ) {z : M} {s : ∀ x, E x}
 
-/-- **A section solving a Cauchy–Riemann inequality vanishes near a point or has no other zero near
-it.** Let `e` be a linear trivialization of a real plane bundle `E` with fibre `ℂ` and `φ` a chart
-of `M` with values in `ℂ`, both defined at `z`. If the section `s`, read in these coordinates as
-`f y = (e (s (φ⁻¹ y))).2`, is of class `C¹` on an open set `Ω ∋ φ z` and satisfies
-`‖\bar∂ f‖ ≤ K ‖f‖` there, for a locally bounded `K`, then either `s` vanishes on a neighbourhood of
-`z`, or `s` does not vanish on a punctured neighbourhood of `z`. -/
+/-- *A section solving a Cauchy–Riemann inequality vanishes near a point or has no other zero near
+it.* Let {lean}`e` be a linear trivialization of a real plane bundle {lean}`E` with fibre
+$`\mathbb{C}` and {lean}`φ` a chart of {lean}`M` with values in $`\mathbb{C}`, both defined at
+{lean}`z`. If the section {lean}`s`, read in these coordinates as $`f(y) = e(s(\varphi^{-1}(y)))_2`,
+is of class $`C^1` on an open set $`\Omega \ni \varphi z` and satisfies
+$`\|\bar\partial f\| \le K \|f\|` there, for a locally bounded {lean}`K`, then either {lean}`s`
+vanishes on a neighbourhood of {lean}`z`, or {lean}`s` does not vanish on a punctured neighbourhood
+of {lean}`z`. -/
 theorem eventually_eq_zero_or_eventually_ne_zero_of_norm_conjWirtingerDeriv_le
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {Ω : Set ℂ} (hΩ : IsOpen Ω) (hzΩ : φ z ∈ Ω)
     (hf : ContDiffOn ℝ 1 (fun y ↦ (e (TotalSpace.mk' ℂ (φ.symm y) (s (φ.symm y)))).2) Ω)
@@ -131,12 +143,13 @@ variable {M : Type} [TopologicalSpace M] [CompactSpace M] [ConnectedSpace M] {E 
   [TopologicalSpace (TotalSpace ℂ E)] [∀ x, AddCommMonoid (E x)] [∀ x, Module ℝ (E x)]
   {s : ∀ x, E x}
 
-/-- **Unique continuation for sections solving a Cauchy–Riemann inequality.** Let `M` be a
-connected compact space and `s` a section of a real plane bundle `E → M` with fibre `ℂ`. Suppose
-that around every point `z` there are a chart `φ z` and a linear trivialization `e z` in which `s`,
-read as `f y = (e z (s ((φ z)⁻¹ y))).2`, is of class `C¹` on an open set `Ω z ∋ φ z z` and
-satisfies `‖\bar∂ f‖ ≤ K z ‖f‖` there, for a locally bounded `K z`. If `s` does not vanish
-identically, it has finitely many zeros. -/
+/-- *Unique continuation for sections solving a Cauchy–Riemann inequality.* Let {lean}`M` be a
+connected compact space and {lean}`s` a section of a real plane bundle $`E \to M` with fibre
+$`\mathbb{C}`. Suppose that around every point $`z` there are a chart $`\varphi z` and a linear
+trivialization $`e(z)` in which {lean}`s`, read as $`f(y) = e(z)(s(\varphi(z)^{-1}(y)))_2`, is of
+class $`C^1` on an open set $`\Omega z \ni \varphi z z` and satisfies
+$`\|\bar\partial f\| \le K(z) \|f\|` there, for a locally bounded $`K(z)`. If {lean}`s` does not
+vanish identically, it has finitely many zeros. -/
 theorem finite_setOf_section_eq_zero_of_norm_conjWirtingerDeriv_le
     (φ : M → OpenPartialHomeomorph M ℂ)
     (e : M → Trivialization ℂ (π ℂ E)) [∀ z, (e z).IsLinear ℝ] (hzφ : ∀ z, z ∈ (φ z).source)
@@ -168,13 +181,15 @@ section Local
 
 variable (e : Trivialization ℂ (π ℂ E)) [e.IsLinear ℝ]
 
-/-- **The local index of a section solving a Cauchy–Riemann inequality is nonnegative.** Let `e` be
-a linear trivialization of a real plane bundle `E` with fibre `ℂ` and `φ` a chart of `M` with
-values in `ℂ`, both defined at `z`, oriented compatibly with `E` and `M` near `z` as in
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`. If the section, read in these
-coordinates as `f y = (e (s (φ⁻¹ y))).2`, is of class `C¹` on an open set `Ω ∋ φ z` and satisfies
-`‖\bar∂ f‖ ≤ K ‖f‖` there, for a locally bounded `K`, then the local index of `s` at `z` is
-nonnegative: it is the order of vanishing of the holomorphic factor of `f`. -/
+/-- *The local index of a section solving a Cauchy–Riemann inequality is nonnegative.* Let {lean}`e`
+be a linear trivialization of a real plane bundle {lean}`E` with fibre $`\mathbb{C}` and {lean}`φ` a
+chart of {lean}`M` with values in $`\mathbb{C}`, both defined at {lean}`z`, oriented compatibly with
+{lean}`E` and {lean}`M` near {lean}`z` as in
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`. If the section, read in
+these coordinates as $`f(y) = e(s(\varphi^{-1}(y)))_2`, is of class $`C^1` on an open set
+$`\Omega \ni \varphi z` and satisfies $`\|\bar\partial f\| \le K \|f\|` there, for a locally bounded
+{lean}`K`, then the local index of {lean}`s` at {lean}`z` is nonnegative: it is the order of
+vanishing of the holomorphic factor of $`f`. -/
 theorem sectionIndex_nonneg_of_norm_conjWirtingerDeriv_le (φ : OpenPartialHomeomorph M ℂ) {z : M}
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {ω : Orientation ℝ ℂ (Fin (1 + 1))}
     (ho : ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ e.baseSet, e.mapOrientation (Fin (1 + 1)) hx (o x) = ω)
@@ -200,10 +215,11 @@ theorem sectionIndex_nonneg_of_norm_conjWirtingerDeriv_le (φ : OpenPartialHomeo
     hσ hfac]
   exact Nat.cast_nonneg _
 
-/-- **The local index of a section at an isolated zero solving a Cauchy–Riemann inequality is
-positive.** Under the hypotheses of
-`TauCeti.VectorBundleOrientation.sectionIndex_nonneg_of_norm_conjWirtingerDeriv_le`, if `z` is an
-isolated zero of `s`, the local index of `s` at `z` is positive. -/
+/-- *The local index of a section at an isolated zero solving a Cauchy–Riemann inequality is
+positive.* Under the hypotheses of
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_nonneg_of_norm_conjWirtingerDeriv_le`, if
+{lean}`z` is an isolated zero of {lean}`s`, the local index of {lean}`s` at {lean}`z` is positive.
+-/
 theorem sectionIndex_pos_of_norm_conjWirtingerDeriv_le (φ : OpenPartialHomeomorph M ℂ) {z : M}
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {ω : Orientation ℝ ℂ (Fin (1 + 1))}
     (ho : ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ e.baseSet, e.mapOrientation (Fin (1 + 1)) hx (o x) = ω)
@@ -237,15 +253,16 @@ variable [CompactSpace M] (φ : M → OpenPartialHomeomorph M ℂ) (e : M → Tr
   (hzφ : ∀ z, s z = 0 → z ∈ (φ z).source) (Ω : M → Set ℂ) (K : M → ℂ → ℝ)
 
 include hs in
-/-- **The zero count.** Let `M` be a compact surface with orientation `oM`, and let `s` be a
-continuous section with finitely many zeros of an oriented real plane bundle `E → M` with fibre
-`ℂ`. Suppose that at each zero `z` there are a chart `φ z` and a linear trivialization `e z`,
-oriented compatibly with `E` and `M` near `z` as in
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, in which `s`, read as
-`f y = (e z (s ((φ z)⁻¹ y))).2`, is of class `C¹` on an open set `Ω z ∋ φ z z` and satisfies
-`‖\bar∂ f‖ ≤ K z ‖f‖` there, for a locally bounded `K z`. Then the number of zeros of `s` is at most
-the Euler class of `E` evaluated on the fundamental class of `M`: the Euler number is the sum of
-the local indices of the zeros, each a positive integer. -/
+/-- *The zero count.* Let {lean}`M` be a compact surface with orientation {lean}`oM`, and let
+{lean}`s` be a continuous section with finitely many zeros of an oriented real plane bundle
+$`E \to M` with fibre $`\mathbb{C}`. Suppose that at each zero $`z` there are a chart $`\varphi z`
+and a linear trivialization $`e(z)`, oriented compatibly with {lean}`E` and {lean}`M` near $`z` as
+in {name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, in which {lean}`s`,
+read as $`f(y) = e(z)(s(\varphi(z)^{-1}(y)))_2`, is of class $`C^1` on an open set
+$`\Omega z \ni \varphi z z` and satisfies $`\|\bar\partial f\| \le K(z) \|f\|` there, for a locally
+bounded $`K(z)`. Then the number of zeros of {lean}`s` is at most the Euler class of {lean}`E`
+evaluated on the fundamental class of {lean}`M`: the Euler number is the sum of the local indices of
+the zeros, each a positive integer. -/
 theorem ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le
     (hZ : {x | s x = 0}.Finite) (hze : ∀ z, s z = 0 → z ∈ (e z).baseSet)
     (ho : ∀ z, s z = 0 → ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -274,11 +291,11 @@ theorem ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le
       (hK z hz) (hfK z hz) (hzΩ z hz)
 
 include hs in
-/-- **The Euler number of a plane bundle with a section solving a Cauchy–Riemann inequality is
-nonnegative.** Under the hypotheses of
-`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le`, which include that the
-section has finitely many zeros, the Euler class of `E` evaluated on the fundamental class of `M`
-is nonnegative. -/
+/-- *The Euler number of a plane bundle with a section solving a Cauchy–Riemann inequality is
+nonnegative.* Under the hypotheses of
+{name}`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le`, which include that
+the section has finitely many zeros, the Euler class of {lean}`E` evaluated on the fundamental class
+of {lean}`M` is nonnegative. -/
 theorem evalFundamentalClass_eulerClass_nonneg_of_norm_conjWirtingerDeriv_le
     (hZ : {x | s x = 0}.Finite) (hze : ∀ z, s z = 0 → z ∈ (e z).baseSet)
     (ho : ∀ z, s z = 0 → ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -315,16 +332,17 @@ variable [CompactSpace M] [ConnectedSpace M] (φ : M → OpenPartialHomeomorph M
   (hzφ : ∀ z, z ∈ (φ z).source) (Ω : M → Set ℂ) (K : M → ℂ → ℝ)
 
 include hs in
-/-- **A section solving a Cauchy–Riemann inequality and vanishing at more points than the Euler
-number vanishes identically.** Let `M` be a connected compact surface with orientation `oM`, and
-let `s` be a continuous section of an oriented real plane bundle `E → M` with fibre `ℂ`. Suppose
-that around every point `z` there are a chart `φ z` and a linear trivialization `e z`, oriented
-compatibly with `E` and `M` near `z` as in
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, in which `s`, read as
-`f y = (e z (s ((φ z)⁻¹ y))).2`, is of class `C¹` on an open set `Ω z ∋ φ z z` and satisfies
-`‖\bar∂ f‖ ≤ K z ‖f‖` there, for a locally bounded `K z`. If `s` vanishes on a finite set `S` with
-more elements than the Euler class of `E` evaluated on the fundamental class of `M`, then `s`
-vanishes identically. -/
+/-- *A section solving a Cauchy–Riemann inequality and vanishing at more points than the Euler
+number vanishes identically.* Let {lean}`M` be a connected compact surface with orientation
+{lean}`oM`, and let {lean}`s` be a continuous section of an oriented real plane bundle $`E \to M`
+with fibre $`\mathbb{C}`. Suppose that around every point $`z` there are a chart $`\varphi z` and a
+linear trivialization $`e(z)`, oriented compatibly with {lean}`E` and {lean}`M` near $`z` as in
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, in which {lean}`s`, read
+as $`f(y) = e(z)(s(\varphi(z)^{-1}(y)))_2`, is of class $`C^1` on an open set
+$`\Omega z \ni \varphi z z` and satisfies $`\|\bar\partial f\| \le K(z) \|f\|` there, for a locally
+bounded $`K(z)`. If {lean}`s` vanishes on a finite set {lean}`S` with more elements than the Euler
+class of {lean}`E` evaluated on the fundamental class of {lean}`M`, then {lean}`s` vanishes
+identically. -/
 theorem eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard (hze : ∀ z, z ∈ (e z).baseSet)
     (ho : ∀ z, ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
       (e z).mapOrientation (Fin (1 + 1)) hx (o x) = ω z)

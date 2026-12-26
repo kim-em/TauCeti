@@ -10,26 +10,32 @@ import TauCeti.Topology.Covering.Pullback
 import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.Topology.VectorBundle.Riemannian.Pullback
 import TauCeti.Topology.VectorBundle.UnitSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed radial cover of a real line bundle
 
-This file defines the signed radial map `sphereBundleRadialMap : S(E) × ℝ → E` of a bundle `E`
-with fibrewise inner products, sending a unit vector `v` and a real number `t` to `t • v` in
-the same fibre, and proves:
+This file defines the signed radial map
+$`\operatorname{sphereBundleRadialMap} : S(E) \times \mathbb{R} \to E` of a bundle $`E` with
+fibrewise inner products, sending a unit vector $`v` and a real number $`t` to $`t \cdot v` in the
+same fibre, and proves:
 
-* `isCoveringMap_sphereBundleRadialMap`: for a real line bundle with a continuous fibre
-  metric, the signed radial map is a covering map, including over the zero section;
-* `natCard_sphereBundleRadialMap_preimage_singleton`: for a real line bundle, every vector has
-  exactly two signed radial preimages; this uses only the fibre inner products, not continuity
-  of the metric;
-* `sphereBundleRadialMap_zero`: the zero slice maps onto the zero section;
-* `sphereBundleRadialMap_neg_neg`: the map is invariant under simultaneous negation of the
-  unit vector and the real coordinate.
+* {forward (full := TauCeti.isCoveringMap_sphereBundleRadialMap)}`isCoveringMap_sphereBundleRadialMap`:
+  for a real line bundle with a continuous fibre metric, the signed radial map is a covering map,
+  including over the zero section;
+* {forward (full := TauCeti.natCard_sphereBundleRadialMap_preimage_singleton)}`natCard_sphereBundleRadialMap_preimage_singleton`:
+  for a real line bundle, every vector has exactly two signed radial preimages; this uses only the
+  fibre inner products, not continuity of the metric;
+* {forward (full := TauCeti.sphereBundleRadialMap_zero)}`sphereBundleRadialMap_zero`: the zero slice
+  maps onto the zero section;
+* {forward (full := TauCeti.sphereBundleRadialMap_neg_neg)}`sphereBundleRadialMap_neg_neg`: the map
+  is invariant under simultaneous negation of the unit vector and the real coordinate.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3.
 -/
 
 public noncomputable section

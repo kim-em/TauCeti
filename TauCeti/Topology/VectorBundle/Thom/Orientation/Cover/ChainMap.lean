@@ -10,102 +10,129 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Basic
 public import TauCeti.Topology.VectorBundle.Thom.Sign.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of the Thom pair of the orientation cover as orientation-twisted chains
 
-Let `E → B` be a real vector bundle of rank `r`, `B'` its orientation double cover, whose points
-are the pairs of a point `b` of `B` and an orientation of `E_b`, and `E'` the pull-back of `E` to
-`B'`.
-The map `q : (E', E'₀) ⟶ (E, E₀)` of Thom pairs (`coverThomPairMap`) is a double cover, and the
-deck involution of `B'` lifts to an involution `δ` of `(E', E'₀)` (`deckThomPairMap`) with
-`δ ≫ q = q` (`deckThomPairMap_comp_coverThomPairMap`). Unqualified names here are in the namespace
-`TauCeti.VectorBundleOrientationCover`.
+Let $`E \to B` be a real vector bundle of rank $`r`, $`B'` its orientation double cover, whose
+points are the pairs of a point $`b` of $`B` and an orientation of $`E_b`, and $`E'` the pull-back
+of $`E` to $`B'`. The map $`q : (E', E'_0) \longrightarrow (E, E_0)` of Thom pairs
+({name (full := TauCeti.VectorBundleOrientationCover.coverThomPairMap)}`coverThomPairMap`) is a
+double cover, and the deck involution of $`B'` lifts to an involution $`\delta` of $`(E', E'_0)`
+({name (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap)}`deckThomPairMap`) with
+$`\delta \gg q = q`
+({name (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_comp_coverThomPairMap)}`deckThomPairMap_comp_coverThomPairMap`).
+Unqualified names here are in the namespace {name}`TauCeti.VectorBundleOrientationCover`.
 
-Let `π^*o(E)` be the orientation local system of `E` pulled back to the total space
-(`TauCeti.thomPairSignLocalSystem`), the coefficient system of the Thom class with coefficients in
-the orientation system (`TauCeti.twistedThomClass`). Pulled back further along `q` it becomes
-trivial, with no orientation of `E` chosen: over a vector `v` of `E'`, the point `v.proj` of the
-cover is an orientation of the fibre of `E` containing `v`, and evaluation at it identifies the
-fibre of `π^*o(E)` with the ring `R` (`pullbackThomPairSignLocalSystemIso`, the trivialization
-`pullbackSignLocalSystemIsoOfLift` along the lift `v ↦ v.proj` of `E' → B` to `B'`). Over `δ v` the
+Let $`\pi^*o(E)` be the orientation local system of $`E` pulled back to the total space
+({name}`TauCeti.thomPairSignLocalSystem`), the coefficient system of the Thom class with
+coefficients in the orientation system ({name}`TauCeti.twistedThomClass`). Pulled back further along
+$`q` it becomes trivial, with no orientation of $`E` chosen: over a vector $`v` of $`E'`,
+the point $`\operatorname{proj}(v)` of the cover is an orientation of the fibre of $`E` containing
+$`v`, and evaluation at it identifies the fibre of $`\pi^*o(E)` with the ring $`R`
+({forward (full := TauCeti.VectorBundleOrientationCover.pullbackThomPairSignLocalSystemIso)}`pullbackThomPairSignLocalSystemIso`,
+the trivialization
+{forward_lean (ns := TauCeti.VectorBundleOrientationCover)}`pullbackSignLocalSystemIsoOfLift` along
+the lift $`v \mapsto \operatorname{proj}(v)` of $`E' \to B` to $`B'`). Over $`\delta v` the
 evaluation is at the opposite orientation, so it changes sign.
 
-This gives a chain map from the relative singular chains of `(E', E'₀)` with coefficients in `R`
-to the relative chains `Λ` of `(E, E₀)` twisted by `π^*o(E)` (`thomPairSignChainMap`): a relative
-simplex `σ` of `E'` with coefficient `r` goes to the simplex `q ∘ σ` with the coefficient of `o(E)`
-taking the value `r` at the orientation `σ(0).proj` and `-r` at the opposite one. This is
-antisymmetrization from the permutation local system of the double cover `q` to its sign local
-system, read on the Thom pairs and with `π^*o(E)` in place of the sign local system (compare the
-absolute `IsCoveringMap.singularChainComplexPermutationIso` and
-`IsCoveringMap.permutationLocalSystemToSign`). The lifted involution reverses it on the nose, at the
-level of chains: `δ_* ≫ Λ = -Λ`
-(`singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap`).
+This gives a chain map from the relative singular chains of $`(E', E'_0)` with coefficients in $`R`
+to the relative chains $`\Lambda` of $`(E, E_0)` twisted by $`\pi^*o(E)`
+({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignChainMap)}`thomPairSignChainMap`):
+a relative simplex $`\sigma` of $`E'` with coefficient $`r` goes to the simplex $`q \circ \sigma`
+with the coefficient of $`o(E)` taking the value $`r` at the orientation
+$`\operatorname{proj}(\sigma(0))` and $`-r` at the opposite one. This is antisymmetrization from the
+permutation local system of the double cover $`q` to its sign local system, read on the Thom pairs
+and with $`\pi^*o(E)` in place of the sign local system (compare the absolute
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Transfer.PermutationLocalSystem")}`IsCoveringMap.singularChainComplexPermutationIso`
+and
+{name (scope := "TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Permutation")}`IsCoveringMap.permutationLocalSystemToSign`).
+The lifted involution reverses it on the nose, at the level of chains:
+$`\delta_* \gg \Lambda = -\Lambda`
+({forward (full := TauCeti.VectorBundleOrientationCover.singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap)}`singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap`).
 
-Dually, applying `Hom(-, M)` lifts the relative cochains of `(E, E₀)` twisted by `π^*o(E)` to the
-relative singular cochains of `(E', E'₀)` (`thomPairSignCochainMap`), and `δ^*` acts by `-1` on
-every lifted cochain
-(`thomPairSignCochainMap_comp_singularCochainComplexMap_deckThomPairMap`), hence on the lifted
-cohomology classes
-(`thomPairSignCohomologyMap_comp_singularCohomologyMap_deckThomPairMap`). In particular every
-cocycle representing the Thom class `U ∈ Hʳ(E, E₀; π^*o(E), R)` lifts to a cocycle of `(E', E'₀)`
-which `δ^*` negates exactly, not only up to a coboundary. Equivariance at the level of cochains is
-what an equivariant cap product chain map on `(E', E'₀)` needs, in the descent of the oriented Thom
-isomorphism of `E'` to the Thom isomorphism of `E` with coefficients in its orientation system;
-anti-invariance of a cohomology class alone does not provide a cocycle with this property.
+Dually, applying $`\operatorname{Hom}(-, M)` lifts the relative cochains of $`(E, E_0)` twisted by
+$`\pi^*o(E)` to the relative singular cochains of $`(E', E'_0)`
+({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap)}`thomPairSignCochainMap`),
+and $`\delta^*` acts by $`-1` on every lifted cochain
+({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap_comp_singularCochainComplexMap_deckThomPairMap)}`thomPairSignCochainMap_comp_singularCochainComplexMap_deckThomPairMap`),
+hence on the lifted cohomology classes
+({forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCohomologyMap_comp_singularCohomologyMap_deckThomPairMap)}`thomPairSignCohomologyMap_comp_singularCohomologyMap_deckThomPairMap`).
+In particular every cocycle representing the Thom class $`U \in H^r(E, E_0; \pi^*o(E), R)` lifts to
+a cocycle of $`(E', E'_0)` which $`\delta^*` negates exactly, not only up to a coboundary.
+Equivariance at the level of cochains is what an equivariant cap product chain map on $`(E', E'_0)`
+needs, in the descent of the oriented Thom isomorphism of $`E'` to the Thom isomorphism of $`E` with
+coefficients in its orientation system; anti-invariance of a cohomology class alone does not provide
+a cocycle with this property.
 
-The lift of `U` is a Thom class of `E'`, over an arbitrary base and for every commutative ring `R`
-(`isThomClass_thomPairSignCohomologyMap_twistedThomClass`), so that a cocycle representing `U`
-lifts to a cocycle of `(E', E'₀)` representing a Thom class of `E'` which `δ^*` negates exactly
-(`exists_isThomClass_homologyπ_and_cyclesMap_deckThomPairMap_eq_neg`). On
-the fibre pair over a point `p` of the cover, `Λ` is in homology the inclusion of the fibre pair of
-`E` over `p.proj`, with the coefficients trivialized by the orientation `p.orientation`
-(`singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap`). This inclusion
-carries the generator of `Hᵣ(E_b, E_b ∖ {0}; R)` attached to `p.orientation`
-(`TauCeti.orientedFiberGenerator`) to the fibre class over `b = p.proj` on which `U` takes the value
-`1` (`TauCeti.thomPairSignFiberClass_eq_thomPairSignFiberMap`), so the lift of `U` takes the value
-`1` on that generator
-(`singularKronecker_singularCohomologyMap_thomPairSignCohomologyMap_twistedThomClass`), and by the
-universal coefficient theorem for the fibre pair it generates `Hʳ(E_b, E_b ∖ {0}; R)`. At the level
-of chains, `Λ` on the fibre pair over `p` is the fibre inclusion of `E` over `p.proj` with the
-coefficients trivialized by evaluation at `p.orientation`
-(`singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap`). So `(E', E'₀)` has a cocycle
-representing a Thom class which `δ^*` negates exactly
-(`exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg`).
+The lift of $`U` is a Thom class of $`E'`, over an arbitrary base and for every commutative ring
+$`R`
+({forward (full := TauCeti.VectorBundleOrientationCover.isThomClass_thomPairSignCohomologyMap_twistedThomClass)}`isThomClass_thomPairSignCohomologyMap_twistedThomClass`),
+so that a cocycle representing $`U` lifts to a cocycle of $`(E', E'_0)` representing a Thom class of
+$`E'` which $`\delta^*` negates exactly
+({forward (full := TauCeti.VectorBundleOrientationCover.exists_isThomClass_homologyπ_and_cyclesMap_deckThomPairMap_eq_neg)}`exists_isThomClass_homologyπ_and_cyclesMap_deckThomPairMap_eq_neg`).
+On the fibre pair over a point $`p` of the cover, $`\Lambda` is in homology the inclusion of the
+fibre pair of $`E` over {name}`TauCeti.VectorBundleOrientationCover.proj` of $`p`, with the
+coefficients trivialized by the orientation {name}`TauCeti.VectorBundleOrientationCover.orientation`
+of $`p`
+({forward (full := TauCeti.VectorBundleOrientationCover.singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap)}`singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap`).
+This inclusion carries the generator of $`H_r(E_b, E_b \setminus \{0\}; R)` attached to
+{name}`TauCeti.VectorBundleOrientationCover.orientation` of $`p`
+({name}`TauCeti.orientedFiberGenerator`) to the fibre class over $`b = \operatorname{proj}(p)` on
+which $`U` takes the value $`1` ({name}`TauCeti.thomPairSignFiberClass_eq_thomPairSignFiberMap`), so
+the lift of $`U` takes the value $`1` on that generator
+({forward (full := TauCeti.VectorBundleOrientationCover.singularKronecker_singularCohomologyMap_thomPairSignCohomologyMap_twistedThomClass)}`singularKronecker_singularCohomologyMap_thomPairSignCohomologyMap_twistedThomClass`),
+and by the universal coefficient theorem for the fibre pair it generates
+$`H^r(E_b, E_b \setminus \{0\}; R)`. At the level of chains, $`\Lambda` on the fibre pair over $`p`
+is the fibre inclusion of $`E` over {name}`TauCeti.VectorBundleOrientationCover.proj` of $`p` with
+the coefficients trivialized by evaluation at
+{name}`TauCeti.VectorBundleOrientationCover.orientation` of $`p`
+({forward (full := TauCeti.VectorBundleOrientationCover.singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap)}`singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap`).
+So $`(E', E'_0)` has a cocycle representing a Thom class which $`\delta^*` negates exactly
+({forward (full := TauCeti.VectorBundleOrientationCover.exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg)}`exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg`).
 
-The orientations are indexed by a type `ι : Type`, and the base, the fibres and the ring lie in any
-common universe.
+The orientations are indexed by a type $`\iota : \mathrm{Type}`, and the base, the fibres and the
+ring lie in any common universe.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.VectorBundleOrientationCover`:
+In the namespace {name}`TauCeti.VectorBundleOrientationCover`:
 
-* `pullbackThomPairSignLocalSystemIso`: the trivialization of `π^*o(E)` pulled back to `E'`, by
-  evaluation at the tautological orientation.
-* `thomPairSignChainMap`: the chain map `C(E', E'₀; R) ⟶ C(E, E₀; π^*o(E))`.
-* `singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap`: the lifted deck involution
-  negates it.
-* `thomPairSignCochainMap` and `thomPairSignCohomologyMap`: the lift of twisted cochains and of
-  twisted cohomology to the Thom pair of `E'`, negated by the lifted deck involution.
-* `singularKronecker_thomPairSignCohomologyMap`: evaluating a lifted class is evaluating the class
-  after `Λ`.
-* `singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap`: `Λ` on the fibre pair over a
-  point `q` of the cover.
-* `singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap`: on the fibre pairs,
-  `Λ` is the inclusion of the fibre pair of `E` with the coefficients trivialized by an orientation.
-* `isThomClass_thomPairSignCohomologyMap_twistedThomClass`: the lift of the Thom class with
-  coefficients in the orientation system is a Thom class of `E'`.
-* `exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg`: a cocycle of `(E', E'₀)` representing
-  a Thom class and negated by `δ^*` on the nose.
-* `exists_isThomClass_homologyπ_and_cyclesMap_deckThomPairMap_eq_neg`: `E'` has a Thom class
-  represented by a cocycle which the lifted deck involution negates.
+* {forward (full := TauCeti.VectorBundleOrientationCover.pullbackThomPairSignLocalSystemIso)}`pullbackThomPairSignLocalSystemIso`:
+  the trivialization of $`\pi^*o(E)` pulled back to $`E'`, by evaluation at the tautological
+  orientation.
+* {forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignChainMap)}`thomPairSignChainMap`:
+  the chain map $`C(E', E'_0; R) \longrightarrow C(E, E_0; \pi^*o(E))`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap)}`singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap`:
+  the lifted deck involution negates it.
+* {forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap)}`thomPairSignCochainMap`
+  and
+  {forward (full := TauCeti.VectorBundleOrientationCover.thomPairSignCohomologyMap)}`thomPairSignCohomologyMap`:
+  the lift of twisted cochains and of twisted cohomology to the Thom pair of $`E'`, negated by the
+  lifted deck involution.
+* {forward (full := TauCeti.VectorBundleOrientationCover.singularKronecker_thomPairSignCohomologyMap)}`singularKronecker_thomPairSignCohomologyMap`:
+  evaluating a lifted class is evaluating the class after $`\Lambda`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap)}`singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap`:
+  $`\Lambda` on the fibre pair over a point $`q` of the cover.
+* {forward (full := TauCeti.VectorBundleOrientationCover.singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap)}`singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap`:
+  on the fibre pairs, $`\Lambda` is the inclusion of the fibre pair of $`E` with the coefficients
+  trivialized by an orientation.
+* {forward (full := TauCeti.VectorBundleOrientationCover.isThomClass_thomPairSignCohomologyMap_twistedThomClass)}`isThomClass_thomPairSignCohomologyMap_twistedThomClass`:
+  the lift of the Thom class with coefficients in the orientation system is a Thom class of $`E'`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg)}`exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg`:
+  a cocycle of $`(E', E'_0)` representing a Thom class and negated by $`\delta^*` on the nose.
+* {forward (full := TauCeti.VectorBundleOrientationCover.exists_isThomClass_homologyπ_and_cyclesMap_deckThomPairMap_eq_neg)}`exists_isThomClass_homologyπ_and_cyclesMap_deckThomPairMap_eq_neg`:
+  $`E'` has a Thom class represented by a cocycle which the lifted deck involution negates.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (Thom classes) and §12 (the orientation double cover and twisted
   coefficients).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.H (homology with
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.H (homology with
   local coefficients and the local system of a covering space) and Section 4.D (the Thom class).
 -/
 
@@ -127,12 +154,12 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
 variable [Fintype ι] (hι : Fintype.card ι = finrank ℝ F) (R : Type w) [Ring R]
 
 variable (F E) in
-/-- **The orientation system is trivial on the Thom pair of the orientation cover.** The pull-back
-of `π^*o(E)` (`TauCeti.thomPairSignLocalSystem`, written out as a pull-back) along
-`(E', E'₀) ⟶ (E, E₀)` is trivialized by evaluating, over a vector `v` of `E'`, at the
-orientation `v.proj` of the fibre of `E` containing `v`: it is
-`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIsoOfLift` for the lift `v ↦ v.proj`
-of the projection of `q` to the base. -/
+/-- *The orientation system is trivial on the Thom pair of the orientation cover.* The pull-back of
+$`\pi^*o(E)` ({name}`TauCeti.thomPairSignLocalSystem`, written out as a pull-back) along
+$`(E', E'_0) \longrightarrow (E, E_0)` is trivialized by evaluating, over a vector $`v` of $`E'`, at
+the orientation $`\operatorname{proj}(v)` of the fibre of {lean}`E` containing $`v`: it is
+{name}`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIsoOfLift` for the lift
+$`v \mapsto \operatorname{proj}(v)` of the projection of $`q` to the base. -/
 def pullbackThomPairSignLocalSystemIso :
     (LocalCoefficientSystem.pullback (TopPair.Hom.fst (coverThomPairMap F E ι)).hom).obj
         ((LocalCoefficientSystem.pullback (X := TopCat.of (TotalSpace F E)) (Y := TopCat.of B)
@@ -144,7 +171,8 @@ def pullbackThomPairSignLocalSystemIso :
     pullbackSignLocalSystemIsoOfLift R hι _ ⟨TotalSpace.proj, Pullback.continuous_proj F E _⟩
       proj_proj_eq_proj_coverThomPairMap_fst
 
-/-- Over a vector `v` of `E'`, the trivialization evaluates at the orientation `v.proj`. -/
+/-- Over a vector {lean}`v` of $`E'`, the trivialization evaluates at the orientation
+{lean}`v.proj`. -/
 theorem pullbackThomPairSignLocalSystemIso_hom_app_apply
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E))
     (f : (signLocalSystem F E R hι).obj
@@ -168,8 +196,8 @@ theorem pullbackThomPairSignLocalSystemIso_hom_app_apply
     proj_proj_eq_proj_coverThomPairMap_fst v f)
   exact congrArg (ModuleCat.Hom.hom _) (congrArg (fun φ ↦ ModuleCat.Hom.hom φ f) h)
 
-/-- Over a vector `v` of `E'`, the inverse of the trivialization sends `r` to the element of the
-fibre of `o(E)` whose value at the orientation `v.proj` is `r`. -/
+/-- Over a vector {lean}`v` of $`E'`, the inverse of the trivialization sends {lean}`r` to the
+element of the fibre of $`o(E)` whose value at the orientation {lean}`v.proj` is {lean}`r`. -/
 -- Not `@[simp]`: simp rewrites the coercion of the constant fibre on the left-hand side, so the
 -- statement is not in simp normal form.
 theorem signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply
@@ -184,9 +212,9 @@ theorem signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply
     (congrArg (fun φ ↦ ModuleCat.Hom.hom φ r)
       ((pullbackThomPairSignLocalSystemIso F E hι R).inv_hom_id_app (FundamentalGroupoid.mk v)))
 
-/-- Over the image of a vector `v` of `E'` under the lift of the deck involution, the inverse of the
-trivialization sends `r` to the element of the fibre of `o(E)` whose value at the orientation
-`v.proj` is `-r`: the image lies over the opposite orientation. -/
+/-- Over the image of a vector {lean}`v` of $`E'` under the lift of the deck involution, the inverse
+of the trivialization sends {lean}`r` to the element of the fibre of $`o(E)` whose value at the
+orientation {lean}`v.proj` is $`-r`: the image lies over the opposite orientation. -/
 theorem signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply_deckThomPairMap
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) (r : R) :
     (signLocalSystemObjEquiv hι (FundamentalGroupoid.mk (TopPair.Hom.fst (coverThomPairMap F E ι)
@@ -209,14 +237,14 @@ theorem signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply
       (signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply hι R w r)))
 
 variable (F E) in
-/-- The orientation local system `π^*o(E)` of `E` pulled back to its total space, written out as a
-pull-back (`TauCeti.thomPairSignLocalSystem_def`). -/
+/-- The orientation local system $`\pi^*o(E)` of {lean}`E` pulled back to its total space, written
+out as a pull-back ({name}`TauCeti.thomPairSignLocalSystem_def`). -/
 private abbrev signSystem : LocalCoefficientSystem R (TopCat.of (TotalSpace F E)) :=
   (LocalCoefficientSystem.pullback (X := TopCat.of (TotalSpace F E)) (Y := TopCat.of B)
     ⟨π F E, FiberBundle.continuous_proj F E⟩).obj (signLocalSystem F E R hι)
 
-/-- The chain map `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`, with the
-orientation system `π^*o(E)` written out as a pull-back. -/
+/-- The chain map {forward}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`, with the
+orientation system $`\pi^*o(E)` written out as a pull-back. -/
 private def thomPairSignChainMapAux :
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).singularChainComplex
         (ModuleCat.of R R) ⟶
@@ -227,10 +255,11 @@ private def thomPairSignChainMapAux :
     TopPair.twistedChainComplexMap (coverThomPairMap F E ι) (signSystem F E hι R)
 
 variable (F E) in
-/-- **The chain map from the Thom pair of the orientation cover to orientation-twisted chains.**
-It sends the relative singular chains `C(E', E'₀; R)` to the relative chains of `(E, E₀)` twisted by
-`π^*o(E)`: a simplex `σ` of `E'` with coefficient `r` goes to `q ∘ σ` with the coefficient of `o(E)`
-whose value at the orientation `σ(0).proj` is `r`. -/
+/-- *The chain map from the Thom pair of the orientation cover to orientation-twisted chains.* It
+sends the relative singular chains $`C(E', E'_0; R)` to the relative chains of $`(E, E_0)` twisted
+by $`\pi^*o(E)`: a simplex $`\sigma` of $`E'` with coefficient $`r` goes to $`q \circ \sigma` with
+the coefficient of $`o(E)` whose value at the orientation $`\operatorname{proj}(\sigma(0))` is $`r`.
+-/
 def thomPairSignChainMap :
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).singularChainComplex
         (ModuleCat.of R R) ⟶
@@ -238,11 +267,11 @@ def thomPairSignChainMap :
   thomPairSignChainMapAux hι R ≫ (thomPair F E).twistedChainComplexCoefficientMap
     (eqToHom (thomPairSignLocalSystem_def (F := F) (E := E) (R := R) hι).symm)
 
-/-- The chain map `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` is the comparison of
-`C(E', E'₀; R)` with chains twisted by the constant system, followed by the inverse of the
-trivialization `pullbackThomPairSignLocalSystemIso`, the push-forward along `q`, and the
-identification of the pulled-back orientation system with `π^*o(E)`
-(`TauCeti.thomPairSignLocalSystem_def`). -/
+/-- The chain map {name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` is the
+comparison of $`C(E', E'_0; R)` with chains twisted by the constant system, followed by the inverse
+of the trivialization {name}`pullbackThomPairSignLocalSystemIso`, the push-forward along $`q`, and
+the identification of the pulled-back orientation system with $`\pi^*o(E)`
+({name}`TauCeti.thomPairSignLocalSystem_def`). -/
 theorem thomPairSignChainMap_def :
     thomPairSignChainMap F E hι R =
       ((thomPair F _).twistedChainComplexConstantIso (ModuleCat.of R R)).inv ≫
@@ -255,9 +284,9 @@ theorem thomPairSignChainMap_def :
           (eqToHom (thomPairSignLocalSystem_def (F := F) (E := E) (R := R) hι).symm) := by
   rw [thomPairSignChainMap, thomPairSignChainMapAux, Category.assoc, Category.assoc]
 
-/-- The chain map `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` as the comparison of
-`C(E', E'₀; R)` with chains twisted by the constant system, a single change of coefficients, and
-the push-forward along `q` into chains twisted by `π^*o(E)`. -/
+/-- The chain map {name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` as the
+comparison of $`C(E', E'_0; R)` with chains twisted by the constant system, a single change of
+coefficients, and the push-forward along $`q` into chains twisted by $`\pi^*o(E)`. -/
 theorem thomPairSignChainMap_eq_comp :
     thomPairSignChainMap F E hι R =
       ((thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)
@@ -272,8 +301,8 @@ theorem thomPairSignChainMap_eq_comp :
   exact congrArg (_ ≫ ·) (congrArg (_ ≫ ·)
     (TopPair.twistedChainComplexMap_naturality (coverThomPairMap F E ι) _ _))
 
-/-- The trivializations of the pulled-back orientation system at `v` and at `δ v` differ by sign,
-read on the coefficient systems through the identification of `δ ≫ q` with `q`. -/
+/-- The trivializations of the pulled-back orientation system at $`v` and at $`\delta v` differ by
+sign, read on the coefficient systems through the identification of $`\delta \gg q` with $`q`. -/
 private theorem pullbackThomPairSignLocalSystemIso_inv_deckThomPairMap :
     (LocalCoefficientSystem.pullbackConstantIso
         (TopPair.Hom.fst (deckThomPairMap F E ι)).hom (ModuleCat.of R R)).inv ≫
@@ -352,17 +381,17 @@ private theorem singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMa
     pullbackThomPairSignLocalSystemIso_inv_deckThomPairMap,
     TopPair.twistedChainComplexCoefficientMap_neg, Preadditive.neg_comp, Preadditive.comp_neg]
 
-/-- **The lifted deck involution negates the chain map to orientation-twisted chains**, at the
-level of chains: `δ_* ≫ Λ = -Λ`. -/
+/-- *The lifted deck involution negates the chain map to orientation-twisted chains*, at the
+level of chains: $`\delta_* \gg \Lambda = -\Lambda`. -/
 theorem singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMap :
     TopPair.singularChainComplexMap (deckThomPairMap F E ι) (ModuleCat.of R R) ≫
         thomPairSignChainMap F E hι R = -thomPairSignChainMap F E hι R := by
   rw [thomPairSignChainMap, ← Category.assoc,
     singularChainComplexMap_deckThomPairMap_comp_thomPairSignChainMapAux, Preadditive.neg_comp]
 
-/-- On the fibre pair over a point `q` of the orientation cover, the coefficients of the chain map
-`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` are trivialized by evaluation at the
-orientation `q.orientation`. -/
+/-- On the fibre pair over a point {lean}`q` of the orientation cover, the coefficients of the chain
+map {name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` are trivialized by evaluation
+at the orientation {lean}`q.orientation`. -/
 private theorem thomPairSignChainMap_fiber_coefficients (q : VectorBundleOrientationCover F E ι) :
     (LocalCoefficientSystem.pullbackConstantIso
         (TopPair.Hom.fst (fiberThomPairMap F
@@ -431,10 +460,10 @@ private theorem thomPairSignChainMap_fiber_coefficients (q : VectorBundleOrienta
   exact (liftFiberEquiv_apply hι _ _ _).trans
     (signLocalSystemObjEquiv_pullbackThomPairSignLocalSystemIso_inv_app_apply hι R _ r)
 
-/-- On the fibre pair over a point `q` of the orientation cover, the chain map
-`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` is the fibre inclusion over `q.proj` in
-chains twisted by `π^*o(E)`, with the coefficients on the fibre trivialized by the orientation
-`q.orientation` (`TauCeti.fiberThomPairSignLocalSystemIso`). -/
+/-- On the fibre pair over a point {lean}`q` of the orientation cover, the chain map
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap` is the fibre inclusion over
+{lean}`q.proj` in chains twisted by $`\pi^*o(E)`, with the coefficients on the fibre trivialized by
+the orientation {lean}`q.orientation` ({name}`TauCeti.fiberThomPairSignLocalSystemIso`). -/
 theorem singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap
     (q : VectorBundleOrientationCover F E ι) :
     TopPair.singularChainComplexMap
@@ -476,10 +505,10 @@ theorem singularChainComplexMap_fiberThomPairMap_comp_thomPairSignChainMap
   congr 3
   exact thomPairSignChainMap_fiber_coefficients hι R q
 
-/-- On the fibre pair over a point `q` of the orientation cover, the chain map to
-orientation-twisted chains induces in homology the inclusion of the fibre pair of `E` over the base
-point of `q`, with the coefficients trivialized by the orientation `q.orientation`
-(`TauCeti.thomPairSignFiberMap`). -/
+/-- On the fibre pair over a point {lean}`q` of the orientation cover, the chain map to
+orientation-twisted chains induces in homology the inclusion of the fibre pair of {lean}`E` over the
+base point of {lean}`q`, with the coefficients trivialized by the orientation {lean}`q.orientation`
+({name}`TauCeti.thomPairSignFiberMap`). -/
 theorem singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainMap
     (q : VectorBundleOrientationCover F E ι) (n : ℕ) :
     TopPair.singularHomologyMap
@@ -498,10 +527,10 @@ theorem singularHomologyMap_fiberThomPairMap_comp_homologyMap_thomPairSignChainM
 variable (k : Type*) [Ring k] [Linear k (ModuleCat.{w} R)] (M : ModuleCat.{w} R)
 
 variable (F E) in
-/-- **The lift of orientation-twisted cochains to the Thom pair of the orientation cover**:
-`Hom(-, M)` applied to `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`, from the
-relative cochains of `(E, E₀)` twisted by `π^*o(E)` to the relative singular cochains of
-`(E', E'₀)`. -/
+/-- *The lift of orientation-twisted cochains to the Thom pair of the orientation cover*:
+$`\operatorname{Hom}(-, M)` applied to
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`, from the relative cochains of
+$`(E, E_0)` twisted by $`\pi^*o(E)` to the relative singular cochains of $`(E', E'_0)`. -/
 def thomPairSignCochainMap :
     (thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) k M ⟶
       TopPair.singularCochainComplex
@@ -509,14 +538,16 @@ def thomPairSignCochainMap :
         (ModuleCat.of R R) k M :=
   (ChainComplex.linearYonedaFunctor k M).map (thomPairSignChainMap F E hι R).op
 
-/-- The cochain map `TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap` is `Hom(-, M)`
-applied to the chain map `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`. -/
+/-- The cochain map {name}`TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap` is
+$`\operatorname{Hom}(-, M)` applied to the chain map
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`. -/
 theorem thomPairSignCochainMap_def :
     thomPairSignCochainMap F E hι R k M =
       (ChainComplex.linearYonedaFunctor k M).map (thomPairSignChainMap F E hι R).op := (rfl)
 
-/-- In degree `n`, the lift of an orientation-twisted cochain `φ` is `φ` precomposed with the
-degree-`n` component of `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`. -/
+/-- In degree {lean}`n`, the lift of an orientation-twisted cochain {lean}`φ` is {lean}`φ`
+precomposed with the degree-{lean}`n` component of
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`. -/
 -- Not `@[simp]`: simp rewrites the coercion of the projection `E' → B` in the type of the
 -- left-hand side, so the statement is not in simp normal form.
 theorem thomPairSignCochainMap_f_apply (n : ℕ)
@@ -524,8 +555,8 @@ theorem thomPairSignCochainMap_f_apply (n : ℕ)
     (thomPairSignCochainMap F E hι R k M).f n φ = (thomPairSignChainMap F E hι R).f n ≫ φ :=
   (rfl)
 
-/-- The lift of a cocycle `φ` of `(E, E₀)` with coefficients in the orientation system is `φ`
-precomposed with the chain map to orientation-twisted chains. -/
+/-- The lift of a cocycle {lean}`φ` of $`(E, E_0)` with coefficients in the orientation system is
+{lean}`φ` precomposed with the chain map to orientation-twisted chains. -/
 theorem iCycles_cyclesMap_thomPairSignCochainMap {n : ℕ}
     (φ : ((thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) k M).cycles n) :
     (TopPair.singularCochainComplex
@@ -537,8 +568,8 @@ theorem iCycles_cyclesMap_thomPairSignCochainMap {n : ℕ}
   (ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i _ _) φ).trans
     (thomPairSignCochainMap_f_apply hι R k M _ _)
 
-/-- **Lifted cochains are anti-invariant under the deck involution**: `δ^*` negates every cochain of
-`(E', E'₀)` lifted from an orientation-twisted cochain of `(E, E₀)`. -/
+/-- *Lifted cochains are anti-invariant under the deck involution*: $`\delta^*` negates every
+cochain of $`(E', E'_0)` lifted from an orientation-twisted cochain of $`(E, E_0)`. -/
 theorem thomPairSignCochainMap_comp_singularCochainComplexMap_deckThomPairMap :
     thomPairSignCochainMap F E hι R k M ≫
         TopPair.singularCochainComplexMap (deckThomPairMap F E ι) =
@@ -554,23 +585,23 @@ theorem thomPairSignCochainMap_comp_singularCochainComplexMap_deckThomPairMap :
   rfl
 
 variable (F E) in
-/-- The lift of the cohomology of `(E, E₀)` with coefficients in `π^*o(E)` to the singular
-cohomology of the Thom pair `(E', E'₀)` of the orientation cover. -/
+/-- The lift of the cohomology of $`(E, E_0)` with coefficients in $`\pi^*o(E)` to the singular
+cohomology of the Thom pair $`(E', E'_0)` of the orientation cover. -/
 def thomPairSignCohomologyMap (n : ℕ) :
     (thomPair F E).twistedCohomology (thomPairSignLocalSystem F E R hι) k M n ⟶
       (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).singularCohomology
         (ModuleCat.of R R) k M n :=
   HomologicalComplex.homologyMap (thomPairSignCochainMap F E hι R k M) n
 
-/-- The map `TauCeti.VectorBundleOrientationCover.thomPairSignCohomologyMap` is the map on
+/-- The map {name}`TauCeti.VectorBundleOrientationCover.thomPairSignCohomologyMap` is the map on
 cohomology induced by the cochain map
-`TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap`. -/
+{name}`TauCeti.VectorBundleOrientationCover.thomPairSignCochainMap`. -/
 theorem thomPairSignCohomologyMap_def (n : ℕ) :
     thomPairSignCohomologyMap F E hι R k M n =
       HomologicalComplex.homologyMap (thomPairSignCochainMap F E hι R k M) n := (rfl)
 
-/-- The lift of a class of `(E, E₀)` with coefficients in `π^*o(E)` is negated by the lifted deck
-involution. -/
+/-- The lift of a class of $`(E, E_0)` with coefficients in $`\pi^*o(E)` is negated by the lifted
+deck involution. -/
 theorem thomPairSignCohomologyMap_comp_singularCohomologyMap_deckThomPairMap (n : ℕ) :
     thomPairSignCohomologyMap F E hι R k M n ≫
         TopPair.singularCohomologyMap (deckThomPairMap F E ι) n =
@@ -581,9 +612,9 @@ theorem thomPairSignCohomologyMap_comp_singularCohomologyMap_deckThomPairMap (n 
     HomologicalComplex.homologyMap_neg]
 
 
-/-- **The lift is adjoint to the chain map on homology**: evaluating the lift to `(E', E'₀)` of a
-class with coefficients in `π^*o(E)` on a class of `Hₙ(E', E'₀; R)` is evaluating the class on the
-image of that class under `TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`. -/
+/-- *The lift is adjoint to the chain map on homology*: evaluating the lift to $`(E', E'_0)` of a
+class with coefficients in $`\pi^*o(E)` on a class of $`H_n(E', E'_0; R)` is evaluating the class on
+the image of that class under {name}`TauCeti.VectorBundleOrientationCover.thomPairSignChainMap`. -/
 theorem singularKronecker_thomPairSignCohomologyMap (n : ℕ)
     (α : (thomPair F E).twistedCohomology (thomPairSignLocalSystem F E R hι) k M n) :
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).singularKronecker
@@ -607,10 +638,11 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   [VectorBundle ℝ F E] {ι : Type} [Fintype ι] (hι : Fintype.card ι = finrank ℝ F) {R : Type w}
   [CommRing R] (ω : Orientation ℝ F ι)
 
-/-- **The lifted Thom class on a fibre.** The lift to the Thom pair `(E', E'₀)` of the orientation
-cover of the Thom class `U` with coefficients in the orientation system, restricted to the fibre
-pair over a point `q` of the cover, takes the value `1` on the generator of `Hᵣ(E_b, E_b ∖ {0}; R)`
-attached to the orientation `q.orientation` of the fibre `E_b`, `b = q.proj`. -/
+/-- *The lifted Thom class on a fibre.* The lift to the Thom pair $`(E', E'_0)` of the orientation
+cover of the Thom class $`U` with coefficients in the orientation system, restricted to the fibre
+pair over a point {lean}`q` of the cover, takes the value $`1` on the generator of
+$`H_r(E_b, E_b \setminus \{0\}; R)` attached to the orientation {lean}`q.orientation` of the fibre
+$`E_b`, $`b = \operatorname{proj}(q)`. -/
 theorem singularKronecker_singularCohomologyMap_thomPairSignCohomologyMap_twistedThomClass
     (q : VectorBundleOrientationCover F E ι) :
     (TopPair.singularKronecker _ R (finrank ℝ F)
@@ -629,12 +661,13 @@ theorem singularKronecker_singularCohomologyMap_thomPairSignCohomologyMap_twiste
     (thomPairSignFiberClass_eq_thomPairSignFiberMap (R := R) hι ω q.proj q.orientation).symm).trans
     (twistedKronecker_twistedThomClass_thomPairSignFiberClass (R := R) hι ω q.proj))
 
-/-- **The lift of the Thom class with coefficients in the orientation system is a Thom class.**
-The lift to the Thom pair `(E', E'₀)` of the pull-back `E'` of `E` to its orientation double cover
-of the Thom class `U ∈ Hʳ(E, E₀; π^*o(E), R)` (`TauCeti.twistedThomClass`) restricts on the fibre
-over every point `q` of the cover to a generator of `Hʳ(E_b, E_b ∖ {0}; R)`, `b = q.proj`: it takes
-the value `1` on the generator of `Hᵣ(E_b, E_b ∖ {0}; R)` attached to the orientation
-`q.orientation`. -/
+/-- *The lift of the Thom class with coefficients in the orientation system is a Thom class.* The
+lift to the Thom pair $`(E', E'_0)` of the pull-back $`E'` of {lean}`E` to its orientation double
+cover of the Thom class $`U \in H^r(E, E_0; \pi^*o(E), R)` ({name}`TauCeti.twistedThomClass`)
+restricts on the fibre over every point $`q` of the cover to a generator of
+$`H^r(E_b, E_b \setminus \{0\}; R)`, $`b = \operatorname{proj}(q)`: it takes the value $`1` on the
+generator of $`H_r(E_b, E_b \setminus \{0\}; R)` attached to the orientation
+{name}`TauCeti.VectorBundleOrientationCover.orientation` of $`q`. -/
 theorem isThomClass_thomPairSignCohomologyMap_twistedThomClass :
     IsThomClass F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)
       (thomPairSignCohomologyMap F E hι R R (ModuleCat.of R R) (finrank ℝ F)
@@ -667,12 +700,12 @@ theorem isThomClass_thomPairSignCohomologyMap_twistedThomClass :
 
 
 include hι in
-/-- **A Thom cocycle of the orientation cover negated by the deck involution.** For a real vector
-bundle `E → B` and any commutative ring `R`, the Thom pair `(E', E'₀)` of the pull-back of `E` to
-its orientation double cover has a relative cocycle `φ` whose class is a Thom class of `E'` and
-which the lifted deck involution `δ` negates exactly, at the level of cochains: `δ^* φ = -φ`. It is
-the lift of a cocycle representing the Thom class with coefficients in the orientation system
-(`TauCeti.twistedThomClass`). -/
+/-- *A Thom cocycle of the orientation cover negated by the deck involution.* For a real vector
+bundle $`E \to B` and any commutative ring {lean}`R`, the Thom pair $`(E', E'_0)` of the pull-back
+of {lean}`E` to its orientation double cover has a relative cocycle $`\varphi` whose class is a Thom
+class of $`E'` and which the lifted deck involution $`\delta` negates exactly, at the level of
+cochains: $`\delta^* \varphi = -\varphi`. It is the lift of a cocycle representing the Thom class
+with coefficients in the orientation system ({name}`TauCeti.twistedThomClass`). -/
 theorem exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg :
     ∃ φ : (TopPair.singularCochainComplex
         (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E))
@@ -720,8 +753,8 @@ theorem exists_isThomClass_homologyπ_and_deckThomPairMap_eq_neg :
 
 variable (R) in
 include hι in
-/-- **An anti-invariant Thom cocycle of the orientation cover.** Over an arbitrary base, the
-pull-back `E'` of a real vector bundle to its orientation double cover has a Thom class, with
+/-- *An anti-invariant Thom cocycle of the orientation cover.* Over an arbitrary base, the
+pull-back $`E'` of a real vector bundle to its orientation double cover has a Thom class, with
 coefficients in any commutative ring, represented by a cocycle which the lift of the deck
 involution negates at the level of cochains: the lift of a cocycle representing the Thom class with
 coefficients in the orientation system. -/

@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.SphereBundle.LocallyTrivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of a unit sphere bundle
 
-For a topological fibre bundle `E → B` whose fibres carry norms, the unit sphere `S(E_b)` of the
-fibre over `b : B` embeds into the unit sphere bundle `S(E)` (`TauCeti.sphereBundleFiberIncl`,
-`TauCeti.isEmbedding_sphereBundleFiberIncl`, both in
-`TauCeti.Topology.VectorBundle.SphereBundle.Basic`), with range the fibre
-`sphereBundleProj F E ⁻¹' {b}` over `b` (`TauCeti.range_sphereBundleFiberIncl`). When `B` is `T₁`
-this is a closed embedding (`TauCeti.isClosedEmbedding_sphereBundleFiberIncl`), and in general
-`S(E_b)` is homeomorphic to that fibre (`TauCeti.sphereBundleFiberHomeomorph`).
+For a topological fibre bundle $`E \to B` whose fibres carry norms, the unit sphere $`S(E_b)` of the
+fibre over $`b : B` embeds into the unit sphere bundle $`S(E)`
+({name}`TauCeti.sphereBundleFiberIncl`, {name}`TauCeti.isEmbedding_sphereBundleFiberIncl`, both in
+{module}`TauCeti.Topology.VectorBundle.SphereBundle.Basic`), with range the fibre the preimage of
+$`\{b\}` under {name}`TauCeti.sphereBundleProj` applied to $`F` and $`E` over $`b`
+({name}`TauCeti.range_sphereBundleFiberIncl`). When $`B` is $`T_1` this is a closed embedding
+({forward}`TauCeti.isClosedEmbedding_sphereBundleFiberIncl`), and in general $`S(E_b)` is
+homeomorphic to that fibre ({forward}`TauCeti.sphereBundleFiberHomeomorph`).
 
 For a real vector bundle whose fibre norm is continuous on the total space, the projection
-`S(E) → B` is a Serre fibration (`TauCeti.TopCat.mem_serreFibrations_sphereBundleProj`), so over an
-`m`-connected base (`π_k(B, b)` trivial for `k ≤ m`) the fibre inclusion `S(E_b) → S(E)` is an
-`m`-connected map (`TauCeti.isNConnected_sphereBundleFiberIncl`). This is the connectivity input
-comparing a fibre sphere with the total space of a sphere bundle over a highly connected base in
-Barraud–Damian–Humilière–Oancea, Proposition 6.23.
+$`S(E) \to B` is a Serre fibration ({name}`TauCeti.TopCat.mem_serreFibrations_sphereBundleProj`), so
+over an $`m`-connected base ($`\pi_k(B, b)` trivial for $`k \le m`) the fibre inclusion
+$`S(E_b) \to S(E)` is an $`m`-connected map ({forward}`TauCeti.isNConnected_sphereBundleFiberIncl`).
+This is the connectivity input comparing a fibre sphere with the total space of a sphere bundle over
+a highly connected base in Barraud–Damian–Humilière–Oancea, Proposition 6.23.
 
 ## Main declarations
 
-* `TauCeti.isClosedEmbedding_sphereBundleFiberIncl`: over a `T₁` base the fibre inclusion
-  `S(E_b) → S(E)` is a closed embedding.
-* `TauCeti.sphereBundleFiberHomeomorph`: `S(E_b) ≃ₜ sphereBundleProj F E ⁻¹' {b}`.
-* `TauCeti.isNConnected_sphereBundleFiberIncl`: `S(E_b) → S(E)` is `m`-connected over an
-  `m`-connected base.
+* {forward}`TauCeti.isClosedEmbedding_sphereBundleFiberIncl`: over a $`T_1` base the fibre inclusion
+  $`S(E_b) \to S(E)` is a closed embedding.
+* {forward}`TauCeti.sphereBundleFiberHomeomorph`: a homeomorphism
+  $`S(E_b) \simeq_t \operatorname{sphereBundleProj}(F, E)^{-1}(\{b\})`.
+* {forward}`TauCeti.isNConnected_sphereBundleFiberIncl`: $`S(E_b) \to S(E)` is $`m`-connected over
+  an $`m`-connected base.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §§12.1–12.2 and
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §§12.1–12.2 and
   §17.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 6.23.
@@ -71,12 +76,12 @@ theorem sphereBundleProj_comp_sphereBundleFiberIncl (b : B) :
 
 variable (F E)
 
-/-- The inclusion `S(E_b) → S(E)` is injective. -/
+/-- The inclusion $`S(E_b) \to S(E)` is injective. -/
 theorem sphereBundleFiberIncl_injective (b : B) :
     Function.Injective (sphereBundleFiberIncl F E b) :=
   (isEmbedding_sphereBundleFiberIncl F E b).injective
 
-/-- When the base is `T₁`, the inclusion `S(E_b) → S(E)` is a closed embedding. -/
+/-- When the base is $`T_1`, the inclusion $`S(E_b) \to S(E)` is a closed embedding. -/
 theorem isClosedEmbedding_sphereBundleFiberIncl [T1Space B] (b : B) :
     IsClosedEmbedding (sphereBundleFiberIncl F E b) where
   toIsEmbedding := isEmbedding_sphereBundleFiberIncl F E b
@@ -84,8 +89,8 @@ theorem isClosedEmbedding_sphereBundleFiberIncl [T1Space B] (b : B) :
     rw [range_sphereBundleFiberIncl]
     exact isClosed_singleton.preimage (sphereBundleProj F E).continuous
 
-/-- **Homeomorphism onto a fibre of the sphere bundle.** The unit sphere `S(E_b)` is homeomorphic
-to the fibre of `S(E) → B` over `b`. -/
+/-- *Homeomorphism onto a fibre of the sphere bundle.* The unit sphere $`S(E_b)` is homeomorphic
+to the fibre of $`S(E) \to B` over {lean}`b`. -/
 def sphereBundleFiberHomeomorph (b : B) :
     sphere (0 : E b) 1 ≃ₜ sphereBundleProj F E ⁻¹' {b} :=
   (isEmbedding_sphereBundleFiberIncl F E b).toHomeomorph.trans
@@ -116,8 +121,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   {E : B → Type w} [TopologicalSpace (TotalSpace F E)] [∀ b, NormedAddCommGroup (E b)]
   [∀ b, NormedSpace ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- Over its base set, the induced sphere-bundle chart reads a point of the fibre sphere `S(E_b)`
-by normalizing its coordinates in `e`. -/
+/-- Over its base set, the induced sphere-bundle chart reads a point of the fibre sphere $`S(E_b)`
+by normalizing its coordinates in {lean}`e`. -/
 theorem coe_sphereBundle_sphereBundleFiberIncl (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖) {b : B} (hb : b ∈ e.baseSet)
     (p : sphere (0 : E b) 1) :
@@ -136,10 +141,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   {E : B → Type w} [TopologicalSpace (TotalSpace F E)] [∀ b, NormedAddCommGroup (E b)]
   [∀ b, NormedSpace ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **Connectivity of the sphere-fibre inclusion over a highly connected base.** If the fibre norm
-is continuous on the total space and `π_k(B, b)` is trivial for every `k ≤ m`, then the fibre
-inclusion `S(E_b) → S(E)` is an `m`-connected map: it induces bijections on `π_k` for `k < m` and a
-surjection on `π_m`. -/
+/-- *Connectivity of the sphere-fibre inclusion over a highly connected base.* If the fibre norm is
+continuous on the total space and $`\pi_k(B, b)` is trivial for every $`k \le m`, then the fibre
+inclusion $`S(E_b) \to S(E)` is an {lean}`m`-connected map: it induces bijections on $`\pi_k` for
+$`k < m` and a surjection on $`\pi_m`. -/
 theorem isNConnected_sphereBundleFiberIncl (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖)
     {b : B} {m : ℕ} (hB : ∀ k ≤ m, Subsingleton (π_ k B b)) :
     (sphereBundleFiberIncl F E b).IsNConnected m := by

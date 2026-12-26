@@ -7,65 +7,69 @@ module
 
 public import TauCeti.Topology.VectorBundle.Orientation.Basic
 public import TauCeti.Topology.VectorBundle.Thom.RankZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thom and Euler classes in rank zero
 
-Let `E → B` be a real vector bundle whose model fibre `F` is zero, so that every fibre is zero.
-Its Thom pair `(E, E₀)` has empty second member
-(`TauCeti.zeroSectionCompl_eq_empty_of_subsingleton`), and the projection is a homeomorphism
-`E ≅ B` (`TauCeti.isIso_thomPairProj_of_subsingleton`). So the Euler class map
-`Hⁿ(E, E₀) ⟶ Hⁿ(B)`, restriction to `Hⁿ(E)` followed by pull-back along the zero section, is an
-isomorphism in every degree and for all coefficients
-(`TauCeti.isIso_eulerClass_of_subsingleton`): in rank zero a relative class is the same thing as
-its Euler class. With coefficients in a commutative ring `K`, a degree-zero class restricts to a
-generator of `H⁰(E_b, E_b ∖ {0}; K) ≅ K` on the fibre over `b` exactly when its Euler class takes
-a unit value at `b` (`TauCeti.span_singularCohomologyMap_fiberThomPairMap_eq_top_iff`). Hence the
-Thom classes of a rank-zero bundle are the classes whose Euler classes are units of `H⁰(B; K)`,
-the functions on path components with values in `Kˣ` (`TauCeti.isThomClass_iff_forall_isUnit`).
-These facts need no orientation and live in `TauCeti.Topology.VectorBundle.Thom.RankZero`.
+Let $`E \to B` be a real vector bundle whose model fibre $`F` is zero, so that every fibre is zero.
+Its Thom pair $`(E, E_0)` has empty second member
+({name}`TauCeti.zeroSectionCompl_eq_empty_of_subsingleton`), and the projection is a homeomorphism
+$`E \cong B` ({name}`TauCeti.isIso_thomPairProj_of_subsingleton`). So the Euler class map
+$`H^n(E, E_0) \longrightarrow H^n(B)`, restriction to $`H^n(E)` followed by pull-back along the zero
+section, is an isomorphism in every degree and for all coefficients
+({name}`TauCeti.isIso_eulerClass_of_subsingleton`): in rank zero a relative class is the same thing
+as its Euler class. With coefficients in a commutative ring $`K`, a degree-zero class restricts to a
+generator of $`H^0(E_b, E_b \setminus \{0\}; K) \cong K` on the fibre over $`b` exactly when its
+Euler class takes a unit value at $`b`
+({name}`TauCeti.span_singularCohomologyMap_fiberThomPairMap_eq_top_iff`). Hence the Thom classes of
+a rank-zero bundle are the classes whose Euler classes are units of $`H^0(B; K)`, the functions on
+path components with values in $`K^x` ({name}`TauCeti.isThomClass_iff_forall_isUnit`). These facts
+need no orientation and live in {module}`TauCeti.Topology.VectorBundle.Thom.RankZero`.
 
-An orientation of a rank-zero bundle is indexed by an empty type `ι`. A zero-dimensional vector
-space has two orientations, the positive orientation `positiveOrientation` (that of its empty
+An orientation of a rank-zero bundle is indexed by an empty type $`\iota`. A zero-dimensional vector
+space has two orientations, the positive orientation {name}`positiveOrientation` (that of its empty
 basis) and its opposite, so an orientation of the bundle is a choice of sign over each point, and
-the sign is locally constant: the points where an orientation `o` is positive form a clopen set
-(`TauCeti.VectorBundleOrientation.isClopen_setOf_eq_positiveOrientation`). Every rank-zero bundle
-carries the positive orientation `TauCeti.VectorBundleOrientation.positive`. These orientation
-facts live in `TauCeti.Topology.VectorBundle.Orientation.Basic`.
+the sign is locally constant: the points where an orientation $`o` is positive form a clopen set
+({name}`TauCeti.VectorBundleOrientation.isClopen_setOf_eq_positiveOrientation`). Every rank-zero
+bundle carries the positive orientation {name}`TauCeti.VectorBundleOrientation.positive`. These
+orientation facts live in {module}`TauCeti.Topology.VectorBundle.Orientation.Basic`.
 
-This sign is the degree-zero Thom and Euler generator of the oriented bundle. The *Euler class*
-`e(E, o) ∈ H⁰(B; K)` (`TauCeti.VectorBundleOrientation.rankZeroEulerClass`) is the degree-zero
-class with value `1` at the points where `o` is positive and `-1` at the others, and the *Thom
-class* `U ∈ H⁰(E, E₀; K)` (`TauCeti.VectorBundleOrientation.rankZeroThomClass`) is the class with
-this Euler class. It is a Thom class
-(`TauCeti.VectorBundleOrientation.isThomClass_rankZeroThomClass`). The positive orientation has
-the unit class as Euler class, and its Thom class restricts to the unit class of `H⁰(E; K)`;
-reversing the orientation negates both classes, and both are natural under pull-back of bundles.
-The Euler class squares to the unit for the cup product.
+This sign is the degree-zero Thom and Euler generator of the oriented bundle. The _Euler class_
+$`e(E, o) \in H^0(B; K)` ({forward}`TauCeti.VectorBundleOrientation.rankZeroEulerClass`) is the
+degree-zero class with value $`1` at the points where $`o` is positive and $`-1` at the others, and
+the *Thom class* $`U \in H^0(E, E_0; K)`
+({forward}`TauCeti.VectorBundleOrientation.rankZeroThomClass`) is the class with this Euler class.
+It is a Thom class ({forward}`TauCeti.VectorBundleOrientation.isThomClass_rankZeroThomClass`). The
+positive orientation has the unit class as Euler class, and its Thom class restricts to the unit
+class of $`H^0(E; K)`; reversing the orientation negates both classes, and both are natural under
+pull-back of bundles. The Euler class squares to the unit for the cup product.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientation.rankZeroThomClass`: the Thom class `U ∈ H⁰(E, E₀; K)` of an
-  oriented rank-zero bundle.
-* `TauCeti.VectorBundleOrientation.rankZeroEulerClass`: its Euler class `e(E, o) ∈ H⁰(B; K)`, the
-  sign of the orientation.
+* {forward}`TauCeti.VectorBundleOrientation.rankZeroThomClass`: the Thom class
+  $`U \in H^0(E, E_0; K)` of an oriented rank-zero bundle.
+* {forward}`TauCeti.VectorBundleOrientation.rankZeroEulerClass`: its Euler class
+  $`e(E, o) \in H^0(B; K)`, the sign of the orientation.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq` and
-  `TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg`: the
-  values `±1` of the Euler class, which square to `1`
-  (`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_mul_self`).
-* `TauCeti.VectorBundleOrientation.eq_rankZeroThomClass_iff`: the Thom class is the class with
-  that Euler class.
-* `TauCeti.VectorBundleOrientation.isThomClass_rankZeroThomClass`: it is a Thom class.
-* `TauCeti.VectorBundleOrientation.rankZeroEulerClass_pullback` and
-  `TauCeti.VectorBundleOrientation.singularCohomologyMap_pullbackThomPairMap_rankZeroThomClass`:
+* {forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq` and
+  {forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg`:
+  the values $`\pm1` of the Euler class, which square to $`1`
+  ({forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_mul_self`).
+* {forward}`TauCeti.VectorBundleOrientation.eq_rankZeroThomClass_iff`: the Thom class is the class
+  with that Euler class.
+* {forward}`TauCeti.VectorBundleOrientation.isThomClass_rankZeroThomClass`: it is a Thom class.
+* {forward}`TauCeti.VectorBundleOrientation.rankZeroEulerClass_pullback` and
+  {forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_pullbackThomPairMap_rankZeroThomClass`:
   naturality under pull-back of bundles.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (the Thom class and the Euler class of an oriented bundle).
 -/
 
@@ -107,29 +111,30 @@ private theorem exists_singularCohomologyZeroEval_eq_sign :
 
 variable [Subsingleton F]
 
-/-- **The Thom class of an oriented rank-zero bundle**, `U ∈ H⁰(E, E₀; K)` for a bundle with zero
+/-- *The Thom class of an oriented rank-zero bundle*, $`U \in H^0(E, E_0; K)` for a bundle with zero
 model fibre oriented by an empty index type: the class whose Euler class
-(`TauCeti.VectorBundleOrientation.rankZeroEulerClass`) has the value `1` at the points where the
-orientation is positive and `-1` at the others. It is determined by its Euler class
-(`TauCeti.VectorBundleOrientation.eq_rankZeroThomClass_iff`), and it is a Thom class
-(`TauCeti.VectorBundleOrientation.isThomClass_rankZeroThomClass`). -/
+({forward}`TauCeti.VectorBundleOrientation.rankZeroEulerClass`) has the value $`1` at the points
+where the orientation is positive and $`-1` at the others. It is determined by its Euler class
+({forward}`TauCeti.VectorBundleOrientation.eq_rankZeroThomClass_iff`), and it is a Thom class
+({forward}`TauCeti.VectorBundleOrientation.isThomClass_rankZeroThomClass`). -/
 def rankZeroThomClass :
     (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0 :=
   inv (eulerClass (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) F E 0)
     (exists_singularCohomologyZeroEval_eq_sign o K).choose
 
-/-- **The Euler class of an oriented rank-zero bundle**, `e(E, o) ∈ H⁰(B; K)`: the Euler class of
-its Thom class, the sign of the orientation. It has the value `1` at the points where the
+/-- *The Euler class of an oriented rank-zero bundle*, $`e(E, o) \in H^0(B; K)`: the Euler class of
+its Thom class, the sign of the orientation. It has the value $`1` at the points where the
 orientation is positive
-(`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq`) and `-1`
-at the others
-(`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg`). -/
+({forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq`) and
+$`-1` at the others
+({forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg`).
+-/
 def rankZeroEulerClass :
     (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0 :=
   eulerClass (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) F E 0 (o.rankZeroThomClass K)
 
 /-- The Euler class of the Thom class of an oriented rank-zero bundle is its Euler class
-`TauCeti.VectorBundleOrientation.rankZeroEulerClass`. -/
+{name}`TauCeti.VectorBundleOrientation.rankZeroEulerClass`. -/
 @[simp]
 theorem eulerClass_rankZeroThomClass :
     eulerClass (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) F E 0 (o.rankZeroThomClass K) =
@@ -137,18 +142,19 @@ theorem eulerClass_rankZeroThomClass :
   (rfl)
 
 open scoped Classical in
-/-- **The value of the Euler class of an oriented rank-zero bundle** at `b` is the sign of the
-orientation at `b`: `1` if it is positive and `-1` otherwise. When the sign is known, the simp
-lemmas `TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq` and
-`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg` give the
-value directly. -/
+/-- *The value of the Euler class of an oriented rank-zero bundle* at {lean}`b` is the sign of the
+orientation at {lean}`b`: $`1` if it is positive and $`-1` otherwise. When the sign is known, the
+simp lemmas
+{forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq` and
+{forward}`TauCeti.VectorBundleOrientation.singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg`
+give the value directly. -/
 theorem singularCohomologyZeroEval_rankZeroEulerClass (b : B) :
     singularCohomologyZeroEval b (o.rankZeroEulerClass K) =
       if o b = positiveOrientation then 1 else -1 := by
   rw [← eulerClass_rankZeroThomClass, rankZeroThomClass, IsIso.inv_hom_id_apply]
   exact (exists_singularCohomologyZeroEval_eq_sign o K).choose_spec b
 
-/-- The Euler class of an oriented rank-zero bundle has the value `1` at a point where the
+/-- The Euler class of an oriented rank-zero bundle has the value $`1` at a point where the
 orientation is positive. -/
 @[simp]
 theorem singularCohomologyZeroEval_rankZeroEulerClass_of_eq {b : B}
@@ -156,7 +162,7 @@ theorem singularCohomologyZeroEval_rankZeroEulerClass_of_eq {b : B}
     singularCohomologyZeroEval b (o.rankZeroEulerClass K) = 1 := by
   simp [singularCohomologyZeroEval_rankZeroEulerClass, h]
 
-/-- The Euler class of an oriented rank-zero bundle has the value `-1` at a point where the
+/-- The Euler class of an oriented rank-zero bundle has the value $`-1` at a point where the
 orientation is negative. -/
 @[simp]
 theorem singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg {b : B}
@@ -164,15 +170,15 @@ theorem singularCohomologyZeroEval_rankZeroEulerClass_of_eq_neg {b : B}
     singularCohomologyZeroEval b (o.rankZeroEulerClass K) = -1 := by
   simp [singularCohomologyZeroEval_rankZeroEulerClass, h, (Module.Ray.ne_neg_self _).symm]
 
-/-- The values `±1` of the Euler class of an oriented rank-zero bundle square to `1`. -/
+/-- The values $`\pm1` of the Euler class of an oriented rank-zero bundle square to $`1`. -/
 @[simp]
 theorem singularCohomologyZeroEval_rankZeroEulerClass_mul_self (b : B) :
     singularCohomologyZeroEval b (o.rankZeroEulerClass K) *
       singularCohomologyZeroEval b (o.rankZeroEulerClass K) = 1 := by
   rcases o.eq_positiveOrientation_or_eq_neg b with h | h <;> simp [h]
 
-/-- **The Thom class is determined by its Euler class**: in rank zero the Euler class map is an
-isomorphism (`TauCeti.isIso_eulerClass_of_subsingleton`). -/
+/-- *The Thom class is determined by its Euler class*: in rank zero the Euler class map is an
+isomorphism ({name}`TauCeti.isIso_eulerClass_of_subsingleton`). -/
 theorem eq_rankZeroThomClass_iff
     (u : (thomPair F E).singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) 0) :
     u = o.rankZeroThomClass K ↔
@@ -181,8 +187,10 @@ theorem eq_rankZeroThomClass_iff
   ⟨fun h ↦ h ▸ rfl, fun h ↦ (asIso (eulerClass (𝟙_ (ModuleCat.{w} K)) K
     (𝟙_ (ModuleCat.{w} K)) F E 0)).toLinearEquiv.injective h⟩
 
-/-- **The Thom class of an oriented rank-zero bundle is a Thom class**: read in the degree
-`finrank ℝ F = 0`, it restricts to a generator of `H⁰(E_b, E_b ∖ {0}; K) ≅ K` on every fibre. -/
+/-- *The Thom class of an oriented rank-zero bundle is a Thom class*: read in the degree
+{lean}`finrank ℝ F = 0`, it restricts to a generator of $`H^0(E_b, E_b \setminus \{0\}; K) \cong K`
+on every fibre.
+-/
 theorem isThomClass_rankZeroThomClass :
     IsThomClass F E ((finrank_zero_of_subsingleton (R := ℝ) (M := F)).symm ▸
       o.rankZeroThomClass K :
@@ -231,8 +239,8 @@ theorem rankZeroThomClass_neg : (-o).rankZeroThomClass K = -o.rankZeroThomClass 
   symm
   rw [eq_rankZeroThomClass_iff, map_neg, eulerClass_rankZeroThomClass, rankZeroEulerClass_neg]
 
-/-- **The Euler class is a unit**: it squares to the unit class for the cup product, since its
-values are `±1`. -/
+/-- *The Euler class is a unit*: it squares to the unit class for the cup product, since its
+values are $`\pm1`. -/
 @[simp]
 theorem singularCup_rankZeroEulerClass_self :
     (TopCat.of B).singularCup K (λ_ _).inv (λ_ _).hom 0 0 0 rfl (o.rankZeroEulerClass K)
@@ -242,8 +250,8 @@ theorem singularCup_rankZeroEulerClass_self :
       singularCohomologyZeroEval_singularCohomologyZeroOne,
       singularCohomologyZeroEval_rankZeroEulerClass_mul_self]
 
-/-- **Naturality of the Euler class**: the Euler class of the pulled-back orientation of `f*E` is
-the pull-back along `f` of the Euler class of `E`. -/
+/-- *Naturality of the Euler class*: the Euler class of the pulled-back orientation of $`f\cdot E`
+is the pull-back along {lean}`f` of the Euler class of {lean}`E`. -/
 theorem rankZeroEulerClass_pullback {B' : Type w} [TopologicalSpace B'] (f : C(B', B)) :
     (o.pullback f).rankZeroEulerClass K =
       TopCat.singularCohomologyMap (TopCat.ofHom f) 0 (o.rankZeroEulerClass K) :=
@@ -256,9 +264,9 @@ theorem rankZeroEulerClass_pullback {B' : Type w} [TopologicalSpace B'] (f : C(B
     -- the `if`, where the rewritten term is not type-correct at `implicit` transparency.
     exact if_congr (by rw [pullback_apply]; exact Iff.rfl) rfl rfl
 
-/-- **Naturality of the Thom class**: pulling the Thom class of `E` back along the map of Thom
-pairs `(f*E, (f*E)₀) ⟶ (E, E₀)` covering `f` gives the Thom class of the pulled-back orientation of
-`f*E`. -/
+/-- *Naturality of the Thom class*: pulling the Thom class of {lean}`E` back along the map of Thom
+pairs $`(f\cdot E, (f\cdot E)_0) \longrightarrow (E, E_0)` covering {lean}`f` gives the Thom class
+of the pulled-back orientation of $`f\cdot E`. -/
 theorem singularCohomologyMap_pullbackThomPairMap_rankZeroThomClass {B' : Type w}
     [TopologicalSpace B'] (f : C(B', B)) :
     TopPair.singularCohomologyMap (pullbackThomPairMap F E f) 0 (o.rankZeroThomClass K) =

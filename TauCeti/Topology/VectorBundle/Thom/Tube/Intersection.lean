@@ -8,81 +8,87 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.LocalEvaluation
 public import TauCeti.Topology.VectorBundle.Thom.Tube.Basic
 public import TauCeti.Topology.VectorBundle.Orientation.ZeroMultiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a tubular extension through local evaluations along a map
 
-Let `Φ : E → X` be a tube around `f : B → X`: an open embedding of the total space of a bundle,
-restricting to `f` on the zero section, with closed image `f(B)`. A class `u ∈ Hⁿ(E, E₀; V)` of the
-Thom pair, such as a Thom class, extends to the class `i_!(u) ∈ Hⁿ(X; V)`
-(`TauCeti.tubeExtension`), which vanishes off `f(B)`; capping a homology class `z` with it gives
-`f_* i^!(z)` (`TauCeti.singularCap_tubeExtension`), so it is Poincaré dual to the image of the
-fundamental class of the core when `i^!` sends `[X]` to `[B]`. This file
-computes its evaluation on the image `g_*[N]` of the fundamental class of a compact oriented
-`n`-manifold `N` under a map `g : N → X` meeting the core `f(B)` in finitely many points, as a sum
-of local evaluations at these points.
+Let $`\Phi : E \to X` be a tube around $`f : B \to X`: an open embedding of the total space of a
+bundle, restricting to $`f` on the zero section, with closed image $`f(B)`. A class
+$`u \in H^n(E, E_0; V)` of the Thom pair, such as a Thom class, extends to the class
+$`i_!(u) \in H^n(X; V)` ({name}`TauCeti.tubeExtension`), which vanishes off $`f(B)`; capping a
+homology class $`z` with it gives $`f_* i^!(z)` ({name}`TauCeti.singularCap_tubeExtension`), so it
+is Poincaré dual to the image of the fundamental class of the core when $`i^!` sends $`[X]` to
+$`[B]`. This file computes its evaluation on the image $`g_*[N]` of the fundamental class of a
+compact oriented $`n`-manifold $`N` under a map $`g : N \to X` meeting the core $`f(B)` in finitely
+many points, as a sum of local evaluations at these points.
 
-* **The sum formula.** If `g⁻¹(f(B))` is finite, then
-  `⟨i_!(u), g_*[N]⟩ = ∑_{z ∈ g⁻¹(f(B))} o.localEval V c g z`, where `c ∈ Hⁿ(X, X ∖ f(B); V)` is the
-  class corresponding to `u` under the excision isomorphism of the tube
-  (`TauCeti.HomologicalOrientation.evalFundamentalClass_tubeExtension_eq_sum_localEval`, from
-  `TauCeti.HomologicalOrientation.evalFundamentalClass_singularCohomologyπ_eq_sum_localEval`).
-* **The local terms in the tube.** Near a point `z` of `g⁻¹(f(B))` with an open neighbourhood `U`
-  that `g` maps into the tube and into `f(B)` only at `z`, the map `g` lifts through `Φ` to a map
-  `h : U → E`. It takes no value on the zero section except at `z`
-  (`TauCeti.snd_ne_zero_of_tube_apply_eq`), and the local term at `z` is the Kronecker pairing of
-  the pull-back `h^* u` along `h : (U, U ∖ {z}) ⟶ (E, E₀)` with the local orientation of `N` at `z`
-  (`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`). For `u` the Thom class of an
-  oriented normal bundle this pairing is what one takes as the local intersection number of `g`
-  with `f` at `z`.
-* **Local intersection numbers are local indices.** For an oriented plane bundle with model fibre
-  `ℂ`, such as the normal bundle of a surface in a four-manifold, and `u` its Thom class, read the
-  lift `h` in a continuous frame `φ x : ℂ ≃ E_(h x)` carrying the complex orientation to the
-  orientation of every fibre, so that `h x = φ x (c x)`. Then the local term at `z` is the local
-  index of the frame coordinate `c : U → ℂ` at `z`
-  (`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex`): the
-  pull-back of the Thom class along `h` is the zero class of `c`
-  (`TauCeti.VectorBundleOrientation.`
-  `singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass`),
+* *The sum formula.* If $`g^{-1}(f(B))` is finite, then
+  $`\langle i_!(u), g_*[N] \rangle = \sum_{z \in g^{-1}(f(B))} \operatorname{localEval}_o(V, c, g, z)`,
+  where $`c \in H^n(X, X \setminus f(B); V)` is the class corresponding to $`u` under the excision
+  isomorphism of the tube
+  ({forward}`TauCeti.HomologicalOrientation.evalFundamentalClass_tubeExtension_eq_sum_localEval`,
+  from
+  {name}`TauCeti.HomologicalOrientation.evalFundamentalClass_singularCohomologyπ_eq_sum_localEval`).
+* *The local terms in the tube.* Near a point $`z` of $`g^{-1}(f(B))` with an open neighbourhood
+  $`U` that $`g` maps into the tube and into $`f(B)` only at $`z`, the map $`g` lifts through
+  $`\Phi` to a map $`h : U \to E`. It takes no value on the zero section except at $`z`
+  ({forward}`TauCeti.snd_ne_zero_of_tube_apply_eq`), and the local term at $`z` is the Kronecker
+  pairing of the pull-back $`h^* u` along $`h : (U, U \setminus \{z\}) \longrightarrow (E, E_0)`
+  with the local orientation of $`N` at $`z`
+  ({forward}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`). For $`u` the Thom
+  class of an oriented normal bundle this pairing is what one takes as the local intersection number
+  of $`g` with $`f` at $`z`.
+* *Local intersection numbers are local indices.* For an oriented plane bundle with model fibre
+  $`\mathbb{C}`, such as the normal bundle of a surface in a four-manifold, and $`u` its Thom class,
+  read the lift $`h` in a continuous frame $`\varphi x : \mathbb{C} \simeq E_{h x}` carrying the
+  complex orientation to the orientation of every fibre, so that $`h(x) = \varphi(x)(c(x))`. Then
+  the local term at $`z` is the local index of the frame coordinate $`c : U \to \mathbb{C}` at $`z`
+  ({forward}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex`):
+  the pull-back of the Thom class along $`h` is the zero class of $`c`
+  ({name}`TauCeti.VectorBundleOrientation`
+  {name (full := TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass)}`singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass`),
   which pairs with the local orientation at its only zero to the local index there
-  (`ContinuousMap.kronecker_zeroClass_eq_localIndex`).
+  ({name}`ContinuousMap.kronecker_zeroClass_eq_localIndex`).
 
 When every local term is positive, the evaluation is at least the number of intersection points
-(`TauCeti.HomologicalOrientation.card_le_evalFundamentalClass_tubeExtension`), so an evaluation
-`≤ 0` forces `g` to miss the core
-(`TauCeti.HomologicalOrientation.disjoint_range_of_evalFundamentalClass_tubeExtension_nonpos`).
+({forward}`TauCeti.HomologicalOrientation.card_le_evalFundamentalClass_tubeExtension`), so an
+evaluation $`\le 0` forces $`g` to miss the core
+({forward}`TauCeti.HomologicalOrientation.disjoint_range_of_evalFundamentalClass_tubeExtension_nonpos`).
 
-For a Thom class, `TauCeti.Topology.VectorBundle.Thom.IntersectionPairing` identifies the
-intersection number of the core with `g_*[N]` with this evaluation up to sign, and so with the sum
-of the local evaluations.
+For a Thom class, {module -checked}`TauCeti.Topology.VectorBundle.Thom.IntersectionPairing`
+identifies the intersection number of the core with $`g_*[N]` with this evaluation up to sign, and
+so with the sum of the local evaluations.
 
 In Taubes's count of embedded pseudoholomorphic curves this is how distinct images on a
 square-zero ray are shown to be disjoint: they meet in finitely many points, each local
-intersection number of two distinct `J`-holomorphic curves is positive, and the sum is, up to sign,
-the intersection number `0`. The positivity of the local intersection numbers is not proved here.
+intersection number of two distinct $`J`-holomorphic curves is positive, and the sum is, up to sign,
+the intersection number $`0`. The positivity of the local intersection numbers is not proved here.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.evalFundamentalClass_tubeExtension_eq_sum_localEval`: the
-  evaluation of a tubular extension on `g_*[N]` is the sum of the local terms over `g⁻¹(f(B))`.
-* `TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`: each local term is the
-  pairing of the pulled-back relative class along a lift of `g` through the tube.
-* `TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex`: for the
-  Thom class of an oriented plane bundle, each local term is the local index of the coordinate of
-  the lift in a complex-oriented frame.
-* `TauCeti.HomologicalOrientation.card_le_evalFundamentalClass_tubeExtension`,
-  `TauCeti.HomologicalOrientation.disjoint_range_of_evalFundamentalClass_tubeExtension_nonpos`:
+* {forward}`TauCeti.HomologicalOrientation.evalFundamentalClass_tubeExtension_eq_sum_localEval`: the
+  evaluation of a tubular extension on $`g_*[N]` is the sum of the local terms over $`g^{-1}(f(B))`.
+* {forward}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`: each local term is the
+  pairing of the pulled-back relative class along a lift of $`g` through the tube.
+* {forward}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex`:
+  for the Thom class of an oriented plane bundle, each local term is the local index of the
+  coordinate of the lift in a complex-oriented frame.
+* {forward}`TauCeti.HomologicalOrientation.card_le_evalFundamentalClass_tubeExtension`,
+  {forward}`TauCeti.HomologicalOrientation.disjoint_range_of_evalFundamentalClass_tubeExtension_nonpos`:
   with positive local terms, the evaluation bounds the number of intersection points, and a
   nonpositive evaluation forces disjointness.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer (1982), §6 (the Thom class of the normal bundle as the Poincaré dual of a
   submanifold).
-* G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer (1993),
+* G. E. Bredon, _Topology and Geometry_, Graduate Texts in Mathematics 139, Springer (1993),
   Chapter VI, §11 (intersection numbers as sums of local intersection numbers).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.6 (positivity of intersections).
 -/
 
@@ -98,10 +104,10 @@ variable {B : Type} [TopologicalSpace B] {F : Type*} {E : B → Type} [∀ b, Ze
   [TopologicalSpace (TotalSpace F E)] {X : Type} [TopologicalSpace X] {f : C(B, X)}
   {Φ : C(TotalSpace F E, X)} {N : Type} [TopologicalSpace N]
 
-/-- **A lift of a map through a tube avoids the zero section off the preimage of the core.** If
-`h : U → E` lifts `g` through a map `Φ` restricting to `f` on the zero section, and `g`
-maps `U` into the image of `f` only at `z`, then `h` takes no value on the zero section except at
-`z`. -/
+/-- *A lift of a map through a tube avoids the zero section off the preimage of the core.* If
+$`h : U \to E` lifts {lean}`g` through a map {lean}`Φ` restricting to {lean}`f` on the zero section,
+and {lean}`g` maps {lean}`U` into the image of {lean}`f` only at {lean}`z`, then {lean}`h` takes no
+value on the zero section except at {lean}`z`. -/
 theorem snd_ne_zero_of_tube_apply_eq (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (g : C(N, X))
     {z : N} {U : Set N} (hz : z ∈ U)
     (hUz : ∀ x ∈ U, g x ∈ range f → x = z) {h : C(U, TotalSpace F E)}
@@ -118,16 +124,17 @@ variable {E' : Type} [T2Space N] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [F
   (hΦ : Topology.IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
   (hf : IsClosed (range f)) (g : C(N, X))
 
-/-- **The local evaluation through a lift into the tube.** Let `z` have an open neighbourhood `U`
-that `g` maps into the image of `f` only at `z`, and let `h : U → E` lift `g` through the tube `Φ`.
-Then the
-local evaluation along `g` at `z` of the class of `(X, X ∖ f(B))` corresponding to
-`u ∈ Hⁿ(E, E₀; V)` is the Kronecker pairing of the pull-back of `u` along
-`h : (U, U ∖ {z}) ⟶ (E, E₀)` with the local orientation `o z`, read in `Hₙ(U, U ∖ {z}; ℤ)` through
-excision. When `u` is the Thom class of an oriented normal bundle, this is the intended meaning of
-the local intersection number of `g` with `f` at `z`; for a plane bundle it is the local index of
-the coordinate of `h` in a complex-oriented frame
-(`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex`). -/
+/-- *The local evaluation through a lift into the tube.* Let {lean}`z` have an open neighbourhood
+{lean}`U` that {lean}`g` maps into the image of {lean}`f` only at {lean}`z`, and let $`h : U \to E`
+lift {lean}`g` through the tube {lean}`Φ`. Then the local evaluation along {lean}`g` at {lean}`z` of
+the class of $`(X, X \setminus f(B))` corresponding to $`u \in H^n(E, E_0; V)` is the Kronecker
+pairing of the pull-back of {lean}`u` along $`h : (U, U \setminus \{z\}) \longrightarrow (E, E_0)`
+with the local orientation {lean}`o z`, read in $`H_n(U, U \setminus \{z\}; \mathbb{Z})` through
+excision. When {lean}`u` is the Thom class of an oriented normal bundle, this is the intended
+meaning of the local intersection number of {lean}`g` with {lean}`f` at {lean}`z`; for a plane
+bundle it is the local index of the coordinate of {lean}`h` in a complex-oriented frame
+({forward}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex`).
+-/
 theorem localEval_tubeCohomologyIso_inv {z : N} {U : Set N} (hU : IsOpen U) (hz : z ∈ U)
     (hUz : ∀ x ∈ U, g x ∈ range f → x = z) (h : C(U, TotalSpace F E))
     (hh : ∀ x, Φ (h x) = g x)
@@ -152,14 +159,15 @@ theorem localEval_tubeCohomologyIso_inv {z : N} {U : Set N} (hU : IsOpen U) (hz 
     ← tubeCohomologyIso_hom (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ V F E hΦ hΦf hf n,
     Iso.inv_hom_id_apply]
 
-/-- **The evaluation of a tubular extension is a sum of local evaluations.** Let `N` be a
-compact manifold of dimension `n` with orientation `o`, and let `g : N → X` meet the core `f(B)` of
-the tube `Φ` in the finite set `g⁻¹(f(B))`. Then the tubular extension of `u ∈ Hⁿ(E, E₀; V)`,
-evaluated on `g_*[N]`, is the sum over `z ∈ g⁻¹(f(B))` of the local evaluations along `g` of the
-class of `(X, X ∖ f(B))` corresponding to `u`; each is the pairing of `u` pulled back along a lift
-of `g` through the tube near `z` (`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`).
-For `u` the Thom class of an oriented normal bundle, these are the terms one takes as the local
-intersection numbers of `g` with `f`. -/
+/-- *The evaluation of a tubular extension is a sum of local evaluations.* Let {lean}`N` be a
+compact manifold of dimension {lean}`n` with orientation {lean}`o`, and let $`g : N \to X` meet the
+core $`f(B)` of the tube {lean}`Φ` in the finite set $`g^{-1}(f(B))`. Then the tubular extension of
+$`u \in H^n(E, E_0; V)`, evaluated on $`g_*[N]`, is the sum over $`z \in g^{-1}(f(B))` of the local
+evaluations along {lean}`g` of the class of $`(X, X \setminus f(B))` corresponding to {lean}`u`;
+each is the pairing of {lean}`u` pulled back along a lift of {lean}`g` through the tube near $`z`
+({name}`TauCeti.HomologicalOrientation.localEval_tubeCohomologyIso_inv`). For {lean}`u` the Thom
+class of an oriented normal bundle, these are the terms one takes as the local intersection numbers
+of {lean}`g` with {lean}`f`. -/
 theorem evalFundamentalClass_tubeExtension_eq_sum_localEval [CompactSpace N]
     (hn : finrank ℝ E' = n) (hZ : (g ⁻¹' range f).Finite)
     (u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ V n) :
@@ -172,11 +180,12 @@ theorem evalFundamentalClass_tubeExtension_eq_sum_localEval [CompactSpace N]
   -- The preimage of the complement of `(range f)ᶜ` is the preimage of `range f`.
   exact Finset.sum_congr (by ext; simp) fun _ _ ↦ rfl
 
-/-- **Positive local intersection numbers bound the evaluation below.** Let `N` be a compact
-manifold of dimension `n` with orientation `o`, and let `g : N → X` meet the core `f(B)` of the tube
-`Φ` in the finite set `g⁻¹(f(B))`. If, for the class `u ∈ Hⁿ(E, E₀; ℤ)`, the local evaluation along
-`g` at every point of `g⁻¹(f(B))` is positive, then the tubular extension of `u` evaluates on
-`g_*[N]` to at least the number of points of `g⁻¹(f(B))`. -/
+/-- *Positive local intersection numbers bound the evaluation below.* Let {lean}`N` be a compact
+manifold of dimension {lean}`n` with orientation {lean}`o`, and let $`g : N \to X` meet the core
+$`f(B)` of the tube {lean}`Φ` in the finite set $`g^{-1}(f(B))`. If, for the class
+$`u \in H^n(E, E_0; \mathbb{Z})`, the local evaluation along {lean}`g` at every point of
+$`g^{-1}(f(B))` is positive, then the tubular extension of {lean}`u` evaluates on $`g_*[N]` to at
+least the number of points of $`g^{-1}(f(B))`. -/
 theorem card_le_evalFundamentalClass_tubeExtension [CompactSpace N] (hn : finrank ℝ E' = n)
     (hZ : (g ⁻¹' range f).Finite)
     (u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -197,11 +206,12 @@ theorem card_le_evalFundamentalClass_tubeExtension [CompactSpace N] (hn : finran
   -- `AddEquiv.ulift` is `ULift.down`, as an additive equivalence.
   exact hsum.trans_eq (map_sum (AddEquiv.ulift (α := ℤ)) _ hZ.toFinset).symm
 
-/-- **A nonpositive evaluation forces disjointness.** Let `N` be a compact manifold of dimension
-`n` with orientation `o`, and let `g : N → X` meet the core `f(B)` of the tube `Φ` in finitely many
-points, at each of which the local evaluation of `u ∈ Hⁿ(E, E₀; ℤ)` along `g` is positive. If the
-tubular extension of `u` evaluates on `g_*[N]` to at most `0`, for instance when it is Poincaré dual
-to `f_*[B]` and the intersection number `f_*[B] · g_*[N]` vanishes, then `g` misses `f(B)`. -/
+/-- *A nonpositive evaluation forces disjointness.* Let {lean}`N` be a compact manifold of dimension
+{lean}`n` with orientation {lean}`o`, and let $`g : N \to X` meet the core $`f(B)` of the tube
+{lean}`Φ` in finitely many points, at each of which the local evaluation of
+$`u \in H^n(E, E_0; \mathbb{Z})` along {lean}`g` is positive. If the tubular extension of {lean}`u`
+evaluates on $`g_*[N]` to at most $`0`, for instance when it is Poincaré dual to $`f_*[B]` and the
+intersection number $`f_*[B] \cdot g_*[N]` vanishes, then {lean}`g` misses $`f(B)`. -/
 theorem disjoint_range_of_evalFundamentalClass_tubeExtension_nonpos [CompactSpace N]
     (hn : finrank ℝ E' = n) (hZ : (g ⁻¹' range f).Finite)
     (u : (thomPair F E).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -230,15 +240,18 @@ variable {B : Type} [TopologicalSpace B] {E : B → Type} [TopologicalSpace (Tot
   {N E' : Type} [TopologicalSpace N] [T2Space N] [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [FiniteDimensional ℝ E'] [ChartedSpace E' N] (o : HomologicalOrientation N E' 2)
 
-/-- **The local intersection number with the core of a tube is a local index.** Let `Φ` be a tube
-around `f : B → X` on an oriented plane bundle `E` with model fibre `ℂ`, and let `g : N → X` be a
-map from an oriented surface meeting the core `f(B)` at `z`. Let `U` be an open neighbourhood of
-`z` that `g` maps into `f(B)` only at `z`, and let `h : U → E` lift `g` through `Φ`. Read `h` in a
-continuous frame `φ x : ℂ ≃ E_(h x)` carrying the complex orientation of `ℂ` to the orientation of
-every fibre, so that `h x = φ x (c x)`. Then the local evaluation along `g` at `z` of the Thom class
-of `E`, the local intersection number of `g` with `f` at `z`, is the local index at `z` of the
-frame coordinate `c : U → ℂ`, for the orientation of `U` restricted from `N` and any homological
-orientation `oℂ` of `ℂ` selecting the complex orientation at the origin. -/
+/-- *The local intersection number with the core of a tube is a local index.* Let {lean}`Φ` be a
+tube around $`f : B \to X` on an oriented plane bundle {lean}`E` with model fibre $`\mathbb{C}`, and
+let $`g : N \to X` be a map from an oriented surface meeting the core $`f(B)` at {lean}`z`. Let
+{lean}`U` be an open neighbourhood of {lean}`z` that {lean}`g` maps into $`f(B)` only at {lean}`z`,
+and let $`h : U \to E` lift {lean}`g` through {lean}`Φ`. Read {lean}`h` in a continuous frame
+$`\varphi x : \mathbb{C} \simeq E_{h x}` carrying the complex orientation of $`\mathbb{C}` to the
+orientation of every fibre, so that $`h(x) = \varphi(x)(c(x))`. Then the local evaluation along
+{lean}`g` at {lean}`z` of the Thom class of {lean}`E`, the local intersection number of {lean}`g`
+with {lean}`f` at {lean}`z`, is the local index at {lean}`z` of the frame coordinate
+$`c : U \to \mathbb{C}`, for the orientation of {lean}`U` restricted from {lean}`N` and any
+homological orientation {lean}`oℂ` of $`\mathbb{C}` selecting the complex orientation at the origin.
+-/
 theorem localEval_tubeCohomologyIso_inv_thomClass_eq_localIndex (hΦ : Topology.IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection ℂ E b) = f b) (hf : IsClosed (range f)) (hE' : finrank ℝ E' = 2)
     (oℂ : HomologicalOrientation ℂ ℂ 2)

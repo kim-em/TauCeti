@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small fibre discs near the zero section
@@ -19,22 +22,22 @@ uniformity permits continuous or smooth selection of a radius on the whole base,
 the bundle is nontrivial and the base is noncompact. Over a compact subset of the base, a single
 positive radius works at every point.
 
-The small-radius results use Sébastien Gouëzel's `eventually_norm_trivializationAt_lt` to
+The small-radius results use Sébastien Gouëzel's {name}`eventually_norm_trivializationAt_lt` to
 compare the fibre norm with coordinates in a bundle chart, without finite-dimensionality.
 The prescribed-radius result uses compact closed discs in finite-dimensional fibres over
 a locally compact Hausdorff base.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24,
 the shrinking step in the tubular neighbourhood theorem.
 
 ## Main results
 
-* `IsOpen.exists_pos_forall_norm_le_subset_bundle`: fibre discs of one positive radius over a
-  neighbourhood of a base point.
-* `IsOpen.eventually_forall_norm_le_subset_bundle`: a prescribed closed fibre disc stays in
+* {forward}`IsOpen.exists_pos_forall_norm_le_subset_bundle`: fibre discs of one positive radius over
+  a neighbourhood of a base point.
+* {forward}`IsOpen.eventually_forall_norm_le_subset_bundle`: a prescribed closed fibre disc stays in
   an open set as its base point varies nearby.
-* `IsCompact.exists_pos_forall_norm_le_subset_bundle`: fibre discs of one positive radius over a
-  compact subset of the base.
+* {forward}`IsCompact.exists_pos_forall_norm_le_subset_bundle`: fibre discs of one positive radius
+  over a compact subset of the base.
 -/
 
 public section
@@ -49,8 +52,8 @@ variable {B F : Type*} [TopologicalSpace B]
 
 namespace IsOpen
 
-/-- If an open set contains the closed fibre disc of radius `r` at `b`, it contains the closed
-discs of the same radius over a neighbourhood of `b`. -/
+/-- If an open set contains the closed fibre disc of radius {lean}`r` at {lean}`b`, it contains the
+closed discs of the same radius over a neighbourhood of {lean}`b`. -/
 theorem eventually_forall_norm_le_subset_bundle [T2Space B] [LocallyCompactSpace B]
     [FiniteDimensional ℝ F] {U : Set (TotalSpace F V)} (hU : IsOpen U) {b : B} {r : ℝ}
     (hb : ∀ v : V b, ‖v‖ ≤ r → (⟨b, v⟩ : TotalSpace F V) ∈ U) :
@@ -105,8 +108,8 @@ end IsOpen
 
 namespace IsCompact
 
-/-- Over a compact set `K` of the base, an open neighbourhood of the zero section contains all
-fibre vectors of norm at most `r`, for one positive `r` valid at every point of `K`. -/
+/-- Over a compact set {lean}`K` of the base, an open neighbourhood of the zero section contains all
+fibre vectors of norm at most $`r`, for one positive $`r` valid at every point of {lean}`K`. -/
 theorem exists_pos_forall_norm_le_subset_bundle {K : Set B} (hK : IsCompact K)
     {U : Set (TotalSpace F V)} (hU : IsOpen U) (hzero : ∀ b ∈ K, zeroSection F V b ∈ U) :
     ∃ r > 0, ∀ b ∈ K, ∀ v : V b, ‖v‖ ≤ r → (⟨b, v⟩ : TotalSpace F V) ∈ U := by

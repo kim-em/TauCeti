@@ -8,16 +8,19 @@ module
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 public import Mathlib.Topology.VectorBundle.Constructions
 public import TauCeti.Topology.FiberBundle.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct sum of finitely many vector bundles
 
-For finitely many vector bundles `E i → B` with model fibres `F i` over a common base, the
-fibrewise product `fun b ↦ ∀ i, E i b` (`FiberBundle.pi`) is a vector bundle with model fibre
-`∀ i, F i` (`VectorBundle.pi`): the products of linear trivializations are linear
-(`Bundle.Trivialization.pi.isLinear`), and their coordinate changes act componentwise
-(`Bundle.Trivialization.coordChangeL_pi`). For two summands this is Mathlib's Whitney sum
-`VectorBundle.prod`, which the construction follows.
+For finitely many vector bundles $`E i \to B` with model fibres $`F(i)` over a common base, the
+fibrewise product $`b \mapsto \prod_{i} E(i, b)` ({name}`FiberBundle.pi`) is a vector bundle with
+model fibre $`\prod_{i} F(i)` ({forward}`VectorBundle.pi`): the products of linear trivializations
+are linear ({forward}`Bundle.Trivialization.pi.isLinear`), and their coordinate changes act
+componentwise ({forward}`Bundle.Trivialization.coordChangeL_pi`). For two summands this is Mathlib's
+Whitney sum {name}`VectorBundle.prod`, which the construction follows.
 -/
 
 public section
@@ -60,7 +63,7 @@ theorem coordChangeL_pi_apply [∀ i, (e i).IsLinear 𝕜] [∀ i, (e' i).IsLine
 
 end Finite
 
-/-- **The coordinate changes of a direct sum of vector bundles**, as continuous linear maps: the sum
+/-- *The coordinate changes of a direct sum of vector bundles*, as continuous linear maps: the sum
 over the summands of the coordinate change of each, inserted between the projection onto that
 summand and the inclusion of it. -/
 theorem coordChangeL_pi [Fintype ι] [DecidableEq ι] [∀ i, (e i).IsLinear 𝕜]
@@ -107,7 +110,7 @@ theorem continuousLinearEquivAt_pi [Fintype ι] [∀ i, (e i).IsLinear 𝕜] {x 
 
 end Bundle.Trivialization
 
-/-- **The direct sum of finitely many vector bundles is a vector bundle**: its trivializations are
+/-- *The direct sum of finitely many vector bundles is a vector bundle*: its trivializations are
 products of linear trivializations of the summands, and its coordinate changes are continuous
 because those of the summands are. -/
 instance VectorBundle.pi [Fintype ι] [∀ i, VectorBundle 𝕜 (F i) (E i)] :

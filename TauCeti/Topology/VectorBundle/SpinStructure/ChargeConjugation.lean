@@ -9,116 +9,143 @@ public import TauCeti.Topology.VectorBundle.SpinStructure.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Associated.Equiv
 import TauCeti.Topology.VectorBundle.Associated.Extension
 import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Charge conjugation of `Spinᶜ` structures
+# Charge conjugation of $`\operatorname{Spin}^c` structures
 
-Charge conjugation of `Spinᶜ(n)` is the involutive automorphism `χ : [g, z] ↦ [g, z⁻¹]`
-(`CliffordAlgebra.spinCGroup.chargeConj`). It covers the identity rotation and inverts the
-determinant character. The **charge conjugate** `s.chargeConj` of a `Spinᶜ` structure `s` with
-principal bundle `P` (`TauCeti.SpinCStructure.chargeConj`) is the extension of `s` along `χ`: its
-principal bundle is `P ×_χ Spinᶜ(n)`, and the frame of `[p, 1]` is the frame of `p`
-(`TauCeti.SpinCStructure.toFrame_chargeConj_inl`). So `s.chargeConj` is a `Spinᶜ` structure on the
-same oriented bundle, with transition functions `χ ∘ g_αβ`.
+Charge conjugation of $`\operatorname{Spin}^c(n)` is the involutive automorphism
+$`\chi : [g, z] \mapsto [g, z^{-1}]` ({name}`CliffordAlgebra.spinCGroup.chargeConj`). It covers the
+identity rotation and inverts the determinant character. The *charge conjugate*
+$`\operatorname{chargeConj}(s)` of a $`\operatorname{Spin}^c` structure $`s` with principal bundle
+$`P` ({forward}`TauCeti.SpinCStructure.chargeConj`) is the extension of $`s` along $`\chi`: its
+principal bundle is $`P \times_{\chi} \operatorname{Spin}^c(n)`, and the frame of $`[p, 1]` is the
+frame of $`p` ({forward}`TauCeti.SpinCStructure.toFrame_chargeConj_inl`). So
+{forward}`TauCeti.SpinCStructure.chargeConj` of $`s` is a $`\operatorname{Spin}^c` structure on the
+same oriented bundle, with transition functions $`\chi \circ g_{\alpha}\beta`.
 
-**The determinant line.** The determinant line of `s.chargeConj` is the complex conjugate of that
-of `s`. Since `conj (det (χ g) w) = det g (conj w)` on the determinant model `ℂ`, the map
-`[[p, h], w] ↦ [p, conj (det h w)]` is a well-defined fibrewise conjugate-linear isomorphism
-`L(s.chargeConj) ≃ L(s)` (`TauCeti.SpinCStructure.determinantLineChargeConjEquiv`), continuous on
-total spaces. Consequently
+*The determinant line.* The determinant line of $`\operatorname{chargeConj}(s)` is the complex
+conjugate of that of $`s`. Since
+$`\operatorname{conj}(\det(\chi(g), w)) = \det(g, \operatorname{conj}(w))` on the determinant model
+$`\mathbb{C}`, the map $`[[p, h], w] \mapsto [p, \operatorname{conj}(\det(h, w))]` is a well-defined
+fibrewise conjugate-linear isomorphism $`L(\operatorname{chargeConj}(s)) \simeq L(s)`
+({forward}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv`), continuous on total spaces.
+Consequently
 
-`c₁(s.chargeConj) = -c₁(s)`
+$`c_1(\operatorname{chargeConj}(s)) = -c_1(s)`
 
-(`TauCeti.SpinCStructure.firstChernClass_chargeConj`), with integral coefficients, torsion
+({forward}`TauCeti.SpinCStructure.firstChernClass_chargeConj`), with integral coefficients, torsion
 included.
 
-**Functoriality and involutivity.** Equivalences of `Spinᶜ` structures induce equivalences of
-their charge conjugates (`TauCeti.OrthonormalFrameLift.Equiv.chargeConj`). Since `χ ∘ χ = id`,
-charge conjugation is involutive: `[[p, h], k] ↦ p • χ(h) k` is an equivalence
-`s.chargeConj.chargeConj ≃ s` (`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`).
+*Functoriality and involutivity.* Equivalences of $`\operatorname{Spin}^c` structures induce
+equivalences of their charge conjugates ({forward}`TauCeti.OrthonormalFrameLift.Equiv.chargeConj`).
+Since $`\chi \circ \chi = id`, charge conjugation is involutive:
+$`[[p, h], k] \mapsto p \cdot \chi(h) k` is an equivalence
+$`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`
+({forward}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`).
 
-**Relation to twisting.** Twisting a `Spinᶜ` structure by a principal `U(1)`-bundle is
-`TauCeti.SpinCStructure.twist`. Since `χ x = x [1, (det x)⁻¹]`
-(`CliffordAlgebra.spinCGroup.chargeConj_eq_mul_ofCircle_inv_det`), `s.chargeConj` is equivalent
-to the twist of `s` by the inverse determinant bundle `P ×_{det⁻¹} U(1)`, and the charge
-conjugate of `s ⊗ E` to `s ⊗ (L⁻¹ ⊗ E⁻¹)`, with `L⁻¹ ⊗ E⁻¹` realised either as a circle bundle
-built from `P` and the circle bundle of `E` or as the tensor product `(P ×_{det⁻¹} U(1)) ⊗ E⁻¹`.
-Moreover charge conjugation turns a twist by `L` into a twist by an inverse `L'` of `L`,
-`(s.twist L).chargeConj ≃ s.chargeConj.twist L'` (`TauCeti.SpinCStructure.chargeConjTwistEquiv`).
-These equivalences are in `TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation`.
-On a symplectic four-manifold the second gives `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`
-(`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`), using the
-identification `L⁻¹ ≃ K` of the inverse determinant bundle of `s_ω` with the canonical bundle
-(`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`). The Hermitian
-lines of the twisting circle bundles are identified in that file
-(`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`). The identity
-`c₁(s.chargeConj) = -c₁(s)` is the corresponding statement about determinant classes.
+*Relation to twisting.* Twisting a $`\operatorname{Spin}^c` structure by a principal $`U(1)`-bundle
+is
+{name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.Basic")}`TauCeti.SpinCStructure.twist`.
+Since $`\chi x = x [1, (\det x)^{-1}]`
+({name}`CliffordAlgebra.spinCGroup.chargeConj_eq_mul_ofCircle_inv_det`),
+{forward}`TauCeti.SpinCStructure.chargeConj` of $`s` is equivalent to the twist of $`s` by the
+inverse determinant bundle $`P \times_{\det^{-1}} U(1)`, and the charge conjugate of $`s \otimes E`
+to $`s \otimes (L^{-1} \otimes E^{-1})`, with $`L^{-1} \otimes E^{-1}` realised either as a circle
+bundle built from $`P` and the circle bundle of $`E` or as the tensor product
+$`(P \times_{\det^{-1}} U(1)) \otimes E^{-1}`. Moreover charge conjugation turns a twist by $`L`
+into a twist by an inverse $`L'` of $`L`,
+$`\operatorname{chargeConj}(\operatorname{twist}(s, L)) \simeq \operatorname{twist}(\operatorname{chargeConj}(s), L')`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation")}`TauCeti.SpinCStructure.chargeConjTwistEquiv`).
+These equivalences are in
+{module -checked}`TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation`. On a
+symplectic four-manifold the second gives
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`),
+using the identification $`L^{-1} \simeq K` of the inverse determinant bundle of $`s_{\omega}` with
+the canonical bundle
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation")}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`).
+The Hermitian lines of the twisting circle bundles are identified in that file
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation")}`TauCeti.SpinCStructure.chargeConjTwistLineEquiv`).
+The identity $`c_1(\operatorname{chargeConj}(s)) = -c_1(s)` is the corresponding statement about
+determinant classes.
 
-**The half-spinor bundles.** In rank four, let `j : W ≃ W'` be a conjugate-linear isometric
-equivalence of model Hermitian Clifford modules commuting with Clifford multiplication, such as
-the quaternionic structure of the spinors. It intertwines the half-spin representation of `g` with
-that of `χ g` (`Orientation.HalfSpinModel.conjEquiv_smul`), so `[p, ψ] ↦ [[p, 1], j ψ]` is a
-well-defined fibrewise conjugate-linear isometric isomorphism
-`W^ε(s) ≃ W'^ε'(s.chargeConj)`, `ε' = conj ε`, from the half-spinors of `s` to those of its charge
-conjugate (`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv`). This is charge conjugation
-of spinors `ψ ↦ j ψ`. It is continuous on total spaces and commutes with Clifford multiplication,
-because the frames `p` of `s` and `[p, 1]` of `s.chargeConj` give the same frame of `E`
-(`TauCeti.SpinCStructure.frameAt_chargeConj_inl`).
+*The half-spinor bundles.* In rank four, let $`j : W \simeq W'` be a conjugate-linear isometric
+equivalence of model Hermitian Clifford modules commuting with Clifford multiplication, such as the
+quaternionic structure of the spinors. It intertwines the half-spin representation of $`g` with that
+of $`\chi g` ({name}`Orientation.HalfSpinModel.conjEquiv_smul`), so
+$`[p, \psi] \mapsto [[p, 1], j \psi]` is a well-defined fibrewise conjugate-linear isometric
+isomorphism $`W^{\varepsilon}(s) \simeq {W'}^{\varepsilon'}(\operatorname{chargeConj}(s))`,
+$`\varepsilon' = \operatorname{conj}(\varepsilon)`, from the half-spinors of $`s` to those of its
+charge conjugate ({forward}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv`). This is charge
+conjugation of spinors $`\psi \mapsto j \psi`. It is continuous on total spaces and commutes with
+Clifford multiplication, because the frames $`p` of $`s` and $`[p, 1]` of
+$`\operatorname{chargeConj}(s)` give the same frame of $`E`
+({forward}`TauCeti.SpinCStructure.frameAt_chargeConj_inl`).
 
-**Involutivity on bundles.** The equivalence `s.chargeConj.chargeConj ≃ s` identifies the
-associated bundles of the two structures
-(`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv`).
-Read through it, conjugating determinant lines twice is the identity
-(`TauCeti.SpinCStructure.determinantLineChargeConjEquiv_determinantLineChargeConjEquiv`), and
-charge conjugating spinors by `j` and then by `j'` is `[p, ψ] ↦ [p, j' (j ψ)]`
-(`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_mk`). For the
-quaternionic structure `j² = -1`, so charge conjugation of spinors is involutive only modulo the
-central gauge transformation `-1`
-(`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg`).
+*Involutivity on bundles.* The equivalence
+$`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s` identifies the associated
+bundles of the two structures
+({name}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv`). Read through it,
+conjugating determinant lines twice is the identity
+({forward}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv_determinantLineChargeConjEquiv`),
+and charge conjugating spinors by $`j` and then by $`j'` is $`[p, \psi] \mapsto [p, j'(j(\psi))]`
+({forward}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_mk`).
+For the quaternionic structure $`j^2 = -1`, so charge conjugation of spinors is involutive only
+modulo the central gauge transformation $`-1`
+({forward}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg`).
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.chargeConj`: the charge conjugate of a `Spinᶜ` structure.
-* `TauCeti.SpinCStructure.determinantLineChargeConjEquiv`: the fibrewise conjugate-linear
-  isomorphism `L(s.chargeConj) ≃ L(s)`.
-* `TauCeti.OrthonormalFrameLift.Equiv.chargeConj`: equivalences of charge conjugates.
-* `TauCeti.SpinCStructure.chargeConjChargeConjEquiv`: `s.chargeConj.chargeConj ≃ s`.
-* `TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv`: charge conjugation of spinors, the
-  fibrewise conjugate-linear isometric isomorphism `W^ε(s)_x ≃ W'^ε'(s.chargeConj)_x`.
+* {forward}`TauCeti.SpinCStructure.chargeConj`: the charge conjugate of a $`\operatorname{Spin}^c`
+  structure.
+* {forward}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv`: the fibrewise conjugate-linear
+  isomorphism $`L(\operatorname{chargeConj}(s)) \simeq L(s)`.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.chargeConj`: equivalences of charge conjugates.
+* {forward}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`:
+  $`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv`: charge conjugation of spinors,
+  the fibrewise conjugate-linear isometric isomorphism
+  $`W^{\varepsilon}(s)_x \simeq {W'}^{\varepsilon'}(\operatorname{chargeConj}(s))_x`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.toFrame_chargeConj_inl`, `TauCeti.SpinCStructure.frameAt_chargeConj_inl`:
-  the frame of `[p, 1]` is the frame of `p`.
-* `TauCeti.SpinCStructure.determinantLineChargeConjEquiv_mk`: the formula
-  `[[p, h], w] ↦ [p, conj (det h w)]`.
-* `TauCeti.SpinCStructure.continuous_determinantLineChargeConjEquiv`: it is continuous on total
-  spaces.
-* `TauCeti.SpinCStructure.firstChernClass_chargeConj`: `c₁(s.chargeConj) = -c₁(s)`.
-* `TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_mk`,
-  `TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_symm_mk`: the formulas
-  `[p, ψ] ↦ [[p, 1], j ψ]` and `[[p, h], φ] ↦ [p, j⁻¹ (h φ)]`.
-* `TauCeti.SpinCStructure.continuous_halfSpinorBundleChargeConjEquiv`,
-  `TauCeti.SpinCStructure.continuous_halfSpinorBundleChargeConjEquiv_symm`: charge conjugation of
-  spinors and its inverse are continuous on total spaces.
-* `TauCeti.SpinCStructure.cliffordMul_halfSpinorBundleChargeConjEquiv`:
-  `c(v) (j ψ) = j (c(v) ψ)`.
-* `TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_associatedContinuousLinearEquiv`:
-  charge conjugation of spinors is natural in equivalences `φ : s ≃ t` of `Spinᶜ` structures.
-* `TauCeti.SpinCStructure.determinantLineChargeConjEquiv_determinantLineChargeConjEquiv`:
+* {forward}`TauCeti.SpinCStructure.toFrame_chargeConj_inl`,
+  {forward}`TauCeti.SpinCStructure.frameAt_chargeConj_inl`: the frame of $`[p, 1]` is the frame of
+  $`p`.
+* {forward}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv_mk`: the formula
+  $`[[p, h], w] \mapsto [p, \operatorname{conj}(\det(h, w))]`.
+* {forward}`TauCeti.SpinCStructure.continuous_determinantLineChargeConjEquiv`: it is continuous on
+  total spaces.
+* {forward}`TauCeti.SpinCStructure.firstChernClass_chargeConj`:
+  $`c_1(\operatorname{chargeConj}(s)) = -c_1(s)`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_mk`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_symm_mk`: the formulas
+  $`[p, \psi] \mapsto [[p, 1], j \psi]` and $`[[p, h], \varphi] \mapsto [p, j^{-1}(h(\varphi))]`.
+* {forward}`TauCeti.SpinCStructure.continuous_halfSpinorBundleChargeConjEquiv`,
+  {forward}`TauCeti.SpinCStructure.continuous_halfSpinorBundleChargeConjEquiv_symm`: charge
+  conjugation of spinors and its inverse are continuous on total spaces.
+* {forward}`TauCeti.SpinCStructure.cliffordMul_halfSpinorBundleChargeConjEquiv`:
+  $`c(v) (j \psi) = j (c(v) \psi)`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_associatedContinuousLinearEquiv`:
+  charge conjugation of spinors is natural in equivalences $`\varphi : s \simeq t` of
+  $`\operatorname{Spin}^c` structures.
+* {forward}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv_determinantLineChargeConjEquiv`:
   conjugating determinant lines twice is the identification induced by
-  `s.chargeConj.chargeConj ≃ s`.
-* `TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_mk`:
-  charge conjugating spinors twice is `[p, ψ] ↦ [p, j' (j ψ)]`.
-* `TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg`: if
-  `j' ∘ j = -1`, charge conjugating spinors twice is `ψ ↦ -ψ`.
+  $`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`.
+* {forward}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_mk`:
+  charge conjugating spinors twice is $`[p, \psi] \mapsto [p, j'(j(\psi))]`.
+* {forward}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg`:
+  if $`j' \circ j = -1`, charge conjugating spinors twice is $`\psi \mapsto -\psi`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -162,33 +189,36 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
 
 namespace SpinCStructure
 
-/-- The **charge conjugate** of a `Spinᶜ` structure `s` with principal bundle `P`: the extension of
-`s` along charge conjugation `χ : [g, z] ↦ [g, z⁻¹]` of `Spinᶜ(n)`
-(`CliffordAlgebra.spinCGroup.chargeConj`). Its principal bundle is `P ×_χ Spinᶜ(n)`, and the frame
-of `[p, 1]` is the frame of `p` (`TauCeti.SpinCStructure.toFrame_chargeConj_inl`). Its determinant
-line is the conjugate of that of `s`, so `c₁(s.chargeConj) = -c₁(s)`
-(`TauCeti.SpinCStructure.firstChernClass_chargeConj`). Its body is exposed so that the fibre
-`s.chargeConj.P x` unfolds to `P ×_χ Spinᶜ(n)` downstream. -/
+/-- The *charge conjugate* of a $`\operatorname{Spin}^c` structure {lean}`s` with principal bundle
+$`P`: the extension of {lean}`s` along charge conjugation $`\chi : [g, z] \mapsto [g, z^{-1}]` of
+$`\operatorname{Spin}^c(n)` ({name}`CliffordAlgebra.spinCGroup.chargeConj`). Its principal bundle is
+$`P \times_{\chi} \operatorname{Spin}^c(n)`, and the frame of $`[p, 1]` is the frame of $`p`
+({forward}`TauCeti.SpinCStructure.toFrame_chargeConj_inl`). Its determinant line is the conjugate of
+that of {lean}`s`, so $`c_1(\operatorname{chargeConj}(s)) = -c_1(s)`
+({forward}`TauCeti.SpinCStructure.firstChernClass_chargeConj`). Its body is exposed so that the
+fibre {lean}`s.chargeConj.P` at $`x` unfolds to $`P \times_{\chi} \operatorname{Spin}^c(n)`
+downstream. -/
 @[expose]
 def chargeConj (s : SpinCStructure F V n) : SpinCStructure F V n :=
   s.extendSpinC χ hχ hπχ
 
-/-- **The frame of `[p, 1]`** in the charge conjugate of a `Spinᶜ` structure is the frame of `p`. -/
+/-- *The frame of $`[p, 1]`* in the charge conjugate of a $`\operatorname{Spin}^c` structure is the
+frame of {lean}`p`. -/
 @[simp]
 theorem toFrame_chargeConj_inl (s : SpinCStructure F V n) (x : X) (p : s.P x) :
     s.chargeConj.toFrame ⟨x, Extend.inl χ hχ p⟩ = s.toFrame ⟨x, p⟩ :=
   s.toFrame_extendSpinC_inl χ hχ hπχ x p
 
-/-- **The frame of `[p, 1]`** in the charge conjugate of a `Spinᶜ` structure is the frame of `p`,
-as a frame of the fibre. -/
+/-- *The frame of $`[p, 1]`* in the charge conjugate of a $`\operatorname{Spin}^c` structure is the
+frame of {lean}`p`, as a frame of the fibre. -/
 @[simp]
 theorem frameAt_chargeConj_inl (s : SpinCStructure F V n) {x : X} (p : s.P x) :
     s.chargeConj.frameAt (Extend.inl χ hχ p) = s.frameAt p :=
   s.frameAt_extend_inl χ hχ hπχ spinCGroup.norm_toLp_toSpecialOrthogonal_apply
     spinCGroup.continuous_toSpecialOrthogonal_apply p
 
-/-- **The frame of `[p, h]`** in the charge conjugate of a `Spinᶜ` structure is the frame of `p`
-composed with the rotation of `h`. -/
+/-- *The frame of $`[p, h]`* in the charge conjugate of a $`\operatorname{Spin}^c` structure is the
+frame of {lean}`p` composed with the rotation of {lean}`h`. -/
 theorem toFrame_chargeConj_mk (s : SpinCStructure F V n) (x : X) (p : s.P x)
     (h : spinCGroup (realCliffordForm n 0) hQ) (v : Fin n → ℝ) :
     TotalSpace.mk' F (s.chargeConj.toFrame ⟨x, Extend.mk χ hχ p h⟩).proj
@@ -204,8 +234,9 @@ end SpinCStructure
 
 namespace OrthonormalFrameLift
 
-/-- **Charge conjugation is functorial**: an equivalence `s ≃ t` of `Spinᶜ` structures induces an
-equivalence of their charge conjugates, by `[p, h] ↦ [φ p, h]`. -/
+/-- *Charge conjugation is functorial*: an equivalence $`s \simeq t` of $`\operatorname{Spin}^c`
+structures induces an equivalence of their charge conjugates, by $`[p, h] \mapsto [\varphi p, h]`.
+-/
 def Equiv.chargeConj {s t : SpinCStructure F V n} (φ : s.Equiv t) :
     s.chargeConj.Equiv t.chargeConj :=
   φ.extend χ hχ hπχ spinCGroup.norm_toLp_toSpecialOrthogonal_apply
@@ -222,9 +253,11 @@ end OrthonormalFrameLift
 
 namespace SpinCStructure
 
-/-- **Charge conjugation is involutive**: `s.chargeConj.chargeConj ≃ s`, by
-`[[p, h], k] ↦ p • χ(h) k`. Extending along `χ` twice is extending along `χ ∘ χ`
-(`TauCeti.OrthonormalFrameLift.extendCompEquiv`), and `χ ∘ χ = id`. -/
+/-- *Charge conjugation is involutive*:
+$`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`, by
+$`[[p, h], k] \mapsto p \cdot \chi(h) k`. Extending along $`\chi` twice is extending along
+$`\chi \circ \chi` ({name}`TauCeti.OrthonormalFrameLift.extendCompEquiv`), and
+$`\chi \circ \chi = id`. -/
 def chargeConjChargeConjEquiv (s : SpinCStructure F V n) : s.chargeConj.chargeConj.Equiv s :=
   (s.extendCompEquiv χ hχ hπχ spinCGroup.norm_toLp_toSpecialOrthogonal_apply
       spinCGroup.continuous_toSpecialOrthogonal_apply χ hχ hπχ
@@ -264,24 +297,27 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
 
 namespace SpinCStructure
 
-/-- Conjugation of the determinant model is `χ`-equivariant: `conj (det g w) = det (χ g) (conj w)`,
-from `DeterminantModel.conj_chargeConj_smul` and `χ ∘ χ = id`. -/
+/-- Conjugation of the determinant model is $`\chi`-equivariant:
+$`\operatorname{conj}(\det(g, w)) = \det(\chi(g), \operatorname{conj}(w))`, from
+{name}`DeterminantModel.conj_chargeConj_smul` and $`\chi \circ \chi = id`. -/
 private theorem conj_smul (g : SpinC) (w : DeterminantModel n) :
     DeterminantModel.conj (g • w) = χ g • DeterminantModel.conj w := by
   simpa only [MonoidHom.coe_ofClass, spinCGroup.chargeConj_chargeConj] using
     DeterminantModel.conj_chargeConj_smul (χ g) w
 
-/-- **The determinant line of the charge conjugate is the conjugate line**: the fibrewise
-conjugate-linear isomorphism `L(s.chargeConj)_x ≃ L(s)_x`, `[[p, h], w] ↦ [p, conj (det h w)]`
-(`TauCeti.SpinCStructure.determinantLineChargeConjEquiv_mk`). It is the inverse of the associated
-map of the `χ`-equivariant conjugation of the determinant model
-(`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`), and continuous on total spaces
-(`TauCeti.SpinCStructure.continuous_determinantLineChargeConjEquiv`). -/
+/-- *The determinant line of the charge conjugate is the conjugate line*: the fibrewise
+conjugate-linear isomorphism $`L(\operatorname{chargeConj}(s))_x \simeq L(s)_x`,
+$`[[p, h], w] \mapsto [p, \operatorname{conj}(\det(h, w))]`
+({forward}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv_mk`). It is the inverse of the
+associated map of the $`\chi`-equivariant conjugation of the determinant model
+({name}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`), and continuous on total
+spaces ({forward}`TauCeti.SpinCStructure.continuous_determinantLineChargeConjEquiv`). -/
 def determinantLineChargeConjEquiv (s : SpinCStructure F V n) (x : X) :
     s.chargeConj.determinantLine x ≃L⋆[ℂ] s.determinantLine x :=
   (Extend.associatedEquivOfEquivariant χ hχ (P := s.P) DeterminantModel.conj conj_smul x).symm
 
-/-- **The comparison of determinant lines in a frame**: `[[p, h], w] ↦ [p, conj (det h w)]`. -/
+/-- *The comparison of determinant lines in a frame*:
+$`[[p, h], w] \mapsto [p, \operatorname{conj}(\det(h, w))]`. -/
 @[simp]
 theorem determinantLineChargeConjEquiv_mk (s : SpinCStructure F V n) {x : X} (p : s.P x)
     (h : SpinC) (w : DeterminantModel n) :
@@ -298,7 +334,8 @@ theorem determinantLineChargeConjEquiv_mk (s : SpinCStructure F V n) {x : X} (p 
     LinearIsometryEquiv.symm_apply_apply]
   exact hs
 
-/-- **The comparison of determinant lines at `[p, 1]`**: `[[p, 1], w] ↦ [p, conj w]`. -/
+/-- *The comparison of determinant lines at $`[p, 1]`*:
+$`[[p, 1], w] \mapsto [p, \operatorname{conj}(w)]`. -/
 @[simp]
 theorem determinantLineChargeConjEquiv_inl (s : SpinCStructure F V n) {x : X} (p : s.P x)
     (w : DeterminantModel n) :
@@ -308,14 +345,15 @@ theorem determinantLineChargeConjEquiv_inl (s : SpinCStructure F V n) {x : X} (p
         (DeterminantModel.toComplex.symm (starRingEnd ℂ (DeterminantModel.toComplex w))) := by
   rw [Extend.inl_def, determinantLineChargeConjEquiv_mk, map_one, Circle.coe_one, one_mul]
 
-/-- **The comparison of determinant lines is continuous** on total spaces. -/
+/-- *The comparison of determinant lines is continuous* on total spaces. -/
 theorem continuous_determinantLineChargeConjEquiv (s : SpinCStructure F V n) :
     Continuous fun v : TotalSpace (DeterminantModel n) s.chargeConj.determinantLine ↦
       TotalSpace.mk' (DeterminantModel n) v.proj
         (s.determinantLineChargeConjEquiv v.proj v.snd) :=
   Extend.continuous_associatedEquivOfEquivariant_symm χ hχ DeterminantModel.conj conj_smul
 
-/-- The equivalence `s.chargeConj.chargeConj ≃ s` sends `[[p, 1], 1]` to `p`. -/
+/-- The equivalence $`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s` sends
+$`[[p, 1], 1]` to {lean}`p`. -/
 @[simp]
 theorem chargeConjChargeConjEquiv_toEquiv_inl_inl (s : SpinCStructure F V n) (x : X)
     (p : s.P x) :
@@ -323,11 +361,12 @@ theorem chargeConjChargeConjEquiv_toEquiv_inl_inl (s : SpinCStructure F V n) (x 
   rw [Extend.inl_def, Extend.inl_def, chargeConjChargeConjEquiv_toEquiv_mk, map_one, mul_one,
     op_one, one_smul]
 
-/-- **Charge conjugation of determinant lines is involutive**: conjugating twice,
-`L(s.chargeConj.chargeConj) ≃ L(s.chargeConj) ≃ L(s)`, is the identification of determinant lines
-induced by the equivalence `s.chargeConj.chargeConj ≃ s`
-(`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`). In frames both send `[[[p, 1], 1], w]` to
-`[p, w]`, since `conj (conj w) = w`. -/
+/-- *Charge conjugation of determinant lines is involutive*: conjugating twice,
+$`L(\operatorname{chargeConj}(\operatorname{chargeConj}(s))) \simeq L(\operatorname{chargeConj}(s)) \simeq L(s)`,
+is the identification of determinant lines induced by the equivalence
+$`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`
+({name}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`). In frames both send $`[[[p, 1], 1], w]`
+to $`[p, w]`, since $`\operatorname{conj}(\operatorname{conj}(w)) = w`. -/
 theorem determinantLineChargeConjEquiv_determinantLineChargeConjEquiv (s : SpinCStructure F V n)
     (x : X) (z : s.chargeConj.chargeConj.determinantLine x) :
     s.determinantLineChargeConjEquiv x (s.chargeConj.determinantLineChargeConjEquiv x z) =
@@ -359,9 +398,10 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [Nor
 
 namespace SpinCStructure
 
-/-- **The first Chern class of the charge conjugate is the negative**: `c₁(s.chargeConj) = -c₁(s)`
-in `H²(X; ℤ)`, since the determinant line of `s.chargeConj` is the complex conjugate of that of
-`s` (`TauCeti.SpinCStructure.determinantLineChargeConjEquiv`). -/
+/-- *The first Chern class of the charge conjugate is the negative*:
+$`c_1(\operatorname{chargeConj}(s)) = -c_1(s)` in $`H^2(X; \mathbb{Z})`, since the determinant line
+of {lean}`s.chargeConj` is the complex conjugate of that of {lean}`s`
+({name}`TauCeti.SpinCStructure.determinantLineChargeConjEquiv`). -/
 @[simp]
 theorem firstChernClass_chargeConj (s : SpinCStructure F V n) :
     s.chargeConj.firstChernClass = -s.firstChernClass := by
@@ -406,24 +446,28 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
 namespace SpinCStructure
 
 omit [Fact (Module.finrank ℝ V = 4)] in
-/-- **The vector frame of `[p, 1]`** in the charge conjugate of a `Spinᶜ` structure of rank four
-is the vector frame `κ_p` of `p`. -/
+/-- *The vector frame of $`[p, 1]`* in the charge conjugate of a $`\operatorname{Spin}^c` structure
+of rank four is the vector frame $`\kappa_p` of {lean}`p`. -/
 @[simp]
 theorem vectorFrame_chargeConj_inl (s : SpinCStructure F E 4) {x : X} (p : s.P x) :
     s.chargeConj.vectorFrame b (Extend.inl χ₄ hχ₄ p) = s.vectorFrame b p :=
   vectorFrame_eq_of_frameAt_eq (frameAt_chargeConj_inl s p)
 
-/-- **Charge conjugation of spinors** `ψ ↦ j ψ`: the fibrewise conjugate-linear isometric
-isomorphism `W^ε(s)_x ≃ W'^ε'(s.chargeConj)_x` from the half-spinors of a `Spinᶜ` structure of rank
-four to those of its charge conjugate, induced by a conjugate-linear isometric equivalence
-`j : W ≃ W'` of the model Hermitian Clifford modules commuting with Clifford multiplication, such
-as the quaternionic structure of the spinors, with `ε' = conj ε`. In frames it is
-`[p, ψ] ↦ [[p, 1], j ψ]` (`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_mk`), which is
-well defined because `j (g • ψ) = χ(g) • j ψ` for charge conjugation `χ` of `Spinᶜ(4)`
-(`Orientation.HalfSpinModel.conjEquiv_smul`): it is the associated map of the `χ`-equivariant
-model map `j` (`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`). It is continuous on
-total spaces (`TauCeti.SpinCStructure.continuous_halfSpinorBundleChargeConjEquiv`) and commutes
-with Clifford multiplication (`TauCeti.SpinCStructure.cliffordMul_halfSpinorBundleChargeConjEquiv`).
+/-- *Charge conjugation of spinors* $`\psi \mapsto j \psi`: the fibrewise conjugate-linear isometric
+isomorphism $`W^{\varepsilon}(s)_x \simeq {W'}^{\varepsilon'}(\operatorname{chargeConj}(s))_x` from
+the half-spinors of a $`\operatorname{Spin}^c` structure of rank four to those of its charge
+conjugate, induced by a conjugate-linear isometric equivalence $`j : W \simeq W'` of the model
+Hermitian Clifford modules commuting with Clifford multiplication, such as the quaternionic
+structure of the spinors, with $`\varepsilon' = \operatorname{conj}(\varepsilon)`. In frames it is
+$`[p, \psi] \mapsto [[p, 1], j \psi]`
+({forward}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv_mk`), which is well defined
+because $`j (g \cdot \psi) = \chi(g) \cdot j \psi` for charge conjugation $`\chi` of
+$`\operatorname{Spin}^c(4)` ({name}`Orientation.HalfSpinModel.conjEquiv_smul`): it is the associated
+map of the $`\chi`-equivariant model map {lean}`j`
+({name}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`). It is continuous on total
+spaces ({forward}`TauCeti.SpinCStructure.continuous_halfSpinorBundleChargeConjEquiv`) and commutes
+with Clifford multiplication
+({forward}`TauCeti.SpinCStructure.cliffordMul_halfSpinorBundleChargeConjEquiv`).
 -/
 def halfSpinorBundleChargeConjEquiv (s : SpinCStructure F E 4) (x : X) :
     s.halfSpinorBundle o hQV b ρ hρ ε x ≃ₗᵢ⋆[ℂ]
@@ -440,8 +484,8 @@ def halfSpinorBundleChargeConjEquiv (s : SpinCStructure F E 4) (x : X) :
       (((Orientation.HalfSpinModel.conjEquiv hρ hρ' j hj hε).norm_map ψ).trans
         (AssociatedBundle.norm_mk p ψ).symm)
 
-/-- **Charge conjugation of spinors in a frame**: `[p, ψ] ↦ [[p, 1], j ψ]` for every point `p` of
-the principal bundle over `x`. -/
+/-- *Charge conjugation of spinors in a frame*: $`[p, \psi] \mapsto [[p, 1], j \psi]` for every
+point {lean}`p` of the principal bundle over {lean}`x`. -/
 @[simp]
 theorem halfSpinorBundleChargeConjEquiv_mk (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (ψ : o.HalfSpinModel hQV b ρ hρ ε) :
@@ -452,8 +496,9 @@ theorem halfSpinorBundleChargeConjEquiv_mk (s : SpinCStructure F E 4) {x : X} (p
   Extend.associatedEquivOfEquivariant_mk χ₄ hχ₄ _
     (Orientation.HalfSpinModel.conjEquiv_smul hρ hρ' j hj hε) p ψ
 
-/-- **The inverse of charge conjugation of spinors in a frame**: `[[p, h], φ] ↦ [p, j⁻¹ (h φ)]`
-for every point `[p, h]` of the principal bundle of the charge conjugate over `x`. -/
+/-- *The inverse of charge conjugation of spinors in a frame*:
+$`[[p, h], \varphi] \mapsto [p, j^{-1}(h(\varphi))]` for every point $`[p, h]` of the principal
+bundle of the charge conjugate over {lean}`x`. -/
 @[simp]
 theorem halfSpinorBundleChargeConjEquiv_symm_mk (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (h : SpinC₄) (φ : o.HalfSpinModel hQV b ρ' hρ' ε') :
@@ -465,7 +510,8 @@ theorem halfSpinorBundleChargeConjEquiv_symm_mk (s : SpinCStructure F E 4) {x : 
   Extend.associatedEquivOfEquivariant_symm_mk χ₄ hχ₄ _
     (Orientation.HalfSpinModel.conjEquiv_smul hρ hρ' j hj hε) p h φ
 
-/-- **The inverse of charge conjugation of spinors at `[p, 1]`**: `[[p, 1], ψ] ↦ [p, j⁻¹ ψ]`. -/
+/-- *The inverse of charge conjugation of spinors at $`[p, 1]`*:
+$`[[p, 1], \psi] \mapsto [p, j^{-1} \psi]`. -/
 @[simp]
 theorem halfSpinorBundleChargeConjEquiv_symm_mk_inl (s : SpinCStructure F E 4) {x : X}
     (p : s.P x) (ψ : o.HalfSpinModel hQV b ρ' hρ' ε') :
@@ -475,7 +521,7 @@ theorem halfSpinorBundleChargeConjEquiv_symm_mk_inl (s : SpinCStructure F E 4) {
         ((Orientation.HalfSpinModel.conjEquiv hρ hρ' j hj hε).symm ψ) := by
   rw [Extend.inl_def, halfSpinorBundleChargeConjEquiv_symm_mk, one_smul]
 
-/-- **Charge conjugation of spinors is continuous** on total spaces. -/
+/-- *Charge conjugation of spinors is continuous* on total spaces. -/
 theorem continuous_halfSpinorBundleChargeConjEquiv (s : SpinCStructure F E 4) :
     Continuous fun v : TotalSpace (o.HalfSpinModel hQV b ρ hρ ε)
         (s.halfSpinorBundle o hQV b ρ hρ ε) ↦
@@ -484,7 +530,7 @@ theorem continuous_halfSpinorBundleChargeConjEquiv (s : SpinCStructure F E 4) :
   Extend.continuous_associatedEquivOfEquivariant χ₄ hχ₄ _
     (Orientation.HalfSpinModel.conjEquiv_smul hρ hρ' j hj hε)
 
-/-- **The inverse of charge conjugation of spinors is continuous** on total spaces. -/
+/-- *The inverse of charge conjugation of spinors is continuous* on total spaces. -/
 theorem continuous_halfSpinorBundleChargeConjEquiv_symm (s : SpinCStructure F E 4) :
     Continuous fun v : TotalSpace (o.HalfSpinModel hQV b ρ' hρ' ε')
         (s.chargeConj.halfSpinorBundle o hQV b ρ' hρ' ε') ↦
@@ -493,9 +539,10 @@ theorem continuous_halfSpinorBundleChargeConjEquiv_symm (s : SpinCStructure F E 
   Extend.continuous_associatedEquivOfEquivariant_symm χ₄ hχ₄ _
     (Orientation.HalfSpinModel.conjEquiv_smul hρ hρ' j hj hε)
 
-/-- **Charge conjugation of spinors commutes with Clifford multiplication**:
-`c(v) (j ψ) = j (c(v) ψ)` for `c(v) : W^ε(s)_x → W^{-ε}(s)_x` and
-`c(v) : W'^ε'(s.chargeConj)_x → W'^{-ε'}(s.chargeConj)_x`. -/
+/-- *Charge conjugation of spinors commutes with Clifford multiplication*:
+$`c(v) (j \psi) = j (c(v) \psi)` for $`c(v) : W^{\varepsilon}(s)_x \to W^{-\varepsilon}(s)_x` and
+$`c(v) : {W'}^{\varepsilon'}(\operatorname{chargeConj}(s))_x \to {W'}^{-\varepsilon'}(\operatorname{chargeConj}(s))_x`.
+-/
 theorem cliffordMul_halfSpinorBundleChargeConjEquiv (s : SpinCStructure F E 4) {δ δ' : ℂ}
     (hδ : δ = -ε) (hδ' : δ' = -ε') {x : X} (v : E x) (ψ : s.halfSpinorBundle o hQV b ρ hρ ε x) :
     s.chargeConj.cliffordMul o hQV b ρ' hρ' hδ' x v
@@ -508,11 +555,11 @@ theorem cliffordMul_halfSpinorBundleChargeConjEquiv (s : SpinCStructure F E 4) {
   rw [s.chargeConj.cliffordMul_mk hδ' (Extend.inl χ₄ hχ₄ p), vectorFrame_chargeConj_inl,
     Orientation.HalfSpinModel.cliffordMul_conjEquiv]
 
-/-- **Charge conjugation of spinors is natural**: for an equivalence `φ : s ≃ t` of `Spinᶜ`
-structures of rank four, charge conjugating the image of a spinor under `φ` gives the image of its
-charge conjugate under the induced equivalence of charge conjugates
-(`TauCeti.OrthonormalFrameLift.Equiv.chargeConj`). In frames both send `[p, ψ]` to
-`[[φ p, 1], j ψ]`. -/
+/-- *Charge conjugation of spinors is natural*: for an equivalence $`\varphi : s \simeq t` of
+$`\operatorname{Spin}^c` structures of rank four, charge conjugating the image of a spinor under
+{lean}`φ` gives the image of its charge conjugate under the induced equivalence of charge conjugates
+({name}`TauCeti.OrthonormalFrameLift.Equiv.chargeConj`). In frames both send $`[p, \psi]` to
+$`[[\varphi p, 1], j \psi]`. -/
 theorem halfSpinorBundleChargeConjEquiv_associatedContinuousLinearEquiv
     {s t : SpinCStructure F E 4} (φ : s.Equiv t) {x : X}
     (ψ : s.halfSpinorBundle o hQV b ρ hρ ε x) :
@@ -536,10 +583,13 @@ variable {W'' : Type*} [NormedAddCommGroup W''] [InnerProductSpace ℂ W''] [Fin
   (j' : W' ≃ₗᵢ⋆[ℂ] W'') (hj' : ∀ v w, j' (ρ' (ι Q v) w) = ρ'' (ι Q v) (j' w)) {ε'' : ℂ}
   (hε' : starRingEnd ℂ ε' = ε'')
 
-/-- **Charge conjugating spinors twice, in a frame.** Charge conjugation by `j` followed by charge
-conjugation by `j'`, `W^ε(s) ≃ W'^ε'(s.chargeConj) ≃ W''^ε''(s.chargeConj.chargeConj)`, read in
-`s` through the equivalence `s.chargeConj.chargeConj ≃ s`
-(`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`), is `[p, ψ] ↦ [p, j' (j ψ)]`. -/
+/-- *Charge conjugating spinors twice, in a frame.* Charge conjugation by {lean}`j` followed by
+charge conjugation by {lean}`j'`,
+$`W^{\varepsilon}(s) \simeq {W'}^{\varepsilon'}(\operatorname{chargeConj}(s)) \simeq {W''}^{\varepsilon''}(\operatorname{chargeConj}(\operatorname{chargeConj}(s)))`,
+read in {lean}`s` through the equivalence
+$`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`
+({name}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`), is
+$`[p, \psi] \mapsto [p, j'(j(\psi))]`. -/
 theorem chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_mk (s : SpinCStructure F E 4)
     {x : X} (p : s.P x) (ψ : o.HalfSpinModel hQV b ρ hρ ε) :
     s.chargeConjChargeConjEquiv.associatedContinuousLinearEquiv ℂ
@@ -555,12 +605,13 @@ theorem chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_mk (s : SpinCS
   exact (PrincipalBundle.Equiv.associatedContinuousLinearEquiv_mk _ _ _).trans
     (congrArg (AssociatedBundle.mk SpinC₄ · _) (s.chargeConjChargeConjEquiv_toEquiv_inl_inl x p))
 
-/-- **Charge conjugation of spinors is involutive modulo the central gauge group.** If
-`j' ∘ j = -1`, as for the quaternionic structure `j` of the spinors, where `j' = j` and `j² = -1`,
-then charge conjugating twice, `W^ε(s) ≃ W'^ε'(s.chargeConj) ≃ W^ε(s.chargeConj.chargeConj)`, read
-in `s` through `s.chargeConj.chargeConj ≃ s`, is `ψ ↦ -ψ`. This is the action of the central gauge
-transformation `-1 = [1, -1]` of `Spinᶜ(4)`
-(`TauCeti.SpinCStructure.mk_ofCircle_smul_halfSpinorBundle`). -/
+/-- *Charge conjugation of spinors is involutive modulo the central gauge group.* If
+$`j' \circ j = -1`, as for the quaternionic structure {lean}`j` of the spinors, where $`j' = j` and
+$`j^2 = -1`, then charge conjugating twice,
+$`W^{\varepsilon}(s) \simeq {W'}^{\varepsilon'}(\operatorname{chargeConj}(s)) \simeq W^{\varepsilon}(\operatorname{chargeConj}(\operatorname{chargeConj}(s)))`,
+read in {lean}`s` through $`\operatorname{chargeConj}(\operatorname{chargeConj}(s)) \simeq s`, is
+$`\psi \mapsto -\psi`. This is the action of the central gauge transformation $`-1 = [1, -1]` of
+$`\operatorname{Spin}^c(4)` ({name}`TauCeti.SpinCStructure.mk_ofCircle_smul_halfSpinorBundle`). -/
 theorem chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg
     (s : SpinCStructure F E 4) (j' : W' ≃ₗᵢ⋆[ℂ] W)
     (hj' : ∀ v w, j' (ρ' (ι Q v) w) = ρ (ι Q v) (j' w)) (hε' : starRingEnd ℂ ε' = ε)

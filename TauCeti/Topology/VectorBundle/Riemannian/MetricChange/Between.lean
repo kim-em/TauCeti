@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Naturality
 public import TauCeti.Topology.VectorBundle.Riemannian.MetricChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical transport between continuous Riemannian metrics
 
-Two continuous positive metrics `h` and `k` on a finite-dimensional real vector bundle determine
-an intrinsic fibrewise linear transport from `h` to `k`. It is positive and self-adjoint for `h`,
+Two continuous positive metrics $`h` and $`k` on a finite-dimensional real vector bundle determine
+an intrinsic fibrewise linear transport from $`h` to $`k`. It is positive and self-adjoint for $`h`,
 and preserves the two metrics. The construction is the inverse square root of the relative Riesz
-operator, expressed on the original fibres by `ContinuousLinearMap.metricChangeBetween`.
+operator, expressed on the original fibres by {name}`ContinuousLinearMap.metricChangeBetween`.
 
-`Bundle.ContinuousRiemannianMetric.metricChangeBetweenHomeomorph` bundles this transport as a
-homeomorphism of the original total space over the identity of the base. Its inverse is the
-canonical transport with the metrics interchanged. Continuity is proved in ordinary linear
-bundle charts, using coordinate independence of the canonical transport; the auxiliary fibre
-inner products need not vary continuously.
+{forward}`Bundle.ContinuousRiemannianMetric.metricChangeBetweenHomeomorph` bundles this transport as
+a homeomorphism of the original total space over the identity of the base. Its inverse is the
+canonical transport with the metrics interchanged. Continuity is proved in ordinary linear bundle
+charts, using coordinate independence of the canonical transport; the auxiliary fibre inner products
+need not vary continuously.
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Chapter 1
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Chapter 1
   (positive square roots and congruences of inner products).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974, §2
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974, §2
   (Euclidean vector bundles).
 -/
 
@@ -164,8 +167,8 @@ theorem inner_metricChangeBetween_metricChangeBetween (b : B) (u v : E b) :
     (h.isStrictlyPositive_continuousLinearMapOfBilin_inner b)
     (k.isStrictlyPositive_continuousLinearMapOfBilin_inner b) u v
 
-/-- The successive changes from the reference metric to `h` and then to `k` agree with the
-change directly to `k` after the canonical orthogonal correction in the reference metric.
+/-- The successive changes from the reference metric to {lean}`h` and then to {lean}`k` agree with
+the change directly to {lean}`k` after the canonical orthogonal correction in the reference metric.
 In general the correction is nontrivial. -/
 theorem metricChangeBetweenHomeomorph_apply_metricChangeHomeomorph
     [IsContinuousRiemannianBundle F E] (p : TotalSpace F E) :

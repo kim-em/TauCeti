@@ -11,67 +11,71 @@ public import TauCeti.Topology.VectorBundle.Orientation.Cover.Character.Twist
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.UniversalCover
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Lift
 public import TauCeti.Topology.VectorBundle.Thom.QuotientCovering.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom isomorphism with coefficients in an arbitrary local system
 
-Let `E → B` be a real vector bundle of rank `r` over a path-connected, locally path-connected and
-semilocally simply connected base `B`, with Thom pair `(E, E₀)`, projection `π : E → B` and
-orientation local system `o(E)` (`TauCeti.VectorBundleOrientationCover.signLocalSystem`). For
-every commutative ring `k` and every local system `L` of `k`-modules on `B`, this file proves the
-Thom isomorphism with local coefficients
+Let $`E \to B` be a real vector bundle of rank $`r` over a path-connected, locally path-connected
+and semilocally simply connected base $`B`, with Thom pair $`(E, E_0)`, projection $`\pi : E \to B`
+and orientation local system $`o(E)` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`).
+For every commutative ring $`k` and every local system $`L` of $`k`-modules on $`B`, this file
+proves the Thom isomorphism with local coefficients
 
-`H_{q + r}(E, E₀; π^*L) ≅ H_q(B; L ⊗ o(E))`
+$`H_{q + r}(E, E_0; \pi^*L) \cong H_q(B; L \otimes o(E))`
 
-(`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_thomPair_iso_twistedHomology`).
-No orientation of `E` and no hypothesis on `2` in `k` is needed, `ℤ` included. For constant `L`
-the two sides are those of the Thom isomorphism with orientation-twisted coefficients
-(`nonempty_singularHomology_thomPair_iso_twistedHomology_signLocalSystem`, in the same namespace),
-which holds over every base. For an oriented bundle `o(E)` is trivial
-(`TauCeti.VectorBundleOrientation.signLocalSystemIso`), and the right-hand side is `H_q(B; L)`.
+({forward}`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_thomPair_iso_twistedHomology`).
+No orientation of $`E` and no hypothesis on $`2` in $`k` is needed, $`\mathbb{Z}` included. For
+constant $`L` the two sides are those of the Thom isomorphism with orientation-twisted coefficients
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Descent")}`TauCeti.VectorBundleOrientationCover.nonempty_singularHomology_thomPair_iso_twistedHomology_signLocalSystem`,
+in the same namespace), which holds over every base. For an oriented bundle $`o(E)` is trivial
+({name}`TauCeti.VectorBundleOrientation.signLocalSystemIso`), and the right-hand side is
+$`H_q(B; L)`.
 
-The proof descends an equivariant Thom isomorphism along the universal cover `p : U → B`, on
-which the fundamental group `π₁(B, b₀)` acts by deck transformations.
+The proof descends an equivariant Thom isomorphism along the universal cover $`p : U \to B`, on
+which the fundamental group $`\pi_1(B, b_0)` acts by deck transformations.
 
-* The group `π₁(B, b₀)` acts on the total space of the pull-back `p^*E` by moving base points and
-  keeping vectors (`Bundle.Pullback.totalSpaceMulAction`), and the Thom pair `(E, E₀)` is the
-  quotient of the Thom pair of `p^*E` by this free action
-  (`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`,
-  `TauCeti.isQuotientCoveringMap_pullbackThomPairMap_snd`).
-* Since `U` is simply connected, `p` lifts to the orientation double cover of `E`, equivariantly
-  along the orientation character `w₁ : π₁(B, b₀) →* ℤˣ`
-  (`TauCeti.VectorBundleOrientationCover.exists_lift_universalCover`). So `p^*E` has a Thom
-  cocycle that the deck transformations multiply by `w₁`, and for every representation `D` of
-  `π₁(B, b₀)` the equivariant Thom isomorphism descends to
-  `H_{q + r}(E, E₀; L_D) ≅ H_q(B; L_{D ⊗ k_{w₁}})`
-  (`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_iso_twistedHomology_of_lift`),
-  where `L_D` and `L_{D ⊗ k_{w₁}}` are the associated local systems on `E` and on `B`.
-* For `D` the monodromy representation of `L` at `b₀`, the local system `L_D` on `E` is `π^*L`
-  (`TauCeti.UniversalCover.thomPairAssociatedLocalSystemMonodromyIso`) and `L_{D ⊗ k_{w₁}}` is
-  `L ⊗ o(E)`
-  (`TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso`).
+* The group $`\pi_1(B, b_0)` acts on the total space of the pull-back $`p^*E` by moving base points
+  and keeping vectors ({name}`Bundle.Pullback.totalSpaceMulAction`), and the Thom pair $`(E, E_0)`
+  is the quotient of the Thom pair of $`p^*E` by this free action
+  ({name}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`,
+  {name}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_snd`).
+* Since $`U` is simply connected, $`p` lifts to the orientation double cover of $`E`, equivariantly
+  along the orientation character $`w_1`, a monoid homomorphism from $`\pi_1(B, b_0)` to
+  $`\mathbb{Z}^\times` ({name}`TauCeti.VectorBundleOrientationCover.exists_lift_universalCover`). So
+  $`p^*E` has a Thom cocycle that the deck transformations multiply by $`w_1`, and for every
+  representation $`D` of $`\pi_1(B, b_0)` the equivariant Thom isomorphism descends to
+  $`H_{q + r}(E, E_0; L_D) \cong H_q(B; L_{D \otimes k_{w_1}})`
+  ({name}`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_iso_twistedHomology_of_lift`),
+  where $`L_D` and $`L_{D \otimes k_{w_1}}` are the associated local systems on $`E` and on $`B`.
+* For $`D` the monodromy representation of $`L` at $`b_0`, the local system $`L_D` on $`E` is
+  $`\pi^*L` ({name}`TauCeti.UniversalCover.thomPairAssociatedLocalSystemMonodromyIso`) and
+  $`L_{D \otimes k_{w_1}}` is $`L \otimes o(E)`
+  ({name}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso`).
 
-The hypotheses on `B` are those of the universal cover. The base, the fibres, the ring and the
-local system lie in one universe, as representations of `π₁(B, b₀)` and their associated local
+The hypotheses on $`B` are those of the universal cover. The base, the fibres, the ring and the
+local system lie in one universe, as representations of $`\pi_1(B, b_0)` and their associated local
 systems require. The model fibre may lie in any universe: the bundle is first read with the model
-fibre `ULift (ι → ℝ)` in the universe of `B`
-(`VectorBundle.exists_modelFiber_of_continuousLinearEquiv`), which changes neither its Thom pair
-(`TauCeti.thomPairModelFiberIso`) nor its orientation local system
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`).
+fibre $`\operatorname{ULift}(\iota \to \mathbb{R})` in the universe of $`B`
+({name}`VectorBundle.exists_modelFiber_of_continuousLinearEquiv`), which changes neither its Thom
+pair ({name}`TauCeti.thomPairModelFiberIso`) nor its orientation local system
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`).
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_thomPair_iso_twistedHomology`:
-  `H_{q + r}(E, E₀; π^*L) ≅ H_q(B; L ⊗ o(E))` for every local system `L` on `B`.
+* {forward}`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_thomPair_iso_twistedHomology`:
+  $`H_{q + r}(E, E_0; \pi^*L) \cong H_q(B; L \otimes o(E))` for every local system $`L` on $`B`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 5, Section 7 (the Thom
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 5, Section 7 (the Thom
   isomorphism with local coefficients).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.H (local
-  coefficient systems and modules over the group ring of `π₁`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.H (local
+  coefficient systems and modules over the group ring of $`\pi_1`).
 -/
 
 public section
@@ -89,7 +93,7 @@ variable {B : Type u} [TopologicalSpace B] {E : B → Type u} [∀ b, AddCommMon
   [LocallyPathConnectedSpace B] [PathConnectedSpace B] [SemilocallySimplyConnectedSpace B]
 
 /-- The Thom isomorphism with local coefficients for a model fibre in the universe of the base,
-which the acting group `π₁(B, b₀)` and its representations require. -/
+which the acting group $`\pi_1(B, b_0)` and its representations require. -/
 private theorem nonempty_twistedHomology_thomPair_iso_twistedHomology_aux {F : Type u}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
@@ -140,12 +144,13 @@ private theorem nonempty_twistedHomology_thomPair_iso_twistedHomology_aux {F : T
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **The Thom isomorphism with coefficients in an arbitrary local system.** Let `E → B` be a real
-vector bundle of rank `r` over a path-connected, locally path-connected and semilocally simply
-connected base `B`, with projection `π`, Thom pair `(E, E₀)` and orientation local system `o(E)`,
-and let `k` be a commutative ring, `ℤ` included. For every local system `L` of `k`-modules on `B`
-and every `q`, `H_{q + r}(E, E₀; π^*L) ≅ H_q(B; L ⊗ o(E))`. No orientation of `E` is needed, and
-the model fibre may lie in any universe. -/
+/-- *The Thom isomorphism with coefficients in an arbitrary local system.* Let $`E \to B` be a real
+vector bundle of rank $`r` over a path-connected, locally path-connected and semilocally simply
+connected base {lean}`B`, with projection $`\pi`, Thom pair $`(E, E_0)` and orientation local system
+$`o(E)`, and let {lean}`k` be a commutative ring, $`\mathbb{Z}` included. For every local system
+{lean}`L` of {lean}`k`-modules on {lean}`B` and every {lean}`q`,
+$`H_{q + r}(E, E_0; \pi^*L) \cong H_q(B; L \otimes o(E))`. No orientation of {lean}`E` is needed,
+and the model fibre may lie in any universe. -/
 theorem nonempty_twistedHomology_thomPair_iso_twistedHomology
     (hι : Fintype.card ι = finrank ℝ F) (k : Type u) [CommRing k]
     (L : LocalCoefficientSystem.{u, u, u} k (TopCat.of B)) (q : ℕ) :

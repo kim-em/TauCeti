@@ -14,95 +14,100 @@ import TauCeti.AlgebraicTopology.Singular.MayerVietoris.FiniteUnion
 import TauCeti.Topology.Category.TopCat.Limits.Basic
 import TauCeti.Topology.Connected.PathConnected
 import TauCeti.Topology.VectorBundle.Orientation.ThomClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the Thom pair in the rank degree
 
-Let `E → B` be a real vector bundle of rank `r` over an arbitrary base, with Thom pair `(E, E₀)`,
-and let `K` be a commutative ring. The relative homology `Hₙ(E, E₀; K)` vanishes for `n < r`
-(`TauCeti.isZero_singularHomology_thomPair`). This file computes the first group that does not
-vanish,
+Let $`E \to B` be a real vector bundle of rank $`r` over an arbitrary base, with Thom pair
+$`(E, E_0)`, and let $`K` be a commutative ring. The relative homology $`H_n(E, E_0; K)` vanishes
+for $`n < r` ({name}`TauCeti.isZero_singularHomology_thomPair`). This file computes the first group
+that does not vanish,
 
-`Hᵣ(E, E₀; K) ≅ H₀(B; K)`,
+$`H_r(E, E_0; K) \cong H_0(B; K)`,
 
 in two cases:
 
-* when `1` is the only unit of `K`, such as `ZMod 2`, for every bundle
-  (`TauCeti.thomPairSingularHomologyFinrankIso`). The isomorphism sends the class of the fibre over
-  a point `b`, the image of a generator of `Hᵣ(E_b, E_b ∖ {0}; K) ≅ K` under the inclusion of the
-  fibre pair, to the class of the point `b`
-  (`TauCeti.thomPairSingularHomologyFinrankIso_hom_apply`).
-  No orientation is needed: since `1` is the only unit of `K`, the module
-  `Hᵣ(E_b, E_b ∖ {0}; K) ≅ K` has a single generator, so the fibre classes do not depend on any
-  choice.
-* for an oriented bundle and every commutative ring `K`, for instance `ℤ`
-  (`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`). Here the fibre classes
-  are chosen by the orientation: fixing an orientation `ω` of the model fibre `F` and a generator
-  `γ` of `Hᵣ(F, F ∖ {0}; K)`, the fibre class over `b` is the class which a linear trivialization
-  reads as `γ` if it reads the orientation of `E_b` as `ω`, and as `-γ` otherwise. Two linear
-  trivializations induce maps `Hᵣ(E_b, E_b ∖ {0}) ⟶ Hᵣ(F, F ∖ {0})` differing by the sign of the
-  determinant of their coordinate change
-  (`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul`), and this
-  sign is `+1` exactly when they read the orientation alike
-  (`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_of_mapOrientation_eq`), so
-  this class does not depend on the trivialization.
+* when $`1` is the only unit of $`K`, such as {lean}`ZMod 2`, for every bundle
+  ({forward}`TauCeti.thomPairSingularHomologyFinrankIso`). The isomorphism sends the class of the
+  fibre over a point $`b`, the image of a generator of $`H_r(E_b, E_b \setminus \{0\}; K) \cong K`
+  under the inclusion of the fibre pair, to the class of the point $`b`
+  ({forward}`TauCeti.thomPairSingularHomologyFinrankIso_hom_apply`). No orientation is needed: since
+  $`1` is the only unit of $`K`, the module $`H_r(E_b, E_b \setminus \{0\}; K) \cong K` has a single
+  generator, so the fibre classes do not depend on any choice.
+* for an oriented bundle and every commutative ring $`K`, for instance $`\mathbb{Z}`
+  ({forward}`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`). Here the fibre
+  classes are chosen by the orientation: fixing an orientation $`\omega` of the model fibre $`F` and
+  a generator $`\gamma` of $`H_r(F, F \setminus \{0\}; K)`, the fibre class over $`b` is the class
+  which a linear trivialization reads as $`\gamma` if it reads the orientation of $`E_b` as
+  $`\omega`, and as $`-\gamma` otherwise. Two linear trivializations induce maps
+  $`H_r(E_b, E_b \setminus \{0\}) \longrightarrow H_r(F, F \setminus \{0\})` differing by the sign
+  of the determinant of their coordinate change
+  ({name}`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_sign_det_smul`), and
+  this sign is $`+1` exactly when they read the orientation alike
+  ({name}`Bundle.Trivialization.singularHomologyMap_complZeroPairIso_hom_eq_of_mapOrientation_eq`),
+  so this class does not depend on the trivialization.
 
-These are the bottom degree of the Thom isomorphism `Hₙ₊ᵣ(E, E₀; K) ≅ Hₙ(B; K)` in homology, with
-coefficients in `ZMod 2` for every bundle and integral coefficients for an oriented one. Attaching
-the disc bundle of `E` along its sphere bundle contributes the relative homology of the Thom pair,
-so for the negative bundle of a Morse–Bott critical submanifold of index `r` this computes the
-relative homology across its critical level in degree `r`, the lowest degree in which it can be
-nonzero.
+These are the bottom degree of the Thom isomorphism $`H_{n+r}(E, E_0; K) \cong H_n(B; K)` in
+homology, with coefficients in {lean}`ZMod 2` for every bundle and integral coefficients for an
+oriented one. Attaching the disc bundle of $`E` along its sphere bundle contributes the relative
+homology of the Thom pair, so for the negative bundle of a Morse–Bott critical submanifold of index
+$`r` this computes the relative homology across its critical level in degree $`r`, the lowest degree
+in which it can be nonzero.
 
 Without an orientation and over an arbitrary ring, the group in the rank degree is
-the zeroth homology of `B` twisted by the orientation local system of `E`; this is
-`TauCeti.Topology.VectorBundle.Orientation.RankDegreeHomology`.
+the zeroth homology of $`B` twisted by the orientation local system of $`E`; this is
+{module -checked}`TauCeti.Topology.VectorBundle.Orientation.RankDegreeHomology`.
 
 ## The proof
 
 Both cases are instances of one argument, for a family of fibre classes which every chosen
-trivialization reads, near each point of its base set, as a generator of `Hᵣ(F, F ∖ {0}; K)`
-multiplied by a locally constant unit. The inverse map `H₀(B; K) ⟶ Hᵣ(E, E₀; K)` is defined on the
-classes of points, which generate `H₀(B; K)`: it sends the class of `b` to the fibre class over
-`b`. This is well defined because the fibre classes are constant along paths in the base. Over a
-subset `W` of the base set of a linear trivialization, the trivialization identifies the Thom pair
-`(E|_W, E₀|_W)` with the Thom pair of the product bundle `W × F`, whose homology in degree `r` is
-`H₀(W; K)` (`TauCeti.prodThomPairSingularHomologyIso`), and this identification sends the fibre
-class over a point to the class of the point multiplied by its unit; multiplying the class of each
-point by a unit that is constant along paths is an automorphism of `H₀(W; K)`, so the map is an
-isomorphism over `W`. The Mayer–Vietoris sequence of the Thom pairs over two open sets
-(`TauCeti.singularHomology_thomPairOver_mayerVietoris_exact`) ends in degree `r`, since the
+trivialization reads, near each point of its base set, as a generator of
+$`H_r(F, F \setminus \{0\}; K)` multiplied by a locally constant unit. The inverse map
+$`H_0(B; K) \longrightarrow H_r(E, E_0; K)` is defined on the classes of points, which generate
+$`H_0(B; K)`: it sends the class of $`b` to the fibre class over $`b`. This is well defined because
+the fibre classes are constant along paths in the base. Over a subset $`W` of the base set of a
+linear trivialization, the trivialization identifies the Thom pair $`(E|_W, E_0|_W)` with the Thom
+pair of the product bundle $`W \times F`, whose homology in degree $`r` is $`H_0(W; K)`
+({name}`TauCeti.prodThomPairSingularHomologyIso`), and this identification sends the fibre class
+over a point to the class of the point multiplied by its unit; multiplying the class of each point
+by a unit that is constant along paths is an automorphism of $`H_0(W; K)`, so the map is an
+isomorphism over $`W`. The Mayer–Vietoris sequence of the Thom pairs over two open sets
+({name}`TauCeti.singularHomology_thomPairOver_mayerVietoris_exact`) ends in degree $`r`, since the
 homology vanishes below the rank, so the map is an isomorphism over a finite union of trivializing
 open sets by induction on their number. Singular homology has compact supports, so the homology of
 the base and of the Thom pair are the filtered colimits of their homology over these finite unions,
 and the map is an isomorphism over the whole base. These two steps hold for any such maps into the
-homology of Thom pairs (`TauCeti.isIso_of_isColimit_biUnion_baseSet`).
+homology of Thom pairs ({name}`TauCeti.isIso_of_isColimit_biUnion_baseSet`).
 
 ## Main results
 
-* `TauCeti.singularHomologyMap_prodThomPairFiberMap_complZeroPairPointHom_one`: the fibre inclusion
-  over a point carries the point class of `1` to the class of the point, for any ring `K`.
-* `Bundle.Trivialization.singularHomologyMap_thomPairOverIso_hom_fiberThomPairOverMap`: a linear
-  trivialization reading a fibre class as `c` times the point class of `1` carries its image in
-  `Hᵣ(E|_W, E₀|_W; K)` to `c` times the class of the point.
-* `TauCeti.thomPairSingularHomologyFinrankIso`: `Hᵣ(E, E₀; K) ≅ H₀(B; K)` for `r` the rank and `K`
-  a commutative ring whose only unit is `1`.
-* `TauCeti.thomPairSingularHomologyFinrankIso_hom_apply`: it sends the fibre class over `b` to the
-  class of `b`.
-* `TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`: `Hᵣ(E, E₀; K) ≅ H₀(B; K)`
-  for an oriented bundle and any commutative ring `K`.
-* `VectorBundleOrientation.thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq`
-  and `..._of_mapOrientation_eq_neg`: it sends the class of the fibre pair over `b` read as `γ` by
-  a trivialization to the class of `b`, or to its negative, according to whether the
-  trivialization reads the orientation of `E_b` as `ω` or as `-ω`.
+* {forward}`TauCeti.singularHomologyMap_prodThomPairFiberMap_complZeroPairPointHom_one`: the fibre
+  inclusion over a point carries the point class of $`1` to the class of the point, for any ring
+  $`K`.
+* {forward}`Bundle.Trivialization.singularHomologyMap_thomPairOverIso_hom_fiberThomPairOverMap`: a
+  linear trivialization reading a fibre class as $`c` times the point class of $`1` carries its
+  image in $`H_r(E|_W, E_0|_W; K)` to $`c` times the class of the point.
+* {forward}`TauCeti.thomPairSingularHomologyFinrankIso`: $`H_r(E, E_0; K) \cong H_0(B; K)` for $`r`
+  the rank and $`K` a commutative ring whose only unit is $`1`.
+* {forward}`TauCeti.thomPairSingularHomologyFinrankIso_hom_apply`: it sends the fibre class over
+  $`b` to the class of $`b`.
+* {forward}`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`:
+  $`H_r(E, E_0; K) \cong H_0(B; K)` for an oriented bundle and any commutative ring $`K`.
+* {forward (full := TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq)}`VectorBundleOrientation.thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq`
+  and {name}`TauCeti.VectorBundleOrientation`: it sends the class of the fibre pair over $`b` read
+  as $`\gamma` by a trivialization to the class of $`b`, or to its negative, according to whether
+  the trivialization reads the orientation of $`E_b` as $`\omega` or as $`-\omega`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Lemma 10.3 and the proof of Theorem 10.4 (the induction over finite unions
   of trivializing open sets and the passage to a directed union).
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10 and its proof, which also covers
-  `ℤ/2` coefficients for bundles without an orientation.
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10 and its proof, which also covers
+  $`\mathbb{Z}/2` coefficients for bundles without an orientation.
 -/
 
 public noncomputable section
@@ -118,8 +123,8 @@ section Fiber
 variable (K : Type w) [Ring K] (F : Type w) [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
 
-/-- The fibre inclusion over a point `x` of `W` carries the point class of `1` to the class of `x`
-under `Hᵣ(W × F, W × (F ∖ {0}); K) ≅ H₀(W; K)`. -/
+/-- The fibre inclusion over a point {lean}`x` of {lean}`W` carries the point class of $`1` to the
+class of {lean}`x` under $`H_r(W \times F, W \times (F \setminus \{0\}); K) \cong H_0(W; K)`. -/
 theorem singularHomologyMap_prodThomPairFiberMap_complZeroPairPointHom_one
     {W : Type w} [TopologicalSpace W] (x : W) :
     TopPair.singularHomologyMap (prodThomPairFiberMap F x) (ModuleCat.of K K) (finrank ℝ F)
@@ -138,10 +143,12 @@ variable {K : Type w} [Ring K] {B : Type w} [TopologicalSpace B] {F : Type w}
   [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)] [∀ b, Module ℝ (E b)]
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
 
-/-- Let `e` be a linear trivialization whose base set contains `W`. If `e` reads a class `z` of the
-fibre pair over `x ∈ W` as `c` times the point class of `1`, then the identification of
-`(E|_W, E₀|_W)` with the Thom pair of `W × F` sends the fibre class of `z` to `c` times the class of
-`x` under `Hᵣ(W × F, W × (F ∖ {0}); K) ≅ H₀(W; K)`. -/
+/-- Let {lean}`e` be a linear trivialization whose base set contains {lean}`W`. If {lean}`e` reads a
+class {lean}`z` of the fibre pair over $`x \in W` as {lean}`c` times the point class of $`1`, then
+the identification of $`(E|_W, E_0|_W)` with the Thom pair of $`W \times F` sends the fibre class of
+{lean}`z` to {lean}`c` times the class of {lean}`x` under
+$`H_r(W \times F, W \times (F \setminus \{0\}); K) \cong H_0(W; K)`.
+-/
 theorem _root_.Bundle.Trivialization.singularHomologyMap_thomPairOverIso_hom_fiberThomPairOverMap
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] {W : Set B} (hW : W ⊆ e.baseSet) (x : W)
     {z : ((TopPair.ofSubset (X := TopCat.of (E x)) ({0}ᶜ : Set (E x))).singularHomology
@@ -172,19 +179,22 @@ variable {K : Type w} [CommRing K] {B : Type w} [TopologicalSpace B] {F : Type w
 /-! ### Locally constant families of fibre generators -/
 
 variable (K F E) in
-/-- A family of classes `g b` of the fibre pairs `(E_b, E_b ∖ {0})` which the chosen trivialization
-`trivializationAt F E c` reads, at each point `x` of its base set, as the generator of
-`Hᵣ(F, F ∖ {0}; K)` multiplied by a unit `ε c x`, locally constant in `x`. Such a family is a
-family of generators of the fibre pairs, and the isomorphism `Hᵣ(E, E₀; K) ≅ H₀(B; K)` sends its
-fibre classes to the classes of the points. -/
+/-- A family of classes $`g(b)` of the fibre pairs $`(E_b, E_b \setminus \{0\})` which the chosen
+trivialization $`\operatorname{trivializationAt}(F, E, c)` reads, at each point $`x` of its base
+set, as the generator of $`H_r(F, F \setminus \{0\}; K)` multiplied by a unit $`\varepsilon c x`,
+locally constant in $`x`. Such a family is a family of generators of the fibre pairs, and the
+isomorphism $`H_r(E, E_0; K) \cong H_0(B; K)` sends its fibre classes to the classes of the points.
+-/
 private structure IsLocalFiberGenerator
     (g : ∀ b, ((TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularHomology
       (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K))
     (ε : B → B → Kˣ) : Prop where
-  /-- The unit by which the trivialization at `c` reads `g x` is locally constant in `x`. -/
+  /-- The unit by which the trivialization at {lean}`c` reads $`g(x)` is locally constant in $`x`.
+-/
   eventually_eq (c b : B) (hb : b ∈ (trivializationAt F E c).baseSet) :
     ∀ᶠ x in 𝓝 b, ε c x = ε c b
-  /-- The trivialization at `c` reads `g x` as the generator multiplied by `ε c x`. -/
+  /-- The trivialization at {lean}`c` reads {lean}`g x` as the generator multiplied by
+  {lean}`ε c x`. -/
   map_eq (c x : B) (hx : x ∈ (trivializationAt F E c).baseSet) :
     TopPair.singularHomologyMap ((trivializationAt F E c).continuousLinearEquivAt ℝ x
         hx).complZeroPairIso.hom (ModuleCat.of K K) (finrank ℝ F) (g x) =
@@ -202,14 +212,15 @@ private theorem IsLocalFiberGenerator.eq_of_path (hg : IsLocalFiberGenerator K F
     ((hφ.comp γ.continuous).tendsto t).eventually (hg.eventually_eq c _ (hφc (γ t)))
 
 variable (g) in
-/-- The fibre class over a point `x` of `W`: the image of `g x` in `Hᵣ(E|_W, E₀|_W; K)`. -/
+/-- The fibre class over a point {lean}`x` of {lean}`W`: the image of {lean}`g x` in
+$`H_r(E|_W, E_0|_W; K)`. -/
 private def fiberClassOver (W : Set B) (x : W) :
     ((thomPairOver F E W).singularHomology (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K) :=
   TopPair.singularHomologyMap (fiberThomPairOverMap F E x.property) (ModuleCat.of K K) (finrank ℝ F)
     (g x)
 
 omit [FiniteDimensional ℝ F] [∀ b, Module ℝ (E b)] [VectorBundle ℝ F E] in
-/-- Restricting from `W` to `W'` carries fibre classes to fibre classes. -/
+/-- Restricting from {lean}`W` to {lean}`W'` carries fibre classes to fibre classes. -/
 private theorem singularHomologyMap_thomPairOverMap_fiberClassOver {W W' : Set B} (h : W ⊆ W')
     (x : W) :
     TopPair.singularHomologyMap (thomPairOverMap F E h) (ModuleCat.of K K) (finrank ℝ F)
@@ -217,10 +228,11 @@ private theorem singularHomologyMap_thomPairOverMap_fiberClassOver {W W' : Set B
   rw [fiberClassOver, fiberClassOver, ← ConcreteCategory.comp_apply,
     ← TopPair.singularHomologyMap_comp, fiberThomPairOverMap_comp_thomPairOverMap]
 
-/-- **The fibre classes over a trivializing set are multiples of the classes of the points**: the
-chosen trivialization at `c` identifies `Hᵣ(E|_W, E₀|_W; K)` with
-`Hᵣ(W × F, W × (F ∖ {0}); K) ≅ H₀(W; K)` for `W` in its base set, and this sends the fibre class
-over `x` to the class of `x` multiplied by `ε c x`. -/
+/-- *The fibre classes over a trivializing set are multiples of the classes of the points*: the
+chosen trivialization at {lean}`c` identifies $`H_r(E|_W, E_0|_W; K)` with
+$`H_r(W \times F, W \times (F \setminus \{0\}); K) \cong H_0(W; K)` for {lean}`W` in its base set,
+and this sends the fibre class over {lean}`x` to the class of {lean}`x` multiplied by {lean}`ε c x`.
+-/
 private theorem singularHomologyMap_thomPairOverIso_fiberClassOver
     (hg : IsLocalFiberGenerator K F E g ε) (c : B) {W : Set B}
     (hW : W ⊆ (trivializationAt F E c).baseSet) (x : W) :
@@ -231,9 +243,9 @@ private theorem singularHomologyMap_thomPairOverIso_fiberClassOver
   (trivializationAt F E c).singularHomologyMap_thomPairOverIso_hom_fiberThomPairOverMap hW x
     (hg.map_eq c x (hW x.property))
 
-/-- **The fibre classes are constant along paths**: near each point `b` they are read through the
-chosen trivialization at `b` as multiples of the classes of the points by the locally constant unit
-`ε b`. -/
+/-- *The fibre classes are constant along paths*: near each point $`b` they are read through the
+chosen trivialization at $`b` as multiples of the classes of the points by the locally constant unit
+$`\varepsilon b`. -/
 private theorem fiberClassOver_eq_of_path (hg : IsLocalFiberGenerator K F E g ε) {W : Set B}
     {x y : W} (γ : Path x y) : fiberClassOver g W x = fiberClassOver g W y := by
   refine eq_of_path_of_mono (fun h ↦ TopPair.singularHomologyMap (thomPairOverMap F E h)
@@ -253,8 +265,8 @@ private theorem fiberClassOver_eq_of_path (hg : IsLocalFiberGenerator K F E g ε
   rw [ConcreteCategory.comp_apply, singularHomologyMap_thomPairOverIso_fiberClassOver hg b hW,
     map_smul, Iso.inv_hom_id_apply, x.property.2.2]
 
-/-- The map `H₀(W; K) ⟶ Hᵣ(E|_W, E₀|_W; K)` sending the class of a point to the fibre class over
-it. -/
+/-- The map $`H_0(W; K) \longrightarrow H_r(E|_W, E_0|_W; K)` sending the class of a point to the
+fibre class over it. -/
 private def thomPairOverSingularHomologyFinrankInv (hg : IsLocalFiberGenerator K F E g ε)
     (W : Set B) :
     ((singularHomologyFunctor (ModuleCat.{w} K) 0).obj (ModuleCat.of K K)).obj (TopCat.of W) ⟶
@@ -272,7 +284,7 @@ private theorem singularHomology₀Section_thomPairOverSingularHomologyFinrankIn
   rw [thomPairOverSingularHomologyFinrankInv]
   exact singularHomology₀Section_singularHomology₀Desc (X := TopCat.of W) _ _ _ x
 
-/-- The maps over `W ⊆ W'` commute with the restrictions. -/
+/-- The maps over $`W \subseteq W'` commute with the restrictions. -/
 private theorem thomPairOverSingularHomologyFinrankInv_naturality
     (hg : IsLocalFiberGenerator K F E g ε) {W W' : Set B} (h : W ⊆ W') :
     ((singularHomologyFunctor (ModuleCat.{w} K) 0).obj (ModuleCat.of K K)).map
@@ -289,8 +301,9 @@ private theorem thomPairOverSingularHomologyFinrankInv_naturality
     Subtype.ext ((ContinuousMap.inclusion_apply_coe h x).trans (coe_inclusion h x).symm)]
 
 /-- Over a subset of the base set of a chosen trivialization, the map is an isomorphism: read
-through the trivialization it is the isomorphism `H₀(W) ≅ Hᵣ(W × F, W × (F ∖ {0}))` of the product
-bundle after multiplying the class of each point by its unit. -/
+through the trivialization it is the isomorphism
+$`H_0(W) \cong H_r(W \times F, W \times (F \setminus \{0\}))` of the product bundle after
+multiplying the class of each point by its unit. -/
 private theorem isIso_thomPairOverSingularHomologyFinrankInv_of_subset
     (hg : IsLocalFiberGenerator K F E g ε) (c : B) {W : Set B}
     (hW : W ⊆ (trivializationAt F E c).baseSet) :
@@ -314,7 +327,8 @@ private theorem isIso_thomPairOverSingularHomologyFinrankInv_of_subset
 
 /-! ### The passage to the whole base -/
 
-/-- The map `H₀(B; K) ⟶ Hᵣ(E, E₀; K)` sending the class of a point to the fibre class over it. -/
+/-- The map $`H_0(B; K) \longrightarrow H_r(E, E_0; K)` sending the class of a point to the fibre
+class over it. -/
 private def thomPairSingularHomologyFinrankInv (hg : IsLocalFiberGenerator K F E g ε) :
     ((singularHomologyFunctor (ModuleCat.{w} K) 0).obj (ModuleCat.of K K)).obj (TopCat.of B) ⟶
       (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F) :=
@@ -356,7 +370,7 @@ private theorem thomPairSingularHomologyFinrankInv_restrict (hg : IsLocalFiberGe
     ← TopPair.singularHomologyMap_comp, fiberThomPairOverMap_comp_thomPairOverMap_assoc,
     fiberThomPairOverMap_comp_thomPairOverUnivIso_hom]
 
-/-- **The passage to the whole base**: the homologies of the base and of the Thom pair are the
+/-- *The passage to the whole base*: the homologies of the base and of the Thom pair are the
 filtered colimits of their homologies over the finite unions of the chosen trivializing sets, and
 over these the map is an isomorphism by the Mayer–Vietoris argument. -/
 private theorem isIso_thomPairSingularHomologyFinrankInv (hg : IsLocalFiberGenerator K F E g ε) :
@@ -375,8 +389,8 @@ private theorem isIso_thomPairSingularHomologyFinrankInv (hg : IsLocalFiberGener
           mem_iUnion.2 ⟨b, mem_baseSet_trivializationAt F E b⟩)
     (thomPairSingularHomologyFinrankInv hg) (thomPairSingularHomologyFinrankInv_restrict hg)
 
-/-- The isomorphism `Hᵣ(E, E₀; K) ≅ H₀(B; K)` sending the fibre class of each `g b` to the class of
-`b`. -/
+/-- The isomorphism $`H_r(E, E_0; K) \cong H_0(B; K)` sending the fibre class of each $`g(b)` to the
+class of $`b`. -/
 private def thomPairSingularHomologyFinrankIsoOfIsLocalFiberGenerator
     (hg : IsLocalFiberGenerator K F E g ε) :
     (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F) ≅
@@ -401,7 +415,8 @@ private theorem thomPairSingularHomologyFinrankIsoOfIsLocalFiberGenerator_hom_ap
 /-! ### Coefficients with a single unit -/
 
 variable (K F E) in
-/-- The generator of `Hᵣ(E_b, E_b ∖ {0}; K) ≅ K`, read through the trivialization at `b`. -/
+/-- The generator of $`H_r(E_b, E_b \setminus \{0\}; K) \cong K`, read through the trivialization at
+{lean}`b`. -/
 private def fiberGenerator (b : B) :
     ((TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularHomology
       (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K) :=
@@ -414,7 +429,7 @@ private theorem span_fiberGenerator (b : B) : Submodule.span K {fiberGenerator K
 
 variable [Subsingleton Kˣ]
 
-/-- Every generator of `Hᵣ(E_b, E_b ∖ {0}; K)` is the fibre generator. -/
+/-- Every generator of $`H_r(E_b, E_b \setminus \{0\}; K)` is the fibre generator. -/
 private theorem eq_fiberGenerator {b : B} {x : ((TopPair.ofSubset (X := TopCat.of (E b))
     ({0}ᶜ : Set (E b))).singularHomology (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K)}
     (hx : Submodule.span K {x} = ⊤) : x = fiberGenerator K F E b := by
@@ -425,8 +440,8 @@ private theorem eq_fiberGenerator {b : B} {x : ((TopPair.ofSubset (X := TopCat.o
     eq_complZeroPairPointHom_one F K
       ((ModuleCat.span_singleton_apply_eq_top_iff _).2 (span_fiberGenerator b))]
 
-/-- With a single unit, the fibre generators are read as the generator of `Hᵣ(F, F ∖ {0}; K)` in
-every trivialization. -/
+/-- With a single unit, the fibre generators are read as the generator of
+$`H_r(F, F \setminus \{0\}; K)` in every trivialization. -/
 private theorem isLocalFiberGenerator_fiberGenerator :
     IsLocalFiberGenerator K F E (fiberGenerator K F E) fun _ _ ↦ 1 where
   eventually_eq _ _ _ := .of_forall fun _ ↦ rfl
@@ -436,20 +451,20 @@ private theorem isLocalFiberGenerator_fiberGenerator :
       ((ModuleCat.span_singleton_apply_eq_top_iff _).2 (span_fiberGenerator x))
 
 variable (K F E) in
-/-- **The homology of the Thom pair in the rank degree**: for a real vector bundle `E → B` of
-rank `r`, with Thom pair `(E, E₀)`, and a commutative ring `K` whose only unit is `1`, such as
-`ZMod 2`, `Hᵣ(E, E₀; K) ≅ H₀(B; K)`. It sends the fibre class over `b` to the class of `b`
-(`TauCeti.thomPairSingularHomologyFinrankIso_hom_apply`). The base is arbitrary and the bundle
-need not be orientable. For an oriented bundle and an arbitrary commutative ring, see
-`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`. -/
+/-- *The homology of the Thom pair in the rank degree*: for a real vector bundle $`E \to B` of rank
+$`r`, with Thom pair $`(E, E_0)`, and a commutative ring {lean}`K` whose only unit is $`1`, such as
+{lean}`ZMod 2`, $`H_r(E, E_0; K) \cong H_0(B; K)`. It sends the fibre class over $`b` to the class
+of $`b` ({forward}`TauCeti.thomPairSingularHomologyFinrankIso_hom_apply`). The base is arbitrary and
+the bundle need not be orientable. For an oriented bundle and an arbitrary commutative ring, see
+{forward}`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`. -/
 def thomPairSingularHomologyFinrankIso :
     (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F) ≅
       ((singularHomologyFunctor (ModuleCat.{w} K) 0).obj (ModuleCat.of K K)).obj (TopCat.of B) :=
   thomPairSingularHomologyFinrankIsoOfIsLocalFiberGenerator isLocalFiberGenerator_fiberGenerator
 
-/-- **The isomorphism `Hᵣ(E, E₀; K) ≅ H₀(B; K)` sends the fibre class over `b` to the class of
-`b`**: the fibre class is the image of any generator of `Hᵣ(E_b, E_b ∖ {0}; K) ≅ K` under the
-inclusion of the fibre pair. -/
+/-- *The isomorphism $`H_r(E, E_0; K) \cong H_0(B; K)` sends the fibre class over {lean}`b` to the
+class of {lean}`b`*: the fibre class is the image of any generator of
+$`H_r(E_b, E_b \setminus \{0\}; K) \cong K` under the inclusion of the fibre pair. -/
 theorem thomPairSingularHomologyFinrankIso_hom_apply (b : B)
     {x : ((TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularHomology
       (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K)} (hx : Submodule.span K {x} = ⊤) :
@@ -475,8 +490,9 @@ variable {K : Type w} [CommRing K] {B : Type w} [TopologicalSpace B] {F : Type w
     (finrank ℝ F) : ModuleCat.{w} K)}
 
 include hι in
-/-- A linear trivialization reading an orientation `o'` of `E_b` as `ω` pulls a class
-`γ = a • γ₀` of `Hᵣ(F, F ∖ {0}; K)` back to `a` times the generator of `o'`. -/
+/-- A linear trivialization reading an orientation {lean}`o'` of $`E_b` as {lean}`ω` pulls a class
+$`\gamma = a \cdot \gamma_0` of $`H_r(F, F \setminus \{0\}; K)` back to {lean}`a` times the
+generator of {lean}`o'`. -/
 private theorem singularHomologyMap_complZeroPairIso_inv_eq_smul_orientedFiberGenerator {a : K}
     (ha : γ = a • complZeroPairPointHom (ModuleCat.of K K) F (finrank ℝ F) rfl (1 : K))
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet)
@@ -487,8 +503,8 @@ private theorem singularHomologyMap_complZeroPairIso_inv_eq_smul_orientedFiberGe
 
 open scoped Classical in
 include hι in
-/-- The multiples by a unit `u` of the generators of the orientations `o b` are read in the
-trivialization at `c` as the point class of `1` multiplied by `u` or `-u`, according to the
+/-- The multiples by a unit {lean}`u` of the generators of the orientations $`o(b)` are read in the
+trivialization at $`c` as the point class of $`1` multiplied by {lean}`u` or $`-u`, according to the
 reading of the orientation, which is locally constant. -/
 private theorem isLocalFiberGenerator_smul_orientedFiberGenerator (u : Kˣ) :
     IsLocalFiberGenerator K F E (fun b ↦ (u : K) • orientedFiberGenerator K ω (o b)) fun c x ↦
@@ -512,15 +528,16 @@ private theorem isLocalFiberGenerator_smul_orientedFiberGenerator (u : Kˣ) :
         map_neg, Units.val_neg, neg_smul, smul_neg]
       exact congrArg (fun y ↦ -((u : K) • y)) (hinv _)
 
-/-- **The homology of the Thom pair of an oriented bundle in the rank degree**: for a real vector
-bundle `E → B` of rank `r` with an orientation `o`, with Thom pair `(E, E₀)`, and any commutative
-ring `K`, for instance `ℤ`, `Hᵣ(E, E₀; K) ≅ H₀(B; K)`. It is normalized by an orientation `ω` of
-the model fibre `F` and a generator `γ` of `Hᵣ(F, F ∖ {0}; K) ≅ K`: it sends the class of the fibre
-pair over `b` which a linear trivialization reads as `γ` to the class of `b` if the trivialization
-reads `o b` as `ω`
-(`thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq`),
-and to its negative if it reads `o b` as `-ω`. The base is arbitrary. Without an orientation the
-same holds when `1` is the only unit of `K` (`TauCeti.thomPairSingularHomologyFinrankIso`). -/
+/-- *The homology of the Thom pair of an oriented bundle in the rank degree*: for a real vector
+bundle $`E \to B` of rank $`r` with an orientation {lean}`o`, with Thom pair $`(E, E_0)`, and any
+commutative ring {lean}`K`, for instance $`\mathbb{Z}`, $`H_r(E, E_0; K) \cong H_0(B; K)`. It is
+normalized by an orientation {lean}`ω` of the model fibre {lean}`F` and a generator {lean}`γ` of
+$`H_r(F, F \setminus \{0\}; K) \cong K`: it sends the class of the fibre pair over $`b` which a
+linear trivialization reads as {lean}`γ` to the class of $`b` if the trivialization reads $`o(b)` as
+{lean}`ω` ({forward}`thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq`), and to its
+negative if it reads $`o(b)` as $`-\omega`. The base is arbitrary. Without an orientation the same
+holds when $`1` is the only unit of {lean}`K` ({name}`TauCeti.thomPairSingularHomologyFinrankIso`).
+-/
 def thomPairSingularHomologyFinrankIso (hγ : Submodule.span K {γ} = ⊤) :
     (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F) ≅
       ((singularHomologyFunctor (ModuleCat.{w} K) 0).obj (ModuleCat.of K K)).obj (TopCat.of B) :=
@@ -528,8 +545,9 @@ def thomPairSingularHomologyFinrankIso (hγ : Submodule.span K {γ} = ⊤) :
     (o.isLocalFiberGenerator_smul_orientedFiberGenerator hι ω
       (exists_eq_units_smul_complZeroPairPointHom_one F K hγ).choose)
 
-/-- The oriented isomorphism `Hᵣ(E, E₀; K) ≅ H₀(B; K)` sends the class of the fibre pair over `b`
-which a linear trivialization reading `o b` as `ω` reads as `γ` to the class of `b`. -/
+/-- The oriented isomorphism $`H_r(E, E_0; K) \cong H_0(B; K)` sends the class of the fibre pair
+over {lean}`b` which a linear trivialization reading {lean}`o b` as {lean}`ω` reads as {lean}`γ` to
+the class of {lean}`b`. -/
 theorem thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq
     (hγ : Submodule.span K {γ} = ⊤) (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B}
     (hb : b ∈ e.baseSet) (h : e.mapOrientation ι hb (o b) = ω) :
@@ -542,8 +560,9 @@ theorem thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq
     (exists_eq_units_smul_complZeroPairPointHom_one F K hγ).choose_spec e hb h]
   exact thomPairSingularHomologyFinrankIsoOfIsLocalFiberGenerator_hom_apply _ b
 
-/-- The oriented isomorphism `Hᵣ(E, E₀; K) ≅ H₀(B; K)` sends the class of the fibre pair over `b`
-which a linear trivialization reading `o b` as `-ω` reads as `γ` to minus the class of `b`. -/
+/-- The oriented isomorphism $`H_r(E, E_0; K) \cong H_0(B; K)` sends the class of the fibre pair
+over {lean}`b` which a linear trivialization reading {lean}`o b` as $`-\omega` reads as {lean}`γ` to
+minus the class of {lean}`b`. -/
 theorem thomPairSingularHomologyFinrankIso_hom_apply_of_mapOrientation_eq_neg
     (hγ : Submodule.span K {γ} = ⊤) (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B}
     (hb : b ∈ e.baseSet) (h : e.mapOrientation ι hb (o b) = -ω) :

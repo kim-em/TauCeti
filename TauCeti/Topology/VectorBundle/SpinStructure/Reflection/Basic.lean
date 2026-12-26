@@ -9,65 +9,78 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Reflection
 public import TauCeti.Topology.Algebra.CliffordAlgebra.RealForm
 public import TauCeti.Topology.VectorBundle.Orientation.OrthonormalFrame
 public import TauCeti.Topology.VectorBundle.SpinStructure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orientation reversal of `Spinᶜ` structures
+# Orientation reversal of $`\operatorname{Spin}^c` structures
 
-A `Spinᶜ` structure `s` on a real vector bundle `E` with fibre inner products
-(`TauCeti.SpinCStructure`) chooses an orientation of `E`: the frames of its points are positive
-for it. This file constructs, from an orthogonal transformation `f` of `ℝⁿ`, the `Spinᶜ` structure
-`s.precompIsometry f` whose frames are those of `s` precomposed with `f`; when `f` reverses
-orientation, it is a `Spinᶜ` structure for the opposite orientation of `E`. Choosing for `f` the
-reflection `TauCeti.realCliffordCoordReflection 0` in the first coordinate hyperplane defines the
-*orientation reversal* `s.reverse`.
+A $`\operatorname{Spin}^c` structure $`s` on a real vector bundle $`E` with fibre inner products
+({name}`TauCeti.SpinCStructure`) chooses an orientation of $`E`: the frames of its points are
+positive for it. This file constructs, from an orthogonal transformation $`f` of $`\mathbb{R}^n`,
+the $`\operatorname{Spin}^c` structure {forward}`TauCeti.SpinCStructure.precompIsometry` of $`s` and
+$`f` whose frames are those of $`s` precomposed with $`f`; when $`f` reverses orientation, it is a
+$`\operatorname{Spin}^c` structure for the opposite orientation of $`E`. Choosing for $`f` the
+reflection {name}`TauCeti.realCliffordCoordReflection` applied to $`0` in the first coordinate
+hyperplane defines the _orientation reversal_ {forward}`TauCeti.SpinCStructure.reverse` of $`s`.
 
 The construction has two steps.
 
-1. **Changing the model frame.** For a lift `s` of the orthonormal frame bundle along
-   `ρ : G →* GL(ℝⁿ)` (`TauCeti.OrthonormalFrameLift`) and a linear isometry `r` of `ℝⁿ`, the frames
-   `φ ∘ r` of the points of `s` form a lift along `ρ'` whenever `ρ g ∘ r = r ∘ ρ' g` for all `g`
-   (`TauCeti.OrthonormalFrameLift.precomp`); its principal bundle is that of `s`. For
-   `r = f` (read on `EuclideanSpace ℝ (Fin n)` through
-   `TauCeti.realCliffordIsometryEquivEuclidean`) and `ρ` the rotation homomorphism of `Spinᶜ(n)`,
-   take `ρ' = ρ ∘ σ`, where `σ : Spinᶜ(n) → Spinᶜ(n)`, `[g, z] ↦ [f⁻¹ g, z]`, is the automorphism
-   induced by the quadratic isometry `f⁻¹` (`QuadraticMap.Isometry.spinCGroupMap`): its rotation
-   is `f⁻¹ π(g) f`. This gives the lift `TauCeti.SpinCStructure.precompIsometryLift`.
-2. **Extending along `σ`.** The resulting lift along `ρ ∘ σ` is extended along `σ` to a lift
-   along `ρ` (`TauCeti.OrthonormalFrameLift.extendSpinC`), whose principal bundle is
-   `P ×_σ Spinᶜ(n)`.
+1. *Changing the model frame.* For a lift $`s` of the orthonormal frame bundle along a monoid
+   homomorphism $`\rho` from $`G` to $`GL(\mathbb{R}^n)` ({name}`TauCeti.OrthonormalFrameLift`) and
+   a linear isometry $`r` of $`\mathbb{R}^n`, the frames $`\varphi \circ r` of the points of $`s`
+   form a lift along $`\rho'` whenever $`\rho g \circ r = r \circ \rho' g` for all $`g`
+   ({name}`TauCeti.OrthonormalFrameLift.precomp`); its principal bundle is that of $`s`. For
+   $`r = f` (read on {forward_lean}`EuclideanSpace ℝ (Fin n)` through
+   {name}`TauCeti.realCliffordIsometryEquivEuclidean`) and $`\rho` the rotation homomorphism of
+   $`\operatorname{Spin}^c(n)`, take $`\rho' = \rho \circ \sigma`, where
+   $`\sigma : \operatorname{Spin}^c(n) \to \operatorname{Spin}^c(n)`,
+   $`[g, z] \mapsto [f^{-1} g, z]`, is the automorphism induced by the quadratic isometry $`f^{-1}`
+   ({name}`QuadraticMap.Isometry.spinCGroupMap`): its rotation is $`f^{-1} \pi(g) f`. This gives the
+   lift {forward}`TauCeti.SpinCStructure.precompIsometryLift`.
+2. *Extending along $`\sigma`.* The resulting lift along $`\rho \circ \sigma` is extended along
+   $`\sigma` to a lift along $`\rho` ({name}`TauCeti.OrthonormalFrameLift.extendSpinC`), whose
+   principal bundle is $`P \times_\sigma \operatorname{Spin}^c(n)`.
 
-The frame of `[p, 1]` in `s.precompIsometry f` is the frame of `p` precomposed with `f`
-(`TauCeti.SpinCStructure.toFrame_precompIsometry_inl`). Consequently `s.precompIsometry f`
-transports a model orientation `o` to the orientation that `s` transports `f o` to
-(`TauCeti.SpinCStructure.toOrientationCover_toFrame_precompIsometry_inl`), and when `det f < 0`
-this is the orientation that `s` transports `-o` to
-(`TauCeti.SpinCStructure.toOrientationCover_toFrame_precompIsometry_inl_of_det_neg`,
-`TauCeti.SpinCStructure.toOrientationCover_toFrame_reverse_inl`).
+The frame of $`[p, 1]` in {forward}`TauCeti.SpinCStructure.precompIsometry` of $`s` and $`f` is the
+frame of $`p` precomposed with $`f` ({forward}`TauCeti.SpinCStructure.toFrame_precompIsometry_inl`).
+Consequently {forward}`TauCeti.SpinCStructure.precompIsometry` of $`s` and $`f` transports a model
+orientation $`o` to the orientation that $`s` transports $`f(o)` to
+({forward}`TauCeti.SpinCStructure.toOrientationCover_toFrame_precompIsometry_inl`), and when
+$`\det f < 0` this is the orientation that $`s` transports $`-o` to
+({forward}`TauCeti.SpinCStructure.toOrientationCover_toFrame_precompIsometry_inl_of_det_neg`,
+{forward}`TauCeti.SpinCStructure.toOrientationCover_toFrame_reverse_inl`).
 
 The extension of structure group is only available for principal bundles in the universe of the
-structure group, so `SpinCStructure.precompIsometry` and `SpinCStructure.reverse` are stated for
-bundles with fibres in `Type`, as for `TauCeti.OrthonormalFrameLift.extendSpinC`.
+structure group, so
+{forward (full := TauCeti.SpinCStructure.precompIsometry)}`SpinCStructure.precompIsometry` and
+{forward (full := TauCeti.SpinCStructure.reverse)}`SpinCStructure.reverse` are stated for bundles
+with fibres in {lean}`Type`, as for {name}`TauCeti.OrthonormalFrameLift.extendSpinC`.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.precompIsometry`: the `Spinᶜ` structure whose frames are those of a
-  `Spinᶜ` structure precomposed with an orthogonal transformation of `ℝⁿ`.
-* `TauCeti.SpinCStructure.reverse`: the orientation reversal of a `Spinᶜ` structure.
+* {forward}`TauCeti.SpinCStructure.precompIsometry`: the $`\operatorname{Spin}^c` structure whose
+  frames are those of a $`\operatorname{Spin}^c` structure precomposed with an orthogonal
+  transformation of $`\mathbb{R}^n`.
+* {forward}`TauCeti.SpinCStructure.reverse`: the orientation reversal of a $`\operatorname{Spin}^c`
+  structure.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.precompIsometryHom_refl`,
-  `TauCeti.SpinCStructure.precompIsometryHom_comp`: the automorphism of `Spinᶜ(n)` induced by an
-  isometry of `ℝⁿ` is functorial.
-* `TauCeti.SpinCStructure.toFrame_precompIsometry_inl`: the frame of `[p, 1]` in
-  `s.precompIsometry f` is the frame of `p` precomposed with `f`.
-* `TauCeti.SpinCStructure.toOrientationCover_toFrame_reverse_inl`: the orientation reversal
-  transports a model orientation `o` to the orientation that the original structure transports
-  `-o` to.
+* {forward}`TauCeti.SpinCStructure.precompIsometryHom_refl`,
+  {forward}`TauCeti.SpinCStructure.precompIsometryHom_comp`: the automorphism of
+  $`\operatorname{Spin}^c(n)` induced by an isometry of $`\mathbb{R}^n` is functorial.
+* {forward}`TauCeti.SpinCStructure.toFrame_precompIsometry_inl`: the frame of $`[p, 1]` in
+  {forward}`TauCeti.SpinCStructure.precompIsometry` of $`s` and $`f` is the frame of $`p`
+  precomposed with $`f`.
+* {forward}`TauCeti.SpinCStructure.toOrientationCover_toFrame_reverse_inl`: the orientation reversal
+  transports a model orientation $`o` to the orientation that the original structure transports
+  $`-o` to.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
@@ -76,7 +89,7 @@ open Bundle MulOpposite CliffordAlgebra
 
 namespace TauCeti
 
-/-! ### Precomposing the frames of a `Spinᶜ` structure with an isometry -/
+/-! ### Precomposing the frames of a $`\operatorname{Spin}^c` structure with an isometry -/
 
 namespace SpinCStructure
 
@@ -89,22 +102,24 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
 /-- The proof that the standard form on `ℝⁿ`, `n ≥ 1`, is nonzero, on which `Spinᶜ(n)` depends. -/
 local notation "hQ" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)
 
-/-- The automorphism `[g, z] ↦ [f⁻¹ g, z]` of `Spinᶜ(n)` induced by an isometry `f` of `ℝⁿ`,
-through which `TauCeti.SpinCStructure.precompIsometry` is extended: its rotation is
-`f⁻¹ π(g) f`. -/
+/-- The automorphism $`[g, z] \mapsto [f^{-1} g, z]` of $`\operatorname{Spin}^c(n)` induced by an
+isometry {lean}`f` of $`\mathbb{R}^n`, through which
+{forward}`TauCeti.SpinCStructure.precompIsometry` is extended: its rotation is $`f^{-1} \pi(g) f`.
+-/
 noncomputable abbrev precompIsometryHom
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) :
     spinCGroup (realCliffordForm n 0) hQ →* spinCGroup (realCliffordForm n 0) hQ :=
   f.symm.toIsometry.spinCGroupMap hQ hQ
 
-/-- The automorphism `σ` of `Spinᶜ(n)` defining `s.precompIsometry f` is continuous. -/
+/-- The automorphism $`\sigma` of $`\operatorname{Spin}^c(n)` defining
+{forward}`TauCeti.SpinCStructure.precompIsometry` of $`s` and $`f` is continuous. -/
 theorem continuous_precompIsometryHom
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) :
     Continuous (precompIsometryHom f) :=
   f.symm.toIsometry.continuous_spinCGroupMap hQ hQ
 
-/-- The rotation of `[f⁻¹ g, z]` is `f⁻¹ π(g) f`: applying `π(g)` after `f` is applying `f` after
-the rotation of `[f⁻¹ g, z]`. -/
+/-- The rotation of $`[f^{-1} g, z]` is $`f^{-1} \pi(g) f`: applying $`\pi(g)` after {lean}`f` is
+applying {lean}`f` after the rotation of $`[f^{-1} g, z]`. -/
 theorem toSpecialOrthogonal_precompIsometryHom_apply
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (g : spinCGroup (realCliffordForm n 0) hQ) (v : Fin n → ℝ) :
@@ -116,9 +131,10 @@ theorem toSpecialOrthogonal_precompIsometryHom_apply
     QuadraticMap.IsometryEquiv.symm_apply_apply] at h
   rw [h, QuadraticMap.IsometryEquiv.apply_symm_apply]
 
-/-- **Frames precomposed with `f` are compatible with `σ`**: on `EuclideanSpace ℝ (Fin n)`,
-applying `π(g)` after `f` is applying `f` after the rotation of `σ(g)`. This is the compatibility
-hypothesis of `TauCeti.OrthonormalFrameLift.precomp` for `r = f` and `ρ' = π ∘ σ`. -/
+/-- *Frames precomposed with {lean}`f` are compatible with $`\sigma`*: on
+{lean}`EuclideanSpace ℝ (Fin n)`, applying $`\pi(g)` after {lean}`f` is applying {lean}`f` after the
+rotation of $`\sigma(g)`. This is the compatibility hypothesis of
+{name}`TauCeti.OrthonormalFrameLift.precomp` for $`r = f` and $`\rho' = \pi \circ \sigma`. -/
 theorem toSpecialOrthogonal_realCliffordIsometryEquivEuclidean_apply
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (g : spinCGroup (realCliffordForm n 0) hQ) (v : Fin n → ℝ) :
@@ -129,29 +145,33 @@ theorem toSpecialOrthogonal_realCliffordIsometryEquivEuclidean_apply
           (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ)) v))).ofLp := by
   simpa using toSpecialOrthogonal_precompIsometryHom_apply f g v
 
-/-- The automorphism of `Spinᶜ(n)` induced by the identity of `ℝⁿ` is the identity. -/
+/-- The automorphism of $`\operatorname{Spin}^c(n)` induced by the identity of $`\mathbb{R}^n` is
+the identity. -/
 @[simp]
 theorem precompIsometryHom_refl :
     precompIsometryHom (QuadraticMap.IsometryEquiv.refl (realCliffordForm n 0)) =
       MonoidHom.id _ :=
   QuadraticMap.Isometry.spinCGroupMap_id hQ
 
-/-- The automorphism of `Spinᶜ(n)` induced by the identity of `ℝⁿ` fixes every element. (Not
-`@[simp]`: `simp` proves it from `TauCeti.SpinCStructure.precompIsometryHom_refl`.) -/
+/-- The automorphism of $`\operatorname{Spin}^c(n)` induced by the identity of $`\mathbb{R}^n` fixes
+every element. (Not {attr}`@[simp]`: {tactic}`simp` proves it from
+{name}`TauCeti.SpinCStructure.precompIsometryHom_refl`.) -/
 theorem precompIsometryHom_refl_apply (h : spinCGroup (realCliffordForm n 0) hQ) :
     precompIsometryHom (QuadraticMap.IsometryEquiv.refl (realCliffordForm n 0)) h = h :=
   DFunLike.congr_fun precompIsometryHom_refl h
 
-/-- The automorphisms of `Spinᶜ(n)` induced by isometries `f` and `g` of `ℝⁿ` compose to the one
-induced by `f ∘ g`: `σ_g ∘ σ_f = σ_{f ∘ g}`. (Not `@[simp]`: `precompIsometryHom` is reducible,
-so `QuadraticMap.Isometry.spinCGroupMap_comp` already rewrites its left-hand side.) -/
+/-- The automorphisms of $`\operatorname{Spin}^c(n)` induced by isometries {lean}`f` and {lean}`g`
+of $`\mathbb{R}^n` compose to the one induced by $`f \circ g`:
+$`\sigma_g \circ \sigma_f = \sigma_{f \circ g}`. (Not {attr}`@[simp]`: {name}`precompIsometryHom` is
+reducible, so {name}`QuadraticMap.Isometry.spinCGroupMap_comp` already rewrites its left-hand side.)
+-/
 theorem precompIsometryHom_comp
     (f g : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) :
     (precompIsometryHom g).comp (precompIsometryHom f) = precompIsometryHom (g.trans f) :=
   QuadraticMap.Isometry.spinCGroupMap_comp _ hQ hQ _ hQ
 
-/-- Pointwise form of `TauCeti.SpinCStructure.precompIsometryHom_comp`:
-`σ_g (σ_f h) = σ_{f ∘ g} h`. -/
+/-- Pointwise form of {name}`TauCeti.SpinCStructure.precompIsometryHom_comp`:
+$`\sigma_g(\sigma_f(h)) = \sigma_{f \circ g}(h)`. -/
 @[simp]
 theorem precompIsometryHom_comp_apply
     (f g : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
@@ -159,10 +179,12 @@ theorem precompIsometryHom_comp_apply
     precompIsometryHom g (precompIsometryHom f h) = precompIsometryHom (g.trans f) h :=
   DFunLike.congr_fun (precompIsometryHom_comp f g) h
 
-/-- The lift along `ρ ∘ σ`, for the rotation homomorphism `ρ` of `Spinᶜ(n)` and
-`σ = TauCeti.SpinCStructure.precompIsometryHom f`, with the principal bundle of a `Spinᶜ`
-structure `s` and its frames precomposed with `f` (`TauCeti.OrthonormalFrameLift.precomp`); its
-extension along `σ` is `s.precompIsometry f`. -/
+/-- The lift along $`\rho \circ \sigma`, for the rotation homomorphism $`\rho` of
+$`\operatorname{Spin}^c(n)` and $`\sigma` equal to
+{lean}`TauCeti.SpinCStructure.precompIsometryHom f`, with the principal bundle of a
+$`\operatorname{Spin}^c` structure {lean}`s` and its frames precomposed with {lean}`f`
+({name}`TauCeti.OrthonormalFrameLift.precomp`); its extension along $`\sigma` is
+{forward}`TauCeti.SpinCStructure.precompIsometry` of $`s` and $`f`. -/
 noncomputable abbrev precompIsometryLift
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (s : SpinCStructure F V n) :
@@ -172,13 +194,17 @@ noncomputable abbrev precompIsometryLift
   s.precomp (realCliffordIsometryEquivEuclidean f) _
     (toSpecialOrthogonal_realCliffordIsometryEquivEuclidean_apply f)
 
-/-- The **precomposition of a `Spinᶜ` structure** `s` with an isometry `f` of `ℝⁿ`: the `Spinᶜ`
-structure whose principal bundle is `P ×_σ Spinᶜ(n)`, for the automorphism
-`σ : [g, z] ↦ [f⁻¹ g, z]` of `Spinᶜ(n)` (`TauCeti.SpinCStructure.precompIsometryHom`), and in
-which the frame of `[p, 1]` is the frame of `p` precomposed with `f`
-(`TauCeti.SpinCStructure.toFrame_precompIsometry_inl`). When `f` reverses orientation, it is a
-`Spinᶜ` structure for the opposite orientation of the bundle. Its body is exposed so that the fibre
-`(s.precompIsometry f).P x` unfolds to `P ×_σ Spinᶜ(n)` downstream. -/
+/-- The *precomposition of a $`\operatorname{Spin}^c` structure* {lean}`s` with an isometry
+{lean}`f` of $`\mathbb{R}^n`: the $`\operatorname{Spin}^c` structure whose principal bundle is
+$`P \times_\sigma \operatorname{Spin}^c(n)`, for the automorphism
+$`\sigma : [g, z] \mapsto [f^{-1} g, z]` of $`\operatorname{Spin}^c(n)`
+({name}`TauCeti.SpinCStructure.precompIsometryHom`), and in which the frame of $`[p, 1]` is the
+frame of $`p` precomposed with {lean}`f`
+({forward}`TauCeti.SpinCStructure.toFrame_precompIsometry_inl`). When {lean}`f` reverses
+orientation, it is a $`\operatorname{Spin}^c` structure for the opposite orientation of the bundle.
+Its body is exposed so that the fibre at $`x` of its principal bundle
+({name}`TauCeti.OrthonormalFrameLift.P`) unfolds to
+$`P \times_\sigma \operatorname{Spin}^c(n)` downstream. -/
 @[expose]
 noncomputable def precompIsometry
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
@@ -186,8 +212,8 @@ noncomputable def precompIsometry
   (s.precompIsometryLift f).extendSpinC (precompIsometryHom f) (continuous_precompIsometryHom f)
     rfl
 
-/-- **The frame of `[p, 1]`** in the precomposition of a `Spinᶜ` structure with `f` is the frame
-of `p` precomposed with `f`. -/
+/-- *The frame of $`[p, 1]`* in the precomposition of a $`\operatorname{Spin}^c` structure with
+{lean}`f` is the frame of {lean}`p` precomposed with {lean}`f`. -/
 @[simp]
 theorem toFrame_precompIsometry_inl
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) (s : SpinCStructure F V n)
@@ -200,9 +226,9 @@ theorem toFrame_precompIsometry_inl
   exact (toFrame_extendSpinC_inl (s.precompIsometryLift f) _ _ _ x p).trans
     (toFrame_precomp _ _ _ _ _)
 
-/-- The precomposition of a `Spinᶜ` structure with `f` transports a model orientation `o` of
-`EuclideanSpace ℝ (Fin n)`, along the frame of `[p, 1]`, to the orientation that the frame of
-`p` transports `f o` to. -/
+/-- The precomposition of a $`\operatorname{Spin}^c` structure with {lean}`f` transports a model
+orientation {lean}`o` of {lean}`EuclideanSpace ℝ (Fin n)`, along the frame of $`[p, 1]`, to the
+orientation that the frame of {lean}`p` transports $`f(o)` to. -/
 theorem toOrientationCover_toFrame_precompIsometry_inl
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) (s : SpinCStructure F V n)
     {ι : Type*} (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) ι) (x : X) (p : s.P x) :
@@ -216,10 +242,10 @@ theorem toOrientationCover_toFrame_precompIsometry_inl
     OrthonormalFrameBundle.toOrientationCover_eq_mk, LinearIsometryEquiv.toLinearEquiv_trans,
     Orientation.map_trans]
 
-/-- **Precomposition with an orientation-reversing isometry reverses orientation**: if
-`det f < 0`, the precomposition of a `Spinᶜ` structure with `f` transports a model orientation
-`o` of `EuclideanSpace ℝ (Fin n)`, along the frame of `[p, 1]`, to the orientation that the frame
-of `p` transports `-o` to. -/
+/-- *Precomposition with an orientation-reversing isometry reverses orientation*: if $`\det f < 0`,
+the precomposition of a $`\operatorname{Spin}^c` structure with {lean}`f` transports a model
+orientation {lean}`o` of {lean}`EuclideanSpace ℝ (Fin n)`, along the frame of $`[p, 1]`, to the
+orientation that the frame of {lean}`p` transports $`-o` to. -/
 theorem toOrientationCover_toFrame_precompIsometry_inl_of_det_neg
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
     (hf : LinearMap.det (f.toLinearEquiv : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ)) < 0)
@@ -232,16 +258,17 @@ theorem toOrientationCover_toFrame_precompIsometry_inl_of_det_neg
   rw [toOrientationCover_toFrame_precompIsometry_inl, (Orientation.map_eq_neg_iff_det_neg o _
     (by simp [finrank_euclideanSpace, hι])).2 (by rwa [det_realCliffordIsometryEquivEuclidean])]
 
-/-- The **orientation reversal** of a `Spinᶜ` structure: its precomposition with the reflection
-of `ℝⁿ` in the first coordinate hyperplane. The frame of `[p, 1]` is the frame of `p` with its first
-vector negated, and the structure is a `Spinᶜ` structure for the opposite orientation of the
-bundle (`TauCeti.SpinCStructure.toOrientationCover_toFrame_reverse_inl`). -/
+/-- The *orientation reversal* of a $`\operatorname{Spin}^c` structure: its precomposition with the
+reflection of $`\mathbb{R}^n` in the first coordinate hyperplane. The frame of $`[p, 1]` is the
+frame of $`p` with its first vector negated, and the structure is a $`\operatorname{Spin}^c`
+structure for the opposite orientation of the bundle
+({forward}`TauCeti.SpinCStructure.toOrientationCover_toFrame_reverse_inl`). -/
 noncomputable abbrev reverse (s : SpinCStructure F V n) : SpinCStructure F V n :=
   s.precompIsometry (realCliffordCoordReflection 0)
 
-/-- **The orientation reversal reverses orientation**: it transports a model orientation `o` of
-`EuclideanSpace ℝ (Fin n)`, along the frame of `[p, 1]`, to the orientation that the frame of `p`
-transports `-o` to. -/
+/-- *The orientation reversal reverses orientation*: it transports a model orientation {lean}`o` of
+{lean}`EuclideanSpace ℝ (Fin n)`, along the frame of $`[p, 1]`, to the orientation that the frame of
+{lean}`p` transports $`-o` to. -/
 theorem toOrientationCover_toFrame_reverse_inl (s : SpinCStructure F V n) {ι : Type*}
     [Fintype ι] (hι : Fintype.card ι = n) (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) ι) (x : X)
     (p : s.P x) :

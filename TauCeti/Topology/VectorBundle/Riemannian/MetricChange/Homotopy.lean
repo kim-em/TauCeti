@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Homotopy
 public import TauCeti.Topology.VectorBundle.Riemannian.MetricChange.Between
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy compatibility of metric transport on vector bundles
 
 Canonical positive transports between metrics do not generally compose literally. For two
-continuous positive metrics `h` and `k` on a continuous Riemannian vector bundle, this file
-constructs a homotopy from direct transport to `k` to transport through `h` and then to `k`.
+continuous positive metrics $`h` and $`k` on a continuous Riemannian vector bundle, this file
+constructs a homotopy from direct transport to $`k` to transport through $`h` and then to $`k`.
 Every intermediate map covers the identity of the base and is a fibrewise linear isometry
-from the reference metric to `k`. Thus the comparison applies to continuously varying frames,
+from the reference metric to $`k`. Thus the comparison applies to continuously varying frames,
 without choosing a global trivialization.
 
-The intermediate metric at time `t` is `(1 - t) k + t h`. The homotopy uses the intrinsic
+The intermediate metric at time $`t` is $`(1 - t) k + t h`. The homotopy uses the intrinsic
 inverse-square-root transport in every fibre. Its continuity is checked in bundle
 charts, using Gram–Schmidt frames and the isometric coordinate-change formula for the
 fixed-space composition homotopy. Both time and the bundle point vary in this comparison.
 
 ## Main declarations
 
-* `Bundle.ContinuousRiemannianMetric.metricChangeCompositionHomotopy`: the homotopy on the
+* {forward}`Bundle.ContinuousRiemannianMetric.metricChangeCompositionHomotopy`: the homotopy on the
   original total space from direct to successive transport.
-* `Bundle.ContinuousRiemannianMetric.inner_metricChangeCompositionTransport`: every time slice
-  preserves the reference inner product with values in the final metric.
+* {forward}`Bundle.ContinuousRiemannianMetric.inner_metricChangeCompositionTransport`: every time
+  slice preserves the reference inner product with values in the final metric.
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Chapter 1
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Chapter 1
   (positive square roots and congruences of inner products).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974, §2
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974, §2
   (Euclidean vector bundles).
 -/
 
@@ -51,8 +54,8 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [VectorBundle ℝ F E]
   (h k : ContinuousRiemannianMetric F E)
 
-/-- The linear transport at time `t` from the reference metric to `k`, through the
-intermediate metric `(1 - t) k + t h`, in the fibre over `b`. -/
+/-- The linear transport at time {lean}`t` from the reference metric to {lean}`k`, through the
+intermediate metric $`(1 - t) k + t h`, in the fibre over {lean}`b`. -/
 def metricChangeCompositionTransport (t : unitInterval) (b : B) : E b →L[ℝ] E b :=
   (AffineMap.lineMap (k.inner b) (h.inner b) (t : ℝ)).metricChangeBetween (k.inner b) *
     (AffineMap.lineMap (k.inner b) (h.inner b) (t : ℝ)).metricChangeTransport
@@ -76,14 +79,14 @@ theorem metricChangeCompositionTransport_zero (b : B) :
   ext v
   simp [metricChangeCompositionTransport_apply]
 
-/-- The composition transport ends at successive transport through `h` to `k`. -/
+/-- The composition transport ends at successive transport through {lean}`h` to {lean}`k`. -/
 @[simp]
 theorem metricChangeCompositionTransport_one (b : B) :
     h.metricChangeCompositionTransport k 1 b =
       (h.inner b).metricChangeBetween (k.inner b) * (h.inner b).metricChangeTransport := by
   simp [metricChangeCompositionTransport]
 
-/-- At each time the composition transport is an isometry from the reference metric to `k`. -/
+/-- At each time the composition transport is an isometry from the reference metric to {lean}`k`. -/
 @[simp]
 theorem inner_metricChangeCompositionTransport (t : unitInterval) (b : B) (u v : E b) :
     k.inner b (h.metricChangeCompositionTransport k t b u)
@@ -134,9 +137,9 @@ end Continuity
 
 variable [IsContinuousRiemannianBundle F E]
 
-/-- Direct canonical transport to `k` is homotopic, over the identity of the base, to canonical
-transport first to `h` and then to `k`. At every time the map is a fibrewise linear isometry
-from the reference metric to `k`. -/
+/-- Direct canonical transport to {lean}`k` is homotopic, over the identity of the base, to
+canonical transport first to {lean}`h` and then to {lean}`k`. At every time the map is a fibrewise
+linear isometry from the reference metric to {lean}`k`. -/
 def metricChangeCompositionHomotopy :
     ContinuousMap.Homotopy ⟨k.metricChangeHomeomorph, k.metricChangeHomeomorph.continuous⟩
       ⟨(h.metricChangeBetweenHomeomorph k) ∘ h.metricChangeHomeomorph,

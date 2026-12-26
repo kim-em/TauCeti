@@ -10,89 +10,103 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.EquivariantMap
 public import TauCeti.AlgebraicTopology.Singular.Twisted.GroupHomology
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation local system as the local system of the sign representation
 
-Let `E → B` be a real vector bundle of rank `card ι`, and `B'` its orientation double cover, the
-quotient of a free action of `ℤˣ` whose element `-1` reverses orientations
-(`TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_proj`). For a commutative ring `k`,
-the orientation local system `o(E)` (`TauCeti.VectorBundleOrientationCover.signLocalSystem`) is the
-sign local system of the deck involution, and so it is the local system on `B` associated to the
-sign representation of `ℤˣ` on `k`
-(`TauCeti.VectorBundleOrientationCover.associatedLocalSystemSignIso`): the class of `a ⊗ r[o]`, for
-an orientation `o` of a fibre `E_b`, is the element of `o(E)_b` whose value at `o` is `r * a`.
+Let $`E \to B` be a real vector bundle of rank $`\operatorname{card} \iota`, and $`B'` its
+orientation double cover, the quotient of a free action of $`\mathbb{Z}^x` whose element $`-1`
+reverses orientations ({name}`TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_proj`). For
+a commutative ring $`k`, the orientation local system $`o(E)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`) is the sign local system of the deck
+involution, and so it is the local system on $`B` associated to the sign representation of
+$`\mathbb{Z}^x` on $`k`
+({forward}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemSignIso`): the class of
+$`a \otimes r[o]`, for an orientation $`o` of a fibre $`E_b`, is the element of $`o(E)_b` whose
+value at $`o` is $`r \cdot a`.
 
-Consequently the chains of `B` with coefficients in `o(E)` are the coinvariants of the chains of the
-orientation cover tensored with the sign representation,
+Consequently the chains of $`B` with coefficients in $`o(E)` are the coinvariants of the chains of
+the orientation cover tensored with the sign representation,
 
-`(k_sign ⊗ C(B'; k))_{ℤˣ} ≅ C(B; o(E))`
+$`(k_{\mathrm{sign}} \otimes C(B'; k))_{\mathbb{Z}^\times} \cong C(B; o(E))`
 
-(`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`). This holds
-over every commutative ring, `ℤ` included, with no orientation of `E`. It describes the
-orientation-twisted homology of the base, which is the target of the Thom isomorphism
-`H_{p + r}(E, E₀; k) ≅ H_p(B; o(E))` of a possibly non-orientable bundle of rank `r`, through
-equivariant chain complexes over the orientation cover, on which the pulled-back bundle is
-oriented. Over a ring in which `2` is invertible the twisted homology of `B` is also the part of
-the homology of `B'` on which the deck involution acts by `-1`
-(`IsCoveringMap.signHomologyLinearEquiv`); the coinvariant description needs no such hypothesis.
+({forward}`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`).
+This holds over every commutative ring, $`\mathbb{Z}` included, with no orientation of $`E`. It
+describes the orientation-twisted homology of the base, which is the target of the Thom isomorphism
+$`H_{p + r}(E, E_0; k) \cong H_p(B; o(E))` of a possibly non-orientable bundle of rank $`r`, through
+equivariant chain complexes over the orientation cover, on which the pulled-back bundle is oriented.
+Over a ring in which $`2` is invertible the twisted homology of $`B` is also the part of the
+homology of $`B'` on which the deck involution acts by $`-1`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Transfer.Sign")}`IsCoveringMap.signHomologyLinearEquiv`);
+the coinvariant description needs no such hypothesis.
 
-On the class of `1 ⊗ c` this identification is the chain map
-`TauCeti.VectorBundleOrientationCover.coverSignChainMap : C(B'; R) ⟶ C(B; o(E))`, defined over
-every ring `R`, which reads a simplex `τ` of `B'` as the simplex `p ∘ τ` of `B` with the
-coefficient of `o(E)` whose value at the orientation `τ(0)` is the coefficient of `τ`: the
-comparison of `C(B'; R)` with chains twisted by the constant system, the trivialization of the
-pulled-back orientation system by the tautological orientation
-(`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIsoOfLift`) and the push-forward
-along the projection `p : B' ⟶ B`.
+On the class of $`1 \otimes c` this identification is the chain map
+{forward}`TauCeti.VectorBundleOrientationCover.coverSignChainMap`
+$`: C(B'; R) \longrightarrow C(B; o(E))`, defined over every ring $`R`, which reads a simplex
+$`\tau` of $`B'` as the simplex $`p \circ \tau` of $`B` with the coefficient of $`o(E)` whose value
+at the orientation $`\tau(0)` is the coefficient of $`\tau`: the comparison of $`C(B'; R)` with
+chains twisted by the constant system, the trivialization of the pulled-back orientation system by
+the tautological orientation
+({name}`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIsoOfLift`) and the push-forward
+along the projection $`p : B' \longrightarrow B`.
 
-Both identifications are natural in the bundle. A fibrewise isomorphism `φ b : E'_b ≃ E_b` with
-continuous total-space map induces an equivariant map of orientation double covers
-(`TauCeti.VectorBundleOrientationCover.map_units_smul`, in
-`TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient`). In the namespace
-`TauCeti.VectorBundleOrientationCover`, its pullback isomorphism of the local systems of the sign
-representation corresponds to the isomorphism `o(E) ≅ o(E')` induced by `φ`
-(`associatedLocalSystemSignIso_hom_naturality_of_fiberwise`), and pushing chains of the cover of
-`E'` forward to the cover of `E` reads, on sign coinvariants, as the change of coefficients
-`o(E') ≅ o(E)` on the twisted chains of the base
-(`coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise`), and so does
-`coverSignChainMap` (`coverSignChainMap_naturality_of_fiberwise`). These are the
-coefficient identifications through which the twisted Thom isomorphism of a non-orientable bundle
-is compared along bundle isomorphisms.
+Both identifications are natural in the bundle. A fibrewise isomorphism
+$`\varphi b : E'_b \simeq E_b` with continuous total-space map induces an equivariant map of
+orientation double covers ({name}`TauCeti.VectorBundleOrientationCover.map_units_smul`, in
+{module}`TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient`). In the namespace
+{name}`TauCeti.VectorBundleOrientationCover`, its pullback isomorphism of the local systems of the
+sign representation corresponds to the isomorphism $`o(E) \cong o(E')` induced by $`\varphi`
+({forward (full := TauCeti.VectorBundleOrientationCover.associatedLocalSystemSignIso_hom_naturality_of_fiberwise)}`associatedLocalSystemSignIso_hom_naturality_of_fiberwise`),
+and pushing chains of the cover of $`E'` forward to the cover of $`E` reads, on sign coinvariants,
+as the change of coefficients $`o(E') \cong o(E)` on the twisted chains of the base
+({forward (full := TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise)}`coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise`),
+and so does
+{forward (full := TauCeti.VectorBundleOrientationCover.coverSignChainMap)}`coverSignChainMap`
+({forward (full := TauCeti.VectorBundleOrientationCover.coverSignChainMap_naturality_of_fiberwise)}`coverSignChainMap_naturality_of_fiberwise`).
+These are the coefficient identifications through which the twisted Thom isomorphism of a
+non-orientable bundle is compared along bundle isomorphisms.
 
 Representations and their associated local systems need the acting group in the universe of the
-spaces and the ring, so here `ℤˣ` acts through its copy `ULift ℤˣ` in that universe
-(`IsQuotientCoveringMap.ulift`). The base, the fibres and the ring may lie in any universe.
+spaces and the ring, so here $`\mathbb{Z}^x` acts through its copy {lean}`ULift ℤˣ` in that universe
+({name}`IsQuotientCoveringMap.ulift`). The base, the fibres and the ring may lie in any universe.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientationCover.associatedLocalSystemSignIso`: the local system associated
-  to the sign representation of `ℤˣ` is the orientation local system.
-* `TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`: the chains
-  of the base twisted by the orientation local system are the sign coinvariants of the chains of
-  the orientation cover.
-* `TauCeti.VectorBundleOrientationCover.coverSignChainMap`: the chain map `C(B'; R) ⟶ C(B; o(E))`
-  reading a simplex of the orientation cover as a simplex of `B` with the coefficient given by its
-  initial orientation, with `coverSignChainMap_f_simplexChain` its value on a simplex.
+* {forward}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemSignIso`: the local system
+  associated to the sign representation of $`\mathbb{Z}^x` is the orientation local system.
+* {forward}`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`: the
+  chains of the base twisted by the orientation local system are the sign coinvariants of the chains
+  of the orientation cover.
+* {forward}`TauCeti.VectorBundleOrientationCover.coverSignChainMap`: the chain map
+  $`C(B'; R) \longrightarrow C(B; o(E))` reading a simplex of the orientation cover as a simplex of
+  $`B` with the coefficient given by its initial orientation, with
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverSignChainMap_f_simplexChain)}`coverSignChainMap_f_simplexChain`
+  its value on a simplex.
 
 ## Main results
 
-* `coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one`, in the namespace
-  `TauCeti.VectorBundleOrientationCover`: the identification of sign coinvariants of the chains of
-  `B'` with orientation-twisted chains of `B` is `coverSignChainMap` on the class of `1 ⊗ c`.
-* `associatedLocalSystemSignIso_hom_naturality_of_fiberwise`,
-  `coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise` and
-  `coverSignChainMap_naturality_of_fiberwise`, in the namespace
-  `TauCeti.VectorBundleOrientationCover`: the identifications are natural in fibrewise
-  isomorphisms of bundles.
+* {forward (full := TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one)}`coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one`,
+  in the namespace {name}`TauCeti.VectorBundleOrientationCover`: the identification of sign
+  coinvariants of the chains of $`B'` with orientation-twisted chains of $`B` is
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverSignChainMap)}`coverSignChainMap` on
+  the class of $`1 \otimes c`.
+* {forward (full := TauCeti.VectorBundleOrientationCover.associatedLocalSystemSignIso_hom_naturality_of_fiberwise)}`associatedLocalSystemSignIso_hom_naturality_of_fiberwise`,
+  {forward (full := TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise)}`coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise`
+  and
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverSignChainMap_naturality_of_fiberwise)}`coverSignChainMap_naturality_of_fiberwise`,
+  in the namespace {name}`TauCeti.VectorBundleOrientationCover`: the identifications are natural in
+  fibrewise isomorphisms of bundles.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover and twisted coefficients).
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients and the orientation double
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients and the orientation double
   cover).
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -111,11 +125,11 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   {ι : Type} [Fintype ι] [FiniteDimensional ℝ F] (hι : Fintype.card ι = finrank ℝ F)
   (k : Type w) [CommRing k]
 
-/-- **The orientation local system is the local system of the sign representation.** The local
-system on `B` associated to the sign representation of `ℤˣ` on `k`, through the orientation double
-cover, is the orientation local system `o(E)`: the class of `a ⊗ r[o]`, for an orientation `o` of a
-fibre, goes to the element of `o(E)` whose value at `o` is `r * a`
-(`associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk`). -/
+/-- *The orientation local system is the local system of the sign representation.* The local system
+on {lean}`B` associated to the sign representation of $`\mathbb{Z}^x` on {lean}`k`, through the
+orientation double cover, is the orientation local system $`o(E)`: the class of $`a \otimes r[o]`,
+for an orientation $`o` of a fibre, goes to the element of $`o(E)` whose value at $`o` is
+$`r \cdot a` ({forward}`associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk`). -/
 def associatedLocalSystemSignIso :
     IsQuotientCoveringMap.associatedLocalSystem
         (E := TopCat.of (VectorBundleOrientationCover F E ι)) (p := TopCat.ofHom projection)
@@ -126,8 +140,8 @@ def associatedLocalSystemSignIso :
     (isQuotientCoveringMap_proj hι) k fun p ↦ (neg_one_smul_eq_deck p).symm
 
 /-- The identification of the local system of the sign representation with the orientation local
-system sends the class of `a ⊗ r[o]` to the element whose value at the orientation `o` is
-`r * a`. -/
+system sends the class of $`a \otimes r[o]` to the element whose value at the orientation {lean}`o`
+is $`r \cdot a`. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk
     {x : FundamentalGroupoid (TopCat.of B)}
@@ -148,8 +162,8 @@ lemma associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk
         (neg_one_smul_eq_deck p).symm) o a r
 
 /-- The identification of the local system of the sign representation with the orientation local
-system sends the class of `a ⊗ f`, for a formal sum `f` of orientations of the fibre, to `a` times
-the function `o ↦ f o - f (-o)` on the orientations of the fibre. -/
+system sends the class of $`a \otimes f`, for a formal sum {lean}`f` of orientations of the fibre,
+to {lean}`a` times the function $`o \mapsto f o - f (-o)` on the orientations of the fibre. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma signLocalSystemObjEquiv_associatedLocalSystemSignIso_hom_app_apply
     {x : FundamentalGroupoid (TopCat.of B)} (a : k)
@@ -177,7 +191,8 @@ lemma signLocalSystemObjEquiv_associatedLocalSystemSignIso_hom_app_apply
     |>.signLocalSystemObjEquiv_permutationLocalSystemToSignApp_apply k _ _ x f o)
 
 /-- The inverse identification of the orientation local system with the local system of the sign
-representation sends `f` to the class of `f o ⊗ [o]`, for any orientation `o` of the fibre. -/
+representation sends {lean}`f` to the class of $`f o \otimes [o]`, for any orientation {lean}`o` of
+the fibre. -/
 -- Not a simp lemma: the orientation `o` occurs only on the right-hand side.
 lemma associatedLocalSystemSignIso_inv_app_apply {x : FundamentalGroupoid (TopCat.of B)}
     (o : (TopCat.ofHom (projection (F := F) (E := E) (ι := ι))) ⁻¹' {x.as})
@@ -197,12 +212,14 @@ lemma associatedLocalSystemSignIso_inv_app_apply {x : FundamentalGroupoid (TopCa
         (neg_one_smul_eq_deck p).symm) o
     ((eqToIso (signLocalSystem_def hι)).hom.app x f)
 
-/-- **Orientation-twisted chains of the base are sign coinvariants of the chains of the orientation
-cover.** For a commutative ring `k`, the chains of `B` with coefficients in the orientation local
-system `o(E)` are the coinvariants `(k_sign ⊗ C(B'; k))_{ℤˣ}` of the singular chains of the
-orientation double cover `B'`, tensored with the sign representation. The class of `a ⊗ τ` goes to
-the simplex `p ∘ τ` with the coefficient of `o(E)` whose value at the initial orientation of `τ` is
-`a` (`coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk`). -/
+/-- *Orientation-twisted chains of the base are sign coinvariants of the chains of the orientation
+cover.* For a commutative ring {lean}`k`, the chains of {lean}`B` with coefficients in the
+orientation local system $`o(E)` are the coinvariants
+$`(k_{\mathrm{sign}} \otimes C(B'; k))_{\mathbb{Z}^\times}` of the singular chains of the
+orientation double cover $`B'`, tensored with the sign representation. The class of
+$`a \otimes \tau` goes to the simplex $`p \circ \tau` with the coefficient of $`o(E)` whose value at
+the initial orientation of $`\tau` is $`a`
+({forward}`coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk`). -/
 def coinvariantsTensorSingularChainsRepIsoTwisted :
     (singularChainsRep k (TopCat.of (VectorBundleOrientationCover F E ι))
         (ULift.{w} ℤˣ)).coinvariantsTensorObj (Rep.ofDistribMulAction k (ULift.{w} ℤˣ) k) ≅
@@ -214,8 +231,8 @@ def coinvariantsTensorSingularChainsRepIsoTwisted :
 
 /-- The identification of the sign coinvariants of the chains of the orientation cover with the
 orientation-twisted chains of the base is the comparison of the quotient cover
-(`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`) followed by the change of
-coefficients along `associatedLocalSystemSignIso`. -/
+({name}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`) followed by the change
+of coefficients along {name}`associatedLocalSystemSignIso`. -/
 @[reassoc]
 theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom :
     (coinvariantsTensorSingularChainsRepIsoTwisted hι k).hom =
@@ -227,8 +244,9 @@ theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom :
     twistedChainComplexCoefficientIso_hom]
 
 /-- The identification of the sign coinvariants of the chains of the orientation cover with the
-orientation-twisted chains of the base sends the class of `a ⊗ τ` to the simplex `p ∘ τ` with the
-coefficient of `o(E)` whose value at the initial orientation of `τ` is `a`. -/
+orientation-twisted chains of the base sends the class of $`a \otimes \tau` to the simplex
+$`p \circ \tau` with the coefficient of $`o(E)` whose value at the initial orientation of {lean}`τ`
+is {lean}`a`. -/
 theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk (n : ℕ) (a : k)
     (τ : (TopCat.toSSet.obj (TopCat.of (VectorBundleOrientationCover F E ι))) _⦋n⦌) :
     ((coinvariantsTensorSingularChainsRepIsoTwisted hι k).hom.f n).hom
@@ -270,12 +288,12 @@ section CoverSignChainMap
 variable (R : Type w) [Ring R]
 
 variable (F E ι) in
-/-- **The chain map from the orientation cover to orientation-twisted chains of the base.** It
-sends a singular simplex `τ` of the orientation double cover `B'` with coefficient `a` to the
-simplex `p ∘ τ` of `B` with the coefficient of `o(E)` whose value at the orientation `τ(0)` is `a`
-(`coverSignChainMap_f_simplexChain`): the comparison of `C(B'; R)` with chains twisted by the
-constant system, the inverse of the trivialization of `p^*o(E)` by evaluation at the tautological
-orientation, and the push-forward along `p`. -/
+/-- *The chain map from the orientation cover to orientation-twisted chains of the base.* It sends a
+singular simplex $`\tau` of the orientation double cover $`B'` with coefficient $`a` to the simplex
+$`p \circ \tau` of {lean}`B` with the coefficient of $`o(E)` whose value at the orientation
+$`\tau(0)` is $`a` ({forward}`coverSignChainMap_f_simplexChain`): the comparison of $`C(B'; R)` with
+chains twisted by the constant system, the inverse of the trivialization of $`p^*o(E)` by evaluation
+at the tautological orientation, and the push-forward along $`p`. -/
 def coverSignChainMap :
     (TopCat.toSSet.obj (TopCat.of (VectorBundleOrientationCover F E ι))).chainComplex
         (ModuleCat.of R R) ⟶
@@ -289,8 +307,8 @@ def coverSignChainMap :
       (signLocalSystem F E R hι)
 
 omit [FiniteDimensional ℝ F] in
-/-- `coverSignChainMap` is the comparison with constant-coefficient chains, the inverse of the
-trivialization of `p^*o(E)` by the tautological orientation, and the push-forward along `p`. -/
+/-- {name}`coverSignChainMap` is the comparison with constant-coefficient chains, the inverse of the
+trivialization of $`p^*o(E)` by the tautological orientation, and the push-forward along $`p`. -/
 theorem coverSignChainMap_def :
     coverSignChainMap F E ι hι R =
       (twistedChainComplexConstantIso (TopCat.of (VectorBundleOrientationCover F E ι))
@@ -305,8 +323,9 @@ theorem coverSignChainMap_def :
   (rfl)
 
 omit [FiniteDimensional ℝ F] in
-/-- The chain map from the orientation cover sends a simplex `τ` with coefficient `a` to `p ∘ τ`
-with the coefficient of `o(E)` whose value at the initial orientation of `τ` is `a`. -/
+/-- The chain map from the orientation cover sends a simplex {lean}`τ` with coefficient {lean}`a` to
+$`p \circ \tau` with the coefficient of $`o(E)` whose value at the initial orientation of {lean}`τ`
+is {lean}`a`. -/
 theorem coverSignChainMap_f_simplexChain (s : ℕ)
     (τ : (TopCat.toSSet.obj (TopCat.of (VectorBundleOrientationCover F E ι))) _⦋s⦌) (a : R) :
     ((coverSignChainMap F E ι hι R).f s).hom (simplexChain τ a) =
@@ -346,8 +365,8 @@ theorem coverSignChainMap_f_simplexChain (s : ℕ)
 end CoverSignChainMap
 
 /-- The identification of the sign coinvariants of the chains of the orientation cover with the
-orientation-twisted chains of the base sends the class of `1 ⊗ c` to the image of `c` under
-`coverSignChainMap`. -/
+orientation-twisted chains of the base sends the class of $`1 \otimes c` to the image of {lean}`c`
+under {name}`coverSignChainMap`. -/
 theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one (s : ℕ)
     (c : ((singularChains k).obj (TopCat.of (VectorBundleOrientationCover F E ι))).X s) :
     ((coinvariantsTensorSingularChainsRepIsoTwisted hι k).hom.f s).hom
@@ -374,14 +393,14 @@ variable {F' : Type w} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimen
   {φ : ∀ b, E' b ≃L[ℝ] E b} (hι' : Fintype.card ι = finrank ℝ F')
   (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F v.proj (φ v.proj v.snd))
 
-/-- **The orientation local system as the local system of the sign representation, naturally in
-the bundle.** Let `φ b : E'_b ≃ E_b` be a fibrewise isomorphism with continuous total-space map.
-The map of orientation double covers induced by `φ` gives the pullback isomorphism of the local
-systems associated to the sign representation
-(`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`). Followed by the identification of
-the local system on the side of `E` with `o(E)` and by the isomorphism `o(E) ≅ o(E')` induced by
-`φ` (`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`), it is the
-identification on the side of `E'`. -/
+/-- *The orientation local system as the local system of the sign representation, naturally in the
+bundle.* Let $`\varphi b : E'_b \simeq E_b` be a fibrewise isomorphism with continuous total-space
+map. The map of orientation double covers induced by {lean}`φ` gives the pullback isomorphism of the
+local systems associated to the sign representation
+({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`). Followed by the identification
+of the local system on the side of {lean}`E` with $`o(E)` and by the isomorphism $`o(E) \cong o(E')`
+induced by {lean}`φ` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`),
+it is the identification on the side of {lean}`E'`. -/
 @[reassoc]
 theorem associatedLocalSystemSignIso_hom_naturality_of_fiberwise :
     ((isQuotientCoveringMap_proj (F := F') (E := E') hι').ulift.associatedLocalSystemBaseChangeIso
@@ -406,14 +425,17 @@ theorem associatedLocalSystemSignIso_hom_naturality_of_fiberwise :
     (TopCat.ofHom (map (g := ContinuousMap.id B) hι' hφ)) (map_units_smul hι' hφ)
     (by ext p; exact proj_map (g := ContinuousMap.id B) hι' hφ p)
 
-/-- **Orientation-twisted chains as sign coinvariants, naturally in the bundle.** Let
-`φ b : E'_b ≃ E_b` be a fibrewise isomorphism with continuous total-space map. Pushing the chains
-of the orientation double cover of `E'` forward to that of `E` along the map induced by `φ`, on
-the sign coinvariants, is the isomorphism `o(E') ≅ o(E)` of coefficient systems induced by `φ` on
-the orientation-twisted chains of the base, through the identifications
-`(k_sign ⊗ C(Õ(E'); k))_{ℤˣ} ≅ C(B; o(E'))` and `(k_sign ⊗ C(Õ(E); k))_{ℤˣ} ≅ C(B; o(E))`
-(`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`), where
-`Õ(E')` and `Õ(E)` are the orientation double covers of `E'` and of `E`. -/
+/-- *Orientation-twisted chains as sign coinvariants, naturally in the bundle.* Let
+$`\varphi b : E'_b \simeq E_b` be a fibrewise isomorphism with continuous total-space map. Pushing
+the chains of the orientation double cover of {lean}`E'` forward to that of {lean}`E` along the map
+induced by {lean}`φ`, on the sign coinvariants, is the isomorphism $`o(E') \cong o(E)` of
+coefficient systems induced by {lean}`φ` on the orientation-twisted chains of the base, through the
+identifications
+$`(k_{\mathrm{sign}} \otimes C(\tilde{O}(E'); k))_{\mathbb{Z}^\times} \cong C(B; o(E'))` and
+$`(k_{\mathrm{sign}} \otimes C(\tilde{O}(E); k))_{\mathbb{Z}^\times} \cong C(B; o(E))`
+({name}`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`), where
+$`\tilde{O}(E')` and $`\tilde{O}(E)` are the orientation double covers of {lean}`E'` and of
+{lean}`E`. -/
 @[reassoc]
 theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwise :
     (MonoidHom.id (ULift.{w} ℤˣ)).coinvariantsTensorChainMap
@@ -443,13 +465,13 @@ theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality_of_fiberwis
   exact congrArg (fun η ↦ _ ≫ twistedChainComplexCoefficientMap η)
     ((Iso.eq_comp_inv _).2 (by rw [Category.assoc, Category.assoc]; exact h))
 
-/-- **The chain map from the orientation cover to orientation-twisted chains, naturally in the
-bundle.** Let `φ b : E'_b ≃ E_b` be a fibrewise isomorphism with continuous total-space map.
-Pushing the chains of the orientation double cover of `E'` forward to that of `E` along the map
-induced by `φ` and reading them as chains of the base twisted by `o(E)` (`coverSignChainMap`) is
-reading them as chains twisted by `o(E')` and changing coefficients along the isomorphism
-`o(E') ≅ o(E)` induced by `φ`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). -/
+/-- *The chain map from the orientation cover to orientation-twisted chains, naturally in the
+bundle.* Let $`\varphi b : E'_b \simeq E_b` be a fibrewise isomorphism with continuous total-space
+map. Pushing the chains of the orientation double cover of {lean}`E'` forward to that of {lean}`E`
+along the map induced by {lean}`φ` and reading them as chains of the base twisted by $`o(E)`
+({name}`coverSignChainMap`) is reading them as chains twisted by $`o(E')` and changing coefficients
+along the isomorphism $`o(E') \cong o(E)` induced by {lean}`φ`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). -/
 @[reassoc]
 theorem coverSignChainMap_naturality_of_fiberwise :
     SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom (map (g := ContinuousMap.id B) hι' hφ)))

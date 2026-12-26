@@ -7,34 +7,42 @@ module
 
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Extension
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.FiberProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of a lift of the orthonormal frame bundle commutes with fibre products
 
-Let `s` be a lift of the orthonormal frame bundle of a real vector bundle `E → X` along
-`ρ : G →* GL(ℝⁿ)`, with principal `G`-bundle `P`, let `σ : G →* K` be a continuous homomorphism
-lifting `ρ` along `ρ' : K →* GL(ℝⁿ)`, and let `Q` be a principal `H`-bundle over `X`. Extending
-the fibre product `s ×_X Q` along `σ × id : G × H →* K × H` is the fibre product of the extension
-`s.extend σ` with `Q` (`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv`): over `x`, the class
-`[(p, q), (k, h)]` corresponds to `([p, k], q • h)`. The equivalence is obtained from the
-universal property of the extension (`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`)
-applied to `(p, q) ↦ ([p, 1], q)`.
+Let $`s` be a lift of the orthonormal frame bundle of a real vector bundle $`E \to X` along the
+homomorphism $`\rho` from $`G` to $`\operatorname{GL}(\mathbb{R}^n)`, with principal $`G`-bundle
+$`P`, let $`\sigma` (from $`G` to $`K`) be a continuous homomorphism lifting $`\rho` along the
+homomorphism $`\rho'` from $`K` to $`\operatorname{GL}(\mathbb{R}^n)`, and let $`Q` be a principal
+$`H`-bundle over $`X`. Extending the fibre product $`s \times_X Q` along the homomorphism
+$`\sigma \times \operatorname{id}` from $`G \times H` to $`K \times H` is the fibre product of the
+extension $`\operatorname{extend}(s, \sigma)` with $`Q`
+({forward}`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv`): over $`x`, the class
+$`[(p, q), (k, h)]` corresponds to $`([p, k], q \cdot h)`. The equivalence is obtained from the
+universal property of the extension ({name}`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`)
+applied to $`(p, q) \mapsto ([p, 1], q)`.
 
-Combined with `TauCeti.OrthonormalFrameLift.extendCompEquiv`, this rewrites an iterated
-construction such as `((s ×_X Q).extend μ ×_X Q).extend μ` as a single extension of
-`(s ×_X Q) ×_X Q`; the twist of a Spin structure by a principal `ℤ/2`-bundle is undone by a
-second twist by the same bundle in this way (`TauCeti.SpinStructure.twistTwistEquiv`).
+Combined with {name}`TauCeti.OrthonormalFrameLift.extendCompEquiv`, this rewrites an iterated
+construction such as
+$`\operatorname{extend}(\operatorname{extend}(s \times_X Q, \mu) \times_X Q, \mu)` as a single
+extension of $`(s \times_X Q) \times_X Q`; the twist of a Spin structure by a principal
+$`\mathbb{Z}/2`-bundle is undone by a second twist by the same bundle in this way
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.Sign")}`TauCeti.SpinStructure.twistTwistEquiv`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.extendFiberProdEquiv`:
-  `(s ×_X Q).extend (σ × id) ≃ (s.extend σ) ×_X Q`.
+* {forward}`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv`:
+  $`\operatorname{extend}(s \times_X Q, \sigma \times \operatorname{id}) \simeq \operatorname{extend}(s, \sigma) \times_X Q`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameLift.extendFiberProdEquiv_toEquiv_mk`,
-  `TauCeti.OrthonormalFrameLift.extendFiberProdEquiv_toEquiv_inl`: the equivalence sends
-  `[(p, q), (k, h)]` to `([p, k], q • h)` and `[(p, q), 1]` to `([p, 1], q)`.
+* {forward}`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv_toEquiv_mk`,
+  {forward}`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv_toEquiv_inl`: the equivalence sends
+  $`[(p, q), (k, h)]` to $`([p, k], q \cdot h)` and $`[(p, q), 1]` to $`([p, 1], q)`.
 -/
 
 public section
@@ -60,9 +68,10 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   (hρ'n : ∀ k v, ‖WithLp.toLp 2 (ρ' k v)‖ = ‖WithLp.toLp 2 v‖)
   (hρ'c : ∀ v, Continuous fun k ↦ ρ' k v)
 
-/-- **Extension commutes with fibre products**: the extension of the fibre product `s ×_X Q` along
-`σ × id : G × H →* K × H` is equivalent to the fibre product of the extension `s.extend σ` with
-`Q`. Over `x`, the class `[(p, q), (k, h)]` is sent to `([p, k], q • h)`. -/
+/-- *Extension commutes with fibre products*: the extension of the fibre product $`s \times_X Q`
+along the homomorphism $`\sigma \times \operatorname{id}` from $`G \times H` to $`K \times H` is
+equivalent to the fibre product of the extension {lean}`s.extend σ` with {lean}`Q`. Over $`x`, the
+class $`[(p, q), (k, h)]` is sent to $`([p, k], q \cdot h)`. -/
 noncomputable def extendFiberProdEquiv :
     ((s.fiberProd H Q).extend (ρ' := ρ'.comp (MonoidHom.fst K H)) (σ.prodMap (MonoidHom.id H))
         (hσ.prodMap continuous_id) (MonoidHom.ext fun _ ↦ by rw [← hσρ]; rfl)
@@ -79,8 +88,9 @@ noncomputable def extendFiberProdEquiv :
         FiberProd.continuous_totalSpaceMk_snd)
     (fun x _ ↦ s.toFrame_extend_inl σ hσ hσρ hρ'n hρ'c x _)
 
-/-- The equivalence `(s ×_X Q).extend (σ × id) ≃ (s.extend σ) ×_X Q` sends `[(p, q), (k, h)]` to
-`([p, k], q • h)`. -/
+/-- The equivalence
+$`\operatorname{extend}(s \times_X Q, \sigma \times \operatorname{id}) \simeq \operatorname{extend}(s, \sigma) \times_X Q`
+sends $`[(p, q), (k, h)]` to $`([p, k], q \cdot h)`. -/
 @[simp]
 theorem extendFiberProdEquiv_toEquiv_mk (x : X) (p : s.P x) (q : Q x) (k : K) (h : H) :
     (s.extendFiberProdEquiv Q σ hσ hσρ hρ'n hρ'c).toEquiv x
@@ -91,8 +101,9 @@ theorem extendFiberProdEquiv_toEquiv_mk (x : X) (p : s.P x) (q : Q x) (k : K) (h
     (congrArg (FiberProd.mk (P := Extend s.P σ hσ) (Q := Q) · (op h • q))
       (Extend.smul_inl σ hσ p k))
 
-/-- The equivalence `(s ×_X Q).extend (σ × id) ≃ (s.extend σ) ×_X Q` sends `[(p, q), 1]` to
-`([p, 1], q)`. -/
+/-- The equivalence
+$`\operatorname{extend}(s \times_X Q, \sigma \times \operatorname{id}) \simeq \operatorname{extend}(s, \sigma) \times_X Q`
+sends $`[(p, q), 1]` to $`([p, 1], q)`. -/
 @[simp]
 theorem extendFiberProdEquiv_toEquiv_inl (x : X) (p : s.P x) (q : Q x) :
     (s.extendFiberProdEquiv Q σ hσ hσρ hρ'n hρ'c).toEquiv x

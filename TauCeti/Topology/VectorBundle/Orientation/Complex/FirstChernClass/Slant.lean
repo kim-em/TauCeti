@@ -16,28 +16,29 @@ set_option doc.verso true
 # Slant products of first Chern classes on a product
 
 Let $`D` be a complex vector bundle over a product $`X \times Y`. The slant products of its first
-Chern class `c₁(D) ∈ H²(X × Y; ℤ)` by the homology classes of $`X` are the classes
-`c₁(D) / x ∈ H^q(Y; ℤ)`, $`x \in H_p(X)`, $`p + q = 2`: the slant by the class $`[x_0]` of a point
-has degree two, the slant by a loop degree one. For a universal line bundle over $`X` times a
-parameter space, such as a moduli space of solutions of an equation on $`X`, these are the point and
-loop classes of the parameter space.
+Chern class $`c_1(D) \in H^2(X \times Y; \mathbb{Z})` by the homology classes of $`X` are the
+classes $`c_1(D) / x \in H^q(Y; \mathbb{Z})`, $`x \in H_p(X)`, $`p + q = 2`: the slant by the class
+$`[x_0]` of a point has degree two, the slant by a loop degree one. For a universal line bundle over
+$`X` times a parameter space, such as a moduli space of solutions of an equation on $`X`, these are
+the point and loop classes of the parameter space.
 
 This file computes these slant products.
 
-* *A line twisted by a pulled-back line.* If `D ≃ g^* E ⊗ U` for lines $`E` over $`X`, $`U` over
-  $`B` and a continuous map $`g : B \to X`, then `c₁(D) = g^* c₁(E) + c₁(U)`
+* *A line twisted by a pulled-back line.* If $`D \cong g^* E \otimes U` for lines $`E` over $`X`,
+  $`U` over $`B` and a continuous map $`g : B \to X`, then $`c_1(D) = g^* c_1(E) + c_1(U)`
   ({name}`TauCeti.firstChernClass_eq_singularCohomologyMap_add`). On $`B = X \times Y` with $`g` the
-  first projection, the class `pr₁^* c₁(E)` contributes nothing to the slant products of degree
-  $`q \ne 0`, so $`c_1(D) / x = c_1(U) / x` for every class $`x` of degree $`0` or $`1`
+  first projection, the class $`\operatorname{pr}_1^* c_1(E)` contributes nothing to the slant
+  products of degree $`q \ne 0`, so $`c_1(D) / x = c_1(U) / x` for every class $`x` of degree $`0`
+  or $`1`
   ({forward}`TauCeti.singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct`).
   Twisting a universal line by a fixed line $`E` over $`X` changes neither its point class nor its
   loop classes, with no factor of two or division by a multiplicity; by contrast
   $`c_1(U \otimes U) = 2 c_1(U)` doubles them.
 * *Points.* The slant product of $`c_1(D)` by the class of a point $`x_0` of $`X` is the first Chern
-  class of the restriction of $`D` to the slice `{x₀} × Y`, the pullback of $`D` along
+  class of the restriction of $`D` to the slice $`\{x_0\} \times Y`, the pullback of $`D` along
   $`y \mapsto (x_0, y)` ({forward}`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`).
 * *Naturality.* For continuous maps $`f : X' \to X` and $`g : Y' \to Y`,
-  `c₁((f × g)^* D) / x = g^* (c₁(D) / f_* x)`
+  $`c_1((f \times g)^* D) / x = g^* (c_1(D) / f_* x)`
   ({forward}`TauCeti.singularSlant_firstChernClass_pullback_prodMap`): the slant products of a
   family pulled back along a change of parameter space are pulled back.
 
@@ -45,17 +46,18 @@ Slant products are stated over an arbitrary commutative ring and so, for $`\math
 with the $`\mathbb{Z}`-linear structure {name}`ModuleCat.instLinear` of a category of modules, while
 first Chern classes carry the structure
 {name (full := CategoryTheory.Linear.preadditiveIntLinear)}`Linear.preadditiveIntLinear` of a
-preadditive category. The first Chern classes are carried to the former by `eqToHom` along the
-uniqueness of the $`\mathbb{Z}`-linear structure ({name}`CategoryTheory.Linear.subsingletonInt`),
-which commutes with the maps induced by continuous maps
-({name}`TopCat.singularCohomologyMap_comp_eqToHom`).
+preadditive category. The first Chern classes are carried to the former by
+{name}`CategoryTheory.eqToHom` along the uniqueness of the $`\mathbb{Z}`-linear structure
+({name}`CategoryTheory.Linear.subsingletonInt`), which commutes with the maps induced by continuous
+maps ({name}`TopCat.singularCohomologyMap_comp_eqToHom`).
 
 ## Main results
 
 * {forward}`TauCeti.singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct`:
-  $`c_1(D) / x = c_1(U) / x` for `D ≃ pr₁^* E ⊗ U` and $`x` of degree $`0` or $`1`.
+  $`c_1(D) / x = c_1(U) / x` for $`D \cong \operatorname{pr}_1^* E \otimes U` and $`x` of degree
+  $`0` or $`1`.
 * {forward}`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`: $`c_1(D) / [x_0]` is
-  the first Chern class of the restriction of $`D` to `{x₀} × Y`.
+  the first Chern class of the restriction of $`D` to $`\{x_0\} \times Y`.
 * {forward}`TauCeti.singularSlant_firstChernClass_pullback_prodMap`: naturality in both factors.
 
 ## References
@@ -106,11 +108,11 @@ variable {E : X → Type} [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
 
 /-- *Twisting by a line pulled back from the first factor does not change the slant products of
 degree zero and one.* For complex line bundles {lean}`E` over {lean}`X` and {lean}`U` over
-$`X \times Y`, and a fibrewise complex-linear isomorphism `φ p : D p ≃ E p.1 ⊗ U p`, continuous on
-total spaces, the slant products of $`c_1(D)` and $`c_1(U)` by every homology class `x ∈ Hₚ(X; R)`
-with $`p + q = 2` and $`q \ne 0` agree: $`c_1(D) / x = c_1(U) / x`. For the class of a point
-($`p = 0`) these are classes of degree two on {lean}`Y`, for a loop ($`p = 1`) classes of degree
-one. -/
+$`X \times Y`, and a fibrewise complex-linear isomorphism
+$`\varphi(p) : D(p) \cong E(p_1) \otimes U(p)`, continuous on total spaces, the slant products of
+$`c_1(D)` and $`c_1(U)` by every homology class $`x \in H_p(X; R)` with $`p + q = 2` and $`q \ne 0`
+agree: $`c_1(D) / x = c_1(U) / x`. For the class of a point ($`p = 0`) these are classes of degree
+two on {lean}`Y`, for a loop ($`p = 1`) classes of degree one. -/
 theorem singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct
     (hF₁ : finrank ℂ F₁ = 1) (hF₂ : finrank ℂ F₂ = 1)
     (hφ : Continuous fun v : TotalSpace F D ↦ TotalSpace.mk' (ProjectiveTensor ℂ F₁ F₂)
@@ -146,10 +148,11 @@ theorem singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct
 end Twist
 
 /-- *The slant product of $`c_1(D)` by a point is the first Chern class of the slice.* For a complex
-vector bundle {lean}`D` over $`X \times Y` and the class `[x₀] ∈ H₀(X; R)` of a point {lean}`x₀`
-with coefficient {lean}`r`, along a coefficient map {lean}`u` with $`u (r \otimes s) = s`, the slant
-product $`c_1(D) / [x_0]` is the first Chern class of the restriction of {lean}`D` to the slice
-`{x₀} × Y`, its pullback along $`y \mapsto (x_0, y)`. -/
+vector bundle {lean}`D` over $`X \times Y` and the class $`[x_0] \in H_0(X; R)` of a point
+{lean}`x₀` with coefficient {lean}`r`, along a coefficient map {lean}`u` with
+$`u (r \otimes s) = s`, the slant product $`c_1(D) / [x_0]` is the first Chern class of the
+restriction of {lean}`D` to the slice $`\{x_0\} \times Y`, its pullback along $`y \mapsto (x_0, y)`.
+-/
 theorem singularSlant_singularHomology₀Section_firstChernClass
     (u : R ⊗ ModuleCat.of ℤ (ULift.{0} ℤ) ⟶ ModuleCat.of ℤ (ULift.{0} ℤ)) (x₀ : X) (r : R)
     (hu : ∀ s, u (r ⊗ₜ s) = s) :
@@ -174,9 +177,9 @@ theorem singularSlant_singularHomology₀Section_firstChernClass
       (𝟙 (TopCat.of Y))) 2 (firstChernClass F D)).symm
 
 /-- *Naturality of the slant products of $`c_1`.* For a complex vector bundle {lean}`D` over
-$`X \times Y`, continuous maps $`f : X' \to X` and $`g : Y' \to Y`, and `x ∈ Hₚ(X'; R)`,
-`c₁((f × g)^* D) / x = g^* (c₁(D) / f_* x)`. In particular the slant products of a family pulled
-back along a change {lean}`g` of parameter space are the pullbacks of those of the family. -/
+$`X \times Y`, continuous maps $`f : X' \to X` and $`g : Y' \to Y`, and $`x \in H_p(X'; R)`,
+$`c_1((f \times g)^* D) / x = g^* (c_1(D) / f_* x)`. In particular the slant products of a family
+pulled back along a change {lean}`g` of parameter space are the pullbacks of those of the family. -/
 theorem singularSlant_firstChernClass_pullback_prodMap
     {X' Y' : Type} [TopologicalSpace X'] [TopologicalSpace Y'] (f : C(X', X)) (g : C(Y', Y))
     (u : R ⊗ S ⟶ ModuleCat.of ℤ (ULift.{0} ℤ)) {p q : ℕ} (h : p + q = 2)

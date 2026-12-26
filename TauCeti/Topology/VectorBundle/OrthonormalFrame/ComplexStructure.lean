@@ -8,76 +8,86 @@ module
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Lift
 public import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
 import TauCeti.Geometry.Symplectic.AlmostComplex.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary frames of a fibrewise orthogonal complex structure
 
-Let `E → B` be a continuous Riemannian vector bundle with model fibre `F`, and let `J` be a
-fibrewise orthogonal complex structure on `E`: a linear isometry `J b` of each fibre with
-`J b (J b v) = -v`. Let `V` be a real inner product space with an orthogonal complex structure
-`J₀`, an element of the orthogonal group `unitary (V →L[ℝ] V)`. An orthonormal frame
-`φ : V ≃ₗᵢ[ℝ] E b` is *unitary* when it carries `J₀` to `J b`, `φ (J₀ v) = J b (φ v)`. The unitary
-frames form the subset `TauCeti.OrthonormalFrameBundle.unitaryFrames F J J₀` of the orthonormal
-frame bundle. For an almost Hermitian four-manifold, with `E` its tangent bundle and `J` its
-almost complex structure, these are the unitary frames whose bundle is the reduction of the
-structure group of the orthonormal frame bundle from `O(4)` to `U(2)`.
+Let $`E \to B` be a continuous Riemannian vector bundle with model fibre $`F`, and let $`J` be a
+fibrewise orthogonal complex structure on $`E`: a linear isometry $`J(b)` of each fibre with
+$`J(b)(J(b)(v)) = -v`. Let $`V` be a real inner product space with an orthogonal complex structure
+$`J_0`, an element of the orthogonal group $`\operatorname{unitary}` of the continuous
+$`\mathbb{R}`-linear endomorphisms of $`V`. An orthonormal frame $`\varphi`, a real linear isometric
+equivalence from $`V` to $`E(b)`, is _unitary_ when it carries $`J_0` to $`J(b)`,
+$`\varphi(J_0(v)) = J(b)(\varphi(v))`. The unitary frames form the subset
+{forward}`TauCeti.OrthonormalFrameBundle.unitaryFrames` F J J₀ of the orthonormal frame bundle. For
+an almost Hermitian four-manifold, with $`E` its tangent bundle and $`J` its almost complex
+structure, these are the unitary frames whose bundle is the reduction of the structure group of the
+orthonormal frame bundle from $`O(4)` to $`U(2)`.
 
-Acting by an orthogonal transformation `g` of `V` keeps a unitary frame unitary exactly when `g`
-commutes with `J₀` (`TauCeti.OrthonormalFrameBundle.smul_mem_unitaryFrames_iff`). So the
-centralizer of `J₀` in the orthogonal group, the unitary group `U(V, J₀)`, acts on the unitary
+Acting by an orthogonal transformation $`g` of $`V` keeps a unitary frame unitary exactly when $`g`
+commutes with $`J_0` ({forward}`TauCeti.OrthonormalFrameBundle.smul_mem_unitaryFrames_iff`). So the
+centralizer of $`J_0` in the orthogonal group, the unitary group $`U(V, J_0)`, acts on the unitary
 frames on the right, continuously, freely and transitively on each fibre, by the action shared by
-such reductions (`TauCeti.OrthonormalFrameBundle.SMulMemIff`).
+such reductions ({name}`TauCeti.OrthonormalFrameBundle.SMulMemIff`).
 
-In rank four, when `J` is continuous on the total space, the unitary frames are locally trivial
-with fibre `U(V, J₀)`, by trivializations equivariant for the action
-(`TauCeti.OrthonormalFrameBundle.exists_trivialization_unitaryFrames`). Over the base set of a
-linear trivialization of `E`, read `J` in the local Gram–Schmidt orthonormal frame `σ`: this gives
-a continuous family `K y = σ_y⁻¹ ∘ J y ∘ σ_y` of orthogonal complex structures on `V`. For a unit
-vector `a` and a vector `c` outside the complex line of `a`, the vectors
-`(a, K a, u, K u)`, with `u` the normalized component of `c` orthogonal to `a` and `K a`, form an
-orthonormal basis adapted to `K` (`ContinuousLinearMap.adaptedFourBasis`), depending continuously
-on `K` while `c` stays outside that complex line. Matching it with an adapted orthonormal basis of
-`(V, J₀)` (`OrthonormalBasis.unitaryToAdaptedFourBasis`) corrects `σ` to a continuous local unitary
-frame.
-As for the positively oriented frames
-(`TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`), dividing by the corrected
-frame trivializes the unitary frames, through the construction shared by such reductions
-(`TauCeti.OrthonormalFrameBundle.exists_trivialization_of_continuousOn_smul_mem`).
+In rank four, when $`J` is continuous on the total space, the unitary frames are locally trivial
+with fibre $`U(V, J_0)`, by trivializations equivariant for the action
+({forward}`TauCeti.OrthonormalFrameBundle.exists_trivialization_unitaryFrames`). Over the base set
+of a linear trivialization of $`E`, read $`J` in the local Gram–Schmidt orthonormal frame $`\sigma`:
+this gives a continuous family $`K y = \sigma_y^{-1} \circ J y \circ \sigma_y` of orthogonal complex
+structures on $`V`. For a unit vector $`a` and a vector $`c` outside the complex line of $`a`, the
+vectors $`(a, K a, u, K u)`, with $`u` the normalized component of $`c` orthogonal to $`a` and
+$`K a`, form an orthonormal basis adapted to $`K` ({name}`ContinuousLinearMap.adaptedFourBasis`),
+depending continuously on $`K` while $`c` stays outside that complex line. Matching it with an
+adapted orthonormal basis of $`(V, J_0)` ({name}`OrthonormalBasis.unitaryToAdaptedFourBasis`)
+corrects $`\sigma` to a continuous local unitary frame. As for the positively oriented frames
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.OrientedFrame")}`TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`),
+dividing by the corrected frame trivializes the unitary frames, through the construction shared by
+such reductions
+({name}`TauCeti.OrthonormalFrameBundle.exists_trivialization_of_continuousOn_smul_mem`).
 
-For `V = ℝ⁴` the unitary frames are then a lift of the orthonormal frame bundle along
-`U(2) = U(ℝ⁴, J₀) ⊆ SO(4)` (`TauCeti.OrthonormalFrameBundle.unitaryFrameLift`), the reduction to
-`U(2)` given by `J`. With the canonical lift `U(2) → Spinᶜ(4)` this is the input of the canonical
-`Spinᶜ` structure of an almost Hermitian four-manifold
-(`TauCeti.OrthonormalFrameLift.extendSpinC`).
+For $`V = \mathbb{R}^4` the unitary frames are then a lift of the orthonormal frame bundle along
+$`U(2) = U(\mathbb{R}^4, J_0) \subseteq \operatorname{SO}(4)`
+({forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameLift`), the reduction to $`U(2)` given by
+$`J`. With the canonical lift $`U(2) \to \operatorname{Spin}^c(4)` this is the input of the
+canonical $`\operatorname{Spin}^c` structure of an almost Hermitian four-manifold
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Basic")}`TauCeti.OrthonormalFrameLift.extendSpinC`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.unitaryFrames F J J₀`: the orthonormal frames carrying `J₀` to
-  `J`.
-* The instance `TauCeti.OrthonormalFrameBundle.SMulMemIff (Subgroup.centralizer {J₀})
-  (unitaryFrames F J J₀)`, giving the right action of the centralizer on the unitary frames.
-* `TauCeti.OrthonormalFrameBundle.unitaryFrameLift`: the unitary frames of a rank-four bundle with
-  a continuous fibrewise orthogonal complex structure, as a lift along `U(2) ⊆ SO(4)`.
-* `TauCeti.OrthonormalFrameBundle.unitaryFrameChange`: for unitary frames `e` of a model complex
-  structure `J₀` and `e'` of another model `J₀'`, and the orthogonal transformation `g` with
-  `g eᵢ = e'ᵢ`, the unitary frame `p ∘ g⁻¹` for `J₀'` attached to a unitary frame `p` for `J₀`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrames` F J J₀: the orthonormal frames carrying
+  $`J_0` to $`J`.
+* The instance {name}`TauCeti.OrthonormalFrameBundle.SMulMemIff` for {name}`Subgroup.centralizer` of
+  J₀ and {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrames` F J J₀, giving the right action of
+  the centralizer on the unitary frames.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameLift`: the unitary frames of a rank-four
+  bundle with a continuous fibrewise orthogonal complex structure, as a lift along
+  $`U(2) \subseteq \operatorname{SO}(4)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameChange`: for unitary frames $`e` of a model
+  complex structure $`J_0` and $`e'` of another model $`J_0'`, and the orthogonal transformation
+  $`g` with $`g e_i = e'_i`, the unitary frame $`p \circ g^{-1}` for $`J_0'` attached to a unitary
+  frame $`p` for $`J_0`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.smul_mem_unitaryFrames_iff`: an orthogonal transformation keeps
-  a unitary frame unitary exactly when it commutes with `J₀`.
-* `TauCeti.OrthonormalFrameBundle.exists_trivialization_unitaryFrames`: in rank four the unitary
-  frames are locally trivial with fibre the centralizer of `J₀`, equivariantly for the action.
-* `TauCeti.OrthonormalFrameBundle.continuous_unitaryFrameChange`,
-  `TauCeti.OrthonormalFrameBundle.unitaryFrameChange_smul`: the change of model complex structure
-  is continuous and intertwines the action of `h` with that of `g h g⁻¹`.
+* {forward}`TauCeti.OrthonormalFrameBundle.smul_mem_unitaryFrames_iff`: an orthogonal transformation
+  keeps a unitary frame unitary exactly when it commutes with $`J_0`.
+* {forward}`TauCeti.OrthonormalFrameBundle.exists_trivialization_unitaryFrames`: in rank four the
+  unitary frames are locally trivial with fibre the centralizer of $`J_0`, equivariantly for the
+  action.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_unitaryFrameChange`,
+  {forward}`TauCeti.OrthonormalFrameBundle.unitaryFrameChange_smul`: the change of model complex
+  structure is continuous and intertwines the action of $`h` with that of $`g h g^{-1}`.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Interscience, 1969,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Interscience, 1969,
   Chapter IX, §4 (the bundle of unitary frames of an almost Hermitian manifold).
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D
-  (the reduction of the structure group to `U(n)` given by an almost complex structure).
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D
+  (the reduction of the structure group to $`U(n)` given by an almost complex structure).
 -/
 
 public section
@@ -98,27 +108,28 @@ variable {B : Type*} {F : Type*} {E : B → Type*} [∀ x, NormedAddCommGroup (E
   [CompleteSpace V] (J : ∀ b, E b ≃ₗᵢ[ℝ] E b) (J₀ : unitary (V →L[ℝ] V))
 
 variable (F) in
-/-- The unitary frames of a fibrewise complex structure `J` on `E`, modelled on `(V, J₀)`: the
-orthonormal frames `φ : V ≃ₗᵢ[ℝ] E b` carrying `J₀` to `J b`, `φ (J₀ v) = J b (φ v)`. -/
+/-- The unitary frames of a fibrewise complex structure {lean}`J` on {lean}`E`, modelled on
+$`(V, J_0)`: the orthonormal frames $`\varphi`, a real linear isometric equivalence from $`V` to
+$`E(b)`, carrying {lean}`J₀` to $`J(b)`, $`\varphi(J_0(v)) = J(b)(\varphi(v))`. -/
 def unitaryFrames : Set (OrthonormalFrameBundle ℝ F E V) :=
   {p | ∀ v, p.frame ((J₀ : V →L[ℝ] V) v) = J p.proj (p.frame v)}
 
 variable {J J₀}
 
-/-- A frame is unitary when it carries `J₀` to `J`. -/
+/-- A frame is unitary when it carries {lean}`J₀` to {lean}`J`. -/
 @[simp]
 theorem mem_unitaryFrames_iff {p : OrthonormalFrameBundle ℝ F E V} :
     p ∈ unitaryFrames F J J₀ ↔ ∀ v, p.frame ((J₀ : V →L[ℝ] V) v) = J p.proj (p.frame v) :=
   Iff.rfl
 
-/-- The frame `φ` over `y` is unitary when it carries `J₀` to `J y`. -/
+/-- The frame {lean}`φ` over {lean}`y` is unitary when it carries {lean}`J₀` to {lean}`J y`. -/
 theorem mk_mem_unitaryFrames_iff {y : B} {φ : V ≃ₗᵢ[ℝ] E y} :
     (⟨y, φ⟩ : OrthonormalFrameBundle ℝ F E V) ∈ unitaryFrames F J J₀ ↔
       ∀ v, φ ((J₀ : V →L[ℝ] V) v) = J y (φ v) :=
   Iff.rfl
 
-/-- An orthogonal transformation `g` of `V` keeps a unitary frame unitary exactly when `g`
-commutes with `J₀`. -/
+/-- An orthogonal transformation {lean}`g` of {lean}`V` keeps a unitary frame unitary exactly when
+{lean}`g` commutes with {lean}`J₀`. -/
 theorem smul_mem_unitaryFrames_iff {p : OrthonormalFrameBundle ℝ F E V}
     (hp : p ∈ unitaryFrames F J J₀) {g : unitary (V →L[ℝ] V)} :
     op g • p ∈ unitaryFrames F J J₀ ↔ g ∈ Subgroup.centralizer {J₀} := by
@@ -131,7 +142,7 @@ theorem smul_mem_unitaryFrames_iff {p : OrthonormalFrameBundle ℝ F E V}
   rw [← hp, p.frame.injective.eq_iff]
 
 /-- The orthogonal transformations carrying a unitary frame to a unitary frame are those of the
-centralizer of `J₀`, which therefore acts on the unitary frames on the right, freely and
+centralizer of {lean}`J₀`, which therefore acts on the unitary frames on the right, freely and
 transitively on fibres. -/
 instance : SMulMemIff (Subgroup.centralizer {J₀}) (unitaryFrames F J J₀) :=
   ⟨smul_mem_unitaryFrames_iff⟩
@@ -151,14 +162,14 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   (e : Trivialization F (π F E)) [e.IsLinear ℝ] (cF : Module.Basis (Fin 4) ℝ F)
   (β : OrthonormalBasis (Fin 4) ℝ V) (c : V)
 
-/-- The complex structure `J` read in the local Gram–Schmidt frame `σ` of `e`:
-`σ_y⁻¹ ∘ J y ∘ σ_y`. -/
+/-- The complex structure {lean}`J` read in the local Gram–Schmidt frame $`\sigma` of {lean}`e`:
+$`\sigma_y^{-1} \circ J y \circ \sigma_y`. -/
 private def localStructure (y : B) : unitary (V →L[ℝ] V) :=
   Unitary.linearIsometryEquiv.symm
     (((e.orthonormalFrameAt cF β y).trans (J y)).trans (e.orthonormalFrameAt cF β y).symm)
 
 omit [ContinuousFiberNorm F E] [FiniteDimensional ℝ V] [Fact (finrank ℝ V = 4)] in
-/-- The local frame carries `localStructure` to `J`. -/
+/-- The local frame carries {name}`localStructure` to {lean}`J`. -/
 private theorem orthonormalFrameAt_localStructure (y : B) (v : V) :
     e.orthonormalFrameAt cF β y ((localStructure J e cF β y : V →L[ℝ] V) v) =
       J y (e.orthonormalFrameAt cF β y v) := by
@@ -173,8 +184,8 @@ private theorem localStructure_localStructure (hJ₂ : ∀ b v, J b (J b v) = -v
 
 omit [Fact (finrank ℝ V = 4)] in
 variable {J} in
-/-- If `J` is continuous on the total space, `localStructure` is continuous over the base set
-of `e`. -/
+/-- If {lean}`J` is continuous on the total space, {name}`localStructure` is continuous over the
+base set of {lean}`e`. -/
 private theorem continuousOn_localStructure
     (hJ : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, J v.proj v.snd⟩ : TotalSpace F E)) :
     ContinuousOn (localStructure J e cF β) e.baseSet := by
@@ -184,8 +195,9 @@ private theorem continuousOn_localStructure
       fun y hy ↦ hy).congr fun y _ ↦ ?_
   simp [localStructure]
 
-/-- The points of the base set of `e` over which `c` lies outside the complex line of `β 0` for
-`localStructure`: there the local frame can be corrected to a unitary frame. -/
+/-- The points of the base set of {lean}`e` over which {lean}`c` lies outside the complex line of
+{lean}`β 0` for {name}`localStructure`: there the local frame can be corrected to a unitary frame.
+-/
 private def goodSet : Set B :=
   {y | y ∈ e.baseSet ∧
     (localStructure J e cF β y : V →L[ℝ] V).complexLineResidual (β 0) c ≠ 0}
@@ -201,8 +213,9 @@ private theorem isOpen_goodSet
 
 variable {J e cF β c}
 
-/-- Over the good set, the local frame of `e`, corrected by `unitaryToAdaptedFourBasis`, is unitary,
-when `β` is adapted to `J₀`. -/
+/-- Over the good set, the local frame of {lean}`e`, corrected by
+{name (full := OrthonormalBasis.unitaryToAdaptedFourBasis)}`unitaryToAdaptedFourBasis`, is unitary,
+when {lean}`β` is adapted to {lean}`J₀`. -/
 private theorem smul_symm_apply_one_mem_unitaryFrames (hJ₂ : ∀ b v, J b (J b v) = -v)
     (hJ₀ : ∀ v, (J₀ : V →L[ℝ] V) ((J₀ : V →L[ℝ] V) v) = -v) (hβ₁ : β 1 = (J₀ : V →L[ℝ] V) (β 0))
     (hβ₃ : β 3 = (J₀ : V →L[ℝ] V) (β 2)) {y : B} (hy : y ∈ goodSet J e cF β c) :
@@ -216,8 +229,9 @@ private theorem smul_symm_apply_one_mem_unitaryFrames (hJ₂ : ∀ b v, J b (J b
     (localStructure_localStructure e cF β hJ₂ y) hy.2 v]
   exact orthonormalFrameAt_localStructure J e cF β y _
 
-/-- The correction `unitaryToAdaptedFourBasis` of `localStructure` is continuous over the good
-set. -/
+/-- The correction
+{name (full := OrthonormalBasis.unitaryToAdaptedFourBasis)}`unitaryToAdaptedFourBasis` of
+{name}`localStructure` is continuous over the good set. -/
 private theorem continuousOn_unitaryToAdaptedFourBasis_localStructure
     (hJ₂ : ∀ b v, J b (J b v) = -v)
     (hJ : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, J v.proj v.snd⟩ : TotalSpace F E)) :
@@ -229,11 +243,11 @@ private theorem continuousOn_unitaryToAdaptedFourBasis_localStructure
 
 end Trivialization
 
-/-- In rank four, the unitary frames of a continuous fibrewise orthogonal complex structure `J` are
-locally trivial with fibre the centralizer of `J₀` in the orthogonal group, the unitary group
-`U(V, J₀) ≅ U(2)`, by trivializations equivariant for its right action. This is the local
-triviality of the reduction of the orthonormal frame bundle of `E` from `O(4)` to `U(2)` given
-by `J`. -/
+/-- In rank four, the unitary frames of a continuous fibrewise orthogonal complex structure
+{lean}`J` are locally trivial with fibre the centralizer of {lean}`J₀` in the orthogonal group, the
+unitary group $`U(V, J_0) \cong U(2)`, by trivializations equivariant for its right action. This is
+the local triviality of the reduction of the orthonormal frame bundle of {lean}`E` from $`O(4)` to
+$`U(2)` given by {lean}`J`. -/
 theorem exists_trivialization_unitaryFrames {B : Type*} [TopologicalSpace B] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {E : B → Type*} [∀ x, NormedAddCommGroup (E x)]
     [∀ x, InnerProductSpace ℝ (E x)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
@@ -290,9 +304,10 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   [ContinuousFiberNorm F E] {J : ∀ x, E x ≃ₗᵢ[ℝ] E x}
   {J₀ : unitary (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4))}
 
-/-- **The unitary frame bundle** of a rank-four bundle with a continuous fibrewise orthogonal
-complex structure `J`, as a lift of the orthonormal frame bundle along
-`U(2) = U(ℝ⁴, J₀) ⊆ SO(4)`: the reduction of the structure group to `U(2)` given by `J`. -/
+/-- *The unitary frame bundle* of a rank-four bundle with a continuous fibrewise orthogonal complex
+structure {lean}`J`, as a lift of the orthonormal frame bundle along
+$`U(2) = U(\mathbb{R}^4, J_0) \subseteq \operatorname{SO}(4)`: the reduction of the structure group
+to $`U(2)` given by {lean}`J`. -/
 @[expose] def unitaryFrameLift
     (hJ : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, J v.proj v.snd⟩ : TotalSpace F E))
     (hJ₂ : ∀ x v, J x (J x v) = -v)
@@ -322,7 +337,7 @@ theorem unitaryFrameLift_toFrame
     (unitaryFrameLift hJ hJ₂ hJ₀ hF).toFrame p = ⟨p.proj, p.snd.val.frame⟩ :=
   (rfl)
 
-/-- The frame of a point over `x` of the unitary frame bundle is that unitary frame itself. -/
+/-- The frame of a point over {lean}`x` of the unitary frame bundle is that unitary frame itself. -/
 @[simp]
 theorem frameAt_unitaryFrameLift {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     (unitaryFrameLift hJ hJ₂ hJ₀ hF).frameAt p = p.val.frame :=
@@ -345,9 +360,10 @@ variable (e : OrthonormalBasis (Fin 4) ℝ (EuclideanSpace ℝ (Fin 4)))
   {g : unitary (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4))}
   (hg : ∀ i, (g : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e i) = e' i)
 
-/-- **Changing the model complex structure of a unitary frame.** For unitary frames `e` of the
-model complex structure `J₀` and `e'` of `J₀'`, and the orthogonal transformation `g` with
-`g eᵢ = e'ᵢ`, the unitary frame `p ∘ g⁻¹` for `J₀'` attached to a unitary frame `p` for `J₀`. -/
+/-- *Changing the model complex structure of a unitary frame.* For unitary frames {lean}`e` of the
+model complex structure {lean}`J₀` and {lean}`e'` of {lean}`J₀'`, and the orthogonal transformation
+{lean}`g` with $`g e_i = e'_i`, the unitary frame $`p \circ g^{-1}` for {lean}`J₀'` attached to a
+unitary frame {lean}`p` for {lean}`J₀`. -/
 noncomputable def unitaryFrameChange {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     (unitaryFrameLift hJ hJ₂ hJ₀' hF).P x :=
   ⟨op g⁻¹ • p.val, mk_mem_unitaryFrames_iff.2 fun v ↦ by
@@ -355,14 +371,15 @@ noncomputable def unitaryFrameChange {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ�
     rw [e.inv_apply_apply_eq_apply_inv_apply hJ₀ h₀ h₂ e' hJ₀' h₀' h₂' hg]
     exact mk_mem_unitaryFrames_iff.1 p.property _⟩
 
-/-- The unitary frame `unitaryFrameChange` attached to `p` is the orthonormal frame `p ∘ g⁻¹`. -/
+/-- The unitary frame {name}`unitaryFrameChange` attached to {lean}`p` is the orthonormal frame
+$`p \circ g^{-1}`. -/
 @[simp]
 theorem val_unitaryFrameChange {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
     (unitaryFrameChange hJ hJ₂ hJ₀ hF e h₀ h₂ hJ₀' e' h₀' h₂' hg p).val = op g⁻¹ • p.val :=
   (rfl)
 
-/-- The unitary frames for `J₀` and for `J₀'` correspond continuously under
-`unitaryFrameChange`. -/
+/-- The unitary frames for {lean}`J₀` and for {lean}`J₀'` correspond continuously under
+{name}`unitaryFrameChange`. -/
 theorem continuous_unitaryFrameChange :
     Continuous fun p : TotalSpace (Subgroup.centralizer {J₀})
         (unitaryFrameLift hJ hJ₂ hJ₀ hF).P ↦
@@ -380,8 +397,8 @@ theorem continuous_unitaryFrameChange :
     continuous_induced_dom
   exact continuous_induced_rng.2 (h.totalSpaceMk_smul continuous_const)
 
-/-- `unitaryFrameChange` intertwines the action of `h` on the unitary frames for `J₀` with the
-action of `g h g⁻¹` on those for `J₀'`. -/
+/-- {name}`unitaryFrameChange` intertwines the action of {lean}`h` on the unitary frames for
+{lean}`J₀` with the action of $`g h g^{-1}` on those for {lean}`J₀'`. -/
 theorem unitaryFrameChange_smul {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (h : Subgroup.centralizer {J₀}) :
     unitaryFrameChange hJ hJ₂ hJ₀ hF e h₀ h₂ hJ₀' e' h₀' h₂' hg (op h • p) =

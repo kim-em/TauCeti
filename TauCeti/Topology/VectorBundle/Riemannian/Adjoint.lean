@@ -8,22 +8,26 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Topology.VectorBundle.BundleMap
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of bundle maps out of a trivial bundle
 
-Let `A y : V →L[𝕜] E y` be a bundle map from the trivial bundle `M × V`, whose fibre `V` is a
-finite-dimensional inner product space, to a vector bundle `E` whose fibres are inner product
-spaces with a continuous norm (`TauCeti.ContinuousFiberNorm`). The fibrewise adjoints
-`(A y)† : E y →L[𝕜] V` form a bundle map from `E` back to `M × V`, and this file shows that it is
-continuous in charts when `A` is. In an orthonormal basis of `V`, its coordinates are inner
-products of continuous sections of `E`, which are continuous since the fibre norm is
-(`ContinuousOn.inner_bundle_of_continuousFiberNorm`).
+Let $`A(y)`, a continuous $`\Bbbk`-linear map from $`V` to $`E(y)`, be a bundle map from the trivial
+bundle $`M \times V`, whose fibre $`V` is a finite-dimensional inner product space, to a vector
+bundle $`E` whose fibres are inner product spaces with a continuous norm
+({name}`TauCeti.ContinuousFiberNorm`). The fibrewise adjoints $`A(y)^\dagger`, continuous
+$`\Bbbk`-linear maps from $`E(y)` to $`V`, form a bundle map from $`E` back to $`M \times V`, and
+this file shows that it is continuous in charts when $`A` is. In an orthonormal basis of $`V`, its
+coordinates are inner products of continuous sections of $`E`, which are continuous since the fibre
+norm is ({name}`ContinuousOn.inner_bundle_of_continuousFiberNorm`).
 
 ## Main results
 
-* `TauCeti.IsContinuousBundleMap.adjoint`: the adjoint of a bundle map out of a trivial bundle with
-  finite-dimensional inner product fibre is continuous in charts.
+* {forward}`TauCeti.IsContinuousBundleMap.adjoint`: the adjoint of a bundle map out of a trivial
+  bundle with finite-dimensional inner product fibre is continuous in charts.
 -/
 
 public section
@@ -39,10 +43,12 @@ variable {𝕜 M F V : Type*} [RCLike 𝕜] [TopologicalSpace M] [NormedAddCommG
   [FiberBundle F E] [VectorBundle 𝕜 F E]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
 
-/-- **The adjoint of a bundle map out of a trivial bundle.** Let `A y : V →L[𝕜] E y` be a bundle map
-from the trivial bundle `M × V`, whose fibre `V` is a finite-dimensional inner product space, to a
-vector bundle `E` whose fibres are inner product spaces with a continuous norm. If `A` is continuous
-in charts, so are the fibrewise adjoints `(A y)† : E y →L[𝕜] V`, a bundle map from `E` to `M × V`.
+/-- *The adjoint of a bundle map out of a trivial bundle.* Let $`A(y)`, a continuous $`\Bbbk`-linear
+map from $`V` to $`E(y)`, be a bundle map from the trivial bundle $`M \times V`, whose fibre
+{lean}`V` is a finite-dimensional inner product space, to a vector bundle {lean}`E` whose fibres are
+inner product spaces with a continuous norm. If {lean}`A` is continuous in charts, so are the
+fibrewise adjoints $`A(y)^\dagger`, continuous $`\Bbbk`-linear maps from $`E(y)` to $`V`,, a bundle
+map from {lean}`E` to $`M \times V`.
 -/
 theorem IsContinuousBundleMap.adjoint [ContinuousFiberNorm F E] [FiniteDimensional 𝕜 V]
     {A : ∀ y, V →L[𝕜] E y} (hA : IsContinuousBundleMap 𝕜 V F id (E := Trivial M V) A) :

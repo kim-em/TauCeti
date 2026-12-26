@@ -13,33 +13,38 @@ import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Trivialization
 import TauCeti.LinearAlgebra.Dimension.FinrankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of a line bundle and of its dual
 
-Let `E → B` be a real line bundle and `E* = Hom(E, B × ℝ)` its dual line bundle, with fibres
-`E b →L[ℝ] ℝ`. Orientations `o b` of the fibres of `E` and `o' b` of the fibres of `E*` are *dual*
-when every positive functional for `o' b` takes positive values on the positive vectors for `o b`.
-This file proves that dual families of fibre orientations are continuous together: `o` is an
-orientation of the bundle `E` exactly when `o'` is an orientation of the bundle `E*`
-(`TauCeti.VectorBundleOrientation.exists_coe_eq_iff_dual`).
+Let $`E \to B` be a real line bundle and $`E^* = \operatorname{Hom}(E, B \times \mathbb{R})` its
+dual line bundle, with fibres continuous $`\mathbb{R}`-linear maps from $`E(b)` to $`\mathbb{R}`.
+Orientations $`o(b)` of the fibres of $`E` and $`o'(b)` of the fibres of $`E^*` are _dual_ when
+every positive functional for $`o'(b)` takes positive values on the positive vectors for $`o(b)`.
+This file proves that dual families of fibre orientations are continuous together: $`o` is an
+orientation of the bundle $`E` exactly when $`o'` is an orientation of the bundle $`E^*`
+({forward}`TauCeti.VectorBundleOrientation.exists_coe_eq_iff_dual`).
 
-The proof uses the description of the orientations of a line bundle by their positive local
-sections (`TauCeti.VectorBundleOrientation.exists_continuousOn_section_basis_orientation_eq`,
-`TauCeti.VectorBundleOrientation.ofExistsContinuousOnSection`). Given a positive local section `s`
-of one bundle near `b`, take a local section `f` of the other with constant nonzero coordinates in
-a trivialization. The pairing `y ↦ f y (s y)` is continuous (`ContinuousOn.clm_bundle_apply`) and
-nonzero at `b`, so it keeps its sign near `b`, and rescaling `f` by that sign makes the pairing
-positive. Duality of the fibre orientations then makes `f` positive near `b`.
+The proof uses the description of the orientations of a line bundle by their positive local sections
+({name}`TauCeti.VectorBundleOrientation.exists_continuousOn_section_basis_orientation_eq`,
+{name}`TauCeti.VectorBundleOrientation.ofExistsContinuousOnSection`). Given a positive local section
+$`s` of one bundle near $`b`, take a local section $`f` of the other with constant nonzero
+coordinates in a trivialization. The pairing $`y \mapsto f(y)(s(y))` is continuous
+({name}`ContinuousOn.clm_bundle_apply`) and nonzero at $`b`, so it keeps its sign near $`b`, and
+rescaling $`f` by that sign makes the pairing positive. Duality of the fibre orientations then makes
+$`f` positive near $`b`.
 
-For the quotient line `TM ⧸ D` of a hyperplane field `D`, whose dual is the annihilator line, this
-identifies the orientations of `TM ⧸ D` with the coorientations of `D`; see
-`TauCeti.Geometry.Manifold.Distribution.Coorientation.Quotient`.
+For the quotient line $`TM / D` of a hyperplane field $`D`, whose dual is the annihilator line, this
+identifies the orientations of $`TM / D` with the coorientations of $`D`; see
+{module -checked}`TauCeti.Geometry.Manifold.Distribution.Coorientation.Quotient`.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.exists_coe_eq_iff_dual`: dual families of fibre orientations
-  of a line bundle and of its dual are orientations of the two bundles together.
+* {forward}`TauCeti.VectorBundleOrientation.exists_coe_eq_iff_dual`: dual families of fibre
+  orientations of a line bundle and of its dual are orientations of the two bundles together.
 -/
 
 public section
@@ -56,9 +61,10 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] [Unique ι]
 
-/-- **The pairing of two local sections keeps its sign.** If a section `f` of `E*` and a section
-`s` of `E` are continuous on a neighbourhood of `b` and `f b (s b) ≠ 0`, then near `b` the pairing
-`f y (s y)` has the sign of `f b (s b)`. -/
+/-- *The pairing of two local sections keeps its sign.* If a section {lean}`f` of $`E^*` and a
+section {lean}`s` of {lean}`E` are continuous on a neighbourhood of {lean}`b` and
+{lean}`f b (s b) ≠ 0`, then near {lean}`b` the pairing $`f(y)(s(y))` has the sign of
+{lean}`f b (s b)`. -/
 private theorem eventually_pos_mul_apply {b : B} {U : Set B} (hU : U ∈ 𝓝 b)
     {f : ∀ y, E y →L[ℝ] ℝ} {s : ∀ y, E y}
     (hf : ContinuousOn (fun y ↦ TotalSpace.mk' (F →L[ℝ] ℝ)
@@ -71,10 +77,11 @@ private theorem eventually_pos_mul_apply {b : B} {U : Set B} (hU : U ∈ 𝓝 b)
       ((Trivial.homeomorphProd B ℝ).continuous.continuousAt.comp h)
   exact (continuousAt_const.mul hg).eventually (lt_mem_nhds (mul_self_pos.2 hb))
 
-/-- **A positive local section of a line bundle gives one of its dual.** Let `o b` and `o' b` be
-dual orientations of the fibres of a real line bundle `E` and of its dual. If a section `s` of `E`,
-continuous near `b`, is positive for `o` near `b`, then some section of `E*`, continuous near `b`,
-is positive for `o'` near `b`. -/
+/-- *A positive local section of a line bundle gives one of its dual.* Let {lean}`o b` and
+{lean}`o' b` be dual orientations of the fibres of a real line bundle {lean}`E` and of its dual. If
+a section {lean}`s` of {lean}`E`, continuous near {lean}`b`, is positive for {lean}`o` near
+{lean}`b`, then some section of $`E^*`, continuous near {lean}`b`, is positive for {lean}`o'` near
+{lean}`b`. -/
 private theorem exists_continuousOn_dual_section_basis_orientation_eq (hF : finrank ℝ F = 1)
     {o : ∀ b, Orientation ℝ (E b) ι} {o' : ∀ b, Orientation ℝ (E b →L[ℝ] ℝ) ι}
     (ho : ∀ b (β : Basis ι ℝ (E b)) (β' : Basis ι ℝ (E b →L[ℝ] ℝ)),
@@ -127,10 +134,11 @@ private theorem exists_continuousOn_dual_section_basis_orientation_eq (hF : finr
     rw [hβ', hβ, _root_.neg_apply] at h
     linarith
 
-/-- **A positive local section of the dual of a line bundle gives one of the bundle.** Let `o b`
-and `o' b` be dual orientations of the fibres of a real line bundle `E` and of its dual. If a
-section `f` of `E*`, continuous near `b`, is positive for `o'` near `b`, then some section of `E`,
-continuous near `b`, is positive for `o` near `b`. -/
+/-- *A positive local section of the dual of a line bundle gives one of the bundle.* Let {lean}`o b`
+and {lean}`o' b` be dual orientations of the fibres of a real line bundle {lean}`E` and of its dual.
+If a section {lean}`f` of $`E^*`, continuous near {lean}`b`, is positive for {lean}`o'` near
+{lean}`b`, then some section of {lean}`E`, continuous near {lean}`b`, is positive for {lean}`o` near
+{lean}`b`. -/
 private theorem exists_continuousOn_section_basis_orientation_eq_of_dual (hF : finrank ℝ F = 1)
     {o : ∀ b, Orientation ℝ (E b) ι} {o' : ∀ b, Orientation ℝ (E b →L[ℝ] ℝ) ι}
     (ho : ∀ b (β : Basis ι ℝ (E b)) (β' : Basis ι ℝ (E b →L[ℝ] ℝ)),
@@ -177,10 +185,12 @@ private theorem exists_continuousOn_section_basis_orientation_eq_of_dual (hF : f
     rw [hβ', hβ, map_neg] at h
     linarith
 
-/-- **Dual orientations of a line bundle and of its dual are continuous together.** Let `E` be a
-real line bundle and let `o b` and `o' b` be orientations of the fibres of `E` and of its dual `E*`
-such that every positive functional for `o' b` is positive on the positive vectors for `o b`.
-Then `o` is an orientation of `E` exactly when `o'` is an orientation of `E*`. -/
+/-- *Dual orientations of a line bundle and of its dual are continuous together.* Let {lean}`E` be a
+real line bundle and let $`o(b)` and $`o'(b)` be orientations of the fibres of {lean}`E` and of its
+dual $`E^*` such that every positive functional for $`o'(b)` is positive on the positive vectors for
+$`o(b)`. Then {lean}`o` is an orientation of {lean}`E` exactly when {lean}`o'` is an orientation of
+$`E^*`.
+-/
 theorem exists_coe_eq_iff_dual (hι : Fintype.card ι = finrank ℝ F) (o : ∀ b, Orientation ℝ (E b) ι)
     (o' : ∀ b, Orientation ℝ (E b →L[ℝ] ℝ) ι)
     (ho : ∀ b (β : Basis ι ℝ (E b)) (β' : Basis ι ℝ (E b →L[ℝ] ℝ)),

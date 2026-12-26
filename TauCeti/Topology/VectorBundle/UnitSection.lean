@@ -8,24 +8,29 @@ module
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Topology.VectorBundle.Smul
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A unit section trivializes a real line bundle
 
-Let `E → B` be a real vector bundle of rank one with a continuous fibrewise inner product
-(`IsContinuousRiemannianBundle`), and `u` a continuous section of unit vectors. Every vector `v`
-over `b` is then `⟪v, u b⟫ • u b`, so
+Let $`E \to B` be a real vector bundle of rank one with a continuous fibrewise inner product
+({name}`IsContinuousRiemannianBundle`), and $`u` a continuous section of unit vectors. Every vector
+$`v` over $`b` is then $`\langle v, u(b)\rangle \cdot u(b)`, so
 
-`TauCeti.VectorBundle.unitSectionHomeomorph : B × ℝ ≃ₜ TotalSpace F E`, `(b, t) ↦ t • u b`,
+{forward}`TauCeti.VectorBundle.unitSectionHomeomorph`, from $`B \times \mathbb{R}` to the total
+space of $`E`, $`(b, t) \mapsto t \cdot u b`,
 
-is a homeomorphism, with inverse `v ↦ (b, ⟪v, u b⟫)`. It sends `B × {t}` to the vectors
-`t • u b` of norm `|t|` (`TauCeti.VectorBundle.norm_snd_unitSectionHomeomorph`), so it carries
-`B × (-ε, ε)` onto the vectors of norm less than `ε`
-(`TauCeti.VectorBundle.unitSectionHomeomorph_image_prod_Ioo`).
+is a homeomorphism, with inverse $`v \mapsto (b, \langle v, u(b)\rangle)`. It sends
+$`B \times \{t\}` to the vectors $`t \cdot u b` of norm $`|t|`
+({forward}`TauCeti.VectorBundle.norm_snd_unitSectionHomeomorph`), so it carries
+$`B \times (-\varepsilon, \varepsilon)` onto the vectors of norm less than $`\varepsilon`
+({forward}`TauCeti.VectorBundle.unitSectionHomeomorph_image_prod_Ioo`).
 
 Continuity of the map is that of fibrewise scalar multiplication
-(`TauCeti.VectorBundle.continuous_smul`), and continuity of the inverse is that of the inner
-product of two continuous maps into the bundle (`Continuous.inner_bundle`).
+({name}`TauCeti.VectorBundle.continuous_smul`), and continuity of the inverse is that of the inner
+product of two continuous maps into the bundle ({name}`Continuous.inner_bundle`).
 -/
 
 public section
@@ -57,10 +62,10 @@ theorem inner_smul_eq_of_finrank_eq_one (hF : finrank ℝ F = 1) {b : B} {w : E 
   rw [real_inner_smul_left, real_inner_self_eq_norm_sq, hw, one_pow, mul_one]
 
 variable (F E) in
-/-- **A unit section trivializes a real line bundle.** For a continuous section `u` of unit
+/-- *A unit section trivializes a real line bundle.* For a continuous section {lean}`u` of unit
 vectors of a real vector bundle of rank one with a continuous fibrewise inner product, the map
-`(b, t) ↦ t • u b` is a homeomorphism `B × ℝ ≃ₜ TotalSpace F E`, with inverse
-`v ↦ (b, ⟪v, u b⟫)`. -/
+$`(b, t) \mapsto t \cdot u b` is a homeomorphism {lean}`B × ℝ ≃ₜ TotalSpace F E`, with inverse
+$`v \mapsto (b, \langle v, u(b)\rangle)`. -/
 noncomputable def unitSectionHomeomorph (hF : finrank ℝ F = 1)
     (hu : Continuous fun b ↦ TotalSpace.mk' F b (u b)) (hu1 : ∀ b, ‖u b‖ = 1) :
     B × ℝ ≃ₜ TotalSpace F E where
@@ -90,13 +95,14 @@ theorem unitSectionHomeomorph_symm_apply (p : TotalSpace F E) :
     (unitSectionHomeomorph F E hF hu hu1).symm p = (p.proj, inner ℝ p.snd (u p.proj)) :=
   (rfl)
 
-/-- The vector `t • u b` has norm `|t|`. -/
+/-- The vector $`t \cdot u b` has norm $`|t|`. -/
 theorem norm_snd_unitSectionHomeomorph (p : B × ℝ) :
     ‖(unitSectionHomeomorph F E hF hu hu1 p).snd‖ = |p.2| := by
   rw [unitSectionHomeomorph_apply]
   exact (norm_smul p.2 (u p.1)).trans (by rw [hu1, mul_one, Real.norm_eq_abs])
 
-/-- The unit section trivialization carries `B × (-ε, ε)` onto the vectors of norm less than `ε`.
+/-- The unit section trivialization carries $`B \times (-\varepsilon, \varepsilon)` onto the vectors
+of norm less than {lean}`ε`.
 -/
 theorem unitSectionHomeomorph_image_prod_Ioo (ε : ℝ) :
     unitSectionHomeomorph F E hF hu hu1 '' (univ ×ˢ Ioo (-ε) ε) = {p | ‖p.snd‖ < ε} := by

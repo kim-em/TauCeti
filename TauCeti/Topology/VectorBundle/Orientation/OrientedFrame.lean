@@ -8,70 +8,78 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
 public import TauCeti.Topology.VectorBundle.Orientation.OrthonormalFrame
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented orthonormal frame bundle
 
-Let `E → B` be a continuous Riemannian vector bundle with model fibre `F`, oriented by
-`s : TauCeti.VectorBundleOrientation F E ι`, and let `V` be a real inner product space with an
-orientation `o`, where `card ι` is the dimension of `V`. An orthonormal frame `V ≃ₗᵢ[ℝ] E b` is
-*positively oriented* when it transports `o` to the orientation `s b` of the fibre. The positively
-oriented frames form the subset `TauCeti.OrthonormalFrameBundle.orientedFrames s o` of the
-orthonormal frame bundle; equivalently, they are the frames whose image in the orientation double
-cover lies on the section given by `s`
-(`TauCeti.OrthonormalFrameBundle.mem_orientedFrames_iff_toOrientationCover`).
+Let $`E \to B` be a continuous Riemannian vector bundle with model fibre $`F`, oriented by an
+orientation $`s` ({name}`TauCeti.VectorBundleOrientation`), and let $`V` be a real inner product
+space with an orientation $`o`, where $`\operatorname{card} \iota` is the dimension of $`V`. An
+orthonormal frame (a real linear isometric equivalence from $`V` to $`E(b)`) is _positively
+oriented_ when it transports $`o` to the orientation $`s(b)` of the fibre. The positively oriented
+frames form the subset {name}`TauCeti.OrthonormalFrameBundle.orientedFrames` of the orthonormal
+frame bundle; equivalently, they are the frames whose image in the orientation double cover lies on
+the section given by $`s`
+({forward}`TauCeti.OrthonormalFrameBundle.mem_orientedFrames_iff_toOrientationCover`).
 
-This subset is clopen (`TauCeti.OrthonormalFrameBundle.isClopen_orientedFrames`): it is open since
-the orientation transported by a frame varies continuously, and its complement is the set of
-frames that are positively oriented for the opposite orientation `-o`
-(`TauCeti.OrthonormalFrameBundle.compl_orientedFrames`). Acting by an orthogonal transformation
-`g` of `V` keeps a positively oriented frame positively oriented exactly when `g` lies in the
-special orthogonal group `TauCeti.specialOrthogonalGroup V`
-(`TauCeti.OrthonormalFrameBundle.smul_mem_orientedFrames_iff`). So the special orthogonal group
-acts on the positively oriented frames on the right, continuously, freely and transitively on each
-fibre, by the action shared by such reductions (`TauCeti.OrthonormalFrameBundle.SMulMemIff`), and
-every fibre contains a positively oriented frame when the rank is positive
-(`TauCeti.OrthonormalFrameBundle.exists_mem_orientedFrames`).
+This subset is clopen ({forward}`TauCeti.OrthonormalFrameBundle.isClopen_orientedFrames`): it is
+open since the orientation transported by a frame varies continuously, and its complement is the set
+of frames that are positively oriented for the opposite orientation $`-o`
+({forward}`TauCeti.OrthonormalFrameBundle.compl_orientedFrames`). Acting by an orthogonal
+transformation $`g` of $`V` keeps a positively oriented frame positively oriented exactly when $`g`
+lies in the special orthogonal group {name}`TauCeti.specialOrthogonalGroup` of $`V`
+({forward}`TauCeti.OrthonormalFrameBundle.smul_mem_orientedFrames_iff`). So the special orthogonal
+group acts on the positively oriented frames on the right, continuously, freely and transitively on
+each fibre, by the action shared by such reductions
+({name}`TauCeti.OrthonormalFrameBundle.SMulMemIff`), and every fibre contains a positively oriented
+frame when the rank is positive
+({forward}`TauCeti.OrthonormalFrameBundle.exists_mem_orientedFrames`).
 
 In positive rank the positively oriented frames are locally trivial with fibre the special
 orthogonal group, by trivializations equivariant for the action
-(`TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`). Over the base set of an
-equivariant trivialization of the orthonormal frame bundle, its local frame `σ` is positively
-oriented on a clopen subset of the base set; on the complement, composing `σ` with an orthogonal
-transformation `r` of determinant `-1` makes it positively oriented. Dividing by the corrected
-frame trivializes the positively oriented frames, by the construction shared by all such
-reductions (`TauCeti.OrthonormalFrameBundle.exists_trivialization_of_continuousOn_smul_mem`). This
-is the reduction of the structure group of the orthonormal frame bundle from the orthogonal group
-to the special orthogonal group given by the orientation.
+({forward}`TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`). Over the base set
+of an equivariant trivialization of the orthonormal frame bundle, its local frame $`\sigma` is
+positively oriented on a clopen subset of the base set; on the complement, composing $`\sigma` with
+an orthogonal transformation $`r` of determinant $`-1` makes it positively oriented. Dividing by the
+corrected frame trivializes the positively oriented frames, by the construction shared by all such
+reductions ({name}`TauCeti.OrthonormalFrameBundle.exists_trivialization_of_continuousOn_smul_mem`).
+This is the reduction of the structure group of the orthonormal frame bundle from the orthogonal
+group to the special orthogonal group given by the orientation.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.orientedFrames s o`: the orthonormal frames transporting the
-  orientation `o` of `V` to the orientation `s` of the bundle.
-* The instance `TauCeti.OrthonormalFrameBundle.SMulMemIff (TauCeti.specialOrthogonalGroup V)
-  (orientedFrames s o)`, giving the right action of the special orthogonal group on the positively
-  oriented frames.
+* {forward}`TauCeti.OrthonormalFrameBundle.orientedFrames` of $`s` and $`o`: the orthonormal frames
+  transporting the orientation $`o` of $`V` to the orientation $`s` of the bundle.
+* The instance {name}`TauCeti.OrthonormalFrameBundle.SMulMemIff` for
+  {name}`TauCeti.specialOrthogonalGroup` of $`V` and
+  {forward}`TauCeti.OrthonormalFrameBundle.orientedFrames` (orientedFrames of $`s` and $`o`), giving
+  the right action of the special orthogonal group on the positively oriented frames.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.isClopen_orientedFrames`: the positively oriented frames form a
-  clopen set.
-* `TauCeti.OrthonormalFrameBundle.smul_mem_orientedFrames_iff`: an orthogonal transformation keeps
-  a positively oriented frame positively oriented exactly when it is special orthogonal.
-* `TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`: the positively oriented
-  frames are locally trivial with fibre the special orthogonal group, equivariantly for the
+* {forward}`TauCeti.OrthonormalFrameBundle.isClopen_orientedFrames`: the positively oriented frames
+  form a clopen set.
+* {forward}`TauCeti.OrthonormalFrameBundle.smul_mem_orientedFrames_iff`: an orthogonal
+  transformation keeps a positively oriented frame positively oriented exactly when it is special
+  orthogonal.
+* {forward}`TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`: the positively
+  oriented frames are locally trivial with fibre the special orthogonal group, equivariantly for the
   action.
-* `TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_inter_orientedFrames`: the positively
-  oriented frames of a locally trivial reduction to `H`, with `H` containing an
-  orientation-reversing element, are a locally trivial reduction to `H ⊓ SO(V)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_inter_orientedFrames`: the
+  positively oriented frames of a locally trivial reduction to $`H`, with $`H` containing an
+  orientation-reversing element, are a locally trivial reduction to
+  $`H \sqcap \operatorname{SO}(V)`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §12 (oriented bundles and the structure group `SO(n)`).
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §12 (oriented bundles and the structure group $`\operatorname{SO}(n)`).
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 6, §2 (reduction of the structure group of the orthonormal frame bundle to
-  `SO(n)` by an orientation).
+  $`\operatorname{SO}(n)` by an orientation).
 -/
 
 public section
@@ -92,29 +100,29 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   (s : VectorBundleOrientation F E ι) (o : Orientation ℝ V ι)
 
 /-- The positively oriented orthonormal frames of an oriented Riemannian vector bundle: the frames
-`V ≃ₗᵢ[ℝ] E b` that transport the orientation `o` of `V` to the orientation `s b` of the
-fibre. -/
+(a real linear isometric equivalence from $`V` to $`E(b)`) that transport the orientation {lean}`o`
+of {lean}`V` to the orientation $`s(b)` of the fibre. -/
 def orientedFrames : Set (OrthonormalFrameBundle ℝ F E V) :=
   {p | Orientation.map ι p.frame.toLinearEquiv o = s p.proj}
 
 variable {s o}
 
-/-- A frame is positively oriented when it transports `o` to the orientation of the fibre. -/
+/-- A frame is positively oriented when it transports {lean}`o` to the orientation of the fibre. -/
 @[simp]
 theorem mem_orientedFrames_iff {p : OrthonormalFrameBundle ℝ F E V} :
     p ∈ orientedFrames s o ↔ Orientation.map ι p.frame.toLinearEquiv o = s p.proj :=
   Iff.rfl
 
 /-- A frame is positively oriented exactly when its image in the orientation double cover lies on
-the section given by the orientation `s`. -/
+the section given by the orientation {lean}`s`. -/
 theorem mem_orientedFrames_iff_toOrientationCover {p : OrthonormalFrameBundle ℝ F E V} :
     p ∈ orientedFrames s o ↔ toOrientationCover o p = ⟨p.proj, s p.proj⟩ := by
   rw [toOrientationCover_eq_mk, VectorBundleOrientationCover.mk_eq_mk_iff, mem_orientedFrames_iff]
 
 variable [Fintype ι]
 
-/-- The frames that are not positively oriented for `o` are those positively oriented for the
-opposite orientation `-o`, provided `card ι` is the dimension of `V`. -/
+/-- The frames that are not positively oriented for {lean}`o` are those positively oriented for the
+opposite orientation $`-o`, provided $`\operatorname{card} \iota` is the dimension of {lean}`V`. -/
 theorem compl_orientedFrames (hι : Fintype.card ι = finrank ℝ V) :
     (orientedFrames s o)ᶜ = (orientedFrames s (-o) : Set (OrthonormalFrameBundle ℝ F E V)) := by
   ext p
@@ -125,31 +133,31 @@ theorem compl_orientedFrames (hι : Fintype.card ι = finrank ℝ V) :
   · exact iff_of_false (not_not.2 rfl) (Module.Ray.ne_neg_self _).symm
   · exact iff_of_true (Module.Ray.ne_neg_self _) rfl
 
-/-- A frame is not positively oriented for `o` exactly when it is positively oriented for the
-opposite orientation `-o`, provided `card ι` is the dimension of `V`. -/
+/-- A frame is not positively oriented for {lean}`o` exactly when it is positively oriented for the
+opposite orientation $`-o`, provided $`\operatorname{card} \iota` is the dimension of {lean}`V`. -/
 theorem notMem_orientedFrames_iff (hι : Fintype.card ι = finrank ℝ V)
     {p : OrthonormalFrameBundle ℝ F E V} : p ∉ orientedFrames s o ↔ p ∈ orientedFrames s (-o) := by
   rw [← mem_compl_iff, compl_orientedFrames hι]
 
 /-! ### Topology -/
 
-/-- The positively oriented frames form an open set, provided `card ι` is the dimension of
-`V`. -/
+/-- The positively oriented frames form an open set, provided $`\operatorname{card} \iota` is the
+dimension of {lean}`V`. -/
 theorem isOpen_orientedFrames (hι : Fintype.card ι = finrank ℝ V) :
     IsOpen (orientedFrames s o : Set (OrthonormalFrameBundle ℝ F E V)) := by
   convert s.isOpen_setOf_orientation_eq.preimage (continuous_toOrientationCover hι o) using 1
   ext p
   simp only [mem_preimage, mem_ofPred_eq, toOrientationCover_eq_mk, mem_orientedFrames_iff]
 
-/-- The positively oriented frames form a clopen set, provided `card ι` is the dimension of
-`V`. -/
+/-- The positively oriented frames form a clopen set, provided $`\operatorname{card} \iota` is the
+dimension of {lean}`V`. -/
 theorem isClopen_orientedFrames (hι : Fintype.card ι = finrank ℝ V) :
     IsClopen (orientedFrames s o : Set (OrthonormalFrameBundle ℝ F E V)) :=
   ⟨by rw [← isOpen_compl_iff, compl_orientedFrames hι]; exact isOpen_orientedFrames hι,
     isOpen_orientedFrames hι⟩
 
-/-- Every fibre contains a positively oriented frame, provided the rank `card ι` is positive and
-equal to the dimension of `V` and of the model fibre. -/
+/-- Every fibre contains a positively oriented frame, provided the rank $`\operatorname{card} \iota`
+is positive and equal to the dimension of {lean}`V` and of the model fibre. -/
 theorem exists_mem_orientedFrames [Nonempty ι] (hι : Fintype.card ι = finrank ℝ V)
     (hF : Fintype.card ι = finrank ℝ F) (x : B) :
     ∃ p ∈ (orientedFrames s o : Set (OrthonormalFrameBundle ℝ F E V)), p.proj = x := by
@@ -162,8 +170,9 @@ section Action
 
 variable [CompleteSpace V]
 
-/-- An orthogonal transformation `g` of `V` keeps a positively oriented frame positively oriented
-exactly when `g` is special orthogonal, provided `card ι` is the dimension of `V`. -/
+/-- An orthogonal transformation {lean}`g` of {lean}`V` keeps a positively oriented frame positively
+oriented exactly when {lean}`g` is special orthogonal, provided $`\operatorname{card} \iota` is the
+dimension of {lean}`V`. -/
 theorem smul_mem_orientedFrames_iff (hι : Fintype.card ι = finrank ℝ V)
     {p : OrthonormalFrameBundle ℝ F E V} (hp : p ∈ orientedFrames s o) {g : unitary (V →L[ℝ] V)} :
     op g • p ∈ orientedFrames s o ↔ g ∈ specialOrthogonalGroup V := by
@@ -206,14 +215,15 @@ section Correction
 variable (q₀ : B → OrthonormalFrameBundle ℝ F E V) (r : unitary (V →L[ℝ] V))
 
 open scoped Classical in
-/-- The orientation correction of a family of frames `q₀` at `y`: `1` where `q₀ y` is positively
-oriented, and `r⁻¹` elsewhere. Composing `q₀ y` with its inverse makes it positively oriented. -/
+/-- The orientation correction of a family of frames {lean}`q₀` at {lean}`y`: $`1` where
+{lean}`q₀ y` is positively oriented, and $`r^{-1}` elsewhere. Composing {lean}`q₀ y` with its
+inverse makes it positively oriented. -/
 private def correction (y : B) : unitary (V →L[ℝ] V) :=
   if q₀ y ∈ orientedFrames s o then 1 else r⁻¹
 
 variable {s o q₀ r}
 
-/-- A family of frames composed with its correction is positively oriented, when `r` is not
+/-- A family of frames composed with its correction is positively oriented, when {lean}`r` is not
 special orthogonal. -/
 private theorem smul_correction_mem (hr : r ∉ specialOrthogonalGroup V) (y : B) :
     op (correction s o q₀ r y)⁻¹ • q₀ y ∈ orientedFrames s o := by
@@ -226,7 +236,7 @@ private theorem smul_correction_mem (hr : r ∉ specialOrthogonalGroup V) (y : B
       ((notMem_orientedFrames_iff Fact.out).1 hn)
 
 omit [Fintype ι] [Fact (Fintype.card ι = finrank ℝ V)] in
-/-- The correction lies in every subgroup containing `r`. -/
+/-- The correction lies in every subgroup containing {lean}`r`. -/
 private theorem correction_mem {H : Subgroup (unitary (V →L[ℝ] V))} (hrH : r ∈ H) (y : B) :
     correction s o q₀ r y ∈ H := by
   unfold correction
@@ -253,8 +263,8 @@ private theorem continuousAt_correction {X : Type*} [TopologicalSpace X]
     ((eventually_correction_eq (s := s) (o := o) (r := r) hq₀).mono fun _ hz ↦
       congrArg f hz.symm)
 
-/-- The family of frames `q₀` composed with its correction is continuous at a point at which `q₀`
-is continuous. -/
+/-- The family of frames {lean}`q₀` composed with its correction is continuous at a point at which
+{lean}`q₀` is continuous. -/
 private theorem continuousAt_smul_correction [FiniteDimensional ℝ V] {y : B}
     (hq₀ : ContinuousAt q₀ y) :
     ContinuousAt (fun z ↦ op (correction s o q₀ r z)⁻¹ • q₀ z) y :=
@@ -264,14 +274,15 @@ private theorem continuousAt_smul_correction [FiniteDimensional ℝ V] {y : B}
 
 end Correction
 
-/-- The local frame of the trivialization `T` at `y`: the frame with fibre coordinate `1`. -/
+/-- The local frame of the trivialization {lean}`T` at {lean}`y`: the frame with fibre coordinate
+$`1`. -/
 private abbrev localFrame
     (T : Trivialization (unitary (V →L[ℝ] V)) (proj : OrthonormalFrameBundle ℝ F E V → B))
     (y : B) : OrthonormalFrameBundle ℝ F E V :=
   T.toOpenPartialHomeomorph.symm (y, 1)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBundle ℝ F E] in
-/-- The local frame of `T` is continuous at the points of the base set of `T`. -/
+/-- The local frame of {lean}`T` is continuous at the points of the base set of {lean}`T`. -/
 private theorem continuousAt_localFrame
     {T : Trivialization (unitary (V →L[ℝ] V)) (proj : OrthonormalFrameBundle ℝ F E V → B)}
     {y : B} (hy : y ∈ T.baseSet) : ContinuousAt (localFrame T) y :=
@@ -281,7 +292,8 @@ private theorem continuousAt_localFrame
 
 /-- In positive rank the positively oriented frames are locally trivial with fibre the special
 orthogonal group, by trivializations equivariant for its right action: this is the principal
-`SO(n)`-bundle of an oriented Riemannian vector bundle of rank `n = card ι ≥ 1`. -/
+$`\operatorname{SO}(n)`-bundle of an oriented Riemannian vector bundle of rank
+$`n = \operatorname{card} \iota \ge 1`. -/
 theorem exists_trivialization_orientedFrames [ContinuousFiberNorm F E] [Nonempty ι]
     (hF : Fintype.card ι = finrank ℝ F) (x : B) :
     ∃ t : Trivialization (specialOrthogonalGroup V)
@@ -308,9 +320,10 @@ theorem exists_trivialization_orientedFrames [ContinuousFiberNorm F E] [Nonempty
   exact ⟨t, ht ▸ hx, fun g p hp ↦
     SMulMemIff.apply_smul_eq_of_apply_mk_eq fun hgp ↦ hteq g p hgp (ht ▸ hp)⟩
 
-/-- **Orienting a reduction of the structure group.** If `S` is a locally trivial reduction of the
-orthonormal frame bundle to `H`, and `H` contains an orientation-reversing element `r`, then the
-positively oriented frames of `S` form a locally trivial reduction to `H ⊓ SO(V)`. -/
+/-- *Orienting a reduction of the structure group.* If {lean}`S` is a locally trivial reduction of
+the orthonormal frame bundle to {lean}`H`, and {lean}`H` contains an orientation-reversing element
+{lean}`r`, then the positively oriented frames of {lean}`S` form a locally trivial reduction to
+$`H \sqcap \operatorname{SO}(V)`. -/
 theorem isLocallyTrivialReduction_inter_orientedFrames [ContinuousFiberNorm F E]
     [FiniteDimensional ℝ F] {H : Subgroup (unitary (V →L[ℝ] V))}
     {S : Set (OrthonormalFrameBundle ℝ F E V)} [SMulMemIff H S]

@@ -11,73 +11,77 @@ public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
 public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 import TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the Thom pair in the rank degree, with twisted coefficients
 
-Let `E → B` be a real vector bundle of rank `r` over an arbitrary base, with Thom pair `(E, E₀)`,
-and let `K` be a ring, such as `ℤ`. An orientation `ω` of the model fibre `F` assigns a generator
-of `Hᵣ(E_b, E_b ∖ {0}; K) ≅ K` to each orientation of `E_b`
-(`TauCeti.orientedFiberGenerator`), and reversing the orientation negates the generator. The
-rank `r` is the lowest degree in which the homology of the Thom pair can be nonzero, and in that
-degree it is the zeroth homology of `B` twisted by the orientation local system `o(E)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`):
+Let $`E \to B` be a real vector bundle of rank $`r` over an arbitrary base, with Thom pair
+$`(E, E_0)`, and let $`K` be a ring, such as $`\mathbb{Z}`. An orientation $`\omega` of the model
+fibre $`F` assigns a generator of $`H_r(E_b, E_b \setminus \{0\}; K) \cong K` to each orientation of
+$`E_b` ({name}`TauCeti.orientedFiberGenerator`), and reversing the orientation negates the
+generator. The rank $`r` is the lowest degree in which the homology of the Thom pair can be nonzero,
+and in that degree it is the zeroth homology of $`B` twisted by the orientation local system $`o(E)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`):
 
-`Hᵣ(E, E₀; K) ≅ H₀(B; o(E) ⊗ K)`
+$`H_r(E, E_0; K) \cong H_0(B; o(E) \otimes K)`
 
-(`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology`), with no orientability assumption.
-The fibre of `o(E)` over `b` consists of the functions `f` on the orientations of `E_b` with
-`f (-o) = -f o`, and the class of `f` goes to `f o` times the fibre class of the generator of `o`.
-A linear trivialization reading `o` as `ω` carries the generator of `o` to the point class of `1`
-(`TauCeti.complZeroPairPointHom`) in `Hᵣ(F, F ∖ {0}; K)`. When `1` is the only unit of `K`, or
-when `E` is oriented, the twist disappears and this is `Hᵣ(E, E₀; K) ≅ H₀(B; K)`
-(`TauCeti.thomPairSingularHomologyFinrankIso`,
-`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`). The homology of the Thom
-pair with coefficients in the pulled-back orientation system is a different group, computed in
-`TauCeti.Topology.VectorBundle.Thom.TwistedRankDegreeHomology`. When `E` is the negative normal
-bundle of a Morse–Bott critical submanifold, `r` is the lowest degree in which the relative
-homology across the critical level can be nonzero, and this identifies the group in that degree
-with the zeroth homology of the submanifold twisted by the orientations of its negative bundle;
-`TauCeti.Geometry.Manifold.Morse.Bott.RankDegreeHomology` reads the orientability of the negative
-bundle off that group.
+({forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology`), with no orientability
+assumption. The fibre of $`o(E)` over $`b` consists of the functions $`f` on the orientations of
+$`E_b` with $`f(-o) = -f(o)`, and the class of $`f` goes to $`f(o)` times the fibre class of the
+generator of $`o`. A linear trivialization reading $`o` as $`\omega` carries the generator of $`o`
+to the point class of $`1` ({name}`TauCeti.complZeroPairPointHom`) in
+$`H_r(F, F \setminus \{0\}; K)`. When $`1` is the only unit of $`K`, or when $`E` is oriented, the
+twist disappears and this is $`H_r(E, E_0; K) \cong H_0(B; K)`
+({name}`TauCeti.thomPairSingularHomologyFinrankIso`,
+{name}`TauCeti.VectorBundleOrientation.thomPairSingularHomologyFinrankIso`). The homology of the
+Thom pair with coefficients in the pulled-back orientation system is a different group, computed in
+{module -checked}`TauCeti.Topology.VectorBundle.Thom.TwistedRankDegreeHomology`. When $`E` is the
+negative normal bundle of a Morse–Bott critical submanifold, $`r` is the lowest degree in which the
+relative homology across the critical level can be nonzero, and this identifies the group in that
+degree with the zeroth homology of the submanifold twisted by the orientations of its negative
+bundle; {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.RankDegreeHomology` reads the
+orientability of the negative bundle off that group.
 
 ## The proof
 
-Every linear trivialization reading an orientation of `E_b` as `ω` carries its generator to the
-point class of `1` (`TauCeti.orientedFiberGenerator_of_mapOrientation_eq`). Over a subset `W` of
-the base, the fibre classes in `Hᵣ(E|_W, E₀|_W; K)` of these generators are constant along paths
-in the orientation double cover over `W`, since near each point such a path stays in a sheet of a
-trivialization. Transport in `o(E)` is lifting of paths to the double cover, so by the colimit
-description of twisted zeroth homology
-(`TauCeti.LocalCoefficientSystem.isColimitTwistedHomology₀Cocone`) the fibre classes define
-`H₀(W; o(E) ⊗ K) ⟶ Hᵣ(E|_W, E₀|_W; K)`, natural in `W`. Over a subset of a trivializing set this
-is an isomorphism: followed by `Hᵣ(E|_W, E₀|_W; K) ≅ H₀(W; K)`, it is the map induced by the
-trivialization of `o(E)` over `W` by the orientations read as `ω`
-(`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIso`). The
-Mayer–Vietoris and compact-support argument `TauCeti.isIso_of_isColimit_biUnion_baseSet` then
-makes the map over the whole base an isomorphism.
+Every linear trivialization reading an orientation of $`E_b` as $`\omega` carries its generator to
+the point class of $`1` ({name}`TauCeti.orientedFiberGenerator_of_mapOrientation_eq`). Over a subset
+$`W` of the base, the fibre classes in $`H_r(E|_W, E_0|_W; K)` of these generators are constant
+along paths in the orientation double cover over $`W`, since near each point such a path stays in a
+sheet of a trivialization. Transport in $`o(E)` is lifting of paths to the double cover, so by the
+colimit description of twisted zeroth homology
+({name}`TauCeti.LocalCoefficientSystem.isColimitTwistedHomology₀Cocone`) the fibre classes define
+$`H_0(W; o(E) \otimes K) \to H_r(E|_W, E_0|_W; K)`, natural in $`W`. Over a subset of a trivializing
+set this is an isomorphism: followed by $`H_r(E|_W, E_0|_W; K) \cong H_0(W; K)`, it is the map
+induced by the trivialization of $`o(E)` over $`W` by the orientations read as $`\omega`
+({name}`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIso`). The Mayer–Vietoris and
+compact-support argument {name}`TauCeti.isIso_of_isColimit_biUnion_baseSet` then makes the map over
+the whole base an isomorphism.
 
 ## Main results
 
-* `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology`: `Hᵣ(E, E₀; K) ≅ H₀(B; o(E) ⊗ K)` for
-  any ring `K`.
-* `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀_eq_smul`,
-  `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFiberGenerator`:
+* {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology`:
+  $`H_r(E, E_0; K) \cong H_0(B; o(E) \otimes K)` for any ring $`K`.
+* {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀_eq_smul`,
+  {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFiberGenerator`:
   its values on the classes of the fibres and on the fibre classes of the generators.
-* `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀`,
-  `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply`: the same values, read
-  through a linear trivialization.
-* `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_hom`,
-  `TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_inv`: reversing the model
-  orientation `ω` negates the isomorphism.
+* {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀`,
+  {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply`: the same values,
+  read through a linear trivialization.
+* {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_hom`,
+  {forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_inv`: reversing the model
+  orientation $`\omega` negates the isomorphism.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Lemma 10.3 and the proof of Theorem 10.4.
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients and the orientation local
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients and the orientation local
   system) and Section 4.D, Theorem 4D.10 and its proof.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261 (the
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261 (the
   relative homology across a critical level with coefficients twisted by the orientations of the
   negative bundle).
 -/
@@ -103,8 +107,8 @@ open VectorBundleOrientationCover
 /-! ### The fibre classes over a subset of the base -/
 
 variable (K) in
-/-- The fibre class in `Hᵣ(E|_W, E₀|_W; K)` of an orientation `o` of the fibre over `b ∈ W`: the
-image of the generator of `o` under the inclusion of the fibre pair. -/
+/-- The fibre class in $`H_r(E|_W, E_0|_W; K)` of an orientation {lean}`o` of the fibre over
+$`b \in W`: the image of the generator of {lean}`o` under the inclusion of the fibre pair. -/
 private def fiberClassOver (W : Set B) {b : B} (hb : b ∈ W) (o : Orientation ℝ (E b) ι) :
     ((thomPairOver F E W).singularHomology (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K) :=
   TopPair.singularHomologyMap (fiberThomPairOverMap F E hb) (ModuleCat.of K K) (finrank ℝ F)
@@ -116,8 +120,8 @@ private theorem fiberClassOver_neg (W : Set B) {b : B} (hb : b ∈ W) (o : Orien
   rw [fiberClassOver, fiberClassOver, orientedFiberGenerator_neg ω hι, map_neg]
 
 include hι in
-/-- Two points on the same sheet of a linear trivialization, over points joined in `W` and in its
-base set, have the same fibre class over `W`. -/
+/-- Two points on the same sheet of a linear trivialization, over points joined in {lean}`W` and in
+its base set, have the same fibre class over {lean}`W`. -/
 private theorem fiberClassOver_eq_of_mem_sheet (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {ω' : Orientation ℝ F ι} {W : Set B} {p q : VectorBundleOrientationCover F E ι}
     (hp : p ∈ sheet e ω') (hq : q ∈ sheet e ω') (h : JoinedIn (W ∩ e.baseSet) p.proj q.proj) :
@@ -140,8 +144,8 @@ private theorem fiberClassOver_eq_of_mem_sheet (e : Trivialization F (π F E)) [
       hg]
 
 include hι in
-/-- **The fibre classes are constant along paths in the orientation double cover** whose base
-points stay in `W`: near each point such a path stays on a sheet of a trivialization. -/
+/-- *The fibre classes are constant along paths in the orientation double cover* whose base
+points stay in {lean}`W`: near each point such a path stays on a sheet of a trivialization. -/
 private theorem fiberClassOver_eq_of_continuous (W : Set B)
     (Γ : C(unitInterval, VectorBundleOrientationCover F E ι)) (hΓ : ∀ t, (Γ t).proj ∈ W)
     {c₀ c₁ : VectorBundleOrientationCover F E ι} (h₀ : Γ 0 = c₀) (h₁ : Γ 1 = c₁)
@@ -165,15 +169,15 @@ private theorem fiberClassOver_eq_of_continuous (W : Set B)
     exact ⟨hΓ u, (mem_sheet_iff.1 hu).1⟩
   exact hlc.apply_eq_of_preconnectedSpace 0 1
 
-/-- The orientation of the fibre over `b` that the preferred trivialization at `b` reads as the
-model orientation `ω`. -/
+/-- The orientation of the fibre over {lean}`b` that the preferred trivialization at {lean}`b` reads
+as the model orientation {lean}`ω`. -/
 private def modelFiberOrientation (b : B) : Orientation ℝ (E b) ι :=
   ((trivializationAt F E b).mapOrientation ι (mem_baseSet_trivializationAt F E b)).symm ω
 
 variable (K) in
-/-- The map from the fibre of the orientation local system over `b ∈ W` to
-`Hᵣ(E|_W, E₀|_W; K)`: a function `f` on the orientations of `E_b` goes to `f o` times the fibre
-class of `o`, for any orientation `o` (`twistedFiberClass_apply`). -/
+/-- The map from the fibre of the orientation local system over $`b \in W` to
+$`H_r(E|_W, E_0|_W; K)`: a function $`f` on the orientations of $`E_b` goes to $`f(o)` times the
+fibre class of $`o`, for any orientation $`o` ({forward}`TauCeti.twistedFiberClass_apply`). -/
 private def twistedFiberClass (W : Set B) {b : B} (hb : b ∈ W) :
     (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b) ⟶
       (thomPairOver F E W).singularHomology (ModuleCat.of K K) (finrank ℝ F) :=
@@ -181,7 +185,7 @@ private def twistedFiberClass (W : Set B) {b : B} (hb : b ∈ W) :
       (fiberClassOver K ω W hb (modelFiberOrientation ω b)) ∘ₗ
     (signLocalSystemFiberEquiv (R := K) hι (modelFiberOrientation ω b)).toLinearMap)
 
-/-- `twistedFiberClass` evaluates `f` at the model orientation of `E_b`. -/
+/-- {name}`twistedFiberClass` evaluates {lean}`f` at the model orientation of $`E_b`. -/
 private theorem twistedFiberClass_apply_model (W : Set B) {b : B} (hb : b ∈ W)
     (f : (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b)) :
     twistedFiberClass K hι ω W hb f =
@@ -192,7 +196,7 @@ private theorem twistedFiberClass_apply_model (W : Set B) {b : B} (hb : b ∈ W)
   (ModuleCat.ofHom_apply _ f).trans
     ((LinearMap.comp_apply _ _ f).trans (LinearMap.toSpanSingleton_apply K _ _ _))
 
-/-- `twistedFiberClass` evaluates `f` at any orientation `o` of `E_b`. -/
+/-- {name}`twistedFiberClass` evaluates {lean}`f` at any orientation {lean}`o` of $`E_b`. -/
 private theorem twistedFiberClass_apply (W : Set B) {b : B} (hb : b ∈ W)
     (o : Orientation ℝ (E b) ι) (f : (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b)) :
     twistedFiberClass K hι ω W hb f =
@@ -206,8 +210,8 @@ private theorem twistedFiberClass_apply (W : Set B) {b : B} (hb : b ∈ W)
     rw [signLocalSystemFiberEquiv_neg, fiberClassOver_neg hι, neg_smul_neg]
     exact twistedFiberClass_apply_model hι ω W hb f
 
-/-- The value of `twistedFiberClass` on `f`, computed at any point `q` of the orientation double
-cover over `b`. -/
+/-- The value of {name}`twistedFiberClass` on {lean}`f`, computed at any point {lean}`q` of the
+orientation double cover over {lean}`b`. -/
 private theorem twistedFiberClass_apply_mem (W : Set B) {b : B} (hb : b ∈ W)
     (q : (proj ⁻¹' {b} : Set (VectorBundleOrientationCover F E ι)))
     (f : (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b)) :
@@ -219,7 +223,7 @@ private theorem twistedFiberClass_apply_mem (W : Set B) {b : B} (hb : b ∈ W)
   obtain rfl : b' = b := Set.mem_singleton_iff.1 hq
   rw [twistedFiberClass_apply hι ω W hb o, signLocalSystemFiberEquiv_apply]
 
-/-- **The fibre maps are natural along paths in `W`**: transport in the orientation local system
+/-- *The fibre maps are natural along paths in {lean}`W`*: transport in the orientation local system
 is monodromy in the orientation double cover, and the fibre classes are constant along the lifted
 path. -/
 @[reassoc]
@@ -264,7 +268,7 @@ private theorem twistedFiberClass_comp_singularHomologyMap_thomPairOverMap {W W'
 /-! ### The comparison maps over the subsets of the base -/
 
 variable (K E) in
-/-- The restriction to `W` of the orientation local system with coefficients `K`. -/
+/-- The restriction to {lean}`W` of the orientation local system with coefficients {lean}`K`. -/
 private abbrev signLocalSystemOver (W : Set B) :
     LocalCoefficientSystem.{w, w, w} K (TopCat.of W) :=
   (LocalCoefficientSystem.pullback (X := TopCat.of W) (ContinuousMap.subtypeVal W)).obj
@@ -278,8 +282,8 @@ private abbrev signHomologyFunctor : Set B ⥤ ModuleCat.{w} K :=
     (U := (id : Set B → Set B)) monotone_id 0
 
 variable (K) in
-/-- The fibre maps over `W`, as a cocone on the restriction to `W` of the orientation local
-system. -/
+/-- The fibre maps over {lean}`W`, as a cocone on the restriction to {lean}`W` of the orientation
+local system. -/
 private def twistedFiberCoconeOver (W : Set B) : Cocone (signLocalSystemOver K E hι W) where
   pt := (thomPairOver F E W).singularHomology (ModuleCat.of K K) (finrank ℝ F)
   ι :=
@@ -291,8 +295,8 @@ private def twistedFiberCoconeOver (W : Set B) : Cocone (signLocalSystemOver K E
             (fun t ↦ (γ t).property) x.as.property y.as.property).trans (Category.comp_id _).symm }
 
 variable (K E) in
-/-- The map `H₀(W; o(E) ⊗ K) ⟶ Hᵣ(E|_W, E₀|_W; K)` sending the class of `f` over `b` to
-`twistedFiberClass`. -/
+/-- The map $`H_0(W; o(E) \otimes K) \to H_r(E|_W, E_0|_W; K)` sending the class of $`f` over $`b`
+to {name}`twistedFiberClass`. -/
 private def thomPairOverTwistedDesc (W : Set B) :
     LocalCoefficientSystem.twistedHomology.{w, w, w} (signLocalSystemOver K E hι W) 0 ⟶
       (thomPairOver F E W).singularHomology (ModuleCat.of K K) (finrank ℝ F) :=
@@ -314,7 +318,7 @@ private theorem thomPairOverTwistedDesc_ιTwistedHomology₀_apply (W : Set B) (
       twistedFiberClass K hι ω W x.property f :=
   ConcreteCategory.congr_hom (ιTwistedHomology₀_thomPairOverTwistedDesc hι ω W x) f
 
-/-- The maps `thomPairOverTwistedDesc` commute with the restrictions. -/
+/-- The maps {name}`thomPairOverTwistedDesc` commute with the restrictions. -/
 private theorem signHomologyFunctor_map_comp_thomPairOverTwistedDesc {W W' : Set B}
     (h : W ⊆ W') :
     (signHomologyFunctor K E hι).map (homOfLE h) ≫ thomPairOverTwistedDesc K E hι ω W' =
@@ -345,7 +349,9 @@ section Trivial
 variable (b₀ : B) {W : Set B} (hW : W ⊆ (trivializationAt F E b₀).baseSet)
 
 variable (K) in
-/-- The trivialization at `b₀` and the product computation, `Hᵣ(E|_W, E₀|_W; K) ≅ H₀(W; K)`. -/
+/-- The trivialization at {lean}`b₀` and the product computation,
+$`H_r(E|_W, E_0|_W; K) \cong H_0(W; K)`.
+-/
 private def trivIso : (thomPairOver F E W).singularHomology (ModuleCat.of K K) (finrank ℝ F) ≅
     ((singularHomologyFunctor (ModuleCat.{w} K) 0).obj (ModuleCat.of K K)).obj (TopCat.of W) :=
   asIso (TopPair.singularHomologyMap ((trivializationAt F E b₀).thomPairOverIso ℝ hW).hom
@@ -353,8 +359,8 @@ private def trivIso : (thomPairOver F E W).singularHomology (ModuleCat.of K K) (
     prodThomPairSingularHomologyIso (ModuleCat.of K K) W F 0 (finrank ℝ F)
 
 include hι in
-/-- Through the trivialization, the fibre class of the orientation read as `ω` is the class of the
-point. -/
+/-- Through the trivialization, the fibre class of the orientation read as {lean}`ω` is the class of
+the point. -/
 private theorem trivIso_hom_fiberClassOver (x : W) :
     (trivIso K b₀ hW).hom (fiberClassOver K ω W x.property
         (((trivializationAt F E b₀).mapOrientation ι (hW x.property)).symm ω)) =
@@ -369,9 +375,9 @@ private theorem trivIso_hom_fiberClassOver (x : W) :
   exact (TopPair.singularHomologyMapIso _ _ _).inv_hom_id_apply _
 
 /-- Over a subset of a trivializing set, the comparison map read through the trivialization is the
-trivialization of the orientation local system by the orientations read as `ω`
-(`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIso`) followed by the comparison of
-untwisted with ordinary homology. -/
+trivialization of the orientation local system by the orientations read as {lean}`ω`
+({name}`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIso`) followed by the comparison
+of untwisted with ordinary homology. -/
 private theorem thomPairOverTwistedDesc_comp_trivIso_hom :
     thomPairOverTwistedDesc K E hι ω W ≫ (trivIso K b₀ hW).hom =
       LocalCoefficientSystem.twistedHomologyCoefficientMap
@@ -413,7 +419,7 @@ end Trivial
 /-! ### The passage to the whole base -/
 
 variable (K) in
-/-- The fibre classes in `Hᵣ(E, E₀; K)`, as a cocone on the orientation local system. -/
+/-- The fibre classes in $`H_r(E, E_0; K)`, as a cocone on the orientation local system. -/
 private def twistedFiberCocone : Cocone (signLocalSystem F E K hι) where
   pt := (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F)
   ι :=
@@ -426,8 +432,8 @@ private def twistedFiberCocone : Cocone (signLocalSystem F E K hι) where
             (mem_univ _) _).trans (Category.comp_id _).symm }
 
 variable (K E) in
-/-- The map `H₀(B; o(E) ⊗ K) ⟶ Hᵣ(E, E₀; K)` sending the class of `f` in the fibre over `b` to
-`twistedFiberClass`. -/
+/-- The map $`H_0(B; o(E) \otimes K) \to H_r(E, E_0; K)` sending the class of $`f` in the fibre over
+$`b` to {name}`twistedFiberClass`. -/
 private def twistedHomologyThomPairDesc :
     LocalCoefficientSystem.twistedHomology.{w, w, w} (signLocalSystem F E K hι) 0 ⟶
       (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F) :=
@@ -443,7 +449,7 @@ private theorem ιTwistedHomology₀_twistedHomologyThomPairDesc (b : B) :
   (LocalCoefficientSystem.isColimitTwistedHomology₀Cocone.{w, w, w} _).fac
     (twistedFiberCocone K hι ω) (FundamentalGroupoid.mk b)
 
-/-- Over a subset `W`, the map on the whole base restricts to the map over `W`. -/
+/-- Over a subset {lean}`W`, the map on the whole base restricts to the map over {lean}`W`. -/
 private theorem twistedHomologyMap_subtypeVal_comp_twistedHomologyThomPairDesc (W : Set B) :
     LocalCoefficientSystem.twistedHomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal W))
         (signLocalSystem F E K hι) 0 ≫ twistedHomologyThomPairDesc K E hι ω =
@@ -478,7 +484,7 @@ private theorem twistedHomologyMap_subtypeVal_comp_twistedHomologyThomPairDesc (
   rw [TopPair.singularHomologyMap_comp]
   exact h₁.trans h₂.symm
 
-/-- **The passage to the whole base**: by the Mayer–Vietoris and compact-support argument, the
+/-- *The passage to the whole base*: by the Mayer–Vietoris and compact-support argument, the
 map is an isomorphism, since it is one over every subset of a trivializing set. -/
 private theorem isIso_twistedHomologyThomPairDesc : IsIso (twistedHomologyThomPairDesc K E hι ω) :=
   isIso_of_isColimit_biUnion_baseSet (A := signHomologyFunctor K E hι)
@@ -497,27 +503,28 @@ private theorem isIso_twistedHomologyThomPairDesc : IsIso (twistedHomologyThomPa
       twistedHomologyMap_subtypeVal_comp_twistedHomologyThomPairDesc hι ω _
 
 variable (K F E) in
-/-- **The homology of the Thom pair in the rank degree, with twisted coefficients.** For a real
-vector bundle `E → B` of rank `r` over an arbitrary base, with Thom pair `(E, E₀)`, and any
-ring `K`, `Hᵣ(E, E₀; K)` is the zeroth homology of `B` with coefficients in the
-orientation local system `o(E)` of `E` (with coefficients `K`). No orientability is assumed; an
-orientation of `E` trivializes `o(E)` (`TauCeti.VectorBundleOrientation.signLocalSystemIso`).
+/-- *The homology of the Thom pair in the rank degree, with twisted coefficients.* For a real vector
+bundle $`E \to B` of rank $`r` over an arbitrary base, with Thom pair $`(E, E_0)`, and any ring
+{lean}`K`, $`H_r(E, E_0; K)` is the zeroth homology of {lean}`B` with coefficients in the
+orientation local system $`o(E)` of {lean}`E` (with coefficients {lean}`K`). No orientability is
+assumed; an orientation of {lean}`E` trivializes $`o(E)`
+({name}`TauCeti.VectorBundleOrientation.signLocalSystemIso`).
 
-The isomorphism depends on the choice of an orientation `ω` of the model fibre `F` (orientations
-are defined by alternating forms indexed by the finite type `ι` of cardinality `r`, for instance
-`Fin r`), which fixes which orientation of a fibre corresponds to
-the point class of `1` (`TauCeti.complZeroPairPointHom`) in `Hᵣ(F, F ∖ {0}; K)`: a linear
-trivialization reading an orientation of `E_b` as `ω` carries the class of that orientation to the
-fibre class of the point class of `1`
-(`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀`,
-`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply`). In terms of the generator
-`TauCeti.orientedFiberGenerator` of an arbitrary orientation `o` of `E_b`, the class of `f` goes to
-`f o` times the fibre class of the generator of `o`
-(`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀_eq_smul`,
-`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFiberGenerator`).
-The opposite choice of `ω` negates the isomorphism
-(`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_hom`,
-`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_inv`). -/
+The isomorphism depends on the choice of an orientation {lean}`ω` of the model fibre {lean}`F`
+(orientations are defined by alternating forms indexed by the finite type {lean}`ι` of cardinality
+$`r`, for instance {forward_lean}`Fin r`), which fixes which orientation of a fibre corresponds to
+the point class of $`1` ({name}`TauCeti.complZeroPairPointHom`) in $`H_r(F, F \setminus \{0\}; K)`:
+a linear trivialization reading an orientation of $`E_b` as {lean}`ω` carries the class of that
+orientation to the fibre class of the point class of $`1`
+({forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀`,
+{forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply`). In terms of the
+generator {name}`TauCeti.orientedFiberGenerator` of an arbitrary orientation $`o` of $`E_b`, the
+class of $`f` goes to $`f(o)` times the fibre class of the generator of $`o`
+({forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀_eq_smul`,
+{forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFiberGenerator`).
+The opposite choice of {lean}`ω` negates the isomorphism
+({forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_hom`,
+{forward}`TauCeti.thomPairSingularHomologyFinrankIsoTwistedHomology_neg_inv`). -/
 def thomPairSingularHomologyFinrankIsoTwistedHomology :
     (thomPair F E).singularHomology (ModuleCat.of K K) (finrank ℝ F) ≅
       LocalCoefficientSystem.twistedHomology.{w, w, w} (signLocalSystem F E K hι) 0 :=
@@ -529,9 +536,9 @@ private theorem thomPairSingularHomologyFinrankIsoTwistedHomology_inv :
       twistedHomologyThomPairDesc K E hι ω :=
   rfl
 
-/-- **The twisted Thom isomorphism on the class of a fibre function.** For any orientation `o` of
-`E_b`, the class of `f` in the fibre of the orientation local system over `b` goes to `f o` times
-the fibre class of the generator of `o`. -/
+/-- *The twisted Thom isomorphism on the class of a fibre function.* For any orientation {lean}`o`
+of $`E_b`, the class of {lean}`f` in the fibre of the orientation local system over {lean}`b` goes
+to $`f(o)` times the fibre class of the generator of {lean}`o`. -/
 theorem thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀_eq_smul {b : B}
     (o : Orientation ℝ (E b) ι) (f : (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b)) :
     (thomPairSingularHomologyFinrankIsoTwistedHomology K F E hι ω).inv
@@ -545,9 +552,9 @@ theorem thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology�
     ← ConcreteCategory.comp_apply, ← TopPair.singularHomologyMap_comp,
     fiberThomPairOverMap_comp_thomPairOverUnivIso_hom]
 
-/-- **The twisted Thom isomorphism on the fibre class of a generator.** For any orientation `o` of
-`E_b`, the fibre class of the generator of `o` goes to the class of the function on the
-orientations of `E_b` equal to `1` at `o`. -/
+/-- *The twisted Thom isomorphism on the fibre class of a generator.* For any orientation {lean}`o`
+of $`E_b`, the fibre class of the generator of {lean}`o` goes to the class of the function on the
+orientations of $`E_b` equal to $`1` at {lean}`o`. -/
 theorem thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFiberGenerator {b : B}
     (o : Orientation ℝ (E b) ι) :
     (thomPairSingularHomologyFinrankIsoTwistedHomology K F E hι ω).hom
@@ -560,10 +567,11 @@ theorem thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFibe
   rw [LinearEquiv.apply_symm_apply, one_smul] at h
   rw [← h, Iso.inv_hom_id_apply]
 
-/-- **The twisted Thom isomorphism on the class of a fibre function.** Let `e` be a linear
-trivialization whose base set contains `b`, and `o` the orientation of `E_b` that `e` reads as the
-model orientation `ω`. The class of `f` in the fibre of the orientation local system over `b`
-goes to `f o` times the fibre class of the point class of `1` carried to `E_b` by `e`. -/
+/-- *The twisted Thom isomorphism on the class of a fibre function.* Let {lean}`e` be a linear
+trivialization whose base set contains {lean}`b`, and $`o` the orientation of $`E_b` that {lean}`e`
+reads as the model orientation {lean}`ω`. The class of {lean}`f` in the fibre of the orientation
+local system over {lean}`b` goes to $`f(o)` times the fibre class of the point class of $`1` carried
+to $`E_b` by {lean}`e`. -/
 theorem thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology₀
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet)
     (f : (signLocalSystem F E K hι).obj (FundamentalGroupoid.mk b)) :
@@ -578,10 +586,10 @@ theorem thomPairSingularHomologyFinrankIsoTwistedHomology_inv_ιTwistedHomology�
       ((e.mapOrientation ι hb).symm ω),
     orientedFiberGenerator_of_mapOrientation_eq ω hι e hb (Equiv.apply_symm_apply _ _)]
 
-/-- **The twisted Thom isomorphism on a fibre class.** Let `e` be a linear trivialization whose
-base set contains `b`, and `o` the orientation of `E_b` that `e` reads as the model orientation
-`ω`. The fibre class of the point class of `1` carried to `E_b` by `e` goes to the class of
-the function on the orientations of `E_b` equal to `1` at `o`. -/
+/-- *The twisted Thom isomorphism on a fibre class.* Let {lean}`e` be a linear trivialization whose
+base set contains {lean}`b`, and $`o` the orientation of $`E_b` that {lean}`e` reads as the model
+orientation {lean}`ω`. The fibre class of the point class of $`1` carried to $`E_b` by {lean}`e`
+goes to the class of the function on the orientations of $`E_b` equal to $`1` at $`o`. -/
 theorem thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet) :
     (thomPairSingularHomologyFinrankIsoTwistedHomology K F E hι ω).hom
@@ -594,7 +602,8 @@ theorem thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply
   rw [← orientedFiberGenerator_of_mapOrientation_eq ω hι e hb (Equiv.apply_symm_apply _ _),
     thomPairSingularHomologyFinrankIsoTwistedHomology_hom_apply_orientedFiberGenerator]
 
-/-- Reversing the model orientation `ω` negates the inverse of the twisted Thom isomorphism. -/
+/-- Reversing the model orientation {lean}`ω` negates the inverse of the twisted Thom isomorphism.
+-/
 @[simp]
 theorem thomPairSingularHomologyFinrankIsoTwistedHomology_neg_inv :
     (thomPairSingularHomologyFinrankIsoTwistedHomology K F E hι (-ω)).inv =
@@ -609,7 +618,7 @@ theorem thomPairSingularHomologyFinrankIsoTwistedHomology_neg_inv :
       (modelFiberOrientation ω b) f,
     orientedFiberGenerator_neg_left ω hι, map_neg, smul_neg]
 
-/-- Reversing the model orientation `ω` negates the twisted Thom isomorphism. -/
+/-- Reversing the model orientation {lean}`ω` negates the twisted Thom isomorphism. -/
 @[simp]
 theorem thomPairSingularHomologyFinrankIsoTwistedHomology_neg_hom :
     (thomPairSingularHomologyFinrankIsoTwistedHomology K F E hι (-ω)).hom =

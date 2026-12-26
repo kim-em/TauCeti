@@ -9,78 +9,93 @@ public import TauCeti.Topology.VectorBundle.SpinStructure.Spinor
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Basic
 public import TauCeti.Topology.VectorBundle.TensorProduct.Basic
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant line and the half-spinors of a twisted `Spinᶜ` structure
+# The determinant line and the half-spinors of a twisted $`\mathrm{Spin}^c` structure
 
-Let `s` be a `Spinᶜ` structure with principal `Spinᶜ(n)`-bundle `P`, and let `Q` be a principal
-`U(1)`-bundle over the same base, with Hermitian line `E = Q ×_{U(1)} ℂ`
-(`TauCeti.AssociatedBundle Circle Q ℂ`, on which `U(1)` acts on `ℂ` by multiplication). The twist
-`s.twist Q` (`TauCeti.SpinCStructure.twist`) has principal bundle `(P ×_X Q) ×_μ Spinᶜ(n)`, where
-`μ ([g, z], w) = [g, z w]` multiplies by the central circle. This file identifies the bundles
-associated to the twist with those of `s` tensored with powers of `E`:
+Let $`s` be a $`\mathrm{Spin}^c` structure with principal $`\mathrm{Spin}^c(n)`-bundle $`P`, and let
+$`Q` be a principal $`U(1)`-bundle over the same base, with Hermitian line
+$`E = Q \times_{U(1)} \mathbb{C}` ({name}`TauCeti.AssociatedBundle` applied to {name}`Circle`, $`Q`
+and {lean}`ℂ`, on which $`U(1)` acts on $`\mathbb{C}` by multiplication). The twist of $`s` by $`Q`
+({name}`TauCeti.SpinCStructure.twist`) has principal bundle
+$`(P \times_X Q) \times_\mu \mathrm{Spin}^c(n)`, where $`\mu ([g, z], w) = [g, z w]` multiplies by
+the central circle. This file identifies the bundles associated to the twist with those of $`s`
+tensored with powers of $`E`:
 
-`L(s.twist Q) ≃ L(s) ⊗ (E ⊗ E)`,  `W^ε(s.twist Q) ≃ W^ε(s) ⊗ E`
+$`L(\operatorname{twist}(s, Q)) \simeq L(s) \otimes (E \otimes E)`,
+$`W^{\varepsilon}(\operatorname{twist}(s, Q)) \simeq W^{\varepsilon}(s) \otimes E`
 
-(`TauCeti.SpinCStructure.determinantLineTwistEquiv`,
-`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`), as fibrewise continuous linear equivalences
-whose forward maps are continuous on total spaces. So twisting by a line `E` multiplies the
-determinant line by `E²` and each half-spinor bundle by `E`.
+({forward}`TauCeti.SpinCStructure.determinantLineTwistEquiv`,
+{forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`), as fibrewise continuous linear
+equivalences whose forward maps are continuous on total spaces. So twisting by a line $`E`
+multiplies the determinant line by $`E^2` and each half-spinor bundle by $`E`.
 
 In frames, the comparisons read
 
-`[[(p, q), h], w] ↦ [p, h w] ⊗ ([q, 1] ⊗ [q, 1])`,  `[[(p, q), h], ψ] ↦ [p, h ψ] ⊗ [q, 1]`
+$`[[(p, q), h], w] \mapsto [p, h w] \otimes ([q, 1] \otimes [q, 1])`,
+$`[[(p, q), h], \psi] \mapsto [p, h \psi] \otimes [q, 1]`
 
-(`TauCeti.SpinCStructure.determinantLineTwistEquiv_mk`,
-`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_mk`). They are well defined because the central
-circle acts with weight two on the determinant model and with weight one on the half-spinors
-(`TauCeti.SpinCStructure.DeterminantModel.ofCircle_smul`,
-`Orientation.HalfSpinModel.ofCircle_smul`): for `(p, q) = (p₀ g, q₀ u)` the point
-`[[(p, q), h], w]` is `[[(p₀, q₀), 1], g [1, u] h w]`, and `[1, u]` acts on the determinant model by
-`u²`, the factor relating `[q₀ u, 1] ⊗ [q₀ u, 1] = u² ([q₀, 1] ⊗ [q₀, 1])`, and on the half-spinors
-by `u`, the factor relating `[q₀ u, 1] = u [q₀, 1]`.
+({forward}`TauCeti.SpinCStructure.determinantLineTwistEquiv_mk`,
+{forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_mk`). They are well defined because the
+central circle acts with weight two on the determinant model and with weight one on the half-spinors
+({name}`TauCeti.SpinCStructure.DeterminantModel.ofCircle_smul`,
+{name}`Orientation.HalfSpinModel.ofCircle_smul`): for $`(p, q) = (p_0 g, q_0 u)` the point
+$`[[(p, q), h], w]` is $`[[(p_0, q_0), 1], g [1, u] h w]`, and $`[1, u]` acts on the determinant
+model by $`u^2`, the factor relating
+$`[q_0 u, 1] \otimes [q_0 u, 1] = u^2 ([q_0, 1] \otimes [q_0, 1])`, and on the half-spinors by $`u`,
+the factor relating $`[q_0 u, 1] = u [q_0, 1]`.
 
-The tensor product fibres carry the `ℂ`-module topology (`TauCeti.ModuleTopology`), for which
-they form the tensor product vector bundles of `TauCeti.Topology.VectorBundle.TensorProduct.Basic`.
+The tensor product fibres carry the $`\mathbb{C}`-module topology (the scoped instance
+{name}`TauCeti.ModuleTopology.instTopologicalSpaceTensorProduct` of TauCeti.ModuleTopology), for
+which they form the tensor product vector bundles of
+{module}`TauCeti.Topology.VectorBundle.TensorProduct.Basic`.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.determinantLineTwistEquiv`: `L(s.twist Q)_x ≃ L(s)_x ⊗ (E_x ⊗ E_x)`.
-* `TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`: `W^ε(s.twist Q)_x ≃ W^ε(s)_x ⊗ E_x`, in
-  rank four.
+* {forward}`TauCeti.SpinCStructure.determinantLineTwistEquiv`:
+  $`L(\operatorname{twist}(s, Q))_x \simeq L(s)_x \otimes (E_x \otimes E_x)`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`:
+  $`W^{\varepsilon}(\operatorname{twist}(s, Q))_x \simeq W^{\varepsilon}(s)_x \otimes E_x`, in rank
+  four.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.twist_associatedBundleMk_op_smul`: in any bundle associated to the
-  twist, `[[(p₀ g, q₀ u), h], w] = [[(p₀, q₀), 1], (g [1, u] h) w]`.
-* `TauCeti.SpinCStructure.continuous_twist_associatedBundle_iff`: a map out of a bundle associated
-  to the twist with fibre `M` is continuous when it is continuous on
-  `((P ×_X Q) × Spinᶜ(n)) × M`.
-* `TauCeti.SpinCStructure.continuous_twist_associatedBundleMk_fst_smul`,
-  `TauCeti.SpinCStructure.continuous_twist_associatedBundleMk_snd_one`: on
-  `((P ×_X Q) × Spinᶜ(n)) × M`, the classes `[p, h w]` and `[q, 1]` form continuous families.
-* `TauCeti.SpinCStructure.vectorFrame_twist_inl`: in rank four, the vector frame of `[(p, q), 1]`
-  is that of `p`.
-* `TauCeti.SpinCStructure.determinantLineTwistEquiv_mk`,
-  `TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_mk`: the formulas in frames, and
-  `TauCeti.SpinCStructure.determinantLineTwistEquiv_symm_tmul`,
-  `TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_symm_tmul` for their inverses.
-* `TauCeti.SpinCStructure.norm_halfSpinorBundleTwistEquiv_symm_tmul`: the comparison of
-  half-spinor bundles is isometric on pure tensors, `‖φ ⊗ e‖ = ‖φ‖ ‖e‖`.
-* `TauCeti.SpinCStructure.continuous_determinantLineTwistEquiv`,
-  `TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv`: the forward comparisons are
-  continuous on total spaces.
-* `TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv_symm_tmul`: pure tensors of
-  continuous sections of `W^ε(s)` and `E` are continuous half-spinor fields of the twist.
+* {forward}`TauCeti.SpinCStructure.twist_associatedBundleMk_op_smul`: in any bundle associated to
+  the twist, $`[[(p_0 g, q_0 u), h], w] = [[(p_0, q_0), 1], (g [1, u] h) w]`.
+* {forward}`TauCeti.SpinCStructure.continuous_twist_associatedBundle_iff`: a map out of a bundle
+  associated to the twist with fibre $`M` is continuous when it is continuous on
+  $`((P \times_X Q) \times \mathrm{Spin}^c(n)) \times M`.
+* {forward}`TauCeti.SpinCStructure.continuous_twist_associatedBundleMk_fst_smul`,
+  {forward}`TauCeti.SpinCStructure.continuous_twist_associatedBundleMk_snd_one`: on
+  $`((P \times_X Q) \times \mathrm{Spin}^c(n)) \times M`, the classes $`[p, h w]` and $`[q, 1]` form
+  continuous families.
+* {forward}`TauCeti.SpinCStructure.vectorFrame_twist_inl`: in rank four, the vector frame of
+  $`[(p, q), 1]` is that of $`p`.
+* {forward}`TauCeti.SpinCStructure.determinantLineTwistEquiv_mk`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_mk`: the formulas in frames, and
+  {forward}`TauCeti.SpinCStructure.determinantLineTwistEquiv_symm_tmul`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_symm_tmul` for their inverses.
+* {forward}`TauCeti.SpinCStructure.norm_halfSpinorBundleTwistEquiv_symm_tmul`: the comparison of
+  half-spinor bundles is isometric on pure tensors, $`\|\varphi \otimes e\| = \|\varphi\| \|e\|`.
+* {forward}`TauCeti.SpinCStructure.continuous_determinantLineTwistEquiv`,
+  {forward}`TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv`: the forward comparisons
+  are continuous on total spaces.
+* {forward}`TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv_symm_tmul`: pure tensors of
+  continuous sections of $`W^{\varepsilon}(s)` and $`E` are continuous half-spinor fields of the
+  twist.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1`, and the
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1`, and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832, pp. 3–4 of
-  arXiv:alg-geom/9603003 (the spinor bundles and the determinant line of a `Spinᶜ` structure).
+  arXiv:alg-geom/9603003 (the spinor bundles and the determinant line of a $`\mathrm{Spin}^c`
+  structure).
 -/
 
 public section
@@ -115,8 +130,8 @@ local notation "hμ" => spinCGroup.continuous_mulCircle (realCliffordForm n 0) h
 /-! ### Bundles associated to the twist -/
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **Changing frames in a bundle associated to the twist**: for `(p, q) = (p₀ g, q₀ u)`,
-`[[(p, q), h], w] = [[(p₀, q₀), 1], (g [1, u] h) w]`. -/
+/-- *Changing frames in a bundle associated to the twist*: for $`(p, q) = (p_0 g, q_0 u)`,
+$`[[(p, q), h], w] = [[(p_0, q_0), 1], (g [1, u] h) w]`. -/
 theorem twist_associatedBundleMk_op_smul {M : Type*} [TopologicalSpace M] [MulAction SpinC M]
     [ContinuousSMul SpinC M] (s : SpinCStructure F V n) {x : X} (p₀ : s.P x) (q₀ : Q x)
     (g : SpinC) (u : Circle) (h : SpinC) (w : M) :
@@ -126,9 +141,10 @@ theorem twist_associatedBundleMk_op_smul {M : Type*} [TopologicalSpace M] [MulAc
   rw [← FiberProd.op_smul_mk, Extend.mk_smul, ← Extend.smul_inl, AssociatedBundle.mk_smul]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- **Continuity out of a bundle associated to the twist**: its total space is an open quotient of
-`((P ×_X Q) × Spinᶜ(n)) × M` by `(((p, q), h), w) ↦ [[(p, q), h], w]`, so a map out of it is
-continuous exactly when its composite with this quotient map is. -/
+/-- *Continuity out of a bundle associated to the twist*: its total space is an open quotient of
+$`((P \times_X Q) \times \mathrm{Spin}^c(n)) \times M` by
+$`(((p, q), h), w) \mapsto [[(p, q), h], w]`, so a map out of it is continuous exactly when its
+composite with this quotient map is. -/
 theorem continuous_twist_associatedBundle_iff {M : Type*} [TopologicalSpace M]
     [MulAction SpinC M] [ContinuousSMul SpinC M] (s : SpinCStructure F V n) {Y : Type*}
     [TopologicalSpace Y]
@@ -144,8 +160,8 @@ theorem continuous_twist_associatedBundle_iff {M : Type*} [TopologicalSpace M]
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V]
   [∀ x, TopologicalSpace (Q x)] [FiberBundle Circle Q] [∀ x, MulAction Circleᵐᵒᵖ (Q x)]
   [PrincipalBundle Circle Q] in
-/-- On `((P ×_X Q) × Spinᶜ(n)) × M`, the classes `[p, h w]` in the bundle associated to `P` with
-fibre `M` form a continuous family. -/
+/-- On $`((P \times_X Q) \times \mathrm{Spin}^c(n)) \times M`, the classes $`[p, h w]` in the bundle
+associated to $`P` with fibre {lean}`M` form a continuous family. -/
 theorem continuous_twist_associatedBundleMk_fst_smul {M : Type*} [TopologicalSpace M]
     [MulAction SpinC M] [ContinuousSMul SpinC M] (s : SpinCStructure F V n) :
     Continuous fun y : (TotalSpace (SpinC × Circle) (FiberProd s.P Q) × SpinC) × M ↦
@@ -155,8 +171,8 @@ theorem continuous_twist_associatedBundleMk_fst_smul {M : Type*} [TopologicalSpa
     |>.totalSpaceMk_associatedBundleMk ((continuous_snd.comp continuous_fst).smul continuous_snd)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- On `((P ×_X Q) × Spinᶜ(n)) × M`, the classes `[q, 1]` in the Hermitian line
-`E = Q ×_{U(1)} ℂ` form a continuous family. -/
+/-- On $`((P \times_X Q) \times \mathrm{Spin}^c(n)) \times M`, the classes $`[q, 1]` in the
+Hermitian line $`E = Q \times_{U(1)} \mathbb{C}` form a continuous family. -/
 theorem continuous_twist_associatedBundleMk_snd_one {M : Type*} [TopologicalSpace M]
     (s : SpinCStructure F V n) :
     Continuous fun y : (TotalSpace (SpinC × Circle) (FiberProd s.P Q) × SpinC) × M ↦
@@ -169,8 +185,8 @@ theorem continuous_twist_associatedBundleMk_snd_one {M : Type*} [TopologicalSpac
 
 section DeterminantLine
 
-/-- The comparison of determinant lines read in the frames `[(p₀, q₀), 1]`, `p₀` and `q₀`:
-`[[(p₀, q₀), 1], w] ↦ [p₀, w] ⊗ ([q₀, 1] ⊗ [q₀, 1])`. -/
+/-- The comparison of determinant lines read in the frames $`[(p_0, q_0), 1]`, {lean}`p₀` and
+{lean}`q₀`: $`[[(p_0, q_0), 1], w] \mapsto [p_0, w] \otimes ([q_0, 1] \otimes [q_0, 1])`. -/
 private def determinantLineTwistLinearEquiv (s : SpinCStructure F V n) {x : X} (p₀ : s.P x)
     (q₀ : Q x) :
     (s.twist Q).determinantLine x ≃ₗ[ℂ]
@@ -186,7 +202,7 @@ private def determinantLineTwistLinearEquiv (s : SpinCStructure F V n) {x : X} (
         (AssociatedBundle.mkContinuousLinearEquiv ℂ Circle q₀).toLinearEquiv)
 
 /-- The comparison of determinant lines in its reference frames, as a composite, stated on the
-fibre `Extend (P ×_X Q)` of the twist. -/
+fibre $`\operatorname{Extend}(P \times_X Q)` of the twist. -/
 private theorem determinantLineTwistLinearEquiv_apply (s : SpinCStructure F V n) {x : X}
     (p₀ : s.P x) (q₀ : Q x)
     (z : AssociatedBundle SpinC (Extend (FiberProd s.P Q) μ hμ) (DeterminantModel n) x) :
@@ -201,7 +217,7 @@ private theorem determinantLineTwistLinearEquiv_apply (s : SpinCStructure F V n)
   (rfl)
 
 /-- The comparison of determinant lines in every frame, whatever its reference frames:
-`[[(p, q), h], w] ↦ [p, h w] ⊗ ([q, 1] ⊗ [q, 1])`. -/
+$`[[(p, q), h], w] \mapsto [p, h w] \otimes ([q, 1] \otimes [q, 1])`. -/
 private theorem determinantLineTwistLinearEquiv_mk (s : SpinCStructure F V n) {x : X}
     (p₀ p : s.P x) (q₀ q : Q x) (h : SpinC) (w : DeterminantModel n) :
     determinantLineTwistLinearEquiv Q s p₀ q₀
@@ -220,13 +236,15 @@ private theorem determinantLineTwistLinearEquiv_mk (s : SpinCStructure F V n) {x
     smul_comm g, AssociatedBundle.mk_eq_smul_mk_one q₀ (u : ℂ), TensorProduct.tmul_smul,
     ← TensorProduct.smul_tmul', sq]
 
-/-- **The determinant line of a twisted `Spinᶜ` structure**: twisting `s` by a principal
-`U(1)`-bundle `Q` with Hermitian line `E = Q ×_{U(1)} ℂ` tensors its determinant line with `E²`,
+/-- *The determinant line of a twisted $`\mathrm{Spin}^c` structure*: twisting {lean}`s` by a
+principal $`U(1)`-bundle {lean}`Q` with Hermitian line $`E = Q \times_{U(1)} \mathbb{C}` tensors its
+determinant line with $`E^2`,
 
-`L(s.twist Q)_x ≃ L(s)_x ⊗ (E_x ⊗ E_x)`,  `[[(p, q), h], w] ↦ [p, h w] ⊗ ([q, 1] ⊗ [q, 1])`
+$`L(\operatorname{twist}(s, Q))_x \simeq L(s)_x \otimes (E_x \otimes E_x)`,
+$`[[(p, q), h], w] \mapsto [p, h w] \otimes ([q, 1] \otimes [q, 1])`
 
-(`TauCeti.SpinCStructure.determinantLineTwistEquiv_mk`). Its forward map is continuous on total
-spaces (`TauCeti.SpinCStructure.continuous_determinantLineTwistEquiv`). -/
+({forward}`TauCeti.SpinCStructure.determinantLineTwistEquiv_mk`). Its forward map is continuous on
+total spaces ({forward}`TauCeti.SpinCStructure.continuous_determinantLineTwistEquiv`). -/
 def determinantLineTwistEquiv (s : SpinCStructure F V n) (x : X) :
     (s.twist Q).determinantLine x ≃L[ℂ]
       s.determinantLine x ⊗[ℂ]
@@ -234,8 +252,8 @@ def determinantLineTwistEquiv (s : SpinCStructure F V n) (x : X) :
   (determinantLineTwistLinearEquiv Q s ((FiberBundle.homeomorphAt SpinC s.P x).symm 1)
     ((FiberBundle.homeomorphAt Circle Q x).symm 1)).toContinuousLinearEquivOfIsModuleTopology
 
-/-- **The comparison of determinant lines in a frame**:
-`[[(p, q), h], w] ↦ [p, h w] ⊗ ([q, 1] ⊗ [q, 1])`. -/
+/-- *The comparison of determinant lines in a frame*:
+$`[[(p, q), h], w] \mapsto [p, h w] \otimes ([q, 1] \otimes [q, 1])`. -/
 @[simp]
 theorem determinantLineTwistEquiv_mk (s : SpinCStructure F V n) {x : X} (p : s.P x) (q : Q x)
     (h : SpinC) (w : DeterminantModel n) :
@@ -247,8 +265,8 @@ theorem determinantLineTwistEquiv_mk (s : SpinCStructure F V n) {x : X} (p : s.P
   (congrFun (LinearEquiv.coe_toContinuousLinearEquivOfIsModuleTopology _) _).trans
     (determinantLineTwistLinearEquiv_mk Q s _ p _ q h w)
 
-/-- **The comparison of determinant lines at `[(p, q), 1]`**:
-`[[(p, q), 1], w] ↦ [p, w] ⊗ ([q, 1] ⊗ [q, 1])`. -/
+/-- *The comparison of determinant lines at $`[(p, q), 1]`*:
+$`[[(p, q), 1], w] \mapsto [p, w] \otimes ([q, 1] \otimes [q, 1])`. -/
 @[simp]
 theorem determinantLineTwistEquiv_inl (s : SpinCStructure F V n) {x : X} (p : s.P x) (q : Q x)
     (w : DeterminantModel n) :
@@ -259,8 +277,8 @@ theorem determinantLineTwistEquiv_inl (s : SpinCStructure F V n) {x : X} (p : s.
         (AssociatedBundle.mk Circle q (1 : ℂ) ⊗ₜ[ℂ] AssociatedBundle.mk Circle q (1 : ℂ)) := by
   rw [Extend.inl_def, determinantLineTwistEquiv_mk, one_smul]
 
-/-- **The inverse comparison of determinant lines on pure tensors**:
-`[p, w] ⊗ ([q, a] ⊗ [q, c]) ↦ [[(p, q), 1], a c w]`. -/
+/-- *The inverse comparison of determinant lines on pure tensors*:
+$`[p, w] \otimes ([q, a] \otimes [q, c]) \mapsto [[(p, q), 1], a c w]`. -/
 @[simp]
 theorem determinantLineTwistEquiv_symm_tmul (s : SpinCStructure F V n) {x : X} (p : s.P x)
     (q : Q x) (w : DeterminantModel n) (a c : ℂ) :
@@ -276,7 +294,7 @@ theorem determinantLineTwistEquiv_symm_tmul (s : SpinCStructure F V n) {x : X} (
   simp only [AssociatedBundle.mk_smul_scalar, TensorProduct.tmul_smul, ← TensorProduct.smul_tmul',
     smul_smul, mul_comm c a]
 
-/-- **The comparison of determinant lines is continuous** on total spaces. -/
+/-- *The comparison of determinant lines is continuous* on total spaces. -/
 theorem continuous_determinantLineTwistEquiv (s : SpinCStructure F V n) :
     Continuous fun v : TotalSpace (DeterminantModel n) (s.twist Q).determinantLine ↦
       TotalSpace.mk' (ProjectiveTensor ℂ (DeterminantModel n) (ProjectiveTensor ℂ ℂ ℂ))
@@ -324,8 +342,8 @@ local notation "hμ₄" => spinCGroup.continuous_mulCircle (realCliffordForm 4 0
 
 omit [Fact (Module.finrank ℝ U = 4)] in
 variable {b} in
-/-- **The vector frame of `[(p, q), 1]`** in the twist of a `Spinᶜ` structure by `Q` is the
-vector frame of `p`. -/
+/-- *The vector frame of $`[(p, q), 1]`* in the twist of a $`\mathrm{Spin}^c` structure by {lean}`Q`
+is the vector frame of {lean}`p`. -/
 @[simp]
 theorem vectorFrame_twist_inl (s : SpinCStructure F V 4) {x : X} (p : s.P x) (q : Q x) :
     (s.twist Q).vectorFrame b (Extend.inl μ₄ hμ₄ (FiberProd.mk p q)) = s.vectorFrame b p := by
@@ -333,8 +351,8 @@ theorem vectorFrame_twist_inl (s : SpinCStructure F V 4) {x : X} (p : s.P x) (q 
     ((OrthonormalFrameLift.toFrame_twist_inl s (Q := Q) _ _ _ _ _ x p q).trans (s.toFrame_mk p))
   exact vectorFrame_eq_of_frameAt_eq (OrthonormalFrameBundle.mk_eq_mk_iff.1 h)
 
-/-- The comparison of half-spinor bundles read in the frames `[(p₀, q₀), 1]`, `p₀` and `q₀`:
-`[[(p₀, q₀), 1], ψ] ↦ [p₀, ψ] ⊗ [q₀, 1]`. -/
+/-- The comparison of half-spinor bundles read in the frames $`[(p_0, q_0), 1]`, {lean}`p₀` and
+{lean}`q₀`: $`[[(p_0, q_0), 1], \psi] \mapsto [p_0, \psi] \otimes [q_0, 1]`. -/
 private def halfSpinorBundleTwistLinearEquiv (s : SpinCStructure F V 4) {x : X} (p₀ : s.P x)
     (q₀ : Q x) :
     (s.twist Q).halfSpinorBundle o hqf b ρ hρ ε x ≃ₗ[ℂ]
@@ -347,7 +365,7 @@ private def halfSpinorBundleTwistLinearEquiv (s : SpinCStructure F V 4) {x : X} 
       (AssociatedBundle.mkContinuousLinearEquiv ℂ Circle q₀).toLinearEquiv
 
 /-- The comparison of half-spinor bundles in its reference frames, as a composite, stated on the
-fibre `Extend (P ×_X Q)` of the twist. -/
+fibre $`\operatorname{Extend}(P \times_X Q)` of the twist. -/
 private theorem halfSpinorBundleTwistLinearEquiv_apply (s : SpinCStructure F V 4) {x : X}
     (p₀ : s.P x) (q₀ : Q x)
     (z : AssociatedBundle SpinC₄ (Extend (FiberProd s.P Q) μ₄ hμ₄)
@@ -361,7 +379,7 @@ private theorem halfSpinorBundleTwistLinearEquiv_apply (s : SpinCStructure F V 4
   (rfl)
 
 /-- The comparison of half-spinor bundles in every frame, whatever its reference frames:
-`[[(p, q), h], ψ] ↦ [p, h ψ] ⊗ [q, 1]`. -/
+$`[[(p, q), h], \psi] \mapsto [p, h \psi] \otimes [q, 1]`. -/
 private theorem halfSpinorBundleTwistLinearEquiv_mk (s : SpinCStructure F V 4) {x : X}
     (p₀ p : s.P x) (q₀ q : Q x) (h : SpinC₄) (ψ : o.HalfSpinModel hqf b ρ hρ ε) :
     halfSpinorBundleTwistLinearEquiv Q o hqf b ρ hρ ε s p₀ q₀
@@ -377,14 +395,15 @@ private theorem halfSpinorBundleTwistLinearEquiv_mk (s : SpinCStructure F V 4) {
   simp [AssociatedBundle.mk_smul, Circle.smul_def, mul_smul,
     Orientation.HalfSpinModel.ofCircle_smul, smul_comm g, ← TensorProduct.tmul_smul]
 
-/-- **The half-spinor bundles of a twisted `Spinᶜ` structure**: twisting a `Spinᶜ` structure `s`
-of rank four by a principal `U(1)`-bundle `Q` with Hermitian line `E = Q ×_{U(1)} ℂ` tensors each
-half-spinor bundle with `E`,
+/-- *The half-spinor bundles of a twisted $`\mathrm{Spin}^c` structure*: twisting a
+$`\mathrm{Spin}^c` structure {lean}`s` of rank four by a principal $`U(1)`-bundle {lean}`Q` with
+Hermitian line $`E = Q \times_{U(1)} \mathbb{C}` tensors each half-spinor bundle with $`E`,
 
-`W^ε(s.twist Q)_x ≃ W^ε(s)_x ⊗ E_x`,  `[[(p, q), h], ψ] ↦ [p, h ψ] ⊗ [q, 1]`
+$`W^{\varepsilon}(\operatorname{twist}(s, Q))_x \simeq W^{\varepsilon}(s)_x \otimes E_x`,
+$`[[(p, q), h], \psi] \mapsto [p, h \psi] \otimes [q, 1]`
 
-(`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_mk`). Its forward map is continuous on total
-spaces (`TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv`). -/
+({forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_mk`). Its forward map is continuous on
+total spaces ({forward}`TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv`). -/
 def halfSpinorBundleTwistEquiv (s : SpinCStructure F V 4) (x : X) :
     (s.twist Q).halfSpinorBundle o hqf b ρ hρ ε x ≃L[ℂ]
       s.halfSpinorBundle o hqf b ρ hρ ε x ⊗[ℂ] AssociatedBundle Circle Q ℂ x :=
@@ -392,8 +411,8 @@ def halfSpinorBundleTwistEquiv (s : SpinCStructure F V 4) (x : X) :
     ((FiberBundle.homeomorphAt SpinC₄ s.P x).symm 1)
     ((FiberBundle.homeomorphAt Circle Q x).symm 1)).toContinuousLinearEquivOfIsModuleTopology
 
-/-- **The comparison of half-spinor bundles in a frame**:
-`[[(p, q), h], ψ] ↦ [p, h ψ] ⊗ [q, 1]`. -/
+/-- *The comparison of half-spinor bundles in a frame*:
+$`[[(p, q), h], \psi] \mapsto [p, h \psi] \otimes [q, 1]`. -/
 @[simp]
 theorem halfSpinorBundleTwistEquiv_mk (s : SpinCStructure F V 4) {x : X} (p : s.P x) (q : Q x)
     (h : SpinC₄) (ψ : o.HalfSpinModel hqf b ρ hρ ε) :
@@ -404,8 +423,8 @@ theorem halfSpinorBundleTwistEquiv_mk (s : SpinCStructure F V 4) {x : X} (p : s.
   (congrFun (LinearEquiv.coe_toContinuousLinearEquivOfIsModuleTopology _) _).trans
     (halfSpinorBundleTwistLinearEquiv_mk Q o hqf b ρ hρ ε s _ p _ q h ψ)
 
-/-- **The comparison of half-spinor bundles at `[(p, q), 1]`**:
-`[[(p, q), 1], ψ] ↦ [p, ψ] ⊗ [q, 1]`. -/
+/-- *The comparison of half-spinor bundles at $`[(p, q), 1]`*:
+$`[[(p, q), 1], \psi] \mapsto [p, \psi] \otimes [q, 1]`. -/
 @[simp]
 theorem halfSpinorBundleTwistEquiv_inl (s : SpinCStructure F V 4) {x : X} (p : s.P x) (q : Q x)
     (ψ : o.HalfSpinModel hqf b ρ hρ ε) :
@@ -415,8 +434,8 @@ theorem halfSpinorBundleTwistEquiv_inl (s : SpinCStructure F V 4) {x : X} (p : s
       AssociatedBundle.mk SpinC₄ p ψ ⊗ₜ[ℂ] AssociatedBundle.mk Circle q (1 : ℂ) := by
   rw [Extend.inl_def, halfSpinorBundleTwistEquiv_mk, one_smul]
 
-/-- **The inverse comparison of half-spinor bundles on pure tensors**:
-`[p, ψ] ⊗ [q, a] ↦ [[(p, q), 1], a ψ]`. -/
+/-- *The inverse comparison of half-spinor bundles on pure tensors*:
+$`[p, \psi] \otimes [q, a] \mapsto [[(p, q), 1], a \psi]`. -/
 @[simp]
 theorem halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F V 4) {x : X} (p : s.P x)
     (q : Q x) (ψ : o.HalfSpinModel hqf b ρ hρ ε) (a : ℂ) :
@@ -430,8 +449,9 @@ theorem halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F V 4) {x : X} 
   rw [AssociatedBundle.mk_smul_scalar, TensorProduct.smul_tmul,
     ← AssociatedBundle.mk_eq_smul_mk_one]
 
-/-- **The comparison of half-spinor bundles is isometric on pure tensors**: under
-`W^ε(s.twist Q)_x ≃ W^ε(s)_x ⊗ E_x`, `‖φ ⊗ e‖ = ‖φ‖ ‖e‖`. -/
+/-- *The comparison of half-spinor bundles is isometric on pure tensors*: under
+$`W^{\varepsilon}(\operatorname{twist}(s, Q))_x \simeq W^{\varepsilon}(s)_x \otimes E_x`,
+$`\|\varphi \otimes e\| = \|\varphi\| \|e\|`. -/
 @[simp]
 theorem norm_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F V 4) {x : X}
     (φ : s.halfSpinorBundle o hqf b ρ hρ ε x) (e : AssociatedBundle Circle Q ℂ x) :
@@ -444,7 +464,7 @@ theorem norm_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F V 4) {x 
     rw [norm_smul, mul_comm]
     exact congrArg₂ (· * ·) (AssociatedBundle.norm_mk _ _).symm (AssociatedBundle.norm_mk _ _).symm
 
-/-- **The comparison of half-spinor bundles is continuous** on total spaces. -/
+/-- *The comparison of half-spinor bundles is continuous* on total spaces. -/
 theorem continuous_halfSpinorBundleTwistEquiv (s : SpinCStructure F V 4) :
     Continuous fun v : TotalSpace (o.HalfSpinModel hqf b ρ hρ ε)
         ((s.twist Q).halfSpinorBundle o hqf b ρ hρ ε) ↦
@@ -464,9 +484,11 @@ theorem continuous_halfSpinorBundleTwistEquiv (s : SpinCStructure F V 4) :
       (continuous_twist_associatedBundleMk_snd_one Q s)
   exact hc.congr fun _ ↦ congrArg (TotalSpace.mk _) (halfSpinorBundleTwistEquiv_mk ..).symm
 
-/-- **Pure tensors of continuous sections are continuous half-spinor fields of the twist**: for a
-continuous section `φ` of `W^ε(s)` and a continuous section `σ` of `E`, the section of
-`W^ε(s.twist Q)` corresponding to `x ↦ φ x ⊗ σ x` under `W^ε(s.twist Q)_x ≃ W^ε(s)_x ⊗ E_x` is
+/-- *Pure tensors of continuous sections are continuous half-spinor fields of the twist*: for a
+continuous section {lean}`φ` of $`W^{\varepsilon}(s)` and a continuous section {lean}`σ` of $`E`,
+the section of $`W^{\varepsilon}(\operatorname{twist}(s, Q))` corresponding to
+$`x \mapsto \varphi x \otimes \sigma x` under
+$`W^{\varepsilon}(\operatorname{twist}(s, Q))_x \simeq W^{\varepsilon}(s)_x \otimes E_x` is
 continuous. The inverse comparison is continuous because the fibres are finite-dimensional. -/
 theorem continuous_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F V 4)
     {φ : ∀ x, s.halfSpinorBundle o hqf b ρ hρ ε x} {σ : ∀ x, AssociatedBundle Circle Q ℂ x}

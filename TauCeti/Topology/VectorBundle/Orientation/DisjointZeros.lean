@@ -7,56 +7,62 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Disjoint
 public import TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler classes from sections with disjoint zero sets
 
-Let `E₁`, `E₂` and `E₃` be oriented real vector bundles of rank `n + 1` over a base `B`, with
-continuous sections `s₁`, `s₂` and `s₃`. Suppose that the zeros of `s₁` and `s₂` lie in disjoint
-closed sets `Z₁` and `Z₂`, and that near each `Zᵢ` the section `s₃` *is* `sᵢ`: off `Z₂` an
-orientation-preserving fibrewise isomorphism `E₁ ≃ E₃` carries `s₁` to `s₃`, and off `Z₁` one
-`E₂ ≃ E₃` carries `s₂` to `s₃`. Then
+Let $`E_1`, $`E_2` and $`E_3` be oriented real vector bundles of rank $`n + 1` over a base $`B`,
+with continuous sections $`s_1`, $`s_2` and $`s_3`. Suppose that the zeros of $`s_1` and $`s_2` lie
+in disjoint closed sets $`Z_1` and $`Z_2`, and that near each $`Z_i` the section $`s_3` _is_ $`s_i`:
+off $`Z_2` an orientation-preserving fibrewise isomorphism $`E_1 \simeq E_3` carries $`s_1` to
+$`s_3`, and off $`Z_1` one $`E_2 \simeq E_3` carries $`s_2` to $`s_3`. Then
 
-`e(E₃) = e(E₁) + e(E₂)`
+$`e(E_3) = e(E_1) + e(E_2)`
 
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_add_of_disjoint`). This is the localization of the
-Euler class at the zeros of a section: the Euler class of `E` is the image of the relative class
-`s^* U ∈ Hⁿ⁺¹(B, B ∖ Z)` of a section `s` nonzero off `Z`
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_singularCohomologyπ_thomPairMapOfNeZero`), and this
-class only depends on the oriented bundle and the section near `Z`.
+({forward}`TauCeti.VectorBundleOrientation.eulerClass_eq_add_of_disjoint`). This is the localization
+of the Euler class at the zeros of a section: the Euler class of $`E` is the image of the relative
+class $`s^* U \in H^{n+1}(B, B \setminus Z)` of a section $`s` nonzero off $`Z`
+({name}`TauCeti.VectorBundleOrientation.eulerClass_eq_singularCohomologyπ_thomPairMapOfNeZero`), and
+this class only depends on the oriented bundle and the section near $`Z`.
 
-The motivating instance is the tensor product of complex lines. If `s₁` and `s₂` are sections of
-complex lines `L₁` and `L₂` with disjoint zero sets, then off `Z₂` the map `v ↦ v ⊗ s₂` is a
-complex-linear isomorphism `L₁ ≃ L₁ ⊗ L₂` carrying `s₁` to `s₁ ⊗ s₂`, and symmetrically off `Z₁`;
-so the theorem gives `c₁(L₁ ⊗ L₂) = c₁(L₁) + c₁(L₂)` for lines admitting such sections.
+The motivating instance is the tensor product of complex lines. If $`s_1` and $`s_2` are sections of
+complex lines $`L_1` and $`L_2` with disjoint zero sets, then off $`Z_2` the map
+$`v \mapsto v \otimes s_2` is a complex-linear isomorphism $`L_1 \simeq L_1 \otimes L_2` carrying
+$`s_1` to $`s_1 \otimes s_2`, and symmetrically off $`Z_1`; so the theorem gives
+$`c_1(L_1 \otimes L_2) = c_1(L_1) + c_1(L_2)` for lines admitting such sections.
 
 The proof has two steps.
 
-* **Locality**
-  (`TauCeti.VectorBundleOrientation.singularCohomologyMap_interPairMapOfSubset_thomClass`).
-  On a set `V` where a fibrewise isomorphism `φ : E₁ ≃ E₃` carries `s₁` to `s₃`, the relative
-  classes `s₁^* U₁` and `s₃^* U₃` have the same restriction to `(V, V ∖ Z₁)`. The restriction of
-  `s₁` is a section of the pullback `E₁|_V`, along which `U₁` pulls back to the Thom class of
-  `E₁|_V` (`TauCeti.VectorBundleOrientation.singularCohomologyMap_pullbackThomPairMap_thomClass`),
-  and `φ` pulls `U₃` back to the same class
-  (`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairMapOfFiberwise_thomClass`).
-* **Splitting.** Since `Z₁` and `Z₂` are disjoint and closed, a class of
-  `Hⁿ⁺¹(B, B ∖ (Z₁ ∪ Z₂))` which agrees with `s₁^* U₁` off `Z₂` and with `s₂^* U₂` off `Z₁` is the
-  sum of their restrictions (`TopCat.eq_singularCohomologyComplRestrict_add_of_disjoint`). Mapping
-  to `Hⁿ⁺¹(B)` gives the sum of the Euler classes.
+* *Locality*
+  ({forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_interPairMapOfSubset_thomClass`).
+  On a set $`V` where a fibrewise isomorphism $`\varphi : E_1 \simeq E_3` carries $`s_1` to $`s_3`,
+  the relative classes $`s_1^* U_1` and $`s_3^* U_3` have the same restriction to
+  $`(V, V \setminus Z_1)`. The restriction of $`s_1` is a section of the pullback $`E_1|_V`, along
+  which $`U_1` pulls back to the Thom class of $`E_1|_V`
+  ({name}`TauCeti.VectorBundleOrientation.singularCohomologyMap_pullbackThomPairMap_thomClass`), and
+  $`\varphi` pulls $`U_3` back to the same class
+  ({name}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairMapOfFiberwise_thomClass`).
+* *Splitting.* Since $`Z_1` and $`Z_2` are disjoint and closed, a class of
+  $`H^{n+1}(B, B \setminus (Z_1 \cup Z_2))` which agrees with $`s_1^* U_1` off $`Z_2` and with
+  $`s_2^* U_2` off $`Z_1` is the sum of their restrictions
+  ({name}`TopCat.eq_singularCohomologyComplRestrict_add_of_disjoint`). Mapping to $`H^{n+1}(B)`
+  gives the sum of the Euler classes.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.singularCohomologyMap_interPairMapOfSubset_thomClass`: locality
-  of the relative Euler class of a section.
-* `TauCeti.VectorBundleOrientation.eulerClass_eq_add_of_disjoint`: `e(E₃) = e(E₁) + e(E₂)` for
-  sections with disjoint zero sets.
+* {forward}`TauCeti.VectorBundleOrientation.singularCohomologyMap_interPairMapOfSubset_thomClass`:
+  locality of the relative Euler class of a section.
+* {forward}`TauCeti.VectorBundleOrientation.eulerClass_eq_add_of_disjoint`:
+  $`e(E_3) = e(E_1) + e(E_2)` for sections with disjoint zero sets.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 and §12 (the Euler class as the pull-back of the Thom class along a section).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 and §11 (localization of the Euler class at the zeros of a section).
 -/
 
@@ -80,11 +86,13 @@ variable {B : Type w} [TopologicalSpace B] {n : ℕ}
   [∀ b, TopologicalSpace (E₃ b)] [FiberBundle F₃ E₃] [VectorBundle ℝ F₃ E₃]
   (o₃ : VectorBundleOrientation F₃ E₃ (Fin (n + 1))) (hF₃ : finrank ℝ F₃ = n + 1)
 
-/-- **The relative Euler class of a section is local.** Let `s₁` and `s₃` be continuous sections of
-oriented bundles `E₁` and `E₃`, nonzero off `Z₁` and off `Z₃`. On a set `V` with `V ∩ Z₃ ⊆ Z₁`,
-let `φ b : E₁ b ≃ E₃ b` be orientation-preserving isomorphisms, continuous on the total space over
-`V`, carrying `s₁` to `s₃`. Then the relative classes `s₁^* U₁ ∈ Hⁿ⁺¹(B, B ∖ Z₁)` and
-`s₃^* U₃ ∈ Hⁿ⁺¹(B, B ∖ Z₃)` have the same restriction to the pair `(V, V ∖ Z₁)`. -/
+/-- *The relative Euler class of a section is local.* Let {lean}`s₁` and {lean}`s₃` be continuous
+sections of oriented bundles {lean}`E₁` and {lean}`E₃`, nonzero off {lean}`Z₁` and off {lean}`Z₃`.
+On a set {lean}`V` with $`V \cap Z_3 \subseteq Z_1`, let $`\varphi b : E_1 b \simeq E_3 b` be
+orientation-preserving isomorphisms, continuous on the total space over {lean}`V`, carrying
+{lean}`s₁` to {lean}`s₃`. Then the relative classes $`s_1^* U_1 \in H^{n+1}(B, B \setminus Z_1)` and
+$`s_3^* U_3 \in H^{n+1}(B, B \setminus Z_3)` have the same restriction to the pair
+$`(V, V \setminus Z_1)`. -/
 theorem singularCohomologyMap_interPairMapOfSubset_thomClass {s₁ : ∀ b, E₁ b}
     (hs₁ : Continuous fun b ↦ TotalSpace.mk' F₁ b (s₁ b)) {Z₁ : Set B} (hZ₁ : ∀ b ∉ Z₁, s₁ b ≠ 0)
     {s₃ : ∀ b, E₃ b} (hs₃ : Continuous fun b ↦ TotalSpace.mk' F₃ b (s₃ b)) {Z₃ : Set B}
@@ -154,12 +162,14 @@ variable {F₂ : Type w} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] {E₂ 
   [∀ b, TopologicalSpace (E₂ b)] [FiberBundle F₂ E₂] [VectorBundle ℝ F₂ E₂]
   (o₂ : VectorBundleOrientation F₂ E₂ (Fin (n + 1))) (hF₂ : finrank ℝ F₂ = n + 1)
 
-/-- **Euler classes from sections with disjoint zero sets.** Let `s₁`, `s₂` and `s₃` be continuous
-sections of oriented bundles `E₁`, `E₂` and `E₃` of rank `n + 1`, with `s₁` nonzero off `Z₁` and
-`s₂` nonzero off `Z₂`, for disjoint closed sets `Z₁` and `Z₂`. Suppose that off `Z₂`
-orientation-preserving fibrewise isomorphisms `φ₁ b : E₁ b ≃ E₃ b`, continuous on the total space
-there, carry `s₁` to `s₃`, and that off `Z₁` such isomorphisms `φ₂ b : E₂ b ≃ E₃ b` carry `s₂` to
-`s₃`. Then `e(E₃) = e(E₁) + e(E₂)`. -/
+/-- *Euler classes from sections with disjoint zero sets.* Let {lean}`s₁`, {lean}`s₂` and {lean}`s₃`
+be continuous sections of oriented bundles {lean}`E₁`, {lean}`E₂` and {lean}`E₃` of rank $`n + 1`,
+with {lean}`s₁` nonzero off {lean}`Z₁` and {lean}`s₂` nonzero off {lean}`Z₂`, for disjoint closed
+sets {lean}`Z₁` and {lean}`Z₂`. Suppose that off {lean}`Z₂` orientation-preserving fibrewise
+isomorphisms $`\varphi_1 b : E_1 b \simeq E_3 b`, continuous on the total space there, carry
+{lean}`s₁` to {lean}`s₃`, and that off {lean}`Z₁` such isomorphisms
+$`\varphi_2 b : E_2 b \simeq E_3 b` carry {lean}`s₂` to {lean}`s₃`. Then
+$`e(E_3) = e(E_1) + e(E_2)`. -/
 theorem eulerClass_eq_add_of_disjoint {Z₁ Z₂ : Set B} (hZ₁ : IsClosed Z₁) (hZ₂ : IsClosed Z₂)
     (hZ : Disjoint Z₁ Z₂) {s₁ : ∀ b, E₁ b} (hs₁ : Continuous fun b ↦ TotalSpace.mk' F₁ b (s₁ b))
     (hs₁₀ : ∀ b ∉ Z₁, s₁ b ≠ 0) {s₂ : ∀ b, E₂ b}

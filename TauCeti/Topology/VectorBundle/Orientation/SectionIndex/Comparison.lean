@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing local indices of sections of two bundles
 
 The local index of a section at an isolated zero depends only on the section read in an oriented
-local trivialization: by `TauCeti.VectorBundleOrientation.localHomologyMap_eq_sectionIndex_smul` it
-is the local degree of the fibre coordinate. So two sections `s₁` and `s₂` of oriented vector
-bundles `E₁` and `E₂` over the same oriented manifold, with the same model fibre, have the same
-local index at `z` as soon as, on an open neighbourhood `U` of `z`, they have the same fibre
-coordinates in trivializations `e₁` and `e₂` that read the orientations of all fibres over `U` as
-one orientation `ω` of the model fibre
-(`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_snd_apply_eq`).
+local trivialization: by
+{name}`TauCeti.VectorBundleOrientation.localHomologyMap_eq_sectionIndex_smul` it is the local degree
+of the fibre coordinate. So two sections $`s_1` and $`s_2` of oriented vector bundles $`E_1` and
+$`E_2` over the same oriented manifold, with the same model fibre, have the same local index at $`z`
+as soon as, on an open neighbourhood $`U` of $`z`, they have the same fibre coordinates in
+trivializations $`e_1` and $`e_2` that read the orientations of all fibres over $`U` as one
+orientation $`\omega` of the model fibre
+({forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_snd_apply_eq`).
 
 This is how local indices are transported between bundles glued from the same local data, for
 instance between a line bundle and its point twist away from the twisting point.
 
-The model fibres may differ: if `L : F₁ ≃ F₂` is a linear equivalence, `e₂` reads the orientations
-as the transport `L ω` of the orientation `ω` read by `e₁`, and the fibre coordinates of `s₂` are
-those of `s₁` followed by `L`, the two sections again have the same local index
-(`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_snd_apply_eq_apply`). This compares, for
-instance, a section of a complex line bundle with model fibre `ℂ` with its image in a plane bundle
-with model fibre `Fin 2 → ℝ`, through the coordinates in the basis `1, i`.
+The model fibres may differ: if $`L : F_1 \simeq F_2` is a linear equivalence, $`e_2` reads the
+orientations as the transport $`L \omega` of the orientation $`\omega` read by $`e_1`, and the fibre
+coordinates of $`s_2` are those of $`s_1` followed by $`L`, the two sections again have the same
+local index ({forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_snd_apply_eq_apply`). This
+compares, for instance, a section of a complex line bundle with model fibre $`\mathbb{C}` with its
+image in a plane bundle with model fibre {lean}`Fin 2 → ℝ`, through the coordinates in the basis
+$`1, i`.
 -/
 
 public section
@@ -60,13 +65,14 @@ variable {M E' : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E']
   (e₁ : Trivialization F₁ (π F₁ E₁)) [e₁.IsLinear ℝ]
   (e₂ : Trivialization F₂ (π F₂ E₂)) [e₂.IsLinear ℝ]
 
-/-- **Sections with linearly related fibre coordinates have the same local index.** Let `s₁` and
-`s₂` be sections of oriented vector bundles `E₁` and `E₂` over `M`, with model fibres `F₁` and
-`F₂`, and let `e₁` and `e₂` be linear trivializations whose base sets contain an open neighbourhood
-`U` of `z`. Let `L : F₁ ≃ F₂` be a linear equivalence. If `e₁` reads the orientations of all fibres
-over `U` as an orientation `ω` of `F₁`, `e₂` reads them as its transport `L ω`, and the fibre
-coordinates of `s₂` in `e₂` are those of `s₁` in `e₁` followed by `L`, then `s₁` and `s₂` have the
-same local index at `z`. -/
+/-- *Sections with linearly related fibre coordinates have the same local index.* Let {lean}`s₁` and
+{lean}`s₂` be sections of oriented vector bundles {lean}`E₁` and {lean}`E₂` over {lean}`M`, with
+model fibres {lean}`F₁` and {lean}`F₂`, and let {lean}`e₁` and {lean}`e₂` be linear trivializations
+whose base sets contain an open neighbourhood {lean}`U` of {lean}`z`. Let $`L : F_1 \simeq F_2` be a
+linear equivalence. If {lean}`e₁` reads the orientations of all fibres over {lean}`U` as an
+orientation {lean}`ω` of {lean}`F₁`, {lean}`e₂` reads them as its transport $`L \omega`, and the
+fibre coordinates of {lean}`s₂` in {lean}`e₂` are those of {lean}`s₁` in {lean}`e₁` followed by
+{lean}`L`, then {lean}`s₁` and {lean}`s₂` have the same local index at {lean}`z`. -/
 theorem sectionIndex_eq_of_snd_apply_eq_apply (L : F₁ ≃L[ℝ] F₂) {z : M} {U : Set M}
     (hU : IsOpen U) (hz : z ∈ U) (hUe₁ : U ⊆ e₁.baseSet) (hUe₂ : U ⊆ e₂.baseSet)
     {ω : Orientation ℝ F₁ (Fin (n + 1))}
@@ -119,14 +125,15 @@ variable {M E' : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E']
   (hs₂ : Continuous fun x ↦ TotalSpace.mk' F x (s₂ x))
   (e₁ : Trivialization F (π F E₁)) [e₁.IsLinear ℝ] (e₂ : Trivialization F (π F E₂)) [e₂.IsLinear ℝ]
 
-/-- **Sections with the same fibre coordinates have the same local index.** Let `s₁` and `s₂` be
-sections of oriented vector bundles `E₁` and `E₂` over `M`, with the same model fibre, and let
-`e₁` and `e₂` be linear trivializations whose base sets contain an open neighbourhood `U` of `z`.
-If `e₁` and `e₂` read the orientations of all fibres over `U` as the same orientation `ω` of the
-model fibre, and `s₁` and `s₂` have the same fibre coordinates in `e₁` and `e₂` over `U`, then they
-have the same local index at `z`. This is
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_snd_apply_eq_apply` for the identity of the
-model fibre. -/
+/-- *Sections with the same fibre coordinates have the same local index.* Let {lean}`s₁` and
+{lean}`s₂` be sections of oriented vector bundles {lean}`E₁` and {lean}`E₂` over {lean}`M`, with the
+same model fibre, and let {lean}`e₁` and {lean}`e₂` be linear trivializations whose base sets
+contain an open neighbourhood {lean}`U` of {lean}`z`. If {lean}`e₁` and {lean}`e₂` read the
+orientations of all fibres over {lean}`U` as the same orientation {lean}`ω` of the model fibre, and
+{lean}`s₁` and {lean}`s₂` have the same fibre coordinates in {lean}`e₁` and {lean}`e₂` over
+{lean}`U`, then they have the same local index at {lean}`z`. This is
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_snd_apply_eq_apply` for the identity of
+the model fibre. -/
 theorem sectionIndex_eq_of_snd_apply_eq {z : M} {U : Set M} (hU : IsOpen U) (hz : z ∈ U)
     (hUe₁ : U ⊆ e₁.baseSet) (hUe₂ : U ⊆ e₂.baseSet) {ω : Orientation ℝ F (Fin (n + 1))}
     (ho₁ : ∀ x (hx : x ∈ U), e₁.mapOrientation (Fin (n + 1)) (hUe₁ hx) (o₁ x) = ω)

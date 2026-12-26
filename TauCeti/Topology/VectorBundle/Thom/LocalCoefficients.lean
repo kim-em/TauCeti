@@ -7,92 +7,105 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Cap
 public import TauCeti.Topology.VectorBundle.Thom.Sign.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology Thom map with coefficients in the orientation system
 
-Let `E → B` be a real vector bundle of rank `r` with Thom pair `(E, E₀)` and projection `π`, let
-`R` be a commutative ring, and let `o(E)` be the orientation local system of `E`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`), pulled back to the total space as
-`π^*o(E)` (`TauCeti.thomPairSignLocalSystem`). No orientation of `E` is chosen. For a local
-system `L` on `B` and a relative class `u ∈ Hⁿ(E, E₀; π^*o(E), R)` this file defines the
-**homology Thom map with orientation-twisted coefficients**
+Let $`E \to B` be a real vector bundle of rank $`r` with Thom pair $`(E, E_0)` and projection
+$`\pi`, let $`R` be a commutative ring, and let $`o(E)` be the orientation local system of $`E`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), pulled back to the total space as
+$`\pi^*o(E)` ({name}`TauCeti.thomPairSignLocalSystem`). No orientation of $`E` is chosen. For a
+local system $`L` on $`B` and a relative class $`u \in H^n(E, E_0; \pi^*o(E), R)` this file defines
+the *homology Thom map with orientation-twisted coefficients*
 
-`Hₘ(E, E₀; π^*L) ⟶ Hₚ(B; o(E) ⊗ L)`,  `x ↦ π_*(x ⌢ u)`,  `n + p = m`
+$`H_m(E, E_0; \pi^*L) \longrightarrow H_p(B; o(E) \otimes L)`, $`x \mapsto \pi_*(x \frown u)`,
+$`n + p = m`
 
-(`TauCeti.twistedHomologyThomMap`), `R`-linear in `u`. A chain twisted by `π^*L` is read as a
-chain twisted by `π^*o(E) ⊗ π^*(o(E) ⊗ L)` through the inverse of the canonical pairing
-`o(E) ⊗ o(E) ≅ R` (`TauCeti.VectorBundleOrientationCover.signLocalSystemTensorIso`), which
-evaluates both factors at either orientation of a fibre and multiplies, so it needs no orientation
-of the bundle. The relative cap product with `u` consumes the first factor and leaves homology
-twisted by `π^*(o(E) ⊗ L)`, which the projection pushes forward to `Hₚ(B; o(E) ⊗ L)`. This is
-`TopPair.twistedPushforwardCap` for the Thom pair, its projection, `o(E)` and the pairing tensored
-with `L`. For the constant system with fibre an `R`-module `A`, the source is the singular
-homology `Hₘ(E, E₀; A)` (`TopPair.twistedHomologyConstantIso`).
+({forward}`TauCeti.twistedHomologyThomMap`), $`R`-linear in $`u`. A chain twisted by $`\pi^*L` is
+read as a chain twisted by $`\pi^*o(E) \otimes \pi^*(o(E) \otimes L)` through the inverse of the
+canonical pairing $`o(E) \otimes o(E) \cong R`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemTensorIso`), which evaluates both
+factors at either orientation of a fibre and multiplies, so it needs no orientation of the bundle.
+The relative cap product with $`u` consumes the first factor and leaves homology twisted by
+$`\pi^*(o(E) \otimes L)`, which the projection pushes forward to $`H_p(B; o(E) \otimes L)`. This is
+{name}`TopPair.twistedPushforwardCap` for the Thom pair, its projection, $`o(E)` and the pairing
+tensored with $`L`. For the constant system with fibre an $`R`-module $`A`, the source is the
+singular homology $`H_m(E, E_0; A)` ({name}`TopPair.twistedHomologyConstantIso`).
 
-When `u` is a Thom class of `E` with coefficients in its orientation system, taking the value `1`
+When $`u` is a Thom class of $`E` with coefficients in its orientation system, taking the value $`1`
 on the fibre class over every point, the Thom isomorphism with local coefficients asserts that this
-map is bijective for `n = r`, giving `Hₚ₊ᵣ(E, E₀; π^*L) ≅ Hₚ(B; o(E) ⊗ L)` over every commutative
-ring, `ℤ` included (Spanier, Chapter 5, Section 7). For the negative normal bundle `ν⁻` of a
-Morse–Bott critical submanifold `C`, whose Thom pair carries the relative homology across the
-critical level, this is the map to `H_{j-λ}(C; o(ν⁻) ⊗ A)` for constant coefficients `A`. Over a
-ring in which `2` is invertible the same groups are identified through the orientation double
-cover instead (`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`).
+map is bijective for $`n = r`, giving $`H_{p+r}(E, E_0; \pi^*L) \cong H_p(B; o(E) \otimes L)` over
+every commutative ring, $`\mathbb{Z}` included (Spanier, Chapter 5, Section 7). For the negative
+normal bundle $`\nu^-` of a Morse–Bott critical submanifold $`C`, whose Thom pair carries the
+relative homology across the critical level, this is the map to
+$`H_{j-\lambda}(C; o(\nu^-) \otimes A)` for constant coefficients $`A`. Over a ring in which $`2` is
+invertible the same groups are identified through the orientation double cover instead
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.TwistedHomology")}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`).
 
-The homology Thom map is natural in isomorphisms of bundles. Let `φ b : E'_b ≃ E_b` be a fibrewise
-isomorphism over `B` with continuous total-space map, with map of Thom pairs
-`Φ : (E', E'₀) ⟶ (E, E₀)` (`TauCeti.thomPairMapOfFiberwise`) and isomorphism `ψ : o(E) ≅ o(E')`
-of orientation local systems
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). Since `Φ` lies over the
-identity of `B`, the systems `Φ^*π^*L` and `π'^*L` agree (`TauCeti.thomPairPullbackIsoOfFiberwise`),
-and `Φ^*π^*o(E) ≅ π'^*o(E')` (`TauCeti.thomPairSignLocalSystemIsoOfFiberwise`), through which the
-pull-back of a class `u` of `E` is a class `u'` of `E'`. Then `ψ_*(π_*(Φ_*x ⌢ u)) = π'_*(x ⌢ u')`
-(`TauCeti.twistedHomologyThomMap_thomPairMapOfFiberwise`): the cap product commutes with `Φ` by
-the projection formula (`TopPair.twistedPushforwardCap_naturality`), and `ψ ⊗ ψ` carries the
-pairing of `o(E)` to that of `o(E')`
-(`signLocalSystemTensorIso_inv_signLocalSystemIsoOfFiberwise_hom_tensorHom`, in the namespace
-`TauCeti.VectorBundleOrientationCover`), so it commutes with the change of coefficients along `ψ`
-(`TopPair.twistedPushforwardCap_coefficient_naturality`). For the Thom classes with coefficients in
-the orientation systems (`TauCeti.twistedThomClass`), which correspond under `Φ`
-(`TauCeti.twistedCohomologyMap_thomPairMapOfFiberwise_twistedThomClass`), this says that the Thom
-maps of `E` and `E'` correspond
-(`TauCeti.twistedHomologyThomMap_twistedThomClass_thomPairMapOfFiberwise`). No orientation of `E`
-or `E'` is involved, and `R` is any commutative ring. For instance, the negative normal bundles of a
-Morse–Bott critical submanifold for two choices of data, such as two fibre metrics, or `f ∘ σ` and
-`f` for a diffeomorphism `σ`, are identified by such a fibrewise isomorphism.
+The homology Thom map is natural in isomorphisms of bundles. Let $`\varphi b : E'_b \simeq E_b` be a
+fibrewise isomorphism over $`B` with continuous total-space map, with map of Thom pairs
+$`\Phi : (E', E'_0) \longrightarrow (E, E_0)` ({name}`TauCeti.thomPairMapOfFiberwise`) and
+isomorphism $`\psi : o(E) \cong o(E')` of orientation local systems
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). Since $`\Phi` lies
+over the identity of $`B`, the systems $`\Phi^*\pi^*L` and $`\pi'^*L` agree
+({name}`TauCeti.thomPairPullbackIsoOfFiberwise`), and $`\Phi^*\pi^*o(E) \cong \pi'^*o(E')`
+({name}`TauCeti.thomPairSignLocalSystemIsoOfFiberwise`), through which the pull-back of a class $`u`
+of $`E` is a class $`u'` of $`E'`. Then $`\psi_*(\pi_*(\Phi_*x \frown u)) = \pi'_*(x \frown u')`
+({forward}`TauCeti.twistedHomologyThomMap_thomPairMapOfFiberwise`): the cap product commutes with
+$`\Phi` by the projection formula ({name}`TopPair.twistedPushforwardCap_naturality`), and
+$`\psi \otimes \psi` carries the pairing of $`o(E)` to that of $`o(E')`
+({name (full := TauCeti.VectorBundleOrientationCover.signLocalSystemTensorIso_inv_signLocalSystemIsoOfFiberwise_hom_tensorHom)}`signLocalSystemTensorIso_inv_signLocalSystemIsoOfFiberwise_hom_tensorHom`,
+in the namespace {name}`TauCeti.VectorBundleOrientationCover`), so it commutes with the change of
+coefficients along $`\psi` ({name}`TopPair.twistedPushforwardCap_coefficient_naturality`). For the
+Thom classes with coefficients in the orientation systems ({name}`TauCeti.twistedThomClass`), which
+correspond under $`\Phi`
+({name}`TauCeti.twistedCohomologyMap_thomPairMapOfFiberwise_twistedThomClass`), this says that the
+Thom maps of $`E` and $`E'` correspond
+({forward}`TauCeti.twistedHomologyThomMap_twistedThomClass_thomPairMapOfFiberwise`). No orientation
+of $`E` or $`E'` is involved, and $`R` is any commutative ring. For instance, the negative normal
+bundles of a Morse–Bott critical submanifold for two choices of data, such as two fibre metrics, or
+$`f \circ \sigma` and $`f` for a diffeomorphism $`\sigma`, are identified by such a fibrewise
+isomorphism.
 
-At the chain level, a relative cocycle `ψ` of degree `n` of `(E, E₀)` twisted by `π^*o(E)` gives a
-chain map `C(E, E₀; π^*L) ⟶ C(B; o(E) ⊗ L)[n]`, `x ↦ (-1)^(n p) π_*(x ⌢ ψ)` in degree `n + p`
-(`TauCeti.twistedThomCapChainMap`), the twisted push-forward cap product
-`TopPair.twistedPushforwardCapChainMap` of the Thom pair. On homology it is the homology Thom map of
-the class of `ψ`, up to sign
-(`TauCeti.homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom`). The Thom isomorphism with
-orientation-twisted constant coefficients over every commutative ring is induced by a chain map as
-well (`TauCeti.VectorBundleOrientationCover.thomPairTwistedChainMap`), built on the orientation
-double cover, so the two can be compared as chain maps.
+At the chain level, a relative cocycle $`\psi` of degree $`n` of $`(E, E_0)` twisted by $`\pi^*o(E)`
+gives a chain map $`C(E, E_0; \pi^*L) \longrightarrow C(B; o(E) \otimes L)[n]`,
+$`x \mapsto (-1)^{n p} \pi_*(x \frown \psi)` in degree $`n + p`
+({forward}`TauCeti.twistedThomCapChainMap`), the twisted push-forward cap product
+{name}`TopPair.twistedPushforwardCapChainMap` of the Thom pair. On homology it is the homology Thom
+map of the class of $`\psi`, up to sign
+({forward}`TauCeti.homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom`). The Thom
+isomorphism with orientation-twisted constant coefficients over every commutative ring is induced by
+a chain map as well
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Descent")}`TauCeti.VectorBundleOrientationCover.thomPairTwistedChainMap`),
+built on the orientation double cover, so the two can be compared as chain maps.
 
 ## Main definitions
 
-* `TauCeti.twistedHomologyThomMap`: the homology Thom map `x ↦ π_*(x ⌢ u)` with coefficients in a
-  local system `L` on the base twisted by the orientation system, `R`-linear in `u`.
-* `TauCeti.twistedThomCapChainMap`: the same at the chain level, for a relative cocycle `ψ`.
+* {forward}`TauCeti.twistedHomologyThomMap`: the homology Thom map $`x \mapsto \pi_*(x \frown u)`
+  with coefficients in a local system $`L` on the base twisted by the orientation system,
+  $`R`-linear in $`u`.
+* {forward}`TauCeti.twistedThomCapChainMap`: the same at the chain level, for a relative cocycle
+  $`\psi`.
 
 ## Main results
 
-* `TauCeti.homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom`: the chain-level Thom map
-  induces the homology Thom map of the class of the cocycle, up to sign.
-* `TauCeti.twistedHomologyThomMap_thomPairMapOfFiberwise`: the homology Thom map is natural in
-  fibrewise isomorphisms of bundles.
-* `TauCeti.twistedHomologyThomMap_twistedThomClass_thomPairMapOfFiberwise`: the same for the Thom
-  classes with coefficients in the orientation systems.
+* {forward}`TauCeti.homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom`: the chain-level
+  Thom map induces the homology Thom map of the class of the cocycle, up to sign.
+* {forward}`TauCeti.twistedHomologyThomMap_thomPairMapOfFiberwise`: the homology Thom map is natural
+  in fibrewise isomorphisms of bundles.
+* {forward}`TauCeti.twistedHomologyThomMap_twistedThomClass_thomPairMapOfFiberwise`: the same for
+  the Thom classes with coefficients in the orientation systems.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 7 (the Thom isomorphism with local
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 7 (the Thom isomorphism with local
   coefficients).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients and the orientation double
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients and the orientation double
   cover).
 -/
 
@@ -116,14 +129,16 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   (hι : Fintype.card ι = finrank ℝ F)
 
 variable (F E R) in
-/-- **The homology Thom map with coefficients twisted by the orientation system.** For a real vector
-bundle `E → B` with Thom pair `(E, E₀)`, projection `π` and orientation local system `o(E)`, a local
-system `L` on `B`, and a class `u ∈ Hⁿ(E, E₀; π^*o(E), R)`, the morphism
-`Hₘ(E, E₀; π^*L) ⟶ Hₚ(B; o(E) ⊗ L)`, `x ↦ π_*(x ⌢ u)` (`n + p = m`), `R`-linear in `u`. A chain
-twisted by `π^*L` is read as a chain twisted by `π^*o(E) ⊗ π^*(o(E) ⊗ L)` through the inverse of
-the canonical pairing `o(E) ⊗ o(E) ≅ R`, so no orientation of `E` is needed. For the constant system
-with fibre an `R`-module `A`, the source is the singular homology `Hₘ(E, E₀; A)`
-(`TopPair.twistedHomologyConstantIso`, `TauCeti.LocalCoefficientSystem.pullbackConstantIso`). -/
+/-- *The homology Thom map with coefficients twisted by the orientation system.* For a real vector
+bundle $`E \to B` with Thom pair $`(E, E_0)`, projection $`\pi` and orientation local system
+$`o(E)`, a local system {lean}`L` on {lean}`B`, and a class $`u \in H^n(E, E_0; \pi^*o(E), R)`, the
+morphism $`H_m(E, E_0; \pi^*L) \longrightarrow H_p(B; o(E) \otimes L)`,
+$`x \mapsto \pi_*(x \frown u)` ($`n + p = m`), {lean}`R`-linear in $`u`. A chain twisted by
+$`\pi^*L` is read as a chain twisted by $`\pi^*o(E) \otimes \pi^*(o(E) \otimes L)` through the
+inverse of the canonical pairing $`o(E) \otimes o(E) \cong R`, so no orientation of {lean}`E` is
+needed. For the constant system with fibre an {lean}`R`-module $`A`, the source is the singular
+homology $`H_m(E, E_0; A)` ({name}`TopPair.twistedHomologyConstantIso`,
+{name}`TauCeti.LocalCoefficientSystem.pullbackConstantIso`). -/
 def twistedHomologyThomMap (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B)) (n p m : ℕ)
     (h : n + p = m) :
     (thomPair F E).twistedCohomology (thomPairSignLocalSystem F E R hι) R (ModuleCat.of R R) n
@@ -141,8 +156,8 @@ def twistedHomologyThomMap (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B)
     ((thomPair F E).twistedCohomologyCoefficientMap R (ModuleCat.of R R)
       (eqToHom (thomPairSignLocalSystem_def hι).symm) n).hom
 
-/-- `TauCeti.twistedHomologyThomMap` is the twisted push-forward cap product of the Thom pair, its
-projection and the orientation system. -/
+/-- {name}`TauCeti.twistedHomologyThomMap` is the twisted push-forward cap product of the Thom pair,
+its projection and the orientation system. -/
 lemma twistedHomologyThomMap_apply (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B))
     {n p m : ℕ} (h : n + p = m)
     (u : (thomPair F E).twistedCohomology (thomPairSignLocalSystem F E R hι) R
@@ -164,18 +179,19 @@ section ChainMap
 open ComplexShape
 
 variable (F E R) in
-/-- **The homology Thom map with orientation-twisted coefficients at the chain level.** For a real
-vector bundle `E → B` with Thom pair `(E, E₀)`, projection `π` and orientation local system `o(E)`,
-a local system `L` on `B` and a relative cocycle `ψ` of degree `n` of `(E, E₀)` twisted by
-`π^*o(E)` with values in `R`, the chain map `C(E, E₀; π^*L) ⟶ C(B; o(E) ⊗ L)[n]` from the relative
-chains twisted by `π^*L` to the chains of `B` twisted by `o(E) ⊗ L`, placed `n` degrees higher,
-which sends a relative chain `x` of degree `n + p` to `(-1)^(n p) π_*(x ⌢ ψ)`. A chain twisted by
-`π^*L` is read as a chain twisted by `π^*o(E) ⊗ π^*(o(E) ⊗ L)` through the inverse of the pairing
-`o(E) ⊗ o(E) ≅ R`, as for `TauCeti.twistedHomologyThomMap`. It is
-`TopPair.twistedPushforwardCapChainMap` for the Thom pair, its projection and `o(E)`
-(`TauCeti.twistedThomCapChainMap_def`), and on homology it is `TauCeti.twistedHomologyThomMap` of
-the class of `ψ`, up to sign
-(`TauCeti.homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom`). -/
+/-- *The homology Thom map with orientation-twisted coefficients at the chain level.* For a real
+vector bundle $`E \to B` with Thom pair $`(E, E_0)`, projection {name}`π` and orientation local
+system $`o(E)`, a local system {lean}`L` on {lean}`B` and a relative cocycle {lean}`ψ` of degree
+{lean}`n` of $`(E, E_0)` twisted by $`\pi^*o(E)` with values in {lean}`R`, the chain map
+$`C(E, E_0; \pi^*L) \longrightarrow C(B; o(E) \otimes L)[n]` from the relative chains twisted by
+$`\pi^*L` to the chains of {lean}`B` twisted by $`o(E) \otimes L`, placed {lean}`n` degrees higher,
+which sends a relative chain $`x` of degree $`n + p` to $`(-1)^{n p} \pi_*(x \frown \psi)`. A chain
+twisted by $`\pi^*L` is read as a chain twisted by $`\pi^*o(E) \otimes \pi^*(o(E) \otimes L)`
+through the inverse of the pairing $`o(E) \otimes o(E) \cong R`, as for
+{name}`TauCeti.twistedHomologyThomMap`. It is {name}`TopPair.twistedPushforwardCapChainMap` for the
+Thom pair, its projection and $`o(E)` ({forward}`TauCeti.twistedThomCapChainMap_def`), and on
+homology it is {name}`TauCeti.twistedHomologyThomMap` of the class of {lean}`ψ`, up to sign
+({forward}`TauCeti.homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom`). -/
 def twistedThomCapChainMap (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B)) (n : ℕ)
     (ψ : ((thomPair F E).twistedChainComplex (thomPairSignLocalSystem F E R hι)).X n ⟶
       ModuleCat.of R R)
@@ -196,8 +212,9 @@ def twistedThomCapChainMap (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B)
       (eqToHom (thomPairSignLocalSystem_def hι).symm)).f n ≫ ψ)
     (HomologicalComplex.d_comp_f_comp_eq_zero _ hψ)
 
-/-- `TauCeti.twistedThomCapChainMap` is the twisted push-forward cap product with the cocycle, read
-with coefficients in `π^*o(E)`, along the copairing `L ⟶ o(E) ⊗ (o(E) ⊗ L)`. -/
+/-- {name}`TauCeti.twistedThomCapChainMap` is the twisted push-forward cap product with the cocycle,
+read with coefficients in $`\pi^*o(E)`, along the copairing
+$`L \longrightarrow o(E) \otimes (o(E) \otimes L)`. -/
 lemma twistedThomCapChainMap_def (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B)) (n : ℕ)
     (ψ : ((thomPair F E).twistedChainComplex (thomPairSignLocalSystem F E R hι)).X n ⟶
       ModuleCat.of R R)
@@ -216,10 +233,11 @@ lemma twistedThomCapChainMap_def (L : LocalCoefficientSystem.{w, w, w} R (TopCat
         (HomologicalComplex.d_comp_f_comp_eq_zero _ hψ) :=
   (rfl)
 
-/-- **The chain-level Thom map computes `TauCeti.twistedHomologyThomMap`**: for a relative cocycle
-`ψ` of degree `n` of the Thom pair twisted by `π^*o(E)`, the map induced by
-`TauCeti.twistedThomCapChainMap` on homology in degree `m = n + p`, read in `Hₚ(B; o(E) ⊗ L)`, is
-`(-1)^(n p)` times the homology Thom map `x ↦ π_*(x ⌢ u)` of the class `u` of `ψ`. -/
+/-- *The chain-level Thom map computes {name}`TauCeti.twistedHomologyThomMap`*: for a relative
+cocycle {lean}`ψ` of degree {lean}`n` of the Thom pair twisted by $`\pi^*o(E)`, the map induced by
+{name}`TauCeti.twistedThomCapChainMap` on homology in degree $`m = n + p`, read in
+$`H_p(B; o(E) \otimes L)`, is $`(-1)^{n p}` times the homology Thom map
+$`x \mapsto \pi_*(x \frown u)` of the class $`u` of {lean}`ψ`. -/
 theorem homologyMap_twistedThomCapChainMap_comp_extendHomologyIso_hom
     (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B)) {n p m : ℕ} (h : n + p = m)
     (ψ : ((thomPair F E).twistedCochainComplex (thomPairSignLocalSystem F E R hι) R
@@ -292,9 +310,10 @@ variable {E' : B → Type w} [TopologicalSpace (TotalSpace F E')] [∀ b, AddCom
 
 variable (L : LocalCoefficientSystem.{w, w, w} R (TopCat.of B))
 
-/-- The copairing `L ⟶ o(E) ⊗ (o(E) ⊗ L)` through which `TauCeti.twistedHomologyThomMap` reads its
-input, followed by the tensor square of the isomorphism `o(E) ≅ o(E')` of a fibrewise isomorphism
-(tensored with `L`), is the copairing of `E'`. -/
+/-- The copairing $`L \longrightarrow o(E) \otimes (o(E) \otimes L)` through which
+{name}`TauCeti.twistedHomologyThomMap` reads its input, followed by the tensor square of the
+isomorphism $`o(E) \cong o(E')` of a fibrewise isomorphism (tensored with {lean}`L`), is the
+copairing of {lean}`E'`. -/
 private theorem copairing_comp_signLocalSystemIsoOfFiberwise :
     ((constantTensorIso L).inv ≫
         (((constantFunctor (TopCat.of B)).map
@@ -311,9 +330,9 @@ private theorem copairing_comp_signLocalSystemIsoOfFiberwise :
   simp only [Category.assoc, ← tensorHom_id]
   rw [← associator_naturality, tensorHom_comp_tensorHom_assoc, Category.id_comp, Category.assoc]
 
-/-- On the total space of `E'`, capping along the copairing of `E` and then changing coefficients
-along `o(E) ≅ o(E')` is capping along the copairing of `E'`, with the class read through
-`o(E) ≅ o(E')`. -/
+/-- On the total space of {lean}`E'`, capping along the copairing of {lean}`E` and then changing
+coefficients along $`o(E) \cong o(E')` is capping along the copairing of {lean}`E'`, with the class
+read through $`o(E) \cong o(E')`. -/
 private theorem twistedPushforwardCap_comp_signLocalSystemIsoOfFiberwise {n p m : ℕ}
     (h : n + p = m)
     (v : (thomPair F E').twistedCohomology ((LocalCoefficientSystem.pullback
@@ -356,9 +375,11 @@ private theorem twistedPushforwardCap_comp_signLocalSystemIsoOfFiberwise {n p m 
     CategoryTheory.Functor.map_id, TopPair.twistedHomologyCoefficientMap_id,
     Category.id_comp] at this
 
-/-- Read through `π' = Φ ≫ π`, the inverse of `TauCeti.thomPairSignLocalSystemIsoOfFiberwise` is the
-pull-back along `Φ ≫ π` of the inverse of `o(E) ≅ o(E')`, followed by the identification
-`(π ∘ Φ)^*o(E) ≅ Φ^*π^*o(E)`, as morphisms of coefficient systems on the total space of `E'`. -/
+/-- Read through $`\pi' = \Phi \gg \pi`, the inverse of
+{name}`TauCeti.thomPairSignLocalSystemIsoOfFiberwise` is the pull-back along $`\Phi \gg \pi` of the
+inverse of $`o(E) \cong o(E')`, followed by the identification
+$`(\pi \circ \Phi)^*o(E) \cong \Phi^*\pi^*o(E)`, as morphisms of coefficient systems on the total
+space of {lean}`E'`. -/
 private theorem eqToHom_comp_thomPairSignLocalSystemIsoOfFiberwise_inv
     (hp : TopCat.ofHom ⟨π F E', FiberBundle.continuous_proj F E'⟩ =
       TopPair.Hom.fst (thomPairMapOfFiberwise (g := ContinuousMap.id B) hφ) ≫
@@ -400,9 +421,10 @@ private theorem eqToHom_comp_thomPairSignLocalSystemIsoOfFiberwise_inv
     simp
   exact key _ _ _ _ _ _ _ _ _
 
-/-- The two ways of reading the pull-back `Φ^*u` of a class `u ∈ Hⁿ(E, E₀; π^*o(E), R)` as a class
-with coefficients in `(π ∘ Φ)^*o(E')` agree: through `TauCeti.thomPairSignLocalSystemIsoOfFiberwise`
-and `π' = π ∘ Φ`, or through `Φ^*π^*o(E) ≅ (π ∘ Φ)^*o(E)` and `o(E) ≅ o(E')`. -/
+/-- The two ways of reading the pull-back $`\Phi^*u` of a class $`u \in H^n(E, E_0; \pi^*o(E), R)`
+as a class with coefficients in $`(\pi \circ \Phi)^*o(E')` agree: through
+{name}`TauCeti.thomPairSignLocalSystemIsoOfFiberwise` and $`\pi' = \pi \circ \Phi`, or through
+$`\Phi^*\pi^*o(E) \cong (\pi \circ \Phi)^*o(E)` and $`o(E) \cong o(E')`. -/
 private theorem twistedCohomologyCoefficientMap_thomPairSignLocalSystemIsoOfFiberwise_inv
     (hp : TopCat.ofHom ⟨π F E', FiberBundle.continuous_proj F E'⟩ =
       TopPair.Hom.fst (thomPairMapOfFiberwise (g := ContinuousMap.id B) hφ) ≫
@@ -454,14 +476,16 @@ private theorem twistedCohomologyCoefficientMap_thomPairSignLocalSystemIsoOfFibe
   rw [hnat]
   exact hcl
 
-/-- **Naturality of the homology Thom map with orientation-twisted coefficients.** Let
-`φ b : E'_b ≃ E_b` be a fibrewise isomorphism of real vector bundles over `B` with model fibre `F`,
-whose total-space map is continuous, with map of Thom pairs `Φ : (E', E'₀) ⟶ (E, E₀)` and
-isomorphism `ψ : o(E) ≅ o(E')` of orientation local systems. For a local system `L` on `B` and a
-class `u ∈ Hⁿ(E, E₀; π^*o(E), R)`, let `u' ∈ Hⁿ(E', E'₀; π'^*o(E'), R)` be its pull-back along `Φ`,
-read through `TauCeti.thomPairSignLocalSystemIsoOfFiberwise`. Then for `x ∈ Hₘ(E', E'₀; Φ^*π^*L)`,
-`ψ_*(π_*(Φ_*x ⌢ u)) = π'_*(x ⌢ u')` in `Hₚ(B; o(E') ⊗ L)`, the coefficients of `x` being read in
-`π'^*L` through `TauCeti.thomPairPullbackIsoOfFiberwise` on the right. -/
+/-- *Naturality of the homology Thom map with orientation-twisted coefficients.* Let
+$`\varphi b : E'_b \simeq E_b` be a fibrewise isomorphism of real vector bundles over {lean}`B` with
+model fibre {lean}`F`, whose total-space map is continuous, with map of Thom pairs
+$`\Phi : (E', E'_0) \longrightarrow (E, E_0)` and isomorphism $`\psi : o(E) \cong o(E')` of
+orientation local systems. For a local system {lean}`L` on {lean}`B` and a class
+$`u \in H^n(E, E_0; \pi^*o(E), R)`, let $`u' \in H^n(E', E'_0; \pi'^*o(E'), R)` be its pull-back
+along $`\Phi`, read through {name}`TauCeti.thomPairSignLocalSystemIsoOfFiberwise`. Then for
+$`x \in H_m(E', E'_0; \Phi^*\pi^*L)`, $`\psi_*(\pi_*(\Phi_*x \frown u)) = \pi'_*(x \frown u')` in
+$`H_p(B; o(E') \otimes L)`, the coefficients of $`x` being read in $`\pi'^*L` through
+{name}`TauCeti.thomPairPullbackIsoOfFiberwise` on the right. -/
 @[reassoc]
 theorem twistedHomologyThomMap_thomPairMapOfFiberwise {n p m : ℕ} (h : n + p = m)
     (u : (thomPair F E).twistedCohomology (thomPairSignLocalSystem F E R hι) R
@@ -510,12 +534,13 @@ theorem twistedHomologyThomMap_thomPairMapOfFiberwise {n p m : ℕ} (h : n + p =
   exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·)
     ((eqToHom_trans _ _).trans (eqToHom_refl _ _))).trans (Category.comp_id _))
 
-/-- **Naturality of the homology Thom map of the Thom class with orientation-twisted coefficients.**
-For a fibrewise isomorphism `φ b : E'_b ≃ E_b` with continuous total-space map, map of Thom pairs
-`Φ` and isomorphism `ψ : o(E) ≅ o(E')`, and an orientation `ω` of the model fibre `F` of
-dimension `r`, the homology Thom maps `x ↦ π_*(x ⌢ U)` of the twisted Thom classes
-(`TauCeti.twistedThomClass`) of `E` and `E'` satisfy `ψ_*(π_*(Φ_*x ⌢ U)) = π'_*(x ⌢ U')` in
-`Hₚ(B; o(E') ⊗ L)` for `x ∈ Hᵣ₊ₚ(E', E'₀; Φ^*π^*L)`, read in `π'^*L` on the right. -/
+/-- *Naturality of the homology Thom map of the Thom class with orientation-twisted coefficients.*
+For a fibrewise isomorphism $`\varphi b : E'_b \simeq E_b` with continuous total-space map, map of
+Thom pairs $`\Phi` and isomorphism $`\psi : o(E) \cong o(E')`, and an orientation {lean}`ω` of the
+model fibre {lean}`F` of dimension $`r`, the homology Thom maps $`x \mapsto \pi_*(x \frown U)` of
+the twisted Thom classes ({name}`TauCeti.twistedThomClass`) of {lean}`E` and {lean}`E'` satisfy
+$`\psi_*(\pi_*(\Phi_*x \frown U)) = \pi'_*(x \frown U')` in $`H_p(B; o(E') \otimes L)` for
+$`x \in H_{r+p}(E', E'_0; \Phi^*\pi^*L)`, read in $`\pi'^*L` on the right. -/
 @[reassoc]
 theorem twistedHomologyThomMap_twistedThomClass_thomPairMapOfFiberwise (ω : Orientation ℝ F ι)
     {p m : ℕ} (h : finrank ℝ F + p = m) :

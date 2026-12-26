@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of continuous Riemannian bundles
 
-The fibres of the pullback `f *ᵖ E` of a vector bundle `E` along a continuous map `f` carry the
-inner products of the fibres of `E` (`Bundle.Pullback.instInnerProductSpace`). This file shows that
-these inner products depend continuously on the base point when those of `E` do: the pullback of
-a continuous Riemannian bundle is a continuous Riemannian bundle
-(`Bundle.Pullback.instIsContinuousRiemannianBundle`). A continuous family `g` of bilinear forms
-defining the inner products of `E` pulls back to the family `x ↦ g (f x)`; in the pulled-back
-chart at `x₀` it reads, near `x₀`, as `g` does in the chart of `E` at `f x₀`
-(`ContinuousLinearMap.inCoordinates_pullback_of_mem₂`).
+The fibres of the pullback {forward_lean}`f *ᵖ E` of a vector bundle $`E` along a continuous map
+$`f` carry the inner products of the fibres of $`E` ({name}`Bundle.Pullback.instInnerProductSpace`).
+This file shows that these inner products depend continuously on the base point when those of $`E`
+do: the pullback of a continuous Riemannian bundle is a continuous Riemannian bundle
+({forward}`Bundle.Pullback.instIsContinuousRiemannianBundle`). A continuous family $`g` of bilinear
+forms defining the inner products of $`E` pulls back to the family $`x \mapsto g(f(x))`; in the
+pulled-back chart at $`x_0` it reads, near $`x_0`, as $`g` does in the chart of $`E` at $`f x_0`
+({name}`ContinuousLinearMap.inCoordinates_pullback_of_mem₂`).
 
-For the inclusion of an open subset `U` of a manifold, this makes the restrictions of Riemannian
-bundles to `U` continuous Riemannian bundles, as needed to compare inner products and integrals of
-sections over `U` with those over the whole manifold.
+For the inclusion of an open subset $`U` of a manifold, this makes the restrictions of Riemannian
+bundles to $`U` continuous Riemannian bundles, as needed to compare inner products and integrals of
+sections over $`U` with those over the whole manifold.
 -/
 
 public section

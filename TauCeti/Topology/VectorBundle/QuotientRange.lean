@@ -9,28 +9,30 @@ public import Mathlib.Data.Bundle
 public import Mathlib.Topology.Maps.OpenQuotient
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.QuotientRange
 
+set_option doc.verso true
+
 /-!
 # Total spaces of quotients by varying operator ranges
 
-For a family of linear operators `A x : E →L[R] F`, take the class of each ambient
-vector in `F ⧸ (A x).range`. With the quotient topology on the total space, this
-map is open whenever `x ↦ A x u` is continuous for every fixed `u`. No injectivity,
-complement, or constant-rank assumption is needed for openness.
+For a family of linear operators $`A(x)`, a continuous $`R`-linear map from $`E` to $`F`,, take the
+class of each ambient vector in $`F / \operatorname{range}(A(x))`. With the quotient topology on the
+total space, this map is open whenever $`x \mapsto A x u` is continuous for every fixed $`u`. No
+injectivity, complement, or constant-rank assumption is needed for openness.
 
-The scalars form a ring because Mathlib's `Submodule.hasQuotient` requires one
+The scalars form a ring because Mathlib's {name}`Submodule.hasQuotient` requires one
 to define the fibre quotients, even when the ambient modules are additive groups.
 
-On a domain with a fixed complementary parametrization `B`, the fibre equivalences
-`ContinuousLinearMap.quotientRangeEquiv` assemble into a homeomorphism with the
+On a domain with a fixed complementary parametrization $`B`, the fibre equivalences
+{name}`ContinuousLinearMap.quotientRangeEquiv` assemble into a homeomorphism with the
 product of the base and the complement. These are the topological local coordinates
 for quotient bundles such as intrinsic normal bundles. The topology is supplied as
 an explicit quotient-map hypothesis, so this construction preserves an existing
 total-space topology rather than introducing a competing instance.
 
 The openness argument uses saturation by translations, as in Mathlib's
-`isOpenMap_quotient_mk'_add`. The coordinate construction uses
-`ContinuousLinearMap.quotientRangeEquiv` and its representative formulas.
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+{name}`isOpenMap_quotient_mk'_add`. The coordinate construction uses
+{name}`ContinuousLinearMap.quotientRangeEquiv` and its representative formulas.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 the normal-bundle construction preceding Theorem 6.24.
 -/
 

@@ -8,31 +8,34 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology with coefficients in the orientation system over a trivializing set
 
-Let `E → B` be a real vector bundle with orientation local system `o(E)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`), and let `e` be a trivialization of the
-atlas. Over its base set the orientations of the fibres which `e` reads as a fixed orientation `ω`
-of the model fibre form a continuous section of the orientation double cover, so evaluating at them
-trivializes `o(E)` pulled back along any map `g` into the base set
-(`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIso`). For a pair `(X, A)` and such a
-map `g : X → B`, this identifies the relative homology of `(X, A)` with coefficients in `g^*o(E)`
-with its ordinary relative homology with coefficients in `R`
-(`TauCeti.VectorBundleOrientationCover.twistedHomologyPullbackSignLocalSystemIso`), naturally in
-maps of pairs
-(`twistedHomologyMap_twistedHomologyPullbackSignLocalSystemIso_hom`).
-Reversing `ω` negates the identification.
+Let $`E \to B` be a real vector bundle with orientation local system $`o(E)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), and let $`e` be a trivialization of
+the atlas. Over its base set the orientations of the fibres which $`e` reads as a fixed orientation
+$`\omega` of the model fibre form a continuous section of the orientation double cover, so
+evaluating at them trivializes $`o(E)` pulled back along any map $`g` into the base set
+({name}`TauCeti.VectorBundleOrientationCover.pullbackSignLocalSystemIso`). For a pair $`(X, A)` and
+such a map $`g : X \to B`, this identifies the relative homology of $`(X, A)` with coefficients in
+$`g^*o(E)` with its ordinary relative homology with coefficients in $`R`
+({forward}`TauCeti.VectorBundleOrientationCover.twistedHomologyPullbackSignLocalSystemIso`),
+naturally in maps of pairs
+({forward (full := TauCeti.VectorBundleOrientationCover.twistedHomologyMap_twistedHomologyPullbackSignLocalSystemIso_hom)}`twistedHomologyMap_twistedHomologyPullbackSignLocalSystemIso_hom`).
+Reversing $`\omega` negates the identification.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientationCover.twistedHomologyPullbackSignLocalSystemIso`:
-  `Hₙ(X, A; g^*o(E)) ≅ Hₙ(X, A; R)` for `g` with values in the base set of a trivialization.
+* {forward}`TauCeti.VectorBundleOrientationCover.twistedHomologyPullbackSignLocalSystemIso`:
+  $`H_n(X, A; g^*o(E)) \cong H_n(X, A; R)` for $`g` with values in the base set of a trivialization.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficient systems, and homology with
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficient systems, and homology with
   coefficients in a trivial system).
 -/
 
@@ -51,9 +54,9 @@ variable {R : Type u} [Ring R] {B : Type u} [TopologicalSpace B] {F : Type*}
   (hι : Fintype.card ι = finrank ℝ F)
 
 variable (R) in
-/-- Over a map `g` from the ambient space of a pair to the base set of a trivialization `e` of the
-atlas, the trivialization of the pulled-back orientation local system identifies homology with
-coefficients in it with ordinary homology. -/
+/-- Over a map {lean}`g` from the ambient space of a pair to the base set of a trivialization
+{lean}`e` of the atlas, the trivialization of the pulled-back orientation local system identifies
+homology with coefficients in it with ordinary homology. -/
 def twistedHomologyPullbackSignLocalSystemIso (e : Trivialization F (π F E))
     [MemTrivializationAtlas e] (ω : Orientation ℝ F ι) (P : TopPair.{u})
     (g : C(P.fst, TopCat.of B)) (hg : ∀ y, g y ∈ e.baseSet) (n : ℕ) :
@@ -85,9 +88,9 @@ theorem twistedHomologyPullbackSignLocalSystemIso_inv (e : Trivialization F (π 
     rw [twistedHomologyPullbackSignLocalSystemIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
       TopPair.twistedHomologyCoefficientMap_hom_inv_id])
 
-/-- Two trivializations and orientations of the model fibre which pull back to the same
-orientations of the fibres over `g` give the same identification of homology with coefficients in
-the pulled-back orientation local system with ordinary homology. -/
+/-- Two trivializations and orientations of the model fibre which pull back to the same orientations
+of the fibres over {lean}`g` give the same identification of homology with coefficients in the
+pulled-back orientation local system with ordinary homology. -/
 theorem twistedHomologyPullbackSignLocalSystemIso_congr {e e' : Trivialization F (π F E)}
     [MemTrivializationAtlas e] [MemTrivializationAtlas e'] {ω ω' : Orientation ℝ F ι}
     (P : TopPair.{u}) (g : C(P.fst, TopCat.of B)) (hg : ∀ y, g y ∈ e.baseSet)

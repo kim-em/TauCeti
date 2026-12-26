@@ -8,56 +8,62 @@ module
 public import Mathlib.Topology.VectorBundle.Constructions
 public import TauCeti.Topology.VectorBundle.BundleMap
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal direct sums of Hermitian vector bundles
 
-Let `𝕜` be `ℝ` or `ℂ` (an `RCLike` field), and `E₁`, `E₂` vector bundles over `B` whose fibres are
-inner product spaces over `𝕜`. Their direct sum `E₁ ×ᵇ E₂` has the fibres `E₁ x × E₂ x`, which
-carry the sup norm of the product, not an inner product. This file defines a copy
-`TauCeti.HermitianSum 𝕜 E₁ E₂` of `E₁ ×ᵇ E₂` on whose fibres the inner product is the orthogonal
-sum
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` (an {name}`RCLike` field), and $`E_1`, $`E_2`
+vector bundles over $`B` whose fibres are inner product spaces over $`\mathbb{k}`. Their direct sum
+$`E_1 \times^b E_2` has the fibres $`E_1 x \times E_2 x`, which carry the sup norm of the product,
+not an inner product. This file defines a copy {forward_lean}`TauCeti.HermitianSum 𝕜 E₁ E₂` of
+$`E_1 \times^b E_2` on whose fibres the inner product is the orthogonal sum
 
-`⟪(v₁, v₂), (w₁, w₂)⟫ = ⟪v₁, w₁⟫ + ⟪v₂, w₂⟫`
+$`\langle (v_1, v_2), (w_1, w_2) \rangle = \langle v_1, w_1 \rangle + \langle v_2, w_2 \rangle`
 
-(`TauCeti.HermitianSum.inner_apply`), so `‖(v₁, v₂)‖² = ‖v₁‖² + ‖v₂‖²`
-(`TauCeti.HermitianSum.norm_sq_apply`). For `𝕜 = ℝ` this is the orthogonal sum of Riemannian
-bundles, for `𝕜 = ℂ` that of Hermitian bundles; the field is a parameter of the copy because the
-norm of a fibre is built from the inner product over `𝕜`. The copy unfolds to `E₁ ×ᵇ E₂`
-definitionally, with the same addition, scalar actions, fibre topology, total-space topology and
-vector-bundle structures; the norm of a fibre is built so that its topology is the product topology
-itself (`InnerProductSpace.Core.toNormedAddCommGroupOfTopology`), as for Mathlib's Riemannian
-bundles. `TauCeti.HermitianSum.toProd` is the identity of a fibre, as a linear equivalence onto the
-product. The fibre norm of the copy is continuous when those of `E₁` and `E₂` are
-(`TauCeti.ContinuousFiberNorm`).
+({forward}`TauCeti.HermitianSum.inner_apply`), so $`\|(v_1, v_2)\|^2 = \|v_1\|^2 + \|v_2\|^2`
+({forward}`TauCeti.HermitianSum.norm_sq_apply`). For $`\mathbb{k} = \mathbb{R}` this is the
+orthogonal sum of Riemannian bundles, for $`\mathbb{k} = \mathbb{C}` that of Hermitian bundles; the
+field is a parameter of the copy because the norm of a fibre is built from the inner product over
+$`\mathbb{k}`. The copy unfolds to $`E_1 \times^b E_2` definitionally, with the same addition,
+scalar actions, fibre topology, total-space topology and vector-bundle structures; the norm of a
+fibre is built so that its topology is the product topology itself
+({name}`InnerProductSpace.Core.toNormedAddCommGroupOfTopology`), as for Mathlib's Riemannian
+bundles. {forward}`TauCeti.HermitianSum.toProd` is the identity of a fibre, as a linear equivalence
+onto the product. The fibre norm of the copy is continuous when those of $`E_1` and $`E_2` are
+({name}`TauCeti.ContinuousFiberNorm`).
 
 The smooth structure, the smoothness of the summed metric and the smooth sections of the copy are
-in `TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DirectSum`.
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DirectSum`.
 
 ## Main definitions
 
-* `TauCeti.HermitianSum 𝕜 E₁ E₂`: the direct sum of two bundles with inner products over `𝕜` on
-  their fibres, with the orthogonal sum of their metrics.
-* `TauCeti.HermitianSum.toProd`: the identity of a fibre, onto `E₁ x × E₂ x`.
-* `TauCeti.HermitianSum.inl`, `TauCeti.HermitianSum.inr`: the isometric inclusions `v ↦ (v, 0)`
-  and `v ↦ (0, v)` of the fibres of the summands, continuous on total spaces
-  (`TauCeti.HermitianSum.continuous_totalSpaceMk_inl`,
-  `TauCeti.HermitianSum.continuous_totalSpaceMk_inr`).
-* `TauCeti.HermitianSum.fstL`, `TauCeti.HermitianSum.sndL`: the projections of a fibre onto the
-  fibres of the summands, of norm at most `1`.
+* {forward_lean}`TauCeti.HermitianSum 𝕜 E₁ E₂`: the direct sum of two bundles with inner products
+  over $`\mathbb{k}` on their fibres, with the orthogonal sum of their metrics.
+* {forward}`TauCeti.HermitianSum.toProd`: the identity of a fibre, onto $`E_1 x \times E_2 x`.
+* {forward}`TauCeti.HermitianSum.inl`, {forward}`TauCeti.HermitianSum.inr`: the isometric inclusions
+  $`v \mapsto (v, 0)` and $`v \mapsto (0, v)` of the fibres of the summands, continuous on total
+  spaces ({forward}`TauCeti.HermitianSum.continuous_totalSpaceMk_inl`,
+  {forward}`TauCeti.HermitianSum.continuous_totalSpaceMk_inr`).
+* {forward}`TauCeti.HermitianSum.fstL`, {forward}`TauCeti.HermitianSum.sndL`: the projections of a
+  fibre onto the fibres of the summands, of norm at most $`1`.
 
 ## Main results
 
-* `TauCeti.HermitianSum.inner_apply`, `TauCeti.HermitianSum.norm_sq_apply`: the fibre metric is the
-  orthogonal sum.
-* `TauCeti.HermitianSum.norm_toProd_fst_le`, `TauCeti.HermitianSum.norm_toProd_snd_le`: the
-  components of a vector have norm at most its norm.
-* `TauCeti.HermitianSum.inl_add_inr`: a vector is the sum of the inclusions of its components.
-* `TauCeti.HermitianSum.isContinuousBundleMap_fstL`,
-  `TauCeti.HermitianSum.isContinuousBundleMap_sndL`,
-  `TauCeti.HermitianSum.isContinuousBundleMap_inl`,
-  `TauCeti.HermitianSum.isContinuousBundleMap_inr`: the projections and the inclusions are bundle
-  maps continuous in charts over the identity of the base.
+* {forward}`TauCeti.HermitianSum.inner_apply`, {forward}`TauCeti.HermitianSum.norm_sq_apply`: the
+  fibre metric is the orthogonal sum.
+* {forward}`TauCeti.HermitianSum.norm_toProd_fst_le`,
+  {forward}`TauCeti.HermitianSum.norm_toProd_snd_le`: the components of a vector have norm at most
+  its norm.
+* {forward}`TauCeti.HermitianSum.inl_add_inr`: a vector is the sum of the inclusions of its
+  components.
+* {forward}`TauCeti.HermitianSum.isContinuousBundleMap_fstL`,
+  {forward}`TauCeti.HermitianSum.isContinuousBundleMap_sndL`,
+  {forward}`TauCeti.HermitianSum.isContinuousBundleMap_inl`,
+  {forward}`TauCeti.HermitianSum.isContinuousBundleMap_inr`: the projections and the inclusions are
+  bundle maps continuous in charts over the identity of the base.
 -/
 
 public section
@@ -74,9 +80,10 @@ variable {B : Type*} {𝕜 : Type*} {E₁ E₂ : B → Type*}
 -- The copy must unfold to `E₁ ×ᵇ E₂` and its instances to those of the product, so that the
 -- bundle structure and the smooth sections of the product are those of the copy. The field `𝕜`
 -- does not enter the type, only the norm and inner product of its fibres.
-/-- The direct sum of two bundles `E₁`, `E₂` whose fibres are inner product spaces over `𝕜`: a copy
-of `E₁ ×ᵇ E₂` whose fibres carry the orthogonal sum `⟪v₁, w₁⟫ + ⟪v₂, w₂⟫` of the inner products of
-the summands, in place of the sup norm of the product. -/
+/-- The direct sum of two bundles {lean}`E₁`, {lean}`E₂` whose fibres are inner product spaces over
+$`\mathbb{k}`: a copy of {lean}`E₁ ×ᵇ E₂` whose fibres carry the orthogonal sum
+$`\langle v_1, w_1 \rangle + \langle v_2, w_2 \rangle` of the inner products of the summands, in
+place of the sup norm of the product. -/
 @[expose] def HermitianSum (_𝕜 : Type*) (E₁ E₂ : B → Type*) (x : B) : Type _ :=
   E₁ x × E₂ x
 
@@ -112,8 +119,8 @@ theorem continuousConstSMul (x : B) : ContinuousConstSMul 𝕜 (HermitianSum �
 
 attribute [local instance] isTopologicalAddGroup continuousConstSMul
 
-/-- The identity of a fibre of `HermitianSum 𝕜 E₁ E₂`, as a linear equivalence onto the product
-`E₁ x × E₂ x`. -/
+/-- The identity of a fibre of {lean}`HermitianSum 𝕜 E₁ E₂`, as a linear equivalence onto the
+product {lean}`E₁ x × E₂ x`. -/
 @[expose] def toProd (x : B) : HermitianSum 𝕜 E₁ E₂ x ≃ₗ[𝕜] E₁ x × E₂ x :=
   LinearEquiv.refl 𝕜 (E₁ x × E₂ x)
 
@@ -123,8 +130,8 @@ theorem toProd_apply (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) : toProd x v = 
 theorem toProd_symm_apply (x : B) (v : E₁ x × E₂ x) : (toProd (𝕜 := 𝕜) x).symm v = v :=
   (rfl)
 
-/-- The orthogonal sum `⟪v₁, w₁⟫ + ⟪v₂, w₂⟫` of the inner products of the summands, as the core
-of an inner product on a fibre of `HermitianSum 𝕜 E₁ E₂`. -/
+/-- The orthogonal sum $`\langle v_1, w_1 \rangle + \langle v_2, w_2 \rangle` of the inner products
+of the summands, as the core of an inner product on a fibre of {lean}`HermitianSum 𝕜 E₁ E₂`. -/
 @[instance_reducible] def innerCore (x : B) :
     InnerProductSpace.Core 𝕜 (HermitianSum 𝕜 E₁ E₂ x) where
   inner v w := ⟪(toProd x v).1, (toProd x w).1⟫_𝕜 + ⟪(toProd x v).2, (toProd x w).2⟫_𝕜
@@ -153,7 +160,7 @@ private theorem innerCore_inner (x : B) (v w : HermitianSum 𝕜 E₁ E₂ x) :
       ⟪(toProd x v).1, (toProd x w).1⟫_𝕜 + ⟪(toProd x v).2, (toProd x w).2⟫_𝕜 :=
   (rfl)
 
-/-- The quadratic form of the inner product core is continuous at `0` for the product
+/-- The quadratic form of the inner product core is continuous at $`0` for the product
 topology. -/
 theorem continuousAt_innerCore (x : B) :
     ContinuousAt (fun v : HermitianSum 𝕜 E₁ E₂ x ↦ (innerCore x).inner v v) 0 := by
@@ -182,18 +189,20 @@ instance (x : B) : NormedAddCommGroup (HermitianSum 𝕜 E₁ E₂ x) :=
   (innerCore x).toNormedAddCommGroupOfTopology (continuousAt_innerCore x)
     (isVonNBounded_innerCore x)
 
-/-- The inner product `⟪v₁, w₁⟫ + ⟪v₂, w₂⟫` of the orthogonal sum. -/
+/-- The inner product $`\langle v_1, w_1 \rangle + \langle v_2, w_2 \rangle` of the orthogonal sum.
+-/
 instance (x : B) : InnerProductSpace 𝕜 (HermitianSum 𝕜 E₁ E₂ x) :=
   .ofCoreOfTopology (innerCore x) (continuousAt_innerCore x) (isVonNBounded_innerCore x)
 
-/-- **The metric of `HermitianSum 𝕜 E₁ E₂` is the orthogonal sum** of the metrics of `E₁` and
-`E₂`. -/
+/-- *The metric of {lean}`HermitianSum 𝕜 E₁ E₂` is the orthogonal sum* of the metrics of {lean}`E₁`
+and {lean}`E₂`. -/
 @[simp]
 theorem inner_apply (x : B) (v w : HermitianSum 𝕜 E₁ E₂ x) :
     ⟪v, w⟫_𝕜 = ⟪(toProd x v).1, (toProd x w).1⟫_𝕜 + ⟪(toProd x v).2, (toProd x w).2⟫_𝕜 :=
   (rfl)
 
-/-- The squared norm of `(v₁, v₂)` in `HermitianSum 𝕜 E₁ E₂` is `‖v₁‖² + ‖v₂‖²`. -/
+/-- The squared norm of $`(v_1, v_2)` in {lean}`HermitianSum 𝕜 E₁ E₂` is $`\|v_1\|^2 + \|v_2\|^2`.
+-/
 theorem norm_sq_apply (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) :
     ‖v‖ ^ 2 = ‖(toProd x v).1‖ ^ 2 + ‖(toProd x v).2‖ ^ 2 := by
   rw [← RCLike.ofReal_inj (K := 𝕜)]
@@ -201,13 +210,13 @@ theorem norm_sq_apply (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) :
   rw [← inner_self_eq_norm_sq_to_K, inner_apply, inner_self_eq_norm_sq_to_K,
     inner_self_eq_norm_sq_to_K]
 
-/-- The first component of `v` in `HermitianSum 𝕜 E₁ E₂` has norm at most `‖v‖`. -/
+/-- The first component of {lean}`v` in {lean}`HermitianSum 𝕜 E₁ E₂` has norm at most $`\|v\|`. -/
 theorem norm_toProd_fst_le (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) : ‖(toProd x v).1‖ ≤ ‖v‖ :=
   (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 <| by
     rw [norm_sq_apply x v]
     exact le_add_of_nonneg_right (sq_nonneg _)
 
-/-- The second component of `v` in `HermitianSum 𝕜 E₁ E₂` has norm at most `‖v‖`. -/
+/-- The second component of {lean}`v` in {lean}`HermitianSum 𝕜 E₁ E₂` has norm at most $`\|v\|`. -/
 theorem norm_toProd_snd_le (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) : ‖(toProd x v).2‖ ≤ ‖v‖ :=
   (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 <| by
     rw [norm_sq_apply x v]
@@ -224,12 +233,13 @@ variable [RCLike 𝕜] [∀ x, NormedAddCommGroup (E₁ x)] [∀ x, InnerProduct
   {V₁ : Type*} [NormedAddCommGroup V₁] {V₂ : Type*} [NormedAddCommGroup V₂]
   [TopologicalSpace (TotalSpace V₁ E₁)] [TopologicalSpace (TotalSpace V₂ E₂)]
 
-/-- The total space of `HermitianSum 𝕜 E₁ E₂` is that of `E₁ ×ᵇ E₂`. -/
+/-- The total space of {lean}`HermitianSum 𝕜 E₁ E₂` is that of {lean}`E₁ ×ᵇ E₂`. -/
 instance : TopologicalSpace (TotalSpace (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂)) :=
   inferInstanceAs (TopologicalSpace (TotalSpace (V₁ × V₂) (E₁ ×ᵇ E₂)))
 
 omit [TopologicalSpace B] in
-/-- The fibre norm of `HermitianSum 𝕜 E₁ E₂` is continuous when those of `E₁` and `E₂` are. -/
+/-- The fibre norm of {lean}`HermitianSum 𝕜 E₁ E₂` is continuous when those of {lean}`E₁` and
+{lean}`E₂` are. -/
 instance [ContinuousFiberNorm V₁ E₁] [ContinuousFiberNorm V₂ E₂] :
     ContinuousFiberNorm (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) := by
   -- The fibre norm is `√(‖v₁‖² + ‖v₂‖²)`, and the components depend continuously on the point
@@ -264,8 +274,8 @@ variable [RCLike 𝕜] [∀ x, NormedAddCommGroup (E₁ x)] [∀ x, InnerProduct
   [∀ x, NormedAddCommGroup (E₂ x)] [∀ x, InnerProductSpace 𝕜 (E₂ x)]
 
 variable (𝕜 E₂) in
-/-- The inclusion `v ↦ (v, 0)` of the fibre of `E₁` into the fibre of `HermitianSum 𝕜 E₁ E₂`, a
-linear isometry for the orthogonal sum of the metrics. -/
+/-- The inclusion $`v \mapsto (v, 0)` of the fibre of {lean}`E₁` into the fibre of
+{lean}`HermitianSum 𝕜 E₁ E₂`, a linear isometry for the orthogonal sum of the metrics. -/
 def inl (x : B) : E₁ x →ₗᵢ[𝕜] HermitianSum 𝕜 E₁ E₂ x where
   toLinearMap := (toProd x).symm.toLinearMap ∘ₗ LinearMap.inl 𝕜 (E₁ x) (E₂ x)
   norm_map' v := by
@@ -274,8 +284,8 @@ def inl (x : B) : E₁ x →ₗᵢ[𝕜] HermitianSum 𝕜 E₁ E₂ x where
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h
 
 variable (𝕜 E₁) in
-/-- The inclusion `v ↦ (0, v)` of the fibre of `E₂` into the fibre of `HermitianSum 𝕜 E₁ E₂`, a
-linear isometry for the orthogonal sum of the metrics. -/
+/-- The inclusion $`v \mapsto (0, v)` of the fibre of {lean}`E₂` into the fibre of
+{lean}`HermitianSum 𝕜 E₁ E₂`, a linear isometry for the orthogonal sum of the metrics. -/
 def inr (x : B) : E₂ x →ₗᵢ[𝕜] HermitianSum 𝕜 E₁ E₂ x where
   toLinearMap := (toProd x).symm.toLinearMap ∘ₗ LinearMap.inr 𝕜 (E₁ x) (E₂ x)
   norm_map' v := by
@@ -293,40 +303,40 @@ theorem toProd_inr (x : B) (v : E₂ x) :
     toProd (E₁ := E₁) x (inr 𝕜 E₁ x v) = ((0 : E₁ x), v) :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- A vector of `HermitianSum 𝕜 E₁ E₂` is the sum of the inclusions of its components. -/
+/-- A vector of {lean}`HermitianSum 𝕜 E₁ E₂` is the sum of the inclusions of its components. -/
 theorem inl_add_inr (x : B) (v : E₁ x) (w : E₂ x) :
     inl 𝕜 E₂ x v + inr 𝕜 E₁ x w = (toProd x).symm (v, w) :=
   (toProd x).injective (by simp)
 
 variable (𝕜 E₁ E₂) in
-/-- The projection of a fibre of `HermitianSum 𝕜 E₁ E₂` onto the fibre of `E₁`, of norm at most
-`1`. -/
+/-- The projection of a fibre of {lean}`HermitianSum 𝕜 E₁ E₂` onto the fibre of {lean}`E₁`, of norm
+at most $`1`. -/
 def fstL (x : B) : HermitianSum 𝕜 E₁ E₂ x →L[𝕜] E₁ x :=
   (LinearMap.fst 𝕜 (E₁ x) (E₂ x) ∘ₗ (toProd x).toLinearMap).mkContinuous 1
     fun v ↦ (one_mul ‖v‖).symm ▸ norm_toProd_fst_le x v
 
 variable (𝕜 E₁ E₂) in
-/-- The projection of a fibre of `HermitianSum 𝕜 E₁ E₂` onto the fibre of `E₂`, of norm at most
-`1`. -/
+/-- The projection of a fibre of {lean}`HermitianSum 𝕜 E₁ E₂` onto the fibre of {lean}`E₂`, of norm
+at most $`1`. -/
 def sndL (x : B) : HermitianSum 𝕜 E₁ E₂ x →L[𝕜] E₂ x :=
   (LinearMap.snd 𝕜 (E₁ x) (E₂ x) ∘ₗ (toProd x).toLinearMap).mkContinuous 1
     fun v ↦ (one_mul ‖v‖).symm ▸ norm_toProd_snd_le x v
 
-/-- `TauCeti.HermitianSum.fstL` takes the first component. -/
+/-- {name}`TauCeti.HermitianSum.fstL` takes the first component. -/
 @[simp]
 theorem fstL_apply (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) : fstL 𝕜 E₁ E₂ x v = (toProd x v).1 :=
   (rfl)
 
-/-- `TauCeti.HermitianSum.sndL` takes the second component. -/
+/-- {name}`TauCeti.HermitianSum.sndL` takes the second component. -/
 @[simp]
 theorem sndL_apply (x : B) (v : HermitianSum 𝕜 E₁ E₂ x) : sndL 𝕜 E₁ E₂ x v = (toProd x v).2 :=
   (rfl)
 
-/-- The projection onto the fibre of `E₁` has norm at most `1`. -/
+/-- The projection onto the fibre of {lean}`E₁` has norm at most $`1`. -/
 theorem norm_fstL_le (x : B) : ‖fstL 𝕜 E₁ E₂ x‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The projection onto the fibre of `E₂` has norm at most `1`. -/
+/-- The projection onto the fibre of {lean}`E₂` has norm at most $`1`. -/
 theorem norm_sndL_le (x : B) : ‖sndL 𝕜 E₁ E₂ x‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
@@ -337,8 +347,8 @@ variable [TopologicalSpace B] {V₁ : Type*} [NormedAddCommGroup V₁] [NormedSp
 
 omit [NormedSpace 𝕜 V₁] [VectorBundle 𝕜 V₁ E₁] in
 variable (V₂) in
-/-- The inclusion `v ↦ (v, 0)` of `E₁` into `HermitianSum 𝕜 E₁ E₂` is continuous on total
-spaces. -/
+/-- The inclusion $`v \mapsto (v, 0)` of {lean}`E₁` into {lean}`HermitianSum 𝕜 E₁ E₂` is continuous
+on total spaces. -/
 theorem continuous_totalSpaceMk_inl :
     Continuous fun v : TotalSpace V₁ E₁ ↦
       TotalSpace.mk' (V₁ × V₂) (E := HermitianSum 𝕜 E₁ E₂) v.proj (inl 𝕜 E₂ v.proj v.snd) :=
@@ -348,8 +358,8 @@ theorem continuous_totalSpaceMk_inl :
 
 omit [NormedSpace 𝕜 V₂] [VectorBundle 𝕜 V₂ E₂] in
 variable (V₁) in
-/-- The inclusion `v ↦ (0, v)` of `E₂` into `HermitianSum 𝕜 E₁ E₂` is continuous on total
-spaces. -/
+/-- The inclusion $`v \mapsto (0, v)` of {lean}`E₂` into {lean}`HermitianSum 𝕜 E₁ E₂` is continuous
+on total spaces. -/
 theorem continuous_totalSpaceMk_inr :
     Continuous fun v : TotalSpace V₂ E₂ ↦
       TotalSpace.mk' (V₁ × V₂) (E := HermitianSum 𝕜 E₁ E₂) v.proj (inr 𝕜 E₁ v.proj v.snd) :=
@@ -359,16 +369,16 @@ theorem continuous_totalSpaceMk_inr :
 
 -- The total space of `HermitianSum 𝕜 E₁ E₂` is that of `E₁ ×ᵇ E₂`, embedded in the product of the
 -- total spaces of the summands.
-/-- The projection onto the fibres of `E₁` is a bundle map continuous in charts over the identity
-of the base. -/
+/-- The projection onto the fibres of {lean}`E₁` is a bundle map continuous in charts over the
+identity of the base. -/
 theorem isContinuousBundleMap_fstL :
     IsContinuousBundleMap 𝕜 (V₁ × V₂) V₁ id (fstL 𝕜 E₁ E₂) :=
   isContinuousBundleMap_id_of_continuous
     ((continuous_fst.comp (FiberBundle.Prod.isInducing_diag V₁ E₁ V₂ E₂).continuous).congr
       fun _ ↦ by rw [fstL_apply]; rfl)
 
-/-- The projection onto the fibres of `E₂` is a bundle map continuous in charts over the identity
-of the base. -/
+/-- The projection onto the fibres of {lean}`E₂` is a bundle map continuous in charts over the
+identity of the base. -/
 theorem isContinuousBundleMap_sndL :
     IsContinuousBundleMap 𝕜 (V₁ × V₂) V₂ id (sndL 𝕜 E₁ E₂) :=
   isContinuousBundleMap_id_of_continuous
@@ -376,16 +386,16 @@ theorem isContinuousBundleMap_sndL :
       fun _ ↦ by rw [sndL_apply]; rfl)
 
 variable (E₂ V₂) in
-/-- The inclusion `v ↦ (v, 0)` of `E₁` into `HermitianSum 𝕜 E₁ E₂` is a bundle map continuous in
-charts over the identity of the base. -/
+/-- The inclusion $`v \mapsto (v, 0)` of {lean}`E₁` into {lean}`HermitianSum 𝕜 E₁ E₂` is a bundle
+map continuous in charts over the identity of the base. -/
 theorem isContinuousBundleMap_inl :
     IsContinuousBundleMap 𝕜 V₁ (V₁ × V₂) (E := E₁) (E' := HermitianSum 𝕜 E₁ E₂) id
       fun x ↦ (inl 𝕜 E₂ x).toContinuousLinearMap :=
   isContinuousBundleMap_id_of_continuous (continuous_totalSpaceMk_inl V₂)
 
 variable (E₁ V₁) in
-/-- The inclusion `v ↦ (0, v)` of `E₂` into `HermitianSum 𝕜 E₁ E₂` is a bundle map continuous in
-charts over the identity of the base. -/
+/-- The inclusion $`v \mapsto (0, v)` of {lean}`E₂` into {lean}`HermitianSum 𝕜 E₁ E₂` is a bundle
+map continuous in charts over the identity of the base. -/
 theorem isContinuousBundleMap_inr :
     IsContinuousBundleMap 𝕜 V₂ (V₁ × V₂) (E := E₂) (E' := HermitianSum 𝕜 E₁ E₂) id
       fun x ↦ (inr 𝕜 E₁ x).toContinuousLinearMap :=
@@ -407,7 +417,8 @@ variable [∀ x, NormedAddCommGroup (E₁ x)] [∀ x, InnerProductSpace ℂ (E�
 -- The real structure of a fibre is the restriction of its complex structure
 -- (`NormedSpace.complexToReal`), as for the summands; for `𝕜 = ℝ` the instance over `𝕜` is the
 -- real one.
-/-- For complex bundles, `HermitianSum ℂ E₁ E₂` is a real vector bundle when `E₁` and `E₂` are. -/
+/-- For complex bundles, {lean}`HermitianSum ℂ E₁ E₂` is a real vector bundle when {lean}`E₁` and
+{lean}`E₂` are. -/
 instance [VectorBundle ℝ V₁ E₁] [VectorBundle ℝ V₂ E₂] :
     VectorBundle ℝ (V₁ × V₂) (HermitianSum ℂ E₁ E₂) :=
   inferInstanceAs (VectorBundle ℝ (V₁ × V₂) (E₁ ×ᵇ E₂))

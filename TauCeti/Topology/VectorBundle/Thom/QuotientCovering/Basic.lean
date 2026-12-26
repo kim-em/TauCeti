@@ -8,51 +8,57 @@ module
 public import TauCeti.Topology.Covering.Quotient
 public import TauCeti.Topology.FiberBundle.Pullback
 public import TauCeti.Topology.VectorBundle.EulerClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom pair of a bundle pulled back along a quotient covering map
 
-Let `f : X → B` be the quotient covering map of an action of a group `G` on `X`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, and let `E → B` be a fibre bundle. Let `G` act on the total
-space `E'` of the pull-back `f^*E` over its action on `X`, fixing the image of each point in the
-total space of `E`; the action `Bundle.Pullback.totalSpaceMulAction`, which moves base points and
-keeps vectors, is one such action. This file shows that the Thom pair `(E', E'₀)` of the pull-back
-is then the quotient-covering-space presentation of the Thom pair `(E, E₀)` of `E`:
+Let $`f : X \to B` be the quotient covering map of an action of a group $`G` on $`X`, in the sense
+of Mathlib's {name}`IsQuotientCoveringMap`, and let $`E \to B` be a fibre bundle. Let $`G` act on
+the total space $`E'` of the pull-back $`f^*E` over its action on $`X`, fixing the image of each
+point in the total space of $`E`; the action {name}`Bundle.Pullback.totalSpaceMulAction`, which
+moves base points and keeps vectors, is one such action. This file shows that the Thom pair
+$`(E', E'_0)` of the pull-back is then the quotient-covering-space presentation of the Thom pair
+$`(E, E_0)` of $`E`:
 
-* the action preserves the nonzero vectors `E'₀`, and the restricted action
-  (`TauCeti.pullbackThomPairSndMulAction`) is continuous when the action on `E'` is
-  (`TauCeti.pullbackThomPairSndMulAction_continuousConstSMul`) and commutes with the embedding
-  `E'₀ → E'` (`TauCeti.pullbackThomPairSndMulAction_thomPair_map_smul`);
-* both maps underlying the map of Thom pairs `(E', E'₀) ⟶ (E, E₀)` (`TauCeti.pullbackThomPairMap`)
-  are quotient covering maps of the action of `G`
-  (`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`,
-  `TauCeti.isQuotientCoveringMap_pullbackThomPairMap_snd`).
+* the action preserves the nonzero vectors $`E'_0`, and the restricted action
+  ({forward}`TauCeti.pullbackThomPairSndMulAction`) is continuous when the action on $`E'` is
+  ({forward}`TauCeti.pullbackThomPairSndMulAction_continuousConstSMul`) and commutes with the
+  embedding $`E'_0 \to E'` ({forward}`TauCeti.pullbackThomPairSndMulAction_thomPair_map_smul`);
+* both maps underlying the map of Thom pairs $`(E', E'_0) \longrightarrow (E, E_0)`
+  ({name}`TauCeti.pullbackThomPairMap`) are quotient covering maps of the action of $`G`
+  ({forward}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`,
+  {forward}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_snd`).
 
-These are the hypotheses under which the relative chains of `(E', E'₀)`, as a complex of
-representations of `G`, compute the homology of `(E, E₀)` with coefficients in the local system
-associated to a representation of `G` (`TopPair.twistedHomologyIsoHomologyCoinvariantsTensorObj`),
+These are the hypotheses under which the relative chains of $`(E', E'_0)`, as a complex of
+representations of $`G`, compute the homology of $`(E, E_0)` with coefficients in the local system
+associated to a representation of $`G`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.QuotientCovering")}`TopPair.twistedHomologyIsoHomologyCoinvariantsTensorObj`),
 and under which an equivariant Thom cocycle upstairs descends to a Thom isomorphism downstairs
-(`TauCeti.quotientTwistedHomologyThomIso`). The orientation double cover of `E`, with `G = ℤˣ`, is
-one instance (`TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_pullbackThomPairMap_fst`);
-the universal cover of the base, with `G = π₁(B)`, is another, and is the route to the Thom
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.EquivariantCap")}`TauCeti.quotientTwistedHomologyThomIso`).
+The orientation double cover of $`E`, with $`G = \mathbb{Z}^x`, is one instance
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.Cover.Quotient")}`TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_pullbackThomPairMap_fst`);
+the universal cover of the base, with $`G = \pi_1(B)`, is another, and is the route to the Thom
 isomorphism with coefficients in an arbitrary local system on the base.
 
-As in `TauCeti.pullbackThomPairMap`, the zeros of the fibres of the pull-back are read through
-`TauCeti.pullbackFiberZero`, so that the Thom pair of `f^*E` here is the source of that map.
+As in {name}`TauCeti.pullbackThomPairMap`, the zeros of the fibres of the pull-back are read through
+{name}`TauCeti.pullbackFiberZero`, so that the Thom pair of $`f^*E` here is the source of that map.
 
 ## Main definitions and results
 
-* `TauCeti.pullbackThomPairFstMulAction`, `TauCeti.pullbackThomPairSndMulAction`: an action on the
-  total space of the pull-back, as an action on the two spaces of its Thom pair.
-* `TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`,
-  `TauCeti.isQuotientCoveringMap_pullbackThomPairMap_snd`: the Thom pair of the pull-back covers the
-  Thom pair of `E`, as the quotient of a free action of `G` on both of its spaces.
+* {forward}`TauCeti.pullbackThomPairFstMulAction`, {forward}`TauCeti.pullbackThomPairSndMulAction`:
+  an action on the total space of the pull-back, as an action on the two spaces of its Thom pair.
+* {forward}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`,
+  {forward}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_snd`: the Thom pair of the pull-back
+  covers the Thom pair of $`E`, as the quotient of a free action of $`G` on both of its spaces.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (covering spaces as
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (covering spaces as
   quotients of covering space actions) and §3.H (local coefficients).
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill, 1966, Chapter 5, Section 7 (the Thom
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill, 1966, Chapter 5, Section 7 (the Thom
   isomorphism with local coefficients).
 -/
 
@@ -75,21 +81,21 @@ attribute [local instance] pullbackFiberZero
 variable {G : Type*} [Monoid G] [MulAction G (TotalSpace F ((⇑f) *ᵖ E))]
 
 variable (F E f G) in
-/-- An action of `G` on the total space `E'` of the pull-back `f^*E`, as an action on the total
-space of the Thom pair `(E', E'₀)`.
+/-- An action of {lean}`G` on the total space $`E'` of the pull-back $`f^*E`, as an action on the
+total space of the Thom pair $`(E', E'_0)`.
 
-This is not an instance, since `(thomPair F _).fst` is a different type for instance search;
-statements using it introduce it with `letI`. -/
+This is not an instance, since {lean}`(thomPair F ((⇑f) *ᵖ E)).fst` is a different type for
+instance search; statements using it introduce it with {tactic}`letI`. -/
 abbrev pullbackThomPairFstMulAction : MulAction G (thomPair F ((⇑f) *ᵖ E)).fst :=
   ‹MulAction G (TotalSpace F ((⇑f) *ᵖ E))›
 
-/-- **The action on the nonzero vectors of a pull-back.** An action of `G` on the total space `E'`
-of the pull-back `f^*E` which fixes the image of each point in the total space of `E` preserves the
-nonzero vectors `E'₀`, the subspace of the Thom pair of `f^*E`, since a vector of `f^*E` is nonzero
-exactly when its image in `E` is: this is the restricted action.
+/-- *The action on the nonzero vectors of a pull-back.* An action of {lean}`G` on the total space
+$`E'` of the pull-back $`f^*E` which fixes the image of each point in the total space of {lean}`E`
+preserves the nonzero vectors $`E'_0`, the subspace of the Thom pair of $`f^*E`, since a vector of
+$`f^*E` is nonzero exactly when its image in {lean}`E` is: this is the restricted action.
 
-This is not an instance, since it depends on the hypothesis on the action of `G`; statements using
-it introduce it with `letI`. -/
+This is not an instance, since it depends on the hypothesis on the action of {lean}`G`; statements
+using it introduce it with {tactic}`letI`. -/
 abbrev pullbackThomPairSndMulAction
     (hlift : ∀ (g : G) (z : TotalSpace F ((⇑f) *ᵖ E)),
       Pullback.lift f (g • z) = Pullback.lift f z) :
@@ -101,8 +107,8 @@ abbrev pullbackThomPairSndMulAction
   mul_smul g g' v := Subtype.ext (mul_smul g g' v.val)
 
 omit [TopologicalSpace F] in
-/-- The action `TauCeti.pullbackThomPairSndMulAction` on the nonzero vectors of a pull-back is the
-action on the underlying vectors. -/
+/-- The action {name}`TauCeti.pullbackThomPairSndMulAction` on the nonzero vectors of a pull-back is
+the action on the underlying vectors. -/
 @[simp]
 theorem pullbackThomPairSndMulAction_coe_smul
     (hlift : ∀ (g : G) (z : TotalSpace F ((⇑f) *ᵖ E)),
@@ -113,8 +119,8 @@ theorem pullbackThomPairSndMulAction_coe_smul
   (rfl)
 
 omit [TopologicalSpace F] in
-/-- The embedding `E'₀ → E'` of the Thom pair of a pull-back commutes with the actions
-`TauCeti.pullbackThomPairSndMulAction` and `TauCeti.pullbackThomPairFstMulAction`. -/
+/-- The embedding $`E'_0 \to E'` of the Thom pair of a pull-back commutes with the actions
+{name}`TauCeti.pullbackThomPairSndMulAction` and {name}`TauCeti.pullbackThomPairFstMulAction`. -/
 theorem pullbackThomPairSndMulAction_thomPair_map_smul
     (hlift : ∀ (g : G) (z : TotalSpace F ((⇑f) *ᵖ E)),
       Pullback.lift f (g • z) = Pullback.lift f z)
@@ -126,7 +132,7 @@ theorem pullbackThomPairSndMulAction_thomPair_map_smul
   exact pullbackThomPairSndMulAction_coe_smul hlift g v
 
 omit [TopologicalSpace F] in
-/-- The action `TauCeti.pullbackThomPairFstMulAction` on the total space of the Thom pair of a
+/-- The action {name}`TauCeti.pullbackThomPairFstMulAction` on the total space of the Thom pair of a
 pull-back is continuous when the action on the total space of the pull-back is. -/
 theorem pullbackThomPairFstMulAction_continuousConstSMul
     [ContinuousConstSMul G (TotalSpace F ((⇑f) *ᵖ E))] :
@@ -135,7 +141,7 @@ theorem pullbackThomPairFstMulAction_continuousConstSMul
   ‹ContinuousConstSMul G (TotalSpace F ((⇑f) *ᵖ E))›
 
 omit [TopologicalSpace F] in
-/-- The action `TauCeti.pullbackThomPairSndMulAction` on the nonzero vectors of a pull-back is
+/-- The action {name}`TauCeti.pullbackThomPairSndMulAction` on the nonzero vectors of a pull-back is
 continuous when the action on the total space is. -/
 theorem pullbackThomPairSndMulAction_continuousConstSMul
     [ContinuousConstSMul G (TotalSpace F ((⇑f) *ᵖ E))]
@@ -149,9 +155,9 @@ theorem pullbackThomPairSndMulAction_continuousConstSMul
 
 variable [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
 
-/-- The projection `E' → X` of the pull-back commutes with the action
-`TauCeti.pullbackThomPairFstMulAction` on the total space of its Thom pair when the action on the
-total space covers an action on `X`. -/
+/-- The projection $`E' \to X` of the pull-back commutes with the action
+{name}`TauCeti.pullbackThomPairFstMulAction` on the total space of its Thom pair when the action on
+the total space covers an action on {lean}`X`. -/
 theorem pullbackThomPairFstMulAction_thomPairProj_smul [MulAction G X]
     (hproj : ∀ (g : G) (z : TotalSpace F ((⇑f) *ᵖ E)), (g • z).proj = g • z.proj) (g : G)
     (v : (thomPair F ((⇑f) *ᵖ E)).fst) :
@@ -160,11 +166,11 @@ theorem pullbackThomPairFstMulAction_thomPairProj_smul [MulAction G X]
   (thomPairProj_apply F _ _).trans
     ((hproj g v).trans (congrArg (g • ·) (thomPairProj_apply F _ v).symm))
 
-/-- **The Thom pair of a pull-back along a quotient covering map: total spaces.** If `f : X → B` is
-the quotient covering map of an action of a group `G`, and `G` acts on the total space of `f^*E`
-over its action on `X`, fixing the image of each point in the total space of `E`, then the map of
-total spaces underlying the map of Thom pairs `(f^*E, (f^*E)₀) ⟶ (E, E₀)` is the quotient covering
-map of this action. -/
+/-- *The Thom pair of a pull-back along a quotient covering map: total spaces.* If $`f : X \to B` is
+the quotient covering map of an action of a group {lean}`G`, and {lean}`G` acts on the total space
+of $`f^*E` over its action on {lean}`X`, fixing the image of each point in the total space of
+{lean}`E`, then the map of total spaces underlying the map of Thom pairs
+$`(f^*E, (f^*E)_0) \longrightarrow (E, E_0)` is the quotient covering map of this action. -/
 theorem isQuotientCoveringMap_pullbackThomPairMap_fst {G : Type*} [Group G] [MulAction G X]
     [MulAction G (TotalSpace F ((⇑f) *ᵖ E))] (hf : IsQuotientCoveringMap f G)
     (hproj : ∀ (g : G) (z : TotalSpace F ((⇑f) *ᵖ E)), (g • z).proj = g • z.proj)
@@ -176,13 +182,14 @@ theorem isQuotientCoveringMap_pullbackThomPairMap_fst {G : Type*} [Group G] [Mul
     funext (pullbackThomPairMap_fst_apply F E f)]
   exact Pullback.isQuotientCoveringMap_lift hf (FiberBundle.continuous_proj F E) hproj hlift
 
-/-- **The Thom pair of a pull-back along a quotient covering map: nonzero vectors.** If `f : X → B`
-is the quotient covering map of an action of a group `G`, and `G` acts on the total space of `f^*E`
-over its action on `X`, fixing the image of each point in the total space of `E`, then the map of
-nonzero vectors underlying the map of Thom pairs `(f^*E, (f^*E)₀) ⟶ (E, E₀)` is the quotient
-covering map of the restricted action `TauCeti.pullbackThomPairSndMulAction`. With
-`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`, this presents the Thom pair `(E, E₀)` as
-the quotient of the pair `(f^*E, (f^*E)₀)` by a free action of `G`. -/
+/-- *The Thom pair of a pull-back along a quotient covering map: nonzero vectors.* If $`f : X \to B`
+is the quotient covering map of an action of a group {lean}`G`, and {lean}`G` acts on the total
+space of $`f^*E` over its action on {lean}`X`, fixing the image of each point in the total space of
+{lean}`E`, then the map of nonzero vectors underlying the map of Thom pairs
+$`(f^*E, (f^*E)_0) \longrightarrow (E, E_0)` is the quotient covering map of the restricted action
+{name}`TauCeti.pullbackThomPairSndMulAction`. With
+{name}`TauCeti.isQuotientCoveringMap_pullbackThomPairMap_fst`, this presents the Thom pair
+$`(E, E_0)` as the quotient of the pair $`(f^*E, (f^*E)_0)` by a free action of {lean}`G`. -/
 theorem isQuotientCoveringMap_pullbackThomPairMap_snd {G : Type*} [Group G] [MulAction G X]
     [MulAction G (TotalSpace F ((⇑f) *ᵖ E))] (hf : IsQuotientCoveringMap f G)
     (hproj : ∀ (g : G) (z : TotalSpace F ((⇑f) *ᵖ E)), (g • z).proj = g • z.proj)

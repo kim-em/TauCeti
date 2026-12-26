@@ -9,16 +9,21 @@ public import Mathlib.LinearAlgebra.Complex.Orientation
 public import TauCeti.Topology.VectorBundle.Orientation.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Oriented frames of an oriented bundle with fibre `ℂ`
+# Oriented frames of an oriented bundle with fibre $`\mathbb{C}`
 
-An orientation of a vector bundle with model fibre `ℂ`, read in the trivialization at a point
-`b₀`, is locally constant (`TauCeti.VectorBundleOrientation.eventually_mapOrientation_eq`), and at
-`b₀` it is `Complex.orientation` or its opposite, the image of `Complex.orientation` under
-conjugation (`Orientation.map_conjCLE_eq_neg`). So near `b₀` the inverses of the trivialization,
-composed with the identity or with conjugation, are frames carrying `Complex.orientation` to the
-orientation of the fibres (`TauCeti.VectorBundleOrientation.exists_isOpen_map_orientation`).
+An orientation of a vector bundle with model fibre $`\mathbb{C}`, read in the trivialization at a
+point $`b_0`, is locally constant
+({name}`TauCeti.VectorBundleOrientation.eventually_mapOrientation_eq`), and at $`b_0` it is
+{name}`Complex.orientation` or its opposite, the image of {name}`Complex.orientation` under
+conjugation ({name}`Orientation.map_conjCLE_eq_neg`). So near $`b_0` the inverses of the
+trivialization, composed with the identity or with conjugation, are frames carrying
+{name}`Complex.orientation` to the orientation of the fibres
+({forward}`TauCeti.VectorBundleOrientation.exists_isOpen_map_orientation`).
 -/
 
 public section
@@ -27,10 +32,10 @@ open Bundle Filter Module
 
 namespace TauCeti.VectorBundleOrientation
 
-/-- **Oriented frames of an oriented plane bundle.** Near every point `b₀` of the base of an
-oriented bundle with fibre `ℂ`, the inverses of the trivialization at `b₀`, composed with one
-fixed real-linear automorphism `σ` of `ℂ` (the identity or conjugation), carry `Complex.orientation`
-to the orientation of the fibres. -/
+/-- *Oriented frames of an oriented plane bundle.* Near every point {lean}`b₀` of the base of an
+oriented bundle with fibre $`\mathbb{C}`, the inverses of the trivialization at {lean}`b₀`, composed
+with one fixed real-linear automorphism $`\sigma` of $`\mathbb{C}` (the identity or conjugation),
+carry {name}`Complex.orientation` to the orientation of the fibres. -/
 theorem exists_isOpen_map_orientation {B : Type*} [TopologicalSpace B] {V : B → Type*}
     [∀ b, AddCommMonoid (V b)] [∀ b, Module ℝ (V b)] [∀ b, TopologicalSpace (V b)]
     [TopologicalSpace (TotalSpace ℂ V)] [FiberBundle ℂ V] [VectorBundle ℝ ℂ V]

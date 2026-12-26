@@ -11,65 +11,72 @@ public import TauCeti.Topology.VectorBundle.Projectivization.Tautological
 import TauCeti.AlgebraicTopology.Cohomology.Point
 import TauCeti.LinearAlgebra.Projectivization.Basic
 import TauCeti.Topology.VectorBundle.Projectivization.NonzeroVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The line class of a real projective bundle
 
-Let `E → B` be a real vector bundle of rank `N + 1` with fibre inner products, `P(E)` its
-projectivization, with projection `π : P(E) → B`, and `H → P(E)` its tautological line bundle, whose
-fibre over a line of `E_b` is that line (`TauCeti.ProjectiveBundle.TautologicalBundle`). Every real
-vector bundle has a unique Thom class with coefficients in `𝔽₂`
-(`TauCeti.existsUnique_isThomClass_of_subsingleton_units`). The **line class**
-`a ∈ H¹(P(E); 𝔽₂)` (`TauCeti.ProjectiveBundle.modTwoLineClass`) is the Euler class of the mod `2`
-Thom class of `H`: the mod `2` Euler class of the tautological line bundle, its first
-Stiefel–Whitney class.
+Let $`E \to B` be a real vector bundle of rank $`N + 1` with fibre inner products, $`P(E)` its
+projectivization, with projection $`\pi : P(E) \to B`, and $`H \to P(E)` its tautological line
+bundle, whose fibre over a line of $`E_b` is that line
+({name}`TauCeti.ProjectiveBundle.TautologicalBundle`). Every real vector bundle has a unique Thom
+class with coefficients in $`\mathbb{F}_2`
+({name}`TauCeti.existsUnique_isThomClass_of_subsingleton_units`). The *line class*
+$`a \in H^1(P(E); \mathbb{F}_2)` ({forward}`TauCeti.ProjectiveBundle.modTwoLineClass`) is the Euler
+class of the mod $`2` Thom class of $`H`: the mod $`2` Euler class of the tautological line bundle,
+its first Stiefel–Whitney class.
 
-The line class restricts on every fibre `π⁻¹(x) ≅ RPᴺ` to the generator of `H¹(RPᴺ; 𝔽₂)`
-(`TauCeti.ProjectiveBundle.span_singularCohomologyMap_fiberι_modTwoLineClass_eq_top`). This is the
-hypothesis of the Leray–Hirsch theorem for `P(E)`, so over a compact base the classes
-`1, a, …, aᴺ` are a basis of `H*(P(E); 𝔽₂)` over `H*(B; 𝔽₂)`
-(`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective`). Writing
-`a^(N + 1)` in this basis defines the Stiefel–Whitney classes of `E` (Hatcher, *Vector Bundles and
-K-Theory*, §3.1).
+The line class restricts on every fibre $`\pi^{-1}(x) \cong \mathrm{RP}^N` to the generator of
+$`H^1(\mathrm{RP}^N; \mathbb{F}_2)`
+({forward}`TauCeti.ProjectiveBundle.span_singularCohomologyMap_fiberι_modTwoLineClass_eq_top`). This
+is the hypothesis of the Leray–Hirsch theorem for $`P(E)`, so over a compact base the classes
+$`1, a, \ldots, a^N` are a basis of $`H^*(P(E); \mathbb{F}_2)` over $`H^*(B; \mathbb{F}_2)`
+({forward}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective`).
+Writing $`a^{N + 1}` in this basis defines the Stiefel–Whitney classes of $`E` (Hatcher, *Vector
+Bundles and K-Theory*, §3.1).
 
-The restriction is computed by naturality of the Euler class: on the fibre over `x` it is the Euler
-class of the mod `2` Thom class of `H` pulled back to `π⁻¹(x)`. For `N ≥ 1` the nonzero vectors of
-that line bundle form a path-connected space, the image of `E_x ∖ {0}` under `v ↦ (ℝ v, v)`, so its
-Euler class map is injective (`TauCeti.injective_eulerClass_of_pathConnectedSpace`), and the Thom
-class is not zero (`TauCeti.IsThomClass.ne_zero`). Since `H¹(RPᴺ; 𝔽₂)` is one-dimensional, the
-nonzero restriction spans it. For `N = 0` the fibre is a point, and for a bundle of rank zero it is
-empty; both have vanishing `H¹`. The rank matters in the connectivity step: over a fibre of `P(E)`
-the nonzero vectors of `H` are the nonzero vectors of `E_x`, which form two components when `E_x` is
-a line.
+The restriction is computed by naturality of the Euler class: on the fibre over $`x` it is the Euler
+class of the mod $`2` Thom class of $`H` pulled back to $`\pi^{-1}(x)`. For $`N \ge 1` the nonzero
+vectors of that line bundle form a path-connected space, the image of $`E_x \setminus \{0\}` under
+$`v \mapsto (\mathbb{R} v, v)`, so its Euler class map is injective
+({name}`TauCeti.injective_eulerClass_of_pathConnectedSpace`), and the Thom class is not zero
+({name}`TauCeti.IsThomClass.ne_zero`). Since $`H^1(\mathrm{RP}^N; \mathbb{F}_2)` is one-dimensional,
+the nonzero restriction spans it. For $`N = 0` the fibre is a point, and for a bundle of rank zero
+it is empty; both have vanishing $`H^1`. The rank matters in the connectivity step: over a fibre of
+$`P(E)` the nonzero vectors of $`H` are the nonzero vectors of $`E_x`, which form two components
+when $`E_x` is a line.
 
-For a line bundle `E` the tautological line of every point of `P(E)` is the whole fibre of `E`, so a
-nowhere-vanishing section of `E` gives one of the tautological line bundle, and the line class
-vanishes (`TauCeti.ProjectiveBundle.modTwoLineClass_eq_zero_of_forall_ne_zero`).
+For a line bundle $`E` the tautological line of every point of $`P(E)` is the whole fibre of $`E`,
+so a nowhere-vanishing section of $`E` gives one of the tautological line bundle, and the line class
+vanishes ({forward}`TauCeti.ProjectiveBundle.modTwoLineClass_eq_zero_of_forall_ne_zero`).
 
 ## Main definitions
 
-* `TauCeti.ProjectiveBundle.modTwoLineClass`: the line class `a ∈ H¹(P(E); 𝔽₂)`, the mod `2`
-  Euler class of the tautological line bundle.
+* {forward}`TauCeti.ProjectiveBundle.modTwoLineClass`: the line class
+  $`a \in H^1(P(E); \mathbb{F}_2)`, the mod $`2` Euler class of the tautological line bundle.
 
 ## Main results
 
-* `TauCeti.ProjectiveBundle.modTwoLineClass_eq`: the line class is the Euler class of any mod `2`
-  Thom class of the tautological line bundle.
-* `TauCeti.ProjectiveBundle.singularCohomologyMap_modTwoLineClass`,
-  `TauCeti.ProjectiveBundle.singularCohomologyMap_modTwoLineClass_eq_zero_iff`: so are its
+* {forward}`TauCeti.ProjectiveBundle.modTwoLineClass_eq`: the line class is the Euler class of any
+  mod $`2` Thom class of the tautological line bundle.
+* {forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_modTwoLineClass`,
+  {forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_modTwoLineClass_eq_zero_iff`: so are its
   pull-backs, and they vanish exactly when those of the Euler class do.
-* `TauCeti.ProjectiveBundle.span_singularCohomologyMap_fiberι_modTwoLineClass_eq_top`: the line
-  class restricts on every fibre to a generator of its first cohomology.
-* `TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective`: over a
-  compact base, `1, a, …, aᴺ` is a basis of `H*(P(E); 𝔽₂)` over `H*(B; 𝔽₂)`.
-* `TauCeti.ProjectiveBundle.modTwoLineClass_eq_zero_of_forall_ne_zero`: the line class of a line
-  bundle with a nowhere-vanishing section vanishes.
+* {forward}`TauCeti.ProjectiveBundle.span_singularCohomologyMap_fiberι_modTwoLineClass_eq_top`: the
+  line class restricts on every fibre to a generator of its first cohomology.
+* {forward}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective`:
+  over a compact base, $`1, a, \ldots, a^N` is a basis of $`H^*(P(E); \mathbb{F}_2)` over
+  $`H^*(B; \mathbb{F}_2)`.
+* {forward}`TauCeti.ProjectiveBundle.modTwoLineClass_eq_zero_of_forall_ne_zero`: the line class of a
+  line bundle with a nowhere-vanishing section vanishes.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §4 and §9 (the top Stiefel–Whitney class is the mod `2` Euler class).
-* A. Hatcher, [*Vector Bundles and K-Theory*](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §4 and §9 (the top Stiefel–Whitney class is the mod $`2` Euler class).
+* A. Hatcher, [_Vector Bundles and K-Theory_](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
   Section 3.1 (the projective bundle, the class of its tautological line and the definition of the
   Stiefel–Whitney classes).
 -/
@@ -93,9 +100,9 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
 /-! ### The fibres of the projectivization -/
 
 variable (F E V) in
-/-- The fibre of the real projectivization `P(E)` over `x` is homeomorphic to `RPᴺ` when `E` has
-rank `N + 1`: it is the projective space of the model fibre `V`, through the preferred
-trivialization of `P(E)` at `x`. -/
+/-- The fibre of the real projectivization $`P(E)` over {lean}`x` is homeomorphic to
+$`\mathrm{RP}^N` when {lean}`E` has rank $`N + 1`: it is the projective space of the model fibre
+{lean}`V`, through the preferred trivialization of $`P(E)` at {lean}`x`. -/
 private def fiberHomeomorphRealProjectiveSpace {N : ℕ} (hN : finrank ℝ F = N + 1) (x : B) :
     (projHom ℝ F E V).fiber x ≃ₜ RealProjectiveSpace N :=
   ((trivializationAt (ℙ ℝ V) (ProjectiveBundle ℝ F E V) x).preimageSingletonHomeomorph
@@ -112,8 +119,9 @@ private theorem isEmpty_fiber (hF : finrank ℝ F = 0) (x : B) :
 /-! ### The nonzero vectors of the tautological line over a fibre -/
 
 variable (F E V) in
-/-- The inclusion of the fibre of `P(E)` over `x`, as a continuous map; as a morphism of `TopCat`
-it is `TopCat.Hom.fiberι` (`TauCeti.ProjectiveBundle.ofHom_fiberVal`). -/
+/-- The inclusion of the fibre of $`P(E)` over {lean}`x`, as a continuous map; as a morphism of
+{name}`TopCat` it is {name}`TopCat.Hom.fiberι` ({forward}`TauCeti.ProjectiveBundle.ofHom_fiberVal`).
+-/
 private def fiberVal (x : B) :
     C((projHom ℝ F E V).fiber x, TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V)) :=
   ⟨Subtype.val, continuous_subtypeVal⟩
@@ -122,7 +130,8 @@ private theorem ofHom_fiberVal (x : B) :
     TopCat.ofHom (fiberVal F E V x) = (projHom ℝ F E V).fiberι x :=
   TopCat.ext fun y ↦ (TopCat.Hom.fiberι_apply _ _ y).symm
 
-/-- The point of the fibre of `P(E)` over `x` given by the line of a nonzero vector of `E x`. -/
+/-- The point of the fibre of $`P(E)` over {lean}`x` given by the line of a nonzero vector of
+{lean}`E x`. -/
 private def fiberPoint (x : B) (v : {v : E x // v ≠ 0}) : (projHom ℝ F E V).fiber x :=
   ⟨lineOf V (⟨x, v.val⟩ : TotalSpace F E) v.property, rfl⟩
 
@@ -137,8 +146,8 @@ private theorem mem_pullbackTautologicalLine_fiberPoint (x : B) (v : {v : E x //
   rw [mem_pullbackTautologicalLine_iff, tautologicalLine_lineOf]
   exact Submodule.mem_span_singleton_self _
 
-/-- A nonzero vector `v` of `E x`, as a nonzero vector of the tautological line bundle pulled back
-to the fibre of `P(E)` over `x`, at the point `ℝ v`. -/
+/-- A nonzero vector {lean}`v` of {lean}`E x`, as a nonzero vector of the tautological line bundle
+pulled back to the fibre of $`P(E)` over {lean}`x`, at the point $`\mathbb{R} v`. -/
 private def fiberZeroSectionComplOf (x : B) (v : {v : E x // v ≠ 0}) :
     zeroSectionCompl (Fin 1 → ℝ)
       ((⇑(fiberVal F E V x)) *ᵖ (TautologicalBundle ℝ F E V)) :=
@@ -175,8 +184,9 @@ private theorem surjective_fiberZeroSectionComplOf (x : B) :
   · exact (Subtype.heq_iff_coe_eq fun a ↦ Iff.of_eq
       (congrArg (fun y ↦ (a : E b) ∈ pullbackTautologicalLine ℝ F E V ⟨b, y⟩) hz)).2 rfl
 
-/-- For `E` of rank at least two, the nonzero vectors of the tautological line bundle pulled back
-to a fibre of `P(E)` form a path-connected space: they are the nonzero vectors of `E x`. -/
+/-- For {lean}`E` of rank at least two, the nonzero vectors of the tautological line bundle pulled
+back to a fibre of $`P(E)` form a path-connected space: they are the nonzero vectors of {lean}`E x`.
+-/
 private theorem pathConnectedSpace_zeroSectionCompl_fiber (hF : 1 < finrank ℝ F) (x : B) :
     PathConnectedSpace (zeroSectionCompl (Fin 1 → ℝ)
       ((⇑(fiberVal F E V x)) *ᵖ (TautologicalBundle ℝ F E V))) := by
@@ -194,10 +204,10 @@ private theorem pathConnectedSpace_zeroSectionCompl_fiber (hF : 1 < finrank ℝ 
 /-! ### The line class -/
 
 variable (F E V) in
-/-- The **line class** `a ∈ H¹(P(E); 𝔽₂)` of the real projectivization `P(E)`: the Euler class of
-the mod `2` Thom class of the tautological line bundle, read in degree
-`1 = finrank ℝ (Fin 1 → ℝ)`. It is characterized by
-`TauCeti.ProjectiveBundle.modTwoLineClass_eq`. -/
+/-- The *line class* $`a \in H^1(P(E); \mathbb{F}_2)` of the real projectivization $`P(E)`: the
+Euler class of the mod $`2` Thom class of the tautological line bundle, read in degree
+{lean}`1 = finrank ℝ (Fin 1 → ℝ)`. It is characterized by
+{forward}`TauCeti.ProjectiveBundle.modTwoLineClass_eq`. -/
 def modTwoLineClass :
     (TopCat.of (TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V))).singularCohomology
       (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMod 2) (𝟙_ (ModuleCat.{0} (ZMod 2))) 1 :=
@@ -207,8 +217,8 @@ def modTwoLineClass :
       (existsUnique_isThomClass_of_subsingleton_units (F := Fin 1 → ℝ)
         (E := TautologicalBundle ℝ F E V) (ZMod 2)).exists.choose
 
-/-- The line class is the Euler class of any mod `2` Thom class of the tautological line bundle,
-read in degree `1`: that Thom class is unique. -/
+/-- The line class is the Euler class of any mod $`2` Thom class of the tautological line bundle,
+read in degree $`1`: that Thom class is unique. -/
 theorem modTwoLineClass_eq
     {u : (thomPair (Fin 1 → ℝ) (TautologicalBundle ℝ F E V)).singularCohomology
       (ModuleCat.of (ZMod 2) (ZMod 2)) (ZMod 2) (ModuleCat.of (ZMod 2) (ZMod 2))
@@ -220,8 +230,8 @@ theorem modTwoLineClass_eq
   rw [modTwoLineClass, (existsUnique_isThomClass_of_subsingleton_units (ZMod 2)).unique
     (existsUnique_isThomClass_of_subsingleton_units (ZMod 2)).exists.choose_spec hu]
 
-/-- The pull-back of the line class along a map `f` is the pull-back of the Euler class of any mod
-`2` Thom class of the tautological line bundle, read in degree `1`. -/
+/-- The pull-back of the line class along a map {lean}`f` is the pull-back of the Euler class of any
+mod $`2` Thom class of the tautological line bundle, read in degree $`1`. -/
 theorem singularCohomologyMap_modTwoLineClass {Y : TopCat.{0}}
     (f : Y ⟶ TopCat.of (TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V)))
     {u : (thomPair (Fin 1 → ℝ) (TautologicalBundle ℝ F E V)).singularCohomology
@@ -234,8 +244,8 @@ theorem singularCohomologyMap_modTwoLineClass {Y : TopCat.{0}}
           (Fin 1 → ℝ) (TautologicalBundle ℝ F E V) _ u) := by
   rw [modTwoLineClass_eq hu, TopCat.singularCohomologyMap_cast]
 
-/-- The pull-back of the line class along a map `f` vanishes exactly when the pull-back of the
-Euler class of a mod `2` Thom class of the tautological line bundle does. -/
+/-- The pull-back of the line class along a map {lean}`f` vanishes exactly when the pull-back of the
+Euler class of a mod $`2` Thom class of the tautological line bundle does. -/
 theorem singularCohomologyMap_modTwoLineClass_eq_zero_iff {Y : TopCat.{0}}
     (f : Y ⟶ TopCat.of (TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V)))
     {u : (thomPair (Fin 1 → ℝ) (TautologicalBundle ℝ F E V)).singularCohomology
@@ -249,8 +259,8 @@ theorem singularCohomologyMap_modTwoLineClass_eq_zero_iff {Y : TopCat.{0}}
   rw [singularCohomologyMap_modTwoLineClass f hu, TopCat.singularCohomology_cast_eq_zero_iff]
   exact Iff.rfl
 
-/-- For `E` of rank at least two, the Euler class of a mod `2` Thom class of the tautological line
-bundle restricts to a nonzero class on the fibre of `P(E)` over `x`. -/
+/-- For {lean}`E` of rank at least two, the Euler class of a mod $`2` Thom class of the tautological
+line bundle restricts to a nonzero class on the fibre of $`P(E)` over {lean}`x`. -/
 private theorem singularCohomologyMap_fiberι_eulerClass_ne_zero (hF : 1 < finrank ℝ F) (x : B)
     {u : (thomPair (Fin 1 → ℝ) (TautologicalBundle ℝ F E V)).singularCohomology
       (ModuleCat.of (ZMod 2) (ZMod 2)) (ZMod 2) (ModuleCat.of (ZMod 2) (ZMod 2))
@@ -278,8 +288,9 @@ private theorem singularCohomologyMap_fiberι_eulerClass_ne_zero (hF : 1 < finra
           (finrank ℝ (Fin 1 → ℝ))) u).trans (ConcreteCategory.comp_apply _ _ _))).trans
         (h0.trans (map_zero _).symm)))
 
-/-- **The line class generates the cohomology of every fibre**: its restriction to the fibre
-`π⁻¹(x)` of `P(E)`, which is `RPᴺ` for `E` of rank `N + 1`, spans `H¹(π⁻¹(x); 𝔽₂)`. -/
+/-- *The line class generates the cohomology of every fibre*: its restriction to the fibre
+$`\pi^{-1}(x)` of $`P(E)`, which is $`\mathrm{RP}^N` for {lean}`E` of rank $`N + 1`, spans
+$`H^1(\pi^{-1}(x); \mathbb{F}_2)`. -/
 theorem span_singularCohomologyMap_fiberι_modTwoLineClass_eq_top (x : B) :
     Submodule.span (ZMod 2)
       {TopCat.singularCohomologyMap ((projHom ℝ F E V).fiberι x) 1 (modTwoLineClass F E V)} =
@@ -311,11 +322,11 @@ theorem span_singularCohomologyMap_fiberι_modTwoLineClass_eq_top (x : B) :
     L.symm.map_ne_zero_iff, ne_eq, singularCohomologyMap_modTwoLineClass_eq_zero_iff _ hu]
   exact singularCohomologyMap_fiberι_eulerClass_ne_zero (by lia) x hu
 
-/-- **The Leray–Hirsch theorem for the line class.** Let `E` be a real vector bundle of rank
-`N + 1` with fibre inner products over a compact base `B`, and `a` the line class of its
-projectivization `P(E)`. Then every class of `P(E)` is uniquely a sum `∑_{d ≤ N} π^* b_d ⌣ aᵈ` with
-`b_d ∈ H^{n - d}(B; 𝔽₂)`: the Leray–Hirsch map of the classes `1, a, …, aᴺ` is bijective in every
-degree `n`. -/
+/-- *The Leray–Hirsch theorem for the line class.* Let {lean}`E` be a real vector bundle of rank
+$`N + 1` with fibre inner products over a compact base {lean}`B`, and $`a` the line class of its
+projectivization $`P(E)`. Then every class of $`P(E)` is uniquely a sum
+$`\sum_{d \le N} \pi^* b_d \smile a^d` with $`b_d \in H^{n - d}(B; \mathbb{F}_2)`: the Leray–Hirsch
+map of the classes $`1, a, \ldots, a^N` is bijective in every degree {lean}`n`. -/
 theorem lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective [CompactSpace B] {N : ℕ}
     (hN : finrank ℝ F = N + 1) (n : ℕ) :
     Function.Bijective (TopCat.lerayHirsch (projHom ℝ F E V) n
@@ -326,10 +337,10 @@ theorem lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective [CompactSpac
 
 /-! ### Line bundles with a nowhere-vanishing section -/
 
-/-- **The line class of a line bundle with a nowhere-vanishing section vanishes.** For a line
-bundle `E` the tautological line of every point of `P(E)` is the whole fibre of `E`, so a section
-`s` of `E` without zeros gives the section `y ↦ s (π y)` of the tautological line bundle without
-zeros, which kills its Euler class. -/
+/-- *The line class of a line bundle with a nowhere-vanishing section vanishes.* For a line bundle
+{lean}`E` the tautological line of every point of $`P(E)` is the whole fibre of {lean}`E`, so a
+section {lean}`s` of {lean}`E` without zeros gives the section $`y \mapsto s(\pi(y))` of the
+tautological line bundle without zeros, which kills its Euler class. -/
 theorem modTwoLineClass_eq_zero_of_forall_ne_zero (h : finrank ℝ F = 1) {s : ∀ b, E b}
     (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b)) (hs₀ : ∀ b, s b ≠ 0) :
     modTwoLineClass F E V = 0 := by

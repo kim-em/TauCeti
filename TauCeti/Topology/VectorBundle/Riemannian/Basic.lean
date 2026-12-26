@@ -7,27 +7,30 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.VectorBundle.Riemannian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and compactness in Riemannian vector bundles
 
-In a vector bundle whose fibers carry inner products depending continuously on the base point,
-the fiber norm is a continuous function on the total space.  When the model fiber is
-finite-dimensional, this file proves that the vectors of norm at most `r` lying over a compact
-subset of the base form a compact subset of the total space.  The compactness statement holds more
-generally for fiber norms that are continuous on the total space and for which each
-trivialization is locally bounded, as for the operator norm on covectors. Similarly, the pointwise
-inner product of two continuous sections for a `Bundle.ContinuousRiemannianMetric`, which need not
-be registered as a `RiemannianBundle` instance, is continuous.
+In a vector bundle whose fibers carry inner products depending continuously on the base point, the
+fiber norm is a continuous function on the total space. When the model fiber is finite-dimensional,
+this file proves that the vectors of norm at most $`r` lying over a compact subset of the base form
+a compact subset of the total space. The compactness statement holds more generally for fiber norms
+that are continuous on the total space and for which each trivialization is locally bounded, as for
+the operator norm on covectors. Similarly, the pointwise inner product of two continuous sections
+for a {name}`Bundle.ContinuousRiemannianMetric`, which need not be registered as a
+{forward_lean (ns := Bundle.ContinuousRiemannianMetric)}`RiemannianBundle` instance, is continuous.
 
 This is the properness statement that turns a bound on the speed of a curve in the base together
-with relative compactness of its image into relative compactness of its velocity lift.  The
-part of the bundle lying over a compact set need not be compact on its own: the fibers of a
-bundle with a positive-dimensional model fiber are noncompact, so the norm bound is what makes
-the statement true.  The proof is local: near each point of the base, the fiber norm bounds the
-model norm of the coordinates in the trivialization at that point (in the Riemannian case by
-`eventually_norm_trivializationAt_lt`), so the coordinates of a convergent ultrafilter of bounded
-vectors converge too.
+with relative compactness of its image into relative compactness of its velocity lift. The part of
+the bundle lying over a compact set need not be compact on its own: the fibers of a bundle with a
+positive-dimensional model fiber are noncompact, so the norm bound is what makes the statement true.
+The proof is local: near each point of the base, the fiber norm bounds the model norm of the
+coordinates in the trivialization at that point (in the Riemannian case by
+{name}`eventually_norm_trivializationAt_lt`), so the coordinates of a convergent ultrafilter of
+bounded vectors converge too.
 
 Pulling a continuous metric back along a continuously evaluated family of linear maps gives a
 continuous family of bilinear forms on a fixed finite-dimensional model. This does not require
@@ -35,43 +38,50 @@ continuous reference inner products on the fibres.
 
 ## Main results
 
-* `TauCeti.inner_eq_of_totalSpaceMk_eq`: equal points in a bundle total space with fibrewise inner
-  products have equal fibre inner products.
-* `Continuous.norm_bundle`: the fiber norm of a continuous map into the fibers of a continuous
-  Riemannian bundle is continuous, with `TauCeti.continuous_norm_bundle` its tautological case.
-* `Bundle.Trivialization.continuousAt_norm_symmL`: in a continuous Riemannian bundle, the fiber
-  norm of `e.symmL ℝ (b x) (w x)` is continuous at `x₀` when `b` and `w` are continuous at `x₀`
-  and `b x₀ ∈ e.baseSet`.
-* `Bundle.Trivialization.continuousOn_innerSL_comp_symmL`: the covectors `⟪η x, ·⟫` of a
-  section continuous on a subset of the base set of a trivialization, read in it, are continuous
-  there, with `Bundle.Trivialization.continuousAt_innerSL_comp_symmL` its version at a point.
-* `IsOpen.norm_lt_bundle`: the vectors of norm less than `r` over an open set form an open subset
-  of the total space.
-* `IsCompact.norm_le_bundle`: the vectors of norm at most `r` over a compact set form a compact
+* {forward}`TauCeti.inner_eq_of_totalSpaceMk_eq`: equal points in a bundle total space with
+  fibrewise inner products have equal fibre inner products.
+* {forward}`Continuous.norm_bundle`: the fiber norm of a continuous map into the fibers of a
+  continuous Riemannian bundle is continuous, with {forward}`TauCeti.continuous_norm_bundle` its
+  tautological case.
+* {forward}`Bundle.Trivialization.continuousAt_norm_symmL`: in a continuous Riemannian bundle, the
+  fiber norm of {name}`Bundle.Trivialization.symmL` of $`e` at $`b(x)`, applied to $`w(x)`, is
+  continuous at $`x_0` when $`b` and $`w` are continuous at $`x_0` and $`b(x_0)` in
+  {name}`Bundle.Trivialization.baseSet` of $`e`.
+* {forward}`Bundle.Trivialization.continuousOn_innerSL_comp_symmL`: the covectors
+  $`\langle \eta(x), \cdot \rangle` of a section continuous on a subset of the base set of a
+  trivialization, read in it, are continuous there, with
+  {forward}`Bundle.Trivialization.continuousAt_innerSL_comp_symmL` its version at a point.
+* {forward}`IsOpen.norm_lt_bundle`: the vectors of norm less than $`r` over an open set form an open
   subset of the total space.
-* `IsCompact.norm_le_bundle_of_continuous`: the same for a continuous fiber norm with locally
-  bounded trivializations.
-* `Bundle.RiemannianMetric.ext`: bare Riemannian metrics are equal when their fibrewise inner
-  products agree.
-* `Bundle.RiemannianBundle.ext`: two `RiemannianBundle` structures are equal when their
-  fibrewise inner products agree.
-* `Bundle.RiemannianMetric.inner_riemannianBundle`: the inner product induced by
-  `[RiemannianBundle]` is `RiemannianBundle.g.inner`.
-* `Bundle.RiemannianMetric.norm_eq_sqrt_inner`: the induced fiber norm equals the
+* {forward}`IsCompact.norm_le_bundle`: the vectors of norm at most $`r` over a compact set form a
+  compact subset of the total space.
+* {forward}`IsCompact.norm_le_bundle_of_continuous`: the same for a continuous fiber norm with
+  locally bounded trivializations.
+* {forward}`Bundle.RiemannianMetric.ext`: bare Riemannian metrics are equal when their fibrewise
+  inner products agree.
+* {forward}`Bundle.RiemannianBundle.ext`: two
+  {forward_lean (ns := Bundle.ContinuousRiemannianMetric)}`RiemannianBundle` structures are equal
+  when their fibrewise inner products agree.
+* {forward}`Bundle.RiemannianMetric.inner_riemannianBundle`: the inner product induced by
+  {forward_lean (ns := Bundle.ContinuousRiemannianMetric)}`[RiemannianBundle]` is
+  {name}`Bundle.RiemannianMetric.inner` of {name}`Bundle.RiemannianBundle.g`.
+* {forward}`Bundle.RiemannianMetric.norm_eq_sqrt_inner`: the induced fiber norm equals the
   square root of the diagonal inner product.
-* `Bundle.RiemannianMetric.isSymm_toBilinForm_inner`: the inner product of a Riemannian metric
-  on a fiber is a symmetric bilinear form.
-* `Bundle.RiemannianMetric.inner_self_nonneg`: the diagonal values `g(v, v)` of a metric are
-  nonnegative.
-* `Bundle.ContinuousRiemannianMetric.ext`: continuous Riemannian metrics are equal when their
-  fibrewise inner products agree.
-* `Bundle.RiemannianMetric.toContinuousRiemannianMetric`: a Riemannian metric whose induced fibre
-  inner products vary continuously, as a continuous Riemannian metric.
-* `Bundle.ContinuousRiemannianMetric.continuous_inner`: the pointwise inner product of two
-  continuous maps into the fibers is continuous, with versions `continuousWithinAt_inner`,
-  `continuousAt_inner` and `continuousOn_inner`.
-* `Bundle.ContinuousRiemannianMetric.hasCompactSupport_inner`: the scalar pairing is compactly
-  supported when either section is compactly supported.
+* {forward}`Bundle.RiemannianMetric.isSymm_toBilinForm_inner`: the inner product of a Riemannian
+  metric on a fiber is a symmetric bilinear form.
+* {forward}`Bundle.RiemannianMetric.inner_self_nonneg`: the diagonal values $`g(v, v)` of a metric
+  are nonnegative.
+* {forward}`Bundle.ContinuousRiemannianMetric.ext`: continuous Riemannian metrics are equal when
+  their fibrewise inner products agree.
+* {forward}`Bundle.RiemannianMetric.toContinuousRiemannianMetric`: a Riemannian metric whose induced
+  fibre inner products vary continuously, as a continuous Riemannian metric.
+* {forward}`Bundle.ContinuousRiemannianMetric.continuous_inner`: the pointwise inner product of two
+  continuous maps into the fibers is continuous, with versions
+  {forward (full := Bundle.ContinuousRiemannianMetric.continuousWithinAt_inner)}`continuousWithinAt_inner`,
+  {forward (full := Bundle.ContinuousRiemannianMetric.continuousAt_inner)}`continuousAt_inner` and
+  {forward (full := Bundle.ContinuousRiemannianMetric.continuousOn_inner)}`continuousOn_inner`.
+* {forward}`Bundle.ContinuousRiemannianMetric.hasCompactSupport_inner`: the scalar pairing is
+  compactly supported when either section is compactly supported.
 -/
 
 public section
@@ -124,8 +134,9 @@ theorem continuous_norm_bundle : Continuous fun z : TotalSpace F E ↦ ‖z.snd�
 
 end TauCeti
 
-/-- In a continuous Riemannian bundle, the fiber norm of `e.symmL ℝ (b x) (w x)` is continuous at
-`x₀` whenever `b` and `w` are continuous at `x₀` and `b x₀ ∈ e.baseSet`. -/
+/-- In a continuous Riemannian bundle, the fiber norm of
+{lean}`fun x ↦ e.symmL ℝ (b x) (w x)` is continuous at {lean}`x₀` whenever {lean}`b` and
+{lean}`w` are continuous at {lean}`x₀` and {lean}`b x₀ ∈ e.baseSet`. -/
 theorem Bundle.Trivialization.continuousAt_norm_symmL (e : Trivialization F (π F E))
     [e.IsLinear ℝ] {w : X → F} {x₀ : X} (hb : ContinuousAt b x₀) (hw : ContinuousAt w x₀)
     (hb₀ : b x₀ ∈ e.baseSet) :
@@ -138,10 +149,10 @@ theorem Bundle.Trivialization.continuousAt_norm_symmL (e : Trivialization F (π 
     simp [e.symmL_apply hx]
   exact (TauCeti.continuous_norm_bundle F E).continuousAt.comp hsec
 
-/-- **Pairing with a continuous section in a trivialization.** For a section `η` of a continuous
-Riemannian bundle with finite-dimensional model fiber, continuous on a subset `s` of the base set
-of a trivialization `e`, the covectors `⟪η x, ·⟫` read in `e`, `x ↦ ⟪η x, ·⟫ ∘L e.symmL ℝ x`,
-depend continuously on `x ∈ s`. -/
+/-- *Pairing with a continuous section in a trivialization.* For a section {lean}`η` of a continuous
+Riemannian bundle with finite-dimensional model fiber, continuous on a subset {lean}`s` of the base
+set of a trivialization {lean}`e`, the covectors $`\langle \eta(x), \cdot \rangle` read in
+{lean}`e`, {lean}`fun x ↦ innerSL ℝ (η x) ∘L e.symmL ℝ x`, depend continuously on $`x \in s`. -/
 theorem Bundle.Trivialization.continuousOn_innerSL_comp_symmL [FiniteDimensional ℝ F]
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] {η : ∀ x, E x} {s : Set B}
     (hs : s ⊆ e.baseSet) (hη : ContinuousOn (fun x ↦ TotalSpace.mk' F x (η x)) s) :
@@ -154,10 +165,10 @@ theorem Bundle.Trivialization.continuousOn_innerSL_comp_symmL [FiniteDimensional
   refine (hη.inner_bundle hv).congr fun x hx ↦ ?_
   rw [ContinuousLinearMap.comp_apply, innerSL_apply_apply, e.symmL_apply (hs hx)]
 
-/-- **Pairing with a section continuous at a point, in a trivialization.** For a section `η` of a
-continuous Riemannian bundle with finite-dimensional model fiber, continuous at a point `x₀` of the
-base set of a trivialization `e`, the covectors `⟪η x, ·⟫` read in `e`,
-`x ↦ ⟪η x, ·⟫ ∘L e.symmL ℝ x`, are continuous at `x₀`. -/
+/-- *Pairing with a section continuous at a point, in a trivialization.* For a section {lean}`η` of
+a continuous Riemannian bundle with finite-dimensional model fiber, continuous at a point {lean}`x₀`
+of the base set of a trivialization {lean}`e`, the covectors $`\langle \eta(x), \cdot \rangle` read
+in {lean}`e`, {lean}`fun x ↦ innerSL ℝ (η x) ∘L e.symmL ℝ x`, are continuous at {lean}`x₀`. -/
 theorem Bundle.Trivialization.continuousAt_innerSL_comp_symmL [FiniteDimensional ℝ F]
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] {η : ∀ x, E x} {x₀ : B}
     (hx₀ : x₀ ∈ e.baseSet) (hη : ContinuousAt (fun x ↦ TotalSpace.mk' F x (η x)) x₀) :
@@ -172,8 +183,8 @@ theorem Bundle.Trivialization.continuousAt_innerSL_comp_symmL [FiniteDimensional
   filter_upwards [hx] with x hx
   rw [ContinuousLinearMap.comp_apply, innerSL_apply_apply, e.symmL_apply hx]
 
-/-- In a continuous Riemannian bundle, the vectors of norm less than `r` lying over an open subset
-of the base form an open subset of the total space. -/
+/-- In a continuous Riemannian bundle, the vectors of norm less than {lean}`r` lying over an open
+subset of the base form an open subset of the total space. -/
 theorem IsOpen.norm_lt_bundle {U : Set B} (hU : IsOpen U) (r : ℝ) :
     IsOpen {z : TotalSpace F E | z.proj ∈ U ∧ ‖z.snd‖ < r} :=
   (hU.preimage (FiberBundle.continuous_proj F E)).inter
@@ -189,11 +200,11 @@ section General
 
 variable [∀ x, NormedSpace ℝ (E x)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **The norm-bounded part of a normed vector bundle over a compact set is compact.** Let the
-fibers of a vector bundle with finite-dimensional model fiber carry norms, such that the fiber
-norm is continuous on the total space and each trivialization is bounded in norm near its base
-point. Then the vectors of norm at most `r` lying over a compact subset of the base form a compact
-subset of the total space. -/
+/-- *The norm-bounded part of a normed vector bundle over a compact set is compact.* Let the fibers
+of a vector bundle with finite-dimensional model fiber carry norms, such that the fiber norm is
+continuous on the total space and each trivialization is bounded in norm near its base point. Then
+the vectors of norm at most {lean}`r` lying over a compact subset of the base form a compact subset
+of the total space. -/
 theorem IsCompact.norm_le_bundle_of_continuous
     (hnorm : Continuous fun z : TotalSpace F E ↦ ‖z.snd‖)
     (hloc : ∀ x, ∃ C, ∀ᶠ y in 𝓝 x, ∀ w : E y,
@@ -241,9 +252,9 @@ end General
 variable [∀ x, InnerProductSpace ℝ (E x)] [FiberBundle F E] [VectorBundle ℝ F E]
   [IsContinuousRiemannianBundle F E]
 
-/-- **The norm-bounded part of a Riemannian bundle over a compact set is compact.** In a
+/-- *The norm-bounded part of a Riemannian bundle over a compact set is compact.* In a
 continuous Riemannian vector bundle with finite-dimensional model fiber, the vectors of norm at
-most `r` lying over a compact subset of the base form a compact subset of the total space. -/
+most {lean}`r` lying over a compact subset of the base form a compact subset of the total space. -/
 theorem IsCompact.norm_le_bundle {K : Set B} (hK : IsCompact K) (r : ℝ) :
     IsCompact {z : TotalSpace F E | z.proj ∈ K ∧ ‖z.snd‖ ≤ r} :=
   hK.norm_le_bundle_of_continuous (TauCeti.continuous_norm_bundle F E)
@@ -268,7 +279,8 @@ theorem ext {g h : RiemannianMetric E} (heq : ∀ b v w, g.inner b v w = h.inner
   ext v w
   exact heq b v w
 
-/-- The inner product induced by `[RiemannianBundle E]` is given by `RiemannianBundle.g.inner`. -/
+/-- The inner product induced by {lean}`[RiemannianBundle E]` is given by
+{name}`Bundle.RiemannianMetric.inner` of {name}`Bundle.RiemannianBundle.g`. -/
 theorem inner_riemannianBundle [RiemannianBundle E]
     [∀ b, IsTopologicalAddGroup (E b)] [∀ b, ContinuousConstSMul ℝ (E b)]
     (b : B) (v w : E b) :
@@ -303,8 +315,8 @@ namespace Bundle.RiemannianBundle
 variable {B : Type*} {E : B → Type*} [∀ b, TopologicalSpace (E b)] [∀ b, AddCommGroup (E b)]
   [∀ b, Module ℝ (E b)]
 
-/-- Two `RiemannianBundle` structures on the same bundle are equal when all their fibrewise inner
-products agree. -/
+/-- Two {name}`RiemannianBundle` structures on the same bundle are equal when all their fibrewise
+inner products agree. -/
 @[ext]
 theorem ext {g₁ g₂ : RiemannianBundle E}
     (heq : ∀ b v w, g₁.g.inner b v w = g₂.g.inner b v w) : g₁ = g₂ := by
@@ -355,7 +367,8 @@ theorem hasCompactSupport_inner (h : ContinuousRiemannianMetric F E) {ξ η : �
       (closure_mono fun x hx hη ↦ hx (by simp [hη]))
 
 /-- The pointwise inner product, for a continuous Riemannian metric, of two maps into the same
-fibers that are continuous within `s` at `x₀` is continuous within `s` at `x₀`. -/
+fibers that are continuous within {lean}`s` at {lean}`x₀` is continuous within {lean}`s` at
+{lean}`x₀`. -/
 theorem continuousWithinAt_inner (g : ContinuousRiemannianMetric F E)
     (hv : ContinuousWithinAt (fun x ↦ TotalSpace.mk' F (b x) (v x)) s x₀)
     (hw : ContinuousWithinAt (fun x ↦ TotalSpace.mk' F (b x) (w x)) s x₀) :
@@ -367,7 +380,7 @@ theorem continuousWithinAt_inner (g : ContinuousRiemannianMetric F E)
           ((FiberBundle.continuous_proj F E).continuousAt.comp_continuousWithinAt hv)) hv hw
 
 /-- The pointwise inner product, for a continuous Riemannian metric, of two maps into the same
-fibers that are continuous at `x₀` is continuous at `x₀`. -/
+fibers that are continuous at {lean}`x₀` is continuous at {lean}`x₀`. -/
 theorem continuousAt_inner (g : ContinuousRiemannianMetric F E)
     (hv : ContinuousAt (fun x ↦ TotalSpace.mk' F (b x) (v x)) x₀)
     (hw : ContinuousAt (fun x ↦ TotalSpace.mk' F (b x) (w x)) x₀) :
@@ -376,7 +389,7 @@ theorem continuousAt_inner (g : ContinuousRiemannianMetric F E)
   exact g.continuousWithinAt_inner hv hw
 
 /-- The pointwise inner product, for a continuous Riemannian metric, of two maps into the same
-fibers that are continuous on `s` is continuous on `s`. -/
+fibers that are continuous on {lean}`s` is continuous on {lean}`s`. -/
 theorem continuousOn_inner (g : ContinuousRiemannianMetric F E)
     (hv : ContinuousOn (fun x ↦ TotalSpace.mk' F (b x) (v x)) s)
     (hw : ContinuousOn (fun x ↦ TotalSpace.mk' F (b x) (w x)) s) :

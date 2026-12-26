@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Topology.VectorBundle.Pullback
 public import TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disc-sphere pairs of pulled-back fibre gauges
 
-Let `E → B` be a real vector bundle with a fibre gauge `ρ` (`TauCeti.IsFiberGauge`), and let
-`f : B' → B` be a continuous map. The pullback bundle `f*E` over `B'` carries the pulled-back gauge
-`ρ ∘ f♯`, where `f♯ : f*E → E` is the canonical map of total spaces (`Bundle.Pullback.lift`)
-(`TauCeti.IsFiberGauge.comp_pullbackLift`). The bundle map `f♯` is the identity on every fibre and
-carries `ρ ∘ f♯` to `ρ`, so it restricts to a map of disc-sphere pairs
-`(D(f*E), S(f*E)) ⟶ (D_ρ(E), S_ρ(E))` covering `f`
-(`TauCeti.pullbackGaugeDiscSpherePairMap`, an instance of
-`TauCeti.gaugeDiscSpherePairMapOfFiberwise`), which commutes with the inclusions into the Thom
-pairs (`TauCeti.pullbackGaugeDiscSpherePairMap_comp_gaugeDiscSpherePairMap`). The pair
-`(D(f*E), S(f*E))` is the fibre product of `f` with the disc-sphere pair of `ρ` over `B`: a point
-of `D(f*E)` is a point `b'` of `B'` together with a vector of `E` over `f b'` of gauge at most `1`.
+Let $`E \to B` be a real vector bundle with a fibre gauge $`\rho` ({name}`TauCeti.IsFiberGauge`),
+and let $`f : B' \to B` be a continuous map. The pullback bundle $`f\cdot E` over $`B'` carries the
+pulled-back gauge $`\rho \circ f^{\sharp}`, where $`f^{\sharp} : f\cdot E \to E` is the canonical
+map of total spaces ({name}`Bundle.Pullback.lift`)
+({forward}`TauCeti.IsFiberGauge.comp_pullbackLift`). The bundle map $`f^{\sharp}` is the identity on
+every fibre and carries $`\rho \circ f^{\sharp}` to $`\rho`, so it restricts to a map of disc-sphere
+pairs $`(D(f\cdot E), S(f\cdot E)) \longrightarrow (D_{\rho}(E), S_{\rho}(E))` covering $`f`
+({forward}`TauCeti.pullbackGaugeDiscSpherePairMap`, an instance of
+{name}`TauCeti.gaugeDiscSpherePairMapOfFiberwise`), which commutes with the inclusions into the Thom
+pairs ({forward}`TauCeti.pullbackGaugeDiscSpherePairMap_comp_gaugeDiscSpherePairMap`). The pair
+$`(D(f\cdot E), S(f\cdot E))` is the fibre product of $`f` with the disc-sphere pair of $`\rho` over
+$`B`: a point of $`D(f\cdot E)` is a point $`b'` of $`B'` together with a vector of $`E` over
+$`f(b')` of gauge at most $`1`.
 
 The compatibility of the Thom isomorphisms of the two disc-sphere pairs is
-`TauCeti.gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback`, in
-`TauCeti.Topology.VectorBundle.Thom.DiscSpherePair`.
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.DiscSpherePair")}`TauCeti.gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback`,
+in {module -checked}`TauCeti.Topology.VectorBundle.Thom.DiscSpherePair`.
 
 ## Main definitions
 
-* `TauCeti.pullbackGaugeDiscSpherePairMap`: the map `(D(f*E), S(f*E)) ⟶ (D_ρ(E), S_ρ(E))` of the
-  disc-sphere pairs of a pulled-back gauge.
+* {forward}`TauCeti.pullbackGaugeDiscSpherePairMap`: the map
+  $`(D(f\cdot E), S(f\cdot E)) \longrightarrow (D_{\rho}(E), S_{\rho}(E))` of the disc-sphere pairs
+  of a pulled-back gauge.
 
 ## Main results
 
-* `TauCeti.IsFiberGauge.comp_pullbackLift`: a fibre gauge pulls back to a fibre gauge.
-* `TauCeti.pullbackGaugeDiscSpherePairMap_comp_gaugeDiscSpherePairMap`: compatibility with the
-  inclusions into the Thom pairs.
+* {forward}`TauCeti.IsFiberGauge.comp_pullbackLift`: a fibre gauge pulls back to a fibre gauge.
+* {forward}`TauCeti.pullbackGaugeDiscSpherePairMap_comp_gaugeDiscSpherePairMap`: compatibility with
+  the inclusions into the Thom pairs.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3 (induced bundles).
 -/
 
@@ -60,10 +66,11 @@ variable {B B' : Type w} [TopologicalSpace B] [TopologicalSpace B'] {F : Type*} 
   [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)]
   [TopologicalSpace (TotalSpace F E)] (ρ : TotalSpace F E → ℝ)
 
-/-- The map `(D(f*E), S(f*E)) ⟶ (D_ρ(E), S_ρ(E))` from the disc-sphere pair of the pulled-back
-gauge `ρ ∘ f♯` to that of `ρ`, the restriction of the canonical map `f♯ : f*E → E` of total
-spaces: the map of disc-sphere pairs of the bundle map `f♯`, which is the identity on every fibre.
-It covers `f`. -/
+/-- The map $`(D(f\cdot E), S(f\cdot E)) \longrightarrow (D_{\rho}(E), S_{\rho}(E))` from the
+disc-sphere pair of the pulled-back gauge $`\rho \circ f^{\sharp}` to that of {lean}`ρ`, the
+restriction of the canonical map $`f^{\sharp} : f\cdot E \to E` of total spaces: the map of
+disc-sphere pairs of the bundle map $`f^{\sharp}`, which is the identity on every fibre. It covers
+{lean}`f`. -/
 def pullbackGaugeDiscSpherePairMap (f : C(B', B)) :
     gaugeDiscSpherePair (ρ ∘ Pullback.lift (F := F) (E := E) f) ⟶ gaugeDiscSpherePair ρ :=
   gaugeDiscSpherePairMapOfFiberwise (F' := F) (E' := (⇑f) *ᵖ E) (g := f)
@@ -91,9 +98,10 @@ variable {B B' : Type w} {F : Type*} {E : B → Type w} [∀ b, AddCommGroup (E 
   [∀ b, Module ℝ (E b)] [TopologicalSpace B'] [TopologicalSpace (TotalSpace F E)]
   {ρ : TotalSpace F E → ℝ}
 
-/-- **A fibre gauge pulls back to a fibre gauge.** For a fibre gauge `ρ` on `E` and a map
-`f : B' → B`, the function `ρ ∘ f♯` on the total space of the pullback `f*E`, where
-`f♯ : f*E → E` is the canonical map of total spaces, is a fibre gauge. -/
+/-- *A fibre gauge pulls back to a fibre gauge.* For a fibre gauge {lean}`ρ` on {lean}`E` and a map
+$`f : B' \to B`, the function $`\rho \circ f^{\sharp}` on the total space of the pullback
+$`f\cdot E`, where $`f^{\sharp} : f\cdot E \to E` is the canonical map of total spaces, is a fibre
+gauge. -/
 theorem IsFiberGauge.comp_pullbackLift (hρ : IsFiberGauge ρ) (f : B' → B) :
     IsFiberGauge (ρ ∘ Pullback.lift (F := F) (E := E) f) where
   continuous := hρ.continuous.comp (Pullback.continuous_lift F E f)

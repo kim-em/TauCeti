@@ -9,54 +9,58 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient.Constant
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Sign
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
 import TauCeti.RingTheory.Ideal.Quotient.LinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeroth homology with coefficients in the orientation local system
 
-Let `E → B` be a real vector bundle over a connected base and `o(E)` its orientation local system
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`), whose fibre over `b` is a copy of `R`
-with the two orientations of `E_b` as its generators. Its zeroth homology `H₀(B; o(E))` sees
-whether `E` is orientable:
+Let $`E \to B` be a real vector bundle over a connected base and $`o(E)` its orientation local
+system ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), whose fibre over $`b` is a
+copy of $`R` with the two orientations of $`E_b` as its generators. Its zeroth homology
+$`H_0(B; o(E))` sees whether $`E` is orientable:
 
-* if `E` has an orientation, it trivializes `o(E)`, and if moreover `B` is path-connected,
-  `H₀(B; o(E)) ≅ R` (`TauCeti.VectorBundleOrientation.twistedHomology₀Equiv`); this
+* if $`E` has an orientation, it trivializes $`o(E)`, and if moreover $`B` is path-connected,
+  $`H_0(B; o(E)) \cong R` ({forward}`TauCeti.VectorBundleOrientation.twistedHomology₀Equiv`); this
   identification sends the class of an element of any fibre to its value at the chosen
   orientation of that fibre;
-* if `E` is not orientable and `B` is locally path-connected, some loop reverses the orientation of
-  a fibre
-  (`VectorBundleOrientationCover.exists_monodromyRepresentation_signLocalSystem_eq_neg_one`),
-  and `H₀(B; o(E)) ≅ R ⧸ 2R`
-  (`TauCeti.VectorBundleOrientationCover.twistedHomology₀EquivQuotientTwo`); this
-  identification sends the class of an element of any fibre to the residue of its value at
-  either orientation of that fibre.
+* if $`E` is not orientable and $`B` is locally path-connected, some loop reverses the orientation
+  of a fibre
+  ({name (full := TauCeti.VectorBundleOrientationCover.exists_monodromyRepresentation_signLocalSystem_eq_neg_one)}`VectorBundleOrientationCover.exists_monodromyRepresentation_signLocalSystem_eq_neg_one`),
+  and $`H_0(B; o(E)) \cong R / 2R`
+  ({forward}`TauCeti.VectorBundleOrientationCover.twistedHomology₀EquivQuotientTwo`); this
+  identification sends the class of an element of any fibre to the residue of its value at either
+  orientation of that fibre.
 
-When `2 ≠ 0` in `R` and `B` is locally path-connected, `H₀(B; o(E))` is therefore isomorphic
-to `R` exactly when `E` is orientable
-(`TauCeti.VectorBundleOrientation.nonempty_iff_nonempty_twistedHomology₀_linearEquiv`); with
-integer coefficients it is `ℤ` or `ℤ/2`. For instance, for the Möbius line over the circle,
-which is not orientable, it is `ℤ/2`, not the `ℤ` of constant coefficients. This group is the
-coefficient group in the bottom degree of the Thom isomorphism `H_{n+r}(E, E₀; ℤ) ≅ H_n(B; o(E))`
-of a rank `r` bundle, for instance across the level of a Morse–Bott critical submanifold, where
-`E` is its negative normal bundle.
+When $`2 \ne 0` in $`R` and $`B` is locally path-connected, $`H_0(B; o(E))` is therefore isomorphic
+to $`R` exactly when $`E` is orientable
+({forward}`TauCeti.VectorBundleOrientation.nonempty_iff_nonempty_twistedHomology₀_linearEquiv`);
+with integer coefficients it is $`\mathbb{Z}` or $`\mathbb{Z}/2`. For instance, for the Möbius line
+over the circle, which is not orientable, it is $`\mathbb{Z}/2`, not the $`\mathbb{Z}` of constant
+coefficients. This group is the coefficient group in the bottom degree of the Thom isomorphism
+$`H_{n+r}(E, E_0; \mathbb{Z}) \cong H_n(B; o(E))` of a rank $`r` bundle, for instance across the
+level of a Morse–Bott critical submanifold, where $`E` is its negative normal bundle.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientation.twistedHomology₀Equiv`: `H₀(B; o(E)) ≅ R` for an oriented
-  bundle over a path-connected base.
-* `TauCeti.VectorBundleOrientationCover.twistedHomology₀EquivQuotientTwo`: `H₀(B; o(E)) ≅ R ⧸ 2R`
-  for a non-orientable bundle over a connected, locally path-connected base.
+* {forward}`TauCeti.VectorBundleOrientation.twistedHomology₀Equiv`: $`H_0(B; o(E)) \cong R` for an
+  oriented bundle over a path-connected base.
+* {forward}`TauCeti.VectorBundleOrientationCover.twistedHomology₀EquivQuotientTwo`:
+  $`H_0(B; o(E)) \cong R / 2R` for a non-orientable bundle over a connected, locally path-connected
+  base.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.nonempty_iff_nonempty_twistedHomology₀_linearEquiv`: if
-  `2 ≠ 0` in `R`, a bundle over a connected, locally path-connected base is orientable exactly
-  when `H₀(B; o(E); R) ≅ R`.
+* {forward}`TauCeti.VectorBundleOrientation.nonempty_iff_nonempty_twistedHomology₀_linearEquiv`: if
+  $`2 \ne 0` in $`R`, a bundle over a connected, locally path-connected base is orientable exactly
+  when $`H_0(B; o(E); R) \cong R`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (the orientation system and zeroth homology with
+* A. Hatcher, _Algebraic Topology_, Section 3.H (the orientation system and zeroth homology with
   local coefficients).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover and twisted coefficients).
 -/
 
@@ -80,11 +84,12 @@ open LocalCoefficientSystem
 
 namespace VectorBundleOrientationCover
 
-/-- **Zeroth homology of a non-orientable orientation system.** Over a connected, locally
-path-connected base, if `E` is not orientable, `H₀(B; o(E)) ≅ R ⧸ 2R`. It sends the class of an
-element of the fibre over any point `b'` to the residue of its value at either orientation of
-`E_b'`; the orientation `o` of `E_b` is only used in the construction
-(`twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀`, `twistedHomology₀EquivQuotientTwo_eq`). -/
+/-- *Zeroth homology of a non-orientable orientation system.* Over a connected, locally
+path-connected base, if {lean}`E` is not orientable, $`H_0(B; o(E)) \cong R / 2R`. It sends the
+class of an element of the fibre over any point $`b'` to the residue of its value at either
+orientation of $`E_b'`; the orientation {lean}`o` of $`E_b` is only used in the construction
+({forward}`twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀`,
+{forward}`twistedHomology₀EquivQuotientTwo_eq`). -/
 def twistedHomology₀EquivQuotientTwo [ConnectedSpace B] [LocallyPathConnectedSpace B]
     (h : IsEmpty (VectorBundleOrientation F E ι)) {b : B} (o : Orientation ℝ (E b) ι) :
     twistedHomology.{u, uB, max uE uι u} (signLocalSystem F E R hι) 0 ≃ₗ[R]
@@ -95,8 +100,8 @@ def twistedHomology₀EquivQuotientTwo [ConnectedSpace B] [LocallyPathConnectedS
     (exists_monodromyRepresentation_signLocalSystem_eq_neg_one hι h b).choose_spec ≪≫ₗ
     Submodule.Quotient.equiv _ _ (signLocalSystemFiberEquiv hι o) (by simp [Submodule.map_smul''])
 
-/-- The identification of `H₀(B; o(E))` with `R ⧸ 2R` sends the class of an element of the fibre
-over `b` to the residue of its value at `o`. -/
+/-- The identification of $`H_0(B; o(E))` with $`R / 2R` sends the class of an element of the fibre
+over {lean}`b` to the residue of its value at {lean}`o`. -/
 @[simp]
 theorem twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀_self [ConnectedSpace B]
     [LocallyPathConnectedSpace B] (h : IsEmpty (VectorBundleOrientation F E ι)) {b : B}
@@ -108,8 +113,8 @@ theorem twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀_self [ConnectedS
     LocalCoefficientSystem.twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀.{u, uB, max uE uι u}]
   simp
 
-/-- The identification of `H₀(B; o(E))` with `R ⧸ 2R` sends the class of an element of the fibre
-over any point `b'` to the residue of its value at any orientation `o'` of `E_b'`. -/
+/-- The identification of $`H_0(B; o(E))` with $`R / 2R` sends the class of an element of the fibre
+over any point {lean}`b'` to the residue of its value at any orientation {lean}`o'` of $`E_b'`. -/
 theorem twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀ [ConnectedSpace B]
     [LocallyPathConnectedSpace B] (h : IsEmpty (VectorBundleOrientation F E ι)) {b b' : B}
     (o : Orientation ℝ (E b) ι) (o' : Orientation ℝ (E b') ι)
@@ -133,8 +138,8 @@ theorem twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀ [ConnectedSpace 
       ← signLocalSystemFiberEquiv_apply, signLocalSystemFiberEquiv_neg, Ideal.Quotient.eq]
     exact Ideal.mem_span_singleton.2 ⟨-signLocalSystemFiberEquiv hι o' a, by ring⟩
 
-/-- The inverse identification sends the residue of `r` to the class of the element of the fibre
-over `b` whose value at `o` is `r`. -/
+/-- The inverse identification sends the residue of {lean}`r` to the class of the element of the
+fibre over {lean}`b` whose value at {lean}`o` is {lean}`r`. -/
 @[simp]
 theorem twistedHomology₀EquivQuotientTwo_symm_mk_self [ConnectedSpace B]
     [LocallyPathConnectedSpace B] (h : IsEmpty (VectorBundleOrientation F E ι)) {b : B}
@@ -144,8 +149,9 @@ theorem twistedHomology₀EquivQuotientTwo_symm_mk_self [ConnectedSpace B]
   (LinearEquiv.symm_apply_eq _).2 (by
     rw [twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀_self, LinearEquiv.apply_symm_apply])
 
-/-- The inverse identification sends the residue of `r` to the class of the element of the fibre
-over any point `b'` whose value at any orientation `o'` of `E_b'` is `r`. -/
+/-- The inverse identification sends the residue of {lean}`r` to the class of the element of the
+fibre over any point {lean}`b'` whose value at any orientation {lean}`o'` of $`E_b'` is {lean}`r`.
+-/
 theorem twistedHomology₀EquivQuotientTwo_symm_mk [ConnectedSpace B]
     [LocallyPathConnectedSpace B] (h : IsEmpty (VectorBundleOrientation F E ι)) {b b' : B}
     (o : Orientation ℝ (E b) ι) (o' : Orientation ℝ (E b') ι) (r : R) :
@@ -155,8 +161,8 @@ theorem twistedHomology₀EquivQuotientTwo_symm_mk [ConnectedSpace B]
     rw [twistedHomology₀EquivQuotientTwo_ιTwistedHomology₀ hι h o o',
       LinearEquiv.apply_symm_apply])
 
-/-- The identification of `H₀(B; o(E))` with `R ⧸ 2R` does not depend on the point and orientation
-used to construct it. -/
+/-- The identification of $`H_0(B; o(E))` with $`R / 2R` does not depend on the point and
+orientation used to construct it. -/
 theorem twistedHomology₀EquivQuotientTwo_eq [ConnectedSpace B] [LocallyPathConnectedSpace B]
     (h : IsEmpty (VectorBundleOrientation F E ι)) {b b' : B} (o : Orientation ℝ (E b) ι)
     (o' : Orientation ℝ (E b') ι) :
@@ -170,11 +176,11 @@ end VectorBundleOrientationCover
 
 namespace VectorBundleOrientation
 
-/-- **Zeroth homology of an oriented orientation system.** Over a path-connected base, an
-orientation `o` of `E` identifies `H₀(B; o(E))` with `R`. It sends the class of an element of the
-fibre over any point `b'` to its value at the orientation `o b'` of `E_b'`; the basepoint `b` is
-only used in the construction (`twistedHomology₀Equiv_ιTwistedHomology₀`,
-`twistedHomology₀Equiv_eq`). -/
+/-- *Zeroth homology of an oriented orientation system.* Over a path-connected base, an orientation
+{lean}`o` of {lean}`E` identifies $`H_0(B; o(E))` with {lean}`R`. It sends the class of an element
+of the fibre over any point $`b'` to its value at the orientation $`o(b')` of $`E_b'`; the basepoint
+{lean}`b` is only used in the construction ({forward}`twistedHomology₀Equiv_ιTwistedHomology₀`,
+{forward}`twistedHomology₀Equiv_eq`). -/
 def twistedHomology₀Equiv [PathConnectedSpace B] (o : VectorBundleOrientation F E ι) (b : B) :
     twistedHomology.{u, uB, max uE uι u} (VectorBundleOrientationCover.signLocalSystem F E R hι) 0
       ≃ₗ[R] R :=
@@ -183,9 +189,9 @@ def twistedHomology₀Equiv [PathConnectedSpace B] (o : VectorBundleOrientation 
     VectorBundleOrientationCover.signLocalSystemFiberEquiv hι (o b)
 
 omit [FiniteDimensional ℝ F] in
-/-- The identification of `H₀(B; o(E))` with `R` given by `o` sends the class of an element of the
-fibre over any point `b'` to its value at the orientation `o b'`. In particular, it does not depend
-on the basepoint `b`. -/
+/-- The identification of $`H_0(B; o(E))` with {lean}`R` given by {lean}`o` sends the class of an
+element of the fibre over any point {lean}`b'` to its value at the orientation {lean}`o b'`. In
+particular, it does not depend on the basepoint {lean}`b`. -/
 @[simp]
 theorem twistedHomology₀Equiv_ιTwistedHomology₀ [PathConnectedSpace B]
     (o : VectorBundleOrientation F E ι) (b b' : B)
@@ -206,8 +212,8 @@ theorem twistedHomology₀Equiv_ιTwistedHomology₀ [PathConnectedSpace B]
       (signLocalSystemIso_hom_app_apply hι o b' a)))
 
 omit [FiniteDimensional ℝ F] in
-/-- The inverse identification sends `r` to the class of the element of the fibre over any point
-`b'` whose value at the orientation `o b'` is `r`. -/
+/-- The inverse identification sends {lean}`r` to the class of the element of the fibre over any
+point {lean}`b'` whose value at the orientation {lean}`o b'` is {lean}`r`. -/
 theorem twistedHomology₀Equiv_symm_apply [PathConnectedSpace B]
     (o : VectorBundleOrientation F E ι) (b b' : B) (r : R) :
     (twistedHomology₀Equiv hι o b).symm r =
@@ -217,8 +223,8 @@ theorem twistedHomology₀Equiv_symm_apply [PathConnectedSpace B]
     rw [twistedHomology₀Equiv_ιTwistedHomology₀, LinearEquiv.apply_symm_apply])
 
 omit [FiniteDimensional ℝ F] in
-/-- The inverse identification sends `r` to the class of the element of the fibre over `b` whose
-value at the orientation `o b` is `r`. -/
+/-- The inverse identification sends {lean}`r` to the class of the element of the fibre over
+{lean}`b` whose value at the orientation {lean}`o b` is {lean}`r`. -/
 @[simp]
 theorem twistedHomology₀Equiv_symm_apply_self [PathConnectedSpace B]
     (o : VectorBundleOrientation F E ι) (b : B) (r : R) :
@@ -228,18 +234,18 @@ theorem twistedHomology₀Equiv_symm_apply_self [PathConnectedSpace B]
   twistedHomology₀Equiv_symm_apply hι o b b r
 
 omit [FiniteDimensional ℝ F] in
-/-- The identification of `H₀(B; o(E))` with `R` given by `o` does not depend on the basepoint
-used to construct it. -/
+/-- The identification of $`H_0(B; o(E))` with {lean}`R` given by {lean}`o` does not depend on the
+basepoint used to construct it. -/
 theorem twistedHomology₀Equiv_eq [PathConnectedSpace B] (o : VectorBundleOrientation F E ι)
     (b b' : B) :
     twistedHomology₀Equiv (R := R) hι o b = twistedHomology₀Equiv hι o b' :=
   LinearEquiv.symm_bijective.injective <| LinearEquiv.ext fun r ↦ by
     rw [twistedHomology₀Equiv_symm_apply hι o b b r, twistedHomology₀Equiv_symm_apply hι o b' b r]
 
-/-- **Orientability from zeroth twisted homology.** If `2 ≠ 0` in `R`, a real vector bundle over a
-connected, locally path-connected base is orientable exactly when the zeroth homology of its
-orientation local system with coefficients in `R` is isomorphic to `R`. Otherwise it is `R ⧸ 2R`
-(`TauCeti.VectorBundleOrientationCover.twistedHomology₀EquivQuotientTwo`). -/
+/-- *Orientability from zeroth twisted homology.* If $`2 \ne 0` in {lean}`R`, a real vector bundle
+over a connected, locally path-connected base is orientable exactly when the zeroth homology of its
+orientation local system with coefficients in {lean}`R` is isomorphic to {lean}`R`. Otherwise it is
+$`R / 2R` ({name}`TauCeti.VectorBundleOrientationCover.twistedHomology₀EquivQuotientTwo`). -/
 theorem nonempty_iff_nonempty_twistedHomology₀_linearEquiv [ConnectedSpace B]
     [LocallyPathConnectedSpace B] (h2 : (2 : R) ≠ 0) :
     Nonempty (VectorBundleOrientation F E ι) ↔

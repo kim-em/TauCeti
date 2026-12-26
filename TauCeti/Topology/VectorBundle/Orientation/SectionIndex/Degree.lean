@@ -8,65 +8,75 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex
 public import TauCeti.Topology.VectorBundle.Orientation.IntersectionNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local index of a section in local coordinates
 
-Let `s` be a continuous section of a real vector bundle `E → M` of rank `n + 1` with orientation
-`o`, over a manifold `M` of dimension `n + 1` with homological orientation `oM`, and let `z` be an
-isolated zero of `s`. Its local index (`TauCeti.VectorBundleOrientation.sectionIndex`) is defined
-by pulling back the Thom class along `s`. This file computes it in local coordinates.
+Let $`s` be a continuous section of a real vector bundle $`E \to M` of rank $`n + 1` with
+orientation $`o`, over a manifold $`M` of dimension $`n + 1` with homological orientation
+$`\operatorname{oM}`, and let $`z` be an isolated zero of $`s`. Its local index
+({name}`TauCeti.VectorBundleOrientation.sectionIndex`) is defined by pulling back the Thom class
+along $`s`. This file computes it in local coordinates.
 
-* **In a trivialization.** Let `e` be a linear trivialization of `E` and `U` an open neighbourhood
-  of `z` in the base set of `e`, containing no other zero of `s`, on which `e` reads the
-  orientation of every fibre as one orientation `ω` of the model fibre `F`. Then the fibre
-  coordinate `x ↦ (e (s x)).2` is a map of pairs `(U, U ∖ {z}) ⟶ (F, F ∖ {0})`, and it carries the
-  local orientation `oM z` to the local index times the local orientation of `F` at the origin
-  selected by `ω` (`TauCeti.VectorBundleOrientation.localHomologyMap_eq_sectionIndex_smul`).
-  So the local index of the section is the local index of its fibre coordinate
-  (`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`, which only needs `e`
-  to read the orientation as `ω` near `z`, and holds at every zero, isolated or not).
-* **At a transverse zero.** If moreover `φ` is a chart of `M` with values in `F` that carries
-  `oM z` to the local orientation selected by `ω` (after translating `φ z` to the origin), and the
-  section read in these coordinates, `y ↦ (e (s (φ⁻¹ y))).2`, is differentiable at `φ z` with
-  derivative `A` of nonzero determinant, then the local index is `sign (det A)`
-  (`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`).
+* *In a trivialization.* Let $`e` be a linear trivialization of $`E` and $`U` an open neighbourhood
+  of $`z` in the base set of $`e`, containing no other zero of $`s`, on which $`e` reads the
+  orientation of every fibre as one orientation $`\omega` of the model fibre $`F`. Then the fibre
+  coordinate $`x \mapsto (e(s(x)))_2` is a map of pairs
+  $`(U, U \setminus \{z\}) \longrightarrow (F, F \setminus \{0\})`, and it carries the local
+  orientation $`\operatorname{oM}(z)` to the local index times the local orientation of $`F` at the
+  origin selected by $`\omega`
+  ({forward}`TauCeti.VectorBundleOrientation.localHomologyMap_eq_sectionIndex_smul`). So the local
+  index of the section is the local index of its fibre coordinate
+  ({forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`, which only
+  needs $`e` to read the orientation as $`\omega` near $`z`, and holds at every zero, isolated or
+  not).
+* *At a transverse zero.* If moreover $`\varphi` is a chart of $`M` with values in $`F` that carries
+  $`\operatorname{oM}(z)` to the local orientation selected by $`\omega` (after translating
+  $`\varphi z` to the origin), and the section read in these coordinates,
+  $`y \mapsto (e(s(\varphi^{-1}(y))))_2`, is differentiable at $`\varphi z` with derivative $`A` of
+  nonzero determinant, then the local index is $`\operatorname{sign}(\det A)`
+  ({forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`).
 
-Combined with `TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`,
-this computes the Euler number of an oriented bundle over a compact oriented manifold as the signed
-count of the transverse zeros of a section.
+Combined with
+{name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`, this
+computes the Euler number of an oriented bundle over a compact oriented manifold as the signed count
+of the transverse zeros of a section.
 
 The first statement comes from the Thom class over a trivializing set: over a set inside the base
-set of `e` on which `e` reads the orientation as `ω`, the Thom class restricts to the pull-back,
-along `E|_U ≅ U × F → F`, of the generator of `Hⁿ⁺¹(F, F ∖ {0}; ℤ)` selected by `ω`
-(`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairOver_thomClass`). The local index
-is then the pairing of that generator with the image of `oM z` under the fibre coordinate. The
-second statement is the case of a section of the computation of the local intersection number of
-any map into the total space with the zero section at a transverse point
-(`TauCeti.VectorBundleOrientation.singularKronecker_thomPairMapOfNeZero_thomClass_eq_sign_det`).
+set of $`e` on which $`e` reads the orientation as $`\omega`, the Thom class restricts to the
+pull-back, along $`E|_U \cong U \times F \to F`, of the generator of
+$`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` selected by $`\omega`
+({name}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairOver_thomClass`). The local
+index is then the pairing of that generator with the image of $`\operatorname{oM}(z)` under the
+fibre coordinate. The second statement is the case of a section of the computation of the local
+intersection number of any map into the total space with the zero section at a transverse point
+({name}`TauCeti.VectorBundleOrientation.singularKronecker_thomPairMapOfNeZero_thomClass_eq_sign_det`).
 
-The fibre coordinate (`TauCeti.fiberCoord`) and the section as a map of pairs into the Thom pair
-over `U` (`TauCeti.thomPairOverMapOfNeZero`) are defined in
-`TauCeti.Topology.VectorBundle.Thom.Class`.
+The fibre coordinate ({name}`TauCeti.fiberCoord`) and the section as a map of pairs into the Thom
+pair over $`U` ({name}`TauCeti.thomPairOverMapOfNeZero`) are defined in
+{module}`TauCeti.Topology.VectorBundle.Thom.Class`.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.localHomologyMap_eq_sectionIndex_smul`: the fibre coordinate
-  of `s` acts on local homology at `z` by the local index.
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`: the local index of a
-  section at a zero is the local index of its fibre coordinate.
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_symm_comp_fiberCoord`: the same,
-  with the fibre coordinate read in another model space `F'` through a linear equivalence
-  `L : F' ≃ F`, when the trivialization reads the orientations as the transport by `L` of an
-  orientation of `F'`.
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`: at a transverse zero
-  the local index is the sign of the Jacobian determinant in oriented coordinates.
+* {forward}`TauCeti.VectorBundleOrientation.localHomologyMap_eq_sectionIndex_smul`: the fibre
+  coordinate of $`s` acts on local homology at $`z` by the local index.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`: the local index
+  of a section at a zero is the local index of its fibre coordinate.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_symm_comp_fiberCoord`: the
+  same, with the fibre coordinate read in another model space $`F'` through a linear equivalence
+  $`L : F' \simeq F`, when the trivialization reads the orientations as the transport by $`L` of an
+  orientation of $`F'`.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`: at a
+  transverse zero the local index is the sign of the Jacobian determinant in oriented coordinates.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11.
-* G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer (1993),
+* G. E. Bredon, _Topology and Geometry_, Graduate Texts in Mathematics 139, Springer (1993),
   Chapter VI, §12 (indices of sections at isolated zeros, computed in local coordinates).
 -/
 
@@ -91,17 +101,18 @@ variable {M E' : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E']
   (e : Trivialization F (π F E)) [e.IsLinear ℝ]
 
 omit [T2Space M] [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle ℝ F E] in
-/-- On a neighbourhood containing no other zero of `s`, the fibre coordinate is a map of pairs
-`(U, U ∖ {z}) ⟶ (F, F ∖ {0})`. -/
+/-- On a neighbourhood containing no other zero of {lean}`s`, the fibre coordinate is a map of pairs
+$`(U, U \setminus \{z\}) \longrightarrow (F, F \setminus \{0\})`. -/
 theorem fiberCoord_preimage_subset {z : M} {U : Set M} (hz : z ∈ U)
     (hUz : ∀ x ∈ U, s x = 0 → x = z) (hUe : U ⊆ e.baseSet) :
     fiberCoord hs e hUe ⁻¹' {0} ⊆ {⟨z, hz⟩} := fun x hx ↦
   Subtype.ext (hUz x.val x.property ((fiberCoord_eq_zero_iff hs e hUe x).1 hx))
 
-/-- **The local index as a pairing in the fibre.** In a linear trivialization `e` reading the
-orientation of every fibre over an isolating neighbourhood `U` of `z` as the orientation `ω` of
-`F`, the local index of `s` at `z` is the pairing of the generator of `Hⁿ⁺¹(F, F ∖ {0}; ℤ)` selected
-by `ω` with the image of the local orientation `oM z` under the fibre coordinate of `s`. -/
+/-- *The local index as a pairing in the fibre.* In a linear trivialization {lean}`e` reading the
+orientation of every fibre over an isolating neighbourhood {lean}`U` of {lean}`z` as the orientation
+{lean}`ω` of {lean}`F`, the local index of {lean}`s` at {lean}`z` is the pairing of the generator of
+$`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` selected by {lean}`ω` with the image of the local
+orientation {lean}`oM z` under the fibre coordinate of {lean}`s`. -/
 private theorem sectionIndex_eq_singularKronecker {z : M} {U : Set M} (hU : IsOpen U) (hz : z ∈ U)
     (hUz : ∀ x ∈ U, s x = 0 → x = z) (hUe : U ⊆ e.baseSet) {ω : Orientation ℝ F (Fin (n + 1))}
     (ho : ∀ x (hx : x ∈ U), e.mapOrientation (Fin (n + 1)) (hUe hx) (o x) = ω) :
@@ -117,12 +128,13 @@ private theorem sectionIndex_eq_singularKronecker {z : M} {U : Set M} (hU : IsOp
     hF e hU hz _ _ (fun x ↦ hUe x.property) (fun x ↦ ho x.val x.property) _
     (fiberCoord_apply hs e hUe) _ (oM z).val)
 
-/-- **The local index in a local trivialization.** Let `e` be a linear trivialization of `E` and
-`U` an open neighbourhood of `z` inside its base set, containing no zero of `s` other than `z`, on
-which `e` reads the orientation of every fibre as the orientation `ω` of `F`. The fibre coordinate
-`σ x = (e (s x)).2` of `s` is a map of pairs `(U, U ∖ {z}) ⟶ (F, F ∖ {0})`, and it carries the
-local orientation `oM z`, read in `U` through excision, to the local index of `s` at `z` times the
-local orientation of `F` at the origin selected by `ω`. -/
+/-- *The local index in a local trivialization.* Let {lean}`e` be a linear trivialization of
+{lean}`E` and {lean}`U` an open neighbourhood of {lean}`z` inside its base set, containing no zero
+of {lean}`s` other than {lean}`z`, on which {lean}`e` reads the orientation of every fibre as the
+orientation {lean}`ω` of {lean}`F`. The fibre coordinate $`\sigma(x) = (e(s(x)))_2` of {lean}`s` is
+a map of pairs $`(U, U \setminus \{z\}) \longrightarrow (F, F \setminus \{0\})`, and it carries the
+local orientation {lean}`oM z`, read in {lean}`U` through excision, to the local index of {lean}`s`
+at {lean}`z` times the local orientation of {lean}`F` at the origin selected by {lean}`ω`. -/
 theorem localHomologyMap_eq_sectionIndex_smul {z : M} {U : Set M}
     (hU : IsOpen U) (hz : z ∈ U) (hUz : ∀ x ∈ U, s x = 0 → x = z) (hUe : U ⊆ e.baseSet)
     {ω : Orientation ℝ F (Fin (n + 1))}
@@ -140,13 +152,15 @@ theorem localHomologyMap_eq_sectionIndex_smul {z : M} {U : Set M}
   rw [sectionIndex_eq_singularKronecker o hF oM hs e hU hz hUz hUe ho, ← hc,
     Orientation.kronecker_localCohomologyClass_zsmul]
 
-/-- **The local index of a section is the local index of its fibre coordinate.** Let `e` be a
-linear trivialization of `E`, `U` an open neighbourhood of a zero `z` of `s` inside the base set of
-`e`, and suppose that near `z` the trivialization `e` reads the orientation of every fibre as the
-orientation `ω` of `F`. Orient `F` by any homological orientation `oF` whose local orientation at
-the origin is the one selected by `ω`. Then the local index of `s` at `z` is the local index at `z`
-of the fibre coordinate `x ↦ (e (s x)).2`, a map `U → F`, for the orientation of `U` restricted from
-`oM` and the orientation `oF` of `F`. Both sides vanish when `z` is not an isolated zero. -/
+/-- *The local index of a section is the local index of its fibre coordinate.* Let {lean}`e` be a
+linear trivialization of {lean}`E`, {lean}`U` an open neighbourhood of a zero {lean}`z` of {lean}`s`
+inside the base set of {lean}`e`, and suppose that near {lean}`z` the trivialization {lean}`e` reads
+the orientation of every fibre as the orientation {lean}`ω` of {lean}`F`. Orient {lean}`F` by any
+homological orientation {lean}`oF` whose local orientation at the origin is the one selected by
+{lean}`ω`. Then the local index of {lean}`s` at {lean}`z` is the local index at {lean}`z` of the
+fibre coordinate $`x \mapsto (e(s(x)))_2`, a map $`U \to F`, for the orientation of {lean}`U`
+restricted from {lean}`oM` and the orientation {lean}`oF` of {lean}`F`. Both sides vanish when
+{lean}`z` is not an isolated zero. -/
 theorem sectionIndex_eq_localIndex_fiberCoord [FiniteDimensional ℝ F] {z : M}
     (U : TopologicalSpace.Opens M) (hz : z ∈ U) (hsz : s z = 0) (hUe : (U : Set M) ⊆ e.baseSet)
     {ω : Orientation ℝ F (Fin (n + 1))}
@@ -191,13 +205,14 @@ theorem sectionIndex_eq_localIndex_fiberCoord [FiniteDimensional ℝ F] {z : M}
       (((fiberCoord_eq_zero_iff hs e hUe x).2 hx0).trans
         ((fiberCoord_eq_zero_iff hs e hUe _).2 hsz).symm)
 
-/-- **The local index of a section through a linear identification of model fibres.** Under the
-hypotheses of `TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`, let
-`L : F' ≃ F` be a linear equivalence, and suppose that near `z` the trivialization `e` reads the
-orientation of every fibre as the transport `L ω` of an orientation `ω` of `F'`. Orient `F'` by
-any homological orientation `oF'` whose local orientation at the origin is the one selected by
-`ω`. Then the local index of `s` at `z` is the local index at `z` of the fibre coordinate read in
-`F'`, the map `x ↦ L⁻¹ (e (s x))` on `U`. -/
+/-- *The local index of a section through a linear identification of model fibres.* Under the
+hypotheses of {name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`, let
+$`L : F' \simeq F` be a linear equivalence, and suppose that near {lean}`z` the trivialization
+{lean}`e` reads the orientation of every fibre as the transport $`L \omega` of an orientation
+{lean}`ω` of {lean}`F'`. Orient {lean}`F'` by any homological orientation {lean}`oF'` whose local
+orientation at the origin is the one selected by {lean}`ω`. Then the local index of {lean}`s` at
+{lean}`z` is the local index at {lean}`z` of the fibre coordinate read in {lean}`F'`, the map
+$`x \mapsto L^{-1}(e(s(x)))` on {lean}`U`. -/
 theorem sectionIndex_eq_localIndex_symm_comp_fiberCoord [FiniteDimensional ℝ F] {F' : Type}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] (hF' : finrank ℝ F' = n + 1)
     (L : F' ≃L[ℝ] F) {z : M} (U : TopologicalSpace.Opens M) (hz : z ∈ U) (hsz : s z = 0)
@@ -231,15 +246,16 @@ theorem sectionIndex_eq_localIndex_symm_comp_fiberCoord [FiniteDimensional ℝ F
       (eventually_nhdsWithin_of_forall fun w hw h ↦ hw (L.injective h)),
     hg0, hLindex, one_mul]
 
-/-- **The local index at a transverse zero is the sign of the Jacobian.** Let `e` be a linear
-trivialization of `E` and `φ` a chart of `M` with values in the model fibre `F`, and let `U` be an
-open neighbourhood of a zero `z` of `s`, inside the base set of `e` and the source of `φ`,
-containing no other zero of `s`. Suppose that `e` reads the orientation of every fibre over `U` as
-the orientation `ω` of `F`, and that `φ`, followed by the translation taking `φ z` to the origin,
-carries the local orientation `oM z` to the local orientation of `F` selected by `ω`. If the
-section, read in these coordinates as `y ↦ (e (s (φ⁻¹ y))).2`, is differentiable at `φ z` with
-derivative `A` of nonzero determinant, then the local index of `s` at `z` is the sign of
-`det A`. -/
+/-- *The local index at a transverse zero is the sign of the Jacobian.* Let {lean}`e` be a linear
+trivialization of {lean}`E` and {lean}`φ` a chart of {lean}`M` with values in the model fibre
+{lean}`F`, and let {lean}`U` be an open neighbourhood of a zero {lean}`z` of {lean}`s`, inside the
+base set of {lean}`e` and the source of {lean}`φ`, containing no other zero of {lean}`s`. Suppose
+that {lean}`e` reads the orientation of every fibre over {lean}`U` as the orientation {lean}`ω` of
+{lean}`F`, and that {lean}`φ`, followed by the translation taking {lean}`φ z` to the origin, carries
+the local orientation {lean}`oM z` to the local orientation of {lean}`F` selected by {lean}`ω`. If
+the section, read in these coordinates as $`y \mapsto (e(s(\varphi^{-1}(y))))_2`, is differentiable
+at {lean}`φ z` with derivative {lean}`A` of nonzero determinant, then the local index of {lean}`s`
+at {lean}`z` is the sign of $`\det A`. -/
 theorem sectionIndex_eq_sign_det_of_hasFDerivAt (φ : OpenPartialHomeomorph M F) {z : M}
     {U : Set M} (hU : IsOpen U) (hz : z ∈ U) (hUz : ∀ x ∈ U, s x = 0 → x = z) (hsz : s z = 0)
     (hUe : U ⊆ e.baseSet) (hUφ : U ⊆ φ.source) {ω : Orientation ℝ F (Fin (n + 1))}
@@ -275,13 +291,14 @@ variable {M F : Type*} [TopologicalSpace M]
   {s : ∀ x, E x}
 
 include hF in
-/-- **An isolating neighbourhood of a zero in local coordinates.** Let `z` be a zero of `s`, `e` a
-trivialization of `E` at `z`, and `φ` a chart of `M` at `z` with values in `F`. If the section, read
-in these coordinates as `y ↦ (e (s (φ⁻¹ y))).2`, has at `φ z` a derivative `A` bounded below, then
-`z` has an open neighbourhood inside the base set of `e` and the source of `φ`, containing no other
-zero of `s`, on which `e` reads the orientation of every fibre as at `z`. These are the
-neighbourhood hypotheses of
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`. -/
+/-- *An isolating neighbourhood of a zero in local coordinates.* Let {lean}`z` be a zero of
+{lean}`s`, {lean}`e` a trivialization of {lean}`E` at {lean}`z`, and {lean}`φ` a chart of {lean}`M`
+at {lean}`z` with values in {lean}`F`. If the section, read in these coordinates as
+$`y \mapsto (e(s(\varphi^{-1}(y))))_2`, has at {lean}`φ z` a derivative {lean}`A` bounded below,
+then {lean}`z` has an open neighbourhood inside the base set of {lean}`e` and the source of
+{lean}`φ`, containing no other zero of {lean}`s`, on which {lean}`e` reads the orientation of every
+fibre as at {lean}`z`. These are the neighbourhood hypotheses of
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`. -/
 theorem exists_isolating_nhds_of_hasFDerivAt (e : Trivialization F (π F E))
     [MemTrivializationAtlas e] [e.IsLinear ℝ] (φ : OpenPartialHomeomorph M F) {z : M}
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) (hz : s z = 0) {A : F →L[ℝ] F}

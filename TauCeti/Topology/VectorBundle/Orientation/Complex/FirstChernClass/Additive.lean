@@ -28,26 +28,28 @@ $`c_1(E_1 \oplus E_2) = c_1(E_1) + c_1(E_2)`
 
 holds ({forward}`TauCeti.firstChernClass_prod_eq_add`). No hypothesis on $`B` is needed: neither
 paracompactness, nor a classifying map, nor a manifold structure. In particular it applies as it
-stands to the complex vector bundles $`\operatorname{Fiber}(J)` of continuous complex structures on real bundles
-({name (scope := "TauCeti.Topology.VectorBundle.Complex.Structure")}`TauCeti.Bundle.ContinuousComplexStructure`), the form in which it enters the adjunction formula
-for embedded pseudoholomorphic curves.
+stands to the complex vector bundles $`\operatorname{Fiber}(J)` of continuous complex structures on
+real bundles
+({name (scope := "TauCeti.Topology.VectorBundle.Complex.Structure")}`TauCeti.Bundle.ContinuousComplexStructure`),
+the form in which it enters the adjunction formula for embedded pseudoholomorphic curves.
 
 *The tensor product.* Additivity is already known for lines with continuous sections whose zero sets
 are disjoint and closed ({name}`TauCeti.firstChernClass_tensorProduct_eq_add_of_disjoint`). Such
 sections need not exist on $`B`, but they do after pulling back to the nonzero vectors
 $`E_0 = E \setminus 0` of the direct sum $`E = L_1 \oplus L_2`, along the restriction
-$`\pi_0 : E_0 \to B` of the projection. There $`\pi_0^* L_1` and $`\pi_0^* L_2` carry the tautological
-sections $`(v, w) \mapsto v` and $`(v, w) \mapsto w`, which have no common zero since
+$`\pi_0 : E_0 \to B` of the projection. There $`\pi_0^* L_1` and $`\pi_0^* L_2` carry the
+tautological sections $`(v, w) \mapsto v` and $`(v, w) \mapsto w`, which have no common zero since
 $`(v, w) \ne 0`. Their zero sets are closed, because the zero sections of $`L_1` and $`L_2` are. By
 naturality of $`c_1` under pullback ({name}`TauCeti.firstChernClass_pullback`,
 {name}`TauCeti.firstChernClass_tensorProduct_pullback`), additivity holds after applying $`\pi_0^*`:
 
 $`\pi_0^* c_1(L_1 \otimes L_2) = \pi_0^* (c_1(L_1) + c_1(L_2))`.
 
-It remains to see that $`\pi_0^* : H^2(B) \longrightarrow H^2(E_0)` is injective. This holds below the rank of any real
-vector bundle ({name}`TauCeti.injective_singularCohomologyMap_zeroSectionComplProjHom`): in the
-exact sequence $`H^2(E, E_0) \longrightarrow H^2(B) \longrightarrow H^2(E_0)` of the Thom pair the
-relative group vanishes, and $`E` has real rank four. No classifying space is used.
+It remains to see that $`\pi_0^* : H^2(B) \longrightarrow H^2(E_0)` is injective. This holds below
+the rank of any real vector bundle
+({name}`TauCeti.injective_singularCohomologyMap_zeroSectionComplProjHom`): in the exact sequence
+$`H^2(E, E_0) \longrightarrow H^2(B) \longrightarrow H^2(E_0)` of the Thom pair the relative group
+vanishes, and $`E` has real rank four. No classifying space is used.
 
 *The Whitney sum formula.* The first Chern class of a complex vector bundle is that of its
 determinant line ({name}`TauCeti.firstChernClass_detBundle`), and the determinant line of a direct
@@ -69,8 +71,9 @@ $`c_1(D) = g^* c_1(E) + c_1(U)` ({forward}`TauCeti.firstChernClass_eq_singularCo
   $`c_1(L_1 \otimes L_2) = c_1(L_1) + c_1(L_2)` for complex line bundles over any base.
 * {forward}`TauCeti.firstChernClass_prod_eq_add`: $`c_1(E_1 \oplus E_2) = c_1(E_1) + c_1(E_2)` for
   complex vector bundles over any base.
-* {forward}`TauCeti.firstChernClass_eq_singularCohomologyMap_add`: $`c_1(D) = g^* c_1(E) + c_1(U)` for a
-  line $`D \simeq g^* E \otimes U` twisted by the pullback of a line $`E` along a continuous map $`g`.
+* {forward}`TauCeti.firstChernClass_eq_singularCohomologyMap_add`: $`c_1(D) = g^* c_1(E) + c_1(U)`
+  for a line $`D \simeq g^* E \otimes U` twisted by the pullback of a line $`E` along a continuous
+  map $`g`.
 
 ## References
 
@@ -212,8 +215,8 @@ variable {X : Type} [TopologicalSpace X]
 
 /-- *The first Chern class of a line twisted by a pulled-back line.* For complex line bundles
 {lean}`E` over {lean}`X` and {lean}`U` over {lean}`B`, a continuous map $`g : B \to X`, and a
-fibrewise complex-linear isomorphism $`\varphi(b) : D(b) \simeq E(g(b)) \otimes U(b)`, continuous on total spaces,
-$`c_1(D) = g^* c_1(E) + c_1(U)`. -/
+fibrewise complex-linear isomorphism $`\varphi(b) : D(b) \simeq E(g(b)) \otimes U(b)`, continuous on
+total spaces, $`c_1(D) = g^* c_1(E) + c_1(U)`. -/
 theorem firstChernClass_eq_singularCohomologyMap_add (hF₁ : finrank ℂ F₁ = 1)
     (hF₂ : finrank ℂ F₂ = 1)
     (hφ : Continuous fun v : TotalSpace F D ↦ TotalSpace.mk' (ProjectiveTensor ℂ F₁ F₂)

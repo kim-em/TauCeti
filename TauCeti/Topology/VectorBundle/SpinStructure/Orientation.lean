@@ -12,82 +12,105 @@ public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Orientation
 public import TauCeti.Topology.VectorBundle.SpinStructure.Basic
 
 import TauCeti.Topology.Covering.BundleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation and double-cover geometry of a Spin structure
 
-Let `E → X` be a real vector bundle with model fibre `F` and fibre inner products, equipped with a
-Spin structure `s : TauCeti.SpinStructure F E n` of positive rank `n`. Its frame map
-`s.toFrame : P → Fr(E)` intertwines the right `Spin(n)`-action on `P` with the right action of
-`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))` on orthonormal frames via the double
-cover `TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal n`
-(`TauCeti.SpinStructure.toFrame_op_smul`).
+Let $`E \to X` be a real vector bundle with model fibre $`F` and fibre inner products, equipped with
+a Spin structure $`s`, a {name}`TauCeti.SpinStructure` for $`F`, $`E` and $`n` of positive rank
+$`n`. Its frame map {name}`TauCeti.OrthonormalFrameLift.toFrame` of $`s`, a map
+$`P \to \operatorname{Fr}(E)`, intertwines the right $`\operatorname{Spin}(n)`-action on $`P` with
+the right action of
+{forward_lean}`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))` on orthonormal frames via
+the double cover
+{forward_lean}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal n`
+({forward}`TauCeti.SpinStructure.toFrame_op_smul`).
 
 From this equivariance three structural consequences follow:
 
-1. **Central sheet involution and automorphisms.** Right multiplication on every fibre by the
-   central element `-1` of `Spin(n)` defines an involutive self-equivalence
-   `TauCeti.OrthonormalFrameLift.Equiv.negOne s : s.Equiv s` commuting with all equivalences and
-   pullbacks. The fibres of `s.toFrame` are the two-point orbits `{p, p • (-1)}`
-   (`TauCeti.SpinStructure.toFrame_eq_toFrame_iff`), so every automorphism `φ : s.Equiv s` acts on
-   each fibre as the identity or as `-1`; over a preconnected base `Equiv.refl s` and
-   `Equiv.negOne s` are the only automorphisms
-   (`TauCeti.OrthonormalFrameLift.Equiv.eq_refl_or_eq_negOne`), and any two equivalences
-   `s.Equiv t` are equal or differ by `Equiv.negOne s`.
+1. *Central sheet involution and automorphisms.* Right multiplication on every fibre by the central
+   element $`-1` of $`\operatorname{Spin}(n)` defines an involutive self-equivalence
+   {forward}`TauCeti.OrthonormalFrameLift.Equiv.negOne` of $`s`, an element of
+   {name}`TauCeti.OrthonormalFrameLift.Equiv` from $`s` to $`s` commuting with all equivalences and
+   pullbacks. The fibres of {name}`TauCeti.OrthonormalFrameLift.toFrame` of $`s` are the two-point
+   orbits $`\{p, p \cdot (-1)\}`
+   ({forward}`TauCeti.SpinStructure.toFrame_eq_toFrame_iff`), so every automorphism $`\varphi`, an
+   element of {name}`TauCeti.OrthonormalFrameLift.Equiv` from $`s` to $`s` acts on each fibre as the
+   identity or as $`-1`; over a preconnected base {forward_lean}`Equiv.refl s` and
+   {forward}`TauCeti.OrthonormalFrameLift.Equiv.negOne` of $`s` are the only automorphisms
+   ({forward}`TauCeti.OrthonormalFrameLift.Equiv.eq_refl_or_eq_negOne`), and any two equivalences
+   {name}`TauCeti.OrthonormalFrameLift.Equiv` from $`s` to $`t` are equal or differ by
+   {forward}`TauCeti.OrthonormalFrameLift.Equiv.negOne` of $`s`.
 
-2. **Induced fibre and bundle orientations.** Because `SO(n)` acts by transformations of determinant
-   `1`, all points of a fibre `s.P x` transport a model orientation `o` of `ℝⁿ` to the same
-   orientation `s.fiberOrientation o x` of `E x`
-   (`TauCeti.OrthonormalFrameLift.fiberOrientation_eq_map_frameAt`, proved for any lift of the
+2. *Induced fibre and bundle orientations.* Because $`\operatorname{SO}(n)` acts by transformations
+   of determinant $`1`, all points of a fibre {name}`TauCeti.OrthonormalFrameLift.P` of $`s` at $`x`
+   transport a model orientation $`o` of $`\mathbb{R}^n` to the same orientation
+   {name}`TauCeti.OrthonormalFrameLift.fiberOrientation` of $`s` and $`o` at $`x` of $`E(x)`
+   ({name}`TauCeti.OrthonormalFrameLift.fiberOrientation_eq_map_frameAt`, proved for any lift of the
    orthonormal frame bundle), compatible with negation, equivalences, pullbacks
-   (`TauCeti.SpinStructure.fiberOrientation_pullback`) and transport along fibrewise isometries
-   (`TauCeti.SpinStructure.fiberOrientation_map`). When `E` is a vector bundle, the quotient
-   property of `π : P → X` descends `OrthonormalFrameBundle.toOrientationCover o ∘
-   s.toFrame` to a bundle orientation `s.orientation o : TauCeti.VectorBundleOrientation F E
-   (Fin n)`. In particular, any vector bundle admitting a Spin structure is orientable
-   (`TauCeti.SpinStructure.nonempty_vectorBundleOrientation`).
+   ({forward}`TauCeti.SpinStructure.fiberOrientation_pullback`) and transport along fibrewise
+   isometries ({forward}`TauCeti.SpinStructure.fiberOrientation_map`). When $`E` is a vector bundle,
+   the quotient property of $`\pi : P \to X` descends
+   {name}`TauCeti.OrthonormalFrameBundle.toOrientationCover` of $`o` composed with
+   {name}`TauCeti.OrthonormalFrameLift.toFrame` of $`s` to a bundle orientation
+   {forward}`TauCeti.SpinStructure.orientation` of $`s` and $`o`, a
+   {name}`TauCeti.VectorBundleOrientation` of $`F` and $`E` indexed by $`\operatorname{Fin}(n)`. In
+   particular, any vector bundle admitting a Spin structure is orientable
+   ({forward}`TauCeti.SpinStructure.nonempty_vectorBundleOrientation`).
 
-3. **Two-sheeted covering of positively oriented frames.** The image of `s.toFrame` is precisely the
-   bundle `OrthonormalFrameBundle.orientedFrames (s.orientation o) o` of positively oriented
-   orthonormal frames (`TauCeti.SpinStructure.range_toFrame_eq_orientedFrames`), so `s.toFrame`
-   restricts to a continuous equivariant surjection `s.toOrientedFrames o`. When `E` is a
-   continuous Riemannian bundle, comparing equivariant local trivializations of `s.P` and of
-   `orientedFrames` conjugates `s.toOrientedFrames o` locally to a product of the identity on the
-   base with the Spin double cover `Spin(n) → SO(n)`
-   (`IsCoveringMap.of_equivariant_trivialization`), proving that `s.toOrientedFrames o` is a
-   covering map (`TauCeti.SpinStructure.isCoveringMap_toOrientedFrames`) and a quotient covering map
-   by the two-element kernel of `Spin(n) → SO(n)`
-   (`TauCeti.SpinStructure.isQuotientCoveringMap_toOrientedFrames`).
+3. *Two-sheeted covering of positively oriented frames.* The image of
+   {name}`TauCeti.OrthonormalFrameLift.toFrame` of $`s` is precisely the bundle
+   {name}`TauCeti.OrthonormalFrameBundle.orientedFrames` of orthonormal frames positively oriented
+   for the bundle orientation {forward}`TauCeti.SpinStructure.orientation` of $`s` and $`o` and the
+   model orientation $`o` ({forward}`TauCeti.SpinStructure.range_toFrame_eq_orientedFrames`), so
+   {name}`TauCeti.OrthonormalFrameLift.toFrame` of $`s` restricts to a continuous equivariant
+   surjection {forward}`TauCeti.SpinStructure.toOrientedFrames` of $`s` and $`o`. When $`E` is a
+   continuous Riemannian bundle, comparing equivariant local trivializations of $`P` and of
+   {name}`TauCeti.OrthonormalFrameBundle.orientedFrames` conjugates
+   {forward}`TauCeti.SpinStructure.toOrientedFrames` of $`s` and $`o` locally to a product of the
+   identity on the base with the Spin double cover
+   $`\operatorname{Spin}(n) \to \operatorname{SO}(n)`
+   ({name}`IsCoveringMap.of_equivariant_trivialization`), proving that
+   {forward}`TauCeti.SpinStructure.toOrientedFrames` of $`s` and $`o` is a covering map
+   ({forward}`TauCeti.SpinStructure.isCoveringMap_toOrientedFrames`) and a quotient covering map by
+   the two-element kernel of $`\operatorname{Spin}(n) \to \operatorname{SO}(n)`
+   ({forward}`TauCeti.SpinStructure.isQuotientCoveringMap_toOrientedFrames`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.Equiv.negOne`: the sheet-exchange automorphism of a Spin structure,
-  acting by `-1 ∈ Spin(n)`.
-* `TauCeti.SpinStructure.orientation`: the bundle orientation induced by a Spin structure on a
-  vector bundle.
-* `TauCeti.SpinStructure.toOrientedFrames`: the lifted frame map into positively oriented frames.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.negOne`: the sheet-exchange automorphism of a Spin
+  structure, acting by $`-1 \in \operatorname{Spin}(n)`.
+* {forward}`TauCeti.SpinStructure.orientation`: the bundle orientation induced by a Spin structure
+  on a vector bundle.
+* {forward}`TauCeti.SpinStructure.toOrientedFrames`: the lifted frame map into positively oriented
+  frames.
 
 ## Main results
 
-* `TauCeti.SpinStructure.toFrame_op_smul`, `TauCeti.SpinStructure.toFrame_eq_toFrame_iff`:
-  `SO(n)`-equivariance and `{1, -1}`-fibres of `s.toFrame`.
-* `TauCeti.OrthonormalFrameLift.Equiv.eq_refl_or_eq_negOne`,
-  `TauCeti.OrthonormalFrameLift.Equiv.eq_or_eq_negOne_trans`: classification of equivalences over a
-  preconnected base.
-* `TauCeti.SpinStructure.fiberOrientation_pullback`, `TauCeti.SpinStructure.fiberOrientation_map`,
-  `TauCeti.SpinStructure.nonempty_vectorBundleOrientation`,
-  `TauCeti.OrthonormalFrameLift.Equiv.orientation_eq`: orientability and functoriality of the
-  induced orientation.
-* `TauCeti.SpinStructure.range_toFrame_eq_orientedFrames`,
-  `TauCeti.SpinStructure.isCoveringMap_toOrientedFrames`,
-  `TauCeti.SpinStructure.isQuotientCoveringMap_toOrientedFrames`: the Spin structure as a
+* {forward}`TauCeti.SpinStructure.toFrame_op_smul`,
+  {forward}`TauCeti.SpinStructure.toFrame_eq_toFrame_iff`: $`\operatorname{SO}(n)`-equivariance and
+  $`\{1, -1\}`-fibres of {name}`TauCeti.OrthonormalFrameLift.toFrame` of $`s`.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.eq_refl_or_eq_negOne`,
+  {forward}`TauCeti.OrthonormalFrameLift.Equiv.eq_or_eq_negOne_trans`: classification of
+  equivalences over a preconnected base.
+* {forward}`TauCeti.SpinStructure.fiberOrientation_pullback`,
+  {forward}`TauCeti.SpinStructure.fiberOrientation_map`,
+  {forward}`TauCeti.SpinStructure.nonempty_vectorBundleOrientation`,
+  {forward}`TauCeti.OrthonormalFrameLift.Equiv.orientation_eq`: orientability and functoriality of
+  the induced orientation.
+* {forward}`TauCeti.SpinStructure.range_toFrame_eq_orientedFrames`,
+  {forward}`TauCeti.SpinStructure.isCoveringMap_toOrientedFrames`,
+  {forward}`TauCeti.SpinStructure.isQuotientCoveringMap_toOrientedFrames`: the Spin structure as a
   two-sheeted principal covering of positively oriented orthonormal frames.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §1.
-* R. C. Kirby, *The topology of 4-manifolds*, Lecture Notes in Mathematics 1374, Springer, 1989,
+* R. C. Kirby, _The topology of 4-manifolds_, Lecture Notes in Mathematics 1374, Springer, 1989,
   Chapter IV, §1.
 -/
 
@@ -110,9 +133,9 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   [TopologicalSpace (TotalSpace F E)]
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)] {n : ℕ}
 
-/-- The frame map of a Spin structure is equivariant for the right `Spin(n)`-action on `P` and the
-right `SO(n)`-action on orthonormal frames via
-`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal`. -/
+/-- The frame map of a Spin structure is equivariant for the right $`\operatorname{Spin}(n)`-action
+on {name}`P` and the right $`\operatorname{SO}(n)`-action on orthonormal frames via
+{name}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal`. -/
 theorem toFrame_op_smul (s : SpinStructure F E n) (g : realCliffordSpinGroupZero n)
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
     s.toFrame (op g • p) =
@@ -130,7 +153,8 @@ section NegOne
 
 variable [NeZero n]
 
-/-- Acting on the right by the central element `-1` of `Spin(n)` preserves the induced frame. -/
+/-- Acting on the right by the central element $`-1` of $`\operatorname{Spin}(n)` preserves the
+induced frame. -/
 @[simp]
 theorem toFrame_negOne_smul (s : SpinStructure F E n)
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
@@ -139,8 +163,8 @@ theorem toFrame_negOne_smul (s : SpinStructure F E n)
   rw [s.toFrame_op_smul, realCliffordSpinToEuclideanSpecialOrthogonal_negOne, OneMemClass.coe_one,
     op_one, one_smul]
 
-/-- Acting on a point of `P` by `g : Spin(n)` fixes its image frame if and only if `g = 1` or
-`g = -1`. -/
+/-- Acting on a point of {name}`P` by $`g \in \operatorname{Spin}(n)` fixes its image frame if and
+only if $`g = 1` or $`g = -1`. -/
 theorem toFrame_op_smul_eq_self_iff (s : SpinStructure F E n)
     {g : realCliffordSpinGroupZero n} {p : TotalSpace (realCliffordSpinGroupZero n) s.P} :
     s.toFrame (op g • p) = s.toFrame p ↔
@@ -150,8 +174,8 @@ theorem toFrame_op_smul_eq_self_iff (s : SpinStructure F E n)
   rw [s.toFrame_op_smul, OrthonormalFrameBundle.smul_eq_self_iff, OneMemClass.coe_eq_one,
     realCliffordSpinToEuclideanSpecialOrthogonal_eq_one_iff]
 
-/-- Two points of `P` map to the same orthonormal frame if and only if they are equal or differ by
-the central element `-1` of `Spin(n)`. -/
+/-- Two points of {name}`P` map to the same orthonormal frame if and only if they are equal or
+differ by the central element $`-1` of $`\operatorname{Spin}(n)`. -/
 theorem toFrame_eq_toFrame_iff (s : SpinStructure F E n)
     {p q : TotalSpace (realCliffordSpinGroupZero n) s.P} :
     s.toFrame p = s.toFrame q ↔
@@ -172,7 +196,8 @@ theorem toFrame_eq_toFrame_iff (s : SpinStructure F E n)
     · rfl
     · exact s.toFrame_negOne_smul q
 
-/-- Right multiplication by `-1 ∈ Spin(n)` has no fixed points on the total space of `P`. -/
+/-- Right multiplication by $`-1 \in \operatorname{Spin}(n)` has no fixed points on the total space
+of {name}`P`. -/
 theorem op_negOne_smul_ne_self (s : SpinStructure F E n)
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
     op (spinGroup.negOne (realCliffordForm n 0)
@@ -184,7 +209,7 @@ theorem op_negOne_smul_ne_self (s : SpinStructure F E n)
   exact spinGroup.negOne_ne_one (realCliffordForm n 0) (nondegenerate_realCliffordForm n 0).ne_zero
     (PrincipalBundle.smul_eq_self_iff.1 hfib)
 
-/-- Every fibre of `s.toFrame` over its image has cardinality `2`. -/
+/-- Every fibre of {lean}`s.toFrame` over its image has cardinality $`2`. -/
 @[simp]
 theorem ncard_preimage_toFrame_singleton (s : SpinStructure F E n)
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
@@ -199,7 +224,8 @@ theorem ncard_preimage_toFrame_singleton (s : SpinStructure F E n)
 
 end NegOne
 
-/-- Acting on `P` by `Spin(n)` preserves the induced point in the orientation double cover. -/
+/-- Acting on {name}`P` by $`\operatorname{Spin}(n)` preserves the induced point in the orientation
+double cover. -/
 theorem toOrientationCover_toFrame_op_smul (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) (g : realCliffordSpinGroupZero n)
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
@@ -210,7 +236,7 @@ theorem toOrientationCover_toFrame_op_smul (s : SpinStructure F E n)
     (mem_specialOrthogonalGroup_iff_det_pos.1
       (realCliffordSpinToEuclideanSpecialOrthogonal n g).property) (s.toFrame p)
 
-/-- Points in the same fibre of `P` induce the same point of the orientation double cover. -/
+/-- Points in the same fibre of {name}`P` induce the same point of the orientation double cover. -/
 theorem toOrientationCover_toFrame_eq_of_proj_eq (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
     {p q : TotalSpace (realCliffordSpinGroupZero n) s.P} (h : p.proj = q.proj) :
@@ -227,8 +253,8 @@ end TauCeti.SpinStructure
 
 /-! ### Central sheet involution and automorphisms
 
-A Spin structure `s` is an `OrthonormalFrameLift`, and its equivalences are
-`TauCeti.OrthonormalFrameLift.Equiv`, so the automorphisms below live in that namespace. -/
+A Spin structure $`s` is an {name}`TauCeti.OrthonormalFrameLift`, and its equivalences are
+{name}`TauCeti.OrthonormalFrameLift.Equiv`, so the automorphisms below live in that namespace. -/
 
 namespace TauCeti.OrthonormalFrameLift.Equiv
 
@@ -238,8 +264,8 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   [TopologicalSpace (TotalSpace F E)]
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)] {n : ℕ} [NeZero n]
 
-/-- The **sheet-exchange automorphism** of a Spin structure, acting on every fibre by the central
-element `-1` of `Spin(n)`. -/
+/-- The *sheet-exchange automorphism* of a Spin structure, acting on every fibre by the central
+element $`-1` of $`\operatorname{Spin}(n)`. -/
 def negOne (s : SpinStructure F E n) : s.Equiv s where
   toEquiv x :=
     { toFun p :=
@@ -331,7 +357,7 @@ theorem map_negOne {F' : Type*} {E' : X → Type w} [TopologicalSpace (TotalSpac
     exact (negOne_toEquiv_apply s x p).trans (negOne_toEquiv_apply (s.map Φ hΦ) x p).symm
 
 /-- An automorphism of a Spin structure acts on each point of a fibre either as the identity or by
-the central element `-1` of `Spin(n)`. -/
+the central element $`-1` of $`\operatorname{Spin}(n)`. -/
 theorem toEquiv_apply_eq_self_or_negOne_smul {s : SpinStructure F E n} (φ : s.Equiv s) (x : X)
     (p : s.P x) :
     φ.toEquiv x p = p ∨
@@ -342,8 +368,8 @@ theorem toEquiv_apply_eq_self_or_negOne_smul {s : SpinStructure F E n} (φ : s.E
   · exact .inl (TotalSpace.mk_inj.1 h)
   · exact .inr (TotalSpace.mk_inj.1 h)
 
-/-- At every point `p` of a fibre `s.P x`, the division element carrying `p` to `φ.toEquiv x p` is
-`1` or `-1`. -/
+/-- At every point {lean}`p` of a fibre {lean}`s.P x`, the division element carrying {lean}`p` to
+{lean}`φ.toEquiv x p` is $`1` or $`-1`. -/
 theorem division_toEquiv_eq_one_or_negOne {s : SpinStructure F E n} (φ : s.Equiv s) (x : X)
     (p : s.P x) :
     PrincipalBundle.division (realCliffordSpinGroupZero n) p (φ.toEquiv x p) = 1 ∨
@@ -353,8 +379,9 @@ theorem division_toEquiv_eq_one_or_negOne {s : SpinStructure F E n} (φ : s.Equi
   · exact .inl (PrincipalBundle.division_self p)
   · refine .inr (PrincipalBundle.division_eq_iff.2 rfl)
 
-/-- For an automorphism `φ : s.Equiv s`, the division element `division _ p (φ.toEquiv x p)` is
-independent of the choice of point `p` in the fibre `s.P x`. -/
+/-- For an automorphism {lean}`φ : s.Equiv s`, the division element
+$`\operatorname{division}(p, \varphi_x(p))` is independent of the choice of point {lean}`p` in the
+fibre {lean}`s.P x`. -/
 theorem division_toEquiv_eq {s : SpinStructure F E n} (φ : s.Equiv s) (x : X) (p q : s.P x) :
     PrincipalBundle.division (realCliffordSpinGroupZero n) p (φ.toEquiv x p) =
       PrincipalBundle.division (realCliffordSpinGroupZero n) q (φ.toEquiv x q) := by
@@ -365,8 +392,9 @@ theorem division_toEquiv_eq {s : SpinStructure F E n} (φ : s.Equiv s) (x : X) (
   · rw [spinGroup.negOne_mul_comm, inv_mul_cancel_left]
 
 omit [NeZero n] in
-/-- For an automorphism `φ : s.Equiv s`, the division map
-`p ↦ division _ p.2 (φ.toEquiv p.proj p.2)` is continuous on the total space of `s.P`. -/
+/-- For an automorphism {lean}`φ : s.Equiv s`, the division map
+$`p \mapsto \operatorname{division}(p_2, \varphi(p_2))` is continuous on the total space of
+{lean}`s.P`. -/
 theorem continuous_division_toEquiv {s : SpinStructure F E n} (φ : s.Equiv s) :
     Continuous fun p : TotalSpace (realCliffordSpinGroupZero n) s.P ↦
       PrincipalBundle.division (realCliffordSpinGroupZero n) p.snd (φ.toEquiv p.proj p.snd) :=
@@ -376,7 +404,7 @@ theorem continuous_division_toEquiv {s : SpinStructure F E n} (φ : s.Equiv s) :
     continuous_id φ.continuous_toFun
 
 /-- Over a preconnected base, every automorphism of a Spin structure is either the identity or the
-sheet-exchange automorphism `Equiv.negOne`. -/
+sheet-exchange automorphism {name}`Equiv.negOne`. -/
 theorem eq_refl_or_eq_negOne [PreconnectedSpace X] {s : SpinStructure F E n} (φ : s.Equiv s) :
     φ = refl s ∨ φ = negOne s := by
   -- Because `-1` is central, `p ↦ division _ p (φ.toEquiv x p)` is constant on each fibre and
@@ -409,7 +437,7 @@ theorem eq_refl_or_eq_negOne [PreconnectedSpace X] {s : SpinStructure F E n} (φ
       exact (PrincipalBundle.division_eq_iff.1 (hdiv x p)).symm
 
 /-- Over a preconnected base, any two equivalences between the same pair of Spin structures are
-equal or differ by the sheet-exchange automorphism `Equiv.negOne`. -/
+equal or differ by the sheet-exchange automorphism {name}`Equiv.negOne`. -/
 theorem eq_or_eq_negOne_trans [PreconnectedSpace X] {s t : SpinStructure F E n}
     (φ ψ : s.Equiv t) :
     φ = ψ ∨ φ = (negOne s).trans ψ := by
@@ -447,8 +475,8 @@ private theorem mk_cast_orientation_eq_toOrientationCover
   cases hq
   exact (OrthonormalFrameBundle.toOrientationCover_eq_mk o q).symm
 
-/-- Every point of `P` sends `o` in the orientation double cover to `s.fiberOrientation o` over its
-base point. -/
+/-- Every point of {name}`P` sends {lean}`o` in the orientation double cover to
+{lean}`s.fiberOrientation o` over its base point. -/
 @[simp]
 theorem toOrientationCover_toFrame (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
@@ -460,8 +488,8 @@ theorem toOrientationCover_toFrame (s : SpinStructure F E n)
   rw [s.toFrame_mk, OrthonormalFrameBundle.toOrientationCover_eq_mk,
     s.fiberOrientation_eq_map_frameAt SpinStructure.det_spinToSpecialOrthogonal_pos o p]
 
-/-- The orientation of `E x` transported from `o` along the frame of `(x, p)` is
-`s.fiberOrientation o x`. -/
+/-- The orientation of $`E(x)` transported from {lean}`o` along the frame of $`(x, p)` is
+{name}`TauCeti.OrthonormalFrameLift.fiberOrientation` of $`s` at $`o` and $`x`. -/
 theorem map_frame_toFrame (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
@@ -489,8 +517,8 @@ theorem fiberOrientation_pullback {Y : Type*} [TopologicalSpace Y] {K : Type*} [
     VectorBundleOrientationCover.mk_eq_mk_iff] at h₂
   exact h₁.symm.trans h₂
 
-/-- Transporting a Spin structure along fibrewise isometries `Φ x : E x ≃ₗᵢ[ℝ] E' x` transports
-its induced fibre orientations along `Φ`. -/
+/-- Transporting a Spin structure along fibrewise isometries {lean}`Φ x : E x ≃ₗᵢ[ℝ] E' x`
+transports its induced fibre orientations along {lean}`Φ`. -/
 @[simp]
 theorem fiberOrientation_map {F' : Type*} {E' : X → Type w}
     [TopologicalSpace (TotalSpace F' E')] [∀ x, NormedAddCommGroup (E' x)]
@@ -525,9 +553,10 @@ variable {X : Type*} [TopologicalSpace X]
   [FiberBundle F E] [VectorBundle ℝ F E]
   {n : ℕ}
 
-/-- The **orientation of a vector bundle induced by a Spin structure** `s` and a model orientation
-`o` of `EuclideanSpace ℝ (Fin n)`: at each base point `x`, every point of `s.P x` transports `o`
-along its orthonormal frame to the orientation `s.fiberOrientation o x` of `E x`. -/
+/-- The *orientation of a vector bundle induced by a Spin structure* {lean}`s` and a model
+orientation {lean}`o` of {lean}`EuclideanSpace ℝ (Fin n)`: at each base point $`x`, every point of
+$`P_x` transports {lean}`o` along its orthonormal frame to the orientation
+{lean}`s.fiberOrientation o` at $`x` of $`E(x)`. -/
 def orientation (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) :
     VectorBundleOrientation F E (Fin n) :=
@@ -543,7 +572,8 @@ theorem orientation_apply (s : SpinStructure F E n)
     s.orientation o x = s.fiberOrientation o x := by
   rw [orientation, VectorBundleOrientation.coe_ofContinuous]
 
-/-- Every frame in the image of `s.toFrame` is positively oriented for `s.orientation o`. -/
+/-- Every frame in the image of {lean}`s.toFrame` is positively oriented for
+{lean}`s.orientation o`. -/
 theorem toFrame_mem_orientedFrames (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
     (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
@@ -551,8 +581,8 @@ theorem toFrame_mem_orientedFrames (s : SpinStructure F E n)
   rw [OrthonormalFrameBundle.mem_orientedFrames_iff_toOrientationCover,
     s.toOrientationCover_toFrame, s.proj_toFrame, s.orientation_apply]
 
-/-- The orientation `s.orientation o` is the unique bundle orientation for which every frame in the
-image of `s.toFrame` is positively oriented. -/
+/-- The orientation {lean}`s.orientation o` is the unique bundle orientation for which every frame
+in the image of {lean}`s.toFrame` is positively oriented. -/
 theorem orientation_eq_of_toFrame_mem_orientedFrames (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
     {oE : VectorBundleOrientation F E (Fin n)}
@@ -565,8 +595,8 @@ theorem orientation_eq_of_toFrame_mem_orientedFrames (s : SpinStructure F E n)
   rw [s.orientation_apply]
   exact hp.symm
 
-/-- Reversing the model orientation of `ℝⁿ` reverses the bundle orientation induced by a Spin
-structure. -/
+/-- Reversing the model orientation of $`\mathbb{R}^n` reverses the bundle orientation induced by a
+Spin structure. -/
 @[simp]
 theorem orientation_neg (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) :
@@ -582,8 +612,8 @@ theorem _root_.TauCeti.OrthonormalFrameLift.Equiv.orientation_eq {s t : SpinStru
   ext x
   simp [φ.fiberOrientation_eq SpinStructure.det_spinToSpecialOrthogonal_pos]
 
-/-- Pulling back the bundle orientation `s.orientation o` along `f : C(Y, X)` agrees fibrewise with
-the fibre orientation of the pulled-back Spin structure `s.pullback f`. -/
+/-- Pulling back the bundle orientation {lean}`s.orientation o` along $`f : C(Y, X)` agrees
+fibrewise with the fibre orientation of the pulled-back Spin structure {lean}`s.pullback f`. -/
 theorem pullback_orientation_apply {Y : Type*} [TopologicalSpace Y] (s : SpinStructure F E n)
     (f : C(Y, X)) (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) (y : Y) :
     (s.orientation o).pullback f y = fiberOrientation (s.pullback f) o y := by
@@ -601,7 +631,7 @@ theorem orientation_map_apply {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 
       Orientation.map (Fin n) (Φ x).toLinearEquiv (s.orientation o x) := by
   rw [orientation_apply, orientation_apply, fiberOrientation_map]
 
-/-- **Every real vector bundle carrying a Spin structure is orientable.** -/
+/-- *Every real vector bundle carrying a Spin structure is orientable.* -/
 theorem nonempty_vectorBundleOrientation (s : SpinStructure F E n) :
     Nonempty (VectorBundleOrientation F E (Fin n)) :=
   ⟨s.orientation (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.orientation⟩
@@ -652,7 +682,7 @@ theorem continuous_toOrientedFrames (s : SpinStructure F E n)
   s.continuous_toFrame.subtype_mk _
 
 /-- The lifted frame map into positively oriented frames is equivariant along the Spin double cover
-`realCliffordSpinToEuclideanSpecialOrthogonal n`. -/
+{lean}`realCliffordSpinToEuclideanSpecialOrthogonal n`. -/
 theorem toOrientedFrames_op_smul (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
     (g : realCliffordSpinGroupZero n) (p : TotalSpace (realCliffordSpinGroupZero n) s.P) :
@@ -670,8 +700,8 @@ theorem toOrientedFrames_negOne_smul [NeZero n] (s : SpinStructure F E n)
       (nondegenerate_realCliffordForm n 0).ne_zero) • p) = s.toOrientedFrames o p :=
   Subtype.ext (s.toFrame_negOne_smul p)
 
-/-- Two points of `P` map to the same positively oriented frame if and only if they are equal or
-differ by `-1 ∈ Spin(n)`. -/
+/-- Two points of {name}`P` map to the same positively oriented frame if and only if they are equal
+or differ by $`-1 \in \operatorname{Spin}(n)`. -/
 theorem toOrientedFrames_eq_iff [NeZero n] (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
     {p q : TotalSpace (realCliffordSpinGroupZero n) s.P} :
@@ -681,7 +711,7 @@ theorem toOrientedFrames_eq_iff [NeZero n] (s : SpinStructure F E n)
           (nondegenerate_realCliffordForm n 0).ne_zero) • q :=
   Subtype.ext_iff.trans s.toFrame_eq_toFrame_iff
 
-/-- Every automorphism of `s` is a deck transformation of `s.toOrientedFrames o`. -/
+/-- Every automorphism of {lean}`s` is a deck transformation of {lean}`s.toOrientedFrames o`. -/
 theorem _root_.TauCeti.OrthonormalFrameLift.Equiv.toOrientedFrames_toHomeomorph_self
     {s : SpinStructure F E n} (φ : s.Equiv s)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
@@ -704,10 +734,10 @@ section ContinuousRiemannian
 
 variable [IsContinuousRiemannianBundle F E] [NeZero n]
 
-/-- **The lifted frame map of a Spin structure is a covering map** onto the positively oriented
+/-- *The lifted frame map of a Spin structure is a covering map* onto the positively oriented
 orthonormal frames of a continuous Riemannian vector bundle (with two-point fibres by
-`ncard_preimage_toFrame_singleton` and quotient covering structure in
-`isQuotientCoveringMap_toOrientedFrames`). -/
+{name}`ncard_preimage_toFrame_singleton` and quotient covering structure in
+{forward}`isQuotientCoveringMap_toOrientedFrames`). -/
 theorem isCoveringMap_toOrientedFrames (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) :
     IsCoveringMap (s.toOrientedFrames o) := by
@@ -752,8 +782,8 @@ theorem isOpenQuotientMap_toOrientedFrames (s : SpinStructure F E n)
   continuous := s.continuous_toOrientedFrames o
   isOpenMap := s.isOpenMap_toOrientedFrames o
 
-/-- **The lifted frame map of a Spin structure is a quotient covering map** by the two-element
-kernel of `Spin(n) → SO(n)` acting on the right on `P`. -/
+/-- *The lifted frame map of a Spin structure is a quotient covering map* by the two-element
+kernel of $`\operatorname{Spin}(n) \to \operatorname{SO}(n)` acting on the right on {name}`P`. -/
 theorem isQuotientCoveringMap_toOrientedFrames (s : SpinStructure F E n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) :
     IsQuotientCoveringMap (s.toOrientedFrames o)

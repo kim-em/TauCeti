@@ -7,72 +7,87 @@ module
 
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.ChargeConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical line of an almost Hermitian rank-four bundle
 
-Let `E → X` be a rank-four real vector bundle with fibre inner products and a continuous fibrewise
-orthogonal complex structure `J`, with unitary frame bundle `P` and canonical `Spinᶜ` structure
-`s_ω` (`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`). The canonical circle bundle
-`P ×_{det_ℂ⁻¹} U(1)` (`TauCeti.OrthonormalFrameBundle.canonicalBundle`) is the twisting bundle of
-Taubes's charge conjugation isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`
-(`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`). This file identifies
-its Hermitian line, the **canonical line** `K = P ×_{det_ℂ⁻¹} ℂ`
-(`TauCeti.OrthonormalFrameBundle.canonicalLine`), as a complex line bundle, and computes its first
-Chern class `κ = c₁(K)`.
+Let $`E \to X` be a rank-four real vector bundle with fibre inner products and a continuous
+fibrewise orthogonal complex structure $`J`, with unitary frame bundle $`P` and canonical
+$`\mathrm{Spin}^c` structure $`s_{\omega}`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`). The canonical circle bundle
+$`P \times_{\det_{\mathbb{C}}^{-1}} U(1)` ({name}`TauCeti.OrthonormalFrameBundle.canonicalBundle`)
+is the twisting bundle of Taubes's charge conjugation isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`
+({name}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`). This file
+identifies its Hermitian line, the *canonical line*
+$`K = P \times_{\det_{\mathbb{C}}^{-1}} \mathbb{C}`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalLine`), as a complex line bundle, and computes
+its first Chern class $`\kappa = c_1(K)`.
 
-* **`K ≃ conj L`.** The determinant line `L` of `s_ω` is fibrewise conjugate-linearly isomorphic to
-  `K` (`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine`), by
-  `[p, w] ↦ [[p, 1], conj w]` for a unitary frame `p`, continuously in both directions. It is the
-  identification of the line of the inverse determinant bundle with the conjugate of `L`
-  (`TauCeti.SpinCStructure.inverseDeterminantLineEquiv`) followed by the line of the equivalence
-  `L⁻¹ ≃ K` of circle bundles
-  (`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`).
-* **`K ≃ conj Λ²_ℂ (E, J)`.** Since `L` is the anticanonical line `Λ²_ℂ (E, J)`
-  (`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`), `K` is fibrewise
-  conjugate-linearly isomorphic to `Λ²_ℂ (E, J)`, by `[p, w] ↦ conj w (p e₀ ∧ p e₂)`
-  (`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`), continuously on total spaces.
-  For Hermitian lines the conjugate is the dual, so this is `K = (Λ²_ℂ (E, J))*`; for an almost
-  Hermitian four-manifold, with `E` its tangent bundle, this is the canonical line `Λ^{2,0}`.
-* **`c₁(K) = -c₁(E, J)`.** A conjugate-linear isomorphism of complex lines, continuous on total
+* *$`K \simeq \operatorname{conj}(L)`.* The determinant line $`L` of $`s_{\omega}` is fibrewise
+  conjugate-linearly isomorphic to $`K`
+  ({forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine`), by
+  $`[p, w] \mapsto [[p, 1], \operatorname{conj}(w)]` for a unitary frame $`p`, continuously in both
+  directions. It is the identification of the line of the inverse determinant bundle with the
+  conjugate of $`L` ({name}`TauCeti.SpinCStructure.inverseDeterminantLineEquiv`) followed by the
+  line of the equivalence $`L^{-1} \simeq K` of circle bundles
+  ({name}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`).
+* *$`K \simeq \operatorname{conj}(\Lambda^2_{\mathbb{C}}, (E, J))`.* Since $`L` is the anticanonical
+  line $`\Lambda^2_{\mathbb{C}} (E, J)`
+  ({name}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`), $`K` is fibrewise
+  conjugate-linearly isomorphic to $`\Lambda^2_{\mathbb{C}} (E, J)`, by
+  $`[p, w] \mapsto \operatorname{conj}(w) (p e_0 \land p e_2)`
+  ({forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`), continuously on total
+  spaces. For Hermitian lines the conjugate is the dual, so this is
+  $`K = (\Lambda^2_{\mathbb{C}} (E, J))^*`; for an almost Hermitian four-manifold, with $`E` its
+  tangent bundle, this is the canonical line $`\Lambda^{2,0}`.
+* *$`c_1(K) = -c_1(E, J)`.* A conjugate-linear isomorphism of complex lines, continuous on total
   spaces, negates the first Chern class
-  (`TauCeti.complexEulerClass_eq_neg_of_finrank_eq_one_of_conjugateFiberwise`), so
-  `c₁(K) = -c₁(s_ω)` (`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine`), and
-  `c₁(s_ω) = c₁(E, J)`
-  (`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`)
-  gives `κ = -c₁(E, J)`
-  (`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine_eq_neg_firstChernClass`).
-  Equivalently `c₁(s_ω) = -κ`: the determinant line of the canonical `Spinᶜ` structure is `K⁻¹`,
-  with first Chern class `-κ`, as in the dimension formula of the Seiberg–Witten moduli spaces of
-  the twisted structures `s_ω ⊗ E`.
+  ({name}`TauCeti.complexEulerClass_eq_neg_of_finrank_eq_one_of_conjugateFiberwise`), so
+  $`c_1(K) = -c_1(s_{\omega})`
+  ({forward}`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine`), and
+  $`c_1(s_{\omega}) = c_1(E, J)`
+  ({name}`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`)
+  gives $`\kappa = -c_1(E, J)`
+  ({forward}`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine_eq_neg_firstChernClass`).
+  Equivalently $`c_1(s_{\omega}) = -\kappa`: the determinant line of the canonical
+  $`\mathrm{Spin}^c` structure is $`K^{-1}`, with first Chern class $`-\kappa`, as in the dimension
+  formula of the Seiberg–Witten moduli spaces of the twisted structures $`s_{\omega} \otimes E`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.canonicalLine`: the canonical line `K = P ×_{det_ℂ⁻¹} ℂ`.
-* `TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine`: `K ≃ conj L`.
-* `TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`: `K ≃ conj Λ²_ℂ (E, J)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalLine`: the canonical line
+  $`K = P \times_{\det_{\mathbb{C}}^{-1}} \mathbb{C}`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine`:
+  $`K \simeq \operatorname{conj}(L)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`:
+  $`K \simeq \operatorname{conj}(\Lambda^2_{\mathbb{C}}, (E, J))`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine_mk_inl`,
-  `TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine_symm_mk_inl` and
-  `TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle_mk_inl`: the identifications in a
-  unitary frame.
-* `TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine`,
-  `TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine_symm` and
-  `TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDetBundle`: continuity on total
-  spaces.
-* `TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine`: `c₁(K) = -c₁(s_ω)`.
-* `TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine_eq_neg_firstChernClass`:
-  `c₁(K) = -c₁(E, J)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine_mk_inl`,
+  {forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine_symm_mk_inl` and
+  {forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle_mk_inl`: the identifications
+  in a unitary frame.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine`,
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine_symm` and
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDetBundle`: continuity on
+  total spaces.
+* {forward}`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine`:
+  $`c_1(K) = -c_1(s_{\omega})`.
+* {forward}`TauCeti.OrthonormalFrameBundle.lineFirstChernClass_canonicalLine_eq_neg_firstChernClass`:
+  $`c_1(K) = -c_1(E, J)`.
 
 ## References
 
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.4.
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
@@ -116,20 +131,22 @@ local notation "hκ" => map_continuous (canonicalLineCharacter hJ₀ e h₀ h₂
 
 /-! ### The canonical line and the determinant line -/
 
-/-- The **canonical line** `K = P ×_{det_ℂ⁻¹} ℂ` of a rank-four bundle with an orthogonal complex
-structure: the Hermitian line of the canonical circle bundle
-(`TauCeti.OrthonormalFrameBundle.canonicalBundle`), associated to the unitary frames `P` by the
-inverse complex determinant. It is the conjugate of the anticanonical line `Λ²_ℂ (E, J)`
-(`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`). -/
+/-- The *canonical line* $`K = P \times_{\det_{\mathbb{C}}^{-1}} \mathbb{C}` of a rank-four bundle
+with an orthogonal complex structure: the Hermitian line of the canonical circle bundle
+({name}`TauCeti.OrthonormalFrameBundle.canonicalBundle`), associated to the unitary frames $`P` by
+the inverse complex determinant. It is the conjugate of the anticanonical line
+$`\Lambda^2_{\mathbb{C}} (E, J)`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle`). -/
 abbrev canonicalLine : X → Type :=
   AssociatedBundle Circle (canonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂) ℂ
 
-/-- **The canonical line is the conjugate of the determinant line of `s_ω`**, at a fibre: the
-conjugate-linear isomorphism sending `[p, w]` to `[[p, 1], conj w]` for every unitary frame `p`
-(`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine_mk_inl`). It is continuous on
-total spaces in both directions
-(`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine`,
-`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine_symm`). -/
+/-- *The canonical line is the conjugate of the determinant line of $`s_{\omega}`*, at a fibre: the
+conjugate-linear isomorphism sending $`[p, w]` to $`[[p, 1], \operatorname{conj}(w)]` for every
+unitary frame $`p`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDeterminantLine_mk_inl`). It is
+continuous on total spaces in both directions
+({forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine`,
+{forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDeterminantLine_symm`). -/
 def canonicalLineEquivDeterminantLine (x : X) :
     canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂ x ≃L⋆[ℂ]
       (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).determinantLine x :=
@@ -139,8 +156,8 @@ def canonicalLineEquivDeterminantLine (x : X) :
 
 variable {hJ hJ₂ hJ₀ hF e h₀ h₂}
 
-/-- **The identification `K ≃ conj L` in a unitary frame**: it sends `[p, w]` to
-`[[p, 1], conj w]`. -/
+/-- *The identification $`K \simeq \operatorname{conj}(L)` in a unitary frame*: it sends $`[p, w]`
+to $`[[p, 1], \operatorname{conj}(w)]`. -/
 @[simp]
 theorem canonicalLineEquivDeterminantLine_mk_inl {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (w : ℂ) :
@@ -161,8 +178,8 @@ theorem canonicalLineEquivDeterminantLine_mk_inl {x : X}
   exact (congrArg _ h).trans
     ((canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).inverseDeterminantLineEquiv_symm_inl _ w)
 
-/-- **The inverse identification `conj L ≃ K` in a unitary frame**: it sends `[[p, 1], w]` to
-`[p, conj w]`. -/
+/-- *The inverse identification $`\operatorname{conj}(L) \simeq K` in a unitary frame*: it sends
+$`[[p, 1], w]` to $`[p, \operatorname{conj}(w)]`. -/
 @[simp]
 theorem canonicalLineEquivDeterminantLine_symm_mk_inl {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (w : SpinCStructure.DeterminantModel 4) :
@@ -173,7 +190,7 @@ theorem canonicalLineEquivDeterminantLine_symm_mk_inl {x : X}
   rw [ContinuousLinearEquiv.symm_apply_eq, canonicalLineEquivDeterminantLine_mk_inl,
     starRingEnd_self_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **The identification `K ≃ conj L` is continuous** on total spaces. -/
+/-- *The identification $`K \simeq \operatorname{conj}(L)` is continuous* on total spaces. -/
 theorem continuous_canonicalLineEquivDeterminantLine :
     Continuous fun v : TotalSpace ℂ (canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂) ↦
       TotalSpace.mk' (SpinCStructure.DeterminantModel 4)
@@ -186,7 +203,7 @@ theorem continuous_canonicalLineEquivDeterminantLine :
   simp only [Equiv.associatedContinuousLinearEquiv_symm] at h
   exact h
 
-/-- **The identification `conj L ≃ K` is continuous** on total spaces. -/
+/-- *The identification $`\operatorname{conj}(L) \simeq K` is continuous* on total spaces. -/
 theorem continuous_canonicalLineEquivDeterminantLine_symm :
     Continuous fun v : TotalSpace (SpinCStructure.DeterminantModel 4)
         (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).determinantLine ↦
@@ -197,8 +214,10 @@ theorem continuous_canonicalLineEquivDeterminantLine_symm :
       (inverseDeterminantBundleEquivCanonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂)).comp
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).continuous_inverseDeterminantLineEquiv
 
-/-- **The first Chern class of the canonical line** is minus that of the canonical `Spinᶜ`
-structure: `c₁(K) = -c₁(s_ω)`, since `K` is the conjugate of the determinant line of `s_ω`. -/
+/-- *The first Chern class of the canonical line* is minus that of the canonical $`\mathrm{Spin}^c`
+structure: $`c_1(K) = -c_1(s_{\omega})`, since $`K` is the conjugate of the determinant line of
+$`s_{\omega}`.
+-/
 theorem lineFirstChernClass_canonicalLine :
     lineFirstChernClass ℂ (canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂) (finrank_self ℂ) =
       -(canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).firstChernClass := by
@@ -215,18 +234,19 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimension
 
 variable (hJ hJ₂ hJ₀ hF e h₀ h₂) in
 include hJc in
-/-- **The canonical line is the conjugate of the anticanonical line** `Λ²_ℂ (E, J)`, at a fibre:
-the conjugate-linear isomorphism sending `[p, w]` to `conj w (p e₀ ∧ p e₂)` for every unitary
-frame `p` (`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle_mk_inl`), continuous on
-total spaces (`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDetBundle`). For
-Hermitian lines the conjugate is the dual, so `K = (Λ²_ℂ (E, J))*`. -/
+/-- *The canonical line is the conjugate of the anticanonical line*
+$`\Lambda^2_{\mathbb{C}} (E, J)`, at a fibre: the conjugate-linear isomorphism sending $`[p, w]` to
+$`\operatorname{conj}(w, p(e_0) \land p(e_2))` for every unitary frame $`p`
+({forward}`TauCeti.OrthonormalFrameBundle.canonicalLineEquivDetBundle_mk_inl`), continuous on total
+spaces ({forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalLineEquivDetBundle`). For
+Hermitian lines the conjugate is the dual, so $`K = (\Lambda^2_{\mathbb{C}} (E, J))^*`. -/
 def canonicalLineEquivDetBundle (x : X) :
     canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂ x ≃L⋆[ℂ] DetBundle ℂ G Jc.Fiber x :=
   (canonicalLineEquivDeterminantLine hJ hJ₂ hJ₀ hF e h₀ h₂ x).trans
     (canonicalDeterminantLineEquivDetBundle hJ hJ₂ hJ₀ hF e h₀ h₂ hJc x)
 
-/-- **The identification `K ≃ conj Λ²_ℂ (E, J)` in a unitary frame**: it sends `[p, w]` to
-`conj w (p e₀ ∧ p e₂)`. -/
+/-- *The identification $`K \simeq \operatorname{conj}(\Lambda^2_{\mathbb{C}}, (E, J))` in a unitary
+frame*: it sends $`[p, w]` to $`\operatorname{conj}(w, p(e_0) \land p(e_2))`. -/
 @[simp]
 theorem canonicalLineEquivDetBundle_mk_inl {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (w : ℂ) :
@@ -237,8 +257,9 @@ theorem canonicalLineEquivDetBundle_mk_inl {x : X} (p : (unitaryFrameLift hJ hJ�
   rw [ContinuousLinearEquiv.trans_apply, canonicalLineEquivDeterminantLine_mk_inl,
     canonicalDeterminantLineEquivDetBundle_mk_inl, LinearIsometryEquiv.apply_symm_apply]
 
-/-- **The inverse identification `conj Λ²_ℂ (E, J) ≃ K` in a unitary frame**: it sends
-`p e₀ ∧ p e₂` to `[p, 1]`, and so `w (p e₀ ∧ p e₂)` to `[p, conj w]`. -/
+/-- *The inverse identification $`\operatorname{conj}(\Lambda^2_{\mathbb{C}}, (E, J)) \simeq K` in a
+unitary frame*: it sends $`p e_0 \land p e_2` to $`[p, 1]`, and so $`w (p e_0 \land p e_2)` to
+$`[p, \operatorname{conj}(w)]`. -/
 @[simp]
 theorem canonicalLineEquivDetBundle_symm_unitaryFrameWedge {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
@@ -247,7 +268,8 @@ theorem canonicalLineEquivDetBundle_symm_unitaryFrameWedge {x : X}
       AssociatedBundle.mk Circle (Extend.inl κ hκ p) 1 := by
   rw [ContinuousLinearEquiv.symm_apply_eq, canonicalLineEquivDetBundle_mk_inl, map_one, one_smul]
 
-/-- **The identification `K ≃ conj Λ²_ℂ (E, J)` is continuous** on total spaces. -/
+/-- *The identification $`K \simeq \operatorname{conj}(\Lambda^2_{\mathbb{C}}, (E, J))` is
+continuous* on total spaces. -/
 theorem continuous_canonicalLineEquivDetBundle :
     Continuous fun v : TotalSpace ℂ (canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂) ↦
       TotalSpace.mk' ℂ (E := DetBundle ℂ G Jc.Fiber) v.proj
@@ -256,8 +278,8 @@ theorem continuous_canonicalLineEquivDetBundle :
     continuous_canonicalLineEquivDeterminantLine
 
 include hJc in
-/-- **The first Chern class of the canonical line** is minus that of `E` as a complex vector
-bundle: `κ = c₁(K) = -c₁(E, J)`. -/
+/-- *The first Chern class of the canonical line* is minus that of {lean}`E` as a complex vector
+bundle: $`\kappa = c_1(K) = -c_1(E, J)`. -/
 theorem lineFirstChernClass_canonicalLine_eq_neg_firstChernClass :
     lineFirstChernClass ℂ (canonicalLine hJ hJ₂ hJ₀ hF e h₀ h₂) (finrank_self ℂ) =
       -TauCeti.firstChernClass G Jc.Fiber := by

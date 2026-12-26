@@ -8,70 +8,80 @@ module
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.UnitSection
 import TauCeti.Geometry.Symplectic.Complex.SphereCentralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The canonical `Spinᶜ` structure from a unit section
+# The canonical $`\operatorname{Spin}^c` structure from a unit section
 
-Let `E → X` be a rank-four real vector bundle with fibre inner products, a continuous fibrewise
-orthogonal complex structure `J` and a continuous section `T` of unit vectors, such as the tangent
-bundle of `S¹ × Y` with the vector field `∂ₛ` and an almost complex structure sending `∂ₛ` into
-`TY`. Fix an orthogonal complex structure `J₀` on `ℝ⁴` and a unitary frame `e` of it,
-`J₀ e₀ = e₁` and `J₀ e₂ = e₃`.
+Let $`E \to X` be a rank-four real vector bundle with fibre inner products, a continuous fibrewise
+orthogonal complex structure $`J` and a continuous section $`T` of unit vectors, such as the tangent
+bundle of $`S^1 \times Y` with the vector field $`\partial_s` and an almost complex structure
+sending $`\partial_s` into $`TY`. Fix an orthogonal complex structure $`J_0` on $`\mathbb{R}^4` and
+a unitary frame $`e` of it, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`.
 
-**The circle reduction.** The unitary frames of `J` sending `e₀` to `T`,
-`unitaryFrames F J J₀ ∩ sectionFrames F T (e 0)`, are carried into themselves exactly by the
-unitary transformations of `(ℝ⁴, J₀)` fixing `e₀`, the group
-`Subgroup.centralizer {J₀} ⊓ MulAction.stabilizer _ (e 0)`. Such a transformation also fixes
-`e₁ = J₀ e₀`, so it is a rotation of the plane `⟨e₂, e₃⟩`: this is the circle `U(1)` of matrices
-`diag (1, z)` in the complex coordinates of `e`. The frames are locally trivial with this fibre
-(`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_unitaryFrames_inter_sectionFrames`):
-over a neighbourhood with a continuous local unitary frame `τ`, the section read in `τ` is a
-continuous family `u` of unit vectors of `ℝ⁴`, and composing `τ` with the unitary transformation
-`OrthonormalBasis.sphereCentralizer e u` sending `e₀` to `u` gives a continuous local frame sending
-`e₀` to `T`. So these frames are a lift of the orthonormal frame bundle along the circle
-(`TauCeti.OrthonormalFrameBundle.unitarySectionFrameLift`): the reduction of the structure group
-from `U(2)` to `U(1)` given by `T`. The vector `J T` is the second frame vector, and the planes
-orthogonal to `T` and `J T` carry the remaining rotation.
+*The circle reduction.* The unitary frames of $`J` sending $`e_0` to $`T`,
+$`\operatorname{unitaryFrames}(F, J, J_0) \cap \operatorname{sectionFrames}(F, T, e(0))`, are
+carried into themselves exactly by the unitary transformations of $`(\mathbb{R}^4, J_0)` fixing
+$`e_0`, the group the infimum of {name}`Subgroup.centralizer` of $`\{J_0\}` and
+{name}`MulAction.stabilizer` of $`e(0)`. Such a transformation also fixes $`e_1 = J_0 e_0`, so it is
+a rotation of the plane $`\langle e_2, e_3\rangle`: this is the circle $`U(1)` of matrices
+$`\operatorname{diag}(1, z)` in the complex coordinates of $`e`. The frames are locally trivial with
+this fibre
+({forward}`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_unitaryFrames_inter_sectionFrames`):
+over a neighbourhood with a continuous local unitary frame $`\tau`, the section read in $`\tau` is a
+continuous family $`u` of unit vectors of $`\mathbb{R}^4`, and composing $`\tau` with the unitary
+transformation {name}`OrthonormalBasis.sphereCentralizer` of $`e` and $`u` sending $`e_0` to $`u`
+gives a continuous local frame sending $`e_0` to $`T`. So these frames are a lift of the orthonormal
+frame bundle along the circle ({forward}`TauCeti.OrthonormalFrameBundle.unitarySectionFrameLift`):
+the reduction of the structure group from $`U(2)` to $`U(1)` given by $`T`. The vector $`J T` is the
+second frame vector, and the planes orthogonal to $`T` and $`J T` carry the remaining rotation.
 
-**The canonical `Spinᶜ` structure.** Restricting the lift `TauCeti.unitarySpinCLift` of `U(2)` to
-the circle gives a lift `TauCeti.unitarySectionSpinCLift` of the circle to `Spinᶜ(4)`, and the
-`Spinᶜ` structure it induces from the circle reduction
-(`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructure`) is equivalent to the canonical
-`Spinᶜ` structure of `J` (`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructureEquiv`), by
-`[p, h] ↦ [p, 1] • h` on the points over a frame `p` of the reduction. So the canonical `Spinᶜ`
-structure of `J` is determined by the circle bundle of frames adapted to `T` and by the restriction
-of the lift to the circle. In the complex coordinates of `e` the circle consists of the matrices
-`diag (1, z)`, on which the lift is the `Spinᶜ` lift of the rotations of the plane `⟨e₂, e₃⟩`
-(`OrthonormalBasis.spinCUnitary_unitaryTorusHom_mulSingle_one`).
+*The canonical $`\operatorname{Spin}^c` structure.* Restricting the lift
+{name}`TauCeti.unitarySpinCLift` of $`U(2)` to the circle gives a lift
+{forward}`TauCeti.unitarySectionSpinCLift` of the circle to $`\operatorname{Spin}^c(4)`, and the
+$`\operatorname{Spin}^c` structure it induces from the circle reduction
+({forward}`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructure`) is equivalent to the
+canonical $`\operatorname{Spin}^c` structure of $`J`
+({forward}`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructureEquiv`), by
+$`[p, h] \mapsto [p, 1] \cdot h` on the points over a frame $`p` of the reduction. So the canonical
+$`\operatorname{Spin}^c` structure of $`J` is determined by the circle bundle of frames adapted to
+$`T` and by the restriction of the lift to the circle. In the complex coordinates of $`e` the circle
+consists of the matrices $`\operatorname{diag}(1, z)`, on which the lift is the
+$`\operatorname{Spin}^c` lift of the rotations of the plane $`\langle e_2, e_3\rangle`
+({name}`OrthonormalBasis.spinCUnitary_unitaryTorusHom_mulSingle_one`).
 
-The intended application is a product `X = S¹ × Y` with `T = ∂ₛ`, where the plane field
-`ξ ⊆ TY` orthogonal to `J ∂ₛ` carries its own `Spinᶜ` structure
-(`TauCeti.OrthonormalFrameBundle.planeFieldSpinCStructure`).
+The intended application is a product $`X = S^1 \times Y` with $`T = \partial_s`, where the plane
+field $`\xi \subseteq TY` orthogonal to $`J \partial_s` carries its own $`\operatorname{Spin}^c`
+structure
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.PlaneField.Basic")}`TauCeti.OrthonormalFrameBundle.planeFieldSpinCStructure`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.unitarySectionFrameLift`: the unitary frames sending `e₀` to a
-  unit section, as a lift of the orthonormal frame bundle along the circle `U(1) ⊆ U(2) ⊆ SO(4)`.
-* `TauCeti.unitarySectionSpinCLift`: the restriction of `TauCeti.unitarySpinCLift` to the unitary
-  transformations fixing `e₀`.
-* `TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructure`: the `Spinᶜ` structure induced
-  from the circle reduction by that lift.
-* `TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructureEquiv`: its equivalence with the
-  canonical `Spinᶜ` structure of `J`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitarySectionFrameLift`: the unitary frames sending
+  $`e_0` to a unit section, as a lift of the orthonormal frame bundle along the circle
+  $`U(1) \subseteq U(2) \subseteq \operatorname{SO}(4)`.
+* {forward}`TauCeti.unitarySectionSpinCLift`: the restriction of {name}`TauCeti.unitarySpinCLift` to
+  the unitary transformations fixing $`e_0`.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructure`: the
+  $`\operatorname{Spin}^c` structure induced from the circle reduction by that lift.
+* {forward}`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructureEquiv`: its equivalence with
+  the canonical $`\operatorname{Spin}^c` structure of $`J`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_unitaryFrames_inter_sectionFrames`:
-  the unitary frames sending `e₀` to a continuous unit section are locally trivial with fibre the
+* {forward}`TauCeti.OrthonormalFrameBundle.isLocallyTrivialReduction_unitaryFrames_inter_sectionFrames`:
+  the unitary frames sending $`e_0` to a continuous unit section are locally trivial with fibre the
   circle.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5 (reduction and extension of the structure group).
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
-  809–822 (the canonical `Spinᶜ` structure of a symplectic four-manifold).
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
+  809–822 (the canonical $`\operatorname{Spin}^c` structure of a symplectic four-manifold).
 -/
 
 public section
@@ -93,9 +103,9 @@ variable {J₀ : unitary (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace �
   (h₀ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 0) = e 1)
   (h₂ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 2) = e 3)
 
-/-- **The `Spinᶜ` lift of the unitary transformations fixing `e₀`**: the restriction of the lift
-`TauCeti.unitarySpinCLift` of `U(ℝ⁴, J₀)` to the subgroup fixing `e₀`, the circle of rotations of
-the plane `⟨e₂, e₃⟩`. -/
+/-- *The $`\operatorname{Spin}^c` lift of the unitary transformations fixing $`e_0`*: the
+restriction of the lift {name}`TauCeti.unitarySpinCLift` of $`U(\mathbb{R}^4, J_0)` to the subgroup
+fixing $`e_0`, the circle of rotations of the plane $`\langle e_2, e_3\rangle`. -/
 def unitarySectionSpinCLift :
     (Subgroup.centralizer {J₀} ⊓
         MulAction.stabilizer
@@ -104,7 +114,8 @@ def unitarySectionSpinCLift :
       spinCGroup (realCliffordForm 4 0) (nondegenerate_realCliffordForm 4 0).ne_zero :=
   (unitarySpinCLift hJ₀ e h₀ h₂).comp (Subgroup.inclusion inf_le_left)
 
-/-- `unitarySectionSpinCLift g` is the lift of `g` as an element of `U(ℝ⁴, J₀)`. -/
+/-- {forward_lean}`unitarySectionSpinCLift g` is the lift of {lean}`g` as an element of
+$`U(\mathbb{R}^4, J_0)`. -/
 @[simp]
 theorem unitarySectionSpinCLift_apply
     (g : (Subgroup.centralizer {J₀} ⊓
@@ -115,12 +126,13 @@ theorem unitarySectionSpinCLift_apply
       unitarySpinCLift hJ₀ e h₀ h₂ (Subgroup.inclusion inf_le_left g) :=
   (rfl)
 
-/-- The lift of the unitary transformations fixing `e₀` is continuous. -/
+/-- The lift of the unitary transformations fixing $`e_0` is continuous. -/
 theorem continuous_unitarySectionSpinCLift : Continuous (unitarySectionSpinCLift hJ₀ e h₀ h₂) :=
   (continuous_unitarySpinCLift hJ₀ e h₀ h₂).comp (continuous_inclusion inf_le_left)
 
-/-- `unitarySectionSpinCLift` lifts the inclusion of the unitary transformations fixing `e₀` into
-the linear automorphisms of `ℝ⁴` along the rotation homomorphism of `Spinᶜ(4)`. -/
+/-- {name}`unitarySectionSpinCLift` lifts the inclusion of the unitary transformations fixing $`e_0`
+into the linear automorphisms of $`\mathbb{R}^4` along the rotation homomorphism of
+$`\operatorname{Spin}^c(4)`. -/
 theorem toSpecialOrthogonal_comp_unitarySectionSpinCLift :
     ((QuadraticMap.specialOrthogonalGroup (realCliffordForm 4 0)).subtype.comp
         (spinCGroup.toSpecialOrthogonal (realCliffordForm 4 0) _)).comp
@@ -147,11 +159,12 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [ContinuousFiberNorm F E] {J : ∀ b, E b ≃ₗᵢ[ℝ] E b}
   {J₀ : unitary (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4))} {T : ∀ b, E b}
 
-/-- **The unitary frames sending `e₀` to a continuous unit section are locally trivial.** For a
+/-- *The unitary frames sending $`e_0` to a continuous unit section are locally trivial.* For a
 rank-four bundle with continuous fibre norms, a continuous fibrewise orthogonal complex structure
-`J`, a continuous section `T` of unit vectors and a unitary frame `e` of the model complex
-structure `J₀`, the unitary frames of `J` sending `e₀` to `T` are a locally trivial reduction of
-the orthonormal frame bundle to the unitary transformations of `(ℝ⁴, J₀)` fixing `e₀`. -/
+{lean}`J`, a continuous section {lean}`T` of unit vectors and a unitary frame {lean}`e` of the model
+complex structure {lean}`J₀`, the unitary frames of {lean}`J` sending $`e_0` to {lean}`T` are a
+locally trivial reduction of the orthonormal frame bundle to the unitary transformations of
+$`(\mathbb{R}^4, J_0)` fixing $`e_0`. -/
 theorem isLocallyTrivialReduction_unitaryFrames_inter_sectionFrames
     (hJ : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, J v.proj v.snd⟩ : TotalSpace F E))
     (hJ₂ : ∀ b v, J b (J b v) = -v)
@@ -223,10 +236,11 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   (h₂ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 2) = e 3)
   (hT : Continuous fun x ↦ (⟨x, T x⟩ : TotalSpace F E)) (hT₁ : ∀ x, ‖T x‖ = 1)
 
-/-- **The unitary frames sending `e₀` to a unit section**, as a lift of the orthonormal frame
-bundle along the unitary transformations of `(ℝ⁴, J₀)` fixing `e₀`, the circle of rotations of the
-plane `⟨e₂, e₃⟩`: the reduction of the structure group from `U(2)` to `U(1)` given by a continuous
-unit section `T` of a rank-four bundle with a continuous fibrewise orthogonal complex structure. -/
+/-- *The unitary frames sending $`e_0` to a unit section*, as a lift of the orthonormal frame bundle
+along the unitary transformations of $`(\mathbb{R}^4, J_0)` fixing $`e_0`, the circle of rotations
+of the plane $`\langle e_2, e_3\rangle`: the reduction of the structure group from $`U(2)` to
+$`U(1)` given by a continuous unit section {lean}`T` of a rank-four bundle with a continuous
+fibrewise orthogonal complex structure. -/
 @[expose] def unitarySectionFrameLift :
     OrthonormalFrameLift F E 4
       ↥(Subgroup.centralizer {J₀} ⊓
@@ -259,7 +273,7 @@ theorem unitarySectionFrameLift_toFrame
 
 end Lift
 
-/-! ### The canonical `Spinᶜ` structure from the circle reduction -/
+/-! ### The canonical $`\operatorname{Spin}^c` structure from the circle reduction -/
 
 section SpinC
 
@@ -277,10 +291,11 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   (h₂ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (e 2) = e 3)
   (hT : Continuous fun x ↦ (⟨x, T x⟩ : TotalSpace F E)) (hT₁ : ∀ x, ‖T x‖ = 1)
 
-/-- **The `Spinᶜ` structure of the circle reduction**: the `Spinᶜ` structure induced from the
-unitary frames sending `e₀` to the unit section `T` by the lift `TauCeti.unitarySectionSpinCLift`
-of the circle to `Spinᶜ(4)`. It is equivalent to the canonical `Spinᶜ` structure of `J`
-(`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructureEquiv`). -/
+/-- *The $`\operatorname{Spin}^c` structure of the circle reduction*: the $`\operatorname{Spin}^c`
+structure induced from the unitary frames sending $`e_0` to the unit section {lean}`T` by the lift
+{name}`TauCeti.unitarySectionSpinCLift` of the circle to $`\operatorname{Spin}^c(4)`. It is
+equivalent to the canonical $`\operatorname{Spin}^c` structure of {lean}`J`
+({forward}`TauCeti.OrthonormalFrameBundle.unitarySectionSpinCStructureEquiv`). -/
 @[expose] def unitarySectionSpinCStructure : SpinCStructure F E 4 :=
   (unitarySectionFrameLift hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁).extendSpinC
     (unitarySectionSpinCLift hJ₀ e h₀ h₂) (continuous_unitarySectionSpinCLift hJ₀ e h₀ h₂)
@@ -292,14 +307,15 @@ private def toUnitaryFrame {x : X}
     (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x :=
   ⟨p.val, p.property.1⟩
 
-/-- The point of the canonical `Spinᶜ` structure over a frame of the circle reduction. -/
+/-- The point of the canonical $`\operatorname{Spin}^c` structure over a frame of the circle
+reduction. -/
 private def toCanonicalSpinC (x : X)
     (p : (unitarySectionFrameLift hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁).P x) :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).P x :=
   canonicalSpinCStructureInl hJ hJ₂ hJ₀ hF e h₀ h₂ (toUnitaryFrame hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁ p)
 
-/-- `toUnitaryFrame` is equivariant along the inclusion of the circle into `U(ℝ⁴, J₀)`: both
-sides are the frame of `p` composed with `g`. -/
+/-- {name}`toUnitaryFrame` is equivariant along the inclusion of the circle into
+$`U(\mathbb{R}^4, J_0)`: both sides are the frame of {lean}`p` composed with {lean}`g`. -/
 private theorem toUnitaryFrame_smul {x : X}
     (p : (unitarySectionFrameLift hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁).P x)
     (g : (Subgroup.centralizer {J₀} ⊓
@@ -353,11 +369,12 @@ private theorem continuous_toCanonicalSpinC :
     rfl
   exact (continuous_canonicalSpinCStructureInl hJ hJ₂ hJ₀ hF e h₀ h₂).comp hincl
 
-/-- **The canonical `Spinᶜ` structure from a unit section.** For a rank-four bundle with a
-continuous fibrewise orthogonal complex structure `J` and a continuous unit section `T`, the
-`Spinᶜ` structure induced from the unitary frames sending `e₀` to `T` by the lift of the circle
-`TauCeti.unitarySectionSpinCLift` is equivalent to the canonical `Spinᶜ` structure of `J`, by
-`[p, h] ↦ [p, 1] • h` (`unitarySectionSpinCStructureEquiv_toEquiv_mk`). -/
+/-- *The canonical $`\operatorname{Spin}^c` structure from a unit section.* For a rank-four bundle
+with a continuous fibrewise orthogonal complex structure {lean}`J` and a continuous unit section
+{lean}`T`, the $`\operatorname{Spin}^c` structure induced from the unitary frames sending $`e_0` to
+{lean}`T` by the lift of the circle {name}`TauCeti.unitarySectionSpinCLift` is equivalent to the
+canonical $`\operatorname{Spin}^c` structure of {lean}`J`, by $`[p, h] \mapsto [p, 1] \cdot h`
+({forward}`unitarySectionSpinCStructureEquiv_toEquiv_mk`). -/
 def unitarySectionSpinCStructureEquiv :
     (unitarySectionSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁).Equiv
       (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂) :=
@@ -370,9 +387,9 @@ def unitarySectionSpinCStructureEquiv :
     (continuous_toCanonicalSpinC hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁)
     fun x _ ↦ toFrame_canonicalSpinCStructureInl hJ hJ₂ hJ₀ hF e h₀ h₂ x _
 
-/-- The equivalence `unitarySectionSpinCStructureEquiv` sends the point `[p, h]` over a frame `p`
-of the circle reduction to `[p, 1] • h`, where `[p, 1]` is the point of the canonical `Spinᶜ`
-structure over the unitary frame `p`. -/
+/-- The equivalence {name}`unitarySectionSpinCStructureEquiv` sends the point $`[p, h]` over a frame
+{lean}`p` of the circle reduction to $`[p, 1] \cdot h`, where $`[p, 1]` is the point of the
+canonical $`\operatorname{Spin}^c` structure over the unitary frame {lean}`p`. -/
 @[simp]
 theorem unitarySectionSpinCStructureEquiv_toEquiv_mk (x : X)
     (p : (unitarySectionFrameLift hJ hJ₂ hJ₀ hF e h₀ h₂ hT hT₁).P x)

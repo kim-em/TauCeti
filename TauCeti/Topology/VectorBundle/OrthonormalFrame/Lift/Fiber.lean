@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frame map of a lift into the orthonormal frame principal bundle
 
-A lift `s` of the orthonormal frame bundle of `E` along `ρ : K →* GL(ℝⁿ)`
-(`TauCeti.OrthonormalFrameLift`) attaches to each point `p` of its principal bundle over `b` an
-orthonormal frame `s.frameAt p : ℝⁿ ≃ E b`. This file reads that frame as a point of the fibre over
-`b` of the orthonormal frame principal bundle `TauCeti.OrthonormalFrameBundle.Fiber ℝ F E ℝⁿ`,
-whose structure group is the orthogonal group `unitary (ℝⁿ →L[ℝ] ℝⁿ)`
-(`TauCeti.OrthonormalFrameLift.frameFiber`). The result is a family of maps between the fibres of
-two principal bundles over the same base, the form in which maps of principal bundles enter the
-smooth theory (connection forms are pulled back along them).
+A lift $`s` of the orthonormal frame bundle of $`E` along $`\rho`, a monoid homomorphism from $`K`
+to $`GL(\mathbb{R}^n)` ({name}`TauCeti.OrthonormalFrameLift`) attaches to each point $`p` of its
+principal bundle over $`b` an orthonormal frame
+$`\operatorname{frameAt}(s, p) : \mathbb{R}^n \simeq E(b)`. This file reads that frame as a point of
+the fibre over $`b` of the orthonormal frame principal bundle
+{name}`TauCeti.OrthonormalFrameBundle.Fiber` with arguments $`\mathbb{R}`, $`F`, $`E` and
+$`\mathbb{R}^n`, whose structure group is the orthogonal group, the {name}`unitary` elements of
+the continuous $`\mathbb{R}`-linear endomorphisms of $`\mathbb{R}^n`
+({forward}`TauCeti.OrthonormalFrameLift.frameFiber`). The result is a family
+of maps between the fibres of two principal bundles over the same base, the form in which maps of
+principal bundles enter the smooth theory (connection forms are pulled back along them).
 
-When `ρ` acts through orthogonal transformations `u`, the frame map is equivariant along `u`
-(`TauCeti.OrthonormalFrameLift.frameFiber_op_smul`).
+When $`\rho` acts through orthogonal transformations $`u`, the frame map is equivariant along $`u`
+({forward}`TauCeti.OrthonormalFrameLift.frameFiber_op_smul`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.frameFiber`: the frame of a point of the principal bundle of a
-  lift, as a point of the orthonormal frame principal bundle.
+* {forward}`TauCeti.OrthonormalFrameLift.frameFiber`: the frame of a point of the principal bundle
+  of a lift, as a point of the orthonormal frame principal bundle.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameLift.frameFiber_op_smul`: equivariance of the frame map.
+* {forward}`TauCeti.OrthonormalFrameLift.frameFiber_op_smul`: equivariance of the frame map.
 -/
 
 public section
@@ -46,9 +52,9 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type*}
   [∀ x, InnerProductSpace ℝ (E x)] {n : ℕ}
   {K : Type*} [Group K] [TopologicalSpace K] {ρ : K →* (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ)}
 
-/-- The frame map of a lift `s` of the orthonormal frame bundle, as a fibrewise map from the
-principal bundle of `s` to the orthonormal frame principal bundle: a point `p` over `x` goes to its
-frame `s.frameAt p`, a point of the fibre over `x`. -/
+/-- The frame map of a lift {lean}`s` of the orthonormal frame bundle, as a fibrewise map from the
+principal bundle of {lean}`s` to the orthonormal frame principal bundle: a point {lean}`p` over
+{lean}`x` goes to its frame {lean}`s.frameAt p`, a point of the fibre over {lean}`x`. -/
 def frameFiber (s : OrthonormalFrameLift F E n K ρ) (x : X) (p : s.P x) :
     OrthonormalFrameBundle.Fiber ℝ F E (EuclideanSpace ℝ (Fin n)) x :=
   .ofFrame (s.frameAt p)
@@ -58,8 +64,9 @@ theorem frame_frameFiber (s : OrthonormalFrameLift F E n K ρ) {x : X} (p : s.P 
     (s.frameFiber x p).frame = s.frameAt p :=
   (rfl)
 
-/-- **Equivariance of the frame map.** If `u g` is an orthogonal transformation of `ℝⁿ` acting as
-`ρ g` for each `g`, then the frame of `p • g` is the frame of `p` acted on by `u g`. -/
+/-- *Equivariance of the frame map.* If {lean}`u g` is an orthogonal transformation of
+$`\mathbb{R}^n` acting as {lean}`ρ g` for each {lean}`g`, then the frame of $`p \cdot g` is the
+frame of {lean}`p` acted on by {lean}`u g`. -/
 theorem frameFiber_op_smul (s : OrthonormalFrameLift F E n K ρ)
     {u : K → unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))}
     (hu : ∀ g v, (u g : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))

@@ -6,28 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.BundleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundle maps between Whitney sums
 
-The atlas trivializations of a Whitney sum `E₁ ×ᵇ E₂` are the products `e₁.prod e₂` of atlas
-trivializations of the summands. Over the base set of such a product, its coordinate maps act
-componentwise: `(e₁.prod e₂).continuousLinearMapAt 𝕜 x` is the product map of
-`e₁.continuousLinearMapAt 𝕜 x` and `e₂.continuousLinearMapAt 𝕜 x`
-(`Bundle.Trivialization.continuousLinearMapAt_prod`), and likewise for the inverse coordinate
-maps `symmL` (`Bundle.Trivialization.symmL_prod`). Outside the base set this fails: there the left
-side is `0`, while the base point may still lie in the base set of one of the two factors.
+The atlas trivializations of a Whitney sum $`E_1 \times^{\mathrm{b}} E_2` are the products
+$`\operatorname{prod}(e_1, e_2)` of atlas trivializations of the summands. Over the base set of such
+a product, its coordinate maps act componentwise:
+$`\operatorname{continuousLinearMapAt}(\operatorname{prod}(e_1, e_2), \Bbbk, x)` is the product map
+of $`\operatorname{continuousLinearMapAt}(e_1, \Bbbk, x)` and
+$`\operatorname{continuousLinearMapAt}(e_2, \Bbbk, x)`
+({forward}`Bundle.Trivialization.continuousLinearMapAt_prod`), and likewise for the inverse
+coordinate maps {forward_lean (ns := Bundle.Trivialization)}`symmL`
+({forward}`Bundle.Trivialization.symmL_prod`). Outside the base set this fails: there the left side
+is $`0`, while the base point may still lie in the base set of one of the two factors.
 
-So the chart expressions of a componentwise bundle map `(A y).prodMap (B y)` between Whitney sums
-are the pairs of chart expressions of `A` and `B`, and the product of two bundle maps continuous in
-charts is continuous in charts (`TauCeti.IsContinuousBundleMap.prodMap`).
+So the chart expressions of a componentwise bundle map {name}`ContinuousLinearMap.prodMap` of
+$`A(y)` and $`B(y)` between Whitney sums are the pairs of chart expressions of $`A` and $`B`, and
+the product of two bundle maps continuous in charts is continuous in charts
+({forward}`TauCeti.IsContinuousBundleMap.prodMap`).
 
 ## Main results
 
-* `Bundle.Trivialization.continuousLinearMapAt_prod`, `Bundle.Trivialization.symmL_prod`: the
-  coordinate maps of a product trivialization over its base set.
-* `TauCeti.IsContinuousBundleMap.prodMap`: componentwise bundle maps between Whitney sums are
-  continuous in charts when both components are.
+* {forward}`Bundle.Trivialization.continuousLinearMapAt_prod`,
+  {forward}`Bundle.Trivialization.symmL_prod`: the coordinate maps of a product trivialization over
+  its base set.
+* {forward}`TauCeti.IsContinuousBundleMap.prodMap`: componentwise bundle maps between Whitney sums
+  are continuous in charts when both components are.
 -/
 
 public section
@@ -81,9 +89,10 @@ variable {𝕜 M N F₁ F₂ F₁' F₂' : Type*} [NontriviallyNormedField 𝕜]
   [FiberBundle F₁' E₁'] [VectorBundle 𝕜 F₁' E₁'] [FiberBundle F₂' E₂'] [VectorBundle 𝕜 F₂' E₂']
   {ψ : N → M}
 
-/-- **Componentwise bundle maps between Whitney sums.** If the bundle maps
-`A y : E₁ (ψ y) → E₁' y` and `B y : E₂ (ψ y) → E₂' y` covering `ψ` are continuous in charts, then
-so is the componentwise bundle map `(A y).prodMap (B y) : (E₁ ×ᵇ E₂) (ψ y) → (E₁' ×ᵇ E₂') y`. -/
+/-- *Componentwise bundle maps between Whitney sums.* If the bundle maps
+$`A(y) : E_1(\psi(y)) \to E_1'(y)` and $`B(y) : E_2(\psi(y)) \to E_2'(y)` covering {lean}`ψ` are
+continuous in charts, then so is the componentwise bundle map
+{lean}`fun y ↦ ((A y).prodMap (B y) : (E₁ ×ᵇ E₂) (ψ y) → (E₁' ×ᵇ E₂') y)`. -/
 theorem IsContinuousBundleMap.prodMap {A : ∀ y, E₁ (ψ y) →L[𝕜] E₁' y}
     {B : ∀ y, E₂ (ψ y) →L[𝕜] E₂' y} (hA : IsContinuousBundleMap 𝕜 F₁ F₁' ψ A)
     (hB : IsContinuousBundleMap 𝕜 F₂ F₂' ψ B) :

@@ -10,34 +10,37 @@ public import TauCeti.Topology.FiberBundle.Prod
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney
 public import TauCeti.Topology.VectorBundle.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of a direct sum of complex line bundles
 
-Let `L₀, …, L_r` be complex line bundles over a common base `B`. Their direct sum
-`L₀ ⊕ ⋯ ⊕ L_r`, the fibrewise product `fun b ↦ ∀ j, L j b` (`VectorBundle.pi`), is a complex
-vector bundle of rank `r + 1`, and its Euler class is the product of the first Chern classes of the
-lines:
+Let $`L_0, \ldots, L_r` be complex line bundles over a common base $`B`. Their direct sum
+$`L_0 \oplus \cdots \oplus L_r`, the fibrewise product $`b \mapsto \prod_{j} L(j, b)`
+({name}`VectorBundle.pi`), is a complex vector bundle of rank $`r + 1`, and its Euler class is the
+product of the first Chern classes of the lines:
 
-`e(L₀ ⊕ ⋯ ⊕ L_r) = c₁(L₀) ⌣ ⋯ ⌣ c₁(L_r)`
+$`e(L_0 \oplus \cdots \oplus L_r) = c_1(L_0) \smile \cdots \smile c_1(L_r)`
 
-(`TauCeti.complexEulerClass_pi_of_finrank_eq_one`), the iterated cup product
-`TopCat.degreeTwoCupMultilinear` of the classes `c₁(Lⱼ) ∈ H²(B; ℤ)`
-(`TauCeti.firstChernClass`). This is the Whitney product formula
-(`TauCeti.complexEulerClass_prod`) iterated: the direct sum of `r + 2` lines splits as the first
-line plus the direct sum of the others.
+({forward}`TauCeti.complexEulerClass_pi_of_finrank_eq_one`), the iterated cup product
+{name}`TopCat.degreeTwoCupMultilinear` of the classes $`c_1(L_j) \in H^2(B; \mathbb{Z})`
+({name}`TauCeti.firstChernClass`). This is the Whitney product formula
+({name}`TauCeti.complexEulerClass_prod`) iterated: the direct sum of $`r + 2` lines splits as the
+first line plus the direct sum of the others.
 
 As for the Whitney product formula, the base, the fibres and the model fibres lie in the lowest
 universe.
 
 ## Main results
 
-* `TauCeti.complexEulerClass_pi_of_finrank_eq_one`: the Euler class of a direct sum of complex line
-  bundles is the iterated cup product of their first Chern classes.
+* {forward}`TauCeti.complexEulerClass_pi_of_finrank_eq_one`: the Euler class of a direct sum of
+  complex line bundles is the iterated cup product of their first Chern classes.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the Whitney product formula and the top Chern class of a sum of lines).
 -/
 
@@ -51,10 +54,10 @@ namespace TauCeti
 
 variable {B : Type} [TopologicalSpace B]
 
-/-- **The Euler class of a direct sum of complex line bundles is the product of their first Chern
-classes.** For complex line bundles `L₀, …, L_r` over a common base, the direct sum
-`L₀ ⊕ ⋯ ⊕ L_r = fun b ↦ ∀ j, L j b` has Euler class
-`e(L₀ ⊕ ⋯ ⊕ L_r) = c₁(L₀) ⌣ ⋯ ⌣ c₁(L_r)`. -/
+/-- *The Euler class of a direct sum of complex line bundles is the product of their first Chern
+classes.* For complex line bundles $`L_0, \ldots, L_r` over a common base, the direct sum
+$`L_0 \oplus \cdots \oplus L_r`, that is {lean}`fun b ↦ ∀ j, L j b`, has Euler class
+$`e(L_0 \oplus \cdots \oplus L_r) = c_1(L_0) \smile \cdots \smile c_1(L_r)`. -/
 theorem complexEulerClass_pi_of_finrank_eq_one {r : ℕ} {F : Fin (r + 1) → Type}
     [∀ j, NormedAddCommGroup (F j)] [∀ j, NormedSpace ℝ (F j)] [∀ j, NormedSpace ℂ (F j)]
     [∀ j, IsScalarTower ℝ ℂ (F j)] [∀ j, FiniteDimensional ℂ (F j)]

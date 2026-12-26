@@ -9,38 +9,41 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres and linear charts of pullback bundles
 
-The fibres of `f *ᵖ E` inherit their additive group, topological module, normed and inner product
-structures and their scalar towers from `E (f x)`. Mathlib supplies the additive monoid and module
-structures. The topological group structures let fibrewise linear equivalences between pullbacks,
-such as the pullback `x ↦ e (f x)` of a family of fibrewise linear equivalences `e`, induce maps of
-total spaces with continuous inverses. The normed instances and the completeness of the fibres
-allow the orthonormal frame bundle and the Grassmann bundle of a pullback to use exactly the
-original fibre metrics, with no transport or renorming. The topology of
+The fibres of {forward_lean}`f *ᵖ E` inherit their additive group, topological module, normed and
+inner product structures and their scalar towers from $`E(f(x))`. Mathlib supplies the additive
+monoid and module structures. The topological group structures let fibrewise linear equivalences
+between pullbacks, such as the pullback $`x \mapsto e(f(x))` of a family of fibrewise linear
+equivalences $`e`, induce maps of total spaces with continuous inverses. The normed instances and
+the completeness of the fibres allow the orthonormal frame bundle and the Grassmann bundle of a
+pullback to use exactly the original fibre metrics, with no transport or renorming. The topology of
 the fibre norm is Mathlib's pullback fibre topology itself, not merely equal to it after unfolding,
-so Mathlib's `FiberBundle.pullback` and `VectorBundle.pullback` apply to statements that take the
-fibre topology from the norm, such as those about smooth sections with fibre inner products over an
-open subset. A pulled-back
-linear trivialization also induces the original fibre equivalence at the image point
-(`Bundle.Trivialization.linearEquivAt_pullback`, `Bundle.Trivialization.linearMapAt_pullback`,
-`Bundle.Trivialization.continuousLinearEquivAt_pullback` and
-`Bundle.Trivialization.continuousLinearMapAt_pullback`), and reads coordinates back into the fibre
-as the original one does (`Bundle.Trivialization.symm_pullback`,
-`Bundle.Trivialization.pullback_symmL_apply`). The continuous linear transition between two
+so Mathlib's {name}`FiberBundle.pullback` and {name}`VectorBundle.pullback` apply to statements that
+take the fibre topology from the norm, such as those about smooth sections with fibre inner products
+over an open subset. A pulled-back linear trivialization also induces the original fibre equivalence
+at the image point ({forward}`Bundle.Trivialization.linearEquivAt_pullback`,
+{forward}`Bundle.Trivialization.linearMapAt_pullback`,
+{forward}`Bundle.Trivialization.continuousLinearEquivAt_pullback` and
+{forward}`Bundle.Trivialization.continuousLinearMapAt_pullback`), and reads coordinates back into
+the fibre as the original one does ({forward}`Bundle.Trivialization.symm_pullback`,
+{forward}`Bundle.Trivialization.pullback_symmL_apply`). The continuous linear transition between two
 pulled-back charts is the original transition at the image point
-(`Bundle.Trivialization.coordChangeL_pullback`). Restricting a chart whose source lies in the base
-set of a trivialization to an open subset gives a chart whose source lies in the base set of the
-trivialization pulled back along the inclusion
-(`Bundle.Trivialization.subtypeRestr_source_subset_pullback_baseSet`). The pullbacks of
-trivializations along the two projections of a product have the product of their base sets as
-the intersection of their base sets (`Bundle.Trivialization.prod_baseSet_eq_inter_pullback`).
+({forward}`Bundle.Trivialization.coordChangeL_pullback`). Restricting a chart whose source lies in
+the base set of a trivialization to an open subset gives a chart whose source lies in the base set
+of the trivialization pulled back along the inclusion
+({forward}`Bundle.Trivialization.subtypeRestr_source_subset_pullback_baseSet`). The pullbacks of
+trivializations along the two projections of a product have the product of their base sets as the
+intersection of their base sets ({forward}`Bundle.Trivialization.prod_baseSet_eq_inter_pullback`).
 Hom coordinates between pullbacks by two different base maps agree with the original source and
-target coordinates (`ContinuousLinearMap.inCoordinates_pullback_of_mem`), and so do the
+target coordinates ({forward}`ContinuousLinearMap.inCoordinates_pullback_of_mem`), and so do the
 coordinates of a bilinear form on the fibres of two pullbacks along the same map
-(`ContinuousLinearMap.inCoordinates_pullback_of_mem₂`).
+({forward}`ContinuousLinearMap.inCoordinates_pullback_of_mem₂`).
 -/
 
 public section
@@ -74,10 +77,10 @@ instance instIsScalarTower {R S : Type*} [Semiring R] [Semiring S] [SMul R S]
     [∀ b, IsScalarTower R S (E b)] (x : B') : IsScalarTower R S ((f *ᵖ E) x) :=
   inferInstanceAs (IsScalarTower R S (E (f x)))
 
-/-- A pullback fibre carries the normed additive group structure of the original fibre. Its
-topology is Mathlib's pullback fibre topology `instTopologicalSpacePullback`, the one in which
-`FiberBundle.pullback` is stated, so that the pullback of a bundle with normed fibres is a fibre
-bundle for the topology of the fibre norms. -/
+/-- A pullback fibre carries the normed additive group structure of the original fibre. Its topology
+is Mathlib's pullback fibre topology {name}`instTopologicalSpacePullback`, the one in which
+{name}`FiberBundle.pullback` is stated, so that the pullback of a bundle with normed fibres is a
+fibre bundle for the topology of the fibre norms. -/
 instance instNormedAddCommGroup [∀ b, NormedAddCommGroup (E b)] (x : B') :
     NormedAddCommGroup ((f *ᵖ E) x) :=
   letI : NormedAddCommGroup ((f *ᵖ E) x) := inferInstanceAs (NormedAddCommGroup (E (f x)))
@@ -226,8 +229,9 @@ end Bundle.Trivialization
 
 namespace Bundle.Trivialization
 
-/-- If the source of a chart `c` lies in the base set of a frame `t`, the source of its
-restriction `c|_U` lies in the base set of the pullback of `t` along the inclusion `U → M`. -/
+/-- If the source of a chart {lean}`c` lies in the base set of a frame {lean}`t`, the source of its
+restriction $`c|_U` lies in the base set of the pullback of {lean}`t` along the inclusion
+$`U \to M`. -/
 theorem subtypeRestr_source_subset_pullback_baseSet {E M F : Type*} [TopologicalSpace E]
     [TopologicalSpace M] [TopologicalSpace F]
     {V : M → Type*} [∀ x, Nonempty (V x)] [TopologicalSpace (TotalSpace F V)]
@@ -238,8 +242,9 @@ theorem subtypeRestr_source_subset_pullback_baseSet {E M F : Type*} [Topological
   rw [OpenPartialHomeomorph.subtypeRestr_source, pullback_baseSet]
   exact Set.preimage_mono hct
 
-/-- The product of the base sets of trivializations `t` over `B` and `t'` over `B'` is the
-intersection of the base sets of their pullbacks along the two projections of `B × B'`. -/
+/-- The product of the base sets of trivializations {lean}`t` over {lean}`B` and {lean}`t'` over
+{lean}`B'` is the intersection of the base sets of their pullbacks along the two projections of
+$`B \times B'`. -/
 theorem prod_baseSet_eq_inter_pullback {B B' F F' : Type*} [TopologicalSpace B]
     [TopologicalSpace B'] [TopologicalSpace F] [TopologicalSpace F'] {V : B → Type*}
     [∀ x, Nonempty (V x)] [TopologicalSpace (TotalSpace F V)] {W : B' → Type*}
@@ -295,7 +300,7 @@ variable {𝕜 B X F G K : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle 𝕜 G W]
   [FunLike K X B] [ContinuousMapClass K X B]
 
-/-- The coordinates of a bilinear form on the fibres of two pullbacks along `f` are its
+/-- The coordinates of a bilinear form on the fibres of two pullbacks along {lean}`f` are its
 coordinates as a bilinear form on the fibres of the original bundles at the image points, on the
 common chart domain. -/
 theorem inCoordinates_pullback_of_mem₂ (f : K) (x₀ x : X) (A : V (f x) →L[𝕜] W (f x) →L[𝕜] 𝕜)

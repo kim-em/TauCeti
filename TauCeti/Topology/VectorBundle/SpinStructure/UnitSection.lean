@@ -10,55 +10,61 @@ public import TauCeti.Topology.FiberBundle.Principal.Reduction
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.UnitSection
 public import TauCeti.Topology.VectorBundle.SpinStructure.Basic
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinC.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of a `Spinᶜ` structure adapted to a unit section
+# Points of a $`\mathrm{Spin}^c` structure adapted to a unit section
 
-Let `s` be a `Spinᶜ` structure of rank `n + 1` on a vector bundle `E` with fibre inner products,
-with principal `Spinᶜ(n + 1)`-bundle `P` and frame map `P → Fr(E)`, and let `σ` be a section of
-unit vectors of `E`. The points of `P` whose frames send the last coordinate vector `e_{n+1}` of
-`ℝⁿ⁺¹` to `σ` form the set `TauCeti.SpinCStructure.sectionPoints s σ`: the preimage under the frame
-map of the frames adapted to `σ` (`TauCeti.OrthonormalFrameBundle.sectionFrames`).
+Let $`s` be a $`\mathrm{Spin}^c` structure of rank $`n + 1` on a vector bundle $`E` with fibre inner
+products, with principal $`\mathrm{Spin}^c(n + 1)`-bundle $`P` and frame map
+$`P \to \operatorname{Fr}(E)`, and let $`\sigma` be a section of unit vectors of $`E`. The points of
+$`P` whose frames send the last coordinate vector $`e_{n+1}` of $`\mathbb{R}^{n+1}` to $`\sigma`
+form the set $`\operatorname{sectionPoints}(s, \sigma)`: the preimage under the frame map of the
+frames adapted to $`\sigma` ({name}`TauCeti.OrthonormalFrameBundle.sectionFrames`).
 
-For `E = W ⊕ ℝ` with the unit section of the trivial summand, these points are the structure-group
-step of restricting `s` to a `Spinᶜ` structure on `W`, as on the boundary of a manifold: an element
-`g` of `Spinᶜ(n + 1)` keeps an adapted point adapted exactly when its rotation fixes `e_{n+1}`
-(`TauCeti.SpinCStructure.smul_mem_sectionPoints_iff`), that is, when `g` lies in the last-vector
-stabilizer `CliffordAlgebra.realCliffordSpinCLastStabilizer n`, the image of
-`Spinᶜ(n) ⊆ Spinᶜ(n + 1)` (`CliffordAlgebra.range_realCliffordSpinCInclusion`).
+For $`E = W \oplus \mathbb{R}` with the unit section of the trivial summand, these points are the
+structure-group step of restricting $`s` to a $`\mathrm{Spin}^c` structure on $`W`, as on the
+boundary of a manifold: an element $`g` of $`\mathrm{Spin}^c(n + 1)` keeps an adapted point adapted
+exactly when its rotation fixes $`e_{n+1}`
+({forward}`TauCeti.SpinCStructure.smul_mem_sectionPoints_iff`), that is, when $`g` lies in the
+last-vector stabilizer {forward_lean}`CliffordAlgebra.realCliffordSpinCLastStabilizer n`, the image
+of $`\mathrm{Spin}^c(n) \subseteq \mathrm{Spin}^c(n + 1)`
+({name}`CliffordAlgebra.range_realCliffordSpinCInclusion`).
 
 For a continuous section of unit vectors, the adapted points are locally trivial with fibre this
-stabilizer, equivariantly: they are a locally trivial reduction of `P` to the stabilizer
-(`TauCeti.SpinCStructure.isLocallyTrivialReduction_sectionPoints`). Near a point `x`, a
-trivialization of `P` gives a continuous local section `p`; the section `σ` read in the frames of
-`p` is a continuous family `u` of unit vectors of `ℝⁿ⁺¹`; a continuous family `g` of
-elements of `Spinᶜ(n + 1)` whose rotations carry `e_{n+1}` to `u`
-(`CliffordAlgebra.exists_continuousOn_realCliffordSpinCGroupZero_toSpecialOrthogonal_last`)
-corrects `p` to the adapted local section `p • g`; and the adapted points are then trivial near
-`x` (`TauCeti.PrincipalBundle.isLocallyTrivialReduction_of_forall_exists_section`).
+stabilizer, equivariantly: they are a locally trivial reduction of $`P` to the stabilizer
+({forward}`TauCeti.SpinCStructure.isLocallyTrivialReduction_sectionPoints`). Near a point $`x`, a
+trivialization of $`P` gives a continuous local section $`p`; the section $`\sigma` read in the
+frames of $`p` is a continuous family $`u` of unit vectors of $`\mathbb{R}^{n+1}`; a continuous
+family $`g` of elements of $`\mathrm{Spin}^c(n + 1)` whose rotations carry $`e_{n+1}` to $`u`
+({name}`CliffordAlgebra.exists_continuousOn_realCliffordSpinCGroupZero_toSpecialOrthogonal_last`)
+corrects $`p` to the adapted local section $`p \cdot g`; and the adapted points are then trivial
+near $`x` ({name}`TauCeti.PrincipalBundle.isLocallyTrivialReduction_of_forall_exists_section`).
 
 So the fibres of the adapted points form a principal bundle with that structure group
-(`TauCeti.SpinCStructure.principalBundle_sectionPoints`, by
-`TauCeti.IsLocallyTrivialReduction.principalBundle`). The frames of `W` they carry are not
+({forward}`TauCeti.SpinCStructure.principalBundle_sectionPoints`, by
+{name}`TauCeti.IsLocallyTrivialReduction.principalBundle`). The frames of $`W` they carry are not
 constructed here.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.sectionPoints s σ`: the points of `s` whose frames send the last
-  coordinate vector to `σ`.
+* $`\operatorname{sectionPoints}(s, \sigma)`: the points of $`s` whose frames send the last
+  coordinate vector to $`\sigma`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.smul_mem_sectionPoints_iff`: `Spinᶜ(n + 1)` keeps an adapted point
-  adapted exactly through the last-vector stabilizer.
-* `TauCeti.SpinCStructure.isLocallyTrivialReduction_sectionPoints`: for a continuous unit section
-  the adapted points are locally trivial with fibre the stabilizer, equivariantly.
-* `TauCeti.SpinCStructure.principalBundle_sectionPoints`: the adapted points form a principal
-  bundle with structure group the stabilizer.
+* {forward}`TauCeti.SpinCStructure.smul_mem_sectionPoints_iff`: $`\mathrm{Spin}^c(n + 1)` keeps an
+  adapted point adapted exactly through the last-vector stabilizer.
+* {forward}`TauCeti.SpinCStructure.isLocallyTrivialReduction_sectionPoints`: for a continuous unit
+  section the adapted points are locally trivial with fibre the stabilizer, equivariantly.
+* {forward}`TauCeti.SpinCStructure.principalBundle_sectionPoints`: the adapted points form a
+  principal bundle with structure group the stabilizer.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §2 (restriction of Spin structures to hypersurfaces).
 -/
 
@@ -75,8 +81,8 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type*}
   [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAddCommGroup (E x)]
   [∀ x, InnerProductSpace ℝ (E x)] {n : ℕ} (s : SpinCStructure F E (n + 1)) (σ : ∀ x, E x)
 
-/-- The points of a `Spinᶜ` structure of rank `n + 1` whose frames send the last coordinate vector
-of `ℝⁿ⁺¹` to the section `σ`. -/
+/-- The points of a $`\mathrm{Spin}^c` structure of rank $`n + 1` whose frames send the last
+coordinate vector of $`\mathbb{R}^{n+1}` to the section {lean}`σ`. -/
 def sectionPoints : Set (TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P) :=
   s.toFrame ⁻¹'
     OrthonormalFrameBundle.sectionFrames F σ
@@ -84,22 +90,23 @@ def sectionPoints : Set (TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P) :=
 
 variable {s σ}
 
-/-- A point is adapted to `σ` when its frame sends the last coordinate vector to `σ`. -/
+/-- A point is adapted to {lean}`σ` when its frame sends the last coordinate vector to {lean}`σ`. -/
 @[simp]
 theorem mem_sectionPoints_iff {p : TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P} :
     p ∈ s.sectionPoints σ ↔
       (s.toFrame p).frame (WithLp.toLp 2 (Pi.single (Fin.last n) 1)) = σ (s.toFrame p).proj :=
   OrthonormalFrameBundle.mem_sectionFrames_iff
 
-/-- A point `p` over `x` is adapted exactly when its frame `s.frameAt p` sends the last coordinate
-vector to `σ x`. -/
+/-- A point {lean}`p` over {lean}`x` is adapted exactly when its frame {lean}`s.frameAt p` sends the
+last coordinate vector to {lean}`σ x`. -/
 theorem mk_mem_sectionPoints_iff {x : X} {p : s.P x} :
     (⟨x, p⟩ : TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P) ∈ s.sectionPoints σ ↔
       s.frameAt p (WithLp.toLp 2 (Pi.single (Fin.last n) 1)) = σ x := by
   rw [sectionPoints, mem_preimage, s.toFrame_mk, OrthonormalFrameBundle.mk_mem_sectionFrames_iff]
 
-/-- The point `p • g` over `x` is adapted exactly when the frame of `p` sends the rotation by `g` of
-the last coordinate vector to `σ x` (`TauCeti.OrthonormalFrameLift.frameAt_smul`). -/
+/-- The point $`p \cdot g` over {lean}`x` is adapted exactly when the frame of {lean}`p` sends the
+rotation by {lean}`g` of the last coordinate vector to {lean}`σ x`
+({name}`TauCeti.OrthonormalFrameLift.frameAt_smul`). -/
 theorem smul_mk_mem_sectionPoints_iff {x : X} {p : s.P x}
     (g : realCliffordSpinCGroupZero (n + 1)) :
     (⟨x, op g • p⟩ : TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P) ∈ s.sectionPoints σ ↔
@@ -108,9 +115,9 @@ theorem smul_mk_mem_sectionPoints_iff {x : X} {p : s.P x}
           (Pi.single (Fin.last n) 1))) = σ x := by
   rw [mk_mem_sectionPoints_iff, s.frameAt_smul, MonoidHom.comp_apply, Subgroup.coe_subtype]
 
-/-- **The stabilizer of the adapted points.** An element `g` of `Spinᶜ(n + 1)` keeps a point
-adapted to `σ` adapted exactly when its rotation fixes the last coordinate vector, that is, when
-it lies in the last-vector stabilizer, the image of `Spinᶜ(n)`. -/
+/-- *The stabilizer of the adapted points.* An element {lean}`g` of $`\mathrm{Spin}^c(n + 1)` keeps
+a point adapted to {lean}`σ` adapted exactly when its rotation fixes the last coordinate vector,
+that is, when it lies in the last-vector stabilizer, the image of $`\mathrm{Spin}^c(n)`. -/
 theorem smul_mem_sectionPoints_iff {p : TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P}
     (hp : p ∈ s.sectionPoints σ) (g : realCliffordSpinCGroupZero (n + 1)) :
     op g • p ∈ s.sectionPoints σ ↔ g ∈ realCliffordSpinCLastStabilizer n := by
@@ -119,7 +126,7 @@ theorem smul_mem_sectionPoints_iff {p : TotalSpace (realCliffordSpinCGroupZero (
   rw [TotalSpace.smul_mk, smul_mk_mem_sectionPoints_iff, ← hp, (s.frameAt p).injective.eq_iff,
     (WithLp.toLp_injective 2).eq_iff, mem_realCliffordSpinCLastStabilizer_iff]
 
-/-- The last-vector stabilizer keeps the points adapted to `σ` adapted. -/
+/-- The last-vector stabilizer keeps the points adapted to {lean}`σ` adapted. -/
 theorem smul_mem_sectionPoints :
     ∀ p ∈ s.sectionPoints σ, ∀ g ∈ realCliffordSpinCLastStabilizer n,
       op g • p ∈ s.sectionPoints σ :=
@@ -133,13 +140,13 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBun
   [ContinuousFiberNorm F E]
 
 variable (s σ) in
-/-- The section `σ` read in the frame of a point `p`: the coordinate vector in `ℝⁿ⁺¹` of the value
-of `σ` at the base point. -/
+/-- The section {lean}`σ` read in the frame of a point {lean}`p`: the coordinate vector in
+$`\mathbb{R}^{n+1}` of the value of {lean}`σ` at the base point. -/
 private def coords (p : TotalSpace (realCliffordSpinCGroupZero (n + 1)) s.P) : Fin (n + 1) → ℝ :=
   WithLp.ofLp ((s.toFrame p).frame.symm (σ (s.toFrame p).proj))
 
-/-- The coordinates of a continuous section in the frames of a `Spinᶜ` structure are continuous,
-by `TauCeti.OrthonormalFrameBundle.continuous_frame_symm_apply`. -/
+/-- The coordinates of a continuous section in the frames of a $`\mathrm{Spin}^c` structure are
+continuous, by {name}`TauCeti.OrthonormalFrameBundle.continuous_frame_symm_apply`. -/
 private theorem continuous_coords (hσ : Continuous fun y ↦ (⟨y, σ y⟩ : TotalSpace F E)) :
     Continuous (coords s σ) :=
   (PiLp.continuous_ofLp 2 _).comp
@@ -158,7 +165,8 @@ private theorem realCliffordForm_coords (hσ₁ : ∀ y, ‖σ y‖ = 1)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBundle ℝ F E]
   [ContinuousFiberNorm F E] in
-/-- The frame of a point `p` over `x` sends its coordinate vector of `σ` to `σ x`. -/
+/-- The frame of a point {lean}`p` over {lean}`x` sends its coordinate vector of {lean}`σ` to
+{lean}`σ x`. -/
 private theorem frameAt_coords {x : X} (p : s.P x) :
     s.frameAt p (WithLp.toLp 2 (coords s σ ⟨x, p⟩)) = σ x := by
   rw [coords, WithLp.toLp_ofLp, s.toFrame_mk]
@@ -166,10 +174,11 @@ private theorem frameAt_coords {x : X} (p : s.P x) :
 
 variable [NeZero n]
 
-/-- **The adapted points are a locally trivial reduction** of the principal `Spinᶜ(n + 1)`-bundle
-to the last-vector stabilizer `Spinᶜ(n) ⊆ Spinᶜ(n + 1)`, for a `Spinᶜ` structure of rank
-`n + 1 ≥ 2` and a continuous section `σ` of unit vectors: they are locally trivial with fibre the
-stabilizer, by trivializations equivariant for its right action. -/
+/-- *The adapted points are a locally trivial reduction* of the principal
+$`\mathrm{Spin}^c(n + 1)`-bundle to the last-vector stabilizer
+$`\mathrm{Spin}^c(n) \subseteq \mathrm{Spin}^c(n + 1)`, for a $`\mathrm{Spin}^c` structure of rank
+$`n + 1 \ge 2` and a continuous section {lean}`σ` of unit vectors: they are locally trivial with
+fibre the stabilizer, by trivializations equivariant for its right action. -/
 theorem isLocallyTrivialReduction_sectionPoints
     (hσ : Continuous fun y ↦ (⟨y, σ y⟩ : TotalSpace F E)) (hσ₁ : ∀ y, ‖σ y‖ = 1) :
     IsLocallyTrivialReduction
@@ -207,9 +216,10 @@ theorem isLocallyTrivialReduction_sectionPoints
     rw [smul_mk_mem_sectionPoints_iff, hgu (u y) hy.2, frameAt_coords]
   exact ⟨V, hV, ⟨hx, hxU⟩, _, hτS, hτ⟩
 
-/-- **The adapted points form a principal `Spinᶜ(n)`-bundle.** For a continuous section of unit
-vectors, the fibres of the points of `s` adapted to `σ` form a principal bundle with structure group
-the last-vector stabilizer, the image of `Spinᶜ(n) ⊆ Spinᶜ(n + 1)`. -/
+/-- *The adapted points form a principal $`\mathrm{Spin}^c(n)`-bundle.* For a continuous section of
+unit vectors, the fibres of the points of {lean}`s` adapted to {lean}`σ` form a principal bundle
+with structure group the last-vector stabilizer, the image of
+$`\mathrm{Spin}^c(n) \subseteq \mathrm{Spin}^c(n + 1)`. -/
 theorem principalBundle_sectionPoints (hσ : Continuous fun y ↦ (⟨y, σ y⟩ : TotalSpace F E))
     (hσ₁ : ∀ y, ‖σ y‖ = 1) :
     letI := (isLocallyTrivialReduction_sectionPoints (s := s) hσ hσ₁).fiberBundle

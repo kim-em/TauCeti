@@ -11,44 +11,51 @@ public import TauCeti.Topology.VectorBundle.Thom.PointBase
 public import TauCeti.Topology.VectorBundle.Thom.RankDegreeHomology
 import TauCeti.Algebra.Category.ModuleCat.Biproducts
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions, rank bounds and point-base specialization for disc-bundle attachments
 
 From the direct-sum Thom-pair decompositions of
-`TauCeti.Topology.VectorBundle.Thom.Attachment.Basic`, this file derives quantitative and
-rank-filtered consequences for spaces `Z` obtained from a closed subset `X` by attaching a finite
-family of closed gauge disc bundles `D_{ρᵢ}(Eᵢ)` along their sphere bundles `S_{ρᵢ}(Eᵢ)`:
+{module}`TauCeti.Topology.VectorBundle.Thom.Attachment.Basic`, this file derives quantitative and
+rank-filtered consequences for spaces $`Z` obtained from a closed subset $`X` by attaching a finite
+family of closed gauge disc bundles $`D_{\rho_i}(E_i)` along their sphere bundles
+$`S_{\rho_i}(E_i)`:
 
-* **Finite generation and rank additivity**
-  (`TauCeti.finite_singularHomology_of_attach_gaugeDiscBundles`,
-  `TauCeti.finrank_singularHomology_of_attach_gaugeDiscBundles_eq_sum`): over an arbitrary ring `R`,
-  finite generation passes from the Thom pairs to `(Z, X)`. Over a ring satisfying the strong rank
-  condition and the rank-nullity property (`HasRankNullity`, such as a division ring or a
-  commutative domain like `ℤ`, even with torsion),
-  `finrank R Hₙ(Z, X; V) = ∑ᵢ finrank R Hₙ(Eᵢ, (Eᵢ)₀; V)`.
-* **Vanishing below all ranks**
-  (`TauCeti.isZero_singularHomology_of_attach_gaugeDiscBundles_of_lt_finrank`,
-  `TauCeti.isZero_singularCohomology_of_attach_gaugeDiscBundles_of_lt_finrank`): `Hₙ(Z, X)` and
-  `Hⁿ(Z, X)` vanish whenever `n < finrank ℝ (F i)` for all `i`. For a single disc-sphere pair,
-  `Hₙ(D_ρ(E), S_ρ(E)) = 0` for `n < finrank ℝ F`
-  (`TauCeti.isZero_singularHomology_gaugeDiscSpherePair`).
-* **Bottom nonvanishing degree without orientation**
-  (`TauCeti.singularHomologyAttachGaugeDiscBundlesIsoH0OfLeFinrank`): when
-  `d ≤ finrank ℝ (F i)` for all `i` and `K` is a commutative ring with `Subsingleton Kˣ` (such as
-  `ZMod 2`), `H_d(Z, X; K) ≅ ⨁_{finrank ℝ (F i) = d} H₀(Bᵢ; K)` over arbitrary bases and without
-  any orientability assumption.
-* **Point-base specialization (classical Morse handle attachment)**
-  (`TauCeti.singularHomologyIsoOfAttachGaugeDiscBundlesOfUniqueBase`,
-  `TauCeti.finrank_singularHomology_of_attach_gaugeDiscBundles_of_unique_base`): when each `Bᵢ` is a
-  point (`Unique (Bᵢ)`), `Hₙ(Z, X; R) ≅ ⨁_{finrank ℝ (F i) = n} R`, and over any ring with
-  `StrongRankCondition` and `HasRankNullity`,
-  `finrank R Hₙ(Z, X; V) = #{i | dim Fᵢ = n} · finrank R V`.
+* *Finite generation and rank additivity*
+  ({forward}`TauCeti.finite_singularHomology_of_attach_gaugeDiscBundles`,
+  {forward}`TauCeti.finrank_singularHomology_of_attach_gaugeDiscBundles_eq_sum`): over an arbitrary
+  ring $`R`, finite generation passes from the Thom pairs to $`(Z, X)`. Over a ring satisfying the
+  strong rank condition and the rank-nullity property ({name}`HasRankNullity`, such as a division
+  ring or a commutative domain like $`\mathbb{Z}`, even with torsion),
+  $`\operatorname{finrank}(R, H_n(Z, X; V)) = \sum_i \operatorname{finrank}(R, H_n(E_i, (E_i)_0; V))`.
+* *Vanishing below all ranks*
+  ({forward}`TauCeti.isZero_singularHomology_of_attach_gaugeDiscBundles_of_lt_finrank`,
+  {forward}`TauCeti.isZero_singularCohomology_of_attach_gaugeDiscBundles_of_lt_finrank`):
+  $`H_n(Z, X)` and $`H^n(Z, X)` vanish whenever $`n < \operatorname{finrank}(\mathbb{R}, F(i))` for
+  all $`i`. For a single disc-sphere pair, $`H_n(D_{\rho}(E), S_{\rho}(E)) = 0` for
+  $`n < \operatorname{finrank}(\mathbb{R}, F)`
+  ({forward}`TauCeti.isZero_singularHomology_gaugeDiscSpherePair`).
+* *Bottom nonvanishing degree without orientation*
+  ({forward}`TauCeti.singularHomologyAttachGaugeDiscBundlesIsoH0OfLeFinrank`): when
+  $`d \le \operatorname{finrank}(\mathbb{R}, F(i))` for all $`i` and $`K` is a commutative ring with
+  $`K^{\times}` a {name}`Subsingleton` (such as {lean}`ZMod 2`),
+  $`H_d(Z, X; K) \cong \bigoplus_{\operatorname{finrank}(\mathbb{R}, F(i)) = d} H_0(B_i; K)` over
+  arbitrary bases and without any orientability assumption.
+* *Point-base specialization (classical Morse handle attachment)*
+  ({forward}`TauCeti.singularHomologyIsoOfAttachGaugeDiscBundlesOfUniqueBase`,
+  {forward}`TauCeti.finrank_singularHomology_of_attach_gaugeDiscBundles_of_unique_base`): when each
+  $`B_i` is a point ({forward_lean}`Unique (Bᵢ)`),
+  $`H_n(Z, X; R) \cong \bigoplus_{\operatorname{finrank}(\mathbb{R}, F(i)) = n} R`, and over any
+  ring with {name}`StrongRankCondition` and {name}`HasRankNullity`,
+  $`\operatorname{finrank}(R, H_n(Z, X; V)) = \#\{i \mid \dim F_i = n\} \cdot \operatorname{finrank}(R, V)`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §3 and §5.
 -/
 
@@ -80,9 +87,9 @@ variable {ι : Type*} {B : ι → Type w} {F : ι → Type uF} {E : ∀ i, B i �
   (hfcover : X ∪ ⋃ i, range (TopPair.Hom.fst (f i)) = univ)
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Finite generation of relative homology for a finite gauge disc-bundle attachment.** Over an
-arbitrary ring `R`, if each Thom-pair homology `Hₙ(Eᵢ, (Eᵢ)₀; V)` is finitely generated as an
-`R`-module, then so is `Hₙ(Z, X; V)`. -/
+/-- *Finite generation of relative homology for a finite gauge disc-bundle attachment.* Over an
+arbitrary ring {lean}`R`, if each Thom-pair homology $`H_n(E_i, (E_i)_0; V)` is finitely generated
+as an {lean}`R`-module, then so is $`H_n(Z, X; V)`. -/
 theorem finite_singularHomology_of_attach_gaugeDiscBundles [Finite ι]
     {R : Type*} [Ring R] (V : ModuleCat.{w} R) (n : ℕ)
     [∀ i, Module.Finite R ((thomPair (F i) (E i)).singularHomology V n : ModuleCat R)] :
@@ -92,10 +99,12 @@ theorem finite_singularHomology_of_attach_gaugeDiscBundles [Finite ι]
     hρ hf hX hfX hdisj hfcover V n).toLinearEquiv
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Finrank additivity for a finite gauge disc-bundle attachment.** Over a ring `R` satisfying
-the strong rank condition and the rank-nullity property (`HasRankNullity`, e.g. a division ring or
-a commutative domain such as `ℤ`), if each Thom-pair homology `Hₙ(Eᵢ, (Eᵢ)₀; V)` is finitely
-generated, then `finrank R Hₙ(Z, X; V) = ∑ᵢ finrank R Hₙ(Eᵢ, (Eᵢ)₀; V)`. -/
+/-- *Finrank additivity for a finite gauge disc-bundle attachment.* Over a ring {lean}`R` satisfying
+the strong rank condition and the rank-nullity property ({name}`HasRankNullity`, e.g. a division
+ring or a commutative domain such as $`\mathbb{Z}`), if each Thom-pair homology
+$`H_n(E_i, (E_i)_0; V)` is finitely generated, then
+$`\operatorname{finrank}(R, H_n(Z, X; V)) = \sum_i \operatorname{finrank}(R, H_n(E_i, (E_i)_0; V))`.
+-/
 theorem finrank_singularHomology_of_attach_gaugeDiscBundles_eq_sum [Fintype ι]
     {R : Type*} [Ring R] [StrongRankCondition R] [HasRankNullity.{w} R]
     (V : ModuleCat.{w} R) (n : ℕ)
@@ -108,7 +117,7 @@ theorem finrank_singularHomology_of_attach_gaugeDiscBundles_eq_sum [Fintype ι]
 
 end Finrank
 
-/-! ### Below-rank vanishing and rank-degree `H₀` without orientation -/
+/-! ### Below-rank vanishing and rank-degree $`H_0` without orientation -/
 
 section DiscSpherePair
 
@@ -117,9 +126,9 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   [∀ b, TopologicalSpace (E b)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
   [VectorBundle ℝ F E] {ρ : TotalSpace F E → ℝ}
 
-/-- **The homology of a disc-sphere pair vanishes below the rank.** For a real vector bundle
-`E → B` of rank `r` with a fibre gauge `ρ`, `Hₙ(D_ρ(E), S_ρ(E)) = 0` for `n < r`, with
-coefficients in an abelian category with exact filtered colimits. -/
+/-- *The homology of a disc-sphere pair vanishes below the rank.* For a real vector bundle
+$`E \to B` of rank $`r` with a fibre gauge {lean}`ρ`, $`H_n(D_{\rho}(E), S_{\rho}(E)) = 0` for
+$`n < r`, with coefficients in an abelian category with exact filtered colimits. -/
 theorem isZero_singularHomology_gaugeDiscSpherePair (hρ : IsFiberGauge ρ) {C : Type*}
     [Category C] [HasCoproducts.{w} C] [Abelian C] [HasFilteredColimitsOfSize.{w, w} C]
     [AB5OfSize.{w, w} C] (R : C) {n : ℕ} (hn : n < finrank ℝ F) :
@@ -150,9 +159,10 @@ variable {ι : Type*} [Finite ι]
   (hfcover : X ∪ ⋃ i, range (TopPair.Hom.fst (f i)) = univ)
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Vanishing below the ranks in relative homology.** When `Z` is obtained from `X` by attaching
-finite-rank real gauge disc bundles `D_{ρᵢ}(Eᵢ)` along `S_{ρᵢ}(Eᵢ)`, `Hₙ(Z, X; R)` vanishes in
-every degree `n` strictly below all ranks `finrank ℝ (F i)`. -/
+/-- *Vanishing below the ranks in relative homology.* When {lean}`Z` is obtained from {lean}`X` by
+attaching finite-rank real gauge disc bundles $`D_{\rho_i}(E_i)` along $`S_{\rho_i}(E_i)`,
+$`H_n(Z, X; R)` vanishes in every degree {lean}`n` strictly below all ranks
+$`\operatorname{finrank}(\mathbb{R}, F(i))`. -/
 theorem isZero_singularHomology_of_attach_gaugeDiscBundles_of_lt_finrank
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
     [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C]
@@ -166,8 +176,9 @@ theorem isZero_singularHomology_of_attach_gaugeDiscBundles_of_lt_finrank
     (isZero_singularHomology_thomPair R (hn i)).eq_of_src _ _)
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Vanishing below the ranks in relative cohomology.** With projective chain coefficients,
-`Hⁿ(Z, X; R, M)` vanishes in every degree `n` strictly below all ranks `finrank ℝ (F i)`. -/
+/-- *Vanishing below the ranks in relative cohomology.* With projective chain coefficients,
+$`H^n(Z, X; R, M)` vanishes in every degree {lean}`n` strictly below all ranks
+$`\operatorname{finrank}(\mathbb{R}, F(i))`. -/
 theorem isZero_singularCohomology_of_attach_gaugeDiscBundles_of_lt_finrank
     {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} k)] (R M : ModuleCat.{w} k)
     [Module.Projective k R] {n : ℕ} (hn : ∀ i, n < finrank ℝ (F i)) :
@@ -178,11 +189,13 @@ theorem isZero_singularCohomology_of_attach_gaugeDiscBundles_of_lt_finrank
   exact (IsZero.iff_id_eq_zero _).2 (biproduct.hom_ext _ _ fun i ↦
     (isZero_singularCohomology_thomPair R M (hn i)).eq_of_tgt _ _)
 
-/-- **Bottom nonvanishing degree without orientation.** Suppose every attached bundle has rank at
-least `d`, and let `K` be a commutative ring whose only unit is `1` (such as `ZMod 2`). Then the
-bundles of rank strictly above `d` contribute zero in degree `d`, while each bundle of rank `d`
-contributes `H₀(Bᵢ; K)` (`TauCeti.thomPairSingularHomologyFinrankIso`), giving
-`H_d(Z, X; K) ≅ ⨁_{dim Fᵢ = d} H₀(Bᵢ; K)` over arbitrary bases and without orientability. -/
+/-- *Bottom nonvanishing degree without orientation.* Suppose every attached bundle has rank at
+least {lean}`d`, and let {lean}`K` be a commutative ring whose only unit is $`1` (such as
+{lean}`ZMod 2`). Then the bundles of rank strictly above {lean}`d` contribute zero in degree
+{lean}`d`, while each bundle of rank {lean}`d` contributes $`H_0(B_i; K)`
+({name}`TauCeti.thomPairSingularHomologyFinrankIso`), giving
+$`H_d(Z, X; K) \cong \bigoplus_{\dim F_i = d} H_0(B_i; K)` over arbitrary bases and without
+orientability. -/
 def singularHomologyAttachGaugeDiscBundlesIsoH0OfLeFinrank
     (K : Type w) [CommRing K] [Subsingleton Kˣ] {d : ℕ} (hd : ∀ i, d ≤ finrank ℝ (F i)) :
     (TopPair.ofSubset (X := TopCat.of Z) X).singularHomology (ModuleCat.of K K) d ≅
@@ -246,9 +259,9 @@ variable {ι : Type*} [Finite ι]
     Disjoint (range (TopPair.Hom.fst (f i)) \ X) (range (TopPair.Hom.fst (f j)) \ X))
   (hfcover : X ∪ ⋃ i, range (TopPair.Hom.fst (f i)) = univ)
 
-/-- **Point-base specialization (classical Morse handle attachment)**: when each attached bundle has
-a one-point base `Bᵢ`, `Hₙ(Z, X; R)` is isomorphic to one copy of `R` for each index `i` of rank
-`finrank ℝ (F i) = n`. -/
+/-- *Point-base specialization (classical Morse handle attachment)*: when each attached bundle has a
+one-point base $`B_i`, $`H_n(Z, X; R)` is isomorphic to one copy of {lean}`R` for each index $`i` of
+rank $`\operatorname{finrank}(\mathbb{R}, F(i)) = n`. -/
 def singularHomologyIsoOfAttachGaugeDiscBundlesOfUniqueBase
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] [HasFiniteBiproducts C]
     (R : C) (n : ℕ) :
@@ -282,10 +295,11 @@ theorem ι_singularHomologyIsoOfAttachGaugeDiscBundlesOfUniqueBase_inv
     biproduct.ι_fromSubtype_assoc]
 
 include hρ hf hX hfX hdisj hfcover in
-/-- **Rank count in the point-base specialization**: over a ring `R` satisfying the strong rank
-condition and the rank-nullity property (`HasRankNullity`, e.g. a division ring or a commutative
-domain such as `ℤ`) with a finitely generated coefficient module `V`,
-`finrank R Hₙ(Z, X; V) = #{i | dim Fᵢ = n} · finrank R V`. -/
+/-- *Rank count in the point-base specialization*: over a ring {lean}`R` satisfying the strong rank
+condition and the rank-nullity property ({name}`HasRankNullity`, e.g. a division ring or a
+commutative domain such as $`\mathbb{Z}`) with a finitely generated coefficient module {lean}`V`,
+$`\operatorname{finrank}(R, H_n(Z, X; V)) = \#\{i \mid \dim F_i = n\} \cdot \operatorname{finrank}(R, V)`.
+-/
 theorem finrank_singularHomology_of_attach_gaugeDiscBundles_of_unique_base
     {R : Type*} [Ring R] [StrongRankCondition R] [HasRankNullity.{w} R]
     (V : ModuleCat.{w} R) [Module.Finite R V] (n : ℕ) :

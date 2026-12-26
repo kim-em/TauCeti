@@ -15,57 +15,62 @@ import TauCeti.AlgebraicTopology.Sphere.Zero
 import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere bundles are locally trivial
 
-Let `E → B` be a real vector bundle with model fibre `F` whose fibres carry norms, such that the
-fibre norm is a continuous function on the total space; for instance a continuous Riemannian
-vector bundle (`TauCeti.continuous_norm_bundle`). A linear bundle chart `e` of `E`, followed by
-normalization `x ↦ ‖x‖⁻¹ • x` (`NormedSpace.normalize`) of the fibre coordinate, carries the unit
-sphere bundle `S(E)` (`TauCeti.sphereBundle`) over its base set onto the product with the unit
-sphere `S(F)` of the model fibre, with inverse the inverse of `e` followed by normalization in the
-fibres of `E`. So it restricts to a chart of the projection `S(E) → B` (`TauCeti.sphereBundleProj`)
-with fibre `S(F)` (`Bundle.Trivialization.sphereBundle`).
+Let $`E \to B` be a real vector bundle with model fibre $`F` whose fibres carry norms, such that the
+fibre norm is a continuous function on the total space; for instance a continuous Riemannian vector
+bundle ({name}`TauCeti.continuous_norm_bundle`). A linear bundle chart $`e` of $`E`, followed by
+normalization $`x \mapsto \|x\|^{-1} \cdot x` ({name}`NormedSpace.normalize`) of the fibre
+coordinate, carries the unit sphere bundle $`S(E)` ({name}`TauCeti.sphereBundle`) over its base set
+onto the product with the unit sphere $`S(F)` of the model fibre, with inverse the inverse of $`e`
+followed by normalization in the fibres of $`E`. So it restricts to a chart of the projection
+$`S(E) \to B` ({name}`TauCeti.sphereBundleProj`) with fibre $`S(F)`
+({forward}`Bundle.Trivialization.sphereBundle`).
 
 So the sphere bundle is locally trivial with fibre the unit sphere of the model fibre
-(`TauCeti.exists_trivialization_sphereBundleProj`). Consequently:
+({forward}`TauCeti.exists_trivialization_sphereBundleProj`). Consequently:
 
-* the projection `S(E) → B` is a Serre fibration
-  (`TauCeti.TopCat.mem_serreFibrations_sphereBundleProj`), and a Hurewicz fibration over a normal
-  paracompact base (`TauCeti.isHurewiczFibration_sphereBundleProj`);
-* when `F` has dimension `n + 1`, so that the fibres are `n`-spheres, the projection is
-  `n`-connected (`TauCeti.isNConnected_sphereBundleProj`): it induces isomorphisms on `πₖ` for
-  `k < n` and a surjection on `πₙ`;
-* in particular, for `n ≥ 2`, the sphere bundle is simply connected exactly when the base is
-  (`TauCeti.simplyConnectedSpace_sphereBundle_iff`);
-* when `F` has dimension one, so that the fibres are pairs of points, the projection is a covering
-  map (`TauCeti.isCoveringMap_sphereBundleProj`).
+* the projection $`S(E) \to B` is a Serre fibration
+  ({forward}`TauCeti.TopCat.mem_serreFibrations_sphereBundleProj`), and a Hurewicz fibration over a
+  normal paracompact base ({forward}`TauCeti.isHurewiczFibration_sphereBundleProj`);
+* when $`F` has dimension $`n + 1`, so that the fibres are $`n`-spheres, the projection is
+  $`n`-connected ({forward}`TauCeti.isNConnected_sphereBundleProj`): it induces isomorphisms on
+  $`\pi_k` for $`k < n` and a surjection on $`\pi_n`;
+* in particular, for $`n \ge 2`, the sphere bundle is simply connected exactly when the base is
+  ({forward}`TauCeti.simplyConnectedSpace_sphereBundle_iff`);
+* when $`F` has dimension one, so that the fibres are pairs of points, the projection is a covering
+  map ({forward}`TauCeti.isCoveringMap_sphereBundleProj`).
 
-These are the facts about a bundle `Sⁿ → Q → B` with structure group `O(n + 1)`, realized as the
-unit sphere bundle of a Euclidean vector bundle, that are used to compare the homotopy of `Q` with
-that of its base and fibres.
+These are the facts about a bundle $`S^n \to Q \to B` with structure group $`O(n + 1)`, realized as
+the unit sphere bundle of a Euclidean vector bundle, that are used to compare the homotopy of $`Q`
+with that of its base and fibres.
 
 ## Main declarations
 
-* `Bundle.Trivialization.sphereBundle`: the chart of `S(E) → B` induced by a linear chart of `E`.
-* `TauCeti.exists_trivialization_sphereBundleProj`: the sphere bundle of a real vector bundle with
-  continuous fibre norm is locally trivial.
-* `TauCeti.TopCat.mem_serreFibrations_sphereBundleProj`,
-  `TauCeti.isHurewiczFibration_sphereBundleProj`: it is a Serre fibration, and a Hurewicz
+* {forward}`Bundle.Trivialization.sphereBundle`: the chart of $`S(E) \to B` induced by a linear
+  chart of $`E`.
+* {forward}`TauCeti.exists_trivialization_sphereBundleProj`: the sphere bundle of a real vector
+  bundle with continuous fibre norm is locally trivial.
+* {forward}`TauCeti.TopCat.mem_serreFibrations_sphereBundleProj`,
+  {forward}`TauCeti.isHurewiczFibration_sphereBundleProj`: it is a Serre fibration, and a Hurewicz
   fibration over a normal paracompact base.
-* `TauCeti.isNConnected_sphereBundleProj`, `TauCeti.simplyConnectedSpace_sphereBundle_iff`: its
-  connectivity.
-* `TauCeti.isCoveringMap_sphereBundleProj`: in rank one it is a covering map.
-* `TauCeti.natCard_sphereBundleProj_preimage_singleton`,
-  `TauCeti.finite_sphereBundleProj_preimage_singleton`: in rank one its fibres have exactly two
-  points.
+* {forward}`TauCeti.isNConnected_sphereBundleProj`,
+  {forward}`TauCeti.simplyConnectedSpace_sphereBundle_iff`: its connectivity.
+* {forward}`TauCeti.isCoveringMap_sphereBundleProj`: in rank one it is a covering map.
+* {forward}`TauCeti.natCard_sphereBundleProj_preimage_singleton`,
+  {forward}`TauCeti.finite_sphereBundleProj_preimage_singleton`: in rank one its fibres have exactly
+  two points.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §§12.1–12.2
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §§12.1–12.2
   (sphere bundles and the orthogonal group).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §12 (the sphere bundle of a Euclidean vector bundle).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 6.23.
@@ -128,8 +133,8 @@ private theorem apply_snd_ne_zero_of_mem_sphereBundle {v : TauCeti.sphereBundle 
 variable [FiberBundle F E] [VectorBundle ℝ F E]
 
 open scoped Classical in
-/-- The fibre coordinate of the chart of the sphere bundle: `e` followed by normalization over its
-base set, and an arbitrary unit vector elsewhere. -/
+/-- The fibre coordinate of the chart of the sphere bundle: {lean}`e` followed by normalization over
+its base set, and an arbitrary unit vector elsewhere. -/
 private def sphereBundleCoord (v : TauCeti.sphereBundle F E) : sphere (0 : F) 1 :=
   if hv : (v : TotalSpace F E).proj ∈ e.baseSet then
     ⟨NormedSpace.normalize (e v).2, mem_sphere_zero_iff_norm.2
@@ -142,8 +147,8 @@ private theorem coe_sphereBundleCoord {v : TauCeti.sphereBundle F E}
   simp only [sphereBundleCoord, hv, ↓reduceDIte]
 
 open scoped Classical in
-/-- The inverse of the chart of the sphere bundle: the inverse of `e` followed by normalization
-over its base set, and an arbitrary unit vector elsewhere. -/
+/-- The inverse of the chart of the sphere bundle: the inverse of {lean}`e` followed by
+normalization over its base set, and an arbitrary unit vector elsewhere. -/
 private def sphereBundleInv (p : B × sphere (0 : F) 1) : TauCeti.sphereBundle F E :=
   if hp : p.1 ∈ e.baseSet then
     ⟨⟨p.1, NormedSpace.normalize (e.symm p.1 p.2)⟩,
@@ -155,9 +160,9 @@ private theorem coe_sphereBundleInv {p : B × sphere (0 : F) 1} (hp : p.1 ∈ e.
     (e.sphereBundleInv p : TotalSpace F E) = ⟨p.1, NormedSpace.normalize (e.symm p.1 p.2)⟩ := by
   simp only [sphereBundleInv, hp, ↓reduceDIte]
 
-/-- **The chart of the sphere bundle induced by a linear chart.** For a real vector bundle whose
-fibre norm is continuous on the total space, a linear bundle chart `e` of `E`, followed by
-normalization of the fibre coordinate, restricts to a chart of the projection `S(E) → B` from the
+/-- *The chart of the sphere bundle induced by a linear chart.* For a real vector bundle whose fibre
+norm is continuous on the total space, a linear bundle chart {lean}`e` of {lean}`E`, followed by
+normalization of the fibre coordinate, restricts to a chart of the projection $`S(E) \to B` from the
 unit sphere bundle, with fibre the unit sphere of the model fibre and the same base set. -/
 def sphereBundle (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖) :
     Trivialization (sphere (0 : F) 1) (sphereBundleProj F E) where
@@ -245,7 +250,7 @@ variable (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖)
 theorem sphereBundle_baseSet : (e.sphereBundle hnorm).baseSet = e.baseSet :=
   (rfl)
 
-/-- Over its base set, the chart of the sphere bundle reads a unit vector in the chart `e` and
+/-- Over its base set, the chart of the sphere bundle reads a unit vector in the chart {lean}`e` and
 normalizes it. -/
 @[simp]
 theorem coe_sphereBundle_apply_snd {v : TauCeti.sphereBundle F E}
@@ -253,8 +258,8 @@ theorem coe_sphereBundle_apply_snd {v : TauCeti.sphereBundle F E}
     ((e.sphereBundle hnorm v).2 : F) = NormedSpace.normalize (e v).2 :=
   e.coe_sphereBundleCoord hv
 
-/-- Over its base set, the inverse chart of the sphere bundle is the inverse of `e` followed by
-normalization. -/
+/-- Over its base set, the inverse chart of the sphere bundle is the inverse of {lean}`e` followed
+by normalization. -/
 @[simp]
 theorem coe_sphereBundle_symm_apply {b : B} (hb : b ∈ e.baseSet) (w : sphere (0 : F) 1) :
     ((e.sphereBundle hnorm).toOpenPartialHomeomorph.symm (b, w) : TotalSpace F E) =
@@ -270,9 +275,9 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   [∀ b, NormedSpace ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
 variable (F E) in
-/-- **The sphere bundle of a real vector bundle is locally trivial.** For a real vector bundle
-whose fibre norm is continuous on the total space, every point of the base lies in the base set of
-a chart of `S(E) → B` with fibre the unit sphere of the model fibre `F`. No finite-dimensionality,
+/-- *The sphere bundle of a real vector bundle is locally trivial.* For a real vector bundle whose
+fibre norm is continuous on the total space, every point of the base lies in the base set of a chart
+of $`S(E) \to B` with fibre the unit sphere of the model fibre {lean}`F`. No finite-dimensionality,
 and no separation or paracompactness assumption on the base, is needed. -/
 theorem exists_trivialization_sphereBundleProj (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖)
     (b : B) : ∃ e : Trivialization (sphere (0 : F) 1) (sphereBundleProj F E), b ∈ e.baseSet :=
@@ -284,7 +289,7 @@ variable {E : B → Type w} [TopologicalSpace (TotalSpace F E)] [∀ b, NormedAd
   [∀ b, NormedSpace ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
 variable (F E) in
-/-- **The sphere bundle of a real vector bundle is a Serre fibration.** -/
+/-- *The sphere bundle of a real vector bundle is a Serre fibration.* -/
 theorem TopCat.mem_serreFibrations_sphereBundleProj
     (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖) :
     TopCat.serreFibrations (_root_.TopCat.ofHom (sphereBundleProj F E) :
@@ -293,18 +298,18 @@ theorem TopCat.mem_serreFibrations_sphereBundleProj
     (exists_trivialization_sphereBundleProj F E hnorm)
 
 variable (F E) in
-/-- **The sphere bundle of a real vector bundle over a normal paracompact base is a Hurewicz
-fibration.** This includes every paracompact Hausdorff base. -/
+/-- *The sphere bundle of a real vector bundle over a normal paracompact base is a Hurewicz
+fibration.* This includes every paracompact Hausdorff base. -/
 theorem isHurewiczFibration_sphereBundleProj [NormalSpace B] [ParacompactSpace B]
     (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖) :
     IsHurewiczFibration.{v} (sphereBundleProj F E) :=
   isHurewiczFibration_of_exists_trivialization (exists_trivialization_sphereBundleProj F E hnorm)
 
 variable (E) in
-/-- **The `n`-sphere bundle of a real vector bundle is an `n`-connected map.** If the fibre norm is
-continuous on the total space and the model fibre `F` has dimension `n + 1`, the projection
-`S(E) → B`, whose fibres are `n`-spheres, induces bijections on `πₖ` for `k < n`, path components
-included, and a surjection on `πₙ`. -/
+/-- *The {lean}`n`-sphere bundle of a real vector bundle is an {lean}`n`-connected map.* If the
+fibre norm is continuous on the total space and the model fibre {lean}`F` has dimension $`n + 1`,
+the projection $`S(E) \to B`, whose fibres are {lean}`n`-spheres, induces bijections on $`\pi_k` for
+$`k < n`, path components included, and a surjection on $`\pi_n`. -/
 theorem isNConnected_sphereBundleProj (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖) {n : ℕ}
     (hF : finrank ℝ F = n + 1) : (sphereBundleProj F E).IsNConnected n := by
   have : Nontrivial F := Module.nontrivial_of_finrank_eq_succ hF
@@ -319,9 +324,10 @@ theorem isNConnected_sphereBundleProj (hnorm : Continuous fun v : TotalSpace F E
   exact (HomotopyGroup.homeomorphEquiv h x).subsingleton
 
 variable (E) in
-/-- **An `n`-sphere bundle with `n ≥ 2` is simply connected exactly when its base is.** If the fibre
-norm of a real vector bundle is continuous on the total space and its model fibre `F` has dimension
-`n + 1` with `n ≥ 2`, its unit sphere bundle is simply connected exactly when the base is. -/
+/-- *An {lean}`n`-sphere bundle with $`n \ge 2` is simply connected exactly when its base is.* If
+the fibre norm of a real vector bundle is continuous on the total space and its model fibre
+{lean}`F` has dimension $`n + 1` with $`n \ge 2`, its unit sphere bundle is simply connected exactly
+when the base is. -/
 theorem simplyConnectedSpace_sphereBundle_iff (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖)
     {n : ℕ} (hF : finrank ℝ F = n + 1) (hn : 2 ≤ n) :
     SimplyConnectedSpace (sphereBundle F E) ↔ SimplyConnectedSpace B :=
@@ -330,8 +336,8 @@ theorem simplyConnectedSpace_sphereBundle_iff (hnorm : Continuous fun v : TotalS
 end Fibrations
 
 variable (F E) in
-/-- **The sphere bundle of a line bundle is a covering.** For a real vector bundle of rank one whose
-fibre norm is continuous on the total space, the projection `S(E) → B` is a covering map, with
+/-- *The sphere bundle of a line bundle is a covering.* For a real vector bundle of rank one whose
+fibre norm is continuous on the total space, the projection $`S(E) \to B` is a covering map, with
 fibre the two unit vectors of the model fibre. -/
 theorem isCoveringMap_sphereBundleProj (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖)
     (hF : finrank ℝ F = 1) : IsCoveringMap (sphereBundleProj F E) :=
@@ -339,8 +345,8 @@ theorem isCoveringMap_sphereBundleProj (hnorm : Continuous fun v : TotalSpace F 
   IsFiberBundle.isCoveringMap (exists_trivialization_sphereBundleProj F E hnorm)
 
 variable (F E) in
-/-- In rank one, every fibre of the sphere bundle `S(E) → B` consists of exactly two points, the two
-unit vectors of the fibre of `E`. -/
+/-- In rank one, every fibre of the sphere bundle $`S(E) \to B` consists of exactly two points, the
+two unit vectors of the fibre of {lean}`E`. -/
 theorem natCard_sphereBundleProj_preimage_singleton (hF : finrank ℝ F = 1) (b : B) :
     Nat.card (sphereBundleProj F E ⁻¹' {b}) = 2 := by
   have hE : finrank ℝ (E b) = 1 := ((trivializationAt F E b).continuousLinearEquivAt ℝ b
@@ -354,7 +360,7 @@ theorem natCard_sphereBundleProj_preimage_singleton (hF : finrank ℝ F = 1) (b 
   exact fun h ↦ ne_neg_of_mem_unit_sphere ℝ ⟨v, hv⟩ (Subtype.ext h)
 
 variable (F E) in
-/-- In rank one, the fibres of the sphere bundle `S(E) → B` are finite. -/
+/-- In rank one, the fibres of the sphere bundle $`S(E) \to B` are finite. -/
 theorem finite_sphereBundleProj_preimage_singleton (hF : finrank ℝ F = 1) (b : B) :
     Finite (sphereBundleProj F E ⁻¹' {b}) :=
   Nat.finite_of_card_ne_zero (by simp [natCard_sphereBundleProj_preimage_singleton F E hF b])

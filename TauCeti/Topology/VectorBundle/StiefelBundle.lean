@@ -11,58 +11,66 @@ public import TauCeti.Topology.VectorBundle.SphereBundle.Fiber
 public import TauCeti.Topology.VectorBundle.SphereBundle.Stiefel
 import TauCeti.Topology.FiberBundle.FiberMap
 import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local triviality of the Stiefel bundle of a Riemannian vector bundle
 
-Let `E → B` be a real vector bundle with model fibre `F` whose fibres carry inner products, and let
-`V_k(E)` (`TauCeti.StiefelBundle F E k`, defined in
-`TauCeti.Topology.VectorBundle.SphereBundle.Stiefel`) be its Stiefel bundle of orthonormal
-`k`-frames. This file adds the identification `V_0(E) ≃ₜ B`
-(`TauCeti.StiefelBundle.zeroHomeomorph`) and the homeomorphism of `V_k(E_b)` onto the fibre over
-`b : B` (`TauCeti.StiefelBundle.fiberHomeomorph`), and proves local triviality over `B` and over
-the unit sphere bundle.
+Let $`E \to B` be a real vector bundle with model fibre $`F` whose fibres carry inner products, and
+let $`V_k(E)` ({name}`TauCeti.StiefelBundle` applied to $`F`, $`E` and $`k`, defined in
+{module}`TauCeti.Topology.VectorBundle.SphereBundle.Stiefel`) be its Stiefel bundle of orthonormal
+$`k`-frames. This file adds the identification $`V_0(E) \simeq_{t} B`
+({forward}`TauCeti.StiefelBundle.zeroHomeomorph`) and the homeomorphism of $`V_k(E_b)` onto the
+fibre over $`b : B` ({forward}`TauCeti.StiefelBundle.fiberHomeomorph`), and proves local triviality
+over $`B` and over the unit sphere bundle.
 
-When the fibre norm is continuous on the total space (`TauCeti.ContinuousFiberNorm F E`), a linear
-chart `e` of `E`, a basis `c` of `F` and an orthonormal basis `b` of a model inner product space
-`V` trivialize `V_k(E) → B` over `e.baseSet` with fibre `V_k(V)`
-(`Bundle.Trivialization.stiefelBundle`), by reading frames in the Gram–Schmidt local orthonormal
-frame `e.orthonormalFrame c b`. Thus in finite rank `V_k(E) → B` is locally trivial
-(`TauCeti.StiefelBundle.exists_trivialization`), proper
-(`TauCeti.StiefelBundle.isProperMap_proj`), and a Serre (or Hurewicz) fibration.
+When the fibre norm is continuous on the total space ({name}`TauCeti.ContinuousFiberNorm` for $`F`
+and $`E`), a linear chart $`e` of $`E`, a basis $`c` of $`F` and an orthonormal basis $`b` of a
+model inner product space $`V` trivialize $`V_k(E) \to B` over {name}`Bundle.Trivialization.baseSet`
+of $`e` with fibre $`V_k(V)` ({forward}`Bundle.Trivialization.stiefelBundle`), by reading frames in
+the Gram–Schmidt local orthonormal frame {name}`Bundle.Trivialization.orthonormalFrame` of $`e`,
+$`c` and $`b`. Thus in finite rank $`V_k(E) \to B` is locally trivial
+({forward}`TauCeti.StiefelBundle.exists_trivialization`), proper
+({forward}`TauCeti.StiefelBundle.isProperMap_proj`), and a Serre (or Hurewicz) fibration.
 
-Each index `i : Fin k` projects `V_k(E)` to the unit sphere bundle `S(E)`
-(`TauCeti.StiefelBundle.sphereProj`). For `k + 1` vectors, the fibre of the first-vector
-projection `sphereProj 0 : V_{k+1}(E) → S(E)` over a unit vector `q ∈ S(E)` is the Stiefel manifold
-`V_k(q^⊥)` of vertical orthonormal `k`-frames tangent to the sphere fibre at `q`
-(`TauCeti.StiefelBundle.sphereFiberIncl`, `TauCeti.StiefelBundle.sphereFiberHomeomorph`). In local
-orthonormal frames over `B`, `sphereProj 0` reads as the model Stiefel projection
-`V_{k+1}(V) → S(V)`, so `Bundle.Trivialization.ofFiberMap` and
-`TauCeti.exists_trivialization_stiefelProj_zero` make `sphereProj 0 : V_{k+1}(E) → S(E)` locally
-trivial with fibre `V_k(ℝⁿ)` when `finrank ℝ F = n + 1`
-(`TauCeti.StiefelBundle.exists_trivialization_sphereProj_zero`), hence a Serre fibration and
-`(n - k)`-connected for `k ≤ n` (`TauCeti.StiefelBundle.isNConnected_sphereProj_zero`). For `k = 2`,
-`V₃(E) → S(E)` is the carrier of the fibered family of two-spheres of a sphere bundle in
+Each index $`i : \operatorname{Fin}(k)` projects $`V_k(E)` to the unit sphere bundle $`S(E)`
+({name}`TauCeti.StiefelBundle.sphereProj`). For $`k + 1` vectors, the fibre of the first-vector
+projection $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` over a unit vector $`q \in S(E)` is
+the Stiefel manifold $`V_k(q^\perp)` of vertical orthonormal $`k`-frames tangent to the sphere fibre
+at $`q` ({forward}`TauCeti.StiefelBundle.sphereFiberIncl`,
+{forward}`TauCeti.StiefelBundle.sphereFiberHomeomorph`). In local orthonormal frames over $`B`,
+$`\operatorname{sphereProj}(0)` reads as the model Stiefel projection $`V_{k+1}(V) \to S(V)`, so
+{name}`Bundle.Trivialization.ofFiberMap` and {name}`TauCeti.exists_trivialization_stiefelProj_zero`
+make $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` locally trivial with fibre
+$`V_k(\mathbb{R}^n)` when $`\operatorname{finrank}(\mathbb{R}, F) = n + 1`
+({forward}`TauCeti.StiefelBundle.exists_trivialization_sphereProj_zero`), hence a Serre fibration
+and $`(n - k)`-connected for $`k \le n`
+({forward}`TauCeti.StiefelBundle.isNConnected_sphereProj_zero`). For $`k = 2`, $`V_3(E) \to S(E)` is
+the carrier of the fibered family of two-spheres of a sphere bundle in
 Barraud–Damian–Humilière–Oancea, Proposition 6.23.
 
 ## Main declarations
 
-* `TauCeti.StiefelBundle.zeroHomeomorph`: `V_0(E) ≃ₜ B`.
-* `TauCeti.StiefelBundle.fiberHomeomorph`: the fibre `V_k(E_b)` over `b : B`.
-* `Bundle.Trivialization.stiefelBundle`, `TauCeti.StiefelBundle.exists_trivialization`: local
-  triviality of `V_k(E) → B` with fibre `V_k(V)`.
-* `TauCeti.StiefelBundle.oneHomeomorphSphereBundle : V₁(E) ≃ₜ S(E)`.
-* `TauCeti.StiefelBundle.sphereFiberIncl`, `TauCeti.StiefelBundle.sphereFiberHomeomorph`: the
-  vertical `k`-frame fibre `V_k(q^⊥)` over `q : S(E)`.
-* `TauCeti.StiefelBundle.exists_trivialization_sphereProj_zero`,
-  `TauCeti.StiefelBundle.mem_serreFibrations_sphereProj_zero`,
-  `TauCeti.StiefelBundle.isNConnected_sphereProj_zero`: local triviality, Serre fibration property,
-  and connectivity of `V_{k+1}(E) → S(E)`.
+* {forward}`TauCeti.StiefelBundle.zeroHomeomorph`: $`V_0(E) \simeq_{t} B`.
+* {forward}`TauCeti.StiefelBundle.fiberHomeomorph`: the fibre $`V_k(E_b)` over $`b : B`.
+* {forward}`Bundle.Trivialization.stiefelBundle`,
+  {forward}`TauCeti.StiefelBundle.exists_trivialization`: local triviality of $`V_k(E) \to B` with
+  fibre $`V_k(V)`.
+* {forward}`TauCeti.StiefelBundle.oneHomeomorphSphereBundle`: $`V_1(E) \simeq_{t} S(E)`.
+* {forward}`TauCeti.StiefelBundle.sphereFiberIncl`,
+  {forward}`TauCeti.StiefelBundle.sphereFiberHomeomorph`: the vertical $`k`-frame fibre
+  $`V_k(q^\perp)` over $`q : S(E)`.
+* {forward}`TauCeti.StiefelBundle.exists_trivialization_sphereProj_zero`,
+  {forward}`TauCeti.StiefelBundle.mem_serreFibrations_sphereProj_zero`,
+  {forward}`TauCeti.StiefelBundle.isNConnected_sphereProj_zero`: local triviality, Serre fibration
+  property, and connectivity of $`V_{k+1}(E) \to S(E)`.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §§7.7 and 9.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §§7.7 and 9.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §5.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 6.23.
@@ -84,7 +92,7 @@ section Basic
 variable {B F : Type*} {E : B → Type*} [∀ b, NormedAddCommGroup (E b)]
   [∀ b, InnerProductSpace ℝ (E b)] {k : ℕ}
 
-/-- A point of `StiefelBundle` equals the transported frame over any base point equal to its
+/-- A point of {name}`StiefelBundle` equals the transported frame over any base point equal to its
 projection. -/
 theorem eq_mk_of_proj_eq {b : B} (p : StiefelBundle F E k) (h : p.proj = b) :
     p = ⟨b, h ▸ p.frame⟩ := by
@@ -95,7 +103,7 @@ theorem eq_mk_of_proj_eq {b : B} (p : StiefelBundle F E k) (h : p.proj = b) :
 variable [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)]
 
 variable (F E) in
-/-- **Orthonormal `0`-frames are base points**: `V₀(E) ≃ₜ B`. -/
+/-- *Orthonormal $`0`-frames are base points*: $`V_0(E) \simeq_{t} B`. -/
 def zeroHomeomorph : StiefelBundle F E 0 ≃ₜ B where
   toFun := proj
   invFun b := ⟨b, ⟨Fin.elim0, mem_stiefel_iff.2 (orthonormal_iff_ite.2 fun i ↦ i.elim0)⟩⟩
@@ -120,8 +128,8 @@ theorem proj_zeroHomeomorph_symm (b : B) :
 
 variable [TopologicalSpace F] [FiberBundle F E]
 
-/-- For `k ≥ 1`, continuity of the base projection follows from continuity of the first vector in
-`TotalSpace F E`. -/
+/-- For $`k \ge 1`, continuity of the base projection follows from continuity of the first vector in
+{lean}`TotalSpace F E`. -/
 theorem continuous_iff_of_neZero [NeZero k] {X : Type*} [TopologicalSpace X]
     {f : X → StiefelBundle F E k} :
     Continuous f ↔
@@ -133,11 +141,11 @@ theorem continuous_iff_of_neZero [NeZero k] {X : Type*} [TopologicalSpace X]
 
 variable (F E k)
 
-/-- The fibre inclusion `V_k(E_b) → V_k(E)` is injective. -/
+/-- The fibre inclusion $`V_k(E_b) \to V_k(E)` is injective. -/
 theorem fiberIncl_injective (b : B) : Function.Injective (fiberIncl F E k b) :=
   (isEmbedding_fiberIncl F E k b).injective
 
-/-- When the base is `T₁`, the fibre inclusion `V_k(E_b) → V_k(E)` is a closed embedding. -/
+/-- When the base is $`T_1`, the fibre inclusion $`V_k(E_b) \to V_k(E)` is a closed embedding. -/
 theorem isClosedEmbedding_fiberIncl [T1Space B] (b : B) :
     IsClosedEmbedding (fiberIncl F E k b) where
   toIsEmbedding := isEmbedding_fiberIncl F E k b
@@ -145,7 +153,7 @@ theorem isClosedEmbedding_fiberIncl [T1Space B] (b : B) :
     rw [range_fiberIncl]
     exact isClosed_singleton.preimage continuous_proj
 
-/-- **Homeomorphism onto a fibre of the Stiefel bundle over `B`.** -/
+/-- *Homeomorphism onto a fibre of the Stiefel bundle over {lean}`B`.* -/
 def fiberHomeomorph (b : B) :
     stiefel (E b) k ≃ₜ (proj : StiefelBundle F E k → B) ⁻¹' {b} :=
   (isEmbedding_fiberIncl F E k b).toHomeomorph.trans
@@ -190,9 +198,10 @@ variable {B F V : Type*} {E : B → Type*} [TopologicalSpace B]
   {ι : Type*} [Fintype ι] [LinearOrder ι] [LocallyFiniteOrderBot ι]
   (c : Module.Basis ι ℝ F) (b : OrthonormalBasis ι ℝ V)
 
-/-- **Chart of the Stiefel bundle induced by a linear chart of `E`.** Over `e.baseSet`, an
-orthonormal `k`-frame over `y` is read in the local Gram–Schmidt orthonormal frame
-`e.orthonormalFrame c b y : V ≃ₗᵢ[ℝ] E y`, giving coordinates in `V_k(V)`. -/
+/-- *Chart of the Stiefel bundle induced by a linear chart of {lean}`E`.* Over {lean}`e.baseSet`, an
+orthonormal {lean}`k`-frame over $`y` is read in the local Gram–Schmidt orthonormal frame
+{lean}`e.orthonormalFrame c b`, a real linear isometric equivalence $`V \simeq E_y` at $`y`,
+giving coordinates in $`V_k(V)`. -/
 def stiefelBundle (k : ℕ) :
     Trivialization (stiefel V k) (StiefelBundle.proj : StiefelBundle F E k → B) where
   toFun p := (p.proj, ((e.orthonormalFrameAt c b p.proj).stiefelHomeomorph k).symm p.frame)
@@ -241,8 +250,8 @@ def stiefelBundle (k : ℕ) :
 theorem stiefelBundle_baseSet (k : ℕ) : (e.stiefelBundle c b k).baseSet = e.baseSet :=
   (rfl)
 
-/-- Over `e.baseSet`, the Stiefel bundle chart reads the `i`-th vector of a frame in the inverse of
-`e.orthonormalFrame c b`. -/
+/-- Over {lean}`e.baseSet`, the Stiefel bundle chart reads the {lean}`i`-th vector of a frame in the
+inverse of {lean}`e.orthonormalFrame c b`. -/
 @[simp]
 theorem coe_stiefelBundle_apply_snd {k : ℕ} {p : StiefelBundle F E k} (hp : p.proj ∈ e.baseSet)
     (i : Fin k) :
@@ -250,16 +259,16 @@ theorem coe_stiefelBundle_apply_snd {k : ℕ} {p : StiefelBundle F E k} (hp : p.
       (e.orthonormalFrame c b ⟨p.proj, hp⟩).symm ((p.frame : Fin k → E p.proj) i) := by
   simp [stiefelBundle, e.orthonormalFrameAt_of_mem c b hp]
 
-/-- At any point, the Stiefel bundle chart reads the `i`-th vector of a frame in the inverse of
-`e.orthonormalFrameAt c b`. -/
+/-- At any point, the Stiefel bundle chart reads the {lean}`i`-th vector of a frame in the inverse
+of {lean}`e.orthonormalFrameAt c b`. -/
 theorem coe_stiefelBundle_apply_snd_eq_orthonormalFrameAt {k : ℕ} (p : StiefelBundle F E k)
     (i : Fin k) :
     (((e.stiefelBundle c b k p).2 : stiefel V k) : Fin k → V) i =
       (e.orthonormalFrameAt c b p.proj).symm ((p.frame : Fin k → E p.proj) i) := by
   simp [stiefelBundle]
 
-/-- Over `e.baseSet`, the inverse Stiefel bundle chart applies `e.orthonormalFrame c b` to each
-vector of the model frame. -/
+/-- Over {lean}`e.baseSet`, the inverse Stiefel bundle chart applies {lean}`e.orthonormalFrame c b`
+to each vector of the model frame. -/
 theorem stiefelBundle_symm_apply {k : ℕ} (y : e.baseSet) (w : stiefel V k) :
     (e.stiefelBundle c b k).toOpenPartialHomeomorph.symm ((y : B), w) =
       ⟨y, (e.orthonormalFrame c b y).stiefelHomeomorph k w⟩ := by
@@ -282,8 +291,9 @@ variable {B F V : Type*} {E : B → Type*} [TopologicalSpace B]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiberBundle F E] [VectorBundle ℝ F E] [ContinuousFiberNorm F E]
 
-/-- **The Stiefel bundle is locally trivial over `B`.** When `V` has the dimension of `F`, every
-point of `B` lies in the base set of a chart of `V_k(E) → B` with fibre `V_k(V)`. -/
+/-- *The Stiefel bundle is locally trivial over {lean}`B`.* When {lean}`V` has the dimension of
+{lean}`F`, every point of {lean}`B` lies in the base set of a chart of $`V_k(E) \to B` with fibre
+$`V_k(V)`. -/
 theorem exists_trivialization [FiniteDimensional ℝ F] [FiniteDimensional ℝ V]
     (h : finrank ℝ V = finrank ℝ F) (k : ℕ) (x : B) :
     ∃ t : Trivialization (stiefel V k) (proj : StiefelBundle F E k → B), x ∈ t.baseSet :=
@@ -292,8 +302,8 @@ theorem exists_trivialization [FiniteDimensional ℝ F] [FiniteDimensional ℝ V
 
 variable (F E)
 
-/-- **The projection `V_k(E) → B` is proper** for a finite-rank real vector bundle with continuous
-fibre norm: it is locally trivial with compact fibre `V_k(ℝᵈ)`. -/
+/-- *The projection $`V_k(E) \to B` is proper* for a finite-rank real vector bundle with continuous
+fibre norm: it is locally trivial with compact fibre $`V_k(\mathbb{R}^d)`. -/
 theorem isProperMap_proj [FiniteDimensional ℝ F] (k : ℕ) :
     IsProperMap (proj : StiefelBundle F E k → B) :=
   isProperMap_of_forall_exists_trivialization
@@ -306,7 +316,7 @@ instance compactSpace [CompactSpace B] [FiniteDimensional ℝ F] (k : ℕ) :
     CompactSpace (StiefelBundle F E k) :=
   ⟨by simpa using (isProperMap_proj F E k).isCompact_preimage isCompact_univ⟩
 
-/-- **The projection `V_k(E) → B` is a Hurewicz fibration** over a normal paracompact base. -/
+/-- *The projection $`V_k(E) \to B` is a Hurewicz fibration* over a normal paracompact base. -/
 theorem isHurewiczFibration_proj.{u} [NormalSpace B] [ParacompactSpace B] [FiniteDimensional ℝ F]
     (k : ℕ) : IsHurewiczFibration.{u} (proj : StiefelBundle F E k → B) :=
   isHurewiczFibration_of_exists_trivialization
@@ -315,7 +325,7 @@ theorem isHurewiczFibration_proj.{u} [NormalSpace B] [ParacompactSpace B] [Finit
 
 end BaseLocallyTrivial
 
-/-- **The projection `V_k(E) → B` is a Serre fibration.** -/
+/-- *The projection $`V_k(E) \to B` is a Serre fibration.* -/
 theorem mem_serreFibrations_proj.{w} {B : Type w} (F : Type*) (E : B → Type w)
     [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace (TotalSpace F E)] [∀ b, NormedAddCommGroup (E b)]
@@ -344,8 +354,8 @@ variable [TopologicalSpace F] [FiberBundle F E]
 
 omit [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)] [TopologicalSpace F]
   [FiberBundle F E] in
-/-- The unit vector `q` of `S(E)`, read as an orthonormal `1`-frame of its fibre, has `q` as its
-vector. -/
+/-- The unit vector {lean}`q` of $`S(E)`, read as an orthonormal $`1`-frame of its fibre, has
+{lean}`q` as its vector. -/
 private theorem totalSpaceMk_stiefelOneHomeomorphSphere_symm (q : sphereBundle F E) (i : Fin 1) :
     (⟨q.val.proj, ((stiefelOneHomeomorphSphere (E q.val.proj)).symm (unitSphereOfSphereBundle q) :
       Fin 1 → E q.val.proj) i⟩ : TotalSpace F E) = q.val :=
@@ -353,7 +363,7 @@ private theorem totalSpaceMk_stiefelOneHomeomorphSphere_symm (q : sphereBundle F
     (heq_of_eq (coe_stiefelOneHomeomorphSphere_symm_apply (unitSphereOfSphereBundle q) i))
 
 variable (F E) in
-/-- **Orthonormal `1`-frames are unit vectors**: `V₁(E) ≃ₜ S(E)`. -/
+/-- *Orthonormal $`1`-frames are unit vectors*: $`V_1(E) \simeq_{t} S(E)`. -/
 def oneHomeomorphSphereBundle : StiefelBundle F E 1 ≃ₜ sphereBundle F E where
   toFun := sphereProj F 1 0
   invFun q := ⟨q.val.proj,
@@ -402,8 +412,9 @@ theorem proj_oneHomeomorphSphereBundle_symm (q : sphereBundle F E) :
   -- After unfolding both sides, `proj` of `invFun q` is `q.1.proj`.
   rfl
 
-/-- **Inclusion of the vertical `k`-frame fibre `V_k(q^⊥) → V_{k+1}(E)` over `q : S(E)`.** It
-prepends `q` as the first vector of an orthonormal `(k + 1)`-frame of `E q.1.proj`. -/
+/-- *Inclusion of the vertical {lean}`k`-frame fibre $`V_k(q^\perp) \to V_{k+1}(E)` over
+$`q : S(E)`.* It prepends {lean}`q` as the first vector of an orthonormal $`(k + 1)`-frame of
+{lean}`E q.1.proj`. -/
 def sphereFiberIncl (q : sphereBundle F E) (k : ℕ) :
     C(stiefel (ℝ ∙ q.val.snd)ᗮ k, StiefelBundle F E (k + 1)) :=
   (fiberIncl F E (k + 1) q.val.proj).comp (stiefelFrameIncl (unitSphereOfSphereBundle q) k)
@@ -419,27 +430,28 @@ theorem sphereProj_zero_sphereFiberIncl (q : sphereBundle F E) (k : ℕ)
   rw [sphereFiberIncl_apply, sphereProj_fiberIncl, stiefelProj_zero_stiefelFrameIncl,
     sphereBundleFiberIncl_unitSphereOfSphereBundle]
 
-/-- The vertical frame inclusion `V_k(q^⊥) → V_{k+1}(E)` is a topological embedding. -/
+/-- The vertical frame inclusion $`V_k(q^\perp) \to V_{k+1}(E)` is a topological embedding. -/
 theorem isEmbedding_sphereFiberIncl (q : sphereBundle F E) (k : ℕ) :
     IsEmbedding (sphereFiberIncl q k) :=
   (isEmbedding_fiberIncl F E (k + 1) q.val.proj).comp
     (isClosedEmbedding_stiefelFrameIncl (unitSphereOfSphereBundle q) k).isEmbedding
 
-/-- The range of `V_k(q^⊥) → V_{k+1}(E)` is the fibre of `sphereProj 0 : V_{k+1}(E) → S(E)` over
-`q`. -/
+/-- The range of $`V_k(q^\perp) \to V_{k+1}(E)` is the fibre of
+$`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` over {lean}`q`. -/
 theorem range_sphereFiberIncl (q : sphereBundle F E) (k : ℕ) :
     range (sphereFiberIncl q k) = (sphereProj (E := E) F (k + 1) 0) ⁻¹' {q} := by
   rw [sphereFiberIncl, ContinuousMap.coe_comp, range_fiberIncl_comp_stiefelFrameIncl,
     sphereBundleFiberIncl_unitSphereOfSphereBundle]
 
-/-- When the base is `T₁`, the vertical frame inclusion `V_k(q^⊥) → V_{k+1}(E)` is a closed
+/-- When the base is $`T_1`, the vertical frame inclusion $`V_k(q^\perp) \to V_{k+1}(E)` is a closed
 embedding. -/
 theorem isClosedEmbedding_sphereFiberIncl [T1Space B] (q : sphereBundle F E) (k : ℕ) :
     IsClosedEmbedding (sphereFiberIncl q k) :=
   (isClosedEmbedding_fiberIncl F E (k + 1) q.val.proj).comp
     (isClosedEmbedding_stiefelFrameIncl (unitSphereOfSphereBundle q) k)
 
-/-- **Homeomorphism onto the fibre of `sphereProj 0 : V_{k+1}(E) → S(E)` over `q : S(E)`.** -/
+/-- *Homeomorphism onto the fibre of $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` over
+$`q : S(E)`.* -/
 def sphereFiberHomeomorph (q : sphereBundle F E) (k : ℕ) :
     stiefel (ℝ ∙ q.val.snd)ᗮ k ≃ₜ (sphereProj (E := E) F (k + 1) 0) ⁻¹' {q} :=
   (isEmbedding_sphereFiberIncl q k).toHomeomorph.trans
@@ -466,9 +478,9 @@ section LocallyTrivialOverSphereBundle
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBundle ℝ F E]
   [ContinuousFiberNorm F E]
 
-/-- **The projection `sphereProj 0 : V_{k+1}(E) → S(E)` is locally trivial over `S(E)`.** If the
-model fibre `F` has dimension `n + 1`, every point of `S(E)` lies in the base set of a chart of
-`sphereProj 0` with fibre `V_k(ℝⁿ)`. -/
+/-- *The projection $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` is locally trivial over
+$`S(E)`.* If the model fibre {lean}`F` has dimension $`n + 1`, every point of $`S(E)` lies in the
+base set of a chart of $`\operatorname{sphereProj}(0)` with fibre $`V_k(\mathbb{R}^n)`. -/
 theorem exists_trivialization_sphereProj_zero {n : ℕ} (hF : finrank ℝ F = n + 1) (k : ℕ)
     (q : sphereBundle F E) :
     ∃ e : Trivialization (stiefel (EuclideanSpace ℝ (Fin n)) k)
@@ -506,7 +518,8 @@ theorem exists_trivialization_sphereProj_zero {n : ℕ} (hF : finrank ℝ F = n 
   exact hlhs.trans hrhs.symm
 
 variable (F E) in
-/-- **The projection `sphereProj 0 : V_{k+1}(E) → S(E)` is a Serre fibration** in finite rank. -/
+/-- *The projection $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` is a Serre fibration* in
+finite rank. -/
 theorem mem_serreFibrations_sphereProj_zero [FiniteDimensional ℝ F] (k : ℕ) :
     TopCat.serreFibrations
       (_root_.TopCat.ofHom (sphereProj (E := E) F (k + 1) 0) :
@@ -518,8 +531,8 @@ theorem mem_serreFibrations_sphereProj_zero [FiniteDimensional ℝ F] (k : ℕ) 
       (exists_trivialization_sphereProj_zero (Nat.sub_add_cancel hpos).symm k)
 
 variable (F E) in
-/-- **The projection `sphereProj 0 : V_{k+1}(E) → S(E)` is a Hurewicz fibration** when `S(E)` is
-normal and paracompact. -/
+/-- *The projection $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)` is a Hurewicz fibration*
+when $`S(E)` is normal and paracompact. -/
 theorem isHurewiczFibration_sphereProj_zero.{u} [NormalSpace (sphereBundle F E)]
     [ParacompactSpace (sphereBundle F E)] [FiniteDimensional ℝ F] (k : ℕ) :
     IsHurewiczFibration.{u} (sphereProj (E := E) F (k + 1) 0) := by
@@ -529,9 +542,9 @@ theorem isHurewiczFibration_sphereProj_zero.{u} [NormalSpace (sphereBundle F E)]
   · exact isHurewiczFibration_of_exists_trivialization
       (exists_trivialization_sphereProj_zero (Nat.sub_add_cancel hpos).symm k)
 
-/-- **Connectivity of `sphereProj 0 : V_{k+1}(E) → S(E)`.** When the model fibre `F` has dimension
-`n + 1` and `k ≤ n`, `sphereProj 0` is `(n - k)`-connected: its fibres `V_k(q^⊥)` are nonempty and
-`(n - k - 1)`-connected. -/
+/-- *Connectivity of $`\operatorname{sphereProj}(0) : V_{k+1}(E) \to S(E)`.* When the model fibre
+{lean}`F` has dimension $`n + 1` and $`k \le n`, $`\operatorname{sphereProj}(0)` is
+$`(n - k)`-connected: its fibres $`V_k(q^\perp)` are nonempty and $`(n - k - 1)`-connected. -/
 theorem isNConnected_sphereProj_zero {n k : ℕ} (hF : finrank ℝ F = n + 1) (hk : k ≤ n) :
     (sphereProj (E := E) F (k + 1) 0).IsNConnected (n - k) := by
   have : FiniteDimensional ℝ F := .of_finrank_pos (by omega)

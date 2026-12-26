@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.VectorBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts of the trivial vector bundle
 
-The trivial bundle `Bundle.Trivial B F` has the single global trivialization
-`Bundle.Trivial.trivialization B F`, which is its preferred chart `trivializationAt` at every point.
-So that chart reads every fibre identically
-(`Bundle.Trivial.continuousLinearMapAt_trivializationAt_apply`), the form in which it appears when
-the coordinates of a section of a bundle of forms or maps with values in a trivial bundle are
-computed.
+The trivial bundle {forward_lean}`Bundle.Trivial B F` has the single global trivialization
+{name}`Bundle.Trivial.trivialization` of $`B` and $`F`, which is its preferred chart
+{name}`trivializationAt` at every point. So that chart reads every fibre identically
+({forward}`Bundle.Trivial.continuousLinearMapAt_trivializationAt_apply`), the form in which it
+appears when the coordinates of a section of a bundle of forms or maps with values in a trivial
+bundle are computed.
 -/
 
 public section

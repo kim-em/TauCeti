@@ -6,35 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of orthonormal frame bundles under bundle isometries
 
-Let `E` and `E'` be Riemannian vector bundles over the same base `B`, and let
-`Φ b : E b ≃ₗᵢ[ℝ] E' b` be a family of linear isometric equivalences of the fibres. Composing
-frames with `Φ` maps orthonormal frames of `E` to orthonormal frames of `E'`
-(`TauCeti.OrthonormalFrameBundle.map`). This map covers the identity of `B`, commutes with the
-right action of the orthogonal group, is functorial in `Φ` and commutes with the canonical lifts
-of frames along pullbacks. The inverse isometries undo it, so for fixed `Φ` it is injective
-(`TauCeti.OrthonormalFrameBundle.map_right_injective`).
+Let $`E` and $`E'` be Riemannian vector bundles over the same base $`B`, and let
+$`\Phi(b) : E(b) \cong E'(b)` be a family of linear isometric equivalences of the fibres.
+Composing frames with $`\Phi` maps orthonormal frames of $`E` to orthonormal frames of $`E'`
+({forward}`TauCeti.OrthonormalFrameBundle.map`). This map covers the identity of $`B`, commutes with
+the right action of the orthogonal group, is functorial in $`\Phi` and commutes with the canonical
+lifts of frames along pullbacks. The inverse isometries undo it, so for fixed $`\Phi` it is
+injective ({forward}`TauCeti.OrthonormalFrameBundle.map_right_injective`).
 
-Conversely, when every fibre of `E` admits an orthonormal frame modelled on `V`, every map of
+Conversely, when every fibre of $`E` admits an orthonormal frame modelled on $`V`, every map of
 frame bundles covering the identity and commuting with the orthogonal action comes from a unique
-such family (`TauCeti.OrthonormalFrameBundle.exists_eq_map`,
-`TauCeti.OrthonormalFrameBundle.map_injective`). Morphisms of the principal orthogonal frame
-bundles over `B` are therefore exactly the fibrewise isometries of the vector bundles.
+such family ({forward}`TauCeti.OrthonormalFrameBundle.exists_eq_map`,
+{forward}`TauCeti.OrthonormalFrameBundle.map_injective`). Morphisms of the principal orthogonal
+frame bundles over $`B` are therefore exactly the fibrewise isometries of the vector bundles.
 
-The correspondence respects topology. If `Φ` is continuous as a map of total spaces then so is
-the induced map of frame bundles (`TauCeti.OrthonormalFrameBundle.continuous_map`), and a family
-continuous in both directions gives an equivariant homeomorphism
-(`TauCeti.OrthonormalFrameBundle.mapHomeomorph`). For locally trivial bundles with fibres of the
-dimension of `V` the converse holds as well: applying frames to vectors is a quotient map onto
-the total space, so `Φ` is continuous on total spaces exactly when the induced map of frame
-bundles is continuous (`TauCeti.OrthonormalFrameBundle.continuous_map_iff`).
+The correspondence respects topology. If $`\Phi` is continuous as a map of total spaces then so is
+the induced map of frame bundles ({forward}`TauCeti.OrthonormalFrameBundle.continuous_map`), and a
+family continuous in both directions gives an equivariant homeomorphism
+({forward}`TauCeti.OrthonormalFrameBundle.mapHomeomorph`). For locally trivial bundles with fibres
+of the dimension of $`V` the converse holds as well: applying frames to vectors is a quotient map
+onto the total space, so $`\Phi` is continuous on total spaces exactly when the induced map of frame
+bundles is continuous ({forward}`TauCeti.OrthonormalFrameBundle.continuous_map_iff`).
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 4, §§2–5 (morphisms of principal bundles and of their associated bundles) and
   Chapter 5, §§4–5 (the principal bundle of orthonormal frames).
 -/
@@ -52,7 +55,8 @@ variable {B : Type*} {F F' F'' : Type*} {E E' E'' : B → Type*}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- The map of orthonormal frame bundles induced by a family of linear isometric equivalences
-`Φ b : E b ≃ₗᵢ[ℝ] E' b`: a frame `φ` of `E b` is sent to the frame `Φ b ∘ φ` of `E' b`. -/
+{forward_lean}`(Φ b : E b ≃ₗᵢ[ℝ] E' b)`: a frame $`\varphi` of {forward_lean}`E b` is sent to
+the frame $`\Phi b \circ \varphi` of $`E'(b)`. -/
 def map (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) (p : OrthonormalFrameBundle ℝ F E V) :
     OrthonormalFrameBundle ℝ F' E' V :=
   ⟨p.proj, p.frame.trans (Φ p.proj)⟩
@@ -68,7 +72,7 @@ theorem proj_map (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) (p : OrthonormalFrameBund
     (map (F' := F') Φ p).proj = p.proj :=
   (rfl)
 
-/-- The induced frame applies `Φ` after the original frame. -/
+/-- The induced frame applies {lean}`Φ` after the original frame. -/
 @[simp]
 theorem totalSpaceMk_map_frame (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) (p : OrthonormalFrameBundle ℝ F E V)
     (v : V) :
@@ -89,17 +93,17 @@ theorem map_map (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) (Ψ : ∀ b, E' b ≃ₗ�
     map (F' := F'') Ψ (map (F' := F') Φ p) = map (fun b ↦ (Φ b).trans (Ψ b)) p :=
   mk_eq_mk_iff.2 (LinearIsometryEquiv.trans_assoc _ _ _)
 
-/-- The map induced by the inverse isometries undoes the map induced by `Φ`. -/
+/-- The map induced by the inverse isometries undoes the map induced by {lean}`Φ`. -/
 theorem map_symm_map (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) (p : OrthonormalFrameBundle ℝ F E V) :
     map (F' := F) (fun b ↦ (Φ b).symm) (map (F' := F') Φ p) = p := by
   simp
 
-/-- The map induced by `Φ` undoes the map induced by the inverse isometries. -/
+/-- The map induced by {lean}`Φ` undoes the map induced by the inverse isometries. -/
 theorem map_map_symm (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) (p : OrthonormalFrameBundle ℝ F' E' V) :
     map (F' := F') Φ (map (F' := F) (fun b ↦ (Φ b).symm) p) = p := by
   simp
 
-/-- For a fixed family of isometries `Φ`, the induced map of orthonormal frame bundles is
+/-- For a fixed family of isometries {lean}`Φ`, the induced map of orthonormal frame bundles is
 injective: frames are recovered by composing with the inverse isometries. -/
 theorem map_right_injective (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b) :
     Function.Injective (map (F := F) (F' := F') (V := V) Φ) :=
@@ -113,7 +117,7 @@ theorem map_smul [CompleteSpace V] (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
   mk_eq_mk_iff.2 (LinearIsometryEquiv.trans_assoc _ _ _)
 
 /-- Lifting frames along a pullback commutes with the maps induced by isometries: the frame map
-induced by the pulled-back isometries `Φ (f x)` lifts to the frame map induced by `Φ`. -/
+induced by the pulled-back isometries $`\Phi(f(x))` lifts to the frame map induced by {lean}`Φ`. -/
 @[simp]
 theorem pullbackLift_map {B' : Type*} (f : B' → B) (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
     (p : OrthonormalFrameBundle ℝ F (f *ᵖ E) V) :
@@ -124,7 +128,7 @@ theorem pullbackLift_map {B' : Type*} (f : B' → B) (Φ : ∀ b, E b ≃ₗᵢ[
     (congrArg (map Φ) (pullbackLift_mk f x φ)).symm
 
 /-- Families of fibrewise isometries are determined by their induced frame maps, once every fibre
-of `E` admits an orthonormal frame modelled on `V`. -/
+of {lean}`E` admits an orthonormal frame modelled on {lean}`V`. -/
 theorem map_injective (hV : ∀ b, Nonempty (V ≃ₗᵢ[ℝ] E b)) :
     Function.Injective
       (map : (∀ b, E b ≃ₗᵢ[ℝ] E' b) →
@@ -139,7 +143,7 @@ theorem map_injective (hV : ∀ b, Nonempty (V ≃ₗᵢ[ℝ] E b)) :
 
 /-- Every map of orthonormal frame bundles covering the identity of the base and commuting with
 the right action of the orthogonal group is induced by a family of linear isometric equivalences
-of the fibres, once every fibre of `E` admits an orthonormal frame modelled on `V`. -/
+of the fibres, once every fibre of {lean}`E` admits an orthonormal frame modelled on {lean}`V`. -/
 theorem exists_eq_map [CompleteSpace V] (hV : ∀ b, Nonempty (V ≃ₗᵢ[ℝ] E b))
     (ψ : OrthonormalFrameBundle ℝ F E V → OrthonormalFrameBundle ℝ F' E' V)
     (hproj : ∀ p, (ψ p).proj = p.proj)
@@ -162,8 +166,8 @@ section Topology
 
 variable [TopologicalSpace (TotalSpace F E)] [TopologicalSpace (TotalSpace F' E')]
 
-/-- If the isometries `Φ` form a continuous map of total spaces, the induced map of orthonormal
-frame bundles is continuous. -/
+/-- If the isometries {lean}`Φ` form a continuous map of total spaces, the induced map of
+orthonormal frame bundles is continuous. -/
 theorem continuous_map {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b}
     (hΦ : Continuous fun x : TotalSpace F E ↦ (⟨x.proj, Φ x.proj x.snd⟩ : TotalSpace F' E')) :
     Continuous (map (F := F) (F' := F') (V := V) Φ) :=
@@ -172,7 +176,7 @@ theorem continuous_map {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b}
 /-- A family of linear isometric equivalences of the fibres that is continuous in both directions
 as a map of total spaces induces a homeomorphism of orthonormal frame bundles. It covers the
 identity of the base and commutes with the right action of the orthogonal group
-(`TauCeti.OrthonormalFrameBundle.map_smul`). -/
+({name}`TauCeti.OrthonormalFrameBundle.map_smul`). -/
 def mapHomeomorph (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
     (hΦ : Continuous fun x : TotalSpace F E ↦ (⟨x.proj, Φ x.proj x.snd⟩ : TotalSpace F' E'))
     (hΦsymm : Continuous fun x : TotalSpace F' E' ↦
@@ -205,10 +209,10 @@ variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberB
   [VectorBundle ℝ F E] [IsContinuousRiemannianBundle F E]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiberBundle F' E'] [VectorBundle ℝ F' E']
 
-/-- When the fibres of `E` have the dimension of `V`, a family of linear isometric equivalences of
-the fibres is continuous as a map of total spaces exactly when the induced map of orthonormal
-frame bundles is continuous. The reverse implication reconstructs the total space of `E` from
-its frames: applying frames to vectors is a quotient map. -/
+/-- When the fibres of {lean}`E` have the dimension of {lean}`V`, a family of linear isometric
+equivalences of the fibres is continuous as a map of total spaces exactly when the induced map of
+orthonormal frame bundles is continuous. The reverse implication reconstructs the total space of
+{lean}`E` from its frames: applying frames to vectors is a quotient map. -/
 theorem continuous_map_iff [FiniteDimensional ℝ F] [FiniteDimensional ℝ V]
     (h : Module.finrank ℝ V = Module.finrank ℝ F) {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b} :
     Continuous (map (F := F) (F' := F') (V := V) Φ) ↔

@@ -9,37 +9,40 @@ public import TauCeti.LinearAlgebra.TotallyReal.Complex
 public import TauCeti.Topology.VectorBundle.Subbundle
 import TauCeti.LinearAlgebra.TotallyReal.Frame
 import TauCeti.Topology.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection onto a maximal totally real subbundle
 
-For a family `L` of real subspaces of the fibres of a complex vector bundle `V` whose fibres are
-maximal totally real, `V x = L x ⊕ i L x`, and the projection of `V x` onto `L x` along `i L x` is
-a continuous real-linear endomorphism of the fibre (`TauCeti.totallyRealProjection`). A real
-local frame of `L` is then a complex basis of each such fibre
-(`TauCeti.IsSubbundleFrameOn.complexBasis`).
+For a family $`L` of real subspaces of the fibres of a complex vector bundle $`V` whose fibres are
+maximal totally real, $`V x = L x \oplus i L x`, and the projection of $`V x` onto $`L x` along
+$`i L x` is a continuous real-linear endomorphism of the fibre
+({forward}`TauCeti.totallyRealProjection`). A real local frame of $`L` is then a complex basis of
+each such fibre ({forward}`TauCeti.IsSubbundleFrameOn.complexBasis`).
 
-Read in a trivialization, a real local frame `X` of `L` becomes the complex-linear frame operator
-`c ↦ ∑ i, c i • X i`, which is bijective exactly where the fibre of `L` is maximal totally real
-(`TauCeti.IsSubbundleFrameOn.bijective_trivOperator`). Since invertibility is an open condition
-and the frame operator of a continuous frame is continuous, maximal total reality is an open
-condition along a continuous frame (`TauCeti.eventually_isMaximalTotallyReal`).
+Read in a trivialization, a real local frame $`X` of $`L` becomes the complex-linear frame operator
+$`c \mapsto \sum_i c(i) \cdot X(i)`, which is bijective exactly where the fibre of $`L` is maximal
+totally real ({forward}`TauCeti.IsSubbundleFrameOn.bijective_trivOperator`). Since invertibility is
+an open condition and the frame operator of a continuous frame is continuous, maximal total reality
+is an open condition along a continuous frame ({forward}`TauCeti.eventually_isMaximalTotallyReal`).
 
 ## Main declarations
 
-* `TauCeti.totallyRealProjection`: the projection of a fibre onto a maximal totally real
-  subspace `L x` along `i L x`.
-* `TauCeti.IsSubbundleFrameOn.complexBasis`: a real local frame of a maximal totally real
+* {forward}`TauCeti.totallyRealProjection`: the projection of a fibre onto a maximal totally real
+  subspace $`L x` along $`i L x`.
+* {forward}`TauCeti.IsSubbundleFrameOn.complexBasis`: a real local frame of a maximal totally real
   fibre, as a complex basis of the fibre.
-* `TauCeti.IsSubbundleFrameOn.bijective_trivOperator`: a real frame of a maximal totally real
-  fibre is a complex basis, so its frame operator is bijective.
-* `TauCeti.eventually_isMaximalTotallyReal`: along a continuous frame, maximal total reality is an
-  open condition.
+* {forward}`TauCeti.IsSubbundleFrameOn.bijective_trivOperator`: a real frame of a maximal totally
+  real fibre is a complex basis, so its frame operator is bijective.
+* {forward}`TauCeti.eventually_isMaximalTotallyReal`: along a continuous frame, maximal total
+  reality is an open condition.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3, for maximal totally real boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3, for maximal totally real boundary
   conditions.
 -/
 
@@ -57,8 +60,8 @@ variable {B F : Type*} [TopologicalSpace B] {V : B → Type*} [∀ x, AddCommGro
   [TopologicalSpace (TotalSpace F V)] {ι : Type*} {L : ∀ x, Submodule ℝ (V x)}
   {σ : ι → Π x, V x} {U : Set B}
 
-/-- At a point where `L` is maximal totally real, a real local frame of `L` is a complex basis
-of the fibre of `V`. -/
+/-- At a point where {lean}`L` is maximal totally real, a real local frame of {lean}`L` is a complex
+basis of the fibre of {lean}`V`. -/
 def IsSubbundleFrameOn.complexBasis (hX : IsSubbundleFrameOn F L σ U) {x : B} (hx : x ∈ U)
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x) Complex.I).restrictScalars ℝ) (L x)) :
     Module.Basis ι ℂ (V x) :=
@@ -78,8 +81,8 @@ theorem IsSubbundleFrameOn.coe_complexBasis (hX : IsSubbundleFrameOn F L σ U) {
   ext i
   simp [complexBasis_def, hX.coe_basis hx]
 
-/-- The complex coordinates of a vector of `L x` in `hX.complexBasis hx hL` are its real
-coordinates in the frame basis `hX.basis hx`. -/
+/-- The complex coordinates of a vector of {lean}`L x` in {lean}`hX.complexBasis hx hL` are its real
+coordinates in the frame basis {lean}`hX.basis hx`. -/
 @[simp]
 theorem IsSubbundleFrameOn.complexBasis_repr_coe (hX : IsSubbundleFrameOn F L σ U) {x : B}
     (hx : x ∈ U)
@@ -103,7 +106,7 @@ local instance realFormProjectionTopVectorBundleReal : VectorBundle ℝ F V :=
   VectorBundle.restrictScalars ℝ ℂ F V
 
 variable (F) in
-/-- The projection of a fibre onto a maximal totally real subspace along its `i`-image, as a
+/-- The projection of a fibre onto a maximal totally real subspace along its $`i`-image, as a
 continuous real-linear map. It is continuous because the fibre is finite-dimensional. -/
 def totallyRealProjection {x : B} {L : Submodule ℝ (V x)}
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x) Complex.I).restrictScalars ℝ) L) :
@@ -135,9 +138,10 @@ section Frame
 variable {U : Set B} {X : ι → Π x, V x}
 
 omit [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] in
-/-- Read in the trivialization at `x₀`, a real frame `X` of `L` on `U` is the complex-linear
-operator `c ↦ ∑ i, c i • X i y`. At a point of `U` where `L` is maximal totally real, this
-operator is bijective: the real frame of `L y` is a complex basis of `V y`. -/
+/-- Read in the trivialization at {lean}`x₀`, a real frame {lean}`X` of {lean}`L` on {lean}`U` is
+the complex-linear operator {lean}`fun c : ι → ℂ => ∑ i, c i • X i y`. At a point of {lean}`U` where
+{lean}`L` is maximal totally real, this operator is bijective: the real frame of {lean}`L y` is a
+complex basis of {lean}`V y`. -/
 theorem IsSubbundleFrameOn.bijective_trivOperator [Fintype ι] (hX : IsSubbundleFrameOn F L X U)
     {x₀ y : B} (hyU : y ∈ U) (hy : y ∈ (trivializationAt F V x₀).baseSet)
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V y) Complex.I).restrictScalars ℝ) (L y)) :
@@ -154,7 +158,7 @@ theorem IsSubbundleFrameOn.bijective_trivOperator [Fintype ι] (hX : IsSubbundle
   exact (ContinuousLinearEquiv.bijective _).comp b.equivFun.symm.bijective
 
 omit [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] in
-/-- Conversely, where the frame operator is bijective, `L` is maximal totally real. -/
+/-- Conversely, where the frame operator is bijective, {lean}`L` is maximal totally real. -/
 private theorem isMaximalTotallyReal_of_bijective_trivOperator [Fintype ι]
     (hX : IsSubbundleFrameOn F L X U)
     {x₀ y : B} (hyU : y ∈ U) (hy : y ∈ (trivializationAt F V x₀).baseSet)
@@ -186,9 +190,9 @@ private theorem isMaximalTotallyReal_of_bijective_trivOperator [Fintype ι]
   exact (ContinuousLinearEquiv.bijective _).comp (hA.comp φ.bijective)
 
 omit [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] in
-/-- **Maximal total reality is an open condition along a frame.** If `L` has a continuous local
-frame on an open set `U` and its fibre at `x₀ ∈ U` is maximal totally real, then so are its fibres
-at all points near `x₀`. -/
+/-- *Maximal total reality is an open condition along a frame.* If {lean}`L` has a continuous local
+frame on an open set {lean}`U` and its fibre at $`x_0 \in U` is maximal totally real, then so are
+its fibres at all points near {lean}`x₀`. -/
 theorem eventually_isMaximalTotallyReal [Finite ι] (hU : IsOpen U)
     (hX : IsSubbundleFrameOn F L X U) {x₀ : B} (hx₀ : x₀ ∈ U)
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x₀) Complex.I).restrictScalars ℝ) (L x₀)) :

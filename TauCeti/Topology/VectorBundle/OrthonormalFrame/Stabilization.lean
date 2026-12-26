@@ -11,55 +11,65 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Basic
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizing orthonormal frames by a unit section
 
-Let `E` and `E'` be real vector bundles with fibre inner products over the same base `X`, with `E'`
-of rank `n + 1`, let `T` be a section of unit vectors of `E'` and let `ι x : E x → E' x` be
-fibrewise linear isometries whose ranges are orthogonal to `T`. So `E' = ℝ T ⊕ ι E`, as for the
-tangent bundle `T(S¹ × Y) = ℝ ∂ₛ ⊕ TY` of a product with the unit vector field `∂ₛ`, or the
-restriction to a hypersurface of an ambient tangent bundle with a unit normal put first.
+Let $`E` and $`E'` be real vector bundles with fibre inner products over the same base $`X`, with
+$`E'` of rank $`n + 1`, let $`T` be a section of unit vectors of $`E'` and let
+$`\iota x : E x \to E' x` be fibrewise linear isometries whose ranges are orthogonal to $`T`. So
+$`E' = \mathbb{R} T \oplus \iota E`, as for the tangent bundle
+$`T(S^1 \times Y) = \mathbb{R} \partial_s \oplus TY` of a product with the unit vector field
+$`\partial_s`, or the restriction to a hypersurface of an ambient tangent bundle with a unit normal
+put first.
 
-An orthonormal frame `φ : ℝⁿ ≃ E x` then **stabilizes** to the orthonormal frame
-`ℝⁿ⁺¹ ≃ E' x`, `(r, v) ↦ r T x + ι x (φ v)`, which puts `T x` in front of the image of `φ`
-(`TauCeti.OrthonormalFrameBundle.stabilize`, built from `LinearIsometry.cons`). Stabilization is
-continuous for the topologies of pointwise convergence of frames when `T` and `ι` are continuous
-(`TauCeti.OrthonormalFrameBundle.continuous_stabilize`), and equivariant along the
-stabilization `g ↦ 1 ⊕ g` of the orthogonal group (`EuclideanSpace.unitaryConsHom`,
-`TauCeti.OrthonormalFrameBundle.stabilize_smul`).
+An orthonormal frame $`\varphi : \mathbb{R}^n \simeq E x` then *stabilizes* to the orthonormal frame
+$`\mathbb{R}^{n+1} \simeq E' x`, $`(r, v) \mapsto r\, T(x) + \iota(x)(\varphi(v))`, which puts
+$`T(x)` in front of the image of $`\varphi` ({forward}`TauCeti.OrthonormalFrameBundle.stabilize`,
+built from {name}`LinearIsometry.cons`). Stabilization is continuous for the topologies of pointwise
+convergence of frames when $`T` and $`\iota` are continuous
+({forward}`TauCeti.OrthonormalFrameBundle.continuous_stabilize`), and equivariant along the
+stabilization $`g \mapsto 1 \oplus g` of the orthogonal group
+({name}`EuclideanSpace.unitaryConsHom`, {forward}`TauCeti.OrthonormalFrameBundle.stabilize_smul`).
 
-So a lift of the orthonormal frame bundle of `E` along `ρ : G →* GL(ℝⁿ)` stabilizes to a lift of
-the orthonormal frame bundle of `E'`, on the same principal `G`-bundle, along any `ρ'` with
-`ρ' g (r, v) = (r, ρ g v)` (`TauCeti.OrthonormalFrameLift.stabilize`). For `Spinᶜ` structures this
-is followed by the extension along `Spinᶜ(n) → Spinᶜ(n + 1)`
-(`TauCeti.SpinCStructure.stabilize`, in
-`TauCeti.Topology.VectorBundle.SpinStructure.Stabilization`).
+So a lift of the orthonormal frame bundle of $`E` along the homomorphism $`\rho` from $`G` to
+$`\mathrm{GL}(\mathbb{R}^n)` stabilizes to a lift of the orthonormal frame bundle of $`E'`, on the
+same principal $`G`-bundle, along any $`\rho'` with $`\rho' g (r, v) = (r, \rho g v)`
+({forward}`TauCeti.OrthonormalFrameLift.stabilize`). For $`\mathrm{Spin}^c` structures this is
+followed by the extension along $`\mathrm{Spin}^c(n) \to \mathrm{Spin}^c(n + 1)`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Stabilization")}`TauCeti.SpinCStructure.stabilize`,
+in {module -checked}`TauCeti.Topology.VectorBundle.SpinStructure.Stabilization`).
 
-Stabilization commutes with pullback along a continuous map `f : Y → X`: stabilizing the pullback
-`f^* s` by the pulled-back data `T ∘ f` and `ι ∘ f` gives the pullback of the stabilization of `s`,
-on the same principal bundle `f *ᵖ P` (`TauCeti.OrthonormalFrameLift.stabilizePullbackEquiv`).
+Stabilization commutes with pullback along a continuous map $`f : Y \to X`: stabilizing the pullback
+$`f^* s` by the pulled-back data $`T \circ f` and $`\iota \circ f` gives the pullback of the
+stabilization of $`s`, on the same principal bundle {forward_lean}`f *ᵖ P`
+({forward}`TauCeti.OrthonormalFrameLift.stabilizePullbackEquiv`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.stabilize`: the frame `(r, v) ↦ r T + ι (φ v)` of `E'` stabilizing
-  a frame `φ` of `E`.
-* `TauCeti.OrthonormalFrameLift.stabilize`: the stabilization of a lift of the orthonormal frame
-  bundle of `E` to one of `E'`.
-* `TauCeti.OrthonormalFrameLift.Equiv.stabilize`: the stabilization of an equivalence of lifts.
-* `TauCeti.OrthonormalFrameLift.stabilizePullbackEquiv`: the stabilization of a pullback is the
-  pullback of the stabilization.
+* {forward}`TauCeti.OrthonormalFrameBundle.stabilize`: the frame
+  $`(r, v) \mapsto r\, T + \iota(\varphi(v))` of $`E'` stabilizing a frame $`\varphi` of $`E`.
+* {forward}`TauCeti.OrthonormalFrameLift.stabilize`: the stabilization of a lift of the orthonormal
+  frame bundle of $`E` to one of $`E'`.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.stabilize`: the stabilization of an equivalence of
+  lifts.
+* {forward}`TauCeti.OrthonormalFrameLift.stabilizePullbackEquiv`: the stabilization of a pullback is
+  the pullback of the stabilization.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.stabilize_frame_toLp_cons`: the stabilized frame sends `(r, v)`
-  to `r T + ι (φ v)`.
-* `TauCeti.OrthonormalFrameBundle.stabilize_smul`: stabilization is equivariant along `g ↦ 1 ⊕ g`.
-* `TauCeti.OrthonormalFrameBundle.continuous_stabilize`: stabilization is continuous.
+* {forward}`TauCeti.OrthonormalFrameBundle.stabilize_frame_toLp_cons`: the stabilized frame sends
+  $`(r, v)` to $`r\, T + \iota(\varphi(v))`.
+* {forward}`TauCeti.OrthonormalFrameBundle.stabilize_smul`: stabilization is equivariant along
+  $`g \mapsto 1 \oplus g`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_stabilize`: stabilization is continuous.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §2 (Spin structures on a hypersurface and on its normal stabilization).
 -/
 
@@ -84,10 +94,12 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
 
 namespace OrthonormalFrameBundle
 
-/-- **The stabilization of an orthonormal frame.** For a section `T` of unit vectors of `E'` and
-fibrewise linear isometries `ι x : E x → E' x` with ranges orthogonal to `T`, an orthonormal frame
-`φ : ℝⁿ ≃ E x` of `E` stabilizes to the orthonormal frame `ℝⁿ⁺¹ ≃ E' x` of `E'`,
-`(r, v) ↦ r T x + ι x (φ v)` (`TauCeti.OrthonormalFrameBundle.stabilize_frame_toLp_cons`). -/
+/-- *The stabilization of an orthonormal frame.* For a section {lean}`T` of unit vectors of
+{lean}`E'` and fibrewise linear isometries $`\iota x : E x \to E' x` with ranges orthogonal to
+{lean}`T`, an orthonormal frame $`\varphi : \mathbb{R}^n \simeq E x` of {lean}`E` stabilizes to the
+orthonormal frame $`\mathbb{R}^{n+1} \simeq E' x` of {lean}`E'`,
+$`(r, v) \mapsto r\, T(x) + \iota(x)(\varphi(v))`
+({forward}`TauCeti.OrthonormalFrameBundle.stabilize_frame_toLp_cons`). -/
 @[expose] def stabilize (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n))) :
     OrthonormalFrameBundle ℝ F' E' (EuclideanSpace ℝ (Fin (n + 1))) :=
   haveI : FiniteDimensional ℝ F' := Module.finite_of_finrank_pos (hF' ▸ Nat.succ_pos n)
@@ -102,15 +114,15 @@ theorem proj_stabilize (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (
     (stabilize hT₁ hTι hF' p).proj = p.proj :=
   (rfl)
 
-/-- The stabilized frame is the linear isometry `LinearIsometry.cons` putting `T` in front of the
-frame followed by `ι`. -/
+/-- The stabilized frame is the linear isometry {name}`LinearIsometry.cons` putting {lean}`T` in
+front of the frame followed by {lean}`ι`. -/
 theorem stabilize_frame_apply (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n)))
     (v : EuclideanSpace ℝ (Fin (n + 1))) :
     (stabilize hT₁ hTι hF' p).frame v =
       ((ι p.proj).comp p.frame.toLinearIsometry).cons (hT₁ p.proj) (fun _ ↦ hTι p.proj _) v :=
   (rfl)
 
-/-- **The stabilized frame sends `(r, v)` to `r T + ι (φ v)`.** -/
+/-- *The stabilized frame sends $`(r, v)` to $`r\, T + \iota(\varphi(v))`.* -/
 @[simp]
 theorem stabilize_frame_toLp_cons (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n)))
     (r : ℝ) (v : Fin n → ℝ) :
@@ -118,14 +130,14 @@ theorem stabilize_frame_toLp_cons (p : OrthonormalFrameBundle ℝ F E (Euclidean
       r • T p.proj + ι p.proj (p.frame (WithLp.toLp 2 v)) :=
   LinearIsometry.cons_toLp_cons _ _ _ r v
 
-/-- The stabilized frame sends the first coordinate vector to `T`. -/
+/-- The stabilized frame sends the first coordinate vector to {lean}`T`. -/
 @[simp]
 theorem stabilize_frame_single_zero
     (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n))) :
     (stabilize hT₁ hTι hF' p).frame (EuclideanSpace.single 0 1) = T p.proj :=
   LinearIsometry.cons_single_zero _ _ _
 
-/-- The stabilized frame sends the coordinate vector `eᵢ₊₁` to `ι (φ eᵢ)`. -/
+/-- The stabilized frame sends the coordinate vector $`e_{i+1}` to $`\iota(\varphi(e_i))`. -/
 @[simp]
 theorem stabilize_frame_single_succ
     (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n))) (i : Fin n) :
@@ -133,9 +145,9 @@ theorem stabilize_frame_single_succ
       ι p.proj (p.frame (EuclideanSpace.single i 1)) :=
   LinearIsometry.cons_single_succ _ _ _ i
 
-/-- **Stabilization is equivariant along `g ↦ 1 ⊕ g`**: the stabilization of `φ ∘ g` is the
-stabilization of `φ` composed with the stabilized orthogonal transformation `1 ⊕ g`
-(`EuclideanSpace.unitaryConsHom`). -/
+/-- *Stabilization is equivariant along $`g \mapsto 1 \oplus g`*: the stabilization of
+$`\varphi \circ g` is the stabilization of $`\varphi` composed with the stabilized orthogonal
+transformation $`1 \oplus g` ({name}`EuclideanSpace.unitaryConsHom`). -/
 theorem stabilize_smul (g : unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)))
     (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n))) :
     stabilize hT₁ hTι hF' (op g • p) =
@@ -149,8 +161,8 @@ theorem stabilize_smul (g : unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] Euclid
 
 variable [TopologicalSpace (TotalSpace F E)]
 
-/-- **Stabilization is continuous** for the topologies of pointwise convergence of frames, when
-the unit section `T` and the isometries `ι` are continuous. -/
+/-- *Stabilization is continuous* for the topologies of pointwise convergence of frames, when
+the unit section {lean}`T` and the isometries {lean}`ι` are continuous. -/
 theorem continuous_stabilize (hT : Continuous fun x ↦ (⟨x, T x⟩ : TotalSpace F' E'))
     (hι : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, ι v.proj v.snd⟩ : TotalSpace F' E')) :
     Continuous (stabilize hT₁ hTι hF' :
@@ -173,12 +185,13 @@ end OrthonormalFrameBundle
 namespace OrthonormalFrameLift
 
 
-/-- The map `⟨x, w⟩ ↦ ⟨x, r T x + ι x w⟩` of total spaces, through which the stabilized frames act
-on a vector `(r, v)`. -/
+/-- The map $`\langle x, w\rangle \mapsto \langle x, r T x + \iota x w\rangle` of total spaces,
+through which the stabilized frames act on a vector $`(r, v)`. -/
 private def consMap (r : ℝ) (q : TotalSpace F E) : TotalSpace F' E' :=
   ⟨q.proj, r • T q.proj + ι q.proj q.snd⟩
 
-/-- A stabilized frame applied to `(r, v)` is `consMap r` of the frame applied to `v`. -/
+/-- A stabilized frame applied to $`(r, v)` is {lean}`consMap (F := F) (T := T) (ι := ι) r` of the
+frame applied to {lean}`v`. -/
 private theorem totalSpaceMk_stabilize_frame
     (p : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n))) (r : ℝ) (v : Fin n → ℝ) :
     TotalSpace.mk' F' (OrthonormalFrameBundle.stabilize hT₁ hTι hF' p).proj
@@ -194,11 +207,13 @@ variable [TopologicalSpace (TotalSpace F E)] {G : Type*} [Group G] [TopologicalS
   (hT : Continuous fun x ↦ (⟨x, T x⟩ : TotalSpace F' E'))
   (hι : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, ι v.proj v.snd⟩ : TotalSpace F' E'))
 
-/-- **The stabilization of a lift of the orthonormal frame bundle.** For a lift `s` of the
-orthonormal frame bundle of `E` along `ρ : G →* GL(ℝⁿ)` and a homomorphism `ρ' : G →* GL(ℝⁿ⁺¹)`
-fixing the first coordinate and acting as `ρ` on the others, the lift of the orthonormal frame
-bundle of `E'` along `ρ'` on the same principal `G`-bundle, whose frame map is that of `s` followed
-by stabilization (`TauCeti.OrthonormalFrameBundle.stabilize`). -/
+/-- *The stabilization of a lift of the orthonormal frame bundle.* For a lift {lean}`s` of the
+orthonormal frame bundle of {lean}`E` along the homomorphism $`\rho` from $`G` to
+$`\mathrm{GL}(\mathbb{R}^n)` and a homomorphism $`\rho'` from $`G` to
+$`\mathrm{GL}(\mathbb{R}^{n+1})` fixing the first coordinate and acting as {lean}`ρ` on the others,
+the lift of the orthonormal frame bundle of {lean}`E'` along {lean}`ρ'` on the same principal
+{lean}`G`-bundle, whose frame map is that of {lean}`s` followed by stabilization
+({name}`TauCeti.OrthonormalFrameBundle.stabilize`). -/
 @[expose] def stabilize (s : OrthonormalFrameLift F E n G ρ) :
     OrthonormalFrameLift F' E' (n + 1) G ρ' where
   P := s.P
@@ -215,14 +230,14 @@ theorem stabilize_P (s : OrthonormalFrameLift F E n G ρ) :
     (s.stabilize hT₁ hTι hF' hρ hT hι).P = s.P :=
   (rfl)
 
-/-- The frame of a point of the stabilized lift is the stabilization of its frame in `s`. -/
+/-- The frame of a point of the stabilized lift is the stabilization of its frame in {lean}`s`. -/
 @[simp]
 theorem toFrame_stabilize (s : OrthonormalFrameLift F E n G ρ) (p : TotalSpace G s.P) :
     (s.stabilize hT₁ hTι hF' hρ hT hι).toFrame p =
       OrthonormalFrameBundle.stabilize hT₁ hTι hF' (s.toFrame p) :=
   (rfl)
 
-/-- **The stabilization of an equivalence of lifts**: the same bijections between fibres, as an
+/-- *The stabilization of an equivalence of lifts*: the same bijections between fibres, as an
 equivalence of the stabilized lifts. -/
 def Equiv.stabilize {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t) :
     (s.stabilize hT₁ hTι hF' hρ hT hι).Equiv (t.stabilize hT₁ hTι hF' hρ hT hι) where
@@ -260,10 +275,11 @@ section Pullback
 
 variable {Y : Type*} [TopologicalSpace Y] {K : Type*} [FunLike K Y X] [ContinuousMapClass K Y X]
 
-/-- **Stabilization commutes with pullback.** For a continuous map `f : Y → X`, the stabilization
-of the pullback `f^* s` by the pulled-back unit section `T ∘ f` and isometries `ι ∘ f` is the
-pullback of the stabilization of `s`. Both lifts have the principal bundle `f *ᵖ P`, and the
-equivalence is the identity of its fibres. -/
+/-- *Stabilization commutes with pullback.* For a continuous map $`f : Y \to X`, the stabilization
+of the pullback $`f^* s` by the pulled-back unit section $`T \circ f` and isometries
+$`\iota \circ f` is the pullback of the stabilization of {lean}`s`. Both lifts have the principal
+bundle {forward_lean (ns := TauCeti.OrthonormalFrameBundle)}`f *ᵖ P`, and the equivalence is the
+identity of its fibres. -/
 def stabilizePullbackEquiv (s : OrthonormalFrameLift F E n G ρ) (f : K) :
     ((s.pullback f).stabilize (E := (f : Y → X) *ᵖ E) (E' := (f : Y → X) *ᵖ E')
         (T := fun y ↦ T (f y)) (ι := fun y ↦ ι (f y))
@@ -283,7 +299,8 @@ def stabilizePullbackEquiv (s : OrthonormalFrameLift F E n G ρ) (f : K) :
         (E' := (f : Y → X) *ᵖ E') (T := fun y ↦ T (f y)) (ι := fun y ↦ ι (f y))
         (fun y ↦ hT₁ (f y)) (fun y v ↦ hTι (f y) v) hF') (s.toFrame_pullback_mk f y p hφ)).symm
 
-/-- The equivalence `stabilizePullbackEquiv` is the identity of the fibres of `f *ᵖ P`. -/
+/-- The equivalence {name}`stabilizePullbackEquiv` is the identity of the fibres of
+{forward_lean (ns := TauCeti.OrthonormalFrameBundle)}`f *ᵖ P`. -/
 -- Not `@[simp]`: `OrthonormalFrameLift.pullback_P` rewrites the left-hand side.
 theorem stabilizePullbackEquiv_toEquiv_apply (s : OrthonormalFrameLift F E n G ρ) (f : K) (y : Y)
     (p : s.P (f y)) :

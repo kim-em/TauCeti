@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 public import TauCeti.Topology.VectorBundle.Orientation.Whitney
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Whitney product formula for Euler classes of complex vector bundles
 
-Let `E₁` and `E₂` be complex vector bundles over a common base `B`, of complex ranks `r₁ + 1` and
-`r₂ + 1`. Their Euler classes `e(E₁) ∈ H²ʳ¹⁺²(B; ℤ)` and `e(E₂) ∈ H²ʳ²⁺²(B; ℤ)`
-(`TauCeti.complexEulerClass`) are those of the underlying real bundles with their canonical
-orientations, the top Chern classes `c_{r₁+1}(E₁)` and `c_{r₂+1}(E₂)`. This file proves the
-**Whitney product formula**
+Let $`E_1` and $`E_2` be complex vector bundles over a common base $`B`, of complex ranks $`r_1 + 1`
+and $`r_2 + 1`. Their Euler classes $`e(E_1) \in H^{2r_1+2}(B; \mathbb{Z})` and
+$`e(E_2) \in H^{2r_2+2}(B; \mathbb{Z})` ({name}`TauCeti.complexEulerClass`) are those of the
+underlying real bundles with their canonical orientations, the top Chern classes $`c_{r_1+1}(E_1)`
+and $`c_{r_2+1}(E_2)`. This file proves the *Whitney product formula*
 
-`e(E₁ ⊕ E₂) = e(E₁) ⌣ e(E₂)`
+$`e(E_1 \oplus E_2) = e(E_1) \smile e(E_2)`
 
-(`TauCeti.complexEulerClass_prod`), for the fibrewise direct sum `E₁ ×ᵇ E₂`.
+({forward}`TauCeti.complexEulerClass_prod`), for the fibrewise direct sum $`E_1 \times^{b} E_2`.
 
 The canonical orientation of a direct sum of complex vector spaces is the direct-sum orientation of
-the canonical orientations of the summands (`TauCeti.VectorBundleOrientation.prod_complex`): a
-complex basis `(u₁, …, u_a)` of the first summand followed by a complex basis `(v₁, …, v_b)` of the
-second gives the real basis `(u₁, i u₁, …, u_a, i u_a, v₁, i v₁, …, v_b, i v_b)`. So the formula is
-the Whitney product formula for oriented real bundles
-(`TauCeti.VectorBundleOrientation.eulerClass_reindex_prod`). No sign appears, the real ranks being
-even.
+the canonical orientations of the summands ({name}`TauCeti.VectorBundleOrientation.prod_complex`): a
+complex basis $`(u_1, \ldots, u_a)` of the first summand followed by a complex basis
+$`(v_1, \ldots, v_b)` of the second gives the real basis
+$`(u_1, i u_1, \ldots, u_a, i u_a, v_1, i v_1, \ldots, v_b, i v_b)`. So the formula is the Whitney
+product formula for oriented real bundles
+({name}`TauCeti.VectorBundleOrientation.eulerClass_reindex_prod`). No sign appears, the real ranks
+being even.
 
 Iterated, the formula computes the Euler class of a sum of complex line bundles as the product of
 their first Chern classes; for a sum of weight lines over the finite models of a classifying space
@@ -39,12 +43,12 @@ oriented real bundles.
 
 ## Main results
 
-* `TauCeti.complexEulerClass_prod`: the Euler class of a direct sum of complex vector bundles is
-  the cup product of their Euler classes.
+* {forward}`TauCeti.complexEulerClass_prod`: the Euler class of a direct sum of complex vector
+  bundles is the cup product of their Euler classes.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9, Property 9.6, and §14 (the top Chern class as the Euler class of the
   underlying real bundle).
 -/
@@ -79,11 +83,12 @@ local instance vectorBundleReal_whitney₂ : VectorBundle ℝ F₂ E₂ :=
 local instance finiteDimensionalReal_whitney₁ : FiniteDimensional ℝ F₁ := Module.Finite.trans ℂ F₁
 local instance finiteDimensionalReal_whitney₂ : FiniteDimensional ℝ F₂ := Module.Finite.trans ℂ F₂
 
-/-- **The Whitney product formula for Euler classes of complex vector bundles.** For complex vector
-bundles `E₁` and `E₂` of complex ranks `r₁ + 1` and `r₂ + 1` over a common base, the Euler class of
-the direct sum `E₁ ⊕ E₂`, of complex rank `r + 1 = r₁ + r₂ + 2`, is the cup product
-`e(E₁) ⌣ e(E₂)` of their Euler classes (along the multiplication of `ULift ℤ`):
-`c_top(E₁ ⊕ E₂) = c_top(E₁) c_top(E₂)`. -/
+/-- *The Whitney product formula for Euler classes of complex vector bundles.* For complex vector
+bundles {lean}`E₁` and {lean}`E₂` of complex ranks $`r_1 + 1` and $`r_2 + 1` over a common base, the
+Euler class of the direct sum $`E_1 \oplus E_2`, of complex rank $`r + 1 = r_1 + r_2 + 2`, is the
+cup product $`e(E_1) \smile e(E_2)` of their Euler classes (along the multiplication of
+{lean}`ULift ℤ`):
+$`c_{\mathrm{top}}(E_1 \oplus E_2) = c_{\mathrm{top}}(E_1)\, c_{\mathrm{top}}(E_2)`. -/
 theorem complexEulerClass_prod (hF₁ : finrank ℂ F₁ = r₁ + 1) (hF₂ : finrank ℂ F₂ = r₂ + 1)
     {r : ℕ} (hF : finrank ℂ (F₁ × F₂) = r + 1) :
     complexEulerClass (F₁ × F₂) (E₁ ×ᵇ E₂) hF =

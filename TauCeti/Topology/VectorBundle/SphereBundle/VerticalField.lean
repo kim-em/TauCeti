@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Topology.VectorBundle.GramSchmidt
 public import TauCeti.Topology.VectorBundle.SphereBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical vector fields on a unit sphere bundle
 
-Let `E → B` be a real vector bundle whose fibres are inner product spaces, with continuous fibre
-norm, and let `S(E)` be its unit sphere bundle. A **vertical vector field** on `S(E)` assigns to
-each unit vector `x ∈ E_b` a vector `u x ∈ E_b` of the same fibre; it is tangent to the sphere
-fibre through `x` when `u x ⊥ x`. Restricted to the sphere fibre `S(E_b)` over `b`, a vertical
-field is a vector field on the unit sphere `S(E_b)` (`TauCeti.sphereBundleFiberField`), continuous
-when the vertical field is (`TauCeti.continuous_sphereBundleFiberField`). Two continuous vertical
-fields that are tangent to the sphere fibres and linearly independent at every point can be
-normalized by Gram–Schmidt to fields `u'`, `v'` with `x`, `u' x`, `v' x` orthonormal for every `x`,
-cutting out the same equators (`TauCeti.exists_orthonormal_sphereBundle_fields`).
+Let $`E \to B` be a real vector bundle whose fibres are inner product spaces, with continuous fibre
+norm, and let $`S(E)` be its unit sphere bundle. A *vertical vector field* on $`S(E)` assigns to
+each unit vector $`x \in E_b` a vector $`u x \in E_b` of the same fibre; it is tangent to the sphere
+fibre through $`x` when $`u x \bot x`. Restricted to the sphere fibre $`S(E_b)` over $`b`, a
+vertical field is a vector field on the unit sphere $`S(E_b)`
+({forward}`TauCeti.sphereBundleFiberField`), continuous when the vertical field is
+({forward}`TauCeti.continuous_sphereBundleFiberField`). Two continuous vertical fields that are
+tangent to the sphere fibres and linearly independent at every point can be normalized by
+Gram–Schmidt to fields $`u'`, $`v'` with $`x`, $`u'(x)`, $`v'(x)` orthonormal for every $`x`,
+cutting out the same equators ({forward}`TauCeti.exists_orthonormal_sphereBundle_fields`).
 -/
 
 public section
@@ -34,25 +38,26 @@ universe w
 variable {B : Type w} {F : Type*} {E : B → Type w} [∀ b, NormedAddCommGroup (E b)]
   {u v : ∀ x : sphereBundle F E, E (x : TotalSpace F E).proj}
 
-/-! ### Restricting vertical fields to a sphere fibre -/
+/-! ## Restricting vertical fields to a sphere fibre -/
 
 section Fiber
 
 variable (u) in
-/-- A vertical field `u` of `S(E)`, restricted to the sphere fibre over `b`: a vector field on the
-unit sphere `S(E_b)`. -/
+/-- A vertical field {lean}`u` of $`S(E)`, restricted to the sphere fibre over {lean}`b`: a vector
+field on the unit sphere $`S(E_b)`. -/
 def sphereBundleFiberField (b : B) (z : sphere (0 : E b) 1) : E b :=
   u ⟨⟨b, z⟩, mem_sphereBundle.2 (norm_eq_of_mem_sphere z)⟩
 
 variable (u) in
-/-- At a point `z` of the sphere fibre over `b`, the field `u` restricted to that fibre is `u` at
-the point `z` of the sphere bundle. -/
+/-- At a point {lean}`z` of the sphere fibre over {lean}`b`, the field {lean}`u` restricted to that
+fibre is {lean}`u` at the point {lean}`z` of the sphere bundle. -/
 @[simp]
 theorem sphereBundleFiberField_apply (b : B) (z : sphere (0 : E b) 1) :
     sphereBundleFiberField u b z = u ⟨⟨b, z⟩, mem_sphereBundle.2 (norm_eq_of_mem_sphere z)⟩ :=
   (rfl)
 
-/-- A point `z` of the sphere fibre over `b` and the restricted fields at `z` are orthonormal. -/
+/-- A point {lean}`z` of the sphere fibre over {lean}`b` and the restricted fields at {lean}`z` are
+orthonormal. -/
 theorem orthonormal_sphereBundleFiberField [∀ b, InnerProductSpace ℝ (E b)]
     (h : ∀ x : sphereBundle F E, Orthonormal ℝ ![(x : TotalSpace F E).snd, u x, v x]) (b : B)
     (z : sphere (0 : E b) 1) :
@@ -75,11 +80,12 @@ variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, InnerProductSpace ℝ (E b)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
   [VectorBundle ℝ F E] [ContinuousFiberNorm F E]
 
-/-- **Normalizing two independent vertical fields.** Let `u`, `v` be continuous vertical fields of
-the unit sphere bundle, tangent to the sphere fibres (`u x ⊥ x`, `v x ⊥ x`) and linearly
-independent at every point. Then there are continuous vertical fields `u'`, `v'` with `x`, `u' x`,
-`v' x` orthonormal for every `x`, cutting out the same equators: a vector of the fibre through `x`
-is orthogonal to `u' x` and `v' x` exactly when it is orthogonal to `u x` and `v x`. -/
+/-- *Normalizing two independent vertical fields.* Let {lean}`u`, {lean}`v` be continuous vertical
+fields of the unit sphere bundle, tangent to the sphere fibres ($`u x \bot x`, $`v x \bot x`) and
+linearly independent at every point. Then there are continuous vertical fields $`u'`, $`v'` with
+$`x`, $`u'(x)`, $`v'(x)` orthonormal for every $`x`, cutting out the same equators: a vector of the
+fibre through $`x` is orthogonal to $`u'(x)` and $`v'(x)` exactly when it is orthogonal to $`u(x)`
+and $`v(x)`. -/
 theorem exists_orthonormal_sphereBundle_fields
     (hu : Continuous fun x : sphereBundle F E ↦ TotalSpace.mk' F (x : TotalSpace F E).proj (u x))
     (hv : Continuous fun x : sphereBundle F E ↦ TotalSpace.mk' F (x : TotalSpace F E).proj (v x))

@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.MetricChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the metric of lifts of orthonormal frame bundles
 
-Let `E → B` be a continuous Riemannian vector bundle with finite-dimensional fibres, and let `g`
-be a second continuous Riemannian metric on `E`, so that `TauCeti.WithFiberMetric g` is the copy of
-`E` whose fibres carry `g`. Composing the frame map of a lift of the orthonormal frame bundle along
-`ρ : G →* GL(ℝⁿ)` with the metric change of orthonormal frames
-(`TauCeti.OrthonormalFrameBundle.metricChangeHomeomorph`) transports the lift to a lift for `g`
-with the same principal bundle (`TauCeti.OrthonormalFrameLift.metricChange`). For `ρ` the vector
-action of `Spin(n)` this carries Spin structures for the given metric to Spin structures for `g`.
+Let $`E \to B` be a continuous Riemannian vector bundle with finite-dimensional fibres, and let $`g`
+be a second continuous Riemannian metric on $`E`, so that {name}`TauCeti.WithFiberMetric` $`g` is
+the copy of $`E` whose fibres carry $`g`. Composing the frame map of a lift of the orthonormal frame
+bundle along $`\rho : G \to^* \mathrm{GL}(\mathbb{R}^n)` with the metric change of orthonormal
+frames ({name}`TauCeti.OrthonormalFrameBundle.metricChangeHomeomorph`) transports the lift to a lift
+for $`g` with the same principal bundle ({forward}`TauCeti.OrthonormalFrameLift.metricChange`). For
+$`\rho` the vector action of $`\operatorname{Spin}(n)` this carries Spin structures for the given
+metric to Spin structures for $`g`.
 
 Metric change is a bijection on lifts and on their equivalence classes
-(`TauCeti.OrthonormalFrameLift.metricChange_injective`,
-`TauCeti.OrthonormalFrameLift.metricChange_surjective`,
-`TauCeti.OrthonormalFrameLift.nonempty_equiv_metricChange_iff`): the classification of lifts does
-not depend on the metric.
+({forward}`TauCeti.OrthonormalFrameLift.metricChange_injective`,
+{forward}`TauCeti.OrthonormalFrameLift.metricChange_surjective`,
+{forward}`TauCeti.OrthonormalFrameLift.nonempty_equiv_metricChange_iff`): the classification of
+lifts does not depend on the metric.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.metricChange`: the lift for `g` induced by a lift for the given
-  metric.
+* {forward}`TauCeti.OrthonormalFrameLift.metricChange`: the lift for $`g` induced by a lift for the
+  given metric.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §1 (independence of Spin structures from the metric).
 -/
 
@@ -52,11 +56,12 @@ namespace TauCeti.OrthonormalFrameLift
 variable {n : ℕ} {G : Type*} [Group G] [TopologicalSpace G]
   {ρ : G →* (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ)}
 
-/-- The **metric change of a lift** of the orthonormal frame bundle along `ρ`: the same principal
-bundle, with its frame map composed with the metric change of orthonormal frames to the second
-metric `g`. For `ρ` the vector action of `Spin(n)` this carries a Spin structure for the given
-metric to a Spin structure for `g`. The fibres are finite-dimensional because `s` has frames
-(`TauCeti.OrthonormalFrameLift.finiteDimensional_fiber`). -/
+/-- The *metric change of a lift* of the orthonormal frame bundle along {lean}`ρ`: the same
+principal bundle, with its frame map composed with the metric change of orthonormal frames to the
+second metric {lean}`g`. For {lean}`ρ` the vector action of $`\operatorname{Spin}(n)` this carries a
+Spin structure for the given metric to a Spin structure for {lean}`g`. The fibres are
+finite-dimensional because {lean}`s` has frames
+({name}`TauCeti.OrthonormalFrameLift.finiteDimensional_fiber`). -/
 noncomputable abbrev metricChange (s : OrthonormalFrameLift F E n G ρ) :
     OrthonormalFrameLift F (WithFiberMetric g) n G ρ :=
   letI := s.finiteDimensional_fiber
@@ -75,7 +80,7 @@ theorem metricChange_injective :
   letI := s.finiteDimensional_fiber
   map_injective h
 
-/-- Every lift for the metric `g` is the metric change of a lift for the given metric. -/
+/-- Every lift for the metric {lean}`g` is the metric change of a lift for the given metric. -/
 theorem metricChange_surjective :
     Function.Surjective fun s : OrthonormalFrameLift F E n G ρ ↦ s.metricChange g := fun t ↦
   -- The fibres of `E` are those of `WithFiberMetric g`, finite-dimensional because `t` has frames.
@@ -84,7 +89,7 @@ theorem metricChange_surjective :
     (WithFiberMetric.toWithFiberMetric g b).toLinearEquiv.symm.finiteDimensional
   map_surjective (hΦ := g.continuous_metricChangeIsometry) g.continuous_metricChangeIsometry_symm t
 
-/-- **Metric change preserves and reflects equivalence of lifts**, so it is a bijection on
+/-- *Metric change preserves and reflects equivalence of lifts*, so it is a bijection on
 equivalence classes of lifts. -/
 theorem nonempty_equiv_metricChange_iff (s t : OrthonormalFrameLift F E n G ρ) :
     Nonempty ((s.metricChange g).Equiv (t.metricChange g)) ↔ Nonempty (s.Equiv t) :=

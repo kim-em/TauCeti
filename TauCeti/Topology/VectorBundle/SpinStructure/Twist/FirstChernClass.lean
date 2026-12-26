@@ -8,33 +8,39 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
 public import TauCeti.Topology.VectorBundle.SpinStructure.FirstChernClass
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Spinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first Chern class of a twisted `Spinᶜ` structure
+# The first Chern class of a twisted $`\mathrm{Spin}^c` structure
 
-Let `s` be a `Spinᶜ` structure with determinant line `L`, and let `Q` be a principal
-`U(1)`-bundle over the same base, with Hermitian line `E = Q ×_{U(1)} ℂ` and first Chern class
-`e = c₁(E)`. The twist `s.twist Q` (`TauCeti.SpinCStructure.twist`) has determinant line
-`L ⊗ E ⊗ E` (`TauCeti.SpinCStructure.determinantLineTwistEquiv`), and the first Chern class is
-additive on tensor products of lines (`TauCeti.firstChernClass_tensorProduct_eq_add`), so
+Let $`s` be a $`\mathrm{Spin}^c` structure with determinant line $`L`, and let $`Q` be a principal
+$`U(1)`-bundle over the same base, with Hermitian line $`E = Q \times_{U(1)} \mathbb{C}` and first
+Chern class $`e = c_1(E)`. The twist of $`s` by $`Q` ({name}`TauCeti.SpinCStructure.twist`) has
+determinant line $`L \otimes E \otimes E`
+({name}`TauCeti.SpinCStructure.determinantLineTwistEquiv`), and the first Chern class is additive on
+tensor products of lines ({name}`TauCeti.firstChernClass_tensorProduct_eq_add`), so
 
-`c₁(s.twist Q) = c₁(s) + 2 e`
+$`c_1(\operatorname{twist}(s, Q)) = c_1(s) + 2 e`
 
-(`TauCeti.SpinCStructure.firstChernClass_twist`). The twist by `E` changes the class of the
-determinant line by `2 e`, not by `e`: the central circle of `Spinᶜ(n)` acts with weight two on
-the determinant line. For the canonical structure `s_ω` of an almost complex four-manifold, with
-`c₁(s_ω) = -κ`, this is the label `l = -κ + 2 e` of `s_ω ⊗ E`
-(`TauCeti.OrthonormalFrameBundle.firstChernClass_twist_canonicalSpinCStructure`).
+({forward}`TauCeti.SpinCStructure.firstChernClass_twist`). The twist by $`E` changes the class of
+the determinant line by $`2 e`, not by $`e`: the central circle of $`\mathrm{Spin}^c(n)` acts with
+weight two on the determinant line. For the canonical structure $`s_{\omega}` of an almost complex
+four-manifold, with $`c_1(s_{\omega}) = -\kappa`, this is the label $`l = -\kappa + 2 e` of
+$`s_{\omega} \otimes E`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Twist")}`TauCeti.OrthonormalFrameBundle.firstChernClass_twist_canonicalSpinCStructure`).
 
 ## Main results
 
-* `TauCeti.SpinCStructure.firstChernClass_twist`: `c₁(s.twist Q) = c₁(s) + 2 c₁(E)`.
+* {forward}`TauCeti.SpinCStructure.firstChernClass_twist`:
+  $`c_1(\operatorname{twist}(s, Q)) = c_1(s) + 2 c_1(E)`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5.
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5.
 -/
 
 public section
@@ -54,9 +60,9 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} {V : X → Type}
   [FiberBundle Circle Q] [∀ x, MulAction Circleᵐᵒᵖ (Q x)] [PrincipalBundle Circle Q]
   {n : ℕ} [NeZero n]
 
-/-- **The first Chern class of a twisted `Spinᶜ` structure**: twisting `s` by a principal
-`U(1)`-bundle `Q` with Hermitian line `E` tensors its determinant line with `E ⊗ E`, so
-`c₁(s.twist Q) = c₁(s) + 2 c₁(E)`. -/
+/-- *The first Chern class of a twisted $`\mathrm{Spin}^c` structure*: twisting {lean}`s` by a
+principal $`U(1)`-bundle {lean}`Q` with Hermitian line $`E` tensors its determinant line with
+$`E \otimes E`, so $`c_1(\operatorname{twist}(s, Q)) = c_1(s) + 2 c_1(E)`. -/
 @[simp]
 theorem firstChernClass_twist (s : SpinCStructure F V n) :
     (s.twist Q).firstChernClass =

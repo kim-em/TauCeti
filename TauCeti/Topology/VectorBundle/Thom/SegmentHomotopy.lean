@@ -10,34 +10,37 @@ public import TauCeti.Topology.VectorBundle.EulerClass
 public import TauCeti.Topology.VectorBundle.Section
 public import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Analysis.Convex.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straight-line homotopies of maps into a Thom pair
 
-Let `E → B` be a real vector bundle with Thom pair `(E, E₀)`, `E₀` the complement of the zero
-section, and let `φ ψ : P ⟶ (E, E₀)` be two maps of pairs out of a topological pair `P = (X, A)`
-that lie over the same point of `B` at every point of `X`: `φ x = s x` and `ψ x = t x` in the fibre
-over `b x`. The fibrewise segment `(1 - τ) • s x + τ • t x` between them is continuous in `(τ, x)`.
-If for every `x ∈ A` the segment from `s x` to `t x` avoids `0`, it keeps `A` inside `E₀`, so it is
-a homotopy of maps of pairs from `φ` to `ψ` (`TauCeti.thomPairSegmentHomotopy`). In particular `φ`
-and `ψ` induce the same maps on relative singular homology and cohomology
-(`TauCeti.thomPair_singularHomologyMap_eq_of_forall_zero_notMem_segment`,
-`TauCeti.thomPair_singularCohomologyMap_eq_of_forall_zero_notMem_segment`).
+Let $`E \to B` be a real vector bundle with Thom pair $`(E, E_0)`, $`E_0` the complement of the zero
+section, and let $`\varphi \psi : P \longrightarrow (E, E_0)` be two maps of pairs out of a
+topological pair $`P = (X, A)` that lie over the same point of $`B` at every point of $`X`:
+$`\varphi x = s x` and $`\psi x = t x` in the fibre over $`b(x)`. The fibrewise segment
+$`(1 - \tau) \cdot s x + \tau \cdot t x` between them is continuous in $`(\tau, x)`. If for every
+$`x \in A` the segment from $`s(x)` to $`t(x)` avoids $`0`, it keeps $`A` inside $`E_0`, so it is a
+homotopy of maps of pairs from $`\varphi` to $`\psi` ({forward}`TauCeti.thomPairSegmentHomotopy`).
+In particular $`\varphi` and $`\psi` induce the same maps on relative singular homology and
+cohomology ({forward}`TauCeti.thomPair_singularHomologyMap_eq_of_forall_zero_notMem_segment`,
+{forward}`TauCeti.thomPair_singularCohomologyMap_eq_of_forall_zero_notMem_segment`).
 
-The segment avoids `0` when `t x` is a positive multiple of the nonzero vector `s x`. So if `ψ`
-rescales `φ` fibrewise by a positive factor at the points of `A`, the segment is a homotopy of maps
-of pairs from `φ` to `ψ` (`TauCeti.thomPairSmulHomotopy`), and both maps induce the same maps on
-relative singular homology and cohomology
-(`TauCeti.thomPair_singularHomologyMap_eq_of_forall_pos_smul`,
-`TauCeti.thomPair_singularCohomologyMap_eq_of_forall_pos_smul`). No continuity of the factor is
-needed.
-This is how a map of pairs into a Thom pair that is fibrewise a positive multiple of a fibrewise
-linear map, such as a radial normalization onto a disc-sphere pair, is compared with that linear
-map.
+The segment avoids $`0` when $`t(x)` is a positive multiple of the nonzero vector $`s(x)`. So if
+$`\psi` rescales $`\varphi` fibrewise by a positive factor at the points of $`A`, the segment is a
+homotopy of maps of pairs from $`\varphi` to $`\psi` ({forward}`TauCeti.thomPairSmulHomotopy`), and
+both maps induce the same maps on relative singular homology and cohomology
+({forward}`TauCeti.thomPair_singularHomologyMap_eq_of_forall_pos_smul`,
+{forward}`TauCeti.thomPair_singularCohomologyMap_eq_of_forall_pos_smul`). No continuity of the
+factor is needed. This is how a map of pairs into a Thom pair that is fibrewise a positive multiple
+of a fibrewise linear map, such as a radial normalization onto a disc-sphere pair, is compared with
+that linear map.
 
 ## References
 
-* J. W. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton (1963), §3, Remark 3.3
+* J. W. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton (1963), §3, Remark 3.3
   and Lemma 3.6.
 -/
 
@@ -56,8 +59,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   {P : TopPair.{w}} {φ ψ : P ⟶ thomPair F E} {b : P.fst → B} {s t : ∀ x, E (b x)}
 
-/-- The fibrewise segment `(τ, x) ↦ (1 - τ) • s x + τ • t x` between two continuous maps into the
-total space of a vector bundle lying over the same base map `b`. -/
+/-- The fibrewise segment $`(\tau, x) \mapsto (1 - \tau) \cdot s x + \tau \cdot t x` between two
+continuous maps into the total space of a vector bundle lying over the same base map {lean}`b`. -/
 private def segmentMap (hs : Continuous fun x ↦ TotalSpace.mk' F (b x) (s x))
     (ht : Continuous fun x ↦ TotalSpace.mk' F (b x) (t x)) :
     C(unitInterval × P.fst, TotalSpace F E) where
@@ -77,11 +80,12 @@ private theorem segmentMap_one (hs : Continuous fun x ↦ TotalSpace.mk' F (b x)
     segmentMap hs ht (1, x) = TotalSpace.mk' F (b x) (t x) := by
   simp [segmentMap]
 
-/-- **The straight-line homotopy of maps into a Thom pair.** Let `φ ψ : P ⟶ (E, E₀)` be maps of
-pairs into the Thom pair of a real vector bundle, given at every point `x` of the ambient space of
-`P` by vectors `s x` and `t x` of the same fibre `E_{b x}`. If for every point `x` of the subspace
-of `P` the segment from `s x` to `t x` avoids `0`, then `(τ, x) ↦ (1 - τ) • s x + τ • t x` is a
-homotopy of maps of pairs from `φ` to `ψ`. -/
+/-- *The straight-line homotopy of maps into a Thom pair.* Let
+$`\varphi \psi : P \longrightarrow (E, E_0)` be maps of pairs into the Thom pair of a real vector
+bundle, given at every point $`x` of the ambient space of {lean}`P` by vectors $`s(x)` and $`t(x)`
+of the same fibre $`E_{b x}`. If for every point $`x` of the subspace of {lean}`P` the segment from
+$`s(x)` to $`t(x)` avoids $`0`, then $`(\tau, x) \mapsto (1 - \tau) \cdot s x + \tau \cdot t x` is a
+homotopy of maps of pairs from {lean}`φ` to {lean}`ψ`. -/
 def thomPairSegmentHomotopy (hφ : ∀ x, TopPair.Hom.fst φ x = TotalSpace.mk' F (b x) (s x))
     (hψ : ∀ x, TopPair.Hom.fst ψ x = TotalSpace.mk' F (b x) (t x))
     (h : ∀ x : P.snd, (0 : E (b (P.map x))) ∉ segment ℝ (s (P.map x)) (t (P.map x))) :
@@ -118,11 +122,12 @@ theorem thomPairSegmentHomotopy_fst_apply
       TotalSpace.mk' F (b x) ((1 - (τ : ℝ)) • s x + (τ : ℝ) • t x) :=
   (rfl)
 
-/-- **Maps into a Thom pair joined by fibrewise segments avoiding `0` agree on homology.** Let
-`φ ψ : P ⟶ (E, E₀)` be maps of pairs into the Thom pair of a real vector bundle, given at every
-point `x` of the ambient space of `P` by vectors `s x` and `t x` of the same fibre. If for every
-point of the subspace of `P` the segment from `s x` to `t x` avoids `0`, then `φ` and `ψ` induce
-the same maps on relative singular homology. -/
+/-- *Maps into a Thom pair joined by fibrewise segments avoiding $`0` agree on homology.* Let
+$`\varphi \psi : P \longrightarrow (E, E_0)` be maps of pairs into the Thom pair of a real vector
+bundle, given at every point $`x` of the ambient space of {lean}`P` by vectors $`s(x)` and $`t(x)`
+of the same fibre. If for every point of the subspace of {lean}`P` the segment from $`s(x)` to
+$`t(x)` avoids $`0`, then {lean}`φ` and {lean}`ψ` induce the same maps on relative singular
+homology. -/
 theorem thomPair_singularHomologyMap_eq_of_forall_zero_notMem_segment
     (hφ : ∀ x, TopPair.Hom.fst φ x = TotalSpace.mk' F (b x) (s x))
     (hψ : ∀ x, TopPair.Hom.fst ψ x = TotalSpace.mk' F (b x) (t x))
@@ -132,9 +137,9 @@ theorem thomPair_singularHomologyMap_eq_of_forall_zero_notMem_segment
     P.singularHomologyMap φ R n = P.singularHomologyMap ψ R n :=
   (thomPairSegmentHomotopy hφ hψ h).congr_singularHomologyMap R n
 
-/-- **Maps into a Thom pair joined by fibrewise segments avoiding `0` agree on cohomology.** Under
-the hypotheses of `TauCeti.thomPair_singularHomologyMap_eq_of_forall_zero_notMem_segment`, `φ`
-and `ψ` induce the same maps on relative singular cohomology. -/
+/-- *Maps into a Thom pair joined by fibrewise segments avoiding $`0` agree on cohomology.* Under
+the hypotheses of {name}`TauCeti.thomPair_singularHomologyMap_eq_of_forall_zero_notMem_segment`,
+{lean}`φ` and {lean}`ψ` induce the same maps on relative singular cohomology. -/
 theorem thomPair_singularCohomologyMap_eq_of_forall_zero_notMem_segment
     (hφ : ∀ x, TopPair.Hom.fst φ x = TotalSpace.mk' F (b x) (s x))
     (hψ : ∀ x, TopPair.Hom.fst ψ x = TotalSpace.mk' F (b x) (t x))
@@ -156,11 +161,12 @@ private theorem ne_zero_of_hom_fst_eq
     (TopPair.Hom.w_apply φ x).trans (hφ _)
   rwa [e] at h
 
-/-- **The straight-line homotopy from a map into a Thom pair to a positive fibrewise rescaling.**
-Let `φ ψ : P ⟶ (E, E₀)` be maps of pairs into the Thom pair of a real vector bundle, given at every
-point `x` of the ambient space of `P` by vectors `s x` and `c x • s x` of the same fibre. If `c` is
-positive on the subspace of `P`, then `TauCeti.thomPairSegmentHomotopy` is a homotopy of maps of
-pairs from `φ` to `ψ`. No continuity of `c` is assumed. -/
+/-- *The straight-line homotopy from a map into a Thom pair to a positive fibrewise rescaling.* Let
+$`\varphi \psi : P \longrightarrow (E, E_0)` be maps of pairs into the Thom pair of a real vector
+bundle, given at every point $`x` of the ambient space of {lean}`P` by vectors $`s(x)` and
+$`c x \cdot s x` of the same fibre. If {lean}`c` is positive on the subspace of {lean}`P`, then
+{name}`TauCeti.thomPairSegmentHomotopy` is a homotopy of maps of pairs from {lean}`φ` to {lean}`ψ`.
+No continuity of {lean}`c` is assumed. -/
 def thomPairSmulHomotopy {c : P.fst → ℝ}
     (hφ : ∀ x, TopPair.Hom.fst φ x = TotalSpace.mk' F (b x) (s x))
     (hψ : ∀ x, TopPair.Hom.fst ψ x = TotalSpace.mk' F (b x) (c x • s x))
@@ -176,11 +182,12 @@ theorem thomPairSmulHomotopy_fst_apply {c : P.fst → ℝ}
       TotalSpace.mk' F (b x) ((1 - (τ : ℝ)) • s x + (τ : ℝ) • (c x • s x)) :=
   (rfl)
 
-/-- **A positive fibrewise rescaling of a map into a Thom pair does not change it on homology.**
-Let `φ ψ : P ⟶ (E, E₀)` be maps of pairs into the Thom pair of a real vector bundle, given at every
-point `x` of the ambient space of `P` by vectors `s x` and `c x • s x` of the same fibre. If `c` is
-positive on the subspace of `P`, then `φ` and `ψ` induce the same maps on relative singular
-homology. No continuity of `c` is assumed. -/
+/-- *A positive fibrewise rescaling of a map into a Thom pair does not change it on homology.* Let
+$`\varphi \psi : P \longrightarrow (E, E_0)` be maps of pairs into the Thom pair of a real vector
+bundle, given at every point $`x` of the ambient space of {lean}`P` by vectors $`s(x)` and
+$`c x \cdot s x` of the same fibre. If {lean}`c` is positive on the subspace of {lean}`P`, then
+{lean}`φ` and {lean}`ψ` induce the same maps on relative singular homology. No continuity of
+{lean}`c` is assumed. -/
 theorem thomPair_singularHomologyMap_eq_of_forall_pos_smul {c : P.fst → ℝ}
     (hφ : ∀ x, TopPair.Hom.fst φ x = TotalSpace.mk' F (b x) (s x))
     (hψ : ∀ x, TopPair.Hom.fst ψ x = TotalSpace.mk' F (b x) (c x • s x))
@@ -190,9 +197,9 @@ theorem thomPair_singularHomologyMap_eq_of_forall_pos_smul {c : P.fst → ℝ}
     P.singularHomologyMap φ R n = P.singularHomologyMap ψ R n :=
   (thomPairSmulHomotopy hφ hψ hc).congr_singularHomologyMap R n
 
-/-- **A positive fibrewise rescaling of a map into a Thom pair does not change it on cohomology.**
-Under the hypotheses of `TauCeti.thomPair_singularHomologyMap_eq_of_forall_pos_smul`, `φ` and `ψ`
-induce the same maps on relative singular cohomology. -/
+/-- *A positive fibrewise rescaling of a map into a Thom pair does not change it on cohomology.*
+Under the hypotheses of {name}`TauCeti.thomPair_singularHomologyMap_eq_of_forall_pos_smul`,
+{lean}`φ` and {lean}`ψ` induce the same maps on relative singular cohomology. -/
 theorem thomPair_singularCohomologyMap_eq_of_forall_pos_smul {c : P.fst → ℝ}
     (hφ : ∀ x, TopPair.Hom.fst φ x = TotalSpace.mk' F (b x) (s x))
     (hψ : ∀ x, TopPair.Hom.fst ψ x = TotalSpace.mk' F (b x) (c x • s x))

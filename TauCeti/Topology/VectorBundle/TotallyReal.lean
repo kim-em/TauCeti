@@ -8,13 +8,17 @@ module
 public import TauCeti.LinearAlgebra.TotallyReal.Basic
 public import Mathlib.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal total reality in vector bundle coordinates
 
-`TauCeti.isMaximalTotallyReal_inCoordinates_iff` shows that reading a frame between vector bundle
-fibres and an endomorphism of its target fibre in trivializations does not change maximal total
-reality of the image. This lets tangent images at different points be compared in a fixed chart.
+{forward}`TauCeti.isMaximalTotallyReal_inCoordinates_iff` shows that reading a frame between vector
+bundle fibres and an endomorphism of its target fibre in trivializations does not change maximal
+total reality of the image. This lets tangent images at different points be compared in a fixed
+chart.
 -/
 
 public section
@@ -33,8 +37,8 @@ variable {B₁ B₂ F₁ F₂ : Type*} [TopologicalSpace B₁] [TopologicalSpace
   [∀ b, TopologicalSpace (E₂ b)] [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂]
   [VectorBundle ℝ F₂ E₂]
 
-/-- Reading a frame `A` and an endomorphism `K` of its target fibre in trivializations whose base
-sets contain the fibres does not change maximal total reality of the image. -/
+/-- Reading a frame {lean}`A` and an endomorphism {lean}`K` of its target fibre in trivializations
+whose base sets contain the fibres does not change maximal total reality of the image. -/
 theorem isMaximalTotallyReal_inCoordinates_iff {x₀ x : B₁} {y₀ y : B₂}
     (hx : x ∈ (trivializationAt F₁ E₁ x₀).baseSet) (hy : y ∈ (trivializationAt F₂ E₂ y₀).baseSet)
     (A : E₁ x →L[ℝ] E₂ y) (K : E₂ y →L[ℝ] E₂ y) :

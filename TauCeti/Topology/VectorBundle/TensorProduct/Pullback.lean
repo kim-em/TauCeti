@@ -8,37 +8,42 @@ module
 public import TauCeti.Topology.VectorBundle.Pullback
 public import TauCeti.Topology.VectorBundle.TensorProduct.Operations
 public import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of maps of vector bundles covering a base map
 
-Let `E₁` and `E₂` be finite-rank vector bundles over `B`, and let `g : B' → B` be continuous. The
-fibres of the tensor product `g^*E₁ ⊗ g^*E₂` over `B'` are those of `E₁ ⊗ E₂` over the image
-points, and in the pulled-back charts the two bundles have the same coordinates
-(`TensorProduct.inCoordinates_pullback`). So the fibrewise identity, covering `g`, is continuous
-on total spaces (`TauCeti.continuous_tensorProduct_pullback`).
+Let $`E_1` and $`E_2` be finite-rank vector bundles over $`B`, and let $`g : B' \to B` be
+continuous. The fibres of the tensor product $`g^*E_1 \otimes g^*E_2` over $`B'` are those of
+$`E_1 \otimes E_2` over the image points, and in the pulled-back charts the two bundles have the
+same coordinates ({forward}`TensorProduct.inCoordinates_pullback`). So the fibrewise identity,
+covering $`g`, is continuous on total spaces ({forward}`TauCeti.continuous_tensorProduct_pullback`).
 
-More generally, let `φ₁ y : E₁' y →L E₁ (g y)` and `φ₂ y : E₂' y →L E₂ (g y)` be fibrewise linear
-maps of finite-rank bundles over `B'` into `E₁` and `E₂`, covering `g` and continuous on total
-spaces. Then their fibrewise tensor product `φ₁ y ⊗ φ₂ y` is continuous on the total spaces of the
-tensor products (`TauCeti.continuous_tensorProduct_map`): it is the tensor product of the
-maps `E₁' → g^*E₁` and `E₂' → g^*E₂` over `B'` followed by the identity above.
+More generally, let $`\varphi_1(y)`, a continuous linear map from $`E_1'(y)` to $`E_1(g(y))` and
+$`\varphi_2(y)`, a continuous linear map from $`E_2'(y)` to $`E_2(g(y))` be fibrewise linear maps of
+finite-rank bundles over $`B'` into $`E_1` and $`E_2`, covering $`g` and continuous on total spaces.
+Then their fibrewise tensor product $`\varphi_1 y \otimes \varphi_2 y` is continuous on the total
+spaces of the tensor products ({forward}`TauCeti.continuous_tensorProduct_map`): it is the tensor
+product of the maps $`E_1' \to g^*E_1` and $`E_2' \to g^*E_2` over $`B'` followed by the identity
+above.
 
 These are the bundle maps along which the first Chern class of a tensor product of line bundles
 is compared with its universal value on a product of classifying spaces.
 
 ## Main results
 
-* `TensorProduct.inCoordinates_pullback`: the coordinates of `g^*E₁ ⊗ g^*E₂` are those of
-  `E₁ ⊗ E₂` at the image points.
-* `TauCeti.continuous_tensorProduct_pullback`: `g^*E₁ ⊗ g^*E₂ → E₁ ⊗ E₂`, covering `g`, is
-  continuous.
-* `TauCeti.continuous_tensorProduct_map`: the tensor product of two bundle maps covering
-  `g` is continuous.
+* {forward}`TensorProduct.inCoordinates_pullback`: the coordinates of $`g^*E_1 \otimes g^*E_2` are
+  those of $`E_1 \otimes E_2` at the image points.
+* {forward}`TauCeti.continuous_tensorProduct_pullback`:
+  $`g^*E_1 \otimes g^*E_2 \to E_1 \otimes E_2`, covering $`g`, is continuous.
+* {forward}`TauCeti.continuous_tensorProduct_map`: the tensor product of two bundle maps covering
+  $`g` is continuous.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 5, §6 (tensor products of vector bundles and their naturality under pullback).
 -/
 
@@ -60,8 +65,9 @@ variable {𝕜 B B' : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
   (g : C(B', B))
 
-/-- In the pulled-back charts, the coordinates of a tensor of `g^*E₁ ⊗ g^*E₂` at `y` centred at
-`y₀` are its coordinates in `E₁ ⊗ E₂` at `g y` centred at `g y₀`. -/
+/-- In the pulled-back charts, the coordinates of a tensor of $`g^*E_1 \otimes g^*E_2` at {lean}`y`
+centred at {lean}`y₀` are its coordinates in $`E_1 \otimes E_2` at {lean}`g y` centred at
+{lean}`g y₀`. -/
 theorem TensorProduct.inCoordinates_pullback (y₀ y : B') (t : (⇑g *ᵖ E₁) y ⊗[𝕜] (⇑g *ᵖ E₂) y) :
     TensorProduct.inCoordinates F₁ ((⇑g) *ᵖ E₁) F₂ ((⇑g) *ᵖ E₂) y₀ y y₀ y t =
       TensorProduct.inCoordinates F₁ E₁ F₂ E₂ (g y₀) (g y) (g y₀) (g y) t := by
@@ -90,9 +96,9 @@ variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁] [FiniteDimensional �
   [∀ y, IsModuleTopology 𝕜 ((⇑g *ᵖ E₁) y ⊗[𝕜] (⇑g *ᵖ E₂) y)]
 
 variable (F₁ E₁ F₂ E₂) in
-/-- **The tensor product of pullbacks maps to the tensor product.** The fibre of
-`g^*E₁ ⊗ g^*E₂` over `y` is the fibre of `E₁ ⊗ E₂` over `g y`, and the fibrewise identity, covering
-`g`, is continuous on total spaces. -/
+/-- *The tensor product of pullbacks maps to the tensor product.* The fibre of
+$`g^*E_1 \otimes g^*E_2` over $`y` is the fibre of $`E_1 \otimes E_2` over $`g(y)`, and the
+fibrewise identity, covering {lean}`g`, is continuous on total spaces. -/
 theorem continuous_tensorProduct_pullback :
     Continuous fun p : TotalSpace (ProjectiveTensor 𝕜 F₁ F₂)
         (fun y ↦ (⇑g *ᵖ E₁) y ⊗[𝕜] (⇑g *ᵖ E₂) y) ↦
@@ -135,10 +141,11 @@ variable {𝕜 B B' : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
   [∀ y, TopologicalSpace (E₁' y ⊗[𝕜] E₂' y)] [∀ y, IsModuleTopology 𝕜 (E₁' y ⊗[𝕜] E₂' y)]
 
-/-- **Tensor products of bundle maps covering a base map are continuous.** For fibrewise linear
-maps `φ₁ y : E₁' y →L E₁ (g y)` and `φ₂ y : E₂' y →L E₂ (g y)` covering a continuous map `g`,
-continuous on total spaces, the fibrewise tensor product `φ₁ y ⊗ φ₂ y` is continuous on the total
-spaces of `E₁' ⊗ E₂'` and `E₁ ⊗ E₂`. -/
+/-- *Tensor products of bundle maps covering a base map are continuous.* For fibrewise linear maps
+$`\varphi_1(y)`, a continuous linear map from $`E_1'(y)` to $`E_1(g(y))` and $`\varphi_2(y)`, a
+continuous linear map from $`E_2'(y)` to $`E_2(g(y))` covering a continuous map {lean}`g`,
+continuous on total spaces, the fibrewise tensor product $`\varphi_1 y \otimes \varphi_2 y` is
+continuous on the total spaces of $`E_1' \otimes E_2'` and $`E_1 \otimes E_2`. -/
 theorem continuous_tensorProduct_map {g : C(B', B)}
     {φ₁ : ∀ y, E₁' y →L[𝕜] E₁ (g y)} {φ₂ : ∀ y, E₂' y →L[𝕜] E₂ (g y)}
     (hφ₁ : Continuous fun p : TotalSpace F₁' E₁' ↦ TotalSpace.mk' F₁ (g p.proj) (φ₁ p.proj p.snd))

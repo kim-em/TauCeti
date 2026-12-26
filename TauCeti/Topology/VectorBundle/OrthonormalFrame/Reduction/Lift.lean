@@ -10,45 +10,57 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.FiberBundle.MapFiber
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductions of the orthonormal frame bundle as principal bundles
 
-Let `E → X` be a vector bundle with fibre inner products, `V` a real inner product space, `H` a
-subgroup of the orthogonal group of `V`, and `S` a set of orthonormal frames of `E` modelled on `V`
-which `H` preserves exactly (`TauCeti.OrthonormalFrameBundle.SMulMemIff H S`). The frames of `S`
-over each point form the fibres `TauCeti.OrthonormalFrameBundle.ReductionFiber S`, subtypes of the
-fibres `TauCeti.OrthonormalFrameBundle.Fiber` of the orthonormal frame bundle, from which they take
-their topology and the right action of `H` by precomposition. When `S` is locally trivial with fibre
-`H`, equivariantly (`TauCeti.IsLocallyTrivialReduction`, as `exists_trivialization_unitaryFrames`
-and `exists_trivialization_orientedFrames` provide), these fibres form a principal `H`-bundle
-(`TauCeti.OrthonormalFrameBundle.reductionFiberBundle`,
-`TauCeti.OrthonormalFrameBundle.principalBundle_reductionFiber`): this is the reduction of the
-structure group of the orthonormal frame bundle to `H`. Both come from the bundle of a locally
-trivial map (`TauCeti.MapFiber.Atlas.fiberBundleOfHomeomorph`), applied to `S → X` and the
-identification `TauCeti.OrthonormalFrameBundle.reductionTotalSpaceHomeomorph` of the total space of
-the reduction with `S`. The fibres are `ReductionFiber S` rather than `TauCeti.MapFiber` so that
-they lie in the universe of `E`, as `TauCeti.OrthonormalFrameLift` requires.
+Let $`E \to X` be a vector bundle with fibre inner products, $`V` a real inner product space, $`H` a
+subgroup of the orthogonal group of $`V`, and $`S` a set of orthonormal frames of $`E` modelled on
+$`V` which $`H` preserves exactly ({forward}`TauCeti.OrthonormalFrameBundle.SMulMemIff` of $`H` and
+$`S`). The frames of $`S` over each point form the fibres
+{forward}`TauCeti.OrthonormalFrameBundle.ReductionFiber` of $`S`, subtypes of the fibres
+{name}`TauCeti.OrthonormalFrameBundle.Fiber` of the orthonormal frame bundle, from which they take
+their topology and the right action of $`H` by precomposition. When $`S` is locally trivial with
+fibre $`H`, equivariantly ({name}`TauCeti.IsLocallyTrivialReduction`, as
+{name (scope := "TauCeti.Topology.VectorBundle.OrthonormalFrame.ComplexStructure")}`TauCeti.OrthonormalFrameBundle.exists_trivialization_unitaryFrames`
+and
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.OrientedFrame")}`TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames`
+provide), these fibres form a principal $`H`-bundle
+({forward}`TauCeti.OrthonormalFrameBundle.reductionFiberBundle`,
+{forward}`TauCeti.OrthonormalFrameBundle.principalBundle_reductionFiber`): this is the reduction of
+the structure group of the orthonormal frame bundle to $`H`. Both come from the bundle of a locally
+trivial map ({name}`TauCeti.MapFiber.Atlas.fiberBundleOfHomeomorph`), applied to $`S \to X` and the
+identification {forward}`TauCeti.OrthonormalFrameBundle.reductionTotalSpaceHomeomorph` of the total
+space of the reduction with $`S`. The fibres are
+{forward (full := TauCeti.OrthonormalFrameBundle.ReductionFiber)}`ReductionFiber` of $`S` rather
+than {name}`TauCeti.MapFiber` so that they lie in the universe of $`E`, as
+{name}`TauCeti.OrthonormalFrameLift` requires.
 
-For `V = ℝⁿ` the inclusion of the reduced frames into all orthonormal frames makes the reduction
-a lift of the orthonormal frame bundle along `H → O(n) → GL(ℝⁿ)`
-(`TauCeti.OrthonormalFrameBundle.reductionLift`), where `O(n) → GL(ℝⁿ)` is
-`TauCeti.euclideanLinearEquivHom ℝ (Fin n)`. For the unitary frames of a fibrewise orthogonal
-complex structure this is `TauCeti.OrthonormalFrameBundle.unitaryFrameLift`.
+For $`V = \mathbb{R}^n` the inclusion of the reduced frames into all orthonormal frames makes the
+reduction a lift of the orthonormal frame bundle along
+$`H \to O(n) \to \operatorname{GL}(\mathbb{R}^n)`
+({forward}`TauCeti.OrthonormalFrameBundle.reductionLift`), where
+$`O(n) \to \operatorname{GL}(\mathbb{R}^n)` is
+{forward_lean}`TauCeti.euclideanLinearEquivHom ℝ (Fin n)`. For the unitary frames of a fibrewise
+orthogonal complex structure this is
+{name (scope := "TauCeti.Topology.VectorBundle.OrthonormalFrame.ComplexStructure")}`TauCeti.OrthonormalFrameBundle.unitaryFrameLift`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.ReductionFiber S`: the frames of `S` over a point, with the
-  right action of `H`.
-* `TauCeti.OrthonormalFrameBundle.reductionFiberBundle`,
-  `TauCeti.OrthonormalFrameBundle.principalBundle_reductionFiber`: a locally trivial reduction is
-  a principal `H`-bundle.
-* `TauCeti.OrthonormalFrameBundle.reductionLift`: a locally trivial reduction of the frames
-  modelled on `ℝⁿ` as a lift of the orthonormal frame bundle.
+* {forward}`TauCeti.OrthonormalFrameBundle.ReductionFiber` of $`S`: the frames of $`S` over a point,
+  with the right action of $`H`.
+* {forward}`TauCeti.OrthonormalFrameBundle.reductionFiberBundle`,
+  {forward}`TauCeti.OrthonormalFrameBundle.principalBundle_reductionFiber`: a locally trivial
+  reduction is a principal $`H`-bundle.
+* {forward}`TauCeti.OrthonormalFrameBundle.reductionLift`: a locally trivial reduction of the frames
+  modelled on $`\mathbb{R}^n` as a lift of the orthonormal frame bundle.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5 (reduction of the structure group).
 -/
 
@@ -68,35 +80,36 @@ variable {B : Type*} {F : Type*} {E : B → Type*} [∀ x, NormedAddCommGroup (E
   [∀ x, InnerProductSpace ℝ (E x)] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [CompleteSpace V] {H : Subgroup (unitary (V →L[ℝ] V))} (S : Set (OrthonormalFrameBundle ℝ F E V))
 
-/-- The frames of `S` over the point `b`, as points of the fibre `Fiber ℝ F E V b` of the
-orthonormal frame bundle: the fibre over `b` of the reduction of the orthonormal frame bundle given
-by `S`. It carries the subspace topology of `Fiber ℝ F E V b`. -/
+/-- The frames of {lean}`S` over the point {lean}`b`, as points of the fibre {lean}`Fiber ℝ F E V b`
+of the orthonormal frame bundle: the fibre over {lean}`b` of the reduction of the orthonormal frame
+bundle given by {lean}`S`. It carries the subspace topology of {lean}`Fiber ℝ F E V b`. -/
 abbrev ReductionFiber (b : B) : Type _ :=
   {φ : Fiber ℝ F E V b // (⟨b, φ.frame⟩ : OrthonormalFrameBundle ℝ F E V) ∈ S}
 
 variable {S}
 
-/-- The right action of `H` on the frames of `S` over a point, restricted from the action of the
-orthogonal group on `Fiber ℝ F E V b`. -/
+/-- The right action of {lean}`H` on the frames of {lean}`S` over a point, restricted from the
+action of the orthogonal group on {lean}`Fiber ℝ F E V b`. -/
 instance instSMulReductionFiber [SMulMemIff H S] (b : B) : SMul Hᵐᵒᵖ (ReductionFiber S b) where
   smul g φ := ⟨op (g.unop : unitary (V →L[ℝ] V)) • φ.val,
     (SMulMemIff.smul_mem_iff φ.property).2 g.unop.property⟩
 
-/-- The action of `g` is the action of `g` as an orthogonal transformation on `Fiber ℝ F E V b`. -/
+/-- The action of {lean}`g` is the action of {lean}`g` as an orthogonal transformation on
+{lean}`Fiber ℝ F E V b`. -/
 @[simp]
 theorem ReductionFiber.val_smul [SMulMemIff H S] {b : B} (g : Hᵐᵒᵖ) (φ : ReductionFiber S b) :
     (g • φ).val = op (g.unop : unitary (V →L[ℝ] V)) • φ.val :=
   (rfl)
 
-/-- The right action of `H` on the frames of `S` over a point is an action. -/
+/-- The right action of {lean}`H` on the frames of {lean}`S` over a point is an action. -/
 instance [SMulMemIff H S] (b : B) : MulAction Hᵐᵒᵖ (ReductionFiber S b) where
   one_smul φ := Subtype.ext (one_smul _ φ.val)
   mul_smul g h φ := Subtype.ext (mul_smul (op (g.unop : unitary (V →L[ℝ] V)))
     (op (h.unop : unitary (V →L[ℝ] V))) φ.val)
 
 variable (H S) in
-/-- The total space of the reduction is the set `S` of frames: `totalSpaceEquiv` restricted to the
-frames of `S` (`coe_reductionTotalSpaceEquiv_eq`). -/
+/-- The total space of the reduction is the set {lean}`S` of frames: {name}`totalSpaceEquiv`
+restricted to the frames of {lean}`S` ({forward}`coe_reductionTotalSpaceEquiv_eq`). -/
 def reductionTotalSpaceEquiv : TotalSpace H (ReductionFiber S) ≃ S where
   toFun p := ⟨⟨p.proj, p.snd.val.frame⟩, p.snd.property⟩
   invFun p := ⟨p.val.proj, ⟨.ofFrame p.val.frame, p.property⟩⟩
@@ -115,14 +128,16 @@ theorem reductionTotalSpaceEquiv_symm_apply (p : S) :
         ⟨.ofFrame (p : OrthonormalFrameBundle ℝ F E V).frame, p.property⟩⟩ :=
   (rfl)
 
-/-- The identification of the total space of the reduction with `S` is the identification
-`totalSpaceEquiv` of the total space of `Fiber ℝ F E V` with the orthonormal frame bundle. -/
+/-- The identification of the total space of the reduction with {lean}`S` is the identification
+{name}`totalSpaceEquiv` of the total space of {lean}`Fiber ℝ F E V` with the orthonormal frame
+bundle. -/
 theorem coe_reductionTotalSpaceEquiv_eq (p : TotalSpace H (ReductionFiber S)) :
     (reductionTotalSpaceEquiv H S p : OrthonormalFrameBundle ℝ F E V) =
       totalSpaceEquiv ⟨p.proj, p.snd.val⟩ :=
   (totalSpaceEquiv_apply ⟨p.proj, p.snd.val⟩).symm
 
-/-- The identification of the total space with `S` intertwines the right actions of `H`. -/
+/-- The identification of the total space with {lean}`S` intertwines the right actions of {lean}`H`.
+-/
 @[simp]
 theorem reductionTotalSpaceEquiv_smul [SMulMemIff H S] (g : Hᵐᵒᵖ)
     (p : TotalSpace H (ReductionFiber S)) :
@@ -132,14 +147,14 @@ theorem reductionTotalSpaceEquiv_smul [SMulMemIff H S] (g : Hᵐᵒᵖ)
 variable [TopologicalSpace (TotalSpace F E)]
 
 /-- The topology on the total space of the reduction induced from the total space of
-`Fiber ℝ F E V`. -/
+{lean}`Fiber ℝ F E V`. -/
 instance instTopologicalSpaceReductionTotalSpace :
     TopologicalSpace (TotalSpace H (ReductionFiber S)) :=
   .induced (fun p ↦ (⟨p.proj, p.snd.val⟩ : TotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)))
     inferInstance
 
 variable (H S) in
-/-- The total space of the reduction is homeomorphic to `S`. -/
+/-- The total space of the reduction is homeomorphic to {lean}`S`. -/
 def reductionTotalSpaceHomeomorph : TotalSpace H (ReductionFiber S) ≃ₜ S :=
   (reductionTotalSpaceEquiv H S).toHomeomorphOfIsInducing <|
     (Topology.IsInducing.subtypeVal (t := S)).of_comp_iff.1 <| by
@@ -168,7 +183,7 @@ theorem continuous_coe_reductionTotalSpaceEquiv :
 
 variable (H) in
 /-- Each fibre of the reduction is embedded in its total space, since each fibre of
-`Fiber ℝ F E V` is embedded in its total space. -/
+{lean}`Fiber ℝ F E V` is embedded in its total space. -/
 theorem ReductionFiber.isInducing_totalSpaceMk (b : B) :
     Topology.IsInducing (TotalSpace.mk b : ReductionFiber S b → TotalSpace H (ReductionFiber S)) :=
   (Topology.IsInducing.induced _).of_comp_iff.1
@@ -188,15 +203,15 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} {E : B → Type*}
 
 variable (hS : IsLocallyTrivialReduction (proj : OrthonormalFrameBundle ℝ F E V → B) H S)
 
-/-- **A locally trivial reduction of the orthonormal frame bundle is a fibre bundle** with fibre
-`H`, with the chosen trivializations as its atlas. -/
+/-- *A locally trivial reduction of the orthonormal frame bundle is a fibre bundle* with fibre
+{lean}`H`, with the chosen trivializations as its atlas. -/
 @[instance_reducible]
 def reductionFiberBundle : FiberBundle H (ReductionFiber S) :=
   hS.atlas.fiberBundleOfHomeomorph (reductionTotalSpaceHomeomorph H S) (fun _ ↦ rfl)
     (ReductionFiber.isInducing_totalSpaceMk H)
 
-/-- The trivialization at `x` of the reduction is the chosen equivariant trivialization of `S` at
-`x`, transported along `reductionTotalSpaceHomeomorph`. -/
+/-- The trivialization at {lean}`x` of the reduction is the chosen equivariant trivialization of
+{lean}`S` at {lean}`x`, transported along {name}`reductionTotalSpaceHomeomorph`. -/
 theorem trivializationAt_reductionFiberBundle (x : B) :
     letI := reductionFiberBundle hS
     trivializationAt H (ReductionFiber S) x =
@@ -204,7 +219,8 @@ theorem trivializationAt_reductionFiberBundle (x : B) :
         (fun _ ↦ by simp) :=
   hS.atlas.trivializationAt_fiberBundleOfHomeomorph _ _ _ x
 
-/-- **A locally trivial reduction of the orthonormal frame bundle is a principal `H`-bundle.** -/
+/-- *A locally trivial reduction of the orthonormal frame bundle is a principal {lean}`H`-bundle.*
+-/
 theorem principalBundle_reductionFiber [SMulMemIff H S] :
     letI := reductionFiberBundle hS
     PrincipalBundle H (ReductionFiber S) :=
@@ -226,8 +242,8 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {S : Set (OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n)))} [SMulMemIff H S]
 
 omit [TopologicalSpace X] [TopologicalSpace (TotalSpace F E)] in
-/-- The frame of `φ` acted on by `g` sends `v` to the frame of `φ` applied to the image of `v`
-under `H → O(n) → GL(ℝⁿ)`. -/
+/-- The frame of {lean}`φ` acted on by {lean}`g` sends {lean}`v` to the frame of {lean}`φ` applied
+to the image of {lean}`v` under $`H \to O(n) \to \operatorname{GL}(\mathbb{R}^n)`. -/
 theorem ReductionFiber.frame_smul_apply {x : X} (φ : ReductionFiber S x) (g : H)
     (v : Fin n → ℝ) :
     (op g • φ).val.frame (WithLp.toLp 2 v) =
@@ -236,9 +252,10 @@ theorem ReductionFiber.frame_smul_apply {x : X} (φ : ReductionFiber S x) (g : H
   -- refuting that search takes nearly the whole default instance budget.
   simp [-op_smul_eq_smul, ← Unitary.coe_linearIsometryEquiv_apply]
 
-/-- **A locally trivial reduction of the orthonormal frame bundle modelled on `ℝⁿ` is a lift of
-the orthonormal frame bundle** along `H → O(n) → GL(ℝⁿ)`: its principal bundle is the reduction,
-and the frame of a point of the reduction is that point itself. -/
+/-- *A locally trivial reduction of the orthonormal frame bundle modelled on $`\mathbb{R}^n` is a
+lift of the orthonormal frame bundle* along $`H \to O(n) \to \operatorname{GL}(\mathbb{R}^n)`: its
+principal bundle is the reduction, and the frame of a point of the reduction is that point itself.
+-/
 @[expose] def reductionLift
     (hS : IsLocallyTrivialReduction
       (proj : OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin n)) → X) H S) :

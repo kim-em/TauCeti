@@ -11,61 +11,68 @@ public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Basic
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Sign
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting acts transitively on Spin and `Spinᶜ` structures with a given orientation
+# Twisting acts transitively on Spin and $`\mathrm{Spin}^c` structures with a given orientation
 
-Let `E → X` be a real vector bundle of rank `n ≥ 1` with continuous fibre norms. Principal
-`ℤ/2`-bundles `L` act on Spin structures on `E` by twisting (`TauCeti.SpinStructure.twist`), and
-principal `U(1)`-bundles act on `Spinᶜ` structures (`TauCeti.SpinCStructure.twist`). Both actions
-are free on equivalence classes (`TauCeti.SpinStructure.nonempty_twist_equiv_self_iff`,
-`TauCeti.SpinCStructure.nonempty_twist_equiv_self_iff`) and preserve the induced orientation of the
-fibres (`TauCeti.SpinStructure.fiberOrientation_twist`,
-`TauCeti.SpinCStructure.fiberOrientation_twist`). This file shows that, conversely, two structures
-inducing the same orientation differ by a twist: some twist `s.twist L` is equivalent to `t` exactly
-when `s` and `t` induce the same orientation
-(`TauCeti.SpinStructure.exists_twist_equiv_iff_fiberOrientation_eq`,
-`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`). So the action of the double
-covers of the base on the classes of Spin structures inducing a fixed orientation is free and
-transitive, and so is the action of the principal `U(1)`-bundles on the classes of `Spinᶜ`
-structures inducing a fixed orientation. On paracompact Hausdorff bases the double covers are
-classified by `H¹(X; ℤ/2)`; that classification is not formalized here.
+Let $`E \to X` be a real vector bundle of rank $`n \ge 1` with continuous fibre norms. Principal
+$`\mathbb{Z}/2`-bundles $`L` act on Spin structures on $`E` by twisting
+({name}`TauCeti.SpinStructure.twist`), and principal $`U(1)`-bundles act on $`\mathrm{Spin}^c`
+structures ({name}`TauCeti.SpinCStructure.twist`). Both actions are free on equivalence classes
+({name}`TauCeti.SpinStructure.nonempty_twist_equiv_self_iff`,
+{name}`TauCeti.SpinCStructure.nonempty_twist_equiv_self_iff`) and preserve the induced orientation
+of the fibres ({name}`TauCeti.SpinStructure.fiberOrientation_twist`,
+{name}`TauCeti.SpinCStructure.fiberOrientation_twist`). This file shows that, conversely, two
+structures inducing the same orientation differ by a twist: some twist $`\operatorname{twist}(s, L)`
+is equivalent to $`t` exactly when $`s` and $`t` induce the same orientation
+({forward}`TauCeti.SpinStructure.exists_twist_equiv_iff_fiberOrientation_eq`,
+{forward}`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`). So the action of the
+double covers of the base on the classes of Spin structures inducing a fixed orientation is free and
+transitive, and so is the action of the principal $`U(1)`-bundles on the classes of
+$`\mathrm{Spin}^c` structures inducing a fixed orientation. On paracompact Hausdorff bases the
+double covers are classified by $`H^1(X; \mathbb{Z}/2)`; that classification is not formalized here.
 
-**Local equivalence.** Let `s` and `t` be lifts of the orthonormal frame bundle along
-`ρ : G →* GL(ℝⁿ)`, where `G` acts by transformations of positive determinant and receives a
-continuous homomorphism `ι : Spin(n) →* G` through which `Spin(n)` moves the frames of `t` by
-its rotations. Near a point, take local sections `p` of `s` and `q` of `t`. Their frames differ
-by an orthogonal transformation `u y`, depending continuously on `y` since the fibre norms are
-continuous, and of positive determinant when `s` and `t` induce the same orientation. The
-rotation homomorphism `Spin(n) → SO(n)` is a covering map
-(`TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToEuclideanSpecialOrthogonal`), so `u`
-lifts near the point to a continuous family `σ (u y)` in `Spin(n)`, and the corrected section
-`q • ι (σ (u y))⁻¹` of `t` has the frames of `p`
-(`TauCeti.OrthonormalFrameLift.exists_continuousOn_toFrame_eq_of_fiberOrientation_eq`). Locally
-equivalent lifts differ by a twist
-(`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`). For Spin
-structures `ι` is the identity, and for `Spinᶜ` structures it is the inclusion `g ↦ [g, 1]`.
+*Local equivalence.* Let $`s` and $`t` be lifts of the orthonormal frame bundle along a homomorphism
+$`\rho` from $`G` to $`\mathrm{GL}(\mathbb{R}^n)`, where $`G` acts by transformations of positive
+determinant and receives a continuous homomorphism $`\iota` from $`\mathrm{Spin}(n)` to $`G` through
+which $`\mathrm{Spin}(n)` moves the frames of $`t` by its rotations. Near a point, take local
+sections $`p` of $`s` and $`q` of $`t`. Their frames differ by an orthogonal transformation $`u(y)`,
+depending continuously on $`y` since the fibre norms are continuous, and of positive determinant
+when $`s` and $`t` induce the same orientation. The rotation homomorphism
+$`\mathrm{Spin}(n) \to \mathrm{SO}(n)` is a covering map
+({name}`TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToEuclideanSpecialOrthogonal`), so
+$`u` lifts near the point to a continuous family $`\sigma(u(y))` in $`\mathrm{Spin}(n)`, and the
+corrected section $`q \cdot \iota (\sigma (u y))^{-1}` of $`t` has the frames of $`p`
+({forward}`TauCeti.OrthonormalFrameLift.exists_continuousOn_toFrame_eq_of_fiberOrientation_eq`).
+Locally equivalent lifts differ by a twist
+({name}`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`). For Spin
+structures $`\iota` is the identity, and for $`\mathrm{Spin}^c` structures it is the inclusion
+$`g \mapsto [g, 1]`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameLift.exists_continuousOn_toFrame_eq_of_fiberOrientation_eq`: lifts
-  inducing the same orientation, whose structure group receives `Spin(n)` compatibly with its
-  rotations of frames, are locally equivalent.
-* `TauCeti.SpinStructure.exists_twist_equiv_iff_fiberOrientation_eq`: a twist of a Spin structure
-  `s` by a double cover is equivalent to `t` exactly when `s` and `t` induce the same orientation.
-* `TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`: a twist of a `Spinᶜ`
-  structure `s` by a principal `U(1)`-bundle is equivalent to `t` exactly when `s` and `t` induce
-  the same orientation.
+* {forward}`TauCeti.OrthonormalFrameLift.exists_continuousOn_toFrame_eq_of_fiberOrientation_eq`:
+  lifts inducing the same orientation, whose structure group receives $`\mathrm{Spin}(n)` compatibly
+  with its rotations of frames, are locally equivalent.
+* {forward}`TauCeti.SpinStructure.exists_twist_equiv_iff_fiberOrientation_eq`: a twist of a Spin
+  structure $`s` by a double cover is equivalent to $`t` exactly when $`s` and $`t` induce the same
+  orientation.
+* {forward}`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`: a twist of a
+  $`\mathrm{Spin}^c` structure $`s` by a principal $`U(1)`-bundle is equivalent to $`t` exactly when
+  $`s` and $`t` induce the same orientation.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   Theorem 1.7, and Appendix D.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific, 2020,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific, 2020,
   Remark 12.2.28.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
-* D. A. Salamon, *Spin Geometry and Seiberg–Witten Invariants*, 1999, §5.2.
+* D. A. Salamon, _Spin Geometry and Seiberg–Witten Invariants_, 1999, §5.2.
 -/
 
 public section
@@ -85,8 +92,9 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type*}
   [∀ x, InnerProductSpace ℝ (E x)] {n : ℕ}
   {G : Type*} [Group G] [TopologicalSpace G] {ρ : G →* (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ)}
 
-/-- Moving a point `q` of `t` by `ι g⁻¹`, where the rotation of `g` carries the frame of a point
-`p` of `s` to that of `q`, gives a point with the frame of `p`. -/
+/-- Moving a point {lean}`q` of {lean}`t` by {lean}`ι g⁻¹`, where the rotation of {lean}`g` carries
+the frame of a point {lean}`p` of {lean}`s` to that of {lean}`q`, gives a point with the frame of
+{lean}`p`. -/
 private theorem toFrame_op_inv_smul_of_toFrame_op_smul {s t : OrthonormalFrameLift F E n G ρ}
     {ι : realCliffordSpinGroupZero n →* G}
     (hι : ∀ g (q : TotalSpace G t.P), t.toFrame (op (ι g) • q) =
@@ -106,12 +114,13 @@ private theorem toFrame_op_inv_smul_of_toFrame_op_smul {s t : OrthonormalFrameLi
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBundle ℝ F E]
   [ContinuousFiberNorm F E] [ContinuousMul G]
 
-/-- **Lifts inducing the same orientation are locally equivalent.** Let `G` act by transformations
-of positive determinant, and let `ι : Spin(n) →* G` be a continuous homomorphism through which
-`Spin(n)` moves the frames of `t` by its rotations. If two lifts `s` and `t` along `ρ` induce the
-same orientation of every fibre, then near every point they have continuous local sections with the
-same frames. This is the hypothesis of
-`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`. -/
+/-- *Lifts inducing the same orientation are locally equivalent.* Let {lean}`G` act by
+transformations of positive determinant, and let $`\iota` from $`\mathrm{Spin}(n)` to $`G` be a
+continuous homomorphism through which $`\mathrm{Spin}(n)` moves the frames of {lean}`t` by its
+rotations. If two lifts {lean}`s` and {lean}`t` along {lean}`ρ` induce the same orientation of every
+fibre, then near every point they have continuous local sections with the same frames. This is the
+hypothesis of {name}`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`.
+-/
 theorem exists_continuousOn_toFrame_eq_of_fiberOrientation_eq
     (hρ : ∀ g, 0 < (LinearEquiv.det (ρ g) : ℝ)) {s t : OrthonormalFrameLift F E n G ρ}
     (ι : realCliffordSpinGroupZero n →* G) (hιc : Continuous ι)
@@ -174,13 +183,13 @@ namespace SpinStructure
 /-- The cyclic group of order two, the kernel `{1, -1}` of `Spin(n) → SO(n)`. -/
 local notation "C₂" => Multiplicative (ZMod 2)
 
-/-- **Principal `ℤ/2`-bundles act transitively on the Spin structures inducing a given
-orientation.** For Spin structures `s` and `t` on a vector bundle with continuous fibre norms,
-some twist `s.twist L` of `s` by a principal `ℤ/2`-bundle (a double cover) `L` is equivalent to `t`
-exactly when `s` and `t` induce the same orientation of every fibre. With
-`TauCeti.SpinStructure.nonempty_twist_equiv_self_iff`, this says that the action of the double
-covers of the base on the classes of Spin structures inducing a given orientation is free and
-transitive. -/
+/-- *Principal $`\mathbb{Z}/2`-bundles act transitively on the Spin structures inducing a given
+orientation.* For Spin structures {lean}`s` and {lean}`t` on a vector bundle with continuous fibre
+norms, some twist $`\operatorname{twist}(s, L)` of {lean}`s` by a principal $`\mathbb{Z}/2`-bundle
+(a double cover) $`L` is equivalent to {lean}`t` exactly when {lean}`s` and {lean}`t` induce the
+same orientation of every fibre. With {name}`TauCeti.SpinStructure.nonempty_twist_equiv_self_iff`,
+this says that the action of the double covers of the base on the classes of Spin structures
+inducing a given orientation is free and transitive. -/
 theorem exists_twist_equiv_iff_fiberOrientation_eq (s t : SpinStructure F V n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) :
     (∃ (L : X → Type) (_ : TopologicalSpace (TotalSpace C₂ L))
@@ -205,20 +214,20 @@ theorem exists_twist_equiv_iff_fiberOrientation_eq (s t : SpinStructure F V n)
 
 end SpinStructure
 
-/-! ### `Spinᶜ` structures -/
+/-! ### $`\mathrm{Spin}^c` structures -/
 
 namespace SpinCStructure
 
 /-- The proof that the standard form on `ℝⁿ`, `n ≥ 1`, is nonzero, on which `Spinᶜ(n)` depends. -/
 local notation "hQ" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)
 
-/-- **Principal `U(1)`-bundles act transitively on the `Spinᶜ` structures inducing a given
-orientation.** For `Spinᶜ` structures `s` and `t` on a vector bundle with continuous fibre norms,
-some twist `s.twist L` of `s` by a principal `U(1)`-bundle `L` is equivalent to `t` exactly when `s`
-and `t` induce the same orientation of every fibre. With
-`TauCeti.SpinCStructure.nonempty_twist_equiv_self_iff`, this says that the action of principal
-`U(1)`-bundles on the classes of `Spinᶜ` structures inducing a given orientation is free and
-transitive. -/
+/-- *Principal $`U(1)`-bundles act transitively on the $`\mathrm{Spin}^c` structures inducing a
+given orientation.* For $`\mathrm{Spin}^c` structures {lean}`s` and {lean}`t` on a vector bundle
+with continuous fibre norms, some twist $`\operatorname{twist}(s, L)` of {lean}`s` by a principal
+$`U(1)`-bundle $`L` is equivalent to {lean}`t` exactly when {lean}`s` and {lean}`t` induce the same
+orientation of every fibre. With {name}`TauCeti.SpinCStructure.nonempty_twist_equiv_self_iff`, this
+says that the action of principal $`U(1)`-bundles on the classes of $`\mathrm{Spin}^c` structures
+inducing a given orientation is free and transitive. -/
 theorem exists_twist_equiv_iff_fiberOrientation_eq (s t : SpinCStructure F V n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) :
     (∃ (L : X → Type) (_ : TopologicalSpace (TotalSpace Circle L))

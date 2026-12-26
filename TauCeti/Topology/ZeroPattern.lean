@@ -8,22 +8,25 @@ module
 public import Mathlib.Topology.ClusterPt
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate zero-pattern strata
 
-For a subset `A` of an index type, the corresponding zero-pattern stratum consists of families
-that vanish exactly on `A`, paired with an unrestricted second component. This file records the
+For a subset $`A` of an index type, the corresponding zero-pattern stratum consists of families
+that vanish exactly on $`A`, paired with an unrestricted second component. This file records the
 product description of these strata, their local closedness when only finitely many coordinates
 are required to be nonzero, and their closure when zero is not isolated.
 
 ## Main declarations
 
-* `TauCeti.zeroPatternSet`: the coordinate stratum with zero set exactly `A`.
-* `TauCeti.isLocallyClosed_zeroPatternSet`: a zero-pattern stratum with finitely many nonzero
-  coordinates is locally closed.
-* `TauCeti.closure_zeroPatternSet`: its closure allows additional coordinates to vanish.
-* `TauCeti.zeroPatternSetHomeomorph`: its nonzero coordinates give product coordinates.
+* {forward}`TauCeti.zeroPatternSet`: the coordinate stratum with zero set exactly $`A`.
+* {forward}`TauCeti.isLocallyClosed_zeroPatternSet`: a zero-pattern stratum with finitely many
+  nonzero coordinates is locally closed.
+* {forward}`TauCeti.closure_zeroPatternSet`: its closure allows additional coordinates to vanish.
+* {forward}`TauCeti.zeroPatternSetHomeomorph`: its nonzero coordinates give product coordinates.
 -/
 
 public section
@@ -35,13 +38,14 @@ namespace TauCeti
 variable {α β K : Type*}
 
 variable (α β K) in
-/-- The coordinate stratum attached to a subset `A` of an index type: precisely those pairs whose
-first coordinates vanish on `A` and nowhere else. The second component is unrestricted. -/
+/-- The coordinate stratum attached to a subset {lean}`A` of an index type: precisely those pairs
+whose first coordinates vanish on {lean}`A` and nowhere else. The second component is unrestricted.
+-/
 def zeroPatternSet [Zero K] (A : Set α) : Set ((α → K) × β) :=
   {z | ∀ a, z.1 a = 0 ↔ a ∈ A}
 
-/-- A coordinate pair belongs to the stratum attached to `A` exactly when its first coordinate
-vanishes precisely on `A`. -/
+/-- A coordinate pair belongs to the stratum attached to {lean}`A` exactly when its first coordinate
+vanishes precisely on {lean}`A`. -/
 @[simp]
 theorem mem_zeroPatternSet [Zero K] {A : Set α} {z : (α → K) × β} :
     z ∈ zeroPatternSet α β K A ↔ ∀ a, z.1 a = 0 ↔ a ∈ A :=

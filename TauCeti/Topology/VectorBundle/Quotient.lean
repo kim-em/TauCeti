@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Subbundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local frames of quotients of vector bundles by subbundles
 
-Let `E` be a family of modules over a base `B`, and let `V` assign to every point `x` a subspace
-`V x` of the fibre `E x`. A local frame of the quotient `E ⧸ V` on a set `U`
-(`TauCeti.IsQuotientFrameOn V Y U`) is a family of sections `Y j` of `E` whose classes modulo `V`
-form a basis of every fibre `E x ⧸ V x`, `x ∈ U`. When `X` is a local frame of `V` on `U`, this
-holds exactly when `X` and `Y` together form a frame of `E`
-(`TauCeti.IsSubbundleFrameOn.isQuotientFrameOn_iff`). A frame `Y` of `E ⧸ V` on an open set gives
-the pretrivialization `TauCeti.IsQuotientFrameOn.pretrivialization`, sending a class to its
-coordinates in the frame.
+Let $`E` be a family of modules over a base $`B`, and let $`V` assign to every point $`x` a subspace
+$`V(x)` of the fibre $`E(x)`. A local frame of the quotient $`E / V` on a set $`U`
+({forward}`TauCeti.IsQuotientFrameOn` applied to $`V`, $`Y` and $`U`) is a family of sections
+$`Y(j)` of $`E` whose classes modulo $`V` form a basis of every fibre $`E x / V x`, $`x \in U`. When
+$`X` is a local frame of $`V` on $`U`, this holds exactly when $`X` and $`Y` together form a frame
+of $`E` ({forward}`TauCeti.IsSubbundleFrameOn.isQuotientFrameOn_iff`). A frame $`Y` of $`E / V` on
+an open set gives the pretrivialization {forward}`TauCeti.IsQuotientFrameOn.pretrivialization`,
+sending a class to its coordinates in the frame.
 
-These frames are the local trivializations of the quotient bundle `E ⧸ V` of a `C^n` vector bundle
-by a `C^n` subbundle, constructed in `TauCeti.Geometry.Manifold.VectorBundle.Quotient`.
+These frames are the local trivializations of the quotient bundle $`E / V` of a $`C^n` vector bundle
+by a $`C^n` subbundle, constructed in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Quotient`.
 
 ## Main definitions
 
-* `TauCeti.IsQuotientFrameOn V Y U`: the classes of the sections `Y j` form a basis of
-  `E x ⧸ V x` at every point `x` of `U`.
-* `TauCeti.IsQuotientFrameOn.pretrivialization`: the pretrivialization of `E ⧸ V` given by a local
-  frame on an open set.
+* {forward}`TauCeti.IsQuotientFrameOn` applied to $`V`, $`Y` and $`U`: the classes of the sections
+  $`Y(j)` form a basis of $`E x / V x` at every point $`x` of $`U`.
+* {forward}`TauCeti.IsQuotientFrameOn.pretrivialization`: the pretrivialization of $`E / V` given by
+  a local frame on an open set.
 
 ## Main results
 
-* `TauCeti.IsSubbundleFrameOn.isQuotientFrameOn_iff`: completions of a frame of `V` to a frame of
-  `E` are exactly the frames of `E ⧸ V`.
+* {forward}`TauCeti.IsSubbundleFrameOn.isQuotientFrameOn_iff`: completions of a frame of $`V` to a
+  frame of $`E` are exactly the frames of $`E / V`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (local frame criteria for vector bundles and subbundles).
 -/
 
@@ -53,15 +57,16 @@ section Frame
 variable {𝕜 : Type*} [Ring 𝕜] {B : Type*} {E : B → Type*} [∀ x, AddCommGroup (E x)]
   [∀ x, Module 𝕜 (E x)] {κ : Type*}
 
-/-- The sections `Y j` of `E` form a local frame of the quotient of `E` by the family of subspaces
-`V` on the set `U`: at every point `x` of `U` the classes of the vectors `Y j x` modulo `V x` form
-a basis of `E x ⧸ V x`. No regularity is required of the sections. -/
+/-- The sections $`Y(j)` of {lean}`E` form a local frame of the quotient of {lean}`E` by the family
+of subspaces {lean}`V` on the set {lean}`U`: at every point $`x` of {lean}`U` the classes of the
+vectors $`Y(j, x)` modulo $`V(x)` form a basis of $`E x / V x`. No regularity is required of the
+sections. -/
 structure IsQuotientFrameOn (V : Π x, Submodule 𝕜 (E x)) (Y : κ → Π x, E x) (U : Set B) :
     Prop where
-  /-- The classes of the frame at a point of `U` are linearly independent. -/
+  /-- The classes of the frame at a point of {lean}`U` are linearly independent. -/
   linearIndependent {x : B} (hx : x ∈ U) :
     LinearIndependent 𝕜 fun j ↦ (Submodule.Quotient.mk (Y j x) : E x ⧸ V x)
-  /-- The classes of the frame at a point of `U` span the quotient there. -/
+  /-- The classes of the frame at a point of {lean}`U` span the quotient there. -/
   span_eq {x : B} (hx : x ∈ U) :
     Submodule.span 𝕜 (range fun j ↦ (Submodule.Quotient.mk (Y j x) : E x ⧸ V x)) = ⊤
 
@@ -69,12 +74,14 @@ namespace IsQuotientFrameOn
 
 variable {V : Π x, Submodule 𝕜 (E x)} {Y : κ → Π x, E x} {U U' : Set B}
 
-/-- A local frame of `E ⧸ V` on `U` is a local frame of `E ⧸ V` on every subset of `U`. -/
+/-- A local frame of $`E / V` on {lean}`U` is a local frame of $`E / V` on every subset of
+{lean}`U`. -/
 theorem mono (hY : IsQuotientFrameOn V Y U) (hU : U' ⊆ U) : IsQuotientFrameOn V Y U' where
   linearIndependent hx := hY.linearIndependent (hU hx)
   span_eq hx := hY.span_eq (hU hx)
 
-/-- At a point `y` of `U`, a local frame of `E ⧸ V` on `U` gives a basis of `E y ⧸ V y`. -/
+/-- At a point {lean}`y` of {lean}`U`, a local frame of $`E / V` on {lean}`U` gives a basis of
+{lean}`E y ⧸ V y`. -/
 def basis (hY : IsQuotientFrameOn V Y U) {y : B} (hy : y ∈ U) : Basis κ 𝕜 (E y ⧸ V y) :=
   Basis.mk (hY.linearIndependent hy) (hY.span_eq hy).ge
 
@@ -83,8 +90,8 @@ theorem basis_apply (hY : IsQuotientFrameOn V Y U) {y : B} (hy : y ∈ U) (j : �
     hY.basis hy j = Submodule.Quotient.mk (Y j y) :=
   Basis.mk_apply ..
 
-/-- At a point `y` of `U`, the class with coordinates `c` in the frame `Y` is the class of the
-combination `∑ j, c j • Y j y`. -/
+/-- At a point {lean}`y` of {lean}`U`, the class with coordinates {lean}`c` in the frame {lean}`Y`
+is the class of the combination {lean}`∑ j, c j • Y j y`. -/
 theorem basis_equivFun_symm [Fintype κ] (hY : IsQuotientFrameOn V Y U) {y : B} (hy : y ∈ U)
     (c : κ → 𝕜) :
     (hY.basis hy).equivFun.symm c = Submodule.Quotient.mk (∑ j, c j • Y j y) := by
@@ -95,12 +102,14 @@ section Coordinates
 variable [Finite κ] (hY : IsQuotientFrameOn V Y U)
 
 open scoped Classical in
-/-- The coordinates of a class of `E y ⧸ V y` in the frame `Y`, extended by zero off `U`. -/
+/-- The coordinates of a class of {lean}`E y ⧸ V y` in the frame {lean}`Y`, extended by zero off
+{lean}`U`. -/
 private def coords (y : B) : (E y ⧸ V y) →ₗ[𝕜] κ → 𝕜 :=
   if hy : y ∈ U then (hY.basis hy).equivFun.toLinearMap else 0
 
 open scoped Classical in
-/-- The class of `E y ⧸ V y` with given coordinates in the frame `Y`, extended by zero off `U`. -/
+/-- The class of {lean}`E y ⧸ V y` with given coordinates in the frame {lean}`Y`, extended by zero
+off {lean}`U`. -/
 private def vec (y : B) : (κ → 𝕜) →ₗ[𝕜] E y ⧸ V y :=
   if hy : y ∈ U then (hY.basis hy).equivFun.symm.toLinearMap else 0
 
@@ -121,8 +130,9 @@ private theorem coords_vec {y : B} (hy : y ∈ U) (c : κ → 𝕜) : hY.coords 
 
 variable [TopologicalSpace 𝕜] [TopologicalSpace B]
 
-/-- The local pretrivialization of the quotient `E ⧸ V` given by a local frame `Y` of it on an open
-set `U`: over `U`, a class of `E y ⧸ V y` is sent to its coordinates in the frame. -/
+/-- The local pretrivialization of the quotient $`E / V` given by a local frame {lean}`Y` of it on
+an open set {lean}`U`: over {lean}`U`, a class of $`E y / V y` is sent to its coordinates in the
+frame. -/
 def pretrivialization (hU : IsOpen U) :
     Pretrivialization (κ → 𝕜) (π (κ → 𝕜) fun x ↦ E x ⧸ V x) where
   toFun p := (p.proj, hY.coords p.proj p.snd)
@@ -154,14 +164,14 @@ private theorem pretrivialization_apply_eq (p : TotalSpace (κ → 𝕜) fun x �
     hY.pretrivialization hU p = (p.proj, hY.coords p.proj p.snd) :=
   (rfl)
 
-/-- Over `U`, the frame pretrivialization sends a class to its coordinates in the frame. -/
+/-- Over {lean}`U`, the frame pretrivialization sends a class to its coordinates in the frame. -/
 @[simp]
 theorem pretrivialization_apply {p : TotalSpace (κ → 𝕜) fun x ↦ E x ⧸ V x} (hp : p.proj ∈ U) :
     hY.pretrivialization hU p = (p.proj, (hY.basis hp).equivFun p.snd) := by
   rw [pretrivialization_apply_eq, coords_of_mem hY hp]
 
-/-- Over `U`, the inverse of the frame pretrivialization sends coordinates to the corresponding
-combination of the frame. -/
+/-- Over {lean}`U`, the inverse of the frame pretrivialization sends coordinates to the
+corresponding combination of the frame. -/
 @[simp]
 theorem pretrivialization_symm_apply {y : B} (hy : y ∈ U) (c : κ → 𝕜) :
     (hY.pretrivialization hU).symm y c = (hY.basis hy).equivFun.symm c := by
@@ -191,9 +201,10 @@ private theorem sumElim_apply_eq (y : B) :
     (fun k ↦ Sum.elim X Y k y) = Sum.elim (X · y) (Y · y) := by
   ext (i | j) <;> rfl
 
-/-- **Quotient frames are complements of subbundle frames.** If `X` is a local frame of `V` on
-`U`, then the sections `Y` form a local frame of `E ⧸ V` on `U` exactly when at every point `y` of
-`U` the vectors `X i y` and `Y j y` together form a basis of `E y`. -/
+/-- *Quotient frames are complements of subbundle frames.* If {lean}`X` is a local frame of
+{lean}`V` on {lean}`U`, then the sections {lean}`Y` form a local frame of $`E / V` on {lean}`U`
+exactly when at every point $`y` of {lean}`U` the vectors $`X(i, y)` and $`Y(j, y)` together form a
+basis of $`E(y)`. -/
 theorem IsSubbundleFrameOn.isQuotientFrameOn_iff (hX : IsSubbundleFrameOn F V X U) :
     IsQuotientFrameOn V Y U ↔ ∀ y ∈ U, LinearIndependent 𝕜 (fun k ↦ Sum.elim X Y k y) ∧
       Submodule.span 𝕜 (range fun k ↦ Sum.elim X Y k y) = ⊤ := by

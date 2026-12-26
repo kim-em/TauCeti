@@ -7,59 +7,64 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 public import TauCeti.Topology.VectorBundle.Thom.Tube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tubular extension of a Thom class is Poincaré dual to the core
 
-Let `E → B` be a real vector bundle and `Φ : E → X` a tube around `f : B → X`: an open embedding
-restricting to `f` on the zero section, with closed image `f(B)`. For a relative class
-`u ∈ Hⁿ(E, E₀; K)` its tubular extension `η = i_!(u) ∈ Hⁿ(X; K)` (`TauCeti.tubeExtension`) is
-the class read on `(X, X ∖ f(B))` through the tube and forgotten to `X`, and the shriek map
-`i^! : Hₘ(X) ⟶ Hₚ(B)` of `u` (`TauCeti.tubeShriek`) restricts a class to `Hₘ(X, X ∖ f(B))`,
-reads it in `Hₘ(E, E₀)` and applies the homology Thom map. The cap formula
-`z ⌢ η = f_* i^!(z)` (`TauCeti.singularCap_tubeExtension_apply`) reduces Poincaré duality for `η`
-to a statement about `i^!`, proved here.
+Let $`E \to B` be a real vector bundle and $`\Phi : E \to X` a tube around $`f : B \to X`: an open
+embedding restricting to $`f` on the zero section, with closed image $`f(B)`. For a relative class
+$`u \in H^n(E, E_0; K)` its tubular extension $`\eta = i_!(u) \in H^n(X; K)`
+({name}`TauCeti.tubeExtension`) is the class read on $`(X, X \setminus f(B))` through the tube and
+forgotten to $`X`, and the shriek map $`i^! : H_m(X) \to H_p(B)` of $`u`
+({name}`TauCeti.tubeShriek`) restricts a class to $`H_m(X, X \setminus f(B))`, reads it in
+$`H_m(E, E_0)` and applies the homology Thom map. The cap formula $`z \frown \eta = f_* i^!(z)`
+({name}`TauCeti.singularCap_tubeExtension_apply`) reduces Poincaré duality for $`\eta` to a
+statement about $`i^!`, proved here.
 
-**Poincaré duality.** Let `X` be an `m`-manifold with a fundamental class `[X]`, `B` a connected
-Hausdorff `p`-manifold with a fundamental class, and `u` a Thom class of a bundle of rank `n`,
-`n + p = m`. Then the shriek image `i^![X]` is a fundamental class of `B`
-(`TauCeti.isFundamentalClass_tubeShriek`), so that by the cap formula `[X] ⌢ η = f_* i^![X]` is
-the image of a fundamental class of `B`. The class `i^![X]` is the homology Thom image of the
-restriction of `[X]` to the tube, and the homology Thom map is bijective
-(`TauCeti.bijective_homologyThomMap`). On the connected manifold `B` it is a multiple
-`c • [B]` of a fundamental class (`TauCeti.IsFundamentalClass.existsUnique_eq_smul`), and `c` is a
-unit because at a point of the core the restriction of `[X]` is `c` times a local class and
-generates the local homology of `X`, a copy of `K`. Which fundamental class `i^![X]` is, among the
-classes `±[B]` of a connected oriented `B` with integral coefficients, depends on the orientations
-of `X`, of `B` and of the Thom class; it is not determined here.
+*Poincaré duality.* Let $`X` be an $`m`-manifold with a fundamental class $`[X]`, $`B` a connected
+Hausdorff $`p`-manifold with a fundamental class, and $`u` a Thom class of a bundle of rank $`n`,
+$`n + p = m`. Then the shriek image $`i^![X]` is a fundamental class of $`B`
+({forward}`TauCeti.isFundamentalClass_tubeShriek`), so that by the cap formula
+$`[X] \frown \eta = f_* i^![X]` is the image of a fundamental class of $`B`. The class $`i^![X]` is
+the homology Thom image of the restriction of $`[X]` to the tube, and the homology Thom map is
+bijective ({name}`TauCeti.bijective_homologyThomMap`). On the connected manifold $`B` it is a
+multiple $`c \cdot [B]` of a fundamental class
+({name}`TauCeti.IsFundamentalClass.existsUnique_eq_smul`), and $`c` is a unit because at a point of
+the core the restriction of $`[X]` is $`c` times a local class and generates the local homology of
+$`X`, a copy of $`K`. Which fundamental class $`i^![X]` is, among the classes $`\pm[B]` of a
+connected oriented $`B` with integral coefficients, depends on the orientations of $`X`, of $`B` and
+of the Thom class; it is not determined here.
 
-**The self-intersection.** For any class `u` of degree `n` with `n + n = m`, the Kronecker form
-of the cap formula (`TauCeti.singularKronecker_singularCup_tubeExtension`) and `f^* η = e(u)`
-(`TauCeti.singularCohomologyMap_tubeExtension`) give
+*The self-intersection.* For any class $`u` of degree $`n` with $`n + n = m`, the Kronecker form of
+the cap formula ({name}`TauCeti.singularKronecker_singularCup_tubeExtension`) and $`f^* \eta = e(u)`
+({name}`TauCeti.singularCohomologyMap_tubeExtension`) give
 
-`⟨η ⌣ η, z⟩ = ⟨e(u), i^!(z)⟩`
+$`\langle \eta \smile \eta, z \rangle = \langle e(u), i^!(z) \rangle`
 
-(`TauCeti.singularKronecker_singularCup_tubeExtension_self`, in
-`TauCeti.Topology.VectorBundle.Thom.Tube.Basic`). When moreover `u` is a Thom class and the
-hypotheses of the duality above hold (so `p = n`), for `z = [X]` this is the cup square of the
-Poincaré dual of `f_* i^![X]` on `[X]`, the self-intersection number of `f_* i^![X]`, as the Euler
-number of the bundle on the fundamental class `i^![X]` of `B`. For a closed surface embedded
+({name}`TauCeti.singularKronecker_singularCup_tubeExtension_self`, in
+{module}`TauCeti.Topology.VectorBundle.Thom.Tube.Basic`). When moreover $`u` is a Thom class and the
+hypotheses of the duality above hold (so $`p = n`), for $`z = [X]` this is the cup square of the
+Poincaré dual of $`f_* i^![X]` on $`[X]`, the self-intersection number of $`f_* i^![X]`, as the
+Euler number of the bundle on the fundamental class $`i^![X]` of $`B`. For a closed surface embedded
 in a closed four-manifold, with the normal bundle and its Thom class, this is the identification of
-the normal Euler number with the self-intersection that the adjunction formula needs, up to the
-sign fixed by the orientations.
+the normal Euler number with the self-intersection that the adjunction formula needs, up to the sign
+fixed by the orientations.
 
 ## Main results
 
-* `TauCeti.isFundamentalClass_tubeShriek`: `i^![X]` is a fundamental class of `B`, so that
-  `[X] ⌢ η = f_* i^![X]` (`TauCeti.singularCap_tubeExtension_apply`) is the image of a fundamental
-  class of `B`.
+* {forward}`TauCeti.isFundamentalClass_tubeShriek`: $`i^![X]` is a fundamental class of $`B`, so
+  that $`[X] \frown \eta = f_* i^![X]` ({name}`TauCeti.singularCap_tubeExtension_apply`) is the
+  image of a fundamental class of $`B`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer (1982), §6 (the Thom class of the normal bundle of a submanifold is its Poincaré
   dual, and its self-intersection).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11, Theorem 11.11 (the Euler class of the normal bundle and the
   self-intersection).
 -/
@@ -86,12 +91,13 @@ variable {EX EB : Type w} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDi
   [ChartedSpace EX X] [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
   [ChartedSpace EB B] [T2Space B] [ConnectedSpace B] {p m : ℕ}
 
-/-- **The shriek map of a Thom class sends a fundamental class to a fundamental class.** Let `X`
-be an `m`-manifold with a fundamental class `[X]`, `B` a connected Hausdorff `p`-manifold with a
-fundamental class, `u` a Thom class of a real vector bundle `E → B` of rank `n`, `n + p = m`, and
-`Φ : E → X` a tube around `f` with closed image. Then the image `i^![X]` of `[X]` under the shriek
-map of the tube (`TauCeti.tubeShriek`) is a fundamental class of `B`, with coefficients in any
-commutative ring `K`. -/
+/-- *The shriek map of a Thom class sends a fundamental class to a fundamental class.* Let {lean}`X`
+be an {lean}`m`-manifold with a fundamental class $`[X]`, {lean}`B` a connected Hausdorff
+{lean}`p`-manifold with a fundamental class, {lean}`u` a Thom class of a real vector bundle
+$`E \to B` of rank $`n`, $`n + p = m`, and $`\Phi : E \to X` a tube around {lean}`f` with closed
+image. Then the image $`i^![X]` of $`[X]` under the shriek map of the tube
+({name}`TauCeti.tubeShriek`) is a fundamental class of {lean}`B`, with coefficients in any
+commutative ring {lean}`K`. -/
 theorem isFundamentalClass_tubeShriek (hm : finrank ℝ EX = m) (hp : finrank ℝ EB = p)
     (h : finrank ℝ F + p = m) (hΦ : IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
     (hf : IsClosed (range f))

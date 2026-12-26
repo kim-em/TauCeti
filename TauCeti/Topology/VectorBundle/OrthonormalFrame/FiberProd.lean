@@ -8,34 +8,41 @@ module
 public import TauCeti.Topology.FiberBundle.Principal.Equiv
 public import TauCeti.Topology.FiberBundle.Principal.Prod
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre product of a lift of the orthonormal frame bundle with a principal bundle
 
-Let `s` be a lift of the orthonormal frame bundle of a real vector bundle `E` along
-`ρ : G →* GL(ℝⁿ)`, with principal `G`-bundle `P`, and let `Q` be a principal `H`-bundle over the
-same base. The **fibre product** `s.fiberProd H Q` is the lift along `ρ ∘ fst : G × H →* GL(ℝⁿ)`
-whose principal bundle is the fibre product `P ×_X Q`
-(`TauCeti.PrincipalBundle.FiberProd`) and whose frame map forgets the point of `Q`: the frame of
-`(p, q)` is the frame of `p` (`TauCeti.OrthonormalFrameLift.toFrame_fiberProd_mk`).
+Let $`s` be a lift of the orthonormal frame bundle of a real vector bundle $`E` along $`\rho`, a
+monoid homomorphism from $`G` to $`\operatorname{GL}(\mathbb{R}^n)`, with principal $`G`-bundle
+$`P`, and let $`Q` be a principal $`H`-bundle over the same base. The *fibre product*
+{forward}`TauCeti.OrthonormalFrameLift.fiberProd` applied to $`s`, $`H` and $`Q` is the lift along
+$`\rho \circ \operatorname{fst}`, a monoid homomorphism from $`G \times H` to
+$`\operatorname{GL}(\mathbb{R}^n)` whose principal bundle is the fibre product $`P \times_X Q`
+({name}`TauCeti.PrincipalBundle.FiberProd`) and whose frame map forgets the point of $`Q`: the frame
+of $`(p, q)` is the frame of $`p` ({forward}`TauCeti.OrthonormalFrameLift.toFrame_fiberProd_mk`).
 
-Extending the fibre product along a homomorphism `G × H →* K` combines the lift with `Q`. For a
-`Spinᶜ` structure and a principal `U(1)`-bundle `L`, extending along the multiplication
-`Spinᶜ(n) × U(1) → Spinᶜ(n)`, `([s, z], w) ↦ [s, z w]`, twists the `Spinᶜ` structure by `L`
-(`TauCeti.SpinCStructure.twist`).
+Extending the fibre product along a homomorphism from $`G \times H` to $`K` combines the lift with
+$`Q`. For a $`\operatorname{Spin}^c` structure and a principal $`U(1)`-bundle $`L`, extending along
+the multiplication $`\operatorname{Spin}^c(n) \times U(1) \to \operatorname{Spin}^c(n)`,
+$`([s, z], w) \mapsto [s, z w]`, twists the $`\operatorname{Spin}^c` structure by $`L`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.Basic")}`TauCeti.SpinCStructure.twist`).
 
-Equivalences of lifts and equivalences of principal `H`-bundles (`TauCeti.PrincipalBundle.Equiv`)
-induce equivalences of fibre products (`TauCeti.OrthonormalFrameLift.Equiv.fiberProd`), and the
-fibre product commutes with pullback along a continuous map
-(`TauCeti.OrthonormalFrameLift.fiberProdPullbackEquiv`).
+Equivalences of lifts and equivalences of principal $`H`-bundles
+({name}`TauCeti.PrincipalBundle.Equiv`) induce equivalences of fibre products
+({forward}`TauCeti.OrthonormalFrameLift.Equiv.fiberProd`), and the fibre product commutes with
+pullback along a continuous map ({forward}`TauCeti.OrthonormalFrameLift.fiberProdPullbackEquiv`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.fiberProd`: the fibre product of a lift with a principal bundle.
-* `TauCeti.OrthonormalFrameLift.Equiv.fiberProd`: the equivalence of fibre products induced by an
-  equivalence of lifts and an equivalence of principal bundles.
-* `TauCeti.OrthonormalFrameLift.fiberProdPullbackEquiv`: the fibre product of the pullbacks of a
-  lift and of `Q` is equivalent to the pullback of their fibre product.
+* {forward}`TauCeti.OrthonormalFrameLift.fiberProd`: the fibre product of a lift with a principal
+  bundle.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.fiberProd`: the equivalence of fibre products induced
+  by an equivalence of lifts and an equivalence of principal bundles.
+* {forward}`TauCeti.OrthonormalFrameLift.fiberProdPullbackEquiv`: the fibre product of the pullbacks
+  of a lift and of $`Q` is equivalent to the pullback of their fibre product.
 -/
 
 public section
@@ -56,11 +63,12 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   (Q : X → Type w) [TopologicalSpace (TotalSpace H Q)] [∀ x, TopologicalSpace (Q x)]
   [FiberBundle H Q] [∀ x, MulAction Hᵐᵒᵖ (Q x)] [PrincipalBundle H Q]
 
-/-- The **fibre product of a lift with a principal bundle**: for a lift `s` along `ρ` with
-principal `G`-bundle `P` and a principal `H`-bundle `Q` over the same base, the lift along
-`ρ ∘ fst` whose principal `(G × H)`-bundle is the fibre product `P ×_X Q`, the frame of `(p, q)`
-being the frame of `p`. Its body is exposed so that the fibre `(s.fiberProd H Q).P x` unfolds to
-`FiberProd s.P Q x` downstream. -/
+/-- The *fibre product of a lift with a principal bundle*: for a lift {lean}`s` along {lean}`ρ` with
+principal {lean}`G`-bundle {name}`P` and a principal {lean}`H`-bundle {lean}`Q` over the same base,
+the lift along $`\rho \circ \operatorname{fst}` whose principal $`(G \times H)`-bundle is the fibre
+product $`P \times_X Q`, the frame of $`(p, q)` being the frame of $`p`. Its body is exposed so that
+the fibre {lean}`(s.fiberProd H Q).P` over $`x` unfolds to {lean}`FiberProd s.P Q` over $`x`
+downstream. -/
 @[expose]
 noncomputable def fiberProd (s : OrthonormalFrameLift F E n G ρ) :
     OrthonormalFrameLift F E n (G × H) (ρ.comp (MonoidHom.fst G H)) where
@@ -74,14 +82,14 @@ noncomputable def fiberProd (s : OrthonormalFrameLift F E n G ρ) :
 
 variable (s : OrthonormalFrameLift F E n G ρ)
 
-/-- The principal bundle of the fibre product of a lift with `Q` is the fibre product of the
-principal bundle of the lift with `Q`. -/
+/-- The principal bundle of the fibre product of a lift with {lean}`Q` is the fibre product of the
+principal bundle of the lift with {lean}`Q`. -/
 @[simp]
 theorem fiberProd_P : (s.fiberProd H Q).P = FiberProd s.P Q :=
   (rfl)
 
-/-- **The frame of `(p, q)`** in the fibre product of a lift with a principal bundle is the frame
-of `p`. -/
+/-- *The frame of $`(p, q)`* in the fibre product of a lift with a principal bundle is the frame
+of {lean}`p`. -/
 @[simp]
 theorem toFrame_fiberProd_mk (x : X) (p : s.P x) (q : Q x) :
     (s.fiberProd H Q).toFrame ⟨x, FiberProd.mk p q⟩ = s.toFrame ⟨x, p⟩ :=
@@ -89,16 +97,16 @@ theorem toFrame_fiberProd_mk (x : X) (p : s.P x) (q : Q x) :
 
 variable {H Q}
 
-/-- `G × H` acts on the first component of the fibres of the fibre product of a lift with `Q`
-through `G`. -/
+/-- $`G \times H` acts on the first component of the fibres of the fibre product of a lift with
+{lean}`Q` through {lean}`G`. -/
 @[simp]
 theorem fiberProd_fst_smul (x : X) (z : (s.fiberProd H Q).P x) (g : (G × H)ᵐᵒᵖ) :
     FiberProd.fst (P := s.P) (Q := Q) (g • z) =
       op g.unop.1 • FiberProd.fst (P := s.P) (Q := Q) z :=
   (rfl)
 
-/-- `G × H` acts on the second component of the fibres of the fibre product of a lift with `Q`
-through `H`. -/
+/-- $`G \times H` acts on the second component of the fibres of the fibre product of a lift with
+{lean}`Q` through {lean}`H`. -/
 @[simp]
 theorem fiberProd_snd_smul (x : X) (z : (s.fiberProd H Q).P x) (g : (G × H)ᵐᵒᵖ) :
     FiberProd.snd (P := s.P) (Q := Q) (g • z) =
@@ -110,10 +118,11 @@ variable {Q' : X → Type w} [TopologicalSpace (TotalSpace H Q')] [∀ x, Topolo
   {Q'' : X → Type w} [TopologicalSpace (TotalSpace H Q'')] [∀ x, TopologicalSpace (Q'' x)]
   [FiberBundle H Q''] [∀ x, MulAction Hᵐᵒᵖ (Q'' x)] [PrincipalBundle H Q'']
 
-/-- **Equivalences of fibre products**: an equivalence `φ : s ≃ t` of lifts along `ρ` and an
-equivalence `ψ : Q ≃ Q'` of principal `H`-bundles induce an equivalence of the fibre products
-`(p, q) ↦ (φ p, ψ q)`: the equivalence of principal bundles
-`TauCeti.PrincipalBundle.Equiv.fiberProd`, which commutes with the frame maps. -/
+/-- *Equivalences of fibre products*: an equivalence $`\varphi : s \simeq t` of lifts along
+{lean}`ρ` and an equivalence $`\psi : Q \simeq Q'` of principal {lean}`H`-bundles induce an
+equivalence of the fibre products $`(p, q) \mapsto (\varphi p, \psi q)`: the equivalence of
+principal bundles {name}`TauCeti.PrincipalBundle.Equiv.fiberProd`, which commutes with the frame
+maps. -/
 noncomputable def Equiv.fiberProd {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
     (ψ : PrincipalBundle.Equiv H Q Q') : (s.fiberProd H Q).Equiv (t.fiberProd H Q') where
   toPrincipalBundleEquiv := φ.toPrincipalBundleEquiv.fiberProd ψ
@@ -154,24 +163,24 @@ theorem Equiv.fiberProd_toEquiv_symm_snd {s t : OrthonormalFrameLift F E n G ρ}
       (ψ.toEquiv x).symm (FiberProd.snd (P := t.P) (Q := Q') z) :=
   (rfl)
 
-/-- The identity equivalence of a lift and the identity of `Q` induce the identity equivalence of
-the fibre product. -/
+/-- The identity equivalence of a lift and the identity of {lean}`Q` induce the identity equivalence
+of the fibre product. -/
 @[simp]
 theorem Equiv.fiberProd_refl (s : OrthonormalFrameLift F E n G ρ) :
     (refl s).fiberProd (PrincipalBundle.Equiv.refl H Q) = refl (s.fiberProd H Q) := by
   ext x z
   refine FiberProd.ext (P := s.P) (Q := Q) ?_ ?_ <;> simp
 
-/-- The inverse of the equivalence of fibre products induced by `φ` and `ψ` is induced by the
-inverses of `φ` and `ψ`. -/
+/-- The inverse of the equivalence of fibre products induced by {lean}`φ` and {lean}`ψ` is induced
+by the inverses of {lean}`φ` and {lean}`ψ`. -/
 @[simp]
 theorem Equiv.fiberProd_symm {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
     (ψ : PrincipalBundle.Equiv H Q Q') : (φ.fiberProd ψ).symm = φ.symm.fiberProd ψ.symm := by
   ext x z
   refine FiberProd.ext (P := s.P) (Q := Q) ?_ ?_ <;> simp
 
-/-- The composite of the equivalences of fibre products induced by `φ, ψ` and by `φ', ψ'` is
-induced by the composites `φ.trans φ'` and `ψ.trans ψ'`. -/
+/-- The composite of the equivalences of fibre products induced by $`\varphi, \psi` and by
+$`\varphi', \psi'` is induced by the composites {lean}`φ.trans φ'` and {lean}`ψ.trans ψ'`. -/
 @[simp]
 theorem Equiv.fiberProd_trans {s t u : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
     (φ' : t.Equiv u) (ψ : PrincipalBundle.Equiv H Q Q') (ψ' : PrincipalBundle.Equiv H Q' Q'') :
@@ -183,8 +192,8 @@ section Pullback
 
 variable {Y : Type*} [TopologicalSpace Y] {K : Type*} [FunLike K Y X] [ContinuousMapClass K Y X]
 
-/-- **The frame of `(p, q)`** in the pullback of the fibre product of a lift `s` with `Q` is the
-frame of `p` in the pullback of `s`. -/
+/-- *The frame of $`(p, q)`* in the pullback of the fibre product of a lift {lean}`s` with {lean}`Q`
+is the frame of {lean}`p` in the pullback of {lean}`s`. -/
 @[simp]
 theorem toFrame_pullback_fiberProd_mk (s : OrthonormalFrameLift F E n G ρ) (g : K) (y : Y)
     (p : s.P (g y)) (q : Q (g y)) :
@@ -196,11 +205,11 @@ theorem toFrame_pullback_fiberProd_mk (s : OrthonormalFrameLift F E n G ρ) (g :
 
 variable [∀ x, Nonempty (Q x)]
 
-/-- **The fibre product commutes with pullback**: for a continuous map `g : Y → X`, the fibre
-product of the pullbacks of `s` and `Q` is equivalent to the pullback of the fibre product of `s`
-and `Q`. Over `y`, both principal bundles are `P_{g y} × Q_{g y}`, and the equivalence is
-`(p, q) ↦ (p, q)`. Mathlib's `FiberBundle.pullback` asks for nonempty fibres of `Q` to pull it
-back. -/
+/-- *The fibre product commutes with pullback*: for a continuous map $`g : Y \to X`, the fibre
+product of the pullbacks of {lean}`s` and {lean}`Q` is equivalent to the pullback of the fibre
+product of {lean}`s` and {lean}`Q`. Over $`y`, both principal bundles are $`P_{g y} \times Q_{g y}`,
+and the equivalence is $`(p, q) \mapsto (p, q)`. Mathlib's {name}`FiberBundle.pullback` asks for
+nonempty fibres of {lean}`Q` to pull it back. -/
 noncomputable def fiberProdPullbackEquiv (s : OrthonormalFrameLift F E n G ρ) (g : K) :
     ((s.pullback g).fiberProd H ((g : Y → X) *ᵖ Q)).Equiv ((s.fiberProd H Q).pullback g) where
   toEquiv _ := _root_.Equiv.refl _
@@ -231,7 +240,7 @@ noncomputable def fiberProdPullbackEquiv (s : OrthonormalFrameLift F E n G ρ) (
   toFrame_map y z := s.toFrame_pullback_fiberProd_mk g y z.fst z.snd
 
 /-- The equivalence of the fibre product of the pullbacks with the pullback of the fibre product
-sends `(p, q)` to `(p, q)`. -/
+sends $`(p, q)` to $`(p, q)`. -/
 theorem fiberProdPullbackEquiv_toEquiv_mk (s : OrthonormalFrameLift F E n G ρ) (g : K) (y : Y)
     (p : s.P (g y)) (q : Q (g y)) :
     (s.fiberProdPullbackEquiv (H := H) (Q := Q) g).toEquiv y

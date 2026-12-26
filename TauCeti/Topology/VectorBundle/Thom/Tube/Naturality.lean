@@ -7,71 +7,78 @@ module
 
 public import TauCeti.Topology.VectorBundle.Thom.Tube.Basic
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and homotopy invariance of the Gysin map of a tube
 
-Let `Φ : E → X` be a tube around `f : B → X`: an open embedding of the total space of a bundle,
-restricting to `f` on the zero section, with `f(B)` closed. Its tubular extension
-`Hⁿ(E, E₀) ⟶ Hⁿ(X)` (`TauCeti.tubeExtension`) and its Gysin map `i_!(a) = ext(π^*a ⌣ u)`
-(`TauCeti.tubeGysinMap`) are defined through the chosen tube. This file proves how they change
-with the tube and along maps of the ambient space, using no smooth structure.
+Let $`\Phi : E \to X` be a tube around $`f : B \to X`: an open embedding of the total space of a
+bundle, restricting to $`f` on the zero section, with $`f(B)` closed. Its tubular extension
+$`H^n(E, E_0) \longrightarrow H^n(X)` ({name}`TauCeti.tubeExtension`) and its Gysin map
+$`i_!(a) = \operatorname{ext}(\pi^* a \smile u)` ({name}`TauCeti.tubeGysinMap`) are defined through
+the chosen tube. This file proves how they change with the tube and along maps of the ambient space,
+using no smooth structure.
 
-* **Homotopy invariance.** Let `H` be a homotopy from a tube `Φ₀` to a tube `Φ₁` around the same
-  map `f` which at every time carries the nonzero vectors off `f(B)`. Then `Φ₀` and `Φ₁` have the
-  same tubular extension (`TauCeti.tubeExtension_eq_of_homotopy`) and the same Gysin map
-  (`TauCeti.tubeGysinMap_eq_of_homotopy`). The hypothesis on `H` holds as soon as every `H_t` is
-  injective and restricts to `f` on the zero section, as for an isotopy of tubes relative to the
-  core (`TauCeti.tubeExtension_eq_of_homotopy_of_injective`,
-  `TauCeti.tubeGysinMap_eq_of_homotopy_of_injective`); the intermediate maps need not be open
-  embeddings. Indeed `H` is then a homotopy of maps of pairs `(E, E₀) ⟶ (X, X ∖ f(B))`, so the
-  excision isomorphisms `Hⁿ(X, X ∖ f(B)) ≅ Hⁿ(E, E₀)` of the two tubes agree.
-* **Base change.** Let `Φ' : E' → Y` be a tube around `f' : B' → Y`, and let `g : Y → X` and
-  `ĝ : E' → E` be continuous maps with `Φ ∘ ĝ = g ∘ Φ'`, such that `g` carries `Y ∖ f'(B')` into
-  `X ∖ f(B)`, that is `g⁻¹(f(B)) ⊆ f'(B')`. Then `ĝ` carries `E'₀` into `E₀`
-  (`TauCeti.mapsTo_zeroSectionCompl_of_comp_eq`), so it is a map of Thom pairs, and pulling back
-  commutes with the tubular extensions:
+* *Homotopy invariance.* Let $`H` be a homotopy from a tube $`\Phi_0` to a tube $`\Phi_1` around the
+  same map $`f` which at every time carries the nonzero vectors off $`f(B)`. Then $`\Phi_0` and
+  $`\Phi_1` have the same tubular extension ({forward}`TauCeti.tubeExtension_eq_of_homotopy`) and
+  the same Gysin map ({forward}`TauCeti.tubeGysinMap_eq_of_homotopy`). The hypothesis on $`H` holds
+  as soon as every $`H_t` is injective and restricts to $`f` on the zero section, as for an isotopy
+  of tubes relative to the core ({forward}`TauCeti.tubeExtension_eq_of_homotopy_of_injective`,
+  {forward}`TauCeti.tubeGysinMap_eq_of_homotopy_of_injective`); the intermediate maps need not be
+  open embeddings. Indeed $`H` is then a homotopy of maps of pairs
+  $`(E, E_0) \longrightarrow (X, X \setminus f(B))`, so the excision isomorphisms
+  $`H^n(X, X \setminus f(B)) \cong H^n(E, E_0)` of the two tubes agree.
+* *Base change.* Let $`\Phi' : E' \to Y` be a tube around $`f' : B' \to Y`, and let $`g : Y \to X`
+  and $`\hat{g} : E' \to E` be continuous maps with {forward_lean}`Φ ∘ ĝ = g ∘ Φ'`, such that $`g`
+  carries $`Y \setminus f'(B')` into $`X \setminus f(B)`, that is $`g^{-1}(f(B)) \subseteq f'(B')`.
+  Then {forward_lean}`ĝ` carries $`E'_0` into $`E_0`
+  ({forward}`TauCeti.mapsTo_zeroSectionCompl_of_comp_eq`), so it is a map of Thom pairs, and pulling
+  back commutes with the tubular extensions:
 
-  `g^* ext_Φ(u) = ext_Φ'(ĝ^* u)`  (`TauCeti.tubeExtension_comp_singularCohomologyMap_of_comp_eq`).
+  $`g^* \operatorname{ext}_{\Phi}(u) = \operatorname{ext}_{\Phi'}(\hat{g}^* u)`
+  ({forward}`TauCeti.tubeExtension_comp_singularCohomologyMap_of_comp_eq`).
 
-  If moreover `ĝ` covers a map `g' : B' → B` of the bases, the Gysin maps satisfy
+  If moreover {forward_lean}`ĝ` covers a map $`g' : B' \to B` of the bases, the Gysin maps satisfy
 
-  `g^* i_!(a) = i'_!(g'^* a)`, where `i'_!` is the Gysin map of the pulled-back class `ĝ^* u`
-  (`TauCeti.singularCohomologyMap_tubeGysinMap_of_comp_eq`).
+  $`g^* i_!(a) = i'_!(g'^* a)`, where $`i'_!` is the Gysin map of the pulled-back class
+  $`\hat{g}^* u` ({forward}`TauCeti.singularCohomologyMap_tubeGysinMap_of_comp_eq`).
 
   This is the form in which tubes enter the transverse base change formula of Gysin maps: for a
-  smooth map `g` transverse to a submanifold `f(B)`, the preimage `B' = g⁻¹(f(B))` is a
-  submanifold whose normal bundle is the pullback of that of `f(B)`, and a tube around `B'` chosen
-  over the given tube gives the commuting square above. Constructing such a tube is not done
-  here. Taking `g` the identity of `X`, a tube
-  reparametrized by a map of total spaces has the tubular extension of the pulled-back class
-  (`TauCeti.tubeExtension_eq_of_comp_eq`); for a fibrewise isomorphism over the identity of `B`
-  that preserves the Thom class `u` the tubular extension of `u` does not change.
-* **Rescaling.** A tube and its rescaling `v ↦ Φ(c(v) v)` by a positive continuous function `c`,
-  if again a tube, are joined by the homotopy rescaling by `(1 - t) + t c`. So they have the same
-  tubular extension and Gysin map (`TauCeti.tubeExtension_eq_of_eq_smul`,
-  `TauCeti.tubeGysinMap_eq_of_eq_smul`): shrinking a tube into a smaller neighbourhood of its core
-  changes nothing.
+  smooth map $`g` transverse to a submanifold $`f(B)`, the preimage $`B' = g^{-1}(f(B))` is a
+  submanifold whose normal bundle is the pullback of that of $`f(B)`, and a tube around $`B'` chosen
+  over the given tube gives the commuting square above. Constructing such a tube is not done here.
+  Taking $`g` the identity of $`X`, a tube reparametrized by a map of total spaces has the tubular
+  extension of the pulled-back class ({forward}`TauCeti.tubeExtension_eq_of_comp_eq`); for a
+  fibrewise isomorphism over the identity of $`B` that preserves the Thom class $`u` the tubular
+  extension of $`u` does not change.
+* *Rescaling.* A tube and its rescaling $`v \mapsto \Phi(c(v) v)` by a positive continuous function
+  $`c`, if again a tube, are joined by the homotopy rescaling by $`(1 - t) + t c`. So they have the
+  same tubular extension and Gysin map ({forward}`TauCeti.tubeExtension_eq_of_eq_smul`,
+  {forward}`TauCeti.tubeGysinMap_eq_of_eq_smul`): shrinking a tube into a smaller neighbourhood of
+  its core changes nothing.
 
 ## Main results
 
-* `TauCeti.tubeExtension_eq_of_homotopy`, `TauCeti.tubeGysinMap_eq_of_homotopy`: homotopic tubes,
-  through maps carrying the nonzero vectors off the core, have the same tubular extension and the
-  same Gysin map.
-* `TauCeti.tubeExtension_eq_of_homotopy_of_injective`,
-  `TauCeti.tubeGysinMap_eq_of_homotopy_of_injective`: the same for a homotopy through injective
-  maps restricting to the core on the zero section.
-* `TauCeti.tubeExtension_eq_of_eq_smul`, `TauCeti.tubeGysinMap_eq_of_eq_smul`: rescaling a tube
-  fibrewise by a positive function changes neither.
-* `TauCeti.tubeExtension_comp_singularCohomologyMap_of_comp_eq`: base change of the tubular
+* {forward}`TauCeti.tubeExtension_eq_of_homotopy`, {forward}`TauCeti.tubeGysinMap_eq_of_homotopy`:
+  homotopic tubes, through maps carrying the nonzero vectors off the core, have the same tubular
+  extension and the same Gysin map.
+* {forward}`TauCeti.tubeExtension_eq_of_homotopy_of_injective`,
+  {forward}`TauCeti.tubeGysinMap_eq_of_homotopy_of_injective`: the same for a homotopy through
+  injective maps restricting to the core on the zero section.
+* {forward}`TauCeti.tubeExtension_eq_of_eq_smul`, {forward}`TauCeti.tubeGysinMap_eq_of_eq_smul`:
+  rescaling a tube fibrewise by a positive function changes neither.
+* {forward}`TauCeti.tubeExtension_comp_singularCohomologyMap_of_comp_eq`: base change of the tubular
   extension along a commuting square of tubes.
-* `TauCeti.singularCohomologyMap_tubeGysinMap_of_comp_eq`: base change of the Gysin map.
+* {forward}`TauCeti.singularCohomologyMap_tubeGysinMap_of_comp_eq`: base change of the Gysin map.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer (1982), §6 (the Thom class of a normal bundle and the tubular extension).
-* D. Quillen, *Elementary proofs of some results of cobordism theory using Steenrod operations*,
+* D. Quillen, _Elementary proofs of some results of cobordism theory using Steenrod operations_,
   Adv. Math. 7 (1971), 29–56, §1 (the Gysin homomorphism of a proper oriented map and its
   compatibility with transverse pullbacks).
 -/
@@ -95,10 +102,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} {E : B → Type w} [∀ b
   [TopologicalSpace (TotalSpace F' E')] {Y : Type w} [TopologicalSpace Y] {f' : C(B', Y)}
   {Φ' : C(TotalSpace F' E', Y)} {g : C(Y, X)} {ĝ : C(TotalSpace F' E', TotalSpace F E)}
 
-/-- **A map over a tube preserves the nonzero vectors.** Let `Φ` and `Φ'` restrict to `f` and `f'`
-on the zero sections, with `Φ'` injective, and let `Φ ∘ ĝ = g ∘ Φ'` for a map `g` carrying
-`Y ∖ f'(B')` into `X ∖ f(B)`. Then `ĝ` carries the nonzero vectors of `E'` to nonzero vectors of
-`E`. -/
+/-- *A map over a tube preserves the nonzero vectors.* Let {lean}`Φ` and {lean}`Φ'` restrict to
+{lean}`f` and {lean}`f'` on the zero sections, with {lean}`Φ'` injective, and let
+{lean}`Φ ∘ ĝ = g ∘ Φ'` for a map {lean}`g` carrying $`Y \setminus f'(B')` into $`X \setminus f(B)`.
+Then {lean}`ĝ` carries the nonzero vectors of {lean}`E'` to nonzero vectors of {lean}`E`. -/
 theorem mapsTo_zeroSectionCompl_of_comp_eq (hΦf : ∀ b, Φ (zeroSection F E b) = f b)
     (hΦ' : Function.Injective Φ') (hΦ'f' : ∀ b, Φ' (zeroSection F' E' b) = f' b)
     (hg : MapsTo g (range f')ᶜ (range f)ᶜ) (hΦĝ : Φ.comp ĝ = g.comp Φ') :
@@ -113,8 +120,8 @@ theorem mapsTo_zeroSectionCompl_of_comp_eq (hΦf : ∀ b, Φ (zeroSection F E b)
   subst hx
   exact hv' ⟨b, (hΦf b).symm⟩
 
-/-- A homotopy through injective maps restricting to `f` on the zero section carries, at every
-time, the nonzero vectors off `f(B)`. -/
+/-- A homotopy through injective maps restricting to {lean}`f` on the zero section carries, at every
+time, the nonzero vectors off $`f(B)`. -/
 private theorem homotopy_apply_notMem_range {Φ₀ Φ₁ : C(TotalSpace F E, X)} (H : Φ₀.Homotopy Φ₁)
     (hH : ∀ t, Function.Injective (H.curry t)) (hHf : ∀ t b, H (t, zeroSection F E b) = f b)
     (t : unitInterval) {v : TotalSpace F E} (hv : v ∈ zeroSectionCompl F E) :
@@ -136,9 +143,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} {E : B → Type w} [∀ b
   [TopologicalSpace (TotalSpace F E)] {X : Type w} [TopologicalSpace X] {f : C(B, X)}
   {Φ₀ Φ₁ : C(TotalSpace F E, X)}
 
-/-- **Homotopic tubes have the same tubular extension.** Let `Φ₀` and `Φ₁` be tubes around the
-same map `f`, and let `H` be a homotopy from `Φ₀` to `Φ₁` carrying, at every time, the nonzero
-vectors off `f(B)`. Then the tubular extensions `Hⁿ(E, E₀) ⟶ Hⁿ(X)` of `Φ₀` and `Φ₁` agree. -/
+/-- *Homotopic tubes have the same tubular extension.* Let {lean}`Φ₀` and {lean}`Φ₁` be tubes around
+the same map {lean}`f`, and let {lean}`H` be a homotopy from {lean}`Φ₀` to {lean}`Φ₁` carrying, at
+every time, the nonzero vectors off $`f(B)`. Then the tubular extensions
+$`H^n(E, E_0) \longrightarrow H^n(X)` of {lean}`Φ₀` and {lean}`Φ₁` agree. -/
 theorem tubeExtension_eq_of_homotopy (hΦ₀ : IsOpenEmbedding Φ₀)
     (hΦ₀f : ∀ b, Φ₀ (zeroSection F E b) = f b) (hΦ₁ : IsOpenEmbedding Φ₁)
     (hΦ₁f : ∀ b, Φ₁ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (H : Φ₀.Homotopy Φ₁)
@@ -153,10 +161,10 @@ theorem tubeExtension_eq_of_homotopy (hΦ₀ : IsOpenEmbedding Φ₀)
         (g₁ := TopCat.ofHom Φ₁) H hH).congr_singularCohomologyMap R k M n)
   rw [tubeExtension_def, tubeExtension_def, h]
 
-/-- **Isotopic tubes have the same tubular extension.** Let `Φ₀` and `Φ₁` be tubes around the
-same map `f`, joined by a homotopy `H` through injective maps that restrict to `f` on the zero
-section. Then the tubular extensions of `Φ₀` and `Φ₁` agree. The intermediate maps need not be
-open embeddings. -/
+/-- *Isotopic tubes have the same tubular extension.* Let {lean}`Φ₀` and {lean}`Φ₁` be tubes around
+the same map {lean}`f`, joined by a homotopy {lean}`H` through injective maps that restrict to
+{lean}`f` on the zero section. Then the tubular extensions of {lean}`Φ₀` and {lean}`Φ₁` agree. The
+intermediate maps need not be open embeddings. -/
 theorem tubeExtension_eq_of_homotopy_of_injective (hΦ₀ : IsOpenEmbedding Φ₀)
     (hΦ₀f : ∀ b, Φ₀ (zeroSection F E b) = f b) (hΦ₁ : IsOpenEmbedding Φ₁)
     (hΦ₁f : ∀ b, Φ₁ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (H : Φ₀.Homotopy Φ₁)
@@ -176,8 +184,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ Φ' : C(TotalSpace F E, X)}
 
 variable (F E) in
-/-- The fibrewise rescaling of a map of the total space by `(1 - t) + t c`, for `t ∈ [0, 1]`: a
-homotopy from `Φ` to `Φ' = Φ ∘ (c • ·)`. -/
+/-- The fibrewise rescaling of a map of the total space by $`(1 - t) + t c`, for $`t \in [0, 1]`: a
+homotopy from {lean}`Φ` to $`\Phi' = \Phi \circ (c \cdot \cdot)`. -/
 private def smulHomotopy (c : C(TotalSpace F E, ℝ))
     (hΦ' : ∀ v, Φ' v = Φ (TotalSpace.mk' F v.proj (c v • v.snd))) : Φ.Homotopy Φ' where
   toFun p := Φ (TotalSpace.mk' F p.2.proj (((1 - (p.1 : ℝ)) + p.1 * c p.2) • p.2.snd))
@@ -186,12 +194,13 @@ private def smulHomotopy (c : C(TotalSpace F E, ℝ))
   map_zero_left v := by simp
   map_one_left v := by simp [hΦ']
 
-/-- **Rescaling a tube does not change its tubular extension.** Let `Φ` be a tube around `f` and
-`c` a positive continuous function on the total space, such that `Φ' = Φ ∘ (c • ·)`, the tube
-`Φ` with every vector `v` rescaled by `c v`, is again a tube around `f`. Then `Φ` and `Φ'` have the
-same tubular extension: they are joined by the homotopy rescaling by `(1 - t) + t c`, through
-maps carrying the nonzero vectors off `f(B)`. For instance, shrinking a tube radially into any
-neighbourhood of the core does not change its tubular extension. -/
+/-- *Rescaling a tube does not change its tubular extension.* Let {lean}`Φ` be a tube around
+{lean}`f` and {lean}`c` a positive continuous function on the total space, such that
+$`\Phi' = \Phi \circ (c \cdot \cdot)`, the tube {lean}`Φ` with every vector $`v` rescaled by
+$`c(v)`, is again a tube around {lean}`f`. Then {lean}`Φ` and {lean}`Φ'` have the same tubular
+extension: they are joined by the homotopy rescaling by $`(1 - t) + t c`, through maps carrying the
+nonzero vectors off $`f(B)`. For instance, shrinking a tube radially into any neighbourhood of the
+core does not change its tubular extension. -/
 theorem tubeExtension_eq_of_eq_smul (hΦ : IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hΦ' : IsOpenEmbedding Φ')
     (hΦ'f : ∀ b, Φ' (zeroSection F E b) = f b) (hf : IsClosed (range f))
@@ -220,10 +229,11 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} {E : B → Type w} [∀ b
   [TopologicalSpace (TotalSpace F' E')] {Y : Type w} [TopologicalSpace Y] {f' : C(B', Y)}
   {Φ' : C(TotalSpace F' E', Y)} {g : C(Y, X)} {ĝ : C(TotalSpace F' E', TotalSpace F E)}
 
-/-- **Base change of the tubular extension.** Let `Φ` be a tube around `f` and `Φ'` a tube around
-`f'`, and let `Φ ∘ ĝ = g ∘ Φ'` for maps `g : Y → X` and `ĝ : E' → E` such that `g` carries
-`Y ∖ f'(B')` into `X ∖ f(B)`. Then `g^* ext_Φ(u) = ext_Φ'(ĝ^* u)`, where `ĝ` is a map of Thom
-pairs by `TauCeti.mapsTo_zeroSectionCompl_of_comp_eq`. -/
+/-- *Base change of the tubular extension.* Let {lean}`Φ` be a tube around {lean}`f` and {lean}`Φ'`
+a tube around {lean}`f'`, and let {lean}`Φ ∘ ĝ = g ∘ Φ'` for maps $`g : Y \to X` and
+$`\hat{g} : E' \to E` such that {lean}`g` carries $`Y \setminus f'(B')` into $`X \setminus f(B)`.
+Then $`g^* \operatorname{ext}_{\Phi}(u) = \operatorname{ext}_{\Phi'}(\hat{g}^* u)`, where {lean}`ĝ`
+is a map of Thom pairs by {name}`TauCeti.mapsTo_zeroSectionCompl_of_comp_eq`. -/
 @[reassoc]
 theorem tubeExtension_comp_singularCohomologyMap_of_comp_eq (hΦ : IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (hΦ' : IsOpenEmbedding Φ')
@@ -265,8 +275,8 @@ theorem tubeExtension_comp_singularCohomologyMap_of_comp_eq (hΦ : IsOpenEmbeddi
   exact (Category.assoc _ _ _).trans ((congrArg _ hπ).trans ((Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) hinv).trans (Category.assoc _ _ _))))
 
-/-- **Base change of the tubular extension**, applied to a relative class:
-`g^* ext_Φ(u) = ext_Φ'(ĝ^* u)`. -/
+/-- *Base change of the tubular extension*, applied to a relative class:
+$`g^* \operatorname{ext}_{\Phi}(u) = \operatorname{ext}_{\Phi'}(\hat{g}^* u)`. -/
 theorem singularCohomologyMap_tubeExtension_of_comp_eq (hΦ : IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (hΦ' : IsOpenEmbedding Φ')
     (hΦ'f' : ∀ b, Φ' (zeroSection F' E' b) = f' b) (hf' : IsClosed (range f'))
@@ -281,10 +291,11 @@ theorem singularCohomologyMap_tubeExtension_of_comp_eq (hΦ : IsOpenEmbedding Φ
     (tubeExtension_comp_singularCohomologyMap_of_comp_eq R k M hΦ hΦf hf hΦ' hΦ'f' hf' hg hΦĝ
       n)).trans (ConcreteCategory.comp_apply _ _ _))
 
-/-- **Reparametrizing a tube.** Let `Φ` be a tube around `f` and `Φ' = Φ ∘ ĝ` a tube around `f'`,
-for a map of total spaces `ĝ : E' → E`, with `f(B) ⊆ f'(B')`. Then the tubular extension of `u`
-through `Φ` is that of `ĝ^* u` through `Φ'`. For a fibrewise isomorphism `ĝ` over the identity
-which preserves the Thom class `u`, the two tubes have the same tubular extension of `u`. -/
+/-- *Reparametrizing a tube.* Let {lean}`Φ` be a tube around {lean}`f` and {lean}`Φ' = Φ ∘ ĝ` a tube
+around {lean}`f'`, for a map of total spaces $`\hat{g} : E' \to E`, with $`f(B) \subseteq f'(B')`.
+Then the tubular extension of {lean}`u` through {lean}`Φ` is that of $`\hat{g}^* u` through
+{lean}`Φ'`. For a fibrewise isomorphism {lean}`ĝ` over the identity which preserves the Thom class
+{lean}`u`, the two tubes have the same tubular extension of {lean}`u`. -/
 theorem tubeExtension_eq_of_comp_eq {Φ' : C(TotalSpace F' E', X)} {f' : C(B', X)}
     (hΦ : IsOpenEmbedding Φ) (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f))
     (hΦ' : IsOpenEmbedding Φ') (hΦ'f' : ∀ b, Φ' (zeroSection F' E' b) = f' b)
@@ -315,9 +326,10 @@ section Homotopy
 
 variable {Φ₀ Φ₁ : C(TotalSpace F E, X)}
 
-/-- **Homotopic tubes have the same Gysin map.** Let `Φ₀` and `Φ₁` be tubes around the same map
-`f`, and let `H` be a homotopy from `Φ₀` to `Φ₁` carrying, at every time, the nonzero vectors off
-`f(B)`. Then the Gysin maps `Hᵖ(B; M) ⟶ Hᵐ(X; M)` of `Φ₀` and `Φ₁` agree. -/
+/-- *Homotopic tubes have the same Gysin map.* Let {lean}`Φ₀` and {lean}`Φ₁` be tubes around the
+same map {lean}`f`, and let {lean}`H` be a homotopy from {lean}`Φ₀` to {lean}`Φ₁` carrying, at every
+time, the nonzero vectors off $`f(B)`. Then the Gysin maps $`H^p(B; M) \longrightarrow H^m(X; M)` of
+{lean}`Φ₀` and {lean}`Φ₁` agree. -/
 theorem tubeGysinMap_eq_of_homotopy (hΦ₀ : IsOpenEmbedding Φ₀)
     (hΦ₀f : ∀ b, Φ₀ (zeroSection F E b) = f b) (hΦ₁ : IsOpenEmbedding Φ₁)
     (hΦ₁f : ∀ b, Φ₁ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (H : Φ₀.Homotopy Φ₁)
@@ -327,9 +339,9 @@ theorem tubeGysinMap_eq_of_homotopy (hΦ₀ : IsOpenEmbedding Φ₀)
   rw [tubeGysinMap_apply, tubeGysinMap_apply,
     tubeExtension_eq_of_homotopy _ _ _ hΦ₀ hΦ₀f hΦ₁ hΦ₁f hf H hH]
 
-/-- **Isotopic tubes have the same Gysin map.** Let `Φ₀` and `Φ₁` be tubes around the same map
-`f`, joined by a homotopy `H` through injective maps that restrict to `f` on the zero section.
-Then the Gysin maps of `Φ₀` and `Φ₁` agree. -/
+/-- *Isotopic tubes have the same Gysin map.* Let {lean}`Φ₀` and {lean}`Φ₁` be tubes around the same
+map {lean}`f`, joined by a homotopy {lean}`H` through injective maps that restrict to {lean}`f` on
+the zero section. Then the Gysin maps of {lean}`Φ₀` and {lean}`Φ₁` agree. -/
 theorem tubeGysinMap_eq_of_homotopy_of_injective (hΦ₀ : IsOpenEmbedding Φ₀)
     (hΦ₀f : ∀ b, Φ₀ (zeroSection F E b) = f b) (hΦ₁ : IsOpenEmbedding Φ₁)
     (hΦ₁f : ∀ b, Φ₁ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (H : Φ₀.Homotopy Φ₁)
@@ -349,11 +361,11 @@ variable {Φ : C(TotalSpace F E, X)}
   [FiberBundle F' E'] {Y : Type w} [TopologicalSpace Y] {f' : C(B', Y)}
   {Φ' : C(TotalSpace F' E', Y)} {g : C(Y, X)} {ĝ : C(TotalSpace F' E', TotalSpace F E)}
 
-/-- **Base change of the Gysin map.** Let `Φ` be a tube around `f` and `Φ'` a tube around `f'`,
-and let `Φ ∘ ĝ = g ∘ Φ'` for maps `g : Y → X` and `ĝ : E' → E` such that `g` carries
-`Y ∖ f'(B')` into `X ∖ f(B)` and `ĝ` covers a map `g' : B' → B` of the bases. Then
-`g^* i_!(a) = i'_!(g'^* a)`, where `i_!` is the Gysin map of `u` through `Φ` and `i'_!` that of
-`ĝ^* u` through `Φ'`. -/
+/-- *Base change of the Gysin map.* Let {lean}`Φ` be a tube around {lean}`f` and {lean}`Φ'` a tube
+around {lean}`f'`, and let {lean}`Φ ∘ ĝ = g ∘ Φ'` for maps $`g : Y \to X` and $`\hat{g} : E' \to E`
+such that {lean}`g` carries $`Y \setminus f'(B')` into $`X \setminus f(B)` and {lean}`ĝ` covers a
+map $`g' : B' \to B` of the bases. Then $`g^* i_!(a) = i'_!(g'^* a)`, where $`i_!` is the Gysin map
+of {lean}`u` through {lean}`Φ` and $`i'_!` that of $`\hat{g}^* u` through {lean}`Φ'`. -/
 theorem singularCohomologyMap_tubeGysinMap_of_comp_eq (hΦ : IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hf : IsClosed (range f)) (hΦ' : IsOpenEmbedding Φ')
     (hΦ'f' : ∀ b, Φ' (zeroSection F' E' b) = f' b) (hf' : IsClosed (range f'))
@@ -388,8 +400,9 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   {X : Type w} [TopologicalSpace X] {f : C(B, X)} {Φ Φ' : C(TotalSpace F E, X)}
   {K : Type w} [CommRing K] {M : ModuleCat.{w} K}
 
-/-- **Rescaling a tube does not change its Gysin map.** If `Φ' = Φ ∘ (c • ·)` is the tube `Φ` with
-every vector `v` rescaled by `c v > 0`, then `Φ` and `Φ'` have the same Gysin map. -/
+/-- *Rescaling a tube does not change its Gysin map.* If $`\Phi' = \Phi \circ (c \cdot \cdot)` is
+the tube {lean}`Φ` with every vector $`v` rescaled by $`c(v) > 0`, then {lean}`Φ` and {lean}`Φ'`
+have the same Gysin map. -/
 theorem tubeGysinMap_eq_of_eq_smul (hΦ : IsOpenEmbedding Φ)
     (hΦf : ∀ b, Φ (zeroSection F E b) = f b) (hΦ' : IsOpenEmbedding Φ')
     (hΦ'f : ∀ b, Φ' (zeroSection F E b) = f b) (hf : IsClosed (range f))

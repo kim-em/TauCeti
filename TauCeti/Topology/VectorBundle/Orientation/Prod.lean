@@ -9,6 +9,8 @@ public import TauCeti.Topology.VectorBundle.Orientation.Cover
 public import TauCeti.LinearAlgebra.Orientation.Prod
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Direct sums of oriented vector bundles
 
@@ -18,12 +20,12 @@ sum is an open quotient map. Its fibres identify precisely simultaneous reversal
 orientations.
 Both signs are retained in rank zero.
 
-The fibrewise construction and its transport law are supplied by `Orientation.prod` and
-`Orientation.map_prod`.
+The fibrewise construction and its transport law are supplied by {name}`Orientation.prod` and
+{name}`Orientation.map_prod`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9.
 -/
 
@@ -74,7 +76,7 @@ end Bundle.Trivialization
 
 namespace TauCeti.VectorBundleOrientation
 
-/-- The orientation of the fibrewise direct sum, ordered with `E₁` before `E₂`. -/
+/-- The orientation of the fibrewise direct sum, ordered with {lean}`E₁` before {lean}`E₂`. -/
 def prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin m))
     (o₂ : VectorBundleOrientation F₂ E₂ (Fin n))
     (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂ = n) :
@@ -358,7 +360,7 @@ theorem isQuotientMap_prodMap (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂
   (isOpenMap_prodMap hm hn).isQuotientMap (continuous_prodMap hm hn) (surjective_prodMap hm hn)
 
 /-- The orientation cover of the direct sum is the quotient of the fibre product of the factor
-covers. By `prodMap_eq_prodMap_iff`, its equivalence classes are simultaneous deck orbits. -/
+covers. By {name}`prodMap_eq_prodMap_iff`, its equivalence classes are simultaneous deck orbits. -/
 def prodQuotientHomeomorph (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂ = n) :
     Quotient (Setoid.ker (prodMap (F₁ := F₁) (E₁ := E₁) (F₂ := F₂) (E₂ := E₂) hm hn)) ≃ₜ
       VectorBundleOrientationCover (F₁ × F₂) (E₁ ×ᵇ E₂) (Fin (m + n)) :=

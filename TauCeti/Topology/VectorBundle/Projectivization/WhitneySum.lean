@@ -8,47 +8,54 @@ module
 public import TauCeti.Topology.VectorBundle.Projectivization.DirectSum
 public import TauCeti.Topology.VectorBundle.Projectivization.StiefelWhitney
 import TauCeti.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Whitney sum formula for Stiefel–Whitney classes
 
-Let `E₁` and `E₂` be real vector bundles with fibre inner products over a compact base `B`, of
-ranks `n₁` and `n₂`, and `E₁ ⊕ E₂` their orthogonal direct sum `TauCeti.HermitianSum ℝ E₁ E₂`. The
-**Whitney sum formula** says that for every `k`
+Let $`E_1` and $`E_2` be real vector bundles with fibre inner products over a compact base $`B`, of
+ranks $`n_1` and $`n_2`, and $`E_1 \oplus E_2` their orthogonal direct sum
+{forward_lean}`TauCeti.HermitianSum ℝ E₁ E₂`. The *Whitney sum formula* says that for every $`k`
 
-`wₖ(E₁ ⊕ E₂) = ∑_{i = 0}^{k} wᵢ(E₁) ⌣ wₖ₋ᵢ(E₂)`
+$`w_k(E_1 \oplus E_2) = \sum_{i = 0}^{k} w_i(E_1) \smile w_{k-i}(E_2)`
 
-in `Hᵏ(B; 𝔽₂)` (`TauCeti.stiefelWhitneyClass_hermitianSum`); in terms of the total classes
-`w = 1 + w₁ + w₂ + ⋯`, it reads `w(E₁ ⊕ E₂) = w(E₁) w(E₂)`.
+in $`H^k(B; \mathbb{F}_2)` ({forward}`TauCeti.stiefelWhitneyClass_hermitianSum`); in terms of the
+total classes $`w = 1 + w_1 + w_2 + \cdots`, it reads $`w(E_1 \oplus E_2) = w(E_1) w(E_2)`.
 
-The proof is Hatcher's. Let `π : P(E₁ ⊕ E₂) → B` be the projection and `a` the line class of
-`P(E₁ ⊕ E₂)`. In the mod `2` cohomology ring of `P(E₁ ⊕ E₂)`, which is commutative, consider
+The proof is Hatcher's. Let $`\pi : P(E_1 \oplus E_2) \to B` be the projection and $`a` the line
+class of $`P(E_1 \oplus E_2)`. In the mod $`2` cohomology ring of $`P(E_1 \oplus E_2)`, which is
+commutative, consider
 
-`ω₁ = ∑_{i ≤ n₁} π^* wᵢ(E₁) a^{n₁ - i}` and `ω₂ = ∑_{j ≤ n₂} π^* wⱼ(E₂) a^{n₂ - j}`.
+$`\omega_1 = \sum_{i \le n_1} \pi^* w_i(E_1) a^{n_1 - i}` and
+$`\omega_2 = \sum_{j \le n_2} \pi^* w_j(E_2) a^{n_2 - j}`.
 
-The inclusion `P(E₁) → P(E₁ ⊕ E₂)` pulls `a` back to the line class of `P(E₁)` and lies over the
-identity of `B`, so it pulls `ω₁` back to the projective relation of `E₁`, which is `0`
-(over `𝔽₂`, `a^{n₁} = ∑_{i ≥ 1} π^* wᵢ(E₁) a^{n₁ - i}` says exactly that this sum vanishes). Hence
-`ω₁` vanishes on the open set of lines with a nonzero first component, which deforms onto `P(E₁)`
-(`TauCeti.ProjectiveBundle.singularCohomologyMap_lineFstNeZero_eq_zero`); likewise `ω₂` vanishes
-on the lines with a nonzero second component. These two open sets cover `P(E₁ ⊕ E₂)`, so
-`ω₁ ω₂ = 0` (`TopCat.singularCohomology_mul_eq_zero_of_union_eq_univ`). Expanding the product,
+The inclusion $`P(E_1) \to P(E_1 \oplus E_2)` pulls $`a` back to the line class of $`P(E_1)` and
+lies over the identity of $`B`, so it pulls $`\omega_1` back to the projective relation of $`E_1`,
+which is $`0` (over $`\mathbb{F}_2`, $`a^{n_1} = \sum_{i \ge 1} \pi^* w_i(E_1) a^{n_1 - i}` says
+exactly that this sum vanishes). Hence $`\omega_1` vanishes on the open set of lines with a nonzero
+first component, which deforms onto $`P(E_1)`
+({name}`TauCeti.ProjectiveBundle.singularCohomologyMap_lineFstNeZero_eq_zero`); likewise $`\omega_2`
+vanishes on the lines with a nonzero second component. These two open sets cover
+$`P(E_1 \oplus E_2)`, so $`\omega_1 \omega_2 = 0`
+({name}`TopCat.singularCohomology_mul_eq_zero_of_union_eq_univ`). Expanding the product,
 
-`0 = ω₁ ω₂ = ∑_{k ≤ n₁ + n₂} π^* (∑_{i + j = k} wᵢ(E₁) wⱼ(E₂)) a^{n₁ + n₂ - k}`,
+$`0 = \omega_1 \omega_2 = \sum_{k \le n_1 + n_2} \pi^* \left(\sum_{i + j = k} w_i(E_1) w_j(E_2)\right) a^{n_1 + n_2 - k}`,
 
-a monic relation of degree `n₁ + n₂` for `a`, and the projective relation of `E₁ ⊕ E₂` is the
-only one (`TauCeti.eq_stiefelWhitneyClass_of_sum_eq_zero`).
+a monic relation of degree $`n_1 + n_2` for $`a`, and the projective relation of $`E_1 \oplus E_2`
+is the only one ({name}`TauCeti.eq_stiefelWhitneyClass_of_sum_eq_zero`).
 
 ## Main results
 
-* `TauCeti.stiefelWhitneyClass_hermitianSum`: the Whitney sum formula
-  `wₖ(E₁ ⊕ E₂) = ∑_{i = 0}^{k} wᵢ(E₁) ⌣ wₖ₋ᵢ(E₂)`.
+* {forward}`TauCeti.stiefelWhitneyClass_hermitianSum`: the Whitney sum formula
+  $`w_k(E_1 \oplus E_2) = \sum_{i = 0}^{k} w_i(E_1) \smile w_{k-i}(E_2)`.
 
 ## References
 
-* A. Hatcher, [*Vector Bundles and K-Theory*](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
+* A. Hatcher, [_Vector Bundles and K-Theory_](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
   Section 3.1, the proof of Theorem 3.1 (its Whitney sum formula for Stiefel–Whitney classes).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §4, Axiom 3 (the Whitney product theorem).
 -/
 
@@ -63,7 +70,7 @@ namespace TauCeti
 
 open ProjectiveBundle
 
-/-- The mod `2` cohomology `Hⁿ(X; 𝔽₂)`, as a type. -/
+/-- The mod $`2` cohomology $`H^n(X; \mathbb{F}_2)`, as a type. -/
 private abbrev ModTwoCohomology (X : TopCat.{0}) (n : ℕ) : Type :=
   X.singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMod 2) (𝟙_ (ModuleCat.{0} (ZMod 2))) n
 
@@ -89,11 +96,11 @@ variable [CompactSpace B]
   {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [FiniteDimensional ℝ V] [Fact (finrank ℝ V = finrank ℝ (F₁ × F₂))]
 
-/-- **The relations of the summands have zero product.** In the mod `2` cohomology ring of
-`P(E₁ ⊕ E₂)`, with line class `a` and projection `π`, the product of
-`∑_{i ≤ n₁} π^* wᵢ(E₁) a^{n₁ - i}` and `∑_{j ≤ n₂} π^* wⱼ(E₂) a^{n₂ - j}` vanishes: the first
-vanishes on the lines with a nonzero first component and the second on the lines with a nonzero
-second component, which cover `P(E₁ ⊕ E₂)`. -/
+/-- *The relations of the summands have zero product.* In the mod $`2` cohomology ring of
+$`P(E_1 \oplus E_2)`, with line class $`a` and projection $`\pi`, the product of
+$`\sum_{i \le n_1} \pi^* w_i(E_1) a^{n_1 - i}` and $`\sum_{j \le n_2} \pi^* w_j(E_2) a^{n_2 - j}`
+vanishes: the first vanishes on the lines with a nonzero first component and the second on the lines
+with a nonzero second component, which cover $`P(E_1 \oplus E_2)`. -/
 private theorem relation_mul_relation_eq_zero :
     stiefelWhitneyRelation F₁ E₁ V₁ (projHom ℝ (F₁ × F₂) (HermitianSum ℝ E₁ E₂) V)
         (modTwoLineClass (F₁ × F₂) (HermitianSum ℝ E₁ E₂) V) *
@@ -114,9 +121,11 @@ private theorem relation_mul_relation_eq_zero :
     exact congrArg (· n)
       (stiefelWhitneyRelation_projHom_modTwoLineClass (F := F₂) (E := E₂) (V := V₂))
 
-/-- **Expanding the product of the relations.** In the mod `2` cohomology ring of `P(E₁ ⊕ E₂)`,
-which is commutative, the product of the relations of `E₁` and `E₂` is
-`∑_{k ≤ n₁ + n₂} π^* (∑_{i ≤ k} wᵢ(E₁) w_{k - i}(E₂)) a^{n₁ + n₂ - k}`. -/
+/-- *Expanding the product of the relations.* In the mod $`2` cohomology ring of
+$`P(E_1 \oplus E_2)`, which is commutative, the product of the relations of {lean}`E₁` and
+{lean}`E₂` is
+$`\sum_{k \le n_1 + n_2} \pi^* \left(\sum_{i \le k} w_i(E_1) w_{k - i}(E_2)\right) a^{n_1 + n_2 - k}`.
+-/
 private theorem relation_mul_relation :
     stiefelWhitneyRelation F₁ E₁ V₁ (projHom ℝ (F₁ × F₂) (HermitianSum ℝ E₁ E₂) V)
         (modTwoLineClass (F₁ × F₂) (HermitianSum ℝ E₁ E₂) V) *
@@ -139,14 +148,14 @@ private theorem relation_mul_relation :
     (fun i hi ↦ by rw [stiefelWhitneyClass_eq_zero_of_finrank_lt hi, map_zero, map_zero])
     (fun j hj ↦ by rw [stiefelWhitneyClass_eq_zero_of_finrank_lt hj, map_zero, map_zero])
 
-/-- **The Whitney sum formula for Stiefel–Whitney classes.** For real vector bundles `E₁` and `E₂`
-with fibre inner products over a compact base `B`, the Stiefel–Whitney classes of their orthogonal
-direct sum are
+/-- *The Whitney sum formula for Stiefel–Whitney classes.* For real vector bundles {lean}`E₁` and
+{lean}`E₂` with fibre inner products over a compact base {lean}`B`, the Stiefel–Whitney classes of
+their orthogonal direct sum are
 
-`wₖ(E₁ ⊕ E₂) = ∑_{i = 0}^{k} wᵢ(E₁) ⌣ wₖ₋ᵢ(E₂)`
+$`w_k(E_1 \oplus E_2) = \sum_{i = 0}^{k} w_i(E_1) \smile w_{k-i}(E_2)`
 
-in `Hᵏ(B; 𝔽₂)`, for every `k`; that is, `w(E₁ ⊕ E₂) = w(E₁) w(E₂)` for the total classes
-`w = 1 + w₁ + w₂ + ⋯`. -/
+in $`H^k(B; \mathbb{F}_2)`, for every {lean}`k`; that is, $`w(E_1 \oplus E_2) = w(E_1) w(E_2)` for
+the total classes $`w = 1 + w_1 + w_2 + \cdots`. -/
 theorem stiefelWhitneyClass_hermitianSum (k : ℕ) :
     stiefelWhitneyClass (F₁ × F₂) (HermitianSum ℝ E₁ E₂) V k =
       ∑ i : Fin (k + 1), (TopCat.of B).singularCup (ZMod 2) (λ_ _).inv (λ_ _).hom i (k - i) k

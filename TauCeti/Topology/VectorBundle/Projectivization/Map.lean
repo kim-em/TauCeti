@@ -10,76 +10,85 @@ public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Associated
 public import TauCeti.Topology.VectorBundle.Projectivization.LineClass
 public import TauCeti.Topology.VectorBundle.Projectivization.NonzeroVector
 public import TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of projectivizations induced by fibrewise isometries and injections
 
-Let `E → B` and `E' → B'` be vector bundles over `𝕜 = ℝ` or `ℂ` with fibre inner products, let
-`g : B' → B` be a continuous map, and let `Φ b : E' b ≃ₗᵢ E (g b)` be linear isometric equivalences
-of the fibres, continuous as a map of total spaces: a bundle isometry covering `g`. The pullback
-`g^* E → E` and an isometric isomorphism of bundles over `B` are the two basic examples.
+Let $`E \to B` and $`E' \to B'` be vector bundles over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`
+with fibre inner products, let $`g : B' \to B` be a continuous map, and let
+$`\Phi(b) : E'(b) \simeq_{li} E(g(b))` be linear isometric equivalences of the fibres, continuous as
+a map of total spaces: a bundle isometry covering $`g`. The pullback $`g^* E \to E` and an isometric
+isomorphism of bundles over $`B` are the two basic examples.
 
-Composing frames with `Φ` is a map of orthonormal frame bundles over `g`
-(`TauCeti.OrthonormalFrameBundle.Fiber.baseMap`), equivariant for the unitary group of the model
-space `V`, so it induces a map of projectivizations
-`P(Φ) : P(E') → P(E)` over `g` (`TauCeti.ProjectiveBundle.map`), sending the line `L` of `E' b` to
-the line `Φ b L` of `E (g b)` (`TauCeti.ProjectiveBundle.fiberHomeomorph_map`). It is continuous
-(`TauCeti.ProjectiveBundle.continuous_map`), and it carries the tautological line of a point to the
-image under `Φ` of its tautological line (`TauCeti.ProjectiveBundle.tautologicalLine_map`).
+Composing frames with $`\Phi` is a map of orthonormal frame bundles over $`g`
+({name}`TauCeti.OrthonormalFrameBundle.Fiber.baseMap`), equivariant for the unitary group of the
+model space $`V`, so it induces a map of projectivizations $`P(\Phi) : P(E') \to P(E)` over $`g`
+({forward}`TauCeti.ProjectiveBundle.map`), sending the line $`L` of $`E'(b)` to the line $`\Phi b L`
+of $`E(g(b))` ({forward}`TauCeti.ProjectiveBundle.fiberHomeomorph_map`). It is continuous
+({forward}`TauCeti.ProjectiveBundle.continuous_map`), and it carries the tautological line of a
+point to the image under $`\Phi` of its tautological line
+({forward}`TauCeti.ProjectiveBundle.tautologicalLine_map`).
 
-So `Φ` restricts to a fibrewise isomorphism from the tautological line bundle of `P(E')` to that of
-`P(E)` over `P(Φ)` (`TauCeti.ProjectiveBundle.mapTautologicalEquiv`), continuous on total spaces
-(`TauCeti.ProjectiveBundle.continuous_mapTautologicalEquiv`). Euler classes are natural for such
-maps (`TauCeti.eulerClass_thomPairMapOfFiberwise`), and mod `2` Thom classes are unique, so `P(Φ)`
-pulls the line class of `P(E)` back to the line class of `P(E')`
-(`TauCeti.ProjectiveBundle.singularCohomologyMap_map_modTwoLineClass`). This is the input of the
-naturality of the Stiefel–Whitney classes (`TauCeti.singularCohomologyMap_stiefelWhitneyClass`).
+So $`\Phi` restricts to a fibrewise isomorphism from the tautological line bundle of $`P(E')` to
+that of $`P(E)` over $`P(\Phi)` ({forward}`TauCeti.ProjectiveBundle.mapTautologicalEquiv`),
+continuous on total spaces ({forward}`TauCeti.ProjectiveBundle.continuous_mapTautologicalEquiv`).
+Euler classes are natural for such maps ({name}`TauCeti.eulerClass_thomPairMapOfFiberwise`), and mod
+$`2` Thom classes are unique, so $`P(\Phi)` pulls the line class of $`P(E)` back to the line class
+of $`P(E')` ({forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_map_modTwoLineClass`). This is
+the input of the naturality of the Stiefel–Whitney classes
+({name (scope := "TauCeti.Topology.VectorBundle.Projectivization.StiefelWhitney")}`TauCeti.singularCohomologyMap_stiefelWhitneyClass`).
 The argument only uses the isomorphism of tautological line bundles, so it applies to any map of
 projectivizations covered by one
-(`TauCeti.ProjectiveBundle.singularCohomologyMap_modTwoLineClass_of_continuous_tautologicalEquiv`).
+({forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_modTwoLineClass_of_continuous_tautologicalEquiv`).
 
-Injective linear maps `φ b : E b → E' b` over `B`, of bundles of possibly different ranks, also
-induce a map `P(E) → P(E')` (`TauCeti.ProjectiveBundle.mapOfInjective`), sending the line spanned
-by `v` to the line spanned by `φ v` (`TauCeti.ProjectiveBundle.mapOfInjective_lineOf`). It is
-continuous when `φ` is continuous on total spaces
-(`TauCeti.ProjectiveBundle.continuous_mapOfInjective`), and `φ` restricts to isomorphisms of
-tautological lines over it (`TauCeti.ProjectiveBundle.mapOfInjectiveTautologicalEquiv`), so it pulls
-the line class of `P(E')` back to that of `P(E)`
-(`TauCeti.ProjectiveBundle.singularCohomologyMap_mapOfInjective_modTwoLineClass`). The inclusion of
-the projectivization of a summand of a direct sum is an example.
+Injective linear maps $`\varphi b : E b \to E' b` over $`B`, of bundles of possibly different ranks,
+also induce a map $`P(E) \to P(E')` ({forward}`TauCeti.ProjectiveBundle.mapOfInjective`), sending
+the line spanned by $`v` to the line spanned by $`\varphi v`
+({forward}`TauCeti.ProjectiveBundle.mapOfInjective_lineOf`). It is continuous when $`\varphi` is
+continuous on total spaces ({forward}`TauCeti.ProjectiveBundle.continuous_mapOfInjective`), and
+$`\varphi` restricts to isomorphisms of tautological lines over it
+({forward}`TauCeti.ProjectiveBundle.mapOfInjectiveTautologicalEquiv`), so it pulls the line class of
+$`P(E')` back to that of $`P(E)`
+({forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_mapOfInjective_modTwoLineClass`). The
+inclusion of the projectivization of a summand of a direct sum is an example.
 
 ## Main definitions
 
-* `TauCeti.ProjectiveBundle.map g Φ`: the map `P(E') → P(E)` of projectivizations over `g`
-  induced by fibrewise isometries `Φ b : E' b ≃ₗᵢ E (g b)`.
-* `TauCeti.ProjectiveBundle.mapTautologicalEquiv`: the restriction of `Φ` to an isomorphism of
-  tautological lines over the map of projectivizations.
-* `TauCeti.ProjectiveBundle.mapOfInjective`: the map `P(E) → P(E')` induced by fibrewise injective
-  linear maps `φ b : E b → E' b`.
-* `TauCeti.ProjectiveBundle.mapOfInjectiveTautologicalEquiv`: the restriction of `φ` to an
-  isomorphism of tautological lines over it.
+* {forward}`TauCeti.ProjectiveBundle.map` applied to g and Φ: the map $`P(E') \to P(E)` of
+  projectivizations over $`g` induced by fibrewise isometries
+  $`\Phi(b) : E'(b) \simeq_{li} E(g(b))`.
+* {forward}`TauCeti.ProjectiveBundle.mapTautologicalEquiv`: the restriction of $`\Phi` to an
+  isomorphism of tautological lines over the map of projectivizations.
+* {forward}`TauCeti.ProjectiveBundle.mapOfInjective`: the map $`P(E) \to P(E')` induced by fibrewise
+  injective linear maps $`\varphi b : E b \to E' b`.
+* {forward}`TauCeti.ProjectiveBundle.mapOfInjectiveTautologicalEquiv`: the restriction of $`\varphi`
+  to an isomorphism of tautological lines over it.
 
 ## Main results
 
-* `TauCeti.ProjectiveBundle.map_id`, `TauCeti.ProjectiveBundle.map_comp`: the map is functorial.
-* `TauCeti.ProjectiveBundle.fiberHomeomorph_map`: the map sends the line `L` to `Φ L`.
-* `TauCeti.ProjectiveBundle.tautologicalLine_map`: it carries tautological lines to their images
-  under `Φ`.
-* `TauCeti.ProjectiveBundle.continuous_map`: it is continuous when `Φ` is continuous on total
-  spaces.
-* `TauCeti.ProjectiveBundle.continuous_mapTautologicalEquiv`: so is the isomorphism of tautological
-  line bundles.
-* `TauCeti.ProjectiveBundle.singularCohomologyMap_map_modTwoLineClass`: it pulls the line class
-  back to the line class.
-* `TauCeti.ProjectiveBundle.continuous_mapOfInjective`,
-  `TauCeti.ProjectiveBundle.singularCohomologyMap_mapOfInjective_modTwoLineClass`: the map
+* {forward}`TauCeti.ProjectiveBundle.map_id`, {forward}`TauCeti.ProjectiveBundle.map_comp`: the map
+  is functorial.
+* {forward}`TauCeti.ProjectiveBundle.fiberHomeomorph_map`: the map sends the line $`L` to $`\Phi L`.
+* {forward}`TauCeti.ProjectiveBundle.tautologicalLine_map`: it carries tautological lines to their
+  images under $`\Phi`.
+* {forward}`TauCeti.ProjectiveBundle.continuous_map`: it is continuous when $`\Phi` is continuous on
+  total spaces.
+* {forward}`TauCeti.ProjectiveBundle.continuous_mapTautologicalEquiv`: so is the isomorphism of
+  tautological line bundles.
+* {forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_map_modTwoLineClass`: it pulls the line
+  class back to the line class.
+* {forward}`TauCeti.ProjectiveBundle.continuous_mapOfInjective`,
+  {forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_mapOfInjective_modTwoLineClass`: the map
   induced by injective maps is continuous and pulls the line class back to the line class.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 4, §§4–5 (maps of principal bundles and of their associated bundles).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3 (bundle maps) and §4 (naturality of the Stiefel–Whitney classes).
 -/
 
@@ -107,19 +116,20 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : Type*} [TopologicalSpace B] {F : Type
   (g : C(B', B)) (Φ : ∀ b, E' b ≃ₗᵢ[𝕜] E (g b))
 
 variable (F F' V) in
-/-- **The map of projectivizations induced by fibrewise isometries.** Linear isometric equivalences
-`Φ b : E' b ≃ₗᵢ E (g b)` over `g : B' → B` induce the map `P(E') → P(E)` over `g` sending the class
-`[ψ, ℓ]` of a frame and a line of `V` to `[Φ ∘ ψ, ℓ]`
-(`TauCeti.OrthonormalFrameBundle.Fiber.baseMap`): the line `L` of `E' b` goes to the line `Φ b L`
-of `E (g b)` (`TauCeti.ProjectiveBundle.fiberHomeomorph_map`). It is
-`TauCeti.AssociatedBundle.totalSpaceBaseMap` written out, so that, with its body exposed, the base
-point of an image is reducibly `g` of the base point. -/
+/-- *The map of projectivizations induced by fibrewise isometries.* Linear isometric equivalences
+$`\Phi(b) : E'(b) \simeq_{li} E(g(b))` over $`g : B' \to B` induce the map $`P(E') \to P(E)` over
+{lean}`g` sending the class $`[\psi, \mathcal{l}]` of a frame and a line of {lean}`V` to
+$`[\Phi \circ \psi, \mathcal{l}]` ({name}`TauCeti.OrthonormalFrameBundle.Fiber.baseMap`): the line
+$`L` of $`E'(b)` goes to the line $`\Phi b L` of $`E(g(b))`
+({forward}`TauCeti.ProjectiveBundle.fiberHomeomorph_map`). It is
+{name}`TauCeti.AssociatedBundle.totalSpaceBaseMap` written out, so that, with its body exposed, the
+base point of an image is reducibly {lean}`g` of the base point. -/
 @[reducible, expose] def map (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V)) :
     TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V) :=
   ⟨g y.proj, AssociatedBundle.baseMapEquiv g (fun _ ↦ OrthonormalFrameBundle.Fiber.baseMap g Φ)
     (fun _ p u ↦ OrthonormalFrameBundle.Fiber.baseMap_smul g Φ (op u) p) y.proj y.snd⟩
 
-/-- The map of projectivizations lies over `g`. -/
+/-- The map of projectivizations lies over {lean}`g`. -/
 @[simp]
 theorem proj_map (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V)) :
     (map F F' V g Φ y).proj = g y.proj :=
@@ -132,7 +142,8 @@ theorem map_eq_totalSpaceBaseMap :
       (fun _ p u ↦ OrthonormalFrameBundle.Fiber.baseMap_smul g Φ (op u) p) :=
   funext fun _ ↦ (AssociatedBundle.totalSpaceBaseMap_def _ _ _ _).symm
 
-/-- The map of projectivizations sends `[ψ, ℓ]` over `b` to `[Φ b ∘ ψ, ℓ]` over `g b`. -/
+/-- The map of projectivizations sends $`[\psi, \mathcal{l}]` over {lean}`b` to
+$`[\Phi b \circ \psi, \mathcal{l}]` over {lean}`g b`. -/
 @[simp]
 theorem map_mk {b : B'} (ψ : OrthonormalFrameBundle.Fiber 𝕜 F' E' V b) (ℓ : ℙ 𝕜 V) :
     map F F' V g Φ ⟨b, AssociatedBundle.mk (unitary (V →L[𝕜] V)) ψ ℓ⟩ =
@@ -142,7 +153,7 @@ theorem map_mk {b : B'} (ψ : OrthonormalFrameBundle.Fiber 𝕜 F' E' V b) (ℓ 
   exact AssociatedBundle.totalSpaceBaseMap_mk _ _ _ ψ ℓ
 
 omit [Fact (finrank 𝕜 V = finrank 𝕜 F')] in
-/-- The identity isometries over the identity map induce the identity of `P(E)`. -/
+/-- The identity isometries over the identity map induce the identity of $`P(E)`. -/
 @[simp]
 theorem map_id :
     map F F V (ContinuousMap.id B) (fun b ↦ LinearIsometryEquiv.refl 𝕜 (E b)) = id := by
@@ -155,8 +166,9 @@ theorem map_id :
   exact OrthonormalFrameBundle.Fiber.ext
     ((OrthonormalFrameBundle.Fiber.frame_baseMap _ _ ψ).trans (LinearIsometryEquiv.trans_refl _))
 
-/-- **Functoriality of the map of projectivizations.** The map induced by the composite of
-fibrewise isometries `Ψ` over `g'` and `Φ` over `g` is the composite of the induced maps. -/
+/-- *Functoriality of the map of projectivizations.* The map induced by the composite of fibrewise
+isometries {lean}`Ψ` over {lean}`g'` and {lean}`Φ` over {lean}`g` is the composite of the induced
+maps. -/
 theorem map_comp {B'' : Type*} [TopologicalSpace B''] {F'' : Type*} [NormedAddCommGroup F'']
     [NormedSpace 𝕜 F''] {E'' : B'' → Type*} [∀ x, NormedAddCommGroup (E'' x)]
     [∀ x, InnerProductSpace 𝕜 (E'' x)] [TopologicalSpace (TotalSpace F'' E'')]
@@ -171,8 +183,8 @@ theorem map_comp {B'' : Type*} [TopologicalSpace B''] {F'' : Type*} [NormedAddCo
   funext b ψ
   exact (OrthonormalFrameBundle.Fiber.baseMap_baseMap g' Ψ g Φ ψ).symm
 
-/-- **The map of projectivizations sends a line to its image.** The image of a point representing
-the line `L` of `E' b` represents the line `Φ b L` of `E (g b)`. -/
+/-- *The map of projectivizations sends a line to its image.* The image of a point representing
+the line $`L` of $`E'(b)` represents the line $`\Phi b L` of $`E(g(b))`. -/
 @[simp]
 theorem fiberHomeomorph_map (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V)) :
     fiberHomeomorph (g y.proj) (map F F' V g Φ y).snd =
@@ -183,8 +195,8 @@ theorem fiberHomeomorph_map (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 
     LinearEquiv.mapProjectivization_mapProjectivization,
     OrthonormalFrameBundle.Fiber.frame_baseMap, LinearIsometryEquiv.toLinearEquiv_trans]
 
-/-- **The map of projectivizations on tautological lines.** The tautological line of the image of
-`y` is the image under `Φ` of the tautological line of `y`. -/
+/-- *The map of projectivizations on tautological lines.* The tautological line of the image of
+{lean}`y` is the image under {lean}`Φ` of the tautological line of {lean}`y`. -/
 @[simp]
 theorem tautologicalLine_map (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V)) :
     tautologicalLine (map F F' V g Φ y) =
@@ -192,8 +204,8 @@ theorem tautologicalLine_map (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜
   rw [tautologicalLine_def (map F F' V g Φ y), tautologicalLine_def y,
     ← LinearEquiv.submodule_mapProjectivization, ← fiberHomeomorph_map (F := F) g Φ y]
 
-/-- A vector lies on the tautological line of `y` exactly when its image under `Φ` lies on the
-tautological line of the image of `y`. -/
+/-- A vector lies on the tautological line of {lean}`y` exactly when its image under {lean}`Φ` lies
+on the tautological line of the image of {lean}`y`. -/
 theorem apply_mem_tautologicalLine_map_iff (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V))
     {v : E' y.proj} :
     Φ y.proj v ∈ tautologicalLine (map F F' V g Φ y) ↔ v ∈ tautologicalLine y := by
@@ -201,15 +213,15 @@ theorem apply_mem_tautologicalLine_map_iff (y : TotalSpace (ℙ 𝕜 V) (Project
     ⟨fun ⟨x, hx, hxv⟩ ↦ ?_, fun hv ↦ Submodule.mem_map_of_mem hv⟩
   rwa [(Φ y.proj).injective hxv] at hx
 
-/-- A vector on the tautological line of the image of `y` is the image of a vector on the
-tautological line of `y`. -/
+/-- A vector on the tautological line of the image of {lean}`y` is the image of a vector on the
+tautological line of {lean}`y`. -/
 private theorem symm_apply_mem_tautologicalLine
     (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V)) {w : E (g y.proj)}
     (hw : w ∈ tautologicalLine (map F F' V g Φ y)) : (Φ y.proj).symm w ∈ tautologicalLine y :=
   (apply_mem_tautologicalLine_map_iff g Φ y).1 (by rwa [LinearIsometryEquiv.apply_symm_apply])
 
-/-- **Continuity of the map of projectivizations.** If `Φ` is continuous as a map of total spaces,
-the induced map of projectivizations is continuous. -/
+/-- *Continuity of the map of projectivizations.* If {lean}`Φ` is continuous as a map of total
+spaces, the induced map of projectivizations is continuous. -/
 theorem continuous_map
     (hΦ : Continuous fun x : TotalSpace F' E' ↦ TotalSpace.mk' F (g x.proj) (Φ x.proj x.snd)) :
     Continuous (map F F' V g Φ) := by
@@ -218,9 +230,10 @@ theorem continuous_map
     (OrthonormalFrameBundle.continuous_totalSpaceMk_baseMap (V := V) hΦ)
 
 variable (F) in
-/-- **The isomorphism of tautological lines induced by `Φ`.** The restriction of `Φ y.proj` to the
-tautological line of `y`, onto the tautological line of its image under the map of
-projectivizations (`TauCeti.ProjectiveBundle.apply_mem_tautologicalLine_map_iff`). -/
+/-- *The isomorphism of tautological lines induced by {lean}`Φ`.* The restriction of
+{lean}`Φ y.proj` to the tautological line of {lean}`y`, onto the tautological line of its image
+under the map of projectivizations
+({name}`TauCeti.ProjectiveBundle.apply_mem_tautologicalLine_map_iff`). -/
 def mapTautologicalEquiv (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V)) :
     TautologicalBundle 𝕜 F' E' V y ≃L[𝕜] TautologicalBundle 𝕜 F E V (map F F' V g Φ y) where
   toFun v := ⟨Φ y.proj v.val, mem_pullbackTautologicalLine_iff.2
@@ -234,23 +247,24 @@ def mapTautologicalEquiv (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' 
   continuous_toFun := ((Φ y.proj).continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := ((Φ y.proj).symm.continuous.comp continuous_subtypeVal).subtype_mk _
 
-/-- The isomorphism of tautological lines is `Φ` on the underlying vectors. -/
+/-- The isomorphism of tautological lines is {lean}`Φ` on the underlying vectors. -/
 @[simp]
 theorem coe_mapTautologicalEquiv_apply (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V))
     (v : TautologicalBundle 𝕜 F' E' V y) :
     (mapTautologicalEquiv F g Φ y v).val = Φ y.proj v.val :=
   (rfl)
 
-/-- The inverse of the isomorphism of tautological lines is `Φ⁻¹` on the underlying vectors. -/
+/-- The inverse of the isomorphism of tautological lines is $`\Phi^{-1}` on the underlying vectors.
+-/
 @[simp]
 theorem coe_mapTautologicalEquiv_symm_apply (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F' E' V))
     (w : TautologicalBundle 𝕜 F E V (map F F' V g Φ y)) :
     ((mapTautologicalEquiv F g Φ y).symm w).val = (Φ y.proj).symm w.val :=
   (rfl)
 
-/-- **Continuity of the isomorphism of tautological lines.** If `Φ` is continuous on total spaces,
-so is the induced map of tautological line bundles over the map of projectivizations: the total
-space of a tautological line bundle is a subspace of `P(E) × E`. -/
+/-- *Continuity of the isomorphism of tautological lines.* If {lean}`Φ` is continuous on total
+spaces, so is the induced map of tautological line bundles over the map of projectivizations: the
+total space of a tautological line bundle is a subspace of $`P(E) \times E`. -/
 theorem continuous_mapTautologicalEquiv
     (hΦ : Continuous fun x : TotalSpace F' E' ↦ TotalSpace.mk' F (g x.proj) (Φ x.proj x.snd)) :
     Continuous fun v : TotalSpace (Fin 1 → 𝕜) (TautologicalBundle 𝕜 F' E' V) ↦
@@ -283,38 +297,39 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : Type*} [TopologicalSpace B] {F : Type
   (φ : ∀ b, E b →ₗ[𝕜] E' b) (hφ : ∀ b, Function.Injective (φ b))
 
 variable (F' V') in
-/-- **The map of projectivizations induced by fibrewise injective linear maps.** Injective linear
-maps `φ b : E b → E' b` induce the map `P(E) → P(E')` over `B` sending the line `L` of `E b` to the
-line `φ b L` of `E' b`. Unlike `TauCeti.ProjectiveBundle.map`, the two bundles may have different
-ranks, as for the inclusion of a summand into a direct sum. Its body is exposed so that the base
-point of an image is reducibly that of `y`. -/
+/-- *The map of projectivizations induced by fibrewise injective linear maps.* Injective linear maps
+$`\varphi b : E b \to E' b` induce the map $`P(E) \to P(E')` over {lean}`B` sending the line $`L` of
+$`E(b)` to the line $`\varphi b L` of $`E'(b)`. Unlike {name}`TauCeti.ProjectiveBundle.map`, the two
+bundles may have different ranks, as for the inclusion of a summand into a direct sum. Its body is
+exposed so that the base point of an image is reducibly that of {lean}`y`. -/
 @[expose, reducible] def mapOfInjective (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     TotalSpace (ℙ 𝕜 V') (ProjectiveBundle 𝕜 F' E' V') :=
   ⟨y.proj, (fiberHomeomorph y.proj).symm ((fiberHomeomorph y.proj y.snd).map (φ y.proj)
     (hφ y.proj))⟩
 
-/-- The map of projectivizations induced by injective maps lies over the identity of `B`. -/
+/-- The map of projectivizations induced by injective maps lies over the identity of {lean}`B`. -/
 @[simp]
 theorem proj_mapOfInjective (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     (mapOfInjective F' V' φ hφ y).proj = y.proj :=
   (rfl)
 
-/-- The tautological line of the image of `y` is the image under `φ` of the tautological line of
-`y`. -/
+/-- The tautological line of the image of {lean}`y` is the image under {lean}`φ` of the tautological
+line of {lean}`y`. -/
 theorem tautologicalLine_mapOfInjective (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     tautologicalLine (mapOfInjective F' V' φ hφ y) = (tautologicalLine y).map (φ y.proj) := by
   refine (tautologicalLine_fiberHomeomorph_symm _).trans ?_
   rw [Projectivization.submodule_map, tautologicalLine_def]
 
-/-- A vector lies on the tautological line of `y` exactly when its image under `φ` lies on the
-tautological line of the image of `y`. -/
+/-- A vector lies on the tautological line of {lean}`y` exactly when its image under {lean}`φ` lies
+on the tautological line of the image of {lean}`y`. -/
 theorem apply_mem_tautologicalLine_mapOfInjective_iff
     (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) {v : E y.proj} :
     φ y.proj v ∈ tautologicalLine (mapOfInjective F' V' φ hφ y) ↔ v ∈ tautologicalLine y := by
   rw [tautologicalLine_mapOfInjective]
   exact ⟨fun ⟨x, hx, hxv⟩ ↦ hφ y.proj hxv ▸ hx, Submodule.mem_map_of_mem⟩
 
-/-- The map of projectivizations sends the line spanned by `v` to the line spanned by `φ v`. -/
+/-- The map of projectivizations sends the line spanned by {lean}`v` to the line spanned by
+$`\varphi v`. -/
 @[simp]
 theorem mapOfInjective_lineOf (v : TotalSpace F E) (hv : v.snd ≠ 0) :
     mapOfInjective F' V' φ hφ (lineOf (𝕜 := 𝕜) V v hv) =
@@ -324,8 +339,9 @@ theorem mapOfInjective_lineOf (v : TotalSpace F E) (hv : v.snd ≠ 0) :
   rw [apply_mem_tautologicalLine_mapOfInjective_iff, tautologicalLine_lineOf]
   exact Submodule.mem_span_singleton_self _
 
-/-- **Continuity of the map of projectivizations.** If `φ` is continuous as a map of total spaces,
-the induced map of projectivizations is continuous: `[v] ↦ [φ v]` is continuous in `v`. -/
+/-- *Continuity of the map of projectivizations.* If {lean}`φ` is continuous as a map of total
+spaces, the induced map of projectivizations is continuous: $`[v] \mapsto [\varphi v]` is continuous
+in $`v`. -/
 theorem continuous_mapOfInjective
     (hc : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' v.proj (φ v.proj v.snd)) :
     Continuous (mapOfInjective (F := F) (V := V) F' V' φ hφ) :=
@@ -334,10 +350,10 @@ theorem continuous_mapOfInjective
     fun v ↦ (mapOfInjective_lineOf φ hφ v.val v.property).symm
 
 variable (F' V') in
-/-- **The isomorphism of tautological lines induced by `φ`.** The restriction of `φ y.proj` to the
-tautological line of `y`, onto the tautological line of its image
-(`TauCeti.ProjectiveBundle.tautologicalLine_mapOfInjective`). Both are lines, so this bijective
-linear map is a homeomorphism. -/
+/-- *The isomorphism of tautological lines induced by {lean}`φ`.* The restriction of
+{lean}`φ y.proj` to the tautological line of {lean}`y`, onto the tautological line of its image
+({name}`TauCeti.ProjectiveBundle.tautologicalLine_mapOfInjective`). Both are lines, so this
+bijective linear map is a homeomorphism. -/
 def mapOfInjectiveTautologicalEquiv (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     TautologicalBundle 𝕜 F E V y ≃L[𝕜]
       TautologicalBundle 𝕜 F' E' V' (mapOfInjective F' V' φ hφ y) :=
@@ -357,14 +373,14 @@ def mapOfInjectiveTautologicalEquiv (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBund
       obtain ⟨v, hv, hw⟩ := hw
       exact ⟨⟨v, mem_pullbackTautologicalLine_iff.2 hv⟩, Subtype.ext hw⟩⟩
 
-/-- The isomorphism of tautological lines is `φ` on the underlying vectors. -/
+/-- The isomorphism of tautological lines is {lean}`φ` on the underlying vectors. -/
 @[simp]
 theorem coe_mapOfInjectiveTautologicalEquiv_apply
     (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) (v : TautologicalBundle 𝕜 F E V y) :
     (mapOfInjectiveTautologicalEquiv F' V' φ hφ y v).val = φ y.proj v.val :=
   (rfl)
 
-/-- The inverse of the isomorphism of tautological lines is inverse to `φ` on the underlying
+/-- The inverse of the isomorphism of tautological lines is inverse to {lean}`φ` on the underlying
 vectors. -/
 @[simp]
 theorem apply_coe_mapOfInjectiveTautologicalEquiv_symm_apply
@@ -373,9 +389,9 @@ theorem apply_coe_mapOfInjectiveTautologicalEquiv_symm_apply
     φ y.proj ((mapOfInjectiveTautologicalEquiv F' V' φ hφ y).symm w).val = w.val :=
   congrArg Subtype.val ((mapOfInjectiveTautologicalEquiv F' V' φ hφ y).apply_symm_apply w)
 
-/-- **Continuity of the isomorphism of tautological lines.** If `φ` is continuous on total spaces,
-so is the induced map of tautological line bundles over the map of projectivizations: the total
-space of a tautological line bundle is a subspace of `P(E) × E`. -/
+/-- *Continuity of the isomorphism of tautological lines.* If {lean}`φ` is continuous on total
+spaces, so is the induced map of tautological line bundles over the map of projectivizations: the
+total space of a tautological line bundle is a subspace of $`P(E) \times E`. -/
 theorem continuous_totalSpaceMk_mapOfInjectiveTautologicalEquiv
     (hc : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' v.proj (φ v.proj v.snd)) :
     Continuous fun v : TotalSpace (Fin 1 → 𝕜) (TautologicalBundle 𝕜 F E V) ↦
@@ -406,11 +422,11 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
   {V' : Type} [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] [CompleteSpace V']
   [FiniteDimensional ℝ V'] [Fact (finrank ℝ V' = finrank ℝ F')]
 
-/-- **Naturality of the line class along isomorphisms of tautological lines.** A map
-`g : P(E') → P(E)` covered by a fibrewise isomorphism `ψ` of the tautological line bundles,
-continuous on total spaces, pulls the line class of `P(E)` back to the line class of `P(E')`:
-pulling the mod `2` Thom class back along `ψ` gives the mod `2` Thom class, whose Euler class is
-the pull-back of the Euler class. -/
+/-- *Naturality of the line class along isomorphisms of tautological lines.* A map
+$`g : P(E') \to P(E)` covered by a fibrewise isomorphism {lean}`ψ` of the tautological line bundles,
+continuous on total spaces, pulls the line class of $`P(E)` back to the line class of $`P(E')`:
+pulling the mod $`2` Thom class back along {lean}`ψ` gives the mod $`2` Thom class, whose Euler
+class is the pull-back of the Euler class. -/
 theorem singularCohomologyMap_modTwoLineClass_of_continuous_tautologicalEquiv
     {g : C(TotalSpace (ℙ ℝ V') (ProjectiveBundle ℝ F' E' V'),
       TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V))}
@@ -449,10 +465,10 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
   [FiniteDimensional ℝ V] [Fact (finrank ℝ V = finrank ℝ F)] [Fact (finrank ℝ V = finrank ℝ F')]
   {g : C(B', B)} {Φ : ∀ b, E' b ≃ₗᵢ[ℝ] E (g b)}
 
-/-- **Naturality of the line class.** The map of projectivizations induced by fibrewise isometries
-`Φ b : E' b ≃ₗᵢ E (g b)`, continuous on total spaces, pulls the line class of `P(E)` back to the
-line class of `P(E')`: it restricts to an isomorphism of the tautological line bundles over it,
-which preserves mod `2` Thom classes and their Euler classes. -/
+/-- *Naturality of the line class.* The map of projectivizations induced by fibrewise isometries
+$`\Phi(b) : E'(b) \simeq_{li} E(g(b))`, continuous on total spaces, pulls the line class of $`P(E)`
+back to the line class of $`P(E')`: it restricts to an isomorphism of the tautological line bundles
+over it, which preserves mod $`2` Thom classes and their Euler classes. -/
 theorem singularCohomologyMap_map_modTwoLineClass
     (hΦ : Continuous fun x : TotalSpace F' E' ↦ TotalSpace.mk' F (g x.proj) (Φ x.proj x.snd)) :
     TopCat.singularCohomologyMap (TopCat.ofHom ⟨map F F' V g Φ, continuous_map g Φ hΦ⟩) 1
@@ -478,10 +494,10 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
   [FiniteDimensional ℝ V'] [Fact (finrank ℝ V' = finrank ℝ F')]
   {φ : ∀ b, E b →ₗ[ℝ] E' b} {hφ : ∀ b, Function.Injective (φ b)}
 
-/-- **Naturality of the line class for injective maps.** The map of projectivizations induced by
-injective linear maps `φ b : E b → E' b`, continuous on total spaces, pulls the line class of
-`P(E')` back to the line class of `P(E)`: it is covered by an isomorphism of the tautological line
-bundles. -/
+/-- *Naturality of the line class for injective maps.* The map of projectivizations induced by
+injective linear maps $`\varphi b : E b \to E' b`, continuous on total spaces, pulls the line class
+of $`P(E')` back to the line class of $`P(E)`: it is covered by an isomorphism of the tautological
+line bundles. -/
 theorem singularCohomologyMap_mapOfInjective_modTwoLineClass
     (hc : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' v.proj (φ v.proj v.snd)) :
     TopCat.singularCohomologyMap

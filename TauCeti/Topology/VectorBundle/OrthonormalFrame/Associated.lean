@@ -10,76 +10,95 @@ public import TauCeti.Topology.VectorBundle.Associated.Metric
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Isometry
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Principal
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated-bundle reconstruction and fibrewise naturality of orthonormal frames
 
-Let `E → B` be a vector bundle over an `RCLike` field `𝕜` with finite-dimensional model fibre `F`
-and fibre inner products with continuous norm, and let `V` be an inner product space with the
-dimension of `F`. In `TauCeti.Topology.VectorBundle.OrthonormalFrame.Principal`, the orthonormal
-frames of `E` modelled on `V` form a principal bundle `TauCeti.OrthonormalFrameBundle.Fiber 𝕜 F E V`
-with structure group `unitary (V →L[𝕜] V)`. Meanwhile, `unitary (V →L[𝕜] V)` acts on `V` by linear
-isometries (`Unitary.instIsIsometricSMul`), so the general associated-vector-bundle construction
-(`TauCeti.AssociatedBundle`) produces a Riemannian or Hermitian vector bundle
-`AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` with model fibre `V`.
+Let $`E \to B` be a vector bundle over an {name}`RCLike` field $`\mathbb{k}` with finite-dimensional
+model fibre $`F` and fibre inner products with continuous norm, and let $`V` be an inner product
+space with the dimension of $`F`. In
+{module}`TauCeti.Topology.VectorBundle.OrthonormalFrame.Principal`, the orthonormal frames of $`E`
+modelled on $`V` form a principal bundle $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` with structure
+group $`\operatorname{unitary}(V \to_{L[\mathbb{k}]} V)`. Meanwhile, the unitary group
+({name}`unitary`) of continuous $`\mathbb{k}`-linear endomorphisms of $`V` acts on $`V` by linear
+isometries ({name}`Unitary.instIsIsometricSMul`), so the general associated-vector-bundle
+construction ({name}`TauCeti.AssociatedBundle`) produces a Riemannian or Hermitian vector bundle
+$`\operatorname{AssociatedBundle}(\operatorname{unitary}(V \to_{L[\mathbb{k}]} V), \operatorname{Fiber}(\mathbb{k}, F, E, V), V)`
+with model fibre $`V`.
 
-This file connects the two constructions and supplies the `Fiber`-level naturality under bundle
+This file connects the two constructions and supplies the
+{forward_lean (ns := TauCeti.OrthonormalFrameBundle.Fiber)}`Fiber`-level naturality under bundle
 isometries:
 
-* A family of fibrewise linear isometric equivalences `Φ b : E b ≃ₗᵢ[𝕜] E' b` acts on the principal
-  bundle fibres by postcomposition (`TauCeti.OrthonormalFrameBundle.Fiber.map`), commuting with the
-  right action of `unitary (V →L[𝕜] V)`. On total spaces, `totalSpaceMap Φ` is continuous if and
-  only if `Φ` is continuous on the vector bundle total spaces
-  (`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMap_iff`), and bundle isometries that are
-  homeomorphisms on total spaces induce equivariant homeomorphisms on frame-bundle total spaces
-  (`TauCeti.OrthonormalFrameBundle.totalSpaceMapHomeomorph`).
+* A family of fibrewise linear isometric equivalences $`\Phi(b)` from $`E(b)` onto $`E'(b)` acts on
+  the principal bundle fibres by postcomposition
+  ({forward}`TauCeti.OrthonormalFrameBundle.Fiber.map`), commuting with the right action of
+  $`\operatorname{unitary}(V \to_{L[\mathbb{k}]} V)`. On total spaces,
+  $`\operatorname{totalSpaceMap}(\Phi)` is continuous if and only if $`\Phi` is continuous on the
+  vector bundle total spaces
+  ({forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMap_iff`), and bundle isometries
+  that are homeomorphisms on total spaces induce equivariant homeomorphisms on frame-bundle total
+  spaces ({forward}`TauCeti.OrthonormalFrameBundle.totalSpaceMapHomeomorph`).
 * Evaluating frames on vectors descends to a family of linear isometric equivalences
-  `TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv 𝕜 F E V b` from the fibres of
-  `AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` onto the fibres `E b`, sending
-  `[φ, v]` to `φ v`. In the preferred trivialization at `b₀`, the fibre coordinate of `u` in the
-  associated bundle is the coordinate vector of `associatedLinearIsometryEquiv 𝕜 F E V b u` in the
-  Gram–Schmidt frame of `E`
-  (`TauCeti.OrthonormalFrameBundle.trivializationAt_associatedBundle_snd`).
+  $`\operatorname{associatedLinearIsometryEquiv}(\mathbb{k}, F, E, V, b)` from the fibres of
+  $`\operatorname{AssociatedBundle}(\operatorname{unitary}(V \to_{L[\mathbb{k}]} V), \operatorname{Fiber}(\mathbb{k}, F, E, V), V)`
+  onto the fibres $`E(b)`, sending $`[\varphi, v]` to $`\varphi v`. In the preferred
+  trivialization at $`b_0`, the fibre coordinate of $`u` in the associated bundle is the coordinate
+  vector of
+  $`\operatorname{associatedLinearIsometryEquiv}(\mathbb{k}, F, E, V, b, u)` in the Gram–Schmidt
+  frame of $`E` ({forward}`TauCeti.OrthonormalFrameBundle.trivializationAt_associatedBundle_snd`).
   On total spaces, these fibrewise linear isometries assemble into a bundle-preserving homeomorphism
-  `TauCeti.OrthonormalFrameBundle.associatedBundleHomeomorph 𝕜 F E V`.
+  $`\operatorname{associatedBundleHomeomorph}(\mathbb{k}, F, E, V)`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.Fiber.map`: action of fibrewise linear isometries on `Fiber`.
-* `TauCeti.OrthonormalFrameBundle.Fiber.mapEquiv`: fibrewise equivalence induced by `Φ`.
-* `TauCeti.OrthonormalFrameBundle.Fiber.baseMap`: action of fibrewise linear isometries
-  `E b ≃ₗᵢ[𝕜] E' (g b)` over a map of bases `g`.
-* `TauCeti.OrthonormalFrameBundle.totalSpaceMap`: induced map on `TotalSpace` of `Fiber`.
-* `TauCeti.OrthonormalFrameBundle.totalSpaceMapHomeomorph`: induced homeomorphism on `TotalSpace`
-  of `Fiber`.
-* `TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv`: canonical linear isometric
-  equivalence `AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V b ≃ₗᵢ[𝕜] E b`.
-* `TauCeti.OrthonormalFrameBundle.associatedBundleHomeomorph`: canonical homeomorphism between the
-  total space of `AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` and `TotalSpace F E`.
+* {forward}`TauCeti.OrthonormalFrameBundle.Fiber.map`: action of fibrewise linear isometries on
+  {forward_lean (ns := TauCeti.OrthonormalFrameBundle.Fiber)}`Fiber`.
+* {forward}`TauCeti.OrthonormalFrameBundle.Fiber.mapEquiv`: fibrewise equivalence induced by
+  $`\Phi`.
+* {forward}`TauCeti.OrthonormalFrameBundle.Fiber.baseMap`: action of fibrewise linear isometries
+  from $`E(b)` onto $`E'(g(b))` over a map of bases $`g`.
+* {forward}`TauCeti.OrthonormalFrameBundle.totalSpaceMap`: induced map on {name}`Bundle.TotalSpace`
+  of {forward_lean (ns := TauCeti.OrthonormalFrameBundle.Fiber)}`Fiber`.
+* {forward}`TauCeti.OrthonormalFrameBundle.totalSpaceMapHomeomorph`: induced homeomorphism on
+  {name}`Bundle.TotalSpace` of {forward_lean (ns := TauCeti.OrthonormalFrameBundle.Fiber)}`Fiber`.
+* {forward}`TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv`: canonical linear
+  isometric equivalence from the fibre at $`b` of the bundle associated to
+  $`\operatorname{Fiber}(\mathbb{k}, F, E, V)` with fibre $`V` onto $`E(b)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.associatedBundleHomeomorph`: canonical homeomorphism
+  between the total space of
+  $`\operatorname{AssociatedBundle}(\operatorname{unitary}(V \to_{L[\mathbb{k}]} V), \operatorname{Fiber}(\mathbb{k}, F, E, V), V)`
+  and {name}`Bundle.TotalSpace` $`F` $`E`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.continuous_totalSpace_iff`: universal property of the topology on
-  `TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)`.
-* `TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMap_iff`: `totalSpaceMap Φ` is continuous if
-  and only if `Φ` is continuous on vector-bundle total spaces.
-* `TauCeti.OrthonormalFrameBundle.Fiber.baseMap_baseMap`: postcomposition over maps of bases is
-  functorial.
-* `TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_baseMap`: the map of frame-bundle total
-  spaces over `g` induced by `Fiber.baseMap` is continuous when `Φ` is.
-* `TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv_mk`,
-  `TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv_symm_apply`: evaluation and inverse
-  formulas in any orthonormal frame.
-* `TauCeti.OrthonormalFrameBundle.trivializationAt_associatedBundle_snd`: preferred chart coordinate
-  of the associated bundle in terms of the Gram–Schmidt frame of `E`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpace_iff`: universal property of the
+  topology on the total space of the frame bundle $`\operatorname{Fiber}(\mathbb{k}, F, E, V)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMap_iff`:
+  $`\operatorname{totalSpaceMap}(\Phi)` is continuous if and only if $`\Phi` is continuous on
+  vector-bundle total spaces.
+* {forward}`TauCeti.OrthonormalFrameBundle.Fiber.baseMap_baseMap`: postcomposition over maps of
+  bases is functorial.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_baseMap`: the map of frame-bundle
+  total spaces over $`g` induced by
+  {forward (full := TauCeti.OrthonormalFrameBundle.Fiber.baseMap)}`Fiber.baseMap` is continuous when
+  $`\Phi` is.
+* {forward}`TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv_mk`,
+  {forward}`TauCeti.OrthonormalFrameBundle.associatedLinearIsometryEquiv_symm_apply`: evaluation and
+  inverse formulas in any orthonormal frame.
+* {forward}`TauCeti.OrthonormalFrameBundle.trivializationAt_associatedBundle_snd`: preferred chart
+  coordinate of the associated bundle in terms of the Gram–Schmidt frame of $`E`.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer (1994),
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer (1994),
   Chapter 4, §5 and Chapter 5, §§4–5.
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, volume I, Interscience (1963),
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, volume I, Interscience (1963),
   Chapter I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §10.7.
 -/
 
@@ -100,9 +119,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B B' : Type*} {F F' : Type*} {E : B → T
 
 namespace Fiber
 
-/-- Postcomposing an orthonormal frame of `E b` with a linear isometric equivalence
-`Φ b : E b ≃ₗᵢ[𝕜] E' (g b)` over a map of bases `g : B → B'` gives an orthonormal frame of
-`E' (g b)`. Over the identity of `B` this is `TauCeti.OrthonormalFrameBundle.Fiber.map`. -/
+/-- Postcomposing an orthonormal frame of {lean}`E b` with a linear isometric equivalence
+{lean}`Φ b : E b ≃ₗᵢ[𝕜] E' (g b)` over a map of bases $`g : B \to B'` gives an orthonormal frame of
+{lean}`E' (g b)`. Over the identity of {lean}`B` this is
+{forward}`TauCeti.OrthonormalFrameBundle.Fiber.map`. -/
 def baseMap (g : B → B') (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' (g b)) {b : B} (φ : Fiber 𝕜 F E V b) :
     Fiber 𝕜 F' E' V (g b) :=
   ofFrame (φ.frame.trans (Φ b))
@@ -119,8 +139,9 @@ theorem baseMap_ofFrame (g : B → B') (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' (g b)
     baseMap (F := F) (F' := F') g Φ (ofFrame φ) = ofFrame (φ.trans (Φ b)) :=
   (rfl)
 
-/-- Postcomposition of frames over maps of bases is functorial: postcomposing with `Φ` over `g` and
-then with `Ψ` over `g'` is postcomposing with the composite isometries over `g' ∘ g`. -/
+/-- Postcomposition of frames over maps of bases is functorial: postcomposing with {lean}`Φ` over
+{lean}`g` and then with {lean}`Ψ` over {lean}`g'` is postcomposing with the composite isometries
+over $`g' \circ g`. -/
 @[simp]
 theorem baseMap_baseMap {B'' F'' : Type*} {E'' : B'' → Type*} [∀ b, NormedAddCommGroup (E'' b)]
     [∀ b, InnerProductSpace 𝕜 (E'' b)] (g : B → B') (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' (g b))
@@ -151,14 +172,14 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : Type*} {F F' F'' : Type*} {E E' E'' :
 
 namespace Fiber
 
-/-- Postcomposing an orthonormal frame of `E b` with a linear isometric equivalence
-`Φ b : E b ≃ₗᵢ[𝕜] E' b` gives an orthonormal frame of `E' b`: the case of
-`TauCeti.OrthonormalFrameBundle.Fiber.baseMap` over the identity of `B`. -/
+/-- Postcomposing an orthonormal frame of {lean}`E b` with a linear isometric equivalence
+{lean}`Φ b : E b ≃ₗᵢ[𝕜] E' b` gives an orthonormal frame of {lean}`E' b`: the case of
+{name}`TauCeti.OrthonormalFrameBundle.Fiber.baseMap` over the identity of {lean}`B`. -/
 def map (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b) {b : B} (φ : Fiber 𝕜 F E V b) : Fiber 𝕜 F' E' V b :=
   baseMap id Φ φ
 
-/-- Over the identity of `B`, postcomposition over a map of bases is
-`TauCeti.OrthonormalFrameBundle.Fiber.map`. -/
+/-- Over the identity of {lean}`B`, postcomposition over a map of bases is
+{name}`TauCeti.OrthonormalFrameBundle.Fiber.map`. -/
 @[simp]
 theorem baseMap_id (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b) {b : B} (φ : Fiber 𝕜 F E V b) :
     baseMap (F' := F') id Φ φ = map Φ φ :=
@@ -196,7 +217,7 @@ theorem map_smul [CompleteSpace V] (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b)
   baseMap_smul id Φ g φ
 
 variable (F F' V) in
-/-- The equivalence of frame fibres over `b` induced by `Φ`. -/
+/-- The equivalence of frame fibres over {lean}`b` induced by {lean}`Φ`. -/
 def mapEquiv (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b) (b : B) : Fiber 𝕜 F E V b ≃ Fiber 𝕜 F' E' V b where
   toFun := map Φ
   invFun := map fun x ↦ (Φ x).symm
@@ -219,7 +240,8 @@ section TotalSpaceMap
 
 variable [CompleteSpace V]
 
-/-- The map on frame-bundle total spaces induced by a family of fibrewise linear isometries `Φ`. -/
+/-- The map on frame-bundle total spaces induced by a family of fibrewise linear isometries
+{lean}`Φ`. -/
 def totalSpaceMap (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b)
     (p : TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)) :
     TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F' E' V) :=
@@ -268,7 +290,8 @@ theorem totalSpaceEquiv_totalSpaceMap (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b)
   obtain ⟨b, φ⟩ := p
   simp
 
-/-- Over `ℝ`, `totalSpaceEquiv` intertwines `totalSpaceMap` with `OrthonormalFrameBundle.map`. -/
+/-- Over $`\mathbb{R}`, {name}`totalSpaceEquiv` intertwines {name}`totalSpaceMap` with
+{name}`OrthonormalFrameBundle.map`. -/
 theorem totalSpaceEquiv_totalSpaceMap_real {F F' : Type*} {E E' : B → Type*}
     [∀ b, NormedAddCommGroup (E b)] [∀ b, InnerProductSpace ℝ (E b)]
     [∀ b, NormedAddCommGroup (E' b)] [∀ b, InnerProductSpace ℝ (E' b)]
@@ -280,9 +303,9 @@ theorem totalSpaceEquiv_totalSpaceMap_real {F F' : Type*} {E E' : B → Type*}
 
 variable [TopologicalSpace (TotalSpace F E)] [TopologicalSpace (TotalSpace F' E')]
 
-/-- Universal property of the topology on `TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)`: a map
-into the total space of orthonormal frames is continuous if and only if applying the frame to each
-fixed vector `v : V` gives a continuous map into `TotalSpace F E`. -/
+/-- Universal property of the topology on {lean}`TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)`:
+a map into the total space of orthonormal frames is continuous if and only if applying the frame to
+each fixed vector $`v : V` gives a continuous map into {lean}`TotalSpace F E`. -/
 theorem continuous_totalSpace_iff {X : Type*} [TopologicalSpace X]
     {f : X → TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)} :
     Continuous f ↔
@@ -290,8 +313,8 @@ theorem continuous_totalSpace_iff {X : Type*} [TopologicalSpace X]
   rw [totalSpaceHomeomorph.isEmbedding.continuous_iff]
   simp [Function.comp_def, continuous_iff]
 
-/-- Evaluating a point of `TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)` on a vector `v : V`
-is jointly continuous. -/
+/-- Evaluating a point of {lean}`TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)` on a vector
+$`v : V` is jointly continuous. -/
 theorem continuous_totalSpace_frame_apply [TopologicalSpace B] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [FiberBundle F E] [VectorBundle 𝕜 F E] [FiniteDimensional 𝕜 V] :
     Continuous fun q : TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) × V ↦
@@ -303,8 +326,9 @@ theorem continuous_totalSpace_frame_apply [TopologicalSpace B] [NormedAddCommGro
   exact congrArg
     (fun p : OrthonormalFrameBundle 𝕜 F E V ↦ (⟨p.proj, p.frame v⟩ : TotalSpace F E)) hp
 
-/-- If the fibrewise isometries `Φ` over a map of bases `g : B → B'` are continuous on
-vector-bundle total spaces, the induced map of frame-bundle total spaces over `g` is continuous. -/
+/-- If the fibrewise isometries {lean}`Φ` over a map of bases $`g : B \to B'` are continuous on
+vector-bundle total spaces, the induced map of frame-bundle total spaces over {lean}`g` is
+continuous. -/
 theorem continuous_totalSpaceMk_baseMap {B' F₁ : Type*} {E₁ : B' → Type*}
     [∀ b, NormedAddCommGroup (E₁ b)] [∀ b, InnerProductSpace 𝕜 (E₁ b)]
     [TopologicalSpace (TotalSpace F₁ E₁)] {g : B → B'} {Φ : ∀ b, E b ≃ₗᵢ[𝕜] E₁ (g b)}
@@ -313,8 +337,8 @@ theorem continuous_totalSpaceMk_baseMap {B' F₁ : Type*} {E₁ : B' → Type*}
       TotalSpace.mk' (unitary (V →L[𝕜] V)) (g p.proj) (Fiber.baseMap (F' := F₁) g Φ p.snd) :=
   continuous_totalSpace_iff.2 fun v ↦ hΦ.comp (continuous_totalSpace_iff.1 continuous_id v)
 
-/-- If the fibrewise isometries `Φ` are continuous on vector-bundle total spaces, the induced map on
-frame-bundle total spaces is continuous. -/
+/-- If the fibrewise isometries {lean}`Φ` are continuous on vector-bundle total spaces, the induced
+map on frame-bundle total spaces is continuous. -/
 theorem continuous_totalSpaceMap {Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b}
     (hΦ : Continuous fun x : TotalSpace F E ↦ (⟨x.proj, Φ x.proj x.snd⟩ : TotalSpace F' E')) :
     Continuous (totalSpaceMap (F := F) (F' := F') (V := V) Φ) :=
@@ -355,8 +379,8 @@ theorem totalSpaceMapHomeomorph_symm (Φ : ∀ b, E b ≃ₗᵢ[𝕜] E' b)
   (rfl)
 
 /-- For locally trivial Riemannian or Hermitian vector bundles whose fibres have the dimension of
-`V`, the induced map `totalSpaceMap Φ` on frame-bundle total spaces is continuous if and only if
-`Φ` is continuous on vector-bundle total spaces. -/
+{lean}`V`, the induced map $`\operatorname{totalSpaceMap}(\Phi)` on frame-bundle total spaces is
+continuous if and only if {lean}`Φ` is continuous on vector-bundle total spaces. -/
 theorem continuous_totalSpaceMap_iff [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [FiberBundle F E] [VectorBundle 𝕜 F E] [ContinuousFiberNorm F E]
     [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [FiberBundle F' E'] [VectorBundle 𝕜 F' E']
@@ -379,7 +403,7 @@ end TotalSpaceMap
 
 end FiberMap
 
-/-! ### Reconstruction of `E` as an associated bundle -/
+/-! ### Reconstruction of $`E` as an associated bundle -/
 
 section Associated
 
@@ -396,16 +420,17 @@ variable [TopologicalSpace (TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F 
   [PrincipalBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)]
 
 variable (𝕜 F E V) in
-/-- The canonical linear isometric equivalence identifying the fibre over `b` of the associated
-vector bundle `AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` with `E b`: every class
-`[φ, v]` is sent to `φ v` (`associatedLinearIsometryEquiv_mk`). -/
+/-- The canonical linear isometric equivalence identifying the fibre over {lean}`b` of the
+associated vector bundle {lean}`AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` with
+{lean}`E b`: every class $`[\varphi, v]` is sent to $`\varphi v`
+({forward}`associatedLinearIsometryEquiv_mk`). -/
 def associatedLinearIsometryEquiv (b : B) :
     AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V b ≃ₗᵢ[𝕜] E b :=
   let p₀ := (FiberBundle.homeomorphAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) b).symm 1
   (AssociatedBundle.mkLinearIsometryEquiv 𝕜 (unitary (V →L[𝕜] V)) p₀).symm.trans p₀.frame
 
-/-- Evaluating `associatedLinearIsometryEquiv` on the class `[φ, v]` of an orthonormal frame `φ`
-and a model vector `v` applies `φ` to `v`. -/
+/-- Evaluating {name}`associatedLinearIsometryEquiv` on the class $`[\varphi, v]` of an orthonormal
+frame {lean}`φ` and a model vector {lean}`v` applies {lean}`φ` to {lean}`v`. -/
 @[simp]
 theorem associatedLinearIsometryEquiv_mk {b : B} (φ : Fiber 𝕜 F E V b) (v : V) :
     associatedLinearIsometryEquiv 𝕜 F E V b
@@ -414,14 +439,15 @@ theorem associatedLinearIsometryEquiv_mk {b : B} (φ : Fiber 𝕜 F E V b) (v : 
   rw [AssociatedBundle.mkLinearIsometryEquiv_symm_apply_mk, division_eq]
   simp [Submonoid.smul_def, ← Unitary.coe_linearIsometryEquiv_apply]
 
-/-- The inverse of `associatedLinearIsometryEquiv` expresses a vector `w : E b` in any orthonormal
-frame `φ` of `E b` as the class `[φ, φ⁻¹ w]`. -/
+/-- The inverse of {name}`associatedLinearIsometryEquiv` expresses a vector {lean}`w : E b` in any
+orthonormal frame {lean}`φ` of {lean}`E b` as the class $`[\varphi, \varphi^{-1} w]`. -/
 theorem associatedLinearIsometryEquiv_symm_apply {b : B} (φ : Fiber 𝕜 F E V b) (w : E b) :
     (associatedLinearIsometryEquiv 𝕜 F E V b).symm w =
       AssociatedBundle.mk (unitary (V →L[𝕜] V)) φ (φ.frame.symm w) :=
   (associatedLinearIsometryEquiv 𝕜 F E V b).injective <| by simp
 
-/-- Naturality of `associatedLinearIsometryEquiv` with respect to fibrewise linear isometries. -/
+/-- Naturality of {name}`associatedLinearIsometryEquiv` with respect to fibrewise linear isometries.
+-/
 theorem associatedLinearIsometryEquiv_mk_map {F' : Type*} {E' : B → Type*}
     [∀ b, NormedAddCommGroup (E' b)] [∀ b, InnerProductSpace 𝕜 (E' b)]
     [TopologicalSpace (TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F' E' V))]
@@ -444,9 +470,10 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace (TotalSpa
   [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 V]
   [hV : Fact (Module.finrank 𝕜 V = Module.finrank 𝕜 F)]
 
-/-- Over `(trivializationAt F E b₀).baseSet`, the group coordinate of a frame `p` in
-`trivializationAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) b₀` acts on `v : V` by applying `p` to `v`
-and reading the result in the Gram–Schmidt frame of `trivializationAt F E b₀`. -/
+/-- Over {lean}`(trivializationAt F E b₀).baseSet`, the group coordinate of a frame {lean}`p` in
+{lean}`trivializationAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) b₀` acts on $`v : V` by applying
+{lean}`p` to {lean}`v` and reading the result in the Gram–Schmidt frame of
+{lean}`trivializationAt F E b₀`. -/
 theorem trivializationAt_fiber_snd_apply {b₀ : B}
     {p : TotalSpace (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V)}
     (hp : p.proj ∈ (trivializationAt F E b₀).baseSet) (v : V) :
@@ -464,8 +491,9 @@ theorem trivializationAt_fiber_snd_apply {b₀ : B}
     Trivialization.orthonormalFrameAt_of_mem _ _ _ hp]
   simp [← Unitary.coe_linearIsometryEquiv_apply]
 
-/-- Over the base set of `trivializationAt F E b₀`, the Gram–Schmidt frame `orthonormalFrameAt` has
-identity group coordinate in `trivializationAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) b₀`. -/
+/-- Over the base set of {lean}`trivializationAt F E b₀`, the Gram–Schmidt frame
+{name (full := Bundle.Trivialization.orthonormalFrameAt)}`orthonormalFrameAt` has identity group
+coordinate in {lean}`trivializationAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) b₀`. -/
 theorem trivializationAt_fiber_orthonormalFrameAt_snd {b₀ b : B}
     (hb : b ∈ (trivializationAt F E b₀).baseSet) :
     (trivializationAt (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) b₀
@@ -476,9 +504,10 @@ theorem trivializationAt_fiber_orthonormalFrameAt_snd {b₀ b : B}
   exact congrArg Prod.snd
     (Trivialization.orthonormalFrameBundle_apply_orthonormalFrame _ _ _ ⟨b, hb⟩)
 
-/-- In the preferred trivialization of the associated bundle at `b₀`, the fibre coordinate of a
-class `u` over `b ∈ (trivializationAt F E b₀).baseSet` is the coordinate vector of
-`associatedLinearIsometryEquiv 𝕜 F E V b u` in the Gram–Schmidt frame of `trivializationAt F E b₀`.
+/-- In the preferred trivialization of the associated bundle at {lean}`b₀`, the fibre coordinate of
+a class {lean}`u` over {lean}`b ∈ (trivializationAt F E b₀).baseSet` is the coordinate vector of
+{lean}`associatedLinearIsometryEquiv 𝕜 F E V b u` in the Gram–Schmidt frame of
+{lean}`trivializationAt F E b₀`.
 -/
 theorem trivializationAt_associatedBundle_snd {b₀ b : B}
     (hb : b ∈ (trivializationAt F E b₀).baseSet)
@@ -498,9 +527,9 @@ theorem trivializationAt_associatedBundle_snd {b₀ b : B}
   rw [AssociatedBundle.trivializationAt_mk_snd hb',
     trivializationAt_fiber_orthonormalFrameAt_snd hb, one_smul]
 
-/-- Over `(trivializationAt F E b₀).baseSet`, `associatedLinearIsometryEquiv` evaluates the
-Gram–Schmidt frame of `trivializationAt F E b₀` at the preferred chart coordinate of the associated
-bundle. -/
+/-- Over {lean}`(trivializationAt F E b₀).baseSet`, {name}`associatedLinearIsometryEquiv` evaluates
+the Gram–Schmidt frame of {lean}`trivializationAt F E b₀` at the preferred chart coordinate of the
+associated bundle. -/
 theorem associatedLinearIsometryEquiv_eq_orthonormalFrameAt_apply {b₀ b : B}
     (hb : b ∈ (trivializationAt F E b₀).baseSet)
     (u : AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V b) :
@@ -513,8 +542,8 @@ theorem associatedLinearIsometryEquiv_eq_orthonormalFrameAt_apply {b₀ b : B}
 
 variable (𝕜 F E V) in
 /-- The canonical homeomorphism from the total space of the associated vector bundle
-`AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` onto `TotalSpace F E`, acting on each
-fibre by the linear isometric equivalence `associatedLinearIsometryEquiv`. -/
+{lean}`AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V` onto {lean}`TotalSpace F E`, acting
+on each fibre by the linear isometric equivalence {name}`associatedLinearIsometryEquiv`. -/
 def associatedBundleHomeomorph :
     TotalSpace V (AssociatedBundle (unitary (V →L[𝕜] V)) (Fiber 𝕜 F E V) V) ≃ₜ TotalSpace F E :=
   bundleHomeomorph

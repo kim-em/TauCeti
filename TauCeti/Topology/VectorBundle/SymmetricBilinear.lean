@@ -8,37 +8,43 @@ module
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Topology.Algebra.Module.SymmetricBilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector bundle of symmetric bilinear maps
 
-Let `V` be a topological vector bundle with model fibre `F` over a normed field `𝕜`, and let `G`
-be a normed space. The fibres `symmetricBilinearMaps 𝕜 (V x) G` of symmetric continuous bilinear
-maps `V x → V x → G` form a topological vector bundle with model fibre
-`symmetricBilinearMaps 𝕜 F G`. For `G = ℝ` and `V` the tangent bundle this is the bundle
-`Sym²(T*M)` of symmetric covariant two-tensors, the ambient bundle of Riemannian metrics.
+Let $`V` be a topological vector bundle with model fibre $`F` over a normed field $`\mathbb{k}`, and
+let $`G` be a normed space. The fibres $`\operatorname{symmetricBilinearMaps}(\mathbb{k}, V(x), G)`
+of symmetric continuous bilinear maps $`V x \to V x \to G` form a topological vector bundle with
+model fibre $`\operatorname{symmetricBilinearMaps}(\mathbb{k}, F, G)`. For $`G = \mathbb{R}` and
+$`V` the tangent bundle this is the bundle $`\operatorname{Sym}^2(T\cdot M)` of symmetric covariant
+two-tensors, the ambient bundle of Riemannian metrics.
 
-Each trivialization `e` of `V` induces the trivialization `e.symmetricBilinearMaps 𝕜 G`, which
-reads a symmetric bilinear map in the coordinates of `e`, pulling both arguments back along
-`e.symmL`. The coordinate changes are the pullbacks along the coordinate changes of `V`. The
-topology on the total space is then constructed by Mathlib's `VectorPrebundle` machinery.
-The inclusion into the bundle of all bilinear maps is continuous on total spaces; in induced
-frames it is simply the continuous linear inclusion of the symmetric model fibre.
+Each trivialization $`e` of $`V` induces the trivialization
+$`e.\operatorname{symmetricBilinearMaps}(\mathbb{k}, G)`, which reads a symmetric bilinear map in
+the coordinates of $`e`, pulling both arguments back along
+{name (scope := "Mathlib.Topology.VectorBundle.Basic")}`Trivialization.symmL` of $`e`. The
+coordinate changes are the pullbacks along the coordinate changes of $`V`. The topology on the total
+space is then constructed by Mathlib's {name}`VectorPrebundle` machinery. The inclusion into the
+bundle of all bilinear maps is continuous on total spaces; in induced frames it is simply the
+continuous linear inclusion of the symmetric model fibre.
 
 The construction follows Mathlib's bundle of continuous alternating maps,
-`Mathlib.Topology.VectorBundle.ContinuousAlternatingMap`, by Yury Kudryashov,
+{module -checked}`Mathlib.Topology.VectorBundle.ContinuousAlternatingMap`, by Yury Kudryashov,
 Heather Macbeth and Floris van Doorn.
 
 ## Main definitions
 
-* `Bundle.Pretrivialization.symmetricBilinearMaps`: the pretrivialization induced by a
-  trivialization of `V`.
-* `TauCeti.symmetricBilinearMapsVectorPrebundle`: the vector prebundle structure.
-* `Bundle.Trivialization.symmetricBilinearMaps`: the induced trivialization, in the atlas of the
-  bundle of symmetric bilinear maps.
+* {forward}`Bundle.Pretrivialization.symmetricBilinearMaps`: the pretrivialization induced by a
+  trivialization of $`V`.
+* {forward}`TauCeti.symmetricBilinearMapsVectorPrebundle`: the vector prebundle structure.
+* {forward}`Bundle.Trivialization.symmetricBilinearMaps`: the induced trivialization, in the atlas
+  of the bundle of symmetric bilinear maps.
 
-The instances `FiberBundle` and `VectorBundle` for `fun x ↦ symmetricBilinearMaps 𝕜 (V x) G`
-are registered.
+The instances {name}`FiberBundle` and {name}`VectorBundle` for
+$`x \mapsto \operatorname{symmetricBilinearMaps}(\mathbb{k}, V(x), G)` are registered.
 -/
 
 public section
@@ -62,8 +68,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable (𝕜) in
 /-- The coordinate change between the trivializations of the bundle of symmetric bilinear maps
-induced by trivializations `e` and `e'` of `V`: pullback along the coordinate change of `V`
-from `e'` to `e`. -/
+induced by trivializations {lean}`e` and {lean}`e'` of {lean}`V`: pullback along the coordinate
+change of {lean}`V` from {lean}`e'` to {lean}`e`. -/
 def symmetricBilinearMapsCoordChange (e e' : Trivialization F (π F V)) [e.IsLinear 𝕜]
     [e'.IsLinear 𝕜] (b : B) :
     TauCeti.symmetricBilinearMaps 𝕜 F G →L[𝕜] TauCeti.symmetricBilinearMaps 𝕜 F G :=
@@ -84,8 +90,8 @@ theorem continuousOn_symmetricBilinearMapsCoordChange [VectorBundle 𝕜 F V]
   exact (continuousOn_coordChange 𝕜 e' e).mono (inter_comm _ _).subset
 
 variable (𝕜) in
-/-- A trivialization `e` of `V` induces a pretrivialization of the bundle of symmetric bilinear
-maps on `V`, reading each map in the coordinates of `e`. -/
+/-- A trivialization {lean}`e` of {lean}`V` induces a pretrivialization of the bundle of symmetric
+bilinear maps on {lean}`V`, reading each map in the coordinates of {lean}`e`. -/
 def symmetricBilinearMaps (e : Trivialization F (π F V)) [e.IsLinear 𝕜] :
     Pretrivialization (TauCeti.symmetricBilinearMaps 𝕜 F G)
       (π (TauCeti.symmetricBilinearMaps 𝕜 F G)
@@ -193,7 +199,7 @@ def symmetricBilinearMapsVectorPrebundle :
 
 variable {𝕜 F V G} in
 /-- The pretrivializations in the atlas of the bundle of symmetric bilinear maps are those induced
-by the trivializations in the atlas of `V`. -/
+by the trivializations in the atlas of {lean}`V`. -/
 theorem mem_pretrivializationAtlas_symmetricBilinearMapsVectorPrebundle
     {e' : Pretrivialization (symmetricBilinearMaps 𝕜 F G)
       (π (symmetricBilinearMaps 𝕜 F G) fun x ↦ symmetricBilinearMaps 𝕜 (V x) G)} :
@@ -233,8 +239,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (e : Trivialization F (π F V)) [he : MemTrivializationAtlas e]
 
 variable (𝕜) in
-/-- The trivialization of the bundle of symmetric bilinear maps induced by a trivialization `e`
-in the atlas of `V`, with base set `e.baseSet`. -/
+/-- The trivialization of the bundle of symmetric bilinear maps induced by a trivialization
+{lean}`e` in the atlas of {lean}`V`, with base set {lean}`e.baseSet`. -/
 def symmetricBilinearMaps :
     Trivialization (TauCeti.symmetricBilinearMaps 𝕜 F G)
       (π (TauCeti.symmetricBilinearMaps 𝕜 F G)
@@ -272,8 +278,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle 𝕜 F V]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The chosen trivialization of the bundle of symmetric bilinear maps at `x₀` is induced by the
-chosen trivialization of `V` at `x₀`. -/
+/-- The chosen trivialization of the bundle of symmetric bilinear maps at {lean}`x₀` is induced by
+the chosen trivialization of {lean}`V` at {lean}`x₀`. -/
 theorem trivializationAt_symmetricBilinearMaps (x₀ : B) :
     trivializationAt (symmetricBilinearMaps 𝕜 F G)
         (fun x ↦ symmetricBilinearMaps 𝕜 (V x) G) x₀ =

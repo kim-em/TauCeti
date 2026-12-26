@@ -9,18 +9,20 @@ public import TauCeti.Topology.VectorBundle.Orientation.Cover
 public import TauCeti.Topology.Covering.Proper
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Properness of the orientation cover
 
-When `ι` has cardinality equal to `finrank ℝ F`, the orientation cover has exactly two points over
-every base point, so its projection is proper: a nonempty `ι` forces `F` to have positive finite
-rank, while an empty `ι` gives the two orientations `±positiveOrientation` without assuming
-`FiniteDimensional ℝ F`. Under this hypothesis, orientation covers of bundles over compact bases
-are compact.
+When $`\iota` has cardinality equal to $`\operatorname{finrank}(\mathbb{R}, F)`, the orientation
+cover has exactly two points over every base point, so its projection is proper: a nonempty $`\iota`
+forces $`F` to have positive finite rank, while an empty $`\iota` gives the two orientations
+±{name}`positiveOrientation` without assuming that $`F` is finite-dimensional over $`\mathbb{R}`.
+Under this hypothesis, orientation covers of bundles over compact bases are compact.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §9.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §9.
 -/
 
 public section
@@ -45,9 +47,10 @@ theorem preimage_proj_singleton (hι : Fintype.card ι = finrank ℝ F)
   exact ⟨eq_or_eq_deck hι, fun h ↦ h.elim (fun h ↦ h ▸ rfl)
     (fun h ↦ h ▸ proj_deck p)⟩
 
-/-- Every fibre of the orientation cover has exactly two points when `Fintype.card ι = finrank ℝ F`,
-without assuming `FiniteDimensional ℝ F` (an empty `ι` has the two orientations
-`±positiveOrientation`, and a nonempty `ι` forces positive finite rank). -/
+/-- Every fibre of the orientation cover has exactly two points when
+{lean}`Fintype.card ι = finrank ℝ F`, without assuming {lean}`FiniteDimensional ℝ F` (an empty
+{lean}`ι` has the two orientations ±{name}`positiveOrientation`, and a nonempty {lean}`ι` forces
+positive finite rank). -/
 @[simp]
 theorem encard_preimage_proj_singleton (hι : Fintype.card ι = finrank ℝ F) (b : B) :
     (proj ⁻¹' {b} : Set (VectorBundleOrientationCover F E ι)).encard = 2 := by
@@ -60,15 +63,15 @@ theorem encard_preimage_proj_singleton (hι : Fintype.card ι = finrank ℝ F) (
   rw [← hp, preimage_proj_singleton hι p]
   exact encard_pair (deck_ne_self p).symm
 
-/-- The orientation-cover projection is proper when `Fintype.card ι = finrank ℝ F`, since it is a
-covering with finite fibres. -/
+/-- The orientation-cover projection is proper when {lean}`Fintype.card ι = finrank ℝ F`, since it
+is a covering with finite fibres. -/
 theorem isProperMap_proj (hι : Fintype.card ι = finrank ℝ F) :
     IsProperMap (proj : VectorBundleOrientationCover F E ι → B) := by
   refine (isCoveringMap_proj hι).isProperMap fun b ↦ ?_
   exact (finite_of_encard_eq_coe (encard_preimage_proj_singleton hι b)).to_subtype
 
-/-- When `Fintype.card ι = finrank ℝ F`, the orientation cover of a bundle over a compact base is
-compact. -/
+/-- When {lean}`Fintype.card ι = finrank ℝ F`, the orientation cover of a bundle over a compact base
+is compact. -/
 theorem compactSpace [CompactSpace B] (hι : Fintype.card ι = finrank ℝ F) :
     CompactSpace (VectorBundleOrientationCover F E ι) :=
   isCompact_univ_iff.mp (by

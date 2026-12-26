@@ -8,82 +8,95 @@ module
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Euclidean
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinC.Real
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spin and `Spinᶜ` structures on real vector bundles with fibre inner products
+# Spin and $`\operatorname{Spin}^c` structures on real vector bundles with fibre inner products
 
-Let `E → X` be a real vector bundle with model fibre `F` and fibre inner products. A *Spin
-structure* of rank `n` on `E` (`TauCeti.SpinStructure`) is a principal `Spin(n)`-bundle `P → X`,
-where `Spin(n)` is the compact group `CliffordAlgebra.realCliffordSpinGroupZero n` with its
-subspace topology, together with a continuous map `P → Fr(E)` to the orthonormal frame bundle of
-`E` modelled on `ℝⁿ`, covering the identity of `X` and equivariant along the vector action
-`Spin(n) → SO(n)`, `g ↦ (v ↦ g v g⁻¹)` (`CliffordAlgebra.spinVectorAction`): the frame of
-`p • g` sends `v` to the frame of `p` applied to `g v g⁻¹`
-(`TauCeti.SpinStructure.toFrame_smul_spinVectorAction`).
+Let $`E \to X` be a real vector bundle with model fibre $`F` and fibre inner products. A *Spin
+structure* of rank $`n` on $`E` ({forward}`TauCeti.SpinStructure`) is a principal
+$`\operatorname{Spin}(n)`-bundle $`P \to X`, where $`\operatorname{Spin}(n)` is the compact group
+{forward_lean}`CliffordAlgebra.realCliffordSpinGroupZero n` with its subspace topology, together
+with a continuous map $`P \to \operatorname{Fr}(E)` to the orthonormal frame bundle of $`E` modelled
+on $`\mathbb{R}^n`, covering the identity of $`X` and equivariant along the vector action
+$`\operatorname{Spin}(n) \to \operatorname{SO}(n)`, $`g \mapsto (v \mapsto g v g^{-1})`
+({name}`CliffordAlgebra.spinVectorAction`): the frame of $`p \cdot g` sends $`v` to the frame of
+$`p` applied to $`g v g^{-1}` ({forward}`TauCeti.SpinStructure.toFrame_smul_spinVectorAction`).
 
-A *`Spinᶜ` structure* of rank `n ≥ 1` on `E` (`TauCeti.SpinCStructure`) is the same with the
-group `Spinᶜ(n) = (Spin(n) × U(1)) / {±(1, 1)}` (`CliffordAlgebra.spinCGroup`), with its quotient
-topology, in place of `Spin(n)`, and its rotation homomorphism `[s, z] ↦ π(s)`
-(`CliffordAlgebra.spinCGroup.toSpecialOrthogonal`) in place of the vector action: the frame of
-`p • [s, z]` sends `v` to the frame of `p` applied to `s v s⁻¹`
-(`TauCeti.SpinCStructure.toFrame_smul_mk`). In particular the central circle `[1, z]` acts
-trivially on frames (`TauCeti.SpinCStructure.toFrame_smul_ofCircle`), so it acts on the fibres of
-`P → Fr(E)`. The determinant line of the structure is the line associated to `P` by the
-determinant character `[s, z] ↦ z²`; that line is not constructed here.
+A _$`\operatorname{Spin}^c` structure_ of rank $`n \ge 1` on $`E`
+({forward}`TauCeti.SpinCStructure`) is the same with the group
+$`\operatorname{Spin}^c(n) = (\operatorname{Spin}(n) \times \operatorname{U}(1)) / \{\pm(1, 1)\}`
+({name}`CliffordAlgebra.spinCGroup`), with its quotient topology, in place of
+$`\operatorname{Spin}(n)`, and its rotation homomorphism $`[s, z] \mapsto \pi(s)`
+({name}`CliffordAlgebra.spinCGroup.toSpecialOrthogonal`) in place of the vector action: the frame of
+$`p \cdot [s, z]` sends $`v` to the frame of $`p` applied to $`s v s^{-1}`
+({forward}`TauCeti.SpinCStructure.toFrame_smul_mk`). In particular the central circle $`[1, z]` acts
+trivially on frames ({forward}`TauCeti.SpinCStructure.toFrame_smul_ofCircle`), so it acts on the
+fibres of $`P \to \operatorname{Fr}(E)`. The determinant line of the structure is the line
+associated to $`P` by the determinant character $`[s, z] \mapsto z^2`; that line is not constructed
+here.
 
-A lift of the orthonormal frame bundle along `ρ : G →* GL(ℝⁿ)` induces a `Spinᶜ` structure
-through any continuous homomorphism `σ : G →* Spinᶜ(n)` lifting `ρ` along the rotation
-homomorphism (`TauCeti.OrthonormalFrameLift.extendSpinC`): its principal bundle is the extension
-of structure group `P ×_σ Spinᶜ(n)`. On an almost Hermitian four-manifold the canonical `Spinᶜ`
-structure is the one induced in this way from the unitary frame bundle by the canonical lift
-`U(2) → Spinᶜ(4)`, and
-Seiberg–Witten theory is set up on the spinor bundles of a `Spinᶜ` structure, which need not
-come from a Spin structure.
+A lift of the orthonormal frame bundle along a homomorphism $`\rho` from $`G` to
+$`\operatorname{GL}(\mathbb{R}^n)` induces a $`\operatorname{Spin}^c` structure through any
+continuous homomorphism $`\sigma` from $`G` to $`\operatorname{Spin}^c(n)` lifting $`\rho` along the
+rotation homomorphism ({forward}`TauCeti.OrthonormalFrameLift.extendSpinC`): its principal bundle is
+the extension of structure group $`P \times_\sigma \operatorname{Spin}^c(n)`. On an almost Hermitian
+four-manifold the canonical $`\operatorname{Spin}^c` structure is the one induced in this way from
+the unitary frame bundle by the canonical lift $`\operatorname{U}(2) \to \operatorname{Spin}^c(4)`,
+and Seiberg–Witten theory is set up on the spinor bundles of a $`\operatorname{Spin}^c` structure,
+which need not come from a Spin structure.
 
-Both are lifts of the orthonormal frame bundle along a homomorphism into the linear automorphisms
-of `ℝⁿ` (`TauCeti.OrthonormalFrameLift`), which supplies their equivalences
-(`TauCeti.OrthonormalFrameLift.Equiv`) and pullbacks (`TauCeti.OrthonormalFrameLift.pullback`).
-Each fibre of `P` is a torsor, so its image is one `SO(n)`-orbit of frames, and the orientation of
-`E` is the one for which these frames are positive: a Spin or `Spinᶜ` structure chooses an
-orientation of `E`, and equivalences, which preserve the frame map, preserve it. There is no
-numerability field; on paracompact Hausdorff bases every principal bundle is numerable.
+Both are lifts of the orthonormal frame bundle along a homomorphism into the linear automorphisms of
+$`\mathbb{R}^n` ({name}`TauCeti.OrthonormalFrameLift`), which supplies their equivalences
+({name}`TauCeti.OrthonormalFrameLift.Equiv`) and pullbacks
+({name}`TauCeti.OrthonormalFrameLift.pullback`). Each fibre of $`P` is a torsor, so its image is one
+$`\operatorname{SO}(n)`-orbit of frames, and the orientation of $`E` is the one for which these
+frames are positive: a Spin or $`\operatorname{Spin}^c` structure chooses an orientation of $`E`,
+and equivalences, which preserve the frame map, preserve it. There is no numerability field; on
+paracompact Hausdorff bases every principal bundle is numerable.
 
-The native `Spin(0)`, generated by the invertible vectors of the zero space, is trivial, so a
-rank-zero Spin structure in this sense carries no double cover; the classical rank-zero Spin
-structures, double covers of the base, are not modelled here. `Spinᶜ(Q)` is only defined for a
-nonzero form `Q`, which for the standard form on `ℝⁿ` means `n ≥ 1`
-(`QuadraticMap.Nondegenerate.ne_zero`).
+The native $`\operatorname{Spin}(0)`, generated by the invertible vectors of the zero space, is
+trivial, so a rank-zero Spin structure in this sense carries no double cover; the classical
+rank-zero Spin structures, double covers of the base, are not modelled here.
+$`\operatorname{Spin}^c(Q)` is only defined for a nonzero form $`Q`, which for the standard form on
+$`\mathbb{R}^n` means $`n \ge 1` ({name}`QuadraticMap.Nondegenerate.ne_zero`).
 
 ## Main definitions
 
-* `TauCeti.SpinStructure`: a Spin structure of rank `n` on a real vector bundle with fibre inner
-  products.
-* `TauCeti.SpinCStructure`: a `Spinᶜ` structure of rank `n ≥ 1` on a real vector bundle with
-  fibre inner products.
-* `TauCeti.OrthonormalFrameLift.extendSpinC`: the `Spinᶜ` structure induced by a lift of the
-  orthonormal frame bundle and a lift of its structure group homomorphism to `Spinᶜ(n)`.
-* `TauCeti.OrthonormalFrameLift.extendSpinCEquivOfEquivariant`: its universal property, an
-  equivalence with any `Spinᶜ` structure receiving a frame-preserving equivariant map.
+* {forward}`TauCeti.SpinStructure`: a Spin structure of rank $`n` on a real vector bundle with fibre
+  inner products.
+* {forward}`TauCeti.SpinCStructure`: a $`\operatorname{Spin}^c` structure of rank $`n \ge 1` on a
+  real vector bundle with fibre inner products.
+* {forward}`TauCeti.OrthonormalFrameLift.extendSpinC`: the $`\operatorname{Spin}^c` structure
+  induced by a lift of the orthonormal frame bundle and a lift of its structure group homomorphism
+  to $`\operatorname{Spin}^c(n)`.
+* {forward}`TauCeti.OrthonormalFrameLift.extendSpinCEquivOfEquivariant`: its universal property, an
+  equivalence with any $`\operatorname{Spin}^c` structure receiving a frame-preserving equivariant
+  map.
 
 ## Main results
 
-* `TauCeti.SpinStructure.toFrame_smul_spinVectorAction`: the frame map of a Spin structure is
-  equivariant along the vector action of `Spin(n)`.
-* `TauCeti.SpinCStructure.toFrame_smul_mk`: the frame map of a `Spinᶜ` structure is equivariant
-  along `[s, z] ↦ (v ↦ s v s⁻¹)`.
-* `TauCeti.SpinCStructure.toFrame_smul_ofCircle`: the central circle of `Spinᶜ(n)` acts trivially
-  on frames.
-* `TauCeti.SpinCStructure.toFrame_op_ofSpin_smul`: the frame map of a `Spinᶜ` structure is
-  equivariant for `Spin(n) ⊆ Spinᶜ(n)` and its rotations of orthonormal frames.
-* `TauCeti.SpinStructure.det_spinToSpecialOrthogonal_pos`,
-  `TauCeti.SpinCStructure.det_toSpecialOrthogonal_pos`: `Spin(n)` and `Spinᶜ(n)` act on frames by
-  transformations of positive determinant.
+* {forward}`TauCeti.SpinStructure.toFrame_smul_spinVectorAction`: the frame map of a Spin structure
+  is equivariant along the vector action of $`\operatorname{Spin}(n)`.
+* {forward}`TauCeti.SpinCStructure.toFrame_smul_mk`: the frame map of a $`\operatorname{Spin}^c`
+  structure is equivariant along $`[s, z] \mapsto (v \mapsto s v s^{-1})`.
+* {forward}`TauCeti.SpinCStructure.toFrame_smul_ofCircle`: the central circle of
+  $`\operatorname{Spin}^c(n)` acts trivially on frames.
+* {forward}`TauCeti.SpinCStructure.toFrame_op_ofSpin_smul`: the frame map of a
+  $`\operatorname{Spin}^c` structure is equivariant for
+  $`\operatorname{Spin}(n) \subseteq \operatorname{Spin}^c(n)` and its rotations of orthonormal
+  frames.
+* {forward}`TauCeti.SpinStructure.det_spinToSpecialOrthogonal_pos`,
+  {forward}`TauCeti.SpinCStructure.det_toSpecialOrthogonal_pos`: $`\operatorname{Spin}(n)` and
+  $`\operatorname{Spin}^c(n)` act on frames by transformations of positive determinant.
 
 ## References
 
-* R. C. Kirby, *The topology of 4-manifolds*, Lecture Notes in Mathematics 1374, Springer, 1989,
+* R. C. Kirby, _The topology of 4-manifolds_, Lecture Notes in Mathematics 1374, Springer, 1989,
   Chapter IV, p. 33.
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §1 and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
@@ -101,23 +114,27 @@ variable {X : Type*} [TopologicalSpace X] (F : Type*) (E : X → Type w)
   [TopologicalSpace (TotalSpace F E)]
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)] (n : ℕ)
 
-/-- A **Spin structure** of rank `n` on a real vector bundle `E` with model fibre `F` and fibre
-inner products: a principal `Spin(n)`-bundle `P` over the base, where `Spin(n)` is the compact group
-`realCliffordSpinGroupZero n` with its subspace topology, together with a continuous map to the
-orthonormal frame bundle of `E` over the identity, equivariant along the vector action
-`Spin(n) → SO(n)`: the frame of `p • g` sends `v` to the frame of `p` applied to `g v g⁻¹`. For
-`n = 0` the native `Spin(0)` is trivial, so this is the classical notion only for `n ≥ 1`. -/
+/-- A *Spin structure* of rank {lean}`n` on a real vector bundle {lean}`E` with model fibre
+{lean}`F` and fibre inner products: a principal $`\operatorname{Spin}(n)`-bundle $`P` over the base,
+where $`\operatorname{Spin}(n)` is the compact group {lean}`realCliffordSpinGroupZero n` with its
+subspace topology, together with a continuous map to the orthonormal frame bundle of {lean}`E` over
+the identity, equivariant along the vector action
+$`\operatorname{Spin}(n) \to \operatorname{SO}(n)`: the frame of $`p \cdot g` sends $`v` to the
+frame of $`p` applied to $`g v g^{-1}`. For $`n = 0` the native $`\operatorname{Spin}(0)` is
+trivial, so this is the classical notion only for $`n \ge 1`. -/
 abbrev SpinStructure : Type _ :=
   OrthonormalFrameLift F E n (realCliffordSpinGroupZero n)
     ((QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)).subtype.comp
       (spinToSpecialOrthogonal (realCliffordForm n 0)))
 
-/-- A **`Spinᶜ` structure** of rank `n ≥ 1` on a real vector bundle `E` with model fibre `F` and
-fibre inner products: a principal `Spinᶜ(n)`-bundle `P` over the base, where
-`Spinᶜ(n) = (Spin(n) × U(1)) / {±(1, 1)}` carries its quotient topology, together with a
-continuous map to the orthonormal frame bundle of `E` over the identity, equivariant along the
-rotation homomorphism `Spinᶜ(n) → SO(n)`, `[s, z] ↦ π(s)`: the frame of `p • [s, z]` sends `v` to
-the frame of `p` applied to `s v s⁻¹`. -/
+/-- A *$`\operatorname{Spin}^c` structure* of rank $`n \ge 1` on a real vector bundle {lean}`E` with
+model fibre {lean}`F` and fibre inner products: a principal $`\operatorname{Spin}^c(n)`-bundle $`P`
+over the base, where
+$`\operatorname{Spin}^c(n) = (\operatorname{Spin}(n) \times \operatorname{U}(1)) / \{\pm(1, 1)\}`
+carries its quotient topology, together with a continuous map to the orthonormal frame bundle of
+{lean}`E` over the identity, equivariant along the rotation homomorphism
+$`\operatorname{Spin}^c(n) \to \operatorname{SO}(n)`, $`[s, z] \mapsto \pi(s)`: the frame of
+$`p \cdot [s, z]` sends $`v` to the frame of $`p` applied to $`s v s^{-1}`. -/
 abbrev SpinCStructure [NeZero n] : Type _ :=
   OrthonormalFrameLift F E n
     (spinCGroup (realCliffordForm n 0)
@@ -127,8 +144,8 @@ abbrev SpinCStructure [NeZero n] : Type _ :=
 
 variable {F E n}
 
-/-- **The frame map of a Spin structure is equivariant along the vector action**: the frame of
-`p • g` sends `v` to the frame of `p` applied to `g v g⁻¹`. -/
+/-- *The frame map of a Spin structure is equivariant along the vector action*: the frame of
+$`p \cdot g` sends {lean}`v` to the frame of {lean}`p` applied to $`g v g^{-1}`. -/
 theorem SpinStructure.toFrame_smul_spinVectorAction (s : SpinStructure F E n) (x : X) (p : s.P x)
     (g : realCliffordSpinGroupZero n) (v : Fin n → ℝ) :
     TotalSpace.mk' F (s.toFrame ⟨x, op g • p⟩).proj
@@ -137,7 +154,8 @@ theorem SpinStructure.toFrame_smul_spinVectorAction (s : SpinStructure F E n) (x
         ((s.toFrame ⟨x, p⟩).frame (WithLp.toLp 2 (spinVectorAction _ g v))) := by
   simpa using s.toFrame_smul x p g v
 
-/-- `Spin(n)` acts on frames through `SO(n)`, by transformations of positive determinant. -/
+/-- $`\operatorname{Spin}(n)` acts on frames through $`\operatorname{SO}(n)`, by transformations of
+positive determinant. -/
 theorem SpinStructure.det_spinToSpecialOrthogonal_pos (g : realCliffordSpinGroupZero n) :
     0 < (LinearEquiv.det ((QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)).subtype.comp
       (spinToSpecialOrthogonal (realCliffordForm n 0)) g) : ℝ) := by
@@ -150,8 +168,9 @@ variable [NeZero n]
 /-- The proof that the standard form on `ℝⁿ`, `n ≥ 1`, is nonzero, on which `Spinᶜ(n)` depends. -/
 local notation "hQ" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)
 
-/-- **The frame map of a `Spinᶜ` structure is equivariant along the rotation homomorphism**: the
-frame of `p • [g, z]` sends `v` to the frame of `p` applied to `g v g⁻¹`, whatever `z`. -/
+/-- *The frame map of a $`\operatorname{Spin}^c` structure is equivariant along the rotation
+homomorphism*: the frame of $`p \cdot [g, z]` sends {lean}`v` to the frame of {lean}`p` applied to
+$`g v g^{-1}`, whatever {lean}`z`. -/
 theorem toFrame_smul_mk (s : SpinCStructure F E n) (x : X) (p : s.P x)
     (g : realCliffordSpinGroupZero n) (z : Circle) (v : Fin n → ℝ) :
     TotalSpace.mk' F (s.toFrame ⟨x, op (spinCGroup.mk _ hQ (g, z)) • p⟩).proj
@@ -160,16 +179,17 @@ theorem toFrame_smul_mk (s : SpinCStructure F E n) (x : X) (p : s.P x)
         ((s.toFrame ⟨x, p⟩).frame (WithLp.toLp 2 (spinVectorAction _ g v))) := by
   simpa using s.toFrame_smul x p (spinCGroup.mk _ hQ (g, z)) v
 
-/-- **The central circle of `Spinᶜ(n)` acts trivially on frames**: the frame of `p • [1, z]` is the
-frame of `p`. -/
+/-- *The central circle of $`\operatorname{Spin}^c(n)` acts trivially on frames*: the frame of
+$`p \cdot [1, z]` is the frame of {lean}`p`. -/
 @[simp]
 theorem toFrame_smul_ofCircle (s : SpinCStructure F E n) (x : X) (p : s.P x) (z : Circle) :
     s.toFrame ⟨x, op (spinCGroup.ofCircle _ hQ z) • p⟩ = s.toFrame ⟨x, p⟩ :=
   s.toFrame_smul_of_map_eq_one (by simp) x p
 
-/-- The frame map of a `Spinᶜ` structure is equivariant for the right action of `Spin(n)`, through
-`s ↦ [s, 1]`, on `P` and the right action of `SO(n)` on orthonormal frames, via
-`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal`. -/
+/-- The frame map of a $`\operatorname{Spin}^c` structure is equivariant for the right action of
+$`\operatorname{Spin}(n)`, through $`s \mapsto [s, 1]`, on $`P` and the right action of
+$`\operatorname{SO}(n)` on orthonormal frames, via
+{name}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal`. -/
 theorem toFrame_op_ofSpin_smul (s : SpinCStructure F E n) (g : realCliffordSpinGroupZero n)
     (p : TotalSpace (spinCGroup (realCliffordForm n 0) hQ) s.P) :
     s.toFrame (op (spinCGroup.ofSpin _ hQ g) • p) =
@@ -184,7 +204,8 @@ theorem toFrame_op_ofSpin_smul (s : SpinCStructure F E n) (g : realCliffordSpinG
   -- The two sides differ only in the base point, and acting on a frame keeps its base point.
   rfl
 
-/-- `Spinᶜ(n)` acts on frames through `SO(n)`, by transformations of positive determinant. -/
+/-- $`\operatorname{Spin}^c(n)` acts on frames through $`\operatorname{SO}(n)`, by transformations
+of positive determinant. -/
 theorem det_toSpecialOrthogonal_pos (g : spinCGroup (realCliffordForm n 0) hQ) :
     0 < (LinearEquiv.det ((QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)).subtype.comp
       (spinCGroup.toSpecialOrthogonal (realCliffordForm n 0) hQ) g) : ℝ) := by
@@ -194,7 +215,7 @@ end SpinCStructure
 
 section ExtendSpinC
 
-/-! ### The `Spinᶜ` structure induced by a lift -/
+/-! ### The $`\operatorname{Spin}^c` structure induced by a lift -/
 
 variable {V : X → Type} [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [TopologicalSpace (TotalSpace F V)] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V]
@@ -206,29 +227,34 @@ variable {V : X → Type} [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProduct
   (hσρ : ((QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)).subtype.comp
     (spinCGroup.toSpecialOrthogonal (realCliffordForm n 0) _)).comp σ = ρ)
 
-/-- **The `Spinᶜ` structure induced by a lift** `s` of the orthonormal frame bundle along `ρ`,
-through a continuous homomorphism `σ : G →* Spinᶜ(n)` lifting `ρ` along the rotation homomorphism
-`Spinᶜ(n) → SO(n)`: the extension of `s` along `σ` (`TauCeti.OrthonormalFrameLift.extend`). Its
-principal bundle is `P ×_σ Spinᶜ(n)`, and the frame of `[p, 1]` is the frame of `p`
-(`TauCeti.OrthonormalFrameLift.toFrame_extendSpinC_inl`). For the unitary frame bundle of an almost
-Hermitian four-manifold and the canonical lift `U(2) → Spinᶜ(4)`, this is the canonical `Spinᶜ`
+/-- *The $`\operatorname{Spin}^c` structure induced by a lift* {lean}`s` of the orthonormal frame
+bundle along {lean}`ρ`, through a continuous homomorphism $`\sigma` from $`G` to
+$`\operatorname{Spin}^c(n)` lifting {lean}`ρ` along the rotation homomorphism
+$`\operatorname{Spin}^c(n) \to \operatorname{SO}(n)`: the extension of {lean}`s` along {lean}`σ`
+({name}`TauCeti.OrthonormalFrameLift.extend`). Its principal bundle is
+$`P \times_\sigma \operatorname{Spin}^c(n)`, and the frame of $`[p, 1]` is the frame of $`p`
+({forward}`TauCeti.OrthonormalFrameLift.toFrame_extendSpinC_inl`). For the unitary frame bundle of
+an almost Hermitian four-manifold and the canonical lift
+$`\operatorname{U}(2) \to \operatorname{Spin}^c(4)`, this is the canonical $`\operatorname{Spin}^c`
 structure. -/
 noncomputable abbrev OrthonormalFrameLift.extendSpinC : SpinCStructure F V n :=
   s.extend σ hσ hσρ
     spinCGroup.norm_toLp_toSpecialOrthogonal_apply spinCGroup.continuous_toSpecialOrthogonal_apply
 
-/-- **The frame of `[p, 1]`** in the `Spinᶜ` structure induced by a lift is the frame of `p`. Not a
-simp lemma: `simp` proves it by `TauCeti.OrthonormalFrameLift.toFrame_extend_inl`, since
-`extendSpinC` is reducible. -/
+/-- *The frame of $`[p, 1]`* in the $`\operatorname{Spin}^c` structure induced by a lift is the
+frame of {lean}`p`. Not a simp lemma: {tactic}`simp` proves it by
+{name}`TauCeti.OrthonormalFrameLift.toFrame_extend_inl`, since
+{name (full := TauCeti.OrthonormalFrameLift.extendSpinC)}`extendSpinC` is reducible. -/
 theorem OrthonormalFrameLift.toFrame_extendSpinC_inl (x : X) (p : s.P x) :
     (s.extendSpinC σ hσ hσρ).toFrame ⟨x, PrincipalBundle.Extend.inl σ hσ p⟩ =
       s.toFrame ⟨x, p⟩ :=
   s.toFrame_extend_inl σ hσ hσρ _ _ x p
 
-/-- **Universal property of the `Spinᶜ` structure induced by a lift** (the universal property of
-the extension, `TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`): a `Spinᶜ` structure `t`
-receiving a continuous `σ`-equivariant fibrewise map `φ` from the principal bundle of `s` that
-preserves frames is equivalent to `s.extendSpinC σ hσ hσρ`, by `[p, h] ↦ φ p • h`. -/
+/-- *Universal property of the $`\operatorname{Spin}^c` structure induced by a lift* (the universal
+property of the extension, {name}`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`): a
+$`\operatorname{Spin}^c` structure {lean}`t` receiving a continuous {lean}`σ`-equivariant fibrewise
+map {lean}`φ` from the principal bundle of {lean}`s` that preserves frames is equivalent to
+{lean}`s.extendSpinC σ hσ hσρ`, by $`[p, h] \mapsto \varphi p \cdot h`. -/
 noncomputable def OrthonormalFrameLift.extendSpinCEquivOfEquivariant (t : SpinCStructure F V n)
     (φ : ∀ x, s.P x → t.P x) (hφ : ∀ x (p : s.P x) (g : G), φ x (op g • p) = op (σ g) • φ x p)
     (hφc : Continuous fun p : TotalSpace G s.P ↦ (⟨p.proj, φ p.proj p.snd⟩ :

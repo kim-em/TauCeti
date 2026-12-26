@@ -11,23 +11,27 @@ public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.TensorProduct.Basic
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
 import TauCeti.LinearAlgebra.TensorProduct.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical operations and dual-tensor-hom isomorphism for tensor-product bundles
 
-For finite-rank topological vector bundles over a complete nontrivially normed field `𝕜`, this file
-constructs the universal property (`TauCeti.bundleTensorLift`, `TauCeti.eq_bundleTensorLift_iff`,
-`TauCeti.continuous_bundleTensorLift_iff`) into any normed-fibre (not necessarily finite-rank)
-vector bundle, functoriality (`TauCeti.bundleTensorMap`, `TauCeti.bundleTensorCongrHomeomorph`),
-symmetry and associativity homeomorphisms, and the dual-tensor-Hom isomorphism
-(`TauCeti.bundleDualTensorHomHomeomorph`).
+For finite-rank topological vector bundles over a complete nontrivially normed field $`\mathbb{k}`,
+this file constructs the universal property ({forward}`TauCeti.bundleTensorLift`,
+{forward}`TauCeti.eq_bundleTensorLift_iff`, {forward}`TauCeti.continuous_bundleTensorLift_iff`) into
+any normed-fibre (not necessarily finite-rank) vector bundle, functoriality
+({forward}`TauCeti.bundleTensorMap`, {forward}`TauCeti.bundleTensorCongrHomeomorph`), symmetry and
+associativity homeomorphisms, and the dual-tensor-Hom isomorphism
+({forward}`TauCeti.bundleDualTensorHomHomeomorph`).
 
 The constant-coordinate Hom-bundle continuity method and total-space homeomorphism arguments follow
-Mathlib's Hom-bundle construction in `Mathlib.Topology.VectorBundle.Hom` by Floris van Doorn and
-Heather Macbeth.
+Mathlib's Hom-bundle construction in {module}`Mathlib.Topology.VectorBundle.Hom` by Floris van Doorn
+and Heather Macbeth.
 
 ## References
-* J. M. Lee, *Smooth Manifolds* (2nd ed.), Ch. 10; A. Hatcher, *Vector Bundles and K-Theory*, §1.1.
+* J. M. Lee, _Smooth Manifolds_ (2nd ed.), Ch. 10; A. Hatcher, _Vector Bundles and K-Theory_, §1.1.
 -/
 
 public section
@@ -46,13 +50,14 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] {E₁ E₂ E₃ : B →
 section LiftFiber
 variable [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
 /-- Fibrewise universal property of the tensor product: a family of continuous bilinear maps
-`Φ x : E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x` lifts to continuous linear maps `E₁ x ⊗[𝕜] E₂ x →L[𝕜] E₃ x`. -/
+{lean}`Φ x : E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x` lifts to continuous linear maps
+{lean}`E₁ x ⊗[𝕜] E₂ x →L[𝕜] E₃ x`. -/
 def bundleTensorLift (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) (x : B) : E₁ x ⊗[𝕜] E₂ x →L[𝕜] E₃ x :=
   ⟨_root_.TensorProduct.lift (Φ x).toLinearMap₁₂, IsModuleTopology.continuous_of_linearMap _⟩
 @[simp] theorem bundleTensorLift_tmul (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) (x : B)
     (v : E₁ x) (w : E₂ x) : bundleTensorLift Φ x (v ⊗ₜ[𝕜] w) = Φ x v w := by simp [bundleTensorLift]
-/-- A continuous linear map out of `E₁ x ⊗[𝕜] E₂ x` equals `bundleTensorLift Φ x` if and only if
-it agrees with `Φ x` on pure tensors. -/
+/-- A continuous linear map out of {lean}`E₁ x ⊗[𝕜] E₂ x` equals {lean}`bundleTensorLift Φ x` if and
+only if it agrees with {lean}`Φ x` on pure tensors. -/
 theorem eq_bundleTensorLift_iff {Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x} {x : B}
     {ψ : E₁ x ⊗[𝕜] E₂ x →L[𝕜] E₃ x} :
     ψ = bundleTensorLift Φ x ↔ ∀ v w, ψ (v ⊗ₜ[𝕜] w) = Φ x v w :=
@@ -63,8 +68,8 @@ section DualTensorHomFiber
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [∀ x, TopologicalSpace (StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x)]
   [∀ x, IsModuleTopology 𝕜 (StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x)]
-/-- Canonical fibrewise contraction `StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x →L[𝕜] (E₁ x →L[𝕜] E₂ x)`,
-sending `φ ⊗ₜ w` to `v ↦ φ v • w`. -/
+/-- Canonical fibrewise contraction {lean}`StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x →L[𝕜] (E₁ x →L[𝕜] E₂ x)`,
+sending $`\varphi \otimes_{\mathrm{t}} w` to $`v \mapsto \varphi v \cdot w`. -/
 def bundleDualTensorHom (x : B) : StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x →L[𝕜] (E₁ x →L[𝕜] E₂ x) :=
   -- `StrongDual.smulRightL` assumes `[IsNormableSpace 𝕜 (E₂ x)]`.
   ⟨_root_.TensorProduct.lift
@@ -112,7 +117,8 @@ def bundleTensorCongr (x : B) : (E₁ x ⊗[𝕜] E₂ x) ≃L[𝕜] (E₁' x �
     simp [bundleTensorCongr, bundleTensorMap]
 @[simp] theorem bundleTensorCongr_tmul (x : B) (v : E₁ x) (w : E₂ x) :
     bundleTensorCongr e₁ e₂ x (v ⊗ₜ[𝕜] w) = e₁ x v ⊗ₜ[𝕜] e₂ x w := by simp [bundleTensorCongr]
-/-- On each fibre, `bundleTensorCongr` is the tensor product of the two linear equivalences. -/
+/-- On each fibre, {name}`bundleTensorCongr` is the tensor product of the two linear equivalences.
+-/
 theorem bundleTensorCongr_apply (x : B) (t : E₁ x ⊗[𝕜] E₂ x) :
     bundleTensorCongr e₁ e₂ x t =
       _root_.TensorProduct.congr (e₁ x).toLinearEquiv (e₂ x).toLinearEquiv t :=
@@ -123,7 +129,7 @@ end MapFiber
 section CommFiber
 variable [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
   [∀ x, TopologicalSpace (E₂ x ⊗[𝕜] E₁ x)] [∀ x, IsModuleTopology 𝕜 (E₂ x ⊗[𝕜] E₁ x)]
-/-- Fibrewise symmetry `(E₁ x ⊗[𝕜] E₂ x) ≃L[𝕜] (E₂ x ⊗[𝕜] E₁ x)` under the module topology. -/
+/-- Fibrewise symmetry {lean}`(E₁ x ⊗[𝕜] E₂ x) ≃L[𝕜] (E₂ x ⊗[𝕜] E₁ x)` under the module topology. -/
 def bundleTensorCommEquiv (x : B) : (E₁ x ⊗[𝕜] E₂ x) ≃L[𝕜] (E₂ x ⊗[𝕜] E₁ x) :=
   (_root_.TensorProduct.comm 𝕜 (E₁ x) (E₂ x)).toContinuousLinearEquivOfIsModuleTopology
 @[simp] theorem bundleTensorCommEquiv_tmul (x : B) (v : E₁ x) (w : E₂ x) :
@@ -138,7 +144,7 @@ variable [∀ x, TopologicalSpace ((E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x)]
   [∀ x, IsModuleTopology 𝕜 ((E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x)]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x))]
   [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x))]
-/-- Fibrewise associativity `((E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x) ≃L[𝕜] (E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x))`
+/-- Fibrewise associativity {lean}`((E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x) ≃L[𝕜] (E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x))`
 under the module topology. -/
 def bundleTensorAssocEquiv (x : B) :
     ((E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x) ≃L[𝕜] (E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x)) :=
@@ -171,8 +177,8 @@ variable {F₃ : Type*} [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] {E₃ 
   [TopologicalSpace (TotalSpace F₃ E₃)] [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
 
-/-- In preferred frames at `a`, the coordinate expression of `bundleTensorLift Φ` is
-`ProjectiveTensor.liftIsometry` applied to the coordinate expression of `Φ`. -/
+/-- In preferred frames at {lean}`a`, the coordinate expression of {lean}`bundleTensorLift Φ` is
+{name}`ProjectiveTensor.liftIsometry` applied to the coordinate expression of {lean}`Φ`. -/
 theorem bundleTensorLift_inCoordinates (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) (a x : B)
     (hx₁ : x ∈ (trivializationAt F₁ E₁ a).baseSet) (hx₂ : x ∈ (trivializationAt F₂ E₂ a).baseSet)
     (hx₃ : x ∈ (trivializationAt F₃ E₃ a).baseSet) :
@@ -188,8 +194,8 @@ theorem bundleTensorLift_inCoordinates (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →
     Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 _ hx₃,
     Trivialization.coe_linearMapAt_of_mem _ hx₃]
 
-/-- Around `a`, the coordinate expression of `bundleTensorLift Φ` agrees eventually with
-`ProjectiveTensor.liftIsometry` applied to the coordinate expression of `Φ`. -/
+/-- Around {lean}`a`, the coordinate expression of {lean}`bundleTensorLift Φ` agrees eventually with
+{name}`ProjectiveTensor.liftIsometry` applied to the coordinate expression of {lean}`Φ`. -/
 theorem bundleTensorLift_inCoordinates_eventuallyEq (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) (a : B) :
     (fun x ↦ ContinuousLinearMap.inCoordinates PF₁F₂ TE₁E₂ F₃ E₃ a x a x
       (bundleTensorLift Φ x)) =ᶠ[𝓝 a]
@@ -202,7 +208,7 @@ theorem bundleTensorLift_inCoordinates_eventuallyEq (Φ : ∀ x, E₁ x →L[�
   exact bundleTensorLift_inCoordinates Φ a x
 
 /-- Universal property of the tensor-product bundle on continuous Hom-bundle sections into any
-normed-fibre (not necessarily finite-rank) target bundle `E₃`. -/
+normed-fibre (not necessarily finite-rank) target bundle {lean}`E₃`. -/
 theorem continuous_bundleTensorLift_iff (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) :
     Continuous (fun x ↦ TotalSpace.mk' (PF₁F₂ →L[𝕜] F₃)
       (E := fun y ↦ TE₁E₂ y →L[𝕜] E₃ y) x (bundleTensorLift Φ x)) ↔
@@ -229,8 +235,8 @@ variable {F₁' F₂' : Type*} [NormedAddCommGroup F₁'] [NormedSpace 𝕜 F₁
 local notation "PF₁'F₂'" => ProjectiveTensor 𝕜 F₁' F₂'
 local notation "TE₁'E₂'" => fun x : B ↦ E₁' x ⊗[𝕜] E₂' x
 
-/-- In preferred frames at `a`, `bundleTensorMap f g` reads in coordinates as
-`ProjectiveTensor.mapL` of the coordinate expressions of `f` and `g`. -/
+/-- In preferred frames at {lean}`a`, {lean}`bundleTensorMap f g` reads in coordinates as
+{name}`ProjectiveTensor.mapL` of the coordinate expressions of {lean}`f` and {lean}`g`. -/
 theorem bundleTensorMap_inCoordinates (f : ∀ x, E₁ x →L[𝕜] E₁' x) (g : ∀ x, E₂ x →L[𝕜] E₂' x)
     (a x : B) (hx₁ : x ∈ (trivializationAt F₁ E₁ a).baseSet)
     (hx₁' : x ∈ (trivializationAt F₁' E₁' a).baseSet)
@@ -249,9 +255,10 @@ theorem bundleTensorMap_inCoordinates (f : ∀ x, E₁ x →L[𝕜] E₁' x) (g 
   simp [bundleTensorMap_tmul, Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 _ hx₁₂',
     tensorProduct_trivializationAt_apply, hx₁, hx₁', hx₂, hx₂']
 
-/-- Along a base map `b : M → B` continuous within `s` at `x₀`, the coordinate expression of
-`bundleTensorMap f g (b m)` centred at `b x₀` agrees eventually on `𝓝[s] x₀` with
-`ProjectiveTensor.mapLBilinear` applied to the coordinate expressions of `f` and `g`. -/
+/-- Along a base map $`b : M \to B` continuous within {lean}`s` at {lean}`x₀`, the coordinate
+expression of {name}`bundleTensorMap` applied to {lean}`f`, {lean}`g` at $`b(m)` centred at
+{lean}`b x₀` agrees eventually on $`\mathcal{N}[s] x_0` with {name}`ProjectiveTensor.mapLBilinear`
+applied to the coordinate expressions of {lean}`f` and {lean}`g`. -/
 theorem bundleTensorMap_inCoordinates_eventuallyEq {b : M → B}
     (f : ∀ x, E₁ x →L[𝕜] E₁' x) (g : ∀ x, E₂ x →L[𝕜] E₂' x) {s : Set M} {x₀ : M}
     (hb : ContinuousWithinAt b s x₀) :
@@ -276,8 +283,8 @@ variable [∀ x, IsTopologicalAddGroup (E₁' x)] [∀ x, ContinuousSMul 𝕜 (E
 local notation "LE₁" => fun y : B ↦ E₁ y →L[𝕜] E₁' y
 local notation "LE₂" => fun y : B ↦ E₂ y →L[𝕜] E₂' y
 
-/-- If two Hom-bundle sections `f` and `g` along `b` are continuous within `s` at `x₀`, so is their
-fibrewise tensor product `bundleTensorMap f g`. -/
+/-- If two Hom-bundle sections {lean}`f` and {lean}`g` along {lean}`b` are continuous within
+{lean}`s` at {lean}`x₀`, so is their fibrewise tensor product {lean}`bundleTensorMap f g`. -/
 theorem continuousWithinAt_bundleTensorMap {b : M → B}
     {f : ∀ x, E₁ x →L[𝕜] E₁' x} {g : ∀ x, E₂ x →L[𝕜] E₂' x} {s : Set M} {x₀ : M}
     (hf : ContinuousWithinAt (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₁') (E := LE₁) (b m) (f (b m)))
@@ -293,8 +300,8 @@ theorem continuousWithinAt_bundleTensorMap {b : M → B}
   exact bundleTensorMap_inCoordinates_eventuallyEq (F₁ := F₁) (F₁' := F₁') (F₂ := F₂) (F₂' := F₂')
     f g hf.1.insert
 
-/-- The fibrewise tensor product `bundleTensorMap f g` of two continuous Hom-bundle sections is a
-continuous Hom-bundle section. -/
+/-- The fibrewise tensor product {lean}`bundleTensorMap f g` of two continuous Hom-bundle sections
+is a continuous Hom-bundle section. -/
 theorem continuous_bundleTensorMap {f : ∀ x, E₁ x →L[𝕜] E₁' x} {g : ∀ x, E₂ x →L[𝕜] E₂' x}
     (hf : Continuous (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₁') (E := LE₁) x (f x)))
     (hg : Continuous (fun x ↦ TotalSpace.mk' (F₂ →L[𝕜] F₂') (E := LE₂) x (g x))) :
@@ -333,8 +340,8 @@ variable [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTop
 local notation "PF₂F₁" => ProjectiveTensor 𝕜 F₂ F₁
 local notation "TE₂E₁" => fun x : B ↦ E₂ x ⊗[𝕜] E₁ x
 
-/-- In preferred frames at `a`, `bundleTensorCommEquiv` reads in coordinates as the constant
-isometry `ProjectiveTensor.comm 𝕜 F₁ F₂`. -/
+/-- In preferred frames at {lean}`a`, {name}`bundleTensorCommEquiv` reads in coordinates as the
+constant isometry {lean}`ProjectiveTensor.comm 𝕜 F₁ F₂`. -/
 theorem bundleTensorCommEquiv_inCoordinates (a x : B) (hx₁ : x ∈ (trivializationAt F₁ E₁ a).baseSet)
     (hx₂ : x ∈ (trivializationAt F₂ E₂ a).baseSet) :
     ContinuousLinearMap.inCoordinates PF₁F₂ TE₁E₂ PF₂F₁ TE₂E₁ a x a x
@@ -352,8 +359,8 @@ theorem bundleTensorCommEquiv_inCoordinates (a x : B) (hx₁ : x ∈ (trivializa
     tensorProduct_trivializationAt_apply, Trivialization.linearMapAt_symm _ hx₁,
     Trivialization.linearMapAt_symm _ hx₂]
 
-/-- The fibrewise symmetry equivalence `bundleTensorCommEquiv` forms a continuous section of the
-Hom bundle `(E₁ ⊗ E₂) →L (E₂ ⊗ E₁)`. -/
+/-- The fibrewise symmetry equivalence {name}`bundleTensorCommEquiv` forms a continuous section of
+the Hom bundle $`(E_1 \otimes E_2) \to L (E_2 \otimes E_1)`. -/
 theorem continuous_bundleTensorCommEquiv :
     Continuous (fun x ↦ TotalSpace.mk' (PF₁F₂ →L[𝕜] PF₂F₁) (E := fun y ↦ TE₁E₂ y →L[𝕜] TE₂E₁ y)
       x (bundleTensorCommEquiv x).toContinuousLinearMap) :=
@@ -364,7 +371,8 @@ theorem continuous_bundleTensorCommEquiv :
       exact bundleTensorCommEquiv_inCoordinates a x hx₁₂.1 hx₁₂.2
 
 variable (F₁ E₁ F₂ E₂) in
-/-- Canonical symmetry homeomorphism between the total spaces of `E₁ ⊗ E₂` and `E₂ ⊗ E₁`. -/
+/-- Canonical symmetry homeomorphism between the total spaces of $`E_1 \otimes E_2` and
+$`E_2 \otimes E_1`. -/
 def bundleTensorCommHomeomorph : TotalSpace PF₁F₂ TE₁E₂ ≃ₜ TotalSpace PF₂F₁ TE₂E₁ :=
   bundleHomeomorphOfHom bundleTensorCommEquiv continuous_bundleTensorCommEquiv
 
@@ -393,8 +401,8 @@ local notation "PAssocR" => ProjectiveTensor 𝕜 F₁ (ProjectiveTensor 𝕜 F�
 local notation "TAssocL" => fun x : B ↦ (E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x
 local notation "TAssocR" => fun x : B ↦ E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x)
 
-/-- In preferred frames at `a`, `bundleTensorAssocEquiv` reads in coordinates as the constant
-isometry `ProjectiveTensor.assoc 𝕜 F₁ F₂ F₃`. -/
+/-- In preferred frames at {lean}`a`, {name}`bundleTensorAssocEquiv` reads in coordinates as the
+constant isometry {lean}`ProjectiveTensor.assoc 𝕜 F₁ F₂ F₃`. -/
 theorem bundleTensorAssocEquiv_inCoordinates (a x : B)
     (hx₁ : x ∈ (trivializationAt F₁ E₁ a).baseSet) (hx₂ : x ∈ (trivializationAt F₂ E₂ a).baseSet)
     (hx₃ : x ∈ (trivializationAt F₃ E₃ a).baseSet) :
@@ -427,8 +435,9 @@ theorem bundleTensorAssocEquiv_inCoordinates (a x : B)
         rw [ProjectiveTensor.mk_add, TensorProduct.add_tmul, ProjectiveTensor.mk_add]
       rw [hsplit, map_add, map_add, hp, hq]
 
-/-- The fibrewise associativity equivalence `bundleTensorAssocEquiv` forms a continuous section of
-the Hom bundle `((E₁ ⊗ E₂) ⊗ E₃) →L (E₁ ⊗ (E₂ ⊗ E₃))`. -/
+/-- The fibrewise associativity equivalence {name}`bundleTensorAssocEquiv` forms a continuous
+section of the Hom bundle $`((E_1 \otimes E_2) \otimes E_3) \to L (E_1 \otimes (E_2 \otimes E_3))`.
+-/
 theorem continuous_bundleTensorAssocEquiv :
     Continuous (fun x ↦ TotalSpace.mk' (PAssocL →L[𝕜] PAssocR)
       (E := fun y ↦ TAssocL y →L[𝕜] TAssocR y) x
@@ -440,8 +449,8 @@ theorem continuous_bundleTensorAssocEquiv :
       exact bundleTensorAssocEquiv_inCoordinates a x hx_l.1.1 hx_l.1.2 hx_l.2
 
 variable (F₁ E₁ F₂ E₂ F₃ E₃) in
-/-- Canonical associativity homeomorphism between the total spaces of `(E₁ ⊗ E₂) ⊗ E₃` and
-`E₁ ⊗ (E₂ ⊗ E₃)`. -/
+/-- Canonical associativity homeomorphism between the total spaces of
+$`(E_1 \otimes E_2) \otimes E_3` and $`E_1 \otimes (E_2 \otimes E_3)`. -/
 def bundleTensorAssocHomeomorph : TotalSpace PAssocL TAssocL ≃ₜ TotalSpace PAssocR TAssocR :=
   bundleHomeomorphOfHom bundleTensorAssocEquiv continuous_bundleTensorAssocEquiv
 
@@ -464,8 +473,8 @@ local notation "PDual" => ProjectiveTensor 𝕜 (StrongDual 𝕜 F₁) F₂
 local notation "TDual" => fun x : B ↦ StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x
 local notation "LE₁E₂" => fun x : B ↦ E₁ x →L[𝕜] E₂ x
 
-/-- In preferred frames at `a`, `bundleDualTensorHom` reads in coordinates as the constant operator
-`ProjectiveTensor.toOperator 𝕜 F₁ F₂`. -/
+/-- In preferred frames at {lean}`a`, {name}`bundleDualTensorHom` reads in coordinates as the
+constant operator {lean}`ProjectiveTensor.toOperator 𝕜 F₁ F₂`. -/
 theorem bundleDualTensorHom_inCoordinates (a x : B) (hx₁ : x ∈ (trivializationAt F₁ E₁ a).baseSet)
     (hx₂ : x ∈ (trivializationAt F₂ E₂ a).baseSet) :
     ContinuousLinearMap.inCoordinates PDual TDual (F₁ →L[𝕜] F₂) LE₁E₂ a x a x
@@ -485,8 +494,8 @@ theorem bundleDualTensorHom_inCoordinates (a x : B) (hx₁ : x ∈ (trivializati
     dual_trivializationAt_symm_apply E₁ a hx₁ φ v, Trivialization.continuousLinearEquivAt_apply,
     (trivializationAt F₂ E₂ a).apply_mk_symm hx₂]
 
-/-- The total-space map from `StrongDual 𝕜 E₁ ⊗ E₂` to `E₁ →L E₂` induced by `bundleDualTensorHom`
-is continuous. -/
+/-- The total-space map from $`\operatorname{StrongDual}(\Bbbk, E_1) \otimes E_2` to
+$`E_1 \to L E_2` induced by {name}`bundleDualTensorHom` is continuous. -/
 theorem continuous_bundleDualTensorHom :
     Continuous (fun p : TotalSpace PDual TDual ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := LE₁E₂)
       p.proj (bundleDualTensorHom p.proj p.snd)) :=
@@ -499,7 +508,7 @@ theorem continuous_bundleDualTensorHom :
 
 variable (𝕜 F₁ F₂) in
 /-- Fibrewise continuous linear equivalence
-`(StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x) ≃L[𝕜] (E₁ x →L[𝕜] E₂ x)` for finite-rank vector bundles. -/
+{lean}`(StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x) ≃L[𝕜] (E₁ x →L[𝕜] E₂ x)` for finite-rank vector bundles. -/
 def bundleDualTensorHomEquiv (x : B) : (StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x) ≃L[𝕜] (E₁ x →L[𝕜] E₂ x) :=
   have hinv : (bundleDualTensorHom (𝕜 := 𝕜) (E₁ := E₁) (E₂ := E₂) x).IsInvertible := by
     have hx₁ := mem_baseSet_trivializationAt F₁ E₁ x
@@ -529,8 +538,9 @@ def bundleDualTensorHomEquiv (x : B) : (StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ 
   (bundleDualTensorHomEquiv 𝕜 F₁ F₂ x).symm_apply_eq.2 (bundleDualTensorHomEquiv_tmul x φ w).symm
 
 variable (F₁ E₁ F₂ E₂) in
-/-- Canonical homeomorphism between the total space of `StrongDual 𝕜 E₁ ⊗ E₂` and the total space
-of the Hom bundle `E₁ →L E₂`. -/
+/-- Canonical homeomorphism between the total space of
+$`\operatorname{StrongDual}(\Bbbk, E_1) \otimes E_2` and the total space of the Hom bundle
+$`E_1 \to L E_2`. -/
 def bundleDualTensorHomHomeomorph : TotalSpace PDual TDual ≃ₜ TotalSpace (F₁ →L[𝕜] F₂) LE₁E₂ :=
   have : ∀ x, ContinuousAdd (E₁ x →L[𝕜] E₂ x) := fun _ ↦ inferInstance
   bundleHomeomorph (bundleDualTensorHomEquiv 𝕜 F₁ F₂)

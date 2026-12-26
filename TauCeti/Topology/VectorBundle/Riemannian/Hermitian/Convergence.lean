@@ -8,29 +8,33 @@ module
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence in the fibre norm of a vector bundle
 
-Let `E → B` be a vector bundle whose fibre norm is continuous on the total space
-(`TauCeti.ContinuousFiberNorm`). This file records two consequences for maps into the fibres.
+Let $`E \to B` be a vector bundle whose fibre norm is continuous on the total space
+({name}`TauCeti.ContinuousFiberNorm`). This file records two consequences for maps into the fibres.
 
-A fibrewise perturbation whose fibre norm tends to `0` does not destroy continuity
-(`ContinuousAt.add_totalSpace_of_tendsto_norm`), when the model fibre is finite-dimensional: in a
-trivialization its coordinates are bounded by a fixed multiple of its fibre norm
-(`Bundle.Trivialization.exists_eventually_norm_le_mul_norm_symm`).
+A fibrewise perturbation whose fibre norm tends to $`0` does not destroy continuity
+({forward}`ContinuousAt.add_totalSpace_of_tendsto_norm`), when the model fibre is
+finite-dimensional: in a trivialization its coordinates are bounded by a fixed multiple of its fibre
+norm ({name}`Bundle.Trivialization.exists_eventually_norm_le_mul_norm_symm`).
 
-A jointly continuous family `(y, x) ↦ t y x` of sections over a compact base converges uniformly
-in the fibre norm, `t y → t y₀` as `y → y₀` (`Continuous.eventually_forall_norm_sub_lt`): the
-fibre norm of `t y x - t y₀ x` is jointly continuous, and a jointly continuous family converges
-uniformly on compact sets (`Continuous.tendstoUniformlyOn_of_tendsto`).
+A jointly continuous family $`(y, x) \mapsto t y x` of sections over a compact base converges
+uniformly in the fibre norm, $`t y \to t y_0` as $`y \to y_0`
+({forward}`Continuous.eventually_forall_norm_sub_lt`): the fibre norm of $`t y x - t y_0 x` is
+jointly continuous, and a jointly continuous family converges uniformly on compact sets
+({name}`Continuous.tendstoUniformlyOn_of_tendsto`).
 
 ## Main results
 
-* `ContinuousAt.add_totalSpace_of_tendsto_norm`: adding a map into the fibres whose fibre norm
-  tends to `0` keeps a map into a vector bundle continuous.
-* `Continuous.eventually_forall_norm_sub_lt`: a jointly continuous family of sections over a
-  compact base converges uniformly in the fibre norm.
+* {forward}`ContinuousAt.add_totalSpace_of_tendsto_norm`: adding a map into the fibres whose fibre
+  norm tends to $`0` keeps a map into a vector bundle continuous.
+* {forward}`Continuous.eventually_forall_norm_sub_lt`: a jointly continuous family of sections over
+  a compact base converges uniformly in the fibre norm.
 -/
 
 public section
@@ -48,10 +52,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 F] [FiniteDimensional �
 
 variable (𝕜) in
 include 𝕜 in
-/-- **A fibrewise perturbation with vanishing norm keeps continuity.** Let `s` and `d` be maps into
-the fibres of a vector bundle with finite-dimensional model fibre and continuous fibre norm, over a
-common base map `b`. If `s` is continuous at `x₀` and the fibre norm of `d` tends to `0` at `x₀`,
-then `s + d` is continuous at `x₀`. -/
+/-- *A fibrewise perturbation with vanishing norm keeps continuity.* Let {lean}`s` and {lean}`d` be
+maps into the fibres of a vector bundle with finite-dimensional model fibre and continuous fibre
+norm, over a common base map {lean}`b`. If {lean}`s` is continuous at {lean}`x₀` and the fibre norm
+of {lean}`d` tends to $`0` at {lean}`x₀`, then $`s + d` is continuous at {lean}`x₀`. -/
 theorem ContinuousAt.add_totalSpace_of_tendsto_norm {X : Type*} [TopologicalSpace X] {b : X → B}
     {s d : ∀ y, E (b y)} {x₀ : X} (hs : ContinuousAt (fun y ↦ TotalSpace.mk' F (b y) (s y)) x₀)
     (hd : Tendsto (fun y ↦ ‖d y‖) (𝓝 x₀) (𝓝 0)) :
@@ -89,10 +93,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F] [∀
 
 variable (𝕜) in
 include 𝕜 in
-/-- **Uniform convergence of a jointly continuous family of sections over a compact base.** If
-`(y, x) ↦ t y x` is a jointly continuous family of sections of a vector bundle with continuous
-fibre norm over a compact base, then `t y` tends to `t y₀` uniformly in the fibre norm as
-`y → y₀`. -/
+/-- *Uniform convergence of a jointly continuous family of sections over a compact base.* If
+$`(y, x) \mapsto t y x` is a jointly continuous family of sections of a vector bundle with
+continuous fibre norm over a compact base, then $`t(y)` tends to {lean}`t y₀` uniformly in the fibre
+norm as $`y \to y_0`. -/
 theorem Continuous.eventually_forall_norm_sub_lt [CompactSpace B] {X : Type*} [TopologicalSpace X]
     {t : X → ∀ x, E x} (ht : Continuous fun q : X × B ↦ TotalSpace.mk' F q.2 (t q.1 q.2))
     (y₀ : X) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ y in 𝓝 y₀, ∀ x, ‖t y x - t y₀ x‖ < ε := by

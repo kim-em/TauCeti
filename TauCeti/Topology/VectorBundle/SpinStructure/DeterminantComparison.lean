@@ -10,35 +10,47 @@ public import TauCeti.Topology.VectorBundle.SpinStructure.OfSpin
 public import TauCeti.Topology.VectorBundle.SpinStructure.Reflection.Basic
 import TauCeti.Topology.VectorBundle.Associated.Extension
 import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines under Spin structures and orientation reversal
 
-The first Chern class `c₁(𝔰)` of a `Spinᶜ` structure `𝔰` is that of its determinant line
-`L = P ×_{det} ℂ` (`TauCeti.SpinCStructure.firstChernClass`). This file compares determinant lines
-in two situations.
+The first Chern class $`c_1(\mathfrak{s})` of a $`\mathrm{Spin}^c` structure $`\mathfrak{s}` is that
+of its determinant line $`L = P \times_{\det} \mathbb{C}`
+({name}`TauCeti.SpinCStructure.firstChernClass`). This file compares determinant lines in two
+situations.
 
-* **Spin structures.** The `Spinᶜ` structure `s.toSpinC` induced by a Spin structure `s` has
-  determinant line with the nowhere-vanishing continuous section `x ↦ [[p, 1], 1]`
-  (`TauCeti.SpinStructure.determinantLineSection`), so `c₁(s.toSpinC) = 0`
-  (`TauCeti.SpinStructure.firstChernClass_toSpinC`).
-* **Orientation changes.** The `Spinᶜ` structure `𝔰.precompIsometry f`, whose frames are those of
-  `𝔰` precomposed with an isometry `f` of `ℝⁿ`, has principal bundle `P ×_σ Spinᶜ(n)` for the
-  automorphism `σ : [g, z] ↦ [f⁻¹ g, z]` of `Spinᶜ(n)`. Since `det ∘ σ = det`, the map
-  `[p, z] ↦ [[p, 1], z]` is a well-defined continuous fibrewise isomorphism of determinant lines,
-  so `c₁(𝔰.precompIsometry f) = c₁(𝔰)` (`TauCeti.SpinCStructure.firstChernClass_precompIsometry`).
-  In particular the orientation reversal has the same first Chern class
-  (`TauCeti.SpinCStructure.firstChernClass_reverse`).
+* *Spin structures.* The $`\mathrm{Spin}^c` structure {name}`TauCeti.SpinStructure.toSpinC` of $`s`
+  induced by a Spin structure $`s` has determinant line with the nowhere-vanishing continuous
+  section $`x \mapsto [[p, 1], 1]` ({name}`TauCeti.SpinStructure.determinantLineSection`), so $`c_1`
+  of {name}`TauCeti.SpinStructure.toSpinC` of $`s` is $`0`
+  ({forward}`TauCeti.SpinStructure.firstChernClass_toSpinC`).
+* *Orientation changes.* The $`\mathrm{Spin}^c` structure $`\mathfrak{s}` precomposed with $`f`,
+  whose frames are those of $`\mathfrak{s}` precomposed with an isometry $`f` of $`\mathbb{R}^n`,
+  has principal bundle $`P \times_\sigma \mathrm{Spin}^c(n)` for the automorphism
+  $`\sigma : [g, z] \mapsto [f^{-1} g, z]` of $`\mathrm{Spin}^c(n)`. Since
+  $`\det \circ \sigma = \det`, the map $`[p, z] \mapsto [[p, 1], z]` is a well-defined continuous
+  fibrewise isomorphism of determinant lines, so $`c_1` of
+  {name}`TauCeti.SpinCStructure.precompIsometry` of $`\mathfrak{s}` and $`f` equals
+  $`c_1(\mathfrak{s})` ({forward}`TauCeti.SpinCStructure.firstChernClass_precompIsometry`). In
+  particular the orientation reversal has the same first Chern class
+  ({forward}`TauCeti.SpinCStructure.firstChernClass_reverse`).
 
 ## Main results
 
-* `TauCeti.SpinStructure.firstChernClass_toSpinC`: `c₁(s.toSpinC) = 0`.
-* `TauCeti.SpinCStructure.firstChernClass_precompIsometry`: `c₁(𝔰.precompIsometry f) = c₁(𝔰)`.
-* `TauCeti.SpinCStructure.firstChernClass_reverse`: `c₁(𝔰.reverse) = c₁(𝔰)`.
+* {forward}`TauCeti.SpinStructure.firstChernClass_toSpinC`: $`c_1` of
+  {name}`TauCeti.SpinStructure.toSpinC` of $`s` is $`0`.
+* {forward}`TauCeti.SpinCStructure.firstChernClass_precompIsometry`: $`c_1` of
+  {name}`TauCeti.SpinCStructure.precompIsometry` of $`\mathfrak{s}` and $`f` equals
+  $`c_1(\mathfrak{s})`.
+* {forward}`TauCeti.SpinCStructure.firstChernClass_reverse`: $`c_1` of
+  {name}`TauCeti.SpinCStructure.reverse` of $`\mathfrak{s}` equals $`c_1(\mathfrak{s})`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -56,9 +68,10 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} {E : X → Type}
   [∀ x, InnerProductSpace ℝ (E x)] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E]
   [VectorBundle ℝ F E] {n : ℕ} [NeZero n]
 
-/-- **The determinant class of a Spin structure vanishes**: the `Spinᶜ` structure induced by a
-Spin structure has first Chern class `0`, since its determinant line has the nowhere-vanishing
-continuous section `x ↦ [[p, 1], 1]` (`TauCeti.SpinStructure.determinantLineSection`). -/
+/-- *The determinant class of a Spin structure vanishes*: the $`\mathrm{Spin}^c` structure induced
+by a Spin structure has first Chern class $`0`, since its determinant line has the nowhere-vanishing
+continuous section $`x \mapsto [[p, 1], 1]` ({name}`TauCeti.SpinStructure.determinantLineSection`).
+-/
 @[simp]
 theorem SpinStructure.firstChernClass_toSpinC (s : SpinStructure F E n) :
     s.toSpinC.firstChernClass = 0 := by
@@ -74,27 +87,29 @@ local notation "hQ" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCli
 variable (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0))
   (s : SpinCStructure F E n)
 
-/-- The automorphism `σ : [g, z] ↦ [f⁻¹ g, z]` of `Spinᶜ(n)` does not change the action on the
-determinant model, since `det ∘ σ = det`. -/
+/-- The automorphism $`\sigma : [g, z] \mapsto [f^{-1} g, z]` of $`\mathrm{Spin}^c(n)` does not
+change the action on the determinant model, since $`\det \circ \sigma = \det`. -/
 private theorem precompIsometryHom_smul (g : spinCGroup (realCliffordForm n 0) hQ)
     (w : DeterminantModel n) : g • w = precompIsometryHom f g • w :=
   DeterminantModel.toComplex.injective (by
     rw [DeterminantModel.toComplex_smul, DeterminantModel.toComplex_smul,
       QuadraticMap.Isometry.det_spinCGroupMap])
 
-/-- The comparison `[p, z] ↦ [[p, 1], z]` from the determinant line of `s` to that of
-`s.precompIsometry f`, at a fibre: the inverse of the identification
-`PrincipalBundle.Extend.associatedContinuousLinearEquiv` of associated bundles of an extended
+/-- The comparison $`[p, z] \mapsto [[p, 1], z]` from the determinant line of {lean}`s` to that of
+{lean}`s.precompIsometry f`, at a fibre: the inverse of the identification
+{name}`PrincipalBundle.Extend.associatedContinuousLinearEquiv` of associated bundles of an extended
 principal bundle. -/
 private def determinantLinePrecompEquiv (x : X) :
     s.determinantLine x ≃L[ℂ] (s.precompIsometry f).determinantLine x :=
   (PrincipalBundle.Extend.associatedContinuousLinearEquiv ℂ (P := s.P) (precompIsometryHom f)
     (continuous_precompIsometryHom f) (precompIsometryHom_smul f) x).symm
 
-/-- **The first Chern class is unchanged by precomposing with an isometry**: for an isometry `f`
-of `ℝⁿ`, `c₁(s.precompIsometry f) = c₁(s)`. The automorphism `[g, z] ↦ [f⁻¹ g, z]` of `Spinᶜ(n)`
-through which `s.precompIsometry f` is built preserves the determinant character, so
-`[p, z] ↦ [[p, 1], z]` is a continuous fibrewise isomorphism of determinant lines. -/
+/-- *The first Chern class is unchanged by precomposing with an isometry*: for an isometry {lean}`f`
+of $`\mathbb{R}^n`,
+{lean}`(s.precompIsometry f).firstChernClass = s.firstChernClass`. The automorphism
+$`[g, z] \mapsto [f^{-1} g, z]` of $`\mathrm{Spin}^c(n)` through which {lean}`s.precompIsometry f`
+is built preserves the determinant character, so $`[p, z] \mapsto [[p, 1], z]` is a continuous
+fibrewise isomorphism of determinant lines. -/
 @[simp]
 theorem firstChernClass_precompIsometry :
     (s.precompIsometry f).firstChernClass = s.firstChernClass := by
@@ -105,7 +120,8 @@ theorem firstChernClass_precompIsometry :
     (precompIsometryHom f) (continuous_precompIsometryHom f)
     (precompIsometryHom_smul f)
 
-/-- **Orientation reversal does not change the first Chern class**: `c₁(s.reverse) = c₁(s)`. -/
+/-- *Orientation reversal does not change the first Chern class*: $`c_1` of {lean}`s.reverse` equals
+$`c_1(s)`. -/
 theorem firstChernClass_reverse : s.reverse.firstChernClass = s.firstChernClass :=
   firstChernClass_precompIsometry _ s
 

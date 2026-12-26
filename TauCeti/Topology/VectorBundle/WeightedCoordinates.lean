@@ -9,11 +9,13 @@ public import TauCeti.Topology.VectorBundle.Countable
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 
+set_option doc.verso true
+
 /-!
 # Locally finite weighted orthonormal coordinates
 
 A partition of unity and local orthonormal frames give a fibrewise linear injection into
-finitely supported coordinate blocks. The block of colour `i` is the inverse frame multiplied
+finitely supported coordinate blocks. The block of colour $`i` is the inverse frame multiplied
 by the square root of the weight. Its squared norm is the weight times the squared fibre norm,
 so the sum of squared block norms is exactly the squared fibre norm.
 
@@ -28,7 +30,7 @@ indexed partition of unity. The same positive-set hypothesis suffices for the or
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5, in particular Lemma 5.9.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5, in particular Lemma 5.9.
 -/
 
 public noncomputable section
@@ -49,7 +51,7 @@ variable {𝕜 B F V ι : Type*} [RCLike 𝕜] [TopologicalSpace B]
   (c : Module.Basis (Fin r) 𝕜 F) (b : OrthonormalBasis (Fin r) 𝕜 V)
 
 /-- Square-root-weighted orthonormal coordinates, with finite support in the chart indices.
-The frames are the Gram–Schmidt frames of `e`, using the preferred bundle chart outside its
+The frames are the Gram–Schmidt frames of {lean}`e`, using the preferred bundle chart outside its
 domain; a zero weight makes that extension immaterial. -/
 def weightedFrameCoordinates (x : B) : E x →ₗ[𝕜] (ι →₀ V) where
   toFun v := Finsupp.ofSupportFinite
@@ -61,18 +63,19 @@ def weightedFrameCoordinates (x : B) : E x →ₗ[𝕜] (ι →₀ V) where
   map_add' v w := by ext i; simp [map_add, smul_add]
   map_smul' a v := by ext i; simp [smul_smul, mul_comm]
 
-/-- The block indexed by `i` is the inverse orthonormal frame scaled by `sqrt (ρ i x)`. -/
+/-- The block indexed by {lean}`i` is the inverse orthonormal frame scaled by
+$`\operatorname{sqrt}(\rho(i, x))`. -/
 @[simp]
 theorem weightedFrameCoordinates_apply (x : B) (v : E x) (i : ι) :
     ρ.weightedFrameCoordinates e c b x v i =
       (Real.sqrt (ρ i x) : 𝕜) • ((e i).orthonormalFrameAt c b x).symm v := (rfl)
 
-/-- Every coordinate block has norm `sqrt (ρ i x) * ‖v‖`, including at zero weights. -/
+/-- Every coordinate block has norm {lean}`Real.sqrt (ρ i x) * ‖v‖`, including at zero weights. -/
 theorem norm_weightedFrameCoordinates_apply (x : B) (v : E x) (i : ι) :
     ‖ρ.weightedFrameCoordinates e c b x v i‖ = Real.sqrt (ρ i x) * ‖v‖ := by
   simp [norm_smul, abs_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- The squared norm of a coordinate block is its partition weight times `‖v‖²`. -/
+/-- The squared norm of a coordinate block is its partition weight times $`\|v\|^2`. -/
 theorem norm_weightedFrameCoordinates_apply_sq (x : B) (v : E x) (i : ι) :
     ‖ρ.weightedFrameCoordinates e c b x v i‖ ^ 2 = ρ i x * ‖v‖ ^ 2 := by
   rw [norm_weightedFrameCoordinates_apply, mul_pow, Real.sq_sqrt (ρ.nonneg i x)]

@@ -14,37 +14,46 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Analysis.InnerProductSpace.Complex.Basic
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.Bounds
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gram operator of a Hermitian metric in a trivialization
 
-Let `E` be a complex vector bundle whose fibres carry real inner products depending continuously
-on the base point (`IsContinuousRiemannianBundle`) and invariant under multiplication by `i`, the
-real parts of the Hermitian metrics `⟪u, w⟫_ℂ = ⟪u, w⟫ - i ⟪u, i w⟫`
-(`Module.Dual.extendRCLike` of `innerₗ`, `TauCeti.conj_extendRCLike_innerₗ`). Read through a
-trivialization `t` with model fibre a finite-dimensional complex inner product space `V`, the
-Hermitian metric at `x` is the sesquilinear form `(v, w) ↦ ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ` on `V`. This file
-represents it by an operator on `V`, its **Gram operator** `G x`:
+Let $`E` be a complex vector bundle whose fibres carry real inner products depending continuously on
+the base point ({name}`IsContinuousRiemannianBundle`) and invariant under multiplication by $`i`,
+the real parts of the Hermitian metrics
+$`\langle u, w\rangle_{\mathbb{C}} = \langle u, w\rangle - i \langle u, i w\rangle`
+({name}`Module.Dual.extendRCLike` of {name}`innerₗ`, {name}`TauCeti.conj_extendRCLike_innerₗ`). Read
+through a trivialization $`t` with model fibre a finite-dimensional complex inner product space
+$`V`, the Hermitian metric at $`x` is the sesquilinear form
+$`(v, w) \mapsto \langle t_x^{-1}(v), t_x^{-1}(w)\rangle_{\mathbb{C}}` on $`V`. This file represents
+it by an operator on $`V`, its *Gram operator* $`G(x)`:
 
-`⟪v, G x w⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ`,
+$`\langle v, G(x)(w)\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle_{\mathbb{C}}`,
 
-and shows that `G` can be chosen continuous on the base set of `t`
-(`Bundle.Trivialization.exists_continuousOn_inner_apply_eq`). In an orthonormal basis `(bᵢ)` of
-`V`, `G x w = ∑ᵢ ⟪t⁻¹ₓ bᵢ, t⁻¹ₓ w⟫_ℂ bᵢ`, whose coefficients are real inner products of
-continuous sections of `E` (`ContinuousOn.inner_bundle`).
+and shows that $`G` can be chosen continuous on the base set of $`t`
+({forward}`Bundle.Trivialization.exists_continuousOn_inner_apply_eq`). In an orthonormal basis
+$`(b_i)` of $`V`, $`G(x)(w) = \sum_i \langle t_x^{-1}(b_i), t_x^{-1}(w)\rangle_{\mathbb{C}} \, b_i`,
+whose coefficients are real inner products of continuous sections of $`E`
+({name}`ContinuousOn.inner_bundle`).
 
 Any such representing operator has real part the fibre metric,
-`re ⟪G x w, v⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫` (`Bundle.Trivialization.re_inner_apply_eq_of_inner_apply_eq`),
-and is self-adjoint (`Bundle.Trivialization.isSelfAdjoint_of_inner_apply_eq`). A continuous family
-of them is uniformly positive on every compact subset `K` of the base set:
-`γ ‖v‖ ^ 2 ≤ re ⟪G x v, v⟫_ℂ` for some `γ > 0` and all `x ∈ K`
-(`Bundle.Trivialization.exists_pos_mul_le_re_inner_of_inner_apply_eq`), by compactness of `K`
-times the unit sphere of `V`.
+$`\operatorname{re} \langle G(x)(w), v\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle`
+({forward}`Bundle.Trivialization.re_inner_apply_eq_of_inner_apply_eq`), and is self-adjoint
+({forward}`Bundle.Trivialization.isSelfAdjoint_of_inner_apply_eq`). A continuous family of them is
+uniformly positive on every compact subset $`K` of the base set:
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(x)(v), v\rangle_{\mathbb{C}}` for some
+$`\gamma > 0` and all $`x \in K`
+({forward}`Bundle.Trivialization.exists_pos_mul_le_re_inner_of_inner_apply_eq`), by compactness of
+$`K` times the unit sphere of $`V`.
 
-The Gram operator turns statements about the Hermitian metric of `E` into statements about
-operators on the fixed space `V`. For instance, a fibrewise endomorphism `σ x` of `E` read in the
-trivialization as `A x = tₓ ∘ σ x ∘ t⁻¹ₓ` is symmetric for the Hermitian metric exactly when
-`G x ∘ A x` is self-adjoint on `V`, and positive exactly when `G x ∘ A x` is.
+The Gram operator turns statements about the Hermitian metric of $`E` into statements about
+operators on the fixed space $`V`. For instance, a fibrewise endomorphism $`\sigma x` of $`E` read
+in the trivialization as $`A x = t_x \circ \sigma x \circ t^{-1}_x` is symmetric for the Hermitian
+metric exactly when $`G x \circ A x` is self-adjoint on $`V`, and positive exactly when
+$`G x \circ A x` is.
 -/
 
 public section
@@ -61,13 +70,15 @@ variable {B : Type*} [TopologicalSpace B] {V : Type*} [NormedAddCommGroup V]
   [FiberBundle V E] [VectorBundle ℝ V E] [VectorBundle ℂ V E]
   (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
 
-/-- **The Gram operator of a Hermitian metric in a trivialization.** Let the fibres of the complex
-vector bundle `E` carry real inner products depending continuously on the base point and invariant
-under multiplication by `i`, and let `t` be a trivialization whose model fibre `V` is a
-finite-dimensional complex inner product space. There is a family of operators `G x` on `V`,
-continuous on the base set of `t`, representing the Hermitian metric
-`⟪u, w⟫_ℂ = ⟪u, w⟫ - i ⟪u, i w⟫` read through `t`: `⟪v, G x w⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ` for all
-`x` in the base set and `v`, `w ∈ V`. -/
+/-- *The Gram operator of a Hermitian metric in a trivialization.* Let the fibres of the complex
+vector bundle {lean}`E` carry real inner products depending continuously on the base point and
+invariant under multiplication by $`i`, and let {lean}`t` be a trivialization whose model fibre
+{lean}`V` is a finite-dimensional complex inner product space. There is a family of operators
+$`G(x)` on {lean}`V`, continuous on the base set of {lean}`t`, representing the Hermitian metric
+$`\langle u, w\rangle_{\mathbb{C}} = \langle u, w\rangle - i \langle u, i w\rangle` read through
+{lean}`t`:
+$`\langle v, G(x)(w)\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle_{\mathbb{C}}` for
+all $`x` in the base set and $`v`, $`w \in V`. -/
 theorem exists_continuousOn_inner_apply_eq [IsContinuousRiemannianBundle V E]
     (hE : ∀ x (u w : E x), ⟪Complex.I • u, Complex.I • w⟫_ℝ = ⟪u, w⟫_ℝ) :
     ∃ G : B → V →L[ℂ] V, ContinuousOn G t.baseSet ∧ ∀ x ∈ t.baseSet, ∀ v w : V,
@@ -110,9 +121,12 @@ theorem exists_continuousOn_inner_apply_eq [IsContinuousRiemannianBundle V E]
 
 omit [FiniteDimensional ℂ V] [FiberBundle V E] [VectorBundle ℝ V E] [VectorBundle ℂ V E]
   [MemTrivializationAtlas t] in
-/-- The real part of the Hermitian metric read through `t` by an operator `G` on `V` is the fibre
-metric: if `⟪v, G w⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ` for all `v`, `w`, then
-`re ⟪G w, v⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫`. -/
+/-- The real part of the Hermitian metric read through {lean}`t` by an operator {lean}`G` on
+{lean}`V` is the fibre metric: if
+$`\langle v, G(w)\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle_{\mathbb{C}}` for
+all {lean}`v`, {lean}`w`, then
+$`\operatorname{re} \langle G(w), v\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle`.
+-/
 theorem re_inner_apply_eq_of_inner_apply_eq {x : B} {G : V →L[ℂ] V}
     (hG : ∀ v w : V, ⟪v, G w⟫_ℂ =
       Module.Dual.extendRCLike (𝕜 := ℂ) (innerₗ (E x) (t.symm x v)) (t.symm x w)) (v w : V) :
@@ -120,9 +134,9 @@ theorem re_inner_apply_eq_of_inner_apply_eq {x : B} {G : V →L[ℂ] V}
   rw [inner_re_symm, hG, RCLike.re_to_complex, TauCeti.re_extendRCLike_innerₗ]
 
 omit [FiberBundle V E] [VectorBundle ℝ V E] [VectorBundle ℂ V E] [MemTrivializationAtlas t] in
-/-- An operator `G` on `V` representing the Hermitian metric read through `t`,
-`⟪v, G w⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ`, is self-adjoint when the fibre metric at `x` is invariant under
-multiplication by `i`. -/
+/-- An operator {lean}`G` on {lean}`V` representing the Hermitian metric read through {lean}`t`,
+$`\langle v, G(w)\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle_{\mathbb{C}}`, is
+self-adjoint when the fibre metric at {lean}`x` is invariant under multiplication by $`i`. -/
 theorem isSelfAdjoint_of_inner_apply_eq {x : B}
     (hE : ∀ u w : E x, ⟪Complex.I • u, Complex.I • w⟫_ℝ = ⟪u, w⟫_ℝ) {G : V →L[ℂ] V}
     (hG : ∀ v w : V, ⟪v, G w⟫_ℂ =
@@ -133,10 +147,12 @@ theorem isSelfAdjoint_of_inner_apply_eq {x : B}
       TauCeti.conj_extendRCLike_innerₗ hE]
 
 omit [VectorBundle ℝ V E] in
-/-- **Uniform positivity of the Gram operator.** If operators `G x` on `V`, continuous on the base
-set of `t`, represent the Hermitian metric read through `t`,
-`⟪v, G x w⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ`, then they are uniformly positive on every compact subset `K`
-of the base set: `γ ‖v‖ ^ 2 ≤ re ⟪G x v, v⟫_ℂ` for some `γ > 0`, all `x ∈ K` and all `v`. -/
+/-- *Uniform positivity of the Gram operator.* If operators $`G(x)` on {lean}`V`, continuous on the
+base set of {lean}`t`, represent the Hermitian metric read through {lean}`t`,
+$`\langle v, G(x)(w)\rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w)\rangle_{\mathbb{C}}`,
+then they are uniformly positive on every compact subset {lean}`K` of the base set:
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(x)(v), v\rangle_{\mathbb{C}}` for some
+$`\gamma > 0`, all $`x \in K` and all $`v`. -/
 theorem exists_pos_mul_le_re_inner_of_inner_apply_eq {G : B → V →L[ℂ] V}
     (hGc : ContinuousOn G t.baseSet) (hG : ∀ x ∈ t.baseSet, ∀ v w : V, ⟪v, G x w⟫_ℂ =
       Module.Dual.extendRCLike (𝕜 := ℂ) (innerₗ (E x) (t.symm x v)) (t.symm x w))

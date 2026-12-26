@@ -11,25 +11,34 @@ public import TauCeti.Analysis.Normed.Module.TensorProduct.FiniteDimension
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Map
 public import TauCeti.Topology.Algebra.Module.ModuleTopology
 public import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of finite-rank topological vector bundles
 
-Given finite-rank vector bundles `E₁` and `E₂` over `B` with model fibres `F₁` and `F₂` over a
-complete nontrivially normed field `𝕜`, this file constructs the `VectorBundle` structure on
-`fun x ↦ E₁ x ⊗[𝕜] E₂ x`, modelled on `TauCeti.ProjectiveTensor 𝕜 F₁ F₂`, together with induced
-trivializations (`Bundle.Trivialization.tensorProduct`), coordinate expressions
-(`TensorProduct.inCoordinates`), the fibrewise pure-tensor maps `TauCeti.bundleTmul` and
-`TauCeti.bundleTmulRight`, and continuity of `TauCeti.bundleTmul` and pure-tensor sections.
+Given finite-rank vector bundles $`E_1` and $`E_2` over $`B` with model fibres $`F_1` and $`F_2`
+over a complete nontrivially normed field $`\mathbb{k}`, this file constructs the
+{name}`VectorBundle` structure on $`x \mapsto E_1(x) \otimes_{\mathbb{k}} E_2(x)`, modelled on the
+projective tensor product $`F_1 \otimes_{\mathbb{k}} F_2` ({name}`TauCeti.ProjectiveTensor`),
+together with induced trivializations ({forward}`Bundle.Trivialization.tensorProduct`), coordinate
+expressions ({forward}`TensorProduct.inCoordinates`), the fibrewise pure-tensor maps
+{forward}`TauCeti.bundleTmul` and {forward}`TauCeti.bundleTmulRight`, and continuity of
+{forward}`TauCeti.bundleTmul` and pure-tensor sections.
 
-Each fibre `E₁ x ⊗[𝕜] E₂ x` is assumed to carry `IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)`; opening
-`TauCeti.ModuleTopology` equips every `M ⊗[𝕜] N` with `moduleTopology 𝕜 (M ⊗[𝕜] N)` by default.
+Each fibre $`E_1 x \otimes_{\mathbb{k}} E_2 x` is assumed to carry the {name}`IsModuleTopology`
+instance $`\operatorname{IsModuleTopology}(\mathbb{k}, E_1(x) \otimes_{\mathbb{k}} E_2(x))`; opening
+TauCeti.ModuleTopology equips every $`M \otimes_{\mathbb{k}} N` with
+$`\operatorname{moduleTopology}(\mathbb{k}, M \otimes_{\mathbb{k}} N)` by default
+(the scoped instance
+{name}`TauCeti.ModuleTopology.instTopologicalSpaceTensorProduct`).
 
 The prebundle and coordinate-change construction follows Mathlib's
-`Mathlib.Topology.VectorBundle.Hom` by Floris van Doorn and Heather Macbeth.
+{module}`Mathlib.Topology.VectorBundle.Hom` by Floris van Doorn and Heather Macbeth.
 
 ## References
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1; J. M. Lee, *Smooth Manifolds* (2nd ed.), Ch. 12.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1; J. M. Lee, _Smooth Manifolds_ (2nd ed.), Ch. 12.
 -/
 
 public section
@@ -49,8 +58,9 @@ variable {𝕜 B₁ B₂ : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpa
   [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [∀ x, TopologicalSpace (E₂ x)]
   [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- Coordinate expression of a tensor in `E₁ x ⊗[𝕜] E₂ y` with respect to the preferred
-trivializations centred at `x₀` and `y₀`, valued in `TauCeti.ProjectiveTensor 𝕜 F₁ F₂`. -/
+/-- Coordinate expression of a tensor in {lean}`E₁ x ⊗[𝕜] E₂ y` with respect to the preferred
+trivializations centred at {lean}`x₀` and {lean}`y₀`, valued in
+{lean}`TauCeti.ProjectiveTensor 𝕜 F₁ F₂`. -/
 def inCoordinates (x₀ x : B₁) (y₀ y : B₂) :
     E₁ x ⊗[𝕜] E₂ y →ₗ[𝕜] TauCeti.ProjectiveTensor 𝕜 F₁ F₂ :=
   (TauCeti.ProjectiveTensor.linearEquiv 𝕜 F₁ F₂).symm.toLinearMap ∘ₗ _root_.TensorProduct.map
@@ -99,7 +109,9 @@ section CoordChangeDef
 variable [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLinear 𝕜] [e₂'.IsLinear 𝕜]
 
 /-- Transition operator between two tensor-product pretrivializations, given on the model fibre
-`ProjectiveTensor 𝕜 F₁ F₂` by `ProjectiveTensor.mapL` of the factor coordinate changes. -/
+{lean}`TauCeti.ProjectiveTensor 𝕜 F₁ F₂` by
+{name (full := TauCeti.ProjectiveTensor.mapL)}`ProjectiveTensor.mapL` of the factor coordinate
+changes. -/
 def tensorProductCoordChange (b : B) : PF₁F₂ →L[𝕜] PF₁F₂ :=
   TauCeti.ProjectiveTensor.mapL
     (e₁.coordChangeL 𝕜 e₁' b : F₁ →L[𝕜] F₁) (e₂.coordChangeL 𝕜 e₂' b : F₂ →L[𝕜] F₂)
@@ -121,8 +133,8 @@ variable {𝕜 e₁ e₁' e₂ e₂'}
   [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- The tensor-product transition operator `tensorProductCoordChange` is continuous on the common
-base set of the four factor trivializations. -/
+/-- The tensor-product transition operator {name}`tensorProductCoordChange` is continuous on the
+common base set of the four factor trivializations. -/
 theorem continuousOn_tensorProductCoordChange
     [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
     [MemTrivializationAtlas e₂] [MemTrivializationAtlas e₂'] :
@@ -139,8 +151,10 @@ end CoordChangeContinuity
 
 variable [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLinear 𝕜] [e₂'.IsLinear 𝕜]
 
-/-- Induced pretrivialization of `fun x ↦ E₁ x ⊗[𝕜] E₂ x` from trivializations `e₁` and `e₂`,
-acting on fibres by `TensorProduct.map` of `e₁.linearMapAt` and `e₂.linearMapAt`. -/
+/-- Induced pretrivialization of {lean}`fun x ↦ E₁ x ⊗[𝕜] E₂ x` from trivializations {lean}`e₁` and
+{lean}`e₂`, acting on fibres by {name}`TensorProduct.map` of {lean}`e₁.linearMapAt 𝕜` and
+{lean}`e₂.linearMapAt 𝕜`.
+-/
 def tensorProduct : Pretrivialization PF₁F₂ (π PF₁F₂ TE₁E₂) where
   toFun p := ⟨p.proj, ⟨_root_.TensorProduct.map (e₁.linearMapAt 𝕜 p.proj)
       (e₂.linearMapAt 𝕜 p.proj) p.snd⟩⟩
@@ -214,8 +228,8 @@ variable (F₁ E₁ F₂ E₂)
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
 
-/-- `VectorPrebundle` collating the tensor-product pretrivializations of two finite-rank vector
-bundles over a complete nontrivially normed field. -/
+/-- {name}`VectorPrebundle` collating the tensor-product pretrivializations of two finite-rank
+vector bundles over a complete nontrivially normed field. -/
 def Bundle.TensorProduct.vectorPrebundle : VectorPrebundle 𝕜 PF₁F₂ TE₁E₂ where
   pretrivializationAtlas := {e | ∃ (e₁ : Trivialization F₁ (π F₁ E₁))
     (e₂ : Trivialization F₂ (π F₂ E₂)) (_ : MemTrivializationAtlas e₁)
@@ -250,7 +264,7 @@ def Bundle.TensorProduct.vectorPrebundle : VectorPrebundle 𝕜 PF₁F₂ TE₁E
       | add _ _ hx hy => simp [hx, hy]
     exact heq ▸ isInducing_const_prod.mpr φ.toHomeomorph.isInducing
 
-/-- Membership in the pretrivialization atlas of `Bundle.TensorProduct.vectorPrebundle`. -/
+/-- Membership in the pretrivialization atlas of {name}`Bundle.TensorProduct.vectorPrebundle`. -/
 theorem Bundle.TensorProduct.mem_pretrivializationAtlas_iff
     {e : Pretrivialization PF₁F₂ (π PF₁F₂ TE₁E₂)} :
     e ∈ (Bundle.TensorProduct.vectorPrebundle 𝕜 F₁ E₁ F₂ E₂).pretrivializationAtlas ↔
@@ -258,19 +272,21 @@ theorem Bundle.TensorProduct.mem_pretrivializationAtlas_iff
         (_ : MemTrivializationAtlas e₁) (_ : MemTrivializationAtlas e₂),
           e = Pretrivialization.tensorProduct 𝕜 e₁ e₂ := Iff.rfl
 
-/-- Total-space topology on `fun x ↦ E₁ x ⊗[𝕜] E₂ x` for finite-rank vector bundles `E₁` and `E₂`
-whose tensor fibres carry the `𝕜`-module topology. -/
+/-- Total-space topology on {lean}`fun x ↦ E₁ x ⊗[𝕜] E₂ x` for finite-rank vector bundles {lean}`E₁`
+and {lean}`E₂` whose tensor fibres carry the {lean}`𝕜`-module topology. -/
 instance Bundle.TensorProduct.topologicalSpaceTotalSpace :
     TopologicalSpace (TotalSpace PF₁F₂ TE₁E₂) :=
   (Bundle.TensorProduct.vectorPrebundle 𝕜 F₁ E₁ F₂ E₂).totalSpaceTopology
 
-/-- `FiberBundle` structure on `fun x ↦ E₁ x ⊗[𝕜] E₂ x` modelled on `ProjectiveTensor 𝕜 F₁ F₂`
-for finite-rank vector bundles `E₁` and `E₂` whose tensor fibres carry the `𝕜`-module topology. -/
+/-- {name}`FiberBundle` structure on {lean}`fun x ↦ E₁ x ⊗[𝕜] E₂ x` modelled on
+{lean}`TauCeti.ProjectiveTensor 𝕜 F₁ F₂` for finite-rank vector bundles {lean}`E₁` and {lean}`E₂`
+whose tensor fibres carry the {lean}`𝕜`-module topology. -/
 instance Bundle.TensorProduct.fiberBundle : FiberBundle PF₁F₂ TE₁E₂ :=
   (Bundle.TensorProduct.vectorPrebundle 𝕜 F₁ E₁ F₂ E₂).toFiberBundle
 
-/-- `VectorBundle` structure on `fun x ↦ E₁ x ⊗[𝕜] E₂ x` modelled on `ProjectiveTensor 𝕜 F₁ F₂`
-for finite-rank vector bundles `E₁` and `E₂` whose tensor fibres carry the `𝕜`-module topology. -/
+/-- {name}`VectorBundle` structure on {lean}`fun x ↦ E₁ x ⊗[𝕜] E₂ x` modelled on
+{lean}`TauCeti.ProjectiveTensor 𝕜 F₁ F₂` for finite-rank vector bundles {lean}`E₁` and {lean}`E₂`
+whose tensor fibres carry the {lean}`𝕜`-module topology. -/
 instance Bundle.TensorProduct.vectorBundle : VectorBundle 𝕜 PF₁F₂ TE₁E₂ :=
   (Bundle.TensorProduct.vectorPrebundle 𝕜 F₁ E₁ F₂ E₂).toVectorBundle
 
@@ -278,7 +294,8 @@ section TrivializationAPI
 
 variable {F₁ E₁ F₂ E₂} [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂]
 
-/-- Trivialization of `fun x ↦ E₁ x ⊗[𝕜] E₂ x` induced by atlas trivializations `e₁` and `e₂`. -/
+/-- Trivialization of {lean}`fun x ↦ E₁ x ⊗[𝕜] E₂ x` induced by atlas trivializations {lean}`e₁` and
+{lean}`e₂`. -/
 def Bundle.Trivialization.tensorProduct : Trivialization PF₁F₂ (π PF₁F₂ TE₁E₂) :=
   VectorPrebundle.trivializationOfMemPretrivializationAtlas _ ⟨e₁, e₂, he₁, he₂, rfl⟩
 
@@ -289,8 +306,8 @@ instance Bundle.TensorProduct.memTrivializationAtlas :
   out := ⟨_, ⟨e₁, e₂, inferInstance, inferInstance, rfl⟩, rfl⟩
 
 omit he₁ he₂ in
-/-- **The atlas of `E₁ ⊗ E₂`.** Every atlas trivialization of the tensor-product bundle is the
-tensor product of atlas trivializations of `E₁` and `E₂`. -/
+/-- *The atlas of $`E_1 \otimes E_2`.* Every atlas trivialization of the tensor-product bundle is
+the tensor product of atlas trivializations of {lean}`E₁` and {lean}`E₂`. -/
 theorem Bundle.TensorProduct.exists_eq_tensorProduct (e : Trivialization PF₁F₂ (π PF₁F₂ TE₁E₂))
     [he : MemTrivializationAtlas e] :
     ∃ (t₁ : Trivialization F₁ (π F₁ E₁)) (_ : MemTrivializationAtlas t₁)
@@ -303,7 +320,7 @@ theorem Bundle.TensorProduct.exists_eq_tensorProduct (e : Trivialization PF₁F�
 variable {𝕜 e₁ e₂}
 
 /-- Every trivialization in the atlas of the tensor-product bundle is the tensor product
-`Bundle.Trivialization.tensorProduct` of two atlas trivializations. -/
+{name}`Bundle.Trivialization.tensorProduct` of two atlas trivializations. -/
 theorem Bundle.TensorProduct.exists_eq_tensorProduct_of_memTrivializationAtlas
     {e : Trivialization PF₁F₂ (π PF₁F₂ TE₁E₂)} (he : MemTrivializationAtlas e) :
     ∃ (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
@@ -352,14 +369,14 @@ namespace TauCeti
 
 variable {𝕜 F₁ E₁ F₂ E₂}
 
-/-- The preferred trivialization of `E₁ ⊗ E₂` at `x₀` is the tensor product of the preferred
-trivializations of `E₁` and `E₂` at `x₀`. -/
+/-- The preferred trivialization of $`E_1 \otimes E_2` at {lean}`x₀` is the tensor product of the
+preferred trivializations of {lean}`E₁` and {lean}`E₂` at {lean}`x₀`. -/
 theorem tensorProduct_trivializationAt (x₀ : B) :
     trivializationAt PF₁F₂ TE₁E₂ x₀ =
       (trivializationAt F₁ E₁ x₀).tensorProduct 𝕜 (trivializationAt F₂ E₂ x₀) := (rfl)
 
-/-- Applying the preferred trivialization of `E₁ ⊗ E₂` at `x₀` reads the fibre component via
-`TensorProduct.inCoordinates`. -/
+/-- Applying the preferred trivialization of $`E_1 \otimes E_2` at {lean}`x₀` reads the fibre
+component via {name}`TensorProduct.inCoordinates`. -/
 theorem tensorProduct_trivializationAt_apply (x₀ : B) (p : TotalSpace PF₁F₂ TE₁E₂) :
     trivializationAt PF₁F₂ TE₁E₂ x₀ p =
       ⟨p.proj, TensorProduct.inCoordinates F₁ E₁ F₂ E₂ x₀ p.proj x₀ p.proj p.snd⟩ := by
@@ -378,8 +395,8 @@ theorem tensorProduct_trivializationAt_apply (x₀ : B) (p : TotalSpace PF₁F�
     (trivializationAt PF₁F₂ TE₁E₂ x₀).baseSet =
       (trivializationAt F₁ E₁ x₀).baseSet ∩ (trivializationAt F₂ E₂ x₀).baseSet := (rfl)
 
-/-- The inverse of the preferred trivialization of `E₁ ⊗ E₂` at `x₀` sends a pure tensor to the
-pure tensor of the factor inverse trivializations. -/
+/-- The inverse of the preferred trivialization of $`E_1 \otimes E_2` at {lean}`x₀` sends a pure
+tensor to the pure tensor of the factor inverse trivializations. -/
 theorem tensorProduct_trivializationAt_symm_apply_tmul {x₀ x : B}
     (hx₁ : x ∈ (trivializationAt F₁ E₁ x₀).baseSet) (hx₂ : x ∈ (trivializationAt F₂ E₂ x₀).baseSet)
     (v : F₁) (w : F₂) : (trivializationAt PF₁F₂ TE₁E₂ x₀).symm x ⟨v ⊗ₜ[𝕜] w⟩ =
@@ -408,9 +425,9 @@ theorem inCoordinates_apply_tmul {F₃ : Type*} [NormedAddCommGroup F₃] [Norme
     Trivialization.linearEquivAt_apply, Trivialization.linearEquivAt_symm_apply,
     Trivialization.linearEquivAt_symm_apply]
 
-/-- A map into the total space of `E₁ ⊗ E₂` is continuous within `s` at `x₀` if and only if its
-base projection and its coordinate expression `TensorProduct.inCoordinates` are continuous within
-`s` at `x₀`. -/
+/-- A map into the total space of $`E_1 \otimes E_2` is continuous within {lean}`s` at {lean}`x₀` if
+and only if its base projection and its coordinate expression {name}`TensorProduct.inCoordinates`
+are continuous within {lean}`s` at {lean}`x₀`. -/
 theorem continuousWithinAt_tensorProduct_bundle {M : Type*} [TopologicalSpace M]
     (f : M → TotalSpace PF₁F₂ TE₁E₂) {s : Set M} {x₀ : M} :
     ContinuousWithinAt f s x₀ ↔ ContinuousWithinAt (fun x ↦ (f x).proj) s x₀ ∧ ContinuousWithinAt
@@ -420,8 +437,9 @@ theorem continuousWithinAt_tensorProduct_bundle {M : Type*} [TopologicalSpace M]
   simpa only [tensorProduct_trivializationAt_apply] using
     FiberBundle.continuousWithinAt_totalSpace (F := PF₁F₂) (E := TE₁E₂) (f := f) (s := s) (x₀ := x₀)
 
-/-- A map into the total space of `E₁ ⊗ E₂` is continuous at `x₀` if and only if its base
-projection and its coordinate expression `TensorProduct.inCoordinates` are continuous at `x₀`. -/
+/-- A map into the total space of $`E_1 \otimes E_2` is continuous at {lean}`x₀` if and only if its
+base projection and its coordinate expression {name}`TensorProduct.inCoordinates` are continuous at
+{lean}`x₀`. -/
 theorem continuousAt_tensorProduct_bundle {M : Type*} [TopologicalSpace M]
     (f : M → TotalSpace PF₁F₂ TE₁E₂) {x₀ : M} :
     ContinuousAt f x₀ ↔ ContinuousAt (fun x ↦ (f x).proj) x₀ ∧ ContinuousAt
@@ -455,8 +473,9 @@ local notation "TE₁E₂" => fun x : B ↦ E₁ x ⊗[𝕜] E₂ x
 namespace TauCeti
 
 variable (F₁ F₂) in
-/-- Canonical fibrewise continuous bilinear pure-tensor map `(v, w) ↦ v ⊗ₜ w` at `x : B` for
-finite-rank vector bundles with model fibres `F₁` and `F₂`. -/
+/-- Canonical fibrewise continuous bilinear pure-tensor map
+{lean}`fun (v : E₁ x) (w : E₂ x) ↦ v ⊗ₜ[𝕜] w` at $`x : B` for finite-rank vector bundles with model
+fibres {lean}`F₁` and {lean}`F₂`. -/
 def bundleTmul (x : B) : E₁ x →L[𝕜] E₂ x →L[𝕜] (E₁ x ⊗[𝕜] E₂ x) :=
   letI := FiberBundle.t2Space F₁ E₁ x; letI := FiberBundle.t2Space F₂ E₂ x
   letI := VectorBundle.finiteDimensional 𝕜 F₁ E₁ x
@@ -470,8 +489,9 @@ def bundleTmul (x : B) : E₁ x →L[𝕜] E₂ x →L[𝕜] (E₁ x ⊗[𝕜] E
     bundleTmul F₁ F₂ (E₁ := E₁) (E₂ := E₂) x v w = v ⊗ₜ[𝕜] w := by simp [bundleTmul]
 
 variable (F₁) in
-/-- Right multiplication by a fixed vector `w` of `E₂ x`: the fibrewise continuous linear map
-`v ↦ v ⊗ₜ w` from `E₁ x` to `E₁ x ⊗[𝕜] E₂ x`, continuous since `E₁ x` is finite-dimensional. -/
+/-- Right multiplication by a fixed vector {lean}`w` of {lean}`E₂ x`: the fibrewise continuous
+linear map {lean}`fun v : E₁ x ↦ v ⊗ₜ[𝕜] w` from {lean}`E₁ x` to {lean}`E₁ x ⊗[𝕜] E₂ x`, continuous
+since {lean}`E₁ x` is finite-dimensional. -/
 def bundleTmulRight (x : B) (w : E₂ x) : E₁ x →L[𝕜] (E₁ x ⊗[𝕜] E₂ x) :=
   letI := FiberBundle.t2Space F₁ E₁ x
   letI := VectorBundle.finiteDimensional 𝕜 F₁ E₁ x
@@ -482,8 +502,8 @@ omit [∀ x, TopologicalSpace (E₂ x)] [∀ x, IsTopologicalAddGroup (E₂ x)]
 @[simp] theorem bundleTmulRight_apply (x : B) (w : E₂ x) (v : E₁ x) :
     bundleTmulRight F₁ (E₁ := E₁) x w v = v ⊗ₜ[𝕜] w := by simp [bundleTmulRight]
 
-/-- In preferred coordinates around `a`, `bundleTmul` is the constant operator
-`ProjectiveTensor.tmulL 𝕜 F₁ F₂`. -/
+/-- In preferred coordinates around {lean}`a`, {name}`bundleTmul` is the constant operator
+{lean}`ProjectiveTensor.tmulL 𝕜 F₁ F₂`. -/
 theorem bundleTmul_inCoordinates (a x : B) (hx₁ : x ∈ (trivializationAt F₁ E₁ a).baseSet)
     (hx₂ : x ∈ (trivializationAt F₂ E₂ a).baseSet) :
     ContinuousLinearMap.inCoordinates F₁ E₁ (F₂ →L[𝕜] PF₁F₂) (fun y ↦ E₂ y →L[𝕜] TE₁E₂ y)
@@ -500,8 +520,8 @@ theorem bundleTmul_inCoordinates (a x : B) (hx₁ : x ∈ (trivializationAt F₁
     Trivialization.linearMapAt_symm _ hx₁, Trivialization.linearMapAt_symm _ hx₂,
     ProjectiveTensor.tmulL_apply]
 
-/-- The fibrewise pure-tensor map `bundleTmul` forms a continuous section of the iterated Hom
-bundle `E₁ →L E₂ →L (E₁ ⊗ E₂)`. -/
+/-- The fibrewise pure-tensor map {name}`bundleTmul` forms a continuous section of the iterated Hom
+bundle $`E_1 \to L E_2 \to L (E_1 \otimes E_2)`. -/
 theorem continuous_bundleTmul :
     Continuous (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] PF₁F₂)
       (E := fun y ↦ E₁ y →L[𝕜] E₂ y →L[𝕜] TE₁E₂ y) x (bundleTmul F₁ F₂ x)) :=
@@ -513,8 +533,8 @@ end TauCeti
 
 variable {b : M → B} {v : ∀ m, E₁ (b m)} {w : ∀ m, E₂ (b m)} {s : Set M} {x : M}
 
-/-- The pointwise pure tensor of two sections along `b` that are continuous within `s` at `x` is
-continuous within `s` at `x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are continuous within {lean}`s`
+at {lean}`x` is continuous within {lean}`s` at {lean}`x`. -/
 theorem ContinuousWithinAt.tmul_section
     (hv : ContinuousWithinAt (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s x)
     (hw : ContinuousWithinAt (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s x) :
@@ -525,23 +545,23 @@ theorem ContinuousWithinAt.tmul_section
     (TauCeti.continuous_bundleTmul (F₁ := F₁) (F₂ := F₂)).continuousAt.comp_continuousWithinAt hb
   exact htmul.clm_bundle_apply₂ hv hw
 
-/-- The pointwise pure tensor of two sections along `b` that are continuous at `x` is continuous at
-`x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are continuous at {lean}`x` is
+continuous at {lean}`x`. -/
 theorem ContinuousAt.tmul_section
     (hv : ContinuousAt (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) x)
     (hw : ContinuousAt (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) x) :
     ContinuousAt (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) x := by
   rw [← continuousWithinAt_univ] at hv hw ⊢; exact hv.tmul_section hw
 
-/-- The pointwise pure tensor of two sections along `b` that are continuous on `s` is continuous on
-`s`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are continuous on {lean}`s` is
+continuous on {lean}`s`. -/
 theorem ContinuousOn.tmul_section
     (hv : ContinuousOn (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s)
     (hw : ContinuousOn (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s) :
     ContinuousOn (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) s :=
   fun m hm ↦ (hv m hm).tmul_section (hw m hm)
 
-/-- The pointwise pure tensor of two continuous sections along `b` is continuous. -/
+/-- The pointwise pure tensor of two continuous sections along {lean}`b` is continuous. -/
 theorem Continuous.tmul_section
     (hv : Continuous (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)))
     (hw : Continuous (fun m ↦ TotalSpace.mk' F₂ (b m) (w m))) :

@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Topology.VectorBundle.SphereBundle.Pullback
 public import TauCeti.Topology.VectorBundle.Thom.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom isomorphism of a disc-sphere pair
 
-Let `E → B` be a real vector bundle of rank `r` with a fibre gauge `ρ` (`TauCeti.IsFiberGauge`)
-and disc-sphere pair `(D_ρ(E), S_ρ(E))` (`TauCeti.gaugeDiscSpherePair`). For a Thom class `u` of
-`E` with coefficients in a commutative ring `K`, the inclusion of the disc-sphere pair into the Thom
-pair, an isomorphism on homology (`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`),
-followed by the homology Thom isomorphism (`TauCeti.homologyThomIso`) gives the **Thom isomorphism
-of the disc-sphere pair** `Hₘ(D_ρ(E), S_ρ(E); K) ≅ Hₚ(B; K)` for `r + p = m`
-(`TauCeti.gaugeDiscSpherePairSingularHomologyIso`).
+Let $`E \to B` be a real vector bundle of rank $`r` with a fibre gauge $`\rho`
+({name}`TauCeti.IsFiberGauge`) and disc-sphere pair $`(D_{\rho}(E), S_{\rho}(E))`
+({name}`TauCeti.gaugeDiscSpherePair`). For a Thom class $`u` of $`E` with coefficients in a
+commutative ring $`K`, the inclusion of the disc-sphere pair into the Thom pair, an isomorphism on
+homology ({name}`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`), followed by the
+homology Thom isomorphism ({name}`TauCeti.homologyThomIso`) gives the *Thom isomorphism of the
+disc-sphere pair* $`H_m(D_{\rho}(E), S_{\rho}(E); K) \cong H_p(B; K)` for $`r + p = m`
+({forward}`TauCeti.gaugeDiscSpherePairSingularHomologyIso`).
 
-For a continuous map `f : B' → B`, the pulled-back gauge on `f*E`
-(`TauCeti.IsFiberGauge.comp_pullbackLift`) and the pulled-back Thom class
-(`TauCeti.IsThomClass.pullback`) give `Hₘ(D(f*E), S(f*E); K) ≅ Hₚ(B'; K)` over every space `B'`,
-with no hypothesis on `f`, and the square
+For a continuous map $`f : B' \to B`, the pulled-back gauge on $`f\cdot E`
+({name}`TauCeti.IsFiberGauge.comp_pullbackLift`) and the pulled-back Thom class
+({name}`TauCeti.IsThomClass.pullback`) give $`H_m(D(f^*E), S(f^*E); K) \cong H_p(B'; K)` over every
+space $`B'`, with no hypothesis on $`f`, and the square
 
-`Hₘ(D(f*E), S(f*E); K) ≅ Hₚ(B'; K)`
-`        ↓ f♯_*                ↓ f_*`
-`Hₘ(D_ρ(E), S_ρ(E); K) ≅ Hₚ(B; K)`
+$`H_m(D(f^*E), S(f^*E); K) \cong H_p(B'; K)`
+$`\qquad\downarrow f^{\sharp}_* \qquad\qquad \downarrow f_*`
+$`H_m(D_{\rho}(E), S_{\rho}(E); K) \cong H_p(B; K)`
 
-commutes, where `f♯` is the map of disc-sphere pairs `TauCeti.pullbackGaugeDiscSpherePairMap`
-(`TauCeti.gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback`).
+commutes, where $`f^{\sharp}` is the map of disc-sphere pairs
+{name}`TauCeti.pullbackGaugeDiscSpherePairMap`
+({forward}`TauCeti.gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback`).
 
 ## Main definitions
 
-* `TauCeti.gaugeDiscSpherePairSingularHomologyIso`: the Thom isomorphism
-  `Hₘ(D_ρ(E), S_ρ(E); K) ≅ Hₚ(B; K)` of the disc-sphere pair of a fibre gauge.
+* {forward}`TauCeti.gaugeDiscSpherePairSingularHomologyIso`: the Thom isomorphism
+  $`H_m(D_{\rho}(E), S_{\rho}(E); K) \cong H_p(B; K)` of the disc-sphere pair of a fibre gauge.
 
 ## Main results
 
-* `TauCeti.gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback`: the Thom
+* {forward}`TauCeti.gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback`: the Thom
   isomorphisms of a disc-sphere pair and of its pullback are compatible with the push-forwards.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 5, Section 7.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 5, Section 7.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (the Thom isomorphism).
 -/
 
@@ -63,11 +68,12 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
   {ρ : TotalSpace F E → ℝ} (hρ : IsFiberGauge ρ) {K : Type w} [CommRing K]
 
-/-- **The Thom isomorphism of a disc-sphere pair.** For a fibre gauge `ρ` on a real vector bundle
-`E → B` of rank `r` and a Thom class `u` of `E` with coefficients in a commutative ring `K`, the
-relative homology of the disc-sphere pair `(D_ρ(E), S_ρ(E))` is the homology of the base shifted
-by the rank, `Hₘ(D_ρ(E), S_ρ(E); K) ≅ Hₚ(B; K)` for `r + p = m`, over any base: the inclusion into
-the Thom pair followed by the homology Thom isomorphism `x ↦ π_*(x ⌢ u)`. -/
+/-- *The Thom isomorphism of a disc-sphere pair.* For a fibre gauge {lean}`ρ` on a real vector
+bundle $`E \to B` of rank $`r` and a Thom class {lean}`u` of {lean}`E` with coefficients in a
+commutative ring {lean}`K`, the relative homology of the disc-sphere pair
+$`(D_{\rho}(E), S_{\rho}(E))` is the homology of the base shifted by the rank,
+$`H_m(D_{\rho}(E), S_{\rho}(E); K) \cong H_p(B; K)` for $`r + p = m`, over any base: the inclusion
+into the Thom pair followed by the homology Thom isomorphism $`x \mapsto \pi_*(x \frown u)`. -/
 def gaugeDiscSpherePairSingularHomologyIso (p m : ℕ) (h : finrank ℝ F + p = m)
     (u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F))
     (hu : IsThomClass F E u) :
@@ -78,7 +84,7 @@ def gaugeDiscSpherePairSingularHomologyIso (p m : ℕ) (h : finrank ℝ F + p = 
     homologyThomIso F E p m h u hu
 
 /-- The Thom isomorphism of a disc-sphere pair is the inclusion into the Thom pair followed by the
-homology Thom map `x ↦ π_*(x ⌢ u)`. -/
+homology Thom map $`x \mapsto \pi_*(x \frown u)`. -/
 @[simp]
 theorem gaugeDiscSpherePairSingularHomologyIso_hom (p m : ℕ) (h : finrank ℝ F + p = m)
     (u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F))
@@ -90,11 +96,12 @@ theorem gaugeDiscSpherePairSingularHomologyIso_hom (p m : ℕ) (h : finrank ℝ 
 
 variable {B' : Type w} [TopologicalSpace B'] (f : C(B', B))
 
-/-- **The Thom isomorphisms of a disc-sphere pair and of its pullback are compatible.** For a
-fibre gauge `ρ` on `E`, a Thom class `u` of `E` and a continuous map `f : B' → B`, the Thom
-isomorphism `Hₘ(D(f*E), S(f*E); K) ≅ Hₚ(B'; K)` of the pulled-back gauge and the pulled-back Thom
-class, followed by `f_*`, is the push-forward along the map of disc-sphere pairs followed by the
-Thom isomorphism `Hₘ(D_ρ(E), S_ρ(E); K) ≅ Hₚ(B; K)`. -/
+/-- *The Thom isomorphisms of a disc-sphere pair and of its pullback are compatible.* For a fibre
+gauge {lean}`ρ` on {lean}`E`, a Thom class {lean}`u` of {lean}`E` and a continuous map
+$`f : B' \to B`, the Thom isomorphism $`H_m(D(f^*E), S(f^*E); K) \cong H_p(B'; K)` of the
+pulled-back gauge and the pulled-back Thom class, followed by $`f_*`, is the push-forward along the
+map of disc-sphere pairs followed by the Thom isomorphism
+$`H_m(D_{\rho}(E), S_{\rho}(E); K) \cong H_p(B; K)`. -/
 @[reassoc]
 theorem gaugeDiscSpherePairSingularHomologyIso_hom_comp_map_pullback (p m : ℕ)
     (h : finrank ℝ F + p = m)

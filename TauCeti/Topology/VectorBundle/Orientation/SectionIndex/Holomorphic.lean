@@ -10,103 +10,113 @@ public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Degree
 import TauCeti.Analysis.Analytic.Order
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 import TauCeti.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local index of a section at a holomorphic zero, and the zero count
 
-Let `s` be a continuous section of an oriented real plane bundle `E → M` with fibre `ℂ`, over an
-oriented surface `M` charted on `ℂ`, and `z` a zero of `s`. Read the section in a linear
-trivialization `e` and a chart `φ` as `f y = (e (s (φ⁻¹ y))).2`. If near `z` the trivialization
-`e` reads the bundle orientation as an orientation `ω` of `ℂ`, the translated chart
-`y ↦ φ y - φ z` carries the local orientation of `M` at `z` to the local orientation selected by
-`ω`, as in the transverse case
-(`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`), and `f` is complex
-analytic at `φ z`, then the local index of `s` at `z`
-(`TauCeti.VectorBundleOrientation.sectionIndex`) is the order of vanishing of `f` at `φ z`
-(`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`). This holds at every zero;
-both sides vanish at a zero which is not isolated. At an isolated zero the order is a positive
-integer (`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_analyticAt`).
+Let $`s` be a continuous section of an oriented real plane bundle $`E \to M` with fibre
+$`\mathbb{C}`, over an oriented surface $`M` charted on $`\mathbb{C}`, and $`z` a zero of $`s`. Read
+the section in a linear trivialization $`e` and a chart $`\varphi` as
+$`f(y) = (e(s(\varphi^{-1}(y))))_2`. If near $`z` the trivialization $`e` reads the bundle
+orientation as an orientation $`\omega` of $`\mathbb{C}`, the translated chart
+$`y \mapsto \varphi y - \varphi z` carries the local orientation of $`M` at $`z` to the local
+orientation selected by $`\omega`, as in the transverse case
+({name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`), and $`f` is
+complex analytic at $`\varphi z`, then the local index of $`s` at $`z`
+({name}`TauCeti.VectorBundleOrientation.sectionIndex`) is the order of vanishing of $`f` at
+$`\varphi z` ({forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`). This
+holds at every zero; both sides vanish at a zero which is not isolated. At an isolated zero the
+order is a positive integer
+({forward}`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_analyticAt`).
 
-More generally, `f` only needs to be holomorphic up to a nonvanishing factor: if `f = v * σ` near
-`φ z`, for `v` continuous and nonzero at `φ z` and `σ` analytic at `φ z`, the local index of `s` at
-`z` is the order of vanishing of `σ` at `φ z`
-(`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul`),
+More generally, $`f` only needs to be holomorphic up to a nonvanishing factor: if
+$`f = v \cdot \sigma` near $`\varphi z`, for $`v` continuous and nonzero at $`\varphi z` and
+$`\sigma` analytic at $`\varphi z`, the local index of $`s` at $`z` is the order of vanishing of
+$`\sigma` at $`\varphi z`
+({forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul`),
 positive at an isolated zero
-(`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_eventually_eq_mul`). Near `z`, such a section
-vanishes exactly where `σ ∘ φ` does
-(`Bundle.Trivialization.eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul`), so it vanishes near
-`z` or has no other zero near `z`
-(`Bundle.Trivialization.eventually_eq_zero_or_eventually_ne_zero_of_eventually_eq_mul`). These are
-the factorizations which the similarity principle provides for solutions of Cauchy–Riemann
-inequalities, treated in `TauCeti.Topology.VectorBundle.Orientation.SectionIndex.CauchyRiemann`.
+({forward}`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_eventually_eq_mul`). Near $`z`, such
+a section vanishes exactly where $`\sigma \circ \varphi` does
+({forward}`Bundle.Trivialization.eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul`), so it
+vanishes near $`z` or has no other zero near $`z`
+({forward}`Bundle.Trivialization.eventually_eq_zero_or_eventually_ne_zero_of_eventually_eq_mul`).
+These are the factorizations which the similarity principle provides for solutions of Cauchy–Riemann
+inequalities, treated in
+{module -checked}`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.CauchyRiemann`.
 
-Over a compact surface, the zeros of a section that is holomorphic up to a unit in such
-coordinates count positively. On a connected compact surface, such a section which does not vanish
-identically has finitely many zeros (`TauCeti.finite_setOf_section_eq_zero_of_eventually_eq_mul`);
-their number is at most the Euler number `⟨e(E), [M]⟩`, which is therefore nonnegative
-(`TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul`,
-`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_eventually_eq_mul`);
+Over a compact surface, the zeros of a section that is holomorphic up to a unit in such coordinates
+count positively. On a connected compact surface, such a section which does not vanish identically
+has finitely many zeros ({forward}`TauCeti.finite_setOf_section_eq_zero_of_eventually_eq_mul`);
+their number is at most the Euler number $`\langle e(E), [M]\rangle`, which is therefore nonnegative
+({forward}`TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul`,
+{forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_eventually_eq_mul`);
 and a section with more zeros than the Euler number vanishes identically (in the same namespace,
-`eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul`). These
-bound the number of zeros of any section which the similarity principle factors in this way, such
-as solutions of Cauchy–Riemann inequalities
-(`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.CauchyRiemann`).
+{forward (full := TauCeti.VectorBundleOrientation.eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul)}`eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul`).
+These bound the number of zeros of any section which the similarity principle factors in this way,
+such as solutions of Cauchy–Riemann inequalities
+({module -checked}`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.CauchyRiemann`).
 
 If a section has finitely many zeros and is complex analytic in such coordinates at each of them,
-the Euler number `⟨e(E), [M]⟩` is the sum of the orders of the zeros,
-hence nonnegative
-(`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt`,
-`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_analyticAt`).
+the Euler number $`\langle e(E), [M]\rangle` is the sum of the orders of the zeros, hence
+nonnegative
+({forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt`,
+{forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_analyticAt`).
 
-The local statement composes three facts. The local index of `s` is the local index of its fibre
-coordinate (`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`). On the
-source of `φ`, the orientation pulled back from `ℂ` along `φ` agrees at `z` with the one restricted
-from `M` (`TauCeti.HomologicalOrientation.comap_apply_eq_of_localHomologyMap_chart_sub`), and the
-local index only sees the orientations at the point and its image
-(`TauCeti.HomologicalOrientation.localIndex_eq_localIndex_of_apply_eq`). Finally, the local index
-of a holomorphic map times a nonvanishing factor is the order of vanishing of the holomorphic map
-(`TauCeti.HomologicalOrientation.localIndex_comap_eq_analyticOrderNatAt_of_eventually_eq_mul`).
+The local statement composes three facts. The local index of $`s` is the local index of its fibre
+coordinate ({name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_localIndex_fiberCoord`). On the
+source of $`\varphi`, the orientation pulled back from $`\mathbb{C}` along $`\varphi` agrees at $`z`
+with the one restricted from $`M`
+({name}`TauCeti.HomologicalOrientation.comap_apply_eq_of_localHomologyMap_chart_sub`), and the local
+index only sees the orientations at the point and its image
+({name}`TauCeti.HomologicalOrientation.localIndex_eq_localIndex_of_apply_eq`). Finally, the local
+index of a holomorphic map times a nonvanishing factor is the order of vanishing of the holomorphic
+map
+({name}`TauCeti.HomologicalOrientation.localIndex_comap_eq_analyticOrderNatAt_of_eventually_eq_mul`).
 
-On the trivial line bundle over `ℂ`, the section `z ↦ z ^ m` has local index `m` at `0`
-(`TauCeti.VectorBundleOrientation.sectionIndex_trivial_pow`), while `z ↦ conj z`, which is not
-holomorphic, has local index `-1` (`TauCeti.VectorBundleOrientation.sectionIndex_trivial_conj`).
+On the trivial line bundle over $`\mathbb{C}`, the section $`z \mapsto z^m` has local index $`m` at
+$`0` ({forward}`TauCeti.VectorBundleOrientation.sectionIndex_trivial_pow`), while
+$`z \mapsto \operatorname{conj}(z)`, which is not holomorphic, has local index $`-1`
+({forward}`TauCeti.VectorBundleOrientation.sectionIndex_trivial_conj`).
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul`:
+* {forward}`TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul`:
   the zero count for a section that is holomorphic up to a unit at its zeros, with
-  `TauCeti.finite_setOf_section_eq_zero_of_eventually_eq_mul` (finitely many zeros),
-  `TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_eventually_eq_mul`
+  {forward}`TauCeti.finite_setOf_section_eq_zero_of_eventually_eq_mul` (finitely many zeros),
+  {forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_eventually_eq_mul`
   and, in the same namespace,
-  `eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul`.
+  {forward (full := TauCeti.VectorBundleOrientation.eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul)}`eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul`.
 
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`: at a zero where the section
-  is complex analytic in oriented coordinates, the local index is the order of vanishing.
-* `TauCeti.VectorBundleOrientation.sectionIndex_pos_of_analyticAt`: at an isolated such zero it is
-  positive.
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul` and
-  `TauCeti.VectorBundleOrientation.sectionIndex_pos_of_eventually_eq_mul`: the same for a section
-  which is holomorphic up to a continuous nonvanishing factor.
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_apply_mul`:
-  the same for a real plane bundle with any model fibre `F`, the section being read through a
-  linear equivalence `ℂ ≃ F`.
-* `Bundle.Trivialization.eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul` and
-  `Bundle.Trivialization.eventually_eq_zero_or_eventually_ne_zero_of_eventually_eq_mul`: the zeros
-  of such a section near `z`.
-* `TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt`: the
-  Euler number is the sum of the orders of the zeros of a section with finitely many zeros, each
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`: at a zero where the
+  section is complex analytic in oriented coordinates, the local index is the order of vanishing.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_analyticAt`: at an isolated such
+  zero it is positive.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul`
+  and {forward}`TauCeti.VectorBundleOrientation.sectionIndex_pos_of_eventually_eq_mul`: the same for
+  a section which is holomorphic up to a continuous nonvanishing factor.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_apply_mul`:
+  the same for a real plane bundle with any model fibre $`F`, the section being read through a
+  linear equivalence $`\mathbb{C} \simeq F`.
+* {forward}`Bundle.Trivialization.eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul` and
+  {forward}`Bundle.Trivialization.eventually_eq_zero_or_eventually_ne_zero_of_eventually_eq_mul`:
+  the zeros of such a section near $`z`.
+* {forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt`:
+  the Euler number is the sum of the orders of the zeros of a section with finitely many zeros, each
   complex analytic in oriented coordinates.
-* `TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_analyticAt`: so it is
-  nonnegative.
+* {forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_nonneg_of_analyticAt`:
+  so it is nonnegative.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52 (2012), Appendix C.1 (the zeros of a section in the kernel of a real
   Cauchy-Riemann operator on a line bundle, and their count by the first Chern number).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11.
-* L. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill, 1979, Chapter 4, §3.3 (the local
+* L. Ahlfors, _Complex Analysis_, 3rd ed., McGraw-Hill, 1979, Chapter 4, §3.3 (the local
   mapping theorem).
 -/
 
@@ -123,11 +133,12 @@ variable {M : Type*} [TopologicalSpace M] {E : M → Type*} [TopologicalSpace (T
   [e.IsLinear ℝ]
   (φ : OpenPartialHomeomorph M ℂ) {z : M} {s : ∀ x, E x} {v σ : ℂ → ℂ}
 
-/-- **The zeros of a section which is holomorphic up to a nonvanishing factor.** Let `e` be a
-linear trivialization of a real plane bundle `E` with fibre `ℂ` and `φ` a chart of `M` with values
-in `ℂ`, both defined at `z`. If the section `s`, read in these coordinates as
-`y ↦ (e (s (φ⁻¹ y))).2`, agrees near `φ z` with `v * σ`, for a function `v` continuous and nonzero
-at `φ z`, then near `z` the section vanishes exactly where `σ ∘ φ` does. -/
+/-- *The zeros of a section which is holomorphic up to a nonvanishing factor.* Let {lean}`e` be a
+linear trivialization of a real plane bundle {lean}`E` with fibre $`\mathbb{C}` and {lean}`φ` a
+chart of {lean}`M` with values in $`\mathbb{C}`, both defined at {lean}`z`. If the section
+{lean}`s`, read in these coordinates as $`y \mapsto (e(s(\varphi^{-1}(y))))_2`, agrees near
+{lean}`φ z` with $`v \cdot \sigma`, for a function {lean}`v` continuous and nonzero at {lean}`φ z`,
+then near {lean}`z` the section vanishes exactly where $`\sigma \circ \varphi` does. -/
 theorem eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul (hze : z ∈ e.baseSet)
     (hzφ : z ∈ φ.source) (hv : ContinuousAt v (φ z)) (hv₀ : v (φ z) ≠ 0)
     (hfac : ∀ᶠ y in 𝓝 (φ z),
@@ -142,11 +153,11 @@ theorem eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul (hze : z ∈ e.baseS
   exact ⟨fun h0 ↦ by_contra fun hσx ↦ hne.1 (mul_ne_zero hvx hσx) h0,
     fun hσx ↦ by_contra fun h0 ↦ right_ne_zero_of_mul (hne.2 h0) hσx⟩
 
-/-- **A section which is holomorphic up to a nonvanishing factor vanishes near a point or has no
-zeros near it except possibly the point itself.** Under the hypotheses of
-`Bundle.Trivialization.eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul`, with `σ` analytic at
-`φ z`, either `s` vanishes on a neighbourhood of `z`, or `s` does not vanish on a punctured
-neighbourhood of `z`. -/
+/-- *A section which is holomorphic up to a nonvanishing factor vanishes near a point or has no
+zeros near it except possibly the point itself.* Under the hypotheses of
+{name}`Bundle.Trivialization.eventually_eq_zero_iff_eq_zero_of_eventually_eq_mul`, with {lean}`σ`
+analytic at {lean}`φ z`, either {lean}`s` vanishes on a neighbourhood of {lean}`z`, or {lean}`s`
+does not vanish on a punctured neighbourhood of {lean}`z`. -/
 theorem eventually_eq_zero_or_eventually_ne_zero_of_eventually_eq_mul (hze : z ∈ e.baseSet)
     (hzφ : z ∈ φ.source) (hv : ContinuousAt v (φ z)) (hv₀ : v (φ z) ≠ 0)
     (hσ : AnalyticAt ℂ σ (φ z))
@@ -174,11 +185,12 @@ variable {M : Type*} [TopologicalSpace M] [CompactSpace M] [ConnectedSpace M] {E
   [TopologicalSpace (TotalSpace ℂ E)] [∀ x, AddCommMonoid (E x)] [∀ x, Module ℝ (E x)]
   {s : ∀ x, E x}
 
-/-- **Unique continuation for sections that are locally holomorphic up to a unit.** Let `M` be a
-connected compact space and `s` a section of a real plane bundle `E → M` with fibre `ℂ`. Suppose
-that around every point `z` there are a chart `φ z` and a linear trivialization `e z` in which `s`,
-read as `f y = (e z (s ((φ z)⁻¹ y))).2`, is near `φ z z` the product `v * σ` of a function `v`
-continuous and nonzero at `φ z z` and a function `σ` analytic at `φ z z`. If `s` does not vanish
+/-- *Unique continuation for sections that are locally holomorphic up to a unit.* Let {lean}`M` be a
+connected compact space and {lean}`s` a section of a real plane bundle $`E \to M` with fibre
+$`\mathbb{C}`. Suppose that around every point $`z` there are a chart $`\varphi z` and a linear
+trivialization $`e(z)` in which {lean}`s`, read as $`f(y) = (e(z)(s(\varphi(z)^{-1}(y))))_2`, is
+near $`\varphi z z` the product $`v \cdot \sigma` of a function $`v` continuous and nonzero at
+$`\varphi z z` and a function $`\sigma` analytic at $`\varphi z z`. If {lean}`s` does not vanish
 identically, it has finitely many zeros. -/
 theorem finite_setOf_section_eq_zero_of_eventually_eq_mul (φ : M → OpenPartialHomeomorph M ℂ)
     (e : M → Trivialization ℂ (π ℂ E)) [∀ z, (e z).IsLinear ℝ] (hzφ : ∀ z, z ∈ (φ z).source)
@@ -209,15 +221,17 @@ section Local
 variable (e : Trivialization ℂ (π ℂ E)) [e.IsLinear ℝ]
 
 omit [FiberBundle ℂ E] [VectorBundle ℝ ℂ E] in
-/-- **The local index of a section at a zero which is holomorphic up to a nonvanishing factor, for
-any model fibre.** Let `e'` be a linear trivialization of a real plane bundle `E'` with model fibre
-`F`, `L : ℂ ≃ F` a linear equivalence and `φ` a chart of `M` with values in `ℂ`, both defined at
-`z`. Suppose that `φ`, followed by the translation taking `φ z` to the origin, carries the local
-orientation `oM z` to the local orientation of `ℂ` selected by an orientation `ω` of `ℂ`. If `e'`
-reads the orientations of the fibres near `z` as the transport `L ω` of the orientation `ω` of `ℂ`
-selected by the chart `φ`, and the section, read as `y ↦ L⁻¹ (e' (s (φ⁻¹ y)))`, agrees near `φ z`
-with `v * σ`, for `v` continuous and nonzero at `φ z` and `σ` analytic at `φ z`, then the local
-index of the section at `z` is the order of vanishing of `σ` at `φ z`. -/
+/-- *The local index of a section at a zero which is holomorphic up to a nonvanishing factor, for
+any model fibre.* Let {lean}`e'` be a linear trivialization of a real plane bundle {lean}`E'` with
+model fibre {lean}`F`, $`L : \mathbb{C} \simeq F` a linear equivalence and {lean}`φ` a chart of
+{lean}`M` with values in $`\mathbb{C}`, both defined at {lean}`z`. Suppose that {lean}`φ`, followed
+by the translation taking {lean}`φ z` to the origin, carries the local orientation {lean}`oM z` to
+the local orientation of $`\mathbb{C}` selected by an orientation {lean}`ω` of $`\mathbb{C}`. If
+{lean}`e'` reads the orientations of the fibres near {lean}`z` as the transport $`L \omega` of the
+orientation {lean}`ω` of $`\mathbb{C}` selected by the chart {lean}`φ`, and the section, read as
+$`y \mapsto L^{-1}(e'(s(\varphi^{-1}(y))))`, agrees near {lean}`φ z` with $`v \cdot \sigma`, for
+{lean}`v` continuous and nonzero at {lean}`φ z` and {lean}`σ` analytic at {lean}`φ z`, then the
+local index of the section at {lean}`z` is the order of vanishing of {lean}`σ` at {lean}`φ z`. -/
 theorem sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_apply_mul {F : Type}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {E' : M → Type} [TopologicalSpace (TotalSpace F E')]
     [∀ x, AddCommMonoid (E' x)] [∀ x, Module ℝ (E' x)] [∀ x, TopologicalSpace (E' x)]
@@ -290,17 +304,20 @@ theorem sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_apply_mul {F : Type}
         id_eq]))
     hv hv₀ hσ hσ₀ hfac'
 
-/-- **The local index of a section at a zero which is holomorphic up to a nonvanishing factor.**
-Let `e` be a linear trivialization of a real plane bundle `E` with fibre `ℂ` and `φ` a chart of `M`
-with values in `ℂ`, both defined at `z`. Suppose that near `z` the trivialization `e` reads the
-orientation of every fibre as the orientation `ω` of `ℂ`, and that `φ`, followed by the translation
-taking `φ z` to the origin, carries the local orientation `oM z` to the local orientation of `ℂ`
-selected by `ω`. If the section, read in these coordinates as `y ↦ (e (s (φ⁻¹ y))).2`, agrees near
-`φ z` with `v * σ`, for a function `v` continuous and nonzero at `φ z` and a function `σ` analytic
-at `φ z`, then the local index of `s` at `z` is the order of vanishing of `σ` at `φ z`. Both sides
-are `0` when `s z ≠ 0` and when `z` is a zero which is not isolated. This is
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_apply_mul` for
-the model fibre `ℂ` and the identity of `ℂ`. -/
+/-- *The local index of a section at a zero which is holomorphic up to a nonvanishing factor.* Let
+{lean}`e` be a linear trivialization of a real plane bundle {lean}`E` with fibre $`\mathbb{C}` and
+{lean}`φ` a chart of {lean}`M` with values in $`\mathbb{C}`, both defined at {lean}`z`. Suppose that
+near {lean}`z` the trivialization {lean}`e` reads the orientation of every fibre as the orientation
+{lean}`ω` of $`\mathbb{C}`, and that {lean}`φ`, followed by the translation taking {lean}`φ z` to
+the origin, carries the local orientation {lean}`oM z` to the local orientation of $`\mathbb{C}`
+selected by {lean}`ω`. If the section, read in these coordinates as
+$`y \mapsto (e(s(\varphi^{-1}(y))))_2`, agrees near {lean}`φ z` with $`v \cdot \sigma`, for a
+function {lean}`v` continuous and nonzero at {lean}`φ z` and a function {lean}`σ` analytic at
+{lean}`φ z`, then the local index of {lean}`s` at {lean}`z` is the order of vanishing of {lean}`σ`
+at {lean}`φ z`. Both sides are $`0` when {lean}`s z ≠ 0` and when {lean}`z` is a zero which is not
+isolated. This is
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_apply_mul`
+for the model fibre $`\mathbb{C}` and the identity of $`\mathbb{C}`. -/
 theorem sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul (φ : OpenPartialHomeomorph M ℂ)
     {z : M} (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {ω : Orientation ℝ ℂ (Fin (1 + 1))}
     (ho : ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ e.baseSet, e.mapOrientation (Fin (1 + 1)) hx (o x) = ω)
@@ -325,14 +342,16 @@ theorem sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul (φ : OpenPartia
   · simpa only [hL, Orientation.map_refl, Equiv.refl_apply] using ho
   · simpa only [ContinuousLinearEquiv.refl_apply] using hfac
 
-/-- **The local index of a section at a holomorphic zero is its order.** Let `e` be a linear
-trivialization of a real plane bundle `E` with fibre `ℂ` and `φ` a chart of `M` with values in
-`ℂ`, both defined at `z`. Suppose that near `z` the trivialization `e` reads the orientation of
-every fibre as the orientation `ω` of `ℂ`, and that `φ`, followed by the translation taking `φ z`
-to the origin, carries the local orientation `oM z` to the local orientation of `ℂ` selected by
-`ω`. If the section, read in these coordinates as `y ↦ (e (s (φ⁻¹ y))).2`, is complex analytic at
-`φ z`, then the local index of `s` at `z` is the order of vanishing of this coordinate expression
-at `φ z`. Both sides are `0` when `s z ≠ 0` and when `z` is a zero which is not isolated. -/
+/-- *The local index of a section at a holomorphic zero is its order.* Let {lean}`e` be a linear
+trivialization of a real plane bundle {lean}`E` with fibre $`\mathbb{C}` and {lean}`φ` a chart of
+{lean}`M` with values in $`\mathbb{C}`, both defined at {lean}`z`. Suppose that near {lean}`z` the
+trivialization {lean}`e` reads the orientation of every fibre as the orientation {lean}`ω` of
+$`\mathbb{C}`, and that {lean}`φ`, followed by the translation taking {lean}`φ z` to the origin,
+carries the local orientation {lean}`oM z` to the local orientation of $`\mathbb{C}` selected by
+{lean}`ω`. If the section, read in these coordinates as $`y \mapsto (e(s(\varphi^{-1}(y))))_2`, is
+complex analytic at {lean}`φ z`, then the local index of {lean}`s` at {lean}`z` is the order of
+vanishing of this coordinate expression at {lean}`φ z`. Both sides are $`0` when {lean}`s z ≠ 0` and
+when {lean}`z` is a zero which is not isolated. -/
 theorem sectionIndex_eq_analyticOrderNatAt (φ : OpenPartialHomeomorph M ℂ) {z : M}
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {ω : Orientation ℝ ℂ (Fin (1 + 1))}
     (ho : ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ e.baseSet, e.mapOrientation (Fin (1 + 1)) hx (o x) = ω)
@@ -351,12 +370,12 @@ theorem sectionIndex_eq_analyticOrderNatAt (φ : OpenPartialHomeomorph M ℂ) {z
   o.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul hF oM hs e φ hze hzφ ho hφ
     continuousAt_const one_ne_zero hA (.of_forall fun _ ↦ (one_mul _).symm)
 
-/-- **The local index of a section at an isolated zero which is holomorphic up to a nonvanishing
-factor is positive.** Under the hypotheses of
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul`, if `z`
-is an isolated zero of `s`, the local index of `s` at `z` is positive: the holomorphic factor `σ`
-vanishes at `φ z`, and not identically near `φ z`, so its order of vanishing there is a positive
-integer. -/
+/-- *The local index of a section at an isolated zero which is holomorphic up to a nonvanishing
+factor is positive.* Under the hypotheses of
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt_of_eventually_eq_mul`, if
+{lean}`z` is an isolated zero of {lean}`s`, the local index of {lean}`s` at {lean}`z` is positive:
+the holomorphic factor {lean}`σ` vanishes at {lean}`φ z`, and not identically near {lean}`φ z`, so
+its order of vanishing there is a positive integer. -/
 theorem sectionIndex_pos_of_eventually_eq_mul (φ : OpenPartialHomeomorph M ℂ) {z : M}
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {ω : Orientation ℝ ℂ (Fin (1 + 1))}
     (ho : ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ e.baseSet, e.mapOrientation (Fin (1 + 1)) hx (o x) = ω)
@@ -393,11 +412,11 @@ theorem sectionIndex_pos_of_eventually_eq_mul (φ : OpenPartialHomeomorph M ℂ)
     rw [φ.right_inv hyt] at hsσy
     exact hsy (hsσy.2 hσy)
 
-/-- **The local index of a section at an isolated holomorphic zero is positive.** Under the
-hypotheses of `TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, if `z` is an
-isolated zero of `s`, the local index of `s` at `z` is positive: the coordinate expression of `s`
-vanishes at `φ z`, and not identically near `φ z`, so its order of vanishing there is a positive
-integer. -/
+/-- *The local index of a section at an isolated holomorphic zero is positive.* Under the hypotheses
+of {name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, if {lean}`z` is an
+isolated zero of {lean}`s`, the local index of {lean}`s` at {lean}`z` is positive: the coordinate
+expression of {lean}`s` vanishes at {lean}`φ z`, and not identically near {lean}`φ z`, so its order
+of vanishing there is a positive integer. -/
 theorem sectionIndex_pos_of_analyticAt (φ : OpenPartialHomeomorph M ℂ) {z : M}
     (hze : z ∈ e.baseSet) (hzφ : z ∈ φ.source) {ω : Orientation ℝ ℂ (Fin (1 + 1))}
     (ho : ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ e.baseSet, e.mapOrientation (Fin (1 + 1)) hx (o x) = ω)
@@ -425,15 +444,17 @@ variable [CompactSpace M] (φ : M → OpenPartialHomeomorph M ℂ) (e : M → Tr
   (hzφ : ∀ z, s z = 0 → z ∈ (φ z).source)
 
 include hs in
-/-- **The Euler number is the sum of the orders of the zeros of a section that is holomorphic in
-oriented coordinates.** Let `M` be a compact surface with orientation `oM`, and let `s` be a
-continuous section with finitely many zeros of an oriented real plane bundle `E → M` with fibre
-`ℂ`. Suppose that at each zero `z` there are a chart `φ z` and a linear trivialization `e z` as in
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`: near `z`, `e z` reads the
-orientation of `E` as the orientation `ω z` of `ℂ`, the translated chart carries `oM z` to the
-local orientation selected by `ω z`, and the section is complex analytic in these coordinates at
-`z`. Then the Euler class of `E`, evaluated on the fundamental class of `M`, is the sum of the
-orders of vanishing of the section at its zeros. -/
+/-- *The Euler number is the sum of the orders of the zeros of a section that is holomorphic in
+oriented coordinates.* Let {lean}`M` be a compact surface with orientation {lean}`oM`, and let
+{lean}`s` be a continuous section with finitely many zeros of an oriented real plane bundle
+$`E \to M` with fibre $`\mathbb{C}`. Suppose that at each zero $`z` there are a chart $`\varphi z`
+and a linear trivialization $`e(z)` as in
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`: near $`z`, $`e(z)` reads
+the orientation of {lean}`E` as the orientation $`\omega z` of $`\mathbb{C}`, the translated chart
+carries $`\operatorname{oM}(z)` to the local orientation selected by $`\omega z`, and the section is
+complex analytic in these coordinates at $`z`. Then the Euler class of {lean}`E`, evaluated on the
+fundamental class of {lean}`M`, is the sum of the orders of vanishing of the section at its zeros.
+-/
 theorem evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt (hZ : {x | s x = 0}.Finite)
     (hze : ∀ z, s z = 0 → z ∈ (e z).baseSet)
     (ho : ∀ z, s z = 0 → ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -461,15 +482,17 @@ theorem evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt (hZ : {x | s x
     (ho z hz0) (hφ z hz0) (hA z hz0)
 
 include hs in
-/-- **The zero count for sections that are locally holomorphic up to a unit.** Let `M` be a
-compact surface with orientation `oM`, and let `s` be a continuous section with finitely many zeros
-of an oriented real plane bundle `E → M` with fibre `ℂ`. Suppose that at each zero `z` there are a
-chart `φ z` and a linear trivialization `e z`, oriented compatibly with `E` and `M` near `z` as in
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, in which `s`, read as
-`f y = (e z (s ((φ z)⁻¹ y))).2`, is near `φ z z` the product `v * σ` of a function `v` continuous
-and nonzero at `φ z z` and a function `σ` analytic at `φ z z`. Then the number of zeros of `s` is
-at most the Euler class of `E` evaluated on the fundamental class of `M`: the Euler number is the
-sum of the local indices of the zeros, each a positive integer. -/
+/-- *The zero count for sections that are locally holomorphic up to a unit.* Let {lean}`M` be a
+compact surface with orientation {lean}`oM`, and let {lean}`s` be a continuous section with finitely
+many zeros of an oriented real plane bundle $`E \to M` with fibre $`\mathbb{C}`. Suppose that at
+each zero $`z` there are a chart $`\varphi z` and a linear trivialization $`e(z)`, oriented
+compatibly with {lean}`E` and {lean}`M` near $`z` as in
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt`, in which {lean}`s`, read
+as $`f(y) = (e(z)(s(\varphi(z)^{-1}(y))))_2`, is near $`\varphi z z` the product $`v \cdot \sigma`
+of a function $`v` continuous and nonzero at $`\varphi z z` and a function $`\sigma` analytic at
+$`\varphi z z`. Then the number of zeros of {lean}`s` is at most the Euler class of {lean}`E`
+evaluated on the fundamental class of {lean}`M`: the Euler number is the sum of the local indices of
+the zeros, each a positive integer. -/
 theorem ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul
     (hZ : {x | s x = 0}.Finite) (hze : ∀ z, s z = 0 → z ∈ (e z).baseSet)
     (ho : ∀ z, s z = 0 → ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -505,11 +528,11 @@ theorem ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul
   omega
 
 include hs in
-/-- **The Euler number of a plane bundle with a section that is locally holomorphic up to a unit is
-nonnegative.** Under the hypotheses of
-`ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul`, which include that the section
-has finitely many zeros, the Euler class of `E` evaluated on the fundamental class of `M` is
-nonnegative. -/
+/-- *The Euler number of a plane bundle with a section that is locally holomorphic up to a unit is
+nonnegative.* Under the hypotheses of
+{name}`ncard_le_evalFundamentalClass_eulerClass_of_eventually_eq_mul`, which include that the
+section has finitely many zeros, the Euler class of {lean}`E` evaluated on the fundamental class of
+{lean}`M` is nonnegative. -/
 theorem evalFundamentalClass_eulerClass_nonneg_of_eventually_eq_mul
     (hZ : {x | s x = 0}.Finite) (hze : ∀ z, s z = 0 → z ∈ (e z).baseSet)
     (ho : ∀ z, s z = 0 → ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -534,11 +557,11 @@ theorem evalFundamentalClass_eulerClass_nonneg_of_eventually_eq_mul
       hφ hfac)
 
 include hs in
-/-- **The Euler number of a plane bundle with a section that is holomorphic in oriented coordinates
-at its finitely many zeros is nonnegative.** Under the hypotheses of
-`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt`, which
-include that the section has finitely many zeros, the Euler class of `E` evaluated on the
-fundamental class of `M` is a sum of orders of vanishing, so it is nonnegative. -/
+/-- *The Euler number of a plane bundle with a section that is holomorphic in oriented coordinates
+at its finitely many zeros is nonnegative.* Under the hypotheses of
+{name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_analyticOrderNatAt`,
+which include that the section has finitely many zeros, the Euler class of {lean}`E` evaluated on
+the fundamental class of {lean}`M` is a sum of orders of vanishing, so it is nonnegative. -/
 theorem evalFundamentalClass_eulerClass_nonneg_of_analyticAt (hZ : {x | s x = 0}.Finite)
     (hze : ∀ z, s z = 0 → z ∈ (e z).baseSet)
     (ho : ∀ z, s z = 0 → ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -569,15 +592,16 @@ variable [CompactSpace M] [ConnectedSpace M] (φ : M → OpenPartialHomeomorph M
   (hzφ : ∀ z, z ∈ (φ z).source)
 
 include hs in
-/-- **A section that is locally holomorphic up to a unit and vanishes at more points than the
-Euler number vanishes identically.** Let `M` be a connected compact surface with orientation `oM`,
-and let `s` be a continuous section of an oriented real plane bundle `E → M` with fibre `ℂ`.
-Suppose that around every point `z` there are a chart `φ z` and a linear trivialization `e z`,
-oriented compatibly with `E` and `M` near `z`, in which `s`, read as
-`f y = (e z (s ((φ z)⁻¹ y))).2`, is near `φ z z` the product `v * σ` of a function `v` continuous
-and nonzero at `φ z z` and a function `σ` analytic at `φ z z`. If `s` vanishes on a finite set `S`
-with more elements than the Euler class of `E` evaluated on the fundamental class of `M`, then `s`
-vanishes identically. -/
+/-- *A section that is locally holomorphic up to a unit and vanishes at more points than the Euler
+number vanishes identically.* Let {lean}`M` be a connected compact surface with orientation
+{lean}`oM`, and let {lean}`s` be a continuous section of an oriented real plane bundle $`E \to M`
+with fibre $`\mathbb{C}`. Suppose that around every point $`z` there are a chart $`\varphi z` and a
+linear trivialization $`e(z)`, oriented compatibly with {lean}`E` and {lean}`M` near $`z`, in which
+{lean}`s`, read as $`f(y) = (e(z)(s(\varphi(z)^{-1}(y))))_2`, is near $`\varphi z z` the product
+$`v \cdot \sigma` of a function $`v` continuous and nonzero at $`\varphi z z` and a function
+$`\sigma` analytic at $`\varphi z z`. If {lean}`s` vanishes on a finite set {lean}`S` with more
+elements than the Euler class of {lean}`E` evaluated on the fundamental class of {lean}`M`, then
+{lean}`s` vanishes identically. -/
 theorem eq_zero_of_evalFundamentalClass_eulerClass_lt_ncard_of_eventually_eq_mul
     (hze : ∀ z, z ∈ (e z).baseSet)
     (ho : ∀ z, ∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (e z).baseSet,
@@ -608,7 +632,7 @@ end ConnectedSpace
 
 end Holomorphic
 
-/-! ### Checks: sections of the trivial line bundle over `ℂ` -/
+/-! ### Checks: sections of the trivial line bundle over $`\mathbb{C}` -/
 
 section Checks
 
@@ -616,9 +640,10 @@ variable (hF : finrank ℝ ℂ = 1 + 1) (oM : HomologicalOrientation ℂ ℂ (1 
   {ω : Orientation ℝ ℂ (Fin (1 + 1))}
 
 include hF in
-/-- **Check: `z ↦ z ^ m` has local index `m` at `0`.** As a section of the trivial line bundle
-over `ℂ`, oriented by `ω` in the fibres and by an orientation `oM` of `ℂ` which agrees with `ω` at
-the origin, the function `z ↦ z ^ m` has local index `m` at `0`, its order of vanishing. -/
+/-- *Check: $`z \mapsto z^m` has local index {lean}`m` at $`0`.* As a section of the trivial line
+bundle over $`\mathbb{C}`, oriented by {lean}`ω` in the fibres and by an orientation {lean}`oM` of
+$`\mathbb{C}` which agrees with {lean}`ω` at the origin, the function $`z \mapsto z^m` has local
+index {lean}`m` at $`0`, its order of vanishing. -/
 theorem sectionIndex_trivial_pow (hω : oM 0 = ω.localOrientation hF) (m : ℕ)
     (hs : Continuous fun x ↦ TotalSpace.mk' ℂ (E := Bundle.Trivial ℂ ℂ) x (x ^ m)) :
     (trivial ℂ ω).sectionIndex hF oM hs 0 = m := by
@@ -638,13 +663,14 @@ theorem sectionIndex_trivial_pow (hω : oM 0 = ω.localOrientation hF) (m : ℕ)
   rw [hpow, analyticOrderNatAt, analyticOrderAt_pow_sub_zero_pow hm, ENat.toNat_natCast]
 
 include hF in
-/-- **Check: complex conjugation has local index `-1` at `0`.** As a section of the trivial line
-bundle over `ℂ`, oriented as in `TauCeti.VectorBundleOrientation.sectionIndex_trivial_pow`, the
-function `z ↦ conj z` has local index `-1` at its only zero, the local index of complex
-conjugation (`TauCeti.HomologicalOrientation.localIndex_conj`). It is real differentiable with
-invertible derivative, but not complex analytic, and its local index is not an order of vanishing:
-`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt` uses its analyticity
-hypothesis. -/
+/-- *Check: complex conjugation has local index $`-1` at $`0`.* As a section of the trivial line
+bundle over $`\mathbb{C}`, oriented as in
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_trivial_pow`, the function
+$`z \mapsto \operatorname{conj}(z)` has local index $`-1` at its only zero, the local index of
+complex conjugation ({name}`TauCeti.HomologicalOrientation.localIndex_conj`). It is real
+differentiable with invertible derivative, but not complex analytic, and its local index is not an
+order of vanishing: {name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_analyticOrderNatAt` uses
+its analyticity hypothesis. -/
 theorem sectionIndex_trivial_conj (hω : oM 0 = ω.localOrientation hF)
     (hs : Continuous fun x ↦ TotalSpace.mk' ℂ (E := Bundle.Trivial ℂ ℂ) x (starRingEnd ℂ x)) :
     (trivial ℂ ω).sectionIndex hF oM hs 0 = -1 := by

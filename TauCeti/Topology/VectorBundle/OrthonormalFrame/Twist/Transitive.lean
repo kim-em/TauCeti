@@ -11,48 +11,56 @@ public import TauCeti.Topology.FiberBundle.Reduction
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Twist
 import TauCeti.Algebra.Group.Prod
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally equivalent lifts differ by a twist
 
-Let `s` and `t` be lifts of the orthonormal frame bundle of a real vector bundle `E → X` along
-`ρ : G →* GL(ℝⁿ)`, with principal `G`-bundles `P` and `P'`, and let `μ : G × H →* G` be a continuous
-homomorphism with `ρ ∘ μ = ρ ∘ fst` and `μ (g, 1) = g`, such that `μ (1, ·)` is a topological
-embedding of `H` onto the kernel of `ρ`; then `μ (1, h)` is central in `G`. This file shows that if
-`s` and `t` are *locally equivalent*, that is near every point they have continuous local sections
-with the same frames, then `t` is equivalent to the twist `s.twist Q` of `s` by some principal
-`H`-bundle `Q` (`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`).
-So every lift locally equivalent to `s` is equivalent to a twist of `s`; by
-`TauCeti.OrthonormalFrameLift.nonempty_twist_equiv_self_iff`, only trivial bundles twist `s` into a
-lift equivalent to `s`.
+Let $`s` and $`t` be lifts of the orthonormal frame bundle of a real vector bundle $`E \to X` along
+a group homomorphism $`\rho` from $`G` to $`GL(\mathbb{R}^n)`, with principal $`G`-bundles $`P` and
+$`P'`, and let $`\mu \colon G \times H \to G` be a continuous homomorphism with
+$`\rho \circ \mu = \rho \circ \operatorname{fst}` and $`\mu (g, 1) = g`, such that $`\mu (1, \cdot)`
+is a topological embedding of $`H` onto the kernel of $`\rho`; then $`\mu (1, h)` is central in
+$`G`. This file shows that if $`s` and $`t` are _locally equivalent_, that is near every point they
+have continuous local sections with the same frames, then $`t` is equivalent to the twist
+$`\operatorname{twist}(s, Q)` of $`s` by some principal $`H`-bundle $`Q`
+({forward}`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`). So every
+lift locally equivalent to $`s` is equivalent to a twist of $`s`; by
+{name (scope := "TauCeti.Topology.VectorBundle.OrthonormalFrame.Twist.Free")}`TauCeti.OrthonormalFrameLift.nonempty_twist_equiv_self_iff`,
+only trivial bundles twist $`s` into a lift equivalent to $`s`.
 
-**The difference bundle.** The pairs `(p, p')` of points of `P` and `P'` over the same point with
-the same frame form a reduction of the fibre product `P ×_X P'` to the subgroup `K ⊆ G × G` of the
-pairs `(g, g')` with `ρ g = ρ g'`. It is locally trivial, since local sections of `s` and `t` with
-the same frames are local sections of it, so it is a principal `K`-bundle. Since `g⁻¹ g'` lies in
-the kernel of `ρ`, it is `μ (1, χ (g, g'))` for a unique `χ (g, g') ∈ H`, and `χ : K →* H` is a
-continuous homomorphism because `μ (1, ·)` is central and an embedding. The **difference bundle**
-`Q` is the extension of the pairs with the same frame along `χ`.
+*The difference bundle.* The pairs $`(p, p')` of points of $`P` and $`P'` over the same point with
+the same frame form a reduction of the fibre product $`P \times_X P'` to the subgroup
+$`K \subseteq G \times G` of the pairs $`(g, g')` with $`\rho g = \rho g'`. It is locally trivial,
+since local sections of $`s` and $`t` with the same frames are local sections of it, so it is a
+principal $`K`-bundle. Since $`g^{-1} g'` lies in the kernel of $`\rho`, it is
+$`\mu (1, \chi (g, g'))` for a unique $`\chi (g, g') \in H`, and $`\chi \colon K \to H` is a
+continuous homomorphism because $`\mu (1, \cdot)` is central and an embedding. The *difference
+bundle* $`Q` is the extension of the pairs with the same frame along $`\chi`.
 
-**The comparison.** The twist `s.twist Q` has principal bundle `(P ×_X Q) ×_μ G`. The map
-`(p, [(r, r'), h]) ↦ r' • (r⁻¹ p) μ (1, h)`, where `r⁻¹ p` is the element of `G` carrying `r` to
-`p`, does not depend on the representative `[(r, r'), h]`, is `μ`-equivariant, preserves frames,
-and is continuous, as near every point it is given by a fixed local section of the pairs with the
-same frame. By the universal property of the extension of structure group, it induces the
-equivalence `s.twist Q ≃ t`.
+*The comparison.* The twist {name}`TauCeti.OrthonormalFrameLift.twist` of $`s` by $`Q` has principal
+bundle $`(P \times_X Q) \times_\mu G`. The map
+$`(p, [(r, r'), h]) \mapsto r' \cdot (r^{-1} p) \mu (1, h)`, where $`r^{-1} p` is the element of
+$`G` carrying $`r` to $`p`, does not depend on the representative $`[(r, r'), h]`, is
+$`\mu`-equivariant, preserves frames, and is continuous, as near every point it is given by a fixed
+local section of the pairs with the same frame. By the universal property of the extension of
+structure group, it induces the equivalence $`\operatorname{twist}(s, Q) \simeq t`.
 
-For `Spinᶜ` structures, two structures inducing the same orientation are locally equivalent, so
-principal `U(1)`-bundles act transitively on the `Spinᶜ` structures with a given orientation
-(`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`).
+For $`\mathrm{Spin}^c` structures, two structures inducing the same orientation are locally
+equivalent, so principal $`U(1)`-bundles act transitively on the $`\mathrm{Spin}^c` structures with
+a given orientation
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.Transitive")}`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`).
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`: locally
+* {forward}`TauCeti.OrthonormalFrameLift.exists_twist_equiv_of_forall_exists_continuousOn`: locally
   equivalent lifts differ by a twist.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -79,8 +87,8 @@ section SameFrame
 
 variable (s t : OrthonormalFrameLift F E n G ρ)
 
-/-- If `p` and `p'` have the same frame, so do `p • g` and `p' • g'` exactly when
-`ρ g = ρ g'`. -/
+/-- If {lean}`p` and {lean}`p'` have the same frame, so do $`p \cdot g` and $`p' \cdot g'` exactly
+when {lean}`ρ g = ρ g'`. -/
 private theorem frameAt_smul_eq_frameAt_smul_iff {x : X} {p : s.P x} {p' : t.P x}
     (h : t.frameAt p' = s.frameAt p) (g g' : G) :
     t.frameAt (op g' • p') = s.frameAt (op g • p) ↔ ρ g = ρ g' := by
@@ -91,8 +99,8 @@ private theorem frameAt_smul_eq_frameAt_smul_iff {x : X} {p : s.P x} {p' : t.P x
   · rw [← WithLp.toLp_ofLp 2 v, frameAt_smul, frameAt_smul, h, h']
 
 variable (ρ) in
-/-- The pairs `(g, g')` of elements of `G` with `ρ g = ρ g'`: the elements of `G × G` that keep
-two points with the same frame at the same frame. -/
+/-- The pairs $`(g, g')` of elements of {lean}`G` with $`\rho g = \rho g'`: the elements of
+$`G \times G` that keep two points with the same frame at the same frame. -/
 private def sameFrameSubgroup : Subgroup (G × G) :=
   (ρ.comp (MonoidHom.fst G G)).eqLocus (ρ.comp (MonoidHom.snd G G))
 
@@ -100,19 +108,19 @@ omit [TopologicalSpace G] in
 private theorem mem_sameFrameSubgroup {k : G × G} : k ∈ sameFrameSubgroup ρ ↔ ρ k.1 = ρ k.2 :=
   Iff.rfl
 
-/-- The points `(p, p')` of the fibre product `P ×_X P'` of the principal bundles of `s` and `t`
-whose two components have the same frame. -/
+/-- The points $`(p, p')` of the fibre product $`P \times_X P'` of the principal bundles of
+{lean}`s` and {lean}`t` whose two components have the same frame. -/
 private def sameFramePoints : Set (TotalSpace (G × G) (FiberProd s.P t.P)) :=
   {z | t.frameAt z.snd.snd = s.frameAt z.snd.fst}
 
-/-- An element of `G × G` keeps a point of `sameFramePoints` in it exactly when it lies in
-`sameFrameSubgroup`. -/
+/-- An element of $`G \times G` keeps a point of {name}`sameFramePoints` in it exactly when it lies
+in {name}`sameFrameSubgroup`. -/
 private theorem smul_mem_sameFramePoints_iff {z : TotalSpace (G × G) (FiberProd s.P t.P)}
     (hz : z ∈ sameFramePoints s t) (k : G × G) :
     op k • z ∈ sameFramePoints s t ↔ k ∈ sameFrameSubgroup ρ :=
   (frameAt_smul_eq_frameAt_smul_iff s t hz k.1 k.2).trans mem_sameFrameSubgroup.symm
 
-/-- The fibre over `x` of the pairs with the same frame. -/
+/-- The fibre over {lean}`x` of the pairs with the same frame. -/
 private abbrev SameFrameFiber (x : X) : Type w :=
   {z : FiberProd s.P t.P x // t.frameAt z.snd = s.frameAt z.fst}
 
@@ -131,7 +139,7 @@ private theorem SameFrameFiber.val_smul {x : X} (k : (sameFrameSubgroup ρ)ᵐ�
 
 variable (s t)
 
-/-- The total space of the pairs with the same frame is the set `sameFramePoints`. -/
+/-- The total space of the pairs with the same frame is the set {name}`sameFramePoints`. -/
 private def sameFrameTotalSpaceEquiv :
     TotalSpace (sameFrameSubgroup ρ) (SameFrameFiber s t) ≃ sameFramePoints s t where
   toFun p := ⟨⟨p.proj, p.snd.val⟩, p.snd.property⟩
@@ -144,7 +152,7 @@ private instance instTopologicalSpaceSameFrameTotalSpace :
   .induced (fun p ↦ (⟨p.proj, p.snd.val⟩ : TotalSpace (G × G) (FiberProd s.P t.P)))
     inferInstance
 
-/-- The total space of the pairs with the same frame is homeomorphic to `sameFramePoints`. -/
+/-- The total space of the pairs with the same frame is homeomorphic to {name}`sameFramePoints`. -/
 private def sameFrameTotalSpaceHomeomorph :
     TotalSpace (sameFrameSubgroup ρ) (SameFrameFiber s t) ≃ₜ sameFramePoints s t :=
   (sameFrameTotalSpaceEquiv s t).toHomeomorphOfIsInducing <|
@@ -165,8 +173,8 @@ section Bundle
 
 variable [IsTopologicalGroup G] {s t : OrthonormalFrameLift F E n G ρ}
 
-/-- Continuous local sections of `s` and `t` with the same frames make the pairs with the same
-frame a locally trivial reduction of `P ×_X P'` to `sameFrameSubgroup ρ`. -/
+/-- Continuous local sections of {lean}`s` and {lean}`t` with the same frames make the pairs with
+the same frame a locally trivial reduction of $`P \times_X P'` to {lean}`sameFrameSubgroup ρ`. -/
 private theorem isLocallyTrivialReduction_sameFramePoints
     (hloc : ∀ x, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ ∃ (p : ∀ y, s.P y) (p' : ∀ y, t.P y),
       ContinuousOn (fun y ↦ TotalSpace.mk' G y (p y)) U ∧
@@ -180,7 +188,7 @@ private theorem isLocallyTrivialReduction_sameFramePoints
   refine ⟨U, hU, hxU, fun y ↦ FiberProd.mk (p y) (p' y), fun y hy ↦ hpp' y hy, ?_⟩
   exact FiberProd.isInducing_diag.continuousOn_iff.2 (hp.prodMk hp')
 
-/-- The fibre bundle of the pairs with the same frame, with fibre `sameFrameSubgroup ρ`. -/
+/-- The fibre bundle of the pairs with the same frame, with fibre {lean}`sameFrameSubgroup ρ`. -/
 @[instance_reducible]
 private def sameFrameFiberBundle (hS : IsLocallyTrivialReduction
       (TotalSpace.proj : TotalSpace (G × G) (FiberProd s.P t.P) → X)
@@ -190,7 +198,7 @@ private def sameFrameFiberBundle (hS : IsLocallyTrivialReduction
     (SameFrameFiber.isInducing_totalSpaceMk s t)
 
 omit [IsTopologicalGroup G] in
-/-- The pairs with the same frame form a principal `sameFrameSubgroup ρ`-bundle. -/
+/-- The pairs with the same frame form a principal {lean}`sameFrameSubgroup ρ`-bundle. -/
 private theorem principalBundle_sameFrameFiber (hS : IsLocallyTrivialReduction
       (TotalSpace.proj : TotalSpace (G × G) (FiberProd s.P t.P) → X)
       (sameFrameSubgroup ρ) (sameFramePoints s t)) :
@@ -226,8 +234,8 @@ private theorem exists_apply_one_eq (k : sameFrameSubgroup ρ) :
 variable [TopologicalSpace H] (hι : IsEmbedding fun h ↦ μ (1, h))
 
 include hμ₁ in
-/-- The **character** of `sameFrameSubgroup ρ`: the element `h` of `H` with
-`μ (1, h) = g⁻¹ * g'` for a pair `(g, g')` with `ρ g = ρ g'`. -/
+/-- The *character* of {lean}`sameFrameSubgroup ρ`: the element $`h` of {lean}`H` with
+$`\mu(1, h) = g^{-1} \cdot g'` for a pair $`(g, g')` with $`\rho g = \rho g'`. -/
 private def sameFrameCharacter : sameFrameSubgroup ρ →* H where
   toFun k := (exists_apply_one_eq hker k).choose
   map_one' := hι.injective <| (exists_apply_one_eq hker 1).choose_spec.trans <| by
@@ -270,16 +278,18 @@ variable [IsTopologicalGroup G] {H : Type w} [Group H] [TopologicalSpace H] [IsT
   (hι : IsEmbedding fun h ↦ μ (1, h))
 
 variable (s t) in
-/-- The **difference bundle** of `s` and `t`: the extension of the bundle of pairs with the same
-frame along its character to `H`. Its point `[r, h]` over `x` records the pair `r = (p, p')` of
-points of `s` and `t` with the same frame, up to `[r • k, h] = [r, χ k * h]`. -/
+/-- The *difference bundle* of {lean}`s` and {lean}`t`: the extension of the bundle of pairs with
+the same frame along its character to {lean}`H`. Its point $`[r, h]` over $`x` records the pair
+$`r = (p, p')` of points of {lean}`s` and {lean}`t` with the same frame, up to
+$`[r \cdot k, h] = [r, \chi(k) \cdot h]`. -/
 private abbrev differenceBundle : X → Type w :=
   Extend (SameFrameFiber s t) (sameFrameCharacter hμ₁ hker hι)
     (continuous_sameFrameCharacter hμ₁ hker hι)
 
-/-- The **comparison map** from the fibre product of `s` with the difference bundle to `t`:
-`(p, [r, h]) ↦ r₂ • (r₁⁻¹ p) μ (1, h)`, for a chosen representative `[r, h]`, where `r₁⁻¹ p` is
-the element of `G` carrying `r₁` to `p` (`TauCeti.OrthonormalFrameLift.twistMap_mk`). -/
+/-- The *comparison map* from the fibre product of {lean}`s` with the difference bundle to
+{lean}`t`: $`(p, [r, h]) \mapsto r_2 \cdot (r_1^{-1} p) \mu (1, h)`, for a chosen representative
+$`[r, h]`, where $`r_1^{-1} p` is the element of {lean}`G` carrying $`r_1` to $`p`
+({forward}`TauCeti.OrthonormalFrameLift.twistMap_mk`). -/
 private def twistMap {x : X} (z : FiberProd s.P (differenceBundle s t hμ₁ hker hι) x) : t.P x :=
   op (division G (Extend.exists_mk z.snd).choose.val.fst z.fst *
       μ (1, (Extend.exists_mk z.snd).choose_spec.choose)) •
@@ -324,7 +334,8 @@ private theorem twistMap_mk {x : X} (p : s.P x) (r : SameFrameFiber s t x) (h : 
     _ = ((k : G × G).2 * (k : G × G).1⁻¹) * D * μ (1, h) := by rw [hcomm]
     _ = (k : G × G).2 * ((k : G × G).1⁻¹ * D * μ (1, h)) := by group
 
-/-- Every point of the difference bundle is `[r, h]` for any given `r` over its base point. -/
+/-- Every point of the difference bundle is $`[r, h]` for any given {lean}`r` over its base point.
+-/
 private theorem twistMap_eq_of_inl {x : X} (p : s.P x)
     (q : differenceBundle s t hμ₁ hker hι x) (r : SameFrameFiber s t x) :
     twistMap hμ₁ hker hι (FiberProd.mk p q) =
@@ -334,7 +345,7 @@ private theorem twistMap_eq_of_inl {x : X} (p : s.P x)
   conv_lhs => rw [← smul_division (G := H) (Extend.inl _ _ r) q, Extend.smul_inl]
   exact twistMap_mk hμ₁ hker hι p r _
 
-/-- The comparison map is equivariant along `μ`. -/
+/-- The comparison map is equivariant along {lean}`μ`. -/
 private theorem twistMap_smul {x : X} (z : FiberProd s.P (differenceBundle s t hμ₁ hker hι) x)
     (g : G × H) :
     twistMap hμ₁ hker hι (op g • z) = op (μ g) • twistMap hμ₁ hker hι z := by
@@ -348,8 +359,8 @@ private theorem twistMap_smul {x : X} (z : FiberProd s.P (differenceBundle s t h
   rw [← mul_assoc g.1, (MonoidHom.commute_apply_one_mk_of_comp_inl_eq_id hμ₁ g.1 h).eq, mul_assoc]
 
 include hρμ in
-/-- The comparison map preserves frames: the frame of its value at `(p, q)` is the frame of
-`p`. -/
+/-- The comparison map preserves frames: the frame of its value at $`(p, q)` is the frame of
+$`p`. -/
 private theorem frameAt_twistMap {x : X} (z : FiberProd s.P (differenceBundle s t hμ₁ hker hι) x) :
     t.frameAt (twistMap hμ₁ hker hι z) = s.frameAt z.fst := by
   obtain ⟨r, h, hz⟩ := Extend.exists_mk z.snd
@@ -413,8 +424,8 @@ private theorem continuous_twistMap :
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **The twist by the difference bundle is equivalent to `t`**, by `[(p, q), a] ↦ φ (p, q) • a`
-for the comparison map `φ`. -/
+/-- *The twist by the difference bundle is equivalent to {lean}`t`*, by
+$`[(p, q), a] \mapsto \varphi (p, q) \cdot a` for the comparison map $`\varphi`. -/
 private def twistDifferenceEquiv :
     (s.twist (differenceBundle s t hμ₁ hker hι) μ hμ hρμ hρn hρc).Equiv t :=
   (s.fiberProd H (differenceBundle s t hμ₁ hker hι)).extendEquivOfEquivariant μ hμ hρμ hρn hρc t
@@ -434,11 +445,11 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F E] [VectorBun
 
 public section
 
-/-- **Locally equivalent lifts differ by a twist.** Let `μ : G × H →* G` satisfy `μ (g, 1) = g`,
-and let `μ (1, ·)` be a topological embedding of the topological group `H` onto the kernel of `ρ`.
-Let `s` and `t` be lifts that are locally equivalent: near every point they have continuous local
-sections with the same frames. Then `t` is equivalent to the twist of `s` by some principal
-`H`-bundle `Q`. -/
+/-- *Locally equivalent lifts differ by a twist.* Let {lean}`μ : G × H →* G` satisfy
+$`\mu (g, 1) = g`, and let $`\mu (1, \cdot)` be a topological embedding of the topological group
+{lean}`H` onto the kernel of {lean}`ρ`. Let {lean}`s` and {lean}`t` be lifts that are locally
+equivalent: near every point they have continuous local sections with the same frames. Then
+{lean}`t` is equivalent to the twist of {lean}`s` by some principal {lean}`H`-bundle $`Q`. -/
 theorem exists_twist_equiv_of_forall_exists_continuousOn (s t : OrthonormalFrameLift F E n G ρ)
     (μ : G × H →* G) (hμ : Continuous μ) (hρμ : ρ.comp μ = ρ.comp (MonoidHom.fst G H))
     (hρn : ∀ g v, ‖WithLp.toLp 2 (ρ g v)‖ = ‖WithLp.toLp 2 v‖)

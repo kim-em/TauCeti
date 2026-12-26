@@ -11,44 +11,53 @@ public import TauCeti.Topology.VectorBundle.SphereBundle.LocallyTrivial
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
 import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit spheres orthogonal to a continuous orthonormal frame
 
-Let `E` be a finite-dimensional real inner product space and `f : X → ι → E` a continuous family
-of orthonormal frames `f x = (f x i)ᵢ` over a topological space `X`, with `ι` finite. The pairs
-`(x, q)` of a point `x` and a unit vector `q` orthogonal to every `f x i` form a closed subspace
-`orthogonalSphereBundle f` of `X × Sᴱ`, where `Sᴱ` is the unit sphere of `E`
-(`TauCeti.orthogonalSphereBundle`). Its fibre over `x` is the unit sphere of the orthogonal
-complement of the span of the frame `f x`, a sphere of dimension `dim E - card ι - 1`.
+Let $`E` be a finite-dimensional real inner product space and $`f : X \to \iota \to E` a continuous
+family of orthonormal frames $`f x = (f x i)_i` over a topological space $`X`, with $`\iota` finite.
+The pairs $`(x, q)` of a point $`x` and a unit vector $`q` orthogonal to every $`f(x, i)` form a
+closed subspace {forward}`TauCeti.orthogonalSphereBundle` of $`f` in $`X \times S^E`, where $`S^E`
+is the unit sphere of $`E`. Its fibre over $`x` is the unit sphere of the
+orthogonal complement of the span of the frame $`f(x)`, a sphere of dimension
+$`\dim E - \operatorname{card} \iota - 1`.
 
-This file shows that the projection to `X` (`TauCeti.orthogonalSphereBundleProj`) is locally
-trivial, with fibre the unit sphere of any real normed space `F` of dimension `dim E - card ι`
-(`TauCeti.exists_trivialization_orthogonalSphereBundleProj`). Consequently it is a Serre fibration
-(`TauCeti.TopCat.mem_serreFibrations_orthogonalSphereBundleProj`) and a Hurewicz fibration over a
-normal paracompact base (`TauCeti.isHurewiczFibration_orthogonalSphereBundleProj`).
+This file shows that the projection to $`X` ({forward}`TauCeti.orthogonalSphereBundleProj`) is
+locally trivial, with fibre the unit sphere of any real normed space $`F` of dimension
+$`\dim E - \operatorname{card} \iota`
+({forward}`TauCeti.exists_trivialization_orthogonalSphereBundleProj`). Consequently it is a Serre
+fibration ({forward}`TauCeti.TopCat.mem_serreFibrations_orthogonalSphereBundleProj`) and a Hurewicz
+fibration over a normal paracompact base
+({forward}`TauCeti.isHurewiczFibration_orthogonalSphereBundleProj`).
 
 Such families of spheres are the parameter spaces of families of two-spheres swept out by tangent
-frames of a round sphere: for two orthonormal tangent vector fields `u`, `v` on `Sⁿ`, the space of
-equators `{(x, q) | q ⊥ u x, v x}` of Barraud–Damian–Humilière–Oancea's Example 6.20 is the case
-`f x = (u x, v x)`.
+frames of a round sphere: for two orthonormal tangent vector fields $`u`, $`v` on $`S^n`, the space
+of equators $`\{(x, q) \mid q \perp u(x), v(x)\}` of Barraud–Damian–Humilière–Oancea's Example 6.20
+is the case $`f(x) = (u(x), v(x))`.
 
-The orthogonal projections `p x = 1 - P x`, where `P x` is the orthogonal projection onto the span
-of `f x`, form a continuous family of idempotents, since `P x w = ∑ᵢ ⟪f x i, w⟫ f x i`
-(`Orthonormal.starProjection_apply_eq_sum`). Their ranges, the orthogonal complements, form a
-vector bundle with the topology of a subspace of `X × E` (`TauCeti.rangeFiberBundle`), whose unit
-sphere bundle is locally trivial (`TauCeti.exists_trivialization_sphereBundleProj`). Forgetting the
-fibre structure identifies that sphere bundle with `orthogonalSphereBundle f`, which carries the
-charts over.
+The orthogonal projections $`p(x) = 1 - P(x)`, where $`P(x)` is the orthogonal projection onto the
+span of $`f(x)`, form a continuous family of idempotents, since
+$`P(x)(w) = \sum_i \langle f(x, i), w \rangle f(x, i)`
+({name}`Orthonormal.starProjection_apply_eq_sum`). Their ranges, the orthogonal complements, form a
+vector bundle with the topology of a subspace of $`X \times E` ({name}`TauCeti.rangeFiberBundle`),
+whose unit sphere bundle is locally trivial
+({name}`TauCeti.exists_trivialization_sphereBundleProj`). Forgetting the fibre structure identifies
+that sphere bundle with {forward}`TauCeti.orthogonalSphereBundle` of $`f`, which carries the charts
+over.
 
 ## Main declarations
 
-* `TauCeti.orthogonalSphereBundle f`: the pairs `(x, q)` with `q` a unit vector orthogonal to
-  `f x`.
-* `TauCeti.orthogonalSphereBundleProj f`: its projection to `X`.
-* `TauCeti.exists_trivialization_orthogonalSphereBundleProj`: the projection is locally trivial.
-* `TauCeti.TopCat.mem_serreFibrations_orthogonalSphereBundleProj`,
-  `TauCeti.isHurewiczFibration_orthogonalSphereBundleProj`: it is a Serre fibration, and a
+* {forward}`TauCeti.orthogonalSphereBundle` of $`f`: the pairs $`(x, q)` with $`q` a unit vector
+  orthogonal to $`f(x)`.
+* {forward}`TauCeti.orthogonalSphereBundleProj` of $`f`: its projection to $`X`.
+* {forward}`TauCeti.exists_trivialization_orthogonalSphereBundleProj`: the projection is locally
+  trivial.
+* {forward}`TauCeti.TopCat.mem_serreFibrations_orthogonalSphereBundleProj`,
+  {forward}`TauCeti.isHurewiczFibration_orthogonalSphereBundleProj`: it is a Serre fibration, and a
   Hurewicz fibration over a normal paracompact base.
 
 ## References
@@ -73,9 +82,9 @@ variable {X : Type u} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ
 
 /-! ### The space of orthogonal unit vectors -/
 
-/-- The pairs `(x, q)` of a point `x` and a unit vector `q` orthogonal to every vector `f x i` of
-the frame `f x`. When the frames are orthonormal, the fibre over `x` is the unit sphere of the
-orthogonal complement of the span of `f x`. -/
+/-- The pairs $`(x, q)` of a point $`x` and a unit vector $`q` orthogonal to every vector $`f(x, i)`
+of the frame $`f(x)`. When the frames are orthonormal, the fibre over $`x` is the unit sphere of the
+orthogonal complement of the span of $`f(x)`. -/
 def orthogonalSphereBundle (f : X → ι → E) : Set (X × sphere (0 : E) 1) :=
   {p | ∀ i, ⟪(p.2 : E), f p.1 i⟫ = 0}
 
@@ -96,7 +105,7 @@ theorem isClosed_orthogonalSphereBundle (hf : Continuous f) :
   exact isClosed_iInter fun i ↦ isClosed_eq (by fun_prop) continuous_const
 
 variable (f) in
-/-- The projection `(x, q) ↦ x` of `TauCeti.orthogonalSphereBundle f`. -/
+/-- The projection $`(x, q) \mapsto x` of {lean}`TauCeti.orthogonalSphereBundle f`. -/
 def orthogonalSphereBundleProj : C(orthogonalSphereBundle f, X) :=
   ⟨fun p ↦ (p : X × sphere (0 : E) 1).1, by fun_prop⟩
 
@@ -114,7 +123,7 @@ section Complement
 variable [FiniteDimensional ℝ E]
 
 variable (f) in
-/-- The orthogonal projection onto the orthogonal complement of the span of `f x`. -/
+/-- The orthogonal projection onto the orthogonal complement of the span of {lean}`f x`. -/
 private def complementProjection (x : X) : E →L[ℝ] E :=
   (Submodule.span ℝ (range (f x)))ᗮ.starProjection
 
@@ -124,7 +133,7 @@ private theorem mem_range_complementProjection_iff {x : X} {w : E} :
     Submodule.isOrtho_span]
 
 /-- The unit sphere bundle of the orthogonal complements, with the topology of a subspace of
-`X × E`, is `TauCeti.orthogonalSphereBundle f`. -/
+$`X \times E`, is {lean}`TauCeti.orthogonalSphereBundle f`. -/
 private def sphereBundleHomeomorph [TopologicalSpace X] (F : Type*) :
     sphereBundle F (fun x ↦ (complementProjection f x).range) ≃ₜ orthogonalSphereBundle f where
   toFun v := ⟨(v.val.proj, ⟨(v.val.snd : E), mem_sphere_zero_iff_norm.2
@@ -153,7 +162,7 @@ private theorem continuous_complementProjection [Finite ι] [TopologicalSpace X]
   simp only [Submodule.starProjection_orthogonal']
   exact continuous_const.sub (Orthonormal.continuous_starProjection hf ho fun _ ↦ rfl)
 
-/-- The model fibre `F` is isomorphic to every orthogonal complement. -/
+/-- The model fibre {lean}`F` is isomorphic to every orthogonal complement. -/
 private theorem nonempty_continuousLinearEquiv_range {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] (ho : ∀ x, Orthonormal ℝ (f x))
     (hF : finrank ℝ F + Fintype.card ι = finrank ℝ E) (x : X) :
@@ -170,10 +179,11 @@ end Complement
 variable [TopologicalSpace X] [Fintype ι] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The unit spheres orthogonal to a continuous orthonormal frame form a locally trivial
-bundle.** If the frames `f x` are orthonormal and depend continuously on `x`, every point of `X`
-lies in the base set of a chart of the projection `TauCeti.orthogonalSphereBundleProj f` with
-fibre the unit sphere of any real normed space `F` of dimension `dim E - card ι`. -/
+/-- *The unit spheres orthogonal to a continuous orthonormal frame form a locally trivial bundle.*
+If the frames {lean}`f x` are orthonormal and depend continuously on {lean}`x`, every point of
+{lean}`X` lies in the base set of a chart of the projection
+{lean}`TauCeti.orthogonalSphereBundleProj f` with fibre the unit sphere of any real normed space
+{lean}`F` of dimension $`\dim E - \operatorname{card} \iota`. -/
 theorem exists_trivialization_orthogonalSphereBundleProj (hf : Continuous f)
     (ho : ∀ x, Orthonormal ℝ (f x)) (hF : finrank ℝ F + Fintype.card ι = finrank ℝ E) (x : X) :
     ∃ e : Trivialization (sphere (0 : F) 1) (orthogonalSphereBundleProj f), x ∈ e.baseSet := by
@@ -197,8 +207,9 @@ theorem exists_trivialization_orthogonalSphereBundleProj (hf : Continuous f)
   rw [← hproj]
   exact ⟨e.compHomeomorph (sphereBundleHomeomorph F).symm, he⟩
 
-/-- The charts of `TauCeti.exists_trivialization_orthogonalSphereBundleProj` with fibre the unit
-sphere of `ℝ^(dim E - card ι)`, the dimension being read off the orthonormal frame at the point. -/
+/-- The charts of {name}`TauCeti.exists_trivialization_orthogonalSphereBundleProj` with fibre the
+unit sphere of $`\mathbb{R}^{\dim E - \operatorname{card} \iota}`, the dimension being read off the
+orthonormal frame at the point. -/
 private theorem exists_trivialization_euclidean (hf : Continuous f)
     (ho : ∀ x, Orthonormal ℝ (f x)) (x : X) :
     ∃ e : Trivialization (sphere (0 : EuclideanSpace ℝ (Fin (finrank ℝ E - Fintype.card ι))) 1)
@@ -207,7 +218,7 @@ private theorem exists_trivialization_euclidean (hf : Continuous f)
   exact exists_trivialization_orthogonalSphereBundleProj hf ho (by simp; omega) x
 
 omit [Fintype ι] in
-/-- **The unit spheres orthogonal to a continuous orthonormal frame form a Serre fibration.** -/
+/-- *The unit spheres orthogonal to a continuous orthonormal frame form a Serre fibration.* -/
 theorem TopCat.mem_serreFibrations_orthogonalSphereBundleProj [Finite ι] (hf : Continuous f)
     (ho : ∀ x, Orthonormal ℝ (f x)) :
     TopCat.serreFibrations (_root_.TopCat.ofHom (orthogonalSphereBundleProj f) :
@@ -216,8 +227,8 @@ theorem TopCat.mem_serreFibrations_orthogonalSphereBundleProj [Finite ι] (hf : 
   TopCat.mem_serreFibrations_of_exists_trivialization (exists_trivialization_euclidean hf ho)
 
 omit [Fintype ι] in
-/-- **The unit spheres orthogonal to a continuous orthonormal frame over a normal paracompact base
-form a Hurewicz fibration.** -/
+/-- *The unit spheres orthogonal to a continuous orthonormal frame over a normal paracompact base
+form a Hurewicz fibration.* -/
 theorem isHurewiczFibration_orthogonalSphereBundleProj [Finite ι] [NormalSpace X]
     [ParacompactSpace X] (hf : Continuous f) (ho : ∀ x, Orthonormal ℝ (f x)) :
     IsHurewiczFibration.{w} (orthogonalSphereBundleProj f) :=

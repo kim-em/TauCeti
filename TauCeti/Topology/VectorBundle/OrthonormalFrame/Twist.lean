@@ -9,58 +9,70 @@ public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Extension.FiberProd
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Extension.Pullback
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.FiberProd
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a lift of the orthonormal frame bundle by a principal bundle
 
-Let `s` be a lift of the orthonormal frame bundle of a real vector bundle `E → X` along
-`ρ : G →* GL(ℝⁿ)`, with principal `G`-bundle `P`, and let `Q` be a principal `H`-bundle over `X`.
-Given a continuous homomorphism `μ : G × H →* G` with `ρ ∘ μ = ρ ∘ fst`, the **twist**
-`s.twist Q μ` (`TauCeti.OrthonormalFrameLift.twist`) is the lift along `ρ` with principal bundle
+Let $`s` be a lift of the orthonormal frame bundle of a real vector bundle $`E \to X` along a
+homomorphism $`\rho` from $`G` to $`GL(\mathbb{R}^n)`, with principal $`G`-bundle $`P`, and let $`Q`
+be a principal $`H`-bundle over $`X`. Given a continuous homomorphism $`\mu` from $`G \times H` to
+$`G` with $`\rho \circ \mu = \rho \circ \operatorname{fst}`, the *twist* of $`s` by $`Q` along
+$`\mu` ({forward}`TauCeti.OrthonormalFrameLift.twist`) is the lift along $`\rho` with principal
+bundle
 
-`(P ×_X Q) ×_μ G`,
+$`(P \times_X Q) \times_\mu G`,
 
-the extension of structure group (`TauCeti.OrthonormalFrameLift.extend`) of the fibre product
-`P ×_X Q` (`TauCeti.OrthonormalFrameLift.fiberProd`) along `μ`. Since `ρ ∘ μ = ρ ∘ fst`, the
-frame map descends: the frame of `[(p, q), a]` is the frame of `p` composed with `ρ a`
-(`TauCeti.OrthonormalFrameLift.toFrame_twist_mk`).
+the extension of structure group ({name}`TauCeti.OrthonormalFrameLift.extend`) of the fibre product
+$`P \times_X Q` ({name}`TauCeti.OrthonormalFrameLift.fiberProd`) along $`\mu`. Since
+$`\rho \circ \mu = \rho \circ \operatorname{fst}`, the frame map descends: the frame of
+$`[(p, q), a]` is the frame of $`p` composed with $`\rho a`
+({forward}`TauCeti.OrthonormalFrameLift.toFrame_twist_mk`).
 
-The typical `μ` is multiplication by a central subgroup of `G` acting trivially on `ℝⁿ`: for a
-`Spinᶜ` structure, the central circle (`TauCeti.SpinCStructure.twist`), and for a Spin structure,
-the central signs `{±1}` (`TauCeti.SpinStructure.twist`).
+The typical $`\mu` is multiplication by a central subgroup of $`G` acting trivially on
+$`\mathbb{R}^n`: for a $`\mathrm{Spin}^c` structure, the central circle
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.Basic")}`TauCeti.SpinCStructure.twist`),
+and for a Spin structure, the central signs $`\{\pm 1\}`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Twist.Sign")}`TauCeti.SpinStructure.twist`).
 
-Twisting is functorial in the lift and in `Q` (`TauCeti.OrthonormalFrameLift.twistEquiv`). When
-`μ (g, 1) = g`, twisting by the trivial bundle changes nothing
-(`TauCeti.OrthonormalFrameLift.twistTrivialEquiv`), by `[(p, h), a] ↦ p • μ (1, h) a`. Twisting
-commutes with pullback along a continuous map (`TauCeti.OrthonormalFrameLift.twistPullbackEquiv`).
-An iterated twist `(s.twist Q).twist Q'` is the extension of `(P ×_X Q) ×_X Q'` along
-`μ ∘ (μ × id)`, so a continuous equivariant frame-preserving map from `(P ×_X Q) ×_X Q'` to a
-lift `t` makes it equivalent to `t` (`TauCeti.OrthonormalFrameLift.twistTwistEquivOfEquivariant`).
+Twisting is functorial in the lift and in $`Q` ({forward}`TauCeti.OrthonormalFrameLift.twistEquiv`).
+When $`\mu (g, 1) = g`, twisting by the trivial bundle changes nothing
+({forward}`TauCeti.OrthonormalFrameLift.twistTrivialEquiv`), by
+$`[(p, h), a] \mapsto p \cdot \mu (1, h) a`. Twisting commutes with pullback along a continuous map
+({forward}`TauCeti.OrthonormalFrameLift.twistPullbackEquiv`). An iterated twist
+$`\operatorname{twist}(\operatorname{twist}(s, Q), Q')` is the extension of
+$`(P \times_X Q) \times_X Q'` along $`\mu \circ (\mu \times id)`, so a continuous equivariant
+frame-preserving map from $`(P \times_X Q) \times_X Q'` to a lift $`t` makes it equivalent to $`t`
+({forward}`TauCeti.OrthonormalFrameLift.twistTwistEquivOfEquivariant`).
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameLift.twist`: the twist of a lift by a principal bundle.
-* `TauCeti.OrthonormalFrameLift.twistEquiv`: the equivalence of twists induced by an equivalence
-  of lifts and an equivalence of principal bundles.
-* `TauCeti.OrthonormalFrameLift.twistTrivialEquiv`: the twist by the trivial bundle is equivalent
-  to the lift.
-* `TauCeti.OrthonormalFrameLift.twistPullbackEquiv`: `(g^* s).twist (g^* Q) ≃ g^* (s.twist Q)`.
-* `TauCeti.OrthonormalFrameLift.twistTwistEquivOfEquivariant`: the equivalence of an iterated
-  twist with a lift receiving an equivariant map from `(P ×_X Q) ×_X Q'`.
+* {forward}`TauCeti.OrthonormalFrameLift.twist`: the twist of a lift by a principal bundle.
+* {forward}`TauCeti.OrthonormalFrameLift.twistEquiv`: the equivalence of twists induced by an
+  equivalence of lifts and an equivalence of principal bundles.
+* {forward}`TauCeti.OrthonormalFrameLift.twistTrivialEquiv`: the twist by the trivial bundle is
+  equivalent to the lift.
+* {forward}`TauCeti.OrthonormalFrameLift.twistPullbackEquiv`:
+  $`\operatorname{twist}(g^* s, g^* Q) \simeq g^* \operatorname{twist}(s, Q)`.
+* {forward}`TauCeti.OrthonormalFrameLift.twistTwistEquivOfEquivariant`: the equivalence of an
+  iterated twist with a lift receiving an equivariant map from $`(P \times_X Q) \times_X Q'`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameLift.toFrame_twist_mk`, `TauCeti.OrthonormalFrameLift.toFrame_twist_inl`:
-  the frame map of the twist.
-* `TauCeti.OrthonormalFrameLift.fiberOrientation_twist`: when `G` acts by transformations of
-  positive determinant, twisting preserves the induced orientation.
-* `TauCeti.OrthonormalFrameLift.twistEquiv_refl`, `TauCeti.OrthonormalFrameLift.twistEquiv_symm`,
-  `TauCeti.OrthonormalFrameLift.twistEquiv_trans`: twisting respects identities, inverses and
-  composites.
+* {forward}`TauCeti.OrthonormalFrameLift.toFrame_twist_mk`,
+  {forward}`TauCeti.OrthonormalFrameLift.toFrame_twist_inl`: the frame map of the twist.
+* {forward}`TauCeti.OrthonormalFrameLift.fiberOrientation_twist`: when $`G` acts by transformations
+  of positive determinant, twisting preserves the induced orientation.
+* {forward}`TauCeti.OrthonormalFrameLift.twistEquiv_refl`,
+  {forward}`TauCeti.OrthonormalFrameLift.twistEquiv_symm`,
+  {forward}`TauCeti.OrthonormalFrameLift.twistEquiv_trans`: twisting respects identities, inverses
+  and composites.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §1 and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
@@ -94,11 +106,12 @@ section Construction
 
 variable [ContinuousMul G]
 
-/-- The **twist of a lift by a principal bundle** `Q` along `μ : G × H →* G` with
-`ρ ∘ μ = ρ ∘ fst`: the lift along `ρ` with principal bundle `(P ×_X Q) ×_μ G`, the extension of
-structure group of the fibre product of `P` and `Q` along `μ`. The frame of `[(p, q), a]` is the
-frame of `p` composed with `ρ a` (`TauCeti.OrthonormalFrameLift.toFrame_twist_mk`). Its body is
-exposed so that the fibre `(s.twist Q μ …).P x` unfolds to the fibre of the extension
+/-- The *twist of a lift by a principal bundle* {lean}`Q` along {lean}`μ : G × H →* G` with
+$`\rho \circ \mu = \rho \circ \operatorname{fst}`: the lift along {lean}`ρ` with principal bundle
+$`(P \times_X Q) \times_\mu G`, the extension of structure group of the fibre product of {name}`P`
+and {lean}`Q` along {lean}`μ`. The frame of $`[(p, q), a]` is the frame of $`p` composed with
+$`\rho a` ({forward}`TauCeti.OrthonormalFrameLift.toFrame_twist_mk`). Its body is exposed so that
+the fibre over $`x` of the principal bundle of the twist unfolds to the fibre of the extension
 downstream. -/
 @[expose]
 noncomputable def twist : OrthonormalFrameLift F E n G ρ :=
@@ -106,14 +119,14 @@ noncomputable def twist : OrthonormalFrameLift F E n G ρ :=
 
 variable {Q}
 
-/-- The principal bundle of the twist of `s` by `Q` is the extension of structure group of the
-fibre product of the principal bundle of `s` with `Q` along `μ`. -/
+/-- The principal bundle of the twist of {lean}`s` by {lean}`Q` is the extension of structure group
+of the fibre product of the principal bundle of {lean}`s` with {lean}`Q` along {lean}`μ`. -/
 @[simp]
 theorem twist_P : (s.twist Q μ hμ hρμ hρn hρc).P = Extend (s.fiberProd H Q).P μ hμ :=
   (rfl)
 
-/-- **The frame of `[(p, q), a]`** in the twist of a lift by `Q` sends `v` to the frame of `p`
-applied to `ρ a v`. -/
+/-- *The frame of $`[(p, q), a]`* in the twist of a lift by {lean}`Q` sends {lean}`v` to the frame
+of {lean}`p` applied to {lean}`ρ a v`. -/
 theorem toFrame_twist_mk (x : X) (p : s.P x) (q : Q x) (a : G) (v : Fin n → ℝ) :
     TotalSpace.mk' F ((s.twist Q μ hμ hρμ hρn hρc).toFrame
         ⟨x, Extend.mk μ hμ (P := (s.fiberProd H Q).P) (FiberProd.mk p q) a⟩).proj
@@ -124,7 +137,7 @@ theorem toFrame_twist_mk (x : X) (p : s.P x) (q : Q x) (a : G) (v : Fin n → �
         ((s.toFrame ⟨x, p⟩).frame (WithLp.toLp 2 (ρ a v))) :=
   (s.fiberProd H Q).toFrame_extend_mk _ _ _ _ _ x (FiberProd.mk p q) a v
 
-/-- **The frame of `[(p, q), 1]`** in the twist of a lift by `Q` is the frame of `p`. -/
+/-- *The frame of $`[(p, q), 1]`* in the twist of a lift by {lean}`Q` is the frame of {lean}`p`. -/
 @[simp]
 theorem toFrame_twist_inl (x : X) (p : s.P x) (q : Q x) :
     (s.twist Q μ hμ hρμ hρn hρc).toFrame
@@ -132,9 +145,10 @@ theorem toFrame_twist_inl (x : X) (p : s.P x) (q : Q x) :
       s.toFrame ⟨x, p⟩ :=
   (s.fiberProd H Q).toFrame_extend_inl _ _ _ _ _ x (FiberProd.mk p q)
 
-/-- If `G` acts by transformations of positive determinant, **twisting preserves the induced
-orientation**: the twist of `s` by a principal `H`-bundle `Q` induces the same orientation of each
-fibre as `s`. So twisting acts on the lifts inducing a given orientation. -/
+/-- If {lean}`G` acts by transformations of positive determinant, *twisting preserves the induced
+orientation*: the twist of {lean}`s` by a principal {lean}`H`-bundle {lean}`Q` induces the same
+orientation of each fibre as {lean}`s`. So twisting acts on the lifts inducing a given orientation.
+-/
 theorem fiberOrientation_twist (hρ : ∀ g, 0 < (LinearEquiv.det (ρ g) : ℝ))
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n)) (x : X) :
     (s.twist Q μ hμ hρμ hρn hρc).fiberOrientation o x = s.fiberOrientation o x := by
@@ -161,9 +175,9 @@ variable [IsTopologicalGroup G] {Q}
   {Q'' : X → Type w} [TopologicalSpace (TotalSpace H Q'')] [∀ x, TopologicalSpace (Q'' x)]
   [FiberBundle H Q''] [∀ x, MulAction Hᵐᵒᵖ (Q'' x)] [PrincipalBundle H Q'']
 
-/-- **Twisting is functorial**: an equivalence `φ : s ≃ t` of lifts and an equivalence
-`ψ : Q ≃ Q'` of principal `H`-bundles induce an equivalence of twists
-`[(p, q), a] ↦ [(φ p, ψ q), a]`. -/
+/-- *Twisting is functorial*: an equivalence $`\varphi : s \simeq t` of lifts and an equivalence
+$`\psi : Q \simeq Q'` of principal {lean}`H`-bundles induce an equivalence of twists
+$`[(p, q), a] \mapsto [(\varphi p, \psi q), a]`. -/
 noncomputable def twistEquiv {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
     (ψ : PrincipalBundle.Equiv H Q Q') :
     (s.twist Q μ hμ hρμ hρn hρc).Equiv (t.twist Q' μ hμ hρμ hρn hρc) :=
@@ -190,8 +204,8 @@ theorem twistEquiv_toEquiv_inl {s t : OrthonormalFrameLift F E n G ρ} (φ : s.E
   (Equiv.extend_toEquiv_inl μ hμ hρμ hρn hρc (φ.fiberProd ψ) x _).trans
     (congrArg (Extend.inl μ hμ (P := (t.fiberProd H Q').P)) (φ.fiberProd_toEquiv_mk ψ x p q))
 
-/-- Twisting by the identity equivalence of `s` and the identity of `Q` gives the identity
-equivalence of the twist. -/
+/-- Twisting by the identity equivalence of {lean}`s` and the identity of {lean}`Q` gives the
+identity equivalence of the twist. -/
 @[simp]
 theorem twistEquiv_refl :
     twistEquiv μ hμ hρμ hρn hρc (Equiv.refl s) (PrincipalBundle.Equiv.refl H Q) =
@@ -199,7 +213,8 @@ theorem twistEquiv_refl :
   rw [twistEquiv, Equiv.fiberProd_refl]
   exact Equiv.extend_refl _ _ _ _ _ _
 
-/-- The inverse of the twist by `φ` and `ψ` is the twist by the inverses of `φ` and `ψ`. -/
+/-- The inverse of the twist by {lean}`φ` and {lean}`ψ` is the twist by the inverses of {lean}`φ`
+and {lean}`ψ`. -/
 @[simp]
 theorem twistEquiv_symm {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
     (ψ : PrincipalBundle.Equiv H Q Q') :
@@ -207,7 +222,8 @@ theorem twistEquiv_symm {s t : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
   rw [twistEquiv, twistEquiv, ← Equiv.fiberProd_symm φ ψ]
   exact (Equiv.extend_symm _ _ _ _ _ _).symm
 
-/-- The composite of the twists by `φ, ψ` and by `φ', ψ'` is the twist by the composites. -/
+/-- The composite of the twists by $`\varphi, \psi` and by $`\varphi', \psi'` is the twist by the
+composites. -/
 @[simp]
 theorem twistEquiv_trans {s t u : OrthonormalFrameLift F E n G ρ} (φ : s.Equiv t)
     (φ' : t.Equiv u) (ψ : PrincipalBundle.Equiv H Q Q') (ψ' : PrincipalBundle.Equiv H Q' Q'') :
@@ -233,8 +249,9 @@ variable [IsTopologicalGroup G] (s : OrthonormalFrameLift F E n G ρ)
   (hμ₁ : μ.comp (MonoidHom.inl G H) = MonoidHom.id G)
 
 include hμ₁ in
-/-- **Twisting by the trivial bundle changes nothing**: if `μ (g, 1) = g`, the twist of a lift `s`
-by the trivial principal `H`-bundle is equivalent to `s`, by `[(p, h), a] ↦ p • μ (1, h) a`. -/
+/-- *Twisting by the trivial bundle changes nothing*: if $`\mu (g, 1) = g`, the twist of a lift
+{lean}`s` by the trivial principal {lean}`H`-bundle is equivalent to {lean}`s`, by
+$`[(p, h), a] \mapsto p \cdot \mu (1, h) a`. -/
 noncomputable def twistTrivialEquiv :
     (s.twist (Bundle.Trivial X H) μ hμ hρμ hρn hρc).Equiv s :=
   (s.fiberProd H (Bundle.Trivial X H)).extendEquivOfEquivariant μ hμ hρμ hρn hρc s
@@ -292,8 +309,8 @@ variable (s : OrthonormalFrameLift F E n G ρ) {H : Type*} [Group H] [Topologica
 
 variable {Y : Type*} [TopologicalSpace Y] {K : Type*} [FunLike K Y X] [ContinuousMapClass K Y X]
 
-/-- **The frame of `[(p, q), 1]`** in the pullback of the twist of a lift `s` by `Q` is the frame
-of `p` in the pullback of `s`. -/
+/-- *The frame of $`[(p, q), 1]`* in the pullback of the twist of a lift {lean}`s` by {lean}`Q` is
+the frame of {lean}`p` in the pullback of {lean}`s`. -/
 @[simp]
 theorem toFrame_pullback_twist_inl [ContinuousMul G] (g : K) (y : Y) (p : s.P (g y))
     (q : Q (g y)) :
@@ -305,18 +322,19 @@ theorem toFrame_pullback_twist_inl [ContinuousMul G] (g : K) (y : Y) (p : s.P (g
 
 variable [IsTopologicalGroup G] [∀ x, Nonempty (Q x)]
 
-/-- **Twisting commutes with pullback**: for a continuous map `g : Y → X`,
-`(g^* s).twist (g^* Q) ≃ g^* (s.twist Q)`. Over `y`, both principal bundles are
-`(P_{g y} × Q_{g y}) ×_μ G`, and the equivalence is `[(p, q), a] ↦ [(p, q), a]`. Mathlib's
-`FiberBundle.pullback` asks for nonempty fibres of `Q` to pull it back. -/
+/-- *Twisting commutes with pullback*: for a continuous map $`g : Y \to X`,
+$`\operatorname{twist}(g^* s, g^* Q) \simeq g^* \operatorname{twist}(s, Q)`. Over $`y`, both
+principal bundles are $`(P_{g(y)} \times Q_{g(y)}) \times_\mu G`, and the equivalence is
+$`[(p, q), a] \mapsto [(p, q), a]`. Mathlib's {name}`FiberBundle.pullback` asks for nonempty fibres
+of {lean}`Q` to pull it back. -/
 noncomputable def twistPullbackEquiv (g : K) :
     ((s.pullback g).twist ((g : Y → X) *ᵖ Q) μ hμ hρμ hρn hρc).Equiv
       ((s.twist Q μ hμ hρμ hρn hρc).pullback g) :=
   ((fiberProdPullbackEquiv (H := H) (Q := Q) s g).extend μ hμ _ _ _).trans
     ((s.fiberProd H Q).extendPullbackEquiv _ _ _ _ _ g)
 
-/-- The equivalence `(g^* s).twist (g^* Q) ≃ g^* (s.twist Q)` sends `[(p, q), a]` to
-`[(p, q), a]`. -/
+/-- The equivalence $`\operatorname{twist}(g^* s, g^* Q) \simeq g^* \operatorname{twist}(s, Q)`
+sends $`[(p, q), a]` to $`[(p, q), a]`. -/
 theorem twistPullbackEquiv_toEquiv_mk (g : K) (y : Y) (p : s.P (g y)) (q : Q (g y)) (a : G) :
     (s.twistPullbackEquiv (Q := Q) μ hμ hρμ hρn hρc g).toEquiv y
         (Extend.mk μ hμ (P := ((s.pullback g).fiberProd H ((g : Y → X) *ᵖ Q)).P)
@@ -329,8 +347,8 @@ theorem twistPullbackEquiv_toEquiv_mk (g : K) (y : Y) (p : s.P (g y)) (q : Q (g 
       ((s.fiberProd H Q).extendPullbackEquiv_toEquiv_mk _ _ _ _ _ g y _ a)
   exact congrArg (Extend.mk _ _ · a) (fiberProdPullbackEquiv_toEquiv_mk s g y p q)
 
-/-- The equivalence `(g^* s).twist (g^* Q) ≃ g^* (s.twist Q)` sends `[(p, q), 1]` to
-`[(p, q), 1]`. -/
+/-- The equivalence $`\operatorname{twist}(g^* s, g^* Q) \simeq g^* \operatorname{twist}(s, Q)`
+sends $`[(p, q), 1]` to $`[(p, q), 1]`. -/
 theorem twistPullbackEquiv_toEquiv_inl (g : K) (y : Y) (p : s.P (g y)) (q : Q (g y)) :
     (s.twistPullbackEquiv (Q := Q) μ hμ hρμ hρn hρc g).toEquiv y
         (Extend.inl μ hμ (P := ((s.pullback g).fiberProd H ((g : Y → X) *ᵖ Q)).P)
@@ -358,7 +376,7 @@ variable [IsTopologicalGroup G] (s : OrthonormalFrameLift F E n G ρ)
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace H] [IsTopologicalGroup H] in
 include hρμ in
-/-- `μ × id` lifts the double first projection along the vector action. -/
+/-- $`\mu \times id` lifts the double first projection along the vector action. -/
 private theorem comp_fst_comp_prodMap_eq :
     (ρ.comp (MonoidHom.fst G H)).comp (μ.prodMap (MonoidHom.id H)) =
       (ρ.comp (MonoidHom.fst G H)).comp (MonoidHom.fst (G × H) H) :=
@@ -366,20 +384,24 @@ private theorem comp_fst_comp_prodMap_eq :
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace H] [IsTopologicalGroup H] in
 include hρμ in
-/-- The composite `μ ∘ (μ × id)` lifts the double first projection along the vector action. -/
+/-- The composite $`\mu \circ (\mu \times id)` lifts the double first projection along the vector
+action. -/
 private theorem comp_comp_prodMap_eq :
     ρ.comp (μ.comp (μ.prodMap (MonoidHom.id H))) =
       (ρ.comp (MonoidHom.fst G H)).comp (MonoidHom.fst (G × H) H) :=
   MonoidHom.ext fun g ↦
     (DFunLike.congr_fun hρμ (μ.prodMap (MonoidHom.id H) g)).trans (DFunLike.congr_fun hρμ g.1)
 
-/-- **Comparing a twice-twisted lift with a lift** `t` along `ρ`: a continuous frame-preserving
-map `f` from `(P ×_X Q) ×_X Q'` to the principal bundle of `t`, equivariant along
-`μ ∘ (μ × id) : (G × H) × H →* G`, gives `(s.twist Q).twist Q' ≃ t`, by
-`[([(p, q), a], q'), b] ↦ f ((p, q), q') • μ (a, 1) b`
-(`TauCeti.OrthonormalFrameLift.twistTwistEquivOfEquivariant_toEquiv_mk`). It is assembled from
-`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv`, `TauCeti.OrthonormalFrameLift.extendCompEquiv`
-and `TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`. -/
+/-- *Comparing a twice-twisted lift with a lift* {lean}`t` along {lean}`ρ`: a continuous
+frame-preserving map {lean}`f` from $`(P \times_X Q) \times_X Q'` to the principal bundle of
+{lean}`t`, equivariant along $`\mu \circ (\mu \times \operatorname{id})`, a homomorphism from
+$`(G \times H) \times H` to $`G`, gives
+$`\operatorname{twist}(\operatorname{twist}(s, Q), Q') \simeq t`, by
+$`[([(p, q), a], q'), b] \mapsto f ((p, q), q') \cdot \mu (a, 1) b`
+({forward}`TauCeti.OrthonormalFrameLift.twistTwistEquivOfEquivariant_toEquiv_mk`). It is assembled
+from {name}`TauCeti.OrthonormalFrameLift.extendFiberProdEquiv`,
+{name}`TauCeti.OrthonormalFrameLift.extendCompEquiv` and
+{name}`TauCeti.OrthonormalFrameLift.extendEquivOfEquivariant`. -/
 noncomputable def twistTwistEquivOfEquivariant (t : OrthonormalFrameLift F E n G ρ)
     (f : ∀ x, ((s.fiberProd H Q).fiberProd H Q').P x → t.P x)
     (hf : ∀ x z (g : (G × H) × H),
@@ -399,8 +421,8 @@ noncomputable def twistTwistEquivOfEquivariant (t : OrthonormalFrameLift F E n G
     (μ.comp (μ.prodMap (MonoidHom.id H))) (hμ.comp (hμ.prodMap continuous_id))
     (comp_comp_prodMap_eq μ hρμ) hρn hρc t f hf hfc hff
 
-/-- The equivalence `(s.twist Q).twist Q' ≃ t` induced by `f` sends `[([(p, q), a], q'), b]` to
-`f ((p, q), q') • μ (a, 1) b`. -/
+/-- The equivalence $`\operatorname{twist}(\operatorname{twist}(s, Q), Q') \simeq t` induced by
+{lean}`f` sends $`[([(p, q), a], q'), b]` to $`f ((p, q), q') \cdot \mu (a, 1) b`. -/
 @[simp]
 theorem twistTwistEquivOfEquivariant_toEquiv_mk (t : OrthonormalFrameLift F E n G ρ)
     (f : ∀ x, ((s.fiberProd H Q).fiberProd H Q').P x → t.P x)
@@ -427,8 +449,8 @@ theorem twistTwistEquivOfEquivariant_toEquiv_mk (t : OrthonormalFrameLift F E n 
   · exact extendCompEquiv_symm_toEquiv_mk_mk ..
   · exact extendEquivOfEquivariant_toEquiv_mk ..
 
-/-- The equivalence `(s.twist Q).twist Q' ≃ t` induced by `f` sends `[([(p, q), 1], q'), 1]` to
-`f ((p, q), q')`. -/
+/-- The equivalence $`\operatorname{twist}(\operatorname{twist}(s, Q), Q') \simeq t` induced by
+{lean}`f` sends $`[([(p, q), 1], q'), 1]` to $`f((p, q), q')`. -/
 @[simp]
 theorem twistTwistEquivOfEquivariant_toEquiv_inl (t : OrthonormalFrameLift F E n G ρ)
     (f : ∀ x, ((s.fiberProd H Q).fiberProd H Q').P x → t.P x)

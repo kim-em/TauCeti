@@ -10,47 +10,51 @@ public import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 public import TauCeti.LinearAlgebra.Orientation.Transverse
 public import TauCeti.Topology.VectorBundle.Orientation.Basic
 public import TauCeti.Topology.VectorBundle.Subbundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of codimension-one subbundles transverse to a section
 
-Let `E → B` be a real vector bundle of rank `k + 1` with an orientation `o`, and let `V` be a
-subbundle of rank `k`: a family of subspaces `V b ⊆ E b`, itself a vector bundle whose total
-space maps continuously into that of `E`. A continuous section `ν` of `E` that is nowhere tangent
-to `V` (`ν b ∉ V b`) then orients `V`: at every point, `V b` carries the orientation induced by
-`o b` and the transverse vector `ν b` (`Orientation.transverse`), in which a basis `v₁, …, vₖ` of
-`V b` is positive exactly when `ν b, v₁, …, vₖ` is a positive basis of `E b`. These fibre
-orientations vary continuously (`TauCeti.VectorBundleOrientation.transverse`).
+Let $`E \to B` be a real vector bundle of rank $`k + 1` with an orientation $`o`, and let $`V` be a
+subbundle of rank $`k`: a family of subspaces $`V b \subseteq E b`, itself a vector bundle whose
+total space maps continuously into that of $`E`. A continuous section $`\nu` of $`E` that is nowhere
+tangent to $`V` ($`\nu b \notin V b`) then orients $`V`: at every point, $`V b` carries the
+orientation induced by $`o b` and the transverse vector $`\nu b` ({name}`Orientation.transverse`),
+in which a basis $`v_1, \ldots, v_k` of $`V b` is positive exactly when $`\nu b, v_1, \ldots, v_k`
+is a positive basis of $`E b`. These fibre orientations vary continuously
+({forward}`TauCeti.VectorBundleOrientation.transverse`).
 
 For the tangent bundle of an oriented manifold and the tangent field of a codimension-one
 foliation, a transverse vector field is a coorientation of the foliation, and this is how an
 orientation and a coorientation together orient the leaves. The orientation feeds the Thom class
 and Euler class of the subbundle.
 
-The proof of continuity reads everything in local trivializations near a point `b₀`. A
-trivialization of `V` gives a continuous frame `s₁, …, sₖ` of `V`; read in a trivialization of
-`E`, the vectors `ν, s₁, …, sₖ` give a continuous family of bases of the model fibre, whose
-determinant has locally constant sign. Since `o` is locally constant in the trivialization of `E`,
-so is the induced orientation in the frame of `V`.
+The proof of continuity reads everything in local trivializations near a point $`b_0`. A
+trivialization of $`V` gives a continuous frame $`s_1, \ldots, s_k` of $`V`; read in a
+trivialization of $`E`, the vectors $`\nu, s_1, \ldots, s_k` give a continuous family of bases of
+the model fibre, whose determinant has locally constant sign. Since $`o` is locally constant in the
+trivialization of $`E`, so is the induced orientation in the frame of $`V`.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientation.transverse`: the orientation of a codimension-one subbundle
-  induced by an orientation of the ambient bundle and a continuous section nowhere tangent to the
-  subbundle.
+* {forward}`TauCeti.VectorBundleOrientation.transverse`: the orientation of a codimension-one
+  subbundle induced by an orientation of the ambient bundle and a continuous section nowhere tangent
+  to the subbundle.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.transverse_apply`: on each fibre it is the orientation induced
-  by the fibre orientation and the transverse vector.
-* `TauCeti.VectorBundleOrientation.transverse_neg`: reversing the ambient orientation reverses
-  it.
+* {forward}`TauCeti.VectorBundleOrientation.transverse_apply`: on each fibre it is the orientation
+  induced by the fibre orientation and the transverse vector.
+* {forward}`TauCeti.VectorBundleOrientation.transverse_neg`: reversing the ambient orientation
+  reverses it.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 15
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 15
   (Proposition 15.21, orientations of hypersurfaces induced by a transverse vector field).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (oriented vector bundles).
 -/
 
@@ -71,7 +75,7 @@ variable {B : Type*} [TopologicalSpace B]
   {V : ∀ b, Submodule ℝ (E b)} [TopologicalSpace (TotalSpace F' fun b ↦ V b)]
   [FiberBundle F' fun b ↦ V b] [VectorBundle ℝ F' fun b ↦ V b] {k : ℕ}
 
-/-- The fibrewise orientations of the subbundle induced by `o` and `ν`. -/
+/-- The fibrewise orientations of the subbundle induced by {lean}`o` and {lean}`ν`. -/
 private def fiberTransverse (hF : finrank ℝ F = k + 1) (hF' : finrank ℝ F' = k)
     (o : VectorBundleOrientation F E (Fin (k + 1))) {ν : ∀ b, E b} (hνV : ∀ b, ν b ∉ V b)
     (b : B) : Orientation ℝ (V b) (Fin k) :=
@@ -80,7 +84,7 @@ private def fiberTransverse (hF : finrank ℝ F = k + 1) (hF' : finrank ℝ F' =
 
 variable [FiniteDimensional ℝ F] [FiniteDimensional ℝ F']
 
-/-- **The induced fibre orientations are locally constant** in the preferred trivializations of
+/-- *The induced fibre orientations are locally constant* in the preferred trivializations of
 the subbundle. -/
 private theorem eventually_mapOrientation_fiberTransverse (hF : finrank ℝ F = k + 1)
     (hF' : finrank ℝ F' = k)
@@ -139,11 +143,12 @@ private theorem eventually_mapOrientation_fiberTransverse (hF : finrank ℝ F = 
   rw [β'.eq_iff_eq_orientation_iff, hread x hx hxg, hread b₀ he' hg, hxo hxg,
     pos_iff_pos_of_mul_pos hxpos]
 
-/-- **The orientation of a codimension-one subbundle induced by a transverse section.** Let `o` be
-an orientation of a real vector bundle `E` of rank `k + 1`, let `V` be a subbundle of rank `k`
-whose total space maps continuously into that of `E`, and let `ν` be a continuous section of `E`
-with `ν b ∉ V b` everywhere. Then `V` is oriented by declaring a basis `v₁, …, vₖ` of `V b`
-positive exactly when `ν b, v₁, …, vₖ` is a positive basis of `E b`. -/
+/-- *The orientation of a codimension-one subbundle induced by a transverse section.* Let {lean}`o`
+be an orientation of a real vector bundle {lean}`E` of rank $`k + 1`, let {lean}`V` be a subbundle
+of rank {lean}`k` whose total space maps continuously into that of {lean}`E`, and let {lean}`ν` be a
+continuous section of {lean}`E` with $`\nu b \notin V b` everywhere. Then {lean}`V` is oriented by
+declaring a basis $`v_1, \ldots, v_k` of $`V b` positive exactly when $`\nu b, v_1, \ldots, v_k` is
+a positive basis of $`E b`. -/
 def transverse (hF : finrank ℝ F = k + 1) (hF' : finrank ℝ F' = k)
     (hV : Continuous fun p : TotalSpace F' (fun b ↦ V b) ↦ (⟨p.proj, p.snd⟩ : TotalSpace F E))
     (o : VectorBundleOrientation F E (Fin (k + 1))) {ν : ∀ b, E b}
@@ -159,8 +164,8 @@ variable (hF : finrank ℝ F = k + 1) (hF' : finrank ℝ F' = k)
   (o : VectorBundleOrientation F E (Fin (k + 1))) {ν : ∀ b, E b}
   (hν : Continuous fun b ↦ (⟨b, ν b⟩ : TotalSpace F E)) (hνV : ∀ b, ν b ∉ V b)
 
-/-- On each fibre, the transverse orientation is the orientation of `V b` induced by `o b` and the
-transverse vector `ν b`. -/
+/-- On each fibre, the transverse orientation is the orientation of {lean}`V b` induced by
+{lean}`o b` and the transverse vector {lean}`ν b`. -/
 theorem transverse_apply (b : B) (hE : finrank ℝ (E b) = k + 1) (hVb : finrank ℝ (V b) = k) :
     transverse hF hF' hV o hν hνV b = (o b).transverse hE hVb (hνV b) := by
   rw [transverse, coe_ofEventually, fiberTransverse]

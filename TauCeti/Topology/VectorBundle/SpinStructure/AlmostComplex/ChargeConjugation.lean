@@ -7,95 +7,115 @@ module
 
 public import TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Basic
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Charge conjugation of the canonical `Spinᶜ` structure and the canonical line
+# Charge conjugation of the canonical $`\operatorname{Spin}^c` structure and the canonical line
 
-Let `E → X` be a rank-four real vector bundle with fibre inner products and a continuous fibrewise
-orthogonal complex structure `J`, with unitary frame bundle `P`
-(`TauCeti.OrthonormalFrameBundle.unitaryFrameLift`) and canonical `Spinᶜ` structure
-`s_ω = P ×_σ Spinᶜ(4)` (`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), for the lift
-`σ : U(ℝ⁴, J₀) → Spinᶜ(4)` of a unitary frame `e` of the model complex structure `J₀`. The
-determinant character of `σ` is the complex determinant `det_ℂ` of the unitary matrix in the frame
-`e` (`TauCeti.det_unitarySpinCLift`), so the determinant line of `s_ω` is `P ×_{det_ℂ} ℂ`, the
-anticanonical line `K⁻¹ = Λ²_ℂ (E, J)`
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`).
+Let $`E \to X` be a rank-four real vector bundle with fibre inner products and a continuous
+fibrewise orthogonal complex structure $`J`, with unitary frame bundle $`P`
+({name}`TauCeti.OrthonormalFrameBundle.unitaryFrameLift`) and canonical $`\operatorname{Spin}^c`
+structure $`s_{\omega} = P \times_{\sigma} \operatorname{Spin}^c(4)`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), for the lift
+$`\sigma : U(\mathbb{R}^4, J_0) \to \operatorname{Spin}^c(4)` of a unitary frame $`e` of the model
+complex structure $`J_0`. The determinant character of $`\sigma` is the complex determinant
+$`\det_{\mathbb{C}}` of the unitary matrix in the frame $`e` ({name}`TauCeti.det_unitarySpinCLift`),
+so the determinant line of $`s_{\omega}` is $`P \times_{\det_{\mathbb{C}}} \mathbb{C}`, the
+anticanonical line $`K^{-1} = \Lambda^2_{\mathbb{C}} (E, J)`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical")}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineEquivDetBundle`).
 
-The **canonical circle bundle** `TauCeti.OrthonormalFrameBundle.canonicalBundle` is the
-extension `P ×_{det_ℂ⁻¹} U(1)` of the unitary frames along the inverse complex determinant
-(`TauCeti.canonicalLineCharacter`, defined with the lift `σ` in
-`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.UnitaryLift`). Its transition functions are
-`det_ℂ(g_αβ)⁻¹`, the inverses of those of `Λ²_ℂ (E, J)`: it is the principal `U(1)`-bundle of
-the canonical line `K = (Λ²_ℂ (E, J))*`, for an almost Hermitian four-manifold with `E` its tangent
-bundle the line `K = Λ^{2,0}`, described through the unitary frames. Its associated line
-(`TauCeti.OrthonormalFrameBundle.canonicalLine`) is the conjugate of `Λ²_ℂ (E, J)` as a complex
-line bundle, with first Chern class `-c₁(E, J)`, by
-`TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.CanonicalLine`. This file identifies the
-bundles of the charge conjugation theorems of
-`TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation` for `s_ω`:
+The *canonical circle bundle* {forward}`TauCeti.OrthonormalFrameBundle.canonicalBundle` is the
+extension $`P \times_{\det_{\mathbb{C}}^{-1}} U(1)` of the unitary frames along the inverse complex
+determinant ({name}`TauCeti.canonicalLineCharacter`, defined with the lift $`\sigma` in
+{module}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.UnitaryLift`). Its transition functions are
+$`\det_{\mathbb{C}}(g_{\alpha}\beta)^{-1}`, the inverses of those of
+$`\Lambda^2_{\mathbb{C}} (E, J)`: it is the principal $`U(1)`-bundle of the canonical line
+$`K = (\Lambda^2_{\mathbb{C}} (E, J))^*`, for an almost Hermitian four-manifold with $`E` its
+tangent bundle the line $`K = \Lambda^{2,0}`, described through the unitary frames. Its associated
+line
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.CanonicalLine")}`TauCeti.OrthonormalFrameBundle.canonicalLine`)
+is the conjugate of $`\Lambda^2_{\mathbb{C}} (E, J)` as a complex line bundle, with first Chern
+class $`-c_1(E, J)`, by
+{module -checked}`TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.CanonicalLine`. This
+file identifies the bundles of the charge conjugation theorems of
+{module}`TauCeti.Topology.VectorBundle.SpinStructure.Twist.ChargeConjugation` for $`s_{\omega}`:
 
-* **`L⁻¹ ≃ K`.** The inverse determinant bundle `P_ω ×_{det⁻¹} U(1)` of `s_ω`
-  (`TauCeti.SpinCStructure.inverseDeterminantBundle`) is equivalent to the canonical circle
-  bundle (`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`), by
-  `[[p, h], w] ↦ [p, (det h)⁻¹ w]`. Extending first along `σ` and then along `det⁻¹` is extending
-  along `det⁻¹ ∘ σ = det_ℂ⁻¹`.
-* **`conj s_ω ≃ s_ω ⊗ K`** (`TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle`),
-  from `conj s ≃ s ⊗ L⁻¹` (`TauCeti.SpinCStructure.chargeConjEquivTwist`).
-* **`conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`** for every principal `U(1)`-bundle `Q` with line `E`
-  (`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`), from
-  `conj (s ⊗ E) ≃ s ⊗ (L⁻¹ ⊗ E⁻¹)` (`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`) and the
-  functoriality of the tensor product (`TauCeti.PrincipalBundle.Equiv.extend`).
+* *$`L^{-1} \simeq K`.* The inverse determinant bundle $`P_{\omega} \times_{\det^{-1}} U(1)` of
+  $`s_{\omega}` ({name}`TauCeti.SpinCStructure.inverseDeterminantBundle`) is equivalent to the
+  canonical circle bundle
+  ({forward}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`), by
+  $`[[p, h], w] \mapsto [p, (\det h)^{-1} w]`. Extending first along $`\sigma` and then along
+  $`\det^{-1}` is extending along $`\det^{-1} \circ \sigma = \det_{\mathbb{C}}^{-1}`.
+* *$`\operatorname{conj}(s_{\omega}) \simeq s_{\omega} \otimes K`*
+  ({forward}`TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle`), from
+  $`\operatorname{conj}(s) \simeq s \otimes L^{-1}`
+  ({name}`TauCeti.SpinCStructure.chargeConjEquivTwist`).
+* *$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`* for
+  every principal $`U(1)`-bundle $`Q` with line $`E`
+  ({forward}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`), from
+  $`\operatorname{conj}(s \otimes E) \simeq s \otimes (L^{-1} \otimes E^{-1})`
+  ({name}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`) and the functoriality of the tensor
+  product ({name}`TauCeti.PrincipalBundle.Equiv.extend`).
 
-The last is Taubes's isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`, which carries the
-Seiberg–Witten equations of the label `E` to those of the label `K ⊗ E⁻¹`. It is an equivalence of
-`Spinᶜ` structures over the frame bundle, constructed through the `U(2)` and `Spinᶜ`
-representations, so it keeps every two-torsion label: no class is replaced by its first Chern
-class. In frames it sends `[[([p, 1], q), 1], 1]` to `[([p, 1], [([p, 1], [q, 1]), 1]), 1]` for
-a unitary frame `p` and a point `q` of `Q`
-(`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle_toEquiv_inl`).
+The last is Taubes's isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`, which
+carries the Seiberg–Witten equations of the label $`E` to those of the label $`K \otimes E^{-1}`. It
+is an equivalence of $`\operatorname{Spin}^c` structures over the frame bundle, constructed through
+the $`U(2)` and $`\operatorname{Spin}^c` representations, so it keeps every two-torsion label: no
+class is replaced by its first Chern class. In frames it sends $`[[([p, 1], q), 1], 1]` to
+$`[([p, 1], [([p, 1], [q, 1]), 1]), 1]` for a unitary frame $`p` and a point $`q` of $`Q`
+({forward}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle_toEquiv_inl`).
 
-**Involutivity.** Taubes's isomorphism is involutive: charge conjugating it, following it with
-Taubes's isomorphism for the label `K ⊗ E⁻¹`, and identifying `K ⊗ (K ⊗ E⁻¹)⁻¹` with `E`
-(`TauCeti.PrincipalBundle.tensorInverseTensorInverseEquiv`, which induces
-`TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv`) gives the equivalence
-`conj (conj (s_ω ⊗ E)) ≃ s_ω ⊗ E` of charge conjugation itself
-(`TauCeti.OrthonormalFrameBundle.`
-`chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv`).
-In frames both send `[[[([p, 1], q), 1], 1], 1]` to `[([p, 1], q), 1]`: the two factors `[p, 1]`
-of `K` cancel.
+*Involutivity.* Taubes's isomorphism is involutive: charge conjugating it, following it with
+Taubes's isomorphism for the label $`K \otimes E^{-1}`, and identifying
+$`K \otimes (K \otimes E^{-1})^{-1}` with $`E`
+({name}`TauCeti.PrincipalBundle.tensorInverseTensorInverseEquiv`, which induces
+{forward}`TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv`) gives the
+equivalence
+$`\operatorname{conj}(\operatorname{conj}(s_{\omega} \otimes E)) \simeq s_{\omega} \otimes E` of
+charge conjugation itself ({name}`TauCeti.OrthonormalFrameBundle`.
+{forward (full := TauCeti.OrthonormalFrameBundle.chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv)}`chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv`).
+In frames both send $`[[[([p, 1], q), 1], 1], 1]` to $`[([p, 1], q), 1]`: the two factors $`[p, 1]`
+of $`K` cancel.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.canonicalBundle`: the circle bundle `P ×_{det_ℂ⁻¹} U(1)` of
-  the canonical line `K`.
-* `TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`: the equivalence
-  of the inverse determinant bundle of `s_ω` with `K`.
-* `TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle`: `conj s_ω ≃ s_ω ⊗ K`.
-* `TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`:
-  `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`.
-* `TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv`:
-  `s_ω ⊗ (K ⊗ (K ⊗ E⁻¹)⁻¹) ≃ s_ω ⊗ E`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalBundle`: the circle bundle
+  $`P \times_{\det_{\mathbb{C}}^{-1}} U(1)` of the canonical line $`K`.
+* {forward}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`: the
+  equivalence of the inverse determinant bundle of $`s_{\omega}` with $`K`.
+* {forward}`TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle`:
+  $`\operatorname{conj}(s_{\omega}) \simeq s_{\omega} \otimes K`.
+* {forward}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle`:
+  $`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`.
+* {forward}`TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv`:
+  $`s_{\omega} \otimes (K \otimes (K \otimes E^{-1})^{-1}) \simeq s_{\omega} \otimes E`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle_toEquiv_mk`,
-  `TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle_toEquiv_mk` and
-  `TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle_toEquiv_mk`: the three
-  equivalences in frames, with their `_toEquiv_inl` versions.
-* `TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv_toEquiv_inl`: the
-  equivalence `s_ω ⊗ (K ⊗ (K ⊗ E⁻¹)⁻¹) ≃ s_ω ⊗ E` sends `[(y, k ⊗ [k ⊗ [q, 1], 1]), 1]` to
-  `[(y, q), 1]`.
-* `TauCeti.OrthonormalFrameBundle.`
-  `chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv`:
+* {forward}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle_toEquiv_mk`,
+  {forward}`TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle_toEquiv_mk` and
+  {forward}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle_toEquiv_mk`: the
+  three equivalences in frames, with their versions
+  {forward}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle_toEquiv_inl`,
+  {forward}`TauCeti.OrthonormalFrameBundle.chargeConjEquivTwistCanonicalBundle_toEquiv_inl` and
+  {forward}`TauCeti.OrthonormalFrameBundle.chargeConjTwistEquivTwistCanonicalBundle_toEquiv_inl`.
+* {forward}`TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv_toEquiv_inl`: the
+  equivalence $`s_{\omega} \otimes (K \otimes (K \otimes E^{-1})^{-1}) \simeq s_{\omega} \otimes E`
+  sends $`[(y, k \otimes [k \otimes [q, 1], 1]), 1]` to $`[(y, q), 1]`.
+* {name}`TauCeti.OrthonormalFrameBundle`.
+  {forward (full := TauCeti.OrthonormalFrameBundle.chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv)}`chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv`:
   Taubes's isomorphism is involutive.
 
 ## References
 
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.4.
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
@@ -173,20 +193,24 @@ local notation "hτ" => map_continuous (ContinuousMonoidHom.mul Circle)
 
 /-! ### The canonical circle bundle -/
 
-/-- The **canonical circle bundle** of a rank-four bundle with an orthogonal complex structure
-`J`: the extension `P ×_{det_ℂ⁻¹} U(1)` of the unitary frame bundle `P` along the inverse complex
-determinant, read in the unitary frame `e` of the model. Its transition functions are
-`det_ℂ(g_αβ)⁻¹`, the inverses of those of the anticanonical line `Λ²_ℂ (E, J) = P ×_{det_ℂ} ℂ`
-(`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv`): it is the principal `U(1)`-bundle of the
-canonical line `K`, described by its transition functions. -/
+/-- The *canonical circle bundle* of a rank-four bundle with an orthogonal complex structure
+{lean}`J`: the extension $`P \times_{\det_{\mathbb{C}}^{-1}} U(1)` of the unitary frame bundle $`P`
+along the inverse complex determinant, read in the unitary frame {lean}`e` of the model. Its
+transition functions are $`\det_{\mathbb{C}}(g_{\alpha}\beta)^{-1}`, the inverses of those of the
+anticanonical line $`\Lambda^2_{\mathbb{C}} (E, J) = P \times_{\det_{\mathbb{C}}} \mathbb{C}`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical")}`TauCeti.OrthonormalFrameBundle.unitaryFrameDetEquiv`):
+it is the principal $`U(1)`-bundle of the canonical line $`K`, described by its transition
+functions. -/
 abbrev canonicalBundle : X → Type :=
   Extend (unitaryFrameLift hJ hJ₂ hJ₀ hF).P κ hκ
 
-/-- **The inverse determinant bundle of the canonical `Spinᶜ` structure is the canonical circle
-bundle**: `P_ω ×_{det⁻¹} U(1) ≃ P ×_{det_ℂ⁻¹} U(1)`, by `[[p, h], w] ↦ [p, (det h)⁻¹ w]`. This is
-`L⁻¹ ≃ K` for the determinant line `L = K⁻¹` of `s_ω`: extending first along `σ` and then along
-`det⁻¹` is extending along `det⁻¹ ∘ σ`, which is the character `det_ℂ⁻¹` of `K`
-(`TauCeti.inv_det_comp_unitarySpinCLift`). -/
+/-- *The inverse determinant bundle of the canonical $`\operatorname{Spin}^c` structure is the
+canonical circle bundle*:
+$`P_{\omega} \times_{\det^{-1}} U(1) \simeq P \times_{\det_{\mathbb{C}}^{-1}} U(1)`, by
+$`[[p, h], w] \mapsto [p, (\det h)^{-1} w]`. This is $`L^{-1} \simeq K` for the determinant line
+$`L = K^{-1}` of $`s_{\omega}`: extending first along $`\sigma` and then along $`\det^{-1}` is
+extending along $`\det^{-1} \circ \sigma`, which is the character $`\det_{\mathbb{C}}^{-1}` of $`K`
+({name}`TauCeti.inv_det_comp_unitarySpinCLift`). -/
 def inverseDeterminantBundleEquivCanonicalBundle :
     PrincipalBundle.Equiv Circle
       (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).inverseDeterminantBundle
@@ -194,7 +218,8 @@ def inverseDeterminantBundleEquivCanonicalBundle :
   (Extend.compPrincipalEquiv σ hσ δ hδ).trans
     (Extend.congrPrincipalEquiv (inv_det_comp_unitarySpinCLift hJ₀ e h₀ h₂) ((hδ).comp hσ) hκ)
 
-/-- **The equivalence `L⁻¹ ≃ K` in a frame**: it sends `[[p, h], w]` to `[p, (det h)⁻¹ w]`. -/
+/-- *The equivalence $`L^{-1} \simeq K` in a frame*: it sends $`[[p, h], w]` to
+$`[p, (\det h)^{-1} w]`. -/
 @[simp]
 theorem inverseDeterminantBundleEquivCanonicalBundle_toEquiv_mk {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (h : SpinC) (w : Circle) :
@@ -207,7 +232,7 @@ theorem inverseDeterminantBundleEquivCanonicalBundle_toEquiv_mk {x : X}
     (Extend.congrEquiv (inv_det_comp_unitarySpinCLift hJ₀ e h₀ h₂) ((hδ).comp hσ) hκ x)
     (Extend.compEquiv_mk σ hσ δ hδ p h w)).trans (Extend.congrEquiv_mk _ _ _ p _)
 
-/-- **The equivalence `L⁻¹ ≃ K` at `[[p, 1], 1]`**: it sends `[[p, 1], 1]` to `[p, 1]`. -/
+/-- *The equivalence $`L^{-1} \simeq K` at $`[[p, 1], 1]`*: it sends $`[[p, 1], 1]` to $`[p, 1]`. -/
 @[simp]
 theorem inverseDeterminantBundleEquivCanonicalBundle_toEquiv_inl {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
@@ -220,13 +245,14 @@ theorem inverseDeterminantBundleEquivCanonicalBundle_toEquiv_inl {x : X}
     (Extend.congrEquiv (inv_det_comp_unitarySpinCLift hJ₀ e h₀ h₂) ((hδ).comp hσ) hκ x)
     (Extend.compEquiv_inl σ hσ δ hδ p)).trans (Extend.congrEquiv_inl _ _ _ p)
 
-/-! ### Charge conjugation of the canonical `Spinᶜ` structure -/
+/-! ### Charge conjugation of the canonical $`\operatorname{Spin}^c` structure -/
 
-/-- **The charge conjugate of the canonical `Spinᶜ` structure is its twist by the canonical
-line**: `conj s_ω ≃ s_ω ⊗ K`. It is `conj s ≃ s ⊗ L⁻¹`
-(`TauCeti.SpinCStructure.chargeConjEquivTwist`) followed by `L⁻¹ ≃ K`
-(`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`), and sends
-`[[p, 1], 1]` to `[([p, 1], [p, 1]), 1]` for a unitary frame `p`. -/
+/-- *The charge conjugate of the canonical $`\operatorname{Spin}^c` structure is its twist by the
+canonical line*: $`\operatorname{conj}(s_{\omega}) \simeq s_{\omega} \otimes K`. It is
+$`\operatorname{conj}(s) \simeq s \otimes L^{-1}`
+({name}`TauCeti.SpinCStructure.chargeConjEquivTwist`) followed by $`L^{-1} \simeq K`
+({name}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`), and sends
+$`[[p, 1], 1]` to $`[([p, 1], [p, 1]), 1]` for a unitary frame $`p`. -/
 def chargeConjEquivTwistCanonicalBundle :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).chargeConj.Equiv
       ((canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).twist
@@ -239,8 +265,8 @@ def chargeConjEquivTwistCanonicalBundle :
       (OrthonormalFrameLift.Equiv.refl _)
       (inverseDeterminantBundleEquivCanonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂))
 
-/-- **The equivalence `conj s_ω ≃ s_ω ⊗ K` at `[[p, 1], 1]`**: it sends `[[p, 1], 1]` to
-`[([p, 1], [p, 1]), 1]`. -/
+/-- *The equivalence $`\operatorname{conj}(s_{\omega}) \simeq s_{\omega} \otimes K` at
+$`[[p, 1], 1]`*: it sends $`[[p, 1], 1]` to $`[([p, 1], [p, 1]), 1]`. -/
 @[simp]
 theorem chargeConjEquivTwistCanonicalBundle_toEquiv_inl {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) :
@@ -267,8 +293,9 @@ theorem chargeConjEquivTwistCanonicalBundle_toEquiv_inl {x : X}
     -- `(s_ω.fiberProd Circle _).P x`, which agree by unfolding `OrthonormalFrameLift.fiberProd`.
     rfl
 
-/-- **The equivalence `conj s_ω ≃ s_ω ⊗ K` in a frame**: it sends `[[p, 1], h]` to
-`[([p, 1], [p, 1]), h]` for a unitary frame `p`. Every point of `conj s_ω` has this form. -/
+/-- *The equivalence $`\operatorname{conj}(s_{\omega}) \simeq s_{\omega} \otimes K` in a frame*: it
+sends $`[[p, 1], h]` to $`[([p, 1], [p, 1]), h]` for a unitary frame {lean}`p`. Every point of
+$`\operatorname{conj}(s_{\omega})` has this form. -/
 @[simp]
 theorem chargeConjEquivTwistCanonicalBundle_toEquiv_mk {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (h : SpinC) :
@@ -289,14 +316,17 @@ theorem chargeConjEquivTwistCanonicalBundle_toEquiv_mk {x : X}
 variable (Q : X → Type) [TopologicalSpace (TotalSpace Circle Q)] [∀ x, TopologicalSpace (Q x)]
   [FiberBundle Circle Q] [∀ x, MulAction Circleᵐᵒᵖ (Q x)] [PrincipalBundle Circle Q]
 
-/-- **Taubes's charge conjugation isomorphism** `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)`: for the
-canonical `Spinᶜ` structure `s_ω` of a rank-four bundle with an orthogonal complex structure and a
-principal `U(1)`-bundle `Q` with line `E`, the charge conjugate of `s_ω ⊗ E` is equivalent to the
-twist of `s_ω` by the tensor product of the canonical circle bundle with the inverse of `Q`
-(`TauCeti.PrincipalBundle.Tensor`, `TauCeti.PrincipalBundle.Inverse`). It is
-`conj (s ⊗ E) ≃ s ⊗ (L⁻¹ ⊗ E⁻¹)` (`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`) followed by
-`L⁻¹ ⊗ E⁻¹ ≃ K ⊗ E⁻¹`, the tensor product of `L⁻¹ ≃ K`
-(`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`) with the
+/-- *Taubes's charge conjugation isomorphism*
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})`: for the
+canonical $`\operatorname{Spin}^c` structure $`s_{\omega}` of a rank-four bundle with an orthogonal
+complex structure and a principal $`U(1)`-bundle {lean}`Q` with line {lean}`E`, the charge conjugate
+of $`s_{\omega} \otimes E` is equivalent to the twist of $`s_{\omega}` by the tensor product of the
+canonical circle bundle with the inverse of {lean}`Q` ({name}`TauCeti.PrincipalBundle.Tensor`,
+{name}`TauCeti.PrincipalBundle.Inverse`). It is
+$`\operatorname{conj}(s \otimes E) \simeq s \otimes (L^{-1} \otimes E^{-1})`
+({name}`TauCeti.SpinCStructure.chargeConjTwistEquivTwist`) followed by
+$`L^{-1} \otimes E^{-1} \simeq K \otimes E^{-1}`, the tensor product of $`L^{-1} \simeq K`
+({name}`TauCeti.OrthonormalFrameBundle.inverseDeterminantBundleEquivCanonicalBundle`) with the
 identity. -/
 def chargeConjTwistEquivTwistCanonicalBundle :
     ((canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).twist Q).chargeConj.Equiv
@@ -311,9 +341,11 @@ def chargeConjTwistEquivTwistCanonicalBundle :
       (((inverseDeterminantBundleEquivCanonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂).fiberProd
         (PrincipalBundle.Equiv.refl Circle (Inverse Circle Q))).extend τ hτ))
 
-/-- **Taubes's isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)` at `[[([p, 1], q), 1], 1]`**: it
-sends `[[([p, 1], q), 1], 1]` to `[([p, 1], [([p, 1], [q, 1]), 1]), 1]` for a unitary frame `p`
-and a point `q` of `Q`. -/
+/-- *Taubes's isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})` at
+$`[[([p, 1], q), 1], 1]`*: it sends $`[[([p, 1], q), 1], 1]` to
+$`[([p, 1], [([p, 1], [q, 1]), 1]), 1]` for a unitary frame {lean}`p` and a point {lean}`q` of
+{lean}`Q`. -/
 @[simp]
 theorem chargeConjTwistEquivTwistCanonicalBundle_toEquiv_inl {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (q : Q x) :
@@ -344,9 +376,11 @@ theorem chargeConjTwistEquivTwistCanonicalBundle_toEquiv_inl {x : X}
     -- As above, the fibres agree by unfolding `OrthonormalFrameLift.fiberProd`.
     rfl
 
-/-- **Taubes's isomorphism `conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)` in a frame**: it sends
-`[[([p, 1], q), 1], h]` to `[([p, 1], [([p, 1], [q, 1]), 1]), h]` for a unitary frame `p` and a
-point `q` of `Q`. Every point of `conj (s_ω ⊗ E)` has this form. -/
+/-- *Taubes's isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})` in a
+frame*: it sends $`[[([p, 1], q), 1], h]` to $`[([p, 1], [([p, 1], [q, 1]), 1]), h]` for a unitary
+frame {lean}`p` and a point {lean}`q` of {lean}`Q`. Every point of
+$`\operatorname{conj}(s_{\omega} \otimes E)` has this form. -/
 @[simp]
 theorem chargeConjTwistEquivTwistCanonicalBundle_toEquiv_mk {x : X}
     (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x) (q : Q x) (h : SpinC) :
@@ -368,10 +402,12 @@ theorem chargeConjTwistEquivTwistCanonicalBundle_toEquiv_mk {x : X}
 
 /-! ### Involutivity -/
 
-/-- The equivalence `s_ω ⊗ (K ⊗ (K ⊗ E⁻¹)⁻¹) ≃ s_ω ⊗ E` of twists of the canonical `Spinᶜ`
-structure induced by the equivalence of circle bundles `K ⊗ (K ⊗ E⁻¹)⁻¹ ≃ E`
-(`TauCeti.PrincipalBundle.tensorInverseTensorInverseEquiv`). It identifies the label obtained by
-applying `E ↦ K ⊗ E⁻¹` twice with the original label. -/
+/-- The equivalence
+$`s_{\omega} \otimes (K \otimes (K \otimes E^{-1})^{-1}) \simeq s_{\omega} \otimes E` of twists of
+the canonical $`\operatorname{Spin}^c` structure induced by the equivalence of circle bundles
+$`K \otimes (K \otimes E^{-1})^{-1} \simeq E`
+({name}`TauCeti.PrincipalBundle.tensorInverseTensorInverseEquiv`). It identifies the label obtained
+by applying $`E \mapsto K \otimes E^{-1}` twice with the original label. -/
 def twistTensorInverseTensorInverseEquiv :
     ((canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).twist
         (Tensor Circle (canonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂)
@@ -385,9 +421,11 @@ def twistTensorInverseTensorInverseEquiv :
     (OrthonormalFrameLift.Equiv.refl _)
     (tensorInverseTensorInverseEquiv (canonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂) Q)
 
-/-- **The equivalence `s_ω ⊗ (K ⊗ (K ⊗ E⁻¹)⁻¹) ≃ s_ω ⊗ E` at `[(y, k ⊗ [k ⊗ [q, 1], 1]), 1]`**: it
-sends `[(y, k ⊗ [k ⊗ [q, 1], 1]), 1]` to `[(y, q), 1]` for points `y` of `s_ω`, `k` of `K` and `q`
-of `Q`. -/
+/-- *The equivalence
+$`s_{\omega} \otimes (K \otimes (K \otimes E^{-1})^{-1}) \simeq s_{\omega} \otimes E` at
+$`[(y, k \otimes [k \otimes [q, 1], 1]), 1]`*: it sends $`[(y, k \otimes [k \otimes [q, 1], 1]), 1]`
+to $`[(y, q), 1]` for points {lean}`y` of $`s_{\omega}`, {lean}`k` of $`K` and {lean}`q` of
+{lean}`Q`. -/
 @[simp]
 theorem twistTensorInverseTensorInverseEquiv_toEquiv_inl {x : X}
     (y : (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).P x)
@@ -408,13 +446,15 @@ theorem twistTensorInverseTensorInverseEquiv_toEquiv_inl {x : X}
   -- As above, the fibres agree by unfolding `OrthonormalFrameLift.fiberProd`.
   rfl
 
-/-- **Taubes's isomorphism is involutive.** Applying Taubes's isomorphism
-`conj (s_ω ⊗ E) ≃ s_ω ⊗ (K ⊗ E⁻¹)` twice, first charge conjugated and then for the label
-`K ⊗ E⁻¹`, and reading the result through `K ⊗ (K ⊗ E⁻¹)⁻¹ ≃ E`
-(`TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv`), gives the equivalence
-`conj (conj (s_ω ⊗ E)) ≃ s_ω ⊗ E` of charge conjugation itself
-(`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`). In frames both send
-`[[[([p, 1], q), 1], 1], 1]` to `[([p, 1], q), 1]`; since both are equivariant, they agree. -/
+/-- *Taubes's isomorphism is involutive.* Applying Taubes's isomorphism
+$`\operatorname{conj}(s_{\omega} \otimes E) \simeq s_{\omega} \otimes (K \otimes E^{-1})` twice,
+first charge conjugated and then for the label $`K \otimes E^{-1}`, and reading the result through
+$`K \otimes (K \otimes E^{-1})^{-1} \simeq E`
+({name}`TauCeti.OrthonormalFrameBundle.twistTensorInverseTensorInverseEquiv`), gives the equivalence
+$`\operatorname{conj}(\operatorname{conj}(s_{\omega} \otimes E)) \simeq s_{\omega} \otimes E` of
+charge conjugation itself ({name}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv`). In frames both
+send $`[[[([p, 1], q), 1], 1], 1]` to $`[([p, 1], q), 1]`; since both are equivariant, they agree.
+-/
 theorem
     chargeConj_trans_chargeConjTwistEquivTwistCanonicalBundle_trans_eq_chargeConjChargeConjEquiv :
     (chargeConjTwistEquivTwistCanonicalBundle hJ hJ₂ hJ₀ hF e h₀ h₂ Q).chargeConj.trans

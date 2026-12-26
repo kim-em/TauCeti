@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Attachment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching a single disc bundle and its Thom-pair homology and cohomology
 
-Let `E → B` be a real vector bundle equipped with a fibre gauge `ρ : TotalSpace F E → ℝ`
-(`TauCeti.IsFiberGauge`), with disc bundle `D_ρ(E) = {ρ ≤ 1}` and sphere bundle `S_ρ(E) = {ρ = 1}`
-(`TauCeti.gaugeDiscBundle`, `TauCeti.gaugeSphereBundle`). Examples include the unit fibre norm
-(`TauCeti.isFiberGauge_norm`), any rescaling of a fibre gauge by a continuous positive radius
-function `r : B → ℝ` on the base (`TauCeti.IsFiberGauge.div_comp_proj`), and square roots of
-continuous positive-definite quadratic forms such as Morse–Bott normal Hessians
-(`TauCeti.isFiberGauge_sqrt`).
+Let $`E \to B` be a real vector bundle equipped with a fibre gauge
+$`\rho : \operatorname{TotalSpace}(F, E) \to \mathbb{R}` ({name}`TauCeti.IsFiberGauge`), with disc
+bundle $`D_\rho(E) = \{\rho \le 1\}` and sphere bundle $`S_\rho(E) = \{\rho = 1\}`
+({name}`TauCeti.gaugeDiscBundle`, {name}`TauCeti.gaugeSphereBundle`). Examples include the unit
+fibre norm ({name}`TauCeti.isFiberGauge_norm`), any rescaling of a fibre gauge by a continuous
+positive radius function $`r : B \to \mathbb{R}` on the base
+({name}`TauCeti.IsFiberGauge.div_comp_proj`), and square roots of continuous positive-definite
+quadratic forms such as Morse–Bott normal Hessians ({name}`TauCeti.isFiberGauge_sqrt`).
 
-If a space `Z` is obtained from a closed subset `X` by attaching `D_ρ(E)` along `S_ρ(E)` through a
-closed embedding `f : (D_ρ(E), S_ρ(E)) ⟶ (Z, X)`, then `f` induces isomorphisms on relative
-singular homology and cohomology (`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`,
-`TauCeti.isIso_singularCohomologyMap_of_attach_gaugeDiscBundle`). Composing with the comparison
-`(D_ρ(E), S_ρ(E)) ⟶ (E, E₀)` (`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`,
-`TauCeti.isIso_singularCohomologyMap_gaugeDiscSpherePairMap`) yields the Thom-pair identifications
-`Hₙ(E, E₀) ≅ Hₙ(Z, X)` and `Hⁿ(Z, X) ≅ Hⁿ(E, E₀)`
-(`TauCeti.singularHomologyIsoThomPairOfAttachGaugeDiscBundle`,
-`TauCeti.singularCohomologyIsoThomPairOfAttachGaugeDiscBundle`).
+If a space $`Z` is obtained from a closed subset $`X` by attaching $`D_{\rho}(E)` along
+$`S_{\rho}(E)` through a closed embedding $`f : (D_{\rho}(E), S_{\rho}(E)) \longrightarrow (Z, X)`,
+then $`f` induces isomorphisms on relative singular homology and cohomology
+({name}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`,
+{name}`TauCeti.isIso_singularCohomologyMap_of_attach_gaugeDiscBundle`). Composing with the
+comparison $`(D_{\rho}(E), S_{\rho}(E)) \longrightarrow (E, E_0)`
+({name}`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`,
+{name}`TauCeti.isIso_singularCohomologyMap_gaugeDiscSpherePairMap`) yields the Thom-pair
+identifications $`H_n(E, E_0) \cong H_n(Z, X)` and $`H^n(Z, X) \cong H^n(E, E_0)`
+({forward}`TauCeti.singularHomologyIsoThomPairOfAttachGaugeDiscBundle`,
+{forward}`TauCeti.singularCohomologyIsoThomPairOfAttachGaugeDiscBundle`).
 -/
 
 public section
@@ -51,8 +57,8 @@ variable {B : Type w} {F : Type uF} {E : B → Type w} [TopologicalSpace B]
   (hfcover : X ∪ range (TopPair.Hom.fst f) = univ)
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
 
-/-- **Thom-pair homology of a single gauge disc-bundle attachment**: `Hₙ(E, E₀) ≅ Hₙ(Z, X)`, formed
-from the zig-zag `(E, E₀) ← (D_ρ(E), S_ρ(E)) → (Z, X)`. -/
+/-- *Thom-pair homology of a single gauge disc-bundle attachment*: $`H_n(E, E_0) \cong H_n(Z, X)`,
+formed from the zig-zag $`(E, E_0) \leftarrow (D_{\rho}(E), S_{\rho}(E)) \to (Z, X)`. -/
 def singularHomologyIsoThomPairOfAttachGaugeDiscBundle (R : C) (n : ℕ) :
     (thomPair F E).singularHomology R n ≅
       (TopPair.ofSubset (X := TopCat.of Z) X).singularHomology R n :=
@@ -81,8 +87,8 @@ theorem singularHomologyMap_attach_comp_isoThomPair_inv (R : C) (n : ℕ) :
   have := isIso_singularHomologyMap_of_attach_gaugeDiscBundle hρ hX R n hf hfX hfcover
   simp [singularHomologyIsoThomPairOfAttachGaugeDiscBundle]
 
-/-- **Thom-pair cohomology of a single gauge disc-bundle attachment**: `Hⁿ(Z, X) ≅ Hⁿ(E, E₀)`,
-formed from the zig-zag `(E, E₀) ← (D_ρ(E), S_ρ(E)) → (Z, X)`. -/
+/-- *Thom-pair cohomology of a single gauge disc-bundle attachment*: $`H^n(Z, X) \cong H^n(E, E_0)`,
+formed from the zig-zag $`(E, E_0) \leftarrow (D_{\rho}(E), S_{\rho}(E)) \to (Z, X)`. -/
 def singularCohomologyIsoThomPairOfAttachGaugeDiscBundle
     (R : C) (k : Type*) [Ring k] [Linear k C] (M : C) (n : ℕ) :
     (TopPair.ofSubset (X := TopCat.of Z) X).singularCohomology R k M n ≅

@@ -10,55 +10,66 @@ public import TauCeti.Topology.VectorBundle.Projectivization.StiefelWhitney
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import TauCeti.Topology.VectorBundle.OrthonormalFrame.Associated
 import TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the model space of a projectivization
 
-Let `E → B` be a vector bundle over `𝕜 = ℝ` or `ℂ` with fibre inner products. Its projectivization
-`P(E) = TauCeti.ProjectiveBundle 𝕜 F E V` is built from the orthonormal frames of `E` modelled on an
-auxiliary inner product space `V` of the rank of `E`. A point of `P(E)` over `b` is a line of `E b`
-(`TauCeti.ProjectiveBundle.fiberHomeomorph`), whatever `V` is. So for a second such space `V'`,
-sending a point of `P(E)` built on `V` to the point built on `V'` representing the same line is a
-homeomorphism over `B` (`TauCeti.ProjectiveBundle.modelChangeHomeomorph`). In a frame it reads
-`[φ, ℓ] ↦ [φ ∘ e⁻¹, e ℓ]` for any linear isometric equivalence `e : V ≃ V'`
-(`TauCeti.ProjectiveBundle.modelChange_mk`), which is how its continuity is proved: a point
-`[φ, ℓ]` depends continuously on the pair `(φ, ℓ)`, and the pairs form a quotient map onto `P(E)`.
+Let $`E \to B` be a vector bundle over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` with fibre inner
+products. Its projectivization $`P(E)` = {forward_lean (ns := TauCeti)}`ProjectiveBundle 𝕜 F E V` is
+built from the orthonormal frames of $`E` modelled on an auxiliary inner product space $`V` of the
+rank of $`E`. A point of $`P(E)` over $`b` is a line of $`E(b)`
+({name}`TauCeti.ProjectiveBundle.fiberHomeomorph`), whatever $`V` is. So for a second such space
+$`V'`, sending a point of $`P(E)` built on $`V` to the point built on $`V'` representing the same
+line is a homeomorphism over $`B` ({forward}`TauCeti.ProjectiveBundle.modelChangeHomeomorph`). In a
+frame it reads $`[\varphi, \mathcal{l}] \mapsto [\varphi \circ e^{-1}, e \mathcal{l}]` for any
+linear isometric equivalence $`e : V \simeq V'`
+({forward}`TauCeti.ProjectiveBundle.modelChange_mk`), which is how its continuity is proved: a point
+$`[\varphi, \mathcal{l}]` depends continuously on the pair $`(\varphi, \mathcal{l})`, and the pairs
+form a quotient map onto $`P(E)`.
 
 The homeomorphism keeps tautological lines
-(`TauCeti.ProjectiveBundle.tautologicalLine_modelChange`), so over `𝕜 = ℝ` it restricts to an
-isomorphism of the tautological line bundles. Euler classes are natural for such isomorphisms and
-mod `2` Thom classes are unique, so it pulls the line class back to the line class
-(`TauCeti.ProjectiveBundle.singularCohomologyMap_modelChangeHomeomorph_modTwoLineClass`). It
-therefore carries the projective relation `aⁿ = ∑ π^* wᵢ(E) ⌣ aⁿ⁻ⁱ` defining the Stiefel–Whitney
-classes from one model space to the other, and the classes do not depend on the model space:
-`wᵢ(E)` computed with `V` equals `wᵢ(E)` computed with `V'`
-(`TauCeti.stiefelWhitneyClass_modelSpace_eq`).
+({forward}`TauCeti.ProjectiveBundle.tautologicalLine_modelChange`), so over
+$`\mathbb{k} = \mathbb{R}` it restricts to an isomorphism of the tautological line bundles. Euler
+classes are natural for such isomorphisms and mod $`2` Thom classes are unique, so it pulls the line
+class back to the line class
+({forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_modelChangeHomeomorph_modTwoLineClass`).
+It therefore carries the projective relation $`a^n = \sum \pi^* w_i(E) \smile a^{n-i}` defining the
+Stiefel–Whitney classes from one model space to the other, and the classes do not depend on the
+model space: $`w_i(E)` computed with $`V` equals $`w_i(E)` computed with $`V'`
+({forward}`TauCeti.stiefelWhitneyClass_modelSpace_eq`).
 
 ## Main definitions
 
-* `TauCeti.ProjectiveBundle.modelChange V' y`: the point of `P(E)` built on `V'` representing the
-  same line as `y`.
-* `TauCeti.ProjectiveBundle.modelChangeHomeomorph V V'`: the change of model space as a
-  homeomorphism of projectivizations over `B`.
+* {forward}`TauCeti.ProjectiveBundle.modelChange` applied to $`V'` and $`y`: the point of $`P(E)`
+  built on $`V'` representing the same line as $`y`.
+* {forward}`TauCeti.ProjectiveBundle.modelChangeHomeomorph` applied to $`V` and $`V'`: the change of
+  model space as a homeomorphism of projectivizations over $`B`.
 
 ## Main results
 
-* `TauCeti.ProjectiveBundle.modelChange_mk`: in a frame, `[φ, ℓ] ↦ [φ ∘ e⁻¹, e ℓ]`.
-* `TauCeti.ProjectiveBundle.tautologicalLine_modelChange`: the tautological line is unchanged.
-* `TauCeti.ProjectiveBundle.modelChange_self`, `TauCeti.ProjectiveBundle.modelChange_modelChange`:
-  changing to the same model space is the identity, and two changes compose to one.
-* `TauCeti.ProjectiveBundle.continuous_modelChange`: the change of model space is continuous.
-* `TauCeti.ProjectiveBundle.singularCohomologyMap_modelChangeHomeomorph_modTwoLineClass`: it pulls
-  the line class back to the line class.
-* `TauCeti.stiefelWhitneyClass_modelSpace_eq`: the Stiefel–Whitney classes do not depend on the
-  model space.
+* {forward}`TauCeti.ProjectiveBundle.modelChange_mk`: in a frame,
+  $`[\varphi, \mathcal{l}] \mapsto [\varphi \circ e^{-1}, e \mathcal{l}]`.
+* {forward}`TauCeti.ProjectiveBundle.tautologicalLine_modelChange`: the tautological line is
+  unchanged.
+* {forward}`TauCeti.ProjectiveBundle.modelChange_self`,
+  {forward}`TauCeti.ProjectiveBundle.modelChange_modelChange`: changing to the same model space is
+  the identity, and two changes compose to one.
+* {forward}`TauCeti.ProjectiveBundle.continuous_modelChange`: the change of model space is
+  continuous.
+* {forward}`TauCeti.ProjectiveBundle.singularCohomologyMap_modelChangeHomeomorph_modTwoLineClass`:
+  it pulls the line class back to the line class.
+* {forward}`TauCeti.stiefelWhitneyClass_modelSpace_eq`: the Stiefel–Whitney classes do not depend on
+  the model space.
 
 ## References
 
-* A. Hatcher, [*Vector Bundles and K-Theory*](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
-  Section 3.1 (the Stiefel–Whitney classes from the projective relation, with `P(E)` the space of
-  lines in the fibres of `E`).
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer
+* A. Hatcher, [_Vector Bundles and K-Theory_](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
+  Section 3.1 (the Stiefel–Whitney classes from the projective relation, with $`P(E)` the space of
+  lines in the fibres of $`E`).
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer
   (1994), Chapter 17, §2 (the projective bundle associated with a vector bundle).
 -/
 
@@ -87,11 +98,12 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : Type*} [TopologicalSpace B] {F : Type
   [FiniteDimensional 𝕜 V''] [Fact (finrank 𝕜 V'' = finrank 𝕜 F)]
 
 variable (V') in
-/-- **Changing the model space of `P(E)`.** The point of the projectivization built on frames
-modelled on `V'` that represents the same line of `E` as the point `y` of the projectivization built
-on `V` (`TauCeti.ProjectiveBundle.fiberHomeomorph_modelChange`). Its body is exposed so that the
-base point of `modelChange V' y` is definitionally that of `y`, which the statements comparing the
-tautological lines need. -/
+/-- *Changing the model space of $`P(E)`.* The point of the projectivization built on frames
+modelled on {lean}`V'` that represents the same line of {lean}`E` as the point {lean}`y` of the
+projectivization built on {lean}`V`
+({forward}`TauCeti.ProjectiveBundle.fiberHomeomorph_modelChange`). Its body is exposed so that the
+base point of {lean}`modelChange V' y` is definitionally that of {lean}`y`, which the statements
+comparing the tautological lines need. -/
 @[expose] def modelChange (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     TotalSpace (ℙ 𝕜 V') (ProjectiveBundle 𝕜 F E V') :=
   ⟨y.proj, (fiberHomeomorph y.proj).symm (fiberHomeomorph y.proj y.snd)⟩
@@ -102,36 +114,37 @@ theorem proj_modelChange (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E
     (modelChange V' y).proj = y.proj :=
   (rfl)
 
-/-- **The change of model space keeps the line.** The point `modelChange V' y` represents the same
-line of `E` as `y`. -/
+/-- *The change of model space keeps the line.* The point {lean}`modelChange V' y` represents the
+same line of {lean}`E` as {lean}`y`. -/
 @[simp]
 theorem fiberHomeomorph_modelChange (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     fiberHomeomorph y.proj (modelChange V' y).snd = fiberHomeomorph y.proj y.snd :=
   (fiberHomeomorph y.proj).apply_symm_apply _
 
-/-- **The change of model space keeps the tautological line.** -/
+/-- *The change of model space keeps the tautological line.* -/
 @[simp]
 theorem tautologicalLine_modelChange (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     tautologicalLine (modelChange V' y) = tautologicalLine y := by
   rw [tautologicalLine_def, tautologicalLine_def]
   exact congrArg Projectivization.submodule (fiberHomeomorph_modelChange y)
 
-/-- Changing the model space from `V` to `V` is the identity. -/
+/-- Changing the model space from {lean}`V` to {lean}`V` is the identity. -/
 @[simp]
 theorem modelChange_self (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     modelChange V y = y :=
   congrArg (TotalSpace.mk y.proj) ((fiberHomeomorph y.proj).symm_apply_apply y.snd)
 
-/-- Changing the model space to `V'` and then to `V''` is changing it to `V''`. -/
+/-- Changing the model space to {lean}`V'` and then to {lean}`V''` is changing it to {lean}`V''`. -/
 @[simp]
 theorem modelChange_modelChange (y : TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V)) :
     modelChange V'' (modelChange V' y) = modelChange V'' y :=
   congrArg (TotalSpace.mk y.proj) <| congrArg (fiberHomeomorph y.proj).symm
     (fiberHomeomorph_modelChange (V' := V') y)
 
-/-- **The change of model space in a frame.** For a linear isometric equivalence `e : V ≃ V'`, the
-class `[φ, ℓ]` of a frame `φ : V ≃ E b` and a line `ℓ` of `V` goes to the class `[φ ∘ e⁻¹, e ℓ]`:
-both represent the line `φ ℓ` of `E b`. -/
+/-- *The change of model space in a frame.* For a linear isometric equivalence $`e : V \simeq V'`,
+the class $`[\varphi, \mathcal{l}]` of a frame {lean}`φ : V ≃ E b` and a line {lean}`ℓ` of {lean}`V`
+goes to the class $`[\varphi \circ e^{-1}, e \mathcal{l}]`: both represent the line
+$`\varphi \mathcal{l}` of {lean}`E b`. -/
 theorem modelChange_mk (e : V ≃ₗᵢ[𝕜] V') {b : B} (φ : OrthonormalFrameBundle.Fiber 𝕜 F E V b)
     (ℓ : ℙ 𝕜 V) :
     modelChange V' ⟨b, AssociatedBundle.mk (unitary (V →L[𝕜] V)) φ ℓ⟩ =
@@ -146,8 +159,9 @@ theorem modelChange_mk (e : V ≃ₗᵢ[𝕜] V') {b : B} (φ : OrthonormalFrame
   rw [h]
 
 variable (V') in
-/-- **The change of model space is continuous.** The map `modelChange V'` from the projectivization
-built on `V` to the one built on `V'` is continuous. -/
+/-- *The change of model space is continuous.* The map
+{lean}`modelChange (𝕜 := 𝕜) (F := F) (E := E) (V := V) V'` from the projectivization built on
+{lean}`V` to the one built on {lean}`V'` is continuous. -/
 theorem continuous_modelChange :
     Continuous (modelChange (𝕜 := 𝕜) (F := F) (E := E) (V := V) V') := by
   -- In a frame the map is `[φ, ℓ] ↦ [φ ∘ e⁻¹, e ℓ]` (`modelChange_mk`), which depends continuously
@@ -171,8 +185,9 @@ theorem continuous_modelChange :
   rw [modelChange_mk e φ ℓ]
 
 variable (V V') in
-/-- **The change of model space** as a homeomorphism over `B` from the projectivization of `E`
-built on frames modelled on `V` to the one built on frames modelled on `V'`. -/
+/-- *The change of model space* as a homeomorphism over {lean}`B` from the projectivization of
+{lean}`E` built on frames modelled on {lean}`V` to the one built on frames modelled on {lean}`V'`.
+-/
 def modelChangeHomeomorph :
     TotalSpace (ℙ 𝕜 V) (ProjectiveBundle 𝕜 F E V) ≃ₜ
       TotalSpace (ℙ 𝕜 V') (ProjectiveBundle 𝕜 F E V') where
@@ -219,15 +234,15 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
   {V' : Type} [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] [CompleteSpace V']
   [FiniteDimensional ℝ V'] [Fact (finrank ℝ V' = finrank ℝ F)]
 
-/-- The tautological line of `y` is that of `modelChange V y`: the identity of `E y.proj` restricts
-to an isomorphism of the two tautological lines. -/
+/-- The tautological line of {lean}`y` is that of {lean}`modelChange V y`: the identity of
+{lean}`E y.proj` restricts to an isomorphism of the two tautological lines. -/
 private def tautologicalModelChangeEquiv (y : TotalSpace (ℙ ℝ V') (ProjectiveBundle ℝ F E V')) :
     TautologicalBundle ℝ F E V' y ≃L[ℝ] TautologicalBundle ℝ F E V (modelChange V y) :=
   ContinuousLinearEquiv.ofEq _ _ <| Submodule.ext fun _ ↦ mem_pullbackTautologicalLine_iff.trans <|
     (tautologicalLine_modelChange (V' := V) y).symm ▸ mem_pullbackTautologicalLine_iff.symm
 
 /-- The isomorphism of tautological lines is continuous on total spaces: the total spaces of the
-tautological line bundles are subspaces of `P(E) × E`. -/
+tautological line bundles are subspaces of $`P(E) \times E`. -/
 private theorem continuous_tautologicalModelChangeEquiv :
     Continuous fun v : TotalSpace (Fin 1 → ℝ) (TautologicalBundle ℝ F E V') ↦
       TotalSpace.mk' (Fin 1 → ℝ) (E := TautologicalBundle ℝ F E V) (modelChange V v.proj)
@@ -238,8 +253,8 @@ private theorem continuous_tautologicalModelChangeEquiv :
     (((modelChangeHomeomorph V' V).continuous.comp (FiberBundle.continuous_proj _ _)).prodMk ?_)
   exact continuous_tautologicalBundle_inclusion (𝕜 := ℝ) (F := F) (E := E) (V := V')
 
-/-- **The change of model space preserves the line class.** Changing the model space of `P(E)`
-from `V'` to `V` pulls the line class back to the line class. -/
+/-- *The change of model space preserves the line class.* Changing the model space of $`P(E)`
+from {lean}`V'` to {lean}`V` pulls the line class back to the line class. -/
 theorem singularCohomologyMap_modelChangeHomeomorph_modTwoLineClass :
     TopCat.singularCohomologyMap (TopCat.ofHom (modelChangeHomeomorph V' V).toContinuousMap) 1
       (modTwoLineClass F E V) = modTwoLineClass F E V' := by
@@ -278,9 +293,9 @@ variable {B : Type} [TopologicalSpace B] [CompactSpace B] {F : Type} [NormedAddC
   [FiniteDimensional ℝ V'] [Fact (finrank ℝ V' = finrank ℝ F)]
 
 open ProjectiveBundle in
-/-- **The Stiefel–Whitney classes do not depend on the model space.** The classes `wᵢ(E)` defined
-through the projectivization built on frames modelled on `V` are those defined through frames
-modelled on any other inner product space `V'` of the rank of `E`. -/
+/-- *The Stiefel–Whitney classes do not depend on the model space.* The classes $`w_i(E)` defined
+through the projectivization built on frames modelled on {lean}`V` are those defined through frames
+modelled on any other inner product space {lean}`V'` of the rank of {lean}`E`. -/
 theorem stiefelWhitneyClass_modelSpace_eq (i : ℕ) :
     stiefelWhitneyClass F E V i = stiefelWhitneyClass F E V' i := by
   rcases i with _ | i

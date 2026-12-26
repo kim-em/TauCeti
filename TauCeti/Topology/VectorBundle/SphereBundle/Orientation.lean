@@ -8,44 +8,49 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
 public import TauCeti.Topology.VectorBundle.SphereBundle.LocallyTrivial
 import TauCeti.Topology.VectorBundle.Orientation.ZeroSectionCompl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation local system of a line bundle and its unit sphere bundle
 
-Let `E → B` be a real vector bundle of rank one. A unit vector `v` orients its fibre, and `-v`
-gives the opposite orientation, so the unit sphere bundle `S(E)` maps to the orientation double
-cover as a map of double covers over `B`, intertwining the negation `v ↦ -v` with the deck
-involution (`TauCeti.sphereBundleOrientation`). It is a bijection, since the two unit vectors of a
-line give opposite orientations (`TauCeti.orientation_basisSingleton_neg`).
-When the fibre norm is continuous on the total space, `S(E) → B` is a double cover
-(`TauCeti.isCoveringMap_sphereBundleProj`), so this bijection of covering spaces over `B` is a
-homeomorphism (`TauCeti.sphereBundleOrientationHomeomorph`): the unit sphere bundle of a line
-bundle is its orientation double cover. Hence a line bundle is orientable exactly when it has a
+Let $`E \to B` be a real vector bundle of rank one. A unit vector $`v` orients its fibre, and $`-v`
+gives the opposite orientation, so the unit sphere bundle $`S(E)` maps to the orientation double
+cover as a map of double covers over $`B`, intertwining the negation $`v \mapsto -v` with the deck
+involution ({forward}`TauCeti.sphereBundleOrientation`). It is a bijection, since the two unit
+vectors of a line give opposite orientations
+({name (scope := "TauCeti.LinearAlgebra.Orientation.Basis")}`TauCeti.orientation_basisSingleton_neg`).
+When the fibre norm is continuous on the total space, $`S(E) \to B` is a double cover
+({name}`TauCeti.isCoveringMap_sphereBundleProj`), so this bijection of covering spaces over $`B` is
+a homeomorphism ({forward}`TauCeti.sphereBundleOrientationHomeomorph`): the unit sphere bundle of a
+line bundle is its orientation double cover. Hence a line bundle is orientable exactly when it has a
 continuous field of unit vectors
-(`TauCeti.nonempty_vectorBundleOrientation_iff_exists_section_sphereBundle`), and, over a connected
-base, exactly when its unit sphere bundle is disconnected
-(`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle`). Precomposition
-with the orientation map identifies the orientation local system `o(E)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`) with the sign local system of the
-involution `v ↦ -v` of `S(E)` (`TauCeti.signLocalSystemIsoSphereBundle`).
+({forward}`TauCeti.nonempty_vectorBundleOrientation_iff_exists_section_sphereBundle`), and, over a
+connected base, exactly when its unit sphere bundle is disconnected
+({forward}`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle`).
+Precomposition with the orientation map identifies the orientation local system $`o(E)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`) with the sign local system of the
+involution $`v \mapsto -v` of $`S(E)` ({forward}`TauCeti.signLocalSystemIsoSphereBundle`).
 
 ## Main results
 
-* `TauCeti.sphereBundleOrientation`: the orientation map `S(E) → ` orientation double cover of a
-  line bundle.
-* `TauCeti.sphereBundleOrientationHomeomorph`: the orientation map is a homeomorphism, carrying
-  `v ↦ -v` to the deck involution (`TauCeti.sphereBundleOrientationHomeomorph_symm_deck`).
-* `TauCeti.nonempty_vectorBundleOrientation_iff_exists_section_sphereBundle`,
-  `TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle`: orientability
-  of a line bundle read on its unit sphere bundle.
-* `TauCeti.signLocalSystemIsoSphereBundle`: the orientation local system of a line bundle is the
-  sign local system of its unit sphere bundle.
+* {forward}`TauCeti.sphereBundleOrientation`: the orientation map $`S(E) \to` orientation double
+  cover of a line bundle.
+* {forward}`TauCeti.sphereBundleOrientationHomeomorph`: the orientation map is a homeomorphism,
+  carrying $`v \mapsto -v` to the deck involution
+  ({forward}`TauCeti.sphereBundleOrientationHomeomorph_symm_deck`).
+* {forward}`TauCeti.nonempty_vectorBundleOrientation_iff_exists_section_sphereBundle`,
+  {forward}`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle`:
+  orientability of a line bundle read on its unit sphere bundle.
+* {forward}`TauCeti.signLocalSystemIsoSphereBundle`: the orientation local system of a line bundle
+  is the sign local system of its unit sphere bundle.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients and the local system of a
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients and the local system of a
   covering space).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover).
 -/
 
@@ -64,17 +69,17 @@ variable {B : Type u} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
   (hnorm : Continuous fun v : TotalSpace F E ↦ ‖v.snd‖) (hF : Module.finrank ℝ F = 1)
 
-/-- In rank one a unit vector `v` orients its fibre: the map from the unit sphere bundle to the
-orientation double cover sending `v` to the orientation of its fibre in which `v` is positive.
-It is the restriction of the orientation map of the nonzero vectors
-(`TauCeti.zeroSectionComplOrientation`). It lies over the base and carries `-v` to the opposite
-orientation (`TauCeti.sphereBundleOrientation_sphereBundleNeg`). -/
+/-- In rank one a unit vector $`v` orients its fibre: the map from the unit sphere bundle to the
+orientation double cover sending $`v` to the orientation of its fibre in which $`v` is positive. It
+is the restriction of the orientation map of the nonzero vectors
+({name}`TauCeti.zeroSectionComplOrientation`). It lies over the base and carries $`-v` to the
+opposite orientation ({forward}`TauCeti.sphereBundleOrientation_sphereBundleNeg`). -/
 def sphereBundleOrientation : C(sphereBundle F E, VectorBundleOrientationCover F E (Fin 1)) :=
   (zeroSectionComplOrientation hF).comp
     (ContinuousMap.inclusion fun _ hv ↦ mem_zeroSectionCompl.2 (snd_ne_zero_of_mem_sphereBundle hv))
 
-/-- The orientation map sends a unit vector `v` over `b` to the orientation of `E_b` given by the
-basis `(v)`. -/
+/-- The orientation map sends a unit vector {lean}`v` over $`b` to the orientation of $`E_b` given
+by the basis $`(v)`. -/
 theorem sphereBundleOrientation_apply (v : sphereBundle F E) :
     sphereBundleOrientation hF v = ⟨(v : TotalSpace F E).proj,
       (FiniteDimensional.basisSingleton (Fin 1) ((VectorBundle.finrank_eq ℝ F E _).trans hF)
@@ -126,10 +131,10 @@ theorem sphereBundleOrientation_surjective :
   exact ⟨⟨⟨b, ‖x‖⁻¹ • x⟩, mem_sphereBundle.2 (norm_smul_inv_norm hx)⟩,
     zeroSectionComplOrientation_smul hF hx (inv_pos.2 (norm_pos_iff.2 hx))⟩
 
-/-- **The unit sphere bundle of a line bundle is its orientation double cover.** For a real
+/-- *The unit sphere bundle of a line bundle is its orientation double cover.* For a real
 vector bundle of rank one whose fibre norm is continuous on the total space, sending a unit
 vector to the orientation of its fibre in which it is positive
-(`TauCeti.sphereBundleOrientation`) is a homeomorphism over the base. It is a bijective map of
+({name}`TauCeti.sphereBundleOrientation`) is a homeomorphism over the base. It is a bijective map of
 covering spaces over the base, hence a local homeomorphism. -/
 def sphereBundleOrientationHomeomorph :
     sphereBundle F E ≃ₜ VectorBundleOrientationCover F E (Fin 1) :=
@@ -142,7 +147,7 @@ def sphereBundleOrientationHomeomorph :
     (sphereBundleOrientation hF).continuous).toHomeomorphOfBijective
     ⟨sphereBundleOrientation_injective hF, sphereBundleOrientation_surjective hF⟩
 
-/-- The homeomorphism `S(E) ≃ₜ` orientation double cover is the orientation map. -/
+/-- The homeomorphism $`S(E) \simeq_t` orientation double cover is the orientation map. -/
 @[simp]
 theorem coe_sphereBundleOrientationHomeomorph :
     ⇑(sphereBundleOrientationHomeomorph hnorm hF) = sphereBundleOrientation hF :=
@@ -193,11 +198,11 @@ theorem nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle [Co
 
 variable (R : Type u) [Ring R]
 
-/-- **The orientation local system of a line bundle is the sign local system of its unit sphere
-bundle.** For a real vector bundle of rank one whose fibre norm is continuous on the total space,
-the orientation map of the unit sphere bundle `S(E)` (`TauCeti.sphereBundleOrientation`) is a map
+/-- *The orientation local system of a line bundle is the sign local system of its unit sphere
+bundle.* For a real vector bundle of rank one whose fibre norm is continuous on the total space, the
+orientation map of the unit sphere bundle $`S(E)` ({name}`TauCeti.sphereBundleOrientation`) is a map
 of double covers over the base, so precomposition with it identifies the orientation local system
-`o(E)` with the sign local system of the deck involution `v ↦ -v` of `S(E)`. -/
+$`o(E)` with the sign local system of the deck involution $`v \mapsto -v` of $`S(E)`. -/
 def signLocalSystemIsoSphereBundle :
     VectorBundleOrientationCover.signLocalSystem F E R ((Fintype.card_fin 1).trans hF.symm) ≅
       (isCoveringMap_sphereBundleProj F E hnorm hF).signLocalSystem
@@ -237,7 +242,8 @@ theorem signLocalSystemObjEquiv_signLocalSystemIsoSphereBundle_hom_app_apply
   rw [VectorBundleOrientationCover.signLocalSystemObjEquiv_eqToIso_signLocalSystem_def_hom_app]
 
 /-- The inverse identification of the sign local system of the unit sphere bundle with the
-orientation local system takes, at the orientation given by a unit vector `e`, the value at `e`. -/
+orientation local system takes, at the orientation given by a unit vector {lean}`e`, the value at
+{lean}`e`. -/
 @[simp]
 theorem signLocalSystemObjEquiv_signLocalSystemIsoSphereBundle_inv_app_apply_fiberMap
     (x : FundamentalGroupoid (TopCat.of B))

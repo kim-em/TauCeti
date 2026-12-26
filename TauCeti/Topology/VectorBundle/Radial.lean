@@ -9,6 +9,8 @@ public import TauCeti.Topology.VectorBundle.Smul
 public import Mathlib.Analysis.Convex.Star
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+
 /-!
 # Star-convex shrinking in a vector bundle
 
@@ -24,7 +26,7 @@ the compact interval, and joint continuity of fibrewise scalar multiplication.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24,
   for star-convex domains in tubular neighbourhoods.
 -/
 
@@ -37,7 +39,7 @@ namespace TauCeti.VectorBundle
 variable {B F : Type*} {E : B → Type*}
   [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]
 
-/-- The vectors whose radial segment from the zero vector stays in `U`. -/
+/-- The vectors whose radial segment from the zero vector stays in {lean}`U`. -/
 def radialCore (U : Set (TotalSpace F E)) : Set (TotalSpace F E) :=
   {p | ∀ t ∈ Icc (0 : ℝ) 1, (⟨p.proj, t • p.snd⟩ : TotalSpace F E) ∈ U}
 
@@ -73,7 +75,7 @@ theorem starConvex_radialCore (U : Set (TotalSpace F E)) (x : B) :
   intro t ht
   simpa only [smul_smul] using hv (t * b) ⟨mul_nonneg ht.1 hb, by nlinarith [ht.2]⟩
 
-/-- A fibrewise star-convex subset of `U` lies in its radial core. This characterizes the
+/-- A fibrewise star-convex subset of {lean}`U` lies in its radial core. This characterizes the
 radial core as the largest such subset. -/
 theorem subset_radialCore {U W : Set (TotalSpace F E)} (hWU : W ⊆ U)
     (hW : ∀ x, StarConvex ℝ 0 {v : E x | (⟨x, v⟩ : TotalSpace F E) ∈ W}) :

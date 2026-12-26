@@ -11,66 +11,85 @@ public import TauCeti.Topology.VectorBundle.Orientation.Proper
 public import TauCeti.Topology.VectorBundle.Orientation.Tautological
 public import TauCeti.Topology.VectorBundle.Thom.Homology
 public import TauCeti.Topology.VectorBundle.Thom.RankZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom class of the tautological orientation and the deck involution
 
-Let `E → B` be a real vector bundle, `B'` its orientation double cover with deck involution `τ`
-(`TauCeti.VectorBundleOrientationCover.deck`), and `E'` the pull-back of `E` to `B'`. The bundle
-`E'` carries the tautological orientation, which orients the fibre over `(b, o)` by `o`
-(`TauCeti.VectorBundleOrientationCover.tautologicalOrientation`), so it has a Thom class `u` with
-coefficients in any commutative ring (`TauCeti.VectorBundleOrientation.thomClassOfModel`).
+Let $`E \to B` be a real vector bundle, $`B'` its orientation double cover with deck involution
+$`\tau` ({name}`TauCeti.VectorBundleOrientationCover.deck`), and $`E'` the pull-back of $`E` to
+$`B'`. The bundle $`E'` carries the tautological orientation, which orients the fibre over $`(b, o)`
+by $`o` ({name}`TauCeti.VectorBundleOrientationCover.tautologicalOrientation`), so it has a Thom
+class $`u` with coefficients in any commutative ring
+({name}`TauCeti.VectorBundleOrientation.thomClassOfModel`).
 
-The deck involution lifts to the Thom pair `(E', E'₀)`: over a point `(b, o)` it is the identity of
-the fibre `E_b`, viewed as the fibre over `(b, -o)`
-(`TauCeti.VectorBundleOrientationCover.deckThomPairMap`). It covers `τ`, is an involution, and
-reverses the tautological orientation, so it pulls `u` back to `-u`
-(`TauCeti.VectorBundleOrientationCover.singularCohomologyMap_deckThomPairMap_thomClassOfModel`).
-By naturality of the Thom maps, the homology Thom map `x ↦ π_*(x ⌢ u)` therefore carries the action
-of the lifted involution on `Hₘ(E', E'₀)` to minus the action of `τ` on `Hₚ(B')`, and the Thom map
-`a ↦ π^*a ⌣ u` carries the action of `τ` to minus that of the lifted involution.
+The deck involution lifts to the Thom pair $`(E', E'_0)`: over a point $`(b, o)` it is the identity
+of the fibre $`E_b`, viewed as the fibre over $`(b, -o)`
+({forward}`TauCeti.VectorBundleOrientationCover.deckThomPairMap`). It covers $`\tau`, is an
+involution, and reverses the tautological orientation, so it pulls $`u` back to $`-u`
+({forward}`TauCeti.VectorBundleOrientationCover.singularCohomologyMap_deckThomPairMap_thomClassOfModel`).
+By naturality of the Thom maps, the homology Thom map $`x \mapsto \pi_*(x \frown u)` therefore
+carries the action of the lifted involution on $`H_m(E', E'_0)` to minus the action of $`\tau` on
+$`H_p(B')`, and the Thom map $`a \mapsto \pi^* a \smile u` carries the action of $`\tau` to minus
+that of the lifted involution.
 
-With coefficients in a commutative ring `K`, the homology Thom map
-of `E'` is bijective, so it restricts to an isomorphism from the classes of `Hₘ(E', E'₀; K)` fixed
-by the lifted involution onto the classes of `Hₚ(B'; K)` negated by `τ`
-(`TauCeti.VectorBundleOrientationCover.homologyThomMapDeckEquiv`). When `2` is invertible in `K`,
-the fixed classes upstairs are the relative homology of `(E, E₀)` and the negated classes of `B'`
-are the homology of `B` twisted by the orientation local system of `E`. Through these two
-identifications, proved in `TauCeti.Topology.VectorBundle.Thom.TwistedHomology`, this isomorphism
-becomes the Thom isomorphism `Hₚ₊ᵣ(E, E₀; K) ≅ Hₚ(B; o(E) ⊗ K)` with orientation-twisted
-coefficients (`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`).
+With coefficients in a commutative ring $`K`, the homology Thom map of $`E'` is bijective, so it
+restricts to an isomorphism from the classes of $`H_m(E', E'_0; K)` fixed by the lifted involution
+onto the classes of $`H_p(B'; K)` negated by $`\tau`
+({forward}`TauCeti.VectorBundleOrientationCover.homologyThomMapDeckEquiv`). When $`2` is invertible
+in $`K`, the fixed classes upstairs are the relative homology of $`(E, E_0)` and the negated classes
+of $`B'` are the homology of $`B` twisted by the orientation local system of $`E`. Through these two
+identifications, proved in {module -checked}`TauCeti.Topology.VectorBundle.Thom.TwistedHomology`,
+this isomorphism becomes the Thom isomorphism $`H_{p+r}(E, E_0; K) \cong H_p(B; o(E) \otimes K)`
+with orientation-twisted coefficients
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.TwistedHomology")}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyEquivTwistedHomology`).
 
 ## Main definitions and results
 
-* `TauCeti.VectorBundleOrientationCover.deckThomPairMap`: the lift of the deck involution to the
-  Thom pair of the pull-back bundle, with `deckThomPairMap_fst_comp_thomPairProj` and its pointwise
-  form `deckThomPairMap_fst_proj` (it covers the deck involution), `lift_deckThomPairMap_fst` (it
-  fixes the underlying vectors of `E`) and
-  `deckThomPairMap_comp_deckThomPairMap` (it is an involution).
-* `TauCeti.VectorBundleOrientationCover.coverThomPairMap`: the map of Thom pairs from the pull-back
-  bundle to `E`, with `deckThomPairMap_comp_coverThomPairMap` (the lifted deck involution covers
-  the identity of the Thom pair of `E`), `fiberThomPairMap_comp_coverThomPairMap` (it includes
-  the fibre over `q` as the fibre of `E` over `q.proj`) and
-  `coverThomPairMap_eq_pullbackThomPairMap` (it is `TauCeti.pullbackThomPairMap`).
-* `TauCeti.VectorBundleOrientationCover.neg_one_smul_eq_deckThomPairMap_fst_apply` and its
-  morphism form `neg_one_smul_eq_deckThomPairMap_fst`: `-1 ∈ ℤˣ` acts on the Thom pair of the
-  pull-back bundle by the lifted deck involution, and
-  `isQuotientCoveringMap_coverThomPairMap_fst`, `isQuotientCoveringMap_coverThomPairMap_snd`:
-  `coverThomPairMap` is the quotient covering map of this action on both spaces.
-* `TauCeti.VectorBundleOrientationCover.singularCohomologyMap_deckThomPairMap_thomClassOfModel`:
+* {forward}`TauCeti.VectorBundleOrientationCover.deckThomPairMap`: the lift of the deck involution
+  to the Thom pair of the pull-back bundle, with
+  {forward (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_fst_comp_thomPairProj)}`deckThomPairMap_fst_comp_thomPairProj`
+  and its pointwise form
+  {forward (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_fst_proj)}`deckThomPairMap_fst_proj`
+  (it covers the deck involution),
+  {forward (full := TauCeti.VectorBundleOrientationCover.lift_deckThomPairMap_fst)}`lift_deckThomPairMap_fst`
+  (it fixes the underlying vectors of $`E`) and
+  {forward (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_comp_deckThomPairMap)}`deckThomPairMap_comp_deckThomPairMap`
+  (it is an involution).
+* {forward}`TauCeti.VectorBundleOrientationCover.coverThomPairMap`: the map of Thom pairs from the
+  pull-back bundle to $`E`, with
+  {forward (full := TauCeti.VectorBundleOrientationCover.deckThomPairMap_comp_coverThomPairMap)}`deckThomPairMap_comp_coverThomPairMap`
+  (the lifted deck involution covers the identity of the Thom pair of $`E`),
+  {forward (full := TauCeti.VectorBundleOrientationCover.fiberThomPairMap_comp_coverThomPairMap)}`fiberThomPairMap_comp_coverThomPairMap`
+  (it includes the fibre over $`q` as the fibre of $`E` over
+  {name}`TauCeti.VectorBundleOrientationCover.proj` of $`q`) and
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMap_eq_pullbackThomPairMap)}`coverThomPairMap_eq_pullbackThomPairMap`
+  (it is {name}`TauCeti.pullbackThomPairMap`).
+* {forward}`TauCeti.VectorBundleOrientationCover.neg_one_smul_eq_deckThomPairMap_fst_apply` and its
+  morphism form
+  {forward (full := TauCeti.VectorBundleOrientationCover.neg_one_smul_eq_deckThomPairMap_fst)}`neg_one_smul_eq_deckThomPairMap_fst`:
+  $`-1 \in \mathbb{Z}^x` acts on the Thom pair of the pull-back bundle by the lifted deck
+  involution, and
+  {forward (full := TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_coverThomPairMap_fst)}`isQuotientCoveringMap_coverThomPairMap_fst`,
+  {forward (full := TauCeti.VectorBundleOrientationCover.isQuotientCoveringMap_coverThomPairMap_snd)}`isQuotientCoveringMap_coverThomPairMap_snd`:
+  {forward (full := TauCeti.VectorBundleOrientationCover.coverThomPairMap)}`coverThomPairMap` is the
+  quotient covering map of this action on both spaces.
+* {forward}`TauCeti.VectorBundleOrientationCover.singularCohomologyMap_deckThomPairMap_thomClassOfModel`:
   it negates the Thom class of the tautological orientation.
-* `TauCeti.VectorBundleOrientationCover.singularHomologyMap_deckThomPairMap_comp_homologyThomMap`
-  and `TauCeti.VectorBundleOrientationCover.thomMap_singularCohomologyMap_deck`: the Thom maps
-  anticommute with the deck involutions.
-* `TauCeti.VectorBundleOrientationCover.homologyThomMapDeckEquiv`: the restriction of the homology
-  Thom map to deck-invariant classes, an isomorphism onto the deck-anti-invariant classes.
+* {forward}`TauCeti.VectorBundleOrientationCover.singularHomologyMap_deckThomPairMap_comp_homologyThomMap`
+  and {forward}`TauCeti.VectorBundleOrientationCover.thomMap_singularCohomologyMap_deck`: the Thom
+  maps anticommute with the deck involutions.
+* {forward}`TauCeti.VectorBundleOrientationCover.homologyThomMapDeckEquiv`: the restriction of the
+  homology Thom map to deck-invariant classes, an isomorphism onto the deck-anti-invariant classes.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (the Thom isomorphism) and §12 (the orientation double cover and twisted
   coefficients).
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients) and Section 4.D (the Thom
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients) and Section 4.D (the Thom
   isomorphism).
 -/
 
@@ -101,8 +120,8 @@ private theorem deckMap_eq :
       (deck (F := F) (E := E) (ι := ι)).toContinuousMap :=
   ContinuousMap.ext fun q ↦ (deck_apply q).symm
 
-/-- Over a point `q` of the cover, the lift of the deck involution is the identity of the fibre
-`E q.proj`, which is also the fibre of the pull-back over `deckMap q`. -/
+/-- Over a point {lean}`q` of the cover, the lift of the deck involution is the identity of the
+fibre {lean}`E q.proj`, which is also the fibre of the pull-back over {lean}`deckMap q`. -/
 private def deckFiberEquiv (q : VectorBundleOrientationCover F E ι) :
     ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) q ≃L[ℝ]
       ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) (deckMap q) :=
@@ -121,8 +140,9 @@ private theorem continuous_totalSpaceMk_deckMap :
     (Pullback.continuous_lift F E _))
 
 variable (F E ι) in
-/-- The deck involution of the orientation cover, lifted to the Thom pair of the pull-back of `E`
-to the cover: over each point of the cover it is the identity of the fibre of `E`. -/
+/-- The deck involution of the orientation cover, lifted to the Thom pair of the pull-back of
+{lean}`E` to the cover: over each point of the cover it is the identity of the fibre of {lean}`E`.
+-/
 def deckThomPairMap :
     thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) ⟶
       thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) :=
@@ -141,8 +161,8 @@ theorem deckThomPairMap_fst_comp_thomPairProj :
 
 -- Not a simp lemma: simplifying the coercion of the bundled projection changes the implicit
 -- pull-back bundle in the left-hand side, so it is not in simp normal form.
-/-- The lift of the deck involution does not move the underlying vector of `E`: its composite with
-the map of the pull-back bundle to `E` is that map. -/
+/-- The lift of the deck involution does not move the underlying vector of {lean}`E`: its composite
+with the map of the pull-back bundle to {lean}`E` is that map. -/
 theorem lift_deckThomPairMap_fst
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) :
     Pullback.lift (projection : C(VectorBundleOrientationCover F E ι, B))
@@ -154,16 +174,17 @@ theorem lift_deckThomPairMap_fst
   rfl
 
 -- Not a simp lemma, for the same reason as `lift_deckThomPairMap_fst`.
-/-- The lift of the deck involution carries a vector over a point `q` of the cover to a vector
-over `deck q`. -/
+/-- The lift of the deck involution carries a vector over a point $`q` of the cover to a vector
+over $`\operatorname{deck}(q)`. -/
 theorem deckThomPairMap_fst_proj
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) :
     (TopPair.Hom.fst (deckThomPairMap F E ι) v).proj = deck v.proj := by
   rw [deckThomPairMap, thomPairMapOfFiberwise_fst_apply, deck_apply]
   rfl
 
-/-- The lifted deck involution sends a vector `v` over `p` to the same vector of `E_{π p}`, now
-over the point `⟨π p, -p.orientation⟩`, which is `deck p` (`deck_apply`). -/
+/-- The lifted deck involution sends a vector {lean}`v` over $`p` to the same vector of
+$`E_{\pi p}`, now over the point $`(\pi(p), -\operatorname{orientation}(p))`, which is
+$`\operatorname{deck}(p)` ({name}`deck_apply`). -/
 -- Not `@[simp]`: simp rewrites the coercion of the continuous map on the left-hand side, so the
 -- statement is not in simp normal form.
 theorem deckThomPairMap_fst_apply
@@ -190,18 +211,18 @@ theorem deckThomPairMap_comp_deckThomPairMap :
   exact TotalSpace.ext hq HEq.rfl
 
 variable (F E ι) in
-/-- The map `(E', E'₀) ⟶ (E, E₀)` from the Thom pair of the pull-back `E'` of `E` to its
-orientation cover. It is `TauCeti.pullbackThomPairMap`, with the zero of the fibres of `E'` read
-through their module structure, as in the lift of the deck involution `deckThomPairMap`, so that
-the two maps compose. -/
+/-- The map $`(E', E'_0) \longrightarrow (E, E_0)` from the Thom pair of the pull-back $`E'` of
+{lean}`E` to its orientation cover. It is {name}`TauCeti.pullbackThomPairMap`, with the zero of the
+fibres of $`E'` read through their module structure, as in the lift of the deck involution
+{name}`deckThomPairMap`, so that the two maps compose. -/
 def coverThomPairMap :
     thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) ⟶ thomPair F E :=
   pullbackThomPairMap F E _
 
 -- Not a simp lemma, for the same reason as `lift_deckThomPairMap_fst`: simp rewrites the type of
 -- the coerced continuous map on the left-hand side, so it is not in simp normal form.
-/-- The map of Thom pairs of the orientation cover sends a vector of `E'` to the same vector of
-`E`. -/
+/-- The map of Thom pairs of the orientation cover sends a vector of $`E'` to the same vector of
+{lean}`E`. -/
 theorem coverThomPairMap_fst_apply
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) :
     TopPair.Hom.fst (coverThomPairMap F E ι) v = Pullback.lift _ v :=
@@ -210,8 +231,8 @@ theorem coverThomPairMap_fst_apply
 -- Not a simp lemma, for the same reason as `lift_deckThomPairMap_fst`: simp rewrites the coercion
 -- of the bundled projection in the pull-back on the left-hand side, so it is not in simp normal
 -- form.
-/-- The fibre of `E'` over a point `q` of the orientation cover is included in the Thom pair of `E`
-as the fibre over `q.proj`. -/
+/-- The fibre of $`E'` over a point {lean}`q` of the orientation cover is included in the Thom pair
+of {lean}`E` as the fibre over {lean}`q.proj`. -/
 @[reassoc]
 theorem fiberThomPairMap_comp_coverThomPairMap (q : VectorBundleOrientationCover F E ι) :
     fiberThomPairMap F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E) q ≫
@@ -219,21 +240,22 @@ theorem fiberThomPairMap_comp_coverThomPairMap (q : VectorBundleOrientationCover
   fiberThomPairMap_comp_pullbackThomPairMap F E _ q
 
 variable (F E ι) in
-/-- The map of Thom pairs of the orientation cover is `TauCeti.pullbackThomPairMap`, whose Thom pair
-reads the zeros of the fibres of the pull-back through `TauCeti.pullbackFiberZero` instead. -/
+/-- The map of Thom pairs of the orientation cover is {name}`TauCeti.pullbackThomPairMap`, whose
+Thom pair reads the zeros of the fibres of the pull-back through {name}`TauCeti.pullbackFiberZero`
+instead. -/
 theorem coverThomPairMap_eq_pullbackThomPairMap :
     coverThomPairMap F E ι = pullbackThomPairMap F E projection :=
   TopPair.hom_ext_of_fst _ (TopCat.ext fun v ↦
     (coverThomPairMap_fst_apply v).trans (pullbackThomPairMap_fst_apply F E _ v).symm)
 
-/-- A vector `v` of `E'` lies over the point `v.proj` of the orientation cover, which lies over the
-image of `v` in the base. -/
+/-- A vector {lean}`v` of $`E'` lies over the point {lean}`v.proj` of the orientation cover, which
+lies over the image of {lean}`v` in the base. -/
 theorem proj_proj_eq_proj_coverThomPairMap_fst
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) :
     v.proj.proj = (TopPair.Hom.fst (coverThomPairMap F E ι) v).proj :=
   (congrArg TotalSpace.proj (coverThomPairMap_fst_apply v)).symm
 
-/-- The lift of the deck involution does not move the underlying vector of `E`. -/
+/-- The lift of the deck involution does not move the underlying vector of {lean}`E`. -/
 theorem coverThomPairMap_fst_deckThomPairMap_fst
     (v : TotalSpace F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)) :
     TopPair.Hom.fst (coverThomPairMap F E ι) (TopPair.Hom.fst (deckThomPairMap F E ι) v) =
@@ -242,7 +264,7 @@ theorem coverThomPairMap_fst_deckThomPairMap_fst
     ((lift_deckThomPairMap_fst v).trans (coverThomPairMap_fst_apply v).symm)
 
 variable (F E ι) in
-/-- **The lift of the deck involution covers the identity of `(E, E₀)`**. -/
+/-- *The lift of the deck involution covers the identity of $`(E, E_0)`*. -/
 @[reassoc (attr := simp)]
 theorem deckThomPairMap_comp_coverThomPairMap :
     deckThomPairMap F E ι ≫ coverThomPairMap F E ι = coverThomPairMap F E ι :=
@@ -265,11 +287,11 @@ private theorem fiberThomPairMap_comp_deckThomPairMap (q : VectorBundleOrientati
 variable [Fintype ι] [FiniteDimensional ℝ F] (hι : Fintype.card ι = finrank ℝ F)
   {K : Type*} [CommRing K] {R' M' : ModuleCat.{w} K} [Module.Projective K R']
 
-/-- **The deck involution reverses the tautological Thom class.** On the pull-back of `E` to its
+/-- *The deck involution reverses the tautological Thom class.* On the pull-back of {lean}`E` to its
 orientation double cover, the lift of the deck involution pulls the Thom class of the tautological
-orientation, normalized by an orientation `ω` of the model fibre and a class `g`, back to its
-negative: over each point it is the identity of the fibre, while the tautological orientation of
-the image point is the opposite one. -/
+orientation, normalized by an orientation {lean}`ω` of the model fibre and a class {lean}`g`, back
+to its negative: over each point it is the identity of the fibre, while the tautological orientation
+of the image point is the opposite one. -/
 theorem singularCohomologyMap_deckThomPairMap_thomClassOfModel (ω : Orientation ℝ F ι)
     (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R' K M'
       (finrank ℝ F)) :
@@ -310,10 +332,10 @@ variable {K : Type w} [CommRing K] (ω : Orientation ℝ F ι)
   (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology
     (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F))
 
-/-- **The homology Thom map anticommutes with the deck involutions.** For the Thom class `u` of the
-tautological orientation of the pull-back of `E` to its orientation cover, the homology Thom map
-`x ↦ π_*(x ⌢ u)` carries the action of the lifted deck involution on `Hₘ(E', E'₀; A)` to minus the
-action of the deck involution on `Hₚ(B'; A)`. -/
+/-- *The homology Thom map anticommutes with the deck involutions.* For the Thom class $`u` of the
+tautological orientation of the pull-back of {lean}`E` to its orientation cover, the homology Thom
+map $`x \mapsto \pi_*(x \frown u)` carries the action of the lifted deck involution on
+$`H_m(E', E'_0; A)` to minus the action of the deck involution on $`H_p(B'; A)`. -/
 theorem singularHomologyMap_deckThomPairMap_comp_homologyThomMap (A : ModuleCat.{w} K) {p m : ℕ}
     (h : finrank ℝ F + p = m) :
     TopPair.singularHomologyMap (deckThomPairMap F E ι) A m ≫
@@ -328,10 +350,10 @@ theorem singularHomologyMap_deckThomPairMap_comp_homologyThomMap (A : ModuleCat.
   rw [← homologyThomMap_naturality F _ _ _ (deckThomPairMap_fst_comp_thomPairProj F E ι),
     singularCohomologyMap_deckThomPairMap_thomClassOfModel, map_neg, Preadditive.neg_comp]
 
-/-- **The Thom map anticommutes with the deck involutions.** For the Thom class `u` of the
-tautological orientation of the pull-back of `E` to its orientation cover, the Thom map
-`a ↦ π^*a ⌣ u` carries the action of the deck involution on `Hᵖ(B'; M)` to minus the action of the
-lifted deck involution on `Hᵐ(E', E'₀; M)`. -/
+/-- *The Thom map anticommutes with the deck involutions.* For the Thom class $`u` of the
+tautological orientation of the pull-back of {lean}`E` to its orientation cover, the Thom map
+$`a \mapsto \pi^* a \smile u` carries the action of the deck involution on $`H^p(B'; M)` to minus
+the action of the lifted deck involution on $`H^m(E', E'_0; M)`. -/
 theorem thomMap_singularCohomologyMap_deck {M : ModuleCat.{w} K} {p m : ℕ}
     (h : p + finrank ℝ F = m)
     (a : (TopCat.of (VectorBundleOrientationCover F E ι)).singularCohomology
@@ -368,12 +390,12 @@ private theorem bijective_homologyThomMap_tautological :
     ((tautologicalOrientation (F := F) (E := E) (ι := ι)).isThomClass_thomClassOfModel hι ω hg)
 
 include hg in
-/-- **The Thom isomorphism on the orientation cover, restricted to deck invariants.** Let `E → B`
-be a real vector bundle, and `u` the Thom class, with coefficients in a commutative ring `K`, of the
-tautological orientation of the pull-back `E'` of `E` to its orientation cover `B'`. The homology
-Thom map `x ↦ π_*(x ⌢ u)` restricts to an isomorphism from the classes of `Hₘ(E', E'₀; K)` fixed
-by the lifted deck involution onto the classes of `Hₚ(B'; K)`, `m = rank + p`, that the deck
-involution negates. -/
+/-- *The Thom isomorphism on the orientation cover, restricted to deck invariants.* Let $`E \to B`
+be a real vector bundle, and $`u` the Thom class, with coefficients in a commutative ring {lean}`K`,
+of the tautological orientation of the pull-back $`E'` of {lean}`E` to its orientation cover $`B'`.
+The homology Thom map $`x \mapsto \pi_*(x \frown u)` restricts to an isomorphism from the classes of
+$`H_m(E', E'_0; K)` fixed by the lifted deck involution onto the classes of $`H_p(B'; K)`,
+$`m = \operatorname{rank} + p`, that the deck involution negates. -/
 def homologyThomMapDeckEquiv :
     LinearMap.ker ((TopPair.singularHomologyMap (deckThomPairMap F E ι) (ModuleCat.of K K) m).hom -
         LinearMap.id) ≃ₗ[K]
@@ -404,7 +426,7 @@ def homologyThomMapDeckEquiv :
 include hg in
 -- Not a simp lemma: simplifying the coercion of the bundled projection changes the implicit
 -- pull-back bundle in the left-hand side, so it is not in simp normal form.
-/-- The isomorphism `homologyThomMapDeckEquiv` is the homology Thom map. -/
+/-- The isomorphism {name}`homologyThomMapDeckEquiv` is the homology Thom map. -/
 theorem coe_homologyThomMapDeckEquiv_apply
     (x : LinearMap.ker ((TopPair.singularHomologyMap (deckThomPairMap F E ι)
       (ModuleCat.of K K) m).hom - LinearMap.id)) :
@@ -418,39 +440,39 @@ end CommRing
 
 section UnitsAction
 
-/-! ### The action of `ℤˣ` on the Thom pair of the pull-back -/
+/-! ### The action of $`\mathbb{Z}^x` on the Thom pair of the pull-back -/
 
 omit [Fintype ι] [FiniteDimensional ℝ F] in
-/-- The action `thomPairFstMulAction` of `ℤˣ` on the total space of the Thom pair of the pull-back
-of `E` to the orientation cover. -/
+/-- The action {name}`thomPairFstMulAction` of $`\mathbb{Z}^x` on the total space of the Thom pair
+of the pull-back of {lean}`E` to the orientation cover. -/
 local instance instMulActionUnitsIntThomPairFst : MulAction ℤˣ
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).fst :=
   thomPairFstMulAction
 
 omit [Fintype ι] [FiniteDimensional ℝ F] in
-/-- The action `thomPairSndMulAction` of `ℤˣ` on the nonzero vectors of the Thom pair of the
-pull-back of `E` to the orientation cover. -/
+/-- The action {name}`thomPairSndMulAction` of $`\mathbb{Z}^x` on the nonzero vectors of the Thom
+pair of the pull-back of {lean}`E` to the orientation cover. -/
 local instance instMulActionUnitsIntThomPairSnd : MulAction ℤˣ
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).snd :=
   thomPairSndMulAction
 
 omit [Fintype ι] [FiniteDimensional ℝ F] in
-/-- The action of `ℤˣ` on the total space of the Thom pair of the pull-back is continuous
-(`thomPairFstMulAction_continuousConstSMul`). -/
+/-- The action of $`\mathbb{Z}^x` on the total space of the Thom pair of the pull-back is continuous
+({name}`thomPairFstMulAction_continuousConstSMul`). -/
 local instance instContinuousConstSMulUnitsIntThomPairFst : ContinuousConstSMul ℤˣ
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).fst :=
   thomPairFstMulAction_continuousConstSMul
 
 omit [Fintype ι] [FiniteDimensional ℝ F] in
-/-- The action of `ℤˣ` on the nonzero vectors of the Thom pair of the pull-back is continuous
-(`thomPairSndMulAction_continuousConstSMul`). -/
+/-- The action of $`\mathbb{Z}^x` on the nonzero vectors of the Thom pair of the pull-back is
+continuous ({name}`thomPairSndMulAction_continuousConstSMul`). -/
 local instance instContinuousConstSMulUnitsIntThomPairSnd : ContinuousConstSMul ℤˣ
     (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).snd :=
   thomPairSndMulAction_continuousConstSMul
 
 omit [Fintype ι] [FiniteDimensional ℝ F] in
-/-- The unit `-1` acts on the total space of the Thom pair of the pull-back of `E` to the
-orientation cover by the lifted deck involution `deckThomPairMap`. -/
+/-- The unit $`-1` acts on the total space of the Thom pair of the pull-back of {lean}`E` to the
+orientation cover by the lifted deck involution {name}`deckThomPairMap`. -/
 theorem neg_one_smul_eq_deckThomPairMap_fst_apply
     (v : (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E)).fst) :
     (-1 : ℤˣ) • v = TopPair.Hom.fst (deckThomPairMap F E ι) v := by
@@ -459,7 +481,7 @@ theorem neg_one_smul_eq_deckThomPairMap_fst_apply
     ((neg_one_smul_eq_deck v.proj).trans (deck_apply v.proj))) HEq.rfl
 
 omit [Fintype ι] [FiniteDimensional ℝ F] in
-/-- The action of `-1` on the total space of the Thom pair of the pull-back of `E` to the
+/-- The action of $`-1` on the total space of the Thom pair of the pull-back of {lean}`E` to the
 orientation cover, as a morphism of topological spaces, is the lifted deck involution. -/
 theorem neg_one_smul_eq_deckThomPairMap_fst :
     TopCat.ofHom ⟨((-1 : ℤˣ) • · :
@@ -472,19 +494,19 @@ theorem neg_one_smul_eq_deckThomPairMap_fst :
 include hι
 
 variable (F E ι) in
-/-- The map of total spaces of `(E', E'₀) ⟶ (E, E₀)` is the quotient covering map of the action
-`thomPairFstMulAction` of `ℤˣ`: `isQuotientCoveringMap_pullbackThomPairMap_fst`, restated for
-`coverThomPairMap`, whose Thom pair reads the zeros of the fibres through their module
-structure. -/
+/-- The map of total spaces of $`(E', E'_0) \longrightarrow (E, E_0)` is the quotient covering map
+of the action {name}`thomPairFstMulAction` of $`\mathbb{Z}^x`:
+{name}`isQuotientCoveringMap_pullbackThomPairMap_fst`, restated for {name}`coverThomPairMap`, whose
+Thom pair reads the zeros of the fibres through their module structure. -/
 theorem isQuotientCoveringMap_coverThomPairMap_fst :
     IsQuotientCoveringMap (TopPair.Hom.fst (coverThomPairMap F E ι)) ℤˣ := by
   rw [coverThomPairMap_eq_pullbackThomPairMap]
   exact isQuotientCoveringMap_pullbackThomPairMap_fst hι
 
 variable (F E ι) in
-/-- The map of nonzero vectors of `(E', E'₀) ⟶ (E, E₀)` is the quotient covering map of the action
-`thomPairSndMulAction` of `ℤˣ`: `isQuotientCoveringMap_pullbackThomPairMap_snd`, restated for
-`coverThomPairMap`. -/
+/-- The map of nonzero vectors of $`(E', E'_0) \longrightarrow (E, E_0)` is the quotient covering
+map of the action {name}`thomPairSndMulAction` of $`\mathbb{Z}^x`:
+{name}`isQuotientCoveringMap_pullbackThomPairMap_snd`, restated for {name}`coverThomPairMap`. -/
 theorem isQuotientCoveringMap_coverThomPairMap_snd :
     IsQuotientCoveringMap (TopPair.Hom.snd (coverThomPairMap F E ι)) ℤˣ := by
   rw [coverThomPairMap_eq_pullbackThomPairMap]

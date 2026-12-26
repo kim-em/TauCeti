@@ -10,36 +10,40 @@ public import TauCeti.Topology.VectorBundle.MayerVietoris.TwistedDirectedUnion
 public import TauCeti.Topology.VectorBundle.Thom.Sign.LocalSystem
 import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions and local trivializations of the Thom-pair orientation system
 
-Let `E → B` be a real vector bundle of rank `r` with Thom pair `(E, E₀)` and pulled-back
-orientation local system `π^*o(E)` (`TauCeti.thomPairSignLocalSystem`). For any subset `W ⊆ B`,
-its restriction `TauCeti.thomPairOverSignLocalSystem F E R hι W` to `(E|_W, E₀|_W)` admits two
-compatible families of all-degree trivializations:
+Let $`E \to B` be a real vector bundle of rank $`r` with Thom pair $`(E, E_0)` and pulled-back
+orientation local system $`\pi^*o(E)` ({name}`TauCeti.thomPairSignLocalSystem`). For any subset
+$`W \subseteq B`, its restriction $`\operatorname{thomPairOverSignLocalSystem}(F, E, R, h_\iota, W)`
+to $`(E|_W, E_0|_W)` admits two compatible families of all-degree trivializations:
 
-* On any single fibre `E_x` with `x ∈ W`, an orientation `o` of `E_x` trivializes the restricted
-  system (`TauCeti.fiberThomPairOverSignLocalSystemIso`), obtained from
-  `TauCeti.fiberThomPairSignLocalSystemIso` via the factorization `E_x ↪ E|_W ↪ E`.
-* Over any subset `W ⊆ e.baseSet` of the base set of a linear trivialization `e`, a fixed
-  orientation `ω` of the model fibre `F` trivializes the restricted system
-  (`TauCeti.thomPairOverSignLocalSystemIso`) by evaluating at the orientations which `e` reads as
-  `ω`.
+* On any single fibre $`E_x` with $`x \in W`, an orientation $`o` of $`E_x` trivializes the
+  restricted system ({forward}`TauCeti.fiberThomPairOverSignLocalSystemIso`), obtained from
+  {name}`TauCeti.fiberThomPairSignLocalSystemIso` via the factorization
+  $`E_x \hookrightarrow E|_W \hookrightarrow E`.
+* Over any subset $`W \subseteq \operatorname{baseSet}(e)` of the base set of a linear
+  trivialization $`e`, a fixed orientation $`\omega` of the model fibre $`F` trivializes the
+  restricted system ({forward}`TauCeti.thomPairOverSignLocalSystemIso`) by evaluating at the
+  orientations which $`e` reads as $`\omega`.
 
 ## Main definitions and results
 
-* `TauCeti.fiberThomPairOverSignLocalSystemIso`: fibrewise trivialization of `π^*o(E)|_{E|_W}` over
-  `E_x` by an orientation `o`, with component evaluation lemmas
-  (`TauCeti.fiberThomPairOverSignLocalSystemIso_hom_app_apply`,
-  `TauCeti.fiberThomPairOverSignLocalSystemIso_inv_app`), sign law
-  (`TauCeti.fiberThomPairOverSignLocalSystemIso_neg_inv`), and compatibility with
-  `TopCat.restrictPreimagePairMap` and `TauCeti.thomPairOverMap`.
-* `TauCeti.thomPairOverSignLocalSystemIso`: local trivialization of `π^*o(E)|_{E|_W}` over a subset
-  `W` of the base set of a linear trivialization `e`, with component evaluation
-  (`TauCeti.thomPairOverSignLocalSystemIso_hom_app_apply`), fibre restriction comparison
-  (`TauCeti.pullback_map_thomPairOverSignLocalSystemIso_hom`), and all-degree homology comparison
-  (`TauCeti.fiberThomPairOverSign_comp_twistedHomologyMap_comp_iso`).
+* {forward}`TauCeti.fiberThomPairOverSignLocalSystemIso`: fibrewise trivialization of
+  $`\pi^*o(E)|_{E|_W}` over $`E_x` by an orientation $`o`, with component evaluation lemmas
+  ({forward}`TauCeti.fiberThomPairOverSignLocalSystemIso_hom_app_apply`,
+  {forward}`TauCeti.fiberThomPairOverSignLocalSystemIso_inv_app`), sign law
+  ({forward}`TauCeti.fiberThomPairOverSignLocalSystemIso_neg_inv`), and compatibility with
+  {name}`TopCat.restrictPreimagePairMap` and {name}`TauCeti.thomPairOverMap`.
+* {forward}`TauCeti.thomPairOverSignLocalSystemIso`: local trivialization of $`\pi^*o(E)|_{E|_W}`
+  over a subset $`W` of the base set of a linear trivialization $`e`, with component evaluation
+  ({forward}`TauCeti.thomPairOverSignLocalSystemIso_hom_app_apply`), fibre restriction comparison
+  ({forward}`TauCeti.pullback_map_thomPairOverSignLocalSystemIso_hom`), and all-degree homology
+  comparison ({forward}`TauCeti.fiberThomPairOverSign_comp_twistedHomologyMap_comp_iso`).
 -/
 
 public section
@@ -63,9 +67,9 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w}
 /-! ### Fibrewise trivializations over subsets of the base -/
 
 variable (F E R) in
-/-- The trivialization of the pulled-back orientation system over the fibre `E_x` in `E|_W` by an
-orientation `o` of `E_x`, obtained from `TauCeti.fiberThomPairSignLocalSystemIso` via the
-factorization `E_x ↪ E|_W ↪ E`. -/
+/-- The trivialization of the pulled-back orientation system over the fibre $`E_x` in $`E|_W` by an
+orientation {lean}`o` of $`E_x`, obtained from {name}`TauCeti.fiberThomPairSignLocalSystemIso` via
+the factorization $`E_x \hookrightarrow E|_W \hookrightarrow E`. -/
 def fiberThomPairOverSignLocalSystemIso {W : Set B} {x : B} (hx : x ∈ W)
     (o : Orientation ℝ (E x) ι) :
     (LocalCoefficientSystem.pullback (TopPair.Hom.fst (fiberThomPairOverMap F E hx)).hom).obj
@@ -83,9 +87,10 @@ def fiberThomPairOverSignLocalSystemIso {W : Set B} {x : B} (hx : x ∈ W)
       (fiberThomPairOverMap_comp_restrictPreimagePairMap F E hx)) ≪≫
     fiberThomPairSignLocalSystemIso F E R hι x o
 
-/-- Component formula for the inverse of `TauCeti.fiberThomPairOverSignLocalSystemIso`: on each
-fibre point `v`, it is the inverse of `TauCeti.fiberThomPairSignLocalSystemIso` followed by the
-equality transport between the pulled-back fibres over `E_x ↪ E` and `E_x ↪ E|_W ↪ E`. -/
+/-- Component formula for the inverse of {name}`TauCeti.fiberThomPairOverSignLocalSystemIso`: on
+each fibre point {lean}`v`, it is the inverse of {name}`TauCeti.fiberThomPairSignLocalSystemIso`
+followed by the equality transport between the pulled-back fibres over $`E_x \hookrightarrow E` and
+$`E_x \hookrightarrow E|_W \hookrightarrow E`. -/
 theorem fiberThomPairOverSignLocalSystemIso_inv_app {W : Set B} {x : B} (hx : x ∈ W)
     (o : Orientation ℝ (E x) ι)
     (v : FundamentalGroupoid (TopPair.ofSubset (X := TopCat.of (E x)) ({0}ᶜ : Set (E x))).fst) :
@@ -111,8 +116,9 @@ theorem fiberThomPairOverSignLocalSystemIso_inv_app {W : Set B} {x : B} (hx : x 
     eqToIso.inv, Iso.symm_inv, TopPair.fstPullbackCompIso_hom_app, Category.id_comp,
     LocalCoefficientSystem.pullback_map_app, eqToHom_app, eqToHom_app, eqToHom_trans]
 
-/-- Evaluating `TauCeti.fiberThomPairOverSignLocalSystemIso` at a point `v` of the fibre pair
-evaluates the fibre of `o(E)` at `o` after transporting to the fibre over `π (fiberThomPairMap v)`.
+/-- Evaluating {name}`TauCeti.fiberThomPairOverSignLocalSystemIso` at a point {lean}`v` of the fibre
+pair evaluates the fibre of $`o(E)` at {lean}`o` after transporting to the fibre over
+$`\pi(\operatorname{fiberThomPairMap}(v))`.
 -/
 theorem fiberThomPairOverSignLocalSystemIso_hom_app_apply {W : Set B} {x : B} (hx : x ∈ W)
     (o : Orientation ℝ (E x) ι)
@@ -158,7 +164,8 @@ theorem fiberThomPairOverSignLocalSystemIso_hom_app_apply {W : Set B} {x : B} (h
   -- Both sides apply `liftFiberEquiv` to the same transported fibre element.
   rfl
 
-/-- Reversing the orientation negates the inverse of `TauCeti.fiberThomPairOverSignLocalSystemIso`.
+/-- Reversing the orientation negates the inverse of
+{name}`TauCeti.fiberThomPairOverSignLocalSystemIso`.
 -/
 @[simp]
 theorem fiberThomPairOverSignLocalSystemIso_neg_inv {W : Set B} {x : B} (hx : x ∈ W)
@@ -173,9 +180,9 @@ theorem fiberThomPairOverSignLocalSystemIso_neg_inv {W : Set B} {x : B} (hx : x 
     fiberThomPairSignLocalSystemIso_neg_inv]
   exact Preadditive.neg_comp _ _
 
-/-- On the fibre pair over `x`, the trivialization by `o` of the orientation system over `W`,
-carried to the Thom pair along `TopCat.restrictPreimagePairMap`, is
-`TauCeti.fiberThomPairSignLocalSystemIso`. -/
+/-- On the fibre pair over {lean}`x`, the trivialization by {lean}`o` of the orientation system over
+{lean}`W`, carried to the Thom pair along {name}`TopCat.restrictPreimagePairMap`, is
+{name}`TauCeti.fiberThomPairSignLocalSystemIso`. -/
 theorem fiberThomPairOverSignLocalSystemIso_inv_comp_eqToHom {W : Set B} {x : B} (hx : x ∈ W)
     (o : Orientation ℝ (E x) ι) :
     ((fiberThomPairOverSignLocalSystemIso F E R hι hx o).inv ≫
@@ -197,9 +204,9 @@ theorem fiberThomPairOverSignLocalSystemIso_inv_comp_eqToHom {W : Set B} {x : B}
     eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp, Iso.symm_inv,
     Iso.hom_inv_id_assoc, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-/-- On the fibre pair over `x ∈ W ⊆ W'`, transporting
-`TauCeti.fiberThomPairOverSignLocalSystemIso` along `TauCeti.thomPairOverMap` recovers
-`TauCeti.fiberThomPairOverSignLocalSystemIso` over `W'`. -/
+/-- On the fibre pair over $`x \in W \subseteq W'`, transporting
+{name}`TauCeti.fiberThomPairOverSignLocalSystemIso` along {name}`TauCeti.thomPairOverMap` recovers
+{name}`TauCeti.fiberThomPairOverSignLocalSystemIso` over {lean}`W'`. -/
 theorem fiberThomPairOverSignLocalSystemIso_inv_comp_thomPairOverMap {W W' : Set B} (h : W ⊆ W')
     {x : B} (hxW : x ∈ W) (o : Orientation ℝ (E x) ι) :
     ((fiberThomPairOverSignLocalSystemIso F E R hι hxW o).inv ≫
@@ -229,8 +236,8 @@ theorem fiberThomPairOverSignLocalSystemIso_inv_comp_thomPairOverMap {W W' : Set
     Category.id_comp, Category.id_comp, eqToHom_trans, eqToHom_trans]
 
 /-- Through the identification of the pair over the whole base with the Thom pair, the fibre
-inclusion into the pair over the whole base, with the coefficients trivialized by `o`, is the fibre
-inclusion into the Thom pair, with the coefficients trivialized by `o`. -/
+inclusion into the pair over the whole base, with the coefficients trivialized by {lean}`o`, is the
+fibre inclusion into the Thom pair, with the coefficients trivialized by {lean}`o`. -/
 theorem twistedHomologyCoefficientMap_fiberThomPairOverSignLocalSystemIso_inv_comp_overUnivIso_hom
     (x : B) (o : Orientation ℝ (E x) ι) (n : ℕ) :
     (TopPair.ofSubset (X := TopCat.of (E x)) ({0}ᶜ : Set (E x))).twistedHomologyCoefficientMap
@@ -254,8 +261,9 @@ theorem twistedHomologyCoefficientMap_fiberThomPairOverSignLocalSystemIso_inv_co
 /-! ### Local trivializations over a subset of a trivializing base set -/
 
 variable (F E R) in
-/-- Over a subset `W` of the base set of a linear trivialization `e`, the pulled-back orientation
-system is trivialized by evaluating at the orientation read as `ω` by `e`. -/
+/-- Over a subset {lean}`W` of the base set of a linear trivialization {lean}`e`, the pulled-back
+orientation system is trivialized by evaluating at the orientation read as {lean}`ω` by {lean}`e`.
+-/
 def thomPairOverSignLocalSystemIso (e : Trivialization F (π F E)) [e.IsLinear ℝ] {W : Set B}
     (hW : W ⊆ e.baseSet) (ω : Orientation ℝ F ι) :
     thomPairOverSignLocalSystem F E R hι W ≅
@@ -273,8 +281,9 @@ def thomPairOverSignLocalSystemIso (e : Trivialization F (π F E)) [e.IsLinear �
         (ContinuousMap.subtypeVal (π F E ⁻¹' W)))
       fun v ↦ hW v.property
 
-/-- Evaluating `TauCeti.thomPairOverSignLocalSystemIso` at a point `v` of `E|_W` evaluates the
-fibre of `o(E)` over `π v` at the orientation which `e` reads as `ω`. -/
+/-- Evaluating {name}`TauCeti.thomPairOverSignLocalSystemIso` at a point {lean}`v` of $`E|_W`
+evaluates the fibre of $`o(E)` over $`\pi v` at the orientation which {lean}`e` reads as {lean}`ω`.
+-/
 theorem thomPairOverSignLocalSystemIso_hom_app_apply (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {W : Set B} (hW : W ⊆ e.baseSet) (ω : Orientation ℝ F ι)
     (v : FundamentalGroupoid (thomPairOver F E W).fst)
@@ -298,7 +307,7 @@ theorem thomPairOverSignLocalSystemIso_hom_app_apply (e : Trivialization F (π F
   rfl
 
 /-- The trivialization over the base set, restricted to a fibre, is the trivialization of the
-fibre by the orientation it reads as `ω`. -/
+fibre by the orientation it reads as {lean}`ω`. -/
 theorem pullback_map_thomPairOverSignLocalSystemIso_hom (e : Trivialization F (π F E))
     [e.IsLinear ℝ] {W : Set B} (hW : W ⊆ e.baseSet) (ω : Orientation ℝ F ι) {x : B}
     (hxW : x ∈ W) :
@@ -335,9 +344,9 @@ theorem pullback_map_thomPairOverSignLocalSystemIso_hom (e : Trivialization F (�
   -- `erw`: merge the two `eqToHom` transports into the single `eqToHom` on the right-hand side.
   erw [← ConcreteCategory.comp_apply, eqToHom_trans]
 
-/-- Over a subset of the base set of a linear trivialization `e`, the fibre inclusion over `x`,
-read through the trivializations of the coefficient systems by the orientation that `e` reads as
-`ω`, is the fibre inclusion in ordinary homology. -/
+/-- Over a subset of the base set of a linear trivialization {lean}`e`, the fibre inclusion over
+{lean}`x`, read through the trivializations of the coefficient systems by the orientation that
+{lean}`e` reads as {lean}`ω`, is the fibre inclusion in ordinary homology. -/
 @[reassoc]
 theorem fiberThomPairOverSign_comp_twistedHomologyMap_comp_iso (e : Trivialization F (π F E))
     [e.IsLinear ℝ] {W : Set B} (hW : W ⊆ e.baseSet) (ω : Orientation ℝ F ι) {x : B}

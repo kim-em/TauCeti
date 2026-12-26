@@ -9,52 +9,60 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinC.Inclusion
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Stabilization
 public import TauCeti.Topology.VectorBundle.SpinStructure.Basic
 import TauCeti.Topology.VectorBundle.OrthonormalFrame.Extension.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stabilizing a `Spinᶜ` structure by a unit section
+# Stabilizing a $`\operatorname{Spin}^c` structure by a unit section
 
-Let `E` and `E'` be real vector bundles with fibre inner products over the same base, `E'` of rank
-`n + 1`, with a section `T` of unit vectors of `E'` and fibrewise linear isometries
-`ι x : E x → E' x` whose ranges are orthogonal to `T`, so that `E' = ℝ T ⊕ ι E`. A `Spinᶜ`
-structure `s` on `E`, with principal `Spinᶜ(n)`-bundle `P`, **stabilizes** to a `Spinᶜ` structure
-on `E'` (`TauCeti.SpinCStructure.stabilize`): its principal bundle is `P ×_{Spinᶜ(n)} Spinᶜ(n + 1)`,
-the extension along the stabilization `Spinᶜ(n) → Spinᶜ(n + 1)` by a first coordinate
-(`TauCeti.realCliffordSpinCFirstInclusion`), and the frame of `[p, 1]` is the frame of `p` with `T`
-put first, `(r, v) ↦ r T + ι (φ v)`
-(`TauCeti.SpinCStructure.toFrame_stabilize_inl`, `TauCeti.OrthonormalFrameBundle.stabilize`).
+Let $`E` and $`E'` be real vector bundles with fibre inner products over the same base, $`E'` of
+rank $`n + 1`, with a section $`T` of unit vectors of $`E'` and fibrewise linear isometries
+$`\iota x : E x \to E' x` whose ranges are orthogonal to $`T`, so that
+$`E' = \mathbb{R} T \oplus \iota E`. A $`\operatorname{Spin}^c` structure $`s` on $`E`, with
+principal $`\operatorname{Spin}^c(n)`-bundle $`P`, *stabilizes* to a $`\operatorname{Spin}^c`
+structure on $`E'` ({forward}`TauCeti.SpinCStructure.stabilize`): its principal bundle is
+$`P \times_{\operatorname{Spin}^c(n)} \operatorname{Spin}^c(n + 1)`, the extension along the
+stabilization $`\operatorname{Spin}^c(n) \to \operatorname{Spin}^c(n + 1)` by a first coordinate
+({name}`TauCeti.realCliffordSpinCFirstInclusion`), and the frame of $`[p, 1]` is the frame of $`p`
+with $`T` put first, $`(r, v) \mapsto r T + \iota(\varphi(v))`
+({forward}`TauCeti.SpinCStructure.toFrame_stabilize_inl`,
+{name}`TauCeti.OrthonormalFrameBundle.stabilize`).
 
-For `X = S¹ × Y` with `T = ∂ₛ` and `ι` the inclusion of the pulled-back tangent bundle of `Y`, this
-stabilizes a `Spinᶜ` structure on the pulled-back tangent bundle of `Y` (for instance the pullback
-of one on `Y`), with the line `ℝ ∂ₛ` first.
+For $`X = S^1 \times Y` with $`T = \partial_s` and $`\iota` the inclusion of the pulled-back tangent
+bundle of $`Y`, this stabilizes a $`\operatorname{Spin}^c` structure on the pulled-back tangent
+bundle of $`Y` (for instance the pullback of one on $`Y`), with the line $`\mathbb{R} \partial_s`
+first.
 
-Equivalences of `Spinᶜ` structures stabilize as well
-(`TauCeti.OrthonormalFrameLift.Equiv.stabilizeSpinC`), and stabilization commutes with pullback:
-for a continuous map `f : Y → X`, the stabilization of `f^* s` by the pulled-back data `T ∘ f` and
-`ι ∘ f` is equivalent to the pullback of the stabilization of `s`, by `[p, h] ↦ [p, h]`
-(`TauCeti.SpinCStructure.stabilizePullbackEquiv`). So when the rank-`(n + 1)` bundle with its unit
-section is itself pulled back from `Y`, as `ℝ ⊕ TY` is along the projection `S¹ × Y → Y`, the
-stabilization of a `Spinᶜ` structure pulled back from `Y` is a `Spinᶜ` structure pulled back from
-`Y`.
+Equivalences of $`\operatorname{Spin}^c` structures stabilize as well
+({forward}`TauCeti.OrthonormalFrameLift.Equiv.stabilizeSpinC`), and stabilization commutes with
+pullback: for a continuous map $`f : Y \to X`, the stabilization of $`f^* s` by the pulled-back data
+$`T \circ f` and $`\iota \circ f` is equivalent to the pullback of the stabilization of $`s`, by
+$`[p, h] \mapsto [p, h]` ({forward}`TauCeti.SpinCStructure.stabilizePullbackEquiv`). So when the
+rank-$`(n + 1)` bundle with its unit section is itself pulled back from $`Y`, as
+$`\mathbb{R} \oplus TY` is along the projection $`S^1 \times Y \to Y`, the stabilization of a
+$`\operatorname{Spin}^c` structure pulled back from $`Y` is a $`\operatorname{Spin}^c` structure
+pulled back from $`Y`.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.stabilize`: the stabilization of a `Spinᶜ` structure on `E` to one on
-  `E'`.
-* `TauCeti.OrthonormalFrameLift.Equiv.stabilizeSpinC`: the stabilization of an equivalence of
-  `Spinᶜ` structures.
-* `TauCeti.SpinCStructure.stabilizePullbackEquiv`: the stabilization of a pulled-back `Spinᶜ`
-  structure is the pullback of the stabilization.
+* {forward}`TauCeti.SpinCStructure.stabilize`: the stabilization of a $`\operatorname{Spin}^c`
+  structure on $`E` to one on $`E'`.
+* {forward}`TauCeti.OrthonormalFrameLift.Equiv.stabilizeSpinC`: the stabilization of an equivalence
+  of $`\operatorname{Spin}^c` structures.
+* {forward}`TauCeti.SpinCStructure.stabilizePullbackEquiv`: the stabilization of a pulled-back
+  $`\operatorname{Spin}^c` structure is the pullback of the stabilization.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.toFrame_stabilize_inl`: the frame of `[p, 1]` is the stabilization of the
-  frame of `p`.
-* `TauCeti.SpinCStructure.stabilizePullbackEquiv_toEquiv_inl`: the comparison with the pullback
-  sends `[p, 1]` to `[p, 1]`.
+* {forward}`TauCeti.SpinCStructure.toFrame_stabilize_inl`: the frame of $`[p, 1]` is the
+  stabilization of the frame of $`p`.
+* {forward}`TauCeti.SpinCStructure.stabilizePullbackEquiv_toEquiv_inl`: the comparison with the
+  pullback sends $`[p, 1]` to $`[p, 1]`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter II,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II,
   §2 and Appendix D.
 -/
 
@@ -80,12 +88,14 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type}
 
 namespace SpinCStructure
 
-/-- **The stabilization of a `Spinᶜ` structure.** For a section `T` of unit vectors of `E'` and
-continuous fibrewise linear isometries `ι x : E x → E' x` with ranges orthogonal to `T`, a `Spinᶜ`
-structure `s` on `E` of rank `n` stabilizes to the `Spinᶜ` structure on `E'` of rank `n + 1` whose
-principal bundle is `P ×_{Spinᶜ(n)} Spinᶜ(n + 1)`, through the stabilization
-`Spinᶜ(n) → Spinᶜ(n + 1)` by a first coordinate, and whose frame at `[p, 1]` is the frame
-`(r, v) ↦ r T + ι (φ v)` built from the frame `φ` of `p`. -/
+/-- *The stabilization of a $`\operatorname{Spin}^c` structure.* For a section {lean}`T` of unit
+vectors of {lean}`E'` and continuous fibrewise linear isometries $`\iota x : E x \to E' x` with
+ranges orthogonal to {lean}`T`, a $`\operatorname{Spin}^c` structure {lean}`s` on {lean}`E` of rank
+{lean}`n` stabilizes to the $`\operatorname{Spin}^c` structure on {lean}`E'` of rank $`n + 1` whose
+principal bundle is $`P \times_{\operatorname{Spin}^c(n)} \operatorname{Spin}^c(n + 1)`, through the
+stabilization $`\operatorname{Spin}^c(n) \to \operatorname{Spin}^c(n + 1)` by a first coordinate,
+and whose frame at $`[p, 1]` is the frame $`(r, v) \mapsto r T + \iota(\varphi(v))` built from the
+frame $`\varphi` of $`p`. -/
 @[expose] def stabilize (s : SpinCStructure F E n) : SpinCStructure F' E' (n + 1) :=
   (OrthonormalFrameLift.stabilize hT₁ hTι hF'
     (ρ := (QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)).subtype.comp
@@ -98,8 +108,8 @@ principal bundle is `P ×_{Spinᶜ(n)} Spinᶜ(n + 1)`, through the stabilizatio
     s).extendSpinC (realCliffordSpinCFirstInclusion n)
       (continuous_realCliffordSpinCFirstInclusion n) rfl
 
-/-- **The frame of `[p, 1]`** in the stabilization of a `Spinᶜ` structure is the stabilization of
-the frame of `p`: the frame of `p` with `T` put first. -/
+/-- *The frame of $`[p, 1]`* in the stabilization of a $`\operatorname{Spin}^c` structure is the
+stabilization of the frame of {lean}`p`: the frame of {lean}`p` with {lean}`T` put first. -/
 @[simp]
 theorem toFrame_stabilize_inl (s : SpinCStructure F E n) (x : X) (p : s.P x) :
     (s.stabilize hT₁ hTι hF' hT hι).toFrame
@@ -110,8 +120,9 @@ theorem toFrame_stabilize_inl (s : SpinCStructure F E n) (x : X) (p : s.P x) :
     hT hι s) (realCliffordSpinCFirstInclusion n) (continuous_realCliffordSpinCFirstInclusion n) rfl
     x p
 
-/-- The principal bundle of the stabilization of a `Spinᶜ` structure is the extension of its
-principal bundle along `Spinᶜ(n) → Spinᶜ(n + 1)`. -/
+/-- The principal bundle of the stabilization of a $`\operatorname{Spin}^c` structure is the
+extension of its principal bundle along
+$`\operatorname{Spin}^c(n) \to \operatorname{Spin}^c(n + 1)`. -/
 @[simp]
 theorem stabilize_P (s : SpinCStructure F E n) :
     (s.stabilize hT₁ hTι hF' hT hι).P =
@@ -123,8 +134,9 @@ end SpinCStructure
 
 namespace OrthonormalFrameLift
 
-/-- **The stabilization of an equivalence of `Spinᶜ` structures**: an equivalence `s ≃ t` induces
-an equivalence of their stabilizations, sending `[p, h]` to `[φ p, h]`. -/
+/-- *The stabilization of an equivalence of $`\operatorname{Spin}^c` structures*: an equivalence
+$`s \simeq t` induces an equivalence of their stabilizations, sending $`[p, h]` to
+$`[\varphi p, h]`. -/
 noncomputable def Equiv.stabilizeSpinC {s t : SpinCStructure F E n} (φ : s.Equiv t) :
     (s.stabilize hT₁ hTι hF' hT hι).Equiv (t.stabilize hT₁ hTι hF' hT hι) :=
   (φ.stabilize hT₁ hTι hF' _ hT hι).extend (realCliffordSpinCFirstInclusion n)
@@ -172,11 +184,12 @@ namespace SpinCStructure
 
 variable {Y : Type*} [TopologicalSpace Y] {K : Type*} [FunLike K Y X] [ContinuousMapClass K Y X]
 
-/-- **Stabilization of `Spinᶜ` structures commutes with pullback.** For a continuous map
-`f : Y → X`, the stabilization of the pullback `f^* s` by the pulled-back unit section `T ∘ f` and
-isometries `ι ∘ f` is equivalent to the pullback of the stabilization of `s`. Over `y`, both
-principal bundles are `P_{f y} ×_{Spinᶜ(n)} Spinᶜ(n + 1)`, and the equivalence is
-`[p, h] ↦ [p, h]`. -/
+/-- *Stabilization of $`\operatorname{Spin}^c` structures commutes with pullback.* For a continuous
+map $`f : Y \to X`, the stabilization of the pullback $`f^* s` by the pulled-back unit section
+$`T \circ f` and isometries $`\iota \circ f` is equivalent to the pullback of the stabilization of
+{lean}`s`. Over $`y`, both principal bundles are
+$`P_{f(y)} \times_{\operatorname{Spin}^c(n)} \operatorname{Spin}^c(n + 1)`, and the equivalence is
+$`[p, h] \mapsto [p, h]`. -/
 noncomputable def stabilizePullbackEquiv (s : SpinCStructure F E n) (f : K) :
     (SpinCStructure.stabilize (E := (f : Y → X) *ᵖ E) (E' := (f : Y → X) *ᵖ E')
         (T := fun y ↦ T (f y)) (ι := fun y ↦ ι (f y)) (fun y ↦ hT₁ (f y))
@@ -202,7 +215,7 @@ noncomputable def stabilizePullbackEquiv (s : SpinCStructure F E n) (f : K) :
       rfl spinCGroup.norm_toLp_toSpecialOrthogonal_apply
       spinCGroup.continuous_toSpecialOrthogonal_apply f)
 
-/-- The equivalence `stabilizePullbackEquiv` sends `[p, 1]` to `[p, 1]`. -/
+/-- The equivalence {name}`stabilizePullbackEquiv` sends $`[p, 1]` to $`[p, 1]`. -/
 -- Not `@[simp]`: `OrthonormalFrameLift.pullback_P` rewrites the left-hand side.
 theorem stabilizePullbackEquiv_toEquiv_inl (s : SpinCStructure F E n) (f : K) (y : Y)
     (p : s.P (f y)) :

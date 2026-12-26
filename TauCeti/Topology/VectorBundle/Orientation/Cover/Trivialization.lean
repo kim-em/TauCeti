@@ -8,45 +8,52 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Character.Basic
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Transport
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport read in trivializations
 
-Let `E → B` be a real vector bundle of rank `card ι`. Transport of orientations along paths
-(`TauCeti.VectorBundleOrientationCover.orientationTransport`) is canonical: it chooses no
-trivialization. This file computes it in trivializations of the atlas, which is how the
-orientation local system of a bundle described by transition functions is determined.
+Let $`E \to B` be a real vector bundle of rank $`\operatorname{card} \iota`. Transport of
+orientations along paths ({name}`TauCeti.VectorBundleOrientationCover.orientationTransport`) is
+canonical: it chooses no trivialization. This file computes it in trivializations of the atlas,
+which is how the orientation local system of a bundle described by transition functions is
+determined.
 
-* **Inside one chart transport is constant.** Along a path that stays in the base set of a
-  trivialization `e`, transport carries the orientation read as `o` in `e` at the start to the
-  orientation read as `o` in `e` at the end
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_mapOrientation_symm`, in
-  `TauCeti.Topology.VectorBundle.Orientation.Cover.Transport`).
-* **Across two charts transport is the transition.** Let a loop at `b₀` run along a path `γ` from
-  `b₀` to `b₁` inside the base set of `e`, then back along a path `γ'` inside the base set of
-  `e'`. Read in `e` at `b₀`, transport around it applies the composite `M` of the coordinate
-  change from `e` to `e'` at `b₁` and of the coordinate change from `e'` back to `e` at `b₀`
-  (`TauCeti.VectorBundleOrientationCover.mapOrientation_orientationTransport_trans`). So the
-  orientation character of the loop is the sign of `det M`
-  (`TauCeti.VectorBundleOrientationCover.coe_orientationCharacter_fromPath_trans`): transport
-  in the orientation local system `o(E)` is the sign of the transition determinant.
+* *Inside one chart transport is constant.* Along a path that stays in the base set of a
+  trivialization $`e`, transport carries the orientation read as $`o` in $`e` at the start to the
+  orientation read as $`o` in $`e` at the end
+  ({name}`TauCeti.VectorBundleOrientationCover.orientationTransport_mapOrientation_symm`, in
+  {module}`TauCeti.Topology.VectorBundle.Orientation.Cover.Transport`).
+* *Across two charts transport is the transition.* Let a loop at $`b_0` run along a path $`\gamma`
+  from $`b_0` to $`b_1` inside the base set of $`e`, then back along a path $`\gamma'` inside the
+  base set of $`e'`. Read in $`e` at $`b_0`, transport around it applies the composite $`M` of the
+  coordinate change from $`e` to $`e'` at $`b_1` and of the coordinate change from $`e'` back to
+  $`e` at $`b_0`
+  ({forward}`TauCeti.VectorBundleOrientationCover.mapOrientation_orientationTransport_trans`). So
+  the orientation character of the loop is the sign of $`\det M`
+  ({forward}`TauCeti.VectorBundleOrientationCover.coe_orientationCharacter_fromPath_trans`):
+  transport in the orientation local system $`o(E)` is the sign of the transition determinant.
 
-For a bundle glued from two charts over the circle with transition the identity on one overlap
-arc and `A` on the other, `M` is `A`, so the orientation character of the circle is the sign of
-`det A` (`TauCeti.circleClutchingCore`). It is the sign of the determinant of the transition of
-the bundle itself, not of a larger bundle containing it: the rank-two transition `diag(1, -1)`
-reverses orientations, while `diag(1, -1, -1)` preserves them.
+For a bundle glued from two charts over the circle with transition the identity on one overlap arc
+and $`A` on the other, $`M` is $`A`, so the orientation character of the circle is the sign of
+$`\det A`
+({name (scope := "TauCeti.Topology.VectorBundle.CircleClutching")}`TauCeti.circleClutchingCore`). It
+is the sign of the determinant of the transition of the bundle itself, not of a larger bundle
+containing it: the rank-two transition $`\operatorname{diag}(1, -1)` reverses orientations, while
+$`\operatorname{diag}(1, -1, -1)` preserves them.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientationCover.mapOrientation_orientationTransport_trans`: transport
-  around a loop through two charts applies the composite of the two transitions.
-* `TauCeti.VectorBundleOrientationCover.coe_orientationCharacter_fromPath_trans`: the orientation
-  character of such a loop is the sign of the determinant of that composite.
+* {forward}`TauCeti.VectorBundleOrientationCover.mapOrientation_orientationTransport_trans`:
+  transport around a loop through two charts applies the composite of the two transitions.
+* {forward}`TauCeti.VectorBundleOrientationCover.coe_orientationCharacter_fromPath_trans`: the
+  orientation character of such a loop is the sign of the determinant of that composite.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (orientation local systems of negative normal bundles,
@@ -69,10 +76,11 @@ variable {B : Type*} [TopologicalSpace B]
 
 variable (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e']
 
-/-- **Transport around a loop through two charts.** Let `γ` run from `b₀` to `b₁` inside the
-base set of `e` and `γ'` back from `b₁` to `b₀` inside the base set of `e'`. Read in `e` at `b₀`,
-transport along `γ` followed by `γ'` applies the coordinate change from `e` to `e'` at `b₁`
-followed by the coordinate change from `e'` to `e` at `b₀`. -/
+/-- *Transport around a loop through two charts.* Let {lean}`γ` run from {lean}`b₀` to {lean}`b₁`
+inside the base set of {lean}`e` and {lean}`γ'` back from {lean}`b₁` to {lean}`b₀` inside the base
+set of {lean}`e'`. Read in {lean}`e` at {lean}`b₀`, transport along {lean}`γ` followed by {lean}`γ'`
+applies the coordinate change from {lean}`e` to {lean}`e'` at {lean}`b₁` followed by the coordinate
+change from {lean}`e'` to {lean}`e` at {lean}`b₀`. -/
 theorem mapOrientation_orientationTransport_trans (γ : Path b₀ b₁) (γ' : Path b₁ b₀)
     (hγ : ∀ t, γ t ∈ e.baseSet) (hγ' : ∀ t, γ' t ∈ e'.baseSet) (hb₀ : b₀ ∈ e.baseSet)
     (o : Orientation ℝ (E b₀) ι) :
@@ -101,11 +109,12 @@ theorem mapOrientation_orientationTransport_trans (γ : Path b₀ b₁) (γ' : P
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The orientation character is the sign of the transition determinant.** Let `γ` run from
-`b₀` to `b₁` inside the base set of `e` and `γ'` back from `b₁` to `b₀` inside the base set of
-`e'`. The orientation character of the loop `γ` followed by `γ'` is the sign of the determinant
-of the composite of the coordinate change from `e` to `e'` at `b₁` with the coordinate change
-from `e'` to `e` at `b₀`. -/
+/-- *The orientation character is the sign of the transition determinant.* Let {lean}`γ` run from
+{lean}`b₀` to {lean}`b₁` inside the base set of {lean}`e` and {lean}`γ'` back from {lean}`b₁` to
+{lean}`b₀` inside the base set of {lean}`e'`. The orientation character of the loop {lean}`γ`
+followed by {lean}`γ'` is the sign of the determinant of the composite of the coordinate change from
+{lean}`e` to {lean}`e'` at {lean}`b₁` with the coordinate change from {lean}`e'` to {lean}`e` at
+{lean}`b₀`. -/
 theorem coe_orientationCharacter_fromPath_trans (γ : Path b₀ b₁) (γ' : Path b₁ b₀)
     (hγ : ∀ t, γ t ∈ e.baseSet) (hγ' : ∀ t, γ' t ∈ e'.baseSet) :
     (orientationCharacter F E hι b₀ (FundamentalGroup.fromPath (.mk (γ.trans γ'))) : ℤ) =

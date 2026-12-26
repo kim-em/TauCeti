@@ -9,27 +9,32 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics induced along isomorphisms of vector bundles
 
-Let `E' → B'` and `E → B` be real vector bundles, the fibres of `E` carrying inner products whose
-norms vary continuously (`TauCeti.ContinuousFiberNorm`), let `f : B' → B` be a map of the bases and
-let `Φ b : E' b ≃L E (f b)` be linear isomorphisms of the fibres, continuous as a map of total
-spaces. Pulling the inner products of `E` back along `Φ`, `(u, v) ↦ ⟪Φ u, Φ v⟫`, gives a continuous
-Riemannian metric on `E'` (`TauCeti.inducedMetric`), for which every `Φ b` is an isometry. This
-is how a bundle isomorphism that is not isometric is turned into an isometric one, by changing the
-metric of its source.
+Let $`E' \to B'` and $`E \to B` be real vector bundles, the fibres of $`E` carrying inner products
+whose norms vary continuously ({name}`TauCeti.ContinuousFiberNorm`), let $`f : B' \to B` be a map of
+the bases and let $`\Phi(b) : E'(b) \simeq_L E(f(b))` be linear isomorphisms of the fibres,
+continuous as a map of total spaces. Pulling the inner products of $`E` back along $`\Phi`,
+$`(u, v) \mapsto \langle \Phi(u), \Phi(v) \rangle`, gives a continuous Riemannian metric on $`E'`
+({forward}`TauCeti.inducedMetric`), for which every $`\Phi b` is an isometry. This is how a bundle
+isomorphism that is not isometric is turned into an isometric one, by changing the metric of its
+source.
 
 ## Main definitions
 
-* `TauCeti.inducedMetric Φ hΦ`: the continuous Riemannian metric on `E'`
-  induced by the inner products of `E` along `Φ`.
+* {forward}`TauCeti.inducedMetric` (of $`\Phi` and its continuity): the continuous Riemannian
+  metric on $`E'` induced by the inner products of $`E` along $`\Phi`.
 
 ## Main results
 
-* `TauCeti.inducedMetric_inner_apply`: it is `(u, v) ↦ ⟪Φ u, Φ v⟫`.
-* `TauCeti.ContinuousFiberNorm.isContinuousRiemannianBundle`: on a bundle of finite rank,
+* {forward}`TauCeti.inducedMetric_inner_apply`: it is
+  $`(u, v) \mapsto \langle \Phi(u), \Phi(v) \rangle`.
+* {forward}`TauCeti.ContinuousFiberNorm.isContinuousRiemannianBundle`: on a bundle of finite rank,
   continuously varying fibre norms make the fibre inner products a continuous Riemannian metric.
 -/
 
@@ -55,8 +60,9 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ b, NormedSpace ℝ (E' b)] [FiberBundle F' E'] [VectorBundle ℝ F' E']
   {f : B' → B} (Φ : ∀ b, E' b ≃L[ℝ] E (f b))
 
-/-- The bilinear forms `(u, v) ↦ ⟪Φ u, Φ v⟫` on the fibres of `E'` vary continuously with the base
-point, as a section of the bundle of bilinear forms, when `Φ` is continuous on total spaces. -/
+/-- The bilinear forms $`(u, v) \mapsto \langle \Phi(u), \Phi(v) \rangle` on the fibres of
+{lean}`E'` vary continuously with the base point, as a section of the bundle of bilinear forms, when
+{lean}`Φ` is continuous on total spaces. -/
 private theorem continuous_innerSL_bilinearComp
     (hΦ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (f v.proj) (Φ v.proj v.snd)) :
     Continuous fun b ↦ TotalSpace.mk' (F' →L[ℝ] F' →L[ℝ] ℝ)
@@ -74,12 +80,12 @@ private theorem continuous_innerSL_bilinearComp
     exact ((hmove v).inner_bundle_of_continuousFiberNorm (𝕜 := ℝ) (b := f) (hmove w)).congr
       fun b _ ↦ by simp
 
-/-- The **metric induced along a bundle isomorphism**. For a map `f : B' → B` of the bases and
-linear isomorphisms `Φ b : E' b ≃L E (f b)` of the fibres, continuous as a map of total spaces,
-into a bundle whose fibre inner products have continuously varying norms, the continuous
-Riemannian metric `(u, v) ↦ ⟪Φ u, Φ v⟫` on `E'`
-(`TauCeti.inducedMetric_inner_apply`). Every `Φ b` is an isometry from it to the
-inner product of `E (f b)`. -/
+/-- The *metric induced along a bundle isomorphism*. For a map $`f : B' \to B` of the bases and
+linear isomorphisms $`\Phi(b) : E'(b) \simeq_L E(f(b))` of the fibres, continuous as a map of total
+spaces, into a bundle whose fibre inner products have continuously varying norms, the continuous
+Riemannian metric $`(u, v) \mapsto \langle \Phi(u), \Phi(v) \rangle` on {lean}`E'`
+({forward}`TauCeti.inducedMetric_inner_apply`). Every $`\Phi b` is an isometry from it to the inner
+product of $`E(f(b))`. -/
 def inducedMetric
     (hΦ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (f v.proj) (Φ v.proj v.snd)) :
     ContinuousRiemannianMetric F' E' :=
@@ -94,7 +100,7 @@ def inducedMetric
     isVonNBounded b := (hk b).2.2
     continuous := continuous_innerSL_bilinearComp Φ hΦ }
 
-/-- The metric induced along `Φ` is `(u, v) ↦ ⟪Φ u, Φ v⟫`. -/
+/-- The metric induced along {lean}`Φ` is $`(u, v) \mapsto \langle \Phi(u), \Phi(v) \rangle`. -/
 @[simp]
 theorem inducedMetric_inner_apply
     (hΦ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (f v.proj) (Φ v.proj v.snd))

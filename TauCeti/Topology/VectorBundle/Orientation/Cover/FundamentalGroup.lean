@@ -8,23 +8,25 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.Cover
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientability of vector bundles from the fundamental group
 
-A finite-dimensional real vector bundle over a connected, locally path-connected base is
-orientable if the fundamental group of the base has no subgroup of index two. Otherwise the
-orientation double cover is connected, and the image of its fundamental group has index equal
-to the number of sheets, namely two
-(`TauCeti.VectorBundleOrientationCover.pathConnectedSpace_of_isEmpty` gives the path-connectedness
-of the double cover of a non-orientable bundle). In particular, every such bundle over a simply
-connected base is orientable.
+A finite-dimensional real vector bundle over a connected, locally path-connected base is orientable
+if the fundamental group of the base has no subgroup of index two. Otherwise the orientation double
+cover is connected, and the image of its fundamental group has index equal to the number of sheets,
+namely two ({forward}`TauCeti.VectorBundleOrientationCover.pathConnectedSpace_of_isEmpty` gives the
+path-connectedness of the double cover of a non-orientable bundle). In particular, every such bundle
+over a simply connected base is orientable.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, GTM 218, Springer, 2013,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, GTM 218, Springer, 2013,
   Chapter 15, The Orientation Covering.
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.32
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.32
   (the number of sheets is the index of the induced subgroup).
 -/
 
@@ -43,7 +45,7 @@ variable {B : Type*} [TopologicalSpace B] [LocallyPathConnectedSpace B]
   [VectorBundle ℝ F E] {ι : Type*} [Fintype ι]
 
 /-- The orientation double cover of a non-orientable real vector bundle over a connected, locally
-path-connected base is path connected, provided `ι` has cardinality the rank of the bundle. -/
+path-connected base is path connected, provided {lean}`ι` has cardinality the rank of the bundle. -/
 theorem _root_.TauCeti.VectorBundleOrientationCover.pathConnectedSpace_of_isEmpty [ConnectedSpace B]
     (hι : Fintype.card ι = finrank ℝ F) [IsEmpty (VectorBundleOrientation F E ι)] :
     PathConnectedSpace (VectorBundleOrientationCover F E ι) := by
@@ -55,8 +57,9 @@ theorem _root_.TauCeti.VectorBundleOrientationCover.pathConnectedSpace_of_isEmpt
     (VectorBundleOrientationCover.isCoveringMap_proj hι).isLocalHomeomorph.locallyPathConnectedSpace
   exact PathConnectedSpace.of_locallyPathConnectedSpace
 
-/-- A real vector bundle over a connected, locally path-connected base whose fundamental group
-has no subgroup of index two is orientable, provided `ι` has cardinality the rank of the bundle. -/
+/-- A real vector bundle over a connected, locally path-connected base whose fundamental group has
+no subgroup of index two is orientable, provided {lean}`ι` has cardinality the rank of the bundle.
+-/
 theorem nonempty_of_forall_index_ne_two [ConnectedSpace B]
     (hι : Fintype.card ι = finrank ℝ F) (b : B)
     (hπ : ∀ G : Subgroup (FundamentalGroup B b), G.index ≠ 2) :
@@ -71,7 +74,7 @@ theorem nonempty_of_forall_index_ne_two [ConnectedSpace B]
   exact hπ _ hcard.symm
 
 /-- A real vector bundle over a simply connected, locally path-connected base is orientable,
-provided `ι` has cardinality the rank of the bundle. -/
+provided {lean}`ι` has cardinality the rank of the bundle. -/
 theorem nonempty_of_simplyConnectedSpace [SimplyConnectedSpace B]
     (hι : Fintype.card ι = finrank ℝ F) : Nonempty (VectorBundleOrientation F E ι) := by
   obtain ⟨b⟩ := (inferInstance : Nonempty B)

@@ -10,80 +10,90 @@ public import TauCeti.Topology.VectorBundle.Orientation.Cover
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Fiberwise
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of orientations along paths
 
-Let `E → B` be a real vector bundle with model fibre `F`, and let `ι` be a finite index type with
-`Fintype.card ι = finrank ℝ F`. When `F` is finite-dimensional, this chooses top-degree
-orientations: an orientation of a fibre `E b` indexed by `ι` is an orientation of `E b` in the
-usual sense. (When `F` is infinite-dimensional, `finrank ℝ F = 0`, so `ι` is empty and the
-construction transports degree-zero data instead.) The orientation double cover is then a covering
-map (`TauCeti.VectorBundleOrientationCover.isCoveringMap_proj`), so a path `γ` from `b₀` to `b₁`
-in the base lifts uniquely from any orientation of the fibre `E b₀`, and the endpoint of the lift
-is an orientation of `E b₁`. This is the **orientation transport**
-`TauCeti.VectorBundleOrientationCover.orientationTransport`, the monodromy of the orientation
-double cover read on orientations of the fibres. It is canonical: no connection or
-trivialization along `γ` is chosen. It does not determine a linear map between the fibres, only
-which of their two orientations correspond.
+Let $`E \to B` be a real vector bundle with model fibre $`F`, and let $`\iota` be a finite index
+type with $`\operatorname{card}(\iota) = \operatorname{finrank}(\mathbb{R}, F)`. When $`F` is
+finite-dimensional, this chooses top-degree orientations: an orientation of a fibre $`E(b)` indexed
+by $`\iota` is an orientation of $`E(b)` in the usual sense. (When $`F` is infinite-dimensional,
+$`\operatorname{finrank}(\mathbb{R}, F) = 0`, so $`\iota` is empty and the construction transports
+degree-zero data instead.) The orientation double cover is then a covering map
+({name}`TauCeti.VectorBundleOrientationCover.isCoveringMap_proj`), so a path $`\gamma` from $`b_0`
+to $`b_1` in the base lifts uniquely from any orientation of the fibre $`E b_0`, and the endpoint of
+the lift is an orientation of $`E b_1`. This is the *orientation transport*
+{forward}`TauCeti.VectorBundleOrientationCover.orientationTransport`, the monodromy of the
+orientation double cover read on orientations of the fibres. It is canonical: no connection or
+trivialization along $`\gamma` is chosen. It does not determine a linear map between the fibres,
+only which of their two orientations correspond.
 
 Transport is an equivalence between the orientations of the two fibres, and it has the expected
 laws:
 
-* it depends only on the homotopy class of `γ` relative to its endpoints
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_homotopic`);
+* it depends only on the homotopy class of $`\gamma` relative to its endpoints
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_homotopic`);
 * it is the identity along a constant path
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_refl`), reversing the path inverts
-  it (`TauCeti.VectorBundleOrientationCover.orientationTransport_symm`), and transport along a
-  concatenation is the composite
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_trans`);
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_refl`), reversing the path
+  inverts it ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_symm`), and
+  transport along a concatenation is the composite
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_trans`);
 * it commutes with reversal of orientations
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_neg`);
-* recasting the endpoint of `γ` along an equality `b₁ = b` composes it with the identification
-  `TauCeti.fiberCast` of the fibres over the two equal points
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_map_fiberCast`);
-* it is natural: a fibrewise isomorphism of bundles over a continuous map `g` of bases, with
-  continuous total-space map, carries transport along `γ` to transport along the image of `γ`
-  under `g` (`TauCeti.VectorBundleOrientationCover.orientationTransport_map`);
-* it follows lifts of `γ` to the orientation double cover
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_lift`), so along a path inside
-  the base set of a linear trivialization it keeps the reading of an orientation in that
-  trivialization (`TauCeti.VectorBundleOrientationCover.orientationTransport_mapOrientation_symm`),
-  and it carries the start of any continuous family of orientations over a set containing `γ` to
-  its end (`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_continuous`).
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_neg`);
+* recasting the endpoint of $`\gamma` along an equality $`b_1 = b` composes it with the
+  identification {name}`TauCeti.fiberCast` of the fibres over the two equal points
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_map_fiberCast`);
+* it is natural: a fibrewise isomorphism of bundles over a continuous map $`g` of bases, with
+  continuous total-space map, carries transport along $`\gamma` to transport along the image of
+  $`\gamma` under $`g` ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_map`);
+* it follows lifts of $`\gamma` to the orientation double cover
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_lift`), so along a path
+  inside the base set of a linear trivialization it keeps the reading of an orientation in that
+  trivialization
+  ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_mapOrientation_symm`), and it
+  carries the start of any continuous family of orientations over a set containing $`\gamma` to its
+  end ({forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_continuous`).
 
-The last property characterizes it: a family of orientations of the fibres along `γ` that is
+The last property characterizes it: a family of orientations of the fibres along $`\gamma` that is
 continuous in the orientation double cover is the transport of its initial value.
 
-For the determinant line bundle `TauCeti.FredholmDetLine ℝ E F` of real Fredholm operators, a line
-bundle, the caller chooses the model fibre `F := ℝ` and `ι := Fin 1`, and supplies the condition
-`Fintype.card (Fin 1) = finrank ℝ ℝ`, proved by `simp`; the covering-map proof is constructed by
-`orientationTransport` itself. Transport then carries orientations of determinant lines along
-continuous paths of Fredholm operators, which is how orientations of moduli spaces in Morse and
-Floer theory are compared along paths of operators. The module
-`TauCeti.Analysis.Fredholm.DeterminantLine.Transport` transports orientations along
+For the determinant line bundle $`\operatorname{FredholmDetLine}(\mathbb{R}, E, F)` of real Fredholm
+operators, a line bundle, the caller chooses the model fibre $`F := \mathbb{R}` and
+$`\iota := \operatorname{Fin}(1)`, and supplies the condition
+{lean}`Fintype.card (Fin 1) = Module.finrank ℝ ℝ`, proved by {tactic}`simp`; the covering-map proof
+is constructed by
+{forward (full := TauCeti.VectorBundleOrientationCover.orientationTransport)}`orientationTransport`
+itself. Transport then carries orientations of determinant lines along continuous paths of Fredholm
+operators, which is how orientations of moduli spaces in Morse and Floer theory are compared along
+paths of operators. The module
+{module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.Transport` transports orientations along
 real-parameter families of operators directly, through coherent families of elements in kernel
-charts (`TauCeti.detLineOrientationTransport`), without forming the bundle or its cover.
+charts
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Transport")}`TauCeti.detLineOrientationTransport`),
+without forming the bundle or its cover.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientationCover.orientationTransport`: transport of orientations along a
-  path.
+* {forward}`TauCeti.VectorBundleOrientationCover.orientationTransport`: transport of orientations
+  along a path.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_homotopic`: transport depends
-  only on the homotopy class of the path relative to its endpoints.
-* `TauCeti.VectorBundleOrientationCover.orientationTransport_map`: naturality of transport under
-  fibrewise isomorphisms of bundles.
-* `TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_continuous`: transport along a
-  path carries a continuous family of orientations over a set containing it to itself.
+* {forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_homotopic`: transport
+  depends only on the homotopy class of the path relative to its endpoints.
+* {forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_map`: naturality of transport
+  under fibrewise isomorphisms of bundles.
+* {forward}`TauCeti.VectorBundleOrientationCover.orientationTransport_eq_of_continuous`: transport
+  along a path carries a continuous family of orientations over a set containing it to itself.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15, "The Orientation Covering".
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3 (lifting of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3 (lifting of
   paths and homotopies to covering spaces).
 -/
 
@@ -103,11 +113,11 @@ variable {B : Type*} [TopologicalSpace B]
 variable [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E] [Fintype ι]
 
 variable (E) in
-/-- **Transport of orientations along a path.** For a path `γ` from `b₀` to `b₁`, an orientation
-`o` of `E b₀` is sent to the endpoint of the lift of `γ` to the orientation double cover starting
-at `o`. This is the monodromy of the orientation double cover, which is a covering map because
-`hι : Fintype.card ι = finrank ℝ F`. For finite-dimensional `F` these are top-degree orientations
-of the fibres. -/
+/-- *Transport of orientations along a path.* For a path {lean}`γ` from {lean}`b₀` to {lean}`b₁`, an
+orientation $`o` of {lean}`E b₀` is sent to the endpoint of the lift of {lean}`γ` to the orientation
+double cover starting at $`o`. This is the monodromy of the orientation double cover, which is a
+covering map because {lean}`hι : Fintype.card ι = finrank ℝ F`. For finite-dimensional {lean}`F`
+these are top-degree orientations of the fibres. -/
 def orientationTransport (hι : Fintype.card ι = finrank ℝ F) {b₀ b₁ : B} (γ : Path b₀ b₁) :
     Orientation ℝ (E b₀) ι ≃ Orientation ℝ (E b₁) ι :=
   (fiberEquiv F E ι b₀).symm.trans
@@ -122,9 +132,9 @@ theorem orientationTransport_apply (γ : Path b₀ b₁) (o : Orientation ℝ (E
   simp only [orientationTransport, Equiv.trans_apply, coveringFiberEquiv_apply,
     fiberEquiv_symm_apply]
 
-/-- **Transport follows lifts.** If `Γ` is a continuous path in the orientation double cover lying
-over `γ`, transport along `γ` sends the orientation at the start of `Γ` to the orientation at its
-end. -/
+/-- *Transport follows lifts.* If {lean}`Γ` is a continuous path in the orientation double cover
+lying over {lean}`γ`, transport along {lean}`γ` sends the orientation at the start of {lean}`Γ` to
+the orientation at its end. -/
 theorem orientationTransport_eq_of_lift (γ : Path b₀ b₁)
     (Γ : C(I, VectorBundleOrientationCover F E ι)) (hΓ : proj ∘ Γ = γ)
     (h₀ : (Γ 0).proj = b₀) (h₁ : (Γ 1).proj = b₁) :
@@ -136,10 +146,10 @@ theorem orientationTransport_eq_of_lift (γ : Path b₀ b₁)
     congrArg Subtype.val ((fiberEquiv_symm_apply _).symm.trans
       ((fiberEquiv F E ι b₀).symm_apply_apply ⟨Γ 0, h₀⟩)).symm
 
-/-- **Transport of a continuous family of orientations.** Let `o b` be an orientation of the fibre
-over each point `b` of a set `S`, such that `b ↦ (b, o b)` is continuous from `S` to the
-orientation double cover. Along a path inside `S`, transport carries the orientation at its start
-to the orientation at its end. -/
+/-- *Transport of a continuous family of orientations.* Let $`o(b)` be an orientation of the fibre
+over each point $`b` of a set {lean}`S`, such that $`b \mapsto (b, o b)` is continuous from
+{lean}`S` to the orientation double cover. Along a path inside {lean}`S`, transport carries the
+orientation at its start to the orientation at its end. -/
 theorem orientationTransport_eq_of_continuous {S : Set B} (o : ∀ b : S, Orientation ℝ (E b) ι)
     (ho : Continuous fun b : S ↦ (⟨b, o b⟩ : VectorBundleOrientationCover F E ι))
     (γ : Path b₀ b₁) (hγ : ∀ t, γ t ∈ S) (h₀ : b₀ ∈ S) (h₁ : b₁ ∈ S) :
@@ -158,7 +168,7 @@ theorem orientationTransport_eq_of_continuous {S : Set B} (o : ∀ b : S, Orient
     Subtype.ext (key _ _ _ _ γ.target)
   rwa [h₀', h₁', fiberEquiv_mk, fiberEquiv_mk] at h
 
-/-- **Homotopy invariance.** Transport along homotopic paths, with fixed endpoints, agrees. -/
+/-- *Homotopy invariance.* Transport along homotopic paths, with fixed endpoints, agrees. -/
 theorem orientationTransport_eq_of_homotopic {γ γ' : Path b₀ b₁} (h : γ.Homotopic γ') :
     orientationTransport E hι γ = orientationTransport E hι γ' := by
   ext1 o
@@ -189,7 +199,7 @@ theorem orientationTransport_symm (γ : Path b₀ b₁) :
   simp only [orientationTransport, Equiv.symm_trans_apply, Equiv.trans_apply, Equiv.symm_symm,
     coveringFiberEquiv_apply, coveringFiberEquiv_symm_apply, Path.Homotopic.Quotient.mk_symm]
 
-/-- **Transport commutes with reversal of orientations.** -/
+/-- *Transport commutes with reversal of orientations.* -/
 @[simp]
 theorem orientationTransport_neg (γ : Path b₀ b₁) (o : Orientation ℝ (E b₀) ι) :
     orientationTransport E hι γ (-o) = -orientationTransport E hι γ o := by
@@ -197,8 +207,9 @@ theorem orientationTransport_neg (γ : Path b₀ b₁) (o : Orientation ℝ (E b
   rw [orientationTransport_apply, orientationTransport_apply, ← fiberMap_deck_mk,
     ← cov.fiberMap_monodromy cov _ proj_comp_deck, fiberEquiv_fiberMap_deck]
 
-/-- **Recasting the endpoint.** Transport along `γ` with its endpoint recast along `h : b₁ = b` is
-transport along `γ` followed by the identification of the fibres over the two equal points. -/
+/-- *Recasting the endpoint.* Transport along {lean}`γ` with its endpoint recast along
+$`h : b_1 = b` is transport along {lean}`γ` followed by the identification of the fibres over the
+two equal points. -/
 theorem orientationTransport_eq_map_fiberCast (γ : Path b₀ b₁) {b : B} (h : b₁ = b)
     (o : Orientation ℝ (E b₀) ι) :
     orientationTransport E hι (γ.cast rfl h.symm) o =
@@ -210,8 +221,8 @@ theorem orientationTransport_eq_map_fiberCast (γ : Path b₀ b₁) {b : B} (h :
 
 omit [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   [Fintype ι] in
-/-- An orientation read as `o` in a trivialization at a point `b'` equal to `b` is the orientation
-of `E b` read as `o` there. -/
+/-- An orientation read as {lean}`o` in a trivialization at a point {lean}`b'` equal to {lean}`b` is
+the orientation of {lean}`E b` read as {lean}`o` there. -/
 private theorem fiberEquiv_mk_mapOrientation_symm (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {b b' : B} (h : b' = b) (hb : b ∈ e.baseSet) (hb' : b' ∈ e.baseSet) (o : Orientation ℝ F ι) :
     fiberEquiv F E ι b ⟨⟨b', (e.mapOrientation ι hb').symm o⟩, h⟩ =
@@ -219,9 +230,9 @@ private theorem fiberEquiv_mk_mapOrientation_symm (e : Trivialization F (π F E)
   subst h
   exact fiberEquiv_mk _
 
-/-- **Transport inside one chart is constant.** Along a path `γ` that stays in the base set of a
-linear trivialization `e`, transport carries the orientation of `E b₀` read as `o` in `e` to the
-orientation of `E b₁` read as `o` in `e`. -/
+/-- *Transport inside one chart is constant.* Along a path {lean}`γ` that stays in the base set of a
+linear trivialization {lean}`e`, transport carries the orientation of {lean}`E b₀` read as {lean}`o`
+in {lean}`e` to the orientation of {lean}`E b₁` read as {lean}`o` in {lean}`e`. -/
 theorem orientationTransport_mapOrientation_symm (e : Trivialization F (π F E))
     [e.IsLinear ℝ] (γ : Path b₀ b₁) (hγ : ∀ t, γ t ∈ e.baseSet)
     (hb₀ : b₀ ∈ e.baseSet) (hb₁ : b₁ ∈ e.baseSet) (o : Orientation ℝ F ι) :
@@ -246,9 +257,9 @@ variable {B' : Type*} [TopologicalSpace B']
   [∀ b, Module ℝ (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E'] [VectorBundle ℝ F' E']
   {g : C(B', B)} {φ : ∀ b', E' b' ≃L[ℝ] E (g b')}
 
-/-- **Naturality of transport.** A fibrewise isomorphism `φ b' : E'_{b'} ≃ E_{g b'}` over a
-continuous map `g`, with continuous total-space map, carries transport along `γ` in `E'` to
-transport along the image of `γ` under `g` in `E`. -/
+/-- *Naturality of transport.* A fibrewise isomorphism $`\varphi b' : E'_{b'} \simeq E_{g b'}` over
+a continuous map {lean}`g`, with continuous total-space map, carries transport along {lean}`γ` in
+{lean}`E'` to transport along the image of {lean}`γ` under {lean}`g` in {lean}`E`. -/
 theorem orientationTransport_map (hι' : Fintype.card ι = finrank ℝ F')
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
     {b₀ b₁ : B'} (γ : Path b₀ b₁) (o : Orientation ℝ (E' b₀) ι) :

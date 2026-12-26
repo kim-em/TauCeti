@@ -7,29 +7,36 @@ module
 
 public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms of a vector bundle read in a local orthonormal frame
 
-Let `𝕜` be `ℝ` or `ℂ` (an `RCLike` field), let `E → B` be a vector bundle over `𝕜` with model
-fibre `F` whose fibres are inner product spaces over `𝕜` with continuous fibre norm
-(`TauCeti.ContinuousFiberNorm F E`), and let `e` be a linear chart of `E`. Over `e.baseSet` the
-local Gram–Schmidt orthonormal frame `σ_y = e.orthonormalFrameAt c b y : V ≃ₗᵢ[𝕜] E y` identifies
-the endomorphisms of the fibre `E y` with the endomorphisms of the model inner product space `V`
-by conjugation. This file shows that this identification is continuous in both directions between
-the total space of the endomorphism bundle `Hom(E, E)` and `B × (V →L[𝕜] V)`.
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` (an {name}`RCLike` field), let $`E \to B` be a
+vector bundle over $`\mathbb{k}` with model fibre $`F` whose fibres are inner product spaces over
+$`\mathbb{k}` with continuous fibre norm ($`\operatorname{ContinuousFiberNorm}(F, E)`), and let $`e`
+be a linear chart of $`E`. Over {name}`Bundle.Trivialization.baseSet` of $`e` the local Gram–Schmidt
+orthonormal frame $`\sigma_y`, given by {name}`Bundle.Trivialization.orthonormalFrameAt` applied to
+$`e`, $`c`, $`b`, $`y` and a linear isometric equivalence over $`\mathbb{k}` from $`V` to $`E(y)`,
+identifies the endomorphisms of the fibre $`E(y)` with the endomorphisms of the model inner product
+space $`V` by conjugation. This file shows that this identification is continuous in both directions
+between the total space of the endomorphism bundle $`\operatorname{Hom}(E, E)` and the product of
+$`B` with the space of continuous $`\mathbb{k}`-linear maps from $`V` to $`V`.
 
 ## Main results
 
-* `Bundle.Trivialization.continuousOn_conjStarAlgEquiv_orthonormalFrameAt_symm`: reading an
-  endomorphism of a fibre as `σ_y⁻¹ A σ_y` is continuous on the part of the total space of
-  `Hom(E, E)` over `e.baseSet`.
-* `Bundle.Trivialization.continuousOn_totalSpaceMk_conjStarAlgEquiv_orthonormalFrameAt`:
-  conjugating a model endomorphism `Q` to `σ_y Q σ_y⁻¹` is continuous on `e.baseSet × univ` into
-  the total space of `Hom(E, E)`.
-* `Bundle.Trivialization.continuousOn_continuousLinearMapAt_comp_orthonormalFrameAt`,
-  `Bundle.Trivialization.continuousOn_orthonormalFrameAt_symm_comp_symmL`: the frame `σ_y` and its
-  inverse, read in a second linear chart, are continuous families of operators.
+* {forward}`Bundle.Trivialization.continuousOn_conjStarAlgEquiv_orthonormalFrameAt_symm`: reading an
+  endomorphism of a fibre as $`\sigma_y^{-1} A \sigma_y` is continuous on the part of the total
+  space of $`\operatorname{Hom}(E, E)` over {name}`Bundle.Trivialization.baseSet` of $`e`.
+* {forward}`Bundle.Trivialization.continuousOn_totalSpaceMk_conjStarAlgEquiv_orthonormalFrameAt`:
+  conjugating a model endomorphism $`Q` to $`\sigma_y Q \sigma_y^{-1}` is continuous on the product
+  of {name}`Bundle.Trivialization.baseSet` of $`e` with {name}`Set.univ` into the total space of
+  $`\operatorname{Hom}(E, E)`.
+* {forward}`Bundle.Trivialization.continuousOn_continuousLinearMapAt_comp_orthonormalFrameAt`,
+  {forward}`Bundle.Trivialization.continuousOn_orthonormalFrameAt_symm_comp_symmL`: the frame
+  $`\sigma_y` and its inverse, read in a second linear chart, are continuous families of operators.
 -/
 
 public section
@@ -51,8 +58,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B F V : Type*} {E : B → Type*} [Topolog
   {ι : Type*} [Fintype ι] [LinearOrder ι] [LocallyFiniteOrderBot ι]
   (c : Module.Basis ι 𝕜 F) (b : OrthonormalBasis ι 𝕜 V)
 
-/-- Over `e.baseSet`, reading an endomorphism of a fibre in the local orthonormal frame
-`e.orthonormalFrameAt c b` is continuous on the total space of the endomorphism bundle. -/
+/-- Over {lean}`e.baseSet`, reading an endomorphism of a fibre in the local orthonormal frame
+{lean}`e.orthonormalFrameAt c b` is continuous on the total space of the endomorphism bundle. -/
 theorem continuousOn_conjStarAlgEquiv_orthonormalFrameAt_symm :
     ContinuousOn (fun q : TotalSpace (F →L[𝕜] F) (fun y ↦ E y →L[𝕜] E y) ↦
         (e.orthonormalFrameAt c b q.proj).symm.conjStarAlgEquiv q.snd)
@@ -76,8 +83,9 @@ theorem continuousOn_conjStarAlgEquiv_orthonormalFrameAt_symm :
     fun q _ ↦ by simp
 
 omit [∀ b, CompleteSpace (E b)] [CompleteSpace V] in
-/-- Over `e.baseSet ∩ φ.baseSet`, the local orthonormal frame `e.orthonormalFrameAt c b`, read in a
-second linear chart `φ`, is a continuous family of operators `V →L[𝕜] F`. -/
+/-- Over {lean}`e.baseSet ∩ φ.baseSet`, the local orthonormal frame
+{lean}`e.orthonormalFrameAt c b`, read in a second linear chart {lean}`φ`, is a continuous family of
+operators {lean}`V →L[𝕜] F`. -/
 theorem continuousOn_continuousLinearMapAt_comp_orthonormalFrameAt
     (φ : Trivialization F (π F E)) [φ.IsLinear 𝕜] :
     ContinuousOn (fun y ↦ (φ.continuousLinearMapAt 𝕜 y).comp
@@ -90,9 +98,9 @@ theorem continuousOn_continuousLinearMapAt_comp_orthonormalFrameAt
   simp [φ.continuousLinearMapAt_apply_of_mem (R := 𝕜) hy.2]
 
 omit [∀ b, CompleteSpace (E b)] [CompleteSpace V] [FiniteDimensional 𝕜 V] in
-/-- Over `e.baseSet ∩ φ.baseSet`, the inverse of the local orthonormal frame
-`e.orthonormalFrameAt c b`, read in a second linear chart `φ`, is a continuous family of operators
-`F →L[𝕜] V`. -/
+/-- Over {lean}`e.baseSet ∩ φ.baseSet`, the inverse of the local orthonormal frame
+{lean}`e.orthonormalFrameAt c b`, read in a second linear chart {lean}`φ`, is a continuous family of
+operators {lean}`F →L[𝕜] V`. -/
 theorem continuousOn_orthonormalFrameAt_symm_comp_symmL [FiniteDimensional 𝕜 F]
     (φ : Trivialization F (π F E)) [φ.IsLinear 𝕜] :
     ContinuousOn (fun y ↦ ((e.orthonormalFrameAt c b y).symm.toContinuousLinearEquiv :
@@ -104,8 +112,8 @@ theorem continuousOn_orthonormalFrameAt_symm_comp_symmL [FiniteDimensional 𝕜 
   exact ((e.continuousOn_orthonormalFrameAt_symm c b).comp hs fun y hy ↦ hy.1).congr
     fun y hy ↦ by simp [φ.symmL_apply hy.2]
 
-/-- Over `e.baseSet`, conjugating model endomorphisms by the local orthonormal frame
-`e.orthonormalFrameAt c b` is continuous into the total space of the endomorphism bundle. -/
+/-- Over {lean}`e.baseSet`, conjugating model endomorphisms by the local orthonormal frame
+{lean}`e.orthonormalFrameAt c b` is continuous into the total space of the endomorphism bundle. -/
 theorem continuousOn_totalSpaceMk_conjStarAlgEquiv_orthonormalFrameAt [FiniteDimensional 𝕜 F] :
     ContinuousOn (fun q : B × (V →L[𝕜] V) ↦
         TotalSpace.mk' (F →L[𝕜] F) (E := fun y ↦ E y →L[𝕜] E y) q.1

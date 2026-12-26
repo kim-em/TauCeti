@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.GramSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal trivializations of Riemannian vector bundles
 
-`OrthonormalBasis.bundleTrivialization` turns a continuous local orthonormal basis into
+{forward}`OrthonormalBasis.bundleTrivialization` turns a continuous local orthonormal basis into
 a native bundle trivialization with isometric fibre maps. Coordinates are inner products
 with the local basis; the inverse is the corresponding finite linear combination.
-`Bundle.Trivialization.orthonormal` applies this construction to the Gram–Schmidt basis
+{forward}`Bundle.Trivialization.orthonormal` applies this construction to the Gram–Schmidt basis
 of an existing linear chart. Thus every continuous finite-rank real Riemannian bundle
 has local isometric charts, including rank zero. These charts give the orthogonal
 coordinate changes used to trivialize the orthonormal frame bundle.
 
-The construction uses Mathlib's `OrthonormalBasis.repr` and the continuous local
-Gram–Schmidt bases in `TauCeti.Topology.VectorBundle.GramSchmidt`.
-`Bundle.Trivialization.norm_symm_apply` and `Bundle.Trivialization.inner_symm_apply_left` record
-that the inverse fibre maps of an isometric linear chart preserve norms and inner products.
-`TauCeti.orthonormalBasisOfOrthonormalSections` additionally turns a pointwise orthonormal family
-of sections matching the fibre rank into a pointwise `OrthonormalBasis` over any `RCLike` field.
+The construction uses Mathlib's {name}`OrthonormalBasis.repr` and the continuous local Gram–Schmidt
+bases in {module}`TauCeti.Topology.VectorBundle.GramSchmidt`.
+{forward}`Bundle.Trivialization.norm_symm_apply` and
+{forward}`Bundle.Trivialization.inner_symm_apply_left` record that the inverse fibre maps of an
+isometric linear chart preserve norms and inner products.
+{forward}`TauCeti.orthonormalBasisOfOrthonormalSections` additionally turns a pointwise orthonormal
+family of sections matching the fibre rank into a pointwise {name}`OrthonormalBasis` over any
+{name}`RCLike` field.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, §5.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, §5.
 -/
 
 public section
@@ -96,7 +101,7 @@ private theorem continuous_local_repr_symm :
 
 open scoped Classical in
 /-- A continuous local orthonormal basis defines a bundle chart whose fibre map sends that
-basis to the fixed orthonormal model basis `c`. -/
+basis to the fixed orthonormal model basis {lean}`c`. -/
 def bundleTrivialization : Trivialization F (π F E) where
   toFun p := (p.proj, if h : p.proj ∈ U then c.repr.symm ((d ⟨p.proj, h⟩).repr p.snd) else 0)
   invFun p := ⟨p.1, if h : p.1 ∈ U then (d ⟨p.1, h⟩).repr.symm (c.repr p.2) else 0⟩
@@ -184,9 +189,9 @@ def orthonormal : Trivialization F (π F E) :=
   OrthonormalBasis.bundleTrivialization c e.open_baseSet
     (e.orthonormalBasis c.toBasis) (e.continuous_orthonormalBasis c.toBasis)
 
-/-- `Bundle.Trivialization.orthonormal` is `OrthonormalBasis.bundleTrivialization` applied to the
-Gram–Schmidt basis `e.orthonormalBasis c.toBasis`, independent of the continuity proof by proof
-irrelevance. -/
+/-- {name}`Bundle.Trivialization.orthonormal` is {name}`OrthonormalBasis.bundleTrivialization`
+applied to the Gram–Schmidt basis {lean}`e.orthonormalBasis c.toBasis`, independent of the
+continuity proof by proof irrelevance. -/
 theorem orthonormal_eq_bundleTrivialization
     (hd : ∀ i, Continuous fun b : e.baseSet ↦
       TotalSpace.mk' F (b : B) (e.orthonormalBasis c.toBasis b i)) :
@@ -252,7 +257,7 @@ theorem norm_symm_apply (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩
   rw [← he b hb, e.apply_mk_symm hb]
 
 /-- A linear trivialization with isometric fibre maps preserves inner products: the inner product
-of `e.symm b u` with `v` is that of `u` with the coordinates of `v`. -/
+of {lean}`e.symm b u` with {lean}`v` is that of {lean}`u` with the coordinates of {lean}`v`. -/
 theorem inner_symm_apply_left [InnerProductSpace ℝ F] [∀ b, InnerProductSpace ℝ (E b)]
     [e.IsLinear ℝ] (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩).2‖ = ‖v‖) {b : B}
     (hb : b ∈ e.baseSet) (u : F) (v : E b) : ⟪e.symm b u, v⟫_ℝ = ⟪u, (e ⟨b, v⟩).2⟫_ℝ := by
@@ -279,9 +284,9 @@ variable {𝕜 B₀ F₀ : Type*} [RCLike 𝕜] [TopologicalSpace B₀]
   [FiberBundle F₀ E₀] [VectorBundle 𝕜 F₀ E₀]
   {ι₀ : Type*} [Fintype ι₀]
 
-/-- A pointwise orthonormal family of sections indexed by `ι₀` with
-`Fintype.card ι₀ = finrank 𝕜 F₀` defines a pointwise `OrthonormalBasis` of every fibre (including
-rank zero). -/
+/-- A pointwise orthonormal family of sections indexed by {lean}`ι₀` with
+{lean}`Fintype.card ι₀ = Module.finrank 𝕜 F₀` defines a pointwise {name}`OrthonormalBasis` of every
+fibre (including rank zero). -/
 def orthonormalBasisOfOrthonormalSections {v : ι₀ → ∀ b : B₀, E₀ b}
     (hv : ∀ b, Orthonormal 𝕜 (fun i ↦ v i b))
     (hrank : Fintype.card ι₀ = Module.finrank 𝕜 F₀) (b : B₀) :

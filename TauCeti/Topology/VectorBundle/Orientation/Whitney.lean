@@ -10,67 +10,75 @@ public import TauCeti.Topology.VectorBundle.Orientation.Prod
 public import TauCeti.Topology.VectorBundle.Thom.Prod
 public import TauCeti.AlgebraicTopology.Cohomology.Local.OrientedProduct
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thom and Euler classes of direct sums of oriented bundles
 
-Let `E₁` and `E₂` be real vector bundles over a common base `B`, with model fibres `F₁` and `F₂`,
-and let `E₁ ⊕ E₂` be their fibrewise direct sum `E₁ ×ᵇ E₂`, with model fibre `F₁ × F₂`. The
-product `TauCeti.thomPairCup` of classes of the Thom pairs of `E₁` and `E₂`, `(a, b) ↦ p₁^* a ⌣
-p₂^* b`, and its Euler class `TauCeti.eulerClass_thomPairCup` are in
-`TauCeti.Topology.VectorBundle.Thom.Prod`.
+Let $`E_1` and $`E_2` be real vector bundles over a common base $`B`, with model fibres $`F_1` and
+$`F_2`, and let $`E_1 \oplus E_2` be their fibrewise direct sum $`E_1 \times^b E_2`, with model
+fibre $`F_1 \times F_2`. The product {name}`TauCeti.thomPairCup` of classes of the Thom pairs of
+$`E_1` and $`E_2`, $`(a, b) \mapsto p_1^* a \smile p_2^* b`, and its Euler class
+{name}`TauCeti.eulerClass_thomPairCup` are in {module}`TauCeti.Topology.VectorBundle.Thom.Prod`.
 
-For orientations `o₁` and `o₂`, the direct sum carries the orientation `o₁.prod o₂`, the first
-factor before the second. Normalize Thom classes as in
-`TauCeti.VectorBundleOrientation.thomClassOfModel`, by orientations `ω₁`, `ω₂` of the model fibres
-and classes `g₁ ∈ Hᵖ(F₁, F₁ ∖ {0})`, `g₂ ∈ H^q(F₂, F₂ ∖ {0})`, and normalize the class of the
-direct sum by `ω₁.prod ω₂` and the product `TauCeti.complZeroPairCross` of `g₁` and `g₂`. Then
-the class of the direct sum so normalized is the product of the classes of `E₁` and `E₂`
-(`TauCeti.VectorBundleOrientation.thomClassOfModel_prod`), and so its Euler class is the cup
-product of their Euler classes
-(`TauCeti.VectorBundleOrientation.eulerClass_thomClassOfModel_prod`). Both hold over an arbitrary
-base, for any commutative ring `K`, projective coefficient modules `R₁`, `R₂`, `R₃` over `K`,
-arbitrary coefficient modules `M₁`, `M₂`, `M₃`, arbitrary pairings and arbitrary model classes.
-The proof reads both sides on the fibre over each point in the product of the preferred
-trivializations: it reads the product orientation as the product of the two readings, and
+For orientations $`o_1` and $`o_2`, the direct sum carries the orientation $`o_1 \times o_2`, the
+first factor before the second. Normalize Thom classes as in
+{name}`TauCeti.VectorBundleOrientation.thomClassOfModel`, by orientations $`\omega_1`, $`\omega_2`
+of the model fibres and classes $`g_1 \in H^p(F_1, F_1 \setminus \{0\})`,
+$`g_2 \in H^q(F_2, F_2 \setminus \{0\})`, and normalize the class of the direct sum by
+$`\omega_1 \times \omega_2` and the product {name}`TauCeti.complZeroPairCross` of $`g_1` and $`g_2`.
+Then the class of the direct sum so normalized is the product of the classes of $`E_1` and $`E_2`
+({forward}`TauCeti.VectorBundleOrientation.thomClassOfModel_prod`), and so its Euler class is the
+cup product of their Euler classes
+({forward}`TauCeti.VectorBundleOrientation.eulerClass_thomClassOfModel_prod`). Both hold over an
+arbitrary base, for any commutative ring $`K`, projective coefficient modules $`R_1`, $`R_2`, $`R_3`
+over $`K`, arbitrary coefficient modules $`M_1`, $`M_2`, $`M_3`, arbitrary pairings and arbitrary
+model classes. The proof reads both sides on the fibre over each point in the product of the
+preferred trivializations: it reads the product orientation as the product of the two readings, and
 reversing either factor reverses both the orientation and the product of the model classes.
 
-These identities are the Whitney product formulas `U(E₁ ⊕ E₂) = p₁^* U(E₁) ⌣ p₂^* U(E₂)` and
-`e(E₁ ⊕ E₂) = e(E₁) ⌣ e(E₂)` for genuine Thom and Euler classes when `g₁`, `g₂` and their
-product `complZeroPairCross g₁ g₂` are generators of the local cohomology groups. With
-coefficients in a commutative ring `K`, paired by multiplication, the product of generators is a
-generator (`TauCeti.span_complZeroPairCross_eq_top`).
+These identities are the Whitney product formulas
+$`U(E_1 \oplus E_2) = p_1^* U(E_1) \smile p_2^* U(E_2)` and
+$`e(E_1 \oplus E_2) = e(E_1) \smile e(E_2)` for genuine Thom and Euler classes when $`g_1`, $`g_2`
+and their product $`\operatorname{complZeroPairCross}(g_1, g_2)` are generators of the local
+cohomology groups. With coefficients in a commutative ring $`K`, paired by multiplication, the
+product of generators is a generator ({name}`TauCeti.span_complZeroPairCross_eq_top`).
 
-**Integral classes.** For the integral Thom classes `TauCeti.VectorBundleOrientation.thomClass`,
-normalized by the generators `Orientation.localCohomologyClass` selected by the fibre
-orientations, the product of the generators selected by orientations `ω₁` and `ω₂` of fibres of
-dimensions `m + 1` and `n + 1` is `(-1) ^ ((m + 1) (n + 1))` times the generator selected by
-`ω₁.prod ω₂` (`Orientation.complZeroPairCross_localCohomologyClass`). Reading both sides on each
-fibre, the integral Thom class of `E₁ ⊕ E₂`, oriented by `o₁.prod o₂`, is that sign times the
-product of the Thom classes of `E₁` and `E₂`
-(`TauCeti.VectorBundleOrientation.thomClass_prod`). The sign disappears from the Euler classes:
-it is `-1` only when both ranks are odd, and then `2 e(E₁) = 0`
-(`TauCeti.VectorBundleOrientation.two_smul_eulerClass`). So `e(E₁ ⊕ E₂) = e(E₁) ⌣ e(E₂)` integrally,
-with the cup product along the multiplication of `ULift ℤ`
-(`TauCeti.VectorBundleOrientation.eulerClass_prod`). These statements are made for spaces in the
-lowest universe, as the computation of the sign through local homology cross products is.
+*Integral classes.* For the integral Thom classes {name}`TauCeti.VectorBundleOrientation.thomClass`,
+normalized by the generators {name}`Orientation.localCohomologyClass` selected by the fibre
+orientations, the product of the generators selected by orientations $`\omega_1` and $`\omega_2` of
+fibres of dimensions $`m + 1` and $`n + 1` is $`(-1)^{(m + 1) (n + 1)}` times the generator selected
+by the product $`\omega_1 \times \omega_2` of $`\omega_1` and $`\omega_2` ({name}`Orientation.prod`)
+({name}`Orientation.complZeroPairCross_localCohomologyClass`). Reading both sides on each fibre, the
+integral Thom class of $`E_1 \oplus E_2`, oriented by the product $`o_1 \times o_2` of $`o_1` and
+$`o_2` ({name}`TauCeti.VectorBundleOrientation.prod`), is that sign times the product of the Thom
+classes of $`E_1` and $`E_2` ({forward}`TauCeti.VectorBundleOrientation.thomClass_prod`). The sign
+disappears from the Euler classes: it is $`-1` only when both ranks are odd, and then
+$`2 e(E_1) = 0` ({name}`TauCeti.VectorBundleOrientation.two_smul_eulerClass`). So
+$`e(E_1 \oplus E_2) = e(E_1) \smile e(E_2)` integrally, with the cup product along the
+multiplication of {lean}`ULift ℤ` ({forward}`TauCeti.VectorBundleOrientation.eulerClass_prod`).
+These statements are made for spaces in the lowest universe, as the computation of the sign through
+local homology cross products is.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.thomClassOfModel_prod`: the class of the direct sum normalized
-  by the product of the model classes is the product of the normalized classes of the factors.
-* `TauCeti.VectorBundleOrientation.eulerClass_thomClassOfModel_prod`: its Euler class is the cup
-  product of the Euler classes of the factors.
-* `TauCeti.VectorBundleOrientation.thomClass_prod`: the integral Thom class of a direct sum is the
-  Koszul sign times the product of the integral Thom classes.
-* `TauCeti.VectorBundleOrientation.eulerClass_prod`: the integral Euler class of a direct sum is
-  the cup product of the integral Euler classes.
-* `TauCeti.VectorBundleOrientation.eulerClass_reindex_prod`: the same, with the product orientation
-  recast to an index type `Fin (k + 1)` of any equal length.
+* {forward}`TauCeti.VectorBundleOrientation.thomClassOfModel_prod`: the class of the direct sum
+  normalized by the product of the model classes is the product of the normalized classes of the
+  factors.
+* {forward}`TauCeti.VectorBundleOrientation.eulerClass_thomClassOfModel_prod`: its Euler class is
+  the cup product of the Euler classes of the factors.
+* {forward}`TauCeti.VectorBundleOrientation.thomClass_prod`: the integral Thom class of a direct sum
+  is the Koszul sign times the product of the integral Thom classes.
+* {forward}`TauCeti.VectorBundleOrientation.eulerClass_prod`: the integral Euler class of a direct
+  sum is the cup product of the integral Euler classes.
+* {forward}`TauCeti.VectorBundleOrientation.eulerClass_reindex_prod`: the same, with the product
+  orientation recast to an index type {forward_lean}`Fin (k + 1)` of any equal length.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9, Property 9.6 (the Euler class of a Whitney sum) and the product formula
   for Thom classes used in its proof.
 -/
@@ -99,15 +107,17 @@ variable {B : Type w} [TopologicalSpace B]
   {m n : ℕ} {K : Type w} [CommRing K] {R₁ R₂ R₃ M₁ M₂ M₃ : ModuleCat.{w} K}
   [Module.Projective K R₁] [Module.Projective K R₂] [Module.Projective K R₃]
 
-/-- **The normalized Thom pair class of a direct sum is the product of those of the factors.**
-Let `o₁` and `o₂` be orientations of real vector bundles `E₁` and `E₂` over a common base, and
-normalize classes of their Thom pairs by orientations `ω₁`, `ω₂` of the model fibres and classes
-`g₁ ∈ Hᵖ(F₁, F₁ ∖ {0})`, `g₂ ∈ H^q(F₂, F₂ ∖ {0})`. The class of the direct sum `E₁ ⊕ E₂`, with the
-orientation `o₁.prod o₂` and normalized by `ω₁.prod ω₂` and the product of `g₁` and `g₂`, is the
-product `p₁^* U₁ ⌣ p₂^* U₂` of the normalized classes `U₁`, `U₂` of `E₁` and `E₂`
-(`TauCeti.thomPairCup`). It is the Whitney product formula for Thom classes when `g₁`, `g₂` and
-`complZeroPairCross g₁ g₂` are generators; with coefficients in `K` paired by multiplication, the
-last holds when the first two do (`TauCeti.span_complZeroPairCross_eq_top`). -/
+/-- *The normalized Thom pair class of a direct sum is the product of those of the factors.* Let
+{lean}`o₁` and {lean}`o₂` be orientations of real vector bundles {lean}`E₁` and {lean}`E₂` over a
+common base, and normalize classes of their Thom pairs by orientations {lean}`ω₁`, {lean}`ω₂` of the
+model fibres and classes $`g_1 \in H^p(F_1, F_1 \setminus \{0\})`,
+$`g_2 \in H^q(F_2, F_2 \setminus \{0\})`. The class of the direct sum $`E_1 \oplus E_2`, with the
+orientation {lean}`o₁.prod o₂` and normalized by {lean}`ω₁.prod ω₂` and the product of {lean}`g₁`
+and {lean}`g₂`, is the product $`p_1^* U_1 \smile p_2^* U_2` of the normalized classes $`U_1`,
+$`U_2` of {lean}`E₁` and {lean}`E₂` ({name}`TauCeti.thomPairCup`). It is the Whitney product formula
+for Thom classes when {lean}`g₁`, {lean}`g₂` and $`\operatorname{complZeroPairCross}(g_1, g_2)` are
+generators; with coefficients in {lean}`K` paired by multiplication, the last holds when the first
+two do ({name}`TauCeti.span_complZeroPairCross_eq_top`). -/
 theorem thomClassOfModel_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin m))
     (o₂ : VectorBundleOrientation F₂ E₂ (Fin n)) (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂ = n)
     (ω₁ : Orientation ℝ F₁ (Fin m)) (ω₂ : Orientation ℝ F₂ (Fin n)) (u : R₃ ⟶ R₁ ⊗ R₂)
@@ -158,14 +168,16 @@ theorem thomClassOfModel_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin m))
     exact complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom K u μ
       (e₁.continuousLinearEquivAt ℝ b hb₁) (e₂.continuousLinearEquivAt ℝ b hb₂) _ _ _ _ g₁' g₂'
 
-/-- **The Euler class of a normalized class of a direct sum.** For orientations `o₁` and `o₂` of
-real vector bundles `E₁` and `E₂` over a common base, the Euler class of the class of the Thom pair
-of the direct sum `E₁ ⊕ E₂`, with the orientation `o₁.prod o₂` and normalized by `ω₁.prod ω₂` and
-the product of the model classes `g₁` and `g₂`, is the cup product of the Euler classes of the
-classes of `E₁` and `E₂` normalized by `ω₁, g₁` and `ω₂, g₂`. It is the Whitney product formula
-`e(E₁ ⊕ E₂) = e(E₁) ⌣ e(E₂)` when `g₁`, `g₂` and `complZeroPairCross g₁ g₂` are generators; with
-coefficients in `K` paired by multiplication, the last holds when the first two do
-(`TauCeti.span_complZeroPairCross_eq_top`). -/
+/-- *The Euler class of a normalized class of a direct sum.* For orientations {lean}`o₁` and
+{lean}`o₂` of real vector bundles {lean}`E₁` and {lean}`E₂` over a common base, the Euler class of
+the class of the Thom pair of the direct sum $`E_1 \oplus E_2`, with the orientation
+{lean}`o₁.prod o₂` and normalized by {lean}`ω₁.prod ω₂` and the product of the model classes
+{lean}`g₁` and {lean}`g₂`, is the cup product of the Euler classes of the classes of {lean}`E₁` and
+{lean}`E₂` normalized by $`\omega_1, g_1` and $`\omega_2, g_2`. It is the Whitney product formula
+$`e(E_1 \oplus E_2) = e(E_1) \smile e(E_2)` when {lean}`g₁`, {lean}`g₂` and
+$`\operatorname{complZeroPairCross}(g_1, g_2)` are generators; with coefficients in {lean}`K` paired
+by multiplication, the last holds when the first two do
+({name}`TauCeti.span_complZeroPairCross_eq_top`). -/
 theorem eulerClass_thomClassOfModel_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin m))
     (o₂ : VectorBundleOrientation F₂ E₂ (Fin n)) (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂ = n)
     (ω₁ : Orientation ℝ F₁ (Fin m)) (ω₂ : Orientation ℝ F₂ (Fin n)) (u : R₃ ⟶ R₁ ⊗ R₂)
@@ -202,13 +214,14 @@ variable {B : Type} [TopologicalSpace B]
   [∀ b, Module ℝ (E₂ b)] [∀ b, TopologicalSpace (E₂ b)] [FiberBundle F₂ E₂] [VectorBundle ℝ F₂ E₂]
   {m n : ℕ}
 
-/-- **The Whitney product formula for integral Thom classes.** For orientations `o₁` and `o₂` of
-real vector bundles `E₁` and `E₂` of ranks `m + 1` and `n + 1` over a common base, the integral
-Thom class of the direct sum `E₁ ⊕ E₂`, oriented by `o₁.prod o₂` (the first factor before the
-second), is `(-1) ^ ((m + 1) (n + 1))` times the product `p₁^* U₁ ⌣ p₂^* U₂` of the Thom classes
-of `E₁` and `E₂` (`TauCeti.thomPairCup`, along the multiplication of `ULift ℤ`). The sign is that
-of the product of the oriented generators of local cohomology
-(`Orientation.complZeroPairCross_localCohomologyClass`). -/
+/-- *The Whitney product formula for integral Thom classes.* For orientations {lean}`o₁` and
+{lean}`o₂` of real vector bundles {lean}`E₁` and {lean}`E₂` of ranks $`m + 1` and $`n + 1` over a
+common base, the integral Thom class of the direct sum $`E_1 \oplus E_2`, oriented by
+{lean}`o₁.prod o₂` (the first factor before the second), is $`(-1)^{(m + 1) (n + 1)}` times the
+product $`p_1^* U_1 \smile p_2^* U_2` of the Thom classes of {lean}`E₁` and {lean}`E₂`
+({name}`TauCeti.thomPairCup`, along the multiplication of {lean}`ULift ℤ`). The sign is that of the
+product of the oriented generators of local cohomology
+({name}`Orientation.complZeroPairCross_localCohomologyClass`). -/
 theorem thomClass_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin (m + 1)))
     (o₂ : VectorBundleOrientation F₂ E₂ (Fin (n + 1))) (hm : finrank ℝ F₁ = m + 1)
     (hn : finrank ℝ F₂ = n + 1) :
@@ -240,13 +253,14 @@ theorem thomClass_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin (m + 1)))
     Trivialization.mapOrientation_apply, Trivialization.mapOrientation_apply]
   exact Orientation.singularCohomologyMap_localCohomologyClass_map_eq _ _ _ _ _
 
-/-- **The Whitney product formula for integral Euler classes.** For orientations `o₁` and `o₂` of
-real vector bundles `E₁` and `E₂` of ranks `m + 1` and `n + 1` over a common base, the Euler class
-of the direct sum `E₁ ⊕ E₂`, oriented by `o₁.prod o₂`, is the cup product `e(E₁) ⌣ e(E₂)` of the
-Euler classes (along the multiplication of `ULift ℤ`). The sign `(-1) ^ ((m + 1) (n + 1))` of the
-Thom classes (`TauCeti.VectorBundleOrientation.thomClass_prod`) does not survive: it is `-1` only
-when both ranks are odd, and then `2 e(E₁) = 0`
-(`TauCeti.VectorBundleOrientation.two_smul_eulerClass`). -/
+/-- *The Whitney product formula for integral Euler classes.* For orientations {lean}`o₁` and
+{lean}`o₂` of real vector bundles {lean}`E₁` and {lean}`E₂` of ranks $`m + 1` and $`n + 1` over a
+common base, the Euler class of the direct sum $`E_1 \oplus E_2`, oriented by {lean}`o₁.prod o₂`, is
+the cup product $`e(E_1) \smile e(E_2)` of the Euler classes (along the multiplication of
+{lean}`ULift ℤ`). The sign $`(-1)^{(m + 1) (n + 1)}` of the Thom classes
+({name}`TauCeti.VectorBundleOrientation.thomClass_prod`) does not survive: it is $`-1` only when
+both ranks are odd, and then $`2 e(E_1) = 0`
+({name}`TauCeti.VectorBundleOrientation.two_smul_eulerClass`). -/
 theorem eulerClass_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin (m + 1)))
     (o₂ : VectorBundleOrientation F₂ E₂ (Fin (n + 1))) (hm : finrank ℝ F₁ = m + 1)
     (hn : finrank ℝ F₂ = n + 1) :
@@ -266,11 +280,12 @@ theorem eulerClass_prod (o₁ : VectorBundleOrientation F₁ E₁ (Fin (m + 1)))
     refine neg_eq_of_add_eq_zero_left ?_
     rw [← LinearMap.add_apply, ← map_add, h2, map_zero, LinearMap.zero_apply]
 
-/-- **The Whitney product formula for integral Euler classes, in any recorded degree.** The Euler
-class of the direct sum `E₁ ⊕ E₂`, oriented by `o₁.prod o₂` with its index type recast to
-`Fin (k + 1)` along `h : (m + 1) + (n + 1) = k + 1`, is the cup product `e(E₁) ⌣ e(E₂)` recorded in
-degree `k + 1`. This is `TauCeti.VectorBundleOrientation.eulerClass_prod` for a degree that is
-equal, but not definitionally equal, to `(m + 1) + (n + 1)`. -/
+/-- *The Whitney product formula for integral Euler classes, in any recorded degree.* The Euler
+class of the direct sum $`E_1 \oplus E_2`, oriented by {lean}`o₁.prod o₂` with its index type recast
+to {lean}`Fin (k + 1)` along $`h : (m + 1) + (n + 1) = k + 1`, is the cup product
+$`e(E_1) \smile e(E_2)` recorded in degree $`k + 1`. This is
+{name}`TauCeti.VectorBundleOrientation.eulerClass_prod` for a degree that is equal, but not
+definitionally equal, to $`(m + 1) + (n + 1)`. -/
 theorem eulerClass_reindex_prod {k : ℕ} (o₁ : VectorBundleOrientation F₁ E₁ (Fin (m + 1)))
     (o₂ : VectorBundleOrientation F₂ E₂ (Fin (n + 1))) (hm : finrank ℝ F₁ = m + 1)
     (hn : finrank ℝ F₂ = n + 1) (h : m + 1 + (n + 1) = k + 1)

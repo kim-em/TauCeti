@@ -13,6 +13,9 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Bilinear
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of continuous Riemannian metrics
@@ -20,33 +23,34 @@ import TauCeti.Topology.VectorBundle.Section
 Every real vector bundle with finite-dimensional fibres over a normal paracompact space (for
 instance a paracompact Hausdorff space) carries a continuous Riemannian metric, that is, a
 continuously varying family of inner products on its fibres inducing their given topology
-(`TauCeti.nonempty_continuousRiemannianMetric`). No compactness, finite cover or bound on the
-number of trivializations is assumed.
+({forward}`TauCeti.nonempty_continuousRiemannianMetric`). No compactness, finite cover or bound on
+the number of trivializations is assumed.
 
 Such a metric is the input for orthogonal complements of subbundles, for splitting short exact
 sequences of vector bundles, and for reducing the structure group of a bundle to an orthogonal
 group.
 
-The proof is the classical one. Over the base set of a trivialization `e`, pulling back a fixed
-inner product on the model fibre along `e` gives a continuous local metric
-(`TauCeti.continuousOn_trivializationAt_pullbackForm`, in
-`TauCeti.Topology.VectorBundle.Bilinear`). The fibrewise conditions on a metric
-(symmetry, positive definiteness and a von Neumann bounded unit set) cut out a convex set of
-continuous bilinear forms on each fibre (`TauCeti.convex_setOfPred_symm_pos_isVonNBounded`), so the
-local metrics glue along a partition of unity, by
-`TauCeti.exists_continuous_section_forall_mem_convex_of_local`. This is the continuous counterpart
-of `TauCeti.nonempty_contMDiffRiemannianMetric`.
+The proof is the classical one. Over the base set of a trivialization $`e`, pulling back a fixed
+inner product on the model fibre along $`e` gives a continuous local metric
+({name}`TauCeti.continuousOn_trivializationAt_pullbackForm`, in
+{module}`TauCeti.Topology.VectorBundle.Bilinear`). The fibrewise conditions on a metric (symmetry,
+positive definiteness and a von Neumann bounded unit set) cut out a convex set of continuous
+bilinear forms on each fibre ({name}`TauCeti.convex_setOfPred_symm_pos_isVonNBounded`), so the local
+metrics glue along a partition of unity, by
+{name}`TauCeti.exists_continuous_section_forall_mem_convex_of_local`. This is the continuous
+counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence")}`TauCeti.nonempty_contMDiffRiemannianMetric`.
 
 ## Main results
 
-* `TauCeti.nonempty_continuousRiemannianMetric`: a real vector bundle with finite-dimensional
-  fibres over a normal paracompact space has a continuous Riemannian metric.
+* {forward}`TauCeti.nonempty_continuousRiemannianMetric`: a real vector bundle with
+  finite-dimensional fibres over a normal paracompact space has a continuous Riemannian metric.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, Proposition 1.2 (inner products on vector bundles over
+* A. Hatcher, _Vector Bundles and K-Theory_, Proposition 1.2 (inner products on vector bundles over
   paracompact bases, by partitions of unity).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Problem 2-C.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Problem 2-C.
 -/
 
 public section
@@ -63,7 +67,7 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ b, TopologicalSpace (E b)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **Existence of continuous Riemannian metrics.** A real vector bundle with finite-dimensional
+/-- *Existence of continuous Riemannian metrics.* A real vector bundle with finite-dimensional
 fibres over a normal paracompact space carries a continuous Riemannian metric. -/
 theorem nonempty_continuousRiemannianMetric [∀ b, ContinuousConstSMul ℝ (E b)]
     [NormalSpace B] [ParacompactSpace B] [FiniteDimensional ℝ F] :

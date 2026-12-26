@@ -8,36 +8,43 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 public import TauCeti.Topology.VectorBundle.SphereBundle.Basic
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sphere bundle of a fibre gauge is collared in its disc bundle
 
-Let `ρ` be a fibre gauge on a real vector bundle `E → B` (`TauCeti.IsFiberGauge`), with disc bundle
-`D_ρ(E) = {ρ ≤ 1}` and sphere bundle `S_ρ(E) = {ρ = 1}`. Shrinking along the rays,
+Let $`\rho` be a fibre gauge on a real vector bundle $`E \to B` ({name}`TauCeti.IsFiberGauge`), with
+disc bundle $`D_{\rho}(E) = \{\rho \le 1\}` and sphere bundle $`S_{\rho}(E) = \{\rho = 1\}`.
+Shrinking along the rays,
 
-`(v, t) ↦ (1 - t / 2) • v`,  `v ∈ S_ρ(E)`, `t ∈ [0, 1)`,
+$`(v, t) \mapsto (1 - t / 2) \cdot v`,  $`v \in S_{\rho}(E)`, $`t \in [0, 1)`,
 
 is a collar of the sphere bundle in the disc bundle
-(`TauCeti.IsFiberGauge.isCollar_gaugeSphereCollar`): an open embedding of `S_ρ(E) × [0, 1)` into
-`D_ρ(E)` which is the inclusion at `t = 0`. Its image is the shell `{1/2 < ρ ≤ 1}`, and its
-inverse there is `w ↦ (w / ρ w, 2 (1 - ρ w))`.
+({forward}`TauCeti.IsFiberGauge.isCollar_gaugeSphereCollar`): an open embedding of
+$`S_{\rho}(E) \times [0, 1)` into $`D_{\rho}(E)` which is the inclusion at $`t = 0`. Its image is
+the shell $`\{1/2 < \rho \le 1\}`, and its inverse there is
+$`w \mapsto (w / \rho w, 2 (1 - \rho w))`.
 
 So the boundary of the disc bundle of a fibre gauge is collared, one of the hypotheses under which
 fundamental classes relative to the boundary, Lefschetz duality and shriek maps are constructed
-(`TauCeti.HomologicalOrientation.fundamentalClassRel`,
-`TauCeti.HomologicalOrientation.shriekIntoRel`). The same holds for any pair of sets equal to the
-sphere and disc bundles (`TauCeti.IsFiberGauge.isCollared_inclusion_of_eq`), such as the unit
-cosphere and codisc bundles of a Riemannian manifold.
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass")}`TauCeti.HomologicalOrientation.fundamentalClassRel`,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Shriek.Lefschetz")}`TauCeti.HomologicalOrientation.shriekIntoRel`).
+The same holds for any pair of sets equal to the sphere and disc bundles
+({forward}`TauCeti.IsFiberGauge.isCollared_inclusion_of_eq`), such as the unit cosphere and codisc
+bundles of a Riemannian manifold.
 
 ## Main definitions
 
-* `TauCeti.IsFiberGauge.gaugeSphereCollar`: the collar `(v, t) ↦ (1 - t / 2) • v`.
+* {forward}`TauCeti.IsFiberGauge.gaugeSphereCollar`: the collar
+  $`(v, t) \mapsto (1 - t / 2) \cdot v`.
 
 ## Main results
 
-* `TauCeti.IsFiberGauge.isCollar_gaugeSphereCollar`,
-  `TauCeti.IsFiberGauge.isCollared_inclusion_gaugeSphereBundle`: the sphere bundle is collared in
-  the disc bundle.
+* {forward}`TauCeti.IsFiberGauge.isCollar_gaugeSphereCollar`,
+  {forward}`TauCeti.IsFiberGauge.isCollared_inclusion_gaugeSphereBundle`: the sphere bundle is
+  collared in the disc bundle.
 -/
 
 public section
@@ -54,7 +61,7 @@ variable {B : Type w} {F : Type*} {E : B → Type w} [∀ b, AddCommGroup (E b)]
   [∀ b, Module ℝ (E b)] [TopologicalSpace (TotalSpace F E)] {ρ : TotalSpace F E → ℝ}
 
 variable (ρ) in
-/-- The shell `{1/2 < ρ ≤ 1}` of the disc bundle, the image of the collar. -/
+/-- The shell $`\{1/2 < \rho \le 1\}` of the disc bundle, the image of the collar. -/
 private def shell : Set (gaugeDiscBundle ρ) :=
   {w | 1 / 2 < ρ w}
 
@@ -67,8 +74,8 @@ namespace IsFiberGauge
 variable (hρ : IsFiberGauge ρ)
 include hρ
 
-/-- The vector `(1 - t / 2) • v` of a vector `v` of the sphere bundle and `t ∈ [0, 1)` lies in the
-disc bundle. -/
+/-- The vector $`(1 - t / 2) \cdot v` of a vector $`v` of the sphere bundle and $`t \in [0, 1)` lies
+in the disc bundle. -/
 private theorem smul_mem_gaugeDiscBundle (p : gaugeSphereBundle ρ × Ico (0 : ℝ) 1) :
     TotalSpace.mk' F p.1.val.proj ((1 - (p.2 : ℝ) / 2) • p.1.val.snd) ∈ gaugeDiscBundle ρ := by
   have ht := p.2.property
@@ -76,9 +83,9 @@ private theorem smul_mem_gaugeDiscBundle (p : gaugeSphereBundle ρ × Ico (0 : �
     mem_gaugeSphereBundle.1 p.1.property, mul_one]
   linarith [ht.1]
 
-/-- **The collar of the sphere bundle in the disc bundle** of a fibre gauge,
-`(v, t) ↦ (1 - t / 2) • v`, shrinking the sphere bundle along the rays onto the shell
-`{1/2 < ρ ≤ 1}`. -/
+/-- *The collar of the sphere bundle in the disc bundle* of a fibre gauge,
+$`(v, t) \mapsto (1 - t / 2) \cdot v`, shrinking the sphere bundle along the rays onto the shell
+$`\{1/2 < \rho \le 1\}`. -/
 def gaugeSphereCollar (p : gaugeSphereBundle ρ × Ico (0 : ℝ) 1) : gaugeDiscBundle ρ :=
   ⟨TotalSpace.mk' F p.1.val.proj ((1 - (p.2 : ℝ) / 2) • p.1.val.snd), hρ.smul_mem_gaugeDiscBundle p⟩
 
@@ -88,7 +95,7 @@ theorem coe_gaugeSphereCollar (p : gaugeSphereBundle ρ × Ico (0 : ℝ) 1) :
       TotalSpace.mk' F p.1.val.proj ((1 - (p.2 : ℝ) / 2) • p.1.val.snd) :=
   (rfl)
 
-/-- The gauge of the collar at `(v, t)` is `1 - t / 2`. -/
+/-- The gauge of the collar at $`(v, t)` is $`1 - t / 2`. -/
 theorem apply_gaugeSphereCollar (p : gaugeSphereBundle ρ × Ico (0 : ℝ) 1) :
     ρ (hρ.gaugeSphereCollar p) = 1 - (p.2 : ℝ) / 2 := by
   have ht := p.2.property
@@ -98,7 +105,8 @@ theorem apply_gaugeSphereCollar (p : gaugeSphereBundle ρ × Ico (0 : ℝ) 1) :
 private theorem isOpen_shell : IsOpen (shell ρ) :=
   isOpen_lt continuous_const (hρ.continuous.comp continuous_subtypeVal)
 
-/-- The inverse `w ↦ (w / ρ w, 2 (1 - ρ w))` of the collar on the shell `{1/2 < ρ ≤ 1}`. -/
+/-- The inverse $`w \mapsto (w / \rho w, 2 (1 - \rho w))` of the collar on the shell
+$`\{1/2 < \rho \le 1\}`. -/
 private def shellInv (w : shell ρ) : gaugeSphereBundle ρ × Ico (0 : ℝ) 1 :=
   have hw : 1 / 2 < ρ w.val.val := mem_shell.1 w.property
   have hpos : 0 < ρ w.val.val := by linarith
@@ -122,8 +130,8 @@ private theorem coe_shellInv_snd (w : shell ρ) :
 variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b, TopologicalSpace (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- The collar, as a homeomorphism of `S_ρ(E) × [0, 1)` onto the shell `{1/2 < ρ ≤ 1}`, with
-inverse `w ↦ (w / ρ w, 2 (1 - ρ w))`. -/
+/-- The collar, as a homeomorphism of $`S_{\rho}(E) \times [0, 1)` onto the shell
+$`\{1/2 < \rho \le 1\}`, with inverse $`w \mapsto (w / \rho w, 2 (1 - \rho w))`. -/
 private def shellHomeomorph : gaugeSphereBundle ρ × Ico (0 : ℝ) 1 ≃ₜ shell ρ where
   toFun p := ⟨hρ.gaugeSphereCollar p, mem_shell.2 <| by
     rw [hρ.apply_gaugeSphereCollar]
@@ -162,8 +170,8 @@ private theorem coe_shellHomeomorph :
     hρ.gaugeSphereCollar = Subtype.val ∘ hρ.shellHomeomorph :=
   rfl
 
-/-- **The sphere bundle of a fibre gauge is collared in its disc bundle**, by the collar
-`(v, t) ↦ (1 - t / 2) • v` (`TauCeti.IsFiberGauge.gaugeSphereCollar`). -/
+/-- *The sphere bundle of a fibre gauge is collared in its disc bundle*, by the collar
+$`(v, t) \mapsto (1 - t / 2) \cdot v` ({name}`TauCeti.IsFiberGauge.gaugeSphereCollar`). -/
 theorem isCollar_gaugeSphereCollar :
     IsCollar (inclusion (gaugeSphereBundle_subset_gaugeDiscBundle ρ)) hρ.gaugeSphereCollar where
   isOpenEmbedding := by
@@ -176,8 +184,9 @@ theorem isCollared_inclusion_gaugeSphereBundle :
     IsCollared (inclusion (gaugeSphereBundle_subset_gaugeDiscBundle ρ)) :=
   hρ.isCollar_gaugeSphereCollar.isCollared
 
-/-- Sets `s ⊆ t` equal to the sphere and disc bundles of a fibre gauge, such as the unit sphere and
-disc bundles of a continuous fibre norm, are collared: `s` is collared in `t`. -/
+/-- Sets $`s \subseteq t` equal to the sphere and disc bundles of a fibre gauge, such as the unit
+sphere and disc bundles of a continuous fibre norm, are collared: {lean}`s` is collared in
+{lean}`t`. -/
 theorem isCollared_inclusion_of_eq {s t : Set (TotalSpace F E)} (hs : s = gaugeSphereBundle ρ)
     (ht : t = gaugeDiscBundle ρ) (h : s ⊆ t) : IsCollared (inclusion h) := by
   subst hs ht

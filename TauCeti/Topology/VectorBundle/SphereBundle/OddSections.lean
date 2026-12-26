@@ -9,15 +9,19 @@ public import TauCeti.Topology.VectorBundle.SphereBundle.LocallyTrivial
 public import TauCeti.Topology.VectorBundle.UnitSection
 public import TauCeti.Topology.VectorBundle.Section
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous sections of a real line bundle as odd functions
 
-On the unit sphere bundle of a real line bundle, taking the coefficient in the unit vector
-gives the odd function `v ↦ ⟪s(π v), v⟫` associated to a continuous section `s`. Conversely, for
-an odd continuous function `g`, the vector `g(v) • v` is independent of the choice of the unit
-vector over each point and descends through the covering projection. The two constructions
-give the linear equivalence `TauCeti.VectorBundle.continuousSectionsOddSphereFunctionsLinearEquiv`.
+On the unit sphere bundle of a real line bundle, taking the coefficient in the unit vector gives the
+odd function $`v \mapsto \langle s(\pi(v)), v \rangle` associated to a continuous section $`s`.
+Conversely, for an odd continuous function $`g`, the vector $`g(v) \cdot v` is independent of the
+choice of the unit vector over each point and descends through the covering projection. The two
+constructions give the linear equivalence
+{forward}`TauCeti.VectorBundle.continuousSectionsOddSphereFunctionsLinearEquiv`.
 -/
 
 public section
@@ -121,7 +125,7 @@ private theorem descendedSection_proj (hF : finrank ℝ F = 1)
   rw [sphereBundleProj_apply]
   exact h
 
-/-- Descend the continuous vector `g(v) • v` to a section of the real line bundle. -/
+/-- Descend the continuous vector $`g(v) \cdot v` to a section of the real line bundle. -/
 def oddSphereFunctionToSection (hF : finrank ℝ F = 1) (g : oddSphereFunctions F E) :
     continuousSectionsSubmodule ℝ F E :=
   ⟨fun b ↦ cast (congrArg E (descendedSection_proj F E hF g b))
@@ -130,7 +134,8 @@ def oddSphereFunctionToSection (hF : finrank ℝ F = 1) (g : oddSphereFunctions 
       (descendedSection F E hF g).continuous.congr fun b ↦
         (TotalSpace.mk_cast (descendedSection_proj F E hF g b) _).symm⟩
 
-/-- Over a unit vector `v`, the section reconstructed from `g` has value `g(v) • v`. -/
+/-- Over a unit vector {lean}`v`, the section reconstructed from {lean}`g` has value
+$`g(v) \cdot v`. -/
 @[simp]
 theorem oddSphereFunctionToSection_apply_proj (hF : finrank ℝ F = 1)
     (g : oddSphereFunctions F E) (v : sphereBundle F E) :

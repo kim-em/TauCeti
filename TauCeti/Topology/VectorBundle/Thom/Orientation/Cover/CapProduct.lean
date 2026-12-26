@@ -6,51 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descended Thom map on chains lifted from the orientation cover
 
-Let `E → B` be a real vector bundle of rank `r`, `B'` its orientation double cover, `E'` the
-pull-back of `E` to `B'` and `q : (E', E'₀) ⟶ (E, E₀)` the map of Thom pairs. For a commutative
-ring `k` and a relative cocycle `φ` of degree `r` of `(E', E'₀)` which the deck involution negates,
-descending the equivariant cap product with `φ` through coinvariants of the deck involution gives
-the chain map `thomPairTwistedChainMap : C(E, E₀; k) ⟶ C(B; o(E) ⊗ k)[r]`. When the class of `φ`
-is a Thom class of `E'`, this chain map induces the Thom isomorphism with coefficients in `k`
-twisted by the orientation system, `Hₚ₊ᵣ(E, E₀; k) ≅ Hₚ(B; o(E) ⊗ k)`. This file computes the
-chain map, for every such `φ`, on the chains which come from the orientation cover: pushing a
-relative chain of `(E', E'₀)` forward along `q` and applying `thomPairTwistedChainMap` is capping
-with `φ` and pushing forward to `B'` (`TopPair.pushforwardCapChainMap`), followed by the chain map
-`C(B'; k) ⟶ C(B; o(E) ⊗ k)` which reads a simplex `τ` of `B'` as the simplex `p ∘ τ` of `B` with
-the coefficient of `o(E)` taking the value `1` at the orientation `τ(0)`
-(`TauCeti.VectorBundleOrientationCover.coverSignChainMap`):
+Let $`E \to B` be a real vector bundle of rank $`r`, $`B'` its orientation double cover, $`E'` the
+pull-back of $`E` to $`B'` and $`q : (E', E'_0) \longrightarrow (E, E_0)` the map of Thom pairs. For
+a commutative ring $`k` and a relative cocycle $`\varphi` of degree $`r` of $`(E', E'_0)` which the
+deck involution negates, descending the equivariant cap product with $`\varphi` through coinvariants
+of the deck involution gives the chain map
+$`\operatorname{thomPairTwistedChainMap} : C(E, E_0; k) \longrightarrow C(B; o(E) \otimes k)[r]`.
+When the class of $`\varphi` is a Thom class of $`E'`, this chain map induces the Thom isomorphism
+with coefficients in $`k` twisted by the orientation system,
+$`H_{p+r}(E, E_0; k) \cong H_p(B; o(E) \otimes k)`. This file computes the chain map, for every such
+$`\varphi`, on the chains which come from the orientation cover: pushing a relative chain of
+$`(E', E'_0)` forward along $`q` and applying
+{name}`TauCeti.VectorBundleOrientationCover.thomPairTwistedChainMap` is capping with $`\varphi` and
+pushing forward to $`B'` ({name}`TopPair.pushforwardCapChainMap`), followed by the chain map
+$`C(B'; k) \longrightarrow C(B; o(E) \otimes k)` which reads a simplex $`\tau` of $`B'` as the
+simplex $`p \circ \tau` of $`B` with the coefficient of $`o(E)` taking the value $`1` at the
+orientation $`\tau(0)` ({name}`TauCeti.VectorBundleOrientationCover.coverSignChainMap`):
 
-`thomPairTwistedChainMap φ (q_* x) = Λ(p₀_*(x ⌢ φ))`
+$`\operatorname{thomPairTwistedChainMap}(\varphi, q_*(x)) = \Lambda(p_{0*}(x \frown \varphi))`
 
-(`TauCeti.VectorBundleOrientationCover.singularChainComplexMap_comp_thomPairTwistedChainMap`), with
-the sign `(-1)^(r s)` in degree `r + s` built into `TopPair.pushforwardCapChainMap`. Every simplex
-of `E` lifts to `E'`, so this describes the descended Thom map by a formula in terms of `φ`
-alone. This formula is the descended side of a comparison with the cap product with a Thom class
-with coefficients in the orientation system; that comparison is not made here.
+({forward}`TauCeti.VectorBundleOrientationCover.singularChainComplexMap_comp_thomPairTwistedChainMap`),
+with the sign $`(-1)^{r s}` in degree $`r + s` built into {name}`TopPair.pushforwardCapChainMap`.
+Every simplex of $`E` lifts to $`E'`, so this describes the descended Thom map by a formula in terms
+of $`\varphi` alone. This formula is the descended side of a comparison with the cap product with a
+Thom class with coefficients in the orientation system; that comparison is not made here.
 
-The chain map `coverSignChainMap`, in
-`TauCeti.Topology.VectorBundle.Orientation.Cover.SignRepresentation`, is on the sign coinvariants
-of the chains of `B'` the identification `(k_sign ⊗ C(B'; k))_{ℤˣ} ≅ C(B; o(E))` of
-`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`, read on the
-class of `1 ⊗ c` (`coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one`); the proof here
-follows `thomPairTwistedChainMap` step by step on generators down to that identification.
+The chain map {name}`TauCeti.VectorBundleOrientationCover.coverSignChainMap`, in
+{module}`TauCeti.Topology.VectorBundle.Orientation.Cover.SignRepresentation`, is on the sign
+coinvariants of the chains of $`B'` the identification
+$`(k_{\mathrm{sign}} \otimes C(B'; k))_{\mathbb{Z}^\times} \cong C(B; o(E))` of
+{name}`TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted`, read on
+the class of $`1 \otimes c`
+({name (full := TauCeti.VectorBundleOrientationCover.coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one)}`coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_one`);
+the proof here follows {name}`TauCeti.VectorBundleOrientationCover.thomPairTwistedChainMap` step by
+step on generators down to that identification.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientationCover.singularChainComplexMap_comp_thomPairTwistedChainMap`: on
-  chains lifted from the orientation cover, the descended chain-level Thom map is capping with `φ`
-  upstairs followed by `coverSignChainMap`.
+* {forward}`TauCeti.VectorBundleOrientationCover.singularChainComplexMap_comp_thomPairTwistedChainMap`:
+  on chains lifted from the orientation cover, the descended chain-level Thom map is capping with
+  $`\varphi` upstairs followed by {name}`TauCeti.VectorBundleOrientationCover.coverSignChainMap`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 5, Section 7.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.H.
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 5, Section 7.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.H.
 -/
 
 public section
@@ -70,8 +79,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [
   (k : Type w) [CommRing k]
 
 /-- On the sign coinvariants of the chains of the orientation cover, written with the trivial
-representation and the sign character as in `thomPairTwistedChainMap`, the class of `1 ⊗ (1 ⊗ c)`
-goes to the image of `c` under `coverSignChainMap`. -/
+representation and the sign character as in {name}`thomPairTwistedChainMap`, the class of
+$`1 \otimes (1 \otimes c)` goes to the image of {lean}`c` under {name}`coverSignChainMap`. -/
 private theorem coinvariantsTensorSingularChainsRepIsoTwisted_trivial_sign_mk (s : ℕ)
     (c : ((singularChains k).obj (TopCat.of (VectorBundleOrientationCover F E ι))).X s) :
     (((Functor.mapHomologicalComplexCompIso
@@ -146,9 +155,10 @@ private theorem coinvariantsTensorSingularChainsRepIsoTwisted_trivial_sign_mk (s
 attribute [local instance] instMulActionUnitsIntThomPairFst instMulActionUnitsIntThomPairSnd
   instContinuousConstSMulUnitsIntThomPairFst instContinuousConstSMulUnitsIntThomPairSnd
 
-/-- The identification of the coinvariant relative chains of `(E', E'₀)` with the relative chains of
-`(E, E₀)` sends the class of `1 ⊗ σ`, for a simplex `σ` of `E'`, to the image of `q ∘ σ` in the
-relative chains of `(E, E₀)` with coefficients in the local system of the trivial representation. -/
+/-- The identification of the coinvariant relative chains of $`(E', E'_0)` with the relative chains
+of $`(E, E_0)` sends the class of $`1 \otimes \sigma`, for a simplex {lean}`σ` of $`E'`, to the
+image of $`q \circ \sigma` in the relative chains of $`(E, E_0)` with coefficients in the local
+system of the trivial representation. -/
 private theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_singularChainsRepπ
     (m : ℕ)
     (σ : (TopCat.toSSet.obj
@@ -210,8 +220,9 @@ private theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk_singularC
       (initialSheet σ) 1).symm
 
 omit [FiniteDimensional ℝ F] [Fintype ι] in
-/-- Forgetting the action, the equivariant cap product with `φ` on the image of a simplex `σ` of
-`E'` is `1 ⊗ x` for the pushed-forward cap product `x` of `σ` with `φ`. -/
+/-- Forgetting the action, the equivariant cap product with {lean}`φ` on the image of a simplex
+{lean}`σ` of $`E'` is $`1 \otimes x` for the pushed-forward cap product $`x` of {lean}`σ` with
+{lean}`φ`. -/
 private theorem extendXIso_hom_singularChainsRepCap_f_singularChainsRepπ (s : ℕ)
     {φ : (TopPair.singularCochainComplex
       (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E))
@@ -281,12 +292,12 @@ private theorem extendXIso_hom_singularChainsRepCap_f_singularChainsRepπ (s : �
   exact hz
 
 variable (F E) in
-/-- **The chain-level Thom map on chains lifted from the orientation cover.** For a semi-invariant
-cocycle `φ` of `(E', E'₀)`, pushing the relative chains of `(E', E'₀)` forward to `(E, E₀)` and
-applying `thomPairTwistedChainMap` is capping with `φ`, pushing forward to the orientation cover
-`B'` (`TopPair.pushforwardCapChainMap`), and reading a simplex `τ` of `B'` as `p ∘ τ` with the
-coefficient of `o(E)` taking the value `1` at the initial orientation of `τ`
-(`coverSignChainMap`). -/
+/-- *The chain-level Thom map on chains lifted from the orientation cover.* For a semi-invariant
+cocycle {lean}`φ` of $`(E', E'_0)`, pushing the relative chains of $`(E', E'_0)` forward to
+$`(E, E_0)` and applying {name}`thomPairTwistedChainMap` is capping with {lean}`φ`, pushing forward
+to the orientation cover $`B'` ({name}`TopPair.pushforwardCapChainMap`), and reading a simplex
+$`\tau` of $`B'` as $`p \circ \tau` with the coefficient of $`o(E)` taking the value $`1` at the
+initial orientation of $`\tau` ({name}`coverSignChainMap`). -/
 theorem singularChainComplexMap_comp_thomPairTwistedChainMap
     {φ : (TopPair.singularCochainComplex
       (thomPair F ((projection : C(VectorBundleOrientationCover F E ι, B)) *ᵖ E))

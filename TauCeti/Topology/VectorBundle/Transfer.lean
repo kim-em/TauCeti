@@ -7,27 +7,35 @@ module
 
 public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Topology.FiberBundle.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting vector bundles along fibrewise continuous linear equivalences
 
 To change the fibre family of a topological vector bundle—for instance, when shrinking coordinate
 fibres to a smaller universe or lifting fibres across universes on rank strata—this module
-specializes the topological fibre-bundle transport in `TauCeti.Topology.FiberBundle.Transfer` to
-fibrewise continuous linear equivalences `e : ∀ b : B, E' b ≃L[𝕜] E b`:
+specializes the topological fibre-bundle transport in
+{module}`TauCeti.Topology.FiberBundle.Transfer` to fibrewise continuous linear equivalences,
+that is, a continuous $`\mathbb{k}`-linear equivalence $`e(b)` from $`E'(b)` to $`E(b)` for each
+$`b : B`:
 
-* `TauCeti.totalSpaceHomeomorphOfContinuousLinearEquiv` upgrades `e` (assuming the total-space
-  topology on `TotalSpace F E'` is induced along `e`) to a total-space homeomorphism;
-* `Bundle.Trivialization.compContinuousLinearEquiv` pulls back local trivializations while
-  preserving `𝕜`-linearity (`Bundle.Trivialization.instIsLinearCompContinuousLinearEquiv`) and
-  leaving transition operators unchanged
-  (`Bundle.Trivialization.coordChangeL_compContinuousLinearEquiv`);
-* `FiberBundle.ofContinuousLinearEquiv` and `VectorBundle.ofContinuousLinearEquiv` transport
-  `[FiberBundle F E]` and `[VectorBundle 𝕜 F E]` structures to `E'`.
+* {forward}`TauCeti.totalSpaceHomeomorphOfContinuousLinearEquiv` upgrades $`e` (assuming the
+  total-space topology on {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E'` is induced
+  along $`e`) to a total-space homeomorphism;
+* {forward}`Bundle.Trivialization.compContinuousLinearEquiv` pulls back local trivializations while
+  preserving $`\mathbb{k}`-linearity
+  ({forward}`Bundle.Trivialization.instIsLinearCompContinuousLinearEquiv`) and leaving transition
+  operators unchanged ({forward}`Bundle.Trivialization.coordChangeL_compContinuousLinearEquiv`);
+* {forward}`FiberBundle.ofContinuousLinearEquiv` and {forward}`VectorBundle.ofContinuousLinearEquiv`
+  transport the {name}`FiberBundle` structure (with fibre $`F`) and the {name}`VectorBundle`
+  structure (over $`\mathbb{k}`) of $`E` to $`E'`.
 
 This adapts the bundle-transport pattern in
-`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Euclidean` (for empty base
-strata see `TauCeti.Topology.FiberBundle.Empty` and `TauCeti.Topology.VectorBundle.IsEmpty`).
+{module -checked}`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Euclidean` (for
+empty base strata see {module -checked}`TauCeti.Topology.FiberBundle.Empty` and
+{module -checked}`TauCeti.Topology.VectorBundle.IsEmpty`).
 -/
 
 public section
@@ -49,7 +57,7 @@ variable {B 𝕜 : Type*} [Semiring 𝕜] (F : Type*)
   [∀ b, TopologicalSpace (E' b)] [TopologicalSpace (TotalSpace F E')]
 
 /-- A family of continuous linear equivalences inducing the total-space topology defines a
-homeomorphism `TotalSpace F E' ≃ₜ TotalSpace F E` over `B`. -/
+homeomorphism {lean}`TotalSpace F E' ≃ₜ TotalSpace F E` over {lean}`B`. -/
 def totalSpaceHomeomorphOfContinuousLinearEquiv (e : ∀ b : B, E' b ≃L[𝕜] E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E))) :
     TotalSpace F E' ≃ₜ TotalSpace F E :=
@@ -85,8 +93,8 @@ variable {B : Type*} [TopologicalSpace B] {𝕜 : Type*} [Semiring 𝕜] {F : Ty
   {E' : B → Type*} [∀ b, AddCommMonoid (E' b)] [∀ b, Module 𝕜 (E' b)]
   [∀ b, TopologicalSpace (E' b)] [TopologicalSpace (TotalSpace F E')]
 
-/-- Pull back a local trivialization of `E` along `e : ∀ b, E' b ≃L[𝕜] E b` inducing the
-total-space topology of `E'`. -/
+/-- Pull back a local trivialization of {lean}`E` along {lean}`e : ∀ b, E' b ≃L[𝕜] E b` inducing the
+total-space topology of {lean}`E'`. -/
 def compContinuousLinearEquiv (t : Trivialization F (π F E)) (e : ∀ b : B, E' b ≃L[𝕜] E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E))) :
     Trivialization F (π F E') :=
@@ -113,8 +121,8 @@ def compContinuousLinearEquiv (t : Trivialization F (π F E)) (e : ∀ b : B, E'
         (t.toOpenPartialHomeomorph.symm p) :=
   t.compFiberHomeomorph_symm_apply (fun b ↦ (e b).toHomeomorph) h_ind p
 
-/-- On `t.baseSet`, the fibrewise inverse of `t.compContinuousLinearEquiv e h_ind` applies
-`(e b).symm` to `t.symm b v`. -/
+/-- On {lean}`t.baseSet`, the fibrewise inverse of {lean}`t.compContinuousLinearEquiv e h_ind`
+applies {lean}`(e b).symm` to {lean}`t.symm b v`. -/
 @[simp] theorem compContinuousLinearEquiv_symm (t : Trivialization F (π F E))
     (e : ∀ b : B, E' b ≃L[𝕜] E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E)))
@@ -122,8 +130,8 @@ def compContinuousLinearEquiv (t : Trivialization F (π F E)) (e : ∀ b : B, E'
     (t.compContinuousLinearEquiv e h_ind).symm b v = (e b).symm (t.symm b v) :=
   t.compFiberHomeomorph_symm (fun b ↦ (e b).toHomeomorph) h_ind hb v
 
-/-- Pulling back a `𝕜`-linear trivialization along fibrewise continuous linear equivalences yields
-a `𝕜`-linear trivialization. -/
+/-- Pulling back a {lean}`𝕜`-linear trivialization along fibrewise continuous linear equivalences
+yields a {lean}`𝕜`-linear trivialization. -/
 instance instIsLinearCompContinuousLinearEquiv [AddCommMonoid F] [Module 𝕜 F]
     (t : Trivialization F (π F E)) [t.IsLinear 𝕜] (e : ∀ b : B, E' b ≃L[𝕜] E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E))) :
@@ -135,7 +143,7 @@ instance instIsLinearCompContinuousLinearEquiv [AddCommMonoid F] [Module 𝕜 F]
     · simp only [compContinuousLinearEquiv_apply, map_smul, (t.linear 𝕜 hb).map_smul]
 
 /-- Pulling back two linear trivializations along the same family of fibrewise continuous linear
-equivalences leaves their coordinate-change operator `coordChangeL` unchanged. -/
+equivalences leaves their coordinate-change operator {name}`coordChangeL` unchanged. -/
 @[simp] theorem coordChangeL_compContinuousLinearEquiv [AddCommMonoid F] [Module 𝕜 F]
     (t₁ t₂ : Trivialization F (π F E)) [t₁.IsLinear 𝕜] [t₂.IsLinear 𝕜]
     (e : ∀ b : B, E' b ≃L[𝕜] E b)
@@ -154,8 +162,8 @@ end Bundle.Trivialization
 
 section Transfer
 
-/-- Transfer a `FiberBundle F E` structure to `E'` along `e : ∀ b, E' b ≃L[𝕜] E b` inducing the
-total-space topology on `TotalSpace F E'`. -/
+/-- Transfer a {lean}`FiberBundle F E` structure to {lean}`E'` along {lean}`e : ∀ b, E' b ≃L[𝕜] E b`
+inducing the total-space topology on {lean}`TotalSpace F E'`. -/
 @[instance_reducible]
 def FiberBundle.ofContinuousLinearEquiv {B : Type*} [TopologicalSpace B] {𝕜 : Type*} [Semiring 𝕜]
     (F : Type*) [TopologicalSpace F] {E : B → Type*} [∀ b, AddCommMonoid (E b)]
@@ -167,8 +175,8 @@ def FiberBundle.ofContinuousLinearEquiv {B : Type*} [TopologicalSpace B] {𝕜 :
     FiberBundle F E' :=
   FiberBundle.ofHomeomorph F (fun b ↦ (e b).toHomeomorph) h_ind
 
-/-- Under `FiberBundle.ofContinuousLinearEquiv`, the preferred trivialization at `b` is pulled back
-from `trivializationAt F E b` along `e`. -/
+/-- Under {name}`FiberBundle.ofContinuousLinearEquiv`, the preferred trivialization at {lean}`b` is
+pulled back from {lean}`trivializationAt F E b` along {lean}`e`. -/
 @[simp] theorem FiberBundle.trivializationAt_ofContinuousLinearEquiv {B : Type*}
     [TopologicalSpace B] {𝕜 : Type*} [Semiring 𝕜] (F : Type*) [TopologicalSpace F]
     {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)]
@@ -182,8 +190,8 @@ from `trivializationAt F E b` along `e`. -/
     trivializationAt F E' b = (trivializationAt F E b).compContinuousLinearEquiv e h_ind :=
   FiberBundle.trivializationAt_ofHomeomorph F (fun b ↦ (e b).toHomeomorph) h_ind b
 
-/-- Under `FiberBundle.ofContinuousLinearEquiv`, the trivialization atlas is the image of
-`trivializationAtlas F E` under `Trivialization.compContinuousLinearEquiv`. -/
+/-- Under {name}`FiberBundle.ofContinuousLinearEquiv`, the trivialization atlas is the image of
+{lean}`trivializationAtlas F E` under {name}`Trivialization.compContinuousLinearEquiv`. -/
 @[simp] theorem FiberBundle.trivializationAtlas_ofContinuousLinearEquiv {B : Type*}
     [TopologicalSpace B] {𝕜 : Type*} [Semiring 𝕜] (F : Type*) [TopologicalSpace F]
     {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)]
@@ -198,8 +206,8 @@ from `trivializationAt F E b` along `e`. -/
         trivializationAtlas F E :=
   FiberBundle.trivializationAtlas_ofHomeomorph F (fun b ↦ (e b).toHomeomorph) h_ind
 
-/-- Transfer a `VectorBundle 𝕜 F E` structure to `E'` along `e : ∀ b, E' b ≃L[𝕜] E b` inducing the
-total-space topology on `TotalSpace F E'`. -/
+/-- Transfer a {lean}`VectorBundle 𝕜 F E` structure to {lean}`E'` along
+{lean}`e : ∀ b, E' b ≃L[𝕜] E b` inducing the total-space topology on {lean}`TotalSpace F E'`. -/
 theorem VectorBundle.ofContinuousLinearEquiv {B : Type*} [TopologicalSpace B]
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)]

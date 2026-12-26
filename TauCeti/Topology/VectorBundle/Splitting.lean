@@ -9,58 +9,62 @@ public import Mathlib.Topology.VectorBundle.Constructions
 public import TauCeti.Algebra.Exact.Split
 public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting exact sequences of vector bundles
 
-Bundle maps `p : E₁ → E₂` are encoded as sections of the Hom bundle `x ↦ E₁ x →L[𝕜] E₂ x`, and
-continuity always means continuity of such a section. A continuous Hom-bundle section `p` whose
+Bundle maps $`p : E_1 \to E_2` are encoded as sections of the Hom bundle whose fibre at $`x` is
+the space of continuous $`\Bbbk`-linear maps $`E_1(x) \to E_2(x)`, and continuity always means
+continuity of such a section. A continuous Hom-bundle section $`p` whose
 fibre maps have continuous right inverses has a continuous right inverse, which is again a
 continuous Hom-bundle section, provided the base is normal and paracompact
-(`Continuous.exists_continuous_clm_bundle_rightInverse`). Dually, a continuous Hom-bundle section
-with fibrewise continuous left inverses has a continuous left inverse
-(`Continuous.exists_continuous_clm_bundle_leftInverse`). For finite-rank bundles these fibrewise
-hypotheses are just surjectivity and injectivity. Consequently every short exact sequence
-`0 → E₁ → E₂ → E₃ → 0` of finite-rank bundles over a normal paracompact base splits:
-`E₂` is isomorphic to the Whitney sum `E₁ ×ᵇ E₃` by a homeomorphism of total spaces which is
-linear on fibres (`TauCeti.exists_bundleHomeomorph_prod_of_exact`). No metric is used, and the
-scalars may be `ℝ` or `ℂ`.
+({forward}`Continuous.exists_continuous_clm_bundle_rightInverse`). Dually, a continuous Hom-bundle
+section with fibrewise continuous left inverses has a continuous left inverse
+({forward}`Continuous.exists_continuous_clm_bundle_leftInverse`). For finite-rank bundles these
+fibrewise hypotheses are just surjectivity and injectivity. Consequently every short exact sequence
+$`0 \to E_1 \to E_2 \to E_3 \to 0` of finite-rank bundles over a normal paracompact base splits:
+$`E_2` is isomorphic to the Whitney sum $`E_1 \times^{b} E_3` by a homeomorphism of total spaces
+which is linear on fibres ({forward}`TauCeti.exists_bundleHomeomorph_prod_of_exact`). No metric is
+used, and the scalars may be $`\mathbb{R}` or $`\mathbb{C}`.
 
-The argument is local-to-global. Near a point `x₀`, extend a right inverse `R` of `p x₀` to a
-Hom-bundle section `r` continuous near `x₀` (`FiberBundle.continuousOn_extend`). Then
-`p ∘ r` is a continuous section of the endomorphism bundle of `E₂` which is the identity at `x₀`,
-hence invertible near `x₀`, and `r ∘ (p ∘ r)⁻¹` is a continuous local right inverse
-(`ContinuousOn.exists_continuousOn_clm_bundle_rightInverse`). The right inverses of `p x` form an
-affine subspace, so local right inverses glue along a partition of unity
-(`TauCeti.exists_continuous_section_map_eq_of_local`).
+The argument is local-to-global. Near a point $`x_0`, extend a right inverse $`R` of $`p x_0` to a
+Hom-bundle section $`r` continuous near $`x_0` ({name}`FiberBundle.continuousOn_extend`). Then
+$`p \circ r` is a continuous section of the endomorphism bundle of $`E_2` which is the identity at
+$`x_0`, hence invertible near $`x_0`, and $`r \circ (p \circ r)^{-1}` is a continuous local right
+inverse ({forward}`ContinuousOn.exists_continuousOn_clm_bundle_rightInverse`). The right inverses of
+$`p(x)` form an affine subspace, so local right inverses glue along a partition of unity
+({name}`TauCeti.exists_continuous_section_map_eq_of_local`).
 
 The model fibres may be Banach spaces in the four one-sided inverse theorems, as long as the fibre
 maps split. The three splitting theorems use finite rank, over a complete scalar field, to see that
-a continuous fibrewise bijective bundle map is a homeomorphism: the outer bundles `E₁` and `E₃`
-have finite rank in `TauCeti.exists_bundleHomeomorph_prod_of_rightInverse` and
-`TauCeti.exists_bundleHomeomorph_prod_of_exact`, and the middle bundle `E₂` has finite rank in
-`TauCeti.exists_bundleHomeomorph_prod_of_leftInverse`.
+a continuous fibrewise bijective bundle map is a homeomorphism: the outer bundles $`E_1` and $`E_3`
+have finite rank in {forward}`TauCeti.exists_bundleHomeomorph_prod_of_rightInverse` and
+{forward}`TauCeti.exists_bundleHomeomorph_prod_of_exact`, and the middle bundle $`E_2` has finite
+rank in {forward}`TauCeti.exists_bundleHomeomorph_prod_of_leftInverse`.
 
 ## Main results
 
-* `ContinuousOn.exists_continuousOn_clm_bundle_rightInverse`,
-  `ContinuousOn.exists_continuousOn_clm_bundle_leftInverse`: local one-sided inverses near a point
-  where the fibre map splits.
-* `Continuous.exists_continuous_clm_bundle_rightInverse`,
-  `Continuous.exists_continuous_clm_bundle_leftInverse`: global one-sided inverses over a normal
-  paracompact base.
-* `TauCeti.exists_bundleHomeomorph_prod_of_rightInverse`: a fibrewise exact sequence of
+* {forward}`ContinuousOn.exists_continuousOn_clm_bundle_rightInverse`,
+  {forward}`ContinuousOn.exists_continuousOn_clm_bundle_leftInverse`: local one-sided inverses near
+  a point where the fibre map splits.
+* {forward}`Continuous.exists_continuous_clm_bundle_rightInverse`,
+  {forward}`Continuous.exists_continuous_clm_bundle_leftInverse`: global one-sided inverses over a
+  normal paracompact base.
+* {forward}`TauCeti.exists_bundleHomeomorph_prod_of_rightInverse`: a fibrewise exact sequence of
   finite-rank outer bundles with a continuous section of the projection identifies the middle
   bundle with the Whitney sum of the outer ones.
-* `TauCeti.exists_bundleHomeomorph_prod_of_leftInverse`: the same for a continuous retraction of
-  the inclusion, when the middle bundle has finite rank.
-* `TauCeti.exists_bundleHomeomorph_prod_of_exact`: every short exact sequence of finite-rank
-  bundles over a normal paracompact base splits.
+* {forward}`TauCeti.exists_bundleHomeomorph_prod_of_leftInverse`: the same for a continuous
+  retraction of the inclusion, when the middle bundle has finite rank.
+* {forward}`TauCeti.exists_bundleHomeomorph_prod_of_exact`: every short exact sequence of
+  finite-rank bundles over a normal paracompact base splits.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, Chapter I.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1, where the splitting is obtained from an inner
+* M. F. Atiyah, _K-Theory_, Chapter I.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1, where the splitting is obtained from an inner
   product by taking orthogonal complements.
 -/
 
@@ -81,10 +85,10 @@ variable {𝕜 B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [TopologicalS
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- An endomorphism Hom-bundle section `q` of `E₁`, continuous on a neighbourhood `W` of `x₀` and
-the identity at `x₀`, is invertible on a smaller neighbourhood of `x₀`, where its fibrewise
-inverse is again continuous. This is the common local step of the two one-sided inverse
-theorems below. -/
+/-- An endomorphism Hom-bundle section {lean}`q` of {lean}`E₁`, continuous on a neighbourhood
+{lean}`W` of {lean}`x₀` and the identity at {lean}`x₀`, is invertible on a smaller neighbourhood of
+{lean}`x₀`, where its fibrewise inverse is again continuous. This is the common local step of the
+two one-sided inverse theorems below. -/
 private theorem ContinuousOn.exists_continuousOn_clm_bundle_inverse_of_eq_id [CompleteSpace F₁]
     {q : ∀ x, E₁ x →L[𝕜] E₁ x} {W : Set B} {x₀ : B}
     (hq : ContinuousOn (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₁)
@@ -101,10 +105,10 @@ private theorem ContinuousOn.exists_continuousOn_clm_bundle_inverse_of_eq_id [Co
     inter_subset_left, fun _ hx ↦ hx.2,
     (hq.mono inter_subset_left).clm_bundle_inverse fun _ hx ↦ hx.2⟩
 
-/-- Let `p : E₁ → E₂` be a Hom-bundle section which is continuous on a neighbourhood `u` of `x₀`,
-and whose fibre map at `x₀` has a continuous right inverse. Then `p` has a right inverse which is
-a Hom-bundle section continuous on a neighbourhood of `x₀`. The model fibre of `E₂` must be
-complete. -/
+/-- Let $`p : E_1 \to E_2` be a Hom-bundle section which is continuous on a neighbourhood {lean}`u`
+of {lean}`x₀`, and whose fibre map at {lean}`x₀` has a continuous right inverse. Then {lean}`p` has
+a right inverse which is a Hom-bundle section continuous on a neighbourhood of {lean}`x₀`. The model
+fibre of {lean}`E₂` must be complete. -/
 theorem ContinuousOn.exists_continuousOn_clm_bundle_rightInverse [CompleteSpace F₂]
     {p : ∀ x, E₁ x →L[𝕜] E₂ x} {u : Set B} {x₀ : B}
     (hp : ContinuousOn (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
@@ -131,11 +135,12 @@ theorem ContinuousOn.exists_continuousOn_clm_bundle_rightInverse [CompleteSpace 
   rw [← ContinuousLinearMap.comp_assoc]
   exact (hinv x hx).self_comp_inverse
 
-/-- Let `i : E₁ → E₂` be a Hom-bundle section which is continuous on a neighbourhood `u` of `x₀`,
-and whose fibre map at `x₀` has a continuous left inverse. Then `i` has a left inverse which is
-a Hom-bundle section continuous on a neighbourhood of `x₀`. The model fibre of `E₁` must be
-complete. This is the bundle counterpart of `ContinuousAt.exists_continuousAt_leftInverse` for
-operator families. -/
+/-- Let $`i : E_1 \to E_2` be a Hom-bundle section which is continuous on a neighbourhood {lean}`u`
+of {lean}`x₀`, and whose fibre map at {lean}`x₀` has a continuous left inverse. Then {lean}`i` has a
+left inverse which is a Hom-bundle section continuous on a neighbourhood of {lean}`x₀`. The model
+fibre of {lean}`E₁` must be complete. This is the bundle counterpart of
+{name (scope := "TauCeti.Analysis.Normed.Module.ContinuousInverse")}`ContinuousAt.exists_continuousAt_leftInverse`
+for operator families. -/
 theorem ContinuousOn.exists_continuousOn_clm_bundle_leftInverse [CompleteSpace F₁]
     {i : ∀ x, E₁ x →L[𝕜] E₂ x} {u : Set B} {x₀ : B}
     (hi : ContinuousOn (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
@@ -164,9 +169,9 @@ theorem ContinuousOn.exists_continuousOn_clm_bundle_leftInverse [CompleteSpace F
 
 variable [NormedAlgebra ℝ 𝕜] [NormalSpace B] [ParacompactSpace B]
 
-/-- A continuous Hom-bundle section `p : E₁ → E₂` over a normal paracompact base, whose fibre
+/-- A continuous Hom-bundle section $`p : E_1 \to E_2` over a normal paracompact base, whose fibre
 maps all have continuous right inverses, has a right inverse which is again a continuous
-Hom-bundle section. For finite-rank bundles the hypothesis says that `p` is fibrewise
+Hom-bundle section. For finite-rank bundles the hypothesis says that {lean}`p` is fibrewise
 surjective. -/
 theorem Continuous.exists_continuous_clm_bundle_rightInverse [CompleteSpace F₂]
     {p : ∀ x, E₁ x →L[𝕜] E₂ x}
@@ -181,9 +186,9 @@ theorem Continuous.exists_continuous_clm_bundle_rightInverse [CompleteSpace F₂
     (fun x ↦ ContinuousLinearMap.id 𝕜 (E₂ x))
     fun x₀ ↦ hp.continuousOn.exists_continuousOn_clm_bundle_rightInverse univ_mem (h x₀)
 
-/-- A continuous Hom-bundle section `i : E₁ → E₂` over a normal paracompact base, whose fibre
+/-- A continuous Hom-bundle section $`i : E_1 \to E_2` over a normal paracompact base, whose fibre
 maps all have continuous left inverses, has a left inverse which is again a continuous
-Hom-bundle section. For finite-rank bundles the hypothesis says that `i` is fibrewise
+Hom-bundle section. For finite-rank bundles the hypothesis says that {lean}`i` is fibrewise
 injective. -/
 theorem Continuous.exists_continuous_clm_bundle_leftInverse [CompleteSpace F₁]
     {i : ∀ x, E₁ x →L[𝕜] E₂ x}
@@ -216,10 +221,11 @@ variable {𝕜 B F₁ F₂ F₃ : Type*} [NontriviallyNormedField 𝕜] [Topolog
   [TopologicalSpace (TotalSpace F₃ E₃)] [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
   [CompleteSpace 𝕜] {i : ∀ x, E₁ x →L[𝕜] E₂ x} {p : ∀ x, E₂ x →L[𝕜] E₃ x}
 
-/-- Let `0 → E₁ → E₂ → E₃ → 0` be fibrewise exact, with `i : E₁ → E₂` and `p : E₂ → E₃`, and
-let `s` be a right inverse of `p`. If `i` and `s` are continuous Hom-bundle sections and `E₁` and
-`E₃` have finite rank, then `(v, w) ↦ i v + s w` is a homeomorphism from the Whitney sum
-`E₁ ×ᵇ E₃` onto `E₂`, linear on fibres. -/
+/-- Let $`0 \to E_1 \to E_2 \to E_3 \to 0` be fibrewise exact, with $`i : E_1 \to E_2` and
+$`p : E_2 \to E_3`, and let {lean}`s` be a right inverse of {lean}`p`. If {lean}`i` and {lean}`s`
+are continuous Hom-bundle sections and {lean}`E₁` and {lean}`E₃` have finite rank, then
+$`(v, w) \mapsto i v + s w` is a homeomorphism from the Whitney sum {lean}`E₁ ×ᵇ E₃` onto
+{lean}`E₂`, linear on fibres. -/
 theorem exists_bundleHomeomorph_prod_of_rightInverse
     [FiniteDimensional 𝕜 F₁] [FiniteDimensional 𝕜 F₃]
     [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
@@ -246,10 +252,10 @@ theorem exists_bundleHomeomorph_prod_of_rightInverse
     ((h₁.add_totalSpace 𝕜 h₃).congr fun q ↦ by rw [ContinuousLinearMap.coprod_apply]) hbij
   exact ⟨h, fun x v w ↦ by rw [hh, ContinuousLinearMap.coprod_apply]⟩
 
-/-- Let `0 → E₁ → E₂ → E₃ → 0` be fibrewise exact, with `i : E₁ → E₂` and `p : E₂ → E₃`, and
-let `t` be a left inverse of `i`. If `t` and `p` are continuous Hom-bundle sections and `E₂` has
-finite rank, then `u ↦ (t u, p u)` is a homeomorphism from `E₂` onto the Whitney sum `E₁ ×ᵇ E₃`,
-linear on fibres. -/
+/-- Let $`0 \to E_1 \to E_2 \to E_3 \to 0` be fibrewise exact, with $`i : E_1 \to E_2` and
+$`p : E_2 \to E_3`, and let {lean}`t` be a left inverse of {lean}`i`. If {lean}`t` and {lean}`p` are
+continuous Hom-bundle sections and {lean}`E₂` has finite rank, then $`u \mapsto (t u, p u)` is a
+homeomorphism from {lean}`E₂` onto the Whitney sum {lean}`E₁ ×ᵇ E₃`, linear on fibres. -/
 theorem exists_bundleHomeomorph_prod_of_leftInverse [FiniteDimensional 𝕜 F₂]
     [∀ x, IsTopologicalAddGroup (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
     [∀ x, IsTopologicalAddGroup (E₃ x)] [∀ x, ContinuousSMul 𝕜 (E₃ x)]
@@ -277,10 +283,10 @@ theorem exists_bundleHomeomorph_prod_of_leftInverse [FiniteDimensional 𝕜 F₂
     (hc.congr fun q ↦ by rw [ContinuousLinearMap.prod_apply]) hbij
   exact ⟨h, fun x u ↦ by rw [hh, ContinuousLinearMap.prod_apply]⟩
 
-/-- Every short exact sequence `0 → E₁ → E₂ → E₃ → 0` of continuous Hom-bundle sections between
-finite-rank vector bundles over a normal paracompact base splits: the projection `p` has a right
-inverse `s` which is a continuous Hom-bundle section, and `(v, w) ↦ i v + s w` is a homeomorphism
-from the Whitney sum `E₁ ×ᵇ E₃` onto `E₂`, linear on fibres. -/
+/-- Every short exact sequence $`0 \to E_1 \to E_2 \to E_3 \to 0` of continuous Hom-bundle sections
+between finite-rank vector bundles over a normal paracompact base splits: the projection {lean}`p`
+has a right inverse $`s` which is a continuous Hom-bundle section, and $`(v, w) \mapsto i v + s w`
+is a homeomorphism from the Whitney sum {lean}`E₁ ×ᵇ E₃` onto {lean}`E₂`, linear on fibres. -/
 theorem exists_bundleHomeomorph_prod_of_exact [FiniteDimensional 𝕜 F₁] [FiniteDimensional 𝕜 F₃]
     [NormedAlgebra ℝ 𝕜] [NormalSpace B] [ParacompactSpace B]
     [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]

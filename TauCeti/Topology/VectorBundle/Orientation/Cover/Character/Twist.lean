@@ -8,65 +8,72 @@ module
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Tensor
 public import TauCeti.AlgebraicTopology.LocalCoefficient.UniversalCover
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a local system by the orientation character
 
-Let `E → B` be a real vector bundle of rank `card ι` over a path-connected, locally
-path-connected, semilocally simply connected space `B` with a basepoint `b`, and let `k` be a
-commutative ring. The orientation character `w₁ : π₁(B, b) →* ℤˣ` of `E`
-(`TauCeti.VectorBundleOrientationCover.orientationCharacter`), read in `kˣ`, gives the rank-one
-representation `k_{w₁}` of `π₁(B, b)` on `k`. This file identifies the local systems that
-`k_{w₁}` and its tensor products produce on `B` through the universal cover
-(`IsQuotientCoveringMap.associatedLocalSystem` for `TauCeti.UniversalCover.projTopHom`):
+Let $`E \to B` be a real vector bundle of rank $`\operatorname{card} \iota` over a path-connected,
+locally path-connected, semilocally simply connected space $`B` with a basepoint $`b`, and let $`k`
+be a commutative ring. The orientation character $`w_1 \colon \pi_1(B, b) \to \mathbb{Z}^\times`, a
+monoid homomorphism, of $`E` ({name}`TauCeti.VectorBundleOrientationCover.orientationCharacter`),
+read in $`k^x`, gives the rank-one representation $`k_{w_1}` of $`\pi_1(B, b)` on $`k`. This file
+identifies the local systems that $`k_{w_1}` and its tensor products produce on $`B` through the
+universal cover ({name}`IsQuotientCoveringMap.associatedLocalSystem` for
+{name}`TauCeti.UniversalCover.projTopHom`):
 
-* `L_{k_{w₁}} ≅ o(E)`
-  (`TauCeti.VectorBundleOrientationCover.associatedLocalSystemOrientationCharacterIso`), since
-  the monodromy representation of the orientation local system `o(E)` at `b` is `k_{w₁}`, by
-  evaluation at an orientation `o` of the fibre `E_b`
-  (`TauCeti.VectorBundleOrientationCover.monodromySignLocalSystemIso`): transport around a loop
-  `g` multiplies by `w₁(g)`.
-* For every local system `L` on `B`, with monodromy representation `D_L` on `L_b`,
+* $`L_{k_{w_1}} \cong o(E)`
+  ({forward}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemOrientationCharacterIso`),
+  since the monodromy representation of the orientation local system $`o(E)` at $`b` is $`k_{w_1}`,
+  by evaluation at an orientation $`o` of the fibre $`E_b`
+  ({name}`TauCeti.VectorBundleOrientationCover.monodromySignLocalSystemIso`): transport around a
+  loop $`g` multiplies by $`w_1(g)`.
+* For every local system $`L` on $`B`, with monodromy representation $`D_L` on $`L_b`,
 
-  `L_{D_L ⊗ k_{w₁}} ≅ L ⊗ o(E)`
+  $`L_{D_L \otimes k_{w_1}} \cong L \otimes o(E)`
 
-  (`TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso`),
-  naturally in `L`
-  (`associatedLocalSystemTensorOrientationCharacterIso_hom_naturality`). This combines the
-  identification `L_{D_L} ≅ L` (`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`) with
-  the tensor law `L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}`
-  (`IsQuotientCoveringMap.associatedLocalSystemTensorIso`).
+  ({forward}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso`),
+  naturally in $`L`
+  ({forward (full := TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso_hom_naturality)}`associatedLocalSystemTensorOrientationCharacterIso_hom_naturality`).
+  This combines the identification $`L_{D_L} \cong L`
+  ({name}`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`) with the tensor law
+  $`L_{A \otimes A'} \cong L_A \otimes L_{A'}`
+  ({name}`IsQuotientCoveringMap.associatedLocalSystemTensorIso`).
 
 The equivariant descent of the Thom isomorphism along a cover of the base that lifts to the
-orientation double cover equivariantly for a character `ρ`
-(`TauCeti.quotientTwistedHomologyThomIso`) has as its target the homology of the base with
-coefficients in `L_{D ⊗ k_ρ}`. For the universal cover, `ρ = w₁` and `D = D_L`, the last
-isomorphism identifies these coefficients with `L ⊗ o(E)`, the coefficients of the Thom isomorphism
-`H_{q + r}(E, E₀; π^*L) ≅ H_q(B; L ⊗ o(E))` with arbitrary local coefficients; that Thom
-isomorphism is proved in `TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.UniversalCover`
-(`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_thomPair_iso_twistedHomology`).
-No orientation of `E` and no hypothesis on `2` in `k` is
-needed. The identifications involving `o(E)` depend on the chosen orientation `o` of `E_b`: the
-opposite orientation changes them by the sign `-1`.
+orientation double cover equivariantly for a character $`\rho`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.EquivariantCap")}`TauCeti.quotientTwistedHomologyThomIso`)
+has as its target the homology of the base with coefficients in $`L_{D \otimes k_{\rho}}`. For the
+universal cover, $`\rho = w_1` and $`D = D_L`, the last isomorphism identifies these coefficients
+with $`L \otimes o(E)`, the coefficients of the Thom isomorphism
+$`H_{q + r}(E, E_0; \pi^*L) \cong H_q(B; L \otimes o(E))` with arbitrary local coefficients; that
+Thom isomorphism is proved in
+{module -checked}`TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.UniversalCover`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.UniversalCover")}`TauCeti.VectorBundleOrientationCover.nonempty_twistedHomology_thomPair_iso_twistedHomology`).
+No orientation of $`E` and no hypothesis on $`2` in $`k` is needed. The identifications involving
+$`o(E)` depend on the chosen orientation $`o` of $`E_b`: the opposite orientation changes them by
+the sign $`-1`.
 
 Representations and their associated local systems need the fundamental group, the space and the
 ring in one universe, so the base, the fibres and the ring lie in a common universe here.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientationCover.associatedLocalSystemOrientationCharacterIso`:
-  `L_{k_{w₁}} ≅ o(E)`.
-* `TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso`:
-  `L_{D_L ⊗ k_{w₁}} ≅ L ⊗ o(E)`.
+* {forward}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemOrientationCharacterIso`:
+  $`L_{k_{w_1}} \cong o(E)`.
+* {forward}`TauCeti.VectorBundleOrientationCover.associatedLocalSystemTensorOrientationCharacterIso`:
+  $`L_{D_L \otimes k_{w_1}} \cong L \otimes o(E)`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover and twisted coefficients).
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 5, Section 7 (the Thom
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 5, Section 7 (the Thom
   isomorphism with local coefficients).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.H (local
-  coefficient systems and modules over the group ring of `π₁`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.H (local
+  coefficient systems and modules over the group ring of $`\pi_1`).
 -/
 
 public section
@@ -89,13 +96,13 @@ variable {B : Type u} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
 
 variable [LocallyPathConnectedSpace B] [PathConnectedSpace B] [SemilocallySimplyConnectedSpace B]
 
-/-- **The orientation local system is associated to the orientation character.** Through the
-universal cover of `B`, the local system associated to the rank-one representation `k_{w₁}` of
-`π₁(B, b)` given by the orientation character is the orientation local system `o(E)`. The
-isomorphism depends on the orientation `o` of `E_b`: it is the identification of every local
+/-- *The orientation local system is associated to the orientation character.* Through the universal
+cover of {lean}`B`, the local system associated to the rank-one representation $`k_{w_1}` of
+$`\pi_1(B, b)` given by the orientation character is the orientation local system $`o(E)`. The
+isomorphism depends on the orientation {lean}`o` of $`E_b`: it is the identification of every local
 system with the one associated to its monodromy
-(`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`), after
-`monodromySignLocalSystemIso`. -/
+({name}`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`), after
+{name}`monodromySignLocalSystemIso`. -/
 def associatedLocalSystemOrientationCharacterIso {b : B} (o : Orientation ℝ (E b) ι) :
     (UniversalCover.isQuotientCoveringMap_projTopHom (X := TopCat.of B) b).associatedLocalSystem k
         (Rep.of (Representation.ofLinearCharacter
@@ -106,9 +113,9 @@ def associatedLocalSystemOrientationCharacterIso {b : B} (o : Orientation ℝ (E
     UniversalCover.associatedLocalSystemMonodromyIso (X := TopCat.of B) b k
       (signLocalSystem F E k hι)
 
-/-- In the coordinates of a sheet `e` of the universal cover, a path class from `b`, the
-isomorphism `L_{k_{w₁}} ≅ o(E)` is the identity of `k`, read on `o(E)` by transport back along `e`
-followed by evaluation at the chosen orientation `o`. -/
+/-- In the coordinates of a sheet {lean}`e` of the universal cover, a path class from {lean}`b`, the
+isomorphism $`L_{k_{w_1}} \cong o(E)` is the identity of {lean}`k`, read on $`o(E)` by transport
+back along {lean}`e` followed by evaluation at the chosen orientation {lean}`o`. -/
 @[reassoc]
 theorem associatedLocalSystemOrientationCharacterIso_hom_app_comp {b : B}
     (o : Orientation ℝ (E b) ι) {x : FundamentalGroupoid (TopCat.of B)}
@@ -133,13 +140,13 @@ theorem associatedLocalSystemOrientationCharacterIso_hom_app_comp {b : B}
 
 /-! ### Twisting by the orientation character -/
 
-/-- **Twisting by the orientation character tensors with the orientation local system.** For a
-local system `L` on `B` with monodromy representation `D_L` on `L_b`, the local system associated
-through the universal cover to `D_L ⊗ k_{w₁}`, the monodromy of `L` twisted by the orientation
-character, is `L ⊗ o(E)`. This is the tensor law of associated local systems
-(`IsQuotientCoveringMap.associatedLocalSystemTensorIso`) followed by `L_{D_L} ≅ L`
-(`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`) and
-`L_{k_{w₁}} ≅ o(E)` (`associatedLocalSystemOrientationCharacterIso`). -/
+/-- *Twisting by the orientation character tensors with the orientation local system.* For a local
+system {lean}`L` on {lean}`B` with monodromy representation $`D_L` on $`L_b`, the local system
+associated through the universal cover to $`D_L \otimes k_{w_1}`, the monodromy of {lean}`L` twisted
+by the orientation character, is $`L \otimes o(E)`. This is the tensor law of associated local
+systems ({name}`IsQuotientCoveringMap.associatedLocalSystemTensorIso`) followed by
+$`L_{D_L} \cong L` ({name}`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`) and
+$`L_{k_{w_1}} \cong o(E)` ({name}`associatedLocalSystemOrientationCharacterIso`). -/
 def associatedLocalSystemTensorOrientationCharacterIso {b : B} (o : Orientation ℝ (E b) ι)
     (L : LocalCoefficientSystem.{u, u, u} k (TopCat.of B)) :
     (UniversalCover.isQuotientCoveringMap_projTopHom (X := TopCat.of B) b).associatedLocalSystem k
@@ -152,8 +159,8 @@ def associatedLocalSystemTensorOrientationCharacterIso {b : B} (o : Orientation 
     (UniversalCover.associatedLocalSystemMonodromyIso (X := TopCat.of B) b k L ⊗ᵢ
       associatedLocalSystemOrientationCharacterIso hι k o)
 
-/-- The isomorphism `L_{D_L ⊗ k_{w₁}} ≅ L ⊗ o(E)` is the tensor law of associated local systems
-followed by the identifications of both factors. -/
+/-- The isomorphism $`L_{D_L \otimes k_{w_1}} \cong L \otimes o(E)` is the tensor law of associated
+local systems followed by the identifications of both factors. -/
 theorem associatedLocalSystemTensorOrientationCharacterIso_hom {b : B}
     (o : Orientation ℝ (E b) ι) (L : LocalCoefficientSystem.{u, u, u} k (TopCat.of B)) :
     (associatedLocalSystemTensorOrientationCharacterIso hι k o L).hom =
@@ -163,7 +170,8 @@ theorem associatedLocalSystemTensorOrientationCharacterIso_hom {b : B}
           (associatedLocalSystemOrientationCharacterIso hι k o).hom) :=
   (rfl)
 
-/-- The isomorphism `L_{D_L ⊗ k_{w₁}} ≅ L ⊗ o(E)` is natural in the local system `L`. -/
+/-- The isomorphism $`L_{D_L \otimes k_{w_1}} \cong L \otimes o(E)` is natural in the local system
+{lean}`L`. -/
 @[reassoc]
 theorem associatedLocalSystemTensorOrientationCharacterIso_hom_naturality {b : B}
     (o : Orientation ℝ (E b) ι) {L L' : LocalCoefficientSystem.{u, u, u} k (TopCat.of B)}

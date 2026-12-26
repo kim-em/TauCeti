@@ -12,51 +12,57 @@ import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.VectorBundle.Bilinear
 import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform comparison of metrics over compact sets
 
-For continuous Riemannian vector bundles `E₁` and `E₂`, a continuously varying family of bilinear
-maps from the fibres of `E₁` and `E₂` to a normed space has locally bounded operator norm for the
-given fibre inner products, so it is uniformly bounded over a compact set. For bilinear forms on
-the fibres of one bundle with finite-dimensional fibres, a continuous family that is positive
-definite at every point of a compact set is moreover uniformly coercive there:
-`c ‖v‖² ≤ φ v v` for one constant `c > 0`. The families may lie over a map `b : X → B`, so that a
-parameter of the family, such as the time of a family of metrics, can be part of the compact set.
+For continuous Riemannian vector bundles $`E_1` and $`E_2`, a continuously varying family of
+bilinear maps from the fibres of $`E_1` and $`E_2` to a normed space has locally bounded operator
+norm for the given fibre inner products, so it is uniformly bounded over a compact set. For bilinear
+forms on the fibres of one bundle with finite-dimensional fibres, a continuous family that is
+positive definite at every point of a compact set is moreover uniformly coercive there:
+$`c \|v\|^2 \le \varphi(v, v)` for one constant $`c > 0`. The families may lie over a map
+$`b : X \to B`, so that a parameter of the family, such as the time of a family of metrics, can be
+part of the compact set.
 
-For two continuous Riemannian metrics `g` and `g₀` on the same bundle this gives, over every
-compact subset `K` of the base, constants `0 < λ` and `0 < Λ` with `λ g₀ ≤ g ≤ Λ g₀` on the fibres
-over `K`. The upper bound is the operator norm bound for `g` with `g₀` installed as the fibre inner
-product, and the lower bound is the upper bound for `g₀` with `g` installed. In particular, on a
-compact base every continuous metric is uniformly equivalent to a fixed reference metric, which is
-how norms of tensor fields measured by different metrics, or by the metrics of a family at
-different times, are compared. Taking square roots gives a uniform comparison
-`‖v‖_g ≤ C ‖v‖_{g₀}` of the installed fibre norms over `K`.
+For two continuous Riemannian metrics $`g` and $`g_0` on the same bundle this gives, over every
+compact subset $`K` of the base, constants $`0 < \lambda` and $`0 < \Lambda` with
+$`\lambda g_0 \le g \le \Lambda g_0` on the fibres over $`K`. The upper bound is the operator norm
+bound for $`g` with $`g_0` installed as the fibre inner product, and the lower bound is the upper
+bound for $`g_0` with $`g` installed. In particular, on a compact base every continuous metric is
+uniformly equivalent to a fixed reference metric, which is how norms of tensor fields measured by
+different metrics, or by the metrics of a family at different times, are compared. Taking square
+roots gives a uniform comparison $`\|v\|_g \le C \|v\|_{g_0}` of the installed fibre norms over
+$`K`.
 
 Each local bound is read off in the trivializations at a point, where the family has continuous
 coordinates and the trivializations and their inverses are locally bounded in norm. This follows
-the coordinate argument of Mathlib's `eventually_norm_symmL_trivializationAt_self_comp_lt`.
+the coordinate argument of Mathlib's {name}`eventually_norm_symmL_trivializationAt_self_comp_lt`.
 The upper bounds need no finite dimensionality; the coercivity of the coordinate form at the
-point uses `IsCompact.exists_pos_forall_mul_norm_sq_le` on the finite-dimensional model fibre.
+point uses {name}`IsCompact.exists_pos_forall_mul_norm_sq_le` on the finite-dimensional model fibre.
 
 ## Main results
 
-* `ContinuousWithinAt.exists_eventually_norm_le_bilinear_bundle` and
-  `IsCompact.exists_bound_of_continuousOn_bilinear_bundle`: a continuous family of bilinear maps
-  on the fibres of two continuous Riemannian bundles has locally bounded operator norm, and
+* {forward}`ContinuousWithinAt.exists_eventually_norm_le_bilinear_bundle` and
+  {forward}`IsCompact.exists_bound_of_continuousOn_bilinear_bundle`: a continuous family of bilinear
+  maps on the fibres of two continuous Riemannian bundles has locally bounded operator norm, and
   bounded operator norm on a compact set.
-* `ContinuousWithinAt.exists_pos_eventually_mul_norm_sq_le_bundle` and
-  `IsCompact.exists_pos_forall_mul_norm_sq_le_bundle`: a continuous family of positive definite
-  bilinear forms on finite-dimensional fibres is locally uniformly coercive, and uniformly
+* {forward}`ContinuousWithinAt.exists_pos_eventually_mul_norm_sq_le_bundle` and
+  {forward}`IsCompact.exists_pos_forall_mul_norm_sq_le_bundle`: a continuous family of positive
+  definite bilinear forms on finite-dimensional fibres is locally uniformly coercive, and uniformly
   coercive on a compact set.
-* `Bundle.ContinuousRiemannianMetric.exists_inner_le_mul_inner`: `g ≤ Λ g₀` over a compact set.
-* `Bundle.ContinuousRiemannianMetric.exists_mul_inner_le_inner_and_inner_le_mul_inner`:
-  `λ g₀ ≤ g ≤ Λ g₀` over a compact set.
-* `Bundle.ContinuousRiemannianMetric.exists_norm_le_mul_norm`: `‖v‖_g ≤ C ‖v‖_{g₀}` for the
-  installed fibre norms over a compact set.
-* `Bundle.RiemannianMetric.exists_sqrt_inner_le_mul_norm_and_norm_le_mul_sqrt_inner`: the norms
-  `√(g_x(v, v))` of a continuous metric `g` and the installed fibre norms bound each other over a
-  compact set.
+* {forward}`Bundle.ContinuousRiemannianMetric.exists_inner_le_mul_inner`: $`g \le \Lambda g_0` over
+  a compact set.
+* {forward}`Bundle.ContinuousRiemannianMetric.exists_mul_inner_le_inner_and_inner_le_mul_inner`:
+  $`\lambda g_0 \le g \le \Lambda g_0` over a compact set.
+* {forward}`Bundle.ContinuousRiemannianMetric.exists_norm_le_mul_norm`: $`\|v\|_g \le C \|v\|_{g_0}`
+  for the installed fibre norms over a compact set.
+* {forward}`Bundle.RiemannianMetric.exists_sqrt_inner_le_mul_norm_and_norm_le_mul_sqrt_inner`: the
+  norms $`\sqrt{g_x(v, v)}` of a continuous metric $`g` and the installed fibre norms bound each
+  other over a compact set.
 -/
 
 public section
@@ -87,9 +93,10 @@ variable
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {φ : ∀ y, E₁ (b y) →L[ℝ] E₂ (b y) →L[ℝ] G}
 
-/-- **Local boundedness of a continuous family of bilinear maps.** For continuous Riemannian
-bundles `E₁` and `E₂`, a family of bilinear maps `E₁ × E₂ → G` on the fibres over a map `b`,
-continuous within `s` at `y₀`, has operator norm bounded on a neighbourhood of `y₀` within `s`. -/
+/-- *Local boundedness of a continuous family of bilinear maps.* For continuous Riemannian bundles
+{lean}`E₁` and {lean}`E₂`, a family of bilinear maps $`E_1 \times E_2 \to G` on the fibres over a
+map {lean}`b`, continuous within {lean}`s` at {lean}`y₀`, has operator norm bounded on a
+neighbourhood of {lean}`y₀` within {lean}`s`. -/
 theorem ContinuousWithinAt.exists_eventually_norm_le_bilinear_bundle {s : Set X} {y₀ : X}
     (hφ : ContinuousWithinAt (fun y ↦ TotalSpace.mk' (F₁ →L[ℝ] F₂ →L[ℝ] G)
       (E := fun x ↦ E₁ x →L[ℝ] E₂ x →L[ℝ] G) (b y) (φ y)) s y₀) :
@@ -120,9 +127,10 @@ theorem ContinuousWithinAt.exists_eventually_norm_le_bilinear_bundle {s : Set X}
         exacts [le_of_opNorm_le _ hy₁.le v, le_of_opNorm_le _ hy₂.le w]
     _ = (‖Φ y₀‖ + 1) * C₁ * C₂ * ‖v‖ * ‖w‖ := by ring
 
-/-- **A continuous family of bilinear maps is bounded on a compact set.** For continuous
-Riemannian bundles `E₁` and `E₂`, a family of bilinear maps `E₁ × E₂ → G` on the fibres over a map
-`b`, continuous on a compact set `K`, has operator norm bounded on `K`. -/
+/-- *A continuous family of bilinear maps is bounded on a compact set.* For continuous Riemannian
+bundles {lean}`E₁` and {lean}`E₂`, a family of bilinear maps $`E_1 \times E_2 \to G` on the fibres
+over a map {lean}`b`, continuous on a compact set {lean}`K`, has operator norm bounded on {lean}`K`.
+-/
 theorem IsCompact.exists_bound_of_continuousOn_bilinear_bundle {K : Set X} (hK : IsCompact K)
     (hφ : ContinuousOn (fun y ↦ TotalSpace.mk' (F₁ →L[ℝ] F₂ →L[ℝ] G)
       (E := fun x ↦ E₁ x →L[ℝ] E₂ x →L[ℝ] G) (b y) (φ y)) K) :
@@ -137,10 +145,11 @@ variable [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)] 
   [VectorBundle ℝ F E] [IsContinuousRiemannianBundle F E] [FiniteDimensional ℝ F]
   {φ : ∀ y, E (b y) →L[ℝ] E (b y) →L[ℝ] ℝ}
 
-/-- **Local uniform coercivity of a continuous family of bilinear forms.** In a continuous
-Riemannian bundle with finite-dimensional fibres, let a family of bilinear forms on the fibres over
-a map `b` be continuous within `s` at `y₀`, and positive definite at `y₀`. Then one constant
-`c > 0` gives `c ‖v‖² ≤ φ y v v` for every `y` in a neighbourhood of `y₀` within `s`. -/
+/-- *Local uniform coercivity of a continuous family of bilinear forms.* In a continuous Riemannian
+bundle with finite-dimensional fibres, let a family of bilinear forms on the fibres over a map
+{lean}`b` be continuous within {lean}`s` at {lean}`y₀`, and positive definite at {lean}`y₀`. Then
+one constant $`c > 0` gives $`c \|v\|^2 \le \varphi(y, v, v)` for every $`y` in a neighbourhood of
+{lean}`y₀` within {lean}`s`. -/
 theorem ContinuousWithinAt.exists_pos_eventually_mul_norm_sq_le_bundle {s : Set X} {y₀ : X}
     (hφ : ContinuousWithinAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
       (E := fun x ↦ E x →L[ℝ] E x →L[ℝ] ℝ) (b y) (φ y)) s y₀)
@@ -180,11 +189,11 @@ theorem ContinuousWithinAt.exists_pos_eventually_mul_norm_sq_le_bundle {s : Set 
     _ = c / 2 * ‖e.continuousLinearMapAt ℝ (b y) v‖ ^ 2 := by field_simp
     _ ≤ _ := hGw _
 
-/-- **Uniform coercivity of a continuous family of bilinear forms on a compact set.** In a
-continuous Riemannian bundle with finite-dimensional fibres, let a family of bilinear forms on the
-fibres over a map `b` be continuous on a compact set `K` and positive definite at every point of
-`K`. Then one constant `c > 0` gives `c ‖v‖² ≤ φ y v v` for every `y ∈ K`. Symmetry of the forms
-is not needed. -/
+/-- *Uniform coercivity of a continuous family of bilinear forms on a compact set.* In a continuous
+Riemannian bundle with finite-dimensional fibres, let a family of bilinear forms on the fibres over
+a map {lean}`b` be continuous on a compact set {lean}`K` and positive definite at every point of
+{lean}`K`. Then one constant $`c > 0` gives $`c \|v\|^2 \le \varphi(y, v, v)` for every $`y \in K`.
+Symmetry of the forms is not needed. -/
 theorem IsCompact.exists_pos_forall_mul_norm_sq_le_bundle {K : Set X} (hK : IsCompact K)
     (hφ : ContinuousOn (fun y ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
       (E := fun x ↦ E x →L[ℝ] E x →L[ℝ] ℝ) (b y) (φ y)) K)
@@ -205,9 +214,9 @@ namespace Bundle.ContinuousRiemannianMetric
 variable [∀ x, TopologicalSpace (E x)] [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **A metric is bounded by a multiple of another over a compact set.** For two continuous
-Riemannian metrics `g` and `g₀` on a vector bundle and a compact subset `K` of the base, there is
-`0 < Λ` with `g ≤ Λ g₀` on the fibres over `K`. -/
+/-- *A metric is bounded by a multiple of another over a compact set.* For two continuous Riemannian
+metrics {lean}`g` and {lean}`g₀` on a vector bundle and a compact subset {lean}`K` of the base,
+there is $`0 < \Lambda` with $`g \le \Lambda g_0` on the fibres over {lean}`K`. -/
 theorem exists_inner_le_mul_inner (g g₀ : ContinuousRiemannianMetric F E) {K : Set B}
     (hK : IsCompact K) :
     ∃ C > 0, ∀ x ∈ K, ∀ v : E x, g.inner x v v ≤ C * g₀.inner x v v := by
@@ -233,9 +242,10 @@ theorem exists_inner_le_mul_inner (g g₀ : ContinuousRiemannianMetric F E) {K :
     _ ≤ max C 1 * ‖v‖ * ‖v‖ := by gcongr; exact (hC x hx).trans (le_max_left _ _)
     _ = max C 1 * g₀.inner x v v := by rw [mul_assoc, ← sq, hv]
 
-/-- **Uniform equivalence of metrics over a compact set.** For two continuous Riemannian metrics
-`g` and `g₀` on a vector bundle and a compact subset `K` of the base, there are `0 < λ` and `0 < Λ`
-with `λ g₀ ≤ g ≤ Λ g₀` on the fibres over `K`. -/
+/-- *Uniform equivalence of metrics over a compact set.* For two continuous Riemannian metrics
+{lean}`g` and {lean}`g₀` on a vector bundle and a compact subset {lean}`K` of the base, there are
+$`0 < \lambda` and $`0 < \Lambda` with $`\lambda g_0 \le g \le \Lambda g_0` on the fibres over
+{lean}`K`. -/
 theorem exists_mul_inner_le_inner_and_inner_le_mul_inner (g g₀ : ContinuousRiemannianMetric F E)
     {K : Set B} (hK : IsCompact K) :
     ∃ c > 0, ∃ C > 0, ∀ x ∈ K, ∀ v : E x,
@@ -268,10 +278,10 @@ variable [∀ x, TopologicalSpace (E x)] [∀ x, AddCommGroup (E x)] [∀ x, Mod
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousConstSMul ℝ (E x)]
   [FiberBundle F E] [VectorBundle ℝ F E] [RiemannianBundle E] [IsContinuousRiemannianBundle F E]
 
-/-- **Uniform equivalence with the installed metric over a compact set.** Over a compact subset
-`K` of the base, the norms `|v|_g = √(g_x(v, v))` of a second continuous Riemannian metric `g` and
-the installed fibre norms `|v|` bound each other: `|v|_g ≤ A|v|` and `|v| ≤ C|v|_g` for some
-`A, C > 0`. -/
+/-- *Uniform equivalence with the installed metric over a compact set.* Over a compact subset
+{lean}`K` of the base, the norms $`|v|_g = \sqrt{g_x(v, v)}` of a second continuous Riemannian
+metric {lean}`g` and the installed fibre norms $`|v|` bound each other: $`|v|_g \le A|v|` and
+$`|v| \le C|v|_g` for some $`A, C > 0`. -/
 theorem exists_sqrt_inner_le_mul_norm_and_norm_le_mul_sqrt_inner (g : RiemannianMetric E)
     (hg : letI : RiemannianBundle E := ⟨g⟩; IsContinuousRiemannianBundle F E)
     {K : Set B} (hK : IsCompact K) :
