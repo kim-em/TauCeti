@@ -11,47 +11,56 @@ public import TauCeti.RingTheory.PolynomialLaw.Kernel
 import TauCeti.RingTheory.Nilpotent.Span
 import TauCeti.RingTheory.PolynomialLaw.Nilpotent
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a determinant
 
-Let `D` be a `d`-dimensional determinant on an `A`-algebra `R`, over a commutative ring `A`. Its
-kernel `Ker(D)` is the kernel `PolynomialLaw.ker` of the underlying polynomial law: the `x ∈ R`
-with `D_S(b ⊗ x + m) = D_S(m)` for every commutative `A`-algebra `S`, `b ∈ S` and
-`m ∈ S ⊗[A] R`. This file characterises it through the values of `D` near `1`: `x ∈ Ker(D)` if
-and only if `D_S(1 + (1 ⊗ x) y) = 1` for every `S` and every `y ∈ S ⊗[A] R`, if and only if
-`D_S(1 + y (1 ⊗ x)) = 1` for all such `S` and `y`.
+Let $`D` be a $`d`-dimensional determinant on an $`A`-algebra $`R`, over a commutative ring
+$`A`. Its kernel $`\operatorname{Ker}(D)` is the kernel {name}`PolynomialLaw.ker` of the
+underlying polynomial law: the $`x \in R` with $`D_S(b \otimes x + m) = D_S(m)` for every
+commutative $`A`-algebra $`S`, $`b \in S` and $`m \in S \otimes_A R`. This file characterises it
+through the values of $`D` near $`1`: $`x \in \operatorname{Ker}(D)` if and only if
+$`D_S(1 + (1 \otimes x) y) = 1` for every $`S` and every $`y \in S \otimes_A R`, if and only if
+$`D_S(1 + y (1 \otimes x)) = 1` for all such $`S` and $`y`.
 
-The same argument shows that `D_S` is unchanged by adding `(1 ⊗ x) y` or `y (1 ⊗ x)` for
-`x ∈ Ker(D)`, so `Ker(D)` is a two-sided ideal of `R`. It is proper when `d ≠ 0` and `R` is
-nontrivial, and it is all of `R` in dimension zero, where `D` is the constant law `1`.
+The same argument shows that $`D_S` is unchanged by adding $`(1 \otimes x) y` or
+$`y (1 \otimes x)` for $`x \in \operatorname{Ker}(D)`, so $`\operatorname{Ker}(D)` is a two-sided
+ideal of $`R`. It is proper when $`d \neq 0` and $`R` is nontrivial, and it is all of $`R` in
+dimension zero, where $`D` is the constant law $`1`.
 
 ## Main declarations
 
-* `TauCeti.Determinant.toFun_add_tmul_mul_of_mem_ker`,
-  `TauCeti.Determinant.toFun_add_mul_tmul_of_mem_ker`: for `x ∈ Ker(D)`, the law `D_S` is
-  unchanged by adding `(1 ⊗ x) y` or `y (1 ⊗ x)`.
-* `TauCeti.Determinant.mem_ker_iff_forall_toFun_one_add_tmul_mul`,
-  `TauCeti.Determinant.mem_ker_iff_forall_toFun_one_add_mul_tmul`: `x ∈ Ker(D)` if and only if
-  `D_S(1 + (1 ⊗ x) y) = 1`, or equivalently `D_S(1 + y (1 ⊗ x)) = 1`, for all `S` and `y`.
-* `TauCeti.Determinant.mul_mem_ker_left`, `TauCeti.Determinant.mul_mem_ker_right`: the kernel is
-  closed under multiplication by elements of `R` on either side.
-* `TauCeti.Determinant.ker`: the kernel as a two-sided ideal of `R`, with
-  `TauCeti.Determinant.mem_ker`.
-* `TauCeti.Determinant.ker_ne_top`: the kernel is proper when `d ≠ 0` and `R` is nontrivial;
-  `TauCeti.Determinant.ker_eq_top_of_dim_zero`: it is `⊤` in dimension zero.
+* {forward}`TauCeti.Determinant.toFun_add_tmul_mul_of_mem_ker`,
+  {forward}`TauCeti.Determinant.toFun_add_mul_tmul_of_mem_ker`: for
+  $`x \in \operatorname{Ker}(D)`, the law $`D_S` is unchanged by adding $`(1 \otimes x) y` or
+  $`y (1 \otimes x)`.
+* {forward}`TauCeti.Determinant.mem_ker_iff_forall_toFun_one_add_tmul_mul`,
+  {forward}`TauCeti.Determinant.mem_ker_iff_forall_toFun_one_add_mul_tmul`:
+  $`x \in \operatorname{Ker}(D)` if and only if $`D_S(1 + (1 \otimes x) y) = 1`, or equivalently
+  $`D_S(1 + y (1 \otimes x)) = 1`, for all $`S` and $`y`.
+* {forward}`TauCeti.Determinant.mul_mem_ker_left`, {forward}`TauCeti.Determinant.mul_mem_ker_right`:
+  the kernel is closed under multiplication by elements of $`R` on either side.
+* {forward}`TauCeti.Determinant.ker`: the kernel as a two-sided ideal of $`R`, with
+  {forward}`TauCeti.Determinant.mem_ker`.
+* {forward}`TauCeti.Determinant.ker_ne_top`: the kernel is proper when $`d \neq 0` and $`R` is
+  nontrivial; {forward}`TauCeti.Determinant.ker_eq_top_of_dim_zero`: it is $`\top` in dimension
+  zero.
 
 ## Implementation notes
 
-The proofs reduce to units. If `w` is a unit and `x ∈ Ker(D)`, then
-`w + (1 ⊗ x) y = (1 + (1 ⊗ x) y w⁻¹) w`, while `(w⁻¹ + 1 ⊗ x) w = 1 + (1 ⊗ x) w`, and `D` does not
-see the term `1 ⊗ x` added to `w⁻¹`. Elements of the form `1 + t • y` with `t` a nilpotent scalar
-are units, and `PolynomialLaw.toFun_add_eq_of_forall_isNilpotent` passes from these to `t = 1`.
+The proofs reduce to units. If $`w` is a unit and $`x \in \operatorname{Ker}(D)`, then
+$`w + (1 \otimes x) y = (1 + (1 \otimes x) y w^{-1}) w`, while
+$`(w^{-1} + 1 \otimes x) w = 1 + (1 \otimes x) w`, and $`D` does not see the term $`1 \otimes x`
+added to $`w^{-1}`. Elements of the form $`1 + t \cdot y` with $`t` a nilpotent scalar are units,
+and {name}`PolynomialLaw.toFun_add_eq_of_forall_isNilpotent` passes from these to $`t = 1`.
 
 ## References
 
-* [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*](https://arxiv.org/abs/0809.0415), §1.17 and
+* [G. Chenevier, _The p-adic analytic space of pseudocharacters of a profinite group and
+  pseudorepresentations over arbitrary rings_](https://arxiv.org/abs/0809.0415), §1.17 and
   Lemma 1.19, pp. 16–17
 -/
 
@@ -70,14 +79,14 @@ section Semiring
 variable {A : Type u} [CommRing A] {R : Type*} [Semiring R] [Algebra A R] {d : ℕ}
   {D : Determinant A R d} {x : R}
 
-/-- Changing coefficients along `φ` commutes with left multiplication by `1 ⊗ x`. -/
+/-- Changing coefficients along {lean}`φ` commutes with left multiplication by $`1 \otimes x`. -/
 private theorem rTensor_one_tmul_mul {S T : Type*} [CommSemiring S] [Algebra A S] [CommSemiring T]
     [Algebra A T] (φ : S →ₐ[A] T) (y : S ⊗[A] R) :
     φ.toLinearMap.rTensor R ((1 ⊗ₜ x) * y) = (1 ⊗ₜ x) * φ.toLinearMap.rTensor R y := by
   simp [AlgHom.rTensor_toLinearMap_apply]
 
-/-- To prove `D_S(m + z) = D_S(m)` it suffices to prove `D_T(w + z) = D_T(w)` for the units `w`,
-after every change of coefficients `S → T`. -/
+/-- To prove $`D_S(m + z) = D_S(m)` it suffices to prove $`D_T(w + z) = D_T(w)` for the units $`w`,
+after every change of coefficients $`S \to T`. -/
 private theorem toFun_add_eq_of_forall_isUnit {S : Type v} [CommSemiring S] [Algebra A S]
     (m z : S ⊗[A] R)
     (h : ∀ (T : Type v) [CommRing T] [Algebra A T] (φ : S →ₐ[A] T) (w : T ⊗[A] R), IsUnit w →
@@ -93,8 +102,8 @@ private theorem toFun_add_eq_of_forall_isUnit {S : Type v} [CommSemiring S] [Alg
   congr 1
   abel
 
-/-- If `D_S(1 + (1 ⊗ x) y) = 1` for every `y`, then `D_S(w + (1 ⊗ x) y) = D_S(w)` for every unit
-`w` and every `y`. -/
+/-- If $`D_S(1 + (1 \otimes x) y) = 1` for every {lean}`y`, then
+$`D_S(w + (1 \otimes x) y) = D_S(w)` for every unit {lean}`w` and every {lean}`y`. -/
 private theorem toFun_add_tmul_mul_of_isUnit {S : Type*} [CommSemiring S] [Algebra A S]
     (hS : ∀ y : S ⊗[A] R, D.toLaw.toFun S (1 + (1 ⊗ₜ x) * y) = 1) {w : S ⊗[A] R} (hw : IsUnit w)
     (y : S ⊗[A] R) :
@@ -104,7 +113,8 @@ private theorem toFun_add_tmul_mul_of_isUnit {S : Type*} [CommSemiring S] [Algeb
     rw [add_mul, one_mul, mul_assoc, mul_assoc, Units.inv_mul, mul_one, add_comm]
   rw [h, D.isMultiplicative.toFun_mul, hS, one_mul]
 
-/-- If `x ∈ Ker(D)`, then `D_S(1 + (1 ⊗ x) w) = 1` for every unit `w`. -/
+/-- If $`x \in \operatorname{Ker}(D)`, then $`D_S(1 + (1 \otimes x) w) = 1` for every unit
+{lean}`w`. -/
 private theorem toFun_one_add_tmul_mul_of_isUnit (hx : x ∈ D.toLaw.ker) {S : Type*}
     [CommSemiring S] [Algebra A S] {w : S ⊗[A] R} (hw : IsUnit w) :
     D.toLaw.toFun S (1 + (1 ⊗ₜ x) * w) = 1 := by
@@ -114,8 +124,9 @@ private theorem toFun_one_add_tmul_mul_of_isUnit (hx : x ∈ D.toLaw.ker) {S : T
   rw [h, D.isMultiplicative.toFun_mul, PolynomialLaw.toFun_add_tmul_of_mem_ker hx,
     ← D.isMultiplicative.toFun_mul, Units.inv_mul, D.isMultiplicative.toFun_one]
 
-/-- If `x ∈ Ker(D)`, then `D_S(1 + (1 ⊗ x) y) = 1` for every commutative `A`-algebra `S` and
-every `y ∈ S ⊗[A] R` ([Chenevier, Lemma 1.19(i)](https://arxiv.org/abs/0809.0415)). -/
+/-- If $`x \in \operatorname{Ker}(D)`, then $`D_S(1 + (1 \otimes x) y) = 1` for every commutative
+{lean}`A`-algebra {lean}`S` and every $`y \in S \otimes_{A} R` ([Chenevier, Lemma
+1.19(i)](https://arxiv.org/abs/0809.0415)). -/
 theorem toFun_one_add_tmul_mul_of_mem_ker (hx : x ∈ D.toLaw.ker) {S : Type v} [CommSemiring S]
     [Algebra A S] (y : S ⊗[A] R) :
     D.toLaw.toFun S (1 + (1 ⊗ₜ x) * y) = 1 := by
@@ -131,16 +142,16 @@ theorem toFun_one_add_tmul_mul_of_mem_ker (hx : x ∈ D.toLaw.ker) {S : Type v} 
   rw [mul_add, mul_one]
   abel
 
-/-- If `x ∈ Ker(D)`, then adding `(1 ⊗ x) y` does not change `D_S`:
-`D_S(m + (1 ⊗ x) y) = D_S(m)` for all `m` and `y` in `S ⊗[A] R`. -/
+/-- If $`x \in \operatorname{Ker}(D)`, then adding $`(1 \otimes x) y` does not change $`D_S`:
+$`D_S(m + (1 \otimes x) y) = D_S(m)` for all {lean}`m` and {lean}`y` in $`S \otimes_{A} R`. -/
 theorem toFun_add_tmul_mul_of_mem_ker (hx : x ∈ D.toLaw.ker) {S : Type v} [CommSemiring S]
     [Algebra A S] (m y : S ⊗[A] R) :
     D.toLaw.toFun S (m + (1 ⊗ₜ x) * y) = D.toLaw.toFun S m := by
   refine toFun_add_eq_of_forall_isUnit m _ fun T _ _ φ w hw ↦ ?_
   rw [rTensor_one_tmul_mul, toFun_add_tmul_mul_of_isUnit (toFun_one_add_tmul_mul_of_mem_ker hx) hw]
 
-/-- If `x ∈ Ker(D)`, then adding `y (1 ⊗ x)` does not change `D_S`:
-`D_S(m + y (1 ⊗ x)) = D_S(m)` for all `m` and `y` in `S ⊗[A] R`. -/
+/-- If $`x \in \operatorname{Ker}(D)`, then adding $`y (1 \otimes x)` does not change $`D_S`:
+$`D_S(m + y (1 \otimes x)) = D_S(m)` for all {lean}`m` and {lean}`y` in $`S \otimes_{A} R`. -/
 theorem toFun_add_mul_tmul_of_mem_ker (hx : x ∈ D.toLaw.ker) {S : Type v} [CommSemiring S]
     [Algebra A S] (m y : S ⊗[A] R) :
     D.toLaw.toFun S (m + y * (1 ⊗ₜ x)) = D.toLaw.toFun S m := by
@@ -153,9 +164,9 @@ theorem toFun_add_mul_tmul_of_mem_ker (hx : x ∈ D.toLaw.ker) {S : Type v} [Com
     toFun_one_add_tmul_mul_of_mem_ker hx, mul_one]
 
 variable (D) in
-/-- **The kernel of a determinant** ([Chenevier, Lemma 1.19(i)](https://arxiv.org/abs/0809.0415)).
-An element `x ∈ R` lies in `Ker(D)` if and only if `D_S(1 + (1 ⊗ x) y) = 1` for every commutative
-`A`-algebra `S` and every `y ∈ S ⊗[A] R`. -/
+/-- *The kernel of a determinant* ([Chenevier, Lemma 1.19(i)](https://arxiv.org/abs/0809.0415)). An
+element $`x \in R` lies in $`\operatorname{Ker}(D)` if and only if $`D_S(1 + (1 \otimes x) y) = 1`
+for every commutative {lean}`A`-algebra $`S` and every $`y \in S \otimes_{A} R`. -/
 theorem mem_ker_iff_forall_toFun_one_add_tmul_mul :
     x ∈ D.toLaw.ker ↔ ∀ (S : Type u) [CommSemiring S] [Algebra A S] (y : S ⊗[A] R),
       D.toLaw.toFun S (1 + (1 ⊗ₜ x) * y) = 1 := by
@@ -167,9 +178,9 @@ theorem mem_ker_iff_forall_toFun_one_add_tmul_mul :
   rw [rTensor_one_tmul_mul, toFun_add_tmul_mul_of_isUnit (h T) hw]
 
 variable (D) in
-/-- An element `x ∈ R` lies in `Ker(D)` if and only if `D_S(1 + y (1 ⊗ x)) = 1` for every
-commutative `A`-algebra `S` and every `y ∈ S ⊗[A] R`
-([Chenevier, Lemma 1.19(i)](https://arxiv.org/abs/0809.0415)). -/
+/-- An element $`x \in R` lies in $`\operatorname{Ker}(D)` if and only if
+$`D_S(1 + y (1 \otimes x)) = 1` for every commutative {lean}`A`-algebra $`S` and every
+$`y \in S \otimes_{A} R` ([Chenevier, Lemma 1.19(i)](https://arxiv.org/abs/0809.0415)). -/
 theorem mem_ker_iff_forall_toFun_one_add_mul_tmul :
     x ∈ D.toLaw.ker ↔ ∀ (S : Type u) [CommSemiring S] [Algebra A S] (y : S ⊗[A] R),
       D.toLaw.toFun S (1 + y * (1 ⊗ₜ x)) = 1 := by
@@ -198,8 +209,9 @@ section Ring
 variable {A : Type u} [CommRing A] {R : Type*} [Ring R] [Algebra A R] {d : ℕ}
   (D : Determinant A R d) {x : R}
 
-/-- The **kernel** `Ker(D)` of a determinant, as a two-sided ideal of `R`: its elements are those
-of the kernel `PolynomialLaw.ker` of the underlying law (`TauCeti.Determinant.mem_ker`). -/
+/-- The *kernel* $`\operatorname{Ker}(D)` of a determinant, as a two-sided ideal of {lean}`R`: its
+elements are those of the kernel {name}`PolynomialLaw.ker` of the underlying law
+({forward}`TauCeti.Determinant.mem_ker`). -/
 def ker : TwoSidedIdeal R :=
   .mk' D.toLaw.ker (Submodule.zero_mem _) (Submodule.add_mem _) (Submodule.neg_mem _)
     (mul_mem_ker_left _) (mul_mem_ker_right _)
@@ -226,7 +238,7 @@ theorem ker_ne_top [Nontrivial R] (hd : d ≠ 0) : D.ker ≠ ⊤ := by
       PolynomialLaw.toFun_add_tmul_of_mem_ker h1, tmul_zero]
   exact one_ne_zero (D.map_one.symm.trans (h10.trans h0))
 
-/-- The kernel of a determinant of dimension zero, the constant law `1`, is all of `R`. -/
+/-- The kernel of a determinant of dimension zero, the constant law $`1`, is all of {lean}`R`. -/
 @[simp]
 theorem ker_eq_top_of_dim_zero (D : Determinant A R 0) : D.ker = ⊤ := by
   refine eq_top_iff.mpr fun x _ ↦ (D.mem_ker).mpr <| PolynomialLaw.mem_ker.mpr fun S _ _ b m ↦ ?_

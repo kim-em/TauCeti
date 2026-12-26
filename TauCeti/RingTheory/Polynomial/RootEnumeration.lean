@@ -9,95 +9,104 @@ public import Mathlib.Data.Multiset.Fintype
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Polynomial.Vieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root enumerations
 
-Let `f` be a polynomial over a commutative semiring `R` and let `L` be an `R`-algebra that is a
-domain. A family `x : ι → L` indexed by a finite type is a *root enumeration* of `f` when it lists
-the roots of `f` in `L` with multiplicity: the multiset of roots of the image of `f` in `L[X]` is
-the image of `x`.
+Let $`f` be a polynomial over a commutative semiring $`R` and let $`L` be an $`R`-algebra that is a
+domain. A family $`x : \iota \to L` indexed by a finite type is a _root enumeration_ of $`f` when it
+lists the roots of $`f` in $`L` with multiplicity: the multiset of roots of the image of $`f` in
+$`L[X]` is the image of $`x`.
 
 Resolvents, discriminants and the elementary symmetric functions of the roots are all computed
 from such a listing, and two facts are implicit whenever the roots are indexed by a finite set of
 the size of the degree. Both are stated here.
 
-* *Splitting.* If `x : ι → L` is a root enumeration of `f` and `ι` has at least as many elements
-  as the degree of the image of `f` in `L` (in particular, if it has at least `f.natDegree`
-  elements), then the image of `f` in `L` splits. A polynomial whose image in `L` does not split
-  can still have a root enumeration in `L`, but any such enumeration has strictly fewer entries
-  than the degree of that image.
-* *Separability.* Over any domain `L`, a root enumeration is injective if and only if the multiset
-  of mapped roots has no repetitions. When `L` is a field and the image of `f` in `L` is nonzero,
+* _Splitting._ If $`x : \iota \to L` is a root enumeration of $`f` and $`\iota` has at least as many
+  elements as the degree of the image of $`f` in $`L` (in particular, if it has at least
+  {name}`Polynomial.natDegree` of $`f` elements), then the image of $`f` in $`L` splits. A
+  polynomial whose image in $`L` does not split can still have a root enumeration in $`L`, but any
+  such enumeration has strictly fewer entries than the degree of that image.
+* _Separability._ Over any domain $`L`, a root enumeration is injective if and only if the multiset
+  of mapped roots has no repetitions. When $`L` is a field and the image of $`f` in $`L` is nonzero,
   a root enumeration with at least as many entries as the degree of that image is injective if and
-  only if the image of `f` in `L` is separable; over a base field `K`, for a nonzero `g` and any
-  domain `K`-algebra `L`, a root enumeration with at least `g.natDegree` entries is injective if
-  and only if `g` is separable. For a nonzero polynomial with a full-degree root enumeration,
-  inseparability forces the listing to repeat a root, so a permutation of the indices is no longer
-  determined by the permutation of the roots that it induces.
+  only if the image of $`f` in $`L` is separable; over a base field $`K`, for a nonzero $`g` and any
+  domain $`K`-algebra $`L`, a root enumeration with at least {name}`Polynomial.natDegree` of $`g`
+  entries is injective if and only if $`g` is separable. For a nonzero polynomial with a full-degree
+  root enumeration, inseparability forces the listing to repeat a root, so a permutation of the
+  indices is no longer determined by the permutation of the roots that it induces.
 
-Conversely, a polynomial whose image in `L` splits has a root enumeration indexed by any finite
-type whose size is the degree of the image of `f` in `L`. Reading Vieta's formulas through a
-full-degree enumeration expresses the elementary symmetric polynomials evaluated at `x` through
-the coefficients of `f`.
+Conversely, a polynomial whose image in $`L` splits has a root enumeration indexed by any finite
+type whose size is the degree of the image of $`f` in $`L`. Reading Vieta's formulas through a
+full-degree enumeration expresses the elementary symmetric polynomials evaluated at $`x` through
+the coefficients of $`f`.
 
-Any injective family of roots of `f` in `L` with at least as many entries as the degree of the
-image of `f` in `L` (in particular, a numbering of the distinct root set by `Fin f.natDegree`) is
-already a root enumeration: its entries exhaust the root-count bound, so no multiplicity can exceed
-one. Any enumeration with at least `f.natDegree` entries preserves the degree and leading
-coefficient under base change and gives the mapped polynomial as the image of its leading
-coefficient times the product of its linear factors, including annihilating base change in degree
-zero.
+Any injective family of roots of $`f` in $`L` with at least as many entries as the degree of the
+image of $`f` in $`L` (in particular, a numbering of the distinct root set by {name}`Fin` of
+{name}`Polynomial.natDegree` of $`f`) is already a root enumeration: its entries exhaust the
+root-count bound, so no multiplicity can exceed one. Any enumeration with at least
+{name}`Polynomial.natDegree` of $`f` entries preserves the degree and leading coefficient under base
+change and gives the mapped polynomial as the image of its leading coefficient times the product of
+its linear factors, including annihilating base change in degree zero.
 
 ## Main definitions
 
-* `Polynomial.IsRootEnumeration f x`: `x` lists the roots of `f` in `L`, with multiplicity.
-* `Polynomial.rootEnumeration f L ι`: a chosen such listing indexed by `ι`, when one exists.
+* {forward}`Polynomial.IsRootEnumeration` of $`f` and $`x`: $`x` lists the roots of $`f` in $`L`,
+  with multiplicity.
+* $`\operatorname{rootEnumeration}(f, L, \iota)`: a chosen such listing indexed by $`\iota`, when
+  one exists.
 
 ## Main results
 
-* `Polynomial.isRootEnumeration_of_injective`: an injective family of roots with at least as many
-  entries as the degree of the image of `f` in `L` is a root enumeration, without a separability
-  assumption.
-* `Polynomial.isRootEnumeration_numbering`: in particular, a degree-sized numbering of the root set
-  by `Fin f.natDegree` is a root enumeration.
-* `Polynomial.IsRootEnumeration.natDegree_map`, `Polynomial.IsRootEnumeration.leadingCoeff_map`:
-  an enumeration with at least `f.natDegree` entries makes base change preserve the degree and
-  leading coefficient.
-* `Polynomial.IsRootEnumeration.map_eq_C_mul_prod_X_sub_C`: its factorization retaining the
+* {forward}`Polynomial.isRootEnumeration_of_injective`: an injective family of roots with at least
+  as many entries as the degree of the image of $`f` in $`L` is a root enumeration, without a
+  separability assumption.
+* {forward}`Polynomial.isRootEnumeration_numbering`: in particular, a degree-sized numbering of the
+  root set by {name}`Fin` of {name}`Polynomial.natDegree` of $`f` is a root enumeration.
+* {forward}`Polynomial.IsRootEnumeration.natDegree_map`,
+  {forward}`Polynomial.IsRootEnumeration.leadingCoeff_map`: an enumeration with at least
+  {name}`Polynomial.natDegree` of $`f` entries makes base change preserve the degree and leading
+  coefficient.
+* {forward}`Polynomial.IsRootEnumeration.map_eq_C_mul_prod_X_sub_C`: its factorization retaining the
   image of the source leading coefficient.
-* `Polynomial.IsRootEnumeration.splits`: an enumeration with at least as many entries as the
-  degree of the image of `f` in `L` makes `f` split in `L`.
-* `Polynomial.exists_isRootEnumeration_iff_splits`: a polynomial has an enumeration indexed by a
-  type whose size is the degree of its image in `L` if and only if it splits in `L`.
-* `Polynomial.exists_isRootEnumeration`, `Polynomial.Monic.exists_isRootEnumeration`: in particular
-  every polynomial (and every monic polynomial of degree `Fintype.card ι`) has an enumeration of
-  its mapped degree in every algebraically closed field.
-* `Polynomial.Monic.isRootEnumeration_algebraMap_comp_iff`: along an injective `R → L`, the
-  images of `d : ι → R` enumerate the roots of a monic `f` with `f.natDegree ≤ Fintype.card ι`
-  exactly when `f = ∏ i, (X - C (d i))`.
-* `Polynomial.isRootEnumeration_rootEnumeration`,
-  `Polynomial.isRootEnumeration_rootEnumeration_of_splits`,
-  `Polynomial.Monic.isRootEnumeration_rootEnumeration`: the chosen family
-  `Polynomial.rootEnumeration f L ι` is a root enumeration whenever one exists, in particular when
-  the image of `f` in `L` splits and has degree `Fintype.card ι`, or for a monic polynomial of
-  degree `Fintype.card ι` in an algebraically closed field.
-* `Polynomial.IsRootEnumeration.injective_iff_nodup_roots`: an enumeration is injective if and only
-  if the mapped root multiset has no repetitions.
-* `Polynomial.IsRootEnumeration.injective_iff_separable`: over a base field, an enumeration in any
-  domain of the roots of a nonzero `g` with at least `g.natDegree` entries is injective if and only
-  if `g` is separable.
-* `Polynomial.IsRootEnumeration.injective_iff_separable_map`: an enumeration in a field `E` with
-  at least as many entries as the degree of the nonzero image of `f` in `E` is injective if and
-  only if that image is separable.
-* `Polynomial.IsRootEnumeration.range_eq_rootSet`: the entries of an enumeration are the roots.
-* `Polynomial.IsRootEnumeration.aeval_eq_zero`: every entry of an enumeration is a root.
-* `Polynomial.IsRootEnumeration.eq_C_mul_prod_X_sub_C`: an enumeration with enough entries
+* {forward}`Polynomial.IsRootEnumeration.splits`: an enumeration with at least as many entries as
+  the degree of the image of $`f` in $`L` makes $`f` split in $`L`.
+* {forward}`Polynomial.exists_isRootEnumeration_iff_splits`: a polynomial has an enumeration indexed
+  by a type whose size is the degree of its image in $`L` if and only if it splits in $`L`.
+* {forward}`Polynomial.exists_isRootEnumeration`,
+  {forward}`Polynomial.Monic.exists_isRootEnumeration`: in particular every polynomial (and every
+  monic polynomial of degree $`\operatorname{card}(\iota)`) has an enumeration of its mapped degree
+  in every algebraically closed field.
+* {forward}`Polynomial.Monic.isRootEnumeration_algebraMap_comp_iff`: along an injective $`R \to L`,
+  the images of $`d : \iota \to R` enumerate the roots of a monic $`f` with
+  $`\operatorname{natDegree}(f) \le \operatorname{card}(\iota)` exactly when
+  $`f = \prod_i (X - C(d(i)))`.
+* {forward}`Polynomial.isRootEnumeration_rootEnumeration`,
+  {forward}`Polynomial.isRootEnumeration_rootEnumeration_of_splits`,
+  {forward}`Polynomial.Monic.isRootEnumeration_rootEnumeration`: the chosen family
+  $`\operatorname{rootEnumeration}(f, L, \iota)` is a root enumeration whenever one exists, in
+  particular when the image of $`f` in $`L` splits and has degree $`\operatorname{card}(\iota)`, or
+  for a monic polynomial of degree $`\operatorname{card}(\iota)` in an algebraically closed field.
+* {forward}`Polynomial.IsRootEnumeration.injective_iff_nodup_roots`: an enumeration is injective if
+  and only if the mapped root multiset has no repetitions.
+* {forward}`Polynomial.IsRootEnumeration.injective_iff_separable`: over a base field, an enumeration
+  in any domain of the roots of a nonzero $`g` with at least {name}`Polynomial.natDegree` of $`g`
+  entries is injective if and only if $`g` is separable.
+* {forward}`Polynomial.IsRootEnumeration.injective_iff_separable_map`: an enumeration in a field
+  $`E` with at least as many entries as the degree of the nonzero image of $`f` in $`E` is injective
+  if and only if that image is separable.
+* {forward}`Polynomial.IsRootEnumeration.range_eq_rootSet`: the entries of an enumeration are the
+  roots.
+* {forward}`Polynomial.IsRootEnumeration.aeval_eq_zero`: every entry of an enumeration is a root.
+* {forward}`Polynomial.IsRootEnumeration.eq_C_mul_prod_X_sub_C`: an enumeration with enough entries
   gives a complete linear factorization of the mapped polynomial.
-* `Polynomial.IsRootEnumeration.leadingCoeff_map_mul_aeval_esymm_eq_coeff`,
-  `Polynomial.IsRootEnumeration.aeval_esymm_eq_coeff`: Vieta's formulas, read through an
+* {forward}`Polynomial.IsRootEnumeration.leadingCoeff_map_mul_aeval_esymm_eq_coeff`,
+  {forward}`Polynomial.IsRootEnumeration.aeval_esymm_eq_coeff`: Vieta's formulas, read through an
   enumeration with at least as many entries as the mapped degree (and, for a monic polynomial, at
-  least `f.natDegree` entries).
+  least {name}`Polynomial.natDegree` of $`f` entries).
 -/
 
 public section
@@ -111,8 +120,9 @@ section CommSemiring
 variable {R L M ι κ : Type*} [CommSemiring R] [CommRing L] [IsDomain L] [Algebra R L]
   [Fintype ι] [Fintype κ]
 
-/-- `x` is a **root enumeration** of `f` in `L`: it lists the roots of `f` in `L` with
-multiplicity, so that the multiset of roots of the image of `f` in `L[X]` is the image of `x`. -/
+/-- {lean}`x` is a *root enumeration* of {lean}`f` in {lean}`L`: it lists the roots of {lean}`f` in
+{lean}`L` with multiplicity, so that the multiset of roots of the image of {lean}`f` in $`L[X]` is
+the image of {lean}`x`. -/
 def IsRootEnumeration (f : R[X]) (x : ι → L) : Prop :=
   (f.map (algebraMap R L)).roots = univ.val.map x
 
@@ -138,8 +148,9 @@ theorem isRootEnumeration_map {S : Type*} [CommSemiring S] [Algebra R S] [Algebr
   rw [isRootEnumeration_iff, isRootEnumeration_iff, Polynomial.map_map,
     ← IsScalarTower.algebraMap_eq]
 
-/-- Base change from `ℤ[X]` along `Int.castRingHom S` preserves root enumerations (`simp`-normal
-companion to `isRootEnumeration_map` after `algebraMap_int_eq`). -/
+/-- Base change from $`\mathbb{Z}[X]` along {lean}`Int.castRingHom S` preserves root enumerations
+({tactic}`simp`-normal companion to {name}`isRootEnumeration_map` after {name}`algebraMap_int_eq`).
+-/
 @[simp]
 theorem isRootEnumeration_map_intCastRingHom {S : Type*} [CommRing S] [Algebra S L]
     (f : ℤ[X]) (x : ι → L) :
@@ -148,12 +159,12 @@ theorem isRootEnumeration_map_intCastRingHom {S : Type*} [CommRing S] [Algebra S
 
 namespace IsRootEnumeration
 
-/-- The number of entries of an enumeration is the number of roots of `f` in `L`. -/
+/-- The number of entries of an enumeration is the number of roots of {lean}`f` in {lean}`L`. -/
 theorem card_roots (hx : IsRootEnumeration f x) :
     Multiset.card (f.map (algebraMap R L)).roots = Fintype.card ι := by
   rw [isRootEnumeration_iff.mp hx, Multiset.card_map, card_val, card_univ]
 
-/-- An enumeration has at most `f.natDegree` entries. -/
+/-- An enumeration has at most {lean}`f.natDegree` entries. -/
 theorem card_le_natDegree (hx : IsRootEnumeration f x) : Fintype.card ι ≤ f.natDegree :=
   hx.card_roots ▸ (card_roots' _).trans natDegree_map_le
 
@@ -166,17 +177,18 @@ theorem aeval_eq_zero (hx : IsRootEnumeration f x) (i : ι) : aeval (x i) f = 0 
   rw [← eval_map_algebraMap]
   exact isRoot_of_mem_roots hmem
 
-/-- An enumeration with at least as many entries as the degree of the image of `f` in `L` has
-exactly that many entries, since the number of roots never exceeds the degree. This applies in
-particular when the enumeration has at least `f.natDegree` entries, by `natDegree_map_le`. -/
+/-- An enumeration with at least as many entries as the degree of the image of {lean}`f` in
+{lean}`L` has exactly that many entries, since the number of roots never exceeds the degree. This
+applies in particular when the enumeration has at least {lean}`f.natDegree` entries, by
+{name}`natDegree_map_le`. -/
 theorem natDegree_map_eq_card (hx : IsRootEnumeration f x)
     (hdeg : (f.map (algebraMap R L)).natDegree ≤ Fintype.card ι) :
     (f.map (algebraMap R L)).natDegree = Fintype.card ι :=
   le_antisymm hdeg (hx.card_roots ▸ card_roots' _)
 
-/-- **An enumeration forces splitting.** If `x` enumerates the roots of `f` in `L` and has at
-least as many entries as the degree of the image of `f` in `L` (for instance, at least
-`f.natDegree` entries), then `f` splits in `L`. -/
+/-- *An enumeration forces splitting.* If {lean}`x` enumerates the roots of {lean}`f` in {lean}`L`
+and has at least as many entries as the degree of the image of {lean}`f` in {lean}`L` (for instance,
+at least {lean}`f.natDegree` entries), then {lean}`f` splits in {lean}`L`. -/
 theorem splits (hx : IsRootEnumeration f x)
     (hdeg : (f.map (algebraMap R L)).natDegree ≤ Fintype.card ι) :
     (f.map (algebraMap R L)).Splits :=
@@ -193,28 +205,29 @@ theorem eq_C_mul_prod_X_sub_C (hx : IsRootEnumeration f x)
       Multiset.map_map, ← prod_eq_multiset_prod]
   rfl
 
-/-- An enumeration with at least `f.natDegree` entries makes base change preserve the degree. This
-includes annihilating base change in degree zero. -/
+/-- An enumeration with at least {lean}`f.natDegree` entries makes base change preserve the degree.
+This includes annihilating base change in degree zero. -/
 theorem natDegree_map (hx : IsRootEnumeration f x) (hdeg : f.natDegree ≤ Fintype.card ι) :
     (f.map (algebraMap R L)).natDegree = f.natDegree :=
   le_antisymm natDegree_map_le (hdeg.trans (hx.card_roots ▸ card_roots' _))
 
-/-- An enumeration with at least `f.natDegree` entries makes base change preserve the leading
+/-- An enumeration with at least {lean}`f.natDegree` entries makes base change preserve the leading
 coefficient. -/
 theorem leadingCoeff_map (hx : IsRootEnumeration f x) (hdeg : f.natDegree ≤ Fintype.card ι) :
     (f.map (algebraMap R L)).leadingCoeff = algebraMap R L f.leadingCoeff := by
   simp only [leadingCoeff, coeff_map, hx.natDegree_map hdeg]
 
-/-- An enumeration with at least `f.natDegree` entries factors the mapped polynomial with the image
-of its source leading coefficient, including zero and annihilating base change in degree zero. -/
+/-- An enumeration with at least {lean}`f.natDegree` entries factors the mapped polynomial with the
+image of its source leading coefficient, including zero and annihilating base change in degree zero.
+-/
 theorem map_eq_C_mul_prod_X_sub_C (hx : IsRootEnumeration f x)
     (hdeg : f.natDegree ≤ Fintype.card ι) :
     f.map (algebraMap R L) = C (algebraMap R L f.leadingCoeff) * ∏ i, (X - C (x i)) := by
   simpa only [hx.leadingCoeff_map hdeg] using
     hx.eq_C_mul_prod_X_sub_C (natDegree_map_le.trans hdeg)
 
-/-- An enumeration with at least as many entries as the degree of the image of `f` in `L` is
-carried by an injective algebra morphism to an enumeration in the target. -/
+/-- An enumeration with at least as many entries as the degree of the image of {lean}`f` in
+{lean}`L` is carried by an injective algebra morphism to an enumeration in the target. -/
 theorem map [CommRing M] [IsDomain M] [Algebra R M] (hx : IsRootEnumeration f x)
     (hdeg : (f.map (algebraMap R L)).natDegree ≤ Fintype.card ι) (φ : L →ₐ[R] M)
     (hφ : Function.Injective φ) :
@@ -231,9 +244,10 @@ theorem injective_iff_nodup_roots (hx : IsRootEnumeration f x) :
 
 end IsRootEnumeration
 
-/-- An injective family of roots of `f` in `L` with at least as many entries as the degree of the
-image of `f` in `L` is a root enumeration. No separability or nonvanishing assumption is needed:
-the entries exhaust the root-count bound, so no multiplicity can exceed one. -/
+/-- An injective family of roots of {lean}`f` in {lean}`L` with at least as many entries as the
+degree of the image of {lean}`f` in {lean}`L` is a root enumeration. No separability or nonvanishing
+assumption is needed: the entries exhaust the root-count bound, so no multiplicity can exceed one.
+-/
 theorem isRootEnumeration_of_injective (hinj : Function.Injective x)
     (hmem : ∀ i, x i ∈ (f.map (algebraMap R L)).roots)
     (hdeg : (f.map (algebraMap R L)).natDegree ≤ Fintype.card ι) :
@@ -245,9 +259,9 @@ theorem isRootEnumeration_of_injective (hinj : Function.Injective x)
     exact hmem i
   · simpa using (card_roots' _).trans hdeg
 
-/-- **Root enumerations exist exactly for split polynomials.** If the image of `f` in `L` has
-degree `Fintype.card ι`, then `f` has a root enumeration in `L` indexed by `ι` if and only if `f`
-splits in `L`. -/
+/-- *Root enumerations exist exactly for split polynomials.* If the image of {lean}`f` in {lean}`L`
+has degree {lean}`Fintype.card ι`, then {lean}`f` has a root enumeration in {lean}`L` indexed by
+{lean}`ι` if and only if {lean}`f` splits in {lean}`L`. -/
 theorem exists_isRootEnumeration_iff_splits
     (hdeg : (f.map (algebraMap R L)).natDegree = Fintype.card ι) :
     (∃ x : ι → L, IsRootEnumeration f x) ↔ (f.map (algebraMap R L)).Splits := by
@@ -262,21 +276,22 @@ theorem exists_isRootEnumeration_iff_splits
   exact h.symm
 
 variable (L ι) in
-/-- **A chosen root enumeration.** When `f` has a root enumeration in `L` indexed by `ι`,
-`f.rootEnumeration L ι` is one (`Polynomial.isRootEnumeration_rootEnumeration`); otherwise it is an
-unspecified family. It numbers the roots of `f` once and for all, so that data indexed by `ι` can
-be attached to the roots of `f`. -/
+/-- *A chosen root enumeration.* When {lean}`f` has a root enumeration in {lean}`L` indexed by
+{lean}`ι`, {lean}`f.rootEnumeration L ι` is one
+({forward}`Polynomial.isRootEnumeration_rootEnumeration`); otherwise it is an unspecified family. It
+numbers the roots of {lean}`f` once and for all, so that data indexed by {lean}`ι` can be attached
+to the roots of {lean}`f`. -/
 noncomputable def rootEnumeration (f : R[X]) : ι → L :=
   Classical.epsilon (IsRootEnumeration f)
 
-/-- If `f` has a root enumeration in `L` indexed by `ι`, then the chosen one is a root
-enumeration. -/
+/-- If {lean}`f` has a root enumeration in {lean}`L` indexed by {lean}`ι`, then the chosen one is a
+root enumeration. -/
 theorem isRootEnumeration_rootEnumeration (h : ∃ x : ι → L, IsRootEnumeration f x) :
     IsRootEnumeration f (f.rootEnumeration L ι) :=
   Classical.epsilon_spec h
 
-/-- If the image of `f` in `L` splits and has degree `Fintype.card ι`, then the chosen family
-`f.rootEnumeration L ι` is a root enumeration. -/
+/-- If the image of {lean}`f` in {lean}`L` splits and has degree {lean}`Fintype.card ι`, then the
+chosen family {lean}`f.rootEnumeration L ι` is a root enumeration. -/
 theorem isRootEnumeration_rootEnumeration_of_splits (hs : (f.map (algebraMap R L)).Splits)
     (hdeg : (f.map (algebraMap R L)).natDegree = Fintype.card ι) :
     IsRootEnumeration f (f.rootEnumeration L ι) :=
@@ -284,11 +299,11 @@ theorem isRootEnumeration_rootEnumeration_of_splits (hs : (f.map (algebraMap R L
 
 namespace IsRootEnumeration
 
-/-- **Vieta's formulas, read through a root enumeration.** If `x` enumerates the roots in `L` of
-`f` and has at least as many entries as the degree of the image of `f` in `L`, then for every
-`k ≤ Fintype.card ι` the leading coefficient of the mapped polynomial times the `k`-th elementary
-symmetric polynomial evaluated at `x` is `(-1) ^ k` times the coefficient of `f` in degree
-`Fintype.card ι - k`. -/
+/-- *Vieta's formulas, read through a root enumeration.* If {lean}`x` enumerates the roots in
+{lean}`L` of {lean}`f` and has at least as many entries as the degree of the image of {lean}`f` in
+{lean}`L`, then for every {lean}`k ≤ Fintype.card ι` the leading coefficient of the mapped
+polynomial times the {lean}`k`-th elementary symmetric polynomial evaluated at {lean}`x` is
+$`(-1)^k` times the coefficient of {lean}`f` in degree {lean}`Fintype.card ι - k`. -/
 theorem leadingCoeff_map_mul_aeval_esymm_eq_coeff (hx : IsRootEnumeration f x)
     (hdeg : (f.map (algebraMap R L)).natDegree ≤ Fintype.card ι) {k : ℕ}
     (hk : k ≤ Fintype.card ι) :
@@ -306,10 +321,11 @@ theorem leadingCoeff_map_mul_aeval_esymm_eq_coeff (hx : IsRootEnumeration f x)
       rw [← mul_pow]; simp
     _ = (-1) ^ k * (g.leadingCoeff * (-1) ^ k * (univ.val.map x).esymm k) := by ring
 
-/-- **Vieta's formulas, read through a root enumeration of a monic polynomial.** If `x` enumerates
-the roots in `L` of the monic polynomial `f` with `f.natDegree ≤ Fintype.card ι`, then for every
-`k ≤ Fintype.card ι` the `k`-th elementary symmetric polynomial evaluated at `x` is `(-1) ^ k`
-times the coefficient of `f` in degree `Fintype.card ι - k`. -/
+/-- *Vieta's formulas, read through a root enumeration of a monic polynomial.* If {lean}`x`
+enumerates the roots in {lean}`L` of the monic polynomial {lean}`f` with
+{lean}`f.natDegree ≤ Fintype.card ι`, then for every {lean}`k ≤ Fintype.card ι` the {lean}`k`-th
+elementary symmetric polynomial evaluated at {lean}`x` is $`(-1)^k` times the coefficient of
+{lean}`f` in degree {lean}`Fintype.card ι - k`. -/
 theorem aeval_esymm_eq_coeff (hx : IsRootEnumeration f x) (hf : f.Monic)
     (hdeg : f.natDegree ≤ Fintype.card ι) {k : ℕ} (hk : k ≤ Fintype.card ι) :
     MvPolynomial.aeval x (MvPolynomial.esymm ι R k) =
@@ -326,26 +342,27 @@ section CommRing
 variable {R L ι : Type*} [CommRing R] [CommRing L] [IsDomain L] [Algebra R L] [Fintype ι]
   {f : R[X]} {x : ι → L}
 
-/-- The entries of an enumeration are exactly the roots of `f` in `L`. -/
+/-- The entries of an enumeration are exactly the roots of {lean}`f` in {lean}`L`. -/
 theorem IsRootEnumeration.range_eq_rootSet (hx : IsRootEnumeration f x) :
     Set.range x = f.rootSet L := by
   ext a
   rw [mem_rootSet', ← mem_aroots', aroots_def, isRootEnumeration_iff.mp hx]
   simp
 
-/-- A numbering of the root set by `Fin f.natDegree` enumerates the whole mapped root multiset.
-No separability or nonvanishing assumption is needed. If base change annihilates `f`, its root
-set is empty, so such a numbering can only exist in degree zero. -/
+/-- A numbering of the root set by {lean}`Fin f.natDegree` enumerates the whole mapped root
+multiset. No separability or nonvanishing assumption is needed. If base change annihilates
+{lean}`f`, its root set is empty, so such a numbering can only exist in degree zero. -/
 theorem isRootEnumeration_numbering (e : Fin f.natDegree ≃ f.rootSet L) :
     IsRootEnumeration f (fun i ↦ (e i : L)) :=
   isRootEnumeration_of_injective (Subtype.val_injective.comp e.injective)
     (fun i ↦ (mem_aroots'.trans mem_rootSet'.symm).mpr (e i).property)
     (by simpa using natDegree_map_le)
 
-/-- **Enumerations from the base ring.** If `R → L` is injective, the images in `L` of a family
-`d : ι → R` enumerate the roots of a monic `f` with `f.natDegree ≤ Fintype.card ι` exactly when
-`f = ∏ i, (X - C (d i))`. For instance, a real polynomial has a real enumeration of its complex
-roots exactly when it is the product of the corresponding real linear factors. -/
+/-- *Enumerations from the base ring.* If $`R \to L` is injective, the images in {lean}`L` of a
+family $`d : \iota \to R` enumerate the roots of a monic {lean}`f` with
+{lean}`f.natDegree ≤ Fintype.card ι` exactly when {lean}`f = ∏ i, (X - C (d i))`. For instance, a
+real polynomial has a real enumeration of its complex roots exactly when it is the product of the
+corresponding real linear factors. -/
 theorem Monic.isRootEnumeration_algebraMap_comp_iff (hf : f.Monic)
     (hdeg : f.natDegree ≤ Fintype.card ι) (hinj : Function.Injective (algebraMap R L))
     {d : ι → R} : f.IsRootEnumeration (algebraMap R L ∘ d) ↔ f = ∏ i, (X - C (d i)) := by
@@ -365,41 +382,42 @@ section Field
 variable {R E ι : Type*} [CommSemiring R] [Field E] [Algebra R E] [Fintype ι] {f : R[X]}
   {y : ι → E}
 
-/-- **Root enumerations in an algebraically closed field.** Any polynomial `f` has a root
-enumeration in any algebraically closed field `E`, indexed by any finite type with as many elements
-as the degree of its image in `E`. -/
+/-- *Root enumerations in an algebraically closed field.* Any polynomial {lean}`f` has a root
+enumeration in any algebraically closed field {lean}`E`, indexed by any finite type with as many
+elements as the degree of its image in {lean}`E`. -/
 theorem exists_isRootEnumeration [IsAlgClosed E]
     (hdeg : (f.map (algebraMap R E)).natDegree = Fintype.card ι) :
     ∃ y : ι → E, IsRootEnumeration f y :=
   (exists_isRootEnumeration_iff_splits hdeg).2 (IsAlgClosed.splits _)
 
-/-- **Root enumerations of a monic polynomial in an algebraically closed field.** A monic
-polynomial `f` has a root enumeration in any algebraically closed field `E`, indexed by any finite
-type with `f.natDegree` elements. -/
+/-- *Root enumerations of a monic polynomial in an algebraically closed field.* A monic polynomial
+{lean}`f` has a root enumeration in any algebraically closed field {lean}`E`, indexed by any finite
+type with {lean}`f.natDegree` elements. -/
 theorem Monic.exists_isRootEnumeration [IsAlgClosed E] (hf : f.Monic)
     (hdeg : f.natDegree = Fintype.card ι) : ∃ y : ι → E, IsRootEnumeration f y :=
   Polynomial.exists_isRootEnumeration (by rw [hf.natDegree_map, hdeg])
 
-/-- In an algebraically closed field `E`, the chosen enumeration `f.rootEnumeration E ι` of the
-roots of a monic polynomial `f` with `f.natDegree` equal to the size of `ι` is a root
-enumeration. -/
+/-- In an algebraically closed field {lean}`E`, the chosen enumeration {lean}`f.rootEnumeration E ι`
+of the roots of a monic polynomial {lean}`f` with {lean}`f.natDegree` equal to the size of {lean}`ι`
+is a root enumeration. -/
 theorem Monic.isRootEnumeration_rootEnumeration [IsAlgClosed E] (hf : f.Monic)
     (hdeg : f.natDegree = Fintype.card ι) : IsRootEnumeration f (f.rootEnumeration E ι) :=
   Polynomial.isRootEnumeration_rootEnumeration (hf.exists_isRootEnumeration hdeg)
 
-/-- **An enumeration is injective exactly when the polynomial is separable.** If `y` enumerates
-the roots in the field `E` of a polynomial `f` whose image in `E` is nonzero, and has at least as
-many entries as the degree of that image, then `y` is injective if and only if the image of `f` in
-`E` is separable. -/
+/-- *An enumeration is injective exactly when the polynomial is separable.* If {lean}`y` enumerates
+the roots in the field {lean}`E` of a polynomial {lean}`f` whose image in {lean}`E` is nonzero, and
+has at least as many entries as the degree of that image, then {lean}`y` is injective if and only if
+the image of {lean}`f` in {lean}`E` is separable. -/
 theorem IsRootEnumeration.injective_iff_separable_map (hy : IsRootEnumeration f y)
     (hdeg : (f.map (algebraMap R E)).natDegree ≤ Fintype.card ι)
     (hf : f.map (algebraMap R E) ≠ 0) :
     Function.Injective y ↔ (f.map (algebraMap R E)).Separable :=
   hy.injective_iff_nodup_roots.trans (nodup_roots_iff_of_splits hf (hy.splits hdeg))
 
-/-- **An enumeration is injective exactly when the polynomial is separable**, over a base field:
-if `x` enumerates in any domain `L` the roots of a nonzero polynomial `g` over `K` and has at least
-`g.natDegree` entries, then `x` is injective if and only if `g` is separable. -/
+/-- *An enumeration is injective exactly when the polynomial is separable*, over a base field: if
+{lean}`x` enumerates in any domain {lean}`L` the roots of a nonzero polynomial {lean}`g` over
+{lean}`K` and has at least {lean}`g.natDegree` entries, then {lean}`x` is injective if and only if
+{lean}`g` is separable. -/
 theorem IsRootEnumeration.injective_iff_separable {K L : Type*} [Field K] [CommRing L] [IsDomain L]
     [Algebra K L] {g : K[X]} {x : ι → L} (hx : IsRootEnumeration g x)
     (hdeg : g.natDegree ≤ Fintype.card ι) (hg : g ≠ 0) :

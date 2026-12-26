@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Weighted coefficient bounds for sums
 
@@ -34,7 +36,7 @@ theorem norm_coeff_add_mul_pow_le_max (hc : 0 ≤ c) (m : ℕ) :
   rw [map_add, ← max_mul_of_nonneg _ _ (pow_nonneg hc m)]
   exact mul_le_mul_of_nonneg_right (IsUltrametricDist.isNonarchimedean_norm _ _) (pow_nonneg hc m)
 
-/-- A common bound for the weighted coefficients of degree `n` of finitely many series also
+/-- A common bound for the weighted coefficients of degree {lean}`n` of finitely many series also
 bounds that of their sum in an ultrametric ring, including the empty sum. -/
 theorem norm_coeff_sum_mul_pow_le {ι : Type*} (s : Finset ι)
     (F : ι → _root_.PowerSeries R) (n : ℕ) {A : ℝ} (hA : 0 ≤ A)

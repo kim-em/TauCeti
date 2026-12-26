@@ -12,20 +12,23 @@ import Mathlib.RingTheory.Fintype
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.AdjoinRoot.Card
 
+set_option doc.verso true
+
 /-!
 # Polynomial order in the quotient ring
 
-The order of `f` is the multiplicative order of the class of `X` modulo `f`. Over a finite
+The order of $`f` is the multiplicative order of the class of $`X` modulo $`f`. Over a finite
 commutative ring, the order is positive precisely when the constant coefficient is a unit.
-For degree `m > 0`, the upper bound `q ^ m - 1` from Lemma 3.1 of Lidl and Niederreiter,
-*Finite Fields*, holds even for rings with zero divisors, where `q` is the size of the ring.
+For degree $`m > 0`, the upper bound $`q^m - 1` from Lemma 3.1 of Lidl and Niederreiter,
+_Finite Fields_, holds even for rings with zero divisors, where $`q` is the size of the ring.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- The order of `f` is the multiplicative order of the class of `X` modulo `f`. -/
+/-- The order of {lean}`f` is the multiplicative order of the class of {name}`X` modulo {lean}`f`.
+-/
 theorem order_eq_orderOf_root {R : Type*} [CommRing R] (f : R[X]) :
     f.order = orderOf (AdjoinRoot.root f) := by
   apply Nat.dvd_right_iff_eq.mp
@@ -49,8 +52,8 @@ does. -/
   rw [order_eq_zero_iff_not_isUnit_coeff_zero, isUnit_iff_mem_nonZeroDivisors_of_finite,
     mem_nonZeroDivisors_iff_ne_zero, not_ne_iff]
 
-/-- Over a finite commutative ring of size `q`, a polynomial of degree `m > 0` has order
-at most `q ^ m - 1`, including when the constant coefficient vanishes. -/
+/-- Over a finite commutative ring of size $`q`, a polynomial of degree $`m > 0` has order
+at most $`q^m - 1`, including when the constant coefficient vanishes. -/
 theorem order_le_card_pow_sub_one (hm : 0 < f.natDegree) :
     f.order ≤ Nat.card R ^ f.natDegree - 1 := by
   rcases subsingleton_or_nontrivial R with h | h

@@ -47,7 +47,7 @@ map of $`g` and $`h` on these degree bounds, in the explicit form consumed by He
 * {forward}`Polynomial.mem_degreeLT_iff_natDegree_lt`: membership in $`R[X]_n` for positive $`n` is
   $`\operatorname{natDegree} < n`.
 * {forward}`Polynomial.modByMonic_mem_degreeLT`, {forward}`Polynomial.divByMonic_mem_degreeLT`:
-  where `%ₘ` and `/ₘ` land.
+  where {kw (of := Polynomial.«term_%ₘ_»)}`%ₘ` and {kw (of := Polynomial.«term_/ₘ_»)}`/ₘ` land.
 * {forward}`Polynomial.coeff_modByMonic_eq_sum`: below the degree bound $`n`, the coefficients of
   $`p \mathbin{\%_{m}} g` are those of $`p` combined with those of the remainders
   $`X^l \mathbin{\%_{m}} g`, $`l < n`.
@@ -107,7 +107,8 @@ The division lemmas are adapted from Michael Stoll's EllipticCurves
 ([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
 [66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea], file
 [EllipticCurves/Mathlib/Basic.lean][Basic] lines 629-690, where these are collected as Mathlib-bound
-prerequisites of the resultant description of the norm on `AdjoinRoot`. The source targets Lean
+prerequisites of the resultant description of the norm on
+{name (scope := "Mathlib.RingTheory.AdjoinRoot")}`AdjoinRoot`. The source targets Lean
 v4.32.0; this is a forward port, and the proofs of
 {forward (full := Polynomial.Monic.modByMonic_mul_add)}`Monic.modByMonic_mul_add` and
 {forward (full := Polynomial.Monic.divByMonic_mul_add)}`Monic.divByMonic_mul_add` are restated over
@@ -169,9 +170,9 @@ theorem map_mem_degreeLT {S : Type*} [Semiring S] (φ : R →+* S) {n : ℕ} {f 
   mem_degreeLT.2 (degree_map_le.trans_lt (mem_degreeLT.1 hf))
 
 /-! Mathlib builds {name}`Polynomial.degreeLTEquiv` and {name}`Polynomial.monicEquivDegreeLT` as
-anonymous structure instances and states no `apply` or `symm_apply` lemma for either. The next four
-lemmas supply these component lemmas once, so that proofs rewrite with named equations instead of
-unfolding the two definitions. -/
+anonymous structure instances and states no {lit}`apply` or {lit}`symm_apply` lemma for either. The
+next four lemmas supply these component lemmas once, so that proofs rewrite with named equations
+instead of unfolding the two definitions. -/
 
 /-- {name}`Polynomial.degreeLTEquiv` reads off coefficients. -/
 @[simp]

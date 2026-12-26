@@ -12,28 +12,31 @@ import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.RingTheory.Polynomial.TensorProduct
 import TauCeti.RingTheory.Polynomial.Truncated.Basic
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-valued polynomial laws along lines with nilpotent slope
 
-Let `f : M →ₚₗ[A] A` be a scalar-valued polynomial law over a commutative ring `A`. Its values on
-a line `a + X • b` over a polynomial ring `S[X]` form a polynomial in `X`, which is determined by
-its classes modulo all the powers `X^(k+1)`. In the quotient `S[X]/(X^(k+1))` the class of `X` is
-a nilpotent scalar. Hence identities between values of scalar-valued laws on lines `a + t • b`
-that hold for every nilpotent scalar `t`, after every change of coefficient algebra, hold at
-`t = 1`.
+Let $`f` (a polynomial law from $`M` to $`A`) be a scalar-valued polynomial law over a commutative
+ring $`A`. Its values on a line $`a + X \cdot b` over a polynomial ring $`S[X]` form a polynomial in
+$`X`, which is determined by its classes modulo all the powers $`X^{k+1}`. In the quotient
+$`S[X]/(X^{k+1})` the class of $`X` is a nilpotent scalar. Hence identities between values of
+scalar-valued laws on lines $`a + t \cdot b` that hold for every nilpotent scalar $`t`, after every
+change of coefficient algebra, hold at $`t = 1`.
 
-This is the usual way of extending an identity proved for units to arbitrary elements: if `t` is
-nilpotent then `1 + t • b` is a unit.
+This is the usual way of extending an identity proved for units to arbitrary elements: if $`t` is
+nilpotent then $`1 + t \cdot b` is a unit.
 
 ## Main declarations
 
-* `PolynomialLaw.apply_rid_toFun_rTensor_C_add_X_smul`: along an algebra map `ψ : S[X] → T`, the
-  value of a scalar-valued law on the line `a + X • b` goes to its value on the line through the
-  images of `a` and `b` with slope `ψ X`.
-* `PolynomialLaw.toFun_add_eq_of_forall_isNilpotent`: if `f` on the line `a₁ + t • b₁` agrees
-  with `g` on the line `a₂ + t • b₂` for every nilpotent scalar `t` of every coefficient algebra
-  under `S`, then `f(a₁ + b₁) = g(a₂ + b₂)`.
+* {forward}`PolynomialLaw.apply_rid_toFun_rTensor_C_add_X_smul`: along an algebra map
+  $`\psi : S[X] \to T`, the value of a scalar-valued law on the line $`a + X \cdot b` goes to its
+  value on the line through the images of $`a` and $`b` with slope $`\psi X`.
+* {forward}`PolynomialLaw.toFun_add_eq_of_forall_isNilpotent`: if $`f` on the line
+  $`a_1 + t \cdot b_1` agrees with $`g` on the line $`a_2 + t \cdot b_2` for every nilpotent scalar
+  $`t` of every coefficient algebra under $`S`, then $`f(a_1 + b_1) = g(a_2 + b_2)`.
 -/
 
 public section
@@ -44,9 +47,9 @@ namespace PolynomialLaw
 
 universe u v
 
-/-- Along an algebra map `ψ : S[X] →ₐ[A] T`, the value of a scalar-valued polynomial law on the
-line `a + X • b` over `S[X]` goes to its value on the line through the images of `a` and `b` with
-slope `ψ X`. -/
+/-- Along an algebra map {lean}`ψ : S[X] →ₐ[A] T`, the value of a scalar-valued polynomial law on
+the line $`a + X \cdot b` over $`S[X]` goes to its value on the line through the images of {lean}`a`
+and {lean}`b` with slope {lean}`ψ X`. -/
 theorem apply_rid_toFun_rTensor_C_add_X_smul {A : Type*} [CommSemiring A] {M : Type*}
     [AddCommMonoid M] [Module A M] (f : M →ₚₗ[A] A) {S T : Type*} [CommSemiring S] [Algebra A S]
     [CommSemiring T] [Algebra A T] (ψ : S[X] →ₐ[A] T) (a b : S ⊗[A] M) :
@@ -61,9 +64,10 @@ theorem apply_rid_toFun_rTensor_C_add_X_smul {A : Type*} [CommSemiring A] {M : T
 
 variable {A : Type u} [CommRing A] {M : Type*} [AddCommMonoid M] [Module A M]
 
-/-- Two scalar-valued polynomial laws satisfy `f(a₁ + b₁) = g(a₂ + b₂)` if, after every change of
-coefficients `φ : S →ₐ[A] T`, the value of `f` on the line `a₁ + t • b₁` equals the value of `g`
-on the line `a₂ + t • b₂` at every nilpotent `t ∈ T`. -/
+/-- Two scalar-valued polynomial laws satisfy $`f(a_1 + b_1) = g(a_2 + b_2)` if, after every change
+of coefficients $`\varphi` (an $`A`-algebra homomorphism from $`S` to $`T`), the value of {lean}`f`
+on the line $`a_1 + t \cdot b_1` equals the value of {lean}`g` on the line $`a_2 + t \cdot b_2` at
+every nilpotent $`t \in T`. -/
 theorem toFun_add_eq_of_forall_isNilpotent (f g : M →ₚₗ[A] A) {S : Type v} [CommSemiring S]
     [Algebra A S] {a₁ b₁ a₂ b₂ : S ⊗[A] M}
     (h : ∀ (T : Type v) [CommRing T] [Algebra A T] (φ : S →ₐ[A] T) (t : T), IsNilpotent t →

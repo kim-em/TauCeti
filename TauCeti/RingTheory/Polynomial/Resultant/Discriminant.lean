@@ -22,121 +22,134 @@ import TauCeti.RingTheory.Polynomial.Localization
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.RingTheory.PowerBasis
 public import TauCeti.RingTheory.Polynomial.RootEnumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of a polynomial as a product over pairs of roots
 
-Mathlib defines `Polynomial.discr f` as the determinant of `f.sylvesterDeriv`, corrected by the
-sign `(-1) ^ (n * (n - 1) / 2)` with `n = f.natDegree`. The division-free relation is that the
-resultant of `f` and `f.derivative` equals this sign times `f.leadingCoeff * f.discr`
-(`Polynomial.resultant_deriv`). What that definition does not say is what the discriminant
+Mathlib defines {name}`Polynomial.discr` of $`f` as the determinant of
+{name}`Polynomial.sylvesterDeriv` of $`f`, corrected by the sign
+$`(-1)^{n \cdot (n - 1) / 2}` with $`n = \operatorname{natDegree}(f)`. The division-free relation is
+that the resultant of $`f` and {name}`Polynomial.derivative` of $`f` equals this
+sign times $`\operatorname{leadingCoeff}(f) \cdot \operatorname{discr}(f)`
+({name}`Polynomial.resultant_deriv`). What that definition does not say is what the discriminant
 measures. This file proves the classical root-product formula
 
-`(∏ i, (X - C (r i))).discr = ∏ i, ∏ j ∈ Ioi i, (r i - r j) ^ 2`
+$$`\operatorname{discr}\Big(\prod_i (X - C(r_i))\Big) = \prod_i \prod_{j > i} (r_i - r_j)^2`
 
-for a family of roots `r : Fin n → R` over an arbitrary commutative ring, together with the
-consequences that read the formula: base change, and the criterion for a monic polynomial to be
-separable. It also gives the coefficient formula for the discriminant of a quartic. The
-depressed specialization of that formula is used to compare a quartic with its cubic resolvent.
+for a family of roots $`r : \operatorname{Fin}(n) \to R` over an arbitrary commutative ring,
+together with the consequences that read the formula: base change, and the criterion for a monic
+polynomial to be separable. It also gives the coefficient formula for the discriminant of a quartic.
+The depressed specialization of that formula is used to compare a quartic with its cubic resolvent.
 
 ## Main results
 
-* `Polynomial.discr_prod_X_sub_C`, `Polynomial.discr_prod_X_sub_C_eq_sq`: the root-product
-  formula, in its squared-product form and in the form `discr = δ ^ 2` for the Vandermonde-like
-  product `δ = ∏_{i < j} (rᵢ - rⱼ)`. The second is the shape the discriminant test for
+* {forward}`Polynomial.discr_prod_X_sub_C`, {forward}`Polynomial.discr_prod_X_sub_C_eq_sq`: the
+  root-product formula, in its squared-product form and in the form
+  $`\operatorname{discr} = \delta^2` for the Vandermonde-like product
+  $`\delta = \prod_{i < j} (r_i - r_j)`. The second is the shape the discriminant test for
   containment in the alternating group is stated with, since a Galois automorphism permutes the
-  roots and multiplies `δ` by the sign of that permutation.
-* `Polynomial.discr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq`: the formula for any
+  roots and multiplies $`\delta` by the sign of that permutation.
+* {forward}`Polynomial.discr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq`: the formula for any
   degree-sized root enumeration, retaining the leading-coefficient factor.
-* `Polynomial.Monic.discr_eq_prod_roots_sub_sq`: the same formula for a monic polynomial,
-  written against a numbering `r : Fin f.natDegree → L` of its root multiset over an extension.
-* `TauCeti.discrSqrt`, `TauCeti.discrSqrt_ne_zero`, `Polynomial.Monic.discrSqrt_sq`: the product
-  of the differences of a numbering of the distinct roots, its nonvanishing, and the fact that
-  its square is the discriminant for a monic polynomial with such a numbering.
-* `TauCeti.algebraMap_discr_eq_leadingCoeff_pow_mul_discrSqrt_sq`: for a degree-sized root
-  numbering over a domain, the discriminant is the root-difference square times the indicated
-  power of the leading coefficient, with an arbitrary commutative coefficient ring.
-* `TauCeti.leadingCoeff_pow_mul_discrSqrt_sq`: the corresponding scaled root-difference product
-  is a square root of the discriminant, including degree zero and annihilating base change.
-* `Polynomial.Monic.discr_eq_neg_one_pow_mul_resultant_deriv`: for a monic polynomial, the
-  discriminant is `(-1) ^ (n * (n - 1) / 2)` times the resultant of `f` and its derivative.
-* `Polynomial.Monic.prod_roots_eval_derivative`: the product of the derivative over the root
-  multiset, which is the discriminant up to the same sign. This is the shape in which the
+* {forward}`Polynomial.Monic.discr_eq_prod_roots_sub_sq`: the same formula for a monic polynomial,
+  written against a numbering $`r : \operatorname{Fin}(\operatorname{natDegree}(f)) \to L` of its
+  root multiset over an extension.
+* {forward}`TauCeti.discrSqrt`, {forward}`TauCeti.discrSqrt_ne_zero`,
+  {forward}`Polynomial.Monic.discrSqrt_sq`: the product of the differences of a numbering of the
+  distinct roots, its nonvanishing, and the fact that its square is the discriminant for a monic
+  polynomial with such a numbering.
+* {forward}`TauCeti.algebraMap_discr_eq_leadingCoeff_pow_mul_discrSqrt_sq`: for a degree-sized root
+  numbering over a domain, the discriminant is the root-difference square times the indicated power
+  of the leading coefficient, with an arbitrary commutative coefficient ring.
+* {forward}`TauCeti.leadingCoeff_pow_mul_discrSqrt_sq`: the corresponding scaled root-difference
+  product is a square root of the discriminant, including degree zero and annihilating base change.
+* {forward}`Polynomial.Monic.discr_eq_neg_one_pow_mul_resultant_deriv`: for a monic polynomial, the
+  discriminant is $`(-1)^{n(n-1)/2}` times the resultant of $`f` and its derivative.
+* {forward}`Polynomial.Monic.prod_roots_eval_derivative`: the product of the derivative over the
+  root multiset, which is the discriminant up to the same sign. This is the shape in which the
   discriminant of a minimal polynomial is a norm. For a non-monic polynomial of positive degree,
-  `Polynomial.leadingCoeff_pow_mul_prod_roots_eval_derivative` keeps track of the leading
+  {forward}`Polynomial.leadingCoeff_pow_mul_prod_roots_eval_derivative` keeps track of the leading
   coefficient.
-* `Polynomial.Monic.discr_mul`: the product formula for discriminants, with the square of the
-  resultant as its cross term.
-* `Polynomial.discr_prod_of_monic`: the same formula for a finite product of monic polynomials,
-  with the pairwise resultants as cross terms.
-* `Polynomial.discr_X_pow_sub_C`: the discriminant of a binomial `X ^ n - C a`.
-* `TauCeti.not_isSquare_discr_X_pow_five_sub_C`: the discriminant `3125a⁴` of a pure quintic
-  `X ^ 5 - C a` over `ℚ` with `a ≠ 0` is not a square.
-* `TauCeti.discr_C_mul`, `TauCeti.isSquare_discr_iff_mem_range`: the scaling law and
-  square-root criterion for a not-necessarily-monic polynomial. Scaling holds over an integral
+* {forward}`Polynomial.Monic.discr_mul`: the product formula for discriminants, with the square of
+  the resultant as its cross term.
+* {forward}`Polynomial.discr_prod_of_monic`: the same formula for a finite product of monic
+  polynomials, with the pairwise resultants as cross terms.
+* {forward}`Polynomial.discr_X_pow_sub_C`: the discriminant of a binomial $`X^n - C(a)`.
+* {forward}`TauCeti.not_isSquare_discr_X_pow_five_sub_C`: the discriminant $`3125a^4` of a pure
+  quintic $`X^5 - C(a)` over {lean}`ℚ` with $`a \neq 0` is not a square.
+* {forward}`TauCeti.discr_C_mul`, {forward}`TauCeti.isSquare_discr_iff_mem_range`: the scaling law
+  and square-root criterion for a not-necessarily-monic polynomial. Scaling holds over an integral
   domain; the square-root criterion uses a base field and a domain containing the roots.
-* `Polynomial.discr_map_of_natDegree_eq`, `Polynomial.Monic.discr_map`: base change whenever the
-  degree is preserved, with monicity as a convenient sufficient condition.
-* `Polynomial.Monic.isUnit_discr_iff`, `Polynomial.Monic.discr_ne_zero_iff`,
-  `Polynomial.Monic.discr_ne_zero_iff_separable_map`: a monic polynomial is separable exactly
-  when its discriminant is a unit; over a field that reads `discr f ≠ 0`, and over a domain the
-  correct statement passes to the fraction field.
-* `Polynomial.Monic.squarefree_of_discr_ne_zero`: over a domain, a monic polynomial with nonzero
-  discriminant is squarefree.
-* `Polynomial.discr_ne_zero_iff`: over a field, a nonzero polynomial that need not be monic is
-  separable exactly when its discriminant is nonzero.
-* `Multiset.prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr`: for a multiset `R` over a
-  commutative ring, the discriminant of `∏_{w ∈ R} (X - w)` is up to sign the product
-  `∏_{w ∈ R} ∏_{u ∈ R ∖ w} (w - u)` of the differences.
-* `Multiset.discr_prod_X_sub_C_eq_zero_of_not_nodup`: over a commutative ring, that discriminant
-  vanishes when `R` has a repeated element.
-* `Multiset.discr_prod_X_sub_C_ne_zero_iff`: over an integral domain, that discriminant vanishes
-  exactly when `R` has a repeated element.
-* `Finset.prod_prod_erase_sub_eq_neg_one_pow_mul_discr`: the same product formula for
-  `∏_{w ∈ s} (X - g w)`, indexed by a finite set.
-* `Squarefree.discr_ne_zero`, `Squarefree.resultant_derivative_ne_zero`: a squarefree polynomial
-  over a domain whose polynomials form a decomposition monoid and whose fraction field is perfect
-  (such as a GCD domain of characteristic zero) has nonzero discriminant, and nonzero resultant with
-  its derivative.
-* `Polynomial.separable_map_iff_map_discr_ne_zero`,
-  `Polynomial.separable_map_zmod_iff_not_dvd_discr`,
-  `Polynomial.Monic.separable_map_zmod_iff_not_dvd_discr`: the same criterion read along a ring
-  homomorphism into a field, and its specialization to reduction of an integral polynomial modulo
-  a prime not dividing the leading coefficient, in particular of a monic one.
-* `Polynomial.Monic.resultant_deriv_eq_zero_iff`: over a field, the resultant of a monic
+* {forward}`Polynomial.discr_map_of_natDegree_eq`, {forward}`Polynomial.Monic.discr_map`: base
+  change whenever the degree is preserved, with monicity as a convenient sufficient condition.
+* {forward}`Polynomial.Monic.isUnit_discr_iff`, {forward}`Polynomial.Monic.discr_ne_zero_iff`,
+  {forward}`Polynomial.Monic.discr_ne_zero_iff_separable_map`: a monic polynomial is separable
+  exactly when its discriminant is a unit; over a field that reads
+  $`\operatorname{discr}(f) \neq 0`, and over a domain the correct statement passes to the fraction
+  field.
+* {forward}`Polynomial.Monic.squarefree_of_discr_ne_zero`: over a domain, a monic polynomial with
+  nonzero discriminant is squarefree.
+* {forward}`Polynomial.discr_ne_zero_iff`: over a field, a nonzero polynomial that need not be monic
+  is separable exactly when its discriminant is nonzero.
+* {forward}`Multiset.prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr`: for a multiset
+  $`R` over a commutative ring, the discriminant of $`\prod_{w \in R} (X - w)` is up to
+  sign the product $`\prod_{w \in R} \prod_{u \in R \setminus w} (w - u)` of the differences.
+* {forward}`Multiset.discr_prod_X_sub_C_eq_zero_of_not_nodup`: over a commutative ring, that
+  discriminant vanishes when $`R` has a repeated element.
+* {forward}`Multiset.discr_prod_X_sub_C_ne_zero_iff`: over an integral domain, that discriminant
+  vanishes exactly when $`R` has a repeated element.
+* {forward}`Finset.prod_prod_erase_sub_eq_neg_one_pow_mul_discr`: the same product formula for
+  $`\prod_{w \in s} (X - g(w))`, indexed by a finite set.
+* {forward}`Squarefree.discr_ne_zero`, {forward}`Squarefree.resultant_derivative_ne_zero`: a
+  squarefree polynomial over a domain whose polynomials form a decomposition monoid and whose
+  fraction field is perfect (such as a GCD domain of characteristic zero) has nonzero discriminant,
+  and nonzero resultant with its derivative.
+* {forward}`Polynomial.separable_map_iff_map_discr_ne_zero`,
+  {forward}`Polynomial.separable_map_zmod_iff_not_dvd_discr`,
+  {forward}`Polynomial.Monic.separable_map_zmod_iff_not_dvd_discr`: the same criterion read along a
+  ring homomorphism into a field, and its specialization to reduction of an integral polynomial
+  modulo a prime not dividing the leading coefficient, in particular of a monic one.
+* {forward}`Polynomial.Monic.resultant_deriv_eq_zero_iff`: over a field, the resultant of a monic
   polynomial and its derivative vanishes exactly when the polynomial is not separable.
-* `Polynomial.discr_eq_discrim_of_degree_eq_two`: the discriminant of a quadratic is Mathlib's
-  `discrim` of its coefficients, `b ^ 2 - 4ac`, and
-  `Polynomial.Monic.discr_eq_discrim_of_natDegree_eq_two` is its monic case `b ^ 2 - 4c`.
-* `Cubic.toPoly_discr`: the two discriminants of a cubic with nonzero leading coefficient agree,
-  so that `Cubic.discr` and `Polynomial.discr` may be used interchangeably in degree three.
-* `Polynomial.discr_of_natDegree_eq_four`, `Polynomial.Monic.discr_of_natDegree_eq_four`,
-  `TauCeti.discr_depressedQuartic`: the coefficient formula for a quartic, its monic case and
-  its depressed specialization, used to compare quartic and resolvent discriminants and to
-  identify the discriminant of a binary quartic form.
-* `Algebra.discr_powerBasis_eq_minpoly_discr`: the algebra discriminant of a power basis agrees
-  with the polynomial discriminant of the minimal polynomial of its generator.
+* {forward}`Polynomial.discr_eq_discrim_of_degree_eq_two`: the discriminant of a quadratic is
+  Mathlib's {name}`discrim` of its coefficients, $`b^2 - 4ac`, and
+  {forward}`Polynomial.Monic.discr_eq_discrim_of_natDegree_eq_two` is its monic case $`b^2 - 4c`.
+* {forward}`Cubic.toPoly_discr`: the two discriminants of a cubic with nonzero leading coefficient
+  agree, so that {name}`Cubic.discr` and {name}`Polynomial.discr` may be used interchangeably in
+  degree three.
+* {forward}`Polynomial.discr_of_natDegree_eq_four`,
+  {forward}`Polynomial.Monic.discr_of_natDegree_eq_four`, {forward}`TauCeti.discr_depressedQuartic`:
+  the coefficient formula for a quartic, its monic case and its depressed specialization, used to
+  compare quartic and resolvent discriminants and to identify the discriminant of a binary quartic
+  form.
+* {forward}`Algebra.discr_powerBasis_eq_minpoly_discr`: the algebra discriminant of a power basis
+  agrees with the polynomial discriminant of the minimal polynomial of its generator.
 ## Implementation notes
 
 The root-product formula is a universal polynomial identity, so it is stated over an arbitrary
-commutative ring and proved by base change from `MvPolynomial (Fin n) ℤ`, which is a domain and
-over which the roots are the variables themselves.
+commutative ring and proved by base change from $`\mathbb{Z}[X_0, \ldots, X_{n-1}]`
+({name}`MvPolynomial` over {lean}`ℤ`), which is a domain and over which the roots are the variables
+themselves.
 
-The separability criterion is *not* a universal identity, and the failure is recorded here:
-`Polynomial.not_separable_X_pow_two_sub_one` shows that `X ^ 2 - 1` over `ℤ` has nonzero
-discriminant `4` and is not `Polynomial.Separable`. Over a domain the criterion is therefore
-formulated after passage to a fraction field.
+The separability criterion is _not_ a universal identity, and the failure is recorded here:
+{forward}`Polynomial.not_separable_X_pow_two_sub_one` shows that
+{lean}`(Polynomial.X ^ 2 - 1 : Polynomial ℤ)` over {lean}`ℤ` has nonzero discriminant $`4` and is
+not {name}`Polynomial.Separable`. Over a domain the criterion is therefore formulated after passage
+to a fraction field.
 
 The sign bookkeeping — folding the off-diagonal product over ordered pairs into a product over
-unordered pairs, and evaluating `∑ i, #(Ioi i)` as `n * (n - 1) / 2` — follows the corresponding
-step of `Algebra.discr_powerBasis_eq_prod''` in `Mathlib/RingTheory/Discriminant.lean`, and
-reuses the same lemma `Finset.prod_prod_Ioi_mul_eq_prod_prod_off_diag`. No Mathlib code is
-vendored.
+unordered pairs, and evaluating $`\sum_i \#\operatorname{Ioi}(i)` as $`n(n-1)/2` — follows the
+corresponding step of {name}`Algebra.discr_powerBasis_eq_prod''` in
+{module}`Mathlib.RingTheory.Discriminant`, and reuses the same lemma
+{name}`Finset.prod_prod_Ioi_mul_eq_prod_prod_off_diag`. No Mathlib code is vendored.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §3.3.2 and §6.3.
-* S. Lang, *Algebra*, third edition, Chapter IV, §8.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §3.3.2 and §6.3.
+* S. Lang, _Algebra_, third edition, Chapter IV, §8.
 -/
 
 public section
@@ -151,12 +164,12 @@ namespace Monic
 
 variable {R : Type*} [CommRing R]
 
-/-- For a monic polynomial, the resultant of `f` and `f.derivative`, taken at the degree bounds
-`f.natDegree` and `f.natDegree - 1` that the Sylvester matrix of the discriminant uses, is the
-discriminant up to the sign `(-1) ^ (n * (n - 1) / 2)`.
+/-- For a monic polynomial, the resultant of {lean}`f` and {lean}`f.derivative`, taken at the degree
+bounds {lean}`f.natDegree` and {lean}`f.natDegree - 1` that the Sylvester matrix of the discriminant
+uses, is the discriminant up to the sign $`(-1)^{n \cdot (n - 1) / 2}`.
 
-This is the monic case of `Polynomial.resultant_deriv`: the leading coefficient of that lemma is
-`1`, and its positive-degree hypothesis is unnecessary, the constant polynomial `1` being
+This is the monic case of {name}`Polynomial.resultant_deriv`: the leading coefficient of that lemma
+is $`1`, and its positive-degree hypothesis is unnecessary, the constant polynomial $`1` being
 covered. -/
 theorem resultant_deriv {f : R[X]} (hf : f.Monic) :
     f.resultant f.derivative f.natDegree (f.natDegree - 1) =
@@ -168,8 +181,9 @@ theorem resultant_deriv {f : R[X]} (hf : f.Monic) :
   · rw [Polynomial.resultant_deriv (natDegree_pos_iff_degree_pos.mp h), hf.leadingCoeff,
       mul_one]
 
-/-- The discriminant of a monic polynomial is, up to the sign `(-1) ^ (n * (n - 1) / 2)`, the
-resultant of `f` and `f.derivative` at the degree bounds `f.natDegree` and `f.natDegree - 1`. -/
+/-- The discriminant of a monic polynomial is, up to the sign $`(-1)^{n \cdot (n - 1) / 2}`, the
+resultant of {lean}`f` and {lean}`f.derivative` at the degree bounds {lean}`f.natDegree` and
+{lean}`f.natDegree - 1`. -/
 theorem discr_eq_neg_one_pow_mul_resultant_deriv {f : R[X]} (hf : f.Monic) :
     f.discr = (-1) ^ (f.natDegree * (f.natDegree - 1) / 2) *
       f.resultant f.derivative f.natDegree (f.natDegree - 1) := by
@@ -178,9 +192,9 @@ theorem discr_eq_neg_one_pow_mul_resultant_deriv {f : R[X]} (hf : f.Monic) :
 
 end Monic
 
-/-- **The discriminant of a binomial.** Over any commutative ring,
-`discr (X ^ n - C a) = (-1) ^ (n (n - 1) / 2) · nⁿ · (-a) ^ (n - 1)`; for `n = 0` both sides
-are `1`. -/
+/-- *The discriminant of a binomial.* Over any commutative ring,
+$`\operatorname{discr}(X^n - C(a)) = (-1)^{n (n - 1) / 2} \cdot n^n \cdot (-a)^{n - 1}`; for
+$`n = 0` both sides are $`1`. -/
 @[simp] theorem discr_X_pow_sub_C (a : R) (n : ℕ) :
     (X ^ n - C a).discr = (-1) ^ (n * (n - 1) / 2) * (n : R) ^ n * (-a) ^ (n - 1) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -205,8 +219,8 @@ end Polynomial
 
 namespace TauCeti
 
-/-- The discriminant `3125a⁴` of a pure quintic `X⁵ - a` over `ℚ`, with `a ≠ 0`, is not a
-square in `ℚ`. -/
+/-- The discriminant $`3125a^4` of a pure quintic $`X^5 - a` over $`\mathbb{Q}`, with $`a \ne 0`, is
+not a square in $`\mathbb{Q}`. -/
 theorem not_isSquare_discr_X_pow_five_sub_C {a : ℚ} (ha : a ≠ 0) :
     ¬ IsSquare (X ^ 5 - C a : ℚ[X]).discr := by
   rw [discr_X_pow_sub_C]
@@ -224,7 +238,7 @@ section Reindex
 
 variable {R S : Type*} [Semiring R] [Semiring S]
 
-/-- Mapping coefficients preserves `sylvesterDeriv` after transporting its degree-dependent
+/-- Mapping coefficients preserves {name}`sylvesterDeriv` after transporting its degree-dependent
 indices. -/
 theorem sylvesterDeriv_map {f : R[X]} (φ : R →+* S)
     (hdeg : (f.map φ).natDegree = f.natDegree) :
@@ -261,8 +275,8 @@ section Nonmonic
 
 variable {F : Type*} [CommRing F] [IsDomain F] {f : F[X]}
 
-/-- Over an integral domain, scaling a polynomial of degree `n` by a nonzero constant `a`
-scales its discriminant by `a ^ (2 * n - 2)`. -/
+/-- Over an integral domain, scaling a polynomial of degree $`n` by a nonzero constant {lean}`a`
+scales its discriminant by $`a^{2 \cdot n - 2}`. -/
 theorem _root_.TauCeti.discr_C_mul (a : F) (ha : a ≠ 0) :
     (C a * f).discr = a ^ (2 * f.natDegree - 2) * f.discr := by
   by_cases hdeg : f.natDegree = 0
@@ -310,8 +324,9 @@ theorem discr_map {f : R[X]} (hf : f.Monic) (φ : R →+* S) :
   nontriviality S
   exact discr_map_of_natDegree_eq φ (hf.natDegree_map φ)
 
-/-- The resultant of `f * g` against its derivative, at the natural degree bounds, is the product of
-the resultants `res(f, f')`, `res(f, g)`, `res(g, f)` and `res(g, g')` for monic `f` and `g` of
+/-- The resultant of $`f \cdot g` against its derivative, at the natural degree bounds, is the
+product of the resultants $`\operatorname{res}(f, f')`, $`\operatorname{res}(f, g)`,
+$`\operatorname{res}(g, f)` and $`\operatorname{res}(g, g')` for monic {lean}`f` and {lean}`g` of
 positive degree. -/
 private theorem resultant_mul_derivative_eq {f g : R[X]} (hf : f.Monic) (hg : g.Monic)
     (hf0 : f.natDegree ≠ 0) (hg0 : g.natDegree ≠ 0) :
@@ -418,7 +433,7 @@ end Monic
 
 /-- The discriminant of a finite product of monic polynomials is the product of their
 discriminants and the square of the product of their pairwise resultants. This is
-`Polynomial.Monic.discr_mul` iterated; the pairs are taken once each, ordered by the index. -/
+{name}`Polynomial.Monic.discr_mul` iterated; the pairs are taken once each, ordered by the index. -/
 theorem discr_prod_of_monic {ι : Type*} [LinearOrder ι] (s : Finset ι) (f : ι → R[X])
     (hf : ∀ i ∈ s, (f i).Monic) :
     (∏ i ∈ s, f i).discr =
@@ -447,11 +462,11 @@ theorem discr_prod_of_monic {ι : Type*} [LinearOrder ι] (s : Finset ι) (f : �
     rw [hnew, prod_congr rfl hold]
     ring
 
-/-! ### The root-product formula -/
+/-! # The root-product formula -/
 
-/-- For a polynomial of positive degree `n` that splits, the product of the derivative over the
-root multiset, scaled by `lc(f) ^ (n - 1)`, is `lc(f)` times the discriminant, up to the sign
-`(-1) ^ (n * (n - 1) / 2)`. -/
+/-- For a polynomial of positive degree $`n` that splits, the product of the derivative over the
+root multiset, scaled by $`lc(f)^{n - 1}`, is $`\operatorname{lc}(f)` times the discriminant, up to
+the sign $`(-1)^{n \cdot (n - 1) / 2}`. -/
 theorem leadingCoeff_pow_mul_prod_roots_eval_derivative [IsDomain R] {f : R[X]}
     (hf : 0 < f.degree) (hs : f.Splits) :
     f.leadingCoeff ^ (f.natDegree - 1) * (f.roots.map fun a ↦ eval a f.derivative).prod =
@@ -461,10 +476,10 @@ theorem leadingCoeff_pow_mul_prod_roots_eval_derivative [IsDomain R] {f : R[X]}
 
 namespace Monic
 
-/-- For a monic polynomial that splits, the product of the derivative over the root multiset is
-the discriminant, up to the sign `(-1) ^ (n * (n - 1) / 2)`. This is the monic case of
-`Polynomial.leadingCoeff_pow_mul_prod_roots_eval_derivative`, where the polynomial `1` of degree
-zero is also covered. After base change and identification of the roots with conjugates, this
+/-- For a monic polynomial that splits, the product of the derivative over the root multiset is the
+discriminant, up to the sign $`(-1)^{n \cdot (n - 1) / 2}`. This is the monic case of
+{name}`Polynomial.leadingCoeff_pow_mul_prod_roots_eval_derivative`, where the polynomial $`1` of
+degree zero is also covered. After base change and identification of the roots with conjugates, this
 yields the corresponding norm formula. -/
 theorem prod_roots_eval_derivative [IsDomain R] {f : R[X]} (hf : f.Monic)
     (hs : f.Splits) : (f.roots.map fun a ↦ eval a f.derivative).prod =
@@ -477,8 +492,8 @@ theorem prod_roots_eval_derivative [IsDomain R] {f : R[X]} (hf : f.Monic)
 
 end Monic
 
-/-- The root-product formula over an integral domain, where the resultant of `f` and its
-derivative may be evaluated over the roots of `f`. -/
+/-- The root-product formula over an integral domain, where the resultant of $`f` and its
+derivative may be evaluated over the roots of $`f`. -/
 private theorem discr_prod_X_sub_C_of_isDomain [IsDomain R] {n : ℕ} (r : Fin n → R) :
     (∏ i, (X - C (r i))).discr = ∏ i, ∏ j ∈ Ioi i, (r i - r j) ^ 2 := by
   classical
@@ -522,7 +537,7 @@ private theorem discr_prod_X_sub_C_of_isDomain [IsDomain R] {n : ℕ} (r : Fin n
   rw [hcard] at key
   exact ((isUnit_one.neg.pow (n * (n - 1) / 2)).mul_right_injective key)
 
-/-- **The root-product formula for the discriminant.** The discriminant of a product of linear
+/-- *The root-product formula for the discriminant.* The discriminant of a product of linear
 factors is the square of the Vandermonde-like product of the differences of the roots. This is a
 universal polynomial identity, so it holds over any commutative ring, with the roots repeated
 according to multiplicity. -/
@@ -539,9 +554,10 @@ theorem discr_prod_X_sub_C {n : ℕ} (r : Fin n → R) :
   rw [key, discr_prod_X_sub_C_of_isDomain]
   simp only [map_prod, map_pow, map_sub, hφ, MvPolynomial.eval₂Hom_X']
 
-/-- The root-product formula, in the form `discr f = δ ^ 2` for the product `δ` of the differences
-of the roots taken over pairs `i < j`. This is the form the discriminant test for containment in
-the alternating group reads: a permutation of the roots multiplies `δ` by its sign. -/
+/-- The root-product formula, in the form $`\operatorname{discr}(f) = \delta^2` for the product
+$`\delta` of the differences of the roots taken over pairs $`i < j`. This is the form the
+discriminant test for containment in the alternating group reads: a permutation of the roots
+multiplies $`\delta` by its sign. -/
 theorem discr_prod_X_sub_C_eq_sq {n : ℕ} (r : Fin n → R) :
     (∏ i, (X - C (r i))).discr = (∏ i, ∏ j ∈ Ioi i, (r i - r j)) ^ 2 := by
   rw [discr_prod_X_sub_C, ← Finset.prod_pow]
@@ -578,11 +594,11 @@ namespace Monic
 
 variable {R : Type*} [CommRing R]
 
-/-- **The root-product formula for a monic polynomial.** Number the roots of a monic `f` over an
-extension `L`, with multiplicity, as `r : Fin f.natDegree → L`. Then the discriminant of `f` is
-the square of the Vandermonde-like product of the differences of the roots. Numbering the whole
-root multiset by `Fin f.natDegree` already says that `f` splits over `L`, so no splitting
-hypothesis appears. -/
+/-- *The root-product formula for a monic polynomial.* Number the roots of a monic {lean}`f` over an
+extension {lean}`L`, with multiplicity, as {lean}`r : Fin f.natDegree → L`. Then the discriminant of
+{lean}`f` is the square of the Vandermonde-like product of the differences of the roots. Numbering
+the whole root multiset by {lean}`Fin f.natDegree` already says that {lean}`f` splits over
+{lean}`L`, so no splitting hypothesis appears. -/
 theorem discr_eq_prod_roots_sub_sq {L : Type*} [CommRing L] [IsDomain L]
     [Algebra R L] {f : R[X]} (hf : f.Monic) {r : Fin f.natDegree → L}
     (hr : (f.map (algebraMap R L)).roots = univ.val.map r) :
@@ -591,7 +607,7 @@ theorem discr_eq_prod_roots_sub_sq {L : Type*} [CommRing L] [IsDomain L]
     discr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq (isRootEnumeration_iff.mpr hr)
 
 /-- The root-product formula for a monic polynomial that splits after base change, written against
-a numbering `r : Fin n → L` of the root multiset with arbitrary cardinality `n`. -/
+a numbering {lean}`r : Fin n → L` of the root multiset with arbitrary cardinality {lean}`n`. -/
 private theorem discr_eq_prod_roots_sub_sq_of_splits {L : Type*}
     [CommRing L] [IsDomain L] [Algebra R L] {f : R[X]} (hf : f.Monic)
     (hs : (f.map (algebraMap R L)).Splits) {n : ℕ} {r : Fin n → L}
@@ -607,7 +623,7 @@ end Monic
 
 end Polynomial
 
-/-! ### The square root of the discriminant -/
+/-! # The square root of the discriminant -/
 
 namespace TauCeti
 
@@ -617,15 +633,16 @@ section Domain
 
 variable {F : Type*} [CommRing F] {E : Type*} [CommRing E] [IsDomain E] [Algebra F E] {f : F[X]}
 
-/-- The product `∏_{i < j} (rᵢ - rⱼ)` of the differences of the roots of `f` in `E`, taken along a
-numbering `e` of the root set.
+/-- The product $`\prod_{i < j} (r_i - r_j)` of the differences of the roots of {lean}`f` in
+{lean}`E`, taken along a numbering {lean}`e` of the root set.
 
-For monic `f` this is a square root of the discriminant, by
-`Polynomial.Monic.discrSqrt_sq`. In general, `TauCeti.leadingCoeff_pow_mul_discrSqrt_sq` gives a
-square root after scaling by the indicated power of the leading coefficient. It is only *a*
-square root: `TauCeti.discrSqrt_trans` shows that
-changing the numbering by an odd permutation changes the sign. The root set carries no order, so
-the numbering is an explicit argument and is never fixed globally. -/
+For monic {lean}`f` this is a square root of the discriminant, by
+{forward}`Polynomial.Monic.discrSqrt_sq`. In general,
+{forward}`TauCeti.leadingCoeff_pow_mul_discrSqrt_sq` gives a square root after scaling by the
+indicated power of the leading coefficient. It is only _a_ square root:
+{forward}`TauCeti.discrSqrt_trans` shows that changing the numbering by an odd permutation changes
+the sign. The root set carries no order, so the numbering is an explicit argument and is never fixed
+globally. -/
 def discrSqrt (e : Fin f.natDegree ≃ f.rootSet E) : E :=
   ∏ i, ∏ j ∈ Ioi i, ((e i : E) - (e j : E))
 
@@ -633,8 +650,9 @@ def discrSqrt (e : Fin f.natDegree ≃ f.rootSet E) : E :=
 theorem discrSqrt_def (e : Fin f.natDegree ≃ f.rootSet E) :
     discrSqrt e = ∏ i, ∏ j ∈ Ioi i, ((e i : E) - (e j : E)) := (rfl)
 
-/-- Renumbering the roots by a permutation `π` multiplies the product of the root differences by
-the sign of `π`. This is the alternating behaviour that makes the discriminant test work. -/
+/-- Renumbering the roots by a permutation {lean}`π` multiplies the product of the root differences
+by the sign of {lean}`π`. This is the alternating behaviour that makes the discriminant test work.
+-/
 @[simp]
 theorem discrSqrt_trans (e : Fin f.natDegree ≃ f.rootSet E) (π : Equiv.Perm (Fin f.natDegree)) :
     discrSqrt (π.trans e) = Equiv.Perm.sign π • discrSqrt e := by
@@ -738,7 +756,7 @@ end Domain
 
 end Polynomial.Monic
 
-/-! ### Separability -/
+/-! # Separability -/
 
 namespace Polynomial
 
@@ -747,7 +765,7 @@ variable {R : Type*} [CommRing R]
 namespace Monic
 
 /-- A monic polynomial is separable exactly when its discriminant is a unit. This is the
-ring-level form of the criterion; over a field it reads `f.discr ≠ 0`. -/
+ring-level form of the criterion; over a field it reads {lean}`f.discr ≠ 0`. -/
 @[simp]
 theorem isUnit_discr_iff {f : R[X]} (hf : f.Monic) :
     IsUnit f.discr ↔ f.Separable := by
@@ -762,15 +780,15 @@ theorem isUnit_discr_iff {f : R[X]} (hf : f.Monic) :
 
 /-- Over a field, a monic polynomial is separable exactly when its discriminant is nonzero.
 
-⚠ The field hypothesis is not decoration: `Polynomial.not_separable_X_pow_two_sub_one` records a
-monic polynomial over `ℤ` with nonzero discriminant that is not separable. -/
+⚠ The field hypothesis is not decoration: {forward}`Polynomial.not_separable_X_pow_two_sub_one`
+records a monic polynomial over $`\mathbb{Z}` with nonzero discriminant that is not separable. -/
 @[simp]
 theorem discr_ne_zero_iff {K : Type*} [Field K] {f : K[X]}
     (hf : f.Monic) : f.discr ≠ 0 ↔ f.Separable := by
   rw [← hf.isUnit_discr_iff, isUnit_iff_ne_zero]
 
 /-- Over a field, the resultant of a monic polynomial and its derivative, taken at the degree
-bounds `f.natDegree` and `f.natDegree - 1`, vanishes exactly when the polynomial is not
+bounds {lean}`f.natDegree` and {lean}`f.natDegree - 1`, vanishes exactly when the polynomial is not
 separable. -/
 theorem resultant_deriv_eq_zero_iff {K : Type*} [Field K] {f : K[X]} (hf : f.Monic) :
     f.resultant f.derivative f.natDegree (f.natDegree - 1) = 0 ↔ ¬ f.Separable := by
@@ -781,7 +799,7 @@ end Monic
 
 /-- Over a field, a nonzero polynomial is separable exactly when its discriminant is nonzero.
 
-The hypothesis `f ≠ 0` cannot be dropped: the zero polynomial has discriminant `1` but is not
+The hypothesis $`f \ne 0` cannot be dropped: the zero polynomial has discriminant $`1` but is not
 separable. -/
 theorem discr_ne_zero_iff {K : Type*} [Field K] {f : K[X]} (hf : f ≠ 0) :
     f.discr ≠ 0 ↔ f.Separable := by
@@ -830,8 +848,8 @@ theorem _root_.Squarefree.resultant_derivative_ne_zero {D : Type*} [CommRing D] 
     resultant_map_map] at h
   exact (map_ne_zero_iff _ hinj).mp h
 
-/-- An integral polynomial whose leading coefficient is not divisible by a prime `p` has separable
-reduction modulo `p` exactly when `p` does not divide its discriminant. -/
+/-- An integral polynomial whose leading coefficient is not divisible by a prime {lean}`p` has
+separable reduction modulo {lean}`p` exactly when {lean}`p` does not divide its discriminant. -/
 theorem separable_map_zmod_iff_not_dvd_discr (f : ℤ[X]) (p : ℕ) [Fact p.Prime]
     (hlc : ¬ (p : ℤ) ∣ f.leadingCoeff) :
     (f.map (Int.castRingHom (ZMod p))).Separable ↔ ¬ (p : ℤ) ∣ f.discr := by
@@ -852,7 +870,7 @@ theorem discr_ne_zero_iff_separable_map (K : Type*) [Field K]
 
 /-- A monic polynomial over a domain with nonzero discriminant is squarefree. The discriminant
 makes it separable over the fraction field, hence squarefree there; a square factor over the
-domain is then constant, and divides the leading coefficient `1`. -/
+domain is then constant, and divides the leading coefficient $`1`. -/
 theorem squarefree_of_discr_ne_zero [IsDomain R] {f : R[X]} (hf : f.Monic) (hd : f.discr ≠ 0) :
     Squarefree f := by
   have hsep := (hf.discr_ne_zero_iff_separable_map (FractionRing R)).mp hd
@@ -884,8 +902,8 @@ theorem separable_map_zmod_iff_not_dvd_discr {f : ℤ[X]} (hf : f.Monic)
 
 end Monic
 
-/-- The discriminant of an integral polynomial is a square in `ℚ` exactly when it is a square
-in `ℤ`. -/
+/-- The discriminant of an integral polynomial is a square in $`\mathbb{Q}` exactly when it is a
+square in $`\mathbb{Z}`. -/
 theorem isSquare_discr_map_rat_iff (f : ℤ[X]) :
     IsSquare (f.map (Int.castRingHom ℚ)).discr ↔ IsSquare f.discr := by
   rw [discr_map_of_natDegree_eq (Int.castRingHom ℚ)
@@ -894,7 +912,7 @@ theorem isSquare_discr_map_rat_iff (f : ℤ[X]) :
 
 end Polynomial
 
-/-! ### The discriminant of a power basis -/
+/-! # The discriminant of a power basis -/
 
 namespace Algebra
 
@@ -945,18 +963,18 @@ theorem discr_powerBasis_eq_minpoly_discr {K L : Type*} [Field K] [Field L]
 
 end Algebra
 
-/-! ### The failure of the separability criterion over a ring -/
+/-! # The failure of the separability criterion over a ring -/
 
 namespace Polynomial
 
-/-- The discriminant of `X ^ 2 - 1` over `ℤ` is `4`. -/
+/-- The discriminant of $`X^2 - 1` over $`\mathbb{Z}` is $`4`. -/
 theorem discr_X_pow_two_sub_one : (X ^ 2 - 1 : ℤ[X]).discr = 4 := by
   rw [discr_of_degree_eq_two (by compute_degree!)]
   simp [coeff_one]
 
-/-- `X ^ 2 - 1` is not separable over `ℤ`, although its discriminant `4` is nonzero. This is why
-`Polynomial.Monic.discr_ne_zero_iff` is stated over a field, and why the version over a domain
-passes to the fraction field. -/
+/-- $`X^2 - 1` is not separable over $`\mathbb{Z}`, although its discriminant $`4` is nonzero. This
+is why {name}`Polynomial.Monic.discr_ne_zero_iff` is stated over a field, and why the version over a
+domain passes to the fraction field. -/
 theorem not_separable_X_pow_two_sub_one : ¬ (X ^ 2 - 1 : ℤ[X]).Separable := by
   -- A coprimality witness for `X ^ 2 - 1` and `2 * X`, evaluated at `1`, would give `2 ∣ 1`.
   rw [separable_def']
@@ -967,20 +985,21 @@ theorem not_separable_X_pow_two_sub_one : ¬ (X ^ 2 - 1 : ℤ[X]).Separable := b
 
 end Polynomial
 
-/-! ### Comparison with the discriminant of a quadratic -/
+/-! # Comparison with the discriminant of a quadratic -/
 
 namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The discriminant of a quadratic `a X ^ 2 + b X + c` is `discrim a b c = b ^ 2 - 4ac`, with no
-normalization to monic and no sign. -/
+/-- The discriminant of a quadratic $`a X^2 + b X + c` is
+$`\operatorname{discrim}(a, b, c) = b^2 - 4ac`, with no normalization to monic and no sign. -/
 theorem discr_eq_discrim_of_degree_eq_two {f : R[X]} (hf : f.degree = 2) :
     f.discr = discrim (f.coeff 2) (f.coeff 1) (f.coeff 0) := by
   rw [discr_of_degree_eq_two hf, discrim]
   ring
 
-/-- A monic quadratic `X ^ 2 + b X + c` has discriminant `discrim 1 b c = b ^ 2 - 4c`. -/
+/-- A monic quadratic $`X^2 + b X + c` has discriminant
+$`\operatorname{discrim}(1, b, c) = b^2 - 4c`. -/
 theorem Monic.discr_eq_discrim_of_natDegree_eq_two {f : R[X]} (hm : f.Monic)
     (hf : f.natDegree = 2) : f.discr = discrim 1 (f.coeff 1) (f.coeff 0) := by
   have h2 : f.coeff 2 = 1 := hf ▸ hm.coeff_natDegree
@@ -988,15 +1007,15 @@ theorem Monic.discr_eq_discrim_of_natDegree_eq_two {f : R[X]} (hm : f.Monic)
 
 end Polynomial
 
-/-! ### Comparison with the discriminant of a cubic -/
+/-! # Comparison with the discriminant of a cubic -/
 
 namespace Cubic
 
 variable {R : Type*} [CommRing R]
 
-/-- For a cubic with nonzero leading coefficient, the discriminant in the sense of `Cubic.discr`
-is the discriminant of the associated degree-three polynomial. The two conventions agree on the
-nose, with no normalization to monic and no sign. -/
+/-- For a cubic with nonzero leading coefficient, the discriminant in the sense of
+{name}`Cubic.discr` is the discriminant of the associated degree-three polynomial. The two
+conventions agree on the nose, with no normalization to monic and no sign. -/
 @[simp]
 theorem toPoly_discr {P : Cubic R} (ha : P.a ≠ 0) : P.toPoly.discr = P.discr := by
   rw [discr_of_degree_eq_three (P.degree_of_a_ne_zero ha), P.coeff_eq_a, P.coeff_eq_b,
@@ -1004,18 +1023,18 @@ theorem toPoly_discr {P : Cubic R} (ha : P.a ≠ 0) : P.toPoly.discr = P.discr :
 
 end Cubic
 
-/-! ### The discriminant of a quartic -/
+/-! # The discriminant of a quartic -/
 
 namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
 /-- The Sylvester matrix used by the discriminant of a quartic, after identifying its
-degree-dependent index type with `Fin 7`.
+degree-dependent index type with {lean}`Fin 7`.
 
 The statement and proof are adapted from Mathlib's private lemma
-`Polynomial.sylvesterDeriv_of_natDegree_eq_three` in
-`Mathlib/RingTheory/Polynomial/Resultant/Basic.lean`, which does the same for a cubic. -/
+{name (scope := "Mathlib.RingTheory.Polynomial.Resultant.Basic")}`Polynomial.sylvesterDeriv_of_natDegree_eq_three`
+in {module}`Mathlib.RingTheory.Polynomial.Resultant.Basic`, which does the same for a cubic. -/
 private theorem sylvesterDeriv_of_natDegree_eq_four {f : R[X]}
     (hf : f.natDegree = 4) :
     f.sylvesterDeriv.reindex (finCongr (by omega)) (finCongr (by omega)) =
@@ -1046,7 +1065,8 @@ private theorem sylvesterDeriv_of_natDegree_eq_four {f : R[X]}
         (by norm_num : (3 : R) + 1 = 4)]
 
 /-- The discriminant of a quartic, expressed in terms of its coefficients. Writing
-`f = aX⁴ + bX³ + cX² + dX + e`, it is the sixteen-term form of degree six in `a, b, c, d, e`. -/
+$`f = aX^4 + bX^3 + cX^2 + dX + e`, it is the sixteen-term form of degree six in $`a, b, c, d, e`.
+-/
 theorem discr_of_natDegree_eq_four {f : R[X]} (hf : f.natDegree = 4) :
     f.discr =
       256 * f.coeff 4 ^ 3 * f.coeff 0 ^ 3 -
@@ -1102,7 +1122,7 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The discriminant of the depressed quartic `X⁴ + pX² + qX + r`. -/
+/-- The discriminant of the depressed quartic $`X^4 + pX^2 + qX + r`. -/
 theorem discr_depressedQuartic (p q r : R) :
     (X ^ 4 + C p * X ^ 2 + C q * X + C r : R[X]).discr =
       256 * r ^ 3 - 128 * p ^ 2 * r ^ 2 + 144 * p * q ^ 2 * r - 27 * q ^ 4 +
@@ -1125,7 +1145,8 @@ end TauCeti
 
 namespace Multiset
 
-/-- The product `∏_{w ∈ S} ∏_{u ∈ S ∖ w} (w - u)` commutes with ring homomorphisms. -/
+/-- The product $`\prod_{w \in S} \prod_{u \in S \setminus w} (w - u)` commutes with ring
+homomorphisms. -/
 private theorem map_prod_map_prod_map_sub_erase {A K : Type*} [CommRing A] [CommRing K]
     [DecidableEq A] [DecidableEq K] (φ : A →+* K) (S : Multiset A) :
     φ (S.map fun w ↦ ((S.erase w).map fun u ↦ w - u).prod).prod =
@@ -1135,8 +1156,8 @@ private theorem map_prod_map_prod_map_sub_erase {A K : Type*} [CommRing A] [Comm
   simp only [Function.comp_apply, map_multiset_prod, ← Multiset.map_erase_of_mem _ _ hw,
     Multiset.map_map, map_sub]
 
-/-- The product formula over an integral domain, where the derivative of `∏_{w ∈ R} (X - w)` may
-be evaluated over its roots. -/
+/-- The product formula over an integral domain, where the derivative of $`\prod_{w \in R} (X - w)`
+may be evaluated over its roots. -/
 private theorem prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr_of_isDomain {K : Type*}
     [CommRing K] [IsDomain K] [DecidableEq K] (R : Multiset K) :
     (R.map fun w ↦ ((R.erase w).map fun u ↦ w - u).prod).prod =
@@ -1149,10 +1170,10 @@ private theorem prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr_of_isDomain
 
 variable {K : Type*} [CommRing K]
 
-/-- **The discriminant as a product of differences.** For a multiset `R` of `m` elements,
-`∏_{w ∈ R} ∏_{u ∈ R ∖ w} (w - u) = (-1)^(m (m - 1) / 2) discr (∏_{w ∈ R} (X - w))`. The left side
-is the product of the derivative of `∏_{w ∈ R} (X - w)` over its roots. This is a universal
-polynomial identity, so it holds over any commutative ring. -/
+/-- *The discriminant as a product of differences.* For a multiset {lean}`R` of $`m` elements,
+$`\prod_{w \in R} \prod_{u \in R \setminus w} (w - u) = (-1)^{m (m - 1) / 2} \operatorname{discr}\left(\prod_{w \in R} (X - w)\right)`.
+The left side is the product of the derivative of $`\prod_{w \in R} (X - w)` over its roots. This is
+a universal polynomial identity, so it holds over any commutative ring. -/
 theorem prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr [DecidableEq K] (R : Multiset K) :
     (R.map fun w ↦ ((R.erase w).map fun u ↦ w - u).prod).prod =
       (-1) ^ (card R * (card R - 1) / 2) * (R.map fun w ↦ X - C w).prod.discr := by
@@ -1168,7 +1189,8 @@ theorem prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr [DecidableEq K] (R 
   convert h using 4
   simp [hφ, Multiset.map_map]
 
-/-- The discriminant of `∏_{w ∈ R} (X - w)` vanishes when `R` has a repeated element. -/
+/-- The discriminant of $`\prod_{w \in R} (X - w)` vanishes when {lean}`R` has a repeated element.
+-/
 theorem discr_prod_X_sub_C_eq_zero_of_not_nodup {R : Multiset K} (h : ¬ R.Nodup) :
     (R.map fun w ↦ X - C w).prod.discr = 0 := by
   classical
@@ -1182,7 +1204,7 @@ theorem discr_prod_X_sub_C_eq_zero_of_not_nodup {R : Multiset K} (h : ¬ R.Nodup
   rwa [prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr,
     (isUnit_neg_one.pow _).mul_right_eq_zero] at h0
 
-/-- The discriminant of `∏_{w ∈ R} (X - w)` is nonzero exactly when `R` has no repeated
+/-- The discriminant of $`\prod_{w \in R} (X - w)` is nonzero exactly when {lean}`R` has no repeated
 element. -/
 theorem discr_prod_X_sub_C_ne_zero_iff [IsDomain K] (R : Multiset K) :
     (R.map fun w ↦ X - C w).prod.discr ≠ 0 ↔ R.Nodup := by
@@ -1202,9 +1224,10 @@ namespace Finset
 
 variable {K ι : Type*} [CommRing K] [DecidableEq ι]
 
-/-- **The discriminant as a product of differences, indexed by a finite set.** For a finite set
-`s` and values `g w`,
-`∏_{w ∈ s} ∏_{u ∈ s ∖ w} (g w - g u) = (-1)^(#s (#s - 1) / 2) discr (∏_{w ∈ s} (X - g w))`. -/
+/-- *The discriminant as a product of differences, indexed by a finite set.* For a finite set
+{lean}`s` and values $`g(w)`,
+$`\prod_{w \in s} \prod_{u \in s \setminus w} (g(w) - g(u)) = (-1)^{\#s (\#s - 1) / 2} \operatorname{discr}\left(\prod_{w \in s} (X - g(w))\right)`.
+-/
 theorem prod_prod_erase_sub_eq_neg_one_pow_mul_discr (s : Finset ι) (g : ι → K) :
     ∏ w ∈ s, ∏ u ∈ s.erase w, (g w - g u) =
       (-1) ^ (#s * (#s - 1) / 2) * (∏ w ∈ s, (X - C (g w))).discr := by

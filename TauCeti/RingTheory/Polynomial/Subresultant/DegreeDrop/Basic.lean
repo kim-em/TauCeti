@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Polynomial.Subresultant.Polynomial
 public import TauCeti.RingTheory.Polynomial.Reductum
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 
+set_option doc.verso true
+
 /-!
 # Degree drops in subresultant coefficient minors
 
@@ -21,7 +23,7 @@ specialized leading coefficients.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapter 4 (specialization of subresultants).
 -/
 
@@ -58,7 +60,7 @@ private theorem lastRow_of_degree_drop [Semiring R] {p q : R[X]} {m n j k : ℕ}
 variable [CommRing R]
 
 /-- Lowering an oversized right bound by one scales every coefficient minor by the coefficient
-at the left bound. The smaller right terminal index is included, but `j < m` is essential. -/
+at the left bound. The smaller right terminal index is included, but $`j < m` is essential. -/
 theorem _root_.Polynomial.subresultantCoeff_succ_right {p q : R[X]} {m n j : ℕ}
     (hn : q.natDegree ≤ n) (hjm : j < m) (hjn : j ≤ n)
     (k : ℕ) :
@@ -179,7 +181,7 @@ theorem _root_.Polynomial.psc_eq_sign_mul_coeff_pow_mul_of_left_degree_drop {p q
     omega
 
 /-- At strict subresultant indices, simultaneous drops in both degree bounds force
-vanishing. Terminal indices are excluded: their empty determinant can still be `1`. -/
+vanishing. Terminal indices are excluded: their empty determinant can still be $`1`. -/
 theorem _root_.Polynomial.psc_eq_zero_of_natDegree_lt_bounds {p q : R[X]} {m n j : ℕ}
     (hm : p.natDegree < m) (hn : q.natDegree < n) (hj : j < min m n) :
     psc p q m n j = 0 := by

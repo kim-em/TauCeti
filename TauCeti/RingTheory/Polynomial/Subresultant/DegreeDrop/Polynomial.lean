@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Basic
 
+set_option doc.verso true
+
 /-!
 # Degree drops in subresultant polynomials
 
@@ -22,7 +24,7 @@ polynomial remainder sequences.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapter 4 (specialization of subresultants).
 -/
 
@@ -36,7 +38,8 @@ variable [CommRing R]
 
 /-- Below the smaller right bound, an arbitrary right-bound drop scales the whole subresultant
 polynomial. The formula does not replace a terminal scalar minor by a polynomial. At indices
-`m ≤ j` both sides vanish, so no bound relating `j` to the left bound `m` is needed. -/
+$`m \le j` both sides vanish, so no bound relating {lean}`j` to the left bound {lean}`m` is needed.
+-/
 theorem subresultant_eq_C_coeff_pow_mul_of_right_degree_drop
     {p q : R[X]} {m n N j : ℕ} (hn : q.natDegree ≤ n)
     (hN : n ≤ N) (hj : j < n) :
@@ -54,8 +57,8 @@ theorem subresultant_eq_C_coeff_pow_mul_of_right_degree_drop
       subresultant_eq_zero_of_min_le p q m n j (by omega), mul_zero]
 
 /-- Below the smaller left bound, a left-bound drop scales the whole subresultant polynomial,
-including the column-block sign. At indices `n ≤ j` both sides vanish, so no bound relating `j`
-to the right bound `n` is needed. -/
+including the column-block sign. At indices $`n \le j` both sides vanish, so no bound relating
+{lean}`j` to the right bound {lean}`n` is needed. -/
 theorem subresultant_eq_C_sign_mul_coeff_pow_mul_of_left_degree_drop
     {p q : R[X]} {m M n j : ℕ} (hm : p.natDegree ≤ m)
     (hM : m ≤ M) (hj : j < m) :

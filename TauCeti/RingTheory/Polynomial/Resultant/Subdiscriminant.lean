@@ -8,56 +8,60 @@ module
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import TauCeti.Data.Multiset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdiscriminants of a multiset of roots
 
-For a multiset `s = {x₁, …, x_m}` of elements of a commutative ring and `d : ℕ`, the `d`-th
-subdiscriminant (in root form) is
+For a multiset $`s = \{x_1, \ldots, x_m\}` of elements of a commutative ring and $`d : \mathbb{N}`,
+the $`d`-th subdiscriminant (in root form) is
 
-`subdiscr d s = ∑_{I ⊆ {1, …, m}, #I = d} ∏_{i < j ∈ I} (x_i - x_j)²`,
+$`\operatorname{subdiscr}(d, s) = \sum_{I \subseteq \{1, \ldots, m\}, \#I = d} \prod_{i < j \in I} (x_i - x_j)^2`,
 
-the sum of the discriminants of `∏_{i ∈ I} (X - x_i)` over the sub-multisets of `d` elements of `s`,
-counted with multiplicity (`Multiset.subdiscr`). For `d = m` it is the discriminant of
-`∏_{w ∈ s} (X - w)` (`Multiset.subdiscr_card`).
+the sum of the discriminants of $`\prod_{i \in I} (X - x_i)` over the sub-multisets of $`d` elements
+of $`s`, counted with multiplicity ({forward}`Multiset.subdiscr`). For $`d = m` it is the
+discriminant of $`\prod_{w \in s} (X - w)` ({forward}`Multiset.subdiscr_card`).
 
-The subdiscriminants detect the number of distinct elements of `s`. A sub-multiset with a repeated
-element has discriminant zero (`Multiset.discr_prod_X_sub_C_eq_zero_of_not_nodup`), so
-`subdiscr d s = 0` when `s` has fewer than `d` distinct elements
-(`Multiset.subdiscr_eq_zero_of_card_toFinset_lt`). When `s` has exactly `d` distinct elements, the
-only sub-multisets of `d` elements without repetition are copies of the set of distinct elements,
-one for each choice of a copy of every element, so
+The subdiscriminants detect the number of distinct elements of $`s`. A sub-multiset with a repeated
+element has discriminant zero ({name}`Multiset.discr_prod_X_sub_C_eq_zero_of_not_nodup`), so
+$`\operatorname{subdiscr}(d, s) = 0` when $`s` has fewer than $`d` distinct elements
+({forward}`Multiset.subdiscr_eq_zero_of_card_toFinset_lt`). When $`s` has exactly $`d` distinct
+elements, the only sub-multisets of $`d` elements without repetition are copies of the set of
+distinct elements, one for each choice of a copy of every element, so
 
-`subdiscr d s = (∏_{a} count a s) · discr ∏_{a ∈ s.toFinset} (X - a)`
+$`\operatorname{subdiscr}(d, s) = \left(\prod_{a} \operatorname{count}(a, s)\right) \cdot \operatorname{discr} \prod_{a \in \operatorname{toFinset}(s)} (X - a)`
 
-(`Multiset.subdiscr_map_card_toFinset`, stated more generally for the image of a multiset under a
-map, which need not be injective). The count of the choices is
-`Multiset.count_powersetCard_of_nodup`. Over a domain of characteristic zero this is nonzero, so the
-number of distinct elements of `s` is the largest `d` with `subdiscr d s ≠ 0`
-(`Multiset.subdiscr_ne_zero_iff`).
+({forward}`Multiset.subdiscr_map_card_toFinset`, stated more generally for the image of a multiset
+under a map, which need not be injective). The count of the choices is
+{name}`Multiset.count_powersetCard_of_nodup`. Over a domain of characteristic zero this is nonzero,
+so the number of distinct elements of $`s` is the largest $`d` with
+$`\operatorname{subdiscr}(d, s) \ne 0` ({forward}`Multiset.subdiscr_ne_zero_iff`).
 
-The subdiscriminant is a symmetric function of the elements of `s`, so for multisets of a fixed
-cardinality `m` it is a universal polynomial with integer coefficients in the elementary symmetric
-functions `e₁(s), …, e_m(s)` (`Multiset.exists_subdiscr_eq_aeval_esymm`), by the fundamental theorem
-of symmetric polynomials (`MvPolynomial.esymmAlgEquiv`). Thus, like the discriminant, it is a
-polynomial in the coefficients of `∏_{w ∈ s} (X - w)`, and the number of distinct roots of a monic
-polynomial is read off polynomial functions of its coefficients.
+The subdiscriminant is a symmetric function of the elements of $`s`, so for multisets of a fixed
+cardinality $`m` it is a universal polynomial with integer coefficients in the elementary symmetric
+functions $`e_1(s), \ldots, e_m(s)` ({forward}`Multiset.exists_subdiscr_eq_aeval_esymm`), by the
+fundamental theorem of symmetric polynomials ({name}`MvPolynomial.esymmAlgEquiv`). Thus, like the
+discriminant, it is a polynomial in the coefficients of $`\prod_{w \in s} (X - w)`, and the number
+of distinct roots of a monic polynomial is read off polynomial functions of its coefficients.
 
 ## Main definitions
 
-* `Multiset.subdiscr d s`: the `d`-th subdiscriminant of the multiset `s`.
+* {forward}`Multiset.subdiscr` $`d` $`s`: the $`d`-th subdiscriminant of the multiset $`s`.
 
 ## Main results
 
-* `Multiset.subdiscr_map_card_toFinset`: the subdiscriminant at the number of distinct elements.
-* `Multiset.subdiscr_ne_zero_iff`: below or at the number of distinct elements, the subdiscriminant
-  is nonzero exactly at that number.
-* `Multiset.exists_subdiscr_eq_aeval_esymm`: the subdiscriminant is a polynomial in the elementary
-  symmetric functions.
+* {forward}`Multiset.subdiscr_map_card_toFinset`: the subdiscriminant at the number of distinct
+  elements.
+* {forward}`Multiset.subdiscr_ne_zero_iff`: below or at the number of distinct elements, the
+  subdiscriminant is nonzero exactly at that number.
+* {forward}`Multiset.exists_subdiscr_eq_aeval_esymm`: the subdiscriminant is a polynomial in the
+  elementary symmetric functions.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Section 4.2 (subdiscriminants, defined through the roots).
 -/
 
@@ -69,9 +73,10 @@ namespace Multiset
 
 variable {K : Type*} [CommRing K]
 
-/-- The **`d`-th subdiscriminant** of a multiset `s`: the sum of the discriminants of
-`∏_{w ∈ t} (X - w)` over the sub-multisets `t ≤ s` of cardinality `d`, counted with multiplicity.
-For `s = {x₁, …, x_m}` it is `∑_{#I = d} ∏_{i < j ∈ I} (x_i - x_j)²`. -/
+/-- The *{lean}`d`-th subdiscriminant* of a multiset {lean}`s`: the sum of the discriminants of
+$`\prod_{w \in t} (X - w)` over the sub-multisets $`t \le s` of cardinality {lean}`d`, counted with
+multiplicity. For $`s = \{x_1, \ldots, x_m\}` it is
+$`\sum_{\#I = d} \prod_{i < j \in I} (x_i - x_j)^2`. -/
 noncomputable def subdiscr (d : ℕ) (s : Multiset K) : K :=
   ((s.powersetCard d).map fun t ↦ (t.map fun w ↦ X - C w).prod.discr).sum
 
@@ -94,7 +99,8 @@ theorem map_subdiscr {L : Type*} [CommRing L] (φ : K →+* L) (d : ℕ) (s : Mu
   rw [← (monic_multisetProd_X_sub_C t).discr_map, Polynomial.map_multiset_prod, map_map]
   simp
 
-/-- The `d`-th subdiscriminant vanishes when `s` has fewer than `d` distinct elements. -/
+/-- The {lean}`d`-th subdiscriminant vanishes when {lean}`s` has fewer than {lean}`d` distinct
+elements. -/
 theorem subdiscr_eq_zero_of_card_toFinset_lt [DecidableEq K] {d : ℕ} {s : Multiset K}
     (h : s.toFinset.card < d) : s.subdiscr d = 0 := by
   refine sum_eq_zero fun x hx ↦ ?_
@@ -104,12 +110,12 @@ theorem subdiscr_eq_zero_of_card_toFinset_lt [DecidableEq K] {d : ℕ} {s : Mult
   rw [← toFinset_card_of_nodup hnd]
   exact Finset.card_le_card (toFinset_subset.2 (subset_of_le hts))
 
-/-- **The subdiscriminant at the number of distinct elements.** If `s` has `d` distinct elements,
-then for every map `f`,
+/-- *The subdiscriminant at the number of distinct elements.* If {lean}`s` has $`d` distinct
+elements, then for every map {lean}`f`,
 
-`subdiscr d (s.map f) = (∏_{a ∈ s.toFinset} count a s) · discr ∏_{a ∈ s.toFinset} (X - f a)`.
+$`\operatorname{subdiscr}(d, \operatorname{map}(f, s)) = \left(\prod_{a \in \operatorname{toFinset}(s)} \operatorname{count}(a, s)\right) \cdot \operatorname{discr} \prod_{a \in \operatorname{toFinset}(s)} (X - f(a))`.
 
-The image `s.map f` may have fewer than `d` distinct elements, and then both sides vanish. -/
+The image {lean}`s.map f` may have fewer than $`d` distinct elements, and then both sides vanish. -/
 theorem subdiscr_map_card_toFinset {ι : Type*} [DecidableEq ι] (s : Multiset ι) (f : ι → K) :
     (s.map f).subdiscr s.toFinset.card =
       (∏ a ∈ s.toFinset, s.count a : ℕ) * (∏ a ∈ s.toFinset, (X - C (f a))).discr := by
@@ -144,17 +150,19 @@ theorem subdiscr_card_toFinset_ne_zero [DecidableEq K] [IsDomain K] [CharZero K]
   have hnd := (discr_prod_X_sub_C_ne_zero_iff s.toFinset.val).2 s.toFinset.nodup
   simpa [Finset.prod_eq_multiset_prod] using hnd
 
-/-- **The subdiscriminants count the distinct elements.** Over a domain of characteristic zero, if
-`s` has at most `d` distinct elements, then `subdiscr d s ≠ 0` exactly when it has `d` of them. -/
+/-- *The subdiscriminants count the distinct elements.* Over a domain of characteristic zero, if
+{lean}`s` has at most {lean}`d` distinct elements, then {lean}`subdiscr d s ≠ 0` exactly when it has
+{lean}`d` of them. -/
 theorem subdiscr_ne_zero_iff [DecidableEq K] [IsDomain K] [CharZero K] {d : ℕ} {s : Multiset K}
     (h : s.toFinset.card ≤ d) : s.subdiscr d ≠ 0 ↔ s.toFinset.card = d := by
   refine ⟨fun h0 ↦ h.eq_of_not_lt fun hlt ↦ h0 (subdiscr_eq_zero_of_card_toFinset_lt hlt), ?_⟩
   rintro rfl
   exact subdiscr_card_toFinset_ne_zero s
 
-/-- **The subdiscriminant is a polynomial in the elementary symmetric functions.** For all `m` and
-`d` there is a polynomial `q` in `m` variables with integer coefficients such that every multiset
-`s` of `m` elements has `subdiscr d s = q(e₁(s), …, e_m(s))`. -/
+/-- *The subdiscriminant is a polynomial in the elementary symmetric functions.* For all {lean}`m`
+and {lean}`d` there is a polynomial $`q` in {lean}`m` variables with integer coefficients such that
+every multiset $`s` of {lean}`m` elements has
+$`\operatorname{subdiscr}(d, s) = q(e_1(s), \ldots, e_m(s))`. -/
 theorem exists_subdiscr_eq_aeval_esymm (K : Type*) [CommRing K] (m d : ℕ) :
     ∃ q : MvPolynomial (Fin m) ℤ, ∀ s : Multiset K, card s = m →
       s.subdiscr d = MvPolynomial.aeval (fun i : Fin m ↦ s.esymm (i + 1)) q := by

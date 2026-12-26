@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.PowerSeries.HasseDeriv.Basic
 public import Mathlib.RingTheory.PowerSeries.Exp
 
+set_option doc.verso true
+
 /-!
 # Hasse derivatives of the formal exponential
 
-Over any `ℚ`-algebra, the `k`th Hasse derivative multiplies the formal exponential by `1 / k!`.
-Combined with the chain rule for rescaling, this computes the divided derivatives
-`D⁽ᵏ⁾ exp(xX) = (xᵏ / k!) exp(xX)` of rescaled exponentials, and hence of exponential sums
-`∑ᵢ aᵢ exp(xᵢX)`.
+Over any $`\mathbb{Q}`-algebra, the $`k`th Hasse derivative multiplies the formal exponential by
+$`1 / k!`. Combined with the chain rule for rescaling, this computes the divided derivatives
+$`D^{(k)} \exp(xX) = \frac{x^k}{k!} \exp(xX)` of rescaled exponentials, and hence of exponential
+sums $`\sum_i a_i \exp(x_i X)`.
 -/
 
 public section
@@ -24,7 +26,8 @@ open scoped Nat
 
 namespace PowerSeries
 
-/-- The exponential series is an eigenvector of every Hasse derivative: `D⁽ᵏ⁾ exp = exp / k!`. -/
+/-- The exponential series is an eigenvector of every Hasse derivative: $`D^{(k)} \exp = \exp / k!`.
+-/
 @[simp]
 theorem hasseDeriv_exp {A : Type*} [Ring A] [Algebra ℚ A] (k : ℕ) :
     hasseDeriv k (exp A) = (k ! : ℚ)⁻¹ • exp A := by

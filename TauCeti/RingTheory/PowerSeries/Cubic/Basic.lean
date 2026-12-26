@@ -9,24 +9,32 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import TauCeti.RingTheory.PowerSeries.Subst.Subring
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Hensel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate series of a normalized cubic
 
-On the cubic `y² + axy = x³ + x`, the coordinate `x` is a unique formal series in `y`
-near `(0, 0)`, over any commutative coefficient ring. It begins with the term `y²`.
-The construction commutes with passage to a larger coefficient ring and substitution of
-any series with zero constant term. In particular, if `a` belongs to a valuation ring,
-the formal coordinate `x` is an integral series in `y`; for any subring `𝒪` containing
-`a`, `x` lies in `PowerSeries.substSubring 𝒪 y` (`TauCeti.mem_substSubring_of_cubic_series`).
-Along a parametrisation with `y' = 1 + 3x² - ay`, the coordinate `x` satisfies `x' = 2y + ax`
-(`TauCeti.derivative_eq_of_cubic_series`).
+On the cubic $`y^2 + axy = x^3 + x`, the coordinate $`x` is a unique formal series in $`y` near
+$`(0, 0)`, over any commutative coefficient ring. It begins with the term $`y^2`. The construction
+commutes with passage to a larger coefficient ring and substitution of any series with zero constant
+term. In particular, if $`a` belongs to a valuation ring, the formal coordinate $`x` is an integral
+series in $`y`; for any subring $`\mathcal{O}` containing $`a`, $`x` lies in
+{name}`PowerSeries.substSubring` of 𝒪 and $`y`
+({forward}`TauCeti.mem_substSubring_of_cubic_series`). Along a parametrisation with
+$`y' = 1 + 3x^2 - ay`, the coordinate $`x` satisfies $`x' = 2y + ax`
+({forward}`TauCeti.derivative_eq_of_cubic_series`).
 
-This is the simple-root form of Hensel's lemma applied to the cubic in `x`. The coordinate
+This is the simple-root form of Hensel's lemma applied to the cubic in $`x`. The coordinate
 and its use for integral expansions of CM theta functions follow the statement of
-`New.exists_isRoot_cubic_constantCoeff_eq_zero` in
-`grh/src/Lib/CM/FormalGroup/IntegralParameter.lean`
-of <https://github.com/lsernau/grh-lean> at revision `72fead1`.
+[New.exists\_isRoot\_cubic\_constantCoeff\_eq\_zero][cubicLemma] in
+[grh/src/Lib/CM/FormalGroup/IntegralParameter.lean][IntegralParameter]
+of {url}`https://github.com/lsernau/grh-lean` at revision [72fead1][grhlean-72fead1].
+
+[IntegralParameter]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/IntegralParameter.lean
+[cubicLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/IntegralParameter.lean#L274
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -37,8 +45,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- Two solutions of `y² + axy = x³ + x` with zero constant term in `x` agree when
-`y` also has zero constant term. No field or characteristic assumption is needed. -/
+/-- Two solutions of $`y^2 + axy = x^3 + x` with zero constant term in {lean}`x` agree when
+{lean}`y` also has zero constant term. No field or characteristic assumption is needed. -/
 theorem eq_of_cubic_series {a : R} {x x' y : R⟦X⟧}
     (hx : constantCoeff x = 0) (hx' : constantCoeff x' = 0)
     (hy : constantCoeff y = 0)
@@ -51,8 +59,8 @@ theorem eq_of_cubic_series {a : R} {x x' y : R⟦X⟧}
     linear_combination h' - h
   exact sub_eq_zero.mp ((hu.mul_left_eq_zero).mp hz)
 
-/-- Over any commutative ring there is a unique series `x` with zero constant term
-satisfying `X² + a x X = x³ + x`. Thus `y` is an integral formal parameter at `(0, 0)`
+/-- Over any commutative ring there is a unique series $`x` with zero constant term
+satisfying $`X^2 + a x X = x^3 + x`. Thus $`y` is an integral formal parameter at $`(0, 0)`
 for this cubic, including in characteristics two and three. -/
 theorem existsUnique_cubic_series (a : R) :
     ∃! x : R⟦X⟧, constantCoeff x = 0 ∧ X ^ 2 + C a * x * X = x ^ 3 + x := by
@@ -68,7 +76,8 @@ theorem existsUnique_cubic_series (a : R) :
     linear_combination -hp
   exact ⟨x, ⟨hx.2, he⟩, fun x' hx' ↦ eq_of_cubic_series hx'.1 hx.2 (by simp) hx'.2 he⟩
 
-/-- Substituting `y` for `X` preserves the cubic equation for a coordinate series `F`. -/
+/-- Substituting {lean}`y` for {name}`X` preserves the cubic equation for a coordinate series
+{lean}`F`. -/
 theorem cubic_equation_subst {a : R} {F y : R⟦X⟧} (hy : HasSubst y)
     (hF : X ^ 2 + C a * F * X = F ^ 3 + F) :
     y ^ 2 + C a * F.subst y * y = (F.subst y) ^ 3 + F.subst y := by
@@ -76,8 +85,8 @@ theorem cubic_equation_subst {a : R} {F y : R⟦X⟧} (hy : HasSubst y)
     congrArg (fun f : R⟦X⟧ ↦ f.subst y) hF
 
 /-- Every solution of the normalized cubic with zero constant coordinates is obtained by
-substituting `y` into a series over the ring containing `a`. This expresses integrality
-in the parameter `y` without requiring that `y` itself have integral coefficients. -/
+substituting {lean}`y` into a series over the ring containing {lean}`a`. This expresses integrality
+in the parameter {lean}`y` without requiring that {lean}`y` itself have integral coefficients. -/
 theorem _root_.RingHom.exists_map_subst_eq_of_cubic_series {S : Type*} [CommRing S] (φ : R →+* S)
     (a : R) {x y : S⟦X⟧} (hx : constantCoeff x = 0) (hy : constantCoeff y = 0)
     (h : y ^ 2 + C (φ a) * x * y = x ^ 3 + x) :
@@ -93,23 +102,23 @@ theorem _root_.RingHom.exists_map_subst_eq_of_cubic_series {S : Type*} [CommRing
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_map,
       coeff_zero_eq_constantCoeff_apply, hf, map_zero])
 
-/-- If `a` lies in a subring `𝒪` and `x, y` with zero constant terms lie on the cubic
-`y² + axy = x³ + x`, then `x` is a series in `y` with coefficients in `𝒪`. -/
+/-- If {lean}`a` lies in a subring {lean}`𝒪` and $`x, y` with zero constant terms lie on the cubic
+$`y^2 + axy = x^3 + x`, then {lean}`x` is a series in {lean}`y` with coefficients in {lean}`𝒪`. -/
 theorem mem_substSubring_of_cubic_series {𝒪 : Subring R} {a : R} (ha : a ∈ 𝒪) {x y : R⟦X⟧}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0)
     (h : y ^ 2 + C a * x * y = x ^ 3 + x) : x ∈ substSubring 𝒪 y hy := by
   obtain ⟨f, -, -, hf⟩ := 𝒪.subtype.exists_map_subst_eq_of_cubic_series ⟨a, ha⟩ hx hy h
   exact mem_substSubring_iff.2 ⟨f, hf⟩
 
-/-- The linear coefficient of the `x` coordinate vanishes at the origin of the cubic. -/
+/-- The linear coefficient of the {lean}`x` coordinate vanishes at the origin of the cubic. -/
 theorem coeff_one_eq_zero_of_cubic_series {a : R} {x y : R⟦X⟧}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0)
     (h : y ^ 2 + C a * x * y = x ^ 3 + x) : coeff 1 x = 0 := by
   have hc := congrArg (coeff 1) h
   simpa [pow_succ, coeff_one_mul, hx, hy] using hc.symm
 
-/-- The quadratic coefficient of `x` is the square of the linear coefficient of `y`.
-In particular `y = z + O(z²)` gives `x = z² + O(z³)`. -/
+/-- The quadratic coefficient of {lean}`x` is the square of the linear coefficient of {lean}`y`.
+In particular $`y = z + O(z^2)` gives $`x = z^2 + O(z^3)`. -/
 theorem coeff_two_eq_of_cubic_series {a : R} {x y : R⟦X⟧}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0)
     (h : y ^ 2 + C a * x * y = x ^ 3 + x) : coeff 2 x = coeff 1 y ^ 2 := by
@@ -118,9 +127,9 @@ theorem coeff_two_eq_of_cubic_series {a : R} {x y : R⟦X⟧}
   simpa [pow_succ, coeff_mul, Finset.Nat.sum_antidiagonal_succ, coeff_zero_eq_constantCoeff,
     hx, hy, hx1, coeff_one_mul, pow_two] using hc.symm
 
-/-- On the cubic `y² + axy = x³ + x`, with `x` and `y` without constant term, the differential
-equation `y' = 1 + 3x² - ay` implies `x' = 2y + ax`: the differential `dz` is the invariant
-differential `dy / (1 + 3x² - ay)`, whose denominator is a unit. -/
+/-- On the cubic $`y^2 + axy = x^3 + x`, with {lean}`x` and {lean}`y` without constant term, the
+differential equation $`y' = 1 + 3x^2 - ay` implies $`x' = 2y + ax`: the differential $`dz` is the
+invariant differential $`dy / (1 + 3x^2 - ay)`, whose denominator is a unit. -/
 theorem derivative_eq_of_cubic_series {a : R} {x y : R⟦X⟧} (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (h : y ^ 2 + C a * x * y = x ^ 3 + x)
     (hd : derivative y = 1 + 3 * x ^ 2 - C a * y) : derivative x = 2 * y + C a * x := by
@@ -134,8 +143,8 @@ theorem derivative_eq_of_cubic_series {a : R} {x y : R⟦X⟧} (hx : constantCoe
     linear_combination derivative x * hd - hD
   exact sub_eq_zero.mp (hu.mul_left_eq_zero.mp hz)
 
-/-- If `x, y` satisfy the cubic and `y' = 1 + 3x² - ay`, differentiation preserves
-series in `y` over the coefficient ring. This applies even if `y` has nonintegral
+/-- If $`x, y` satisfy the cubic and $`y' = 1 + 3x^2 - ay`, differentiation preserves
+series in {lean}`y` over the coefficient ring. This applies even if {lean}`y` has nonintegral
 coefficients in the ambient ring. -/
 theorem _root_.RingHom.exists_map_subst_derivative_of_cubic_series {S : Type*} [CommRing S]
     (φ : R →+* S) (a : R) {x y : S⟦X⟧} (hx : constantCoeff x = 0)

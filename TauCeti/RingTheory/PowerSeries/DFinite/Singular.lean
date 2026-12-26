@@ -8,68 +8,73 @@ module
 public import TauCeti.RingTheory.PowerSeries.DFinite.Order
 public import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular points of the minimal equation of a D-finite series
 
-Let `f` be a D-finite power series over a field `k`, of minimal differential order `n`. A point
-`ξ` of a `k`-algebra `L` is a *singular point of the minimal equation* of `f` if the leading
-coefficient `pₙ` of every minimal equation `∑ i ≤ n, pᵢ f⁽ⁱ⁾ = 0` vanishes at `ξ`.
+Let $`f` be a D-finite power series over a field $`k`, of minimal differential order $`n`. A point
+$`\xi` of a $`k`-algebra $`L` is a _singular point of the minimal equation_ of $`f` if the leading
+coefficient $`p_n` of every minimal equation $`\sum_{i \le n} p_i f^{(i)} = 0` vanishes at $`\xi`.
 
-Quantifying over every minimal equation is essential. Minimal equations are only determined up
-to a common factor: multiplying `f' - f = 0` by `X - 1` gives the minimal equation
-`(X - 1) f' - (X - 1) f = 0` for the exponential series, whose leading coefficient vanishes at
-`1`, although `1` is not a singular point of the exponential. Since any two minimal equations
-`p` and `q` satisfy `qₙ pᵢ = pₙ qᵢ` (`PowerSeries.minimal_equation_unique`), the singular points
-in a domain are the poles of the coefficients `pᵢ / pₙ` of the normalized operator: for `ξ` in a
-domain and a single minimal equation `p`, the point `ξ` is singular exactly when some nonzero
-`pᵢ` vanishes at `ξ` to a lower order than `pₙ`
-(`PowerSeries.isMinimalSingularPoint_iff_exists_rootMultiplicity_lt`). In particular the singular
-points are among the roots of `pₙ`, so a domain contains only finitely many of them, and every
-singular point is algebraic over `k`.
+Quantifying over every minimal equation is essential. Minimal equations are only determined up to a
+common factor: multiplying $`f' - f = 0` by $`X - 1` gives the minimal equation
+$`(X - 1) f' - (X - 1) f = 0` for the exponential series, whose leading coefficient vanishes at
+$`1`, although $`1` is not a singular point of the exponential. Since any two minimal equations $`p`
+and $`q` satisfy $`q_n p_i = p_n q_i` ({name}`PowerSeries.minimal_equation_unique`), the singular
+points in a domain are the poles of the coefficients $`p_i / p_n` of the normalized operator: for
+$`\xi` in a domain and a single minimal equation $`p`, the point $`\xi` is singular exactly when
+some nonzero $`p_i` vanishes at $`\xi` to a lower order than $`p_n`
+({forward}`PowerSeries.isMinimalSingularPoint_iff_exists_rootMultiplicity_lt`). In particular the
+singular points are among the roots of $`p_n`, so a domain contains only finitely many of them, and
+every singular point is algebraic over $`k`.
 
-A singular point need not be a genuine singularity of the solutions. For `a ∈ k` and a
-`k`-algebra `L`, the point `a` of `L` is the only singular point of the minimal equation
-`(X - a) f' - (X - a + 1) f = 0` of the series `(X - a) exp(X)`
-(`PowerSeries.isMinimalSingularPoint_X_sub_C_smul_exp_iff`). Over `ℂ` this singular point is
-apparent, which is not formalized here: the equation has order one and its solution space is
-spanned by the entire function `(X - a) exp(X)`. By a theorem of André, every singular point
-other than `0` of the minimal equation of an E-function is apparent, and this is the input of
-Beukers' refinement of the Siegel–Shidlovskii theorem.
+A singular point need not be a genuine singularity of the solutions. For $`a \in k` and a
+$`k`-algebra $`L`, the point $`a` of $`L` is the only singular point of the minimal equation
+$`(X - a) f' - (X - a + 1) f = 0` of the series $`(X - a) \exp(X)`
+({forward}`PowerSeries.isMinimalSingularPoint_X_sub_C_smul_exp_iff`). Over $`\mathbb{C}` this
+singular point is apparent, which is not formalized here: the equation has order one and its
+solution space is spanned by the entire function $`(X - a) \exp(X)`. By a theorem of André, every
+singular point other than $`0` of the minimal equation of an E-function is apparent, and this is the
+input of Beukers' refinement of the Siegel–Shidlovskii theorem.
 
 ## Main definitions
 
-* `PowerSeries.IsMinimalSingularPoint k f ξ`: `f` is D-finite over `k` and the leading
-  coefficient of every minimal equation of `f` vanishes at `ξ`.
+* {forward}`PowerSeries.IsMinimalSingularPoint` (for $`k`, $`f` and $`\xi`): $`f` is D-finite
+  over $`k` and the leading coefficient of every minimal equation of $`f` vanishes at $`\xi`.
 
 ## Main results
 
-* `PowerSeries.IsDFinite.not_isMinimalSingularPoint_iff`: for a D-finite series, `ξ` is not
-  singular exactly when some minimal equation has a leading coefficient that does not vanish at
-  `ξ`.
-* `PowerSeries.IsMinimalSingularPoint.map`, `PowerSeries.isMinimalSingularPoint_algHom_iff`:
-  singular points are preserved by `k`-algebra homomorphisms, and reflected by injective ones.
-* `PowerSeries.IsMinimalSingularPoint.isAlgebraic`, `PowerSeries.IsMinimalSingularPoint.isIntegral`:
-  singular points are algebraic over `k`.
-* `PowerSeries.isMinimalSingularPoint_iff_of_sum_mul_eq_one`: in any `k`-algebra, the singular
-  points are exactly the roots of the leading coefficient of a minimal equation whose
-  coefficients generate the unit ideal of `k[X]`. Such an equation exists by
-  `PowerSeries.IsDFinite.exists_minimal_equation_sum_mul_eq_one`.
-* `PowerSeries.isMinimalSingularPoint_of_rootMultiplicity_lt`,
-  `PowerSeries.isMinimalSingularPoint_iff_exists_rootMultiplicity_lt`: for points of a domain, the
-  criterion by orders of vanishing of the coefficients of one minimal equation.
-* `PowerSeries.finite_setOf_isMinimalSingularPoint`: a power series has only finitely many
+* {forward}`PowerSeries.IsDFinite.not_isMinimalSingularPoint_iff`: for a D-finite series, $`\xi` is
+  not singular exactly when some minimal equation has a leading coefficient that does not vanish at
+  $`\xi`.
+* {forward}`PowerSeries.IsMinimalSingularPoint.map`,
+  {forward}`PowerSeries.isMinimalSingularPoint_algHom_iff`: singular points are preserved by
+  $`k`-algebra homomorphisms, and reflected by injective ones.
+* {forward}`PowerSeries.IsMinimalSingularPoint.isAlgebraic`,
+  {forward}`PowerSeries.IsMinimalSingularPoint.isIntegral`: singular points are algebraic over $`k`.
+* {forward}`PowerSeries.isMinimalSingularPoint_iff_of_sum_mul_eq_one`: in any $`k`-algebra, the
+  singular points are exactly the roots of the leading coefficient of a minimal equation whose
+  coefficients generate the unit ideal of $`k[X]`. Such an equation exists by
+  {name}`PowerSeries.IsDFinite.exists_minimal_equation_sum_mul_eq_one`.
+* {forward}`PowerSeries.isMinimalSingularPoint_of_rootMultiplicity_lt`,
+  {forward}`PowerSeries.isMinimalSingularPoint_iff_exists_rootMultiplicity_lt`: for points of a
+  domain, the criterion by orders of vanishing of the coefficients of one minimal equation.
+* {forward}`PowerSeries.finite_setOf_isMinimalSingularPoint`: a power series has only finitely many
   singular points in a domain.
-* `PowerSeries.not_isMinimalSingularPoint_zero`, `PowerSeries.not_isMinimalSingularPoint_exp`,
-  `PowerSeries.isMinimalSingularPoint_X_sub_C_smul_exp_iff`: in a nontrivial `k`-algebra, the
-  zero series and the exponential series have no singular point, while `a` is the only singular
-  point of the minimal equation of `(X - a) exp(X)`.
+* {forward}`PowerSeries.not_isMinimalSingularPoint_zero`,
+  {forward}`PowerSeries.not_isMinimalSingularPoint_exp`,
+  {forward}`PowerSeries.isMinimalSingularPoint_X_sub_C_smul_exp_iff`: in a nontrivial $`k`-algebra,
+  the zero series and the exponential series have no singular point, while $`a` is the only singular
+  point of the minimal equation of $`(X - a) \exp(X)`.
 
 ## References
 
-* F. Beukers, *A refined version of the Siegel–Shidlovskii theorem*, Ann. of Math. 163 (2006),
+* F. Beukers, _A refined version of the Siegel–Shidlovskii theorem_, Ann. of Math. 163 (2006),
   §1 and §2.
-* F. Beukers, *E-functions and G-functions*, Arizona Winter School lecture notes (2008), §3.4.
+* F. Beukers, _E-functions and G-functions_, Arizona Winter School lecture notes (2008), §3.4.
 -/
 
 public section
@@ -81,14 +86,16 @@ namespace PowerSeries
 variable {k K L : Type*} [Field k] [CommRing K] [Algebra k K] [CommRing L] [Algebra k L]
 
 variable (k) in
-/-- A point `ξ` of a `k`-algebra is a *singular point of the minimal equation* of `f` over `k` if
-`f` is D-finite over `k` and the leading coefficient of every differential equation of minimal
-order `∑ i ≤ dfiniteOrder k f, pᵢ f⁽ⁱ⁾ = 0` with `pᵢ ∈ k[X]` vanishes at `ξ`. -/
+/-- A point {lean}`ξ` of a {lean}`k`-algebra is a _singular point of the minimal equation_ of
+{lean}`f` over {lean}`k` if {lean}`f` is D-finite over {lean}`k` and the leading coefficient of
+every differential equation of minimal order
+$`\sum_{i \le \operatorname{dfiniteOrder}(k, f)} p_i f^{(i)} = 0` with $`p_i \in k[X]` vanishes at
+{lean}`ξ`. -/
 def IsMinimalSingularPoint (f : K⟦X⟧) (ξ : L) : Prop :=
   IsDFinite k f ∧ ∀ p : Fin (dfiniteOrder k f + 1) → k[X],
     ∑ i, p i • (d⁄dX)^[i] f = 0 → Polynomial.aeval ξ (p (Fin.last _)) = 0
 
-/-- Unfolding `PowerSeries.IsMinimalSingularPoint`. -/
+/-- Unfolding {name}`PowerSeries.IsMinimalSingularPoint`. -/
 theorem isMinimalSingularPoint_def {f : K⟦X⟧} {ξ : L} :
     IsMinimalSingularPoint k f ξ ↔ IsDFinite k f ∧ ∀ p : Fin (dfiniteOrder k f + 1) → k[X],
       ∑ i, p i • (d⁄dX)^[i] f = 0 → Polynomial.aeval ξ (p (Fin.last _)) = 0 :=
@@ -107,7 +114,7 @@ theorem IsMinimalSingularPoint.aeval_eq_zero {f : K⟦X⟧} {ξ : L}
   subst hn
   exact (isMinimalSingularPoint_def.mp h).2 p hp
 
-/-- A point is not singular for the minimal equation of `f` if the leading coefficient of one
+/-- A point is not singular for the minimal equation of {lean}`f` if the leading coefficient of one
 equation of minimal order does not vanish there. -/
 theorem not_isMinimalSingularPoint_of_aeval_ne_zero {f : K⟦X⟧} {ξ : L} {n : ℕ}
     (hn : dfiniteOrder k f = n) {p : Fin (n + 1) → k[X]} (hp : ∑ i, p i • (d⁄dX)^[i] f = 0)
@@ -121,34 +128,35 @@ theorem IsDFinite.not_isMinimalSingularPoint_iff {f : K⟦X⟧} (hf : IsDFinite 
       ∑ i, p i • (d⁄dX)^[i] f = 0 ∧ Polynomial.aeval ξ (p (Fin.last _)) ≠ 0 := by
   simp [isMinimalSingularPoint_def, hf]
 
-/-- A `k`-algebra homomorphism maps singular points of the minimal equation of `f` to singular
-points. -/
+/-- A {lean}`k`-algebra homomorphism maps singular points of the minimal equation of {lean}`f` to
+singular points. -/
 theorem IsMinimalSingularPoint.map {M : Type*} [CommRing M] [Algebra k M] {f : K⟦X⟧} {ξ : L}
     (h : IsMinimalSingularPoint k f ξ) (φ : L →ₐ[k] M) : IsMinimalSingularPoint k f (φ ξ) :=
   ⟨h.isDFinite, fun p hp ↦ by rw [aeval_algHom_apply, h.aeval_eq_zero rfl hp, map_zero]⟩
 
-/-- An injective `k`-algebra homomorphism preserves and reflects singular points of the minimal
-equation of `f`. -/
+/-- An injective {lean}`k`-algebra homomorphism preserves and reflects singular points of the
+minimal equation of {lean}`f`. -/
 theorem isMinimalSingularPoint_algHom_iff {M : Type*} [CommRing M] [Algebra k M] {f : K⟦X⟧}
     {ξ : L} {φ : L →ₐ[k] M} (hφ : Function.Injective φ) :
     IsMinimalSingularPoint k f (φ ξ) ↔ IsMinimalSingularPoint k f ξ := by
   simp only [isMinimalSingularPoint_def, aeval_algHom_apply, map_eq_zero_iff φ hφ]
 
-/-- A singular point of the minimal equation is algebraic over `k`: it is a root of the nonzero
-leading coefficient of a minimal equation. -/
+/-- A singular point of the minimal equation is algebraic over {lean}`k`: it is a root of the
+nonzero leading coefficient of a minimal equation. -/
 theorem IsMinimalSingularPoint.isAlgebraic {f : K⟦X⟧} {ξ : L} (h : IsMinimalSingularPoint k f ξ) :
     IsAlgebraic k ξ := by
   obtain ⟨p, hp0, hp⟩ := h.isDFinite.exists_minimal_equation
   exact ⟨_, hp0, h.aeval_eq_zero rfl hp⟩
 
-/-- A singular point of the minimal equation is integral over `k`. -/
+/-- A singular point of the minimal equation is integral over {lean}`k`. -/
 theorem IsMinimalSingularPoint.isIntegral {f : K⟦X⟧} {ξ : L} (h : IsMinimalSingularPoint k f ξ) :
     IsIntegral k ξ :=
   h.isAlgebraic.isIntegral
 
-/-- A minimal equation of `f` whose coefficients generate the unit ideal of `k[X]` decides every
-singular point: `ξ` is singular exactly when the leading coefficient vanishes at `ξ`. Indeed the
-leading coefficient of every other minimal equation is a multiple of this one. -/
+/-- A minimal equation of {lean}`f` whose coefficients generate the unit ideal of $`k[X]` decides
+every singular point: {lean}`ξ` is singular exactly when the leading coefficient vanishes at
+{lean}`ξ`. Indeed the leading coefficient of every other minimal equation is a multiple of this one.
+-/
 theorem isMinimalSingularPoint_iff_of_sum_mul_eq_one {f : K⟦X⟧} {ξ : L} {n : ℕ}
     (hn : dfiniteOrder k f = n) {p c : Fin (n + 1) → k[X]}
     (hp : ∑ i, p i • (d⁄dX)^[i] f = 0) (hc : ∑ i, c i * p i = 1) :
@@ -167,15 +175,15 @@ theorem isMinimalSingularPoint_iff_of_sum_mul_eq_one {f : K⟦X⟧} {ξ : L} {n 
             exact Finset.sum_congr rfl fun i _ ↦ by ring
     rw [hq, map_mul, hξ, zero_mul]
 
-/-- The zero series has no singular point: `1 • f = 0` is an equation of minimal order zero. -/
+/-- The zero series has no singular point: $`1 \cdot f = 0` is an equation of minimal order zero. -/
 @[simp]
 theorem not_isMinimalSingularPoint_zero [Nontrivial L] {ξ : L} :
     ¬IsMinimalSingularPoint k (0 : K⟦X⟧) ξ :=
   not_isMinimalSingularPoint_of_aeval_ne_zero (p := fun _ ↦ 1) dfiniteOrder_zero (by simp)
     (by simp)
 
-/-- In characteristic zero the exponential series has no singular point: `f' - f = 0` is an
-equation of minimal order whose leading coefficient is `1`. -/
+/-- In characteristic zero the exponential series has no singular point: $`f' - f = 0` is an
+equation of minimal order whose leading coefficient is $`1`. -/
 @[simp]
 theorem not_isMinimalSingularPoint_exp [Algebra ℚ K] [Nontrivial L] {ξ : L} :
     ¬IsMinimalSingularPoint k (exp K) ξ := by
@@ -200,15 +208,16 @@ theorem finite_setOf_isMinimalSingularPoint (f : K⟦X⟧) :
       (mem_rootSet_of_ne hp0).mpr (h.aeval_eq_zero rfl hp)
   · exact Set.finite_empty.subset fun ξ h ↦ hf h.isDFinite
 
-/-- The image of a nonzero polynomial over `k` vanishes to positive order at a point `ξ` of a
-domain exactly when it vanishes at `ξ`. -/
+/-- The image of a nonzero polynomial over {lean}`k` vanishes to positive order at a point {lean}`ξ`
+of a domain exactly when it vanishes at {lean}`ξ`. -/
 private theorem rootMultiplicity_map_pos_iff {p : k[X]} (hp : p ≠ 0) {ξ : L} :
     0 < (p.map (algebraMap k L)).rootMultiplicity ξ ↔ Polynomial.aeval ξ p = 0 := by
   rw [rootMultiplicity_pos (Polynomial.map_ne_zero hp), IsRoot.def, eval_map_algebraMap]
 
-/-- **Singular points from orders of vanishing.** Let `p` be an equation of minimal order for `f`.
-If some nonzero coefficient `pᵢ` vanishes at `ξ` to a lower order than the leading coefficient
-`pₙ`, then `ξ` is a singular point of the minimal equation: `ξ` is a pole of `pᵢ / pₙ`. -/
+/-- *Singular points from orders of vanishing.* Let {lean}`p` be an equation of minimal order for
+{lean}`f`. If some nonzero coefficient $`p_i` vanishes at {lean}`ξ` to a lower order than the
+leading coefficient $`p_n`, then {lean}`ξ` is a singular point of the minimal equation: {lean}`ξ` is
+a pole of $`p_i / p_n`. -/
 theorem isMinimalSingularPoint_of_rootMultiplicity_lt {f : K⟦X⟧} {ξ : L} {n : ℕ}
     (hn : dfiniteOrder k f = n) {p : Fin (n + 1) → k[X]} (hp : ∑ i, p i • (d⁄dX)^[i] f = 0)
     {i : Fin (n + 1)} (hi : p i ≠ 0)
@@ -232,10 +241,10 @@ theorem isMinimalSingularPoint_of_rootMultiplicity_lt {f : K⟦X⟧} {ξ : L} {n
   rw [rootMultiplicity_mul hne, rootMultiplicity_mul (heq ▸ hne)] at hmul
   exact (rootMultiplicity_map_pos_iff hq0).mp (by omega)
 
-/-- **Criterion for singular points.** Let `p` be an equation of minimal order for `f`. Then `ξ` is
-a singular point of the minimal equation of `f` exactly when some nonzero coefficient `pᵢ`
-vanishes at `ξ` to a lower order than the leading coefficient `pₙ`, that is, when `ξ` is a pole
-of some coefficient `pᵢ / pₙ` of the normalized operator. -/
+/-- *Criterion for singular points.* Let {lean}`p` be an equation of minimal order for {lean}`f`.
+Then {lean}`ξ` is a singular point of the minimal equation of {lean}`f` exactly when some nonzero
+coefficient $`p_i` vanishes at {lean}`ξ` to a lower order than the leading coefficient $`p_n`, that
+is, when {lean}`ξ` is a pole of some coefficient $`p_i / p_n` of the normalized operator. -/
 theorem isMinimalSingularPoint_iff_exists_rootMultiplicity_lt {f : K⟦X⟧} {ξ : L} {n : ℕ}
     (hn : dfiniteOrder k f = n) {p : Fin (n + 1) → k[X]} (hp : ∑ i, p i • (d⁄dX)^[i] f = 0)
     (hlast : p (Fin.last n) ≠ 0) :
@@ -274,10 +283,11 @@ theorem isMinimalSingularPoint_iff_exists_rootMultiplicity_lt {f : K⟦X⟧} {ξ
 
 end Domain
 
-/-- **The singular point of a minimal equation.** For `a ∈ k`, the series `(X - a) exp(X)`
-satisfies the minimal equation `(X - a) f' - (X - a + 1) f = 0`, and `a` is its only singular
-point, in every `k`-algebra. Over `ℂ` the singular point is moreover apparent, because the
-equation has order one and its solutions are spanned by the entire function `(X - a) exp(X)`. -/
+/-- *The singular point of a minimal equation.* For $`a \in k`, the series $`(X - a) \exp(X)`
+satisfies the minimal equation $`(X - a) f' - (X - a + 1) f = 0`, and {lean}`a` is its only singular
+point, in every {lean}`k`-algebra. Over $`\mathbb{C}` the singular point is moreover apparent,
+because the equation has order one and its solutions are spanned by the entire function
+$`(X - a) \exp(X)`. -/
 @[simp]
 theorem isMinimalSingularPoint_X_sub_C_smul_exp_iff [Nontrivial K] [Algebra ℚ K] (a : k)
     (ξ : L) :

@@ -51,9 +51,9 @@ coefficient is eventually constant, and these eventual coefficients form the lim
 a family of classes compatible under the reductions comes from a unique collection.
 
 A topology on each $`A_m(R)` gives the product topology on the coefficients: the product over $`m`
-of Mathlib's coefficientwise topologies on $`A_m(R)[\![u]\!]`, which are in the scope
-`PowerSeries.WithPiTopology`. When the $`A_m(R)` are discrete, every $`P_{R,N}` is open, as only
-finitely many coefficients have weight less than $`N`.
+of Mathlib's coefficientwise topologies on $`A_m(R)[\![u]\!]`, given by the scoped instance
+{name}`PowerSeries.WithPiTopology.instTopologicalSpace`. When the $`A_m(R)` are discrete, every
+$`P_{R,N}` is open, as only finitely many coefficients have weight less than $`N`.
 
 ## Main definitions
 

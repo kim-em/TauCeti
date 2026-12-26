@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.PolynomialLaw.Homogeneous
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Pointwise tensor products of polynomial laws
 
 Two laws on a common module can be tensored pointwise after each scalar extension.
-Homogeneous laws of degrees `a` and `b` give a law of degree `a + b`. In particular,
+Homogeneous laws of degrees $`a` and $`b` give a law of degree $`a + b`. In particular,
 the tensor product of the universal divided-power laws represents the homogeneous
 diagonal coproduct.
 -/

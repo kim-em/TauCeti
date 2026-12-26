@@ -19,11 +19,13 @@ import TauCeti.RingTheory.PowerSeries.EulerTransform
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.Topology.Algebra.InfiniteSum.Sigma
 
+set_option doc.verso true
+
 /-!
 # The weighted Euler product for monic squarefree polynomials
 
-Over a finite field, weighting a monic squarefree polynomial with `k` irreducible factors
-by `c ^ k` gives the generating series `∏_P (1 + c X ^ deg P)`, indexed by the monic
+Over a finite field, weighting a monic squarefree polynomial with $`k` irreducible factors
+by $`c^k` gives the generating series $`\prod_P (1 + c X^{\deg P})`, indexed by the monic
 irreducibles. Each coefficient only uses prime polynomials up to that degree. This is the
 first Euler product in the proof of Lemma 7.4 of T. Browning and W. Sawin, *A geometric
 version of the circle method*, Ann. of Math. 191 (2020). Gauss’s formula for the number
@@ -40,15 +42,16 @@ namespace TauCeti
 
 open _root_.TauCeti.Polynomial (MonicIrreducible)
 
-/-- The coefficient of degree `m` sums `c ^ k` over the monic squarefree polynomials of degree
-`m`, with `k` the number of monic irreducible factors. Normalization preserves this count. -/
+/-- The coefficient of degree $`m` sums $`c^k` over the monic squarefree polynomials of degree
+$`m`, with $`k` the number of monic irreducible factors. Normalization preserves this count. -/
 noncomputable def weightedSquarefreeSeries (F : Type*) [Field F] [Finite F]
     {R : Type*} [Semiring R] (c : R) : R⟦X⟧ :=
   PowerSeries.mk fun m ↦
     ∑ f ∈ (Polynomial.finite_monicSquarefreePolysOfDegree F m).toFinset,
       c ^ (factors f).card
 
-/-- The degree-`m` coefficient is the finite weighted sum over monic squarefree polynomials. -/
+/-- The degree-{lean}`m` coefficient is the finite weighted sum over monic squarefree polynomials.
+-/
 @[simp]
 theorem coeff_weightedSquarefreeSeries (F : Type*) [Field F] [Finite F]
     {R : Type*} [Semiring R] (c : R) (m : ℕ) :
@@ -112,7 +115,7 @@ private theorem weightedSum_eq_sum_powerset [Finite F] {R : Type*} [Semiring R]
     rw [hcard, Finset.card_def]
 
 /-- The weighted generating series is the coefficientwise product of
-`1 + c X ^ p.natDegree` over all monic irreducible polynomials `p`. -/
+$`1 + c X^{\operatorname{natDegree}(p)}` over all monic irreducible polynomials $`p`. -/
 theorem hasProd_weightedSquarefreeSeries (F : Type*) [Field F] [Finite F]
     {R : Type*} [CommSemiring R] [TopologicalSpace R] (c : R) :
     HasProd (fun p : {p : Polynomial F // p.Monic ∧ Irreducible p} ↦
@@ -196,7 +199,7 @@ private theorem hasProd_monicIrreducible_one_sub_X_pow [Finite F] :
 
 /-- The ordinary Euler product over the monic irreducibles of a finite field, raised to any
 integer power. Every factor is expanded at its degree, and the product is the corresponding
-power of the geometric series in `q X`, with `q` the cardinality of the field. -/
+power of the geometric series in $`q X`, with $`q` the cardinality of the field. -/
 theorem hasProd_expand_invOneSubPow_monicIrreducible [Finite F] (k : ℤ) :
     HasProd (fun p : {p : Polynomial F // p.Monic ∧ Irreducible p} ↦
       expand (p : Polynomial F).natDegree p.property.2.natDegree_pos.ne'

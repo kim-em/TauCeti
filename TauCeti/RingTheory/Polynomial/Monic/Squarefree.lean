@@ -19,69 +19,78 @@ import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.Algebra.Squarefree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting squarefree monic polynomials over a finite field
 
-Over a finite field `𝔽_q` the number `s_n` of monic squarefree polynomials of degree `n` is
-`s₀ = 1`, `s₁ = q` and `s_n = q ^ n - q ^ (n - 1)` for `n ≥ 2`. This is the count behind the
-proportion `1 - 1/q` of squarefree polynomials among monic ones, and it is what turns
+Over a finite field $`\mathbb{F}_q` the number $`s_n` of monic squarefree polynomials of degree $`n`
+is $`s_0 = 1`, $`s_1 = q` and $`s_n = q^n - q^{n - 1}` for $`n \ge 2`. This is the count behind the
+proportion $`1 - 1/q` of squarefree polynomials among monic ones, and it is what turns
 squarefreeness conditions on binary forms over finite fields (nonvanishing discriminants) into
 explicit counts.
 
-The count is classical (M. Rosen, *Number Theory in Function Fields*, Chapter 2; it is
-also recalled in Ellenberg, Venkatesh and Westerland, *Homological stability for Hurwitz spaces
-and the Cohen–Lenstra conjecture over function fields*, §8.7). The argument here avoids
-generating functions: every monic `g` factors uniquely as `g = e ^ 2 * d` with `e` monic and `d`
-monic squarefree. Sorting the `q ^ n` monic polynomials of degree `n`
-(`Polynomial.ncard_setOf_monic_natDegree_eq`) by the degree `j` of `e`
-gives `q ^ n = ∑_{0 ≤ j ≤ n/2} q ^ j * s_{n - 2j}`. Subtracting `q` times the same identity in
-degree `n - 2` isolates `s_n` without solving the recursion. The existence of the factorization is
-Mathlib's `exists_sq_mul_squarefree`, normalized to monic factors; its uniqueness is
-`Squarefree.associated_of_associated_sq_mul`.
+The count is classical (M. Rosen, _Number Theory in Function Fields_, Chapter 2; it is also recalled
+in Ellenberg, Venkatesh and Westerland, *Homological stability for Hurwitz spaces and the
+Cohen–Lenstra conjecture over function fields*, §8.7). The argument here avoids generating
+functions: every monic $`g` factors uniquely as $`g = e^2 \cdot d` with $`e` monic and $`d` monic
+squarefree. Sorting the $`q^n` monic polynomials of degree $`n`
+({name}`Polynomial.ncard_setOf_monic_natDegree_eq`) by the degree $`j` of $`e` gives
+$`q^n = \sum_{0 \le j \le n/2} q^j \cdot s_{n - 2j}`. Subtracting $`q` times the same identity in
+degree $`n - 2` isolates $`s_n` without solving the recursion. The existence of the factorization is
+Mathlib's {name}`exists_sq_mul_squarefree`, normalized to monic factors; its uniqueness is
+{name}`Squarefree.associated_of_associated_sq_mul`.
 
 ## Main definitions
 
-* `Polynomial.monicSquarefreePolysOfDegree R n`: the monic squarefree polynomials of degree `n`.
-* `Polynomial.sqMulSquarefreeEquiv n`: the monic polynomials of degree `n` as the products
-  `e ^ 2 * d` with `e` monic of degree `j ≤ n / 2` and `d` monic squarefree of degree `n - 2 * j`.
-* `TauCeti.Polynomial.squarefreeEquivUnitsProdMonic p`: over a field, the squarefree polynomials
-  whose degree satisfies `p` as the products `C u * h` with `u` a unit and `h` monic squarefree.
+* {forward}`Polynomial.monicSquarefreePolysOfDegree` of $`R` and $`n`: the monic squarefree
+  polynomials of degree $`n`.
+* {forward}`Polynomial.sqMulSquarefreeEquiv` at $`n`: the monic polynomials of degree $`n` as the
+  products $`e^2 \cdot d` with $`e` monic of degree $`j \le n / 2` and $`d` monic squarefree of
+  degree $`n - 2 \cdot j`.
+* {forward}`TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` at $`p`: over a field, the
+  squarefree polynomials whose degree satisfies $`p` as the products $`C(u) \cdot h` with $`u` a
+  unit and $`h` monic squarefree.
 
 ## Main results
 
-* `Polynomial.Monic.exists_sq_mul_squarefree`, `Polynomial.Monic.eq_of_sq_mul_eq_sq_mul`: over a
-  domain whose polynomial ring has unique factorization, a monic polynomial is `e ^ 2 * d` with
-  `e` monic and `d` monic squarefree, and `e`, `d` are unique.
-* `Polynomial.monicSquarefreePolysOfDegree_zero`, `Polynomial.monicSquarefreePolysOfDegree_one`:
-  in degree zero only `1` is monic squarefree, and over a domain every monic linear polynomial is
+* {forward}`Polynomial.Monic.exists_sq_mul_squarefree`,
+  {forward}`Polynomial.Monic.eq_of_sq_mul_eq_sq_mul`: over a domain whose polynomial ring has unique
+  factorization, a monic polynomial is $`e^2 \cdot d` with $`e` monic and $`d` monic squarefree, and
+  $`e`, $`d` are unique.
+* {forward}`Polynomial.monicSquarefreePolysOfDegree_zero`,
+  {forward}`Polynomial.monicSquarefreePolysOfDegree_one`: in degree zero only $`1` is monic
+  squarefree, and over a domain every monic linear polynomial is squarefree.
+* {forward}`TauCeti.Polynomial.sum_monic_natDegree_eq_sum_mul_sum_squarefree`: over a finite field,
+  for a multiplicative weight $`w`, the sum of $`w` over the monic polynomials of degree $`n` is
+  $`\sum_{j \le n/2} (\sum_{\deg e = j} w(e)^2) (\sum_{\deg d = n - 2j} w(d))`, with $`d` monic
   squarefree.
-* `TauCeti.Polynomial.sum_monic_natDegree_eq_sum_mul_sum_squarefree`: over a finite field, for a
-  multiplicative weight `w`, the sum of `w` over the monic polynomials of degree `n` is
-  `∑_{j ≤ n/2} (∑_{deg e = j} w(e) ^ 2) (∑_{deg d = n - 2j} w(d))`, with `d` monic squarefree.
-* `Polynomial.sum_pow_mul_ncard_monicSquarefreePolysOfDegree`: over a finite field,
-  `∑_{j ≤ n/2} q ^ j * s_{n - 2j} = q ^ n`, the case `w = 1`.
-* `Polynomial.ncard_monicSquarefreePolysOfDegree`: over a finite field,
-  `s_n = q ^ n - q ^ (n - 1)` for `n ≥ 2`; `Polynomial.ncard_monicSquarefreePolysOfDegree_one`
-  gives `s₁ = q`, and more generally `#R` over any domain `R`.
-* `Polynomial.ncard_setOf_squarefree_natDegree_eq`: over a finite field there are `(q - 1) s_n`
-  squarefree polynomials of degree `n`, monic or not.
-* `Polynomial.taylor_mem_monicSquarefreePolysOfDegree_iff`: over a commutative ring, translating
-  the variable preserves and reflects being monic squarefree of degree `n`.
-* `Polynomial.ncard_monicSquarefree_eval_ne_zero_eq`: over a field, the number of monic
-  squarefree polynomials of degree `m` not vanishing at `r` does not depend on `r`.
-* `Polynomial.ncard_monicSquarefree_eval_zero_ne_zero_add`: over a finite field, the numbers
-  `s'_n` of monic squarefree polynomials of degree `n` with nonzero constant term satisfy
-  `s'_(m+1) + s'_m = s_(m+1)`.
-* `Polynomial.natCast_card_add_one_mul_ncard_monicSquarefree_eval_zero_ne_zero`: over a finite
-  field, the number `s'_(m+1)` of monic squarefree polynomials of degree `m + 1` not divisible by
-  `X` satisfies `(q + 1) s'_(m+1) = (q - 1) (q ^ (m + 1) - (-1) ^ (m + 1))`.
-* `Polynomial.injOn_X_sub_C_sq_mul`: over a field, `(X - r) ^ 2 g` with `g` squarefree and
-  `g(r) ≠ 0` determines `r` and `g`.
-* `Polynomial.ncard_X_sub_C_sq_mul_monicSquarefree`: over a finite field there are `q s'_m`
-  polynomials `(X - r) ^ 2 g` with `g` monic squarefree of degree `m` and `g(r) ≠ 0`.
-* `Polynomial.ncard_monic_natDegree_eq_X_sub_C_sq_mul_squarefree`: the same count, stated for the
-  monic polynomials of degree `m + 2` of this form.
+* {forward}`Polynomial.sum_pow_mul_ncard_monicSquarefreePolysOfDegree`: over a finite field,
+  $`\sum_{j \le n/2} q^j \cdot s_{n - 2j} = q^n`, the case $`w = 1`.
+* {forward}`Polynomial.ncard_monicSquarefreePolysOfDegree`: over a finite field,
+  $`s_n = q^n - q^{n - 1}` for $`n \ge 2`;
+  {forward}`Polynomial.ncard_monicSquarefreePolysOfDegree_one` gives $`s_1 = q`, and more generally
+  $`\#R` over any domain $`R`.
+* {forward}`Polynomial.ncard_setOf_squarefree_natDegree_eq`: over a finite field there are
+  $`(q - 1) s_n` squarefree polynomials of degree $`n`, monic or not.
+* {forward}`Polynomial.taylor_mem_monicSquarefreePolysOfDegree_iff`: over a commutative ring,
+  translating the variable preserves and reflects being monic squarefree of degree $`n`.
+* {forward}`Polynomial.ncard_monicSquarefree_eval_ne_zero_eq`: over a field, the number of monic
+  squarefree polynomials of degree $`m` not vanishing at $`r` does not depend on $`r`.
+* {forward}`Polynomial.ncard_monicSquarefree_eval_zero_ne_zero_add`: over a finite field, the
+  numbers $`s'_n` of monic squarefree polynomials of degree $`n` with nonzero constant term satisfy
+  $`s'_{m+1} + s'_m = s_{m+1}`.
+* {forward}`Polynomial.natCast_card_add_one_mul_ncard_monicSquarefree_eval_zero_ne_zero`: over a
+  finite field, the number $`s'_{m+1}` of monic squarefree polynomials of degree $`m + 1` not
+  divisible by $`X` satisfies $`(q + 1) s'_{m+1} = (q - 1) (q^{m + 1} - (-1)^{m + 1})`.
+* {forward}`Polynomial.injOn_X_sub_C_sq_mul`: over a field, $`(X - r)^2 g` with $`g` squarefree and
+  $`g(r) \ne 0` determines $`r` and $`g`.
+* {forward}`Polynomial.ncard_X_sub_C_sq_mul_monicSquarefree`: over a finite field there are
+  $`q s'_m` polynomials $`(X - r)^2 g` with $`g` monic squarefree of degree $`m` and $`g(r) \ne 0`.
+* {forward}`Polynomial.ncard_monic_natDegree_eq_X_sub_C_sq_mul_squarefree`: the same count, stated
+  for the monic polynomials of degree $`m + 2` of this form.
 -/
 
 public section
@@ -92,13 +101,13 @@ section CommSemiring
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The monic squarefree polynomials of degree `n` over `R`. Over a finite field this is the
-finite set counted by `Polynomial.ncard_monicSquarefreePolysOfDegree`. -/
+/-- The monic squarefree polynomials of degree {lean}`n` over {lean}`R`. Over a finite field this is
+the finite set counted by {forward}`Polynomial.ncard_monicSquarefreePolysOfDegree`. -/
 def monicSquarefreePolysOfDegree (n : ℕ) : Set R[X] :=
   {g | g.Monic ∧ Squarefree g ∧ g.natDegree = n}
 
 variable {R} in
-/-- Membership in `monicSquarefreePolysOfDegree` is the conjunction defining it. -/
+/-- Membership in {name}`monicSquarefreePolysOfDegree` is the conjunction defining it. -/
 @[simp]
 theorem mem_monicSquarefreePolysOfDegree_iff {n : ℕ} {g : R[X]} :
     g ∈ monicSquarefreePolysOfDegree R n ↔ g.Monic ∧ Squarefree g ∧ g.natDegree = n :=
@@ -109,11 +118,12 @@ theorem finite_monicSquarefreePolysOfDegree [Finite R] (n : ℕ) :
     (monicSquarefreePolysOfDegree R n).Finite :=
   (finite_setOf_monic_natDegree_eq R n).subset fun _ hg => ⟨hg.1, hg.2.2⟩
 
-/-- `Polynomial.finite_monicSquarefreePolysOfDegree` as a `Finite` instance on the subtype. -/
+/-- {name}`Polynomial.finite_monicSquarefreePolysOfDegree` as a {name}`Finite` instance on the
+subtype. -/
 instance [Finite R] (n : ℕ) : Finite (monicSquarefreePolysOfDegree R n) :=
   (finite_monicSquarefreePolysOfDegree R n).to_subtype
 
-/-- The only monic squarefree polynomial of degree zero is `1`. -/
+/-- The only monic squarefree polynomial of degree zero is $`1`. -/
 @[simp]
 theorem monicSquarefreePolysOfDegree_zero : monicSquarefreePolysOfDegree R 0 = {1} := by
   ext g
@@ -128,7 +138,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Translating the variable by `r` preserves monic squarefree polynomials of degree `n`. -/
+/-- Translating the variable by {lean}`r` preserves monic squarefree polynomials of degree
+{lean}`n`. -/
 theorem taylor_mem_monicSquarefreePolysOfDegree_iff {n : ℕ} {r : R} {g : R[X]} :
     taylor r g ∈ monicSquarefreePolysOfDegree R n ↔ g ∈ monicSquarefreePolysOfDegree R n := by
   rw [mem_monicSquarefreePolysOfDegree_iff, mem_monicSquarefreePolysOfDegree_iff, Monic,
@@ -152,17 +163,17 @@ theorem monicSquarefreePolysOfDegree_one :
     ).squarefree
 
 variable (R) in
-/-- **Count of squarefree monic polynomials of degree one.** Over a domain `R` there are `#R`
-monic squarefree linear polynomials; for a finite field with `q` elements this is `q`. -/
+/-- *Count of squarefree monic polynomials of degree one.* Over a domain {lean}`R` there are $`\#R`
+monic squarefree linear polynomials; for a finite field with $`q` elements this is $`q`. -/
 theorem ncard_monicSquarefreePolysOfDegree_one :
     (monicSquarefreePolysOfDegree R 1).ncard = Nat.card R := by
   rw [monicSquarefreePolysOfDegree_one, ncard_setOf_monic_natDegree_eq, pow_one]
 
 variable [UniqueFactorizationMonoid R[X]]
 
-/-- **Square times squarefree factorization of a monic polynomial.** Over a domain whose
-polynomial ring has unique factorization, every monic polynomial is `e ^ 2 * d` with `e` monic and
-`d` monic squarefree. -/
+/-- *Square times squarefree factorization of a monic polynomial.* Over a domain whose polynomial
+ring has unique factorization, every monic polynomial is $`e^2 \cdot d` with $`e` monic and $`d`
+monic squarefree. -/
 theorem Monic.exists_sq_mul_squarefree {g : R[X]} (hg : g.Monic) :
     ∃ e d : R[X], e.Monic ∧ d.Monic ∧ Squarefree d ∧ e ^ 2 * d = g := by
   obtain ⟨e, d, rfl, hd⟩ := _root_.exists_sq_mul_squarefree g
@@ -184,9 +195,9 @@ theorem Monic.exists_sq_mul_squarefree {g : R[X]} (hg : g.Monic) :
     isUnit_C.2 ((IsUnit.of_mul_eq_one _ hlc).pow 2)
   exact (associated_unit_mul_left d _ hu).squarefree_iff.2 hd
 
-/-- **Uniqueness of the square times squarefree factorization of a monic polynomial.** If
-`e₁ ^ 2 * d₁ = e₂ ^ 2 * d₂` with `e₁`, `e₂` monic and `d₁`, `d₂` squarefree, then `e₁ = e₂` and
-`d₁ = d₂`. -/
+/-- *Uniqueness of the square times squarefree factorization of a monic polynomial.* If
+$`e_1^2 \cdot d_1 = e_2^2 \cdot d_2` with {lean}`e₁`, {lean}`e₂` monic and {lean}`d₁`, {lean}`d₂`
+squarefree, then $`e_1 = e_2` and $`d_1 = d_2`. -/
 theorem Monic.eq_of_sq_mul_eq_sq_mul {e₁ e₂ d₁ d₂ : R[X]} (he₁ : e₁.Monic) (he₂ : e₂.Monic)
     (hd₁ : Squarefree d₁) (hd₂ : Squarefree d₂) (h : e₁ ^ 2 * d₁ = e₂ ^ 2 * d₂) :
     e₁ = e₂ ∧ d₁ = d₂ := by
@@ -196,8 +207,8 @@ theorem Monic.eq_of_sq_mul_eq_sq_mul {e₁ e₂ d₁ d₂ : R[X]} (he₁ : e₁.
   subst he
   exact ⟨rfl, mul_left_cancel₀ (pow_ne_zero 2 he₁.ne_zero) h⟩
 
-/-- Sorting the monic polynomials of degree `n` by their square times squarefree factorization
-`g = e ^ 2 * d`: the index `j` is the degree of `e`. -/
+/-- Sorting the monic polynomials of degree {lean}`n` by their square times squarefree factorization
+$`g = e^2 \cdot d`: the index $`j` is the degree of $`e`. -/
 noncomputable def sqMulSquarefreeEquiv (n : ℕ) :
     (Σ j : Fin (n / 2 + 1), {e : R[X] // e.Monic ∧ e.natDegree = j} ×
       monicSquarefreePolysOfDegree R (n - 2 * j)) ≃ {g : R[X] // g.Monic ∧ g.natDegree = n} :=
@@ -217,7 +228,8 @@ noncomputable def sqMulSquarefreeEquiv (n : ℕ) :
           rw [← hgn, (he.pow 2).natDegree_mul hd, he.natDegree_pow, mul_comm]
         exact ⟨⟨⟨e.natDegree, by omega⟩, ⟨e, he, rfl⟩, ⟨d, hd, hds, by simp only; omega⟩⟩, rfl⟩)
 
-/-- The polynomial attached to `⟨j, e, d⟩` by `Polynomial.sqMulSquarefreeEquiv` is `e ^ 2 * d`. -/
+/-- The polynomial attached to $`\langle j, e, d\rangle` by {name}`Polynomial.sqMulSquarefreeEquiv`
+is $`e^2 \cdot d`. -/
 @[simp]
 theorem coe_sqMulSquarefreeEquiv_apply {n : ℕ}
     (x : Σ j : Fin (n / 2 + 1), {e : R[X] // e.Monic ∧ e.natDegree = j} ×
@@ -233,11 +245,11 @@ variable (K : Type*) [Field K] [Finite K]
 
 variable {K} in
 open Finset in
-/-- **The weighted square times squarefree decomposition.** For a multiplicative weight `w` on
-`K[X]`, the sum of `w` over the monic polynomials of degree `n` is
-`∑_{j ≤ n/2} (∑_{deg e = j} w(e) ^ 2) (∑_{deg d = n - 2j} w(d))`, with `e` running over the monic
-polynomials and `d` over the monic squarefree polynomials of the given degrees: each monic
-polynomial is uniquely `e ^ 2 * d` (`Polynomial.sqMulSquarefreeEquiv`). -/
+/-- *The weighted square times squarefree decomposition.* For a multiplicative weight {lean}`w` on
+$`K[X]`, the sum of {lean}`w` over the monic polynomials of degree {lean}`n` is
+$`\sum_{j \le n/2} (\sum_{\deg e = j} w(e)^2) (\sum_{\deg d = n - 2j} w(d))`, with $`e` running over
+the monic polynomials and $`d` over the monic squarefree polynomials of the given degrees: each
+monic polynomial is uniquely $`e^2 \cdot d` ({name}`Polynomial.sqMulSquarefreeEquiv`). -/
 theorem _root_.TauCeti.Polynomial.sum_monic_natDegree_eq_sum_mul_sum_squarefree {M : Type*}
     [Semiring M] (w : K[X] →* M) (n : ℕ) :
     ∑ g ∈ (finite_setOf_monic_natDegree_eq K n).toFinset, w g =
@@ -259,10 +271,11 @@ theorem _root_.TauCeti.Polynomial.sum_monic_natDegree_eq_sum_mul_sum_squarefree 
   · simp [map_mul, map_pow]
   all_goals infer_instance
 
-/-- **The square times squarefree count.** Over a finite field `K` with `q` elements, with `s_m`
-the number of monic squarefree polynomials of degree `m`,
-`∑_{0 ≤ j ≤ n/2} q ^ j * s_{n - 2j} = q ^ n`: each monic polynomial of degree `n` is uniquely
-`e ^ 2 * d` with `e` monic of some degree `j` and `d` monic squarefree of degree `n - 2j`. -/
+/-- *The square times squarefree count.* Over a finite field {lean}`K` with $`q` elements, with
+$`s_m` the number of monic squarefree polynomials of degree $`m`,
+$`\sum_{0 \le j \le n/2} q^j \cdot s_{n - 2j} = q^n`: each monic polynomial of degree {lean}`n` is
+uniquely $`e^2 \cdot d` with $`e` monic of some degree $`j` and $`d` monic squarefree of degree
+$`n - 2j`. -/
 theorem sum_pow_mul_ncard_monicSquarefreePolysOfDegree (n : ℕ) :
     ∑ j ∈ Finset.range (n / 2 + 1),
         Nat.card K ^ j * (monicSquarefreePolysOfDegree K (n - 2 * j)).ncard = Nat.card K ^ n := by
@@ -271,8 +284,8 @@ theorem sum_pow_mul_ncard_monicSquarefreePolysOfDegree (n : ℕ) :
     ← Set.ncard_eq_toFinset_card, ncard_setOf_monic_natDegree_eq] at h
   exact h.symm
 
-/-- **Count of squarefree monic polynomials over a finite field.** Over a finite field with `q`
-elements there are `q ^ n - q ^ (n - 1)` monic squarefree polynomials of each degree `n ≥ 2`. -/
+/-- *Count of squarefree monic polynomials over a finite field.* Over a finite field with $`q`
+elements there are $`q^n - q^{n - 1}` monic squarefree polynomials of each degree $`n \ge 2`. -/
 theorem ncard_monicSquarefreePolysOfDegree {n : ℕ} (hn : 2 ≤ n) :
     (monicSquarefreePolysOfDegree K n).ncard = Nat.card K ^ n - Nat.card K ^ (n - 1) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
@@ -292,9 +305,9 @@ theorem ncard_monicSquarefreePolysOfDegree {n : ℕ} (hn : 2 ≤ n) :
 
 omit [Finite K] in
 variable {K} in
-/-- **Normalizing squarefree polynomials.** Over a field, a squarefree polynomial `g` whose degree
-satisfies `p` is uniquely `C u * h` with `u` a unit and `h` monic squarefree of the same degree:
-`u` is the leading coefficient of `g` and `h = C u⁻¹ * g`. -/
+/-- *Normalizing squarefree polynomials.* Over a field, a squarefree polynomial $`g` whose degree
+satisfies {lean}`p` is uniquely $`C(u) \cdot h` with $`u` a unit and $`h` monic squarefree of the
+same degree: $`u` is the leading coefficient of $`g` and $`h = C(u^{-1}) \cdot g`. -/
 noncomputable def _root_.TauCeti.Polynomial.squarefreeEquivUnitsProdMonic (p : ℕ → Prop) :
     {g : K[X] // Squarefree g ∧ p g.natDegree} ≃
       Kˣ × {h : K[X] // h.Monic ∧ Squarefree h ∧ p h.natDegree} where
@@ -324,7 +337,7 @@ noncomputable def _root_.TauCeti.Polynomial.squarefreeEquivUnitsProdMonic (p : �
 omit [Finite K] in
 variable {K} in
 /-- The unit attached to a squarefree polynomial by
-`TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` is its leading coefficient. -/
+{name}`TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` is its leading coefficient. -/
 @[simp]
 theorem _root_.TauCeti.Polynomial.coe_squarefreeEquivUnitsProdMonic_apply_fst {p : ℕ → Prop}
     (g : {g : K[X] // Squarefree g ∧ p g.natDegree}) :
@@ -332,8 +345,9 @@ theorem _root_.TauCeti.Polynomial.coe_squarefreeEquivUnitsProdMonic_apply_fst {p
 
 omit [Finite K] in
 variable {K} in
-/-- The monic polynomial attached to a squarefree polynomial `g` by
-`TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` is `C g.leadingCoeff⁻¹ * g`. -/
+/-- The monic polynomial attached to a squarefree polynomial {lean}`g` by
+{name}`TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` is
+$`C(\operatorname{leadingCoeff}(g)^{-1}) \cdot g`. -/
 @[simp]
 theorem _root_.TauCeti.Polynomial.coe_squarefreeEquivUnitsProdMonic_apply_snd {p : ℕ → Prop}
     (g : {g : K[X] // Squarefree g ∧ p g.natDegree}) :
@@ -342,7 +356,7 @@ theorem _root_.TauCeti.Polynomial.coe_squarefreeEquivUnitsProdMonic_apply_snd {p
 
 omit [Finite K] in
 variable {K} in
-/-- The inverse of `TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` multiplies the monic
+/-- The inverse of {name}`TauCeti.Polynomial.squarefreeEquivUnitsProdMonic` multiplies the monic
 polynomial by the unit. -/
 @[simp]
 theorem _root_.TauCeti.Polynomial.coe_squarefreeEquivUnitsProdMonic_symm_apply {p : ℕ → Prop}
@@ -351,20 +365,21 @@ theorem _root_.TauCeti.Polynomial.coe_squarefreeEquivUnitsProdMonic_symm_apply {
       C (x.fst : K) * x.snd := (rfl)
 
 omit [Finite K] in
-/-- **Count of squarefree polynomials of a given degree.** A squarefree polynomial of degree `n`
+/-- *Count of squarefree polynomials of a given degree.* A squarefree polynomial of degree {lean}`n`
 over a field is a unique nonzero constant times a monic squarefree one. Over a finite field with
-`q` elements there are therefore `(q - 1) s_n` of them, where `s_n` counts the monic ones. -/
+$`q` elements there are therefore $`(q - 1) s_n` of them, where $`s_n` counts the monic ones. -/
 theorem ncard_setOf_squarefree_natDegree_eq (n : ℕ) :
     {g : K[X] | Squarefree g ∧ g.natDegree = n}.ncard =
       (Nat.card K - 1) * (monicSquarefreePolysOfDegree K n).ncard := by
   rw [← Nat.card_units, ← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq, ← Nat.card_prod]
   exact Nat.card_congr (TauCeti.Polynomial.squarefreeEquivUnitsProdMonic (· = n))
 
-/-! ### Squarefree polynomials prime to a linear factor -/
+/-! # Squarefree polynomials prime to a linear factor -/
 
 omit [Finite K] in
-/-- Translating by `r` matches the monic squarefree polynomials of degree `m` not vanishing at
-`r` with those not vanishing at `0`, so their number does not depend on `r`. -/
+/-- Translating by {lean}`r` matches the monic squarefree polynomials of degree {lean}`m` not
+vanishing at {lean}`r` with those not vanishing at $`0`, so their number does not depend on
+{lean}`r`. -/
 theorem ncard_monicSquarefree_eval_ne_zero_eq (r : K) (m : ℕ) :
     {g ∈ monicSquarefreePolysOfDegree K m | g.eval r ≠ 0}.ncard =
       {g ∈ monicSquarefreePolysOfDegree K m | g.eval 0 ≠ 0}.ncard := by
@@ -380,10 +395,10 @@ theorem ncard_monicSquarefree_eval_ne_zero_eq (r : K) (m : ℕ) :
       by rwa [taylor_eval, add_neg_cancel]⟩, ?_⟩
     rw [taylor_taylor, add_neg_cancel, taylor_zero]
 
-/-- Over a finite field, the monic squarefree polynomials of degree `m + 1` vanishing at `0` are
-the products `X h` with `h` monic squarefree of degree `m` and `h(0) ≠ 0`. Writing `s_n` for the
-number of monic squarefree polynomials of degree `n` and `s'_n` for those with nonzero constant
-term, this gives `s'_(m+1) + s'_m = s_(m+1)`. -/
+/-- Over a finite field, the monic squarefree polynomials of degree $`m + 1` vanishing at $`0` are
+the products $`X h` with $`h` monic squarefree of degree {lean}`m` and $`h(0) \ne 0`. Writing $`s_n`
+for the number of monic squarefree polynomials of degree $`n` and $`s'_n` for those with nonzero
+constant term, this gives $`s'_{m+1} + s'_m = s_{m+1}`. -/
 theorem ncard_monicSquarefree_eval_zero_ne_zero_add (m : ℕ) :
     {g ∈ monicSquarefreePolysOfDegree K (m + 1) | g.eval 0 ≠ 0}.ncard +
       {g ∈ monicSquarefreePolysOfDegree K m | g.eval 0 ≠ 0}.ncard =
@@ -416,10 +431,10 @@ theorem ncard_monicSquarefree_eval_zero_ne_zero_add (m : ℕ) :
     (hfin.subset (Set.sep_subset _ _)) (hfin.subset (Set.sep_subset _ _)), hB,
     Set.ncard_image_of_injective _ (mul_right_injective₀ X_ne_zero)]
 
-/-- **Monic squarefree polynomials not divisible by `X`.** Over a finite field with `q` elements,
-the number `s'_(m+1)` of monic squarefree polynomials of degree `m + 1` with nonzero constant term
-satisfies `(q + 1) s'_(m+1) = (q - 1) (q ^ (m + 1) - (-1) ^ (m + 1))`. In degree `0` there is the
-single polynomial `1`. -/
+/-- *Monic squarefree polynomials not divisible by {name}`X`.* Over a finite field with $`q`
+elements, the number $`s'_{m+1}` of monic squarefree polynomials of degree $`m + 1` with nonzero
+constant term satisfies $`(q + 1) s'_{m+1} = (q - 1) (q^{m + 1} - (-1)^{m + 1})`. In degree $`0`
+there is the single polynomial $`1`. -/
 theorem natCast_card_add_one_mul_ncard_monicSquarefree_eval_zero_ne_zero (m : ℕ) :
     ((Nat.card K : ℤ) + 1) * {g ∈ monicSquarefreePolysOfDegree K (m + 1) | g.eval 0 ≠ 0}.ncard =
       ((Nat.card K : ℤ) - 1) * ((Nat.card K : ℤ) ^ (m + 1) - (-1) ^ (m + 1)) := by
@@ -453,7 +468,7 @@ theorem natCast_card_add_one_mul_ncard_monicSquarefree_eval_zero_ne_zero (m : �
 
 omit [Finite K] in
 variable {K} in
-/-- A polynomial `(X - r) ^ 2 g` with `g` squarefree and `g(r) ≠ 0` determines `r` and `g`. -/
+/-- A polynomial $`(X - r)^2 g` with $`g` squarefree and $`g(r) \ne 0` determines $`r` and $`g`. -/
 theorem injOn_X_sub_C_sq_mul :
     Set.InjOn (fun x : K × K[X] ↦ (X - C x.1) ^ 2 * x.2)
       {x | Squarefree x.2 ∧ x.2.eval x.1 ≠ 0} := by
@@ -468,10 +483,11 @@ theorem injOn_X_sub_C_sq_mul :
     exact not_isUnit_X_sub_C r (hs _ (by rwa [← sq]))
   exact Prod.ext rfl (mul_left_cancel₀ (pow_ne_zero 2 (X_sub_C_ne_zero r)) hrs)
 
-/-- **Polynomials with a single double root.** Over a finite field with `q` elements there are
-`q s'_m` polynomials `(X - r) ^ 2 g` with `g` monic squarefree of degree `m` and `g(r) ≠ 0`, where
-`s'_m` counts the monic squarefree polynomials of degree `m` with nonzero constant term. These are
-the monic polynomials of degree `m + 2` with exactly one repeated root, a rational double root. -/
+/-- *Polynomials with a single double root.* Over a finite field with $`q` elements there are
+$`q s'_m` polynomials $`(X - r)^2 g` with $`g` monic squarefree of degree {lean}`m` and
+$`g(r) \ne 0`, where $`s'_m` counts the monic squarefree polynomials of degree {lean}`m` with
+nonzero constant term. These are the monic polynomials of degree $`m + 2` with exactly one repeated
+root, a rational double root. -/
 theorem ncard_X_sub_C_sq_mul_monicSquarefree (m : ℕ) :
     {F : K[X] | ∃ (r : K) (g : K[X]), g ∈ monicSquarefreePolysOfDegree K m ∧ g.eval r ≠ 0 ∧
         F = (X - C r) ^ 2 * g}.ncard =
@@ -497,9 +513,9 @@ theorem ncard_X_sub_C_sq_mul_monicSquarefree (m : ℕ) :
   simp_rw [A, Nat.card_coe_set_eq, ncard_monicSquarefree_eval_ne_zero_eq]
   rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, Nat.card_eq_fintype_card]
 
-/-- **Monic polynomials with a single double root.** Over a finite field with `q` elements there
-are `q s'_m` monic polynomials of degree `m + 2` of the form `(X - r) ^ 2 g` with `g` monic
-squarefree and `g(r) ≠ 0`, where `s'_m` counts the monic squarefree polynomials of degree `m` with
+/-- *Monic polynomials with a single double root.* Over a finite field with $`q` elements there are
+$`q s'_m` monic polynomials of degree $`m + 2` of the form $`(X - r)^2 g` with $`g` monic squarefree
+and $`g(r) \ne 0`, where $`s'_m` counts the monic squarefree polynomials of degree {lean}`m` with
 nonzero constant term. -/
 theorem ncard_monic_natDegree_eq_X_sub_C_sq_mul_squarefree (m : ℕ) :
     {F : K[X] | F.Monic ∧ F.natDegree = m + 2 ∧ ∃ (r : K) (g : K[X]),

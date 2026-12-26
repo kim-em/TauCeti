@@ -7,25 +7,32 @@ module
 
 public import Mathlib.RingTheory.Derivation.Basic
 public import TauCeti.RingTheory.PowerSeries.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The difference of the Euler derivations of an iterated power series
 
-An element of `R⟦X⟧⟦X⟧` is a power series in two variables, the inner variable `u` and the outer
-variable `v`: the coefficient of `uᵃ vᵇ` in `f` is `coeff a (coeff b f)`. This file defines the
-derivation `u ∂/∂u - v ∂/∂v`, the difference of the Euler derivations in the two variables. It
-multiplies the coefficient of `uᵃ vᵇ` by `a - b`, so it kills every series in the product `u v`.
+An element of $`R[\![X]\!][\![X]\!]` is a power series in two variables, the inner variable $`u` and
+the outer variable $`v`: the coefficient of $`u^a v^b` in $`f` is
+$`\operatorname{coeff}(a, \operatorname{coeff}(b, f))`. This file defines the derivation
+$`u \partial/\partial u - v \partial/\partial v`, the difference of the Euler derivations in the two
+variables. It multiplies the coefficient of $`u^a v^b` by $`a - b`, so it kills every series in the
+product $`u v`.
 
 ## Main definitions
 
-* `PowerSeries.eulerDiffDerivation`: the derivation `u ∂/∂u - v ∂/∂v` of `R⟦u⟧⟦v⟧`.
+* {forward}`PowerSeries.eulerDiffDerivation`: the derivation
+  $`u \partial/\partial u - v \partial/\partial v` of $`R[\![u]\!][\![v]\!]`.
 
 ## Main results
 
-* `PowerSeries.coeff_coeff_eulerDiffDerivation`: it multiplies the coefficient of `uᵃ vᵇ` by
-  `a - b`.
-* `PowerSeries.map_map_eulerDiffDerivation`: it is compatible with change of coefficients.
-* `PowerSeries.swap_eulerDiffDerivation`: it anticommutes with the exchange `u ↔ v`.
+* {forward}`PowerSeries.coeff_coeff_eulerDiffDerivation`: it multiplies the coefficient of
+  $`u^a v^b` by $`a - b`.
+* {forward}`PowerSeries.map_map_eulerDiffDerivation`: it is compatible with change of coefficients.
+* {forward}`PowerSeries.swap_eulerDiffDerivation`: it anticommutes with the exchange
+  $`u \leftrightarrow v`.
 -/
 
 public section
@@ -34,8 +41,9 @@ namespace PowerSeries
 
 variable (R : Type*) [CommRing R]
 
-/-- The derivation `u ∂/∂u - v ∂/∂v` of `R⟦u⟧⟦v⟧`, the inner variable being `u` and the outer one
-`v`: it multiplies the coefficient of `uᵃ vᵇ` by `a - b`. -/
+/-- The derivation $`u \partial/\partial u - v \partial/\partial v` of $`R[\![u]\!][\![v]\!]`, the
+inner variable being $`u` and the outer one $`v`: it multiplies the coefficient of $`u^a v^b` by
+$`a - b`. -/
 noncomputable def eulerDiffDerivation : Derivation R R⟦X⟧⟦X⟧ R⟦X⟧⟦X⟧ :=
   Derivation.mk'
     { toFun f := mk fun b ↦ mk fun a ↦ ((a : R) - b) * coeff a (coeff b f)
@@ -58,20 +66,23 @@ noncomputable def eulerDiffDerivation : Derivation R R⟦X⟧⟦X⟧ R⟦X⟧⟦
 
 variable {R}
 
-/-- The coefficient of `uᵃ vᵇ` in `(u ∂/∂u - v ∂/∂v) f` is `(a - b)` times that of `f`. -/
+/-- The coefficient of $`u^a v^b` in $`(u \partial/\partial u - v \partial/\partial v) f` is
+$`(a - b)` times that of {lean}`f`. -/
 @[simp]
 theorem coeff_coeff_eulerDiffDerivation (f : R⟦X⟧⟦X⟧) (a b : ℕ) :
     coeff a (coeff b (eulerDiffDerivation R f)) = ((a : R) - b) * coeff a (coeff b f) := by
   simp [eulerDiffDerivation]
 
-/-- The derivation `u ∂/∂u - v ∂/∂v` is compatible with change of coefficients. -/
+/-- The derivation $`u \partial/\partial u - v \partial/\partial v` is compatible with change of
+coefficients. -/
 @[simp]
 theorem map_map_eulerDiffDerivation {S : Type*} [CommRing S] (f : R →+* S) (F : R⟦X⟧⟦X⟧) :
     map (map f) (eulerDiffDerivation R F) = eulerDiffDerivation S (map (map f) F) := by
   ext b a
   simp
 
-/-- Exchanging `u` and `v` changes the sign of `u ∂/∂u - v ∂/∂v`. -/
+/-- Exchanging $`u` and $`v` changes the sign of $`u \partial/\partial u - v \partial/\partial v`.
+-/
 @[simp]
 theorem swap_eulerDiffDerivation (F : R⟦X⟧⟦X⟧) :
     swap (eulerDiffDerivation R F) = -eulerDiffDerivation R (swap F) := by

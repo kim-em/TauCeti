@@ -8,34 +8,38 @@ module
 public import TauCeti.RingTheory.PolynomialLaw.Homogeneous
 public import TauCeti.LinearAlgebra.BilinearMap.BaseChange
 
+set_option doc.verso true
+
 /-!
 # The polynomial law of a bilinear map
 
-An `R`-bilinear map `B : M →ₗ[R] N →ₗ[R] P` induces the polynomial law
-`B.toPolynomialLaw₂ : M × N →ₚₗ[R] P`, sending `(m, n)` to `B m n`. After scalar extension to a
-commutative `R`-algebra `S` it is the base change of `B`, evaluated on the two components of an
-element of `S ⊗[R] (M × N)`; for instance
-`(∑ᵢ sᵢ ⊗ (mᵢ, 0) + ∑ⱼ tⱼ ⊗ (0, nⱼ)) ↦ ∑ᵢ ∑ⱼ sᵢ tⱼ ⊗ B mᵢ nⱼ`.
+An $`R`-bilinear map $`B`, that is an $`R`-linear map from $`M` to the $`R`-linear maps
+$`N \to P`, induces the polynomial law {forward}`LinearMap.toPolynomialLaw₂` of $`B`, a
+{name}`PolynomialLaw` over $`R` from $`M \times N` to $`P`, sending $`(m, n)` to $`B(m)(n)`.
+After scalar extension to a commutative $`R`-algebra $`S` it is the base change of $`B`,
+evaluated on the two components of an element of $`S \otimes_R (M \times N)`; for instance
+$`\sum_i s_i \otimes (m_i, 0) + \sum_j t_j \otimes (0, n_j) \mapsto \sum_i \sum_j s_i t_j \otimes B(m_i)(n_j)`.
 It is homogeneous of degree two, and natural in all three modules.
 
 Composing such a law with the universal homogeneous law of divided powers produces the laws on
-`M × N` that represent maps out of tensor products of homogeneous divided-power pieces.
+$`M \times N` that represent maps out of tensor products of homogeneous divided-power pieces.
 
 ## Main declarations
 
-* `LinearMap.toPolynomialLaw₂`: the polynomial law of a bilinear map.
-* `LinearMap.toPolynomialLaw₂_toFun`: its component at an algebra in any universe.
-* `LinearMap.toPolynomialLaw₂_toFun_sum_add_sum`: its value on a sum of vectors from the two
-  factors.
-* `LinearMap.isHomogeneousOfDegree_toPolynomialLaw₂`: it is homogeneous of degree two.
-* `LinearMap.toPolynomialLaw₂_compl₁₂` and `LinearMap.toPolynomialLaw₂_compr₂`: naturality in the
-  source modules and in the target module.
+* {forward}`LinearMap.toPolynomialLaw₂`: the polynomial law of a bilinear map.
+* {forward}`LinearMap.toPolynomialLaw₂_toFun`: its component at an algebra in any universe.
+* {forward}`LinearMap.toPolynomialLaw₂_toFun_sum_add_sum`: its value on a sum of vectors from the
+  two factors.
+* {forward}`LinearMap.isHomogeneousOfDegree_toPolynomialLaw₂`: it is homogeneous of degree two.
+* {forward}`LinearMap.toPolynomialLaw₂_compl₁₂` and
+  {forward}`LinearMap.toPolynomialLaw₂_compr₂`: naturality in the source modules and in the
+  target module.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  Chapitre I][Roby-1963]
-* The underlying `PolynomialLaw`s are the Mathlib formalization by Antoine Chambert-Loir and
+* \[N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  Chapitre I\]\[Roby-1963\]
+* The underlying {name}`PolynomialLaw`s are the Mathlib formalization by Antoine Chambert-Loir and
   María Inés de Frutos-Fernández.
 -/
 
@@ -55,9 +59,9 @@ variable {M N P M' N' P' : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid 
   [AddCommMonoid P] [Module R P] [AddCommMonoid M'] [Module R M'] [AddCommMonoid N']
   [Module R N'] [AddCommMonoid P'] [Module R P']
 
-/-- The polynomial law `M × N →ₚₗ[R] P` of an `R`-bilinear map `B`, sending `(m, n)` to `B m n`.
-Its component at a commutative `R`-algebra `S` evaluates the base change of `B` on the two
-components of an element of `S ⊗[R] (M × N)`. -/
+/-- The polynomial law {lean}`M × N →ₚₗ[R] P` of an {lean}`R`-bilinear map {lean}`B`, sending
+$`(m, n)` to $`B(m, n)`. Its component at a commutative {lean}`R`-algebra $`S` evaluates the base
+change of {lean}`B` on the two components of an element of $`S \otimes_{R} (M \times N)`. -/
 def toPolynomialLaw₂ (B : M →ₗ[R] N →ₗ[R] P) : M × N →ₚₗ[R] P where
   toFun' S _ _ x := BilinMap.baseChange S (B.compl₁₂ (fst R M N) (snd R M N)) x x
   isCompat' φ := funext fun x ↦ BilinMap.rTensor_baseChange_apply _ φ x x
@@ -68,8 +72,8 @@ theorem toPolynomialLaw₂_toFun' (B : M →ₗ[R] N →ₗ[R] P) (S : Type u) [
       BilinMap.baseChange S (B.compl₁₂ (fst R M N) (snd R M N)) x x :=
   (rfl)
 
-/-- The component of `B.toPolynomialLaw₂` at an `R`-algebra in an arbitrary universe evaluates
-the base change of `B` on the two components of its argument. -/
+/-- The component of {lean}`B.toPolynomialLaw₂` at an {lean}`R`-algebra in an arbitrary universe
+evaluates the base change of {lean}`B` on the two components of its argument. -/
 theorem toPolynomialLaw₂_toFun (B : M →ₗ[R] N →ₗ[R] P) (S : Type*) [CommSemiring S]
     [Algebra R S] (x : S ⊗[R] (M × N)) :
     B.toPolynomialLaw₂.toFun S x =
@@ -78,15 +82,17 @@ theorem toPolynomialLaw₂_toFun (B : M →ₗ[R] N →ₗ[R] P) (S : Type*) [Co
   rw [← PolynomialLaw.isCompat_apply, ← PolynomialLaw.toFun'_eq_toFun]
   exact BilinMap.rTensor_baseChange_apply _ ψ p p
 
-/-- The value of `B.toPolynomialLaw₂` on a pure tensor: `s ⊗ (m, n) ↦ s ^ 2 ⊗ B m n`. -/
+/-- The value of {lean}`B.toPolynomialLaw₂` on a pure tensor:
+$`s \otimes (m, n) \mapsto s^2 \otimes B m n`. -/
 @[simp]
 theorem toPolynomialLaw₂_toFun_tmul (B : M →ₗ[R] N →ₗ[R] P) {S : Type*} [CommSemiring S]
     [Algebra R S] (s : S) (x : M × N) :
     B.toPolynomialLaw₂.toFun S (s ⊗ₜ[R] x) = (s ^ 2) ⊗ₜ[R] B x.1 x.2 := by
   simp [toPolynomialLaw₂_toFun, sq]
 
-/-- The value of `B.toPolynomialLaw₂` on a sum of vectors from the two factors:
-`∑ᵢ sᵢ ⊗ (mᵢ, 0) + ∑ⱼ tⱼ ⊗ (0, nⱼ) ↦ ∑ᵢ ∑ⱼ sᵢ tⱼ ⊗ B mᵢ nⱼ`. -/
+/-- The value of {lean}`B.toPolynomialLaw₂` on a sum of vectors from the two factors:
+$`\sum_i s_i \otimes (m_i, 0) + \sum_j t_j \otimes (0, n_j) \mapsto \sum_i \sum_j s_i t_j \otimes B(m_i, n_j)`.
+-/
 theorem toPolynomialLaw₂_toFun_sum_add_sum (B : M →ₗ[R] N →ₗ[R] P) {S : Type*}
     [CommSemiring S] [Algebra R S] {ι κ : Type*} (t : Finset ι) (t' : Finset κ) (s : ι → S)
     (m : ι → M) (s' : κ → S) (n : κ → N) :
@@ -95,7 +101,7 @@ theorem toPolynomialLaw₂_toFun_sum_add_sum (B : M →ₗ[R] N →ₗ[R] P) {S 
       ∑ i ∈ t, ∑ j ∈ t', (s i * s' j) ⊗ₜ[R] B (m i) (n j) := by
   simp [toPolynomialLaw₂_toFun, map_sum, LinearMap.sum_apply]
 
-/-- The ground map of `B.toPolynomialLaw₂` is `(m, n) ↦ B m n`. -/
+/-- The ground map of {lean}`B.toPolynomialLaw₂` is $`(m, n) \mapsto B m n`. -/
 @[simp]
 theorem ground_toPolynomialLaw₂ (B : M →ₗ[R] N →ₗ[R] P) (x : M × N) :
     B.toPolynomialLaw₂.ground x = B x.1 x.2 := by

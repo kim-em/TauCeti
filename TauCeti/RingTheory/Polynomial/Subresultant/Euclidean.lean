@@ -12,6 +12,8 @@ import TauCeti.Algebra.Polynomial.OfFn
 import TauCeti.Data.Nat.Choose.Basic
 import Mathlib.Algebra.Polynomial.FieldDivision
 
+set_option doc.verso true
+
 /-!
 # Euclidean reduction of subresultants
 
@@ -29,12 +31,12 @@ degree of the remainder and the degree of the divisor, the principal coefficient
 The polynomial subresultants also satisfy an exact Euclidean recurrence, with explicit
 endpoint multiples and vanishing inside degree gaps.
 For the signed principal coefficients, one step of the signed remainder sequence
-`p, q, -(p % q)` multiplies the coefficients at or below the remainder bound by a common
+$`p, q, -(p \bmod q)` multiplies the coefficients at or below the remainder bound by a common
 factor independent of the index.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_,
 second edition, Chapters 4 and 8 (subresultants and polynomial remainder sequences).
 -/
 
@@ -46,8 +48,8 @@ open Polynomial Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- Add shifted multiples of the `q`-columns (first block) to the `p`-columns (second block),
-realising `X ^ l * p ↦ X ^ l * (p + a * q)`. -/
+/-- Add shifted multiples of the $`q`-columns (first block) to the $`p`-columns (second block),
+realising $`X^l \cdot p \mapsto X^l \cdot (p + a \cdot q)`. -/
 private noncomputable def reductionShear (a : R[X]) (u v : ℕ) :
     Matrix (Fin (u + v)) (Fin (u + v)) R :=
   (Matrix.fromBlocks (1 : Matrix (Fin u) (Fin u) R)
@@ -187,7 +189,7 @@ theorem _root_.Polynomial.subresultant_mod_left {p q : K[X]} {m j : ℕ}
   simp only [coeff_subresultant, subresultantCoeff_mod_left hp]
 
 /-- A Euclidean step for principal subresultant coefficients. Lowering the remainder's
-bound from `m` to `r` contributes `q.leadingCoeff ^ (m - r)`; the displayed sign
+bound from {lean}`m` to {lean}`r` contributes {lean}`q.leadingCoeff ^ (m - r)`; the displayed sign
 comes from both the bound drop and the input swap. The smaller terminal index, zero
 divisors, and zero remainders are included. -/
 theorem _root_.Polynomial.psc_eq_sign_mul_leadingCoeff_pow_mul_psc_mod {p q : K[X]} {m r j : ℕ}
@@ -204,8 +206,8 @@ theorem _root_.Polynomial.psc_eq_sign_mul_leadingCoeff_pow_mul_psc_mod {p q : K[
   rw [hgap, add_mul, pow_add]
   ring
 
-/-- The principal-coefficient recurrence for the signed remainder `-(p % q)`.
-Negating the remainder adds the sign of its `q.natDegree - j` columns. -/
+/-- The principal-coefficient recurrence for the signed remainder {lean}`-(p % q)`.
+Negating the remainder adds the sign of its {lean}`q.natDegree - j` columns. -/
 theorem _root_.Polynomial.psc_eq_sign_mul_leadingCoeff_pow_mul_psc_neg_mod {p q : K[X]} {m r j : ℕ}
     (hp : p.natDegree ≤ m)
     (hr : (p % q).natDegree ≤ r) (hrm : r ≤ m)
@@ -225,7 +227,7 @@ theorem _root_.Polynomial.psc_eq_sign_mul_leadingCoeff_pow_mul_psc_neg_mod {p q 
       psc q (p % q) q.natDegree r j) * hsq
 
 /-- Principal coefficients vanish at the indices strictly between the degree of the
-remainder `p % q` and the degree of `q`. The remainder may be zero. -/
+remainder {lean}`p % q` and the degree of {lean}`q`. The remainder may be zero. -/
 theorem _root_.Polynomial.psc_eq_zero_of_natDegree_mod_lt {p q : K[X]} {m j : ℕ}
     (hp : p.natDegree ≤ m) (hrj : (p % q).natDegree < j) (hjq : j < q.natDegree)
     (hjm : j ≤ m) :
@@ -235,9 +237,10 @@ theorem _root_.Polynomial.psc_eq_zero_of_natDegree_mod_lt {p q : K[X]} {m j : �
     psc_left_bound, coeff_eq_zero_of_natDegree_lt hrj, zero_pow (by omega), mul_zero]
 
 /-- One step of the signed remainder sequence multiplies the signed principal coefficients by a
-common factor. For indices at most a bound `r` for the remainder, the signed coefficients of
-`(p, q)` are those of `(q, -(p % q))` times `(-1) ^ (m - q.natDegree).choose 2 *
-q.leadingCoeff ^ (m - r)`, which does not depend on the index. -/
+common factor. For indices at most a bound {lean}`r` for the remainder, the signed coefficients of
+$`(p, q)` are those of {lean}`(q, -(p % q))` times
+{lean}`(-1) ^ (m - q.natDegree).choose 2 * q.leadingCoeff ^ (m - r)`, which does not depend on the
+index. -/
 theorem _root_.Polynomial.signedPsc_eq_mul_signedPsc_neg_mod {p q : K[X]} {m r j : ℕ}
     (hp : p.natDegree ≤ m) (hqm : q.natDegree ≤ m) (hr : (p % q).natDegree ≤ r)
     (hrm : r ≤ m) (hjr : j ≤ r) (hjq : j ≤ q.natDegree) :
@@ -260,7 +263,7 @@ theorem _root_.Polynomial.signedPsc_eq_mul_signedPsc_neg_mod {p q : K[X]} {m r j
   linear_combination (q.leadingCoeff ^ (m - r) * psc q (-(p % q)) q.natDegree r j) * hsign
 
 /-- The signed principal coefficients vanish at the indices strictly between the degree of the
-remainder `p % q` and the degree of `q`. -/
+remainder {lean}`p % q` and the degree of {lean}`q`. -/
 theorem _root_.Polynomial.signedPsc_eq_zero_of_natDegree_mod_lt {p q : K[X]} {m j : ℕ}
     (hp : p.natDegree ≤ m) (hrj : (p % q).natDegree < j) (hjq : j < q.natDegree) :
     signedPsc p q m q.natDegree j = 0 := by
@@ -272,8 +275,9 @@ theorem _root_.Polynomial.signedPsc_eq_zero_of_natDegree_mod_lt {p q : K[X]} {m 
 
 /-! ### One Euclidean step -/
 
-/-- A Euclidean step for subresultant polynomials. Below the remainder bound `r`, the
-subresultant of `(p, q)` is that of `(q, p % q)` times `± q.leadingCoeff ^ (m - r)`. -/
+/-- A Euclidean step for subresultant polynomials. Below the remainder bound {lean}`r`, the
+subresultant of $`(p, q)` is that of {lean}`(q, p % q)` times $`\pm`
+{lean}`q.leadingCoeff ^ (m - r)`. -/
 theorem _root_.Polynomial.subresultant_eq_C_mul_subresultant_mod {p q : K[X]} {m r j : ℕ}
     (hp : p.natDegree ≤ m) (hr : (p % q).natDegree ≤ r) (hrm : r ≤ m)
     (hj : j < r) :
@@ -288,8 +292,8 @@ theorem _root_.Polynomial.subresultant_eq_C_mul_subresultant_mod {p q : K[X]} {m
   rw [hmj, add_mul, pow_add]
   ring
 
-/-- The Euclidean step for the signed remainder `-(p % q)`, the next entry of the signed
-remainder sequence. Negating the remainder adds the sign of its `q.natDegree - j` columns. -/
+/-- The Euclidean step for the signed remainder {lean}`-(p % q)`, the next entry of the signed
+remainder sequence. Negating the remainder adds the sign of its {lean}`q.natDegree - j` columns. -/
 theorem _root_.Polynomial.subresultant_eq_C_mul_subresultant_neg_mod {p q : K[X]} {m r j : ℕ}
     (hp : p.natDegree ≤ m) (hr : (p % q).natDegree ≤ r) (hrm : r ≤ m)
     (hj : j < r) :
@@ -306,8 +310,8 @@ theorem _root_.Polynomial.subresultant_eq_C_mul_subresultant_neg_mod {p q : K[X]
 
 /-! ### The degree gap -/
 
-/-- From the degree of the remainder up to `q.natDegree - 1`, the subresultant of `(p, q)` is an
-explicit multiple of the remainder `p % q`. -/
+/-- From the degree of the remainder up to {lean}`q.natDegree - 1`, the subresultant of $`(p, q)` is
+an explicit multiple of the remainder {lean}`p % q`. -/
 theorem _root_.Polynomial.subresultant_eq_C_mul_mod {p q : K[X]} {m j : ℕ}
     (hp : p.natDegree ≤ m) (hr : (p % q).natDegree ≤ j) (hjq : j < q.natDegree)
     (hjm : j < m) :
@@ -317,8 +321,8 @@ theorem _root_.Polynomial.subresultant_eq_C_mul_mod {p q : K[X]} {m j : ℕ}
   rw [← subresultant_mod_left hp, subresultant_left_bound_of_degree_drop hr hjq hjm,
     coeff_natDegree]
 
-/-- The subresultant at index `q.natDegree - 1` is `(-q.leadingCoeff) ^ (m + 1 - q.natDegree)`
-times the remainder `p % q`. -/
+/-- The subresultant at index {lean}`q.natDegree - 1` is
+{lean}`(-q.leadingCoeff) ^ (m + 1 - q.natDegree)` times the remainder {lean}`p % q`. -/
 theorem _root_.Polynomial.subresultant_natDegree_sub_one {p q : K[X]} {m : ℕ}
     (hp : p.natDegree ≤ m) (hqm : q.natDegree ≤ m) :
     subresultant p q m q.natDegree (q.natDegree - 1) =
@@ -338,8 +342,8 @@ theorem _root_.Polynomial.subresultant_natDegree_sub_one {p q : K[X]} {m : ℕ}
     (by omega), hm, hq1, Nat.sub_self, pow_zero, mul_one, mul_one, neg_pow q.leadingCoeff]
 
 /-- Strictly inside the degree gap, between the degree of the remainder and
-`q.natDegree - 1`, the subresultants of `(p, q)` vanish. This includes every index below
-`q.natDegree - 1` when `q` divides `p`. -/
+{lean}`q.natDegree - 1`, the subresultants of $`(p, q)` vanish. This includes every index below
+{lean}`q.natDegree - 1` when {lean}`q` divides {lean}`p`. -/
 theorem _root_.Polynomial.subresultant_eq_zero_of_degree_mod_lt {p q : K[X]} {m j : ℕ}
     (hp : p.natDegree ≤ m) (hr : (p % q).degree < j) (hjq : j + 1 < q.natDegree) :
     subresultant p q m q.natDegree j = 0 := by

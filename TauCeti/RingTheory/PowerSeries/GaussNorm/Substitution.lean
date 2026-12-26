@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.PowerSeries.GaussNorm.CoeffBound
 import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso true
+
 /-!
 # Recovering coefficient bounds from a substitution
 
-If `g` starts in degree `d > 0` with a coefficient of norm one, then the bound on
-`f(g)` through degree `d * n` bounds `f` through degree `n`, provided the coefficients
-of `g` through degree `d * n` are integral. This permits testing the divisibility
+If $`g` starts in degree $`d > 0` with a coefficient of norm one, then the bound on
+$`f(g)` through degree $`d \cdot n` bounds $`f` through degree $`n`, provided the coefficients
+of $`g` through degree $`d \cdot n` are integral. This permits testing the divisibility
 of a polynomial in a formal coordinate by looking at only finitely many Taylor
 coefficients.
 -/
@@ -23,9 +25,10 @@ public section
 
 namespace PowerSeries
 
-/-- In a substitution at a series `g` of order `d > 0` with leading coefficient of norm one,
-coefficient bounds can be pulled back: degrees through `d * n` in the composite control degree
-`n` in the outer series. Only the coefficients of `g` through degree `d * n` need be integral. -/
+/-- In a substitution at a series {lean}`g` of order $`d > 0` with leading coefficient of norm one,
+coefficient bounds can be pulled back: degrees through $`d \cdot n` in the composite control degree
+{lean}`n` in the outer series. Only the coefficients of {lean}`g` through degree $`d \cdot n` need
+be integral. -/
 theorem norm_coeff_le_of_norm_coeff_subst_le {R : Type*} [SeminormedCommRing R]
     [NormMulClass R] [IsUltrametricDist R] {f g : R⟦X⟧} {d n : ℕ} {r : ℝ}
     (hd : 0 < d) (ho : (d : ℕ∞) ≤ g.order) (hu : ‖coeff d g‖ = 1)

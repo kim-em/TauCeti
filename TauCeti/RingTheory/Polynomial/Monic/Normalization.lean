@@ -8,27 +8,31 @@ module
 public import Mathlib.RingTheory.Polynomial.IntegralNormalization
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 public import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral normalization in coefficient coordinates
 
-The lower coefficients of the integral normalization of a nonzero degree `n` polynomial `f`
-are `f.coeff i * f.leadingCoeff ^ (n - 1 - i)`. Expressing the normalization through
-`monicOfCoeff` makes sense even when these coefficients specialize to a lower-degree polynomial:
-the monic leading term is retained. This is the coefficient construction needed to normalize
-analytic families across a vanishing leading coefficient.
+The lower coefficients of the integral normalization of a nonzero degree $`n` polynomial $`f` are
+{forward_lean (ns := TauCeti.Polynomial)}`fun (f : Polynomial ℤ) (n i : ℕ) => f.coeff i * f.leadingCoeff ^ (n - 1 - i)`.
+Expressing the normalization through {forward}`TauCeti.Polynomial.monicOfCoeff` makes sense even
+when these coefficients specialize to a lower-degree polynomial: the monic leading term is retained.
+This is the coefficient construction needed to normalize analytic families across a vanishing
+leading coefficient.
 
-`Polynomial.isRoot_integralNormalization_mul_iff` recovers the original root equation from
-a normalized root scaled by the leading coefficient, including zero and constant polynomials.
-The same scaling preserves root multiplicities
-(`Polynomial.rootMultiplicity_integralNormalization_mul`); over a field the roots of the
-normalization are exactly those of `f` multiplied by the leading coefficient
-(`Polynomial.roots_integralNormalization`), so their number of distinct roots agrees
-(`Polynomial.card_roots_toFinset_integralNormalization`).
-`Polynomial.integralNormalization_eq_prod_X_sub_C` transports a complete linear
+{forward}`Polynomial.isRoot_integralNormalization_mul_iff` recovers the original root equation from
+a normalized root scaled by the leading coefficient, including zero and constant polynomials. The
+same scaling preserves root multiplicities
+({forward}`Polynomial.rootMultiplicity_integralNormalization_mul`); over a field the roots of the
+normalization are exactly those of $`f` multiplied by the leading coefficient
+({forward}`Polynomial.roots_integralNormalization`), so their number of distinct roots agrees
+({forward}`Polynomial.card_roots_toFinset_integralNormalization`).
+{forward}`Polynomial.integralNormalization_eq_prod_X_sub_C` transports a complete linear
 factorization, including repeated roots, to the normalized polynomial over any commutative ring.
-`Polynomial.Monic.integralNormalization_C_mul` gives the underlying scalar-multiple identity
-over a commutative semiring, even for a nonzero scalar that is a zero divisor.
+{forward}`Polynomial.Monic.integralNormalization_C_mul` gives the underlying scalar-multiple
+identity over a commutative semiring, even for a nonzero scalar that is a zero divisor.
 -/
 
 public section
@@ -111,8 +115,8 @@ section Field
 
 variable {F : Type*} [Field F]
 
-/-- Over a field, the roots of `p.integralNormalization` are those of `p` multiplied by the
-leading coefficient of `p`, with multiplicities. -/
+/-- Over a field, the roots of {lean}`p.integralNormalization` are those of {lean}`p` multiplied by
+the leading coefficient of {lean}`p`, with multiplicities. -/
 theorem roots_integralNormalization (p : F[X]) :
     p.integralNormalization.roots = p.roots.map (p.leadingCoeff * ·) := by
   obtain rfl | hp := eq_or_ne p 0

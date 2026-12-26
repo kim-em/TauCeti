@@ -17,78 +17,85 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.Topology.Algebra.Nonarchimedean.Lattice
 import TauCeti.Topology.Algebra.Nonarchimedean.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss topology of a family of radii
 
-Let `R` be an ultrametric normed ring, `ρ : ι → ℝ` a family of positive radii, and `T` the
-subring of power series that are restricted at every radius `ρ i`. Such subrings include the
-series on an open disc, where the radii are those below the boundary, and the entire series,
-where they are all positive radii. This file develops the topology on `T` given by the Gauss
-norms at all the radii `ρ i` once, so that each of these algebras is a specialization.
+Let $`R` be an ultrametric normed ring, $`\rho : \iota \to \mathbb{R}` a family of positive radii,
+and $`T` the subring of power series that are restricted at every radius $`\rho i`. Such subrings
+include the series on an open disc, where the radii are those below the boundary, and the entire
+series, where they are all positive radii. This file develops the topology on $`T` given by the
+Gauss norms at all the radii $`\rho i` once, so that each of these algebras is a specialization.
 
-The subring is described by a membership condition `hT`, and its uniformity by the hypothesis
-that restriction to the closed discs of all radii is uniformly inducing (with purely topological
-results requiring only that it is topologically inducing). Under these hypotheses,
-convergence is convergence in each Gauss norm, and it may be tested at any family of radii that
-dominates `ρ`. The resulting uniform ring is a nonarchimedean topological ring in which polynomial
-truncations converge. When `ι` is nonempty, restriction is a uniform embedding whose image consists
-of the families with the same formal coefficients at every radius. That image is closed, so the
-algebra is Hausdorff when `ι` is nonempty and is complete when `R` is complete.
+The subring is described by a membership condition $`hT`, and its uniformity by the hypothesis that
+restriction to the closed discs of all radii is uniformly inducing (with purely topological results
+requiring only that it is topologically inducing). Under these hypotheses, convergence is
+convergence in each Gauss norm, and it may be tested at any family of radii that dominates $`\rho`.
+The resulting uniform ring is a nonarchimedean topological ring in which polynomial truncations
+converge. When $`\iota` is nonempty, restriction is a uniform embedding whose image consists of the
+families with the same formal coefficients at every radius. That image is closed, so the algebra is
+Hausdorff when $`\iota` is nonempty and is complete when $`R` is complete.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.GaussFamily.restrict`, `TauCeti.PowerSeries.GaussFamily.restrictFamily` and
-  `TauCeti.PowerSeries.GaussFamily.restrictSubfamily`: restriction of `T` to a single closed disc,
-  to all the radii at once, and along a subfamily.
-* `TauCeti.PowerSeries.GaussFamily.constHom`: inclusion of constant power series into `T`.
-* `TauCeti.PowerSeries.GaussFamily.uniformSpace`: the uniformity induced by `restrictFamily`.
-* `TauCeti.PowerSeries.GaussFamily.compatibleSubring`: the closed subring of compatible
+* {forward}`TauCeti.PowerSeries.GaussFamily.restrict`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.restrictFamily` and
+  {forward}`TauCeti.PowerSeries.GaussFamily.restrictSubfamily`: restriction of $`T` to a single
+  closed disc, to all the radii at once, and along a subfamily.
+* {forward}`TauCeti.PowerSeries.GaussFamily.constHom`: inclusion of constant power series into $`T`.
+* {forward}`TauCeti.PowerSeries.GaussFamily.uniformSpace`: the uniformity induced by
+  {forward (full := TauCeti.PowerSeries.GaussFamily.restrictFamily)}`restrictFamily`.
+* {forward}`TauCeti.PowerSeries.GaussFamily.compatibleSubring`: the closed subring of compatible
   restricted series along a monotone family of positive radii, with ring and uniform equivalences
-  `TauCeti.PowerSeries.GaussFamily.compatibleRingEquiv` and
-  `TauCeti.PowerSeries.GaussFamily.compatibleUniformEquiv`.
+  {forward}`TauCeti.PowerSeries.GaussFamily.compatibleRingEquiv` and
+  {forward}`TauCeti.PowerSeries.GaussFamily.compatibleUniformEquiv`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.GaussFamily.comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius` and
-  `TauCeti.PowerSeries.GaussFamily.comap_restrictSubfamily_eq`: any cofinal subfamily of radii
-  induces the same uniformity, so the Gauss uniformity is independent of the chosen cofinal
+* {forward}`TauCeti.PowerSeries.GaussFamily.comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius`
+  and {forward}`TauCeti.PowerSeries.GaussFamily.comap_restrictSubfamily_eq`: any cofinal subfamily
+  of radii induces the same uniformity, so the Gauss uniformity is independent of the chosen cofinal
   family and countably generated whenever a countable cofinal family exists
-  (`TauCeti.PowerSeries.GaussFamily.isCountablyGenerated_uniformity`).
-* `TauCeti.PowerSeries.GaussFamily.tendsto_iff_of_cofinal_radius`: convergence can be tested at
-  any dominating family of radii.
-* `TauCeti.PowerSeries.GaussFamily.denseRange_polynomialHom`: polynomials are dense.
-* `TauCeti.PowerSeries.GaussFamily.range_restrictFamily` and
-  `TauCeti.PowerSeries.GaussFamily.range_restrictSubfamily_eq_compatibleSubring`: the images of
-  the full and monotone-cofinal restriction embeddings.
-* `TauCeti.PowerSeries.GaussFamily.uniformContinuous_of_norm_le` and
-  `TauCeti.PowerSeries.GaussFamily.uniformContinuous_of_norm_restrict_le`: uniform continuity of
-  additive maps bounded by a radius Gauss norm.
-* `TauCeti.PowerSeries.GaussFamily.isTopologicalRing`,
-  `TauCeti.PowerSeries.GaussFamily.nonarchimedeanRing`,
-  `TauCeti.PowerSeries.GaussFamily.continuousSMul`, `TauCeti.PowerSeries.GaussFamily.t2Space`, and
-  `TauCeti.PowerSeries.GaussFamily.completeSpace`: the nonarchimedean ring structure, scalar-action
-  continuity, separation (for nonempty `ι`), and completeness of the Gauss topology.
-* `TauCeti.PowerSeries.GaussFamily.norm_restrict`: the norm of a restriction is the Gauss norm at
-  that radius.
-* `TauCeti.PowerSeries.GaussFamily.hasProd_iff`,
-  `TauCeti.PowerSeries.GaussFamily.multipliable_iff`,
-  `TauCeti.PowerSeries.GaussFamily.restrict_tprod`,
-  `TauCeti.PowerSeries.GaussFamily.hasProd_constantCoeff`,
-  `TauCeti.PowerSeries.GaussFamily.constantCoeff_tprod` and
-  `TauCeti.PowerSeries.GaussFamily.tendsto_gaussNorm_sub_prod`: convergence, constant-coefficient
-  preservation, and Gauss-norm convergence of partial products for unconditional infinite products
-  over commutative coefficients.
-* `TauCeti.PowerSeries.GaussFamily.not_exists_mem_nhds_zero_forall_exists_constHom_mul_mem`,
-  `TauCeti.PowerSeries.GaussFamily.not_isBounded_of_mem_nhds_zero`,
-  `TauCeti.PowerSeries.GaussFamily.not_exists_ringSeminorm_toTopologicalSpace_eq`,
-  `TauCeti.PowerSeries.GaussFamily.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le`,
-  `TauCeti.PowerSeries.GaussFamily.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le`,
-  and `TauCeti.PowerSeries.GaussFamily.not_isNormableSpace`: when `ι` is nonempty and the radii
-  have no maximum, `T` admits no bounded zero-neighborhood and no compatible ring seminorm,
-  scalar-bounded additive group seminorm, or normable space structure over a nontrivial ultrametric
-  normed ring with a unit of norm `< 1` (in particular, over a nontrivially normed ultrametric
-  field).
+  ({forward}`TauCeti.PowerSeries.GaussFamily.isCountablyGenerated_uniformity`).
+* {forward}`TauCeti.PowerSeries.GaussFamily.tendsto_iff_of_cofinal_radius`: convergence can be
+  tested at any dominating family of radii.
+* {forward}`TauCeti.PowerSeries.GaussFamily.denseRange_polynomialHom`: polynomials are dense.
+* {forward}`TauCeti.PowerSeries.GaussFamily.range_restrictFamily` and
+  {forward}`TauCeti.PowerSeries.GaussFamily.range_restrictSubfamily_eq_compatibleSubring`: the
+  images of the full and monotone-cofinal restriction embeddings.
+* {forward}`TauCeti.PowerSeries.GaussFamily.uniformContinuous_of_norm_le` and
+  {forward}`TauCeti.PowerSeries.GaussFamily.uniformContinuous_of_norm_restrict_le`: uniform
+  continuity of additive maps bounded by a radius Gauss norm.
+* {forward}`TauCeti.PowerSeries.GaussFamily.isTopologicalRing`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.nonarchimedeanRing`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.continuousSMul`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.t2Space`, and
+  {forward}`TauCeti.PowerSeries.GaussFamily.completeSpace`: the nonarchimedean ring structure,
+  scalar-action continuity, separation (for nonempty $`\iota`), and completeness of the Gauss
+  topology.
+* {forward}`TauCeti.PowerSeries.GaussFamily.norm_restrict`: the norm of a restriction is the Gauss
+  norm at that radius.
+* {forward}`TauCeti.PowerSeries.GaussFamily.hasProd_iff`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.multipliable_iff`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.restrict_tprod`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.hasProd_constantCoeff`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.constantCoeff_tprod` and
+  {forward}`TauCeti.PowerSeries.GaussFamily.tendsto_gaussNorm_sub_prod`: convergence,
+  constant-coefficient preservation, and Gauss-norm convergence of partial products for
+  unconditional infinite products over commutative coefficients.
+* {forward}`TauCeti.PowerSeries.GaussFamily.not_exists_mem_nhds_zero_forall_exists_constHom_mul_mem`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.not_isBounded_of_mem_nhds_zero`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.not_exists_ringSeminorm_toTopologicalSpace_eq`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le`,
+  {forward}`TauCeti.PowerSeries.GaussFamily.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le`,
+  and {forward}`TauCeti.PowerSeries.GaussFamily.not_isNormableSpace`: when $`\iota` is nonempty and
+  the radii have no maximum, $`T` admits no bounded zero-neighborhood and no compatible ring
+  seminorm, scalar-bounded additive group seminorm, or normable space structure over a nontrivial
+  ultrametric normed ring with a unit of norm $`< 1` (in particular, over a nontrivially normed
+  ultrametric field).
 -/
 
 public section
@@ -103,7 +110,7 @@ section Family
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] {ι : Type*} {ρ : ι → ℝ}
   {T : Subring R⟦X⟧} (hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀ i, f.IsRestricted (ρ i))
 
-/-- Restriction of a series in `T` to the closed disc of the radius `ρ i`. -/
+/-- Restriction of a series in {lean}`T` to the closed disc of the radius {lean}`ρ i`. -/
 noncomputable def restrict (i : ι) : T →+* IsRestricted.subring (R := R) (ρ i) :=
   Subring.inclusion fun f hf ↦ (hT f).mp hf i
 
@@ -112,23 +119,24 @@ noncomputable def restrict (i : ι) : T →+* IsRestricted.subring (R := R) (ρ 
 theorem coe_restrict (i : ι) (f : T) : (restrict hT i f : R⟦X⟧) = f :=
   Subring.coe_inclusion _ f
 
-/-- The norm of the restriction of a series in `T` to `ρ i` is its Gauss norm at `ρ i`. -/
+/-- The norm of the restriction of a series in {lean}`T` to {lean}`ρ i` is its Gauss norm at
+{lean}`ρ i`. -/
 theorem norm_restrict (i : ι) [Fact (0 < ρ i)] (f : T) :
     ‖restrict hT i f‖ = (f : R⟦X⟧).gaussNorm norm (ρ i) := by
   rw [TauCeti.PowerSeries.norm_eq_gaussNorm, coe_restrict]
 
 omit [IsUltrametricDist R] in
-/-- Inclusion of constant power series into `T`. -/
+/-- Inclusion of constant power series into {lean}`T`. -/
 noncomputable def constHom : R →+* T :=
   (PowerSeries.C (R := R)).codRestrict T fun a ↦ (hT _).mpr fun i ↦ isRestricted_C (ρ i) a
 
 omit [IsUltrametricDist R] in
-/-- Constant inclusion has underlying formal series `PowerSeries.C a`. -/
+/-- Constant inclusion has underlying formal series {lean}`PowerSeries.C a`. -/
 @[simp]
 theorem coe_constHom (a : R) : (constHom hT a : R⟦X⟧) = PowerSeries.C a :=
   (rfl)
 
-/-- Restriction of a series in `T` to the closed discs of all the radii at once. -/
+/-- Restriction of a series in {lean}`T` to the closed discs of all the radii at once. -/
 noncomputable def restrictFamily : T →+* ∀ i, IsRestricted.subring (R := R) (ρ i) :=
   RingHom.pi (restrict hT)
 
@@ -137,7 +145,7 @@ noncomputable def restrictFamily : T →+* ∀ i, IsRestricted.subring (R := R) 
 theorem restrictFamily_apply (f : T) (i : ι) : restrictFamily hT f i = restrict hT i f :=
   (rfl)
 
-/-- Restriction of a series in `T` along a subfamily `σ : κ → ι` of radii. -/
+/-- Restriction of a series in {lean}`T` along a subfamily $`\sigma : \kappa \to \iota` of radii. -/
 noncomputable def restrictSubfamily {κ : Type*} (σ : κ → ι) :
     T →+* ∀ k, IsRestricted.subring (R := R) (ρ (σ k)) :=
   RingHom.pi fun k ↦ restrict hT (σ k)
@@ -154,7 +162,7 @@ private theorem restrictSubfamily_eq_restrictFamily {κ : Type*} {σ : κ → ι
   RingHom.ext fun f ↦ funext fun k ↦ Subtype.ext <| by
     simp only [restrictSubfamily_apply, restrictFamily_apply, coe_restrict]
 
-/-- Any nonempty subfamily of closed-disc restrictions determines a series in `T`. -/
+/-- Any nonempty subfamily of closed-disc restrictions determines a series in {lean}`T`. -/
 theorem restrictSubfamily_injective {κ : Type*} [Nonempty κ] (σ : κ → ι) :
     Function.Injective (restrictSubfamily hT σ) := by
   intro f g h
@@ -162,7 +170,7 @@ theorem restrictSubfamily_injective {κ : Type*} [Nonempty κ] (σ : κ → ι) 
   simp only [restrictSubfamily_apply, coe_restrict] at hval
   exact Subtype.ext hval
 
-/-- The family of closed-disc restrictions determines a series in `T`. -/
+/-- The family of closed-disc restrictions determines a series in {lean}`T`. -/
 theorem restrictFamily_injective [Nonempty ι] : Function.Injective (restrictFamily hT) := by
   rw [← restrictSubfamily_eq_restrictFamily hT (σ := id) hT]
   exact restrictSubfamily_injective hT id
@@ -206,13 +214,13 @@ theorem range_restrictSubfamily {κ : Type*} {σ : κ → ι} (hρ : ∀ i, 0 �
 
 variable [∀ i, Fact (0 < ρ i)]
 
-/-- The uniformity generated by the Gauss norms at all the radii `ρ i`. -/
+/-- The uniformity generated by the Gauss norms at all the radii $`\rho i`. -/
 @[instance_reducible]
 noncomputable def uniformSpace : UniformSpace T :=
   UniformSpace.comap (restrictFamily hT)
     (inferInstanceAs (UniformSpace (∀ i, IsRestricted.subring (R := R) (ρ i))))
 
-/-- The uniformity `uniformSpace hT` is induced by the family of closed-disc restrictions. -/
+/-- The uniformity {lean}`uniformSpace hT` is induced by the family of closed-disc restrictions. -/
 theorem isUniformInducing_restrictFamily_uniformSpace :
     @IsUniformInducing _ _ (uniformSpace hT) _ (restrictFamily hT) :=
   @IsUniformInducing.mk _ _ (uniformSpace hT) _ _ rfl
@@ -228,8 +236,8 @@ theorem isClosed_range_restrictFamily : IsClosed (Set.range (restrictFamily hT))
   exact isClosed_eq (h i) (h j)
 
 omit [∀ i, Fact (0 < ρ i)] in
-/-- Along a cofinal subfamily of positive radii dominating nonnegative radii `ρ`, the image of
-`restrictSubfamily` is closed in the corresponding product of closed-disc algebras. -/
+/-- Along a cofinal subfamily of positive radii dominating nonnegative radii {lean}`ρ`, the image of
+{name}`restrictSubfamily` is closed in the corresponding product of closed-disc algebras. -/
 theorem isClosed_range_restrictSubfamily {κ : Type*} {σ : κ → ι} [∀ k, Fact (0 < ρ (σ k))]
     (hρ : ∀ i, 0 ≤ ρ i) (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) :
     IsClosed (Set.range (restrictSubfamily hT σ)) := by
@@ -245,14 +253,14 @@ include hu
 theorem uniformContinuous_restrict (i : ι) : UniformContinuous (restrict hT i) :=
   (Pi.uniformContinuous_proj _ i).comp hu.uniformContinuous
 
-/-- Convergence in `T` is convergence in the Gauss norm at every radius `ρ i`. -/
+/-- Convergence in {lean}`T` is convergence in the Gauss norm at every radius $`\rho i`. -/
 theorem tendsto_iff {κ : Type*} {l : Filter κ} {f : κ → T} {g : T} :
     Tendsto f l (𝓝 g) ↔ ∀ i, Tendsto (fun j ↦ restrict hT i (f j)) l (𝓝 (restrict hT i g)) := by
   rw [hu.isInducing.tendsto_nhds_iff, tendsto_pi_nhds]
   rfl
 
-/-- Convergence can be tested at any family of radii `ρ (σ k)` that dominates every radius of the
-family. -/
+/-- Convergence can be tested at any family of radii $`\rho(\sigma(k))` that dominates every radius
+of the family. -/
 theorem tendsto_iff_of_cofinal_radius {κ μ : Type*} {σ : κ → ι}
     (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) {F : Filter μ} {f : μ → T} {g : T} :
     Tendsto f F (𝓝 g) ↔
@@ -286,26 +294,26 @@ theorem isUniformInducing_restrictSubfamily {κ : Type*} {σ : κ → ι}
     exact Subtype.ext (by simp [g])
   exact IsUniformInducing.of_comp hf hg (hcomp ▸ hu)
 
-/-- Along a nonempty cofinal subfamily of radii, closed-disc restrictions embed `T` uniformly into
-their product. -/
+/-- Along a nonempty cofinal subfamily of radii, closed-disc restrictions embed {lean}`T` uniformly
+into their product. -/
 theorem isUniformEmbedding_restrictSubfamily {κ : Type*} [Nonempty κ] {σ : κ → ι}
     (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) : IsUniformEmbedding (restrictSubfamily hT σ) :=
   ⟨isUniformInducing_restrictSubfamily hu hσ, restrictSubfamily_injective hT σ⟩
 
-/-- Whenever a countable cofinal subfamily of radii exists, the Gauss uniformity on `T` is
+/-- Whenever a countable cofinal subfamily of radii exists, the Gauss uniformity on {lean}`T` is
 countably generated. -/
 theorem isCountablyGenerated_uniformity {κ : Type*} [Countable κ] {σ : κ → ι}
     (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) : (𝓤 T).IsCountablyGenerated := by
   rw [← (isUniformInducing_restrictSubfamily hu hσ).comap_uniformity]
   exact Filter.comap.isCountablyGenerated _ _
 
-/-- A map into `T` is continuous exactly when each restriction is continuous. -/
+/-- A map into {lean}`T` is continuous exactly when each restriction is continuous. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → T} :
     Continuous f ↔ ∀ i, Continuous fun x ↦ restrict hT i (f x) := by
   rw [hu.isInducing.continuous_iff, continuous_pi_iff]
   rfl
 
-/-- A map into `T` is uniformly continuous exactly when each restriction is. -/
+/-- A map into {lean}`T` is uniformly continuous exactly when each restriction is. -/
 theorem uniformContinuous_iff {X : Type*} [UniformSpace X] {f : X → T} :
     UniformContinuous f ↔ ∀ i, UniformContinuous fun x ↦ restrict hT i (f x) := by
   rw [hu.uniformContinuous_iff, uniformContinuous_pi]
@@ -315,8 +323,8 @@ theorem uniformContinuous_iff {X : Type*} [UniformSpace X] {f : X → T} :
 theorem isUniformAddGroup : IsUniformAddGroup T :=
   hu.isUniformAddGroup (restrictFamily hT)
 
-/-- An additive homomorphism out of `T` into a seminormed additive commutative group is uniformly
-continuous when it is bounded by a multiple of some radius Gauss norm. -/
+/-- An additive homomorphism out of {lean}`T` into a seminormed additive commutative group is
+uniformly continuous when it is bounded by a multiple of some radius Gauss norm. -/
 theorem uniformContinuous_of_norm_le {M F : Type*} [SeminormedAddCommGroup M]
     [FunLike F T M] [AddMonoidHomClass F T M] (φ : F) (i : ι) (C : ℝ)
     (hφ : ∀ f, ‖φ f‖ ≤ C * ‖restrict hT i f‖) : UniformContinuous φ := by
@@ -341,13 +349,13 @@ theorem uniformContinuous_of_norm_restrict_le {S : Type*} [NormedRing S] [IsUltr
     exact uniformContinuous_of_norm_le hu
       ((restrict hU j).toAddMonoidHom.comp (AddMonoidHom.ofClass φ)) i C hC
 
-/-- The Gauss topology makes `T` a topological ring. -/
+/-- The Gauss topology makes {lean}`T` a topological ring. -/
 theorem isTopologicalRing : IsTopologicalRing T :=
   have := isUniformAddGroup hu
   { continuous_mul := (hu.isInducing.continuousMul (restrictFamily hT)).continuous_mul }
 
-/-- The Gauss topology makes `T` a nonarchimedean ring, since open additive subgroups of the
-product of closed-disc algebras pull back to open additive subgroups of `T`. -/
+/-- The Gauss topology makes {lean}`T` a nonarchimedean ring, since open additive subgroups of the
+product of closed-disc algebras pull back to open additive subgroups of {lean}`T`. -/
 theorem nonarchimedeanRing : NonarchimedeanRing T :=
   have := isTopologicalRing hu
   have h : NonarchimedeanAddGroup T :=
@@ -355,7 +363,7 @@ theorem nonarchimedeanRing : NonarchimedeanRing T :=
   { is_nonarchimedean := h.is_nonarchimedean }
 
 /-- Polynomial truncations converge in the Gauss norms at all the radii simultaneously, for any
-inclusion `φ` of the polynomials into `T`. -/
+inclusion {lean}`φ` of the polynomials into {lean}`T`. -/
 theorem tendsto_polynomialHom_trunc (φ : Polynomial R →+* T) (hφ : ∀ p, (φ p : R⟦X⟧) = p)
     (f : T) : Tendsto (fun n ↦ φ ((f : R⟦X⟧).trunc n)) atTop (𝓝 f) := by
   refine (tendsto_iff hu).mpr fun i ↦ ?_
@@ -364,7 +372,7 @@ theorem tendsto_polynomialHom_trunc (φ : Polynomial R →+* T) (hφ : ∀ p, (�
     apply Subtype.ext
     simp only [coe_restrict, hφ]
 
-/-- Polynomials are dense for the Gauss topology of the radii `ρ i`. -/
+/-- Polynomials are dense for the Gauss topology of the radii $`\rho i`. -/
 theorem denseRange_polynomialHom (φ : Polynomial R →+* T) (hφ : ∀ p, (φ p : R⟦X⟧) = p) :
     DenseRange φ :=
   fun f ↦ mem_closure_of_tendsto (tendsto_polynomialHom_trunc hu φ hφ f)
@@ -376,7 +384,7 @@ theorem completeSpace [CompleteSpace R] : CompleteSpace T :=
 
 variable [Nonempty ι]
 
-/-- Closed-disc restrictions embed `T` uniformly into their product. -/
+/-- Closed-disc restrictions embed {lean}`T` uniformly into their product. -/
 theorem isUniformEmbedding_restrictFamily : IsUniformEmbedding (restrictFamily hT) :=
   ⟨hu, restrictFamily_injective hT⟩
 
@@ -396,7 +404,7 @@ section TopologicalInducing
 variable {hT} [t : TopologicalSpace T] (ht : Topology.IsInducing (restrictFamily hT))
 include ht
 
-/-- Constant inclusion `constHom` is continuous for the Gauss topology on `T`. -/
+/-- Constant inclusion {name}`constHom` is continuous for the Gauss topology on {lean}`T`. -/
 theorem continuous_constHom : Continuous (constHom hT) := by
   rw [ht.continuous_iff, continuous_pi_iff]
   intro i
@@ -408,7 +416,7 @@ theorem continuous_constHom : Continuous (constHom hT) := by
   have hψc : ψ c = ⟨PowerSeries.C c, isRestricted_C (ρ i) c⟩ := Subtype.ext (by simp [ψ])
   simpa [dist_zero_right, hψc, TauCeti.PowerSeries.norm_C] using hc
 
-/-- Coefficientwise scalar multiplication is continuous for the Gauss topology on `T`. -/
+/-- Coefficientwise scalar multiplication is continuous for the Gauss topology on {lean}`T`. -/
 theorem continuousSMul {S : Type*} [Semiring S] [TopologicalSpace S] [Module S R]
     [IsScalarTower S R R] [ContinuousSMul S R] [SMul S T]
     (hsmul : ∀ (s : S) (f : T), ((s • f : T) : R⟦X⟧) = s • (f : R⟦X⟧)) :
@@ -426,7 +434,7 @@ theorem continuousSMul {S : Type*} [Semiring S] [TopologicalSpace S] [Module S R
 
 variable [Nonempty ι]
 
-/-- When `ι` is nonempty, every zero-neighborhood for the Gauss topology contains a single
+/-- When {lean}`ι` is nonempty, every zero-neighborhood for the Gauss topology contains a single
 closed-disc Gauss ball. -/
 theorem exists_norm_restrict_lt_imp_mem {U : Set T} (hU : U ∈ 𝓝 0) :
     ∃ i₀ : ι, ∃ δ > 0, ∀ f : T, ‖restrict hT i₀ f‖ < δ → f ∈ U := by
@@ -450,11 +458,12 @@ theorem exists_norm_restrict_lt_imp_mem {U : Set T} (hU : U ∈ 𝓝 0) :
         (hi₀max i hi) (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted ((hT _).mp f.property i₀))
     exact (hle.trans_lt hf).trans_le (Finset.inf'_le ε hi)
 
-/-- **No zero-neighborhood is absorbed under constant multiplication when `ι` is nonempty and the
-radii have no maximum.** Over a nontrivial ultrametric normed ring with a unit `u` of norm `< 1`, if
-`ι` is nonempty and every radius `ρ i` is strictly dominated by another radius `ρ j`, then no
-zero-neighborhood `U` in `T` satisfies that every zero-neighborhood `V` in `T` absorbs `U` under
-left multiplication by a zero-neighborhood of constants in `R`. -/
+/-- *No zero-neighborhood is absorbed under constant multiplication when {lean}`ι` is nonempty and
+the radii have no maximum.* Over a nontrivial ultrametric normed ring with a unit $`u` of norm
+$`< 1`, if {lean}`ι` is nonempty and every radius $`\rho i` is strictly dominated by another radius
+$`\rho j`, then no zero-neighborhood $`U` in {lean}`T` satisfies that every zero-neighborhood $`V`
+in {lean}`T` absorbs $`U` under left multiplication by a zero-neighborhood of constants in
+{lean}`R`. -/
 theorem not_exists_mem_nhds_zero_forall_exists_constHom_mul_mem [Nontrivial R]
     (hmax : ∀ i, ∃ j, ρ i < ρ j) (hu_unit : ∃ u : Rˣ, ‖(u : R)‖ < 1) :
     ¬ ∃ U ∈ 𝓝 (0 : T), ∀ V ∈ 𝓝 (0 : T), ∃ W ∈ 𝓝 (0 : R),
@@ -508,9 +517,9 @@ theorem not_exists_mem_nhds_zero_forall_exists_constHom_mul_mem [Nontrivial R]
       (u.norm_le_norm_inv_pow_mul_norm_pow_mul (q + 1) a) (pow_nonneg hr1.le m)
   exact (h1.trans_le h2).not_gt (mul_lt_of_lt_one_right (pow_pos hM (q + 1)) hprod)
 
-/-- When `ι` is nonempty and the radii have no maximum, no zero-neighborhood in `T` is bounded in
-the sense of `TauCeti.Huber.IsBounded` over a nontrivial ultrametric normed ring with a unit of
-norm `< 1`. -/
+/-- When {lean}`ι` is nonempty and the radii have no maximum, no zero-neighborhood in {lean}`T` is
+bounded in the sense of {name}`TauCeti.Huber.IsBounded` over a nontrivial ultrametric normed ring
+with a unit of norm $`< 1`. -/
 theorem not_isBounded_of_mem_nhds_zero [Nontrivial R] (hmax : ∀ i, ∃ j, ρ i < ρ j)
     (hu_unit : ∃ u : Rˣ, ‖(u : R)‖ < 1) {U : Set T} (hU : U ∈ 𝓝 (0 : T)) :
     ¬ TauCeti.Huber.IsBounded U := by
@@ -522,11 +531,11 @@ theorem not_isBounded_of_mem_nhds_zero [Nontrivial R] (hmax : ∀ i, ∃ j, ρ i
   refine ⟨constHom hT ⁻¹' W, ?_, fun c hc f hf ↦ hWU (Set.mul_mem_mul hc hf)⟩
   exact (continuous_constHom ht).continuousAt.preimage_mem_nhds (by rwa [map_zero])
 
-/-- **No single ring seminorm represents the Gauss topology when `ι` is nonempty and the radii have
-no maximum.** Over a nontrivial ultrametric normed ring with a unit `u` of norm `< 1` (in
-particular, over any nontrivially normed ultrametric field), if `ι` is nonempty and every radius
-`ρ i` is strictly dominated by another radius `ρ j`, then no ring seminorm on `T` induces its Gauss
-topology. -/
+/-- *No single ring seminorm represents the Gauss topology when {lean}`ι` is nonempty and the radii
+have no maximum.* Over a nontrivial ultrametric normed ring with a unit $`u` of norm $`< 1` (in
+particular, over any nontrivially normed ultrametric field), if {lean}`ι` is nonempty and every
+radius $`\rho i` is strictly dominated by another radius $`\rho j`, then no ring seminorm on
+{lean}`T` induces its Gauss topology. -/
 theorem not_exists_ringSeminorm_toTopologicalSpace_eq [Nontrivial R]
     (hmax : ∀ i, ∃ j, ρ i < ρ j) (hu_unit : ∃ u : Rˣ, ‖(u : R)‖ < 1) :
     ¬ ∃ p : RingSeminorm T,
@@ -536,11 +545,12 @@ theorem not_exists_ringSeminorm_toTopologicalSpace_eq [Nontrivial R]
     (htop ▸ @Metric.closedBall_mem_nhds T p.toSeminormedRing.toPseudoMetricSpace 0 1 one_pos)
     (htop ▸ @TauCeti.Huber.isBounded_closedBall_zero T p.toSeminormedRing 1)
 
-/-- **No scalar-bounded group seminorm represents the Gauss topology when `ι` is nonempty and the
-radii have no maximum.** Over a nontrivial ultrametric normed ring with a unit `u` of norm `< 1`, if
-`ι` is nonempty and every radius `ρ i` is strictly dominated by another radius `ρ j`, then for any
-constant inclusion `φ : R → T`, no additive group seminorm `p` on `T` in which left multiplication
-by `φ c` is bounded by `C * ‖c‖` induces the Gauss topology. -/
+/-- *No scalar-bounded group seminorm represents the Gauss topology when {lean}`ι` is nonempty and
+the radii have no maximum.* Over a nontrivial ultrametric normed ring with a unit $`u` of norm
+$`< 1`, if {lean}`ι` is nonempty and every radius $`\rho i` is strictly dominated by another radius
+$`\rho j`, then for any constant inclusion $`\varphi : R \to T`, no additive group seminorm $`p` on
+{lean}`T` in which left multiplication by $`\varphi c` is bounded by $`C \cdot \|c\|` induces the
+Gauss topology. -/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le [Nontrivial R]
     (hmax : ∀ i, ∃ j, ρ i < ρ j) (hu_unit : ∃ u : Rˣ, ‖(u : R)‖ < 1)
     {φ : R → T} (hφ : ∀ c, (φ c : R⟦X⟧) = PowerSeries.C c) :
@@ -565,11 +575,11 @@ theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le [Nontrivial
         (le_of_lt hf) (apply_nonneg p f) (by positivity)
     _ < ε := by simpa using (lt_div_iff₀' hC1).mp hc
 
-/-- **No scalar-bounded group seminorm represents the Gauss topology when `ι` is nonempty and the
-radii have no maximum.** Over a nontrivial ultrametric normed ring `R` with a unit `u` of norm
-`< 1`, if `ι` is nonempty and every radius `ρ i` is strictly dominated by another radius `ρ j`, then
-no additive group seminorm on `T` in which scalar multiplication is bounded by `C * ‖c‖` induces the
-Gauss topology for any coefficientwise `R`-action. -/
+/-- *No scalar-bounded group seminorm represents the Gauss topology when {lean}`ι` is nonempty and
+the radii have no maximum.* Over a nontrivial ultrametric normed ring {lean}`R` with a unit $`u` of
+norm $`< 1`, if {lean}`ι` is nonempty and every radius $`\rho i` is strictly dominated by another
+radius $`\rho j`, then no additive group seminorm on {lean}`T` in which scalar multiplication is
+bounded by $`C \cdot \|c\|` induces the Gauss topology for any coefficientwise {lean}`R`-action. -/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le [Nontrivial R] [SMul R T]
     (hmax : ∀ i, ∃ j, ρ i < ρ j) (hu_unit : ∃ u : Rˣ, ‖(u : R)‖ < 1)
     (hsmul : ∀ (c : R) (f : T), ((c • f : T) : R⟦X⟧) = c • (f : R⟦X⟧)) :
@@ -585,7 +595,7 @@ theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le [Nontrivia
 
 end TopologicalInducing
 
-/-- Any cofinal subfamily of radii induces the full Gauss uniformity `uniformSpace hT`. -/
+/-- Any cofinal subfamily of radii induces the full Gauss uniformity {lean}`uniformSpace hT`. -/
 theorem comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius {κ : Type*} {σ : κ → ι}
     (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) :
     UniformSpace.comap (restrictSubfamily hT σ)
@@ -595,8 +605,8 @@ theorem comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius {κ : Type*} {
   exact (isUniformInducing_restrictSubfamily (isUniformInducing_restrictFamily_uniformSpace hT)
     hσ).comap_uniformSpace
 
-/-- **Sequence independence of the Gauss uniformity.** Any two cofinal subfamilies of radii induce
-the exact same uniformity on `T`. -/
+/-- *Sequence independence of the Gauss uniformity.* Any two cofinal subfamilies of radii induce
+the exact same uniformity on {lean}`T`. -/
 theorem comap_restrictSubfamily_eq {κ₁ κ₂ : Type*} {σ₁ : κ₁ → ι} {σ₂ : κ₂ → ι}
     (hσ₁ : ∀ i, ∃ k, ρ i ≤ ρ (σ₁ k)) (hσ₂ : ∀ i, ∃ k, ρ i ≤ ρ (σ₂ k)) :
     UniformSpace.comap (restrictSubfamily hT σ₁)
@@ -616,15 +626,16 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
   [t : TopologicalSpace T] (ht : Topology.IsInducing (restrictFamily hT))
 include ht
 
-/-- Over a nontrivially normed ultrametric field, when `ι` is nonempty and the radii have no
-maximum, no zero-neighborhood in `T` is bounded in the sense of `TauCeti.Huber.IsBounded`. -/
+/-- Over a nontrivially normed ultrametric field, when {lean}`ι` is nonempty and the radii have no
+maximum, no zero-neighborhood in {lean}`T` is bounded in the sense of
+{name}`TauCeti.Huber.IsBounded`. -/
 theorem not_isBounded_of_mem_nhds_zero_of_nontriviallyNormedField (hmax : ∀ i, ∃ j, ρ i < ρ j)
     {U : Set T} (hU : U ∈ 𝓝 (0 : T)) : ¬ TauCeti.Huber.IsBounded U :=
   let ⟨x, hx0, hx1⟩ := NormedField.exists_norm_lt_one K
   not_isBounded_of_mem_nhds_zero ht hmax ⟨Units.mk0 x (norm_pos_iff.mp hx0), hx1⟩ hU
 
-/-- Over a nontrivially normed ultrametric field, when `ι` is nonempty and the radii have no
-maximum, no single ring seminorm induces the Gauss topology on `T`. -/
+/-- Over a nontrivially normed ultrametric field, when {lean}`ι` is nonempty and the radii have no
+maximum, no single ring seminorm induces the Gauss topology on {lean}`T`. -/
 theorem not_exists_ringSeminorm_toTopologicalSpace_eq_of_nontriviallyNormedField
     (hmax : ∀ i, ∃ j, ρ i < ρ j) :
     ¬ ∃ p : RingSeminorm T,
@@ -632,9 +643,10 @@ theorem not_exists_ringSeminorm_toTopologicalSpace_eq_of_nontriviallyNormedField
   let ⟨x, hx0, hx1⟩ := NormedField.exists_norm_lt_one K
   not_exists_ringSeminorm_toTopologicalSpace_eq ht hmax ⟨Units.mk0 x (norm_pos_iff.mp hx0), hx1⟩
 
-/-- Over a nontrivially normed ultrametric field, when `ι` is nonempty and the radii have no
-maximum, for any constant inclusion `φ : K → T`, no additive group seminorm on `T` in which left
-multiplication by `φ c` is bounded by `C * ‖c‖` induces the Gauss topology. -/
+/-- Over a nontrivially normed ultrametric field, when {lean}`ι` is nonempty and the radii have no
+maximum, for any constant inclusion $`\varphi : K \to T`, no additive group seminorm on {lean}`T` in
+which left multiplication by $`\varphi c` is bounded by $`C \cdot \|c\|` induces the Gauss topology.
+-/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le_of_nontriviallyNormedField
     (hmax : ∀ i, ∃ j, ρ i < ρ j) {φ : K → T} (hφ : ∀ c, (φ c : K⟦X⟧) = PowerSeries.C c) :
     ¬ ∃ (p : AddGroupSeminorm T) (C : ℝ),
@@ -644,9 +656,9 @@ theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le_of_nontrivi
   not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_mul_le ht hmax
     ⟨Units.mk0 x (norm_pos_iff.mp hx0), hx1⟩ hφ
 
-/-- Over a nontrivially normed ultrametric field `K`, when `ι` is nonempty and the radii have no
-maximum, no additive group seminorm on `T` in which scalar multiplication is bounded by `C * ‖c‖`
-induces the Gauss topology for any coefficientwise `K`-action. -/
+/-- Over a nontrivially normed ultrametric field {lean}`K`, when {lean}`ι` is nonempty and the radii
+have no maximum, no additive group seminorm on {lean}`T` in which scalar multiplication is bounded
+by $`C \cdot \|c\|` induces the Gauss topology for any coefficientwise {lean}`K`-action. -/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le_of_nontriviallyNormedField
     [SMul K T] (hmax : ∀ i, ∃ j, ρ i < ρ j)
     (hsmul : ∀ (c : K) (f : T), ((c • f : T) : K⟦X⟧) = c • (f : K⟦X⟧)) :
@@ -657,9 +669,9 @@ theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le_of_nontriv
   not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le ht hmax
     ⟨Units.mk0 x (norm_pos_iff.mp hx0), hx1⟩ hsmul
 
-/-- Over a nontrivially normed ultrametric field `K`, when `ι` is nonempty and the radii have no
-maximum, `T` with its Gauss topology is not normable as a `K`-vector space for any coefficientwise
-`K`-module structure. -/
+/-- Over a nontrivially normed ultrametric field {lean}`K`, when {lean}`ι` is nonempty and the radii
+have no maximum, {lean}`T` with its Gauss topology is not normable as a {lean}`K`-vector space for
+any coefficientwise {lean}`K`-module structure. -/
 theorem not_isNormableSpace [Module K T] (hmax : ∀ i, ∃ j, ρ i < ρ j)
     (hsmul : ∀ (c : K) (f : T), ((c • f : T) : K⟦X⟧) = c • (f : K⟦X⟧)) :
     ¬ IsNormableSpace K T := by
@@ -676,9 +688,9 @@ section Compatible
 
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R]
 
-/-- The subring of **compatible restricted series** along a monotone family of positive radii
-`r : κ → ℝ`: families `(g k)` of series restricted at `r k` intertwined by radius restriction
-`restrictedRadiusHom` whenever `m ≤ n`. -/
+/-- The subring of *compatible restricted series* along a monotone family of positive radii
+$`r : \kappa \to \mathbb{R}`: families $`(g(k))` of series restricted at $`r(k)` intertwined by
+radius restriction {name}`restrictedRadiusHom` whenever $`m \le n`. -/
 noncomputable def compatibleSubring {κ : Type*} [Preorder κ] {r : κ → ℝ}
     [∀ k, Fact (0 < r k)] (hr : Monotone r) :
     Subring (∀ k, IsRestricted.subring (R := R) (r k)) where
@@ -690,7 +702,8 @@ noncomputable def compatibleSubring {κ : Type*} [Preorder κ] {r : κ → ℝ}
   add_mem' {a b} ha hb m n h := by rw [Pi.add_apply, map_add, ha h, hb h, Pi.add_apply]
   neg_mem' {a} ha m n h := by rw [Pi.neg_apply, map_neg, ha h, Pi.neg_apply]
 
-/-- Membership in `compatibleSubring` is compatibility with radius restriction for all `m ≤ n`. -/
+/-- Membership in {name}`compatibleSubring` is compatibility with radius restriction for all
+$`m \le n`. -/
 @[simp]
 theorem mem_compatibleSubring {κ : Type*} [Preorder κ] {r : κ → ℝ} [∀ k, Fact (0 < r k)]
     {hr : Monotone r} {g : ∀ k, IsRestricted.subring (R := R) (r k)} :
@@ -698,7 +711,7 @@ theorem mem_compatibleSubring {κ : Type*} [Preorder κ] {r : κ → ℝ} [∀ k
       TauCeti.PowerSeries.restrictedRadiusHom (Fact.out : 0 < r m).le (hr h) (g n) = g m :=
   Iff.rfl
 
-/-- The underlying set of `compatibleSubring` consists of families intertwined by radius
+/-- The underlying set of {name}`compatibleSubring` consists of families intertwined by radius
 restriction. -/
 theorem coe_compatibleSubring {κ : Type*} [Preorder κ] {r : κ → ℝ} [∀ k, Fact (0 < r k)]
     (hr : Monotone r) :
@@ -708,8 +721,9 @@ theorem coe_compatibleSubring {κ : Type*} [Preorder κ] {r : κ → ℝ} [∀ k
   ext g
   exact mem_compatibleSubring
 
-/-- Over a directed index preorder (such as `ℕ`), a family of restricted series is compatible with
-radius restrictions if and only if all components have the same underlying formal power series. -/
+/-- Over a directed index preorder (such as $`\mathbb{N}`), a family of restricted series is
+compatible with radius restrictions if and only if all components have the same underlying formal
+power series. -/
 theorem mem_compatibleSubring_iff_coe_eq {κ : Type*} [Preorder κ] [IsDirectedOrder κ]
     {r : κ → ℝ} [∀ k, Fact (0 < r k)] {hr : Monotone r}
     {g : ∀ k, IsRestricted.subring (R := R) (r k)} :
@@ -740,16 +754,16 @@ instance {κ : Type*} [Preorder κ] {r : κ → ℝ} [∀ k, Fact (0 < r k)] (hr
 variable {ι : Type*} {ρ : ι → ℝ} {T : Subring R⟦X⟧}
   (hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀ i, f.IsRestricted (ρ i))
 
-/-- Restricting a series in `T` along a radius-monotone subfamily of positive radii yields a
+/-- Restricting a series in {lean}`T` along a radius-monotone subfamily of positive radii yields a
 compatible family of restricted series. -/
 theorem restrictSubfamily_mem_compatibleSubring {κ : Type*} [Preorder κ] {σ : κ → ι}
     [∀ k, Fact (0 < ρ (σ k))] (hr : Monotone fun k ↦ ρ (σ k)) (f : T) :
     restrictSubfamily hT σ f ∈ compatibleSubring (R := R) hr :=
   fun _ _ _ ↦ Subtype.ext (by simp)
 
-/-- Over a directed index preorder (such as `ℕ`), the image of `T` along a monotone cofinal
-subfamily of positive radii dominating nonnegative radii `ρ` is the subring of compatible
-restricted series. -/
+/-- Over a directed index preorder (such as $`\mathbb{N}`), the image of {lean}`T` along a monotone
+cofinal subfamily of positive radii dominating nonnegative radii {lean}`ρ` is the subring of
+compatible restricted series. -/
 theorem range_restrictSubfamily_eq_compatibleSubring {κ : Type*} [Preorder κ]
     [IsDirectedOrder κ] {σ : κ → ι} [∀ k, Fact (0 < ρ (σ k))] (hρ : ∀ i, 0 ≤ ρ i)
     (hr : Monotone fun k ↦ ρ (σ k)) (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) :
@@ -759,10 +773,10 @@ theorem range_restrictSubfamily_eq_compatibleSubring {κ : Type*} [Preorder κ]
   rw [range_restrictSubfamily hT hρ hσ, SetLike.mem_coe, mem_compatibleSubring_iff_coe_eq]
   simp only [Set.mem_ofPred_eq, PowerSeries.ext_iff]
 
-/-- **Projective-limit ring isomorphism.** Along any monotone cofinal subfamily of positive radii
-dominating nonnegative radii `ρ`, indexed by a nonempty directed preorder (in particular, along a
-monotone sequence of radii), `T` is isomorphic as a ring to the subring of compatible restricted
-series. -/
+/-- *Projective-limit ring isomorphism.* Along any monotone cofinal subfamily of positive radii
+dominating nonnegative radii {lean}`ρ`, indexed by a nonempty directed preorder (in particular,
+along a monotone sequence of radii), {lean}`T` is isomorphic as a ring to the subring of compatible
+restricted series. -/
 noncomputable def compatibleRingEquiv {κ : Type*} [Preorder κ] [IsDirectedOrder κ] [Nonempty κ]
     {σ : κ → ι} [∀ k, Fact (0 < ρ (σ k))] (hρ : ∀ i, 0 ≤ ρ i)
     (hr : Monotone fun k ↦ ρ (σ k)) (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k)) :
@@ -776,7 +790,7 @@ noncomputable def compatibleRingEquiv {κ : Type*} [Preorder κ] [IsDirectedOrde
       obtain ⟨f, rfl⟩ := hmem
       exact ⟨f, rfl⟩⟩
 
-/-- Each component of `compatibleRingEquiv` is closed-disc restriction at that stage. -/
+/-- Each component of {name}`compatibleRingEquiv` is closed-disc restriction at that stage. -/
 @[simp]
 theorem coe_compatibleRingEquiv_apply {κ : Type*} [Preorder κ] [IsDirectedOrder κ] [Nonempty κ]
     {σ : κ → ι} [∀ k, Fact (0 < ρ (σ k))] (hρ : ∀ i, 0 ≤ ρ i)
@@ -786,8 +800,8 @@ theorem coe_compatibleRingEquiv_apply {κ : Type*} [Preorder κ] [IsDirectedOrde
       restrict hT (σ k) f :=
   (rfl)
 
-/-- Restricting the series reconstructed from a compatible family `g` at stage `k` recovers
-`g k`. -/
+/-- Restricting the series reconstructed from a compatible family {lean}`g` at stage {lean}`k`
+recovers {lean}`g.val k`. -/
 @[simp]
 theorem restrict_compatibleRingEquiv_symm {κ : Type*} [Preorder κ] [IsDirectedOrder κ]
     [Nonempty κ] {σ : κ → ι} [∀ k, Fact (0 < ρ (σ k))] (hρ : ∀ i, 0 ≤ ρ i)
@@ -797,8 +811,8 @@ theorem restrict_compatibleRingEquiv_symm {κ : Type*} [Preorder κ] [IsDirected
   simpa only [coe_compatibleRingEquiv_apply] using
     congrFun (congrArg Subtype.val ((compatibleRingEquiv hT hρ hr hσ).apply_symm_apply g)) k
 
-/-- The underlying formal power series of the element reconstructed from a compatible family `g`
-agrees with `g k` at every stage `k`. -/
+/-- The underlying formal power series of the element reconstructed from a compatible family
+{lean}`g` agrees with {lean}`g.val k` at every stage {lean}`k`. -/
 theorem coe_compatibleRingEquiv_symm {κ : Type*} [Preorder κ] [IsDirectedOrder κ] [Nonempty κ]
     {σ : κ → ι} [∀ k, Fact (0 < ρ (σ k))] (hρ : ∀ i, 0 ≤ ρ i)
     (hr : Monotone fun k ↦ ρ (σ k)) (hσ : ∀ i, ∃ k, ρ i ≤ ρ (σ k))
@@ -806,9 +820,9 @@ theorem coe_compatibleRingEquiv_symm {κ : Type*} [Preorder κ] [IsDirectedOrder
     (((compatibleRingEquiv hT hρ hr hσ).symm g : T) : R⟦X⟧) = (g.val k : R⟦X⟧) := by
   rw [← coe_restrict hT (σ k), restrict_compatibleRingEquiv_symm]
 
-/-- **Independence of the monotone cofinal family.** Compatible restricted-series families along
-two monotone cofinal subfamilies of positive radii dominating nonnegative radii `ρ` (indexed by
-nonempty directed preorders) define the same element of `T` if and only if they have the same
+/-- *Independence of the monotone cofinal family.* Compatible restricted-series families along two
+monotone cofinal subfamilies of positive radii dominating nonnegative radii {lean}`ρ` (indexed by
+nonempty directed preorders) define the same element of {lean}`T` if and only if they have the same
 underlying formal power series. -/
 theorem compatibleRingEquiv_symm_eq_iff {κ₁ κ₂ : Type*} [Preorder κ₁] [IsDirectedOrder κ₁]
     [Nonempty κ₁] [Preorder κ₂] [IsDirectedOrder κ₂] [Nonempty κ₂]
@@ -825,9 +839,9 @@ theorem compatibleRingEquiv_symm_eq_iff {κ₁ κ₂ : Type*} [Preorder κ₁] [
 
 variable [∀ i, Fact (0 < ρ i)]
 
-/-- **Projective-limit uniform equivalence.** Along any monotone cofinal family of radii indexed by
-a nonempty directed preorder, `T` with its Gauss uniformity is uniformly equivalent to the closed
-subring of compatible restricted series. -/
+/-- *Projective-limit uniform equivalence.* Along any monotone cofinal family of radii indexed by a
+nonempty directed preorder, {lean}`T` with its Gauss uniformity is uniformly equivalent to the
+closed subring of compatible restricted series. -/
 noncomputable def compatibleUniformEquiv {hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀ i, f.IsRestricted (ρ i)}
     [UniformSpace T] (hu : IsUniformInducing (restrictFamily hT)) {κ : Type*} [Preorder κ]
     [IsDirectedOrder κ] [Nonempty κ] {σ : κ → ι} (hr : Monotone fun k ↦ ρ (σ k))
@@ -845,7 +859,7 @@ noncomputable def compatibleUniformEquiv {hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀
     rw [hcomp]
     exact isUniformInducing_restrictSubfamily hu hσ
 
-/-- `compatibleUniformEquiv` applies on elements as `compatibleRingEquiv`. -/
+/-- {name}`compatibleUniformEquiv` applies on elements as {name}`compatibleRingEquiv`. -/
 @[simp]
 theorem compatibleUniformEquiv_apply {hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀ i, f.IsRestricted (ρ i)}
     [UniformSpace T] (hu : IsUniformInducing (restrictFamily hT)) {κ : Type*} [Preorder κ]
@@ -855,8 +869,8 @@ theorem compatibleUniformEquiv_apply {hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀ i, 
       compatibleRingEquiv hT (fun i ↦ (Fact.out : 0 < ρ i).le) hr hσ f :=
   (rfl)
 
-/-- The inverse of `compatibleUniformEquiv` applies on elements as the inverse of
-`compatibleRingEquiv`. -/
+/-- The inverse of {name}`compatibleUniformEquiv` applies on elements as the inverse of
+{name}`compatibleRingEquiv`. -/
 @[simp]
 theorem compatibleUniformEquiv_symm_apply {hT : ∀ f : R⟦X⟧, f ∈ T ↔ ∀ i, f.IsRestricted (ρ i)}
     [UniformSpace T] (hu : IsUniformInducing (restrictFamily hT)) {κ : Type*} [Preorder κ]
@@ -880,14 +894,14 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {ι : Type*} {ρ :
   [UniformSpace T] (hu : IsUniformInducing (restrictFamily hT))
 include hu
 
-/-- An unconditional product converges in `T` exactly when its restriction to the closed disc of
-every radius `ρ i` converges. -/
+/-- An unconditional product converges in {lean}`T` exactly when its restriction to the closed disc
+of every radius $`\rho i` converges. -/
 theorem hasProd_iff {κ : Type*} {f : κ → T} {g : T} :
     HasProd f g ↔ ∀ i, HasProd (fun j ↦ restrict hT i (f j)) (restrict hT i g) := by
   simp only [HasProd, SummationFilter.unconditional_filter, tendsto_iff hu, map_prod]
 
-/-- A family in `T` is unconditionally multipliable exactly when its restriction to the closed disc
-of every radius `ρ i` is multipliable. -/
+/-- A family in {lean}`T` is unconditionally multipliable exactly when its restriction to the closed
+disc of every radius $`\rho i` is multipliable. -/
 theorem multipliable_iff {κ : Type*} {f : κ → T} :
     Multipliable f ↔ ∀ i, Multipliable fun j ↦ restrict hT i (f j) := by
   refine ⟨fun ⟨g, hg⟩ ↦ fun i ↦ ⟨_, (hasProd_iff hu).mp hg i⟩, fun h ↦ ?_⟩
@@ -908,12 +922,14 @@ theorem multipliable_iff {κ : Type*} {f : κ → T} :
   obtain ⟨f₀, hf₀⟩ := hmem
   exact ⟨f₀, (hasProd_iff hu).mpr fun i ↦ by rw [← restrictFamily_apply, hf₀]; exact hg i⟩
 
-/-- Restriction to the closed disc of a radius `ρ i` commutes with convergent infinite products. -/
+/-- Restriction to the closed disc of a radius {lean}`ρ i` commutes with convergent infinite
+products. -/
 theorem restrict_tprod {κ : Type*} {f : κ → T} (hf : Multipliable f) (i : ι) :
     restrict hT i (∏' j, f j) = ∏' j, restrict hT i (f j) :=
   (((hasProd_iff hu).mp hf.hasProd i).tprod_eq).symm
 
-/-- For a nonempty family of radii, taking constant coefficients commutes with `HasProd` in `T`. -/
+/-- For a nonempty family of radii, taking constant coefficients commutes with {name}`HasProd` in
+{lean}`T`. -/
 theorem hasProd_constantCoeff [Nonempty ι] {κ : Type*} {f : κ → T} {g : T} (hf : HasProd f g) :
     HasProd (fun j ↦ constantCoeff (f j : R⟦X⟧)) (constantCoeff (g : R⟦X⟧)) := by
   have hcont : Continuous (constantCoeff.comp T.subtype) := by
@@ -922,13 +938,13 @@ theorem hasProd_constantCoeff [Nonempty ι] {κ : Type*} {f : κ → T} {g : T} 
   exact hf.map (constantCoeff.comp T.subtype) hcont
 
 /-- For a nonempty family of radii, the constant coefficient of a convergent infinite product in
-`T` is the infinite product of the constant coefficients. -/
+{lean}`T` is the infinite product of the constant coefficients. -/
 theorem constantCoeff_tprod [Nonempty ι] {κ : Type*} {f : κ → T} (hf : Multipliable f) :
     constantCoeff ((∏' j, f j : T) : R⟦X⟧) = ∏' j, constantCoeff (f j : R⟦X⟧) :=
   (hasProd_constantCoeff hu hf.hasProd).tprod_eq.symm
 
-/-- If a `HasProd` limit converges in `T`, then the partial products converge in the Gauss norm at
-every nonnegative radius `s` dominated by some family radius `ρ i`. -/
+/-- If a {name}`HasProd` limit converges in {lean}`T`, then the partial products converge in the
+Gauss norm at every nonnegative radius {lean}`s` dominated by some family radius {lean}`ρ i`. -/
 theorem tendsto_gaussNorm_sub_prod {κ : Type*} {f : κ → T} {g : T} (hf : HasProd f g)
     {s : ℝ} (hs : 0 ≤ s) {i : ι} (hi : s ≤ ρ i) :
     Tendsto (fun t : Finset κ ↦ ((g : R⟦X⟧) - ∏ j ∈ t, (f j : R⟦X⟧)).gaussNorm norm s)

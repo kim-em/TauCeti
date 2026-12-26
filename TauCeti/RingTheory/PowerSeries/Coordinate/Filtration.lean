@@ -9,59 +9,70 @@ public import Mathlib.GroupTheory.Nilpotent
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Jet
 public import TauCeti.RingTheory.PowerSeries.Coordinate.SemidirectProduct
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The congruence filtration of formal coordinates
 
-For `N : ℕ` write `K_N = TauCeti.FormalCoordinate.jetKernel R N` for the formal coordinates over a
-commutative ring `R` that are congruent to `X` modulo `X ^ (N + 1)`. Then `K_0` is the whole group
-`Aut(O)(R)` of formal coordinates and `K_1` is the subgroup `Aut⁺(O)(R)` of strict coordinates, the
-kernel of the linear coefficient (`TauCeti.FormalCoordinate.jetKernel_one`). This file shows that
-the descending filtration `K_1 ⊇ K_2 ⊇ ⋯` of `Aut⁺(O)(R)` behaves like the filtration of a
-pro-unipotent group, over every commutative ring `R`, nonreduced ones included.
+For $`N : \mathbb{N}` write $`K_N` (that is, {name}`TauCeti.FormalCoordinate.jetKernel` applied to
+$`R` and $`N`) for the formal coordinates over a commutative ring $`R` that are congruent to $`X`
+modulo $`X^{N + 1}`. Then $`K_0` is the whole group $`\operatorname{Aut}(O)(R)` of formal
+coordinates and $`K_1` is the subgroup $`\operatorname{Aut}^+(O)(R)` of strict coordinates, the
+kernel of the linear coefficient ({name}`TauCeti.FormalCoordinate.jetKernel_one`). This file shows
+that the descending filtration $`K_1 \supseteq K_2 \supseteq \cdots` of
+$`\operatorname{Aut}^+(O)(R)` behaves like the filtration of a pro-unipotent group, over every
+commutative ring $`R`, nonreduced ones included.
 
-The basic estimate is that a coordinate `φ ∈ K_N` moves every series divisible by `X ^ j` by a
-series divisible by `X ^ (j + N)`. Applied to `φ - X` and `ψ - X`, it shows that composition is
-addition to first order: for `φ ∈ K_N` and `ψ ∈ K_M`,
-`φ ∘ ψ ≡ φ + ψ - X ≡ ψ ∘ φ` modulo `X ^ (N + M + 1)`. Two consequences follow.
+The basic estimate is that a coordinate $`\varphi \in K_N` moves every series divisible by $`X^j` by
+a series divisible by $`X^{j + N}`. Applied to $`\varphi - X` and $`\psi - X`, it shows that
+composition is addition to first order: for $`\varphi \in K_N` and $`\psi \in K_M`,
+$`\varphi \circ \psi \equiv \varphi + \psi - X \equiv \psi \circ \varphi` modulo $`X^{N + M + 1}`.
+Two consequences follow.
 
-* The filtration is central: `⁅K_N, K_M⁆ ≤ K_(N + M)`.
-* For `N ≥ 1` the coefficient of `X ^ (N + 1)` is a surjective homomorphism from `K_N` onto the
-  additive group of `R` with kernel `K_(N + 1)`, so that `K_N / K_(N + 1) ≃ 𝔾_a(R)`, naturally in
-  `R`. The coordinate `u⁻¹ φ(u X)`, that is `homothety u⁻¹ * φ * homothety u`, has `u ^ N` times
-  the leading coefficient of `φ`; so the action `TauCeti.FormalCoordinate.homothetyConj` of `u`
-  on strict coordinates, conjugation `φ ↦ u φ(u⁻¹ X)` by the homothety `X ↦ u X`, preserves each
-  `K_N` and acts on this quotient through the character `u⁻ᴺ`.
+* The filtration is central: $`[K_N, K_M] \le K_{N + M}`.
+* For $`N \ge 1` the coefficient of $`X^{N + 1}` is a surjective homomorphism from $`K_N` onto the
+  additive group of $`R` with kernel $`K_{N + 1}`, so that
+  $`K_N / K_{N + 1} \simeq \mathbb{G}_a(R)`, naturally in $`R`. The coordinate
+  $`u^{-1} \varphi(u X)`, that is
+  $`\operatorname{homothety}(u^{-1}) \cdot \varphi \cdot \operatorname{homothety}(u)`, has $`u^N`
+  times the leading coefficient of $`\varphi`; so the action
+  {name}`TauCeti.FormalCoordinate.homothetyConj` of $`u` on strict coordinates, conjugation
+  $`\varphi \mapsto u \varphi(u^{-1} X)` by the homothety $`X \mapsto u X`, preserves each $`K_N`
+  and acts on this quotient through the character $`u^{-N}`.
 
-Finally the filtration is separated, `⨅ N, K_N = ⊥` (`TauCeti.FormalCoordinate.iInf_jetKernel`),
-and `Aut(O)(R)` is the inverse limit of its jet groups (`TauCeti.FormalCoordinate.jetLimitEquiv`).
+Finally the filtration is separated, $`\inf_N K_N = \bot`
+({name}`TauCeti.FormalCoordinate.iInf_jetKernel`), and $`\operatorname{Aut}(O)(R)` is the inverse
+limit of its jet groups ({name}`TauCeti.FormalCoordinate.jetLimitEquiv`).
 
 ## Main definitions
 
-* `TauCeti.FormalCoordinate.jetKernelLeadingCoeff R N`: for `N : ℕ+`, the coefficient of
-  `X ^ (N + 1)` as a homomorphism from `K_N` to `Multiplicative R`.
-* `TauCeti.FormalCoordinate.jetKernelQuotientMulEquiv R N`: the isomorphism
-  `K_N / K_(N + 1) ≃* Multiplicative R` for `N : ℕ+`.
+* {forward}`TauCeti.FormalCoordinate.jetKernelLeadingCoeff` $`R` $`N`: for $`N : \mathbb{N}+`, the
+  coefficient of $`X^{N + 1}` as a homomorphism from $`K_N` to {forward_lean}`Multiplicative R`.
+* {forward}`TauCeti.FormalCoordinate.jetKernelQuotientMulEquiv` $`R` $`N`: the isomorphism
+  $`K_N / K_{N + 1} \simeq_{*} \operatorname{Multiplicative}(R)` for $`N : \mathbb{N}+`.
 
 ## Main results
 
-* `TauCeti.FormalCoordinate.X_pow_dvd_subst_sub`: if `φ ∈ K_N` and `X ^ j ∣ f`, then
-  `X ^ (j + N) ∣ f (φ) - f`.
-* `TauCeti.FormalCoordinate.X_pow_dvd_toPowerSeries_mul_sub_add`: if `φ ∈ K_N` and `ψ ∈ K_M`,
-  then `φ ∘ ψ ≡ φ + ψ - X` modulo `X ^ (N + M + 1)`.
-* `TauCeti.FormalCoordinate.commutator_jetKernel_le`: `⁅K_N, K_M⁆ ≤ K_(N + M)`.
-* `TauCeti.FormalCoordinate.ker_jetKernelLeadingCoeff`,
-  `TauCeti.FormalCoordinate.jetKernelLeadingCoeff_surjective`: the leading coefficient of
-  `K_N` is onto with kernel `K_(N + 1)`.
-* `TauCeti.FormalCoordinate.jetKernelLeadingCoeff_homothety_inv_mul_mul_homothety`: the
-  coordinate `u⁻¹ φ(u X)` has `u ^ N` times the leading coefficient of `φ`.
-* `TauCeti.FormalCoordinate.homothetyConj_mem_jetKernel`,
-  `TauCeti.FormalCoordinate.jetKernelLeadingCoeff_homothetyConj`: the action `homothetyConj u`
-  of `u` on strict coordinates preserves `K_N` and multiplies the leading coefficient by `u⁻ᴺ`.
+* {forward}`TauCeti.FormalCoordinate.X_pow_dvd_subst_sub`: if $`\varphi \in K_N` and $`X^j \mid f`,
+  then $`X^{j + N} \mid f (\varphi) - f`.
+* {forward}`TauCeti.FormalCoordinate.X_pow_dvd_toPowerSeries_mul_sub_add`: if $`\varphi \in K_N` and
+  $`\psi \in K_M`, then $`\varphi \circ \psi \equiv \varphi + \psi - X` modulo $`X^{N + M + 1}`.
+* {forward}`TauCeti.FormalCoordinate.commutator_jetKernel_le`: $`[K_N, K_M] \le K_{N + M}`.
+* {forward}`TauCeti.FormalCoordinate.ker_jetKernelLeadingCoeff`,
+  {forward}`TauCeti.FormalCoordinate.jetKernelLeadingCoeff_surjective`: the leading coefficient of
+  $`K_N` is onto with kernel $`K_{N + 1}`.
+* {forward}`TauCeti.FormalCoordinate.jetKernelLeadingCoeff_homothety_inv_mul_mul_homothety`: the
+  coordinate $`u^{-1} \varphi(u X)` has $`u^N` times the leading coefficient of $`\varphi`.
+* {forward}`TauCeti.FormalCoordinate.homothetyConj_mem_jetKernel`,
+  {forward}`TauCeti.FormalCoordinate.jetKernelLeadingCoeff_homothetyConj`: the action
+  $`\operatorname{homothetyConj}(u)` of $`u` on strict coordinates preserves $`K_N` and multiplies
+  the leading coefficient by $`u^{-N}`.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge University Press (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge University Press (2007),
   §3.5.3.
 -/
 
@@ -77,9 +88,9 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The basic estimate -/
 
-/-- A coordinate in `jetKernel R N` moves every series divisible by `X ^ j` by a series divisible
-by `X ^ (j + N)`: if `φ ≡ X` modulo `X ^ (N + 1)` and `X ^ j ∣ f`, then
-`X ^ (j + N) ∣ f (φ) - f`. -/
+/-- A coordinate in {lean}`jetKernel R N` moves every series divisible by $`X^j` by a series
+divisible by $`X^{j + N}`: if $`\varphi \equiv X` modulo $`X^{N + 1}` and $`X^j \mid f`, then
+$`X^{j + N} \mid f (\varphi) - f`. -/
 theorem X_pow_dvd_subst_sub {N j : ℕ} {φ : FormalCoordinate R} (hφ : φ ∈ jetKernel R N)
     {f : R⟦X⟧} (hf : X ^ j ∣ f) : X ^ (j + N) ∣ f.subst φ.toPowerSeries - f := by
   obtain ⟨g, rfl⟩ := hf
@@ -104,8 +115,9 @@ theorem X_pow_dvd_subst_sub {N j : ℕ} {φ : FormalCoordinate R} (hφ : φ ∈ 
   exact mul_dvd_mul_left _ (dvd_add (hg.mul_left _)
     ((hu.trans (by simpa using sub_dvd_pow_sub_pow u 1 j)).mul_right _))
 
-/-- Composition is addition to first order: if `φ ≡ X` modulo `X ^ (N + 1)` and `ψ ≡ X` modulo
-`X ^ (M + 1)`, then `φ ∘ ψ ≡ φ + ψ - X` modulo `X ^ (N + M + 1)`. -/
+/-- Composition is addition to first order: if $`\varphi \equiv X` modulo $`X^{N + 1}` and
+$`\psi \equiv X` modulo $`X^{M + 1}`, then $`\varphi \circ \psi \equiv \varphi + \psi - X` modulo
+$`X^{N + M + 1}`. -/
 theorem X_pow_dvd_toPowerSeries_mul_sub_add {N M : ℕ} {φ ψ : FormalCoordinate R}
     (hφ : φ ∈ jetKernel R N) (hψ : ψ ∈ jetKernel R M) :
     X ^ (N + M + 1) ∣ (φ * ψ).toPowerSeries - (φ.toPowerSeries + ψ.toPowerSeries - X) := by
@@ -116,8 +128,8 @@ theorem X_pow_dvd_toPowerSeries_mul_sub_add {N M : ℕ} {φ ψ : FormalCoordinat
   convert h using 1
   ring
 
-/-- If `φ ≡ X` modulo `X ^ (N + 1)` and `ψ ≡ X` modulo `X ^ (M + 1)`, then `φ` and `ψ` commute
-modulo `X ^ (N + M + 1)`. -/
+/-- If $`\varphi \equiv X` modulo $`X^{N + 1}` and $`\psi \equiv X` modulo $`X^{M + 1}`, then
+{lean}`φ` and {lean}`ψ` commute modulo $`X^{N + M + 1}`. -/
 theorem X_pow_dvd_toPowerSeries_mul_sub_mul {N M : ℕ} {φ ψ : FormalCoordinate R}
     (hφ : φ ∈ jetKernel R N) (hψ : ψ ∈ jetKernel R M) :
     X ^ (N + M + 1) ∣ (φ * ψ).toPowerSeries - (ψ * φ).toPowerSeries := by
@@ -127,8 +139,8 @@ theorem X_pow_dvd_toPowerSeries_mul_sub_mul {N M : ℕ} {φ ψ : FormalCoordinat
 
 /-! ### The filtration is central -/
 
-/-- The commutator of a coordinate congruent to `X` modulo `X ^ (N + 1)` and one congruent to
-`X` modulo `X ^ (M + 1)` is congruent to `X` modulo `X ^ (N + M + 1)`. -/
+/-- The commutator of a coordinate congruent to {name}`X` modulo $`X^{N + 1}` and one congruent to
+{name}`X` modulo $`X^{M + 1}` is congruent to {name}`X` modulo $`X^{N + M + 1}`. -/
 theorem commutatorElement_mem_jetKernel {N M : ℕ} {φ ψ : FormalCoordinate R}
     (hφ : φ ∈ jetKernel R N) (hψ : ψ ∈ jetKernel R M) : ⁅φ, ψ⁆ ∈ jetKernel R (N + M) := by
   -- `⁅φ, ψ⁆ = (φ ψ) (ψ φ)⁻¹`, and right composition preserves congruence modulo `X ^ n`.
@@ -137,14 +149,15 @@ theorem commutatorElement_mem_jetKernel {N M : ℕ} {φ ψ : FormalCoordinate R}
   rw [mem_jetKernel, commutatorElement_def]
   simpa [mul_assoc] using h
 
-/-- **The congruence filtration is central**: `⁅K_N, K_M⁆ ≤ K_(N + M)`. -/
+/-- *The congruence filtration is central*: $`[K_N, K_M] \le K_{N + M}`. -/
 theorem commutator_jetKernel_le (N M : ℕ) :
     ⁅jetKernel R N, jetKernel R M⁆ ≤ jetKernel R (N + M) :=
   Subgroup.commutator_le.mpr fun _ hφ _ hψ ↦ commutatorElement_mem_jetKernel hφ hψ
 
 variable (R) in
-/-- **The finite quotients of the strict coordinates are nilpotent**: the images of
-`K_1 ⊇ K_2 ⊇ ⋯ ⊇ K_N` form a descending central series of `K_1 / K_N`. -/
+/-- *The finite quotients of the strict coordinates are nilpotent*: the images of
+$`K_1 \supseteq K_2 \supseteq \cdots \supseteq K_N` form a descending central series of
+$`K_1 / K_N`. -/
 instance isNilpotent_jetKernel_one_quotient (N : ℕ) :
     Group.IsNilpotent (jetKernel R 1 ⧸ (jetKernel R N).subgroupOf (jetKernel R 1)) := by
   rw [Subgroup.nilpotent_iff_finite_descending_central_series]
@@ -168,14 +181,14 @@ section Graded
 
 variable (N : ℕ+)
 
-/-- For `N ≥ 1` the identity coordinate `X` has no term in degree `N + 1`. -/
+/-- For $`N \ge 1` the identity coordinate {name}`X` has no term in degree $`N + 1`. -/
 private theorem coeff_succ_X : coeff (N + 1) (X : R⟦X⟧) = 0 := by
   simp [coeff_X]
 
 variable (R) in
-/-- For `N ≥ 1`, the **leading coefficient** of a coordinate `φ = X + a X ^ (N + 1) + ⋯`
-congruent to `X` modulo `X ^ (N + 1)` is `a`. It is a homomorphism to the additive group of `R`,
-since composition in `jetKernel R N` is addition modulo `X ^ (2 N + 1)`. -/
+/-- For $`N \ge 1`, the *leading coefficient* of a coordinate $`\varphi = X + a X^{N + 1} + \cdots`
+congruent to {name}`X` modulo $`X^{N + 1}` is $`a`. It is a homomorphism to the additive group of
+{lean}`R`, since composition in {lean}`jetKernel R N` is addition modulo $`X^{2 N + 1}`. -/
 noncomputable def jetKernelLeadingCoeff : jetKernel R N →* Multiplicative R where
   toFun φ := .ofAdd (coeff (N + 1) (φ : FormalCoordinate R).toPowerSeries)
   map_one' := by
@@ -193,13 +206,13 @@ theorem toAdd_jetKernelLeadingCoeff_apply (φ : jetKernel R N) :
     (jetKernelLeadingCoeff R N φ).toAdd = coeff (N + 1) (φ : FormalCoordinate R).toPowerSeries :=
   (rfl)
 
-/-- The coordinate `X + a X ^ (N + 1)` lies in `jetKernel R N`. -/
+/-- The coordinate $`X + a X^{N + 1}` lies in {lean}`jetKernel R N`. -/
 theorem ofStrictCoeffs_single_mem_jetKernel (a : R) :
     ofStrictCoeffs (Pi.single N a) ∈ jetKernel R N := by
   rw [mem_jetKernel, toPowerSeries_ofStrictCoeffs_single, add_sub_cancel_left]
   exact dvd_mul_left _ _
 
-/-- The leading coefficient of `X + a X ^ (N + 1)` is `a`. -/
+/-- The leading coefficient of $`X + a X^{N + 1}` is {lean}`a`. -/
 @[simp]
 theorem jetKernelLeadingCoeff_ofStrictCoeffs_single (a : R) :
     jetKernelLeadingCoeff R N
@@ -209,12 +222,13 @@ theorem jetKernelLeadingCoeff_ofStrictCoeffs_single (a : R) :
   rw [toAdd_jetKernelLeadingCoeff_apply, toAdd_ofAdd]
   exact (coeff_succ_ofStrictCoeffs _ N).trans (Pi.single_eq_same _ _)
 
-/-- Every element of `R` is the leading coefficient of some coordinate in `jetKernel R N`. -/
+/-- Every element of {lean}`R` is the leading coefficient of some coordinate in
+{lean}`jetKernel R N`. -/
 theorem jetKernelLeadingCoeff_surjective : Function.Surjective (jetKernelLeadingCoeff R N) :=
   fun a ↦ ⟨_, jetKernelLeadingCoeff_ofStrictCoeffs_single N a.toAdd⟩
 
-/-- A coordinate in `jetKernel R N` has leading coefficient `0` exactly when it lies in
-`jetKernel R (N + 1)`. -/
+/-- A coordinate in {lean}`jetKernel R N` has leading coefficient $`0` exactly when it lies in
+{lean}`jetKernel R (N + 1)`. -/
 theorem ker_jetKernelLeadingCoeff :
     (jetKernelLeadingCoeff R N).ker = (jetKernel R (N + 1)).subgroupOf (jetKernel R N) := by
   ext φ
@@ -234,8 +248,8 @@ theorem ker_jetKernelLeadingCoeff :
     simpa [hX] using h (N + 1) (Nat.lt_succ_self _)
 
 variable (R) in
-/-- **The graded pieces of the congruence filtration are additive groups**: for `N ≥ 1`, the
-leading coefficient identifies `K_N / K_(N + 1)` with the additive group of `R`. -/
+/-- *The graded pieces of the congruence filtration are additive groups*: for $`N \ge 1`, the
+leading coefficient identifies $`K_N / K_{N + 1}` with the additive group of {lean}`R`. -/
 noncomputable def jetKernelQuotientMulEquiv :
     jetKernel R N ⧸ (jetKernel R (N + 1)).subgroupOf (jetKernel R N) ≃* Multiplicative R :=
   (QuotientGroup.quotientMulEquivOfEq (ker_jetKernelLeadingCoeff N).symm).trans
@@ -246,8 +260,8 @@ theorem jetKernelQuotientMulEquiv_mk (φ : jetKernel R N) :
     jetKernelQuotientMulEquiv R N φ = jetKernelLeadingCoeff R N φ :=
   (rfl)
 
-/-- The leading coefficient is natural in the coefficients: base change along `f` applies `f` to
-it. -/
+/-- The leading coefficient is natural in the coefficients: base change along {lean}`f` applies
+{lean}`f` to it. -/
 theorem jetKernelLeadingCoeff_map {S : Type*} [CommRing S] (f : R →+* S) (φ : jetKernel R N) :
     jetKernelLeadingCoeff S N ⟨map f φ, jetKernel_le_comap_map f N φ.property⟩ =
       .ofAdd (f (jetKernelLeadingCoeff R N φ).toAdd) := by
@@ -255,9 +269,10 @@ theorem jetKernelLeadingCoeff_map {S : Type*} [CommRing S] (f : R →+* S) (φ :
   rw [toAdd_jetKernelLeadingCoeff_apply, toAdd_jetKernelLeadingCoeff_apply, toAdd_ofAdd,
     toPowerSeries_map, coeff_map]
 
-/-- The coordinate `u⁻¹ φ(u X)`, that is `homothety u⁻¹ * φ * homothety u`, has `u ^ N` times the
-leading coefficient of `φ`. So conjugation `φ ↦ u φ(u⁻¹ X)` by the homothety `X ↦ u X` acts on
-the leading coefficient through the character `u⁻ᴺ`. -/
+/-- The coordinate $`u^{-1} \varphi(u X)`, that is {lean}`homothety u⁻¹ * φ * homothety u`, has
+$`u^N` times the leading coefficient of {lean}`φ`. So conjugation
+$`\varphi \mapsto u \varphi(u^{-1} X)` by the homothety $`X \mapsto u X` acts on the leading
+coefficient through the character $`u^{-N}`. -/
 theorem jetKernelLeadingCoeff_homothety_inv_mul_mul_homothety (u : Rˣ) (φ : jetKernel R N) :
     (jetKernelLeadingCoeff R N
         ⟨homothety u⁻¹ * φ * homothety u,
@@ -268,20 +283,21 @@ theorem jetKernelLeadingCoeff_homothety_inv_mul_mul_homothety (u : Rˣ) (φ : je
 
 end Graded
 
-/-! ### The action of `𝔾_m` on the filtration -/
+/-! ### The action of $`\mathbb{G}_m` on the filtration -/
 
-/-- The action `homothetyConj u` of a unit on the strict coordinates, `φ ↦ u φ(u⁻¹ X)`, preserves
-each congruence subgroup `jetKernel R N`. Here `jetKernel R 1` is the group of strict coordinates
-on which `homothetyConj` acts, by `jetKernel_one`. -/
+/-- The action $`\operatorname{homothetyConj}(u)` of a unit on the strict coordinates,
+$`\varphi \mapsto u \varphi(u^{-1} X)`, preserves each congruence subgroup {lean}`jetKernel R N`.
+Here {lean}`jetKernel R 1` is the group of strict coordinates on which {name}`homothetyConj` acts,
+by {name}`jetKernel_one`. -/
 theorem homothetyConj_mem_jetKernel {N : ℕ} (u : Rˣ) {φ : (linearCoeff (R := R)).ker}
     (hφ : (φ : FormalCoordinate R) ∈ jetKernel R N) :
     (homothetyConj R u φ : FormalCoordinate R) ∈ jetKernel R N := by
   rw [coe_homothetyConj_apply]
   simpa using homothety_inv_mul_mul_homothety_mem_jetKernel u⁻¹ hφ
 
-/-- **`𝔾_m` acts on the graded pieces through `u⁻ᴺ`**: for `N ≥ 1` the action `homothetyConj u`
-of a unit on the strict coordinates multiplies the leading coefficient of a coordinate in
-`jetKernel R N` by `u⁻ᴺ`. -/
+/-- *$`\mathbb{G}_m` acts on the graded pieces through $`u^{-N}`*: for $`N \ge 1` the action
+$`\operatorname{homothetyConj}(u)` of a unit on the strict coordinates multiplies the leading
+coefficient of a coordinate in {lean}`jetKernel R N` by $`u^{-N}`. -/
 theorem jetKernelLeadingCoeff_homothetyConj (N : ℕ+) (u : Rˣ) {φ : (linearCoeff (R := R)).ker}
     (hφ : (φ : FormalCoordinate R) ∈ jetKernel R N) :
     (jetKernelLeadingCoeff R N ⟨homothetyConj R u φ, homothetyConj_mem_jetKernel u hφ⟩).toAdd =

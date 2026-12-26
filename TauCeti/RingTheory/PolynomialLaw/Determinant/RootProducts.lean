@@ -10,19 +10,21 @@ public import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Polynomial tests of a determinant
 
-Let `D` be a homogeneous multiplicative polynomial law over `A`. If its characteristic
-polynomial at `x` splits after mapping along `A →+* S` into an integral domain `S`, then the
-scalar-extended law evaluated at `q(1 ⊗ x)` is the product of the values of `q : S[X]` at
-those roots, counted with multiplicity. For `p : A[X]`, this product is the image of
-`D(p(x))` in `S`. The coefficient map may have a kernel. In particular, polynomial tests
-of the degree law of an abelian variety can be read from a single characteristic polynomial.
+Let $`D` be a homogeneous multiplicative polynomial law over $`A`. If its characteristic polynomial
+at $`x` splits after mapping along the structure map, a ring homomorphism from $`A` to $`S`, into an
+integral domain $`S`, then the scalar-extended law evaluated at $`q(1 \otimes x)` is the product of
+the values of $`q : S[X]` at those roots, counted with multiplicity. For $`p : A[X]`, this product
+is the image of $`D(p(x))` in $`S`. The coefficient map may have a kernel. In particular, polynomial
+tests of the degree law of an abelian variety can be read from a single characteristic polynomial.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, version 2.00 (2008), Lemma 10.22.
+* J. S. Milne, _Abelian Varieties_, version 2.00 (2008), Lemma 10.22.
 -/
 
 public section
@@ -60,9 +62,9 @@ private theorem rid_toFun_aeval_eq_prod_aroots_of_isAlgClosed {K : Type*} [Field
   simpa only [aeval_comp, eval_comp, map_neg, aeval_X, eval_neg, eval_X, neg_neg] using
     htest (q.comp (-X))
 
-/-- **Milne's root-product formula after scalar extension.** In an integral domain `S`
-where the characteristic polynomial of `x` splits, the law over `S` evaluated at
-`q(1 ⊗ x)` is the product of `q` over the characteristic roots, counted with multiplicity. -/
+/-- *Milne's root-product formula after scalar extension.* In an integral domain {lean}`S` where the
+characteristic polynomial of {lean}`x` splits, the law over {lean}`S` evaluated at $`q(1 \otimes x)`
+is the product of {lean}`q` over the characteristic roots, counted with multiplicity. -/
 theorem rid_toFun_aeval_eq_prod_aroots [IsDomain S]
     (hx : ((D.charpoly x).map (algebraMap A S)).Splits) (q : S[X]) :
     Algebra.TensorProduct.rid A A S (D.toLaw.toFun S (aeval (1 ⊗ₜ[A] x) q)) =
@@ -88,8 +90,8 @@ theorem rid_toFun_aeval_eq_prod_aroots [IsDomain S]
   exact Multiset.map_congr rfl fun a _ ↦ by
     simp [f, aeval_algebraMap_apply_eq_algebraMap_eval]
 
-/-- **Milne's root-product formula.** In any integral domain where the characteristic polynomial
-of `x` splits, the image of `D(p(x))` is the product of `p` over its characteristic roots,
+/-- *Milne's root-product formula.* In any integral domain where the characteristic polynomial of
+{lean}`x` splits, the image of $`D(p(x))` is the product of {lean}`p` over its characteristic roots,
 counted with multiplicity. -/
 theorem algebraMap_apply_aeval_eq_prod_aroots [IsDomain S]
     (hx : ((D.charpoly x).map (algebraMap A S)).Splits) (p : A[X]) :

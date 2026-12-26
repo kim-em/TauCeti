@@ -9,35 +9,39 @@ public import TauCeti.RingTheory.PowerSeries.Borel
 public import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal Borel transform and D-finite power series
 
-Over a field `K` of characteristic zero that is an algebra over a field `k`, the factorial-divided
-formal Borel series `TauCeti.ePowerSeries a = ∑ (aₙ / n!) Xⁿ` is D-finite over `k` if and only if
-the ordinary generating series `PowerSeries.mk a = ∑ aₙ Xⁿ` is D-finite over `k`
-(`TauCeti.isDFinite_ePowerSeries_iff`).
+Over a field $`K` of characteristic zero that is an algebra over a field $`k`, the factorial-divided
+formal Borel series $`\operatorname{ePowerSeries}(a) = \sum (a_n / n!) X^n` is D-finite over $`k` if
+and only if the ordinary generating series {forward_lean}`PowerSeries.mk a` $`= \sum a_n X^n` is
+D-finite over $`k` ({forward}`TauCeti.isDFinite_ePowerSeries_iff`).
 
 In transcendence theory, this formal Borel equivalence is the algebraic core of the bijection
-between Siegel's G-functions `∑ aₙ zⁿ` and Siegel's E-functions `∑ aₙ zⁿ / n!`: both classes share
-the same geometric house and denominator bounds on `aₙ`, and differ only in whether
-`PowerSeries.mk a` or `ePowerSeries a` satisfies a linear differential equation over
-`(algebraicClosure ℚ ℂ)[X]`. Passing to `PowerSeries.mk a` also transfers P-recursive coefficient
-properties (such as containment of all algebraic coefficients in a single number field) directly to
-E-functions.
+between Siegel's G-functions $`\sum a_n z^n` and Siegel's E-functions $`\sum a_n z^n / n!`: both
+classes share the same geometric house and denominator bounds on $`a_n`, and differ only in whether
+{forward_lean}`PowerSeries.mk a` or $`\operatorname{ePowerSeries}(a)` satisfies a linear
+differential equation over $`(\operatorname{algebraicClosure}(\mathbb{Q}, \mathbb{C}))[X]`. Passing
+to {forward_lean}`PowerSeries.mk a` also transfers P-recursive coefficient properties (such as
+containment of all algebraic coefficients in a single number field) directly to E-functions.
 
 ## Main results
 
-* `TauCeti.isDFinite_ePowerSeries_iff`: the formal Borel transform `ePowerSeries a` is D-finite
-  over `k` if and only if `PowerSeries.mk a` is D-finite over `k`.
+* {forward}`TauCeti.isDFinite_ePowerSeries_iff`: the formal Borel transform
+  $`\operatorname{ePowerSeries}(a)` is D-finite over $`k` if and only if
+  {forward_lean}`PowerSeries.mk a` is D-finite over $`k`.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, lecture notes, Arizona Winter School, 2008, §3.1–3.2,
+* F. Beukers, _E-functions and G-functions_, lecture notes, Arizona Winter School, 2008, §3.1–3.2,
   §4.1.
-* S. Fischler and T. Rivoal, *On Siegel's problem for E-functions*, Math. Z. **301** (2022),
+* S. Fischler and T. Rivoal, _On Siegel's problem for E-functions_, Math. Z. *301* (2022),
   1429–1453 (arXiv:1910.06817), §1, Definition 1.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press, 1999, §6.4.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press, 1999, §6.4.
 -/
 
 public section
@@ -127,10 +131,11 @@ private theorem isDFinite_ePowerSeries_of_mk {k K : Type*} [Field k] [Field K] [
     _ = algebraMap k K ((q i).eval (n : k)) * a (n + i) := by
         rw [← hfac, mul_div_cancel₀ _ hni]
 
-/-- **Formal Borel transform preserves and reflects D-finiteness.** Over a field `K` of
-characteristic zero that is an algebra over a field `k`, the factorial-divided series
-`ePowerSeries a = ∑ (aₙ / n!) Xⁿ` is D-finite over `k` if and only if the ordinary generating
-series `PowerSeries.mk a = ∑ aₙ Xⁿ` is D-finite over `k`. -/
+/-- *Formal Borel transform preserves and reflects D-finiteness.* Over a field {lean}`K` of
+characteristic zero that is an algebra over a field {lean}`k`, the factorial-divided series
+$`\operatorname{ePowerSeries}(a) = \sum (a_n / n!) X^n` is D-finite over {lean}`k` if and only if
+the ordinary generating series {lean}`PowerSeries.mk a` $`= \sum a_n X^n` is D-finite over
+{lean}`k`. -/
 theorem isDFinite_ePowerSeries_iff {k K : Type*} [Field k] [Field K] [CharZero K] [Algebra k K]
     (a : ℕ → K) :
     PowerSeries.IsDFinite k (ePowerSeries a) ↔ PowerSeries.IsDFinite k (PowerSeries.mk a) :=

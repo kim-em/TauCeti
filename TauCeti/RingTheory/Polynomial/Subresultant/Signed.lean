@@ -7,16 +7,19 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Basic
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed principal subresultant coefficients
 
 The signed principal coefficients used in real-root counting differ from the
-Sylvester principal minors by a degree-dependent sign. `Polynomial.signedPsc`
+Sylvester principal minors by a degree-dependent sign. {forward}`Polynomial.signedPsc`
 records this normalization, including the leading coefficients above the smaller
-formal bound. `Polynomial.signedPsc_def` gives the full Sylvester–Habicht sign
+formal bound. {forward}`Polynomial.signedPsc_def` gives the full Sylvester–Habicht sign
 conversion; its two binomial terms and column-block sign simplify to
-`(-1) ^ (m - j).choose 2`.
+{lean}`fun (m j : ℕ) => ((-1 : ℤ) ^ (m - j).choose 2)`.
 
 The degree-drop identities retain the formal bounds and include the smaller
 terminal index. Mapping coefficients commutes with the signed coefficients
@@ -27,10 +30,10 @@ These are the scalar coefficients for permanences-minus-variations formulas.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_,
   second edition, Chapter 4 (Sylvester–Habicht normalization).
-* Q. Vermande, *Cylindrical Algebraic Decomposition in Coq/Rocq*, §3
-  (`subresultantE` uses the signed normalization).
+* Q. Vermande, _Cylindrical Algebraic Decomposition in Coq/Rocq_, §3
+  (the Coq development's subresultant definition (subresultantE) uses the signed normalization).
 -/
 
 public section
@@ -42,7 +45,7 @@ variable {R S : Type*} [CommRing R]
 /-- Signed principal subresultant coefficients at fixed bounds. Inside the
 subresultant range they are signed Sylvester minors. Above that range the
 coefficients at the two input bounds are retained, and all other entries vanish.
-The equal-bound terminal entry is `1`, including for zero inputs. -/
+The equal-bound terminal entry is $`1`, including for zero inputs. -/
 noncomputable def signedPsc (p q : R[X]) (m n j : ℕ) : R :=
   if j ≤ min m n then (-1) ^ (m - j).choose 2 * psc p q m n j
   else if j = m then p.coeff m
@@ -102,9 +105,9 @@ theorem signedPsc_map_map [CommRing S] (f : R →+* S)
 
 /-- At the actual degrees, signed coefficients commute with a coefficient map that preserves both
 degrees, for instance one that does not kill the leading coefficients
-(`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). When a degree drops,
-`Polynomial.map_signedPsc_of_right_degree_drop` and `Polynomial.map_signedPsc_of_left_degree_drop`
-apply instead. -/
+({name}`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). When a degree drops,
+{forward}`Polynomial.map_signedPsc_of_right_degree_drop` and
+{forward}`Polynomial.map_signedPsc_of_left_degree_drop` apply instead. -/
 theorem signedPsc_map_of_natDegree_eq [CommRing S] (f : R →+* S) {p q : R[X]}
     (hp : (p.map f).natDegree = p.natDegree) (hq : (q.map f).natDegree = q.natDegree) (j : ℕ) :
     signedPsc (p.map f) (q.map f) (p.map f).natDegree (q.map f).natDegree j =
@@ -167,7 +170,7 @@ theorem signedPsc_C_mul_right (p q : R[X]) (r : R) {m n j : ℕ}
   ring
 
 /-- A zero left input makes a signed minor vanish when its column block is
-nonempty (`j < n`). This excludes the empty-determinant terminal case. -/
+nonempty ($`j < n`). This excludes the empty-determinant terminal case. -/
 @[simp] theorem signedPsc_zero_left (q : R[X]) {m n j : ℕ}
     (hjn : j < n) : signedPsc 0 q m n j = 0 := by
   by_cases hj : j ≤ min m n
@@ -176,7 +179,7 @@ nonempty (`j < n`). This excludes the empty-determinant terminal case. -/
   · simp [signedPsc_of_lt 0 q (not_le.mp hj), hjn.ne]
 
 /-- A zero right input makes a signed minor vanish when its column block is
-nonempty (`j < m`). This excludes the empty-determinant terminal case. -/
+nonempty ($`j < m`). This excludes the empty-determinant terminal case. -/
 @[simp] theorem signedPsc_zero_right (p : R[X]) {m n j : ℕ}
     (hjm : j < m) : signedPsc p 0 m n j = 0 := by
   by_cases hj : j ≤ min m n

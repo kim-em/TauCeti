@@ -9,60 +9,75 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a real étale algebra at its real and complex places
 
-For a real polynomial `f`, the quotient `ℝ[X]/f` maps to a product of copies of `ℝ`, one for each
-real root of `f`, and copies of `ℂ`, one for each irreducible quadratic factor — the archimedean
-places of the algebra. This file builds that evaluation map and shows it is injective when `f` is
-squarefree, which is the point: an element of `ℝ[X]/f` is determined by its values at
-the real roots together with its values at the upper-half-plane roots of the quadratic factors.
+For a real polynomial $`f`, the quotient $`\mathbb{R}[X]/f` maps to a product of copies of
+$`\mathbb{R}`, one for each real root of $`f`, and copies of $`\mathbb{C}`, one for each irreducible
+quadratic factor — the archimedean places of the algebra. This file builds that evaluation map and
+shows it is injective when $`f` is squarefree, which is the point: an element of $`\mathbb{R}[X]/f`
+is determined by its values at the real roots together with its values at the upper-half-plane roots
+of the quadratic factors.
 
-Over `ℝ` an irreducible polynomial has degree `1` or `2` (`Irreducible.natDegree_le_two`), so those
-two families exhaust the factors, and a degree-2 factor `p` has two conjugate non-real roots. One
-is singled out by its sign: `Polynomial.selectedRoot` picks the one with positive imaginary part
-when the two differ, `Polynomial.selectedRoot_im_pos` confirms that it really is in the upper
-half-plane once `p` is quadratic, and evaluation there identifies `ℝ[X]/p` with `ℂ`
-(`Polynomial.evalUpperEquiv`).
+Over $`\mathbb{R}` an irreducible polynomial has degree $`1` or $`2`
+({name}`Irreducible.natDegree_le_two`), so those two families exhaust the factors, and a degree-2
+factor $`p` has two conjugate non-real roots. One is singled out by its sign:
+{forward}`Polynomial.selectedRoot` picks the one with positive imaginary part when the two differ,
+{forward}`Polynomial.selectedRoot_im_pos` confirms that it really is in the upper half-plane once
+$`p` is quadratic, and evaluation there identifies $`\mathbb{R}[X]/p` with $`\mathbb{C}`
+({forward}`Polynomial.evalUpperEquiv`).
 
 ## Main definitions
 
-* `Polynomial.selectedRoot` : a distinguished complex root of an irreducible real polynomial —
-  the one with positive imaginary part when the two conjugates differ. Defined for every
-  irreducible `p`; the upper-half-plane claim needs `p` quadratic and is
-  `Polynomial.selectedRoot_im_pos`.
-* `Polynomial.evalSelectedHom`, `Polynomial.evalUpperEquiv` : evaluation at that root, as an
-  `ℝ`-algebra hom `ℝ[X]/p → ℂ` for any irreducible `p` and, for a quadratic `p`, an
-  isomorphism.
-* `Polynomial.etaleEvalHom` : the evaluation map
-  `ℝ[X]/f → ({x // f.eval x = 0} → ℝ) × ({p : f.Factors // deg p = 2} → ℂ)`.
+* {forward}`Polynomial.selectedRoot` : a distinguished complex root of an irreducible real
+  polynomial — the one with positive imaginary part when the two conjugates differ. Defined for
+  every irreducible $`p`; the upper-half-plane claim needs $`p` quadratic and is
+  {forward}`Polynomial.selectedRoot_im_pos`.
+* {forward}`Polynomial.evalSelectedHom`, {forward}`Polynomial.evalUpperEquiv` : evaluation at that
+  root, as an $`\mathbb{R}`-algebra hom $`\mathbb{R}[X]/p \to \mathbb{C}` for any irreducible $`p`
+  and, for a quadratic $`p`, an isomorphism.
+* {forward}`Polynomial.etaleEvalHom` : the evaluation map
+  $`\mathbb{R}[X]/f \to (\{x \mid f(x) = 0\} \to \mathbb{R}) \times (\{p \in \operatorname{Factors}(f) \mid \deg p = 2\} \to \mathbb{C})`.
 
 ## Main results
 
-* `Polynomial.selectedRoot_im_pos` : for a quadratic, the chosen root really does lie in the
-  upper half-plane.
-* `Polynomial.etaleEvalHom_injective` : for squarefree `f`, the evaluation map is injective.
+* {forward}`Polynomial.selectedRoot_im_pos` : for a quadratic, the chosen root really does lie in
+  the upper half-plane.
+* {forward}`Polynomial.etaleEvalHom_injective` : for squarefree $`f`, the evaluation map is
+  injective.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` (`github.com/MichaelStollBayreuth/EllipticCurves`,
-Apache-2.0) at commit `66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`, file
-`EllipticCurves/Mathlib/RealEtale.lean`, the section preceding the square-class decomposition.
+Adapted from Michael Stoll's EllipticCurves
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea], file
+[EllipticCurves/Mathlib/RealEtale.lean][RealEtale], the section preceding the square-class
+decomposition.
 
 Two things are spelled differently here, in both cases because Mathlib already has what the
 source provides for itself.
 
-* The source indexes the quadratic factors by its own `Polynomial.Factors` wrapper — a subtype
+* The source indexes the quadratic factors by its own {name}`Polynomial.Factors` wrapper — a subtype
   of monic irreducible divisors. That wrapper is now this repository's, ported by #4730, so the
-  factors are indexed by `f.Factors` here too and its API is reused rather than reproved:
-  `Polynomial.Factors.isCoprime` for pairwise coprimality, `Polynomial.Factors.associated_prod`
-  for the product of the distinct factors, and `Polynomial.Factors.linearEquivRoots` for the
-  correspondence between the linear factors and the roots.
-* The source proves `Module.finrank ℝ (AdjoinRoot p) = p.natDegree` for itself. That is Mathlib's
-  `finrank_quotient_span_eq_natDegree`, which is stronger — it needs no `p ≠ 0` — so it is used
-  instead. It has to be ascribed at the `AdjoinRoot` spelling before rewriting, since `rw` does not
-  see through the definitional unfolding to `ℝ[X] ⧸ Ideal.span {p}`.
+  factors are indexed by {name}`Polynomial.Factors` of $`f` here too and its API is reused rather
+  than reproved: {name}`Polynomial.Factors.isCoprime` for pairwise coprimality,
+  {name}`Polynomial.Factors.associated_prod` for the product of the distinct factors, and
+  {name}`Polynomial.Factors.linearEquivRoots` for the correspondence between the linear factors and
+  the roots.
+* The source proves
+  {forward_lean (ns := Polynomial)}`Module.finrank ℝ (AdjoinRoot (p : ℝ[X])) = p.natDegree` for
+  itself. That is Mathlib's {name}`finrank_quotient_span_eq_natDegree`, which is stronger — it needs
+  no $`p \ne 0` — so it is used instead. It has to be ascribed at the {name}`AdjoinRoot` spelling
+  before rewriting, since {tactic}`rw` does not see through the definitional unfolding to
+  $`\mathbb{R}[X] / \operatorname{span}\{p\}`.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[RealEtale]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/RealEtale.lean
 -/
 
 public section
@@ -73,10 +88,10 @@ namespace Polynomial
 
 variable {p : ℝ[X]}
 
-/-- **A distinguished complex root of an irreducible real polynomial**: of the two conjugate
+/-- *A distinguished complex root of an irreducible real polynomial*: of the two conjugate
 roots, the one with positive imaginary part when they differ. The name deliberately does not
-promise positivity, because for a linear `p` the root is real; that claim is
-`selectedRoot_im_pos`, which asks for the quadratic hypothesis. -/
+promise positivity, because for a linear {lean}`p` the root is real; that claim is
+{forward}`selectedRoot_im_pos`, which asks for the quadratic hypothesis. -/
 noncomputable def selectedRoot (hp : Irreducible p) : ℂ :=
   let z := (IsAlgClosed.exists_aeval_eq_zero ℂ p (degree_pos_of_irreducible hp).ne').choose
   if 0 < z.im then z else starRingEnd ℂ z
@@ -111,9 +126,9 @@ theorem selectedRoot_im_pos (hp : Irreducible p) (hd : p.natDegree = 2) :
   · rw [Complex.conj_im]
     exact neg_pos.mpr ((not_lt.mp h).lt_of_ne hne)
 
-/-- Evaluation at the selected root, as an `ℝ`-algebra hom `ℝ[X]/p → ℂ`. For a quadratic `p`
-that root is the upper-half-plane one (`selectedRoot_im_pos`), and the hom is then the
-isomorphism `evalUpperEquiv`. -/
+/-- Evaluation at the selected root, as an $`\mathbb{R}`-algebra hom
+$`\mathbb{R}[X]/p \to \mathbb{C}`. For a quadratic {lean}`p` that root is the upper-half-plane one
+({name}`selectedRoot_im_pos`), and the hom is then the isomorphism {forward}`evalUpperEquiv`. -/
 noncomputable def evalSelectedHom (hp : Irreducible p) : AdjoinRoot p →ₐ[ℝ] ℂ :=
   AdjoinRoot.liftAlgHom p (Algebra.ofId ℝ ℂ) (selectedRoot hp)
     (by have := aeval_selectedRoot hp; simpa [aeval_def] using this)
@@ -129,8 +144,8 @@ theorem evalSelectedHom_injective (hp : Irreducible p) :
   have : Fact (Irreducible p) := ⟨hp⟩
   (evalSelectedHom hp).toRingHom.injective
 
-/-- **`ℝ[X]/p ≃ ℂ` for an irreducible real quadratic `p`.** The evaluation hom is injective, and
-a dimension count over `ℝ` makes it surjective. -/
+/-- *$`\mathbb{R}[X]/p \simeq \mathbb{C}` for an irreducible real quadratic {lean}`p`.* The
+evaluation hom is injective, and a dimension count over $`\mathbb{R}` makes it surjective. -/
 noncomputable def evalUpperEquiv (hp : Irreducible p) (hd : p.natDegree = 2) :
     AdjoinRoot p ≃ₐ[ℝ] ℂ :=
   have : Fact (Irreducible p) := ⟨hp⟩
@@ -147,7 +162,7 @@ noncomputable def evalUpperEquiv (hp : Irreducible p) (hd : p.natDegree = 2) :
     exact hsurj⟩
 
 /-- Evaluating a representative through the isomorphism, for the same reason as
-`evalSelectedHom_mk`. -/
+{name}`evalSelectedHom_mk`. -/
 @[simp]
 theorem evalUpperEquiv_mk (hp : Irreducible p) (hd : p.natDegree = 2) (q : ℝ[X]) :
     evalUpperEquiv hp hd (AdjoinRoot.mk p q) = aeval (selectedRoot hp) q := (rfl)
@@ -156,13 +171,13 @@ theorem evalUpperEquiv_mk (hp : Irreducible p) (hd : p.natDegree = 2) (q : ℝ[X
 
 variable {f : ℝ[X]}
 
-/-- The tuple of evaluation points: each real root of `f`, and the upper root of each
+/-- The tuple of evaluation points: each real root of {lean}`f`, and the upper root of each
 degree-2 factor. -/
 noncomputable def etaleTuple (f : ℝ[X]) :
     ({x : ℝ // f.eval x = 0} → ℝ) × ({p : f.Factors // (p : ℝ[X]).natDegree = 2} → ℂ) :=
   (fun x ↦ (x : ℝ), fun p ↦ selectedRoot (p : f.Factors).irreducible)
 
-/-- The real-root component of `aeval (etaleTuple f) q` is `q.eval x`. -/
+/-- The real-root component of {lean}`aeval (etaleTuple f) q` is {lean}`q.eval (x : ℝ)`. -/
 @[simp]
 theorem aeval_etaleTuple_fst (q : ℝ[X]) (x : {x : ℝ // f.eval x = 0}) :
     (aeval (etaleTuple f) q).1 x = q.eval (x : ℝ) := by
@@ -175,7 +190,8 @@ theorem aeval_etaleTuple_fst (q : ℝ[X]) (x : {x : ℝ // f.eval x = 0}) :
   change aeval ((etaleTuple f).1 x) q = q.eval (x : ℝ)
   simp [etaleTuple]
 
-/-- The degree-2-factor component of `aeval (etaleTuple f) q` is the value at the upper root. -/
+/-- The degree-2-factor component of {lean}`aeval (etaleTuple f) q` is the value at the upper root.
+-/
 @[simp]
 theorem aeval_etaleTuple_snd (q : ℝ[X]) (p : {p : f.Factors // (p : ℝ[X]).natDegree = 2}) :
     (aeval (etaleTuple f) q).2 p = aeval (selectedRoot (p : f.Factors).irreducible) q := by
@@ -186,7 +202,7 @@ theorem aeval_etaleTuple_snd (q : ℝ[X]) (p : {p : f.Factors // (p : ℝ[X]).na
   rw [← h]
   rfl
 
-/-- `f` itself vanishes at every evaluation point. -/
+/-- {lean}`f` itself vanishes at every evaluation point. -/
 @[simp]
 theorem aeval_etaleTuple : aeval (etaleTuple f) f = 0 := by
   have h1 : (aeval (etaleTuple f) f).1 = 0 := by
@@ -201,38 +217,40 @@ theorem aeval_etaleTuple : aeval (etaleTuple f) f = 0 := by
     exact zero_dvd_iff.mp hdvd
   exact Prod.ext h1 h2
 
-/-- **Evaluation at the archimedean places of `ℝ[X]/f`**, as an `ℝ`-algebra hom into the product
-of the residue fields: `ℝ` at each real root, `ℂ` at each irreducible quadratic factor. -/
+/-- *Evaluation at the archimedean places of $`\mathbb{R}[X]/f`*, as an $`\mathbb{R}`-algebra hom
+into the product of the residue fields: $`\mathbb{R}` at each real root, $`\mathbb{C}` at each
+irreducible quadratic factor. -/
 noncomputable def etaleEvalHom (f : ℝ[X]) :
     AdjoinRoot f →ₐ[ℝ]
       ({x : ℝ // f.eval x = 0} → ℝ) × ({p : f.Factors // (p : ℝ[X]).natDegree = 2} → ℂ) :=
   AdjoinRoot.liftAlgHom f (Algebra.ofId ℝ _) (etaleTuple f) (by
     have := aeval_etaleTuple (f := f); rwa [aeval_def] at this)
 
-/-- Definitional: `AdjoinRoot.liftAlgHom_mk` and `Algebra.toRingHom_ofId` are both `rfl`, so
-evaluating a representative is evaluating the polynomial. Parenthesised so that it elaborates
-against the sealed body across the module boundary. -/
+/-- Definitional: {name}`AdjoinRoot.liftAlgHom_mk` and {name}`Algebra.toRingHom_ofId` are both
+{name}`rfl`, so evaluating a representative is evaluating the polynomial. Parenthesised so that it
+elaborates against the sealed body across the module boundary. -/
 @[simp]
 theorem etaleEvalHom_mk (q : ℝ[X]) :
     etaleEvalHom f (AdjoinRoot.mk f q) = aeval (etaleTuple f) q := (rfl)
 
-/-- The real-root component on a representative. Deliberately not `@[simp]`: `etaleEvalHom_mk`
-and `aeval_etaleTuple_fst` are simp lemmas that already reach this normal form in two steps, so
-the attribute here would be a rule the simp set can prove. Kept as the one-step `rw` form. -/
+/-- The real-root component on a representative. Deliberately not {attr}`@[simp]`:
+{name}`etaleEvalHom_mk` and {name}`aeval_etaleTuple_fst` are simp lemmas that already reach this
+normal form in two steps, so the attribute here would be a rule the simp set can prove. Kept as the
+one-step {tactic}`rw` form. -/
 theorem etaleEvalHom_mk_fst (q : ℝ[X]) (x : {x : ℝ // f.eval x = 0}) :
     (etaleEvalHom f (AdjoinRoot.mk f q)).1 x = q.eval (x : ℝ) := by
   rw [etaleEvalHom_mk, aeval_etaleTuple_fst]
 
-/-- The degree-2-factor component on a representative. Not `@[simp]`, for the same reason as
-`etaleEvalHom_mk_fst`. -/
+/-- The degree-2-factor component on a representative. Not {attr}`@[simp]`, for the same reason as
+{name}`etaleEvalHom_mk_fst`. -/
 theorem etaleEvalHom_mk_snd (q : ℝ[X]) (p : {p : f.Factors // (p : ℝ[X]).natDegree = 2}) :
     (etaleEvalHom f (AdjoinRoot.mk f q)).2 p
       = aeval (selectedRoot (p : f.Factors).irreducible) q := by
   rw [etaleEvalHom_mk, aeval_etaleTuple_snd]
 
-/-- **The evaluation map is injective for squarefree `f`.** A class killed at every
-place is divisible by every irreducible factor of `f`; the factors are pairwise coprime, so their
-product — which is `f` up to a unit — divides it. -/
+/-- *The evaluation map is injective for squarefree {lean}`f`.* A class killed at every place is
+divisible by every irreducible factor of {lean}`f`; the factors are pairwise coprime, so their
+product — which is {lean}`f` up to a unit — divides it. -/
 theorem etaleEvalHom_injective (hsq : Squarefree f) :
     Function.Injective (etaleEvalHom f) := by
   classical

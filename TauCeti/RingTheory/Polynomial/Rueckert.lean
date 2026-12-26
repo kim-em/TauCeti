@@ -9,51 +9,58 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rückert's descent along polynomial-like ring maps
 
 This file develops the abstract descent principle of Bosch, Güntzer and Remmert, §5.2.5, which
-transfers the noetherian, factorial and Jacobson properties from a ring `A` to a ring `B`
-receiving an injective map `φ : A[X] →+* B` that behaves like the inclusion of polynomials into
-restricted power series.
+transfers the noetherian, factorial and Jacobson properties from a ring $`A` to a ring $`B`
+receiving an injective map a ring homomorphism $`\varphi` from $`A[X]` to $`B` that behaves like the
+inclusion of polynomials into restricted power series.
 
-The hypotheses (`RingHom.IsRueckert`) concern a set `W` of monic polynomials, closed under
+The hypotheses ({forward}`RingHom.IsRueckert`) concern a set $`W` of monic polynomials, closed under
 taking monic factors, such that
 
-* for every `w ∈ W`, the map `φ` induces an isomorphism `A[X] ⧸ (w) ≃+* B ⧸ (φ w)`
-  (`RingHom.IsRueckert.quotientEquiv`), and
-* every nonzero `b : B` becomes a unit multiple of some `φ w` after a ring automorphism of `B`.
+* for every $`w \in W`, the map $`\varphi` induces an isomorphism
+  $`A[X] / (w) \simeq_{+*} B / (\varphi(w))` ({forward}`RingHom.IsRueckert.quotientEquiv`), and
+* every nonzero $`b : B` becomes a unit multiple of some $`\varphi w` after a ring automorphism of
+  $`B`.
 
-For a Tate algebra `A = K⟨X₁, …, Xₙ⟩` and `B = A⟨Y⟩`, the polynomials `W` are the
-Weierstrass polynomials: the quotient comparison is Weierstrass division, and the automorphisms
-are the changes of variables making a series distinguished, followed by Weierstrass preparation.
+For a Tate algebra $`A = K\langle X_1, \ldots, X_n\rangle` and $`B = A\langle Y\rangle`, the
+polynomials $`W` are the Weierstrass polynomials: the quotient comparison is Weierstrass division,
+and the automorphisms are the changes of variables making a series distinguished, followed by
+Weierstrass preparation.
 
-The quotient comparison descends every quotient of `B` by a nonzero ideal, after an automorphism,
-to a quotient of some `A[X] ⧸ (w)`, which is finite over `A` because `w` is monic
-(`RingHom.IsRueckert.exists_finite_quotient`). Consequently:
+The quotient comparison descends every quotient of $`B` by a nonzero ideal, after an automorphism,
+to a quotient of some $`A[X] / (w)`, which is finite over $`A` because $`w` is monic
+({forward}`RingHom.IsRueckert.exists_finite_quotient`). Consequently:
 
-* `RingHom.IsRueckert.isNoetherianRing`: if `A` is noetherian, so is `B`;
-* `RingHom.IsRueckert.uniqueFactorizationMonoid`: if `A` is a unique factorisation domain and `B`
-  is a domain, then `B` is a unique factorisation domain. Each `φ w` is a product of primes,
-  because a monic factorisation of `w` in the factorial ring `A[X]` stays in `W`, and an
-  irreducible `w ∈ W` generates a prime ideal whose quotient is identified with `B ⧸ (φ w)`;
-* `RingHom.IsRueckert.isJacobsonRing`: if `A` is a Jacobson ring and the Jacobson radical of `B`
-  is zero, then `B` is a Jacobson ring. Indeed every nonzero radical ideal of `B` is the
-  intersection of the maximal ideals containing it (`RingHom.IsRueckert.jacobson_eq_self`): it
-  contains some nonzero `b`, and `B ⧸ (b)` is isomorphic to the Jacobson ring `A[X] ⧸ (w)`. The
-  condition on the Jacobson radical cannot be dropped: for a reduced ring `B` it is necessary
-  (`RingHom.IsRueckert.isJacobsonRing_iff_jacobson_eq_bot`).
+* {forward}`RingHom.IsRueckert.isNoetherianRing`: if $`A` is noetherian, so is $`B`;
+* {forward}`RingHom.IsRueckert.uniqueFactorizationMonoid`: if $`A` is a unique factorisation domain
+  and $`B` is a domain, then $`B` is a unique factorisation domain. Each $`\varphi w` is a product
+  of primes, because a monic factorisation of $`w` in the factorial ring $`A[X]` stays in $`W`, and
+  an irreducible $`w \in W` generates a prime ideal whose quotient is identified with
+  $`B / (\varphi w)`;
+* {forward}`RingHom.IsRueckert.isJacobsonRing`: if $`A` is a Jacobson ring and the Jacobson radical
+  of $`B` is zero, then $`B` is a Jacobson ring. Indeed every nonzero radical ideal of $`B` is the
+  intersection of the maximal ideals containing it ({forward}`RingHom.IsRueckert.jacobson_eq_self`):
+  it contains some nonzero $`b`, and $`B / (b)` is isomorphic to the Jacobson ring $`A[X] / (w)`.
+  The condition on the Jacobson radical cannot be dropped: for a reduced ring $`B` it is necessary
+  ({forward}`RingHom.IsRueckert.isJacobsonRing_iff_jacobson_eq_bot`).
 
 ## Main definitions
 
-* `RingHom.IsRueckert φ W`: the Rückert hypotheses for `φ : A[X] →+* B` and `W ⊆ A[X]`.
-* `RingHom.IsRueckert.quotientEquiv`: the ring isomorphism `A[X] ⧸ (w) ≃+* B ⧸ (φ w)` induced by
-  `φ`, for `w ∈ W`.
+* {forward}`RingHom.IsRueckert` of $`\varphi` and $`W`: the Rückert hypotheses for a ring
+  homomorphism $`\varphi` from $`A[X]` to $`B` and $`W \subseteq A[X]`.
+* {forward}`RingHom.IsRueckert.quotientEquiv`: the ring isomorphism
+  $`A[X] / (w) \simeq_{+*} B / (\varphi(w))` induced by $`\varphi`, for $`w \in W`.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.2.5.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.2.5.
 -/
 
 public section
@@ -64,26 +71,26 @@ namespace RingHom
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- **The Rückert hypotheses** for an injective ring map `φ : A[X] →+* B` and a set `W` of monic
-polynomials closed under taking monic factors: for each `w ∈ W`, the map `φ` induces an
-isomorphism `A[X] ⧸ (w) ≃+* B ⧸ (φ w)` (the divisibility and remainder conditions below), and
-every nonzero element of `B` is mapped by some ring automorphism of `B` to a unit multiple of
-`φ w` for some `w ∈ W`. -/
+/-- *The Rückert hypotheses* for an injective ring map {lean}`φ : A[X] →+* B` and a set {lean}`W` of
+monic polynomials closed under taking monic factors: for each $`w \in W`, the map {lean}`φ` induces
+an isomorphism $`A[X] / (w) \simeq_{+*} B / (\varphi(w))` (the divisibility and remainder conditions
+below), and every nonzero element of {lean}`B` is mapped by some ring automorphism of {lean}`B` to a
+unit multiple of $`\varphi w` for some $`w \in W`. -/
 structure IsRueckert (φ : A[X] →+* B) (W : Set A[X]) : Prop where
-  /-- The map `φ` is injective. -/
+  /-- The map {lean}`φ` is injective. -/
   injective : Function.Injective φ
-  /-- Every member of `W` is monic. -/
+  /-- Every member of {lean}`W` is monic. -/
   monic {w : A[X]} (hw : w ∈ W) : w.Monic
-  /-- Monic factors of members of `W` belong to `W`. -/
+  /-- Monic factors of members of {lean}`W` belong to {lean}`W`. -/
   mem_of_dvd {w p : A[X]} (hw : w ∈ W) (hp : p.Monic) (hpw : p ∣ w) : p ∈ W
-  /-- Divisibility by `w ∈ W` is detected after applying `φ`: the induced map
-  `A[X] ⧸ (w) → B ⧸ (φ w)` is injective. -/
+  /-- Divisibility by $`w \in W` is detected after applying {lean}`φ`: the induced map
+  $`A[X] / (w) \to B / (\varphi w)` is injective. -/
   dvd_iff {w : A[X]} (hw : w ∈ W) (p : A[X]) : φ w ∣ φ p ↔ w ∣ p
-  /-- Every element of `B` is congruent to an element of the image of `φ` modulo `φ w` for
-  `w ∈ W`: the induced map `A[X] ⧸ (w) → B ⧸ (φ w)` is surjective. -/
+  /-- Every element of {lean}`B` is congruent to an element of the image of {lean}`φ` modulo
+  {lean}`φ w` for $`w \in W`: the induced map $`A[X] / (w) \to B / (\varphi w)` is surjective. -/
   exists_dvd_sub {w : A[X]} (hw : w ∈ W) (b : B) : ∃ p : A[X], φ w ∣ b - φ p
-  /-- Every nonzero element of `B` is, after a ring automorphism, a unit multiple of `φ w` for
-  some `w ∈ W`. -/
+  /-- Every nonzero element of {lean}`B` is, after a ring automorphism, a unit multiple of
+  $`\varphi w` for some $`w \in W`. -/
   exists_mul_eq {b : B} (hb : b ≠ 0) : ∃ (α : B ≃+* B) (u : Bˣ), ∃ w ∈ W, u * α b = φ w
 
 namespace IsRueckert
@@ -103,7 +110,8 @@ private theorem surjective_comp_mk {w : A[X]} (hw : w ∈ W) :
   obtain ⟨p, hp⟩ := h.exists_dvd_sub hw b
   exact ⟨p, (Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr hp)).symm⟩
 
-/-- For `w ∈ W`, the map `φ` induces a ring isomorphism `A[X] ⧸ (w) ≃+* B ⧸ (φ w)`. -/
+/-- For $`w \in W`, the map {lean}`φ` induces a ring isomorphism
+$`A[X] / (w) \simeq_{+*} B / (\varphi(w))`. -/
 noncomputable def quotientEquiv {w : A[X]} (hw : w ∈ W) :
     A[X] ⧸ Ideal.span {w} ≃+* B ⧸ Ideal.span {φ w} :=
   (Ideal.quotEquivOfEq (h.ker_comp_mk hw).symm).trans
@@ -115,8 +123,8 @@ theorem quotientEquiv_mk {w : A[X]} (hw : w ∈ W) (p : A[X]) :
     h.quotientEquiv hw (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ (φ p) :=
   (rfl)
 
-/-- The quotient of `B` by a nonzero principal ideal is isomorphic to `A[X] ⧸ (w)` for some
-`w ∈ W`. -/
+/-- The quotient of {lean}`B` by a nonzero principal ideal is isomorphic to $`A[X] / (w)` for some
+$`w \in W`. -/
 theorem exists_nonempty_ringEquiv_quotient_span_singleton {b : B} (hb : b ≠ 0) :
     ∃ w ∈ W, Nonempty (A[X] ⧸ Ideal.span {w} ≃+* B ⧸ Ideal.span {b}) := by
   obtain ⟨α, u, w, hw, hu⟩ := h.exists_mul_eq hb
@@ -125,8 +133,9 @@ theorem exists_nonempty_ringEquiv_quotient_span_singleton {b : B} (hb : b ≠ 0)
       RingHom.coe_coe]
   exact ⟨w, hw, ⟨(h.quotientEquiv hw).trans (Ideal.quotientEquiv _ _ α hspan).symm⟩⟩
 
-/-- **Finite-quotient descent.** For every nonzero ideal `I` of `B` there is a ring automorphism
-`α` of `B` such that `B ⧸ α(I)` is finite over `A`, through `A → A[X] → B`. -/
+/-- *Finite-quotient descent.* For every nonzero ideal {lean}`I` of {lean}`B` there is a ring
+automorphism $`\alpha` of {lean}`B` such that $`B / \alpha(I)` is finite over {lean}`A`, through
+$`A \to A[X] \to B`. -/
 theorem exists_finite_quotient {I : Ideal B} (hI : I ≠ ⊥) :
     ∃ α : B ≃+* B, ((Ideal.Quotient.mk (I.map α)).comp (φ.comp C)).Finite := by
   obtain ⟨b, hbI, hb⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
@@ -143,7 +152,7 @@ theorem exists_finite_quotient {I : Ideal B} (hI : I ≠ ⊥) :
   ext a
   simp [← Ideal.Quotient.mk_algebraMap, Polynomial.algebraMap_eq]
 
-/-- **Rückert's noetherian descent.** If `A` is noetherian, so is `B`. -/
+/-- *Rückert's noetherian descent.* If {lean}`A` is noetherian, so is {lean}`B`. -/
 theorem isNoetherianRing [IsNoetherianRing A] : IsNoetherianRing B := by
   rw [isNoetherianRing_iff_ideal_fg]
   intro I
@@ -157,7 +166,7 @@ theorem isNoetherianRing [IsNoetherianRing A] : IsNoetherianRing B := by
   rw [Ideal.mk_ker, inf_eq_right.mpr ((Ideal.span_singleton_le_iff_mem _).mpr hbI)]
   exact Submodule.fg_span_singleton b
 
-/-- The image of a prime member of `W` is prime. -/
+/-- The image of a prime member of {lean}`W` is prime. -/
 theorem prime_apply {w : A[X]} (hw : w ∈ W) (hp : Prime w) : Prime (φ w) := by
   have hw0 : φ w ≠ 0 := (map_ne_zero_iff φ h.injective).mpr hp.ne_zero
   have : IsDomain (A[X] ⧸ Ideal.span {w}) :=
@@ -165,7 +174,7 @@ theorem prime_apply {w : A[X]} (hw : w ∈ W) (hp : Prime w) : Prime (φ w) := b
   rw [← Ideal.span_singleton_prime hw0, ← Ideal.Quotient.isDomain_iff_prime]
   exact (h.quotientEquiv hw).symm.toMulEquiv.isDomain _
 
-/-- A member of `W` is prime when its image is. -/
+/-- A member of {lean}`W` is prime when its image is. -/
 theorem prime_of_prime_apply {w : A[X]} (hw : w ∈ W) (hp : Prime (φ w)) : Prime w := by
   have hw0 : w ≠ 0 := by
     rintro rfl
@@ -175,8 +184,8 @@ theorem prime_of_prime_apply {w : A[X]} (hw : w ∈ W) (hp : Prime (φ w)) : Pri
   rw [← Ideal.span_singleton_prime hw0, ← Ideal.Quotient.isDomain_iff_prime]
   exact (h.quotientEquiv hw).toMulEquiv.isDomain _
 
-/-- Over a unique factorisation domain `A`, the image of every member of `W` is associated to a
-product of primes. -/
+/-- Over a unique factorisation domain {lean}`A`, the image of every member of {lean}`W` is
+associated to a product of primes. -/
 theorem exists_prime_factors_apply [IsDomain A] [UniqueFactorizationMonoid A] {w : A[X]}
     (hw : w ∈ W) : ∃ f : Multiset B, (∀ b ∈ f, Prime b) ∧ Associated f.prod (φ w) := by
   induction hn : w.natDegree using Nat.strong_induction_on generalizing w with
@@ -199,8 +208,8 @@ theorem exists_prime_factors_apply [IsDomain A] [UniqueFactorizationMonoid A] {w
   rw [Multiset.prod_add, map_mul]
   exact hFf.mul_mul hGg
 
-/-- **Rückert's factorial descent.** If `A` is a unique factorisation domain and `B` is a domain,
-then `B` is a unique factorisation domain. -/
+/-- *Rückert's factorial descent.* If {lean}`A` is a unique factorisation domain and {lean}`B` is a
+domain, then {lean}`B` is a unique factorisation domain. -/
 theorem uniqueFactorizationMonoid [IsDomain A] [UniqueFactorizationMonoid A] [IsDomain B] :
     UniqueFactorizationMonoid B := by
   refine UniqueFactorizationMonoid.of_exists_prime_factors fun b hb ↦ ?_
@@ -214,8 +223,8 @@ theorem uniqueFactorizationMonoid [IsDomain A] [UniqueFactorizationMonoid A] [Is
     rw [← hu, map_mul, RingEquiv.symm_apply_apply]
     exact associated_unit_mul_left b _ (u.isUnit.map α.symm)
 
-/-- Over a Jacobson ring `A`, every nonzero radical ideal of `B` is the intersection of the
-maximal ideals containing it. -/
+/-- Over a Jacobson ring {lean}`A`, every nonzero radical ideal of {lean}`B` is the intersection of
+the maximal ideals containing it. -/
 theorem jacobson_eq_self [IsJacobsonRing A] {P : Ideal B} (hP : P.IsRadical) (hP0 : P ≠ ⊥) :
     P.jacobson = P := by
   obtain ⟨b, hbP, hb⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hP0
@@ -229,8 +238,8 @@ theorem jacobson_eq_self [IsJacobsonRing A] {P : Ideal B} (hP : P.IsRadical) (hP
   rw [Ideal.jacobson_eq_iff_jacobson_quotient_eq_bot, ← Ideal.jacobson_bot]
   exact IsJacobsonRing.out' ⊥ Ideal.isRadical_bot
 
-/-- **Rückert's Jacobson descent.** If `A` is a Jacobson ring and the Jacobson radical of `B` is
-zero, then `B` is a Jacobson ring. -/
+/-- *Rückert's Jacobson descent.* If {lean}`A` is a Jacobson ring and the Jacobson radical of
+{lean}`B` is zero, then {lean}`B` is a Jacobson ring. -/
 theorem isJacobsonRing [IsJacobsonRing A] (hB : Ring.jacobson B = ⊥) : IsJacobsonRing B := by
   rw [isJacobsonRing_iff_prime_eq]
   intro P hP
@@ -238,8 +247,8 @@ theorem isJacobsonRing [IsJacobsonRing A] (hB : Ring.jacobson B = ⊥) : IsJacob
   · rw [Ideal.jacobson_bot, hB]
   · exact h.jacobson_eq_self hP.isRadical hP0
 
-/-- For a reduced ring `B` over a Jacobson ring `A`, the ring `B` is Jacobson exactly when its
-Jacobson radical is zero. -/
+/-- For a reduced ring {lean}`B` over a Jacobson ring {lean}`A`, the ring {lean}`B` is Jacobson
+exactly when its Jacobson radical is zero. -/
 theorem isJacobsonRing_iff_jacobson_eq_bot [IsJacobsonRing A] [IsReduced B] :
     IsJacobsonRing B ↔ Ring.jacobson B = ⊥ :=
   ⟨fun _ ↦ by rw [← Ideal.jacobson_bot]; exact IsJacobsonRing.out' ⊥ Ideal.isRadical_bot,

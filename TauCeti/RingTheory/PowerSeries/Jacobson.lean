@@ -7,16 +7,20 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import TauCeti.RingTheory.MvPowerSeries.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobson radical of a power series ring
 
-A power series over a commutative ring lies in the Jacobson radical of `R⟦X⟧` exactly when its
-constant coefficient lies in the Jacobson radical of `R` (`PowerSeries.mem_jacobson_iff`), the
-one-variable case of `MvPowerSeries.mem_jacobson_iff`. In particular a constant lies in the
-Jacobson radical of `R⟦X⟧` exactly when it lies in that of `R` (`PowerSeries.C_mem_jacobson_iff`);
-for instance `p` lies in the Jacobson radical of `W(k)⟦X⟧` for a perfect ring `k` of
-characteristic `p`.
+A power series over a commutative ring lies in the Jacobson radical of
+{forward_lean (ns := PowerSeries)}`R⟦X⟧` exactly when its constant coefficient lies in the Jacobson
+radical of $`R` ({forward}`PowerSeries.mem_jacobson_iff`), the one-variable case of
+{name}`MvPowerSeries.mem_jacobson_iff`. In particular a constant lies in the Jacobson radical of
+{forward_lean (ns := PowerSeries)}`R⟦X⟧` exactly when it lies in that of $`R`
+({forward}`PowerSeries.C_mem_jacobson_iff`); for instance $`p` lies in the Jacobson radical of
+$`W(k)[\![X]\!]` for a perfect ring $`k` of characteristic $`p`.
 -/
 
 public section
@@ -25,14 +29,14 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- A power series lies in the Jacobson radical of `R⟦X⟧` exactly when its constant coefficient
-lies in the Jacobson radical of `R`. -/
+/-- A power series lies in the Jacobson radical of {lean}`R⟦X⟧` exactly when its constant
+coefficient lies in the Jacobson radical of {lean}`R`. -/
 theorem mem_jacobson_iff {f : R⟦X⟧} :
     f ∈ Ring.jacobson R⟦X⟧ ↔ constantCoeff f ∈ Ring.jacobson R :=
   MvPowerSeries.mem_jacobson_iff
 
-/-- A constant power series lies in the Jacobson radical of `R⟦X⟧` exactly when its coefficient
-lies in the Jacobson radical of `R`. -/
+/-- A constant power series lies in the Jacobson radical of {lean}`R⟦X⟧` exactly when its
+coefficient lies in the Jacobson radical of {lean}`R`. -/
 @[simp]
 theorem C_mem_jacobson_iff {r : R} : C r ∈ Ring.jacobson R⟦X⟧ ↔ r ∈ Ring.jacobson R := by
   rw [mem_jacobson_iff, constantCoeff_C]

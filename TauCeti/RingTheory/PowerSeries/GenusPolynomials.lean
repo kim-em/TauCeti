@@ -10,62 +10,69 @@ public import TauCeti.RingTheory.PowerSeries.CharacteristicSeries
 public import TauCeti.RingTheory.PowerSeries.MultiplicativeSequence
 
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of the Todd, L and Â polynomials
 
 Hirzebruch's multiplicative sequences of the Todd, L and Â genera are the universal polynomials
 expressing the Todd class in the Chern classes, and the L and Â classes in the Pontryagin
-classes. This file identifies their first terms over a `ℚ`-algebra `A`:
+classes. This file identifies their first terms over a $`\mathbb{Q}`-algebra $`A`:
 
-* `Td = 1 + c₁/2 + (c₁² + c₂)/12 + c₁c₂/24 + …`;
-* `L = 1 + p₁/3 + (7p₂ - p₁²)/45 + (62p₃ - 13p₁p₂ + 2p₁³)/945 + …`;
-* `Â = 1 - p₁/24 + (7p₁² - 4p₂)/5760 + …`.
+* $`\operatorname{Td} = 1 + c_1/2 + (c_1^2 + c_2)/12 + c_1c_2/24 + \ldots`;
+* $`L = 1 + p_1/3 + (7p_2 - p_1^2)/45 + (62p_3 - 13p_1p_2 + 2p_1^3)/945 + \ldots`;
+* $`\hat{A} = 1 - p_1/24 + (7p_1^2 - 4p_2)/5760 + \ldots`.
 
-In every degree `k` it also computes the coefficient of the top Pontryagin class in `Lₖ`:
-modulo products of lower Pontryagin classes, `Lₖ = sₖ pₖ` with
-`sₖ = (-1)ᵏ⁻¹ 2²ᵏ (2²ᵏ⁻¹ - 1) B₂ₖ / (2k)!`, from the logarithmic derivative of `L`.
+In every degree $`k` it also computes the coefficient of the top Pontryagin class in $`L_k`:
+modulo products of lower Pontryagin classes, $`L_k = s_k p_k` with
+$`s_k = (-1)^{k-1} 2^{2k} (2^{2k-1} - 1) B_{2k} / (2k)!`, from the logarithmic derivative of $`L`.
 
 The Todd polynomials are the multiplicative sequence of the Todd series
-`Td(X) = X / (1 - e^{-X})`, applied to the Chern roots, so the variable `j` stands for `c_{j+1}`.
-The series `L(X) = X / tanh X` and `Â(X) = (X / 2) / sinh (X / 2)` are even. They are applied to
-one degree-two root `xⱼ` for each oriented real 2-plane, and their products are expressed in the
-elementary symmetric polynomials `pᵢ` of the `xⱼ²`. So the L and Â polynomials are the
-multiplicative sequences of the series `P` with `P(X²) = L(X)`, respectively `P(X²) = Â(X)`. Here
-`P` is the residue-zero Cartier component `PowerSeries.cartier A 2 0`, which keeps the even
-coefficients, and the variable `j` stands for `p_{j+1}`.
+$`\operatorname{Td}(X) = X / (1 - e^{-X})`, applied to the Chern roots, so the variable $`j` stands
+for $`c_{j+1}`. The series $`L(X) = X / \operatorname{tanh}(X)` and
+$`\hat{A}(X) = (X / 2) / \operatorname{sinh}(X / 2)` are even. They are applied to one degree-two
+root $`x_j` for each oriented real 2-plane, and their products are expressed in the elementary
+symmetric polynomials $`p_i` of the $`x_j^2`. So the L and Â polynomials are the multiplicative
+sequences of the series $`P` with $`P(X^2) = L(X)`, respectively $`P(X^2) = \hat{A}(X)`. Here $`P`
+is the residue-zero Cartier component {name}`PowerSeries.cartier` applied to $`A`, $`2` and $`0`,
+which keeps the even coefficients, and the variable $`j` stands for $`p_{j+1}`.
 
 The index-theoretic form of the signature theorem uses the half-argument series
-`X / tanh (X / 2) = 2 L(X / 2)` in place of `L`. On `n` roots the two products agree in degree `n`,
-the component that is paired with the fundamental class of a closed oriented manifold of
-dimension `2n`.
+$`X / \operatorname{tanh}(X / 2) = 2 L(X / 2)` in place of $`L`. On $`n` roots the two products
+agree in degree $`n`, the component that is paired with the fundamental class of a closed oriented
+manifold of dimension $`2n`.
 
 ## Main results
 
-* `TauCeti.multiplicativeSequence_bernoulli'PowerSeries_one`,
-  `TauCeti.multiplicativeSequence_bernoulli'PowerSeries_two`,
-  `TauCeti.multiplicativeSequence_bernoulli'PowerSeries_three`: `Td₁ = c₁/2`,
-  `Td₂ = (c₁² + c₂)/12` and `Td₃ = c₁c₂/24`.
-* `TauCeti.expand_cartier_hirzebruchLSeries`, `TauCeti.expand_cartier_aHatSeries`: the L and Â
-  series are the series of their even coefficients, evaluated at `X²`.
-* `TauCeti.multiplicativeSequence_cartier_hirzebruchLSeries_one`,
-  `TauCeti.multiplicativeSequence_cartier_hirzebruchLSeries_two`,
-  `TauCeti.multiplicativeSequence_cartier_hirzebruchLSeries_three`: `L₁ = p₁/3`,
-  `L₂ = (7p₂ - p₁²)/45` and `L₃ = (62p₃ - 13p₁p₂ + 2p₁³)/945`.
-* `TauCeti.coeff_six_multiset_prod_rescale_hirzebruchLSeries`: the same formula for `L₃` in terms
-  of the roots, for any number of roots.
-* `TauCeti.coeff_single_multiplicativeSequence_cartier_hirzebruchLSeries`: in every degree `k`, the
-  coefficient of `pₖ` in `Lₖ` is `sₖ = (-1)ᵏ⁻¹ 2²ᵏ (2²ᵏ⁻¹ - 1) B₂ₖ / (2k)!`.
-* `TauCeti.coeff_multiset_prod_rescale_two_mul_rescale_half_hirzebruchLSeries`: for `n` roots,
-  the half-argument products `∏ xⱼ / tanh (xⱼ / 2)` and `∏ L(xⱼ)` agree in degree `n`.
-* `TauCeti.multiplicativeSequence_cartier_aHatSeries_one`,
-  `TauCeti.multiplicativeSequence_cartier_aHatSeries_two`: `Â₁ = -p₁/24` and
-  `Â₂ = (7p₁² - 4p₂)/5760`.
+* {forward}`TauCeti.multiplicativeSequence_bernoulli'PowerSeries_one`,
+  {forward}`TauCeti.multiplicativeSequence_bernoulli'PowerSeries_two`,
+  {forward}`TauCeti.multiplicativeSequence_bernoulli'PowerSeries_three`:
+  $`\operatorname{Td}_1 = c_1/2`, $`\operatorname{Td}_2 = (c_1^2 + c_2)/12` and
+  $`\operatorname{Td}_3 = c_1c_2/24`.
+* {forward}`TauCeti.expand_cartier_hirzebruchLSeries`, {forward}`TauCeti.expand_cartier_aHatSeries`:
+  the L and Â series are the series of their even coefficients, evaluated at $`X^2`.
+* {forward}`TauCeti.multiplicativeSequence_cartier_hirzebruchLSeries_one`,
+  {forward}`TauCeti.multiplicativeSequence_cartier_hirzebruchLSeries_two`,
+  {forward}`TauCeti.multiplicativeSequence_cartier_hirzebruchLSeries_three`: $`L_1 = p_1/3`,
+  $`L_2 = (7p_2 - p_1^2)/45` and $`L_3 = (62p_3 - 13p_1p_2 + 2p_1^3)/945`.
+* {forward}`TauCeti.coeff_six_multiset_prod_rescale_hirzebruchLSeries`: the same formula for $`L_3`
+  in terms of the roots, for any number of roots.
+* {forward}`TauCeti.coeff_single_multiplicativeSequence_cartier_hirzebruchLSeries`: in every degree
+  $`k`, the coefficient of $`p_k` in $`L_k` is
+  $`s_k = (-1)^{k-1} 2^{2k} (2^{2k-1} - 1) B_{2k} / (2k)!`.
+* {forward}`TauCeti.coeff_multiset_prod_rescale_two_mul_rescale_half_hirzebruchLSeries`: for $`n`
+  roots, the half-argument products $`\prod x_j / \operatorname{tanh}(x_j / 2)` and $`\prod L(x_j)`
+  agree in degree $`n`.
+* {forward}`TauCeti.multiplicativeSequence_cartier_aHatSeries_one`,
+  {forward}`TauCeti.multiplicativeSequence_cartier_aHatSeries_two`: {forward_lean}`Â₁ = -p₁/24` and
+  $`\hat{A}_2 = (7p_1^2 - 4p_2)/5760`.
 
 ## References
 
-* F. Hirzebruch, *Topological Methods in Algebraic Geometry*, Springer (1966), §1.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* F. Hirzebruch, _Topological Methods in Algebraic Geometry_, Springer (1966), §1.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §19 and Appendix B.
 -/
 
@@ -79,14 +86,14 @@ variable (A : Type*) [CommRing A] [Algebra ℚ A] (n : ℕ)
 
 /-! ### The Todd polynomials -/
 
-/-- The first Todd polynomial, in rank at least one: `Td₁ = c₁/2`. -/
+/-- The first Todd polynomial, in rank at least one: $`\operatorname{Td}_1 = c_1/2`. -/
 theorem multiplicativeSequence_bernoulli'PowerSeries_one :
     (bernoulli'PowerSeries A).multiplicativeSequence (n + 1) 1 =
       MvPolynomial.C (algebraMap ℚ A (1 / 2)) * MvPolynomial.X 0 := by
   rw [multiplicativeSequence_one_right n (constantCoeff_bernoulli'PowerSeries A),
     coeff_one_bernoulli'PowerSeries]
 
-/-- The second Todd polynomial, in rank at least two: `Td₂ = (c₁² + c₂)/12`. -/
+/-- The second Todd polynomial, in rank at least two: $`\operatorname{Td}_2 = (c_1^2 + c_2)/12`. -/
 theorem multiplicativeSequence_bernoulli'PowerSeries_two :
     (bernoulli'PowerSeries A).multiplicativeSequence (n + 2) 2 =
       MvPolynomial.C (algebraMap ℚ A (1 / 12)) * (MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1) := by
@@ -98,7 +105,7 @@ theorem multiplicativeSequence_bernoulli'PowerSeries_two :
   simp only [map_sub, map_mul, map_ofNat]
   ring
 
-/-- The third Todd polynomial, in rank at least three: `Td₃ = c₁c₂/24`. -/
+/-- The third Todd polynomial, in rank at least three: $`\operatorname{Td}_3 = c_1c_2/24`. -/
 theorem multiplicativeSequence_bernoulli'PowerSeries_three :
     (bernoulli'PowerSeries A).multiplicativeSequence (n + 3) 3 =
       MvPolynomial.C (algebraMap ℚ A (1 / 24)) * MvPolynomial.X 0 * MvPolynomial.X 1 := by
@@ -116,26 +123,26 @@ theorem multiplicativeSequence_bernoulli'PowerSeries_three :
 
 /-! ### The L polynomials -/
 
-/-- **The L series is even**: it is the series `P` of its even coefficients evaluated at `X²`,
-`L(X) = P(X²)`. -/
+/-- *The L series is even*: it is the series $`P` of its even coefficients evaluated at $`X^2`,
+$`L(X) = P(X^2)`. -/
 theorem expand_cartier_hirzebruchLSeries :
     expand 2 two_ne_zero (cartier A 2 0 (hirzebruchLSeries A)) = hirzebruchLSeries A :=
   expand_cartier_zero_of_coeff_eq_zero _ _ fun _ hn ↦
     coeff_hirzebruchLSeries_of_odd A (Nat.odd_iff.2 (Nat.two_dvd_ne_zero.1 hn))
 
-/-- The series of even coefficients of the L series has constant coefficient `1`. -/
+/-- The series of even coefficients of the L series has constant coefficient $`1`. -/
 theorem constantCoeff_cartier_hirzebruchLSeries :
     constantCoeff (cartier A 2 0 (hirzebruchLSeries A)) = 1 := by
   simp
 
-/-- The first L polynomial, for at least one root: `L₁ = p₁/3`. -/
+/-- The first L polynomial, for at least one root: $`L_1 = p_1/3`. -/
 theorem multiplicativeSequence_cartier_hirzebruchLSeries_one :
     (cartier A 2 0 (hirzebruchLSeries A)).multiplicativeSequence (n + 1) 1 =
       MvPolynomial.C (algebraMap ℚ A (1 / 3)) * MvPolynomial.X 0 := by
   rw [multiplicativeSequence_one_right n (constantCoeff_cartier_hirzebruchLSeries A),
     coeff_cartier, coeff_two_hirzebruchLSeries]
 
-/-- The second L polynomial, for at least two roots: `L₂ = (7p₂ - p₁²)/45`. -/
+/-- The second L polynomial, for at least two roots: $`L_2 = (7p_2 - p_1^2)/45`. -/
 theorem multiplicativeSequence_cartier_hirzebruchLSeries_two :
     (cartier A 2 0 (hirzebruchLSeries A)).multiplicativeSequence (n + 2) 2 =
       MvPolynomial.C (algebraMap ℚ A (1 / 45)) * (7 * MvPolynomial.X 1 - MvPolynomial.X 0 ^ 2) := by
@@ -151,7 +158,7 @@ theorem multiplicativeSequence_cartier_hirzebruchLSeries_two :
   simp only [map_neg, map_sub, map_mul, map_ofNat]
   ring
 
-/-- The third L polynomial, for at least three roots: `L₃ = (62p₃ - 13p₁p₂ + 2p₁³)/945`. -/
+/-- The third L polynomial, for at least three roots: $`L_3 = (62p_3 - 13p_1p_2 + 2p_1^3)/945`. -/
 theorem multiplicativeSequence_cartier_hirzebruchLSeries_three :
     (cartier A 2 0 (hirzebruchLSeries A)).multiplicativeSequence (n + 3) 3 =
       MvPolynomial.C (algebraMap ℚ A (1 / 945)) *
@@ -174,11 +181,11 @@ theorem multiplicativeSequence_cartier_hirzebruchLSeries_three :
   simp only [map_mul, map_neg, map_ofNat]
   ring
 
-/-- **The degree-twelve L class in roots**: for any multiset `s` of roots `xⱼ` in a commutative
-`ℚ`-algebra, the coefficient of `t⁶` in `∏ⱼ L(xⱼ t)` is `(62p₃ - 13p₁p₂ + 2p₁³)/945`, where
-`pᵢ = eᵢ(x₁², x₂², …)` is the `i`-th elementary symmetric function of the squares of the roots.
-There is no lower bound on the number of roots: with fewer than three roots, the absent `pᵢ`
-vanish. -/
+/-- *The degree-twelve L class in roots*: for any multiset {lean}`s` of roots $`x_j` in a
+commutative $`\mathbb{Q}`-algebra, the coefficient of $`t^6` in $`\prod_j L(x_j t)` is
+$`(62p_3 - 13p_1p_2 + 2p_1^3)/945`, where $`p_i = e_i(x_1^2, x_2^2, \ldots)` is the $`i`-th
+elementary symmetric function of the squares of the roots. There is no lower bound on the number of
+roots: with fewer than three roots, the absent $`p_i` vanish. -/
 theorem coeff_six_multiset_prod_rescale_hirzebruchLSeries (s : Multiset A) :
     coeff 6 (s.map fun x ↦ rescale x (hirzebruchLSeries A)).prod =
       algebraMap ℚ A (1 / 945) * (62 * (s.map (· ^ 2)).esymm 3 -
@@ -197,11 +204,13 @@ theorem coeff_six_multiset_prod_rescale_hirzebruchLSeries (s : Multiset A) :
     Nat.reduceAdd, Nat.reduceMul] at h
   exact h.symm
 
-/-- **The half-argument form of the L class**: the series `X / tanh (X / 2)` is `2 L(X / 2)`.
-For a multiset `s` of `n` roots `xⱼ`, the products `∏ⱼ xⱼt / tanh (xⱼt / 2)` and `∏ⱼ L(xⱼ t)` have
-the same coefficient of `tⁿ`. For `n = 2k` roots of a real bundle of rank `4k`, this is the
-equality of the degree-`4k` components of the two characteristic classes. The full products
-differ: their constant coefficients are `2ⁿ` and `1`. -/
+/-- *The half-argument form of the L class*: the series $`X / \operatorname{tanh}(X / 2)` is
+$`2 L(X / 2)`. For a multiset {lean}`s` of {lean}`n` roots $`x_j`, the products
+$`\prod_j x_jt / \operatorname{tanh}(x_jt / 2)` and $`\prod_j L(x_j t)` have the same coefficient of
+$`t^n`. For $`n = 2k` roots of a real bundle of rank $`4k`, this is the equality of the degree-$`4k`
+components of the two characteristic classes. The full products differ: their constant coefficients
+are $`2^n` and $`1`.
+-/
 theorem coeff_multiset_prod_rescale_two_mul_rescale_half_hirzebruchLSeries (s : Multiset A)
     (hs : s.card = n) :
     coeff n (s.map fun x ↦
@@ -212,12 +221,13 @@ theorem coeff_multiset_prod_rescale_two_mul_rescale_half_hirzebruchLSeries (s : 
     one_mul]
 
 variable {n} in
-/-- **The indecomposable coefficient of the L polynomials**: for `k = i + 1 ≤ n`, the coefficient
-of the top Pontryagin class `pₖ` in `Lₖ` is
-`sₖ = (-1)ᵏ⁻¹ 2²ᵏ (2²ᵏ⁻¹ - 1) B₂ₖ / (2k)!`. For instance `s₁ = 1/3`, `s₂ = 7/45` and
-`s₃ = 62/945`. Modulo products of lower Pontryagin classes, `Lₖ` is therefore `sₖ pₖ`. Here the
-Cartier component `cartier A 2 0 (hirzebruchLSeries A)` is the series `P` with `P(X²) = L(X)`, and
-the variable `i` of its multiplicative sequence stands for the Pontryagin class `pₖ`. -/
+/-- *The indecomposable coefficient of the L polynomials*: for $`k = i + 1 \le n`, the coefficient
+of the top Pontryagin class $`p_k` in $`L_k` is
+$`s_k = (-1)^{k-1} 2^{2k} (2^{2k-1} - 1) B_{2k} / (2k)!`. For instance $`s_1 = 1/3`, $`s_2 = 7/45`
+and $`s_3 = 62/945`. Modulo products of lower Pontryagin classes, $`L_k` is therefore $`s_k p_k`.
+Here the Cartier component {lean}`cartier A 2 0 (hirzebruchLSeries A)` is the series $`P` with
+$`P(X^2) = L(X)`, and the variable {lean}`i` of its multiplicative sequence stands for the
+Pontryagin class $`p_k`. -/
 theorem coeff_single_multiplicativeSequence_cartier_hirzebruchLSeries (i : Fin n) :
     ((cartier A 2 0 (hirzebruchLSeries A)).multiplicativeSequence n (i + 1)).coeff
         (Finsupp.single i 1) =
@@ -271,26 +281,26 @@ theorem coeff_single_multiplicativeSequence_cartier_hirzebruchLSeries (i : Fin n
 
 /-! ### The Â polynomials -/
 
-/-- **The Â series is even**: it is the series `P` of its even coefficients evaluated at `X²`,
-`Â(X) = P(X²)`. -/
+/-- *The Â series is even*: it is the series $`P` of its even coefficients evaluated at $`X^2`,
+$`\hat{A}(X) = P(X^2)`. -/
 theorem expand_cartier_aHatSeries :
     expand 2 two_ne_zero (cartier A 2 0 (aHatSeries A)) = aHatSeries A :=
   expand_cartier_zero_of_coeff_eq_zero _ _ fun _ hn ↦
     coeff_aHatSeries_of_odd A (Nat.odd_iff.2 (Nat.two_dvd_ne_zero.1 hn))
 
-/-- The series of even coefficients of the Â series has constant coefficient `1`. -/
+/-- The series of even coefficients of the Â series has constant coefficient $`1`. -/
 theorem constantCoeff_cartier_aHatSeries :
     constantCoeff (cartier A 2 0 (aHatSeries A)) = 1 := by
   simp
 
-/-- The first Â polynomial, for at least one root: `Â₁ = -p₁/24`. -/
+/-- The first Â polynomial, for at least one root: {forward_lean}`Â₁ = -p₁/24`. -/
 theorem multiplicativeSequence_cartier_aHatSeries_one :
     (cartier A 2 0 (aHatSeries A)).multiplicativeSequence (n + 1) 1 =
       MvPolynomial.C (algebraMap ℚ A (-1 / 24)) * MvPolynomial.X 0 := by
   rw [multiplicativeSequence_one_right n (constantCoeff_cartier_aHatSeries A), coeff_cartier,
     coeff_two_aHatSeries]
 
-/-- The second Â polynomial, for at least two roots: `Â₂ = (7p₁² - 4p₂)/5760`. -/
+/-- The second Â polynomial, for at least two roots: $`\hat{A}_2 = (7p_1^2 - 4p_2)/5760`. -/
 theorem multiplicativeSequence_cartier_aHatSeries_two :
     (cartier A 2 0 (aHatSeries A)).multiplicativeSequence (n + 2) 2 =
       MvPolynomial.C (algebraMap ℚ A (1 / 5760)) *

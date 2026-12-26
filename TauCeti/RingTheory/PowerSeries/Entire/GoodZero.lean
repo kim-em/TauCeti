@@ -8,70 +8,81 @@ module
 public import TauCeti.Algebra.Polynomial.Taylor
 public import TauCeti.RingTheory.PowerSeries.Entire.Division
 public import TauCeti.RingTheory.PowerSeries.Entire.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good zeros of entire power series
 
-Let `f` be a power series over a commutative topological ring `R` and write `Δᵏ f` for its Hasse
-derivatives (`PowerSeries.hasseDeriv`). The series `f` has a **good zero of order `h`** at `a : R`
-if `(Δʲ f)(a) = 0` for every `j < h` and `(Δʰ f)(a)` is a unit. Order zero means that `f(a)` itself
-is a unit. Over a field this is a zero of multiplicity exactly `h`; over a general coefficient
-ring, the unit condition on the first nonvanishing Hasse derivative is what allows `X - a` to be
-split off exactly `h` times, as needed for the spectral projectors attached to zeros of Fredholm
-determinants. No factorial is inverted, so the notion keeps its meaning in positive
-characteristic and over rings with nilpotents.
+Let $`f` be a power series over a commutative topological ring $`R` and write $`\Delta^k f` for its
+Hasse derivatives ({name}`PowerSeries.hasseDeriv`). The series $`f` has a *good zero of order $`h`*
+at $`a : R` if $`(\Delta^j f)(a) = 0` for every $`j < h` and $`(\Delta^h f)(a)` is a unit. Order
+zero means that $`f(a)` itself is a unit. Over a field this is a zero of multiplicity exactly $`h`;
+over a general coefficient ring, the unit condition on the first nonvanishing Hasse derivative is
+what allows $`X - a` to be split off exactly $`h` times, as needed for the spectral projectors
+attached to zeros of Fredholm determinants. No factorial is inverted, so the notion keeps its
+meaning in positive characteristic and over rings with nilpotents.
 
-For an entire series over a complete normed ring, the good zeros of order `h` at `a` are exactly
-the factorisations `f = (X - a)ʰ g` with `g` entire and `g(a)` a unit
-(`PowerSeries.IsEntire.isGoodZero_iff`). This follows from the evaluated Leibniz rule
-`(Δʲ ((X - a)ᵐ g))(a) = (Δʲ⁻ᵐ g)(a)` for `m ≤ j`, and `0` otherwise
-(`PowerSeries.IsEntire.evalAt_hasseDeriv_X_sub_C_pow_mul`), together with the factor theorem for
-entire series (`PowerSeries.IsEntire.exists_eq_X_sub_C_pow_mul`). Consequently orders add under
-products, and when `f(0) = 1` a good zero of positive order is a unit, so the factor `(X - a)ʰ`
-may be renormalised to `(1 - a⁻¹ X)ʰ`.
+For an entire series over a complete normed ring, the good zeros of order $`h` at $`a` are exactly
+the factorisations $`f = (X - a)^h g` with $`g` entire and $`g(a)` a unit
+({forward}`PowerSeries.IsEntire.isGoodZero_iff`). This follows from the evaluated Leibniz rule
+$`(\Delta^j ((X - a)^m g))(a) = (\Delta^{j-m} g)(a)` for $`m \le j`, and $`0` otherwise
+({name}`PowerSeries.IsEntire.evalAt_hasseDeriv_X_sub_C_pow_mul`), together with the factor theorem
+for entire series ({name}`PowerSeries.IsEntire.exists_eq_X_sub_C_pow_mul`). Consequently orders add
+under products, and when $`f(0) = 1` a good zero of positive order is a unit, so the factor
+$`(X - a)^h` may be renormalised to $`(1 - a^{-1} X)^h`.
 
 Over a complete normed field every zero of a nonzero entire series has a finite order
-(`PowerSeries.IsEntire.exists_isGoodZero`). The values `(Δⁿ f)(a)` are the coefficients of the
-Taylor translate of `f` at `a`, which is nonzero because Taylor translation is injective on entire
-series (`PowerSeries.IsEntire.taylor_eq_zero_iff`); the order is the first index of a nonzero
-coefficient. No discreteness of the valuation, Weierstrass product or identity theorem is used.
+({forward}`PowerSeries.IsEntire.exists_isGoodZero`). The values $`(\Delta^n f)(a)` are the
+coefficients of the Taylor translate of $`f` at $`a`, which is nonzero because Taylor translation is
+injective on entire series ({name}`PowerSeries.IsEntire.taylor_eq_zero_iff`); the order is the first
+index of a nonzero coefficient. No discreteness of the valuation, Weierstrass product or identity
+theorem is used.
 
 ## Main definitions
 
-* `PowerSeries.IsGoodZero f a h`: `f` has a good zero of order `h` at `a`.
+* {forward}`PowerSeries.IsGoodZero` $`f` $`a` $`h`: $`f` has a good zero of order $`h` at $`a`.
 
 ## Main results
 
-* `PowerSeries.IsGoodZero.unique`: over a nontrivial ring the order of a good zero is unique.
-* `PowerSeries.isGoodZero_coe_iff`, `PowerSeries.isGoodZero_coe_iff_of_field`: for polynomials
-  the order is the root multiplicity, and over a ring the quotient by `(X - a)ʰ` must be a unit
-  at `a`.
-* `PowerSeries.isGoodZero_iff_associated_taylor`: a good zero of order `h` at `a` is a Taylor
-  translate at `a` of the form `Xʰ` times a unit of `R⟦X⟧`.
-* `PowerSeries.isGoodZero_iff_order_taylor_eq`: over a field, the order of a good zero at `a` is
-  the order of the Taylor translate at `a`.
-* `PowerSeries.IsEntire.isGoodZero_iff`: factorisation of an entire series at a good zero.
-* `PowerSeries.IsGoodZero.mul`: the orders of good zeros of entire series add under products.
-* `PowerSeries.IsEntire.isGoodZero_mul_iff_of_isUnit`: a factor which is a unit at `a` does not
-  change good zeros at `a`.
-* `PowerSeries.IsGoodZero.isUnit` and `PowerSeries.IsGoodZero.exists_eq_one_sub_C_mul_X_pow_mul`:
-  for `f(0) = 1`, a good zero `a` of positive order `h` is a unit and `f = (1 - a⁻¹ X)ʰ G` with
-  `G` entire, `G(0) = 1` and `G(a)` a unit.
-* `PowerSeries.IsGoodZero.map`: good zeros of entire series are preserved by continuous
+* {forward}`PowerSeries.IsGoodZero.unique`: over a nontrivial ring the order of a good zero is
+  unique.
+* {forward}`PowerSeries.isGoodZero_coe_iff`, {forward}`PowerSeries.isGoodZero_coe_iff_of_field`: for
+  polynomials the order is the root multiplicity, and over a ring the quotient by $`(X - a)^h` must
+  be a unit at $`a`.
+* {forward}`PowerSeries.isGoodZero_iff_associated_taylor`: a good zero of order $`h` at $`a` is a
+  Taylor translate at $`a` of the form $`X^h` times a unit of
+  {forward_lean (ns := PowerSeries)}`(R⟦X⟧ : Type)`.
+* {forward}`PowerSeries.isGoodZero_iff_order_taylor_eq`: over a field, the order of a good zero at
+  $`a` is the order of the Taylor translate at $`a`.
+* {forward}`PowerSeries.IsEntire.isGoodZero_iff`: factorisation of an entire series at a good zero.
+* {forward}`PowerSeries.IsGoodZero.mul`: the orders of good zeros of entire series add under
+  products.
+* {forward}`PowerSeries.IsEntire.isGoodZero_mul_iff_of_isUnit`: a factor which is a unit at $`a`
+  does not change good zeros at $`a`.
+* {forward}`PowerSeries.IsGoodZero.isUnit` and
+  {forward}`PowerSeries.IsGoodZero.exists_eq_one_sub_C_mul_X_pow_mul`: for $`f(0) = 1`, a good zero
+  $`a` of positive order $`h` is a unit and $`f = (1 - a^{-1} X)^h G` with $`G` entire, $`G(0) = 1`
+  and $`G(a)` a unit.
+* {forward}`PowerSeries.IsGoodZero.map`: good zeros of entire series are preserved by continuous
   coefficient homomorphisms.
-* `PowerSeries.IsEntire.exists_isGoodZero`,
-  `PowerSeries.IsEntire.exists_pos_isGoodZero_of_evalAt_eq_zero`: over a complete normed field, a
-  nonzero entire series has a good zero of some order at every point, of positive order at a zero.
-* `PowerSeries.IsEntire.exists_eq_C_mul_X_pow_mul_with_constantCoeff_eq_one`: over a complete
-  normed field, a nonzero entire series factors as `C (coeff m f) * X ^ m * g` where
-  `m = f.order.toNat`, `g` is entire with `constantCoeff g = 1`, and `g` has the same Taylor
-  orders as `f` at nonzero points.
+* {forward}`PowerSeries.IsEntire.exists_isGoodZero`,
+  {forward}`PowerSeries.IsEntire.exists_pos_isGoodZero_of_evalAt_eq_zero`: over a complete normed
+  field, a nonzero entire series has a good zero of some order at every point, of positive order at
+  a zero.
+* {forward}`PowerSeries.IsEntire.exists_eq_C_mul_X_pow_mul_with_constantCoeff_eq_one`: over a
+  complete normed field, a nonzero entire series factors as
+  $`C(\operatorname{coeff}(m, f)) \cdot X^m \cdot g` where
+  {forward_lean (ns := PowerSeries)}`m = (f : PowerSeries ℚ).order.toNat`, $`g` is entire with
+  {forward_lean (ns := PowerSeries.IsEntire)}`constantCoeff g = 1`, and $`g` has the same Taylor
+  orders as $`f` at nonzero points.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. 127 (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. 127 (1997),
   417–479, Appendix A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   Algebra Number Theory 13 (2019), §2.2.
 -/
 
@@ -83,30 +94,31 @@ section TopologicalRing
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] {f : R⟦X⟧} {a : R} {h k : ℕ}
 
-/-- A power series `f` has a **good zero of order `h`** at `a` if its Hasse derivatives of order
-less than `h` vanish at `a` and its Hasse derivative of order `h` is a unit at `a`. For `h = 0`
-this says that `f(a)` is a unit. Values at `a` are the infinite sums `PowerSeries.evalAt`, so the
-notion is meaningful for entire series over a complete normed ring. -/
+/-- A power series {lean}`f` has a *good zero of order {lean}`h`* at {lean}`a` if its Hasse
+derivatives of order less than {lean}`h` vanish at {lean}`a` and its Hasse derivative of order
+{lean}`h` is a unit at {lean}`a`. For $`h = 0` this says that $`f(a)` is a unit. Values at {lean}`a`
+are the infinite sums {name}`PowerSeries.evalAt`, so the notion is meaningful for entire series over
+a complete normed ring. -/
 def IsGoodZero (f : R⟦X⟧) (a : R) (h : ℕ) : Prop :=
   (∀ j < h, (hasseDeriv j f).evalAt a = 0) ∧ IsUnit ((hasseDeriv h f).evalAt a)
 
-/-- Unfolding of `PowerSeries.IsGoodZero`. -/
+/-- Unfolding of {name}`PowerSeries.IsGoodZero`. -/
 theorem isGoodZero_iff :
     f.IsGoodZero a h ↔
       (∀ j < h, (hasseDeriv j f).evalAt a = 0) ∧ IsUnit ((hasseDeriv h f).evalAt a) :=
   Iff.rfl
 
-/-- A good zero of order `0` is a point at which the value is a unit. -/
+/-- A good zero of order $`0` is a point at which the value is a unit. -/
 @[simp]
 theorem isGoodZero_zero_iff : f.IsGoodZero a 0 ↔ IsUnit (f.evalAt a) := by
   simp [isGoodZero_iff, hasseDeriv_zero]
 
-/-- At a good zero of order `h`, the Hasse derivatives of order less than `h` vanish. -/
+/-- At a good zero of order {lean}`h`, the Hasse derivatives of order less than {lean}`h` vanish. -/
 theorem IsGoodZero.evalAt_hasseDeriv_eq_zero (hf : f.IsGoodZero a h) {j : ℕ} (hj : j < h) :
     (hasseDeriv j f).evalAt a = 0 :=
   hf.1 j hj
 
-/-- At a good zero of order `h`, the Hasse derivative of order `h` is a unit. -/
+/-- At a good zero of order {lean}`h`, the Hasse derivative of order {lean}`h` is a unit. -/
 theorem IsGoodZero.isUnit_evalAt_hasseDeriv (hf : f.IsGoodZero a h) :
     IsUnit ((hasseDeriv h f).evalAt a) :=
   hf.2
@@ -123,14 +135,14 @@ theorem IsGoodZero.unique [Nontrivial R] (hh : f.IsGoodZero a h) (hk : f.IsGoodZ
   · rfl
   · exact absurd (hh.evalAt_hasseDeriv_eq_zero hlt ▸ hk.isUnit_evalAt_hasseDeriv) not_isUnit_zero
 
-/-- The series `(X - a)ʰ` has a good zero of order `h` at `a`. -/
+/-- The series $`(X - a)^h` has a good zero of order {lean}`h` at {lean}`a`. -/
 @[simp]
 theorem isGoodZero_X_sub_C_pow : ((X - C a) ^ h : R⟦X⟧).IsGoodZero a h := by
   simp +contextual [isGoodZero_iff, evalAt_hasseDeriv_X_sub_C_pow, Nat.ne_of_lt]
 
-/-- **Good zeros of polynomials.** Over a nontrivial ring, a polynomial `p` has a good zero of
-order `h` at `a` exactly when `h` is the multiplicity of `a` as a root of `p` and the quotient of
-`p` by `(X - a)ʰ` is a unit at `a`. -/
+/-- *Good zeros of polynomials.* Over a nontrivial ring, a polynomial {lean}`p` has a good zero of
+order {lean}`h` at {lean}`a` exactly when {lean}`h` is the multiplicity of {lean}`a` as a root of
+{lean}`p` and the quotient of {lean}`p` by $`(X - a)^h` is a unit at {lean}`a`. -/
 theorem isGoodZero_coe_iff [Nontrivial R] {p : Polynomial R} :
     (p : R⟦X⟧).IsGoodZero a h ↔
       p.rootMultiplicity a = h ∧
@@ -150,8 +162,8 @@ theorem isGoodZero_coe_iff [Nontrivial R] {p : Polynomial R} :
     refine ⟨fun j hj ↦ Polynomial.coeff_eq_zero_of_lt_natTrailingDegree (by rwa [hT]), ?_⟩
     rwa [Polynomial.coeff_taylor_rootMultiplicity]
 
-/-- Over a field, a polynomial has a good zero of order `h` at `a` exactly when it is nonzero and
-`a` is a root of multiplicity `h`. -/
+/-- Over a field, a polynomial has a good zero of order {lean}`h` at {lean}`a` exactly when it is
+nonzero and {lean}`a` is a root of multiplicity {lean}`h`. -/
 theorem isGoodZero_coe_iff_of_field {K : Type*} [Field K] [TopologicalSpace K]
     {p : Polynomial K} {a : K} {h : ℕ} :
     (p : K⟦X⟧).IsGoodZero a h ↔ p ≠ 0 ∧ p.rootMultiplicity a = h := by
@@ -162,8 +174,8 @@ theorem isGoodZero_coe_iff_of_field {K : Type*} [Field K] [TopologicalSpace K]
   · rintro ⟨hp, rfl⟩
     exact ⟨rfl, Polynomial.eval_divByMonic_pow_rootMultiplicity_ne_zero a hp⟩
 
-/-- Over any coefficient ring, `f` has a good zero of order `h` at `a` exactly when its Taylor
-translate at `a` is `Xʰ` times a unit of `R⟦X⟧`. -/
+/-- Over any coefficient ring, {lean}`f` has a good zero of order {lean}`h` at {lean}`a` exactly
+when its Taylor translate at {lean}`a` is $`X^h` times a unit of {lean}`R⟦X⟧`. -/
 theorem isGoodZero_iff_associated_taylor :
     f.IsGoodZero a h ↔ Associated (X ^ h) (taylor a f) := by
   refine ⟨fun hf ↦ ?_, fun ⟨u, hu⟩ ↦ ⟨fun j hj ↦ ?_, ?_⟩⟩
@@ -176,8 +188,8 @@ theorem isGoodZero_iff_associated_taylor :
   · rw [← coeff_taylor, ← hu, coeff_X_pow_mul']
     simpa using isUnit_iff_constantCoeff.1 u.isUnit
 
-/-- Over a field, `f` has a good zero of order `h` at `a` exactly when its Taylor translate at `a`
-has order `h`. -/
+/-- Over a field, {lean}`f` has a good zero of order {lean}`h` at {lean}`a` exactly when its Taylor
+translate at {lean}`a` has order {lean}`h`. -/
 theorem isGoodZero_iff_order_taylor_eq {K : Type*} [Field K] [TopologicalSpace K] {f : K⟦X⟧}
     {a : K} {h : ℕ} : f.IsGoodZero a h ↔ (taylor a f).order = h := by
   simp [isGoodZero_iff, order_eq_nat, isUnit_iff_ne_zero, and_comm]
@@ -188,8 +200,8 @@ section Normed
 
 variable {R : Type*} [NormedCommRing R] [CompleteSpace R] {f g : R⟦X⟧} {a : R} {h k : ℕ}
 
-/-- For entire `g`, the series `(X - a)ʰ g` has a good zero of order `h` at `a` exactly when
-`g(a)` is a unit. -/
+/-- For entire {lean}`g`, the series $`(X - a)^h g` has a good zero of order {lean}`h` at {lean}`a`
+exactly when $`g(a)` is a unit. -/
 @[simp]
 theorem IsEntire.isGoodZero_X_sub_C_pow_mul_iff (hg : g.IsEntire) :
     ((X - C a) ^ h * g).IsGoodZero a h ↔ IsUnit (g.evalAt a) := by
@@ -198,16 +210,17 @@ theorem IsEntire.isGoodZero_X_sub_C_pow_mul_iff (hg : g.IsEntire) :
   intro _ j hj
   simp [Nat.not_le.mpr hj]
 
-/-- **Factorisation at a good zero.** An entire series `f` has a good zero of order `h` at `a`
-exactly when `f = (X - a)ʰ g` for an entire series `g` with `g(a)` a unit. -/
+/-- *Factorisation at a good zero.* An entire series {lean}`f` has a good zero of order {lean}`h` at
+{lean}`a` exactly when $`f = (X - a)^h g` for an entire series $`g` with $`g(a)` a unit. -/
 theorem IsEntire.isGoodZero_iff (hf : f.IsEntire) :
     f.IsGoodZero a h ↔ ∃ g : R⟦X⟧, g.IsEntire ∧ f = (X - C a) ^ h * g ∧ IsUnit (g.evalAt a) := by
   refine ⟨fun hfa ↦ ?_, fun ⟨g, hg, hfg, hga⟩ ↦ hfg ▸ hg.isGoodZero_X_sub_C_pow_mul_iff.mpr hga⟩
   obtain ⟨g, hg, rfl⟩ := hf.exists_eq_X_sub_C_pow_mul hfa.1
   exact ⟨g, hg, rfl, hg.isGoodZero_X_sub_C_pow_mul_iff.mp hfa⟩
 
-/-- **Orders of good zeros add.** If entire series `f` and `g` have good zeros of orders `h` and
-`k` at `a`, then `f * g` has a good zero of order `h + k` at `a`. -/
+/-- *Orders of good zeros add.* If entire series {lean}`f` and {lean}`g` have good zeros of orders
+{lean}`h` and {lean}`k` at {lean}`a`, then $`f \cdot g` has a good zero of order $`h + k` at
+{lean}`a`. -/
 theorem IsGoodZero.mul (hf : f.IsEntire) (hg : g.IsEntire) (hfa : f.IsGoodZero a h)
     (hga : g.IsGoodZero a k) : (f * g).IsGoodZero a (h + k) := by
   obtain ⟨f₁, hf₁, rfl, hf₁a⟩ := hf.isGoodZero_iff.mp hfa
@@ -215,8 +228,8 @@ theorem IsGoodZero.mul (hf : f.IsEntire) (hg : g.IsEntire) (hfa : f.IsGoodZero a
   rw [mul_mul_mul_comm, ← pow_add, (hf₁.mul hg₁).isGoodZero_X_sub_C_pow_mul_iff, hf₁.evalAt_mul hg₁]
   exact hf₁a.mul hg₁a
 
-/-- **Cancelling a unit factor.** If `g(a)` is a unit, then `f * g` has a good zero of order `h`
-at `a` exactly when `f` does. -/
+/-- *Cancelling a unit factor.* If $`g(a)` is a unit, then $`f \cdot g` has a good zero of order
+{lean}`h` at {lean}`a` exactly when {lean}`f` does. -/
 theorem IsEntire.isGoodZero_mul_iff_of_isUnit (hf : f.IsEntire) (hg : g.IsEntire)
     (hga : IsUnit (g.evalAt a)) : (f * g).IsGoodZero a h ↔ f.IsGoodZero a h := by
   refine ⟨fun hfg ↦ ?_, fun hfa ↦ by simpa using hfa.mul hf hg (isGoodZero_zero_iff.mpr hga)⟩
@@ -232,16 +245,17 @@ theorem IsEntire.isGoodZero_mul_iff_of_isUnit (hf : f.IsEntire) (hg : g.IsEntire
   rw [hf.evalAt_hasseDeriv_mul_of_forall_lt hg hlt] at hh
   exact ⟨hlt, isUnit_of_mul_isUnit_left hh⟩
 
-/-- **Good zeros of normalised series are units.** If an entire series `f` with `f(0) = 1` has a
-good zero of positive order at `a`, then `a` is a unit. -/
+/-- *Good zeros of normalised series are units.* If an entire series {lean}`f` with $`f(0) = 1` has
+a good zero of positive order at {lean}`a`, then {lean}`a` is a unit. -/
 theorem IsGoodZero.isUnit (hf : f.IsEntire) (h0 : constantCoeff f = 1) (hfa : f.IsGoodZero a h)
     (hh : 0 < h) : IsUnit a :=
   hf.isUnit_of_evalAt_eq_zero h0 (hfa.evalAt_eq_zero hh)
 
-/-- **Normalised factorisation at a good zero.** If an entire series `f` with `f(0) = 1` has a
-good zero of order `h` at `a`, then `f = (1 - a⁻¹ X)ʰ G` with `G` entire, `G(0) = 1` and `G(a)` a
-unit. For `h > 0` the point `a` is a unit (`PowerSeries.IsGoodZero.isUnit`); for `h = 0` the
-factor `(1 - a⁻¹ X)ʰ` is `1` and `G = f`. -/
+/-- *Normalised factorisation at a good zero.* If an entire series {lean}`f` with $`f(0) = 1` has a
+good zero of order {lean}`h` at {lean}`a`, then $`f = (1 - a^{-1} X)^h G` with $`G` entire,
+$`G(0) = 1` and $`G(a)` a unit. For $`h > 0` the point {lean}`a` is a unit
+({name}`PowerSeries.IsGoodZero.isUnit`); for $`h = 0` the factor $`(1 - a^{-1} X)^h` is $`1` and
+$`G = f`. -/
 theorem IsGoodZero.exists_eq_one_sub_C_mul_X_pow_mul (hf : f.IsEntire)
     (h0 : constantCoeff f = 1) (hfa : f.IsGoodZero a h) :
     ∃ G : R⟦X⟧, G.IsEntire ∧ constantCoeff G = 1 ∧ IsUnit (G.evalAt a) ∧
@@ -267,8 +281,9 @@ theorem IsGoodZero.exists_eq_one_sub_C_mul_X_pow_mul (hf : f.IsEntire)
   · rw [(isEntire_C _).evalAt_mul hg, evalAt_C, Algebra.algebraMap_self_apply]
     exact ((u.isUnit.neg).pow h).mul hga
 
-/-- **Good zeros under coefficient maps.** A continuous ring homomorphism `φ` sends a good zero
-`a` of order `h` of an entire series `f` to a good zero `φ a` of order `h` of the mapped series. -/
+/-- *Good zeros under coefficient maps.* A continuous ring homomorphism {lean}`φ` sends a good zero
+{lean}`a` of order {lean}`h` of an entire series {lean}`f` to a good zero {lean}`φ a` of order
+{lean}`h` of the mapped series. -/
 theorem IsGoodZero.map {S : Type*} [CommRing S] [TopologicalSpace S] [T2Space S]
     (hf : f.IsEntire) (φ : R →+* S) (hφ : Continuous φ) (hfa : f.IsGoodZero a h) :
     (PowerSeries.map φ f).IsGoodZero (φ a) h := by
@@ -282,10 +297,10 @@ section Field
 
 variable {K : Type*} [NormedField K] [CompleteSpace K] {f : K⟦X⟧}
 
-/-- **Zeros of entire series over a field have finite order.** Over a complete normed field, a
-nonzero entire series `f` has a good zero at every point `a`. Its order, unique by
-`PowerSeries.IsGoodZero.unique`, is the least `h` with `(Δʰ f)(a) ≠ 0`; it is positive exactly when
-`f(a) = 0`. -/
+/-- *Zeros of entire series over a field have finite order.* Over a complete normed field, a nonzero
+entire series {lean}`f` has a good zero at every point {lean}`a`. Its order, unique by
+{name}`PowerSeries.IsGoodZero.unique`, is the least $`h` with $`(\Delta^h f)(a) \ne 0`; it is
+positive exactly when $`f(a) = 0`. -/
 theorem IsEntire.exists_isGoodZero (hf : f.IsEntire) (hf0 : f ≠ 0) (a : K) :
     ∃ h, f.IsGoodZero a h := by
   classical
@@ -304,9 +319,10 @@ theorem IsEntire.exists_pos_isGoodZero_of_evalAt_eq_zero (hf : f.IsEntire) (hf0 
   subst h0
   exact not_isUnit_zero (ha ▸ isGoodZero_zero_iff.mp hfa)
 
-/-- **Normalised factorisation at the origin.** A nonzero entire series `f` over a complete normed
-field factors as `f = C (coeff f.order.toNat f) * X ^ f.order.toNat * g`, where `g` is entire
-with `constantCoeff g = 1` and has the same Taylor orders as `f` at every nonzero point. -/
+/-- *Normalised factorisation at the origin.* A nonzero entire series {lean}`f` over a complete
+normed field factors as $`f = C(\operatorname{coeff}_n(f)) \cdot X^n \cdot g`, where
+$`n` = {lean}`f.order.toNat` and $`g` is entire with {forward_lean}`constantCoeff g = 1` and has
+the same Taylor orders as {lean}`f` at every nonzero point. -/
 theorem IsEntire.exists_eq_C_mul_X_pow_mul_with_constantCoeff_eq_one (hf : f.IsEntire)
     (hf0 : f ≠ 0) :
     ∃ g : K⟦X⟧, g.IsEntire ∧ constantCoeff g = 1 ∧

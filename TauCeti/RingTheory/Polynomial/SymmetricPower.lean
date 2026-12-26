@@ -14,84 +14,92 @@ public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 import TauCeti.RingTheory.Polynomial.Vieta
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric power of a field, charted by elementary symmetric functions
 
-A point of the `n`-th symmetric power `Sym R n` is an unordered `n`-tuple of scalars, and the monic
-polynomial `∏_{a ∈ s} (X - a)` records exactly that information: its coefficients are the
-elementary symmetric functions of the tuple, up to sign. Over an algebraically closed field the
-correspondence is a bijection in both directions, and composing it with Mathlib's identification of
-monic degree-`n` polynomials with their lower coefficients presents `Sym K n` as the affine space
-`Fin n → K`.
+A point of the $`n`-th symmetric power {forward_lean}`Sym R n` is an unordered $`n`-tuple of
+scalars, and the monic polynomial $`\prod_{a \in s} (X - a)` records exactly that information: its
+coefficients are the elementary symmetric functions of the tuple, up to sign. Over an algebraically
+closed field the correspondence is a bijection in both directions, and composing it with Mathlib's
+identification of monic degree-$`n` polynomials with their lower coefficients presents
+{forward_lean}`Sym K n` as the affine space {forward_lean}`Fin n → K`.
 
-This is the algebraic heart of the *symmetric product chart*: for a Riemann surface `Σ` the
-symmetric product `Sym^g(Σ)` is given its complex manifold structure by exactly this map, read in a
-holomorphic coordinate on `Σ` — a local identification `Sym^g(ℂ) ≅ ℂ^g` whose coordinates are the
-elementary symmetric functions of the `g` points. Only the pointwise algebra is settled here, and
-it takes no analytic input: everything below is a statement about polynomials over a commutative
-ring or a field. The topology of `Sym^g(Σ)`, its complex structure, and the analysis that uses them
-are separate later steps.
+This is the algebraic heart of the _symmetric product chart_: for a Riemann surface $`\Sigma` the
+symmetric product $`\operatorname{Sym}^g(\Sigma)` is given its complex manifold structure by exactly
+this map, read in a holomorphic coordinate on $`\Sigma` — a local identification
+$`\operatorname{Sym}^g(\mathbb{C}) \cong \mathbb{C}^g` whose coordinates are the elementary
+symmetric functions of the $`g` points. Only the pointwise algebra is settled here, and it takes no
+analytic input: everything below is a statement about polynomials over a commutative ring or a
+field. The topology of $`\operatorname{Sym}^g(\Sigma)`, its complex structure, and the analysis that
+uses them are separate later steps.
 
 ## Main declarations
 
-* `Sym.toMonic`: the monic polynomial of degree `n` whose roots, with multiplicity, are the
-  points of `s : Sym R n`. This is Mathlib's `Polynomial.ofMultiset` restricted to a fixed
-  cardinality, repackaged so that the target subtype records the degree.
-* `Sym.coeff_toMonic`: Vieta's formulas, that the `k`-th coefficient of `toMonic s` is
-  `(-1) ^ (n - k)` times the `(n - k)`-th elementary symmetric function of `s`.
-* `Sym.toMonic_append`, `Sym.toMonic_cons`, `Sym.toMonic_replicate`: the
+* {forward}`Sym.toMonic`: the monic polynomial of degree $`n` whose roots, with multiplicity, are
+  the points of $`s : \operatorname{Sym}(R, n)`. This is Mathlib's {name}`Polynomial.ofMultiset`
+  restricted to a fixed cardinality, repackaged so that the target subtype records the degree.
+* {forward}`Sym.coeff_toMonic`: Vieta's formulas, that the $`k`-th coefficient of
+  $`\operatorname{toMonic}(s)` is $`(-1)^{n - k}` times the $`(n - k)`-th elementary symmetric
+  function of $`s`.
+* {forward}`Sym.toMonic_append`, {forward}`Sym.toMonic_cons`, {forward}`Sym.toMonic_replicate`: the
   map is multiplicative in the tuple, so adjoining a point multiplies by a linear factor and a
   constant tuple gives a pure power.
-* `Sym.roots_toMonic`, `Sym.toMonic_injective`, `Sym.mem_iff_isRoot`: over
-  an integral domain the tuple is recovered from the polynomial as its root multiset, and
-  `Sym.toMonic_ofFn_eq_of_forall_isRoot`, that a monic polynomial of degree `n` with `n`
+* {forward}`Sym.roots_toMonic`, {forward}`Sym.toMonic_injective`, {forward}`Sym.mem_iff_isRoot`:
+  over an integral domain the tuple is recovered from the polynomial as its root multiset, and
+  {forward}`Sym.toMonic_ofFn_eq_of_forall_isRoot`, that a monic polynomial of degree $`n` with $`n`
   distinct roots is the monic polynomial of the unordered tuple of those roots.
-* `Sym.toMonic_coeffEquiv_symm`: the inverse chart, read as a polynomial rather than as a
-  root multiset, is `TauCeti.Polynomial.monicOfCoeff`, the monic polynomial with prescribed lower
-  coefficients of `TauCeti/RingTheory/Polynomial/Monic/OfCoeff/Basic.lean`.
-* `Sym.monicEquiv`: over an algebraically closed field, taking roots with multiplicity
-  inverts `toMonic`, so `Sym K n` is equivalent to the monic polynomials of degree `n`.
-* `Sym.coeffEquiv`: the resulting chart `Sym K n ≃ (Fin n → K)`, with
-  `Sym.coeffEquiv_apply` naming its coordinates as the signed elementary symmetric
-  functions, `Sym.coeffEquiv_symm_apply` describing the inverse as a root-taking map, and
-  `Sym.coeffEquiv_symm_esymm` recovering a multiset from its elementary symmetric functions.
-* `Sym.exists_esymm_eq`: every tuple of values is the tuple of elementary symmetric functions of
-  some unordered `n`-tuple.
-* `Sym.ofEsymm`: the inverse chart in unsigned coordinates, the unordered tuple with prescribed
-  elementary symmetric functions (`Sym.esymm_ofEsymm`, `Sym.esymm_ofEsymm_of_mem`), which they
-  determine (`Sym.eq_ofEsymm_iff`, `Sym.ofEsymm_esymm`); `Sym.coeffEquiv_ofEsymm` gives its chart
-  coordinates.
-* `Sym.coeffEquiv_symm_translateCoeff`: translating the lower coefficients by
-  `TauCeti.Polynomial.translateCoeff a` moves every point of the tuple by `-a`.
-* `Sym.mem_iff_pow_add_sum_coeffEquiv_mul_pow_eq_zero`: membership in the basepoint
+* {forward}`Sym.toMonic_coeffEquiv_symm`: the inverse chart, read as a polynomial rather than as a
+  root multiset, is {name}`TauCeti.Polynomial.monicOfCoeff`, the monic polynomial with prescribed
+  lower coefficients of {module}`TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic`.
+* {forward}`Sym.monicEquiv`: over an algebraically closed field, taking roots with multiplicity
+  inverts {forward (full := Sym.toMonic)}`toMonic`, so {forward_lean}`Sym K n` is equivalent to the
+  monic polynomials of degree $`n`.
+* {forward}`Sym.coeffEquiv`: the resulting chart {forward_lean}`Sym K n ≃ (Fin n → K)`, with
+  {forward}`Sym.coeffEquiv_apply` naming its coordinates as the signed elementary symmetric
+  functions, {forward}`Sym.coeffEquiv_symm_apply` describing the inverse as a root-taking map, and
+  {forward}`Sym.coeffEquiv_symm_esymm` recovering a multiset from its elementary symmetric
+  functions.
+* {forward}`Sym.exists_esymm_eq`: every tuple of values is the tuple of elementary symmetric
+  functions of some unordered $`n`-tuple.
+* {forward}`Sym.ofEsymm`: the inverse chart in unsigned coordinates, the unordered tuple with
+  prescribed elementary symmetric functions ({forward}`Sym.esymm_ofEsymm`,
+  {forward}`Sym.esymm_ofEsymm_of_mem`), which they determine ({forward}`Sym.eq_ofEsymm_iff`,
+  {forward}`Sym.ofEsymm_esymm`); {forward}`Sym.coeffEquiv_ofEsymm` gives its chart coordinates.
+* {forward}`Sym.coeffEquiv_symm_translateCoeff`: translating the lower coefficients by
+  {name}`TauCeti.Polynomial.translateCoeff` of $`a` moves every point of the tuple by $`-a`.
+* {forward}`Sym.mem_iff_pow_add_sum_coeffEquiv_mul_pow_eq_zero`: membership in the basepoint
   divisor is characterized by an affine equation in the chart.
-* `Sym.coeffEquiv_one_apply` and `Sym.coeffEquiv_two_apply`: the chart in degrees
+* {forward}`Sym.coeffEquiv_one_apply` and {forward}`Sym.coeffEquiv_two_apply`: the chart in degrees
   one and two, pinning down the sign convention.
-* `Sym.coeffEquiv_apply_last`: the top chart coordinate of an `(n + 1)`-tuple is minus the sum
-  of its points.
-* `Sym.toMonic_ofFn` and `Sym.coeffEquiv_ofFn_apply`: read on an ordered tuple
-  `f : Fin n → R` through `Sym.ofFn`, the monic polynomial is the product
-  `∏ i, (X - C (f i))` of linear factors and the chart reads off its coefficients.
-* `Polynomial.exists_map_eval_esymm_eq_eval`: over a commutative ring, applying a univariate
-  polynomial to every point of a tuple acts on each elementary symmetric function by evaluating a
-  multivariate polynomial at the elementary symmetric functions of the tuple.
-* `Polynomial.exists_coeffEquiv_map_eval_coeffEquiv_symm_eq_eval`: applying a univariate
+* {forward}`Sym.coeffEquiv_apply_last`: the top chart coordinate of an $`(n + 1)`-tuple is minus the
+  sum of its points.
+* {forward}`Sym.toMonic_ofFn` and {forward}`Sym.coeffEquiv_ofFn_apply`: read on an ordered tuple
+  $`f : \operatorname{Fin}(n) \to R` through {name}`Sym.ofFn`, the monic polynomial is the product
+  $`\prod_i (X - C(f(i)))` of linear factors and the chart reads off its coefficients.
+* {forward}`Polynomial.exists_map_eval_esymm_eq_eval`: over a commutative ring, applying a
+  univariate polynomial to every point of a tuple acts on each elementary symmetric function by
+  evaluating a multivariate polynomial at the elementary symmetric functions of the tuple.
+* {forward}`Polynomial.exists_coeffEquiv_map_eval_coeffEquiv_symm_eq_eval`: applying a univariate
   polynomial to every point acts by multivariate polynomials in the chart coordinates, including
   at tuples where points collide.
 
-The geometry of `Sym^g(Σ)` that analytic Heegaard Floer theory starts from is its smooth complex
-structure, through elementary symmetric functions, together with the totally real tori `T_α`,
-`T_β`, after Ozsváth--Szabó ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1).
-This file supplies the algebra the first of these rests on, the correspondence between an unordered
-tuple and its monic polynomial, and stops there; the linear algebra behind the second is
-`TauCeti.IsMaximalTotallyReal.finrank_eq_half` in
-`TauCeti/LinearAlgebra/TotallyReal/Finrank.lean`. Vieta's formulas,
-the root multiset of a split monic polynomial, the multiset-to-polynomial map itself, and the
-equivalence between monic polynomials of degree `n` and polynomials of degree `< n` are all
-Mathlib's (`Multiset.prod_X_sub_C_coeff`,
-`Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq`, `Polynomial.ofMultiset`,
-`Polynomial.monicEquivDegreeLT`); nothing is vendored here.
+The geometry of $`\operatorname{Sym}^g(\Sigma)` that analytic Heegaard Floer theory starts from is
+its smooth complex structure, through elementary symmetric functions, together with the totally real
+tori $`T_{\alpha}`, $`T_{\beta}`, after Ozsváth--Szabó
+([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1). This file supplies the algebra the
+first of these rests on, the correspondence between an unordered tuple and its monic polynomial, and
+stops there; the linear algebra behind the second is
+{name (scope := "TauCeti.LinearAlgebra.TotallyReal.Finrank")}`TauCeti.IsMaximalTotallyReal.finrank_eq_half`
+in {module -checked}`TauCeti.LinearAlgebra.TotallyReal.Finrank`. Vieta's formulas, the root multiset
+of a split monic polynomial, the multiset-to-polynomial map itself, and the equivalence between
+monic polynomials of degree $`n` and polynomials of degree $`< n` are all Mathlib's
+({name}`Multiset.prod_X_sub_C_coeff`,
+{name}`Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq`, {name}`Polynomial.ofMultiset`,
+{name}`Polynomial.monicEquivDegreeLT`); nothing is vendored here.
 -/
 
 public section
@@ -110,12 +118,12 @@ section Defs
 
 variable [Nontrivial R]
 
-/-- The monic polynomial `∏_{a ∈ s} (X - a)` of an unordered `n`-tuple `s`, bundled with its
-monicity and the fact that its degree is `n`.
+/-- The monic polynomial $`\prod_{a \in s} (X - a)` of an unordered {lean}`n`-tuple {lean}`s`,
+bundled with its monicity and the fact that its degree is {lean}`n`.
 
-The underlying polynomial is Mathlib's `Polynomial.ofMultiset`; the point of the subtype is that
-the degree is pinned to `n` rather than to the cardinality of the underlying multiset, which is
-what `Polynomial.monicEquivDegreeLT` consumes. -/
+The underlying polynomial is Mathlib's {name}`Polynomial.ofMultiset`; the point of the subtype is
+that the degree is pinned to {lean}`n` rather than to the cardinality of the underlying multiset,
+which is what {name}`Polynomial.monicEquivDegreeLT` consumes. -/
 @[expose]
 noncomputable def toMonic (s : Sym R n) : { p : R[X] // p.Monic ∧ p.natDegree = n } :=
   ⟨ofMultiset (s : Multiset R), by simpa using monic_multisetProd_X_sub_C (s : Multiset R),
@@ -146,15 +154,15 @@ theorem toMonic_cons (a : R) (s : Sym R n) :
   simp
 
 /-- The monic polynomial of a union of two tuples is the product of their monic polynomials: this
-is the multiplicativity that makes `Polynomial.ofMultiset` an additive character. -/
+is the multiplicativity that makes {name}`Polynomial.ofMultiset` an additive character. -/
 @[simp]
 theorem toMonic_append (s : Sym R n) (t : Sym R m) :
     (toMonic (s.append t) : R[X]) = (toMonic s : R[X]) * (toMonic t : R[X]) := by
   simp only [coe_toMonic, Sym.coe_append]
   exact ofMultiset.map_add_eq_mul _ _
 
-/-- The monic polynomial of the unordered tuple underlying an ordered one `f : Fin n → R` is the
-product of the corresponding linear factors. -/
+/-- The monic polynomial of the unordered tuple underlying an ordered one {lean}`f : Fin n → R` is
+the product of the corresponding linear factors. -/
 theorem toMonic_ofFn (f : Fin n → R) : (toMonic (Sym.ofFn f) : R[X]) = ∏ i, (X - C (f i)) := by
   rw [coe_toMonic, Sym.coe_ofFn]
   simp [← List.prod_ofFn, List.map_ofFn, Function.comp_def]
@@ -165,17 +173,17 @@ theorem toMonic_replicate (a : R) : (toMonic (Sym.replicate n a) : R[X]) = (X - 
   rw [coe_toMonic, Sym.coe_replicate]
   simp
 
-/-- Evaluating the monic polynomial of a tuple at `x` multiplies together the differences between
-`x` and the points of the tuple. -/
+/-- Evaluating the monic polynomial of a tuple at {lean}`x` multiplies together the differences
+between {lean}`x` and the points of the tuple. -/
 @[simp]
 theorem eval_toMonic (s : Sym R n) (x : R) :
     (toMonic s : R[X]).eval x = ((s : Multiset R).map fun a => x - a).prod := by
   rw [coe_toMonic]
   simp [eval_multiset_prod, Multiset.map_map]
 
-/-- **Vieta's formulas** on the symmetric power: the `k`-th coefficient of the monic polynomial of
-an unordered `n`-tuple is the `(n - k)`-th elementary symmetric function of the tuple, up to the
-sign `(-1) ^ (n - k)`. -/
+/-- *Vieta's formulas* on the symmetric power: the {lean}`k`-th coefficient of the monic polynomial
+of an unordered {lean}`n`-tuple is the $`(n - k)`-th elementary symmetric function of the tuple, up
+to the sign $`(-1)^{n - k}`. -/
 theorem coeff_toMonic (s : Sym R n) {k : ℕ} (hk : k ≤ n) :
     (toMonic s : R[X]).coeff k = (-1) ^ (n - k) * (s : Multiset R).esymm (n - k) := by
   have hcard : Multiset.card (s : Multiset R) = n := Sym.card_coe
@@ -203,8 +211,8 @@ theorem roots_toMonic (s : Sym R n) : (toMonic s : R[X]).roots = (s : Multiset R
   rw [coe_toMonic]
   exact roots_ofMultiset _
 
-/-- Over an integral domain a tuple is determined by its monic polynomial: two unordered `n`-tuples
-with the same monic polynomial are equal. -/
+/-- Over an integral domain a tuple is determined by its monic polynomial: two unordered
+{lean}`n`-tuples with the same monic polynomial are equal. -/
 theorem toMonic_injective : Function.Injective (toMonic (R := R) (n := n)) := fun s t h =>
   Sym.coe_injective <| ofMultiset_injective R <| by
     rw [← coe_toMonic s, ← coe_toMonic t, h]
@@ -214,8 +222,9 @@ theorem mem_iff_isRoot {a : R} {s : Sym R n} :
     a ∈ (s : Multiset R) ↔ (toMonic s : R[X]).IsRoot a := by
   rw [← roots_toMonic s, mem_roots (monic_toMonic s).ne_zero]
 
-/-- A monic polynomial of degree `n` with `n` pairwise distinct roots is the monic polynomial of
-the unordered tuple of those roots: a full set of simple roots pins the polynomial down. -/
+/-- A monic polynomial of degree {lean}`n` with {lean}`n` pairwise distinct roots is the monic
+polynomial of the unordered tuple of those roots: a full set of simple roots pins the polynomial
+down. -/
 theorem toMonic_ofFn_eq_of_forall_isRoot {p : R[X]} (hp : p.Monic) (hdeg : p.natDegree = n)
     {w : Fin n → R} (hw : Function.Injective w) (hroot : ∀ i, (p : R[X]).IsRoot (w i)) :
     (toMonic (Sym.ofFn w) : R[X]) = p := by
@@ -233,8 +242,8 @@ section AlgClosed
 
 variable (K : Type*) [Field K] [IsAlgClosed K] (n : ℕ)
 
-/-- Over an algebraically closed field, `Sym.toMonic` is a bijection from the `n`-th
-symmetric power onto the monic polynomials of degree `n`, inverted by taking roots with
+/-- Over an algebraically closed field, {name}`Sym.toMonic` is a bijection from the {lean}`n`-th
+symmetric power onto the monic polynomials of degree {lean}`n`, inverted by taking roots with
 multiplicity. -/
 @[expose]
 noncomputable def monicEquiv : Sym K n ≃ { p : K[X] // p.Monic ∧ p.natDegree = n } where
@@ -256,11 +265,11 @@ theorem coe_monicEquiv_symm_apply (p : { p : K[X] // p.Monic ∧ p.natDegree = n
     (((monicEquiv K n).symm p : Sym K n) : Multiset K) = p.val.roots :=
   rfl
 
-/-- The **elementary symmetric chart** on the `n`-th symmetric power of an algebraically closed
-field: an unordered `n`-tuple is determined by, and freely determines, the `n` lower coefficients of
-its monic polynomial.
+/-- The *elementary symmetric chart* on the {lean}`n`-th symmetric power of an algebraically closed
+field: an unordered {lean}`n`-tuple is determined by, and freely determines, the {lean}`n` lower
+coefficients of its monic polynomial.
 
-By `Sym.coeffEquiv_apply` the `i`-th coordinate is `(-1) ^ (n - i)` times the `(n - i)`-th
+By {forward}`Sym.coeffEquiv_apply` the $`i`-th coordinate is $`(-1)^{n - i}` times the $`(n - i)`-th
 elementary symmetric function of the tuple. -/
 noncomputable def coeffEquiv : Sym K n ≃ (Fin n → K) :=
   (monicEquiv K n).trans ((monicEquivDegreeLT n).trans (degreeLTEquiv K n).toEquiv)
@@ -284,14 +293,14 @@ theorem coeffEquiv_apply (s : Sym K n) (i : Fin n) :
     coeffEquiv K n s i = (-1) ^ (n - (i : ℕ)) * (s : Multiset K).esymm (n - (i : ℕ)) := by
   rw [coeffEquiv_apply_eq_coeff, coeff_toMonic s i.isLt.le]
 
-/-- The chart of an unordered tuple presented by an ordered one `f : Fin n → K` reads off the
-coefficients of the product of the linear factors of `f`. -/
+/-- The chart of an unordered tuple presented by an ordered one {lean}`f : Fin n → K` reads off the
+coefficients of the product of the linear factors of {lean}`f`. -/
 theorem coeffEquiv_ofFn_apply (f : Fin n → K) (i : Fin n) :
     coeffEquiv K n (Sym.ofFn f) i = (∏ j, (X - C (f j))).coeff i := by
   rw [coeffEquiv_apply_eq_coeff, toMonic_ofFn]
 
-/-- The top coordinate of the elementary symmetric chart of an unordered `(n + 1)`-tuple, the
-coefficient of `X ^ n` in its monic polynomial, is minus the sum of its points. -/
+/-- The top coordinate of the elementary symmetric chart of an unordered $`(n + 1)`-tuple, the
+coefficient of $`X^n` in its monic polynomial, is minus the sum of its points. -/
 theorem coeffEquiv_apply_last (s : Sym K (n + 1)) :
     coeffEquiv K (n + 1) s (Fin.last n) = -(s : Multiset K).sum := by
   rw [coeffEquiv_apply_eq_coeff, ← multiset_prod_X_sub_C_nextCoeff, ← ofMultiset_apply,
@@ -299,9 +308,10 @@ theorem coeffEquiv_apply_last (s : Sym K (n + 1)) :
   simp
 
 /-- The inverse chart, read as a polynomial rather than as a root multiset, is
-`TauCeti.Polynomial.monicOfCoeff`: the monic polynomial of the tuple with prescribed coordinates is
-the monic polynomial with those lower coefficients. Equivalently, the chart itself reads off the
-lower coefficients of `Sym.toMonic`, which is `Sym.coeffEquiv_apply_eq_coeff`. -/
+{name}`TauCeti.Polynomial.monicOfCoeff`: the monic polynomial of the tuple with prescribed
+coordinates is the monic polynomial with those lower coefficients. Equivalently, the chart itself
+reads off the lower coefficients of {name}`Sym.toMonic`, which is
+{name}`Sym.coeffEquiv_apply_eq_coeff`. -/
 @[simp]
 theorem toMonic_coeffEquiv_symm (c : Fin n → K) :
     (toMonic ((coeffEquiv K n).symm c) : K[X]) = TauCeti.Polynomial.monicOfCoeff c := by
@@ -311,8 +321,8 @@ theorem toMonic_coeffEquiv_symm (c : Fin n → K) :
       (natDegree_toMonic (s := (coeffEquiv K n).symm c))
 
 /-- The monic polynomial of a tuple is the monic polynomial whose lower coefficients are the
-coordinates of the tuple in the elementary symmetric chart. This is `Sym.toMonic_coeffEquiv_symm`
-read at `s = (coeffEquiv K n).symm (coeffEquiv K n s)`. -/
+coordinates of the tuple in the elementary symmetric chart. This is
+{name}`Sym.toMonic_coeffEquiv_symm` read at {lean}`s = (coeffEquiv K n).symm (coeffEquiv K n s)`. -/
 theorem toMonic_eq_monicOfCoeff_coeffEquiv (s : Sym K n) :
     (toMonic s : K[X]) = TauCeti.Polynomial.monicOfCoeff (coeffEquiv K n s) := by
   simpa using toMonic_coeffEquiv_symm (coeffEquiv K n s)
@@ -330,8 +340,9 @@ theorem coeffEquiv_symm_coeff_of_monic {p : K[X]} (hp : p.Monic) (hdeg : p.natDe
     (((coeffEquiv K n).symm (fun i => p.coeff i) : Sym K n) : Multiset K) = p.roots := by
   rw [coeffEquiv_symm_apply, TauCeti.Polynomial.monicOfCoeff_coeff hp hdeg]
 
-/-- The inverse chart recovers an `n`-element multiset from its elementary symmetric functions,
-in decreasing order and with alternating signs. This is `Sym.coeffEquiv_apply` read backwards. -/
+/-- The inverse chart recovers an {lean}`n`-element multiset from its elementary symmetric
+functions, in decreasing order and with alternating signs. This is {name}`Sym.coeffEquiv_apply` read
+backwards. -/
 @[simp]
 theorem coeffEquiv_symm_esymm {s : Multiset K} (hs : Multiset.card s = n) :
     (coeffEquiv K n).symm (fun i : Fin n => (-1) ^ (n - (i : ℕ)) * s.esymm (n - (i : ℕ))) =
@@ -340,9 +351,9 @@ theorem coeffEquiv_symm_esymm {s : Multiset K} (hs : Multiset.card s = n) :
   funext i
   exact (coeffEquiv_apply (Sym.mk s hs) i).symm
 
-/-- **Every coefficient tuple comes from a tuple of roots.** For any prescribed values `c j`, there
-is an unordered `n`-tuple whose `j`-th elementary symmetric function is `c j` for `1 ≤ j ≤ n`:
-the roots of `Xⁿ - c₁ Xⁿ⁻¹ + ⋯ + (-1)ⁿ cₙ`. -/
+/-- *Every coefficient tuple comes from a tuple of roots.* For any prescribed values $`c(j)`, there
+is an unordered {lean}`n`-tuple whose $`j`-th elementary symmetric function is $`c(j)` for
+$`1 \le j \le n`: the roots of $`X^n - c_1 X^{n-1} + \cdots + (-1)^n c_n`. -/
 theorem exists_esymm_eq (c : ℕ → K) :
     ∃ s : Sym K n, ∀ j ∈ Finset.Icc 1 n, (s : Multiset K).esymm j = c j := by
   refine ⟨(coeffEquiv K n).symm fun i => (-1) ^ (n - (i : ℕ)) * c (n - i), fun j hj => ?_⟩
@@ -354,7 +365,7 @@ theorem exists_esymm_eq (c : ℕ → K) :
   exact mul_left_cancel₀ (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) hi
 
 /-- In the elementary symmetric chart, translating the coefficients translates the tuple: the
-roots of `P_c(· + a)` are those of `P_c` moved by `-a`. -/
+roots of $`P_c(\cdot + a)` are those of $`P_c` moved by $`-a`. -/
 theorem coeffEquiv_symm_translateCoeff (a : K) (c : Fin n → K) :
     (coeffEquiv K n).symm (TauCeti.Polynomial.translateCoeff a c) =
       ((coeffEquiv K n).symm c).map (· - a) := by
@@ -365,10 +376,10 @@ theorem coeffEquiv_symm_translateCoeff (a : K) (c : Fin n → K) :
     TauCeti.Polynomial.monicOfCoeff_translateCoeff, taylor_apply, h]
   simp
 
-/-- **The tuples through a point satisfy an affine equation in the elementary symmetric chart.** A
-point `a` belongs to `s` exactly when the monic polynomial whose lower coefficients are the
-coordinates of `s` vanishes at `a`. For `0 < n`, the equation has coefficient `1` on the
-constant coordinate. In degree zero it reads `1 = 0`, so its locus is empty. -/
+/-- *The tuples through a point satisfy an affine equation in the elementary symmetric chart.* A
+point {lean}`a` belongs to {lean}`s` exactly when the monic polynomial whose lower coefficients are
+the coordinates of {lean}`s` vanishes at {lean}`a`. For $`0 < n`, the equation has coefficient $`1`
+on the constant coordinate. In degree zero it reads $`1 = 0`, so its locus is empty. -/
 theorem mem_iff_pow_add_sum_coeffEquiv_mul_pow_eq_zero {a : K} {s : Sym K n} :
     s ∈ Sym.basepointDivisor a ↔ a ^ n + ∑ i : Fin n, coeffEquiv K n s i * a ^ (i : ℕ) = 0 := by
   simp only [Sym.mem_basepointDivisor]
@@ -382,14 +393,14 @@ theorem coeffEquiv_one_apply {s : Sym K 1} {a : K} (hs : (s : Multiset K) = {a})
   rw [coeffEquiv_apply, hs]
   simp [Multiset.esymm, Multiset.powersetCard_one]
 
-/-- In degree two the chart is `{a, b} ↦ (ab, -(a + b))`: the two lower coefficients of
-`(X - a) (X - b) = X ^ 2 - (a + b) X + ab`. -/
+/-- In degree two the chart is $`\{a, b\} \mapsto (ab, -(a + b))`: the two lower coefficients of
+$`(X - a) (X - b) = X^2 - (a + b) X + ab`. -/
 theorem coeffEquiv_two_apply {s : Sym K 2} {a b : K} (hs : (s : Multiset K) = {a, b}) :
     coeffEquiv K 2 s = ![a * b, -(a + b)] := by
   ext i
   fin_cases i <;> rw [coeffEquiv_apply, hs] <;> simp
 
-/-- The `(j+1)`-st elementary symmetric function of a tuple equals its corresponding signed
+/-- The $`(j+1)`-st elementary symmetric function of a tuple equals its corresponding signed
 coefficient coordinate. -/
 private theorem esymm_succ_eq_neg_one_pow_mul_coeffEquiv (s : Sym K n) (j : Fin n) :
     (s : Multiset K).esymm ((j : ℕ) + 1) =
@@ -397,20 +408,21 @@ private theorem esymm_succ_eq_neg_one_pow_mul_coeffEquiv (s : Sym K n) (j : Fin 
   rw [coeffEquiv_apply, Fin.val_rev, Nat.sub_sub_self (by have := j.isLt; omega), ← mul_assoc,
     pow_mul_pow_eq_one _ (by rw [neg_one_mul, neg_neg]), one_mul]
 
-/-- The unordered `n`-tuple with prescribed elementary symmetric functions: its elementary
-symmetric functions `e₁, …, eₙ` are `d 0, …, d (n - 1)` (`Sym.esymm_ofEsymm`). It is the root
-multiset of `Xⁿ - d 0 X^(n-1) + d 1 X^(n-2) - ⋯ + (-1)ⁿ d (n - 1)`, read through the elementary
+/-- The unordered {lean}`n`-tuple with prescribed elementary symmetric functions: its elementary
+symmetric functions $`e_1, \ldots, e_n` are $`d 0, \ldots, d (n - 1)`
+({forward}`Sym.esymm_ofEsymm`). It is the root multiset of
+$`X^n - d 0 X^{n-1} + d 1 X^{n-2} - \cdots + (-1)^n d (n - 1)`, read through the elementary
 symmetric chart. -/
 noncomputable def ofEsymm (d : Fin n → K) : Sym K n :=
   (coeffEquiv K n).symm fun i => (-1) ^ (n - (i : ℕ)) * d i.rev
 
-/-- The coordinates of `Sym.ofEsymm d` in the elementary symmetric chart are the signed,
-reversed entries of `d`. -/
+/-- The coordinates of {lean}`Sym.ofEsymm d` in the elementary symmetric chart are the signed,
+reversed entries of {lean}`d`. -/
 theorem coeffEquiv_ofEsymm (d : Fin n → K) (i : Fin n) :
     coeffEquiv K n (ofEsymm d) i = (-1) ^ (n - (i : ℕ)) * d i.rev := by
   rw [ofEsymm, Equiv.apply_symm_apply]
 
-/-- The elementary symmetric functions of `Sym.ofEsymm d` are the prescribed ones. -/
+/-- The elementary symmetric functions of {lean}`Sym.ofEsymm d` are the prescribed ones. -/
 @[simp]
 theorem esymm_ofEsymm (d : Fin n → K) (i : Fin n) :
     ((ofEsymm d : Sym K n) : Multiset K).esymm ((i : ℕ) + 1) = d i := by
@@ -418,17 +430,17 @@ theorem esymm_ofEsymm (d : Fin n → K) (i : Fin n) :
     show n - (n - ((i : ℕ) + 1)) = (i : ℕ) + 1 by omega, ← mul_assoc,
     pow_mul_pow_eq_one _ (by rw [neg_one_mul, neg_neg]), one_mul]
 
-/-- The elementary symmetric functions of `Sym.ofEsymm`, indexed by `j ∈ [1, n]`: if the
-prescribed values are `e 1, …, e n`, then `e_j` of the tuple is `e j`. -/
+/-- The elementary symmetric functions of {name}`Sym.ofEsymm`, indexed by $`j \in [1, n]`: if the
+prescribed values are $`e 1, \ldots, e n`, then $`e_j` of the tuple is {lean}`e j`. -/
 theorem esymm_ofEsymm_of_mem {j : ℕ} (hj : j ∈ Finset.Icc 1 n) (e : ℕ → K) :
     ((ofEsymm (fun i : Fin n => e (i + 1)) : Sym K n) : Multiset K).esymm j = e j := by
   obtain ⟨hj1, hjn⟩ := Finset.mem_Icc.1 hj
   obtain ⟨i, rfl⟩ : ∃ i : Fin n, (i : ℕ) + 1 = j := ⟨⟨j - 1, by omega⟩, by simp; omega⟩
   exact esymm_ofEsymm _ i
 
-/-- An unordered tuple is determined by its elementary symmetric functions: `s` is
-`Sym.ofEsymm d` exactly when its elementary symmetric functions `e₁, …, eₙ` are
-`d 0, …, d (n - 1)`. -/
+/-- An unordered tuple is determined by its elementary symmetric functions: {lean}`s` is
+{lean}`Sym.ofEsymm d` exactly when its elementary symmetric functions $`e_1, \ldots, e_n` are
+$`d 0, \ldots, d (n - 1)`. -/
 theorem eq_ofEsymm_iff {s : Sym K n} {d : Fin n → K} :
     s = ofEsymm d ↔ ∀ i : Fin n, (s : Multiset K).esymm ((i : ℕ) + 1) = d i := by
   refine ⟨fun h => h ▸ esymm_ofEsymm d, fun h => ?_⟩
@@ -457,9 +469,9 @@ open MvPolynomial Finset
 
 variable {K : Type*} [CommRing K] {n : ℕ}
 
-/-- The `j`-th variable of a fundamental-theorem polynomial, read in elementary symmetric
-coefficients: the `(j+1)`-st elementary symmetric function of a root tuple is `(-1) ^ (j+1)` times
-coefficient `j.rev`, by Vieta's formulas. -/
+/-- The {lean}`j`-th variable of a fundamental-theorem polynomial, read in elementary symmetric
+coefficients: the $`(j+1)`-st elementary symmetric function of a root tuple is $`(-1)^{j+1}` times
+coefficient {lean}`j.rev`, by Vieta's formulas. -/
 private noncomputable def esymmInCoeff (j : Fin n) : MvPolynomial (Fin n) K :=
   MvPolynomial.C ((-1 : K) ^ ((j : ℕ) + 1)) * MvPolynomial.X j.rev
 
@@ -480,13 +492,13 @@ private theorem aeval_coeffSubst (c : Fin n → K) (p : MvPolynomial (Fin n) K) 
   simp only [esymmInCoeff, MvPolynomial.eval_mul, MvPolynomial.eval_C,
     MvPolynomial.eval_X]
 
-/-- **Applying a polynomial to a tuple acts polynomially on the elementary symmetric functions.**
-Over any commutative ring, for every degree `k` there is a multivariate polynomial `Q k` such that
-the `k`-th elementary symmetric function of the tuple obtained by applying `q` pointwise is the
-evaluation of `Q k` at the elementary symmetric functions of the original tuple, with no
+/-- *Applying a polynomial to a tuple acts polynomially on the elementary symmetric functions.* Over
+any commutative ring, for every degree $`k` there is a multivariate polynomial $`Q(k)` such that the
+$`k`-th elementary symmetric function of the tuple obtained by applying {lean}`q` pointwise is the
+evaluation of $`Q(k)` at the elementary symmetric functions of the original tuple, with no
 hypothesis excluding tuples of colliding points. This is the algebraic core of
-`exists_coeffEquiv_map_eval_coeffEquiv_symm_eq_eval`, which reads the same statement in chart
-coordinates. -/
+{forward}`exists_coeffEquiv_map_eval_coeffEquiv_symm_eq_eval`, which reads the same statement in
+chart coordinates. -/
 theorem exists_map_eval_esymm_eq_eval (q : K[X]) :
     ∃ Q : ℕ → MvPolynomial (Fin n) K, ∀ (s : Sym K n) (k : ℕ),
       (Sym.map (fun z => eval z q) s : Multiset K).esymm k =
@@ -546,10 +558,11 @@ open MvPolynomial Finset
 
 variable {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}
 
-/-- **Applying a polynomial to a tuple acts polynomially in elementary symmetric
-coefficients.** For every coefficient tuple `c`, including those representing colliding points,
-the coefficients after applying `q` pointwise are evaluations of multivariate polynomials `Q`:
-`exists_map_eval_esymm_eq_eval` read in the signed chart coordinates given by Vieta's formulas. -/
+/-- *Applying a polynomial to a tuple acts polynomially in elementary symmetric coefficients.* For
+every coefficient tuple $`c`, including those representing colliding points, the coefficients after
+applying {lean}`q` pointwise are evaluations of multivariate polynomials $`Q`:
+{name}`exists_map_eval_esymm_eq_eval` read in the signed chart coordinates given by Vieta's
+formulas. -/
 theorem exists_coeffEquiv_map_eval_coeffEquiv_symm_eq_eval (q : K[X]) :
     ∃ Q : Fin n → MvPolynomial (Fin n) K, ∀ c : Fin n → K,
       Sym.coeffEquiv K n (Sym.map (fun z => eval z q) ((Sym.coeffEquiv K n).symm c)) =

@@ -11,15 +11,18 @@ import TauCeti.RingTheory.PowerSeries.Rescale
 import Mathlib.Tactic.Module
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 
+set_option doc.verso true
+
 /-!
 # Evaluation of the formal exponential
 
-Evaluating the formal exponential at a point gives the same `tsum` as `NormedSpace.exp`, even
-when the evaluation terms are not summable and both sides are the junk value `0`.
+Evaluating the formal exponential at a point gives the same {name}`tsum` as {name}`NormedSpace.exp`,
+even when the evaluation terms are not summable and both sides are the junk value $`0`.
 
-For an exponential polynomial `∑ᵢ aᵢ exp(xᵢX)` whose exponential series converge at `y`, the
-Hasse derivative `D⁽ᵏ⁾` evaluates at `y` to the weighted exponential sum
-`∑ᵢ aᵢ (xᵢ ^ k / k!) exp(y xᵢ)`; it vanishes exactly when `∑ᵢ aᵢ xᵢ ^ k exp(y xᵢ)` does.
+For an exponential polynomial $`\sum_i a_i \exp(x_i X)` whose exponential series converge at $`y`,
+the Hasse derivative $`D^{(k)}` evaluates at $`y` to the weighted exponential sum
+$`\sum_i a_i \frac{x_i^k}{k!} \exp(y x_i)`; it vanishes exactly when $`\sum_i a_i x_i^k \exp(y x_i)`
+does.
 -/
 
 public section
@@ -29,8 +32,9 @@ open scoped Nat
 
 namespace PowerSeries
 
-/-- The formal exponential evaluates to `NormedSpace.exp`: both are the sum `∑ bⁿ / n!`. Neither
-side assumes convergence, so the identity also holds for the junk value of a divergent sum. -/
+/-- The formal exponential evaluates to {name}`NormedSpace.exp`: both are the sum $`\sum b^n / n!`.
+Neither side assumes convergence, so the identity also holds for the junk value of a divergent sum.
+-/
 @[simp]
 theorem evalAt_exp {R A : Type*} [CommRing R] [Algebra ℚ R] [Ring A] [Algebra R A]
     [TopologicalSpace A] [IsTopologicalRing A] (b : A) :
@@ -44,9 +48,9 @@ theorem evalAt_exp {R A : Type*} [CommRing R] [Algebra ℚ R] [Ring A] [Algebra 
 variable {R : Type*} [CommRing R] [Algebra ℚ R] [TopologicalSpace R] [IsTopologicalRing R]
   [T2Space R] {ι : Type*} {s : Finset ι} {a x : ι → R} {y : R}
 
-/-- If each rescaled exponential series `exp(xᵢX)` converges at `y`, the `k`th Hasse derivative
-of the exponential polynomial `∑ᵢ aᵢ exp(xᵢX)` evaluates at `y` to the weighted exponential sum
-`∑ᵢ aᵢ (xᵢ ^ k / k!) exp(y xᵢ)`. -/
+/-- If each rescaled exponential series $`\exp(x_iX)` converges at {lean}`y`, the {lean}`k`th Hasse
+derivative of the exponential polynomial $`\sum_i a_i \exp(x_i X)` evaluates at {lean}`y` to the
+weighted exponential sum $`\sum_i a_i \frac{x_i^k}{k!} \exp(y x_i)`. -/
 theorem evalAt_hasseDeriv_sum_smul_rescale_exp_of_summable
     (hs : ∀ i ∈ s, Summable fun n ↦ coeff n (rescale (x i) (exp R)) • y ^ n) (k : ℕ) :
     (hasseDeriv k (∑ i ∈ s, a i • rescale (x i) (exp R))).evalAt y =
@@ -66,8 +70,9 @@ theorem evalAt_hasseDeriv_sum_smul_rescale_exp_of_summable
   rw [evalAt_smul_of_summable (hs i hi), evalAt_rescale, evalAt_exp, smul_eq_mul,
     smul_eq_mul, mul_comm (x i)]
 
-/-- If each rescaled exponential series `exp(xᵢX)` converges at `y`, the `k`th Hasse derivative
-of `∑ᵢ aᵢ exp(xᵢX)` vanishes at `y` exactly when `∑ᵢ aᵢ xᵢ ^ k exp(y xᵢ)` does. -/
+/-- If each rescaled exponential series $`\exp(x_iX)` converges at {lean}`y`, the {lean}`k`th Hasse
+derivative of $`\sum_i a_i \exp(x_i X)` vanishes at {lean}`y` exactly when
+$`\sum_i a_i x_i^k \exp(y x_i)` does. -/
 theorem evalAt_hasseDeriv_sum_smul_rescale_exp_eq_zero_iff_of_summable
     (hs : ∀ i ∈ s, Summable fun n ↦ coeff n (rescale (x i) (exp R)) • y ^ n) (k : ℕ) :
     (hasseDeriv k (∑ i ∈ s, a i • rescale (x i) (exp R))).evalAt y = 0 ↔

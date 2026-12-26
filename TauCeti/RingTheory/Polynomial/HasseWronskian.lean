@@ -19,65 +19,76 @@ import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wronskian of a family of polynomials built from Hasse derivatives
 
-For a family `g : Fin m → R[X]` of one-variable polynomials over a commutative ring, the
-*Hasse Wronskian* is the determinant `det (Dᵏ gₗ)` of the `m × m` matrix whose `(k, l)` entry is
-the `k`-th Hasse (divided) derivative of `gₗ`; the rows are the derivative orders `0 ≤ k < m` and
-the columns are the members of the family. Multiplying it by `∏ k < m, k!` gives the classical
-Wronskian `det (gₗ⁽ᵏ⁾)`, the `Derivation.wronskian` of the derivation `derivative'`, but the
-divided version has the advantage of being defined and integral over any commutative ring.
-Mathlib's `Polynomial.wronskian` is the case of two polynomials.
+For a family $`g : \operatorname{Fin}(m) \to R[X]` of one-variable polynomials over a commutative
+ring, the _Hasse Wronskian_ is the determinant $`\det(D^k(g_l))` of the $`m \times m` matrix whose
+$`(k, l)` entry is the $`k`-th Hasse (divided) derivative of $`g_l`; the rows are the derivative
+orders $`0 \le k < m` and the columns are the members of the family. Multiplying it by
+$`\prod_{k < m} k!` gives the classical Wronskian $`\det (g_l^{(k)})`, the
+{name}`Derivation.wronskian` of the derivation {name}`Polynomial.derivative'`, but the divided
+version has the advantage of being defined and integral over any commutative ring. Mathlib's
+{name}`Polynomial.wronskian` is the case of two polynomials.
 
 Over an integral domain a linearly dependent family has vanishing Hasse Wronskian. Over a field of
-characteristic zero the converse holds, so linear independence is equivalent to nonvanishing of
-the Hasse Wronskian. In positive characteristic the converse fails: over `𝔽₂` the polynomials `1`
-and `X²` are independent, but `D¹ (X²) = 2X = 0`.
+characteristic zero the converse holds, so linear independence is equivalent to nonvanishing of the
+Hasse Wronskian. In positive characteristic the converse fails: over $`\mathbb{F}_2` the polynomials
+$`1` and $`X^2` are independent, but $`D^1 (X^2) = 2X = 0`.
 
 This is the one-variable Wronskian used in the proof of Roth's lemma on the index of auxiliary
 polynomials.
 
-The Hasse Wronskian is multilinear and alternating in the family, so changing the family by a
-matrix multiplies it by the determinant. Two degree and multiplicity estimates follow. Since the
-`k`-th Hasse derivative lowers the degree by at least `k` or vanishes, a nonzero Hasse Wronskian of
-`m` polynomials has degree at most `∑ⱼ deg gⱼ - (0 + 1 + ⋯ + (m - 1))`. And for a space `V` of
-polynomials with a basis `b` of `m` elements, a nonzero `f ∈ V` vanishing to order `μ` at `a`
-forces `(X - a) ^ (μ + 1 - m)` to divide `W(b)`, in every characteristic. In characteristic zero
-`W(b) ≠ 0`, so these excesses, summed over distinct points, are at most `deg W(b)`. For two
-polynomials the degree estimate is Mathlib's `Polynomial.natDegree_wronskian_lt_add`.
+The Hasse Wronskian is multilinear and alternating in the family, so changing the family by a matrix
+multiplies it by the determinant. Two degree and multiplicity estimates follow. Since the $`k`-th
+Hasse derivative lowers the degree by at least $`k` or vanishes, a nonzero Hasse Wronskian of $`m`
+polynomials has degree at most $`\sum_j \deg g_j - (0 + 1 + \cdots + (m - 1))`. And for a space $`V`
+of polynomials with a basis $`b` of $`m` elements, a nonzero $`f \in V` vanishing to order $`\mu` at
+$`a` forces $`(X - a)^{\mu + 1 - m}` to divide $`W(b)`, in every characteristic. In characteristic
+zero $`W(b) \ne 0`, so these excesses, summed over distinct points, are at most $`\deg W(b)`. For
+two polynomials the degree estimate is Mathlib's {name}`Polynomial.natDegree_wronskian_lt_add`.
 
 ## Main definitions
 
-* `Polynomial.hasseWronskian g`: the determinant of the Hasse derivatives `Dᵏ gₗ`, `k, l < m`.
+* {forward}`Polynomial.hasseWronskian` $`g`: the determinant of the Hasse derivatives $`D^k g_l`,
+  $`k, l < m`.
 
 ## Main results
 
-* `Polynomial.hasseWronskian_fin_two`: for two polynomials it is Mathlib's `wronskian`.
-* `Polynomial.hasseWronskian_X_pow`: the Hasse Wronskian of `1, X, …, X^(m - 1)` is `1`.
-* `Polynomial.prod_factorial_mul_hasseWronskian`: `(∏ k, k!) W(g)` is the classical Wronskian
-  `derivative'.wronskian g`.
-* `Polynomial.hasseWronskian_comp_perm`: permuting the family multiplies `W(g)` by the sign.
-* `Polynomial.hasseWronskian_map`: `W(g)` commutes with maps of coefficient rings, and
-  `Polynomial.rootMultiplicity_hasseWronskian_map`: an injective map preserves its root
+* {forward}`Polynomial.hasseWronskian_fin_two`: for two polynomials it is Mathlib's
+  {name}`Polynomial.wronskian`.
+* {forward}`Polynomial.hasseWronskian_X_pow`: the Hasse Wronskian of $`1, X, \ldots, X^{m - 1}` is
+  $`1`.
+* {forward}`Polynomial.prod_factorial_mul_hasseWronskian`: $`\left(\prod_k k!\right) W(g)` is the
+  classical Wronskian {name}`Derivation.wronskian` of {name}`Polynomial.derivative'` applied to
+  $`g`.
+* {forward}`Polynomial.hasseWronskian_comp_perm`: permuting the family multiplies $`W(g)` by the
+  sign.
+* {forward}`Polynomial.hasseWronskian_map`: $`W(g)` commutes with maps of coefficient rings, and
+  {forward}`Polynomial.rootMultiplicity_hasseWronskian_map`: an injective map preserves its root
   multiplicities.
-* `Polynomial.hasseWronskian_eq_zero_of_not_linearIndependent`: over an integral domain,
+* {forward}`Polynomial.hasseWronskian_eq_zero_of_not_linearIndependent`: over an integral domain,
   dependent families have vanishing Hasse Wronskian.
-* `Polynomial.linearIndependent_iff_hasseWronskian_ne_zero`: over a field of characteristic
+* {forward}`Polynomial.linearIndependent_iff_hasseWronskian_ne_zero`: over a field of characteristic
   zero, a family is linearly independent if and only if its Hasse Wronskian is nonzero.
-* `Polynomial.hasseWronskian_sum_smul`: changing the family by a matrix `A` multiplies `W(g)` by
-  `det A`; `Polynomial.hasseWronskian_basis_eq_C_det_mul` compares two bases of a space `V`.
-* `Polynomial.natDegree_hasseWronskian_add_sum_le`: if `W(g) ≠ 0`, then
-  `deg W(g) + (0 + 1 + ⋯ + (m - 1)) ≤ ∑ⱼ deg gⱼ`.
-* `Polynomial.X_sub_C_pow_rootMultiplicity_add_one_sub_dvd_hasseWronskian`: a nonzero `f ∈ V`
-  vanishing to order `μ` at `a` gives `(X - a) ^ (μ + 1 - m) ∣ W(b)`, in every characteristic.
-* `Polynomial.sum_rootMultiplicity_add_one_sub_le_natDegree_hasseWronskian`: in characteristic
-  zero, `∑ₐ (μₐ + 1 - m) ≤ deg W(b)` over a finite set of points.
+* {forward}`Polynomial.hasseWronskian_sum_smul`: changing the family by a matrix $`A` multiplies
+  $`W(g)` by $`\det A`; {forward}`Polynomial.hasseWronskian_basis_eq_C_det_mul` compares two bases
+  of a space $`V`.
+* {forward}`Polynomial.natDegree_hasseWronskian_add_sum_le`: if $`W(g) \ne 0`, then
+  $`\deg W(g) + (0 + 1 + \cdots + (m - 1)) \le \sum_j \deg g_j`.
+* {forward}`Polynomial.X_sub_C_pow_rootMultiplicity_add_one_sub_dvd_hasseWronskian`: a nonzero
+  $`f \in V` vanishing to order $`\mu` at $`a` gives $`(X - a)^{\mu + 1 - m} \mid W(b)`, in every
+  characteristic.
+* {forward}`Polynomial.sum_rootMultiplicity_add_one_sub_le_natDegree_hasseWronskian`: in
+  characteristic zero, $`\sum_a (\mu_a + 1 - m) \le \deg W(b)` over a finite set of points.
 
 ## References
 
-* L. Pottmeyer, *Diophantine Approximation*, lecture notes (version of 17 January 2022), §3.3:
+* L. Pottmeyer, _Diophantine Approximation_, lecture notes (version of 17 January 2022), §3.3:
   Definition 3.3.1, Lemma 3.3.2, Proposition 3.3.3 and Remark 3.3.6.
 -/
 
@@ -91,18 +102,18 @@ open Matrix Finset
 
 variable {R S : Type*} [CommRing R] [CommRing S] {m : ℕ}
 
-/-- The Hasse Wronskian of a family `g : Fin m → R[X]` of polynomials: the determinant of the
-matrix whose `(k, l)` entry is the `k`-th Hasse derivative `Dᵏ gₗ` of the `l`-th polynomial. The
-Hasse Wronskian of the empty family is `1`. -/
+/-- The Hasse Wronskian of a family {lean}`g : Fin m → R[X]` of polynomials: the determinant of the
+matrix whose $`(k, l)` entry is the $`k`-th Hasse derivative $`D^k g_l` of the $`l`-th polynomial.
+The Hasse Wronskian of the empty family is $`1`. -/
 def hasseWronskian (g : Fin m → R[X]) : R[X] :=
   (of fun k l : Fin m ↦ hasseDeriv k (g l)).det
 
-/-- The Hasse Wronskian is the determinant of the matrix of Hasse derivatives `Dᵏ gₗ`. -/
+/-- The Hasse Wronskian is the determinant of the matrix of Hasse derivatives $`D^k g_l`. -/
 theorem hasseWronskian_def (g : Fin m → R[X]) :
     hasseWronskian g = (of fun k l : Fin m ↦ hasseDeriv k (g l)).det := by
   rw [hasseWronskian]
 
-/-- The Hasse Wronskian of the empty family is `1`. -/
+/-- The Hasse Wronskian of the empty family is $`1`. -/
 @[simp]
 theorem hasseWronskian_fin_zero (g : Fin 0 → R[X]) : hasseWronskian g = 1 := by
   rw [hasseWronskian_def, det_fin_zero]
@@ -112,7 +123,7 @@ theorem hasseWronskian_fin_zero (g : Fin 0 → R[X]) : hasseWronskian g = 1 := b
 theorem hasseWronskian_fin_one (g : Fin 1 → R[X]) : hasseWronskian g = g 0 := by
   rw [hasseWronskian_def, det_fin_one, of_apply, Fin.val_zero, hasseDeriv_zero']
 
-/-- The Hasse Wronskian of two polynomials is Mathlib's Wronskian `g₀ g₁' - g₀' g₁`. -/
+/-- The Hasse Wronskian of two polynomials is Mathlib's Wronskian $`g_0 g_1' - g_0' g_1`. -/
 @[simp]
 theorem hasseWronskian_fin_two (g : Fin 2 → R[X]) :
     hasseWronskian g = wronskian (g 0) (g 1) := by
@@ -121,8 +132,8 @@ theorem hasseWronskian_fin_two (g : Fin 2 → R[X]) :
   ring
 
 variable (R) in
-/-- The Hasse Wronskian of the monomials `1, X, …, X^(m - 1)` is `1`: the matrix of their Hasse
-derivatives is upper unitriangular. -/
+/-- The Hasse Wronskian of the monomials $`1, X, \ldots, X^{m - 1}` is $`1`: the matrix of their
+Hasse derivatives is upper unitriangular. -/
 @[simp]
 theorem hasseWronskian_X_pow (m : ℕ) :
     hasseWronskian (fun j : Fin m ↦ (X : R[X]) ^ (j : ℕ)) = 1 := by
@@ -132,8 +143,8 @@ theorem hasseWronskian_X_pow (m : ℕ) :
     have hlk' : (l : ℕ) < k := Fin.lt_def.mp hlk
     simp [← monomial_one_right_eq_X_pow, hasseDeriv_monomial, Nat.choose_eq_zero_of_lt hlk']
 
-/-- Multiplying the Hasse Wronskian by `∏ k < m, k!` gives the classical Wronskian, the
-determinant of the iterated ordinary derivatives `derivative^[k] gₗ`. -/
+/-- Multiplying the Hasse Wronskian by $`\prod_{k < m} k!` gives the classical Wronskian, the
+determinant of the iterated ordinary derivatives $`\operatorname{derivative}^{[k]}(g_l)`. -/
 theorem prod_factorial_mul_hasseWronskian (g : Fin m → R[X]) :
     (∏ k : Fin m, ((k : ℕ).factorial : R[X])) * hasseWronskian g =
       (derivative' : Derivation R R[X] R[X]).wronskian g := by
@@ -161,8 +172,8 @@ theorem hasseWronskian_map (f : R →+* S) (g : Fin m → R[X]) :
   simp
 
 /-- An injective map of coefficient rings preserves the root multiplicities of the Hasse
-Wronskian: the Hasse Wronskian of the mapped family vanishes at `f a` to the same order as the
-Hasse Wronskian of the family at `a`. -/
+Wronskian: the Hasse Wronskian of the mapped family vanishes at {lean}`f a` to the same order as the
+Hasse Wronskian of the family at {lean}`a`. -/
 theorem rootMultiplicity_hasseWronskian_map {f : R →+* S} (hf : Function.Injective f)
     (g : Fin m → R[X]) (a : R) :
     (hasseWronskian fun l ↦ (g l).map f).rootMultiplicity (f a) =
@@ -182,7 +193,7 @@ theorem hasseWronskian_update_add_smul (g : Fin m → R[X]) {i j : Fin m} (hij :
   · simp [hl]
 
 /-- Changing the family by a matrix multiplies the Hasse Wronskian by the determinant: the family
-`j ↦ ∑ i, A i j • gᵢ` has Hasse Wronskian `det A • W(g)`. -/
+$`j \mapsto \sum_i A_{i j} \cdot g_i` has Hasse Wronskian $`\det A \cdot W(g)`. -/
 theorem hasseWronskian_sum_smul (A : Matrix (Fin m) (Fin m) R) (g : Fin m → R[X]) :
     hasseWronskian (fun j ↦ ∑ i, A i j • g i) = C A.det * hasseWronskian g := by
   have h : (of fun k l : Fin m ↦ hasseDeriv k (∑ i, A i l • g i)) =
@@ -193,8 +204,8 @@ theorem hasseWronskian_sum_smul (A : Matrix (Fin m) (Fin m) R) (g : Fin m → R[
     rw [map_smul, of_apply, RingHom.mapMatrix_apply, map_apply, smul_eq_C_mul, mul_comm]
   rw [hasseWronskian_def, hasseWronskian_def, h, det_mul, RingHom.map_det, mul_comm]
 
-/-- Replacing one member `gⱼ` of the family by a linear combination `∑ i, cᵢ • gᵢ` multiplies the
-Hasse Wronskian by the coefficient `cⱼ`. -/
+/-- Replacing one member $`g_j` of the family by a linear combination $`\sum_i c_i \cdot g_i`
+multiplies the Hasse Wronskian by the coefficient $`c_j`. -/
 theorem hasseWronskian_update_sum_smul (g : Fin m → R[X]) (j : Fin m) (c : Fin m → R) :
     hasseWronskian (Function.update g j (∑ i, c i • g i)) = C (c j) * hasseWronskian g := by
   have h := det_updateCol_sum (of fun k l : Fin m ↦ hasseDeriv k (g l)) j fun i ↦ C (c i)
@@ -294,7 +305,7 @@ theorem hasseWronskian_ne_zero_of_linearIndependent {K : Type*} [Field K] [CharZ
   · exact hlt.le
   · simp [hl]
 
-/-- **The Wronskian criterion.** Over a field of characteristic zero, a family of polynomials is
+/-- *The Wronskian criterion.* Over a field of characteristic zero, a family of polynomials is
 linearly independent if and only if its Hasse Wronskian is nonzero. -/
 theorem linearIndependent_iff_hasseWronskian_ne_zero {K : Type*} [Field K] [CharZero K]
     {g : Fin m → K[X]} : LinearIndependent K g ↔ hasseWronskian g ≠ 0 :=
@@ -303,9 +314,9 @@ theorem linearIndependent_iff_hasseWronskian_ne_zero {K : Type*} [Field K] [Char
 
 /-! ### Degree and multiplicity estimates -/
 
-/-- **The degree estimate for the Hasse Wronskian.** If the Hasse Wronskian of a family
-`g : Fin m → R[X]` is nonzero, then its degree plus `0 + 1 + ⋯ + (m - 1)` is at most the sum of
-the degrees of the `gⱼ`. No hypothesis on the commutative ring `R` is needed. -/
+/-- *The degree estimate for the Hasse Wronskian.* If the Hasse Wronskian of a family
+{lean}`g : Fin m → R[X]` is nonzero, then its degree plus $`0 + 1 + \cdots + (m - 1)` is at most the
+sum of the degrees of the $`g_j`. No hypothesis on the commutative ring {lean}`R` is needed. -/
 theorem natDegree_hasseWronskian_add_sum_le {g : Fin m → R[X]} (hg : hasseWronskian g ≠ 0) :
     (hasseWronskian g).natDegree + ∑ k : Fin m, (k : ℕ) ≤ ∑ j, (g j).natDegree := by
   -- A nonzero term `∏ⱼ D^(σ j) gⱼ` of the Leibniz expansion has every factor nonzero, so
@@ -341,7 +352,7 @@ theorem natDegree_hasseWronskian_add_sum_le {g : Fin m → R[X]} (hg : hasseWron
   omega
 
 /-- The degree of the Hasse Wronskian of a family is at most the sum of the degrees of its
-members. Unlike `Polynomial.natDegree_hasseWronskian_add_sum_le`, this also holds when the
+members. Unlike {name}`Polynomial.natDegree_hasseWronskian_add_sum_le`, this also holds when the
 Hasse Wronskian vanishes. -/
 theorem natDegree_hasseWronskian_le (g : Fin m → R[X]) :
     (hasseWronskian g).natDegree ≤ ∑ j, (g j).natDegree := by
@@ -349,8 +360,8 @@ theorem natDegree_hasseWronskian_le (g : Fin m → R[X]) :
   · simp [hg]
   · exact le_of_add_le_left (natDegree_hasseWronskian_add_sum_le hg)
 
-/-- If `(X - a) ^ n` divides one member of a family of `m` polynomials, then
-`(X - a) ^ (n + 1 - m)` divides its Hasse Wronskian, in every characteristic. -/
+/-- If $`(X - a)^n` divides one member of a family of {lean}`m` polynomials, then
+$`(X - a)^{n + 1 - m}` divides its Hasse Wronskian, in every characteristic. -/
 theorem X_sub_C_pow_add_one_sub_dvd_hasseWronskian {g : Fin m → R[X]} {a : R} {n : ℕ}
     {j : Fin m} (h : (X - C a) ^ n ∣ g j) : (X - C a) ^ (n + 1 - m) ∣ hasseWronskian g := by
   -- Every entry `Dᵏ gⱼ`, `k < m`, of the column of `gⱼ` is divisible by `(X - a) ^ (n - k)`.
@@ -370,8 +381,8 @@ section Basis
 
 variable {V : Submodule R R[X]}
 
-/-- The Hasse Wronskians of two bases of a space `V` of polynomials differ by the determinant of
-the change of basis, a unit of `R`. -/
+/-- The Hasse Wronskians of two bases of a space {lean}`V` of polynomials differ by the determinant
+of the change of basis, a unit of {lean}`R`. -/
 theorem hasseWronskian_basis_eq_C_det_mul (b b' : Module.Basis (Fin m) R V) :
     hasseWronskian (fun j ↦ (b' j : R[X])) =
       C (b.det b') * hasseWronskian fun j ↦ (b j : R[X]) := by
@@ -383,16 +394,16 @@ theorem hasseWronskian_basis_eq_C_det_mul (b b' : Module.Basis (Fin m) R V) :
 
 variable [IsDomain R]
 
-/-- Over an integral domain, the root multiplicity of the Hasse Wronskian of a basis of a space `V`
-of polynomials at any point does not depend on the basis. -/
+/-- Over an integral domain, the root multiplicity of the Hasse Wronskian of a basis of a space
+{lean}`V` of polynomials at any point does not depend on the basis. -/
 theorem rootMultiplicity_hasseWronskian_basis (b b' : Module.Basis (Fin m) R V) (a : R) :
     (hasseWronskian fun j ↦ (b' j : R[X])).rootMultiplicity a =
       (hasseWronskian fun j ↦ (b j : R[X])).rootMultiplicity a := by
   rw [hasseWronskian_basis_eq_C_det_mul b b', rootMultiplicity_C_mul (b.isUnit_det b').ne_zero]
 
-/-- Let `V` be a space of polynomials over an integral domain with a basis `b` of `m` elements. If a
-nonzero `f ∈ V` vanishes to order `μ` at `a`, then `(X - a) ^ (μ + 1 - m)` divides the Hasse
-Wronskian of `b`, in every characteristic. -/
+/-- Let {lean}`V` be a space of polynomials over an integral domain with a basis {lean}`b` of
+{lean}`m` elements. If a nonzero $`f \in V` vanishes to order $`\mu` at {lean}`a`, then
+$`(X - a)^{\mu + 1 - m}` divides the Hasse Wronskian of {lean}`b`, in every characteristic. -/
 theorem X_sub_C_pow_rootMultiplicity_add_one_sub_dvd_hasseWronskian
     (b : Module.Basis (Fin m) R V) {f : V} (hf : f ≠ 0) (a : R) :
     (X - C a) ^ ((f : R[X]).rootMultiplicity a + 1 - m) ∣
@@ -415,9 +426,9 @@ theorem X_sub_C_pow_rootMultiplicity_add_one_sub_dvd_hasseWronskian
 
 variable {K : Type*} [Field K] [CharZero K] {V : Submodule K K[X]}
 
-/-- Over a field of characteristic zero, if a nonzero member `f` of a space `V` of polynomials with
-a basis `b` of `m` elements vanishes to order `μ` at `a`, then the Hasse Wronskian of `b` vanishes
-to order at least `μ + 1 - m` at `a`. -/
+/-- Over a field of characteristic zero, if a nonzero member {lean}`f` of a space {lean}`V` of
+polynomials with a basis {lean}`b` of {lean}`m` elements vanishes to order $`\mu` at {lean}`a`, then
+the Hasse Wronskian of {lean}`b` vanishes to order at least $`\mu + 1 - m` at {lean}`a`. -/
 theorem rootMultiplicity_add_one_sub_le_rootMultiplicity_hasseWronskian
     (b : Module.Basis (Fin m) K V) {f : V} (hf : f ≠ 0) (a : K) :
     (f : K[X]).rootMultiplicity a + 1 - m ≤
@@ -426,10 +437,10 @@ theorem rootMultiplicity_add_one_sub_le_rootMultiplicity_hasseWronskian
     (b.linearIndependent.map' V.subtype V.ker_subtype))).mpr
       (X_sub_C_pow_rootMultiplicity_add_one_sub_dvd_hasseWronskian b hf a)
 
-/-- **The multiplicity estimate for a space of polynomials.** Let `V` be a space of polynomials
-over a field of characteristic zero with a basis `b` of `m` elements. If at each point `a` of a
-finite set `S` some nonzero `f a ∈ V` vanishes to order `μₐ`, then the excesses `μₐ + 1 - m` sum
-to at most the degree of the Hasse Wronskian of `b`. -/
+/-- *The multiplicity estimate for a space of polynomials.* Let {lean}`V` be a space of polynomials
+over a field of characteristic zero with a basis {lean}`b` of {lean}`m` elements. If at each point
+$`a` of a finite set {lean}`S` some nonzero $`f a \in V` vanishes to order $`\mu_a`, then the
+excesses $`\mu_a + 1 - m` sum to at most the degree of the Hasse Wronskian of {lean}`b`. -/
 theorem sum_rootMultiplicity_add_one_sub_le_natDegree_hasseWronskian
     (b : Module.Basis (Fin m) K V) {S : Finset K} {f : K → V} (hf : ∀ a ∈ S, f a ≠ 0) :
     ∑ a ∈ S, ((f a : K[X]).rootMultiplicity a + 1 - m) ≤

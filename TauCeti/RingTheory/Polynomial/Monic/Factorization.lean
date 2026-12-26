@@ -14,36 +14,40 @@ public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import Mathlib.Algebra.Polynomial.BigOperators
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.RingTheory.UniqueFactorizationDomain.SubsetProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squarefree monic polynomials are products of distinct monic irreducibles
 
-Over a domain `R` with a normalization monoid, such as `ℤ`, whose polynomial ring has unique
-factorization, a squarefree monic polynomial is the product of a finite set of monic irreducible
-polynomials. The set is that of its normalized irreducible factors: a normalized divisor of a
-monic polynomial is monic, because its leading coefficient is a normalized unit.
+Over a domain $`R` with a normalization monoid, such as $`\mathbb{Z}`, whose polynomial ring has
+unique factorization, a squarefree monic polynomial is the product of a finite set of monic
+irreducible polynomials. The set is that of its normalized irreducible factors: a normalized divisor
+of a monic polynomial is monic, because its leading coefficient is a normalized unit.
 
-A nonzero discriminant gives squarefreeness (`Polynomial.Monic.squarefree_of_discr_ne_zero`).
-For monic `f : ℤ[X]` with `disc f ≠ 0` this is the first step in reducing statements about a
-reducible `f` to its irreducible factors. The factors are irreducible in `ℤ[X]`, and so, being
-monic, also over `ℚ` by Gauss's lemma.
+A nonzero discriminant gives squarefreeness ({name}`Polynomial.Monic.squarefree_of_discr_ne_zero`).
+For monic $`f : \mathbb{Z}[X]` with $`\operatorname{disc}(f) \ne 0` this is the first step in
+reducing statements about a reducible $`f` to its irreducible factors. The factors are irreducible
+in $`\mathbb{Z}[X]`, and so, being monic, also over $`\mathbb{Q}` by Gauss's lemma.
 
 ## Main results
 
-* `Polynomial.Monic.monic_of_mem_normalizedFactors`: a normalized irreducible factor of a monic
-  polynomial is monic.
-* `Polynomial.Monic.prod_toFinset_normalizedFactors_of_squarefree`: a squarefree monic
+* {forward}`Polynomial.Monic.monic_of_mem_normalizedFactors`: a normalized irreducible factor of a
+  monic polynomial is monic.
+* {forward}`Polynomial.Monic.prod_toFinset_normalizedFactors_of_squarefree`: a squarefree monic
   polynomial is the product of its distinct normalized irreducible factors.
-* `Polynomial.Monic.exists_finset_prod_eq_of_squarefree`: a squarefree monic polynomial is the
-  product of a finite set of monic irreducible polynomials.
-* `Polynomial.Monic.exists_finset_prod_eq_of_discr_ne_zero`: the same conclusion for a monic
-  polynomial with nonzero discriminant.
-* `Polynomial.natDegree_eq_sum_mul_count_normalizedFactors`: the degree of a polynomial is
+* {forward}`Polynomial.Monic.exists_finset_prod_eq_of_squarefree`: a squarefree monic polynomial is
+  the product of a finite set of monic irreducible polynomials.
+* {forward}`Polynomial.Monic.exists_finset_prod_eq_of_discr_ne_zero`: the same conclusion for a
+  monic polynomial with nonzero discriminant.
+* {forward}`Polynomial.natDegree_eq_sum_mul_count_normalizedFactors`: the degree of a polynomial is
   the sum of the degrees of its normalized factors, counted with multiplicity.
-* `TauCeti.Polynomial.sum_finsuppAntidiag_eq_sum_monicsOfDegree`: over a finite field, the monic
-  polynomials of degree `n` whose normalized factors lie in a finite set `S` of monic irreducibles
-  are the products `∏_{P ∈ S} P ^ (l P / deg P)` for the exponent vectors `l` on `S` with
-  `∑ l = n` and `deg P ∣ l P`, so a sum over these polynomials is a sum over such `l`.
+* {forward}`TauCeti.Polynomial.sum_finsuppAntidiag_eq_sum_monicsOfDegree`: over a finite field, the
+  monic polynomials of degree $`n` whose normalized factors lie in a finite set $`S` of monic
+  irreducibles are the products $`\prod_{P \in S} P^{l P / \deg P}` for the exponent vectors $`l` on
+  $`S` with $`\sum l = n` and $`\deg P \mid l P`, so a sum over these polynomials is a sum over such
+  $`l`.
 -/
 
 public section
@@ -89,16 +93,16 @@ theorem exists_finset_prod_eq_of_squarefree (hf : f.Monic) (hsq : Squarefree f) 
   rw [Multiset.mem_toFinset] at hg
   exact ⟨monic_of_mem_normalizedFactors hf hg, irreducible_of_normalized_factor g hg⟩
 
-/-- A monic polynomial with nonzero discriminant is the product of a finite set of monic
-irreducible polynomials. Over `ℤ` this is the factorization of a monic `f` with `disc f ≠ 0`
-into distinct monic irreducible factors. -/
+/-- A monic polynomial with nonzero discriminant is the product of a finite set of monic irreducible
+polynomials. Over $`\mathbb{Z}` this is the factorization of a monic {lean}`f` with
+$`\operatorname{disc}(f) \ne 0` into distinct monic irreducible factors. -/
 theorem exists_finset_prod_eq_of_discr_ne_zero (hf : f.Monic) (hd : f.discr ≠ 0) :
     ∃ s : Finset R[X], (∀ g ∈ s, g.Monic ∧ Irreducible g) ∧ ∏ g ∈ s, g = f :=
   hf.exists_finset_prod_eq_of_squarefree (hf.squarefree_of_discr_ne_zero hd)
 
-/-- A polynomial `f` whose normalized factors lie in a finite set `S` has degree
-`∑ g ∈ S, deg g · m g`, where `m g` is the number of times that `g` occurs as a normalized
-factor. -/
+/-- A polynomial {lean}`f` whose normalized factors lie in a finite set {lean}`S` has degree
+$`\sum_{g \in S} \deg g \cdot m(g)`, where $`m(g)` is the number of times that $`g` occurs as a
+normalized factor. -/
 theorem _root_.Polynomial.natDegree_eq_sum_mul_count_normalizedFactors [DecidableEq R[X]]
     (f : R[X]) {S : Finset R[X]} (hS : (normalizedFactors f).toFinset ⊆ S) :
     f.natDegree = ∑ g ∈ S, g.natDegree * (normalizedFactors f).count g := by
@@ -241,11 +245,11 @@ end MonicFactors
 
 variable {F : Type*} [Field F] [Finite F] [DecidableEq F]
 
-/-- **Factorization over a finite set of monic irreducibles.** Let `S` be a finite set of monic
-irreducible polynomials over a finite field. Then `l ↦ ∏_{P ∈ S} P ^ (l P / deg P)` is a bijection
-from the `l : F[X] →₀ ℕ` on `S` with `∑_{P ∈ S} l P = n` and `deg P ∣ l P` to the monic
-polynomials of degree `n` whose normalized factors lie in `S`. So a sum of `w` over these
-polynomials is a sum over such `l`. -/
+/-- *Factorization over a finite set of monic irreducibles.* Let {lean}`S` be a finite set of monic
+irreducible polynomials over a finite field. Then $`l \mapsto \prod_{P \in S} P^{l P / \deg P}` is a
+bijection from the $`l` of type {lean}`F[X] →₀ ℕ` on {lean}`S` with $`\sum_{P \in S} l P = n` and
+$`\deg P \mid l P` to the monic polynomials of degree {lean}`n` whose normalized factors lie in
+{lean}`S`. So a sum of {lean}`w` over these polynomials is a sum over such $`l`. -/
 theorem sum_finsuppAntidiag_eq_sum_monicsOfDegree {M : Type*} [AddCommMonoid M]
     {S : Finset F[X]} (hS : ∀ P ∈ S, P.Monic ∧ Irreducible P) (n : ℕ) (w : F[X] → M) :
     ∑ l ∈ (S.finsuppAntidiag n).filter (fun l ↦ ∀ P ∈ S, P.natDegree ∣ l P),

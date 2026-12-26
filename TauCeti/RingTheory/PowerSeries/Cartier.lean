@@ -10,37 +10,42 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 import TauCeti.Data.Nat.Carry
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier operators on power series
 
-The Cartier operator of modulus `q` and index `r` selects coefficients at the indices
-`q * n + r`. It is linear in the series. For an actual residue `r < q`, it commutes with
-multiplication by an expanded series, and the expanded Cartier components reconstruct the
-original series; the residue-zero component undoes the expansion. The Cartier components of a
-product are sums of products of components whose residues add up to the given residue, shifted
-by `X` when the residues carry; for modulus `2` this is the product formula for even and odd
-parts. A Cartier component of a product vanishes when no two exponents with nonzero coefficients
-add up to an index it selects (`cartier_mul_eq_zero_of_forall`). Rescaling the variable by `a`
-rescales each Cartier component, so the odd part of `F(-X) F(X)` vanishes. Over a finite field,
-expansion by its cardinality is the Frobenius power, so these identities give the usual Cartier
-identities used in residue averaging. Since the `j`-th iterate of that expansion is the
-`q ^ j`-th power map (`FiniteField.PowerSeries.expand_card_pow_apply`), for a set `T` of series
-stable under the Cartier operators of modulus `q = |K|`, the powers `h ^ q ^ j` with `h ∈ T` lie
-in the `K[X]`-span of the powers `g ^ q ^ m` with `g ∈ T` whenever `j ≤ m`; this is the
-linear-algebra step of the proof of Christol's theorem.
-A series whose coefficients vanish away from the multiples of the modulus is the expansion of
-its residue-zero Cartier component; in prime characteristic this applies to a series with zero
-derivative. Over a commutative ring, the powers `(1 + X) ^ i` with `i < q` play the role of the
-`X ^ i`: every series is uniquely `∑ i < q, (1 + X) ^ i * b i (X ^ q)`
-(`exists_sum_one_add_X_pow_mul_expand`, `eq_zero_of_sum_one_add_X_pow_mul_expand_eq_zero`), by
-the binomial change of basis between `X ^ r` and `(1 + X) ^ i`.
+The Cartier operator of modulus $`q` and index $`r` selects coefficients at the indices
+$`q \cdot n + r`. It is linear in the series. For an actual residue $`r < q`, it commutes with
+multiplication by an expanded series, and the expanded Cartier components reconstruct the original
+series; the residue-zero component undoes the expansion. The Cartier components of a product are
+sums of products of components whose residues add up to the given residue, shifted by $`X` when the
+residues carry; for modulus $`2` this is the product formula for even and odd parts. A Cartier
+component of a product vanishes when no two exponents with nonzero coefficients add up to an index
+it selects
+({forward (full := PowerSeries.cartier_mul_eq_zero_of_forall)}`cartier_mul_eq_zero_of_forall`).
+Rescaling the variable by $`a` rescales each Cartier component, so the odd part of $`F(-X) F(X)`
+vanishes. Over a finite field, expansion by its cardinality is the Frobenius power, so these
+identities give the usual Cartier identities used in residue averaging. Since the $`j`-th iterate of
+that expansion is the $`q^j`-th power map ({name}`FiniteField.PowerSeries.expand_card_pow_apply`),
+for a set $`T` of series stable under the Cartier operators of modulus $`q = |K|`, the powers
+$`h^{q^j}` with $`h \in T` lie in the $`K[X]`-span of the powers $`g^{q^m}` with $`g \in T` whenever
+$`j \le m`; this is the linear-algebra step of the proof of Christol's theorem. A series whose
+coefficients vanish away from the multiples of the modulus is the expansion of its residue-zero
+Cartier component; in prime characteristic this applies to a series with zero derivative. Over a
+commutative ring, the powers $`(1 + X)^i` with $`i < q` play the role of the $`X^i`: every series is
+uniquely $`\sum_{i < q} (1 + X)^i \, b_i(X^q)`
+({forward (full := PowerSeries.exists_sum_one_add_X_pow_mul_expand)}`exists_sum_one_add_X_pow_mul_expand`,
+{forward (full := PowerSeries.eq_zero_of_sum_one_add_X_pow_mul_expand_eq_zero)}`eq_zero_of_sum_one_add_X_pow_mul_expand_eq_zero`),
+by the binomial change of basis between $`X^r` and $`(1 + X)^i`.
 
 The definition and finite-field multiplication identity follow Section 3, definition and
-Proposition 4, of Rowland–Stipulanti–Yassawi, *An elementary proof of Bridy's theorem*
-(<https://arxiv.org/html/2308.10977v2>). The substitution identities use Mathlib's
-`PowerSeries.expand`; the finite-field specializations use
-`FiniteField.PowerSeries.expand_card`.
+Proposition 4, of Rowland–Stipulanti–Yassawi, _An elementary proof of Bridy's theorem_
+({url}`https://arxiv.org/html/2308.10977v2`). The substitution identities use Mathlib's
+{name}`PowerSeries.expand`; the finite-field specializations use
+{name}`FiniteField.PowerSeries.expand_card`.
 -/
 
 public section
@@ -51,8 +56,8 @@ section Semiring
 
 variable (R : Type*) [Semiring R]
 
-/-- The Cartier operator selects the coefficients at `q * n + r`. It is defined for every
-index `r`; the multiplication identities require `r < q`. -/
+/-- The Cartier operator selects the coefficients at $`q \cdot n + r`. It is defined for every
+index {lean}`r`; the multiplication identities require $`r < q`. -/
 noncomputable def cartier (q r : ℕ) : PowerSeries R →ₗ[R] PowerSeries R where
   toFun F := mk fun n ↦ F.coeff (q * n + r)
   map_add' F G := by ext n; simp
@@ -85,8 +90,8 @@ theorem cartier_one_zero : cartier R 1 0 = LinearMap.id := by
   ext F n
   simp
 
-/-- At nonzero modulus, the Cartier components of `1` vanish except at residue zero. This
-holds even when `r` lies outside the residue range. -/
+/-- At nonzero modulus, the Cartier components of $`1` vanish except at residue zero. This
+holds even when {lean}`r` lies outside the residue range. -/
 @[simp]
 theorem cartier_one (q r : ℕ) (hq : q ≠ 0) :
     cartier R q r 1 = if r = 0 then 1 else 0 := by
@@ -109,15 +114,15 @@ theorem cartier_monomial (q r m : ℕ) (hr : r < q) (a : R) :
   simp only [coeff_cartier, coeff_monomial, hn]
   split_ifs <;> simp_all [coeff_monomial]
 
-/-- The modulus-one Cartier operator of index `k` is a left inverse to multiplication
-by `X ^ k`. -/
+/-- The modulus-one Cartier operator of index {lean}`k` is a left inverse to multiplication
+by $`X^k`. -/
 @[simp]
 theorem cartier_one_comp_mulLeft_X_pow {R : Type*} [CommSemiring R] (k : ℕ) :
     cartier R 1 k ∘ₗ LinearMap.mulLeft R (X ^ k : R⟦X⟧) = LinearMap.id :=
   LinearMap.ext fun a ↦ by ext n; simp [coeff_X_pow_mul']
 
-/-- Multiplication by `X ^ s` with `r < s ≤ q + r` carries the index-`r` Cartier component of
-modulus `q` to `X` times the component of index `q + r - s`. -/
+/-- Multiplication by $`X^s` with $`r < s \le q + r` carries the index-{lean}`r` Cartier component
+of modulus {lean}`q` to {name}`X` times the component of index $`q + r - s`. -/
 theorem cartier_X_pow_mul (q r s : ℕ) (hrs : r < s) (hsq : s ≤ q + r) (F : PowerSeries R) :
     cartier R q r (X ^ s * F) = X * cartier R q (q + r - s) F := by
   ext n
@@ -128,7 +133,7 @@ theorem cartier_X_pow_mul (q r s : ℕ) (hrs : r < s) (hsq : s ≤ q + r) (F : P
     rw [Nat.mul_succ, show q * n + q + r - s = q * n + (q + r - s) by omega]
 
 /-- At nonzero modulus, a Cartier operator sends a polynomial to a polynomial whose degree is at
-most the original degree divided by the modulus. This holds for every index `r`. -/
+most the original degree divided by the modulus. This holds for every index {lean}`r`. -/
 theorem exists_cartier_coe_polynomial_eq (q r : ℕ) (hq : q ≠ 0) (P : Polynomial R) :
     ∃ P' : Polynomial R, P'.natDegree ≤ P.natDegree / q ∧ cartier R q r (P : R⟦X⟧) = P' := by
   classical
@@ -146,9 +151,9 @@ theorem exists_cartier_coe_polynomial_eq (q r : ℕ) (hq : q ≠ 0) (P : Polynom
     have := (Nat.div_lt_iff_lt_mul (Nat.pos_of_ne_zero hq)).mp hlt
     nlinarith
 
-/-- **Cartier components of a product.** At an actual residue `r`, the Cartier component of
-`F * G` collects the products of the components of `F` and `G` whose residues add up to `r`
-modulo `q`, shifted by `X` when the residues carry past `q`. -/
+/-- *Cartier components of a product.* At an actual residue {lean}`r`, the Cartier component of
+$`F \cdot G` collects the products of the components of {lean}`F` and {lean}`G` whose residues add
+up to {lean}`r` modulo {lean}`q`, shifted by {name}`X` when the residues carry past {lean}`q`. -/
 theorem cartier_mul (q r : ℕ) (hr : r < q) (F G : PowerSeries R) :
     cartier R q r (F * G) = ∑ a ∈ Finset.range q, ∑ b ∈ Finset.range q,
       if (a + b) % q = r then X ^ ((a + b) / q) * (cartier R q a F * cartier R q b G)
@@ -202,22 +207,22 @@ theorem cartier_mul (q r : ℕ) (hr : r < q) (F G : PowerSeries R) :
         (hc ((key p hp).2 ▸ Nat.le_add_left _ _)).elim
   · exact Finset.sum_eq_zero fun p hp ↦ (hab (key p hp).1).elim
 
-/-- The even part of a product: writing `F(X) = F₀(X²) + X F₁(X²)` and similarly for `G`, the
-even part of `F * G` is `F₀ G₀ + X F₁ G₁`. -/
+/-- The even part of a product: writing $`F(X) = F_0(X^2) + X F_1(X^2)` and similarly for {lean}`G`,
+the even part of $`F \cdot G` is $`F_0 G_0 + X F_1 G_1`. -/
 theorem cartier_two_zero_mul (F G : PowerSeries R) :
     cartier R 2 0 (F * G) =
       cartier R 2 0 F * cartier R 2 0 G + X * (cartier R 2 1 F * cartier R 2 1 G) := by
   simp [cartier_mul 2 0 two_pos, Finset.sum_range_succ]
 
-/-- The odd part of a product: writing `F(X) = F₀(X²) + X F₁(X²)` and similarly for `G`, the
-odd part of `F * G` is `F₀ G₁ + F₁ G₀`. -/
+/-- The odd part of a product: writing $`F(X) = F_0(X^2) + X F_1(X^2)` and similarly for {lean}`G`,
+the odd part of $`F \cdot G` is $`F_0 G_1 + F_1 G_0`. -/
 theorem cartier_two_one_mul (F G : PowerSeries R) :
     cartier R 2 1 (F * G) =
       cartier R 2 0 F * cartier R 2 1 G + cartier R 2 1 F * cartier R 2 0 G := by
   simp [cartier_mul 2 1 one_lt_two, Finset.sum_range_succ]
 
-/-- The Cartier operator extracting the exponents `q n + r` kills `F G` when no pair of exponents
-`i + j = q n + r` carries nonzero coefficients of both `F` and `G`. -/
+/-- The Cartier operator extracting the exponents $`q n + r` kills {lean}`F * G` when no pair of
+exponents $`i + j = q n + r` carries nonzero coefficients of both {lean}`F` and {lean}`G`. -/
 theorem cartier_mul_eq_zero_of_forall {q r : ℕ} {F G : PowerSeries R}
     (h : ∀ i j n, i + j = q * n + r → coeff i F ≠ 0 → coeff j G ≠ 0 → False) :
     cartier R q r (F * G) = 0 := by
@@ -234,8 +239,8 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Rescaling the variable by `a` multiplies the Cartier component of modulus `q` and index `r`
-by `a ^ r` and rescales it by `a ^ q`. -/
+/-- Rescaling the variable by {lean}`a` multiplies the Cartier component of modulus {lean}`q` and
+index {lean}`r` by $`a^r` and rescales it by $`a^q`. -/
 theorem cartier_rescale (q r : ℕ) (a : R) (F : PowerSeries R) :
     cartier R q r (rescale a F) = a ^ r • rescale (a ^ q) (cartier R q r F) := by
   ext n
@@ -281,8 +286,8 @@ theorem cartier_expand_mul (q r : ℕ) (hq : q ≠ 0) (hr : r < q)
   · intro ij _ _
     simp [coeff_cartier]
 
-/-- The residue-zero Cartier operator is a left inverse of the expansion `X ↦ X ^ q`: selecting
-the coefficients at the multiples of `q` undoes spreading them out to those multiples. -/
+/-- The residue-zero Cartier operator is a left inverse of the expansion $`X \mapsto X^q`: selecting
+the coefficients at the multiples of {lean}`q` undoes spreading them out to those multiples. -/
 @[simp]
 theorem cartier_expand (q : ℕ) (hq : q ≠ 0) (F : PowerSeries R) :
     cartier R q 0 (expand q hq F) = F := by
@@ -320,8 +325,8 @@ theorem sum_X_pow_mul_expand_cartier (q : ℕ) (hq : q ≠ 0) (F : PowerSeries R
   · intro hnot
     exact (hnot (Finset.mem_range.mpr (Nat.mod_lt n hq'))).elim
 
-/-- The series `mk f` is the sum over residues `r < q` of `X ^ r` times the expanded series of
-the section `n ↦ f (q * n + r)`. -/
+/-- The series {lean}`mk f` is the sum over residues $`r < q` of $`X^r` times the expanded series of
+the section $`n \mapsto f(q n + r)`. -/
 theorem mk_eq_sum_X_pow_mul_expand (q : ℕ) (hq : q ≠ 0) (f : ℕ → R) :
     mk f = ∑ r ∈ Finset.range q, X ^ r * expand q hq (mk fun n ↦ f (q * n + r)) := by
   conv_lhs => rw [sum_X_pow_mul_expand_cartier q hq (mk f)]
@@ -330,26 +335,26 @@ theorem mk_eq_sum_X_pow_mul_expand (q : ℕ) (hq : q ≠ 0) (f : ℕ → R) :
   ext n
   simp
 
-/-- The even part of `F(-X)` is the even part of `F`, evaluated at `X`. -/
+/-- The even part of $`F(-X)` is the even part of {lean}`F`, evaluated at {name}`X`. -/
 @[simp]
 theorem cartier_two_zero_rescale_neg_one (F : PowerSeries R) :
     cartier R 2 0 (rescale (-1) F) = cartier R 2 0 F := by
   simp [cartier_rescale]
 
-/-- The odd part of `F(-X)` is minus the odd part of `F`. -/
+/-- The odd part of $`F(-X)` is minus the odd part of {lean}`F`. -/
 @[simp]
 theorem cartier_two_one_rescale_neg_one (F : PowerSeries R) :
     cartier R 2 1 (rescale (-1) F) = -cartier R 2 1 F := by
   simp [cartier_rescale]
 
-/-- The product `F(-X) F(X)` is even: its odd part vanishes. -/
+/-- The product $`F(-X) F(X)` is even: its odd part vanishes. -/
 @[simp]
 theorem cartier_two_one_rescale_neg_one_mul_self (F : PowerSeries R) :
     cartier R 2 1 (rescale (-1) F * F) = 0 := by
   rw [cartier_two_one_mul, cartier_two_zero_rescale_neg_one, cartier_two_one_rescale_neg_one]
   ring
 
-/-- A series whose coefficients vanish away from the multiples of `q` is the expansion of its
+/-- A series whose coefficients vanish away from the multiples of {lean}`q` is the expansion of its
 residue-zero Cartier component. -/
 theorem expand_cartier_zero_of_coeff_eq_zero (q : ℕ) (hq : q ≠ 0) {F : PowerSeries R}
     (hF : ∀ n, ¬ q ∣ n → F.coeff n = 0) : expand q hq (cartier R q 0 F) = F := by
@@ -359,7 +364,7 @@ theorem expand_cartier_zero_of_coeff_eq_zero (q : ℕ) (hq : q ≠ 0) {F : Power
     simp
   · rw [coeff_expand_of_not_dvd _ _ _ hn, hF n hn]
 
-/-- Every Cartier component of modulus `q` of a power `(1 + X) ^ i` with `i < q` is a constant
+/-- Every Cartier component of modulus {lean}`q` of a power $`(1 + X)^i` with $`i < q` is a constant
 binomial coefficient. -/
 theorem cartier_one_add_X_pow {q i : ℕ} (j : ℕ) (hi : i < q) :
     cartier R q j ((1 + X) ^ i) = C (i.choose j : R) := by
@@ -372,14 +377,14 @@ theorem cartier_one_add_X_pow {q i : ℕ} (j : ℕ) (hi : i < q) :
   · rw [Nat.choose_eq_zero_of_lt (by nlinarith)]
     simp [hn.ne']
 
-/-- The Cartier component of index `j` of `(1 + X) ^ i * g (X ^ q)`, for `i < q`, is the binomial
-coefficient times `g`. -/
+/-- The Cartier component of index {lean}`j` of $`(1 + X)^i \, g(X^q)`, for $`i < q`, is the
+binomial coefficient times {lean}`g`. -/
 theorem cartier_one_add_X_pow_mul_expand {q i j : ℕ} (hq : q ≠ 0) (hi : i < q) (hj : j < q)
     (g : R⟦X⟧) :
     cartier R q j ((1 + X) ^ i * expand q hq g) = C (i.choose j : R) * g := by
   rw [mul_comm, cartier_expand_mul q j hq hj, cartier_one_add_X_pow j hi, mul_comm]
 
-/-- A power of `X` below `q` is a combination of the powers `(1 + X) ^ i`, `i < q`, with
+/-- A power of {name}`X` below {lean}`q` is a combination of the powers $`(1 + X)^i`, $`i < q`, with
 binomial coefficients. -/
 theorem X_pow_eq_sum_one_add_X_pow {q r : ℕ} (hr : r < q) :
     (X : R⟦X⟧) ^ r =
@@ -394,8 +399,8 @@ theorem X_pow_eq_sum_one_add_X_pow {q r : ℕ} (hr : r < q) :
   simp only [map_mul, map_pow, map_neg, map_one, map_natCast]
   ring
 
-/-- **Existence of expanded coordinates.** Over any commutative ring, every power series is
-`∑ i < q, (1 + X) ^ i * b i (X ^ q)` for some series `b i`. -/
+/-- *Existence of expanded coordinates.* Over any commutative ring, every power series is
+$`\sum_{i < q} (1 + X)^i \, b_i(X^q)` for some series $`b_i`. -/
 theorem exists_sum_one_add_X_pow_mul_expand (q : ℕ) (hq : q ≠ 0) (g : R⟦X⟧) :
     ∃ b : Fin q → R⟦X⟧, ∑ i : Fin q, (1 + X) ^ (i : ℕ) * expand q hq (b i) = g := by
   refine ⟨fun i ↦ ∑ r ∈ Finset.range q,
@@ -409,8 +414,8 @@ theorem exists_sum_one_add_X_pow_mul_expand (q : ℕ) (hq : q ≠ 0) (g : R⟦X�
   simp only [map_mul]
   ring
 
-/-- The Cartier components of an expanded combination: the component of index `j < q` of
-`∑ i < q, (1 + X) ^ i * b i (X ^ q)` is `∑ i, choose i j * b i`. -/
+/-- The Cartier components of an expanded combination: the component of index $`j < q` of
+$`\sum_{i < q} (1 + X)^i \, b_i(X^q)` is $`\sum_i \binom{i}{j} b_i`. -/
 theorem cartier_sum_one_add_X_pow_mul_expand {q j : ℕ} (hq : q ≠ 0) (hj : j < q)
     (b : Fin q → R⟦X⟧) :
     cartier R q j (∑ i : Fin q, (1 + X) ^ (i : ℕ) * expand q hq (b i)) =
@@ -418,8 +423,8 @@ theorem cartier_sum_one_add_X_pow_mul_expand {q j : ℕ} (hq : q ≠ 0) (hj : j 
   rw [map_sum]
   exact Finset.sum_congr rfl fun i _ ↦ cartier_one_add_X_pow_mul_expand hq i.isLt hj (b i)
 
-/-- **Uniqueness of expanded coordinates.** Over any commutative ring, if
-`∑ i < q, (1 + X) ^ i * b i (X ^ q) = 0`, then every `b i` vanishes. -/
+/-- *Uniqueness of expanded coordinates.* Over any commutative ring, if
+$`\sum_{i < q} (1 + X)^i \, b_i(X^q) = 0`, then every $`b_i` vanishes. -/
 theorem eq_zero_of_sum_one_add_X_pow_mul_expand_eq_zero {q : ℕ} (hq : q ≠ 0)
     {b : Fin q → R⟦X⟧} (hb : ∑ i : Fin q, (1 + X) ^ (i : ℕ) * expand q hq (b i) = 0) : b = 0 := by
   have hc (j : Fin q) : ∑ i : Fin q, C ((i : ℕ).choose j : R) * b i = 0 := by
@@ -467,16 +472,17 @@ theorem cartier_pow_card_mul (r : ℕ) (hr : r < Fintype.card K) (F G : PowerSer
   exact cartier_expand_mul _ _ Fintype.card_ne_zero hr F G
 
 /-- Over a finite field, a series is the sum of the cardinality powers of its Cartier
-components multiplied by the corresponding powers of `X`. -/
+components multiplied by the corresponding powers of {name}`X`. -/
 theorem eq_sum_X_pow_mul_cartier_pow (F : PowerSeries K) :
     F = ∑ r ∈ Finset.range (Fintype.card K),
       X ^ r * (cartier K (Fintype.card K) r F) ^ Fintype.card K := by
   simpa only [FiniteField.PowerSeries.expand_card] using
     sum_X_pow_mul_expand_cartier (Fintype.card K) Fintype.card_ne_zero F
 
-/-- Over a finite field `K` with `q` elements, let `T` be a set of power series that is stable under
-the Cartier operators `cartier K q r` with `r < q`. For `h ∈ T` and `j ≤ m`, the power `h ^ q ^ j`
-lies in the `K[X]`-span of the powers `g ^ q ^ m` with `g ∈ T`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, let {lean}`T` be a set of power series that is
+stable under the Cartier operators {name}`PowerSeries.cartier` over $`K` of modulus $`q` and index
+$`r` with $`r < q`. For $`h \in T` and $`j \le m`, the power $`h^{q^j}` lies in the $`K[X]`-span of
+the powers $`g^{q^m}` with $`g \in T`. -/
 theorem pow_card_pow_mem_span_of_cartier_stable {T : Set (PowerSeries K)}
     (hTq : ∀ h ∈ T, ∀ r < Fintype.card K, cartier K (Fintype.card K) r h ∈ T) {h : PowerSeries K}
     (hh : h ∈ T) {j m : ℕ} (hjm : j ≤ m) :

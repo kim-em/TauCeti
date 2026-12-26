@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Polynomial.Taylor
 
+set_option doc.verso true
+
 /-!
 # Discriminants under changes of root coordinate
 
@@ -22,18 +24,18 @@ of the original polynomial at that center. In a polynomial family this is useful
 the original leading coefficient vanishes upon specialization. Reversal is taken at the
 formal degree before specialization; it must not be recomputed at a smaller fiber degree.
 
-Combined with integral normalization, reversal at a nonroot `a` turns any polynomial into a monic
+Combined with integral normalization, reversal at a nonroot $`a` turns any polynomial into a monic
 polynomial over the same ring whose discriminant is that of the original polynomial times a power
-of its value at `a`.
+of its value at $`a`.
 
 The identities include repeated roots and constant polynomials. No separability or
 characteristic-zero hypothesis is needed.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), Sections 2–3 (delineability).
-* S. Lang, *Algebra*, third edition, Chapter IV, §8 (discriminants and root products).
+* S. Lang, _Algebra_, third edition, Chapter IV, §8 (discriminants and root products).
 -/
 
 public section
@@ -189,7 +191,7 @@ theorem discr_reverse (f : R[X]) (h0 : f.coeff 0 ≠ 0) : f.reverse.discr = f.di
 
 /-- Specializing a reversal taken at the formal degree preserves the formal discriminant
 whenever the specialized constant coefficient is nonzero. The original polynomial may
-drop degree under `φ`; the reversed polynomial retains its degree. -/
+drop degree under {lean}`φ`; the reversed polynomial retains its degree. -/
 @[simp]
 theorem discr_map_reverse {S : Type*} [CommRing S] (f : R[X]) (φ : R →+* S)
     (h0 : φ (f.coeff 0) ≠ 0) : (f.reverse.map φ).discr = φ f.discr := by
@@ -202,25 +204,26 @@ theorem discr_map_reverse {S : Type*} [CommRing S] (f : R[X]) (φ : R →+* S)
     exact h0
   rw [discr_map_of_natDegree_eq φ hmapdeg, discr_reverse f h0f]
 
-/-- Translating the root coordinate to a nonroot `a` and reversing at the formal degree keeps
+/-- Translating the root coordinate to a nonroot {lean}`a` and reversing at the formal degree keeps
 the degree. -/
 theorem natDegree_reverse_comp_X_add_C (f : R[X]) {a : R} (h : f.eval a ≠ 0) :
     (f.comp (X + C a)).reverse.natDegree = f.natDegree := by
   rw [← taylor_apply, reverse_natDegree, natTrailingDegree_eq_zero.2 (.inr (by
     rwa [taylor_coeff_zero])), Nat.sub_zero, natDegree_taylor]
 
-/-- Translating the root coordinate to a nonroot `a` and reversing at the formal degree gives
-leading coefficient `f.eval a`. -/
+/-- Translating the root coordinate to a nonroot {lean}`a` and reversing at the formal degree gives
+leading coefficient {lean}`f.eval a`. -/
 theorem leadingCoeff_reverse_comp_X_add_C (f : R[X]) {a : R} (h : f.eval a ≠ 0) :
     (f.comp (X + C a)).reverse.leadingCoeff = f.eval a := by
   rw [← taylor_apply, reverse_leadingCoeff, trailingCoeff, natTrailingDegree_eq_zero.2 (.inr (by
     rwa [taylor_coeff_zero])), taylor_coeff_zero]
 
-/-- Normalized reciprocal coordinates centered at a nonroot `a` multiply the discriminant of a
-degree `n` polynomial by the `(n - 1) * (n - 2)` power of `f.eval a`. In a polynomial family,
-`f.eval a` can remain nonzero under a specialization that kills the leading coefficient of `f`;
-when that specialization lands in a field, such as `ℝ`, the factor becomes a unit, so this monic
-polynomial over the same ring carries the discriminant of `f` up to a unit factor there. -/
+/-- Normalized reciprocal coordinates centered at a nonroot {lean}`a` multiply the discriminant of a
+degree $`n` polynomial by the $`(n - 1) \cdot (n - 2)` power of {lean}`f.eval a`. In a polynomial
+family, {lean}`f.eval a` can remain nonzero under a specialization that kills the leading
+coefficient of {lean}`f`; when that specialization lands in a field, such as $`\mathbb{R}`, the
+factor becomes a unit, so this monic polynomial over the same ring carries the discriminant of
+{lean}`f` up to a unit factor there. -/
 theorem discr_integralNormalization_reverse_comp_X_add_C (f : R[X]) {a : R}
     (h : f.eval a ≠ 0) :
     (f.comp (X + C a)).reverse.integralNormalization.discr =

@@ -10,38 +10,44 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 import Mathlib.Algebra.Polynomial.Roots
 import TauCeti.Algebra.LinearRecurrence.Subfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic coefficients of D-finite power series
 
-Let `f : K⟦X⟧` be D-finite over a field `k` algebraic over a base field `F`, in characteristic
-zero. If every coefficient of `f` is algebraic over `F`, then all coefficients of `f` lie in a
-single finite-dimensional intermediate field `E` of `K / F`
-(`PowerSeries.IsDFinite.exists_finiteDimensional_intermediateField`). When `F = ℚ`, this means
-that all coefficients of `f` lie in a single number field
-(`PowerSeries.IsDFinite.exists_numberField`).
+Let $`f \in K[[X]]` be D-finite over a field $`k` algebraic over a base field $`F`, in
+characteristic zero. If every coefficient of $`f` is algebraic over $`F`, then all coefficients of
+$`f` lie in a single finite-dimensional intermediate field $`E` of $`K / F`
+({forward}`PowerSeries.IsDFinite.exists_finiteDimensional_intermediateField`). When
+$`F = \mathbb{Q}`, this means that all coefficients of $`f` lie in a single number field
+({forward}`PowerSeries.IsDFinite.exists_numberField`).
 
 In Diophantine approximation and transcendence theory, Siegel's E-functions and G-functions are
-defined a priori with Taylor coefficients in `algebraicClosure ℚ ℂ` satisfying a linear
-differential equation over `(algebraicClosure ℚ ℂ)[X]`. Because a nontrivial polynomial recurrence
-in characteristic zero expresses all sufficiently late coefficients rationally in terms of finitely
-many initial terms and the coefficients of the recurrence polynomials, the coefficients cannot
-generate an infinite algebraic extension: this reduces all height, denominator, and Siegel-lemma
-constructions for an E- or G-function to a single number field of finite degree over `ℚ`.
+defined a priori with Taylor coefficients in
+$`\operatorname{algebraicClosure}(\mathbb{Q}, \mathbb{C})` satisfying a linear differential equation
+over $`(\operatorname{algebraicClosure}(\mathbb{Q}, \mathbb{C}))[X]`. Because a nontrivial
+polynomial recurrence in characteristic zero expresses all sufficiently late coefficients rationally
+in terms of finitely many initial terms and the coefficients of the recurrence polynomials, the
+coefficients cannot generate an infinite algebraic extension: this reduces all height, denominator,
+and Siegel-lemma constructions for an E- or G-function to a single number field of finite degree
+over $`\mathbb{Q}`.
 
 ## Main results
 
-* `PowerSeries.IsDFinite.exists_finiteDimensional_intermediateField`: if `f : K⟦X⟧` is D-finite
-  over an algebraic extension `k` of `F` in characteristic zero and every coefficient of `f` is
-  algebraic over `F`, then all coefficients of `f` lie in a common finite-dimensional intermediate
-  field of `K / F`.
-* `PowerSeries.IsDFinite.exists_numberField`: if `f : K⟦X⟧` is D-finite over an algebraic
-  extension `k` of `ℚ` in characteristic zero and every coefficient of `f` is algebraic over `ℚ`,
-  then all coefficients of `f` lie in a common intermediate `NumberField`.
+* {forward}`PowerSeries.IsDFinite.exists_finiteDimensional_intermediateField`: if $`f \in K[[X]]` is
+  D-finite over an algebraic extension $`k` of $`F` in characteristic zero and every coefficient of
+  $`f` is algebraic over $`F`, then all coefficients of $`f` lie in a common finite-dimensional
+  intermediate field of $`K / F`.
+* {forward}`PowerSeries.IsDFinite.exists_numberField`: if $`f \in K[[X]]` is D-finite over an
+  algebraic extension $`k` of $`\mathbb{Q}` in characteristic zero and every coefficient of $`f` is
+  algebraic over $`\mathbb{Q}`, then all coefficients of $`f` lie in a common intermediate
+  {name}`NumberField`.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, lecture notes, Arizona Winter School, 2008, §3.1,
+* F. Beukers, _E-functions and G-functions_, lecture notes, Arizona Winter School, 2008, §3.1,
   remark on coefficients lying in a fixed number field.
 -/
 
@@ -51,9 +57,9 @@ open Polynomial
 
 namespace PowerSeries
 
-/-- If `f : K⟦X⟧` is D-finite over a field `k` that is algebraic over `F`, in characteristic zero,
-and every coefficient of `f` is algebraic over `F`, then all coefficients of `f` lie in a single
-finite-dimensional intermediate field of `K / F`. -/
+/-- If {lean}`f : K⟦X⟧` is D-finite over a field {lean}`k` that is algebraic over {lean}`F`, in
+characteristic zero, and every coefficient of {lean}`f` is algebraic over {lean}`F`, then all
+coefficients of {lean}`f` lie in a single finite-dimensional intermediate field of $`K / F`. -/
 theorem IsDFinite.exists_finiteDimensional_intermediateField
     {F k K : Type*} [Field F] [Field k] [Field K] [CharZero K]
     [Algebra F k] [Algebra k K] [Algebra F K] [IsScalarTower F k K] [Algebra.IsAlgebraic F k]
@@ -113,9 +119,9 @@ theorem IsDFinite.exists_finiteDimensional_intermediateField
       hm
   · exact hinit (by omega)
 
-/-- If `f : K⟦X⟧` is D-finite over an algebraic extension `k` of `ℚ`, in characteristic zero, and
-every coefficient of `f` is algebraic over `ℚ`, then all coefficients of `f` lie in a common
-intermediate number field of `K`. -/
+/-- If {lean}`f : K⟦X⟧` is D-finite over an algebraic extension {lean}`k` of $`\mathbb{Q}`, in
+characteristic zero, and every coefficient of {lean}`f` is algebraic over $`\mathbb{Q}`, then all
+coefficients of {lean}`f` lie in a common intermediate number field of {lean}`K`. -/
 theorem IsDFinite.exists_numberField
     {k K : Type*} [Field k] [Field K] [CharZero K] [Algebra k K] [Algebra ℚ k]
     [IsScalarTower ℚ k K] [Algebra.IsAlgebraic ℚ k]

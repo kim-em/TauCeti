@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal differential equations of D-finite series
@@ -18,14 +21,14 @@ rational function field: cross-multiplying their leading coefficients gives iden
 This uniqueness is the algebraic input for discussing the singularities of a minimal equation,
 rather than the extra singularities introduced by multiplying an equation by a polynomial.
 
-`PowerSeries.dfiniteOrder` takes the junk value zero on non-D-finite series. Existence of a
-minimal equation requires `PowerSeries.IsDFinite`; order zero for a D-finite series means that
+{forward}`PowerSeries.dfiniteOrder` takes the junk value zero on non-D-finite series. Existence of a
+minimal equation requires {name}`PowerSeries.IsDFinite`; order zero for a D-finite series means that
 the series is zero. No characteristic-zero hypothesis is needed for this algebraic API.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, Arizona Winter School lecture notes (2008), §3.4.
-* F. Beukers, *A refined version of the Siegel–Shidlovskii theorem*, Ann. of Math. 163 (2006),
+* F. Beukers, _E-functions and G-functions_, Arizona Winter School lecture notes (2008), §3.4.
+* F. Beukers, _A refined version of the Siegel–Shidlovskii theorem_, Ann. of Math. 163 (2006),
   §2, minimal differential equations.
 -/
 
@@ -39,7 +42,7 @@ variable {k K : Type*} [Field k] [CommRing K] [Algebra k K]
 
 open Classical in
 variable (k) in
-/-- The least order of a nonzero polynomial-coefficient differential equation for `f`.
+/-- The least order of a nonzero polynomial-coefficient differential equation for {lean}`f`.
 The value on a series that is not D-finite is zero. -/
 def dfiniteOrder (f : K⟦X⟧) : ℕ :=
   if hf : IsDFinite k f then Nat.find (isDFinite_def.mp hf) else 0
@@ -57,9 +60,9 @@ theorem IsDFinite.exists_minimal_equation {f : K⟦X⟧} (hf : IsDFinite k f) :
   rw [dfiniteOrder, dite_eq_left hf]
   exact Nat.find_spec (isDFinite_def.mp hf)
 
-/-- Dividing a differential equation `p` of `f` by a generator `g` of the ideal of `k[X]` spanned
-by its coefficients gives an equation `q` of the same order, with `pᵢ = g qᵢ`, whose coefficients
-generate the unit ideal: `∑ i, cᵢ qᵢ = 1`. -/
+/-- Dividing a differential equation {lean}`p` of {lean}`f` by a generator $`g` of the ideal of
+$`k[X]` spanned by its coefficients gives an equation $`q` of the same order, with $`p_i = g q_i`,
+whose coefficients generate the unit ideal: $`\sum_i c_i q_i = 1`. -/
 theorem exists_eq_mul_of_sum_smul_iterate_derivative_eq_zero {f : K⟦X⟧} {n : ℕ}
     {p : Fin (n + 1) → k[X]} (hlast : p (Fin.last n) ≠ 0) (hp : ∑ i, p i • (d⁄dX)^[i] f = 0) :
     ∃ (g : k[X]) (q c : Fin (n + 1) → k[X]), (∀ i, p i = g * q i) ∧ q (Fin.last n) ≠ 0 ∧
@@ -80,9 +83,10 @@ theorem exists_eq_mul_of_sum_smul_iterate_derivative_eq_zero {f : K⟦X⟧} {n :
     exact Finset.sum_congr rfl fun i _ ↦ by rw [smul_eq_mul, hq]; ring
 
 /-- Every D-finite series has a minimal equation whose coefficients generate the unit ideal of
-`k[X]`, obtained by dividing the coefficients of any minimal equation by their greatest common
-divisor. By `PowerSeries.isMinimalSingularPoint_iff_of_sum_mul_eq_one`, the singular points of
-the minimal equation are the roots of its leading coefficient. -/
+$`k[X]`, obtained by dividing the coefficients of any minimal equation by their greatest common
+divisor. By
+{name (scope := "TauCeti.RingTheory.PowerSeries.DFinite.Singular")}`PowerSeries.isMinimalSingularPoint_iff_of_sum_mul_eq_one`,
+the singular points of the minimal equation are the roots of its leading coefficient. -/
 theorem IsDFinite.exists_minimal_equation_sum_mul_eq_one {f : K⟦X⟧} (hf : IsDFinite k f) :
     ∃ p c : Fin (dfiniteOrder k f + 1) → k[X], p (Fin.last _) ≠ 0 ∧
       ∑ i, p i • (d⁄dX)^[i] f = 0 ∧ ∑ i, c i * p i = 1 := by
@@ -122,7 +126,7 @@ theorem linearIndependent_iterate_derivative_of_le_dfiniteOrder {f : K⟦X⟧}
     | last => exact hlast
     | cast i => exact hcoeff i
 
-/-- The first `n` derivatives are independent exactly up to the minimal differential order. -/
+/-- The first {lean}`n` derivatives are independent exactly up to the minimal differential order. -/
 theorem IsDFinite.linearIndependent_iterate_derivative_iff {f : K⟦X⟧}
     (hf : IsDFinite k f) (n : ℕ) :
     LinearIndependent k[X] (fun i : Fin n ↦ (d⁄dX)^[i] f) ↔ n ≤ dfiniteOrder k f := by
@@ -205,8 +209,8 @@ theorem dfiniteOrder_C {a : K} (ha : a ≠ 0) : dfiniteOrder k (C a) = 1 := by
 theorem dfiniteOrder_one [Nontrivial K] : dfiniteOrder k (1 : K⟦X⟧) = 1 := by
   simpa only [map_one] using dfiniteOrder_C (k := k) (K := K) one_ne_zero
 
-/-- For `q ∈ k[X]`, the series `q exp` satisfies the first-order equation
-`q f' - (q' + q) f = 0`. -/
+/-- For $`q \in k[X]`, the series $`q \exp` satisfies the first-order equation
+$`q f' - (q' + q) f = 0`. -/
 theorem sum_smul_iterate_derivative_polynomial_smul_exp [Algebra ℚ K] (q : k[X]) :
     ∑ i, ![-(Polynomial.derivative q + q), q] i • (d⁄dX)^[i] (q • exp K) = 0 := by
   rw [Fin.sum_univ_two]
@@ -216,7 +220,7 @@ theorem sum_smul_iterate_derivative_polynomial_smul_exp [Algebra ℚ K] (q : k[X
   convert zero_smul k[X] (exp K) using 2
   ring
 
-/-- In characteristic zero, the product of a nonzero polynomial `q ∈ k[X]` and the formal
+/-- In characteristic zero, the product of a nonzero polynomial $`q \in k[X]` and the formal
 exponential has differential order one. -/
 @[simp]
 theorem dfiniteOrder_polynomial_smul_exp [Nontrivial K] [Algebra ℚ K] {q : k[X]} (hq : q ≠ 0) :

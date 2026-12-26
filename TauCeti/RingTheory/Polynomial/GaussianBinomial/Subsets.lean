@@ -11,13 +11,16 @@ import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso true
+
 /-!
 # Gaussian binomials as weighted subset sums
 
-The `k`-subsets of `{0, …, n-1}` realize the Gaussian binomial as a finite sum. The exponent
-is the sum of the elements minus the staircase sum of `{0, …, k-1}`.
+The $`k`-subsets of $`\{0, \ldots, n-1\}` realize the Gaussian binomial as a finite sum. The
+exponent is the sum of the elements minus the staircase sum of $`\{0, \ldots, k-1\}`.
 
-Axiom Math's [`RR_a3` formalization](https://github.com/AxiomMath/RR_a3/blob/a732b1a5e38bba7af39a344ed627f903c79b0ba0/RRA3/solution.lean#L249-L319)
+Axiom Math's [{lit}`RR_a3`
+formalization](https://github.com/AxiomMath/RR_a3/blob/a732b1a5e38bba7af39a344ed627f903c79b0ba0/RRA3/solution.lean#L249-L319)
 uses the equivalent inversion count for indicator words (statement reference).
 -/
 
@@ -27,8 +30,8 @@ open Finset
 
 namespace TauCeti
 
-/-- The Gaussian binomial is the sum of the staircase weights of all size-`k` subsets.
-The formula holds for oversized `k`, when the sum is empty. -/
+/-- The Gaussian binomial is the sum of the staircase weights of all size-{lean}`k` subsets.
+The formula holds for oversized {lean}`k`, when the sum is empty. -/
 theorem gaussianBinomial_eq_sum_powersetCard {R : Type*} [Semiring R] (q : R) (n k : ℕ) :
     gaussianBinomial q n k =
       ∑ S ∈ (range n).powersetCard k, q ^ ((∑ j ∈ S, j) - k.choose 2) := by

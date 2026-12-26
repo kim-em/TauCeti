@@ -10,69 +10,76 @@ import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of finite products of power series
 
-A power series with vanishing constant coefficient is a multiple of `X`, so a product of `n` such
-series is a multiple of `X ^ n`, and its coefficient in degree `n` is the product of the linear
-coefficients of the factors. This file records that computation, with an extra factor `g` in
+A power series with vanishing constant coefficient is a multiple of $`X`, so a product of $`n` such
+series is a multiple of $`X^n`, and its coefficient in degree $`n` is the product of the linear
+coefficients of the factors. This file records that computation, with an extra factor $`g` in
 front whose constant coefficient comes along:
 
-`coeff |s| (g * ∏_{i ∈ s} f i) = g(0) * ∏_{i ∈ s} f i'(0)`
+$`\operatorname{coeff}\left(|s|, g \cdot \prod_{i \in s} f(i)\right) = g(0) \cdot \prod_{i \in s} f(i)'(0)`
 
-whenever every `f i` has zero constant coefficient. It is the "leading term" extraction behind
-limit arguments such as the Weyl dimension formula, where a product of `|Φ⁺|` factors each of
+whenever every $`f(i)` has zero constant coefficient. It is the "leading term" extraction behind
+limit arguments such as the Weyl dimension formula, where a product of $`|\Phi^+|` factors each of
 order one is divided by another such product.
 
 The coefficient of degree one of any finite product is the sum, over the factors, of the linear
 coefficient of that factor times the constant coefficients of the others.
 
-A product over a disjoint union `σ ⊕ τ`, whose factors come from two rings through coefficient
-maps, has its coefficients given by a convolution over the antidiagonal.
+A product over a disjoint union $`\sigma \oplus \tau`, whose factors come from two rings through
+coefficient maps, has its coefficients given by a convolution over the antidiagonal.
 
-Multiplying by a linear factor `X - a` shifts the coefficients: the coefficient of `(X - a) * q`
-in degree `m + 1` is `coeff m q - a * coeff (m + 1) q`, and its constant coefficient is
-`-(a * coeff 0 q)`.
+Multiplying by a linear factor $`X - a` shifts the coefficients: the coefficient of
+$`(X - a) \cdot q` in degree $`m + 1` is
+$`\operatorname{coeff}(m, q) - a \cdot \operatorname{coeff}(m + 1, q)`, and its constant coefficient
+is {forward_lean (ns := PowerSeries)}`-(a * coeff 0 q)`.
 
-Factors congruent to `1` modulo `X ^ (n + 1)` do not change the coefficient of degree `n`.
+Factors congruent to $`1` modulo $`X^{n + 1}` do not change the coefficient of degree $`n`.
 This also gives a finite-cutoff formula for products with many such factors.
-When every factor is congruent to `1` modulo `X ^ n` with `n ≠ 0`, the coefficient of degree
-`n` of the product is the sum of those of the factors.
+When every factor is congruent to $`1` modulo $`X^n` with $`n \ne 0`, the coefficient of degree
+$`n` of the product is the sum of those of the factors.
 
-Substituting `t = 1 - X` into `(1 - t ^ d) / (1 - t) = ∑_{j < d} t ^ j` gives a series with constant
-coefficient `d` and twice its linear coefficient `-d (d - 1)`, which computes twice the linear
-coefficient of a product of such factors. Doubling avoids dividing by `2`, so this holds over any
-commutative ring.
+Substituting $`t = 1 - X` into $`(1 - t^d) / (1 - t) = \sum_{j < d} t^j` gives a series with
+constant coefficient $`d` and twice its linear coefficient $`-d(d - 1)`, which computes twice the
+linear coefficient of a product of such factors. Doubling avoids dividing by $`2`, so this holds
+over any commutative ring.
 
 ## Main results
 
-* `PowerSeries.coeff_card_mul_prod_of_constantCoeff_eq_zero`: the coefficient of
-  `g * ∏_{i ∈ s} f i` in degree `|s|` is `constantCoeff g * ∏_{i ∈ s} coeff 1 (f i)` when each
-  `f i` has zero constant coefficient.
-* `PowerSeries.coeff_one_prod`: the linear coefficient of a finite product, a sum over the factors
-  of the linear coefficient of one factor times the constant coefficients of the others.
-* `PowerSeries.coeff_succ_X_sub_C_mul` and `PowerSeries.coeff_zero_X_sub_C_mul`: the coefficients
-  of `(X - a) * q`.
-* `PowerSeries.X_pow_dvd_prod_sub_one`: a finite product of factors congruent to `1` modulo
-  `X ^ n` is congruent to `1` modulo `X ^ n`.
-* `PowerSeries.coeff_prod_eq_coeff_prod_of_X_pow_dvd_sub_one`: factors congruent to `1` modulo
-  `X ^ (n + 1)` do not affect the `n`-th coefficient of a finite product.
-* `PowerSeries.coeff_prod_of_X_pow_dvd_sub_one`: when every factor is congruent to `1` modulo
-  `X ^ n`, `n ≠ 0`, the `n`-th coefficient of a finite product is the sum of those of the factors.
-* `PowerSeries.coeff_prod_one_sub_C_mul_X_pow_eq`: factors `1 - a X ^ e i` with `n < e i` do not
-  affect the `n`-th coefficient of a finite product.
-* `PowerSeries.prodOneSubCMulXPow`: the finite product of Euler denominators, with constant
-  coefficient one and positive coefficients computed by `PowerSeries.coeff_prodOneSubCMulXPow`
-  using the cutoff recursion `PowerSeries.prodOneSubCMulXPow_succ`.
-* `PowerSeries.coeff_mul_prod_one_add_X_pow_of_lt`: multiplying by a finite product of factors
-  `1 + X ^ d i` with `k < d i` does not change the `k`-th coefficient.
-* `PowerSeries.coeff_prod_sum_type`: the coefficients of a product over `σ ⊕ τ` of mapped factors
-  are a convolution over the antidiagonal.
-* `PowerSeries.coeff_prod_eq_sum_sym`: the `n`-th coefficient of a finite product `∏ i ∈ s, f i`
-  expressed as a sum over `s.sym n`.
-* `PowerSeries.coeff_one_prod_sum_one_sub_X_pow_mul_two`: twice the linear coefficient of
-  `∏_{i ∈ s} ∑_{j < dᵢ} (1 - X) ^ j` is `-(∏ dᵢ) ∑ (dᵢ - 1)`.
+* {forward}`PowerSeries.coeff_card_mul_prod_of_constantCoeff_eq_zero`: the coefficient of
+  $`g \cdot \prod_{i \in s} f(i)` in degree $`|s|` is
+  $`\operatorname{constantCoeff}(g) \cdot \prod_{i \in s} \operatorname{coeff}(1, f(i))` when each
+  $`f(i)` has zero constant coefficient.
+* {forward}`PowerSeries.coeff_one_prod`: the linear coefficient of a finite product, a sum over the
+  factors of the linear coefficient of one factor times the constant coefficients of the others.
+* {forward}`PowerSeries.coeff_succ_X_sub_C_mul` and {forward}`PowerSeries.coeff_zero_X_sub_C_mul`:
+  the coefficients of $`(X - a) \cdot q`.
+* {forward}`PowerSeries.X_pow_dvd_prod_sub_one`: a finite product of factors congruent to $`1`
+  modulo $`X^n` is congruent to $`1` modulo $`X^n`.
+* {forward}`PowerSeries.coeff_prod_eq_coeff_prod_of_X_pow_dvd_sub_one`: factors congruent to $`1`
+  modulo $`X^{n + 1}` do not affect the $`n`-th coefficient of a finite product.
+* {forward}`PowerSeries.coeff_prod_of_X_pow_dvd_sub_one`: when every factor is congruent to $`1`
+  modulo $`X^n`, $`n \ne 0`, the $`n`-th coefficient of a finite product is the sum of those of the
+  factors.
+* {forward}`PowerSeries.coeff_prod_one_sub_C_mul_X_pow_eq`: factors $`1 - a X^e i` with $`n < e(i)`
+  do not affect the $`n`-th coefficient of a finite product.
+* {forward}`PowerSeries.prodOneSubCMulXPow`: the finite product of Euler denominators, with constant
+  coefficient one and positive coefficients computed by
+  {forward}`PowerSeries.coeff_prodOneSubCMulXPow` using the cutoff recursion
+  {forward}`PowerSeries.prodOneSubCMulXPow_succ`.
+* {forward}`PowerSeries.coeff_mul_prod_one_add_X_pow_of_lt`: multiplying by a finite product of
+  factors $`1 + X^d i` with $`k < d(i)` does not change the $`k`-th coefficient.
+* {forward}`PowerSeries.coeff_prod_sum_type`: the coefficients of a product over
+  $`\sigma \oplus \tau` of mapped factors are a convolution over the antidiagonal.
+* {forward}`PowerSeries.coeff_prod_eq_sum_sym`: the $`n`-th coefficient of a finite product
+  $`\prod_{i \in s} f(i)` expressed as a sum over {name}`Finset.sym` of $`s` and $`n`.
+* {forward}`PowerSeries.coeff_one_prod_sum_one_sub_X_pow_mul_two`: twice the linear coefficient of
+  $`\prod_{i \in s} \sum_{j < d_i} (1 - X)^j` is $`-\left(\prod d_i\right) \sum (d_i - 1)`.
 -/
 
 public section
@@ -83,10 +90,10 @@ open Finset
 
 variable {R : Type*} [CommSemiring R] {ι : Type*}
 
-/-- **The lowest coefficient of a product of power series without constant term.** If each
-`f i`, `i ∈ s`, has zero constant coefficient, then `g * ∏_{i ∈ s} f i` has order at least `|s|`,
-and its coefficient in degree `|s|` is the constant coefficient of `g` times the product of the
-linear coefficients of the `f i`. -/
+/-- *The lowest coefficient of a product of power series without constant term.* If each $`f(i)`,
+$`i \in s`, has zero constant coefficient, then $`g \cdot \prod_{i \in s} f(i)` has order at least
+$`|s|`, and its coefficient in degree $`|s|` is the constant coefficient of {lean}`g` times the
+product of the linear coefficients of the $`f(i)`. -/
 theorem coeff_card_mul_prod_of_constantCoeff_eq_zero (s : Finset ι) {f : ι → R⟦X⟧}
     (hf : ∀ i ∈ s, constantCoeff (f i) = 0) (g : R⟦X⟧) :
     coeff s.card (g * ∏ i ∈ s, f i) = constantCoeff g * ∏ i ∈ s, coeff 1 (f i) := by
@@ -99,9 +106,9 @@ theorem coeff_card_mul_prod_of_constantCoeff_eq_zero (s : Finset ι) {f : ι →
   exact congrArg _ <| prod_congr rfl fun i hi ↦ by
     rw [hq i hi, coeff_succ_X_mul, coeff_zero_eq_constantCoeff_apply]
 
-/-- **The linear coefficient of a finite product.** The coefficient of `X` in `∏_{i ∈ s} f i` is
-the sum over `i ∈ s` of the linear coefficient of `f i` times the constant coefficients of the
-other factors. -/
+/-- *The linear coefficient of a finite product.* The coefficient of {name}`X` in
+$`\prod_{i \in s} f i` is the sum over $`i \in s` of the linear coefficient of $`f(i)` times the
+constant coefficients of the other factors. -/
 theorem coeff_one_prod [DecidableEq ι] (s : Finset ι) (f : ι → R⟦X⟧) :
     coeff 1 (∏ i ∈ s, f i) = ∑ i ∈ s, coeff 1 (f i) * ∏ j ∈ s.erase i, constantCoeff (f j) := by
   induction s using Finset.induction_on with
@@ -114,10 +121,10 @@ theorem coeff_one_prod [DecidableEq ι] (s : Finset ι) (f : ι → R⟦X⟧) :
       prod_insert fun h ↦ ha (mem_of_mem_erase h)]
     ring
 
-/-- **The coefficients of a product over a disjoint union.** If the factors of a product over
-`σ ⊕ τ` are the images of power series `f i` and `g j` under coefficient maps `φ` and `ψ`, then
-the coefficient of `Xⁿ` is the convolution over the antidiagonal of the coefficients of
-`∏ i, f i` and of `∏ j, g j`. -/
+/-- *The coefficients of a product over a disjoint union.* If the factors of a product over
+$`\sigma \oplus \tau` are the images of power series $`f(i)` and $`g(j)` under coefficient maps
+{lean}`φ` and {lean}`ψ`, then the coefficient of $`X^n` is the convolution over the antidiagonal of
+the coefficients of {lean}`∏ i, f i` and of {lean}`∏ j, g j`. -/
 theorem coeff_prod_sum_type {A B : Type*} [CommSemiring A] [CommSemiring B] {σ τ : Type*}
     [Fintype σ] [Fintype τ] (φ : A →+* R) (ψ : B →+* R) (f : σ → A⟦X⟧) (g : τ → B⟦X⟧)
     (h : σ ⊕ τ → R⟦X⟧) (hf : ∀ i, h (.inl i) = map φ (f i)) (hg : ∀ j, h (.inr j) = map ψ (g j))
@@ -126,9 +133,10 @@ theorem coeff_prod_sum_type {A B : Type*} [CommSemiring A] [CommSemiring B] {σ 
       φ (coeff p.1 (∏ i, f i)) * ψ (coeff p.2 (∏ j, g j)) := by
   simp only [Fintype.prod_sum_type, hf, hg, ← map_prod, coeff_mul, coeff_map]
 
-/-- **Symmetric-power expansion of a product coefficient.** The `n`-th coefficient of a finite
-product `∏ i ∈ s, f i` is the sum over `k ∈ s.sym n` of the product of the `Multiset.count i k`-th
-coefficients of the factors `f i`. -/
+/-- *Symmetric-power expansion of a product coefficient.* The {lean}`n`-th coefficient of a finite
+product {lean}`∏ i ∈ s, f i` is the sum over $`k` in {lean}`s.sym n` of the product of the
+$`c_i`-th coefficients of the factors $`f(i)`, where $`c_i` is the multiplicity
+{name}`Multiset.count` of $`i` in $`k`. -/
 theorem coeff_prod_eq_sum_sym [DecidableEq ι] (s : Finset ι) (f : ι → R⟦X⟧) (n : ℕ) :
     coeff n (∏ i ∈ s, f i) =
       ∑ k ∈ s.sym n, ∏ i ∈ s, coeff (Multiset.count i (k : Multiset ι)) (f i) := by
@@ -149,8 +157,8 @@ theorem coeff_prod_eq_sum_sym [DecidableEq ι] (s : Finset ι) (f : ι → R⟦X
   exact (Multiset.count_map_eq_count' _ _
     (Function.Embedding.subtype (· ∈ s)).injective i).symm
 
-/-- Multiplying a power series by a finite product of factors `1 + X ^ d i` with `k < d i`
-does not change the `k`-th coefficient. -/
+/-- Multiplying a power series by a finite product of factors $`1 + X^d i` with $`k < d(i)`
+does not change the {lean}`k`-th coefficient. -/
 theorem coeff_mul_prod_one_add_X_pow_of_lt {k : ℕ} {t : Finset ι} {d : ι → ℕ}
     (ht : ∀ i ∈ t, k < d i) (f : R⟦X⟧) :
     coeff k (f * ∏ i ∈ t, (1 + (X : R⟦X⟧) ^ d i)) = coeff k f := by
@@ -166,15 +174,15 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- The coefficients of `(X - a) * q` in positive degree. This is the power series counterpart of
-`Polynomial.coeff_X_sub_C_mul`. -/
+/-- The coefficients of $`(X - a) \cdot q` in positive degree. This is the power series counterpart
+of {name}`Polynomial.coeff_X_sub_C_mul`. -/
 @[simp]
 theorem coeff_succ_X_sub_C_mul (a : R) (q : R⟦X⟧) (m : ℕ) :
     coeff (m + 1) ((X - C a) * q) = coeff m q - a * coeff (m + 1) q := by
   rw [sub_mul, map_sub, coeff_succ_X_mul, coeff_C_mul]
 
-/-- The constant coefficient of `(X - a) * q`. It is not a `simp` lemma, since `simp` rewrites
-`coeff 0` to `constantCoeff`. -/
+/-- The constant coefficient of $`(X - a) \cdot q`. It is not a {tactic}`simp` lemma, since
+{tactic}`simp` rewrites {lean}`coeff (R := R) 0` to {name}`constantCoeff`. -/
 theorem coeff_zero_X_sub_C_mul (a : R) (q : R⟦X⟧) :
     coeff 0 ((X - C a) * q) = -(a * coeff 0 q) := by
   rw [sub_mul, map_sub, coeff_zero_X_mul, coeff_C_mul, zero_sub]
@@ -185,15 +193,15 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {ι : Type*}
 
-/-- A finite product of power series congruent to `1` modulo `X ^ n` is congruent to `1` modulo
-`X ^ n`. -/
+/-- A finite product of power series congruent to $`1` modulo $`X^n` is congruent to $`1` modulo
+$`X^n`. -/
 theorem X_pow_dvd_prod_sub_one {s : Finset ι} {g : ι → R⟦X⟧} {n : ℕ}
     (h : ∀ i ∈ s, X ^ n ∣ g i - 1) : X ^ n ∣ ∏ i ∈ s, g i - 1 := by
   refine prod_induction g (fun a ↦ X ^ n ∣ a - 1) (fun a b ha hb ↦ ?_) (by simp) h
   have := dvd_add (dvd_mul_of_dvd_right hb a) ha
   rwa [mul_sub_one, sub_add_sub_cancel] at this
 
-/-- **Finite cutoff.** Factors congruent to `1` modulo `X ^ (n + 1)` do not change the `n`-th
+/-- *Finite cutoff.* Factors congruent to $`1` modulo $`X^{n + 1}` do not change the {lean}`n`-th
 coefficient of a finite product. -/
 theorem coeff_prod_eq_coeff_prod_of_X_pow_dvd_sub_one [DecidableEq ι] {s t : Finset ι}
     (hts : t ⊆ s) {g : ι → R⟦X⟧} {n : ℕ} (h : ∀ i ∈ s \ t, X ^ (n + 1) ∣ g i - 1) :
@@ -203,9 +211,9 @@ theorem coeff_prod_eq_coeff_prod_of_X_pow_dvd_sub_one [DecidableEq ι] {s t : Fi
     coeff_X_pow_mul']
   simp
 
-/-- **Congruent factors add up.** If every factor of a finite product is congruent to `1` modulo
-`X ^ n` with `n ≠ 0`, the `n`-th coefficient of the product is the sum of the `n`-th coefficients
-of the factors. -/
+/-- *Congruent factors add up.* If every factor of a finite product is congruent to $`1` modulo
+$`X^n` with $`n \ne 0`, the {lean}`n`-th coefficient of the product is the sum of the {lean}`n`-th
+coefficients of the factors. -/
 theorem coeff_prod_of_X_pow_dvd_sub_one {s : Finset ι} {g : ι → R⟦X⟧} {n : ℕ} (hn : n ≠ 0)
     (h : ∀ i ∈ s, X ^ n ∣ g i - 1) :
     coeff n (∏ i ∈ s, g i) = ∑ i ∈ s, coeff n (g i) := by
@@ -214,8 +222,8 @@ theorem coeff_prod_of_X_pow_dvd_sub_one {s : Finset ι} {g : ι → R⟦X⟧} {n
   rw [← pow_mul, mul_two, coeff_X_pow_mul', ← map_natCast (C (R := R)), map_add, coeff_C] at hc
   simpa [coeff_one, hn, sub_eq_zero] using hc
 
-/-- Factors `1 - a X ^ e i` with `n < e i` do not change the `n`-th coefficient of a finite product
-of such factors. -/
+/-- Factors $`1 - a X^e i` with $`n < e(i)` do not change the {lean}`n`-th coefficient of a finite
+product of such factors. -/
 theorem coeff_prod_one_sub_C_mul_X_pow_eq [DecidableEq ι] (a : R) (e : ι → ℕ) {n : ℕ}
     {s t : Finset ι} (hts : t ⊆ s) (h : ∀ i ∈ s \ t, n < e i) :
     coeff n (∏ i ∈ s, (1 - C a * X ^ e i)) = coeff n (∏ i ∈ t, (1 - C a * X ^ e i)) := by
@@ -223,11 +231,12 @@ theorem coeff_prod_one_sub_C_mul_X_pow_eq [DecidableEq ι] (a : R) (e : ι → �
   rw [sub_sub_cancel_left, dvd_neg]
   exact (pow_dvd_pow X (h i hi)).mul_left _
 
-/-- The product of the Euler denominators `1 - C (a d) * X ^ d` for `1 ≤ d ≤ N`. -/
+/-- The product of the Euler denominators $`1 - C(a(d)) \cdot X^d` for $`1 \le d \le N`. -/
 noncomputable def prodOneSubCMulXPow (N : ℕ) (a : ℕ → R) : R⟦X⟧ :=
   ∏ d ∈ Ioc 0 N, (1 - C (a d) * X ^ d)
 
-/-- The finite Euler denominator product is the product over the positive indices up to `N`. -/
+/-- The finite Euler denominator product is the product over the positive indices up to {lean}`N`.
+-/
 theorem prodOneSubCMulXPow_eq_prod (N : ℕ) (a : ℕ → R) :
     prodOneSubCMulXPow N a = ∏ d ∈ Ioc 0 N, (1 - C (a d) * X ^ d) := by
   rw [prodOneSubCMulXPow]
@@ -249,14 +258,14 @@ theorem prodOneSubCMulXPow_succ (n : ℕ) (a : ℕ → R) :
     f (prodOneSubCMulXPow N a) = ∏ d ∈ Ioc 0 N, f (1 - C (a d) * X ^ d) := by
   rw [prodOneSubCMulXPow_eq_prod, map_prod]
 
-/-- The Euler denominator product `prodOneSubCMulXPow N a` has constant coefficient one. -/
+/-- The Euler denominator product {lean}`prodOneSubCMulXPow N a` has constant coefficient one. -/
 @[simp] theorem constantCoeff_prodOneSubCMulXPow (N : ℕ) (a : ℕ → R) :
     constantCoeff (prodOneSubCMulXPow N a) = 1 := by
   rw [map_prodOneSubCMulXPow]
   exact prod_eq_one fun d hd ↦ by simp [(mem_Ioc.mp hd).1.ne']
 
-/-- At a positive index `n ≤ N`, the coefficient of `prodOneSubCMulXPow N a` is the contribution
-from indices strictly below `n` minus the coordinate `a n`. -/
+/-- At a positive index $`n \le N`, the coefficient of {lean}`prodOneSubCMulXPow N a` is the
+contribution from indices strictly below {lean}`n` minus the coordinate {lean}`a n`. -/
 theorem coeff_prodOneSubCMulXPow (N n : ℕ) (hn : 0 < n) (hN : n ≤ N) (a : ℕ → R) :
     coeff n (prodOneSubCMulXPow N a) = coeff n (prodOneSubCMulXPow (n - 1) a) - a n := by
   have hc : coeff n (prodOneSubCMulXPow N a) = coeff n (prodOneSubCMulXPow n a) := by
@@ -275,15 +284,15 @@ theorem coeff_prodOneSubCMulXPow (N n : ℕ) (hn : 0 < n) (hN : n ≤ N) (a : �
   rw [hterm]
   simp [coeff_mul_X_pow', coeff_zero_eq_constantCoeff]
 
-/-- The Euler denominator product depends only on the coordinates in `Finset.Ioc 0 N`. -/
+/-- The Euler denominator product depends only on the coordinates in {lean}`Finset.Ioc 0 N`. -/
 theorem prodOneSubCMulXPow_congr (N : ℕ) {a b : ℕ → R}
     (h : ∀ d ∈ Ioc 0 N, a d = b d) : prodOneSubCMulXPow N a = prodOneSubCMulXPow N b :=
   prod_congr rfl fun d hd ↦ by rw [h d hd]
 
-/-- After the substitution `t = 1 - X`, the factor `(1 - t ^ d) / (1 - t) = ∑_{j < d} t ^ j` has
-constant coefficient `d` and twice its linear coefficient is `-d (d - 1)`, so twice the linear
-coefficient of the product of these factors is `-(∏ dᵢ) ∑ (dᵢ - 1)`. Doubling avoids dividing by
-`2`, so this holds over any commutative ring. -/
+/-- After the substitution $`t = 1 - X`, the factor $`(1 - t^d) / (1 - t) = \sum_{j < d} t^j` has
+constant coefficient {lean}`d` and twice its linear coefficient is $`-d(d - 1)`, so twice the linear
+coefficient of the product of these factors is $`-\left(\prod d_i\right) \sum (d_i - 1)`. Doubling
+avoids dividing by $`2`, so this holds over any commutative ring. -/
 theorem coeff_one_prod_sum_one_sub_X_pow_mul_two (s : Finset ι) (d : ι → ℕ) :
     coeff 1 (∏ i ∈ s, ∑ j ∈ range (d i), (1 - X : R⟦X⟧) ^ j) * 2 =
       -((∏ i ∈ s, (d i : R)) * ∑ i ∈ s, ((d i : R) - 1)) := by

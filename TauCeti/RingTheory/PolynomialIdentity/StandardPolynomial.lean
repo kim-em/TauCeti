@@ -15,58 +15,60 @@ import Mathlib.LinearAlgebra.ExteriorPower.Basic
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard polynomials
 
-The *standard polynomial* of degree `k` over a commutative ring `R` is the noncommutative
-polynomial
-`S_k = ∑_σ sign(σ) x_{σ 0} ⋯ x_{σ (k-1)}`
-in the letters `x_0, …, x_{k-1}`, the sum over all permutations `σ` of `Fin k`
-(`TauCeti.standardPolynomial`). It is the multilinear polynomial with the signs as coefficients
-(`TauCeti.standardPolynomial_eq_multilinearPolynomial`).
-So `S_0 = 1`, `S_1 = x_0` and `S_2 = x_0 x_1 - x_1 x_0`, and the
-Amitsur–Levitzki theorem says that `S_{2n}` is a polynomial identity of the `n × n` matrices over
-every commutative ring.
+The _standard polynomial_ of degree $`k` over a commutative ring $`R` is the noncommutative
+polynomial $`S_k = \sum_\sigma \operatorname{sign}(\sigma) x_{\sigma(0)} \cdots x_{\sigma(k-1)}` in
+the letters $`x_0, \ldots, x_{k-1}`, the sum over all permutations $`\sigma` of
+{forward_lean}`Fin k` ({forward}`TauCeti.standardPolynomial`). It is the multilinear polynomial with
+the signs as coefficients ({forward}`TauCeti.standardPolynomial_eq_multilinearPolynomial`). So
+$`S_0 = 1`, $`S_1 = x_0` and $`S_2 = x_0 x_1 - x_1 x_0`, and the Amitsur–Levitzki theorem says that
+$`S_{2n}` is a polynomial identity of the $`n \times n` matrices over every commutative ring.
 
-Evaluated in an `R`-algebra `A`, the standard polynomial is the alternatization of the
-multilinear map `(a_0, …, a_{k-1}) ↦ a_0 ⋯ a_{k-1}`
-(`TauCeti.lift_standardPolynomial_eq_alternatization`). Its evaluation is therefore
-`R`-multilinear and vanishes as soon as two arguments are equal, with no hypothesis on the
+Evaluated in an $`R`-algebra $`A`, the standard polynomial is the alternatization of the multilinear
+map $`(a_0, \ldots, a_{k-1}) \mapsto a_0 \cdots a_{k-1}`
+({forward}`TauCeti.lift_standardPolynomial_eq_alternatization`). Its evaluation is therefore
+$`R`-multilinear and vanishes as soon as two arguments are equal, with no hypothesis on the
 characteristic, and the value does not depend on the coefficient ring
-(`TauCeti.lift_standardPolynomial_int`). It is also the column determinant `Matrix.columnDet` of
-the matrix with constant rows `x_0, …, x_{k-1}`
-(`TauCeti.lift_standardPolynomial_eq_columnDet`), and expanding that along the first or the last
-column gives
-`S_{k+1}(x) = ∑_i (-1)^i x_i S_k(x ∘ i.succAbove) = ∑_i (-1)^(k-i) S_k(x ∘ i.succAbove) x_i`
-(`TauCeti.lift_standardPolynomial_succ`, `TauCeti.lift_standardPolynomial_succ_last`).
+({forward}`TauCeti.lift_standardPolynomial_int`). It is also the column determinant
+{name}`Matrix.columnDet` of the matrix with constant rows $`x_0, \ldots, x_{k-1}`
+({forward}`TauCeti.lift_standardPolynomial_eq_columnDet`), and expanding that along the first or the
+last column gives
+$`S_{k+1}(x) = \sum_i (-1)^i x_i S_k(x \circ \operatorname{succAbove}(i)) = \sum_i (-1)^{k-i} S_k(x \circ \operatorname{succAbove}(i)) x_i`
+(with {name}`Fin.succAbove`) ({forward}`TauCeti.lift_standardPolynomial_succ`,
+{forward}`TauCeti.lift_standardPolynomial_succ_last`).
 
 We prove three facts about standard polynomials:
 
-* `FreeAlgebra.IsPolynomialIdentity.standardPolynomial_of_le`: if `S_k` is a polynomial identity
-  of `A`, so is `S_m` for every `m ≥ k`;
-* `TauCeti.isPolynomialIdentity_standardPolynomial_of_span`: if `A` is spanned as an `R`-module
-  by fewer than `k` elements, then `S_k` is a polynomial identity of `A`. In particular the
-  `n × n` matrices satisfy `S_k` for `k > n²`
-  (`TauCeti.isPolynomialIdentity_standardPolynomial_matrix`);
-* `TauCeti.trace_lift_standardPolynomial_eq_zero`: the standard polynomials of positive even
-  degree have trace zero on square matrices, in every characteristic. More generally every
-  additive map `t` with `t (a * b) = t (b * a)` vanishes on them
-  (`TauCeti.map_lift_standardPolynomial_eq_zero`). Right multiplication by the cyclic shift of
-  the `2k` positions rotates the word of a permutation, which `t` does not see, and changes the
-  sign; grouping the permutations into the `2k`-element orbits of the shift gives sums with
+* {forward}`FreeAlgebra.IsPolynomialIdentity.standardPolynomial_of_le`: if $`S_k` is a polynomial
+  identity of $`A`, so is $`S_m` for every $`m \ge k`;
+* {forward}`TauCeti.isPolynomialIdentity_standardPolynomial_of_span`: if $`A` is spanned as an
+  $`R`-module by fewer than $`k` elements, then $`S_k` is a polynomial identity of $`A`. In
+  particular the $`n \times n` matrices satisfy $`S_k` for $`k > n^2`
+  ({forward}`TauCeti.isPolynomialIdentity_standardPolynomial_matrix`);
+* {forward}`TauCeti.trace_lift_standardPolynomial_eq_zero`: the standard polynomials of positive
+  even degree have trace zero on square matrices, in every characteristic. More generally every
+  additive map $`t` with $`t(a \cdot b) = t(b \cdot a)` vanishes on them
+  ({forward}`TauCeti.map_lift_standardPolynomial_eq_zero`). Right multiplication by the cyclic shift
+  of the $`2k` positions rotates the word of a permutation, which $`t` does not see, and changes the
+  sign; grouping the permutations into the $`2k`-element orbits of the shift gives sums with
   alternating signs and an even number of terms.
 
-A commutative algebra satisfies `S_k` for every `k ≥ 2`
-(`TauCeti.isPolynomialIdentity_standardPolynomial_of_two_le`). These facts feed Rosset's proof of
-the Amitsur–Levitzki theorem, which takes traces of powers of a matrix whose entries lie in an
-exterior algebra.
+A commutative algebra satisfies $`S_k` for every $`k \ge 2`
+({forward}`TauCeti.isPolynomialIdentity_standardPolynomial_of_two_le`). These facts feed Rosset's
+proof of the Amitsur–Levitzki theorem, which takes traces of powers of a matrix whose entries lie in
+an exterior algebra.
 
 ## References
 
-* R. Bezrukavnikov, *Noncommutative algebra*, lecture notes, MIT 18.706, Spring 2023,
+* R. Bezrukavnikov, _Noncommutative algebra_, lecture notes, MIT 18.706, Spring 2023,
   Lecture 22, §22.6 and Example 22.8, and Lecture 23, §23.1.
-* C. Procesi, *On the theorem of Amitsur–Levitzki*, arXiv:1308.2421, pp. 2–3.
+* C. Procesi, _On the theorem of Amitsur–Levitzki_, arXiv:1308.2421, pp. 2–3.
 -/
 
 public section
@@ -77,19 +79,21 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The *standard polynomial* `S_k = ∑_σ sign(σ) x_{σ 0} ⋯ x_{σ (k-1)}` in the free algebra on `k`
-letters over `R`, the sum over all permutations `σ` of `Fin k`. -/
+/-- The _standard polynomial_
+$`S_k = \sum_\sigma \operatorname{sign}(\sigma) x_{\sigma(0)} \cdots x_{\sigma(k-1)}` in the free
+algebra on {lean}`k` letters over {lean}`R`, the sum over all permutations $`\sigma` of
+{lean}`Fin k`. -/
 noncomputable def standardPolynomial (k : ℕ) : FreeAlgebra R (Fin k) :=
   multilinearPolynomial fun σ : Perm (Fin k) => ((Perm.sign σ : ℤ) : R)
 
-/-- The standard polynomial `S_k` is the multilinear polynomial whose coefficient at `σ` is the
-sign of `σ`, read in `R`. -/
+/-- The standard polynomial $`S_k` is the multilinear polynomial whose coefficient at $`\sigma` is
+the sign of $`\sigma`, read in {lean}`R`. -/
 theorem standardPolynomial_eq_multilinearPolynomial (k : ℕ) :
     standardPolynomial R k =
       multilinearPolynomial fun σ : Perm (Fin k) => ((Perm.sign σ : ℤ) : R) :=
   (rfl)
 
-/-- Unfolding `TauCeti.standardPolynomial`. -/
+/-- Unfolding {name}`TauCeti.standardPolynomial`. -/
 theorem standardPolynomial_def (k : ℕ) :
     standardPolynomial R k =
       ∑ σ : Perm (Fin k), (Perm.sign σ : ℤ) • (List.ofFn fun i => ι R (σ i)).prod := by
@@ -98,8 +102,9 @@ theorem standardPolynomial_def (k : ℕ) :
 
 variable {R} {A : Type*} [Ring A] [Algebra R A] {k : ℕ}
 
-/-- The evaluation of the standard polynomial `S_k` at `x` is the signed sum
-`∑_σ sign(σ) x_{σ 0} ⋯ x_{σ (k-1)}` computed in `A`. -/
+/-- The evaluation of the standard polynomial $`S_k` at {lean}`x` is the signed sum
+$`\sum_\sigma \operatorname{sign}(\sigma) x_{\sigma(0)} \cdots x_{\sigma(k-1)}` computed in
+{lean}`A`. -/
 theorem lift_standardPolynomial (x : Fin k → A) :
     lift R x (standardPolynomial R k) =
       ∑ σ : Perm (Fin k), (Perm.sign σ : ℤ) • (List.ofFn fun i => x (σ i)).prod := by
@@ -107,15 +112,15 @@ theorem lift_standardPolynomial (x : Fin k → A) :
   simp [Int.cast_smul_eq_zsmul]
 
 /-- The evaluation of the standard polynomial does not depend on the coefficient ring: it is the
-same whether `A` is regarded as an `R`-algebra or as a `ℤ`-algebra. -/
+same whether {lean}`A` is regarded as an {lean}`R`-algebra or as a $`\mathbb{Z}`-algebra. -/
 theorem lift_standardPolynomial_int (x : Fin k → A) :
     lift ℤ x (standardPolynomial ℤ k) = lift R x (standardPolynomial R k) := by
   rw [lift_standardPolynomial, lift_standardPolynomial]
 
 variable (R A k) in
-/-- The evaluation of the standard polynomial `S_k` in `A` is the alternatization of the
-multilinear map `(a_0, …, a_{k-1}) ↦ a_0 ⋯ a_{k-1}`. In particular it is `R`-multilinear and
-alternating. -/
+/-- The evaluation of the standard polynomial $`S_k` in {lean}`A` is the alternatization of the
+multilinear map $`(a_0, \ldots, a_{k-1}) \mapsto a_0 \cdots a_{k-1}`. In particular it is
+{lean}`R`-multilinear and alternating. -/
 theorem lift_standardPolynomial_eq_alternatization :
     (fun x : Fin k → A => lift R x (standardPolynomial R k)) =
       ⇑(MultilinearMap.mkPiAlgebraFin R k A).alternatization := by
@@ -135,33 +140,34 @@ theorem lift_standardPolynomial_eq_zero_of_not_injective (x : Fin k → A)
   exact AlternatingMap.map_eq_zero_of_not_injective _ x hx
 
 variable (R) in
-/-- The standard polynomial of degree `0` is `1`. -/
+/-- The standard polynomial of degree $`0` is $`1`. -/
 @[simp]
 theorem standardPolynomial_zero : standardPolynomial R 0 = 1 := by
   simp [standardPolynomial_def]
 
 variable (R) in
-/-- The standard polynomial of degree `1` is the letter `x_0`. -/
+/-- The standard polynomial of degree $`1` is the letter $`x_0`. -/
 @[simp]
 theorem standardPolynomial_one : standardPolynomial R 1 = ι R 0 := by
   simp [standardPolynomial_def]
 
-/-- The evaluation of the standard polynomial `S_k` at `x` is the column determinant of the
-`k × k` matrix whose `i`-th row is constant equal to `x i`. -/
+/-- The evaluation of the standard polynomial $`S_k` at {lean}`x` is the column determinant of the
+$`k \times k` matrix whose $`i`-th row is constant equal to $`x(i)`. -/
 theorem lift_standardPolynomial_eq_columnDet (x : Fin k → A) :
     lift R x (standardPolynomial R k) = Matrix.columnDet (Matrix.of fun i (_ : Fin k) => x i) := by
   simp [lift_standardPolynomial, Matrix.columnDet_apply, Units.smul_def]
 
-/-- A submatrix of the matrix with constant rows `x i` is the matrix with constant rows
-`x (f i)`. -/
+/-- A submatrix of the matrix with constant rows $`x(i)` is the matrix with constant rows
+$`x(f(i))`. -/
 private theorem submatrix_of_const_rows {α l m n o : Type*} (x : m → α) (f : l → m)
     (g : n → o) :
     (Matrix.of fun i (_ : o) => x i).submatrix f g = Matrix.of fun i (_ : n) => (x ∘ f) i := by
   ext
   simp
 
-/-- **Expansion of the standard polynomial along the first letter.**
-`S_{k+1}(x) = ∑_i (-1)^i x_i S_k(x ∘ i.succAbove)`. -/
+/-- *Expansion of the standard polynomial along the first letter.*
+$`S_{k+1}(x) = \sum_i (-1)^i x_i S_k(x \circ \operatorname{succAbove}(i))` (with
+{name}`Fin.succAbove`). -/
 theorem lift_standardPolynomial_succ (x : Fin (k + 1) → A) :
     lift R x (standardPolynomial R (k + 1)) =
       ∑ i : Fin (k + 1),
@@ -169,8 +175,9 @@ theorem lift_standardPolynomial_succ (x : Fin (k + 1) → A) :
   rw [lift_standardPolynomial_eq_columnDet, Matrix.columnDet_succ_column_zero]
   simp only [lift_standardPolynomial_eq_columnDet, Matrix.of_apply, submatrix_of_const_rows]
 
-/-- **Expansion of the standard polynomial along the last letter.**
-`S_{k+1}(x) = ∑_i (-1)^(k-i) S_k(x ∘ i.succAbove) x_i`. -/
+/-- *Expansion of the standard polynomial along the last letter.*
+$`S_{k+1}(x) = \sum_i (-1)^{k-i} S_k(x \circ \operatorname{succAbove}(i)) x_i` (with
+{name}`Fin.succAbove`). -/
 theorem lift_standardPolynomial_succ_last (x : Fin (k + 1) → A) :
     lift R x (standardPolynomial R (k + 1)) =
       ∑ i : Fin (k + 1),
@@ -179,7 +186,7 @@ theorem lift_standardPolynomial_succ_last (x : Fin (k + 1) → A) :
   simp only [lift_standardPolynomial_eq_columnDet, Matrix.of_apply, submatrix_of_const_rows]
 
 variable (R) in
-/-- The standard polynomial of degree `2` is the commutator `x_0 x_1 - x_1 x_0`. -/
+/-- The standard polynomial of degree $`2` is the commutator $`x_0 x_1 - x_1 x_0`. -/
 theorem standardPolynomial_two : standardPolynomial R 2 = ι R 0 * ι R 1 - ι R 1 * ι R 0 := by
   -- Evaluate at the generators themselves, then expand along the first letter.
   have h : lift R (ι R) = AlgHom.id R (FreeAlgebra R (Fin 2)) := by
@@ -196,14 +203,14 @@ open TauCeti
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {k m : ℕ}
 
-/-- If `S_k` is a polynomial identity of `A`, so is `S_{k+1}`. -/
+/-- If $`S_k` is a polynomial identity of {lean}`A`, so is $`S_{k+1}`. -/
 theorem standardPolynomial_succ (h : (standardPolynomial R k).IsPolynomialIdentity A) :
     (standardPolynomial R (k + 1)).IsPolynomialIdentity A :=
   isPolynomialIdentity_iff.2 fun x => by
   simp [lift_standardPolynomial_succ, h.lift_eq_zero]
 
-/-- **Upward closure of the standard identities.** If `S_k` is a polynomial identity of `A`, so is
-`S_m` for every `m ≥ k`. -/
+/-- *Upward closure of the standard identities.* If $`S_k` is a polynomial identity of {lean}`A`, so
+is $`S_m` for every $`m \ge k`. -/
 theorem standardPolynomial_of_le (h : (standardPolynomial R k).IsPolynomialIdentity A)
     (hkm : k ≤ m) : (standardPolynomial R m).IsPolynomialIdentity A := by
   induction m, hkm using Nat.le_induction with
@@ -216,15 +223,15 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {k : ℕ}
 
-/-- A commutative algebra satisfies the standard polynomial `S_k` for every `k ≥ 2`. -/
+/-- A commutative algebra satisfies the standard polynomial $`S_k` for every $`k \ge 2`. -/
 theorem isPolynomialIdentity_standardPolynomial_of_two_le (A : Type*) [CommRing A] [Algebra R A]
     (hk : 2 ≤ k) : (standardPolynomial R k).IsPolynomialIdentity A := by
   refine IsPolynomialIdentity.standardPolynomial_of_le (isPolynomialIdentity_iff.2 fun x => ?_) hk
   simp [standardPolynomial_two, mul_comm]
 
-/-- **The standard identity of an algebra spanned by few elements.** If the `R`-algebra `A` is
-spanned as an `R`-module by a finite family of fewer than `k` elements, then the standard
-polynomial `S_k` is a polynomial identity of `A`. -/
+/-- *The standard identity of an algebra spanned by few elements.* If the {lean}`R`-algebra
+{lean}`A` is spanned as an {lean}`R`-module by a finite family of fewer than {lean}`k` elements,
+then the standard polynomial $`S_k` is a polynomial identity of {lean}`A`. -/
 theorem isPolynomialIdentity_standardPolynomial_of_span {A : Type*} [Ring A] [Algebra R A]
     {ι : Type*} [Finite ι] (s : ι → A) (hs : Submodule.span R (Set.range s) = ⊤)
     (hk : Nat.card ι < k) : (standardPolynomial R k).IsPolynomialIdentity A :=
@@ -234,8 +241,8 @@ theorem isPolynomialIdentity_standardPolynomial_of_span {A : Type*} [Ring A] [Al
     ← exteriorPower.alternatingMapLinearEquiv_apply_ιMulti, Subsingleton.elim
       (exteriorPower.ιMulti R k x) 0, map_zero]
 
-/-- The `n × n` matrices over a commutative ring satisfy the standard polynomial `S_k` for every
-`k > n²`. -/
+/-- The $`n \times n` matrices over a commutative ring satisfy the standard polynomial $`S_k` for
+every $`k > n^2`. -/
 theorem isPolynomialIdentity_standardPolynomial_matrix {m : Type*} [Fintype m] [DecidableEq m]
     (hk : Fintype.card m * Fintype.card m < k) :
     (standardPolynomial R k).IsPolynomialIdentity (Matrix m m R) :=
@@ -244,10 +251,10 @@ theorem isPolynomialIdentity_standardPolynomial_matrix {m : Type*} [Fintype m] [
 
 variable {A : Type*} [Ring A] [Algebra R A]
 
-/-- **Standard polynomials of positive even degree are traceless.** For an additive map `t` on an
-`R`-algebra `A` with `t (a * b) = t (b * a)`, such as the trace of square matrices, `t` vanishes
-on every evaluation of the standard polynomial `S_n` of positive even degree `n`. This holds in
-every characteristic. -/
+/-- *Standard polynomials of positive even degree are traceless.* For an additive map {lean}`t` on
+an {lean}`R`-algebra {lean}`A` with $`t(a \cdot b) = t(b \cdot a)`, such as the trace of square
+matrices, {lean}`t` vanishes on every evaluation of the standard polynomial $`S_n` of positive even
+degree {lean}`n`. This holds in every characteristic. -/
 theorem map_lift_standardPolynomial_eq_zero {M : Type*} [AddCommGroup M] (t : A →+ M)
     (ht : ∀ a b, t (a * b) = t (b * a)) {n : ℕ} (hn : Even n) (hn0 : n ≠ 0) (x : Fin n → A) :
     t (lift R x (standardPolynomial R n)) = 0 := by
@@ -282,7 +289,7 @@ theorem map_lift_standardPolynomial_eq_zero {M : Type*} [AddCommGroup M] (t : A 
     Units.val_neg, Units.val_one, pow_mul, hm.neg_one_pow]
   rw [← Finset.sum_smul, ← Finset.mul_sum, hsign, mul_zero, zero_smul]
 
-/-- **Standard polynomials of positive even degree are traceless** on square matrices over a
+/-- *Standard polynomials of positive even degree are traceless* on square matrices over a
 commutative ring, in every characteristic. -/
 theorem trace_lift_standardPolynomial_eq_zero {m : Type*} [Fintype m] [DecidableEq m] {k : ℕ}
     (hk : 0 < k) (x : Fin (2 * k) → Matrix m m R) :

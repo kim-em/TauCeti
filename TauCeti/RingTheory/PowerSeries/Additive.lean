@@ -9,37 +9,44 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 public import Mathlib.Data.Nat.Log
 import Mathlib.Data.Nat.Choose.Lucas
 import Mathlib.Tactic.Ring.NamePowerVars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive formal power series
 
-Over a commutative ring killed by a prime `p`, the identity `f(X + Y) = f(X) + f(Y)`
-holds exactly when the coefficients of `f` vanish outside the degrees `p ^ k`.
-No reducedness or field hypothesis is needed. The series `linearizedSeries p a`
-parametrizes these additive series by the sequence of their coefficients in degrees `p ^ k`.
-Here `X₀` and `X₁` are the two variables of `MvPowerSeries (Fin 2) R`, so
-`f.subst (X₀ + X₁)` expresses `f(X + Y)`.
-The proof uses Mathlib’s `PowerSeries.coeff_subst_X_zero_add_X_one` and the
-Lucas criterion `Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat`.
-At `p = 2` this classification determines the ambiguity in strict logarithms of
-formal groups killed by two: their additive coordinate changes have arbitrary
-coefficients in degrees `2 ^ k`, with coefficient one in degree one.
+Over a commutative ring killed by a prime $`p`, the identity $`f(X + Y) = f(X) + f(Y)` holds exactly
+when the coefficients of $`f` vanish outside the degrees $`p^k`. No reducedness or field hypothesis
+is needed. The series {forward}`TauCeti.linearizedSeries` applied to $`p` and $`a` parametrizes
+these additive series by the sequence of their coefficients in degrees $`p^k`. Here $`X_0` and
+$`X_1` are the two variables of {forward_lean}`MvPowerSeries (Fin 2) R`, so the substitution
+{name}`PowerSeries.subst` of X₀ + X₁ into f expresses $`f(X + Y)`. The proof uses Mathlib’s
+{name}`PowerSeries.coeff_subst_X_zero_add_X_one` and the Lucas criterion
+{name}`Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat`. At $`p = 2` this classification
+determines the ambiguity in strict logarithms of formal groups killed by two: their additive
+coordinate changes have arbitrary coefficients in degrees $`2^k`, with coefficient one in degree
+one.
 
 ## Main results
 
-* `subst_add_eq_iff_constantCoeff_eq_zero_and_choose_mul_coeff_eq_zero`:
+* {forward (full := PowerSeries.subst_add_eq_iff_constantCoeff_eq_zero_and_choose_mul_coeff_eq_zero)}`subst_add_eq_iff_constantCoeff_eq_zero_and_choose_mul_coeff_eq_zero`:
   the coefficient criterion over an arbitrary ring.
-* `subst_add_eq_iff_coeff_eq_zero`: the prime-characteristic support criterion.
-* `eq_linearizedSeries_of_subst_add`: the canonical linearized expansion of an additive series.
-* `subst_add_eq_iff_existsUnique_linearizedSeries`: the unique linearized expansion.
+* {forward (full := PowerSeries.subst_add_eq_iff_coeff_eq_zero)}`subst_add_eq_iff_coeff_eq_zero`:
+  the prime-characteristic support criterion.
+* {forward (full := PowerSeries.eq_linearizedSeries_of_subst_add)}`eq_linearizedSeries_of_subst_add`:
+  the canonical linearized expansion of an additive series.
+* {forward (full := PowerSeries.subst_add_eq_iff_existsUnique_linearizedSeries)}`subst_add_eq_iff_existsUnique_linearizedSeries`:
+  the unique linearized expansion.
 
-These results are in the `PowerSeries` namespace. For example,
-`f.subst_add_eq_iff_coeff_eq_zero hp hR` gives the support criterion for `f`.
-The construction `linearizedSeries` and its lemmas are in `TauCeti`.
+These results are in the {name}`PowerSeries` namespace. For example,
+{forward}`PowerSeries.subst_add_eq_iff_coeff_eq_zero` applied to f, hp and hR gives the support
+criterion for $`f`. The construction {forward (full := TauCeti.linearizedSeries)}`linearizedSeries`
+and its lemmas are in TauCeti.
 
 ## References
 
-* M. Hazewinkel, *Formal Groups and Applications*, Chapter I, §1 (additive series).
+* M. Hazewinkel, _Formal Groups and Applications_, Chapter I, §1 (additive series).
 -/
 
 public section
@@ -90,8 +97,8 @@ theorem subst_add_eq_iff_constantCoeff_eq_zero_and_choose_mul_coeff_eq_zero (f :
     · simp [h1, h0]
     simpa [h0, h1] using h (d 0) (d 1) (by omega) (by omega)
 
-/-- In a ring killed by a prime `p`, additive series are precisely the series supported
-in degrees `p ^ k`. This includes rings with nilpotents and the zero ring. -/
+/-- In a ring killed by a prime {lean}`p`, additive series are precisely the series supported
+in degrees $`p^k`. This includes rings with nilpotents and the zero ring. -/
 theorem subst_add_eq_iff_coeff_eq_zero (f : PowerSeries R) {p : ℕ} (hp : p.Prime)
     (hR : (p : R) = 0) :
     f.subst (X₀ + X₁) = f.subst X₀ + f.subst X₁ ↔
@@ -137,8 +144,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The formal sum `∑ₖ aₖ X^(p^k)`, defined coefficientwise.
-The intended bases satisfy `1 < p`; no topology on the coefficient ring is required. -/
+/-- The formal sum $`\sum_k a_k X^{p^k}`, defined coefficientwise.
+The intended bases satisfy $`1 < p`; no topology on the coefficient ring is required. -/
 noncomputable def linearizedSeries (p : ℕ) (a : ℕ → R) : PowerSeries R :=
   PowerSeries.mk fun n => if n = p ^ Nat.log p n then a (Nat.log p n) else 0
 
@@ -148,13 +155,13 @@ theorem coeff_linearizedSeries (p : ℕ) (a : ℕ → R) (n : ℕ) :
       if n = p ^ Nat.log p n then a (Nat.log p n) else 0 := by
   simp [linearizedSeries]
 
-/-- The coefficient in degree `p ^ k` is the prescribed `k`th coefficient. -/
+/-- The coefficient in degree $`p^k` is the prescribed {lean}`k`th coefficient. -/
 @[simp]
 theorem coeff_pow_linearizedSeries {p : ℕ} (hp : 1 < p) (a : ℕ → R) (k : ℕ) :
     (linearizedSeries p a).coeff (p ^ k) = a k := by
   simp [coeff_linearizedSeries, Nat.log_pow hp]
 
-/-- Coefficients outside the powers of `p` vanish. -/
+/-- Coefficients outside the powers of {lean}`p` vanish. -/
 theorem coeff_linearizedSeries_eq_zero {p n : ℕ} (a : ℕ → R)
     (hn : ¬ ∃ k : ℕ, n = p ^ k) : (linearizedSeries p a).coeff n = 0 := by
   rw [coeff_linearizedSeries, ite_eq_right (fun h => hn ⟨_, h⟩)]
@@ -166,13 +173,13 @@ theorem constantCoeff_linearizedSeries (p : ℕ) (a : ℕ → R) :
   simp [← coeff_zero_eq_constantCoeff, coeff_linearizedSeries]
 
 /-- The linear coefficient of a linearized expansion is its zeroth parameter; thus
-strict additive coordinates have `a 0 = 1`. -/
+strict additive coordinates have {lean}`a 0 = 1`. -/
 @[simp]
 theorem coeff_one_linearizedSeries (p : ℕ) (a : ℕ → R) :
     (linearizedSeries p a).coeff 1 = a 0 := by
   simp [coeff_linearizedSeries]
 
-/-- For `1 < p`, a linearized expansion determines its coefficient sequence. -/
+/-- For $`1 < p`, a linearized expansion determines its coefficient sequence. -/
 theorem linearizedSeries_injective {p : ℕ} (hp : 1 < p) :
     Function.Injective (linearizedSeries (R := R) p) := by
   intro a b h
@@ -193,7 +200,7 @@ section CommRing
 
 variable [CommRing R]
 
-/-- Linearized expansions are additive over every ring killed by the prime `p`. -/
+/-- Linearized expansions are additive over every ring killed by the prime {lean}`p`. -/
 theorem subst_add_linearizedSeries {p : ℕ} (hp : p.Prime) (hR : (p : R) = 0) (a : ℕ → R) :
     (linearizedSeries p a).subst (X₀ + X₁) =
       (linearizedSeries p a).subst X₀ + (linearizedSeries p a).subst X₁ := by
@@ -212,8 +219,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- Over a commutative ring killed by a prime `p`, an additive series equals the
-linearized expansion of its coefficients in degrees `p ^ k`. -/
+/-- Over a commutative ring killed by a prime {lean}`p`, an additive series equals the
+linearized expansion of its coefficients in degrees $`p^k`. -/
 theorem eq_linearizedSeries_of_subst_add (f : PowerSeries R) {p : ℕ}
     (hp : p.Prime) (hR : (p : R) = 0)
     (h : f.subst (X₀ + X₁) = f.subst X₀ + f.subst X₁) :
@@ -225,7 +232,7 @@ theorem eq_linearizedSeries_of_subst_add (f : PowerSeries R) {p : ℕ}
   · rw [← hn]
   · exact hcoeff n (by rintro ⟨k, rfl⟩; exact hn (by rw [Nat.log_pow hp.one_lt]))
 
-/-- Over a commutative ring killed by a prime `p`, a series is additive if and only if
+/-- Over a commutative ring killed by a prime {lean}`p`, a series is additive if and only if
 it has a unique linearized expansion. -/
 theorem subst_add_eq_iff_existsUnique_linearizedSeries (f : PowerSeries R) {p : ℕ}
     (hp : p.Prime) (hR : (p : R) = 0) :

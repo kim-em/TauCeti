@@ -9,14 +9,17 @@ public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.RingTheory.AdjoinRoot.ChineseRemainder
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residues of monic polynomials of fixed degree
 
-For a monic modulus of degree `m`, the polynomials `monicOfCoeff c` indexed by tuples
-`c : Fin (m + n) → R` represent every residue `#R ^ n` times. Over a nontrivial ring these
-are exactly the monic polynomials of degree `m + n`. For pairwise coprime moduli the Chinese
-remainder theorem separates the sums.
+For a monic modulus of degree $`m`, the polynomials $`\operatorname{monicOfCoeff}(c)` indexed by
+tuples $`c : \operatorname{Fin}(m + n) \to R` represent every residue $`\#R ^ n` times. Over a
+nontrivial ring these are exactly the monic polynomials of degree $`m + n`. For pairwise coprime
+moduli the Chinese remainder theorem separates the sums.
 -/
 
 public section
@@ -26,8 +29,9 @@ open scoped Polynomial
 
 namespace TauCeti.Polynomial
 
-/-- As `c` ranges over coefficient tuples of length `g.natDegree + n`, the residues of
-`monicOfCoeff c` modulo the monic polynomial `g` occur with common multiplicity `#R ^ n`. -/
+/-- As $`c` ranges over coefficient tuples of length {lean}`g.natDegree + n`, the residues of
+$`\operatorname{monicOfCoeff}(c)` modulo the monic polynomial {lean}`g` occur with common
+multiplicity {forward_lean}`#R ^ n`. -/
 theorem sum_monicOfCoeff_adjoinRoot {R M : Type*} [CommRing R] [Fintype R] [AddCommMonoid M]
     {g : R[X]} (hg : g.Monic) [Fintype (AdjoinRoot g)] (n : ℕ) (w : AdjoinRoot g → M) :
     (∑ c : Fin (g.natDegree + n) → R, w (AdjoinRoot.mk g (monicOfCoeff c))) =
@@ -50,7 +54,7 @@ theorem sum_monicOfCoeff_adjoinRoot {R M : Type*} [CommRing R] [Fintype R] [AddC
   exact ((AdjoinRoot.degreeLTEquiv hg).toEquiv.trans (Equiv.addLeft a)).sum_comp w
 
 /-- For pairwise coprime monic moduli, summing the product of residue weights over the
-coefficient tuples gives `#R ^ n` times the product of the individual residue sums. -/
+coefficient tuples gives {forward_lean}`#R ^ n` times the product of the individual residue sums. -/
 theorem sum_monicOfCoeff_prod_adjoinRoot {R T ι : Type*} [CommRing R] [Fintype R] [CommSemiring T]
     [Fintype ι] {p : ι → R[X]} (hm : ∀ i, (p i).Monic)
     (hc : Pairwise (fun i j ↦ IsCoprime (p i) (p j))) [∀ i, Fintype (AdjoinRoot (p i))]

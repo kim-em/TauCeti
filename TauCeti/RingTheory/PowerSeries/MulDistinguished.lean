@@ -11,21 +11,24 @@ import Mathlib.RingTheory.Polynomial.GaussNorm
 import TauCeti.Analysis.Normed.Ring.MulUnit
 import TauCeti.RingTheory.PowerSeries.CoeffProd
 import TauCeti.RingTheory.PowerSeries.GaussNorm.Estimates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicatively distinguished power series
 
-A power series `g` is *multiplicatively distinguished of degree `s`* at the radius `c` when it is
-distinguished of degree `s` in the sense of `TauCeti.PowerSeries.IsDistinguished` and its
-coefficient in degree `s` is a multiplicative unit (`TauCeti.IsNormMulUnit`): an invertible
+A power series $`g` is _multiplicatively distinguished of degree $`s`_ at the radius $`c` when it is
+distinguished of degree $`s` in the sense of {name}`TauCeti.PowerSeries.IsDistinguished` and its
+coefficient in degree $`s` is a multiplicative unit ({name}`TauCeti.IsNormMulUnit`): an invertible
 element by which left multiplication scales every norm exactly.
 
-This is the divisor hypothesis of Weierstrass division and preparation over an ultrametric
-Banach ring whose norm need not be multiplicative, such as a coefficient ring with nilpotents.
-Its basic consequence is the multiplication estimate: multiplying a restricted series `q` by such
-a `g` on the left loses no norm, `‖g * q‖ = ‖g‖ * ‖q‖`, and if `q` is distinguished of degree
-`k` then `g * q` is distinguished of degree `s + k`. No multiplicativity of the norm of `R` is
-assumed. When the norm of `R` is multiplicative, the extra condition says only that the
+This is the divisor hypothesis of Weierstrass division and preparation over an ultrametric Banach
+ring whose norm need not be multiplicative, such as a coefficient ring with nilpotents. Its basic
+consequence is the multiplication estimate: multiplying a restricted series $`q` by such a $`g` on
+the left loses no norm, $`\|g \cdot q\| = \|g\| \cdot \|q\|`, and if $`q` is distinguished of degree
+$`k` then $`g \cdot q` is distinguished of degree $`s + k`. No multiplicativity of the norm of $`R`
+is assumed. When the norm of $`R` is multiplicative, the extra condition says only that the
 distinguished coefficient is a unit.
 
 Norm-preserving coefficient homomorphisms preserve distinguishedness, lowest dominant degrees
@@ -34,33 +37,35 @@ extension.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.IsMulDistinguished`: `g` is distinguished of degree `s` at `c`, and its
-  coefficient in degree `s` is a multiplicative unit.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished`: $`g` is distinguished of degree $`s` at $`c`,
+  and its coefficient in degree $`s` is a multiplicative unit.
 
 ## Main results
 
-* `PowerSeries.gaussNorm_map_of_norm_eq`: a norm-preserving coefficient homomorphism
+* {forward}`PowerSeries.gaussNorm_map_of_norm_eq`: a norm-preserving coefficient homomorphism
   preserves the Gauss norm.
-* `TauCeti.PowerSeries.isMulDistinguished_iff_isUnit`: over a ring with multiplicative norm, a
-  series is multiplicatively distinguished exactly when it is distinguished with invertible
+* {forward}`TauCeti.PowerSeries.isMulDistinguished_iff_isUnit`: over a ring with multiplicative
+  norm, a series is multiplicatively distinguished exactly when it is distinguished with invertible
   distinguished coefficient.
-* `TauCeti.PowerSeries.IsMulDistinguished.isDistinguished_mul`: left multiplication by a
-  multiplicatively distinguished series of degree `s` raises distinguished degrees by `s`.
-* `TauCeti.PowerSeries.IsMulDistinguished.gaussNorm_mul`: left multiplication by a
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.isDistinguished_mul`: left multiplication by a
+  multiplicatively distinguished series of degree $`s` raises distinguished degrees by $`s`.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.gaussNorm_mul`: left multiplication by a
   multiplicatively distinguished series multiplies the Gauss norm of a restricted series by the
   Gauss norm of the divisor.
-* `TauCeti.PowerSeries.gaussNorm_X_sub_C_mul`: in particular `‖(X - a) * q‖ = c * ‖q‖` at the
-  radius `c` when `‖a‖ ≤ c`, and `TauCeti.PowerSeries.gaussNorm_X_sub_C_pow`:
-  `‖(X - a) ^ n‖ = c ^ n` for `0 ≤ c` and `‖a‖ ≤ c`.
-* `TauCeti.PowerSeries.isMulDistinguished_monomial` and
-  `TauCeti.PowerSeries.isMulDistinguished_X_sub_C`: monomials with multiplicative-unit
-  coefficient, and `X - b` for `b` in the closed disc of radius `c`.
-* `TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`: a monic polynomial of degree `s` is
-  multiplicatively distinguished of degree `s` at `c` exactly when its Gauss norm is `c ^ s`.
+* {forward}`TauCeti.PowerSeries.gaussNorm_X_sub_C_mul`: in particular
+  $`\|(X - a) \cdot q\| = c \cdot \|q\|` at the radius $`c` when $`\|a\| \le c`, and
+  {forward}`TauCeti.PowerSeries.gaussNorm_X_sub_C_pow`: $`\|(X - a)^n\| = c^n` for $`0 \le c` and
+  $`\|a\| \le c`.
+* {forward}`TauCeti.PowerSeries.isMulDistinguished_monomial` and
+  {forward}`TauCeti.PowerSeries.isMulDistinguished_X_sub_C`: monomials with multiplicative-unit
+  coefficient, and $`X - b` for $`b` in the closed disc of radius $`c`.
+* {forward}`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`: a monic polynomial of degree
+  $`s` is multiplicatively distinguished of degree $`s` at $`c` exactly when its Gauss norm is
+  $`c^s`.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Definitions 1.20 and 1.24, Lemma 1.26 and Corollary 1.28.
 -/
 
@@ -100,13 +105,14 @@ theorem IsLowestDominant.map (hf : IsLowestDominant c s g) (φ : R →+* S)
       hf.norm_coeff_mul_pow_lt n hn'⟩
 
 variable (c s g) in
-/-- `g` is **multiplicatively distinguished of degree `s`** at the radius `c` when it is
-distinguished of degree `s` at `c` and its coefficient in degree `s` is a multiplicative unit.
+/-- {lean}`g` is *multiplicatively distinguished of degree {lean}`s`* at the radius {lean}`c` when
+it is distinguished of degree {lean}`s` at {lean}`c` and its coefficient in degree {lean}`s` is a
+multiplicative unit.
 
-The first condition says that the Gauss norm of `g` at `c` is attained in degree `s` and that
-every later weighted coefficient norm is strictly smaller; earlier coefficients may tie. The
-second makes left multiplication by `g` lose no norm, without any multiplicativity assumption on
-the norm of the coefficient ring. -/
+The first condition says that the Gauss norm of {lean}`g` at {lean}`c` is attained in degree
+{lean}`s` and that every later weighted coefficient norm is strictly smaller; earlier coefficients
+may tie. The second makes left multiplication by {lean}`g` lose no norm, without any
+multiplicativity assumption on the norm of the coefficient ring. -/
 structure IsMulDistinguished : Prop extends IsDistinguished c s g where
   /-- The coefficient in the distinguished degree is a multiplicative unit. -/
   isNormMulUnit_coeff : IsNormMulUnit (g.coeff s)
@@ -135,18 +141,18 @@ theorem IsMulDistinguished.trunc (hg : IsMulDistinguished c s g) :
   rw [Polynomial.coeff_coe, PowerSeries.coeff_trunc, ite_eq_left (Nat.lt_succ_self s)]
   exact hg.isNormMulUnit_coeff
 
-/-- A linear polynomial `X - b` whose root lies in the closed disc of radius `c > 0` is
-multiplicatively distinguished of degree `1` at `c`, over a norm-one ring. The constant term may
-have the same weighted norm as the leading one. -/
+/-- A linear polynomial $`X - b` whose root lies in the closed disc of radius $`c > 0` is
+multiplicatively distinguished of degree $`1` at {lean}`c`, over a norm-one ring. The constant term
+may have the same weighted norm as the leading one. -/
 theorem isMulDistinguished_X_sub_C [NormOneClass R] (hc : 0 < c) {b : R} (hb : ‖b‖ ≤ c) :
     IsMulDistinguished c 1 (PowerSeries.X - PowerSeries.C b) :=
   ⟨isDistinguished_X_sub_C hc hb, by simp⟩
 
 variable [IsUltrametricDist R]
 
-/-- **Distinguished degrees under multiplication by a multiplicatively distinguished series.**
-If `g` is multiplicatively distinguished of degree `s` and `q` is distinguished of degree `k` at
-a positive radius, then `g * q` is distinguished of degree `s + k`. -/
+/-- *Distinguished degrees under multiplication by a multiplicatively distinguished series.* If
+{lean}`g` is multiplicatively distinguished of degree {lean}`s` and {lean}`q` is distinguished of
+degree {lean}`k` at a positive radius, then $`g \cdot q` is distinguished of degree $`s + k`. -/
 theorem IsMulDistinguished.isDistinguished_mul (hg : IsMulDistinguished c s g)
     (hq : IsDistinguished c k q) (hc : 0 < c) : IsDistinguished c (s + k) (g * q) :=
   hg.toIsDistinguished.mul hq hc (hg.isNormMulUnit_coeff.norm_mul _)
@@ -169,7 +175,7 @@ section NormedRing
 variable {R : Type*} [NormedRing R] {c : ℝ} {s : ℕ} {g q : PowerSeries R}
 
 /-- The norm of the coefficient ring of a multiplicatively distinguished series takes the value
-`1` at `1`, since the distinguished coefficient is a nonzero multiplicative unit. -/
+$`1` at $`1`, since the distinguished coefficient is a nonzero multiplicative unit. -/
 theorem IsMulDistinguished.normOneClass (hg : IsMulDistinguished c s g) : NormOneClass R :=
   have := hg.nontrivial
   ⟨hg.isNormMulUnit_coeff.norm_one⟩
@@ -191,11 +197,11 @@ theorem isMulDistinguished_monomial [Nontrivial R] (hc : 0 < c) {a : R} (ha : Is
   ⟨isDistinguished_monomial hc ha.isUnit.ne_zero n, by
     rwa [PowerSeries.coeff_monomial_same]⟩
 
-/-- **Weierstrass polynomials at a radius.** A monic polynomial of degree `s` is
-multiplicatively distinguished of degree `s` at a positive radius `c` exactly when its Gauss
-norm at `c` is `c ^ s`, the weighted norm of its leading term. This is the normalisation of the
-polynomial factor in Weierstrass preparation. Lower coefficients may tie with the leading one, as
-for `X - 1` at the radius `1`. -/
+/-- *Weierstrass polynomials at a radius.* A monic polynomial of degree {lean}`s` is
+multiplicatively distinguished of degree {lean}`s` at a positive radius {lean}`c` exactly when its
+Gauss norm at {lean}`c` is $`c^s`, the weighted norm of its leading term. This is the normalisation
+of the polynomial factor in Weierstrass preparation. Lower coefficients may tie with the leading
+one, as for $`X - 1` at the radius $`1`. -/
 theorem isMulDistinguished_iff_gaussNorm_eq (hc : 0 < c) {p : Polynomial R}
     (hp : p.IsMonicOfDegree s) :
     IsMulDistinguished c s (p : PowerSeries R) ↔ (p : PowerSeries R).gaussNorm norm c = c ^ s := by
@@ -221,13 +227,11 @@ theorem isMulDistinguished_iff_gaussNorm_eq (hc : 0 < c) {p : Polynomial R}
 
 variable [IsUltrametricDist R]
 
-/-- **The multiplication estimate.** Left multiplication by a multiplicatively distinguished
+/-- *The multiplication estimate.* Left multiplication by a multiplicatively distinguished
 series multiplies the Gauss norm of a restricted series by the Gauss norm of the divisor, at
 a positive radius:
 
-```text
-‖g * q‖ = ‖g‖ * ‖q‖.
-```
+$$`\|g q\|_c = \|g\|_c \, \|q\|_c.`
 
 No multiplicativity of the norm of the coefficient ring is assumed. -/
 theorem IsMulDistinguished.gaussNorm_mul (hg : IsMulDistinguished c s g) (hc : 0 < c)
@@ -238,9 +242,9 @@ theorem IsMulDistinguished.gaussNorm_mul (hg : IsMulDistinguished c s g) (hc : 0
   obtain ⟨k, hk⟩ := exists_isDistinguished hc hq hq0
   exact hg.toIsDistinguished.gaussNorm_mul hk hc (hg.isNormMulUnit_coeff.norm_mul _)
 
-/-- Multiplying a restricted series by `X - a`, for `a` in the closed disc of radius `c > 0`,
-multiplies its Gauss norm at `c` by `c`. No normalisation `‖1‖ = 1` of the coefficient ring is
-needed. -/
+/-- Multiplying a restricted series by $`X - a`, for {lean}`a` in the closed disc of radius
+$`c > 0`, multiplies its Gauss norm at {lean}`c` by {lean}`c`. No normalisation $`\|1\| = 1` of the
+coefficient ring is needed. -/
 theorem gaussNorm_X_sub_C_mul (hc : 0 < c) {a : R} (ha : ‖a‖ ≤ c)
     (hq : q.IsRestricted c) :
     ((PowerSeries.X - PowerSeries.C a) * q).gaussNorm norm c = c * q.gaussNorm norm c := by
@@ -269,8 +273,8 @@ theorem gaussNorm_X_sub_C_mul (hc : 0 < c) {a : R} (ha : ‖a‖ ≤ c)
   exact le_antisymm ((PowerSeries.gaussNorm_eq _ _ _).trans_le (ciSup_le hupper))
     (hlower.trans (PowerSeries.le_gaussNorm norm c _ hb _))
 
-/-- For `0 ≤ c` and `‖a‖ ≤ c`, the Gauss norm of `(X - a) ^ n` at `c` over an ultrametric normed
-ring with `‖1‖ = 1` is `c ^ n`. -/
+/-- For $`0 \le c` and $`\|a\| \le c`, the Gauss norm of $`(X - a)^n` at {lean}`c` over an
+ultrametric normed ring with $`\|1\| = 1` is $`c^n`. -/
 theorem gaussNorm_X_sub_C_pow [NormOneClass R] (hc : 0 ≤ c) {a : R} (ha : ‖a‖ ≤ c) (n : ℕ) :
     ((PowerSeries.X - PowerSeries.C a) ^ n).gaussNorm norm c = c ^ n := by
   rcases hc.eq_or_lt with rfl | hc

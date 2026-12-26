@@ -9,35 +9,45 @@ public import TauCeti.RingTheory.MvPowerSeries.GaussNorm
 import TauCeti.RingTheory.MvPowerSeries.NormCoeff
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds in one variable and integral roots
 
-The weighted bounds of `TauCeti/RingTheory/MvPowerSeries/GaussNorm.lean`, read at radius one for
-power series in one variable and in the degrees at most `n`, and an application: over an
-ultrametric normed field, a series `f` with `‖f(0)‖ = 1` whose power `f ^ m` is integral (its
-coefficients have norm at most `1`) is itself integral, provided `‖m‖ = 1`. The coefficient of
-degree `n` of `f ^ m` is `m f(0) ^ (m - 1)` times that of `f`, plus the coefficient of the power of
-the truncation of `f` below `n` (`PowerSeries.coeff_pow_eq_coeff_trunc_pow_add`).
+The weighted bounds of {module}`TauCeti.RingTheory.MvPowerSeries.GaussNorm`, read at radius one for
+power series in one variable and in the degrees at most $`n`, and an application: over an
+ultrametric normed field, a series $`f` with $`\|f(0)\| = 1` whose power $`f^m` is integral (its
+coefficients have norm at most $`1`) is itself integral, provided $`\|m\| = 1`. The coefficient of
+degree $`n` of $`f^m` is $`m f(0)^{m - 1}` times that of $`f`, plus the coefficient of the power of
+the truncation of $`f` below $`n` ({name}`PowerSeries.coeff_pow_eq_coeff_trunc_pow_add`).
 
 ## Main results
 
-* `PowerSeries.norm_coeff_single_mul_prod_one`: the weighted coefficient norm at radius one, at
-  the index `Finsupp.single () n`, is `‖coeff n g‖`.
-* `PowerSeries.norm_coeff_mul_prod_le_of_le`: a bound in degrees at most `n` as a weighted bound
-  at radius one.
-* `PowerSeries.norm_coeff_prod_le_one`: finite products preserve integrality of coefficients.
-* `PowerSeries.norm_coeff_subst_le_of_le`: the ultrametric substitution bound in degrees at
-  most `n`.
-* `PowerSeries.norm_coeff_le_one_of_norm_coeff_pow_le_one`: integral roots of integral series.
-* `PowerSeries.exists_eq_subst_of_pow_eq_subst`: over a `ℚ`-algebra, if `f ^ m = F(T)` with `F`
-  integral, then `f = f₀(T)` with `f₀ = F ^ (1 / m)` integral.
+* {forward}`PowerSeries.norm_coeff_single_mul_prod_one`: the weighted coefficient norm at radius
+  one, at the index {name}`Finsupp.single` $`() \mapsto n`, is $`\|\operatorname{coeff}(n, g)\|`.
+* {forward}`PowerSeries.norm_coeff_mul_prod_le_of_le`: a bound in degrees at most $`n` as a weighted
+  bound at radius one.
+* {forward}`PowerSeries.norm_coeff_prod_le_one`: finite products preserve integrality of
+  coefficients.
+* {forward}`PowerSeries.norm_coeff_subst_le_of_le`: the ultrametric substitution bound in degrees at
+  most $`n`.
+* {forward}`PowerSeries.norm_coeff_le_one_of_norm_coeff_pow_le_one`: integral roots of integral
+  series.
+* {forward}`PowerSeries.exists_eq_subst_of_pow_eq_subst`: over a $`\mathbb{Q}`-algebra, if
+  $`f^m = F(T)` with $`F` integral, then $`f = f_0(T)` with $`f_0 = F^{1 / m}` integral.
 
 ## References
 
-* The root lemma is the coefficientwise core of `New.IsSeriesGenerator.expSubst_mem_of_pow_mem`
-  in the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `Lib/General/Algebra/SeriesBounds.lean`.
+* The root lemma is the coefficientwise core of
+  [New.IsSeriesGenerator.expSubst\_mem\_of\_pow\_mem][SeriesBounds-404] in
+  the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [Lib/General/Algebra/SeriesBounds.lean][SeriesBounds].
+
+[SeriesBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesBounds.lean
+[SeriesBounds-404]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesBounds.lean#L404
 -/
 
 public section
@@ -49,14 +59,15 @@ section OneVariable
 variable {R : Type*} [SeminormedCommRing R]
 
 /-- The weighted coefficient norm at radius one of a series in one variable, at the index
-`Finsupp.single () n`, is the norm of its coefficient of degree `n`. -/
+{lean}`Finsupp.single () n`, is the norm of its coefficient of degree {lean}`n`. -/
 theorem norm_coeff_single_mul_prod_one (g : R⟦X⟧) (n : ℕ) :
     ‖MvPowerSeries.coeff (Finsupp.single () n) g‖ *
       (Finsupp.single () n).prod (fun _ e ↦ (1 : ℝ) ^ e) = ‖coeff n g‖ := by
   simp [Finsupp.prod]
 
-/-- A coefficient bound in degrees at most `n` of a series in one variable, read as the weighted
-bound at radius one of `PowerSeries.norm_coeff_subst_mul_prod_le` below the index `n`. -/
+/-- A coefficient bound in degrees at most {lean}`n` of a series in one variable, read as the
+weighted bound at radius one of {name}`PowerSeries.norm_coeff_subst_mul_prod_le` below the index
+{lean}`n`. -/
 theorem norm_coeff_mul_prod_le_of_le {g : R⟦X⟧} {n : ℕ} {r : ℝ}
     (hg : ∀ k ≤ n, ‖coeff k g‖ ≤ r) :
     ∀ m ≤ Finsupp.single () n,
@@ -68,7 +79,7 @@ theorem norm_coeff_mul_prod_le_of_le {g : R⟦X⟧} {n : ℕ} {r : ℝ}
 variable [IsUltrametricDist R]
 
 /-- A finite product of one-variable series with integral coefficients (norm at most one) has
-integral coefficients, provided `‖1‖ ≤ 1` for the empty product. -/
+integral coefficients, provided $`\|1\| \le 1` for the empty product. -/
 theorem norm_coeff_prod_le_one (h₁ : ‖(1 : R)‖ ≤ 1) {ι : Type*} (S : Finset ι)
     {f : ι → R⟦X⟧} (hf : ∀ i ∈ S, ∀ n, ‖coeff n (f i)‖ ≤ 1) (n : ℕ) :
     ‖coeff n (∏ i ∈ S, f i)‖ ≤ 1 := by
@@ -81,9 +92,10 @@ theorem norm_coeff_prod_le_one (h₁ : ‖(1 : R)‖ ≤ 1) {ι : Type*} (S : Fi
         rw [← coeff_def rfl]
         exact hf i hi (t ())) (Finsupp.single () n)
 
-/-- The ultrametric substitution bound in one variable: if `g` has no constant term,
-`‖coeff k g‖ ≤ ρ` for `k ≤ n` and `‖coeff j f‖ ρ ^ j ≤ s` for all `j`, then
-`‖coeff n (f (g))‖ ≤ s`. -/
+/-- The ultrametric substitution bound in one variable: if {lean}`g` has no constant term,
+$`\|\operatorname{coeff}(k, g)\| \le \rho` for $`k \le n` and
+$`\|\operatorname{coeff}(j, f)\| \rho^j \le s` for all $`j`, then {lean}`‖coeff n (f.subst g)‖ ≤ s`.
+-/
 theorem norm_coeff_subst_le_of_le {g : R⟦X⟧} (hg : constantCoeff g = 0) {n : ℕ} {ρ s : ℝ}
     (hgn : ∀ k ≤ n, ‖coeff k g‖ ≤ ρ) {f : R⟦X⟧} (hf : ∀ j, ‖coeff j f‖ * ρ ^ j ≤ s) :
     ‖coeff n (f.subst g)‖ ≤ s :=
@@ -93,9 +105,9 @@ theorem norm_coeff_subst_le_of_le {g : R⟦X⟧} (hg : constantCoeff g = 0) {n :
 
 end OneVariable
 
-/-- **Integral roots, coefficientwise.** Over an ultrametric normed field, let `f` have constant
-coefficient of norm one and let `‖m‖ = 1`. If `f ^ m` is integral in the degrees at most `n`, then
-the coefficient of `f` of degree `n` is integral. -/
+/-- *Integral roots, coefficientwise.* Over an ultrametric normed field, let {lean}`f` have constant
+coefficient of norm one and let $`\|m\| = 1`. If $`f^m` is integral in the degrees at most
+{lean}`n`, then the coefficient of {lean}`f` of degree {lean}`n` is integral. -/
 theorem norm_coeff_le_one_of_norm_coeff_pow_le_one {K : Type*} [NormedField K]
     [IsUltrametricDist K] {f : K⟦X⟧} (hf : ‖constantCoeff f‖ = 1)
     {m : ℕ} (hm : ‖(m : K)‖ = 1) {n : ℕ} (h : ∀ k ≤ n, ‖coeff k (f ^ m)‖ ≤ 1) :
@@ -120,10 +132,10 @@ theorem norm_coeff_le_one_of_norm_coeff_pow_le_one {K : Type*} [NormedField K]
   exact MvPowerSeries.norm_coeff_pow_mul_prod_le (c := fun _ : Unit ↦ 1) (fun _ ↦ zero_le_one)
     (norm_coeff_mul_prod_le_of_le ht) m
 
-/-- **Integral roots in `T`.** Over an ultrametric normed field which is a `ℚ`-algebra, let `T`
-have no constant term, `f` constant coefficient one and `‖m‖ = 1`. If `f ^ m = F(T)` with `F`
-integral, then `f = f₀(T)` for an integral `f₀`, namely the formal binomial power
-`f₀ = F ^ (1 / m)` (`PowerSeries.binomialPow`). -/
+/-- *Integral roots in {lean}`T`.* Over an ultrametric normed field which is a
+$`\mathbb{Q}`-algebra, let {lean}`T` have no constant term, {lean}`f` constant coefficient one and
+$`\|m\| = 1`. If $`f^m = F(T)` with {lean}`F` integral, then $`f = f_0(T)` for an integral $`f_0`,
+namely the formal binomial power $`f_0 = F^{1 / m}` ({name}`PowerSeries.binomialPow`). -/
 theorem exists_eq_subst_of_pow_eq_subst {K : Type*} [NormedField K] [IsUltrametricDist K]
     [Algebra ℚ K] {T : K⟦X⟧} (hT0 : constantCoeff T = 0) {f : K⟦X⟧} (hf : constantCoeff f = 1)
     {m : ℕ} (hm : ‖(m : K)‖ = 1) {F : K⟦X⟧} (hF : ∀ k, ‖coeff k F‖ ≤ 1)

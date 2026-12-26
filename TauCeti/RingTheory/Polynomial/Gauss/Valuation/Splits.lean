@@ -9,35 +9,42 @@ public import Mathlib.Algebra.Polynomial.Splits
 public import TauCeti.RingTheory.Polynomial.Gauss.Valuation.Basic
 import TauCeti.Data.Multiset.Filter
 import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss valuation of split polynomials
 
-For a split polynomial `p` over an integral domain `R` with valuation `v : Valuation R Γ₀`, the
-Gauss valuation at radius `r` factors as `v p.leadingCoeff` times the product of `max r (v α)` over
-all roots `α` of `p`. From this we derive:
-- the comparison with radius `1` via integral roots (`r ≤ 1`),
-- evaluation equality `v (p.eval x) = p.gaussValuation v (v x)` whenever no root of valuation `v x`
-  causes cancellation, and
-- the exact quotient formula over a value group quantifying the loss from roots of valuation `v x`.
+For a split polynomial $`p` over an integral domain $`R` with valuation
+$`v : \operatorname{Valuation}(R, \Gamma_0)`, the Gauss valuation at radius $`r` factors as
+$`v(\operatorname{leadingCoeff}(p))` times the product of $`\max(r, v(\alpha))` over all roots
+$`\alpha` of $`p`. From this we derive:
+- the comparison with radius $`1` via integral roots ($`r \le 1`),
+- evaluation equality $`v(\operatorname{eval}(x, p)) = \operatorname{gaussValuation}(p, v, v(x))`
+  whenever no root of valuation $`v(x)` causes cancellation, and
+- the exact quotient formula over a value group quantifying the loss from roots of valuation
+  $`v(x)`.
 
 ## Main results
 
-* `Polynomial.gaussValuation_eq_mul_prod_roots`: root-product formula for the Gauss valuation of a
-  split polynomial.
-* `Polynomial.gaussValuation_eq_gaussValuation_one_mul_prod_roots_le_one`: comparison with radius
-  `1` via roots of valuation at most `1`.
-* `Polynomial.valuation_eval_eq_gaussValuation_of_forall_roots_eq`: sphere-evaluation equality when
-  roots of valuation `v x` do not cancel with `x`.
-* `Polynomial.valuation_eval_eq_gaussValuation_mul_prod_roots_eq`: exact evaluation formula over a
-  value group in terms of the tied roots `v α = v x`.
+* {forward}`Polynomial.gaussValuation_eq_mul_prod_roots`: root-product formula for the Gauss
+  valuation of a split polynomial.
+* {forward}`Polynomial.gaussValuation_eq_gaussValuation_one_mul_prod_roots_le_one`: comparison with
+  radius $`1` via roots of valuation at most $`1`.
+* {forward}`Polynomial.valuation_eval_eq_gaussValuation_of_forall_roots_eq`: sphere-evaluation
+  equality when roots of valuation $`v(x)` do not cancel with $`x`.
+* {forward}`Polynomial.valuation_eval_eq_gaussValuation_mul_prod_roots_eq`: exact evaluation formula
+  over a value group in terms of the tied roots $`v \alpha = v x`.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1.
-* L. Alpöge, `New.Selmer.gaussVal_eq_mul_prod_roots` in
-  `src/Lib/General/NumberTheory/GaussValuation.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1.
+* L. Alpöge, the source's root-product lemma for the Gauss valuation in
+  [src/Lib/General/NumberTheory/GaussValuation.lean][GaussValuation],
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+
+[GaussValuation]: https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf78456fb1df3d46e7c73a1c0d009d6/src/Lib/General/NumberTheory/GaussValuation.lean
 -/
 
 public section
@@ -48,8 +55,9 @@ section Monoid
 
 variable {R Γ₀ : Type*} [CommRing R] [IsDomain R] [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- For a split polynomial `p`, the Gauss valuation at radius `r` is the valuation of the leading
-coefficient times the product of `max r (v α)` over all roots `α` of `p`. -/
+/-- For a split polynomial {lean}`p`, the Gauss valuation at radius {lean}`r` is the valuation of
+the leading coefficient times the product of $`\max(r, v(\alpha))` over all roots $`\alpha` of
+{lean}`p`. -/
 theorem gaussValuation_eq_mul_prod_roots (v : Valuation R Γ₀) (p : R[X])
     (hp : p.Splits) (r : Γ₀) :
     p.gaussValuation v r = v p.leadingCoeff * (p.roots.map fun α ↦ max r (v α)).prod := by
@@ -60,8 +68,9 @@ theorem gaussValuation_eq_mul_prod_roots (v : Valuation R Γ₀) (p : R[X])
   rw [hfac, map_mul, map_multiset_prod, Multiset.map_map]
   simp
 
-/-- For a split polynomial `p` and radius `r ≤ 1`, the Gauss valuation at `r` equals the radius-`1`
-Gauss valuation times the product of `max r (v α)` over all roots `α` with `v α ≤ 1`. -/
+/-- For a split polynomial {lean}`p` and radius $`r \le 1`, the Gauss valuation at {lean}`r` equals
+the radius-$`1` Gauss valuation times the product of $`\max(r, v(\alpha))` over all roots $`\alpha`
+with $`v \alpha \le 1`. -/
 theorem gaussValuation_eq_gaussValuation_one_mul_prod_roots_le_one (v : Valuation R Γ₀) (p : R[X])
     (hp : p.Splits) {r : Γ₀} (hr : r ≤ 1) :
     p.gaussValuation v r = p.gaussValuation v 1 *
@@ -76,8 +85,9 @@ theorem gaussValuation_eq_gaussValuation_one_mul_prod_roots_le_one (v : Valuatio
   · have h1 : 1 < v α := lt_of_not_ge hα
     simp only [hα, ↓reduceIte, mul_one, max_eq_right (hr.trans h1.le), max_eq_right h1.le]
 
-/-- If a split polynomial `p` satisfies `v (x - α) = v x` for every root `α` with `v α = v x`,
-then `v (p.eval x)` equals the Gauss valuation `p.gaussValuation v (v x)`. -/
+/-- If a split polynomial {lean}`p` satisfies $`v (x - \alpha) = v x` for every root $`\alpha` with
+$`v \alpha = v x`, then {lean}`v (p.eval x)` equals the Gauss valuation
+{lean}`p.gaussValuation v (v x)`. -/
 theorem valuation_eval_eq_gaussValuation_of_forall_roots_eq (v : Valuation R Γ₀)
     (p : R[X]) (hp : p.Splits) {x : R}
     (hroots : ∀ α ∈ p.roots, v α = v x → v (x - α) = v x) :
@@ -96,8 +106,9 @@ section Group
 
 variable {R Γ₀ : Type*} [CommRing R] [IsDomain R] [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- For a split polynomial `p` and any `x`, `v (p.eval x)` equals `p.gaussValuation v (v x)` times
-the product of `v (x - α) / v x` over all roots `α` with `v α = v x`. -/
+/-- For a split polynomial {lean}`p` and any {lean}`x`, {lean}`v (p.eval x)` equals
+{lean}`p.gaussValuation v (v x)` times the product of $`v (x - \alpha) / v x` over all roots
+$`\alpha` with $`v \alpha = v x`. -/
 theorem valuation_eval_eq_gaussValuation_mul_prod_roots_eq (v : Valuation R Γ₀) (p : R[X])
     (hp : p.Splits) (x : R) :
     v (p.eval x) = p.gaussValuation v (v x) *

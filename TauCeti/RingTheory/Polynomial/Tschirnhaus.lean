@@ -10,66 +10,78 @@ public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tschirnhaus transforms
 
-Let `f` and `T` be polynomials over a commutative ring `R`. The *Tschirnhaus transform* of `f`
-by `T` is the polynomial whose roots are the values `T(α)` at the roots `α` of `f`, counted with
-multiplicity. It is defined on the coefficient side, as the resultant in `X` of `f(X)` and
-`Y - T(X)`,
+Let $`f` and $`T` be polynomials over a commutative ring $`R`. The _Tschirnhaus transform_ of $`f`
+by $`T` is the polynomial whose roots are the values $`T(\alpha)` at the roots $`\alpha` of $`f`,
+counted with multiplicity. It is defined on the coefficient side, as the resultant in $`X` of
+$`f(X)` and $`Y - T(X)`,
 ```
 tschirnhausPolynomial f T = Res_X (f(X), Y - T(X)),
 ```
-For monic `f`, it commutes with every base change `R →+* S`: the transform of a monic integral
-polynomial over `ℚ` is the image of its transform over `ℤ`, and the transform modulo `p` is its
-reduction. For arbitrary `f`, degree-dropping specialization need not preserve this resultant.
+For monic $`f`, it commutes with every base change ring homomorphism from $`R` to $`S`: the
+transform of a monic integral polynomial over $`\mathbb{Q}` is the image of its transform over
+$`\mathbb{Z}`, and the transform modulo $`p` is its reduction. For arbitrary $`f`, degree-dropping
+specialization need not preserve this resultant.
 
-`T` is *admissible* for `f` over a field `K` when it separates the roots of `f`, that is, when
-`a ↦ T(a)` is injective on the roots of `f` in its splitting field. Admissibility does not depend
-on the field in which the roots are taken. For nonzero `f` over a field, the transform is
-separable exactly when `f` is separable and `T` is admissible. Admissible transforms are the
-classical remedy for a resolvent whose specialization at `f` is not separable: the resolvent is
-recomputed at the transform, whose roots are in bijection with those of `f`.
+$`T` is _admissible_ for $`f` over a field $`K` when it separates the roots of $`f`, that is, when
+$`a \mapsto T(a)` is injective on the roots of $`f` in its splitting field. Admissibility does not
+depend on the field in which the roots are taken. For nonzero $`f` over a field, the transform is
+separable exactly when $`f` is separable and $`T` is admissible. Admissible transforms are the
+classical remedy for a resolvent whose specialization at $`f` is not separable: the resolvent is
+recomputed at the transform, whose roots are in bijection with those of $`f`.
 
 ## Main definitions
 
-* `Polynomial.tschirnhausPolynomial f T`: the Tschirnhaus transform of `f` by `T`.
-* `Polynomial.TschirnhausAdmissible f T`: `T` separates the roots of `f`.
+* {forward}`Polynomial.tschirnhausPolynomial` applied to $`f` and $`T`: the Tschirnhaus transform of
+  $`f` by $`T`.
+* {forward}`Polynomial.TschirnhausAdmissible` applied to $`f` and $`T`: $`T` separates the roots of
+  $`f`.
 
 ## Main results
 
-* `Polynomial.map_tschirnhausPolynomial`: for monic `f`, the transform commutes with base change.
-* `Polynomial.map_tschirnhausPolynomial_of_injective`: the same holds for any `f` under an
+* {forward}`Polynomial.map_tschirnhausPolynomial`: for monic $`f`, the transform commutes with base
+  change.
+* {forward}`Polynomial.map_tschirnhausPolynomial_of_injective`: the same holds for any $`f` under an
   injective base change.
-* `Polynomial.tschirnhausPolynomial_eq_prod_roots`: over a domain in which monic `f` splits, the
-  transform is `∏ (X - T(α))` over the roots `α` of `f`.
-* `Polynomial.tschirnhausPolynomial_eq_C_mul_prod_roots`: the corresponding formula for
+* {forward}`Polynomial.tschirnhausPolynomial_eq_prod_roots`: over a domain in which monic $`f`
+  splits, the transform is $`\prod (X - T(\alpha))` over the roots $`\alpha` of $`f`.
+* {forward}`Polynomial.tschirnhausPolynomial_eq_C_mul_prod_roots`: the corresponding formula for
   any splitting polynomial over a domain, including its leading coefficient factor.
-* `Polynomial.ne_zero_tschirnhausPolynomial_field`: the transform of any nonzero field
+* {forward}`Polynomial.ne_zero_tschirnhausPolynomial_field`: the transform of any nonzero field
   polynomial is nonzero.
-* `Polynomial.monic_tschirnhausPolynomial`, `Polynomial.natDegree_tschirnhausPolynomial`: the
-  transform of a monic polynomial is monic of the same degree, over any commutative ring.
-* `Polynomial.aroots_tschirnhausPolynomial`, `Polynomial.rootSet_tschirnhausPolynomial`: the roots
-  of the transform are the values of `T` at the roots of `f`.
-  The `_field` variants cover arbitrary field polynomials in splitting domains, including `f = 0`.
-* `Polynomial.isRoot_tschirnhausPolynomial`: over a domain, `T(α)` is a root of the transform
-  whenever `α` is a root of the nonzero polynomial `f`.
-* `Polynomial.minpoly_aeval_dvd_tschirnhausPolynomial`,
-  `Polynomial.minpoly_aeval_eq_tschirnhausPolynomial_iff`: over a field, the minimal polynomial
-  of `T(x)` divides the transform of the minimal polynomial of `x`, with equality exactly when
-  the two have the same degree.
-* `Polynomial.Monic.tschirnhausRootMap`, `Polynomial.tschirnhausRootMap`: the resulting map
-  `α ↦ T(α)` from the roots of `f` to the roots of its transform, for monic `f` over a domain and
-  for any field polynomial in a domain; it is surjective whenever `f` splits.
-* `Polynomial.separable_tschirnhausPolynomial_iff`: the transform is separable if and only if `f`
-  is separable and `T` is admissible.
-* `Polynomial.TschirnhausAdmissible.bijOn_rootSet`: an admissible `T` maps the roots of `f`
-  bijectively onto the roots of the transform.
+* {forward}`Polynomial.monic_tschirnhausPolynomial`,
+  {forward}`Polynomial.natDegree_tschirnhausPolynomial`: the transform of a monic polynomial is
+  monic of the same degree, over any commutative ring.
+* {forward}`Polynomial.aroots_tschirnhausPolynomial`,
+  {forward}`Polynomial.rootSet_tschirnhausPolynomial`: the roots of the transform are the values of
+  $`T` at the roots of $`f`. The variants
+  {forward}`Polynomial.aroots_tschirnhausPolynomial_field` and
+  {forward}`Polynomial.rootSet_tschirnhausPolynomial_field` cover arbitrary field polynomials in
+  splitting domains, including $`f = 0`.
+* {forward}`Polynomial.isRoot_tschirnhausPolynomial`: over a domain, $`T(\alpha)` is a root of the
+  transform whenever $`\alpha` is a root of the nonzero polynomial $`f`.
+* {forward}`Polynomial.minpoly_aeval_dvd_tschirnhausPolynomial`,
+  {forward}`Polynomial.minpoly_aeval_eq_tschirnhausPolynomial_iff`: over a field, the minimal
+  polynomial of $`T(x)` divides the transform of the minimal polynomial of $`x`, with equality
+  exactly when the two have the same degree.
+* {forward}`Polynomial.Monic.tschirnhausRootMap`, {forward}`Polynomial.tschirnhausRootMap`: the
+  resulting map $`\alpha \mapsto T(\alpha)` from the roots of $`f` to the roots of its transform,
+  for monic $`f` over a domain and for any field polynomial in a domain; it is surjective whenever
+  $`f` splits.
+* {forward}`Polynomial.separable_tschirnhausPolynomial_iff`: the transform is separable if and only
+  if $`f` is separable and $`T` is admissible.
+* {forward}`Polynomial.TschirnhausAdmissible.bijOn_rootSet`: an admissible $`T` maps the roots of
+  $`f` bijectively onto the roots of the transform.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, GTM 138, §6.3, where
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, GTM 138, §6.3, where
   Tschirnhausen transformations are used to make a resolvent squarefree.
 -/
 
@@ -83,9 +95,10 @@ section CommRing
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The **Tschirnhaus transform** of `f` by `T`: the resultant in `X` of `f(X)` and `Y - T(X)`,
-as a polynomial in `Y`. When `f` is monic and splits, its roots are the values `T(α)` at the
-roots `α` of `f`, counted with multiplicity (`Polynomial.tschirnhausPolynomial_eq_prod_roots`). -/
+/-- The *Tschirnhaus transform* of {lean}`f` by {lean}`T`: the resultant in {name}`X` of $`f(X)` and
+$`Y - T(X)`, as a polynomial in $`Y`. When {lean}`f` is monic and splits, its roots are the values
+$`T(\alpha)` at the roots $`\alpha` of {lean}`f`, counted with multiplicity
+({forward}`Polynomial.tschirnhausPolynomial_eq_prod_roots`). -/
 def tschirnhausPolynomial (f T : R[X]) : R[X] :=
   resultant (f.map C) (C X - T.map C : R[X][X])
 
@@ -97,16 +110,16 @@ private theorem natDegree_C_X_sub_map_C_le (T : R[X]) :
     (C X - T.map C : R[X][X]).natDegree ≤ T.natDegree :=
   (natDegree_sub_le _ _).trans (max_le (by simp) natDegree_map_le)
 
-/-- For monic `f`, the resultant defining the Tschirnhaus transform may be computed with any
-valid bound `n` on the degree of `T`. -/
+/-- For monic {lean}`f`, the resultant defining the Tschirnhaus transform may be computed with any
+valid bound {lean}`n` on the degree of {lean}`T`. -/
 theorem tschirnhausPolynomial_eq_resultant {f : R[X]} (hf : f.Monic) (T : R[X]) {n : ℕ}
     (hn : T.natDegree ≤ n) :
     tschirnhausPolynomial f T = resultant (f.map C) (C X - T.map C) f.natDegree n := by
   rw [← natDegree_map_eq_of_injective C_injective f,
     (hf.map C).resultant_of_le ((natDegree_C_X_sub_map_C_le T).trans hn), tschirnhausPolynomial]
 
-/-- **Base change.** For monic `f`, the Tschirnhaus transform commutes with every ring
-morphism. No hypothesis on `T` is needed, although its degree may drop. -/
+/-- *Base change.* For monic {lean}`f`, the Tschirnhaus transform commutes with every ring
+morphism. No hypothesis on {lean}`T` is needed, although its degree may drop. -/
 @[simp]
 theorem map_tschirnhausPolynomial {f : R[X]} (hf : f.Monic) (T : R[X]) (φ : R →+* S) :
     (tschirnhausPolynomial f T).map φ = tschirnhausPolynomial (f.map φ) (T.map φ) := by
@@ -118,7 +131,7 @@ theorem map_tschirnhausPolynomial {f : R[X]} (hf : f.Monic) (T : R[X]) (φ : R �
   have hC : (mapRingHom φ).comp C = C.comp φ := RingHom.ext fun a ↦ by simp
   congr 1 <;> simp [map_map, hC]
 
-/-- The Tschirnhaus transform commutes with an injective base change, without requiring `f` to
+/-- The Tschirnhaus transform commutes with an injective base change, without requiring {lean}`f` to
 be monic. -/
 @[simp]
 theorem map_tschirnhausPolynomial_of_injective (f T : R[X]) (φ : R →+* S)
@@ -139,9 +152,9 @@ theorem map_tschirnhausPolynomial_of_injective (f T : R[X]) (φ : R →+* S)
       natDegree_map_eq_of_injective hφ]
   · rw [← hgmap, natDegree_map_eq_of_injective hφ']
 
-/-- **The root-product formula.** Over a domain in which `f` splits, its Tschirnhaus transform is
-its leading coefficient raised to the degree in `X` of `Y - T(X)`, times the product of
-`X - T(α)` over the roots `α` of `f`, counted with multiplicity. -/
+/-- *The root-product formula.* Over a domain in which {lean}`f` splits, its Tschirnhaus transform
+is its leading coefficient raised to the degree in {name}`X` of $`Y - T(X)`, times the product of
+$`X - T(\alpha)` over the roots $`\alpha` of {lean}`f`, counted with multiplicity. -/
 theorem tschirnhausPolynomial_eq_C_mul_prod_roots [IsDomain R] {f : R[X]}
     (hs : f.Splits) (T : R[X]) :
     tschirnhausPolynomial f T =
@@ -154,15 +167,15 @@ theorem tschirnhausPolynomial_eq_C_mul_prod_roots [IsDomain R] {f : R[X]}
   have heval (a : R) : eval (C a) g = X - C (T.eval a) := by simp [g, eval_map]
   simp only [Function.comp_def, heval, Multiset.map_map, g]
 
-/-- **The monic root-product formula.** Over a domain in which the monic polynomial `f` splits,
-the Tschirnhaus transform of `f` by `T` is `∏ (X - T(α))`. -/
+/-- *The monic root-product formula.* Over a domain in which the monic polynomial {lean}`f` splits,
+the Tschirnhaus transform of {lean}`f` by {lean}`T` is $`\prod (X - T(\alpha))`. -/
 theorem tschirnhausPolynomial_eq_prod_roots [IsDomain R] {f : R[X]} (hf : f.Monic)
     (hs : f.Splits) (T : R[X]) :
     tschirnhausPolynomial f T = ((f.roots.map T.eval).map fun b ↦ X - C b).prod := by
   rw [tschirnhausPolynomial_eq_C_mul_prod_roots hs, hf.leadingCoeff, one_pow, C_1, one_mul]
 
 /-- For a polynomial over a domain that splits, the roots of its Tschirnhaus transform are the
-values of `T` at its roots, counted with multiplicity. Both sides are empty when `f = 0`. -/
+values of {lean}`T` at its roots, counted with multiplicity. Both sides are empty when $`f = 0`. -/
 @[simp]
 theorem roots_tschirnhausPolynomial [IsDomain R] {f : R[X]} (hs : f.Splits) (T : R[X]) :
     (tschirnhausPolynomial f T).roots = f.roots.map T.eval := by
@@ -173,8 +186,8 @@ theorem roots_tschirnhausPolynomial [IsDomain R] {f : R[X]} (hs : f.Splits) (T :
     roots_C_mul _ (pow_ne_zero _ (leadingCoeff_ne_zero.mpr hf)),
     roots_multiset_prod_X_sub_C]
 
-/-- For a nonzero polynomial over a domain, the value of `T` at any root of `f` is a root of the
-Tschirnhaus transform; no splitting hypothesis is needed. -/
+/-- For a nonzero polynomial over a domain, the value of {lean}`T` at any root of {lean}`f` is a
+root of the Tschirnhaus transform; no splitting hypothesis is needed. -/
 theorem isRoot_tschirnhausPolynomial [IsDomain R] {f : R[X]} (hf : f ≠ 0) {a : R}
     (ha : f.IsRoot a) (T : R[X]) : (tschirnhausPolynomial f T).IsRoot (T.eval a) := by
   let ψ := algebraMap R (FractionRing R)
@@ -194,7 +207,7 @@ theorem isRoot_tschirnhausPolynomial [IsDomain R] {f : R[X]} (hf : f ≠ 0) {a :
   rw [IsRoot, ← hφ.eq_iff, map_zero, ← eval_map_apply]
   exact (mem_roots'.1 hmem).2
 
-/-- The Tschirnhaus transform splits in every domain in which `f` splits. -/
+/-- The Tschirnhaus transform splits in every domain in which {lean}`f` splits. -/
 theorem splits_tschirnhausPolynomial [IsDomain R] {f : R[X]} (hs : f.Splits)
     (T : R[X]) : (tschirnhausPolynomial f T).Splits := by
   rw [tschirnhausPolynomial_eq_C_mul_prod_roots hs T]
@@ -231,13 +244,13 @@ theorem monic_tschirnhausPolynomial {f : R[X]} (hf : f.Monic) (T : R[X]) :
   (monic_and_natDegree_tschirnhausPolynomial hf T).1
 
 /-- The Tschirnhaus transform of a monic polynomial has the same degree, whatever the degree of
-`T`, over any commutative ring. -/
+{lean}`T`, over any commutative ring. -/
 @[simp]
 theorem natDegree_tschirnhausPolynomial {f : R[X]} (hf : f.Monic) (T : R[X]) :
     (tschirnhausPolynomial f T).natDegree = f.natDegree :=
   (monic_and_natDegree_tschirnhausPolynomial hf T).2
 
-/-- The Tschirnhaus transform by `X` is the identity. -/
+/-- The Tschirnhaus transform by {name}`X` is the identity. -/
 @[simp]
 theorem tschirnhausPolynomial_X (f : R[X]) : tschirnhausPolynomial f X = f := by
   nontriviality R
@@ -250,7 +263,7 @@ theorem tschirnhausPolynomial_X (f : R[X]) : tschirnhausPolynomial f X = f := by
   rw [hdeg, resultant_C_sub_X_right _ _ _ le_rfl]
   simp [eval_map]
 
-/-- The Tschirnhaus transform by a constant `c` collapses every root to `c`. -/
+/-- The Tschirnhaus transform by a constant {lean}`c` collapses every root to {lean}`c`. -/
 @[simp]
 theorem tschirnhausPolynomial_C (f : R[X]) (c : R) :
     tschirnhausPolynomial f (C c) = (X - C c) ^ f.natDegree := by
@@ -267,9 +280,9 @@ section Algebra
 
 variable {K L : Type*} [CommRing K] [CommRing L] [IsDomain L] [Algebra K L]
 
-/-- If the monic polynomial `f` splits in the domain `L`, then the roots in `L` of the
-Tschirnhaus transform are the values of `T` at the roots of `f` in `L`, counted with
-multiplicity. -/
+/-- If the monic polynomial {lean}`f` splits in the domain {lean}`L`, then the roots in {lean}`L` of
+the Tschirnhaus transform are the values of {lean}`T` at the roots of {lean}`f` in {lean}`L`,
+counted with multiplicity. -/
 @[simp]
 theorem aroots_tschirnhausPolynomial {f : K[X]} (hf : f.Monic)
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
@@ -279,8 +292,8 @@ theorem aroots_tschirnhausPolynomial {f : K[X]} (hf : f.Monic)
     aroots_def]
   exact Multiset.map_congr rfl fun a _ ↦ eval_map_algebraMap T a
 
-/-- If the monic polynomial `f` splits in the domain `L`, then the roots in `L` of the
-Tschirnhaus transform are the images under `T` of the roots of `f` in `L`. -/
+/-- If the monic polynomial {lean}`f` splits in the domain {lean}`L`, then the roots in {lean}`L` of
+the Tschirnhaus transform are the images under {lean}`T` of the roots of {lean}`f` in {lean}`L`. -/
 @[simp]
 theorem rootSet_tschirnhausPolynomial {f : K[X]} (hf : f.Monic)
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
@@ -289,8 +302,8 @@ theorem rootSet_tschirnhausPolynomial {f : K[X]} (hf : f.Monic)
   ext b
   simp [rootSet_def, aroots_tschirnhausPolynomial hf hs]
 
-/-- The map from the roots of a monic polynomial `f` to the roots of its Tschirnhaus transform,
-sending `α` to `T(α)`, in a domain `L`. -/
+/-- The map from the roots of a monic polynomial {lean}`f` to the roots of its Tschirnhaus
+transform, sending $`\alpha` to $`T(\alpha)`, in a domain {lean}`L`. -/
 noncomputable def Monic.tschirnhausRootMap {f : K[X]} (hf : f.Monic) (T : K[X]) :
     f.rootSet L → (tschirnhausPolynomial f T).rootSet L :=
   Set.MapsTo.restrict (fun a ↦ aeval a T) _ _ <| by
@@ -306,8 +319,8 @@ theorem Monic.coe_tschirnhausRootMap {f : K[X]} (hf : f.Monic) (T : K[X]) (x : f
     (hf.tschirnhausRootMap T x : L) = aeval (x : L) T :=
   Set.MapsTo.val_restrict_apply _ _
 
-/-- If the monic polynomial `f` splits in the domain `L`, then every root in `L` of its Tschirnhaus
-transform is the image of a root of `f` in `L`. -/
+/-- If the monic polynomial {lean}`f` splits in the domain {lean}`L`, then every root in {lean}`L`
+of its Tschirnhaus transform is the image of a root of {lean}`f` in {lean}`L`. -/
 theorem Monic.tschirnhausRootMap_surjective {f : K[X]} (hf : f.Monic)
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
     Function.Surjective (hf.tschirnhausRootMap (L := L) T) := by
@@ -348,7 +361,7 @@ section Domain
 variable {L : Type*} [CommRing L] [IsDomain L] [Algebra K L]
 
 /-- In any domain in which a field polynomial splits, the roots of its transform are the values
-of `T` at its roots, counted with multiplicity. Both sides are empty when `f = 0`. -/
+of {lean}`T` at its roots, counted with multiplicity. Both sides are empty when $`f = 0`. -/
 @[simp]
 theorem aroots_tschirnhausPolynomial_field {f : K[X]}
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
@@ -357,8 +370,8 @@ theorem aroots_tschirnhausPolynomial_field {f : K[X]}
     roots_tschirnhausPolynomial hs, aroots_def]
   exact Multiset.map_congr rfl fun a _ ↦ eval_map_algebraMap T a
 
-/-- The root set of the transform of a field polynomial is the image of the root set under `T`,
-in any domain in which `f` splits. Both sides are empty when `f = 0`. -/
+/-- The root set of the transform of a field polynomial is the image of the root set under
+{lean}`T`, in any domain in which {lean}`f` splits. Both sides are empty when $`f = 0`. -/
 @[simp]
 theorem rootSet_tschirnhausPolynomial_field {f : K[X]}
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
@@ -375,8 +388,8 @@ theorem splits_map_tschirnhausPolynomial_field {f : K[X]}
   rw [map_tschirnhausPolynomial_of_injective f T _ (algebraMap K L).injective]
   exact splits_tschirnhausPolynomial hs _
 
-/-- Over a field, if `a` is a root in a domain of the nonzero polynomial `f`, then `T(a)` is a
-root of the Tschirnhaus transform of `f` by `T`. -/
+/-- Over a field, if {lean}`a` is a root in a domain of the nonzero polynomial {lean}`f`, then
+$`T(a)` is a root of the Tschirnhaus transform of {lean}`f` by {lean}`T`. -/
 theorem aeval_tschirnhausPolynomial_eq_zero {f : K[X]} (hf : f ≠ 0) {a : L}
     (ha : aeval a f = 0) (T : K[X]) : aeval (aeval a T) (tschirnhausPolynomial f T) = 0 := by
   rw [← eval_map_algebraMap, map_tschirnhausPolynomial_of_injective f T _
@@ -384,7 +397,7 @@ theorem aeval_tschirnhausPolynomial_eq_zero {f : K[X]} (hf : f ≠ 0) {a : L}
   exact isRoot_tschirnhausPolynomial (map_ne_zero hf) (by rwa [IsRoot, eval_map_algebraMap]) _
 
 /-- The map from the roots of a field polynomial to the roots of its Tschirnhaus transform in a
-domain, sending `α` to `T(α)`. -/
+domain, sending $`\alpha` to $`T(\alpha)`. -/
 noncomputable def tschirnhausRootMap (f T : K[X]) :
     f.rootSet L → (tschirnhausPolynomial f T).rootSet L :=
   Set.MapsTo.restrict (fun a ↦ aeval a T) _ _ fun _ ha ↦ by
@@ -398,7 +411,7 @@ theorem coe_tschirnhausRootMap (f T : K[X]) (x : f.rootSet L) :
   Set.MapsTo.val_restrict_apply _ _
 
 /-- Every root in a splitting domain of the Tschirnhaus transform of a field polynomial is the
-image of a root of the original polynomial. For `f = 0` the transform is `0` or `1`, so both root
+image of a root of the original polynomial. For $`f = 0` the transform is $`0` or $`1`, so both root
 sets are empty. -/
 theorem tschirnhausRootMap_surjective {f : K[X]}
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
@@ -407,14 +420,14 @@ theorem tschirnhausRootMap_surjective {f : K[X]}
   rw [rootSet_tschirnhausPolynomial_field hs]
   exact Set.surjOn_image _ _
 
-/-- The minimal polynomial of `T(x)` divides the Tschirnhaus transform by `T` of the minimal
-polynomial of `x`. -/
+/-- The minimal polynomial of $`T(x)` divides the Tschirnhaus transform by {lean}`T` of the minimal
+polynomial of {lean}`x`. -/
 theorem minpoly_aeval_dvd_tschirnhausPolynomial {x : L} (hx : IsIntegral K x) (T : K[X]) :
     minpoly K (aeval x T) ∣ tschirnhausPolynomial (minpoly K x) T :=
   minpoly.dvd K _ (aeval_tschirnhausPolynomial_eq_zero (minpoly.ne_zero hx) (minpoly.aeval K x) T)
 
-/-- The minimal polynomial of `T(x)` is the Tschirnhaus transform by `T` of the minimal
-polynomial of `x` exactly when the two minimal polynomials have the same degree. -/
+/-- The minimal polynomial of $`T(x)` is the Tschirnhaus transform by {lean}`T` of the minimal
+polynomial of {lean}`x` exactly when the two minimal polynomials have the same degree. -/
 theorem minpoly_aeval_eq_tschirnhausPolynomial_iff {x : L} (hx : IsIntegral K x) (T : K[X]) :
     minpoly K (aeval x T) = tschirnhausPolynomial (minpoly K x) T ↔
       (minpoly K (aeval x T)).natDegree = (minpoly K x).natDegree := by
@@ -431,13 +444,14 @@ end Domain
 
 variable {L : Type*} [Field L] [Algebra K L]
 
-/-- `T` is **admissible** for `f`, or *separates the roots* of `f`, when `a ↦ T(a)` is injective
-on the roots of `f` in its splitting field. By `Polynomial.tschirnhausAdmissible_iff_injOn`, the
-splitting field may be replaced by any field in which `f` splits. -/
+/-- {lean}`T` is *admissible* for {lean}`f`, or _separates the roots_ of {lean}`f`, when
+$`a \mapsto T(a)` is injective on the roots of {lean}`f` in its splitting field. By
+{forward}`Polynomial.tschirnhausAdmissible_iff_injOn`, the splitting field may be replaced by any
+field in which {lean}`f` splits. -/
 def TschirnhausAdmissible (f T : K[X]) : Prop :=
   Set.InjOn (fun a ↦ aeval a T) (f.rootSet f.SplittingField)
 
-/-- Admissibility may be tested in any field in which `f` splits. -/
+/-- Admissibility may be tested in any field in which {lean}`f` splits. -/
 theorem tschirnhausAdmissible_iff_injOn {f T : K[X]} (hs : (f.map (algebraMap K L)).Splits) :
     TschirnhausAdmissible f T ↔ Set.InjOn (fun a ↦ aeval a T) (f.rootSet L) := by
   let φ : f.SplittingField →ₐ[K] L := SplittingField.lift f hs
@@ -450,13 +464,14 @@ theorem tschirnhausAdmissible_iff_injOn {f T : K[X]} (hs : (f.map (algebraMap K 
   · refine fun h a ha b hb hab ↦ hφ (h (Set.mem_image_of_mem φ ha) (Set.mem_image_of_mem φ hb) ?_)
     simp only [aeval_algHom_apply, hab]
 
-/-- The Tschirnhaus transform by `X` is admissible. -/
+/-- The Tschirnhaus transform by {name}`X` is admissible. -/
 @[simp]
 theorem tschirnhausAdmissible_X (f : K[X]) : TschirnhausAdmissible f X := by
   simp [TschirnhausAdmissible]
 
-/-- If the nonzero polynomial `f` splits in `L`, then its Tschirnhaus transform by `T` is separable
-if and only if `f` is separable and `T` is injective on the roots of `f` in `L`. -/
+/-- If the nonzero polynomial {lean}`f` splits in {lean}`L`, then its Tschirnhaus transform by
+{lean}`T` is separable if and only if {lean}`f` is separable and {lean}`T` is injective on the roots
+of {lean}`f` in {lean}`L`. -/
 theorem separable_tschirnhausPolynomial_iff_of_splits {f : K[X]} (hf : f ≠ 0)
     (hs : (f.map (algebraMap K L)).Splits) (T : K[X]) :
     (tschirnhausPolynomial f T).Separable ↔
@@ -476,23 +491,24 @@ theorem separable_tschirnhausPolynomial_iff_of_splits {f : K[X]} (hf : f ≠ 0)
   · rintro ⟨hnodup, hinj⟩
     exact hnodup.map_on fun a ha b hb hab ↦ hinj ((hmem a).2 ha) ((hmem b).2 hb) hab
 
-/-- **Separability of the Tschirnhaus transform.** For nonzero `f`, the Tschirnhaus transform by
-`T` is separable if and only if `f` is separable and `T` is admissible for `f`. -/
+/-- *Separability of the Tschirnhaus transform.* For nonzero {lean}`f`, the Tschirnhaus transform by
+{lean}`T` is separable if and only if {lean}`f` is separable and {lean}`T` is admissible for
+{lean}`f`. -/
 theorem separable_tschirnhausPolynomial_iff {f : K[X]} (hf : f ≠ 0) (T : K[X]) :
     (tschirnhausPolynomial f T).Separable ↔ f.Separable ∧ TschirnhausAdmissible f T :=
   separable_tschirnhausPolynomial_iff_of_splits hf (SplittingField.splits f) T
 
-/-- **The root sets correspond.** If `T` is admissible for a polynomial `f` that splits in `L`,
-then `a ↦ T(a)` maps the roots of `f` in `L` bijectively onto the roots of the Tschirnhaus
-transform in `L`. Both root sets are empty when `f = 0`. -/
+/-- *The root sets correspond.* If {lean}`T` is admissible for a polynomial {lean}`f` that splits in
+{lean}`L`, then $`a \mapsto T(a)` maps the roots of {lean}`f` in {lean}`L` bijectively onto the
+roots of the Tschirnhaus transform in {lean}`L`. Both root sets are empty when $`f = 0`. -/
 theorem TschirnhausAdmissible.bijOn_rootSet {f T : K[X]} (hT : TschirnhausAdmissible f T)
     (hs : (f.map (algebraMap K L)).Splits) :
     Set.BijOn (fun a ↦ aeval a T) (f.rootSet L) ((tschirnhausPolynomial f T).rootSet L) := by
   rw [rootSet_tschirnhausPolynomial_field hs]
   exact ((tschirnhausAdmissible_iff_injOn hs).1 hT).bijOn_image
 
-/-- The canonical equivalence from the roots of `f` to the roots of an admissible Tschirnhaus
-transform, sending `α` to `T(α)`. -/
+/-- The canonical equivalence from the roots of {lean}`f` to the roots of an admissible Tschirnhaus
+transform, sending $`\alpha` to $`T(\alpha)`. -/
 noncomputable def TschirnhausAdmissible.rootSetEquiv {f T : K[X]}
     (hT : TschirnhausAdmissible f T)
     (hs : (f.map (algebraMap K L)).Splits) :
@@ -507,7 +523,8 @@ theorem TschirnhausAdmissible.coe_rootSetEquiv_apply {f T : K[X]}
   rw [TschirnhausAdmissible.rootSetEquiv, Equiv.coe_ofBijective,
     (hT.bijOn_rootSet hs).mapsTo.val_restrict_apply]
 
-/-- Applying `T` to the inverse image under the canonical root equivalence recovers the root. -/
+/-- Applying {lean}`T` to the inverse image under the canonical root equivalence recovers the root.
+-/
 @[simp]
 theorem TschirnhausAdmissible.aeval_coe_rootSetEquiv_symm_apply {f T : K[X]}
     (hT : TschirnhausAdmissible f T)

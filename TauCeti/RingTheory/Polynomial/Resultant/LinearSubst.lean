@@ -12,50 +12,56 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.FormDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resultant of binary forms under linear changes of variables
 
-A `2 × 2` matrix `A` acts on a pair `(F₀, F₁)` of binary forms in two ways: by recombining the
-forms, `(A₀₀ F₀ + A₀₁ F₁, A₁₀ F₀ + A₁₁ F₁)`, and by substituting `X_i ↦ ∑ⱼ A_ij X_j` in both
-(`MvPolynomial.linearSubst`). This file computes the effect of both on the resultant
-`Res_{m,n}(F, G)` (`MvPolynomial.binaryResultant`), over any commutative ring and for any matrix,
-singular or not.
+A $`2 \times 2` matrix $`A` acts on a pair $`(F_0, F_1)` of binary forms in two ways: by recombining
+the forms, $`(A_{00} F_0 + A_{01} F_1, A_{10} F_0 + A_{11} F_1)`, and by substituting
+$`X_i \mapsto \sum_j A_{ij} X_j` in both ({name}`MvPolynomial.linearSubst`). This file computes the
+effect of both on the resultant $`\operatorname{Res}_{m,n}(F, G)`
+({name}`MvPolynomial.binaryResultant`), over any commutative ring and for any matrix, singular or
+not.
 
-* Recombining two forms of degree `d` multiplies the resultant by `det(A) ^ d`.
-* Substituting in forms of degrees `m` and `n` multiplies the resultant by `det(A) ^ (m n)`.
-* Combining the two, Rumely's homogeneous conjugate `adj(A) ∘ F ∘ A` of a pair of forms of
-  degree `d` has resultant `det(A) ^ (d² + d) · Res_{d,d}(F₀, F₁)`. For invertible `A` this is a
-  lift of the conjugate `A⁻¹ ∘ f ∘ A` of the rational map `f` lifted by `F`, so the formula
-  controls how the resultant of a rational map of `ℙ¹`, and with it good reduction, changes under
-  conjugation.
+* Recombining two forms of degree $`d` multiplies the resultant by $`\det(A)^d`.
+* Substituting in forms of degrees $`m` and $`n` multiplies the resultant by $`\det(A)^{m n}`.
+* Combining the two, Rumely's homogeneous conjugate $`\operatorname{adj}(A) \circ F \circ A` of a
+  pair of forms of degree $`d` has resultant
+  $`\det(A)^{d^2 + d} \cdot \operatorname{Res}_{d,d}(F_0, F_1)`. For invertible $`A` this is a lift
+  of the conjugate $`A^{-1} \circ f \circ A` of the rational map $`f` lifted by $`F`, so the formula
+  controls how the resultant of a rational map of $`\mathbb{P}^1`, and with it good reduction,
+  changes under conjugation.
 
 The recombination formula is a computation with Mathlib's row operations on resultants
-(`Polynomial.resultant_add_mul_right`, `Polynomial.resultant_C_mul_right`) after replacing the
-entry `A₀₀` by the non-zero-divisor `A₀₀ + T` of `R[T]`. The substitution formula is proved by
-factoring both forms into linear forms over an algebraically closed field, where it follows from
-bimultiplicativity and the case of two linear forms; the general case follows by specialising the
-universal polynomials (`TauCeti.universalPoly`) and the universal matrix.
+({name}`Polynomial.resultant_add_mul_right`, {name}`Polynomial.resultant_C_mul_right`) after
+replacing the entry $`A_{00}` by the non-zero-divisor $`A_{00} + T` of $`R[T]`. The substitution
+formula is proved by factoring both forms into linear forms over an algebraically closed field,
+where it follows from bimultiplicativity and the case of two linear forms; the general case follows
+by specialising the universal polynomials ({name}`TauCeti.universalPoly`) and the universal matrix.
 
 ## Main results
 
-* `Polynomial.resultant_C_mul_add_C_mul`: Mathlib's resultant with formal degrees `d, d` of
-  `(a f + b g, c f + e g)` is `(a e - b c) ^ d` times that of `(f, g)`.
-* `Polynomial.resultant_homogSubst`: homogeneous substitution (`Polynomial.homogSubst`) multiplies
-  Mathlib's resultant with formal degrees `m, n` by `det(A) ^ (m n)`.
-* `MvPolynomial.binaryResultant_sum_smul`: `Res_{d,d}(∑ⱼ A₀ⱼ Fⱼ, ∑ⱼ A₁ⱼ Fⱼ) = det(A) ^ d ·
-  Res_{d,d}(F₀, F₁)`.
-* `MvPolynomial.binaryResultant_linearSubst`: for forms `F, G` of degrees `m, n`,
-  `Res_{m,n}(F ∘ A, G ∘ A) = det(A) ^ (m n) · Res_{m,n}(F, G)`.
-* `MvPolynomial.binaryResultant_sum_adjugate_smul_linearSubst`: the resultant of the homogeneous
-  conjugate `adj(A) ∘ F ∘ A` of a pair of forms of degree `d` is
-  `det(A) ^ (d² + d) · Res_{d,d}(F₀, F₁)`.
+* {forward}`Polynomial.resultant_C_mul_add_C_mul`: Mathlib's resultant with formal degrees $`d, d`
+  of $`(a f + b g, c f + e g)` is $`(a e - b c)^d` times that of $`(f, g)`.
+* {forward}`Polynomial.resultant_homogSubst`: homogeneous substitution
+  ({name}`Polynomial.homogSubst`) multiplies Mathlib's resultant with formal degrees $`m, n` by
+  $`\det(A)^{m n}`.
+* {forward}`MvPolynomial.binaryResultant_sum_smul`:
+  $`\operatorname{Res}_{d,d}(\sum_j A_{0j} F_j, \sum_j A_{1j} F_j) = \det(A)^d \cdot \operatorname{Res}_{d,d}(F_0, F_1)`.
+* {forward}`MvPolynomial.binaryResultant_linearSubst`: for forms $`F, G` of degrees $`m, n`,
+  $`\operatorname{Res}_{m,n}(F \circ A, G \circ A) = \det(A)^{m n} \cdot \operatorname{Res}_{m,n}(F, G)`.
+* {forward}`MvPolynomial.binaryResultant_sum_adjugate_smul_linearSubst`: the resultant of the
+  homogeneous conjugate $`\operatorname{adj}(A) \circ F \circ A` of a pair of forms of degree $`d`
+  is $`\det(A)^{d^2 + d} \cdot \operatorname{Res}_{d,d}(F_0, F_1)`.
 
 ## References
 
-* J. Milnor, *Geometry and dynamics of quadratic rational maps*, Experiment. Math. 2 (1993),
+* J. Milnor, _Geometry and dynamics of quadratic rational maps_, Experiment. Math. 2 (1993),
   Appendix A.
-* R. Rumely, *The minimal resultant locus*, Acta Arith. 169 (2015), §1.
+* R. Rumely, _The minimal resultant locus_, Acta Arith. 169 (2015), §1.
 -/
 
 public section
@@ -66,7 +72,7 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The recombination formula multiplied by `a ^ d`, which follows from row operations alone. -/
+/-- The recombination formula multiplied by $`a^d`, which follows from row operations alone. -/
 private theorem pow_mul_resultant_C_mul_add_C_mul {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d)
     (hg : g.natDegree ≤ d) (a b c e : R) :
     a ^ d * (C a * f + C b * g).resultant (C c * f + C e * g) d d =
@@ -83,7 +89,7 @@ private theorem pow_mul_resultant_C_mul_add_C_mul {f g : R[X]} {d : ℕ} (hf : f
     resultant_C_mul_left]
   ring
 
-/-- **The resultant under a linear change of the pair**, for polynomials of degree at most the
+/-- *The resultant under a linear change of the pair*, for polynomials of degree at most the
 formal degree. -/
 private theorem resultant_C_mul_add_C_mul_of_natDegree_le {f g : R[X]} {d : ℕ}
     (hf : f.natDegree ≤ d) (hg : g.natDegree ≤ d) (a b c e : R) :
@@ -103,9 +109,10 @@ private theorem resultant_C_mul_add_C_mul_of_natDegree_le {f g : R[X]} {d : ℕ}
     map_mul, map_pow, ← resultant_map_map, hmap, hmap] at h
   simpa using h
 
-/-- **The resultant under a linear change of the pair.** For polynomials `f, g` and the formal
-degrees `d, d`, `Res(a f + b g, c f + e g) = (a e - b c) ^ d · Res(f, g)`. Only the coefficients of
-index at most `d` enter, so no degree bound is needed. -/
+/-- *The resultant under a linear change of the pair.* For polynomials $`f, g` and the formal
+degrees $`d, d`,
+$`\operatorname{Res}(a f + b g, c f + e g) = (a e - b c)^d \cdot \operatorname{Res}(f, g)`. Only the
+coefficients of index at most {lean}`d` enter, so no degree bound is needed. -/
 theorem resultant_C_mul_add_C_mul (f g : R[X]) (d : ℕ) (a b c e : R) :
     (C a * f + C b * g).resultant (C c * f + C e * g) d d =
       (a * e - b * c) ^ d * f.resultant g d d := by
@@ -127,8 +134,9 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- **The resultant under a linear change of the pair of forms.** For binary forms `F, G`,
-`Res_{d,d}(a F + b G, c F + e G) = (a e - b c) ^ d · Res_{d,d}(F, G)`. -/
+/-- *The resultant under a linear change of the pair of forms.* For binary forms $`F, G`,
+$`\operatorname{Res}_{d,d}(a F + b G, c F + e G) = (a e - b c)^d \cdot \operatorname{Res}_{d,d}(F, G)`.
+-/
 theorem binaryResultant_smul_add_smul (a b c e : R) (F G : MvPolynomial (Fin 2) R) (d : ℕ) :
     (a • F + b • G).binaryResultant (c • F + e • G) d d =
       (a * e - b * c) ^ d * F.binaryResultant G d d := by
@@ -138,23 +146,25 @@ theorem binaryResultant_smul_add_smul (a b c e : R) (F G : MvPolynomial (Fin 2) 
     rw [map_add, map_smul, map_smul, Polynomial.smul_eq_C_mul, Polynomial.smul_eq_C_mul]
   rw [binaryResultant_def, h, h, resultant_C_mul_add_C_mul, binaryResultant_def]
 
-/-- **The resultant under a linear change of the pair of forms**, in matrix form: for a `2 × 2`
-matrix `A` and binary forms `F₀, F₁`,
-`Res_{d,d}(A₀₀ F₀ + A₀₁ F₁, A₁₀ F₀ + A₁₁ F₁) = det(A) ^ d · Res_{d,d}(F₀, F₁)`. -/
+/-- *The resultant under a linear change of the pair of forms*, in matrix form: for a $`2 \times 2`
+matrix {lean}`A` and binary forms $`F_0, F_1`,
+$`\operatorname{Res}_{d,d}(A_{00} F_0 + A_{01} F_1, A_{10} F_0 + A_{11} F_1) = \det(A)^d \cdot \operatorname{Res}_{d,d}(F_0, F_1)`.
+-/
 theorem binaryResultant_sum_smul (A : Matrix (Fin 2) (Fin 2) R)
     (F : Fin 2 → MvPolynomial (Fin 2) R) (d : ℕ) :
     (∑ j, A 0 j • F j).binaryResultant (∑ j, A 1 j • F j) d d =
       A.det ^ d * (F 0).binaryResultant (F 1) d d := by
   rw [Fin.sum_univ_two, Fin.sum_univ_two, binaryResultant_smul_add_smul, Matrix.det_fin_two]
 
-/-- The linear form `a X₀ + b X₁` attached to `ℓ = (a, b)`. -/
+/-- The linear form $`a X_0 + b X_1` attached to $`\mathcal{l} = (a, b)`. -/
 private noncomputable abbrev linearForm (ℓ : R × R) : MvPolynomial (Fin 2) R :=
   C ℓ.1 * X 0 + C ℓ.2 * X 1
 
 private theorem isHomogeneous_linearForm (ℓ : R × R) : (linearForm ℓ).IsHomogeneous 1 :=
   (isHomogeneous_C_mul_X _ _).add (isHomogeneous_C_mul_X _ _)
 
-/-- A scalar times a product of `card s` linear forms is homogeneous of degree `card s`. -/
+/-- A scalar times a product of $`\operatorname{card} s` linear forms is homogeneous of degree
+$`\operatorname{card} s`. -/
 private theorem isHomogeneous_C_mul_prod_linearForm (c : R) (s : Multiset (R × R)) :
     (C c * (s.map linearForm).prod).IsHomogeneous (Multiset.card s) := by
   induction s using Multiset.induction_on with
@@ -204,8 +214,8 @@ private theorem binaryResultant_linearSubst_mul_left (A : Matrix (Fin 2) (Fin 2)
     binaryResultant_mul_left hF₁ hF₂, h₁, h₂, add_mul, pow_add]
   ring
 
-/-- The substitution formula for a first form `F` and a second form that is a scalar times a
-product of linear forms, given the formula for `F` against each linear form. -/
+/-- The substitution formula for a first form {lean}`F` and a second form that is a scalar times a
+product of linear forms, given the formula for {lean}`F` against each linear form. -/
 private theorem binaryResultant_linearSubst_C_mul_prod_right (A : Matrix (Fin 2) (Fin 2) R)
     {F : MvPolynomial (Fin 2) R} {m : ℕ}
     (hF : ∀ ℓ : R × R, (linearSubst A F).binaryResultant (linearSubst A (linearForm ℓ)) m 1 =
@@ -275,8 +285,8 @@ private theorem map_resultant_homogSubst {S : Type*} [CommRing S] (φ : R →+* 
       ((p.map φ).homogSubst m (A.map φ)).resultant ((q.map φ).homogSubst n (A.map φ)) m n := by
   rw [← resultant_map_map, map_homogSubst, map_homogSubst]
 
-/-- A ring hom carries the right side `det(A) ^ k · Res_{m,n}(p, q)` of the substitution formula
-to the same expression for the mapped matrix and polynomials. -/
+/-- A ring hom carries the right side $`\det(A)^k \cdot \operatorname{Res}_{m,n}(p, q)` of the
+substitution formula to the same expression for the mapped matrix and polynomials. -/
 private theorem map_det_pow_mul_resultant {S : Type*} [CommRing S] (φ : R →+* S) (p q : R[X])
     (m n k : ℕ) (A : Matrix (Fin 2) (Fin 2) R) :
     φ (A.det ^ k * p.resultant q m n) = (A.map φ).det ^ k * (p.map φ).resultant (q.map φ) m n := by
@@ -304,11 +314,11 @@ private theorem resultant_homogSubst_of_isDomain [IsDomain R] (p q : R[X]) (m n 
     p q m n A
 
 open TauCeti in
-/-- **The resultant under homogeneous substitution.** For polynomials `p, q`, formal degrees
-`m, n` and a `2 × 2` matrix `A` over a commutative ring, substituting `A` in the binary forms of
-degrees `m, n` attached to `p, q` (`Polynomial.homogSubst`) multiplies the resultant by
-`det(A) ^ (m n)`. The matrix may be singular, and only the coefficients of index at most `m` and
-`n` enter. -/
+/-- *The resultant under homogeneous substitution.* For polynomials $`p, q`, formal degrees $`m, n`
+and a $`2 \times 2` matrix {lean}`A` over a commutative ring, substituting {lean}`A` in the binary
+forms of degrees $`m, n` attached to $`p, q` ({name}`Polynomial.homogSubst`) multiplies the
+resultant by $`\det(A)^{m n}`. The matrix may be singular, and only the coefficients of index at
+most {lean}`m` and {lean}`n` enter. -/
 theorem resultant_homogSubst (p q : R[X]) (m n : ℕ) (A : Matrix (Fin 2) (Fin 2) R) :
     (p.homogSubst m A).resultant (q.homogSubst n A) m n = A.det ^ (m * n) * p.resultant q m n := by
   -- Specialise the universal polynomials of formal degrees `m, n` and the universal matrix.
@@ -341,10 +351,11 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- **The resultant under a linear substitution of the variables.** For binary forms `F, G`
-homogeneous of degrees `m, n` over a commutative ring and a `2 × 2` matrix `A`, substituting
-`X_i ↦ ∑ⱼ A_ij X_j` multiplies the resultant by `det(A) ^ (m n)`:
-`Res_{m,n}(F ∘ A, G ∘ A) = det(A) ^ (m n) · Res_{m,n}(F, G)`. The matrix may be singular. -/
+/-- *The resultant under a linear substitution of the variables.* For binary forms $`F, G`
+homogeneous of degrees $`m, n` over a commutative ring and a $`2 \times 2` matrix {lean}`A`,
+substituting $`X_i \mapsto \sum_j A_{ij} X_j` multiplies the resultant by $`\det(A)^{m n}`:
+$`\operatorname{Res}_{m,n}(F \circ A, G \circ A) = \det(A)^{m n} \cdot \operatorname{Res}_{m,n}(F, G)`.
+The matrix may be singular. -/
 theorem binaryResultant_linearSubst (A : Matrix (Fin 2) (Fin 2) R) {F G : MvPolynomial (Fin 2) R}
     {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n) :
     (linearSubst A F).binaryResultant (linearSubst A G) m n =
@@ -354,10 +365,11 @@ theorem binaryResultant_linearSubst (A : Matrix (Fin 2) (Fin 2) R) {F G : MvPoly
     ← homogenize_homogSubst, binaryResultant_homogenize, binaryResultant_homogenize,
     resultant_homogSubst]
 
-/-- **The resultant of a conjugated pair of forms.** For binary forms `F₀, F₁` homogeneous of
-degree `d` and a `2 × 2` matrix `A`, Rumely's homogeneous conjugate
-`(adj(A) ∘ F ∘ A)ᵢ = ∑ⱼ adj(A)ᵢⱼ (Fⱼ ∘ A)` has resultant `det(A) ^ (d² + d) · Res_{d,d}(F₀, F₁)`.
-For invertible `A` it lifts the conjugate `A⁻¹ ∘ f ∘ A` of the map `f` lifted by `F`. -/
+/-- *The resultant of a conjugated pair of forms.* For binary forms $`F_0, F_1` homogeneous of
+degree {lean}`d` and a $`2 \times 2` matrix {lean}`A`, Rumely's homogeneous conjugate
+$`(\operatorname{adj}(A) \circ F \circ A)_i = \sum_j \operatorname{adj}(A)_{ij} (F_j \circ A)` has
+resultant $`\det(A)^{d^2 + d} \cdot \operatorname{Res}_{d,d}(F_0, F_1)`. For invertible {lean}`A` it
+lifts the conjugate $`A^{-1} \circ f \circ A` of the map $`f` lifted by {lean}`F`. -/
 theorem binaryResultant_sum_adjugate_smul_linearSubst (A : Matrix (Fin 2) (Fin 2) R)
     {F : Fin 2 → MvPolynomial (Fin 2) R} {d : ℕ} (hF : ∀ i, (F i).IsHomogeneous d) :
     (∑ j, A.adjugate 0 j • linearSubst A (F j)).binaryResultant

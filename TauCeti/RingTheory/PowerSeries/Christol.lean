@@ -11,44 +11,47 @@ public import TauCeti.Computability.AutomaticSequence.Kernel
 public import TauCeti.RingTheory.PowerSeries.Cartier
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import TauCeti.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series with automatic coefficients are algebraic
 
-Let `K` be a finite field with `q` elements. If the coefficient sequence of a power series
-`f ∈ K⟦X⟧` is `q`-automatic, then `f` is algebraic over `K[X]`
-(`PowerSeries.isAlgebraic_of_isAutomatic_coeff`); if the `q`-kernel of the coefficients has `m`
-elements, `f` is a root of a nonzero polynomial over `K[X]` of degree at most `q ^ m - 1`
-(`PowerSeries.exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff`). This is the direction
-"automatic implies algebraic" of Christol's theorem.
+Let $`K` be a finite field with $`q` elements. If the coefficient sequence of a power series
+$`f \in K⟦X⟧` is $`q`-automatic, then $`f` is algebraic over $`K[X]`
+({forward}`PowerSeries.isAlgebraic_of_isAutomatic_coeff`); if the $`q`-kernel of the coefficients
+has $`m` elements, $`f` is a root of a nonzero polynomial over $`K[X]` of degree at most $`q^m - 1`
+({forward}`PowerSeries.exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff`). This is the
+direction "automatic implies algebraic" of Christol's theorem.
 
-The proof works with any finite set `T` of power series containing `f` and stable under the Cartier
-operators `Λ_r = PowerSeries.cartier K q r`, `r < q`
-(`PowerSeries.exists_natDegree_le_aeval_eq_zero_of_finite_cartier_stable`); the generating series of
-the `q`-kernel form such a set. Let `M_j` be the `K[X]`-span of the powers `h ^ q ^ j`, `h ∈ T`.
-Every `h ∈ T` is `∑_{r < q} X ^ r (Λ_r h) ^ q`, and raising this to the power `q ^ j`, a ring
-endomorphism of `K⟦X⟧`, shows `M_j ≤ M_{j + 1}`
-(`PowerSeries.pow_card_pow_mem_span_of_cartier_stable` in `TauCeti.RingTheory.PowerSeries.Cartier`).
-So the `m + 1` series `f ^ q ^ j`, `j ≤ m`, lie in `M_m`, which is spanned by `m = |T|` elements;
-they are therefore linearly dependent over `K[X]`. A relation `∑_{j ≤ m} cⱼ f ^ q ^ j = 0` with
-some `cⱼ ≠ 0` is `f` times the value at `f` of the nonzero polynomial
-`∑_{j ≤ m} cⱼ T ^ (q ^ j - 1)`
-(`TauCeti.exists_natDegree_le_aeval_eq_zero_of_sum_smul_pow_pow_eq_zero` in
-`TauCeti.RingTheory.Algebraic.LinearIndependent`).
+The proof works with any finite set $`T` of power series containing $`f` and stable under the
+Cartier operators $`\Lambda_r` = {name}`PowerSeries.cartier` applied to $`K`, $`q`, $`r`, $`r < q`
+({forward}`PowerSeries.exists_natDegree_le_aeval_eq_zero_of_finite_cartier_stable`); the generating
+series of the $`q`-kernel form such a set. Let $`M_j` be the $`K[X]`-span of the powers $`h^{q^j}`,
+$`h \in T`. Every $`h \in T` is $`\sum_{r < q} X^r (\Lambda_r h)^q`, and raising this to the power
+$`q^j`, a ring endomorphism of $`K⟦X⟧`, shows $`M_j \le M_{j + 1}`
+({name}`PowerSeries.pow_card_pow_mem_span_of_cartier_stable` in
+{module}`TauCeti.RingTheory.PowerSeries.Cartier`). So the $`m + 1` series $`f^{q^j}`, $`j \le m`,
+lie in $`M_m`, which is spanned by $`m = |T|` elements; they are therefore linearly dependent over
+$`K[X]`. A relation $`\sum_{j \le m} c_j f^{q^j} = 0` with some $`c_j \ne 0` is $`f` times the value
+at $`f` of the nonzero polynomial $`\sum_{j \le m} c_j T^{q^j - 1}`
+({name}`TauCeti.exists_natDegree_le_aeval_eq_zero_of_sum_smul_pow_pow_eq_zero` in
+{module}`TauCeti.RingTheory.Algebraic.LinearIndependent`).
 
 ## Main results
 
-* `PowerSeries.exists_natDegree_le_aeval_eq_zero_of_finite_cartier_stable`: a power series lying in
-  a finite Cartier-stable set `T` is a root of a nonzero polynomial of degree at most
-  `q ^ |T| - 1`.
-* `PowerSeries.exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff`: the same, with `|T|`
-  the size of the `q`-kernel, for a power series with `q`-automatic coefficients.
-* `PowerSeries.isAlgebraic_of_isAutomatic_coeff`: a power series over `K` with `q`-automatic
-  coefficients is algebraic over `K[X]`.
+* {forward}`PowerSeries.exists_natDegree_le_aeval_eq_zero_of_finite_cartier_stable`: a power series
+  lying in a finite Cartier-stable set $`T` is a root of a nonzero polynomial of degree at most
+  $`q^{|T|} - 1`.
+* {forward}`PowerSeries.exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff`: the same, with
+  $`|T|` the size of the $`q`-kernel, for a power series with $`q`-automatic coefficients.
+* {forward}`PowerSeries.isAlgebraic_of_isAutomatic_coeff`: a power series over $`K` with
+  $`q`-automatic coefficients is algebraic over $`K[X]`.
 
 ## References
 
-* A. Bridy, *Automatic sequences and curves over finite fields*, Algebra & Number Theory 11
+* A. Bridy, _Automatic sequences and curves over finite fields_, Algebra & Number Theory 11
   (2017), Section 2.3, Proposition 2.13 and its proof.
 * G. Christol, T. Kamae, M. Mendès France, G. Rauzy, *Suites algébriques, automates et
   substitutions*, Bull. Soc. Math. France 108 (1980), Section 5, Theorem 1.
@@ -63,9 +66,9 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] [Fintype K]
 
-/-- Over a finite field `K` with `q` elements, let `T` be a finite set of power series that is
-stable under the Cartier operators `cartier K q r` with `r < q`. Every `f ∈ T` is a root of a
-nonzero polynomial over `K[X]` of degree at most `q ^ |T| - 1`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, let {lean}`T` be a finite set of power series
+that is stable under the Cartier operators $`\operatorname{cartier}(K, q, r)` with $`r < q`. Every
+$`f \in T` is a root of a nonzero polynomial over $`K[X]` of degree at most $`q^{|T|} - 1`. -/
 theorem exists_natDegree_le_aeval_eq_zero_of_finite_cartier_stable {T : Set K⟦X⟧}
     (hT : T.Finite) {f : K⟦X⟧} (hf : f ∈ T)
     (hTq : ∀ h ∈ T, ∀ r < Fintype.card K, cartier K (Fintype.card K) r h ∈ T) :
@@ -99,9 +102,9 @@ theorem exists_natDegree_le_aeval_eq_zero_of_finite_cartier_stable {T : Set K⟦
     omega
   exact TauCeti.exists_natDegree_le_aeval_eq_zero_of_sum_smul_pow_pow_eq_zero hq hi hf0 hc
 
-/-- Over a finite field `K` with `q` elements, a power series whose coefficient sequence is
-`q`-automatic is a root of a nonzero polynomial over `K[X]` of degree at most `q ^ m - 1`, where
-`m` is the number of elements of the `q`-kernel of the coefficient sequence. -/
+/-- Over a finite field {lean}`K` with $`q` elements, a power series whose coefficient sequence is
+$`q`-automatic is a root of a nonzero polynomial over $`K[X]` of degree at most $`q^m - 1`, where
+$`m` is the number of elements of the $`q`-kernel of the coefficient sequence. -/
 theorem exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff {f : K⟦X⟧}
     (hf : TauCeti.IsAutomatic (Fintype.card K) fun n ↦ coeff n f) :
     ∃ P : Polynomial K[X], P ≠ 0 ∧
@@ -119,8 +122,8 @@ theorem exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff {f : K⟦X⟧}
   refine ⟨P, hP, hdeg.trans <| Nat.sub_le_sub_right ?_ 1, hPf⟩
   exact Nat.pow_le_pow_right Fintype.card_pos (Set.ncard_image_le hker)
 
-/-- **Automatic power series are algebraic.** Over a finite field `K` with `q` elements, a power
-series whose coefficient sequence is `q`-automatic is algebraic over `K[X]`. -/
+/-- *Automatic power series are algebraic.* Over a finite field {lean}`K` with $`q` elements, a
+power series whose coefficient sequence is $`q`-automatic is algebraic over $`K[X]`. -/
 theorem isAlgebraic_of_isAutomatic_coeff {f : K⟦X⟧}
     (hf : TauCeti.IsAutomatic (Fintype.card K) fun n ↦ coeff n f) : IsAlgebraic K[X] f :=
   let ⟨P, hP, _, hPf⟩ := exists_natDegree_le_aeval_eq_zero_of_isAutomatic_coeff hf

@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.Polynomial.Gauss.Valuation.Additive
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.WithTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting roots of specified additive valuations
@@ -21,23 +24,26 @@ Gauss valuation.
 
 ## Main results
 
-* `Polynomial.sum_max_min_valuation_roots_le`: a weighted coefficient bounds the sum of
+* {forward}`Polynomial.sum_max_min_valuation_roots_le`: a weighted coefficient bounds the sum of
   positive root valuations clipped at a nonnegative radius.
-* `Polynomial.sum_card_roots_valuation_mul_le`: a weighted coefficient bounds the sum of
+* {forward}`Polynomial.sum_card_roots_valuation_mul_le`: a weighted coefficient bounds the sum of
   radius-weighted root counts over a finite set of distinct valuations.
 
 ## Provenance
 
-`Polynomial.sum_card_roots_valuation_mul_le` adapts
-`New.Selmer.sum_card_rootsOfValuation_mul_le` in
-`src/New/Congruences/Selmer/RootsOfUnity.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The statement for arbitrary real additive valuations and
-polynomials, using the existing multiplicative Gauss valuation, is new here.
+{forward}`Polynomial.sum_card_roots_valuation_mul_le` adapts the source's lemma on summing root
+counts by valuation (New.Selmer.sum\_card\_rootsOfValuation\_mul\_le) in
+[src/New/Congruences/Selmer/RootsOfUnity.lean][RootsOfUnity] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The statement for arbitrary real additive valuations and polynomials, using the
+existing multiplicative Gauss valuation, is new here.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1 (Gauss valuations).
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1 (Gauss valuations).
+
+[RootsOfUnity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/RootsOfUnity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,9 +97,9 @@ theorem sum_max_min_valuation_roots_le (g : K[X])
     simpa only [add_right_comm] using H
   exact (le_add_of_nonneg_left hbase).trans H'
 
-/-- For integral coefficients and `0 ≤ ρ`, the sum over `r ∈ s` of `r` times the number of
-roots of valuation `r`, counted with multiplicity, is at most `v (g.coeff d) + d • ρ`.
-Every radius in `s` is at most `ρ`; no degree or cardinality bound is required. -/
+/-- For integral coefficients and $`0 \le \rho`, the sum over $`r \in s` of $`r` times the number of
+roots of valuation $`r`, counted with multiplicity, is at most {lean}`v (g.coeff d) + d • ρ`.
+Every radius in {lean}`s` is at most {lean}`ρ`; no degree or cardinality bound is required. -/
 theorem sum_card_roots_valuation_mul_le (g : K[X])
     (hcoeff : ∀ i, 0 ≤ v (g.coeff i)) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (s : Finset ℝ) (hs : ∀ r ∈ s, r ≤ ρ) (d : ℕ) :

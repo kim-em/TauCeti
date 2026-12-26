@@ -12,83 +12,98 @@ import Mathlib.Algebra.Polynomial.Div
 import Mathlib.RingTheory.AdicCompletion.Topology
 import Mathlib.RingTheory.PowerSeries.Trunc
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evaluation of power series and division by `X - C c`
+# Evaluation of power series and division by $`X - C(c)`
 
-Mathlib evaluates a power series over `R` at a topologically nilpotent point `a` of a complete,
-separated, linearly topologized `R`-algebra `S` through `PowerSeries.aeval`. This file records the
-values of that evaluation on the generators, `X ↦ a` and `C r ↦ algebraMap R S r`, expands it as
-the series `∑ c n • aⁿ` when the coefficients come from a scalar ring acting on `R` and `S`, shows
-that a series without constant term evaluates to a multiple of `a`, and performs division by a
-linear factor over a ring `A` in which power series can be evaluated at `c`:
+Mathlib evaluates a power series over $`R` at a topologically nilpotent point $`a` of a complete,
+separated, linearly topologized $`R`-algebra $`S` through {name}`PowerSeries.aeval`. This file
+records the values of that evaluation on the generators, $`X \mapsto a` and
+$`C(r) \mapsto \operatorname{algebraMap}(R, S, r)`, expands it as the series
+$`\sum_n c(n) \cdot a^n` when the coefficients come from a scalar ring acting on $`R` and $`S`,
+shows that a series without constant term evaluates to a multiple of $`a`, and performs division by
+a linear factor over a ring $`A` in which power series can be evaluated at $`c`:
 
-```text
+```
 f = (X - C c) * divXSubC hc f + C (f(c)),
 ```
 
-where the quotient `PowerSeries.divXSubC hc f` is the explicit series whose `n`-th coefficient is
-the value at `c` of the tail `∑ₖ f_{n+1+k} X^k` of `f`, that is `∑ₖ f_{n+1+k} c^k`. The identity
-is checked coefficientwise from the recursion `tailₙ(c) = fₙ + c * tailₙ₊₁(c)`, which is
-`PowerSeries.aeval` applied to `tailₙ = X * tailₙ₊₁ + C fₙ`. The divisibility criterion
+where the quotient {forward}`PowerSeries.divXSubC` of $`f` (with evaluability proof hc) is the
+explicit series whose $`n`-th coefficient is the value at $`c` of the tail $`\sum_k f_{n+1+k} X^k`
+of $`f`, that is $`\sum_k f_{n+1+k} c^k`. The identity is checked coefficientwise from the recursion
+$`\operatorname{tail}_n(c) = f_n + c \cdot \operatorname{tail}_{n+1}(c)`, which is
+{name}`PowerSeries.aeval` applied to
+$`\operatorname{tail}_n = X \cdot \operatorname{tail}_{n+1} + C(f_n)`. The divisibility criterion
 
-```text
+```
 (X - C c) ∣ f  ↔  f(c) = 0
 ```
 
-follows: one direction is that `X - C c` evaluates to zero, and the other reads off the
-factorization once the remainder `f(c)` vanishes. This is the special case of Weierstrass division
-by `X - C c` that a complete local ring such as `ℤ_[p]` uses at a point `c` of its maximal ideal;
-the explicit quotient makes the general division theorem unnecessary here.
+follows: one direction is that $`X - C(c)` evaluates to zero, and the other reads off the
+factorization once the remainder $`f(c)` vanishes. This is the special case of Weierstrass division
+by $`X - C(c)` that a complete local ring such as $`\mathbb{Z}_p` uses at a point $`c` of its
+maximal ideal; the explicit quotient makes the general division theorem unnecessary here.
 
-The evaluability hypothesis `HasEval c` is where the topology enters: it is what makes the tails
-of `f` evaluable at `c`, and it already excludes the units. For a unit `c` the series `X - C c`
-is a unit of `A⟦X⟧`, so it divides everything, while `f(c)` need not vanish; and a unit is
-topologically nilpotent only in the zero ring.
+The evaluability hypothesis {name}`PowerSeries.HasEval` c is where the topology enters: it is what
+makes the tails of $`f` evaluable at $`c`, and it already excludes the units. For a unit $`c` the
+series $`X - C(c)` is a unit of {forward_lean (ns := PowerSeries)}`A⟦X⟧`, so it divides everything,
+while $`f(c)` need not vanish; and a unit is topologically nilpotent only in the zero ring.
 
 A fixed series is also continuous in a continuously varying admissible argument under a linear
-topology; `PowerSeries.continuous_eval₂_of_continuous` specializes the multivariate result.
+topology; {forward}`PowerSeries.continuous_eval₂_of_continuous` specializes the multivariate result.
 
 ## Main results
 
-* `PowerSeries.continuous_eval₂_of_continuous`: continuity in the admissible evaluation point.
-* `PowerSeries.eval₂_map` and `PowerSeries.eval₂_C_X`: evaluation of a mapped power series and
-  evaluating a power series at `X` through `PowerSeries.C`.
-* `PowerSeries.algHom_coe_eq_aeval`: any algebra map out of `A⟦X⟧`, continuous or not, restricts
-  on polynomials to the polynomial evaluation at the image of `X`.
-* `PowerSeries.constantCoeff_polynomial_aeval`: the constant coefficient of a polynomial evaluated
-  at a power series `f` is the polynomial evaluated at the constant coefficient of `f`.
-* `PowerSeries.aeval_taylor_comp_X_pow_mul`: evaluating the shifted Taylor polynomial
-  `(P.taylor b)(X ^ N * Y)` at `g` equals evaluating `P` at `b + X ^ N * g`.
-* `PowerSeries.X_pow_dvd_coeff_zero_of_aeval_eq_zero`: if `aeval g T = 0` and `X ^ m` divides
-  `T.coeff k` for all `k ≥ 1`, then `X ^ m` divides `T.coeff 0`.
-* `PowerSeries.aeval_X`, `PowerSeries.aeval_C`: the values of evaluation on the generators.
-* `PowerSeries.hasSum_smul_pow_aeval`: the series expansion of the evaluation of a power series
-  whose coefficients come from a scalar ring.
-* `PowerSeries.exists_aeval_eq_mul_of_constantCoeff_eq_zero`,
-  `PowerSeries.isTopologicallyNilpotent_aeval_of_constantCoeff_eq_zero`: a series without
-  constant term evaluates at `a` to a multiple of `a`, hence to a topologically nilpotent element.
-* `PowerSeries.aeval_mem_of_constantCoeff_eq_zero`: a series without constant term evaluates at a
-  point of an ideal to an element of that ideal.
-* `PowerSeries.aeval_rescale`: the rescaled series `f(r X)` evaluates at `a` to `f(r • a)`.
-* `PowerSeries.divXSubC`: the quotient of a power series on division by `X - C c`, with its
-  coefficients `PowerSeries.coeff_divXSubC` and their series expansion
-  `PowerSeries.hasSum_coeff_divXSubC`.
-* `PowerSeries.X_sub_C_mul_divXSubC_add_C_aeval`: the division `f = (X - C c) * q + C (f(c))`.
-* `PowerSeries.X_sub_C_mul_divXSubC_eq_iff_aeval_eq_zero`: the factorization `f = (X - C c) * q`
-  holds exactly when `f(c) = 0`.
-* `PowerSeries.X_sub_C_dvd_iff_aeval_eq_zero`: divisibility by `X - C c` is vanishing at `c`.
-* `PowerSeries.ringHom_coe_eq_eval₂`, `PowerSeries.ringHom_ext_of_mem`: a ring homomorphism out of
-  `R⟦X⟧` is polynomial evaluation on polynomials, and it is determined by the constants and the
-  image of `X` when that image lies in an ideal for which the target is Hausdorff.
-* `PowerSeries.adicEval₂Hom`: evaluation along `φ : R →+* S` at a point `a` of an ideal `I` for
-  which `S` is complete, with no topology in its statement; `PowerSeries.eq_adicEval₂Hom` says it
-  is the only ring homomorphism with `C r ↦ φ r` and `X ↦ a`, and
-  `PowerSeries.comp_adicEval₂Hom` that it commutes with ring homomorphisms.
+* {forward}`PowerSeries.continuous_eval₂_of_continuous`: continuity in the admissible evaluation
+  point.
+* {forward}`PowerSeries.eval₂_map` and {forward}`PowerSeries.eval₂_C_X`: evaluation of a mapped
+  power series and evaluating a power series at $`X` through {name}`PowerSeries.C`.
+* {forward}`PowerSeries.algHom_coe_eq_aeval`: any algebra map out of
+  {forward_lean (ns := PowerSeries)}`A⟦X⟧`, continuous or not, restricts on polynomials to the
+  polynomial evaluation at the image of $`X`.
+* {forward}`PowerSeries.constantCoeff_polynomial_aeval`: the constant coefficient of a polynomial
+  evaluated at a power series $`f` is the polynomial evaluated at the constant coefficient of $`f`.
+* {forward}`PowerSeries.aeval_taylor_comp_X_pow_mul`: evaluating the shifted Taylor polynomial
+  $`(\operatorname{taylor}_b P)(X^N \cdot Y)` at $`g` equals evaluating $`P` at $`b + X^N \cdot g`.
+* {forward}`PowerSeries.X_pow_dvd_coeff_zero_of_aeval_eq_zero`: if $`\operatorname{aeval}(g, T) = 0`
+  and $`X^m` divides $`\operatorname{coeff}(T, k)` for all $`k \ge 1`, then $`X^m` divides
+  $`\operatorname{coeff}(T, 0)`.
+* {forward}`PowerSeries.aeval_X`, {forward}`PowerSeries.aeval_C`: the values of evaluation on the
+  generators.
+* {forward}`PowerSeries.hasSum_smul_pow_aeval`: the series expansion of the evaluation of a power
+  series whose coefficients come from a scalar ring.
+* {forward}`PowerSeries.exists_aeval_eq_mul_of_constantCoeff_eq_zero`,
+  {forward}`PowerSeries.isTopologicallyNilpotent_aeval_of_constantCoeff_eq_zero`: a series without
+  constant term evaluates at $`a` to a multiple of $`a`, hence to a topologically nilpotent element.
+* {forward}`PowerSeries.aeval_mem_of_constantCoeff_eq_zero`: a series without constant term
+  evaluates at a point of an ideal to an element of that ideal.
+* {forward}`PowerSeries.aeval_rescale`: the rescaled series $`f(r X)` evaluates at $`a` to
+  $`f(r \cdot a)`.
+* {forward}`PowerSeries.divXSubC`: the quotient of a power series on division by $`X - C(c)`, with
+  its coefficients {forward}`PowerSeries.coeff_divXSubC` and their series expansion
+  {forward}`PowerSeries.hasSum_coeff_divXSubC`.
+* {forward}`PowerSeries.X_sub_C_mul_divXSubC_add_C_aeval`: the division
+  $`f = (X - C(c)) \cdot q + C(f(c))`.
+* {forward}`PowerSeries.X_sub_C_mul_divXSubC_eq_iff_aeval_eq_zero`: the factorization
+  $`f = (X - C(c)) \cdot q` holds exactly when $`f(c) = 0`.
+* {forward}`PowerSeries.X_sub_C_dvd_iff_aeval_eq_zero`: divisibility by $`X - C(c)` is vanishing at
+  $`c`.
+* {forward}`PowerSeries.ringHom_coe_eq_eval₂`, {forward}`PowerSeries.ringHom_ext_of_mem`: a ring
+  homomorphism out of {forward_lean (ns := PowerSeries)}`R⟦X⟧` is polynomial evaluation on
+  polynomials, and it is determined by the constants and the image of $`X` when that image lies in
+  an ideal for which the target is Hausdorff.
+* {forward}`PowerSeries.adicEval₂Hom`: evaluation along $`\varphi` (a ring homomorphism from $`R` to
+  $`S`) at a point $`a` of an ideal $`I` for which $`S` is complete, with no topology in its
+  statement; {forward}`PowerSeries.eq_adicEval₂Hom` says it is the only ring homomorphism with
+  $`C r \mapsto \varphi r` and $`X \mapsto a`, and {forward}`PowerSeries.comp_adicEval₂Hom` that it
+  commutes with ring homomorphisms.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Proposition 7.2 (Weierstrass division).
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Proposition 7.2 (Weierstrass division).
 -/
 
 public section
@@ -107,8 +122,8 @@ theorem continuous_eval₂_of_continuous {R S X : Type*} [CommRing R] [UniformSp
   exact MvPowerSeries.continuous_eval₂_of_continuous hφ (fun _ ↦ ha)
     (fun x ↦ hasEval (heval x)) f
 
-/-- Evaluating a mapped power series `f.map ψ` via `φ` at `a` equals evaluating `f` via
-`φ.comp ψ` at `a`. -/
+/-- Evaluating a mapped power series {lean}`f.map ψ` via {lean}`φ` at {lean}`a` equals evaluating
+{lean}`f` via {lean}`φ.comp ψ` at {lean}`a`. -/
 theorem eval₂_map {A B S : Type*} [CommRing A] [CommRing B] [CommRing S]
     [UniformSpace A] [UniformSpace B] [UniformSpace S]
     [IsUniformAddGroup A] [IsTopologicalSemiring A]
@@ -123,9 +138,9 @@ theorem eval₂_map {A B S : Type*} [CommRing A] [CommRing B] [CommRing S]
   exact hsum.unique (hasSum_eval₂ hφψ ha f)
 
 open scoped PowerSeries.WithPiTopology in
-/-- For a Hausdorff uniform ring `R`, evaluating a power series `f ∈ R⟦X⟧` at `X` through
-`PowerSeries.C`, with `R⟦X⟧` carrying the coefficientwise topology, recovers `f`. The ring `R`
-need not be complete or a topological ring. -/
+/-- For a Hausdorff uniform ring {lean}`R`, evaluating a power series {lean}`f : R⟦X⟧` at {name}`X`
+through {name}`PowerSeries.C`, with {lean}`R⟦X⟧` carrying the coefficientwise topology, recovers
+{lean}`f`. The ring {lean}`R` need not be complete or a topological ring. -/
 @[simp]
 theorem eval₂_C_X {R : Type*} [CommRing R] [UniformSpace R] [T2Space R] (f : R⟦X⟧) :
     eval₂ C (X : R⟦X⟧) f = f := by
@@ -138,24 +153,24 @@ section AlgHom
 
 variable {A B : Type*} [CommSemiring A] [Semiring B] [Algebra A B]
 
-/-- An `A`-algebra map out of `A⟦X⟧` restricts on polynomials to evaluation at the image of `X`.
-No continuity is assumed. -/
+/-- An {lean}`A`-algebra map out of {lean}`A⟦X⟧` restricts on polynomials to evaluation at the image
+of {name}`X`. No continuity is assumed. -/
 theorem algHom_coe_eq_aeval (φ : A⟦X⟧ →ₐ[A] B) (f : Polynomial A) :
     φ (f : A⟦X⟧) = Polynomial.aeval (φ X) f := by
   have : φ.comp (Polynomial.coeToPowerSeries.algHom A) = Polynomial.aeval (φ X) :=
     Polynomial.algHom_ext (by simp)
   exact DFunLike.congr_fun this f
 
-/-- Evaluating a polynomial at a power series `f` and taking the constant coefficient is
-evaluating it at the constant coefficient of `f`. -/
+/-- Evaluating a polynomial at a power series {lean}`f` and taking the constant coefficient is
+evaluating it at the constant coefficient of {lean}`f`. -/
 @[simp]
 theorem constantCoeff_polynomial_aeval (f : A⟦X⟧) (p : Polynomial A) :
     constantCoeff (Polynomial.aeval f p) = p.eval (constantCoeff f) := by
   rw [Polynomial.aeval_def, Polynomial.hom_eval₂, algebraMap_eq, constantCoeff_comp_C,
     Polynomial.eval₂_id]
 
-/-- Evaluating `P(b + X ^ N * g)` at `g` via the shifted Taylor polynomial
-`T = (P.taylor b)(X ^ N * Y)`. -/
+/-- Evaluating $`P(b + X^N \cdot g)` at {lean}`g` via the shifted Taylor polynomial
+$`T = (\operatorname{taylor}_b P)(X^N \cdot Y)`. -/
 theorem aeval_taylor_comp_X_pow_mul {R : Type*} [CommSemiring R] (P : Polynomial (Polynomial R))
     (b : Polynomial R) (N : ℕ) (g : R⟦X⟧) :
     Polynomial.aeval g ((P.taylor b).comp (Polynomial.C (Polynomial.X ^ N) * Polynomial.X)) =
@@ -170,8 +185,8 @@ theorem aeval_taylor_comp_X_pow_mul {R : Type*} [CommSemiring R] (P : Polynomial
   rw [hcomp, Polynomial.taylor_apply, Polynomial.aeval_comp, map_add, Polynomial.aeval_X,
     Polynomial.aeval_C, algebraMap_polynomial_powerSeries, add_comm]
 
-/-- From `aeval g T = 0` and divisibility of `T.coeff k` for `k ≥ 1` by `X ^ m`, deduce that
-`X ^ m` divides `T.coeff 0`. -/
+/-- From $`\operatorname{aeval}(g, T) = 0` and divisibility of $`\operatorname{coeff}(T, k)` for
+$`k \ge 1` by $`X^m`, deduce that $`X^m` divides {lean}`T.coeff 0`. -/
 theorem X_pow_dvd_coeff_zero_of_aeval_eq_zero {R : Type*} [CommSemiring R]
     {T : Polynomial (Polynomial R)} {g : R⟦X⟧} {m : ℕ} (hT : Polynomial.aeval g T = 0)
     (hdvd : ∀ k, 1 ≤ k → Polynomial.X ^ m ∣ T.coeff k) :
@@ -203,18 +218,19 @@ variable {R S : Type*} [CommRing R] [CommRing S] [UniformSpace R] [UniformSpace 
   [CompleteSpace S] [IsTopologicalRing S] [IsLinearTopology S S] [Algebra R S]
   [ContinuousSMul R S] {a : S}
 
-/-- Evaluation at `a` sends `X` to `a`. -/
+/-- Evaluation at {lean}`a` sends {name}`X` to {lean}`a`. -/
 @[simp]
 theorem aeval_X (ha : HasEval a) : aeval ha (X : R⟦X⟧) = a := by
   rw [← Polynomial.coe_X, aeval_coe, Polynomial.aeval_X]
 
-/-- Evaluation at `a` sends a constant to its image in `S`. -/
+/-- Evaluation at {lean}`a` sends a constant to its image in {lean}`S`. -/
 @[simp]
 theorem aeval_C (ha : HasEval a) (r : R) : aeval ha (C r) = algebraMap R S r := by
   rw [← Polynomial.coe_C, aeval_coe, Polynomial.aeval_C]
 
-/-- A power series whose coefficients are the images `algebraMap A R (c n)` of scalars from a ring
-`A` acting compatibly on `R` and `S` evaluates at `a` to the sum of the series `∑ c n • aⁿ`. -/
+/-- A power series whose coefficients are the images $`\operatorname{algebraMap}(A, R, c(n))` of
+scalars from a ring {lean}`A` acting compatibly on {lean}`R` and {lean}`S` evaluates at {lean}`a` to
+the sum of the series $`\sum_n c(n) \cdot a^n`. -/
 theorem hasSum_smul_pow_aeval {A : Type*} [CommSemiring A] [Algebra A R] [Module A S]
     [IsScalarTower A R S] (ha : HasEval a) {f : R⟦X⟧} {c : ℕ → A}
     (hc : ∀ n, coeff n f = algebraMap A R (c n)) :
@@ -222,27 +238,28 @@ theorem hasSum_smul_pow_aeval {A : Type*} [CommSemiring A] [Algebra A R] [Module
   convert hasSum_aeval ha f using 2 with n
   rw [hc, algebraMap_smul]
 
-/-- A power series without constant term evaluates at `a` to a multiple of `a`. -/
+/-- A power series without constant term evaluates at {lean}`a` to a multiple of {lean}`a`. -/
 theorem exists_aeval_eq_mul_of_constantCoeff_eq_zero (ha : HasEval a) {f : R⟦X⟧}
     (hf : constantCoeff f = 0) : ∃ c : S, aeval ha f = a * c := by
   obtain ⟨g, rfl⟩ := X_dvd_iff.2 hf
   exact ⟨_, by rw [map_mul, aeval_X]⟩
 
-/-- A power series without constant term evaluates at a point `a` of an ideal `I` to an element
-of `I`. -/
+/-- A power series without constant term evaluates at a point {lean}`a` of an ideal {lean}`I` to an
+element of {lean}`I`. -/
 theorem aeval_mem_of_constantCoeff_eq_zero (ha : HasEval a) {f : R⟦X⟧}
     (hf : constantCoeff f = 0) {I : Ideal S} (haI : a ∈ I) : aeval ha f ∈ I := by
   obtain ⟨c, hc⟩ := exists_aeval_eq_mul_of_constantCoeff_eq_zero ha hf
   exact hc ▸ I.mul_mem_right c haI
 
-/-- A power series without constant term evaluates at a topologically nilpotent `a` to a
+/-- A power series without constant term evaluates at a topologically nilpotent {lean}`a` to a
 topologically nilpotent element. -/
 theorem isTopologicallyNilpotent_aeval_of_constantCoeff_eq_zero (ha : HasEval a) {f : R⟦X⟧}
     (hf : constantCoeff f = 0) : IsTopologicallyNilpotent (aeval ha f) := by
   obtain ⟨c, hc⟩ := exists_aeval_eq_mul_of_constantCoeff_eq_zero ha hf
   exact hc ▸ IsTopologicallyNilpotent.mul_right ha c
 
-/-- Evaluating the rescaled series `f(r X)` at `a` is evaluating `f` at `r • a`. -/
+/-- Evaluating the rescaled series $`f(r X)` at {lean}`a` is evaluating {lean}`f` at $`r \cdot a`.
+-/
 theorem aeval_rescale (ha : HasEval a) (r : R) (hra : HasEval (r • a)) (f : R⟦X⟧) :
     aeval ha (rescale r f) = aeval hra f := by
   refine (hasSum_aeval ha (rescale r f)).unique ?_
@@ -256,26 +273,28 @@ section LinearFactor
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [T2Space A] [CompleteSpace A] [IsLinearTopology A A] {c : A}
 
-/-- The quotient of a power series `f` on division by `X - C c`, at a point `c` where power series
-can be evaluated: its `n`-th coefficient is the value at `c` of the tail `∑ₖ f_{n+1+k} X^k` of `f`.
-The remainder is the constant `f(c)`; see `PowerSeries.X_sub_C_mul_divXSubC_add_C_aeval`. -/
+/-- The quotient of a power series {lean}`f` on division by {lean}`X - C c`, at a point {lean}`c`
+where power series can be evaluated: its $`n`-th coefficient is the value at {lean}`c` of the tail
+$`\sum_k f_{n+1+k} X^k` of {lean}`f`. The remainder is the constant $`f(c)`; see
+{forward}`PowerSeries.X_sub_C_mul_divXSubC_add_C_aeval`. -/
 noncomputable def divXSubC (hc : HasEval c) (f : A⟦X⟧) : A⟦X⟧ :=
   mk fun n ↦ aeval hc (mk fun k ↦ coeff (n + 1 + k) f)
 
-/-- The `n`-th coefficient of the quotient is the value at `c` of the shifted tail
-`∑ₖ f_{n+1+k} X^k` of `f`. -/
+/-- The {lean}`n`-th coefficient of the quotient is the value at {lean}`c` of the shifted tail
+$`\sum_k f_{n+1+k} X^k` of {lean}`f`. -/
 @[simp]
 theorem coeff_divXSubC (hc : HasEval c) (f : A⟦X⟧) (n : ℕ) :
     coeff n (divXSubC hc f) = aeval hc (mk fun k ↦ coeff (n + 1 + k) f) :=
   coeff_mk _ _
 
-/-- The coefficients of the quotient by `X - C c` are the explicit series
-`∑ₖ f_{n+1+k} c^k`. -/
+/-- The coefficients of the quotient by {lean}`X - C c` are the explicit series
+$`\sum_k f_{n+1+k} c^k`. -/
 theorem hasSum_coeff_divXSubC (hc : HasEval c) (f : A⟦X⟧) (n : ℕ) :
     HasSum (fun k ↦ coeff (n + 1 + k) f * c ^ k) (coeff n (divXSubC hc f)) := by
   simpa [smul_eq_mul] using hasSum_aeval hc (mk fun k ↦ coeff (n + 1 + k) f)
 
-/-- The value at `c` of the tail `∑ₖ f_{n+k} X^k` of `f` is `fₙ + c * (∑ₖ f_{n+1+k} X^k)(c)`. -/
+/-- The value at {lean}`c` of the tail $`\sum_k f_{n+k} X^k` of {lean}`f` is
+$`f_n + c \cdot (\sum_k f_{n+1+k} X^k)(c)`. -/
 theorem aeval_mk_coeff_add (hc : HasEval c) (f : A⟦X⟧) (n : ℕ) :
     aeval hc (mk fun k ↦ coeff (n + k) f) =
       coeff n f + c * aeval hc (mk fun k ↦ coeff (n + 1 + k) f) := by
@@ -285,8 +304,8 @@ theorem aeval_mk_coeff_add (hc : HasEval c) (f : A⟦X⟧) (n : ℕ) :
     simp [add_assoc, add_comm 1]
   simpa [add_comm] using congrArg (aeval hc) htail
 
-/-- **Division by `X - C c`.** At a point `c` where power series can be evaluated,
-`f = (X - C c) * q + C (f(c))` with `q = divXSubC hc f`. -/
+/-- *Division by {lean}`X - C c`.* At a point {lean}`c` where power series can be evaluated,
+$`f = (X - C(c)) \cdot q + C(f(c))` with $`q` = {lean}`divXSubC hc f`. -/
 @[simp]
 theorem X_sub_C_mul_divXSubC_add_C_aeval (hc : HasEval c) (f : A⟦X⟧) :
     (X - C c) * divXSubC hc f + C (aeval hc f) = f := by
@@ -297,17 +316,18 @@ theorem X_sub_C_mul_divXSubC_add_C_aeval (hc : HasEval c) (f : A⟦X⟧) :
     simp [sub_mul, divXSubC, h]
   · simp [sub_mul, aeval_mk_coeff_add hc f (n + 1)]
 
-/-- A power series factors as `f = (X - C c) * divXSubC hc f` exactly when it vanishes at `c`.
-This is the power-series analogue of Mathlib's `Polynomial.mul_divByMonic_eq_iff_isRoot`. -/
+/-- A power series factors as {lean}`f = (X - C c) * divXSubC hc f` exactly when it vanishes at
+{lean}`c`. This is the power-series analogue of Mathlib's
+{name}`Polynomial.mul_divByMonic_eq_iff_isRoot`. -/
 theorem X_sub_C_mul_divXSubC_eq_iff_aeval_eq_zero (hc : HasEval c) (f : A⟦X⟧) :
     (X - C c) * divXSubC hc f = f ↔ aeval hc f = 0 := by
   refine ⟨fun h ↦ ?_, fun hf ↦ by simpa [hf] using X_sub_C_mul_divXSubC_add_C_aeval hc f⟩
   rw [← h]
   simp
 
-/-- **Divisibility by a linear factor is vanishing at its root.** At a point `c` where power
-series can be evaluated, a power series is divisible by `X - C c` exactly when its value at `c` is
-zero; the quotient is `PowerSeries.divXSubC hc f`. -/
+/-- *Divisibility by a linear factor is vanishing at its root.* At a point {lean}`c` where power
+series can be evaluated, a power series is divisible by {lean}`X - C c` exactly when its value at
+{lean}`c` is zero; the quotient is {lean}`PowerSeries.divXSubC hc f`. -/
 theorem X_sub_C_dvd_iff_aeval_eq_zero (hc : HasEval c) (f : A⟦X⟧) :
     (X - C c) ∣ f ↔ aeval hc f = 0 := by
   constructor
@@ -321,23 +341,25 @@ section AdicComplete
 
 /-! ### Evaluation in an adically complete ring
 
-Let `S` be complete for the `I`-adic filtration of an ideal `I`. A power series can be evaluated
-along a ring homomorphism `φ : R →+* S` at any `a ∈ I`, without choosing topologies: this is
-`PowerSeries.eval₂` for the discrete topology on `R` and the `I`-adic topology on `S`. The result
-is the unique ring homomorphism with `C r ↦ φ r` and `X ↦ a`, and uniqueness holds among all ring
-homomorphisms, continuous or not, as soon as the target is `I`-adically Hausdorff. -/
+Let $`S` be complete for the $`I`-adic filtration of an ideal $`I`. A power series can be
+evaluated along a ring homomorphism $`\varphi : R \to S` at any $`a \in I`, without choosing
+topologies: this is {name}`PowerSeries.eval₂` for the discrete topology on $`R` and the $`I`-adic
+topology on $`S`. The result is the unique ring homomorphism with $`C r \mapsto \varphi r` and
+$`X \mapsto a`, and uniqueness holds among all ring homomorphisms, continuous or not, as soon as
+the target is $`I`-adically Hausdorff. -/
 
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
 
-/-- A ring homomorphism out of `R⟦X⟧` restricts on polynomials to evaluation at the image of `X`
-along its restriction to the constants. No continuity is assumed. -/
+/-- A ring homomorphism out of {lean}`R⟦X⟧` restricts on polynomials to evaluation at the image of
+{name}`X` along its restriction to the constants. No continuity is assumed. -/
 theorem ringHom_coe_eq_eval₂ (ψ : R⟦X⟧ →+* S) (f : Polynomial R) :
     ψ (f : R⟦X⟧) = f.eval₂ (ψ.comp C) (ψ X) := by
   rw [← Polynomial.eval₂_C_X_eq_coe, Polynomial.hom_eval₂]
 
-/-- **Ring homomorphisms out of `R⟦X⟧` are determined by the constants and `X`** when `X` goes to
-an ideal `I` for which the target is Hausdorff. No continuity is assumed: writing a series as a
-polynomial plus `X ^ n` times a series shows that the two values agree modulo `I ^ n`. -/
+/-- *Ring homomorphisms out of {lean}`R⟦X⟧` are determined by the constants and {name}`X`* when
+{name}`X` goes to an ideal {lean}`I` for which the target is Hausdorff. No continuity is assumed:
+writing a series as a polynomial plus $`X^n` times a series shows that the two values agree modulo
+$`I^n`. -/
 theorem ringHom_ext_of_mem {I : Ideal S} [IsHausdorff I S] {ψ χ : R⟦X⟧ →+* S}
     (hC : ψ.comp C = χ.comp C) (hX : ψ X = χ X) (hI : ψ X ∈ I) : ψ = χ := by
   refine RingHom.ext fun f ↦ (IsHausdorff.eq_iff_smodEq (I := I)).mpr fun n ↦ ?_
@@ -346,11 +368,12 @@ theorem ringHom_ext_of_mem {I : Ideal S} [IsHausdorff I S] {ψ χ : R⟦X⟧ →
     smul_eq_mul, Ideal.mul_top, add_sub_add_right_eq_sub, ← mul_sub]
   exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow (hX ▸ hI) n)
 
-/-- **Evaluation of power series in an adically complete ring.** For `S` complete for the
-`I`-adic filtration, `φ : R →+* S` and `a ∈ I`, the ring homomorphism `R⟦X⟧ →+* S` sending
-`∑ rₙ Xⁿ` to the `I`-adically convergent sum `∑ φ(rₙ) aⁿ`. It is characterized by
-`C r ↦ φ r` and `X ↦ a` (`PowerSeries.eq_adicEval₂Hom`). It is `PowerSeries.eval₂Hom` for the
-discrete topology on `R` and the `I`-adic topology on `S`; no topology appears in its
+/-- *Evaluation of power series in an adically complete ring.* For {lean}`S` complete for the
+{lean}`I`-adic filtration, {lean}`φ : R →+* S` and $`a \in I`, the ring homomorphism
+{lean}`R⟦X⟧ →+* S` sending $`\sum r_n X^n` to the {lean}`I`-adically convergent sum
+$`\sum \varphi(r_n) a^n`. It is characterized by $`C r \mapsto \varphi r` and $`X \mapsto a`
+({forward}`PowerSeries.eq_adicEval₂Hom`). It is {name}`PowerSeries.eval₂Hom` for the discrete
+topology on {lean}`R` and the {lean}`I`-adic topology on {lean}`S`; no topology appears in its
 statement. -/
 noncomputable def adicEval₂Hom (φ : R →+* S) (I : Ideal S) [IsAdicComplete I S] {a : S}
     (ha : a ∈ I) : R⟦X⟧ →+* S :=
@@ -368,30 +391,32 @@ variable (φ : R →+* S) (I : Ideal S) [IsAdicComplete I S] {a : S} (ha : a ∈
 theorem adicEval₂Hom_coe (f : Polynomial R) : adicEval₂Hom φ I ha (f : R⟦X⟧) = f.eval₂ φ a := by
   simp [adicEval₂Hom, coe_eval₂Hom]
 
-/-- Evaluation in an adically complete ring sends `C r` to `φ r`. -/
+/-- Evaluation in an adically complete ring sends {lean}`C r` to {lean}`φ r`. -/
 @[simp]
 theorem adicEval₂Hom_C (r : R) : adicEval₂Hom φ I ha (C r) = φ r := by
   simpa using adicEval₂Hom_coe φ I ha (Polynomial.C r)
 
-/-- Evaluation in an adically complete ring restricts to `φ` on the constants. -/
+/-- Evaluation in an adically complete ring restricts to {lean}`φ` on the constants. -/
 theorem adicEval₂Hom_comp_C : (adicEval₂Hom φ I ha).comp C = φ :=
   RingHom.ext (adicEval₂Hom_C φ I ha)
 
-/-- Evaluation in an adically complete ring at `a` sends `X` to `a`. -/
+/-- Evaluation in an adically complete ring at {lean}`a` sends {name}`X` to {lean}`a`. -/
 @[simp]
 theorem adicEval₂Hom_X : adicEval₂Hom φ I ha X = a := by
   simpa using adicEval₂Hom_coe φ I ha Polynomial.X
 
-/-- **Uniqueness of evaluation.** A ring homomorphism `R⟦X⟧ →+* S` restricting to `φ` on the
-constants and sending `X` to `a ∈ I` is evaluation at `a`. No continuity is assumed. -/
+/-- *Uniqueness of evaluation.* A ring homomorphism {lean}`R⟦X⟧ →+* S` restricting to {lean}`φ` on
+the constants and sending {name}`X` to $`a \in I` is evaluation at {lean}`a`. No continuity is
+assumed. -/
 theorem eq_adicEval₂Hom {ψ : R⟦X⟧ →+* S} (hC : ψ.comp C = φ) (hX : ψ X = a) :
     ψ = adicEval₂Hom φ I ha :=
   ringHom_ext_of_mem (I := I) (by rw [hC, adicEval₂Hom_comp_C]) (by rw [hX, adicEval₂Hom_X])
     (hX ▸ ha)
 
-/-- Evaluation commutes with ring homomorphisms: for `ψ : S →+* T` with `T` complete for the
-`J`-adic filtration and `ψ a ∈ J`, applying `ψ` to the value at `a` along `φ` is the value at
-`ψ a` along `ψ.comp φ`. No compatibility of `ψ` with `I` and `J` is needed. -/
+/-- Evaluation commutes with ring homomorphisms: for {lean}`ψ : S →+* T` with {lean}`T` complete for
+the {lean}`J`-adic filtration and {lean}`ψ a ∈ J`, applying {lean}`ψ` to the value at {lean}`a`
+along {lean}`φ` is the value at {lean}`ψ a` along {lean}`ψ.comp φ`. No compatibility of {lean}`ψ`
+with {lean}`I` and {lean}`J` is needed. -/
 theorem comp_adicEval₂Hom (ψ : S →+* T) (J : Ideal T) [IsAdicComplete J T] (hψa : ψ a ∈ J) :
     ψ.comp (adicEval₂Hom φ I ha) = adicEval₂Hom (ψ.comp φ) J hψa :=
   eq_adicEval₂Hom _ J hψa (by rw [RingHom.comp_assoc, adicEval₂Hom_comp_C])

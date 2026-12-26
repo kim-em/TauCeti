@@ -12,12 +12,14 @@ public import Mathlib.NumberTheory.Divisors
 public import Mathlib.RingTheory.Radical.Basic
 public import TauCeti.RingTheory.Polynomial.Factors
 
+set_option doc.verso true
+
 /-!
 # Removing common powers from a polynomial
 
-For a positive integer `d`, extracting the largest scalar power with exponent dividing `d`
+For a positive integer $`d`, extracting the largest scalar power with exponent dividing $`d`
 preserves the radical and leaves no nontrivial scalar power with exponent dividing the remaining
-quotient. Over a perfect field, a polynomial is a scalar times a `d`th power precisely when
+quotient. Over a perfect field, a polynomial is a scalar times a $`d`th power precisely when
 it acquires such a presentation over a field extension, including an algebraic closure.
 -/
 
@@ -30,9 +32,9 @@ namespace TauCeti.Polynomial
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
-/-- Write `f = C a * g ^ r` using the largest divisor `r` of `d` for which `f` is a scalar
-times an `r`th power. Then `a ≠ 0`, `1 < d / r`, the radicals agree, and no `e > 1` dividing
-`d / r` presents `g` as a scalar times an `e`th power. -/
+/-- Write $`f = C(a) \cdot g^r` using the largest divisor $`r` of {lean}`d` for which {lean}`f` is a
+scalar times an $`r`th power. Then $`a \ne 0`, $`1 < d / r`, the radicals agree, and no $`e > 1`
+dividing $`d / r` presents $`g` as a scalar times an $`e`th power. -/
 theorem exists_maximal_eq_C_mul_pow {f : F[X]} {d : ℕ} (hd : 0 < d)
     (hf : ¬ ∃ a : F, ∃ g : F[X], f = C a * g ^ d) :
     ∃ (r : ℕ) (a : F) (g : F[X]), 0 < r ∧ r ∣ d ∧ 1 < d / r ∧ a ≠ 0 ∧
@@ -66,8 +68,8 @@ theorem exists_maximal_eq_C_mul_pow {f : F[X]} {d : ℕ} (hd : 0 < d)
         simp [mul_pow, ← pow_mul, Nat.mul_comm r e, mul_assoc]⟩
     exact (lt_mul_of_one_lt_right hrpos hepos).not_ge (s.le_max' _ hre)
 
-/-- If every irreducible factor occurs with multiplicity divisible by `d`, the polynomial is its
-leading coefficient times a `d`th power. -/
+/-- If every irreducible factor occurs with multiplicity divisible by {lean}`d`, the polynomial is
+its leading coefficient times a {lean}`d`th power. -/
 theorem exists_eq_C_mul_pow_of_dvd_count_normalizedFactors {f : F[X]} {d : ℕ}
     (h : ∀ P ∈ normalizedFactors f, d ∣ (normalizedFactors f).count P) :
     ∃ q : F[X], f = C f.leadingCoeff * q ^ d := by
@@ -97,7 +99,7 @@ private theorem exists_eq_C_mul_pow_of_map_eq_C_mul_pow [PerfectField F] (L : Ty
 
 omit [DecidableEq F] in
 /-- Over a perfect field, extending scalars to any field preserves and reflects being a
-constant times a `d`th power. -/
+constant times a {lean}`d`th power. -/
 theorem exists_map_eq_C_mul_pow_iff [PerfectField F] (L : Type*) [Field L] [Algebra F L]
     {f : F[X]} {d : ℕ} :
     (∃ a : L, ∃ g : L[X], f.map (algebraMap F L) = C a * g ^ d) ↔

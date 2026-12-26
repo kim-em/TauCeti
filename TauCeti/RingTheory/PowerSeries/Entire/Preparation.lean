@@ -10,66 +10,70 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.Normalization
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.PowerSeries.Map
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Nested
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalised Weierstrass preparation of entire power series
 
-Let `R` be a complete ultrametric normed commutative ring, whose norm need not be multiplicative
-and which may have nilpotents, and let `F` be an entire power series over `R` with `F(0) = 1`.
-If `F` is multiplicatively distinguished of degree `d` at a radius `c > 0`, Weierstrass
-preparation at `c` writes `F = e * ω` with `ω` monic of degree `d` and `e` a unit of the ring of
-series restricted at `c`. Since `F(0) = 1`, the constant coefficient of `ω` is a unit, and
-rescaling both factors gives the *normalised* factorization
+Let $`R` be a complete ultrametric normed commutative ring, whose norm need not be multiplicative
+and which may have nilpotents, and let $`F` be an entire power series over $`R` with $`F(0) = 1`. If
+$`F` is multiplicatively distinguished of degree $`d` at a radius $`c > 0`, Weierstrass preparation
+at $`c` writes $`F = e \cdot \omega` with $`\omega` monic of degree $`d` and $`e` a unit of the ring
+of series restricted at $`c`. Since $`F(0) = 1`, the constant coefficient of $`\omega` is a unit,
+and rescaling both factors gives the _normalised_ factorization
 
-```text
+```
 F = P * G,    P(0) = G(0) = 1,    deg P = d,    the leading coefficient of P a unit,
               G entire and a unit of the ring of series restricted at c.
 ```
 
-The inverse of `G` is in general only restricted at `c`, but `G` itself is entire: dividing `F`
-by `ω` as an entire series gives an entire quotient, which by uniqueness of Weierstrass division
-at `c` is `e`. The same argument shows that `P` and `G` are coprime in the ring of entire series.
-The factorization is unique, the monic normalisation of `P` is the Weierstrass polynomial of `F`
-at `c`, and a normalised preparation at `c` is one at every smaller radius.
+The inverse of $`G` is in general only restricted at $`c`, but $`G` itself is entire: dividing $`F`
+by $`\omega` as an entire series gives an entire quotient, which by uniqueness of Weierstrass
+division at $`c` is $`e`. The same argument shows that $`P` and $`G` are coprime in the ring of
+entire series. The factorization is unique, the monic normalisation of $`P` is the Weierstrass
+polynomial of $`F` at $`c`, and a normalised preparation at $`c` is one at every smaller radius.
 
-Fredholm determinants of compact operators are entire series with constant coefficient `1`; this
-factorization splits off from them a polynomial factor of degree `d`, coprime to the remaining
+Fredholm determinants of compact operators are entire series with constant coefficient $`1`; this
+factorization splits off from them a polynomial factor of degree $`d`, coprime to the remaining
 entire factor.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.IsEntirePreparation`: `F = P * G` is a normalised entire preparation of
-  `F` at the radius `c` in degree `d`.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation`: $`F = P \cdot G` is a normalised entire
+  preparation of $`F` at the radius $`c` in degree $`d`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsMulDistinguished.exists_isEntirePreparation`,
-  `TauCeti.PowerSeries.IsEntirePreparation.unique` and
-  `TauCeti.PowerSeries.IsMulDistinguished.existsUnique_isEntirePreparation`: an entire series
-  with constant coefficient `1`, multiplicatively distinguished of degree `d` at `c > 0`, has
-  exactly one normalised entire preparation at `c` in degree `d`.
-* `TauCeti.PowerSeries.IsEntirePreparation.eq_smul_and_smul_eq`: the normalised preparation is
-  the rescaling of any factorization of `F` as a unit of the ring of restricted series times a
-  monic polynomial of degree `d`, in particular of Weierstrass preparation.
-* `TauCeti.PowerSeries.IsEntirePreparation.exists_isUnit_isMonicOfDegree_mul_eq`: conversely, a
-  normalised preparation rescales to a unit of the ring of restricted series times a monic
-  polynomial of degree `d`.
-* `TauCeti.PowerSeries.IsEntirePreparation.isCoprime`: the two factors are coprime in the ring
-  of entire series.
-* `TauCeti.PowerSeries.IsEntirePreparation.isCoprime_of_isCoprime_mul_eq`: a factor `g` of a
-  coprime factorization `P = g * a` is coprime to `a * G` in the ring of entire series.
-* `TauCeti.PowerSeries.IsEntirePreparation.mono`: a normalised preparation at `c` is one at every
-  smaller radius.
-* `TauCeti.PowerSeries.IsEntirePreparation.map`: a bounded coefficient map to a nontrivial ring
-  transports a normalised preparation at the same radius and degree.
-* `TauCeti.PowerSeries.IsEntirePreparation.dvd_of_le`: over a coefficient ring with multiplicative
-  norm, the polynomial factor at a smaller radius divides the polynomial factor at a larger one.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.exists_isEntirePreparation`,
+  {forward}`TauCeti.PowerSeries.IsEntirePreparation.unique` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_isEntirePreparation`: an entire
+  series with constant coefficient $`1`, multiplicatively distinguished of degree $`d` at $`c > 0`,
+  has exactly one normalised entire preparation at $`c` in degree $`d`.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.eq_smul_and_smul_eq`: the normalised preparation
+  is the rescaling of any factorization of $`F` as a unit of the ring of restricted series times a
+  monic polynomial of degree $`d`, in particular of Weierstrass preparation.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.exists_isUnit_isMonicOfDegree_mul_eq`:
+  conversely, a normalised preparation rescales to a unit of the ring of restricted series times a
+  monic polynomial of degree $`d`.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.isCoprime`: the two factors are coprime in the
+  ring of entire series.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.isCoprime_of_isCoprime_mul_eq`: a factor $`g` of
+  a coprime factorization $`P = g \cdot a` is coprime to $`a \cdot G` in the ring of entire series.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.mono`: a normalised preparation at $`c` is one
+  at every smaller radius.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.map`: a bounded coefficient map to a nontrivial
+  ring transports a normalised preparation at the same radius and degree.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.dvd_of_le`: over a coefficient ring with
+  multiplicative norm, the polynomial factor at a smaller radius divides the polynomial factor at a
+  larger one.
 
 ## References
 
-* R. F. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. 127 (1997),
+* R. F. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. 127 (1997),
   Appendix A3.
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Corollary 1.28, for preparation over a Banach ring.
 -/
 
@@ -83,28 +87,30 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c c' : ℝ} {d : 
   {F : R⟦X⟧} {P P' : Polynomial R} {G G' : R⟦X⟧}
 
 variable (c d F P G) in
-/-- `F = P * G` is a **normalised entire preparation** of `F` at the radius `c` in degree `d`:
-`P` is a polynomial of degree `d` with invertible leading coefficient and constant coefficient
-`1`, and `G` is an entire series with constant coefficient `1` which is a unit of the ring of
-series restricted at `c`. An entire series with constant coefficient `1` which is
-multiplicatively distinguished of degree `d` at `c > 0` has exactly one such factorization, over
-a complete ultrametric ring
-(`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_isEntirePreparation`). Its shape is
-modelled on Mathlib's `PowerSeries.IsWeierstrassFactorizationAt`. -/
+/-- $`F = P \cdot G` is a *normalised entire preparation* of {lean}`F` at the radius {lean}`c` in
+degree {lean}`d`: {lean}`P` is a polynomial of degree {lean}`d` with invertible leading coefficient
+and constant coefficient $`1`, and {lean}`G` is an entire series with constant coefficient $`1`
+which is a unit of the ring of series restricted at {lean}`c`. An entire series with constant
+coefficient $`1` which is multiplicatively distinguished of degree {lean}`d` at $`c > 0` has exactly
+one such factorization, over a complete ultrametric ring
+({forward}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_isEntirePreparation`). Its shape is
+modelled on Mathlib's
+{name (scope := "Mathlib.RingTheory.PowerSeries.WeierstrassPreparation")}`PowerSeries.IsWeierstrassFactorizationAt`.
+-/
 structure IsEntirePreparation : Prop where
-  /-- The polynomial factor has constant coefficient `1`. -/
+  /-- The polynomial factor has constant coefficient $`1`. -/
   coeff_zero_eq_one : P.coeff 0 = 1
-  /-- The polynomial factor has degree `d`. -/
+  /-- The polynomial factor has degree {lean}`d`. -/
   natDegree_eq : P.natDegree = d
   /-- The leading coefficient of the polynomial factor is a unit. -/
   isUnit_leadingCoeff : IsUnit P.leadingCoeff
   /-- The series factor is entire. -/
   isEntire : G.IsEntire
-  /-- The series factor has constant coefficient `1`. -/
+  /-- The series factor has constant coefficient $`1`. -/
   constantCoeff_eq_one : constantCoeff G = 1
-  /-- The series factor is a unit of the ring of series restricted at `c`. -/
+  /-- The series factor is a unit of the ring of series restricted at {lean}`c`. -/
   isUnit : IsUnit (⟨G, isEntire.isRestricted c⟩ : IsRestricted.subring (R := R) c)
-  /-- `F` is the product of the two factors. -/
+  /-- {lean}`F` is the product of the two factors. -/
   eq_mul : F = P * G
 
 /-- The polynomial factor of a normalised entire preparation over a nontrivial ring is
@@ -118,13 +124,15 @@ theorem IsEntirePreparation.right_ne_zero [Nontrivial R] (h : IsEntirePreparatio
     G ≠ 0 := fun hG ↦ by
   simpa [hG] using h.constantCoeff_eq_one
 
-/-- **The normalised preparation rescales every unit-times-monic factorization.** Let `F` be
-multiplicatively distinguished of degree `d` at a positive radius `c`, and let `F = e * ω` with
-`e` a unit of the ring of series restricted at `c` and `ω` a monic polynomial of degree `d`. Then
-a normalised entire preparation `F = P * G` at `c` in degree `d` is `P = a • ω` and `a • G = e`,
-for the leading coefficient `a` of `P`. Applied to Weierstrass preparation
-(`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq`), this
-says that the monic normalisation of `P` is the Weierstrass polynomial of `F` at `c`. -/
+/-- *The normalised preparation rescales every unit-times-monic factorization.* Let {lean}`F` be
+multiplicatively distinguished of degree {lean}`d` at a positive radius {lean}`c`, and let
+$`F = e \cdot \omega` with {lean}`e` a unit of the ring of series restricted at {lean}`c` and
+{lean}`ω` a monic polynomial of degree {lean}`d`. Then a normalised entire preparation
+$`F = P \cdot G` at {lean}`c` in degree {lean}`d` is $`P = a \cdot \omega` and $`a \cdot G = e`, for
+the leading coefficient $`a` of {lean}`P`. Applied to Weierstrass preparation
+({name}`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq`), this
+says that the monic normalisation of {lean}`P` is the Weierstrass polynomial of {lean}`F` at
+{lean}`c`. -/
 theorem IsEntirePreparation.eq_smul_and_smul_eq (h : IsEntirePreparation c d F P G)
     (hF : IsMulDistinguished c d F) (hc : 0 < c) {e : IsRestricted.subring (R := R) c}
     {ω : Polynomial R} (he : IsUnit e) (hω : ω.IsMonicOfDegree d)
@@ -133,11 +141,11 @@ theorem IsEntirePreparation.eq_smul_and_smul_eq (h : IsEntirePreparation c d F P
   exact hF.eq_smul_and_smul_eq hc h.isUnit_leadingCoeff h.natDegree_eq h.isUnit
     h.eq_mul he hω heω
 
-/-- **A normalised preparation is a unit-times-monic factorization.** A normalised entire
-preparation `F = P * G` at `c` in degree `d` gives `F = e * (a⁻¹ • P)` for the leading
-coefficient `a` of `P`, with `e = a • G` a unit of the ring of series restricted at `c` and
-`a⁻¹ • P` monic of degree `d`. This is the converse of
-`TauCeti.PowerSeries.IsEntirePreparation.eq_smul_and_smul_eq`. -/
+/-- *A normalised preparation is a unit-times-monic factorization.* A normalised entire preparation
+$`F = P \cdot G` at {lean}`c` in degree {lean}`d` gives $`F = e \cdot (a^{-1} \cdot P)` for the
+leading coefficient $`a` of {lean}`P`, with $`e = a \cdot G` a unit of the ring of series restricted
+at {lean}`c` and $`a^{-1} \cdot P` monic of degree {lean}`d`. This is the converse of
+{name}`TauCeti.PowerSeries.IsEntirePreparation.eq_smul_and_smul_eq`. -/
 theorem IsEntirePreparation.exists_isUnit_isMonicOfDegree_mul_eq
     (h : IsEntirePreparation c d F P G) :
     ∃ e : IsRestricted.subring (R := R) c, IsUnit e ∧
@@ -154,9 +162,9 @@ theorem IsEntirePreparation.exists_isUnit_isMonicOfDegree_mul_eq
   rw [h.eq_mul, mul_mul_mul_comm, ← map_mul, Ring.mul_inverse_cancel _ ha, map_one, one_mul,
     mul_comm]
 
-/-- **Uniqueness of the normalised entire preparation.** Over an ultrametric normed commutative
-ring, a series multiplicatively distinguished of degree `d` at a positive radius `c` has at most
-one normalised entire preparation at `c` in degree `d`. -/
+/-- *Uniqueness of the normalised entire preparation.* Over an ultrametric normed commutative ring,
+a series multiplicatively distinguished of degree {lean}`d` at a positive radius {lean}`c` has at
+most one normalised entire preparation at {lean}`c` in degree {lean}`d`. -/
 theorem IsEntirePreparation.unique (h : IsEntirePreparation c d F P G)
     (h' : IsEntirePreparation c d F P' G') (hF : IsMulDistinguished c d F) (hc : 0 < c) :
     P = P' ∧ G = G' := by
@@ -165,10 +173,10 @@ theorem IsEntirePreparation.unique (h : IsEntirePreparation c d F P G)
     h'.coeff_zero_eq_one h.isUnit h'.isUnit h.eq_mul h'.eq_mul
   exact ⟨hP, congrArg Subtype.val hG⟩
 
-/-- A normalised entire preparation at the radius `c` is one at every radius `c'` with
-`|c'| ≤ |c|`. Together with `TauCeti.PowerSeries.IsEntirePreparation.unique`, the normalised
-preparations of `F` at two nested radii, at which `F` is multiplicatively distinguished of the
-same degree, agree. -/
+/-- A normalised entire preparation at the radius {lean}`c` is one at every radius {lean}`c'` with
+$`|c'| \le |c|`. Together with {name}`TauCeti.PowerSeries.IsEntirePreparation.unique`, the
+normalised preparations of {lean}`F` at two nested radii, at which {lean}`F` is multiplicatively
+distinguished of the same degree, agree. -/
 theorem IsEntirePreparation.mono (h : IsEntirePreparation c d F P G) (hc' : |c'| ≤ |c|) :
     IsEntirePreparation c' d F P G :=
   { h with isUnit := h.isUnit.map (Subring.inclusion (isRestrictedSubring_le_of_abs_le hc')) }
@@ -195,11 +203,11 @@ theorem IsEntirePreparation.map {S : Type*} [NormedCommRing S] [IsUltrametricDis
   · simpa only [map_mul, Polynomial.polynomial_map_coe] using
       congrArg (PowerSeries.map φ) h.eq_mul
 
-/-- **Normalised preparation of entire series.** Over a complete ultrametric normed commutative
-ring, an entire series `F` with `F(0) = 1` which is multiplicatively distinguished of degree `d`
-at a positive radius `c` is `P * G`, with `P` a polynomial of degree `d` whose leading
-coefficient is a unit, `G` entire and a unit of the ring of series restricted at `c`, and
-`P(0) = G(0) = 1`. -/
+/-- *Normalised preparation of entire series.* Over a complete ultrametric normed commutative ring,
+an entire series {lean}`F` with $`F(0) = 1` which is multiplicatively distinguished of degree
+{lean}`d` at a positive radius {lean}`c` is $`P \cdot G`, with $`P` a polynomial of degree {lean}`d`
+whose leading coefficient is a unit, $`G` entire and a unit of the ring of series restricted at
+{lean}`c`, and $`P(0) = G(0) = 1`. -/
 theorem IsMulDistinguished.exists_isEntirePreparation [CompleteSpace R]
     (hF : IsMulDistinguished c d F) (hc : 0 < c) (hFe : F.IsEntire) (hF0 : constantCoeff F = 1) :
     ∃ (P : Polynomial R) (G : R⟦X⟧), IsEntirePreparation c d F P G := by
@@ -219,10 +227,10 @@ theorem IsMulDistinguished.exists_isEntirePreparation [CompleteSpace R]
       isUnit := hU
       eq_mul := hPU }⟩
 
-/-- **Normalised preparation of entire series**, in its unique-existence form: over a complete
-ultrametric normed commutative ring, an entire series with constant coefficient `1` which is
-multiplicatively distinguished of degree `d` at a positive radius `c` has exactly one normalised
-entire preparation at `c` in degree `d`. -/
+/-- *Normalised preparation of entire series*, in its unique-existence form: over a complete
+ultrametric normed commutative ring, an entire series with constant coefficient $`1` which is
+multiplicatively distinguished of degree {lean}`d` at a positive radius {lean}`c` has exactly one
+normalised entire preparation at {lean}`c` in degree {lean}`d`. -/
 theorem IsMulDistinguished.existsUnique_isEntirePreparation [CompleteSpace R]
     (hF : IsMulDistinguished c d F) (hc : 0 < c) (hFe : F.IsEntire) (hF0 : constantCoeff F = 1) :
     ∃! PG : Polynomial R × R⟦X⟧, IsEntirePreparation c d F PG.1 PG.2 := by
@@ -231,10 +239,10 @@ theorem IsMulDistinguished.existsUnique_isEntirePreparation [CompleteSpace R]
   obtain ⟨hP, hG⟩ := h'.unique h hF hc
   exact Prod.ext hP hG
 
-/-- **The factors of a normalised entire preparation are coprime.** Over a complete ultrametric
-normed commutative ring, if `F = P * G` is a normalised entire preparation at `c > 0` and `F` is
-multiplicatively distinguished of degree `d` at `c`, then `P` and `G` are coprime in the ring of
-entire series. -/
+/-- *The factors of a normalised entire preparation are coprime.* Over a complete ultrametric normed
+commutative ring, if $`F = P \cdot G` is a normalised entire preparation at $`c > 0` and {lean}`F`
+is multiplicatively distinguished of degree {lean}`d` at {lean}`c`, then {lean}`P` and {lean}`G` are
+coprime in the ring of entire series. -/
 theorem IsEntirePreparation.isCoprime [CompleteSpace R] (h : IsEntirePreparation c d F P G)
     (hF : IsMulDistinguished c d F) (hc : 0 < c) :
     IsCoprime (IsEntire.polynomialHom P) ⟨G, IsEntire.mem_subring.mpr h.isEntire⟩ := by
@@ -258,10 +266,10 @@ theorem IsEntirePreparation.isCoprime [CompleteSpace R] (h : IsEntirePreparation
   rw [hP, Polynomial.coe_smul, smul_mul_smul_comm, h.isUnit_leadingCoeff.val_inv_mul, one_smul]
   linear_combination hωGq
 
-/-- **Coprime factors of the polynomial factor.** Over a complete ultrametric normed commutative
-ring, let `F = P * G` be a normalised entire preparation at `c > 0`, with `F` multiplicatively
-distinguished of degree `d` at `c`. If `P = g * a` with `g` and `a` coprime polynomials, then `g`
-is coprime to `a * G` in the ring of entire series. -/
+/-- *Coprime factors of the polynomial factor.* Over a complete ultrametric normed commutative ring,
+let $`F = P \cdot G` be a normalised entire preparation at $`c > 0`, with {lean}`F` multiplicatively
+distinguished of degree {lean}`d` at {lean}`c`. If $`P = g \cdot a` with {lean}`g` and {lean}`a`
+coprime polynomials, then {lean}`g` is coprime to $`a \cdot G` in the ring of entire series. -/
 theorem IsEntirePreparation.isCoprime_of_isCoprime_mul_eq [CompleteSpace R]
     (h : IsEntirePreparation c d F P G) (hF : IsMulDistinguished c d F) (hc : 0 < c)
     {g a : Polynomial R} (hga : IsCoprime g a) (hgaP : g * a = P) :
@@ -272,10 +280,11 @@ theorem IsEntirePreparation.isCoprime_of_isCoprime_mul_eq [CompleteSpace R]
     ((h.isCoprime hF hc).of_isCoprime_of_dvd_left (map_dvd _ ⟨a, hgaP.symm⟩)) using 1
   exact Subtype.ext (by simp)
 
-/-- **Nested normalised preparations.** Over an ultrametric normed commutative ring with
-multiplicative norm, let `F` be distinguished of degree `d` at a positive radius `c ≤ c'`. Then the
-polynomial factor of a normalised entire preparation of `F` at `c` in degree `d` divides the
-polynomial factor of any normalised entire preparation of `F` at `c'`. -/
+/-- *Nested normalised preparations.* Over an ultrametric normed commutative ring with
+multiplicative norm, let {lean}`F` be distinguished of degree {lean}`d` at a positive radius
+$`c \le c'`. Then the polynomial factor of a normalised entire preparation of {lean}`F` at {lean}`c`
+in degree {lean}`d` divides the polynomial factor of any normalised entire preparation of {lean}`F`
+at {lean}`c'`. -/
 theorem IsEntirePreparation.dvd_of_le [NormMulClass R] {d' : ℕ}
     (h : IsEntirePreparation c d F P G) (h' : IsEntirePreparation c' d' F P' G')
     (hF : IsDistinguished c d F) (hc : 0 < c) (hcc' : c ≤ c') : P ∣ P' := by

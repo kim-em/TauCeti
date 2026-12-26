@@ -13,39 +13,47 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.RingTheory.Polynomial.Jacobi.Derivative
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gegenbauer polynomials
 
-The Gegenbauer (ultraspherical) polynomial `Polynomial.gegenbauer lam n` is defined over any
-commutative `ℚ`-algebra by the explicit sum
+The Gegenbauer (ultraspherical) polynomial {forward}`Polynomial.gegenbauer` applied to
+$`\operatorname{lam}` and $`n` is defined over any commutative $`\mathbb{Q}`-algebra by the explicit
+sum
 
-`Cₙ^{(λ)}(X) = ∑_{k ≤ n/2} (-1)^k (λ)_{n-k} (2X)^{n-2k} / (k! (n-2k)!)`.
+$`C_n^{(\lambda)}(X) = \sum_{k \le n/2} \frac{(-1)^k (\lambda)_{n-k} (2X)^{n-2k}}{k!\,(n-2k)!}`.
 
-Here `(λ)_j` is a rising factorial and rational factors act through the algebra structure.
-In particular the definition makes sense even when the parameter causes the degree to drop.
-We prove the coefficient and degree formulas, including the exact degree throughout the real
-orthogonality range `-1/2 < λ`, `λ ≠ 0`, and the vanishing at `λ = 0` in positive degree.
+Here $`(\lambda)_j` is a rising factorial and rational factors act through the algebra structure. In
+particular the definition makes sense even when the parameter causes the degree to drop. We prove
+the coefficient and degree formulas, including the exact degree throughout the real orthogonality
+range $`-1/2 < \lambda`, $`\lambda \ne 0`, and the vanishing at $`\lambda = 0` in positive degree.
 These degree formulas allow the family to be used in polynomial completeness arguments.
 
-We also prove the derivative formula `d/dX C_{n+1}^{(λ)} = 2λ C_n^{(λ+1)}`
-(`Polynomial.derivative_gegenbauer`) and its iterates, the value `C_n^{(λ)}(1) = (2λ)_n / n!`
-(`Polynomial.eval_one_gegenbauer`), from the identity `X C_{n+1}' = (n + 1) C_{n+1} + C_n'`, and
-the expansion about `1`,
-`C_n^{(λ)}(1 + u) = ∑_{k ≤ n} 2^k (λ)_k (2λ + 2k)_{n-k} uᵏ / (k! (n - k)!)`
-(`Polynomial.eval_one_add_gegenbauer`), the Taylor expansion of `C_n^{(λ)}` at `1`, which is the
-hypergeometric form `C_n^{(λ)}(x) = (2λ)_n / n! ₂F₁(-n, n + 2λ; λ + 1/2; (1 - x)/2)` with the
-Pochhammer symbols multiplied out.
+We also prove the derivative formula
+$`\frac{d}{dX} C_{n+1}^{(\lambda)} = 2\lambda C_n^{(\lambda+1)}`
+({forward}`Polynomial.derivative_gegenbauer`) and its iterates, the value
+$`C_n^{(\lambda)}(1) = (2\lambda)_n / n!` ({forward}`Polynomial.eval_one_gegenbauer`), from the
+identity $`X C_{n+1}' = (n + 1) C_{n+1} + C_n'`, and the expansion about $`1`,
+$`C_n^{(\lambda)}(1 + u) = \sum_{k \le n} \frac{2^k (\lambda)_k (2\lambda + 2k)_{n-k} u^k}{k!\,(n - k)!}`
+({forward}`Polynomial.eval_one_add_gegenbauer`), the Taylor expansion of $`C_n^{(\lambda)}` at $`1`,
+which is the hypergeometric form
+$`C_n^{(\lambda)}(x) = \frac{(2\lambda)_n}{n!} \, {}_2F_1(-n, n + 2\lambda; \lambda + 1/2; (1 - x)/2)`
+with the Pochhammer symbols multiplied out.
 
 The comparison with symmetric Jacobi polynomials
-(`Polynomial.ascPochhammer_smeval_smul_gegenbauer`, DLMF 18.7.1) holds even when the
-normalizing factors are zero divisors. As in `Polynomial.jacobi_succ_contiguous_right`,
-we compare derivatives and values at `1`. Over a field, `Polynomial.gegenbauer_eq_smul_jacobi`
-gives the usual quotient whenever the denominator is nonzero.
+({forward}`Polynomial.ascPochhammer_smeval_smul_gegenbauer`, DLMF 18.7.1) holds even when the
+normalizing factors are zero divisors. As in
+{name (scope := "TauCeti.RingTheory.Polynomial.Jacobi.Recurrence")}`Polynomial.jacobi_succ_contiguous_right`,
+we compare derivatives and values at $`1`. Over a field,
+{forward}`Polynomial.gegenbauer_eq_smul_jacobi` gives the usual quotient whenever the denominator is
+nonzero.
 
 Reference: NIST Digital Library of Mathematical Functions, equation 18.5.10 (the sum),
-Table 18.3.1 (the leading coefficient), Table 18.6.1 (the value at `1`), 18.9.19 (the derivative)
-and 18.5.9 (the hypergeometric form), <https://dlmf.nist.gov/18>.
+Table 18.3.1 (the leading coefficient), Table 18.6.1 (the value at $`1`), 18.9.19 (the derivative)
+and 18.5.9 (the hypergeometric form), {url}`https://dlmf.nist.gov/18`.
 -/
 
 public section
@@ -58,21 +66,22 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- The Gegenbauer polynomial `Cₙ^{(λ)}`, defined by its explicit sum (DLMF 18.5.10).
-The factorial denominators are inverted in `ℚ`; no parameter-dependent division is used. -/
+/-- The Gegenbauer polynomial $`C_n^{(\lambda)}`, defined by its explicit sum (DLMF 18.5.10). The
+factorial denominators are inverted in $`\mathbb{Q}`; no parameter-dependent division is used. -/
 noncomputable def gegenbauer (lam : R) (n : ℕ) : R[X] :=
   ∑ k ∈ range (n / 2 + 1),
     ((-1 : R) ^ k * (((1 : ℚ) / (k.factorial * (n - 2 * k).factorial)) •
       (ascPochhammer R (n - k)).smeval lam)) • (C 2 * X) ^ (n - 2 * k)
 
-/-- The explicit sum defining the Gegenbauer polynomial, with factorial denominators in `ℚ`. -/
+/-- The explicit sum defining the Gegenbauer polynomial, with factorial denominators in
+$`\mathbb{Q}`. -/
 theorem gegenbauer_def (lam : R) (n : ℕ) :
     gegenbauer lam n = ∑ k ∈ range (n / 2 + 1),
       ((-1 : R) ^ k * (((1 : ℚ) / (k.factorial * (n - 2 * k).factorial)) •
         (ascPochhammer R (n - k)).smeval lam)) • (C 2 * X) ^ (n - 2 * k) := by
   rw [gegenbauer]
 
-/-- Each summand in the Gegenbauer polynomial contributes only to degree `n - 2*k`. -/
+/-- Each summand in the Gegenbauer polynomial contributes only to degree $`n - 2\cdot k`. -/
 private theorem coeff_gegenbauer_sum (lam : R) (n m : ℕ) :
     (gegenbauer lam n).coeff m = ∑ k ∈ range (n / 2 + 1),
       if m = n - 2 * k then
@@ -82,8 +91,8 @@ private theorem coeff_gegenbauer_sum (lam : R) (n m : ℕ) :
   simp only [gegenbauer, finsetSum_coeff, AddMonoidAlgebra.coeff_smul_apply, mul_pow,
     ← C_pow, coeff_C_mul_X_pow, smul_eq_mul, mul_ite, mul_zero]
 
-/-- The coefficient of `X^(n-2*k)` in `Cₙ^{(λ)}` is
-`(-1)^k 2^(n-2*k) (λ)_{n-k} / (k! (n-2*k)!)`. -/
+/-- The coefficient of $`X^{n-2\cdot k}` in $`C_n^{(\lambda)}` is
+$`(-1)^k 2^{n-2k} (\lambda)_{n-k} / (k!\,(n-2k)!)`. -/
 theorem coeff_gegenbauer (lam : R) {n k : ℕ} (hk : k ≤ n / 2) :
     (gegenbauer lam n).coeff (n - 2 * k) =
       (-1 : R) ^ k * (((2 : ℚ) ^ (n - 2 * k) /
@@ -124,34 +133,35 @@ theorem natDegree_gegenbauer_le (lam : R) (n : ℕ) : (gegenbauer lam n).natDegr
 theorem degree_gegenbauer_le (lam : R) (n : ℕ) : (gegenbauer lam n).degree ≤ n :=
   degree_le_of_natDegree_le (natDegree_gegenbauer_le lam n)
 
-/-- The coefficient of `X^n` in `Cₙ^{(λ)}` is `2^n (λ)_n / n!` (DLMF Table 18.3.1). -/
+/-- The coefficient of $`X^n` in $`C_n^{(\lambda)}` is $`2^n (\lambda)_n / n!` (DLMF Table 18.3.1).
+-/
 @[simp]
 theorem coeff_gegenbauer_self (lam : R) (n : ℕ) :
     (gegenbauer lam n).coeff n =
       ((2 : ℚ) ^ n / n.factorial) • (ascPochhammer R n).smeval lam := by
   simpa using coeff_gegenbauer lam (n := n) (k := 0) (Nat.zero_le _)
 
-/-- `Cₙ^{(λ)}` has degree `n` when `(λ)_n` is nonzero. -/
+/-- $`C_n^{(\lambda)}` has degree {lean}`n` when $`(\lambda)_n` is nonzero. -/
 theorem degree_gegenbauer (lam : R) (n : ℕ)
     (h : (ascPochhammer R n).smeval lam ≠ 0) : (gegenbauer lam n).degree = n := by
   apply degree_eq_of_le_of_coeff_ne_zero (degree_gegenbauer_le lam n)
   rw [coeff_gegenbauer_self]
   exact smul_ne_zero (by positivity) h
 
-/-- `Cₙ^{(λ)}` has natural degree `n` when `(λ)_n` is nonzero. -/
+/-- $`C_n^{(\lambda)}` has natural degree {lean}`n` when $`(\lambda)_n` is nonzero. -/
 theorem natDegree_gegenbauer (lam : R) (n : ℕ)
     (h : (ascPochhammer R n).smeval lam ≠ 0) : (gegenbauer lam n).natDegree = n :=
   natDegree_eq_of_degree_eq_some (degree_gegenbauer lam n h)
 
-/-- The leading coefficient of a nondegenerate Gegenbauer polynomial is `2^n (λ)_n / n!`. -/
+/-- The leading coefficient of a nondegenerate Gegenbauer polynomial is $`2^n (\lambda)_n / n!`. -/
 theorem leadingCoeff_gegenbauer (lam : R) (n : ℕ)
     (h : (ascPochhammer R n).smeval lam ≠ 0) :
     (gegenbauer lam n).leadingCoeff =
       ((2 : ℚ) ^ n / n.factorial) • (ascPochhammer R n).smeval lam := by
   rw [leadingCoeff, natDegree_gegenbauer lam n h, coeff_gegenbauer_self]
 
-/-- For real `λ > -1`, excluding zero, the Gegenbauer polynomial has degree `n`.
-This includes the orthogonality range `-1/2 < λ`.
+/-- For real $`\lambda > -1`, excluding zero, the Gegenbauer polynomial has degree {lean}`n`.
+This includes the orthogonality range $`-1/2 < \lambda`.
 The exclusion of zero is necessary, since all positive-index polynomials vanish there. -/
 theorem degree_gegenbauer_real {lam : ℝ} (hlam : -1 < lam) (h0 : lam ≠ 0)
     (n : ℕ) : (gegenbauer lam n).degree = n := by
@@ -165,17 +175,17 @@ theorem degree_gegenbauer_real {lam : ℝ} (hlam : -1 < lam) (h0 : lam ≠ 0)
       exact_mod_cast Nat.succ_le_succ (Nat.zero_le k)
     linarith
 
-/-- The degree-zero Gegenbauer polynomial is `1`, including at parameter zero. -/
+/-- The degree-zero Gegenbauer polynomial is $`1`, including at parameter zero. -/
 @[simp]
 theorem gegenbauer_zero (lam : R) : gegenbauer lam 0 = 1 := by
   simp [gegenbauer]
 
-/-- The first Gegenbauer polynomial is `2λX`. -/
+/-- The first Gegenbauer polynomial is $`2\lambda X`. -/
 @[simp]
 theorem gegenbauer_one (lam : R) : gegenbauer lam 1 = C (2 * lam) * X := by
   simp [gegenbauer, smul_eq_C_mul, mul_left_comm, mul_assoc]
 
-/-- The second Gegenbauer polynomial is `2λ(λ+1)X² - λ`. -/
+/-- The second Gegenbauer polynomial is $`2\lambda(\lambda+1)X^2 - \lambda`. -/
 theorem gegenbauer_two (lam : R) :
     gegenbauer lam 2 = C (2 * lam * (lam + 1)) * X ^ 2 - C lam := by
   have hq : algebraMap ℚ R ((2 : ℚ)⁻¹) * 2 = 1 := by
@@ -204,7 +214,8 @@ theorem gegenbauer_zero_left {n : ℕ} (hn : n ≠ 0) : gegenbauer (0 : R) n = 0
     omega
   simp [← eval_eq_smeval, hnk]
 
-/-- `coeff_gegenbauer` indexed by the coefficient `j` and the step `k` down from the top. -/
+/-- {name}`coeff_gegenbauer` indexed by the coefficient {lean}`j` and the step {lean}`k` down from
+the top. -/
 private theorem coeff_gegenbauer_add_two_mul (lam : R) (j k : ℕ) :
     (gegenbauer lam (j + 2 * k)).coeff j =
       (-1 : R) ^ k * (((2 : ℚ) ^ j / (k ! * j !)) • (ascPochhammer R (j + k)).eval lam) := by
@@ -212,15 +223,15 @@ private theorem coeff_gegenbauer_add_two_mul (lam : R) (j k : ℕ) :
   rwa [show j + 2 * k - 2 * k = j by omega, show j + 2 * k - k = j + k by omega,
     ← eval_eq_smeval] at h
 
-/-- The coefficient of `Xᵐ` in `Cₙ^{(λ)}` vanishes unless `n = m + 2k` for some `k`. -/
+/-- The coefficient of $`X^m` in $`C_n^{(\lambda)}` vanishes unless $`n = m + 2k` for some $`k`. -/
 private theorem coeff_gegenbauer_eq_zero_of_forall (lam : R) {n m : ℕ}
     (h : ∀ k, n ≠ m + 2 * k) : (gegenbauer lam n).coeff m = 0 := by
   rcases lt_or_ge n m with hnm | hmn
   · exact coeff_gegenbauer_of_lt lam hnm
   · exact coeff_gegenbauer_eq_zero_of_mod_two_ne lam fun hp ↦ h ((n - m) / 2) (by omega)
 
-/-- **Derivative** of a Gegenbauer polynomial: `d/dX C_{n+1}^{(λ)} = 2λ C_n^{(λ+1)}`
-(DLMF 18.9.19). -/
+/-- *Derivative* of a Gegenbauer polynomial:
+$`\frac{d}{dX} C_{n+1}^{(\lambda)} = 2\lambda C_n^{(\lambda+1)}` (DLMF 18.9.19). -/
 @[simp]
 theorem derivative_gegenbauer (lam : R) (n : ℕ) :
     derivative (gegenbauer lam (n + 1)) = C (2 * lam) * gegenbauer (lam + 1) n := by
@@ -246,7 +257,7 @@ theorem derivative_gegenbauer (lam : R) (n : ℕ) :
     rw [coeff_gegenbauer_eq_zero_of_forall lam (fun k hk ↦ h k (by omega)),
       coeff_gegenbauer_eq_zero_of_forall (lam + 1) h, zero_mul, mul_zero]
 
-/-- The Euler-type identity `X C_{n+1}' = (n + 1) C_{n+1} + C_n'`. -/
+/-- The Euler-type identity $`X C_{n+1}' = (n + 1) C_{n+1} + C_n'`. -/
 private theorem X_mul_derivative_gegenbauer (lam : R) (n : ℕ) :
     X * derivative (gegenbauer lam (n + 1)) =
       C ((n : R) + 1) * gegenbauer lam (n + 1) + derivative (gegenbauer lam n) := by
@@ -279,7 +290,7 @@ private theorem X_mul_derivative_gegenbauer (lam : R) (n : ℕ) :
       coeff_gegenbauer_eq_zero_of_forall lam (fun k hk ↦ h (k + 1) (by omega))]
     ring
 
-/-- **Value at one**: `C_n^{(λ)}(1) = (2λ)_n / n!` (DLMF Table 18.6.1). -/
+/-- *Value at one*: $`C_n^{(\lambda)}(1) = (2\lambda)_n / n!` (DLMF Table 18.6.1). -/
 @[simp]
 theorem eval_one_gegenbauer (lam : R) (n : ℕ) :
     (gegenbauer lam n).eval 1 = ((1 : ℚ) / n !) • (ascPochhammer R n).smeval (2 * lam) := by
@@ -315,7 +326,8 @@ theorem eval_one_gegenbauer (lam : R) (n : ℕ) :
     algebraMap ℚ R (1 / ((n : ℚ) + 1 + 1)) * hE + algebraMap ℚ R (1 / ((n : ℚ) + 1 + 1)) *
       (2 * lam) * algebraMap ℚ R (1 / (n ! : ℚ)) * A * h1
 
-/-- **Iterated derivative**: `(d/dX)^k C_{j+k}^{(λ)} = 2^k (λ)_k C_j^{(λ+k)}`. -/
+/-- *Iterated derivative*:
+$`\left(\frac{d}{dX}\right)^k C_{j+k}^{(\lambda)} = 2^k (\lambda)_k C_j^{(\lambda+k)}`. -/
 theorem iterate_derivative_gegenbauer (lam : R) (k j : ℕ) :
     derivative^[k] (gegenbauer lam (j + k)) =
       C (2 ^ k * (ascPochhammer R k).smeval lam) * gegenbauer (lam + k) j := by
@@ -327,8 +339,9 @@ theorem iterate_derivative_gegenbauer (lam : R) (k j : ℕ) :
     push_cast
     ring_nf
 
-/-- **Expansion about one**: `C_n^{(λ)}(1 + u) = ∑_{k ≤ n} 2^k (λ)_k (2λ + 2k)_{n-k} uᵏ /
-(k! (n - k)!)`, the Taylor expansion at `1` (DLMF 18.5.9 in the variable `u = x - 1`). -/
+/-- *Expansion about one*:
+$`C_n^{(\lambda)}(1 + u) = \sum_{k \le n} \frac{2^k (\lambda)_k (2\lambda + 2k)_{n-k} u^k}{k!\,(n - k)!}`,
+the Taylor expansion at $`1` (DLMF 18.5.9 in the variable $`u = x - 1`). -/
 theorem eval_one_add_gegenbauer (lam u : R) (n : ℕ) :
     (gegenbauer lam n).eval (1 + u) = ∑ k ∈ range (n + 1),
       ((1 : ℚ) / (k ! * (n - k)!)) • (2 ^ k * (ascPochhammer R k).smeval lam *

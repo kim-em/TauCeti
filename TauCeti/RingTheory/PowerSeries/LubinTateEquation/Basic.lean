@@ -11,56 +11,64 @@ import Mathlib.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.SubringCoeff
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power series with `Y(π z) = π G(Y)`
+# Power series with $`Y(\pi z) = \pi G(Y)`
 
-Let `π` be an element of a local ring `R` in its maximal ideal, `G = Z + ⋯` a power series over
-`R`, and `Y` a power series without constant term over an `R`-algebra `S` satisfying the
-functional equation `Y(π z) = π G(Y(z))`. In degree `n ≥ 2` the equation reads
-`π (π ^ (n - 1) - 1) Yₙ = π cₙ`, where `cₙ` only involves the coefficients of `Y` below degree `n`
-and those of `G`; as `π ^ (n - 1) - 1` is a unit of `R`, all coefficients of `Y` are integral,
-that is, lie in the image of `R`, as soon as the linear one does
-(`PowerSeries.coeff_mem_range_of_rescale_eq_smul_subst`).
+Let $`\pi` be an element of a local ring $`R` in its maximal ideal, $`G = Z + \cdots` a power series
+over $`R`, and $`Y` a power series without constant term over an $`R`-algebra $`S` satisfying the
+functional equation $`Y(\pi z) = \pi G(Y(z))`. In degree $`n \ge 2` the equation reads
+$`\pi (\pi^{n - 1} - 1) Y_n = \pi c_n`, where $`c_n` only involves the coefficients of $`Y` below
+degree $`n` and those of $`G`; as $`\pi^{n - 1} - 1` is a unit of $`R`, all coefficients of $`Y` are
+integral, that is, lie in the image of $`R`, as soon as the linear one does
+({forward}`PowerSeries.coeff_mem_range_of_rescale_eq_smul_subst`).
 
-If moreover `G ≡ Z - Z ^ q` modulo `π`, then reading the functional equation modulo `π` gives
-`Y - Y ^ q ≡ z` modulo `π` (`PowerSeries.C_dvd_sub_pow_sub_X_of_rescale_eq_smul_subst`). When `π`
-divides a prime `p` and `q` is a power `p ^ f`, `f ≠ 0`, this congruence determines `Y` modulo
-`π`: over a ring of characteristic `p`, the series `∑_{j ≥ 0} X ^ (q ^ j)`
-(`PowerSeries.sumXPowPow`) is the only `S` without constant term with `S - S ^ q = X`, as
-`S ↦ S ^ q` is additive and moves every nonzero term to a higher degree.
+If moreover $`G \equiv Z - Z^q` modulo $`\pi`, then reading the functional equation modulo $`\pi`
+gives $`Y - Y^q \equiv z` modulo $`\pi`
+({forward}`PowerSeries.C_dvd_sub_pow_sub_X_of_rescale_eq_smul_subst`). When $`\pi` divides a prime
+$`p` and $`q` is a power $`p^f`, $`f \ne 0`, this congruence determines $`Y` modulo $`\pi`: over a
+ring of characteristic $`p`, the series $`\sum_{j \ge 0} X^{q^j}`
+({forward}`PowerSeries.sumXPowPow`) is the only $`S` without constant term with $`S - S^q = X`, as
+$`S \mapsto S^q` is additive and moves every nonzero term to a higher degree.
 
-Equations of this shape arise for formal groups of Lubin–Tate type, on which multiplication by
-a uniformiser `π` of a local field with residue field of `q` elements is a series `π Z + ⋯`
-congruent to `Z ^ q` modulo `π`: the results here give the integrality of a parameter `Y` solving
-such an equation, and its reduction modulo `π`.
+Equations of this shape arise for formal groups of Lubin–Tate type, on which multiplication by a
+uniformiser $`\pi` of a local field with residue field of $`q` elements is a series
+$`\pi Z + \cdots` congruent to $`Z^q` modulo $`\pi`: the results here give the integrality of a
+parameter $`Y` solving such an equation, and its reduction modulo $`\pi`.
 
 ## Main definitions
 
-* `PowerSeries.sumXPowPow R q`: the power series `∑_{j ≥ 0} X ^ (q ^ j)`.
+* {forward}`PowerSeries.sumXPowPow` applied to $`R` and $`q`: the power series
+  $`\sum_{j \ge 0} X^{q^j}`.
 
 ## Main results
 
-* `PowerSeries.coeff_mem_range_of_rescale_eq_smul_subst`: a solution of `Y(π z) = π G(Y)` with
-  integral linear coefficient is integral.
-* `PowerSeries.C_dvd_sub_pow_sub_X_of_rescale_eq_smul_subst`: if `G ≡ Z - Z ^ q` modulo `π`, a
-  solution `Y = z + ⋯` satisfies `Y - Y ^ q ≡ z` modulo `π`.
-* `PowerSeries.sumXPowPow_sub_pow`, `PowerSeries.eq_sumXPowPow_of_sub_pow_eq_X`: in
-  characteristic `p` and for `q = p ^ f`, `f ≠ 0`, the series `∑_j X ^ (q ^ j)` is the unique
-  solution without constant term of `S - S ^ q = X`.
-* `PowerSeries.C_dvd_sub_sumXPowPow_of_C_dvd_sub_pow_sub_X`: if `π ∣ p`, a series `S` without
-  constant term with `S - S ^ q ≡ X` modulo `π` is `∑_j X ^ (q ^ j)` modulo `π`.
+* {forward}`PowerSeries.coeff_mem_range_of_rescale_eq_smul_subst`: a solution of
+  $`Y(\pi z) = \pi G(Y)` with integral linear coefficient is integral.
+* {forward}`PowerSeries.C_dvd_sub_pow_sub_X_of_rescale_eq_smul_subst`: if $`G \equiv Z - Z^q` modulo
+  $`\pi`, a solution $`Y = z + \cdots` satisfies $`Y - Y^q \equiv z` modulo $`\pi`.
+* {forward}`PowerSeries.sumXPowPow_sub_pow`, {forward}`PowerSeries.eq_sumXPowPow_of_sub_pow_eq_X`:
+  in characteristic $`p` and for $`q = p^f`, $`f \ne 0`, the series $`\sum_j X^{q^j}` is the unique
+  solution without constant term of $`S - S^q = X`.
+* {forward}`PowerSeries.C_dvd_sub_sumXPowPow_of_C_dvd_sub_pow_sub_X`: if $`\pi \mid p`, a series
+  $`S` without constant term with $`S - S^q \equiv X` modulo $`\pi` is $`\sum_j X^{q^j}` modulo
+  $`\pi`.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal complex multiplication in local fields*, Ann. of Math. 81
-  (1965), 380–387, for the functional equation `Y(π z) = π G(Y)` and the congruence
-  `[π](Z) ≡ Z ^ q`.
-* The formal proof of the generalized Riemann hypothesis at <https://github.com/lsernau/grh-lean>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/CM/FormalGroup/IntegralParameter.lean` (`New.mem_range_seriesToCp_of_rescale_eq`,
-  `New.C_dvd_sub_pow_sub_X_of_rescale_eq`, `New.dvd_coeff_sub_of_C_dvd_sub_pow_sub_X`), for these
-  statements; no code was copied.
+* J. Lubin and J. Tate, _Formal complex multiplication in local fields_, Ann. of Math. 81
+  (1965), 380–387, for the functional equation $`Y(\pi z) = \pi G(Y)` and the congruence
+  $`[\pi](Z) \equiv Z^q`.
+* The formal proof of the generalized Riemann hypothesis at
+  {url}`https://github.com/lsernau/grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  grh/src/Lib/CM/FormalGroup/IntegralParameter.lean (the source's lemma that a series satisfying the
+  rescaling equation lies in the range of its series-to-coefficient map, the source's lemma that the
+  rescaling equation gives divisibility of the difference by a constant, the source's lemma deducing
+  divisibility of the coefficients of the difference from that divisibility), for these statements;
+  no code was copied.
 -/
 
 public section
@@ -73,11 +81,12 @@ section Integrality
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Integrality of a solution of `Y(π z) = π G(Y)`.** Let `π` lie in the maximal ideal of a
-local ring `R`, with image `π` in an `R`-algebra `S` that is not a zero divisor, and let `G` be a
-power series over `R` with linear coefficient `1`. If a power series `Y` over `S` without constant
-term satisfies `Y(π z) = π G(Y)` and its linear coefficient is the image of an element of `R`,
-then so is every coefficient of `Y`. -/
+/-- *Integrality of a solution of $`Y(\pi z) = \pi G(Y)`.* Let {lean}`π` lie in the maximal ideal of
+a local ring {lean}`R`, with image {lean}`π` in an {lean}`R`-algebra {lean}`S` that is not a zero
+divisor, and let {lean}`G` be a power series over {lean}`R` with linear coefficient $`1`. If a power
+series {lean}`Y` over {lean}`S` without constant term satisfies $`Y(\pi z) = \pi G(Y)` and its
+linear coefficient is the image of an element of {lean}`R`, then so is every coefficient of
+{lean}`Y`. -/
 theorem coeff_mem_range_of_rescale_eq_smul_subst [IsLocalRing R] {π : R}
     (hπ : π ∈ IsLocalRing.maximalIdeal R) (hπS : IsLeftRegular (algebraMap R S π)) {G : R⟦X⟧}
     (hG₁ : coeff 1 G = 1) {Y : S⟦X⟧} (hY₀ : constantCoeff Y = 0)
@@ -124,9 +133,9 @@ section Congruence
 
 variable {R : Type*} [CommRing R]
 
-/-- **The congruence `Y - Y ^ q ≡ z` modulo `π`.** Let `π` be a non-zero-divisor of `R` and let
-`G ≡ Z - Z ^ q` modulo `π`. If a power series `Y = z + ⋯` over `R` satisfies
-`Y(π z) = π G(Y)`, then `Y - Y ^ q ≡ z` modulo `π`. -/
+/-- *The congruence $`Y - Y^q \equiv z` modulo {lean}`π`.* Let {lean}`π` be a non-zero-divisor of
+{lean}`R` and let $`G \equiv Z - Z^q` modulo {lean}`π`. If a power series $`Y = z + \cdots` over
+{lean}`R` satisfies $`Y(\pi z) = \pi G(Y)`, then $`Y - Y^q \equiv z` modulo {lean}`π`. -/
 theorem C_dvd_sub_pow_sub_X_of_rescale_eq_smul_subst {π : R} (hπ : IsLeftRegular π) {q : ℕ}
     {G : R⟦X⟧} (hG : C π ∣ G - (X - X ^ q)) {Y : R⟦X⟧} (hY₀ : constantCoeff Y = 0)
     (hY₁ : coeff 1 Y = 1) (h : rescale π Y = π • G.subst Y) : C π ∣ Y - Y ^ q - X := by
@@ -170,8 +179,8 @@ end Congruence
 section CharP
 
 open scoped Classical in
-/-- The power series `∑_{j ≥ 0} X ^ (q ^ j)`, with coefficient `1` in the degrees that are powers
-of `q` and `0` elsewhere. -/
+/-- The power series $`\sum_{j \ge 0} X^{q^j}`, with coefficient $`1` in the degrees that are powers
+of {lean}`q` and $`0` elsewhere. -/
 noncomputable def sumXPowPow (R : Type*) [Semiring R] (q : ℕ) : R⟦X⟧ :=
   mk fun n ↦ if ∃ j, q ^ j = n then 1 else 0
 
@@ -180,7 +189,7 @@ theorem coeff_sumXPowPow {R : Type*} [Semiring R] (q n : ℕ) [Decidable (∃ j,
   rw [sumXPowPow, coeff_mk]
   congr
 
-/-- For `q ≠ 0`, the series `∑_{j ≥ 0} X ^ (q ^ j)` has no constant term. -/
+/-- For $`q \ne 0`, the series $`\sum_{j \ge 0} X^{q^j}` has no constant term. -/
 @[simp]
 theorem constantCoeff_sumXPowPow {R : Type*} [Semiring R] {q : ℕ} (hq : q ≠ 0) :
     constantCoeff (sumXPowPow R q) = 0 := by
@@ -198,8 +207,8 @@ theorem map_sumXPowPow {R S : Type*} [Semiring R] [Semiring S] (φ : R →+* S) 
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [CharP A p]
 
-/-- In characteristic `p`, for `q = p ^ f` with `f ≠ 0`, the series `S = ∑_{j ≥ 0} X ^ (q ^ j)`
-satisfies `S - S ^ q = X`. -/
+/-- In characteristic {lean}`p`, for $`q = p^f` with $`f \ne 0`, the series
+$`S = \sum_{j \ge 0} X^{q^j}` satisfies $`S - S^q = X`. -/
 theorem sumXPowPow_sub_pow {f : ℕ} (hf : f ≠ 0) :
     sumXPowPow A (p ^ f) - sumXPowPow A (p ^ f) ^ p ^ f = X := by
   classical
@@ -225,9 +234,9 @@ theorem sumXPowPow_sub_pow {f : ℕ} (hf : f ≠ 0) :
       exact absurd ⟨j + 1, by rw [pow_succ, hj, Nat.div_mul_cancel hd]⟩ hn
     all_goals exact map_zero _
 
-/-- **Uniqueness of the solution of `S - S ^ q = X`.** In characteristic `p`, for `q = p ^ f`
-with `f ≠ 0`, the series `∑_{j ≥ 0} X ^ (q ^ j)` is the only power series `S` without constant
-term with `S - S ^ q = X`. -/
+/-- *Uniqueness of the solution of $`S - S^q = X`.* In characteristic {lean}`p`, for $`q = p^f`
+with $`f \ne 0`, the series $`\sum_{j \ge 0} X^{q^j}` is the only power series $`S` without constant
+term with $`S - S^q = X`. -/
 theorem eq_sumXPowPow_of_sub_pow_eq_X {f : ℕ} (hf : f ≠ 0) {s : A⟦X⟧}
     (hs₀ : constantCoeff s = 0) (hs : s - s ^ p ^ f = X) : s = sumXPowPow A (p ^ f) := by
   have hp := (Fact.out : p.Prime)
@@ -252,9 +261,10 @@ theorem eq_sumXPowPow_of_sub_pow_eq_X {f : ℕ} (hf : f ≠ 0) {s : A⟦X⟧}
     · rw [ih _ (Nat.div_lt_self hn (by omega)), map_zero, map_zero]
   · exact map_zero _
 
-/-- **The congruence `S ≡ ∑_j X ^ (q ^ j)` modulo `π`.** Let `π` divide the prime `p` in `R`
-and `q = p ^ f` with `f ≠ 0`. If a power series `S` without constant term satisfies
-`S - S ^ q ≡ X` modulo `π`, then `S ≡ ∑_{j ≥ 0} X ^ (q ^ j)` modulo `π`. -/
+/-- *The congruence $`S \equiv \sum_j X^{q^j}` modulo {lean}`π`.* Let {lean}`π` divide the prime
+{lean}`p` in {lean}`R` and $`q = p^f` with $`f \ne 0`. If a power series $`S` without constant term
+satisfies $`S - S^q \equiv X` modulo {lean}`π`, then $`S \equiv \sum_{j \ge 0} X^{q^j}` modulo
+{lean}`π`. -/
 theorem C_dvd_sub_sumXPowPow_of_C_dvd_sub_pow_sub_X {R : Type*} [CommRing R] {π : R}
     (hπ : π ∣ (p : R)) {f : ℕ} (hf : f ≠ 0) {s : R⟦X⟧} (hs₀ : constantCoeff s = 0)
     (hs : C π ∣ s - s ^ p ^ f - X) : C π ∣ s - sumXPowPow R (p ^ f) := by

@@ -9,54 +9,60 @@ public import TauCeti.RingTheory.Polynomial.Resultant.WeightedHomogeneous
 import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.RingTheory.Polynomial.Resultant.FreeMonic
 import TauCeti.RingTheory.Polynomial.Resultant.RootCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic depressed polynomial and its discriminant
 
-The generic depressed polynomial of degree `m` is
-`Xᵐ + a₂ Xᵐ⁻² + a₃ Xᵐ⁻³ + ⋯ + aₘ` over the polynomial ring `R[a₂, …, aₘ]`: the generic monic
-polynomial of degree `m` whose coefficient of `Xᵐ⁻¹` vanishes. The variable `aⱼ` is
-`MvPolynomial.X (j - 2)`, indexed by `Fin (m - 1)`, and carries the weight `j`. These weights
-come from the action `x ↦ t x` of the multiplicative group on the roots, under which `aⱼ` is
-multiplied by `tʲ`.
+The generic depressed polynomial of degree $`m` is $`X^m + a_2 X^{m-2} + a_3 X^{m-3} + \cdots + a_m`
+over the polynomial ring $`R[a_2, \ldots, a_m]`: the generic monic polynomial of degree $`m` whose
+coefficient of $`X^{m-1}` vanishes. The variable $`a_j` is {name}`MvPolynomial.X` applied to
+$`j - 2`, indexed by {forward_lean}`Fin (m - 1)`, and carries the weight $`j`. These weights come
+from the action $`x \mapsto t x` of the multiplicative group on the roots, under which $`a_j` is
+multiplied by $`t^j`.
 
 The discriminant of the generic depressed polynomial is weighted homogeneous of weight
-`m (m - 1)`, over every commutative ring. For `m = 2` it is `-4 a₂`, and for `m = 3` it is
-`-4 a₂³ - 27 a₃²`.
+$`m(m - 1)`, over every commutative ring. For $`m = 2` it is $`-4 a_2`, and for $`m = 3` it is
+$`-4 a_2^3 - 27 a_3^2`.
 
-Over a domain in which `2` is nonzero and `m ≥ 2` is invertible, for instance over a field of
-characteristic `0`, the discriminant is moreover prime. Translating the variable by `cₘ₋₁ / m`
-turns the free monic polynomial `Xᵐ + cₘ₋₁ Xᵐ⁻¹ + ⋯ + c₀` into a depressed polynomial with the
-same discriminant. This gives a ring map from `R[a₂, …, aₘ]` to `R[c₀, …, cₘ₋₁]` carrying the
-depressed discriminant to the discriminant of the free monic polynomial, which is prime
-(`Polynomial.prime_discr_freeMonic`); setting `cₘ₋₁ = 0` is a retraction of that map. The
-hypotheses are needed: in characteristic `3` the discriminant for `m = 3` is `-a₂³`, and in
-characteristic `2` the discriminant for `m = 2` is `0`.
+Over a domain in which $`2` is nonzero and $`m \ge 2` is invertible, for instance over a field of
+characteristic $`0`, the discriminant is moreover prime. Translating the variable by $`c_{m-1} / m`
+turns the free monic polynomial $`X^m + c_{m-1} X^{m-1} + \cdots + c_0` into a depressed polynomial
+with the same discriminant. This gives a ring map from $`R[a_2, \ldots, a_m]` to
+$`R[c_0, \ldots, c_{m-1}]` carrying the depressed discriminant to the discriminant of the free monic
+polynomial, which is prime ({name}`Polynomial.prime_discr_freeMonic`); setting $`c_{m-1} = 0` is a
+retraction of that map. The hypotheses are needed: in characteristic $`3` the discriminant for
+$`m = 3` is $`-a_2^3`, and in characteristic $`2` the discriminant for $`m = 2` is $`0`.
 
 ## Main definitions
 
-* `TauCeti.genericDepressed R m`: the generic depressed polynomial of degree `m` over
-  `R[a₂, …, aₘ]`.
-* `TauCeti.depressedWeight m`: the integer weights of the variables, `aⱼ` having weight `j`.
-* `TauCeti.depressedDiscr R m`: the discriminant of `genericDepressed R m`.
+* {forward}`TauCeti.genericDepressed` applied to $`R` and $`m`: the generic depressed polynomial of
+  degree $`m` over $`R[a_2, \ldots, a_m]`.
+* {forward_lean}`TauCeti.depressedWeight m`: the integer weights of the variables, $`a_j` having
+  weight $`j`.
+* {forward}`TauCeti.depressedDiscr` applied to $`R` and $`m`: the discriminant of
+  {forward}`TauCeti.genericDepressed` applied to $`R` and $`m`.
 
 ## Main results
 
-* `TauCeti.monic_genericDepressed`, `TauCeti.natDegree_genericDepressed`,
-  `TauCeti.degree_genericDepressed`, `TauCeti.nextCoeff_genericDepressed`: the generic depressed
-  polynomial is monic of degree `m` with vanishing subleading coefficient.
-* `TauCeti.map_eval_genericDepressed`: every monic depressed polynomial of degree `m` is a
+* {forward}`TauCeti.monic_genericDepressed`, {forward}`TauCeti.natDegree_genericDepressed`,
+  {forward}`TauCeti.degree_genericDepressed`, {forward}`TauCeti.nextCoeff_genericDepressed`: the
+  generic depressed polynomial is monic of degree $`m` with vanishing subleading coefficient.
+* {forward}`TauCeti.map_eval_genericDepressed`: every monic depressed polynomial of degree $`m` is a
   specialization of the generic one.
-* `TauCeti.discr_genericDepressed`: `depressedDiscr R m` is the discriminant of
-  `genericDepressed R m`.
-* `TauCeti.depressedDiscr_mem`: the discriminant is weighted homogeneous of weight `m (m - 1)`.
-* `TauCeti.depressedDiscr_three_mem_four_six`: for `m = 3` and the doubled weights `4, 6` of the
-  short Weierstrass equation, the discriminant `-4 a³ - 27 b²` has weight `12`.
-* `TauCeti.map_depressedDiscr`: the discriminant commutes with changing the coefficients.
-* `TauCeti.depressedDiscr_prime`: over a domain in which `2 ≠ 0` and `m` is invertible, the
-  discriminant is prime.
-* `TauCeti.depressedDiscr_two`, `TauCeti.depressedDiscr_three`: the discriminants in degrees `2`
-  and `3`.
+* {forward}`TauCeti.discr_genericDepressed`: {forward}`TauCeti.depressedDiscr` applied to $`R` and
+  $`m` is the discriminant of {forward}`TauCeti.genericDepressed` applied to $`R` and $`m`.
+* {forward}`TauCeti.depressedDiscr_mem`: the discriminant is weighted homogeneous of weight
+  $`m(m - 1)`.
+* {forward}`TauCeti.depressedDiscr_three_mem_four_six`: for $`m = 3` and the doubled weights $`4, 6`
+  of the short Weierstrass equation, the discriminant $`-4 a^3 - 27 b^2` has weight $`12`.
+* {forward}`TauCeti.map_depressedDiscr`: the discriminant commutes with changing the coefficients.
+* {forward}`TauCeti.depressedDiscr_prime`: over a domain in which $`2 \ne 0` and $`m` is invertible,
+  the discriminant is prime.
+* {forward}`TauCeti.depressedDiscr_two`, {forward}`TauCeti.depressedDiscr_three`: the discriminants
+  in degrees $`2` and $`3`.
 -/
 
 public section
@@ -69,13 +75,14 @@ section Semiring
 
 variable (R : Type*) [CommSemiring R] (m : ℕ)
 
-/-- The generic depressed polynomial `Xᵐ + a₂ Xᵐ⁻² + ⋯ + aₘ` of degree `m`, over the polynomial
-ring in the variables `aⱼ = MvPolynomial.X (j - 2)`, `j = 2, …, m`. -/
+/-- The generic depressed polynomial $`X^m + a_2 X^{m-2} + \cdots + a_m` of degree {lean}`m`, over
+the polynomial ring in the variables $`a_j`, the variable {name}`MvPolynomial.X` applied to
+$`j - 2`, $`j = 2, \ldots, m`. -/
 noncomputable def genericDepressed : (MvPolynomial (Fin (m - 1)) R)[X] :=
   X ^ m + ∑ j : Fin (m - 1), C (MvPolynomial.X j) * X ^ (m - 2 - j)
 
-/-- The weights of the variables of `genericDepressed R m`: the variable `j` is `aⱼ₊₂`, of weight
-`j + 2`. -/
+/-- The weights of the variables of {forward}`TauCeti.genericDepressed` applied to $`R` and $`m`:
+the variable $`j` is $`a_{j+2}`, of weight $`j + 2`. -/
 def depressedWeight : Fin (m - 1) → ℤ := fun j ↦ j + 2
 
 @[simp]
@@ -83,8 +90,8 @@ theorem depressedWeight_apply (j : Fin (m - 1)) : depressedWeight m j = j + 2 :=
 
 variable {R m}
 
-/-- The coefficients of the generic depressed polynomial: `1` in degree `m`, the variable
-`aₘ₋ₖ = MvPolynomial.X (m - 2 - k)` in degree `k ≤ m - 2`, and `0` otherwise. -/
+/-- The coefficients of the generic depressed polynomial: $`1` in degree {lean}`m`, the variable
+$`a_{m-k} = X_{m - 2 - k}` in degree $`k \le m - 2`, and $`0` otherwise. -/
 theorem coeff_genericDepressed (k : ℕ) :
     (genericDepressed R m).coeff k =
       if k = m then 1 else if h : k + 2 ≤ m then MvPolynomial.X ⟨m - 2 - k, by omega⟩ else 0 := by
@@ -97,7 +104,8 @@ theorem coeff_genericDepressed (k : ℕ) :
   · exact (zero_add _).trans
       (Finset.sum_eq_zero fun j _ ↦ ite_eq_right (by have := j.isLt; omega))
 
-/-- The variable `aⱼ₊₂` is the coefficient of `Xᵐ⁻²⁻ʲ` in the generic depressed polynomial. -/
+/-- The variable $`a_{j+2}` is the coefficient of $`X^{m-2-j}` in the generic depressed polynomial.
+-/
 @[simp]
 theorem coeff_genericDepressed_sub_two_sub (j : Fin (m - 1)) :
     (genericDepressed R m).coeff (m - 2 - j) = MvPolynomial.X j := by
@@ -109,7 +117,8 @@ theorem coeff_genericDepressed_sub_two_sub (j : Fin (m - 1)) :
   omega
 
 /-- The coefficients of the generic depressed polynomial are weighted homogeneous: the coefficient
-of `Xⁱ` has weight `m - i` for the natural weights `j ↦ j + 2` of `depressedWeight`. -/
+of $`X^i` has weight $`m - i` for the natural weights $`j \mapsto j + 2` of {name}`depressedWeight`.
+-/
 theorem isWeightedHomogeneous_coeff_genericDepressed (i : ℕ) :
     ((genericDepressed R m).coeff i).IsWeightedHomogeneous (fun j : Fin (m - 1) ↦ (j : ℕ) + 2)
       (m - i) := by
@@ -122,7 +131,7 @@ theorem isWeightedHomogeneous_coeff_genericDepressed (i : ℕ) :
     omega
   · exact MvPolynomial.isWeightedHomogeneous_zero R _ _
 
-/-- The lower terms of the generic depressed polynomial have degree less than `m`. -/
+/-- The lower terms of the generic depressed polynomial have degree less than {lean}`m`. -/
 private theorem degree_sum_lt :
     (∑ j : Fin (m - 1), C (MvPolynomial.X j : MvPolynomial (Fin (m - 1)) R) *
       X ^ (m - 2 - j)).degree < (m : WithBot ℕ) := by
@@ -138,13 +147,13 @@ theorem monic_genericDepressed : (genericDepressed R m).Monic := by
   nontriviality R
   exact (monic_X_pow m).add_of_left (by rw [degree_X_pow]; exact degree_sum_lt)
 
-/-- The generic depressed polynomial has degree `m`. -/
+/-- The generic depressed polynomial has degree {lean}`m`. -/
 @[simp]
 theorem natDegree_genericDepressed [Nontrivial R] : (genericDepressed R m).natDegree = m := by
   rw [genericDepressed, natDegree_add_eq_left_of_degree_lt (by rw [degree_X_pow]; exact
     degree_sum_lt), natDegree_X_pow]
 
-/-- The generic depressed polynomial has degree `m`. -/
+/-- The generic depressed polynomial has degree {lean}`m`. -/
 @[simp]
 theorem degree_genericDepressed [Nontrivial R] : (genericDepressed R m).degree = m := by
   rw [degree_eq_natDegree monic_genericDepressed.ne_zero, natDegree_genericDepressed]
@@ -158,9 +167,9 @@ theorem nextCoeff_genericDepressed : (genericDepressed R m).nextCoeff = 0 := by
   · rfl
   rw [coeff_genericDepressed, ite_eq_right (by omega), dite_eq_right (by omega)]
 
-/-- **Universal property of the generic depressed polynomial.** A monic polynomial `p` of degree
-`m` with vanishing subleading coefficient is the specialization of `genericDepressed R m` at
-`aⱼ₊₂ = p.coeff (m - 2 - j)`. -/
+/-- *Universal property of the generic depressed polynomial.* A monic polynomial {lean}`p` of degree
+{lean}`m` with vanishing subleading coefficient is the specialization of
+{lean}`genericDepressed R m` at $`a_{j+2} = \operatorname{coeff}(p, m - 2 - j)`. -/
 theorem map_eval_genericDepressed {p : R[X]} (hp : p.Monic) (hdeg : p.natDegree = m)
     (hnext : p.nextCoeff = 0) :
     (genericDepressed R m).map (MvPolynomial.eval fun j : Fin (m - 1) ↦ p.coeff (m - 2 - j)) =
@@ -179,8 +188,8 @@ theorem map_eval_genericDepressed {p : R[X]} (hp : p.Monic) (hdeg : p.natDegree 
     · rw [nextCoeff, hdeg, ite_eq_right (by omega)] at hnext
       rwa [show k = m - 1 by omega]
 
-/-- Changing the coefficients of the generic depressed polynomial along `φ : R →+* S` gives the
-generic depressed polynomial over `S`. -/
+/-- Changing the coefficients of the generic depressed polynomial along {lean}`φ : R →+* S` gives
+the generic depressed polynomial over {lean}`S`. -/
 @[simp]
 theorem map_genericDepressed {S : Type*} [CommSemiring S] (φ : R →+* S) :
     (genericDepressed R m).map (MvPolynomial.map φ) = genericDepressed S m := by
@@ -192,18 +201,19 @@ section Ring
 
 variable (R : Type*) [CommRing R] (m : ℕ)
 
-/-- The discriminant of the generic depressed polynomial `Xᵐ + a₂ Xᵐ⁻² + ⋯ + aₘ`, a polynomial in
-`a₂, …, aₘ`. -/
+/-- The discriminant of the generic depressed polynomial $`X^m + a_2 X^{m-2} + \cdots + a_m`, a
+polynomial in $`a_2, \ldots, a_m`. -/
 noncomputable def depressedDiscr : MvPolynomial (Fin (m - 1)) R :=
   (genericDepressed R m).discr
 
 variable {R m}
 
-/-- `depressedDiscr R m` is the discriminant of the generic depressed polynomial. -/
+/-- {lean}`depressedDiscr R m` is the discriminant of the generic depressed polynomial. -/
 theorem discr_genericDepressed : (genericDepressed R m).discr = depressedDiscr R m := (rfl)
 
-/-- The discriminant of a monic polynomial `p` of degree `m` with vanishing subleading coefficient
-is `depressedDiscr R m` evaluated at `aⱼ₊₂ = p.coeff (m - 2 - j)`. -/
+/-- The discriminant of a monic polynomial {lean}`p` of degree {lean}`m` with vanishing subleading
+coefficient is {lean}`depressedDiscr R m` evaluated at
+$`a_{j+2} = \operatorname{coeff}(p, m - 2 - j)`. -/
 theorem discr_eq_eval_depressedDiscr {p : R[X]} (hp : p.Monic) (hdeg : p.natDegree = m)
     (hnext : p.nextCoeff = 0) :
     p.discr =
@@ -211,17 +221,17 @@ theorem discr_eq_eval_depressedDiscr {p : R[X]} (hp : p.Monic) (hdeg : p.natDegr
   rw [← discr_genericDepressed, ← monic_genericDepressed.discr_map,
     map_eval_genericDepressed hp hdeg hnext]
 
-/-- Changing the coefficients of the generic depressed discriminant along `φ : R →+* S` gives the
-generic depressed discriminant over `S`. -/
+/-- Changing the coefficients of the generic depressed discriminant along {lean}`φ : R →+* S` gives
+the generic depressed discriminant over {lean}`S`. -/
 @[simp]
 theorem map_depressedDiscr {S : Type*} [CommRing S] (φ : R →+* S) :
     MvPolynomial.map φ (depressedDiscr R m) = depressedDiscr S m := by
   rw [← discr_genericDepressed, ← monic_genericDepressed.discr_map, map_genericDepressed,
     discr_genericDepressed]
 
-/-- **The generic depressed discriminant is prime.** Over a domain in which `2 ≠ 0` and `m ≥ 2` is
-invertible, in particular over a field of characteristic `0`, the discriminant of
-`Xᵐ + a₂ Xᵐ⁻² + ⋯ + aₘ` is a prime element of `R[a₂, …, aₘ]`. -/
+/-- *The generic depressed discriminant is prime.* Over a domain in which $`2 \ne 0` and $`m \ge 2`
+is invertible, in particular over a field of characteristic $`0`, the discriminant of
+$`X^m + a_2 X^{m-2} + \cdots + a_m` is a prime element of $`R[a_2, \ldots, a_m]`. -/
 theorem depressedDiscr_prime [IsDomain R] (h2 : (2 : R) ≠ 0) (hm : IsUnit (m : R))
     (hm2 : 2 ≤ m) : Prime (depressedDiscr R m) := by
   -- Translating the root coordinate by `c / m`, with `c` the subleading coefficient, turns the
@@ -271,9 +281,9 @@ theorem depressedDiscr_prime [IsDomain R] (h2 : (2 : R) ≠ 0) (hm : IsUnit (m :
 
 variable (R m)
 
-/-- **The generic depressed discriminant is isobaric.** The discriminant of
-`Xᵐ + a₂ Xᵐ⁻² + ⋯ + aₘ` is weighted homogeneous of weight `m (m - 1)`, for the weights
-`aⱼ ↦ j`. -/
+/-- *The generic depressed discriminant is isobaric.* The discriminant of
+$`X^m + a_2 X^{m-2} + \cdots + a_m` is weighted homogeneous of weight $`m(m - 1)`, for the weights
+$`a_j \mapsto j`. -/
 theorem depressedDiscr_mem :
     depressedDiscr R m ∈
       MvPolynomial.weightedHomogeneousSubmodule R (depressedWeight m) (m * (m - 1)) := by
@@ -292,8 +302,9 @@ theorem depressedDiscr_mem :
   rw [← discr_genericDepressed, MvPolynomial.mem_weightedHomogeneousSubmodule, ← hw, ← hm]
   exact h.comp_weight _
 
-/-- The discriminant `-4 a³ - 27 b²` of `X³ + a X + b` is weighted homogeneous of weight `12` for
-the weights `4, 6` of `a, b`, those of the short Weierstrass equation `y² = x³ + a x + b`. -/
+/-- The discriminant $`-4 a^3 - 27 b^2` of $`X^3 + a X + b` is weighted homogeneous of weight $`12`
+for the weights $`4, 6` of $`a, b`, those of the short Weierstrass equation $`y^2 = x^3 + a x + b`.
+-/
 theorem depressedDiscr_three_mem_four_six :
     depressedDiscr R 3 ∈
       MvPolynomial.weightedHomogeneousSubmodule R (![4, 6] : Fin 2 → ℤ) 12 := by
@@ -306,14 +317,14 @@ theorem depressedDiscr_three_mem_four_six :
     fin_cases j <;> simp
   · simp
 
-/-- For `m = 2`, the discriminant of `X² + a₂` is `-4 a₂`. -/
+/-- For $`m = 2`, the discriminant of $`X^2 + a_2` is $`-4 a_2`. -/
 theorem depressedDiscr_two : depressedDiscr R 2 = -4 * MvPolynomial.X 0 := by
   nontriviality R
   rw [← discr_genericDepressed, discr_of_degree_eq_two (by rw [degree_genericDepressed,
     Nat.cast_ofNat])]
   simp [genericDepressed]
 
-/-- For `m = 3`, the discriminant of `X³ + a₂ X + a₃` is `-4 a₂³ - 27 a₃²`. -/
+/-- For $`m = 3`, the discriminant of $`X^3 + a_2 X + a_3` is $`-4 a_2^3 - 27 a_3^2`. -/
 theorem depressedDiscr_three :
     depressedDiscr R 3 = -4 * MvPolynomial.X 0 ^ 3 - 27 * MvPolynomial.X 1 ^ 2 := by
   nontriviality R

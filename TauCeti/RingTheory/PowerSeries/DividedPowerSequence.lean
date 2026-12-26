@@ -7,26 +7,31 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Data.Nat.Choose.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series whose coefficients multiply like divided powers
 
-A sequence `(γₙ)` in a semiring multiplies like divided powers when
-`γₘ * γₙ = (m + n).choose m • γₘ₊ₙ` for all `m` and `n`; these are the multiplication relations
-of a divided power structure, and the coefficients of `exp(a X) = ∑ (aⁿ / n!) Xⁿ` satisfy them
-over a `ℚ`-algebra. This file proves that the power series whose coefficients multiply like
-divided powers are closed under multiplication, provided the coefficients of the two factors
-commute with each other (automatic over a commutative semiring). The proof is the Vandermonde
-identity `Nat.add_choose_eq`, and divides by no factorial.
+A sequence $`(\gamma_n)` in a semiring multiplies like divided powers when
+$`\gamma_m \gamma_n = \binom{m+n}{m} \gamma_{m+n}` for all $`m` and $`n`; these are the
+multiplication relations of a divided power structure, and the coefficients of
+$`\exp(a X) = \sum (a^n / n!) X^n` satisfy them over a $`\mathbb{Q}`-algebra. This file proves that
+the power series whose coefficients multiply like divided powers are closed under multiplication,
+provided the coefficients of the two factors commute with each other (automatic over a commutative
+semiring). The proof is the Vandermonde identity {name}`Nat.add_choose_eq`, and divides by no
+factorial.
 
-This closure is what makes the divided-power exponential `∑ₙ γₙ(x) Xⁿ` of a sum of elements
-satisfy the multiplication relations again, as in the base change of divided power algebras.
+This closure is what makes the divided-power exponential $`\sum_n \gamma_n(x) X^n` of a sum of
+elements satisfy the multiplication relations again, as in the base change of divided power
+algebras.
 
 ## Main declarations
 
-* `PowerSeries.coeff_mul_coeff_mul_eq_choose_nsmul`: if the coefficients of `f` and of `g`
-  multiply like divided powers and commute with each other, then those of `f * g` multiply like
-  divided powers.
+* {forward}`PowerSeries.coeff_mul_coeff_mul_eq_choose_nsmul`: if the coefficients of $`f` and of
+  $`g` multiply like divided powers and commute with each other, then those of $`f \cdot g` multiply
+  like divided powers.
 -/
 
 public section
@@ -37,9 +42,10 @@ open Finset
 
 variable {A : Type*} [Semiring A]
 
-/-- If the coefficients of `f` and of `g` multiply like divided powers, that is
-`fₘ * fₙ = (m + n).choose m • fₘ₊ₙ` and likewise for `g`, and every coefficient of `f` commutes
-with every coefficient of `g`, then the coefficients of `f * g` multiply like divided powers. -/
+/-- If the coefficients of {lean}`f` and of {lean}`g` multiply like divided powers, that is
+$`f_m f_n = \binom{m+n}{m} f_{m+n}` and likewise for {lean}`g`, and every coefficient of {lean}`f`
+commutes with every coefficient of {lean}`g`, then the coefficients of $`f \cdot g` multiply like
+divided powers. -/
 theorem coeff_mul_coeff_mul_eq_choose_nsmul {f g : A⟦X⟧}
     (hf : ∀ m n, coeff m f * coeff n f = (m + n).choose m • coeff (m + n) f)
     (hg : ∀ m n, coeff m g * coeff n g = (m + n).choose m • coeff (m + n) g)

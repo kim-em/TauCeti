@@ -18,91 +18,107 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coleman's finite spectral transform
 
-Let `R` be a commutative ring, `P B : R[X]` with `P.coeff 0 = 1`, `P.natDegree ≤ n` and
-`B.natDegree ≤ m`. Coleman's transform of rank `n` is the polynomial
+Let $`R` be a commutative ring, $`P, B \in R[X]` with $`\operatorname{coeff}(P, 0) = 1`,
+$`\operatorname{natDegree}(P) \le n` and $`\operatorname{natDegree}(B) \le m`. Coleman's transform
+of rank $`n` is the polynomial
 
-`D_(n,m)(B, P)(T) = Res_X (reflect n P (X), 1 - T B(X))`,
+$`D_{n,m}(B, P)(T) = \operatorname{Res}_X(\operatorname{reflect}(n, P)(X), 1 - T B(X))`,
 
-a resultant over `R[T]` with the degree bounds `n` and `m` (`Polynomial.colemanDBounded`).
-If `P = ∏ (1 - αᵢ T)` is a product of `n` linear factors, then `reflect n P = ∏ (X - αᵢ)` and
-`D_(n,m)(B, P) = ∏ (1 - B(αᵢ) T)` (`Polynomial.colemanDBounded_prod_one_sub_C_mul_X`). For
-`P = det (1 - T A)` with `A` an `n × n` matrix over any commutative ring, the transform computes
-`det (1 - T B(A))` from `P` alone, without access to `A` or to its eigenvalues
-(`Matrix.colemanDBounded_charpolyRev`). This is the polynomial form of the spectral mapping
-for Fredholm determinants of compact operators.
+a resultant over $`R[T]` with the degree bounds $`n` and $`m`
+({forward}`Polynomial.colemanDBounded`). If $`P = \prod (1 - \alpha_i T)` is a product of $`n`
+linear factors, then $`\operatorname{reflect}(n, P) = \prod (X - \alpha_i)` and
+$`D_{n,m}(B, P) = \prod (1 - B(\alpha_i) T)`
+({forward}`Polynomial.colemanDBounded_prod_one_sub_C_mul_X`). For $`P = \det(1 - T(A))` with $`A` an
+$`n \times n` matrix over any commutative ring, the transform computes $`\det(1 - T B(A))` from $`P`
+alone, without access to $`A` or to its eigenvalues ({forward}`Matrix.colemanDBounded_charpolyRev`).
+This is the polynomial form of the spectral mapping for Fredholm determinants of compact operators.
 
-The rank is part of the data. The reversal is taken in the specified degree `n`, not in the
-actual degree of `P`, so that zero eigenvalues are kept: raising the rank by one multiplies by
-the factor `1 - B(0) T` of a new zero eigenvalue (`Polynomial.colemanDBounded_succ`). The rank is
-therefore irrelevant when `B(0) = 0` (`Polynomial.colemanDBounded_add_of_coeff_zero`), and the
-minimal-rank transform `Polynomial.colemanD` then agrees with every bounded one
-(`Polynomial.colemanD_eq_colemanDBounded`). The bound `m` is irrelevant once it bounds the
-degree of `B` (`Polynomial.colemanDBounded_of_natDegree_le`).
+The rank is part of the data. The reversal is taken in the specified degree $`n`, not in the actual
+degree of $`P`, so that zero eigenvalues are kept: raising the rank by one multiplies by the factor
+$`1 - B(0) T` of a new zero eigenvalue ({forward}`Polynomial.colemanDBounded_succ`). The rank is
+therefore irrelevant when $`B(0) = 0` ({forward}`Polynomial.colemanDBounded_add_of_coeff_zero`), and
+the minimal-rank transform {forward}`Polynomial.colemanD` then agrees with every bounded one
+({forward}`Polynomial.colemanD_eq_colemanDBounded`). The bound $`m` is irrelevant once it bounds the
+degree of $`B` ({forward}`Polynomial.colemanDBounded_of_natDegree_le`).
 
-Evaluating the transform at a scalar `t` gives the resultant over `R` of `reflect n P` and
-`1 - t B` (`Polynomial.eval_colemanDBounded`). For a polynomial `Q` with `Q(0) = 1` and invertible
-leading coefficient, and `c` the inverse of that coefficient, the polynomial `B = 1 - c Q*` built
-from the reversal `Q* = Q.reverse` vanishes at `0` and sends every inverse root of `Q` to `1`.
-Accordingly `D(B, Q) = (1 - T) ^ deg Q` (`Polynomial.colemanDSeries_one_sub_C_mul_reverse_self`),
-while the value at `T = 1` of the transform of any `F` is the resultant of the monic polynomial
-`c Q` and `F` (`Polynomial.eval_one_colemanDBounded_one_sub_C_mul_reflect`), a unit exactly when
-`Q` and `F` are coprime (`Polynomial.isUnit_eval_one_colemanDBounded_one_sub_C_mul_reverse_iff`).
-So if a Fredholm determinant factors as `Q S`, its transform along `B` is `(1 - T) ^ deg Q` times
-the transform of `S`. For a polynomial `S` with `S(0) = 1` the latter is a unit at `T = 1` exactly
-when `Q` and `S` are coprime: a coprime polynomial factor becomes a zero of order `deg Q` at one.
+Evaluating the transform at a scalar $`t` gives the resultant over $`R` of
+$`\operatorname{reflect}(n, P)` and $`1 - t B` ({forward}`Polynomial.eval_colemanDBounded`). For a
+polynomial $`Q` with $`Q(0) = 1` and invertible leading coefficient, and $`c` the inverse of that
+coefficient, the polynomial $`B = 1 - c Q^*` built from the reversal
+$`Q^* = \operatorname{reverse}(Q)` vanishes at $`0` and sends every inverse root of $`Q` to $`1`.
+Accordingly $`D(B, Q) = (1 - T)^{\deg Q}`
+({forward}`Polynomial.colemanDSeries_one_sub_C_mul_reverse_self`), while the value at $`T = 1` of
+the transform of any $`F` is the resultant of the monic polynomial $`c Q` and $`F`
+({forward}`Polynomial.eval_one_colemanDBounded_one_sub_C_mul_reflect`), a unit exactly when $`Q` and
+$`F` are coprime ({forward}`Polynomial.isUnit_eval_one_colemanDBounded_one_sub_C_mul_reverse_iff`).
+So if a Fredholm determinant factors as $`Q S`, its transform along $`B` is $`(1 - T)^{\deg Q}`
+times the transform of $`S`. For a polynomial $`S` with $`S(0) = 1` the latter is a unit at $`T = 1`
+exactly when $`Q` and $`S` are coprime: a coprime polynomial factor becomes a zero of order
+$`\deg Q` at one.
 
-The `k`-th coefficient of `D_(n,m)(B, P)` only involves the coefficients of `P` of index at most
-`k m` (`Polynomial.coeff_colemanDBounded_congr`): in the Leibniz expansion of the Sylvester
-matrix, a term contributing to `Tᵏ` moves at most `k` of the first `n` columns down, each by at most
-`m` rows, since each such column carries a factor `T`, so the columns carrying the coefficients of
-`P` move up by at most `k m` rows in total. Hence, when `B(0) = 0`, Coleman's transform extends to
-a power series input `F`: the series `Polynomial.colemanDSeries B F` has as `k`-th coefficient
-that of `D_(N,m)(B, trunc (N + 1) F)` for any `N ≥ k m`. It is multiplicative in `F`
-(`Polynomial.colemanDSeries_mul`), agrees with the polynomial transform on polynomials
-(`Polynomial.colemanDSeries_coe`), and each of its coefficients is a polynomial, hence continuous,
-function of finitely many coefficients of `F` (`Polynomial.continuous_coeff_colemanDSeries`). This
-is the transform computing Fredholm
+The $`k`-th coefficient of $`D_{n,m}(B, P)` only involves the coefficients of $`P` of index at most
+$`k m` ({forward}`Polynomial.coeff_colemanDBounded_congr`): in the Leibniz expansion of the
+Sylvester matrix, a term contributing to $`T^k` moves at most $`k` of the first $`n` columns down,
+each by at most $`m` rows, since each such column carries a factor $`T`, so the columns carrying the
+coefficients of $`P` move up by at most $`k m` rows in total. Hence, when $`B(0) = 0`, Coleman's
+transform extends to a power series input $`F`: the series {forward}`Polynomial.colemanDSeries`
+applied to $`B` and $`F` has as $`k`-th coefficient that of
+$`D_{N,m}(B, \operatorname{trunc}(N + 1, F))` for any $`N \ge k m`. It is multiplicative in $`F`
+({forward}`Polynomial.colemanDSeries_mul`), agrees with the polynomial transform on polynomials
+({forward}`Polynomial.colemanDSeries_coe`), and each of its coefficients is a polynomial, hence
+continuous, function of finitely many coefficients of $`F`
+({forward}`Polynomial.continuous_coeff_colemanDSeries`). This is the transform computing Fredholm
 determinants of polynomials in compact operators.
 
 ## Main results
 
-* `Polynomial.colemanDBounded_of_natDegree_le`: independence of the degree bound for `B`.
-* `Polynomial.colemanDBounded_succ`, `Polynomial.colemanDBounded_add`: padding the rank.
-* `Polynomial.colemanDBounded_mul`: multiplicativity in `P`, with addition of ranks.
-* `Polynomial.colemanDBounded_map`: compatibility with coefficient ring homomorphisms.
-* `Polynomial.natDegree_colemanDBounded_le`, `Polynomial.coeff_zero_colemanDBounded`: the transform
-  of rank `n` has degree at most `n` and constant coefficient one.
-* `Polynomial.colemanDBounded_prod_one_sub_C_mul_X`: the transform of a product of linear
+* {forward}`Polynomial.colemanDBounded_of_natDegree_le`: independence of the degree bound for $`B`.
+* {forward}`Polynomial.colemanDBounded_succ`, {forward}`Polynomial.colemanDBounded_add`: padding the
+  rank.
+* {forward}`Polynomial.colemanDBounded_mul`: multiplicativity in $`P`, with addition of ranks.
+* {forward}`Polynomial.colemanDBounded_map`: compatibility with coefficient ring homomorphisms.
+* {forward}`Polynomial.natDegree_colemanDBounded_le`,
+  {forward}`Polynomial.coeff_zero_colemanDBounded`: the transform of rank $`n` has degree at most
+  $`n` and constant coefficient one.
+* {forward}`Polynomial.colemanDBounded_prod_one_sub_C_mul_X`: the transform of a product of linear
   factors.
-* `Matrix.colemanDBounded_charpolyRev`: finite matrix spectral mapping,
-  `D_(n,m)(B, det (1 - T A)) = det (1 - T B(A))` for an `n × n` matrix `A`.
-* `Polynomial.colemanDBounded_X_left`, `Polynomial.colemanDBounded_zero_left`,
-  `Polynomial.colemanDBounded_one_right`: the values `D(T, P) = P`, `D(0, P) = 1` and
-  `D(B, 1) = (1 - B(0) T) ^ n`.
-* `Polynomial.eval_colemanDBounded`: the value at `t` is `Res_(n,m)(reflect n P, 1 - t B)`.
-* `Polynomial.colemanDBounded_one_sub_C_mul_reflect_self`: `D_(n,n)(1 - c P*, P) = (1 - T) ^ n`
-  for the reversal `P* = reflect n P`.
-* `Polynomial.eval_one_colemanDBounded_one_sub_C_mul_reflect`: the value at `T = 1` of
-  `D_(n,d)(1 - c Q*, F)` is `Res_(d,n)(c Q, F)` for `Q* = reflect d Q`.
-* `Polynomial.isUnit_eval_one_colemanDBounded_one_sub_C_mul_reverse_iff`: for `c` inverting the
-  leading coefficient of `Q`, that value is a unit exactly when `Q` and `F` are coprime.
-* `Polynomial.coeff_prod_sylvester_colemanDBounded`: the terms of the Leibniz expansion of the
-  Sylvester matrix defining the transform when `B(0) = 0`.
-* `Polynomial.coeff_colemanDBounded_congr`: locality of the coefficients in `P`.
-* `Polynomial.colemanDSeries`: Coleman's transform of a power series along a polynomial `B`, with
-  `Polynomial.coeff_colemanDSeries_eq_coeff_colemanDBounded`, `Polynomial.coeff_colemanDSeries`,
-  `Polynomial.colemanDSeries_coe`, `Polynomial.colemanDSeries_mul` and
-  `Polynomial.continuous_coeff_colemanDSeries`.
-* `Polynomial.colemanDSeries_one_sub_C_mul_reverse_self`: `D(1 - c Q*, Q) = (1 - T) ^ deg Q` when
-  `Q(0) = 1` and `c` inverts the leading coefficient of `Q`.
+* {forward}`Matrix.colemanDBounded_charpolyRev`: finite matrix spectral mapping,
+  $`D_{n,m}(B, \det(1 - T A)) = \det(1 - T B(A))` for an $`n \times n` matrix $`A`.
+* {forward}`Polynomial.colemanDBounded_X_left`, {forward}`Polynomial.colemanDBounded_zero_left`,
+  {forward}`Polynomial.colemanDBounded_one_right`: the values $`D(T, P) = P`, $`D(0, P) = 1` and
+  $`D(B, 1) = (1 - B(0) T)^n`.
+* {forward}`Polynomial.eval_colemanDBounded`: the value at $`t` is
+  $`\operatorname{Res}_{n,m}(\operatorname{reflect}(n, P), 1 - t(B))`.
+* {forward}`Polynomial.colemanDBounded_one_sub_C_mul_reflect_self`:
+  $`D_{n,n}(1 - c P^*, P) = (1 - T)^n` for the reversal $`P^* = \operatorname{reflect}(n, P)`.
+* {forward}`Polynomial.eval_one_colemanDBounded_one_sub_C_mul_reflect`: the value at $`T = 1` of
+  $`D_{n,d}(1 - c Q^*, F)` is $`\operatorname{Res}_{d,n}(c Q, F)` for
+  $`Q^* = \operatorname{reflect}(d, Q)`.
+* {forward}`Polynomial.isUnit_eval_one_colemanDBounded_one_sub_C_mul_reverse_iff`: for $`c`
+  inverting the leading coefficient of $`Q`, that value is a unit exactly when $`Q` and $`F` are
+  coprime.
+* {forward}`Polynomial.coeff_prod_sylvester_colemanDBounded`: the terms of the Leibniz expansion of
+  the Sylvester matrix defining the transform when $`B(0) = 0`.
+* {forward}`Polynomial.coeff_colemanDBounded_congr`: locality of the coefficients in $`P`.
+* {forward}`Polynomial.colemanDSeries`: Coleman's transform of a power series along a polynomial
+  $`B`, with {forward}`Polynomial.coeff_colemanDSeries_eq_coeff_colemanDBounded`,
+  {forward}`Polynomial.coeff_colemanDSeries`, {forward}`Polynomial.colemanDSeries_coe`,
+  {forward}`Polynomial.colemanDSeries_mul` and
+  {forward}`Polynomial.continuous_coeff_colemanDSeries`.
+* {forward}`Polynomial.colemanDSeries_one_sub_C_mul_reverse_self`:
+  $`D(1 - c Q^*, Q) = (1 - T)^{\deg Q}` when $`Q(0) = 1` and $`c` inverts the leading coefficient of
+  $`Q`.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendices A3–A4.
 -/
 
@@ -112,15 +128,17 @@ namespace Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Coleman's transform of rank `n`: for `P` with `P.coeff 0 = 1` and `P.natDegree ≤ n`, and `B`
-with `B.natDegree ≤ m`, the polynomial `Res_X (reflect n P (X), 1 - T B(X))` in `T`, a resultant
-over `R[T]` with degree bounds `n` and `m`. If `P = ∏ (1 - αᵢ T)` over `n` factors, it is
-`∏ (1 - B(αᵢ) T)`. The resultant is defined for all `B`, `P`, `n` and `m`; the hypotheses are
-those under which it has this meaning. -/
+/-- Coleman's transform of rank {lean}`n`: for {lean}`P` with {lean}`P.coeff 0 = 1` and
+{lean}`P.natDegree ≤ n`, and {lean}`B` with {lean}`B.natDegree ≤ m`, the polynomial
+$`\operatorname{Res}_X(\operatorname{reflect}(n, P)(X), 1 - T B(X))` in $`T`, a resultant over
+$`R[T]` with degree bounds {lean}`n` and {lean}`m`. If $`P = \prod (1 - \alpha_i T)` over {lean}`n`
+factors, it is $`\prod (1 - B(\alpha_i) T)`. The resultant is defined for all {lean}`B`, {lean}`P`,
+{lean}`n` and {lean}`m`; the hypotheses are those under which it has this meaning. -/
 noncomputable def colemanDBounded (B P : R[X]) (n m : ℕ) : R[X] :=
   resultant ((P.reflect n).map C) (1 - C X * B.map C) n m
 
-/-- Coleman's transform at the minimal rank `P.natDegree` and degree bound `B.natDegree`. -/
+/-- Coleman's transform at the minimal rank {lean}`P.natDegree` and degree bound
+{lean}`B.natDegree`. -/
 noncomputable def colemanD (B P : R[X]) : R[X] :=
   colemanDBounded B P P.natDegree B.natDegree
 
@@ -134,14 +152,14 @@ theorem colemanD_def (B P : R[X]) :
 
 variable {B P : R[X]} {n m : ℕ}
 
-/-- The kernel `1 - T B(X)` of Coleman's transform has degree in `X` at most any bound for the
-degree of `B`. -/
+/-- The kernel $`1 - T B(X)` of Coleman's transform has degree in {name}`X` at most any bound for
+the degree of {lean}`B`. -/
 theorem natDegree_one_sub_C_X_mul_map_le (hB : B.natDegree ≤ m) :
     (1 - C X * B.map C).natDegree ≤ m :=
   (natDegree_one_sub_C_mul_le _ _).trans (natDegree_map_le.trans hB)
 
-/-- Coleman's transform of rank `n` and degree bound `m` only involves the coefficients of index
-at most `m` of `B` and at most `n` of `P`. -/
+/-- Coleman's transform of rank {lean}`n` and degree bound {lean}`m` only involves the coefficients
+of index at most {lean}`m` of {lean}`B` and at most {lean}`n` of {lean}`P`. -/
 theorem colemanDBounded_congr {B' P' : R[X]} (hB : ∀ i ≤ m, B.coeff i = B'.coeff i)
     (hP : ∀ i ≤ n, P.coeff i = P'.coeff i) :
     colemanDBounded B P n m = colemanDBounded B' P' n m := by
@@ -149,19 +167,19 @@ theorem colemanDBounded_congr {B' P' : R[X]} (hB : ∀ i ≤ m, B.coeff i = B'.c
   · simp only [coeff_map, coeff_reflect, revAt_le hi, hP _ (Nat.sub_le n i)]
   · simp only [coeff_sub, coeff_one, coeff_C_mul, coeff_map, hB i hi]
 
-/-- Raising the degree bound for `B` does not change Coleman's transform. -/
+/-- Raising the degree bound for {lean}`B` does not change Coleman's transform. -/
 theorem colemanDBounded_add_right_deg (hB : B.natDegree ≤ m) (hP0 : P.coeff 0 = 1) (k : ℕ) :
     colemanDBounded B P n (m + k) = colemanDBounded B P n m := by
   rw [colemanDBounded, resultant_add_right_deg _ _ _ _ _ (natDegree_one_sub_C_X_mul_map_le hB)]
   simp [hP0, colemanDBounded]
 
-/-- Coleman's transform does not depend on the chosen bound for the degree of `B`. -/
+/-- Coleman's transform does not depend on the chosen bound for the degree of {lean}`B`. -/
 theorem colemanDBounded_of_natDegree_le (hB : B.natDegree ≤ m) (hP0 : P.coeff 0 = 1) :
     colemanDBounded B P n m = colemanDBounded B P n B.natDegree := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hB
   exact colemanDBounded_add_right_deg le_rfl hP0 k
 
-/-- Padding the rank by one multiplies Coleman's transform by `1 - B(0) T`, the factor of an
+/-- Padding the rank by one multiplies Coleman's transform by $`1 - B(0) T`, the factor of an
 additional zero eigenvalue. -/
 theorem colemanDBounded_succ (hP : P.natDegree ≤ n) :
     colemanDBounded B P (n + 1) m = (1 - C (B.coeff 0) * X) * colemanDBounded B P n m := by
@@ -182,7 +200,7 @@ theorem colemanDBounded_succ (hP : P.natDegree ≤ n) :
       (natDegree_one_sub_C_X_mul_map_le hB),
     hXres, colemanDBounded]
 
-/-- Padding the rank by `k` multiplies Coleman's transform by `(1 - B(0) T) ^ k`. -/
+/-- Padding the rank by {lean}`k` multiplies Coleman's transform by $`(1 - B(0) T)^k`. -/
 theorem colemanDBounded_add (hP : P.natDegree ≤ n) (k : ℕ) :
     colemanDBounded B P (n + k) m = (1 - C (B.coeff 0) * X) ^ k * colemanDBounded B P n m := by
   induction k with
@@ -191,12 +209,12 @@ theorem colemanDBounded_add (hP : P.natDegree ≤ n) (k : ℕ) :
     rw [← add_assoc, colemanDBounded_succ (hP.trans (Nat.le_add_right n k)), ih, pow_succ',
       mul_assoc]
 
-/-- When `B(0) = 0`, Coleman's transform does not depend on the rank. -/
+/-- When $`B(0) = 0`, Coleman's transform does not depend on the rank. -/
 theorem colemanDBounded_add_of_coeff_zero (hP : P.natDegree ≤ n) (hB0 : B.coeff 0 = 0) (k : ℕ) :
     colemanDBounded B P (n + k) m = colemanDBounded B P n m := by
   simp [colemanDBounded_add hP, hB0]
 
-/-- When `B(0) = 0`, the minimal-rank transform equals every bounded Coleman transform. -/
+/-- When $`B(0) = 0`, the minimal-rank transform equals every bounded Coleman transform. -/
 theorem colemanD_eq_colemanDBounded (hP : P.natDegree ≤ n) (hB : B.natDegree ≤ m)
     (hP0 : P.coeff 0 = 1) (hB0 : B.coeff 0 = 0) :
     colemanD B P = colemanDBounded B P n m := by
@@ -204,7 +222,7 @@ theorem colemanD_eq_colemanDBounded (hP : P.natDegree ≤ n) (hB : B.natDegree �
   rw [colemanDBounded_add_of_coeff_zero le_rfl hB0, colemanDBounded_of_natDegree_le hB hP0,
     colemanD]
 
-/-- Coleman's transform is multiplicative in `P`, the ranks adding. -/
+/-- Coleman's transform is multiplicative in $`P`, the ranks adding. -/
 theorem colemanDBounded_mul {P₁ P₂ : R[X]} {n₁ n₂ : ℕ} (hP₁ : P₁.natDegree ≤ n₁)
     (hP₂ : P₂.natDegree ≤ n₂) (hB : B.natDegree ≤ m) :
     colemanDBounded B (P₁ * P₂) (n₁ + n₂) m =
@@ -225,7 +243,7 @@ theorem colemanDBounded_map (φ : R →+* S) (B P : R[X]) (n m : ℕ) :
   · simp only [coe_mapRingHom, reflect_map, map_map, mapRingHom_comp_C]
   · simp [map_map, mapRingHom_comp_C]
 
-/-- Coleman's transform of rank `n` is a polynomial of degree at most `n`. -/
+/-- Coleman's transform of rank {lean}`n` is a polynomial of degree at most {lean}`n`. -/
 theorem natDegree_colemanDBounded_le (B P : R[X]) (n m : ℕ) :
     (colemanDBounded B P n m).natDegree ≤ n := by
   -- the first `n` columns of the Sylvester matrix hold the coefficients of `1 - T B`, which are
@@ -249,8 +267,8 @@ theorem natDegree_colemanDBounded_le (B P : R[X]) (n m : ℕ) :
   rw [colemanDBounded, resultant]
   simpa [Fin.sum_univ_add] using key
 
-/-- The value of Coleman's transform at `t` is the resultant over `R` of the reversal of `P` and
-`1 - t B`, with the same degree bounds. -/
+/-- The value of Coleman's transform at {lean}`t` is the resultant over {lean}`R` of the reversal of
+{lean}`P` and $`1 - t B`, with the same degree bounds. -/
 theorem eval_colemanDBounded (B P : R[X]) (n m : ℕ) (t : R) :
     (colemanDBounded B P n m).eval t = resultant (P.reflect n) (1 - C t * B) n m := by
   -- `simp` cannot rewrite the arguments of `resultant`, whose degree bounds are `optParam`s
@@ -269,21 +287,22 @@ theorem coeff_zero_colemanDBounded (hP0 : P.coeff 0 = 1) (B : R[X]) (n m : ℕ) 
   rw [coeff_zero_eq_eval_zero, eval_colemanDBounded, C_0, zero_mul, sub_zero, resultant_one_right]
   simp [coeff_reflect, hP0]
 
-/-- With `B = T`, Coleman's transform returns `P`: the eigenvalues are unchanged. -/
+/-- With $`B = T`, Coleman's transform returns {lean}`P`: the eigenvalues are unchanged. -/
 @[simp]
 theorem colemanDBounded_X_left (hP : P.natDegree ≤ n) : colemanDBounded X P n 1 = P := by
   rw [colemanDBounded, map_X,
     resultant_one_sub_C_mul_X_right _ _ (natDegree_map_reflect_le_of_natDegree_le C hP),
     reflect_map, reflect_reflect, eval_map, eval₂_C_X]
 
-/-- With `B = 0`, Coleman's transform is one. -/
+/-- With $`B = 0`, Coleman's transform is one. -/
 @[simp]
 theorem colemanDBounded_zero_left (hP0 : P.coeff 0 = 1) (n m : ℕ) :
     colemanDBounded 0 P n m = 1 := by
   rw [colemanDBounded, Polynomial.map_zero, mul_zero, sub_zero, resultant_one_right,
     coeff_map, coeff_reflect_self, hP0, C_1, one_pow]
 
-/-- With `P = 1`, all `n` eigenvalues are zero, and Coleman's transform is `(1 - B(0) T) ^ n`. -/
+/-- With $`P = 1`, all {lean}`n` eigenvalues are zero, and Coleman's transform is $`(1 - B(0) T)^n`.
+-/
 @[simp]
 theorem colemanDBounded_one_right (n : ℕ) :
     colemanDBounded B 1 n m = (1 - C (B.coeff 0) * X) ^ n := by
@@ -292,7 +311,7 @@ theorem colemanDBounded_one_right (n : ℕ) :
     map_X, resultant_X_pow_left _ _ _ (natDegree_one_sub_C_X_mul_map_le hB')]
   simp [X_mul_C, ← hBB' 0 (Nat.zero_le _)]
 
-/-- Coleman's transform of a single factor `1 - α T` is `1 - B(α) T`. -/
+/-- Coleman's transform of a single factor $`1 - \alpha T` is $`1 - B(\alpha) T`. -/
 theorem colemanDBounded_one_sub_C_mul_X (hB : B.natDegree ≤ m) (α : R) :
     colemanDBounded B (1 - C α * X) 1 m = 1 - C (B.eval α) * X := by
   have hr : (1 - C α * X).reflect 1 = X - C α := by simp
@@ -300,8 +319,8 @@ theorem colemanDBounded_one_sub_C_mul_X (hB : B.natDegree ≤ m) (α : R) :
     resultant_X_sub_C_left _ _ _ (natDegree_one_sub_C_X_mul_map_le hB),
     eval_sub, eval_one, eval_mul, eval_C, eval_map, eval₂_hom, mul_comm]
 
-/-- If `P = ∏ (1 - αᵢ T)` has one factor for each unit of rank, Coleman's transform is
-`∏ (1 - B(αᵢ) T)`: it replaces each inverse root `αᵢ` by `B(αᵢ)`. -/
+/-- If $`P = \prod (1 - \alpha_i T)` has one factor for each unit of rank, Coleman's transform is
+$`\prod (1 - B(\alpha_i) T)`: it replaces each inverse root $`\alpha_i` by $`B(\alpha_i)`. -/
 theorem colemanDBounded_prod_one_sub_C_mul_X {ι : Type*} (s : Finset ι) (α : ι → R)
     (hB : B.natDegree ≤ m) :
     colemanDBounded B (∏ i ∈ s, (1 - C (α i) * X)) s.card m =
@@ -316,9 +335,10 @@ theorem colemanDBounded_prod_one_sub_C_mul_X {ι : Type*} (s : Finset ι) (α : 
     exact (natDegree_prod_le _ _).trans
       (by simpa using Finset.sum_le_sum fun i _ ↦ natDegree_one_sub_C_mul_X_le (α i))
 
-/-- Along `B = 1 - c P*`, where `P* = reflect n P` is the reversal of `P` in its rank `n`,
-Coleman's transform of `P` is `(1 - T) ^ n`: if `P = ∏ (1 - αᵢ T)`, then `P* = ∏ (X - αᵢ)` and
-`B(αᵢ) = 1` for every `i`. No hypothesis on `c` is needed. -/
+/-- Along $`B = 1 - c P^*`, where $`P^* = \operatorname{reflect}(n, P)` is the reversal of {lean}`P`
+in its rank {lean}`n`, Coleman's transform of {lean}`P` is $`(1 - T)^n`: if
+$`P = \prod (1 - \alpha_i T)`, then $`P^* = \prod (X - \alpha_i)` and $`B(\alpha_i) = 1` for every
+$`i`. No hypothesis on {lean}`c` is needed. -/
 theorem colemanDBounded_one_sub_C_mul_reflect_self (hP0 : P.coeff 0 = 1) (c : R) :
     colemanDBounded (1 - C c * P.reflect n) P n n = (1 - X) ^ n := by
   obtain ⟨P', hP, hPP'⟩ := exists_natDegree_le_forall_coeff_eq P n
@@ -338,9 +358,10 @@ theorem colemanDBounded_one_sub_C_mul_reflect_self (hP0 : P.coeff 0 = 1) (c : R)
     (natDegree_map_reflect_le_of_natDegree_le C hP), resultant_C_right, coeff_map,
     coeff_reflect_self, hP0, C_1, one_pow, one_mul]
 
-/-- Along `B = 1 - c Q*`, where `Q* = reflect d Q`, the value at `T = 1` of Coleman's transform of
-`F` is the resultant of `c Q` and `F`. If `c Q = ∏ (T - rᵢ)` and `F = ∏ (1 - βⱼ T)` have degrees
-`d` and `n`, then `1 - B = c Q* = ∏ (1 - rᵢ X)` and both sides are `∏ᵢ ∏ⱼ (1 - rᵢ βⱼ)`. -/
+/-- Along $`B = 1 - c Q^*`, where $`Q^* = \operatorname{reflect}(d, Q)`, the value at $`T = 1` of
+Coleman's transform of {lean}`F` is the resultant of $`c Q` and {lean}`F`. If
+$`c Q = \prod (T - r_i)` and $`F = \prod (1 - \beta_j T)` have degrees {lean}`d` and {lean}`n`, then
+$`1 - B = c Q^* = \prod (1 - r_i X)` and both sides are $`\prod_i \prod_j (1 - r_i \beta_j)`. -/
 theorem eval_one_colemanDBounded_one_sub_C_mul_reflect (c : R) (F Q : R[X]) (n d : ℕ) :
     (colemanDBounded (1 - C c * Q.reflect d) F n d).eval 1 = resultant (C c * Q) F d n := by
   rw [eval_colemanDBounded, C_1, one_mul, sub_sub_cancel, resultant_C_mul_right,
@@ -351,22 +372,23 @@ section RieszColeman
 
 variable {Q F : R[X]} {c : R}
 
-/-- If `c` inverts the leading coefficient of `Q`, then `1 - c Q*` vanishes at `0`, since the
-constant coefficient of the reversal `Q*` is the leading coefficient of `Q`. -/
+/-- If {lean}`c` inverts the leading coefficient of {lean}`Q`, then $`1 - c Q^*` vanishes at $`0`,
+since the constant coefficient of the reversal $`Q^*` is the leading coefficient of {lean}`Q`. -/
 theorem coeff_zero_one_sub_C_mul_reverse (hc : c * Q.leadingCoeff = 1) :
     (1 - C c * Q.reverse).coeff 0 = 0 := by
   simp [coeff_zero_reverse, hc]
 
-/-- The polynomial `1 - c Q*` has degree at most that of `Q`. -/
+/-- The polynomial $`1 - c Q^*` has degree at most that of {lean}`Q`. -/
 theorem natDegree_one_sub_C_mul_reverse_le (c : R) (Q : R[X]) :
     (1 - C c * Q.reverse).natDegree ≤ Q.natDegree :=
   (natDegree_sub_le _ _).trans (max_le (by simp)
     ((natDegree_C_mul_le _ _).trans (reverse_natDegree_le Q)))
 
-/-- Let `c` invert the leading coefficient of `Q`. Along `B = 1 - c Q*`, the value at `T = 1` of
-Coleman's transform of a polynomial `F` of degree at most `n` is a unit exactly when `Q` and `F`
-are coprime. This is the polynomial step of Coleman's Appendix A4, in which a coprime factor `Q` of
-a Fredholm determinant becomes a zero at `T = 1` along `1 - lc(Q)⁻¹ Q*`. -/
+/-- Let {lean}`c` invert the leading coefficient of {lean}`Q`. Along $`B = 1 - c Q^*`, the value at
+$`T = 1` of Coleman's transform of a polynomial {lean}`F` of degree at most {lean}`n` is a unit
+exactly when {lean}`Q` and {lean}`F` are coprime. This is the polynomial step of Coleman's Appendix
+A4, in which a coprime factor {lean}`Q` of a Fredholm determinant becomes a zero at $`T = 1` along
+$`1 - lc(Q)^{-1} Q^*`. -/
 theorem isUnit_eval_one_colemanDBounded_one_sub_C_mul_reverse_iff
     (hc : c * Q.leadingCoeff = 1) (hF : F.natDegree ≤ n) :
     IsUnit ((colemanDBounded (1 - C c * Q.reverse) F n Q.natDegree).eval 1) ↔ IsCoprime Q F := by
@@ -379,10 +401,10 @@ theorem isUnit_eval_one_colemanDBounded_one_sub_C_mul_reverse_iff
 
 end RieszColeman
 
-/-- An entry of the Sylvester matrix defining Coleman's transform `D_(n,m)(B, P)` with `B(0) = 0`,
-in row `i` and column `x`, inside the band where it can be nonzero, is a monomial in `T`. In the
-first `n` columns it is `1` on the diagonal and `-b_(i - x) T` below it, and in the last `m`
-columns it is the coefficient `P_(x - i)`. -/
+/-- An entry of the Sylvester matrix defining Coleman's transform $`D_{n,m}(B, P)` with $`B(0) = 0`,
+in row {lean}`i` and column {lean}`x`, inside the band where it can be nonzero, is a monomial in
+$`T`. In the first {lean}`n` columns it is $`1` on the diagonal and $`-b_{i - x} T` below it, and in
+the last {lean}`m` columns it is the coefficient $`P_{x - i}`. -/
 theorem sylvester_map_reflect_one_sub_apply (hB0 : B.coeff 0 = 0) {i x : Fin (n + m)}
     (h₁ : (x : ℕ) < n → (x : ℕ) ≤ i ∧ (i : ℕ) ≤ x + m)
     (h₂ : n ≤ (x : ℕ) → (x : ℕ) ≤ i + n ∧ (i : ℕ) ≤ x) :
@@ -407,11 +429,11 @@ theorem sylvester_map_reflect_one_sub_apply (hB0 : B.coeff 0 = 0) {i x : Fin (n 
 
 open Finset in
 /-- The coefficients of the terms of the Leibniz expansion of the Sylvester matrix defining
-Coleman's transform `D_(n,m)(B, P)` with `B(0) = 0`. The term of `σ` vanishes unless `σ` moves
-each of the first `n` columns `x` to a row in `[x, x + m]` and each of the last `m` columns to a
-row in `[x - n, x]`. It is then a monomial of degree the number of forward moves, whose entries
-are `1` or `-b_(σ x - x) T` in the first `n` columns, according as `σ x = x` or not, and
-`a_(x - σ x)` in the last `m` columns. -/
+Coleman's transform $`D_{n,m}(B, P)` with $`B(0) = 0`. The term of {lean}`σ` vanishes unless
+{lean}`σ` moves each of the first {lean}`n` columns $`x` to a row in $`[x, x + m]` and each of the
+last {lean}`m` columns to a row in $`[x - n, x]`. It is then a monomial of degree the number of
+forward moves, whose entries are $`1` or $`-b_{\sigma x - x} T` in the first {lean}`n` columns,
+according as $`\sigma x = x` or not, and $`a_{x - \sigma x}` in the last {lean}`m` columns. -/
 theorem coeff_prod_sylvester_colemanDBounded (hB0 : B.coeff 0 = 0)
     (σ : Equiv.Perm (Fin (n + m))) (k : ℕ) :
     (∏ x, sylvester ((P.reflect n).map C) (1 - C X * B.map C) n m (σ x) x).coeff k =
@@ -447,8 +469,8 @@ theorem coeff_prod_sylvester_colemanDBounded (hB0 : B.coeff 0 = 0)
   exact if_congr (and_iff_right hband).symm rfl rfl
 
 open Finset in
-/-- **Locality of Coleman's transform.** The `k`-th coefficient of `D_(n,m)(B, P)` depends only on
-the coefficients of `P` of index at most `k m`. -/
+/-- *Locality of Coleman's transform.* The {lean}`k`-th coefficient of $`D_{n,m}(B, P)` depends only
+on the coefficients of {lean}`P` of index at most $`k m`. -/
 theorem coeff_colemanDBounded_congr {P' : R[X]} {k : ℕ}
     (h : ∀ j ≤ k * m, P.coeff j = P'.coeff j) :
     (colemanDBounded B P n m).coeff k = (colemanDBounded B P' n m).coeff k := by
@@ -538,12 +560,12 @@ section Series
 
 open PowerSeries (trunc natDegree_trunc_lt)
 
-/-- Coleman's transform with polynomial functional input `B` and power series input `F`. Its
-`k`-th coefficient is the `k`-th coefficient of `D_(N,m)(B, trunc (N + 1) F)` for `m = deg B` and
-`N = k m`. When `B(0) = 0` the same coefficient is obtained for every rank `N ≥ k m`
-(`Polynomial.coeff_colemanDSeries`), and for a polynomial `F` the series is the polynomial
-transform (`Polynomial.colemanDSeries_coe`). If `B(0) ≠ 0` the finite transforms need not
-stabilise and this series has no spectral meaning in general. -/
+/-- Coleman's transform with polynomial functional input {lean}`B` and power series input {lean}`F`.
+Its $`k`-th coefficient is the $`k`-th coefficient of $`D_{N,m}(B, \operatorname{trunc}(N + 1, F))`
+for $`m = \deg B` and $`N = k m`. When $`B(0) = 0` the same coefficient is obtained for every rank
+$`N \ge k m` ({forward}`Polynomial.coeff_colemanDSeries`), and for a polynomial {lean}`F` the series
+is the polynomial transform ({forward}`Polynomial.colemanDSeries_coe`). If $`B(0) \ne 0` the finite
+transforms need not stabilise and this series has no spectral meaning in general. -/
 noncomputable def colemanDSeries (B : R[X]) (F : PowerSeries R) : PowerSeries R :=
   PowerSeries.mk fun k ↦
     (colemanDBounded B (trunc (k * B.natDegree + 1) F) (k * B.natDegree) B.natDegree).coeff k
@@ -554,16 +576,16 @@ theorem colemanDSeries_def (B : R[X]) (F : PowerSeries R) :
         B.natDegree).coeff k := by
   rw [colemanDSeries]
 
-/-- For any `B`, the `k`-th coefficient of Coleman's transform of `F` is that of the finite
-transform of `trunc (N + 1) F` at the rank `N = k deg B`. -/
+/-- For any {lean}`B`, the {lean}`k`-th coefficient of Coleman's transform of {lean}`F` is that of
+the finite transform of $`\operatorname{trunc}(N + 1, F)` at the rank $`N = k \deg B`. -/
 theorem coeff_colemanDSeries_eq_coeff_colemanDBounded (B : R[X]) (F : PowerSeries R) (k : ℕ) :
     PowerSeries.coeff k (B.colemanDSeries F) =
       (colemanDBounded B (trunc (k * B.natDegree + 1) F) (k * B.natDegree)
         B.natDegree).coeff k := by
   rw [colemanDSeries_def, PowerSeries.coeff_mk]
 
-/-- When `B(0) = 0`, the `k`-th coefficient of Coleman's transform of `F` is that of the finite
-transform of the truncation `trunc (N + 1) F` at any rank `N ≥ k deg B`. -/
+/-- When $`B(0) = 0`, the {lean}`k`-th coefficient of Coleman's transform of {lean}`F` is that of
+the finite transform of the truncation {lean}`trunc (N + 1) F` at any rank $`N \ge k \deg B`. -/
 theorem coeff_colemanDSeries (hB0 : B.coeff 0 = 0) {F : PowerSeries R} {k N : ℕ}
     (hN : k * B.natDegree ≤ N) :
     PowerSeries.coeff k (B.colemanDSeries F) =
@@ -575,8 +597,9 @@ theorem coeff_colemanDSeries (hB0 : B.coeff 0 = 0) {F : PowerSeries R} {k N : �
   simp only [PowerSeries.coeff_trunc]
   split_ifs <;> first | rfl | omega
 
-/-- When `B(0) = 0` and `F(0) = 1`, the `k`-th coefficient of Coleman's transform of `F` is that
-of `D_(N,m)(B, trunc (N + 1) F)` for every degree bound `m ≥ deg B` and rank `N ≥ k m`. -/
+/-- When $`B(0) = 0` and $`F(0) = 1`, the {lean}`k`-th coefficient of Coleman's transform of
+{lean}`F` is that of $`D_{N,m}(B, \operatorname{trunc}(N + 1, F))` for every degree bound
+$`m \ge \deg B` and rank $`N \ge k m`. -/
 theorem coeff_colemanDSeries_of_natDegree_le (hB0 : B.coeff 0 = 0) {F : PowerSeries R}
     (hF0 : PowerSeries.constantCoeff F = 1) {k N : ℕ} (hB : B.natDegree ≤ m) (hN : k * m ≤ N) :
     PowerSeries.coeff k (B.colemanDSeries F) =
@@ -584,8 +607,8 @@ theorem coeff_colemanDSeries_of_natDegree_le (hB0 : B.coeff 0 = 0) {F : PowerSer
   rw [coeff_colemanDSeries hB0 ((Nat.mul_le_mul_left k hB).trans hN),
     colemanDBounded_of_natDegree_le hB (by simp [PowerSeries.coeff_trunc, hF0])]
 
-/-- When `B(0) = 0`, Coleman's transform of a polynomial `P` of degree at most `n` is the finite
-transform of rank `n`. -/
+/-- When $`B(0) = 0`, Coleman's transform of a polynomial {lean}`P` of degree at most {lean}`n` is
+the finite transform of rank {lean}`n`. -/
 theorem colemanDSeries_coe_of_natDegree_le (hB0 : B.coeff 0 = 0) (hP : P.natDegree ≤ n) :
     B.colemanDSeries (P : PowerSeries R) = colemanDBounded B P n B.natDegree := by
   ext k
@@ -594,8 +617,8 @@ theorem colemanDSeries_coe_of_natDegree_le (hB0 : B.coeff 0 = 0) (hP : P.natDegr
     PowerSeries.trunc_coe_eq_self (Nat.lt_succ_of_le (hP.trans (le_max_right _ n))), hj,
     colemanDBounded_add_of_coeff_zero hP hB0, coeff_coe]
 
-/-- When `B(0) = 0`, Coleman's transform of a polynomial `P` is the minimal-rank transform
-`Polynomial.colemanD B P`. -/
+/-- When $`B(0) = 0`, Coleman's transform of a polynomial {lean}`P` is the minimal-rank transform
+{lean}`Polynomial.colemanD B P`. -/
 @[simp]
 theorem colemanDSeries_coe (hB0 : B.coeff 0 = 0) (P : R[X]) :
     B.colemanDSeries (P : PowerSeries R) = colemanD B P := by
@@ -608,8 +631,8 @@ theorem constantCoeff_colemanDSeries {F : PowerSeries R} (hF0 : PowerSeries.cons
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply,
     coeff_colemanDSeries_eq_coeff_colemanDBounded, coeff_zero_colemanDBounded (by simp [hF0])]
 
-/-- **Multiplicativity in `F`.** When `B(0) = 0`, Coleman's transform of a product of power series
-is the product of their transforms. -/
+/-- *Multiplicativity in {lean}`F`.* When $`B(0) = 0`, Coleman's transform of a product of power
+series is the product of their transforms. -/
 theorem colemanDSeries_mul (hB0 : B.coeff 0 = 0) (F G : PowerSeries R) :
     B.colemanDSeries (F * G) = B.colemanDSeries F * B.colemanDSeries G := by
   ext k
@@ -644,7 +667,7 @@ theorem colemanDSeries_mul (hB0 : B.coeff 0 = 0) (F G : PowerSeries R) :
     PowerSeries.coeff_mul_eq_coeff_trunc_mul_trunc (B.colemanDSeries F) _ k.lt_succ_self,
     htrunc, htrunc]
 
-/-- With `B = T`, Coleman's transform returns `F`. -/
+/-- With $`B = T`, Coleman's transform returns {lean}`F`. -/
 @[simp]
 theorem colemanDSeries_X_left (F : PowerSeries R) : (X : R[X]).colemanDSeries F = F := by
   nontriviality R
@@ -653,7 +676,7 @@ theorem colemanDSeries_X_left (F : PowerSeries R) : (X : R[X]).colemanDSeries F 
     colemanDBounded_X_left (Nat.lt_succ_iff.1 (natDegree_trunc_lt F k)), PowerSeries.coeff_trunc,
     ite_eq_left k.lt_succ_self]
 
-/-- With `B = 0`, Coleman's transform of any power series is one. -/
+/-- With $`B = 0`, Coleman's transform of any power series is one. -/
 @[simp]
 theorem colemanDSeries_zero_left (F : PowerSeries R) : (0 : R[X]).colemanDSeries F = 1 := by
   ext k
@@ -661,15 +684,15 @@ theorem colemanDSeries_zero_left (F : PowerSeries R) : (0 : R[X]).colemanDSeries
     Polynomial.map_zero, mul_zero, mul_zero, sub_zero, resultant_one_right, pow_zero, ← coeff_coe,
     coe_one]
 
-/-- When `B(0) = 0`, Coleman's transform of `1` is one. -/
+/-- When $`B(0) = 0`, Coleman's transform of $`1` is one. -/
 @[simp]
 theorem colemanDSeries_one_right (hB0 : B.coeff 0 = 0) : B.colemanDSeries 1 = 1 := by
   rw [← coe_one, colemanDSeries_coe hB0, colemanD_def, natDegree_one,
     colemanDBounded_one_right, pow_zero]
 
-/-- Let `Q(0) = 1` and let `c` invert the leading coefficient of `Q`, so that `B = 1 - c Q*`
-vanishes at `0`. Coleman's transform of `Q` along `B` is `(1 - T) ^ deg Q`: the polynomial `B`
-sends every inverse root of `Q` to `1`. -/
+/-- Let $`Q(0) = 1` and let {lean}`c` invert the leading coefficient of {lean}`Q`, so that
+$`B = 1 - c Q^*` vanishes at $`0`. Coleman's transform of {lean}`Q` along $`B` is
+$`(1 - T)^{\deg Q}`: the polynomial $`B` sends every inverse root of {lean}`Q` to $`1`. -/
 theorem colemanDSeries_one_sub_C_mul_reverse_self {Q : R[X]} {c : R} (hQ0 : Q.coeff 0 = 1)
     (hc : c * Q.leadingCoeff = 1) :
     colemanDSeries (1 - C c * Q.reverse) Q = (1 - PowerSeries.X) ^ Q.natDegree := by
@@ -679,9 +702,9 @@ theorem colemanDSeries_one_sub_C_mul_reverse_self {Q : R[X]} {c : R} (hQ0 : Q.co
   simp
 
 open scoped PowerSeries.WithPiTopology in
-/-- Each coefficient of Coleman's transform is a continuous function of `F` for the topology of
-coefficientwise convergence: it is a polynomial in the coefficients of `F` of index at most
-`k deg B`. -/
+/-- Each coefficient of Coleman's transform is a continuous function of $`F` for the topology of
+coefficientwise convergence: it is a polynomial in the coefficients of $`F` of index at most
+$`k \deg B`. -/
 theorem continuous_coeff_colemanDSeries [TopologicalSpace R] [IsTopologicalSemiring R] (B : R[X])
     (k : ℕ) : Continuous fun F : PowerSeries R ↦ PowerSeries.coeff k (B.colemanDSeries F) := by
   set N := k * B.natDegree
@@ -711,10 +734,10 @@ namespace Matrix
 
 open Polynomial
 
-/-- **Finite matrix spectral mapping.** For an `n × n` matrix `A` and `B` of degree at most `m`,
-Coleman's transform of rank `n` of `det (1 - T A)` is `det (1 - T B(A))`. The rank must be the
-dimension: a zero eigenvalue of `A` contributes the factor `1 - B(0) T` on the right even though it
-is invisible in `det (1 - T A)`. -/
+/-- *Finite matrix spectral mapping.* For an $`n \times n` matrix {lean}`A` and {lean}`B` of degree
+at most {lean}`m`, Coleman's transform of rank $`n` of $`\det(1 - T(A))` is $`\det(1 - T B(A))`. The
+rank must be the dimension: a zero eigenvalue of {lean}`A` contributes the factor $`1 - B(0) T` on
+the right even though it is invisible in $`\det(1 - T(A))`. -/
 theorem colemanDBounded_charpolyRev {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     (A : Matrix ι ι R) {B : R[X]} {m : ℕ} (hB : B.natDegree ≤ m) :
     colemanDBounded B A.charpolyRev (Fintype.card ι) m = (aeval A B).charpolyRev := by

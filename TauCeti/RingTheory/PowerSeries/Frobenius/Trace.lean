@@ -11,25 +11,27 @@ public import TauCeti.RingTheory.PowerSeries.Frobenius.Basis
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Multiplication and trace in Frobenius coordinates
 
-Write `Y = 1 + X` and let `φ` substitute `Y ^ p - 1` for `X`. Over a `p`-adically complete
-ring in which `p` is regular, the powers `Y ^ i` for `i < p` form the basis
-`PowerSeries.frobeniusBasis` for the scalar action through `φ`.
+Write $`Y = 1 + X` and let $`\varphi` substitute $`Y^p - 1` for $`X`. Over a $`p`-adically complete
+ring in which $`p` is regular, the powers $`Y^i` for $`i < p` form the basis
+{name}`PowerSeries.frobeniusBasis` for the scalar action through $`\varphi`.
 
-Multiplication by `Y ^ k` shifts each basis index by `k` modulo `p`. Each time the index
-wraps around, the relation `Y ^ p = φ Y` contributes one factor of `Y` in the base ring.
+Multiplication by $`Y^k` shifts each basis index by $`k` modulo $`p`. Each time the index
+wraps around, the relation $`Y^p = \varphi Y` contributes one factor of $`Y` in the base ring.
 In particular every diagonal entry of the multiplication matrix of a series is its zeroth
-coordinate. Thus the native algebra trace is `p` times that coordinate, integrally, even
-at `p = 2`. Continuity of the coordinates lets us compare the trace with bounded averaging
-by testing on powers of `Y`.
+coordinate. Thus the native algebra trace is $`p` times that coordinate, integrally, even
+at $`p = 2`. Continuity of the coordinates lets us compare the trace with bounded averaging
+by testing on powers of $`Y`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   Lemma 10.8 and the trace comparison following it.
-* R. F. Coleman, *Division values in local fields*, Theorem 4 and Corollary 5.
+* R. F. Coleman, _Division values in local fields_, Theorem 4 and Corollary 5.
 -/
 
 public section
@@ -67,8 +69,8 @@ local notation "coords" =>
   @Module.Basis.repr _ _ _ _ _ (@Algebra.toModule _ _ _ _ (frobeniusAlgebra R p))
     (frobeniusBasis R p hp)
 
-/-- Entry `(i, j)` of multiplication by `f` in the Frobenius basis. Column `j` gives the
-coordinates of `f * (1 + X) ^ j`, and addition of indices takes place in `Fin p`. -/
+/-- Entry $`(i, j)` of multiplication by {lean}`f` in the Frobenius basis. Column {lean}`j` gives
+the coordinates of $`f \cdot (1 + X)^j`, and addition of indices takes place in {lean}`Fin p`. -/
 theorem leftMulMatrix_frobeniusBasis_apply (f : R⟦X⟧) (i j : Fin p) :
     @Algebra.leftMulMatrix _ _ _ _ (frobeniusAlgebra R p) _ _ _ (frobeniusBasis R p hp)
         f i j =
@@ -91,7 +93,7 @@ theorem leftMulMatrix_frobeniusBasis_apply_same (f : R⟦X⟧) (i : Fin p) :
   rw [leftMulMatrix_frobeniusBasis_apply]
   simp [Nat.div_eq_of_lt i.isLt]
 
-/-- The integral trace is `p` times the zeroth Frobenius coordinate. -/
+/-- The integral trace is {lean}`p` times the zeroth Frobenius coordinate. -/
 theorem trace_frobeniusAlgebra_eq_mul_repr_zero (f : R⟦X⟧) :
     τ f = p * coords f 0 := by
   let := frobeniusAlgebra R p
@@ -99,7 +101,7 @@ theorem trace_frobeniusAlgebra_eq_mul_repr_zero (f : R⟦X⟧) :
   simp [Matrix.trace, nsmul_eq_mul]
 
 include hp in
-/-- The trace admits a unique integral quotient by `p`. -/
+/-- The trace admits a unique integral quotient by {lean}`p`. -/
 theorem existsUnique_trace_frobeniusAlgebra_eq_mul (f : R⟦X⟧) :
     ∃! g : R⟦X⟧, τ f = p * g := by
   have hreg : IsLeftRegular (p : R⟦X⟧) := by
@@ -109,8 +111,8 @@ theorem existsUnique_trace_frobeniusAlgebra_eq_mul (f : R⟦X⟧) :
   exact ⟨_, rfl, fun _ h ↦ hreg h.symm⟩
 
 include hp in
-/-- On powers of `1 + X` the trace removes exponents prime to `p` and divides the other
-exponents by `p`, retaining the rank factor. -/
+/-- On powers of $`1 + X` the trace removes exponents prime to {lean}`p` and divides the other
+exponents by {lean}`p`, retaining the rank factor. -/
 theorem trace_frobeniusAlgebra_one_add_X_pow (n : ℕ) :
     τ ((1 + X) ^ n) = if p ∣ n then (p : R⟦X⟧) * (1 + X) ^ (n / p) else 0 := by
   rw [trace_frobeniusAlgebra_eq_mul_repr_zero p hp, frobeniusBasis_repr_one_add_X_pow]

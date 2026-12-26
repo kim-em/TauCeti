@@ -10,38 +10,54 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import TauCeti.Algebra.MonoidAlgebra.CharacterTwist
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Restriction of determinants and character twists
 
-For an `A`-algebra map `φ : R' →ₐ[A] R` and a `d`-dimensional determinant `D` on `R`, the
-composite of the law of `D` with the degree-one law of `φ` is a `d`-dimensional determinant on
-`R'`, the *restriction* `D.comap φ`, with value `D (φ x)` at `x`. For a monoid map `f : H →* G`,
-restriction along `A[H] → A[G]` is the restriction of a determinant on `G` to `H`.
+For an $`A`-algebra map $`\varphi : R' \to R` and a $`d`-dimensional determinant $`D` on $`R`,
+the composite of the law of $`D` with the degree-one law of $`\varphi` is a $`d`-dimensional
+determinant on $`R'`, the _restriction_ {forward}`TauCeti.Determinant.comap` of $`D` along
+$`\varphi`, with value $`D(\varphi(x))` at $`x`. For a monoid map $`f : H \to G`, restriction
+along $`A[H] \to A[G]` is the restriction of a determinant on $`G` to $`H`.
 
-For a character `θ : G →* Aˣ`, restriction along the algebra automorphism `g ↦ θ(g) g` of
-`A[G]` (`MonoidAlgebra.charTwist`) is the twist `D ⊗ θ`. Its characteristic
-coefficients at `g` are `Λᵢ(g) θ(g)ⁱ`, its value at `g` is `θ(g)ᵈ D(g)`, and its characteristic
-polynomial at `g` is `∑ᵢ (-1)ⁱ θ(g)ⁱ Λᵢ(g) X^(d - i)`.
+For a character $`\theta : G \to A^\times`, restriction along the algebra automorphism
+$`g \mapsto \theta(g) g` of $`A[G]` ({name}`MonoidAlgebra.charTwist`) is the twist
+$`D \otimes \theta`. Its characteristic coefficients at $`g` are $`\Lambda_i(g) \theta(g)^i`, its
+value at $`g` is $`\theta(g)^d D(g)`, and its characteristic polynomial at $`g` is
+$`\sum_i (-1)^i \theta(g)^i \Lambda_i(g) X^{d - i}`.
 
 ## Main declarations
 
-* `TauCeti.Determinant.comap`: restriction of a determinant along an algebra map, with
-  `comap_apply`, `comap_id`, `comap_comp`, and invariance of the characteristic coefficients,
-  trace and characteristic polynomial (`charCoeff_comap`, `trace_comap`, `charpoly_comap`).
-* `TauCeti.Determinant.algHomDet_comap`, `TauCeti.Determinant.algHomPow_comap`: restriction of
-  `det ∘ ρ` along `φ` is `det ∘ (ρ ∘ φ)`, and likewise for powers of algebra maps.
-* `TauCeti.Determinant.comap_mapDomainAlgHom_apply_of`: restriction along `A[H] → A[G]`
-  computes `D` on the images of elements of `H`.
-* `TauCeti.Determinant.twist`: the twist `D ⊗ θ`, with `twist_apply`, `charCoeff_twist`,
-  `trace_twist` and `charpoly_twist` at a general element, and `charCoeff_twist_of`,
-  `twist_apply_of` and `charpoly_twist_of` at elements of `G`.
+* {forward}`TauCeti.Determinant.comap`: restriction of a determinant along an algebra map, with
+  {forward (full := TauCeti.Determinant.comap_apply)}`comap_apply`,
+  {forward (full := TauCeti.Determinant.comap_id)}`comap_id`,
+  {forward (full := TauCeti.Determinant.comap_comp)}`comap_comp`, and invariance of the
+  characteristic coefficients, trace and characteristic polynomial
+  ({forward (full := TauCeti.Determinant.charCoeff_comap)}`charCoeff_comap`,
+  {forward (full := TauCeti.Determinant.trace_comap)}`trace_comap`,
+  {forward (full := TauCeti.Determinant.charpoly_comap)}`charpoly_comap`).
+* {forward}`TauCeti.Determinant.algHomDet_comap`, {forward}`TauCeti.Determinant.algHomPow_comap`:
+  restriction of $`\det \circ \rho` along $`\varphi` is $`\det \circ (\rho \circ \varphi)`, and
+  likewise for powers of algebra maps.
+* {forward}`TauCeti.Determinant.comap_mapDomainAlgHom_apply_of`: restriction along
+  $`A[H] \to A[G]` computes $`D` on the images of elements of $`H`.
+* {forward}`TauCeti.Determinant.twist`: the twist $`D \otimes \theta`, with
+  {forward (full := TauCeti.Determinant.twist_apply)}`twist_apply`,
+  {forward (full := TauCeti.Determinant.charCoeff_twist)}`charCoeff_twist`,
+  {forward (full := TauCeti.Determinant.trace_twist)}`trace_twist` and
+  {forward (full := TauCeti.Determinant.charpoly_twist)}`charpoly_twist` at a general element,
+  and {forward (full := TauCeti.Determinant.charCoeff_twist_of)}`charCoeff_twist_of`,
+  {forward (full := TauCeti.Determinant.twist_apply_of)}`twist_apply_of` and
+  {forward (full := TauCeti.Determinant.charpoly_twist_of)}`charpoly_twist_of` at elements of
+  $`G`.
 
 ## References
 
 * [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, §1.5](https://arxiv.org/abs/0809.0415)
 * [P. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. Le Hung, J. Newton, P. Scholze,
-  R. Taylor and J. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor and J. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   §2.2.20–24, pp. 932–934](https://www.math.uchicago.edu/~fcale/papers/Ramanujan.pdf), for the
   twist by a character and its characteristic polynomial
 -/
@@ -64,9 +80,9 @@ variable {A : Type u} [CommSemiring A] {R : Type*} [Semiring R] [Algebra A R]
   {R' : Type*} [Semiring R'] [Algebra A R'] {R'' : Type*} [Semiring R''] [Algebra A R'']
   {d : ℕ} (D : Determinant A R d)
 
-/-- The restriction `D ∘ φ` of a determinant along an algebra map `φ : R' →ₐ[A] R`: the
-composite of the law of `D` with the degree-one law of `φ`, a determinant of the same
-dimension. -/
+/-- The restriction $`D \circ \varphi` of a determinant along an algebra map {lean}`φ : R' →ₐ[A] R`:
+the composite of the law of {lean}`D` with the degree-one law of {lean}`φ`, a determinant of the
+same dimension. -/
 def comap (φ : R' →ₐ[A] R) : Determinant A R' d where
   toLaw := D.toLaw.comp φ.toLinearMap.toPolynomialLaw
   isHomogeneousOfDegree := by
@@ -77,8 +93,8 @@ theorem toLaw_comap (φ : R' →ₐ[A] R) :
     (D.comap φ).toLaw = D.toLaw.comp φ.toLinearMap.toPolynomialLaw :=
   (rfl)
 
-/-- After scalar extension to `S`, the law of `D.comap φ` is the law of `D` composed with `φ`
-extended to `S`. -/
+/-- After scalar extension to {lean}`S`, the law of {lean}`D.comap φ` is the law of {lean}`D`
+composed with {lean}`φ` extended to {lean}`S`. -/
 @[simp]
 theorem comap_toFun (φ : R' →ₐ[A] R) (S : Type*) [CommSemiring S] [Algebra A S]
     (x : S ⊗[A] R') :
@@ -87,8 +103,9 @@ theorem comap_toFun (φ : R' →ₐ[A] R) (S : Type*) [CommSemiring S] [Algebra 
   rw [toLaw_comap, PolynomialLaw.toFun_comp_apply, LinearMap.toPolynomialLaw_toFun,
     LinearMap.baseChange_eq_lTensor, AlgHom.lTensor_toLinearMap_apply]
 
-/-- The `toFun'` form of `comap_toFun`, for `S` in the universe of `A`: the law of `D.comap φ`
-at `S` is the law of `D` at `S` composed with `φ` extended to `S`. -/
+/-- The {name}`PolynomialLaw.toFun'` form of {name}`comap_toFun`, for {lean}`S` in the universe of
+{lean}`A`: the law of {lean}`D.comap φ` at {lean}`S` is the law of {lean}`D` at {lean}`S` composed
+with {lean}`φ` extended to {lean}`S`. -/
 @[simp]
 theorem comap_toFun' (φ : R' →ₐ[A] R) (S : Type u) [CommSemiring S] [Algebra A S]
     (x : S ⊗[A] R') :
@@ -96,7 +113,7 @@ theorem comap_toFun' (φ : R' →ₐ[A] R) (S : Type u) [CommSemiring S] [Algebr
       D.toLaw.toFun' S (Algebra.TensorProduct.map (AlgHom.id A S) φ x) := by
   rw [PolynomialLaw.toFun'_eq_toFun, PolynomialLaw.toFun'_eq_toFun, comap_toFun]
 
-/-- The value of the restriction `D.comap φ` at `x` is `D (φ x)`. -/
+/-- The value of the restriction {lean}`D.comap φ` at {lean}`x` is {lean}`D (φ x)`. -/
 @[simp]
 theorem comap_apply (φ : R' →ₐ[A] R) (x : R') : D.comap φ x = D (φ x) := by
   rw [apply_eq_lid_toFun, comap_toFun, Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
@@ -108,13 +125,14 @@ theorem comap_id : D.comap (AlgHom.id A R) = D := by
   ext S _ _ x
   rw [comap_toFun', Algebra.TensorProduct.map_id, AlgHom.id_apply]
 
-/-- Restriction along `ψ ∘ φ` is restriction along `ψ`, then along `φ`. -/
+/-- Restriction along $`\psi \circ \varphi` is restriction along {lean}`ψ`, then along {lean}`φ`. -/
 theorem comap_comp (ψ : R' →ₐ[A] R) (φ : R'' →ₐ[A] R') :
     D.comap (ψ.comp φ) = (D.comap ψ).comap φ := by
   ext S _ _ x
   simp [← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp]
 
-/-- The characteristic coefficients of a restriction: `Λᵢ(D ∘ φ, x) = Λᵢ(D, φ x)`. -/
+/-- The characteristic coefficients of a restriction:
+$`\Lambda_i(D \circ \varphi, x) = \Lambda_i(D, \varphi x)`. -/
 @[simp]
 theorem charCoeff_comap (φ : R' →ₐ[A] R) (i : ℕ) (x : R') :
     (D.comap φ).charCoeff i x = D.charCoeff i (φ x) := by
@@ -124,20 +142,21 @@ theorem charCoeff_comap (φ : R' →ₐ[A] R) (i : ℕ) (x : R') :
     ← coeff_rid_toFun_one_tmul_add_X_tmul_one _ hi, comap_toFun]
   simp
 
-/-- The trace of a restriction is the trace composed with `φ`. -/
+/-- The trace of a restriction is the trace composed with {lean}`φ`. -/
 @[simp]
 theorem trace_comap (φ : R' →ₐ[A] R) (x : R') : (D.comap φ).trace x = D.trace (φ x) := by
   rw [trace_apply, trace_apply, charCoeff_comap]
 
-/-- Restriction of `algHomPow ψ d` along `φ` is `algHomPow (ψ ∘ φ) d`. -/
+/-- Restriction of {lean}`algHomPow ψ d` along {lean}`φ` is
+$`\operatorname{algHomPow}(\psi \circ \varphi, d)`. -/
 @[simp]
 theorem algHomPow_comap (ψ : R →ₐ[A] A) (φ : R' →ₐ[A] R) :
     (algHomPow ψ d).comap φ = algHomPow (ψ.comp φ) d := by
   ext S _ _ x
   simp [← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp]
 
-/-- Restriction along `A[H] → A[G]` for a monoid map `f : H →* G` computes `D` at the image of
-`h ∈ H`: it is the restriction of a determinant on `G` to `H`. -/
+/-- Restriction along $`A[H] \to A[G]` for a monoid map {lean}`f : H →* G` computes {lean}`D` at the
+image of $`h \in H`: it is the restriction of a determinant on {lean}`G` to {lean}`H`. -/
 theorem comap_mapDomainAlgHom_apply_of {G H : Type*} [Monoid G] [Monoid H]
     (D : Determinant A (MonoidAlgebra A G) d) (f : H →* G) (h : H) :
     D.comap (MonoidAlgebra.mapDomainAlgHom A A f) (MonoidAlgebra.of A H h) =
@@ -151,12 +170,13 @@ section CommRing
 variable {A : Type u} [CommRing A] {R : Type*} [Semiring R] [Algebra A R]
   {R' : Type*} [Semiring R'] [Algebra A R'] {d : ℕ} (D : Determinant A R d)
 
-/-- The characteristic polynomial of a restriction: `χ(D ∘ φ, x) = χ(D, φ x)`. -/
+/-- The characteristic polynomial of a restriction:
+$`\chi(D \circ \varphi, x) = \chi(D, \varphi x)`. -/
 @[simp]
 theorem charpoly_comap (φ : R' →ₐ[A] R) (x : R') : (D.comap φ).charpoly x = D.charpoly (φ x) := by
   simp [charpoly_eq_sum]
 
-/-- Restriction of `det ∘ ρ` along `φ` is `det ∘ (ρ ∘ φ)`. -/
+/-- Restriction of $`\det \circ \rho` along {lean}`φ` is $`\det \circ (\rho \circ \varphi)`. -/
 @[simp]
 theorem algHomDet_comap {n : Type*} [Fintype n] [DecidableEq n] (ρ : R →ₐ[A] Matrix n n A)
     (φ : R' →ₐ[A] R) : (algHomDet ρ).comap φ = algHomDet (ρ.comp φ) := by
@@ -170,8 +190,8 @@ section Twist
 variable {A : Type u} [CommSemiring A] {G : Type*} [Monoid G] {d : ℕ}
   (D : Determinant A (MonoidAlgebra A G) d)
 
-/-- The twist `D ⊗ θ` of a determinant on `G` by a character `θ : G →* Aˣ`: the restriction of
-`D` along `g ↦ θ(g) g` (ACC §2.2.20–24). -/
+/-- The twist $`D \otimes \theta` of a determinant on {lean}`G` by a character {lean}`θ : G →* Aˣ`:
+the restriction of {lean}`D` along $`g \mapsto \theta(g) g` (ACC §2.2.20–24). -/
 def twist (θ : G →* Aˣ) : Determinant A (MonoidAlgebra A G) d :=
   D.comap (MonoidAlgebra.charTwist θ : MonoidAlgebra A G →ₐ[A] MonoidAlgebra A G)
 
@@ -179,33 +199,34 @@ theorem twist_eq_comap (θ : G →* Aˣ) :
     D.twist θ = D.comap (MonoidAlgebra.charTwist θ : MonoidAlgebra A G →ₐ[A] MonoidAlgebra A G) :=
   (rfl)
 
-/-- The value of the twist at `x` is the value of `D` at the twisted element. -/
+/-- The value of the twist at {lean}`x` is the value of {lean}`D` at the twisted element. -/
 @[simp]
 theorem twist_apply (θ : G →* Aˣ) (x : MonoidAlgebra A G) :
     D.twist θ x = D (MonoidAlgebra.charTwist θ x) := by
   rw [twist, comap_apply, AlgEquiv.coe_toAlgHom]
 
-/-- The characteristic coefficients of the twist at `x` are those of `D` at the twisted
+/-- The characteristic coefficients of the twist at {lean}`x` are those of {lean}`D` at the twisted
 element. -/
 @[simp]
 theorem charCoeff_twist (θ : G →* Aˣ) (i : ℕ) (x : MonoidAlgebra A G) :
     (D.twist θ).charCoeff i x = D.charCoeff i (MonoidAlgebra.charTwist θ x) := by
   rw [twist, charCoeff_comap, AlgEquiv.coe_toAlgHom]
 
-/-- The trace of the twist at `x` is the trace of `D` at the twisted element. -/
+/-- The trace of the twist at {lean}`x` is the trace of {lean}`D` at the twisted element. -/
 @[simp]
 theorem trace_twist (θ : G →* Aˣ) (x : MonoidAlgebra A G) :
     (D.twist θ).trace x = D.trace (MonoidAlgebra.charTwist θ x) := by
   rw [trace_apply, trace_apply, charCoeff_twist]
 
-/-- The characteristic coefficients of the twist at `g ∈ G`: `Λᵢ(D ⊗ θ, g) = θ(g)ⁱ Λᵢ(D, g)`. -/
+/-- The characteristic coefficients of the twist at $`g \in G`:
+$`\Lambda_i(D \otimes \theta, g) = \theta(g)^i \Lambda_i(D, g)`. -/
 theorem charCoeff_twist_of (θ : G →* Aˣ) (i : ℕ) (g : G) :
     (D.twist θ).charCoeff i (MonoidAlgebra.of A G g) =
       (θ g : A) ^ i * D.charCoeff i (MonoidAlgebra.of A G g) := by
   rw [charCoeff_twist, MonoidAlgebra.charTwist_of, charCoeff_smul]
 
-/-- The value of the twist at `g ∈ G` is `θ(g)ᵈ D(g)`: the determinant character changes by
-`θᵈ`. -/
+/-- The value of the twist at $`g \in G` is $`\theta(g)^d D(g)`: the determinant character changes
+by $`\theta^d`. -/
 theorem twist_apply_of (θ : G →* Aˣ) (g : G) :
     D.twist θ (MonoidAlgebra.of A G g) = (θ g : A) ^ d * D (MonoidAlgebra.of A G g) := by
   rw [twist_apply, MonoidAlgebra.charTwist_of, map_smul]
@@ -215,7 +236,7 @@ theorem twist_apply_of (θ : G →* Aˣ) (g : G) :
 theorem twist_one : D.twist 1 = D := by
   rw [twist, MonoidAlgebra.charTwist_one, AlgEquiv.refl_toAlgHom, comap_id]
 
-/-- Twisting by `ψ` and then by `θ` is twisting by `θψ`. -/
+/-- Twisting by {lean}`ψ` and then by {lean}`θ` is twisting by $`\theta\psi`. -/
 @[simp]
 theorem twist_twist (θ ψ : G →* Aˣ) : (D.twist ψ).twist θ = D.twist (θ * ψ) := by
   rw [twist, twist, twist, ← comap_comp]
@@ -228,14 +249,15 @@ section TwistCharpoly
 variable {A : Type u} [CommRing A] {G : Type*} [Monoid G] {d : ℕ}
   (D : Determinant A (MonoidAlgebra A G) d)
 
-/-- The characteristic polynomial of the twist at `x` is that of `D` at the twisted element. -/
+/-- The characteristic polynomial of the twist at {lean}`x` is that of {lean}`D` at the twisted
+element. -/
 @[simp]
 theorem charpoly_twist (θ : G →* Aˣ) (x : MonoidAlgebra A G) :
     (D.twist θ).charpoly x = D.charpoly (MonoidAlgebra.charTwist θ x) := by
   rw [twist, charpoly_comap, AlgEquiv.coe_toAlgHom]
 
-/-- The characteristic polynomial of the twist at `g ∈ G`:
-`χ(D ⊗ θ, g) = ∑ᵢ (-1)ⁱ θ(g)ⁱ Λᵢ(g) X^(d - i)` (ACC §2.2.20–24). -/
+/-- The characteristic polynomial of the twist at $`g \in G`:
+$`\chi(D \otimes \theta, g) = \sum_i (-1)^i \theta(g)^i \Lambda_i(g) X^{d - i}` (ACC §2.2.20–24). -/
 theorem charpoly_twist_of (θ : G →* Aˣ) (g : G) :
     (D.twist θ).charpoly (MonoidAlgebra.of A G g) =
       ∑ i ∈ Finset.range (d + 1),

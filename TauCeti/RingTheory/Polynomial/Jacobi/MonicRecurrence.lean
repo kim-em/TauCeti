@@ -7,47 +7,53 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Jacobi.Recurrence
 public import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monic three-term recurrence of the Jacobi polynomials
 
-Over `ℝ`, for `-2 < α + β`, the Jacobi polynomial `Pₙ^{(α,β)} = Polynomial.jacobi α β n` has
-degree `n`, and dividing it by its leading coefficient gives the monic polynomials of a three-term
-recurrence `p_{n+2} = (X - a_{n+1}) p_{n+1} - c_{n+1} p_n`, that is `Polynomial.monicThreeTerm a c`,
-with the explicit coefficients (DLMF 18.9.2, divided by the leading coefficients)
+Over $`\mathbb{R}`, for $`-2 < \alpha + \beta`, the Jacobi polynomial $`P_n^{(\alpha,\beta)}` =
+{forward_lean}`Polynomial.jacobi α β n` has degree $`n`, and dividing it by its leading coefficient
+gives the monic polynomials of a three-term recurrence
+$`p_{n+2} = (X - a_{n+1}) p_{n+1} - c_{n+1} p_n`, that is {name}`Polynomial.monicThreeTerm` applied
+to $`a` and $`c`, with the explicit coefficients (DLMF 18.9.2, divided by the leading coefficients)
 
-* `a₀ = (β - α) / (α + β + 2)` and `a_k = (β² - α²) / ((2k + α + β) (2k + α + β + 2))` for `k ≥ 1`;
-* `c₁ = 4 (1 + α) (1 + β) / ((α + β + 2)² (α + β + 3))` and
-  `c_k = 4k (k + α) (k + β) (k + α + β) / ((2k + α + β)² ((2k + α + β)² - 1))` for `k ≥ 2`.
+* $`a_0 = (\beta - \alpha) / (\alpha + \beta + 2)` and
+  $`a_k = (\beta^2 - \alpha^2) / ((2k + \alpha + \beta) (2k + \alpha + \beta + 2))` for $`k \ge 1`;
+* $`c_1 = 4 (1 + \alpha) (1 + \beta) / ((\alpha + \beta + 2)^2 (\alpha + \beta + 3))` and
+  $`c_k = 4k (k + \alpha) (k + \beta) (k + \alpha + \beta) / ((2k + \alpha + \beta)^2 ((2k + \alpha + \beta)^2 - 1))`
+  for $`k \ge 2`.
 
-The indices `0` and `1` are listed separately because the uniform formulas read `0 / 0` there,
-at `α + β = 0` and at `α + β = -1` respectively. This is the form in which the recurrence
-coefficients of the Jacobi polynomials can be fed to statements about general three-term
-recurrences, for instance about the asymptotic distribution of their zeros: as `k → ∞`,
-`a_k → 0` and `c_k → 1/4`.
+The indices $`0` and $`1` are listed separately because the uniform formulas read $`0 / 0` there, at
+$`\alpha + \beta = 0` and at $`\alpha + \beta = -1` respectively. This is the form in which the
+recurrence coefficients of the Jacobi polynomials can be fed to statements about general three-term
+recurrences, for instance about the asymptotic distribution of their zeros: as $`k \to \infty`,
+$`a_k \to 0` and $`c_k \to 1/4`.
 
-The proof compares the coefficients of `X^{n+2}` in the three-term recurrence
-`Polynomial.jacobi_succ_succ` to get the ratio of consecutive leading coefficients, and then
-divides the recurrence by the leading coefficient of `Pₙ₊₂^{(α,β)}`.
+The proof compares the coefficients of $`X^{n+2}` in the three-term recurrence
+{name}`Polynomial.jacobi_succ_succ` to get the ratio of consecutive leading coefficients, and then
+divides the recurrence by the leading coefficient of $`P_{n+2}^{(\alpha,\beta)}`.
 
 ## Main results
 
-* `Polynomial.jacobi_eq_C_mul_monicThreeTerm`: `Pₙ^{(α,β)}` is its leading coefficient times
-  `monicThreeTerm a c n`.
+* {forward}`Polynomial.jacobi_eq_C_mul_monicThreeTerm`: $`P_n^{(\alpha,\beta)}` is its leading
+  coefficient times $`\operatorname{monicThreeTerm}(a, c, n)`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, <https://dlmf.nist.gov/18>, 18.9.1, 18.9.2.
-* G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23, (4.5.1).
+* _NIST Digital Library of Mathematical Functions_, {url}`https://dlmf.nist.gov/18`, 18.9.1, 18.9.2.
+* G. Szegő, _Orthogonal Polynomials_, AMS Colloquium Publications 23, (4.5.1).
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Comparing the coefficients of `X^{n+2}` in the three-term recurrence
-`Polynomial.jacobi_succ_succ` relates the coefficient of `X^{n+2}` in `Pₙ₊₂^{(α,β)}` to the
-coefficient of `X^{n+1}` in `Pₙ₊₁^{(α,β)}`. -/
+/-- Comparing the coefficients of $`X^{n+2}` in the three-term recurrence
+{name}`Polynomial.jacobi_succ_succ` relates the coefficient of $`X^{n+2}` in
+$`P_{n+2}^{(\alpha,\beta)}` to the coefficient of $`X^{n+1}` in $`P_{n+1}^{(\alpha,\beta)}`. -/
 private theorem coeff_jacobi_add_two {R : Type*} [CommRing R] [Algebra ℚ R] (α β : R) (n : ℕ) :
     2 * (n + 2) * (n + α + β + 2) * (2 * n + α + β + 2) * (jacobi α β (n + 2)).coeff (n + 2) =
       (2 * n + α + β + 3) * ((2 * n + α + β + 4) * (2 * n + α + β + 2)) *
@@ -61,7 +67,8 @@ private theorem coeff_jacobi_add_two {R : Type*} [CommRing R] [Algebra ℚ R] (�
     mul_zero, add_zero, sub_zero] using h
 
 /-- The Jacobi polynomial of degree one in monic form,
-`P₁^{(α,β)} = ((α + β + 2) / 2) (X - (β - α) / (α + β + 2))`, when `α + β + 2 ≠ 0`. -/
+$`P_1^{(\alpha,\beta)} = ((\alpha + \beta + 2) / 2) (X - (\beta - \alpha) / (\alpha + \beta + 2))`,
+when $`\alpha + \beta + 2 \ne 0`. -/
 private theorem jacobi_one_eq_C_mul {α β : ℝ} (h : α + β + 2 ≠ 0) :
     jacobi α β 1 = C ((α + β + 2) / 2) * (X - C ((β - α) / (α + β + 2))) := by
   have hinv : C (2⁻¹ : ℝ) * 2 = 1 := by
@@ -76,10 +83,11 @@ private theorem jacobi_one_eq_C_mul {α β : ℝ} (h : α + β + 2 ≠ 0) :
   simp only [one_div, map_inv₀, map_ofNat, map_add, map_sub, map_one] at h₁ h₂ ⊢
   linear_combination -X * h₁ + h₂ - (C α + 1) * hinv
 
-/-- The scalar identity behind the coefficient `a_{n+1}` of the monic recurrence:
-`D ℓₙ₊₂ a_{n+1} = -(2n + α + β + 3) (α² - β²) ℓₙ₊₁`, where `D` is the factor in front of
-`Pₙ₊₂^{(α,β)}` in `Polynomial.jacobi_succ_succ` and `ℓₖ` is the coefficient of `X^k` in
-`Pₖ^{(α,β)}`. -/
+/-- The scalar identity behind the coefficient $`a_{n+1}` of the monic recurrence:
+$`D \mathcal{l}_{n+2} a_{n+1} = -(2n + \alpha + \beta + 3) (\alpha^2 - \beta^2) \mathcal{l}_{n+1}`,
+where $`D` is the factor in front of $`P_{n+2}^{(\alpha,\beta)}` in
+{name}`Polynomial.jacobi_succ_succ` and $`\mathcal{l}_k` is the coefficient of $`X^k` in
+$`P_k^{(\alpha,\beta)}`. -/
 private theorem coeff_jacobi_mul_recA {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     2 * (n + 2) * (n + α + β + 2) * (2 * n + α + β + 2) * (jacobi α β (n + 2)).coeff (n + 2) *
         (if n + 1 = 0 then (β - α) / (α + β + 2)
@@ -97,9 +105,9 @@ private theorem coeff_jacobi_mul_recA {α β : ℝ} (h : -2 < α + β) (n : ℕ)
   field_simp
   ring
 
-/-- The scalar identity behind the coefficient `c_{n+1}` of the monic recurrence:
-`D ℓₙ₊₂ c_{n+1} = 2 (n + 1 + α) (n + 1 + β) (2n + α + β + 4) ℓₙ`, with `D` and `ℓₖ` as in
-`coeff_jacobi_mul_recA`. -/
+/-- The scalar identity behind the coefficient $`c_{n+1}` of the monic recurrence:
+$`D \mathcal{l}_{n+2} c_{n+1} = 2 (n + 1 + \alpha) (n + 1 + \beta) (2n + \alpha + \beta + 4) \mathcal{l}_n`,
+with $`D` and $`\mathcal{l}_k` as in {name}`coeff_jacobi_mul_recA`. -/
 private theorem coeff_jacobi_mul_recC {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     2 * (n + 2) * (n + α + β + 2) * (2 * n + α + β + 2) * (jacobi α β (n + 2)).coeff (n + 2) *
         (if n + 1 = 1 then 4 * (1 + α) * (1 + β) / ((α + β + 2) ^ 2 * (α + β + 3))
@@ -139,13 +147,14 @@ private theorem coeff_jacobi_mul_recC {α β : ℝ} (h : -2 < α + β) (n : ℕ)
   field_simp
   ring
 
-/-- **The monic three-term recurrence of the Jacobi polynomials** (DLMF 18.9.2 divided by the
-leading coefficients). For `-2 < α + β`, the Jacobi polynomial `Pₙ^{(α,β)}` is its leading
-coefficient times the `n`-th monic polynomial of the three-term recurrence with coefficients
-`a₀ = (β - α) / (α + β + 2)`,
-`a_k = (β² - α²) / ((2k + α + β) (2k + α + β + 2))` for `k ≥ 1`,
-`c₁ = 4 (1 + α) (1 + β) / ((α + β + 2)² (α + β + 3))` and
-`c_k = 4k (k + α) (k + β) (k + α + β) / ((2k + α + β)² ((2k + α + β)² - 1))` for `k ≥ 2`. -/
+/-- *The monic three-term recurrence of the Jacobi polynomials* (DLMF 18.9.2 divided by the leading
+coefficients). For $`-2 < \alpha + \beta`, the Jacobi polynomial $`P_n^{(\alpha,\beta)}` is its
+leading coefficient times the {lean}`n`-th monic polynomial of the three-term recurrence with
+coefficients $`a_0 = (\beta - \alpha) / (\alpha + \beta + 2)`,
+$`a_k = (\beta^2 - \alpha^2) / ((2k + \alpha + \beta) (2k + \alpha + \beta + 2))` for $`k \ge 1`,
+$`c_1 = 4 (1 + \alpha) (1 + \beta) / ((\alpha + \beta + 2)^2 (\alpha + \beta + 3))` and
+$`c_k = 4k (k + \alpha) (k + \beta) (k + \alpha + \beta) / ((2k + \alpha + \beta)^2 ((2k + \alpha + \beta)^2 - 1))`
+for $`k \ge 2`. -/
 theorem jacobi_eq_C_mul_monicThreeTerm {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     jacobi α β n = C (jacobi α β n).leadingCoeff *
       monicThreeTerm

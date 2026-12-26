@@ -7,46 +7,53 @@ module
 
 public import Mathlib.Algebra.Polynomial.HasseDeriv
 public import Mathlib.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse derivatives of power series
 
-The `k`th Hasse derivative of a power series `f = ∑ aₙ Xⁿ` is
+The $`k`th Hasse derivative of a power series $`f = \sum a_n X^n` is
 
-```text
+```
 D⁽ᵏ⁾ f = ∑ₙ (n + k).choose k • aₙ₊ₖ Xⁿ.
 ```
 
 It is defined coefficientwise over any semiring. Only natural-number multiples of coefficients
 occur, so the coefficients need not commute; this allows Hasse derivatives of series with
 coefficients in a noncommutative algebra, such as an algebra of operators. Over a commutative
-semiring, `k! • D⁽ᵏ⁾ = (d/dX)^[k]`. Unlike `(d/dX)^[k] / k!`, the Hasse derivative needs no division
-by `k!`, so it keeps its meaning in positive characteristic.
+semiring, $`k! \cdot D^{(k)} = (d/dX)^{[k]}`. Unlike $`(d/dX)^{[k]} / k!`, the Hasse derivative
+needs no division by $`k!`, so it keeps its meaning in positive characteristic.
 
-The definitions and lemmas parallel Mathlib's `Polynomial.hasseDeriv`, and on polynomials the two
-agree (`PowerSeries.hasseDeriv_coe`). Since a coefficient of a Hasse derivative of `f` only sees
-finitely many coefficients of `f` (`PowerSeries.trunc_hasseDeriv`), the Leibniz rule is deduced
-from Mathlib's polynomial Leibniz rule `Polynomial.hasseDeriv_mul`.
+The definitions and lemmas parallel Mathlib's {name}`Polynomial.hasseDeriv`, and on polynomials the
+two agree ({forward}`PowerSeries.hasseDeriv_coe`). Since a coefficient of a Hasse derivative of $`f`
+only sees finitely many coefficients of $`f` ({forward}`PowerSeries.trunc_hasseDeriv`), the Leibniz
+rule is deduced from Mathlib's polynomial Leibniz rule {name}`Polynomial.hasseDeriv_mul`.
 
 ## Main definitions
 
-* `PowerSeries.hasseDeriv`: the `k`th Hasse derivative, an `R`-linear map `R⟦X⟧ → R⟦X⟧`.
+* {forward}`PowerSeries.hasseDeriv`: the $`k`th Hasse derivative, an $`R`-linear map
+  $`R[\![X]\!] \to R[\![X]\!]`.
 
 ## Main results
 
-* `PowerSeries.coeff_hasseDeriv`: `coeff n (D⁽ᵏ⁾ f) = (n + k).choose k * coeff (n + k) f`.
-* `PowerSeries.hasseDeriv_coe` and `PowerSeries.trunc_hasseDeriv`: comparison with
-  `Polynomial.hasseDeriv` on polynomials and on truncations.
-* `PowerSeries.hasseDeriv_map`: Hasse derivatives commute with coefficient maps.
-* `PowerSeries.hasseDeriv_comp`: `D⁽ᵏ⁾ ∘ D⁽ˡ⁾ = (k + l).choose k • D⁽ᵏ⁺ˡ⁾`.
-* `PowerSeries.hasseDeriv_mul`: the Leibniz rule
-  `D⁽ᵏ⁾ (f * g) = ∑_{i + j = k} D⁽ⁱ⁾ f * D⁽ʲ⁾ g`, with the factors in their original order.
-* `PowerSeries.hasseDeriv_succ_X_mul` and `PowerSeries.hasseDeriv_succ_X_sub_C_mul`: its special
-  case `D⁽ᵏ⁺¹⁾ ((X - a) * f) = (X - a) * D⁽ᵏ⁺¹⁾ f + D⁽ᵏ⁾ f`.
-* `PowerSeries.hasseDeriv_one_apply` and `PowerSeries.factorial_smul_hasseDeriv`: over a
-  commutative semiring, `D⁽¹⁾ = d/dX` and `k! • D⁽ᵏ⁾ = (d/dX)^[k]`.
-* `PowerSeries.hasseDeriv_rescale`: the chain rule `D⁽ᵏ⁾ (f(a X)) = a ^ k * (D⁽ᵏ⁾ f)(a X)` for
-  rescaling.
+* {forward}`PowerSeries.coeff_hasseDeriv`:
+  $`\operatorname{coeff}(n, D^{(k)}(f)) = \binom{n+k}{k} \cdot \operatorname{coeff}(n + k, f)`.
+* {forward}`PowerSeries.hasseDeriv_coe` and {forward}`PowerSeries.trunc_hasseDeriv`: comparison with
+  {name}`Polynomial.hasseDeriv` on polynomials and on truncations.
+* {forward}`PowerSeries.hasseDeriv_map`: Hasse derivatives commute with coefficient maps.
+* {forward}`PowerSeries.hasseDeriv_comp`: $`D^{(k)} \circ D^{(l)} = \binom{k+l}{k} \cdot D^{(k+l)}`.
+* {forward}`PowerSeries.hasseDeriv_mul`: the Leibniz rule
+  $`D^{(k)}(f \cdot g) = \sum_{i + j = k} D^{(i)}(f) \cdot D^{(j)}(g)`, with the factors in their
+  original order.
+* {forward}`PowerSeries.hasseDeriv_succ_X_mul` and
+  {forward}`PowerSeries.hasseDeriv_succ_X_sub_C_mul`: its special case
+  $`D^{(k+1)}((X - a) \cdot f) = (X - a) \cdot D^{(k+1)}(f) + D^{(k)}(f)`.
+* {forward}`PowerSeries.hasseDeriv_one_apply` and {forward}`PowerSeries.factorial_smul_hasseDeriv`:
+  over a commutative semiring, $`D^{(1)} = d/dX` and $`k! \cdot D^{(k)} = (d/dX)^{[k]}`.
+* {forward}`PowerSeries.hasseDeriv_rescale`: the chain rule
+  $`D^{(k)}(f(a(X))) = a^k \cdot (D^{(k)}(f))(a(X))` for rescaling.
 
 ## References
 
@@ -68,9 +75,10 @@ section Semiring
 
 variable {R : Type*} [Semiring R] (k : ℕ)
 
-/-- The `k`th Hasse derivative of a power series `∑ aₙ Xⁿ` is `∑ (n + k).choose k • aₙ₊ₖ Xⁿ`.
-Over a commutative semiring, `k! • hasseDeriv k f` is the `k`th iterated derivative of `f`
-(`PowerSeries.factorial_smul_hasseDeriv`). -/
+/-- The {lean}`k`th Hasse derivative of a power series $`\sum a_n X^n` is
+$`\sum \binom{n+k}{k} \cdot a_{n+k} X^n`. Over a commutative semiring,
+$`k! \cdot \operatorname{hasseDeriv}(k, f)` is the {lean}`k`th iterated derivative of $`f`
+({forward}`PowerSeries.factorial_smul_hasseDeriv`). -/
 def hasseDeriv : R⟦X⟧ →ₗ[R] R⟦X⟧ where
   toFun f := mk fun n ↦ ((n + k).choose k : R) * coeff (n + k) f
   map_add' f g := by
@@ -82,25 +90,26 @@ def hasseDeriv : R⟦X⟧ →ₗ[R] R⟦X⟧ where
       (Nat.cast_commute _ a).eq]
 
 /-- The coefficients of a Hasse derivative:
-`coeff n (D⁽ᵏ⁾ f) = (n + k).choose k * coeff (n + k) f`. -/
+$`\operatorname{coeff}(n, D^{(k)}(f)) = \binom{n+k}{k} \cdot \operatorname{coeff}(n + k, f)`. -/
 @[simp]
 theorem coeff_hasseDeriv (f : R⟦X⟧) (n : ℕ) :
     coeff n (hasseDeriv k f) = ((n + k).choose k : R) * coeff (n + k) f := by
   simp [hasseDeriv]
 
-/-- The `0`th Hasse derivative is the identity. -/
+/-- The $`0`th Hasse derivative is the identity. -/
 @[simp]
 theorem hasseDeriv_zero : hasseDeriv 0 = (LinearMap.id : R⟦X⟧ →ₗ[R] R⟦X⟧) := by
   ext f n
   simp
 
-/-- On polynomials, the Hasse derivative of power series is `Polynomial.hasseDeriv`. -/
+/-- On polynomials, the Hasse derivative of power series is {name}`Polynomial.hasseDeriv`. -/
 @[simp]
 theorem hasseDeriv_coe (p : R[X]) : hasseDeriv k (p : R⟦X⟧) = (p.hasseDeriv k : R⟦X⟧) := by
   ext n
   simp [Polynomial.hasseDeriv_coeff]
 
-/-- The coefficients of `D⁽ᵏ⁾ f` below `n` only depend on the coefficients of `f` below `n + k`. -/
+/-- The coefficients of $`D^{(k)} f` below {lean}`n` only depend on the coefficients of {lean}`f`
+below $`n + k`. -/
 theorem trunc_hasseDeriv (f : R⟦X⟧) (n : ℕ) :
     trunc n (hasseDeriv k f) = (trunc (n + k) f).hasseDeriv k := by
   ext m
@@ -108,7 +117,7 @@ theorem trunc_hasseDeriv (f : R⟦X⟧) (n : ℕ) :
   -- `m + k < n + k`), and `0` otherwise
   simp [coeff_trunc, Polynomial.hasseDeriv_coeff]
 
-/-- The Hasse derivative of a monomial: `D⁽ᵏ⁾ (a Xⁿ) = n.choose k * a Xⁿ⁻ᵏ`. -/
+/-- The Hasse derivative of a monomial: $`D^{(k)}(a X^n) = \binom{n}{k} \cdot a X^{n-k}`. -/
 @[simp]
 theorem hasseDeriv_monomial (n : ℕ) (a : R) :
     hasseDeriv k (monomial n a) = monomial (n - k) ((n.choose k : R) * a) := by
@@ -128,7 +137,8 @@ theorem hasseDeriv_map {S : Type*} [Semiring S] (φ : R →+* S) (f : R⟦X⟧) 
   ext n
   simp
 
-/-- The composition of Hasse derivatives: `D⁽ᵏ⁾ ∘ D⁽ˡ⁾ = (k + l).choose k • D⁽ᵏ⁺ˡ⁾`. -/
+/-- The composition of Hasse derivatives: $`D^{(k)} \circ D^{(l)} = \binom{k+l}{k} \cdot D^{(k+l)}`.
+-/
 theorem hasseDeriv_comp (l : ℕ) :
     (hasseDeriv k).comp (hasseDeriv l) =
       (k + l).choose k • (hasseDeriv (k + l) : R⟦X⟧ →ₗ[R] R⟦X⟧) := by
@@ -144,8 +154,9 @@ theorem hasseDeriv_comp (l : ℕ) :
   simp only [LinearMap.comp_apply, LinearMap.smul_apply, map_nsmul, coeff_hasseDeriv, add_assoc]
   simp only [nsmul_eq_mul, ← mul_assoc, ← Nat.cast_mul, key]
 
-/-- The **Leibniz rule** for Hasse derivatives:
-`D⁽ᵏ⁾ (f * g) = ∑_{i + j = k} D⁽ⁱ⁾ f * D⁽ʲ⁾ g`. The coefficients need not commute. -/
+/-- The *Leibniz rule* for Hasse derivatives:
+$`D^{(k)}(f \cdot g) = \sum_{i + j = k} D^{(i)}(f) \cdot D^{(j)}(g)`. The coefficients need not
+commute. -/
 theorem hasseDeriv_mul (f g : R⟦X⟧) :
     hasseDeriv k (f * g) = ∑ ij ∈ antidiagonal k, hasseDeriv ij.1 f * hasseDeriv ij.2 g := by
   ext n
@@ -181,7 +192,8 @@ theorem hasseDeriv_mul (f g : R⟦X⟧) :
         exact Finset.sum_congr rfl fun ij hij ↦
           (htrunc ij.1 ij.2 n (by rw [mem_antidiagonal] at hij; omega)).symm
 
-/-- The Leibniz rule for a product with `X`: `D⁽ᵏ⁺¹⁾ (X * f) = X * D⁽ᵏ⁺¹⁾ f + D⁽ᵏ⁾ f`. -/
+/-- The Leibniz rule for a product with {name}`X`:
+$`D^{(k+1)}(X \cdot f) = X \cdot D^{(k+1)}(f) + D^{(k)}(f)`. -/
 theorem hasseDeriv_succ_X_mul (f : R⟦X⟧) :
     hasseDeriv (k + 1) (X * f) = X * hasseDeriv (k + 1) f + hasseDeriv k f := by
   ext n
@@ -197,8 +209,8 @@ section Ring
 
 variable {R : Type*} [Ring R] (k : ℕ)
 
-/-- The Leibniz rule for a product with `X - a`:
-`D⁽ᵏ⁺¹⁾ ((X - a) * f) = (X - a) * D⁽ᵏ⁺¹⁾ f + D⁽ᵏ⁾ f`. -/
+/-- The Leibniz rule for a product with $`X - a`:
+$`D^{(k+1)}((X - a) \cdot f) = (X - a) \cdot D^{(k+1)}(f) + D^{(k)}(f)`. -/
 theorem hasseDeriv_succ_X_sub_C_mul (a : R) (f : R⟦X⟧) :
     hasseDeriv (k + 1) ((X - C a) * f) = (X - C a) * hasseDeriv (k + 1) f + hasseDeriv k f := by
   simp only [sub_mul, map_sub, hasseDeriv_succ_X_mul, ← smul_eq_C_mul, map_smul]
@@ -216,15 +228,15 @@ theorem hasseDeriv_one_apply (f : R⟦X⟧) : hasseDeriv 1 f = d⁄dX f := by
   ext n
   simp [coeff_derivative, mul_comm]
 
-/-- `k!` times the `k`th Hasse derivative is the `k`th iterated derivative:
-`k! • D⁽ᵏ⁾ f = (d/dX)^[k] f`. -/
+/-- $`k!` times the {lean}`k`th Hasse derivative is the {lean}`k`th iterated derivative:
+$`k! \cdot D^{(k)}(f) = (d/dX)^{[k]}(f)`. -/
 theorem factorial_smul_hasseDeriv (k : ℕ) (f : R⟦X⟧) :
     k ! • hasseDeriv k f = d⁄dX^[k] f := by
   ext n
   simp [coeff_iterate_derivative, Nat.ascFactorial_eq_factorial_mul_choose, nsmul_eq_mul, mul_assoc]
 
-/-- **The chain rule for Hasse derivatives under rescaling**: the `k`th Hasse derivative of
-`f(a X)` is `a ^ k * (D⁽ᵏ⁾ f)(a X)`. -/
+/-- *The chain rule for Hasse derivatives under rescaling*: the {lean}`k`th Hasse derivative of
+$`f(a X)` is $`a^k \cdot (D^{(k)}(f))(a(X))`. -/
 theorem hasseDeriv_rescale (k : ℕ) (a : R) (f : R⟦X⟧) :
     hasseDeriv k (rescale a f) = C (a ^ k) * rescale a (hasseDeriv k f) := by
   ext n

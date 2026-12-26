@@ -12,85 +12,93 @@ import TauCeti.Data.Set.Card
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.RingTheory.PowerSeries.GaussNorm.NearOne
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical Weierstrass products of entire power series
 
-Over a complete ultrametric normed commutative ring `R`, a family `c : ι → R` defines a convergent
-unconditional infinite product
+Over a complete ultrametric normed commutative ring $`R`, a family $`c : \iota \to R` defines a
+convergent unconditional infinite product
 
-```text
-∏' i, (1 - cᵢ X)
-```
+$$`\prod_{i} (1 - c_i X)`
 
-in the Gauss topology of `PowerSeries.IsEntire.subring R` if and only if `c` tends to `0` along the
-cofinite filter; the forward implication needs no completeness hypothesis on `R`, since the
-degree-`1` coefficients of the finite partial products recover `- ∑ cᵢ`. When `c → 0` cofinitely,
-evaluating `∏' i, (1 - cᵢ X)` at any element `b` of a complete normed commutative `R`-algebra with
-bounded scalar action gives the unconditional product `∏' i, (1 - cᵢ • b)`.
+in the Gauss topology of {name}`PowerSeries.IsEntire.subring` of $`R` if and only if $`c` tends to
+$`0` along the cofinite filter; the forward implication needs no completeness hypothesis on
+$`R`, since the degree-$`1` coefficients of the finite partial products recover $`-\sum_i c_i`.
+When $`c \to 0` cofinitely, evaluating $`\prod_i (1 - c_i X)` at any element $`b` of a complete
+normed commutative $`R`-algebra with bounded scalar action gives the unconditional product
+$`\prod_i (1 - c_i \bullet b)`.
 
-Specialising to a complete ultrametric normed field `K` and a family `α : ι → K` with `‖α i‖ → ∞`
-cofinitely yields the canonical Weierstrass product `∏' i, (1 - αᵢ⁻¹ X)`. When every `α i` is
-nonzero, splitting this product at the finite set `s` of indices with `‖α i‖ ≤ r` exhibits its
-normalised Weierstrass preparation `TauCeti.PowerSeries.IsDiscPreparation` on every closed disc of
-radius `r ≥ 0`: the polynomial factor is `∏_{i ∈ s} (1 - αᵢ⁻¹ X)` of degree `s.card`, and the
-remaining tail product is restricted at `r` with Gauss distance strictly below `1` from `1`. In
-consequence, in every complete normed field extension `L` of `K`, the multiplicity of each `x ∈ L`
-as a zero of the infinite product is the number of indices `i` with `algebraMap K L (α i) = x`, the
-zero multiset on `{x ∈ L : ‖x‖ ≤ r}` is the multiset image of `s`, and the zeros in `L` are
-precisely the images of the `α i`. Allowing a power of `X` for a zero at `0` constructs a nonzero
-entire series with any prescribed multiplicity function `m : K → ℕ` whose support meets every closed
-disc in a finite set.
+Specialising to a complete ultrametric normed field $`K` and a family $`\alpha : \iota \to K` with
+$`\|\alpha i\| \to \infty` cofinitely yields the canonical Weierstrass product
+$`\prod_i (1 - \alpha_i^{-1} X)`. When every $`\alpha i` is nonzero, splitting this product at the
+finite set $`s` of indices with $`\|\alpha i\| \le r` exhibits its normalised Weierstrass
+preparation {name}`TauCeti.PowerSeries.IsDiscPreparation` on every closed disc of radius $`r \ge 0`:
+the polynomial factor is $`\prod_{i \in s} (1 - \alpha_i^{-1} X)` of degree $`|s|`, and the
+remaining tail product is restricted at $`r` with Gauss distance strictly below $`1` from $`1`. In
+consequence, in every complete normed field extension $`L` of $`K`, the multiplicity of each
+$`x \in L` as a zero of the infinite product is the number of indices $`i` with
+$`\operatorname{algebraMap}_{K,L}(\alpha(i)) = x`, the zero multiset on $`\{x \in L : \|x\| \le r\}`
+is the multiset image of $`s`, and the zeros in $`L` are precisely the images of the $`\alpha i`.
+Allowing a power of $`X` for a zero at $`0` constructs a nonzero entire series with any prescribed
+multiplicity function $`m : K \to \mathbb{N}` whose support meets every closed disc in a finite set.
 
-Conversely, over an algebraically closed complete ultrametric normed field `K`, every entire power
-series `f` with constant coefficient `1` is the unconditional `HasProd` of the factors `1 - αᵢ⁻¹ X`
-along any family `α : ι → K` listing each zero of `f` as many times as its multiplicity, and admits
-a countable such indexing; this also evaluates pointwise at any element of a complete normed
-commutative `K`-algebra with bounded scalar action. This upgrades the radius-filtered
-disc-subproduct convergence of `PowerSeries.IsEntire.tendsto_polynomialHom_prod_zeroMultiset` to an
-enumeration-independent unconditional infinite product in `PowerSeries.IsEntire.subring K`.
+Conversely, over an algebraically closed complete ultrametric normed field $`K`, every entire power
+series $`f` with constant coefficient $`1` is the unconditional {name}`HasProd` of the factors
+$`1 - \alpha_i^{-1} X` along any family $`\alpha : \iota \to K` listing each zero of $`f` as many
+times as its multiplicity, and admits a countable such indexing; this also evaluates pointwise at
+any element of a complete normed commutative $`K`-algebra with bounded scalar action. This upgrades
+the radius-filtered disc-subproduct convergence of
+{name}`PowerSeries.IsEntire.tendsto_polynomialHom_prod_zeroMultiset` to an enumeration-independent
+unconditional infinite product in {name}`PowerSeries.IsEntire.subring` of $`K`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_mul_X_iff` (with
-  `tendsto_cofinite_zero_of_multipliable_polynomialHom_one_sub_C_mul_X` and
-  `multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero`): unconditional
-  convergence of `∏' i, (1 - cᵢ X)` in `PowerSeries.IsEntire.subring R` iff `c → 0` cofinitely.
-* `TauCeti.PowerSeries.IsEntire.constantCoeff_tprod_one_sub_polynomialHom_C_mul_X`,
-  `TauCeti.PowerSeries.IsEntire.hasProd_evalAt_tprod_polynomialHom_one_sub_C_mul_X`,
-  `TauCeti.PowerSeries.IsEntire.gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_le`, and
-  `TauCeti.PowerSeries.IsEntire.gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_lt`:
+* {forward}`TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_mul_X_iff` (with
+  {forward (full := TauCeti.PowerSeries.IsEntire.tendsto_cofinite_zero_of_multipliable_polynomialHom_one_sub_C_mul_X)}`tendsto_cofinite_zero_of_multipliable_polynomialHom_one_sub_C_mul_X`
+  and
+  {forward (full := TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero)}`multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero`):
+  unconditional convergence of $`\prod_i (1 - c_i X)` in {name}`PowerSeries.IsEntire.subring` of
+  $`R` iff $`c \to 0` cofinitely.
+* {forward}`TauCeti.PowerSeries.IsEntire.constantCoeff_tprod_one_sub_polynomialHom_C_mul_X`,
+  {forward}`TauCeti.PowerSeries.IsEntire.hasProd_evalAt_tprod_polynomialHom_one_sub_C_mul_X`,
+  {forward}`TauCeti.PowerSeries.IsEntire.gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_le`,
+  and
+  {forward}`TauCeti.PowerSeries.IsEntire.gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_lt`:
   constant coefficient, pointwise evaluation, and closed/strict Gauss-norm bounds for
-  `∏' i, (1 - cᵢ X)`.
-* `TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_inv_mul_X` and
-  `TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_inv_mul_X_iff`: unconditional
-  convergence of `∏' i, (1 - αᵢ⁻¹ X)` from `‖α i‖ → ∞` cofinitely.
-* `TauCeti.PowerSeries.IsEntire.isDiscPreparation_tprod_polynomialHom_one_sub_C_inv_mul_X`:
-  splitting `∏' i, (1 - αᵢ⁻¹ X)` at `‖α i‖ ≤ r` gives its normalised Weierstrass disc preparation
-  at every radius `r ≥ 0`.
-* `TauCeti.PowerSeries.IsEntire.order_taylor_tprod_polynomialHom_one_sub_C_inv_mul_X`,
-  `TauCeti.PowerSeries.IsEntire.zeroMultiset_tprod_polynomialHom_one_sub_C_inv_mul_X` and
-  `TauCeti.PowerSeries.IsEntire.evalAt_tprod_polynomialHom_one_sub_C_inv_mul_X_eq_zero_iff`:
+  $`\prod_i (1 - c_i X)`.
+* {forward}`TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_inv_mul_X` and
+  {forward}`TauCeti.PowerSeries.IsEntire.multipliable_polynomialHom_one_sub_C_inv_mul_X_iff`:
+  unconditional convergence of $`\prod_i (1 - \alpha_i^{-1} X)` from $`\|\alpha i\| \to \infty`
+  cofinitely.
+* {forward}`TauCeti.PowerSeries.IsEntire.isDiscPreparation_tprod_polynomialHom_one_sub_C_inv_mul_X`:
+  splitting $`\prod_i (1 - \alpha_i^{-1} X)` at $`\|\alpha i\| \le r` gives its normalised
+  Weierstrass disc preparation at every radius $`r \ge 0`.
+* {forward}`TauCeti.PowerSeries.IsEntire.order_taylor_tprod_polynomialHom_one_sub_C_inv_mul_X`,
+  {forward}`TauCeti.PowerSeries.IsEntire.zeroMultiset_tprod_polynomialHom_one_sub_C_inv_mul_X` and
+  {forward}`TauCeti.PowerSeries.IsEntire.evalAt_tprod_polynomialHom_one_sub_C_inv_mul_X_eq_zero_iff`:
   Taylor-order multiplicities, closed-disc zero multisets, and zeros of the canonical product in
   every complete normed field extension.
-* `TauCeti.PowerSeries.IsEntire.exists_isEntire_order_taylor_eq`,
-  `TauCeti.PowerSeries.IsEntire.exists_isEntire_constantCoeff_eq_one_order_taylor_eq` and
-  `TauCeti.PowerSeries.IsEntire.existsUnique_isEntire_constantCoeff_eq_one_order_taylor_eq`:
-  existence of a nonzero entire series for any multiplicity function `m` whose support meets every
-  closed disc in a finite set; existence with constant coefficient `1` when additionally
-  `m 0 = 0`; and uniqueness with constant coefficient `1` when `K` is also algebraically closed.
-* `PowerSeries.IsEntire.hasProd_polynomialHom_one_sub_C_inv_mul_X`,
-  `PowerSeries.IsEntire.exists_countable_hasProd_polynomialHom_one_sub_C_inv_mul_X` and
-  `PowerSeries.IsEntire.hasProd_evalAt_one_sub_inv_smul`: over an algebraically closed complete
-  ultrametric field, every entire series with constant coefficient `1` is the unconditional
-  `HasProd` over any multiplicity-accurate enumeration of its zeros, admits a countable such
-  enumeration, and evaluates pointwise as `∏' i, (1 - αᵢ⁻¹ • b)`.
+* {forward}`TauCeti.PowerSeries.IsEntire.exists_isEntire_order_taylor_eq`,
+  {forward}`TauCeti.PowerSeries.IsEntire.exists_isEntire_constantCoeff_eq_one_order_taylor_eq` and
+  {forward}`TauCeti.PowerSeries.IsEntire.existsUnique_isEntire_constantCoeff_eq_one_order_taylor_eq`:
+  existence of a nonzero entire series for any multiplicity function $`m` whose support meets every
+  closed disc in a finite set; existence with constant coefficient $`1` when additionally
+  $`m(0) = 0`; and uniqueness with constant coefficient $`1` when $`K` is also algebraically closed.
+* {forward}`PowerSeries.IsEntire.hasProd_polynomialHom_one_sub_C_inv_mul_X`,
+  {forward}`PowerSeries.IsEntire.exists_countable_hasProd_polynomialHom_one_sub_C_inv_mul_X` and
+  {forward}`PowerSeries.IsEntire.hasProd_evalAt_one_sub_inv_smul`: over an algebraically closed
+  complete ultrametric field, every entire series with constant coefficient $`1` is the
+  unconditional {name}`HasProd` over any multiplicity-accurate enumeration of its zeros, admits a
+  countable such enumeration, and evaluates pointwise as $`\prod_i (1 - \alpha_i^{-1} \bullet b)`.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §4, in particular (4.13).
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Chapter IV §4.
 -/
 
@@ -107,8 +115,8 @@ section NormedCommRing
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
 
-/-- The norm on the closed disc of positive radius `r` of the linear monomial `c X` is at most
-`‖c‖ * r`. -/
+/-- The norm on the closed disc of positive radius {lean}`r` of the linear monomial $`c X` is at
+most $`\|c\| \cdot r`. -/
 private theorem norm_restrict_polynomialHom_C_mul_X_le (r : Set.Ioi (0 : ℝ)) (c : R) :
     ‖restrict r (_root_.PowerSeries.IsEntire.polynomialHom (Polynomial.C c * Polynomial.X))‖ ≤
       ‖c‖ * (r : ℝ) := by
@@ -120,11 +128,11 @@ private theorem norm_restrict_polynomialHom_C_mul_X_le (r : Set.Ioi (0 : ℝ)) (
     rw [map_neg, neg_mul, sub_neg_eq_add, add_sub_cancel_left]
   rw [heq, TauCeti.PowerSeries.gaussNorm_one_sub_C_mul_X_sub_one (-c) r.property.le, norm_neg]
 
-/-- **Necessary condition for multipliability of `1 - cᵢ X`.** Over an ultrametric normed
-commutative ring, if the linear factors `1 - cᵢ X` are unconditionally multipliable in the Gauss
-topology of entire series, then `c` tends to `0` along the cofinite filter. Neither completeness nor
-multiplicativity of the norm is needed: multiplying any constant-one partial product by `1 - cᵢ X`
-changes its degree-`1` coefficient by `-cᵢ`. -/
+/-- *Necessary condition for multipliability of $`1 - c_i X`.* Over an ultrametric normed
+commutative ring, if the linear factors $`1 - c_i X` are unconditionally multipliable in the Gauss
+topology of entire series, then {lean}`c` tends to $`0` along the cofinite filter. Neither
+completeness nor multiplicativity of the norm is needed: multiplying any constant-one partial
+product by $`1 - c_i X` changes its degree-$`1` coefficient by $`-c_i`. -/
 theorem tendsto_cofinite_zero_of_multipliable_polynomialHom_one_sub_C_mul_X {ι : Type*}
     {c : ι → R} (hm : Multipliable fun i ↦
       _root_.PowerSeries.IsEntire.polynomialHom (1 - Polynomial.C (c i) * Polynomial.X)) :
@@ -165,9 +173,9 @@ theorem tendsto_cofinite_zero_of_multipliable_polynomialHom_one_sub_C_mul_X {ι 
     exact (dist_triangle_right _ _ L).trans_lt ((add_lt_add h1 h2).trans_eq (add_halves ε))
   exact hi hci
 
-/-- **Sufficient condition for multipliability of `1 - cᵢ X`.** Over a complete ultrametric normed
-commutative ring, if `c` tends to `0` along the cofinite filter, then the linear factors `1 - cᵢ X`
-are unconditionally multipliable in `PowerSeries.IsEntire.subring R`. -/
+/-- *Sufficient condition for multipliability of $`1 - c_i X`.* Over a complete ultrametric normed
+commutative ring, if {lean}`c` tends to $`0` along the cofinite filter, then the linear factors
+$`1 - c_i X` are unconditionally multipliable in {lean}`PowerSeries.IsEntire.subring R`. -/
 theorem multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero [CompleteSpace R]
     {ι : Type*} {c : ι → R} (hc : Tendsto c cofinite (𝓝 0)) :
     Multipliable fun i ↦
@@ -184,9 +192,9 @@ theorem multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero [Com
   refine squeeze_zero_norm (fun i ↦ norm_restrict_polynomialHom_C_mul_X_le r (c i)) ?_
   simpa using hc.norm.mul_const (r : ℝ)
 
-/-- **Multipliability criterion for canonical linear factors.** Over a complete ultrametric normed
-commutative ring, `∏' i, (1 - cᵢ X)` converges unconditionally in the Gauss topology of entire
-series if and only if `c` tends to `0` along the cofinite filter. -/
+/-- *Multipliability criterion for canonical linear factors.* Over a complete ultrametric normed
+commutative ring, $`\prod_i (1 - c_i X)` converges unconditionally in the Gauss topology of entire
+series if and only if {lean}`c` tends to $`0` along the cofinite filter. -/
 theorem multipliable_polynomialHom_one_sub_C_mul_X_iff [CompleteSpace R] {ι : Type*}
     {c : ι → R} :
     Multipliable (fun i ↦
@@ -195,9 +203,11 @@ theorem multipliable_polynomialHom_one_sub_C_mul_X_iff [CompleteSpace R] {ι : T
   ⟨tendsto_cofinite_zero_of_multipliable_polynomialHom_one_sub_C_mul_X,
     multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero⟩
 
-/-- The infinite product `∏' i, (1 - cᵢ X)` in `PowerSeries.IsEntire.subring R` (in `simp`-normal
-form `∏' i, (1 - polynomialHom (C cᵢ) * polynomialHom X)`) always has constant coefficient `1`
-(both when it converges and, through the `tprod` default `1`, when it does not). -/
+/-- The infinite product $`\prod_i (1 - c_i X)` in {lean}`PowerSeries.IsEntire.subring R` (in
+{tactic}`simp`-normal form
+$`\prod_i (1 - \operatorname{polynomialHom}(C(c_i)) \cdot \operatorname{polynomialHom}(X))`) always
+has constant coefficient $`1` (both when it converges and, through the {name}`tprod` default $`1`,
+when it does not). -/
 @[simp]
 theorem constantCoeff_tprod_one_sub_polynomialHom_C_mul_X {ι : Type*} (c : ι → R) :
     _root_.PowerSeries.constantCoeff
@@ -213,17 +223,18 @@ theorem constantCoeff_tprod_one_sub_polynomialHom_C_mul_X {ι : Type*} (c : ι �
     simp
 
 omit [IsUltrametricDist R] in
-/-- The underlying formal power series of `polynomialHom (1 - C c * X)` is `1 - C c * X`. -/
+/-- The underlying formal power series of $`\operatorname{polynomialHom}(1 - C(c) \cdot X)` is
+$`1 - C(c) \cdot X`. -/
 private theorem coe_polynomialHom_one_sub_C_mul_X (c : R) :
     ((_root_.PowerSeries.IsEntire.polynomialHom (1 - Polynomial.C c * Polynomial.X) :
       _root_.PowerSeries.IsEntire.subring R) : R⟦X⟧) =
       1 - _root_.PowerSeries.C c * _root_.PowerSeries.X := by
   simp
 
-/-- **Pointwise evaluation of a Weierstrass product.** Over a complete ultrametric normed
-commutative ring `R`, if `c → 0` along the cofinite filter, then at every element `b` of a
-complete normed commutative `R`-algebra with bounded scalar action, evaluating `∏' i, (1 - cᵢ X)`
-gives the unconditional product `∏' i, (1 - cᵢ • b)`. -/
+/-- *Pointwise evaluation of a Weierstrass product.* Over a complete ultrametric normed commutative
+ring {lean}`R`, if $`c \to 0` along the cofinite filter, then at every element {lean}`b` of a
+complete normed commutative {lean}`R`-algebra with bounded scalar action, evaluating
+$`\prod_i (1 - c_i X)` gives the unconditional product $`\prod_i (1 - c_i \bullet b)`. -/
 theorem hasProd_evalAt_tprod_polynomialHom_one_sub_C_mul_X
     [CompleteSpace R] {A ι : Type*} [NormedCommRing A] [Algebra R A] [IsBoundedSMul R A]
     [CompleteSpace A] {c : ι → R} (hc : Tendsto c cofinite (𝓝 0)) (b : A) :
@@ -236,10 +247,10 @@ theorem hasProd_evalAt_tprod_polynomialHom_one_sub_C_mul_X
   exact hprod.congr_fun fun i ↦ by
     rw [coe_polynomialHom_one_sub_C_mul_X, _root_.PowerSeries.evalAt_one_sub_C_mul_X]
 
-/-- **Closed Gauss-norm bound for a Weierstrass product.** When every `cᵢ` satisfies
-`‖cᵢ‖ * r ≤ B` (`0 ≤ r`, `0 ≤ B ≤ 1`), the infinite product `∏' i, (1 - cᵢ X)` is within `≤ B` of
-`1` in the Gauss norm at radius `r` (both when it converges and, via the `tprod` default `1`, when
-it does not). -/
+/-- *Closed Gauss-norm bound for a Weierstrass product.* When every $`c_i` satisfies
+$`\|c_i\| \cdot r \le B` ($`0 \le r`, $`0 \le B \le 1`), the infinite product $`\prod_i (1 - c_i X)`
+is within $`\le B` of $`1` in the Gauss norm at radius {lean}`r` (both when it converges and, via
+the {name}`tprod` default $`1`, when it does not). -/
 theorem gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_le {ι : Type*} {c : ι → R}
     {r B : ℝ} (hr : 0 ≤ r) (hB0 : 0 ≤ B) (hB1 : B ≤ 1) (hle : ∀ i, ‖c i‖ * r ≤ B) :
     (((∏' i, _root_.PowerSeries.IsEntire.polynomialHom
@@ -255,10 +266,10 @@ theorem gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_le {ι : Type*} {c
       _root_.PowerSeries.gaussNorm_zero norm r norm_zero]
     exact hB0
 
-/-- **Strict Gauss-norm bound for a Weierstrass product.** When every `cᵢ` satisfies `‖cᵢ‖ * r < B`
-(`0 ≤ r`, `0 < B ≤ 1`), the infinite product `∏' i, (1 - cᵢ X)` is within `< B` of `1` in the
-Gauss norm at radius `r` (both when it converges and, via the `tprod` default `1`, when it does
-not). -/
+/-- *Strict Gauss-norm bound for a Weierstrass product.* When every $`c_i` satisfies
+$`\|c_i\| \cdot r < B` ($`0 \le r`, $`0 < B \le 1`), the infinite product $`\prod_i (1 - c_i X)` is
+within $`< B` of $`1` in the Gauss norm at radius {lean}`r` (both when it converges and, via the
+{name}`tprod` default $`1`, when it does not). -/
 theorem gaussNorm_tprod_polynomialHom_one_sub_C_mul_X_sub_one_lt {ι : Type*} {c : ι → R}
     {r B : ℝ} (hr : 0 ≤ r) (hB0 : 0 < B) (hB1 : B ≤ 1) (hlt : ∀ i, ‖c i‖ * r < B) :
     (((∏' i, _root_.PowerSeries.IsEntire.polynomialHom
@@ -281,8 +292,9 @@ section NormedField
 universe u
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
-/-- A finite product of factors `1 - αᵢ⁻¹ X` over nonzero roots `αᵢ` lying in `{‖x‖ ≤ r}` (`r > 0`)
-has degree `s.card` and is distinguished of degree `s.card` at `r`. -/
+/-- A finite product of factors $`1 - \alpha_i^{-1} X` over nonzero roots $`\alpha_i` lying in
+$`\{\|x\| \le r\}` ($`r > 0`) has degree {lean}`s.card` and is distinguished of degree
+{lean}`s.card` at {lean}`r`. -/
 private theorem isDistinguished_prod_one_sub_C_inv_mul_X {ι : Type*} (s : Finset ι) {α : ι → K}
     (hα0 : ∀ i ∈ s, α i ≠ 0) {r : ℝ} (hr0 : 0 < r) (hs : ∀ i ∈ s, ‖α i‖ ≤ r) :
     (∏ i ∈ s, (1 - Polynomial.C (α i)⁻¹ * Polynomial.X)).natDegree = s.card ∧
@@ -312,9 +324,10 @@ private theorem isDistinguished_prod_one_sub_C_inv_mul_X {ι : Type*} (s : Finse
     simpa only [_root_.PowerSeries.monomial_zero_eq_C_apply] using
       (TauCeti.PowerSeries.isDistinguished_monomial hr0 hc0 0).mul hQdist hr0 (norm_mul _ _)
 
-/-- **Multipliability of the canonical Weierstrass product.** Over a complete ultrametric normed
-field `K`, if `‖α i‖ → ∞` along the cofinite filter, then the canonical factors `1 - αᵢ⁻¹ X` are
-unconditionally multipliable in `PowerSeries.IsEntire.subring K`. -/
+/-- *Multipliability of the canonical Weierstrass product.* Over a complete ultrametric normed field
+{lean}`K`, if $`\|\alpha i\| \to \infty` along the cofinite filter, then the canonical factors
+$`1 - \alpha_i^{-1} X` are unconditionally multipliable in {lean}`PowerSeries.IsEntire.subring K`.
+-/
 theorem multipliable_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K] {ι : Type*}
     {α : ι → K} (hα : Tendsto (fun i ↦ ‖α i‖) cofinite atTop) :
     Multipliable fun i ↦
@@ -322,9 +335,10 @@ theorem multipliable_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K] {ι : T
   multipliable_polynomialHom_one_sub_C_mul_X_of_tendsto_cofinite_zero
     (tendsto_inv₀_cobounded.comp (tendsto_norm_atTop_iff_cobounded.mp hα))
 
-/-- **Multipliability criterion for nonzero prescribed zeros.** Over a complete ultrametric normed
-field `K`, for a family `α : ι → K` of nonzero elements, `∏' i, (1 - αᵢ⁻¹ X)` converges
-unconditionally in `PowerSeries.IsEntire.subring K` if and only if `‖α i‖ → ∞` cofinitely. -/
+/-- *Multipliability criterion for nonzero prescribed zeros.* Over a complete ultrametric normed
+field {lean}`K`, for a family $`\alpha : \iota \to K` of nonzero elements,
+$`\prod_i (1 - \alpha_i^{-1} X)` converges unconditionally in {lean}`PowerSeries.IsEntire.subring K`
+if and only if $`\|\alpha i\| \to \infty` cofinitely. -/
 theorem multipliable_polynomialHom_one_sub_C_inv_mul_X_iff [CompleteSpace K] {ι : Type*}
     {α : ι → K} (hα0 : ∀ i, α i ≠ 0) :
     Multipliable (fun i ↦
@@ -337,12 +351,13 @@ theorem multipliable_polynomialHom_one_sub_C_inv_mul_X_iff [CompleteSpace K] {ι
       (by simpa using h.norm) (.of_forall fun i ↦ norm_pos_iff.mpr (inv_ne_zero (hα0 i)))
   simpa only [Pi.inv_def, norm_inv, inv_inv] using hgt.inv_tendsto_nhdsGT_zero
 
-/-- **Normalised Weierstrass disc preparation of the canonical product.** Let `α : ι → K` be a
-family of nonzero elements of a complete ultrametric normed field `K` with `‖α i‖ → ∞` cofinitely,
-and let `s` be the finite set of indices with `‖α i‖ ≤ r` for a radius `r ≥ 0`. Splitting the
-canonical product `∏' i, (1 - αᵢ⁻¹ X)` into the finite polynomial `∏_{i ∈ s} (1 - αᵢ⁻¹ X)` and the
-complementary infinite product exhibits its normalised preparation on the closed disc of radius `r`
-in degree `s.card`. -/
+/-- *Normalised Weierstrass disc preparation of the canonical product.* Let $`\alpha : \iota \to K`
+be a family of nonzero elements of a complete ultrametric normed field {lean}`K` with
+$`\|\alpha i\| \to \infty` cofinitely, and let {lean}`s` be the finite set of indices with
+$`\|\alpha i\| \le r` for a radius $`r \ge 0`. Splitting the canonical product
+$`\prod_i (1 - \alpha_i^{-1} X)` into the finite polynomial $`\prod_{i \in s} (1 - \alpha_i^{-1} X)`
+and the complementary infinite product exhibits its normalised preparation on the closed disc of
+radius {lean}`r` in degree {lean}`s.card`. -/
 theorem isDiscPreparation_tprod_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K] {ι : Type*}
     {α : ι → K} (hα : Tendsto (fun i ↦ ‖α i‖) cofinite atTop) (hα0 : ∀ i, α i ≠ 0)
     {r : ℝ} (hr : 0 ≤ r) {s : Finset ι} (hs : ∀ i, i ∈ s ↔ ‖α i‖ ≤ r) :
@@ -395,11 +410,11 @@ theorem isDiscPreparation_tprod_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace
     rw [hmul, ← add_zero s.card]
     exact hPdist.mul hUdist hr0 (norm_mul _ _)
 
-/-- **Multiplicities of zeros of the canonical product.** Let `α : ι → K` be a family of nonzero
-elements of a complete ultrametric normed field `K` with `‖α i‖ → ∞` cofinitely. In every complete
-normed field extension `L` of `K`, the multiplicity of any `x ∈ L` as a zero of
-`∏' i, (1 - αᵢ⁻¹ X)` (the order of its Taylor translate at `x`) is the cardinality of the fiber
-`{i : ι | algebraMap K L (α i) = x}`. -/
+/-- *Multiplicities of zeros of the canonical product.* Let $`\alpha : \iota \to K` be a family of
+nonzero elements of a complete ultrametric normed field {lean}`K` with $`\|\alpha i\| \to \infty`
+cofinitely. In every complete normed field extension {lean}`L` of {lean}`K`, the multiplicity of any
+$`x \in L` as a zero of $`\prod_i (1 - \alpha_i^{-1} X)` (the order of its Taylor translate at
+{lean}`x`) is the cardinality of the fiber {lean}`{i : ι | algebraMap K L (α i) = x}`. -/
 theorem order_taylor_tprod_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K]
     {ι L : Type*} [NormedField L] [NormedAlgebra K L] [CompleteSpace L]
     {α : ι → K} (hα : Tendsto (fun i ↦ ‖α i‖) cofinite atTop) (hα0 : ∀ i, α i ≠ 0) (x : L) :
@@ -442,11 +457,13 @@ theorem order_taylor_tprod_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K]
     exact ⟨fun h ↦ ⟨by rw [← norm_algebraMap' L (α i), ← h]; exact hx, h⟩, fun h ↦ h.2⟩
   rw [hset, Set.encard_coe_eq_coe_finsetCard, Finset.card_def, Finset.filter_val]
 
-/-- **Zero multiset of the canonical product on a closed disc.** Let `α : ι → K` be a family of
-nonzero elements of a complete ultrametric normed field `K` with `‖α i‖ → ∞` cofinitely, and let
-`s` be the finite set of indices with `‖α i‖ ≤ r` (for any real `r`, including `r ≤ 0`). In every
-complete normed field extension `L` of `K`, the zero multiset of `∏' i, (1 - αᵢ⁻¹ X)` on the closed
-disc of radius `r` is the multiset image of `s` under `algebraMap K L ∘ α`. -/
+/-- *Zero multiset of the canonical product on a closed disc.* Let $`\alpha : \iota \to K` be a
+family of nonzero elements of a complete ultrametric normed field {lean}`K` with
+$`\|\alpha i\| \to \infty` cofinitely, and let {lean}`s` be the finite set of indices with
+$`\|\alpha i\| \le r` (for any real {lean}`r`, including $`r \le 0`). In every complete normed field
+extension {lean}`L` of {lean}`K`, the zero multiset of $`\prod_i (1 - \alpha_i^{-1} X)` on the
+closed disc of radius {lean}`r` is the multiset image of {lean}`s` under {lean}`algebraMap K L ∘ α`.
+-/
 theorem zeroMultiset_tprod_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K]
     {ι L : Type*} [NormedField L] [NormedAlgebra K L] [CompleteSpace L]
     {α : ι → K} (hα : Tendsto (fun i ↦ ‖α i‖) cofinite atTop) (hα0 : ∀ i, α i ≠ 0)
@@ -468,10 +485,11 @@ theorem zeroMultiset_tprod_polynomialHom_one_sub_C_inv_mul_X [CompleteSpace K]
       exact ⟨fun h ↦ ⟨by rw [← norm_algebraMap' L (α i), ← h]; exact hx, h⟩, fun h ↦ h.2⟩
     rw [hset, Set.encard_coe_eq_coe_finsetCard, Finset.card_def, Finset.filter_val]
 
-/-- **Zeros of the canonical product in a field extension.** Let `α : ι → K` be a family of nonzero
-elements of a complete ultrametric normed field `K` with `‖α i‖ → ∞` cofinitely. In every complete
-normed field extension `L` of `K`, a point `x : L` is a zero of `∏' i, (1 - αᵢ⁻¹ X)` if and only if
-`x = algebraMap K L (α i)` for some `i`. -/
+/-- *Zeros of the canonical product in a field extension.* Let $`\alpha : \iota \to K` be a family
+of nonzero elements of a complete ultrametric normed field {lean}`K` with $`\|\alpha i\| \to \infty`
+cofinitely. In every complete normed field extension {lean}`L` of {lean}`K`, a point $`x : L` is a
+zero of $`\prod_i (1 - \alpha_i^{-1} X)` if and only if
+$`x = \operatorname{algebraMap}_{K,L}(\alpha(i))` for some $`i`. -/
 theorem evalAt_tprod_polynomialHom_one_sub_C_inv_mul_X_eq_zero_iff [CompleteSpace K]
     {ι L : Type*} [NormedField L] [NormedAlgebra K L] [CompleteSpace L]
     {α : ι → K} (hα : Tendsto (fun i ↦ ‖α i‖) cofinite atTop) (hα0 : ∀ i, α i ≠ 0) (x : L) :
@@ -485,11 +503,12 @@ theorem evalAt_tprod_polynomialHom_one_sub_C_inv_mul_X_eq_zero_iff [CompleteSpac
     order_taylor_tprod_polynomialHom_one_sub_C_inv_mul_X hα hα0 x, ne_eq, Set.encard_eq_zero]
   exact Set.ne_empty_iff_nonempty.trans Set.nonempty_def
 
-/-- **Enumeration-independent unconditional Weierstrass product.** Let `f` be an entire power series
-with constant coefficient `1` over an algebraically closed complete ultrametric normed field `K`.
-For any indexing type `ι` and any family `α : ι → K` listing each point `x : K` as many times as the
-multiplicity of `f` at `x` (the order of its Taylor translate), the factors `1 - αᵢ⁻¹ X` have
-unconditional product `f` in `PowerSeries.IsEntire.subring K`. -/
+/-- *Enumeration-independent unconditional Weierstrass product.* Let {lean}`f` be an entire power
+series with constant coefficient $`1` over an algebraically closed complete ultrametric normed field
+{lean}`K`. For any indexing type {lean}`ι` and any family $`\alpha : \iota \to K` listing each point
+$`x : K` as many times as the multiplicity of {lean}`f` at $`x` (the order of its Taylor translate),
+the factors $`1 - \alpha_i^{-1} X` have unconditional product {lean}`f` in
+{lean}`PowerSeries.IsEntire.subring K`. -/
 theorem _root_.PowerSeries.IsEntire.hasProd_polynomialHom_one_sub_C_inv_mul_X
     [CompleteSpace K] [IsAlgClosed K] {f : K⟦X⟧} (hf : f.IsEntire)
     (h0 : _root_.PowerSeries.constantCoeff f = 1) {ι : Type*} {α : ι → K}
@@ -524,11 +543,11 @@ theorem _root_.PowerSeries.IsEntire.hasProd_polynomialHom_one_sub_C_inv_mul_X
   have hsub : G = ⟨f, _root_.PowerSeries.IsEntire.mem_subring.mpr hf⟩ := Subtype.ext hGeq.symm
   exact hsub ▸ hm.hasProd
 
-/-- **Existence of a countable canonical Weierstrass product.** Over an algebraically closed
-complete ultrametric normed field `K`, every entire power series `f` with constant coefficient `1`
-admits a countable family `α : ι → K` of nonzero elements listing the zeros of `f` with their
-multiplicities such that `∏' i, (1 - αᵢ⁻¹ X)` converges unconditionally to `f` in
-`PowerSeries.IsEntire.subring K`. -/
+/-- *Existence of a countable canonical Weierstrass product.* Over an algebraically closed complete
+ultrametric normed field {lean}`K`, every entire power series {lean}`f` with constant coefficient
+$`1` admits a countable family $`\alpha : \iota \to K` of nonzero elements listing the zeros of
+{lean}`f` with their multiplicities such that $`\prod_i (1 - \alpha_i^{-1} X)` converges
+unconditionally to {lean}`f` in {lean}`PowerSeries.IsEntire.subring K`. -/
 theorem _root_.PowerSeries.IsEntire.exists_countable_hasProd_polynomialHom_one_sub_C_inv_mul_X
     [CompleteSpace K] [IsAlgClosed K] {f : K⟦X⟧} (hf : f.IsEntire)
     (h0 : _root_.PowerSeries.constantCoeff f = 1) :
@@ -570,10 +589,10 @@ theorem _root_.PowerSeries.IsEntire.exists_countable_hasProd_polynomialHom_one_s
       rw [hemp, Set.encard_empty, hord]
   exact ⟨ι, inferInstance, α, hα0, hα, hf.hasProd_polynomialHom_one_sub_C_inv_mul_X h0 hα⟩
 
-/-- **Existence of an entire series with prescribed zero divisor (normalised at `0`).** Given
-`m : K → ℕ` with `m 0 = 0` whose support meets every closed disc in a finite set, there exists an
-entire series over `K` with constant coefficient `1` whose Taylor order at each `x : K` is
-`m x`. -/
+/-- *Existence of an entire series with prescribed zero divisor (normalised at $`0`).* Given
+$`m : K \to \mathbb{N}` with {lean}`m 0 = 0` whose support meets every closed disc in a finite set,
+there exists an entire series over {lean}`K` with constant coefficient $`1` whose Taylor order at
+each $`x : K` is $`m(x)`. -/
 theorem exists_isEntire_constantCoeff_eq_one_order_taylor_eq
     [CompleteSpace K] {m : K → ℕ} (hm : ∀ r : ℝ, {x | ‖x‖ ≤ r ∧ m x ≠ 0}.Finite)
     (hm0 : m 0 = 0) :
@@ -601,9 +620,9 @@ theorem exists_isEntire_constantCoeff_eq_one_order_taylor_eq
   simp only [Algebra.algebraMap_self, _root_.PowerSeries.map_id, id_eq, RingHom.id_apply] at hord
   rw [hord, Set.encard_setOf_sigma_fst_eq, ENat.card_eq_coe_fintype_card, Fintype.card_fin]
 
-/-- **Existence of an entire series with prescribed zero divisor.** Given `m : K → ℕ` whose support
-meets every closed disc in a finite set, there exists a nonzero entire series over `K` whose Taylor
-order at every `x : K` is `m x`. -/
+/-- *Existence of an entire series with prescribed zero divisor.* Given $`m : K \to \mathbb{N}`
+whose support meets every closed disc in a finite set, there exists a nonzero entire series over
+{lean}`K` whose Taylor order at every $`x : K` is $`m(x)`. -/
 theorem exists_isEntire_order_taylor_eq [CompleteSpace K] {m : K → ℕ}
     (hm : ∀ r : ℝ, {x | ‖x‖ ≤ r ∧ m x ≠ 0}.Finite) :
     ∃ f : K⟦X⟧, f.IsEntire ∧ f ≠ 0 ∧ ∀ x : K, (_root_.PowerSeries.taylor x f).order = m x := by
@@ -624,10 +643,10 @@ theorem exists_isEntire_order_taylor_eq [CompleteSpace K] {m : K → ℕ}
       _root_.PowerSeries.order_taylor_X_pow, hord x]
     by_cases hx : x = 0 <;> simp [m', hx]
 
-/-- **Unique normalised entire series with prescribed zeros.** Over an algebraically closed complete
-ultrametric normed field, there is a unique entire series with constant coefficient `1` and a given
-multiplicity function `m : K → ℕ` with `m 0 = 0` whose support meets every closed disc in a finite
-set. -/
+/-- *Unique normalised entire series with prescribed zeros.* Over an algebraically closed complete
+ultrametric normed field, there is a unique entire series with constant coefficient $`1` and a given
+multiplicity function $`m : K \to \mathbb{N}` with {lean}`m 0 = 0` whose support meets every closed
+disc in a finite set. -/
 theorem existsUnique_isEntire_constantCoeff_eq_one_order_taylor_eq
     [CompleteSpace K] [IsAlgClosed K] {m : K → ℕ}
     (hm : ∀ r : ℝ, {x | ‖x‖ ≤ r ∧ m x ≠ 0}.Finite) (hm0 : m 0 = 0) :
@@ -638,11 +657,11 @@ theorem existsUnique_isEntire_constantCoeff_eq_one_order_taylor_eq
   refine ⟨f, ⟨hf, hf0, hord⟩, fun g ⟨hg, hg0, hord'⟩ ↦
     hg.eq_of_order_taylor_eq hf hg0 hf0 fun x ↦ (hord' x).trans (hord x).symm⟩
 
-/-- **Pointwise unconditional product expansion of an entire series.** Over an algebraically closed
-complete ultrametric normed field `K`, for any entire series `f` with constant coefficient `1`, any
-indexing `α : ι → K` of its zeros with multiplicity, and any element `b` of a complete normed
-commutative `K`-algebra with bounded scalar action, `f(b) = ∏' i, (1 - αᵢ⁻¹ • b)`
-unconditionally. -/
+/-- *Pointwise unconditional product expansion of an entire series.* Over an algebraically closed
+complete ultrametric normed field {lean}`K`, for any entire series {lean}`f` with constant
+coefficient $`1`, any indexing $`\alpha : \iota \to K` of its zeros with multiplicity, and any
+element {lean}`b` of a complete normed commutative {lean}`K`-algebra with bounded scalar action,
+$`f(b) = \prod_i (1 - \alpha_i^{-1} \bullet b)` unconditionally. -/
 theorem _root_.PowerSeries.IsEntire.hasProd_evalAt_one_sub_inv_smul [CompleteSpace K]
     [IsAlgClosed K] {A ι : Type*} [NormedCommRing A] [Algebra K A] [IsBoundedSMul K A]
     [CompleteSpace A] {f : K⟦X⟧} (hf : f.IsEntire) (h0 : _root_.PowerSeries.constantCoeff f = 1)

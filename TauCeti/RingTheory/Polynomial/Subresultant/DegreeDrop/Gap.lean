@@ -7,43 +7,47 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Subresultant.Polynomial
 import TauCeti.LinearAlgebra.Matrix.Determinant.Proportional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subresultants above the actual degree of an input
 
-Let `q` have formal bound `n` but actual degree `e < n`, as happens when a leading coefficient
-vanishes under specialization. For indices `j < e` the subresultants of `p` and `q` are the
-ones computed at the bound `e`, up to a power of `p.coeff m`
-(`Polynomial.subresultant_eq_C_coeff_pow_mul_of_right_degree_drop`), and at `j = e` they are a
-scalar multiple of `q` (`Polynomial.subresultant_right_bound_of_degree_drop`). This file treats
-the remaining strict indices `e ≤ j < min m n`. The column block of shifts of `q` has `m - j`
-columns, and its first two columns read only the first row of the coefficient matrix once
-`e < j`. Consequently:
+Let $`q` have formal bound $`n` but actual degree $`e < n`, as happens when a leading coefficient
+vanishes under specialization. For indices $`j < e` the subresultants of $`p` and $`q` are the ones
+computed at the bound $`e`, up to a power of $`\operatorname{coeff}(p, m)`
+({name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Polynomial")}`Polynomial.subresultant_eq_C_coeff_pow_mul_of_right_degree_drop`),
+and at $`j = e` they are a scalar multiple of $`q`
+({name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Polynomial")}`Polynomial.subresultant_right_bound_of_degree_drop`).
+This file treats the remaining strict indices $`e \le j < \min m n`. The column block of shifts of
+$`q` has $`m - j` columns, and its first two columns read only the first row of the coefficient
+matrix once $`e < j`. Consequently:
 
-* if `e < j` and `j + 2 ≤ m`, every coefficient minor vanishes, so the subresultant is zero;
-* at the last strict index `j = m - 1`, with `e ≤ j`, the subresultant is
-  `p.coeff m ^ (n - j) • q`.
+* if $`e < j` and $`j + 2 \le m`, every coefficient minor vanishes, so the subresultant is zero;
+* at the last strict index $`j = m - 1`, with $`e \le j`, the subresultant is
+  $`\operatorname{coeff}(p, m)^{n - j} \cdot q`.
 
-These two identities together with the two results above determine the subresultants of `p` and
-`q` at every strict index from the actual degree of `q`. The left versions follow by the
-block-swap sign. Taking `q` constant gives the subresultants of a polynomial and a constant.
+These two identities together with the two results above determine the subresultants of $`p` and
+$`q` at every strict index from the actual degree of $`q`. The left versions follow by the
+block-swap sign. Taking $`q` constant gives the subresultants of a polynomial and a constant.
 
 All four right degree-drop identities, the two of this file and the two results above, hold over
-every commutative ring, with no hypothesis on `p` and no nonvanishing assumption on any
+every commutative ring, with no hypothesis on $`p` and no nonvanishing assumption on any
 coefficient.
 
 ## Main results
 
-* `Polynomial.subresultant_eq_zero_of_natDegree_right_lt`,
-  `Polynomial.subresultant_eq_zero_of_natDegree_left_lt`: vanishing in the degree gap.
-* `Polynomial.subresultant_eq_C_mul_of_natDegree_right_le`,
-  `Polynomial.subresultant_eq_C_mul_of_natDegree_left_le`: the last strict index.
-* `Polynomial.subresultant_C_right`, `Polynomial.subresultant_C_left`: subresultants with a
-  constant input at positive indices.
+* {forward}`Polynomial.subresultant_eq_zero_of_natDegree_right_lt`,
+  {forward}`Polynomial.subresultant_eq_zero_of_natDegree_left_lt`: vanishing in the degree gap.
+* {forward}`Polynomial.subresultant_eq_C_mul_of_natDegree_right_le`,
+  {forward}`Polynomial.subresultant_eq_C_mul_of_natDegree_left_le`: the last strict index.
+* {forward}`Polynomial.subresultant_C_right`, {forward}`Polynomial.subresultant_C_left`:
+  subresultants with a constant input at positive indices.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapter 4 (specialization of subresultants).
 -/
 
@@ -55,9 +59,9 @@ variable {R : Type*} [CommRing R] {p q : R[X]} {m n j k : ℕ}
 
 /-! ### Vanishing in the degree gap -/
 
-/-- If the right input has degree below `j` and the `q`-block has at least two columns, every
-coefficient minor at index `j` vanishes: the first two `q`-columns are supported in the first
-row. -/
+/-- If the right input has degree below {lean}`j` and the {lean}`q`-block has at least two columns,
+every coefficient minor at index {lean}`j` vanishes: the first two {lean}`q`-columns are supported
+in the first row. -/
 theorem subresultantCoeff_eq_zero_of_natDegree_right_lt
     (hq : q.natDegree < j) (hjm : j + 2 ≤ m) (k : ℕ) :
     subresultantCoeff p q m n j k = 0 := by
@@ -92,8 +96,8 @@ theorem subresultant_eq_zero_of_natDegree_right_lt
   ext k
   simp [subresultantCoeff_eq_zero_of_natDegree_right_lt hq hjm]
 
-/-- If the left input has degree below `j` and the `p`-block has at least two columns, every
-coefficient minor at index `j` vanishes. -/
+/-- If the left input has degree below {lean}`j` and the {lean}`p`-block has at least two columns,
+every coefficient minor at index {lean}`j` vanishes. -/
 theorem subresultantCoeff_eq_zero_of_natDegree_left_lt
     (hp : p.natDegree < j) (hjn : j + 2 ≤ n) (k : ℕ) :
     subresultantCoeff p q m n j k = 0 := by
@@ -114,9 +118,9 @@ theorem subresultant_eq_zero_of_natDegree_left_lt
 
 /-! ### The last strict index -/
 
-/-- At index `j` with left bound `j + 1`, if the right input has degree at most `j`, the
-coefficient minors are the coefficients of `q` times `p.coeff (j + 1) ^ (n - j)`: the
-coefficient matrix is upper triangular. -/
+/-- At index {lean}`j` with left bound $`j + 1`, if the right input has degree at most {lean}`j`,
+the coefficient minors are the coefficients of {lean}`q` times {lean}`p.coeff (j + 1) ^ (n - j)`:
+the coefficient matrix is upper triangular. -/
 theorem subresultantCoeff_eq_coeff_pow_mul_of_natDegree_right_le
     (hq : q.natDegree ≤ j) (hjn : j ≤ n) (hk : k ≤ j) :
     subresultantCoeff p q (j + 1) n j k = p.coeff (j + 1) ^ (n - j) * q.coeff k := by
@@ -157,15 +161,16 @@ theorem subresultantCoeff_eq_coeff_pow_mul_of_natDegree_right_le
     (by simp)]
   simp [mul_comm]
 
-/-- At index `j` with left bound `j + 1`, if the right input has degree at most `j`, the
-principal coefficient is `p.coeff (j + 1) ^ (n - j) * q.coeff j`. -/
+/-- At index {lean}`j` with left bound $`j + 1`, if the right input has degree at most {lean}`j`,
+the principal coefficient is {lean}`p.coeff (j + 1) ^ (n - j) * q.coeff j`. -/
 theorem psc_eq_coeff_pow_mul_of_natDegree_right_le
     (hq : q.natDegree ≤ j) (hjn : j ≤ n) :
     psc p q (j + 1) n j = p.coeff (j + 1) ^ (n - j) * q.coeff j := by
   simpa using subresultantCoeff_eq_coeff_pow_mul_of_natDegree_right_le (p := p) hq hjn le_rfl
 
-/-- **The last strict index.** At index `j` with left bound `j + 1 ≤ n`, if the right input has
-degree at most `j`, the subresultant polynomial is `p.coeff (j + 1) ^ (n - j) • q`. -/
+/-- *The last strict index.* At index {lean}`j` with left bound $`j + 1 \le n`, if the right input
+has degree at most {lean}`j`, the subresultant polynomial is {lean}`p.coeff (j + 1) ^ (n - j) • q`.
+-/
 theorem subresultant_eq_C_mul_of_natDegree_right_le
     (hq : q.natDegree ≤ j) (hjn : j < n) :
     subresultant p q (j + 1) n j = C (p.coeff (j + 1) ^ (n - j)) * q := by
@@ -178,8 +183,9 @@ theorem subresultant_eq_C_mul_of_natDegree_right_le
   · simp only [hk, and_false, ↓reduceIte]
     rw [coeff_eq_zero_of_natDegree_lt (p := q) (by omega), mul_zero]
 
-/-- At index `j` with right bound `j + 1`, if the left input has degree at most `j`, the
-coefficient minors are the coefficients of `p` times `(-q.coeff (j + 1)) ^ (m - j)`. -/
+/-- At index {lean}`j` with right bound $`j + 1`, if the left input has degree at most {lean}`j`,
+the coefficient minors are the coefficients of {lean}`p` times {lean}`(-q.coeff (j + 1)) ^ (m - j)`.
+-/
 theorem subresultantCoeff_eq_neg_coeff_pow_mul_of_natDegree_left_le
     (hp : p.natDegree ≤ j) (hjm : j ≤ m) (hk : k ≤ j) :
     subresultantCoeff p q m (j + 1) j k = (-q.coeff (j + 1)) ^ (m - j) * p.coeff k := by
@@ -187,15 +193,15 @@ theorem subresultantCoeff_eq_neg_coeff_pow_mul_of_natDegree_left_le
     Nat.add_sub_cancel_left]
   ring
 
-/-- At index `j` with right bound `j + 1`, if the left input has degree at most `j`, the
-principal coefficient is `(-q.coeff (j + 1)) ^ (m - j) * p.coeff j`. -/
+/-- At index {lean}`j` with right bound $`j + 1`, if the left input has degree at most {lean}`j`,
+the principal coefficient is {lean}`(-q.coeff (j + 1)) ^ (m - j) * p.coeff j`. -/
 theorem psc_eq_neg_coeff_pow_mul_of_natDegree_left_le
     (hp : p.natDegree ≤ j) (hjm : j ≤ m) :
     psc p q m (j + 1) j = (-q.coeff (j + 1)) ^ (m - j) * p.coeff j := by
   simpa using subresultantCoeff_eq_neg_coeff_pow_mul_of_natDegree_left_le (q := q) hp hjm le_rfl
 
-/-- At index `j` with right bound `j + 1 ≤ m`, if the left input has degree at most `j`, the
-subresultant polynomial is `(-q.coeff (j + 1)) ^ (m - j) • p`. -/
+/-- At index {lean}`j` with right bound $`j + 1 \le m`, if the left input has degree at most
+{lean}`j`, the subresultant polynomial is {lean}`(-q.coeff (j + 1)) ^ (m - j) • p`. -/
 theorem subresultant_eq_C_mul_of_natDegree_left_le
     (hp : p.natDegree ≤ j) (hjm : j < m) :
     subresultant p q m (j + 1) j = C ((-q.coeff (j + 1)) ^ (m - j)) * p := by
@@ -206,9 +212,9 @@ theorem subresultant_eq_C_mul_of_natDegree_left_le
 
 /-! ### Constant inputs -/
 
-/-- At a positive index, the subresultant of `p` and a constant `c` is zero, except at the last
-strict index `j = m - 1 < n`, where it is the constant `c * p.coeff m ^ (n - j)`. At index zero
-it is the constant resultant (`Polynomial.subresultant_zero`). -/
+/-- At a positive index, the subresultant of {lean}`p` and a constant {lean}`c` is zero, except at
+the last strict index $`j = m - 1 < n`, where it is the constant {lean}`c * p.coeff m ^ (n - j)`. At
+index zero it is the constant resultant ({name}`Polynomial.subresultant_zero`). -/
 theorem subresultant_C_right (p : R[X]) (c : R) (hj : 0 < j) :
     subresultant p (C c) m n j = if j + 1 = m ∧ j < n then C (c * p.coeff m ^ (n - j)) else 0 := by
   split_ifs with h
@@ -218,8 +224,9 @@ theorem subresultant_C_right (p : R[X]) (c : R) (hj : 0 < j) :
     · exact subresultant_eq_zero_of_natDegree_right_lt (by simpa using hj) hjm
     · exact subresultant_eq_zero_of_min_le _ _ _ _ _ (by omega)
 
-/-- At a positive index, the subresultant of a constant `c` and `q` is zero, except at the last
-strict index `j = n - 1 < m`, where it is the constant `(-q.coeff n) ^ (m - j) * c`. -/
+/-- At a positive index, the subresultant of a constant {lean}`c` and {lean}`q` is zero, except at
+the last strict index $`j = n - 1 < m`, where it is the constant {lean}`(-q.coeff n) ^ (m - j) * c`.
+-/
 theorem subresultant_C_left (c : R) (q : R[X]) (hj : 0 < j) :
     subresultant (C c) q m n j =
       if j + 1 = n ∧ j < m then C ((-q.coeff n) ^ (m - j) * c) else 0 := by

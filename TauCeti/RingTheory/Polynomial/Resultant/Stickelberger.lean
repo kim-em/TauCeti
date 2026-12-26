@@ -12,6 +12,8 @@ import TauCeti.RingTheory.MvPolynomial.SquareModFour
 import TauCeti.RingTheory.Polynomial.Resultant.FreeMonic
 import TauCeti.RingTheory.Polynomial.Resultant.Normalization
 
+set_option doc.verso true
+
 /-!
 # Stickelberger's congruence for binary forms
 
@@ -21,15 +23,15 @@ roots at infinity. Its residue modulo four is constant on each coefficient class
 so divisibility by four at one representative is strong divisibility throughout the class.
 In particular, no integral binary-form discriminant has valuation exactly one at two.
 
-The monic case uses Mathlib's `MvPolynomial.esymmAlgEquiv` to descend the even and odd
+The monic case uses Mathlib's {name}`MvPolynomial.esymmAlgEquiv` to descend the even and odd
 parts argument from the roots, adapting the number-field proof in
-`TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger`. The identity
-`Polynomial.discr_integralNormalization` then reduces the universal binary-form case to
+{module -checked}`TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger`. The identity
+{name}`Polynomial.discr_integralNormalization` then reduces the universal binary-form case to
 cancelling an even power of the leading variable.
 
 ## References
 
-* M. Bhargava, A. Shankar, and X. Wang, *Squarefree values of polynomial discriminants II*,
+* M. Bhargava, A. Shankar, and X. Wang, _Squarefree values of polynomial discriminants II_,
   Forum Math. Pi 13 (2025), e17, §1 and Appendix A.
 -/
 

@@ -9,60 +9,68 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import TauCeti.RingTheory.PowerSeries.Entire.Basic
 public import TauCeti.RingTheory.PowerSeries.EvalAt
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of entire power series
 
-For a power series `f = ∑ aₙ Xⁿ` over a commutative ring `R` and an element `b` of an `R`-algebra
-`A`, `PowerSeries.evalAt f b` is the infinite sum `∑ₙ aₙ • bⁿ`, with the junk value `0` when the
-sum does not converge. When `R` is normed, `A` is a complete seminormed ring with
-`‖r • x‖ ≤ ‖r‖ ‖x‖`, and `f` is entire, the sum converges absolutely at every `b`: since `f` is
-restricted at the radius `2 ‖b‖`, its terms are bounded by a constant times `2⁻ⁿ`. No ultrametric
-hypothesis is needed for convergence, so this evaluates entire series both at operators on
-`p`-adic Banach spaces and in complex Banach algebras. When `A` is normed, evaluation at `b`
-is a ring homomorphism on the subring of entire series (`PowerSeries.IsEntire.evalAtHom`).
-Evaluation commutes with continuous algebra homomorphisms into Hausdorff algebras.
+For a power series $`f = \sum a_n X^n` over a commutative ring $`R` and an element $`b` of an
+$`R`-algebra $`A`, {name}`PowerSeries.evalAt` applied to $`f` and $`b` is the infinite sum
+$`\sum_n a_n \cdot b^n`, with the junk value $`0` when the sum does not converge. When $`R` is
+normed, $`A` is a complete seminormed ring with $`\|r \cdot x\| \le \|r\| \|x\|`, and $`f` is
+entire, the sum converges absolutely at every $`b`: since $`f` is restricted at the radius
+$`2 \|b\|`, its terms are bounded by a constant times $`2^{-n}`. No ultrametric hypothesis is needed
+for convergence, so this evaluates entire series both at operators on $`p`-adic Banach spaces and in
+complex Banach algebras. When $`A` is normed, evaluation at $`b` is a ring homomorphism on the
+subring of entire series ({forward}`PowerSeries.IsEntire.evalAtHom`). Evaluation commutes with
+continuous algebra homomorphisms into Hausdorff algebras.
 
-The same bound shows that an entire series `F = ∑ Fₙ Xⁿ` with coefficients in a complete normed
-ring, such as a series of operators, can be evaluated at every scalar: the sum
-`PowerSeries.evalScalar F a = ∑ₙ aⁿ • Fₙ` converges absolutely.
+The same bound shows that an entire series $`F = \sum F_n X^n` with coefficients in a complete
+normed ring, such as a series of operators, can be evaluated at every scalar: the sum
+$`\operatorname{evalScalar}(F, a) = \sum_n a^n \cdot F_n` converges absolutely.
 
-A consequence used for Fredholm determinants: if `f(0) = 1` and `f(a) = 0`, then `a` is a unit
-with inverse `-∑ₙ aₙ₊₁ • aⁿ`, since `f(a) = 1 + a ∑ₙ aₙ₊₁ • aⁿ`.
+A consequence used for Fredholm determinants: if $`f(0) = 1` and $`f(a) = 0`, then $`a` is a unit
+with inverse $`-\sum_n a_{n+1} \cdot a^n`, since $`f(a) = 1 + a \sum_n a_{n+1} \cdot a^n`.
 
-The same identity `f(x) = a₀ + x ∑ₙ aₙ₊₁ • xⁿ`, together with continuity of `f` at `0`, gives an
-identity principle over coefficient rings: an entire series over a complete normed commutative
-ring vanishing at non-zero-divisors accumulating at `0` is zero. Over Tate scalars, where the
-powers of a pseudo-uniformiser are such points, an entire series is therefore determined by its
-values.
+The same identity $`f(x) = a_0 + x \sum_n a_{n+1} \cdot x^n`, together with continuity of $`f` at
+$`0`, gives an identity principle over coefficient rings: an entire series over a complete normed
+commutative ring vanishing at non-zero-divisors accumulating at $`0` is zero. Over Tate scalars,
+where the powers of a pseudo-uniformiser are such points, an entire series is therefore determined
+by its values.
 
 ## Main definitions
 
-* `PowerSeries.IsEntire.evalAtHom`: evaluation at `b` as a ring homomorphism on entire series.
+* {forward}`PowerSeries.IsEntire.evalAtHom`: evaluation at $`b` as a ring homomorphism on entire
+  series.
 
 ## Main results
 
-* `PowerSeries.IsEntire.hasSum_evalAt`: the series `∑ aₙ • bⁿ` converges to `f(b)`.
-* `PowerSeries.IsEntire.hasSum_evalScalar`: the series `∑ aⁿ • Fₙ` converges to `F(a)`.
-* `PowerSeries.IsEntire.evalScalar_add`: evaluation at a scalar is additive on entire series.
-* `PowerSeries.IsEntire.evalAt_add`, `PowerSeries.IsEntire.evalAt_mul`: evaluation is additive and
-  multiplicative on entire series.
-* `PowerSeries.IsEntire.evalAt_sum`: evaluation commutes with finite sums of entire series.
-* `PowerSeries.IsEntire.map_evalAt`: naturality in the algebra.
-* `PowerSeries.IsEntire.evalAt_map`: naturality in continuous coefficient homomorphisms.
-* `PowerSeries.IsEntire.evalAt_hasseDeriv_X_sub_C_pow_mul`: the evaluated Leibniz rule
-  `(Δʲ ((X - a)ᵐ g))(a) = (Δʲ⁻ᵐ g)(a)` for `m ≤ j`, and `0` otherwise.
-* `PowerSeries.IsEntire.isUnit_of_evalAt_eq_zero` and
-  `PowerSeries.IsEntire.inverse_eq_of_evalAt_eq_zero`: a zero of an entire series with constant
-  coefficient `1` is a unit, with explicit inverse.
-* `PowerSeries.IsEntire.tendsto_evalAt_nhds_zero_nhds_constantCoeff`: continuity of evaluation at
-  `0`.
-* `PowerSeries.IsEntire.eq_zero_of_frequently_evalAt_eq_zero`,
-  `PowerSeries.IsEntire.eq_of_forall_evalAt_eq`: the identity principle.
+* {forward}`PowerSeries.IsEntire.hasSum_evalAt`: the series $`\sum a_n \cdot b^n` converges to
+  $`f(b)`.
+* {forward}`PowerSeries.IsEntire.hasSum_evalScalar`: the series $`\sum a^n \cdot F_n` converges to
+  $`F(a)`.
+* {forward}`PowerSeries.IsEntire.evalScalar_add`: evaluation at a scalar is additive on entire
+  series.
+* {forward}`PowerSeries.IsEntire.evalAt_add`, {forward}`PowerSeries.IsEntire.evalAt_mul`: evaluation
+  is additive and multiplicative on entire series.
+* {forward}`PowerSeries.IsEntire.evalAt_sum`: evaluation commutes with finite sums of entire series.
+* {forward}`PowerSeries.IsEntire.map_evalAt`: naturality in the algebra.
+* {forward}`PowerSeries.IsEntire.evalAt_map`: naturality in continuous coefficient homomorphisms.
+* {forward}`PowerSeries.IsEntire.evalAt_hasseDeriv_X_sub_C_pow_mul`: the evaluated Leibniz rule
+  $`(\Delta^j ((X - a)^m g))(a) = (\Delta^{j-m} g)(a)` for $`m \le j`, and $`0` otherwise.
+* {forward}`PowerSeries.IsEntire.isUnit_of_evalAt_eq_zero` and
+  {forward}`PowerSeries.IsEntire.inverse_eq_of_evalAt_eq_zero`: a zero of an entire series with
+  constant coefficient $`1` is a unit, with explicit inverse.
+* {forward}`PowerSeries.IsEntire.tendsto_evalAt_nhds_zero_nhds_constantCoeff`: continuity of
+  evaluation at $`0`.
+* {forward}`PowerSeries.IsEntire.eq_zero_of_frequently_evalAt_eq_zero`,
+  {forward}`PowerSeries.IsEntire.eq_of_forall_evalAt_eq`: the identity principle.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. 127 (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. 127 (1997),
   417–479, Appendix A.
 -/
 
@@ -78,12 +86,12 @@ section SMulZeroClass
 variable {R A : Type*} [NormedRing R] [SeminormedRing A] [SMulZeroClass R A] [IsBoundedSMul R A]
   {f : R⟦X⟧}
 
-/-- For an entire series `f = ∑ aₙ Xⁿ`, the terms `aₙ • bⁿ` are absolutely summable. -/
+/-- For an entire series $`f = \sum a_n X^n`, the terms $`a_n \cdot b^n` are absolutely summable. -/
 theorem IsEntire.summable_norm_smul_pow (hf : f.IsEntire) (b : A) :
     Summable fun n ↦ ‖coeff n f • b ^ n‖ :=
   summable_norm_smul_pow_of_summable_norm_mul_pow (hf.summable_norm_coeff_mul_pow ‖b‖)
 
-/-- For an entire series `f = ∑ aₙ Xⁿ`, the terms `aₙ • bⁿ` are summable in a complete
+/-- For an entire series $`f = \sum a_n X^n`, the terms $`a_n \cdot b^n` are summable in a complete
 seminormed ring with a bounded scalar action. -/
 theorem IsEntire.summable_smul_pow [CompleteSpace A] (hf : f.IsEntire) (b : A) :
     Summable fun n ↦ coeff n f • b ^ n :=
@@ -96,7 +104,7 @@ section Seminormed
 variable {R A : Type*} [NormedCommRing R] [SeminormedRing A] [Algebra R A] [IsBoundedSMul R A]
   {f : R⟦X⟧}
 
-/-- In a seminormed algebra with `‖1‖ = 1`, `‖f(b)‖ ≤ ∑ ‖aₙ‖ ‖b‖ⁿ`. -/
+/-- In a seminormed algebra with $`\|1\| = 1`, $`\|f(b)\| \le \sum \|a_n\| \|b\|^n`. -/
 theorem IsEntire.norm_evalAt_le [NormOneClass A] (hf : f.IsEntire) (b : A) :
     ‖f.evalAt b‖ ≤ ∑' n, ‖coeff n f‖ * ‖b‖ ^ n := by
   rw [evalAt_def]
@@ -105,21 +113,21 @@ theorem IsEntire.norm_evalAt_le [NormOneClass A] (hf : f.IsEntire) (b : A) :
       (mul_le_mul_of_nonneg_left (norm_pow_le b n) (norm_nonneg _)))
       (hf.summable_norm_coeff_mul_pow ‖b‖)
 
-/-- **Evaluation of entire series.** For an entire series `f = ∑ aₙ Xⁿ` and any `b` in a complete
-seminormed algebra, the series `∑ aₙ • bⁿ` converges to `f(b)`. -/
+/-- *Evaluation of entire series.* For an entire series $`f = \sum a_n X^n` and any {lean}`b` in a
+complete seminormed algebra, the series $`\sum a_n \cdot b^n` converges to $`f(b)`. -/
 theorem IsEntire.hasSum_evalAt [CompleteSpace A] (hf : f.IsEntire) (b : A) :
     HasSum (fun n ↦ coeff n f • b ^ n) (f.evalAt b) := by
   rw [evalAt_def]
   exact (hf.summable_smul_pow b).hasSum
 
-/-- The truncations of an entire series `f`, evaluated at any `b` in a complete seminormed algebra,
-converge to `f(b)`. -/
+/-- The truncations of an entire series {lean}`f`, evaluated at any {lean}`b` in a complete
+seminormed algebra, converge to $`f(b)`. -/
 theorem IsEntire.tendsto_aeval_trunc [CompleteSpace A] (hf : f.IsEntire) (b : A) :
     Tendsto (fun n ↦ Polynomial.aeval b (trunc n f)) atTop (𝓝 (f.evalAt b)) :=
   (hf.hasSum_evalAt b).tendsto_sum_nat.congr fun n ↦ (aeval_trunc n f b).symm
 
 /-- Evaluation of entire series commutes with continuous algebra homomorphisms:
-`ψ (f(b)) = f(ψ b)`. -/
+$`\psi (f(b)) = f(\psi b)`. -/
 theorem IsEntire.map_evalAt [CompleteSpace A] {B F : Type*} [Semiring B] [Algebra R B]
     [TopologicalSpace B] [T2Space B] [FunLike F A B] [AlgHomClass F R A B] (hf : f.IsEntire)
     (ψ : F) (hψ : Continuous ψ) (b : A) : ψ (f.evalAt b) = f.evalAt (ψ b) := by
@@ -155,13 +163,13 @@ theorem IsEntire.evalAt_sum {ι : Type*} (s : Finset ι) {f : ι → R⟦X⟧}
   evalAt_sum_of_summable_norm s fun i hi ↦ (hf i hi).summable_norm_smul_pow b
 
 /-- Evaluation is multiplicative on entire series: this is the Cauchy product formula for the
-absolutely convergent series `∑ aₙ • bⁿ` and `∑ cₙ • bⁿ`. -/
+absolutely convergent series $`\sum a_n \cdot b^n` and $`\sum c_n \cdot b^n`. -/
 theorem IsEntire.evalAt_mul (hf : f.IsEntire) (hg : g.IsEntire) (b : A) :
     (f * g).evalAt b = f.evalAt b * g.evalAt b :=
   evalAt_mul_of_summable_norm (hf.summable_norm_smul_pow b) (hg.summable_norm_smul_pow b)
 
 variable (R) in
-/-- **Evaluation of entire series at `b`** as a ring homomorphism from the subring of entire
+/-- *Evaluation of entire series at {lean}`b`* as a ring homomorphism from the subring of entire
 series to a complete normed algebra. -/
 noncomputable def IsEntire.evalAtHom (b : A) : IsEntire.subring R →+* A where
   toFun f := (f : R⟦X⟧).evalAt b
@@ -172,7 +180,7 @@ noncomputable def IsEntire.evalAtHom (b : A) : IsEntire.subring R →+* A where
   map_add' f g := (IsEntire.mem_subring.mp f.property).evalAt_add
       (IsEntire.mem_subring.mp g.property) b
 
-/-- The evaluation homomorphism at `b` sends an entire series `f` to `f(b)`. -/
+/-- The evaluation homomorphism at {lean}`b` sends an entire series {lean}`f` to $`f(b)`. -/
 @[simp]
 theorem IsEntire.evalAtHom_apply (b : A) (f : IsEntire.subring R) :
     IsEntire.evalAtHom R b f = (f : R⟦X⟧).evalAt b :=
@@ -184,16 +192,16 @@ theorem IsEntire.evalAt_pow (hf : f.IsEntire) (n : ℕ) (b : A) :
   simpa using map_pow (IsEntire.evalAtHom R b) ⟨f, IsEntire.mem_subring.mpr hf⟩ n
 
 /-- Evaluation of entire series commutes with continuous coefficient homomorphisms:
-`(φ f)(φ a) = φ (f(a))`. -/
+$`(\varphi f)(\varphi a) = \varphi (f(a))`. -/
 theorem IsEntire.evalAt_map {S : Type*} [CommSemiring S] [TopologicalSpace S] [T2Space S]
     [CompleteSpace R] (hf : f.IsEntire) (φ : R →+* S) (hφ : Continuous φ) (a : R) :
     (PowerSeries.map φ f).evalAt (φ a) = φ (f.evalAt a) := by
   rw [← ((hf.hasSum_evalAt a).map φ hφ).tsum_eq, evalAt_def]
   simp [map_pow]
 
-/-- **Evaluated Leibniz rule at `a` for `(X - a)ᵐ g`.** For entire `g`, the Hasse derivative of
-order `j` of `(X - a)ᵐ g` at `a` is the Hasse derivative of order `j - m` of `g` at `a` when
-`m ≤ j`, and `0` otherwise. -/
+/-- *Evaluated Leibniz rule at {lean}`a` for $`(X - a)^m g`.* For entire {lean}`g`, the Hasse
+derivative of order {lean}`j` of $`(X - a)^m g` at {lean}`a` is the Hasse derivative of order
+$`j - m` of {lean}`g` at {lean}`a` when $`m \le j`, and $`0` otherwise. -/
 @[simp]
 theorem IsEntire.evalAt_hasseDeriv_X_sub_C_pow_mul [CompleteSpace R] (hg : g.IsEntire) (a : R)
     (m j : ℕ) :
@@ -206,7 +214,7 @@ theorem IsEntire.evalAt_hasseDeriv_X_sub_C_pow_mul [CompleteSpace R] (hg : g.IsE
     one_mul, zero_mul]
   simp [Finset.sum_ite_eq']
 
-/-- The value of an entire series at `b` is `a₀ + b ∑ₙ aₙ₊₁ • bⁿ`. -/
+/-- The value of an entire series at {lean}`b` is $`a_0 + b \sum_n a_{n+1} \cdot b^n`. -/
 theorem IsEntire.evalAt_eq_algebraMap_add_mul (hf : f.IsEntire) (b : A) :
     f.evalAt b =
       algebraMap R A (constantCoeff f) + b * (mk fun n ↦ coeff (n + 1) f).evalAt b := by
@@ -214,8 +222,8 @@ theorem IsEntire.evalAt_eq_algebraMap_add_mul (hf : f.IsEntire) (b : A) :
   rw [(isEntire_X.mul hf.mk_coeff_succ).evalAt_add (isEntire_C _), isEntire_X.evalAt_mul
     hf.mk_coeff_succ, evalAt_X, evalAt_C, add_comm]
 
-/-- If an entire series has constant coefficient `1` and vanishes at `a`, then `a` times
-`-∑ₙ aₙ₊₁ • aⁿ` is `1` on both sides. -/
+/-- If an entire series has constant coefficient $`1` and vanishes at {lean}`a`, then {lean}`a`
+times $`-\sum_n a_{n+1} \cdot a^n` is $`1` on both sides. -/
 private theorem IsEntire.mul_eq_one_of_evalAt_eq_zero (hf : f.IsEntire)
     (h0 : constantCoeff f = 1) {a : A} (ha : f.evalAt a = 0) :
     a * -(mk fun n ↦ coeff (n + 1) f).evalAt a = 1 ∧
@@ -225,23 +233,23 @@ private theorem IsEntire.mul_eq_one_of_evalAt_eq_zero (hf : f.IsEntire)
   have h' := (commute_evalAt (mk fun n ↦ coeff (n + 1) f) a).eq ▸ h
   exact ⟨by rw [mul_neg, h, neg_neg], by rw [neg_mul, h', neg_neg]⟩
 
-/-- **Zeros of entire series with constant coefficient `1` are units.** If an entire series `f`
-with `f(0) = 1` vanishes at `a`, then `a` is invertible. -/
+/-- *Zeros of entire series with constant coefficient $`1` are units.* If an entire series {lean}`f`
+with $`f(0) = 1` vanishes at {lean}`a`, then {lean}`a` is invertible. -/
 theorem IsEntire.isUnit_of_evalAt_eq_zero (hf : f.IsEntire) (h0 : constantCoeff f = 1) {a : A}
     (ha : f.evalAt a = 0) : IsUnit a :=
   let h := hf.mul_eq_one_of_evalAt_eq_zero h0 ha
   ⟨⟨a, _, h.1, h.2⟩, rfl⟩
 
-/-- If an entire series `f = ∑ aₙ Xⁿ` with `a₀ = 1` vanishes at `a`, then the inverse of `a` is
-`-∑ₙ aₙ₊₁ • aⁿ`. -/
+/-- If an entire series $`f = \sum a_n X^n` with $`a_0 = 1` vanishes at {lean}`a`, then the inverse
+of {lean}`a` is $`-\sum_n a_{n+1} \cdot a^n`. -/
 theorem IsEntire.inverse_eq_of_evalAt_eq_zero (hf : f.IsEntire) (h0 : constantCoeff f = 1)
     {a : A} (ha : f.evalAt a = 0) :
     Ring.inverse a = -(mk fun n ↦ coeff (n + 1) f).evalAt a :=
   let h := hf.mul_eq_one_of_evalAt_eq_zero h0 ha
   Ring.inverse_unit ⟨a, _, h.1, h.2⟩
 
-/-- **Continuity at `0`.** For an entire series `f = ∑ aₙ Xⁿ`, the value `f(b)` tends to
-`f(0) = a₀` as `b` tends to `0`. -/
+/-- *Continuity at $`0`.* For an entire series $`f = \sum a_n X^n`, the value $`f(b)` tends to
+$`f(0) = a_0` as $`b` tends to $`0`. -/
 theorem IsEntire.tendsto_evalAt_nhds_zero_nhds_constantCoeff (hf : f.IsEntire) :
     Tendsto (fun b : A ↦ f.evalAt b) (𝓝 0) (𝓝 (algebraMap R A (constantCoeff f))) := by
   set g : R⟦X⟧ := mk fun n ↦ coeff (n + 1) f
@@ -266,10 +274,10 @@ theorem IsEntire.tendsto_evalAt_nhds_zero_nhds_constantCoeff (hf : f.IsEntire) :
   rw [hf.evalAt_eq_algebraMap_add_mul b, add_sub_cancel_left]
   exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left (hC b hb) (norm_nonneg b))
 
-/-- **Identity principle for entire series over a ring.** An entire series over a complete normed
-commutative ring that vanishes at non-zero-divisors accumulating at `0` is zero. Over a normed
+/-- *Identity principle for entire series over a ring.* An entire series over a complete normed
+commutative ring that vanishes at non-zero-divisors accumulating at $`0` is zero. Over a normed
 field the non-zero-divisors are the nonzero elements; over Tate scalars the powers of a
-pseudo-uniformiser are non-zero-divisors tending to `0`. -/
+pseudo-uniformiser are non-zero-divisors tending to $`0`. -/
 theorem IsEntire.eq_zero_of_frequently_evalAt_eq_zero [CompleteSpace R]
     (hf : f.IsEntire) (h : ∃ᶠ x in 𝓝 (0 : R), x ∈ nonZeroDivisors R ∧ f.evalAt x = 0) :
     f = 0 := by
@@ -290,8 +298,8 @@ theorem IsEntire.eq_zero_of_frequently_evalAt_eq_zero [CompleteSpace R]
   | zero => simpa using (key f hf h).1
   | succ n ih => simpa using ih hf.mk_coeff_succ (key f hf h).2
 
-/-- **Entire series are determined by their values** over a complete normed commutative ring in
-which non-zero-divisors accumulate at `0`, such as a nontrivially normed field or a ring with Tate
+/-- *Entire series are determined by their values* over a complete normed commutative ring in
+which non-zero-divisors accumulate at $`0`, such as a nontrivially normed field or a ring with Tate
 scalars. -/
 theorem IsEntire.eq_of_forall_evalAt_eq [CompleteSpace R] (hf : f.IsEntire)
     (hg : g.IsEntire) (hR : ∃ᶠ x in 𝓝 (0 : R), x ∈ nonZeroDivisors R)
@@ -309,8 +317,8 @@ section SMulZeroClass
 
 variable [SMulZeroClass R A] [IsBoundedSMul R A]
 
-/-- For an entire series `F = ∑ Fₙ Xⁿ` over a normed ring, the terms `aⁿ • Fₙ` of its value at a
-scalar `a` are absolutely summable. -/
+/-- For an entire series $`F = \sum F_n X^n` over a normed ring, the terms $`a^n \cdot F_n` of its
+value at a scalar {lean}`a` are absolutely summable. -/
 theorem IsEntire.summable_norm_pow_smul_coeff (hF : F.IsEntire) (a : R) :
     Summable fun n ↦ ‖a ^ n • coeff n F‖ := by
   -- `‖aⁿ‖ ≤ ‖a‖ⁿ` only holds for `n ≥ 1`, so the term of index `0` is set aside
@@ -320,8 +328,9 @@ theorem IsEntire.summable_norm_pow_smul_coeff (hF : F.IsEntire) (a : R) :
   exact (norm_smul_le _ _).trans <| (mul_le_mul_of_nonneg_right (norm_pow_le' a n.succ_pos)
     (norm_nonneg _)).trans_eq (mul_comm _ _)
 
-/-- **Evaluation of entire series at scalars.** For an entire series `F = ∑ Fₙ Xⁿ` over a complete
-normed ring and any scalar `a`, the series `∑ aⁿ • Fₙ` converges to `F(a)`. -/
+/-- *Evaluation of entire series at scalars.* For an entire series $`F = \sum F_n X^n` over a
+complete normed ring and any scalar {lean}`a`, the series $`\sum a^n \cdot F_n` converges to
+$`F(a)`. -/
 theorem IsEntire.hasSum_evalScalar [CompleteSpace A] (hF : F.IsEntire) (a : R) :
     HasSum (fun n ↦ a ^ n • coeff n F) (F.evalScalar a) := by
   rw [evalScalar_def]

@@ -15,63 +15,70 @@ import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements on power series
 
-Mathlib's `PowerSeries.constantCoeff` is the constant coefficient `S⟦X⟧ → S` as a ring
-homomorphism. This file records it as a homomorphism of `A`-algebras for any commutative semiring
-`A` over which `S` is an algebra: evaluation at `X = 0`. It also records how a change of
-coefficients `map f` acts on the constant coefficient.
+Mathlib's {name}`PowerSeries.constantCoeff` is the constant coefficient $`S[\![X]\!] \to S` as a
+ring homomorphism. This file records it as a homomorphism of $`A`-algebras for any commutative
+semiring $`A` over which $`S` is an algebra: evaluation at $`X = 0`. It also records how a change of
+coefficients {name}`PowerSeries.map` of $`f` acts on the constant coefficient.
 
 ## Main definitions
 
-* `PowerSeries.coeffZ f k`: the coefficient of `f` at an integer index, zero at negative indices.
-* `PowerSeries.lowerConvolution`: the strictly lower part of a Cauchy product coefficient.
-* `PowerSeries.constantCoeffAlgHom A`: the constant coefficient `S⟦X⟧ →ₐ[A] S`.
+* {forward}`PowerSeries.coeffZ` applied to $`f` and $`k`: the coefficient of $`f` at an integer
+  index, zero at negative indices.
+* {forward}`PowerSeries.lowerConvolution`: the strictly lower part of a Cauchy product coefficient.
+* {forward}`PowerSeries.constantCoeffAlgHom` over $`A`: the constant coefficient
+  $`S[\![X]\!] \to S`, as an $`A`-algebra homomorphism.
 
 ## Main results
 
-* `Polynomial.coe_mul_sub_mul_coe_mul`: a common polynomial factor scales the residual
-  `a - f * b` by that factor.
-* `PowerSeries.coeff_mul_coe_eq_sum_coeffZ`: the coefficients of `f q` for a polynomial `q` of
-  degree at most `n` in terms of `coeffZ`.
-* `TauCeti.surjective_sum_mul_map_of_surjective_constantCoeff` lifts solvability of
+* {forward}`Polynomial.coe_mul_sub_mul_coe_mul`: a common polynomial factor scales the residual
+  $`a - f \cdot b` by that factor.
+* {forward}`PowerSeries.coeff_mul_coe_eq_sum_coeffZ`: the coefficients of $`f \cdot q` for a
+  polynomial $`q` of degree at most $`n` in terms of {forward (full := PowerSeries.coeffZ)}`coeffZ`.
+* {forward}`TauCeti.surjective_sum_mul_map_of_surjective_constantCoeff` lifts solvability of
   a finite sum of coefficient maps from the constant coefficient to the full power series.
-* `TauCeti.eq_of_eq_add_C_mul_X_pow_mul`: for `d > 0`, the equation `D = B + a X ^ d D` has at
-  most one solution `D`.
-* `PowerSeries.constantCoeffAlgHom_comp_toAlgHom`: evaluation at `X = 0` is a retraction of the
-  inclusion of constants.
-* `PowerSeries.constantCoeff_map`: a change of coefficients `map f` acts on the constant
-  coefficient by `f`, as `MvPowerSeries.constantCoeff_map` does for multivariate power series.
-* `PowerSeries.mk_mul_one_sub_X_eq`: if `b d + a (d + 1) = a d + c (d + 1)` for all integers `d`
-  and `a`, `b` vanish at `d₀ - 1`, then the series of `a`, `b`, `c` from degree `d₀` satisfy
-  `(1 - X) H_a = H_c - X H_b`.
-* `PowerSeries.instCharZero`: power series over a semiring of characteristic zero have
+* {forward}`TauCeti.eq_of_eq_add_C_mul_X_pow_mul`: for $`d > 0`, the equation $`D = B + a X^d D` has
+  at most one solution $`D`.
+* {forward}`PowerSeries.constantCoeffAlgHom_comp_toAlgHom`: evaluation at $`X = 0` is a retraction
+  of the inclusion of constants.
+* {forward}`PowerSeries.constantCoeff_map`: a change of coefficients {name}`PowerSeries.map` of $`f`
+  acts on the constant coefficient by $`f`, as {name}`MvPowerSeries.constantCoeff_map` does for
+  multivariate power series.
+* {forward}`PowerSeries.mk_mul_one_sub_X_eq`: if $`b(d) + a(d + 1) = a(d) + c(d + 1)` for all
+  integers $`d` and $`a`, $`b` vanish at $`d_0 - 1`, then the series of $`a`, $`b`, $`c` from degree
+  $`d_0` satisfy $`(1 - X) H_a = H_c - X H_b`.
+* {forward}`PowerSeries.instCharZero`: power series over a semiring of characteristic zero have
   characteristic zero.
-* `PowerSeries.coeff_mul_of_ne_zero`: for `k ≠ 0`, the `Xᵏ`-coefficient of `f * g` is
-  `f₀ * gₖ + fₖ * g₀ + Σ_{0 < i < k} fᵢ * g_{k - i}`.
-* `PowerSeries.coeff_succ_mul_eq_add_sum`: the `Xⁿ⁺¹`-coefficient of `f * g` is
-  `f₀ * gₙ₊₁ + Σ_{j ≤ n} fₙ₊₁₋ⱼ * gⱼ`.
-* `PowerSeries.coeff_mul_eq_coeff_zero_mul_add_lowerConvolution`: every product coefficient is
-  its constant first-factor term plus the strictly lower convolution, over any semiring.
-* `PowerSeries.coeff_mul_mk_of_apply_zero`: the coefficients of `f * mk g` when `g 0 = 0`.
-* `PowerSeries.mk_add`, `PowerSeries.C_mul_mk`: `PowerSeries.mk` is additive and commutes with
-  multiplication by constants.
-* `PowerSeries.exists_degree_lt_coe_eq`: a power series whose coefficients vanish from `d₀` on is a
-  polynomial of degree less than `d₀`.
-* `PowerSeries.coeff_neg_X_pow_mul`: the `Xᵏ`-coefficient of `(-X) ^ n * f` is
-  `(-1) ^ n * coeff (k - n) f` for `n ≤ k` and `0` otherwise.
-* `PowerSeries.not_finite`: over a nontrivial commutative ring `R`, `R⟦X⟧` is not a finite
-  `R`-module.
-* `PowerSeries.algebraMap_polynomial_powerSeries`: `algebraMap R[X] R⟦X⟧` is the canonical
-  polynomial-to-power-series coercion.
-* `Polynomial.coeff_coe_eq_zero_of_degree_lt`: a polynomial of degree less than `s`, viewed as a
-  power series, has zero coefficients from `s` on.
-* `Polynomial.coe_sum`, `Polynomial.smul_eq_coe_mul`: viewing polynomials as power series
-  commutes with finite sums, and a polynomial acts on power series by multiplication.
-* `Polynomial.isRegular_coe_of_ne_zero`: over a ring without zero divisors, a nonzero polynomial
-  is a nonzerodivisor in the power series ring.
+* {forward}`PowerSeries.coeff_mul_of_ne_zero`: for $`k \ne 0`, the $`X^k`-coefficient of
+  $`f \cdot g` is $`f_0 \cdot g_k + f_k \cdot g_0 + \Sigma_{0 < i < k}(f_i) \cdot g_{k - i}`.
+* {forward}`PowerSeries.coeff_succ_mul_eq_add_sum`: the $`X^{n+1}`-coefficient of $`f \cdot g` is
+  $`f_0 \cdot g_{n+1} + \Sigma_{j \le n}(f_{n+1-j}) \cdot g_j`.
+* {forward}`PowerSeries.coeff_mul_eq_coeff_zero_mul_add_lowerConvolution`: every product coefficient
+  is its constant first-factor term plus the strictly lower convolution, over any semiring.
+* {forward}`PowerSeries.coeff_mul_mk_of_apply_zero`: the coefficients of
+  $`f \cdot \operatorname{mk}(g)` when $`g(0) = 0`.
+* {forward}`PowerSeries.mk_add`, {forward}`PowerSeries.C_mul_mk`: {name}`PowerSeries.mk` is additive
+  and commutes with multiplication by constants.
+* {forward}`PowerSeries.exists_degree_lt_coe_eq`: a power series whose coefficients vanish from
+  $`d_0` on is a polynomial of degree less than $`d_0`.
+* {forward}`PowerSeries.coeff_neg_X_pow_mul`: the $`X^k`-coefficient of $`(-X)^n \cdot f` is
+  {forward_lean (ns := PowerSeries)}`(-1) ^ n * coeff (k - n) f` for $`n \le k` and $`0` otherwise.
+* {forward}`PowerSeries.not_finite`: over a nontrivial commutative ring $`R`, $`R[\![X]\!]` is not a
+  finite $`R`-module.
+* {forward}`PowerSeries.algebraMap_polynomial_powerSeries`: {name}`algebraMap` from $`R[X]` to
+  $`R[\![X]\!]` is the canonical polynomial-to-power-series coercion.
+* {forward}`Polynomial.coeff_coe_eq_zero_of_degree_lt`: a polynomial of degree less than $`s`,
+  viewed as a power series, has zero coefficients from $`s` on.
+* {forward}`Polynomial.coe_sum`, {forward}`Polynomial.smul_eq_coe_mul`: viewing polynomials as power
+  series commutes with finite sums, and a polynomial acts on power series by multiplication.
+* {forward}`Polynomial.isRegular_coe_of_ne_zero`: over a ring without zero divisors, a nonzero
+  polynomial is a nonzerodivisor in the power series ring.
 -/
 
 public section
@@ -84,25 +91,25 @@ section CoeffZ
 
 variable {R : Type*} [Semiring R]
 
-/-- The coefficient `c_k` of the power series `f` at an integer index, `0` for `k < 0`. -/
+/-- The coefficient $`c_k` of the power series {lean}`f` at an integer index, $`0` for $`k < 0`. -/
 noncomputable def coeffZ (f : PowerSeries R) (k : ℤ) : R :=
   if k < 0 then 0 else PowerSeries.coeff k.toNat f
 
-/-- The defining formula of `coeffZ`. -/
+/-- The defining formula of {name}`coeffZ`. -/
 theorem coeffZ_def (f : PowerSeries R) (k : ℤ) :
     coeffZ f k = if k < 0 then 0 else PowerSeries.coeff k.toNat f := (rfl)
 
-/-- At a natural index `coeffZ` is the coefficient. -/
+/-- At a natural index {name}`coeffZ` is the coefficient. -/
 @[simp high]
 theorem coeffZ_natCast (f : PowerSeries R) (k : ℕ) : coeffZ f k = PowerSeries.coeff k f := by
   simp [coeffZ_def]
 
-/-- At a negative index `coeffZ` vanishes. -/
+/-- At a negative index {name}`coeffZ` vanishes. -/
 @[simp]
 theorem coeffZ_of_neg (f : PowerSeries R) {k : ℤ} (hk : k < 0) : coeffZ f k = 0 := by
   simp [coeffZ_def, hk]
 
-/-- At a nonnegative index `coeffZ` is the coefficient. -/
+/-- At a nonnegative index {name}`coeffZ` is the coefficient. -/
 @[simp]
 theorem coeffZ_of_nonneg (f : PowerSeries R) {k : ℤ} (hk : 0 ≤ k) :
     coeffZ f k = PowerSeries.coeff k.toNat f := by
@@ -151,8 +158,8 @@ theorem surjective_sum_mul_map_of_surjective_constantCoeff {R ι : Type*} [Ring 
   simp only [map_sum, hmul, sum_add_distrib, hc, lower]
   abel
 
-/-- For `d > 0`, a power series `D` with `D = B + a X ^ d D` is determined by `B`, since the
-coefficient of `X ^ n` in `a X ^ d D` uses only the coefficients of `D` below `n`. -/
+/-- For $`d > 0`, a power series $`D` with $`D = B + a X^d D` is determined by {lean}`B`, since the
+coefficient of $`X^n` in $`a X^d D` uses only the coefficients of $`D` below $`n`. -/
 theorem eq_of_eq_add_C_mul_X_pow_mul {R : Type*} [Semiring R] {B D₁ D₂ : R⟦X⟧} {a : R} {d : ℕ}
     (hd : 0 < d) (h₁ : D₁ = B + PowerSeries.C a * PowerSeries.X ^ d * D₁)
     (h₂ : D₂ = B + PowerSeries.C a * PowerSeries.X ^ d * D₂) : D₁ = D₂ := by
@@ -173,8 +180,8 @@ section ConstantCoeff
 
 variable (A : Type*) {S : Type*} [CommSemiring A] [Semiring S] [Algebra A S]
 
-/-- The constant coefficient `S⟦X⟧ → S`, that is, evaluation at `X = 0`, as a homomorphism of
-`A`-algebras. -/
+/-- The constant coefficient {lean}`S⟦X⟧ → S`, that is, evaluation at $`X = 0`, as a homomorphism of
+{lean}`A`-algebras. -/
 noncomputable def constantCoeffAlgHom : S⟦X⟧ →ₐ[A] S where
   toRingHom := constantCoeff
   commutes' a := by rw [RingHom.toFun_eq_coe, algebraMap_apply, constantCoeff_C]
@@ -184,13 +191,14 @@ variable {A}
 @[simp]
 theorem constantCoeffAlgHom_apply (f : S⟦X⟧) : constantCoeffAlgHom A f = constantCoeff f := (rfl)
 
-/-- As a ring homomorphism, `PowerSeries.constantCoeffAlgHom` is `PowerSeries.constantCoeff`. -/
+/-- As a ring homomorphism, {name}`PowerSeries.constantCoeffAlgHom` is
+{name}`PowerSeries.constantCoeff`. -/
 @[simp]
 theorem constantCoeffAlgHom_toRingHom :
     (constantCoeffAlgHom A (S := S) : S⟦X⟧ →+* S) = constantCoeff :=
   (rfl)
 
-/-- Evaluation at `X = 0` is a retraction of the inclusion of constants. -/
+/-- Evaluation at $`X = 0` is a retraction of the inclusion of constants. -/
 @[simp]
 theorem constantCoeffAlgHom_comp_toAlgHom {S : Type*} [CommSemiring S] [Algebra A S] :
     (constantCoeffAlgHom A).comp (IsScalarTower.toAlgHom A S S⟦X⟧) = AlgHom.id A S :=
@@ -209,7 +217,7 @@ theorem map_eq_mvPowerSeries_map (f : R →+* S) :
   exact (PowerSeries.coeff_map f n φ).trans
     (MvPowerSeries.coeff_map f (Finsupp.single () n) φ).symm
 
-/-- A change of coefficients `map f` acts on the constant coefficient by `f`. -/
+/-- A change of coefficients {lean}`map f` acts on the constant coefficient by {lean}`f`. -/
 @[simp]
 theorem constantCoeff_map (f : R →+* S) (φ : R⟦X⟧) :
     constantCoeff (map f φ) = f (constantCoeff φ) := by
@@ -227,10 +235,10 @@ section OneSubX
 
 variable {R : Type*} [CommRing R]
 
-/-- If `b d + a (d + 1) = a d + c (d + 1)` for every integer `d`, and `a` and `b` vanish at
-`d₀ - 1`, then the series of `a`, `b` and `c` starting in degree `d₀` satisfy
-`(1 - X) H_a = H_c - X H_b`. This is the identity of Hilbert series obtained from exact sequences
-`0 → K_d → M_d → M_{d+1} → C_{d+1} → 0`. -/
+/-- If $`b(d) + a(d + 1) = a(d) + c(d + 1)` for every integer $`d`, and {lean}`a` and {lean}`b`
+vanish at $`d_0 - 1`, then the series of {lean}`a`, {lean}`b` and {lean}`c` starting in degree
+{lean}`d₀` satisfy $`(1 - X) H_a = H_c - X H_b`. This is the identity of Hilbert series obtained
+from exact sequences $`0 \to K_d \to M_d \to M_{d+1} \to C_{d+1} \to 0`. -/
 theorem mk_mul_one_sub_X_eq {a b c : ℤ → R} {d₀ : ℤ}
     (h : ∀ d, b d + a (d + 1) = a d + c (d + 1)) (ha : a (d₀ - 1) = 0) (hb : b (d₀ - 1) = 0) :
     mk (fun n : ℕ ↦ a (d₀ + n)) * (1 - X) =
@@ -253,12 +261,12 @@ section Coeff
 variable {R : Type*} [Semiring R]
 
 /-- Power series over a semiring of characteristic zero have characteristic zero, since the
-constant embedding `C` is injective. -/
+constant embedding {name}`C` is injective. -/
 instance [CharZero R] : CharZero R⟦X⟧ :=
   charZero_of_injective_ringHom C_injective
 
-/-- For `k ≠ 0`, the `Xᵏ`-coefficient of `f * g` splits into the two end terms `f₀ * gₖ` and
-`fₖ * g₀` and the terms `fᵢ * g_{k - i}` with `0 < i < k`. -/
+/-- For $`k \ne 0`, the $`X^k`-coefficient of $`f \cdot g` splits into the two end terms
+$`f_0 \cdot g_k` and $`f_k \cdot g_0` and the terms $`f_i \cdot g_{k - i}` with $`0 < i < k`. -/
 theorem coeff_mul_of_ne_zero (f g : R⟦X⟧) {k : ℕ} (hk : k ≠ 0) :
     coeff k (f * g) = constantCoeff f * coeff k g + coeff k f * constantCoeff g +
       ∑ i ∈ Finset.Ioo 0 k, coeff i f * coeff (k - i) g := by
@@ -266,8 +274,9 @@ theorem coeff_mul_of_ne_zero (f g : R⟦X⟧) {k : ℕ} (hk : k ≠ 0) :
     Finset.sum_range_eq_add_Ico _ (Nat.pos_of_ne_zero hk), ← Finset.Ico_add_one_left_eq_Ioo]
   simp [add_right_comm]
 
-/-- The `Xⁿ⁺¹`-coefficient of `f * g`, with the term `f₀ * gₙ₊₁` of the constant coefficient of
-`f` split off: it is `f₀ * gₙ₊₁ + Σ_{j ≤ n} fₙ₊₁₋ⱼ * gⱼ`. -/
+/-- The $`X^{n+1}`-coefficient of $`f \cdot g`, with the term $`f_0 \cdot g_{n+1}` of the constant
+coefficient of {lean}`f` split off: it is
+$`f_0 \cdot g_{n+1} + \Sigma_{j \le n}(f_{n+1-j}) \cdot g_j`. -/
 theorem coeff_succ_mul_eq_add_sum (f g : R⟦X⟧) (n : ℕ) :
     coeff (n + 1) (f * g) = coeff 0 f * coeff (n + 1) g +
       ∑ j ∈ Finset.range (n + 1), coeff (n + 1 - j) f * coeff j g := by
@@ -278,7 +287,8 @@ theorem coeff_succ_mul_eq_add_sum (f g : R⟦X⟧) (n : ℕ) :
 
 noncomputable section LowerConvolution
 
-/-- The finite part of a Cauchy product whose second coefficient has index strictly below `n`. -/
+/-- The finite part of a Cauchy product whose second coefficient has index strictly below {lean}`n`.
+-/
 def lowerConvolution (a : R⟦X⟧) (c : ℕ → R) (n : ℕ) : R :=
   ∑ m ∈ Finset.range n, coeff (n - m) a * c m
 
@@ -287,7 +297,7 @@ theorem lowerConvolution_eq_sum (a : R⟦X⟧) (c : ℕ → R) (n : ℕ) :
     lowerConvolution a c n = ∑ m ∈ Finset.range n, coeff (n - m) a * c m := by
   rfl
 
-/-- The lower convolution depends only on entries of the coefficient sequence below `n`. -/
+/-- The lower convolution depends only on entries of the coefficient sequence below {lean}`n`. -/
 theorem lowerConvolution_congr {a : R⟦X⟧} {c d : ℕ → R} {n : ℕ}
     (h : ∀ m < n, c m = d m) : lowerConvolution a c n = lowerConvolution a d n := by
   apply Finset.sum_congr rfl
@@ -314,8 +324,8 @@ theorem coeff_mul_eq_coeff_zero_mul_add_lowerConvolution (a f : R⟦X⟧) (n : �
 
 end LowerConvolution
 
-/-- The coefficients of a product `f * mk g` with `g 0 = 0`, indexed by the exponent `j` of the
-factor `mk g`: the term `j = 0` of the convolution vanishes. -/
+/-- The coefficients of a product {lean}`f * mk g` with {lean}`g 0 = 0`, indexed by the exponent
+$`j` of the factor {lean}`mk g`: the term $`j = 0` of the convolution vanishes. -/
 theorem coeff_mul_mk_of_apply_zero {g : ℕ → R} (hg : g 0 = 0) (f : R⟦X⟧) (n : ℕ) :
     coeff n (f * PowerSeries.mk g) = ∑ j ∈ Finset.Icc 1 n, coeff (n - j) f * g j := by
   rw [coeff_mul, ← Finset.Nat.sum_antidiagonal_swap,
@@ -324,8 +334,8 @@ theorem coeff_mul_mk_of_apply_zero {g : ℕ → R} (hg : g 0 = 0) (f : R⟦X⟧)
   simp only [Nat.succ_eq_add_one, Finset.Ico_add_one_right_eq_Icc, Prod.swap_prod_mk, coeff_mk,
     hg, mul_zero, zero_add]
 
-/-- A power series whose coefficients vanish from `d₀` on is a polynomial of degree less than `d₀`
-(the zero polynomial if `d₀ = 0`). -/
+/-- A power series whose coefficients vanish from {lean}`d₀` on is a polynomial of degree less than
+{lean}`d₀` (the zero polynomial if $`d_0 = 0`). -/
 theorem exists_degree_lt_coe_eq (f : R⟦X⟧) {d₀ : ℕ} (h : ∀ d ≥ d₀, coeff d f = 0) :
     ∃ p : Polynomial R, p.degree < d₀ ∧ (p : R⟦X⟧) = f := by
   refine ⟨trunc d₀ f, degree_trunc_lt _ _, ?_⟩
@@ -335,13 +345,14 @@ theorem exists_degree_lt_coe_eq (f : R⟦X⟧) {d₀ : ℕ} (h : ∀ d ≥ d₀,
   · rfl
   · exact (h d (not_lt.1 hd)).symm
 
-/-- `PowerSeries.mk` is additive in the coefficient sequence. -/
+/-- {name}`PowerSeries.mk` is additive in the coefficient sequence. -/
 @[simp]
 theorem mk_add (f g : ℕ → R) : (mk fun n ↦ f n + g n) = mk f + mk g := by
   ext n
   simp
 
-/-- Multiplying `mk f` by a constant `c` multiplies each coefficient on the left by `c`. -/
+/-- Multiplying {lean}`mk f` by a constant {lean}`c` multiplies each coefficient on the left by
+{lean}`c`. -/
 theorem C_mul_mk (c : R) (f : ℕ → R) : C c * mk f = mk fun n ↦ c * f n := by
   ext n
   simp
@@ -352,7 +363,7 @@ section CoeffRing
 
 variable {R : Type*} [Ring R]
 
-/-- Coefficient of `(-X) ^ n * f` at degree `k`. -/
+/-- Coefficient of $`(-X)^n \cdot f` at degree {lean}`k`. -/
 theorem coeff_neg_X_pow_mul (k n : ℕ) (f : R⟦X⟧) :
     coeff k ((-X : R⟦X⟧) ^ n * f) = (-1) ^ n * if n ≤ k then coeff (k - n) f else 0 := by
   rw [neg_eq_neg_one_mul, (Commute.one_left (X : R⟦X⟧)).neg_left.mul_pow, mul_assoc,
@@ -360,15 +371,16 @@ theorem coeff_neg_X_pow_mul (k n : ℕ) (f : R⟦X⟧) :
 
 end CoeffRing
 
-/-- Rewriting `algebraMap R[X] R⟦X⟧` as the canonical polynomial-to-power-series coercion. -/
+/-- Rewriting {name}`algebraMap` from $`R[X]` to $`R[\![X]\!]` as the canonical
+polynomial-to-power-series coercion. -/
 @[simp]
 theorem algebraMap_polynomial_powerSeries {R : Type*} [CommSemiring R] (p : Polynomial R) :
     algebraMap (Polynomial R) R⟦X⟧ p = (p : R⟦X⟧) := by
   simp [PowerSeries.algebraMap_apply']
 
-/-- Over a nontrivial commutative ring `R`, the power series `R⟦X⟧` are not finite as an
-`R`-module: the monomials `X ^ n` are linearly independent. This is the power-series analogue of
-`Polynomial.not_finite`. -/
+/-- Over a nontrivial commutative ring {lean}`R`, the power series {lean}`R⟦X⟧` are not finite as an
+{lean}`R`-module: the monomials $`X^n` are linearly independent. This is the power-series analogue
+of {name}`Polynomial.not_finite`. -/
 theorem not_finite {R : Type*} [CommRing R] [Nontrivial R] : ¬ Module.Finite R R⟦X⟧ := fun _ ↦
   Module.Finite.not_linearIndependent_of_infinite _
     ((Polynomial.basisMonomials R).linearIndependent.map'
@@ -381,8 +393,8 @@ namespace Polynomial
 
 variable {R : Type*} [Semiring R]
 
-/-- A polynomial of degree less than `s`, viewed as a power series, has zero coefficients from
-`s` on. -/
+/-- A polynomial of degree less than {lean}`s`, viewed as a power series, has zero coefficients from
+{lean}`s` on. -/
 theorem coeff_coe_eq_zero_of_degree_lt {s : ℕ} {p : Polynomial R} {m : ℕ} (hp : p.degree < s)
     (hm : s ≤ m) : (p : PowerSeries R).coeff m = 0 := by
   rw [coeff_coe]
@@ -409,7 +421,8 @@ theorem isRegular_coe_of_ne_zero {R : Type*} [Ring R] [NoZeroDivisors R] {p : R[
     IsRegular (p : R⟦X⟧) :=
   IsRegular.of_ne_zero' (by rwa [Ne, coe_eq_zero_iff])
 
-/-- Multiplying both polynomials by `c` multiplies the residual `a - f * b` by `c`. -/
+/-- Multiplying both polynomials by {lean}`c` multiplies the residual $`a - f \cdot b` by {lean}`c`.
+-/
 theorem coe_mul_sub_mul_coe_mul {S : Type*} [CommRing S] (c a b : S[X]) (f : S⟦X⟧) :
     ((c * a : S[X]) : S⟦X⟧) - f * ((c * b : S[X]) : S⟦X⟧) = c * ((a : S⟦X⟧) - f * b) := by
   rw [coe_mul, coe_mul, mul_left_comm f, mul_sub]
@@ -420,8 +433,8 @@ namespace PowerSeries
 
 variable {R : Type*} [Semiring R]
 
-/-- The coefficient of `X^k` in `f q`, for a polynomial `q` of degree at most `n`, is
-`∑_{l ≤ n} c_{k-l} q_l`, with `c_j = 0` for `j < 0`. -/
+/-- The coefficient of $`X^k` in $`f \cdot q`, for a polynomial {lean}`q` of degree at most
+{lean}`n`, is $`\sum_{l \le n} c_{k-l} q_l`, with $`c_j = 0` for $`j < 0`. -/
 theorem coeff_mul_coe_eq_sum_coeffZ {n : ℕ} {q : Polynomial R} (f : PowerSeries R)
     (hq : q.natDegree ≤ n) (k : ℕ) :
     coeff k (f * (q : PowerSeries R)) =

@@ -15,81 +15,102 @@ import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Subst.Inv
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal binomial powers and fractional-power reversion of power series
 
-Let `R` be a commutative binomial ring and `A` a commutative `R`-algebra. Mathlib defines the
-binomial series `PowerSeries.binomialSeries A r` representing `(1 + X) ^ r` and proves the
-addition law `binomialSeries A (r + s) = binomialSeries A r * binomialSeries A s`.
+Let $`R` be a commutative binomial ring and $`A` a commutative $`R`-algebra. Mathlib defines the
+binomial series {name}`PowerSeries.binomialSeries` applied to $`A` and $`r` representing
+$`(1 + X)^r` and proves the addition law
+$`\operatorname{binomialSeries}(A, r + s) = \operatorname{binomialSeries}(A, r) \cdot \operatorname{binomialSeries}(A, s)`.
 
-For any series `f : A⟦X⟧` with constant coefficient `1`, substituting `f - 1` into
-`binomialSeries A r` defines the formal binomial power `f.binomialPow r =
-(binomialSeries A r).subst (f - 1)`. This file develops the differential and algebraic laws of
-`binomialSeries` and `binomialPow`, making the multiplicative group `{f : A⟦X⟧ | constantCoeff f =
-1}` of principal units into an `R`-module without any additive torsion-freeness hypothesis on `A`:
+For any series {forward_lean (ns := PowerSeries)}`f : A⟦X⟧` with constant coefficient $`1`,
+substituting $`f - 1` into $`\operatorname{binomialSeries}(A, r)` defines the formal binomial power
+$`f^r = \operatorname{binomialSeries}(A, r)(f - 1)`. This file develops the differential and
+algebraic laws of {name (full := PowerSeries.binomialSeries)}`binomialSeries` and
+{forward (full := PowerSeries.binomialPow)}`binomialPow`, making the multiplicative group
+$`\{f \in A[[X]] \mid \operatorname{constantCoeff}(f) = 1\}` of principal units into an $`R`-module
+without any additive torsion-freeness hypothesis on $`A`:
 
-* `PowerSeries.binomialPow_add`: `f ^ (r + s) = f ^ r * f ^ s`,
-* `PowerSeries.binomialPow_binomialPow`: `(f ^ r) ^ s = f ^ (r * s)`,
-* `PowerSeries.binomialPow_mul`: `(f * g) ^ r = f ^ r * g ^ r`.
+* {forward}`PowerSeries.binomialPow_add`: $`f^{r + s} = f^r \cdot f^s`,
+* {forward}`PowerSeries.binomialPow_binomialPow`: $`(f^r)^s = f^{r \cdot s}`,
+* {forward}`PowerSeries.binomialPow_mul`: $`(f \cdot g)^r = f^r \cdot g^r`.
 
-Building on `binomialPow`, `PowerSeries.binomialReversion` constructs fractional-power formal
-reversion: for any principal unit `f : A⟦X⟧`, unit exponent `a : Rˣ`, and arbitrary exponent
-`b : R`, it gives the unique principal unit `S : A⟦X⟧` solving `S ^ a * f(X * S ^ (-b)) = 1`,
-together with modulo-`X ^ m` congruence lifting and a differential reversion identity. Over
-`ℚ`-algebras, `binomialPow` agrees with `exp (r • logOf f)` (`PowerSeries.logOf_binomialPow`,
-`PowerSeries.subst_exp_smul_logOf`, `PowerSeries.subst_exp_smul_log`).
+Building on {forward (full := PowerSeries.binomialPow)}`binomialPow`,
+{forward}`PowerSeries.binomialReversion` constructs fractional-power formal reversion: for any
+principal unit {forward_lean (ns := PowerSeries)}`f : A⟦X⟧`, unit exponent $`a : R^x`, and arbitrary
+exponent $`b : R`, it gives the unique principal unit {forward_lean (ns := PowerSeries)}`S : A⟦X⟧`
+solving $`S^a \cdot f(X \cdot S^{-b}) = 1`, together with modulo-$`X^m` congruence lifting and a
+differential reversion identity. Over $`\mathbb{Q}`-algebras,
+{forward (full := PowerSeries.binomialPow)}`binomialPow` agrees with
+$`\exp(r \cdot \operatorname{logOf}(f))` ({forward}`PowerSeries.logOf_binomialPow`,
+{forward}`PowerSeries.subst_exp_smul_logOf`, {forward}`PowerSeries.subst_exp_smul_log`).
 
 ## Main definitions
 
-* `PowerSeries.binomialPow`: the formal binomial power `(binomialSeries A r).subst (f - 1)` of a
-  power series `f : A⟦X⟧` by an exponent `r : R`.
-* `PowerSeries.binomialReversion`: for `f : A⟦X⟧` with `constantCoeff f = 1`, unit exponent
-  `a : Rˣ`, and exponent `b : R`, the unique formal power series `S` with `constantCoeff S = 1`
-  solving `S.binomialPow (a : R) * f.subst (X * S.binomialPow (-b)) = 1`.
+* {forward}`PowerSeries.binomialPow`: the formal binomial power
+  $`\operatorname{binomialSeries}(A, r)(f - 1)` of a power series
+  {forward_lean (ns := PowerSeries)}`f : A⟦X⟧` by an exponent $`r : R`.
+* {forward}`PowerSeries.binomialReversion`: for {forward_lean (ns := PowerSeries)}`f : A⟦X⟧` with
+  {forward_lean (ns := PowerSeries)}`constantCoeff f = 1`, unit exponent $`a : R^x`, and exponent
+  $`b : R`, the unique formal power series $`S` with
+  {forward_lean (ns := PowerSeries)}`constantCoeff S = 1` solving
+  $`S^a \cdot f(X \cdot S^{-b}) = 1`.
 
 ## Main results
 
-* `PowerSeries.derivative_binomialSeries`, `PowerSeries.one_add_X_mul_derivative_binomialSeries`,
-  `PowerSeries.subst_binomialSeries_sub_one`, and `PowerSeries.binomialSeries_algebraMap`:
-  derivative, logarithmic ODE, composition law, and scalar-tower compatibility of `binomialSeries`.
-* `PowerSeries.val_inv_invOneSubPow`, `PowerSeries.constantCoeff_invOneSubPow_zpow`, and
-  `PowerSeries.coeff_one_invOneSubPow_zpow`: the inverse of `invOneSubPow R d` is `(1 - X) ^ d`,
-  and the integer power `(1 - X) ^ (-k)` has constant coefficient `1` and coefficient `k` at `X`.
-* `PowerSeries.rescale_neg_one_invOneSubPow_zpow`: under `X ↦ -X`, the integer power
-  `(1 - X) ^ (-k)` is the binomial series `binomialSeries R (-k)`, extending Mathlib's
-  `PowerSeries.rescale_neg_one_invOneSubPow` from natural to integer exponents.
-* `PowerSeries.one_sub_X_mul_derivative_mk_multichoose`: the differential equation
-  `(1 - X) P' = r P` of the series `P = ∑ₙ (r multichoose n) Xⁿ` of `(1 - X) ^ (-r)`.
-* `PowerSeries.binomialPow_add`, `PowerSeries.binomialPow_binomialPow`,
-  `PowerSeries.binomialPow_mul`, `PowerSeries.derivative_binomialPow`,
-  `PowerSeries.mul_derivative_binomialPow`: `R`-module laws and chain rules for `binomialPow`.
-* `PowerSeries.coeff_one_binomialPow`, `PowerSeries.coeff_two_binomialPow`: the linear and
-  quadratic coefficients of `binomialPow`.
-* `PowerSeries.subst_binomialPow`, `PowerSeries.rescale_binomialPow`,
-  `PowerSeries.map_binomialPow`, `PowerSeries.binomialPow_algebraMap`,
-  `PowerSeries.binomialPow_left_inj`, `PowerSeries.trunc_binomialPow_eq_trunc_binomialPow_iff`:
-  compatibility with substitution, rescaling, coefficient maps, scalar towers, unit-exponent
-  cancellation, and truncation.
-* `PowerSeries.binomialPow_binomialReversion_mul_subst`, `PowerSeries.eq_binomialReversion_iff`,
-  `PowerSeries.eq_map_algHom_binomialReversion_iff`,
-  `PowerSeries.eq_map_algebraMap_binomialReversion_iff`,
-  `PowerSeries.binomialReversion_one`, `PowerSeries.binomialReversion_zero`,
-  `PowerSeries.coeff_one_binomialReversion`, `PowerSeries.rescale_binomialReversion`,
-  `PowerSeries.map_binomialReversion`, `PowerSeries.binomialReversion_unitsMap_algebraMap`,
-  `PowerSeries.subst_X_mul_binomialPow_binomialReversion_of_mul_derivative`, and
-  `PowerSeries.X_pow_dvd_sub_binomialReversion`: existence, uniqueness, functoriality, differential
-  identity, and congruence modulo `X ^ m` for fractional-power formal reversion.
-* `PowerSeries.logOf_binomialSeries`, `PowerSeries.logOf_binomialPow`,
-  `PowerSeries.subst_exp_smul_log`, `PowerSeries.subst_exp_smul_logOf`, and
-  `PowerSeries.subst_exp_sub_one_binomialSeries`: compatibility with `PowerSeries.logOf` and
-  `PowerSeries.exp` over `ℚ`-algebras.
+* {forward}`PowerSeries.derivative_binomialSeries`,
+  {forward}`PowerSeries.one_add_X_mul_derivative_binomialSeries`,
+  {forward}`PowerSeries.subst_binomialSeries_sub_one`, and
+  {forward}`PowerSeries.binomialSeries_algebraMap`: derivative, logarithmic ODE, composition law,
+  and scalar-tower compatibility of {name (full := PowerSeries.binomialSeries)}`binomialSeries`.
+* {forward}`PowerSeries.val_inv_invOneSubPow`,
+  {forward}`PowerSeries.constantCoeff_invOneSubPow_zpow`, and
+  {forward}`PowerSeries.coeff_one_invOneSubPow_zpow`: the inverse of
+  $`\operatorname{invOneSubPow}(R, d)` is $`(1 - X)^d`, and the integer power $`(1 - X)^{-k}` has
+  constant coefficient $`1` and coefficient $`k` at $`X`.
+* {forward}`PowerSeries.rescale_neg_one_invOneSubPow_zpow`: under $`X \mapsto -X`, the integer power
+  $`(1 - X)^{-k}` is the binomial series $`\operatorname{binomialSeries}(R, -k)`, extending
+  Mathlib's {name}`PowerSeries.rescale_neg_one_invOneSubPow` from natural to integer exponents.
+* {forward}`PowerSeries.one_sub_X_mul_derivative_mk_multichoose`: the differential equation
+  $`(1 - X) P' = r P` of the series $`P = \sum_n \operatorname{multichoose}(r, n) X^n` of
+  $`(1 - X)^{-r}`.
+* {forward}`PowerSeries.binomialPow_add`, {forward}`PowerSeries.binomialPow_binomialPow`,
+  {forward}`PowerSeries.binomialPow_mul`, {forward}`PowerSeries.derivative_binomialPow`,
+  {forward}`PowerSeries.mul_derivative_binomialPow`: $`R`-module laws and chain rules for
+  {forward (full := PowerSeries.binomialPow)}`binomialPow`.
+* {forward}`PowerSeries.coeff_one_binomialPow`, {forward}`PowerSeries.coeff_two_binomialPow`: the
+  linear and quadratic coefficients of {forward (full := PowerSeries.binomialPow)}`binomialPow`.
+* {forward}`PowerSeries.subst_binomialPow`, {forward}`PowerSeries.rescale_binomialPow`,
+  {forward}`PowerSeries.map_binomialPow`, {forward}`PowerSeries.binomialPow_algebraMap`,
+  {forward}`PowerSeries.binomialPow_left_inj`,
+  {forward}`PowerSeries.trunc_binomialPow_eq_trunc_binomialPow_iff`: compatibility with
+  substitution, rescaling, coefficient maps, scalar towers, unit-exponent cancellation, and
+  truncation.
+* {forward}`PowerSeries.binomialPow_binomialReversion_mul_subst`,
+  {forward}`PowerSeries.eq_binomialReversion_iff`,
+  {forward}`PowerSeries.eq_map_algHom_binomialReversion_iff`,
+  {forward}`PowerSeries.eq_map_algebraMap_binomialReversion_iff`,
+  {forward}`PowerSeries.binomialReversion_one`, {forward}`PowerSeries.binomialReversion_zero`,
+  {forward}`PowerSeries.coeff_one_binomialReversion`,
+  {forward}`PowerSeries.rescale_binomialReversion`, {forward}`PowerSeries.map_binomialReversion`,
+  {forward}`PowerSeries.binomialReversion_unitsMap_algebraMap`,
+  {forward}`PowerSeries.subst_X_mul_binomialPow_binomialReversion_of_mul_derivative`, and
+  {forward}`PowerSeries.X_pow_dvd_sub_binomialReversion`: existence, uniqueness, functoriality,
+  differential identity, and congruence modulo $`X^m` for fractional-power formal reversion.
+* {forward}`PowerSeries.logOf_binomialSeries`, {forward}`PowerSeries.logOf_binomialPow`,
+  {forward}`PowerSeries.subst_exp_smul_log`, {forward}`PowerSeries.subst_exp_smul_logOf`, and
+  {forward}`PowerSeries.subst_exp_sub_one_binomialSeries`: compatibility with
+  {name}`PowerSeries.logOf` and {name}`PowerSeries.exp` over $`\mathbb{Q}`-algebras.
 
 ## References
 
-* J. Elliott, *Binomial rings, integer-valued polynomials, and λ-rings*, J. Pure Appl. Algebra
-  **207** (2006), 165–185.
-* N. Bourbaki, *Algebra II*, Chapter IV, §4, Formal power series.
+* J. Elliott, _Binomial rings, integer-valued polynomials, and λ-rings_, J. Pure Appl. Algebra
+  *207* (2006), 165–185.
+* N. Bourbaki, _Algebra II_, Chapter IV, §4, Formal power series.
 -/
 
 public section
@@ -98,14 +119,14 @@ namespace PowerSeries
 
 open Finset
 
-/-! ## Further properties of `PowerSeries.binomialSeries` -/
+/-! ## Further properties of {name}`PowerSeries.binomialSeries` -/
 
 section BinomialSeries
 
 variable {R S : Type*} [CommRing R] [BinomialRing R]
 
 /-- Mapping coefficients along a ring homomorphism between binomial rings maps the exponent of
-`binomialSeries`. -/
+{name}`binomialSeries`. -/
 theorem map_binomialSeries [CommRing S] [BinomialRing S] (φ : R →+* S) (r : R) :
     (binomialSeries R r).map φ = binomialSeries S (φ r) := by
   ext n; simp [Ring.map_choose]
@@ -114,21 +135,22 @@ section Semiring
 
 variable {A B : Type*} [Semiring A] [Algebra R A]
 
-/-- Mapping coefficients along `algebraMap R A` sends `binomialSeries R r` to
-`binomialSeries A r`. -/
+/-- Mapping coefficients along {lean}`algebraMap R A` sends {lean}`binomialSeries R r` to
+{lean}`binomialSeries A r`. -/
 @[simp]
 theorem map_algebraMap_binomialSeries (r : R) :
     (binomialSeries R r).map (algebraMap R A) = binomialSeries A r := by
   ext n; simp [Algebra.smul_def]
 
-/-- Mapping coefficients along an `R`-algebra homomorphism preserves `binomialSeries`. -/
+/-- Mapping coefficients along an {lean}`R`-algebra homomorphism preserves {name}`binomialSeries`.
+-/
 @[simp]
 theorem map_algHom_binomialSeries [Semiring B] [Algebra R B] (φ : A →ₐ[R] B) (r : R) :
     (binomialSeries A r).map (φ : A →+* B) = binomialSeries B r := by
   ext n; simp
 
-/-- Along a scalar tower `R → S → A` of binomial rings, `binomialSeries A` is compatible with
-mapping the exponent along `algebraMap R S`. -/
+/-- Along a scalar tower $`R \to S \to A` of binomial rings, $`\operatorname{binomialSeries}(A)` is
+compatible with mapping the exponent along {lean}`algebraMap R S`. -/
 theorem binomialSeries_algebraMap [CommRing S] [BinomialRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] (r : R) :
     binomialSeries A (algebraMap R S r) = binomialSeries A r := by
@@ -140,34 +162,34 @@ section Ring
 
 variable {A : Type*} [Ring A] [Algebra R A]
 
-/-- At exponent `1`, the binomial series is `1 + X`. -/
+/-- At exponent $`1`, the binomial series is $`1 + X`. -/
 @[simp]
 theorem binomialSeries_one : binomialSeries A (1 : R) = 1 + X := by
   simpa using binomialSeries_nat (R := R) (A := A) 1
 
-/-- At a numeral exponent, the binomial series is the ordinary power of `1 + X`. -/
+/-- At a numeral exponent, the binomial series is the ordinary power of $`1 + X`. -/
 @[simp]
 theorem binomialSeries_ofNat (n : ℕ) [n.AtLeastTwo] :
     binomialSeries A (ofNat(n) : R) = (1 + X) ^ (ofNat(n) : ℕ) :=
   binomialSeries_nat n
 
-/-- `binomialSeries A (-r)` is the left inverse of `binomialSeries A r`. -/
+/-- {lean}`binomialSeries A (-r)` is the left inverse of {lean}`binomialSeries A r`. -/
 @[simp]
 theorem binomialSeries_neg_mul (r : R) :
     binomialSeries A (-r) * binomialSeries A r = 1 := by
   rw [← binomialSeries_add, neg_add_cancel, binomialSeries_zero]
 
-/-- `binomialSeries A (-r)` is the right inverse of `binomialSeries A r`. -/
+/-- {lean}`binomialSeries A (-r)` is the right inverse of {lean}`binomialSeries A r`. -/
 @[simp]
 theorem binomialSeries_mul_neg (r : R) :
     binomialSeries A r * binomialSeries A (-r) = 1 := by
   rw [← binomialSeries_add, add_neg_cancel, binomialSeries_zero]
 
-/-- Every binomial series is a unit in `A⟦X⟧`. -/
+/-- Every binomial series is a unit in {lean}`A⟦X⟧`. -/
 theorem isUnit_binomialSeries (r : R) : IsUnit (binomialSeries A r) :=
   isUnit_iff_exists.mpr ⟨binomialSeries A (-r), binomialSeries_mul_neg r, binomialSeries_neg_mul r⟩
 
-/-- At exponent `-1`, the binomial series is the formal inverse of `1 + X`. -/
+/-- At exponent $`-1`, the binomial series is the formal inverse of $`1 + X`. -/
 theorem binomialSeries_neg_one : binomialSeries A (-1 : R) = invOfUnit (1 + X) 1 := by
   have h1 : (1 + X) * invOfUnit (1 + X : A⟦X⟧) 1 = 1 := mul_invOfUnit (1 + X) 1 (by simp)
   have h2 : binomialSeries A (-1 : R) * (1 + X) = 1 := by
@@ -180,7 +202,7 @@ section CommSemiring
 
 variable {A : Type*} [CommSemiring A] [Algebra R A]
 
-/-- **Derivative of the binomial series**: `d⁄dX (1 + X) ^ r = r • (1 + X) ^ (r - 1)`. -/
+/-- *Derivative of the binomial series*: $`\frac{d}{dX} (1 + X)^r = r \cdot (1 + X)^{r - 1}`. -/
 theorem derivative_binomialSeries (r : R) :
     d⁄dX (binomialSeries A r) = r • binomialSeries A (r - 1) := by
   ext n
@@ -199,23 +221,23 @@ section CommRing
 
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- **Logarithmic differential equation of the binomial series**:
-`(1 + X) * d⁄dX (1 + X) ^ r = r • (1 + X) ^ r`. -/
+/-- *Logarithmic differential equation of the binomial series*:
+$`(1 + X) \cdot \frac{d}{dX} (1 + X)^r = r \cdot (1 + X)^r`. -/
 theorem one_add_X_mul_derivative_binomialSeries (r : R) :
     (1 + X) * d⁄dX (binomialSeries A r) = r • binomialSeries A r := by
   rw [derivative_binomialSeries, mul_smul_comm, ← binomialSeries_one (R := R),
     ← binomialSeries_add, add_sub_cancel]
 
-/-- The logarithmic differential equation of the binomial series after substituting `g` for `X`:
-`(1 + g) * (d⁄dX (1 + X) ^ r)(g) = r • (1 + g) ^ r`. -/
+/-- The logarithmic differential equation of the binomial series after substituting {lean}`g` for
+{name}`X`: $`(1 + g) \cdot \left(\frac{d}{dX} (1 + X)^r\right)(g) = r \cdot (1 + g)^r`. -/
 theorem one_add_mul_subst_derivative_binomialSeries {σ : Type*} (r : R)
     {g : MvPowerSeries σ A} (hg : HasSubst g) :
     (1 + g) * subst g (d⁄dX (binomialSeries A r)) = r • subst g (binomialSeries A r) := by
   rw [← subst_smul hg, ← one_add_X_mul_derivative_binomialSeries, subst_mul hg, subst_add hg,
     subst_X hg, subst_one]
 
-/-- Over a binomial ring `R`, substituting `(1 + X) ^ r - 1` into `(1 + X) ^ s` gives
-`(1 + X) ^ (r * s)`. -/
+/-- Over a binomial ring {lean}`R`, substituting $`(1 + X)^r - 1` into $`(1 + X)^s` gives
+$`(1 + X)^{r \cdot s}`. -/
 private theorem subst_binomialSeries_sub_one_self (r s : R) :
     (binomialSeries R s).subst (binomialSeries R r - 1) = binomialSeries R (r * s) := by
   let := BinomialRing.toHasUniqueDiv (R := R)
@@ -238,8 +260,8 @@ private theorem subst_binomialSeries_sub_one_self (r s : R) :
           rw [hderiv, hsplit]; simp only [smul_eq_C_mul, map_mul]; ring
   · simpa only [smul_eq_C_mul] using one_add_X_mul_derivative_binomialSeries (A := R) (r * s)
 
-/-- **Iterated binomial series**: substituting `(1 + X) ^ r - 1` into `(1 + X) ^ s` gives
-`(1 + X) ^ (r * s)` over any commutative `R`-algebra `A`. -/
+/-- *Iterated binomial series*: substituting $`(1 + X)^r - 1` into $`(1 + X)^s` gives
+$`(1 + X)^{r \cdot s}` over any commutative {lean}`R`-algebra {lean}`A`. -/
 @[simp]
 theorem subst_binomialSeries_sub_one (r s : R) :
     (binomialSeries A s).subst (binomialSeries A r - 1) = binomialSeries A (r * s) := by
@@ -258,8 +280,8 @@ section IntExponent
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- A ring homomorphism maps the rescaled binomial series `(1 + a X) ^ c` with an integer exponent
-to `(1 + φ(a) X) ^ c`. -/
+/-- A ring homomorphism maps the rescaled binomial series $`(1 + a X)^c` with an integer exponent
+to $`(1 + \varphi(a) X)^c`. -/
 theorem map_rescale_binomialSeries (φ : A →+* B) (a : A) (c : ℤ) :
     (rescale a (binomialSeries A c)).map φ = rescale (φ a) (binomialSeries B c) := by
   rw [← rescale_map]
@@ -275,12 +297,12 @@ section InvOneSubPow
 
 variable {R : Type*} [CommRing R]
 
-/-- The inverse of the unit `(1 - X)⁻¹ ^ d`, as a power series, is `(1 - X) ^ d`. -/
+/-- The inverse of the unit $`(1 - X{)^{-1}}^d`, as a power series, is $`(1 - X)^d`. -/
 @[simp]
 theorem val_inv_invOneSubPow (d : ℕ) : (↑(invOneSubPow R d)⁻¹ : R⟦X⟧) = (1 - X) ^ d := by
   rw [← Units.inv_eq_val_inv, invOneSubPow_inv_eq_one_sub_pow]
 
-/-- The integer powers of `(1 - X)⁻¹` have constant coefficient `1`. -/
+/-- The integer powers of $`(1 - X)^{-1}` have constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_invOneSubPow_zpow (k : ℤ) :
     constantCoeff (↑(invOneSubPow R 1 ^ k) : R⟦X⟧) = 1 := by
@@ -288,7 +310,7 @@ theorem constantCoeff_invOneSubPow_zpow (k : ℤ) :
     Units.ext (by simp [invOneSubPow_val_succ_eq_mk_add_choose])
   rw [constantCoeff_val_zpow, h1, one_zpow, Units.val_one]
 
-/-- The coefficient of `X` in `(1 - X) ^ (-k)` is `k`. -/
+/-- The coefficient of {name}`X` in $`(1 - X)^{-k}` is {lean}`k`. -/
 @[simp]
 theorem coeff_one_invOneSubPow_zpow (k : ℤ) :
     coeff 1 (↑(invOneSubPow R 1 ^ k) : R⟦X⟧) = k := by
@@ -302,8 +324,8 @@ theorem coeff_one_invOneSubPow_zpow (k : ℤ) :
       constantCoeff_invOneSubPow_zpow]
     simp [sub_eq_add_neg]
 
-/-- Under `X ↦ -X`, the integer power `(1 - X) ^ (-k)` becomes the binomial series
-`(1 + X) ^ (-k)`. -/
+/-- Under $`X \mapsto -X`, the integer power $`(1 - X)^{-k}` becomes the binomial series
+$`(1 + X)^{-k}`. -/
 theorem rescale_neg_one_invOneSubPow_zpow (k : ℤ) :
     rescale (-1 : R) (↑(invOneSubPow R 1 ^ k) : R⟦X⟧) = binomialSeries R (-k) := by
   induction k using Int.induction_on with
@@ -320,14 +342,15 @@ theorem rescale_neg_one_invOneSubPow_zpow (k : ℤ) :
 
 end InvOneSubPow
 
-/-! ## The multiset-coefficient series of `(1 - X) ^ (-r)` -/
+/-! ## The multiset-coefficient series of $`(1 - X)^{-r}` -/
 
 section Multichoose
 
 variable {R : Type*} [CommRing R] [BinomialRing R]
 
-/-- **Differential equation of the multiset-coefficient series**: the series
-`∑ₙ (r multichoose n) Xⁿ` of `(1 - X) ^ (-r)` satisfies `(1 - X) * d⁄dX P = r * P`. -/
+/-- *Differential equation of the multiset-coefficient series*: the series
+$`\sum_n \operatorname{multichoose}(r, n) X^n` of $`(1 - X)^{-r}` satisfies
+$`(1 - X) \cdot \frac{d}{dX} P = r \cdot P`. -/
 theorem one_sub_X_mul_derivative_mk_multichoose (r : R) :
     (1 - X) * d⁄dX (mk (Ring.multichoose r)) = C r * mk (Ring.multichoose r) := by
   ext m
@@ -346,47 +369,49 @@ section BinomialPow
 
 variable {R S A B : Type*} [CommRing R] [BinomialRing R] [CommRing A] [Algebra R A]
 
-/-- The **formal binomial power** `f ^ r` of a power series `f : A⟦X⟧` with constant coefficient
-`1` by an exponent `r : R`, defined by substituting `f - 1` into `PowerSeries.binomialSeries A r`.
+/-- The *formal binomial power* $`f^r` of a power series {lean}`f : A⟦X⟧` with constant coefficient
+$`1` by an exponent $`r : R`, defined by substituting $`f - 1` into
+{lean}`PowerSeries.binomialSeries A r`.
 -/
 noncomputable def binomialPow (f : A⟦X⟧) (r : R) : A⟦X⟧ :=
   (binomialSeries A r).subst (f - 1)
 
-/-- The formal binomial power `f.binomialPow r` is `(binomialSeries A r).subst (f - 1)`. -/
+/-- The formal binomial power {lean}`f.binomialPow r` is {lean}`(binomialSeries A r).subst (f - 1)`.
+-/
 theorem binomialPow_def (f : A⟦X⟧) (r : R) :
     f.binomialPow r = (binomialSeries A r).subst (f - 1) := (rfl)
 
-/-- The formal binomial power of a series with constant coefficient `1` has constant coefficient
-`1`. -/
+/-- The formal binomial power of a series with constant coefficient $`1` has constant coefficient
+$`1`. -/
 @[simp]
 theorem constantCoeff_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     constantCoeff (f.binomialPow r) = 1 := by
   rw [binomialPow_def, constantCoeff_subst_of_constantCoeff_zero' (by simp [hf])]; simp
 
-/-- For `constantCoeff f = 1`, `f.binomialPow r - 1` has zero constant coefficient and can be
-substituted into any power series. -/
+/-- For {lean}`constantCoeff f = 1`, {lean}`f.binomialPow r - 1` has zero constant coefficient and
+can be substituted into any power series. -/
 theorem hasSubst_binomialPow_sub_one {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     HasSubst (f.binomialPow r - 1) :=
   HasSubst.sub_one (constantCoeff_binomialPow hf r)
 
-/-- Every formal binomial power of `1` is `1`. -/
+/-- Every formal binomial power of $`1` is $`1`. -/
 @[simp]
 theorem binomialPow_one_left (r : R) : (1 : A⟦X⟧).binomialPow r = 1 := by
   rw [binomialPow_def, sub_self, subst_zero_eq_C_constantCoeff, binomialSeries_constantCoeff,
     map_one, map_one]
 
-/-- The formal binomial power of `1 + X` is `binomialSeries A r`. -/
+/-- The formal binomial power of $`1 + X` is {lean}`binomialSeries A r`. -/
 @[simp]
 theorem binomialPow_one_add_X (r : R) :
     (1 + X : A⟦X⟧).binomialPow r = binomialSeries A r := by
   rw [binomialPow_def, add_sub_cancel_left, X_subst]
 
-/-- At exponent `0`, the formal binomial power of any series is `1`. -/
+/-- At exponent $`0`, the formal binomial power of any series is $`1`. -/
 @[simp]
 theorem binomialPow_zero (f : A⟦X⟧) : f.binomialPow (0 : R) = 1 := by
   rw [binomialPow_def, binomialSeries_zero, subst_one]
 
-/-- At exponent `1`, the formal binomial power is the series itself. -/
+/-- At exponent $`1`, the formal binomial power is the series itself. -/
 @[simp]
 theorem binomialPow_one {f : A⟦X⟧} (hf : constantCoeff f = 1) : f.binomialPow (1 : R) = f := by
   have hsub := HasSubst.sub_one hf
@@ -406,48 +431,49 @@ theorem binomialPow_ofNat {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) [n
     f.binomialPow (ofNat(n) : R) = f ^ (ofNat(n) : ℕ) :=
   binomialPow_natCast hf n
 
-/-- **Addition of exponents**: `f ^ (r + s) = f ^ r * f ^ s`. -/
+/-- *Addition of exponents*: $`f^{r + s} = f^r \cdot f^s`. -/
 theorem binomialPow_add {f : A⟦X⟧} (hf : constantCoeff f = 1) (r s : R) :
     f.binomialPow (r + s) = f.binomialPow r * f.binomialPow s := by
   rw [binomialPow_def, binomialSeries_add, subst_mul (HasSubst.sub_one hf), ← binomialPow_def,
     ← binomialPow_def]
 
-/-- `f.binomialPow (-r)` is the left inverse of `f.binomialPow r`. -/
+/-- {lean}`f.binomialPow (-r)` is the left inverse of {lean}`f.binomialPow r`. -/
 @[simp]
 theorem binomialPow_neg_mul {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     f.binomialPow (-r) * f.binomialPow r = 1 := by
   rw [← binomialPow_add hf, neg_add_cancel, binomialPow_zero]
 
-/-- `f.binomialPow (-r)` is the right inverse of `f.binomialPow r`. -/
+/-- {lean}`f.binomialPow (-r)` is the right inverse of {lean}`f.binomialPow r`. -/
 @[simp]
 theorem binomialPow_mul_neg {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     f.binomialPow r * f.binomialPow (-r) = 1 := by
   rw [← binomialPow_add hf, add_neg_cancel, binomialPow_zero]
 
-/-- `f.binomialPow (-1 : R)` is the left inverse of `f`. -/
+/-- {lean}`f.binomialPow (-1 : R)` is the left inverse of {lean}`f`. -/
 @[simp]
 theorem binomialPow_neg_one_mul {f : A⟦X⟧} (hf : constantCoeff f = 1) :
     f.binomialPow (-1 : R) * f = 1 := by
   have h := binomialPow_neg_mul hf (1 : R)
   rwa [binomialPow_one hf] at h
 
-/-- `f.binomialPow (-1 : R)` is the right inverse of `f`. -/
+/-- {lean}`f.binomialPow (-1 : R)` is the right inverse of {lean}`f`. -/
 @[simp]
 theorem mul_binomialPow_neg_one {f : A⟦X⟧} (hf : constantCoeff f = 1) :
     f * f.binomialPow (-1 : R) = 1 := by
   rw [mul_comm, binomialPow_neg_one_mul hf]
 
-/-- Every formal binomial power of a series with constant coefficient `1` is a unit. -/
+/-- Every formal binomial power of a series with constant coefficient $`1` is a unit. -/
 theorem isUnit_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     IsUnit (f.binomialPow r) :=
   isUnit_iff_exists.mpr ⟨f.binomialPow (-r), binomialPow_mul_neg hf r, binomialPow_neg_mul hf r⟩
 
-/-- At exponent `-1`, the formal binomial power is `invOfUnit f 1`. -/
+/-- At exponent $`-1`, the formal binomial power is {lean}`invOfUnit f 1`. -/
 theorem binomialPow_neg_one {f : A⟦X⟧} (hf : constantCoeff f = 1) :
     f.binomialPow (-1 : R) = invOfUnit f 1 :=
   left_inv_eq_right_inv (binomialPow_neg_one_mul hf) (mul_invOfUnit f 1 hf)
 
-/-- At a negated natural number `-(n : R)`, the formal binomial power is `(invOfUnit f 1) ^ n`. -/
+/-- At a negated natural number $`-(n : R)`, the formal binomial power is
+{lean}`(invOfUnit f 1) ^ n`. -/
 theorem binomialPow_neg_natCast {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) :
     f.binomialPow (-(n : R)) = invOfUnit f 1 ^ n := by
   induction n with
@@ -455,8 +481,8 @@ theorem binomialPow_neg_natCast {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : �
   | succ n ih =>
     rw [Nat.cast_succ, neg_add, binomialPow_add hf, ih, binomialPow_neg_one hf, pow_succ]
 
-/-- For a unit `u : A⟦X⟧ˣ` with constant coefficient `1`, the formal binomial power at an integer
-cast `(z : R)` is `↑(u ^ z)`. -/
+/-- For a unit {lean}`u : A⟦X⟧ˣ` with constant coefficient $`1`, the formal binomial power at an
+integer cast $`(z : R)` is {lean}`↑(u ^ z)`. -/
 @[simp]
 theorem binomialPow_intCast {u : A⟦X⟧ˣ} (hu : constantCoeff (u : A⟦X⟧) = 1) (z : ℤ) :
     (u : A⟦X⟧).binomialPow (z : R) = ↑(u ^ z) := by
@@ -468,7 +494,7 @@ theorem binomialPow_intCast {u : A⟦X⟧ˣ} (hu : constantCoeff (u : A⟦X⟧) 
     rw [Int.cast_negSucc, binomialPow_neg_natCast hu (n + 1), hinv, zpow_negSucc, ← inv_pow,
       Units.val_pow_eq_pow_val]
 
-/-- **Iterated formal binomial powers**: `(f ^ r) ^ s = f ^ (r * s)`. -/
+/-- *Iterated formal binomial powers*: $`(f^r)^s = f^{r \cdot s}`. -/
 @[simp]
 theorem binomialPow_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r s : R) :
     (f.binomialPow r).binomialPow s = f.binomialPow (r * s) := by
@@ -479,64 +505,66 @@ theorem binomialPow_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r s :
     ← subst_comp_subst_apply (TauCeti.hasSubst_binomialSeries_sub_one r) hsub,
     subst_binomialSeries_sub_one, ← binomialPow_def]
 
-/-- Raising a formal binomial power `f.binomialPow r` to `n : ℕ` scales the exponent by `n`. -/
+/-- Raising a formal binomial power {lean}`f.binomialPow r` to $`n : \mathbb{N}` scales the exponent
+by {lean}`n`. -/
 theorem pow_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) (n : ℕ) :
     f.binomialPow r ^ n = f.binomialPow (n • r) := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, ih, succ_nsmul, binomialPow_add hf]
 
-/-- If `n • r = -1`, then `(f.binomialPow r) ^ n * f = 1`. -/
+/-- If $`n \cdot r = -1`, then {lean}`(f.binomialPow r) ^ n * f = 1`. -/
 theorem pow_binomialPow_mul_eq_one {f : A⟦X⟧} (hf : constantCoeff f = 1)
     {n : ℕ} {r : R} (hr : n • r = -1) : f.binomialPow r ^ n * f = 1 := by
   rw [pow_binomialPow hf, hr, binomialPow_neg_one_mul hf]
 
-/-- Taking the formal binomial power of `f ^ n` scales the exponent by `n`. -/
+/-- Taking the formal binomial power of $`f^n` scales the exponent by {lean}`n`. -/
 theorem binomialPow_pow {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) (r : R) :
     (f ^ n).binomialPow r = f.binomialPow (n • r) := by
   rw [← binomialPow_natCast (R := R) hf n, binomialPow_binomialPow hf, nsmul_eq_mul]
 
-/-- The linear coefficient of `f.binomialPow r` is `r • coeff 1 f`. -/
+/-- The linear coefficient of {lean}`f.binomialPow r` is {lean}`r • coeff 1 f`. -/
 theorem coeff_one_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     coeff 1 (f.binomialPow r) = r • coeff 1 f := by
   rw [binomialPow_def, coeff_one_subst (by simp [hf])]; simp [Algebra.smul_def]
 
-/-- The quadratic coefficient of `f.binomialPow r`, for `f` with `constantCoeff f = 1`, is
-`r • coeff 2 f + Ring.choose r 2 • coeff 1 f ^ 2`. -/
+/-- The quadratic coefficient of {lean}`f.binomialPow r`, for {lean}`f` with
+{lean}`constantCoeff f = 1`, is {lean}`r • coeff 2 f + Ring.choose r 2 • coeff 1 f ^ 2`. -/
 theorem coeff_two_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     coeff 2 (f.binomialPow r) = r • coeff 2 f + Ring.choose r 2 • coeff 1 f ^ 2 := by
   rw [binomialPow_def, coeff_two_subst (by simp [hf])]
   simp [binomialSeries_coeff, coeff_one]
 
-/-- **Chain rule for formal binomial powers**:
-`d⁄dX (f.binomialPow r) = r • (f.binomialPow (r - 1) * d⁄dX f)`. -/
+/-- *Chain rule for formal binomial powers*:
+{lean}`d⁄dX (f.binomialPow r) = r • (f.binomialPow (r - 1) * d⁄dX f)`. -/
 theorem derivative_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     d⁄dX (f.binomialPow r) = r • (f.binomialPow (r - 1) * d⁄dX f) := by
   have hsub := HasSubst.sub_one hf
   rw [binomialPow_def, derivative_subst hsub, map_sub, derivative_one, sub_zero,
     derivative_binomialSeries, subst_smul hsub, smul_mul_assoc, ← binomialPow_def]
 
-/-- **Logarithmic derivative identity for formal binomial powers**:
-`f * d⁄dX (f.binomialPow r) = r • (f.binomialPow r * d⁄dX f)`. -/
+/-- *Logarithmic derivative identity for formal binomial powers*:
+{lean}`f * d⁄dX (f.binomialPow r) = r • (f.binomialPow r * d⁄dX f)`. -/
 theorem mul_derivative_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     f * d⁄dX (f.binomialPow r) = r • (f.binomialPow r * d⁄dX f) := by
   rw [derivative_binomialPow hf, mul_smul_comm, ← mul_assoc]
   nth_rw 1 [← binomialPow_one (R := R) hf]
   rw [← binomialPow_add hf, add_sub_cancel]
 
-/-- Substituting a substitutable series `g` commutes with `binomialPow`. -/
+/-- Substituting a substitutable series {lean}`g` commutes with {name}`binomialPow`. -/
 theorem subst_binomialPow {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : HasSubst g)
     (r : R) : (f.binomialPow r).subst g = binomialPow (f.subst g) r := by
   rw [binomialPow_def, subst_comp_subst_apply (HasSubst.sub_one hf) hg,
     subst_sub hg, subst_one, ← binomialPow_def]
 
-/-- Rescaling the variable commutes with `binomialPow`. -/
+/-- Rescaling the variable commutes with {name}`binomialPow`. -/
 theorem rescale_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (a : A) (r : R) :
     rescale a (f.binomialPow r) = (rescale a f).binomialPow r := by
   rw [rescale_eq_subst, rescale_eq_subst,
     subst_binomialPow hf (.of_constantCoeff_zero' (by simp))]
 
-/-- Mapping coefficients along an `R`-algebra homomorphism commutes with `binomialPow`. -/
+/-- Mapping coefficients along an {lean}`R`-algebra homomorphism commutes with {name}`binomialPow`.
+-/
 @[simp]
 theorem map_algHom_binomialPow [CommRing B] [Algebra R B] {f : A⟦X⟧} (hf : constantCoeff f = 1)
     (φ : A →ₐ[R] B) (r : R) :
@@ -547,14 +575,14 @@ theorem map_algHom_binomialPow [CommRing B] [Algebra R B] {f : A⟦X⟧} (hf : c
   congr 1
   exact ((map (φ : A →+* B)).map_sub _ _).trans (by simp)
 
-/-- Mapping coefficients along `algebraMap R A` commutes with `binomialPow`. -/
+/-- Mapping coefficients along {lean}`algebraMap R A` commutes with {name}`binomialPow`. -/
 @[simp]
 theorem map_algebraMap_binomialPow {f : R⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     (f.binomialPow r).map (algebraMap R A) = (f.map (algebraMap R A)).binomialPow r :=
   map_algHom_binomialPow hf (Algebra.ofId R A) r
 
 /-- Mapping coefficients along a ring homomorphism between binomial rings maps both base and
-exponent of `binomialPow`. -/
+exponent of {name}`binomialPow`. -/
 theorem map_binomialPow [CommRing S] [BinomialRing S] {f : R⟦X⟧} (hf : constantCoeff f = 1)
     (φ : R →+* S) (r : R) :
     (f.binomialPow r).map φ = (f.map φ).binomialPow (φ r) := by
@@ -564,14 +592,15 @@ theorem map_binomialPow [CommRing S] [BinomialRing S] {f : R⟦X⟧} (hf : const
   congr 1
   exact ((map φ).map_sub _ _).trans (by simp)
 
-/-- Along a scalar tower `R → S → A` of binomial rings, `binomialPow` is compatible with mapping
-the exponent along `algebraMap R S`. -/
+/-- Along a scalar tower $`R \to S \to A` of binomial rings, {name}`binomialPow` is compatible with
+mapping the exponent along {lean}`algebraMap R S`. -/
 theorem binomialPow_algebraMap [CommRing S] [BinomialRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] (f : A⟦X⟧) (r : R) :
     f.binomialPow (algebraMap R S r) = f.binomialPow r := by
   rw [binomialPow_def, binomialPow_def, binomialSeries_algebraMap]
 
-/-- Over a ring with `HasUniqueDiv`, `binomialPow` distributes over products of principal units. -/
+/-- Over a ring with {name}`HasUniqueDiv`, {name}`binomialPow` distributes over products of
+principal units. -/
 private theorem binomialPow_mul_of_hasUniqueDiv [HasUniqueDiv A] {f g : A⟦X⟧}
     (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) (r : R) :
     (f * g).binomialPow r = f.binomialPow r * g.binomialPow r := by
@@ -588,8 +617,9 @@ private theorem binomialPow_mul_of_hasUniqueDiv [HasUniqueDiv A] {f g : A⟦X⟧
       Derivation.leibniz, smul_eq_mul, smul_eq_mul]
     simp only [Algebra.smul_def (R := R)]; ring
 
-/-- **Multiplicativity of formal binomial powers in the base**: `(f * g) ^ r = f ^ r * g ^ r` for
-any principal units `f, g : A⟦X⟧`, without any torsion hypothesis on `A`. -/
+/-- *Multiplicativity of formal binomial powers in the base*: $`(f \cdot g)^r = f^r \cdot g^r` for
+any principal units {lean}`f` and {lean}`g` of type {lean}`A⟦X⟧`, without any torsion hypothesis on
+{lean}`A`. -/
 theorem binomialPow_mul {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1)
     (r : R) : (f * g).binomialPow r = f.binomialPow r * g.binomialPow r := by
   let := BinomialRing.toHasUniqueDiv (R := R)
@@ -609,20 +639,21 @@ theorem binomialPow_mul {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : consta
   rwa [map_algHom_binomialPow hFG0 φ, (map _).map_mul, (map _).map_mul,
     map_algHom_binomialPow hF0 φ, map_algHom_binomialPow hG0 φ, hF, hG] at h
 
-/-- For a unit exponent `u : Rˣ`, `f ↦ f.binomialPow (u : R)` is injective on principal units. -/
+/-- For a unit exponent $`u : R^x`, {lean}`fun f : A⟦X⟧ => f.binomialPow (u : R)` is injective on
+principal units. -/
 theorem binomialPow_left_inj {f g : A⟦X⟧} (hf : constantCoeff f = 1)
     (hg : constantCoeff g = 1) (u : Rˣ) :
     f.binomialPow (u : R) = g.binomialPow (u : R) ↔ f = g := by
   refine ⟨fun h => ?_, fun h => h ▸ rfl⟩
   simpa [hf, hg] using congrArg (fun p : A⟦X⟧ => p.binomialPow (↑u⁻¹ : R)) h
 
-/-- For a unit exponent `u : Rˣ`, `f.binomialPow (u : R) = 1` if and only if `f = 1`. -/
+/-- For a unit exponent $`u : R^x`, {lean}`f.binomialPow (u : R) = 1` if and only if $`f = 1`. -/
 @[simp]
 theorem binomialPow_eq_one_iff {f : A⟦X⟧} (hf : constantCoeff f = 1) (u : Rˣ) :
     f.binomialPow (u : R) = 1 ↔ f = 1 := by
   simpa using binomialPow_left_inj hf constantCoeff_one u
 
-/-- Congruence modulo `X ^ m` is preserved by `binomialPow`. -/
+/-- Congruence modulo $`X^m` is preserved by {name}`binomialPow`. -/
 theorem X_pow_dvd_binomialPow_sub_binomialPow {f g : A⟦X⟧} (hf : constantCoeff f = 1)
     {m : ℕ} (hfg : X ^ m ∣ f - g) (r : R) :
     X ^ m ∣ f.binomialPow r - g.binomialPow r := by
@@ -630,8 +661,8 @@ theorem X_pow_dvd_binomialPow_sub_binomialPow {f g : A⟦X⟧} (hf : constantCoe
   exact X_pow_dvd_subst_sub_subst (by simp [hf])
     (by simpa only [sub_sub_sub_cancel_right] using hfg) (binomialSeries A r)
 
-/-- For a unit exponent `u : Rˣ`, two principal units are congruent modulo `X ^ m` if and only if
-their `u`-th binomial powers are congruent modulo `X ^ m`. -/
+/-- For a unit exponent $`u : R^x`, two principal units are congruent modulo $`X^m` if and only if
+their {lean}`u`-th binomial powers are congruent modulo $`X^m`. -/
 theorem X_pow_dvd_binomialPow_sub_binomialPow_iff {f g : A⟦X⟧} (hf : constantCoeff f = 1)
     (hg : constantCoeff g = 1) (u : Rˣ) {m : ℕ} :
     X ^ m ∣ f.binomialPow (u : R) - g.binomialPow (u : R) ↔ X ^ m ∣ f - g := by
@@ -639,7 +670,7 @@ theorem X_pow_dvd_binomialPow_sub_binomialPow_iff {f g : A⟦X⟧} (hf : constan
   simpa [hf, hg] using
     X_pow_dvd_binomialPow_sub_binomialPow (constantCoeff_binomialPow hf _) h (↑u⁻¹ : R)
 
-/-- The `m`-truncation of `f.binomialPow r` depends only on `trunc m f`. -/
+/-- The {lean}`m`-truncation of {lean}`f.binomialPow r` depends only on {lean}`trunc m f`. -/
 theorem trunc_binomialPow_eq_of_trunc_eq {f g : A⟦X⟧} (hf : constantCoeff f = 1) {m : ℕ}
     (hfg : trunc m f = trunc m g) (r : R) :
     trunc m (f.binomialPow r) = trunc m (g.binomialPow r) := by
@@ -649,8 +680,8 @@ theorem trunc_binomialPow_eq_of_trunc_eq {f g : A⟦X⟧} (hf : constantCoeff f 
   exact trunc_eq_trunc_iff.mpr fun n hn =>
     sub_eq_zero.mp (by simpa only [map_sub] using X_pow_dvd_iff.mp hout n hn)
 
-/-- For a unit exponent `u : Rˣ`, two principal units have the same `m`-truncation of their
-`u`-th binomial powers if and only if they have the same `m`-truncation. -/
+/-- For a unit exponent $`u : R^x`, two principal units have the same {lean}`m`-truncation of their
+{lean}`u`-th binomial powers if and only if they have the same {lean}`m`-truncation. -/
 theorem trunc_binomialPow_eq_trunc_binomialPow_iff {f g : A⟦X⟧} (hf : constantCoeff f = 1)
     (hg : constantCoeff g = 1) (u : Rˣ) {m : ℕ} :
     trunc m (f.binomialPow (u : R)) = trunc m (g.binomialPow (u : R)) ↔
@@ -659,8 +690,8 @@ theorem trunc_binomialPow_eq_trunc_binomialPow_iff {f g : A⟦X⟧} (hf : consta
   simpa [hf, hg] using
     trunc_binomialPow_eq_of_trunc_eq (constantCoeff_binomialPow hf _) h (↑u⁻¹ : R)
 
-/-- Product-chain formula for `d⁄dX (X * f ^ (-r))`:
-`d⁄dX (X * f.binomialPow (-r)) = f.binomialPow (-r - 1) * (f - r • (X * d⁄dX f))`. -/
+/-- Product-chain formula for $`\frac{d}{dX} (X \cdot f^{-r})`:
+{lean}`d⁄dX (X * f.binomialPow (-r)) = f.binomialPow (-r - 1) * (f - r • (X * d⁄dX f))`. -/
 theorem derivative_X_mul_binomialPow_neg {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     d⁄dX (X * f.binomialPow (-r)) = f.binomialPow (-r - 1) * (f - r • (X * d⁄dX f)) := by
   have hsplit : f.binomialPow (-r - 1) * f = f.binomialPow (-r) := by
@@ -678,19 +709,21 @@ section BinomialReversion
 
 variable {R S A B : Type*} [CommRing R] [BinomialRing R] [CommRing A] [Algebra R A]
 
-/-- Given `f : A⟦X⟧` with `constantCoeff f = 1`, unit exponent `a : Rˣ`, and arbitrary exponent
-`b : R`, `f.binomialReversion a b` is the unique formal power series `S : A⟦X⟧` with
-`constantCoeff S = 1` solving `S.binomialPow (a : R) * f.subst (X * S.binomialPow (-b)) = 1`.
+/-- Given {lean}`f : A⟦X⟧` with {lean}`constantCoeff f = 1`, unit exponent $`a : R^x`, and arbitrary
+exponent $`b : R`, {lean}`f.binomialReversion a b` is the unique formal power series
+{forward_lean (ns := PowerSeries)}`S : A⟦X⟧` with {forward_lean}`constantCoeff S = 1` solving
+$`S^a \cdot f(X \cdot S^{-b}) = 1`.
 
-It is constructed from the normalized series `f₁ = 1 + X * shift f` and the compositional inverse
-`G` of `X * f₁.binomialPow (-b * a⁻¹)` as `(f₁.subst G).binomialPow (-(↑a⁻¹ : R))`. -/
+It is constructed from the normalized series $`f_1 = 1 + X \cdot \operatorname{shift}(f)` and the
+compositional inverse $`G` of $`X \cdot f_1^{-b \cdot a^{-1}}` as
+$`(f_1(G))^{-a^{-1}}`. -/
 noncomputable def binomialReversion (f : A⟦X⟧) (a : Rˣ) (b : R) : A⟦X⟧ :=
   let f₁ : A⟦X⟧ := 1 + X * mk fun n => coeff (n + 1) f
   let P : A⟦X⟧ := X * f₁.binomialPow (-b * (↑a⁻¹ : R))
   let G : A⟦X⟧ := P.substInvOfIsUnit (by simp [P, f₁])
   binomialPow (f₁.subst G) (-(↑a⁻¹ : R))
 
-/-- Explicit formula for `f.binomialReversion a b`. -/
+/-- Explicit formula for {lean}`f.binomialReversion a b`. -/
 theorem binomialReversion_def (f : A⟦X⟧) (a : Rˣ) (b : R) :
     f.binomialReversion a b =
       let f₁ : A⟦X⟧ := 1 + X * mk fun n => coeff (n + 1) f
@@ -719,7 +752,7 @@ private theorem binomialReversion_eq_of_constantCoeff {f : A⟦X⟧} (hf : const
   have hfeq := normalize_eq_self hf
   rw [substInvOfIsUnit_congr (by rw [hfeq]) _ (by simp [hf]), hfeq]
 
-/-- Every formal binomial reversion has constant coefficient `1`. -/
+/-- Every formal binomial reversion has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_binomialReversion (f : A⟦X⟧) (a : Rˣ) (b : R) :
     constantCoeff (f.binomialReversion a b) = 1 := by
@@ -749,8 +782,8 @@ private theorem X_mul_binomialPow_binomialReversion_eq_substInv {f : A⟦X⟧}
   rw [binomialPow_binomialPow hfG0, neg_mul_neg, mul_comm (↑a⁻¹ : R), ← hGmul, mul_assoc,
     ← binomialPow_add hfG0, neg_mul, neg_add_cancel, binomialPow_zero, mul_one]
 
-/-- With `S = f.binomialReversion a b` (`constantCoeff f = 1`), `X * S ^ (-b)` is the
-compositional inverse of `X * f ^ (-b * a⁻¹)`. -/
+/-- With $`S` = {lean}`f.binomialReversion a b` ({lean}`constantCoeff f = 1`), $`X \cdot S^{-b}` is
+the compositional inverse of $`X \cdot f^{-b \cdot a^{-1}}`. -/
 theorem subst_X_mul_binomialPow_binomialReversion {f : A⟦X⟧} (hf : constantCoeff f = 1)
     (a : Rˣ) (b : R) :
     (X * f.binomialPow (-b * (↑a⁻¹ : R))).subst
@@ -758,9 +791,9 @@ theorem subst_X_mul_binomialPow_binomialReversion {f : A⟦X⟧} (hf : constantC
   rw [X_mul_binomialPow_binomialReversion_eq_substInv hf]
   exact subst_substInvOfIsUnit_right _ (by simp) _
 
-/-- **Characteristic equation of `binomialReversion`**: for `constantCoeff f = 1`, `a : Rˣ`, and
-`b : R`, `S = f.binomialReversion a b` satisfies
-`S.binomialPow (a : R) * f.subst (X * S.binomialPow (-b)) = 1`. -/
+/-- *Characteristic equation of {name}`binomialReversion`*: for {lean}`constantCoeff f = 1`,
+$`a : R^x`, and $`b : R`, $`S` = {lean}`f.binomialReversion a b` satisfies
+$`S^a \cdot f(X \cdot S^{-b}) = 1`. -/
 theorem binomialPow_binomialReversion_mul_subst {f : A⟦X⟧} (hf : constantCoeff f = 1)
     (a : Rˣ) (b : R) :
     (f.binomialReversion a b).binomialPow (a : R) *
@@ -773,8 +806,8 @@ theorem binomialPow_binomialReversion_mul_subst {f : A⟦X⟧} (hf : constantCoe
       hf, map_one]
   rw [binomialPow_binomialPow hfG0, neg_mul, Units.inv_mul, binomialPow_neg_one_mul hfG0]
 
-/-- **Congruence modulo `X ^ m` for `binomialReversion`**: if `constantCoeff g = 1` and
-`X ^ m ∣ g ^ a * f(X * g ^ (-b)) - 1`, then `X ^ m ∣ g - f.binomialReversion a b`. -/
+/-- *Congruence modulo $`X^m` for {name}`binomialReversion`*: if {lean}`constantCoeff g = 1` and
+$`X^m \mid g^a \cdot f(X \cdot g^{-b}) - 1`, then {lean}`X ^ m ∣ g - f.binomialReversion a b`. -/
 theorem X_pow_dvd_sub_binomialReversion {f g : A⟦X⟧} (hf : constantCoeff f = 1)
     (hg : constantCoeff g = 1) (a : Rˣ) (b : R) {m : ℕ}
     (hdvd : X ^ m ∣ g.binomialPow (a : R) * f.subst (X * g.binomialPow (-b)) - 1) :
@@ -828,8 +861,9 @@ theorem X_pow_dvd_sub_binomialReversion {f g : A⟦X⟧} (hf : constantCoeff f =
   exact (X_pow_dvd_binomialPow_sub_binomialPow_iff hg hS0 a).mp
     (hfG_unit.dvd_mul_left.mp hmul)
 
-/-- **Uniqueness of `binomialReversion`**: `g = f.binomialReversion a b` if and only if
-`constantCoeff g = 1` and `g.binomialPow (a : R) * f.subst (X * g.binomialPow (-b)) = 1`. -/
+/-- *Uniqueness of {name}`binomialReversion`*: {lean}`g = f.binomialReversion a b` if and only if
+{lean}`constantCoeff g = 1` and
+{lean}`g.binomialPow (a : R) * f.subst (X * g.binomialPow (-b)) = 1`. -/
 theorem eq_binomialReversion_iff {f g : A⟦X⟧} (hf : constantCoeff f = 1) (a : Rˣ) (b : R) :
     g = f.binomialReversion a b ↔
       constantCoeff g = 1 ∧ g.binomialPow (a : R) * f.subst (X * g.binomialPow (-b)) = 1 := by
@@ -840,13 +874,14 @@ theorem eq_binomialReversion_iff {f g : A⟦X⟧} (hf : constantCoeff f = 1) (a 
     (by rw [hg, sub_self]; exact dvd_zero _)
   simpa only [map_zero] using X_pow_dvd_iff.mp hdvd n (Nat.lt_succ_self n)
 
-/-- The formal binomial reversion of `1` is `1`. -/
+/-- The formal binomial reversion of $`1` is $`1`. -/
 @[simp]
 theorem binomialReversion_one (a : Rˣ) (b : R) : (1 : A⟦X⟧).binomialReversion a b = 1 :=
   ((eq_binomialReversion_iff (f := (1 : A⟦X⟧)) (g := 1) constantCoeff_one a b).mpr
     ⟨constantCoeff_one, by simp⟩).symm
 
-/-- At `b = 0`, `f.binomialReversion a 0` is the `-(a⁻¹)`-th formal binomial power of `f`. -/
+/-- At $`b = 0`, {lean}`f.binomialReversion a 0` is the $`-(a^{-1})`-th formal binomial power of
+{lean}`f`. -/
 @[simp]
 theorem binomialReversion_zero {f : A⟦X⟧} (hf : constantCoeff f = 1) (a : Rˣ) :
     f.binomialReversion a 0 = f.binomialPow (-(↑a⁻¹ : R)) := by
@@ -854,7 +889,7 @@ theorem binomialReversion_zero {f : A⟦X⟧} (hf : constantCoeff f = 1) (a : R�
   rw [neg_zero, binomialPow_zero, mul_one, X_subst, binomialPow_binomialPow hf, neg_mul,
     Units.inv_mul, binomialPow_neg_one_mul hf]
 
-/-- The linear coefficient of `f.binomialReversion a b` is `-(a⁻¹) • coeff 1 f`. -/
+/-- The linear coefficient of {lean}`f.binomialReversion a b` is {lean}`-(a⁻¹) • coeff 1 f`. -/
 theorem coeff_one_binomialReversion (f : A⟦X⟧) (a : Rˣ) (b : R) :
     coeff 1 (f.binomialReversion a b) = -(↑a⁻¹ : R) • coeff 1 f := by
   rw [binomialReversion_def]; dsimp only
@@ -876,7 +911,7 @@ theorem coeff_one_binomialReversion (f : A⟦X⟧) (a : Rˣ) (b : R) :
     Algebra.algebraMap_self_apply]
   simp [f₁]
 
-/-- Rescaling the variable commutes with `binomialReversion`. -/
+/-- Rescaling the variable commutes with {name}`binomialReversion`. -/
 theorem rescale_binomialReversion (f : A⟦X⟧) (c : A) (a : Rˣ) (b : R) :
     rescale c (f.binomialReversion a b) = (rescale c f).binomialReversion a b := by
   set f₁ : A⟦X⟧ := 1 + X * mk fun n => coeff (n + 1) f
@@ -906,7 +941,8 @@ theorem rescale_binomialReversion (f : A⟦X⟧) (c : A) (a : Rˣ) (b : R) :
   rw [subst_smul hG', subst_X hG', subst_mul hrc, subst_X hrc, ← rescale_eq_subst,
     rescale_binomialPow (constantCoeff_binomialReversion f₁ a b), smul_mul_assoc]
 
-/-- Mapping coefficients along an `R`-algebra homomorphism commutes with `binomialReversion`. -/
+/-- Mapping coefficients along an {lean}`R`-algebra homomorphism commutes with
+{name}`binomialReversion`. -/
 @[simp]
 theorem map_algHom_binomialReversion [CommRing B] [Algebra R B] (f : A⟦X⟧)
     (φ : A →ₐ[R] B) (a : Rˣ) (b : R) :
@@ -935,7 +971,7 @@ theorem map_algHom_binomialReversion [CommRing B] [Algebra R B] (f : A⟦X⟧)
   exact ((map (φ : A →+* B)).map_mul _ _).trans
     (by simp [f₁, map_algHom_binomialPow (constantCoeff_binomialReversion f₁ a b) φ])
 
-/-- Mapping coefficients along `algebraMap R A` commutes with `binomialReversion`. -/
+/-- Mapping coefficients along {lean}`algebraMap R A` commutes with {name}`binomialReversion`. -/
 @[simp]
 theorem map_algebraMap_binomialReversion (f : R⟦X⟧) (a : Rˣ) (b : R) :
     (f.binomialReversion a b).map (algebraMap R A) =
@@ -943,7 +979,7 @@ theorem map_algebraMap_binomialReversion (f : R⟦X⟧) (a : Rˣ) (b : R) :
   map_algHom_binomialReversion f (Algebra.ofId R A) a b
 
 /-- Mapping coefficients along a ring homomorphism between binomial rings maps both base and
-exponents of `binomialReversion`. -/
+exponents of {name}`binomialReversion`. -/
 theorem map_binomialReversion [CommRing S] [BinomialRing S] (f : R⟦X⟧) (φ : R →+* S)
     (a : Rˣ) (b : R) :
     (f.binomialReversion a b).map φ =
@@ -970,8 +1006,8 @@ theorem map_binomialReversion [CommRing S] [BinomialRing S] (f : R⟦X⟧) (φ :
   exact ((map φ).map_mul _ _).trans
     (by simp [f₁, map_binomialPow (constantCoeff_binomialReversion f₁ a b) φ])
 
-/-- Along a scalar tower `R → S → A` of binomial rings, `binomialReversion` is compatible with
-mapping the exponents along `algebraMap R S`. -/
+/-- Along a scalar tower $`R \to S \to A` of binomial rings, {name}`binomialReversion` is compatible
+with mapping the exponents along {lean}`algebraMap R S`. -/
 theorem binomialReversion_unitsMap_algebraMap [CommRing S] [BinomialRing S] [Algebra R S]
     [Algebra S A] [IsScalarTower R S A] (f : A⟦X⟧) (a : Rˣ) (b : R) :
     f.binomialReversion (Units.map (algebraMap R S).toMonoidHom a) (algebraMap R S b) =
@@ -986,7 +1022,7 @@ theorem binomialReversion_unitsMap_algebraMap [CommRing S] [BinomialRing S] [Alg
     binomialPow_algebraMap] using
     binomialPow_binomialReversion_mul_subst hf₁0 a b
 
-/-- Uniqueness of the image of `binomialReversion` under an `R`-algebra homomorphism. -/
+/-- Uniqueness of the image of {name}`binomialReversion` under an {lean}`R`-algebra homomorphism. -/
 theorem eq_map_algHom_binomialReversion_iff [CommRing B] [Algebra R B] {f : A⟦X⟧}
     (hf : constantCoeff f = 1) (φ : A →ₐ[R] B) (a : Rˣ) (b : R) {g : B⟦X⟧} :
     g = (f.binomialReversion a b).map (φ : A →+* B) ↔
@@ -997,7 +1033,7 @@ theorem eq_map_algHom_binomialReversion_iff [CommRing B] [Algebra R B] {f : A⟦
   rw [map_algHom_binomialReversion]
   exact eq_binomialReversion_iff hfφ a b
 
-/-- Uniqueness of the image of `binomialReversion` under `algebraMap R A`. -/
+/-- Uniqueness of the image of {name}`binomialReversion` under {lean}`algebraMap R A`. -/
 theorem eq_map_algebraMap_binomialReversion_iff {f : R⟦X⟧} (hf : constantCoeff f = 1)
     (a : Rˣ) (b : R) {g : A⟦X⟧} :
     g = (f.binomialReversion a b).map (algebraMap R A) ↔
@@ -1005,9 +1041,11 @@ theorem eq_map_algebraMap_binomialReversion_iff {f : R⟦X⟧} (hf : constantCoe
         g.binomialPow (a : R) * (f.map (algebraMap R A)).subst (X * g.binomialPow (-b)) = 1 :=
   eq_map_algHom_binomialReversion_iff hf (Algebra.ofId R A) a b
 
-/-- **Differential identity for `binomialReversion`**: if `f : A⟦X⟧` has constant coefficient `1`
-and `M * (f - (b * (↑a⁻¹ : R)) • (X * d⁄dX f)) = 1`, then `S = f.binomialReversion a b` satisfies
-`M.subst (X * S ^ (-b)) = S ^ (a - 1) * (S - b • (X * d⁄dX S))`. -/
+/-- *Differential identity for {name}`binomialReversion`*: if {lean}`f : A⟦X⟧` has constant
+coefficient $`1` and {lean}`M * (f - (b * (↑a⁻¹ : R)) • (X * d⁄dX f)) = 1`, then $`S` =
+{lean}`f.binomialReversion a b` satisfies
+$`M(X \cdot S^{-b}) = S^{a - 1} \cdot \left(S - b \cdot \left(X \cdot \frac{d}{dX} S\right)\right)`.
+-/
 theorem subst_X_mul_binomialPow_binomialReversion_of_mul_derivative {M f : A⟦X⟧}
     (hf : constantCoeff f = 1) (a : Rˣ) (b : R)
     (hode : M * (f - (b * (↑a⁻¹ : R)) • (X * d⁄dX f)) = 1) :
@@ -1040,13 +1078,14 @@ theorem subst_X_mul_binomialPow_binomialReversion_of_mul_derivative {M f : A⟦X
 
 end BinomialReversion
 
-/-! ## Compatibility with formal logarithm and exponential over `ℚ`-algebras -/
+/-! ## Compatibility with formal logarithm and exponential over $`\mathbb{Q}`-algebras -/
 
 section RatAlgebra
 
 variable {R A : Type*} [CommRing R] [BinomialRing R] [CommRing A] [Algebra ℚ A] [Algebra R A]
 
-/-- Over a `ℚ`-algebra, the formal logarithm of `binomialSeries A r` is `r • log A`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the formal logarithm of {lean}`binomialSeries A r` is
+{lean}`r • log A`. -/
 @[simp]
 theorem logOf_binomialSeries (r : R) : logOf (binomialSeries A r) = r • log A := by
   have : HasUniqueDiv A := .of_module_rat A
@@ -1064,7 +1103,8 @@ theorem logOf_binomialSeries (r : R) : logOf (binomialSeries A r) = r • log A 
         simpa only [mul_comm] using derivative_log_mul_one_add_X (A := A)
       rw [Derivation.map_smul_of_tower, mul_smul_comm, hlog, smul_mul_assoc, one_mul]
 
-/-- Over a `ℚ`-algebra, the formal logarithm of `f.binomialPow r` is `r • logOf f`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the formal logarithm of {lean}`f.binomialPow r` is
+{lean}`r • logOf f`. -/
 @[simp]
 theorem logOf_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     logOf (f.binomialPow r) = r • logOf f := by
@@ -1075,18 +1115,20 @@ theorem logOf_binomialPow {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     ← subst_comp_subst_apply (TauCeti.hasSubst_binomialSeries_sub_one r) hsub,
     ← logOf_eq, logOf_binomialSeries, subst_smul hsub, ← logOf_eq]
 
-/-- Over a `ℚ`-algebra, `exp (r • log A)` equals `binomialSeries A r`. -/
+/-- Over a $`\mathbb{Q}`-algebra, $`\exp(r \cdot \log A)` equals {lean}`binomialSeries A r`. -/
 @[simp]
 theorem subst_exp_smul_log (r : R) : (exp A).subst (r • log A) = binomialSeries A r := by
   rw [← logOf_binomialSeries, subst_exp_logOf (binomialSeries_constantCoeff r)]
 
-/-- Over a `ℚ`-algebra, `exp (r • logOf f)` equals `f.binomialPow r`. -/
+/-- Over a $`\mathbb{Q}`-algebra, $`\exp(r \cdot \operatorname{logOf}(f))` equals
+{lean}`f.binomialPow r`. -/
 @[simp]
 theorem subst_exp_smul_logOf {f : A⟦X⟧} (hf : constantCoeff f = 1) (r : R) :
     (exp A).subst (r • logOf f) = f.binomialPow r := by
   rw [← logOf_binomialPow hf r, subst_exp_logOf (constantCoeff_binomialPow hf r)]
 
-/-- Over a `ℚ`-algebra, substituting `exp X - 1` into `(1 + X) ^ r` gives `exp (r X)`. -/
+/-- Over a $`\mathbb{Q}`-algebra, substituting $`\exp X - 1` into $`(1 + X)^r` gives $`\exp(r(X))`.
+-/
 theorem subst_exp_sub_one_binomialSeries (r : R) :
     (binomialSeries A r).subst (exp A - 1) = rescale (algebraMap R A r) (exp A) := by
   have hlog : HasSubst (r • log A) := HasSubst.log.smul' r

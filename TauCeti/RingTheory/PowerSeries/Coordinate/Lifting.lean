@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting formal coordinates
 

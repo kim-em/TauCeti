@@ -11,69 +11,87 @@ public import TauCeti.RingTheory.Polynomial.DegreeLT.Projectivization
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 public import TauCeti.Algebra.Polynomial.Homogenize.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric power of the projective line is projective space
 
-A point `[v₀ : v₁]` of the projective line `ℙ¹ = ℙ K (Fin 2 → K)` is the zero of the linear form
-`v₁ X - v₀ Y`, which it determines up to a nonzero scalar. An unordered `n`-tuple of points of `ℙ¹`
-is therefore the zero set, counted with multiplicity, of the binary form of degree `n`
+A point $`[v_0 : v_1]` of the projective line
+$`\mathbb{P}^1 = \mathbb{P}_K(\operatorname{Fin} 2 \to K)` is the zero of the linear form
+$`v_1 X - v_0 Y`, which it determines up to a nonzero scalar. An unordered $`n`-tuple of points of
+$`\mathbb{P}^1` is therefore the zero set, counted with multiplicity, of the binary form of degree
+$`n`
 
-`F(X, Y) = ∏ᵢ (vᵢ₁ X - vᵢ₀ Y)`,
+$`F(X, Y) = \prod_i (v_{i1} X - v_{i0} Y)`,
 
-again determined up to a nonzero scalar, and the `n + 1` coefficients of `F` are the homogeneous
-coordinates of a point of `ℙⁿ = ℙ K (Fin (n + 1) → K)` (`Sym.binaryForm`). The `k`-th coordinate
-is the coefficient of `X ^ k * Y ^ (n - k)`, which is the coefficient of `X ^ k` in the
-dehomogenization `F(X, 1) = ∏ᵢ (vᵢ₁ X - vᵢ₀)` (`TauCeti.binaryFormCoeff`).
+again determined up to a nonzero scalar, and the $`n + 1` coefficients of $`F` are the homogeneous
+coordinates of a point of $`\mathbb{P}^n = \mathbb{P}_K(\operatorname{Fin}(n + 1) \to K)`
+({forward}`Sym.binaryForm`). The $`k`-th coordinate is the coefficient of $`X^k \cdot Y^{n - k}`,
+which is the coefficient of $`X^k` in the dehomogenization $`F(X, 1) = \prod_i (v_{i1} X - v_{i0})`
+({forward}`TauCeti.binaryFormCoeff`).
 
-Over any field the tuple is recovered from its binary form (`Sym.binaryForm_injective`): the roots
-of `F(X, 1)` are the affine coordinates `vᵢ₀ / vᵢ₁` of the points with `vᵢ₁ ≠ 0`, and the other
-points are all the point `[1 : 0]` at infinity, as many as `n` minus the number of roots. Over an
-algebraically closed field every nonzero binary form of degree `n` splits into linear forms, so the
-map is onto, and `Sym.binaryFormEquiv : Sym ℙ¹ n ≃ ℙⁿ` is a bijection. For `K = ℂ` this is the
-classical identification of the `n`-th symmetric power of the Riemann sphere with `ℂPⁿ`; its
-topological form is `Sym.binaryFormHomeomorph` in
-`TauCeti.Analysis.Polynomial.SymmetricPower.ProjectiveLine`.
+Over any field the tuple is recovered from its binary form ({forward}`Sym.binaryForm_injective`):
+the roots of $`F(X, 1)` are the affine coordinates $`v_{i0} / v_{i1}` of the points with
+$`v_{i1} \ne 0`, and the other points are all the point $`[1 : 0]` at infinity, as many as $`n`
+minus the number of roots. Over an algebraically closed field every nonzero binary form of degree
+$`n` splits into linear forms, so the map is onto, and {forward}`Sym.binaryFormEquiv` is a
+bijection $`\operatorname{Sym} \mathbb{P}^1 n \simeq \mathbb{P}^n`. For $`K = \mathbb{C}` this is
+the classical identification of the $`n`-th symmetric power of the Riemann sphere with
+$`\mathbb{C}P^n`; its topological form is
+{name (scope := "TauCeti.Analysis.Polynomial.SymmetricPower.ProjectiveLine")}`Sym.binaryFormHomeomorph`
+in {module -checked}`TauCeti.Analysis.Polynomial.SymmetricPower.ProjectiveLine`.
 
-The finite points `[t : 1]` of `ℙ¹` form the affine line `K`, embedded by Mathlib's
-`OnePoint.equivProjectivization`, and the unordered tuples of finite points the affine part
-`Sym K n` of `Sym ℙ¹ n`. On it the binary form is the monic polynomial
-`Sym.toMonic s` of degree `n`, so in the standard affine chart of `ℙⁿ` where the top coordinate is
-`1` the map is the elementary symmetric chart `Sym.coeffEquiv` of the symmetric product
-(`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`).
+The finite points $`[t : 1]` of $`\mathbb{P}^1` form the affine line $`K`, embedded by Mathlib's
+{name}`OnePoint.equivProjectivization`, and the unordered tuples of finite points the affine part
+{forward_lean}`Sym K n` of $`\operatorname{Sym} \mathbb{P}^1 n`. On it the binary form is the monic
+polynomial {name}`Sym.toMonic` of the tuple, of degree $`n`, so in the standard affine chart of
+$`\mathbb{P}^n` where the top coordinate is $`1` the map is the elementary symmetric chart
+{name}`Sym.coeffEquiv` of the symmetric product
+({forward}`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`).
 
-Möbius transformations of `ℙ¹` act on binary forms by linear substitutions. For the transformation
-`[v₀ : v₁] ↦ [v₁ : v₀ - a v₁]`, that is `z ↦ 1 / (z - a)`, the substitution is
-`F(X, Y) ↦ F(a X + Y, X)` (`TauCeti.binaryFormCoeff_invSub`), a linear automorphism of the
-coefficient vectors over any commutative ring (`TauCeti.binaryFormSubstEquiv`), with inverse
-`G(X, Y) ↦ G(Y, X - a Y)` (`TauCeti.binaryFormSubstEquiv_symm_apply`); both are homogeneous
-substitutions `Polynomial.homogSubst` of the dehomogenizations. It carries the
-affine-chart description above to the tuples containing the point at infinity.
+Möbius transformations of $`\mathbb{P}^1` act on binary forms by linear substitutions. For the
+transformation $`[v_0 : v_1] \mapsto [v_1 : v_0 - a v_1]`, that is $`z \mapsto 1 / (z - a)`, the
+substitution is $`F(X, Y) \mapsto F(a X + Y, X)` ({forward}`TauCeti.binaryFormCoeff_invSub`), a
+linear automorphism of the coefficient vectors over any commutative ring
+({forward}`TauCeti.binaryFormSubstEquiv`), with inverse $`G(X, Y) \mapsto G(Y, X - a Y)`
+({forward}`TauCeti.binaryFormSubstEquiv_symm_apply`); both are homogeneous substitutions
+{name}`Polynomial.homogSubst` of the dehomogenizations. It carries the affine-chart description
+above to the tuples containing the point at infinity.
 
 ## Main declarations
 
-* `TauCeti.binaryFormCoeff`: the coefficients of the binary form `∏ᵢ (vᵢ₁ X - vᵢ₀ Y)` of a tuple
-  of vectors, nonzero when every vector is (`TauCeti.binaryFormCoeff_ne_zero`), and multiplied by
-  `∏ᵢ cᵢ` when each `vᵢ` is multiplied by `cᵢ` (`TauCeti.binaryFormCoeff_smul`).
-* `TauCeti.binaryFormSubstEquiv`, `TauCeti.binaryFormCoeff_invSub`: the substitution
-  `F(X, Y) ↦ F(a X + Y, X)`, as a linear automorphism, and the action of `z ↦ 1 / (z - a)` on
-  binary forms.
-* `Sym.binaryForm`: the point of `ℙⁿ` of the binary form of an unordered `n`-tuple of points of
-  `ℙ¹`, computed from any homogeneous coordinates of the points by `Sym.binaryForm_ofFn_mk`.
-* `Sym.binaryForm_replicate_append_ofFn_mk`: the binary form of `k` copies of `[u]` together with
-  the points `[vᵢ]` has the coefficients of `(u₁ X - u₀) ^ k ∏ᵢ (vᵢ₁ X - vᵢ₀)`.
-* `Sym.binaryForm_injective`: over any field, an unordered tuple is determined by its binary form.
-* `Sym.binaryForm_surjective`: over an algebraically closed field, every point of `ℙⁿ` is the
-  binary form of an unordered tuple.
-* `Sym.binaryFormEquiv`: the resulting bijection `Sym ℙ¹ n ≃ ℙⁿ`.
-* `Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`: on tuples of finite points the binary form
-  is the elementary symmetric chart, read through the standard affine chart of `ℙⁿ`.
-* `Sym.binaryForm_replicate_infinity`: the tuple of `n` points at infinity has binary form `Y ^ n`.
+* {forward}`TauCeti.binaryFormCoeff`: the coefficients of the binary form
+  $`\prod_i (v_{i1} X - v_{i0} Y)` of a tuple of vectors, nonzero when every vector is
+  ({forward}`TauCeti.binaryFormCoeff_ne_zero`), and multiplied by $`\prod_i c_i` when each $`v_i` is
+  multiplied by $`c_i` ({forward}`TauCeti.binaryFormCoeff_smul`).
+* {forward}`TauCeti.binaryFormSubstEquiv`, {forward}`TauCeti.binaryFormCoeff_invSub`: the
+  substitution $`F(X, Y) \mapsto F(a X + Y, X)`, as a linear automorphism, and the action of
+  $`z \mapsto 1 / (z - a)` on binary forms.
+* {forward}`Sym.binaryForm`: the point of $`\mathbb{P}^n` of the binary form of an unordered
+  $`n`-tuple of points of $`\mathbb{P}^1`, computed from any homogeneous coordinates of the points
+  by {forward}`Sym.binaryForm_ofFn_mk`.
+* {forward}`Sym.binaryForm_replicate_append_ofFn_mk`: the binary form of $`k` copies of $`[u]`
+  together with the points $`[v_i]` has the coefficients of
+  $`(u_1 X - u_0)^k \prod_i (v_{i1} X - v_{i0})`.
+* {forward}`Sym.binaryForm_injective`: over any field, an unordered tuple is determined by its
+  binary form.
+* {forward}`Sym.binaryForm_surjective`: over an algebraically closed field, every point of
+  $`\mathbb{P}^n` is the binary form of an unordered tuple.
+* {forward}`Sym.binaryFormEquiv`: the resulting bijection
+  $`\operatorname{Sym} \mathbb{P}^1 n \simeq \mathbb{P}^n`.
+* {forward}`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`: on tuples of finite points the
+  binary form is the elementary symmetric chart, read through the standard affine chart of
+  $`\mathbb{P}^n`.
+* {forward}`Sym.binaryForm_replicate_infinity`: the tuple of $`n` points at infinity has binary form
+  $`Y^n`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric products of an algebraic curve*, Topology **1** (1962), 319–343, for
-  the symmetric products of curves, of which `Sym^n(ℙ¹) ≅ ℙⁿ` is the genus-zero case.
+* I. G. Macdonald, _Symmetric products of an algebraic curve_, Topology *1* (1962), 319–343, for the
+  symmetric products of curves, of which $`\operatorname{Sym}^n(\mathbb{P}^1) \cong \mathbb{P}^n` is
+  the genus-zero case.
 -/
 
 public section
@@ -89,9 +107,10 @@ section BinaryFormCoeff
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The coefficients of the binary form `∏ᵢ (vᵢ₁ X - vᵢ₀ Y)` of degree `n` of a tuple of vectors
-`vᵢ = (vᵢ₀, vᵢ₁)`. The `k`-th entry is the coefficient of `X ^ k * Y ^ (n - k)`, that is, the
-coefficient of `X ^ k` in the dehomogenization `∏ᵢ (vᵢ₁ X - vᵢ₀)`. -/
+/-- The coefficients of the binary form $`\prod_i (v_{i1} X - v_{i0} Y)` of degree {lean}`n` of a
+tuple of vectors $`v_i = (v_{i0}, v_{i1})`. The $`k`-th entry is the coefficient of
+$`X^k \cdot Y^{n - k}`, that is, the coefficient of $`X^k` in the dehomogenization
+$`\prod_i (v_{i1} X - v_{i0})`. -/
 noncomputable def binaryFormCoeff (v : Fin n → Fin 2 → R) : Fin (n + 1) → R :=
   fun k => (∏ i, (C (v i 1) * X - C (v i 0))).coeff k
 
@@ -99,7 +118,7 @@ theorem binaryFormCoeff_apply (v : Fin n → Fin 2 → R) (k : Fin (n + 1)) :
     binaryFormCoeff v k = (∏ i, (C (v i 1) * X - C (v i 0))).coeff k :=
   (rfl)
 
-/-- Rescaling each vector `vᵢ` by `cᵢ` rescales the binary form by `∏ᵢ cᵢ`. -/
+/-- Rescaling each vector $`v_i` by $`c_i` rescales the binary form by $`\prod_i c_i`. -/
 theorem binaryFormCoeff_smul (c : Fin n → R) (v : Fin n → Fin 2 → R) :
     binaryFormCoeff (fun i => c i • v i) = (∏ i, c i) • binaryFormCoeff v := by
   funext k
@@ -110,8 +129,8 @@ theorem binaryFormCoeff_smul (c : Fin n → R) (v : Fin n → Fin 2 → R) :
   rw [binaryFormCoeff_apply, Finset.prod_congr rfl fun i _ => h i, Finset.prod_mul_distrib,
     ← map_prod, coeff_C_mul, Pi.smul_apply, binaryFormCoeff_apply, smul_eq_mul]
 
-/-- The linear form `v₁ X - v₀` of a nonzero vector is nonzero: its constant and linear
-coefficients are `-v₀` and `v₁`. -/
+/-- The linear form $`v_1 X - v_0` of a nonzero vector is nonzero: its constant and linear
+coefficients are $`-v_0` and $`v_1`. -/
 private theorem C_mul_X_sub_C_ne_zero {v : Fin 2 → R} (hv : v ≠ 0) :
     C (v 1) * X - C (v 0) ≠ 0 := by
   intro h
@@ -125,7 +144,8 @@ private theorem natDegree_C_mul_X_sub_C_le (v : Fin 2 → R) :
   rw [sub_eq_add_neg, ← C_neg]
   exact natDegree_linear_le
 
-/-- A product of `#s` linear forms `vᵢ₁ X - vᵢ₀` has degree at most `#s`. -/
+/-- A product of {lean}`s.card` linear forms $`v_{i1} X - v_{i0}` has degree at most {lean}`s.card`.
+-/
 theorem natDegree_prod_C_mul_X_sub_C_le {ι : Type*} (v : ι → Fin 2 → R) (s : Finset ι) :
     (∏ i ∈ s, (C (v i 1) * X - C (v i 0))).natDegree ≤ s.card :=
   (natDegree_prod_le _ _).trans (by
@@ -146,21 +166,22 @@ section BinaryFormSubst
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The substitution `F(X, Y) ↦ F(a X + Y, X)` in binary forms of degree `n`, as a linear
-automorphism of their coefficient vectors. In the dehomogenization `p(X) = F(X, 1)`, whose
-coefficient of `X ^ k` is the `k`-th entry, it is the homogeneous substitution
-`Polynomial.homogSubst` along the matrix with rows `(a, 1)` and `(1, 0)`
-(`TauCeti.binaryFormSubstEquiv_apply`), that is, the reflection in degree `n` of the Taylor shift
-`p(X + a)`: the Taylor shift on coefficient vectors `TauCeti.Polynomial.translateCoeffLinearEquiv a`
-followed by the reversal of the entries.
-It is the action on binary forms of the Möbius transformation `[v₀ : v₁] ↦ [v₁ : v₀ - a v₁]`, that
-is `z ↦ 1 / (z - a)` (`TauCeti.binaryFormCoeff_invSub`). -/
+/-- The substitution $`F(X, Y) \mapsto F(a X + Y, X)` in binary forms of degree {lean}`n`, as a
+linear automorphism of their coefficient vectors. In the dehomogenization $`p(X) = F(X, 1)`, whose
+coefficient of $`X^k` is the $`k`-th entry, it is the homogeneous substitution
+{name}`Polynomial.homogSubst` along the matrix with rows $`(a, 1)` and $`(1, 0)`
+({forward}`TauCeti.binaryFormSubstEquiv_apply`), that is, the reflection in degree {lean}`n` of the
+Taylor shift $`p(X + a)`: the Taylor shift on coefficient vectors
+{lean}`TauCeti.Polynomial.translateCoeffLinearEquiv a` followed by the reversal of the entries. It
+is the action on binary forms of the Möbius transformation
+$`[v_0 : v_1] \mapsto [v_1 : v_0 - a v_1]`, that is $`z \mapsto 1 / (z - a)`
+({forward}`TauCeti.binaryFormCoeff_invSub`). -/
 noncomputable def binaryFormSubstEquiv (a : R) : (Fin (n + 1) → R) ≃ₗ[R] Fin (n + 1) → R :=
   (Polynomial.translateCoeffLinearEquiv a).trans (LinearEquiv.funCongrLeft R R Fin.revPerm)
 
-/-- The substitution `F(X, Y) ↦ F(a X + Y, X)` is the homogeneous substitution along the matrix
-with rows `(a, 1)` and `(1, 0)`, applied to the dehomogenization `p`, the polynomial with
-coefficient vector `c` assembled by `Polynomial.degreeLTEquiv`. -/
+/-- The substitution $`F(X, Y) \mapsto F(a X + Y, X)` is the homogeneous substitution along the
+matrix with rows $`(a, 1)` and $`(1, 0)`, applied to the dehomogenization $`p`, the polynomial with
+coefficient vector {lean}`c` assembled by {name}`Polynomial.degreeLTEquiv`. -/
 theorem binaryFormSubstEquiv_apply (a : R) (c : Fin (n + 1) → R) (k : Fin (n + 1)) :
     binaryFormSubstEquiv a c k =
       (((degreeLTEquiv R (n + 1)).symm c : R[X]).homogSubst n !![a, 1; 1, 0]).coeff k := by
@@ -173,9 +194,10 @@ theorem binaryFormSubstEquiv_apply (a : R) (c : Fin (n + 1) → R) (k : Fin (n +
     coe_taylorLinearEquiv_apply, coeff_reflect, revAt_le (Nat.lt_succ_iff.1 k.isLt),
     Fin.revPerm_apply, Fin.val_rev, Nat.add_sub_add_right]
 
-/-- The inverse of the substitution `F(X, Y) ↦ F(a X + Y, X)` is the substitution
-`G(X, Y) ↦ G(Y, X - a Y)`, the homogeneous substitution along the matrix with rows `(0, 1)` and
-`(1, -a)`, applied to the dehomogenization `q`, the polynomial with coefficient vector `d`. -/
+/-- The inverse of the substitution $`F(X, Y) \mapsto F(a X + Y, X)` is the substitution
+$`G(X, Y) \mapsto G(Y, X - a Y)`, the homogeneous substitution along the matrix with rows $`(0, 1)`
+and $`(1, -a)`, applied to the dehomogenization $`q`, the polynomial with coefficient vector
+{lean}`d`. -/
 theorem binaryFormSubstEquiv_symm_apply (a : R) (d : Fin (n + 1) → R) (k : Fin (n + 1)) :
     (binaryFormSubstEquiv a).symm d k =
       (((degreeLTEquiv R (n + 1)).symm d : R[X]).homogSubst n !![0, 1; 1, -a]).coeff k := by
@@ -193,16 +215,17 @@ theorem binaryFormSubstEquiv_symm_apply (a : R) (d : Fin (n + 1) → R) (k : Fin
     LinearEquiv.apply_symm_apply]
 
 /-- The coefficient vector of the binary form, read off its dehomogenization by
-`Polynomial.degreeLTEquiv`. -/
+{name}`Polynomial.degreeLTEquiv`. -/
 private theorem binaryFormCoeff_eq_degreeLTEquiv (v : Fin n → Fin 2 → R)
     (hv : ∏ i, (C (v i 1) * X - C (v i 0)) ∈ degreeLT R (n + 1)) :
     binaryFormCoeff v = degreeLTEquiv R (n + 1) ⟨_, hv⟩ := by
   funext k
   rw [degreeLTEquiv_apply, binaryFormCoeff_apply]
 
-/-- **The Möbius transformation `z ↦ 1 / (z - a)` acts on binary forms by a substitution.**
-Replacing each vector `vᵢ = (vᵢ₀, vᵢ₁)` by `(vᵢ₁, vᵢ₀ - a vᵢ₁)` turns the binary form
-`∏ᵢ (vᵢ₁ X - vᵢ₀ Y)` into `(-1) ^ n` times its substitution `F(X, Y) ↦ F(a X + Y, X)`. -/
+/-- *The Möbius transformation $`z \mapsto 1 / (z - a)` acts on binary forms by a substitution.*
+Replacing each vector $`v_i = (v_{i0}, v_{i1})` by $`(v_{i1}, v_{i0} - a v_{i1})` turns the binary
+form $`\prod_i (v_{i1} X - v_{i0} Y)` into $`(-1)^n` times its substitution
+$`F(X, Y) \mapsto F(a X + Y, X)`. -/
 theorem binaryFormCoeff_invSub (a : R) (v : Fin n → Fin 2 → R) :
     binaryFormCoeff (fun i => ![v i 1, v i 0 - a * v i 1]) =
       ((-1) ^ n : R) • binaryFormSubstEquiv a (binaryFormCoeff v) := by
@@ -240,8 +263,9 @@ variable {K : Type*} [Field K] {n : ℕ}
 
 /-! ### The binary form of an unordered tuple of points of the projective line -/
 
-/-- The dehomogenized binary form `∏ₓ (x₁ X - x₀)` of a multiset of points of the projective line,
-computed from the chosen representatives `x.rep`; it is well defined up to a nonzero scalar. -/
+/-- The dehomogenized binary form $`\prod_x (x_1 X - x_0)` of a multiset of points of the projective
+line, computed from the chosen representatives {name}`Projectivization.rep` of $`x`; it is well
+defined up to a nonzero scalar. -/
 private noncomputable def repPoly (m : Multiset (ℙ K (Fin 2 → K))) : K[X] :=
   (m.map fun x => C (x.rep 1) * X - C (x.rep 0)).prod
 
@@ -264,7 +288,7 @@ private theorem natDegree_repPoly_le (m : Multiset (ℙ K (Fin 2 → K))) :
     have := natDegree_C_mul_X_sub_C_le x.rep
     omega
 
-/-- The roots of the binary form are the affine coordinates `x₁⁻¹ x₀` of the finite points. -/
+/-- The roots of the binary form are the affine coordinates $`x_1^{-1} x_0` of the finite points. -/
 private theorem roots_repPoly [DecidableEq K] (m : Multiset (ℙ K (Fin 2 → K))) :
     (repPoly m).roots =
       (m.filter fun x => x.rep 1 ≠ 0).map fun x => (x.rep 1)⁻¹ * x.rep 0 := by
@@ -280,8 +304,9 @@ private theorem roots_repPoly [DecidableEq K] (m : Multiset (ℙ K (Fin 2 → K)
       rw [this, roots_C_mul _ hx, roots_X_sub_C]
       simp [hx]
 
-/-- The point of `OnePoint K` corresponding to `x` under `OnePoint.equivProjectivization`, in
-terms of the chosen representative: `∞` when `x₁ = 0`, and `x₁⁻¹ x₀` otherwise. -/
+/-- The point of {lean}`OnePoint K` corresponding to {lean}`x` under
+{name}`OnePoint.equivProjectivization`, in terms of the chosen representative: $`\infty` when
+$`x_1 = 0`, and $`x_1^{-1} x_0` otherwise. -/
 private theorem equivProjectivization_symm_eq_ite [DecidableEq K] (x : ℙ K (Fin 2 → K)) :
     (OnePoint.equivProjectivization K).symm x =
       if x.rep 1 = 0 then ∞ else ↑((x.rep 1)⁻¹ * x.rep 0) := by
@@ -314,18 +339,19 @@ private theorem eq_map_roots_repPoly_add_replicate [DecidableEq K]
   congr 2
   omega
 
-/-- `repPoly` of an unordered `n`-tuple, of degree at most `n`. -/
+/-- {name}`repPoly` of an unordered {lean}`n`-tuple, of degree at most {lean}`n`. -/
 private noncomputable def symPoly (s : Sym (ℙ K (Fin 2 → K)) n) : K[X] :=
   repPoly (s : Multiset (ℙ K (Fin 2 → K)))
 
 private theorem natDegree_symPoly_le (s : Sym (ℙ K (Fin 2 → K)) n) : (symPoly s).natDegree ≤ n := by
   simpa [symPoly] using natDegree_repPoly_le (s : Multiset (ℙ K (Fin 2 → K)))
 
-/-- The **binary form** of an unordered `n`-tuple `s` of points of the projective line: the point
-of `ℙⁿ` whose homogeneous coordinates are the coefficients of `∏ₓ (x₁ X - x₀ Y)`, the product over
-the points `x = [x₀ : x₁]` of `s`, counted with multiplicity. The `k`-th coordinate is the
-coefficient of `X ^ k * Y ^ (n - k)`. It does not depend on the choice of homogeneous coordinates
-of the points (`Sym.binaryForm_ofFn_mk`). -/
+/-- The *binary form* of an unordered {lean}`n`-tuple {lean}`s` of points of the projective line:
+the point of $`\mathbb{P}^n` whose homogeneous coordinates are the coefficients of
+$`\prod_x (x_1 X - x_0 Y)`, the product over the points $`x = [x_0 : x_1]` of {lean}`s`, counted
+with multiplicity. The $`k`-th coordinate is the coefficient of $`X^k \cdot Y^{n - k}`. It does not
+depend on the choice of homogeneous coordinates of the points ({forward}`Sym.binaryForm_ofFn_mk`).
+-/
 noncomputable def binaryForm (s : Sym (ℙ K (Fin 2 → K)) n) : ℙ K (Fin (n + 1) → K) :=
   Projectivization.mk K (fun k : Fin (n + 1) => (symPoly s).coeff k)
     (coeff_fin_ne_zero (repPoly_ne_zero _) (natDegree_symPoly_le s))
@@ -335,8 +361,8 @@ private theorem binaryForm_def (s : Sym (ℙ K (Fin 2 → K)) n) :
       (coeff_fin_ne_zero (repPoly_ne_zero _) (natDegree_symPoly_le s)) :=
   (rfl)
 
-/-- The binary form of the tuple of points `[vᵢ]`, computed from the homogeneous coordinates
-`vᵢ`: its homogeneous coordinates are `TauCeti.binaryFormCoeff v`. -/
+/-- The binary form of the tuple of points $`[v_i]`, computed from the homogeneous coordinates
+$`v_i`: its homogeneous coordinates are {lean}`TauCeti.binaryFormCoeff v`. -/
 @[simp]
 theorem binaryForm_ofFn_mk (v : Fin n → Fin 2 → K) (hv : ∀ i, v i ≠ 0) :
     binaryForm (ofFn fun i => Projectivization.mk K (v i) (hv i)) =
@@ -354,8 +380,8 @@ theorem binaryForm_ofFn_mk (v : Fin n → Fin 2 → K) (hv : ∀ i, v i ≠ 0) :
   rw [binaryForm_def]
   exact (mk_eq_mk_iff' K _ _ _ _).2 ⟨∏ i, (a i : K), hvec.symm⟩
 
-/-- **The binary form with a repeated point.** The binary form of `k` copies of `[u]` together
-with the points `[vᵢ]` has the coefficients of `(u₁ X - u₀) ^ k ∏ᵢ (vᵢ₁ X - vᵢ₀)`. -/
+/-- *The binary form with a repeated point.* The binary form of {lean}`k` copies of $`[u]` together
+with the points $`[v_i]` has the coefficients of $`(u_1 X - u_0)^k \prod_i (v_{i1} X - v_{i0})`. -/
 theorem binaryForm_replicate_append_ofFn_mk {m : ℕ} (k : ℕ) {u : Fin 2 → K} (hu : u ≠ 0)
     {v : Fin m → Fin 2 → K} (hv : ∀ i, v i ≠ 0) :
     ∃ h, binaryForm ((Sym.replicate k (Projectivization.mk K u hu)).append
@@ -380,7 +406,7 @@ theorem binaryForm_replicate_append_ofFn_mk {m : ℕ} (k : ℕ) {u : Fin 2 → K
   rw [htuple, binaryForm_ofFn_mk]
   simp_rw [hcoeff]
 
-/-- **An unordered tuple of points of the projective line is determined by its binary form**, over
+/-- *An unordered tuple of points of the projective line is determined by its binary form*, over
 any field: the finite points are the roots of the dehomogenized form, and the remaining points are
 at infinity. -/
 theorem binaryForm_injective : Function.Injective (binaryForm (K := K) (n := n)) := by
@@ -395,8 +421,8 @@ theorem binaryForm_injective : Function.Injective (binaryForm (K := K) (n := n))
   simp only [symPoly] at hst
   rw [hst, roots_C_mul _ hc, Sym.card_coe, Sym.card_coe]
 
-/-- The unordered tuple of `n` points whose finite points are the roots of `p`, counted with
-multiplicity, completed by points at infinity. -/
+/-- The unordered tuple of {lean}`n` points whose finite points are the roots of {lean}`p`, counted
+with multiplicity, completed by points at infinity. -/
 private noncomputable def ofRoots [DecidableEq K] (p : K[X]) (hp : p.natDegree ≤ n)
     (hroots : Multiset.card p.roots = p.natDegree) : Sym (ℙ K (Fin 2 → K)) n :=
   ⟨p.roots.map (fun t : K => OnePoint.equivProjectivization K t) +
@@ -446,9 +472,9 @@ private theorem roots_repPoly_ofRoots [DecidableEq K] (p : K[X]) (hp : p.natDegr
   conv_rhs => rw [← Multiset.map_id p.roots]
   exact Multiset.map_congr rfl fun t _ => (hcoe t).2
 
-/-- **Every point of `ℙⁿ` is the binary form of an unordered tuple of points of the projective
-line** over an algebraically closed field: a nonzero binary form of degree `n` splits into linear
-forms. -/
+/-- *Every point of $`\mathbb{P}^n` is the binary form of an unordered tuple of points of the
+projective line* over an algebraically closed field: a nonzero binary form of degree {lean}`n`
+splits into linear forms. -/
 theorem binaryForm_surjective [IsAlgClosed K] :
     Function.Surjective (binaryForm (K := K) (n := n)) := by
   classical
@@ -479,9 +505,9 @@ theorem binaryForm_surjective [IsAlgClosed K] :
   conv_lhs => rw [← hu, ← hr, coeff_mul_C]
   rw [mul_left_comm, inv_mul_cancel₀ hr0.ne_zero, mul_one]
 
-/-- **The symmetric power of the projective line is projective space**: over an algebraically
-closed field, sending an unordered `n`-tuple of points of `ℙ¹` to its binary form is a bijection
-`Sym ℙ¹ n ≃ ℙⁿ`. -/
+/-- *The symmetric power of the projective line is projective space*: over an algebraically closed
+field, sending an unordered {lean}`n`-tuple of points of $`\mathbb{P}^1` to its binary form is a
+bijection $`\operatorname{Sym} \mathbb{P}^1 n \simeq \mathbb{P}^n`. -/
 noncomputable def binaryFormEquiv [IsAlgClosed K] :
     Sym (ℙ K (Fin 2 → K)) n ≃ ℙ K (Fin (n + 1) → K) :=
   Equiv.ofBijective binaryForm ⟨binaryForm_injective, binaryForm_surjective⟩
@@ -490,10 +516,11 @@ noncomputable def binaryFormEquiv [IsAlgClosed K] :
 theorem coe_binaryFormEquiv [IsAlgClosed K] : ⇑(binaryFormEquiv (K := K) (n := n)) = binaryForm :=
   (rfl)
 
-/-- On unordered tuples of finite points `[t : 1]`, the images of `t : K` under
-`OnePoint.equivProjectivization`, the binary form is the monic polynomial `∏ₜ (X - t)` of the
-tuple, normalized to have top coordinate `1`: it is the elementary symmetric chart
-`Sym.coeffEquiv`, read through the standard affine chart of `ℙⁿ` at the top coordinate. -/
+/-- On unordered tuples of finite points $`[t : 1]`, the images of $`t : K` under
+{name}`OnePoint.equivProjectivization`, the binary form is the monic polynomial $`\prod_t (X - t)`
+of the tuple, normalized to have top coordinate $`1`: it is the elementary symmetric chart
+{name}`Sym.coeffEquiv`, read through the standard affine chart of $`\mathbb{P}^n` at the top
+coordinate. -/
 theorem binaryForm_map_eq_affineChart_symm_coeffEquiv [IsAlgClosed K] [DecidableEq K]
     (s : Sym K n) :
     binaryForm (s.map fun t : K => OnePoint.equivProjectivization K t) =
@@ -515,8 +542,8 @@ theorem binaryForm_map_eq_affineChart_symm_coeffEquiv [IsAlgClosed K] [Decidable
   | cast k =>
     rw [Fin.insertNth_last', Fin.snoc_castSucc, Fin.val_castSucc, coeffEquiv_apply_eq_coeff]
 
-/-- The tuple of `n` points at infinity has binary form `Y ^ n`, the coordinate point of the
-coefficient of `X ^ 0`. -/
+/-- The tuple of {lean}`n` points at infinity has binary form $`Y^n`, the coordinate point of the
+coefficient of $`X^0`. -/
 @[simp]
 theorem binaryForm_replicate_infinity :
     binaryForm (Sym.replicate n (Projectivization.mk K ![1, 0] (by simp))) =

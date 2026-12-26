@@ -10,14 +10,17 @@ import TauCeti.GroupTheory.Perm.Inversion
 public import Mathlib.Algebra.Polynomial.OfFn
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import TauCeti.RingTheory.Polynomial.Reductum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal subresultant coefficients
 
-This file defines the fixed-bound principal subresultant coefficient of two polynomials.  For
-`j ≤ min m n`, its matrix is obtained from the Sylvester matrix by deleting the first and last `j`
-rows and the last `j` columns from each polynomial block.  Thus the coefficient at index zero is the
-resultant, while the terminal coefficient is a power of the coefficient at the smaller bound.
+This file defines the fixed-bound principal subresultant coefficient of two polynomials. For
+$`j \le \min m n`, its matrix is obtained from the Sylvester matrix by deleting the first and last
+$`j` rows and the last $`j` columns from each polynomial block. Thus the coefficient at index zero
+is the resultant, while the terminal coefficient is a power of the coefficient at the smaller bound.
 
 Keeping the bounds explicit is essential for specialization: mapping coefficients commutes with
 the construction even when the degrees of the mapped polynomials drop.  These determinants are
@@ -25,26 +28,28 @@ the scalar data used by subresultant gcd criteria and projection operators.
 
 ## Main results
 
-* `TauCeti.coefficientRow_dotProduct`: a row of shifted polynomial coefficients reads any
-  coefficient of `A * q + B * p` from the coefficient vector of `(A, B)`.
-* `Polynomial.subresultantMatrix_mulVec`: the matrix acts on a pair of coefficient vectors as
-  `(A, B) ↦ A * q + B * p`, its row `i` reading the coefficient of degree `i + j`.
-* `Polynomial.psc_zero`: the zeroth principal subresultant coefficient is the resultant.
-* `Polynomial.psc_map_map`: fixed-bound principal subresultant coefficients commute with coefficient
-  maps.
-* `Polynomial.psc_map_of_natDegree_eq`: at the actual degrees, they commute with coefficient maps
-  that preserve both degrees.
-* `Polynomial.psc_comm`: swapping the polynomials multiplies by `(-1) ^ ((m - j) * (n - j))`.
-* `Polynomial.psc_left_bound`, `Polynomial.psc_right_bound`: at a formal degree bound, the
-  determinant is a power of the coefficient at that bound.
-* `Polynomial.psc_min`: the terminal determinant is a power of the coefficient at the smaller
-  degree bound.
+* {forward}`TauCeti.coefficientRow_dotProduct`: a row of shifted polynomial coefficients reads any
+  coefficient of $`A \cdot q + B \cdot p` from the coefficient vector of $`(A, B)`.
+* {forward}`Polynomial.subresultantMatrix_mulVec`: the matrix acts on a pair of coefficient vectors
+  as $`(A, B) \mapsto A \cdot q + B \cdot p`, its row $`i` reading the coefficient of degree
+  $`i + j`.
+* {forward}`Polynomial.psc_zero`: the zeroth principal subresultant coefficient is the resultant.
+* {forward}`Polynomial.psc_map_map`: fixed-bound principal subresultant coefficients commute with
+  coefficient maps.
+* {forward}`Polynomial.psc_map_of_natDegree_eq`: at the actual degrees, they commute with
+  coefficient maps that preserve both degrees.
+* {forward}`Polynomial.psc_comm`: swapping the polynomials multiplies by
+  $`(-1)^{(m - j) \cdot (n - j)}`.
+* {forward}`Polynomial.psc_left_bound`, {forward}`Polynomial.psc_right_bound`: at a formal degree
+  bound, the determinant is a power of the coefficient at that bound.
+* {forward}`Polynomial.psc_min`: the terminal determinant is a power of the coefficient at the
+  smaller degree bound.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapter 4.
-* Q. Vermande, *Cylindrical Algebraic Decomposition in Coq/Rocq*, §3.
+* Q. Vermande, _Cylindrical Algebraic Decomposition in Coq/Rocq_, §3.
 -/
 
 public section
@@ -56,14 +61,14 @@ open Polynomial
 variable {R S : Type*}
 
 /-- The square coefficient matrix whose determinant is the principal subresultant coefficient at
-index `j` and formal degree bounds `m` and `n`.
+index {lean}`j` and formal degree bounds {lean}`m` and {lean}`n`.
 
-Row `i` reads the coefficient of degree `i + j`. The first `m - j` columns read
-`q, X*q, ..., X^(m-j-1)*q` and the last `n - j` columns read `p, X*p, ..., X^(n-j-1)*p`, with
-`q` and `p` truncated to their formal bounds `n` and `m`; when `q.natDegree ≤ n` and
-`p.natDegree ≤ m` the entries are exactly those coefficients
-(`Polynomial.subresultantMatrix_apply_eq_coeff`). For `j ≤ min m n`, the case subresultant
-applications use, the rows read the degrees `j, ..., m+n-j-1`. -/
+Row $`i` reads the coefficient of degree $`i + j`. The first $`m - j` columns read
+$`q, X q, \ldots, X^{m-j-1} q` and the last $`n - j` columns read $`p, X p, \ldots, X^{n-j-1} p`,
+with {lean}`q` and {lean}`p` truncated to their formal bounds {lean}`n` and {lean}`m`; when
+{lean}`q.natDegree ≤ n` and {lean}`p.natDegree ≤ m` the entries are exactly those coefficients
+({forward}`Polynomial.subresultantMatrix_apply_eq_coeff`). For {lean}`j ≤ min m n`, the case
+subresultant applications use, the rows read the degrees $`j, \ldots, m+n-j-1`. -/
 def _root_.Polynomial.subresultantMatrix [Semiring R] (p q : R[X]) (m n j : ℕ) :
     Matrix (Fin ((m - j) + (n - j))) (Fin ((m - j) + (n - j))) R :=
   Matrix.of fun i k =>
@@ -73,7 +78,7 @@ def _root_.Polynomial.subresultantMatrix [Semiring R] (p q : R[X]) (m n j : ℕ)
       (fun k => if (k : ℕ) ≤ i.val + j ∧ i.val + j ≤ k.val + m then
         p.coeff (i.val + j - k.val) else 0)
 
-/-- An entry of a principal subresultant matrix in the first, `q`-column block. -/
+/-- An entry of a principal subresultant matrix in the first, {lean}`q`-column block. -/
 @[simp]
 theorem _root_.Polynomial.subresultantMatrix_castAdd [Semiring R]
     (p q : R[X]) (m n j : ℕ)
@@ -83,7 +88,7 @@ theorem _root_.Polynomial.subresultantMatrix_castAdd [Semiring R]
         q.coeff (i.val + j - k.val) else 0 := by
   simp [subresultantMatrix]
 
-/-- An entry of a principal subresultant matrix in the second, `p`-column block. -/
+/-- An entry of a principal subresultant matrix in the second, {lean}`p`-column block. -/
 @[simp]
 theorem _root_.Polynomial.subresultantMatrix_natAdd [Semiring R]
     (p q : R[X]) (m n j : ℕ)
@@ -131,9 +136,10 @@ theorem _root_.Polynomial.subresultantMatrix_comm [Semiring R] (p q : R[X]) (m n
   ext i k
   induction k using Fin.addCases <;> simp [subresultantMatrix, finAddFlip]
 
-/-- A row of coefficients of shifted `q` and `p` reads the coefficient of degree `d` of
-`A * q + B * p`, where the two blocks of `v` are the coefficients of `A` and `B`.
-The row lengths are arbitrary, and the formal bounds dominate the actual input degrees. -/
+/-- A row of coefficients of shifted {lean}`q` and {lean}`p` reads the coefficient of degree
+{lean}`d` of $`A \cdot q + B \cdot p`, where the two blocks of {lean}`v` are the coefficients of
+$`A` and $`B`. The row lengths are arbitrary, and the formal bounds dominate the actual input
+degrees. -/
 theorem coefficientRow_dotProduct [CommSemiring R] [DecidableEq R]
     {p q : R[X]} {m n : ℕ} (hm : p.natDegree ≤ m) (hn : q.natDegree ≤ n)
     (a b d : ℕ) (v : Fin (a + b) → R) :
@@ -149,10 +155,10 @@ theorem coefficientRow_dotProduct [CommSemiring R] [DecidableEq R]
   congr 1 <;> refine Finset.sum_congr rfl fun l _ => ?_ <;>
     rw [← C_mul_X_pow_eq_monomial, mul_assoc, coeff_C_mul, mul_comm]
 
-/-- The principal subresultant matrix acts on a vector as the linear map `(A, B) ↦ A * q + B * p`,
-where `A` and `B` are the polynomials whose coefficients are the first `m - j` and the last `n - j`
-entries of the vector: entry `i` of the result is the coefficient of degree `i + j`.  The formal
-bounds must dominate the actual degrees. -/
+/-- The principal subresultant matrix acts on a vector as the linear map
+$`(A, B) \mapsto A \cdot q + B \cdot p`, where $`A` and $`B` are the polynomials whose coefficients
+are the first $`m - j` and the last $`n - j` entries of the vector: entry {lean}`i` of the result is
+the coefficient of degree $`i + j`. The formal bounds must dominate the actual degrees. -/
 theorem _root_.Polynomial.subresultantMatrix_mulVec [CommSemiring R] [DecidableEq R]
     {p q : R[X]} {m n : ℕ} (hm : p.natDegree ≤ m) (hn : q.natDegree ≤ n) (j : ℕ)
     (v : Fin ((m - j) + (n - j)) → R) (i : Fin ((m - j) + (n - j))) :
@@ -161,7 +167,8 @@ theorem _root_.Polynomial.subresultantMatrix_mulVec [CommSemiring R] [DecidableE
         ofFn (n - j) (fun k => v (Fin.natAdd (m - j) k)) * p).coeff (i + j) :=
   coefficientRow_dotProduct hm hn (m - j) (n - j) (i.val + j) v
 
-/-- The principal subresultant coefficient at index `j` and formal degree bounds `m` and `n`.
+/-- The principal subresultant coefficient at index {lean}`j` and formal degree bounds {lean}`m` and
+{lean}`n`.
 
 The bounds are part of the data: they are not recomputed after coefficient specialization. -/
 def _root_.Polynomial.psc [CommRing R] (p q : R[X]) (m n j : ℕ) : R :=
@@ -203,9 +210,12 @@ theorem _root_.Polynomial.psc_map_map [CommRing R] [CommRing S] (f : R →+* S)
 
 /-- At the actual degrees, principal subresultant coefficients commute with a coefficient map that
 preserves both degrees, for instance one that does not kill the leading coefficients
-(`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). When a degree drops, the specialized
+({name}`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). When a degree drops, the specialized
 coefficients at the smaller actual degrees are given instead by the degree-drop formulas
-`Polynomial.map_psc_of_right_degree_drop` and `Polynomial.map_psc_of_left_degree_drop`. -/
+{name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Basic")}`Polynomial.map_psc_of_right_degree_drop`
+and
+{name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Basic")}`Polynomial.map_psc_of_left_degree_drop`.
+-/
 theorem _root_.Polynomial.psc_map_of_natDegree_eq [CommRing R] [CommRing S] (f : R →+* S)
     {p q : R[X]} (hp : (p.map f).natDegree = p.natDegree) (hq : (q.map f).natDegree = q.natDegree)
     (j : ℕ) :
@@ -214,7 +224,7 @@ theorem _root_.Polynomial.psc_map_of_natDegree_eq [CommRing R] [CommRing S] (f :
   rw [hp, hq, psc_map_map]
 
 /-- Swapping the polynomials and their bounds changes the principal subresultant coefficient by
-the sign `(-1) ^ ((m - j) * (n - j))`. -/
+the sign $`(-1)^{(m - j) \cdot (n - j)}`. -/
 theorem _root_.Polynomial.psc_comm [CommRing R] (p q : R[X]) (m n j : ℕ) :
     psc p q m n j = (-1) ^ ((m - j) * (n - j)) * psc q p n m j := by
   rw [psc_def, psc_def, subresultantMatrix_comm, Matrix.det_reindex, finCongr_symm,
@@ -222,8 +232,8 @@ theorem _root_.Polynomial.psc_comm [CommRing R] (p q : R[X]) (m n j : ℕ) :
   simp
 
 /-- At the left formal degree bound, the principal coefficient is the corresponding power of the
-left polynomial's coefficient.  This is the terminal coefficient when `m ≤ n`; when `n < m`,
-both sides reduce to `1` because the index is beyond the subresultant range. -/
+left polynomial's coefficient.  This is the terminal coefficient when $`m \le n`; when $`n < m`,
+both sides reduce to $`1` because the index is beyond the subresultant range. -/
 @[simp]
 theorem _root_.Polynomial.psc_left_bound [CommRing R]
     (p q : R[X]) (m n : ℕ) :
@@ -249,8 +259,8 @@ theorem _root_.Polynomial.psc_left_bound [CommRing R]
   simp
 
 /-- At the right formal degree bound, the principal coefficient is the corresponding power of the
-right polynomial's coefficient.  This is the terminal coefficient when `n ≤ m`; when `m < n`,
-both sides reduce to `1` because the index is beyond the subresultant range. -/
+right polynomial's coefficient.  This is the terminal coefficient when $`n \le m`; when $`m < n`,
+both sides reduce to $`1` because the index is beyond the subresultant range. -/
 @[simp]
 theorem _root_.Polynomial.psc_right_bound [CommRing R]
     (p q : R[X]) (m n : ℕ) :

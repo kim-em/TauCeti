@@ -12,29 +12,32 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.Data.Multiset.Fintype
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial-fraction basis of the polynomials of degree below a split polynomial
 
-Let `D` be a multiset of points of a field `K` and `P = ∏_{a ∈ D} (X - a)`. For every point
-`⟨a, j⟩` of `D`, that is a value `a` of `D` together with an occurrence index `j` below its
-multiplicity, the polynomial `P / (X - a)^(j+1)` is the product over `D` with `j + 1` copies of `a`
-removed. These polynomials form a basis of the space `K[X]_{<|D|}` of polynomials of degree less
-than `|D|`. Dividing by `P`, this says that every rational function `R / P` with `deg R < deg P`
-has a unique partial-fraction decomposition `∑ c_{a,j} / (X - a)^(j+1)`.
+Let $`D` be a multiset of points of a field $`K` and $`P = \prod_{a \in D} (X - a)`. For every point
+$`\langle a, j\rangle` of $`D`, that is a value $`a` of $`D` together with an occurrence index $`j`
+below its multiplicity, the polynomial $`P / (X - a)^{j+1}` is the product over $`D` with $`j + 1`
+copies of $`a` removed. These polynomials form a basis of the space $`K[X]_{<|D|}` of polynomials of
+degree less than $`|D|`. Dividing by $`P`, this says that every rational function $`R / P` with
+$`\deg R < \deg P` has a unique partial-fraction decomposition $`\sum c_{a,j} / (X - a)^{j+1}`.
 
 ## Main results
 
-* `Polynomial.linearIndependent_multiset_prod_X_sub_C_sub_replicate`: the polynomials
-  `P / (X - a)^(j+1)` are linearly independent, over every integral domain.
-* `Polynomial.span_range_multiset_prod_X_sub_C_sub_replicate_eq_degreeLT`: over a field, they
-  span `K[X]_{<|D|}`.
+* {forward}`Polynomial.linearIndependent_multiset_prod_X_sub_C_sub_replicate`: the polynomials
+  $`P / (X - a)^{j+1}` are linearly independent, over every integral domain.
+* {forward}`Polynomial.span_range_multiset_prod_X_sub_C_sub_replicate_eq_degreeLT`: over a field,
+  they span $`K[X]_{<|D|}`.
 
-Independence compares vanishing orders at `a`: `P / (X - a)^(j+1)` vanishes to order exactly
-`n - j - 1` at `a`, where `n` is the multiplicity of `a` in `D`, while `P / (X - b)^(l+1)` vanishes
-there to order `n` for `b ≠ a`. So in a vanishing combination the coefficient with the largest `j`
-at `a` is zero, and downward induction on `j` clears all of them. Spanning follows by counting
-dimensions.
+Independence compares vanishing orders at $`a`: $`P / (X - a)^{j+1}` vanishes to order exactly
+$`n - j - 1` at $`a`, where $`n` is the multiplicity of $`a` in $`D`, while $`P / (X - b)^{l+1}`
+vanishes there to order $`n` for $`b \ne a`. So in a vanishing combination the coefficient with the
+largest $`j` at $`a` is zero, and downward induction on $`j` clears all of them. Spanning follows by
+counting dimensions.
 -/
 
 public section
@@ -45,9 +48,9 @@ section Independent
 
 variable {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
 
-/-- **Partial-fraction polynomials are independent.** For a multiset `D` of points of an integral
-domain and `P = ∏_{a ∈ D} (X - a)`, the polynomials `P / (X - a) ^ (j + 1)`, for the points
-`⟨a, j⟩` of `D`, are linearly independent. -/
+/-- *Partial-fraction polynomials are independent.* For a multiset {lean}`D` of points of an
+integral domain and $`P = \prod_{a \in D} (X - a)`, the polynomials $`P / (X - a)^{j + 1}`, for the
+points $`\langle a, j\rangle` of {lean}`D`, are linearly independent. -/
 theorem linearIndependent_multiset_prod_X_sub_C_sub_replicate (D : Multiset R) :
     LinearIndependent R fun i : D.ToType ↦
       ((D - Multiset.replicate ((i.2 : ℕ) + 1) i.1).map fun b ↦ X - C b).prod := by
@@ -92,10 +95,10 @@ end Independent
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- **Partial fractions of a split polynomial.** For a multiset `D` of points of a field `K` and
-`P = ∏_{a ∈ D} (X - a)`, the polynomials `P / (X - a) ^ (j + 1)`, for the points `⟨a, j⟩` of `D`,
-span the polynomials of degree less than the degree of `P`. They form a basis by
-`Polynomial.linearIndependent_multiset_prod_X_sub_C_sub_replicate`. -/
+/-- *Partial fractions of a split polynomial.* For a multiset {lean}`D` of points of a field
+{lean}`K` and $`P = \prod_{a \in D} (X - a)`, the polynomials $`P / (X - a)^{j + 1}`, for the points
+$`\langle a, j\rangle` of {lean}`D`, span the polynomials of degree less than the degree of $`P`.
+They form a basis by {name}`Polynomial.linearIndependent_multiset_prod_X_sub_C_sub_replicate`. -/
 theorem span_range_multiset_prod_X_sub_C_sub_replicate_eq_degreeLT (D : Multiset K) :
     Submodule.span K (Set.range fun i : D.ToType ↦
       ((D - Multiset.replicate ((i.2 : ℕ) + 1) i.1).map fun b ↦ X - C b).prod) =

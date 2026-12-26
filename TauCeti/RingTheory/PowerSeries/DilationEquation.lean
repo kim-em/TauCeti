@@ -10,23 +10,25 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.PowerSeries.Dvd
 
+set_option doc.verso true
+
 /-!
 # Integrality from a dilation equation
 
-For `π` in the maximal ideal, `π ^ k • F - F(πX) = π ^ k • G` determines the
-coefficients of `F` above degree `k` by division by units congruent to `1` modulo `π`.
-This gives an integral lift of `F` when `G` is integral and the low coefficients vanish.
+For $`\pi` in the maximal ideal, $`\pi^k \cdot F - F(\pi X) = \pi^k \cdot G` determines the
+coefficients of $`F` above degree $`k` by division by units congruent to $`1` modulo $`\pi`.
+This gives an integral lift of $`F` when $`G` is integral and the low coefficients vanish.
 -/
 
 public section
 
 namespace PowerSeries
 
-/-- Suppose the integral right-hand series `G` vanishes through degree `k`, and the degree `k`
-coefficient of a solution `F` of `π ^ k • F - F(πX) = π ^ k • G` vanishes. Then `F` is the
-image of an integral series congruent to `G` modulo `π`. Below degree `k` the equation forces
-vanishing; above it the coefficient multiplier is `1 - π ^ (n - k)`. The image of `π`
-in `K` must be left-regular. -/
+/-- Suppose the integral right-hand series {lean}`G` vanishes through degree {lean}`k`, and the
+degree {lean}`k` coefficient of a solution {lean}`F` of $`\pi^k \cdot F - F(\pi X) = \pi^k \cdot G`
+vanishes. Then {lean}`F` is the image of an integral series congruent to {lean}`G` modulo {lean}`π`.
+Below degree {lean}`k` the equation forces vanishing; above it the coefficient multiplier is
+$`1 - \pi^{n - k}`. The image of {lean}`π` in {lean}`K` must be left-regular. -/
 theorem exists_map_eq_and_C_dvd_sub_of_smul_sub_rescale
     {R K : Type*} [CommRing R] [IsLocalRing R] [CommRing K] [Algebra R K]
     {π : R} (hπ : π ∈ IsLocalRing.maximalIdeal R) (hπK : IsLeftRegular (algebraMap R K π))

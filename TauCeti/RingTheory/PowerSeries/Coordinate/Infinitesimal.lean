@@ -12,79 +12,98 @@ public import TauCeti.RingTheory.PowerSeries.Derivation
 public import TauCeti.RingTheory.PowerSeries.Substitution
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal substitutions of power series
 
-Let `S` be a commutative ring and `e ∈ S` with `e ^ 2 = 0`. For every power series `a`, the
-substitution `X ↦ X + e a` is the automorphism `f ↦ f + e a f'` of the `S`-algebra `S⟦X⟧`: this
-is the first-order Taylor formula `PowerSeries.subst_X_add_of_sq_eq_zero`. In operator notation it
-is `1 + e a D`, where `D` is the formal derivative. For a fixed `e` these automorphisms compose by
-adding the parameters, `(1 + e a D) (1 + e b D) = 1 + e (a + b) D`, because the cross term is a
-multiple of `e ^ 2 = 0`. When `e * constantCoeff a = 0`, `X + e a` is a formal coordinate
-(`TauCeti.FormalCoordinate.infinitesimal`) whose substitution automorphism is `1 + e a D`.
+Let $`S` be a commutative ring and $`e \in S` with $`e^2 = 0`. For every power series $`a`, the
+substitution $`X \mapsto X + e a` is the automorphism $`f \mapsto f + e a f'` of the $`S`-algebra
+$`S[\![X]\!]`: this is the first-order Taylor formula {name}`PowerSeries.subst_X_add_of_sq_eq_zero`.
+In operator notation it is $`1 + e a D`, where $`D` is the formal derivative. For a fixed $`e` these
+automorphisms compose by adding the parameters, $`(1 + e a D)(1 + e b D) = 1 + e (a + b) D`, because
+the cross term is a multiple of $`e^2 = 0`. When
+{forward_lean (ns := PowerSeries)}`e * constantCoeff a = 0`, $`X + e a` is a formal coordinate
+({forward}`TauCeti.FormalCoordinate.infinitesimal`) whose substitution automorphism is $`1 + e a D`.
 
-For two square-zero elements `e₁, e₂`, the group commutator of `σ₁ = 1 + e₁ a D` and
-`σ₂ = 1 + e₂ b D` in the automorphism group, whose multiplication is operator composition, is
+For two square-zero elements $`e_1, e_2`, the group commutator of $`\sigma_1 = 1 + e_1 a D` and
+$`\sigma_2 = 1 + e_2 b D` in the automorphism group, whose multiplication is operator composition,
+is
 
-`σ₁ σ₂ σ₁⁻¹ σ₂⁻¹ = 1 + e₁ e₂ (a b' - b a') D`
+$`\sigma_1 \sigma_2 \sigma_1^{-1} \sigma_2^{-1} = 1 + e_1 e_2 (a b' - b a') D`
 
-(`TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`), for arbitrary `a, b ∈ S⟦X⟧`. When
-additionally `e₁ * constantCoeff a = 0` and `e₂ * constantCoeff b = 0`, `X + e₁ a` and
-`X + e₂ b` are formal coordinates; because `φ ↦ σ_φ` is an anti-homomorphism from
-`TauCeti.FormalCoordinate S` to the automorphism group, the commutator in the coordinate
-composition group carries the opposite sign `b a' - a b'`
-(`TauCeti.FormalCoordinate.commutatorElement_infinitesimal`).
+({forward}`TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`), for arbitrary
+$`a, b \in S[\![X]\!]`. When additionally
+{forward_lean (ns := PowerSeries)}`e₁ * constantCoeff a = 0` and
+{forward_lean (ns := PowerSeries)}`e₂ * constantCoeff b = 0`, $`X + e_1 a` and $`X + e_2 b` are
+formal coordinates; because $`\varphi \mapsto \sigma_{\varphi}` is an anti-homomorphism from
+{name}`TauCeti.FormalCoordinate` $`S` to the automorphism group, the commutator in the coordinate
+composition group carries the opposite sign $`b a' - a b'`
+({forward}`TauCeti.FormalCoordinate.commutatorElement_infinitesimal`).
 
-Over the iterated dual numbers `R[ε][ε] = DualNumber (DualNumber R)`, identified with
-`R[ε₁, ε₂] / (ε₁², ε₂²)` via `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv`, the
-generators `ε₁ = inl ε` and `ε₂ = ε` satisfy `ε₁ ^ 2 = ε₂ ^ 2 = 0` while their product
-`ε₁ ε₂ = inl ε * ε` is part of an `R`-basis (`TauCeti.iteratedDualNumberBasis`). Specializing to
-`σ₁ = 1 + ε₁ a D` and `σ₂ = 1 + ε₂ b D` (with `a, b ∈ R⟦X⟧` embedded into `R[ε][ε]⟦X⟧`) yields
-`⁅σ₁, σ₂⁆ = 1 + ε₁ ε₂ (a b' - b a') D`
-(`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv`). Evaluating this
-automorphism on a series `f ∈ R⟦X⟧` embedded into `R[ε][ε]⟦X⟧` returns
-`f + ε₁ ε₂ ⁅a D, b D⁆ f` in `R[ε][ε]⟦X⟧`
-(`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_apply_map`). Because
-`ε₁ ε₂` is linearly independent over `R`, `a b' - b a'` is the unique series `c ∈ R⟦X⟧` with
-`⁅σ₁, σ₂⁆ = 1 + ε₁ ε₂ c D`
-(`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_eq_iff`), pinning the
-operator-commutator sign.
+Over the iterated dual numbers $`R[\varepsilon][\varepsilon]`, that is {name}`DualNumber` of
+{name}`DualNumber` $`R`, identified with
+$`R[\varepsilon_1, \varepsilon_2] / (\varepsilon_1^2, \varepsilon_2^2)` via
+{name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv`, the generators
+$`\varepsilon_1 = \operatorname{inl}(\varepsilon)` and $`\varepsilon_2 = \varepsilon` satisfy
+$`\varepsilon_1^2 = \varepsilon_2^2 = 0` while their product
+$`\varepsilon_1 \varepsilon_2 = \operatorname{inl}(\varepsilon) \cdot \varepsilon` is part of an
+$`R`-basis ({name}`TauCeti.iteratedDualNumberBasis`). Specializing to
+$`\sigma_1 = 1 + \varepsilon_1 a D` and $`\sigma_2 = 1 + \varepsilon_2 b D` (with
+$`a, b \in R[\![X]\!]` embedded into $`R[\varepsilon][\varepsilon][\![X]\!]`) yields
+$`[\sigma_1, \sigma_2] = 1 + \varepsilon_1 \varepsilon_2 (a b' - b a') D`
+({forward}`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv`). Evaluating
+this automorphism on a series $`f \in R[\![X]\!]` embedded into
+$`R[\varepsilon][\varepsilon][\![X]\!]` returns $`f + \varepsilon_1 \varepsilon_2 [a D, b D] f` in
+$`R[\varepsilon][\varepsilon][\![X]\!]`
+({forward}`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_apply_map`).
+Because $`\varepsilon_1 \varepsilon_2` is linearly independent over $`R`, $`a b' - b a'` is the
+unique series $`c \in R[\![X]\!]` with $`[\sigma_1, \sigma_2] = 1 + \varepsilon_1 \varepsilon_2 c D`
+({forward}`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_eq_iff`),
+pinning the operator-commutator sign.
 
-Over the dual numbers `R[ε]` of a commutative ring `R`, the infinitesimal substitutions are the
-`R[ε]`-algebra automorphisms of `R[ε]⟦X⟧` that reduce to the identity modulo `ε` and preserve the
-ideal `(X)`. They are exactly the automorphisms `1 + ε a D` for `a ∈ X R⟦X⟧`, and `a ↦ 1 + ε a D`
-is an isomorphism from the additive group `X R⟦X⟧` onto this subgroup. The `ε`-coefficient of
-`1 + ε a D` on `R⟦X⟧` is the derivation `a D` of `R⟦X⟧`, so this identifies the infinitesimal
-substitutions with the derivations `X R⟦X⟧ D` vanishing at the origin.
+Over the dual numbers $`R[\varepsilon]` of a commutative ring $`R`, the infinitesimal substitutions
+are the $`R[\varepsilon]`-algebra automorphisms of $`R[\varepsilon][\![X]\!]` that reduce to the
+identity modulo $`\varepsilon` and preserve the ideal $`(X)`. They are exactly the automorphisms
+$`1 + \varepsilon a D` for $`a \in X R[\![X]\!]`, and $`a \mapsto 1 + \varepsilon a D` is an
+isomorphism from the additive group $`X R[\![X]\!]` onto this subgroup. The
+$`\varepsilon`-coefficient of $`1 + \varepsilon a D` on $`R[\![X]\!]` is the derivation $`a D` of
+$`R[\![X]\!]`, so this identifies the infinitesimal substitutions with the derivations
+$`X R[\![X]\!] D` vanishing at the origin.
 
 ## Main definitions
 
-* `TauCeti.infinitesimalSubstAlgEquiv e he a`: the automorphism `f ↦ f + e a f'` of `S⟦X⟧`, the
-  substitution `X ↦ X + e a`.
-* `TauCeti.FormalCoordinate.infinitesimal e he a ha`: the formal coordinate `X + e a` when
-  `e * constantCoeff a = 0`.
-* `TauCeti.infinitesimalSubstitutions R`: the subgroup of `R[ε]`-algebra automorphisms of
-  `R[ε]⟦X⟧` reducing to the identity modulo `ε` and preserving `(X)`.
-* `TauCeti.infinitesimalSubstitutionsEquiv R`: the isomorphism `a ↦ 1 + ε a D` from the additive
-  group `X R⟦X⟧` to `TauCeti.infinitesimalSubstitutions R`.
+* {forward}`TauCeti.infinitesimalSubstAlgEquiv` applied to $`e`, he and $`a`: the automorphism
+  $`f \mapsto f + e a f'` of $`S[\![X]\!]`, the substitution $`X \mapsto X + e a`.
+* {forward}`TauCeti.FormalCoordinate.infinitesimal` applied to $`e`, he, $`a` and ha: the formal
+  coordinate $`X + e a` when {forward_lean (ns := PowerSeries)}`e * constantCoeff a = 0`.
+* {forward}`TauCeti.infinitesimalSubstitutions` $`R`: the subgroup of $`R[\varepsilon]`-algebra
+  automorphisms of $`R[\varepsilon][\![X]\!]` reducing to the identity modulo $`\varepsilon` and
+  preserving $`(X)`.
+* {forward}`TauCeti.infinitesimalSubstitutionsEquiv` $`R`: the isomorphism
+  $`a \mapsto 1 + \varepsilon a D` from the additive group $`X R[\![X]\!]` to
+  {forward}`TauCeti.infinitesimalSubstitutions` $`R`.
 
 ## Main results
 
-* `TauCeti.infinitesimalSubstAlgEquiv_apply_eq_subst`: `1 + e a D` is the substitution
-  `X ↦ X + e a`.
-* `TauCeti.infinitesimalSubstAlgEquiv_add`: `1 + e (a + b) D = (1 + e a D) (1 + e b D)`.
-* `TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`: for arbitrary `a, b ∈ S⟦X⟧`,
-  `⁅1 + e₁ a D, 1 + e₂ b D⁆ = 1 + e₁ e₂ (a b' - b a') D`.
-* `TauCeti.FormalCoordinate.commutatorElement_infinitesimal`: when `e₁ * constantCoeff a = 0` and
-  `e₂ * constantCoeff b = 0`, in `FormalCoordinate S` we have
-  `⁅X + e₁ a, X + e₂ b⁆ = X + e₁ e₂ (b a' - a b')`.
-* `PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv`: over `R[ε][ε]`,
-  `⁅1 + ε₁ a D, 1 + ε₂ b D⁆ = 1 + ε₁ ε₂ (a b' - b a') D`.
-* `PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_eq_iff`:
-  uniqueness of the commutator parameter `a b' - b a'` over `R[ε][ε]`.
-* `TauCeti.infinitesimalSubstitutionsEquiv_apply_map`: the `ε`-coefficient of `1 + ε a D` on
-  `R⟦X⟧` is the derivation `a D`.
+* {forward}`TauCeti.infinitesimalSubstAlgEquiv_apply_eq_subst`: $`1 + e a D` is the substitution
+  $`X \mapsto X + e a`.
+* {forward}`TauCeti.infinitesimalSubstAlgEquiv_add`: $`1 + e (a + b) D = (1 + e a D)(1 + e b D)`.
+* {forward}`TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`: for arbitrary
+  $`a, b \in S[\![X]\!]`, $`[1 + e_1 a D, 1 + e_2 b D] = 1 + e_1 e_2 (a b' - b a') D`.
+* {forward}`TauCeti.FormalCoordinate.commutatorElement_infinitesimal`: when
+  {forward_lean (ns := PowerSeries)}`e₁ * constantCoeff a = 0` and
+  {forward_lean (ns := PowerSeries)}`e₂ * constantCoeff b = 0`, in {name}`TauCeti.FormalCoordinate`
+  $`S` we have $`[X + e_1 a, X + e_2 b] = X + e_1 e_2 (b a' - a b')`.
+* {forward}`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv`: over
+  $`R[\varepsilon][\varepsilon]`,
+  $`[1 + \varepsilon_1 a D, 1 + \varepsilon_2 b D] = 1 + \varepsilon_1 \varepsilon_2 (a b' - b a') D`.
+* {forward}`PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_eq_iff`:
+  uniqueness of the commutator parameter $`a b' - b a'` over $`R[\varepsilon][\varepsilon]`.
+* {forward}`TauCeti.infinitesimalSubstitutionsEquiv_apply_map`: the $`\varepsilon`-coefficient of
+  $`1 + \varepsilon a D` on $`R[\![X]\!]` is the derivation $`a D`.
 -/
 
 public section
@@ -104,7 +123,8 @@ private theorem sq_smul_eq_zero (he : e ^ 2 = 0) (a : S⟦X⟧) : (e • a) ^ 2 
 private theorem hasSubst_X_add_smul (he : e ^ 2 = 0) (a : S⟦X⟧) : HasSubst (X + e • a) :=
   HasSubst.X'.add (.map ⟨2, sq_smul_eq_zero he a⟩ _)
 
-/-- For a fixed square-zero `e`, the substitutions `X ↦ X + e a` compose by adding parameters. -/
+/-- For a fixed square-zero {lean}`e`, the substitutions $`X \mapsto X + e a` compose by adding
+parameters. -/
 private theorem substAlgHom_X_add_smul_comp (he : e ^ 2 = 0) (a b : S⟦X⟧) :
     (substAlgHom (hasSubst_X_add_smul he a)).comp (substAlgHom (hasSubst_X_add_smul he b)) =
       substAlgHom (hasSubst_X_add_smul he (a + b)) := by
@@ -122,23 +142,23 @@ private theorem substAlgHom_X_add_smul_comp_neg (he : e ^ 2 = 0) {a b : S⟦X⟧
   rw [coe_substAlgHom, subst_X_add_of_sq_eq_zero (sq_smul_eq_zero he _), hab]
   simp
 
-/-- For `e` with `e ^ 2 = 0` and a power series `a`, the infinitesimal substitution
-`1 + e a D : f ↦ f + e a f'` of `S⟦X⟧`, which is the substitution `X ↦ X + e a`. Its inverse is
-`1 - e a D`. -/
+/-- For {lean}`e` with $`e^2 = 0` and a power series {lean}`a`, the infinitesimal substitution
+$`1 + e a D : f \mapsto f + e a f'` of {lean}`S⟦X⟧`, which is the substitution $`X \mapsto X + e a`.
+Its inverse is $`1 - e a D`. -/
 noncomputable def infinitesimalSubstAlgEquiv (e : S) (he : e ^ 2 = 0) (a : S⟦X⟧) :
     S⟦X⟧ ≃ₐ[S] S⟦X⟧ :=
   .ofAlgHom (substAlgHom (hasSubst_X_add_smul he a)) (substAlgHom (hasSubst_X_add_smul he (-a)))
     (substAlgHom_X_add_smul_comp_neg he (add_neg_cancel a))
     (substAlgHom_X_add_smul_comp_neg he (neg_add_cancel a))
 
-/-- `1 + e a D` acts by `f ↦ f + e a f'`. -/
+/-- $`1 + e a D` acts by $`f \mapsto f + e a f'`. -/
 @[simp]
 theorem infinitesimalSubstAlgEquiv_apply (he : e ^ 2 = 0) (a f : S⟦X⟧) :
     infinitesimalSubstAlgEquiv e he a f = f + e • (a * d⁄dX f) := by
   rw [infinitesimalSubstAlgEquiv, AlgEquiv.ofAlgHom_apply, coe_substAlgHom,
     subst_X_add_of_sq_eq_zero (sq_smul_eq_zero he a), smul_mul_assoc]
 
-/-- `1 + e a D` is the substitution `X ↦ X + e a`. -/
+/-- $`1 + e a D` is the substitution $`X \mapsto X + e a`. -/
 theorem infinitesimalSubstAlgEquiv_apply_eq_subst (he : e ^ 2 = 0) (a f : S⟦X⟧) :
     infinitesimalSubstAlgEquiv e he a f = f.subst (X + e • a) := by
   rw [infinitesimalSubstAlgEquiv_apply, subst_X_add_of_sq_eq_zero (sq_smul_eq_zero he a),
@@ -148,8 +168,8 @@ theorem infinitesimalSubstAlgEquiv_X (he : e ^ 2 = 0) (a : S⟦X⟧) :
     infinitesimalSubstAlgEquiv e he a X = X + e • a := by
   simp
 
-/-- Multiplying by an element `e'` with `e' e = 0` kills the first-order part of `1 + e a D`, also
-after differentiating. -/
+/-- Multiplying by an element {lean}`e'` with {lean}`e' * e = 0` kills the first-order part of
+$`1 + e a D`, also after differentiating. -/
 private theorem smul_derivative_infinitesimalSubstAlgEquiv {e' : S} (he' : e' * e = 0)
     (he : e ^ 2 = 0) (a g : S⟦X⟧) :
     e' • d⁄dX (infinitesimalSubstAlgEquiv e he a g) = e' • d⁄dX g := by
@@ -166,8 +186,8 @@ theorem infinitesimalSubstAlgEquiv_zero_left (he : (0 : S) ^ 2 = 0) (a : S⟦X�
     infinitesimalSubstAlgEquiv 0 he a = 1 :=
   AlgEquiv.ext fun f ↦ by simp
 
-/-- For a fixed square-zero `e`, infinitesimal substitutions compose by adding their parameters:
-`1 + e (a + b) D = (1 + e a D) (1 + e b D)`. -/
+/-- For a fixed square-zero {lean}`e`, infinitesimal substitutions compose by adding their
+parameters: $`1 + e (a + b) D = (1 + e a D)(1 + e b D)`. -/
 theorem infinitesimalSubstAlgEquiv_add (he : e ^ 2 = 0) (a b : S⟦X⟧) :
     infinitesimalSubstAlgEquiv e he (a + b) =
       infinitesimalSubstAlgEquiv e he a * infinitesimalSubstAlgEquiv e he b :=
@@ -183,9 +203,10 @@ theorem inv_infinitesimalSubstAlgEquiv (he : e ^ 2 = 0) (a : S⟦X⟧) :
     (infinitesimalSubstAlgEquiv e he a)⁻¹ = infinitesimalSubstAlgEquiv e he (-a) := by
   rw [AlgEquiv.aut_inv, infinitesimalSubstAlgEquiv_symm]
 
-/-- The commutator of infinitesimal substitutions: for square-zero `e₁, e₂`, the group commutator
-`⁅σ₁, σ₂⁆ = σ₁ σ₂ σ₁⁻¹ σ₂⁻¹` of `σ₁ = 1 + e₁ a D` and `σ₂ = 1 + e₂ b D`, with multiplication given
-by composition, is `1 + e₁ e₂ (a b' - b a') D`. -/
+/-- The commutator of infinitesimal substitutions: for square-zero $`e_1, e_2`, the group commutator
+$`[\sigma_1, \sigma_2] = \sigma_1 \sigma_2 \sigma_1^{-1} \sigma_2^{-1}` of $`\sigma_1 = 1 + e_1 a D`
+and $`\sigma_2 = 1 + e_2 b D`, with multiplication given by composition, is
+$`1 + e_1 e_2 (a b' - b a') D`. -/
 @[simp]
 theorem commutatorElement_infinitesimalSubstAlgEquiv {e₁ e₂ : S} (he₁ : e₁ ^ 2 = 0)
     (he₂ : e₂ ^ 2 = 0) (a b : S⟦X⟧) :
@@ -212,24 +233,24 @@ theorem commutatorElement_infinitesimalSubstAlgEquiv {e₁ e₂ : S} (he₁ : e�
     ring
   rw [commutatorElement_def, key _, mul_inv_cancel_right, mul_inv_cancel_right]
 
-/-- Pointwise form of `TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`. -/
+/-- Pointwise form of {name}`TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`. -/
 theorem commutatorElement_infinitesimalSubstAlgEquiv_apply {e₁ e₂ : S} (he₁ : e₁ ^ 2 = 0)
     (he₂ : e₂ ^ 2 = 0) (a b f : S⟦X⟧) :
     ⁅infinitesimalSubstAlgEquiv e₁ he₁ a, infinitesimalSubstAlgEquiv e₂ he₂ b⁆ f =
       f + (e₁ * e₂) • ((a * d⁄dX b - b * d⁄dX a) * d⁄dX f) := by
   rw [commutatorElement_infinitesimalSubstAlgEquiv, infinitesimalSubstAlgEquiv_apply]
 
-/-- Applying a ring homomorphism `φ : S →+* T` to coefficients intertwines
-`TauCeti.infinitesimalSubstAlgEquiv`. -/
+/-- Applying a ring homomorphism {lean}`φ : S →+* T` to coefficients intertwines
+{name}`TauCeti.infinitesimalSubstAlgEquiv`. -/
 theorem _root_.RingHom.map_infinitesimalSubstAlgEquiv_apply {T : Type*} [CommRing T] (φ : S →+* T)
     (he : e ^ 2 = 0) (a f : S⟦X⟧) :
     map φ (infinitesimalSubstAlgEquiv e he a f) =
       infinitesimalSubstAlgEquiv (φ e) (by rw [← map_pow, he, map_zero]) (map φ a) (map φ f) := by
   simp [smul_eq_C_mul, derivative_map]
 
-/-- For a ring homomorphism `φ : R →+* S` and a square-zero `e : S`, the parameter `c ∈ R⟦X⟧`
-of `1 + e (map φ c) D` is uniquely determined by the resulting automorphism of `S⟦X⟧` whenever
-`r ↦ e * φ r` is injective. -/
+/-- For a ring homomorphism {lean}`φ : R →+* S` and a square-zero $`e : S`, the parameter
+$`c \in R[\![X]\!]` of $`1 + e \operatorname{map}(\varphi, c) D` is uniquely determined by the
+resulting automorphism of {lean}`S⟦X⟧` whenever {lean}`fun r ↦ e * φ r` is injective. -/
 theorem _root_.RingHom.infinitesimalSubstAlgEquiv_map_injective {R : Type*} [Semiring R]
     (φ : R →+* S) (he : e ^ 2 = 0) (hφ : Function.Injective fun r : R ↦ e * φ r) :
     Function.Injective fun c : R⟦X⟧ ↦ infinitesimalSubstAlgEquiv e he (map φ c) := by
@@ -246,9 +267,9 @@ namespace FormalCoordinate
 
 variable {S : Type*} [CommRing S]
 
-/-- For `e` with `e ^ 2 = 0` and a power series `a` with `e * constantCoeff a = 0`, the
-infinitesimal formal coordinate `X + e • a`, whose substitution automorphism is
-`TauCeti.infinitesimalSubstAlgEquiv e he a`. -/
+/-- For {lean}`e` with $`e^2 = 0` and a power series {lean}`a` with {lean}`e * constantCoeff a = 0`,
+the infinitesimal formal coordinate $`X + e \cdot a`, whose substitution automorphism is
+{lean}`TauCeti.infinitesimalSubstAlgEquiv e he a`. -/
 noncomputable def infinitesimal (e : S) (he : e ^ 2 = 0) (a : S⟦X⟧)
     (ha : e * constantCoeff a = 0) : FormalCoordinate S where
   toPowerSeries := X + e • a
@@ -264,8 +285,8 @@ theorem toPowerSeries_infinitesimal {e : S} (he : e ^ 2 = 0) {a : S⟦X⟧}
     (infinitesimal e he a ha).toPowerSeries = X + e • a :=
   (rfl)
 
-/-- The substitution automorphism of the formal coordinate `X + e • a` is
-`TauCeti.infinitesimalSubstAlgEquiv e he a`. -/
+/-- The substitution automorphism of the formal coordinate $`X + e \cdot a` is
+{lean}`TauCeti.infinitesimalSubstAlgEquiv e he a`. -/
 @[simp]
 theorem substAlgEquiv_infinitesimal {e : S} (he : e ^ 2 = 0) {a : S⟦X⟧}
     (ha : e * constantCoeff a = 0) :
@@ -283,7 +304,8 @@ theorem infinitesimal_zero_left (he : (0 : S) ^ 2 = 0) (a : S⟦X⟧) :
     infinitesimal 0 he a (zero_mul _) = 1 :=
   FormalCoordinate.ext (by simp)
 
-/-- For a fixed square-zero `e`, infinitesimal formal coordinates compose by adding parameters. -/
+/-- For a fixed square-zero {lean}`e`, infinitesimal formal coordinates compose by adding
+parameters. -/
 theorem infinitesimal_add {e : S} (he : e ^ 2 = 0) {a b : S⟦X⟧}
     (ha : e * constantCoeff a = 0) (hb : e * constantCoeff b = 0) :
     infinitesimal e he (a + b) (by simp [mul_add, ha, hb]) =
@@ -299,11 +321,11 @@ theorem inv_infinitesimal {e : S} (he : e ^ 2 = 0) {a : S⟦X⟧} (ha : e * cons
     rw [← substAlgEquiv_symm, substAlgEquiv_infinitesimal, infinitesimalSubstAlgEquiv_symm,
       substAlgEquiv_infinitesimal]
 
-/-- When `e₁ * constantCoeff a = 0` and `e₂ * constantCoeff b = 0` (unlike the unrestricted
-operator commutator `TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`), `X + e₁ a` and
-`X + e₂ b` are formal coordinates, and in the coordinate composition group
-`TauCeti.FormalCoordinate S` their commutator carries `b a' - a b'`, the opposite sign to the
-operator commutator, by `TauCeti.FormalCoordinate.substAlgEquiv_commutatorElement`. -/
+/-- When {lean}`e₁ * constantCoeff a = 0` and {lean}`e₂ * constantCoeff b = 0` (unlike the
+unrestricted operator commutator {name}`TauCeti.commutatorElement_infinitesimalSubstAlgEquiv`),
+$`X + e_1 a` and $`X + e_2 b` are formal coordinates, and in the coordinate composition group
+{lean}`TauCeti.FormalCoordinate S` their commutator carries $`b a' - a b'`, the opposite sign to the
+operator commutator, by {name}`TauCeti.FormalCoordinate.substAlgEquiv_commutatorElement`. -/
 @[simp]
 theorem commutatorElement_infinitesimal {e₁ e₂ : S} (he₁ : e₁ ^ 2 = 0) (he₂ : e₂ ^ 2 = 0)
     {a b : S⟦X⟧} (ha : e₁ * constantCoeff a = 0) (hb : e₂ * constantCoeff b = 0) :
@@ -317,8 +339,8 @@ theorem commutatorElement_infinitesimal {e₁ e₂ : S} (he₁ : e₁ ^ 2 = 0) (
   rw [substAlgEquiv_commutatorElement]
   simp [mul_comm e₂ e₁]
 
-/-- The linear coefficient of `TauCeti.FormalCoordinate.infinitesimal e he a ha` is
-`1 + e * coeff 1 a`. -/
+/-- The linear coefficient of {lean}`TauCeti.FormalCoordinate.infinitesimal e he a ha` is
+{lean}`1 + e * coeff 1 a`. -/
 theorem val_linearCoeff_infinitesimal {e : S} (he : e ^ 2 = 0) {a : S⟦X⟧}
     (ha : e * constantCoeff a = 0) :
     ((infinitesimal e he a ha).linearCoeff : S) = 1 + e * coeff 1 a := by
@@ -326,7 +348,8 @@ theorem val_linearCoeff_infinitesimal {e : S} (he : e ^ 2 = 0) {a : S⟦X⟧}
 
 end FormalCoordinate
 
-/-- Base change along a ring homomorphism preserves `TauCeti.FormalCoordinate.infinitesimal`. -/
+/-- Base change along a ring homomorphism preserves {name}`TauCeti.FormalCoordinate.infinitesimal`.
+-/
 @[simp]
 theorem _root_.RingHom.map_infinitesimal {S T : Type*} [CommRing S] [CommRing T]
     (φ : S →+* T) {e : S} (he : e ^ 2 = 0) {a : S⟦X⟧} (ha : e * constantCoeff a = 0) :
@@ -348,8 +371,8 @@ private theorem snd_coeff_X_add_eps_smul (a : R⟦X⟧) (n : ℕ) :
   rw [map_add, coeff_X]
   split_ifs <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
 
-/-- A power series over `R[ε]` with reduction `X` modulo `ε` is `X + ε a` for the power series `a`
-of its `ε`-coefficients. -/
+/-- A power series over $`R[\varepsilon]` with reduction {name}`X` modulo $`\varepsilon` is
+$`X + \varepsilon a` for the power series $`a` of its $`\varepsilon`-coefficients. -/
 private theorem eq_X_add_eps_smul {P : (DualNumber R)⟦X⟧}
     (hP : map (TrivSqZeroExt.fstHom R R R).toRingHom P = X) :
     P = X + (ε : DualNumber R) •
@@ -361,9 +384,9 @@ private theorem eq_X_add_eps_smul {P : (DualNumber R)⟦X⟧}
     split_ifs <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
   · rw [snd_coeff_X_add_eps_smul, coeff_mk]
 
-/-- An `R[ε]`-algebra automorphism of `R[ε]⟦X⟧` reducing to the identity modulo `ε` and sending
-`X` to a series of zero constant coefficient is `1 + ε a D`, where `a` is the `ε`-coefficient of
-the image of `X`. -/
+/-- An $`R[\varepsilon]`-algebra automorphism of {lean}`R[ε]⟦X⟧` reducing to the identity modulo
+$`\varepsilon` and sending {name}`X` to a series of zero constant coefficient is
+$`1 + \varepsilon a D`, where $`a` is the $`\varepsilon`-coefficient of the image of {name}`X`. -/
 private theorem eq_infinitesimalSubstAlgEquiv
     {σ : (DualNumber R)⟦X⟧ ≃ₐ[DualNumber R] (DualNumber R)⟦X⟧}
     (h₁ : ∀ f, map (TrivSqZeroExt.fstHom R R R).toRingHom (σ f) =
@@ -399,8 +422,9 @@ private theorem infinitesimalSubstAlgEquiv_map_mem {a : R⟦X⟧} (ha : constant
     rw [infinitesimalSubstAlgEquiv_apply, smul_eq_C_mul]
     exact dvd_add hf (dvd_mul_of_dvd_right (dvd_mul_of_dvd_left hXa _) _)
 
-/-- The infinitesimal substitutions over the dual numbers `R[ε]`: the `R[ε]`-algebra automorphisms
-of `R[ε]⟦X⟧` that reduce to the identity modulo `ε` and preserve the ideal `(X)`. -/
+/-- The infinitesimal substitutions over the dual numbers $`R[\varepsilon]`: the
+$`R[\varepsilon]`-algebra automorphisms of {lean}`R[ε]⟦X⟧` that reduce to the identity modulo
+$`\varepsilon` and preserve the ideal $`(X)`. -/
 noncomputable def infinitesimalSubstitutions :
     Subgroup ((DualNumber R)⟦X⟧ ≃ₐ[DualNumber R] (DualNumber R)⟦X⟧) where
   carrier := {σ | (∀ f, map (TrivSqZeroExt.fstHom R R R).toRingHom (σ f) =
@@ -414,8 +438,8 @@ noncomputable def infinitesimalSubstitutions :
       infinitesimalSubstAlgEquiv_symm, ← map_neg]
     exact infinitesimalSubstAlgEquiv_map_mem R (by simp [h₂])
 
-/-- An automorphism of `R[ε]⟦X⟧` is an infinitesimal substitution exactly when it reduces to the
-identity modulo `ε` and preserves the ideal `(X)`. -/
+/-- An automorphism of {lean}`R[ε]⟦X⟧` is an infinitesimal substitution exactly when it reduces to
+the identity modulo $`\varepsilon` and preserves the ideal $`(X)`. -/
 theorem mem_infinitesimalSubstitutions
     {σ : (DualNumber R)⟦X⟧ ≃ₐ[DualNumber R] (DualNumber R)⟦X⟧} :
     σ ∈ infinitesimalSubstitutions R ↔
@@ -424,8 +448,8 @@ theorem mem_infinitesimalSubstitutions
       ∀ f ∈ Ideal.span {(X : (DualNumber R)⟦X⟧)}, σ f ∈ Ideal.span {X} :=
   Iff.rfl
 
-/-- An automorphism of `R[ε]⟦X⟧` is an infinitesimal substitution exactly when it is `1 + ε a D`
-for some `a ∈ X R⟦X⟧`. -/
+/-- An automorphism of {lean}`R[ε]⟦X⟧` is an infinitesimal substitution exactly when it is
+$`1 + \varepsilon a D` for some $`a \in X R[\![X]\!]`. -/
 theorem mem_infinitesimalSubstitutions_iff
     {σ : (DualNumber R)⟦X⟧ ≃ₐ[DualNumber R] (DualNumber R)⟦X⟧} :
     σ ∈ infinitesimalSubstitutions R ↔ ∃ a : R⟦X⟧, constantCoeff a = 0 ∧
@@ -435,9 +459,9 @@ theorem mem_infinitesimalSubstitutions_iff
   have h₂ := constantCoeff_apply_X_eq_zero R h₂
   exact ⟨_, by simp [h₂], eq_infinitesimalSubstAlgEquiv R h₁ h₂⟩
 
-/-- The infinitesimal substitutions over `R[ε]` are parametrized by the additive group
-`X R⟦X⟧`, through `a ↦ 1 + ε a D`. The inverse reads off the `ε`-coefficient of the image of
-`X`. -/
+/-- The infinitesimal substitutions over $`R[\varepsilon]` are parametrized by the additive group
+$`X R[\![X]\!]`, through $`a \mapsto 1 + \varepsilon a D`. The inverse reads off the
+$`\varepsilon`-coefficient of the image of {name}`X`. -/
 noncomputable def infinitesimalSubstitutionsEquiv :
     Multiplicative (Ideal.span {(X : R⟦X⟧)}) ≃* infinitesimalSubstitutions R where
   toFun a := ⟨infinitesimalSubstAlgEquiv ε eps_pow_two
@@ -465,16 +489,17 @@ theorem coe_infinitesimalSubstitutionsEquiv_apply (a : Multiplicative (Ideal.spa
       infinitesimalSubstAlgEquiv ε eps_pow_two (map (algebraMap R (DualNumber R)) a.toAdd) :=
   (rfl)
 
-/-- The inverse of `TauCeti.infinitesimalSubstitutionsEquiv` reads off the `ε`-coefficient of the
-image of `X`. -/
+/-- The inverse of {name}`TauCeti.infinitesimalSubstitutionsEquiv` reads off the
+$`\varepsilon`-coefficient of the image of {name}`X`. -/
 @[simp]
 theorem coe_toAdd_infinitesimalSubstitutionsEquiv_symm_apply (σ : infinitesimalSubstitutions R) :
     (((infinitesimalSubstitutionsEquiv R).symm σ).toAdd : R⟦X⟧) =
       mk fun n ↦ (coeff n ((σ : (DualNumber R)⟦X⟧ ≃ₐ[DualNumber R] (DualNumber R)⟦X⟧) X)).snd :=
   (rfl)
 
-/-- The `ε`-coefficient of the infinitesimal substitution `1 + ε a D` on `R⟦X⟧` is the derivation
-`a D` of `R⟦X⟧`, which preserves `(X)` since `a ∈ X R⟦X⟧`. -/
+/-- The $`\varepsilon`-coefficient of the infinitesimal substitution $`1 + \varepsilon a D` on
+{lean}`R⟦X⟧` is the derivation $`a D` of {lean}`R⟦X⟧`, which preserves $`(X)` since
+$`a \in X R[\![X]\!]`. -/
 theorem infinitesimalSubstitutionsEquiv_apply_map (a : Multiplicative (Ideal.span {(X : R⟦X⟧)}))
     (f : R⟦X⟧) :
     (infinitesimalSubstitutionsEquiv R a : (DualNumber R)⟦X⟧ ≃ₐ[DualNumber R] (DualNumber R)⟦X⟧)
@@ -492,8 +517,9 @@ open DualNumber TrivSqZeroExt
 
 variable {R : Type*} [CommRing R]
 
-/-- Over `R[ε][ε]`, the parameter `c ∈ R⟦X⟧` of `1 + (inl ε * ε) c D` is uniquely determined by
-the resulting automorphism of `R[ε][ε]⟦X⟧`. -/
+/-- Over $`R[\varepsilon][\varepsilon]`, the parameter $`c \in R[\![X]\!]` of
+$`1 + (\operatorname{inl}(\varepsilon) \varepsilon) c D` is uniquely determined by the resulting
+automorphism of {lean}`R[ε][ε]⟦X⟧`. -/
 theorem iteratedDualNumber_infinitesimalSubstAlgEquiv_inl_eps_mul_eps_injective :
     Function.Injective fun c : R⟦X⟧ ↦
       infinitesimalSubstAlgEquiv ((inl (ε : R[ε]) : R[ε][ε]) * ε) inl_eps_mul_eps_pow_two
@@ -504,8 +530,10 @@ theorem iteratedDualNumber_infinitesimalSubstAlgEquiv_inl_eps_mul_eps_injective 
   exact smul_inl_eps_mul_eps_injective <| by
     simpa [← Algebra.commutes, ← Algebra.smul_def] using h
 
-/-- Over the iterated dual numbers `R[ε][ε]`, the group commutator of `σ₁ = 1 + (inl ε) a D` and
-`σ₂ = 1 + ε b D` in the automorphism group of `R[ε][ε]⟦X⟧` is `1 + (inl ε * ε) (a b' - b a') D`. -/
+/-- Over the iterated dual numbers $`R[\varepsilon][\varepsilon]`, the group commutator of
+$`\sigma_1 = 1 + \operatorname{inl}(\varepsilon) a D` and $`\sigma_2 = 1 + \varepsilon b D` in the
+automorphism group of {lean}`R[ε][ε]⟦X⟧` is
+$`1 + (\operatorname{inl}(\varepsilon) \varepsilon)(a b' - b a') D`. -/
 theorem _root_.PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv
     (a b : R⟦X⟧) :
     ⁅infinitesimalSubstAlgEquiv (inl (ε : R[ε])) inl_eps_pow_two (map (algebraMap R R[ε][ε]) a),
@@ -515,9 +543,10 @@ theorem _root_.PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSub
   rw [commutatorElement_infinitesimalSubstAlgEquiv]
   simp [derivative_map]
 
-/-- Evaluating the commutator of `1 + (inl ε) a D` and `1 + ε b D` over `R[ε][ε]` on a series
-`f ∈ R⟦X⟧` embedded into `R[ε][ε]⟦X⟧` returns `f + (inl ε * ε) ⁅a D, b D⁆ f` in
-`R[ε][ε]⟦X⟧`. -/
+/-- Evaluating the commutator of $`1 + \operatorname{inl}(\varepsilon) a D` and
+$`1 + \varepsilon b D` over $`R[\varepsilon][\varepsilon]` on a series $`f \in R[\![X]\!]` embedded
+into {lean}`R[ε][ε]⟦X⟧` returns $`f + (\operatorname{inl}(\varepsilon) \varepsilon) [a D, b D] f` in
+{lean}`R[ε][ε]⟦X⟧`. -/
 theorem _root_.PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_apply_map
     (a b f : R⟦X⟧) :
     ⁅infinitesimalSubstAlgEquiv (inl (ε : R[ε])) inl_eps_pow_two (map (algebraMap R R[ε][ε]) a),
@@ -531,8 +560,9 @@ theorem _root_.PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSub
   congr 2
   ring
 
-/-- The `inl ε * ε` coordinate of the `n`-th coefficient of `⁅1 + (inl ε) a D, 1 + ε b D⁆ f` for
-`f ∈ R⟦X⟧` is the `n`-th coefficient of `⁅a D, b D⁆ f`. -/
+/-- The {lean}`(inl (ε : R[ε]) : R[ε][ε]) * ε` coordinate of the {lean}`n`-th coefficient of
+$`[1 + \operatorname{inl}(\varepsilon) a D, 1 + \varepsilon b D] f` for $`f \in R[\![X]\!]` is the
+{lean}`n`-th coefficient of $`[a D, b D] f`. -/
 theorem _root_.PowerSeries.snd_snd_coeff_iteratedDualNumber_commutatorElement_apply_map
     (a b f : R⟦X⟧) (n : ℕ) :
     (coeff n
@@ -543,8 +573,11 @@ theorem _root_.PowerSeries.snd_snd_coeff_iteratedDualNumber_commutatorElement_ap
   rw [PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_apply_map]
   simp [-lie_mkDerivation, algebraMap_eq_inl']
 
-/-- Because `inl ε * ε` is part of an `R`-basis of `R[ε][ε]`, `a b' - b a'` is the unique power
-series `c ∈ R⟦X⟧` such that `⁅1 + (inl ε) a D, 1 + ε b D⁆ = 1 + (inl ε * ε) c D`. -/
+/-- Because {lean}`(inl (ε : R[ε]) : R[ε][ε]) * ε` is part of an {lean}`R`-basis of
+$`R[\varepsilon][\varepsilon]`, $`a b' - b a'` is the unique power series $`c \in R[\![X]\!]` such
+that
+$`[1 + \operatorname{inl}(\varepsilon) a D, 1 + \varepsilon b D] = 1 + (\operatorname{inl}(\varepsilon) \varepsilon) c D`.
+-/
 theorem _root_.PowerSeries.iteratedDualNumber_commutatorElement_infinitesimalSubstAlgEquiv_eq_iff
     (a b c : R⟦X⟧) :
     ⁅infinitesimalSubstAlgEquiv (inl (ε : R[ε])) inl_eps_pow_two (map (algebraMap R R[ε][ε]) a),

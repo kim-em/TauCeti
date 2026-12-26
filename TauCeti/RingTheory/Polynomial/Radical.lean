@@ -10,39 +10,46 @@ public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.Radical.Basic
 
 import TauCeti.RingTheory.Polynomial.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros and separability of the radical of a polynomial
 
-Let `R` be a commutative ring equipped with normalization (`NormalizationMonoid`) and unique
-factorization (`UniqueFactorizationMonoid`), and let `f` be a polynomial in `R[X]`. For `f ≠ 0`,
-`radical f` is the product of the distinct normalized prime factors of `f` in `R[X]`, each
-occurring once; for `f = 0`, `radical 0 = 1`.
+Let $`R` be a commutative ring equipped with normalization ({name}`NormalizationMonoid`) and unique
+factorization ({name}`UniqueFactorizationMonoid`), and let $`f` be a polynomial in $`R[X]`. For
+$`f \ne 0`, $`\operatorname{radical}(f)` is the product of the distinct normalized prime factors of
+$`f` in $`R[X]`, each occurring once; for $`f = 0`, $`\operatorname{radical}(0) = 1`.
 
-* `Polynomial.roots_toFinset_map_radical`: after any ring map to a domain, the images of
-  `radical f` and `f` have the same finite set of roots (`roots.toFinset`). For `f ≠ 0` this holds
-  because `radical f ∣ f ∣ radical f ^ n` (by Mathlib's
-  `UniqueFactorizationMonoid.radical_dvd_self` and
-  `UniqueFactorizationMonoid.exists_dvd_radical_self_pow`), so the two images vanish together, and
-  `roots 0` is empty. For `f = 0` both sets are empty, as `radical 0 = 1`.
-* `Polynomial.separable_map_radical`: if the fraction field `K` of `R` is perfect, then for every
-  commutative `K`-algebra `L` (compatibly an `R`-algebra via `R → K → L`), the image of `radical f`
-  along `algebraMap R L` is separable. By `UniqueFactorizationMonoid.squarefree_radical`,
-  `radical f` is squarefree in `R[X]`; squarefreeness passes to `K[X]` by
-  `Squarefree.map_localization_map`, becomes separability over `K` by
-  `PerfectField.separable_iff_squarefree`, and then maps along `K → L`.
-* `Polynomial.Splits.natDegree_radical_eq_card_roots_toFinset`: over a field, if `q` splits then
-  the degree of `radical q` is the number of distinct roots of `q`.
-* `Polynomial.card_roots_toFinset_map_eq_natDegree_radical`: over such a ring `R` with perfect
-  fraction field `K`, if `f` splits in a field extension `L` of `K`, then `f` has exactly
-  `deg(radical f)` distinct roots in `L`. The image of `radical f` is separable and splits, so its
-  roots are distinct and number its degree, and they are the distinct roots of `f`.
+* {forward}`Polynomial.roots_toFinset_map_radical`: after any ring map to a domain, the images of
+  $`\operatorname{radical}(f)` and $`f` have the same finite set of roots ({name}`Polynomial.roots`
+  then {name}`Multiset.toFinset`). For $`f \ne 0` this holds because
+  $`\operatorname{radical}(f) \mid f \mid \operatorname{radical}(f)^n` (by Mathlib's
+  {name}`UniqueFactorizationMonoid.radical_dvd_self` and
+  {name}`UniqueFactorizationMonoid.exists_dvd_radical_self_pow`), so the two images vanish together,
+  and $`\operatorname{roots}(0)` is empty. For $`f = 0` both sets are empty, as
+  $`\operatorname{radical}(0) = 1`.
+* {forward}`Polynomial.separable_map_radical`: if the fraction field $`K` of $`R` is perfect, then
+  for every commutative $`K`-algebra $`L` (compatibly an $`R`-algebra via $`R \to K \to L`), the
+  image of $`\operatorname{radical}(f)` along {name}`algebraMap` from $`R` to $`L` is separable. By
+  {name}`UniqueFactorizationMonoid.squarefree_radical`, $`\operatorname{radical}(f)` is squarefree
+  in $`R[X]`; squarefreeness passes to $`K[X]` by {name}`Squarefree.map_localization_map`, becomes
+  separability over $`K` by {name}`PerfectField.separable_iff_squarefree`, and then maps along
+  $`K \to L`.
+* {forward}`Polynomial.Splits.natDegree_radical_eq_card_roots_toFinset`: over a field, if $`q`
+  splits then the degree of $`\operatorname{radical}(q)` is the number of distinct roots of $`q`.
+* {forward}`Polynomial.card_roots_toFinset_map_eq_natDegree_radical`: over such a ring $`R` with
+  perfect fraction field $`K`, if $`f` splits in a field extension $`L` of $`K`, then $`f` has
+  exactly $`\deg(\operatorname{radical}(f))` distinct roots in $`L`. The image of
+  $`\operatorname{radical}(f)` is separable and splits, so its roots are distinct and number its
+  degree, and they are the distinct roots of $`f`.
 
-Over a field `k`, the prime factors in `radical f` are normalized, that is monic, so `radical f` is
-monic (`Polynomial.monic_radical`), and a polynomial is its own radical exactly when it is monic
-and squarefree (`Polynomial.radical_eq_self_iff`). In particular the radical of a positive power of
-`X - C a` is `X - C a` (`Polynomial.radical_X_sub_C_pow`, and `Polynomial.radical_X_pow` for
-`a = 0`).
+Over a field $`k`, the prime factors in $`\operatorname{radical}(f)` are normalized, that is monic,
+so $`\operatorname{radical}(f)` is monic ({forward}`Polynomial.monic_radical`), and a polynomial is
+its own radical exactly when it is monic and squarefree ({forward}`Polynomial.radical_eq_self_iff`).
+In particular the radical of a positive power of $`X - C(a)` is $`X - C(a)`
+({forward}`Polynomial.radical_X_sub_C_pow`, and {forward}`Polynomial.radical_X_pow` for $`a = 0`).
 -/
 
 public section
@@ -51,11 +58,12 @@ open UniqueFactorizationMonoid
 
 namespace Polynomial
 
-/-- After a ring map to a domain, the radical of a polynomial over a commutative ring equipped
-with normalization and unique factorization has the same finite set of roots (`roots.toFinset`) as
-the polynomial itself. For `f ≠ 0` this follows from `radical f ∣ f ∣ radical f ^ n`: the two
-images vanish together, and then both sets are empty, since `roots 0 = 0`. For `f = 0` both sets
-are empty, as `radical 0 = 1`. -/
+/-- After a ring map to a domain, the radical of a polynomial over a commutative ring equipped with
+normalization and unique factorization has the same finite set of roots ({name}`Polynomial.roots`
+then {name}`Multiset.toFinset`) as the polynomial itself. For $`f \ne 0` this follows from
+$`\operatorname{radical}(f) \mid f \mid \operatorname{radical}(f)^n`: the two images vanish
+together, and then both sets are empty, since $`\operatorname{roots}(0) = 0`. For $`f = 0` both sets
+are empty, as $`\operatorname{radical}(0) = 1`. -/
 theorem roots_toFinset_map_radical {R S : Type*} [CommRing R] [NormalizationMonoid R]
     [UniqueFactorizationMonoid R] [CommRing S] [IsDomain S] [DecidableEq S] (f : R[X])
     (φ : R →+* S) : ((radical f).map φ).roots.toFinset = (f.map φ).roots.toFinset := by
@@ -76,9 +84,9 @@ theorem roots_toFinset_map_radical {R S : Type*} [CommRing R] [NormalizationMono
     rw [roots_pow] at hsub
     exact Multiset.Subset.trans hsub (Multiset.smul_subset_self _ n)
 
-/-- Let `R` be a commutative ring equipped with normalization and unique factorization whose
-fraction field `K` is perfect. The radical of a polynomial `f : R[X]` maps to a separable
-polynomial along `R → K → L` for every commutative `K`-algebra `L`. -/
+/-- Let {lean}`R` be a commutative ring equipped with normalization and unique factorization whose
+fraction field {lean}`K` is perfect. The radical of a polynomial $`f : R[X]` maps to a separable
+polynomial along $`R \to K \to L` for every commutative {lean}`K`-algebra {lean}`L`. -/
 theorem separable_map_radical {R : Type*} [CommRing R] [NormalizationMonoid R]
     [UniqueFactorizationMonoid R] (f : R[X]) (K L : Type*) [Field K] [Algebra R K]
     [IsFractionRing R K] [PerfectField K] [CommSemiring L] [Algebra R L] [Algebra K L]
@@ -89,8 +97,8 @@ theorem separable_map_radical {R : Type*} [CommRing R] [NormalizationMonoid R]
   have h := hK.map (f := algebraMap K L)
   rwa [Polynomial.map_map, ← IsScalarTower.algebraMap_eq] at h
 
-/-- Over a field, if `q` splits, the degree of the radical of `q` is the number of distinct roots
-of `q`. -/
+/-- Over a field, if {lean}`q` splits, the degree of the radical of {lean}`q` is the number of
+distinct roots of {lean}`q`. -/
 theorem Splits.natDegree_radical_eq_card_roots_toFinset {K : Type*} [Field K] [DecidableEq K]
     {q : K[X]} (hq : q.Splits) : (radical q).natDegree = q.roots.toFinset.card := by
   rcases eq_or_ne q 0 with rfl | hq0
@@ -105,9 +113,10 @@ theorem Splits.natDegree_radical_eq_card_roots_toFinset {K : Type*} [Field K] [D
   rw [← h, Multiset.toFinset_card_of_nodup hnd,
     ← (hq.of_dvd hq0 radical_dvd_self).natDegree_eq_card_roots]
 
-/-- Let `R` be a commutative ring equipped with normalization and unique factorization whose
-fraction field `K` is perfect. If `f : R[X]` splits in a field extension `L` of `K`, the number of
-distinct roots of `f` in `L` is the degree of the radical of `f`. -/
+/-- Let {lean}`R` be a commutative ring equipped with normalization and unique factorization whose
+fraction field {lean}`K` is perfect. If $`f : R[X]` splits in a field extension {lean}`L` of
+{lean}`K`, the number of distinct roots of {lean}`f` in {lean}`L` is the degree of the radical of
+{lean}`f`. -/
 theorem card_roots_toFinset_map_eq_natDegree_radical {R : Type*} [CommRing R]
     [NormalizationMonoid R] [UniqueFactorizationMonoid R] (f : R[X]) (K L : Type*) [Field K]
     [Algebra R K] [IsFractionRing R K] [PerfectField K] [Field L] [Algebra R L] [Algebra K L]
@@ -142,22 +151,22 @@ theorem radical_eq_self_iff {f : k[X]} : radical f = f ↔ f.Monic ∧ Squarefre
   refine ⟨fun h ↦ h ▸ ⟨monic_radical f, squarefree_radical⟩, fun ⟨hm, hf⟩ ↦ ?_⟩
   exact eq_of_monic_of_associated (monic_radical f) hm (radical_associated hf.isRadical hm.ne_zero)
 
-/-- Over a field, the radical of `X - C a` is `X - C a`. -/
+/-- Over a field, the radical of {lean}`X - C a` is {lean}`X - C a`. -/
 @[simp]
 theorem radical_X_sub_C (a : k) : radical (X - C a) = X - C a := by
   rw [radical_of_prime (prime_X_sub_C a), (monic_X_sub_C a).normalize_eq_self]
 
-/-- Over a field, the radical of `X` is `X`. -/
+/-- Over a field, the radical of {name}`X` is {name}`X`. -/
 @[simp]
 theorem radical_X : radical (X : k[X]) = X := by
   simpa using radical_X_sub_C (0 : k)
 
-/-- Over a field, the radical of a positive power of `X - C a` is `X - C a`. -/
+/-- Over a field, the radical of a positive power of {lean}`X - C a` is {lean}`X - C a`. -/
 @[simp]
 theorem radical_X_sub_C_pow (a : k) {n : ℕ} (hn : n ≠ 0) : radical ((X - C a) ^ n) = X - C a := by
   rw [radical_pow_of_prime (prime_X_sub_C a) hn, (monic_X_sub_C a).normalize_eq_self]
 
-/-- Over a field, the radical of a positive power of `X` is `X`. -/
+/-- Over a field, the radical of a positive power of {name}`X` is {name}`X`. -/
 @[simp]
 theorem radical_X_pow {n : ℕ} (hn : n ≠ 0) : radical (X ^ n : k[X]) = X := by
   simpa using radical_X_sub_C_pow (0 : k) hn

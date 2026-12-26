@@ -12,59 +12,69 @@ public import Mathlib.RingTheory.Polynomial.Vieta
 public import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monic polynomial with prescribed power sums
 
-Let `M : ℕ → K` be a sequence in a field of characteristic zero, thought of as the power sums
-`M j = ∑ tʲ` of some unknown points `t`. Newton's identities determine recursively the numbers
+Let $`M : \mathbb{N} \to K` be a sequence in a field of characteristic zero, thought of as the power
+sums $`M(j) = \sum t^j` of some unknown points $`t`. Newton's identities determine recursively the
+numbers
 
-`b₀ = 1`,  `k b_k = ∑_{j=1}^{k} (-1)^(j-1) b_{k-j} M_j`  (`TauCeti.newtonCoeff`),
+$`b_0 = 1`,  $`k b_k = \sum_{j=1}^k (-1)^{j-1} b_{k-j} M_j`  ({forward}`TauCeti.newtonCoeff`),
 
-and hence the monic polynomial `P(X) = Xᵐ - b₁ Xᵐ⁻¹ + ⋯ + (-1)ᵐ bₘ`
-(`TauCeti.newtonPolynomial M m`), built with `TauCeti.Polynomial.monicOfCoeff` from its lower
-coefficients. When `M j` is the `j`-th power sum of a multiset `s`, the `b_k`
-are the elementary symmetric functions of `s` and, for `m = card s`, `P = ∏_{t ∈ s} (X - t)`, so
-the roots of `P` are exactly `s`. Conversely, over an algebraically closed field the roots of `P`,
-counted with multiplicity, have power sums `M j` for `1 ≤ j ≤ m`, whatever `M` is. Thus
-`newtonPolynomial · m` inverts the passage from a multiset of `m` points to its first `m` power
-sums.
+and hence the monic polynomial $`P(X) = X^m - b_1 X^{m-1} + \cdots + (-1)^m b_m`
+({forward}`TauCeti.newtonPolynomial` $`M` $`m`), built with {name}`TauCeti.Polynomial.monicOfCoeff`
+from its lower coefficients. When $`M(j)` is the $`j`-th power sum of a multiset $`s`, the $`b_k`
+are the elementary symmetric functions of $`s` and, for $`m = \operatorname{card} s`,
+$`P = \prod_{t \in s} (X - t)`, so the roots of $`P` are exactly $`s`. Conversely, over an
+algebraically closed field the roots of $`P`, counted with multiplicity, have power sums $`M(j)` for
+$`1 \le j \le m`, whatever $`M` is. Thus {forward}`TauCeti.newtonPolynomial` (with $`m` fixed)
+inverts the passage from a multiset of $`m` points to its first $`m` power sums.
 
-This is how a finite measure that should approximate `m` point masses is assigned its candidate
-points: its first `m` moments are fed into `newtonPolynomial`, whose roots are the candidates.
-Each `b_k` is a polynomial in `M₁, …, M_k`, so it depends continuously on `M`.
+This is how a finite measure that should approximate $`m` point masses is assigned its candidate
+points: its first $`m` moments are fed into
+{forward (full := TauCeti.newtonPolynomial)}`newtonPolynomial`, whose roots are the candidates. Each
+$`b_k` is a polynomial in $`M_1, \ldots, M_k`, so it depends continuously on $`M`.
 
 ## Main definitions
 
-* `TauCeti.newtonCoeff M k`: the `k`-th Newton coefficient `b_k` of the sequence `M`.
-* `TauCeti.newtonPolynomial M m`: the monic polynomial `∑_{j ≤ m} (-1)ʲ b_j Xᵐ⁻ʲ`.
+* {forward}`TauCeti.newtonCoeff` $`M` $`k`: the $`k`-th Newton coefficient $`b_k` of the sequence
+  $`M`.
+* {forward}`TauCeti.newtonPolynomial` $`M` $`m`: the monic polynomial
+  $`\sum_{j \le m} (-1)^j b_j X^{m-j}`.
 
 ## Main results
 
-* `TauCeti.mul_newtonCoeff_eq_sum`: the defining recursion, in the form of
-  `Multiset.mul_esymm_eq_sum`, and `TauCeti.mul_newtonCoeff_eq_sum_Icc` the same recursion
-  indexed by the power sums; `TauCeti.newtonCoeff_one` and `TauCeti.two_mul_newtonCoeff_two` are
-  its first two steps.
-* `TauCeti.newtonCoeff_sum_map_pow`: the Newton coefficients of the power sums of a multiset are
-  its elementary symmetric functions.
-* `TauCeti.newtonCoeff_pow_mul`: scaling `M k` by `cᵏ` scales `b_j` by `cʲ`.
-* `TauCeti.continuous_newtonCoeff`: `b_k` depends continuously on `M`.
-* `TauCeti.newtonCoeff_congr`, `TauCeti.newtonPolynomial_congr`: `b_k` depends only on
-  `M 1, …, M k`, and `newtonPolynomial M m` only on `M 1, …, M m`.
-* `TauCeti.newtonPolynomial_eq_monicOfCoeff`: `newtonPolynomial M m` is the monic polynomial with
-  lower coefficients `(-1)^(m-i) b_{m-i}`, so the `TauCeti.Polynomial.monicOfCoeff` API applies.
-* `TauCeti.monic_newtonPolynomial`, `TauCeti.natDegree_newtonPolynomial`,
-  `TauCeti.coeff_newtonPolynomial_sub`.
-* `TauCeti.roots_newtonPolynomial_sum_map_pow`: the roots of the polynomial built from the power
-  sums of a multiset `s` of cardinality `m` are `s`.
-* `Multiset.eq_of_sum_map_pow_eq`: in a domain of characteristic zero, a multiset of
-  cardinality `m` is determined by its power sums of degrees `1, …, m`.
-* `TauCeti.sum_map_pow_roots_newtonPolynomial`: over an algebraically closed field, the roots of
-  `newtonPolynomial M m` have power sums `M k` for `1 ≤ k ≤ m`.
+* {forward}`TauCeti.mul_newtonCoeff_eq_sum`: the defining recursion, in the form of
+  {name}`Multiset.mul_esymm_eq_sum`, and {forward}`TauCeti.mul_newtonCoeff_eq_sum_Icc` the same
+  recursion indexed by the power sums; {forward}`TauCeti.newtonCoeff_one` and
+  {forward}`TauCeti.two_mul_newtonCoeff_two` are its first two steps.
+* {forward}`TauCeti.newtonCoeff_sum_map_pow`: the Newton coefficients of the power sums of a
+  multiset are its elementary symmetric functions.
+* {forward}`TauCeti.newtonCoeff_pow_mul`: scaling $`M(k)` by $`c^k` scales $`b_j` by $`c^j`.
+* {forward}`TauCeti.continuous_newtonCoeff`: $`b_k` depends continuously on $`M`.
+* {forward}`TauCeti.newtonCoeff_congr`, {forward}`TauCeti.newtonPolynomial_congr`: $`b_k` depends
+  only on $`M 1, \ldots, M k`, and {forward}`TauCeti.newtonPolynomial` $`M` $`m` only on
+  $`M 1, \ldots, M m`.
+* {forward}`TauCeti.newtonPolynomial_eq_monicOfCoeff`: {forward}`TauCeti.newtonPolynomial` $`M` $`m`
+  is the monic polynomial with lower coefficients $`(-1)^{m-i} b_{m-i}`, so the
+  {name}`TauCeti.Polynomial.monicOfCoeff` API applies.
+* {forward}`TauCeti.monic_newtonPolynomial`, {forward}`TauCeti.natDegree_newtonPolynomial`,
+  {forward}`TauCeti.coeff_newtonPolynomial_sub`.
+* {forward}`TauCeti.roots_newtonPolynomial_sum_map_pow`: the roots of the polynomial built from the
+  power sums of a multiset $`s` of cardinality $`m` are $`s`.
+* {forward}`Multiset.eq_of_sum_map_pow_eq`: in a domain of characteristic zero, a multiset of
+  cardinality $`m` is determined by its power sums of degrees $`1, \ldots, m`.
+* {forward}`TauCeti.sum_map_pow_roots_newtonPolynomial`: over an algebraically closed field, the
+  roots of {forward}`TauCeti.newtonPolynomial` $`M` $`m` have power sums $`M(k)` for
+  $`1 \le k \le m`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2.
 -/
 
@@ -78,13 +88,14 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- The **Newton coefficients** of a sequence `M`: `b₀ = 1` and, for `k ≥ 1`,
-`b_k = k⁻¹ * ((-1)^(k+1) ∑_{(i, j) ∈ antidiagonal k, i < k} (-1)ⁱ b_i M_j)`. Whenever `(k : K) ≠ 0`,
-in particular in characteristic zero (`TauCeti.mul_newtonCoeff_eq_sum`), this is the recursion
-`k b_k = ∑_{j=1}^{k} (-1)^(j-1) b_{k-j} M_j`; when the characteristic divides `k`, the inverse is
-`0` and so is `b_k`. When `M j` is the `j`-th power sum of a multiset in characteristic zero, `b_k`
-is its `k`-th elementary symmetric function (`TauCeti.newtonCoeff_sum_map_pow`). The value `M 0`
-is not used. -/
+/-- The *Newton coefficients* of a sequence {lean}`M`: $`b_0 = 1` and, for $`k \ge 1`,
+$`b_k = k^{-1} \left((-1)^{k+1} \sum_{(i, j) \in \operatorname{antidiagonal}(k),\, i < k} (-1)^i b_i M_j\right)`.
+Whenever $`(k : K) \ne 0`, in particular in characteristic zero
+({forward}`TauCeti.mul_newtonCoeff_eq_sum`), this is the recursion
+$`k b_k = \sum_{j=1}^k (-1)^{j-1} b_{k-j} M_j`; when the characteristic divides {lean}`k`, the
+inverse is $`0` and so is $`b_k`. When $`M(j)` is the $`j`-th power sum of a multiset in
+characteristic zero, $`b_k` is its {lean}`k`-th elementary symmetric function
+({forward}`TauCeti.newtonCoeff_sum_map_pow`). The value {lean}`M 0` is not used. -/
 def newtonCoeff (M : ℕ → K) (k : ℕ) : K :=
   if k = 0 then 1 else
     (k : K)⁻¹ * ((-1) ^ (k + 1) *
@@ -103,14 +114,14 @@ theorem newtonCoeff_of_ne_zero (M : ℕ → K) {k : ℕ} (hk : k ≠ 0) :
   rw [newtonCoeff, ite_eq_right_of_eq_false _ _ (eq_false hk),
     sum_attach _ fun a : ℕ × ℕ => (-1) ^ a.1 * newtonCoeff M a.1 * M a.2]
 
-/-- The first Newton coefficient is the first power sum: `b₁ = M₁`. -/
+/-- The first Newton coefficient is the first power sum: $`b_1 = M_1`. -/
 @[simp]
 theorem newtonCoeff_one (M : ℕ → K) : newtonCoeff M 1 = M 1 := by
   rw [newtonCoeff_of_ne_zero M one_ne_zero,
     show ({a ∈ antidiagonal 1 | a.1 < 1} : Finset (ℕ × ℕ)) = {(0, 1)} by decide]
   simp
 
-/-- The Newton coefficient `b_j` depends only on `M 1, …, M j`. -/
+/-- The Newton coefficient $`b_j` depends only on $`M 1, \ldots, M j`. -/
 theorem newtonCoeff_congr {M M' : ℕ → K} {j : ℕ} (h : ∀ k, 0 < k → k ≤ j → M k = M' k) :
     newtonCoeff M j = newtonCoeff M' j := by
   induction j using Nat.strong_induction_on with
@@ -134,14 +145,16 @@ theorem continuous_newtonCoeff [TopologicalSpace K] [IsTopologicalRing K] (k : �
   refine continuous_const.mul (continuous_const.mul (continuous_finsetSum _ fun a ha => ?_))
   exact (continuous_const.mul (ih a.1 (mem_filter.1 ha).2)).mul (continuous_apply a.2)
 
-/-- The polynomial `Xᵐ - b₁ Xᵐ⁻¹ + ⋯ + (-1)ᵐ bₘ` of the Newton coefficients `b_j` of `M`: the
-monic polynomial `TauCeti.Polynomial.monicOfCoeff` of degree `m` whose coefficient of `Xⁱ`, for
-`i < m`, is `(-1)^(m-i) b_{m-i}` (`TauCeti.newtonPolynomial_eq_monicOfCoeff`). -/
+/-- The polynomial $`X^m - b_1 X^{m-1} + \cdots + (-1)^m b_m` of the Newton coefficients $`b_j` of
+{lean}`M`: the monic polynomial {name}`TauCeti.Polynomial.monicOfCoeff` of degree {lean}`m` whose
+coefficient of $`X^i`, for $`i < m`, is $`(-1)^{m-i} b_{m-i}`
+({forward}`TauCeti.newtonPolynomial_eq_monicOfCoeff`). -/
 def newtonPolynomial (M : ℕ → K) (m : ℕ) : K[X] :=
   Polynomial.monicOfCoeff fun i : Fin m => (-1) ^ (m - i) * newtonCoeff M (m - i)
 
-/-- `newtonPolynomial M m` is the monic polynomial of degree `m` whose coefficient of `Xⁱ`, for
-`i < m`, is `(-1)^(m-i) b_{m-i}`, so the `TauCeti.Polynomial.monicOfCoeff` API applies to it. -/
+/-- {lean}`newtonPolynomial M m` is the monic polynomial of degree {lean}`m` whose coefficient of
+$`X^i`, for $`i < m`, is $`(-1)^{m-i} b_{m-i}`, so the {name}`TauCeti.Polynomial.monicOfCoeff` API
+applies to it. -/
 theorem newtonPolynomial_eq_monicOfCoeff (M : ℕ → K) (m : ℕ) :
     newtonPolynomial M m =
       Polynomial.monicOfCoeff fun i : Fin m => (-1) ^ (m - i) * newtonCoeff M (m - i) :=
@@ -165,7 +178,7 @@ theorem coeff_newtonPolynomial_sub (M : ℕ → K) {m j : ℕ} (hj : j ≤ m) :
     (fun i : Fin m => (-1) ^ (m - i) * newtonCoeff M (m - i)) ⟨m - j, by omega⟩
   rwa [Nat.sub_sub_self hj] at h
 
-/-- The polynomial `newtonPolynomial M m` depends only on `M 1, …, M m`. -/
+/-- The polynomial {lean}`newtonPolynomial M m` depends only on $`M 1, \ldots, M m`. -/
 theorem newtonPolynomial_congr {M M' : ℕ → K} {m : ℕ} (h : ∀ k, 0 < k → k ≤ m → M k = M' k) :
     newtonPolynomial M m = newtonPolynomial M' m := by
   simp_rw [newtonPolynomial_eq_monicOfCoeff]
@@ -178,7 +191,7 @@ section CharZero
 variable [CharZero K]
 
 /-- The defining recursion of the Newton coefficients, in the form of Newton's identities
-`Multiset.mul_esymm_eq_sum`. -/
+{name}`Multiset.mul_esymm_eq_sum`. -/
 theorem mul_newtonCoeff_eq_sum (M : ℕ → K) (k : ℕ) :
     k * newtonCoeff M k = (-1) ^ (k + 1) *
       ∑ a ∈ antidiagonal k with a.1 < k, (-1) ^ a.1 * newtonCoeff M a.1 * M a.2 := by
@@ -187,7 +200,7 @@ theorem mul_newtonCoeff_eq_sum (M : ℕ → K) (k : ℕ) :
   rw [newtonCoeff_of_ne_zero M hk, ← mul_assoc, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hk), one_mul]
 
 /-- The defining recursion of the Newton coefficients, indexed by the power sums:
-`k b_k = ∑_{j=1}^{k} (-1)^(j-1) b_{k-j} M_j`. -/
+$`k b_k = \sum_{j=1}^k (-1)^{j-1} b_{k-j} M_j`. -/
 theorem mul_newtonCoeff_eq_sum_Icc (M : ℕ → K) (k : ℕ) :
     k * newtonCoeff M k = ∑ j ∈ Icc 1 k, (-1) ^ (j - 1) * newtonCoeff M (k - j) * M j := by
   rw [mul_newtonCoeff_eq_sum, mul_sum]
@@ -213,16 +226,16 @@ theorem mul_newtonCoeff_eq_sum_Icc (M : ℕ → K) (k : ℕ) :
     rw [← hs]
     ring
 
-/-- **Homogeneity of the Newton coefficients.** Scaling the `k`-th power sum by `cᵏ` scales the
-`j`-th Newton coefficient by `cʲ`: under a change of coordinate `W ↦ c W`, the coefficients of the
-monic polynomial with these power sums are those of the polynomial with roots multiplied by
-`c`. -/
+/-- *Homogeneity of the Newton coefficients.* Scaling the $`k`-th power sum by $`c^k` scales the
+{lean}`j`-th Newton coefficient by $`c^j`: under a change of coordinate $`W \mapsto c W`, the
+coefficients of the monic polynomial with these power sums are those of the polynomial with roots
+multiplied by {lean}`c`. -/
 theorem newtonCoeff_pow_mul (c : K) (M : ℕ → K) (j : ℕ) :
     newtonCoeff (fun k ↦ c ^ k * M k) j = c ^ j * newtonCoeff M j :=
   newton_eq_pow_mul c (newtonCoeff_zero M) (newtonCoeff_zero _)
     (fun i _ ↦ mul_newtonCoeff_eq_sum_Icc M i) (fun i _ ↦ mul_newtonCoeff_eq_sum_Icc _ i)
 
-/-- Newton's recursion at `k = 2`: `2 b₂ = b₁ M₁ - M₂`. -/
+/-- Newton's recursion at $`k = 2`: $`2 b_2 = b_1 M_1 - M_2`. -/
 theorem two_mul_newtonCoeff_two (M : ℕ → K) :
     2 * newtonCoeff M 2 = newtonCoeff M 1 * M 1 - M 2 := by
   have h := mul_newtonCoeff_eq_sum M 2
@@ -245,8 +258,8 @@ theorem newtonCoeff_sum_map_pow (s : Multiset K) (k : ℕ) :
   congr 1
   exact sum_congr rfl fun a ha => by rw [ih a.1 (mem_filter.1 ha).2]
 
-/-- The polynomial built from the power sums of a multiset `s`, of degree `card s`, is
-`∏_{t ∈ s} (X - t)`. -/
+/-- The polynomial built from the power sums of a multiset {lean}`s`, of degree
+$`\operatorname{card} s`, is $`\prod_{t \in s} (X - t)`. -/
 @[simp]
 theorem newtonPolynomial_sum_map_pow (s : Multiset K) :
     newtonPolynomial (fun j => (s.map (· ^ j)).sum) (Multiset.card s) =
@@ -259,14 +272,14 @@ theorem newtonPolynomial_sum_map_pow (s : Multiset K) :
   funext i
   rw [Multiset.prod_X_sub_C_coeff s i.isLt.le, newtonCoeff_sum_map_pow]
 
-/-- The roots of the polynomial built from the power sums of a multiset `s`, of degree `card s`,
-are the elements of `s`, with their multiplicities. -/
+/-- The roots of the polynomial built from the power sums of a multiset {lean}`s`, of degree
+$`\operatorname{card} s`, are the elements of {lean}`s`, with their multiplicities. -/
 theorem roots_newtonPolynomial_sum_map_pow (s : Multiset K) :
     (newtonPolynomial (fun j => (s.map (· ^ j)).sum) (Multiset.card s)).roots = s := by
   rw [newtonPolynomial_sum_map_pow, roots_multiset_prod_X_sub_C]
 
-/-- In a domain of characteristic zero, two multisets of the same cardinality `m` whose power sums
-`(s.map (· ^ k)).sum` agree for `1 ≤ k ≤ m` are equal. -/
+/-- In a domain of characteristic zero, two multisets of the same cardinality $`m` whose power sums
+{lean}`fun k : ℕ => (s.map (· ^ k)).sum` agree for $`1 \le k \le m` are equal. -/
 theorem _root_.Multiset.eq_of_sum_map_pow_eq {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     {s t : Multiset R} (hcard : Multiset.card s = Multiset.card t)
     (h : ∀ k, 0 < k → k ≤ Multiset.card s → (s.map (· ^ k)).sum = (t.map (· ^ k)).sum) :
@@ -283,7 +296,7 @@ theorem _root_.Multiset.eq_of_sum_map_pow_eq {R : Type*} [CommRing R] [IsDomain 
     ← roots_newtonPolynomial_sum_map_pow (t.map _), Multiset.card_map, Multiset.card_map, ← hcard]
   exact congrArg _ (newtonPolynomial_congr fun k hk hks => by rw [hmap, hmap, h k hk hks])
 
-/-- The Newton coefficients `b₀, …, bₘ` determine `M₁, …, Mₘ`. -/
+/-- The Newton coefficients $`b_0, \ldots, b_m` determine $`M_1, \ldots, M_m`. -/
 theorem eq_of_forall_newtonCoeff_eq {M M' : ℕ → K} {m : ℕ}
     (h : ∀ j ≤ m, newtonCoeff M j = newtonCoeff M' j) {k : ℕ} (hk₀ : 0 < k) (hk : k ≤ m) :
     M k = M' k := by
@@ -324,7 +337,7 @@ theorem card_roots_newtonPolynomial (M : ℕ → K) (m : ℕ) :
 
 omit [CharZero K] in
 /-- Over an algebraically closed field, the elementary symmetric functions of the roots of
-`newtonPolynomial M m` are its Newton coefficients. -/
+{lean}`newtonPolynomial M m` are its Newton coefficients. -/
 theorem esymm_roots_newtonPolynomial (M : ℕ → K) {m j : ℕ} (hj : j ≤ m) :
     (newtonPolynomial M m).roots.esymm j = newtonCoeff M j := by
   have hprod := prod_multiset_X_sub_C_of_monic_of_roots_card_eq (monic_newtonPolynomial M m)
@@ -335,8 +348,8 @@ theorem esymm_roots_newtonPolynomial (M : ℕ → K) {m j : ℕ} (hj : j ≤ m) 
     Nat.sub_sub_self hj] at h
   exact (mul_right_injective₀ (pow_ne_zero j (neg_ne_zero.2 one_ne_zero))) h.symm
 
-/-- Over an algebraically closed field, the roots of `newtonPolynomial M m`, counted with
-multiplicity, have power sums `M k` for `1 ≤ k ≤ m`. -/
+/-- Over an algebraically closed field, the roots of {lean}`newtonPolynomial M m`, counted with
+multiplicity, have power sums {lean}`M k` for $`1 \le k \le m`. -/
 theorem sum_map_pow_roots_newtonPolynomial (M : ℕ → K) {m k : ℕ} (hk₀ : 0 < k) (hk : k ≤ m) :
     ((newtonPolynomial M m).roots.map (· ^ k)).sum = M k :=
   eq_of_forall_newtonCoeff_eq (M := fun j => ((newtonPolynomial M m).roots.map (· ^ j)).sum)

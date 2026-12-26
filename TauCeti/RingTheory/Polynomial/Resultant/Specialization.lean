@@ -11,44 +11,50 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 import TauCeti.Algebra.Polynomial.Homogenize.Evaluation
 import TauCeti.RingTheory.Polynomial.Resultant.BinaryForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of resultants under specialization
 
-For polynomials `f` and `g` over a commutative ring `A`, of degrees at most `m` and `n` with
-`m + n ≥ 1`, and a ring homomorphism `φ : A →+* K` into an algebraically closed field,
-`φ (Res_{m,n}(f, g)) = 0` exactly when either the coefficients of `f` at `m` and of `g` at `n`
-both vanish under `φ`, or the specialized polynomials `f.map φ` and `g.map φ` have a common root
-in `K`. At the actual degrees `m = deg f` and `n = deg g` the two coefficients are the leading
-coefficients. This is the form in which resultants eliminate a variable: with `φ` the evaluation
-of the remaining variables at a point, it is the extension theorem for two polynomials.
+For polynomials $`f` and $`g` over a commutative ring $`A`, of degrees at most $`m` and $`n` with
+$`m + n \ge 1`, and a ring homomorphism $`\varphi` from $`A` to $`K` into an algebraically closed
+field, $`\varphi (\operatorname{Res}_{m,n}(f, g)) = 0` exactly when either the coefficients of $`f`
+at $`m` and of $`g` at $`n` both vanish under $`\varphi`, or the specialized polynomials $`f` mapped
+along $`\varphi` by {name}`Polynomial.map` and $`g` mapped along $`\varphi` by
+{name}`Polynomial.map` have a common root in $`K`. At the actual degrees $`m = \deg f` and
+$`n = \deg g` the two coefficients are the leading coefficients. This is the form in which
+resultants eliminate a variable: with $`\varphi` the evaluation of the remaining variables at a
+point, it is the extension theorem for two polynomials.
 
 ## Main results
 
-* `Polynomial.resultant_eq_zero_iff_of_isAlgClosed`: over an algebraically closed field,
-  `Res_{m,n}(f, g) = 0` if and only if `f.coeff m = g.coeff n = 0` or `f` and `g` have a common
+* {forward}`Polynomial.resultant_eq_zero_iff_of_isAlgClosed`: over an algebraically closed field,
+  $`\operatorname{Res}_{m,n}(f, g) = 0` if and only if
+  $`\operatorname{coeff}(f, m) = \operatorname{coeff}(g, n) = 0` or $`f` and $`g` have a common
   root.
-* `Polynomial.map_resultant_eq_zero_iff`: the same criterion after a specialization
-  `φ : A →+* K` into an algebraically closed field.
-* `MvPolynomial.eval_resultant_finSuccEquiv_eq_zero_iff`: the extension theorem. For
-  multivariate polynomials `f`, `g` over an algebraically closed field, viewed as polynomials in
-  the variable `x₀` by `MvPolynomial.finSuccEquiv`, one of them of positive degree in `x₀`, their
-  resultant in `x₀` vanishes at a point `c` exactly when both leading coefficients in `x₀` vanish
-  at `c` or `f` and `g` have a common zero `(a, c)`.
+* {forward}`Polynomial.map_resultant_eq_zero_iff`: the same criterion after a specialization
+  $`\varphi` from $`A` to $`K` into an algebraically closed field.
+* {forward}`MvPolynomial.eval_resultant_finSuccEquiv_eq_zero_iff`: the extension theorem. For
+  multivariate polynomials $`f`, $`g` over an algebraically closed field, viewed as polynomials in
+  the variable $`x_0` by {name}`MvPolynomial.finSuccEquiv`, one of them of positive degree in
+  $`x_0`, their resultant in $`x_0` vanishes at a point $`c` exactly when both leading coefficients
+  in $`x_0` vanish at $`c` or $`f` and $`g` have a common zero $`(a, c)`.
 
-The formal degrees matter in two ways. Without `deg f ≤ m` the criterion fails, because
-`Res_{m,n}` only reads the coefficients of `f` up to index `m`. And at `m = n = 0` the resultant
-is `1`, while both coefficients at `0` may vanish.
+The formal degrees matter in two ways. Without $`\deg f \le m` the criterion fails, because
+$`\operatorname{Res}_{m,n}` only reads the coefficients of $`f` up to index $`m`. And at
+$`m = n = 0` the resultant is $`1`, while both coefficients at $`0` may vanish.
 
 Over an algebraically closed field the criterion is the one for binary forms,
-`MvPolynomial.IsHomogeneous.binaryResultant_eq_zero_iff`, applied to the homogenizations of `f`
-and `g` in degrees `m` and `n` through `Polynomial.binaryResultant_homogenize`: the common zero
-at infinity `[1 : 0]` is the vanishing of both coefficients at the formal degrees, and a common
-zero `[a : 1]` is a common root `a`.
+{name}`MvPolynomial.IsHomogeneous.binaryResultant_eq_zero_iff`, applied to the homogenizations of
+$`f` and $`g` in degrees $`m` and $`n` through {name}`Polynomial.binaryResultant_homogenize`: the
+common zero at infinity $`[1 : 0]` is the vanishing of both coefficients at the formal degrees, and
+a common zero $`[a : 1]` is a common root $`a`.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Springer, 2015,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, 4th ed., Springer, 2015,
   Chapter 3, §6, Proposition 6, p. 167, and Corollary 7, p. 168.
 -/
 
@@ -58,9 +64,10 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- Over an algebraically closed field, for `deg f ≤ m` and `deg g ≤ n` with `m + n ≥ 1`, the
-resultant `Res_{m,n}(f, g)` vanishes if and only if the coefficients of `f` at `m` and of `g` at
-`n` both vanish, or `f` and `g` have a common root. -/
+/-- Over an algebraically closed field, for $`\deg f \le m` and $`\deg g \le n` with $`m + n \ge 1`,
+the resultant $`\operatorname{Res}_{m,n}(f, g)` vanishes if and only if the coefficients of
+{lean}`f` at {lean}`m` and of {lean}`g` at {lean}`n` both vanish, or {lean}`f` and {lean}`g` have a
+common root. -/
 theorem resultant_eq_zero_iff_of_isAlgClosed {f g : K[X]} {m n : ℕ} (hf : f.natDegree ≤ m)
     (hg : g.natDegree ≤ n) (hmn : 0 < m ∨ 0 < n) :
     resultant f g m n = 0 ↔
@@ -86,11 +93,11 @@ theorem resultant_eq_zero_iff_of_isAlgClosed {f g : K[X]} {m n : ℕ} (hf : f.na
       · rw [aeval_homogenize hg _ (by simp)]
         simp [hga]
 
-/-- **Resultants under specialization.** For `f, g` over a commutative ring `A` with
-`deg f ≤ m` and `deg g ≤ n`, `m + n ≥ 1`, and a ring homomorphism `φ : A →+* K` into an
-algebraically closed field, `φ (Res_{m,n}(f, g)) = 0` if and only if the coefficients of `f` at
-`m` and of `g` at `n` both vanish under `φ`, or the specialized polynomials have a common root in
-`K`. -/
+/-- *Resultants under specialization.* For $`f, g` over a commutative ring {lean}`A` with
+$`\deg f \le m` and $`\deg g \le n`, $`m + n \ge 1`, and a ring homomorphism {lean}`φ : A →+* K`
+into an algebraically closed field, $`\varphi (\operatorname{Res}_{m,n}(f, g)) = 0` if and only if
+the coefficients of {lean}`f` at {lean}`m` and of {lean}`g` at {lean}`n` both vanish under
+{lean}`φ`, or the specialized polynomials have a common root in {lean}`K`. -/
 theorem map_resultant_eq_zero_iff {A : Type*} [CommRing A] (φ : A →+* K) {f g : A[X]} {m n : ℕ}
     (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n) (hmn : 0 < m ∨ 0 < n) :
     φ (resultant f g m n) = 0 ↔
@@ -107,10 +114,11 @@ open Polynomial
 
 variable {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}
 
-/-- **The extension theorem for two polynomials.** Over an algebraically closed field, view
-`f, g ∈ K[x₀, …, xₙ]` as polynomials in `x₀` by `MvPolynomial.finSuccEquiv`, and suppose one of
-them has positive degree in `x₀`. Their resultant in `x₀` vanishes at `c ∈ Kⁿ` if and only if
-both leading coefficients in `x₀` vanish at `c`, or `f` and `g` have a common zero `(a, c)`. -/
+/-- *The extension theorem for two polynomials.* Over an algebraically closed field, view
+$`f, g \in K[x_0, \ldots, x_n]` as polynomials in $`x_0` by {name}`MvPolynomial.finSuccEquiv`, and
+suppose one of them has positive degree in $`x_0`. Their resultant in $`x_0` vanishes at
+$`c \in K^n` if and only if both leading coefficients in $`x_0` vanish at {lean}`c`, or {lean}`f`
+and {lean}`g` have a common zero $`(a, c)`. -/
 theorem eval_resultant_finSuccEquiv_eq_zero_iff {f g : MvPolynomial (Fin (n + 1)) K}
     (hfg : 0 < f.degreeOf 0 ∨ 0 < g.degreeOf 0) (c : Fin n → K) :
     eval c (resultant (finSuccEquiv K n f) (finSuccEquiv K n g)) = 0 ↔

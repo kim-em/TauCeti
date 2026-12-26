@@ -17,38 +17,39 @@ set_option doc.verso true
 # Evaluating Dickson polynomials
 
 Dickson polynomials of the first kind express the power sums of two elements with prescribed
-product: if $`x \cdot y = a`, then `(dickson 1 a n).eval (x + y) = x ^ n + y ^ n`.
+product: if $`x \cdot y = a`, then $`\operatorname{dickson}(1, a, n)(x + y) = x^n + y^n`.
 
 The Eichler–Selberg weights $`P_k(t, a)`, defined by
 $`\sum_{k \ge 2} P_k(t, a) x^{k - 2} = (1 - t x + a x^2)^{-1}`, are the Dickson values
-`(dickson 2 a (k - 2)).eval t`, so no new polynomial family is introduced for them. This file proves
-the generating function and the closed forms the trace formula consumes. The central one is the
-evaluation at a sum $`x + y` with $`x \cdot y = a`: when $`t` and $`a` are the trace and determinant
-of a $`2 \times 2` matrix with eigenvalues $`x` and $`y`, the weight $`P_{n+2}(t, a)` is the trace
-of the matrix on homogeneous polynomials of degree $`n`.
+$`\operatorname{dickson}(2, a, k - 2)(t)`, so no new polynomial family is introduced for them. This
+file proves the generating function and the closed forms the trace formula consumes. The central one
+is the evaluation at a sum $`x + y` with $`x \cdot y = a`: when $`t` and $`a` are the trace and
+determinant of a $`2 \times 2` matrix with eigenvalues $`x` and $`y`, the weight $`P_{n+2}(t, a)` is
+the trace of the matrix on homogeneous polynomials of degree $`n`.
 
 ## Main results
 
 * {forward}`Polynomial.dickson_one_eval_add`: if $`x \cdot y = a`, then
-  `(dickson 1 a n).eval (x + y) = x ^ n + y ^ n`.
+  $`\operatorname{dickson}(1, a, n)(x + y) = x^n + y^n`.
 * {forward}`Polynomial.natDegree_dickson_le`, {forward}`Polynomial.coeff_dickson_self`:
   $`\operatorname{dickson}(k, a, n)` has degree at most $`n`, and for $`n \ne 0` its coefficient of
   $`X^n` is $`1`.
 * {forward}`Polynomial.dickson_two_eval_add`: if $`x \cdot y = a`, then
-  `(dickson 2 a n).eval (x + y) = ∑ i ∈ range (n + 1), x ^ i * y ^ (n - i)`.
+  $`\operatorname{dickson}(2, a, n)(x + y) = \sum_{i = 0}^{n} x^i y^{n - i}`.
 * {forward}`Polynomial.dickson_two_eval_add_mul_sub`: if $`x \cdot y = a`, then
-  `(dickson 2 a n).eval (x + y) * (x - y) = x ^ (n + 1) - y ^ (n + 1)`, the quotient formula with
-  the division cleared.
+  $`\operatorname{dickson}(2, a, n)(x + y) \cdot (x - y) = x^{n+1} - y^{n+1}`, the quotient formula
+  with the division cleared.
 * {forward}`Polynomial.dickson_two_sq_eval_two_mul`:
-  `(dickson 2 (x ^ 2) n).eval (2 * x) = (n + 1) * x ^ n`, the repeated-root case $`t^2 = 4 a`, where
-  the quotient formula says nothing.
+  $`\operatorname{dickson}(2, x^2, n)(2 x) = (n + 1) x^n`, the repeated-root case $`t^2 = 4 a`,
+  where the quotient formula says nothing.
 * {forward}`Polynomial.dickson_sq_mul_eval_mul`: for every kind $`k`,
-  `(dickson k (s ^ 2 * a) n).eval (s * t) = s ^ n * (dickson k a n).eval t`.
+  $`\operatorname{dickson}(k, s^2 a, n)(s t) = s^n \operatorname{dickson}(k, a, n)(t)`.
 * {forward}`Polynomial.dickson_two_sq_eval_mul`:
-  `(dickson 2 (s ^ 2) n).eval (s * t) = s ^ n * (Chebyshev.S R n).eval t`, the division-free form
-  of `P_k(t, s²) = s ^ (k - 2) * U_{k-2}(t / (2 s))`.
+  $`\operatorname{dickson}(2, s^2, n)(s t) = s^n S_n(t)`, where $`S_n` is
+  {name}`Polynomial.Chebyshev.S`, the division-free form of
+  $`P_k(t, s^2) = s^{k - 2} U_{k-2}(t / (2 s))`.
 * {forward}`Polynomial.mk_dickson_two_eval_mul_one_sub_add_eq_one`: the generating function
-  `(∑ₙ (dickson 2 a n).eval t * Xⁿ) * (1 - t X + a X²) = 1`.
+  $`\left(\sum_n \operatorname{dickson}(2, a, n)(t) X^n\right) (1 - t X + a X^2) = 1`.
 * {forward}`Polynomial.dickson_two_eval_zero_two_mul`,
   {forward}`Polynomial.dickson_eval_one_add_three`,
   {forward}`Polynomial.dickson_eval_neg_one_add_three`: the weights $`P_{n+2}(t, 1)` at the traces
@@ -61,11 +62,11 @@ of the matrix on homogeneous polynomials of degree $`n`.
   $`E_j = \operatorname{dickson}(2, e, j)`, which inverts
   $`E_n = X^n - (n - 1) e X^{n - 2} + \cdots` for $`n \ge 2`.
 * {forward}`TauCeti.iterate_eval_dickson`: for every kind $`k`, iterating
-  $`(x, y) \mapsto (y, t y - a x)` steps the values `E_j = (dickson k a j).eval t` from
+  $`(x, y) \mapsto (y, t y - a x)` steps the values $`E_j = \operatorname{dickson}(k, a, j)(t)` from
   $`(E_j, E_{j+1})` to $`(E_{j+m}, E_{j+m+1})`.
 * {forward}`TauCeti.dickson_eval_intCast`: for every kind $`k`, at integers $`a` and $`t`,
-  `(dickson k a m).eval t` is the image of the integer that $`m` such steps compute from
-  $`(3 - k, t)`, which the kernel can evaluate.
+  $`\operatorname{dickson}(k, a, m)(t)` is the image of the integer that $`m` such steps compute
+  from $`(3 - k, t)`, which the kernel can evaluate.
 
 ## References
 
@@ -131,8 +132,10 @@ When {lean}`x` and {lean}`y` are the eigenvalues of a $`2 \times 2` matrix, $`x 
 $`x \cdot y` are its trace and determinant, and the right side is the trace of the matrix on
 homogeneous polynomials of degree {lean}`n`; this is how the Eichler–Selberg weights enter as
 traces. The right side is the value of the complete homogeneous symmetric polynomial
-`MvPolynomial.hsymm` at {lean}`![x, y]`, as computed by `TauCeti.eval_hsymm_fin_two`. Compare
-{name}`dickson_one_eval_add`, the first-kind analogue, where the value is the power sum
+{name (scope := "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs")}`MvPolynomial.hsymm` at
+{lean}`![x, y]`, as computed by
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic")}`TauCeti.eval_hsymm_fin_two`.
+Compare {name}`dickson_one_eval_add`, the first-kind analogue, where the value is the power sum
 $`x^n + y^n`. -/
 theorem dickson_two_eval_add {x y a : R} (h : x * y = a) (n : ℕ) :
     (dickson 2 a n).eval (x + y) = ∑ i ∈ range (n + 1), x ^ i * y ^ (n - i) := by
@@ -167,7 +170,7 @@ theorem dickson_two_eval_add_eq_div {K : Type*} [Field K] {x y a : K} (h : x * y
 $`t = 2 \cdot x` with parameter $`a = x^2`, where $`X^2 - t X + a = (X - x)^2` has the repeated root
 {lean}`x`.
 
-These are the $`t^2 = 4 a` terms `P_k(2 x, x²) = (k - 1) * x ^ (k - 2)` of the Eichler–Selberg trace
+These are the $`t^2 = 4 a` terms $`P_k(2 x, x^2) = (k - 1) x^{k - 2}` of the Eichler–Selberg trace
 formula, where {name}`dickson_two_eval_add_mul_sub` degenerates to $`0 = 0`. The other sign,
 $`t = -2 \cdot x`, is the case $`-x`, since $`(-x)^2 = x^2`. -/
 @[simp]
@@ -203,7 +206,7 @@ theorem dickson_eval_neg (k : ℕ) (a t : R) (n : ℕ) :
 polynomial*.
 
 Since {lean}`Chebyshev.S R n` is $`U_n(X / 2)`, this is the division-free form of the identity
-`P_k(t, s²) = s ^ (k - 2) * U_{k-2}(t / (2 s))` relating the Eichler–Selberg weights to the
+$`P_k(t, s^2) = s^{k - 2} U_{k-2}(t / (2 s))` relating the Eichler–Selberg weights to the
 Chebyshev polynomials of the second kind; at $`s = 1` it is Mathlib's
 {name}`dickson_two_one_eq_chebyshev_S` evaluated at {lean}`t`. For {name}`Chebyshev.U` itself take
 $`2 \cdot t` for {lean}`t`: {name}`Chebyshev.S_comp_two_mul_X` and {name}`eval_comp` turn
@@ -215,11 +218,13 @@ theorem dickson_two_sq_eval_mul (s t : R) (n : ℕ) :
   rw [← mul_one (s ^ 2), dickson_sq_mul_eval_mul, dickson_two_one_eq_chebyshev_S]
 
 /-- *The generating function of the Dickson values*:
-`(∑ₙ (dickson 2 a n).eval t * Xⁿ) * (1 - t X + a X²) = 1` in `R⟦X⟧`.
+$`\left(\sum_n \operatorname{dickson}(2, a, n)(t) X^n\right) (1 - t X + a X^2) = 1` in
+$`R[\![X]\!]`.
 
-This identifies the Eichler–Selberg weights with the Dickson values in any commutative ring, with
-no inverse taken. Over a field, `PowerSeries.eq_inv_iff_mul_eq_one`
-turns it into `PowerSeries.mk (fun n ↦ (dickson 2 a n).eval t) = (1 - C t * X + C a * X ^ 2)⁻¹`. -/
+This identifies the Eichler–Selberg weights with the Dickson values in any commutative ring, with no
+inverse taken. Over a field,
+{name (scope := "Mathlib.RingTheory.PowerSeries.Inverse")}`PowerSeries.eq_inv_iff_mul_eq_one` turns
+it into $`\sum_n \operatorname{dickson}(2, a, n)(t) X^n = (1 - t X + a X^2)^{-1}`. -/
 theorem mk_dickson_two_eval_mul_one_sub_add_eq_one (t a : R) :
     (PowerSeries.mk fun n ↦ (dickson 2 a n).eval t) *
       (1 - PowerSeries.C t * PowerSeries.X + PowerSeries.C a * PowerSeries.X ^ 2) = 1 := by
@@ -229,11 +234,13 @@ theorem mk_dickson_two_eval_mul_one_sub_add_eq_one (t a : R) :
 
 /-! ### The weights at the traces $`0` and $`\pm1`
 
-The elliptic elements `S = !![0, -1; 1, 0]`, `U = !![1, -1; 1, 0]` and `U² = !![0, -1; 1, -1]` of
-$`\operatorname{SL}(2, \mathbb{Z})` have traces $`0`, $`1` and $`-1`, so their traces on binary
-forms of degree $`n` are the weights $`P_{n+2}(0, 1)`, $`P_{n+2}(1, 1)` and $`P_{n+2}(-1, 1)`. With
-parameter $`1` the recurrence makes these periodic in $`n`; at $`t = \pm1` only the recurrence is
-used, so the periods hold for the values `(dickson k 1 n).eval (±1)` of every kind $`k`. -/
+The elliptic elements $`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`,
+$`U = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}` and
+$`U^2 = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}` of $`\operatorname{SL}(2, \mathbb{Z})` have
+traces $`0`, $`1` and $`-1`, so their traces on binary forms of degree $`n` are the weights
+$`P_{n+2}(0, 1)`, $`P_{n+2}(1, 1)` and $`P_{n+2}(-1, 1)`. With parameter $`1` the recurrence makes
+these periodic in $`n`; at $`t = \pm1` only the recurrence is used, so the periods hold for the
+values $`\operatorname{dickson}(k, 1, n)(\pm 1)` of every kind $`k`. -/
 
 /-- $`P_{2m+2}(0, a) = (-a)^m`. -/
 @[simp]
@@ -296,7 +303,7 @@ private def dicksonTwoCoeff (n i : ℕ) : ℤ :=
   n.choose i - n.choose (n + 1 - i)
 
 /-- The term $`e^i E_{n-2i}` of {forward}`X_pow_eq_sum_dickson_two`, extended by $`0` past
-`2 i = n`. -/
+$`2 i = n`. -/
 private noncomputable def dicksonTwoTerm (e : R) (n i : ℕ) : R[X] :=
   if n < 2 * i then 0 else C (e ^ i) * dickson 2 e (n - 2 * i)
 
@@ -308,7 +315,7 @@ private theorem dicksonTwoCoeff_add_one {n i : ℕ} (hi : i ≤ n) :
   exact Nat.choose_succ_succ_sub_choose_succ_sub hi
 
 /-- Multiplying by {name}`X` raises the terms: $`X E_0 = E_1`, and $`X E_m = E_{m+1} + e E_{m-1}`
-for $`m \ge 1`. At `2 i = n + 1` this fails, as $`E_{n-2i}` is then the $`0` past the end. -/
+for $`m \ge 1`. At $`2 i = n + 1` this fails, as $`E_{n-2i}` is then the $`0` past the end. -/
 private theorem X_mul_dicksonTwoTerm (e : R) {n i : ℕ} (hi : 2 * i ≠ n + 1) :
     X * dicksonTwoTerm e n i = dicksonTwoTerm e (n + 1) i + dicksonTwoTerm e (n + 1) (i + 1) := by
   rcases lt_trichotomy n (2 * i) with h | rfl | h
@@ -329,7 +336,7 @@ private theorem X_mul_dicksonTwoTerm (e : R) {n i : ℕ} (hi : 2 * i ≠ n + 1) 
 /-- *Powers of {name}`X` in terms of the Dickson polynomials of the second kind*:
 $`X^n = \sum_{2i \le n} (C(n, i) - C(n, i - 1)) e^i E_{n-2i}` for
 $`E_j = \operatorname{dickson}(2, e, j)`, which inverts $`E_n = X^n - (n - 1) e X^{n - 2} + \cdots`
-for $`n \ge 2`. The subtracted coefficient is written `n.choose (n + 1 - i)`: by symmetry it is
+for $`n \ge 2`. The subtracted coefficient is written $`C(n, n + 1 - i)`: by symmetry it is
 $`C(n, i - 1)` for $`i \ge 1`, and it is $`0` at $`i = 0`. -/
 theorem X_pow_eq_sum_dickson_two (e : R) (n : ℕ) :
     (X : R[X]) ^ n = ∑ i ∈ range (n / 2 + 1),
@@ -384,7 +391,7 @@ theorem X_pow_eq_sum_dickson_two (e : R) (n : ℕ) :
 
 /-- *The Dickson values follow their recurrence*: for every kind {lean}`k`, the update
 $`(x, y) \mapsto (y, t y - a x)`, iterated {lean}`m` times, takes $`(E_j, E_{j+1})` to
-$`(E_{j+m}, E_{j+m+1})`, where `E_j = (dickson k a j).eval t`. -/
+$`(E_{j+m}, E_{j+m+1})`, where $`E_j = \operatorname{dickson}(k, a, j)(t)`. -/
 theorem iterate_eval_dickson (k : ℕ) (a t : R) (m j : ℕ) :
     (fun p : R × R ↦ (p.2, t * p.2 - a * p.1))^[m]
         ((dickson k a j).eval t, (dickson k a (j + 1)).eval t) =

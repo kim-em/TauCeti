@@ -12,97 +12,108 @@ import Mathlib.Analysis.Normed.Ring.Finite
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import TauCeti.Analysis.Normed.Field.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series on an open disc
 
-A power series `f = ∑ aₙ Xⁿ` over a normed ring lies *on the open disc* of radius `R₀` when it is
-restricted at every radius `0 < r < R₀`, that is, `‖aₙ‖ rⁿ → 0` for each such `r`. No condition
-is imposed on the boundary circle `‖x‖ = R₀`: over a complete ultrametric ring such a series can
-be summed at every `x` with `‖x‖ < R₀`, being restricted at a radius strictly between `‖x‖`
-and `R₀`. These series form the coefficient algebra of analytic functions on an open disc. They
-sit between the series restricted at the radius `R₀` and the entire series: a series restricted
-at `R₀` lies on the open disc of radius `R₀` (`PowerSeries.IsRestricted.onOpenDisc`), and a
-series is entire exactly when it lies on every open disc
-(`PowerSeries.isEntire_iff_forall_onOpenDisc`). Mathlib's `FormalMultilinearSeries.radius`
+A power series $`f = \sum a_n X^n` over a normed ring lies _on the open disc_ of radius $`R_0` when
+it is restricted at every radius $`0 < r < R_0`, that is, $`\|a_n\| r^n \to 0` for each such $`r`.
+No condition is imposed on the boundary circle $`\|x\| = R_0`: over a complete ultrametric ring such
+a series can be summed at every $`x` with $`\|x\| < R_0`, being restricted at a radius strictly
+between $`\|x\|` and $`R_0`. These series form the coefficient algebra of analytic functions on an
+open disc. They sit between the series restricted at the radius $`R_0` and the entire series: a
+series restricted at $`R_0` lies on the open disc of radius $`R_0`
+({forward}`PowerSeries.IsRestricted.onOpenDisc`), and a series is entire exactly when it lies on
+every open disc ({forward}`PowerSeries.isEntire_iff_forall_onOpenDisc`). Mathlib's
+{name (scope := "Mathlib.Analysis.Analytic.ConvergenceRadius")}`FormalMultilinearSeries.radius`
 measures the same growth for series of multilinear maps over a nontrivially normed field; here the
 coefficients lie in an arbitrary normed ring, which may have nilpotents, and the series are native
 power series carrying the restricted-series API.
 
-The condition can equivalently be tested along any family of radii below `R₀` tending to `R₀`
-(`PowerSeries.onOpenDisc_iff_of_tendsto`), for instance along a sequence, and it amounts to
+The condition can equivalently be tested along any family of radii below $`R_0` tending to $`R_0`
+({forward}`PowerSeries.onOpenDisc_iff_of_tendsto`), for instance along a sequence, and it amounts to
 bounded weighted coefficient norms at every smaller radius
-(`PowerSeries.onOpenDisc_iff_forall_hasGaussNorm`). In particular, a series with bounded
-coefficients lies on the open unit disc (`PowerSeries.onOpenDisc_of_bddAbove_norm_coeff`); this is
-the inclusion of bounded-coefficient series into the open unit-disc algebra used in Iwasawa theory.
+({forward}`PowerSeries.onOpenDisc_iff_forall_hasGaussNorm`). In particular, a series with bounded
+coefficients lies on the open unit disc ({forward}`PowerSeries.onOpenDisc_of_bddAbove_norm_coeff`);
+this is the inclusion of bounded-coefficient series into the open unit-disc algebra used in Iwasawa
+theory.
 
 No ultrametric hypothesis is needed for the algebraic structure: products and Hasse derivatives
 only lose an arbitrarily small amount of radius, which the open condition absorbs. Thus over any
-normed ring the series on the open disc of radius `R₀` form a subring
+normed ring the series on the open disc of radius $`R_0` form a subring
 `PowerSeries.OnOpenDisc.subring R R₀`, stable under Hasse derivatives and bounded coefficient
 maps.
 
-The geometric series `∑ aⁿ Xⁿ` lies on the open disc of radius `‖a‖⁻¹`
-(`PowerSeries.onOpenDisc_mk_pow`), but for `a ≠ 0` and a multiplicative norm it is not
-restricted at that radius (`TauCeti.PowerSeries.not_isRestricted_mk_pow`). Similarly,
-over a nontrivial normed ring, `∑ Xⁿ` lies on the open unit disc without being restricted at the
-radius `1`
-(`PowerSeries.onOpenDisc_mk_one`, `TauCeti.PowerSeries.not_isRestricted_mk_one`). The series
-`(1 + X)⁻¹ = ∑ (-1)ⁿ Xⁿ` lies on the open unit disc (`PowerSeries.onOpenDisc_mk_neg_one_pow`), so
-`1 + X` is a unit there (`TauCeti.PowerSeries.OnOpenDisc.invOneAddX`). Over a normed
-field of characteristic zero, the logarithm series `log (1 + X) = ∑ (-1) ^ (n + 1) Xⁿ / n` lies
-on the open unit disc (`PowerSeries.onOpenDisc_log`).
+The geometric series $`\sum a^n X^n` lies on the open disc of radius $`\|a\|^{-1}`
+({forward}`PowerSeries.onOpenDisc_mk_pow`), but for $`a \ne 0` and a multiplicative norm it is not
+restricted at that radius ({name}`TauCeti.PowerSeries.not_isRestricted_mk_pow`). Similarly, over a
+nontrivial normed ring, $`\sum X^n` lies on the open unit disc without being restricted at the
+radius $`1` ({forward}`PowerSeries.onOpenDisc_mk_one`,
+{name}`TauCeti.PowerSeries.not_isRestricted_mk_one`). The series $`(1 + X)^{-1} = \sum (-1)^n X^n`
+lies on the open unit disc ({forward}`PowerSeries.onOpenDisc_mk_neg_one_pow`), so $`1 + X` is a unit
+there ({forward}`TauCeti.PowerSeries.OnOpenDisc.invOneAddX`). Over a normed field of characteristic
+zero, the logarithm series $`\log(1 + X) = \sum (-1)^{n + 1} X^n / n` lies on the open unit disc
+({forward}`PowerSeries.onOpenDisc_log`).
 
 ## Main definitions
 
-* `PowerSeries.OnOpenDisc`: `f` is restricted at every radius `0 < r < R₀`.
-* `PowerSeries.OnOpenDisc.subring`: the subring of series on the open disc of radius `R₀`, with
-  its coefficientwise module structures (`TauCeti.PowerSeries.OnOpenDisc.instModuleSubring`) for
-  any scalar action compatible with left multiplication on `R`, and its `S`-algebra structures.
-* `PowerSeries.OnOpenDisc.polynomialHom` and `TauCeti.PowerSeries.OnOpenDisc.polynomialAlgHom`:
-  the inclusion of polynomials into series on the open disc.
-* `TauCeti.PowerSeries.OnOpenDisc.radiusHom` and `TauCeti.PowerSeries.OnOpenDisc.radiusAlgHom`:
-  restriction from an open disc of radius `R₀` to a smaller open disc of radius `R₁ ≤ R₀`.
-* `TauCeti.PowerSeries.OnOpenDisc.invOneAddX`: the series `(1 + X)⁻¹ = ∑ (-1)ⁿ Xⁿ` as a unit of
-  the ring of series on the open unit disc.
-* `TauCeti.PowerSeries.OnOpenDisc.ofIsRestricted` and
-  `TauCeti.PowerSeries.OnOpenDisc.ofIsRestrictedAlgHom`: inclusion of series restricted at `R₀`
-  into series on the open disc of radius `R₀`.
+* {forward}`PowerSeries.OnOpenDisc`: $`f` is restricted at every radius $`0 < r < R_0`.
+* {forward}`PowerSeries.OnOpenDisc.subring`: the subring of series on the open disc of radius
+  $`R_0`, with its coefficientwise module structures
+  ({forward}`TauCeti.PowerSeries.OnOpenDisc.instModuleSubring`) for any scalar action compatible
+  with left multiplication on $`R`, and its $`S`-algebra structures.
+* {forward}`PowerSeries.OnOpenDisc.polynomialHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.polynomialAlgHom`: the inclusion of polynomials into
+  series on the open disc.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.radiusHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.radiusAlgHom`: restriction from an open disc of radius
+  $`R_0` to a smaller open disc of radius $`R_1 \le R_0`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.invOneAddX`: the series $`(1 + X)^{-1} = \sum (-1)^n X^n`
+  as a unit of the ring of series on the open unit disc.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.ofIsRestricted` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.ofIsRestrictedAlgHom`: inclusion of series restricted at
+  $`R_0` into series on the open disc of radius $`R_0`.
 
 ## Main results
 
-* `PowerSeries.OnOpenDisc.summable_norm_coeff_mul_pow`: the weighted coefficient norms
-  `‖coeff n f‖ * t ^ n` are summable for `|t| < R₀`.
-* `PowerSeries.OnOpenDisc.summable_norm_coeff_mul_pow'` and
-  `PowerSeries.OnOpenDisc.summable_coeff_mul_pow`: absolute summability at points inside the
-  disc, and summability when the coefficient ring is complete.
-* `PowerSeries.OnOpenDisc.isRestricted`: a series on the open disc of radius `R₀` is restricted
-  at every radius `r` with `|r| < R₀`; `PowerSeries.OnOpenDisc.isRestricted_max` is the form for
-  the larger of two radii below `R₀`, one of them nonnegative.
-* `PowerSeries.onOpenDisc_iff_of_tendsto`: the condition can be tested along radii tending
-  to `R₀` from below.
-* `PowerSeries.onOpenDisc_iff_forall_hasGaussNorm`: the condition amounts to bounded weighted
-  coefficient norms at every smaller radius.
-* `PowerSeries.HasGaussNorm.onOpenDisc`: bounded weighted coefficients at `R₀` give a series on
-  the open disc of radius `R₀`; `PowerSeries.onOpenDisc_of_bddAbove_norm_coeff` is the case
-  `R₀ = 1`.
-* `PowerSeries.IsRestricted.onOpenDisc` and `PowerSeries.isEntire_iff_forall_onOpenDisc`: the
-  comparisons with restricted and entire series.
-* `PowerSeries.OnOpenDisc.add`, `PowerSeries.OnOpenDisc.mul`, `PowerSeries.onOpenDisc_coe` and
-  their companions: these series form a subring containing the polynomials.
-* `PowerSeries.OnOpenDisc.smul_of_tower`: the condition is preserved by any scalar action on the
-  coefficients compatible with left multiplication.
-* `PowerSeries.OnOpenDisc.hasseDeriv`, `PowerSeries.OnOpenDisc.derivative` and
-  `PowerSeries.OnOpenDisc.map`: the condition is preserved by Hasse derivatives and bounded
+* {forward}`PowerSeries.OnOpenDisc.summable_norm_coeff_mul_pow`: the weighted coefficient norms
+  $`\|\operatorname{coeff}(n, f)\| \cdot t^n` are summable for $`|t| < R_0`.
+* {forward}`PowerSeries.OnOpenDisc.summable_norm_coeff_mul_pow'` and
+  {forward}`PowerSeries.OnOpenDisc.summable_coeff_mul_pow`: absolute summability at points inside
+  the disc, and summability when the coefficient ring is complete.
+* {forward}`PowerSeries.OnOpenDisc.isRestricted`: a series on the open disc of radius $`R_0` is
+  restricted at every radius $`r` with $`|r| < R_0`;
+  {forward}`PowerSeries.OnOpenDisc.isRestricted_max` is the form for the larger of two radii below
+  $`R_0`, one of them nonnegative.
+* {forward}`PowerSeries.onOpenDisc_iff_of_tendsto`: the condition can be tested along radii tending
+  to $`R_0` from below.
+* {forward}`PowerSeries.onOpenDisc_iff_forall_hasGaussNorm`: the condition amounts to bounded
+  weighted coefficient norms at every smaller radius.
+* {forward}`PowerSeries.HasGaussNorm.onOpenDisc`: bounded weighted coefficients at $`R_0` give a
+  series on the open disc of radius $`R_0`; {forward}`PowerSeries.onOpenDisc_of_bddAbove_norm_coeff`
+  is the case $`R_0 = 1`.
+* {forward}`PowerSeries.IsRestricted.onOpenDisc` and
+  {forward}`PowerSeries.isEntire_iff_forall_onOpenDisc`: the comparisons with restricted and entire
+  series.
+* {forward}`PowerSeries.OnOpenDisc.add`, {forward}`PowerSeries.OnOpenDisc.mul`,
+  {forward}`PowerSeries.onOpenDisc_coe` and their companions: these series form a subring containing
+  the polynomials.
+* {forward}`PowerSeries.OnOpenDisc.smul_of_tower`: the condition is preserved by any scalar action
+  on the coefficients compatible with left multiplication.
+* {forward}`PowerSeries.OnOpenDisc.hasseDeriv`, {forward}`PowerSeries.OnOpenDisc.derivative` and
+  {forward}`PowerSeries.OnOpenDisc.map`: the condition is preserved by Hasse derivatives and bounded
   coefficient maps.
-* `PowerSeries.OnOpenDisc.rescale`: if `f(X)` lies on the open disc of radius `‖a‖ * R₀`, then
-  `f(aX)` lies on the open disc of radius `R₀`.
-* `PowerSeries.onOpenDisc_log`: over a normed field of characteristic zero, `log (1 + X)` lies on
-  the open unit disc.
+* {forward}`PowerSeries.OnOpenDisc.rescale`: if $`f(X)` lies on the open disc of radius
+  $`\|a\| \cdot R_0`, then $`f(aX)` lies on the open disc of radius $`R_0`.
+* {forward}`PowerSeries.onOpenDisc_log`: over a normed field of characteristic zero, $`\log (1 + X)`
+  lies on the open unit disc.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), 13–59.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), 13–59.
 -/
 
 public section
@@ -116,17 +127,18 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] {R₀ R₁ : ℝ} {f g : R⟦X⟧}
 
-/-- A power series `f = ∑ aₙ Xⁿ` lies *on the open disc* of radius `R₀` when it is restricted at
-every radius `0 < r < R₀`, that is, `‖aₙ‖ rⁿ → 0` for each such `r`. -/
+/-- A power series $`f = \sum a_n X^n` lies _on the open disc_ of radius {lean}`R₀` when it is
+restricted at every radius $`0 < r < R_0`, that is, $`\|a_n\| r^n \to 0` for each such $`r`. -/
 def OnOpenDisc (R₀ : ℝ) (f : R⟦X⟧) : Prop :=
   ∀ r : ℝ, 0 < r → r < R₀ → f.IsRestricted r
 
-/-- A series lies on the open disc of radius `R₀` exactly when it is restricted at every radius
-`0 < r < R₀`. -/
+/-- A series lies on the open disc of radius {lean}`R₀` exactly when it is restricted at every
+radius $`0 < r < R_0`. -/
 theorem onOpenDisc_iff : f.OnOpenDisc R₀ ↔ ∀ r : ℝ, 0 < r → r < R₀ → f.IsRestricted r :=
   Iff.rfl
 
-/-- A series on the open disc of radius `R₀` is restricted at every radius `r` with `|r| < R₀`. -/
+/-- A series on the open disc of radius {lean}`R₀` is restricted at every radius {lean}`r` with
+$`|r| < R_0`. -/
 theorem OnOpenDisc.isRestricted (hf : f.OnOpenDisc R₀) {r : ℝ} (hr : |r| < R₀) :
     f.IsRestricted r := by
   obtain ⟨s, hrs, hsR⟩ := exists_between hr
@@ -134,8 +146,8 @@ theorem OnOpenDisc.isRestricted (hf : f.OnOpenDisc R₀) {r : ℝ} (hr : |r| < R
   exact TauCeti.PowerSeries.isRestricted_of_abs_le (hf s hs hsR)
     (hrs.le.trans_eq (abs_of_pos hs).symm)
 
-/-- A series on the open disc of radius `R₀` is restricted at the larger of a nonnegative radius
-`s < R₀` and a radius `t < R₀`. -/
+/-- A series on the open disc of radius {lean}`R₀` is restricted at the larger of a nonnegative
+radius $`s < R_0` and a radius $`t < R_0`. -/
 theorem OnOpenDisc.isRestricted_max (hf : f.OnOpenDisc R₀) {s t : ℝ} (hs : 0 ≤ s)
     (hsR : s < R₀) (htR : t < R₀) : f.IsRestricted (max s t) :=
   hf.isRestricted (by rw [abs_of_nonneg (le_max_of_le_left hs)]; exact max_lt hsR htR)
@@ -165,7 +177,7 @@ theorem OnOpenDisc.summable_coeff_mul_pow [CompleteSpace R] (hf : f.OnOpenDisc R
     (ht : ‖t‖ < R₀) : Summable fun n ↦ coeff n f * t ^ n :=
   (hf.summable_norm_coeff_mul_pow' ht).of_norm
 
-/-- For a nonpositive radius `R₀` the open disc is empty, and every series lies on it. -/
+/-- For a nonpositive radius {lean}`R₀` the open disc is empty, and every series lies on it. -/
 theorem onOpenDisc_of_nonpos (h : R₀ ≤ 0) (f : R⟦X⟧) : f.OnOpenDisc R₀ :=
   fun _ hr hrR ↦ absurd (hr.trans hrR) h.not_gt
 
@@ -173,9 +185,9 @@ theorem onOpenDisc_of_nonpos (h : R₀ ≤ 0) (f : R⟦X⟧) : f.OnOpenDisc R₀
 theorem OnOpenDisc.mono (hf : f.OnOpenDisc R₀) (h : R₁ ≤ R₀) : f.OnOpenDisc R₁ :=
   fun r hr hrR ↦ hf r hr (hrR.trans_le h)
 
-/-- The condition of lying on the open disc of radius `R₀` can be tested along any family of
-radii `ρ i` with `|ρ i| < R₀` tending to `R₀`, for instance along a sequence. In particular it
-does not depend on the choice of such a family. -/
+/-- The condition of lying on the open disc of radius {lean}`R₀` can be tested along any family of
+radii $`\rho i` with $`|\rho i| < R_0` tending to {lean}`R₀`, for instance along a sequence. In
+particular it does not depend on the choice of such a family. -/
 theorem onOpenDisc_iff_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {ρ : ι → ℝ}
     (hρ : ∀ i, |ρ i| < R₀) (hlim : Tendsto ρ l (𝓝 R₀)) :
     f.OnOpenDisc R₀ ↔ ∀ i, f.IsRestricted (ρ i) := by
@@ -184,18 +196,18 @@ theorem onOpenDisc_iff_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {ρ : �
   exact TauCeti.PowerSeries.isRestricted_of_abs_le (hf i)
     ((abs_of_pos hr).trans_le (hi.le.trans (le_abs_self _)))
 
-/-- A series restricted at the radius `R₀` lies on the open disc of radius `R₀`. -/
+/-- A series restricted at the radius {lean}`R₀` lies on the open disc of radius {lean}`R₀`. -/
 theorem IsRestricted.onOpenDisc (hf : f.IsRestricted R₀) : f.OnOpenDisc R₀ :=
   fun r hr hrR ↦ TauCeti.PowerSeries.isRestricted_of_abs_le hf
     (by rw [abs_of_pos hr, abs_of_pos (hr.trans hrR)]; exact hrR.le)
 
-/-- A series whose weighted coefficient norms `‖aₙ‖ R₀ⁿ` are bounded lies on the open disc of
-radius `R₀`. -/
+/-- A series whose weighted coefficient norms $`\|a_n\| R_0^n` are bounded lies on the open disc of
+radius {lean}`R₀`. -/
 theorem HasGaussNorm.onOpenDisc (hf : f.HasGaussNorm norm R₀) : f.OnOpenDisc R₀ :=
   fun _ hr hrR ↦ hf.isRestricted_of_abs_lt ((abs_of_pos hr).trans_lt hrR)
 
-/-- A series lies on the open disc of radius `R₀` exactly when its weighted coefficient norms are
-bounded at every radius `0 < r < R₀`. -/
+/-- A series lies on the open disc of radius {lean}`R₀` exactly when its weighted coefficient norms
+are bounded at every radius $`0 < r < R_0`. -/
 theorem onOpenDisc_iff_forall_hasGaussNorm :
     f.OnOpenDisc R₀ ↔ ∀ r : ℝ, 0 < r → r < R₀ → f.HasGaussNorm norm r := by
   refine ⟨fun hf r hr hrR ↦ TauCeti.PowerSeries.hasGaussNorm_of_isRestricted (hf r hr hrR),
@@ -222,7 +234,7 @@ theorem isEntire_iff_forall_onOpenDisc : f.IsEntire ↔ ∀ R₀ : ℝ, f.OnOpen
 theorem onOpenDisc_zero : (0 : R⟦X⟧).OnOpenDisc R₀ :=
   isEntire_zero.onOpenDisc R₀
 
-/-- The constant series `1` lies on every open disc. -/
+/-- The constant series $`1` lies on every open disc. -/
 @[simp]
 theorem onOpenDisc_one : (1 : R⟦X⟧).OnOpenDisc R₀ :=
   isEntire_one.onOpenDisc R₀
@@ -237,7 +249,7 @@ theorem onOpenDisc_C (a : R) : (C a).OnOpenDisc R₀ :=
 theorem onOpenDisc_monomial (n : ℕ) (a : R) : (monomial n a).OnOpenDisc R₀ :=
   (isEntire_monomial n a).onOpenDisc R₀
 
-/-- The variable `X` lies on every open disc. -/
+/-- The variable {name}`X` lies on every open disc. -/
 @[simp]
 theorem onOpenDisc_X : (X : R⟦X⟧).OnOpenDisc R₀ :=
   isEntire_X.onOpenDisc R₀
@@ -259,7 +271,7 @@ theorem OnOpenDisc.neg (hf : f.OnOpenDisc R₀) : (-f).OnOpenDisc R₀ :=
 theorem OnOpenDisc.sub (hf : f.OnOpenDisc R₀) (hg : g.OnOpenDisc R₀) : (f - g).OnOpenDisc R₀ :=
   fun r hr hrR ↦ (hf r hr hrR).sub (hg r hr hrR)
 
-/-- A scalar multiple `a • f` of a series on an open disc lies on that disc. -/
+/-- A scalar multiple $`a \cdot f` of a series on an open disc lies on that disc. -/
 theorem OnOpenDisc.smul (a : R) (hf : f.OnOpenDisc R₀) : (a • f).OnOpenDisc R₀ :=
   fun r hr hrR ↦ (hf r hr hrR).smul a
 
@@ -278,8 +290,8 @@ theorem OnOpenDisc.sum {ι : Type*} {s : Finset ι} {f : ι → R⟦X⟧}
   fun r hr hrR ↦ MvPowerSeries.IsRestricted.sum fun i hi ↦ hf i hi r hr hrR
 
 /-- A product of series on an open disc lies on that disc. Over a general normed ring, the
-product of two series restricted at a radius `s` is only restricted at the radii below `s`; the
-open condition provides such an `s` between `r` and `R₀`. -/
+product of two series restricted at a radius $`s` is only restricted at the radii below $`s`; the
+open condition provides such an $`s` between {lean}`r` and {lean}`R₀`. -/
 theorem OnOpenDisc.mul (hf : f.OnOpenDisc R₀) (hg : g.OnOpenDisc R₀) : (f * g).OnOpenDisc R₀ := by
   intro r hr hrR
   obtain ⟨s, hrs, hsR⟩ := exists_between hrR
@@ -300,8 +312,8 @@ theorem OnOpenDisc.hasseDeriv (hf : f.OnOpenDisc R₀) (k : ℕ) :
   have hs : 0 < s := hr.trans hrs
   exact (hf s hs hsR).hasseDeriv_of_abs_lt (by rwa [abs_of_pos hr, abs_of_pos hs]) k
 
-/-- A bounded ring homomorphism `φ`, `‖φ x‖ ≤ C ‖x‖`, maps series on an open disc to series on
-that disc coefficientwise. -/
+/-- A bounded ring homomorphism {lean}`φ`, $`\|\varphi x\| \le C \|x\|`, maps series on an open disc
+to series on that disc coefficientwise. -/
 theorem OnOpenDisc.map {S : Type*} [NormedRing S] (hf : f.OnOpenDisc R₀) (φ : R →+* S) {C : ℝ}
     (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖) : (map φ f).OnOpenDisc R₀ :=
   -- `PowerSeries.map φ` is `MvPowerSeries.map φ` in the single variable `Unit`, and
@@ -309,8 +321,8 @@ theorem OnOpenDisc.map {S : Type*} [NormedRing S] (hf : f.OnOpenDisc R₀) (φ :
   -- `isRestricted_map` shows to be restricted.
   fun r hr hrR ↦ MvPowerSeries.isRestricted_map _ φ hφ (hf r hr hrR)
 
-/-- The geometric series `∑ aⁿ Xⁿ` lies on the open disc of radius `‖a‖⁻¹`: at a radius
-`r < ‖a‖⁻¹`, its weighted coefficient norms are bounded by `(‖a‖ r)ⁿ` from `n = 1` on. -/
+/-- The geometric series $`\sum a^n X^n` lies on the open disc of radius {lean}`‖a‖⁻¹`: at a radius
+{lean}`r < ‖a‖⁻¹`, its weighted coefficient norms are bounded by $`(\|a\| r)^n` from $`n = 1` on. -/
 theorem onOpenDisc_mk_pow (a : R) : (mk fun n ↦ a ^ n).OnOpenDisc ‖a‖⁻¹ := by
   intro r hr hra
   have ha : 0 < ‖a‖ := inv_pos.mp (hr.trans hra)
@@ -324,11 +336,11 @@ theorem onOpenDisc_mk_pow (a : R) : (mk fun n ↦ a ^ n).OnOpenDisc ‖a‖⁻¹
   rw [coeff_mk, mul_pow]
   exact mul_le_mul_of_nonneg_right (norm_pow_le' a hn) (by positivity)
 
-/-- The series `∑ Xⁿ` lies on the open unit disc, its coefficients being bounded. -/
+/-- The series $`\sum X^n` lies on the open unit disc, its coefficients being bounded. -/
 theorem onOpenDisc_mk_one : (mk 1 : R⟦X⟧).OnOpenDisc 1 :=
   onOpenDisc_of_bddAbove_norm_coeff ⟨‖(1 : R)‖, by simp [upperBounds]⟩
 
-/-- The series `(1 + X)⁻¹ = ∑ (-1)ⁿ Xⁿ` lies on the open unit disc, its coefficients being
+/-- The series $`(1 + X)^{-1} = \sum (-1)^n X^n` lies on the open unit disc, its coefficients being
 bounded. -/
 theorem onOpenDisc_mk_neg_one_pow : (mk fun n ↦ (-1 : R) ^ n).OnOpenDisc 1 :=
   onOpenDisc_of_bddAbove_norm_coeff ⟨‖(1 : R)‖, by
@@ -336,7 +348,7 @@ theorem onOpenDisc_mk_neg_one_pow : (mk fun n ↦ (-1 : R) ^ n).OnOpenDisc 1 :=
     rcases neg_one_pow_eq_or R n with h | h <;> simp [h]⟩
 
 variable (R) in
-/-- The power series on the open disc of radius `R₀` form a subring. -/
+/-- The power series on the open disc of radius {lean}`R₀` form a subring. -/
 protected noncomputable def OnOpenDisc.subring (R₀ : ℝ) : Subring R⟦X⟧ where
   carrier := {f | f.OnOpenDisc R₀}
   zero_mem' := onOpenDisc_zero
@@ -345,7 +357,8 @@ protected noncomputable def OnOpenDisc.subring (R₀ : ℝ) : Subring R⟦X⟧ w
   mul_mem' := fun hf hg ↦ hf.mul hg
   neg_mem' := fun hf ↦ hf.neg
 
-/-- Membership in the subring of series on the open disc of radius `R₀` is lying on that disc. -/
+/-- Membership in the subring of series on the open disc of radius {lean}`R₀` is lying on that disc.
+-/
 @[simp]
 theorem OnOpenDisc.mem_subring : f ∈ OnOpenDisc.subring R R₀ ↔ f.OnOpenDisc R₀ :=
   Iff.rfl
@@ -370,7 +383,7 @@ theorem OnOpenDisc.polynomialHom_injective :
     congrArg (fun f : OnOpenDisc.subring R R₀ ↦ (f : R⟦X⟧)) h
 
 variable (R) in
-/-- The subring of series on the open disc of radius `R₀` shrinks as `R₀` grows. -/
+/-- The subring of series on the open disc of radius $`R_0` shrinks as $`R_0` grows. -/
 theorem OnOpenDisc.subring_antitone : Antitone (OnOpenDisc.subring R) :=
   fun _ _ h _ hf ↦ OnOpenDisc.mono hf h
 
@@ -379,8 +392,8 @@ theorem IsEntire.subring_le_onOpenDiscSubring (R₀ : ℝ) :
     IsEntire.subring R ≤ OnOpenDisc.subring R R₀ :=
   fun _ hf ↦ (IsEntire.mem_subring.mp hf).onOpenDisc R₀
 
-/-- Over an ultrametric ring, the subring of series restricted at `R₀` lies in the subring of
-series on the open disc of radius `R₀`. -/
+/-- Over an ultrametric ring, the subring of series restricted at {lean}`R₀` lies in the subring of
+series on the open disc of radius {lean}`R₀`. -/
 theorem IsRestricted.subring_le_onOpenDiscSubring [IsUltrametricDist R] (R₀ : ℝ) :
     IsRestricted.subring R₀ ≤ OnOpenDisc.subring R R₀ :=
   fun _ hf ↦ IsRestricted.onOpenDisc hf
@@ -396,9 +409,9 @@ theorem OnOpenDisc.derivative (hf : f.OnOpenDisc R₀) : (d⁄dX f).OnOpenDisc R
   rw [← hasseDeriv_one_apply]
   exact hf.hasseDeriv 1
 
-/-- **Rescaling changes the radius of the disc.** If `f(X)` lies on the open disc of radius
-`‖a‖ * R₀`, then `f(aX)` lies on the open disc of radius `R₀`. For `a = 0` the series `f(0 · X)`
-is the constant `f(0)`, which lies on every open disc. -/
+/-- *Rescaling changes the radius of the disc.* If $`f(X)` lies on the open disc of radius
+$`\|a\| \cdot R_0`, then $`f(aX)` lies on the open disc of radius {lean}`R₀`. For $`a = 0` the
+series $`f(0 \cdot X)` is the constant $`f(0)`, which lies on every open disc. -/
 theorem OnOpenDisc.rescale {a : R} (hf : f.OnOpenDisc (‖a‖ * R₀)) :
     (rescale a f).OnOpenDisc R₀ := by
   intro r hr hrR
@@ -414,7 +427,7 @@ section NormedField
 
 variable {K : Type*} [NormedField K] [CharZero K]
 
-/-- The coefficients `(-1) ^ (n + 1) / n` of `log (1 + X)` are dominated by `‖1 / n‖`. -/
+/-- The coefficients $`(-1)^{n + 1} / n` of $`\log (1 + X)` are dominated by $`\|1 / n\|`. -/
 theorem norm_coeff_log_le (n : ℕ) : ‖coeff n (log K)‖ ≤ ‖(n : K)⁻¹‖ := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
@@ -450,7 +463,7 @@ theorem onOpenDisc_one_of_norm_coeff_le {f : K⟦X⟧}
       (fun n ↦ mul_le_mul_of_nonneg_right (h n) (pow_nonneg hr.le n))
       (NormedField.tendsto_norm_inv_natCast_mul_pow K hr.le hr1)
 
-/-- Over a normed field of characteristic zero, the logarithm series `log (1 + X)` lies on the
+/-- Over a normed field of characteristic zero, the logarithm series $`\log (1 + X)` lies on the
 open unit disc. -/
 theorem onOpenDisc_log : (log K).OnOpenDisc 1 :=
   onOpenDisc_one_of_norm_coeff_le norm_coeff_log_le
@@ -468,8 +481,8 @@ section NormedRing
 variable {R : Type*} [NormedRing R] {R₀ R₁ R₂ : ℝ}
 
 /-- Over any normed ring, a scalar action on the coefficients compatible with left
-multiplication (for instance `R` acting on itself) makes the series on the open disc of radius
-`R₀` a module under coefficientwise scalar multiplication. -/
+multiplication (for instance {lean}`R` acting on itself) makes the series on the open disc of radius
+{lean}`R₀` a module under coefficientwise scalar multiplication. -/
 noncomputable instance instModuleSubring {S : Type*} [Semiring S] [Module S R]
     [IsScalarTower S R R] : Module S (OnOpenDisc.subring R R₀) where
   smul s f := ⟨s • (f : R⟦X⟧),
@@ -494,8 +507,8 @@ instance instIsScalarTowerSubring {S T : Type*} [Semiring S] [Semiring T] [Modul
   smul_assoc s t f := Subtype.ext (smul_assoc s t (f : R⟦X⟧))
 
 /-- An algebra structure on the coefficients induces one on series on an open disc through
-constant series. Scalars act through `instModuleSubring`, as on the ambient formal series, and
-neither commutativity nor an ultrametric norm on `R` is needed. -/
+constant series. Scalars act through {name}`instModuleSubring`, as on the ambient formal series, and
+neither commutativity nor an ultrametric norm on {lean}`R` is needed. -/
 noncomputable instance instAlgebraSubring {S : Type*} [CommSemiring S] [Algebra S R] :
     Algebra S (OnOpenDisc.subring R R₀) where
   algebraMap := (algebraMap S R⟦X⟧).codRestrict _ fun s ↦ OnOpenDisc.mem_subring.mpr <| by
@@ -516,8 +529,9 @@ theorem coe_algebraMap {S : Type*} [CommSemiring S] [Algebra S R] (s : S) :
     _ = algebraMap S R⟦X⟧ s := (rfl)
     _ = _ := PowerSeries.algebraMap_apply
 
-/-- The algebra map into open-disc power series sends a scalar `s` to the constant polynomial
-`Polynomial.C (algebraMap S R s)`, over any (possibly noncommutative) normed ring `R`. -/
+/-- The algebra map into open-disc power series sends a scalar {lean}`s` to the constant polynomial
+{lean}`Polynomial.C (algebraMap S R s)`, over any (possibly noncommutative) normed ring {lean}`R`.
+-/
 theorem algebraMap_eq_polynomialHom_C {S : Type*} [CommSemiring S] [Algebra S R] (s : S) :
     algebraMap S (OnOpenDisc.subring R R₀) s =
       OnOpenDisc.polynomialHom (Polynomial.C (algebraMap S R s)) :=
@@ -541,13 +555,13 @@ example {S : Type*} [CommSemiring S] [Algebra S R] :
     (Algebra.toModule : Module S (OnOpenDisc.subring R R₀)) = instModuleSubring := by
   with_reducible_and_instances rfl
 
-/-- Restriction of series from an open disc of radius `R₀` to a smaller open disc of radius
-`R₁ ≤ R₀`. -/
+/-- Restriction of series from an open disc of radius {lean}`R₀` to a smaller open disc of radius
+$`R_1 \le R_0`. -/
 noncomputable def radiusHom (h : R₁ ≤ R₀) :
     OnOpenDisc.subring R R₀ →+* OnOpenDisc.subring R R₁ :=
   Subring.inclusion (OnOpenDisc.subring_antitone R h)
 
-/-- `radiusHom` leaves the underlying formal power series unchanged. -/
+/-- {name}`radiusHom` leaves the underlying formal power series unchanged. -/
 @[simp]
 theorem coe_radiusHom (h : R₁ ≤ R₀) (f : OnOpenDisc.subring R R₀) :
     (radiusHom h f : R⟦X⟧) = f :=
@@ -587,20 +601,20 @@ theorem radiusHom_algebraMap {S : Type*} [CommSemiring S] [Algebra S R] (h : R�
       algebraMap S (OnOpenDisc.subring R R₁) s :=
   Subtype.ext (by simp)
 
-/-- Restriction of series from an open disc of radius `R₀` to a smaller open disc of radius
-`R₁ ≤ R₀`, bundled as an `S`-algebra homomorphism. -/
+/-- Restriction of series from an open disc of radius {lean}`R₀` to a smaller open disc of radius
+$`R_1 \le R_0`, bundled as an {lean}`S`-algebra homomorphism. -/
 noncomputable def radiusAlgHom (S : Type*) [CommSemiring S] [Algebra S R] (h : R₁ ≤ R₀) :
     OnOpenDisc.subring R R₀ →ₐ[S] OnOpenDisc.subring R R₁ where
   __ := radiusHom h
   commutes' := radiusHom_algebraMap h
 
-/-- `radiusAlgHom` agrees with `radiusHom` on each series. -/
+/-- {name}`radiusAlgHom` agrees with {name}`radiusHom` on each series. -/
 @[simp]
 theorem radiusAlgHom_apply (S : Type*) [CommSemiring S] [Algebra S R] (h : R₁ ≤ R₀)
     (f : OnOpenDisc.subring R R₀) :
     radiusAlgHom S h f = radiusHom h f := (rfl)
 
-/-- Forgetting `S`-linearity of `radiusAlgHom` gives `radiusHom`. -/
+/-- Forgetting {lean}`S`-linearity of {name}`radiusAlgHom` gives {name}`radiusHom`. -/
 @[simp]
 theorem toRingHom_radiusAlgHom (S : Type*) [CommSemiring S] [Algebra S R] (h : R₁ ≤ R₀) :
     (radiusAlgHom (R := R) S h : OnOpenDisc.subring R R₀ →+* OnOpenDisc.subring R R₁) =
@@ -610,12 +624,13 @@ section Ultrametric
 
 variable [IsUltrametricDist R]
 
-/-- Inclusion of series restricted at `R₀` into series on the open disc of radius `R₀`. -/
+/-- Inclusion of series restricted at {lean}`R₀` into series on the open disc of radius {lean}`R₀`.
+-/
 noncomputable def ofIsRestricted :
     IsRestricted.subring (R := R) R₀ →+* OnOpenDisc.subring R R₀ :=
   Subring.inclusion (IsRestricted.subring_le_onOpenDiscSubring (R := R) R₀)
 
-/-- `ofIsRestricted` leaves the underlying formal power series unchanged. -/
+/-- {name}`ofIsRestricted` leaves the underlying formal power series unchanged. -/
 @[simp]
 theorem coe_ofIsRestricted (f : IsRestricted.subring (R := R) R₀) :
     (ofIsRestricted f : R⟦X⟧) = f :=
@@ -626,27 +641,27 @@ theorem ofIsRestricted_injective :
     Function.Injective (ofIsRestricted (R := R) (R₀ := R₀)) :=
   Subring.inclusion_injective _
 
-/-- `ofIsRestricted` fixes scalar constants from any base algebra. -/
+/-- {name}`ofIsRestricted` fixes scalar constants from any base algebra. -/
 @[simp]
 theorem ofIsRestricted_algebraMap {S : Type*} [CommSemiring S] [Algebra S R] (s : S) :
     ofIsRestricted (algebraMap S (IsRestricted.subring (R := R) R₀) s) =
       algebraMap S (OnOpenDisc.subring R R₀) s :=
   Subtype.ext (by simp)
 
-/-- Inclusion of series restricted at `R₀` into series on the open disc of radius `R₀`, bundled as
-an `S`-algebra homomorphism. -/
+/-- Inclusion of series restricted at {lean}`R₀` into series on the open disc of radius {lean}`R₀`,
+bundled as an {lean}`S`-algebra homomorphism. -/
 noncomputable def ofIsRestrictedAlgHom (S : Type*) [CommSemiring S] [Algebra S R] :
     IsRestricted.subring (R := R) R₀ →ₐ[S] OnOpenDisc.subring R R₀ where
   __ := ofIsRestricted
   commutes' := ofIsRestricted_algebraMap
 
-/-- `ofIsRestrictedAlgHom` agrees with `ofIsRestricted` on each series. -/
+/-- {name}`ofIsRestrictedAlgHom` agrees with {name}`ofIsRestricted` on each series. -/
 @[simp]
 theorem ofIsRestrictedAlgHom_apply (S : Type*) [CommSemiring S] [Algebra S R]
     (f : IsRestricted.subring (R := R) R₀) :
     ofIsRestrictedAlgHom S f = ofIsRestricted f := (rfl)
 
-/-- Forgetting `S`-linearity of `ofIsRestrictedAlgHom` gives `ofIsRestricted`. -/
+/-- Forgetting {lean}`S`-linearity of {name}`ofIsRestrictedAlgHom` gives {name}`ofIsRestricted`. -/
 @[simp]
 theorem toRingHom_ofIsRestrictedAlgHom (S : Type*) [CommSemiring S] [Algebra S R] :
     (ofIsRestrictedAlgHom (R := R) (R₀ := R₀) S :
@@ -671,19 +686,20 @@ noncomputable def polynomialAlgHom : Polynomial R →ₐ[R] OnOpenDisc.subring R
   __ := OnOpenDisc.polynomialHom
   commutes' := polynomialHom_C
 
-/-- Polynomial algebra inclusion agrees with `OnOpenDisc.polynomialHom`. -/
+/-- Polynomial algebra inclusion agrees with {name}`OnOpenDisc.polynomialHom`. -/
 @[simp]
 theorem polynomialAlgHom_apply (p : Polynomial R) :
     polynomialAlgHom (R₀ := R₀) p = OnOpenDisc.polynomialHom p := (rfl)
 
-/-- Forgetting the `R`-linearity of `polynomialAlgHom` gives `OnOpenDisc.polynomialHom`. -/
+/-- Forgetting the {lean}`R`-linearity of {name}`polynomialAlgHom` gives
+{name}`OnOpenDisc.polynomialHom`. -/
 @[simp]
 theorem toRingHom_polynomialAlgHom :
     (polynomialAlgHom (R := R) (R₀ := R₀) :
       Polynomial R →+* OnOpenDisc.subring R R₀) = OnOpenDisc.polynomialHom := (rfl)
 
-/-- The series `(1 + X)⁻¹ = ∑ (-1)ⁿ Xⁿ` as a unit of the ring of series on the open unit disc,
-with inverse `1 + X`. -/
+/-- The series $`(1 + X)^{-1} = \sum (-1)^n X^n` as a unit of the ring of series on the open unit
+disc, with inverse $`1 + X`. -/
 noncomputable def invOneAddX : (OnOpenDisc.subring R 1)ˣ where
   val := ⟨mk fun n ↦ (-1) ^ n, OnOpenDisc.mem_subring.mpr onOpenDisc_mk_neg_one_pow⟩
   inv := 1 + OnOpenDisc.polynomialHom Polynomial.X
@@ -691,19 +707,19 @@ noncomputable def invOneAddX : (OnOpenDisc.subring R 1)ˣ where
   inv_val := Subtype.ext <| by
     simpa [mul_comm] using mk_neg_one_pow_mul_one_add_eq_one R
 
-/-- `invOneAddX` is the series `∑ (-1)ⁿ Xⁿ`. -/
+/-- {name}`invOneAddX` is the series $`\sum (-1)^n X^n`. -/
 @[simp]
 theorem coe_invOneAddX :
     ((invOneAddX (R := R) : OnOpenDisc.subring R 1) : R⟦X⟧) = mk fun n ↦ (-1) ^ n := (rfl)
 
-/-- The inverse of `invOneAddX` is `1 + X`. -/
+/-- The inverse of {name}`invOneAddX` is $`1 + X`. -/
 @[simp]
 theorem coe_invOneAddX_inv :
     ((invOneAddX⁻¹ : (OnOpenDisc.subring R 1)ˣ) : R⟦X⟧) = 1 + X := by
   simp [invOneAddX, Units.inv_mk]
 
-/-- Including a polynomial into the closed-disc algebra at `R₀` and then into the open-disc
-algebra agrees with `OnOpenDisc.polynomialHom`. -/
+/-- Including a polynomial into the closed-disc algebra at {lean}`R₀` and then into the open-disc
+algebra agrees with {name}`OnOpenDisc.polynomialHom`. -/
 @[simp]
 theorem ofIsRestricted_polynomialToRestricted [IsUltrametricDist R] (p : Polynomial R) :
     ofIsRestricted (TauCeti.PowerSeries.polynomialToRestricted R₀ p) =

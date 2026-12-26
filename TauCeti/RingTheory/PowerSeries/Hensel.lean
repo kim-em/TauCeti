@@ -18,89 +18,99 @@ import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Algebra.Polynomial.RingDivision
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hensel lifting of coprime factorizations over power series
 
-Let `R` be a commutative ring and `P` a monic polynomial over `R⟦t⟧`. If the reduction of `P`
-modulo `t` factors as `g * h` with `g` and `h` monic and coprime in `R[X]`, then `P = G * H` for
-unique monic `G` and `H` over `R⟦t⟧` reducing to `g` and `h`. In particular `G` and `H` have the
-degrees of `g` and `h`, by `Polynomial.Monic.natDegree_map`. This is the coprime-factor form of
-Hensel's lemma for `R⟦t⟧`; for a field `R` it is the factor-splitting step of the Newton–Puiseux
-algorithm.
+Let $`R` be a commutative ring and $`P` a monic polynomial over $`R[\![t]\!]`. If the reduction of
+$`P` modulo $`t` factors as $`g \cdot h` with $`g` and $`h` monic and coprime in $`R[X]`, then
+$`P = G \cdot H` for unique monic $`G` and $`H` over $`R[\![t]\!]` reducing to $`g` and $`h`. In
+particular $`G` and $`H` have the degrees of $`g` and $`h`, by
+{name}`Polynomial.Monic.natDegree_map`. This is the coprime-factor form of Hensel's lemma for
+$`R[\![t]\!]`; for a field $`R` it is the factor-splitting step of the Newton–Puiseux algorithm.
 
-The proof is the classical coefficient recursion. A polynomial over `R⟦t⟧` is rewritten as a power
-series in `t` whose coefficients are polynomials over `R`, through the ring homomorphism
-`Polynomial.swapPowerSeries : R⟦X⟧[X] →+* R[X]⟦X⟧` (`TauCeti.RingTheory.PowerSeries.Swap`).
-Write `G = Σ Gₖ tᵏ` and `H = Σ Hₖ tᵏ` with `G₀ = g` and `H₀ = h`. The coefficient of `tᵏ` in
-`G * H = P` reads
+The proof is the classical coefficient recursion. A polynomial over $`R[\![t]\!]` is rewritten as a
+power series in $`t` whose coefficients are polynomials over $`R`, through the ring homomorphism
+{name}`Polynomial.swapPowerSeries`, from $`R[\![X]\!][X]` to $`R[X][\![X]\!]`
+({module}`TauCeti.RingTheory.PowerSeries.Swap`). Write $`G = \Sigma G_k t^k` and
+$`H = \Sigma H_k t^k` with $`G_0 = g` and $`H_0 = h`. The coefficient of $`t^k` in $`G \cdot H = P`
+reads
 
-`g * Hₖ + h * Gₖ = Pₖ - Σ_{0 < i < k} Gᵢ * H_{k - i}`,
+$`g \cdot H_k + h \cdot G_k = P_k - \Sigma_{0 < i < k}(G_i) \cdot H_{k - i}`,
 
-and, `G` and `H` being monic of the degrees of `g` and `h`, the corrections satisfy
-`deg Gₖ < deg g` and `deg Hₖ < deg h` for `k ≥ 1`. Writing `u * g + v * h = 1`, Bézout and
-division by `g` give the unique solution of this equation within those degree bounds:
-`Gₖ = (v * c) %ₘ g` and `Hₖ = u * c + h * ((v * c) /ₘ g)`, where `c` is the right-hand side
-(`Polynomial.Monic.mul_add_mul_eq_iff`). Solving it for `k = 1, 2, ...` produces the factors one
-power of `t` at a time, and the limit of these approximations is the factorization. Conversely
-every such factorization satisfies the recursion, so its coefficients up to `tⁿ` depend only on
-those of `P`, and the factorization is unique.
+and, $`G` and $`H` being monic of the degrees of $`g` and $`h`, the corrections satisfy
+$`\deg G_k < \deg g` and $`\deg H_k < \deg h` for $`k \ge 1`. Writing $`u \cdot g + v \cdot h = 1`,
+Bézout and division by $`g` give the unique solution of this equation within those degree bounds:
+$`G_k = (v \cdot c) \mathbin{\%_m} g` and
+$`H_k = u \cdot c + h \cdot ((v \cdot c) \mathbin{/_m} g)`, where $`c` is the right-hand side
+({name}`Polynomial.Monic.mul_add_mul_eq_iff`). Solving it for $`k = 1, 2, \ldots` produces the
+factors one power of $`t` at a time, and the limit of these approximations is the factorization.
+Conversely every such factorization satisfies the recursion, so its coefficients up to $`t^n` depend
+only on those of $`P`, and the factorization is unique.
 
-For a linear factor `g = X - a` this specializes to the simple-root form of Hensel's lemma. If
-`a` is a root of the reduction `p` at which `p'` is a unit, then `X - a` is coprime to
-`p /ₘ (X - a)`, so the factor lift splits off `X - α` with `α ≡ a (mod t)`. A simple root of the
-reduction lifts to exactly one root of `P` even when `P` is not monic: the pair `(R⟦t⟧, (t))` is
-Henselian by `IsAdicComplete.henselianRing`, so Hensel's lemma with uniqueness
-(`Polynomial.existsUnique_isRoot_sub_mem`) applies directly. Its coefficients obey Newton's
-recursion `αₖ * p'(a) = -[tᵏ] P(α mod tᵏ)`, which holds for every root of `P`.
+For a linear factor $`g = X - a` this specializes to the simple-root form of Hensel's lemma. If $`a`
+is a root of the reduction $`p` at which $`p'` is a unit, then $`X - a` is coprime to
+$`p \mathbin{/_m} (X - a)`, so the factor lift splits off $`X - \alpha` with
+$`\alpha \equiv a(\operatorname{mod}(t))`. A simple root of the reduction lifts to exactly one root
+of $`P` even when $`P` is not monic: the pair $`(R[\![t]\!], (t))` is Henselian by
+{name}`IsAdicComplete.henselianRing`, so Hensel's lemma with uniqueness
+({name}`Polynomial.existsUnique_isRoot_sub_mem`) applies directly. Its coefficients obey Newton's
+recursion $`\alpha_k \cdot p'(a) = -[t^k]\, P(\alpha \bmod t^k)`, which holds for every root of
+$`P`.
 
 ## Main results
 
-* `Polynomial.Monic.exists_monic_mul_eq_of_isCoprime`: existence of the lifted factorization.
-* `Polynomial.Monic.coeff_swapPowerSeries_eq_and_eq_of_mul_eq`: the coefficient recursion,
-  computing the `tᵏ`-coefficients of the factors by Bézout and division from those of lower order.
-* `Polynomial.Monic.coeff_swapPowerSeries_eq_and_eq_of_coeff_mul_eq`: the factors modulo `tⁿ⁺¹`
-  depend only on the product modulo `tⁿ⁺¹`.
-* `Polynomial.Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime`: uniqueness of the lifted
+* {forward}`Polynomial.Monic.exists_monic_mul_eq_of_isCoprime`: existence of the lifted
   factorization.
-* `Polynomial.Monic.exists_X_sub_C_mul_eq_of_isUnit_eval_derivative`: the degree-one case, which
-  splits off `X - α` with `α` lifting a simple root `a` of the reduction.
-* `Polynomial.existsUnique_isRoot_constantCoeff_eq`: a simple root of the reduction lifts to
-  exactly one root of `P`, for any polynomial `P` over `R⟦t⟧`, monic or not.
-* `Polynomial.IsRoot.coeff_mul_eval_derivative_eq_neg_coeff_eval_trunc`: Newton's recursion for
-  the coefficients of a root.
-* `Polynomial.Monic.exists_monic_mul_eq_of_nextCoeff_map_eq_zero`: over a field `K`, a monic
-  polynomial over `K⟦t⟧` whose reduction is depressed, splits, has invertible degree and is not a
-  power of `X` factors into two monic factors of positive degree. This is the degree-lowering
-  splitting step of the Newton–Puiseux algorithm, combining the coprime splitting of the reduction
-  (`Polynomial.Monic.exists_isCoprime_mul_eq_of_nextCoeff_eq_zero`) with Hensel lifting.
-* `PowerSeries.henselianLocalRing`: over a field `K`, `K⟦t⟧` is a Henselian local ring, being
-  complete for its maximal ideal `(t)`.
-* `PowerSeries.exists_pow_eq_of_constantCoeff_eq_pow` and `PowerSeries.exists_pow_eq_of_isUnit`:
-  a unit of `K⟦t⟧` whose constant coefficient is a nonzero `n`-th power, with `n` invertible in
-  `K`, is an `n`-th power; over an algebraically closed field every unit of `K⟦t⟧` has an `n`-th
-  root for every `n` invertible in `K`.
-* `PowerSeries.exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self`: if `R` has
-  characteristic `p` and the constant coefficient of `v ∈ R⟦t⟧` is `b ^ p - b`, then `v` is
-  `w ^ p - w` for some `w` with constant coefficient `b`. Hence
-  `PowerSeries.exists_pow_sub_self_eq`: if every element of `R` is of the form `b ^ p - b`, then
-  so is every power series in `R⟦t⟧`.
-* `PowerSeries.exists_smul_pow_eq`: a series `D` whose order `N` is invertible in `K` is `c ωᴺ`
-  for its leading coefficient `c` and a series `ω = t + O(t²)`.
-* `TauCeti.isSquare_powerSeries_unit_iff_constantCoeff`: over a commutative ring `R` in which `2`
-  is a unit, a unit of `R⟦X⟧` is a square if and only if its constant unit is a square.
-  `Polynomial.existsUnique_isRoot_constantCoeff_eq` applies to the square-root polynomial
-  because its derivative `2c` is a unit.
-* `TauCeti.isUnit_two_of_isSquare_powerSeries_one_add_X`: over any commutative ring,
-  a square root of `1 + X` forces `2` to be a unit, by its degree-one coefficient.
-* `TauCeti.forall_isSquare_powerSeries_units_iff`: over any commutative ring `R`, every unit
-  of `R⟦X⟧` is a square if and only if every unit of `R` is square and `2` is a unit.
+* {forward}`Polynomial.Monic.coeff_swapPowerSeries_eq_and_eq_of_mul_eq`: the coefficient recursion,
+  computing the $`t^k`-coefficients of the factors by Bézout and division from those of lower order.
+* {forward}`Polynomial.Monic.coeff_swapPowerSeries_eq_and_eq_of_coeff_mul_eq`: the factors modulo
+  $`t^{n+1}` depend only on the product modulo $`t^{n+1}`.
+* {forward}`Polynomial.Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime`: uniqueness of the lifted
+  factorization.
+* {forward}`Polynomial.Monic.exists_X_sub_C_mul_eq_of_isUnit_eval_derivative`: the degree-one case,
+  which splits off $`X - \alpha` with $`\alpha` lifting a simple root $`a` of the reduction.
+* {forward}`Polynomial.existsUnique_isRoot_constantCoeff_eq`: a simple root of the reduction lifts
+  to exactly one root of $`P`, for any polynomial $`P` over $`R[\![t]\!]`, monic or not.
+* {forward}`Polynomial.IsRoot.coeff_mul_eval_derivative_eq_neg_coeff_eval_trunc`: Newton's recursion
+  for the coefficients of a root.
+* {forward}`Polynomial.Monic.exists_monic_mul_eq_of_nextCoeff_map_eq_zero`: over a field $`K`, a
+  monic polynomial over $`K[\![t]\!]` whose reduction is depressed, splits, has invertible degree
+  and is not a power of $`X` factors into two monic factors of positive degree. This is the
+  degree-lowering splitting step of the Newton–Puiseux algorithm, combining the coprime splitting of
+  the reduction ({name}`Polynomial.Monic.exists_isCoprime_mul_eq_of_nextCoeff_eq_zero`) with Hensel
+  lifting.
+* {forward}`PowerSeries.henselianLocalRing`: over a field $`K`, $`K[\![t]\!]` is a Henselian local
+  ring, being complete for its maximal ideal $`(t)`.
+* {forward}`PowerSeries.exists_pow_eq_of_constantCoeff_eq_pow` and
+  {forward}`PowerSeries.exists_pow_eq_of_isUnit`: a unit of $`K[\![t]\!]` whose constant coefficient
+  is a nonzero $`n`-th power, with $`n` invertible in $`K`, is an $`n`-th power; over an
+  algebraically closed field every unit of $`K[\![t]\!]` has an $`n`-th root for every $`n`
+  invertible in $`K`.
+* {forward}`PowerSeries.exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self`: if $`R` has
+  characteristic $`p` and the constant coefficient of $`v \in R[\![t]\!]` is $`b^p - b`, then $`v`
+  is $`w^p - w` for some $`w` with constant coefficient $`b`. Hence
+  {forward}`PowerSeries.exists_pow_sub_self_eq`: if every element of $`R` is of the form $`b^p - b`,
+  then so is every power series in $`R[\![t]\!]`.
+* {forward}`PowerSeries.exists_smul_pow_eq`: a series $`D` whose order $`N` is invertible in $`K` is
+  $`c\,\omega^N` for its leading coefficient $`c` and a series $`\omega = t + O(t^2)`.
+* {forward}`TauCeti.isSquare_powerSeries_unit_iff_constantCoeff`: over a commutative ring $`R` in
+  which $`2` is a unit, a unit of $`R[\![X]\!]` is a square if and only if its constant unit is a
+  square. {forward}`Polynomial.existsUnique_isRoot_constantCoeff_eq` applies to the square-root
+  polynomial because its derivative $`2c` is a unit.
+* {forward}`TauCeti.isUnit_two_of_isSquare_powerSeries_one_add_X`: over any commutative ring,
+  a square root of $`1 + X` forces $`2` to be a unit, by its degree-one coefficient.
+* {forward}`TauCeti.forall_isSquare_powerSeries_units_iff`: over any commutative ring $`R`, every
+  unit of $`R[\![X]\!]` is a square if and only if every unit of $`R` is square and $`2` is a unit.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Theorem 7.18, for
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Theorem 7.18, for
   Hensel's lemma over complete local rings by successive approximation.
-* H. Mannaa and T. Coquand, *Dynamic Newton–Puiseux Theorem*, arXiv:1304.6770, §1, where the
+* H. Mannaa and T. Coquand, _Dynamic Newton–Puiseux Theorem_, arXiv:1304.6770, §1, where the
   factor-lifting form of Hensel's lemma is the splitting step of the Newton–Puiseux algorithm.
 -/
 
@@ -116,10 +126,10 @@ section Hensel
 
 variable {R : Type*} [CommRing R]
 
-/-- The successive approximations to the Hensel lift of `p = g * h (mod t)`: the `k`-th pair
-agrees with the lifted factors modulo `t ^ (k + 1)`. The correction at step `k + 1` is
-`(a c, b c)`, where `c` is the `tᵏ⁺¹`-coefficient of the current error and `a`, `b` solve
-`g * b c + h * a c = c`. -/
+/-- The successive approximations to the Hensel lift of $`p = g \cdot h(\operatorname{mod}(t))`: the
+$`k`-th pair agrees with the lifted factors modulo $`t^{k + 1}`. The correction at step $`k + 1` is
+$`(a(c), b(c))`, where $`c` is the $`t^{k+1}`-coefficient of the current error and {lean}`a`,
+{lean}`b` solve $`g \cdot b(c) + h \cdot a(c) = c`. -/
 private def approx (p : R[X]⟦X⟧) (g h : R[X]) (a b : R[X] → R[X]) :
     ℕ → R[X]⟦X⟧ × R[X]⟦X⟧
   | 0 => (PowerSeries.C g, PowerSeries.C h)
@@ -129,8 +139,8 @@ private def approx (p : R[X]⟦X⟧) (g h : R[X]) (a b : R[X] → R[X]) :
     (S.1 + PowerSeries.X ^ (k + 1) * PowerSeries.C (a c),
       S.2 + PowerSeries.X ^ (k + 1) * PowerSeries.C (b c))
 
-/-- The coefficients of the approximations stabilize: those of `tʲ` no longer change after step
-`j`. -/
+/-- The coefficients of the approximations stabilize: those of $`t^j` no longer change after step
+{lean}`j`. -/
 private theorem coeff_approx_of_le (p : R[X]⟦X⟧) (g h : R[X]) (a b : R[X] → R[X]) {j k : ℕ}
     (hjk : j ≤ k) :
     PowerSeries.coeff j (approx p g h a b k).1 = PowerSeries.coeff j (approx p g h a b j).1 ∧
@@ -141,9 +151,10 @@ private theorem coeff_approx_of_le (p : R[X]⟦X⟧) (g h : R[X]) (a b : R[X] �
     simpa [approx, PowerSeries.coeff_X_pow_mul', show ¬k + 1 ≤ j by omega,
       show j ≠ k + 1 by omega] using ih
 
-/-- The invariants of the successive approximations to the Hensel lift of a monic `P` with
-`P = g * h (mod t)`: their constant coefficients are `g` and `h`, their higher coefficients have
-degree `< deg g` and `< deg h`, and the error vanishes modulo `t ^ (k + 1)`. -/
+/-- The invariants of the successive approximations to the Hensel lift of a monic {lean}`P` with
+$`P = g \cdot h(\operatorname{mod}(t))`: their constant coefficients are {lean}`g` and {lean}`h`,
+their higher coefficients have degree $`< \deg g` and $`< \deg h`, and the error vanishes modulo
+$`t^{k + 1}`. -/
 private theorem approx_spec [Nontrivial R] {P : R⟦X⟧[X]} (hP : P.Monic) {g h : R[X]} (hg : g.Monic)
     (hh : h.Monic) (hPgh : P.map PowerSeries.constantCoeff = g * h) {a b : R[X] → R[X]}
     (ha : ∀ c ∈ degreeLT R (g.natDegree + h.natDegree), a c ∈ degreeLT R g.natDegree)
@@ -206,9 +217,9 @@ private theorem approx_spec [Nontrivial R] {P : R⟦X⟧[X]} (hP : P.Monic) {g h
       rw [map_mul] at hE'
       linear_combination hE + PowerSeries.X ^ (k + 1) * hE'
 
-/-- If the error of the `k`-th approximation vanishes modulo `t ^ (k + 1)` for every `k`, then the
-limits of the approximations, whose `tʲ`-coefficient is that of the `j`-th approximation, multiply
-to `p`. -/
+/-- If the error of the $`k`-th approximation vanishes modulo $`t^{k + 1}` for every $`k`, then the
+limits of the approximations, whose $`t^j`-coefficient is that of the $`j`-th approximation,
+multiply to {lean}`p`. -/
 private theorem mk_coeff_approx_mul_mk_coeff_approx (p : R[X]⟦X⟧) (g h : R[X])
     (a b : R[X] → R[X])
     (hp : ∀ k, PowerSeries.X ^ (k + 1) ∣ p - (approx p g h a b k).1 * (approx p g h a b k).2) :
@@ -223,10 +234,11 @@ private theorem mk_coeff_approx_mul_mk_coeff_approx (p : R[X]⟦X⟧) (g h : R[X
   simp only [PowerSeries.coeff_mk, (coeff_approx_of_le p g h a b (show x.1 ≤ n by omega)).1,
     (coeff_approx_of_le p g h a b (show x.2 ≤ n by omega)).2]
 
-/-- A monic polynomial `P` over `R⟦t⟧` whose reduction modulo `t` is a product `g * h` of
-coprime polynomials with `g` monic factors as `P = G * H` with `G` and `H` monic and reducing to
-`g` and `h`. This is the coprime-factor form of Hensel's lemma over `R⟦t⟧`; `h` is automatically
-monic, and the factors are unique by `Polynomial.Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime`. -/
+/-- A monic polynomial {lean}`P` over $`R[\![t]\!]` whose reduction modulo $`t` is a product
+$`g \cdot h` of coprime polynomials with {lean}`g` monic factors as $`P = G \cdot H` with $`G` and
+$`H` monic and reducing to {lean}`g` and {lean}`h`. This is the coprime-factor form of Hensel's
+lemma over $`R[\![t]\!]`; {lean}`h` is automatically monic, and the factors are unique by
+{forward}`Polynomial.Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime`. -/
 theorem Monic.exists_monic_mul_eq_of_isCoprime {P : R⟦X⟧[X]} (hP : P.Monic) {g h : R[X]}
     (hg : g.Monic) (hgh : IsCoprime g h) (hPgh : P.map PowerSeries.constantCoeff = g * h) :
     ∃ G H : R⟦X⟧[X], G.Monic ∧ H.Monic ∧ G.map PowerSeries.constantCoeff = g ∧
@@ -249,12 +261,14 @@ theorem Monic.exists_monic_mul_eq_of_isCoprime {P : R⟦X⟧[X]} (hP : P.Monic) 
   refine ⟨G, H, hG, hH, hGg, hHh, swapPowerSeries_injective ?_⟩
   rw [map_mul, hGS, hHS, mk_coeff_approx_mul_mk_coeff_approx _ _ _ _ _ fun n ↦ (inv n).2.2.2]
 
-/-- **The coefficient recursion of Hensel lifting.** Let `G * H = P` over `R⟦t⟧` with `G` monic,
-and let `u * g + v * h = 1` be a Bézout relation between the reductions `g` and `h` of `G` and `H`
-modulo `t`. For `k ≠ 0` write `Gᵢ`, `Hᵢ` and `Pᵢ` for the `tⁱ`-coefficients and put
-`c = Pₖ - Σ_{0 < i < k} Gᵢ * H_{k - i}`. Then `Gₖ` is the remainder of `v * c` on division by
-`g`, and `Hₖ = u * c + h * ((v * c) /ₘ g)`. So the factors are determined one power of `t` at a
-time by `P`, the reductions and the Bézout coefficients. -/
+/-- *The coefficient recursion of Hensel lifting.* Let $`G \cdot H = P` over $`R[\![t]\!]` with
+{lean}`G` monic, and let $`u \cdot g + v \cdot h = 1` be a Bézout relation between the reductions
+$`g` and $`h` of {lean}`G` and {lean}`H` modulo $`t`. For $`k \ne 0` write $`G_i`, $`H_i` and $`P_i`
+for the $`t^i`-coefficients and put $`c = P_k - \Sigma_{0 < i < k}(G_i) \cdot H_{k - i}`. Then
+$`G_k` is the remainder of $`v \cdot c` on division by $`g`, and
+$`H_k = u \cdot c + h \cdot ((v \cdot c) \mathbin{/_m} g)`. So the factors are determined one power
+of $`t` at a time by {lean}`P`, the reductions and the Bézout coefficients.
+-/
 theorem Monic.coeff_swapPowerSeries_eq_and_eq_of_mul_eq {G H P : R⟦X⟧[X]} (hG : G.Monic)
     (hGH : G * H = P) {u v : R[X]}
     (huv : u * G.map PowerSeries.constantCoeff + v * H.map PowerSeries.constantCoeff = 1) {k : ℕ}
@@ -279,11 +293,11 @@ theorem Monic.coeff_swapPowerSeries_eq_and_eq_of_mul_eq {G H P : R⟦X⟧[X]} (h
       constantCoeff_swapPowerSeries, mul_comm (PowerSeries.coeff k _)]
   simp only [c, hsplit, add_sub_cancel_right]
 
-/-- **The lifted factors modulo `tⁿ⁺¹` depend only on the product modulo `tⁿ⁺¹`.** Let `G` and
-`G'` be monic over `R⟦t⟧` with the same reduction modulo `t`, coprime to the reduction of `H`.
-If `G * H` and `G' * H'` have the same `tⁱ`-coefficients for `i ≤ n`, then so have `G` and `G'`,
-and `H` and `H'`. Letting `n` grow recovers
-`Polynomial.Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime`. -/
+/-- *The lifted factors modulo $`t^{n+1}` depend only on the product modulo $`t^{n+1}`.* Let
+{lean}`G` and {lean}`G'` be monic over $`R[\![t]\!]` with the same reduction modulo $`t`, coprime to
+the reduction of {lean}`H`. If $`G \cdot H` and $`G' \cdot H'` have the same $`t^i`-coefficients for
+$`i \le n`, then so have {lean}`G` and {lean}`G'`, and {lean}`H` and {lean}`H'`. Letting {lean}`n`
+grow recovers {forward}`Polynomial.Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime`. -/
 theorem Monic.coeff_swapPowerSeries_eq_and_eq_of_coeff_mul_eq {G G' H H' : R⟦X⟧[X]}
     (hG : G.Monic) (hG' : G'.Monic)
     (hGG' : G.map PowerSeries.constantCoeff = G'.map PowerSeries.constantCoeff)
@@ -321,9 +335,9 @@ theorem Monic.coeff_swapPowerSeries_eq_and_eq_of_coeff_mul_eq {G G' H H' : R⟦X
     rw [hG₁, hH₁, hG₂, hH₂, hc, hGG', hHH']
     exact ⟨rfl, rfl⟩
 
-/-- Uniqueness of Hensel lifting over `R⟦t⟧`: if `G * H = G' * H'` with `G` and `G'` monic and
-reducing modulo `t` to the same polynomial, coprime to the reduction of `H`, then `G = G'` and
-`H = H'`. No monicity of `H` or `H'` is needed. -/
+/-- Uniqueness of Hensel lifting over $`R[\![t]\!]`: if $`G \cdot H = G' \cdot H'` with {lean}`G`
+and {lean}`G'` monic and reducing modulo $`t` to the same polynomial, coprime to the reduction of
+{lean}`H`, then $`G = G'` and $`H = H'`. No monicity of {lean}`H` or {lean}`H'` is needed. -/
 theorem Monic.eq_and_eq_of_mul_eq_mul_of_isCoprime {G G' H H' : R⟦X⟧[X]} (hG : G.Monic)
     (hG' : G'.Monic) (hGG' : G.map PowerSeries.constantCoeff = G'.map PowerSeries.constantCoeff)
     (hcop : IsCoprime (G.map PowerSeries.constantCoeff) (H.map PowerSeries.constantCoeff))
@@ -339,11 +353,12 @@ section SimpleRoot
 
 variable {R : Type*} [CommRing R]
 
-/-- **The degree-one case of coprime-factor Hensel lifting over `R⟦t⟧`.** Let `P` be monic over
-`R⟦t⟧` and let `a` be a simple root of its reduction `p` modulo `t`: `p (a) = 0` and `p' (a)` is a
-unit. Then `p = (X - a) * (p /ₘ (X - a))` with coprime factors, and lifting this factorization
-gives `P = (X - α) * H` with `α` of constant coefficient `a` and `H` monic reducing to
-`p /ₘ (X - a)`. In particular `α` is a root of `P` lifting `a`. -/
+/-- *The degree-one case of coprime-factor Hensel lifting over $`R[\![t]\!]`.* Let {lean}`P` be
+monic over $`R[\![t]\!]` and let {lean}`a` be a simple root of its reduction $`p` modulo $`t`:
+$`p(a) = 0` and $`p'(a)` is a unit. Then $`p = (X - a) \cdot (p \mathbin{/_m} (X - a))` with coprime
+factors, and lifting this factorization gives $`P = (X - \alpha) \cdot H` with $`\alpha` of constant
+coefficient {lean}`a` and $`H` monic reducing to $`p \mathbin{/_m} (X - a)`. In particular $`\alpha`
+is a root of {lean}`P` lifting {lean}`a`. -/
 theorem Monic.exists_X_sub_C_mul_eq_of_isUnit_eval_derivative {P : R⟦X⟧[X]} (hP : P.Monic)
     {a : R} (hroot : (P.map PowerSeries.constantCoeff).IsRoot a)
     (hunit : IsUnit ((P.map PowerSeries.constantCoeff).derivative.eval a)) :
@@ -365,10 +380,11 @@ theorem Monic.exists_X_sub_C_mul_eq_of_isUnit_eval_derivative {P : R⟦X⟧[X]} 
   simp only [coeff_map, coeff_sub, coeff_X_zero, coeff_C_zero, zero_sub] at h₀
   rw [map_neg, h₀, neg_neg]
 
-/-- **Simple roots lift uniquely over `R⟦t⟧`.** If `a` is a simple root of the reduction modulo
-`t` of a polynomial `P` over `R⟦t⟧`, then `P` has exactly one root with constant coefficient `a`.
-`P` need not be monic. This is `Polynomial.existsUnique_isRoot_sub_mem` for the Henselian pair
-`(R⟦t⟧, (t))`, read through `PowerSeries.constantCoeff`. -/
+/-- *Simple roots lift uniquely over $`R[\![t]\!]`.* If {lean}`a` is a simple root of the reduction
+modulo $`t` of a polynomial {lean}`P` over $`R[\![t]\!]`, then {lean}`P` has exactly one root with
+constant coefficient {lean}`a`. {lean}`P` need not be monic. This is
+{name}`Polynomial.existsUnique_isRoot_sub_mem` for the Henselian pair $`(R[\![t]\!], (t))`, read
+through {name}`PowerSeries.constantCoeff`. -/
 theorem existsUnique_isRoot_constantCoeff_eq (P : R⟦X⟧[X]) {a : R}
     (hroot : (P.map PowerSeries.constantCoeff).IsRoot a)
     (hunit : IsUnit ((P.map PowerSeries.constantCoeff).derivative.eval a)) :
@@ -379,14 +395,16 @@ theorem existsUnique_isRoot_constantCoeff_eq (P : R⟦X⟧[X]) {a : R}
     (a₀ := PowerSeries.C a) (by simpa [hmem, ← eval_map_apply] using hroot)
     ((PowerSeries.isUnit_iff_constantCoeff.mpr (by simpa [← eval_map_apply] using hunit)).map _)
 
-/-- **Newton's recursion for the coefficients of a root over `R⟦t⟧`.** Let `α` be a root of a
-polynomial `P` over `R⟦t⟧`, and let `p` be the reduction of `P` modulo `t` and `a` the constant
-coefficient of `α`. For `k ≠ 0` the `tᵏ`-coefficient `αₖ` of `α` satisfies
-`αₖ * p'(a) = -[tᵏ] P(α mod tᵏ)`, where `α mod tᵏ` is the truncation `PowerSeries.trunc k α`.
+/-- *Newton's recursion for the coefficients of a root over $`R[\![t]\!]`.* Let {lean}`α` be a root
+of a polynomial {lean}`P` over $`R[\![t]\!]`, and let $`p` be the reduction of {lean}`P` modulo $`t`
+and $`a` the constant coefficient of {lean}`α`. For $`k \ne 0` the $`t^k`-coefficient $`\alpha_k` of
+{lean}`α` satisfies $`\alpha_k \cdot p'(a) = -[t^k]\, P(\alpha \bmod t^k)`, where
+$`\alpha \bmod t^k` is the truncation {lean}`PowerSeries.trunc k α`.
 
-When `p'(a)` is a unit this determines `α` from `a` one coefficient at a time, as in Newton's
-method for the simple-root form of Hensel's lemma. So the unique root lifting a simple root `a`
-(`Polynomial.existsUnique_isRoot_constantCoeff_eq`) has the coefficients of Newton's recursion. -/
+When $`p'(a)` is a unit this determines {lean}`α` from $`a` one coefficient at a time, as in
+Newton's method for the simple-root form of Hensel's lemma. So the unique root lifting a simple root
+$`a` ({name}`Polynomial.existsUnique_isRoot_constantCoeff_eq`) has the coefficients of Newton's
+recursion. -/
 theorem IsRoot.coeff_mul_eval_derivative_eq_neg_coeff_eval_trunc {P : R⟦X⟧[X]} {α : R⟦X⟧}
     (hα : P.IsRoot α) {k : ℕ} (hk : k ≠ 0) :
     PowerSeries.coeff k α *
@@ -421,12 +439,13 @@ section Splitting
 
 variable {K : Type*} [Field K]
 
-/-- A monic polynomial `P` over `K⟦t⟧` whose reduction modulo `t` has vanishing subleading
-coefficient, splits, has invertible degree and is not `X ^ P.natDegree` factors as `P = G * H` with
-`G` and `H` monic of positive degree. This is the splitting step of the Newton–Puiseux algorithm:
-the reduction splits into coprime monic factors of positive degree
-(`Polynomial.Monic.exists_isCoprime_mul_eq_of_nextCoeff_eq_zero`), and Hensel's lemma lifts them.
-In particular both factors have degree less than that of `P`, by `Polynomial.Monic.natDegree_mul`.
+/-- A monic polynomial {lean}`P` over $`K[\![t]\!]` whose reduction modulo $`t` has vanishing
+subleading coefficient, splits, has invertible degree and is not {lean}`(X ^ P.natDegree : K[X])`
+factors as $`P = G \cdot H` with $`G` and $`H` monic of positive degree. This is the splitting step
+of the Newton–Puiseux algorithm: the reduction splits into coprime monic factors of positive degree
+({name}`Polynomial.Monic.exists_isCoprime_mul_eq_of_nextCoeff_eq_zero`), and Hensel's lemma lifts
+them. In particular both factors have degree less than that of {lean}`P`, by
+{name}`Polynomial.Monic.natDegree_mul`.
 -/
 theorem Monic.exists_monic_mul_eq_of_nextCoeff_map_eq_zero {P : K⟦X⟧[X]} (hP : P.Monic)
     (hs : (P.map PowerSeries.constantCoeff).Splits) (hm : (P.natDegree : K) ≠ 0)
@@ -449,19 +468,20 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K]
 
-/-- **Hensel's lemma for `K⟦t⟧`.** Over a field `K`, the power series ring `K⟦t⟧` is a Henselian
-local ring: it is complete for its maximal ideal `(t)`, so this is Mathlib's
-`IsAdicComplete.henselianRing` at the maximal ideal, read through
-`TauCeti.IsAdicComplete.henselianLocalRing`. -/
+/-- *Hensel's lemma for $`K[\![t]\!]`.* Over a field {lean}`K`, the power series ring $`K[\![t]\!]`
+is a Henselian local ring: it is complete for its maximal ideal $`(t)`, so this is Mathlib's
+{name}`IsAdicComplete.henselianRing` at the maximal ideal, read through
+{name}`TauCeti.IsAdicComplete.henselianLocalRing`. -/
 instance henselianLocalRing : HenselianLocalRing K⟦X⟧ :=
   have : IsAdicComplete (IsLocalRing.maximalIdeal K⟦X⟧) K⟦X⟧ := by
     rw [maximalIdeal_eq_span_X]
     infer_instance
   TauCeti.IsAdicComplete.henselianLocalRing _
 
-/-- **`n`-th roots of units in `K⟦t⟧`.** If `n` is invertible in `K` and the constant
-coefficient of `u` is `c ^ n` for some `c ≠ 0`, then `u` has an `n`-th root with constant
-coefficient `c`, by Hensel's lemma applied to `X ^ n - u` at the approximate root `c`. -/
+/-- *{lean}`n`-th roots of units in $`K[\![t]\!]`.* If {lean}`n` is invertible in {lean}`K` and the
+constant coefficient of {lean}`u` is $`c^n` for some $`c \ne 0`, then {lean}`u` has an {lean}`n`-th
+root with constant coefficient {lean}`c`, by Hensel's lemma applied to $`X^n - u` at the approximate
+root {lean}`c`. -/
 theorem exists_pow_eq_of_constantCoeff_eq_pow {n : ℕ} (hn : (n : K) ≠ 0) {u : K⟦X⟧} {c : K}
     (hc : c ≠ 0) (hu : constantCoeff u = c ^ n) :
     ∃ v : K⟦X⟧, v ^ n = u ∧ constantCoeff v = c := by
@@ -477,8 +497,8 @@ theorem exists_pow_eq_of_constantCoeff_eq_pow {n : ℕ} (hn : (n : K) ≠ 0) {u 
     (by rw [← map_pow, hres, map_pow, constantCoeff_C, hu])
   exact ⟨v, hv, by rwa [hres, constantCoeff_C] at hvc⟩
 
-/-- Over an algebraically closed field `K`, every unit of `K⟦t⟧` has an `n`-th root for every `n`
-invertible in `K`. -/
+/-- Over an algebraically closed field {lean}`K`, every unit of $`K[\![t]\!]` has an {lean}`n`-th
+root for every {lean}`n` invertible in {lean}`K`. -/
 theorem exists_pow_eq_of_isUnit [IsAlgClosed K] {n : ℕ} (hn : (n : K) ≠ 0) {u : K⟦X⟧}
     (hu : IsUnit u) : ∃ v : K⟦X⟧, v ^ n = u := by
   have hn0 : n ≠ 0 := by
@@ -493,11 +513,11 @@ theorem exists_pow_eq_of_isUnit [IsAlgClosed K] {n : ℕ} (hn : (n : K) ≠ 0) {
   exact ⟨v, hv⟩
 
 open Polynomial in
-/-- **Artin–Schreier equations in `R⟦t⟧`.** If `R` has characteristic `p` and the constant
-coefficient of `v` is `b ^ p - b`, then `v = w ^ p - w` for some `w ∈ R⟦t⟧` with constant
-coefficient `b`. Indeed `b` is a simple root of the reduction of `X ^ p - X - v`, whose derivative
-is `-1` in characteristic `p`, so it lifts by Hensel's lemma
-(`Polynomial.existsUnique_isRoot_constantCoeff_eq`). -/
+/-- *Artin–Schreier equations in $`R[\![t]\!]`.* If {lean}`R` has characteristic {lean}`p` and the
+constant coefficient of {lean}`v` is $`b^p - b`, then $`v = w^p - w` for some $`w \in R[\![t]\!]`
+with constant coefficient {lean}`b`. Indeed {lean}`b` is a simple root of the reduction of
+$`X^p - X - v`, whose derivative is $`-1` in characteristic {lean}`p`, so it lifts by Hensel's lemma
+({name}`Polynomial.existsUnique_isRoot_constantCoeff_eq`). -/
 theorem exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self {R : Type*} [CommRing R] {p : ℕ}
     [CharP R p] {v : R⟦X⟧} {b : R} (hv : constantCoeff v = b ^ p - b) :
     ∃ w : R⟦X⟧, w ^ p - w = v ∧ constantCoeff w = b := by
@@ -506,9 +526,9 @@ theorem exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self {R : Type*} [Com
     (by simp [Polynomial.derivative_X_pow])
   exact ⟨w, by simpa [sub_eq_zero] using hw, hwb⟩
 
-/-- **Artin–Schreier equations in `R⟦t⟧`.** If `R` has characteristic `p` and every element of `R`
-is of the form `b ^ p - b`, then so is every power series over `R`
-(`PowerSeries.exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self`). -/
+/-- *Artin–Schreier equations in $`R[\![t]\!]`.* If {lean}`R` has characteristic {lean}`p` and every
+element of {lean}`R` is of the form $`b^p - b`, then so is every power series over {lean}`R`
+({name}`PowerSeries.exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self`). -/
 theorem exists_pow_sub_self_eq {R : Type*} [CommRing R] {p : ℕ} [CharP R p] (v : R⟦X⟧)
     (hR : Function.Surjective fun a : R ↦ a ^ p - a) :
     ∃ w : R⟦X⟧, w ^ p - w = v := by
@@ -516,9 +536,9 @@ theorem exists_pow_sub_self_eq {R : Type*} [CommRing R] {p : ℕ} [CharP R p] (v
   obtain ⟨w, hw, -⟩ := exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self hb.symm
   exact ⟨w, hw⟩
 
-/-- **Normalizing a series to a power of a coordinate.** If the order `N` of `D ∈ K⟦t⟧` is
-invertible in `K`, then `D = c ωᴺ` for a series `ω = t + O(t²)`, where `c` is the leading
-coefficient of `D`. -/
+/-- *Normalizing a series to a power of a coordinate.* If the order $`N` of $`D \in K[\![t]\!]` is
+invertible in {lean}`K`, then $`D = c\,\omega^N` for a series $`\omega = t + O(t^2)`, where $`c` is
+the leading coefficient of {lean}`D`. -/
 theorem exists_smul_pow_eq {D : K⟦X⟧} (hN : (D.order.toNat : K) ≠ 0) :
     ∃ ω : K⟦X⟧, constantCoeff ω = 0 ∧ coeff 1 ω = 1 ∧
       constantCoeff D.divXPowOrder • ω ^ D.order.toNat = D := by
@@ -565,7 +585,7 @@ theorem isSquare_powerSeries_unit_iff_constantCoeff {R : Type*} [CommRing R]
     rw [Units.val_mul]
     simpa only [hv, pow_two] using hg.symm
 
-/-- A square root of `1+X` forces two to be a unit in any commutative ring.
+/-- A square root of $`1+X` forces two to be a unit in any commutative ring.
 The degree-one coefficient supplies an inverse of two. -/
 theorem isUnit_two_of_isSquare_powerSeries_one_add_X {R : Type*} [CommRing R]
     (h : IsSquare (1 + X : PowerSeries R)) : IsUnit (2 : R) := by

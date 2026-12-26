@@ -10,46 +10,52 @@ import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.Pochhammer
 import TauCeti.Algebra.Polynomial.PowChar
 import TauCeti.LinearAlgebra.LinearIndependent.FiniteSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # P-recursive sequences
 
-Let `k` be a field and `K` a commutative `k`-algebra. A sequence `a : ℕ → K` is *P-recursive* over
-`k` if it satisfies a linear recurrence `∑ i ≤ r, qᵢ(n) a(n + i) = 0`, for every `n`, with
-polynomial coefficients `qᵢ ∈ k[X]` evaluated at `(n : k)` and nonzero leading coefficient `q_r`.
-The predicate `TauCeti.IsPRecursive` is defined in `TauCeti.RingTheory.PowerSeries.DFinite.Basic`,
-where a power series is shown to be D-finite over `k` exactly when its coefficient sequence is
-P-recursive (`PowerSeries.isDFinite_iff_isPRecursive`).
+Let $`k` be a field and $`K` a commutative $`k`-algebra. A sequence $`a : \mathbb{N} \to K` is
+_P-recursive_ over $`k` if it satisfies a linear recurrence $`\sum_{i \le r} q_i(n)\, a(n + i) = 0`,
+for every $`n`, with polynomial coefficients $`q_i \in k[X]` evaluated at $`(n : k)` and nonzero
+leading coefficient $`q_r`. The predicate {name}`TauCeti.IsPRecursive` is defined in
+{module}`TauCeti.RingTheory.PowerSeries.DFinite.Basic`, where a power series is shown to be D-finite
+over $`k` exactly when its coefficient sequence is P-recursive
+({name}`PowerSeries.isDFinite_iff_isPRecursive`).
 
 P-recursive sequences are closed under shifts in both directions, under changes of finitely many
-terms, under partial sums and under termwise products. In characteristic `p` every sequence is
-P-recursive, by the recurrence `(nᵖ - n) a(n) = 0`.
+terms, under partial sums and under termwise products. In characteristic $`p` every sequence is
+P-recursive, by the recurrence $`(n^p - n) a(n) = 0`.
 
-For termwise products we use Stanley's germ argument in module form. Let `k[X]` act on sequences
-by `(p • u)(n) = p(n) u(n)`. If `a` is P-recursive of order `r`, each shift of `a` can be multiplied
-by a nonzero polynomial to land in the span of its first `r` shifts. If `b` is P-recursive too,
-multiplying the corresponding polynomials for `a` and `b` gives a nonzero polynomial for each
-shift of `a * b` that sends it into the span of finitely many products. Thus the shifts of
-`a * b` are linearly dependent.
+For termwise products we use Stanley's germ argument in module form. Let $`k[X]` act on sequences by
+$`(p \cdot u)(n) = p(n) u(n)`. If $`a` is P-recursive of order $`r`, each shift of $`a` can be
+multiplied by a nonzero polynomial to land in the span of its first $`r` shifts. If $`b` is
+P-recursive too, multiplying the corresponding polynomials for $`a` and $`b` gives a nonzero
+polynomial for each shift of $`a \cdot b` that sends it into the span of finitely many products.
+Thus the shifts of $`a \cdot b` are linearly dependent.
 
 ## Main results
 
-* `PowerSeries.isDFinite_mk_iff_isPRecursive`: the series `∑ aₙ Xⁿ` is D-finite iff `a` is
-  P-recursive.
-* `TauCeti.IsPRecursive.mul`: termwise products of P-recursive sequences are P-recursive.
-* `TauCeti.isPRecursive_shift_iff`: a sequence is P-recursive iff its shift is.
-* `TauCeti.IsPRecursive.congr_eventuallyEq`: P-recursiveness depends only on the tail.
-* `TauCeti.IsPRecursive.sum_range`: partial sums of P-recursive sequences are P-recursive.
-* `TauCeti.isPRecursive_of_charP`: in characteristic `p` every sequence is P-recursive.
+* {forward}`PowerSeries.isDFinite_mk_iff_isPRecursive`: the series $`\sum a_n X^n` is D-finite iff
+  $`a` is P-recursive.
+* {forward}`TauCeti.IsPRecursive.mul`: termwise products of P-recursive sequences are P-recursive.
+* {forward}`TauCeti.isPRecursive_shift_iff`: a sequence is P-recursive iff its shift is.
+* {forward}`TauCeti.IsPRecursive.congr_eventuallyEq`: P-recursiveness depends only on the tail.
+* {forward}`TauCeti.IsPRecursive.sum_range`: partial sums of P-recursive sequences are P-recursive.
+* {forward}`TauCeti.isPRecursive_of_charP`: in characteristic $`p` every sequence is P-recursive.
 
-The germ argument follows the private lemmas `exists_finset_of_recurrence` and
-`exists_recurrence_of_finset` behind `IsDFinite.hadamard` in `COMB/DFinite/Closure.lean` of
-B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), there for sequences in a field;
-the rest is written for the Tau Ceti API, with AI assistance (Claude).
+The germ argument follows the private lemmas (one turning a recurrence into a finite spanning set of
+shifts) and (one turning such a finite set back into a recurrence) behind the source's
+Hadamard-product closure theorem for D-finite series in the file COMB/DFinite/Closure.lean of B.
+Braams, [bjbraams/lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), there for sequences in a field; the rest is written
+for the Tau Ceti API, with AI assistance (Claude).
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, second edition, Cambridge University
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, second edition, Cambridge University
   Press, 2024, (6.34), Propositions 6.4.3 and 6.4.5, pp. 204–205, and Theorem 6.4.12, p. 210.
 -/
 
@@ -64,16 +70,16 @@ section PRecursive
 
 variable {k K : Type*} [Field k] [CommRing K] [Algebra k K]
 
-/-- Over a field of characteristic `p`, every sequence is P-recursive, by the recurrence
-`(nᵖ - n) a(n) = 0`. -/
+/-- Over a field of characteristic {lean}`p`, every sequence is P-recursive, by the recurrence
+$`(n^p - n) a(n) = 0`. -/
 theorem isPRecursive_of_charP (p : ℕ) [Fact p.Prime] [CharP k p] (a : ℕ → K) :
     IsPRecursive k a := by
   refine isPRecursive_iff.2
     ⟨0, fun _ ↦ X ^ p - X, X_pow_sub_X_ne_zero (Fact.out : p.Prime).one_lt, fun n ↦ ?_⟩
   simp [eval_natCast_X_pow_sub_X p]
 
-/-- **Tails**: a sequence that agrees with a P-recursive sequence from some index on is
-P-recursive: multiply the recurrence by `∏_{j < N} (X - j)`, which vanishes at every `n < N`. -/
+/-- *Tails*: a sequence that agrees with a P-recursive sequence from some index on is P-recursive:
+multiply the recurrence by $`\prod_{j < N} (X - j)`, which vanishes at every $`n < N`. -/
 theorem IsPRecursive.congr_eventuallyEq {a b : ℕ → K} (ha : IsPRecursive k a)
     (hab : a =ᶠ[Filter.atTop] b) : IsPRecursive k b := by
   obtain ⟨r, q, hq, h⟩ := isPRecursive_iff.1 ha
@@ -98,7 +104,8 @@ namespace PowerSeries
 
 variable {k K : Type*} [Field k] [CommRing K] [Algebra k K]
 
-/-- The series `∑ aₙ Xⁿ` is D-finite over `k` exactly when `a` is P-recursive over `k`. -/
+/-- The series $`\sum a_n X^n` is D-finite over {lean}`k` exactly when {lean}`a` is P-recursive over
+{lean}`k`. -/
 theorem isDFinite_mk_iff_isPRecursive {a : ℕ → K} :
     IsDFinite k (mk a) ↔ TauCeti.IsPRecursive k a := by
   simpa only [coeff_mk] using isDFinite_iff_isPRecursive (k := k) (f := mk a)
@@ -129,7 +136,7 @@ theorem IsPRecursive.smul {a : ℕ → K} (ha : IsPRecursive k a) (c : K) :
   simpa only [map_smul, PowerSeries.coeff_mk, Pi.smul_def] using
     PowerSeries.isDFinite_iff_isPRecursive.mp (ha.smul c)
 
-/-- **Shifts**: a sequence is P-recursive exactly when its shift `n ↦ a(n + 1)` is. -/
+/-- *Shifts*: a sequence is P-recursive exactly when its shift $`n \mapsto a(n + 1)` is. -/
 @[simp]
 theorem isPRecursive_shift_iff {a : ℕ → K} :
     IsPRecursive k (fun n ↦ a (n + 1)) ↔ IsPRecursive k a := by
@@ -137,8 +144,8 @@ theorem isPRecursive_shift_iff {a : ℕ → K} :
   simpa only [PowerSeries.coeff_mk] using
     PowerSeries.isDFinite_mk_coeff_add_one_iff (k := k) (f := PowerSeries.mk a)
 
-/-- **Partial sums**: `n ↦ ∑ j ≤ n, a j` is P-recursive when `a` is, since its series times
-`1 - X` is the series of `a`. -/
+/-- *Partial sums*: {lean}`fun n ↦ ∑ j ∈ range (n + 1), a j` is P-recursive when {lean}`a` is, since
+its series times $`1 - X` is the series of {lean}`a`. -/
 theorem IsPRecursive.sum_range {a : ℕ → K} (ha : IsPRecursive k a) :
     IsPRecursive k fun n ↦ ∑ j ∈ range (n + 1), a j := by
   rw [← PowerSeries.isDFinite_mk_iff_isPRecursive] at ha ⊢
@@ -151,8 +158,8 @@ theorem IsPRecursive.sum_range {a : ℕ → K} (ha : IsPRecursive k a) :
 
 /-! ### Termwise products -/
 
-/-- The action of `k[X]` on sequences `ℕ → K` in which `p` multiplies the `n`-th term by
-`p(n)`. -/
+/-- The action of $`k[X]` on sequences $`\mathbb{N} \to K` in which $`p` multiplies the $`n`-th term
+by $`p(n)`. -/
 @[instance_reducible]
 private noncomputable def seqAlgebra : Algebra k[X] (ℕ → K) :=
   (RingHom.pi fun n : ℕ ↦ (algebraMap k K).comp (Polynomial.evalRingHom (n : k))).toAlgebra
@@ -164,14 +171,14 @@ private theorem seq_smul_apply (p : k[X]) (u : ℕ → K) (n : ℕ) :
   rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, Pi.mul_apply, RingHom.pi_apply,
     RingHom.comp_apply, coe_evalRingHom, ← Algebra.smul_def]
 
-/-- Shifting a sequence turns multiplication by `p(n)` into multiplication by `p(n + 1)`. -/
+/-- Shifting a sequence turns multiplication by $`p(n)` into multiplication by $`p(n + 1)`. -/
 private theorem shift_smul (p : k[X]) (u : ℕ → K) :
     (fun n ↦ (p • u) (n + 1)) = taylor 1 p • fun n ↦ u (n + 1) := by
   funext n
   simp only [seq_smul_apply, taylor_eval, Nat.cast_add, Nat.cast_one]
 
-/-- Each shift of a P-recursive sequence of order `r` can be multiplied by a nonzero polynomial
-to lie in the `k[X]`-span of its first `r` shifts. -/
+/-- Each shift of a P-recursive sequence of order $`r` can be multiplied by a nonzero polynomial
+to lie in the $`k[X]`-span of its first $`r` shifts. -/
 private theorem exists_finset_of_isPRecursive {a : ℕ → K} (ha : IsPRecursive k a) :
     ∃ s : Finset (ℕ → K), ∀ m, ∃ ρ : k[X], ρ ≠ 0 ∧
       ρ • (fun n ↦ a (n + m)) ∈ Submodule.span k[X] (s : Set (ℕ → K)) := by
@@ -223,7 +230,7 @@ private theorem exists_finset_of_isPRecursive {a : ℕ → K} (ha : IsPRecursive
     have := hS _ hm
     rwa [shift_smul, smul_smul, hσ] at this
 
-/-- A sequence is P-recursive if there is a finitely generated `k[X]`-submodule into which
+/-- A sequence is P-recursive if there is a finitely generated $`k[X]`-submodule into which
 each shift can be moved by multiplication by a nonzero polynomial. -/
 private theorem isPRecursive_of_exists_finset {a : ℕ → K} (s : Finset (ℕ → K))
     (hs : ∀ m, ∃ ρ : k[X], ρ ≠ 0 ∧
@@ -233,7 +240,7 @@ private theorem isPRecursive_of_exists_finset {a : ℕ → K} (s : Finset (ℕ �
     (not_linearIndependent_of_forall_exists_smul_mem_span s hs)
   exact isPRecursive_iff.2 ⟨r, q, hq, fun n ↦ by simpa [seq_smul_apply] using congrFun h n⟩
 
-/-- **Termwise products**: the termwise product of two P-recursive sequences is
+/-- *Termwise products*: the termwise product of two P-recursive sequences is
 P-recursive. -/
 theorem IsPRecursive.mul {a b : ℕ → K} (ha : IsPRecursive k a) (hb : IsPRecursive k b) :
     IsPRecursive k (a * b) := by

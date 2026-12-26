@@ -9,64 +9,71 @@ public import TauCeti.RingTheory.PowerSeries.GaussNorm
 public import TauCeti.RingTheory.PowerSeries.HasseDeriv.GaussNorm
 public import TauCeti.RingTheory.PowerSeries.Restricted
 import TauCeti.RingTheory.PowerSeries.GaussNorm.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire power series
 
-A power series `f = ∑ aₙ Xⁿ` over a normed ring is *entire* when it is restricted at every real
-radius, that is, `‖aₙ‖ rⁿ → 0` for every `r`. Over a complete ultrametric ring the sum
-`∑ aₙ bⁿ` of such a series then converges at every `b`, not only on a closed disc of some fixed
-radius. Entire series are the natural home of Fredholm determinants of compact operators and of
-their factorisations by polynomials.
+A power series $`f = \sum a_n X^n` over a normed ring is _entire_ when it is restricted at every
+real radius, that is, $`\|a_n\| r^n \to 0` for every $`r`. Over a complete ultrametric ring the sum
+$`\sum a_n b^n` of such a series then converges at every $`b`, not only on a closed disc of some
+fixed radius. Entire series are the natural home of Fredholm determinants of compact operators and
+of their factorisations by polynomials.
 
-Restrictedness at a radius `r` implies restrictedness at every radius `s` with `|s| ≤ |r|`, so
-it suffices to test positive radii (`PowerSeries.isEntire_iff_forall_pos`), or the radii along
-any sequence tending to infinity (`PowerSeries.isEntire_iff_of_tendsto`). Over any normed ring,
-the entire series form the subring `PowerSeries.IsEntire.subring`. Entire series are stable
-under Hasse derivatives, rescaling `f(X) ↦ f(aX)` and coefficientwise application of bounded ring
-homomorphisms.
+Restrictedness at a radius $`r` implies restrictedness at every radius $`s` with $`|s| \le |r|`, so
+it suffices to test positive radii ({forward}`PowerSeries.isEntire_iff_forall_pos`), or the radii
+along any sequence tending to infinity ({forward}`PowerSeries.isEntire_iff_of_tendsto`). Over any
+normed ring, the entire series form the subring {forward}`PowerSeries.IsEntire.subring`. Entire
+series are stable under Hasse derivatives, rescaling $`f(X) \mapsto f(aX)` and coefficientwise
+application of bounded ring homomorphisms.
 
-Over a normed ring with `‖a‖ < 1`, the series `∑ a^(n²) Xⁿ` is entire
-(`PowerSeries.isEntire_mk_pow_sq`), while for `a ≠ 0` and a multiplicative norm the series
-`∑ aⁿ Xⁿ` is not, failing to be restricted at the radius `‖a‖⁻¹`
-(`PowerSeries.not_isEntire_mk_pow`), although it is restricted at every radius `r` with
-`|r| < ‖a‖⁻¹`. These are the standard examples separating entire series from series
-restricted at a fixed radius.
+Over a normed ring with $`\|a\| < 1`, the series $`\sum a^{n^2} X^n` is entire
+({forward}`PowerSeries.isEntire_mk_pow_sq`), while for $`a \ne 0` and a multiplicative norm the
+series $`\sum a^n X^n` is not, failing to be restricted at the radius $`\|a\|^{-1}`
+({forward}`PowerSeries.not_isEntire_mk_pow`), although it is restricted at every radius $`r` with
+$`|r| < \|a\|^{-1}`. These are the standard examples separating entire series from series restricted
+at a fixed radius.
 
 ## Main definitions
 
-* `PowerSeries.IsEntire`: `f` is restricted at every real radius.
-* `PowerSeries.IsEntire.subring`: the subring of entire series, with coefficient algebra structure
-  `PowerSeries.IsEntire.instAlgebraSubring`.
-* `PowerSeries.IsEntire.polynomialHom`: the inclusion of polynomials into that subring.
-* `PowerSeries.IsEntire.mapHom`: the ring homomorphism on entire series induced by a bounded ring
-  homomorphism.
+* {forward}`PowerSeries.IsEntire`: $`f` is restricted at every real radius.
+* {forward}`PowerSeries.IsEntire.subring`: the subring of entire series, with coefficient algebra
+  structure {forward}`PowerSeries.IsEntire.instAlgebraSubring`.
+* {forward}`PowerSeries.IsEntire.polynomialHom`: the inclusion of polynomials into that subring.
+* {forward}`PowerSeries.IsEntire.mapHom`: the ring homomorphism on entire series induced by a
+  bounded ring homomorphism.
 
 ## Main results
 
-* `PowerSeries.isEntire_iff`: the defining condition, for use outside this file.
-* `PowerSeries.isEntire_iff_forall_pos` and `PowerSeries.isEntire_iff_of_tendsto`: entireness
-  can be tested at positive radii, or along radii tending to infinity.
-* `PowerSeries.IsEntire.add`, `PowerSeries.IsEntire.mul`, `PowerSeries.isEntire_coe` and their
-  companions: entire series form a subring containing the polynomials.
-* `PowerSeries.IsEntire.hasseDeriv`, `PowerSeries.IsEntire.derivative`,
-  `PowerSeries.IsEntire.rescale` and `PowerSeries.IsEntire.map`: entireness is preserved by Hasse
-  derivatives, rescaling and bounded coefficient maps.
-* `PowerSeries.IsEntire.summable_norm_coeff_mul_pow`: `∑ ‖aₙ‖ tⁿ` converges for every real `t`.
-* `PowerSeries.IsEntire.mk_coeff_succ`: dropping the constant term and dividing by `X` keeps a
-  series entire.
-* `PowerSeries.IsEntire.mapHom_polynomialHom`, `PowerSeries.IsEntire.mapHom_id`, and
-  `PowerSeries.IsEntire.mapHom_comp`: compatibility of `IsEntire.mapHom` with polynomial
-  inclusion, identity, and composition.
-* `PowerSeries.IsEntire.eq_C_of_mul_eq_one` and `PowerSeries.IsEntire.isUnit_iff`: over an
-  ultrametric normed field, the units of the ring of entire series are the nonzero constants,
-  since the Gauss norm is multiplicative and a nonconstant entire series has unbounded Gauss norms.
+* {forward}`PowerSeries.isEntire_iff`: the defining condition, for use outside this file.
+* {forward}`PowerSeries.isEntire_iff_forall_pos` and {forward}`PowerSeries.isEntire_iff_of_tendsto`:
+  entireness can be tested at positive radii, or along radii tending to infinity.
+* {forward}`PowerSeries.IsEntire.add`, {forward}`PowerSeries.IsEntire.mul`,
+  {forward}`PowerSeries.isEntire_coe` and their companions: entire series form a subring containing
+  the polynomials.
+* {forward}`PowerSeries.IsEntire.hasseDeriv`, {forward}`PowerSeries.IsEntire.derivative`,
+  {forward}`PowerSeries.IsEntire.rescale` and {forward}`PowerSeries.IsEntire.map`: entireness is
+  preserved by Hasse derivatives, rescaling and bounded coefficient maps.
+* {forward}`PowerSeries.IsEntire.summable_norm_coeff_mul_pow`: $`\sum \|a_n\| t^n` converges for
+  every real $`t`.
+* {forward}`PowerSeries.IsEntire.mk_coeff_succ`: dropping the constant term and dividing by $`X`
+  keeps a series entire.
+* {forward}`PowerSeries.IsEntire.mapHom_polynomialHom`, {forward}`PowerSeries.IsEntire.mapHom_id`,
+  and {forward}`PowerSeries.IsEntire.mapHom_comp`: compatibility of
+  {forward (full := PowerSeries.IsEntire.mapHom)}`IsEntire.mapHom` with polynomial inclusion,
+  identity, and composition.
+* {forward}`PowerSeries.IsEntire.eq_C_of_mul_eq_one` and {forward}`PowerSeries.IsEntire.isUnit_iff`:
+  over an ultrametric normed field, the units of the ring of entire series are the nonzero
+  constants, since the Gauss norm is multiplicative and a nonconstant entire series has unbounded
+  Gauss norms.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. 127 (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. 127 (1997),
   417–479, Appendix A.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85.
 -/
 
@@ -81,8 +88,8 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] {f g : R⟦X⟧}
 
-/-- A power series `∑ aₙ Xⁿ` is *entire* when it is restricted at every real radius `r`, that is,
-`‖aₙ‖ rⁿ → 0`. -/
+/-- A power series $`\sum a_n X^n` is _entire_ when it is restricted at every real radius $`r`, that
+is, $`\|a_n\| r^n \to 0`. -/
 def IsEntire (f : R⟦X⟧) : Prop :=
   ∀ r : ℝ, f.IsRestricted r
 
@@ -102,7 +109,7 @@ theorem isEntire_iff_forall_pos : f.IsEntire ↔ ∀ r : ℝ, 0 < r → f.IsRest
   exact le_add_of_nonneg_right zero_le_one
 
 /-- Entireness only needs to be checked along a family of radii tending to infinity, for
-instance at the radii `n : ℕ`. -/
+instance at the radii $`n : \mathbb{N}`. -/
 theorem isEntire_iff_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {ρ : ι → ℝ}
     (hρ : Tendsto ρ l atTop) : f.IsEntire ↔ ∀ i, f.IsRestricted (ρ i) := by
   refine ⟨fun hf i ↦ hf (ρ i), fun hf r ↦ ?_⟩
@@ -114,7 +121,7 @@ theorem isEntire_iff_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {ρ : ι 
 theorem isEntire_zero : (0 : R⟦X⟧).IsEntire :=
   fun r ↦ isRestricted_zero r
 
-/-- The constant series `1` is entire. -/
+/-- The constant series $`1` is entire. -/
 @[simp]
 theorem isEntire_one : (1 : R⟦X⟧).IsEntire :=
   fun r ↦ isRestricted_one r
@@ -129,7 +136,7 @@ theorem isEntire_C (a : R) : (C a).IsEntire :=
 theorem isEntire_monomial (n : ℕ) (a : R) : (monomial n a).IsEntire :=
   fun r ↦ isRestricted_monomial r n a
 
-/-- The variable `X` is entire. -/
+/-- The variable {name}`X` is entire. -/
 @[simp]
 theorem isEntire_X : (X : R⟦X⟧).IsEntire :=
   fun _ ↦ MvPowerSeries.isRestricted_X _ ()
@@ -151,7 +158,7 @@ theorem IsEntire.neg (hf : f.IsEntire) : (-f).IsEntire :=
 theorem IsEntire.sub (hf : f.IsEntire) (hg : g.IsEntire) : (f - g).IsEntire :=
   fun r ↦ (hf r).sub (hg r)
 
-/-- A scalar multiple `a • f` of an entire series is entire. -/
+/-- A scalar multiple $`a \cdot f` of an entire series is entire. -/
 theorem IsEntire.smul (a : R) (hf : f.IsEntire) : (a • f).IsEntire :=
   fun r ↦ (hf r).smul a
 
@@ -160,8 +167,8 @@ theorem IsEntire.sum {ι : Type*} {s : Finset ι} {f : ι → R⟦X⟧} (hf : �
     (∑ i ∈ s, f i).IsEntire :=
   fun r ↦ MvPowerSeries.IsRestricted.sum fun i hi ↦ hf i hi r
 
-/-- A bounded ring homomorphism `φ`, `‖φ x‖ ≤ C ‖x‖`, maps entire series to entire series
-coefficientwise. -/
+/-- A bounded ring homomorphism {lean}`φ`, $`\|\varphi x\| \le C \|x\|`, maps entire series to
+entire series coefficientwise. -/
 theorem IsEntire.map {S : Type*} [NormedRing S] (hf : f.IsEntire) (φ : R →+* S) {C : ℝ}
     (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖) : (map φ f).IsEntire :=
   -- `PowerSeries.map φ` is `MvPowerSeries.map φ` in the single variable `Unit`, and
@@ -169,8 +176,8 @@ theorem IsEntire.map {S : Type*} [NormedRing S] (hf : f.IsEntire) (φ : R →+* 
   -- `isRestricted_map` shows to be restricted.
   fun r ↦ MvPowerSeries.isRestricted_map _ φ hφ (hf r)
 
-/-- Over a normed ring, if `‖a‖ < 1` then `∑ a^(n²) Xⁿ` is entire: at the radius `r`, its
-weighted coefficient norms are bounded by `(‖a‖ⁿ r)ⁿ`. -/
+/-- Over a normed ring, if $`\|a\| < 1` then $`\sum a^{n^2} X^n` is entire: at the radius {lean}`r`,
+its weighted coefficient norms are bounded by $`(\|a\|^n r)^n`. -/
 theorem isEntire_mk_pow_sq {a : R} (ha : ‖a‖ < 1) : (mk fun n ↦ a ^ (n ^ 2)).IsEntire := by
   intro r
   rw [← isRestricted_abs_iff, isRestricted_iff']
@@ -188,8 +195,8 @@ theorem isEntire_mk_pow_sq {a : R} (ha : ‖a‖ < 1) : (mk fun n ↦ a ^ (n ^ 2
     _ = (‖a‖ ^ n * |r|) ^ n := by rw [mul_pow, ← pow_mul, sq]
     _ ≤ (1 / 2) ^ n := by gcongr
 
-/-- Over a ring with multiplicative norm, if `a ≠ 0` then `∑ aⁿ Xⁿ` is not entire: its weighted
-coefficient norms at the radius `‖a‖⁻¹` are all `1`. -/
+/-- Over a ring with multiplicative norm, if $`a \ne 0` then $`\sum a^n X^n` is not entire: its
+weighted coefficient norms at the radius {lean}`‖a‖⁻¹` are all $`1`. -/
 theorem not_isEntire_mk_pow [NormMulClass R] {a : R} (ha : a ≠ 0) :
     ¬(mk fun n ↦ a ^ n).IsEntire :=
   fun hf ↦ TauCeti.PowerSeries.not_isRestricted_mk_pow ha (hf ‖a‖⁻¹)
@@ -210,14 +217,16 @@ theorem IsEntire.hasseDeriv (hf : f.IsEntire) (k : ℕ) :
     (PowerSeries.hasseDeriv k f).IsEntire :=
   fun r ↦ (hf (|r| + 1)).hasseDeriv_of_abs_lt (lt_abs.mpr (.inl (lt_add_one _))) k
 
-/-- For an entire series `f = ∑ aₙ Xⁿ`, the series `∑ ‖aₙ‖ tⁿ` converges for every real `t`. -/
+/-- For an entire series $`f = \sum a_n X^n`, the series $`\sum \|a_n\| t^n` converges for every
+real {lean}`t`.
+-/
 theorem IsEntire.summable_norm_coeff_mul_pow (hf : f.IsEntire) (t : ℝ) :
     Summable fun n ↦ ‖coeff n f‖ * t ^ n :=
   (hf.isRestricted (|t| + 1)).summable_norm_coeff_mul_pow
     (by rw [abs_of_pos (by positivity : 0 < |t| + 1)]; exact lt_add_one _)
 
-/-- The series `∑ aₙ₊₁ Xⁿ` obtained from an entire series by dropping the constant term and
-dividing by `X` is entire. -/
+/-- The series $`\sum a_{n+1} X^n` obtained from an entire series by dropping the constant term and
+dividing by {name}`X` is entire. -/
 theorem IsEntire.mk_coeff_succ (hf : f.IsEntire) : (mk fun n ↦ coeff (n + 1) f).IsEntire := by
   refine isEntire_iff_forall_pos.mpr fun r hr ↦ (isRestricted_iff' r _).mpr ?_
   have h := ((tendsto_add_atTop_iff_nat 1).mpr
@@ -253,21 +262,21 @@ theorem IsEntire.coe_polynomialHom (p : Polynomial R) :
     (IsEntire.polynomialHom p : R⟦X⟧) = p :=
   RingHom.codRestrict_apply _ _ _ p
 
-/-- A bounded ring homomorphism `φ`, `‖φ x‖ ≤ C ‖x‖`, induces a ring homomorphism on subrings of
-entire series. -/
+/-- A bounded ring homomorphism {lean}`φ`, $`\|\varphi x\| \le C \|x\|`, induces a ring homomorphism
+on subrings of entire series. -/
 noncomputable def IsEntire.mapHom {S : Type*} [NormedRing S] (φ : R →+* S) {C : ℝ}
     (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖) : IsEntire.subring R →+* IsEntire.subring S :=
   ((PowerSeries.map φ).comp (IsEntire.subring R).subtype).codRestrict _ fun f ↦
     IsEntire.mem_subring.mpr ((IsEntire.mem_subring.mp f.property).map φ hφ)
 
-/-- Applying `IsEntire.mapHom` acts on underlying power series by `PowerSeries.map`. -/
+/-- Applying {name}`IsEntire.mapHom` acts on underlying power series by {name}`PowerSeries.map`. -/
 @[simp]
 theorem IsEntire.coe_mapHom {S : Type*} [NormedRing S] (φ : R →+* S) {C : ℝ}
     (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖) (f : IsEntire.subring R) :
     (IsEntire.mapHom φ hφ f : S⟦X⟧) = PowerSeries.map φ (f : R⟦X⟧) :=
   RingHom.codRestrict_apply _ _ _ f
 
-/-- Mapping an entire polynomial under `IsEntire.mapHom` is the polynomial inclusion of its
+/-- Mapping an entire polynomial under {name}`IsEntire.mapHom` is the polynomial inclusion of its
 coefficientwise image. -/
 @[simp]
 theorem IsEntire.mapHom_polynomialHom {S : Type*} [NormedRing S] (φ : R →+* S) {C : ℝ}
@@ -282,7 +291,7 @@ theorem IsEntire.mapHom_id {C : ℝ} (hφ : ∀ x : R, ‖RingHom.id R x‖ ≤ 
   RingHom.ext fun f ↦ Subtype.ext <| by
     rw [IsEntire.coe_mapHom, RingHom.id_apply, PowerSeries.map_id, id_eq]
 
-/-- `IsEntire.mapHom` respects composition of bounded ring homomorphisms. -/
+/-- {name}`IsEntire.mapHom` respects composition of bounded ring homomorphisms. -/
 theorem IsEntire.mapHom_comp {S T : Type*} [NormedRing S] [NormedRing T]
     (ψ : S →+* T) {C₂ : ℝ} (hψ : ∀ x, ‖ψ x‖ ≤ C₂ * ‖x‖)
     (φ : R →+* S) {C₁ : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C₁ * ‖x‖)
@@ -323,8 +332,8 @@ instance {S T : Type*} [CommSemiring S] [CommSemiring T] [Algebra S R] [Algebra 
     (fun s ↦ by rw [PowerSeries.algebraMap_apply]; exact IsEntire.mem_subring.mpr (isEntire_C _))
     (fun t ↦ by rw [PowerSeries.algebraMap_apply]; exact IsEntire.mem_subring.mpr (isEntire_C _))
 
-/-- Over an ultrametric ring, every entire series is restricted at each radius `r`, so the
-subring of entire series lies in the restricted subring at `r`. -/
+/-- Over an ultrametric ring, every entire series is restricted at each radius {lean}`r`, so the
+subring of entire series lies in the restricted subring at {lean}`r`. -/
 theorem IsEntire.subring_le_isRestrictedSubring [IsUltrametricDist R] (r : ℝ) :
     IsEntire.subring R ≤ IsRestricted.subring r :=
   fun _ hf ↦ hf.isRestricted r
@@ -335,7 +344,7 @@ section NormedCommRing
 
 variable {R : Type*} [NormedCommRing R] {f : R⟦X⟧}
 
-/-- If `f(X)` is entire, so is `f(aX)` for every `a`. -/
+/-- If $`f(X)` is entire, so is $`f(aX)` for every {lean}`a`. -/
 theorem IsEntire.rescale (hf : f.IsEntire) (a : R) : (rescale a f).IsEntire :=
   fun _ ↦ (hf _).rescale
 
@@ -352,8 +361,8 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] {f g : K⟦X⟧}
 
 open TauCeti.PowerSeries
 
-/-- **Entire units are constant.** Over an ultrametric normed field, if the product of two entire
-series is `1`, then each of them is a constant. -/
+/-- *Entire units are constant.* Over an ultrametric normed field, if the product of two entire
+series is $`1`, then each of them is a constant. -/
 theorem IsEntire.eq_C_of_mul_eq_one (hf : f.IsEntire) (hg : g.IsEntire) (h : f * g = 1) :
     f = C (constantCoeff f) := by
   ext n
@@ -388,7 +397,7 @@ theorem IsEntire.eq_C_of_mul_eq_one (hf : f.IsEntire) (hg : g.IsEntire) (h : f *
   rw [hc_def] at hle
   linarith
 
-/-- **The units of the ring of entire series** over an ultrametric normed field are the nonzero
+/-- *The units of the ring of entire series* over an ultrametric normed field are the nonzero
 constants. -/
 theorem IsEntire.isUnit_iff {F : IsEntire.subring K} :
     IsUnit F ↔ ∃ c : K, c ≠ 0 ∧ (F : PowerSeries K) = C c := by

@@ -11,51 +11,58 @@ import TauCeti.Analysis.Polynomial.Ultra
 import TauCeti.NumberTheory.Padics.Distribution.Amice.Norm
 import TauCeti.RingTheory.PowerSeries.GaussNorm.CoeffBound
 import Mathlib.Analysis.Normed.Algebra.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divisibility of `exp(G) - 1`, integral logarithms and prime-to-`p` roots
+# Divisibility of $`\exp(G) - 1`, integral logarithms and prime-to-$`p` roots
 
-Let `K` be a normed field extending `ℚ_[p]` isometrically, and write `exp(G)` for the substitution
-`(PowerSeries.exp K).subst G` of a power series `G` without constant term. A number `c` divides a
-coefficient `a` when `‖a‖ ≤ ‖c‖`, and a series is integral when its coefficients have norm at most
-`1`. The condition `v_p(c) ≥ 1 / (p - 1)` reads `‖c‖ ≤ p ^ (-1 / (p - 1))`.
+Let $`K` be a normed field extending $`\mathbb{Q}_p` isometrically, and write $`\exp(G)` for the
+substitution $`\operatorname{exp}_K(G)` of a power series $`G` without constant term. A number
+$`c` divides a coefficient $`a` when $`\|a\| \le \|c\|`, and a series is integral when its
+coefficients have norm at most $`1`. The condition $`v_p(c) \ge 1 / (p - 1)` reads
+$`\|c\| \le p^{-1 / (p - 1)}`.
 
-* **Divisibility of `exp(G) - 1`.** If `c` divides the coefficients of `G` below a degree `l`, so
-  does it divide those of `exp(G) - 1`. The terms are `G ^ j / j!`, and
-  `‖c‖ ^ j / ‖j!‖ ≤ ‖c‖` for `j ≥ 1` by Legendre's bound `v_p(j!) ≤ (j - 1) / (p - 1)`.
-* **Integral logarithms.** If `c ≠ 0` and `exp(c G) = 1 + c H` with `H` integral, then `G` is
-  integral: `c G = log(1 + c H)` has terms `± (c H) ^ j / j`, and `‖c‖ ^ j / ‖j‖ ≤ ‖c‖`.
-* **Prime-to-`p` roots.** If `exp(G) ^ m` is integral for some `m` not divisible by `p`, then
-  `exp(G)` is integral. This is `PowerSeries.norm_coeff_le_one_of_norm_coeff_pow_le_one` and,
-  in `T`, `PowerSeries.exists_eq_subst_of_pow_eq_subst`
-  (`TauCeti/RingTheory/PowerSeries/GaussNorm/CoeffBound.lean`), for `‖m‖ = 1`.
+* *Divisibility of $`\exp(G) - 1`.* If $`c` divides the coefficients of $`G` below a degree $`l`, so
+  does it divide those of $`\exp(G) - 1`. The terms are $`G^j / j!`, and
+  $`\|c\|^j / \|j!\| \le \|c\|` for $`j \ge 1` by Legendre's bound $`v_p(j!) \le (j - 1) / (p - 1)`.
+* *Integral logarithms.* If $`c \ne 0` and $`\exp(c G) = 1 + c H` with $`H` integral, then $`G` is
+  integral: $`c G = \log(1 + c H)` has terms $`\pm (c H)^j / j`, and $`\|c\|^j / \|j\| \le \|c\|`.
+* *Prime-to-$`p` roots.* If $`\exp(G)^m` is integral for some $`m` not divisible by $`p`, then
+  $`\exp(G)` is integral. This is {name}`PowerSeries.norm_coeff_le_one_of_norm_coeff_pow_le_one`
+  and, in $`T`, {name}`PowerSeries.exists_eq_subst_of_pow_eq_subst`
+  ({module}`TauCeti.RingTheory.PowerSeries.GaussNorm.CoeffBound`), for $`\|m\| = 1`.
 
-For the exponential, the last two hold also for the integral series `F.subst T` in a series `T`
-without constant term (the ring `𝒪[[T]]`): if `exp(c G) = 1 + c H₀(T)`, then `G = G₀(T)` with
-`G₀ = log(1 + c H₀) / c` integral, and if `exp(G) ^ m = F(T)`, then `exp(G) = f₀(T)` with
-the formal binomial power `f₀ = F ^ (1 / m)` integral.
+For the exponential, the last two hold also for the integral series $`F(T)`, that is
+{name}`PowerSeries.subst` of $`T` into $`F`, in a series $`T` without constant term (the ring
+$`\mathcal{O}[[T]]`): if $`\exp(c G) = 1 + c H_0(T)`, then $`G = G_0(T)` with
+$`G_0 = \log(1 + c H_0) / c` integral, and if $`\exp(G)^m = F(T)`, then $`\exp(G) = f_0(T)` with the
+formal binomial power $`f_0 = F^{1 / m}` integral.
 
 ## Main results
 
-* `PowerSeries.norm_coeff_subst_exp_sub_one_mul_prod_le`: the weighted coefficientwise bound for
-  `exp(B) - 1`, `B` a multivariate series.
-* `PowerSeries.norm_coeff_subst_exp_sub_one_le`: `c` divides `exp(G) - 1` below the degree `l`
-  if it divides `G` there.
-* `PowerSeries.norm_coeff_le_one_of_subst_exp_smul_eq`,
-  `PowerSeries.exists_eq_subst_of_subst_exp_smul_eq`: `exp(c G) = 1 + c H` with `H` integral
-  (in `T`) forces `G` integral (in `T`).
-* `PowerSeries.exists_subst_exp_eq_subst_of_pow_eq_subst`: `exp(G)` is integral in `T` when
-  `exp(G) ^ m` is, for `m` prime to `p`.
+* {forward}`PowerSeries.norm_coeff_subst_exp_sub_one_mul_prod_le`: the weighted coefficientwise
+  bound for $`\exp(B) - 1`, $`B` a multivariate series.
+* {forward}`PowerSeries.norm_coeff_subst_exp_sub_one_le`: $`c` divides $`\exp(G) - 1` below the
+  degree $`l` if it divides $`G` there.
+* {forward}`PowerSeries.norm_coeff_le_one_of_subst_exp_smul_eq`,
+  {forward}`PowerSeries.exists_eq_subst_of_subst_exp_smul_eq`: $`\exp(c G) = 1 + c H` with $`H`
+  integral (in $`T`) forces $`G` integral (in $`T`).
+* {forward}`PowerSeries.exists_subst_exp_eq_subst_of_pow_eq_subst`: $`\exp(G)` is integral in $`T`
+  when $`\exp(G)^m` is, for $`m` prime to $`p`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed., GTM 58,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, 2nd ed., GTM 58,
   Chapter IV, §1.
-* The statements follow the formal proof in the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `Lib/General/Algebra/SeriesBounds.lean` (`New.norm_coeff_expSubst_sub_one_le`,
-  `New.IsSeriesGenerator.mem_of_expSubst_smul_eq`,
-  `New.IsSeriesGenerator.expSubst_mem_of_pow_mem`).
+* The statements follow the formal proof in the folder grh of https://github.com/lsernau/grh-lean at
+  commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [Lib/General/Algebra/SeriesBounds.lean][SeriesBounds] (the source's coefficient bound for the
+  exponential substitution minus one, the source's integrality lemma for the exponential of a scaled
+  series, the source's integrality lemma for roots of the exponential).
+
+[SeriesBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesBounds.lean
 -/
 
 public section
@@ -64,10 +71,10 @@ namespace PowerSeries
 
 open Nat
 
-/-- For `0 ≤ r ≤ r_0 = p ^ (-1 / (p - 1))` and `n ≠ 0`, if `r_0 ^ (n - 1) ≤ ‖x‖` then
-`‖1 / x‖ r ^ n ≤ r`. For `x = n!` and `x = n` the hypothesis is
-`TauCeti.amiceRadius_zero_pow_sub_one_le_norm_factorial` and
-`TauCeti.amiceRadius_zero_pow_sub_one_le_norm_natCast`. -/
+/-- For $`0 \le r \le r_0 = p^{-1 / (p - 1)}` and $`n \ne 0`, if $`r_0^{n - 1} \le \|x\|` then
+$`\|1 / x\| r^n \le r`. For $`x = n!` and $`x = n` the hypothesis is
+{name}`TauCeti.amiceRadius_zero_pow_sub_one_le_norm_factorial` and
+{name}`TauCeti.amiceRadius_zero_pow_sub_one_le_norm_natCast`. -/
 private theorem norm_inv_mul_pow_le {p : ℕ} {K : Type*} [NormedField K] {r : ℝ} (hr0 : 0 ≤ r)
     (hr : r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {n : ℕ} (hn : n ≠ 0) {x : K}
     (hx : TauCeti.amiceRadius p 0 ^ (n - 1) ≤ ‖x‖) : ‖x⁻¹‖ * r ^ n ≤ r :=
@@ -77,16 +84,17 @@ private theorem norm_inv_mul_pow_le {p : ℕ} {K : Type*} [NormedField K] {r : �
       ((pow_le_pow_left₀ hr0 (hr.trans_eq (by simp [TauCeti.amiceRadius_def])) _).trans hx)
       (norm_nonneg x)
 
-/-! ### Divisibility of `exp(G) - 1` and integral logarithms -/
+/-! ### Divisibility of $`\exp(G) - 1` and integral logarithms -/
 
 section Padic
 
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
   [Algebra ℚ K] {σ : Type*} {c : σ → ℝ}
 
-/-- **Divisibility of `exp(B) - 1`, coefficientwise.** Let `B` have no constant term, and let
-`r ≤ p ^ (-1 / (p - 1))` bound the weighted coefficients `‖coeff m B‖ * ∏ᵢ cᵢ ^ mᵢ` for `m ≤ n`.
-Then `r` bounds the weighted coefficient of `exp(B) - 1` at `n`. -/
+/-- *Divisibility of $`\exp(B) - 1`, coefficientwise.* Let {lean}`B` have no constant term, and let
+$`r \le p^{-1 / (p - 1)}` bound the weighted coefficients
+$`\|\operatorname{coeff}(m, B)\| \cdot \prod_i c_i^{m_i}` for $`m \le n`. Then {lean}`r` bounds the
+weighted coefficient of $`\exp(B) - 1` at {lean}`n`. -/
 theorem norm_coeff_subst_exp_sub_one_mul_prod_le (hc : 0 ≤ c) {B : MvPowerSeries σ K}
     (hB : MvPowerSeries.constantCoeff B = 0) {r : ℝ} (hr : r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹))
     {n : σ →₀ ℕ} (hBn : ∀ m ≤ n, ‖MvPowerSeries.coeff m B‖ * m.prod (c · ^ ·) ≤ r) :
@@ -102,9 +110,10 @@ theorem norm_coeff_subst_exp_sub_one_mul_prod_le (hc : 0 ≤ c) {B : MvPowerSeri
     exact norm_inv_mul_pow_le hr0 hr hj
       (TauCeti.amiceRadius_zero_pow_sub_one_le_norm_factorial hj)
 
-/-- **Divisibility of `exp(G) - 1`.** If `G` has no constant term, `r ≤ p ^ (-1 / (p - 1))` and
-`‖coeff k G‖ ≤ r` in the degrees `k < l`, then `‖coeff k (exp(G) - 1)‖ ≤ r` there. With `r = ‖c‖`:
-if `c` divides the coefficients of `G` below `l`, it divides those of `exp(G) - 1`. -/
+/-- *Divisibility of $`\exp(G) - 1`.* If {lean}`G` has no constant term, $`r \le p^{-1 / (p - 1)}`
+and {lean}`‖coeff k G‖ ≤ r` in the degrees $`k < l`, then
+{lean}`∀ k < l, ‖coeff k ((exp K).subst G - 1)‖ ≤ r` there. With $`r = \|c\|`: if $`c` divides the
+coefficients of {lean}`G` below {lean}`l`, it divides those of $`\exp(G) - 1`. -/
 theorem norm_coeff_subst_exp_sub_one_le {G : K⟦X⟧} (hG : constantCoeff G = 0) {r : ℝ}
     (hr : r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {l : ℕ} (hGl : ∀ k < l, ‖coeff k G‖ ≤ r) :
     ∀ k < l, ‖coeff k ((exp K).subst G - 1)‖ ≤ r := fun k hk ↦
@@ -112,9 +121,10 @@ theorem norm_coeff_subst_exp_sub_one_le {G : K⟦X⟧} (hG : constantCoeff G = 0
     (c := fun _ : Unit ↦ 1) (fun _ ↦ zero_le_one) hG hr
     (norm_coeff_mul_prod_le_of_le fun i hi ↦ hGl i (hi.trans_lt hk))
 
-/-- **Integral logarithms, coefficientwise.** Let `a ≠ 0` with `‖a‖ ≤ p ^ (-1 / (p - 1))`, and
-let `G` have no constant term. If `exp(a G) = 1 + a H` and `H` is integral in the degrees at most
-`n`, then the coefficient of `G` of degree `n` is integral. -/
+/-- *Integral logarithms, coefficientwise.* Let $`a \ne 0` with $`\|a\| \le p^{-1 / (p - 1)}`, and
+let {lean}`G` have no constant term. If {lean}`(exp K).subst (a • G) = 1 + a • H` and {lean}`H` is
+integral in the degrees at most {lean}`n`, then the coefficient of {lean}`G` of degree {lean}`n` is
+integral. -/
 theorem norm_coeff_le_one_of_subst_exp_smul_eq {a : K} (ha0 : a ≠ 0)
     (ha : ‖a‖ ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {G H : K⟦X⟧} (hG : constantCoeff G = 0)
     (h : (exp K).subst (a • G) = 1 + a • H) {n : ℕ} (hH : ∀ k ≤ n, ‖coeff k H‖ ≤ 1) :
@@ -142,16 +152,16 @@ theorem norm_coeff_le_one_of_subst_exp_smul_eq {a : K} (ha0 : a ≠ 0)
 
 end Padic
 
-/-! ### Integral series in a series `T` without constant term -/
+/-! ### Integral series in a series $`T` without constant term -/
 
 section Padic
 
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [NormedField K] [Algebra ℚ K]
   [NormedAlgebra ℚ_[p] K]
 
-/-- **Integral logarithms in `T`.** Let `a ≠ 0` with `‖a‖ ≤ p ^ (-1 / (p - 1))`, let `G` and `T`
-have no constant term, and let `exp(a G) = 1 + a H₀(T)` with `H₀` integral. Then `G = G₀(T)` for
-an integral `G₀`, namely `G₀ = log(1 + a H₀) / a`. -/
+/-- *Integral logarithms in {lean}`T`.* Let $`a \ne 0` with $`\|a\| \le p^{-1 / (p - 1)}`, let
+{lean}`G` and {lean}`T` have no constant term, and let $`\exp(a G) = 1 + a H_0(T)` with {lean}`H₀`
+integral. Then $`G = G_0(T)` for an integral $`G_0`, namely $`G_0 = \log(1 + a H_0) / a`. -/
 theorem exists_eq_subst_of_subst_exp_smul_eq {a : K} (ha0 : a ≠ 0)
     (ha : ‖a‖ ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {T : K⟦X⟧} (hT0 : constantCoeff T = 0)
     {G H₀ : K⟦X⟧} (hG : constantCoeff G = 0) (hH₀ : ∀ k, ‖coeff k H₀‖ ≤ 1)
@@ -175,11 +185,11 @@ theorem exists_eq_subst_of_subst_exp_smul_eq {a : K} (ha0 : a ≠ 0)
     rw [h, ← subst_smul hT a G₀, ← subst_comp_subst_apply haG₀ hT, hexp, subst_add hT,
       subst_one, subst_smul hT]
 
-/-- **Prime-to-`p` roots of exponentials in `T`.** Let `G` and `T` have no constant term and `m`
-be prime to `p`. If `exp(G) ^ m = F(T)` with `F` integral, then `exp(G) = f₀(T)` for an integral
-`f₀`, namely the formal binomial power `f₀ = F ^ (1 / m)`: this is
-`PowerSeries.exists_eq_subst_of_pow_eq_subst` with `‖m‖ = 1`. For `T = X`: if `exp(G) ^ m` is
-integral, so is `exp(G)`. -/
+/-- *Prime-to-{lean}`p` roots of exponentials in {lean}`T`.* Let {lean}`G` and {lean}`T` have no
+constant term and {lean}`m` be prime to {lean}`p`. If $`\exp(G)^m = F(T)` with {lean}`F` integral,
+then $`\exp(G) = f_0(T)` for an integral $`f_0`, namely the formal binomial power
+$`f_0 = F^{1 / m}`: this is {name}`PowerSeries.exists_eq_subst_of_pow_eq_subst` with $`\|m\| = 1`.
+For $`T = X`: if $`\exp(G)^m` is integral, so is $`\exp(G)`. -/
 theorem exists_subst_exp_eq_subst_of_pow_eq_subst {T : K⟦X⟧} (hT0 : constantCoeff T = 0)
     {G : K⟦X⟧} (hG : constantCoeff G = 0) {m : ℕ} (hm : ¬p ∣ m) {F : K⟦X⟧}
     (hF : ∀ k, ‖coeff k F‖ ≤ 1) (h : (exp K).subst G ^ m = F.subst T) :

@@ -11,18 +11,23 @@ import Mathlib.Analysis.Normed.Algebra.Ultra
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Taylor bounds for the difference between a scalar and a dilation
 
-For the negative logarithm `g` of a normalized even theta function, the positive-degree
-coefficients of `g''` are those of the translated elliptic coordinate. Bounds on these
-coefficients give low-degree bounds for `qg(z) - g(πz)`. In the inert case `q = p²` and `π = p`,
-the quadratic coefficient cancels exactly. In the ramified case `q = p` and `|π|² = |p|`,
-it is controlled separately.
+For the negative logarithm $`g` of a normalized even theta function, the positive-degree
+coefficients of $`g''` are those of the translated elliptic coordinate. Bounds on these coefficients
+give low-degree bounds for $`qg(z) - g(\pi z)`. In the inert case $`q = p^2` and $`\pi = p`, the
+quadratic coefficient cancels exactly. In the ramified case $`q = p` and $`|\pi|^2 = |p|`, it is
+controlled separately.
 
-The theta application is from `New.CMLattice.norm_coeff_smul_negLogTheta_sub_rescale_le` in
-`New/Derivatives/FormalGroup/FrobeniusCongruence.lean` of
+The theta application is from the source's lemma bounding the coefficients of the scaled negative
+logarithm of theta minus its rescaling in
+[New/Derivatives/FormalGroup/FrobeniusCongruence.lean][FrobeniusCongruence] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[FrobeniusCongruence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean
 -/
 
 public section
@@ -34,8 +39,9 @@ section Seminormed
 variable {K : Type*} [SeminormedCommRing K]
 
 variable [IsUltrametricDist K] in
-/-- In degree `n ≥ m`, subtracting the dilation by `π` from multiplication by `c` scales the
-coefficient norm by at most `‖π‖ ^ m` when `‖π‖ ≤ 1` and `‖c‖ ≤ ‖π‖ ^ m`. -/
+/-- In degree $`n \ge m`, subtracting the dilation by {lean}`π` from multiplication by {lean}`c`
+scales the coefficient norm by at most $`\|\pi\|^m` when $`\|\pi\| \le 1` and
+$`\|c\| \le \|\pi\|^m`. -/
 theorem norm_coeff_smul_sub_rescale_le (g : K⟦X⟧) {c π : K} {m n : ℕ}
     (hc : ‖c‖ ≤ ‖π‖ ^ m) (hπ : ‖π‖ ≤ 1) (hmn : m ≤ n) :
     ‖coeff n (c • g - rescale π g)‖ ≤ ‖π‖ ^ m * ‖coeff n g‖ := by
@@ -50,9 +56,9 @@ theorem norm_coeff_smul_sub_rescale_le (g : K⟦X⟧) {c π : K} {m n : ℕ}
 
 variable [NormMulClass K] [IsUltrametricDist K]
 
-/-- The `n+2` coefficient of a scalar-minus-dilation difference is bounded by `‖π‖` times
-the norm of the second derivative's `n` coefficient, provided `‖c‖ ≤ ‖π‖ ^ 2` and the product
-of the two consecutive denominators has norm at least `‖π‖`. -/
+/-- The $`n+2` coefficient of a scalar-minus-dilation difference is bounded by $`\|\pi\|` times the
+norm of the second derivative's {lean}`n` coefficient, provided $`\|c\| \le \|\pi\|^2` and the
+product of the two consecutive denominators has norm at least $`\|\pi\|`. -/
 theorem norm_coeff_add_two_smul_sub_rescale_le (g : K⟦X⟧) {c π : K} {n : ℕ}
     (hc : ‖c‖ ≤ ‖π‖ ^ 2) (hden : ‖π‖ ≤ ‖(((n + 1) * (n + 2) : ℕ) : K)‖) :
     ‖coeff (n + 2) (c • g - rescale π g)‖ ≤ ‖π‖ * ‖coeff n (derivative (derivative g))‖ := by
@@ -73,9 +79,10 @@ section Padic
 
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
 
-/-- In the inert-prime dilation `z ↦ pz`, coefficients of `p²g(z) - g(pz)` below degree `p²`
-are bounded by `‖p‖` if `g` starts in degree two and the relevant positive-degree coefficients
-of `g''` are integral. No bound on the quadratic coefficient of `g` is needed. -/
+/-- In the inert-prime dilation $`z \mapsto pz`, coefficients of $`p^2g(z) - g(pz)` below degree
+$`p^2` are bounded by $`\|p\|` if {lean}`g` starts in degree two and the relevant positive-degree
+coefficients of $`g''` are integral. No bound on the quadratic coefficient of {lean}`g` is needed.
+-/
 theorem norm_coeff_prime_sq_smul_sub_rescale_le (g : K⟦X⟧) (hg : X ^ 2 ∣ g)
     (hD : ∀ k, 0 < k → k + 2 < p ^ 2 → ‖coeff k (derivative (derivative g))‖ ≤ 1)
     {n : ℕ} (hn : n < p ^ 2) :
@@ -90,9 +97,10 @@ theorem norm_coeff_prime_sq_smul_sub_rescale_le (g : K⟦X⟧) (hg : X ^ 2 ∣ g
     (mul_le_of_le_one_right (norm_nonneg _) (hD k hk hn))
   exact TauCeti.norm_natCast_p_le_norm_natCast_mul_succ_of_lt_sq (K := K) (Nat.succ_pos k) hn
 
-/-- In the ramified-prime case `‖π‖² = ‖p‖`, coefficients of `pg(z) - g(πz)` below degree `p`
-are bounded by `‖π‖` if `g` starts in degree two, the positive-degree coefficients of `g''`
-in degrees `k` with `k + 2 < p` are integral, and `‖π‖ * ‖coeff 2 g‖ ≤ 1` when `p > 2`. -/
+/-- In the ramified-prime case $`\|\pi\|^2 = \|p\|`, coefficients of $`pg(z) - g(\pi z)` below
+degree {lean}`p` are bounded by $`\|\pi\|` if {lean}`g` starts in degree two, the positive-degree
+coefficients of $`g''` in degrees $`k` with $`k + 2 < p` are integral, and
+{lean}`‖π‖ * ‖coeff 2 g‖ ≤ 1` when $`p > 2`. -/
 theorem norm_coeff_prime_smul_sub_rescale_le (g : K⟦X⟧) (hg : X ^ 2 ∣ g) {π : K}
     (hπ : ‖π‖ ^ 2 = ‖(p : K)‖) (h₂ : 2 < p → ‖π‖ * ‖coeff 2 g‖ ≤ 1)
     (hD : ∀ k, 0 < k → k + 2 < p → ‖coeff k (derivative (derivative g))‖ ≤ 1)

@@ -9,39 +9,50 @@ public import Mathlib.Algebra.Order.Monoid.Prod
 public import Mathlib.RingTheory.Valuation.Basic
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
 import Mathlib.RingTheory.Polynomial.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss valuation and its lexicographic refinements
 
-Multiplicativity and the ultrametric inequality together make the Gauss norm a valuation with
-values in `ℝ≥0` on the ring of restricted series, `gaussValuation`, whose support is trivial.
+Multiplicativity and the ultrametric inequality together make the Gauss norm a valuation with values
+in $`\mathbb{R}\ge0` on the ring of restricted series,
+{forward (full := TauCeti.PowerSeries.gaussValuation)}`gaussValuation`, whose support is trivial.
 Pulled back to the Tate algebra at radii at most one, these valuations give the Gauss points of the
 closed unit disc.
 
-At a positive radius, a nonzero restricted series has finitely many active degrees. Their maximum
-is the distinguished degree (`IsDistinguished`) and their minimum the lowest dominant degree
-(`IsLowestDominant`); both are additive on products. Adjoining the former or the negated latter to
-`gaussValuation` gives `gaussValuationAbove` or `gaussValuationBelow`, valued in `ℝ≥0ˣ ×ₗ ℤ`. They
-represent radii infinitesimally above or below `c`, giving refined Tate-algebra points next to the
-Gauss points.
+At a positive radius, a nonzero restricted series has finitely many active degrees. Their maximum is
+the distinguished degree ({name}`TauCeti.PowerSeries.IsDistinguished`) and their minimum the lowest
+dominant degree ({name}`TauCeti.PowerSeries.IsLowestDominant`); both are additive on products.
+Adjoining the former or the negated latter to
+{forward (full := TauCeti.PowerSeries.gaussValuation)}`gaussValuation` gives
+{forward (full := TauCeti.PowerSeries.gaussValuationAbove)}`gaussValuationAbove` or
+{forward (full := TauCeti.PowerSeries.gaussValuationBelow)}`gaussValuationBelow`, valued in
+$`\mathbb{R}_{\ge 0}^\times \times_\ell \mathbb{Z}`. They represent radii infinitesimally above or
+below $`c`, giving refined Tate-algebra points next to the Gauss points.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.gaussValuation`: at a positive radius, the Gauss norm as a valuation with
-  values in `ℝ≥0` on the ring of restricted series.
-* `TauCeti.PowerSeries.gaussValuationAbove` and `TauCeti.PowerSeries.gaussValuationBelow`: the
-  Gauss valuations just above and just below a positive radius, with values in `ℝ≥0ˣ ×ₗ ℤ`.
+* {forward}`TauCeti.PowerSeries.gaussValuation`: at a positive radius, the Gauss norm as a valuation
+  with values in $`\mathbb{R}\ge0` on the ring of restricted series.
+* {forward}`TauCeti.PowerSeries.gaussValuationAbove` and
+  {forward}`TauCeti.PowerSeries.gaussValuationBelow`: the Gauss valuations just above and just below
+  a positive radius, with values in $`\mathbb{R}_{\ge 0}^\times \times_\ell \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.coe_gaussValuation`, `TauCeti.PowerSeries.gaussValuation_C`,
-  `TauCeti.PowerSeries.gaussValuation_X`, and `TauCeti.PowerSeries.gaussValuation_eq_zero_iff`:
-  values of `gaussValuation` on series, constants, and the variable, and triviality of its support.
-* `TauCeti.PowerSeries.gaussValuationAbove_le_iff` and
-  `TauCeti.PowerSeries.gaussValuationBelow_le_iff`: compare Gauss norms first, then distinguished
-  degrees or negated lowest dominant degrees.
-* `TauCeti.PowerSeries.gaussValuationAbove_monomial_coeff_le` and
-  `TauCeti.PowerSeries.gaussValuationBelow_monomial_coeff_le`: bound monomials by the series.
+* {forward}`TauCeti.PowerSeries.coe_gaussValuation`,
+  {forward}`TauCeti.PowerSeries.gaussValuation_C`, {forward}`TauCeti.PowerSeries.gaussValuation_X`,
+  and {forward}`TauCeti.PowerSeries.gaussValuation_eq_zero_iff`: values of
+  {forward (full := TauCeti.PowerSeries.gaussValuation)}`gaussValuation` on series, constants, and
+  the variable, and triviality of its support.
+* {forward}`TauCeti.PowerSeries.gaussValuationAbove_le_iff` and
+  {forward}`TauCeti.PowerSeries.gaussValuationBelow_le_iff`: compare Gauss norms first, then
+  distinguished degrees or negated lowest dominant degrees.
+* {forward}`TauCeti.PowerSeries.gaussValuationAbove_monomial_coeff_le` and
+  {forward}`TauCeti.PowerSeries.gaussValuationBelow_monomial_coeff_le`: bound monomials by the
+  series.
 -/
 
 public section
@@ -56,8 +67,9 @@ section
 
 variable [NormMulClass R] [NormOneClass R]
 
-/-- **The Gauss valuation** at a positive radius `c`: the Gauss norm `f ↦ sup ‖aₙ‖ cⁿ`, as a
-valuation with values in `ℝ≥0` on the ring of power series restricted at `c`. -/
+/-- *The Gauss valuation* at a positive radius {lean}`c`: the Gauss norm
+$`f \mapsto \sup \|a_n\| c^n`, as a valuation with values in $`\mathbb{R}\ge0` on the ring of power
+series restricted at {lean}`c`. -/
 noncomputable def gaussValuation (hc : 0 < c) :
     Valuation (PowerSeries.IsRestricted.subring (R := R) c) ℝ≥0 where
   toFun f := ⟨(f : PowerSeries R).gaussNorm norm c,
@@ -76,7 +88,7 @@ noncomputable def gaussValuation (hc : 0 < c) :
       IsUltrametricDist.isNonarchimedean_norm
       (hasGaussNorm_of_isRestricted f.property) (hasGaussNorm_of_isRestricted g.property)
 
-/-- The Gauss valuation is the Gauss norm, read in `ℝ`. -/
+/-- The Gauss valuation is the Gauss norm, read in $`\mathbb{R}`. -/
 @[simp]
 theorem coe_gaussValuation (hc : 0 < c) (f : PowerSeries.IsRestricted.subring (R := R) c) :
     (gaussValuation hc f : ℝ) = (f : PowerSeries R).gaussNorm norm c := (rfl)
@@ -133,7 +145,7 @@ section
 
 variable {f g : PowerSeries.IsRestricted.subring (R := R) c}
 
-/-- The distinguished degree of a nonzero restricted series, and `0` at zero. -/
+/-- The distinguished degree of a nonzero restricted series, and $`0` at zero. -/
 private noncomputable def distinguishedDegree (hc : 0 < c)
     (f : PowerSeries.IsRestricted.subring (R := R) c) : ℕ :=
   open Classical in
@@ -149,7 +161,7 @@ private theorem distinguishedDegree_eq (hc : 0 < c) {s : ℕ}
   (isDistinguished_distinguishedDegree hc
     (fun h ↦ hs.ne_zero (by rw [h, ZeroMemClass.coe_zero]))).unique hs
 
-/-- The lowest dominant degree of a nonzero restricted series, and `0` at zero. -/
+/-- The lowest dominant degree of a nonzero restricted series, and $`0` at zero. -/
 private noncomputable def lowestDominantDegree (hc : 0 < c)
     (f : PowerSeries.IsRestricted.subring (R := R) c) : ℕ :=
   open Classical in
@@ -211,8 +223,8 @@ end
 variable [NormMulClass R] [NormOneClass R]
   {f g : PowerSeries.IsRestricted.subring (R := R) c}
 
-/-- The value `(|f|_c, d f)` in the lexicographic group `ℝ≥0ˣ ×ₗ ℤ`, and `0` at `f = 0`. Both
-Gauss valuations below are of this form, for two choices of the secondary degree `d`. -/
+/-- The value $`(|f|_c, d f)` in the lexicographic group {lean}`ℝ≥0ˣ ×ₗ ℤ`, and $`0` at $`f = 0`.
+Both Gauss valuations below are of this form, for two choices of the secondary degree {lean}`d`. -/
 private noncomputable def lexValue (hc : 0 < c)
     (d : PowerSeries.IsRestricted.subring (R := R) c → ℤ)
     (f : PowerSeries.IsRestricted.subring (R := R) c) : WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ) :=
@@ -258,9 +270,9 @@ private theorem lexValue_lt_coe (hc : 0 < c)
   rw [lexValue_of_ne_zero hc d hf, WithZero.coe_lt_coe, Prod.Lex.toLex_lt_toLex]
   exact Or.inl (Units.val_lt_val.mp h)
 
-/-- The valuation `f ↦ (|f|_c, d f)` with values in `ℝ≥0ˣ ×ₗ ℤ`, for a secondary degree `d`
-which is additive on nonzero products and satisfies the ultrametric comparison `hd_add` among
-series of equal Gauss norm. -/
+/-- The valuation $`f \mapsto (|f|_c, d f)` with values in {lean}`ℝ≥0ˣ ×ₗ ℤ`, for a secondary degree
+{lean}`d` which is additive on nonzero products and satisfies the ultrametric comparison
+{lean}`hd_add` among series of equal Gauss norm. -/
 private noncomputable def lexValuation (hc : 0 < c)
     (d : PowerSeries.IsRestricted.subring (R := R) c → ℤ) (hd_one : d 1 = 0)
     (hd_mul : ∀ f g, f ≠ 0 → g ≠ 0 → d (f * g) = d f + d g)
@@ -314,8 +326,8 @@ private noncomputable def lexValuation (hc : 0 < c)
         (hgf'.resolve_left (by rw [h]; exact lt_irrefl _)).2⟩
 
 /-- The weighted coefficients of a sum of two restricted series are bounded, in every degree past
-the distinguished degree `s` of the first, by its Gauss norm, when the second has smaller Gauss
-norm or equal Gauss norm and distinguished degree at most `s`. -/
+the distinguished degree {lean}`s` of the first, by its Gauss norm, when the second has smaller
+Gauss norm or equal Gauss norm and distinguished degree at most {lean}`s`. -/
 private theorem norm_coeff_add_mul_pow_lt_of_isDistinguished (hc : 0 < c)
     {s t : ℕ} (hs : IsDistinguished c s (f : PowerSeries R))
     (ht : IsDistinguished c t (g : PowerSeries R))
@@ -343,8 +355,8 @@ private theorem distinguishedDegree_add_le (hc : 0 < c) (hf : f ≠ 0) (hg : g �
       (isDistinguished_distinguishedDegree hc hf) (isDistinguished_distinguishedDegree hc hg)
       hle hdeg hm
 
-/-- The lowest-dominant-degree analogue of `norm_coeff_add_mul_pow_lt_of_isDistinguished`: below
-the lowest dominant degree `s` of the first series. -/
+/-- The lowest-dominant-degree analogue of {name}`norm_coeff_add_mul_pow_lt_of_isDistinguished`:
+below the lowest dominant degree {lean}`s` of the first series. -/
 private theorem norm_coeff_add_mul_pow_lt_of_isLowestDominant (hc : 0 < c)
     {s t : ℕ} (hs : IsLowestDominant c s (f : PowerSeries R))
     (ht : IsLowestDominant c t (g : PowerSeries R))
@@ -374,14 +386,14 @@ private theorem lowestDominantDegree_le_add (hc : 0 < c) (hf : f ≠ 0) (hg : g 
       (isLowestDominant_lowestDominantDegree hc hf) (isLowestDominant_lowestDominantDegree hc hg)
       hle hdeg hm
 
-/-- **The Gauss valuation just above the radius `c`**: the valuation
-`f ↦ (|f|_c, s)` on the ring of series restricted at `c`, with values in the lexicographically
-ordered group `ℝ≥0ˣ ×ₗ ℤ` (written multiplicatively), where `s` is the distinguished degree of
-`f`, the last degree in which its Gauss norm is attained.
+/-- *The Gauss valuation just above the radius {lean}`c`*: the valuation $`f \mapsto (|f|_c, s)` on
+the ring of series restricted at {lean}`c`, with values in the lexicographically ordered group
+{lean}`ℝ≥0ˣ ×ₗ ℤ` (written multiplicatively), where $`s` is the distinguished degree of $`f`, the
+last degree in which its Gauss norm is attained.
 
-It is the Gauss norm at a radius `c · γ` for an infinitesimal `γ > 1`: the weighted coefficient
-`‖aₙ‖ (cγ)ⁿ` is largest in the last degree attaining `|f|_c`. It refines `gaussValuation`, which
-it recovers by forgetting the second coordinate. -/
+It is the Gauss norm at a radius $`c \cdot \gamma` for an infinitesimal $`\gamma > 1`: the weighted
+coefficient $`\|a_n\| (c\gamma)^n` is largest in the last degree attaining $`|f|_c`. It refines
+{name}`gaussValuation`, which it recovers by forgetting the second coordinate. -/
 noncomputable def gaussValuationAbove (hc : 0 < c) :
     Valuation (PowerSeries.IsRestricted.subring (R := R) c)
       (WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ)) :=
@@ -391,14 +403,14 @@ noncomputable def gaussValuationAbove (hc : 0 < c) :
     (fun f g hf hg hfg heq hle hdeg ↦ Nat.cast_le.mpr <|
       distinguishedDegree_add_le hc hf hg hfg heq hle fun h ↦ Nat.cast_le.mp (hdeg h))
 
-/-- **The Gauss valuation just below the radius `c`**: the valuation
-`f ↦ (|f|_c, -s)` on the ring of series restricted at `c`, with values in the lexicographically
-ordered group `ℝ≥0ˣ ×ₗ ℤ` (written multiplicatively), where `s` is the lowest dominant degree of
-`f`, the first degree in which its Gauss norm is attained.
+/-- *The Gauss valuation just below the radius {lean}`c`*: the valuation $`f \mapsto (|f|_c, -s)` on
+the ring of series restricted at {lean}`c`, with values in the lexicographically ordered group
+{lean}`ℝ≥0ˣ ×ₗ ℤ` (written multiplicatively), where $`s` is the lowest dominant degree of $`f`, the
+first degree in which its Gauss norm is attained.
 
-It is the Gauss norm at a radius `c · γ` for an infinitesimal `γ < 1`: the weighted coefficient
-`‖aₙ‖ (cγ)ⁿ` is largest in the first degree attaining `|f|_c`. It refines `gaussValuation`, which
-it recovers by forgetting the second coordinate. -/
+It is the Gauss norm at a radius $`c \cdot \gamma` for an infinitesimal $`\gamma < 1`: the weighted
+coefficient $`\|a_n\| (c\gamma)^n` is largest in the first degree attaining $`|f|_c`. It refines
+{name}`gaussValuation`, which it recovers by forgetting the second coordinate. -/
 noncomputable def gaussValuationBelow (hc : 0 < c) :
     Valuation (PowerSeries.IsRestricted.subring (R := R) c)
       (WithZero (ℝ≥0ˣ ×ₗ Multiplicative ℤ)) :=
@@ -417,8 +429,8 @@ private theorem gaussValuationBelow_eq_lexValue (hc : 0 < c) :
     gaussValuationBelow hc f = lexValue hc (fun f ↦ -(lowestDominantDegree hc f : ℤ)) f :=
   (rfl)
 
-/-- The Gauss valuation just above `c` of a series distinguished of degree `s` is
-`(|f|_c, s)`. -/
+/-- The Gauss valuation just above {lean}`c` of a series distinguished of degree {lean}`s` is
+$`(|f|_c, s)`. -/
 theorem gaussValuationAbove_eq_coe (hc : 0 < c) {s : ℕ}
     (hs : IsDistinguished c s (f : PowerSeries R)) {u : ℝ≥0ˣ}
     (hu : (u : ℝ≥0) = gaussValuation hc f) :
@@ -427,8 +439,8 @@ theorem gaussValuationAbove_eq_coe (hc : 0 < c) {s : ℕ}
   rw [gaussValuationAbove_eq_lexValue, ← distinguishedDegree_eq hc hs]
   exact lexValue_eq_coe hc _ (fun h ↦ hs.ne_zero (by rw [h, ZeroMemClass.coe_zero])) hu
 
-/-- The Gauss valuation just below `c` of a series with lowest dominant degree `s` is
-`(|f|_c, -s)`. -/
+/-- The Gauss valuation just below {lean}`c` of a series with lowest dominant degree {lean}`s` is
+$`(|f|_c, -s)`. -/
 theorem gaussValuationBelow_eq_coe (hc : 0 < c) {s : ℕ}
     (hs : IsLowestDominant c s (f : PowerSeries R)) {u : ℝ≥0ˣ}
     (hu : (u : ℝ≥0) = gaussValuation hc f) :
@@ -437,22 +449,23 @@ theorem gaussValuationBelow_eq_coe (hc : 0 < c) {s : ℕ}
   rw [gaussValuationBelow_eq_lexValue, ← lowestDominantDegree_eq hc hs]
   exact lexValue_eq_coe hc _ (fun h ↦ hs.ne_zero (by rw [h, ZeroMemClass.coe_zero])) hu
 
-/-- The Gauss valuation just above `c` vanishes only at zero. -/
+/-- The Gauss valuation just above {lean}`c` vanishes only at zero. -/
 @[simp]
 theorem gaussValuationAbove_eq_zero_iff (hc : 0 < c) : gaussValuationAbove hc f = 0 ↔ f = 0 :=
   ⟨fun h ↦ by_contra fun hf ↦ by
     rw [gaussValuationAbove_eq_lexValue, lexValue_of_ne_zero hc _ hf] at h
     exact WithZero.coe_ne_zero h, fun h ↦ h ▸ map_zero _⟩
 
-/-- The Gauss valuation just below `c` vanishes only at zero. -/
+/-- The Gauss valuation just below {lean}`c` vanishes only at zero. -/
 @[simp]
 theorem gaussValuationBelow_eq_zero_iff (hc : 0 < c) : gaussValuationBelow hc f = 0 ↔ f = 0 :=
   ⟨fun h ↦ by_contra fun hf ↦ by
     rw [gaussValuationBelow_eq_lexValue, lexValue_of_ne_zero hc _ hf] at h
     exact WithZero.coe_ne_zero h, fun h ↦ h ▸ map_zero _⟩
 
-/-- **Comparison just above `c`.** For series distinguished of degrees `s` and `t`, the Gauss
-valuation just above `c` compares Gauss norms first and then distinguished degrees. -/
+/-- *Comparison just above {lean}`c`.* For series distinguished of degrees {lean}`s` and {lean}`t`,
+the Gauss valuation just above {lean}`c` compares Gauss norms first and then distinguished degrees.
+-/
 theorem gaussValuationAbove_le_iff (hc : 0 < c) {s t : ℕ}
     (hs : IsDistinguished c s (f : PowerSeries R)) (ht : IsDistinguished c t (g : PowerSeries R)) :
     gaussValuationAbove hc f ≤ gaussValuationAbove hc g ↔
@@ -464,9 +477,9 @@ theorem gaussValuationAbove_le_iff (hc : 0 < c) {s t : ℕ}
   rw [distinguishedDegree_eq hc hs, distinguishedDegree_eq hc ht, Nat.cast_le] at this
   rwa [gaussValuationAbove_eq_lexValue, gaussValuationAbove_eq_lexValue]
 
-/-- **Comparison just below `c`.** For series with lowest dominant degrees `s` and `t`, the Gauss
-valuation just below `c` compares Gauss norms first and then lowest dominant degrees, in the
-reverse order. -/
+/-- *Comparison just below {lean}`c`.* For series with lowest dominant degrees {lean}`s` and
+{lean}`t`, the Gauss valuation just below {lean}`c` compares Gauss norms first and then lowest
+dominant degrees, in the reverse order. -/
 theorem gaussValuationBelow_le_iff (hc : 0 < c) {s t : ℕ}
     (hs : IsLowestDominant c s (f : PowerSeries R))
     (ht : IsLowestDominant c t (g : PowerSeries R)) :
@@ -480,8 +493,8 @@ theorem gaussValuationBelow_le_iff (hc : 0 < c) {s t : ℕ}
     Nat.cast_le] at this
   rwa [gaussValuationBelow_eq_lexValue, gaussValuationBelow_eq_lexValue]
 
-/-- The Gauss valuation just above `c` is strictly monotone in the Gauss norm: a strictly smaller
-Gauss norm gives a strictly smaller value, whatever the distinguished degrees. -/
+/-- The Gauss valuation just above {lean}`c` is strictly monotone in the Gauss norm: a strictly
+smaller Gauss norm gives a strictly smaller value, whatever the distinguished degrees. -/
 theorem gaussValuationAbove_lt_of_lt (hc : 0 < c)
     (h : gaussValuation hc f < gaussValuation hc g) :
     gaussValuationAbove hc f < gaussValuationAbove hc g := by
@@ -491,8 +504,8 @@ theorem gaussValuationAbove_lt_of_lt (hc : 0 < c)
   rw [gaussValuationAbove_eq_coe hc ht (u := Units.mk0 _ hg) rfl, gaussValuationAbove_eq_lexValue]
   exact lexValue_lt_coe hc _ h _
 
-/-- The Gauss valuation just below `c` is strictly monotone in the Gauss norm: a strictly smaller
-Gauss norm gives a strictly smaller value, whatever the lowest dominant degrees. -/
+/-- The Gauss valuation just below {lean}`c` is strictly monotone in the Gauss norm: a strictly
+smaller Gauss norm gives a strictly smaller value, whatever the lowest dominant degrees. -/
 theorem gaussValuationBelow_lt_of_lt (hc : 0 < c)
     (h : gaussValuation hc f < gaussValuation hc g) :
     gaussValuationBelow hc f < gaussValuationBelow hc g := by
@@ -502,9 +515,9 @@ theorem gaussValuationBelow_lt_of_lt (hc : 0 < c)
   rw [gaussValuationBelow_eq_coe hc ht (u := Units.mk0 _ hg) rfl, gaussValuationBelow_eq_lexValue]
   exact lexValue_lt_coe hc _ h _
 
-/-- **Every monomial of `f` is at most `f` just above `c`.** The monomial `aₙ Xⁿ` of `f` has Gauss
-norm `‖aₙ‖ cⁿ ≤ |f|_c`, and if the two agree then `n` is at most the distinguished degree of `f`,
-the last degree in which `f` attains its Gauss norm. -/
+/-- *Every monomial of {lean}`f` is at most {lean}`f` just above {lean}`c`.* The monomial $`a_n X^n`
+of {lean}`f` has Gauss norm $`\|a_n\| c^n \le |f|_c`, and if the two agree then {lean}`n` is at most
+the distinguished degree of {lean}`f`, the last degree in which {lean}`f` attains its Gauss norm. -/
 theorem gaussValuationAbove_monomial_coeff_le (hc : 0 < c) (n : ℕ) :
     gaussValuationAbove hc ⟨PowerSeries.monomial n ((f : PowerSeries R).coeff n),
       PowerSeries.isRestricted_monomial c n _⟩ ≤ gaussValuationAbove hc f := by
@@ -526,9 +539,10 @@ theorem gaussValuationAbove_monomial_coeff_le (hc : 0 < c) (n : ℕ) :
       n).lt_or_eq.imp_right
     fun heq ↦ ⟨heq, not_lt.mp fun hsn ↦ (hs.norm_coeff_mul_pow_lt n hsn).ne heq⟩
 
-/-- **Every monomial of `f` is at most `f` just below `c`.** The monomial `aₙ Xⁿ` of `f` has Gauss
-norm `‖aₙ‖ cⁿ ≤ |f|_c`, and if the two agree then `n` is at least the lowest dominant degree of
-`f`, the first degree in which `f` attains its Gauss norm. -/
+/-- *Every monomial of {lean}`f` is at most {lean}`f` just below {lean}`c`.* The monomial $`a_n X^n`
+of {lean}`f` has Gauss norm $`\|a_n\| c^n \le |f|_c`, and if the two agree then {lean}`n` is at
+least the lowest dominant degree of {lean}`f`, the first degree in which {lean}`f` attains its Gauss
+norm. -/
 theorem gaussValuationBelow_monomial_coeff_le (hc : 0 < c) (n : ℕ) :
     gaussValuationBelow hc ⟨PowerSeries.monomial n ((f : PowerSeries R).coeff n),
       PowerSeries.isRestricted_monomial c n _⟩ ≤ gaussValuationBelow hc f := by

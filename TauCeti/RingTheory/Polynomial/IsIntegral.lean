@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Polynomial.IsIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of scaled monomials
 
-If `x` is a root of a monic polynomial `p = ∑ aᵢ Xⁱ` of degree `d` over `R`, then `x tⁿ` is a root
-of the monic polynomial `∑ aᵢ tⁿ⁽ᵈ⁻ⁱ⁾ Xⁱ` over `R[t]`, obtained from `p` by scaling its roots by
-`tⁿ`. Hence `x tⁿ` is integral over any ring `A` over which every coefficient `aᵢ tⁿ⁽ᵈ⁻ⁱ⁾` is
-integral (`Polynomial.isIntegral_monomial_of_eval_eq_zero`). For the Rees algebra `A = R[It]` this
-is the easy half of the description of the integral closure of `R[It]` in `R[t]`.
+If $`x` is a root of a monic polynomial $`p = \sum a_i X^i` of degree $`d` over $`R`, then $`x t^n`
+is a root of the monic polynomial $`\sum a_i t^{n(d-i)} X^i` over $`R[t]`, obtained from $`p` by
+scaling its roots by $`t^n`. Hence $`x t^n` is integral over any ring $`A` over which every
+coefficient $`a_i t^{n(d-i)}` is integral
+({forward}`Polynomial.isIntegral_monomial_of_eval_eq_zero`). For the Rees algebra $`A = R[It]` this
+is the easy half of the description of the integral closure of $`R[It]` in $`R[t]`.
 -/
 
 public section
@@ -23,9 +27,10 @@ namespace Polynomial
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra A R[X]]
 
-/-- If `x` is a root of a monic polynomial `p` of degree `d` and each `aᵢ tⁿ⁽ᵈ⁻ⁱ⁾` is integral
-over `A`, where `aᵢ` is the coefficient of `X ^ i` in `p`, then `x tⁿ` is integral over `A`: it is
-a root of the monic polynomial obtained from `p` by scaling its roots by `tⁿ`. -/
+/-- If {lean}`x` is a root of a monic polynomial {lean}`p` of degree $`d` and each $`a_i t^{n(d-i)}`
+is integral over {lean}`A`, where $`a_i` is the coefficient of $`X^i` in {lean}`p`, then $`x t^n` is
+integral over {lean}`A`: it is a root of the monic polynomial obtained from {lean}`p` by scaling its
+roots by $`t^n`. -/
 theorem isIntegral_monomial_of_eval_eq_zero {x : R} {n : ℕ} {p : R[X]} (hp : p.Monic)
     (hx : p.eval x = 0)
     (hcoeff : ∀ i, IsIntegral A (monomial (n * (p.natDegree - i)) (p.coeff i))) :

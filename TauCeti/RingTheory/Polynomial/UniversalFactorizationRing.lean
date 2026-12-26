@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient naturality of the universal coprime factorization ring
 
-Composing a point of `Polynomial.UniversalCoprimeFactorizationRing` with values in `R` with the
-reduction `R → R ⧸ I` reduces both factors modulo `I`
-(`Polynomial.UniversalCoprimeFactorizationRing.homEquiv_mkₐ_comp_fst` and
-`Polynomial.UniversalCoprimeFactorizationRing.homEquiv_mkₐ_comp_snd`).
+Composing a point of {name}`Polynomial.UniversalCoprimeFactorizationRing` with values in $`R` with
+the reduction $`R \to R / I` reduces both factors modulo $`I`
+({forward}`Polynomial.UniversalCoprimeFactorizationRing.homEquiv_mkₐ_comp_fst` and
+{forward}`Polynomial.UniversalCoprimeFactorizationRing.homEquiv_mkₐ_comp_snd`).
 -/
 
 public section
@@ -25,16 +28,16 @@ namespace Polynomial.UniversalCoprimeFactorizationRing
 variable {R : Type*} [CommRing R] (I : Ideal R) {n : ℕ} (m k : ℕ) (hn : n = m + k)
   (P : MonicDegreeEq R n) (φ : UniversalCoprimeFactorizationRing m k hn P →ₐ[R] R)
 
-/-- Composing a point of the universal coprime factorization ring with values in `R` with the
-reduction `R → R ⧸ I` reduces its first factor modulo `I`. -/
+/-- Composing a point of the universal coprime factorization ring with values in {lean}`R` with the
+reduction $`R \to R / I` reduces its first factor modulo {lean}`I`. -/
 lemma homEquiv_mkₐ_comp_fst :
     (homEquiv (R ⧸ I) m k hn P ((Ideal.Quotient.mkₐ R I).comp φ)).val.1.val =
       (homEquiv R m k hn P φ).val.1.val.map (Ideal.Quotient.mk I) := by
   rw [homEquiv_comp_fst, ← AlgHom.toRingHom_eq_coe, Ideal.Quotient.mkₐ_toRingHom]
   simp
 
-/-- Composing a point of the universal coprime factorization ring with values in `R` with the
-reduction `R → R ⧸ I` reduces its second factor modulo `I`. -/
+/-- Composing a point of the universal coprime factorization ring with values in {lean}`R` with the
+reduction $`R \to R / I` reduces its second factor modulo {lean}`I`. -/
 lemma homEquiv_mkₐ_comp_snd :
     (homEquiv (R ⧸ I) m k hn P ((Ideal.Quotient.mkₐ R I).comp φ)).val.2.val =
       (homEquiv R m k hn P φ).val.2.val.map (Ideal.Quotient.mk I) := by

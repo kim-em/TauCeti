@@ -11,52 +11,60 @@ public import TauCeti.Algebra.Polynomial.DivX
 import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bézout matrix of two polynomials
 
-For polynomials `f, g` of degree at most `d`, the polynomial `f(X) g(Y) - f(Y) g(X)` vanishes on
-the diagonal, so it is divisible by `X - Y`. The *Bézout matrix* `bezout f g d` is the `d × d`
-matrix `(b_{ij})` of coefficients of the quotient,
-`∑_{i,j} b_{ij} X^i Y^j = (f(X) g(Y) - f(Y) g(X)) / (X - Y)`. It is defined here by the closed
-formula `b_{ij} = ∑_{k ≤ min(i, j)} (f_{i+j+1-k} g_k - f_k g_{i+j+1-k})`, which makes sense
-for any pair of polynomials and any size `d`.
+For polynomials $`f, g` of degree at most $`d`, the polynomial $`f(X) g(Y) - f(Y) g(X)` vanishes on
+the diagonal, so it is divisible by $`X - Y`. The _Bézout matrix_ {forward}`Polynomial.bezout` of
+$`f`, $`g` and $`d` is the $`d \times d` matrix $`(b_{ij})` of coefficients of the quotient,
+$`\sum_{i,j} b_{ij} X^i Y^j = (f(X) g(Y) - f(Y) g(X)) / (X - Y)`. It is defined here by the closed
+formula $`b_{ij} = \sum_{k \le \min(i, j)} (f_{i+j+1-k} g_k - f_k g_{i+j+1-k})`, which makes sense
+for any pair of polynomials and any size $`d`.
 
-The Bézout matrix is the matrix of the Bézoutian quadratic form of `f` and `g`. Its determinant
+The Bézout matrix is the matrix of the Bézoutian quadratic form of $`f` and $`g`. Its determinant
 is the resultant up to sign, which is proved here. Classically, its rank measures the common
-roots of `f` and `g`, and it is congruent to Hermite's matrix of traces on `K[X]/(f)`, through
+roots of $`f` and $`g`, and it is congruent to Hermite's matrix of traces on $`K[X]/(f)`, through
 which its signature counts real roots.
 
 ## Main definitions
 
-* `Polynomial.bezout f g d`: the Bézout matrix of `f` and `g` at size `d`.
+* {forward}`Polynomial.bezout` of $`f`, $`g` and $`d`: the Bézout matrix of $`f` and $`g` at size
+  $`d`.
 
 ## Main results
 
-* `Polynomial.bezout_apply_eq_coeff`: the column `j` of `bezout f g d` holds the coefficients of
-  `divX^[j + 1] f * g - divX^[j + 1] g * f`, and `Polynomial.sum_monomial_bezout` is the same
-  statement as an identity of polynomials when `deg f, deg g ≤ d`.
-* `Polynomial.X_sub_Y_mul_sum_bezout`: the defining identity
-  `(X - Y) ∑ b_{ij} X^i Y^j = f(X) g(Y) - f(Y) g(X)` in `R[X][Y]`, and
-  `Polynomial.eq_bezout_iff`: the identity characterizes the Bézout matrix.
-* `Polynomial.bezout_apply_eq_coeff_mul_mod`: over a field, for `deg g ≤ deg f`, the column `j`
-  of `bezout f g (deg f)` holds the coefficients of `divX^[j + 1] f * g % f`.
-* `Polynomial.bezout_transpose`, `Polynomial.bezout_comm`: the Bézout matrix is symmetric and is
-  antisymmetric in `f, g`; it is bilinear in `f, g` (`Polynomial.bezout_add_left`, …) and
-  commutes with ring homomorphisms (`Polynomial.bezout_map`).
-* `Polynomial.det_bezout`: for `deg f, deg g ≤ d`,
-  `det (bezout f g d) = (-1) ^ (d (d - 1) / 2) * resultant f g d d`; hence
-  `Polynomial.det_bezout_ne_zero` for coprime polynomials of degrees `d` and at most `d` over a
-  domain.
+* {forward}`Polynomial.bezout_apply_eq_coeff`: the column $`j` of
+  $`\operatorname{bezout}(f, g, d)` holds the coefficients of
+  $`\operatorname{divX}^{j+1}(f) \cdot g - \operatorname{divX}^{j+1}(g) \cdot f`,
+  and {forward}`Polynomial.sum_monomial_bezout` is the same statement as an identity of polynomials
+  when $`\deg f, \deg g \le d`.
+* {forward}`Polynomial.X_sub_Y_mul_sum_bezout`: the defining identity
+  $`(X - Y) \sum b_{ij} X^i Y^j = f(X) g(Y) - f(Y) g(X)` in $`R[X][Y]`, and
+  {forward}`Polynomial.eq_bezout_iff`: the identity characterizes the Bézout matrix.
+* {forward}`Polynomial.bezout_apply_eq_coeff_mul_mod`: over a field, for $`\deg g \le \deg f`, the
+  column $`j` of $`\operatorname{bezout}(f, g, \deg f)` holds the coefficients of
+  $`\operatorname{divX}^{j+1}(f) \cdot g \bmod f`.
+* {forward}`Polynomial.bezout_transpose`, {forward}`Polynomial.bezout_comm`: the Bézout matrix is
+  symmetric and is antisymmetric in $`f, g`; it is bilinear in $`f, g`
+  ({forward}`Polynomial.bezout_add_left`, …) and commutes with ring homomorphisms
+  ({forward}`Polynomial.bezout_map`).
+* {forward}`Polynomial.det_bezout`: for $`\deg f, \deg g \le d`,
+  $`\det(\operatorname{bezout}(f, g, d)) = (-1)^{d (d - 1) / 2} \operatorname{resultant}(f, g, d, d)`;
+  hence {forward}`Polynomial.det_bezout_ne_zero` for coprime polynomials of degrees $`d` and at most
+  $`d` over a domain.
 
 ## Implementation notes
 
-The determinant formula is proved by multiplying the Sylvester matrix on the right by the
-block matrix `[[U f, 0], [-U g, 1]]`, where `U p` is the upper triangular matrix of coefficients
-`p_{d+m-j}`. The product is block upper triangular, with the Bézout matrix (columns reversed) and
-`U f` on the diagonal, so both sides of the formula agree after multiplication by
-`det (U f) = f_d ^ d`. This factor is cancelled after replacing `f` by `f + T X^d` over `R[T]`,
-where the leading coefficient is regular, and specializing `T = 0`.
+The determinant formula is proved by multiplying the Sylvester matrix on the right by the block
+matrix $`\begin{pmatrix} U(f) & 0 \\ -U(g) & 1 \end{pmatrix}`, where $`U(p)` is the upper triangular
+matrix of coefficients $`p_{d+m-j}`. The product is block upper triangular, with the Bézout matrix
+(columns reversed) and $`U(f)` on the diagonal, so both sides of the formula agree after
+multiplication by $`\det(U(f)) = f_d^d`. This factor is cancelled after replacing $`f` by
+$`f + T X^d` over $`R[T]`, where the leading coefficient is regular, and specializing $`T = 0`.
 -/
 
 public section
@@ -69,10 +77,10 @@ section Ring
 
 variable {R S : Type*} [Ring R] [Ring S]
 
-/-- The Bézout matrix of `f` and `g` at size `d`: the matrix `(b_{ij})_{i,j<d}` with
-`b_{ij} = ∑_{k ≤ min(i, j)} (f_{i+j+1-k} g_k - f_k g_{i+j+1-k})`. When `deg f, deg g ≤ d`
-these are the coefficients of `(f(X) g(Y) - f(Y) g(X)) / (X - Y)`, see
-`Polynomial.X_sub_Y_mul_sum_bezout`. -/
+/-- The Bézout matrix of {lean}`f` and {lean}`g` at size {lean}`d`: the matrix $`(b_{ij})_{i,j<d}`
+with $`b_{ij} = \sum_{k \le \min(i, j)} (f_{i+j+1-k} g_k - f_k g_{i+j+1-k})`. When
+$`\deg f, \deg g \le d` these are the coefficients of $`(f(X) g(Y) - f(Y) g(X)) / (X - Y)`, see
+{forward}`Polynomial.X_sub_Y_mul_sum_bezout`. -/
 def bezout (f g : R[X]) (d : ℕ) : Matrix (Fin d) (Fin d) R :=
   Matrix.of fun i j ↦ ∑ k ∈ Finset.range (min (i : ℕ) j + 1),
     (f.coeff (i + j + 1 - k) * g.coeff k - f.coeff k * g.coeff (i + j + 1 - k))
@@ -138,8 +146,8 @@ theorem bezout_map (φ : R →+* S) (f g : R[X]) (d : ℕ) :
   ext i j
   simp [bezout_apply]
 
-/-- The summand of a Bézout coefficient changes sign under `k ↦ i + j + 1 - k`, so its sums over
-`range (min i j + 1)` and over `range (i + 1)` agree. -/
+/-- The summand of a Bézout coefficient changes sign under $`k \mapsto i + j + 1 - k`, so its sums
+over {lean}`Finset.range (min i j + 1)` and over {lean}`Finset.range (i + 1)` agree. -/
 private theorem sum_range_min_add_one_eq (f g : R[X]) (i j : ℕ) :
     ∑ k ∈ Finset.range (min i j + 1),
         (f.coeff (i + j + 1 - k) * g.coeff k - f.coeff k * g.coeff (i + j + 1 - k)) =
@@ -160,7 +168,7 @@ private theorem sum_range_min_add_one_eq (f g : R[X]) (i j : ℕ) :
   · rw [Finset.mem_Ico] at hk
     omega
 
-/-- A Bézout coefficient sums over the `i + 1` indices `k ≤ i`. -/
+/-- A Bézout coefficient sums over the $`i + 1` indices $`k \le i`. -/
 theorem bezout_apply_eq_sum_range (f g : R[X]) (d : ℕ) (i j : Fin d) :
     bezout f g d i j = ∑ k ∈ Finset.range (i + 1),
       (f.coeff (i + j + 1 - k) * g.coeff k - f.coeff k * g.coeff (i + j + 1 - k)) :=
@@ -196,8 +204,8 @@ theorem bezout_smul_right (c : R) (f g : R[X]) (d : ℕ) :
   simp only [bezout_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ ↦ by simp; ring
 
-/-- The coefficients of `divX^[j + 1] f * g - divX^[j + 1] g * f` are the Bézout coefficients
-`b_{ij}`, for all natural numbers `i, j`. -/
+/-- The coefficients of {lean}`divX^[j + 1] f * g - divX^[j + 1] g * f` are the Bézout coefficients
+$`b_{ij}`, for all natural numbers $`i, j`. -/
 theorem coeff_iterate_divX_succ_mul_sub (f g : R[X]) (i j : ℕ) :
     (divX^[j + 1] f * g - divX^[j + 1] g * f).coeff i =
       ∑ k ∈ Finset.range (min i j + 1),
@@ -214,14 +222,14 @@ theorem coeff_iterate_divX_succ_mul_sub (f g : R[X]) (i j : ℕ) :
   rw [coeff_iterate_divX, coeff_iterate_divX, show i - k + (j + 1) = i + j + 1 - k by omega]
   ring
 
-/-- The column `j` of the Bézout matrix holds the coefficients of
-`divX^[j + 1] f * g - divX^[j + 1] g * f`. -/
+/-- The column {lean}`j` of the Bézout matrix holds the coefficients of
+{lean}`divX^[j + 1] f * g - divX^[j + 1] g * f`. -/
 theorem bezout_apply_eq_coeff (f g : R[X]) (d : ℕ) (i j : Fin d) :
     bezout f g d i j = (divX^[j + 1] f * g - divX^[j + 1] g * f).coeff i :=
   (coeff_iterate_divX_succ_mul_sub f g i j).symm
 
-/-- For `deg f, deg g ≤ d`, the polynomial `divX^[j + 1] f * g - divX^[j + 1] g * f` has degree
-less than `d`. -/
+/-- For $`\deg f, \deg g \le d`, the polynomial {lean}`divX^[j + 1] f * g - divX^[j + 1] g * f` has
+degree less than {lean}`d`. -/
 theorem coeff_iterate_divX_succ_mul_sub_eq_zero {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d)
     (hg : g.natDegree ≤ d) (j : ℕ) {i : ℕ} (hi : d ≤ i) :
     (divX^[j + 1] f * g - divX^[j + 1] g * f).coeff i = 0 := by
@@ -232,8 +240,8 @@ theorem coeff_iterate_divX_succ_mul_sub_eq_zero {f g : R[X]} {d : ℕ} (hf : f.n
     coeff_eq_zero_of_natDegree_lt (p := g) (n := i + j + 1 - k) (by omega), zero_mul, mul_zero,
     sub_zero]
 
-/-- For `deg f, deg g ≤ d`, the column `j` of the Bézout matrix is the coefficient vector of
-`divX^[j + 1] f * g - divX^[j + 1] g * f`. -/
+/-- For $`\deg f, \deg g \le d`, the column {lean}`j` of the Bézout matrix is the coefficient vector
+of {lean}`divX^[j + 1] f * g - divX^[j + 1] g * f`. -/
 theorem sum_monomial_bezout {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d) (hg : g.natDegree ≤ d)
     (j : Fin d) :
     ∑ i : Fin d, monomial i (bezout f g d i j) = divX^[j + 1] f * g - divX^[j + 1] g * f := by
@@ -247,7 +255,7 @@ theorem sum_monomial_bezout {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d) (hg 
   exact (sum_fin (fun i a ↦ monomial i a) monomial_zero_right
     (degree_le_natDegree.trans_lt (by exact_mod_cast hP))).trans (sum_monomial_eq P)
 
-/-- The differences `divX^[n] f * g - divX^[n] g * f` telescope against `X - Y`. -/
+/-- The differences {lean}`divX^[n] f * g - divX^[n] g * f` telescope against $`X - Y`. -/
 private theorem X_sub_Y_mul_sum_range (f g : R[X]) (n : ℕ) :
     (C X - Y) * ∑ j ∈ Finset.range n, C (divX^[j + 1] f * g - divX^[j + 1] g * f) * Y ^ j =
       ∑ j ∈ Finset.range n, C (C (g.coeff j) * f - C (f.coeff j) * g) * Y ^ j -
@@ -264,8 +272,8 @@ private theorem X_sub_Y_mul_sum_range (f g : R[X]) (n : ℕ) :
     rw [Finset.sum_range_succ, Finset.sum_range_succ]
     linear_combination ih + Y ^ n * hC
 
-/-- The defining identity of the Bézout matrix: for `deg f, deg g ≤ d`,
-`(X - Y) ∑_{i,j} b_{ij} X^i Y^j = f(X) g(Y) - f(Y) g(X)` in `R[X][Y]`. -/
+/-- The defining identity of the Bézout matrix: for $`\deg f, \deg g \le d`,
+$`(X - Y) \sum_{i,j} b_{ij} X^i Y^j = f(X) g(Y) - f(Y) g(X)` in $`R[X][Y]`. -/
 theorem X_sub_Y_mul_sum_bezout {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d)
     (hg : g.natDegree ≤ d) :
     (C X - Y) * ∑ i, ∑ j, CC (bezout f g d i j) * C X ^ (i : ℕ) * Y ^ (j : ℕ) =
@@ -291,7 +299,7 @@ theorem X_sub_Y_mul_sum_bezout {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d)
   · simp only [map_sub, map_mul]
     ring
 
-/-- The coefficient of `X^i Y^j` in `∑_{i,j} m_{ij} X^i Y^j` is `m_{ij}`. -/
+/-- The coefficient of $`X^i Y^j` in $`\sum_{i,j} m_{ij} X^i Y^j` is $`m_{ij}`. -/
 private theorem coeff_coeff_sum_bivariate {d : ℕ} (M : Matrix (Fin d) (Fin d) R) (i j : Fin d) :
     ((∑ i', ∑ j', CC (M i' j') * C X ^ (i' : ℕ) * Y ^ (j' : ℕ)).coeff j).coeff
       i = M i j := by
@@ -301,8 +309,8 @@ private theorem coeff_coeff_sum_bivariate {d : ℕ} (M : Matrix (Fin d) (Fin d) 
   simp only [hm, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Fin.val_inj]
   simp [apply_ite (fun p : R[X] ↦ p.coeff i), coeff_monomial, Finsupp.single_apply, Fin.val_inj]
 
-/-- The identity `(X - Y) ∑ b_{ij} X^i Y^j = f(X) g(Y) - f(Y) g(X)` characterizes the Bézout
-matrix among all `d × d` matrices, for `deg f, deg g ≤ d`. -/
+/-- The identity $`(X - Y) \sum b_{ij} X^i Y^j = f(X) g(Y) - f(Y) g(X)` characterizes the Bézout
+matrix among all $`d \times d` matrices, for $`\deg f, \deg g \le d`. -/
 theorem eq_bezout_iff {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d) (hg : g.natDegree ≤ d)
     {M : Matrix (Fin d) (Fin d) R} :
     M = bezout f g d ↔
@@ -317,7 +325,7 @@ theorem eq_bezout_iff {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d) (hg : g.na
   ext i j
   rw [← coeff_coeff_sum_bivariate M, h', coeff_coeff_sum_bivariate]
 
-/-- The upper triangular matrix `(p_{d+m-j})_{m,j<d}` that reduces the Sylvester matrix to the
+/-- The upper triangular matrix $`(p_{d+m-j})_{m,j<d}` that reduces the Sylvester matrix to the
 Bézout matrix. -/
 private noncomputable def sylvesterReduction (p : R[X]) (d : ℕ) : Matrix (Fin d) (Fin d) R :=
   Matrix.of fun m j ↦ (divX^[d - j] p).coeff m
@@ -332,7 +340,7 @@ private theorem det_sylvesterReduction {p : R[X]} {d : ℕ} (hp : p.natDegree �
     simp only [sylvesterReduction, Matrix.of_apply, coeff_iterate_divX]
     exact coeff_eq_zero_of_natDegree_lt (by have : (j : ℕ) < m := hjm; omega)
 
-/-- `∑_{a<d} (Xᵃ q)_n c_a` is the coefficient of `Xⁿ` in `(∑_{a<d} c_a Xᵃ) q`. -/
+/-- $`\sum_{a<d} (X^a q)_n c_a` is the coefficient of $`X^n` in $`(\sum_{a<d} c_a X^a) q`. -/
 private theorem sum_coeff_X_pow_mul (q : R[X]) {d : ℕ} (c : Fin d → R) (n : ℕ) :
     ∑ a : Fin d, (X ^ (a : ℕ) * q).coeff n * c a =
       ((∑ a : Fin d, monomial a (c a)) * q).coeff n := by
@@ -340,8 +348,8 @@ private theorem sum_coeff_X_pow_mul (q : R[X]) {d : ℕ} (c : Fin d → R) (n : 
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [← C_mul_X_pow_eq_monomial, mul_assoc, coeff_C_mul, mul_comm]
 
-/-- The Sylvester matrix times `[[U f, 0], [-U g, 1]]` is block upper triangular, with the
-Bézout matrix (columns reversed) and `U f` on the diagonal. -/
+/-- The Sylvester matrix times $`\begin{pmatrix} U(f) & 0 \\ -U(g) & 1 \end{pmatrix}` is block upper
+triangular, with the Bézout matrix (columns reversed) and $`U(f)` on the diagonal. -/
 private theorem sylvester_mul_fromBlocks {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d)
     (hg : g.natDegree ≤ d) :
     (sylvester f g d d).submatrix finSumFinEquiv finSumFinEquiv *
@@ -396,7 +404,7 @@ private theorem sylvester_mul_fromBlocks {f g : R[X]} {d : ℕ} (hf : f.natDegre
       omega
     · omega
 
-/-- Multiplied by `f_d ^ d`, the determinant of the Bézout matrix with its columns reversed is the
+/-- Multiplied by $`f_d^d`, the determinant of the Bézout matrix with its columns reversed is the
 resultant. -/
 private theorem resultant_mul_coeff_pow {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d)
     (hg : g.natDegree ≤ d) :
@@ -408,10 +416,11 @@ private theorem resultant_mul_coeff_pow {f g : R[X]} {d : ℕ} (hf : f.natDegree
   rw [resultant, ← Matrix.det_submatrix_equiv_self finSumFinEquiv, ← hN, ← Matrix.det_mul,
     sylvester_mul_fromBlocks hf hg, Matrix.det_fromBlocks_zero₂₁, det_sylvesterReduction hf, hN]
 
-/-- The determinant of the Bézout matrix is the resultant up to the sign
-`(-1) ^ (d (d - 1) / 2)`: for `deg f, deg g ≤ d`,
-`det (bezout f g d) = (-1) ^ (d (d - 1) / 2) * resultant f g d d`. For `f, g` of degree exactly
-`d`, the right side is `(-1) ^ (d (d - 1) / 2) * resultant f g`. -/
+/-- The determinant of the Bézout matrix is the resultant up to the sign $`(-1)^{d (d - 1) / 2}`:
+for $`\deg f, \deg g \le d`,
+$`\det(\operatorname{bezout}(f, g, d)) = (-1)^{d (d - 1) / 2} \operatorname{resultant}(f, g, d, d)`.
+For $`f, g` of degree exactly {lean}`d`, the right side is
+$`(-1)^{d (d - 1) / 2} \operatorname{resultant}(f, g)`. -/
 theorem det_bezout {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d) (hg : g.natDegree ≤ d) :
     (bezout f g d).det = (-1) ^ (d * (d - 1) / 2) * resultant f g d d := by
   -- Replace `f` by `f + T X^d` over `R[T]`, whose coefficient of `X^d` is regular.
@@ -440,8 +449,8 @@ theorem det_bezout {f g : R[X]} {d : ℕ} (hf : f.natDegree ≤ d) (hg : g.natDe
   simp only [Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one, Int.cast_pow, Int.cast_neg,
     Int.cast_one, map_pow, map_neg, map_one, ← mul_pow, neg_mul_neg, one_mul, one_pow]
 
-/-- Over a domain, coprime polynomials `f` of degree `d` and `g` of degree at most `d` have a
-Bézout matrix of nonzero determinant. -/
+/-- Over a domain, coprime polynomials {lean}`f` of degree {lean}`d` and {lean}`g` of degree at most
+{lean}`d` have a Bézout matrix of nonzero determinant. -/
 theorem det_bezout_ne_zero [IsDomain R] {f g : R[X]} {d : ℕ} (hf : f.natDegree = d)
     (hg : g.natDegree ≤ d) (h : IsCoprime f g) : (bezout f g d).det ≠ 0 := by
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le hg
@@ -463,8 +472,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- For `deg g ≤ deg f`, the column `j` of the Bézout matrix of `f` and `g` at size `deg f` holds
-the coefficients of the remainder of `divX^[j + 1] f * g` modulo `f`. -/
+/-- For $`\deg g \le \deg f`, the column {lean}`j` of the Bézout matrix of {lean}`f` and {lean}`g`
+at size $`\deg f` holds the coefficients of the remainder of {lean}`divX^[j + 1] f * g` modulo
+{lean}`f`. -/
 theorem bezout_apply_eq_coeff_mul_mod {f g : K[X]} (hg : g.natDegree ≤ f.natDegree)
     (i j : Fin f.natDegree) :
     bezout f g f.natDegree i j = (divX^[j + 1] f * g % f).coeff i := by

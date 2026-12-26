@@ -11,24 +11,28 @@ public import Mathlib.Algebra.Polynomial.Laurent
 -- Proof-only: membership in the equality locus of group homomorphisms.
 import TauCeti.Algebra.Group.Subgroup.Ker
 
+set_option doc.verso true
+
 /-!
 # Graded formal coordinates
 
-For an `ℕ`-graded commutative ring `A` and a parameter degree `w`, the coordinates
-`φ(X) = u X + ∑ bᵢ X^(i+1)` with `u` in degree zero and `bᵢ` in degree `w * i` form a subgroup of
-`FormalCoordinate A`. In particular, their compositional inverses have coefficients in the
-same degrees. The intersection with the kernel of `linearCoeff` is the group of strict graded
-coordinates, parametrized by arbitrary homogeneous coefficients `bᵢ`.
+For an $`\mathbb{N}`-graded commutative ring $`A` and a parameter degree $`w`, the coordinates
+$`\varphi(X) = u X + \sum b_i X^{i+1}` with $`u` in degree zero and $`b_i` in degree $`w \cdot i`
+form a subgroup of {name (full := TauCeti.FormalCoordinate)}`FormalCoordinate` over $`A`.
+In particular, their compositional inverses have coefficients in the same degrees.
+The intersection with the kernel of
+{name (full := TauCeti.FormalCoordinate.linearCoeff)}`linearCoeff` is the group of strict graded
+coordinates, parametrized by arbitrary homogeneous coefficients $`b_i`.
 
-Homogeneity can be tested by applying the grading homomorphism `a ↦ ∑ aₙ Tⁿ` and comparing
-with conjugation by `X ↦ T^w X`. We make this comparison in Laurent polynomials, where `T^w`
-is a unit. This proves closure under inversion over arbitrary graded rings, without dividing
-by integers or imposing conditions on torsion. The case `w = 2` is the homological grading of
-strict coordinate changes of complex-oriented formal groups.
+Homogeneity can be tested by applying the grading homomorphism $`a \mapsto \sum a_n T^n` and
+comparing with conjugation by $`X \mapsto T^w X`. We make this comparison in Laurent polynomials,
+where $`T^w` is a unit. This proves closure under inversion over arbitrary graded rings, without
+dividing by integers or imposing conditions on torsion. The case $`w = 2` is the homological grading
+of strict coordinate changes of complex-oriented formal groups.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -58,7 +62,7 @@ private theorem coeff_grading_conjugate (w : ℕ) (φ : FormalCoordinate A) (n :
     rw [hi, Nat.add_one_sub_one, mul_comm]
 
 /-- A coordinate is graded exactly when its image under the grading homomorphism is the
-conjugate of its constant base change by the homothety `X ↦ T^w X`. -/
+conjugate of its constant base change by the homothety $`X \mapsto T^w X`. -/
 theorem map_toLaurent_eq_conjugate_iff (w : ℕ) (φ : FormalCoordinate A) :
     map (Polynomial.toLaurent.comp (toPolynomial 𝒜)) φ =
         homothety (unitOfInvertible (T (w : ℤ)))⁻¹ * map LaurentPolynomial.C φ *
@@ -70,8 +74,8 @@ theorem map_toLaurent_eq_conjugate_iff (w : ℕ) (φ : FormalCoordinate A) :
     ← Polynomial.toLaurent_C_mul_T, Polynomial.toLaurent_inj,
     toPolynomial_eq_monomial_iff]
 
-/-- The subgroup of formal coordinates whose coefficient of `Xⁿ` has degree `w * (n - 1)`.
-For complex orientations in homological grading, take `w = 2`. -/
+/-- The subgroup of formal coordinates whose coefficient of $`X^n` has degree $`w \cdot (n - 1)`.
+For complex orientations in homological grading, take $`w = 2`. -/
 def gradedSubgroup (w : ℕ) : Subgroup (FormalCoordinate A) :=
   (map (Polynomial.toLaurent.comp (toPolynomial 𝒜))).eqLocus
     (((MulAut.conj (homothety (unitOfInvertible (T (w : ℤ)))⁻¹)).toMonoidHom).comp
@@ -104,7 +108,7 @@ theorem ofStrictCoeffs_mem_gradedSubgroup (w : ℕ) (b : ℕ+ → A) :
       simpa [hc] using h n.succPNat
 
 /-- Strict graded coordinates are parametrized by arbitrary homogeneous coefficients: the
-coefficient of `X^(i+1)` lies in degree `w * i`. -/
+coefficient of $`X^{i+1}` lies in degree $`w \cdot i`. -/
 def gradedStrictCoeffsEquiv (w : ℕ) :
     (∀ i : ℕ+, 𝒜 (w * i)) ≃
       ↥(gradedSubgroup 𝒜 w ⊓ (linearCoeff (R := A)).ker) where
@@ -123,7 +127,7 @@ def gradedStrictCoeffsEquiv (w : ℕ) :
       ← strictCoeffsEquiv_symm_apply ⟨φ.val, φ.property.2⟩] using
       congrArg Subtype.val (strictCoeffsEquiv.apply_symm_apply ⟨φ.val, φ.property.2⟩))
 
-/-- The coordinate attached to a family of homogeneous coefficients is `X + ∑ bᵢ X^(i+1)`. -/
+/-- The coordinate attached to a family of homogeneous coefficients is $`X + \sum b_i X^{i+1}`. -/
 @[simp]
 theorem coe_gradedStrictCoeffsEquiv_apply (w : ℕ) (b : ∀ i : ℕ+, 𝒜 (w * i)) :
     (gradedStrictCoeffsEquiv 𝒜 w b : FormalCoordinate A) = ofStrictCoeffs (fun i : ℕ+ ↦ b i) :=

@@ -10,17 +10,19 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.RingTheory.PolynomialAlgebra
 public import TauCeti.LinearAlgebra.Basis.Algebra
 
+set_option doc.verso true
+
 /-!
 # Descent of finite free algebras over a polynomial ring
 
-A finite family of polynomials over `K` lifts over every intermediate field containing a
-suitable finitely generated intermediate field of `K/k`.
+A finite family of polynomials over $`K` lifts over every intermediate field containing a
+suitable finitely generated intermediate field of $`K/k`.
 
-A finite free commutative algebra over `K[X]`, with a specified basis, likewise descends over
+A finite free commutative algebra over $`K[X]`, with a specified basis, likewise descends over
 every such intermediate field, together with any finitely many specified elements. The model
 is the span of the original basis, and extension of scalars recovers the original algebra.
-The map from `L[X]` to `K[X]` is `Polynomial.algebra`; the action of `L[X]` on the algebra
-can be any caller-provided action compatible with this map and the original `K[X]` action.
+The map from $`L[X]` to $`K[X]` is {name}`Polynomial.algebra`; the action of $`L[X]` on the algebra
+can be any caller-provided action compatible with this map and the original $`K[X]` action.
 -/
 
 public section
@@ -32,7 +34,7 @@ attribute [local instance] Polynomial.algebra
 namespace TauCeti.Polynomial
 
 /-- A finite family of polynomials lifts over every intermediate field containing a suitable
-finitely generated intermediate field of `K/k`. -/
+finitely generated intermediate field of $`K/k`. -/
 theorem exists_intermediateField_fg_lifts_finset (k : Type*) {K : Type*}
     [Field k] [Field K] [Algebra k K] (s : Finset K[X]) :
     ∃ L₀ : IntermediateField k K, L₀.FG ∧
@@ -54,9 +56,9 @@ namespace Module.Basis
 variable (k : Type*) {K B ι : Type*} [Field k] [Field K] [Algebra k K] [CommSemiring B]
   [Algebra K[X] B] [Finite ι]
 
-/-- A finite free commutative algebra over `K[X]` descends with its chosen basis and finitely
+/-- A finite free commutative algebra over $`K[X]` descends with its chosen basis and finitely
 many specified elements over every intermediate field containing a suitable finitely generated
-one. The polynomial map to `K[X]` is `Polynomial.algebra`; the action on `B` can be any
+one. The polynomial map to $`K[X]` is {name}`Polynomial.algebra`; the action on {lean}`B` can be any
 compatible caller-provided algebra structure. -/
 theorem exists_intermediateField_fg_subalgebra_basis (b : Basis ι K[X] B) (s : Finset B) :
     ∃ L₀ : IntermediateField k K, L₀.FG ∧

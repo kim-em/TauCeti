@@ -11,38 +11,50 @@ public import TauCeti.RingTheory.Polynomial.Gauss.Valuation.Basic
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.RingTheory.LocalRing.ResidueField.Polynomial
 import TauCeti.RingTheory.Valuation.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive factorization and generic evaluation for Gauss valuations
 
-Over a valued field `(K, v)` with value group `Γ₀`, a polynomial `q` over `v.valuationSubring` has
-nonzero reduction modulo the maximal ideal iff its radius-`1` Gauss valuation is `1`
-(`Polynomial.gaussValuation_map_valuationSubring_eq_one_iff`). Every polynomial `p : K[X]` factors
-as `C c * q.map _` where `v c = p.gaussValuation v 1`, `q.natDegree = p.natDegree`, and `q` has
-nonzero reduction (`Polynomial.exists_eq_C_mul_map_residue_ne_zero`). When `1` plus the sum of the
-reduced degrees of primitive factorizations of `(p j).comp (C c * X)` is strictly less than the
-cardinality of the residue field (in particular, when `1 + ∑ j ∈ s, (p j).natDegree` is below that
-cardinality, or whenever the residue field is infinite), the family `p` simultaneously attains its
-Gauss valuations at a single point of prescribed valuation `v c`.
+Over a valued field $`(K, v)` with value group $`\Gamma_0`, a polynomial $`q` over
+{name}`Valuation.valuationSubring` of $`v` has nonzero reduction modulo the maximal ideal iff its
+radius-$`1` Gauss valuation is $`1`
+({forward}`Polynomial.gaussValuation_map_valuationSubring_eq_one_iff`). Every polynomial $`p : K[X]`
+factors as $`C(c) \cdot \operatorname{map}(q)` where
+$`v(c) = \operatorname{gaussValuation}(p, v, 1)`,
+$`\operatorname{natDegree}(q) = \operatorname{natDegree}(p)`, and $`q` has nonzero reduction
+({forward}`Polynomial.exists_eq_C_mul_map_residue_ne_zero`). When $`1` plus the sum of the reduced
+degrees of primitive factorizations of $`\operatorname{comp}(p(j), C(c) \cdot X)` is strictly less
+than the cardinality of the residue field (in particular, when
+$`1 + \sum_{j \in s} \operatorname{natDegree}(p(j))` is below that cardinality, or whenever the
+residue field is infinite), the family $`p` simultaneously attains its Gauss valuations at a single
+point of prescribed valuation $`v(c)`.
 
 ## Main results
 
-* `Polynomial.gaussValuation_map_valuationSubring_eq_one_iff`: a polynomial over
-  `v.valuationSubring` has radius-`1` Gauss valuation `1` iff its reduction is nonzero.
-* `Polynomial.exists_eq_C_mul_map_residue_ne_zero`: primitive factorization of any polynomial over
-  a valued field.
-* `Polynomial.exists_forall_valuation_eval_eq_gaussValuation_of_sum_map_residue_natDegree_lt`:
+* {forward}`Polynomial.gaussValuation_map_valuationSubring_eq_one_iff`: a polynomial over
+  {name}`Valuation.valuationSubring` of $`v` has radius-$`1` Gauss valuation $`1` iff its reduction
+  is nonzero.
+* {forward}`Polynomial.exists_eq_C_mul_map_residue_ne_zero`: primitive factorization of any
+  polynomial over a valued field.
+* {forward}`Polynomial.exists_forall_valuation_eval_eq_gaussValuation_of_sum_map_residue_natDegree_lt`:
   simultaneous attainment under a cardinality bound on the reduced degrees of primitive
   factorizations.
-* `Polynomial.exists_forall_valuation_eval_eq_gaussValuation_of_sum_natDegree_lt`: simultaneous
-  attainment under a cardinality bound on the original degrees.
-* `Polynomial.exists_forall_valuation_eval_eq_gaussValuation`: the infinite-residue-field corollary.
+* {forward}`Polynomial.exists_forall_valuation_eval_eq_gaussValuation_of_sum_natDegree_lt`:
+  simultaneous attainment under a cardinality bound on the original degrees.
+* {forward}`Polynomial.exists_forall_valuation_eval_eq_gaussValuation`: the infinite-residue-field
+  corollary.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1.
-* L. Alpöge, `New.Selmer.gaussVal` in `src/Lib/General/NumberTheory/GaussValuation.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1.
+* L. Alpöge, the source's definition New.Selmer.gaussVal in
+  [src/Lib/General/NumberTheory/GaussValuation.lean][GaussValuation],
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+
+[GaussValuation]: https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf78456fb1df3d46e7c73a1c0d009d6/src/Lib/General/NumberTheory/GaussValuation.lean
 -/
 
 public section
@@ -53,15 +65,15 @@ section GenericEvaluation
 
 variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)
 
-/-- A polynomial with coefficients in `v.valuationSubring` has radius-`1` Gauss valuation at most
-`1`. -/
+/-- A polynomial with coefficients in {lean}`v.valuationSubring` has radius-$`1` Gauss valuation at
+most $`1`. -/
 @[simp↓]
 theorem gaussValuation_map_valuationSubring_le_one (q : v.valuationSubring[X]) :
     (q.map (algebraMap v.valuationSubring K)).gaussValuation v 1 ≤ 1 :=
   v.gaussValuation_map_integer_subtype_le_one q
 
-/-- A polynomial `q` over `v.valuationSubring` has radius-`1` Gauss valuation `1` iff its
-reduction modulo the maximal ideal is nonzero. -/
+/-- A polynomial {lean}`q` over {lean}`v.valuationSubring` has radius-$`1` Gauss valuation $`1` iff
+its reduction modulo the maximal ideal is nonzero. -/
 theorem gaussValuation_map_valuationSubring_eq_one_iff (q : v.valuationSubring[X]) :
     (q.map (algebraMap v.valuationSubring K)).gaussValuation v 1 = 1 ↔
       q.map (IsLocalRing.residue v.valuationSubring) ≠ 0 := by
@@ -91,9 +103,10 @@ theorem gaussValuation_map_valuationSubring_eq_one_iff (q : v.valuationSubring[X
       _ ≤ (q.map (algebraMap v.valuationSubring K)).gaussValuation v 1 :=
         le_gaussValuation v 1 (q.map (algebraMap v.valuationSubring K)) n
 
-/-- Every polynomial `p` over a valued field `K` factors as `C c * q.map _` where
-`v c = p.gaussValuation v 1`, `q.natDegree = p.natDegree`, and `q` has coefficients in
-`v.valuationSubring` with nonzero reduction modulo the maximal ideal. -/
+/-- Every polynomial {lean}`p` over a valued field {lean}`K` factors as
+$`C(c) \cdot \operatorname{map}(q)` where $`v(c) = \operatorname{gaussValuation}(p, v, 1)`,
+$`\operatorname{natDegree}(q) = \operatorname{natDegree}(p)`, and $`q` has coefficients in
+{lean}`v.valuationSubring` with nonzero reduction modulo the maximal ideal. -/
 theorem exists_eq_C_mul_map_residue_ne_zero (p : K[X]) :
     ∃ (c : K) (q : v.valuationSubring[X]),
       v c = p.gaussValuation v 1 ∧
@@ -118,10 +131,12 @@ theorem exists_eq_C_mul_map_residue_ne_zero (p : K[X]) :
       natDegree_C_mul hd_ne]
   · exact (gaussValuation_map_valuationSubring_eq_one_iff v q).mp (by rwa [hq])
 
-/-- Given primitive factorizations `(p j).comp (C c * X) = C (a j) * (q j).map _` with nonzero
-reductions modulo the maximal ideal, if `1 + ∑ j ∈ s, ((q j).map (residue _)).natDegree` is
-strictly less than the cardinality of the residue field, then the family `p` simultaneously attains
-its Gauss valuations at a point of valuation `v c`. -/
+/-- Given primitive factorizations
+$`\operatorname{comp}(p(j), C(c) \cdot X) = C(a(j)) \cdot \operatorname{map}(q(j))` with nonzero
+reductions modulo the maximal ideal, if
+$`1 + \sum_{j \in s} \operatorname{natDegree}(\operatorname{map}(\operatorname{residue}, q(j)))` is
+strictly less than the cardinality of the residue field, then the family {lean}`p` simultaneously
+attains its Gauss valuations at a point of valuation {lean}`v c`. -/
 theorem exists_forall_valuation_eval_eq_gaussValuation_of_sum_map_residue_natDegree_lt {ι : Type*}
     (s : Finset ι) (p : ι → K[X]) (c : K) (a : ι → K) (q : ι → v.valuationSubring[X])
     (hfac : ∀ j ∈ s, (p j).comp (C c * X) = C (a j) * (q j).map (algebraMap v.valuationSubring K))
@@ -162,8 +177,8 @@ theorem exists_forall_valuation_eval_eq_gaussValuation_of_sum_map_residue_natDeg
   simp only [heval, map_mul, hqu_val, mul_one, ha, gaussValuation_comp_C_mul_X]
 
 /-- Over a valued field whose residue field has cardinality strictly greater than
-`1 + ∑ j ∈ s, (p j).natDegree`, finitely many polynomials simultaneously attain their Gauss
-valuations at a point of prescribed valuation `v c`. -/
+{lean}`1 + ∑ j ∈ s, (p j).natDegree`, finitely many polynomials simultaneously attain their Gauss
+valuations at a point of prescribed valuation {lean}`v c`. -/
 theorem exists_forall_valuation_eval_eq_gaussValuation_of_sum_natDegree_lt {ι : Type*}
     (s : Finset ι) (p : ι → K[X]) (c : K)
     (hcard : ((1 + ∑ j ∈ s, (p j).natDegree : ℕ) : ENat) <
@@ -179,7 +194,7 @@ theorem exists_forall_valuation_eval_eq_gaussValuation_of_sum_natDegree_lt {ι :
     (fun j _ ↦ hfac j) (fun j _ ↦ hres j) ((Nat.cast_le.mpr hle).trans_lt hcard)
 
 /-- Over a valued field with infinite residue field, finitely many polynomials simultaneously
-attain their Gauss valuations at a point of prescribed valuation `v c`. -/
+attain their Gauss valuations at a point of prescribed valuation {lean}`v c`. -/
 theorem exists_forall_valuation_eval_eq_gaussValuation
     [Infinite (IsLocalRing.ResidueField v.valuationSubring)] {ι : Type*}
     (s : Finset ι) (p : ι → K[X]) (c : K) :

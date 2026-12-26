@@ -13,20 +13,26 @@ import TauCeti.RingTheory.MvPowerSeries.MonomialSelection
 import TauCeti.RingTheory.MvPowerSeries.Rename
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Maximum derivative norms in a formal parameter
 
-For a formal parameter `t(z)` over an ultrametric seminormed ring, the largest norm of the
-`n`-th derivative at zero of an integral series in `t(z)` is attained by a power of `t`.
-If addition of the `z` variables is given by an integral power series in the two `t`
+For a formal parameter $`t(z)` over an ultrametric seminormed ring, the largest norm of the
+$`n`-th derivative at zero of an integral series in $`t(z)` is attained by a power of $`t`.
+If addition of the $`z` variables is given by an integral power series in the two $`t`
 variables, these maxima are submultiplicative.
 
 ## References
 
-* N. M. Katz, *Divisibilities, congruences, and Cartier duality* (1981), pp. 667–678.
-* The maximum and its submultiplicativity correspond to `New.CMLattice.maxDerivNorm` and
-  `New.CMLattice.maxDerivNorm_add_le` in `grh/src/New/Derivatives/Sharpness/OneCurve.lean` of
-  [grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+* N. M. Katz, _Divisibilities, congruences, and Cartier duality_ (1981), pp. 667–678.
+* The maximum and its submultiplicativity correspond to the source's definition
+  New.CMLattice.maxDerivNorm and the source's lemma New.CMLattice.maxDerivNorm_add_le in
+  [grh/src/New/Derivatives/Sharpness/OneCurve.lean][OneCurve] of
+  [grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[OneCurve]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/OneCurve.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,9 +44,9 @@ namespace PowerSeries
 
 variable {R : Type*} [SeminormedCommRing R]
 
-/-- The largest norm of the `n`-th derivative at zero among powers `t^j` with `j ≤ n`.
-Over an ultrametric ring with `‖1‖ = 1`, when `t` has zero constant coefficient, this is also
-the largest such norm among all series in `t` with integral coefficients. -/
+/-- The largest norm of the {lean}`n`-th derivative at zero among powers $`t^j` with $`j \le n`.
+Over an ultrametric ring with $`\|1\| = 1`, when {lean}`t` has zero constant coefficient, this is
+also the largest such norm among all series in {lean}`t` with integral coefficients. -/
 noncomputable def maxDerivNorm (t : R⟦X⟧) (n : ℕ) : ℝ :=
   (range (n + 1)).sup' (nonempty_range_add_one) fun j ↦ ‖(n ! : R) * coeff n (t ^ j)‖
 
@@ -49,7 +55,7 @@ theorem norm_factorial_mul_coeff_pow_le_maxDerivNorm (t : R⟦X⟧) {n j : ℕ} 
     ‖(n ! : R) * coeff n (t ^ j)‖ ≤ t.maxDerivNorm n :=
   le_sup' (fun j ↦ ‖(n ! : R) * coeff n (t ^ j)‖) (mem_range_succ_iff.mpr hj)
 
-/-- Some power `t^j` with `j ≤ n` realizes the maximum. -/
+/-- Some power $`t^j` with $`j \le n` realizes the maximum. -/
 theorem exists_maxDerivNorm_eq (t : R⟦X⟧) (n : ℕ) :
     ∃ j ≤ n, t.maxDerivNorm n = ‖(n ! : R) * coeff n (t ^ j)‖ := by
   obtain ⟨j, hj, he⟩ := exists_mem_eq_sup' nonempty_range_add_one
@@ -65,8 +71,9 @@ theorem maxDerivNorm_nonneg (t : R⟦X⟧) (n : ℕ) : 0 ≤ t.maxDerivNorm n :=
   obtain ⟨j, hj, he⟩ := t.exists_maxDerivNorm_eq 0
   simpa [Nat.eq_zero_of_le_zero hj] using he
 
-/-- An integral series in `t` cannot have a larger `n`-th derivative norm than the maximum
-over powers of `t`. Only coefficients of the outer series through degree `n` are needed. -/
+/-- An integral series in {lean}`t` cannot have a larger {lean}`n`-th derivative norm than the
+maximum over powers of {lean}`t`. Only coefficients of the outer series through degree {lean}`n` are
+needed. -/
 theorem norm_factorial_mul_coeff_subst_le_maxDerivNorm [IsUltrametricDist R]
     (t : R⟦X⟧) (ht : t.constantCoeff = 0) (g : R⟦X⟧) (n : ℕ)
     (hg : ∀ j ≤ n, ‖coeff j g‖ ≤ 1) :
@@ -137,9 +144,9 @@ private theorem norm_factorials_mul_coeff_subst_le [IsUltrametricDist R]
   rw [hcoef, mul_mul_mul_comm]
   exact norm_mul_le_of_le (hb m (e 0)) (hb n (e 1))
 
-/-- If `t(z₀ + z₁)` is an integral series in `t(z₀)` and `t(z₁)`, its maximum derivative
+/-- If $`t(z_0 + z_1)` is an integral series in $`t(z_0)` and $`t(z_1)`, its maximum derivative
 norms are submultiplicative. In particular, the integral law can be the formal group law
-in the parameter `t`. -/
+in the parameter {lean}`t`. -/
 theorem maxDerivNorm_add_le [IsUltrametricDist R]
     (t : R⟦X⟧) (ht : t.constantCoeff = 0) (G : MvPowerSeries (Fin 2) R)
     (hG : ∀ e, ‖MvPowerSeries.coeff e G‖ ≤ 1)

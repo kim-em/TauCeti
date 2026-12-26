@@ -9,36 +9,44 @@ public import TauCeti.RingTheory.Polynomial.Gauss.Valuation.Splits
 public import Mathlib.Algebra.Order.Monoid.WithTop
 public import TauCeti.RingTheory.Valuation.AddValuation
 import Mathlib.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive reading of the Gauss valuation
 
-`Polynomial.addGaussValuation` reads the existing multiplicative Gauss valuation through
-`AddValuation.toValuation`: products become sums and the order is reversed. Its weighted
-coefficients are `v (g.coeff i) + i • ρ`. The lemmas here perform that translation once,
-so applications can use coefficient bounds, evaluation and root formulas additively.
-The split-polynomial identity `Polynomial.addValuation_eval_add_card_tied_roots` isolates the
+{forward}`Polynomial.addGaussValuation` reads the existing multiplicative Gauss valuation through
+{name}`AddValuation.toValuation`: products become sums and the order is reversed. Its weighted
+coefficients are $`v(g_i) + i \cdot \rho`. The lemmas here perform that translation once, so
+applications can use coefficient bounds, evaluation and root formulas additively. The
+split-polynomial identity {forward}`Polynomial.addValuation_eval_add_card_tied_roots` isolates the
 correction contributed by roots whose valuation equals that of the evaluation point.
 
 ## Main results
 
-* `Polynomial.addGaussValuation`: the bundled additive Gauss valuation, with the
-  `AddValuation` operation laws and simp formulas for constants, the variable, monomials
+* {forward}`Polynomial.addGaussValuation`: the bundled additive Gauss valuation, with the
+  {name}`AddValuation` operation laws and simp formulas for constants, the variable, monomials
   and linear factors.
-* `Polynomial.le_addGaussValuation_iff`, `Polynomial.addGaussValuation_le_iff`: weighted
-  coefficient bounds and attainment of finite upper bounds.
-* `Polynomial.addGaussValuation_le_valuation_eval`: the Gauss bound for evaluation.
-* `Polynomial.addGaussValuation_eq_add_sum_roots`,
-  `Polynomial.addValuation_eval_eq_add_sum_roots`: split-polynomial root formulas.
-* `Polynomial.addValuation_eval_add_card_tied_roots`: the correction from roots tied in valuation.
+* {forward}`Polynomial.le_addGaussValuation_iff`, {forward}`Polynomial.addGaussValuation_le_iff`:
+  weighted coefficient bounds and attainment of finite upper bounds.
+* {forward}`Polynomial.addGaussValuation_le_valuation_eval`: the Gauss bound for evaluation.
+* {forward}`Polynomial.addGaussValuation_eq_add_sum_roots`,
+  {forward}`Polynomial.addValuation_eval_eq_add_sum_roots`: split-polynomial root formulas.
+* {forward}`Polynomial.addValuation_eval_add_card_tied_roots`: the correction from roots tied in
+  valuation.
 
 ## Provenance
 
-`Polynomial.addValuation_eval_add_card_tied_roots` adapts `New.Selmer.ellVal_eval_add_card_mul`
-in `src/New/Congruences/Selmer/RootsOfUnity.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized to split polynomials over arbitrary valued
-integral domains and arbitrary linearly ordered additive value monoids with infinity.
+{forward}`Polynomial.addValuation_eval_add_card_tied_roots` adapts
+the source's lemma on the valuation of an evaluation plus a root count in
+[src/New/Congruences/Selmer/RootsOfUnity.lean][RootsOfUnity] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalized to split polynomials over arbitrary valued integral domains and
+arbitrary linearly ordered additive value monoids with infinity.
+
+[RootsOfUnity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/RootsOfUnity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,7 +58,7 @@ section Ring
 variable {R Γ : Type*} [Ring R] [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
   (v : AddValuation R (WithTop Γ)) (ρ : Γ)
 
-/-- The additive reading of the Gauss valuation at finite radius `ρ`. -/
+/-- The additive reading of the Gauss valuation at finite radius {lean}`ρ`. -/
 noncomputable def addGaussValuation : AddValuation R[X] (WithTop Γ) :=
   .ofValuation (v.toValuation.gauss (.ofAdd (.toDual (ρ : WithTop Γ))))
 
@@ -120,7 +128,7 @@ theorem addGaussValuation_mono {ρ σ : Γ} (h : ρ ≤ σ) (g : R[X]) :
   exact (addGaussValuation_le_coeff v ρ g i).trans
     (add_le_add_right (nsmul_le_nsmul_right (WithTop.coe_le_coe.2 h) i) _)
 
-/-- A linear factor has additive Gauss valuation `min ρ (v a)`. -/
+/-- A linear factor has additive Gauss valuation $`\min(\rho, v(a))`. -/
 @[simp]
 theorem addGaussValuation_X_sub_C (a : R) :
     addGaussValuation v ρ (X - C a) = min (ρ : WithTop Γ) (v a) := by
@@ -130,7 +138,7 @@ theorem addGaussValuation_X_sub_C (a : R) :
     AddValuation.toValuation_apply, toAdd_ofAdd, toAdd_ofAdd,
     OrderDual.ofDual_toDual, OrderDual.ofDual_toDual]
 
-/-- Evaluation at a point of valuation at least `ρ` bounds the additive Gauss valuation. -/
+/-- Evaluation at a point of valuation at least {lean}`ρ` bounds the additive Gauss valuation. -/
 theorem addGaussValuation_le_valuation_eval (g : R[X]) {x : R}
     (hx : (ρ : WithTop Γ) ≤ v x) : addGaussValuation v ρ g ≤ v (g.eval x) := by
   rw [addGaussValuation_def, ← OrderDual.toDual_le, ← Multiplicative.ofAdd_le,
@@ -149,7 +157,7 @@ variable {R Γ : Type*} [CommRing R] [AddCommGroup Γ] [LinearOrder Γ] [IsOrder
 variable [IsDomain R]
 
 /-- For a split polynomial, the additive Gauss valuation is the leading coefficient valuation
-plus the sum of the root valuations truncated above at `ρ`. -/
+plus the sum of the root valuations truncated above at {lean}`ρ`. -/
 theorem addGaussValuation_eq_add_sum_roots (g : R[X]) (hg : g.Splits) :
     addGaussValuation v ρ g =
       v g.leadingCoeff + (g.roots.map fun a ↦ min (ρ : WithTop Γ) (v a)).sum := by
@@ -180,8 +188,8 @@ theorem addValuation_eval_eq_add_sum_roots (g : R[X]) (hg : g.Splits) (x : R) :
   simp only [hg.eval_eq_prod_roots x, v.map_mul, v.map_multiset_prod,
     Multiset.map_map, Function.comp_def]
 
-/-- For a split polynomial evaluated at a point of valuation `r`, the correction to
-the sum of root valuations truncated at `r` comes from roots of valuation exactly `r`. -/
+/-- For a split polynomial evaluated at a point of valuation {lean}`r`, the correction to the sum of
+root valuations truncated at {lean}`r` comes from roots of valuation exactly {lean}`r`. -/
 theorem addValuation_eval_add_card_tied_roots (g : R[X]) (hg : g.Splits) {r : Γ₀} {y : R}
     (hy : v y = r) :
     v (g.eval y) + (g.roots.filter fun a ↦ v a = r).card • r =

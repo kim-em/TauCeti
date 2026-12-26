@@ -4474,3 +4474,5 @@
 2026-12-26 09:13:40 chunk 24: 500 files from TauCeti/RingTheory/MvPowerSeries/GaussNorm.lean to TauCeti/RingTheory/Perfectoid/PreTilt/Pi.lean
 2026-12-26 09:53:03 chunk 24 done in 2363s: 500 files, chunk cost $51.83, escalated 161, errors 0; total 72473 files, $4785.14
 2026-12-26 09:53:05 chunk 25: 500 files from TauCeti/RingTheory/Perfectoid/PreTilt/Pullback.lean to TauCeti/RingTheory/PowerSeries/HasseDeriv/Eval.lean
+2026-12-26 10:32:48 chunk 25 done in 2383s: 500 files, chunk cost $45.18, escalated 131, errors 0; total 72973 files, $4830.32
+2026-12-26 10:32:49 chunk 26: 500 files from TauCeti/RingTheory/PowerSeries/HasseDeriv/GaussNorm.lean to TauCeti/RingTheory/Spectrum/Primitive/Basic.lean

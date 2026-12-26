@@ -13,23 +13,27 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
 
 import TauCeti.RingTheory.PowerSeries.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted formal power series over a left-linearly topologized ring
 
-Over a topological ring `A` with a left-linear topology (`IsLinearTopology A A`), formal power
-series `f ∈ A⟦X⟧` with `coeff n f → 0` are closed under Cauchy multiplication
-(`PowerSeries.tendsto_coeff_mul_atTop_nhds_zero`), forming `PowerSeries.coeffTendstoZeroSubring A`
-and `PowerSeries.coeffTendstoZeroSubalgebra R A`. Centrality in the restricted subalgebra is
-coefficientwise centrality in `A`, constants and `R[X]` intersect in `⊥`
-(`PowerSeries.range_coeffTendstoZeroCAlgHom_inf_adjoin_X`), and restricted series can be evaluated
-at central elements of complete Hausdorff left-linearly topologized algebras
-(`PowerSeries.coeffTendstoZeroEval`).
+Over a topological ring $`A` with a left-linear topology ({name}`IsLinearTopology` $`A` $`A`),
+formal power series $`f \in A[[X]]` with $`\operatorname{coeff}(n, f) \to 0` are closed under Cauchy
+multiplication ({forward}`PowerSeries.tendsto_coeff_mul_atTop_nhds_zero`), forming
+{forward}`PowerSeries.coeffTendstoZeroSubring` $`A` and
+{forward}`PowerSeries.coeffTendstoZeroSubalgebra` $`R` $`A`. Centrality in the restricted subalgebra
+is coefficientwise centrality in $`A`, constants and $`R[X]` intersect in $`\bot`
+({forward}`PowerSeries.range_coeffTendstoZeroCAlgHom_inf_adjoin_X`), and restricted series can be
+evaluated at central elements of complete Hausdorff left-linearly topologized algebras
+({forward}`PowerSeries.coeffTendstoZeroEval`).
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §4.2.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §4.3.2.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §4.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §4.3.2.
 -/
 
 public section
@@ -43,19 +47,19 @@ section Semiring
 
 variable {A : Type*} [Semiring A] [TopologicalSpace A]
 
-/-- Constant series have coefficients eventually zero, hence tending to `0`. -/
+/-- Constant series have coefficients eventually zero, hence tending to $`0`. -/
 theorem tendsto_coeff_C_atTop_nhds_zero (a : A) :
     Tendsto (fun n ↦ coeff n (C a)) atTop (𝓝 0) :=
   tendsto_const_nhds.congr' <| by
     filter_upwards [eventually_ge_atTop 1] with n hn; simp [coeff_C, Nat.ne_of_gt hn]
 
-/-- Monomials have coefficients eventually zero, hence tending to `0`. -/
+/-- Monomials have coefficients eventually zero, hence tending to $`0`. -/
 theorem tendsto_coeff_monomial_atTop_nhds_zero (d : ℕ) (a : A) :
     Tendsto (fun n ↦ coeff n (monomial d a)) atTop (𝓝 0) :=
   tendsto_const_nhds.congr' <| by
     filter_upwards [eventually_ge_atTop (d + 1)] with n hn; simp [coeff_monomial, Nat.ne_of_gt hn]
 
-/-- The indeterminate `X` has coefficients tending to `0`. -/
+/-- The indeterminate {name}`X` has coefficients tending to $`0`. -/
 theorem tendsto_coeff_X_atTop_nhds_zero :
     Tendsto (fun n ↦ coeff n (X : A⟦X⟧)) atTop (𝓝 0) :=
   tendsto_const_nhds.congr' <| by
@@ -68,7 +72,7 @@ section LinearTopology
 
 variable {A : Type*} [Ring A] [TopologicalSpace A]
 
-/-- **Cauchy products of restricted series** over a left-linearly topologized ring `A`. -/
+/-- *Cauchy products of restricted series* over a left-linearly topologized ring {lean}`A`. -/
 theorem tendsto_coeff_mul_atTop_nhds_zero [IsTopologicalRing A] [IsLinearTopology A A]
     {f g : A⟦X⟧} (hf : Tendsto (fun n ↦ coeff n f) atTop (𝓝 0))
     (hg : Tendsto (fun n ↦ coeff n g) atTop (𝓝 0)) :
@@ -91,7 +95,8 @@ theorem tendsto_coeff_mul_atTop_nhds_zero [IsTopologicalRing A] [IsLinearTopolog
   · exact hK p.1 (by omega) p.2 (Finset.mem_range.2 (not_le.1 hl))
 
 variable (A) in
-/-- **The subring of restricted formal power series** `{f ∈ A⟦X⟧ | coeff n f → 0}`. -/
+/-- *The subring of restricted formal power series*
+$`\{f \in A[[X]] \mid \operatorname{coeff}(n, f) \to 0\}`. -/
 noncomputable def coeffTendstoZeroSubring [IsTopologicalRing A] [IsLinearTopology A A] :
     Subring A⟦X⟧ where
   carrier := {f | Tendsto (fun n ↦ coeff n f) atTop (𝓝 0)}
@@ -125,7 +130,8 @@ variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
   [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 variable (R A) in
-/-- **The `R`-subalgebra of restricted formal power series** `{f ∈ A⟦X⟧ | coeff n f → 0}`. -/
+/-- *The {lean}`R`-subalgebra of restricted formal power series*
+$`\{f \in A[[X]] \mid \operatorname{coeff}(n, f) \to 0\}`. -/
 noncomputable def coeffTendstoZeroSubalgebra : Subalgebra R A⟦X⟧ where
   __ := coeffTendstoZeroSubring A
   algebraMap_mem' r := by rw [algebraMap_apply]; exact C_mem_coeffTendstoZeroSubring _
@@ -135,7 +141,7 @@ theorem mem_coeffTendstoZeroSubalgebra_iff {f : A⟦X⟧} :
     f ∈ coeffTendstoZeroSubalgebra R A ↔ Tendsto (fun n ↦ coeff n f) atTop (𝓝 0) := Iff.rfl
 
 variable (R A) in
-/-- The embedding of constants `a ↦ C a` into `coeffTendstoZeroSubalgebra R A`. -/
+/-- The embedding of constants $`a \mapsto C a` into {lean}`coeffTendstoZeroSubalgebra R A`. -/
 noncomputable def coeffTendstoZeroCAlgHom : A →ₐ[R] coeffTendstoZeroSubalgebra R A where
   toFun a := ⟨C a, C_mem_coeffTendstoZeroSubring a⟩
   map_one' := Subtype.ext (map_one C)
@@ -153,14 +159,15 @@ theorem coeffTendstoZeroCAlgHom_injective :
   simpa using congrArg (fun f : coeffTendstoZeroSubalgebra R A ↦ coeff 0 (f : A⟦X⟧)) h
 
 variable (R A) in
-/-- The indeterminate `X` as an element of `coeffTendstoZeroSubalgebra R A`. -/
+/-- The indeterminate {name}`X` as an element of {lean}`coeffTendstoZeroSubalgebra R A`. -/
 noncomputable def coeffTendstoZeroX : coeffTendstoZeroSubalgebra R A :=
   ⟨X, X_mem_coeffTendstoZeroSubring⟩
 
 @[simp]
 theorem coe_coeffTendstoZeroX : (coeffTendstoZeroX R A : A⟦X⟧) = X := (rfl)
 
-/-- Centrality in `coeffTendstoZeroSubalgebra R A` is coefficientwise centrality in `A`. -/
+/-- Centrality in {lean}`coeffTendstoZeroSubalgebra R A` is coefficientwise centrality in {lean}`A`.
+-/
 theorem mem_center_coeffTendstoZeroSubalgebra_iff {f : coeffTendstoZeroSubalgebra R A} :
     f ∈ Subalgebra.center R (coeffTendstoZeroSubalgebra R A) ↔
       ∀ n, coeff n (f : A⟦X⟧) ∈ Subalgebra.center R A := by
@@ -184,7 +191,7 @@ theorem coeff_zero_mem_range_algebraMap_of_mem_adjoin_X {f : coeffTendstoZeroSub
     exact ⟨r * s, by rw [map_mul, hr, hs, Subalgebra.coe_mul, coeff_zero_eq_constantCoeff_apply,
       coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, map_mul]⟩
 
-/-- **Constants and scalar polynomials in `X` intersect only in `R`.** -/
+/-- *Constants and scalar polynomials in {name}`X` intersect only in {lean}`R`.* -/
 @[simp]
 theorem range_coeffTendstoZeroCAlgHom_inf_adjoin_X :
     (coeffTendstoZeroCAlgHom R A).range ⊓
@@ -196,7 +203,7 @@ theorem range_coeffTendstoZeroCAlgHom_inf_adjoin_X :
   rw [Subalgebra.coe_algebraMap, algebraMap_apply, coe_coeffTendstoZeroCAlgHom]
   exact congrArg C (by simpa using hr)
 
-/-- **Center reduction for restricted formal power series.** -/
+/-- *Center reduction for restricted formal power series.* -/
 theorem center_eq_bot_of_center_coeffTendstoZeroSubalgebra_le_adjoin
     (h : Subalgebra.center R (coeffTendstoZeroSubalgebra R A) ≤
       Algebra.adjoin R ({coeffTendstoZeroX R A} : Set (coeffTendstoZeroSubalgebra R A))) :
@@ -232,8 +239,9 @@ theorem summable_apply_coeff_mul_pow_of_mem_center {φ : A →ₐ[R] B} (hφ : C
   rw [SetLike.mem_coe, Subalgebra.mem_center_iff.1 (pow_mem hz n) (φ (coeff n (f : A⟦X⟧)))]
   exact J.smul_mem (z ^ n) hn
 
-/-- **Evaluation of restricted formal power series** `f ↦ ∑' n, φ (coeff n f) * z ^ n` at a
-central element `z ∈ Subalgebra.center R B`. -/
+/-- *Evaluation of restricted formal power series*
+$`f \mapsto \sum_{n} \varphi(\operatorname{coeff}(n, f)) \cdot z^n` at a central element
+{lean}`z ∈ Subalgebra.center R B`. -/
 noncomputable def coeffTendstoZeroEval {φ : A →ₐ[R] B} (hφ : Continuous φ)
     {z : B} (hz : z ∈ Subalgebra.center R B) : coeffTendstoZeroSubalgebra R A →ₐ[R] B where
   toFun f := ∑' n, φ (coeff n (f : A⟦X⟧)) * z ^ n

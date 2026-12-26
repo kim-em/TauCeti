@@ -7,48 +7,54 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.TateAlgebra
 import TauCeti.Topology.UniformSpace.UniformConvergence.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series with bounded weighted coefficients
 
-For an ultrametric normed ring `R` and a radius `R₀ > 0`, the power series `f = ∑ aₙ Xⁿ` whose
-weighted coefficient norms `‖aₙ‖ R₀ⁿ` are bounded form a subring
-`PowerSeries.HasGaussNorm.subring R R₀` of `R⟦X⟧`. The Gauss norm `‖f‖ = supₙ ‖aₙ‖ R₀ⁿ` makes it
-an ultrametric normed ring, complete when `R` is complete. At the radius `1` these are the series
-with bounded coefficients (`PowerSeries.HasGaussNorm.mem_subring_one_iff`), for instance every
-series with coefficients in the closed unit ball of `R`.
+For an ultrametric normed ring $`R` and a radius $`R_0 > 0`, the power series $`f = \sum a_n X^n`
+whose weighted coefficient norms $`\|a_n\| R_0^n` are bounded form a subring
+{forward}`PowerSeries.HasGaussNorm.subring` R R₀ of $`R[\![X]\!]`. The Gauss norm
+$`\|f\| = \sup_n \|a_n\| R_0^n` makes it an ultrametric normed ring, complete when $`R` is complete.
+At the radius $`1` these are the series with bounded coefficients
+({forward}`PowerSeries.HasGaussNorm.mem_subring_one_iff`), for instance every series with
+coefficients in the closed unit ball of $`R`.
 
-Restricted series are bounded, `IsRestricted.subring R₀ ≤ HasGaussNorm.subring R R₀`, and this
-inclusion is an isometry for the Gauss norms at `R₀`. It is not onto in general: the series
-`∑ Xⁿ` has bounded coefficients but is not restricted at the radius `1`
-(`TauCeti.PowerSeries.not_isRestricted_mk_one`). The comparison with series on the open disc and
-evaluation of bounded series are in `TauCeti.RingTheory.PowerSeries.OpenDisc.Bounded`.
+Restricted series are bounded, {forward}`PowerSeries.IsRestricted.subring` R₀ is contained in
+{forward}`PowerSeries.HasGaussNorm.subring` R R₀, and this inclusion is an isometry for the Gauss
+norms at $`R_0`. It is not onto in general: the series $`\sum X^n` has bounded coefficients but is
+not restricted at the radius $`1` ({name}`TauCeti.PowerSeries.not_isRestricted_mk_one`). The
+comparison with series on the open disc and evaluation of bounded series are in
+{module -checked}`TauCeti.RingTheory.PowerSeries.OpenDisc.Bounded`.
 
 The norm and completeness constructions follow the restricted-series instances in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic`, using Mathlib's `PowerSeries.gaussNorm` and
-`PowerSeries.HasGaussNorm`; completeness reuses the uniform weighted limit
-`TauCeti.exists_uniform_weighted_error_le`.
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic`, using Mathlib's
+{name}`PowerSeries.gaussNorm` and {name}`PowerSeries.HasGaussNorm`; completeness reuses the uniform
+weighted limit {name}`TauCeti.exists_uniform_weighted_error_le`.
 
 ## Main definitions
 
-* `PowerSeries.HasGaussNorm.subring R R₀`: the subring of series with bounded weighted
-  coefficient norms at the radius `R₀`.
+* {forward}`PowerSeries.HasGaussNorm.subring` R R₀: the subring of series with bounded weighted
+  coefficient norms at the radius $`R_0`.
 
 ## Main results
 
-* `PowerSeries.IsRestricted.subring_le_hasGaussNormSubring`: restricted series are bounded.
-* `TauCeti.PowerSeries.HasGaussNorm.norm_eq_gaussNorm` and
-  `TauCeti.PowerSeries.HasGaussNorm.norm_le_iff`: the norm is the supremum of the weighted
+* {forward}`PowerSeries.IsRestricted.subring_le_hasGaussNormSubring`: restricted series are bounded.
+* {forward}`TauCeti.PowerSeries.HasGaussNorm.norm_eq_gaussNorm` and
+  {forward}`TauCeti.PowerSeries.HasGaussNorm.norm_le_iff`: the norm is the supremum of the weighted
   coefficient norms.
-* `TauCeti.PowerSeries.HasGaussNorm.isometry_inclusion_isRestrictedSubring`: restricted series
-  keep their Gauss norm.
-* Instances: `NormedRing`, `NormedCommRing`, `IsUltrametricDist`, `NormOneClass` and
-  `CompleteSpace` on `PowerSeries.HasGaussNorm.subring R R₀`.
+* {forward}`TauCeti.PowerSeries.HasGaussNorm.isometry_inclusion_isRestrictedSubring`: restricted
+  series keep their Gauss norm.
+* Instances: {name}`NormedRing`, {name}`NormedCommRing`, {name}`IsUltrametricDist`,
+  {name}`NormOneClass` and {name}`CompleteSpace` on {forward}`PowerSeries.HasGaussNorm.subring` R
+  R₀.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -60,7 +66,7 @@ variable {R : Type*} [NormedRing R] [IsUltrametricDist R] {R₀ : ℝ} [hR₀ : 
 
 variable (R R₀) in
 /-- The power series over an ultrametric normed ring whose weighted coefficient norms
-`‖aₙ‖ R₀ⁿ` are bounded, at a positive radius `R₀`, form a subring. -/
+$`\|a_n\| R_0^n` are bounded, at a positive radius {lean}`R₀`, form a subring. -/
 protected noncomputable def HasGaussNorm.subring : Subring R⟦X⟧ where
   carrier := {f | f.HasGaussNorm norm R₀}
   zero_mem' := ⟨0, by simp [upperBounds]⟩
@@ -78,12 +84,12 @@ norms. -/
 theorem HasGaussNorm.mem_subring : f ∈ HasGaussNorm.subring R R₀ ↔ f.HasGaussNorm norm R₀ :=
   Iff.rfl
 
-/-- At the radius `1`, the bounded series are the series with bounded coefficients. -/
+/-- At the radius $`1`, the bounded series are the series with bounded coefficients. -/
 theorem HasGaussNorm.mem_subring_one_iff :
     f ∈ HasGaussNorm.subring R 1 ↔ BddAbove (Set.range fun n ↦ ‖coeff n f‖) := by
   simp [HasGaussNorm]
 
-/-- Over an ultrametric ring, a series restricted at the radius `R₀` has bounded weighted
+/-- Over an ultrametric ring, a series restricted at the radius {lean}`R₀` has bounded weighted
 coefficient norms there. -/
 theorem IsRestricted.subring_le_hasGaussNormSubring :
     IsRestricted.subring R₀ ≤ HasGaussNorm.subring R R₀ :=
@@ -100,7 +106,8 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] (R₀ : ℝ) [hR₀ : Fact (0 < R₀)]
 
-/-- The bounded series at a positive radius `R₀` carry their Gauss norm `supₙ ‖aₙ‖ R₀ⁿ`. -/
+/-- The bounded series at a positive radius {lean}`R₀` carry their Gauss norm
+$`\sup_n \|a_n\| R_0^n`. -/
 noncomputable instance instNormedRingSubring : NormedRing (HasGaussNorm.subring R R₀) :=
   RingNorm.toNormedRing
     { toFun f := (f : R⟦X⟧).gaussNorm norm R₀
@@ -126,13 +133,13 @@ variable {R₀}
 theorem norm_eq_gaussNorm (f : HasGaussNorm.subring R R₀) :
     ‖f‖ = (f : R⟦X⟧).gaussNorm norm R₀ := (rfl)
 
-/-- Each weighted coefficient norm `‖aₙ‖ R₀ⁿ` of a bounded series is bounded by its norm. -/
+/-- Each weighted coefficient norm $`\|a_n\| R_0^n` of a bounded series is bounded by its norm. -/
 theorem norm_coeff_mul_pow_le (f : HasGaussNorm.subring R R₀) (n : ℕ) :
     ‖coeff n (f : R⟦X⟧)‖ * R₀ ^ n ≤ ‖f‖ :=
   le_gaussNorm norm R₀ _ (HasGaussNorm.mem_subring.mp f.property) n
 
-/-- The norm of a bounded series is bounded by `r` exactly when every weighted coefficient norm
-`‖aₙ‖ R₀ⁿ` is. -/
+/-- The norm of a bounded series is bounded by {lean}`r` exactly when every weighted coefficient
+norm $`\|a_n\| R_0^n` is. -/
 theorem norm_le_iff {f : HasGaussNorm.subring R R₀} {r : ℝ} :
     ‖f‖ ≤ r ↔ ∀ n, ‖coeff n (f : R⟦X⟧)‖ * R₀ ^ n ≤ r := by
   refine ⟨fun h n ↦ (norm_coeff_mul_pow_le f n).trans h, fun h ↦ ?_⟩
@@ -140,7 +147,7 @@ theorem norm_le_iff {f : HasGaussNorm.subring R R₀} {r : ℝ} :
   rw [norm_eq_gaussNorm, gaussNorm_eq]
   exact Real.iSup_le h hr
 
-/-- Each coefficient is uniformly continuous for the Gauss norm, with bound `(R₀ⁿ)⁻¹`. -/
+/-- Each coefficient is uniformly continuous for the Gauss norm, with bound $`(R_0^n)^{-1}`. -/
 theorem uniformContinuous_coeff (n : ℕ) :
     UniformContinuous fun f : HasGaussNorm.subring R R₀ ↦ coeff n (f : R⟦X⟧) :=
   AddMonoidHomClass.uniformContinuous_of_bound
@@ -170,7 +177,7 @@ instance : IsUltrametricDist (HasGaussNorm.subring R R₀) :=
       IsUltrametricDist.isNonarchimedean_norm (HasGaussNorm.mem_subring.mp f.property)
       (HasGaussNorm.mem_subring.mp g.property)
 
-/-- The Gauss norm on bounded series preserves the norm of `1`. -/
+/-- The Gauss norm on bounded series preserves the norm of $`1`. -/
 instance [NormOneClass R] : NormOneClass (HasGaussNorm.subring R R₀) where
   norm_one := by
     rw [← map_one (Subring.inclusion (IsRestricted.subring_le_hasGaussNormSubring (R₀ := R₀))),

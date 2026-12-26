@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting the distinguished degree of a power series
 
-Using the coefficient shift `PowerSeries.coeff_X_pow_mul` and the Gauss-norm criterion
-`TauCeti.PowerSeries.gaussNorm_eq_of_forall_le`,
-`TauCeti.PowerSeries.IsDistinguished.X_pow_mul_iff` identifies the distinguished degree
-after multiplication by a power of `X`.
+Using the coefficient shift {name}`PowerSeries.coeff_X_pow_mul` and the Gauss-norm criterion
+{name}`TauCeti.PowerSeries.gaussNorm_eq_of_forall_le`,
+{forward}`TauCeti.PowerSeries.IsDistinguished.X_pow_mul_iff` identifies the distinguished degree
+after multiplication by a power of $`X`.
 -/
 
 public section
@@ -24,8 +27,8 @@ open _root_.PowerSeries
 
 variable {R : Type*} [SeminormedRing R] {c : ℝ} {s : ℕ} {f : PowerSeries R}
 
-/-- At a positive radius `c`, multiplying by `X ^ k` shifts the `IsDistinguished` degree
-from `s` to `s + k`. -/
+/-- At a positive radius {lean}`c`, multiplying by $`X^k` shifts the {name}`IsDistinguished` degree
+from {lean}`s` to $`s + k`. -/
 @[simp]
 theorem IsDistinguished.X_pow_mul_iff (hc : 0 < c) (k : ℕ) :
     IsDistinguished c (s + k) (X ^ k * f) ↔ IsDistinguished c s f := by

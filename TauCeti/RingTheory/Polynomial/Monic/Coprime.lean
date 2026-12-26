@@ -16,39 +16,44 @@ import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.PrincipalIdealDomain
 import TauCeti.RingTheory.Coprime.Lemmas
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting coprime pairs of polynomials over a finite field
 
-Over a finite field `𝔽_q`, let `c(j, m)` be the number of pairs `(e, s)` with `e` monic of degree
-`j`, `s` of degree less than `m`, and `e` coprime to `s`. For `1 ≤ j ≤ m` this is
-`c(j, m) = q ^ (j + m) - q ^ (j + m - 1)`: a proportion `1 - 1/q` of all such pairs is coprime, the
-function-field analogue of the probability `6/π²` that two integers are coprime. In degree `j = 0`
-the only monic polynomial is `1`, coprime to everything, so `c(0, m) = q ^ m`.
+Over a finite field $`\mathbb{F}_q`, let $`c(j, m)` be the number of pairs $`(e, s)` with $`e` monic
+of degree $`j`, $`s` of degree less than $`m`, and $`e` coprime to $`s`. For $`1 \le j \le m` this
+is $`c(j, m) = q^{j + m} - q^{j + m - 1}`: a proportion $`1 - 1/q` of all such pairs is coprime, the
+function-field analogue of the probability $`6/\pi^2` that two integers are coprime. In degree
+$`j = 0` the only monic polynomial is $`1`, coprime to everything, so $`c(0, m) = q^m`.
 
-The count is classical (M. Rosen, *Number Theory in Function Fields*, Chapter 1). As for the count
-of squarefree polynomials in `TauCeti.RingTheory.Polynomial.Monic.Squarefree`, the argument avoids
-generating functions. Every pair `(e, s)` is uniquely `(g * e', g * s')` with `g` their monic gcd,
-of some degree `k ≤ j`, and `(e', s')` coprime. Sorting the `q ^ (j + m)` pairs by `k` gives
-`q ^ (j + m) = ∑_{k ≤ j} q ^ k * c(j - k, m - k)`, and subtracting `q` times the same identity for
-`(j - 1, m - 1)` isolates `c(j, m)`.
+The count is classical (M. Rosen, _Number Theory in Function Fields_, Chapter 1). As for the count
+of squarefree polynomials in {module -checked}`TauCeti.RingTheory.Polynomial.Monic.Squarefree`, the
+argument avoids generating functions. Every pair $`(e, s)` is uniquely $`(g \cdot e', g \cdot s')`
+with $`g` their monic gcd, of some degree $`k \le j`, and $`(e', s')` coprime. Sorting the
+$`q^{j + m}` pairs by $`k` gives $`q^{j + m} = \sum_{k \le j} q^k \cdot c(j - k, m - k)`, and
+subtracting $`q` times the same identity for $`(j - 1, m - 1)` isolates $`c(j, m)`.
 
-These counts compute local densities of integer polynomials: the number of lifts modulo `p ^ 2` of
-a monic polynomial over `𝔽_p` that are `p`-maximal is a number of polynomials coprime to a fixed
-monic one (`TauCeti.pMaximalProportion_eq_one_sub_one_div_sq`).
+These counts compute local densities of integer polynomials: the number of lifts modulo $`p^2` of a
+monic polynomial over $`\mathbb{F}_p` that are $`p`-maximal is a number of polynomials coprime to a
+fixed monic one
+({name (scope := "TauCeti.NumberTheory.ArithmeticStatistics.LocalDiscriminant.PMaximal")}`TauCeti.pMaximalProportion_eq_one_sub_one_div_sq`).
 
 ## Main definitions
 
-* `TauCeti.Polynomial.monicCoprimePairs K j m`: the pairs `(e, s)` with `e` monic of degree `j`,
-  `s` of degree `< m` and `IsCoprime e s`.
+* {forward}`TauCeti.Polynomial.monicCoprimePairs` applied to $`K`, $`j` and $`m`: the pairs
+  $`(e, s)` with $`e` monic of degree $`j`, $`s` of degree $`< m` and $`e`, $`s` coprime
+  ({name}`IsCoprime`).
 
 ## Main results
 
-* `TauCeti.Polynomial.ncard_monicCoprimePairs_zero`: `c(0, m) = q ^ m`.
-* `TauCeti.Polynomial.sum_pow_mul_ncard_monicCoprimePairs`: for all `j` and `m`,
-  `∑_{k ≤ j} q ^ k * c(j - k, m - k) = q ^ (j + m)`.
-* `TauCeti.Polynomial.ncard_monicCoprimePairs`: for `1 ≤ j ≤ m`,
-  `c(j, m) = q ^ (j + m) - q ^ (j + m - 1)`.
+* {forward}`TauCeti.Polynomial.ncard_monicCoprimePairs_zero`: $`c(0, m) = q^m`.
+* {forward}`TauCeti.Polynomial.sum_pow_mul_ncard_monicCoprimePairs`: for all $`j` and $`m`,
+  $`\sum_{k \le j} q^k \cdot c(j - k, m - k) = q^{j + m}`.
+* {forward}`TauCeti.Polynomial.ncard_monicCoprimePairs`: for $`1 \le j \le m`,
+  $`c(j, m) = q^{j + m} - q^{j + m - 1}`.
 -/
 
 public section
@@ -59,9 +64,9 @@ namespace TauCeti.Polynomial
 
 variable (K : Type*) [Field K]
 
-/-- The pairs `(e, s)` of polynomials over `K` with `e` monic of degree `j`, `s` of degree less
-than `m`, and `e` coprime to `s`. Over a finite field they are counted by
-`TauCeti.Polynomial.ncard_monicCoprimePairs`. -/
+/-- The pairs $`(e, s)` of polynomials over {lean}`K` with $`e` monic of degree {lean}`j`, $`s` of
+degree less than {lean}`m`, and $`e` coprime to $`s`. Over a finite field they are counted by
+{forward}`TauCeti.Polynomial.ncard_monicCoprimePairs`. -/
 def monicCoprimePairs (j m : ℕ) : Set (K[X] × K[X]) :=
   {x | (x.1.Monic ∧ x.1.natDegree = j) ∧ x.2 ∈ degreeLT K m ∧ IsCoprime x.1 x.2}
 
@@ -72,7 +77,7 @@ theorem mem_monicCoprimePairs {j m : ℕ} {x : K[X] × K[X]} :
       (x.1.Monic ∧ x.1.natDegree = j) ∧ x.2 ∈ degreeLT K m ∧ IsCoprime x.1 x.2 :=
   Iff.rfl
 
-/-- In degree `0` the only monic polynomial is `1`, which is coprime to every polynomial. -/
+/-- In degree $`0` the only monic polynomial is $`1`, which is coprime to every polynomial. -/
 theorem monicCoprimePairs_zero (m : ℕ) :
     monicCoprimePairs K 0 m = {1} ×ˢ (degreeLT K m : Set K[X]) := by
   ext ⟨e, s⟩
@@ -83,8 +88,8 @@ theorem monicCoprimePairs_zero (m : ℕ) :
   · rintro ⟨rfl, hs⟩
     exact ⟨⟨monic_one, natDegree_one⟩, hs, isCoprime_one_left⟩
 
-/-- **The coprime pairs of degree `0`.** There are `#K ^ m` pairs `(1, s)` with `s` of degree
-`< m`. -/
+/-- *The coprime pairs of degree $`0`.* There are {lean}`Nat.card K ^ m` pairs $`(1, s)` with $`s`
+of degree $`< m`. -/
 theorem ncard_monicCoprimePairs_zero (m : ℕ) :
     (monicCoprimePairs K 0 m).ncard = Nat.card K ^ m := by
   rw [monicCoprimePairs_zero, Set.ncard_prod, Set.ncard_singleton, one_mul, ← Nat.card_coe_set_eq,
@@ -93,9 +98,9 @@ theorem ncard_monicCoprimePairs_zero (m : ℕ) :
 variable {K}
 
 variable (K) in
-/-- Sorting the pairs `(e, s)` with `e` monic of degree `j` and `s` of degree `< m` by the degree
-`k` of their monic gcd `g`: such a pair is `(g * e', g * s')` for a unique coprime pair
-`(e', s')`. -/
+/-- Sorting the pairs $`(e, s)` with $`e` monic of degree {lean}`j` and $`s` of degree $`< m` by the
+degree $`k` of their monic gcd $`g`: such a pair is $`(g \cdot e', g \cdot s')` for a unique coprime
+pair $`(e', s')`. -/
 private noncomputable def gcdMulEquiv (j m : ℕ) :
     (Σ k : Fin (j + 1), {g : K[X] // g.Monic ∧ g.natDegree = k} ×
       monicCoprimePairs K (j - k) (m - k)) ≃
@@ -153,14 +158,15 @@ theorem finite_monicCoprimePairs (j m : ℕ) : (monicCoprimePairs K j m).Finite 
     (Set.finite_coe_iff.mp (inferInstanceAs (Finite (degreeLT K m))))).subset
     fun _ hx => ⟨hx.1, hx.2.1⟩
 
-/-- `TauCeti.Polynomial.finite_monicCoprimePairs` as a `Finite` instance on the subtype. -/
+/-- {name}`TauCeti.Polynomial.finite_monicCoprimePairs` as a {name}`Finite` instance on the subtype.
+-/
 instance (j m : ℕ) : Finite (monicCoprimePairs K j m) :=
   (finite_monicCoprimePairs K j m).to_subtype
 
-/-- **The gcd count.** Over a finite field `K` with `q` elements, with `c(j, m)` the number of
-coprime pairs `(e, s)` with `e` monic of degree `j` and `s` of degree `< m`,
-`∑_{0 ≤ k ≤ j} q ^ k * c(j - k, m - k) = q ^ (j + m)`: each of the `q ^ (j + m)` pairs is uniquely
-`(g * e', g * s')` with `g` monic of some degree `k` and `(e', s')` coprime. -/
+/-- *The gcd count.* Over a finite field {lean}`K` with $`q` elements, with $`c(j, m)` the number of
+coprime pairs $`(e, s)` with $`e` monic of degree {lean}`j` and $`s` of degree $`< m`,
+$`\sum_{0 \le k \le j} q^k \cdot c(j - k, m - k) = q^{j + m}`: each of the $`q^{j + m}` pairs is
+uniquely $`(g \cdot e', g \cdot s')` with $`g` monic of some degree $`k` and $`(e', s')` coprime. -/
 theorem sum_pow_mul_ncard_monicCoprimePairs (j m : ℕ) :
     ∑ k ∈ Finset.range (j + 1),
         Nat.card K ^ k * (monicCoprimePairs K (j - k) (m - k)).ncard = Nat.card K ^ (j + m) := by
@@ -175,9 +181,9 @@ theorem sum_pow_mul_ncard_monicCoprimePairs (j m : ℕ) :
   rw [Nat.card_prod, ← Set.coe_ofPred, Nat.card_coe_set_eq, Nat.card_coe_set_eq,
     ncard_setOf_monic_natDegree_eq]
 
-/-- **Count of coprime pairs over a finite field.** Over a finite field with `q` elements there
-are `q ^ (j + m) - q ^ (j + m - 1)` pairs `(e, s)` with `e` monic of degree `j`, `s` of degree
-`< m`, and `e` coprime to `s`, whenever `1 ≤ j ≤ m`. -/
+/-- *Count of coprime pairs over a finite field.* Over a finite field with $`q` elements there
+are $`q^{j + m} - q^{j + m - 1}` pairs $`(e, s)` with $`e` monic of degree {lean}`j`, $`s` of degree
+$`< m`, and $`e` coprime to $`s`, whenever $`1 \le j \le m`. -/
 theorem ncard_monicCoprimePairs {j m : ℕ} (hj : 1 ≤ j) (hjm : j ≤ m) :
     (monicCoprimePairs K j m).ncard = Nat.card K ^ (j + m) - Nat.card K ^ (j + m - 1) := by
   obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hj

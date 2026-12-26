@@ -8,33 +8,38 @@ module
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 public import TauCeti.RingTheory.Polynomial.Roots
 import Mathlib.RingTheory.Coprime.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting roots of a monic polynomial by its factorizations
 
-A monic polynomial `p` of degree `n` over a domain has at least `k` roots, counted with
-multiplicity, exactly when it factors as `∏ j, (X - x j) * q` with `q` monic of degree `n - k`.
-Writing `q` through its lower coefficients `b : Fin (n - k) → R` as
-`TauCeti.Polynomial.monicOfCoeff b` turns the condition into the solvability of a polynomial
-system in the finitely many unknowns `x` and `b`. This is how the root count is related to the
-coefficients when one studies its dependence on them, for instance its measurability over a local
-field (`TauCeti.isCompact_setOf_le_card_aroots`).
+A monic polynomial $`p` of degree $`n` over a domain has at least $`k` roots, counted with
+multiplicity, exactly when it factors as $`\prod_j (X - x(j)) \cdot q` with $`q` monic of degree
+$`n - k`. Writing $`q` through its lower coefficients $`b \colon \operatorname{Fin}(n - k) \to R` as
+{name}`TauCeti.Polynomial.monicOfCoeff` applied to $`b` turns the condition into the solvability of
+a polynomial system in the finitely many unknowns $`x` and $`b`. This is how the root count is
+related to the coefficients when one studies its dependence on them, for instance its measurability
+over a local field
+({name (scope := "TauCeti.NumberTheory.LocalField.RootCount.Measurable")}`TauCeti.isCompact_setOf_le_card_aroots`).
 
-When `p` splits, grouping its roots by distinct value expresses `p` as a product
-`∏ l, (X - C (z l)) ^ m l` indexed by distinct roots `z l` with positive multiplicities `m l`
-summing to `p.natDegree`; conversely, over a field any such distinct-root multiplicity bound
-summing to at least `p.natDegree` forces `p` to equal the corresponding product.
+When $`p` splits, grouping its roots by distinct value expresses $`p` as a product
+$`\prod_l (X - C(z(l)))^{m(l)}` indexed by distinct roots $`z(l)` with positive multiplicities
+$`m(l)` summing to {name}`Polynomial.natDegree` of $`p`; conversely, over a field any such
+distinct-root multiplicity bound summing to at least {name}`Polynomial.natDegree` of $`p` forces
+$`p` to equal the corresponding product.
 
 ## Main results
 
-* `Polynomial.Monic.le_card_roots_iff_exists_prod_mul_monicOfCoeff_eq`: a monic polynomial of
-  degree `n` has at least `k` roots exactly when it is `∏ j, (X - x j)` times a monic
-  polynomial of degree `n - k`.
-* `Polynomial.Monic.exists_eq_prod_X_sub_C_pow_rootMultiplicity`: a split monic polynomial over
-  an integral domain factors as a product of powers of distinct linear factors weighted by its
+* {forward}`Polynomial.Monic.le_card_roots_iff_exists_prod_mul_monicOfCoeff_eq`: a monic polynomial
+  of degree $`n` has at least $`k` roots exactly when it is $`\prod_j (X - x(j))` times a monic
+  polynomial of degree $`n - k`.
+* {forward}`Polynomial.Monic.exists_eq_prod_X_sub_C_pow_rootMultiplicity`: a split monic polynomial
+  over an integral domain factors as a product of powers of distinct linear factors weighted by its
   root multiplicities.
-* `Polynomial.Monic.eq_prod_X_sub_C_pow_of_le_rootMultiplicity`: a monic polynomial over a field
-  is determined by distinct roots whose multiplicity lower bounds sum to at least its degree.
+* {forward}`Polynomial.Monic.eq_prod_X_sub_C_pow_of_le_rootMultiplicity`: a monic polynomial over a
+  field is determined by distinct roots whose multiplicity lower bounds sum to at least its degree.
 -/
 
 public section
@@ -43,9 +48,11 @@ open Polynomial TauCeti.Polynomial
 
 namespace Polynomial.Monic
 
-/-- A monic polynomial `p` of degree `n` over a domain has at least `k` roots, counted with
-multiplicity, exactly when `p = ∏ j, (X - x j) * monicOfCoeff b` for some `x : Fin k → R` and
-`b : Fin (n - k) → R`, that is, with a monic cofactor of degree `n - k`. -/
+/-- A monic polynomial {lean}`p` of degree {lean}`n` over a domain has at least {lean}`k` roots,
+counted with multiplicity, exactly when
+$`p = \prod_j (X - x(j)) \cdot \operatorname{monicOfCoeff}(b)` for some
+$`x \colon \operatorname{Fin}(k) \to R` and $`b \colon \operatorname{Fin}(n - k) \to R`, that is,
+with a monic cofactor of degree $`n - k`. -/
 theorem le_card_roots_iff_exists_prod_mul_monicOfCoeff_eq {R : Type*} [CommRing R] [IsDomain R]
     {p : R[X]} (hp : p.Monic) {n k : ℕ} (hdeg : p.natDegree = n) :
     k ≤ p.roots.card ↔ ∃ (x : Fin k → R) (b : Fin (n - k) → R),
@@ -62,9 +69,9 @@ theorem le_card_roots_iff_exists_prod_mul_monicOfCoeff_eq {R : Type*} [CommRing 
     omega
   exact ⟨fun i ↦ q.coeff i, by rw [monicOfCoeff_coeff hq' hqdeg, hq]⟩
 
-/-- A split monic polynomial `p` over an integral domain factors as a product of powers of distinct
-linear factors `X - C (z l)` with positive exponents `m l` equal to the root multiplicities of `p`
-and summing to `p.natDegree`. -/
+/-- A split monic polynomial {lean}`p` over an integral domain factors as a product of powers of
+distinct linear factors $`X - C(z(l))` with positive exponents $`m(l)` equal to the root
+multiplicities of {lean}`p` and summing to {lean}`p.natDegree`. -/
 theorem exists_eq_prod_X_sub_C_pow_rootMultiplicity {R : Type*} [CommRing R] [IsDomain R]
     {p : R[X]} (hp : p.Monic) (hsplit : p.Splits) :
     ∃ (r : ℕ) (z : Fin r → R) (m : Fin r → ℕ),
@@ -92,8 +99,9 @@ theorem exists_eq_prod_X_sub_C_pow_rootMultiplicity {R : Type*} [CommRing R] [Is
       _ = (p.roots.map fun a ↦ X - C a).prod := (Finset.prod_multiset_map_count p.roots _).symm
       _ = p := (hsplit.eq_prod_roots_of_monic hp).symm
 
-/-- A monic polynomial `p` over a field whose root multiplicities at distinct points `z l` are at
-least `m l`, with `p.natDegree ≤ ∑ l, m l`, equals `∏ l, (X - C (z l)) ^ m l`. -/
+/-- A monic polynomial {lean}`p` over a field whose root multiplicities at distinct points $`z(l)`
+are at least $`m(l)`, with {lean}`p.natDegree ≤ ∑ l, m l`, equals {lean}`∏ l, (X - C (z l)) ^ m l`.
+-/
 theorem eq_prod_X_sub_C_pow_of_le_rootMultiplicity {K ι : Type*} [Field K] [Fintype ι]
     {p : K[X]} (hp : p.Monic) {z : ι → K} {m : ι → ℕ}
     (hm : p.natDegree ≤ ∑ l, m l) (hz : Function.Injective z)

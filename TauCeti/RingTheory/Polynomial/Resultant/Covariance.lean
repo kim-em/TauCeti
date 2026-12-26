@@ -11,16 +11,18 @@ public import TauCeti.RingTheory.Polynomial.Resultant.FormDiscriminant
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Covariance of the binary-form discriminant
 
 For a product of linear forms, the fixed-degree discriminant is the product of the squared
 two-by-two determinants of the coefficient rows. Each determinant acquires a factor of
-`det M` under homogeneous substitution by `M`. Specialization of universal coefficients
+$`\det M` under homogeneous substitution by $`M`. Specialization of universal coefficients
 gives the covariance law over any commutative ring, including for singular matrices and
 when either the original or substituted form has roots at infinity. The pair-determinant
-formula starts from the existing `Polynomial.discr_prod_X_sub_C`; the specialization argument
-starts from `TauCeti.universalPoly`.
+formula starts from the existing {name}`Polynomial.discr_prod_X_sub_C`; the specialization argument
+starts from {name}`TauCeti.universalPoly`.
 
 ## References
 
@@ -107,8 +109,8 @@ private theorem formDiscr_homogSubst_universal (n : ℕ) :
 
 open TauCeti in
 /-- Homogeneous substitution multiplies the fixed-degree binary discriminant by the
-`n * (n - 1)` power of the determinant. The formula holds for every matrix over a commutative
-ring, even if the substitution changes the affine degree. Only the first `n + 1` coefficients
+$`n \cdot (n - 1)` power of the determinant. The formula holds for every matrix over a commutative
+ring, even if the substitution changes the affine degree. Only the first $`n + 1` coefficients
 of the input polynomial enter either side. -/
 theorem formDiscr_homogSubst (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R) :
     (p.homogSubst n M).formDiscr n = M.det ^ (n * (n - 1)) * p.formDiscr n := by
@@ -135,7 +137,7 @@ theorem formDiscr_homogSubst (p : R[X]) (n : ℕ) (M : Matrix (Fin 2) (Fin 2) R)
     RingHom.map_det, RingHom.mapMatrix_apply, hM] using h
 
 open TauCeti in
-/-- **Invariance under inversion.** Reflecting at the formal degree preserves the binary-form
+/-- *Invariance under inversion.* Reflecting at the formal degree preserves the binary-form
 discriminant, with no condition on the affine degree. This is covariance for the swap matrix. -/
 @[simp]
 theorem formDiscr_reflect (n : ℕ) (G : R[X]) : (G.reflect n).formDiscr n = G.formDiscr n := by

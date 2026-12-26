@@ -14,42 +14,52 @@ import TauCeti.Data.Fintype.Sort
 import TauCeti.LinearAlgebra.ExteriorAlgebra.IotaMulti
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grassmann matrix of a family of matrices
 
-Let `x : Fin m → Matrix n n C` be a family of `m` square matrices over a commutative ring `C`,
-and let `ε₀, …, ε_{m-1}` be the standard generators `ExteriorAlgebra.ι C (Pi.single i 1)` of the
-exterior algebra `E` of `C^m`. The *Grassmann matrix* of `x` (`TauCeti.grassmannMatrix`) is the
-square matrix `G = ∑ᵢ xᵢ εᵢ` over `E`, where `xᵢ` is mapped entrywise into `E` and `εᵢ` acts as a
-scalar matrix.
+Let $`x` : {forward_lean}`Fin m → Matrix n n C` be a family of $`m` square matrices over a
+commutative ring $`C`, and let $`\varepsilon_0, \ldots, \varepsilon_{m-1}` be the standard
+generators {name}`ExteriorAlgebra.ι` $`C` applied to the vectors {name}`Pi.single` $`i` $`1` of the
+exterior algebra $`E` of $`C^m`. The _Grassmann matrix_ of $`x` ({forward}`TauCeti.grassmannMatrix`)
+is the square matrix $`G = \sum_i x_i \varepsilon_i` over $`E`, where $`x_i` is mapped entrywise
+into $`E` and $`\varepsilon_i` acts as a scalar matrix.
 
-The powers of `G` are governed by the standard polynomials (`TauCeti.grassmannMatrix_pow`):
-`Gᵏ = ∑_s S_k(x ∘ s.orderEmbOfFin _) ε_s`, the sum over the `k`-element subsets `s` of `Fin m`,
-where `x ∘ s.orderEmbOfFin _` lists the matrices indexed by `s` in increasing order and `ε_s` is
-the product of the `εᵢ`, `i ∈ s`, in increasing order. Indeed, the scalar matrices `εᵢ` commute
-with the matrices with entries in `C`, so `Gᵏ` is the sum over all words `w` of length `k` of
-`x_{w 0} ⋯ x_{w (k-1)} ε_{w 0} ⋯ ε_{w (k-1)}`. The product of the `ε`'s vanishes unless `w` is
-injective, and an injective word is the increasing enumeration of a subset `s` reordered by a
-permutation `σ`, which changes `ε_s` by the sign of `σ`.
+The powers of $`G` are governed by the standard polynomials
+({forward}`TauCeti.grassmannMatrix_pow`):
+$`G^k = \sum_s S_k(x \circ \operatorname{orderEmbOfFin}(s, \_)) \varepsilon_s`, the sum over the
+$`k`-element subsets $`s` of {forward_lean}`Fin m`, where $`x` composed with
+{name}`Finset.orderEmbOfFin` of $`s` lists the matrices indexed by $`s` in increasing order and
+$`\varepsilon_s` is the product of the $`\varepsilon_i`, $`i \in s`, in increasing order. Indeed,
+the scalar matrices $`\varepsilon_i` commute with the matrices with entries in $`C`, so $`G^k` is
+the sum over all words $`w` of length $`k` of
+$`x_{w 0} \cdots x_{w (k-1)} \varepsilon_{w 0} \cdots \varepsilon_{w (k-1)}`. The product of the
+$`\varepsilon`'s vanishes unless $`w` is injective, and an injective word is the increasing
+enumeration of a subset $`s` reordered by a permutation $`\sigma`, which changes $`\varepsilon_s` by
+the sign of $`\sigma`.
 
-Consequently `Gᵏ = 0` for `k > m` (`TauCeti.grassmannMatrix_pow_eq_zero_of_lt`),
-`Gᵐ = S_m(x) ε₀ ⋯ ε_{m-1}` (`TauCeti.grassmannMatrix_pow_self`), which vanishes exactly when
-`S_m(x)` does (`TauCeti.grassmannMatrix_pow_self_eq_zero_iff`), the entries of `Gᵏ` lie in the
-`k`-th exterior power (`TauCeti.grassmannMatrix_pow_apply_mem_exteriorPower`), hence in the center
-of `E` when `k` is even (`TauCeti.grassmannMatrix_pow_apply_mem_center`), and, since the standard
-polynomials of positive even degree are traceless, the even powers of `G` have trace zero
-(`TauCeti.trace_grassmannMatrix_pow_two_mul_eq_zero`). These are the ingredients of Rosset's
-proof of the Amitsur–Levitzki theorem: for `m = 2n` and `n × n` matrices, `G²` is a matrix over
-the commutative center of `E` whose powers are traceless, and when `n!` is a non-zero-divisor
-this forces `G^{2n} = S_{2n}(x) ε₀ ⋯ ε_{2n-1}` to vanish.
+Consequently $`G^k = 0` for $`k > m` ({forward}`TauCeti.grassmannMatrix_pow_eq_zero_of_lt`),
+$`G^m = S_m(x) \varepsilon_0 \cdots \varepsilon_{m-1}`
+({forward}`TauCeti.grassmannMatrix_pow_self`), which vanishes exactly when $`S_m(x)` does
+({forward}`TauCeti.grassmannMatrix_pow_self_eq_zero_iff`), the entries of $`G^k` lie in the $`k`-th
+exterior power ({forward}`TauCeti.grassmannMatrix_pow_apply_mem_exteriorPower`), hence in the center
+of $`E` when $`k` is even ({forward}`TauCeti.grassmannMatrix_pow_apply_mem_center`), and, since the
+standard polynomials of positive even degree are traceless, the even powers of $`G` have trace zero
+({forward}`TauCeti.trace_grassmannMatrix_pow_two_mul_eq_zero`). These are the ingredients of
+Rosset's proof of the Amitsur–Levitzki theorem: for $`m = 2n` and $`n \times n` matrices, $`G^2` is
+a matrix over the commutative center of $`E` whose powers are traceless, and when $`n!` is a
+non-zero-divisor this forces $`G^{2n} = S_{2n}(x) \varepsilon_0 \cdots \varepsilon_{2n-1}` to
+vanish.
 
 ## References
 
-* C. Procesi, *On the theorem of Amitsur–Levitzki*, arXiv:1308.2421, Proposition 2.1, p. 2.
-* R. Bezrukavnikov, *Noncommutative algebra*, lecture notes, MIT 18.706, Spring 2023,
+* C. Procesi, _On the theorem of Amitsur–Levitzki_, arXiv:1308.2421, Proposition 2.1, p. 2.
+* R. Bezrukavnikov, _Noncommutative algebra_, lecture notes, MIT 18.706, Spring 2023,
   Lecture 23, §23.1.
-* S. Rosset, *A new proof of the Amitsur–Levitski identity*, Israel J. Math. 23 (1976), 187–188.
+* S. Rosset, _A new proof of the Amitsur–Levitski identity_, Israel J. Math. 23 (1976), 187–188.
 -/
 
 public section
@@ -60,22 +70,23 @@ namespace TauCeti
 
 variable {C : Type*} [CommRing C] {n : Type*} [Fintype n] [DecidableEq n] {m : ℕ}
 
-/-- The *Grassmann matrix* `∑ᵢ xᵢ εᵢ` of a family `x` of `m` square matrices over `C`, a square
-matrix over the exterior algebra of `C^m`: each `xᵢ` is mapped entrywise into the exterior
-algebra, and the standard generator `εᵢ = ExteriorAlgebra.ι C (Pi.single i 1)` acts as a scalar
-matrix. -/
+/-- The _Grassmann matrix_ $`\sum_i x_i \varepsilon_i` of a family {lean}`x` of {lean}`m` square
+matrices over {lean}`C`, a square matrix over the exterior algebra of $`C^m`: each $`x_i` is mapped
+entrywise into the exterior algebra, and the standard generator $`\varepsilon_i` =
+{name}`ExteriorAlgebra.ι` $`C` applied to {name}`Pi.single` $`i` $`1` acts as a scalar matrix. -/
 noncomputable def grassmannMatrix (x : Fin m → Matrix n n C) :
     Matrix n n (ExteriorAlgebra C (Fin m → C)) :=
   ∑ i, (x i).map (algebraMap C (ExteriorAlgebra C (Fin m → C))) *
     Matrix.scalar n (ExteriorAlgebra.ι C (Pi.single i 1 : Fin m → C))
 
-/-- Unfolding `TauCeti.grassmannMatrix`. -/
+/-- Unfolding {name}`TauCeti.grassmannMatrix`. -/
 theorem grassmannMatrix_def (x : Fin m → Matrix n n C) :
     grassmannMatrix x = ∑ i, (x i).map (algebraMap C (ExteriorAlgebra C (Fin m → C))) *
       Matrix.scalar n (ExteriorAlgebra.ι C (Pi.single i 1 : Fin m → C)) :=
   (rfl)
 
-/-- The entries of the Grassmann matrix: the `(a, b)` entry of `∑ᵢ xᵢ εᵢ` is `∑ᵢ (xᵢ)_{a b} εᵢ`. -/
+/-- The entries of the Grassmann matrix: the $`(a, b)` entry of $`\sum_i x_i \varepsilon_i` is
+$`\sum_i (x_i)_{a b} \varepsilon_i`. -/
 @[simp]
 theorem grassmannMatrix_apply (x : Fin m → Matrix n n C) (a b : n) :
     grassmannMatrix x a b =
@@ -83,8 +94,8 @@ theorem grassmannMatrix_apply (x : Fin m → Matrix n n C) (a b : n) :
         ExteriorAlgebra.ι C (Pi.single i 1 : Fin m → C) := by
   simp [grassmannMatrix_def, Matrix.sum_apply, Matrix.scalar_apply]
 
-/-- The `k`-th power of the Grassmann matrix is the sum, over all words `w` of length `k`, of
-`x_{w 0} ⋯ x_{w (k-1)} ε_{w 0} ⋯ ε_{w (k-1)}`. -/
+/-- The {lean}`k`-th power of the Grassmann matrix is the sum, over all words $`w` of length
+{lean}`k`, of $`x_{w 0} \cdots x_{w (k-1)} \varepsilon_{w 0} \cdots \varepsilon_{w (k-1)}`. -/
 private theorem grassmannMatrix_pow_eq_sum_words (x : Fin m → Matrix n n C) (k : ℕ) :
     grassmannMatrix x ^ k =
       ∑ w : Fin k → Fin m,
@@ -104,11 +115,13 @@ private theorem grassmannMatrix_pow_eq_sum_words (x : Fin m → Matrix n n C) (k
   simp [ExteriorAlgebra.ιMulti_apply, ← RingHom.mapMatrix_apply, map_list_prod, List.ofFn_eq_map,
     List.map_map, Function.comp_def]
 
-/-- **The powers of the Grassmann matrix.** The `k`-th power of `G = ∑ᵢ xᵢ εᵢ` is
-`∑_s S_k(x ∘ s.orderEmbOfFin _) ε_s`, the sum over the `k`-element subsets `s` of `Fin m`, where
-`S_k(x ∘ s.orderEmbOfFin _)` is the standard polynomial evaluated at the matrices indexed by `s`
-in increasing order, mapped entrywise into the exterior algebra, and `ε_s` is the product of the
-generators indexed by `s` in increasing order, acting as a scalar matrix. -/
+/-- *The powers of the Grassmann matrix.* The {lean}`k`-th power of $`G = \sum_i x_i \varepsilon_i`
+is $`\sum_s S_k(x \circ \operatorname{orderEmbOfFin}(s, \_)) \varepsilon_s`, the sum over the
+{lean}`k`-element subsets $`s` of {lean}`Fin m`, where
+$`S_k(x \circ \operatorname{orderEmbOfFin}(s, \_))` is the standard polynomial evaluated at the
+matrices indexed by $`s` in increasing order, mapped entrywise into the exterior algebra, and
+$`\varepsilon_s` is the product of the generators indexed by $`s` in increasing order, acting as a
+scalar matrix. -/
 theorem grassmannMatrix_pow (x : Fin m → Matrix n n C) (k : ℕ) :
     grassmannMatrix x ^ k =
       ∑ s : {s : Finset (Fin m) // s.card = k},
@@ -135,7 +148,8 @@ theorem grassmannMatrix_pow (x : Fin m → Matrix n n C) (k : ℕ) :
     obtain ⟨a, b, hab, hne⟩ := Function.not_injective_iff.1 hw
     rw [AlternatingMap.map_eq_zero_of_eq _ _ (by simp [hab]) hne, map_zero, mul_zero]
 
-/-- The entries of the `k`-th power of the Grassmann matrix lie in the `k`-th exterior power. -/
+/-- The entries of the {lean}`k`-th power of the Grassmann matrix lie in the {lean}`k`-th exterior
+power. -/
 theorem grassmannMatrix_pow_apply_mem_exteriorPower (x : Fin m → Matrix n n C) (k : ℕ)
     (a b : n) : (grassmannMatrix x ^ k) a b ∈ ⋀[C]^k (Fin m → C) := by
   rw [grassmannMatrix_pow, Matrix.sum_apply]
@@ -150,16 +164,18 @@ theorem grassmannMatrix_pow_apply_mem_center (x : Fin m → Matrix n n C) {k : �
   ExteriorAlgebra.mem_center_of_mem_of_even
     (grassmannMatrix_pow_apply_mem_exteriorPower x k a b) hk
 
-/-- The Grassmann matrix of `m` matrices is nilpotent: its `k`-th power vanishes for `k > m`. -/
+/-- The Grassmann matrix of {lean}`m` matrices is nilpotent: its {lean}`k`-th power vanishes for
+$`k > m`. -/
 theorem grassmannMatrix_pow_eq_zero_of_lt (x : Fin m → Matrix n n C) {k : ℕ} (hk : m < k) :
     grassmannMatrix x ^ k = 0 := by
   rw [grassmannMatrix_pow]
   refine Finset.sum_eq_zero fun s _ => absurd s.val.card_le_univ ?_
   simp [s.prop, hk]
 
-/-- The `m`-th power of the Grassmann matrix of `m` matrices is `S_m(x) ε₀ ⋯ ε_{m-1}`: the
-standard polynomial evaluated at `x`, mapped entrywise into the exterior algebra, times the scalar
-matrix of the product of all the generators. -/
+/-- The {lean}`m`-th power of the Grassmann matrix of {lean}`m` matrices is
+$`S_m(x) \varepsilon_0 \cdots \varepsilon_{m-1}`: the standard polynomial evaluated at {lean}`x`,
+mapped entrywise into the exterior algebra, times the scalar matrix of the product of all the
+generators. -/
 theorem grassmannMatrix_pow_self (x : Fin m → Matrix n n C) :
     grassmannMatrix x ^ m =
       (lift C x (standardPolynomial C m)).map (algebraMap C (ExteriorAlgebra C (Fin m → C))) *
@@ -173,8 +189,8 @@ theorem grassmannMatrix_pow_self (x : Fin m → Matrix n n C) :
   · intro s hs
     exact absurd (Subtype.ext (Finset.eq_univ_of_card _ (by simp [s.prop]))) hs
 
-/-- The `m`-th power of the Grassmann matrix of `m` matrices vanishes if and only if the standard
-polynomial `S_m` vanishes at them. -/
+/-- The {lean}`m`-th power of the Grassmann matrix of {lean}`m` matrices vanishes if and only if the
+standard polynomial $`S_m` vanishes at them. -/
 theorem grassmannMatrix_pow_self_eq_zero_iff (x : Fin m → Matrix n n C) :
     grassmannMatrix x ^ m = 0 ↔ lift C x (standardPolynomial C m) = 0 := by
   rw [grassmannMatrix_pow_self]
@@ -189,8 +205,8 @@ theorem grassmannMatrix_pow_self_eq_zero_iff (x : Fin m → Matrix n n C) :
   · intro h
     simp [h]
 
-/-- **The even powers of the Grassmann matrix are traceless.** For `k ≥ 1` the trace of
-`G^{2k}` vanishes, in every characteristic. -/
+/-- *The even powers of the Grassmann matrix are traceless.* For $`k \ge 1` the trace of
+$`G^{2k}` vanishes, in every characteristic. -/
 theorem trace_grassmannMatrix_pow_two_mul_eq_zero (x : Fin m → Matrix n n C) {k : ℕ}
     (hk : 0 < k) : Matrix.trace (grassmannMatrix x ^ (2 * k)) = 0 := by
   rw [grassmannMatrix_pow, Matrix.trace_sum]

@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Polynomial evaluation on scalar-extended modules
 
-Evaluation at `X = 1` sends the line `a + X • b` through constant tensors over `S[X]`
-to `a + b` over `S`.
+Evaluation at $`X = 1` sends the line $`a + X \cdot b` through constant tensors over $`S[X]`
+to $`a + b` over $`S`.
 -/
 
 public section
@@ -21,8 +23,8 @@ open TensorProduct
 
 namespace Polynomial
 
-/-- Evaluation at `X = 1` sends the line `a + X • b` through the constants `a, b ∈ S ⊗[A] M`,
-viewed in `S[X] ⊗[A] M`, to `a + b`. -/
+/-- Evaluation at $`X = 1` sends the line $`a + X \cdot b` through the constants
+$`a, b \in S \otimes_{A} M`, viewed in $`S[X] \otimes_{A} M`, to $`a + b`. -/
 theorem rTensor_aeval_one_rTensor_C_add_X_smul {A S M : Type*} [CommSemiring A] [CommSemiring S]
     [Algebra A S] [AddCommMonoid M] [Module A M] (a b : S ⊗[A] M) :
     ((aeval (R := S) (1 : S)).restrictScalars A).toLinearMap.rTensor M

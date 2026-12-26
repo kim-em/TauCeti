@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Basic
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group functor of formal coordinate changes
 
-The formal coordinates `φ = a₁ X + a₂ X² + ⋯`, `a₁` a unit, over a commutative ring `R` form the
-group `TauCeti.FormalCoordinate R` under composition, and base change of coefficients along a ring
-homomorphism `f : R → S` is a group homomorphism `TauCeti.FormalCoordinate.map f`. This file
-packages them as the group functor `Aut(O) : R ↦ FormalCoordinate R` on commutative rings,
+The formal coordinates $`\varphi = a_1 X + a_2 X^2 + \cdots`, $`a_1` a unit, over a commutative ring
+$`R` form the group {name}`TauCeti.FormalCoordinate` $`R` under composition, and base change of
+coefficients along a ring homomorphism $`f : R \to S` is a group homomorphism
+{name}`TauCeti.FormalCoordinate.map` $`f`. This file packages them as the group functor
+$`\operatorname{Aut}(O) : R \mapsto` {name}`TauCeti.FormalCoordinate` $`R` on commutative rings,
 nonreduced ones included: the automorphisms of the formal disc preserving its origin. Its
-restriction to the commutative algebras over a commutative ring `k`, along
-`forget₂ (CommAlgCat k) CommRingCat`, acts on the loop groups `LG(R)` and `L⁺G(R)` of an affine
-group by coordinate changes, and the corresponding semidirect products are functors of `R` along
-it.
+restriction to the commutative algebras over a commutative ring $`k`, along the forgetful functor
+{name}`CategoryTheory.forget₂` from
+{name (scope := "Mathlib.Algebra.Category.CommAlgCat.Basic")}`CommAlgCat`
+$`k` to {name}`CommRingCat`, acts on the loop groups $`LG(R)` and $`L^+G(R)` of an affine group
+by coordinate changes, and the corresponding semidirect products are functors of $`R` along it.
 
 ## Main definitions
 
-* `TauCeti.FormalCoordinate.groupFunctor`: the group functor `Aut(O)` on `CommRingCat`.
+* {forward}`TauCeti.FormalCoordinate.groupFunctor`: the group functor $`\operatorname{Aut}(O)` on
+  {name}`CommRingCat`.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge University Press (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge University Press (2007),
   §§3.5.3–3.5.4.
 -/
 
@@ -39,8 +45,9 @@ universe w
 
 namespace TauCeti.FormalCoordinate
 
-/-- The group functor `Aut(O) : R ↦ FormalCoordinate R` of formal coordinate changes on
-commutative rings, acting on morphisms by base change of the coefficients. -/
+/-- The group functor $`\operatorname{Aut}(O) : R \mapsto` {name}`TauCeti.FormalCoordinate` $`R` of
+formal coordinate changes on commutative rings, acting on morphisms by base change of the
+coefficients. -/
 noncomputable abbrev groupFunctor : CommRingCat.{w} ⥤ GrpCat.{w} where
   obj R := GrpCat.of (FormalCoordinate R)
   map f := GrpCat.ofHom (map f.hom)
@@ -49,12 +56,13 @@ noncomputable abbrev groupFunctor : CommRingCat.{w} ⥤ GrpCat.{w} where
     rw [CommRingCat.hom_comp]
     exact map_comp _ _ φ
 
-/-- The group `Aut(O)(R)` is the group of formal coordinates over `R`. -/
+/-- The group $`\operatorname{Aut}(O)(R)` is the group of formal coordinates over {lean}`R`. -/
 lemma groupFunctor_obj (R : CommRingCat.{w}) :
     groupFunctor.obj R = GrpCat.of (FormalCoordinate R) :=
   (rfl)
 
-/-- A morphism `f : R ⟶ S` acts on `Aut(O)` by applying `f` to the coefficients. -/
+/-- A morphism $`f : R \longrightarrow S` acts on $`\operatorname{Aut}(O)` by applying {lean}`f` to
+the coefficients. -/
 lemma groupFunctor_map_apply {R S : CommRingCat.{w}} (f : R ⟶ S) (φ : FormalCoordinate R) :
     groupFunctor.map f φ = map f.hom φ :=
   (rfl)

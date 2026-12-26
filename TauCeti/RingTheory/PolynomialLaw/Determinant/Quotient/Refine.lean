@@ -9,44 +9,49 @@ public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.RingTheory.PolynomialLaw.Determinant.Quotient.Group
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Refining the group quotient of a determinant
 
-Let `G` be a group, `A` a commutative ring and `V ≤ U` normal subgroups of `G`. A determinant `D`
-on `A[G ⧸ U]` pulls back along the algebra map `A[G ⧸ V] → A[G ⧸ U]` induced by the projection
-`G ⧸ V → G ⧸ U` to a determinant `D.refineQuotient hVU` on `A[G ⧸ V]` of the same dimension. Its
-characteristic polynomial at the class of `g ∈ G` is that of `D` at the class of `g`.
+Let $`G` be a group, $`A` a commutative ring and $`V \le U` normal subgroups of $`G`. A
+determinant $`D` on $`A[G/U]` pulls back along the algebra map $`A[G/V] \to A[G/U]` induced by
+the projection $`G/V \to G/U` to a determinant on $`A[G/V]` of the same dimension, the
+refinement of $`D` ({forward}`TauCeti.Determinant.refineQuotient`). Its characteristic
+polynomial at the class of $`g \in G` is that of $`D` at the class of $`g`.
 
-Refinement is the identity for `V = U`, it is transitive, and it is compatible with the pullbacks
-to `A[G]`: `D` and its refinement restrict to the same determinant on `A[G]`. Refinement is
-injective, and a determinant on `A[G ⧸ V]` is a refinement of one on `A[G ⧸ U]` exactly when its
-characteristic polynomial is constant on the classes of the cosets of `U`.
+Refinement is the identity for $`V = U`, it is transitive, and it is compatible with the
+pullbacks to $`A[G]`: $`D` and its refinement restrict to the same determinant on $`A[G]`.
+Refinement is injective, and a determinant on $`A[G/V]` is a refinement of one on $`A[G/U]`
+exactly when its characteristic polynomial is constant on the classes of the cosets of $`U`.
 
 No topology, finiteness or index hypothesis enters. For a profinite group, a continuous
-determinant over a discrete ring factors through `A[G ⧸ U]` for some open normal subgroup `U`
-(`TauCeti.Determinant.isContinuous_iff_exists_openNormalSubgroup_comap_eq`); when several such
-determinants are compared, as for the reductions of a compatible family of determinants over the
-quotients of a coefficient ring, refinement moves them to the group algebra of a common finite
-quotient `G ⧸ (U₁ ⊓ ⋯ ⊓ Uₙ)`.
+determinant over a discrete ring factors through $`A[G/U]` for some open normal subgroup $`U`
+({name}`TauCeti.Determinant.isContinuous_iff_exists_openNormalSubgroup_comap_eq`); when several
+such determinants are compared, as for the reductions of a compatible family of determinants over
+the quotients of a coefficient ring, refinement moves them to the group algebra of a common
+finite quotient $`G/(U_1 \sqcap \cdots \sqcap U_n)`.
 
 ## Main declarations
 
-* `TauCeti.Determinant.refineQuotient`: the refinement of a determinant on `A[G ⧸ U]` to
-  `A[G ⧸ V]`, for `V ≤ U`.
-* `TauCeti.Determinant.charpoly_refineQuotient_of`: its characteristic polynomial at the class
-  of `g` is that of `D` at the class of `g`.
-* `TauCeti.Determinant.refineQuotient_self`, `TauCeti.Determinant.refineQuotient_refineQuotient`:
+* {forward}`TauCeti.Determinant.refineQuotient`: the refinement of a determinant on $`A[G/U]`
+  to $`A[G/V]`, for $`V \le U`.
+* {forward}`TauCeti.Determinant.charpoly_refineQuotient_of`: its characteristic polynomial at
+  the class of $`g` is that of $`D` at the class of $`g`.
+* {forward}`TauCeti.Determinant.refineQuotient_self` and
+  {forward}`TauCeti.Determinant.refineQuotient_refineQuotient`:
   refinement to the same subgroup is the identity, and refinements compose.
-* `TauCeti.Determinant.comap_mk'_refineQuotient`: refinement commutes with the pullbacks to
-  `A[G]`.
-* `TauCeti.Determinant.exists_refineQuotient_eq_iff`: a determinant on `A[G ⧸ V]` is a
+* {forward}`TauCeti.Determinant.comap_mk'_refineQuotient`: refinement commutes with the pullbacks
+  to $`A[G]`.
+* {forward}`TauCeti.Determinant.exists_refineQuotient_eq_iff`: a determinant on $`A[G/V]` is a
   refinement exactly when its characteristic polynomial is constant on the classes of the cosets
-  of `U`; the determinant it refines is unique (`TauCeti.Determinant.refineQuotient_injective`).
+  of $`U`; the determinant it refines is unique
+  ({forward}`TauCeti.Determinant.refineQuotient_injective`).
 
 ## References
 
-* [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*, Lemma 2.33](https://arxiv.org/abs/0809.0415), for
+* [G. Chenevier, _The p-adic analytic space of pseudocharacters of a profinite group and
+  pseudorepresentations over arbitrary rings_, Lemma 2.33](https://arxiv.org/abs/0809.0415), for
   the factorization of a continuous determinant through a finite quotient of the group
 -/
 
@@ -64,28 +69,29 @@ section CommSemiring
 
 variable {A : Type u} [CommSemiring A]
 
-/-- The **refinement** of a determinant `D` on `A[G ⧸ U]` to `A[G ⧸ V]`, for normal subgroups
-`V ≤ U`: the restriction of `D` along the algebra map `A[G ⧸ V] → A[G ⧸ U]` induced by the
-projection `G ⧸ V → G ⧸ U` (`TauCeti.QuotientGroup.mapOfLE`). -/
+/-- The *refinement* of a determinant {lean}`D` on $`A[G / U]` to $`A[G / V]`, for normal subgroups
+$`V \le U`: the restriction of {lean}`D` along the algebra map $`A[G / V] \to A[G / U]` induced by
+the projection $`G / V \to G / U` ({name}`TauCeti.QuotientGroup.mapOfLE`). -/
 def refineQuotient (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d) :
     Determinant A (MonoidAlgebra A (G ⧸ V)) d :=
   D.comap (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mapOfLE hVU))
 
-/-- The refinement is the restriction along the algebra map induced by `G ⧸ V → G ⧸ U`. -/
+/-- The refinement is the restriction along the algebra map induced by $`G / V \to G / U`. -/
 theorem refineQuotient_eq_comap (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d) :
     D.refineQuotient hVU =
       D.comap (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mapOfLE hVU)) :=
   (rfl)
 
-/-- The value of the refinement at `x` is the value of `D` at the image of `x` in `A[G ⧸ U]`. -/
+/-- The value of the refinement at {lean}`x` is the value of {lean}`D` at the image of {lean}`x` in
+$`A[G / U]`. -/
 @[simp]
 theorem refineQuotient_apply (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d)
     (x : MonoidAlgebra A (G ⧸ V)) :
     D.refineQuotient hVU x = D (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mapOfLE hVU) x) :=
   comap_apply ..
 
-/-- The characteristic coefficients of the refinement at `x` are those of `D` at the image of `x`
-in `A[G ⧸ U]`. -/
+/-- The characteristic coefficients of the refinement at {lean}`x` are those of {lean}`D` at the
+image of {lean}`x` in $`A[G / U]`. -/
 @[simp]
 theorem charCoeff_refineQuotient (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d)
     (i : ℕ) (x : MonoidAlgebra A (G ⧸ V)) :
@@ -93,14 +99,15 @@ theorem charCoeff_refineQuotient (hVU : V ≤ U) (D : Determinant A (MonoidAlgeb
       D.charCoeff i (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mapOfLE hVU) x) :=
   charCoeff_comap ..
 
-/-- The value of the refinement at the class of `g` is the value of `D` at the class of `g`. -/
+/-- The value of the refinement at the class of {lean}`g` is the value of {lean}`D` at the class of
+{lean}`g`. -/
 theorem refineQuotient_apply_of (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d)
     (g : G) :
     D.refineQuotient hVU (MonoidAlgebra.of A (G ⧸ V) g) = D (MonoidAlgebra.of A (G ⧸ U) g) := by
   rw [refineQuotient_apply, MonoidAlgebra.mapDomainAlgHom_of, QuotientGroup.mapOfLE_mk]
 
-/-- The characteristic coefficients of the refinement at the class of `g` are those of `D` at the
-class of `g`. -/
+/-- The characteristic coefficients of the refinement at the class of {lean}`g` are those of
+{lean}`D` at the class of {lean}`g`. -/
 theorem charCoeff_refineQuotient_of (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d)
     (i : ℕ) (g : G) :
     (D.refineQuotient hVU).charCoeff i (MonoidAlgebra.of A (G ⧸ V) g) =
@@ -108,8 +115,8 @@ theorem charCoeff_refineQuotient_of (hVU : V ≤ U) (D : Determinant A (MonoidAl
   rw [charCoeff_refineQuotient, MonoidAlgebra.mapDomainAlgHom_of,
     QuotientGroup.mapOfLE_mk]
 
-/-- **Refinement is compatible with the pullbacks to `A[G]`.** The refinement of `D` and `D`
-restrict to the same determinant on `A[G]`. -/
+/-- *Refinement is compatible with the pullbacks to $`A[G]`.* The refinement of {lean}`D` and
+{lean}`D` restrict to the same determinant on $`A[G]`. -/
 @[simp]
 theorem comap_mk'_refineQuotient (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d) :
     (D.refineQuotient hVU).comap (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mk' V)) =
@@ -124,7 +131,8 @@ theorem refineQuotient_self (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d) :
   rw [refineQuotient_eq_comap, QuotientGroup.mapOfLE_refl, MonoidAlgebra.mapDomainAlgHom_id,
     comap_id]
 
-/-- Refining from `U` to `V` and then from `V` to `W` is refining from `U` to `W`. -/
+/-- Refining from {lean}`U` to {lean}`V` and then from {lean}`V` to {lean}`W` is refining from
+{lean}`U` to {lean}`W`. -/
 @[simp]
 theorem refineQuotient_refineQuotient (hVU : V ≤ U) (hWV : W ≤ V)
     (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d) :
@@ -138,8 +146,8 @@ section CommRing
 
 variable {A : Type u} [CommRing A]
 
-/-- The characteristic polynomial of the refinement at `x` is that of `D` at the image of `x` in
-`A[G ⧸ U]`. -/
+/-- The characteristic polynomial of the refinement at {lean}`x` is that of {lean}`D` at the image
+of {lean}`x` in $`A[G / U]`. -/
 @[simp]
 theorem charpoly_refineQuotient (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d)
     (x : MonoidAlgebra A (G ⧸ V)) :
@@ -147,36 +155,36 @@ theorem charpoly_refineQuotient (hVU : V ≤ U) (D : Determinant A (MonoidAlgebr
       D.charpoly (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mapOfLE hVU) x) :=
   charpoly_comap ..
 
-/-- **The characteristic polynomial of a refinement.** At the class of `g ∈ G` in `G ⧸ V`, the
-characteristic polynomial of the refinement of `D` is that of `D` at the class of `g` in
-`G ⧸ U`. -/
+/-- *The characteristic polynomial of a refinement.* At the class of $`g \in G` in $`G / V`, the
+characteristic polynomial of the refinement of {lean}`D` is that of {lean}`D` at the class of
+{lean}`g` in $`G / U`. -/
 theorem charpoly_refineQuotient_of (hVU : V ≤ U) (D : Determinant A (MonoidAlgebra A (G ⧸ U)) d)
     (g : G) :
     (D.refineQuotient hVU).charpoly (MonoidAlgebra.of A (G ⧸ V) g) =
       D.charpoly (MonoidAlgebra.of A (G ⧸ U) g) := by
   rw [charpoly_refineQuotient, MonoidAlgebra.mapDomainAlgHom_of, QuotientGroup.mapOfLE_mk]
 
-/-- A determinant on `A[G ⧸ U]` is determined by its restriction to `A[G]`. -/
+/-- A determinant on $`A[G / U]` is determined by its restriction to $`A[G]`. -/
 private theorem comap_mk'_injective :
     Function.Injective fun D : Determinant A (MonoidAlgebra A (G ⧸ U)) d ↦
       D.comap (MonoidAlgebra.mapDomainAlgHom A A (QuotientGroup.mk' U)) :=
   comap_injective (MonoidAlgebra.mapDomainAlgHom_surjective (QuotientGroup.mk'_surjective U))
 
-/-- Refinement is injective: a determinant on `A[G ⧸ U]` is determined by its refinement. -/
+/-- Refinement is injective: a determinant on $`A[G / U]` is determined by its refinement. -/
 theorem refineQuotient_injective (hVU : V ≤ U) :
     Function.Injective (refineQuotient (A := A) (d := d) hVU) :=
   comap_injective (MonoidAlgebra.mapDomainAlgHom_surjective (QuotientGroup.mapOfLE_surjective hVU))
 
-/-- Two determinants on `A[G ⧸ U]` are equal exactly when their refinements are. -/
+/-- Two determinants on $`A[G / U]` are equal exactly when their refinements are. -/
 @[simp]
 theorem refineQuotient_inj (hVU : V ≤ U) {D₁ D₂ : Determinant A (MonoidAlgebra A (G ⧸ U)) d} :
     D₁.refineQuotient hVU = D₂.refineQuotient hVU ↔ D₁ = D₂ :=
   (refineQuotient_injective hVU).eq_iff
 
-/-- **A determinant on `A[G ⧸ V]` is a refinement from `A[G ⧸ U]`** exactly when its
-characteristic polynomial is constant on the classes of the cosets of `U`:
-`χ_E(gh, X) = χ_E(g, X)` at the classes of `gh` and `g` in `G ⧸ V`, for all `g ∈ G` and
-`h ∈ U`. The refined determinant is then unique (`TauCeti.Determinant.refineQuotient_injective`).
+/-- *A determinant on $`A[G / V]` is a refinement from $`A[G / U]`* exactly when its characteristic
+polynomial is constant on the classes of the cosets of {lean}`U`: $`\chi_E(gh, X) = \chi_E(g, X)` at
+the classes of $`gh` and $`g` in $`G / V`, for all $`g \in G` and $`h \in U`. The refined
+determinant is then unique ({name}`TauCeti.Determinant.refineQuotient_injective`).
 -/
 theorem exists_refineQuotient_eq_iff (hVU : V ≤ U)
     (E : Determinant A (MonoidAlgebra A (G ⧸ V)) d) :

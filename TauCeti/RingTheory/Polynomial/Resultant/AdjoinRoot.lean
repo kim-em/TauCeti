@@ -12,70 +12,97 @@ public import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 public import TauCeti.RingTheory.Polynomial.DegreeLT
 public import TauCeti.RingTheory.Polynomial.DegreeLT.MulMod
 public import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm on `AdjoinRoot g` is a resultant
+# The norm on $`\operatorname{AdjoinRoot}(g)` is a resultant
 
-For a monic `g : R[X]` and any `p : R[X]`, the norm of `AdjoinRoot.mk g p` over `R` is the
-resultant of `g` and `p`:
+For a monic $`g : R[X]` and any $`p : R[X]`, the norm of $`\operatorname{mk}(g, p)` (the image
+of $`p` under {name}`AdjoinRoot.mk`) over $`R` is the resultant of $`g` and $`p`
+({name}`Algebra.norm` and {name}`Polynomial.resultant`):
 
-`Algebra.norm R (AdjoinRoot.mk g p) = g.resultant p g.natDegree p.natDegree`.
+$$`\operatorname{norm}_R(\operatorname{mk}(g, p)) = \operatorname{resultant}(g, p, m, k)`,
 
-Write `m = g.natDegree` and `k = p.natDegree`. Mathlib's Sylvester map
-`S : R[X]_m × R[X]_k →ₗ R[X]_(m + k)`, `(u, v) ↦ g * v + p * u`, has the Sylvester matrix as its
-matrix, so `det S` is the resultant (`Polynomial.toMatrix_sylvesterMap'`). Taking `p = 1` gives
-`Ψ : (u, v) ↦ g * v + u`, which for monic `g` is a linear *equivalence* — its inverse is division
-with remainder, `q ↦ (q %ₘ g, q /ₘ g)` — and `det Ψ = resultant g 1 m k = 1`.
+with $`m` and $`k` the natural degrees of $`g` and $`p`, as below.
 
-Then `S = Ψ ∘ₗ B` for the endomorphism `B = Ψ⁻¹ ∘ₗ S` of `R[X]_m × R[X]_k`, which is
-`(u, v) ↦ ((p * u) %ₘ g, v + (p * u) /ₘ g)`. In the block decomposition `B` is lower triangular
-with diagonal blocks `mulModByMonic hg p` and `1`, so `det B = det (mulModByMonic hg p)`. Finally
-`AdjoinRoot.degreeLTEquiv hg : R[X]_m ≃ₗ AdjoinRoot g` conjugates `mulModByMonic hg p` into
-multiplication by `mk g p`, whose determinant is the norm by definition.
+Write $`m = \operatorname{natDegree}(g)` and $`k = \operatorname{natDegree}(p)`. Mathlib's Sylvester
+map, the linear map $`S : R[X]_m \times R[X]_k \to_l R[X]_{m + k}`,
+$`(u, v) \mapsto g \cdot v + p \cdot u`, has the Sylvester matrix as its matrix, so $`\det S` is
+the resultant ({name}`Polynomial.toMatrix_sylvesterMap'`). Taking $`p = 1` gives
+$`\Psi : (u, v) \mapsto g \cdot v + u`, which for monic $`g` is a linear _equivalence_ — its inverse
+is division with remainder, $`q \mapsto (q \mathbin{\%_m} g, q \mathbin{/_m} g)` — and
+$`\det \Psi = \operatorname{resultant}(g, 1, m, k) = 1`.
 
-No signs appear anywhere: `B` is an endomorphism, so the two blocks are never reordered.
+Then $`S = \Psi \circ_l B` for the endomorphism $`B = \Psi^{-1} \circ_l S` of
+$`R[X]_m \times R[X]_k`, which is
+$`(u, v) \mapsto ((p \cdot u) \mathbin{\%_m} g, v + (p \cdot u) \mathbin{/_m} g)`. In the block
+decomposition $`B` is lower triangular with diagonal blocks
+$`\operatorname{mulModByMonic}(\mathit{hg}, p)` and $`1`, so
+$`\det B = \det(\operatorname{mulModByMonic}(\mathit{hg}, p))`. Finally the linear
+equivalence $`R[X]_m \simeq_l \operatorname{AdjoinRoot}(g)` given by
+{forward}`AdjoinRoot.degreeLTEquiv` applied to $`\mathit{hg}` conjugates
+{forward}`Polynomial.mulModByMonic` applied to $`\mathit{hg}` and $`p` into multiplication by
+$`\operatorname{mk}(g, p)`, whose determinant is the norm by definition.
+
+No signs appear anywhere: $`B` is an endomorphism, so the two blocks are never reordered.
 
 ## Main results
 
-* `Polynomial.mulModByMonic` — multiplication by `p` on `R[X]_(g.natDegree)`, the map that
-  `AdjoinRoot.degreeLTEquiv` turns into multiplication by `mk g p`. Over a field it is
-  `Polynomial.mulMod` (`Polynomial.mulModByMonic_eq_mulMod`).
-* `Polynomial.sylvesterEquivOne` — the Sylvester map of `g` and `1` is a linear equivalence,
-  inverted by division with remainder.
-* `Polynomial.det_sylvesterBlock` — the block-triangular `B` has the determinant of its
+* {forward}`Polynomial.mulModByMonic` — multiplication by $`p` on
+  $`R[X]_{\operatorname{natDegree}(g)}`, the map that {forward}`AdjoinRoot.degreeLTEquiv` turns into
+  multiplication by $`\operatorname{mk}(g, p)`. Over a field it is {name}`Polynomial.mulMod`
+  ({forward}`Polynomial.mulModByMonic_eq_mulMod`).
+* {forward}`Polynomial.sylvesterEquivOne` — the Sylvester map of $`g` and $`1` is a linear
+  equivalence, inverted by division with remainder.
+* {forward}`Polynomial.det_sylvesterBlock` — the block-triangular $`B` has the determinant of its
   upper-left block.
-* `AdjoinRoot.degreeLTEquiv` — `mk g` restricted to `R[X]_(g.natDegree)` is a linear equivalence
-  onto `AdjoinRoot g`, with `coe_degreeLTEquiv_symm_apply`/`_mk` characterising its inverse.
-* `AdjoinRoot.norm_mk_eq_det_mulModByMonic`, `AdjoinRoot.norm_mk_eq_resultant` — the norm as a
-  determinant, and then as a resultant.
-* `AdjoinRoot.norm_mk_eq_resultant_of_natDegree_le` — the same resultant read at any degree bound
-  for `p`, which `g` being monic makes independent of the bound.
-* `Polynomial.Monic.resultant_dvd_resultant_of_mem_span` — for monic `g`, if `p ∈ (g, q)` then
-  the resultant of `g` and `q` divides that of `g` and `p`.
-* `AdjoinRoot.norm_mk_eq_prod_eval` — when `g = ∏ i, (X - C rᵢ)` splits into linear factors,
-  the norm of `mk g p` is the product `∏ i, p rᵢ` of the values of `p` at the roots.
-* `AdjoinRoot.norm_algebraMap_sub_root`, `AdjoinRoot.norm_mk_C_sub_X_add` — the two values that
-  resultant algebra reads off it: the norm of `x - θ`, and, when `g` has `x` as a root, the norm
-  of the corrected representative `x - θ + q θ` that replaces it. The first is stated in
-  simp-normal form and is `@[simp]`; the second carries side conditions `simp` cannot discharge
-  and is used by explicit `rw`.
+* {forward}`AdjoinRoot.degreeLTEquiv` — $`\operatorname{mk}(g)` restricted to
+  $`R[X]_{\operatorname{natDegree}(g)}` is a linear equivalence onto
+  $`\operatorname{AdjoinRoot}(g)`, with
+  {forward (full := AdjoinRoot.coe_degreeLTEquiv_symm_apply)}`coe_degreeLTEquiv_symm_apply` and
+  {forward (full := AdjoinRoot.coe_degreeLTEquiv_symm_mk)}`coe_degreeLTEquiv_symm_mk`
+  characterising its inverse.
+* {forward}`AdjoinRoot.norm_mk_eq_det_mulModByMonic`, {forward}`AdjoinRoot.norm_mk_eq_resultant` —
+  the norm as a determinant, and then as a resultant.
+* {forward}`AdjoinRoot.norm_mk_eq_resultant_of_natDegree_le` — the same resultant read at any degree
+  bound for $`p`, which $`g` being monic makes independent of the bound.
+* {forward}`Polynomial.Monic.resultant_dvd_resultant_of_mem_span` — for monic $`g`, if
+  $`p \in (g, q)` then the resultant of $`g` and $`q` divides that of $`g` and $`p`.
+* {forward}`AdjoinRoot.norm_mk_eq_prod_eval` — when $`g = \prod_i (X - C(r_i))` splits into linear
+  factors, the norm of $`\operatorname{mk}(g, p)` is the product $`\prod_i p(r_i)` of the values of
+  $`p` at the roots.
+* {forward}`AdjoinRoot.norm_algebraMap_sub_root`, {forward}`AdjoinRoot.norm_mk_C_sub_X_add` — the
+  two values that resultant algebra reads off it: the norm of $`x - \theta`, and, when $`g` has $`x`
+  as a root, the norm of the corrected representative $`x - \theta + q \theta` that replaces it. The
+  first is stated in simp-normal form and is {attr}`@[simp]`; the second carries side conditions
+  {tactic}`simp` cannot discharge and is used by explicit {tactic}`rw`.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves`
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0) at commit
-`66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`, file `EllipticCurves/Mathlib/Basic.lean` lines
-694-919, where the result is a Mathlib-bound prerequisite of the explicit `2`-descent. The source
-targets Lean `v4.32.0` and predates parts of Mathlib's current API, so this is a forward port
-rather than a copy: `degreeLTEquiv` is built from Mathlib's `AdjoinRoot.modByMonicHom` instead of
-from a bijectivity argument, and the source's `Monic.resultant_one_right` is replaced by
-Mathlib's `Polynomial.resultant_one_right`.
+Adapted from Michael Stoll's EllipticCurves
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea], file
+[EllipticCurves/Mathlib/Basic.lean][Basic] lines 694-919, where the result is a Mathlib-bound
+prerequisite of the explicit $`2`-descent. The source targets Lean v4.32.0 and predates parts of
+Mathlib's current API, so this is a forward port rather than a copy:
+{forward (full := AdjoinRoot.degreeLTEquiv)}`degreeLTEquiv` is built from Mathlib's
+{name}`AdjoinRoot.modByMonicHom` instead of from a bijectivity argument, and the source's
+[`Monic.resultant_one_right`][Basic-623] is replaced by Mathlib's
+{name}`Polynomial.resultant_one_right`.
 
-`norm_algebraMap_sub_root` and `norm_mk_C_sub_X_add` come from the same repository at the same
-commit,
-`EllipticCurves/WeakMordellWeil.lean` lines 277-313, where they are stated for the polynomial of
-an elliptic curve. Their proofs use no curve input beyond monicity and the factorization, so they
-are stated here at that level instead.
+{forward (full := AdjoinRoot.norm_algebraMap_sub_root)}`norm_algebraMap_sub_root` and
+{forward (full := AdjoinRoot.norm_mk_C_sub_X_add)}`norm_mk_C_sub_X_add` come from the same
+repository at the same commit, [EllipticCurves/WeakMordellWeil.lean][WeakMordellWeil] lines 277-313,
+where they are stated for the polynomial of an elliptic curve. Their proofs use no curve input
+beyond monicity and the factorization, so they are stated here at that level instead.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Basic]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean
+[Basic-623]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean#L623
+[WeakMordellWeil]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeakMordellWeil.lean
 -/
 
 public section
@@ -88,8 +115,9 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] {g : R[X]} {n : ℕ}
 
-/-- Multiplication by `p` on `R[X]_(g.natDegree)`, that is, `q ↦ (p * q) %ₘ g`. This is the map
-that `AdjoinRoot.degreeLTEquiv hg` turns into multiplication by `AdjoinRoot.mk g p`. -/
+/-- Multiplication by {lean}`p` on {lean}`R[X]_(g.natDegree)`, that is,
+{lean}`fun q => (p * q) %ₘ g`. This is the map that {lean}`AdjoinRoot.degreeLTEquiv hg` turns into
+multiplication by {lean}`AdjoinRoot.mk g p`. -/
 def mulModByMonic (hg : g.Monic) (p : R[X]) :
     degreeLT R g.natDegree →ₗ[R] degreeLT R g.natDegree where
   toFun q := ⟨p * (q : R[X]) %ₘ g, modByMonic_mem_degreeLT hg _⟩
@@ -101,17 +129,18 @@ theorem mulModByMonic_apply_coe (hg : g.Monic) (p : R[X]) (q : degreeLT R g.natD
     (mulModByMonic hg p q : R[X]) = p * (q : R[X]) %ₘ g :=
   (rfl)
 
-/-- Over a field, `Polynomial.mulModByMonic` is the multiplication modulo `g` of
-`Polynomial.mulMod`, which does not need `g` monic. -/
+/-- Over a field, {name}`Polynomial.mulModByMonic` is the multiplication modulo {lean}`g` of
+{name}`Polynomial.mulMod`, which does not need {lean}`g` monic. -/
 theorem mulModByMonic_eq_mulMod {K : Type*} [Field K] {g : K[X]} (hg : g.Monic) (p : K[X]) :
     mulModByMonic hg p = mulMod hg.ne_zero p := by
   ext1 q
   rw [Subtype.ext_iff, mulModByMonic_apply_coe, mulMod_apply_coe, modByMonic_eq_mod _ hg, mul_comm]
 
-/-- For monic `g`, the Sylvester map of `g` and `1`, namely `(u, v) ↦ g * v + u`, is a linear
-equivalence `R[X]_(g.natDegree) × R[X]_n ≃ₗ R[X]_(g.natDegree + n)`. Its inverse is division with
-remainder, `q ↦ (q %ₘ g, q /ₘ g)`. This is the general-monic analogue of Mathlib's
-`Polynomial.degreeLT.addLinearEquiv`, which is the case `g = X ^ m`. -/
+/-- For monic {lean}`g`, the Sylvester map of {lean}`g` and $`1`, namely
+$`(u, v) \mapsto g \cdot v + u`, is a linear equivalence
+{lean}`R[X]_(g.natDegree) × R[X]_n ≃ₗ[R] R[X]_(g.natDegree + n)`. Its inverse is division with
+remainder, $`q \mapsto (q \mathbin{\%_m} g, q \mathbin{/_m} g)`. This is the general-monic analogue
+of Mathlib's {name}`Polynomial.degreeLT.addLinearEquiv`, which is the case $`g = X^m`. -/
 def sylvesterEquivOne (hg : g.Monic) (n : ℕ) :
     (degreeLT R g.natDegree × degreeLT R n) ≃ₗ[R] degreeLT R (g.natDegree + n) :=
   ofBijective (sylvesterMap g 1 le_rfl (by simp)) <| by
@@ -149,7 +178,7 @@ theorem coe_sylvesterEquivOne_apply (hg : g.Monic) (n : ℕ)
       = g * (w.2 : R[X]) + (w.1 : R[X]) := by
   rw [← LinearEquiv.coe_toLinearMap, coe_sylvesterEquivOne, sylvesterMap_apply_coe, one_mul]
 
-/-- The first coordinate of the inverse of `sylvesterEquivOne` is `· %ₘ g`. -/
+/-- The first coordinate of the inverse of {name}`sylvesterEquivOne` is {lean}`(· %ₘ g)`. -/
 @[simp]
 theorem coe_sylvesterEquivOne_symm_fst (hg : g.Monic) (n : ℕ)
     (q : degreeLT R (g.natDegree + n)) :
@@ -161,7 +190,7 @@ theorem coe_sylvesterEquivOne_symm_fst (hg : g.Monic) (n : ℕ)
   rw [symm_apply_apply, coe_sylvesterEquivOne_apply, hg.modByMonic_mul_add,
     (modByMonic_eq_self_iff hg).mpr h]
 
-/-- The second coordinate of the inverse of `sylvesterEquivOne` is `· /ₘ g`. -/
+/-- The second coordinate of the inverse of {name}`sylvesterEquivOne` is {lean}`(· /ₘ g)`. -/
 @[simp]
 theorem coe_sylvesterEquivOne_symm_snd (hg : g.Monic) (n : ℕ)
     (q : degreeLT R (g.natDegree + n)) :
@@ -173,7 +202,8 @@ theorem coe_sylvesterEquivOne_symm_snd (hg : g.Monic) (n : ℕ)
   rw [symm_apply_apply, coe_sylvesterEquivOne_apply, hg.divByMonic_mul_add,
     (divByMonic_eq_zero_iff hg).mpr h, add_zero]
 
-/-- The block-triangular endomorphism `B = Ψ⁻¹ ∘ₗ S` of `R[X]_(g.natDegree) × R[X]_n`. -/
+/-- The block-triangular endomorphism $`B = \Psi^{-1} \circ_l S` of
+{lean}`R[X]_(g.natDegree) × R[X]_n`. -/
 def sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
     degreeLT R g.natDegree × degreeLT R n →ₗ[R] degreeLT R g.natDegree × degreeLT R n :=
   (sylvesterEquivOne hg n).symm.toLinearMap ∘ₗ sylvesterMap g p le_rfl hp
@@ -183,7 +213,7 @@ theorem sylvesterBlock_eq (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
       = (sylvesterEquivOne hg n).symm.toLinearMap ∘ₗ sylvesterMap g p le_rfl hp :=
   (rfl)
 
-/-- The first coordinate of `B (u, v)` is `(p * u) %ₘ g`. -/
+/-- The first coordinate of $`B(u, v)` is {lean}`(p * (u : R[X])) %ₘ g`. -/
 @[simp]
 theorem coe_sylvesterBlock_apply_fst (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
     (u : degreeLT R g.natDegree) (v : degreeLT R n) :
@@ -191,7 +221,7 @@ theorem coe_sylvesterBlock_apply_fst (hg : g.Monic) (p : R[X]) (hp : p.natDegree
   rw [sylvesterBlock_eq, comp_apply, LinearEquiv.coe_toLinearMap, coe_sylvesterEquivOne_symm_fst,
     sylvesterMap_apply_coe, hg.modByMonic_mul_add]
 
-/-- The second coordinate of `B (u, v)` is `v + (p * u) /ₘ g`. -/
+/-- The second coordinate of $`B(u, v)` is {lean}`(v : R[X]) + (p * (u : R[X])) /ₘ g`. -/
 @[simp]
 theorem coe_sylvesterBlock_apply_snd (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
     (u : degreeLT R g.natDegree) (v : degreeLT R n) :
@@ -200,7 +230,7 @@ theorem coe_sylvesterBlock_apply_snd (hg : g.Monic) (p : R[X]) (hp : p.natDegree
     sylvesterMap_apply_coe, hg.divByMonic_mul_add]
 
 open Matrix in
-/-- The determinant of the block-triangular map `B` is the determinant of its upper-left block. -/
+/-- The determinant of the block-triangular map $`B` is the determinant of its upper-left block. -/
 theorem det_sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
     LinearMap.det (sylvesterBlock hg p hp) = LinearMap.det (mulModByMonic hg p) := by
   set bm := degreeLT.basis R g.natDegree
@@ -237,12 +267,12 @@ namespace AdjoinRoot
 
 variable {R : Type*} [CommRing R] {g : R[X]}
 
-/-- For monic `g`, `AdjoinRoot.mk g` restricted to the polynomials of degree `< g.natDegree` is a
-linear equivalence onto `AdjoinRoot g`. Its inverse is Mathlib's `AdjoinRoot.modByMonicHom`,
-corestricted to `R[X]_(g.natDegree)`.
+/-- For monic {lean}`g`, {lean}`AdjoinRoot.mk g` restricted to the polynomials of degree less than
+{lean}`g.natDegree` is a linear equivalence onto {lean}`AdjoinRoot g`. Its inverse is Mathlib's
+{name}`AdjoinRoot.modByMonicHom`, corestricted to {lean}`R[X]_(g.natDegree)`.
 
-Not to be confused with `Polynomial.degreeLTEquiv`, which reads the same submodule off as its
-coefficient vector `Fin n → R`; the namespace says which target is meant. -/
+Not to be confused with {name}`Polynomial.degreeLTEquiv`, which reads the same submodule off as its
+coefficient vector {forward_lean}`Fin n → R`; the namespace says which target is meant. -/
 def degreeLTEquiv (hg : g.Monic) : degreeLT R g.natDegree ≃ₗ[R] AdjoinRoot g :=
   LinearEquiv.ofLinearMap ((mkₐ g).toLinearMap ∘ₗ (degreeLT R g.natDegree).subtype)
     ((modByMonicHom hg).codRestrict _ fun a ↦ by
@@ -263,23 +293,24 @@ theorem degreeLTEquiv_apply (hg : g.Monic) (q : degreeLT R g.natDegree) :
     degreeLTEquiv hg q = mk g (q : R[X]) :=
   (rfl)
 
-/-- The inverse of `degreeLTEquiv` is Mathlib's `AdjoinRoot.modByMonicHom`: it picks the
-representative of degree `< g.natDegree`. -/
+/-- The inverse of {name}`degreeLTEquiv` is Mathlib's {name}`AdjoinRoot.modByMonicHom`: it picks the
+representative of degree less than {lean}`g.natDegree`. -/
 @[simp]
 theorem coe_degreeLTEquiv_symm_apply (hg : g.Monic) (a : AdjoinRoot g) :
     (((degreeLTEquiv hg).symm a : degreeLT R g.natDegree) : R[X]) = modByMonicHom hg a :=
   (rfl)
 
-/-- The inverse of `degreeLTEquiv` sends the class of `q` to `q %ₘ g`. Deliberately not `@[simp]`:
-`coe_degreeLTEquiv_symm_apply` and Mathlib's `AdjoinRoot.modByMonicHom_mk` are both simp lemmas,
-so the simp set already normalises this left-hand side and tagging it too would put it out of
-simp-normal form. -/
+/-- The inverse of {name}`degreeLTEquiv` sends the class of {lean}`q` to {lean}`q %ₘ g`.
+Deliberately not {attr}`@[simp]`: {name}`coe_degreeLTEquiv_symm_apply` and Mathlib's
+{name}`AdjoinRoot.modByMonicHom_mk` are both simp lemmas, so the simp set already normalises this
+left-hand side and tagging it too would put it out of simp-normal form. -/
 theorem coe_degreeLTEquiv_symm_mk (hg : g.Monic) (q : R[X]) :
     (((degreeLTEquiv hg).symm (mk g q) : degreeLT R g.natDegree) : R[X]) = q %ₘ g := by
   rw [coe_degreeLTEquiv_symm_apply, modByMonicHom_mk hg]
 
-/-- The norm of `mk g p` is the determinant of multiplication by `p` on `R[X]_(g.natDegree)`,
-because `degreeLTEquiv hg` conjugates the latter into multiplication by `mk g p`. -/
+/-- The norm of {lean}`mk g p` is the determinant of multiplication by {lean}`p` on
+{lean}`R[X]_(g.natDegree)`, because {lean}`degreeLTEquiv hg` conjugates the latter into
+multiplication by {lean}`mk g p`. -/
 theorem norm_mk_eq_det_mulModByMonic (hg : g.Monic) (p : R[X]) :
     Algebra.norm R (mk g p) = LinearMap.det (mulModByMonic hg p) := by
   nontriviality R
@@ -292,9 +323,9 @@ theorem norm_mk_eq_det_mulModByMonic (hg : g.Monic) (p : R[X]) :
     LinearMap.mul_apply']
   rw [← modByMonicHom_mk hg, mk_leftInverse hg, map_mul]
 
-/-- **The norm on `AdjoinRoot g` is a resultant.** For monic `g`, the norm of `AdjoinRoot.mk g p`
-over the base ring is the resultant of `g` and `p`. Equivalently, it is the product of the values
-of `p` at the roots of `g`. -/
+/-- *The norm on {lean}`AdjoinRoot g` is a resultant.* For monic {lean}`g`, the norm of
+{lean}`AdjoinRoot.mk g p` over the base ring is the resultant of {lean}`g` and {lean}`p`.
+Equivalently, it is the product of the values of {lean}`p` at the roots of {lean}`g`. -/
 theorem norm_mk_eq_resultant (hg : g.Monic) (p : R[X]) :
     Algebra.norm R (mk g p) = g.resultant p g.natDegree p.natDegree := by
   nontriviality R
@@ -316,18 +347,18 @@ theorem norm_mk_eq_resultant (hg : g.Monic) (p : R[X]) :
     Matrix.det_mul, toMatrix_sylvesterMap' g 1 le_rfl (by simp), ← resultant,
     resultant_one_right, hg.coeff_natDegree, one_pow, one_mul]
 
-/-- **The norm on `AdjoinRoot g` is a resultant at any degree bound.** For monic `g`, the norm of
-`AdjoinRoot.mk g p` is the resultant of `g` and `p` read at any degree bound `n ≥ p.natDegree`:
-raising the bound multiplies the resultant by a power of the leading coefficient of `g`, which is
-`1`. -/
+/-- *The norm on {lean}`AdjoinRoot g` is a resultant at any degree bound.* For monic {lean}`g`, the
+norm of {lean}`AdjoinRoot.mk g p` is the resultant of {lean}`g` and {lean}`p` read at any degree
+bound {lean}`n ≥ p.natDegree`: raising the bound multiplies the resultant by a power of the leading
+coefficient of {lean}`g`, which is $`1`. -/
 theorem norm_mk_eq_resultant_of_natDegree_le (hg : g.Monic) {p : R[X]} {n : ℕ}
     (hp : p.natDegree ≤ n) : Algebra.norm R (mk g p) = g.resultant p g.natDegree n := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hp
   rw [resultant_add_right_deg _ _ _ _ _ le_rfl, hg.coeff_natDegree, one_pow, one_mul,
     norm_mk_eq_resultant hg]
 
-/-- For a monic `g`, if `p` lies in the ideal `(g, q)`, the resultant of `g` and `q` divides the
-resultant of `g` and `p`. -/
+/-- For a monic {lean}`g`, if {lean}`p` lies in the ideal $`(g, q)`, the resultant of {lean}`g` and
+{lean}`q` divides the resultant of {lean}`g` and {lean}`p`. -/
 theorem _root_.Polynomial.Monic.resultant_dvd_resultant_of_mem_span (hg : g.Monic) {p q : R[X]}
     (h : p ∈ Ideal.span {g, q}) : g.resultant q ∣ g.resultant p := by
   -- Modulo `g`, `p` is a multiple of `q`, and the norm is multiplicative.
@@ -336,10 +367,10 @@ theorem _root_.Polynomial.Monic.resultant_dvd_resultant_of_mem_span (hg : g.Moni
   simp only [map_add, map_mul, mk_self, mul_zero, zero_add]
   exact dvd_mul_left _ _
 
-/-- **The norm on `AdjoinRoot g` for a split `g`.** If `g = ∏ i, (X - C (r i))` is a product of
-linear factors, then the norm of `AdjoinRoot.mk g p` is the product of the values of `p` at the
-roots `r i`. No hypothesis on the base ring is needed: the roots may repeat, and the ring may have
-zero divisors. -/
+/-- *The norm on {lean}`AdjoinRoot g` for a split {lean}`g`.* If {lean}`g = ∏ i, (X - C (r i))` is a
+product of linear factors, then the norm of {lean}`AdjoinRoot.mk g p` is the product of the values
+of {lean}`p` at the roots $`r(i)`. No hypothesis on the base ring is needed: the roots may repeat,
+and the ring may have zero divisors. -/
 theorem norm_mk_eq_prod_eval {ι : Type*} [Fintype ι] {r : ι → R} (hg : g = ∏ i, (X - C (r i)))
     (p : R[X]) : Algebra.norm R (mk g p) = ∏ i, p.eval (r i) := by
   nontriviality R
@@ -349,12 +380,13 @@ theorem norm_mk_eq_prod_eval {ι : Type*} [Fintype ι] {r : ι → R} (hg : g = 
   refine Finset.prod_congr rfl fun i _ ↦ ?_
   rw [natDegree_X_sub_C, resultant_X_sub_C_left _ _ _ le_rfl]
 
-/-- **The norm of `x - θ` is `g x`.** Here `θ` is `root g`, the image of `X` in `AdjoinRoot g`,
-and `of g x` is the image of `x`, so the left-hand side is the norm of `x - θ`.
+/-- *The norm of $`x - \theta` is $`g(x)`.* Here $`\theta` is {lean}`root g`, the image of {name}`X`
+in {lean}`AdjoinRoot g`, and {lean}`of g x` is the image of {lean}`x`, so the left-hand side is the
+norm of $`x - \theta`.
 
-Stated in this form rather than as `Algebra.norm R (mk g (C x - X))` because that is what `simp`
-normalises to: `mk` is a ring hom and `mk_C`, `mk_X` are `rfl`, so the `mk` spelling rewrites away
-before any lemma stated in it can match. -/
+Stated in this form rather than as {lean}`Algebra.norm R (mk g (C x - X))` because that is what
+{tactic}`simp` normalises to: {name}`mk` is a ring hom and {name}`mk_C`, {name}`mk_X` are
+{name}`rfl`, so the {name}`mk` spelling rewrites away before any lemma stated in it can match. -/
 @[simp]
 theorem norm_algebraMap_sub_root (hg : g.Monic) (x : R) :
     Algebra.norm R (of g x - root g) = g.eval x := by
@@ -362,22 +394,25 @@ theorem norm_algebraMap_sub_root (hg : g.Monic) (x : R) :
   have h : of g x - root g = mk g (C x - X) := by simp
   rw [h, norm_mk_eq_resultant hg, natDegree_C_sub_X, resultant_C_sub_X_right _ _ _ le_rfl]
 
-/-- **At a root the corrected representative has square norm.** If `g = q * (X - C x)` with `q`
-monic, then `x - θ` is a zero divisor in `AdjoinRoot g`, and the corrected representative
-`x - θ + q θ` that replaces it has norm `(q.eval x) ^ 2`.
+/-- *At a root the corrected representative has square norm.* If {lean}`g = q * (X - C x)` with
+{lean}`q` monic, then $`x - \theta` is a zero divisor in {lean}`AdjoinRoot g`, and the corrected
+representative $`x - \theta + q \theta` that replaces it has norm {lean}`(q.eval x) ^ 2`.
 
-Deliberately **not** `@[simp]`, unlike `norm_algebraMap_sub_root`: `g`, `q` and `x` are all fixed
-by the left-hand side, so `hgq : g = q * (X - C x)` and `hq : q.Monic` become rigid side goals
-that the default discharger would have to prove. At the shape this targets they are
-`f_eq_mul_of_eval_eq_zero hx` — which needs a hypothesis not visible to `simp` — and the untagged
-`monic_fCofactor`. Use it by explicit `rw`.
+Deliberately *not* {attr}`@[simp]`, unlike {name}`norm_algebraMap_sub_root`: {lean}`g`, {lean}`q`
+and {lean}`x` are all fixed by the left-hand side, so {lean}`hgq : g = q * (X - C x)` and
+{lean}`hq : q.Monic` become rigid side goals that the default discharger would have to prove. At the
+shape this targets they are the factorisation of the curve's polynomial at a root, obtained from a
+root hypothesis — which needs a hypothesis not visible to {tactic}`simp` — and the untagged
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT")}`WeierstrassCurve.monic_fCofactor`.
+Use it by explicit {tactic}`rw`.
 
-For `2 ≤ q.natDegree` the factorization splits the resultant into two factors, each equal to
-`q.eval x`: against `X - C x` the corrected representative is evaluated at `x`, and against `q`
-the added multiple of `q` drops out, leaving a resultant with `C x - X`. Below that degree the
-resultant bookkeeping does not apply and the representative is a scalar instead: at
-`q.natDegree = 1` the `X` terms cancel and it is `C (q.eval x)` in an algebra of rank `2`, and at
-`q.natDegree = 0` it is `1`, as is `q.eval x`. -/
+For {lean}`2 ≤ q.natDegree` the factorization splits the resultant into two factors, each equal to
+{lean}`q.eval x`: against {lean}`X - C x` the corrected representative is evaluated at {lean}`x`,
+and against {lean}`q` the added multiple of {lean}`q` drops out, leaving a resultant with
+{lean}`C x - X`. Below that degree the resultant bookkeeping does not apply and the representative
+is a scalar instead: at {lean}`q.natDegree = 1` the {name}`X` terms cancel and it is
+{lean}`C (q.eval x)` in an algebra of rank $`2`, and at {lean}`q.natDegree = 0` it is $`1`, as is
+{lean}`q.eval x`. -/
 theorem norm_mk_C_sub_X_add {q : R[X]} {x : R} (hq : q.Monic) (hgq : g = q * (X - C x)) :
     Algebra.norm R (mk g (C x - X + q)) = q.eval x ^ 2 := by
   nontriviality R

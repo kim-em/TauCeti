@@ -8,37 +8,42 @@ module
 public import TauCeti.RingTheory.PowerSeries.EvalAt
 public import TauCeti.RingTheory.PowerSeries.HasseDeriv.GaussNorm
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of Hasse derivatives of restricted power series
 
-Over a complete ultrametric normed commutative ring `R`, a series `q` restricted at a radius `c`
-and all its Hasse derivatives `D⁽ᵗ⁾ q` can be evaluated at every point `b` with `‖b‖ ≤ c` of a
-complete ultrametric normed `R`-algebra, and evaluation is a ring homomorphism on restricted
-series. Evaluating the formal Leibniz rule `PowerSeries.hasseDeriv_succ_X_sub_C_mul` therefore
+Over a complete ultrametric normed commutative ring $`R`, a series $`q` restricted at a radius $`c`
+and all its Hasse derivatives $`D^{(t)} q` can be evaluated at every point $`b` with $`\|b\| \le c`
+of a complete ultrametric normed $`R`-algebra, and evaluation is a ring homomorphism on restricted
+series. Evaluating the formal Leibniz rule {name}`PowerSeries.hasseDeriv_succ_X_sub_C_mul` therefore
 gives
 
-```text
+```
 (D⁽ᵗ⁺¹⁾ ((X - a) * q))(b) = (b - a) * (D⁽ᵗ⁺¹⁾ q)(b) + (D⁽ᵗ⁾ q)(b).
 ```
 
-This is how vanishing conditions on the Hasse derivatives of `(X - a) * q` pass to `q`, as in the
-Schwarz lemma `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod`. Evaluating the
-composition rule `D⁽ᵗ⁾ ∘ D⁽ᵏ⁾ = (t + k).choose t • D⁽ᵗ⁺ᵏ⁾` likewise shows that `D⁽ᵏ⁾ q` vanishes to
-order `T - k` wherever `q` vanishes to order `T`.
+This is how vanishing conditions on the Hasse derivatives of $`(X - a) \cdot q` pass to $`q`, as in
+the Schwarz lemma
+{name (scope := "TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz")}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod`.
+Evaluating the composition rule $`D^{(t)} \circ D^{(k)} = \binom{t + k}{t} \cdot D^{(t+k)}` likewise
+shows that $`D^{(k)} q` vanishes to order $`T - k` wherever $`q` vanishes to order $`T`.
 
-The values of Hasse derivatives are also controlled by the coefficients of `q`: if `ε ≥ 0` bounds
-the weighted coefficient norms `‖qₖ‖ cᵏ` in every degree `k ≥ n`, then `‖(D⁽ⁿ⁾ q)(a)‖ cⁿ ≤ ε` at
-every `a` with `‖a‖ ≤ c`. This needs neither completeness nor `‖1‖ = 1`.
+The values of Hasse derivatives are also controlled by the coefficients of $`q`: if
+$`\varepsilon \ge 0` bounds the weighted coefficient norms $`\|q_k\| c^k` in every degree
+$`k \ge n`, then $`\|(D^{(n)} q)(a)\| c^n \le \varepsilon` at every $`a` with $`\|a\| \le c`. This
+needs neither completeness nor $`\|1\| = 1`.
 
 ## Main results
 
-* `PowerSeries.norm_evalAt_hasseDeriv_mul_pow_le_of_forall`: a bound on the weighted coefficients
-  of `q` in degrees `≥ n` bounds `‖(D⁽ⁿ⁾ q)(a)‖ cⁿ`.
-* `PowerSeries.IsRestricted.evalAt_hasseDeriv_succ_X_sub_C_mul`: the evaluated Leibniz rule for
-  `(X - a) * q`.
-* `PowerSeries.IsRestricted.evalAt_hasseDeriv_hasseDeriv`: the evaluated composition rule
-  `(D⁽ᵗ⁾ (D⁽ᵏ⁾ q))(b) = (t + k).choose t • (D⁽ᵗ⁺ᵏ⁾ q)(b)`.
+* {forward}`PowerSeries.norm_evalAt_hasseDeriv_mul_pow_le_of_forall`: a bound on the weighted
+  coefficients of $`q` in degrees $`\ge n` bounds $`\|(D^{(n)} q)(a)\| c^n`.
+* {forward}`PowerSeries.IsRestricted.evalAt_hasseDeriv_succ_X_sub_C_mul`: the evaluated Leibniz rule
+  for $`(X - a) \cdot q`.
+* {forward}`PowerSeries.IsRestricted.evalAt_hasseDeriv_hasseDeriv`: the evaluated composition rule
+  $`(D^{(t)} (D^{(k)} q))(b) = \binom{t + k}{t} \cdot (D^{(t+k)} q)(b)`.
 -/
 
 public section
@@ -51,8 +56,9 @@ section Bound
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : ℝ} {q : R⟦X⟧} {a : R}
 
-/-- If `ε` bounds the weighted coefficient norms `‖qₖ‖ cᵏ` of `q` in every degree `k ≥ n`,
-then it bounds `‖(D⁽ⁿ⁾ q)(a)‖ cⁿ` at every point `a` with `‖a‖ ≤ c`. -/
+/-- If {lean}`ε` bounds the weighted coefficient norms $`\|q_k\| c^k` of {lean}`q` in every degree
+$`k \ge n`, then it bounds $`\|(D^{(n)} q)(a)\| c^n` at every point {lean}`a` with $`\|a\| \le c`.
+-/
 theorem norm_evalAt_hasseDeriv_mul_pow_le_of_forall (ha : ‖a‖ ≤ c)
     {ε : ℝ} (n : ℕ) (h : ∀ m, ‖coeff (m + n) q‖ * c ^ (m + n) ≤ ε) :
     ‖(hasseDeriv n q).evalAt a‖ * c ^ n ≤ ε := by
@@ -80,9 +86,9 @@ end Bound
 variable {R A : Type*} [NormedCommRing R] [IsUltrametricDist R] [NormedRing A] [Algebra R A]
   [IsBoundedSMul R A] [IsUltrametricDist A] [CompleteSpace A] {c : ℝ} {q : R⟦X⟧}
 
-/-- **Evaluated Leibniz rule for `(X - a) * q`.** At a point `b` with `‖b‖ ≤ c`, the Hasse
-derivative of order `t + 1` of `(X - a) * q`, for `q` restricted at `c`, takes the value
-`(b - a) * (D⁽ᵗ⁺¹⁾ q)(b) + (D⁽ᵗ⁾ q)(b)`. -/
+/-- *Evaluated Leibniz rule for $`(X - a) \cdot q`.* At a point {lean}`b` with $`\|b\| \le c`, the
+Hasse derivative of order $`t + 1` of $`(X - a) \cdot q`, for {lean}`q` restricted at {lean}`c`,
+takes the value $`(b - a) \cdot (D^{(t+1)}(q))(b) + (D^{(t)}(q))(b)`. -/
 theorem IsRestricted.evalAt_hasseDeriv_succ_X_sub_C_mul (hq : q.IsRestricted c) (a : R) {b : A}
     (hb : ‖b‖ ≤ c) (t : ℕ) :
     (PowerSeries.hasseDeriv (t + 1) ((X - C a) * q)).evalAt b =
@@ -92,9 +98,10 @@ theorem IsRestricted.evalAt_hasseDeriv_succ_X_sub_C_mul (hq : q.IsRestricted c) 
   rw [hasseDeriv_succ_X_sub_C_mul, IsRestricted.evalAt_add (hX.mul (hq.hasseDeriv _))
     (hq.hasseDeriv _) hb, hX.evalAt_mul (hq.hasseDeriv _) hb, evalAt_X_sub_C]
 
-/-- **Evaluated composition of Hasse derivatives.** At a point `b` with `‖b‖ ≤ c`, for `q`
-restricted at `c`, `(D⁽ᵗ⁾ (D⁽ᵏ⁾ q))(b) = (t + k).choose t • (D⁽ᵗ⁺ᵏ⁾ q)(b)`. In particular, if `q`
-vanishes at `b` to order `T`, then `D⁽ᵏ⁾ q` vanishes at `b` to order `T - k`. -/
+/-- *Evaluated composition of Hasse derivatives.* At a point {lean}`b` with $`\|b\| \le c`, for
+{lean}`q` restricted at {lean}`c`,
+$`(D^{(t)} (D^{(k)} q))(b) = \binom{t + k}{t} \cdot (D^{(t+k)} q)(b)`. In particular, if {lean}`q`
+vanishes at {lean}`b` to order $`T`, then $`D^{(k)} q` vanishes at {lean}`b` to order $`T - k`. -/
 theorem IsRestricted.evalAt_hasseDeriv_hasseDeriv (hq : q.IsRestricted c) {b : A} (hb : ‖b‖ ≤ c)
     (t k : ℕ) :
     (PowerSeries.hasseDeriv t (PowerSeries.hasseDeriv k q)).evalAt b =

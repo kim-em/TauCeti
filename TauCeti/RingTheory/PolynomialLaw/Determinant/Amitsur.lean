@@ -8,36 +8,39 @@ module
 public import TauCeti.RingTheory.PolynomialLaw.Determinant
 public import TauCeti.RingTheory.Polynomial.Truncated.Basic
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order-two Amitsur expansion
 
-`TauCeti.Determinant.coeff_two_rid_toFun_one_add_tmul_add_tmul` gives the
-order-two mixed characteristic coefficient for two summands after scalar extension.
-It uses `TauCeti.Determinant.coeff_rid_toFun_of_truncated_factorization` to apply
-the determinant to the three elementary factors modulo `X^3`, using
-`Determinant.rid_toFun_tmul_add_one` on each factor.
-This is the two-letter, total-degree-two case of
-[Chenevier, equations (1.4)–(1.5)](https://arxiv.org/abs/0809.0415).
+{forward}`TauCeti.Determinant.coeff_two_rid_toFun_one_add_tmul_add_tmul` gives the order-two mixed
+characteristic coefficient for two summands after scalar extension. It uses
+{forward}`TauCeti.Determinant.coeff_rid_toFun_of_truncated_factorization` to apply the determinant
+to the three elementary factors modulo $`X^3`, using
+{name (full := TauCeti.Determinant.rid_toFun_tmul_add_one)}`Determinant.rid_toFun_tmul_add_one` on
+each factor. This is the two-letter, total-degree-two case of [Chenevier, equations
+(1.4)–(1.5)](https://arxiv.org/abs/0809.0415).
 
-`TauCeti.Determinant.charCoeff_two_smul_add_smul` expresses this as a formula
-for `Determinant.charCoeff 2` on a weighted sum.
+{forward}`TauCeti.Determinant.charCoeff_two_smul_add_smul` expresses this as a formula
+for {name}`TauCeti.Determinant.charCoeff` at index $`2` on a weighted sum.
 -/
 
 public section
 
 open TensorProduct Polynomial
 
-/-- In the ordered product of `u + 1` and `v + 1`, the right factor `-(u * v) + 1`
-cancels the mixed term when both `u` and `v` annihilate `u * v` on the left. -/
+/-- In the ordered product of $`u + 1` and $`v + 1`, the right factor $`-(u \cdot v) + 1`
+cancels the mixed term when both {lean}`u` and {lean}`v` annihilate $`u \cdot v` on the left. -/
 private theorem mul_add_one_mul_add_one_mul_neg_mul_add_one_of_mul_eq_zero
     {T : Type*} [Ring T] {u v : T} (hu : u * (u * v) = 0) (hv : v * (u * v) = 0) :
     (u + 1) * (v + 1) * (-(u * v) + 1) = 1 + u + v := by
   simp only [mul_add, add_mul, one_mul, mul_one, mul_neg, mul_assoc, hu, hv, mul_zero]
   abel
 
-/-- For a scalar `p` with `p ^ 3 = 0`, the ordered elementary tensor factors
-with scalar weights `a * p`, `b * p`, and `-(a * b * p ^ 2)` multiply to the
+/-- For a scalar {lean}`p` with $`p^3 = 0`, the ordered elementary tensor factors
+with scalar weights $`a \cdot p`, $`b \cdot p`, and $`-(a \cdot b \cdot p^2)` multiply to the
 linear truncation of the two-summand expression. -/
 private theorem tmul_add_one_mul_tmul_add_one_mul_tmul_add_one_of_cube_eq_zero
     {A : Type*} [CommSemiring A] {R : Type*} [Semiring R] [Algebra A R]
@@ -59,10 +62,11 @@ private theorem tmul_add_one_mul_tmul_add_one_mul_tmul_add_one_of_cube_eq_zero
 namespace TauCeti.Determinant
 
 
-/-- If `z` reduces modulo `X^(k+1)` to the ordered product of the elementary factors
-`p ⊗ₜ x + 1` from `factors`, then the `k`-th coefficient of `D(z)` is the corresponding
-coefficient of the product of the characteristic-coefficient polynomials of those factors.
-This is the determinant and coefficient-extraction step in Chenevier's Amitsur expansion. -/
+/-- If {lean}`z` reduces modulo $`X^{k+1}` to the ordered product of the elementary factors
+$`p \otimes x + 1` from {lean}`factors`, then the {lean}`k`-th coefficient of $`D(z)` is the
+corresponding coefficient of the product of the characteristic-coefficient polynomials of those
+factors. This is the determinant and coefficient-extraction step in Chenevier's Amitsur expansion.
+-/
 theorem coeff_rid_toFun_of_truncated_factorization
     {A : Type*} [CommSemiring A] {R : Type*} [Semiring R] [Algebra A R]
     {S : Type*} [CommRing S] [Algebra A S] {d k : ℕ} (D : Determinant A R d)
@@ -98,8 +102,8 @@ theorem coeff_rid_toFun_of_truncated_factorization
     IsScalarTower.algebraMap_apply A S S[X], Polynomial.algebraMap_apply,
     Algebra.algebraMap_self_apply]
 
-/-- For a factor with parameter `C s * X ^ e` and `0 < e`, its characteristic-coefficient
-polynomial has coefficient `Λᵢ(x) * s ^ i` at `k = e * i`, and zero otherwise. -/
+/-- For a factor with parameter {lean}`C s * X ^ e` and $`0 < e`, its characteristic-coefficient
+polynomial has coefficient $`\Lambda_i(x) \cdot s^i` at $`k = e \cdot i`, and zero otherwise. -/
 theorem coeff_charCoeff_sum_C_mul_X_pow
     {A : Type*} [CommSemiring A] {R : Type*} [Semiring R] [Algebra A R]
     {S : Type*} [CommSemiring S] [Algebra A S] {d : ℕ} (D : Determinant A R d)
@@ -125,7 +129,7 @@ theorem coeff_charCoeff_sum_C_mul_X_pow
     exact Finset.sum_eq_zero fun i _ ↦ ite_eq_right fun h ↦ hk ⟨i, h⟩
 
 /-- The order-two mixed Amitsur identity for two summands, with weights in any
-commutative coefficient ring `S`. The two letters contribute the unmixed terms and
+commutative coefficient ring {lean}`S`. The two letters contribute the unmixed terms and
 the trace product, and the primitive word of length two contributes the negative trace. -/
 theorem coeff_two_rid_toFun_one_add_tmul_add_tmul
     {A : Type*} [CommSemiring A] {R : Type*} [Semiring R] [Algebra A R]
@@ -166,7 +170,7 @@ theorem coeff_two_rid_toFun_one_add_tmul_add_tmul
     _root_.map_one]
   ring
 
-/-- The two-input quadratic Amitsur formula for `D.charCoeff 2` over a commutative
+/-- The two-input quadratic Amitsur formula for {lean}`D.charCoeff 2` over a commutative
 ring, with no restriction on the determinant degree. The mixed term is the product of
 the traces minus the trace of the ordered product (Chenevier, equations (1.4)–(1.5)). -/
 theorem charCoeff_two_smul_add_smul

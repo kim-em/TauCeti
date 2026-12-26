@@ -12,11 +12,13 @@ import TauCeti.RingTheory.HahnSeries.PowerSeries
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 
+set_option doc.verso true
+
 /-!
 # Transcendence of the formal exponential
 
 Over a commutative ℚ-algebra, a polynomial relation for the formal exponential over
-`R[X]` would be a sum of terms `pᵢ(X) exp(iX)`. These terms lie in distinct generalized
+$`R[X]` would be a sum of terms $`p_i(X) \exp(iX)`. These terms lie in distinct generalized
 eigenspaces of formal differentiation, so they vanish separately. Passing to Laurent series
 over a field gives transcendence over the rational function field by clearing denominators.
 -/

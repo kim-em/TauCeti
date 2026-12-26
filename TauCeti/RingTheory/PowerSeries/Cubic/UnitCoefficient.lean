@@ -13,22 +13,28 @@ import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.SubringCoeff
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # The unit coefficient of the translated cubic coordinate
 
-For the invariant-differential parametrisation of `y² + axy = x³ + x`, integrality
-of the `y`-coordinate through degree `p` forces the degree `p - 1` coefficient of `x`
-to be a unit at residue characteristic `p > 2`. This is the coefficient that detects
+For the invariant-differential parametrisation of $`y^2 + axy = x^3 + x`, integrality
+of the $`y`-coordinate through degree $`p` forces the degree $`p - 1` coefficient of $`x`
+to be a unit at residue characteristic $`p > 2`. This is the coefficient that detects
 whether the leading term of the inert-prime theta exponent is a unit. The second derivative
-of each power of `x` yields a three-term recurrence after reduction. Its last term, the
-leading coefficient of `x^((p - 1) / 2)`, is `1`, so the recurrence cannot start at zero.
+of each power of $`x` yields a three-term recurrence after reduction. Its last term, the
+leading coefficient of $`x^{(p - 1) / 2}`, is $`1`, so the recurrence cannot start at zero.
 
 Adapted from Tau Ceti PR #50875 by sqrt-of-2.
 
-This is the coefficient argument of `New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`
-in `New/Derivatives/FormalGroup/FrobeniusCongruence` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`
+This is the coefficient argument of
+[New.CMLattice.norm\_coeff\_taylorVia\_translatedX\_eq\_one][grhlean-FrobeniusCongruence-416] in
+[New/Derivatives/FormalGroup/FrobeniusCongruence](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/FormalGroup/FrobeniusCongruence.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-FrobeniusCongruence-416]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean#L416
 -/
 
 public section
@@ -148,9 +154,10 @@ private theorem isUnit_coeff_sub_one_of_cubic_jet {R S : Type*} [CommRing R] [Is
   apply (IsLocalRing.residue_ne_zero_iff_isUnit _).mp
   simpa only [b, pow_one] using cubic_recurrence_ne_zero hp hm hb₀ hbₘ hrec
 
-/-- The degree `p - 1` coefficient of the `x`-coordinate of the normalized cubic is the
-image of a unit of `R` if the `y`-coordinate is integral through degree `p`. The differential
-equation normalizes the parameter at `(0, 0)` with respect to the invariant differential. -/
+/-- The degree $`p - 1` coefficient of the {lean}`x`-coordinate of the normalized cubic is the image
+of a unit of {lean}`R` if the {lean}`y`-coordinate is integral through degree {lean}`p`. The
+differential equation normalizes the parameter at $`(0, 0)` with respect to the invariant
+differential. -/
 theorem _root_.RingHom.exists_unit_map_eq_coeff_sub_one_of_cubic_series {R S : Type*}
     [CommRing R] [IsLocalRing R] [CommRing S] {p : ℕ} [CharP (IsLocalRing.ResidueField R) p]
     (f : R →+* S) (hf : Function.Injective f) (hp : 2 < p) {a : R} {x y : S⟦X⟧}

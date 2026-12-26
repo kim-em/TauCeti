@@ -18,55 +18,66 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.Data.Nat.Factorial.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi polynomials
 
-This file defines the Jacobi polynomials `Pₙ^{(α,β)}` over a commutative `ℚ`-algebra `R`, with
-the parameters `α β : R`, by the explicit sum (DLMF 18.5.8)
+This file defines the Jacobi polynomials $`P_n^{(\alpha,\beta)}` over a commutative
+$`\mathbb{Q}`-algebra $`R`, with the parameters $`\alpha \beta : R`, by the explicit sum (DLMF
+18.5.8)
 
-  `Pₙ^{(α,β)} = 2⁻ⁿ ∑ k ≤ n, (n+β choose n-k) (n+α choose k) (X - 1)^{n-k} (X + 1)^k`,
+  $`P_n^{(\alpha,\beta)} = 2^{-n} \sum_{k \le n} \binom{n+\beta}{n-k} \binom{n+\alpha}{k} (X - 1)^{n-k} (X + 1)^k`,
 
 where the generalized binomial coefficients are written with rising factorials,
-`(n+β choose n-k) = (β + k + 1)_{n-k} / (n-k)!` and `(n+α choose k) = (α + n - k + 1)_k / k!`.
-The rational factors act through `Algebra ℚ R`, so no division in `R` is needed, and `ℝ` and `ℂ`
-are instances rather than special cases. The parameter `β` travels with `X - 1` and `α` with
-`X + 1`; this pairing is the classical one, under which `Pₙ^{(α,β)}(1) = (α + 1)_n / n!`.
+$`\binom{n+\beta}{n-k} = (\beta + k + 1)_{n-k} / (n-k)!` and
+$`\binom{n+\alpha}{k} = (\alpha + n - k + 1)_k / k!`. The rational factors act through a
+$`\mathbb{Q}`-algebra structure on $`R` ({name}`Algebra`), so no division in $`R` is needed, and
+$`\mathbb{R}` and $`\mathbb{C}` are instances rather than special cases. The parameter $`\beta`
+travels with $`X - 1` and $`\alpha` with $`X + 1`; this pairing is the classical one, under which
+$`P_n^{(\alpha,\beta)}(1) = (\alpha + 1)_n / n!`.
 
-The Jacobi polynomials are the orthogonal polynomials for the weight `(1 - x)^α (1 + x)^β` on
-`(-1, 1)`; up to normalization, Legendre (`α = β = 0`), Chebyshev (`α = β = -1/2`) and
-Gegenbauer polynomials are specializations. This file develops the algebraic facts that the
-orthogonality theory consumes.
+The Jacobi polynomials are the orthogonal polynomials for the weight
+$`(1 - x)^{\alpha} (1 + x)^{\beta}` on $`(-1, 1)`; up to normalization, Legendre
+($`\alpha = \beta = 0`), Chebyshev ($`\alpha = \beta = -1/2`) and Gegenbauer polynomials are
+specializations. This file develops the algebraic facts that the orthogonality theory consumes.
 
 ## Main definitions and results
 
-* `Polynomial.jacobiCoeff α β i k`: the coefficient of `(X - 1)^i (X + 1)^k` in `2ⁿ Pₙ^{(α,β)}`,
-  `i + k = n`, with the formula `Polynomial.jacobiCoeff_def`, the symmetry
-  `Polynomial.jacobiCoeff_swap` and the values `Polynomial.jacobiCoeff_zero_fst`,
-  `Polynomial.jacobiCoeff_zero_snd` when one index is `0`.
-  `Polynomial.jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_snd` and
-  `Polynomial.jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_fst` relate the coefficients at the
-  parameters `(α + 1, β + 1)` to those at `(α, β)` with `k`, respectively `i`, raised by one;
-  identities between Jacobi polynomials of neighbouring indices and parameters reduce to them.
-* `Polynomial.jacobi α β n`: the Jacobi polynomial `Pₙ^{(α,β)}`, with the defining sum
-  `Polynomial.jacobi_def`.
-* `Polynomial.coeff_jacobi_self`: the coefficient of `X^n` is `(n + α + β + 1)_n / (2ⁿ n!)`,
-  by the Chu–Vandermonde identity `Ring.descPochhammer_smeval_add`.
-* `Polynomial.degree_jacobi`: `Pₙ^{(α,β)}` has degree `n` as soon as `(n + α + β + 1)_n ≠ 0`, and
-  `Polynomial.degree_jacobi_real`: over `ℝ` this holds for all `n` when `-2 < α + β`, which
-  covers the orthogonality range `-1 < α`, `-1 < β`, because then `(n + α + β + 1)_n ≠ 0`
-  (`Polynomial.ascPochhammer_smeval_ne_zero_of_neg_two_lt_add`); then also the leading
-  coefficient is nonzero, `Polynomial.leadingCoeff_jacobi_ne_zero_real`.
-* `Polynomial.jacobi_comp_neg_X`: the reflection symmetry `Pₙ^{(α,β)}(-X) = (-1)ⁿ Pₙ^{(β,α)}(X)`.
-* `Polynomial.eval_one_jacobi`, `Polynomial.eval_neg_one_jacobi`: the values at `±1`.
-* `Polynomial.eval_one_add_two_mul_jacobi`: the expansion about `1`,
-  `Pₙ^{(α,β)}(1 + 2u) = ∑ i ≤ n, jacobiCoeff α β i (n - i) uⁱ (1 + u)ⁿ⁻ⁱ`.
+* {forward}`Polynomial.jacobiCoeff` α β i k: the coefficient of $`(X - 1)^i (X + 1)^k` in
+  $`2^n P_n^{(\alpha,\beta)}`, $`i + k = n`, with the formula {forward}`Polynomial.jacobiCoeff_def`,
+  the symmetry {forward}`Polynomial.jacobiCoeff_swap` and the values
+  {forward}`Polynomial.jacobiCoeff_zero_fst`, {forward}`Polynomial.jacobiCoeff_zero_snd` when one
+  index is $`0`. {forward}`Polynomial.jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_snd` and
+  {forward}`Polynomial.jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_fst` relate the coefficients at the
+  parameters $`(\alpha + 1, \beta + 1)` to those at $`(\alpha, \beta)` with $`k`, respectively $`i`,
+  raised by one; identities between Jacobi polynomials of neighbouring indices and parameters reduce
+  to them.
+* {forward}`Polynomial.jacobi` α β n: the Jacobi polynomial $`P_n^{(\alpha,\beta)}`, with the
+  defining sum {forward}`Polynomial.jacobi_def`.
+* {forward}`Polynomial.coeff_jacobi_self`: the coefficient of $`X^n` is
+  $`(n + \alpha + \beta + 1)_n / (2^n n!)`, by the Chu–Vandermonde identity
+  {name}`Ring.descPochhammer_smeval_add`.
+* {forward}`Polynomial.degree_jacobi`: $`P_n^{(\alpha,\beta)}` has degree $`n` as soon as
+  $`(n + \alpha + \beta + 1)_n \ne 0`, and {forward}`Polynomial.degree_jacobi_real`: over
+  $`\mathbb{R}` this holds for all $`n` when $`-2 < \alpha + \beta`, which covers the orthogonality
+  range $`-1 < \alpha`, $`-1 < \beta`, because then $`(n + \alpha + \beta + 1)_n \ne 0`
+  ({forward}`Polynomial.ascPochhammer_smeval_ne_zero_of_neg_two_lt_add`); then also the leading
+  coefficient is nonzero, {forward}`Polynomial.leadingCoeff_jacobi_ne_zero_real`.
+* {forward}`Polynomial.jacobi_comp_neg_X`: the reflection symmetry
+  $`P_n^{(\alpha,\beta)}(-X) = (-1)^n P_n^{(\beta,\alpha)}(X)`.
+* {forward}`Polynomial.eval_one_jacobi`, {forward}`Polynomial.eval_neg_one_jacobi`: the values at
+  $`\pm1`.
+* {forward}`Polynomial.eval_one_add_two_mul_jacobi`: the expansion about $`1`,
+  $`P_n^{(\alpha,\beta)}(1 + 2u) = \sum_{i \le n} \operatorname{jacobiCoeff}(\alpha, \beta, i, n - i)\, u^i (1 + u)^{n-i}`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, <https://dlmf.nist.gov/18>: 18.5.8,
+* DLMF, _NIST Digital Library of Mathematical Functions_, {url}`https://dlmf.nist.gov/18`: 18.5.8,
   Tables 18.3.1 and 18.6.1.
-* G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23, Chapter IV.
+* G. Szegő, _Orthogonal Polynomials_, AMS Colloquium Publications 23, Chapter IV.
 -/
 
 public section
@@ -80,22 +91,22 @@ variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
 /-! ### The coefficients of the defining sum -/
 
-/-- The coefficient of `(X - 1)^i (X + 1)^k` in `2ⁿ Pₙ^{(α,β)}`, for `i + k = n`:
-`(β + k + 1)_i (α + i + 1)_k / (i! k!)`. The factor `(β + k + 1)_i / i!` is `(n+β).choose i` and
-`(α + i + 1)_k / k!` is `(n+α).choose k`. -/
+/-- The coefficient of $`(X - 1)^i (X + 1)^k` in $`2^n P_n^{(\alpha,\beta)}`, for $`i + k = n`:
+$`(\beta + k + 1)_i (\alpha + i + 1)_k / (i! k!)`. The factor $`(\beta + k + 1)_i / i!` is
+$`\binom{n+\beta}{i}` and $`(\alpha + i + 1)_k / k!` is $`\binom{n+\alpha}{k}`. -/
 noncomputable def jacobiCoeff (α β : R) (i k : ℕ) : R :=
   ((1 : ℚ) / (i.factorial * k.factorial)) •
     ((ascPochhammer R i).smeval (β + k + 1) * (ascPochhammer R k).smeval (α + i + 1))
 
-/-- The defining formula of `Polynomial.jacobiCoeff`: a product of two rising factorials divided
-by two factorials. -/
+/-- The defining formula of {name}`Polynomial.jacobiCoeff`: a product of two rising factorials
+divided by two factorials. -/
 theorem jacobiCoeff_def (α β : R) (i k : ℕ) :
     jacobiCoeff α β i k = ((1 : ℚ) / (i.factorial * k.factorial)) •
       ((ascPochhammer R i).smeval (β + k + 1) * (ascPochhammer R k).smeval (α + i + 1)) := by
   rw [jacobiCoeff]
 
 /-- At natural parameters the coefficients of the Jacobi polynomial are products of binomial
-coefficients: `(b + k + 1)_i (a + i + 1)_k / (i! k!) = C(b + k + i, i) C(a + i + k, k)`. -/
+coefficients: $`(b + k + 1)_i (a + i + 1)_k / (i! k!) = C(b + k + i, i) C(a + i + k, k)`. -/
 theorem jacobiCoeff_natCast (a b i k : ℕ) :
     jacobiCoeff (a : R) (b : R) i k = ((b + k + i).choose i * (a + i + k).choose k : ℕ) := by
   -- Identify the arguments as natural casts before evaluating the rising factorials.
@@ -114,31 +125,31 @@ theorem jacobiCoeff_natCast (a b i k : ℕ) :
   rw [Algebra.smul_def]
   simpa only [map_mul, map_natCast] using congrArg (algebraMap ℚ R) hq
 
-/-- Exchanging the two parameters of `Polynomial.jacobiCoeff` exchanges its two indices. This is
-the coefficient form of the reflection `Polynomial.jacobi_comp_neg_X`, which exchanges `X - 1` and
-`X + 1` up to sign. -/
+/-- Exchanging the two parameters of {name}`Polynomial.jacobiCoeff` exchanges its two indices. This
+is the coefficient form of the reflection {forward}`Polynomial.jacobi_comp_neg_X`, which exchanges
+$`X - 1` and $`X + 1` up to sign. -/
 theorem jacobiCoeff_swap (α β : R) (i k : ℕ) : jacobiCoeff α β i k = jacobiCoeff β α k i := by
   rw [jacobiCoeff_def, jacobiCoeff_def, mul_comm (i.factorial : ℚ),
     mul_comm ((ascPochhammer R i).smeval _)]
 
-/-- The coefficient of `(X + 1)^k` alone, the only term of the defining sum of `Pₖ^{(α,β)}` that
-does not vanish at `1`: `(α + 1)_k / k!`. -/
+/-- The coefficient of $`(X + 1)^k` alone, the only term of the defining sum of
+$`P_k^{(\alpha,\beta)}` that does not vanish at $`1`: $`(\alpha + 1)_k / k!`. -/
 @[simp]
 theorem jacobiCoeff_zero_fst (α β : R) (k : ℕ) :
     jacobiCoeff α β 0 k = ((1 : ℚ) / k.factorial) • (ascPochhammer R k).smeval (α + 1) := by
   simp [jacobiCoeff_def]
 
-/-- The coefficient of `(X - 1)^i` alone, the only term of the defining sum of `Pᵢ^{(α,β)}` that
-does not vanish at `-1`: `(β + 1)_i / i!`. -/
+/-- The coefficient of $`(X - 1)^i` alone, the only term of the defining sum of
+$`P_i^{(\alpha,\beta)}` that does not vanish at $`-1`: $`(\beta + 1)_i / i!`. -/
 @[simp]
 theorem jacobiCoeff_zero_snd (α β : R) (i : ℕ) :
     jacobiCoeff α β i 0 = ((1 : ℚ) / i.factorial) • (ascPochhammer R i).smeval (β + 1) := by
   rw [jacobiCoeff_swap, jacobiCoeff_zero_fst]
 
-/-- Raising the second index of `Polynomial.jacobiCoeff` by one: the coefficient at the parameters
-`(α + 1, β + 1)` and the indices `(i, k)`, times `α + 1 + i`, is `k + 1` times the coefficient at
-the parameters `(α, β)` and the indices `(i, k + 1)`. This is the rising factorial identity
-`(x)ₖ₊₁ = x (x + 1)ₖ` at `x = α + i + 1`. -/
+/-- Raising the second index of {name}`Polynomial.jacobiCoeff` by one: the coefficient at the
+parameters $`(\alpha + 1, \beta + 1)` and the indices $`(i, k)`, times $`\alpha + 1 + i`, is
+$`k + 1` times the coefficient at the parameters $`(\alpha, \beta)` and the indices $`(i, k + 1)`.
+This is the rising factorial identity $`(x)_{k+1} = x (x + 1)_k` at $`x = \alpha + i + 1`. -/
 theorem jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_snd (α β : R) (i k : ℕ) :
     jacobiCoeff (α + 1) (β + 1) i k * (α + 1 + i) = (k + 1) * jacobiCoeff α β i (k + 1) := by
   have hq : algebraMap ℚ R (1 / (i.factorial * k.factorial)) =
@@ -152,11 +163,11 @@ theorem jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_snd (α β : R) (i k : ℕ) :
     Nat.cast_one]
   ring_nf
 
-/-- Raising the first index of `Polynomial.jacobiCoeff` by one: the coefficient at the parameters
-`(α + 1, β + 1)` and the indices `(i, k)`, times `β + 1 + k`, is `i + 1` times the coefficient at
-the parameters `(α, β)` and the indices `(i + 1, k)`. It is
-`Polynomial.jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_snd` with the parameters and the indices
-exchanged by `Polynomial.jacobiCoeff_swap`. -/
+/-- Raising the first index of {name}`Polynomial.jacobiCoeff` by one: the coefficient at the
+parameters $`(\alpha + 1, \beta + 1)` and the indices $`(i, k)`, times $`\beta + 1 + k`, is $`i + 1`
+times the coefficient at the parameters $`(\alpha, \beta)` and the indices $`(i + 1, k)`. It is
+{name}`Polynomial.jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_snd` with the parameters and the indices
+exchanged by {name}`Polynomial.jacobiCoeff_swap`. -/
 theorem jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_fst (α β : R) (i k : ℕ) :
     jacobiCoeff (α + 1) (β + 1) i k * (β + 1 + k) = (i + 1) * jacobiCoeff α β (i + 1) k := by
   rw [jacobiCoeff_swap (α + 1), jacobiCoeff_swap α]
@@ -164,17 +175,18 @@ theorem jacobiCoeff_mul_eq_mul_jacobiCoeff_succ_fst (α β : R) (i k : ℕ) :
 
 /-! ### The polynomials -/
 
-/-- The Jacobi polynomial `Pₙ^{(α,β)}` over a commutative `ℚ`-algebra (DLMF 18.5.8):
-`2⁻ⁿ ∑ k ≤ n, ((β + k + 1)_{n-k} (α + n - k + 1)_k / ((n-k)! k!)) (X - 1)^{n-k} (X + 1)^k`,
-with the coefficients `Polynomial.jacobiCoeff α β (n - k) k`.
-The factor `(β + k + 1)_{n-k} / (n-k)!` is `(n+β).choose (n-k)` and `(α + n - k + 1)_k / k!` is
-`(n+α).choose k`, so `β` travels with `X - 1` and `α` with `X + 1`. -/
+/-- The Jacobi polynomial $`P_n^{(\alpha,\beta)}` over a commutative $`\mathbb{Q}`-algebra (DLMF
+18.5.8):
+$`2^{-n} \sum_{k \le n} \frac{(\beta + k + 1)_{n-k} (\alpha + n - k + 1)_k}{(n-k)!\, k!} (X - 1)^{n-k} (X + 1)^k`,
+with the coefficients {lean}`fun k : ℕ => Polynomial.jacobiCoeff α β (n - k) k`. The factor
+$`(\beta + k + 1)_{n-k} / (n-k)!` is $`\binom{n+\beta}{n-k}` and $`(\alpha + n - k + 1)_k / k!` is
+$`\binom{n+\alpha}{k}`, so {lean}`β` travels with $`X - 1` and {lean}`α` with $`X + 1`. -/
 noncomputable def jacobi (α β : R) (n : ℕ) : R[X] :=
   ((1 : ℚ) / 2 ^ n) • ∑ k ∈ Finset.range (n + 1),
     jacobiCoeff α β (n - k) k • ((X - 1) ^ (n - k) * (X + 1) ^ k)
 
-/-- The defining explicit sum of the Jacobi polynomial `Pₙ^{(α,β)}`, with the coefficients
-`Polynomial.jacobiCoeff`; their formula is `Polynomial.jacobiCoeff_def`. -/
+/-- The defining explicit sum of the Jacobi polynomial $`P_n^{(\alpha,\beta)}`, with the
+coefficients {name}`Polynomial.jacobiCoeff`; their formula is {name}`Polynomial.jacobiCoeff_def`. -/
 theorem jacobi_def (α β : R) (n : ℕ) :
     jacobi α β n = ((1 : ℚ) / 2 ^ n) • ∑ k ∈ Finset.range (n + 1),
       jacobiCoeff α β (n - k) k • ((X - 1) ^ (n - k) * (X + 1) ^ k) := by
@@ -196,7 +208,7 @@ private lemma ascPochhammer_smeval_eq_descPochhammer (r s : R) (m : ℕ) (h : s 
     (ascPochhammer R m).smeval s = (descPochhammer ℤ m).smeval r := by
   rw [descPochhammer_smeval_eq_ascPochhammer, ascPochhammer_smeval_cast, h]
 
-/-- The Jacobi polynomial `Pₙ^{(α,β)}` has natural degree at most `n`. -/
+/-- The Jacobi polynomial $`P_n^{(\alpha,\beta)}` has natural degree at most {lean}`n`. -/
 theorem natDegree_jacobi_le (α β : R) (n : ℕ) : (jacobi α β n).natDegree ≤ n := by
   rw [jacobi_def]
   refine (natDegree_smul_le _ _).trans (natDegree_sum_le_of_forall_le _ _ fun k hk => ?_)
@@ -204,8 +216,8 @@ theorem natDegree_jacobi_le (α β : R) (n : ℕ) : (jacobi α β n).natDegree �
   have : ((X - 1 : R[X]) ^ (n - k) * (X + 1) ^ k).natDegree ≤ n - k + k := by compute_degree
   rwa [Nat.sub_add_cancel (by simpa [Nat.lt_succ_iff] using hk)] at this
 
-/-- The coefficient of `X^n` in `Pₙ^{(α,β)}` is `(n + α + β + 1)_n / (2ⁿ n!)`, that is
-`(2n+α+β).choose n / 2ⁿ`. -/
+/-- The coefficient of $`X^n` in $`P_n^{(\alpha,\beta)}` is
+$`(n + \alpha + \beta + 1)_n / (2^n n!)`, that is $`\binom{2n+\alpha+\beta}{n} / 2^n`. -/
 theorem coeff_jacobi_self (α β : R) (n : ℕ) :
     (jacobi α β n).coeff n =
       ((1 : ℚ) / (2 ^ n * n.factorial)) • (ascPochhammer R n).smeval (n + α + β + 1) := by
@@ -228,39 +240,42 @@ theorem coeff_jacobi_self (α β : R) (n : ℕ) :
   push_cast
   field_simp
 
-/-- The Jacobi polynomial `Pₙ^{(α,β)}` has degree at most `n`. -/
+/-- The Jacobi polynomial $`P_n^{(\alpha,\beta)}` has degree at most {lean}`n`. -/
 theorem degree_jacobi_le (α β : R) (n : ℕ) : (jacobi α β n).degree ≤ n :=
   degree_le_of_natDegree_le (natDegree_jacobi_le α β n)
 
-/-- The coefficient of `X^n` in `Pₙ^{(α,β)}` is nonzero as soon as `(n + α + β + 1)_n ≠ 0`. -/
+/-- The coefficient of $`X^n` in $`P_n^{(\alpha,\beta)}` is nonzero as soon as
+$`(n + \alpha + \beta + 1)_n \ne 0`. -/
 theorem coeff_jacobi_self_ne_zero {α β : R} {n : ℕ}
     (h : (ascPochhammer R n).smeval (n + α + β + 1) ≠ 0) : (jacobi α β n).coeff n ≠ 0 := by
   rw [coeff_jacobi_self]
   exact smul_ne_zero (by positivity) h
 
-/-- The Jacobi polynomial `Pₙ^{(α,β)}` has degree `n` as soon as its candidate leading coefficient
-`(n + α + β + 1)_n / (2ⁿ n!)` is nonzero. Over a domain, with `z = n + α + β + 1`, the rising
-factorial `(z)_n` vanishes exactly when `n ≥ 1` and `z ∈ {0, -1, …, -(n-1)}`; for instance
-`jacobi (-1) (-1) 1 = 0`. -/
+/-- The Jacobi polynomial $`P_n^{(\alpha,\beta)}` has degree {lean}`n` as soon as its candidate
+leading coefficient $`(n + \alpha + \beta + 1)_n / (2^n n!)` is nonzero. Over a domain, with
+$`z = n + \alpha + \beta + 1`, the rising factorial $`(z)_n` vanishes exactly when $`n \ge 1` and
+$`z \in \{0, -1, \ldots, -(n-1)\}`; for instance {lean}`jacobi (-1 : R) (-1) 1 = 0`. -/
 theorem degree_jacobi (α β : R) (n : ℕ)
     (h : (ascPochhammer R n).smeval (n + α + β + 1) ≠ 0) : (jacobi α β n).degree = n :=
   degree_eq_of_le_of_coeff_ne_zero (degree_jacobi_le α β n) (coeff_jacobi_self_ne_zero h)
 
-/-- The Jacobi polynomial `Pₙ^{(α,β)}` has natural degree `n` as soon as `(n + α + β + 1)_n ≠ 0`. -/
+/-- The Jacobi polynomial $`P_n^{(\alpha,\beta)}` has natural degree {lean}`n` as soon as
+$`(n + \alpha + \beta + 1)_n \ne 0`. -/
 theorem natDegree_jacobi (α β : R) (n : ℕ)
     (h : (ascPochhammer R n).smeval (n + α + β + 1) ≠ 0) : (jacobi α β n).natDegree = n :=
   natDegree_eq_of_le_of_coeff_ne_zero (natDegree_jacobi_le α β n) (coeff_jacobi_self_ne_zero h)
 
-/-- The leading coefficient of `Pₙ^{(α,β)}` is `(n + α + β + 1)_n / (2ⁿ n!)` whenever this value is
-nonzero (DLMF Table 18.3.1). -/
+/-- The leading coefficient of $`P_n^{(\alpha,\beta)}` is $`(n + \alpha + \beta + 1)_n / (2^n n!)`
+whenever this value is nonzero (DLMF Table 18.3.1). -/
 theorem leadingCoeff_jacobi (α β : R) (n : ℕ)
     (h : (ascPochhammer R n).smeval (n + α + β + 1) ≠ 0) :
     (jacobi α β n).leadingCoeff =
       ((1 : ℚ) / (2 ^ n * n.factorial)) • (ascPochhammer R n).smeval (n + α + β + 1) := by
   rw [leadingCoeff, natDegree_jacobi α β n h, coeff_jacobi_self]
 
-/-- Over `ℝ`, the rising factorial `(n + α + β + 1)_n`, the nondegeneracy hypothesis of
-`degree_jacobi`, is nonzero for every `n` as soon as `-2 < α + β`. -/
+/-- Over $`\mathbb{R}`, the rising factorial $`(n + \alpha + \beta + 1)_n`, the nondegeneracy
+hypothesis of {name}`degree_jacobi`, is nonzero for every {lean}`n` as soon as
+$`-2 < \alpha + \beta`. -/
 theorem ascPochhammer_smeval_ne_zero_of_neg_two_lt_add {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     (ascPochhammer ℝ n).smeval (n + α + β + 1 : ℝ) ≠ 0 := by
   rw [← eval_eq_smeval]
@@ -268,24 +283,26 @@ theorem ascPochhammer_smeval_ne_zero_of_neg_two_lt_add {α β : ℝ} (h : -2 < �
   · simp
   · exact (ascPochhammer_pos _ _ (by push_cast; linarith)).ne'
 
-/-- Over `ℝ`, the Jacobi polynomial `Pₙ^{(α,β)}` has degree `n` for every `n` as soon as
-`-2 < α + β`, in particular on the orthogonality range `-1 < α`, `-1 < β`. -/
+/-- Over $`\mathbb{R}`, the Jacobi polynomial $`P_n^{(\alpha,\beta)}` has degree {lean}`n` for every
+{lean}`n` as soon as $`-2 < \alpha + \beta`, in particular on the orthogonality range
+$`-1 < \alpha`, $`-1 < \beta`. -/
 theorem degree_jacobi_real {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     (jacobi α β n).degree = n :=
   degree_jacobi α β n (ascPochhammer_smeval_ne_zero_of_neg_two_lt_add h n)
 
-/-- Over `ℝ`, the leading coefficient of `Pₙ^{(α,β)}` is nonzero for every `n` as soon as
-`-2 < α + β`. -/
+/-- Over $`\mathbb{R}`, the leading coefficient of $`P_n^{(\alpha,\beta)}` is nonzero for every
+{lean}`n` as soon as $`-2 < \alpha + \beta`. -/
 theorem leadingCoeff_jacobi_ne_zero_real {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     (jacobi α β n).leadingCoeff ≠ 0 :=
   leadingCoeff_ne_zero.2 (ne_zero_of_coe_le_degree (degree_jacobi_real h n).ge)
 
-/-- The Jacobi polynomial of degree `0` is `1`. -/
+/-- The Jacobi polynomial of degree $`0` is $`1`. -/
 @[simp]
 theorem jacobi_zero (α β : R) : jacobi α β 0 = 1 := by
   simp [jacobi_def]
 
-/-- The Jacobi polynomial of degree `1`: `P₁^{(α,β)} = (α + 1) + (α + β + 2) (X - 1) / 2`. -/
+/-- The Jacobi polynomial of degree $`1`:
+$`P_1^{(\alpha,\beta)} = (\alpha + 1) + (\alpha + \beta + 2) (X - 1) / 2`. -/
 theorem jacobi_one (α β : R) :
     jacobi α β 1 = C (α + 1) + ((1 : ℚ) / 2) • (C (α + β + 2) * (X - 1)) := by
   have h : C (algebraMap ℚ R 2⁻¹) * 2 = (1 : R[X]) := by
@@ -299,8 +316,8 @@ theorem jacobi_one (α β : R) :
     C_1, C_ofNat]
   linear_combination (C α + 1) * h
 
-/-- The value of `Pₙ^{(α,β)}` at `1` is `(α + 1)_n / n!`, that is `(n+α).choose n`
-(DLMF Table 18.6.1). -/
+/-- The value of $`P_n^{(\alpha,\beta)}` at $`1` is $`(\alpha + 1)_n / n!`, that is
+$`\binom{n+\alpha}{n}` (DLMF Table 18.6.1). -/
 @[simp]
 theorem eval_one_jacobi (α β : R) (n : ℕ) :
     (jacobi α β n).eval 1 = ((1 : ℚ) / n.factorial) • (ascPochhammer R n).smeval (α + 1) := by
@@ -314,9 +331,11 @@ theorem eval_one_jacobi (α β : R) (n : ℕ) :
   · have hk : n - k ≠ 0 := Nat.sub_ne_zero_of_lt (mem_range.1 hk)
     simp [eval_smul, zero_pow hk]
 
-/-- The reflection symmetry of the Jacobi polynomials: `Pₙ^{(α,β)}(-X) = (-1)ⁿ Pₙ^{(β,α)}(X)`
-(DLMF Table 18.6.1). It is the analogue of
-`Polynomial.neg_one_pow_mul_shiftedLegendre_comp_one_sub_X_eq`. -/
+/-- The reflection symmetry of the Jacobi polynomials:
+$`P_n^{(\alpha,\beta)}(-X) = (-1)^n P_n^{(\beta,\alpha)}(X)` (DLMF Table 18.6.1). It is the analogue
+of
+{name (scope := "Mathlib.RingTheory.Polynomial.ShiftedLegendre")}`Polynomial.neg_one_pow_mul_shiftedLegendre_comp_one_sub_X_eq`.
+-/
 theorem jacobi_comp_neg_X (α β : R) (n : ℕ) :
     (jacobi α β n).comp (-X) = (-1 : R) ^ n • jacobi β α n := by
   rw [jacobi_def, jacobi_def, smul_comp, sum_comp]
@@ -338,16 +357,18 @@ theorem jacobi_comp_neg_X (α β : R) (n : ℕ) :
   rw [h1, h2]
   ring
 
-/-- The value of `Pₙ^{(α,β)}` at `-1` is `(-1)ⁿ (β + 1)_n / n!` (DLMF Table 18.6.1). -/
+/-- The value of $`P_n^{(\alpha,\beta)}` at $`-1` is $`(-1)^n (\beta + 1)_n / n!` (DLMF Table
+18.6.1). -/
 @[simp]
 theorem eval_neg_one_jacobi (α β : R) (n : ℕ) :
     (jacobi α β n).eval (-1) =
       (-1) ^ n * ((1 : ℚ) / n.factorial) • (ascPochhammer R n).smeval (β + 1) := by
   simpa [eval_comp, eval_smul] using congrArg (eval 1) (jacobi_comp_neg_X α β n)
 
-/-- The expansion of `Pₙ^{(α,β)}` about `1`: with `u = (x - 1) / 2`, so that `(x + 1) / 2 = 1 + u`,
-`Pₙ^{(α,β)}(1 + 2u) = ∑ i ≤ n, ((β + n - i + 1)_i (α + i + 1)_{n-i} / (i! (n-i)!)) uⁱ (1 + u)ⁿ⁻ⁱ`,
-with the coefficients `Polynomial.jacobiCoeff α β i (n - i)`. -/
+/-- The expansion of $`P_n^{(\alpha,\beta)}` about $`1`: with $`u = (x - 1) / 2`, so that
+$`(x + 1) / 2 = 1 + u`,
+$`P_n^{(\alpha,\beta)}(1 + 2u) = \sum_{i \le n} \frac{(\beta + n - i + 1)_i (\alpha + i + 1)_{n-i}}{i!\, (n-i)!} u^i (1 + u)^{n-i}`,
+with the coefficients {lean}`fun i : ℕ => Polynomial.jacobiCoeff α β i (n - i)`. -/
 theorem eval_one_add_two_mul_jacobi (α β u : R) (n : ℕ) :
     (jacobi α β n).eval (1 + 2 * u) =
       ∑ i ∈ Finset.range (n + 1), jacobiCoeff α β i (n - i) * (u ^ i * (1 + u) ^ (n - i)) := by

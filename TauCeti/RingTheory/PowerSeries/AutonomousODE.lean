@@ -10,12 +10,14 @@ import TauCeti.RingTheory.PowerSeries.Primitive
 import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso true
+
 /-!
 # Autonomous differential equations for formal power series
 
-For an autonomous equation `y' = g(y)` with `y(0) = 0`, each successive coefficient of `y`
-is determined by the lower ones. Over a `ℚ`-algebra the recurrence also gives existence,
-without requiring the constant coefficient of `g` to be a unit.
+For an autonomous equation $`y' = g(y)` with $`y(0) = 0`, each successive coefficient of $`y`
+is determined by the lower ones. Over a $`\mathbb{Q}`-algebra the recurrence also gives existence,
+without requiring the constant coefficient of $`g` to be a unit.
 -/
 
 public section
@@ -24,7 +26,7 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- Over an additively torsion-free ring, two zero-constant solutions of `y' = h(y)` agree. -/
+/-- Over an additively torsion-free ring, two zero-constant solutions of $`y' = h(y)` agree. -/
 theorem eq_of_derivative_eq_subst [HasUniqueDiv R] {f g h : R⟦X⟧}
     (hf : constantCoeff f = 0) (hg : constantCoeff g = 0)
     (hdf : derivative f = h.subst f) (hdg : derivative g = h.subst g) : f = g := by
@@ -40,16 +42,16 @@ theorem eq_of_derivative_eq_subst [HasUniqueDiv R] {f g h : R⟦X⟧}
     apply nsmul_right_injective (Nat.succ_ne_zero n)
     simpa only [nsmul_eq_mul, Nat.cast_succ, mul_comm ((n : R) + 1)] using hz
 
-/-- Coefficients of the zero-constant solution of `y' = g(y)`: the coefficient at `n+1`
-is computed using only the coefficients through degree `n`. -/
+/-- Coefficients of the zero-constant solution of $`y' = g(y)`: the coefficient at $`n+1`
+is computed using only the coefficients through degree $`n`. -/
 private noncomputable def odeCoeff [Algebra ℚ R] (g : R⟦X⟧) : ℕ → R
   | 0 => 0
   | n + 1 => coeff (n + 1) (primitive (g.subst
       (∑ i : Fin (n + 1), C (odeCoeff g i) * X ^ (i : ℕ))))
 termination_by n => n
 
-/-- The autonomous differential equation `y' = g(y)` has a unique formal solution
-with `y(0) = 0` over a commutative `ℚ`-algebra. -/
+/-- The autonomous differential equation $`y' = g(y)` has a unique formal solution
+with $`y(0) = 0` over a commutative $`\mathbb{Q}`-algebra. -/
 theorem existsUnique_zero_constant_derivative_eq_subst [Algebra ℚ R] (g : R⟦X⟧) :
     ∃! y : R⟦X⟧, constantCoeff y = 0 ∧ derivative y = g.subst y := by
   let y : R⟦X⟧ := mk (odeCoeff g)

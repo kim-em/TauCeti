@@ -11,42 +11,50 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.RingTheory.PowerSeries.Order
 
+set_option doc.verso true
+
 /-!
 # Taylor translation of entire power series
 
-For a power series `f` and a point `a`, the Taylor translate `taylor a f` is the series whose
-`n`-th coefficient is the value `(Δⁿ f)(a)` of the `n`-th Hasse derivative of `f` at `a`
-(`TauCeti.RingTheory.PowerSeries.Taylor`). For an entire series `f` over a complete normed
-commutative ring, the translate is again entire and satisfies the **Taylor identity**
-`(taylor a f)(b) = f(b + a)`. Writing `f = ∑ cₖ Xᵏ`, both sides are sums of the absolutely summable
-double series `∑ₙ,ₘ (n + m).choose n • cₙ₊ₘ aᵐ bⁿ`: grouping its terms by `n` gives the translate
-at `b`, and grouping them by `n + m` gives `f` at `b + a` by the binomial theorem
-(`PowerSeries.evalAt_taylor_of_summable`). Since Hasse derivatives commute with translation,
-translations compose, `taylor b (taylor a f) = taylor (b + a) f`, so translation by `-a` inverts
-translation by `a` and Taylor translation is injective on entire series. These entire-series
-results invert no factorial and use no ultrametric hypothesis, so they hold in every characteristic
-and over `ℂ` as well as over nonarchimedean rings.
+For a power series $`f` and a point $`a`, the Taylor translate $`\operatorname{taylor}(a, f)` is the
+series whose $`n`-th coefficient is the value $`(\Delta^n f)(a)` of the $`n`-th Hasse derivative of
+$`f` at $`a` ({module}`TauCeti.RingTheory.PowerSeries.Taylor`). For an entire series $`f` over a
+complete normed commutative ring, the translate is again entire and satisfies the *Taylor identity*
+$`(\operatorname{taylor}(a, f))(b) = f(b + a)`. Writing $`f = \sum_k c_k X^k`, both sides are sums
+of the absolutely summable double series $`\sum_{n,m} \binom{n+m}{n} c_{n+m} a^m b^n`: grouping its
+terms by $`n` gives the translate at $`b`, and grouping them by $`n + m` gives $`f` at $`b + a` by
+the binomial theorem ({name}`PowerSeries.evalAt_taylor_of_summable`). Since Hasse derivatives
+commute with translation, translations compose,
+$`\operatorname{taylor}(b, \operatorname{taylor}(a, f)) = \operatorname{taylor}(b + a, f)`,
+so translation by $`-a` inverts translation by $`a` and Taylor translation is injective on entire
+series.
+These entire-series results invert no factorial and use no ultrametric hypothesis, so they hold in
+every characteristic and over $`\mathbb{C}` as well as over nonarchimedean rings.
 
 Injectivity is what controls the zeros of entire series over a field: a nonzero entire series has a
 nonvanishing Hasse derivative at every point, so each of its zeros has a finite order
-(`PowerSeries.IsEntire.exists_isGoodZero`).
+(see
+{name (scope := "TauCeti.RingTheory.PowerSeries.Entire.GoodZero")}`PowerSeries.IsEntire.exists_isGoodZero`
+).
 
 ## Main results
 
-* `PowerSeries.IsEntire.taylor`: the translate of an entire series is entire.
-* `PowerSeries.IsEntire.taylor_add`, `PowerSeries.IsEntire.taylor_smul`: translation is linear on
-  entire series; `PowerSeries.IsEntire.order_taylor_smul` and
-  `PowerSeries.IsEntire.order_taylor_C_mul`: over a ring with no zero divisors, nonzero scalar
-  multiplication preserves Taylor order.
-* `PowerSeries.IsEntire.taylor_mul`: translation is multiplicative on entire series.
-* `PowerSeries.IsEntire.evalAt_taylor`: the Taylor identity `(taylor a f)(b) = f(b + a)`.
-* `PowerSeries.IsEntire.hasSum_taylor`: the Taylor expansion `f(b + a) = ∑ₖ (Δᵏ f)(a) bᵏ`
-  converges.
-* `PowerSeries.IsEntire.hasseDeriv_taylor`: Hasse derivatives commute with translation.
-* `PowerSeries.IsEntire.taylor_taylor`: `taylor b (taylor a f) = taylor (b + a) f`.
-* `PowerSeries.IsEntire.taylor_inj`, `PowerSeries.IsEntire.taylor_eq_zero_iff`,
-  `PowerSeries.IsEntire.order_taylor_ne_top`: translation is injective on entire series, and
-  nonzero entire series have finite Taylor order at every point.
+* {forward}`PowerSeries.IsEntire.taylor`: the translate of an entire series is entire.
+* {forward}`PowerSeries.IsEntire.taylor_add`, {forward}`PowerSeries.IsEntire.taylor_smul`:
+  translation is linear on entire series; {forward}`PowerSeries.IsEntire.order_taylor_smul` and
+  {forward}`PowerSeries.IsEntire.order_taylor_C_mul`: over a ring with no zero divisors, nonzero
+  scalar multiplication preserves Taylor order.
+* {forward}`PowerSeries.IsEntire.taylor_mul`: translation is multiplicative on entire series.
+* {forward}`PowerSeries.IsEntire.evalAt_taylor`: the Taylor identity
+  $`(\operatorname{taylor}(a, f))(b) = f(b + a)`.
+* {forward}`PowerSeries.IsEntire.hasSum_taylor`: the Taylor expansion
+  $`f(b + a) = \sum_k (\Delta^k f)(a) b^k` converges.
+* {forward}`PowerSeries.IsEntire.hasseDeriv_taylor`: Hasse derivatives commute with translation.
+* {forward}`PowerSeries.IsEntire.taylor_taylor`:
+  $`\operatorname{taylor}(b, \operatorname{taylor}(a, f)) = \operatorname{taylor}(b + a, f)`.
+* {forward}`PowerSeries.IsEntire.taylor_inj`, {forward}`PowerSeries.IsEntire.taylor_eq_zero_iff`,
+  {forward}`PowerSeries.IsEntire.order_taylor_ne_top`: translation is injective on entire series,
+  and nonzero entire series have finite Taylor order at every point.
 -/
 
 public section
@@ -59,8 +67,9 @@ section Normed
 
 variable {R : Type*} [NormedCommRing R] {f : R⟦X⟧}
 
-/-- For an entire series `f = ∑ cₖ Xᵏ` and `t ≥ 0`, the real double series
-`∑ₙ,ₘ (n + m).choose n ‖cₙ₊ₘ‖ tⁿ ‖a‖ᵐ` converges: its antidiagonal sums are `‖cₖ‖ (t + ‖a‖)ᵏ`. -/
+/-- For an entire series $`f = \sum_k c_k X^k` and $`t \ge 0`, the real double series
+$`\sum_{n,m} \binom{n+m}{n} \|c_{n+m}\| t^n \|a\|^m` converges: its antidiagonal sums are
+$`\|c_k\| (t + \|a\|)^k`. -/
 private theorem summable_taylorMajorant (hf : f.IsEntire) (a : R) {t : ℝ} (ht : 0 ≤ t) :
     Summable fun p : ℕ × ℕ ↦
       (p.1 + p.2).choose p.1 * ‖coeff (p.1 + p.2) f‖ * (t ^ p.1 * ‖a‖ ^ p.2) := by
@@ -76,8 +85,8 @@ private theorem summable_taylorMajorant (hf : f.IsEntire) (a : R) {t : ℝ} (ht 
   rw [hp, nsmul_eq_mul]
   ring
 
-/-- The terms `coeff m (Δⁿ f) aᵐ` of `(Δⁿ f)(a)` are bounded by the majorant of
-`summable_taylorMajorant`, up to the constant `max ‖1‖ 1`. -/
+/-- The terms $`\operatorname{coeff}(m, \Delta^n f)\, a^m` of $`(\Delta^n f)(a)` are bounded by the
+majorant of {name}`summable_taylorMajorant`, up to the constant $`\max \|1\| 1`. -/
 private theorem norm_coeff_hasseDeriv_mul_pow_le_max (f : R⟦X⟧) (a : R) (n m : ℕ) :
     ‖coeff m (hasseDeriv n f) * a ^ m‖ ≤
       max ‖(1 : R)‖ 1 * ((n + m).choose n * ‖coeff (n + m) f‖ * ‖a‖ ^ m) := by
@@ -127,8 +136,8 @@ theorem IsEntire.taylor_mul {g : R⟦X⟧} (hf : f.IsEntire) (hg : g.IsEntire) (
   taylor_mul_of_summable_norm (fun n ↦ (hf.hasseDeriv n).summable_norm_smul_pow a)
     (fun n ↦ (hg.hasseDeriv n).summable_norm_smul_pow a)
 
-/-- **The Taylor identity.** For an entire series `f`, the Taylor translate at `a` evaluated at
-`b` is `f(b + a)`. -/
+/-- *The Taylor identity.* For an entire series {lean}`f`, the Taylor translate at {lean}`a`
+evaluated at {lean}`b` is $`f(b + a)`. -/
 theorem IsEntire.evalAt_taylor (hf : f.IsEntire) (a b : R) :
     (taylor a f).evalAt b = f.evalAt (b + a) := by
   refine evalAt_taylor_of_summable (Summable.of_norm <| ((summable_taylorMajorant hf a
@@ -143,7 +152,7 @@ theorem IsEntire.evalAt_taylor (hf : f.IsEntire) (a b : R) :
         (TauCeti.norm_pow_le_max_mul b p.1) (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
-/-- **Hasse derivatives commute with Taylor translation** of entire series. -/
+/-- *Hasse derivatives commute with Taylor translation* of entire series. -/
 theorem IsEntire.hasseDeriv_taylor (hf : f.IsEntire) (a : R) (k : ℕ) :
     PowerSeries.hasseDeriv k (taylor a f) = taylor a (PowerSeries.hasseDeriv k f) := by
   ext n
@@ -152,19 +161,19 @@ theorem IsEntire.hasseDeriv_taylor (hf : f.IsEntire) (a : R) (k : ℕ) :
   rw [coeff_hasseDeriv, coeff_taylor, coeff_taylor, h, (hf.hasseDeriv _).evalAt_smul,
     smul_eq_mul, Nat.choose_symm_add]
 
-/-- **Taylor translations compose**: for an entire series `f`,
-`taylor b (taylor a f) = taylor (b + a) f`. -/
+/-- *Taylor translations compose*: for an entire series {lean}`f`,
+{lean}`taylor b (taylor a f) = taylor (b + a) f`. -/
 theorem IsEntire.taylor_taylor (hf : f.IsEntire) (a b : R) :
     taylor b (taylor a f) = taylor (b + a) f := by
   ext n
   rw [coeff_taylor, hf.hasseDeriv_taylor, (hf.hasseDeriv n).evalAt_taylor, coeff_taylor]
 
-/-- Translation by `-a` inverts translation by `a` on entire series. -/
+/-- Translation by $`-a` inverts translation by {lean}`a` on entire series. -/
 theorem IsEntire.taylor_neg_taylor (hf : f.IsEntire) (a : R) :
     taylor (-a) (taylor a f) = f := by
   rw [hf.taylor_taylor, neg_add_cancel, taylor_zero]
 
-/-- **Taylor translation is injective on entire series.** -/
+/-- *Taylor translation is injective on entire series.* -/
 theorem IsEntire.taylor_inj {g : R⟦X⟧} (hf : f.IsEntire) (hg : g.IsEntire) (a : R) :
     taylor a f = taylor a g ↔ f = g :=
   ⟨fun h ↦ by rw [← hf.taylor_neg_taylor a, h, hg.taylor_neg_taylor], fun h ↦ h ▸ rfl⟩
@@ -181,7 +190,7 @@ theorem IsEntire.order_taylor_ne_top (hf : f.IsEntire) (hf0 : f ≠ 0) (a : R) :
 
 end Complete
 
-/-- **Taylor translates of entire series are entire.** -/
+/-- *Taylor translates of entire series are entire.* -/
 theorem IsEntire.taylor (hf : f.IsEntire) (a : R) : (taylor a f).IsEntire := by
   refine isEntire_iff.2 fun r ↦ ?_
   rw [← isRestricted_abs_iff, isRestricted_iff']
@@ -208,8 +217,8 @@ theorem IsEntire.taylor (hf : f.IsEntire) (a : R) : (taylor a f).IsEntire := by
               exact norm_coeff_hasseDeriv_mul_pow_le_max f a n m
           _ = M * G (n, m) := by simp only [G]; ring
 
-/-- **The Taylor expansion** of an entire series converges:
-`f(b + a) = ∑ₖ (Δᵏ f)(a) bᵏ`. -/
+/-- *The Taylor expansion* of an entire series converges:
+$`f(b + a) = \sum_k (\Delta^k f)(a)\, b^k`. -/
 theorem IsEntire.hasSum_taylor [CompleteSpace R] (hf : f.IsEntire) (a b : R) :
     HasSum (fun k ↦ (PowerSeries.hasseDeriv k f).evalAt a * b ^ k) (f.evalAt (b + a)) := by
   simpa [smul_eq_mul, hf.evalAt_taylor] using (hf.taylor a).hasSum_evalAt b

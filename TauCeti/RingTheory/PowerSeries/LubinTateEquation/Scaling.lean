@@ -9,20 +9,25 @@ public import TauCeti.RingTheory.PowerSeries.LubinTateEquation.Basic
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.SubringCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling a parameter in a Lubin–Tate equation
 
-Suppose `T(π z) = F(T(z))`, where `T = z + ⋯` and the integral series `F` starts with
-`π X + b X^q`, followed by terms of degree at least `2q - 1`. Over a local coefficient ring,
-if `b` is a unit and `π` is a nonunit acting regularly on the ambient ring, scaling by `c`
-with `b c^(q - 1) = -π` yields an integral series `Y` with zero constant term such that
-`T(c z) = c Y` and `Y - Y^q ≡ z` modulo `π`. When `q > 1` is a power of a prime divisible by
-`π`, `PowerSeries.C_dvd_sub_sumXPowPow_of_C_dvd_sub_pow_sub_X` in `LubinTateEquation.Basic`
-then identifies `Y` modulo `π` with `sumXPowPow`, the series `∑ⱼ z^(q^j)`. The specialization
-in `TauCeti.NumberTheory.Padics.Complex.LubinTateParameter` uses this identification.
+Suppose $`T(\pi z) = F(T(z))`, where $`T = z + \cdots` and the integral series $`F` starts with
+$`\pi X + b X^q`, followed by terms of degree at least $`2q - 1`. Over a local coefficient ring, if
+$`b` is a unit and $`\pi` is a nonunit acting regularly on the ambient ring, scaling by $`c` with
+$`b c^{q - 1} = -\pi` yields an integral series $`Y` with zero constant term such that
+$`T(c z) = c Y` and $`Y - Y^q \equiv z` modulo $`\pi`. When $`q > 1` is a power of a prime divisible
+by $`\pi`, {name}`PowerSeries.C_dvd_sub_sumXPowPow_of_C_dvd_sub_pow_sub_X` in
+{module}`TauCeti.RingTheory.PowerSeries.LubinTateEquation.Basic` then identifies $`Y` modulo $`\pi`
+with {forward_lean (ns := PowerSeries)}`sumXPowPow`, the series $`\sum_j z^{q^j}`. The
+specialization in {module -checked}`TauCeti.NumberTheory.Padics.Complex.LubinTateParameter` uses
+this identification.
 
-This is the scaling in `New.CMLattice.exists_scaled_formalParam` of
+This is the scaling in the source's lemma on scaled formal parameters of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/FormalParameter.lean),
 proved here for series over a local coefficient ring embedded in a commutative ring.
 -/
@@ -33,9 +38,9 @@ namespace PowerSeries
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The factor left after scaling `π X + b X^(k+1) + O(X^(2k+1))` by a root of
-`b c^k = -π` and removing `π c` has linear coefficient `1` and reduces to `X - X^(k+1)`
-modulo `π`. -/
+/-- The factor left after scaling $`\pi X + b X^{k+1} + O(X^{2k+1})` by a root of
+$`b c^k = -\pi` and removing $`\pi c` has linear coefficient $`1` and reduces to $`X - X^{k+1}`
+modulo {lean}`π`. -/
 theorem exists_rescale_eq_C_mul_and_C_dvd_sub_sub_X_pow {π c : R} {b : Rˣ} {k : ℕ}
     (hk : k ≠ 0) (hc : (b : R) * c ^ k = -π) (H : R⟦X⟧) :
     ∃ G : R⟦X⟧, coeff 1 G = 1 ∧ C π ∣ G - (X - X ^ (k + 1)) ∧
@@ -62,11 +67,10 @@ theorem exists_rescale_eq_C_mul_and_C_dvd_sub_sub_X_pow {π c : R} {b : Rˣ} {k 
   simp only [E, map_add, map_mul, map_pow, rescale_C, rescale_X, mul_pow]
   linear_combination X ^ (k + 1) * h₁C + X ^ (2 * k + 1) * rescale c H * h₂C
 
-/-- Let `T = X + ⋯` satisfy `T(π X) = F(T)` with `F = π X + b X^(k+1) + O(X^(2k+1))`
-over a local coefficient ring `R`. If `π` is a nonunit and acts regularly on the ambient ring,
-and `b c^k = -π` with `b` a unit, the normalized rescaling `T(c X)/c` comes from a series `Y`
-over `R` satisfying
-`Y - Y^(k+1) ≡ X` modulo `π`. -/
+/-- Let $`T = X + \cdots` satisfy $`T(\pi X) = F(T)` with $`F = \pi X + b X^{k+1} + O(X^{2k+1})`
+over a local coefficient ring {lean}`R`. If {lean}`π` is a nonunit and acts regularly on the ambient
+ring, and $`b c^k = -\pi` with {lean}`b` a unit, the normalized rescaling $`T(c X)/c` comes from a
+series $`Y` over {lean}`R` satisfying $`Y - Y^{k+1} \equiv X` modulo {lean}`π`. -/
 theorem exists_map_eq_and_C_dvd_sub_pow_sub_X_of_rescale_eq [IsLocalRing R]
     [FaithfulSMul R S] {π c : R} (hπ : π ∈ IsLocalRing.maximalIdeal R)
     (hπS : IsLeftRegular (algebraMap R S π))

@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.Associative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal coefficients of a product of exponentials
 
 The formal logarithm in the Baker--Campbell--Hausdorff series is expanded in powers of
-`exp(t x) * exp(t y) - 1`. For elements of an associative ℚ-algebra,
-`TauCeti.BCH.expProductSubOneCoeff` gives the coefficients of this difference. The constant
-term vanishes and the linear coefficient is `x + y`. In each positive degree the coefficient
-is a sum of products of divided powers (`TauCeti.Associative.dividedPower`), with the power
-of `x` always on the left. If `x` and `y` commute, these coefficients are the divided powers
-of `x + y`. In particular, if either input is zero, they are the divided powers of the other.
+$`\exp(t(x)) \cdot \exp(t(y)) - 1`. For elements of an associative ℚ-algebra,
+{forward}`TauCeti.BCH.expProductSubOneCoeff` gives the coefficients of this difference. The constant
+term vanishes and the linear coefficient is $`x + y`. In each positive degree the coefficient
+is a sum of products of divided powers ({name}`TauCeti.Associative.dividedPower`), with the power
+of $`x` always on the left. If $`x` and $`y` commute, these coefficients are the divided powers
+of $`x + y`. In particular, if either input is zero, they are the divided powers of the other.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Associative Finset
 
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
-/-- The coefficient of `t ^ n` in the formal series `exp(t x) * exp(t y) - 1`. -/
+/-- The coefficient of $`t^n` in the formal series $`\exp(t(x)) \cdot \exp(t(y)) - 1`. -/
 def expProductSubOneCoeff (x y : R) (n : ℕ) : R :=
   PowerSeries.coeff n (PowerSeries.mk (dividedPower · x) * PowerSeries.mk (dividedPower · y) - 1)
 
@@ -61,13 +64,15 @@ theorem _root_.Commute.expProductSubOneCoeff {x y : R} {n : ℕ} (hxy : Commute 
     expProductSubOneCoeff x y n = dividedPower n (x + y) := by
   rw [expProductSubOneCoeff_of_ne_zero x y hn, dividedPower_add hxy]
 
-/-- With zero left input, each positive degree gives the corresponding divided power of `y`. -/
+/-- With zero left input, each positive degree gives the corresponding divided power of {lean}`y`.
+-/
 @[simp]
 theorem expProductSubOneCoeff_zero_left (y : R) {n : ℕ} (hn : n ≠ 0) :
     expProductSubOneCoeff 0 y n = dividedPower n y := by
   rw [(Commute.zero_left y).expProductSubOneCoeff hn, zero_add]
 
-/-- With zero right input, each positive degree gives the corresponding divided power of `x`. -/
+/-- With zero right input, each positive degree gives the corresponding divided power of {lean}`x`.
+-/
 @[simp]
 theorem expProductSubOneCoeff_zero_right (x : R) {n : ℕ} (hn : n ≠ 0) :
     expProductSubOneCoeff x 0 n = dividedPower n x := by

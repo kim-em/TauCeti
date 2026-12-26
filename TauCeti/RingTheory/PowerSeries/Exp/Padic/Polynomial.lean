@@ -10,47 +10,56 @@ public import TauCeti.RingTheory.PowerSeries.Exp.Padic.Basic
 import Mathlib.Analysis.Normed.Algebra.Ultra
 public import TauCeti.RingTheory.PowerSeries.Exp.Eval
 import TauCeti.RingTheory.PowerSeries.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential polynomials `Q (X) exp (ψ X)` over a normed field over `ℚ_p`
+# Exponential polynomials $`Q(X) \exp(\psi X)` over a normed field over $`\mathbb{Q}_p`
 
-Let `L` be a normed field over `ℚ_[p]` and `ρ = p ^ (-1 / (p - 1))` the radius of the `p`-adic
-exponential. For a polynomial `Q` over `L` and `ψ ∈ L`, the exponential polynomial
-`Q (X) exp (ψ X)` is the formal power series `Q * rescale ψ (exp L)`. This file bounds its
-coefficients and evaluates it and its Hasse derivatives.
+Let $`L` be a normed field over $`\mathbb{Q}_p` and $`\rho = p^{-1 / (p - 1)}` the radius of the
+$`p`-adic exponential. For a polynomial $`Q` over $`L` and $`\psi \in L`, the exponential polynomial
+$`Q(X) \exp(\psi X)` is the formal power series $`Q \cdot \operatorname{rescale}(\psi, \exp L)`.
+This file bounds its coefficients and evaluates it and its Hasse derivatives.
 
-* If the coefficients of `Q` satisfy `‖Q_j‖ r ^ j ≤ M` and `‖ψ‖ r ≤ ρ`, then the coefficients `c_k`
-  of `Q (X) exp (ψ X)` satisfy `‖c_k‖ r ^ k ≤ M`. This is the polynomial case of
-  `PowerSeries.norm_coeff_mul_rescale_exp_mul_pow_le`, which holds for any power series `Q`. The
-  reason is that the coefficients `ψ ^ k / k!` of `exp (ψ X)` satisfy `‖ψ ^ k / k!‖ r ^ k ≤ 1`
-  there, by Legendre's bound for `‖k!‖`, and that the norm is ultrametric. The disc `‖ψ‖ r ≤ ρ`
-  is closed: at its boundary the weighted coefficients of `exp (ψ X)` stay bounded by `1`
-  although they no longer tend to `0`.
-* If `L` is complete and `‖ψ x‖ < ρ`, the series `∑ c_k x ^ k` converges to
-  `Q (x) exp (ψ x)`, with Mathlib's `NormedSpace.exp`. By the Leibniz rule, its `t`-th Hasse
-  derivative then takes at `x` the value `∑_{u + v = t} (D⁽ᵘ⁾ Q)(x) (ψ ^ v / v!) exp (ψ x)`.
+* If the coefficients of $`Q` satisfy $`\|Q_j\| r^j \le M` and $`\|\psi\| r \le \rho`, then the
+  coefficients $`c_k` of $`Q(X) \exp(\psi X)` satisfy $`\|c_k\| r^k \le M`. This is the polynomial
+  case of {name}`PowerSeries.norm_coeff_mul_rescale_exp_mul_pow_le`, which holds for any power
+  series $`Q`. The reason is that the coefficients $`\psi^k / k!` of $`\exp(\psi(X))` satisfy
+  $`\|\psi^k / k!\| r^k \le 1` there, by Legendre's bound for $`\|k!\|`, and that the norm is
+  ultrametric. The disc $`\|\psi\| r \le \rho` is closed: at its boundary the weighted coefficients
+  of $`\exp(\psi(X))` stay bounded by $`1` although they no longer tend to $`0`.
+* If $`L` is complete and $`\|\psi x\| < \rho`, the series $`\sum_k c_k x^k` converges to
+  $`Q(x) \exp(\psi x)`, with Mathlib's {name}`NormedSpace.exp`. By the Leibniz rule, its $`t`-th
+  Hasse derivative then takes at $`x` the value
+  $`\sum_{u + v = t} (D^{(u)} Q)(x) \frac{\psi^v}{v!} \exp(\psi x)`.
 
-Together with `PowerSeries.iterate_derivative_coe_mul_rescale_exp`, which computes the
-derivatives of `Q (X) exp (ψ X)` as exponential polynomials with the same frequency `ψ`, these are
-the bounds and values of the series with which Baker's method over `ℂ_p` works on a disc of
-radius `r > 1`.
+Together with
+{name (scope := "TauCeti.RingTheory.PowerSeries.Exp.Derivative")}`PowerSeries.iterate_derivative_coe_mul_rescale_exp`,
+which computes the derivatives of $`Q(X) \exp(\psi X)` as exponential polynomials with the same
+frequency $`\psi`, these are the bounds and values of the series with which Baker's method over
+$`\mathbb{C}_p` works on a disc of radius $`r > 1`.
 
 ## Main results
 
-* `PowerSeries.norm_coeff_coe_mul_rescale_exp_mul_pow_le`: the coefficient bound for
-  `Q (X) exp (ψ X)`.
-* `PowerSeries.hasSum_coeff_coe_mul_rescale_exp`: the value `Q (x) exp (ψ x)` for `‖ψ x‖ < ρ`.
-* `PowerSeries.evalAt_hasseDeriv_coe_mul_rescale_exp`: the value of the `t`-th Hasse derivative,
-  `∑_{u + v = t} (D⁽ᵘ⁾ Q)(x) (ψ ^ v / v!) exp (ψ x)` for `‖ψ x‖ < ρ`.
+* {forward}`PowerSeries.norm_coeff_coe_mul_rescale_exp_mul_pow_le`: the coefficient bound for
+  $`Q(X) \exp(\psi X)`.
+* {forward}`PowerSeries.hasSum_coeff_coe_mul_rescale_exp`: the value $`Q(x) \exp(\psi x)` for
+  $`\|\psi x\| < \rho`.
+* {forward}`PowerSeries.evalAt_hasseDeriv_coe_mul_rescale_exp`: the value of the $`t`-th Hasse
+  derivative, $`\sum_{u + v = t} (D^{(u)} Q)(x) \frac{\psi^v}{v!} \exp(\psi x)` for
+  $`\|\psi x\| < \rho`.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 2.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed., GTM 58,
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 2.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, 2nd ed., GTM 58,
   Chapter IV, §1.
-* M. Karatarakis, `Mathlib/NumberTheory/Transcendental/Baker/Padic/ExpSeries.lean` on the
-  `baker-padic` branch of `mkaratarakis/mathlib4` (commit `65cdef5722`), which formalizes these
-  series as `expPolySeq`.
+* M. Karatarakis,
+  [Mathlib/NumberTheory/Transcendental/Baker/Padic/ExpSeries.lean](https://github.com/mkaratarakis/mathlib4/blob/65cdef5722/Mathlib/NumberTheory/Transcendental/Baker/Padic/ExpSeries.lean)
+  on the [baker-padic](https://github.com/mkaratarakis/mathlib4/tree/baker-padic) branch of
+  [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4) (commit 65cdef5722), which
+  formalizes these series as expPolySeq.
 -/
 
 public section
@@ -62,9 +71,9 @@ namespace PowerSeries
 variable {p : ℕ} [Fact p.Prime] {L : Type*} [NormedField L] [Algebra ℚ L]
   [NormedAlgebra ℚ_[p] L]
 
-/-- **The coefficients of `Q (X) exp (ψ X)`.** If `‖Q_j‖ r ^ j ≤ M` for every `j` and
-`‖ψ‖ r ≤ p ^ (-1 / (p - 1))`, then every coefficient `c_k` of `Q (X) exp (ψ X)` satisfies
-`‖c_k‖ r ^ k ≤ M`. -/
+/-- *The coefficients of $`Q(X) \exp(\psi X)`.* If $`\|Q_j\| r^j \le M` for every $`j` and
+$`\|\psi\| r \le p^{-1 / (p - 1)}`, then every coefficient $`c_k` of $`Q(X) \exp(\psi X)` satisfies
+$`\|c_k\| r^k \le M`. -/
 theorem norm_coeff_coe_mul_rescale_exp_mul_pow_le {Q : L[X]} {ψ : L} {r M : ℝ} (hr : 0 ≤ r)
     (hQ : ∀ j, ‖Q.coeff j‖ * r ^ j ≤ M) (hψ : ‖ψ‖ * r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (k : ℕ) :
     ‖coeff k ((Q : L⟦X⟧) * rescale ψ (exp L))‖ * r ^ k ≤ M :=
@@ -73,9 +82,9 @@ theorem norm_coeff_coe_mul_rescale_exp_mul_pow_le {Q : L[X]} {ψ : L} {r M : ℝ
 
 variable [CompleteSpace L]
 
-/-- **The value of `Q (X) exp (ψ X)`.** Over a complete normed field over `ℚ_[p]`, if
-`‖ψ x‖ < p ^ (-1 / (p - 1))`, the coefficients `c_k` of `Q (X) exp (ψ X)` satisfy
-`∑ c_k x ^ k = Q (x) exp (ψ x)`. -/
+/-- *The value of $`Q(X) \exp(\psi X)`.* Over a complete normed field over $`\mathbb{Q}_p`, if
+$`\|\psi x\| < p^{-1 / (p - 1)}`, the coefficients $`c_k` of $`Q(X) \exp(\psi X)` satisfy
+$`\sum_k c_k x^k = Q(x) \exp(\psi x)`. -/
 theorem hasSum_coeff_coe_mul_rescale_exp (Q : L[X]) {ψ x : L}
     (hψx : ‖ψ * x‖ < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
     HasSum (fun k ↦ coeff k ((Q : L⟦X⟧) * rescale ψ (exp L)) * x ^ k)
@@ -89,10 +98,10 @@ theorem hasSum_coeff_coe_mul_rescale_exp (Q : L[X]) {ψ x : L}
   rw [IsRestricted.evalAt_mul hQ hE le_rfl, evalAt_coe, evalAt_rescale, evalAt_exp] at h
   simpa only [smul_eq_mul, Polynomial.coe_aeval_eq_eval] using h
 
-/-- **The Hasse derivatives of `Q (X) exp (ψ X)`.** Over a complete normed field over `ℚ_[p]`, if
-`‖ψ x‖ < p ^ (-1 / (p - 1))`, then the `t`-th Hasse derivative of `Q (X) exp (ψ X)` takes at `x`
-the value given by the Leibniz rule,
-`∑_{u + v = t} (D⁽ᵘ⁾ Q)(x) (ψ ^ v / v!) exp (ψ x)`. -/
+/-- *The Hasse derivatives of $`Q(X) \exp(\psi X)`.* Over a complete normed field over
+$`\mathbb{Q}_p`, if $`\|\psi x\| < p^{-1 / (p - 1)}`, then the {lean}`t`-th Hasse derivative of
+$`Q(X) \exp(\psi X)` takes at {lean}`x` the value given by the Leibniz rule,
+$`\sum_{u + v = t} (D^{(u)} Q)(x) \frac{\psi^v}{v!} \exp(\psi x)`. -/
 theorem evalAt_hasseDeriv_coe_mul_rescale_exp (Q : L[X]) {ψ x : L}
     (hψx : ‖ψ * x‖ < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (t : ℕ) :
     (hasseDeriv t ((Q : L⟦X⟧) * rescale ψ (exp L))).evalAt x =

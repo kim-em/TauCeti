@@ -7,38 +7,50 @@ module
 
 public import Mathlib.RingTheory.Binomial
 public import Mathlib.RingTheory.Polynomial.HilbertPoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree bounds and integrality for Hilbert polynomials
 
-This file extends Mathlib's `Polynomial.hilbertPoly` API with two ingredients needed when turning
-the rational Hilbert–Serre series of a `ℤ`-graded module into its eventual Hilbert polynomial:
+This file extends Mathlib's {name}`Polynomial.hilbertPoly` API with two ingredients needed when
+turning the rational Hilbert–Serre series of a $`\mathbb{Z}`-graded module into its eventual Hilbert
+polynomial:
 
-* **Degree bounds.** Over any ring `R`, `(ascPochhammer R d).comp (X - C c + 1)` has degree at
-  most `d`. Over any field `F` (with no characteristic assumption), `preHilbertPoly F d k`
-  therefore has degree at most `d`, and `hilbertPoly p d` has degree strictly less than `d` in
-  `WithBot ℕ`. In particular, for `d = 0` it has degree `⊥ < 0`.
-* **Integer values and integrality of `(e - 1)! • hilbertPoly`.** Whenever `d! ≠ 0` in `F`,
-  evaluating `preHilbertPoly F d k` at an integer `z` yields the generalized multichoose number
-  `Ring.multichoose (z - k + 1) d` cast to `F`. Consequently, for every integer polynomial
-  `h : ℤ[X]` and every field `F`, `hilbertPoly (h.map (Int.castRingHom F)) d` takes integer values
-  at every integer `z : ℤ`, and multiplying `hilbertPoly (h.map (Int.castRingHom ℚ)) e` by
-  `(e - 1)!` produces a polynomial with integer coefficients.
+* *Degree bounds.* Over any ring $`R`, $`\operatorname{ascPochhammer}(R, d) \circ (X - C(c) + 1)`
+  has degree at most $`d`. Over any field $`F` (with no characteristic assumption),
+  $`\operatorname{preHilbertPoly}(F, d, k)` therefore has degree at most $`d`, and
+  $`\operatorname{hilbertPoly}(p, d)` has degree strictly less than $`d` in {lean}`WithBot ℕ`. In
+  particular, for $`d = 0` it has degree $`\bot < 0`.
+* *Integer values and integrality of $`(e - 1)! \cdot \operatorname{hilbertPoly}`.* Whenever
+  $`d! \ne 0` in $`F`, evaluating $`\operatorname{preHilbertPoly}(F, d, k)` at an integer $`z`
+  yields the generalized multichoose number {forward_lean}`Ring.multichoose (z - k + 1) d` cast to
+  $`F`. Consequently, for every integer polynomial $`h : \mathbb{Z}[X]` and every field $`F`,
+  $`\operatorname{hilbertPoly}(h_F, d)` takes integer values at every integer $`z : \mathbb{Z}`,
+  where $`h_F` is the image of $`h` in $`F[X]`, and multiplying
+  $`\operatorname{hilbertPoly}(h_{\mathbb{Q}}, e)` by $`(e - 1)!` produces a polynomial with
+  integer coefficients.
 
 ## Main results
 
-* `Polynomial.degree_ascPochhammer_comp_X_sub_C_add_one_le`:
-  `((ascPochhammer R d).comp (X - C c + 1)).degree ≤ d`.
-* `Polynomial.degree_preHilbertPoly_le`: `(preHilbertPoly F d k).degree ≤ d`.
-* `Polynomial.degree_hilbertPoly_lt`: `(hilbertPoly p d).degree < (d : WithBot ℕ)`.
-* `Polynomial.preHilbertPoly_eval_intCast`: evaluating `preHilbertPoly F d k` at an integer gives
-  `Ring.multichoose (z - k + 1) d` when `d! ≠ 0` in `F`.
-* `Polynomial.exists_int_eval_hilbertPoly_map_intCast`: for `h : ℤ[X]`, `hilbertPoly` of the image
-  of `h` takes integer values at every integer.
-* `Polynomial.exists_map_eq_factorial_nsmul_hilbertPoly`: for `h : ℤ[X]`,
-  `(e - 1)! • hilbertPoly (h.map (Int.castRingHom ℚ)) e` has integer coefficients and degree `< e`.
-* `Polynomial.hilbertPoly_one_eval_natCast_succ`: in characteristic zero, `hilbertPoly 1 d` takes
-  the value `d.multichoose (n + 1)` at `n + 1`.
+* {forward}`Polynomial.degree_ascPochhammer_comp_X_sub_C_add_one_le`:
+  $`\deg(\operatorname{ascPochhammer}(R, d) \circ (X - C(c) + 1)) \le d`.
+* {forward}`Polynomial.degree_preHilbertPoly_le`:
+  $`\deg(\operatorname{preHilbertPoly}(F, d, k)) \le d`.
+* {forward}`Polynomial.degree_hilbertPoly_lt`: $`\deg(\operatorname{hilbertPoly}(p, d)) < d` in
+  {lean}`WithBot ℕ`.
+* {forward}`Polynomial.preHilbertPoly_eval_intCast`: evaluating
+  $`\operatorname{preHilbertPoly}(F, d, k)` at an integer gives
+  {forward_lean}`Ring.multichoose (z - k + 1) d` when $`d! \ne 0` in $`F`.
+* {forward}`Polynomial.exists_int_eval_hilbertPoly_map_intCast`: for $`h : \mathbb{Z}[X]`,
+  {name}`Polynomial.hilbertPoly` of the image of $`h` takes integer values at every integer.
+* {forward}`Polynomial.exists_map_eq_factorial_nsmul_hilbertPoly`: for $`h : \mathbb{Z}[X]`,
+  $`(e - 1)! \cdot \operatorname{hilbertPoly}(h_{\mathbb{Q}}, e)` has integer coefficients and
+  degree $`< e`, where $`h_{\mathbb{Q}}` is the image of $`h` in $`\mathbb{Q}[X]`.
+* {forward}`Polynomial.hilbertPoly_one_eval_natCast_succ`: in characteristic zero,
+  $`\operatorname{hilbertPoly}(1, d)` takes the value {forward_lean}`(d : ℕ).multichoose (n + 1)` at
+  $`n + 1`.
 -/
 
 public section
@@ -47,7 +59,8 @@ namespace Polynomial
 
 section Degree
 
-/-- Composing `ascPochhammer R d` with `X - C c + 1` has degree at most `d` over any ring. -/
+/-- Composing {lean}`ascPochhammer R d` with {lean}`X - C c + 1` has degree at most {lean}`d` over
+any ring. -/
 theorem degree_ascPochhammer_comp_X_sub_C_add_one_le {R : Type*} [Ring R] (d : ℕ) (c : R) :
     ((ascPochhammer R d).comp (X - C c + 1)).degree ≤ d := by
   have hdeg : (ascPochhammer R d).natDegree ≤ d := by
@@ -61,15 +74,15 @@ theorem degree_ascPochhammer_comp_X_sub_C_add_one_le {R : Type*} [Ring R] (d : �
 
 variable (F : Type*) [Field F]
 
-/-- The basic Hilbert polynomial `preHilbertPoly F d k` has degree at most `d`, over any field
-(without assuming characteristic zero). -/
+/-- The basic Hilbert polynomial {lean}`preHilbertPoly F d k` has degree at most {lean}`d`, over any
+field (without assuming characteristic zero). -/
 theorem degree_preHilbertPoly_le (d k : ℕ) : (preHilbertPoly F d k).degree ≤ d :=
   (degree_smul_le _ _).trans (degree_ascPochhammer_comp_X_sub_C_add_one_le d (k : F))
 
 variable {F}
 
-/-- The Hilbert polynomial `hilbertPoly p d` has degree strictly less than `d` in `WithBot ℕ`,
-over any field. -/
+/-- The Hilbert polynomial {lean}`hilbertPoly p d` has degree strictly less than {lean}`d` in
+{lean}`WithBot ℕ`, over any field. -/
 theorem degree_hilbertPoly_lt (p : F[X]) (d : ℕ) :
     (hilbertPoly p d).degree < (d : WithBot ℕ) := by
   cases d with
@@ -89,8 +102,9 @@ section IntEval
 
 variable (F : Type*) [Field F]
 
-/-- Evaluating `preHilbertPoly F d k` at an integer `z` yields the generalized multichoose number
-`Ring.multichoose (z - k + 1) d`, provided `d!` is nonzero in `F`. -/
+/-- Evaluating {lean}`preHilbertPoly F d k` at an integer {lean}`z` yields the generalized
+multichoose number {lean}`Ring.multichoose (z - k + 1) d`, provided $`d!` is nonzero in {lean}`F`.
+-/
 theorem preHilbertPoly_eval_intCast {d : ℕ} (hfac : (d.factorial : F) ≠ 0) (k : ℕ) (z : ℤ) :
     (preHilbertPoly F d k).eval (z : F) = ((Ring.multichoose (z - k + 1 : ℤ) d : ℤ) : F) := by
   rw [preHilbertPoly, eval_smul, smul_eq_mul, eval_comp]
@@ -109,8 +123,9 @@ theorem preHilbertPoly_eval_intCast {d : ℕ} (hfac : (d.factorial : F) ≠ 0) (
 
 variable {F}
 
-/-- For any integer polynomial `h : ℤ[X]`, `hilbertPoly (h.map (Int.castRingHom F)) d` takes
-integer values at every integer `z : ℤ`, over any field `F`. -/
+/-- For any integer polynomial $`h : \mathbb{Z}[X]`,
+{lean}`hilbertPoly (h.map (Int.castRingHom F)) d` takes integer values at every integer
+$`z : \mathbb{Z}`, over any field {lean}`F`. -/
 theorem exists_int_eval_hilbertPoly_map_intCast (h : ℤ[X]) (d : ℕ) (z : ℤ) :
     ∃ m : ℤ, (hilbertPoly (h.map (Int.castRingHom F)) d).eval (z : F) = (m : F) := by
   cases d with
@@ -126,8 +141,8 @@ theorem exists_int_eval_hilbertPoly_map_intCast (h : ℤ[X]) (d : ℕ) (z : ℤ)
       rw [eval_smul, smul_eq_mul, coeff_map, eq_intCast, preHilbertPoly_eval_intCast F hfac,
         Int.cast_mul]
 
-/-- Multiplying `hilbertPoly (h.map (Int.castRingHom ℚ)) e` by `(e - 1)!` yields a polynomial with
-integer coefficients and degree strictly less than `e`. -/
+/-- Multiplying {lean}`hilbertPoly (h.map (Int.castRingHom ℚ)) e` by $`(e - 1)!` yields a polynomial
+with integer coefficients and degree strictly less than {lean}`e`. -/
 theorem exists_map_eq_factorial_nsmul_hilbertPoly (h : ℤ[X]) (e : ℕ) :
     ∃ Q : ℤ[X], Q.degree < (e : WithBot ℕ) ∧
       Q.map (Int.castRingHom ℚ) =
@@ -163,10 +178,10 @@ section One
 
 variable {F : Type*} [Field F] [CharZero F]
 
-/-- In characteristic zero, the Hilbert polynomial of `1 / (1 - X) ^ d` takes the value
-`d.multichoose (n + 1)` at `n + 1`: the coefficient of `X ^ (n + 1)` in `1 / (1 - X) ^ d` counts the
-monomials of degree `n + 1` in `d` variables. At `0` the value is `0` for `d = 0`, not
-`d.multichoose 0 = 1`. -/
+/-- In characteristic zero, the Hilbert polynomial of $`1 / (1 - X)^d` takes the value
+{lean}`d.multichoose (n + 1)` at $`n + 1`: the coefficient of $`X^{n + 1}` in $`1 / (1 - X)^d`
+counts the monomials of degree $`n + 1` in {lean}`d` variables. At $`0` the value is $`0` for
+$`d = 0`, not {lean}`d.multichoose 0 = 1`. -/
 theorem hilbertPoly_one_eval_natCast_succ (d n : ℕ) :
     (hilbertPoly (1 : F[X]) d).eval ((n + 1 : ℕ) : F) = d.multichoose (n + 1) := by
   rcases Nat.eq_zero_or_pos d with rfl | hd

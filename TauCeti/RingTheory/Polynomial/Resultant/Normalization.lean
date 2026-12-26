@@ -9,22 +9,24 @@ public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.RingTheory.Polynomial.ScaleRoots
 
+set_option doc.verso true
+
 /-!
 # Discriminants under integral normalization
 
-Integral normalization replaces a nonzero degree `n` polynomial with leading coefficient `a` by a
-monic polynomial whose roots are the original roots multiplied by `a`. Its discriminant is
-`a ^ ((n - 1) * (n - 2))` times the original discriminant. This identity lets one reduce
+Integral normalization replaces a nonzero degree $`n` polynomial with leading coefficient $`a` by a
+monic polynomial whose roots are the original roots multiplied by $`a`. Its discriminant is
+$`a^{(n - 1) \cdot (n - 2)}` times the original discriminant. This identity lets one reduce
 nonmonic polynomial families to monic families while retaining control of the discriminant,
 even when the leading coefficient vanishes on an exceptional parameter set.
 
 We first establish the root-scaling law over any commutative ring. Both formulas use
-Mathlib's convention that constant polynomials, including zero, have discriminant `1`.
+Mathlib's convention that constant polynomials, including zero, have discriminant $`1`.
 
-Mathlib's `scaleRoots` and `integralNormalization` satisfy
-`f.scaleRoots f.leadingCoeff = f.integralNormalization * C f.leadingCoeff`.
-The root-scaling identity controls the discriminant before monic normalization; for nonzero
-`f`, the integral-normalization identity gives the discriminant of the resulting monic polynomial.
+Mathlib's {name}`Polynomial.scaleRoots` and {name}`Polynomial.integralNormalization` satisfy
+{lean}`∀ f : Polynomial ℤ, f.scaleRoots f.leadingCoeff = f.integralNormalization * Polynomial.C f.leadingCoeff`.
+The root-scaling identity controls the discriminant before monic normalization; for nonzero $`f`,
+the integral-normalization identity gives the discriminant of the resulting monic polynomial.
 
 ## References
 
@@ -71,8 +73,8 @@ private theorem discr_scaleRoots_of_splits [IsDomain R] {f : R[X]}
   simp only [natDegree_C_mul hlc, natDegree_finsetProd_X_sub_C_eq_card, card_univ, Fintype.card_fin]
   ring
 
-/-- Scaling every root by `a` multiplies the discriminant of a degree `n` polynomial by
-`a ^ (n * (n - 1))`. The formula holds over every commutative ring, including at `a = 0`. -/
+/-- Scaling every root by {lean}`a` multiplies the discriminant of a degree $`n` polynomial by
+$`a^{n \cdot (n - 1)}`. The formula holds over every commutative ring, including at $`a = 0`. -/
 @[simp]
 theorem discr_scaleRoots (f : R[X]) (a : R) :
     (f.scaleRoots a).discr = a ^ (f.natDegree * (f.natDegree - 1)) * f.discr := by
@@ -108,9 +110,9 @@ theorem discr_scaleRoots (f : R[X]) (a : R) :
       map_mul, map_pow, ← discr_map_of_natDegree_eq φ hmap, hg, hnat] at key
     exact key
 
-/-- Integral normalization multiplies the discriminant of a degree `n` polynomial by the
-`(n - 1) * (n - 2)` power of its leading coefficient. In particular, normalization preserves the
-form “a power of a parameter times a unit” when both the leading coefficient and the
+/-- Integral normalization multiplies the discriminant of a degree $`n` polynomial by the
+$`(n - 1) \cdot (n - 2)` power of its leading coefficient. In particular, normalization preserves
+the form “a power of a parameter times a unit” when both the leading coefficient and the
 discriminant have that form. Constants and zero are included. -/
 @[simp]
 theorem discr_integralNormalization (f : R[X]) :

@@ -18,40 +18,47 @@ import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties of algebraic power series
 
-A power series `g` over a commutative ring `R` is *algebraic* if `P(X, g) = 0` for some nonzero
-polynomial `P` with coefficients in `R[X]`, in Mathlib's terms `IsAlgebraic R[X] g`. Over a domain,
-the algebraic series form a subalgebra, Mathlib's `Subalgebra.algebraicClosure R[X] R⟦X⟧`. This file
-shows that they are also preserved by rescaling, inversion, substitution and differentiation, and
-that algebraicity does not change when the coefficients are extended.
+A power series $`g` over a commutative ring $`R` is _algebraic_ if $`P(X, g) = 0` for some nonzero
+polynomial $`P` with coefficients in $`R[X]`, in Mathlib's terms {name}`IsAlgebraic` over
+$`R[X]`. Over a domain, the algebraic series form a subalgebra, Mathlib's
+{name}`Subalgebra.algebraicClosure` of $`R[X]` in $`R[\![X]\!]`. This file shows that they are
+also preserved by rescaling, inversion, substitution and differentiation, and that algebraicity
+does not change when the coefficients are extended.
 
-The usual argument for the derivative differentiates `P(X, g) = 0` to `P_X(X, g) + P_Y(X, g) g' = 0`
-and takes `P` of least degree, so that `P_Y(X, g) ≠ 0` in characteristic `0`. Here the
-characteristic is arbitrary: over a perfect field, an equation with `P_X = P_Y = 0` is the `p`-th
-power of a smaller one.
+The usual argument for the derivative differentiates $`P(X, g) = 0` to
+$`P_X(X, g) + P_Y(X, g) g' = 0` and takes $`P` of least degree, so that $`P_Y(X, g) \ne 0` in
+characteristic $`0`. Here the characteristic is arbitrary: over a perfect field, an equation with
+$`P_X = P_Y = 0` is the $`p`-th power of a smaller one.
 
 ## Main results
 
-* `PowerSeries.isAlgebraic_map_algebraMap_iff`: for a nontrivial torsion-free algebra `S` over a
-  domain `R`, a series over `R` is algebraic over `S[X]` if and only if it is algebraic over `R[X]`.
-* `PowerSeries.isAlgebraic_rescale`: `g(a X)` is algebraic if `g` is, over any commutative ring.
-* `PowerSeries.isAlgebraic_inv`: `g⁻¹` is algebraic if `g` is, over a field.
-* `PowerSeries.isAlgebraic_subst`: `g(h)` is algebraic if `g` and `h` are and `h` has zero constant
-  coefficient, over a domain.
-* `PowerSeries.isAlgebraic_derivative`: `d⁄dX g` is algebraic if `g` is, over any domain.
+* {forward}`PowerSeries.isAlgebraic_map_algebraMap_iff`: for a nontrivial torsion-free algebra $`S`
+  over a domain $`R`, a series over $`R` is algebraic over $`S[X]` if and only if it is algebraic
+  over $`R[X]`.
+* {forward}`PowerSeries.isAlgebraic_rescale`: $`g(a X)` is algebraic if $`g` is, over any
+  commutative ring.
+* {forward}`PowerSeries.isAlgebraic_inv`: $`g^{-1}` is algebraic if $`g` is, over a field.
+* {forward}`PowerSeries.isAlgebraic_subst`: $`g(h)` is algebraic if $`g` and $`h` are and $`h` has
+  zero constant coefficient, over a domain.
+* {forward}`PowerSeries.isAlgebraic_derivative`: $`\frac{d}{dX} g` is algebraic if $`g` is, over any
+  domain.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, 2nd ed., Cambridge University Press, 2024,
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, 2nd ed., Cambridge University Press, 2024,
   Definition 6.1.1, (6.12) and the proof of Theorem 6.3.3.
-* M. Kauers and P. Paule, *The Concrete Tetrahedron*, Springer, 2011, Theorem 6.3.
+* M. Kauers and P. Paule, _The Concrete Tetrahedron_, Springer, 2011, Theorem 6.3.
 
-Adapted in part from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>),
-`COMB/DFinite/RationalHadamard.lean` and `COMB/DFinite/Algebraic.lean`, where the coefficients are
-in a field, of characteristic `0` for the derivative.
+Adapted in part from B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`),
+COMB/DFinite/RationalHadamard.lean and COMB/DFinite/Algebraic.lean, where the coefficients are
+in a field, of characteristic $`0` for the derivative.
 -/
 
 public section
@@ -64,9 +71,10 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Coefficient rings -/
 
-/-- Let `P(X, Y)` be an equation over `S` for a series `g` with coefficients in `R`. Applying an
-`R`-linear map `l : S → A` to the coefficients of `P` gives an equation for `g` over `A`. It is
-nonzero if `l` does not kill all the coefficients of `P`. -/
+/-- Let $`P(X, Y)` be an equation over {lean}`S` for a series {lean}`g` with coefficients in
+{lean}`R`. Applying an {lean}`R`-linear map $`l : S \to A` to the coefficients of {lean}`P` gives an
+equation for {lean}`g` over {lean}`A`. It is nonzero if {lean}`l` does not kill all the coefficients
+of {lean}`P`. -/
 private theorem isAlgebraic_map_of_linearMap {S A : Type*} [CommRing S] [Algebra R S]
     [CommRing A] [Algebra R A] (l : S →ₗ[R] A) {g : R⟦X⟧} {P : S[X][X]}
     (hPg : Polynomial.aeval (map (algebraMap R S) g) P = 0) {i j : ℕ}
@@ -97,10 +105,10 @@ private theorem isAlgebraic_map_of_linearMap {S A : Type*} [CommRing S] [Algebra
     rw [Polynomial.coeff_coe, Polynomial.coeff_coe, hQ, coeff_map, coeff_map, mul_comm,
       mul_comm _ (algebraMap R S _), ← Algebra.smul_def, ← Algebra.smul_def, map_smul]
 
-/-- **Algebraicity does not depend on the coefficient ring.** Let `R` be a domain and `S` a
-nontrivial commutative `R`-algebra which is torsion-free as an `R`-module, for instance a field
-extension of a field. A series with coefficients in `R` is algebraic over `S[X]` if and only if it
-is algebraic over `R[X]`. The extension need not be algebraic. -/
+/-- *Algebraicity does not depend on the coefficient ring.* Let {lean}`R` be a domain and {lean}`S`
+a nontrivial commutative {lean}`R`-algebra which is torsion-free as an {lean}`R`-module, for
+instance a field extension of a field. A series with coefficients in {lean}`R` is algebraic over
+$`S[X]` if and only if it is algebraic over $`R[X]`. The extension need not be algebraic. -/
 theorem isAlgebraic_map_algebraMap_iff [IsDomain R] {S : Type*} [CommRing S] [Nontrivial S]
     [Algebra R S] [Module.IsTorsionFree R S] {g : R⟦X⟧} :
     IsAlgebraic S[X] (map (algebraMap R S) g) ↔ IsAlgebraic R[X] g := by
@@ -124,9 +132,9 @@ theorem isAlgebraic_map_algebraMap_iff [IsDomain R] {S : Type*} [CommRing S] [No
 
 /-! ### Rescaling, inverses and substitution -/
 
-/-- The rescaled series `g(a X)` of an algebraic series `g` is algebraic, for every `a`, over every
-commutative ring. If `P(X, g) = 0` and not all coefficients of `P` are divisible by `X`, then
-`P(a X, Y)` is a nonzero equation for `g(a X)`, also for `a = 0`. -/
+/-- The rescaled series $`g(a X)` of an algebraic series {lean}`g` is algebraic, for every
+{lean}`a`, over every commutative ring. If $`P(X, g) = 0` and not all coefficients of $`P` are
+divisible by {name}`X`, then $`P(a X, Y)` is a nonzero equation for $`g(a X)`, also for $`a = 0`. -/
 theorem isAlgebraic_rescale (a : R) {g : R⟦X⟧} (hg : IsAlgebraic R[X] g) :
     IsAlgebraic R[X] (rescale a g) := by
   obtain ⟨P, hP, hPg⟩ := hg
@@ -157,7 +165,7 @@ theorem isAlgebraic_rescale (a : R) {g : R⟦X⟧} (hg : IsAlgebraic R[X] g) :
     rw [← Polynomial.map_aeval_eq_aeval_map h, hQg, map_zero]
 
 /-- The inverse of an algebraic series over a field is algebraic. When the constant coefficient is
-`0` this is Mathlib's junk value `g⁻¹ = 0`. -/
+$`0` this is Mathlib's junk value $`g^{-1} = 0`. -/
 theorem isAlgebraic_inv {K : Type*} [Field K] {g : K⟦X⟧} (hg : IsAlgebraic K[X] g) :
     IsAlgebraic K[X] g⁻¹ := by
   by_cases h : constantCoeff g = 0
@@ -167,8 +175,9 @@ theorem isAlgebraic_inv {K : Type*} [Field K] {g : K⟦X⟧} (hg : IsAlgebraic K
     exact hg.invOf
 
 /-- Substituting an algebraic series with zero constant coefficient into an algebraic series over a
-domain gives an algebraic series. For `h ≠ 0` the series `g(h)` is algebraic over the ring of all
-algebraic series, since `h` is transcendental over the constants; algebraicity is transitive. -/
+domain gives an algebraic series. For $`h \ne 0` the series $`g(h)` is algebraic over the ring of
+all algebraic series, since {lean}`h` is transcendental over the constants; algebraicity is
+transitive. -/
 theorem isAlgebraic_subst [IsDomain R] {g h : R⟦X⟧} (hg : IsAlgebraic R[X] g)
     (hh : IsAlgebraic R[X] h) (hh0 : constantCoeff h = 0) : IsAlgebraic R[X] (g.subst h) := by
   have hs : HasSubst h := .of_constantCoeff_zero' hh0
@@ -196,9 +205,9 @@ theorem isAlgebraic_subst [IsDomain R] {g h : R⟦X⟧} (hg : IsAlgebraic R[X] g
 
 /-! ### Derivatives -/
 
-/-- Over a perfect field, an algebraic series is a root of a polynomial whose derivative in `Y`
-does not vanish at the series. Starting from any equation `P`, pass to its derivative in `Y`, to its
-derivative in `X`, or, when both derivatives are zero, to its `p`-th root. -/
+/-- Over a perfect field, an algebraic series is a root of a polynomial whose derivative in $`Y`
+does not vanish at the series. Starting from any equation {lean}`P`, pass to its derivative in $`Y`,
+to its derivative in {name}`X`, or, when both derivatives are zero, to its $`p`-th root. -/
 private theorem exists_aeval_derivative_ne_zero {K : Type*} [Field K] [PerfectField K] {g : K⟦X⟧}
     (P : K[X][X]) (hP : P ≠ 0) (hPg : Polynomial.aeval g P = 0) :
     ∃ Q : K[X][X], Polynomial.aeval g Q = 0 ∧
@@ -256,7 +265,7 @@ termination_by (P.natDegree, P.leadingCoeff.natDegree)
 decreasing_by all_goals (simp only [Prod.lex_iff]; omega)
 
 /-- The derivative of an algebraic series over a domain is algebraic, in every characteristic. In
-characteristic `p` the equation `P(X, g) = 0` has to be chosen with `P_Y(X, g) ≠ 0`, which is
+characteristic $`p` the equation $`P(X, g) = 0` has to be chosen with $`P_Y(X, g) \ne 0`, which is
 possible after extending the coefficients to a perfect field. -/
 theorem isAlgebraic_derivative [IsDomain R] {g : R⟦X⟧} (hg : IsAlgebraic R[X] g) :
     IsAlgebraic R[X] (d⁄dX g) := by

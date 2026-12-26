@@ -11,53 +11,59 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.RingTheory.PowerSeries.Exp
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear differential systems with polynomial coefficients
 
-Let `R` be a commutative ring, `T ∈ R[X]` a polynomial and `M` a square matrix over `R[X]`. A
-vector `F` of formal power series *solves the system* `T F' = M F`
-(`TauCeti.SolvesSystem T M F`) if `T Fᵢ' = ∑ⱼ Mᵢⱼ Fⱼ` for every `i`. When `R` is a domain and
-`T ≠ 0` this is the differential system `F' = G F` with the rational matrix `G = M / T`; the
-polynomial form avoids rational functions and is the form in which Siegel's E- and G-functions
-are assumed to satisfy a system in the Siegel–Shidlovskii and Galochkin–Chudnovsky theorems.
+Let $`R` be a commutative ring, $`T \in R[X]` a polynomial and $`M` a square matrix over $`R[X]`. A
+vector $`F` of formal power series _solves the system_ $`T F' = M F`
+({forward}`TauCeti.SolvesSystem` $`T`, $`M`, $`F`) if $`T F_i' = \sum_j M_{ij} F_j` for every $`i`.
+When $`R` is a domain and $`T \ne 0` this is the differential system $`F' = G F` with the rational
+matrix $`G = M / T`; the polynomial form avoids rational functions and is the form in which Siegel's
+E- and G-functions are assumed to satisfy a system in the Siegel–Shidlovskii and
+Galochkin–Chudnovsky theorems.
 
-Over a `ℚ`-algebra the higher derivatives of a solution are again given by polynomial matrices.
-Writing `F⁽ᵐ⁾ / m! = Bₘ F` with rational matrices `Bₘ`, the polynomial matrices `Pₘ = Tᵐ Bₘ`
-satisfy `P₀ = 1` and
+Over a $`\mathbb{Q}`-algebra the higher derivatives of a solution are again given by polynomial
+matrices. Writing $`F^{(m)} / m! = B_m F` with rational matrices $`B_m`, the polynomial matrices
+$`P_m = T^m B_m` satisfy $`P_0 = 1` and
 
-  `(m + 1) Pₘ₊₁ = T Pₘ' + Pₘ M - m T' Pₘ`,
+  $`(m + 1) P_{m+1} = T P_m' + P_m M - m T' P_m`,
 
-with entrywise derivatives. This recursion defines `TauCeti.scaledDividedSystemIterates T M m`
-for every `T` and `M`, and for every solution `F` it gives `Tᵐ F⁽ᵐ⁾ = m! Pₘ F`
-(`TauCeti.SolvesSystem.pow_mul_iterate_derivative`), with no hypothesis on `T`. Galochkin's
-condition on the growth of the denominators of the `Pₘ` is the arithmetic input of the
-Galochkin–Chudnovsky theorem. The analytic reading of the system on a disc of convergence is in
-`TauCeti.RingTheory.PowerSeries.DifferentialSystem.Analytic`.
+with entrywise derivatives. This recursion defines {forward}`TauCeti.scaledDividedSystemIterates`
+$`T`, $`M`, $`m` for every $`T` and $`M`, and for every solution $`F` it gives
+$`T^m F^{(m)} = m! P_m F` ({forward}`TauCeti.SolvesSystem.pow_mul_iterate_derivative`), with no
+hypothesis on $`T`. Galochkin's condition on the growth of the denominators of the $`P_m` is the
+arithmetic input of the Galochkin–Chudnovsky theorem. The analytic reading of the system on a disc
+of convergence is in {module -checked}`TauCeti.RingTheory.PowerSeries.DifferentialSystem.Analytic`.
 
 ## Main definitions
 
-* `TauCeti.SolvesSystem T M F`: the vector `F` solves `T F' = M F`.
-* `TauCeti.scaledDividedSystemIterates T M m`: the polynomial matrices `Pₘ`.
+* {forward}`TauCeti.SolvesSystem` $`T`, $`M`, $`F`: the vector $`F` solves $`T F' = M F`.
+* {forward}`TauCeti.scaledDividedSystemIterates` $`T`, $`M`, $`m`: the polynomial matrices $`P_m`.
 
 ## Main results
 
-* `TauCeti.solvesSystem_iff_mulVec`: the system in matrix form.
-* `TauCeti.SolvesSystem.add`, `TauCeti.SolvesSystem.smul`, `TauCeti.SolvesSystem.sum`: solutions
-  of one system are closed under constant linear combinations.
-* `TauCeti.SolvesSystem.mul_left`, `TauCeti.solvesSystem_mul_left_iff`: multiplying `T` and `M`
-  by a common polynomial keeps the solutions, and by a nonzero one over a domain gives the same
-  solutions.
-* `TauCeti.succ_nsmul_scaledDividedSystemIterates_succ`: the recursion of the `Pₘ`.
-* `TauCeti.SolvesSystem.pow_mul_iterate_derivative`: `Tᵐ F⁽ᵐ⁾ = m! Pₘ F` for every solution.
-* `TauCeti.scaledDividedSystemIterates_one_sub_X_one`,
-  `TauCeti.scaledDividedSystemIterates_one_one` and
-  `TauCeti.scaledDividedSystemIterates_one_zero_succ`: for `y' = y / (1 - z)` every `Pₘ` is the
-  identity, for `y' = y` it is `1 / m!`, and for `y' = 0` it vanishes for `m ≥ 1`.
+* {forward}`TauCeti.solvesSystem_iff_mulVec`: the system in matrix form.
+* {forward}`TauCeti.SolvesSystem.add`, {forward}`TauCeti.SolvesSystem.smul`,
+  {forward}`TauCeti.SolvesSystem.sum`: solutions of one system are closed under constant linear
+  combinations.
+* {forward}`TauCeti.SolvesSystem.mul_left`, {forward}`TauCeti.solvesSystem_mul_left_iff`:
+  multiplying $`T` and $`M` by a common polynomial keeps the solutions, and by a nonzero one over a
+  domain gives the same solutions.
+* {forward}`TauCeti.succ_nsmul_scaledDividedSystemIterates_succ`: the recursion of the $`P_m`.
+* {forward}`TauCeti.SolvesSystem.pow_mul_iterate_derivative`: $`T^m F^{(m)} = m! P_m F` for every
+  solution.
+* {forward}`TauCeti.scaledDividedSystemIterates_one_sub_X_one`,
+  {forward}`TauCeti.scaledDividedSystemIterates_one_one` and
+  {forward}`TauCeti.scaledDividedSystemIterates_one_zero_succ`: for $`y' = y / (1 - z)` every $`P_m`
+  is the identity, for $`y' = y` it is $`1 / m!`, and for $`y' = 0` it vanishes for $`m \ge 1`.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, lecture notes, Southwestern Center for Arithmetic
+* F. Beukers, _E-functions and G-functions_, lecture notes, Southwestern Center for Arithmetic
   Geometry, 2008, §2.2, §4.4 and §5.2, Lemma 5.2.1.
 -/
 
@@ -74,21 +80,21 @@ section Semiring
 
 variable {R : Type*} [CommSemiring R] {ι : Type*} [Fintype ι]
 
-/-- The vector `F` of power series solves the linear differential system `T F' = M F` with
-polynomial `T` and polynomial matrix `M`: `T Fᵢ' = ∑ⱼ Mᵢⱼ Fⱼ` for every `i`. Over a domain and
-for `T ≠ 0` this is the system `F' = (M / T) F`; for `T = 0` and `M = 0` every vector is a
-solution. -/
+/-- The vector {lean}`F` of power series solves the linear differential system $`T F' = M F` with
+polynomial {lean}`T` and polynomial matrix {lean}`M`: $`T F_i' = \sum_j M_{ij} F_j` for every $`i`.
+Over a domain and for $`T \ne 0` this is the system $`F' = (M / T) F`; for $`T = 0` and $`M = 0`
+every vector is a solution. -/
 def SolvesSystem (T : R[X]) (M : Matrix ι ι R[X]) (F : ι → R⟦X⟧) : Prop :=
   ∀ i, (T : R⟦X⟧) * d⁄dX (F i) = ∑ j, (M i j : R⟦X⟧) * F j
 
 variable {T : R[X]} {M : Matrix ι ι R[X]} {F G : ι → R⟦X⟧}
 
-/-- Unfolding `SolvesSystem`: the component equations `T Fᵢ' = ∑ⱼ Mᵢⱼ Fⱼ`. -/
+/-- Unfolding {name}`SolvesSystem`: the component equations $`T F_i' = \sum_j M_{ij} F_j`. -/
 theorem solvesSystem_def :
     SolvesSystem T M F ↔ ∀ i, (T : R⟦X⟧) * d⁄dX (F i) = ∑ j, (M i j : R⟦X⟧) * F j :=
   Iff.rfl
 
-/-- The system `T F' = M F` in matrix form, with `M` read as a matrix of power series. -/
+/-- The system $`T F' = M F` in matrix form, with {lean}`M` read as a matrix of power series. -/
 theorem solvesSystem_iff_mulVec :
     SolvesSystem T M F ↔ (fun i ↦ (T : R⟦X⟧) * d⁄dX (F i)) = Matrix.mulVec (M.map (↑)) F := by
   simp [solvesSystem_def, funext_iff, Matrix.mulVec, dotProduct]
@@ -119,7 +125,7 @@ theorem SolvesSystem.sum {κ : Type*} (s : Finset κ) (c : κ → R) {F : κ →
     exact ((hF k (s.mem_insert_self k)).smul (c k)).add
       (ih fun l hl ↦ hF l (Finset.mem_insert_of_mem hl))
 
-/-- Multiplying `T` and `M` by a common polynomial keeps every solution. -/
+/-- Multiplying {lean}`T` and {lean}`M` by a common polynomial keeps every solution. -/
 theorem SolvesSystem.mul_left (P : R[X]) (hF : SolvesSystem T M F) :
     SolvesSystem (P * T) (P • M) F := by
   intro i
@@ -130,8 +136,8 @@ end Semiring
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] {T : R[X]} {M : Matrix ι ι R[X]}
   {F : ι → R⟦X⟧}
 
-/-- Over a domain, multiplying `T` and `M` by a common nonzero polynomial does not change the
-solutions. -/
+/-- Over a domain, multiplying {lean}`T` and {lean}`M` by a common nonzero polynomial does not
+change the solutions. -/
 theorem solvesSystem_mul_left_iff [IsDomain R] {P : R[X]} (hP : P ≠ 0) :
     SolvesSystem (P * T) (P • M) F ↔ SolvesSystem T M F := by
   refine ⟨fun h i ↦ ?_, SolvesSystem.mul_left P⟩
@@ -139,7 +145,7 @@ theorem solvesSystem_mul_left_iff [IsDomain R] {P : R[X]} (hP : P ≠ 0) :
   refine mul_left_cancel₀ hP' ?_
   simpa [mul_assoc, Finset.mul_sum] using h i
 
-/-- The exponential series solves the scalar system `y' = y`, that is `T = 1` and `M = 1`. -/
+/-- The exponential series solves the scalar system $`y' = y`, that is $`T = 1` and $`M = 1`. -/
 theorem solvesSystem_exp [Algebra ℚ R] :
     SolvesSystem (1 : R[X]) (1 : Matrix (Fin 1) (Fin 1) R[X]) fun _ ↦ PowerSeries.exp R := by
   simp [solvesSystem_def, PowerSeries.derivative_exp]
@@ -150,8 +156,9 @@ section Iterates
 
 variable [DecidableEq ι] [Algebra ℚ R]
 
-/-- The polynomial matrices `Pₘ = Tᵐ Bₘ` of the system `T F' = M F`, where `F⁽ᵐ⁾ / m! = Bₘ F`:
-`P₀ = 1` and `Pₘ₊₁ = (T Pₘ' + Pₘ M - m T' Pₘ) / (m + 1)`, with entrywise derivatives. -/
+/-- The polynomial matrices $`P_m = T^m B_m` of the system $`T F' = M F`, where
+$`F^{(m)} / m! = B_m F`: $`P_0 = 1` and $`P_{m+1} = (T P_m' + P_m M - m T' P_m) / (m + 1)`, with
+entrywise derivatives. -/
 noncomputable def scaledDividedSystemIterates (T : R[X]) (M : Matrix ι ι R[X]) :
     ℕ → Matrix ι ι R[X]
   | 0 => 1
@@ -174,7 +181,7 @@ theorem scaledDividedSystemIterates_succ (T : R[X]) (M : Matrix ι ι R[X]) (m :
   rw [scaledDividedSystemIterates]
 
 /-- The recursion of the scaled divided iterates without division:
-`(m + 1) Pₘ₊₁ = T Pₘ' + Pₘ M - m T' Pₘ`. -/
+$`(m + 1) P_{m+1} = T P_m' + P_m M - m T' P_m`. -/
 theorem succ_nsmul_scaledDividedSystemIterates_succ (T : R[X]) (M : Matrix ι ι R[X]) (m : ℕ) :
     (m + 1) • scaledDividedSystemIterates T M (m + 1) =
       T • (scaledDividedSystemIterates T M m).map derivative +
@@ -185,7 +192,7 @@ theorem succ_nsmul_scaledDividedSystemIterates_succ (T : R[X]) (M : Matrix ι ι
     rw [Nat.cast_succ, mul_inv_cancel₀ (by positivity)]
   rw [this, one_smul]
 
-/-- For the scalar system `y' = y / (1 - z)`, every scaled divided iterate is the identity. -/
+/-- For the scalar system $`y' = y / (1 - z)`, every scaled divided iterate is the identity. -/
 @[simp]
 theorem scaledDividedSystemIterates_one_sub_X_one (m : ℕ) :
     scaledDividedSystemIterates (1 - Polynomial.X : R[X]) (1 : Matrix ι ι R[X]) m = 1 := by
@@ -205,7 +212,7 @@ theorem scaledDividedSystemIterates_one_sub_X_one (m : ℕ) :
       h2, smul_smul]
     simp [inv_mul_cancel₀ (Nat.cast_add_one_ne_zero (R := ℚ) m)]
 
-/-- For the scalar system `y' = y`, the scaled divided iterates are `1 / m!`. -/
+/-- For the scalar system $`y' = y`, the scaled divided iterates are $`1 / m!`. -/
 @[simp]
 theorem scaledDividedSystemIterates_one_one (m : ℕ) :
     scaledDividedSystemIterates (1 : R[X]) (1 : Matrix ι ι R[X]) m = ((m ! : ℚ)⁻¹) • 1 := by
@@ -215,7 +222,7 @@ theorem scaledDividedSystemIterates_one_one (m : ℕ) :
     simp [scaledDividedSystemIterates_succ, ih, Matrix.map_smul _ _ (derivative_smul _),
       smul_smul, Nat.factorial_succ, mul_comm]
 
-/-- For the system `y' = 0`, that is `T = 1` and `M = 0`, every scaled divided iterate after the
+/-- For the system $`y' = 0`, that is $`T = 1` and $`M = 0`, every scaled divided iterate after the
 first vanishes. -/
 @[simp]
 theorem scaledDividedSystemIterates_one_zero_succ (m : ℕ) :
@@ -229,8 +236,8 @@ theorem scaledDividedSystemIterates_one_zero_succ (m : ℕ) :
 /-! ### Higher derivatives of a solution -/
 
 omit [DecidableEq ι] [Algebra ℚ R] in
-/-- For a solution `F` of `T F' = M F`, the polynomial matrix `T A' + A M - c A` acts on `F` as
-`T (A F)' - c (A F)`. -/
+/-- For a solution {lean}`F` of $`T F' = M F`, the polynomial matrix $`T A' + A M - c A` acts on
+{lean}`F` as $`T (A F)' - c (A F)`. -/
 private theorem SolvesSystem.mulVec_smul_derivative_add_mul_sub (hF : SolvesSystem T M F)
     (A : Matrix ι ι R[X]) (c : R[X]) :
     Matrix.mulVec ((T • A.map derivative + A * M - c • A).map (↑)) F =
@@ -249,9 +256,10 @@ private theorem SolvesSystem.mulVec_smul_derivative_add_mul_sub (hF : SolvesSyst
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- For a solution `F` of `T F' = M F` over a `ℚ`-algebra, the higher derivatives are given by
-the scaled divided iterates: `Tᵐ Fᵢ⁽ᵐ⁾ = m! ∑ⱼ (Pₘ)ᵢⱼ Fⱼ`. No hypothesis on `T` is needed; when
-`R` is a domain and `T ≠ 0` this says `F⁽ᵐ⁾ / m! = (Pₘ / Tᵐ) F`. -/
+/-- For a solution {lean}`F` of $`T F' = M F` over a $`\mathbb{Q}`-algebra, the higher derivatives
+are given by the scaled divided iterates: $`T^m F_i^{(m)} = m! \sum_j (P_m)_{ij} F_j`. No hypothesis
+on {lean}`T` is needed; when {lean}`R` is a domain and $`T \ne 0` this says
+$`F^{(m)} / m! = (P_m / T^m) F`. -/
 theorem SolvesSystem.pow_mul_iterate_derivative (hF : SolvesSystem T M F) (m : ℕ) (i : ι) :
     (T : R⟦X⟧) ^ m * (d⁄dX)^[m] (F i) =
       m ! • ∑ j, (scaledDividedSystemIterates T M m i j : R⟦X⟧) * F j := by

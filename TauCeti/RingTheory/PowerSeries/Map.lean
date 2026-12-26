@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.PowerSeries.Restricted
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
 
+set_option doc.verso true
+
 /-!
 # Coefficient maps on restricted power series
 
 A bounded coefficient homomorphism acts on restricted power series through the multivariate
-`TauCeti.MvPowerSeries.restrictedMap`. Here we express its underlying univariate series and
+{name}`TauCeti.MvPowerSeries.restrictedMap`. Here we express its underlying univariate series and
 its compatibility with the polynomial inclusion. These formulas let polynomial factorizations
 and division identities be transported in the restricted-series ring.
 -/

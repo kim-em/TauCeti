@@ -9,31 +9,40 @@ public import Mathlib.RingTheory.Polynomial.ShiftedLegendre
 
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rodrigues' formula for the Legendre polynomials in the variable `x`
+# Rodrigues' formula for the Legendre polynomials in the variable $`x`
 
-Mathlib's `Polynomial.shiftedLegendre n` is the shifted Legendre polynomial `P*ₙ(y)`, with
-Rodrigues' formula `n! P*ₙ = (d/dy)ⁿ (yⁿ (1 - y)ⁿ)` (`Polynomial.factorial_mul_shiftedLegendre_eq`).
-The Legendre polynomial is `Pₙ(x) = P*ₙ((1 - x)/2)`. This file transports Rodrigues' formula to
-the variable `x`, over any commutative ring in which `2` is invertible:
+Mathlib's {forward_lean}`Polynomial.shiftedLegendre n` is the shifted Legendre polynomial
+$`P^*_n(y)`, with Rodrigues' formula $`n! \, P^*_n = (d/dy)^n (y^n (1 - y)^n)`
+({name}`Polynomial.factorial_mul_shiftedLegendre_eq`). The Legendre polynomial is
+$`P_n(x) = P^*_n((1 - x)/2)`. This file transports Rodrigues' formula to the variable $`x`, over any
+commutative ring in which $`2` is invertible:
 
-  `(d/dx)ⁿ (x² - 1)ⁿ = 2ⁿ n! Pₙ(x)`  (DLMF 14.7.13 at `m = 0`, DLMF 18.5.5 for `α = β = 0`),
+  $`(d/dx)^n (x^2 - 1)^n = 2^n n! P_n(x)` (DLMF 14.7.13 at $`m = 0`, DLMF 18.5.5 for
+  $`\alpha = \beta = 0`),
 
-and records the values `P*ₙ(0) = 1` and `P*ₙ(1) = (-1)ⁿ`, that is `Pₙ(1) = 1` and
-`Pₙ(-1) = (-1)ⁿ`.
+and records the values $`P^*_n(0) = 1` and $`P^*_n(1) = (-1)^n`, that is $`P_n(1) = 1` and
+$`P_n(-1) = (-1)^n`.
 
 ## Main results
 
-* `Polynomial.shiftedLegendre_zero`, `Polynomial.shiftedLegendre_one`: the base polynomials.
-* `Polynomial.eval_zero_shiftedLegendre`, `Polynomial.eval_one_shiftedLegendre`: the values at
-  `0` and `1`.
-* `Polynomial.iterate_derivative_X_sq_sub_one_pow`: Rodrigues' formula in the variable `x`.
+* {forward}`Polynomial.shiftedLegendre_zero`, {forward}`Polynomial.shiftedLegendre_one`: the base
+  polynomials.
+* {forward}`Polynomial.eval_zero_shiftedLegendre`, {forward}`Polynomial.eval_one_shiftedLegendre`:
+  the values at $`0` and $`1`.
+* {forward}`Polynomial.iterate_derivative_X_sq_sub_one_pow`: Rodrigues' formula in the variable
+  $`x`.
 
-The formula is the polynomial form of `iteratedDeriv_legendreRodrigues_numerator` in lean-DLMF
-(`DLMF/OrthogonalPolynomials/LegendreComplexLaplace.lean`), which proves it for its own Legendre
-polynomial by analytic continuation; the proof here is algebraic, by the substitution
-`y = (1 - x)/2`.
+The formula is the polynomial form of the iterated-derivative lemma for the Legendre Rodrigues
+numerator in lean-DLMF ([DLMF/OrthogonalPolynomials/LegendreComplexLaplace.lean][LCL]), which
+proves it for its own Legendre polynomial by analytic continuation; the proof here is algebraic,
+by the substitution $`y = (1 - x)/2`.
+
+[LCL]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/OrthogonalPolynomials/LegendreComplexLaplace.lean
 -/
 
 public section
@@ -42,36 +51,37 @@ open Nat
 
 namespace Polynomial
 
-/-- The shifted Legendre polynomial of degree zero is `1`. -/
+/-- The shifted Legendre polynomial of degree zero is $`1`. -/
 @[simp]
 theorem shiftedLegendre_zero : shiftedLegendre 0 = 1 := by
   simp [shiftedLegendre]
 
-/-- The shifted Legendre polynomial of degree one is `1 - 2X`. -/
+/-- The shifted Legendre polynomial of degree one is $`1 - 2X`. -/
 @[simp]
 theorem shiftedLegendre_one : shiftedLegendre 1 = 1 - 2 * X := by
   norm_num [shiftedLegendre, Finset.sum_range_succ, sub_eq_add_neg]
 
-/-- The Legendre polynomial of degree one evaluates to its argument when `2 ≠ 0`. -/
+/-- The Legendre polynomial of degree one evaluates to its argument when $`2 \ne 0`. -/
 theorem legP_one {K : Type*} [Field K] [NeZero (2 : K)] (z : K) :
     ((shiftedLegendre 1).map (Int.castRingHom K)).eval ((1 - z) / 2) = z := by
   simp [mul_div_cancel₀ _ (NeZero.ne (2 : K))]
 
-/-- The shifted Legendre polynomial takes the value `1` at `0`, that is `Pₙ(1) = 1`. -/
+/-- The shifted Legendre polynomial takes the value $`1` at $`0`, that is $`P_n(1) = 1`. -/
 @[simp]
 theorem eval_zero_shiftedLegendre (n : ℕ) : (shiftedLegendre n).eval 0 = 1 := by
   simp [← coeff_zero_eq_eval_zero, coeff_shiftedLegendre]
 
-/-- The shifted Legendre polynomial takes the value `(-1)ⁿ` at `1`, that is `Pₙ(-1) = (-1)ⁿ`. -/
+/-- The shifted Legendre polynomial takes the value $`(-1)^n` at $`1`, that is $`P_n(-1) = (-1)^n`.
+-/
 @[simp]
 theorem eval_one_shiftedLegendre (n : ℕ) : (shiftedLegendre n).eval 1 = (-1) ^ n := by
   simpa using shiftedLegendre_eval_symm n (1 : ℤ)
 
 variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
-/-- **Rodrigues' formula** in the variable `x` (DLMF 14.7.13 at `m = 0`):
-`(d/dx)ⁿ (x² - 1)ⁿ = 2ⁿ n! Pₙ(x)`, where `Pₙ(x) = P*ₙ((1 - x)/2)` is the shifted Legendre
-polynomial `shiftedLegendre n` composed with `(1 - X)/2`. -/
+/-- *Rodrigues' formula* in the variable $`x` (DLMF 14.7.13 at $`m = 0`):
+$`(d/dx)^n (x^2 - 1)^n = 2^n n! P_n(x)`, where $`P_n(x) = P^*_n((1 - x)/2)` is the shifted Legendre
+polynomial {lean}`shiftedLegendre n` composed with $`(1 - X)/2`. -/
 theorem iterate_derivative_X_sq_sub_one_pow (n : ℕ) :
     derivative^[n] ((X ^ 2 - 1 : R[X]) ^ n) =
       C (2 ^ n * n ! : R) * ((shiftedLegendre n).map (Int.castRingHom R)).comp

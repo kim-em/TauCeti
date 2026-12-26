@@ -13,29 +13,33 @@ import TauCeti.Algebra.Squarefree
 import TauCeti.RingTheory.Polynomial.Localization
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squarefree bases of finite families of polynomials
 
-Let `D` be a GCD domain and `F` a finite family of polynomials in one distinguished variable
-over `D`. A *squarefree basis* of `F`, in McCallum's sense, is a finite set `B` of primitive,
+Let $`D` be a GCD domain and $`F` a finite family of polynomials in one distinguished variable
+over $`D`. A _squarefree basis_ of $`F`, in McCallum's sense, is a finite set $`B` of primitive,
 squarefree polynomials of positive degree which are pairwise relatively prime, such that every
-member of `F` is a constant times a product of powers of members of `B`. The constant is the
+member of $`F` is a constant times a product of powers of members of $`B`. The constant is the
 content of the member up to a unit, since products of primitive polynomials are primitive.
 
-Every irreducible basis (`Finset.IsIrreducibleBasis`) is a squarefree basis, but the members
-of a squarefree basis need not be irreducible: over `ℤ`, `{X ^ 2 - 1}` is a squarefree basis
-of itself, and the nonconstant factors `sᵢ` of a factorization `f = c * ∏ i, sᵢ ^ i` of a
-single polynomial `f` into primitive, squarefree, pairwise relatively prime `sᵢ` form a
-squarefree basis of `{f}`. McCallum's family lifting theorem only uses
-the properties recorded here.
+Every irreducible basis
+({name (scope := "TauCeti.RingTheory.Polynomial.IrreducibleBasis.Basic")}`Finset.IsIrreducibleBasis`)
+is a squarefree basis, but the members of a squarefree basis need not be irreducible: over
+$`\mathbb{Z}`, $`\{X^2 - 1\}` is a squarefree basis of itself, and the nonconstant factors $`s_i` of
+a factorization $`f = c \cdot \prod_i s_i^i` of a single polynomial $`f` into primitive, squarefree,
+pairwise relatively prime $`s_i` form a squarefree basis of $`\{f\}`. McCallum's family lifting
+theorem only uses the properties recorded here.
 
-When the polynomials over `D` form a decomposition monoid, as over a GCD domain by Gauss's
-lemma, the product of a squarefree basis is squarefree and stays squarefree over every
-localization of `D`. When in addition `D` is cancellative (`IsCancelMulZero`), distinct members
-stay pairwise coprime over the fraction field and therefore have nonzero resultant. When `D` is a
-domain whose polynomials form a decomposition monoid and whose fraction field is perfect (for
-instance, in characteristic zero), the discriminant of the product of any subfamily is nonzero.
+When the polynomials over $`D` form a decomposition monoid, as over a GCD domain by Gauss's lemma,
+the product of a squarefree basis is squarefree and stays squarefree over every localization of
+$`D`. When in addition $`D` is cancellative ({name}`IsCancelMulZero`), distinct members stay
+pairwise coprime over the fraction field and therefore have nonzero resultant. When $`D` is a domain
+whose polynomials form a decomposition monoid and whose fraction field is perfect (for instance, in
+characteristic zero), the discriminant of the product of any subfamily is nonzero.
 
 The factorization of each member also reconstructs its roots and their multiplicities after any
 specialization into a domain that does not nullify the member: the multiplicity of a root is a
@@ -43,40 +47,43 @@ weighted sum of its multiplicities in the specialized basis members, with expone
 of the specialization and of the root. Specialized basis members may acquire common or multiple
 roots, and their contributions then add. This transfers invariant multiplicities on common root
 sections from the basis to the original family. Nullified members have multiplicity zero,
-following the convention of `Polynomial.rootMultiplicity`.
+following the convention of {name}`Polynomial.rootMultiplicity`.
 
 ## Main definitions and results
 
-* `Finset.IsSquarefreeBasis F B`: `B` is a squarefree basis of the finite family `F`.
-* `Finset.IsSquarefreeBasis.exists_eq_C_content_mul_unit_mul_prod`: every member of the family
-  is its content times a unit times a product of powers of the basis.
-* `Finset.IsSquarefreeBasis.squarefree_prod`, `Finset.IsSquarefreeBasis.squarefree_prod_map`:
-  when `D[X]` is a decomposition monoid, the product of the basis is squarefree, also over every
-  localization of `D`.
-* `Finset.IsSquarefreeBasis.isCoprime_map`, `Finset.IsSquarefreeBasis.resultant_ne_zero`:
-  when `D` is cancellative (`IsCancelMulZero`) and `D[X]` is a decomposition monoid, distinct
-  members of the basis are coprime over the fraction field, so their resultant is nonzero.
-* `Finset.IsSquarefreeBasis.discr_prod_ne_zero`, `Finset.IsSquarefreeBasis.discr_ne_zero`: over a
-  domain `D` whose polynomials form a decomposition monoid and whose fraction field is perfect (in
-  particular, in characteristic zero), the product of any subfamily of the basis, in particular
-  each member, has nonzero discriminant.
-* `Finset.IsSquarefreeBasis.exists_subset_forall_exists_dvd`: discarding the basis members that
-  divide no nonzero member of the family leaves a squarefree basis.
-* `Finset.IsSquarefreeBasis.isRoot_map_iff`: after a specialization `φ : D →+* A` into a
-  domain under which a member `f` of the family does not vanish, the roots of the specialized
-  `f` are exactly the roots of the specialized basis members dividing `f`.
-* `Finset.IsSquarefreeBasis.exists_rootMultiplicity_eq_sum`,
-  `Finset.IsSquarefreeBasis.exists_rootMultiplicity_map_eq_sum`: after any such specialization,
-  the root multiplicities of the specialized `f` are a weighted sum of those of the specialized
-  basis members, with weights independent of the specialization and of the root.
-* `Finset.IsSquarefreeBasis.rootMultiplicity_map_eq`: equal basis multiplicities at two
+* {forward}`Finset.IsSquarefreeBasis` $`F` $`B`: $`B` is a squarefree basis of the finite family
+  $`F`.
+* {forward}`Finset.IsSquarefreeBasis.exists_eq_C_content_mul_unit_mul_prod`: every member of the
+  family is its content times a unit times a product of powers of the basis.
+* {forward}`Finset.IsSquarefreeBasis.squarefree_prod`,
+  {forward}`Finset.IsSquarefreeBasis.squarefree_prod_map`: when $`D[X]` is a decomposition monoid,
+  the product of the basis is squarefree, also over every localization of $`D`.
+* {forward}`Finset.IsSquarefreeBasis.isCoprime_map`,
+  {forward}`Finset.IsSquarefreeBasis.resultant_ne_zero`: when $`D` is cancellative
+  ({name}`IsCancelMulZero`) and $`D[X]` is a decomposition monoid, distinct members of the basis are
+  coprime over the fraction field, so their resultant is nonzero.
+* {forward}`Finset.IsSquarefreeBasis.discr_prod_ne_zero`,
+  {forward}`Finset.IsSquarefreeBasis.discr_ne_zero`: over a domain $`D` whose polynomials form a
+  decomposition monoid and whose fraction field is perfect (in particular, in characteristic zero),
+  the product of any subfamily of the basis, in particular each member, has nonzero discriminant.
+* {forward}`Finset.IsSquarefreeBasis.exists_subset_forall_exists_dvd`: discarding the basis members
+  that divide no nonzero member of the family leaves a squarefree basis.
+* {forward}`Finset.IsSquarefreeBasis.isRoot_map_iff`: after a specialization a ring homomorphism
+  $`\varphi` from $`D` to $`A` into a domain under which a member $`f` of the family does not
+  vanish, the roots of the specialized $`f` are exactly the roots of the specialized basis members
+  dividing $`f`.
+* {forward}`Finset.IsSquarefreeBasis.exists_rootMultiplicity_eq_sum`,
+  {forward}`Finset.IsSquarefreeBasis.exists_rootMultiplicity_map_eq_sum`: after any such
+  specialization, the root multiplicities of the specialized $`f` are a weighted sum of those of the
+  specialized basis members, with weights independent of the specialization and of the root.
+* {forward}`Finset.IsSquarefreeBasis.rootMultiplicity_map_eq`: equal basis multiplicities at two
   specialized points give equal multiplicities for every member of the family that is nullified
   by both specializations or by neither.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*, in
-  *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998), 242–268.
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_, in
+  _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998), 242–268.
 -/
 
 public section
@@ -89,9 +96,9 @@ section Defs
 
 variable {D : Type*} [CommRing D]
 
-/-- `B` is a squarefree basis of the finite family `F` of polynomials over `D`: its members
-are primitive, squarefree, of positive degree and pairwise relatively prime, and every member
-of `F` is a constant times a product of powers of members of `B`. -/
+/-- {lean}`B` is a squarefree basis of the finite family {lean}`F` of polynomials over {lean}`D`:
+its members are primitive, squarefree, of positive degree and pairwise relatively prime, and every
+member of {lean}`F` is a constant times a product of powers of members of {lean}`B`. -/
 structure IsSquarefreeBasis (F B : Finset D[X]) : Prop where
   /-- Every member of the basis is primitive. -/
   isPrimitive : ∀ b ∈ B, b.IsPrimitive
@@ -149,7 +156,7 @@ theorem exists_subset_forall_exists_dvd (hB : F.IsSquarefreeBasis B) :
   exact ((dvd_pow_self b he).trans (dvd_prod_of_mem (fun b ↦ b ^ e b) hb)).mul_left _
 
 /-- Every product of powers of the members of a squarefree basis is primitive, so the
-constant in `exists_eq_C_mul_prod` is the content of the member up to a unit. -/
+constant in {name}`exists_eq_C_mul_prod` is the content of the member up to a unit. -/
 theorem isPrimitive_prod [IsGCDMonoid D] (hB : F.IsSquarefreeBasis B) (e : D[X] → ℕ) :
     (∏ b ∈ B, b ^ e b).IsPrimitive := by
   let := Classical.arbitrary (NormalizedGCDMonoid D)
@@ -222,15 +229,15 @@ theorem rootMultiplicity_map_eq (hB : F.IsSquarefreeBasis B) (hf : f ∈ F)
 
 end Multiplicity
 
-/-- If polynomials over `D` form a decomposition monoid, as over a GCD domain, the product of the
-members of a squarefree basis is squarefree. -/
+/-- If polynomials over {lean}`D` form a decomposition monoid, as over a GCD domain, the product of
+the members of a squarefree basis is squarefree. -/
 theorem squarefree_prod [DecompositionMonoid D[X]] (hB : F.IsSquarefreeBasis B) :
     Squarefree (∏ b ∈ B, b) :=
   Finset.squarefree_prod_iff.2 ⟨hB.isRelPrime, hB.squarefree⟩
 
-/-- If polynomials over `D` form a decomposition monoid, as over a GCD domain, the product of the
-members of a squarefree basis is squarefree over every localization of `D`, in particular over the
-fraction field. -/
+/-- If polynomials over {lean}`D` form a decomposition monoid, as over a GCD domain, the product of
+the members of a squarefree basis is squarefree over every localization of {lean}`D`, in particular
+over the fraction field. -/
 theorem squarefree_prod_map [DecompositionMonoid D[X]] {S : Type*} [CommSemiring S] [Algebra D S]
     (hB : F.IsSquarefreeBasis B) (M : Submonoid D) [IsLocalization M S] :
     Squarefree (∏ b ∈ B, b.map (algebraMap D S)) := by
@@ -239,7 +246,7 @@ theorem squarefree_prod_map [DecompositionMonoid D[X]] {S : Type*} [CommSemiring
 
 /-- Over a domain whose polynomials form a decomposition monoid and whose fraction field is perfect
 (such as a GCD domain of characteristic zero), the product of any subfamily of a squarefree basis
-has nonzero discriminant. This includes the empty subfamily, whose product is `1`. -/
+has nonzero discriminant. This includes the empty subfamily, whose product is $`1`. -/
 theorem discr_prod_ne_zero [IsDomain D] [DecompositionMonoid D[X]] [PerfectField (FractionRing D)]
     (hB : F.IsSquarefreeBasis B) {A : Finset D[X]} (hA : A ⊆ B) : (∏ b ∈ A, b).discr ≠ 0 :=
   (hB.squarefree_prod.squarefree_of_dvd (Finset.prod_dvd_prod_of_subset A B _ hA)).discr_ne_zero
@@ -251,8 +258,8 @@ theorem discr_ne_zero [IsDomain D] [DecompositionMonoid D[X]] [PerfectField (Fra
     (hB : F.IsSquarefreeBasis B) (hb : b ∈ B) : b.discr ≠ 0 :=
   (hB.squarefree b hb).discr_ne_zero
 
-/-- If `D` is cancellative and polynomials over `D` form a decomposition monoid, as over a GCD
-domain, distinct members of a squarefree basis are coprime over the fraction field. -/
+/-- If {lean}`D` is cancellative and polynomials over {lean}`D` form a decomposition monoid, as over
+a GCD domain, distinct members of a squarefree basis are coprime over the fraction field. -/
 theorem isCoprime_map [IsCancelMulZero D] [DecompositionMonoid D[X]]
     (hB : F.IsSquarefreeBasis B) (K : Type*) [CommSemiring K] [Algebra D K] [IsFractionRing D K]
     (hb : b ∈ B) (hb' : b' ∈ B) (hne : b ≠ b') :
@@ -265,8 +272,8 @@ theorem isCoprime_map [IsCancelMulZero D] [DecompositionMonoid D[X]]
   have e : L →ₐ[D] K := (IsLocalization.algEquiv (nonZeroDivisors D) L K).toAlgHom
   simpa [Polynomial.map_map, e.comp_algebraMap] using h.map (mapRingHom (e : L →+* K))
 
-/-- If `D` is cancellative and polynomials over `D` form a decomposition monoid, as over a GCD
-domain, the resultant of two distinct members of a squarefree basis is nonzero. -/
+/-- If {lean}`D` is cancellative and polynomials over {lean}`D` form a decomposition monoid, as over
+a GCD domain, the resultant of two distinct members of a squarefree basis is nonzero. -/
 theorem resultant_ne_zero [IsCancelMulZero D] [DecompositionMonoid D[X]]
     (hB : F.IsSquarefreeBasis B) (hb : b ∈ B) (hb' : b' ∈ B) (hne : b ≠ b') :
     resultant b b' ≠ 0 := by

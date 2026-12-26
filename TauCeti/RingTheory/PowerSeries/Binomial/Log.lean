@@ -10,21 +10,28 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.Binomial
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The formal series of `(1 - X) ^ (-r) * log (1 / (1 - X))`
+# The formal series of $`(1 - X)^{-r} \cdot \log (1 / (1 - X))`
 
-Over a field of characteristic zero the series of `(1 - X) ^ (-r)` is `∑ₙ (r multichoose n) Xⁿ`
-and the series of `log (1 / (1 - X))` is `∑_{n ≥ 1} Xⁿ / n`, written here as `∑ₙ n⁻¹ Xⁿ` with
-`0⁻¹ = 0`. This file computes their product: if `r` is not one of `0, -1, -2, …`, the coefficient of
-`Xⁿ` is `(r multichoose n) * ∑_{j < n} 1 / (j + r)`
-(`PowerSeries.mk_multichoose_mul_mk_natCast_inv`). For `r = 1` these are the harmonic numbers.
+Over a field of characteristic zero the series of $`(1 - X)^{-r}` is
+$`\sum_n (r \operatorname{multichoose} n) X^n` and the series of $`\log (1 / (1 - X))` is
+$`\sum_{n \ge 1} X^n / n`, written here as $`\sum_n n^{-1} X^n` with $`0^{-1} = 0`. This file
+computes their product: if $`r` is not one of $`0, -1, -2, \ldots`, the coefficient of $`X^n` is
+$`(r \operatorname{multichoose} n) \cdot \sum_{j < n} 1 / (j + r)`
+({forward}`PowerSeries.mk_multichoose_mul_mk_natCast_inv`). For $`r = 1` these are the harmonic
+numbers.
 
-Both sides satisfy the recurrence `(n + 1) yₙ₊₁ = (n + r) yₙ + (r multichoose n)` with `y₀ = 0`. For
-the product it is the differential equation `(1 - X) Y' = r Y + P`, where `P` is the series of
-`(1 - X) ^ (-r)`, which follows from `(1 - X) P' = r P`
-(`PowerSeries.one_sub_X_mul_derivative_mk_multichoose`) and
-`(1 - X) (∑ₙ n⁻¹ Xⁿ)' = 1` (`PowerSeries.one_sub_X_mul_derivative_mk_natCast_inv`).
+Both sides satisfy the recurrence
+$`(n + 1) y_{n+1} = (n + r) y_n + (r \operatorname{multichoose} n)` with $`y_0 = 0`. For the product
+it is the differential equation $`(1 - X) Y' = r Y + P`, where $`P` is the series of
+$`(1 - X)^{-r}`, which follows from $`(1 - X) P' = r P`
+({name}`PowerSeries.one_sub_X_mul_derivative_mk_multichoose`) and
+$`(1 - X) \left(\sum_n n^{-1} X^n\right)' = 1`
+({forward}`PowerSeries.one_sub_X_mul_derivative_mk_natCast_inv`).
 -/
 
 public section
@@ -33,8 +40,8 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- The series `∑_{n ≥ 1} Xⁿ / n` of `log (1 / (1 - X))`, with constant term `0⁻¹ = 0`, has
-derivative `(1 - X)⁻¹`. -/
+/-- The series $`\sum_{n \ge 1} X^n / n` of $`\log (1 / (1 - X))`, with constant term $`0^{-1} = 0`,
+has derivative $`(1 - X)^{-1}`. -/
 theorem one_sub_X_mul_derivative_mk_natCast_inv :
     (1 - X) * d⁄dX (mk fun n : ℕ ↦ (n : K)⁻¹) = 1 := by
   have h : d⁄dX (mk fun n : ℕ ↦ (n : K)⁻¹) = mk 1 := by
@@ -43,8 +50,9 @@ theorem one_sub_X_mul_derivative_mk_natCast_inv :
     exact inv_mul_cancel₀ (Nat.cast_ne_zero.2 n.succ_ne_zero)
   rw [h, mul_comm, mk_one_mul_one_sub_eq_one]
 
-/-- **The series of `(1 - X) ^ (-r) * log (1 / (1 - X))`**: if `r` is not one of `0, -1, -2, …`,
-its `n`-th coefficient is `(r multichoose n) * ∑_{j < n} 1 / (j + r)`. -/
+/-- *The series of $`(1 - X)^{-r} \cdot \log (1 / (1 - X))`*: if {lean}`r` is not one of
+$`0, -1, -2, \ldots`, its $`n`-th coefficient is
+$`(r \operatorname{multichoose} n) \cdot \sum_{j < n} 1 / (j + r)`. -/
 theorem mk_multichoose_mul_mk_natCast_inv {r : K} (hr : ∀ m : ℕ, r ≠ -m) :
     mk (Ring.multichoose r) * mk (fun n : ℕ ↦ (n : K)⁻¹) =
       mk fun n ↦ Ring.multichoose r n * ∑ j ∈ Finset.range n, (j + r)⁻¹ := by

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.RingTheory.PowerSeries.Adic.Hom
 
+set_option doc.verso true
+
 /-!
 # Bounded homomorphisms out of power series
 

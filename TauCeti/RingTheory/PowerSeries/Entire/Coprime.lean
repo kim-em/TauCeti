@@ -7,26 +7,32 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Entire.Basic
 import TauCeti.RingTheory.PowerSeries.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprime polynomial factorisations of entire power series
 
-This file provides tools for manipulating coprime polynomial factorisations `H = Q * S` inside
-`PowerSeries.IsEntire.subring R`, where `Q : Polynomial R` has unit leading coefficient and
-`S : PowerSeries R` is entire.
+This file provides tools for manipulating coprime polynomial factorisations $`H = Q \cdot S` inside
+{name}`PowerSeries.IsEntire.subring` for $`R`, where $`Q`, a {name}`Polynomial` over $`R`, has unit
+leading coefficient and $`S`, a {name}`PowerSeries` over $`R`, is entire.
 
-When `H(0) = 1`, the constant coefficient `Q(0)` is a unit, so rescaling by
-`b = Ring.inverse (Q.coeff 0)` reduces to the normalised factorisation
-`H = (C b * Q) * (C (Q.coeff 0) * S)` with `(C b * Q)(0) = 1`
-(`PowerSeries.IsEntire.normalized_factorization`). Bounded ring homomorphisms transport coprime
-polynomial factorisations along `IsEntire.mapHom` (`PowerSeries.IsEntire.map_factorization`).
+When $`H(0) = 1`, the constant coefficient $`Q(0)` is a unit, so rescaling by
+$`b` = {name}`Ring.inverse` of $`Q(0)` reduces to the normalised factorisation
+$`H = (C(b) \cdot Q) \cdot (C(Q(0)) \cdot S)` with $`(C(b) \cdot Q)(0) = 1`
+({forward}`PowerSeries.IsEntire.normalized_factorization`). Bounded ring homomorphisms transport
+coprime polynomial factorisations along
+{name (full := PowerSeries.IsEntire.mapHom)}`IsEntire.mapHom`
+({forward}`PowerSeries.IsEntire.map_factorization`).
 
 ## Main results
 
-* `PowerSeries.IsEntire.normalized_factorization`: rescales a coprime polynomial factorisation
-  `u_series = Q * S` with `u_series(0) = 1` to the normalised case `(C b * Q)(0) = 1`.
-* `PowerSeries.IsEntire.map_factorization`: transports a coprime polynomial factorisation along a
-  bounded ring homomorphism into a nontrivial normed commutative ring.
+* {forward}`PowerSeries.IsEntire.normalized_factorization`: rescales a coprime polynomial
+  factorisation $`\operatorname{u\_series} = Q \cdot S` with $`\operatorname{u\_series}(0) = 1` to
+  the normalised case $`(C(b) \cdot Q)(0) = 1`.
+* {forward}`PowerSeries.IsEntire.map_factorization`: transports a coprime polynomial factorisation
+  along a bounded ring homomorphism into a nontrivial normed commutative ring.
 -/
 
 public section
@@ -35,8 +41,9 @@ namespace PowerSeries
 
 section Factorisation
 
-/-- Rescales a general coprime factorisation `u_series = Q * S` (with `u_series(0) = 1`) to the
-normalised case `(C b * Q)(0) = 1` via `b = Ring.inverse (Q.coeff 0)` and `S₁ = C (Q.coeff 0) * S`.
+/-- Rescales a general coprime factorisation {lean}`u_series = Q * S` (with
+$`\operatorname{u\_series}(0) = 1`) to the normalised case $`(C(b) \cdot Q)(0) = 1` via
+$`b =` {lean}`Ring.inverse (Q.coeff 0)` and $`S_1 =` {lean}`C (Q.coeff 0) * S`.
 -/
 theorem IsEntire.normalized_factorization {R : Type*} [NormedCommRing R]
     {u_series : R⟦X⟧} (hu0 : constantCoeff u_series = 1)
@@ -81,8 +88,9 @@ theorem IsEntire.normalized_factorization {R : Type*} [NormedCommRing R]
     simpa only [Q₁, map_mul] using (isCoprime_mul_units_left hb' ha' _ _).2 hcop
   exact ⟨hb, hS₁, hQ₁0, hQ₁lc, hQ₁deg, hQS₁, hcop₁⟩
 
-/-- Transports a coprime polynomial factorisation `H = Q * S'` in entire power series along a
-bounded ring homomorphism `f : R →+* S` into a nontrivial normed commutative ring `S`. -/
+/-- Transports a coprime polynomial factorisation $`H = Q \cdot S'` in entire power series along a
+bounded ring homomorphism {lean}`f : R →+* S` into a nontrivial normed commutative ring {lean}`S`.
+-/
 theorem IsEntire.map_factorization {R S : Type*} [NormedCommRing R] [NormedCommRing S]
     [Nontrivial S] {H : R⟦X⟧} {Q : Polynomial R} {S' : R⟦X⟧}
     (hQ : IsUnit Q.leadingCoeff) (hS' : S'.IsEntire) (hQS' : H = (Q : R⟦X⟧) * S')

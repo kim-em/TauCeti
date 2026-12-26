@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Subresultant.CauchyIndex
 
+set_option doc.verso true
+
 /-!
 # Specializing Tarski queries for monic polynomials
 
@@ -15,7 +17,7 @@ principal subresultant coefficients that compute the query over a real closed fi
 
 This generalizes the fixed-field calculation for semialgebraic Thom encodings.
 For a prior Lean formalization see
-B. Braams, `lean-POLY` (ee86ee8), `POLY/Semialgebraic/UniformTarskiQuery.lean`.
+B. Braams, lean-POLY (ee86ee8), file POLY/Semialgebraic/UniformTarskiQuery.lean.
 -/
 
 public section

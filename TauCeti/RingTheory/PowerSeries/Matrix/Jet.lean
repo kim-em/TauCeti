@@ -7,22 +7,26 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Jet
 public import TauCeti.RingTheory.PowerSeries.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jets of invertible matrices of power series
 
-For a commutative ring `R`, an invertible matrix over `R⟦X⟧` has an `N`-jet in
-`GL n (R[X]/(X ^ N))` for every `N`, by `Matrix.GeneralLinearGroup.map (PowerSeries.jet R N)`.
-This file proves that a jet-compatible sequence in `GL n R⟦X⟧` has an `X`-adic limit, the form
-used to build an invertible matrix as a convergent infinite product: a sequence of invertible
-matrices, each congruent to the next modulo `X ^ (k + 1)`, has a limit.
+For a commutative ring $`R`, an invertible matrix over $`R[\![X]\!]` has an $`N`-jet in
+$`\operatorname{GL} n (R[X]/(X^N))` for every $`N`, by {name}`Matrix.GeneralLinearGroup.map` applied
+to {name}`PowerSeries.jet` at $`R` and $`N`. This file proves that a jet-compatible sequence in
+$`\operatorname{GL} n (R[\![X]\!])` has an $`X`-adic limit, the form used to build an invertible
+matrix as a convergent infinite product: a sequence of invertible matrices, each congruent to the
+next modulo $`X^{k + 1}`, has a limit.
 
 ## Main results
 
-* `PowerSeries.map_constantCoeff_eq_one_of_map_jet_eq_one`: an invertible matrix of power series
-  that is the identity modulo `X ^ (k + 1)` is the identity modulo `X`.
-* `PowerSeries.exists_forall_map_jet_eq`: a sequence of invertible matrices of power series, each
-  congruent to the next modulo `X ^ (k + 1)`, converges `X`-adically.
+* {forward}`PowerSeries.map_constantCoeff_eq_one_of_map_jet_eq_one`: an invertible matrix of power
+  series that is the identity modulo $`X^{k + 1}` is the identity modulo $`X`.
+* {forward}`PowerSeries.exists_forall_map_jet_eq`: a sequence of invertible matrices of power
+  series, each congruent to the next modulo $`X^{k + 1}`, converges $`X`-adically.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace PowerSeries
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- An invertible matrix of power series that is the identity modulo `X ^ (k + 1)` is the
-identity modulo `X`. -/
+/-- An invertible matrix of power series that is the identity modulo $`X^{k + 1}` is the
+identity modulo {name}`X`. -/
 theorem map_constantCoeff_eq_one_of_map_jet_eq_one {k : ℕ} {U : GL n R⟦X⟧}
     (hU : GeneralLinearGroup.map (jet R (k + 1)).toRingHom U = 1) :
     GeneralLinearGroup.map (constantCoeff (R := R)) U = 1 := by
@@ -43,9 +47,9 @@ theorem map_constantCoeff_eq_one_of_map_jet_eq_one {k : ℕ} {U : GL n R⟦X⟧}
   have := congrArg (jetConstantCoeff R k) ((GeneralLinearGroup.ext_iff _ _).1 hU i j)
   simpa [Matrix.one_apply, apply_ite] using this
 
-/-- **The `X`-adic limit of invertible matrices of power series.** A sequence of invertible
-matrices of power series, each congruent to the next modulo `X ^ (k + 1)`, converges: some
-invertible matrix is congruent to the `k`-th term modulo `X ^ (k + 1)` for every `k`. -/
+/-- *The {name}`X`-adic limit of invertible matrices of power series.* A sequence of invertible
+matrices of power series, each congruent to the next modulo $`X^{k + 1}`, converges: some
+invertible matrix is congruent to the $`k`-th term modulo $`X^{k + 1}` for every $`k`. -/
 theorem exists_forall_map_jet_eq (P : ℕ → GL n R⟦X⟧)
     (hP : ∀ k, GeneralLinearGroup.map (jet R (k + 1)).toRingHom (P (k + 1)) =
       GeneralLinearGroup.map (jet R (k + 1)).toRingHom (P k)) :

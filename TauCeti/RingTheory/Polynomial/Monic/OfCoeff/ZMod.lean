@@ -8,21 +8,25 @@ module
 public import TauCeti.Data.ZMod.AddMulEquiv
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monic integer lifts of residue tuples modulo `p ^ 2`
+# Monic integer lifts of residue tuples modulo $`p^2`
 
-A tuple of residues modulo `p ^ 2` is a pair `(a, b)` of tuples of residues modulo `p`, through
-`TauCeti.zmodSqPairEquiv`, slot by slot `a i + p * b i`. This file records what that splitting does
-to the monic integer polynomial whose lower coefficients are the canonical representatives: it is
-the monic lift of `a` plus `p` times the lift of `b` of degree `< n`. This is the form in which
-monic polynomials modulo `p ^ 2` are counted fibrewise over their reduction modulo `p`.
+A tuple of residues modulo $`p^2` is a pair $`(a, b)` of tuples of residues modulo $`p`, through
+{name}`TauCeti.zmodSqPairEquiv`, slot by slot $`a(i) + p \cdot b(i)`. This file records what that
+splitting does to the monic integer polynomial whose lower coefficients are the canonical
+representatives: it is the monic lift of $`a` plus $`p` times the lift of $`b` of degree $`< n`.
+This is the form in which monic polynomials modulo $`p^2` are counted fibrewise over their reduction
+modulo $`p`.
 
 ## Main results
 
-* `TauCeti.Polynomial.monicOfCoeff_val_zmodSqPairEquiv`: the monic lift of
-  `TauCeti.zmodSqPairEquiv p n (a, b)` is `F_a + p B_b`, the monic lift of `a` plus `p` times the
-  lift of `b` of degree `< n`.
+* {forward}`TauCeti.Polynomial.monicOfCoeff_val_zmodSqPairEquiv`: the monic lift of
+  {name}`TauCeti.zmodSqPairEquiv` applied to $`p`, $`n` and $`(a, b)` is $`F_a + p B_b`, the monic
+  lift of $`a` plus $`p` times the lift of $`b` of degree $`< n`.
 -/
 
 public section
@@ -33,9 +37,10 @@ namespace TauCeti.Polynomial
 
 variable {p : ℕ}
 
-/-- The polynomial with lower coefficients `(a i).val + p * (b i).val` is the polynomial with lower
-coefficients `(a i).val` plus `p` times the polynomial of degree `< n` with coefficients
-`(b i).val`. -/
+/-- The polynomial with lower coefficients
+$`\operatorname{val}(a(i)) + p \cdot \operatorname{val}(b(i))` is the polynomial with lower
+coefficients $`\operatorname{val}(a(i))` plus {lean}`p` times the polynomial of degree $`< n` with
+coefficients $`\operatorname{val}(b(i))`. -/
 theorem monicOfCoeff_val_zmodSqPairEquiv [NeZero p] {n : ℕ}
     (ab : (Fin n → ZMod p) × (Fin n → ZMod p)) :
     monicOfCoeff (fun i ↦ ((zmodSqPairEquiv p n ab i).val : ℤ)) =

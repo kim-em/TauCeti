@@ -12,71 +12,79 @@ import Mathlib.Tactic.LinearCombination
 public import TauCeti.Algebra.Ring.QPochhammer.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian polynomials and Gaussian binomial coefficients
 
-The Gaussian polynomial `[n k] ∈ ℕ[t]` is defined by the successor recursion
-`[n+1 k+1] = [n k] + t^(k+1) [n k+1]`, with `[n 0] = 1` and `[0 k+1] = 0`, and the Gaussian
-binomial coefficient `[n k]_t` is its evaluation at an element `t` of a semiring. Defining the
+The Gaussian polynomial $`[n k] \in \mathbb{N}[t]` is defined by the successor recursion
+$`[n+1 k+1] = [n k] + t^{k+1} [n k+1]`, with $`[n 0] = 1` and $`[0 k+1] = 0`, and the Gaussian
+binomial coefficient $`[n k]_t` is its evaluation at an element $`t` of a semiring. Defining the
 coefficient by evaluating a polynomial with natural coefficients keeps every identity
 denominator-free: it holds over every commutative (semi)ring, in particular at roots of unity, in
-positive characteristic, and at the integer `q` counting the elements of a finite field.
+positive characteristic, and at the integer $`q` counting the elements of a finite field.
 
 The polynomial identities are proved without division. Over a commutative ring the coefficient
-satisfies `[n k]_t (t;t)_k = ∏_{i<k} (1 - t^(n-i))`, where `(t;t)_k = ∏_{i<k} (1 - t^(i+1))` is
-the q-Pochhammer product `TauCeti.qPochhammer t t k`, and for `k ≤ n` the factorial form
-`[n k]_t (t;t)_k (t;t)_(n-k) = (t;t)_n`. Over a field these give the classical quotient formula
-`[n k]_t = ∏_{i=1}^{k} (1 - t^(n-k+i)) / (1 - t^i)` for `k ≤ n`, whenever its denominators are
-nonzero. The factorial form, applied in the domain `ℤ[t]`, gives the symmetry
-`[n n-k] = [n k]`. Over every commutative semiring the factorial form also holds with the
-q-factorials `[m]_t! = ∏_{d=1}^{m} (1 + t + ⋯ + t^(d-1))` of `TauCeti.qFactorial`:
-`[n k]_t [k]_t! [n-k]_t! = [n]_t!` for `k ≤ n`.
+satisfies $`[n k]_t (t;t)_k = \prod_{i<k} (1 - t^{n-i})`, where
+$`(t;t)_k = \prod_{i<k} (1 - t^{i+1})` is the q-Pochhammer product {name}`TauCeti.qPochhammer`
+applied to $`t`, $`t` and $`k`, and for $`k \le n` the factorial form
+$`[n k]_t (t;t)_k (t;t)_{n-k} = (t;t)_n`. Over a field these give the classical
+quotient formula $`[n k]_t = \prod_{i=1}^k (1 - t^{n-k+i}) / (1 - t^i)` for
+$`k \le n`, whenever its denominators are nonzero. The factorial form, applied in the domain
+$`\mathbb{Z}[t]`, gives the symmetry $`[n n-k] = [n k]`. Over every commutative semiring the
+factorial form also holds with the q-factorials $`[m]_t! = \prod_{d=1}^m (1 + t + \cdots + t^{d-1})`
+of {name}`TauCeti.qFactorial`: $`[n k]_t [k]_t! [n-k]_t! = [n]_t!` for $`k \le n`.
 
-The Gaussian coefficient is the non-symmetric normalization of `TauCeti.quantumBinomial`; the
-comparison is in `TauCeti.QuantumGroups.QuantumInteger.Gaussian`.
+The Gaussian coefficient is the non-symmetric normalization of
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Binomial")}`TauCeti.quantumBinomial`; the
+comparison is in {module -checked}`TauCeti.QuantumGroups.QuantumInteger.Gaussian`.
 
 ## Main definitions
 
-* `TauCeti.gaussianPoly n k`: the Gaussian polynomial `[n k] ∈ ℕ[t]`.
-* `TauCeti.gaussianBinomial t n k`: the Gaussian binomial coefficient `[n k]_t`, the value of
-  `gaussianPoly n k` at `t`.
-* `TauCeti.gaussianBinomialInt t n k`: the Gaussian binomial coefficient with an integer lower
-  index `k`, equal to `[n k]_t` for `k ≥ 0` and to `0` for `k < 0`.
+* {forward_lean}`TauCeti.gaussianPoly n k`: the Gaussian polynomial $`[n k] \in \mathbb{N}[t]`.
+* {forward}`TauCeti.gaussianBinomial` applied to $`t`, $`n` and $`k`: the Gaussian binomial
+  coefficient $`[n k]_t`, the value of {forward_lean (ns := TauCeti)}`gaussianPoly n k` at $`t`.
+* {forward}`TauCeti.gaussianBinomialInt` applied to $`t`, $`n` and $`k`: the Gaussian binomial
+  coefficient with an integer lower index $`k`, equal to $`[n k]_t` for $`k \ge 0` and to $`0` for
+  $`k < 0`.
 
 ## Main results
 
-* `TauCeti.gaussianBinomial_succ_succ`, `TauCeti.gaussianBinomial_succ_succ'`: the successor
-  recursion and its mirror image.
-* `TauCeti.gaussianBinomial_eq_zero_of_lt`, `TauCeti.gaussianBinomial_self`: `[n k]_t = 0` for
-  `n < k`, and `[n n]_t = 1`.
-* `TauCeti.gaussianBinomial_one`: `[n k]_1 = n.choose k`.
-* `TauCeti.gaussianBinomial_symm`: `[n n-k]_t = [n k]_t` for `k ≤ n`.
-* `TauCeti.gaussianBinomial_one_sq`: `[n+1 1]_t² = t^n [n+1 1]_t + (t + 1) [n+1 2]_t`.
-* `TauCeti.gaussianBinomial_mul_qPochhammer` and
-  `TauCeti.gaussianBinomial_mul_qPochhammer_mul_qPochhammer`: the denominator-free product
+* {forward}`TauCeti.gaussianBinomial_succ_succ`, {forward}`TauCeti.gaussianBinomial_succ_succ'`: the
+  successor recursion and its mirror image.
+* {forward}`TauCeti.gaussianBinomial_eq_zero_of_lt`, {forward}`TauCeti.gaussianBinomial_self`:
+  $`[n k]_t = 0` for $`n < k`, and $`[n n]_t = 1`.
+* {forward}`TauCeti.gaussianBinomial_one`: $`[n k]_1 = \binom{n}{k}`.
+* {forward}`TauCeti.gaussianBinomial_symm`: $`[n n-k]_t = [n k]_t` for $`k \le n`.
+* {forward}`TauCeti.gaussianBinomial_one_sq`: $`[n+1 1]_t^2 = t^n [n+1 1]_t + (t + 1) [n+1 2]_t`.
+* {forward}`TauCeti.gaussianBinomial_mul_qPochhammer` and
+  {forward}`TauCeti.gaussianBinomial_mul_qPochhammer_mul_qPochhammer`: the denominator-free product
   formulas.
-* `TauCeti.gaussianBinomial_mul_qFactorial_mul_qFactorial`: the factorial form
-  `[n k]_t [k]_t! [n-k]_t! = [n]_t!` over every commutative semiring.
-* `TauCeti.gaussianBinomial_eq_prod_div`: the quotient formula over a field.
-* `TauCeti.prod_one_add_pow_mul_eq_sum_gaussianBinomial`: **Cauchy's `q`-binomial theorem**
-  `∏_{i<n} (1 + t^i z) = ∑_{k ≤ n} t^(k(k-1)/2) [n k]_t z^k` over every commutative semiring.
-* `TauCeti.prod_one_add_mul_pow_eq_sum_bilateral_gaussianBinomial`: the bilateral form of Cauchy's
-  q-binomial theorem with a unit parameter.
-* `TauCeti.gaussianBinomial_add_succ_eq_sum`: the column recursion
-  `[e+j+1 j+1]_t = ∑_{i ≤ e} t^i [i+j j]_t`.
-* `TauCeti.gaussianBinomialInt_succ`, `TauCeti.gaussianBinomialInt_succ'`: the two successor
-  recursions for an integer lower index, `[n+1 k]_t = [n k-1]_t + t^k [n k]_t` and
-  `[n+1 k]_t = t^(n+1-k) [n k-1]_t + [n k]_t`.
-* `TauCeti.gaussianBinomial_add_le_pow`, `TauCeti.gaussianBinomial_add_le_succ_pow_mul_pow`: the
-  bounds `[e+j j]_q ≤ q^(e(j+1))` for `q ≥ 2` and `[e+j j]_q ≤ (e+1)^j q^(ej)` for `q ≥ 1`, at a
-  natural number `q`.
+* {forward}`TauCeti.gaussianBinomial_mul_qFactorial_mul_qFactorial`: the factorial form
+  $`[n k]_t [k]_t! [n-k]_t! = [n]_t!` over every commutative semiring.
+* {forward}`TauCeti.gaussianBinomial_eq_prod_div`: the quotient formula over a field.
+* {forward}`TauCeti.prod_one_add_pow_mul_eq_sum_gaussianBinomial`: *Cauchy's $`q`-binomial theorem*
+  $`\prod_{i<n} (1 + t^i z) = \sum_{k \le n} t^{k(k-1)/2} [n k]_t z^k` over every commutative
+  semiring.
+* {forward}`TauCeti.prod_one_add_mul_pow_eq_sum_bilateral_gaussianBinomial`: the bilateral form of
+  Cauchy's q-binomial theorem with a unit parameter.
+* {forward}`TauCeti.gaussianBinomial_add_succ_eq_sum`: the column recursion
+  $`[e+j+1 j+1]_t = \sum_{i \le e} t^i [i+j j]_t`.
+* {forward}`TauCeti.gaussianBinomialInt_succ`, {forward}`TauCeti.gaussianBinomialInt_succ'`: the two
+  successor recursions for an integer lower index, $`[n+1 k]_t = [n k-1]_t + t^k [n k]_t` and
+  $`[n+1 k]_t = t^{n+1-k} [n k-1]_t + [n k]_t`.
+* {forward}`TauCeti.gaussianBinomial_add_le_pow`,
+  {forward}`TauCeti.gaussianBinomial_add_le_succ_pow_mul_pow`: the bounds
+  $`[e+j j]_q \le q^{e(j+1)}` for $`q \ge 2` and $`[e+j j]_q \le (e+1)^j q^{ej}` for $`q \ge 1`, at
+  a natural number $`q`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Section 1.7 (Gaussian
-  coefficients, their recursion and polynomiality) and Section 1.8 (the `q`-binomial theorem).
-* G. Gasper and M. Rahman, *Basic Hypergeometric Series*, 2nd ed., Section 1.3.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Section 1.7 (Gaussian
+  coefficients, their recursion and polynomiality) and Section 1.8 (the $`q`-binomial theorem).
+* G. Gasper and M. Rahman, _Basic Hypergeometric Series_, 2nd ed., Section 1.3.
 -/
 
 public section
@@ -85,22 +93,22 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- The **Gaussian polynomial** `[n k] ∈ ℕ[t]`, defined by `[n 0] = 1`, `[0 k+1] = 0` and the
-successor recursion `[n+1 k+1] = [n k] + t^(k+1) [n k+1]`. -/
+/-- The *Gaussian polynomial* $`[n k] \in \mathbb{N}[t]`, defined by $`[n 0] = 1`, $`[0 k+1] = 0`
+and the successor recursion $`[n+1 k+1] = [n k] + t^{k+1} [n k+1]`. -/
 noncomputable def gaussianPoly : ℕ → ℕ → ℕ[X]
   | _, 0 => 1
   | 0, _ + 1 => 0
   | n + 1, k + 1 => gaussianPoly n k + X ^ (k + 1) * gaussianPoly n (k + 1)
 
-/-- `[n 0] = 1`. -/
+/-- $`[n 0] = 1`. -/
 @[simp]
 theorem gaussianPoly_zero_right (n : ℕ) : gaussianPoly n 0 = 1 := by
   cases n <;> rfl
 
-/-- `[0 k+1] = 0`. -/
+/-- $`[0 k+1] = 0`. -/
 theorem gaussianPoly_zero_succ (k : ℕ) : gaussianPoly 0 (k + 1) = 0 := (rfl)
 
-/-- The successor recursion `[n+1 k+1] = [n k] + t^(k+1) [n k+1]`. -/
+/-- The successor recursion $`[n+1 k+1] = [n k] + t^{k+1} [n k+1]`. -/
 theorem gaussianPoly_succ_succ (n k : ℕ) :
     gaussianPoly (n + 1) (k + 1) = gaussianPoly n k + X ^ (k + 1) * gaussianPoly n (k + 1) :=
   (rfl)
@@ -109,12 +117,12 @@ section Semiring
 
 variable {R S : Type*} [Semiring R] [Semiring S]
 
-/-- The **Gaussian binomial coefficient** `[n k]_t`: the Gaussian polynomial `[n k]` evaluated at
-an element `t` of a semiring. -/
+/-- The *Gaussian binomial coefficient* $`[n k]_t`: the Gaussian polynomial $`[n k]` evaluated at
+an element {lean}`t` of a semiring. -/
 noncomputable def gaussianBinomial (t : R) (n k : ℕ) : R :=
   aeval t (gaussianPoly n k)
 
-/-- `[n k]_t` is the value of the Gaussian polynomial `[n k]` at `t`. -/
+/-- $`[n k]_t` is the value of the Gaussian polynomial $`[n k]` at {lean}`t`. -/
 theorem gaussianBinomial_def (t : R) (n k : ℕ) :
     gaussianBinomial t n k = aeval t (gaussianPoly n k) :=
   (rfl)
@@ -124,22 +132,22 @@ theorem gaussianBinomial_def (t : R) (n k : ℕ) :
 theorem gaussianBinomial_X (n k : ℕ) : gaussianBinomial (X : ℕ[X]) n k = gaussianPoly n k :=
   aeval_X_left_apply _
 
-/-- `[n 0]_t = 1`. -/
+/-- $`[n 0]_t = 1`. -/
 @[simp]
 theorem gaussianBinomial_zero_right (t : R) (n : ℕ) : gaussianBinomial t n 0 = 1 := by
   simp [gaussianBinomial_def]
 
-/-- `[0 k+1]_t = 0`. -/
+/-- $`[0 k+1]_t = 0`. -/
 theorem gaussianBinomial_zero_succ (t : R) (k : ℕ) : gaussianBinomial t 0 (k + 1) = 0 := by
   simp [gaussianBinomial_def, gaussianPoly_zero_succ]
 
-/-- The successor recursion `[n+1 k+1]_t = [n k]_t + t^(k+1) [n k+1]_t`. -/
+/-- The successor recursion $`[n+1 k+1]_t = [n k]_t + t^{k+1} [n k+1]_t`. -/
 theorem gaussianBinomial_succ_succ (t : R) (n k : ℕ) :
     gaussianBinomial t (n + 1) (k + 1) =
       gaussianBinomial t n k + t ^ (k + 1) * gaussianBinomial t n (k + 1) := by
   simp [gaussianBinomial_def, gaussianPoly_succ_succ]
 
-/-- `[n k]_t = 0` for `n < k`. -/
+/-- $`[n k]_t = 0` for $`n < k`. -/
 @[simp]
 theorem gaussianBinomial_eq_zero_of_lt (t : R) {n k : ℕ} (h : n < k) :
     gaussianBinomial t n k = 0 := by
@@ -151,7 +159,7 @@ theorem gaussianBinomial_eq_zero_of_lt (t : R) {n k : ℕ} (h : n < k) :
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (by omega : k ≠ 0)
     rw [gaussianBinomial_succ_succ, ih (by omega), ih (by omega), mul_zero, add_zero]
 
-/-- `[n n]_t = 1`. -/
+/-- $`[n n]_t = 1`. -/
 @[simp]
 theorem gaussianBinomial_self (t : R) (n : ℕ) : gaussianBinomial t n n = 1 := by
   induction n with
@@ -160,17 +168,17 @@ theorem gaussianBinomial_self (t : R) (n : ℕ) : gaussianBinomial t n n = 1 := 
     rw [gaussianBinomial_succ_succ, ih, gaussianBinomial_eq_zero_of_lt t n.lt_succ_self,
       mul_zero, add_zero]
 
-/-- `[n k] = 0` for `n < k`. -/
+/-- $`[n k] = 0` for $`n < k`. -/
 @[simp]
 theorem gaussianPoly_eq_zero_of_lt {n k : ℕ} (h : n < k) : gaussianPoly n k = 0 := by
   rw [← gaussianBinomial_X, gaussianBinomial_eq_zero_of_lt _ h]
 
-/-- `[n n] = 1`. -/
+/-- $`[n n] = 1`. -/
 @[simp]
 theorem gaussianPoly_self (n : ℕ) : gaussianPoly n n = 1 := by
   rw [← gaussianBinomial_X, gaussianBinomial_self]
 
-/-- At `t = 1` the Gaussian binomial coefficient is the binomial coefficient. -/
+/-- At $`t = 1` the Gaussian binomial coefficient is the binomial coefficient. -/
 @[simp]
 theorem gaussianBinomial_one (n k : ℕ) : gaussianBinomial (1 : R) n k = n.choose k := by
   induction n generalizing k with
@@ -191,8 +199,8 @@ theorem map_gaussianBinomial {F : Type*} [FunLike F R S] [RingHomClass F R S] (f
     | zero => simp
     | succ k => simp [gaussianBinomial_succ_succ, ih]
 
-/-- The image of the Gaussian polynomial `[n k] ∈ ℕ[t]` under a coefficient map `ℕ →+* R` is the
-Gaussian binomial coefficient `[n k]_t` at the variable of `R[t]`. -/
+/-- The image of the Gaussian polynomial $`[n k] \in \mathbb{N}[t]` under a coefficient map
+{lean}`ℕ →+* R` is the Gaussian binomial coefficient $`[n k]_t` at the variable of $`R[t]`. -/
 @[simp]
 theorem map_gaussianPoly (f : ℕ →+* R) (n k : ℕ) :
     (gaussianPoly n k).map f = gaussianBinomial (X : R[X]) n k := by
@@ -204,9 +212,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The denominator-free product formula `[n k]_t (t;t)_k = ∏_{i<k} (1 - t^(n-i))`, where
-`(t;t)_k = ∏_{i<k} (1 - t^(i+1))`, valid for all `n` and `k` over every commutative ring: for
-`k > n` both sides vanish. -/
+/-- The denominator-free product formula $`[n k]_t (t;t)_k = \prod_{i<k} (1 - t^{n-i})`, where
+$`(t;t)_k = \prod_{i<k} (1 - t^{i+1})`, valid for all {lean}`n` and {lean}`k` over every commutative
+ring: for $`k > n` both sides vanish. -/
 theorem gaussianBinomial_mul_qPochhammer (t : R) (n k : ℕ) :
     gaussianBinomial t n k * qPochhammer t t k = ∏ i ∈ range k, (1 - t ^ (n - i)) := by
   rw [qPochhammer_self]
@@ -236,8 +244,8 @@ theorem gaussianBinomial_mul_qPochhammer (t : R) (n k : ℕ) :
         rw [hzero] at e₁ e₂ ⊢
         linear_combination (1 - t ^ (k + 1)) * e₁ + t ^ (k + 1) * e₂
 
-/-- The factorial form of the product formula: for `k ≤ n`,
-`[n k]_t (t;t)_k (t;t)_(n-k) = (t;t)_n`. -/
+/-- The factorial form of the product formula: for $`k \le n`,
+$`[n k]_t (t;t)_k (t;t)_{n-k} = (t;t)_n`. -/
 theorem gaussianBinomial_mul_qPochhammer_mul_qPochhammer (t : R) {n k : ℕ} (h : k ≤ n) :
     gaussianBinomial t n k * qPochhammer t t k * qPochhammer t t (n - k) =
       qPochhammer t t n := by
@@ -246,8 +254,8 @@ theorem gaussianBinomial_mul_qPochhammer_mul_qPochhammer (t : R) {n k : ℕ} (h 
     qPochhammer_self, add_comm k m, prod_range_add, mul_comm,
     prod_range_add_sub_eq (fun j ↦ 1 - t ^ j)]
 
-/-- When `(t;t)_k` and `(t;t)_(n-k)` are units, dividing `(t;t)_n` by their product gives
-the Gaussian binomial `[n k]_t`. -/
+/-- When $`(t;t)_k` and $`(t;t)_{n-k}` are units, dividing $`(t;t)_n` by their product gives
+the Gaussian binomial $`[n k]_t`. -/
 theorem qPochhammer_self_mul_inv_eq_gaussianBinomial (t : R) {n k : ℕ} (h : k ≤ n)
     {u v : Rˣ} (hu : (u : R) = qPochhammer t t k) (hv : (v : R) = qPochhammer t t (n - k)) :
     qPochhammer t t n * ↑((u * v)⁻¹) = gaussianBinomial t n k := by
@@ -255,9 +263,9 @@ theorem qPochhammer_self_mul_inv_eq_gaussianBinomial (t : R) {n k : ℕ} (h : k 
     (gaussianBinomial_mul_qPochhammer_mul_qPochhammer t h).symm
 
 /-- The subspace-counting form of the product formula
-`[n k]_t ∏_{i<k} (t^k - t^i) = ∏_{i<k} (t^n - t^i)`; for `k > n` both sides vanish. At the
-cardinality `t = q` of a finite field the products count the linearly independent `k`-tuples in
-spaces of dimensions `k` and `n`. -/
+$`[n k]_t \prod_{i<k} (t^k - t^i) = \prod_{i<k} (t^n - t^i)`; for $`k > n` both sides vanish. At the
+cardinality $`t = q` of a finite field the products count the linearly independent {lean}`k`-tuples
+in spaces of dimensions {lean}`k` and {lean}`n`. -/
 theorem gaussianBinomial_mul_prod_pow_sub_pow (t : R) (n k : ℕ) :
     gaussianBinomial t n k * ∏ i ∈ range k, (t ^ k - t ^ i) = ∏ i ∈ range k, (t ^ n - t ^ i) := by
   rcases lt_or_ge n k with h | h
@@ -276,7 +284,7 @@ theorem gaussianBinomial_mul_prod_pow_sub_pow (t : R) (n k : ℕ) :
 
 end CommRing
 
-/-- The Gaussian polynomials are symmetric: `[n n-k] = [n k]` for `k ≤ n`. -/
+/-- The Gaussian polynomials are symmetric: $`[n n-k] = [n k]` for $`k \le n`. -/
 theorem gaussianPoly_symm {n k : ℕ} (h : k ≤ n) : gaussianPoly n (n - k) = gaussianPoly n k := by
   -- Both sides satisfy the factorial form of the product formula in the domain `ℤ[t]`, whose
   -- factors `1 - t^(i+1)` are nonzero.
@@ -296,13 +304,13 @@ theorem gaussianPoly_symm {n k : ℕ} (h : k ≤ n) : gaussianPoly n (n - k) = g
   refine mul_right_cancel₀ (mul_ne_zero (hP k) (hP (n - k))) ?_
   linear_combination e₂ - e₁
 
-/-- The Gaussian binomial coefficients are symmetric: `[n n-k]_t = [n k]_t` for `k ≤ n`. -/
+/-- The Gaussian binomial coefficients are symmetric: $`[n n-k]_t = [n k]_t` for $`k \le n`. -/
 theorem gaussianBinomial_symm {R : Type*} [Semiring R] (t : R) {n k : ℕ} (h : k ≤ n) :
     gaussianBinomial t n (n - k) = gaussianBinomial t n k := by
   rw [gaussianBinomial_def, gaussianPoly_symm h, gaussianBinomial_def]
 
-/-- The mirrored successor recursion `[n+1 k+1]_t = t^(n-k) [n k]_t + [n k+1]_t`. It holds for all
-`n` and `k`: for `k > n` both sides vanish. -/
+/-- The mirrored successor recursion $`[n+1 k+1]_t = t^{n-k} [n k]_t + [n k+1]_t`. It holds for all
+{lean}`n` and {lean}`k`: for $`k > n` both sides vanish. -/
 theorem gaussianBinomial_succ_succ' {R : Type*} [Semiring R] (t : R) (n k : ℕ) :
     gaussianBinomial t (n + 1) (k + 1) =
       t ^ (n - k) * gaussianBinomial t n k + gaussianBinomial t n (k + 1) := by
@@ -320,7 +328,7 @@ theorem gaussianBinomial_succ_succ' {R : Type*} [Semiring R] (t : R) (n k : ℕ)
     show k + (m + 1) - (k + 1) = m by omega, gaussianBinomial_succ_succ, add_comm]
 
 /-- The two Gaussian binomials at adjacent lower indices agree after multiplication by their
-respective factors `1 - t^(k+1)` and `1 - t^(n-k)`. -/
+respective factors $`1 - t^{k+1}` and $`1 - t^{n-k}`. -/
 theorem gaussianBinomial_succ_right_eq {R : Type*} [Ring R] (t : R) (n k : ℕ) :
     (1 - t ^ (k + 1)) * gaussianBinomial t n (k + 1) =
       (1 - t ^ (n - k)) * gaussianBinomial t n k := by
@@ -328,10 +336,13 @@ theorem gaussianBinomial_succ_right_eq {R : Type*} [Ring R] (t : R) (n k : ℕ) 
   rw [add_comm (gaussianBinomial t n (k + 1)), ← gaussianBinomial_succ_succ' t n k,
     gaussianBinomial_succ_succ]
 
-/-- **The square of `[n 1]_t`**: `[n+1 1]_t² = t^n [n+1 1]_t + (t + 1) [n+1 2]_t`. At `t = q`,
-together with the quadratic relation `(T^(1))² = [K diag(ϖ², 1, …, 1) K] + (q + 1) T^(2)` of the
-Hecke operators of `GL_(n+1)` over a local field, it shows that `K diag(ϖ², 1, …, 1) K` is the
-union of `q^n [n+1 1]_q` left cosets (`HeckeRing.GLn.degree_minusculeCoset_sq`). -/
+/-- *The square of $`[n 1]_t`*: $`[n+1 1]_t^2 = t^n [n+1 1]_t + (t + 1) [n+1 2]_t`. At $`t = q`,
+together with the quadratic relation
+$`(T^{(1)})^2 = [K \operatorname{diag}(\varpi^2, 1, \ldots, 1) K] + (q + 1) T^{(2)}` of the Hecke
+operators of $`\operatorname{GL}_{n+1}` over a local field, it shows that
+$`K \operatorname{diag}(\varpi^2, 1, \ldots, 1) K` is the union of $`q^n [n+1 1]_q` left cosets
+({name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.QuadraticRelation")}`TauCeti.HeckeRing.GLn.degree_minusculeCoset_sq`).
+-/
 theorem gaussianBinomial_one_sq {R : Type*} [CommSemiring R] (t : R) (n : ℕ) :
     gaussianBinomial t (n + 1) 1 ^ 2 =
       t ^ n * gaussianBinomial t (n + 1) 1 + (t + 1) * gaussianBinomial t (n + 1) 2 := by
@@ -352,9 +363,9 @@ theorem gaussianBinomial_one_sq {R : Type*} [CommSemiring R] (t : R) (n : ℕ) :
       _ = t ^ (n + 1) * (1 + t * a) + (t + 1) * (a + t ^ 2 * b) := by ring
       _ = _ := by rw [h₁, hb]
 
-/-- The factorial form of the Gaussian binomial over a commutative semiring: for `k ≤ n`,
-`[n k]_t [k]_t! [n-k]_t! = [n]_t!`, with the q-factorials
-`[m]_t! = ∏_{d=1}^{m} (1 + t + ⋯ + t^(d-1))` of `TauCeti.qFactorial`. -/
+/-- The factorial form of the Gaussian binomial over a commutative semiring: for $`k \le n`,
+$`[n k]_t [k]_t! [n-k]_t! = [n]_t!`, with the q-factorials
+$`[m]_t! = \prod_{d=1}^m (1 + t + \cdots + t^{d-1})` of {name}`TauCeti.qFactorial`. -/
 theorem gaussianBinomial_mul_qFactorial_mul_qFactorial {R : Type*} [CommSemiring R] (t : R)
     {n k : ℕ} (h : k ≤ n) :
     gaussianBinomial t n k * qFactorial t k * qFactorial t (n - k) = qFactorial t n := by
@@ -376,13 +387,13 @@ theorem gaussianBinomial_mul_qFactorial_mul_qFactorial {R : Type*} [CommSemiring
   rw [← e, ← pow_mul_pow_sub _ h]
   ring
 
-/-- The mirrored successor recursion `[n+1 k+1] = t^(n-k) [n k] + [n k+1]`. -/
+/-- The mirrored successor recursion $`[n+1 k+1] = t^{n-k} [n k] + [n k+1]`. -/
 theorem gaussianPoly_succ_succ' (n k : ℕ) :
     gaussianPoly (n + 1) (k + 1) = X ^ (n - k) * gaussianPoly n k + gaussianPoly n (k + 1) := by
   simpa using gaussianBinomial_succ_succ' (X : ℕ[X]) n k
 
-/-- The quotient formula `[n k]_t = ∏_{i=1}^{k} (1 - t^(n-k+i)) / (1 - t^i)` over a field, for
-`k ≤ n` and whenever none of the denominators `1 - t^i`, `1 ≤ i ≤ k`, vanishes. -/
+/-- The quotient formula $`[n k]_t = \prod_{i=1}^k (1 - t^{n-k+i}) / (1 - t^i)` over a field, for
+$`k \le n` and whenever none of the denominators $`1 - t^i`, $`1 \le i \le k`, vanishes. -/
 theorem gaussianBinomial_eq_prod_div {K : Type*} [Field K] {t : K} {n k : ℕ} (h : k ≤ n)
     (ht : ∀ i ∈ range k, t ^ (i + 1) ≠ 1) :
     gaussianBinomial t n k = ∏ i ∈ range k, (1 - t ^ (n - k + i + 1)) / (1 - t ^ (i + 1)) := by
@@ -392,9 +403,10 @@ theorem gaussianBinomial_eq_prod_div {K : Type*} [Field K] {t : K} {n k : ℕ} (
   rw [prod_div_distrib, ← qPochhammer_self, eq_div_iff hden, gaussianBinomial_mul_qPochhammer,
     ← prod_range_add_sub_eq (fun j ↦ 1 - t ^ j), Nat.sub_add_cancel h]
 
-/-- **Cauchy's `q`-binomial theorem**: over every commutative semiring,
-`∏_{i<n} (1 + t^i z) = ∑_{k ≤ n} t^(k(k-1)/2) [n k]_t z^k`, where `k(k-1)/2 = k.choose 2`. Taking
-the coefficients in a polynomial ring and `z` the variable gives the polynomial identity. -/
+/-- *Cauchy's $`q`-binomial theorem*: over every commutative semiring,
+$`\prod_{i<n} (1 + t^i z) = \sum_{k \le n} t^{k(k-1)/2} [n k]_t z^k`, where
+$`k(k-1)/2 = \binom{k}{2}`. Taking the coefficients in a polynomial ring and {lean}`z` the variable
+gives the polynomial identity. -/
 theorem prod_one_add_pow_mul_eq_sum_gaussianBinomial {R : Type*} [CommSemiring R] (t z : R)
     (n : ℕ) :
     ∏ i ∈ range n, (1 + t ^ i * z) =
@@ -511,11 +523,11 @@ private theorem prod_one_add_mul_pow_eq_sum_bilateral_gaussianBinomial_of_unit
     _ = _ := by rw [← hval]
 
 /-- The finite bilateral form of Cauchy's q-binomial theorem over a commutative semiring.
-The parameter `s` is a unit, and the signed index is `r - N`.
+The parameter {lean}`s` is a unit, and the signed index is $`r - N`.
 
-See equation (5) of W. Chu's
-[*Abel's lemma on summation by parts and basic hypergeometric series*](https://www.sciencedirect.com/science/article/pii/S0196885807000693)
-for the classical finite identity. -/
+See equation (5) of W. Chu's [_Abel's lemma on summation by parts and basic hypergeometric
+series_](https://www.sciencedirect.com/science/article/pii/S0196885807000693) for the classical
+finite identity. -/
 theorem prod_one_add_mul_pow_eq_sum_bilateral_gaussianBinomial {A : Type*} [CommSemiring A]
     (q : A) (s : Aˣ) (N : ℕ) :
     (∏ i ∈ range N, (1 + (s : A) * q ^ (i + 1))) *
@@ -552,7 +564,7 @@ theorem prod_one_add_mul_pow_eq_sum_bilateral_gaussianBinomial {A : Type*} [Comm
     hX, hu₁, hu_inv, hu] using
     congrArg (Polynomial.evalRingHom q) hpoly
 
-/-- The column recursion `[e+j+1 j+1]_t = ∑_{i ≤ e} t^i [i+j j]_t`. -/
+/-- The column recursion $`[e+j+1 j+1]_t = \sum_{i \le e} t^i [i+j j]_t`. -/
 theorem gaussianBinomial_add_succ_eq_sum {R : Type*} [Semiring R] (t : R) (e j : ℕ) :
     gaussianBinomial t (e + j + 1) (j + 1) =
       ∑ i ∈ range (e + 1), t ^ i * gaussianBinomial t (i + j) j := by
@@ -567,76 +579,79 @@ section IntegerIndex
 
 variable {R S : Type*} [Semiring R] [Semiring S]
 
-/-- The Gaussian binomial coefficient `[n k]_t` with an integer lower index `k`: it is `[n k]_t`
-for `0 ≤ k` and `0` for `k < 0`. Sums whose lower index is a floor, such as Schur's alternating
+/-- The Gaussian binomial coefficient $`[n k]_t` with an integer lower index $`k`: it is $`[n k]_t`
+for $`0 \le k` and $`0` for $`k < 0`. Sums whose lower index is a floor, such as Schur's alternating
 sums, use it to drop the terms with a negative index. -/
 noncomputable def gaussianBinomialInt (t : R) (n : ℕ) : ℤ → R
   | (k : ℕ) => gaussianBinomial t n k
   | Int.negSucc _ => 0
 
-/-- On a natural lower index, `gaussianBinomialInt` is the Gaussian binomial coefficient. -/
+/-- On a natural lower index, {name}`gaussianBinomialInt` is the Gaussian binomial coefficient. -/
 @[simp]
 theorem gaussianBinomialInt_natCast (t : R) (n k : ℕ) :
     gaussianBinomialInt t n k = gaussianBinomial t n k :=
   (rfl)
 
-/-- `gaussianBinomialInt` vanishes on a negative lower index `-(m + 1)`. Not `@[simp]`: `simp`
-already proves it through `gaussianBinomialInt_of_neg` and `Int.negSucc_lt_zero`. -/
+/-- {name}`gaussianBinomialInt` vanishes on a negative lower index $`-(m + 1)`. Not {attr}`@[simp]`:
+{tactic}`simp` already proves it through {forward}`gaussianBinomialInt_of_neg` and
+{name}`Int.negSucc_lt_zero`. -/
 theorem gaussianBinomialInt_negSucc (t : R) (n m : ℕ) :
     gaussianBinomialInt t n (Int.negSucc m) = 0 :=
   (rfl)
 
-/-- `[n 0]_t = 1` for the integer lower index `0`. -/
+/-- $`[n 0]_t = 1` for the integer lower index $`0`. -/
 @[simp]
 theorem gaussianBinomialInt_zero_right (t : R) (n : ℕ) : gaussianBinomialInt t n 0 = 1 := by
   rw [← Nat.cast_zero (R := ℤ), gaussianBinomialInt_natCast, gaussianBinomial_zero_right]
 
-/-- On the integer lower index `1`, `gaussianBinomialInt` is the Gaussian binomial coefficient. -/
+/-- On the integer lower index $`1`, {name}`gaussianBinomialInt` is the Gaussian binomial
+coefficient. -/
 @[simp]
 theorem gaussianBinomialInt_one_right (t : R) (n : ℕ) :
     gaussianBinomialInt t n 1 = gaussianBinomial t n 1 := by
   rw [← Nat.cast_one (R := ℤ), gaussianBinomialInt_natCast]
 
-/-- On a numeric literal lower index, `gaussianBinomialInt` is the Gaussian binomial
+/-- On a numeric literal lower index, {name}`gaussianBinomialInt` is the Gaussian binomial
 coefficient. -/
 @[simp]
 theorem gaussianBinomialInt_ofNat (t : R) (n k : ℕ) [k.AtLeastTwo] :
     gaussianBinomialInt t n (no_index (OfNat.ofNat k)) = gaussianBinomial t n (OfNat.ofNat k) := by
   rw [← Nat.cast_ofNat (R := ℤ), gaussianBinomialInt_natCast]
 
-/-- `[n n]_t = 1` for the integer lower index `n`. Not `@[simp]`: `simp` already proves it
-through `gaussianBinomialInt_natCast` and `gaussianBinomial_self`. -/
+/-- $`[n n]_t = 1` for the integer lower index {lean}`n`. Not {attr}`@[simp]`: {tactic}`simp`
+already proves it through {name}`gaussianBinomialInt_natCast` and {name}`gaussianBinomial_self`. -/
 theorem gaussianBinomialInt_self (t : R) (n : ℕ) : gaussianBinomialInt t n n = 1 := by
   rw [gaussianBinomialInt_natCast, gaussianBinomial_self]
 
-/-- On a nonnegative lower index, `gaussianBinomialInt` is the Gaussian binomial coefficient. -/
+/-- On a nonnegative lower index, {name}`gaussianBinomialInt` is the Gaussian binomial coefficient.
+-/
 theorem gaussianBinomialInt_of_nonneg (t : R) (n : ℕ) {k : ℤ} (hk : 0 ≤ k) :
     gaussianBinomialInt t n k = gaussianBinomial t n k.toNat := by
   lift k to ℕ using hk
   simp
 
-/-- `gaussianBinomialInt` vanishes on a negative lower index. -/
+/-- {name}`gaussianBinomialInt` vanishes on a negative lower index. -/
 @[simp]
 theorem gaussianBinomialInt_of_neg (t : R) (n : ℕ) {k : ℤ} (hk : k < 0) :
     gaussianBinomialInt t n k = 0 := by
   obtain ⟨m, rfl⟩ := Int.eq_negSucc_of_lt_zero hk
   exact gaussianBinomialInt_negSucc t n m
 
-/-- `gaussianBinomialInt` as a single equation: `[n k]_t` truncated to `0` for `k < 0`. -/
+/-- {name}`gaussianBinomialInt` as a single equation: $`[n k]_t` truncated to $`0` for $`k < 0`. -/
 theorem gaussianBinomialInt_def (t : R) (n : ℕ) (k : ℤ) :
     gaussianBinomialInt t n k = if 0 ≤ k then gaussianBinomial t n k.toNat else 0 := by
   split_ifs with hk
   · exact gaussianBinomialInt_of_nonneg t n hk
   · exact gaussianBinomialInt_of_neg t n (not_le.1 hk)
 
-/-- `gaussianBinomialInt` vanishes on a lower index larger than the upper one. -/
+/-- {name}`gaussianBinomialInt` vanishes on a lower index larger than the upper one. -/
 @[simp]
 theorem gaussianBinomialInt_eq_zero_of_lt (t : R) {n : ℕ} {k : ℤ} (h : n < k) :
     gaussianBinomialInt t n k = 0 := by
   rw [gaussianBinomialInt_of_nonneg t n (by omega),
     gaussianBinomial_eq_zero_of_lt t (by omega)]
 
-/-- Semiring homomorphisms commute with `gaussianBinomialInt`. -/
+/-- Semiring homomorphisms commute with {name}`gaussianBinomialInt`. -/
 @[simp]
 theorem map_gaussianBinomialInt {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)
     (t : R) (n : ℕ) (k : ℤ) : f (gaussianBinomialInt t n k) = gaussianBinomialInt (f t) n k := by
@@ -644,8 +659,8 @@ theorem map_gaussianBinomialInt {F : Type*} [FunLike F R S] [RingHomClass F R S]
   · simp [gaussianBinomialInt_of_neg _ _ hk]
   · simp [gaussianBinomialInt_of_nonneg _ _ hk]
 
-/-- The successor recursion `[n+1 k]_t = [n k-1]_t + t^k [n k]_t` for every integer `k`, with the
-power `t^k` read as `1` for `k ≤ 0`, where `[n k]_t = 0` unless `k = 0`. -/
+/-- The successor recursion $`[n+1 k]_t = [n k-1]_t + t^k [n k]_t` for every integer {lean}`k`, with
+the power $`t^k` read as $`1` for $`k \le 0`, where $`[n k]_t = 0` unless $`k = 0`. -/
 theorem gaussianBinomialInt_succ (t : R) (n : ℕ) (k : ℤ) :
     gaussianBinomialInt t (n + 1) k =
       gaussianBinomialInt t n (k - 1) + t ^ k.toNat * gaussianBinomialInt t n k := by
@@ -658,8 +673,8 @@ theorem gaussianBinomialInt_succ (t : R) (n : ℕ) (k : ℤ) :
     simp only [gaussianBinomialInt_natCast, Int.toNat_natCast]
     exact gaussianBinomial_succ_succ t n k
 
-/-- The mirrored successor recursion `[n+1 k]_t = t^(n+1-k) [n k-1]_t + [n k]_t` for every
-integer `k`, with the power read as `1` for `k > n + 1`, where both terms on the right vanish. -/
+/-- The mirrored successor recursion $`[n+1 k]_t = t^{n+1-k} [n k-1]_t + [n k]_t` for every integer
+{lean}`k`, with the power read as $`1` for $`k > n + 1`, where both terms on the right vanish. -/
 theorem gaussianBinomialInt_succ' (t : R) (n : ℕ) (k : ℤ) :
     gaussianBinomialInt t (n + 1) k =
       t ^ (n + 1 - k).toNat * gaussianBinomialInt t n (k - 1) + gaussianBinomialInt t n k := by
@@ -677,7 +692,7 @@ end IntegerIndex
 
 section Bounds
 
-/-- For a nonzero natural number `q`, `[e+j j]_q ≤ (e+1)^j q^(ej)`. -/
+/-- For a nonzero natural number {lean}`q`, $`[e+j j]_q \le (e+1)^j q^{ej}`. -/
 theorem gaussianBinomial_add_le_succ_pow_mul_pow {q : ℕ} (hq : q ≠ 0) (e j : ℕ) :
     gaussianBinomial q (e + j) j ≤ (e + 1) ^ j * q ^ (e * j) := by
   -- Each of the at most `(e+1)^j` terms of the iterated column recursion is at most `q^(ej)`.
@@ -698,7 +713,7 @@ theorem gaussianBinomial_add_le_succ_pow_mul_pow {q : ℕ} (hq : q ≠ 0) (e j :
       _ = (e + 1) ^ (j + 1) * q ^ (e * (j + 1)) := by
         rw [sum_const, card_range, smul_eq_mul, pow_succ', mul_assoc]
 
-/-- For a natural number `q ≥ 2`, `[e+j j]_q ≤ q^(e(j+1))`. -/
+/-- For a natural number $`q \ge 2`, $`[e+j j]_q \le q^{e(j+1)}`. -/
 theorem gaussianBinomial_add_le_pow {q : ℕ} (hq : 2 ≤ q) (e j : ℕ) :
     gaussianBinomial q (e + j) j ≤ q ^ (e * (j + 1)) := by
   -- By symmetry `[e+j j]_q = [e+j e]_q`, and in the product formula

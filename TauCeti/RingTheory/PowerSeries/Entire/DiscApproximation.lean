@@ -8,18 +8,20 @@ module
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.DiscPreparation
 public import TauCeti.RingTheory.PowerSeries.Entire.Topology
 
+set_option doc.verso true
+
 /-!
 # Approximation by normalised disc polynomials
 
-For a normalised disc preparation `f = P * U` at radius `r`, shrinking to a
-positive radius `s ≤ r` gives
+For a normalised disc preparation $`f = P \cdot U` at radius $`r`, shrinking to a
+positive radius $`s \le r` gives
 
-```text
+```
 ‖U - 1‖_s ≤ s / r,       ‖P‖_s = ‖f‖_s,
 ‖f - P‖_s ≤ ‖f‖_s * (s / r).
 ```
 
-Thus disc polynomials at radii tending to infinity converge to `f` in every
+Thus disc polynomials at radii tending to infinity converge to $`f` in every
 fixed Gauss norm, and hence in the topology of entire series. The convergence
 statement applies to any family of normalised preparations; uniqueness of disc
 preparation makes the result independent of choices. For an entire series with
@@ -28,7 +30,7 @@ field. These are the polynomial approximants used in entire product expansions.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§3–4.
 -/
 

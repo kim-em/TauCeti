@@ -7,25 +7,29 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.RingTheory.Polynomial.Resultant.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted homogeneity of the discriminant
 
-Let `p` be a polynomial of degree `n` whose coefficients are polynomials in variables carrying
-natural weights, such that the coefficient of `X ^ i` is weighted homogeneous of weight `n - i`.
-This is the weighting of the generic polynomial `X ^ n + c₁ X ^ (n - 1) + ⋯ + cₙ` with `cᵢ` of
-weight `i`, the weighting for which a root has weight `1`. Then the discriminant of `p` is
-weighted homogeneous of weight `n (n - 1)`.
+Let $`p` be a polynomial of degree $`n` whose coefficients are polynomials in variables carrying
+natural weights, such that the coefficient of $`X^i` is weighted homogeneous of weight $`n - i`.
+This is the weighting of the generic polynomial $`X^n + c_1 X^{n - 1} + \cdots + c_n` with $`c_i` of
+weight $`i`, the weighting for which a root has weight $`1`. Then the discriminant of $`p` is
+weighted homogeneous of weight $`n(n - 1)`.
 
-Substituting `cᵢ ↦ cᵢ T ^ i` turns `p` into `p.scaleRoots T`, whose discriminant is
-`T ^ (n (n - 1))` times that of `p` (`Polynomial.discr_scaleRoots`); the coefficient of
-`T ^ (n (n - 1))` in the substitution is the weighted homogeneous component of that weight.
+Substituting $`c_i \mapsto c_i T^i` turns $`p` into $`\operatorname{scaleRoots}(p, T)`, whose
+discriminant is $`T^{n (n - 1)}` times that of $`p` ({name}`Polynomial.discr_scaleRoots`); the
+coefficient of $`T^{n (n - 1)}` in the substitution is the weighted homogeneous component of that
+weight.
 
 ## Main results
 
-* `Polynomial.isWeightedHomogeneous_discr`: the discriminant of a polynomial whose coefficient of
-  `X ^ i` has weight `natDegree - i` is weighted homogeneous of weight
-  `natDegree * (natDegree - 1)`.
+* {forward}`Polynomial.isWeightedHomogeneous_discr`: the discriminant of a polynomial whose
+  coefficient of $`X^i` has weight {name}`Polynomial.natDegree` minus $`i` is weighted homogeneous
+  of weight $`\operatorname{natDegree} \cdot (\operatorname{natDegree} - 1)`.
 -/
 
 public section
@@ -34,9 +38,9 @@ namespace Polynomial
 
 variable {σ R : Type*} [CommRing R]
 
-/-- **The discriminant is isobaric.** If the coefficient of `X ^ i` in `p` is weighted homogeneous
-of weight `p.natDegree - i` for every `i`, then the discriminant of `p` is weighted homogeneous of
-weight `p.natDegree * (p.natDegree - 1)`. -/
+/-- *The discriminant is isobaric.* If the coefficient of $`X^i` in {lean}`p` is weighted
+homogeneous of weight {lean}`p.natDegree` minus $`i` for every $`i`, then the discriminant of
+{lean}`p` is weighted homogeneous of weight {lean}`p.natDegree * (p.natDegree - 1)`. -/
 theorem isWeightedHomogeneous_discr {w : σ → ℕ} {p : (MvPolynomial σ R)[X]}
     (hp : ∀ i, (p.coeff i).IsWeightedHomogeneous w (p.natDegree - i)) :
     p.discr.IsWeightedHomogeneous w (p.natDegree * (p.natDegree - 1)) := by

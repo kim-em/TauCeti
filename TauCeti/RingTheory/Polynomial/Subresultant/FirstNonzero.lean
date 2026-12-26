@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Polynomial.Subresultant.Bezout
 public import TauCeti.RingTheory.Polynomial.Subresultant.GCD
 
+set_option doc.verso true
+
 /-!
 # The first nonzero subresultant polynomial
 
@@ -24,7 +26,7 @@ degree and a right degree bound, as in the principal-coefficient gcd criterion.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapter 4, Proposition 4.25 and Corollary 4.26 (subresultants and the gcd).
 -/
 

@@ -10,17 +10,20 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import Mathlib.Algebra.CharP.Algebra
 
+set_option doc.verso true
+
 /-!
 # Interpolation of p-adic exponential polynomials on closed discs
 
-An exponential polynomial `Φ(z) = ∑ᵢ aᵢ exp(z xᵢ)` over a complete normed field `K ⊇ ℚ_p`, on a
-closed disc of radius `c` strictly inside the exponential discs of its frequencies, is the value
-of a restricted series with Gauss norm at most `max ‖aᵢ‖`. The Schwarz lemma for Hasse derivatives
-then bounds its divided derivatives `Φ⁽ᵏ⁾(z) / k!` on the disc by its vanishing at finitely many
-points of the disc, with arbitrary multiplicities.
+An exponential polynomial $`\Phi(z) = \sum_i a_i \exp(z x_i)` over a complete normed field
+$`K \supseteq \mathbb{Q}_p`, on a closed disc of radius $`c` strictly inside the exponential discs
+of its frequencies, is the value of a restricted series with Gauss norm at most $`\max \|a_i\|`. The
+Schwarz lemma for Hasse derivatives then bounds its divided derivatives $`\Phi^{(k)}(z) / k!` on the
+disc by its vanishing at finitely many points of the disc, with arbitrary multiplicities.
 
-The grids of the p-adic method of linear forms in logarithms consist of `p`-adic integers; the
-explicit forms of the bound on them are in `TauCeti.NumberTheory.Padics.Exp.Polynomial`.
+The grids of the p-adic method of linear forms in logarithms consist of $`p`-adic integers; the
+explicit forms of the bound on them are in
+{module -checked}`TauCeti.NumberTheory.Padics.Exp.Polynomial`.
 -/
 
 public section
@@ -33,10 +36,10 @@ namespace TauCeti
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K]
   [NormedAlgebra ℚ_[p] K] [CompleteSpace K] {ι : Type*} {s : Finset ι} {a x : ι → K} {c : ℝ}
 
-/-- **Interpolation on a closed disc with pointwise multiplicities.** If the ordinary
-exponential derivative sums vanish to order `T b` at every grid point `b`, the divided
+/-- *Interpolation on a closed disc with pointwise multiplicities.* If the ordinary
+exponential derivative sums vanish to order $`T(b)` at every grid point $`b`, the divided
 derivative at any point of the disc satisfies the Schwarz product bound. Each exponent
-`T b - k` uses natural-number subtraction, truncated at zero. -/
+$`T(b) - k` uses natural-number subtraction, truncated at zero. -/
 theorem norm_sum_mul_exp_le_mul_prod_pow (hc : 0 < c)
     (hxc : ∀ i ∈ s, ‖x i‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {A : ℝ} (hA : 0 ≤ A)
     (ha : ∀ i ∈ s, ‖a i‖ ≤ A) {g : Finset K} {T : K → ℕ}

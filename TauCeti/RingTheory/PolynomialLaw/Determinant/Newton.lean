@@ -10,18 +10,22 @@ public import Mathlib.Algebra.DualNumber
 import TauCeti.Algebra.Regular.NatCast
 import TauCeti.RingTheory.Polynomial.Truncated.Basic
 
+set_option doc.verso true
+
 /-!
 # Newton identities for determinants
 
-`TauCeti.Determinant.mul_charCoeff_eq_sum_trace_pow` relates the characteristic coefficients
-of a Chenevier determinant to the traces of powers over any commutative ring.
-`TauCeti.Determinant.charCoeff_eq_of_trace_eq` recovers the coefficients from the trace
-when multiplication by the degree factorial is injective.
-`TauCeti.Determinant.rid_toFun_one_add_sum_inr_tmul` computes
+{forward}`TauCeti.Determinant.mul_charCoeff_eq_sum_trace_pow` relates the characteristic
+coefficients of a Chenevier determinant to the traces of powers over any commutative ring.
+{forward}`TauCeti.Determinant.charCoeff_eq_of_trace_eq` recovers the coefficients from the
+trace when multiplication by the degree factorial is injective.
+{forward}`TauCeti.Determinant.rid_toFun_one_add_sum_inr_tmul` computes
 its dual-number evaluation at first order.
-The main ingredients are the scalar-extension formula `Determinant.toFun_tmul_add_tmul_one`
-and Mathlib's square-zero Taylor formula `Polynomial.aeval_add_of_sq_eq_zero` and geometric
-sum identity `mul_neg_geom_sum`. The coefficient extraction uses `AdjoinRoot.mk_X_pow_eq_mk_iff`.
+The main ingredients are the scalar-extension formula
+{name}`TauCeti.Determinant.toFun_tmul_add_tmul_one`
+and Mathlib's square-zero Taylor formula {name}`Polynomial.aeval_add_of_sq_eq_zero` and
+geometric sum identity {name}`mul_neg_geom_sum`. The coefficient extraction uses
+{name}`AdjoinRoot.mk_X_pow_eq_mk_iff`.
 
 ## References
 
@@ -62,8 +66,9 @@ theorem rid_toFun_inr_tmul_add_one {B : Type*} [CommSemiring B] [Algebra A B]
     have hsq : (inr b : B[ε]) ^ 2 = 0 := by rw [pow_two, inr_mul_inr]
     rw [pow_eq_zero_of_le hi₂ hsq, mul_zero]
 
-/-- Over the dual numbers of an `A`-algebra `B`, the determinant at
-`1 + ∑ i ∈ s, (ε bᵢ) ⊗ xᵢ` is `1 + ε ∑ i ∈ s, bᵢ Tr(xᵢ)`. -/
+/-- Over the dual numbers of an {lean}`A`-algebra {lean}`B`, the determinant at
+$`1 + \sum_{i \in s} (\varepsilon b_i) \otimes x_i` is
+$`1 + \varepsilon \sum_{i \in s} b_i \operatorname{Tr}(x_i)`. -/
 @[simp↓]
 theorem rid_toFun_one_add_sum_inr_tmul {B ι : Type*} [CommSemiring B] [Algebra A B]
     (D : Determinant A R d) (s : Finset ι) (b : ι → B) (x : ι → R) :
@@ -97,7 +102,7 @@ end CommSemiring
 
 variable {A : Type*} [CommRing A] {R : Type*} [Semiring R] [Algebra A R] {d : ℕ}
 
-/-- At an element of nilpotence index at most `n`, the derivative of the generating polynomial
+/-- At an element of nilpotence index at most {lean}`n`, the derivative of the generating polynomial
 for the characteristic coefficients is its product with the truncated signed trace series. -/
 private theorem aeval_derivative_sum_charCoeff {B : Type*} [CommRing B] [Algebra A B]
     (D : Determinant A R d) (x : R) {z : B} {n : ℕ} (hz : z ^ n = 0) :
@@ -155,8 +160,8 @@ private theorem aeval_derivative_sum_charCoeff {B : Type*} [CommRing B] [Algebra
     add_zero, snd_inl, snd_one, snd_inr, zero_add, mul_zero, mul_one] at hs
   exact hs.symm
 
-/-- **Integral Newton identities** for a Chenevier determinant. For every `k`,
-`k Λₖ(x) = ∑_{j=0}^{k-1} (-1)^j Λ_{k-1-j}(x) Tr(x^(j+1))`.
+/-- *Integral Newton identities* for a Chenevier determinant. For every {lean}`k`,
+$`k \Lambda_k(x) = \sum_{j=0}^{k-1} (-1)^j \Lambda_{k-1-j}(x) \operatorname{Tr}(x^{j+1})`.
 No factorial or integer is assumed invertible. See Chenevier, Example 1.11(ii). -/
 theorem mul_charCoeff_eq_sum_trace_pow (D : Determinant A R d) (x : R) (k : ℕ) :
     (k : A) * D.charCoeff k x =

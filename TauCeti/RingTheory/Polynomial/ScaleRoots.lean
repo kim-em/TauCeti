@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 
 import TauCeti.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root scaling of finite products, derivatives and separability
@@ -16,32 +19,40 @@ import TauCeti.Algebra.Polynomial.BigOperators
 Scaling roots commutes with finite products over a commutative semiring without zero
 divisors, and with finite products of monic polynomials over any commutative semiring.
 This transports factorizations into linear factors through integral normalization.
-Over any semiring, scaling the roots by `s` also multiplies the subleading coefficient by `s`
+Over any semiring, scaling the roots by $`s` also multiplies the subleading coefficient by $`s`
 on the right, so it preserves the vanishing of that coefficient; over any ring, subtracting two
-same-degree polynomials after scaling roots by `s` multiplies each difference coefficient by
-`s ^ (n - i)` (`Polynomial.coeff_scaleRoots_sub_scaleRoots`).
+same-degree polynomials after scaling roots by $`s` multiplies each difference coefficient by
+$`s^{n - i}` ({forward}`Polynomial.coeff_scaleRoots_sub_scaleRoots`).
 
-The derivative of `p.scaleRoots s` is `(derivative p).scaleRoots s` up to the factor
-`s ^ (natDegree p - 1 - natDegree p')`, so scaling the roots by a unit preserves separability.
-This is how a separable polynomial over a valued field is given integral coefficients without
-losing separability. Over a commutative semiring without zero divisors, scaling the roots by a
-unit defines a multiplicative automorphism `Polynomial.scaleRootsMulEquiv` of `R[X]`, and hence
-preserves irreducibility (`Irreducible.scaleRoots`).
+The derivative of $`\operatorname{scaleRoots}(p, s)` is
+$`\operatorname{scaleRoots}(\operatorname{derivative}(p), s)` up to the factor
+$`s^{\operatorname{natDegree}(p) - 1 - \operatorname{natDegree}(p')}`, so scaling the roots by a
+unit preserves separability. This is how a separable polynomial over a valued field is given
+integral coefficients without losing separability. Over a commutative semiring without zero
+divisors, scaling the roots by a unit defines a multiplicative automorphism
+{forward}`Polynomial.scaleRootsMulEquiv` of $`R[X]`, and hence preserves irreducibility
+({forward}`Irreducible.scaleRoots`).
 
-For an algebra `K` over `F` that is a domain, scaling the roots of `p : F[X]` by `u` multiplies
-the roots of `p` in `K` by `algebraMap F K u` when that is a unit, even if `algebraMap F K` is not
-injective (`Polynomial.aroots_scaleRoots`). So for `φ : K →* L` and `c := φ (algebraMap F K u)`,
-substituting `C c * X` into the product of the linear factors `X - C (φ x)` over the roots `x`
-of `p.scaleRoots u` gives `C (c ^ n)` times the product of the linear factors over the roots of
-`p`, where `n` is the number of roots of `p` in `K` counted with multiplicity
-(`Polynomial.multiset_prod_X_sub_C_aroots_scaleRoots_comp`). The latter product therefore
+For an algebra $`K` over $`F` that is a domain, scaling the roots of $`p : F[X]` by $`u` multiplies
+the roots of $`p` in $`K` by $`\operatorname{algebraMap}(F, K, u)` when that is a unit, even if
+$`\operatorname{algebraMap}(F, K)` is not injective ({forward}`Polynomial.aroots_scaleRoots`). So
+for a monoid homomorphism $`\varphi` from $`K` to $`L` and
+$`c := \varphi(\operatorname{algebraMap}(F, K, u))`, substituting $`C(c) \cdot X` into the product
+of the linear factors $`X - C(\varphi(x))` over the roots $`x` of $`\operatorname{scaleRoots}(p, u)`
+gives $`C (c^n)` times the product of the linear factors over the roots of $`p`, where $`n` is the
+number of roots of $`p` in $`K` counted with multiplicity
+({forward}`Polynomial.multiset_prod_X_sub_C_aroots_scaleRoots_comp`). The latter product therefore
 divides the former
-(`Polynomial.multiset_prod_X_sub_C_aroots_dvd_multiset_prod_X_sub_C_aroots_scaleRoots_comp`).
-These three declarations are adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/New/Congruences/GaloisRepresentations/AttachedRepresentations.lean`, porting the approach
-of @weiwensangsang in [Tau Ceti PR #47705](https://github.com/TauCetiProject/TauCeti/pull/47705).
+({forward}`Polynomial.multiset_prod_X_sub_C_aroots_dvd_multiset_prod_X_sub_C_aroots_scaleRoots_comp`).
+These three declarations are adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/New/Congruences/GaloisRepresentations/AttachedRepresentations.lean][AttachedRepresentations],
+porting the approach of @weiwensangsang in [Tau Ceti PR
+#47705](https://github.com/TauCetiProject/TauCeti/pull/47705).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[AttachedRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/AttachedRepresentations.lean
 -/
 
 public section
@@ -50,7 +61,7 @@ namespace Polynomial
 
 variable {R ι : Type*}
 
-/-- Scaling the roots by `s` multiplies the subleading coefficient by `s`. -/
+/-- Scaling the roots by {lean}`s` multiplies the subleading coefficient by {lean}`s`. -/
 @[simp]
 theorem nextCoeff_scaleRoots [Semiring R] (p : R[X]) (s : R) :
     (p.scaleRoots s).nextCoeff = p.nextCoeff * s := by
@@ -58,8 +69,8 @@ theorem nextCoeff_scaleRoots [Semiring R] (p : R[X]) (s : R) :
   · simp [nextCoeff, h]
   · simp [nextCoeff_of_natDegree_pos, h, Nat.sub_sub_self h]
 
-/-- For polynomials of the same degree `n`, subtracting after scaling roots multiplies each
-difference coefficient by `s ^ (n - i)`. -/
+/-- For polynomials of the same degree {lean}`n`, subtracting after scaling roots multiplies each
+difference coefficient by $`s^{n - i}`. -/
 theorem coeff_scaleRoots_sub_scaleRoots [Ring R] {p q : R[X]} {n : ℕ}
     (hp : p.natDegree = n) (hq : q.natDegree = n) (s : R) (i : ℕ) :
     (p.scaleRoots s - q.scaleRoots s).coeff i = (p - q).coeff i * s ^ (n - i) := by
@@ -91,8 +102,9 @@ theorem prod_scaleRoots [NoZeroDivisors R] (s : Finset ι) (f : ι → R[X]) (a 
   | @insert i s hi ih =>
     simp only [Finset.prod_insert hi, mul_scaleRoots_of_noZeroDivisors, ih]
 
-/-- A ring map `φ` that preserves the degree of `p` sends the evaluation of `p.scaleRoots b` at
-`a` to the evaluation of `(p.map φ).scaleRoots (φ b)` at `φ a`. -/
+/-- A ring map {lean}`φ` that preserves the degree of {lean}`p` sends the evaluation of
+{lean}`p.scaleRoots b` at {lean}`a` to the evaluation of {lean}`(p.map φ).scaleRoots (φ b)` at
+{lean}`φ a`. -/
 theorem map_eval_scaleRoots {S T : Type*} [Semiring S] [Semiring T]
     (φ : S →+* T) {p : S[X]} (hp : (p.map φ).natDegree = p.natDegree) (a b : S) :
     φ ((p.scaleRoots b).eval a) = ((p.map φ).scaleRoots (φ b)).eval (φ a) := by
@@ -101,9 +113,10 @@ theorem map_eval_scaleRoots {S T : Type*} [Semiring S] [Semiring T]
     simp [hp]
   rw [← hmap, eval_map, eval₂_at_apply]
 
-/-- **The derivative of a root scaling.** Scaling the roots of `p` by `s` and differentiating
-agrees with scaling the roots of `p'` by `s`, up to the factor `s ^ (d - 1 - d')` accounting for
-the drop from `d = natDegree p` to `d' = natDegree p'`. -/
+/-- *The derivative of a root scaling.* Scaling the roots of {lean}`p` by {lean}`s` and
+differentiating agrees with scaling the roots of $`p'` by {lean}`s`, up to the factor
+$`s^{d - 1 - d'}` accounting for the drop from $`d = \operatorname{natDegree}(p)` to
+$`d' = \operatorname{natDegree}(p')`. -/
 theorem derivative_scaleRoots (p : R[X]) (s : R) :
     derivative (p.scaleRoots s) =
       C (s ^ (p.natDegree - 1 - (derivative p).natDegree)) * (derivative p).scaleRoots s := by
@@ -122,14 +135,14 @@ theorem derivative_scaleRoots (p : R[X]) (s : R) :
     rw [mul_right_comm, h0]
     simp
 
-/-- **Scaling the roots by a unit preserves separability.** -/
+/-- *Scaling the roots by a unit preserves separability.* -/
 theorem Separable.scaleRoots {p : R[X]} (hp : p.Separable) {s : R} (hs : IsUnit s) :
     (p.scaleRoots s).Separable := by
   rw [Separable, derivative_scaleRoots, isCoprime_mul_unit_left_right (isUnit_C.mpr (hs.pow _))]
   exact isCoprime_scaleRoots _ _ s hs hp
 
 /-- Scaling the roots of polynomials over a commutative semiring without zero divisors by a unit
-`a : Rˣ` is a multiplicative automorphism of `R[X]`. -/
+$`a : R^x` is a multiplicative automorphism of $`R[X]`. -/
 noncomputable def scaleRootsMulEquiv [NoZeroDivisors R] (a : Rˣ) : R[X] ≃* R[X] where
   toFun p := p.scaleRoots (a : R)
   invFun p := p.scaleRoots (a⁻¹ : Rˣ)
@@ -145,14 +158,15 @@ theorem scaleRootsMulEquiv_apply [NoZeroDivisors R] (a : Rˣ) (p : R[X]) :
 theorem scaleRootsMulEquiv_symm_apply [NoZeroDivisors R] (a : Rˣ) (p : R[X]) :
     (scaleRootsMulEquiv a).symm p = p.scaleRoots (a⁻¹ : Rˣ) := by rfl
 
-/-- **Scaling the roots by a unit preserves irreducibility.** -/
+/-- *Scaling the roots by a unit preserves irreducibility.* -/
 theorem _root_.Irreducible.scaleRoots [NoZeroDivisors R] {p : R[X]} (hp : Irreducible p)
     {s : R} (hs : IsUnit s) : Irreducible (p.scaleRoots s) := by
   obtain ⟨a, rfl⟩ := hs
   exact hp.map (scaleRootsMulEquiv a)
 
-/-- When `algebraMap F K u` is a unit of `K`, scaling the roots of `p` by `u` multiplies every
-root of `p` in `K` by `algebraMap F K u`, even when `algebraMap F K` is not injective. -/
+/-- When {lean}`algebraMap F K u` is a unit of {lean}`K`, scaling the roots of {lean}`p` by
+{lean}`u` multiplies every root of {lean}`p` in {lean}`K` by {lean}`algebraMap F K u`, even when
+{lean}`algebraMap F K` is not injective. -/
 theorem aroots_scaleRoots {F K : Type*} [CommRing F] [CommRing K] [IsDomain K] [Algebra F K]
     (p : F[X]) {u : F} (hu : IsUnit (algebraMap F K u)) :
     (p.scaleRoots u).aroots K = (p.aroots K).map fun x ↦ algebraMap F K u * x := by
@@ -169,10 +183,10 @@ theorem aroots_scaleRoots {F K : Type*} [CommRing F] [CommRing K] [IsDomain K] [
     · simp [← hc, coeff_eq_zero_of_natDegree_lt (not_le.mp hi)]
   rw [aroots, aroots, hmap, roots_C_mul _ (hu.pow _).ne_zero, roots_scaleRoots _ hu, ← hq]
 
-/-- When `algebraMap F K u` is a unit of `K`, substituting `C (φ (algebraMap F K u)) * X` into
-the linear-factor product over `(p.scaleRoots u).aroots K` pulls out
-`C (φ (algebraMap F K u) ^ (p.aroots K).card)` times the linear-factor product over
-`p.aroots K`. -/
+/-- When {lean}`algebraMap F K u` is a unit of {lean}`K`, substituting
+{lean}`C (φ (algebraMap F K u)) * X` into the linear-factor product over
+{lean}`(p.scaleRoots u).aroots K` pulls out {lean}`C (φ (algebraMap F K u) ^ (p.aroots K).card)`
+times the linear-factor product over {lean}`p.aroots K`. -/
 theorem multiset_prod_X_sub_C_aroots_scaleRoots_comp {F K L : Type*} [CommRing F] [CommRing K]
     [IsDomain K] [Algebra F K] [CommRing L] (φ : K →* L) (p : F[X]) {u : F}
     (hu : IsUnit (algebraMap F K u)) :
@@ -183,9 +197,9 @@ theorem multiset_prod_X_sub_C_aroots_scaleRoots_comp {F K L : Type*} [CommRing F
   simpa [aroots_scaleRoots p hu, Multiset.map_map, Function.comp_def] using
     multiset_prod_X_sub_C_map_mul_comp ((p.aroots K).map φ) (φ (algebraMap F K u))
 
-/-- When `algebraMap F K u` is a unit of `K`, the linear-factor product over `p.aroots K` divides
-the linear-factor product over `(p.scaleRoots u).aroots K` evaluated at
-`C (φ (algebraMap F K u)) * X`. -/
+/-- When {lean}`algebraMap F K u` is a unit of {lean}`K`, the linear-factor product over
+{lean}`p.aroots K` divides the linear-factor product over {lean}`(p.scaleRoots u).aroots K`
+evaluated at {lean}`C (φ (algebraMap F K u)) * X`. -/
 theorem multiset_prod_X_sub_C_aroots_dvd_multiset_prod_X_sub_C_aroots_scaleRoots_comp
     {F K L : Type*} [CommRing F] [CommRing K] [IsDomain K] [Algebra F K] [CommRing L]
     (φ : K →* L) (p : F[X]) {u : F}

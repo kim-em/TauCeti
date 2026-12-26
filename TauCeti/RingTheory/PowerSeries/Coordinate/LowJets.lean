@@ -7,18 +7,27 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Jet
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of formal coordinate jets
 
-`FormalCoordinate.Jet.oneEquivUnits` identifies first jets with coefficient units.
-`FormalCoordinate.Jet.coeffEquiv` classifies jets of any positive order by their coefficients.
-`FormalCoordinate.Jet.twoEquiv` records the linear and quadratic coefficients of a second jet.
-`FormalCoordinate.Jet.twoEquiv_mul` gives the product `(a, b) * (c, d) = (ac, ad + bc²)`,
-composing the first coordinate after the second. `FormalCoordinate.Jet.twoEquiv_symm_apply`
+{name (full := TauCeti.FormalCoordinate.Jet.oneEquivUnits)}`FormalCoordinate.Jet.oneEquivUnits`
+identifies first jets with coefficient units.
+{name (full := TauCeti.FormalCoordinate.Jet.coeffEquiv)}`FormalCoordinate.Jet.coeffEquiv` classifies
+jets of any positive order by their coefficients.
+{forward (full := TauCeti.FormalCoordinate.Jet.twoEquiv)}`FormalCoordinate.Jet.twoEquiv` records the
+linear and quadratic coefficients of a second jet.
+{forward (full := TauCeti.FormalCoordinate.Jet.twoEquiv_mul)}`FormalCoordinate.Jet.twoEquiv_mul`
+gives the product $`(a, b) \cdot (c, d) = (ac, ad + bc^2)`, composing the first coordinate after the
+second.
+{forward (full := TauCeti.FormalCoordinate.Jet.twoEquiv_symm_apply)}`FormalCoordinate.Jet.twoEquiv_symm_apply`
 recovers a jet from its coefficient pair, and
-`FormalCoordinate.Jet.isMulCommutative_two_iff_subsingleton_units` shows that the second-jet group
-is commutative exactly when `1` is the only unit of the coefficient ring.
+{forward (full := TauCeti.FormalCoordinate.Jet.isMulCommutative_two_iff_subsingleton_units)}`FormalCoordinate.Jet.isMulCommutative_two_iff_subsingleton_units`
+shows that the second-jet group is commutative exactly when $`1` is the only unit of the coefficient
+ring.
 -/
 
 public section
@@ -74,7 +83,7 @@ theorem twoEquiv_symm_apply (a : Rˣ) (b : R) :
     simp only [coeff_jet, Fin.val_last, toPowerSeries_homothety_mul, coeff_smul, smul_eq_mul,
       h₂, Units.mul_inv_cancel_left]
 
-/-- The linear and quadratic coordinates of the composite `x ∘ y` of second jets. -/
+/-- The linear and quadratic coordinates of the composite $`x \circ y` of second jets. -/
 theorem twoEquiv_mul (x y : Jet R 2) :
     twoEquiv (x * y) = ((twoEquiv x).1 * (twoEquiv y).1,
       ((twoEquiv x).1 : R) * (twoEquiv y).2 + (twoEquiv x).2 * ((twoEquiv y).1 : R) ^ 2) := by
@@ -87,7 +96,7 @@ theorem twoEquiv_mul (x y : Jet R 2) :
   rw [coeff_two_subst ψ.constantCoeff_toPowerSeries, smul_eq_mul, smul_eq_mul]
 
 /-- The second-jet group is commutative exactly when the coefficient ring has only the unit
-`1`. -/
+$`1`. -/
 theorem isMulCommutative_two_iff_subsingleton_units :
     IsMulCommutative (Jet R 2) ↔ Subsingleton Rˣ := by
   rw [isMulCommutative_iff]

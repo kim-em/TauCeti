@@ -16,56 +16,67 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Div
 import TauCeti.Algebra.Polynomial.Map.Basic
 import TauCeti.Algebra.Polynomial.Map.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hensel lifting of factorizations modulo powers
 
-Let `R` be a commutative ring and `m ∈ R`. A congruence `a ≡ b` modulo `m` between polynomials,
-coefficient by coefficient, is written `C m ∣ a - b`. This file lifts factorizations `f ≡ g h`
-modulo `m`, with `h` monic and a Bézout relation `s g + t h ≡ 1` modulo `m`, to factorizations
-modulo powers of `m`, and specializes to integer polynomials modulo powers of a natural number `p`,
-where the Bézout relation is coprimality in `(ZMod p)[X]`.
+Let $`R` be a commutative ring and $`m \in R`. A congruence $`a \equiv b` modulo $`m` between
+polynomials, coefficient by coefficient, is written $`C m \mid a - b`. This file lifts
+factorizations $`f \equiv g h` modulo $`m`, with $`h` monic and a Bézout relation
+$`s g + t h \equiv 1` modulo $`m`, to factorizations modulo powers of $`m`, and specializes to
+integer polynomials modulo powers of a natural number $`p`, where the Bézout relation is coprimality
+in $`(\operatorname{ZMod}(p))[X]`.
 
-The polynomials `f` and `g` need not be monic. Division by the monic lift `h'` corrects the other
-factor: if `f ≡ g' h'` modulo `n`, then the quotient `f /ₘ h'` is congruent to `g'` modulo `n`, and
-its degree and leading coefficient are determined by those of `f`
-(`Polynomial.C_dvd_divByMonic_sub_of_dvd_sub_mul`). Uniqueness uses that a Bézout relation modulo
-`m` gives one modulo every power of `m`, so it holds for zero divisors `m` as well.
+The polynomials $`f` and $`g` need not be monic. Division by the monic lift $`h'` corrects the other
+factor: if $`f \equiv g' h'` modulo $`n`, then the quotient $`f /_m h'` is congruent to $`g'` modulo
+$`n`, and its degree and leading coefficient are determined by those of $`f`
+({name}`Polynomial.C_dvd_divByMonic_sub_of_dvd_sub_mul`). Uniqueness uses that a Bézout relation
+modulo $`m` gives one modulo every power of $`m`, so it holds for zero divisors $`m` as well.
 
 Factorizations of a monic polynomial into coprime monic factors along a Henselian pair are treated
-in `TauCeti.RingTheory.Henselian.Factorization`.
+in {module -checked}`TauCeti.RingTheory.Henselian.Factorization`.
 
 ## Main results
 
-Over a commutative ring `R`, for `m : R`:
+Over a commutative ring $`R`, for $`m : R`:
 
-* `Polynomial.exists_hensel_step`: the quadratic step from `m` to `m ^ 2`, with Bézout cofactors.
-* `Polynomial.exists_hensel_lift`, `Polynomial.hensel_lift_unique`: existence and uniqueness of
-  the lift of a factorization into two factors modulo `m ^ k`.
-* `Polynomial.exists_hensel_lift_prod`: lifting of `f ≡ lc(f) ∏ i, u i`, for `lc(f)` a unit modulo
-  `m` and finitely many pairwise coprime monic factors.
-* `Polynomial.exists_C_pow_dvd_mul_add_mul_sub_one`: Bézout relations modulo `m` lift to powers.
-* `Polynomial.exists_C_pow_dvd_sub_mul_of_dvd_mul`: if `u` divides `g q` modulo `m ^ l` and is
-  coprime to `q` modulo `m`, then it divides `g` modulo `m ^ l`.
+* {forward}`Polynomial.exists_hensel_step`: the quadratic step from $`m` to $`m^2`, with Bézout
+  cofactors.
+* {forward}`Polynomial.exists_hensel_lift`, {forward}`Polynomial.hensel_lift_unique`: existence and
+  uniqueness of the lift of a factorization into two factors modulo $`m^k`.
+* {forward}`Polynomial.exists_hensel_lift_prod`: lifting of
+  $`f \equiv \operatorname{lc}(f) \prod_i u(i)`, for $`\operatorname{lc}(f)` a unit modulo $`m` and
+  finitely many pairwise coprime monic factors.
+* {forward}`Polynomial.exists_C_pow_dvd_mul_add_mul_sub_one`: Bézout relations modulo $`m` lift to
+  powers.
+* {forward}`Polynomial.exists_C_pow_dvd_sub_mul_of_dvd_mul`: if $`u` divides $`g q` modulo $`m^l`
+  and is coprime to $`q` modulo $`m`, then it divides $`g` modulo $`m^l`.
 
-For integer polynomials and a natural number `p`:
+For integer polynomials and a natural number $`p`:
 
-* `Polynomial.exists_hensel_lift_int`, `Polynomial.hensel_lift_int_unique`: Hensel's lemma and its
-  uniqueness, for every `p`, prime or not.
-* `Polynomial.exists_hensel_lift_int_prod`: several factors, for a prime `p ∤ lc(f)`.
-* `Polynomial.exists_C_pow_dvd_sub_mul_of_dvd`: for `f` squarefree modulo a prime `p` and `g ∣ f`,
-  a polynomial dividing `f` modulo `p ^ l` and `g` modulo `p` divides `g` modulo `p ^ l`.
+* {forward}`Polynomial.exists_hensel_lift_int`, {forward}`Polynomial.hensel_lift_int_unique`:
+  Hensel's lemma and its uniqueness, for every $`p`, prime or not.
+* {forward}`Polynomial.exists_hensel_lift_int_prod`: several factors, for a prime $`p \nmid lc(f)`.
+* {forward}`Polynomial.exists_C_pow_dvd_sub_mul_of_dvd`: for $`f` squarefree modulo a prime $`p` and
+  $`g \mid f`, a polynomial dividing $`f` modulo $`p^l` and $`g` modulo $`p` divides $`g` modulo
+  $`p^l`.
 
 ## References
 
-* J. von zur Gathen and J. Gerhard, *Modern Computer Algebra*, 3rd ed., Cambridge University Press,
+* J. von zur Gathen and J. Gerhard, _Modern Computer Algebra_, 3rd ed., Cambridge University Press,
   2013, Algorithm 15.10, pp. 445–446, Theorem 15.11, p. 446, Theorem 15.12, p. 447,
   Theorem 15.14, p. 448, Corollary 15.15, p. 449, Algorithm 15.17, p. 450, and Theorem 15.18,
   p. 451.
-* B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>),
-  `POLY/FactorizationAlgorithms/Hensel.lean` and
-  `POLY/FactorizationAlgorithms/Recombination.lean`: the Hensel steps and the statements over `ℤ`
-  for two factors and for the transfer of divisibility are adapted from there.
+* B. Braams, [bjbraams/lean-POLY](https://github.com/bjbraams/lean-POLY)
+  ({url}`https://github.com/bjbraams/lean-POLY`),
+  [POLY/FactorizationAlgorithms/Hensel.lean](https://github.com/bjbraams/lean-POLY/blob/main/POLY/FactorizationAlgorithms/Hensel.lean)
+  and
+  [POLY/FactorizationAlgorithms/Recombination.lean](https://github.com/bjbraams/lean-POLY/blob/main/POLY/FactorizationAlgorithms/Recombination.lean):
+  the Hensel steps and the statements over $`\mathbb{Z}` for two factors and for the transfer of
+  divisibility are adapted from there.
 -/
 
 public section
@@ -76,8 +87,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {m : R}
 
-/-- One Hensel step for the factors alone: a factorization `f ≡ g h` modulo a multiple `n` of `m`,
-with `h` monic and `g`, `h` satisfying a Bézout relation modulo `m`, lifts modulo `n m`. -/
+/-- One Hensel step for the factors alone: a factorization $`f \equiv g h` modulo a multiple
+{lean}`n` of {lean}`m`, with {lean}`h` monic and {lean}`g`, {lean}`h` satisfying a Bézout relation
+modulo {lean}`m`, lifts modulo {lean}`n * m`. -/
 private theorem exists_hensel_step_aux {n : R} (hmn : m ∣ n) {f g h s t : R[X]}
     (hfgh : C n ∣ f - g * h) (hst : C m ∣ s * g + t * h - 1) (hh : h.Monic) :
     ∃ g' h' : R[X], C (n * m) ∣ f - g' * h' ∧ C n ∣ g' - g ∧ C n ∣ h' - h ∧ h'.Monic ∧
@@ -96,8 +108,9 @@ private theorem exists_hensel_step_aux {n : R} (hmn : m ∣ n) {f g h s t : R[X]
   simp only [C_mul] at he ⊢
   linear_combination he - C m * C c * e * hw - C m * C c * g * hdiv
 
-/-- If `f ≡ g₁ h'` modulo `n` with `h'` monic, then `g₁` may be replaced by the quotient `f /ₘ h'`;
-and if `f ≡ g h` and `h' ≡ h` modulo `m`, this quotient is congruent to `g` modulo `m`. -/
+/-- If $`f \equiv g_1 h'` modulo {lean}`n` with {lean}`h'` monic, then {lean}`g₁` may be replaced by
+the quotient {lean}`f /ₘ h'`; and if $`f \equiv g h` and $`h' \equiv h` modulo {lean}`m`, this
+quotient is congruent to {lean}`g` modulo {lean}`m`. -/
 private theorem C_dvd_sub_divByMonic_mul_and {n : R} {f g g₁ h h' : R[X]} (hh' : h'.Monic)
     (hf : C n ∣ f - g₁ * h') (hfgh : C m ∣ f - g * h) (hh : C m ∣ h' - h) :
     C n ∣ f - f /ₘ h' * h' ∧ C m ∣ f /ₘ h' - g := by
@@ -108,11 +121,12 @@ private theorem C_dvd_sub_divByMonic_mul_and {n : R} {f g g₁ h h' : R[X]} (hh'
     convert dvd_sub hfgh (hh.mul_left g) using 1
     ring
 
-/-- **Quadratic Hensel step**: over a commutative ring, let `f ≡ g h` and `s g + t h ≡ 1` modulo
-`m`, with `h` monic and `deg f = deg g + deg h`. Then there are `g', h', s', t'` congruent to
-`g, h, s, t` modulo `m` with `f ≡ g' h'` and `s' g' + t' h' ≡ 1` modulo `m ^ 2`, with `h'` monic,
-`deg g' = deg g` and `deg h' = deg h`. The leading coefficient of `f` may be divisible by `m`, and
-nothing is assumed on the degrees of `s` and `t`. -/
+/-- *Quadratic Hensel step*: over a commutative ring, let $`f \equiv g h` and $`s g + t h \equiv 1`
+modulo {lean}`m`, with {lean}`h` monic and $`\deg f = \deg g + \deg h`. Then there are
+$`g', h', s', t'` congruent to $`g, h, s, t` modulo {lean}`m` with $`f \equiv g' h'` and
+$`s' g' + t' h' \equiv 1` modulo $`m^2`, with $`h'` monic, $`\deg g' = \deg g` and
+$`\deg h' = \deg h`. The leading coefficient of {lean}`f` may be divisible by {lean}`m`, and nothing
+is assumed on the degrees of {lean}`s` and {lean}`t`. -/
 theorem exists_hensel_step (m : R) {f g h s t : R[X]}
     (hfgh : C m ∣ f - g * h) (hst : C m ∣ s * g + t * h - 1) (hh : h.Monic)
     (hdeg : f.natDegree = g.natDegree + h.natDegree) :
@@ -134,17 +148,18 @@ theorem exists_hensel_step (m : R) {f g h s t : R[X]}
     linear_combination (1 - C m * β) * hβ
   · rw [natDegree_divByMonic _ hh', hd, hdeg, Nat.add_sub_cancel]
 
-/-- A Bézout relation `s g + t h ≡ 1` modulo `m` survives replacing `g` and `h` by polynomials
-congruent to them modulo `m`. -/
+/-- A Bézout relation $`s g + t h \equiv 1` modulo {lean}`m` survives replacing {lean}`g` and
+{lean}`h` by polynomials congruent to them modulo {lean}`m`. -/
 private theorem C_dvd_mul_add_mul_sub_one_of_dvd_sub {g h g' h' s t : R[X]}
     (hst : C m ∣ s * g + t * h - 1) (hg : C m ∣ g' - g) (hh : C m ∣ h' - h) :
     C m ∣ s * g' + t * h' - 1 := by
   convert dvd_add hst (dvd_add (hg.mul_left s) (hh.mul_left t)) using 1
   ring
 
-/-- **Hensel lifting over a commutative ring**: if `f ≡ g h` and `s g + t h ≡ 1` modulo `m`, with
-`h` monic, then for every `k` there are `gₖ ≡ g` and `hₖ ≡ h` modulo `m` with `f ≡ gₖ hₖ` modulo
-`m ^ k`, `hₖ` monic and `deg hₖ = deg h`. The degree of `gₖ` may exceed that of `g`. -/
+/-- *Hensel lifting over a commutative ring*: if $`f \equiv g h` and $`s g + t h \equiv 1` modulo
+{lean}`m`, with {lean}`h` monic, then for every {lean}`k` there are $`g_k \equiv g` and
+$`h_k \equiv h` modulo {lean}`m` with $`f \equiv g_k h_k` modulo $`m^k`, $`h_k` monic and
+$`\deg h_k = \deg h`. The degree of $`g_k` may exceed that of {lean}`g`. -/
 theorem exists_hensel_lift {f g h s t : R[X]} (hfgh : C m ∣ f - g * h)
     (hst : C m ∣ s * g + t * h - 1) (hh : h.Monic) (k : ℕ) :
     ∃ gₖ hₖ : R[X], C (m ^ k) ∣ f - gₖ * hₖ ∧ C m ∣ gₖ - g ∧ C m ∣ hₖ - h ∧ hₖ.Monic ∧
@@ -162,7 +177,7 @@ theorem exists_hensel_lift {f g h s t : R[X]} (hfgh : C m ∣ f - g * h)
     exact ⟨g', h', by rwa [pow_succ], by simpa using dvd_add (hCmk.trans hg'') hg,
       by simpa using dvd_add (hCmk.trans hh'') hh', hm', hd'.trans hd⟩
 
-/-- A Bézout relation modulo `m` gives one modulo every power of `m`. -/
+/-- A Bézout relation modulo {lean}`m` gives one modulo every power of {lean}`m`. -/
 theorem exists_C_pow_dvd_mul_add_mul_sub_one {a b s t : R[X]} (hst : C m ∣ s * a + t * b - 1)
     (k : ℕ) : ∃ s' t' : R[X], C (m ^ k) ∣ s' * a + t' * b - 1 := by
   obtain ⟨w, hw⟩ := hst
@@ -171,8 +186,8 @@ theorem exists_C_pow_dvd_mul_add_mul_sub_one {a b s t : R[X]} (hst : C m ∣ s *
     exact IsCoprime.pow_right ⟨1, -w, by linear_combination hw⟩
   exact ⟨u * s, u * t, -v, by linear_combination huv⟩
 
-/-- If `u` and `q` satisfy a Bézout relation modulo `m` and `u` divides `g q` modulo `m ^ l`, then
-`u` divides `g` modulo `m ^ l`. -/
+/-- If {lean}`u` and {lean}`q` satisfy a Bézout relation modulo {lean}`m` and {lean}`u` divides
+$`g q` modulo $`m^l`, then {lean}`u` divides {lean}`g` modulo $`m^l`. -/
 theorem exists_C_pow_dvd_sub_mul_of_dvd_mul {g q u s t : R[X]}
     (hst : C m ∣ s * u + t * q - 1) {l : ℕ} (h : ∃ w : R[X], C (m ^ l) ∣ g * q - u * w) :
     ∃ w : R[X], C (m ^ l) ∣ g - u * w := by
@@ -180,9 +195,10 @@ theorem exists_C_pow_dvd_sub_mul_of_dvd_mul {g q u s t : R[X]}
   obtain ⟨w, d, hd⟩ := h
   exact ⟨s' * g + t' * w, t' * d - g * c, by linear_combination t' * hd - g * hc⟩
 
-/-- **Uniqueness of Hensel lifting over a commutative ring**: if `g₁ h₁ ≡ g₂ h₂` modulo `m ^ k`
-with `h₁`, `h₂` monic and congruent modulo `m`, and `g₁`, `h₂` satisfy a Bézout relation modulo
-`m`, then `g₁ ≡ g₂` and `h₁ ≡ h₂` modulo `m ^ k`. The element `m` may be a zero divisor. -/
+/-- *Uniqueness of Hensel lifting over a commutative ring*: if $`g_1 h_1 \equiv g_2 h_2` modulo
+$`m^k` with {lean}`h₁`, {lean}`h₂` monic and congruent modulo {lean}`m`, and {lean}`g₁`, {lean}`h₂`
+satisfy a Bézout relation modulo {lean}`m`, then $`g_1 \equiv g_2` and $`h_1 \equiv h_2` modulo
+$`m^k`. The element {lean}`m` may be a zero divisor. -/
 theorem hensel_lift_unique {g₁ h₁ g₂ h₂ s t : R[X]} (hst : C m ∣ s * g₁ + t * h₂ - 1)
     (hh : C m ∣ h₁ - h₂) (hm₁ : h₁.Monic) (hm₂ : h₂.Monic) {k : ℕ}
     (hgh : C (m ^ k) ∣ g₁ * h₁ - g₂ * h₂) :
@@ -214,9 +230,10 @@ theorem hensel_lift_unique {g₁ h₁ g₂ h₂ s t : R[X]} (hst : C m ∣ s * g
     ring
   simpa [mul_divByMonic_cancel_left _ hm₁] using C_dvd_divByMonic_sub_of_dvd_sub_mul hm₁ hdvd
 
-/-- If `f ≡ lc(f) P u` modulo `m` with `lc(f)` a unit modulo `m`, `u` monic and `P`, `u` coprime
-modulo `m`, then `u` lifts to a monic `h` with `f ≡ g h` modulo `m ^ k`, where `g ≡ lc(f) P` modulo
-`m` has the same leading coefficient as `f`. -/
+/-- If $`f \equiv lc(f) P u` modulo {lean}`m` with $`\operatorname{lc}(f)` a unit modulo {lean}`m`,
+{lean}`u` monic and {lean}`P`, {lean}`u` coprime modulo {lean}`m`, then {lean}`u` lifts to a monic
+$`h` with $`f \equiv g h` modulo $`m^k`, where $`g \equiv lc(f) P` modulo {lean}`m` has the same
+leading coefficient as {lean}`f`. -/
 private theorem exists_hensel_lift_leadingCoeff {f P u s t : R[X]}
     (hlc : IsCoprime f.leadingCoeff m) (hum : u.Monic) (hst : C m ∣ s * P + t * u - 1)
     (hfac : C m ∣ f - C f.leadingCoeff * P * u) (k : ℕ) :
@@ -240,10 +257,11 @@ private theorem exists_hensel_lift_leadingCoeff {f P u s t : R[X]}
   have hmf : C m ∣ f := (dvd_sub_left (hg.mul_right u)).1 hfac
   exact hlc.isUnit_of_dvd' ((C_dvd_iff_dvd_coeff _ _).1 hmf f.natDegree) dvd_rfl
 
-/-- **Hensel lifting of several factors over a commutative ring**: let `f ≡ lc(f) ∏ i ∈ I, u i`
-modulo `m`, with `lc(f)` a unit modulo `m` and the `u i` monic with pairwise Bézout relations
-modulo `m`. Then for every `k` there are monic `v i ≡ u i` modulo `m`, of the same degrees, with
-`f ≡ lc(f) ∏ i ∈ I, v i` modulo `m ^ k`. -/
+/-- *Hensel lifting of several factors over a commutative ring*: let
+$`f \equiv \operatorname{lc}(f) \prod_{i \in I} u(i)` modulo {lean}`m`, with $`\operatorname{lc}(f)`
+a unit modulo {lean}`m` and the $`u(i)` monic with pairwise Bézout relations modulo {lean}`m`. Then
+for every {lean}`k` there are monic $`v i \equiv u i` modulo {lean}`m`, of the same degrees, with
+$`f \equiv \operatorname{lc}(f) \prod_{i \in I} v(i)` modulo $`m^k`. -/
 theorem exists_hensel_lift_prod {f : R[X]} (hlc : IsCoprime f.leadingCoeff m) {ι : Type*}
     {I : Finset ι} {u : ι → R[X]} (hmon : ∀ i ∈ I, (u i).Monic)
     (hcop : (I : Set ι).Pairwise fun i j => ∃ s t : R[X], C m ∣ s * u i + t * u j - 1)
@@ -290,16 +308,18 @@ theorem exists_hensel_lift_prod {f : R[X]} (hlc : IsCoprime f.leadingCoeff m) {�
 
 end CommRing
 
-/-! ### Integer polynomials modulo powers of `p` -/
+/-! ### Integer polynomials modulo powers of $`p` -/
 
 section Int
 
 variable {p : ℕ}
 
-/-- **Hensel's lemma over `ℤ`**: let `f ≡ g h` modulo a natural number `p`, with `h` monic and
-`g`, `h` coprime modulo `p`. For every `k` there are `gₖ ≡ g` and `hₖ ≡ h` modulo `p` with
-`f ≡ gₖ hₖ` modulo `p ^ k`, `hₖ` monic and `deg hₖ = deg h`. Here `p` need not be prime and may
-divide `lc(f)`, and `g` need not be monic; the degree of `gₖ` may exceed that of `g`. -/
+/-- *Hensel's lemma over $`\mathbb{Z}`*: let $`f \equiv g h` modulo a natural number {lean}`p`, with
+{lean}`h` monic and {lean}`g`, {lean}`h` coprime modulo {lean}`p`. For every {lean}`k` there are
+$`g_k \equiv g` and $`h_k \equiv h` modulo {lean}`p` with $`f \equiv g_k h_k` modulo $`p^k`, $`h_k`
+monic and $`\deg h_k = \deg h`. Here {lean}`p` need not be prime and may divide
+$`\operatorname{lc}(f)`, and {lean}`g` need not be monic; the degree of $`g_k` may exceed that of
+{lean}`g`. -/
 theorem exists_hensel_lift_int {f g h : ℤ[X]}
     (hfgh : C (p : ℤ) ∣ f - g * h) (hh : h.Monic)
     (hcop : IsCoprime (g.map (Int.castRingHom (ZMod p))) (h.map (Int.castRingHom (ZMod p))))
@@ -309,9 +329,10 @@ theorem exists_hensel_lift_int {f g h : ℤ[X]}
   obtain ⟨s, t, hst⟩ := isCoprime_map_intCastRingHom_zmod_iff.1 hcop
   exact exists_hensel_lift hfgh hst hh k
 
-/-- **Uniqueness of Hensel lifting over `ℤ`**: let `g`, `h` be coprime modulo a natural number `p`,
-prime or not. If `f ≡ g₁ h₁ ≡ g₂ h₂` modulo `p ^ k`, where `h₁`, `h₂` are monic and congruent to
-`h` modulo `p` and `g₁ ≡ g` modulo `p`, then `g₁ ≡ g₂` and `h₁ ≡ h₂` modulo `p ^ k`. -/
+/-- *Uniqueness of Hensel lifting over $`\mathbb{Z}`*: let {lean}`g`, {lean}`h` be coprime modulo a
+natural number {lean}`p`, prime or not. If $`f \equiv g_1 h_1 \equiv g_2 h_2` modulo $`p^k`, where
+{lean}`h₁`, {lean}`h₂` are monic and congruent to {lean}`h` modulo {lean}`p` and $`g_1 \equiv g`
+modulo {lean}`p`, then $`g_1 \equiv g_2` and $`h_1 \equiv h_2` modulo $`p^k`. -/
 theorem hensel_lift_int_unique {f g h : ℤ[X]}
     (hcop : IsCoprime (g.map (Int.castRingHom (ZMod p))) (h.map (Int.castRingHom (ZMod p))))
     {k : ℕ} {g₁ h₁ g₂ h₂ : ℤ[X]}
@@ -324,10 +345,11 @@ theorem hensel_lift_int_unique {f g h : ℤ[X]}
   exact hensel_lift_unique hst' (by simpa using dvd_sub h₁h h₂h) h₁m h₂m
     (by simpa using dvd_sub h₂f h₁f)
 
-/-- **Multifactor Hensel lifting over `ℤ`**: let `p` be a prime not dividing `lc(f)` and
-`f ≡ lc(f) ∏ i, u i` modulo `p`, with the `u i` monic and pairwise coprime modulo `p`. For every
-`k` there are monic `v i ≡ u i` modulo `p`, of the same degrees, with `f ≡ lc(f) ∏ i, v i` modulo
-`p ^ k`. -/
+/-- *Multifactor Hensel lifting over $`\mathbb{Z}`*: let {lean}`p` be a prime not dividing
+$`\operatorname{lc}(f)` and $`f \equiv \operatorname{lc}(f) \prod_i u(i)` modulo {lean}`p`, with the
+$`u(i)` monic and pairwise coprime modulo {lean}`p`. For every {lean}`k` there are monic
+$`v i \equiv u i` modulo {lean}`p`, of the same degrees, with
+$`f \equiv \operatorname{lc}(f) \prod_i v(i)` modulo $`p^k`. -/
 theorem exists_hensel_lift_int_prod (hp : p.Prime) {f : ℤ[X]}
     (hlc : ¬ (p : ℤ) ∣ f.leadingCoeff) {ι : Type*} [Fintype ι] {u : ι → ℤ[X]}
     (hmon : ∀ i, (u i).Monic)
@@ -344,9 +366,10 @@ theorem exists_hensel_lift_int_prod (hp : p.Prime) {f : ℤ[X]}
   exact ⟨v, fun i => (hv i (Finset.mem_univ i)).1, fun i => (hv i (Finset.mem_univ i)).2.1,
     fun i => (hv i (Finset.mem_univ i)).2.2, hfv⟩
 
-/-- **Transfer of divisibility from `p` to `p ^ l`**: let `p` be prime, `f` squarefree modulo `p`
-and `g ∣ f`. If `u` divides `f` modulo `p ^ l` and divides `g` modulo `p`, then `u` divides `g`
-modulo `p ^ l`. The polynomial `u` need not be monic, and `p` may divide `lc(f)`. -/
+/-- *Transfer of divisibility from {lean}`p` to $`p^l`*: let {lean}`p` be prime, {lean}`f`
+squarefree modulo {lean}`p` and $`g \mid f`. If {lean}`u` divides {lean}`f` modulo $`p^l` and
+divides {lean}`g` modulo {lean}`p`, then {lean}`u` divides {lean}`g` modulo $`p^l`. The polynomial
+{lean}`u` need not be monic, and {lean}`p` may divide $`\operatorname{lc}(f)`. -/
 theorem exists_C_pow_dvd_sub_mul_of_dvd (hp : p.Prime) {f g u : ℤ[X]}
     (hsq : Squarefree (f.map (Int.castRingHom (ZMod p)))) (hgf : g ∣ f) {l : ℕ}
     (huf : ∃ w : ℤ[X], C ((p : ℤ) ^ l) ∣ f - u * w)

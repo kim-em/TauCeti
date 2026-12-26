@@ -7,33 +7,38 @@ module
 
 public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 public import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian multinomial coefficients along a composition
 
-Let `S` be a finite set of a linear order, and give each `a ∈ S` a multiplicity `c a`, with total
-`N = ∑_{a ∈ S} c a`. List the elements of `S` in increasing order `a₁ < ⋯ < a_r`, with cumulative
-counts `M_a = ∑_{b ∈ S, b ≤ a} c b`. This file proves two identities over every commutative
-semiring, which describe the Gaussian multinomial coefficient
-`[N; c a₁, …, c a_r]_t = [N]_t! / ∏_a [c a]_t!` without division.
+Let $`S` be a finite set of a linear order, and give each $`a \in S` a multiplicity $`c(a)`, with
+total $`N = \sum_{a \in S} c a`. List the elements of $`S` in increasing order
+$`a_1 < \cdots < a_r`, with cumulative counts $`M_a = \sum_{b \in S, b \le a} c b`. This file proves
+two identities over every commutative semiring, which describe the Gaussian multinomial coefficient
+$`[N; c(a_1), \ldots, c(a_r)]_t = [N]_t! / \prod_a [c(a)]_t!` without division.
 
-* **The q-integer splits along the composition.** The blocks of `c a` consecutive exponents
-  starting at `∑_{b < a} c b` tile `{0, …, N - 1}`, so
-  `∑_{a ∈ S} t^(∑_{b < a} c b) [c a]_t = [N]_t`, where `[m]_t = 1 + t + ⋯ + t^(m-1)`
-  (`TauCeti.sum_pow_sum_lt_mul_sum_range_pow`).
-* **The Gaussian multinomial is a product of Gaussian binomials.** Choosing the positions of the
+* *The q-integer splits along the composition.* The blocks of $`c(a)` consecutive exponents
+  starting at $`\sum_{b < a} c b` tile $`\{0, \ldots, N - 1\}`, so
+  $`\sum_{a \in S} t^{\sum_{b < a} c b} [c a]_t = [N]_t`, where $`[m]_t = 1 + t + \cdots + t^{m-1}`
+  ({forward}`TauCeti.sum_pow_sum_lt_mul_sum_range_pow`).
+* *The Gaussian multinomial is a product of Gaussian binomials.* Choosing the positions of the
   largest letter, then of the next largest, and so on,
-  `∏_{a ∈ S} [M_a c a]_t [c a]_t! = [N]_t!` (`TauCeti.prod_gaussianBinomial_mul_qFactorial`), so
-  `∏_a [M_a c a]_t` is the Gaussian multinomial coefficient. For two values this is the factorial
-  form `[N k]_t [k]_t! [N-k]_t! = [N]_t!`
-  (`TauCeti.gaussianBinomial_mul_qFactorial_mul_qFactorial`).
+  $`\prod_{a \in S} [M_a c a]_t [c a]_t! = [N]_t!`
+  ({forward}`TauCeti.prod_gaussianBinomial_mul_qFactorial`), so $`\prod_a [M_a c a]_t` is the
+  Gaussian multinomial coefficient. For two values this is the factorial form
+  $`[N k]_t [k]_t! [N-k]_t! = [N]_t!`
+  ({name}`TauCeti.gaussianBinomial_mul_qFactorial_mul_qFactorial`).
 
 These identities compute the inversion generating function of the rearrangements of a word with
-given letter multiplicities (`TauCeti.sum_pow_card_inversions_comp`).
+given letter multiplicities
+({name (scope := "TauCeti.GroupTheory.Perm.Rearrangement")}`TauCeti.sum_pow_card_inversions_comp`).
 
 ## References
 
-* G. E. Andrews, *The Theory of Partitions*, Encyclopedia of Mathematics and its Applications 2,
+* G. E. Andrews, _The Theory of Partitions_, Encyclopedia of Mathematics and its Applications 2,
   Addison-Wesley, 1976, Chapter 3 (Gaussian polynomials and Gaussian multinomial coefficients).
 -/
 
@@ -45,10 +50,11 @@ namespace TauCeti
 
 variable {R β : Type*} [CommSemiring R] [LinearOrder β]
 
-/-- **The q-integer splits along a composition.** For multiplicities `c a` of the elements of a
-finite set `S` of a linear order, the blocks of exponents `∑_{b < a} c b + j`, `j < c a`, tile the
-range below the total `∑_{a ∈ S} c a`:
-`∑_{a ∈ S} t^(∑_{b < a} c b) (1 + t + ⋯ + t^(c a - 1)) = 1 + t + ⋯ + t^(∑_a c a - 1)`. -/
+/-- *The q-integer splits along a composition.* For multiplicities $`c(a)` of the elements of a
+finite set {lean}`S` of a linear order, the blocks of exponents $`\sum_{b < a} c b + j`,
+$`j < c(a)`, tile the range below the total $`\sum_{a \in S} c a`:
+$`\sum_{a \in S} t^{\sum_{b < a} c b} (1 + t + \cdots + t^{c a - 1}) = 1 + t + \cdots + t^{\sum_a c a - 1}`.
+-/
 theorem sum_pow_sum_lt_mul_sum_range_pow (t : R) (S : Finset β) (c : β → ℕ) :
     ∑ a ∈ S, t ^ (∑ b ∈ S with b < a, c b) * ∑ j ∈ range (c a), t ^ j =
       ∑ j ∈ range (∑ a ∈ S, c a), t ^ j := by
@@ -66,11 +72,11 @@ theorem sum_pow_sum_lt_mul_sum_range_pow (t : R) (S : Finset β) (c : β → ℕ
       add_comm (c a), sum_range_add, mul_sum, add_comm]
     simp only [pow_add]
 
-/-- **The Gaussian multinomial coefficient as a product of Gaussian binomials.** For
-multiplicities `c a` of the elements of a finite set `S` of a linear order, with cumulative counts
-`M_a = ∑_{b ≤ a} c b` and total `N = ∑_{a ∈ S} c a`, the Gaussian binomials and q-factorials
-satisfy `∏_{a ∈ S} [M_a c a]_t [c a]_t! = [N]_t!`. So `∏_a [M_a c a]_t` is the Gaussian multinomial
-coefficient `[N]_t! / ∏_a [c a]_t!`. -/
+/-- *The Gaussian multinomial coefficient as a product of Gaussian binomials.* For multiplicities
+$`c(a)` of the elements of a finite set {lean}`S` of a linear order, with cumulative counts
+$`M_a = \sum_{b \le a} c b` and total $`N = \sum_{a \in S} c a`, the Gaussian binomials and
+q-factorials satisfy $`\prod_{a \in S} [M_a c a]_t [c a]_t! = [N]_t!`. So $`\prod_a [M_a c a]_t` is
+the Gaussian multinomial coefficient $`[N]_t! / \prod_a [c a]_t!`. -/
 theorem prod_gaussianBinomial_mul_qFactorial (t : R) (S : Finset β) (c : β → ℕ) :
     ∏ a ∈ S, gaussianBinomial t (∑ b ∈ S with b ≤ a, c b) (c a) * qFactorial t (c a) =
       qFactorial t (∑ a ∈ S, c a) := by

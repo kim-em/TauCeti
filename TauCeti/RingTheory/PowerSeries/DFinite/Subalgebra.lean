@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subalgebra of D-finite series and positive characteristic
 
-Let `k` be a field and `K` a commutative `k`-algebra. This file shows that every series over `K`
-is D-finite over `k` when `k` has positive characteristic and collects the D-finite series into the
-`k`-subalgebra `PowerSeries.dfiniteSubalgebra k K`.
+Let $`k` be a field and $`K` a commutative $`k`-algebra. This file shows that every series over $`K`
+is D-finite over $`k` when $`k` has positive characteristic and collects the D-finite series into
+the $`k`-subalgebra {forward}`PowerSeries.dfiniteSubalgebra` of $`k` and $`K`.
 
 ## Main definitions
 
-* `PowerSeries.dfiniteSubalgebra k K`: the D-finite series over `k`, as a `k`-subalgebra.
+* {forward}`PowerSeries.dfiniteSubalgebra` of $`k` and $`K`: the D-finite series over $`k`, as a
+  $`k`-subalgebra.
 
 ## Main results
 
-* `PowerSeries.isDFinite_of_charP`: in characteristic `p`, every series is D-finite, since
-  `(d⁄dX)^[p] = 0`.
+* {forward}`PowerSeries.isDFinite_of_charP`: in characteristic $`p`, every series is D-finite, since
+  $`\left(\frac{d}{dX}\right)^{\circ p} = 0`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, 2nd ed., Cambridge University Press,
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, 2nd ed., Cambridge University Press,
   2024, Note after Theorem 6.4.6 and Theorem 6.4.9.
 -/
 
@@ -38,8 +42,9 @@ namespace PowerSeries
 
 variable {k K : Type*} [Field k] [CommRing K] [Algebra k K]
 
-/-- **Positive characteristic** (Stanley EC2, Note after Theorem 6.4.6): if `k` has
-characteristic `p`, every series over `K` is D-finite over `k`, since `(d⁄dX)^[p] f = 0`. -/
+/-- *Positive characteristic* (Stanley EC2, Note after Theorem 6.4.6): if {lean}`k` has
+characteristic {lean}`p`, every series over {lean}`K` is D-finite over {lean}`k`, since
+{lean}`(d⁄dX)^[p] f = 0`. -/
 theorem isDFinite_of_charP (p : ℕ) [Fact p.Prime] [CharP k p] (f : K⟦X⟧) : IsDFinite k f := by
   have hp : (d⁄dX)^[p] f = 0 := by
     ext n
@@ -53,7 +58,8 @@ theorem isDFinite_of_charP (p : ℕ) [Fact p.Prime] [CharP k p] (f : K⟦X⟧) :
   simp [hp, Fin.castSucc_ne_last]
 
 variable (k K) in
-/-- The D-finite series over `k` form a `k`-subalgebra of `K⟦X⟧` (Stanley EC2, Theorem 6.4.9). -/
+/-- The D-finite series over {lean}`k` form a {lean}`k`-subalgebra of {lean}`K⟦X⟧` (Stanley EC2,
+Theorem 6.4.9). -/
 def dfiniteSubalgebra : Subalgebra k K⟦X⟧ where
   carrier := {f | IsDFinite k f}
   mul_mem' hf hg := hf.mul hg

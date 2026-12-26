@@ -10,24 +10,27 @@ public import TauCeti.RingTheory.Polynomial.Jacobi.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Polynomial.Jacobi.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Jacobi polynomials with parameters `-1/2, -1/2` are scaled Chebyshev polynomials
+# The Jacobi polynomials with parameters $`-1/2, -1/2` are scaled Chebyshev polynomials
 
-The Jacobi polynomial `Pₙ^{(-1/2,-1/2)}` is the Chebyshev polynomial `Tₙ` of the first kind times
-the constant `(1/2)ₙ / n!`, its value at `1` (DLMF 18.7.3). The constant cannot be dropped: at
-`n = 1` the Jacobi polynomial is `X / 2` and `T₁ = X`.
+The Jacobi polynomial $`P_n^{(-1/2,-1/2)}` is the Chebyshev polynomial $`T_n` of the first kind
+times the constant $`(1/2)_n / n!`, its value at $`1` (DLMF 18.7.3). The constant cannot be dropped:
+at $`n = 1` the Jacobi polynomial is $`X / 2` and $`T_1 = X`.
 
-The proof compares the three-term recurrences: at `α = β = -1/2` the recurrence of the Jacobi
-polynomials (`Polynomial.jacobi_succ_succ`) is the recurrence `Tₙ₊₂ = 2 X Tₙ₊₁ - Tₙ`
-(`Polynomial.Chebyshev.T_add_two`) multiplied by the scale.
+The proof compares the three-term recurrences: at $`\alpha = \beta = -1/2` the recurrence of the
+Jacobi polynomials ({name}`Polynomial.jacobi_succ_succ`) is the recurrence
+$`T_{n+2} = 2 X T_{n+1} - T_n` ({name}`Polynomial.Chebyshev.T_add_two`) multiplied by the scale.
 
 ## Main statements
 
-* `Polynomial.jacobi_neg_half_neg_half_eq_C_mul_T`:
-  `Pₙ^{(-1/2,-1/2)} = C ((1/2)ₙ / n!) * Tₙ` over every commutative `ℚ`-algebra, with the scale
-  written as the image of a rational number.
-* `Polynomial.jacobi_neg_half_neg_half_eq_T`: the same identity with the scale as a scalar.
+* {forward}`Polynomial.jacobi_neg_half_neg_half_eq_C_mul_T`:
+  $`P_n^{(-1/2,-1/2)} = C\left(\frac{(1/2)_n}{n!}\right) \cdot T_n` over every commutative
+  $`\mathbb{Q}`-algebra, with the scale written as the image of a rational number.
+* {forward}`Polynomial.jacobi_neg_half_neg_half_eq_T`: the same identity with the scale as a scalar.
 
 ## References
 
@@ -42,7 +45,7 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- `P₁^{(-1/2,-1/2)} = X / 2`. -/
+/-- $`P_1^{(-1/2,-1/2)} = X / 2`. -/
 private theorem jacobi_neg_half_neg_half_one :
     jacobi (algebraMap ℚ R (-1 / 2)) (algebraMap ℚ R (-1 / 2)) 1 =
       C (algebraMap ℚ R (1 / 2)) * X := by
@@ -53,7 +56,7 @@ private theorem jacobi_neg_half_neg_half_one :
   simp only [map_add, map_neg, map_one, map_ofNat]
   linear_combination -(1 - C (algebraMap ℚ R (1 / 2)) + C (algebraMap ℚ R (1 / 2)) * X) * h
 
-/-- `Pₙ^{(-1/2,-1/2)} = ((1/2)ₙ / n!) Tₙ`, with the scale written as the image of a rational
+/-- $`P_n^{(-1/2,-1/2)} = ((1/2)_n / n!) T_n`, with the scale written as the image of a rational
 number. -/
 theorem jacobi_neg_half_neg_half_eq_C_mul_T (n : ℕ) :
     jacobi (algebraMap ℚ R (-1 / 2)) (algebraMap ℚ R (-1 / 2)) n =
@@ -106,9 +109,9 @@ theorem jacobi_neg_half_neg_half_eq_C_mul_T (n : ℕ) :
     simp only [map_mul, map_add, map_natCast, map_ofNat, map_one] at hJ k₁ k₂ ⊢
     linear_combination hJ + X * Chebyshev.T R (n + 1) * k₁ - Chebyshev.T R n * k₂
 
-/-- **Chebyshev polynomials as Jacobi polynomials** (DLMF 18.7.3). The Jacobi polynomial
-`Pₙ^{(-1/2,-1/2)}` is the Chebyshev polynomial `Tₙ` of the first kind times its value
-`(1/2)ₙ / n!` at `1`. -/
+/-- *Chebyshev polynomials as Jacobi polynomials* (DLMF 18.7.3). The Jacobi polynomial
+$`P_n^{(-1/2,-1/2)}` is the Chebyshev polynomial $`T_n` of the first kind times its value
+$`(1/2)_n / n!` at $`1`. -/
 theorem jacobi_neg_half_neg_half_eq_T (n : ℕ) :
     jacobi (algebraMap ℚ R (-1 / 2)) (algebraMap ℚ R (-1 / 2)) n =
       (((1 : ℚ) / n.factorial) • (ascPochhammer R n).smeval (algebraMap ℚ R (1 / 2))) •

@@ -9,43 +9,53 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 
 import Mathlib.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adically separated homomorphisms out of power series
 
-Two ring homomorphisms out of a formal power series ring `R⟦X⟧` that agree on constants and on `X`
-differ on any series `g` by a multiple of `φ X ^ n` (`RingHom.powerSeries_sub_eq_pow_mul_shift`).
-In particular, if the target is an `I`-adically Hausdorff commutative ring `S` and `φ X ∈ I`, then
-`φ = ψ` (`RingHom.ext_powerSeries_of_isHausdorff`).
+Two ring homomorphisms out of a formal power series ring $`R[\![X]\!]` that agree on constants and
+on $`X` differ on any series $`g` by a multiple of $`\varphi X^n`
+({forward}`RingHom.powerSeries_sub_eq_pow_mul_shift`). In particular, if the target is an
+$`I`-adically Hausdorff commutative ring $`S` and $`\varphi X \in I`, then $`\varphi = \psi`
+({forward}`RingHom.ext_powerSeries_of_isHausdorff`).
 
-Similarly, for an `S`-algebra homomorphism `ev : S⟦X⟧ →ₐ[S] B` with
-`algebraMap S B z = algebraMap S B q * ev X`, repeated truncation expresses `q ^ D * ev G` as an
-element of `S` plus `z ^ D * ev G'` (`AlgHom.exists_pow_mul_eval_eq_add_pow_mul`),
-implying that every `S`-linear endomorphism of `B` fixing `1` fixes `ev G` when `q` is a unit in `B`
-and `B` is `z`-adically Hausdorff (`AlgHom.map_eval_eq_of_isUnit_of_isHausdorff`).
+Similarly, for an $`S`-algebra homomorphism $`\operatorname{ev}` from $`S[\![X]\!]` to $`B` with
+$`\operatorname{algebraMap}(S, B, z) = \operatorname{algebraMap}(S, B, q) \cdot \operatorname{ev}(X)`,
+repeated truncation expresses $`q^D \cdot ev(G)` as an element of $`S` plus $`z^D \cdot ev(G')`
+({forward}`AlgHom.exists_pow_mul_eval_eq_add_pow_mul`), implying that every $`S`-linear endomorphism
+of $`B` fixing $`1` fixes $`\operatorname{ev}(G)` when $`q` is a unit in $`B` and $`B` is
+$`z`-adically Hausdorff ({forward}`AlgHom.map_eval_eq_of_isUnit_of_isHausdorff`).
 
 ## Main results
 
-* `RingHom.powerSeries_sub_eq_pow_mul_shift`: truncation-tail factorization of `φ g - ψ g`.
-* `RingHom.ext_powerSeries_of_isHausdorff`: adic uniqueness of ring homomorphisms `R⟦X⟧ →+* S`.
-* `AlgHom.exists_pow_mul_eval_eq_add_pow_mul`: denominator-clearing truncation of
-  `ev G` at `algebraMap S B z = algebraMap S B q * ev X`.
-* `AlgHom.map_eval_eq_of_isUnit_of_isHausdorff`: every `S`-linear endomorphism of `B`
-  fixing `1` fixes `ev G` when `q` is a unit in `B` and `B` is `z`-adically Hausdorff.
+* {forward}`RingHom.powerSeries_sub_eq_pow_mul_shift`: truncation-tail factorization of
+  $`\varphi g - \psi g`.
+* {forward}`RingHom.ext_powerSeries_of_isHausdorff`: adic uniqueness of ring homomorphisms
+  from $`R[\![X]\!]` to $`S`.
+* {forward}`AlgHom.exists_pow_mul_eval_eq_add_pow_mul`: denominator-clearing truncation of
+  $`\operatorname{ev}(G)` at
+  $`\operatorname{algebraMap}(S, B, z) = \operatorname{algebraMap}(S, B, q) \cdot \operatorname{ev}(X)`.
+* {forward}`AlgHom.map_eval_eq_of_isUnit_of_isHausdorff`: every $`S`-linear endomorphism of $`B`
+  fixing $`1` fixes $`\operatorname{ev}(G)` when $`q` is a unit in $`B` and $`B` is $`z`-adically
+  Hausdorff.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006), on Dwork-style
+* M. Kisin, _Crystalline representations and F-crystals_, Progr. Math. 253 (2006), on Dwork-style
   Frobenius radius factorizations.
-* Adapted from `New.Lift.Chart.powerSeries_ringHom_ext_of_isHausdorff` in
-  `src/Lib/PadicHodge/Kisin/Charts.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `W(O_C♭)` to any `I`-adically
-  Hausdorff commutative ring `S` and semiring `R`.
-* Adapted from `New.Lift.Chart.exists_p_pow_mul_ev_eq_add_z_pow_mul` and
-  `New.Lift.Chart.extendedCoord_oneIndex_ev` in `src/Lib/PadicHodge/RadiusLemma.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
-  `S`-algebra homomorphisms `ev : S⟦X⟧ →ₐ[S] B` satisfying
-  `algebraMap S B z = algebraMap S B q * ev X`.
+* Adapted from the source's extensionality lemma for ring homomorphisms out of power series into
+  Hausdorff rings (in its namespace New.Lift.Chart) in src/Lib/PadicHodge/Kisin/Charts.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), generalized from $`W(O_{C^\flat})` to any $`I`-adically Hausdorff
+  commutative ring $`S` and semiring $`R`.
+* Adapted from the source's lemma clearing powers of $`p` in $`\operatorname{ev}` against powers of
+  $`z` (in its namespace New.Lift.Chart) and its lemma evaluating the extended coordinate at the
+  one-index in src/Lib/PadicHodge/RadiusLemma.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), generalized to $`S`-algebra homomorphisms $`\operatorname{ev}`
+  from $`S[\![X]\!]` to $`B` satisfying
+  $`\operatorname{algebraMap}(S, B, z) = \operatorname{algebraMap}(S, B, q) \cdot \operatorname{ev}(X)`.
 -/
 
 public section
@@ -54,8 +64,8 @@ open Ideal PowerSeries
 
 namespace RingHom
 
-/-- If two ring homomorphisms out of `R⟦X⟧` agree on constants and on `X`, then the difference of
-their images on any power series `g` factors through `φ X ^ n`. -/
+/-- If two ring homomorphisms out of {lean}`R⟦X⟧` agree on constants and on {name}`X`, then the
+difference of their images on any power series {lean}`g` factors through {lean}`φ X ^ n`. -/
 theorem powerSeries_sub_eq_pow_mul_shift {R S : Type*} [Semiring R] [Ring S]
     {φ ψ : R⟦X⟧ →+* S} (hC : ∀ r, φ (C r) = ψ (C r)) (hX : φ X = ψ X) (g : R⟦X⟧) (n : ℕ) :
     φ g - ψ g = φ X ^ n *
@@ -69,8 +79,9 @@ theorem powerSeries_sub_eq_pow_mul_shift {R S : Type*} [Semiring R] [Ring S]
   conv_lhs => rw [g.eq_X_pow_mul_shift_add_trunc n]
   simp only [map_add, map_mul, map_pow, hX, htrunc, add_sub_add_right_eq_sub, mul_sub]
 
-/-- Two ring homomorphisms out of a power-series ring `R⟦X⟧` into an `I`-adically Hausdorff
-commutative ring `S` agree if they agree on constants and send `X` to the same element of `I`. -/
+/-- Two ring homomorphisms out of a power-series ring {lean}`R⟦X⟧` into an {lean}`I`-adically
+Hausdorff commutative ring {lean}`S` agree if they agree on constants and send {name}`X` to the same
+element of {lean}`I`. -/
 theorem ext_powerSeries_of_isHausdorff {R S : Type*} [Semiring R] [CommRing S] {I : Ideal S}
     [IsHausdorff I S] {φ ψ : R⟦X⟧ →+* S} (hC : ∀ r, φ (C r) = ψ (C r))
     (hX : φ X = ψ X) (hmem : φ X ∈ I) : φ = ψ := by
@@ -83,9 +94,9 @@ end RingHom
 
 namespace AlgHom
 
-/-- Repeated denominator-clearing truncation of `ev : S⟦X⟧ →ₐ[S] B` when
-`algebraMap S B z = algebraMap S B q * ev X`: at order `D`, `q ^ D * ev G` equals an element of
-`S` plus `z ^ D * ev G'`. -/
+/-- Repeated denominator-clearing truncation of {lean}`ev : S⟦X⟧ →ₐ[S] B` when
+{lean}`algebraMap S B z = algebraMap S B q * ev X`: at order {lean}`D`, $`q^D \cdot ev(G)` equals an
+element of {lean}`S` plus $`z^D \cdot ev(G')`. -/
 theorem exists_pow_mul_eval_eq_add_pow_mul {S B : Type*} [CommSemiring S] [CommSemiring B]
     [Algebra S B] (ev : S⟦X⟧ →ₐ[S] B) {q z : S} (hX : algebraMap S B z = algebraMap S B q * ev X)
     (D : ℕ) (G : S⟦X⟧) :
@@ -104,9 +115,10 @@ theorem exists_pow_mul_eval_eq_add_pow_mul {S B : Type*} [CommSemiring S] [CommS
     simp only [hsplit, map_mul, map_add, map_pow, pow_succ', hX]
     ring
 
-/-- If `ev : S⟦X⟧ →ₐ[S] B` satisfies `algebraMap S B z = algebraMap S B q * ev X`, where
-`algebraMap S B q` is a unit in `B` and `B` is `(algebraMap S B z)`-adically Hausdorff, then every
-`S`-linear endomorphism `π : B →ₗ[S] B` with `π 1 = 1` fixes `ev G` for all `G : S⟦X⟧`. -/
+/-- If {lean}`ev : S⟦X⟧ →ₐ[S] B` satisfies {lean}`algebraMap S B z = algebraMap S B q * ev X`, where
+{lean}`algebraMap S B q` is a unit in {lean}`B` and {lean}`B` is {lean}`(algebraMap S B z)`-adically
+Hausdorff, then every {lean}`S`-linear endomorphism {lean}`π : B →ₗ[S] B` with {lean}`π 1 = 1` fixes
+{lean}`ev G` for all {lean}`G : S⟦X⟧`. -/
 theorem map_eval_eq_of_isUnit_of_isHausdorff {S B : Type*} [CommSemiring S] [CommRing B]
     [Algebra S B] (ev : S⟦X⟧ →ₐ[S] B) {q z : S} (hX : algebraMap S B z = algebraMap S B q * ev X)
     (hq : IsUnit (algebraMap S B q)) [IsHausdorff (Ideal.span {algebraMap S B z}) B]

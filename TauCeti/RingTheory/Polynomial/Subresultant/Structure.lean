@@ -6,48 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Polynomial.Subresultant.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure theorem for subresultants
 
-Let `p` and `q` be polynomials over a field, with `q` of degree `n`, and let
-`p, q, -(p % q), …` be their signed remainder sequence `Polynomial.sturmSeq p q`. The
-subresultant polynomials of `p` and `q` are determined, up to nonzero scalars, by this sequence.
-For consecutive entries `s` and `t` after the first:
+Let $`p` and $`q` be polynomials over a field, with $`q` of degree $`n`, and let
+$`p, q, -(p \bmod q), \ldots` be their signed remainder sequence {name}`Polynomial.sturmSeq` of $`p`
+and $`q`. The subresultant polynomials of $`p` and $`q` are determined, up to nonzero scalars, by
+this sequence. For consecutive entries $`s` and $`t` after the first:
 
-* the subresultant at index `deg s - 1` is a nonzero multiple of `t`;
-* the subresultant at index `deg t` is a nonzero multiple of `t`;
-* the subresultants at the indices strictly between `deg t` and `deg s - 1` vanish.
+* the subresultant at index $`\deg s - 1` is a nonzero multiple of $`t`;
+* the subresultant at index $`\deg t` is a nonzero multiple of $`t`;
+* the subresultants at the indices strictly between $`\deg t` and $`\deg s - 1` vanish.
 
-The two indices coincide unless the degree drops by more than one from `s` to `t`; in that case
-the indices between them form a *degree gap*. Together with the vanishing of all subresultants
-below the degree of the last entry, which divides `p` and `q`
-(`TauCeti.getLast?_sturmSeq_dvd` and
-`Polynomial.subresultant_eq_zero_of_lt_natDegree_commonDivisor`), this determines every
-subresultant polynomial of `p` and `q` at an index below `n`, up to nonzero scalars. The left
-input is taken at a formal bound `m` dominating its degree, as in the rest of the subresultant
-API, and the first two statements need `n ≤ m` only for the initial pair; the right input is
-taken at its actual degree.
+The two indices coincide unless the degree drops by more than one from $`s` to $`t`; in that case
+the indices between them form a _degree gap_. Together with the vanishing of all subresultants below
+the degree of the last entry, which divides $`p` and $`q` ({forward}`TauCeti.getLast?_sturmSeq_dvd`
+and
+{name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.FirstNonzero")}`Polynomial.subresultant_eq_zero_of_lt_natDegree_commonDivisor`),
+this determines every subresultant polynomial of $`p` and $`q` at an index below $`n`, up to nonzero
+scalars. The left input is taken at a formal bound $`m` dominating its degree, as in the rest of the
+subresultant API, and the first two statements need $`n \le m` only for the initial pair; the right
+input is taken at its actual degree.
 
 The one-step Euclidean recurrence and degree-gap identities are in
-`TauCeti.RingTheory.Polynomial.Subresultant.Euclidean`.
+{module}`TauCeti.RingTheory.Polynomial.Subresultant.Euclidean`.
 The exact transport factors and endpoint scalars are in
-`TauCeti.RingTheory.Polynomial.Subresultant.Scaling`; the existential statements here follow
+{module}`TauCeti.RingTheory.Polynomial.Subresultant.Scaling`; the existential statements here follow
 from those formulas and factor nonvanishing. Degree-gap vanishing also follows from exact
 transport and the one-step vanishing identity.
 
 ## Main results
 
-* `Polynomial.exists_subresultant_eq_C_mul_subresultant_of_getElem?_sturmSeq`: the subresultants
-  of `p` and `q` are nonzero multiples of those of any two consecutive later entries of the
-  signed remainder sequence.
-* `Polynomial.exists_subresultant_natDegree_sub_one_eq_C_mul_of_getElem?_sturmSeq`,
-  `Polynomial.exists_subresultant_natDegree_eq_C_mul_of_getElem?_sturmSeq`,
-  `Polynomial.subresultant_eq_zero_of_getElem?_sturmSeq`: the structure theorem.
+* {forward}`Polynomial.exists_subresultant_eq_C_mul_subresultant_of_getElem?_sturmSeq`: the
+  subresultants of $`p` and $`q` are nonzero multiples of those of any two consecutive later entries
+  of the signed remainder sequence.
+* {forward}`Polynomial.exists_subresultant_natDegree_sub_one_eq_C_mul_of_getElem?_sturmSeq`,
+  {forward}`Polynomial.exists_subresultant_natDegree_eq_C_mul_of_getElem?_sturmSeq`,
+  {forward}`Polynomial.subresultant_eq_zero_of_getElem?_sturmSeq`: the structure theorem.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapter 8 (the structure theorem for subresultants and signed remainder sequences).
 -/
 
@@ -61,9 +64,9 @@ variable {K : Type*} [Field K]
 
 variable [DecidableEq K]
 
-/-- The subresultants of `p` and `q` are nonzero multiples of those of any two consecutive
-entries `a, b` of the signed remainder sequence after the first, each taken at its actual
-degree, at every index below the degree of `b`. -/
+/-- The subresultants of {lean}`p` and {lean}`q` are nonzero multiples of those of any two
+consecutive entries $`a, b` of the signed remainder sequence after the first, each taken at its
+actual degree, at every index below the degree of {lean}`b`. -/
 theorem exists_subresultant_eq_C_mul_subresultant_of_getElem?_sturmSeq
     {p q a b : K[X]} {m i j : ℕ} (hp : p.natDegree ≤ m)
     (ha : (sturmSeq p q)[i + 1]? = some a) (hb : (sturmSeq p q)[i + 2]? = some b)
@@ -73,10 +76,10 @@ theorem exists_subresultant_eq_C_mul_subresultant_of_getElem?_sturmSeq
   refine ⟨_, sturmSubresultantFactor_ne_zero ha m j, ?_⟩
   simpa using subresultant_eq_sturmSubresultantFactor_mul hp ha hb hj
 
-/-- **Structure theorem for subresultants**, upper index. For consecutive entries `s, t` of the
-signed remainder sequence of `p` and `q` after the first, the subresultant of `p` and `q` at
-index `deg s - 1` is a nonzero multiple of `t`. Only the initial pair additionally requires
-`q.natDegree ≤ m`. -/
+/-- *Structure theorem for subresultants*, upper index. For consecutive entries $`s, t` of the
+signed remainder sequence of {lean}`p` and {lean}`q` after the first, the subresultant of {lean}`p`
+and {lean}`q` at index $`\deg s - 1` is a nonzero multiple of {lean}`t`. Only the initial pair
+additionally requires {lean}`q.natDegree ≤ m`. -/
 theorem exists_subresultant_natDegree_sub_one_eq_C_mul_of_getElem?_sturmSeq
     {p q s t : K[X]} {m i : ℕ} (hp : p.natDegree ≤ m) (hq : i = 0 → q.natDegree ≤ m)
     (hs : (sturmSeq p q)[i + 1]? = some s) (ht : (sturmSeq p q)[i + 2]? = some t) :
@@ -88,10 +91,10 @@ theorem exists_subresultant_natDegree_sub_one_eq_C_mul_of_getElem?_sturmSeq
       (ne_zero_of_mem_sturmSeq (List.mem_of_getElem? hs)))))),
     subresultant_natDegree_sub_one_eq_sturmSubresultantFactor_mul hp hq ha hs ht⟩
 
-/-- **Structure theorem for subresultants**, lower index. For consecutive entries `s, t` of the
-signed remainder sequence of `p` and `q` after the first, the subresultant of `p` and `q` at
-index `deg t` is a nonzero multiple of `t`. Only the initial pair additionally requires
-`q.natDegree ≤ m`. -/
+/-- *Structure theorem for subresultants*, lower index. For consecutive entries $`s, t` of the
+signed remainder sequence of {lean}`p` and {lean}`q` after the first, the subresultant of {lean}`p`
+and {lean}`q` at index $`\deg t` is a nonzero multiple of {lean}`t`. Only the initial pair
+additionally requires {lean}`q.natDegree ≤ m`. -/
 theorem exists_subresultant_natDegree_eq_C_mul_of_getElem?_sturmSeq
     {p q s t : K[X]} {m i : ℕ} (hp : p.natDegree ≤ m) (hq : i = 0 → q.natDegree ≤ m)
     (hs : (sturmSeq p q)[i + 1]? = some s) (ht : (sturmSeq p q)[i + 2]? = some t) :
@@ -106,9 +109,9 @@ theorem exists_subresultant_natDegree_eq_C_mul_of_getElem?_sturmSeq
         (ne_zero_of_mem_sturmSeq (List.mem_of_getElem? ht))))))),
     subresultant_natDegree_eq_sturmSubresultantFactor_mul hp hq ha hs ht⟩
 
-/-- **Structure theorem for subresultants**, degree gap. For consecutive entries `s, t` of the
-signed remainder sequence of `p` and `q` after the first, the subresultants of `p` and `q` at
-the indices strictly between `deg t` and `deg s - 1` vanish. -/
+/-- *Structure theorem for subresultants*, degree gap. For consecutive entries $`s, t` of the signed
+remainder sequence of {lean}`p` and {lean}`q` after the first, the subresultants of {lean}`p` and
+{lean}`q` at the indices strictly between $`\deg t` and $`\deg s - 1` vanish. -/
 theorem subresultant_eq_zero_of_getElem?_sturmSeq
     {p q s t : K[X]} {m i j : ℕ} (hp : p.natDegree ≤ m)
     (hs : (sturmSeq p q)[i + 1]? = some s) (ht : (sturmSeq p q)[i + 2]? = some t)

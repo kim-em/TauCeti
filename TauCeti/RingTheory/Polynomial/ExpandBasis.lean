@@ -24,9 +24,10 @@ characteristic dividing $`n`. This supplies the flat potential map for polynomia
 factorizations of $`x^n`.
 
 The basis construction works over a commutative semiring. Its scalar action is restriction along
-Mathlib's {lean}`Polynomial.expand R n`, stated using {name}`RingHom.toAlgebra` locally, so the usual
-scalar action on polynomials is unchanged. The construction reuses {name}`Module.Basis.mk`; the
-coefficient calculation supplies linear independence and the coordinate formula.
+Mathlib's {name}`Polynomial.expand` applied to $`R` and $`n`, stated using {name}`RingHom.toAlgebra`
+locally, so the usual scalar action on polynomials is unchanged. The construction reuses
+{name}`Module.Basis.mk`; the coefficient calculation supplies linear independence and the coordinate
+formula.
 
 ## References
 

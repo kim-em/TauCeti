@@ -11,6 +11,8 @@ import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.LinearAlgebra.Lagrange
 import TauCeti.RingTheory.Polynomial.Hermite.Heat
 
+set_option doc.verso true
+
 /-!
 # Stieltjes' equilibrium for the probabilists' Hermite polynomials
 
@@ -20,9 +22,9 @@ polynomial. This characterization is algebraic and holds over any field of chara
 
 Stieltjes' argument evaluates the Hermite differential equation at the nodes and uses
 the second derivative of a nodal polynomial there. See G. Szegő,
-[*Orthogonal Polynomials*, §6.7](https://doi.org/10.1090/coll/023), with the variable
+[_Orthogonal Polynomials_, §6.7](https://doi.org/10.1090/coll/023), with the variable
 rescaled to the probabilists' normalization. The differential equation is the unit-variance
-case of `TauCeti.hermiteHeat_ode`.
+case of {name}`TauCeti.hermiteHeat_ode`.
 -/
 
 open Finset Lagrange
@@ -59,8 +61,8 @@ private theorem eq_of_monic_of_hermite_equation {p q : K[X]} {n : ℕ}
     (leadingCoeff_ne_zero.mpr hne)) hcoeff
 
 /-- Distinct nodes are in Hermite equilibrium exactly when their monic nodal polynomial is
-the probabilists' Hermite polynomial. In this normalization the balance at node `x i` is
-`∑ j ∈ univ.erase i, (x i - x j)⁻¹ = x i / 2`. -/
+the probabilists' Hermite polynomial. In this normalization the balance at node $`x(i)` is
+$`\sum_{j \in \operatorname{univ} \setminus \{i\}} (x(i) - x(j))^{-1} = x(i) / 2`. -/
 public theorem hermite_equilibrium_iff {n : ℕ} {x : Fin n → K} (hx : Function.Injective x) :
     (∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ = x i / 2) ↔
       ∏ i, (X - C (x i)) = (hermite n).map (Int.castRingHom K) := by

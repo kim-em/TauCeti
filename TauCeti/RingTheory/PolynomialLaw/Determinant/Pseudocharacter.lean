@@ -14,29 +14,35 @@ import TauCeti.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Data.Finsupp.Sum
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # The trace of a determinant is a pseudocharacter
 
-For a `d`-dimensional determinant `D` on an `A`-algebra `R` and `r₀, …, rₙ₋₁ ∈ R`, the
-polynomial `D(1 + ∑ᵢ Xᵢ rᵢ) ∈ A[X₀, …, Xₙ₋₁]` has total degree at most `d`, and its coefficient
-of `X₀ ⋯ Xₙ₋₁` is the alternating cycle sum `TauCeti.cycleSum` of the trace of `D`. Taking
-`n = d + 1` gives the pseudocharacter identity for the trace, with no hypothesis on `A`.
+For a $`d`-dimensional determinant $`D` on an $`A`-algebra $`R` and $`r_0, \ldots, r_{n-1} \in R`,
+the polynomial $`D(1 + \sum_i X_i r_i) \in A[X_0, \ldots, X_{n-1}]` has total degree at most
+$`d`, and its coefficient of $`X_0 \cdots X_{n-1}` is the alternating cycle sum
+{name}`TauCeti.cycleSum` of the trace of $`D`. Taking $`n = d + 1` gives the pseudocharacter
+identity for the trace, with no hypothesis on $`A`.
 
 ## Main declarations
 
-* `TauCeti.Determinant.coeff_rid_toFun_one_add_sum_X_tmul`: the multilinear Amitsur formula,
-  the coefficient of `X₀ ⋯ Xₙ₋₁` in `D(1 + ∑ᵢ Xᵢ rᵢ)` is `cycleSum D.trace r`.
-* `TauCeti.Determinant.isPseudocharacter_trace`: the trace of a `d`-dimensional determinant is
-  a `d`-dimensional pseudocharacter.
+* {forward}`TauCeti.Determinant.coeff_rid_toFun_one_add_sum_X_tmul`: the multilinear Amitsur
+  formula, the coefficient of $`X_0 \cdots X_{n-1}` in $`D(1 + \sum_i X_i r_i)` is
+  {name}`TauCeti.cycleSum` applied to the trace {name}`TauCeti.Determinant.trace` of $`D` and
+  $`r`.
+* {forward}`TauCeti.Determinant.isPseudocharacter_trace`: the trace of a $`d`-dimensional
+  determinant is a $`d`-dimensional pseudocharacter.
 
 ## Implementation notes
 
-The coefficients of `X₀ ⋯ Xₙ₋₁` satisfy the recursion of `TauCeti.cycleSum_snoc`. It comes from
-`D((1 + X y)(1 + ∑ᵢ Xᵢ rᵢ)) = D(1 + X y) D(1 + ∑ᵢ Xᵢ rᵢ)`: the left side is `D` at
-`1 + ∑ᵢ Xᵢ rᵢ + X y + ∑ᵢ X Xᵢ (y rᵢ)`, a specialisation of the generic polynomial of the
-`2n + 1` elements `rᵢ`, `y` and `y rᵢ`, and the coefficient of `X X₀ ⋯ Xₙ₋₁` on the right is
-`Tr(y)` times that of `X₀ ⋯ Xₙ₋₁`. So only the multilinear part of Amitsur's formula is used,
-and it is proved directly rather than derived from the full formula.
+The coefficients of $`X_0 \cdots X_{n-1}` satisfy the recursion of {name}`TauCeti.cycleSum_snoc`.
+It comes from $`D((1 + X y)(1 + \sum_i X_i r_i)) = D(1 + X y) D(1 + \sum_i X_i r_i)`: the left
+side is $`D` at $`1 + \sum_i X_i r_i + X y + \sum_i X X_i (y r_i)`, a specialisation of the
+generic polynomial of the $`2n + 1` elements $`r_i`, $`y` and $`y r_i`, and the coefficient of
+$`X X_0 \cdots X_{n-1}` on the right is $`\operatorname{Tr}(y)` times that of
+$`X_0 \cdots X_{n-1}`. So only the multilinear part of Amitsur's formula is used, and it is
+proved directly rather than derived from the full formula.
 
 ## References
 
@@ -56,12 +62,12 @@ namespace TauCeti.Determinant
 variable {A : Type*} [CommRing A] {R : Type*} [Semiring R] [Algebra A R] {d : ℕ}
   (D : Determinant A R d)
 
-/-- The polynomial `D(1 + ∑ᵢ Xᵢ ⊗ rᵢ)` over the polynomial ring `A[Xᵢ]`. -/
+/-- The polynomial $`D(1 + \sum_i X_i \otimes r_i)` over the polynomial ring $`A[X_i]`. -/
 private def genericPoly {ι : Type*} [Fintype ι] (r : ι → R) : MvPolynomial ι A :=
   Algebra.TensorProduct.rid A A _ (D.toLaw.toFun (MvPolynomial ι A) (1 + ∑ i, X i ⊗ₜ[A] r i))
 
-/-- Specialising the variables of `D(1 + ∑ᵢ Xᵢ ⊗ rᵢ)` along an algebra map `φ` computes
-`D(1 + ∑ᵢ φ(Xᵢ) ⊗ rᵢ)`. -/
+/-- Specialising the variables of $`D(1 + \sum_i X_i \otimes r_i)` along an algebra map {lean}`φ`
+computes $`D(1 + \sum_i \varphi(X_i) \otimes r_i)`. -/
 private theorem rid_toFun_one_add_sum_tmul {ι B : Type*} [Fintype ι] [CommRing B] [Algebra A B]
     (φ : MvPolynomial ι A →ₐ[A] B) (r : ι → R) :
     Algebra.TensorProduct.rid A A B (D.toLaw.toFun B (1 + ∑ i, φ (X i) ⊗ₜ[A] r i)) =
@@ -71,8 +77,8 @@ private theorem rid_toFun_one_add_sum_tmul {ι B : Type*} [Fintype ι] [CommRing
     simp [Algebra.TensorProduct.one_def]
   rw [h, ← PolynomialLaw.isCompat_apply, genericPoly, AlgHom.apply_tensorProduct_rid]
 
-/-- `D(1 + ∑ᵢ Xᵢ ⊗ rᵢ)` has no monomial `∏ᵢ Xᵢ` once there are more than `d` variables, since its
-total degree is at most `d`. -/
+/-- $`D(1 + \sum_i X_i \otimes r_i)` has no monomial $`\prod_i X_i` once there are more than
+{lean}`d` variables, since its total degree is at most {lean}`d`. -/
 private theorem coeff_genericPoly_eq_zero {ι : Type*} [Fintype ι] (r : ι → R)
     (h : d < Fintype.card ι) :
     (D.genericPoly r).coeff (Finsupp.equivFunOnFinite.symm 1) = 0 := by
@@ -93,8 +99,8 @@ private theorem coeff_genericPoly_eq_zero {ι : Type*} [Fintype ι] (r : ι → 
     omega
   · rw [mul_zero]
 
-/-- Restricting the tuple along an injective map `e` discards the variables outside the range
-of `e`. -/
+/-- Restricting the tuple along an injective map {lean}`e` discards the variables outside the range
+of {lean}`e`. -/
 private theorem coeff_genericPoly_comp {ι κ : Type*} [Fintype ι] [Fintype κ] (r : ι → R)
     {e : κ → ι} (he : Function.Injective e) (k : κ →₀ ℕ) :
     (D.genericPoly (r ∘ e)).coeff k = (D.genericPoly r).coeff (k.mapDomain e) := by
@@ -104,9 +110,9 @@ private theorem coeff_genericPoly_comp {ι κ : Type*} [Fintype ι] [Fintype κ]
       zero_tmul]) fun j ↦ by rw [Function.comp_apply, ← rename_X (R := A) e, killCompl_rename_app]
   rw [← coeff_killCompl he, ← rid_toFun_one_add_sum_tmul, genericPoly, h]
 
-/-- In `D(1 + X ⊗ y) * P`, for `P` not involving the last variable `X`, the coefficient of the
-product of all variables is the trace of `y` times the coefficient of the product of the
-variables of `P`. -/
+/-- In $`D(1 + X \otimes y) \cdot P`, for {lean}`P` not involving the last variable {name}`X`, the
+coefficient of the product of all variables is the trace of {lean}`y` times the coefficient of the
+product of the variables of {lean}`P`. -/
 private theorem coeff_sum_charCoeff_mul_rename {n : ℕ} (y : R) (P : MvPolynomial (Fin n) A) :
     ((∑ i ∈ Finset.range (d + 1), algebraMap A _ (D.charCoeff i y) * X (Fin.last n) ^ i) *
         rename Fin.castSucc P).coeff (Finsupp.equivFunOnFinite.symm 1) =
@@ -141,12 +147,12 @@ private theorem coeff_sum_charCoeff_mul_rename {n : ℕ} (y : R) (P : MvPolynomi
   · rfl
   · rw [D.charCoeff_eq_zero (by simpa using hd), zero_mul]
 
-/-- The substitution `Xᵤ ↦ Xᵤ`, `Yᵢ ↦ X_last Xᵢ` in the variables `Xᵤ` (`u ≤ n`) and `Yᵢ`
-(`i < n`). -/
+/-- The substitution $`X_u \mapsto X_u`, $`Y_i \mapsto X_{\mathrm{last}} X_i` in the variables
+$`X_u` ($`u \le n`) and $`Y_i` ($`i < n`). -/
 private def crossSubst (n : ℕ) : Fin (n + 1) ⊕ Fin n → MvPolynomial (Fin (n + 1)) A :=
   Sum.elim X fun i ↦ X (Fin.last n) * X i.castSucc
 
-/-- The variables `Xᵤ` for `u ≠ j` together with `Yⱼ`. -/
+/-- The variables $`X_u` for $`u \ne j` together with $`Y_j`. -/
 private def crossEmb {n : ℕ} (j : Fin n) (i : Fin n) : Fin (n + 1) ⊕ Fin n :=
   if i = j then Sum.inr j else Sum.inl i.castSucc
 
@@ -204,8 +210,9 @@ private theorem eq_mapDomain_crossEmb_iff {n : ℕ} (l : Fin (n + 1) ⊕ Fin n �
     Sum.elim_inl, Sum.elim_inr, Fin.lastCases_last, Fin.lastCases_castSucc]
   tauto
 
-/-- The exponents `l` whose image under `Xᵤ ↦ Xᵤ`, `Yᵢ ↦ X_last Xᵢ` is the product of all
-variables: the monomial `∏ᵤ Xᵤ`, and the monomials `Yₖ ∏_{i ≠ k} Xᵢ`. -/
+/-- The exponents {lean}`l` whose image under $`X_u \mapsto X_u`,
+$`Y_i \mapsto X_{\mathrm{last}} X_i` is the product of all variables: the monomial $`\prod_u X_u`,
+and the monomials $`Y_k \prod_{i \ne k} X_i`. -/
 private theorem crossExp_eq_one_iff {n : ℕ} (l : Fin (n + 1) ⊕ Fin n →₀ ℕ) :
     (∀ u, l (Sum.inl u) + Fin.lastCases (∑ i, l (Sum.inr i)) (fun i ↦ l (Sum.inr i)) u = 1) ↔
       l = (Finsupp.equivFunOnFinite.symm 1).mapDomain Sum.inl ∨
@@ -243,9 +250,9 @@ private theorem crossExp_eq_one_iff {n : ℕ} (l : Fin (n + 1) ⊕ Fin n →₀ 
       | last => simp [h1, h3]
       | cast i => by_cases hik : i = k <;> simp [h2, h3, hik]
 
-/-- Under the substitution `Xᵤ ↦ Xᵤ`, `Yᵢ ↦ X_last Xᵢ`, the coefficient of the product of all
-`n + 1` variables collects the monomial `∏ᵤ Xᵤ` and, for each `j`, the monomial
-`Yⱼ ∏_{i ≠ j} Xᵢ`. -/
+/-- Under the substitution $`X_u \mapsto X_u`, $`Y_i \mapsto X_{\mathrm{last}} X_i`, the coefficient
+of the product of all $`n + 1` variables collects the monomial $`\prod_u X_u` and, for each $`j`,
+the monomial $`Y_j \prod_{i \ne j} X_i`. -/
 private theorem coeff_aeval_crossSubst {n : ℕ} (P : MvPolynomial (Fin (n + 1) ⊕ Fin n) A) :
     (aeval (crossSubst n) P).coeff (Finsupp.equivFunOnFinite.symm 1) =
       P.coeff ((Finsupp.equivFunOnFinite.symm 1).mapDomain Sum.inl) +
@@ -284,8 +291,8 @@ private theorem coeff_aeval_crossSubst {n : ℕ} (P : MvPolynomial (Fin (n + 1) 
       rw [ite_eq_right hL, mul_zero, ite_eq_right fun h ↦ hL' (Or.inl h),
         Finset.sum_eq_zero fun j _ ↦ ite_eq_right fun h ↦ hL' (Or.inr ⟨j, h⟩), add_zero]
 
-/-- **The recursion for the multilinear coefficients.** Multiplying `1 + ∑ᵢ Xᵢ ⊗ rᵢ` on the left
-by `1 + X ⊗ y` and comparing the coefficients of the product of all variables. -/
+/-- *The recursion for the multilinear coefficients.* Multiplying $`1 + \sum_i X_i \otimes r_i` on
+the left by $`1 + X \otimes y` and comparing the coefficients of the product of all variables. -/
 private theorem coeff_genericPoly_snoc {n : ℕ} (r : Fin n → R) (y : R) :
     (D.genericPoly (Fin.snoc r y)).coeff (Finsupp.equivFunOnFinite.symm 1) +
         ∑ j, (D.genericPoly (Function.update r j (y * r j))).coeff
@@ -327,11 +334,13 @@ private theorem coeff_genericPoly_eq_cycleSum :
     simp only [← coeff_genericPoly_eq_cycleSum]
     exact eq_sub_of_add_eq (D.coeff_genericPoly_snoc _ _)
 
-/-- **The multilinear Amitsur formula.** For a determinant `D` and `r₀, …, rₙ₋₁ ∈ R`, the
-coefficient of `X₀ ⋯ Xₙ₋₁` in `D(1 + ∑ᵢ Xᵢ rᵢ)` is the alternating cycle sum
-`∑_{σ ∈ Sₙ} sgn(σ) ∏ Tr(r_{j₁} ⋯ r_{jₛ})` of the trace of `D`, the product running over the cycles
-`(j₁ … jₛ)` of `σ`. This is the multilinear part of Amitsur's expansion of `D(1 + ∑ᵢ tᵢ rᵢ)`
-(Chenevier, equations (1.4) and (1.5)). -/
+/-- *The multilinear Amitsur formula.* For a determinant {lean}`D` and
+$`r_0, \ldots, r_{n-1} \in R`, the coefficient of $`X_0 \cdots X_{n-1}` in $`D(1 + \sum_i X_i r_i)`
+is the alternating cycle sum
+$`\sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod \operatorname{Tr}(r_{j_1} \cdots r_{j_s})`
+of the trace of {lean}`D`, the product running over the cycles $`(j_1 \ldots j_s)` of $`\sigma`.
+This is the multilinear part of Amitsur's expansion of $`D(1 + \sum_i t_i r_i)` (Chenevier,
+equations (1.4) and (1.5)). -/
 theorem coeff_rid_toFun_one_add_sum_X_tmul {n : ℕ} (r : Fin n → R) :
     (Algebra.TensorProduct.rid A A (MvPolynomial (Fin n) A)
       (D.toLaw.toFun (MvPolynomial (Fin n) A) (1 + ∑ i, X i ⊗ₜ[A] r i))).coeff
@@ -341,10 +350,11 @@ theorem coeff_rid_toFun_one_add_sum_X_tmul {n : ℕ} (r : Fin n → R) :
   ext i
   simp [Finsupp.single_apply]
 
-/-- **The trace of a determinant is a pseudocharacter** (Chenevier, Lemma 1.12(iii)): the trace
-of a `d`-dimensional determinant is a `d`-dimensional pseudocharacter, over any commutative ring.
-The cycle-sum identity in `d + 1` variables is the coefficient of `X₀ ⋯ X_d` in `D(1 + ∑ᵢ Xᵢ rᵢ)`,
-which vanishes since that polynomial has total degree at most `d`. -/
+/-- *The trace of a determinant is a pseudocharacter* (Chenevier, Lemma 1.12(iii)): the trace of a
+{lean}`d`-dimensional determinant is a {lean}`d`-dimensional pseudocharacter, over any commutative
+ring. The cycle-sum identity in $`d + 1` variables is the coefficient of $`X_0 \cdots X_d` in
+$`D(1 + \sum_i X_i r_i)`, which vanishes since that polynomial has total degree at most {lean}`d`.
+-/
 theorem isPseudocharacter_trace : IsPseudocharacter D.trace d where
   map_mul_comm := D.trace_mul_comm
   map_one := D.trace_one

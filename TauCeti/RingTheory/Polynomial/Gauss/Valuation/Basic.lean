@@ -10,46 +10,58 @@ public import Mathlib.Algebra.Polynomial.Lifts
 public import Mathlib.RingTheory.Valuation.Integers
 import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.RingTheory.Valuation.Polynomial.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss valuation of polynomials
 
-Given a valuation `v : Valuation R Γ₀` and a radius `r : Γ₀`, `Polynomial.gaussValuation p v r` is
-the maximum of `v (p.coeff i) * r ^ i` over all `i : ℕ`. Unlike Mathlib's real-valued
-`Polynomial.gaussNorm` (defined for arbitrary `v : R → ℝ` and `c : ℝ`, with exact multiplicativity
-proved for real-valued nonarchimedean `AbsoluteValue R ℝ`), `Polynomial.gaussValuation` applies to
-`Valuation R Γ₀` with values in an arbitrary `LinearOrderedCommMonoidWithZero Γ₀`, and bundles into
-a valuation `Valuation.gauss v r` on `R[X]`.
+Given a valuation $`v : \operatorname{Valuation}(R, \Gamma_0)` and a radius $`r : \Gamma_0`,
+{forward}`Polynomial.gaussValuation` applied to $`p`, $`v`, $`r` is the maximum of
+$`v(\operatorname{coeff}(p, i)) \cdot r^i` over all $`i : \mathbb{N}`. Unlike Mathlib's real-valued
+{name (scope := "Mathlib.RingTheory.Polynomial.GaussNorm")}`Polynomial.gaussNorm` (defined for
+arbitrary $`v : R \to \mathbb{R}` and $`c : \mathbb{R}`, with exact multiplicativity proved for
+real-valued nonarchimedean $`\operatorname{AbsoluteValue}(R, \mathbb{R})`),
+{forward}`Polynomial.gaussValuation` applies to $`\operatorname{Valuation}(R, \Gamma_0)` with values
+in an arbitrary {forward_lean}`LinearOrderedCommMonoidWithZero Γ₀`, and bundles into a valuation
+{forward}`Valuation.gauss` of $`v` and $`r` on $`R[X]`.
 
 ## Main definitions
 
-* `Polynomial.gaussValuation`: the Gauss valuation `p.support.sup fun i ↦ v (p.coeff i) * r ^ i`.
-* `Valuation.gauss`: the bundled `Valuation R[X] Γ₀` given by `Polynomial.gaussValuation`.
+* {forward}`Polynomial.gaussValuation`: the Gauss valuation
+  $`\sup_{i \in \operatorname{support}(p)} v(\operatorname{coeff}(p, i)) \cdot r^i`.
+* {forward}`Valuation.gauss`: the bundled $`\operatorname{Valuation}(R[X], \Gamma_0)` given by
+  {forward}`Polynomial.gaussValuation`.
 
 ## Main results
 
-* `Polynomial.gaussValuation_le_iff`, `Polynomial.monotone_gaussValuation`,
-  `Polynomial.gaussValuation_eq_zero_iff`, `Polynomial.gaussValuation_add_le`,
-  `Polynomial.gaussValuation_map`, `Polynomial.valuation_eval₂_le_gaussValuation`,
-  `Polynomial.valuation_eval_le_gaussValuation`: coefficient characterization, radius monotonicity,
-  support characterization, ultrametric addition bound, coefficient-map pullback, and evaluation
-  bounds.
-* `Polynomial.gaussValuation_mul`, `Polynomial.gaussValuation_pow`,
-  `Polynomial.gaussValuation_comp_le`: multiplicativity, power formula, and substitution bound.
-* `Valuation.gauss_comap_C`, `Valuation.gauss_comap_mapRingHom`, `Valuation.gauss_map`,
-  `Valuation.gauss_at_zero`, `Valuation.supp_gauss`, `Valuation.le_gauss_iff`: restriction to
-  constants, coefficient pullback, value-monoid change, radius-zero pullback, support ideal at
-  nonzero radius, and pointwise maximality characterization.
-* `Valuation.gaussValuation_le_one_iff_mem_lifts`: for a valuation `v` with values in a group with
-  zero, a polynomial has radius-`1` Gauss valuation at most `1` iff it has coefficients in
-  `v.integer`.
+* {forward}`Polynomial.gaussValuation_le_iff`, {forward}`Polynomial.monotone_gaussValuation`,
+  {forward}`Polynomial.gaussValuation_eq_zero_iff`, {forward}`Polynomial.gaussValuation_add_le`,
+  {forward}`Polynomial.gaussValuation_map`, {forward}`Polynomial.valuation_eval₂_le_gaussValuation`,
+  {forward}`Polynomial.valuation_eval_le_gaussValuation`: coefficient characterization, radius
+  monotonicity, support characterization, ultrametric addition bound, coefficient-map pullback, and
+  evaluation bounds.
+* {forward}`Polynomial.gaussValuation_mul`, {forward}`Polynomial.gaussValuation_pow`,
+  {forward}`Polynomial.gaussValuation_comp_le`: multiplicativity, power formula, and substitution
+  bound.
+* {forward}`Valuation.gauss_comap_C`, {forward}`Valuation.gauss_comap_mapRingHom`,
+  {forward}`Valuation.gauss_map`, {forward}`Valuation.gauss_at_zero`,
+  {forward}`Valuation.supp_gauss`, {forward}`Valuation.le_gauss_iff`: restriction to constants,
+  coefficient pullback, value-monoid change, radius-zero pullback, support ideal at nonzero radius,
+  and pointwise maximality characterization.
+* {forward}`Valuation.gaussValuation_le_one_iff_mem_lifts`: for a valuation $`v` with values in a
+  group with zero, a polynomial has radius-$`1` Gauss valuation at most $`1` iff it has coefficients
+  in {name (scope := "Mathlib.RingTheory.Valuation.Integers")}`Valuation.integer` of $`v`.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1.
-* L. Alpöge, `New.Selmer.gaussVal` in
-  `src/Lib/General/NumberTheory/GaussValuation.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1.
+* L. Alpöge, the source's Gauss valuation definition in
+  [src/Lib/General/NumberTheory/GaussValuation.lean][GaussValuation],
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+
+[GaussValuation]: https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf78456fb1df3d46e7c73a1c0d009d6/src/Lib/General/NumberTheory/GaussValuation.lean
 -/
 
 public section
@@ -60,26 +72,27 @@ section Ring
 
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- The Gauss valuation of a polynomial `p` at a valuation `v` and radius `r`:
-the supremum of `v (p.coeff i) * r ^ i` over all `i ∈ p.support` (and `0` when `p = 0`). -/
+/-- The Gauss valuation of a polynomial {lean}`p` at a valuation {lean}`v` and radius {lean}`r`: the
+supremum of $`v(\operatorname{coeff}(p, i)) \cdot r^i` over all $`i \in \operatorname{support}(p)`
+(and $`0` when $`p = 0`). -/
 def gaussValuation (p : R[X]) (v : Valuation R Γ₀) (r : Γ₀) : Γ₀ :=
   p.support.sup fun i ↦ v (p.coeff i) * r ^ i
 
-/-- Definitional unfolding of `Polynomial.gaussValuation`. -/
+/-- Definitional unfolding of {name}`Polynomial.gaussValuation`. -/
 theorem gaussValuation_def (p : R[X]) (v : Valuation R Γ₀) (r : Γ₀) :
     p.gaussValuation v r = p.support.sup fun i ↦ v (p.coeff i) * r ^ i := by
   rfl
 
 variable (v : Valuation R Γ₀) (r : Γ₀)
 
-/-- The Gauss valuation of `0` is `0`. -/
+/-- The Gauss valuation of $`0` is $`0`. -/
 @[simp]
 theorem gaussValuation_zero : (0 : R[X]).gaussValuation v r = 0 := by
   rw [gaussValuation_def]
   simp [bot_eq_zero]
 
-/-- The Gauss valuation of `p` is at most `c` iff every weighted coefficient
-`v (p.coeff i) * r ^ i` is at most `c`. -/
+/-- The Gauss valuation of {lean}`p` is at most {lean}`c` iff every weighted coefficient
+$`v(\operatorname{coeff}(p, i)) \cdot r^i` is at most {lean}`c`. -/
 theorem gaussValuation_le_iff {p : R[X]} {c : Γ₀} :
     p.gaussValuation v r ≤ c ↔ ∀ i, v (p.coeff i) * r ^ i ≤ c := by
   rw [gaussValuation_def, Finset.sup_le_iff]
@@ -89,12 +102,13 @@ theorem gaussValuation_le_iff {p : R[X]} {c : Γ₀} :
   · rw [notMem_support_iff.mp hi, map_zero, zero_mul]
     exact zero_le
 
-/-- Each weighted coefficient `v (p.coeff i) * r ^ i` is bounded above by the Gauss valuation. -/
+/-- Each weighted coefficient {lean}`v (p.coeff i) * r ^ i` is bounded above by the Gauss valuation.
+-/
 theorem le_gaussValuation (p : R[X]) (i : ℕ) :
     v (p.coeff i) * r ^ i ≤ p.gaussValuation v r :=
   (gaussValuation_le_iff v r).mp le_rfl i
 
-/-- The Gauss valuation is monotone in the radius `r`. -/
+/-- The Gauss valuation is monotone in the radius $`r`. -/
 theorem monotone_gaussValuation (p : R[X]) : Monotone (p.gaussValuation v) :=
   fun _ _ hr ↦ (gaussValuation_le_iff v _).mpr fun i ↦
     (mul_le_mul_right (pow_le_pow_left hr i) _).trans (le_gaussValuation v _ p i)
@@ -105,14 +119,15 @@ theorem gaussValuation_mono_val {w : Valuation R Γ₀} (hwv : ∀ a, w a ≤ v 
   (gaussValuation_le_iff w r).mpr fun i ↦
     (mul_le_mul_left (hwv (p.coeff i)) _).trans (le_gaussValuation v r p i)
 
-/-- At a nonzero radius `r`, `p.gaussValuation v r = 0` iff every coefficient of `p` has
-valuation `0`. -/
+/-- At a nonzero radius {lean}`r`, {lean}`p.gaussValuation v r = 0` iff every coefficient of
+{lean}`p` has valuation $`0`. -/
 theorem gaussValuation_eq_zero_iff {r : Γ₀} (hr : r ≠ 0) {p : R[X]} :
     p.gaussValuation v r = 0 ↔ ∀ i, v (p.coeff i) = 0 := by
   rw [← nonpos_iff_eq_zero, gaussValuation_le_iff]
   simp [nonpos_iff_eq_zero, pow_ne_zero, hr]
 
-/-- For any nonzero polynomial `p`, some index in `p.support` attains `p.gaussValuation v r`. -/
+/-- For any nonzero polynomial {lean}`p`, some index in {lean}`p.support` attains
+{lean}`p.gaussValuation v r`. -/
 theorem exists_eq_gaussValuation {p : R[X]} (hp : p ≠ 0) :
     ∃ i ∈ p.support, v (p.coeff i) * r ^ i = p.gaussValuation v r := by
   obtain ⟨i, hi, heq⟩ := Finset.exists_mem_eq_sup p.support (support_nonempty.mpr hp)
@@ -132,7 +147,8 @@ theorem exists_min_eq_gaussValuation (p : R[X]) :
   exact ⟨Nat.find hex, Nat.find_spec hex, fun i hi ↦
     lt_of_le_of_ne (le_gaussValuation v r p i) (Nat.find_min hex hi)⟩
 
-/-- The Gauss valuation of a monomial `monomial n a` at radius `r` is `v a * r ^ n`. -/
+/-- The Gauss valuation of a monomial {lean}`monomial n a` at radius {lean}`r` is
+{lean}`v a * r ^ n`. -/
 @[simp]
 theorem gaussValuation_monomial (n : ℕ) (a : R) :
     (monomial n a).gaussValuation v r = v a * r ^ n := by
@@ -141,25 +157,25 @@ theorem gaussValuation_monomial (n : ℕ) (a : R) :
   · rw [gaussValuation_def, support_monomial n ha]
     simp
 
-/-- The Gauss valuation of a constant polynomial `C a` is `v a`. -/
+/-- The Gauss valuation of a constant polynomial {lean}`C a` is {lean}`v a`. -/
 @[simp]
 theorem gaussValuation_C (a : R) : (C a).gaussValuation v r = v a := by
   rw [← monomial_zero_left, gaussValuation_monomial]
   simp
 
-/-- The Gauss valuation of `1` is `1`. -/
+/-- The Gauss valuation of $`1` is $`1`. -/
 @[simp]
 theorem gaussValuation_one : (1 : R[X]).gaussValuation v r = 1 := by
   rw [← C_1, gaussValuation_C]
   simp
 
-/-- The Gauss valuation of `X` at radius `r` is `r`. -/
+/-- The Gauss valuation of {name}`X` at radius {lean}`r` is {lean}`r`. -/
 @[simp]
 theorem gaussValuation_X : (X : R[X]).gaussValuation v r = r := by
   rw [← monomial_one_one_eq_X]
   simp
 
-/-- The Gauss valuation of `X - C a` at radius `r` is `max r (v a)`. -/
+/-- The Gauss valuation of {lean}`X - C a` at radius {lean}`r` is {lean}`max r (v a)`. -/
 @[simp]
 theorem gaussValuation_X_sub_C (a : R) : (X - C a).gaussValuation v r = max r (v a) :=
   le_antisymm ((gaussValuation_le_iff v r).mpr fun i ↦ by
@@ -167,7 +183,7 @@ theorem gaussValuation_X_sub_C (a : R) : (X - C a).gaussValuation v r = max r (v
     (max_le (by have h := le_gaussValuation v r (X - C a) 1; simpa [coeff_sub, coeff_X] using h)
       (by have h := le_gaussValuation v r (X - C a) 0; simpa [coeff_sub, coeff_X] using h))
 
-/-- The Gauss valuation at radius `0` is the valuation of the constant term. -/
+/-- The Gauss valuation at radius $`0` is the valuation of the constant term. -/
 @[simp]
 theorem gaussValuation_at_zero (p : R[X]) : p.gaussValuation v 0 = v (p.coeff 0) :=
   le_antisymm ((gaussValuation_le_iff v 0).mpr fun i ↦ by cases i <;> simp)
@@ -181,8 +197,8 @@ theorem gaussValuation_add_le (p q : R[X]) :
   exact (mul_le_mul_left (v.map_add (p.coeff i) (q.coeff i)) _).trans
     ((max_mul ..).trans_le (max_le_max (le_gaussValuation v r p i) (le_gaussValuation v r q i)))
 
-/-- Mapping coefficients along a ring homomorphism `f : R →+* S` pulls the Gauss valuation back
-to the comapped valuation `v.comap f`. -/
+/-- Mapping coefficients along a ring homomorphism {lean}`f : R →+* S` pulls the Gauss valuation
+back to the comapped valuation {lean}`v.comap f`. -/
 @[simp]
 theorem gaussValuation_map {S : Type*} [Ring S] (f : R →+* S) (v : Valuation S Γ₀) (r : Γ₀)
     (p : R[X]) :
@@ -190,8 +206,8 @@ theorem gaussValuation_map {S : Type*} [Ring S] (f : R →+* S) (v : Valuation S
   eq_of_forall_ge_iff fun c ↦ by
     simp only [gaussValuation_le_iff, coeff_map, Valuation.comap_apply]
 
-/-- Evaluating `p` across a ring homomorphism `f : R →+* S` at `x : S` with `v x ≤ r` gives
-valuation at most `p.gaussValuation (v.comap f) r`. -/
+/-- Evaluating {lean}`p` across a ring homomorphism {lean}`f : R →+* S` at $`x : S` with
+{lean}`v x ≤ r` gives valuation at most {lean}`p.gaussValuation (v.comap f) r`. -/
 theorem valuation_eval₂_le_gaussValuation {S : Type*} [Ring S] (f : R →+* S) (v : Valuation S Γ₀)
     (r : Γ₀) (p : R[X]) {x : S} (hx : v x ≤ r) :
     v (p.eval₂ f x) ≤ p.gaussValuation (v.comap f) r := by
@@ -202,19 +218,21 @@ theorem valuation_eval₂_le_gaussValuation {S : Type*} [Ring S] (f : R →+* S)
     _ ≤ (v.comap f) (p.coeff i) * r ^ i := mul_le_mul_right (pow_le_pow_left hx i) _
     _ ≤ p.gaussValuation (v.comap f) r := le_gaussValuation (v.comap f) r p i
 
-/-- Evaluating `p` at `x` with `v x ≤ r` gives valuation at most `p.gaussValuation v r`. -/
+/-- Evaluating {lean}`p` at {lean}`x` with {lean}`v x ≤ r` gives valuation at most
+{lean}`p.gaussValuation v r`. -/
 theorem valuation_eval_le_gaussValuation (p : R[X]) {x : R} (hx : v x ≤ r) :
     v (p.eval x) ≤ p.gaussValuation v r := by
   simpa [eval₂_id] using valuation_eval₂_le_gaussValuation (RingHom.id R) v r p hx
 
-/-- Rescaling the variable by `C a * X` multiplies the radius of the Gauss valuation by `v a`. -/
+/-- Rescaling the variable by {lean}`C a * X` multiplies the radius of the Gauss valuation by
+{lean}`v a`. -/
 @[simp]
 theorem gaussValuation_comp_C_mul_X (p : R[X]) (a : R) :
     (p.comp (C a * X)).gaussValuation v r = p.gaussValuation v (v a * r) :=
   eq_of_forall_ge_iff fun c ↦ by
     simp only [gaussValuation_le_iff, comp_C_mul_X_coeff, map_mul, map_pow, mul_pow, mul_assoc]
 
-/-- **Gauss's lemma for valuations**: the Gauss valuation of a product of polynomials is the
+/-- *Gauss's lemma for valuations*: the Gauss valuation of a product of polynomials is the
 product of their Gauss valuations. -/
 @[simp]
 theorem gaussValuation_mul (p q : R[X]) :
@@ -262,7 +280,7 @@ open Polynomial
 
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- The Gauss valuation on `R[X]` at radius `r`, bundled as a `Valuation R[X] Γ₀`. -/
+/-- The Gauss valuation on $`R[X]` at radius {lean}`r`, bundled as a {lean}`Valuation R[X] Γ₀`. -/
 def gauss (v : Valuation R Γ₀) (r : Γ₀) : Valuation R[X] Γ₀ where
   toFun p := p.gaussValuation v r
   map_zero' := gaussValuation_zero v r
@@ -270,20 +288,21 @@ def gauss (v : Valuation R Γ₀) (r : Γ₀) : Valuation R[X] Γ₀ where
   map_mul' := gaussValuation_mul v r
   map_add_le_max' := gaussValuation_add_le v r
 
-/-- Applying `v.gauss r` to a polynomial `p` yields `p.gaussValuation v r`. -/
+/-- Applying {lean}`v.gauss r` to a polynomial {lean}`p` yields {lean}`p.gaussValuation v r`. -/
 @[simp]
 theorem gauss_apply (v : Valuation R Γ₀) (r : Γ₀) (p : R[X]) :
     v.gauss r p = p.gaussValuation v r := by
   rfl
 
-/-- Restricting `v.gauss r` to constant polynomials recovers `v`. -/
+/-- Restricting {lean}`v.gauss r` to constant polynomials recovers {lean}`v`. -/
 @[simp]
 theorem gauss_comap_C (v : Valuation R Γ₀) (r : Γ₀) :
     (v.gauss r).comap Polynomial.C = v := by
   ext a
   simp
 
-/-- Pulling back `v.gauss r` along `Polynomial.mapRingHom f` yields `(v.comap f).gauss r`. -/
+/-- Pulling back {lean}`v.gauss r` along {lean}`Polynomial.mapRingHom f` yields
+{lean}`(v.comap f).gauss r`. -/
 @[simp]
 theorem gauss_comap_mapRingHom {S : Type*} [Ring S] (f : R →+* S) (v : Valuation S Γ₀) (r : Γ₀) :
     (v.gauss r).comap (Polynomial.mapRingHom f) = (v.comap f).gauss r := by
@@ -302,14 +321,16 @@ theorem gauss_map {Γ'₀ : Type*} [LinearOrderedCommMonoidWithZero Γ'₀] (v :
     Finset.apply_sup_eq_sup_comp f (OrderHomClass.monotone f).map_sup (by simp [bot_eq_zero])]
   simp [Function.comp_def, Valuation.map_apply]
 
-/-- At radius `0`, `v.gauss 0` is the pullback of `v` along `Polynomial.constantCoeff`. -/
+/-- At radius $`0`, {lean}`v.gauss 0` is the pullback of {lean}`v` along
+{name}`Polynomial.constantCoeff`. -/
 @[simp]
 theorem gauss_at_zero (v : Valuation R Γ₀) :
     v.gauss 0 = v.comap Polynomial.constantCoeff := by
   ext p
   simp
 
-/-- At a nonzero radius `r`, the support ideal of `v.gauss r` is `Ideal.map Polynomial.C v.supp`. -/
+/-- At a nonzero radius {lean}`r`, the support ideal of {lean}`v.gauss r` is
+{lean}`Ideal.map Polynomial.C v.supp`. -/
 theorem supp_gauss {R : Type*} [CommRing R] (v : Valuation R Γ₀) {r : Γ₀} (hr : r ≠ 0) :
     (v.gauss r).supp = Ideal.map Polynomial.C v.supp := by
   ext p
@@ -317,8 +338,9 @@ theorem supp_gauss {R : Type*} [CommRing R] (v : Valuation R Γ₀) {r : Γ₀} 
     Ideal.mem_map_C_iff]
   simp only [Valuation.mem_supp_iff]
 
-/-- Maximality of the Gauss valuation: a valuation `w` on `R[X]` is bounded pointwise by
-`v.gauss r` iff `w` is dominated by `v` on constants and satisfies `w X ≤ r`. -/
+/-- Maximality of the Gauss valuation: a valuation {lean}`w` on $`R[X]` is bounded pointwise by
+{lean}`v.gauss r` iff {lean}`w` is dominated by {lean}`v` on constants and satisfies
+{lean}`w X ≤ r`. -/
 theorem le_gauss_iff {v : Valuation R Γ₀} {r : Γ₀} {w : Valuation R[X] Γ₀} :
     (∀ p, w p ≤ v.gauss r p) ↔ (∀ a, w (Polynomial.C a) ≤ v a) ∧ w Polynomial.X ≤ r := by
   refine ⟨fun h ↦ ⟨fun a ↦ by simpa using h (Polynomial.C a), by simpa using h Polynomial.X⟩,
@@ -335,14 +357,16 @@ section Integer
 
 variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀)
 
-/-- A polynomial over `R` has radius-`1` Gauss valuation at most `1` iff all of its coefficients
-lie in `v.integer`, that is, iff it lifts to a polynomial over `v.integer`. -/
+/-- A polynomial over {lean}`R` has radius-$`1` Gauss valuation at most $`1` iff all of its
+coefficients lie in {lean}`v.integer`, that is, iff it lifts to a polynomial over {lean}`v.integer`.
+-/
 theorem gaussValuation_le_one_iff_mem_lifts {p : R[X]} :
     p.gaussValuation v 1 ≤ 1 ↔ p ∈ lifts v.integer.subtype := by
   simp only [gaussValuation_le_iff, one_pow, mul_one, lifts_iff_coeff_lifts, Subring.coe_subtype,
     Subtype.range_coe_subtype, Set.mem_ofPred_eq, mem_integer_iff]
 
-/-- A polynomial with coefficients in `v.integer` has radius-`1` Gauss valuation at most `1`. -/
+/-- A polynomial with coefficients in {lean}`v.integer` has radius-$`1` Gauss valuation at most
+$`1`. -/
 @[simp↓]
 theorem gaussValuation_map_integer_subtype_le_one (q : v.integer[X]) :
     (q.map v.integer.subtype).gaussValuation v 1 ≤ 1 :=
@@ -369,8 +393,8 @@ theorem gaussValuation_pow (p : R[X]) (n : ℕ) :
     (p ^ n).gaussValuation v r = p.gaussValuation v r ^ n := by
   simpa only [Valuation.gauss_apply] using map_pow (v.gauss r) p n
 
-/-- Substituting a polynomial `q` with `q.gaussValuation v r ≤ s` into `p` has Gauss valuation at
-most `p.gaussValuation v s`. -/
+/-- Substituting a polynomial {lean}`q` with {lean}`q.gaussValuation v r ≤ s` into {lean}`p` has
+Gauss valuation at most {lean}`p.gaussValuation v s`. -/
 theorem gaussValuation_comp_le (p q : R[X]) {s : Γ₀} (hq : q.gaussValuation v r ≤ s) :
     (p.comp q).gaussValuation v r ≤ p.gaussValuation v s := by
   rw [← Valuation.gauss_apply] at hq

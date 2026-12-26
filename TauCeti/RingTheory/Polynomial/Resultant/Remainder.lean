@@ -8,54 +8,62 @@ module
 public import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
 import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simultaneous remainder map and the resultant
 
-Let `f` and `g` be monic polynomials over a commutative ring `R`, of degrees `m` and `n`. The
+Let $`f` and $`g` be monic polynomials over a commutative ring $`R`, of degrees $`m` and $`n`. The
 simultaneous remainder map
 
-`R[X]_(m + n) → R[X]_m × R[X]_n`, `p ↦ (p %ₘ f, p %ₘ g)`,
+$`R[X]_{m + n} \to R[X]_m \times R[X]_n`, $`p \mapsto (p \bmod f, p \bmod g)`,
 
-is the map `R[X]/(f g) → R[X]/(f) × R[X]/(g)` read on the representatives of degree below the
-degree of the modulus. Its determinant in the monomial bases, with the remainders modulo `f`
-first, is the resultant of `g` and `f`, so up to sign the resultant of `f` and `g`. Nothing is
-assumed about `f` and `g` beyond monicity: over `ℤ`, for instance, they need not generate the unit
-ideal, and the determinant is zero when they have a common root in a domain.
+is the map $`R[X]/(f g) \to R[X]/(f) \times R[X]/(g)` read on the representatives of degree below
+the degree of the modulus. Its determinant in the monomial bases, with the remainders modulo $`f`
+first, is the resultant of $`g` and $`f`, so up to sign the resultant of $`f` and $`g`. Nothing is
+assumed about $`f` and $`g` beyond monicity: over $`\mathbb{Z}`, for instance, they need not
+generate the unit ideal, and the determinant is zero when they have a common root in a domain.
 
-The map and its matrix follow Mathlib's `Polynomial.sylvesterMap` and
-`Polynomial.toMatrix_sylvesterMap'`: a linear map out of polynomials of bounded degree, and its
-matrix in the monomial bases, with the product basis of the target reindexed by `finSumFinEquiv`.
+The map and its matrix follow Mathlib's {name}`Polynomial.sylvesterMap` and
+{name}`Polynomial.toMatrix_sylvesterMap'`: a linear map out of polynomials of bounded degree, and
+its matrix in the monomial bases, with the product basis of the target reindexed by
+{name}`finSumFinEquiv`.
 
-More generally, for a list `L` of indices and polynomials `F a` with degree bounds `d a`,
-`Polynomial.listRemainderMatrix F d L` is the coefficient matrix of the remainders of the powers of
-`X` modulo all the `F a`, the blocks of rows taken in the order of `L`. For monic `F a` of degrees
-`d a`, adjoining an index in front multiplies its determinant by a resultant, and along a strictly
-increasing list the determinant is the product of the resultants `Res(F b, F a)` over the pairs
-`a < b`. Again nothing is assumed beyond monicity.
+More generally, for a list $`L` of indices and polynomials $`F(a)` with degree bounds $`d(a)`,
+{forward}`Polynomial.listRemainderMatrix` applied to $`F`, $`d` and $`L` is the coefficient matrix
+of the remainders of the powers of $`X` modulo all the $`F(a)`, the blocks of rows taken in the
+order of $`L`. For monic $`F(a)` of degrees $`d(a)`, adjoining an index in front multiplies its
+determinant by a resultant, and along a strictly increasing list the determinant is the product of
+the resultants $`\operatorname{Res}(F(b), F(a))` over the pairs $`a < b`. Again nothing is assumed
+beyond monicity.
 
 ## Main definitions
 
-* `Polynomial.remainderMap` — the simultaneous remainder map `p ↦ (p %ₘ f, p %ₘ g)`.
-* `Polynomial.remainderMatrix` — the coefficient matrix of the remainders of the powers of `X`,
-  over any ring: the column `k` holds the coefficients of `X ^ k %ₘ f`, followed by those of
-  `X ^ k %ₘ g`.
-* `Polynomial.listRemainderLabels`, `Polynomial.listRemainderMatrix` — the row labels `(a, j)` and
-  the coefficient matrix of the remainders of the powers of `X` modulo the polynomials `F a` of a
-  list, over any ring.
+* {forward}`Polynomial.remainderMap` — the simultaneous remainder map
+  $`p \mapsto (p \bmod f, p \bmod g)`.
+* {forward}`Polynomial.remainderMatrix` — the coefficient matrix of the remainders of the powers of
+  $`X`, over any ring: the column $`k` holds the coefficients of $`X^k \bmod f`, followed by those
+  of $`X^k \bmod g`.
+* {forward}`Polynomial.listRemainderLabels`, {forward}`Polynomial.listRemainderMatrix` — the row
+  labels $`(a, j)` and the coefficient matrix of the remainders of the powers of $`X` modulo the
+  polynomials $`F(a)` of a list, over any ring.
 
 ## Main results
 
-* `Polynomial.toMatrix_remainderMap` — over a commutative ring, for monic `f` and `g`,
-  `remainderMatrix` is the matrix of `remainderMap` in the monomial bases.
-* `Polynomial.det_remainderMatrix` — for monic `f` and `g`, the determinant of the remainder
-  matrix is `g.resultant f`.
-* `Polynomial.listRemainderMatrix_apply` — the row labelled `(a, j)` holds the coefficients of
-  `X ^ j` in the remainders modulo `F a`.
-* `Polynomial.det_listRemainderMatrix_cons` — adjoining a monic `F a` in front multiplies the
-  determinant by the resultant `Res(∏_{b ∈ L} F b, F a)`.
-* `Polynomial.det_listRemainderMatrix` — along a strictly increasing list of indices with monic
-  polynomials `F a` of degrees `d a`, the determinant is `∏_{a < b} Res(F b, F a)`.
+* {forward}`Polynomial.toMatrix_remainderMap` — over a commutative ring, for monic $`f` and $`g`,
+  {forward (full := Polynomial.remainderMatrix)}`remainderMatrix` is the matrix of
+  {forward (full := Polynomial.remainderMap)}`remainderMap` in the monomial bases.
+* {forward}`Polynomial.det_remainderMatrix` — for monic $`f` and $`g`, the determinant of the
+  remainder matrix is {name}`Polynomial.resultant` of $`g` and $`f`.
+* {forward}`Polynomial.listRemainderMatrix_apply` — the row labelled $`(a, j)` holds the
+  coefficients of $`X^j` in the remainders modulo $`F(a)`.
+* {forward}`Polynomial.det_listRemainderMatrix_cons` — adjoining a monic $`F(a)` in front multiplies
+  the determinant by the resultant $`\operatorname{Res}(\prod_{b \in L} F b, F a)`.
+* {forward}`Polynomial.det_listRemainderMatrix` — along a strictly increasing list of indices with
+  monic polynomials $`F(a)` of degrees $`d(a)`, the determinant is
+  $`\prod_{a < b} \operatorname{Res}(F b, F a)`.
 -/
 
 public section
@@ -70,10 +78,11 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- The coefficient matrix of the simultaneous remainders modulo `f` and `g` at the degree bounds
-`m` and `n`, over any ring: the column `k` holds the coefficients of `X ^ k %ₘ f` below `m`,
-followed by those of `X ^ k %ₘ g` below `n`. Over a commutative ring, for monic `f` and `g` of
-degrees `m` and `n`, it is the matrix of `remainderMap` (`Polynomial.toMatrix_remainderMap`). -/
+/-- The coefficient matrix of the simultaneous remainders modulo {lean}`f` and {lean}`g` at the
+degree bounds {lean}`m` and {lean}`n`, over any ring: the column $`k` holds the coefficients of
+$`X^k \bmod f` below {lean}`m`, followed by those of $`X^k \bmod g` below {lean}`n`. Over a
+commutative ring, for monic {lean}`f` and {lean}`g` of degrees {lean}`m` and {lean}`n`, it is the
+matrix of {forward}`remainderMap` ({forward}`Polynomial.toMatrix_remainderMap`). -/
 def remainderMatrix (f g : R[X]) (m n : ℕ) : Matrix (Fin (m + n)) (Fin (m + n)) R :=
   Matrix.reindex finSumFinEquiv (.refl _) <| fromRows
     (.of fun (j : Fin m) (k : Fin (m + n)) ↦ (X ^ (k : ℕ) %ₘ f).coeff j)
@@ -91,8 +100,9 @@ theorem remainderMatrix_natAdd (f g : R[X]) {m n : ℕ} (j : Fin n) (k : Fin (m 
 
 variable {ι : Type*}
 
-/-- The labels of the rows of `Polynomial.listRemainderMatrix F d L`: the pairs `(a, j)` for the
-indices `a` of `L` in order, each followed by the `j < d a` in increasing order. -/
+/-- The labels of the rows of {forward}`Polynomial.listRemainderMatrix` applied to $`F`, $`d` and
+$`L`: the pairs $`(a, j)` for the indices $`a` of {lean}`L` in order, each followed by the
+$`j < d(a)` in increasing order. -/
 def listRemainderLabels (d : ι → ℕ) (L : List ι) : List (ι × ℕ) :=
   L.flatMap fun a ↦ (List.range (d a)).map (a, ·)
 
@@ -116,18 +126,18 @@ theorem mem_listRemainderLabels {d : ι → ℕ} {L : List ι} {a : ι} {j : ℕ
     (a, j) ∈ listRemainderLabels d L ↔ a ∈ L ∧ j < d a := by
   simp [listRemainderLabels]
 
-/-- The coefficient matrix of the simultaneous remainders modulo the polynomials `F a`, for the
-indices `a` of a list `L`, at the degree bounds `d a`, over any ring. Its rows and columns are
-indexed by the numbers below `∑_{a ∈ L} d a`. The column `k` holds, for the indices `a` of `L` in
-order, the coefficients of `X ^ k %ₘ F a` below `d a`: the row labelled `(a, j)` by
-`Polynomial.listRemainderLabels d L` holds the coefficients of `X ^ j`. -/
+/-- The coefficient matrix of the simultaneous remainders modulo the polynomials $`F(a)`, for the
+indices $`a` of a list {lean}`L`, at the degree bounds $`d(a)`, over any ring. Its rows and columns
+are indexed by the numbers below $`\sum_{a \in L} d a`. The column $`k` holds, for the indices $`a`
+of {lean}`L` in order, the coefficients of $`X^k \bmod F(a)` below $`d(a)`: the row labelled
+$`(a, j)` by {lean}`Polynomial.listRemainderLabels d L` holds the coefficients of $`X^j`. -/
 def listRemainderMatrix (F : ι → R[X]) (d : ι → ℕ) (L : List ι) :
     Matrix (Fin (L.map d).sum) (Fin (L.map d).sum) R :=
   .of fun r k ↦ (X ^ (k : ℕ) %ₘ F ((listRemainderLabels d L)[(r : ℕ)]'(by simp)).1).coeff
     ((listRemainderLabels d L)[(r : ℕ)]'(by simp)).2
 
-/-- The row of `Polynomial.listRemainderMatrix F d L` labelled `(a, j)` holds the coefficients of
-`X ^ j` in the remainders modulo `F a`. -/
+/-- The row of {lean}`Polynomial.listRemainderMatrix F d L` labelled $`(a, j)` holds the
+coefficients of $`X^j` in the remainders modulo {lean}`F a`. -/
 theorem listRemainderMatrix_apply (F : ι → R[X]) (d : ι → ℕ) {L : List ι}
     {r : Fin (L.map d).sum} {a : ι} {j : ℕ}
     (h : (listRemainderLabels d L)[(r : ℕ)]? = some (a, j)) (k : Fin (L.map d).sum) :
@@ -139,10 +149,11 @@ end Ring
 
 variable {R : Type*} [CommRing R] {f g : R[X]}
 
-/-- The simultaneous remainder map `p ↦ (p %ₘ f, p %ₘ g)` from the polynomials of degree below
-`f.natDegree + g.natDegree` to the pairs of remainders modulo the monic polynomials `f` and `g`.
-On these representatives it is the map `R[X]/(f g) → R[X]/(f) × R[X]/(g)`. It pairs Mathlib's
-remainder maps `modByMonicHom f` and `modByMonicHom g`, whose values have degree below that of the
+/-- The simultaneous remainder map $`p \mapsto (p \bmod f, p \bmod g)` from the polynomials of
+degree below {lean}`f.natDegree + g.natDegree` to the pairs of remainders modulo the monic
+polynomials {lean}`f` and {lean}`g`. On these representatives it is the map
+$`R[X]/(f g) \to R[X]/(f) \times R[X]/(g)`. It pairs Mathlib's remainder maps
+{lean}`modByMonicHom f` and {lean}`modByMonicHom g`, whose values have degree below that of the
 modulus. -/
 def remainderMap (hf : f.Monic) (hg : g.Monic) :
     degreeLT R (f.natDegree + g.natDegree) →ₗ[R] degreeLT R f.natDegree × degreeLT R g.natDegree :=
@@ -162,8 +173,8 @@ theorem coe_remainderMap_apply_snd (hf : f.Monic) (hg : g.Monic)
     ((remainderMap hf hg p).2 : R[X]) = (p : R[X]) %ₘ g := by
   simp [remainderMap]
 
-/-- `remainderMatrix` is the matrix of `remainderMap` in the monomial bases, with the remainders
-modulo `f` first. -/
+/-- {name}`remainderMatrix` is the matrix of {name}`remainderMap` in the monomial bases, with the
+remainders modulo {lean}`f` first. -/
 theorem toMatrix_remainderMap (hf : f.Monic) (hg : g.Monic) :
     toMatrix (degreeLT.basis R (f.natDegree + g.natDegree))
         (degreeLT.basisProd R f.natDegree g.natDegree) (remainderMap hf hg) =
@@ -171,10 +182,10 @@ theorem toMatrix_remainderMap (hf : f.Monic) (hg : g.Monic) :
   ext i k
   induction i using Fin.addCases <;> simp [toMatrix_apply, degreeLT.basisProd]
 
-/-- **The determinant of the simultaneous remainder map is a resultant.** For monic `f` and `g`,
-the matrix of `p ↦ (p %ₘ f, p %ₘ g)` in the monomial bases has determinant the resultant of `g`
-and `f`. By `Polynomial.resultant_comm` this is the resultant of `f` and `g` up to the sign
-`(-1) ^ (f.natDegree * g.natDegree)`. -/
+/-- *The determinant of the simultaneous remainder map is a resultant.* For monic {lean}`f` and
+{lean}`g`, the matrix of $`p \mapsto (p \bmod f, p \bmod g)` in the monomial bases has determinant
+the resultant of {lean}`g` and {lean}`f`. By {name}`Polynomial.resultant_comm` this is the resultant
+of {lean}`f` and {lean}`g` up to the sign {lean}`(-1) ^ (f.natDegree * g.natDegree)`. -/
 theorem det_remainderMatrix (hf : f.Monic) (hg : g.Monic) :
     (remainderMatrix f g f.natDegree g.natDegree).det = g.resultant f := by
   -- This adapts the block-triangular argument of `Polynomial.det_sylvesterBlock` and
@@ -211,11 +222,11 @@ theorem det_remainderMatrix (hf : f.Monic) (hg : g.Monic) :
 
 variable {ι : Type*} {F : ι → R[X]} {d : ι → ℕ}
 
-/-- **Factorization of the simultaneous remainder matrix.** For monic `F b`, `b ∈ L`, of degrees
-`d b`, the remainders modulo the `F b` factor through the remainder modulo their product: the
-simultaneous remainder matrix of `a :: L` is, after reindexing, the block matrix of the identity on
-the first `d a` rows and the matrix of `L`, times the remainder matrix of `F a` and `∏_{b ∈ L} F b`.
-The polynomial `F a` is arbitrary. -/
+/-- *Factorization of the simultaneous remainder matrix.* For monic $`F(b)`, $`b \in L`, of degrees
+$`d(b)`, the remainders modulo the $`F(b)` factor through the remainder modulo their product: the
+simultaneous remainder matrix of $`a :: L` is, after reindexing, the block matrix of the identity on
+the first {lean}`d a` rows and the matrix of {lean}`L`, times the remainder matrix of {lean}`F a`
+and $`\prod_{b \in L} F b`. The polynomial {lean}`F a` is arbitrary. -/
 theorem reindex_listRemainderMatrix_cons {a : ι} {L : List ι} (hF : ∀ b ∈ L, (F b).Monic)
     (hd : ∀ b ∈ L, (F b).natDegree = d b) :
     reindex (finCongr (by simp)) (finCongr (by simp)) (listRemainderMatrix F d (a :: L)) =
@@ -254,9 +265,10 @@ theorem reindex_listRemainderMatrix_cons {a : ι} {L : List ι} (hF : ∀ b ∈ 
         (X ^ (k : ℕ) %ₘ (L.map F).prod).coeff l * (X ^ l %ₘ F b).coeff j)]
     exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- **Adjoining a polynomial to the simultaneous remainder matrix.** For monic polynomials `F a`
-and `F b`, `b ∈ L`, of degrees `d a` and `d b`, the simultaneous remainder matrix of `a :: L` has
-the determinant of that of `L` times the resultant `Res(∏_{b ∈ L} F b, F a)`. -/
+/-- *Adjoining a polynomial to the simultaneous remainder matrix.* For monic polynomials {lean}`F a`
+and $`F(b)`, $`b \in L`, of degrees {lean}`d a` and $`d(b)`, the simultaneous remainder matrix of
+$`a :: L` has the determinant of that of {lean}`L` times the resultant
+$`\operatorname{Res}(\prod_{b \in L} F b, F a)`. -/
 theorem det_listRemainderMatrix_cons {a : ι} {L : List ι} (ha : (F a).Monic)
     (hda : (F a).natDegree = d a) (hF : ∀ b ∈ L, (F b).Monic)
     (hd : ∀ b ∈ L, (F b).natDegree = d b) :
@@ -274,9 +286,10 @@ theorem det_listRemainderMatrix_cons {a : ι} {L : List ι} (ha : (F a).Monic)
   rw [← det_reindex_self (finCongr hsum), key, det_mul, det_reindex_self, det_fromBlocks_zero₂₁,
     det_one, one_mul, hRM hda hPd, mul_comm]
 
-/-- **The determinant of the simultaneous remainder matrix.** For a strictly increasing list `L`
-of indices and monic polynomials `F a` of degrees `d a`, the simultaneous remainder matrix of `L`
-has determinant the product of the resultants `Res(F b, F a)` over the pairs `a < b` of `L`. -/
+/-- *The determinant of the simultaneous remainder matrix.* For a strictly increasing list {lean}`L`
+of indices and monic polynomials $`F(a)` of degrees $`d(a)`, the simultaneous remainder matrix of
+{lean}`L` has determinant the product of the resultants $`\operatorname{Res}(F(b), F(a))` over the
+pairs $`a < b` of {lean}`L`. -/
 theorem det_listRemainderMatrix [Preorder ι] [DecidableEq ι] [DecidableLT ι] {L : List ι}
     (hL : L.SortedLT) (hF : ∀ a ∈ L, (F a).Monic) (hd : ∀ a ∈ L, (F a).natDegree = d a) :
     (listRemainderMatrix F d L).det =

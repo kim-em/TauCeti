@@ -8,23 +8,26 @@ module
 public import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tridiagonal operators on polynomials
 
-A map `E` on `R[X]` that acts on coefficients by the three-term rule
-`(E p)ᵢ = cᵢ pᵢ₋₁ + bᵢ pᵢ + aᵢ pᵢ₊₁` is represented, on the polynomials of degree at most `m`, by
-the Jacobi matrix `J_{m+1} = TauCeti.jacobiMatrix a b c (m + 1)` as soon as `c_{m+1} = 0`. This
-reduces the polynomial eigenvalue problems of second-order differential operators with a
-tridiagonal action on monomials (as for Heun's and Lamé's equations) to the eigenvalues of a
-Jacobi matrix.
+A map $`E` on $`R[X]` that acts on coefficients by the three-term rule
+$`(E p)_i = c_i p_{i-1} + b_i p_i + a_i p_{i+1}` is represented, on the polynomials of degree at
+most $`m`, by the Jacobi matrix $`J_{m+1}`, that is {name}`TauCeti.jacobiMatrix` applied to $`a`,
+$`b`, $`c` and $`m + 1` as soon as $`c_{m+1} = 0`. This reduces the polynomial eigenvalue problems
+of second-order differential operators with a tridiagonal action on monomials (as for Heun's and
+Lamé's equations) to the eigenvalues of a Jacobi matrix.
 
 ## Main results
 
-* `TauCeti.eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial`: if a map on polynomials
-  acts on coefficients by the three-term rule of `J_{m+1}` and `c_{m+1} = 0`, the roots of the
-  characteristic polynomial of `J_{m+1}` are exactly the `e` for which `E p = C e * p` has a
-  nonzero solution with `natDegree ≤ m`.
+* {forward}`TauCeti.eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial`: if a map on
+  polynomials acts on coefficients by the three-term rule of $`J_{m+1}` and $`c_{m+1} = 0`, the
+  roots of the characteristic polynomial of $`J_{m+1}` are exactly the $`e` for which
+  $`E(p) = C(e) \cdot p` has a nonzero solution with {name}`Polynomial.natDegree` at most $`m`.
 -/
 
 public section
@@ -34,11 +37,11 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- **A tridiagonal operator on polynomials and its Jacobi matrix**: let `E` be a map on `R[X]`
-that acts on coefficients by the three-term rule
-`(E p)ᵢ = cᵢ pᵢ₋₁ + bᵢ pᵢ + aᵢ pᵢ₊₁` (with `p₋₁ = 0`). If `c_{m+1} = 0`, the roots of the
-characteristic polynomial of `J_{m+1}` are exactly the `e` for which `E p = C e * p` has a nonzero
-solution `p` with `natDegree ≤ m`. -/
+/-- *A tridiagonal operator on polynomials and its Jacobi matrix*: let {lean}`E` be a map on $`R[X]`
+that acts on coefficients by the three-term rule $`(E p)_i = c_i p_{i-1} + b_i p_i + a_i p_{i+1}`
+(with $`p_{-1} = 0`). If $`c_{m+1} = 0`, the roots of the characteristic polynomial of $`J_{m+1}`
+are exactly the {lean}`e` for which $`E(p) = C(e) \cdot p` has a nonzero solution $`p` with
+{name}`Polynomial.natDegree` at most $`m`. -/
 theorem eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial {R : Type*} [CommRing R]
     [IsDomain R] {a b c : ℕ → R} {E : R[X] → R[X]}
     (hE₀ : ∀ p, (E p).coeff 0 = b 0 * p.coeff 0 + a 0 * p.coeff 1)

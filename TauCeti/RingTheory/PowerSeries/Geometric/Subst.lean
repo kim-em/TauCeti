@@ -10,22 +10,29 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The substitutions `t ↦ t / (1 - t)` and `t ↦ t / (1 + t)`
+# The substitutions $`t \mapsto t / (1 - t)` and $`t \mapsto t / (1 + t)`
 
-The power series `t / (1 - t) = t + t² + ⋯` and `t / (1 + t) = t - t² + ⋯` are written
-`X * mk 1` and `X * mk fun n => (-1) ^ n`. Both have zero constant coefficient, so they can be
-substituted into any power series, and the two substitutions are mutually inverse. The powers of
-`t / (1 - t)` have binomial coefficients: `[tⁿ⁺¹] (t / (1 - t)) ^ (j + 1) = (n choose j)`.
+The power series $`t / (1 - t) = t + t^2 + \cdots` and $`t / (1 + t) = t - t^2 + \cdots` are written
+$`X \cdot \operatorname{mk}(1)` and {forward_lean (ns := PowerSeries)}`X * mk fun n => (-1) ^ n`.
+Both have zero constant coefficient, so they can be substituted into any power series, and the two
+substitutions are mutually inverse. The powers of $`t / (1 - t)` have binomial coefficients:
+$`[t^{n+1}] \left(t / (1 - t)\right)^{j + 1} = \binom{n}{j}`.
 
 These substitutions relate the λ-operations and the γ-operations of a pre-λ structure.
 
 ## Main results
 
-* `PowerSeries.coeff_succ_X_mul_mk_one_pow_succ`: the coefficients of the powers of `t / (1 - t)`.
-* `PowerSeries.X_mul_mk_one_subst_X_mul_mk_neg_one_pow`: `(t / (1 - t)) ∘ (t / (1 + t)) = t`.
-* `PowerSeries.X_mul_mk_neg_one_pow_subst_X_mul_mk_one`: `(t / (1 + t)) ∘ (t / (1 - t)) = t`.
+* {forward}`PowerSeries.coeff_succ_X_mul_mk_one_pow_succ`: the coefficients of the powers of
+  $`t / (1 - t)`.
+* {forward}`PowerSeries.X_mul_mk_one_subst_X_mul_mk_neg_one_pow`:
+  $`(t / (1 - t)) \circ (t / (1 + t)) = t`.
+* {forward}`PowerSeries.X_mul_mk_neg_one_pow_subst_X_mul_mk_one`:
+  $`(t / (1 + t)) \circ (t / (1 - t)) = t`.
 -/
 
 public section
@@ -34,17 +41,18 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- The series `t / (1 - t) = X * mk 1` can be substituted into any power series. -/
+/-- The series $`t / (1 - t)` = {lean}`(X * mk 1 : R⟦X⟧)` can be substituted into any power series.
+-/
 theorem hasSubst_X_mul_mk_one : HasSubst (X * mk 1 : R⟦X⟧) :=
   HasSubst.of_constantCoeff_zero' (by simp)
 
-/-- The series `t / (1 + t) = X * mk fun n => (-1) ^ n` can be substituted into any power
-series. -/
+/-- The series $`t / (1 + t)` = {lean}`(X * mk fun n => (-1 : R) ^ n : R⟦X⟧)` can be substituted
+into any power series. -/
 theorem hasSubst_X_mul_mk_neg_one_pow : HasSubst (X * mk fun n => (-1 : R) ^ n : R⟦X⟧) :=
   HasSubst.of_constantCoeff_zero' (by simp)
 
-/-- The coefficients of the powers of `t / (1 - t) = t + t² + ⋯`:
-`[tⁿ⁺¹] (t / (1 - t)) ^ (j + 1) = (n choose j)`. -/
+/-- The coefficients of the powers of $`t / (1 - t) = t + t^2 + \cdots`:
+$`[t^{n+1}] \left(t / (1 - t)\right)^{j + 1} = \binom{n}{j}`. -/
 theorem coeff_succ_X_mul_mk_one_pow_succ (n j : ℕ) :
     coeff (n + 1) ((X * mk 1 : R⟦X⟧) ^ (j + 1)) = n.choose j := by
   rw [mul_pow, mk_one_pow_eq_mk_choose_add, coeff_X_pow_mul']
@@ -52,8 +60,8 @@ theorem coeff_succ_X_mul_mk_one_pow_succ (n j : ℕ) :
   · rw [coeff_mk, show j + (n + 1 - (j + 1)) = n by omega]
   · rw [Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero]
 
-/-- The substitution `t ↦ t / (1 + t)` undoes `t ↦ t / (1 - t)`:
-`(t / (1 - t)) ∘ (t / (1 + t)) = t`. -/
+/-- The substitution $`t \mapsto t / (1 + t)` undoes $`t \mapsto t / (1 - t)`:
+$`(t / (1 - t)) \circ (t / (1 + t)) = t`. -/
 theorem X_mul_mk_one_subst_X_mul_mk_neg_one_pow :
     (X * mk 1 : R⟦X⟧).subst (X * mk fun n => (-1 : R) ^ n : R⟦X⟧) = X := by
   set a : R⟦X⟧ := X * mk fun n => (-1 : R) ^ n
@@ -67,8 +75,8 @@ theorem X_mul_mk_one_subst_X_mul_mk_neg_one_pow :
   -- `a u - t = t u (m (1 + t) - 1) + t (u (1 - a) - 1)`
   linear_combination (X : R⟦X⟧) * (mk 1 : R⟦X⟧).subst a * hm + X * hu
 
-/-- The substitution `t ↦ t / (1 - t)` undoes `t ↦ t / (1 + t)`:
-`(t / (1 + t)) ∘ (t / (1 - t)) = t`. -/
+/-- The substitution $`t \mapsto t / (1 - t)` undoes $`t \mapsto t / (1 + t)`:
+$`(t / (1 + t)) \circ (t / (1 - t)) = t`. -/
 theorem X_mul_mk_neg_one_pow_subst_X_mul_mk_one :
     (X * mk fun n => (-1 : R) ^ n : R⟦X⟧).subst (X * mk 1 : R⟦X⟧) = X := by
   set a : R⟦X⟧ := X * mk 1

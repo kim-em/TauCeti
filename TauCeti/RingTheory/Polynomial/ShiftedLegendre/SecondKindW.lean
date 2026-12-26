@@ -9,37 +9,42 @@ public import Mathlib.RingTheory.Polynomial.ShiftedLegendre
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The polynomial `Wₙ` of the Legendre functions of the second kind
+# The polynomial $`W_n` of the Legendre functions of the second kind
 
-For `n : ℕ` the polynomial of degree `n` of DLMF 14.7.3,
-`Wₙ(z) = ∑_{k=0}^{⌊n/2⌋} (2n - 4k + 1)/((2k + 1)(n - k + 1)) P_{n-2k}(z)`,
-enters the Legendre functions of the second kind of integer degree as `Q_{n+1} = P_{n+1} Q₀ - Wₙ`
-(DLMF 14.7.2 and its analogue on `(1, ∞)`). Here `Pₘ(z)` is the Legendre polynomial, Mathlib's
-shifted Legendre polynomial `shiftedLegendre m` evaluated at `(1 - z)/2`. This file defines `Wₙ`
-over any field, with its index as in DLMF, and proves its algebraic identities; the identity for
-`Q_{n+1}` is in `TauCeti.Analysis.SpecialFunctions.Legendre.SecondKind.LegendreW`.
+For $`n : \mathbb{N}` the polynomial of degree $`n` of DLMF 14.7.3,
+$`W_n(z) = \sum_{k=0}^{\lfloor n/2\rfloor} (2n - 4k + 1)/((2k + 1)(n - k + 1)) P_{n-2k}(z)`, enters
+the Legendre functions of the second kind of integer degree as $`Q_{n+1} = P_{n+1} Q_0 - W_n` (DLMF
+14.7.2 and its analogue on $`(1, \infty)`). Here $`P_m(z)` is the Legendre polynomial, Mathlib's
+shifted Legendre polynomial $`\operatorname{shiftedLegendre}(m)` evaluated at $`(1 - z)/2`. This
+file defines $`W_n` over any field, with its index as in DLMF, and proves its algebraic identities;
+the identity for $`Q_{n+1}` is in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Legendre.SecondKind.LegendreW`.
 
-`Wₙ` satisfies Bonnet's recurrence `(n + 3) W_{n+2} = (2n + 5) z W_{n+1} - (n + 2) Wₙ` with
-`W₀ = 1`, `W₁ = 3z/2`. For the recurrence, `Wₙ` is rewritten as a sum over all `j ≤ n`,
-`Wₙ = ∑_{j≤n} (1 - (-1)^{n+1-j}) (2j + 1)/((n + 1 - j)(n + j + 2)) Pⱼ`, and the coefficients of
-the `Pⱼ` are compared using Bonnet's recurrence `(2j + 1) z Pⱼ = (j + 1) P_{j+1} + j P_{j-1}` for
-the `Pⱼ` (`TauCeti.legP_succ_succ`).
+$`W_n` satisfies Bonnet's recurrence $`(n + 3) W_{n+2} = (2n + 5) z W_{n+1} - (n + 2) W_n` with
+$`W_0 = 1`, $`W_1 = 3z/2`. For the recurrence, $`W_n` is rewritten as a sum over all $`j \le n`,
+$`W_n = \sum_{j\le n} (1 - (-1)^{n+1-j}) (2j + 1)/((n + 1 - j)(n + j + 2)) P_j`, and the
+coefficients of the $`P_j` are compared using Bonnet's recurrence
+$`(2j + 1) z P_j = (j + 1) P_{j+1} + j P_{j-1}` for the $`P_j` ({name}`TauCeti.legP_succ_succ`).
 
 ## Main definitions
 
-* `TauCeti.legendreW n z`: the polynomial `Wₙ(z)` of DLMF 14.7.3, evaluated at `z` in a field `K`.
+* {forward}`TauCeti.legendreW` $`n` $`z`: the polynomial $`W_n(z)` of DLMF 14.7.3, evaluated at $`z`
+  in a field $`K`.
 
 ## Main results
 
-* `TauCeti.legendreW_eq_sum_range`: `Wₙ` as a sum over all `j ≤ n` when `2 ≠ 0`.
-* `TauCeti.legendreW_succ_succ`: Bonnet's recurrence for `W`, in characteristic zero.
+* {forward}`TauCeti.legendreW_eq_sum_range`: $`W_n` as a sum over all $`j \le n` when $`2 \ne 0`.
+* {forward}`TauCeti.legendreW_succ_succ`: Bonnet's recurrence for $`W`, in characteristic zero.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 14.7.2–14.7.3, <https://dlmf.nist.gov/14.7>.
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., 1927, §15·31, p. 317.
+* NIST Digital Library of Mathematical Functions, 14.7.2–14.7.3, {url}`https://dlmf.nist.gov/14.7`.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., 1927, §15·31, p. 317.
 -/
 
 public section
@@ -52,10 +57,12 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- The polynomial `Wₙ(z) = ∑_{k=0}^{⌊n/2⌋} (2n - 4k + 1)/((2k + 1)(n - k + 1)) P_{n-2k}(z)` of
-DLMF 14.7.3, for which `Q_{n+1} = P_{n+1} Q₀ - Wₙ`, evaluated at `z` in a field `K`; the formula is
-the one of DLMF when `K` has characteristic zero. Here `Pₘ(z)` is the Legendre polynomial, written
-as Mathlib's shifted Legendre polynomial `shiftedLegendre m` evaluated at `(1 - z)/2`. -/
+/-- The polynomial
+$`W_n(z) = \sum_{k=0}^{\lfloor n/2\rfloor} (2n - 4k + 1)/((2k + 1)(n - k + 1)) P_{n-2k}(z)` of DLMF
+14.7.3, for which $`Q_{n+1} = P_{n+1} Q_0 - W_n`, evaluated at {lean}`z` in a field {lean}`K`; the
+formula is the one of DLMF when {lean}`K` has characteristic zero. Here $`P_m(z)` is the Legendre
+polynomial, written as Mathlib's shifted Legendre polynomial {forward_lean}`shiftedLegendre m`
+evaluated at $`(1 - z)/2`. -/
 def legendreW (n : ℕ) (z : K) : K :=
   ∑ k ∈ range (n / 2 + 1), (2 * n - 4 * k + 1 : K) / ((2 * k + 1) * (n - k + 1)) *
     ((shiftedLegendre (n - 2 * k)).map (Int.castRingHom K)).eval ((1 - z) / 2)
@@ -64,12 +71,12 @@ theorem legendreW_def (n : ℕ) (z : K) :
     legendreW n z = ∑ k ∈ range (n / 2 + 1), (2 * n - 4 * k + 1 : K) / ((2 * k + 1) * (n - k + 1)) *
       ((shiftedLegendre (n - 2 * k)).map (Int.castRingHom K)).eval ((1 - z) / 2) := (rfl)
 
-/-- `W₀ = 1`. -/
+/-- $`W_0 = 1`. -/
 @[simp]
 theorem legendreW_zero (z : K) : legendreW 0 z = 1 := by
   simp [legendreW_def, shiftedLegendre_zero]
 
-/-- `W₁(z) = 3z/2`. -/
+/-- $`W_1(z) = 3z/2`. -/
 @[simp]
 theorem legendreW_one (z : K) : legendreW 1 z = 3 / 2 * z := by
   conv_lhs => norm_num [legendreW_def, -shiftedLegendre_one]
@@ -79,8 +86,8 @@ theorem legendreW_one (z : K) : legendreW 1 z = 3 / 2 * z := by
   · have : NeZero (2 : K) := ⟨h2⟩
     rw [Polynomial.legP_one]
 
-/-- `Wₙ` as a sum over all `j ≤ n`: the terms with `n + 1 - j` even vanish, and for `n + 1 - j` odd
-the coefficient of `Pⱼ` is `2 (2j + 1)/((n + 1 - j)(n + j + 2))`. -/
+/-- $`W_n` as a sum over all $`j \le n`: the terms with $`n + 1 - j` even vanish, and for
+$`n + 1 - j` odd the coefficient of $`P_j` is $`2 (2j + 1)/((n + 1 - j)(n + j + 2))`. -/
 theorem legendreW_eq_sum_range [NeZero (2 : K)] (n : ℕ) (z : K) :
     legendreW n z = ∑ j ∈ range (n + 1),
       (1 - (-1) ^ (n + 1 - j)) * (2 * j + 1) / ((n + 1 - j) * (n + j + 2)) *
@@ -116,17 +123,17 @@ theorem legendreW_eq_sum_range [NeZero (2 : K)] (n : ℕ) (z : K) :
         mul_div_mul_left _ _ (NeZero.ne (2 : K))]
       ring
 
-/-- The coefficient `cₙ(j) = (1 - (-1)^{n+1-j})/((n + 1 - j)(n + j + 2))` of `(2j + 1) Pⱼ` in
-`Wₙ = ∑_{j≤n} cₙ(j) (2j + 1) Pⱼ`. -/
+/-- The coefficient $`c_n(j) = (1 - (-1)^{n+1-j})/((n + 1 - j)(n + j + 2))` of $`(2j + 1) P_j` in
+$`W_n = \sum_{j\le n} c_n(j) (2j + 1) P_j`. -/
 private def legendreWCoeff (n j : ℕ) : K :=
   (1 - (-1) ^ (n + 1 - j)) / ((n + 1 - j) * (n + j + 2))
 
-/-- `cₙ(j) = 0` when the truncated difference `n + 1 - j` is even, in particular for `n < j`. -/
+/-- $`c_n(j) = 0` when the truncated difference $`n + 1 - j` is even, in particular for $`n < j`. -/
 private theorem legendreWCoeff_of_even {n j : ℕ} (h : Even (n + 1 - j)) :
     legendreWCoeff (K := K) n j = 0 := by
   rw [legendreWCoeff, h.neg_one_pow, sub_self, zero_div]
 
-/-- `cₙ(j) = 2/(r (2j + r + 1))` when `n + 1 - j = r` is odd. -/
+/-- $`c_n(j) = 2/(r (2j + r + 1))` when $`n + 1 - j = r` is odd. -/
 private theorem legendreWCoeff_of_odd {n j r : ℕ} (hn : n + 1 = j + r) (hr : Odd r) :
     legendreWCoeff n j = 2 / ((r * (2 * j + r + 1) : ℕ) : K) := by
   have hn' : (n : K) + 1 = j + r := by exact_mod_cast congrArg (Nat.cast : ℕ → K) hn
@@ -137,7 +144,7 @@ private theorem legendreWCoeff_of_odd {n j r : ℕ} (hn : n + 1 = j + r) (hr : O
   push_cast
   ring
 
-/-- `Wₙ = ∑_{j<N} cₙ(j) (2j + 1) Pⱼ` for every `N > n`: the terms with `j > n` vanish. -/
+/-- $`W_n = \sum_{j<N} c_n(j) (2j + 1) P_j` for every $`N > n`: the terms with $`j > n` vanish. -/
 private theorem legendreW_eq_sum_legendreWCoeff [NeZero (2 : K)] {n N : ℕ} (hn : n < N) (z : K) :
     legendreW n z = ∑ j ∈ range N, legendreWCoeff n j * (2 * j + 1) *
       ((shiftedLegendre j).map (Int.castRingHom K)).eval ((1 - z) / 2) := by
@@ -148,8 +155,8 @@ private theorem legendreW_eq_sum_legendreWCoeff [NeZero (2 : K)] {n N : ℕ} (hn
   · rw [legendreWCoeff]
     ring
 
-/-- The coefficients `cₙ(j)` of `Wₙ = ∑_{j≤n} cₙ(j) (2j + 1) Pⱼ` satisfy the recurrence
-matching Bonnet's recurrence under `(2j + 1) z Pⱼ = (j + 1) P_{j+1} + j P_{j-1}`. -/
+/-- The coefficients $`c_n(j)` of $`W_n = \sum_{j\le n} c_n(j) (2j + 1) P_j` satisfy the recurrence
+matching Bonnet's recurrence under $`(2j + 1) z P_j = (j + 1) P_{j+1} + j P_{j-1}`. -/
 private theorem legendreWCoeff_rec [CharZero K] (n i : ℕ) :
     ((n : K) + 3) * (legendreWCoeff (n + 2) i * (2 * i + 1)) =
       (2 * n + 5) * (legendreWCoeff (n + 1) (i - 1) * i +
@@ -188,7 +195,7 @@ private theorem legendreWCoeff_rec [CharZero K] (n i : ℕ) :
       · rw [he _ (i + 1 - 1) (by omega)]
         simp
 
-/-- **Bonnet's recurrence for `W`**: `(n + 3) W_{n+2} = (2n + 5) z W_{n+1} - (n + 2) Wₙ`. -/
+/-- *Bonnet's recurrence for $`W`*: $`(n + 3) W_{n+2} = (2n + 5) z W_{n+1} - (n + 2) W_n`. -/
 theorem legendreW_succ_succ [CharZero K] (n : ℕ) (z : K) :
     ((n : K) + 3) * legendreW (n + 2) z =
       (2 * n + 5) * z * legendreW (n + 1) z - ((n : K) + 2) * legendreW n z := by

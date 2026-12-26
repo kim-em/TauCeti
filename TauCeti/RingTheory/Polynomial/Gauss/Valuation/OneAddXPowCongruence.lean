@@ -8,23 +8,28 @@ module
 public import TauCeti.RingTheory.Polynomial.Gauss.Valuation.ResidueField
 import TauCeti.RingTheory.Valuation.GeomSum
 
-/-!
-# Gauss valuations under congruences modulo powers of `1 + X` minus one
+set_option doc.verso true
 
-At radius `v p ≤ r ≤ 1`, a congruence modulo `(1 + X) ^ (p ^ n) - 1`, up to multiplication
-by a power of `1 + X`, preserves Gauss valuations if the quotient has Gauss value at most `1`
-and the reference polynomial has Gauss value greater than `r ^ (n + 1)`.
+/-!
+# Gauss valuations under congruences modulo powers of $`1 + X` minus one
+
+At radius $`v p \le r \le 1`, a congruence modulo $`(1 + X)^{p^n} - 1`, up to multiplication
+by a power of $`1 + X`, preserves Gauss valuations if the quotient has Gauss value at most $`1`
+and the reference polynomial has Gauss value greater than $`r^{n + 1}`.
 For a reference product of an initial polynomial and cleared Euler factors, the constant term of
 the initial polynomial and the weighted leading coefficient of the Euler product give a lower
-bound. If this bound exceeds `(v c) ^ (n + 1)` and the residue field has more than `1 + P.natDegree`
-elements, the bound is achieved or exceeded by `P` at some point on the circle `v x = v c`.
+bound. If this bound exceeds $`(v c)^{n + 1}` and the residue field has more than $`1 + \deg P`
+elements, the bound is achieved or exceeded by $`P` at some point on the circle $`v(x) = v(c)`.
 
-This is the polynomial estimate used in
-`New.Selmer.StickelbergerSystem.exists_point_ellVal_universalChar_le` in
-`grh/src/New/Congruences/Selmer/StickelbergerLine.lean` of [lsernau/grh-lean][short-proof].
-Valuations here are multiplicative, so small errors have small values.
+This is the polynomial estimate used in the source's Stickelberger-system lemma on the existence of
+a point bounding the universal character's valuation in
+[grh/src/New/Congruences/Selmer/StickelbergerLine.lean][StickelbergerLine] of
+[lsernau/grh-lean][short-proof]. Valuations here are multiplicative, so small errors have small
+values.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Congruences/Selmer/StickelbergerLine.lean
+
+[StickelbergerLine]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/StickelbergerLine.lean
 -/
 
 public section
@@ -33,10 +38,10 @@ namespace Valuation
 
 open Polynomial
 
-/-- A congruence modulo `(1 + X)^(p^n) - 1` preserves the Gauss valuation of `Q` if the
-quotient has Gauss valuation at most one and `r^(n+1)`, an upper bound for the value of the
-modulus at radius `v p ≤ r ≤ 1`, is strictly smaller than the value of `Q`. The factor
-`(1 + X)^k` does not affect the value on the unit disc. -/
+/-- A congruence modulo $`(1 + X)^{p^n} - 1` preserves the Gauss valuation of {lean}`Q` if the
+quotient has Gauss valuation at most one and $`r^{n+1}`, an upper bound for the value of the
+modulus at radius $`v p \le r \le 1`, is strictly smaller than the value of {lean}`Q`. The factor
+$`(1 + X)^k` does not affect the value on the unit disc. -/
 theorem gaussValuation_eq_of_one_add_X_pow_congruence {R Γ₀ : Type*} [Ring R]
     [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀) {p : ℕ}
     {r : Γ₀} (hrp : v (p : R) ≤ r) (hr : r ≤ 1) {n k : ℕ} {P Q H : R[X]}
@@ -59,11 +64,11 @@ theorem gaussValuation_eq_of_one_add_X_pow_congruence {R Γ₀ : Type*} [Ring R]
     (by simpa only [Valuation.gauss_apply, hscaled] using hsmall)
   simpa only [Valuation.gauss_apply, hscaled] using h
 
-/-- Suppose `P` is congruent to `(1 + X)^k * (A * B)` modulo `(1 + X)^(p^n) - 1`,
-with the quotient of Gauss value at most `1` at radius `v p ≤ v c ≤ 1`. If the value of
-`A`'s constant coefficient times the weighted value of `B`'s leading coefficient exceeds
-`(v c)^(n+1)` and the residue field has more than `1 + P.natDegree` elements, there is a point
-on the circle `v x = v c` at which `P` has value at least that product. -/
+/-- Suppose {lean}`P` is congruent to $`(1 + X)^k \cdot (A \cdot B)` modulo $`(1 + X)^{p^n} - 1`,
+with the quotient of Gauss value at most $`1` at radius $`v p \le v c \le 1`. If the value of
+{lean}`A`'s constant coefficient times the weighted value of {lean}`B`'s leading coefficient exceeds
+{lean}`(v c)^(n+1)` and the residue field has more than {lean}`1 + P.natDegree` elements, there is a
+point on the circle $`v(x) = v(c)` at which {lean}`P` has value at least that product. -/
 theorem exists_valuation_eval_ge_of_one_add_X_pow_congruence {K Γ₀ : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀) {p : ℕ}
     (c : K) (hcp : v (p : K) ≤ v c) (hc : v c ≤ 1) {n k : ℕ} {P A B H : K[X]}

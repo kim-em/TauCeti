@@ -7,21 +7,27 @@ module
 
 public import TauCeti.RingTheory.PolynomialLaw.Multiplicative
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of polynomial laws
 
-For polynomial laws `f g : M →ₚₗ[R] B` with values in an `R`-algebra `B`, the pointwise
-product `f * g`, computed after every scalar extension as `f(x) g(x)`, is again a polynomial law,
-because base change of an algebra map is multiplicative. Degrees of homogeneity add, and products of
-multiplicative laws on an algebra with values in a commutative algebra are multiplicative.
+For polynomial laws $`f, g` from $`M` to $`B` over $`R` with values in an $`R`-algebra $`B`, the
+pointwise product $`f \cdot g`, computed after every scalar extension as $`f(x) g(x)`, is again a
+polynomial law, because base change of an algebra map is multiplicative. Degrees of homogeneity add,
+and products of multiplicative laws on an algebra with values in a commutative algebra are
+multiplicative.
 
 ## Main declarations
 
-* `PolynomialLaw.instMul`: the pointwise product of laws with values in an algebra, with
-  `mul_toFun'`, `mul_toFun` and `ground_mul`.
-* `PolynomialLaw.IsHomogeneousOfDegree.mul`: degrees of homogeneity add.
-* `PolynomialLaw.IsMultiplicative.mul`: products of multiplicative laws are multiplicative.
+* {forward}`PolynomialLaw.instMul`: the pointwise product of laws with values in an algebra, with
+  {forward (full := PolynomialLaw.mul_toFun')}`mul_toFun'`,
+  {forward (full := PolynomialLaw.mul_toFun)}`mul_toFun` and
+  {forward (full := PolynomialLaw.ground_mul)}`ground_mul`.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.mul`: degrees of homogeneity add.
+* {forward}`PolynomialLaw.IsMultiplicative.mul`: products of multiplicative laws are multiplicative.
 -/
 
 public section
@@ -38,7 +44,7 @@ variable {R : Type u} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M
   {B : Type*} [Semiring B] [Algebra R B]
 
 /-- The pointwise product of two polynomial laws with values in an algebra:
-`(f * g)(x) = f(x) g(x)` after every scalar extension. -/
+$`(f \cdot g)(x) = f(x) g(x)` after every scalar extension. -/
 instance instMul : Mul (M →ₚₗ[R] B) where
   mul f g :=
     { toFun' S _ _ x := f.toFun' S x * g.toFun' S x

@@ -11,39 +11,44 @@ public import TauCeti.RingTheory.PolynomialLaw.Basic
 public import TauCeti.RingTheory.PolynomialLaw.Homogeneous
 public import TauCeti.RingTheory.PolynomialLaw.Multiplicative
 import TauCeti.LinearAlgebra.Matrix.Determinant.AlgebraEndomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant polynomial law
 
-For a commutative ring `A`, the determinant of `n × n` matrices is a polynomial law
-`PolynomialLaw.det n A : Matrix n n A →ₚₗ[A] A`. After scalar extension to a commutative `A`-algebra
-`S`, it is the determinant over `S`, read through the identification
-`S ⊗[A] Matrix n n A ≃ Matrix n n S` (`TauCeti.Algebra.matrixBaseChangeAlgEquiv`). This law is
-homogeneous of degree `card n` and multiplicative, and it is invariant under matrix-algebra
-endomorphisms. Composed with an algebra map `R → Matrix n n A`, it gives the determinant of a
-matrix representation in the sense of Chenevier (`TauCeti.Determinant.algHomDet`).
+For a commutative ring $`A`, the determinant of $`n \times n` matrices is a polynomial law
+{forward}`PolynomialLaw.det` of $`n` and $`A`, from $`n \times n` matrices over $`A` to $`A`.
+After scalar extension to a commutative $`A`-algebra $`S`, it is the determinant over $`S`, read
+through the identification $`S \otimes_A \operatorname{Matrix}(n, n, A) \simeq
+\operatorname{Matrix}(n, n, S)` ({name}`TauCeti.Algebra.matrixBaseChangeAlgEquiv`). This law is
+homogeneous of degree $`\operatorname{card}(n)` and multiplicative, and it is invariant under
+matrix-algebra endomorphisms. Composed with an algebra map $`R \to \operatorname{Matrix}(n, n, A)`,
+it gives the determinant of a matrix representation in the sense of Chenevier
+({name (scope := "TauCeti.RingTheory.PolynomialLaw.Determinant")}`TauCeti.Determinant.algHomDet`).
 
 ## Main declarations
 
-* `PolynomialLaw.det`: the determinant of `n × n` matrices as a polynomial law.
-* `PolynomialLaw.det_toFun`, `PolynomialLaw.ground_det`: after scalar extension to a commutative
-  ring `S`, it is the determinant over `S`; its ground map is `Matrix.det`.
-* `PolynomialLaw.det_toFun_eq_leibniz`: after scalar extension to any commutative `A`-algebra `S`,
-  it is the Leibniz formula with the signs acting through `A`.
-* `PolynomialLaw.isHomogeneousOfDegree_det`, `PolynomialLaw.isMultiplicative_det`: it is
-  homogeneous of degree `card n` and multiplicative.
-* `AlgHom.det_comp_toPolynomialLaw`: it is invariant under matrix-algebra endomorphisms,
-  by `TauCeti.det_apply_matrix` after scalar extension.
-* `AlgEquiv.det_comp_toPolynomialLaw`: the corresponding simplification for matrix-algebra
-  automorphisms.
+* {forward}`PolynomialLaw.det`: the determinant of $`n \times n` matrices as a polynomial law.
+* {forward}`PolynomialLaw.det_toFun`, {forward}`PolynomialLaw.ground_det`: after scalar extension
+  to a commutative ring $`S`, it is the determinant over $`S`; its ground map is {name}`Matrix.det`.
+* {forward}`PolynomialLaw.det_toFun_eq_leibniz`: after scalar extension to any commutative
+  $`A`-algebra $`S`, it is the Leibniz formula with the signs acting through $`A`.
+* {forward}`PolynomialLaw.isHomogeneousOfDegree_det`, {forward}`PolynomialLaw.isMultiplicative_det`:
+  it is homogeneous of degree $`\operatorname{card}(n)` and multiplicative.
+* {forward}`AlgHom.det_comp_toPolynomialLaw`: it is invariant under matrix-algebra endomorphisms,
+  by {name}`TauCeti.det_apply_matrix` after scalar extension.
+* {forward}`AlgEquiv.det_comp_toPolynomialLaw`: the corresponding simplification for
+  matrix-algebra automorphisms.
 
 ## Implementation notes
 
-A polynomial law has a component at every commutative `A`-algebra `S`, but `Matrix.det` needs `S`
-to be a ring. Since `A` is a ring, every commutative `A`-algebra is one, so the component is given
-by the Leibniz formula with the signs acting through `A`; on commutative rings this is
-`Matrix.det`, and multiplicativity is checked on `S` with the ring structure induced by
-`algebraMap A S`.
+A polynomial law has a component at every commutative $`A`-algebra $`S`, but {name}`Matrix.det`
+needs $`S` to be a ring. Since $`A` is a ring, every commutative $`A`-algebra is one, so the
+component is given by the Leibniz formula with the signs acting through $`A`; on commutative rings
+this is {name}`Matrix.det`, and multiplicativity is checked on $`S` with the ring structure induced
+by {name}`algebraMap` from $`A` to $`S`.
 
 ## References
 
@@ -65,8 +70,8 @@ section Leibniz
 
 variable {n} {S S' : Type*} [CommSemiring S] [Algebra A S] [CommSemiring S'] [Algebra A S']
 
-/-- The Leibniz formula `∑_σ sign σ ∏ᵢ M (σ i) i` for a matrix over a commutative `A`-algebra, with
-the signs acting through `A`. -/
+/-- The Leibniz formula $`\sum_\sigma \operatorname{sign}(\sigma) \prod_i M(\sigma(i), i)` for a
+matrix over a commutative {lean}`A`-algebra, with the signs acting through {lean}`A`. -/
 private def leibniz (M : Matrix n n S) : S :=
   ∑ σ : Perm n, ((Perm.sign σ : ℤ) : A) • ∏ i, M (σ i) i
 
@@ -95,9 +100,9 @@ private theorem leibniz_mul (M N : Matrix n n S) :
 
 end Leibniz
 
-/-- The determinant of `n × n` matrices over `A`, as a polynomial law. After scalar extension to a
-commutative `A`-algebra `S`, it is the determinant of the corresponding matrix over `S`
-(`PolynomialLaw.det_toFun`). -/
+/-- The determinant of $`n \times n` matrices over {lean}`A`, as a polynomial law. After scalar
+extension to a commutative {lean}`A`-algebra $`S`, it is the determinant of the corresponding matrix
+over $`S` ({forward}`PolynomialLaw.det_toFun`). -/
 def det : Matrix n n A →ₚₗ[A] A where
   toFun' S _ _ x :=
     (Algebra.TensorProduct.rid A S S).symm (leibniz A (matrixBaseChangeAlgEquiv A S n x))
@@ -111,9 +116,9 @@ private theorem det_toFun'_def (S : Type u) [CommSemiring S] [Algebra A S]
     (det n A).toFun' S x = leibniz A (matrixBaseChangeAlgEquiv A S n x) ⊗ₜ 1 :=
   (rfl)
 
-/-- After scalar extension to any commutative `A`-algebra `S`, the determinant law is given by the
-Leibniz formula for the corresponding matrix over `S`, with the signs acting through `A`. Over a
-commutative ring this is `PolynomialLaw.det_toFun`. -/
+/-- After scalar extension to any commutative {lean}`A`-algebra {lean}`S`, the determinant law is
+given by the Leibniz formula for the corresponding matrix over {lean}`S`, with the signs acting
+through {lean}`A`. Over a commutative ring this is {forward}`PolynomialLaw.det_toFun`. -/
 theorem det_toFun_eq_leibniz (S : Type*) [CommSemiring S] [Algebra A S]
     (x : S ⊗[A] Matrix n n A) :
     (det n A).toFun S x = (∑ σ : Perm n,
@@ -122,8 +127,8 @@ theorem det_toFun_eq_leibniz (S : Type*) [CommSemiring S] [Algebra A S]
   rw [← isCompat_apply, ← toFun'_eq_toFun, det_toFun'_def]
   simp [matrixBaseChangeAlgEquiv_rTensor, leibniz]
 
-/-- After scalar extension to a commutative ring `S`, the determinant law is the determinant of the
-corresponding matrix over `S`. -/
+/-- After scalar extension to a commutative ring {lean}`S`, the determinant law is the determinant
+of the corresponding matrix over {lean}`S`. -/
 @[simp]
 theorem det_toFun (S : Type*) [CommRing S] [Algebra A S] (x : S ⊗[A] Matrix n n A) :
     (det n A).toFun S x = (matrixBaseChangeAlgEquiv A S n x).det ⊗ₜ 1 := by
@@ -136,7 +141,8 @@ theorem ground_det : (det n A).ground = Matrix.det := by
   ext M
   simp [ground_apply]
 
-/-- The determinant law of `n × n` matrices is homogeneous of degree `card n`. -/
+/-- The determinant law of $`n \times n` matrices is homogeneous of degree $`\operatorname{card} n`.
+-/
 theorem isHomogeneousOfDegree_det : (det n A).IsHomogeneousOfDegree (Fintype.card n) :=
   isHomogeneousOfDegree_iff.mpr fun S _ _ s x ↦ by
     rw [det_toFun'_def, det_toFun'_def, map_smul, leibniz_smul, ← smul_eq_mul, smul_tmul']

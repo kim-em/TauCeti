@@ -10,16 +10,18 @@ public import TauCeti.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Exact.Basic
 import Mathlib.Algebra.Polynomial.Basis
 
+set_option doc.verso true
+
 /-!
 # Projectivity under a monic annihilator
 
-Let `A` be a possibly noncommutative ring. An `A[X]`-module annihilated by a monic polynomial
-with central coefficients is projective over `A` if it has a projective resolution of length
-at most one over `A[X]`. This descent criterion is used for projectivity of cyclotomic
+Let $`A` be a possibly noncommutative ring. An $`A[X]`-module annihilated by a monic polynomial
+with central coefficients is projective over $`A` if it has a projective resolution of length
+at most one over $`A[X]`. This descent criterion is used for projectivity of cyclotomic
 induction bimodules.
 
-Monic division splits multiplication by the annihilator over `A`. The splitting passes to
-projective `A[X]`-modules, and turns the first map of the resolution into an `A`-split
+Monic division splits multiplication by the annihilator over $`A`. The splitting passes to
+projective $`A[X]`-modules, and turns the first map of the resolution into an $`A`-split
 injection. No finiteness hypothesis or grading is needed.
 
 ## References
@@ -41,9 +43,9 @@ variable {A M P₀ P₁ : Type*} [Ring A]
   [AddCommGroup P₀] [Module A[X] P₀] [Module A P₀] [IsScalarTower A A[X] P₀]
   [AddCommGroup P₁] [Module A[X] P₁] [Module A P₁] [IsScalarTower A A[X] P₁]
 
-/-- **Monic-annihilator projectivity descent** (Kang–Kashiwara, Lemma 4.18).
-An `A[X]`-module with a projective resolution of length at most one, annihilated by a
-central monic polynomial, is projective as an `A`-module. The ring `A` may be noncommutative. -/
+/-- *Monic-annihilator projectivity descent* (Kang–Kashiwara, Lemma 4.18). An $`A[X]`-module with a
+projective resolution of length at most one, annihilated by a central monic polynomial, is
+projective as an {lean}`A`-module. The ring {lean}`A` may be noncommutative. -/
 theorem projective_of_monic_annihilator [Module.Projective A[X] P₀] [Module.Projective A[X] P₁]
     (j : P₁ →ₗ[A[X]] P₀) (π : P₀ →ₗ[A[X]] M)
     (hj : Function.Injective j) (hπ : Function.Surjective π) (hex : Function.Exact j π)

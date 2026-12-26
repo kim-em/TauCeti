@@ -11,12 +11,14 @@ import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.RingTheory.AdjoinRoot.Basic
 
+set_option doc.verso true
+
 /-!
 # Orders of irreducible polynomials and their roots
 
 An irreducible polynomial over a field has the order of any root in a nontrivial algebra
-(Lidl and Niederreiter, *Finite Fields*, Theorem 3.3). If `e` is nonzero in the field, this
-identifies the irreducible polynomials of order `e` with the irreducible divisors of `Φₑ`.
+(Lidl and Niederreiter, _Finite Fields_, Theorem 3.3). If $`e` is nonzero in the field, this
+identifies the irreducible polynomials of order $`e` with the irreducible divisors of $`\Phi_e`.
 -/
 
 public section
@@ -39,8 +41,8 @@ theorem order_eq_orderOf_of_aeval_eq_zero {A : Type*} [Ring A] [Nontrivial A] [A
   rw [order_eq_orderOf_root, ← hf.orderOf_eq_orderOf_root hy]
   exact (orderOf_injective (Algebra.adjoin K {x}).val.toMonoidHom Subtype.coe_injective y).symm
 
-/-- If `e` is nonzero in the field, the irreducible polynomials of order `e` are the
-irreducible divisors of the `e`-th cyclotomic polynomial. -/
+/-- If {lean}`e` is nonzero in the field, the irreducible polynomials of order {lean}`e` are the
+irreducible divisors of the {lean}`e`-th cyclotomic polynomial. -/
 theorem order_eq_iff_dvd_cyclotomic (hf : Irreducible f) {e : ℕ} [NeZero (e : K)] :
     f.order = e ↔ f ∣ cyclotomic e K := by
   have : Fact (Irreducible f) := ⟨hf⟩

@@ -11,76 +11,81 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vieta's formulas for indexed families of roots
 
-Mathlib reads the coefficients of a product of linear factors off the elementary symmetric
-functions of the multiset of its roots (`Multiset.prod_X_sub_C_coeff`). Here the roots are a
-family `x : σ → S` indexed by a finite type and the elementary symmetric functions are the
-values of `MvPolynomial.esymm`: the `k`-th elementary symmetric polynomial at `x` is `(-1) ^ k`
-times the coefficient of `∏ i, (X - C (x i))` in degree `card σ - k`.
+Mathlib reads the coefficients of a product of linear factors off the elementary symmetric functions
+of the multiset of its roots ({name}`Multiset.prod_X_sub_C_coeff`). Here the roots are a family
+$`x : \sigma \to S` indexed by a finite type and the elementary symmetric functions are the values
+of {name}`MvPolynomial.esymm`: the $`k`-th elementary symmetric polynomial at $`x` is $`(-1)^k`
+times the coefficient of $`\prod_i (X - C(x(i)))` in degree $`\operatorname{card} \sigma - k`.
 
-Over a domain, a monic polynomial whose degree is the size of a finite set `s` and whose
-roots, with multiplicity, are the values of `x` on `s` is the product
-`∏ i ∈ s, (X - C (x i))`. When `s` is all of a finite type `σ` this is the product above, so the
-same formula computes its coefficients.
+Over a domain, a monic polynomial whose degree is the size of a finite set $`s` and whose roots,
+with multiplicity, are the values of $`x` on $`s` is the product $`\prod_{i \in s} (X - C(x(i)))`.
+When $`s` is all of a finite type $`\sigma` this is the product above, so the same formula computes
+its coefficients.
 
 ## Main results
 
-* `MvPolynomial.aeval_esymm_eq_coeff_prod_X_sub_C`: the elementary symmetric polynomials at `x`
-  are the signed coefficients of `∏ i, (X - C (x i))`.
-* `MvPolynomial.prod_X_sub_C_coeff`: over `R[Xⱼ : j ∈ σ]`, the coefficient of `T^k` in
-  `∏ⱼ (T - Xⱼ)` is `(-1)^(|σ| - k) e_{|σ| - k}`; its constant coefficient is `(-1)^|σ| ∏ⱼ Xⱼ`
-  (`MvPolynomial.prod_X_sub_C_coeff_zero`).
-* `Polynomial.eq_prod_X_sub_C_of_monic_of_roots_eq`: a monic polynomial whose roots are listed by
-  `x` on a finite set `s` is the product of the linear factors `X - C (x i)` over `s`.
-* `Polynomial.eq_prod_X_sub_C_of_monic_of_isRoot`: the same when the values of `x` on `s` are
-  distinct roots, as many as the degree.
-* `Polynomial.coeff_reverse_eq_esymm_roots_of_card`: for a polynomial with as many roots as its
-  degree, the coefficient `a_k` of `X^(n-k)`, extended by `0` for `k > n`, is
-  `a₀ (-1)ᵏ e_k(roots)`.
+* {forward}`MvPolynomial.aeval_esymm_eq_coeff_prod_X_sub_C`: the elementary symmetric polynomials at
+  $`x` are the signed coefficients of $`\prod_i (X - C(x(i)))`.
+* {forward}`MvPolynomial.prod_X_sub_C_coeff`: over $`R[X_j : j \in \sigma]`, the coefficient of
+  $`T^k` in $`\prod_j (T - X_j)` is $`(-1)^{|\sigma| - k} e_{|\sigma| - k}`; its constant
+  coefficient is $`(-1)^{|\sigma|} \prod_j X_j` ({forward}`MvPolynomial.prod_X_sub_C_coeff_zero`).
+* {forward}`Polynomial.eq_prod_X_sub_C_of_monic_of_roots_eq`: a monic polynomial whose roots are
+  listed by $`x` on a finite set $`s` is the product of the linear factors $`X - C(x(i))` over $`s`.
+* {forward}`Polynomial.eq_prod_X_sub_C_of_monic_of_isRoot`: the same when the values of $`x` on $`s`
+  are distinct roots, as many as the degree.
+* {forward}`Polynomial.coeff_reverse_eq_esymm_roots_of_card`: for a polynomial with as many roots as
+  its degree, the coefficient $`a_k` of $`X^{n-k}`, extended by $`0` for $`k > n`, is
+  $`a_0 (-1)^k e_k(\operatorname{roots})`.
 
-Evaluated at a point `v`, the product `P(v) = ∏_{w ∈ s} (v - w)` of a multiset `s` of `m` elements
-is `vᵐ + ∑_{j=1}^{m} (-1)ʲ e_j(s) v^(m-j)`, its derivative is
-`P'(v) = ∑_{w ∈ s} ∏_{u ∈ s ∖ w} (v - u)`, and at a root `v ∈ s` this is
-`P'(v) = ∏_{w ∈ s ∖ v} (v - w)`. Two further identities express a combination of the coefficients
-of `P` with the weights `(-1)^(j-1) v^(m-j)` through `P(v)` and the Lagrange products
-`∏_{u ∈ s ∖ w} (v - u)`, the first being Euler's identity
-`∑ (-1)^(j-1) j e_j(s) v^(m-j) = v P'(v) - m P(v)`. This is how first-order equations for the
-coefficients of `P` become equations for `P` along a curve, and, at a root, for its simple roots.
+Evaluated at a point $`v`, the product $`P(v) = \prod_{w \in s} (v - w)` of a multiset $`s` of $`m`
+elements is $`v^m + \sum_{j=1}^m (-1)^j e_j(s) v^{m-j}`, its derivative is
+$`P'(v) = \sum_{w \in s} \prod_{u \in s \setminus w} (v - u)`, and at a root $`v \in s` this is
+$`P'(v) = \prod_{w \in s \setminus v} (v - w)`. Two further identities express a combination of the
+coefficients of $`P` with the weights $`(-1)^{j-1} v^{m-j}` through $`P(v)` and the Lagrange
+products $`\prod_{u \in s \setminus w} (v - u)`, the first being Euler's identity
+$`\sum (-1)^{j-1} j e_j(s) v^{m-j} = v P'(v) - m P(v)`. This is how first-order equations for the
+coefficients of $`P` become equations for $`P` along a curve, and, at a root, for its simple roots.
 
-* `Multiset.prod_map_sub_eq_pow_add_sum_esymm`: `∏_{w ∈ s} (v - w) = vᵐ + ∑ (-1)ʲ e_j(s) v^(m-j)`.
-* `Multiset.pow_add_sum_eq_prod_map_sub`: if `c_j = e_j(s)` for `1 ≤ j ≤ m`, then
-  `vᵐ + ∑ (-1)ʲ c_j v^(m-j) = ∏_{w ∈ s} (v - w)`.
-* `Multiset.prod_map_sub_eq_zero_iff`: over a domain, `v` is a root of `∏_{w ∈ s} (W - w)` exactly
-  when `v ∈ s`.
-* `Multiset.mem_of_pow_add_sum_eq_zero`: over a domain, a root of `Wᵐ + ∑ (-1)ʲ c_j W^(m-j)` with
-  `c_j = e_j(s)` lies in `s`.
-* `Multiset.eq_zero_of_mem_of_forall_esymm_eq_zero`: over a reduced ring, a multiset whose
+* {forward}`Multiset.prod_map_sub_eq_pow_add_sum_esymm`:
+  $`\prod_{w \in s} (v - w) = v^m + \sum (-1)^j e_j(s) v^{m-j}`.
+* {forward}`Multiset.pow_add_sum_eq_prod_map_sub`: if $`c_j = e_j(s)` for $`1 \le j \le m`, then
+  $`v^m + \sum (-1)^j c_j v^{m-j} = \prod_{w \in s} (v - w)`.
+* {forward}`Multiset.prod_map_sub_eq_zero_iff`: over a domain, $`v` is a root of
+  $`\prod_{w \in s} (W - w)` exactly when $`v \in s`.
+* {forward}`Multiset.mem_of_pow_add_sum_eq_zero`: over a domain, a root of
+  $`W^m + \sum (-1)^j c_j W^{m-j}` with $`c_j = e_j(s)` lies in $`s`.
+* {forward}`Multiset.eq_zero_of_mem_of_forall_esymm_eq_zero`: over a reduced ring, a multiset whose
   elementary symmetric functions of positive degree vanish consists of zeros.
-* `Multiset.eval_derivative_prod_X_sub_C_eq_sum_esymm`: the derivative of the polynomial
-  `∏_{w ∈ s} (X - w)` at `v` is `m v^(m-1) + ∑ (-1)ʲ (m - j) e_j(s) v^(m-j-1)`.
-* `Multiset.sum_map_prod_map_sub_erase_eq_sum_esymm`: the derivative in product form,
-  `∑_{w ∈ s} ∏_{u ∈ s ∖ w} (v - u) = m v^(m-1) + ∑ (-1)ʲ (m - j) e_j(s) v^(m-j-1)`.
-* `Multiset.prod_map_sub_erase_eq_sum_esymm`: the derivative at a root,
-  `∏_{w ∈ s ∖ v} (v - w) = m v^(m-1) + ∑ (-1)ʲ (m - j) e_j(s) v^(m-j-1)`.
-* `Multiset.mul_pow_add_sum_eq_prod_map_sub_erase`: the same with `c_j = e_j(s)`,
-  `m v^(m-1) + ∑ (-1)ʲ (m - j) c_j v^(m-j-1) = ∏_{w ∈ s ∖ v} (v - w)`.
-* `Multiset.sum_map_prod_map_sub_erase_of_mem`: at a root, the two forms of the derivative agree,
-  `∑_{w ∈ s} ∏_{u ∈ s ∖ w} (v - u) = ∏_{u ∈ s ∖ v} (v - u)`.
-* `Multiset.prod_map_sub_erase_ne_zero`: it is nonzero at a simple root of a multiset over a
-  domain.
-* `Multiset.sum_mul_esymm_eq_mul_sum_sub_mul_prod`: Euler's identity,
-  `∑ (-1)^(j-1) v^(m-j) j e_j(s) = v P'(v) - m P(v)`.
-* `Multiset.sum_mul_sum_map_mul_esymm_erase_eq_sum_map`: for any weights `f`,
-  `∑ (-1)^(j-1) v^(m-j) ∑_{w ∈ s} f(w) e_{j-1}(s ∖ w) = ∑_{w ∈ s} f(w) ∏_{u ∈ s ∖ w} (v - u)`.
-* `Multiset.sum_map_mul_prod_map_sub_erase`: at a root `v ∈ s`, such a weighted sum is
-  `f(v) ∏_{u ∈ s ∖ v} (v - u)`.
+* {forward}`Multiset.eval_derivative_prod_X_sub_C_eq_sum_esymm`: the derivative of the polynomial
+  $`\prod_{w \in s} (X - w)` at $`v` is $`m v^{m-1} + \sum (-1)^j (m - j) e_j(s) v^{m-j-1}`.
+* {forward}`Multiset.sum_map_prod_map_sub_erase_eq_sum_esymm`: the derivative in product form,
+  $`\sum_{w \in s} \prod_{u \in s \setminus w} (v - u) = m v^{m-1} + \sum (-1)^j (m - j) e_j(s) v^{m-j-1}`.
+* {forward}`Multiset.prod_map_sub_erase_eq_sum_esymm`: the derivative at a root,
+  $`\prod_{w \in s \setminus v} (v - w) = m v^{m-1} + \sum (-1)^j (m - j) e_j(s) v^{m-j-1}`.
+* {forward}`Multiset.mul_pow_add_sum_eq_prod_map_sub_erase`: the same with $`c_j = e_j(s)`,
+  $`m v^{m-1} + \sum (-1)^j (m - j) c_j v^{m-j-1} = \prod_{w \in s \setminus v} (v - w)`.
+* {forward}`Multiset.sum_map_prod_map_sub_erase_of_mem`: at a root, the two forms of the derivative
+  agree,
+  $`\sum_{w \in s} \prod_{u \in s \setminus w} (v - u) = \prod_{u \in s \setminus v} (v - u)`.
+* {forward}`Multiset.prod_map_sub_erase_ne_zero`: it is nonzero at a simple root of a multiset over
+  a domain.
+* {forward}`Multiset.sum_mul_esymm_eq_mul_sum_sub_mul_prod`: Euler's identity,
+  $`\sum (-1)^{j-1} v^{m-j} j e_j(s) = v P'(v) - m P(v)`.
+* {forward}`Multiset.sum_mul_sum_map_mul_esymm_erase_eq_sum_map`: for any weights $`f`,
+  $`\sum (-1)^{j-1} v^{m-j} \sum_{w \in s} f(w) e_{j-1}(s \setminus w) = \sum_{w \in s} f(w) \prod_{u \in s \setminus w} (v - u)`.
+* {forward}`Multiset.sum_map_mul_prod_map_sub_erase`: at a root $`v \in s`, such a weighted sum is
+  $`f(v) \prod_{u \in s \setminus v} (v - u)`.
 
-The weighted sums `∑_{w ∈ s} f(w) e_k(s ∖ w)` change in a simple way when an element `a` is
-adjoined to `s`: the new term `f(a) e_k(s)` appears, and every old term gains
-`a f(w) e_{k-1}(s ∖ w)` (`Multiset.sum_map_mul_esymm_erase_cons`).
+The weighted sums $`\sum_{w \in s} f(w) e_k(s \setminus w)` change in a simple way when an element
+$`a` is adjoined to $`s`: the new term $`f(a) e_k(s)` appears, and every old term gains
+$`a f(w) e_{k-1}(s \setminus w)` ({forward}`Multiset.sum_map_mul_esymm_erase_cons`).
 -/
 
 public section
@@ -89,9 +94,9 @@ namespace MvPolynomial
 
 variable {σ R S : Type*} [Fintype σ] [CommSemiring R] [CommRing S] [Algebra R S]
 
-/-- **Vieta's formulas for an indexed family of roots**: the `k`-th elementary symmetric
-polynomial, evaluated at `x : σ → S`, is `(-1) ^ k` times the coefficient of the monic polynomial
-`∏ i, (X - C (x i))` in degree `card σ - k`. -/
+/-- *Vieta's formulas for an indexed family of roots*: the {lean}`k`-th elementary symmetric
+polynomial, evaluated at $`x : \sigma \to S`, is $`(-1)^k` times the coefficient of the monic
+polynomial $`\prod_i (X - C(x(i)))` in degree $`\operatorname{card} \sigma - k`. -/
 theorem aeval_esymm_eq_coeff_prod_X_sub_C (x : σ → S) {k : ℕ} (hk : k ≤ Fintype.card σ) :
     aeval x (esymm σ R k) =
       (-1) ^ k * (∏ i, (Polynomial.X - Polynomial.C (x i))).coeff (Fintype.card σ - k) := by
@@ -106,8 +111,8 @@ namespace MvPolynomial
 
 variable (R σ : Type*) [CommRing R] [Fintype σ]
 
-/-- **Vieta's formulas** for `MvPolynomial`: for `k ≤ |σ|`, the coefficient of `T^k` in
-`∏ⱼ (T - Xⱼ)` is `(-1)^(|σ| - k) e_{|σ| - k}`. -/
+/-- *Vieta's formulas* for {name}`MvPolynomial`: for $`k \le |\sigma|`, the coefficient of $`T^k` in
+$`\prod_j (T - X_j)` is $`(-1)^{|\sigma| - k} e_{|\sigma| - k}`. -/
 theorem prod_X_sub_C_coeff {k : ℕ} (hk : k ≤ Fintype.card σ) :
     (∏ j : σ, (Polynomial.X - Polynomial.C (X j : MvPolynomial σ R))).coeff k =
       (-1) ^ (Fintype.card σ - k) * esymm σ R (Fintype.card σ - k) := by
@@ -117,7 +122,7 @@ theorem prod_X_sub_C_coeff {k : ℕ} (hk : k ≤ Fintype.card σ) :
     Finset.card_univ] at h
   rw [esymm_eq_multiset_esymm, Finset.prod_eq_multiset_prod, ← h]
 
-/-- The constant coefficient of `∏ⱼ (T - Xⱼ)` is `(-1)^|σ| ∏ⱼ Xⱼ`. -/
+/-- The constant coefficient of $`\prod_j (T - X_j)` is $`(-1)^{|\sigma|} \prod_j X_j`. -/
 theorem prod_X_sub_C_coeff_zero :
     (∏ j : σ, (Polynomial.X - Polynomial.C (X j : MvPolynomial σ R))).coeff 0 =
       (-1) ^ Fintype.card σ * ∏ j : σ, X j := by
@@ -130,16 +135,18 @@ namespace Polynomial
 
 variable {σ R : Type*} [CommRing R] [IsDomain R]
 
-/-- A monic polynomial of degree `s.card` whose roots, with multiplicity, are listed by `x` on the
-finite set `s` is the product of the linear factors `X - C (x i)` over `s`. -/
+/-- A monic polynomial of degree {lean}`s.card` whose roots, with multiplicity, are listed by
+{lean}`x` on the finite set {lean}`s` is the product of the linear factors $`X - C(x(i))` over
+{lean}`s`. -/
 theorem eq_prod_X_sub_C_of_monic_of_roots_eq {f : R[X]} {s : Finset σ} {x : σ → R}
     (hf : f.Monic) (hdeg : f.natDegree = s.card) (hroots : f.roots = s.val.map x) :
     f = ∏ i ∈ s, (X - C (x i)) := by
   rw [← prod_multiset_X_sub_C_of_monic_of_roots_card_eq hf (by simp [hroots, hdeg]), hroots,
     Multiset.map_map, Function.comp_def, Finset.prod_map_val]
 
-/-- A monic polynomial of degree `s.card` with `s.card` distinct roots, listed by `x` on the finite
-set `s`, is the product of the linear factors `X - C (x i)` over `s`. -/
+/-- A monic polynomial of degree {lean}`s.card` with {lean}`s.card` distinct roots, listed by
+{lean}`x` on the finite set {lean}`s`, is the product of the linear factors $`X - C(x(i))` over
+{lean}`s`. -/
 theorem eq_prod_X_sub_C_of_monic_of_isRoot {f : R[X]} {s : Finset σ} {x : σ → R}
     (hf : f.Monic) (hdeg : f.natDegree = s.card) (hx : Set.InjOn x s)
     (hroot : ∀ i ∈ s, f.IsRoot (x i)) : f = ∏ i ∈ s, (X - C (x i)) := by
@@ -149,9 +156,10 @@ theorem eq_prod_X_sub_C_of_monic_of_isRoot {f : R[X]} {s : Finset σ} {x : σ �
     exact (mem_roots hf.ne_zero).mpr (hroot i hi)
   · simpa [hdeg] using card_roots' f
 
-/-- **Vieta's formulas, indexed from the leading term.** If `p = a₀ Xⁿ + a₁ Xⁿ⁻¹ + ⋯ + aₙ` has
-`n` roots with multiplicity, then for every `k` the coefficient `a_k = p.reverse.coeff k` (which is
-`0` for `k > n`) is `a₀ * (-1) ^ k * e_k(roots p)`. -/
+/-- *Vieta's formulas, indexed from the leading term.* If
+$`p = a_0 X^n + a_1 X^{n-1} + \cdots + a_n` has $`n` roots with multiplicity, then for every
+{lean}`k` the coefficient $`a_k =` {lean}`p.reverse.coeff k` (which is $`0` for $`k > n`) is
+$`a_0 \cdot (-1)^k \cdot e_k(\operatorname{roots}(p))`. -/
 theorem coeff_reverse_eq_esymm_roots_of_card {p : R[X]}
     (hroots : Multiset.card p.roots = p.natDegree) (k : ℕ) :
     p.reverse.coeff k = p.leadingCoeff * (-1) ^ k * p.roots.esymm k := by
@@ -167,8 +175,8 @@ namespace Multiset
 
 variable {R : Type*} [CommRing R] {s : Multiset R} {v : R} {m : ℕ}
 
-/-- **Vieta's formula, evaluated.** `∏_{w ∈ s} (v - w) = ∑_{i=0}^{m} (-1)ⁱ eᵢ(s) v^(m-i)`, where
-`m` is the cardinality of `s`. -/
+/-- *Vieta's formula, evaluated.* $`\prod_{w \in s} (v - w) = \sum_{i=0}^m (-1)^i e_i(s) v^{m-i}`,
+where $`m` is the cardinality of {lean}`s`. -/
 theorem prod_map_sub_eq_sum_esymm (s : Multiset R) (v : R) :
     (s.map fun w ↦ v - w).prod =
       ∑ i ∈ Finset.range (card s + 1), (-1) ^ i * s.esymm i * v ^ (card s - i) := by
@@ -179,37 +187,39 @@ theorem prod_map_sub_eq_sum_esymm (s : Multiset R) (v : R) :
   rw [h]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **Vieta's formula, evaluated**, with the leading term separated:
-`∏_{w ∈ s} (v - w) = vᵐ + ∑_{j=1}^{m} (-1)ʲ e_j(s) v^(m-j)` for a multiset of `m` elements. -/
+/-- *Vieta's formula, evaluated*, with the leading term separated:
+$`\prod_{w \in s} (v - w) = v^m + \sum_{j=1}^m (-1)^j e_j(s) v^{m-j}` for a multiset of {lean}`m`
+elements. -/
 theorem prod_map_sub_eq_pow_add_sum_esymm (hs : card s = m) (v : R) :
     (s.map fun w ↦ v - w).prod =
       v ^ m + ∑ j ∈ Finset.Icc 1 m, (-1) ^ j * s.esymm j * v ^ (m - j) := by
   rw [prod_map_sub_eq_sum_esymm, hs, Finset.sum_range_succ', Finset.sum_Icc_one_eq_sum_range]
   simp [add_comm]
 
-/-- If `c_j = e_j(s)` for `1 ≤ j ≤ m`, where `s` has `m` elements, then
-`vᵐ + ∑_{j=1}^{m} (-1)ʲ c_j v^(m-j) = ∏_{w ∈ s} (v - w)`: a polynomial whose coefficients are
-the elementary symmetric functions of `s` is the product of its linear factors. -/
+/-- If $`c_j = e_j(s)` for $`1 \le j \le m`, where {lean}`s` has {lean}`m` elements, then
+$`v^m + \sum_{j=1}^m (-1)^j c_j v^{m-j} = \prod_{w \in s} (v - w)`: a polynomial whose coefficients
+are the elementary symmetric functions of {lean}`s` is the product of its linear factors. -/
 theorem pow_add_sum_eq_prod_map_sub (hs : card s = m) {c : ℕ → R}
     (hc : ∀ j ∈ Finset.Icc 1 m, c j = s.esymm j) (v : R) :
     v ^ m + ∑ j ∈ Finset.Icc 1 m, (-1) ^ j * c j * v ^ (m - j) = (s.map fun w ↦ v - w).prod := by
   rw [prod_map_sub_eq_pow_add_sum_esymm hs]
   exact congrArg _ (Finset.sum_congr rfl fun j hj ↦ by rw [hc j hj])
 
-/-- Over a domain, `v` is a root of `∏_{w ∈ s} (W - w)` exactly when `v ∈ s`. -/
+/-- Over a domain, {lean}`v` is a root of $`\prod_{w \in s} (W - w)` exactly when $`v \in s`. -/
 theorem prod_map_sub_eq_zero_iff [IsDomain R] : (s.map fun w ↦ v - w).prod = 0 ↔ v ∈ s := by
   simp [prod_eq_zero_iff, sub_eq_zero]
 
-/-- Over a domain, a root `v` of `Wᵐ + ∑_{j=1}^{m} (-1)ʲ c_j W^(m-j)`, where `c_j = e_j(s)` for
-`1 ≤ j ≤ m` and `s` has `m` elements, lies in `s`. -/
+/-- Over a domain, a root {lean}`v` of $`W^m + \sum_{j=1}^m (-1)^j c_j W^{m-j}`, where
+$`c_j = e_j(s)` for $`1 \le j \le m` and {lean}`s` has {lean}`m` elements, lies in {lean}`s`. -/
 theorem mem_of_pow_add_sum_eq_zero [IsDomain R] (hs : card s = m) {c : ℕ → R}
     (hc : ∀ j ∈ Finset.Icc 1 m, c j = s.esymm j)
     (h : v ^ m + ∑ j ∈ Finset.Icc 1 m, (-1) ^ j * c j * v ^ (m - j) = 0) : v ∈ s := by
   rw [pow_add_sum_eq_prod_map_sub hs hc] at h
   exact prod_map_sub_eq_zero_iff.1 h
 
-/-- Over a reduced ring, if the elementary symmetric functions of positive degree of `s` vanish,
-then every element of `s` is `0`: it is a root of `∏_{w ∈ s} (W - w) = Wᵐ`. -/
+/-- Over a reduced ring, if the elementary symmetric functions of positive degree of {lean}`s`
+vanish, then every element of {lean}`s` is $`0`: it is a root of $`\prod_{w \in s} (W - w) = W^m`.
+-/
 theorem eq_zero_of_mem_of_forall_esymm_eq_zero [IsReduced R] (h : ∀ j, j ≠ 0 → s.esymm j = 0)
     (hv : v ∈ s) : v = 0 := by
   have hP := prod_map_sub_eq_pow_add_sum_esymm (s := s) rfl v
@@ -218,8 +228,8 @@ theorem eq_zero_of_mem_of_forall_esymm_eq_zero [IsReduced R] (h : ∀ j, j ≠ 0
     add_zero] at hP
   exact IsNilpotent.eq_zero ⟨_, hP.symm⟩
 
-/-- The derivative of `∏_{w ∈ s} (W - w)` at `W = v`, read off the coefficients
-`(-1)ʲ e_j(s)` of the product. -/
+/-- The derivative of $`\prod_{w \in s} (W - w)` at $`W = v`, read off the coefficients
+$`(-1)^j e_j(s)` of the product. -/
 theorem eval_derivative_prod_X_sub_C_eq_sum_esymm (hs : card s = m) (v : R) :
     Polynomial.eval v (Polynomial.derivative (s.map fun a ↦ Polynomial.X - Polynomial.C a).prod) =
       m * v ^ (m - 1) +
@@ -239,9 +249,9 @@ theorem eval_derivative_prod_X_sub_C_eq_sum_esymm (hs : card s = m) (v : R) :
 
 variable [DecidableEq R]
 
-/-- **The derivative at a root.** If `v ∈ s` and `s` has `m` elements, the derivative
-`m v^(m-1) + ∑_{j=1}^{m} (-1)ʲ (m - j) e_j(s) v^(m-j-1)` of `∏_{w ∈ s} (W - w)` at `W = v` is
-`∏_{w ∈ s ∖ v} (v - w)`. -/
+/-- *The derivative at a root.* If $`v \in s` and {lean}`s` has {lean}`m` elements, the derivative
+$`m v^{m-1} + \sum_{j=1}^m (-1)^j (m - j) e_j(s) v^{m-j-1}` of $`\prod_{w \in s} (W - w)` at
+$`W = v` is $`\prod_{w \in s \setminus v} (v - w)`. -/
 theorem prod_map_sub_erase_eq_sum_esymm (hs : card s = m) (hv : v ∈ s) :
     ((s.erase v).map fun w ↦ v - w).prod =
       m * v ^ (m - 1) +
@@ -249,9 +259,9 @@ theorem prod_map_sub_erase_eq_sum_esymm (hs : card s = m) (hv : v ∈ s) :
   rw [← Polynomial.eval_multiset_prod_X_sub_C_derivative hv,
     eval_derivative_prod_X_sub_C_eq_sum_esymm hs]
 
-/-- If `c_j = e_j(s)` for `1 ≤ j ≤ m`, where `s` has `m` elements, and `v ∈ s`, the derivative
-`m v^(m-1) + ∑_{j=1}^{m} (-1)ʲ (m - j) c_j v^(m-j-1)` of `Wᵐ + ∑_{j=1}^{m} (-1)ʲ c_j W^(m-j)` at
-`W = v` is `∏_{w ∈ s ∖ v} (v - w)`. -/
+/-- If $`c_j = e_j(s)` for $`1 \le j \le m`, where {lean}`s` has {lean}`m` elements, and $`v \in s`,
+the derivative $`m v^{m-1} + \sum_{j=1}^m (-1)^j (m - j) c_j v^{m-j-1}` of
+$`W^m + \sum_{j=1}^m (-1)^j c_j W^{m-j}` at $`W = v` is $`\prod_{w \in s \setminus v} (v - w)`. -/
 theorem mul_pow_add_sum_eq_prod_map_sub_erase (hs : card s = m) {c : ℕ → R}
     (hc : ∀ j ∈ Finset.Icc 1 m, c j = s.esymm j) (hv : v ∈ s) :
     m * v ^ (m - 1) + ∑ j ∈ Finset.Icc 1 m, (-1) ^ j * c j * ((m - j : ℕ) * v ^ (m - j - 1)) =
@@ -259,9 +269,9 @@ theorem mul_pow_add_sum_eq_prod_map_sub_erase (hs : card s = m) {c : ℕ → R}
   rw [prod_map_sub_erase_eq_sum_esymm hs hv]
   exact congrArg _ (Finset.sum_congr rfl fun j hj ↦ by rw [hc j hj])
 
-/-- **The derivative at any point.** If `s` has `m` elements, the derivative
-`∑_{w ∈ s} ∏_{u ∈ s ∖ w} (v - u)` of `∏_{w ∈ s} (W - w)` at `W = v` is
-`m v^(m-1) + ∑_{j=1}^{m} (-1)ʲ (m - j) e_j(s) v^(m-j-1)`. -/
+/-- *The derivative at any point.* If {lean}`s` has {lean}`m` elements, the derivative
+$`\sum_{w \in s} \prod_{u \in s \setminus w} (v - u)` of $`\prod_{w \in s} (W - w)` at $`W = v` is
+$`m v^{m-1} + \sum_{j=1}^m (-1)^j (m - j) e_j(s) v^{m-j-1}`. -/
 theorem sum_map_prod_map_sub_erase_eq_sum_esymm (hs : card s = m) (v : R) :
     (s.map fun w ↦ ((s.erase w).map fun u ↦ v - u).prod).sum =
       m * v ^ (m - 1) +
@@ -269,8 +279,8 @@ theorem sum_map_prod_map_sub_erase_eq_sum_esymm (hs : card s = m) (v : R) :
   rw [← eval_derivative_prod_X_sub_C_eq_sum_esymm hs, Polynomial.derivative_prod]
   simp [Polynomial.eval_multisetSum, Polynomial.eval_multiset_prod]
 
-/-- At a simple root `v` of `∏_{w ∈ s} (W - w)`, over a domain, the derivative
-`∏_{w ∈ s ∖ v} (v - w)` is nonzero. -/
+/-- At a simple root {lean}`v` of $`\prod_{w \in s} (W - w)`, over a domain, the derivative
+$`\prod_{w \in s \setminus v} (v - w)` is nonzero. -/
 theorem prod_map_sub_erase_ne_zero [IsDomain R] (hv : s.count v = 1) :
     ((s.erase v).map fun w ↦ v - w).prod ≠ 0 := by
   have hnot : v ∉ s.erase v := by
@@ -281,8 +291,9 @@ theorem prod_map_sub_erase_ne_zero [IsDomain R] (hv : s.count v = 1) :
   subst hw0
   exact hnot hw
 
-/-- At a root `v ∈ s`, a weighted sum `∑_{w ∈ s} f(w) ∏_{u ∈ s ∖ w} (v - u)` of the Lagrange
-products reduces to its terms with `w = v`: every other product contains the factor `v - v`. -/
+/-- At a root $`v \in s`, a weighted sum $`\sum_{w \in s} f(w) \prod_{u \in s \setminus w} (v - u)`
+of the Lagrange products reduces to its terms with $`w = v`: every other product contains the factor
+$`v - v`. -/
 theorem sum_map_mul_prod_map_sub_erase (f : R → R) (hv : v ∈ s) :
     (s.map fun w ↦ f w * ((s.erase w).map fun u ↦ v - u).prod).sum =
       f v * ((s.erase v).map fun u ↦ v - u).prod := by
@@ -297,16 +308,18 @@ theorem sum_map_mul_prod_map_sub_erase (f : R → R) (hv : v ∈ s) :
     · exact (mem_erase_of_ne (Ne.symm h)).2 hv
   rw [prod_eq_zero (mem_map.2 ⟨v, hvw, sub_self v⟩), mul_zero]
 
-/-- **The derivative at a root, as a sum.** At a root `v ∈ s`, the derivative
-`∑_{w ∈ s} ∏_{u ∈ s ∖ w} (v - u)` of `∏_{w ∈ s} (W - w)` is `∏_{u ∈ s ∖ v} (v - u)`. -/
+/-- *The derivative at a root, as a sum.* At a root $`v \in s`, the derivative
+$`\sum_{w \in s} \prod_{u \in s \setminus w} (v - u)` of $`\prod_{w \in s} (W - w)` is
+$`\prod_{u \in s \setminus v} (v - u)`. -/
 theorem sum_map_prod_map_sub_erase_of_mem (hv : v ∈ s) :
     (s.map fun w ↦ ((s.erase w).map fun u ↦ v - u).prod).sum =
       ((s.erase v).map fun u ↦ v - u).prod := by
   simpa using sum_map_mul_prod_map_sub_erase (fun _ ↦ (1 : R)) hv
 
-/-- **Euler's identity.** If `s` has `m` elements, then for every `v`,
-`∑_{j=1}^{m} (-1)^(j-1) v^(m-j) j e_j(s) = v P'(v) - m P(v)`, where `P = ∏_{w ∈ s} (W - w)`, so
-that `P(v) = ∏_{w ∈ s} (v - w)` and `P'(v) = ∑_{w ∈ s} ∏_{u ∈ s ∖ w} (v - u)`. -/
+/-- *Euler's identity.* If {lean}`s` has {lean}`m` elements, then for every {lean}`v`,
+$`\sum_{j=1}^m (-1)^{j-1} v^{m-j} j e_j(s) = v P'(v) - m P(v)`, where
+$`P = \prod_{w \in s} (W - w)`, so that $`P(v) = \prod_{w \in s} (v - w)` and
+$`P'(v) = \sum_{w \in s} \prod_{u \in s \setminus w} (v - u)`. -/
 theorem sum_mul_esymm_eq_mul_sum_sub_mul_prod (hs : card s = m) (v : R) :
     ∑ j ∈ Finset.Icc 1 m, (-1) ^ (j - 1) * v ^ (m - j) * (j * s.esymm j) =
       v * (s.map fun w ↦ ((s.erase w).map fun u ↦ v - u).prod).sum -
@@ -338,10 +351,10 @@ theorem sum_mul_esymm_eq_mul_sum_sub_mul_prod (hs : card s = m) (v : R) :
     · rw [mul_left_comm, ← pow_succ', Nat.sub_add_cancel hm]
   linear_combination -hm
 
-/-- For any weights `f` and any `v`, with `s` of `m` elements,
-`∑_{j=1}^{m} (-1)^(j-1) v^(m-j) ∑_{w ∈ s} f(w) e_{j-1}(s ∖ w)` is the weighted sum
-`∑_{w ∈ s} f(w) ∏_{u ∈ s ∖ w} (v - u)` of the Lagrange products, each expanded by Vieta's
-formula. -/
+/-- For any weights {lean}`f` and any {lean}`v`, with {lean}`s` of {lean}`m` elements,
+$`\sum_{j=1}^m (-1)^{j-1} v^{m-j} \sum_{w \in s} f(w) e_{j-1}(s \setminus w)` is the weighted sum
+$`\sum_{w \in s} f(w) \prod_{u \in s \setminus w} (v - u)` of the Lagrange products, each expanded
+by Vieta's formula. -/
 theorem sum_mul_sum_map_mul_esymm_erase_eq_sum_map (hs : card s = m) (f : R → R) (v : R) :
     ∑ j ∈ Finset.Icc 1 m, (-1) ^ (j - 1) * v ^ (m - j) *
         (s.map fun w ↦ f w * (s.erase w).esymm (j - 1)).sum =
@@ -364,10 +377,10 @@ namespace Multiset
 
 variable {R : Type*} [CommSemiring R] [DecidableEq R]
 
-/-- **Adjoining an element to the weighted sums of the erased elementary symmetric functions.**
-For any weights `f`,
-`∑_{w ∈ a :: s} f(w) e_{k+1}((a :: s) ∖ w) = f(a) e_{k+1}(s) + ∑_{w ∈ s} f(w) e_{k+1}(s ∖ w) +
-a ∑_{w ∈ s} f(w) e_k(s ∖ w)`. -/
+/-- *Adjoining an element to the weighted sums of the erased elementary symmetric functions.* For
+any weights {lean}`f`,
+$`\sum_{w \in a :: s} f(w) e_{k+1}((a :: s) \setminus w) = f(a) e_{k+1}(s) + \sum_{w \in s} f(w) e_{k+1}(s \setminus w) + a \sum_{w \in s} f(w) e_k(s \setminus w)`.
+-/
 theorem sum_map_mul_esymm_erase_cons (f : R → R) (a : R) (s : Multiset R) (k : ℕ) :
     ((a ::ₘ s).map fun w ↦ f w * ((a ::ₘ s).erase w).esymm (k + 1)).sum =
       f a * s.esymm (k + 1) + (s.map fun w ↦ f w * (s.erase w).esymm (k + 1)).sum +

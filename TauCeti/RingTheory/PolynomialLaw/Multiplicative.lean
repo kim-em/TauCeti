@@ -10,46 +10,52 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import TauCeti.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative polynomial laws
 
-For `R`-algebras `A` and `B`, associative and unital but not necessarily commutative, a
-polynomial law `f : A →ₚₗ[R] B` is *multiplicative* if `f 1 = 1` and `f (x * y) = f x * f y`
-for every commutative `R`-algebra `S` and all `x y : S ⊗[R] A`, where `S ⊗[R] A` and
-`S ⊗[R] B` carry the ring structures of `Algebra.TensorProduct`. As for homogeneity, the
-condition is imposed after every scalar extension: the determinant `Mₙ(R) → R` is the motivating
-example, and `det (X * Y) = det X * det Y` is an identity of matrices with entries in every
-commutative `R`-algebra, not only in `R`.
+For $`R`-algebras $`A` and $`B`, associative and unital but not necessarily commutative, a
+polynomial law $`f : A \to_{pl}[R] B` is _multiplicative_ if $`f(1) = 1` and
+$`f(xy) = f(x) f(y)` for every commutative $`R`-algebra $`S` and all $`x, y \in S \otimes_R A`,
+where $`S \otimes_R A` and $`S \otimes_R B` carry the ring structures of
+{name}`Algebra.TensorProduct.instSemiring`. As for homogeneity, the condition is imposed after
+every scalar extension: the determinant $`M_n(R) \to R` is the motivating example, and
+$`\det(XY) = \det X \det Y` is an identity of matrices with entries in every commutative
+$`R`-algebra, not only in $`R`.
 
-Multiplicative laws homogeneous of degree `d` are the objects classified by the Roby algebra
-`Γ^d_R(A)`, with its internal multiplication. This file treats the degree-one case: a law which is
-homogeneous of degree one and multiplicative is exactly the polynomial law of an `R`-algebra map
-`A →ₐ[R] B`.
+Multiplicative laws homogeneous of degree $`d` are the objects classified by the Roby algebra
+$`\Gamma^d_R(A)`, with its internal multiplication. This file treats the degree-one case: a law
+which is homogeneous of degree one and multiplicative is exactly the polynomial law of an
+$`R`-algebra map $`A \to_{a}[R] B`.
 
 ## Main declarations
 
-* `PolynomialLaw.IsMultiplicative f`: the law `f` is multiplicative.
-* `PolynomialLaw.IsMultiplicative.toFun_one`, `PolynomialLaw.IsMultiplicative.toFun_mul`:
-  multiplicativity holds after scalar extension to algebras in every universe.
-* `PolynomialLaw.IsMultiplicative.ground_one`, `PolynomialLaw.IsMultiplicative.ground_mul`: the
-  ground map of a multiplicative law preserves `1` and products.
-* `PolynomialLaw.isMultiplicative_id`, `PolynomialLaw.IsMultiplicative.comp`: the identity law is
-  multiplicative, and multiplicative laws compose.
-* `PolynomialLaw.IsMultiplicative.of_comp_toPolynomialLaw`: a law is multiplicative if its
+* {name}`PolynomialLaw.IsMultiplicative`: the law $`f` is multiplicative.
+* {name}`PolynomialLaw.IsMultiplicative.toFun_one`,
+  {name}`PolynomialLaw.IsMultiplicative.toFun_mul`: multiplicativity holds after scalar extension to
+  algebras in every universe.
+* {name}`PolynomialLaw.IsMultiplicative.ground_one`,
+  {name}`PolynomialLaw.IsMultiplicative.ground_mul`: the ground map of a multiplicative law
+  preserves $`1` and products.
+* {name}`PolynomialLaw.isMultiplicative_id`, {name}`PolynomialLaw.IsMultiplicative.comp`: the
+  identity law is multiplicative, and multiplicative laws compose.
+* {name}`PolynomialLaw.IsMultiplicative.of_comp_toPolynomialLaw`: a law is multiplicative if its
   composite with the law of a surjective algebra map is.
-* `PolynomialLaw.not_isMultiplicative_zero`: the zero law to a nontrivial algebra is not
+* {name}`PolynomialLaw.not_isMultiplicative_zero`: the zero law to a nontrivial algebra is not
   multiplicative.
-* `AlgHom.toPolynomialLaw_toFun'`: after scalar extension to `S`, the polynomial law of an
-  algebra map `φ` is the algebra map `S ⊗ A → S ⊗ B` induced by `φ`.
-* `AlgHom.isMultiplicative_toPolynomialLaw`: the polynomial law of an algebra map is
+* {name}`AlgHom.toPolynomialLaw_toFun'`: after scalar extension to $`S`, the polynomial law of an
+  algebra map $`\varphi` is the algebra map $`S \otimes A \to S \otimes B` induced by $`\varphi`.
+* {name}`AlgHom.isMultiplicative_toPolynomialLaw`: the polynomial law of an algebra map is
   multiplicative.
-* `PolynomialLaw.IsHomogeneousOfDegree.toAlgHom`: the ground map of a multiplicative law
+* {name}`PolynomialLaw.IsHomogeneousOfDegree.toAlgHom`: the ground map of a multiplicative law
   homogeneous of degree one, as an algebra map, whose polynomial law is the original law.
-* `PolynomialLaw.isHomogeneousOfDegree_one_and_isMultiplicative_iff`: a law is homogeneous of
-  degree one and multiplicative if and only if it is the polynomial law of an algebra map.
-* `PolynomialLaw.algHomEquiv`: `A →ₐ[R] B` is identified with the multiplicative laws
-  `A →ₚₗ[R] B` homogeneous of degree one.
+* {name}`PolynomialLaw.isHomogeneousOfDegree_one_and_isMultiplicative_iff`: a law is homogeneous
+  of degree one and multiplicative if and only if it is the polynomial law of an algebra map.
+* {name}`PolynomialLaw.algHomEquiv`: $`A \to_{a}[R] B` is identified with the multiplicative laws
+  $`A \to_{pl}[R] B` homogeneous of degree one.
 
 ## References
 
@@ -65,8 +71,8 @@ universe u
 
 open TensorProduct
 
-/-- After scalar extension to `S`, the polynomial law of an algebra map `φ` is the algebra map
-`Algebra.TensorProduct.map (AlgHom.id R S) φ`. -/
+/-- After scalar extension to {lean}`S`, the polynomial law of an algebra map {lean}`φ` is the
+algebra map {lean}`Algebra.TensorProduct.map (AlgHom.id R S) φ`. -/
 theorem AlgHom.toPolynomialLaw_toFun' {R : Type u} [CommSemiring R] {A B : Type*} [Semiring A]
     [Algebra R A] [Semiring B] [Algebra R B] (φ : A →ₐ[R] B) (S : Type u) [CommSemiring S]
     [Algebra R S] (x : S ⊗[R] A) :
@@ -79,9 +85,10 @@ namespace PolynomialLaw
 variable {R : Type u} [CommSemiring R] {A B C : Type*} [Semiring A] [Algebra R A] [Semiring B]
   [Algebra R B] [Semiring C] [Algebra R C]
 
-/-- A polynomial law `f : A →ₚₗ[R] B` between `R`-algebras is multiplicative if `f 1 = 1` and
-`f (x * y) = f x * f y` for every commutative `R`-algebra `S` and all `x y : S ⊗[R] A`. See
-`IsMultiplicative.toFun_one` and `IsMultiplicative.toFun_mul` for algebras in other universes. -/
+/-- A polynomial law {lean}`f : A →ₚₗ[R] B` between {lean}`R`-algebras is multiplicative if
+{lean}`f 1 = 1` and $`f(x \cdot y) = f(x) \cdot f(y)` for every commutative {lean}`R`-algebra $`S`
+and all $`x y : S \otimes_{R} A`. See {forward}`IsMultiplicative.toFun_one` and
+{forward}`IsMultiplicative.toFun_mul` for algebras in other universes. -/
 structure IsMultiplicative (f : A →ₚₗ[R] B) : Prop where
   toFun'_one (S : Type u) [CommSemiring S] [Algebra R S] : f.toFun' S 1 = 1
   toFun'_mul {S : Type u} [CommSemiring S] [Algebra R S] (x y : S ⊗[R] A) :
@@ -91,8 +98,8 @@ namespace IsMultiplicative
 
 variable {f : A →ₚₗ[R] B}
 
-/-- A multiplicative law sends `1` to `1` after scalar extension to a commutative `R`-algebra in an
-arbitrary universe. -/
+/-- A multiplicative law sends $`1` to $`1` after scalar extension to a commutative
+{lean}`R`-algebra in an arbitrary universe. -/
 @[simp]
 theorem toFun_one (hf : f.IsMultiplicative) (S : Type*) [CommSemiring S] [Algebra R S] :
     f.toFun S 1 = 1 := by
@@ -102,8 +109,8 @@ theorem toFun_one (hf : f.IsMultiplicative) (S : Type*) [CommSemiring S] [Algebr
         rw [toFun'_eq_toFun, isCompat_apply]
     _ = 1 := by rw [hf.toFun'_one, AlgHom.rTensor_toLinearMap_apply, map_one]
 
-/-- A multiplicative law preserves products after scalar extension to a commutative `R`-algebra
-in an arbitrary universe. -/
+/-- A multiplicative law preserves products after scalar extension to a commutative
+{lean}`R`-algebra in an arbitrary universe. -/
 @[simp]
 theorem toFun_mul (hf : f.IsMultiplicative) {S : Type*} [CommSemiring S] [Algebra R S]
     (x y : S ⊗[R] A) : f.toFun S (x * y) = f.toFun S x * f.toFun S y := by
@@ -133,7 +140,7 @@ theorem toFun_mul (hf : f.IsMultiplicative) {S : Type*} [CommSemiring S] [Algebr
     _ = f.toFun S (ψ.toLinearMap.rTensor A p) * f.toFun S (χ.toLinearMap.rTensor A q) := by
         rw [hp, hq, toFun'_eq_toFun, isCompat_apply, isCompat_apply]
 
-/-- The ground map of a multiplicative law sends `1` to `1`. -/
+/-- The ground map of a multiplicative law sends $`1` to $`1`. -/
 @[simp]
 theorem ground_one (hf : f.IsMultiplicative) : f.ground 1 = 1 := by
   simp only [ground_apply, ← Algebra.TensorProduct.one_def, hf.toFun'_one,
@@ -154,8 +161,8 @@ theorem comp {g : B →ₚₗ[R] C} (hg : g.IsMultiplicative) (hf : f.IsMultipli
   toFun'_one S _ _ := by rw [comp_toFun', Function.comp_apply, hf.toFun'_one, hg.toFun'_one]
   toFun'_mul x y := by simp only [comp_toFun', Function.comp_apply, hf.toFun'_mul, hg.toFun'_mul]
 
-/-- A law `g` on `B` is multiplicative if its composite with the law of a surjective algebra map
-`φ : A →ₐ[R] B` is. -/
+/-- A law {lean}`g` on {lean}`B` is multiplicative if its composite with the law of a surjective
+algebra map {lean}`φ : A →ₐ[R] B` is. -/
 theorem of_comp_toPolynomialLaw {g : B →ₚₗ[R] C} {φ : A →ₐ[R] B} (hφ : Function.Surjective φ)
     (h : (g.comp φ.toLinearMap.toPolynomialLaw).IsMultiplicative) : g.IsMultiplicative := by
   have key {S : Type u} [CommSemiring S] [Algebra R S] (x : S ⊗[R] A) :
@@ -181,15 +188,17 @@ theorem isMultiplicative_id : (id : A →ₚₗ[R] A).IsMultiplicative where
   toFun'_mul x y := by simp only [id_apply', id_eq]
 
 /-- The zero law to a nontrivial algebra is not multiplicative: it preserves products but sends
-`1` to `0`. -/
+$`1` to $`0`. -/
 theorem not_isMultiplicative_zero [Nontrivial B] : ¬ (0 : A →ₚₗ[R] B).IsMultiplicative :=
   fun h ↦ zero_ne_one (α := B) <| by
     rw [← h.ground_one, ground_apply, zero_def, Pi.zero_apply, map_zero]
 
 end PolynomialLaw
 
-/-- The polynomial law of an algebra map is multiplicative: after scalar extension to `S`, it is
-the algebra map `Algebra.TensorProduct.map (AlgHom.id R S) φ`. -/
+/-- The polynomial law of an algebra map is multiplicative: after scalar extension to $`S`, it is
+the algebra map
+{lean}`fun (S : Type u) [CommSemiring S] [Algebra R S] ↦ Algebra.TensorProduct.map (AlgHom.id R S) φ`.
+-/
 theorem AlgHom.isMultiplicative_toPolynomialLaw {R : Type u} [CommSemiring R] {A B : Type*}
     [Semiring A] [Algebra R A] [Semiring B] [Algebra R B] (φ : A →ₐ[R] B) :
     φ.toLinearMap.toPolynomialLaw.IsMultiplicative where
@@ -231,7 +240,8 @@ theorem toPolynomialLaw_toAlgHom (hf : f.IsHomogeneousOfDegree 1) (hm : f.IsMult
 end IsHomogeneousOfDegree
 
 /-- A polynomial law is homogeneous of degree one and multiplicative if and only if it is the
-polynomial law of an algebra map, namely of its ground map `IsHomogeneousOfDegree.toAlgHom`. -/
+polynomial law of an algebra map, namely of its ground map {name}`IsHomogeneousOfDegree.toAlgHom`.
+-/
 theorem isHomogeneousOfDegree_one_and_isMultiplicative_iff {f : A →ₚₗ[R] B} :
     f.IsHomogeneousOfDegree 1 ∧ f.IsMultiplicative ↔
       ∃ φ : A →ₐ[R] B, φ.toLinearMap.toPolynomialLaw = f :=
@@ -240,7 +250,7 @@ theorem isHomogeneousOfDegree_one_and_isMultiplicative_iff {f : A →ₚₗ[R] B
 
 end PolynomialLaw
 
-/-- The algebra map recovered from the polynomial law of an algebra map `φ` is `φ`. -/
+/-- The algebra map recovered from the polynomial law of an algebra map {lean}`φ` is {lean}`φ`. -/
 @[simp]
 theorem AlgHom.toAlgHom_isHomogeneousOfDegree_toPolynomialLaw {R : Type u} [CommSemiring R]
     {A B : Type*} [Semiring A] [Algebra R A] [Semiring B] [Algebra R B] (φ : A →ₐ[R] B) :
@@ -255,9 +265,10 @@ variable {R : Type u} [CommSemiring R] {A B : Type*} [Semiring A] [Algebra R A] 
   [Algebra R B]
 
 variable (R A B) in
-/-- Algebra maps `A →ₐ[R] B` are identified with the multiplicative polynomial laws
-`A →ₚₗ[R] B` homogeneous of degree one, by `φ ↦ φ.toLinearMap.toPolynomialLaw` with inverse
-`IsHomogeneousOfDegree.toAlgHom`. -/
+/-- Algebra maps {lean}`A →ₐ[R] B` are identified with the multiplicative polynomial laws
+{lean}`A →ₚₗ[R] B` homogeneous of degree one, by
+{lean}`fun φ : A →ₐ[R] B ↦ φ.toLinearMap.toPolynomialLaw` with inverse
+{name}`IsHomogeneousOfDegree.toAlgHom`. -/
 def algHomEquiv :
     (A →ₐ[R] B) ≃ {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree 1 ∧ f.IsMultiplicative} where
   toFun φ := ⟨φ.toLinearMap.toPolynomialLaw,

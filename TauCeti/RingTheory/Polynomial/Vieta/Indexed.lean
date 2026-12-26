@@ -9,23 +9,28 @@ public import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Algebra.Polynomial.FieldDivision
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vieta sums over multisets of indexed values
 
-For a multiset `s` of indices, counted with multiplicity, and values `a : ι → R`, not necessarily
-distinct, the weighted sums `∑_{i ∈ s} f(i) e_k(a(s ∖ i))` appear when the elementary symmetric
-functions of a family of functions are differentiated. They extend the sums
-`∑_{w ∈ s} f(w) e_k(s ∖ w)` over a multiset of values (`Multiset.sum_map_mul_esymm_erase_cons`) to
+For a multiset $`s` of indices, counted with multiplicity, and values $`a : \iota \to R`, not
+necessarily distinct, the weighted sums $`\sum_{i \in s} f(i) e_k(a(s \setminus i))` appear when the
+elementary symmetric functions of a family of functions are differentiated. They extend the sums
+$`\sum_{w \in s} f(w) e_k(s \setminus w)` over a multiset of values
+({name (scope := "TauCeti.RingTheory.Polynomial.Vieta")}`Multiset.sum_map_mul_esymm_erase_cons`) to
 families with repeated indices.
 
 ## Main results
 
-* `Multiset.sum_map_mul_esymm_map_erase`: Euler's identity
-  `∑_{i ∈ s} a(i) e_k(a(s ∖ i)) = (k + 1) e_{k+1}(a(s))`.
-* `Multiset.eq_zero_of_forall_sum_map_esymm_map_erase_smul_eq_zero`: if `a` is injective on `s`,
-  the triangular system `∑_{i ∈ s} e_j(a(s ∖ i)) f(i) = 0`, `0 ≤ j < card s`, has only the zero
-  solution in a vector space over a field of characteristic zero, repeated indices included.
+* {forward}`Multiset.sum_map_mul_esymm_map_erase`: Euler's identity
+  $`\sum_{i \in s} a(i) e_k(a(s \setminus i)) = (k + 1) e_{k+1}(a(s))`.
+* {forward}`Multiset.eq_zero_of_forall_sum_map_esymm_map_erase_smul_eq_zero`: if $`a` is injective
+  on $`s`, the triangular system $`\sum_{i \in s} e_j(a(s \setminus i)) f(i) = 0`,
+  $`0 \le j < \operatorname{card} s`, has only the zero solution in a vector space over a field of
+  characteristic zero, repeated indices included.
 -/
 
 public section
@@ -36,9 +41,9 @@ open Polynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- **Euler's identity for indexed values.** For a multiset `s` of indices and values `a : ι → R`,
-`∑_{i ∈ s} a(i) e_k(a(s ∖ i)) = (k + 1) e_{k+1}(a(s))`. Indices are counted with multiplicity, and
-the values need not be distinct. -/
+/-- *Euler's identity for indexed values.* For a multiset {lean}`s` of indices and values
+$`a : \iota \to R`, $`\sum_{i \in s} a(i) e_k(a(s \setminus i)) = (k + 1) e_{k+1}(a(s))`. Indices
+are counted with multiplicity, and the values need not be distinct. -/
 theorem sum_map_mul_esymm_map_erase {R : Type*} [CommSemiring R] (s : Multiset ι) (a : ι → R)
     (k : ℕ) :
     (s.map fun i ↦ a i * ((s.erase i).map a).esymm k).sum = (k + 1) * (s.map a).esymm (k + 1) := by
@@ -64,16 +69,16 @@ theorem sum_map_mul_esymm_map_erase {R : Type*} [CommSemiring R] (s : Multiset �
       push_cast
       ring
 
-/-- **A triangular system with repeated roots.** Let `s` be a multiset of indices with
-`card s = m`, let `a : ι → K` be injective on `s`, and let `f : ι → M` take values in a vector
-space over a field of characteristic zero. If
+/-- *A triangular system with repeated roots.* Let {lean}`s` be a multiset of indices with
+$`\operatorname{card} s = m`, let $`a : \iota \to K` be injective on {lean}`s`, and let
+$`f : \iota \to M` take values in a vector space over a field of characteristic zero. If
 
-`∑_{i ∈ s} e_j(a(s ∖ i)) f(i) = 0`  for `0 ≤ j < m`,
+$`\sum_{i \in s} e_j(a(s \setminus i)) f(i) = 0`  for $`0 \le j < m`,
 
-the sums running over `s` with multiplicity, then `f` vanishes on `s`. When the values `a(i)` are
-the branches of a multiset of roots, this says that the first-order equations satisfied by the
-elementary symmetric functions of the roots determine the derivatives of the branches, even when
-the branches are multiple. -/
+the sums running over {lean}`s` with multiplicity, then {lean}`f` vanishes on {lean}`s`. When the
+values $`a(i)` are the branches of a multiset of roots, this says that the first-order equations
+satisfied by the elementary symmetric functions of the roots determine the derivatives of the
+branches, even when the branches are multiple. -/
 theorem eq_zero_of_forall_sum_map_esymm_map_erase_smul_eq_zero {K M : Type*} [Field K]
     [CharZero K] [AddCommGroup M] [Module K M] {s : Multiset ι} {a : ι → K}
     (ha : Set.InjOn a {i | i ∈ s}) {f : ι → M}

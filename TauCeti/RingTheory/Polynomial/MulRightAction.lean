@@ -10,16 +10,19 @@ import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+
 /-!
 # Polynomial actions by right multiplication
 
-For an algebra `Λ` over a commutative semiring `R`, `polynomialMulRightAction R ρ₀` lets
-`Λ[X]` act on `Λ`: coefficients multiply on the left, while `X` multiplies on the right by
-`ρ₀`. These operations commute even when `Λ` is noncommutative. The coefficient formula and
-ideal-preservation lemmas allow polynomial relations to be evaluated modulo two-sided ideals.
+For an algebra $`\Lambda` over a commutative semiring $`R` and an element $`\rho_0`,
+{name}`TauCeti.polynomialMulRightAction` lets $`\Lambda[X]` act on $`\Lambda`: coefficients
+multiply on the left, while $`X` multiplies on the right by $`\rho_0`. These operations commute
+even when $`\Lambda` is noncommutative. The coefficient formula and ideal-preservation lemmas
+allow polynomial relations to be evaluated modulo two-sided ideals.
 
 The construction is used in Ribet's polynomial argument, following
-`New.Selmer.exists_ribet_polynomial` in lsernau/grh-lean (Apache 2.0).
+the source's theorem on the existence of Ribet's polynomial in lsernau/grh-lean (Apache 2.0).
 -/
 
 public section
@@ -33,8 +36,8 @@ section Semiring
 variable {R Λ : Type*} [CommSemiring R] [Semiring Λ] [Algebra R Λ]
 
 variable (R) in
-/-- `Λ[X]` acting on `Λ`: a coefficient acts by left multiplication and `X` by right
-multiplication by `ρ₀`. -/
+/-- $`\Lambda[X]` acting on {lean}`Λ`: a coefficient acts by left multiplication and {name}`X` by
+right multiplication by {lean}`ρ₀`. -/
 noncomputable def polynomialMulRightAction (ρ₀ : Λ) : Λ[X] →+* Module.End R Λ :=
   eval₂RingHom' (Algebra.lmul R Λ).toRingHom (LinearMap.mulRight R ρ₀)
     fun a ↦ LinearMap.commute_mulLeft_right a ρ₀

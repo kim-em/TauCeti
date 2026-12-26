@@ -9,41 +9,44 @@ public import TauCeti.FieldTheory.IsAlgClosed.FrobeniusFixedPoints
 public import TauCeti.RingTheory.PowerSeries.Matrix.Basic
 import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.RingTheory.PowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lang's theorem over formal power series
 
-Let `k` be an algebraically closed field of characteristic `p > 0`, let `q = p ^ f` with `f > 0`,
-and let `σ` be the `q`-power Frobenius of `k`, acting on `k⟦X⟧` coefficientwise. This file proves
-that every invertible matrix `A` over `k⟦X⟧` is `B σ(B)⁻¹` for an invertible matrix `B` over
-`k⟦X⟧`, where `σ` acts entrywise: `A σ(B) = B`.
+Let $`k` be an algebraically closed field of characteristic $`p > 0`, let $`q = p^f` with $`f > 0`,
+and let $`\sigma` be the $`q`-power Frobenius of $`k`, acting on $`k[\![X]\!]` coefficientwise. This
+file proves that every invertible matrix $`A` over $`k[\![X]\!]` is $`B \sigma(B)^{-1}` for an
+invertible matrix $`B` over $`k[\![X]\!]`, where $`\sigma` acts entrywise: $`A \sigma(B) = B`.
 
-In module terms: a free `k⟦X⟧`-module of finite rank with a `σ`-semilinear map whose matrix in
-some basis is invertible has a basis of fixed vectors, the columns of `B` in that basis. With `X`
-playing the uniformizer `π` of `k((π))`, a Frobenius module over `k((π))` with a lattice that the
-Frobenius maps onto itself is therefore a direct sum of copies of the unit object: unit-root
-Frobenius modules are trivial. This is the slope-zero input of the equal-characteristic
+In module terms: a free $`k[\![X]\!]`-module of finite rank with a $`\sigma`-semilinear map whose
+matrix in some basis is invertible has a basis of fixed vectors, the columns of $`B` in that basis.
+With $`X` playing the uniformizer $`\pi` of $`k((\pi))`, a Frobenius module over $`k((\pi))` with a
+lattice that the Frobenius maps onto itself is therefore a direct sum of copies of the unit object:
+unit-root Frobenius modules are trivial. This is the slope-zero input of the equal-characteristic
 Dieudonné–Manin classification.
 
-The proof solves `A σ(B) = B` coefficient by coefficient. Writing `A = ∑ Aᵢ Xⁱ` and
-`B = ∑ Bⱼ Xʲ`, the equation in degree `m` reads `∑_{i + j = m} Aᵢ σ(Bⱼ) = Bₘ`. In degree `0` it is
-`A₀ σ(B₀) = B₀` over `k`, which Lang's theorem for `GLₙ(k)`,
-`Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`, solves with `B₀` invertible. In degree
-`m + 1` the substitution `Bₘ₊₁ = B₀ Y` turns it into `B₀ (σ(Y) - Y) = -∑_{j ≤ m} Aₘ₊₁₋ⱼ σ(Bⱼ)`,
-that is, into one Artin–Schreier equation `y ^ q - y = c` for each entry of `Y`, solvable since
-`k` is algebraically closed.
+The proof solves $`A \sigma(B) = B` coefficient by coefficient. Writing $`A = \sum A_i X^i` and
+$`B = \sum B_j X^j`, the equation in degree $`m` reads $`\sum_{i + j = m} A_i \sigma(B_j) = B_m`. In
+degree $`0` it is $`A_0 \sigma(B_0) = B_0` over $`k`, which Lang's theorem for
+$`\operatorname{GL}_n(k)`, {name}`Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`, solves with
+$`B_0` invertible. In degree $`m + 1` the substitution $`B_{m+1} = B_0 Y` turns it into
+$`B_0 (\sigma(Y) - Y) = -\sum_{j \le m} A_{m+1-j} \sigma(B_j)`, that is, into one Artin–Schreier
+equation $`y^q - y = c` for each entry of $`Y`, solvable since $`k` is algebraically closed.
 
 ## Main results
 
-* `PowerSeries.exists_isUnit_mul_map_iterateFrobenius_eq`: every invertible matrix `A` over
-  `k⟦X⟧` has an invertible `B` over `k⟦X⟧` with `A σ(B) = B`.
+* {forward}`PowerSeries.exists_isUnit_mul_map_iterateFrobenius_eq`: every invertible matrix $`A`
+  over $`k[\![X]\!]` has an invertible $`B` over $`k[\![X]\!]` with $`A \sigma(B) = B`.
 
 ## References
 
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, in *Modular functions of
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, in *Modular functions of
   one variable III*, Lecture Notes in Math. 350, Springer, 1973, §4.1, for fixed vectors of
   unit-root Frobenius modules.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), §4.5, for the
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), §4.5, for the
   Dieudonné–Manin classification over a coefficient field with algebraically closed residue
   field.
 -/
@@ -56,7 +59,7 @@ open Finset Matrix
 
 variable {k n : Type*} [Field k] [Fintype n] [DecidableEq n]
 
-/-- A solution of `x ^ q - x = c`, when one exists. -/
+/-- A solution of $`x^q - x = c`, when one exists. -/
 private noncomputable def artinSchreierRoot (q : ℕ) (c : k) : k :=
   open Classical in if h : ∃ x : k, x ^ q - x = c then h.choose else 0
 
@@ -72,8 +75,9 @@ section Recursion
 
 variable (p f : ℕ) [ExpChar k p]
 
-/-- The coefficient matrices of a solution of `A σ(B) = B` with constant term `B₀`, by the
-recursion `Bₘ₊₁ = B₀ Y`, where `Y` solves `σ(Y) - Y = -B₀⁻¹ ∑_{i ≤ m} Aᵢ₊₁ σ(Bₘ₋ᵢ)` entrywise. -/
+/-- The coefficient matrices of a solution of $`A \sigma(B) = B` with constant term {lean}`B₀`, by
+the recursion $`B_{m+1} = B_0 Y`, where $`Y` solves
+$`\sigma(Y) - Y = -B_0^{-1} \sum_{i \le m} A_{i+1} \sigma(B_{m-i})` entrywise. -/
 private noncomputable def langCoeff (A : Matrix n n k⟦X⟧) (B₀ : Matrix n n k) :
     ℕ → Matrix n n k
   | 0 => B₀
@@ -83,8 +87,8 @@ private noncomputable def langCoeff (A : Matrix n n k⟦X⟧) (B₀ : Matrix n n
 
 variable {p f}
 
-/-- If `A₀ σ(B₀) = B₀` with `B₀` invertible, the recursion `langCoeff` solves the equation
-`∑_{i + j = m + 1} Aᵢ σ(Bⱼ) = Bₘ₊₁` in every positive degree `m + 1`. -/
+/-- If $`A_0 \sigma(B_0) = B_0` with {lean}`B₀` invertible, the recursion {name}`langCoeff` solves
+the equation $`\sum_{i + j = m + 1} A_i \sigma(B_j) = B_{m+1}` in every positive degree $`m + 1`. -/
 private theorem langCoeff_succ [IsAlgClosed k] [CharP k p] (hf : f ≠ 0) (hq : 1 < p ^ f)
     {A : Matrix n n k⟦X⟧} {B₀ : Matrix n n k}
     (hAB₀ : A.map constantCoeff * B₀.map (iterateFrobenius k p f) = B₀)
@@ -121,10 +125,11 @@ end Recursion
 
 variable {p f : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed k]
 
-/-- **Lang's theorem over `k⟦X⟧`.** Over an algebraically closed field `k` of characteristic `p`,
-let `σ x = x ^ p ^ f` with `f ≠ 0` be the Frobenius, acting on `k⟦X⟧` coefficientwise and on
-matrices entrywise. Then every invertible matrix `A` over `k⟦X⟧` is `B σ(B)⁻¹` for an invertible
-matrix `B` over `k⟦X⟧`: `A σ(B) = B`. -/
+/-- *Lang's theorem over {lean}`k⟦X⟧`.* Over an algebraically closed field {lean}`k` of
+characteristic {lean}`p`, let $`\sigma x = x^{p^f}` with $`f \ne 0` be the Frobenius, acting on
+{lean}`k⟦X⟧` coefficientwise and on matrices entrywise. Then every invertible matrix {lean}`A` over
+{lean}`k⟦X⟧` is $`B \sigma(B)^{-1}` for an invertible matrix $`B` over {lean}`k⟦X⟧`:
+$`A \sigma(B) = B`. -/
 theorem exists_isUnit_mul_map_iterateFrobenius_eq (hf : f ≠ 0) {A : Matrix n n k⟦X⟧}
     (hA : IsUnit A) :
     ∃ B : Matrix n n k⟦X⟧, IsUnit B ∧ A * B.map (map (iterateFrobenius k p f)) = B := by

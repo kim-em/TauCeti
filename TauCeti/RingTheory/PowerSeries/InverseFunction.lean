@@ -11,24 +11,26 @@ import Mathlib.RingTheory.AdicCompletion.Topology
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # The inverse function theorem for integral power series
 
-Let `f = a X + ⋯` be an integral power series without constant term. On an adic ideal,
-a unit linear coefficient makes evaluation bijective. More generally, if `a` divides `c`
-and `a c` is regular, evaluation maps `c I` bijectively onto `a c I`.
-Indeed, `f(c X) = a c g(X)` with `g = X + ⋯`, and the compositional inverse of `g`
-converges on `I`.
+Let $`f = a X + \cdots` be an integral power series without constant term. On an adic ideal,
+a unit linear coefficient makes evaluation bijective. More generally, if $`a` divides $`c`
+and $`a c` is regular, evaluation maps $`c I` bijectively onto $`a c I`.
+Indeed, $`f(c X) = a c g(X)` with $`g = X + \cdots`, and the compositional inverse of $`g`
+converges on $`I`.
 
-Over a complete discrete valuation ring with maximal ideal `𝔪`, if `(a) = 𝔪 ^ e`,
-this gives a bijection `𝔪 ^ k → 𝔪 ^ (k + e)` for every `k > e`. It computes the
-exact image, not merely the valuation of each value. Applied to a formal-group
-homomorphism, this is the small-neighbourhood input to its local kernel/cokernel index.
+Over a complete discrete valuation ring with maximal ideal $`\mathfrak{m}`, if
+$`(a) = \mathfrak{m}^e`, this gives a bijection $`\mathfrak{m}^k \to \mathfrak{m}^{k + e}` for every
+$`k > e`. It computes the exact image, not merely the valuation of each value. Applied to a
+formal-group homomorphism, this is the small-neighbourhood input to its local kernel/cokernel index.
 
 ## References
 
-* J. Silverman, *The Arithmetic of Elliptic Curves*, IV.3 and IV.6.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), Lemma 3.8.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, IV.3 and IV.6.
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), Lemma 3.8.
 -/
 
 public section
@@ -72,8 +74,8 @@ theorem bijOn_eval₂_of_isUnit (hf : constantCoeff f = 0) (ha : IsUnit (coeff 1
     exact ⟨eval₂ (RingHom.id R) y g, hmem hy hg,
       hinv hy hg (subst_substInvOfIsUnit_right f hf ha)⟩
 
-/-- If the linear coefficient `a` of `f` divides `c`, evaluation carries `c I` bijectively
-onto `a c I`, provided `a c` is regular. This permits nonunit linear coefficients. -/
+/-- If the linear coefficient $`a` of {lean}`f` divides {lean}`c`, evaluation carries $`c I`
+bijectively onto $`a c I`, provided $`a c` is regular. This permits nonunit linear coefficients. -/
 theorem bijOn_eval₂_span_singleton_mul (hf : constantCoeff f = 0)
     {c : R} (hc : coeff 1 f ∣ c) (hac : IsRegular (coeff 1 f * c)) :
     Set.BijOn (fun x ↦ eval₂ (RingHom.id R) x f)
@@ -114,8 +116,9 @@ section DiscreteValuationRing
 variable [IsTopologicalRing R] {f : R⟦X⟧} [IsDomain R] [IsDiscreteValuationRing R]
   [Fact (IsAdic (IsLocalRing.maximalIdeal R))]
 
-/-- Over a complete discrete valuation ring, a series with zero constant term and linear
-coefficient of valuation `e` maps `𝔪 ^ k` bijectively onto `𝔪 ^ (k + e)` when `e < k`. -/
+/-- Over a complete discrete valuation ring, a series with zero constant term and linear coefficient
+of valuation {lean}`e` maps $`\mathfrak{m}^k` bijectively onto $`\mathfrak{m}^{k + e}` when
+$`e < k`. -/
 theorem bijOn_eval₂_maximalIdeal_pow (hf : constantCoeff f = 0) {e k : ℕ}
     (ha : Ideal.span {coeff 1 f} = IsLocalRing.maximalIdeal R ^ e) (hek : e < k) :
     Set.BijOn (fun x ↦ eval₂ (RingHom.id R) x f)

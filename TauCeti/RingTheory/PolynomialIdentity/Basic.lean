@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.FreeAlgebra
 import TauCeti.Algebra.FreeAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial identities
 
-A noncommutative polynomial with coefficients in a commutative ring `R` in the letters `X` is an
-element `f` of the free algebra `FreeAlgebra R X`, and its evaluation at `x : X → A` in an
-`R`-algebra `A` is `FreeAlgebra.lift R x f`. The polynomial `f` is a *polynomial identity* of `A`
-(`FreeAlgebra.IsPolynomialIdentity`) when all of its evaluations in `A` vanish. For instance a
-commutative algebra satisfies `x₀ x₁ - x₁ x₀`.
+A noncommutative polynomial with coefficients in a commutative ring $`R` in the letters $`X` is an
+element $`f` of the free algebra {name}`FreeAlgebra` on the letters $`X` over $`R`, and its
+evaluation at $`x : X \to A` in an $`R`-algebra $`A` is {name}`FreeAlgebra.lift` applied to $`R`,
+$`x` and $`f`. The polynomial $`f` is a _polynomial identity_ of $`A`
+({forward}`FreeAlgebra.IsPolynomialIdentity`) when all of its evaluations in $`A` vanish. For
+instance a commutative algebra satisfies $`x_0 x_1 - x_1 x_0`.
 
-The coefficients of an identity lie in the base ring `R` of `A`: over a ring of characteristic
-`p` the polynomial `p • x₀` is the zero polynomial, not a nonzero identity.
+The coefficients of an identity lie in the base ring $`R` of $`A`: over a ring of characteristic
+$`p` the polynomial $`p \cdot x_0` is the zero polynomial, not a nonzero identity.
 
-The identities of `A` form an `R`-submodule of the free algebra, and they are stable under
-substitution: if `f` is an identity of `A`, so is the image of `f` under any `R`-algebra map
-`FreeAlgebra R X →ₐ[R] FreeAlgebra R Y`, that is, the polynomial obtained by replacing each letter
-by a polynomial in the letters `Y` (`FreeAlgebra.IsPolynomialIdentity.map`).
+The identities of $`A` form an $`R`-submodule of the free algebra, and they are stable under
+substitution: if $`f` is an identity of $`A`, so is the image of $`f` under any $`R`-algebra map
+from the free algebra {name}`FreeAlgebra` on $`X` over $`R` to the free algebra on $`Y` over $`R`,
+that is, the polynomial obtained by replacing each letter by a polynomial in the letters $`Y`
+({forward}`FreeAlgebra.IsPolynomialIdentity.map`).
 -/
 
 public section
@@ -32,12 +37,13 @@ namespace FreeAlgebra
 
 variable {R X Y : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
-/-- A noncommutative polynomial `f` with coefficients in `R` is a *polynomial identity* of the
-`R`-algebra `A` when every evaluation `FreeAlgebra.lift R x f` of `f` in `A` vanishes. -/
+/-- A noncommutative polynomial {lean}`f` with coefficients in {lean}`R` is a _polynomial identity_
+of the {lean}`R`-algebra {lean}`A` when every evaluation {name}`FreeAlgebra.lift` applied to $`R`,
+$`x` and $`f` of {lean}`f` in {lean}`A` vanishes. -/
 def IsPolynomialIdentity (f : FreeAlgebra R X) (A : Type*) [Ring A] [Algebra R A] : Prop :=
   ∀ x : X → A, lift R x f = 0
 
-/-- Unfolding `FreeAlgebra.IsPolynomialIdentity`. -/
+/-- Unfolding {name}`FreeAlgebra.IsPolynomialIdentity`. -/
 theorem isPolynomialIdentity_iff {f : FreeAlgebra R X} :
     f.IsPolynomialIdentity A ↔ ∀ x : X → A, lift R x f = 0 :=
   Iff.rfl
@@ -69,7 +75,7 @@ theorem sub (hf : f.IsPolynomialIdentity A) (hg : g.IsPolynomialIdentity A) :
 theorem smul (hf : f.IsPolynomialIdentity A) (r : R) : (r • f).IsPolynomialIdentity A :=
   fun x => by rw [map_smul, hf x, smul_zero]
 
-/-- **Substitution.** The image of a polynomial identity under an `R`-algebra map between free
+/-- *Substitution.* The image of a polynomial identity under an {lean}`R`-algebra map between free
 algebras, that is, the result of substituting a polynomial for each letter, is again a polynomial
 identity. -/
 theorem map (hf : f.IsPolynomialIdentity A) (φ : FreeAlgebra R X →ₐ[R] FreeAlgebra R Y) :

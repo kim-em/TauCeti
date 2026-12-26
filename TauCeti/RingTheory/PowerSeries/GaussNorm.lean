@@ -14,75 +14,86 @@ import Mathlib.Algebra.Order.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.RingTheory.Polynomial.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss norm of restricted power series
 
-A restricted power series has finite Gauss norm. At a positive radius, a nonzero restricted
-series has a last coefficient attaining that norm; the degree of that coefficient is the
-*distinguished degree* of the series, and `IsDistinguished` names the property. Over a
-nonarchimedean ring, a pair of distinguished degrees produces a dominant coefficient in a product
-as soon as the two distinguished coefficients multiply without loss of norm; this is automatic
-when the norm is multiplicative, and the Gauss norm is then multiplicative on restricted series.
+A restricted power series has finite Gauss norm. At a positive radius, a nonzero restricted series
+has a last coefficient attaining that norm; the degree of that coefficient is the _distinguished
+degree_ of the series, and {forward (full := TauCeti.PowerSeries.IsDistinguished)}`IsDistinguished`
+names the property. Over a nonarchimedean ring, a pair of distinguished degrees produces a dominant
+coefficient in a product as soon as the two distinguished coefficients multiply without loss of
+norm; this is automatic when the norm is multiplicative, and the Gauss norm is then multiplicative
+on restricted series.
 
 Distinguished degrees govern Weierstrass division and preparation for Tate algebras.
 Distinguishedness and its product law need only a seminormed ring; attainment for nonzero restricted
 series needs a normed ring. No completeness is needed, and any positive radius is allowed.
 
-At a positive radius, a nonzero restricted series has finitely many active degrees. Their maximum
-is the distinguished degree and their minimum the *lowest dominant degree* (`IsLowestDominant`);
-both are additive on products.
+At a positive radius, a nonzero restricted series has finitely many active degrees. Their maximum is
+the distinguished degree and their minimum the _lowest dominant degree_
+({forward (full := TauCeti.PowerSeries.IsLowestDominant)}`IsLowestDominant`); both are additive on
+products.
 
-See `TauCeti.RingTheory.PowerSeries.GaussNorm.Valuation` for the Gauss valuation and its
-lexicographic refinements above and below a positive radius, and
-`TauCeti.RingTheory.PowerSeries.GaussNorm.InfiniteSum` for coefficientwise infinite sums controlled
-by the Gauss norm.
+See {module -checked}`TauCeti.RingTheory.PowerSeries.GaussNorm.Valuation` for the Gauss valuation
+and its lexicographic refinements above and below a positive radius, and
+{module -checked}`TauCeti.RingTheory.PowerSeries.GaussNorm.InfiniteSum` for coefficientwise infinite
+sums controlled by the Gauss norm.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.IsDistinguished`: the Gauss norm is attained in degree `s` and every later
-  coefficient is strictly smaller.
-* `TauCeti.PowerSeries.IsLowestDominant`: the Gauss norm is positive and attained in degree `s`,
-  and every earlier coefficient is strictly smaller.
+* {forward}`TauCeti.PowerSeries.IsDistinguished`: the Gauss norm is attained in degree $`s` and
+  every later coefficient is strictly smaller.
+* {forward}`TauCeti.PowerSeries.IsLowestDominant`: the Gauss norm is positive and attained in degree
+  $`s`, and every earlier coefficient is strictly smaller.
 
 ## Main results
 
-* `TauCeti.PowerSeries.hasGaussNorm_add`, `TauCeti.PowerSeries.hasGaussNorm_mul` and
-  `TauCeti.PowerSeries.gaussNorm_mul_le`: boundedness and submultiplicativity at nonnegative radii
-  over ultrametric seminormed rings.
-* `PowerSeries.HasGaussNorm.isRestricted_of_abs_lt`: boundedness gives restrictedness inside.
-* `TauCeti.PowerSeries.gaussNorm_eq_of_forall_le`: a dominating coefficient attains the norm;
-  `PowerSeries.gaussNorm_zero_right`: at radius `0`, the Gauss norm is the norm of the
-  constant coefficient.
-* `TauCeti.PowerSeries.gaussNorm_le_gaussNorm_of_le`: monotonicity in the radius;
-  `TauCeti.PowerSeries.tendsto_gaussNorm_of_isRestricted`: right continuity for restricted series.
-* `TauCeti.PowerSeries.exists_isDistinguished` and `TauCeti.PowerSeries.IsDistinguished.unique`:
-  a nonzero restricted series has exactly one distinguished degree at a positive radius.
-* `TauCeti.PowerSeries.isDistinguished_of_norm_coeff_sub_lt`: over an ultrametric ring, a series
-  is distinguished once its coefficient in degree `s` is close to an element of maximal norm.
-* `Polynomial.Monic.isDistinguished`: a monic polynomial is distinguished of its degree at every
-  radius at which its leading term dominates, such as `1 + ∑ᵢ ‖pᵢ‖`
-  (`Polynomial.Monic.isDistinguished_one_add_sum_norm_coeff`).
-* `TauCeti.PowerSeries.IsDistinguished.trunc` preserves the distinguished degree;
-  `TauCeti.PowerSeries.IsDistinguished.gaussNorm_trunc` preserves the Gauss norm;
-  `TauCeti.PowerSeries.IsDistinguished.gaussNorm_sub_trunc_lt` bounds the tail strictly.
-* `TauCeti.PowerSeries.IsDistinguished.norm_coeff_mul_mul_pow_eq_gaussNorm_mul` identifies the
-  dominant product coefficient, and `TauCeti.PowerSeries.IsDistinguished.norm_coeff_mul_mul_pow_lt`
-  bounds other terms. `TauCeti.PowerSeries.IsDistinguished.gaussNorm_mul` and
-  `TauCeti.PowerSeries.IsDistinguished.mul` give the product laws when the dominant coefficients
-  multiply without loss of norm.
-* `TauCeti.PowerSeries.exists_isLowestDominant` and `TauCeti.PowerSeries.IsLowestDominant.unique`
-  give a unique lowest dominant degree; `TauCeti.PowerSeries.IsLowestDominant.mul` adds degrees
-  when the lowest dominant coefficients multiply without loss of norm.
-* `TauCeti.PowerSeries.gaussNorm_mul_of_isRestricted`: multiplicativity of the Gauss norm.
+* {forward}`TauCeti.PowerSeries.hasGaussNorm_add`, {forward}`TauCeti.PowerSeries.hasGaussNorm_mul`
+  and {forward}`TauCeti.PowerSeries.gaussNorm_mul_le`: boundedness and submultiplicativity at
+  nonnegative radii over ultrametric seminormed rings.
+* {forward}`PowerSeries.HasGaussNorm.isRestricted_of_abs_lt`: boundedness gives restrictedness
+  inside.
+* {forward}`TauCeti.PowerSeries.gaussNorm_eq_of_forall_le`: a dominating coefficient attains the
+  norm; {forward}`PowerSeries.gaussNorm_zero_right`: at radius $`0`, the Gauss norm is the norm of
+  the constant coefficient.
+* {forward}`TauCeti.PowerSeries.gaussNorm_le_gaussNorm_of_le`: monotonicity in the radius;
+  {forward}`TauCeti.PowerSeries.tendsto_gaussNorm_of_isRestricted`: right continuity for restricted
+  series.
+* {forward}`TauCeti.PowerSeries.exists_isDistinguished` and
+  {forward}`TauCeti.PowerSeries.IsDistinguished.unique`: a nonzero restricted series has exactly one
+  distinguished degree at a positive radius.
+* {forward}`TauCeti.PowerSeries.isDistinguished_of_norm_coeff_sub_lt`: over an ultrametric ring, a
+  series is distinguished once its coefficient in degree $`s` is close to an element of maximal
+  norm.
+* {forward}`Polynomial.Monic.isDistinguished`: a monic polynomial is distinguished of its degree at
+  every radius at which its leading term dominates, such as $`1 + \sum_i \|p_i\|`
+  ({forward}`Polynomial.Monic.isDistinguished_one_add_sum_norm_coeff`).
+* {forward}`TauCeti.PowerSeries.IsDistinguished.trunc` preserves the distinguished degree;
+  {forward}`TauCeti.PowerSeries.IsDistinguished.gaussNorm_trunc` preserves the Gauss norm;
+  {forward}`TauCeti.PowerSeries.IsDistinguished.gaussNorm_sub_trunc_lt` bounds the tail strictly.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.norm_coeff_mul_mul_pow_eq_gaussNorm_mul` identifies
+  the dominant product coefficient, and
+  {forward}`TauCeti.PowerSeries.IsDistinguished.norm_coeff_mul_mul_pow_lt` bounds other terms.
+  {forward}`TauCeti.PowerSeries.IsDistinguished.gaussNorm_mul` and
+  {forward}`TauCeti.PowerSeries.IsDistinguished.mul` give the product laws when the dominant
+  coefficients multiply without loss of norm.
+* {forward}`TauCeti.PowerSeries.exists_isLowestDominant` and
+  {forward}`TauCeti.PowerSeries.IsLowestDominant.unique` give a unique lowest dominant degree;
+  {forward}`TauCeti.PowerSeries.IsLowestDominant.mul` adds degrees when the lowest dominant
+  coefficients multiply without loss of norm.
+* {forward}`TauCeti.PowerSeries.gaussNorm_mul_of_isRestricted`: multiplicativity of the Gauss norm.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.
 
-The dominant-coefficient argument follows Mathlib's proof of `Polynomial.gaussNorm_mul`;
+The dominant-coefficient argument follows Mathlib's proof of {name}`Polynomial.gaussNorm_mul`;
 restrictedness replaces the finite-support argument for attaining the maximum. We use Mathlib's
-`PowerSeries.IsRestricted` and `PowerSeries.gaussNorm` throughout.
+{name}`PowerSeries.IsRestricted` and {name}`PowerSeries.gaussNorm` throughout.
 -/
 
 public section
@@ -92,7 +103,8 @@ namespace TauCeti.PowerSeries
 open Filter
 open scoped Topology
 
-/-- A monic polynomial of degree `s` has coefficient `1` in degree `s` as a power series. -/
+/-- A monic polynomial of degree {lean}`s` has coefficient $`1` in degree {lean}`s` as a power
+series. -/
 theorem _root_.Polynomial.IsMonicOfDegree.coeff_coe_self {R : Type*} [Semiring R] {s : ℕ}
     {p : Polynomial R} (hp : p.IsMonicOfDegree s) : (p : PowerSeries R).coeff s = 1 := by
   rw [Polynomial.coeff_coe, ← hp.natDegree_eq, hp.monic.coeff_natDegree]
@@ -180,7 +192,7 @@ theorem hasGaussNorm_of_tail_le {S : Type*} [Semiring S] {v : S → ℝ} {a : Po
     {N : ℕ} {δ : ℝ} (ha : ∀ n, N ≤ n → v (a.coeff n) * c ^ n ≤ δ) : a.HasGaussNorm v c :=
   (isBoundedUnder_of_eventually_le (eventually_atTop.mpr ⟨N, ha⟩)).bddAbove_range
 
-/-- If the weighted coefficient in degree `s` dominates every other one, the Gauss norm is the
+/-- If the weighted coefficient in degree {lean}`s` dominates every other one, the Gauss norm is the
 value it takes there. -/
 theorem gaussNorm_eq_of_forall_le {S : Type*} [Semiring S] {v : S → ℝ} {a : PowerSeries S}
     (h : ∀ m, v (a.coeff m) * c ^ m ≤ v (a.coeff s) * c ^ s) :
@@ -188,7 +200,7 @@ theorem gaussNorm_eq_of_forall_le {S : Type*} [Semiring S] {v : S → ℝ} {a : 
   le_antisymm ((PowerSeries.gaussNorm_eq v c a).trans_le (ciSup_le h))
     (PowerSeries.le_gaussNorm v c a ⟨_, Set.forall_mem_range.mpr h⟩ s)
 
-/-- At radius `0`, only the constant term contributes to the Gauss norm when its value is
+/-- At radius $`0`, only the constant term contributes to the Gauss norm when its value is
 nonnegative. -/
 theorem _root_.PowerSeries.gaussNorm_zero_right_of_nonneg {S : Type*} [Semiring S] {v : S → ℝ}
     (a : PowerSeries S) (hv : 0 ≤ v (_root_.PowerSeries.constantCoeff a)) :
@@ -196,13 +208,14 @@ theorem _root_.PowerSeries.gaussNorm_zero_right_of_nonneg {S : Type*} [Semiring 
   simpa using gaussNorm_eq_of_forall_le (s := 0) fun m ↦ by
     cases m with | zero => rfl | succ m => simpa [zero_pow m.succ_ne_zero] using hv
 
-/-- At radius `0`, the Gauss norm of a power series is the norm of its constant coefficient. -/
+/-- At radius $`0`, the Gauss norm of a power series is the norm of its constant coefficient. -/
 @[simp]
 theorem _root_.PowerSeries.gaussNorm_zero_right (a : PowerSeries R) :
     a.gaussNorm norm 0 = ‖_root_.PowerSeries.constantCoeff a‖ :=
   _root_.PowerSeries.gaussNorm_zero_right_of_nonneg a (norm_nonneg _)
 
-/-- Bounded nonnegative weighted coefficients at `s` remain bounded at every radius `0 ≤ r ≤ s`. -/
+/-- Bounded nonnegative weighted coefficients at {lean}`s` remain bounded at every radius
+$`0 \le r \le s`. -/
 theorem _root_.PowerSeries.HasGaussNorm.of_le {S : Type*} [Semiring S] {v : S → ℝ}
     {a : PowerSeries S} {r s : ℝ} (ha : a.HasGaussNorm v s) (hv : ∀ x, 0 ≤ v x)
     (hr : 0 ≤ r) (hrs : r ≤ s) : a.HasGaussNorm v r := by
@@ -211,8 +224,9 @@ theorem _root_.PowerSeries.HasGaussNorm.of_le {S : Type*} [Semiring S] {v : S �
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr hrs n) (hv _)).trans
       (PowerSeries.le_gaussNorm v s a ha n)⟩
 
-/-- **The Gauss norm is monotone in the radius**: if the weighted coefficients of `a` at radius
-`s` are bounded, the Gauss norm at a radius `0 ≤ r ≤ s` is at most the one at `s`. -/
+/-- *The Gauss norm is monotone in the radius*: if the weighted coefficients of {lean}`a` at radius
+{lean}`s` are bounded, the Gauss norm at a radius $`0 \le r \le s` is at most the one at {lean}`s`.
+-/
 theorem gaussNorm_le_gaussNorm_of_le {S : Type*} [Semiring S] {v : S → ℝ} {a : PowerSeries S}
     (hv : ∀ x, 0 ≤ v x) {r s : ℝ} (hr : 0 ≤ r) (hrs : r ≤ s) (ha : a.HasGaussNorm v s) :
     a.gaussNorm v r ≤ a.gaussNorm v s :=
@@ -239,9 +253,9 @@ theorem gaussNorm_pos (hc : 0 < c) (hf : f.HasGaussNorm norm c) (hf0 : f ≠ 0) 
     (PowerSeries.gaussNorm_eq_zero_iff norm c f norm_zero norm_nonneg
       (fun _ ↦ norm_eq_zero.mp) hc hf).mp h.symm
 
-/-- **Bounded weighted coefficients give restrictedness at smaller radii.** If the weighted
-coefficient norms `‖aₙ‖ c'ⁿ` are bounded, then `‖aₙ‖ cⁿ → 0` for every `c` with `|c| < c'`, being
-dominated by a multiple of `(|c| / c')ⁿ`. -/
+/-- *Bounded weighted coefficients give restrictedness at smaller radii.* If the weighted
+coefficient norms $`\|a_n\| c'^n` are bounded, then $`\|a_n\| c^n \to 0` for every {lean}`c` with
+$`|c| < c'`, being dominated by a multiple of $`(|c| / c')^n`. -/
 theorem _root_.PowerSeries.HasGaussNorm.isRestricted_of_abs_lt {c' : ℝ}
     (hf : f.HasGaussNorm norm c') (h : |c| < c') : f.IsRestricted c := by
   have hc' : 0 < c' := (abs_nonneg c).trans_lt h
@@ -252,10 +266,10 @@ theorem _root_.PowerSeries.HasGaussNorm.isRestricted_of_abs_lt {c' : ℝ}
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
     ((div_lt_one hc').mpr h)).const_mul B
 
-/-- **The Gauss norm is right continuous in the radius**: for a series restricted at radius `s`,
-if radii `rₙ ∈ [ρ, s]` tend to `ρ > 0`, the Gauss norms at `rₙ` tend to the Gauss norm at `ρ`.
-The weighted coefficients of high degree are uniformly small on `[ρ, s]`, and the finitely many of
-low degree grow by at most the factor `(rₙ / ρ) ^ N`. -/
+/-- *The Gauss norm is right continuous in the radius*: for a series restricted at radius {lean}`s`,
+if radii $`r_n \in [\rho, s]` tend to $`\rho > 0`, the Gauss norms at $`r_n` tend to the Gauss norm
+at {lean}`ρ`. The weighted coefficients of high degree are uniformly small on $`[\rho, s]`, and the
+finitely many of low degree grow by at most the factor $`(r_n / \rho)^N`. -/
 theorem tendsto_gaussNorm_of_isRestricted {s ρ : ℝ} {r : ℕ → ℝ} (hρ : 0 < ρ)
     (hρr : ∀ n, ρ ≤ r n) (hrs : ∀ n, r n ≤ s) (hr : Tendsto r atTop (𝓝 ρ))
     (hf : f.IsRestricted s) :
@@ -300,25 +314,26 @@ section SeminormedRing
 variable {R : Type*} [SeminormedRing R] {c : ℝ} {s t : ℕ} {f : PowerSeries R}
 
 variable (c) (s) (f) in
-/-- `f` is **distinguished of degree `s`** at the radius `c` when its Gauss norm at `c` is attained
-in degree `s` and every later coefficient is strictly smaller.
+/-- {lean}`f` is *distinguished of degree {lean}`s`* at the radius {lean}`c` when its Gauss norm at
+{lean}`c` is attained in degree {lean}`s` and every later coefficient is strictly smaller.
 
 At the unit radius this is a norm-theoretic analogue of the classical condition that the leading
-coefficient of `f` dominates, in the sense of Bosch–Güntzer–Remmert §5.2. At a positive radius, a
-nonzero restricted series is distinguished of exactly one degree
-(`TauCeti.PowerSeries.exists_isDistinguished` and
-`TauCeti.PowerSeries.IsDistinguished.unique`), so this is a genuine invariant of `f` and `c` rather
-than extra data.
+coefficient of {lean}`f` dominates, in the sense of Bosch–Güntzer–Remmert §5.2. At a positive
+radius, a nonzero restricted series is distinguished of exactly one degree
+({forward}`TauCeti.PowerSeries.exists_isDistinguished` and
+{forward}`TauCeti.PowerSeries.IsDistinguished.unique`), so this is a genuine invariant of {lean}`f`
+and {lean}`c` rather than extra data.
 
-The first field is the univariate reading of Mathlib's `MvPowerSeries.AchievesGaussNorm`; the
+The first field is the univariate reading of Mathlib's {name}`MvPowerSeries.AchievesGaussNorm`; the
 second is what makes the degree unique and pins down the dominant coefficient of a product.
 
-This is unrelated to `Polynomial.IsDistinguishedAt`, which asks a polynomial to be monic with its
-remaining coefficients in an ideal. -/
+This is unrelated to
+{name (scope := "Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished")}`Polynomial.IsDistinguishedAt`,
+which asks a polynomial to be monic with its remaining coefficients in an ideal. -/
 structure IsDistinguished : Prop where
-  /-- The Gauss norm is attained in degree `s`. -/
+  /-- The Gauss norm is attained in degree {lean}`s`. -/
   norm_coeff_mul_pow_eq : ‖f.coeff s‖ * c ^ s = f.gaussNorm norm c
-  /-- Every coefficient in a degree past `s` is strictly smaller. -/
+  /-- Every coefficient in a degree past {lean}`s` is strictly smaller. -/
   norm_coeff_mul_pow_lt : ∀ m, s < m → ‖f.coeff m‖ * c ^ m < f.gaussNorm norm c
 
 /-- A distinguished series has positive Gauss norm, without any sign assumption on the radius. -/
@@ -412,23 +427,23 @@ section SeminormedRing
 variable {R : Type*} [SeminormedRing R] {c : ℝ} {s t : ℕ} {f : PowerSeries R}
 
 variable (c) (s) (f) in
-/-- `s` is the **lowest dominant degree** of `f` at the radius `c` when the Gauss norm of `f` at
-`c` is positive and attained in degree `s`, and every earlier weighted coefficient norm is
-strictly smaller.
+/-- {lean}`s` is the *lowest dominant degree* of {lean}`f` at the radius {lean}`c` when the Gauss
+norm of {lean}`f` at {lean}`c` is positive and attained in degree {lean}`s`, and every earlier
+weighted coefficient norm is strictly smaller.
 
-This is the mirror image of `TauCeti.PowerSeries.IsDistinguished`, which singles out the *last*
-degree attaining the Gauss norm. The two degrees agree exactly when the Gauss norm is attained
-in a single degree. At a positive radius a nonzero restricted series has exactly one lowest
-dominant degree (`TauCeti.PowerSeries.exists_isLowestDominant` and
-`TauCeti.PowerSeries.IsLowestDominant.unique`), and over an ultrametric norm the lowest dominant
-degree of a product is the sum of those of the factors whenever the two lowest dominant
-coefficients multiply without loss of norm (`TauCeti.PowerSeries.IsLowestDominant.mul`). -/
+This is the mirror image of {name}`TauCeti.PowerSeries.IsDistinguished`, which singles out the
+_last_ degree attaining the Gauss norm. The two degrees agree exactly when the Gauss norm is
+attained in a single degree. At a positive radius a nonzero restricted series has exactly one lowest
+dominant degree ({forward}`TauCeti.PowerSeries.exists_isLowestDominant` and
+{forward}`TauCeti.PowerSeries.IsLowestDominant.unique`), and over an ultrametric norm the lowest
+dominant degree of a product is the sum of those of the factors whenever the two lowest dominant
+coefficients multiply without loss of norm ({forward}`TauCeti.PowerSeries.IsLowestDominant.mul`). -/
 structure IsLowestDominant : Prop where
   /-- The Gauss norm is positive. -/
   gaussNorm_pos : 0 < f.gaussNorm norm c
-  /-- The Gauss norm is attained in degree `s`. -/
+  /-- The Gauss norm is attained in degree {lean}`s`. -/
   norm_coeff_mul_pow_eq : ‖f.coeff s‖ * c ^ s = f.gaussNorm norm c
-  /-- Every coefficient in a degree before `s` is strictly smaller. -/
+  /-- Every coefficient in a degree before {lean}`s` is strictly smaller. -/
   norm_coeff_mul_pow_lt : ∀ m, m < s → ‖f.coeff m‖ * c ^ m < f.gaussNorm norm c
 
 /-- A series with a lowest dominant degree has bounded weighted coefficient norms. -/
@@ -458,7 +473,7 @@ theorem IsLowestDominant.le_of_forall_lt (hf : IsLowestDominant c s f)
     (h : ∀ m, m < t → ‖f.coeff m‖ * c ^ m < f.gaussNorm norm c) : t ≤ s :=
   not_lt.mp fun hst ↦ (h s hst).ne hf.norm_coeff_mul_pow_eq
 
-/-- A series distinguished of degree `0` has lowest dominant degree `0`. -/
+/-- A series distinguished of degree $`0` has lowest dominant degree $`0`. -/
 theorem IsDistinguished.isLowestDominant_zero (hf : IsDistinguished c 0 f) :
     IsLowestDominant c 0 f :=
   ⟨hf.gaussNorm_pos, hf.norm_coeff_mul_pow_eq, fun m hm ↦ absurd hm m.not_lt_zero⟩
@@ -480,7 +495,8 @@ theorem exists_isLowestDominant (hc : 0 < c) (hf : f.IsRestricted c) (hf0 : f �
   exact (PowerSeries.le_gaussNorm norm c f (hasGaussNorm_of_isRestricted hf) m).lt_of_ne
       (Nat.find_min hex hm)
 
-/-- A monomial `a Xⁿ` with `a ≠ 0` is distinguished of degree `n` at a positive radius. -/
+/-- A monomial $`a X^n` with $`a \ne 0` is distinguished of degree {lean}`n` at a positive radius.
+-/
 theorem isDistinguished_monomial (hc : 0 < c) {a : R} (ha : a ≠ 0) (n : ℕ) :
     IsDistinguished c n (PowerSeries.monomial n a) := by
   have hnorm : (PowerSeries.monomial n a).gaussNorm norm c = ‖a‖ * c ^ n :=
@@ -489,7 +505,8 @@ theorem isDistinguished_monomial (hc : 0 < c) {a : R} (ha : a ≠ 0) (n : ℕ) :
   simp only [PowerSeries.coeff_monomial, hm.ne', ite_false, norm_zero, zero_mul, hnorm]
   exact mul_pos (norm_pos_iff.mpr ha) (pow_pos hc n)
 
-/-- A monomial `a Xⁿ` with `a ≠ 0` has lowest dominant degree `n` at a positive radius. -/
+/-- A monomial $`a X^n` with $`a \ne 0` has lowest dominant degree {lean}`n` at a positive radius.
+-/
 theorem isLowestDominant_monomial (hc : 0 < c) {a : R} (ha : a ≠ 0) (n : ℕ) :
     IsLowestDominant c n (PowerSeries.monomial n a) := by
   have hf := isDistinguished_monomial hc ha n
@@ -505,8 +522,8 @@ section SeminormedRing
 
 variable {R : Type*} [SeminormedRing R] {c : ℝ} {s : ℕ} {f : PowerSeries R}
 
-/-- A monic polynomial of degree `s` whose lower weighted coefficients are at most `c ^ s` is
-distinguished of degree `s` at the radius `c > 0`: its Gauss norm `c ^ s` is attained by the
+/-- A monic polynomial of degree {lean}`s` whose lower weighted coefficients are at most $`c^s` is
+distinguished of degree {lean}`s` at the radius $`c > 0`: its Gauss norm $`c^s` is attained by the
 leading coefficient, and every later coefficient vanishes. -/
 theorem isDistinguished_of_isMonicOfDegree [NormOneClass R] (hc : 0 < c) {p : Polynomial R}
     (hp : p.IsMonicOfDegree s) (hle : ∀ k < s, ‖p.coeff k‖ * c ^ k ≤ c ^ s) :
@@ -526,9 +543,9 @@ theorem isDistinguished_of_isMonicOfDegree [NormOneClass R] (hc : 0 < c) {p : Po
   refine ⟨by simp [hnorm, hs], fun m hm ↦ ?_⟩
   simp [hnorm, hzero m hm, pow_pos hc s]
 
-/-- A linear polynomial `X - b` whose root lies in the closed disc of radius `c > 0` is
-distinguished of degree `1` at `c`: its Gauss norm `max ‖b‖ c` is `c`, attained by the leading
-coefficient. -/
+/-- A linear polynomial $`X - b` whose root lies in the closed disc of radius $`c > 0` is
+distinguished of degree $`1` at {lean}`c`: its Gauss norm $`\max \|b\| c` is {lean}`c`, attained by
+the leading coefficient. -/
 theorem isDistinguished_X_sub_C [NormOneClass R] (hc : 0 < c) {b : R} (hb : ‖b‖ ≤ c) :
     IsDistinguished c 1 (PowerSeries.X - PowerSeries.C b) := by
   have : Nontrivial R := NormOneClass.nontrivial
@@ -539,9 +556,9 @@ theorem isDistinguished_X_sub_C [NormOneClass R] (hc : 0 < c) {b : R} (hb : ‖b
     Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coeToPowerSeries.ringHom_apply,
     Polynomial.coe_X, Polynomial.coe_C] at h
 
-/-- A linear polynomial `X - b` whose root lies in the open disc of radius `c > 0` has lowest
-dominant degree `1` at `c`: its Gauss norm `c` is attained by the leading coefficient and not by
-the constant term `-b`. -/
+/-- A linear polynomial $`X - b` whose root lies in the open disc of radius $`c > 0` has lowest
+dominant degree $`1` at {lean}`c`: its Gauss norm {lean}`c` is attained by the leading coefficient
+and not by the constant term $`-b`. -/
 theorem isLowestDominant_X_sub_C [NormOneClass R] {b : R} (hb : ‖b‖ < c) :
     IsLowestDominant c 1 (PowerSeries.X - PowerSeries.C b) := by
   have hf := isDistinguished_X_sub_C ((norm_nonneg b).trans_lt hb) hb.le
@@ -551,8 +568,8 @@ theorem isLowestDominant_X_sub_C [NormOneClass R] {b : R} (hb : ‖b‖ < c) :
   obtain rfl : m = 0 := by omega
   simpa [hnorm] using hb
 
-/-- A monic polynomial `p` is distinguished of its degree at a radius `c > 0` at which no term
-`‖pᵢ‖ cⁱ` exceeds `c ^ natDegree p`, the size of the leading term. -/
+/-- A monic polynomial {lean}`p` is distinguished of its degree at a radius $`c > 0` at which no
+term $`\|p_i\| c^i` exceeds {lean}`c ^ p.natDegree`, the size of the leading term. -/
 theorem _root_.Polynomial.Monic.isDistinguished [NormOneClass R] {p : Polynomial R}
     (hp : p.Monic) (hc : 0 < c) (h : ∀ i, ‖p.coeff i‖ * c ^ i ≤ c ^ p.natDegree) :
     IsDistinguished c p.natDegree (p : PowerSeries R) := by
@@ -563,8 +580,8 @@ theorem _root_.Polynomial.Monic.isDistinguished [NormOneClass R] {p : Polynomial
   refine ⟨by simp [hnorm, hp.coeff_natDegree], fun m hm ↦ ?_⟩
   simp [hnorm, Polynomial.coeff_eq_zero_of_natDegree_lt hm, hc]
 
-/-- A monic polynomial `p` is distinguished of its degree at the radius `1 + ∑ᵢ ‖pᵢ‖`, which
-bounds the norms of all its coefficients. -/
+/-- A monic polynomial {lean}`p` is distinguished of its degree at the radius $`1 + \sum_i \|p_i\|`,
+which bounds the norms of all its coefficients. -/
 theorem _root_.Polynomial.Monic.isDistinguished_one_add_sum_norm_coeff [NormOneClass R]
     {p : Polynomial R} (hp : p.Monic) :
     IsDistinguished (1 + ∑ i ∈ p.support, ‖p.coeff i‖) p.natDegree (p : PowerSeries R) := by
@@ -601,7 +618,7 @@ unchanged. -/
       ite_eq_left (by omega : s < s + 1)] using hf.norm_coeff_mul_pow_eq
 
 /-- The truncation of a distinguished series just past its distinguished degree is again
-distinguished of that degree. It is the polynomial part `f⁻` a Weierstrass division divides by. -/
+distinguished of that degree. It is the polynomial part $`f^-` a Weierstrass division divides by. -/
 theorem IsDistinguished.trunc (hf : IsDistinguished c s f) :
     IsDistinguished c s ((f.trunc (s + 1) : Polynomial R) : PowerSeries R) := by
   refine ⟨?_, fun m hm ↦ ?_⟩
@@ -618,7 +635,7 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] {c : ℝ} {s : ℕ} {f : PowerSeries R}
 
-/-- The tail `f⁺` left by truncating a restricted distinguished series just past its
+/-- The tail $`f^+` left by truncating a restricted distinguished series just past its
 distinguished degree has strictly smaller Gauss norm than the series itself. This is the
 contraction factor of the Weierstrass division algorithm. -/
 theorem IsDistinguished.gaussNorm_sub_trunc_lt (hf : IsDistinguished c s f) (hc : 0 < c)
@@ -649,9 +666,10 @@ section Recognition
 
 variable {R : Type*} [SeminormedRing R] [IsUltrametricDist R] {c : ℝ} {s : ℕ} {f : PowerSeries R}
 
-/-- **Recognising a distinguished series.** `f` is distinguished of degree `s` once its weighted
-coefficient in degree `s` is closer than the Gauss norm to an element `a` of weighted norm equal to
-the Gauss norm, and every later weighted coefficient norm is smaller than the Gauss norm. -/
+/-- *Recognising a distinguished series.* {lean}`f` is distinguished of degree {lean}`s` once its
+weighted coefficient in degree {lean}`s` is closer than the Gauss norm to an element {lean}`a` of
+weighted norm equal to the Gauss norm, and every later weighted coefficient norm is smaller than the
+Gauss norm. -/
 theorem isDistinguished_of_norm_coeff_sub_lt {a : R} (ha : ‖a‖ * c ^ s = f.gaussNorm norm c)
     (hs : ‖f.coeff s - a‖ * c ^ s < f.gaussNorm norm c)
     (hm : ∀ m, s < m → ‖f.coeff m‖ * c ^ m < f.gaussNorm norm c) :
@@ -696,10 +714,10 @@ private theorem norm_coeff_mul_mul_pow_lt_of_lt (hc : 0 < c) (hbf : f.HasGaussNo
       (mul_nonneg (norm_nonneg _) (pow_nonneg hc.le _))).trans_lt
         (mul_lt_mul_of_pos_left h hf0)
 
-/-- **The strict estimate for the other product terms.** If `f` and `g` are distinguished of
-degrees `i` and `j`, a product term `f.coeff m * g.coeff n` with `i < m` or `j < n` has weighted
-norm strictly below the product of the Gauss norms. In degree `i + j` these are all the terms
-except the dominant one. -/
+/-- *The strict estimate for the other product terms.* If {lean}`f` and {lean}`g` are distinguished
+of degrees {lean}`i` and {lean}`j`, a product term {lean}`f.coeff m * g.coeff n` with $`i < m` or
+$`j < n` has weighted norm strictly below the product of the Gauss norms. In degree $`i + j` these
+are all the terms except the dominant one. -/
 theorem IsDistinguished.norm_coeff_mul_mul_pow_lt (hf : IsDistinguished c i f)
     (hg : IsDistinguished c j g) (hc : 0 < c) {m n : ℕ} (h : i < m ∨ j < n) :
     ‖f.coeff m * g.coeff n‖ * c ^ (m + n) <
@@ -717,8 +735,8 @@ private theorem IsLowestDominant.norm_coeff_mul_mul_pow_lt (hf : IsLowestDominan
 
 variable [IsUltrametricDist R]
 
-/-- If every product term in degree `m` is strictly below the product of the Gauss norms, so is
-the coefficient of `f * g` in degree `m`. -/
+/-- If every product term in degree {lean}`m` is strictly below the product of the Gauss norms, so
+is the coefficient of $`f \cdot g` in degree {lean}`m`. -/
 private theorem norm_coeff_mul_mul_pow_lt_of_forall_lt (hc : 0 ≤ c) {m : ℕ}
     (hlt : ∀ m₁ m₂, m₁ + m₂ = m →
       ‖f.coeff m₁ * g.coeff m₂‖ * c ^ (m₁ + m₂) < f.gaussNorm norm c * g.gaussNorm norm c) :
@@ -729,8 +747,8 @@ private theorem norm_coeff_mul_mul_pow_lt_of_forall_lt (hc : 0 ≤ c) {m : ℕ}
       have hsum : p.1 + p.2 = m := Finset.mem_antidiagonal.mp hp
       simpa only [hsum] using hlt p.1 p.2 hsum
 
-/-- A degree in which the coefficient of `f * g` realises the product of the Gauss norms makes the
-Gauss norm of `f * g` that product. -/
+/-- A degree in which the coefficient of $`f \cdot g` realises the product of the Gauss norms makes
+the Gauss norm of $`f \cdot g` that product. -/
 private theorem gaussNorm_mul_eq_of_norm_coeff_mul_pow_eq (hc : 0 < c)
     (hbf : f.HasGaussNorm norm c) (hbg : g.HasGaussNorm norm c) {k : ℕ}
     (hk : ‖(f * g).coeff k‖ * c ^ k = f.gaussNorm norm c * g.gaussNorm norm c) :
@@ -739,10 +757,10 @@ private theorem gaussNorm_mul_eq_of_norm_coeff_mul_pow_eq (hc : 0 < c)
     (gaussNorm_mul_le hc.le hbf hbg)
     (hk.symm.trans_le (PowerSeries.le_gaussNorm norm c (f * g) (hasGaussNorm_mul hc.le hbf hbg) k))
 
-/-- If degrees `i` and `j` attain the Gauss norms of `f` and `g`, the product of the two
-attaining coefficients has the product of their norms, and every other product term in degree
-`i + j` is strictly below the product of the Gauss norms, then the coefficient of `f * g` in
-degree `i + j` realises that product. -/
+/-- If degrees {lean}`i` and {lean}`j` attain the Gauss norms of {lean}`f` and {lean}`g`, the
+product of the two attaining coefficients has the product of their norms, and every other product
+term in degree $`i + j` is strictly below the product of the Gauss norms, then the coefficient of
+$`f \cdot g` in degree $`i + j` realises that product. -/
 private theorem norm_coeff_mul_mul_pow_eq_of_lt (hc : 0 < c)
     (hfi : ‖f.coeff i‖ * c ^ i = f.gaussNorm norm c)
     (hgj : ‖g.coeff j‖ * c ^ j = g.gaussNorm norm c)
@@ -769,11 +787,12 @@ private theorem norm_coeff_mul_mul_pow_eq_of_lt (hc : 0 < c)
   rw [hcoeff, hij, pow_add, ← hfi, ← hgj]
   ring
 
-/-- **The dominant coefficient of a product of distinguished series.** If `f` is distinguished of
-degree `i`, `g` of degree `j`, and the product of their distinguished coefficients has the product
-of their norms, then the coefficient of `f * g` in degree `i + j` realises the product of the two
-Gauss norms. The norm condition holds when the distinguished coefficient of `f` is a
-multiplicative unit, or when the norm of `R` is multiplicative. -/
+/-- *The dominant coefficient of a product of distinguished series.* If {lean}`f` is distinguished
+of degree {lean}`i`, {lean}`g` of degree {lean}`j`, and the product of their distinguished
+coefficients has the product of their norms, then the coefficient of $`f \cdot g` in degree $`i + j`
+realises the product of the two Gauss norms. The norm condition holds when the distinguished
+coefficient of {lean}`f` is a multiplicative unit, or when the norm of {lean}`R` is multiplicative.
+-/
 theorem IsDistinguished.norm_coeff_mul_mul_pow_eq_gaussNorm_mul (hf : IsDistinguished c i f)
     (hg : IsDistinguished c j g) (hc : 0 < c)
     (hij : ‖f.coeff i * g.coeff j‖ = ‖f.coeff i‖ * ‖g.coeff j‖) :
@@ -783,18 +802,18 @@ theorem IsDistinguished.norm_coeff_mul_mul_pow_eq_gaussNorm_mul (hf : IsDistingu
       have : m ≠ i ∨ n ≠ j := by simpa only [Ne, Prod.ext_iff, not_and_or] using hne
       omega
 
-/-- If `f` and `g` are distinguished of degrees `i` and `j` and the product of their
-distinguished coefficients has the product of their norms, then the Gauss norm of `f * g` is the
-product of the Gauss norms. -/
+/-- If {lean}`f` and {lean}`g` are distinguished of degrees {lean}`i` and {lean}`j` and the product
+of their distinguished coefficients has the product of their norms, then the Gauss norm of
+$`f \cdot g` is the product of the Gauss norms. -/
 theorem IsDistinguished.gaussNorm_mul (hf : IsDistinguished c i f) (hg : IsDistinguished c j g)
     (hc : 0 < c) (hij : ‖f.coeff i * g.coeff j‖ = ‖f.coeff i‖ * ‖g.coeff j‖) :
     (f * g).gaussNorm norm c = f.gaussNorm norm c * g.gaussNorm norm c :=
   gaussNorm_mul_eq_of_norm_coeff_mul_pow_eq hc hf.hasGaussNorm hg.hasGaussNorm
     (hf.norm_coeff_mul_mul_pow_eq_gaussNorm_mul hg hc hij)
 
-/-- If `f` and `g` are distinguished of degrees `i` and `j` at a positive radius and the product
-of their distinguished coefficients has the product of their norms, then `f * g` is distinguished
-of degree `i + j`. -/
+/-- If {lean}`f` and {lean}`g` are distinguished of degrees {lean}`i` and {lean}`j` at a positive
+radius and the product of their distinguished coefficients has the product of their norms, then
+$`f \cdot g` is distinguished of degree $`i + j`. -/
 theorem IsDistinguished.mul (hf : IsDistinguished c i f) (hg : IsDistinguished c j g)
     (hc : 0 < c) (hij : ‖f.coeff i * g.coeff j‖ = ‖f.coeff i‖ * ‖g.coeff j‖) :
     IsDistinguished c (i + j) (f * g) := by
@@ -803,9 +822,9 @@ theorem IsDistinguished.mul (hf : IsDistinguished c i f) (hg : IsDistinguished c
     hmul ▸ norm_coeff_mul_mul_pow_lt_of_forall_lt hc.le
       fun m₁ m₂ hsum ↦ hf.norm_coeff_mul_mul_pow_lt hg hc (by omega)⟩
 
-/-- The product of series with lowest dominant degrees `i` and `j` has lowest dominant degree
-`i + j` at a positive radius, provided the product of their lowest dominant coefficients has the
-product of their norms. -/
+/-- The product of series with lowest dominant degrees {lean}`i` and {lean}`j` has lowest dominant
+degree $`i + j` at a positive radius, provided the product of their lowest dominant coefficients has
+the product of their norms. -/
 theorem IsLowestDominant.mul (hf : IsLowestDominant c i f) (hg : IsLowestDominant c j g)
     (hc : 0 < c) (hij : ‖f.coeff i * g.coeff j‖ = ‖f.coeff i‖ * ‖g.coeff j‖) :
     IsLowestDominant c (i + j) (f * g) := by

@@ -17,70 +17,77 @@ import TauCeti.Algebra.Polynomial.Map.ZMod
 import TauCeti.Algebra.Polynomial.PartialFractions
 import TauCeti.RingTheory.Polynomial.Monic.Squarefree
 import TauCeti.RingTheory.Polynomial.Resultant.CommonFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant near a polynomial with a single double root
 
-Let `f` be a monic integral polynomial and `p` a natural number such that
-`f ≡ (X - r) ^ 2 * g (mod p)` for a monic `g` with `g(r)` prime to `p`. Modulo `p ^ 2` the
-discriminant of `f` is then determined by the single value `f(r)`:
+Let $`f` be a monic integral polynomial and $`p` a natural number such that
+$`f \equiv (X - r)^2 \cdot g \pmod{p}` for a monic $`g` with $`g(r)` prime to $`p`. Modulo $`p^2`
+the discriminant of $`f` is then determined by the single value $`f(r)`:
 
-`disc f ≡ -4 · f(r) · g(r) ^ 3 · disc g (mod p ^ 2)`.
+$`\operatorname{disc}(f) \equiv -4 \cdot f(r) \cdot g(r)^3 \cdot \operatorname{disc}(g) \pmod{p^2}`.
 
-As `p` divides `f(r)`, it divides `disc f`. When `p` is an odd prime dividing neither `g(r)` nor
-`disc g`, so that the reduction of `f` modulo `p` has exactly one repeated root and that root is
-double, `p ^ 2` divides `disc f` if and only if it divides `f(r)`: the discriminant has `p`-adic
-valuation exactly one if and only if `f(r)` does. This is the first-order behaviour of the
-discriminant along the stratum of residue polynomials with a single double root, which enters the
-count of monic polynomials whose discriminant has valuation exactly one.
+As $`p` divides $`f(r)`, it divides $`\operatorname{disc}(f)`. When $`p` is an odd prime dividing
+neither $`g(r)` nor $`\operatorname{disc}(g)`, so that the reduction of $`f` modulo $`p` has exactly
+one repeated root and that root is double, $`p^2` divides $`\operatorname{disc}(f)` if and only if
+it divides $`f(r)`: the discriminant has $`p`-adic valuation exactly one if and only if $`f(r)`
+does. This is the first-order behaviour of the discriminant along the stratum of residue polynomials
+with a single double root, which enters the count of monic polynomials whose discriminant has
+valuation exactly one.
 
 Conversely, every monic integral polynomial whose discriminant has valuation exactly one at a prime
-`p` lies on this stratum: its reduction modulo `p` is `(X - r) ^ 2 g` with `g` squarefree and
-`g(r) ≠ 0`. Otherwise the reduction and its derivative share a monic factor of degree at least two
-(the square root of the repeated part, or `(X - r) ^ 2` at a triple root), and `p ^ 2` divides the
-discriminant by `Polynomial.Monic.pow_natDegree_dvd_discr_of_dvd_map`. Together these give, for an
-odd prime `p`, a criterion for the discriminant of a monic polynomial to have valuation exactly one,
-in terms of its reduction modulo `p` and the single value `f(r)` modulo `p ^ 2`.
+$`p` lies on this stratum: its reduction modulo $`p` is $`(X - r)^2 g` with $`g` squarefree and
+$`g(r) \ne 0`. Otherwise the reduction and its derivative share a monic factor of degree at least
+two (the square root of the repeated part, or $`(X - r)^2` at a triple root), and $`p^2` divides the
+discriminant by {name}`Polynomial.Monic.pow_natDegree_dvd_discr_of_dvd_map`. Together these give,
+for an odd prime $`p`, a criterion for the discriminant of a monic polynomial to have valuation
+exactly one, in terms of its reduction modulo $`p` and the single value $`f(r)` modulo $`p^2`.
 
-The congruence comes from an identity over an arbitrary commutative ring `R` containing an
-element `π` with `π ^ 2 = 0`, such as `p` in `ZMod (p ^ 2)`: if `g` is monic and `g(r)` is a
-unit, then
-`disc ((X - r) ^ 2 * g + π * h) = -4 · π · h(r) · g(r) ^ 3 · disc g`
-for every `h` for which the left-hand polynomial stays monic of degree `deg g + 2`.
+The congruence comes from an identity over an arbitrary commutative ring $`R` containing an element
+$`\pi` with $`\pi^2 = 0`, such as $`p` in {forward_lean}`ZMod (p ^ 2)`: if $`g` is monic and $`g(r)`
+is a unit, then
+$`\operatorname{disc}((X - r)^2 \cdot g + \pi \cdot h) = -4 \cdot \pi \cdot h(r) \cdot g(r)^3 \cdot \operatorname{disc}(g)`
+for every $`h` for which the left-hand polynomial stays monic of degree $`\deg g + 2`.
 
 ## Main results
 
-* `Polynomial.discr_X_sub_C_sq_mul_add_C_mul`: the identity over a ring with `π ^ 2 = 0`.
-* `Polynomial.Monic.discr_modEq_of_dvd_sub_X_sub_C_sq_mul`: the congruence modulo `p ^ 2` for an
-  integral polynomial congruent to `(X - r) ^ 2 * g` modulo `p`.
-* `Polynomial.sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul`: for an odd prime `p` and `g` with
-  `p ∤ g(r)` and `p ∤ disc g`, `p ^ 2` divides `disc f` exactly when it divides `f(r)`.
-* `Polynomial.Monic.exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr`: if a prime
-  `p` divides `disc f` exactly once, the reduction of `f` modulo `p` is `(X - r) ^ 2 g` with `g`
-  monic squarefree and `g(r) ≠ 0`.
-* `Polynomial.exists_lift_of_map_eq_X_sub_C_sq_mul`: a reduction `(X - r) ^ 2 g` with `g` monic
-  squarefree and `g(r) ≠ 0` lifts to `f ≡ (X - r.val) ^ 2 G (mod p)` with `G` monic,
-  `p ∤ G(r.val)` and `p ∤ disc G`.
-* `Polynomial.dvd_discr_and_not_sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul`: for an odd prime `p`,
-  on that stratum `disc f` has valuation exactly one exactly when `p ^ 2 ∤ f(r)`.
-* `Polynomial.Monic.dvd_discr_and_not_sq_dvd_discr_iff`: for an odd prime `p`, `disc f` has
-  valuation exactly one if and only if `f ≡ (X - r) ^ 2 g (mod p)` with `p ∤ g(r)`, `p ∤ disc g`
-  and `p ^ 2 ∤ f(r)`.
+* {forward}`Polynomial.discr_X_sub_C_sq_mul_add_C_mul`: the identity over a ring with $`\pi^2 = 0`.
+* {forward}`Polynomial.Monic.discr_modEq_of_dvd_sub_X_sub_C_sq_mul`: the congruence modulo $`p^2`
+  for an integral polynomial congruent to $`(X - r)^2 \cdot g` modulo $`p`.
+* {forward}`Polynomial.sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul`: for an odd prime $`p` and $`g`
+  with $`p \nmid g(r)` and $`p \nmid \operatorname{disc}(g)`, $`p^2` divides
+  $`\operatorname{disc}(f)` exactly when it divides $`f(r)`.
+* {forward}`Polynomial.Monic.exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr`: if a
+  prime $`p` divides $`\operatorname{disc}(f)` exactly once, the reduction of $`f` modulo $`p` is
+  $`(X - r)^2 g` with $`g` monic squarefree and $`g(r) \ne 0`.
+* {forward}`Polynomial.exists_lift_of_map_eq_X_sub_C_sq_mul`: a reduction $`(X - r)^2 g` with $`g`
+  monic squarefree and $`g(r) \ne 0` lifts to $`f \equiv (X - r')^2 G \pmod{p}` with $`G`
+  monic, $`p \nmid G(r')` and $`p \nmid \operatorname{disc}(G)`.
+* {forward}`Polynomial.dvd_discr_and_not_sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul`: for an odd
+  prime $`p`, on that stratum $`\operatorname{disc}(f)` has valuation exactly one exactly when
+  $`p^2 \nmid f(r)`.
+* {forward}`Polynomial.Monic.dvd_discr_and_not_sq_dvd_discr_iff`: for an odd prime $`p`,
+  $`\operatorname{disc}(f)` has valuation exactly one if and only if
+  $`f \equiv (X - r)^2 g \pmod{p}` with $`p \nmid g(r)`, $`p \nmid \operatorname{disc}(g)` and
+  $`p^2 \nmid f(r)`.
 
 ## Implementation notes
 
-Over `R`, the polynomials `(X - r) ^ 2` and `g` are coprime because `g(r)` is a unit, so the
-partial fraction decomposition `Polynomial.exists_eq_mul_X_sub_C_pow_add_mul` writes
-`h = K (X - r) ^ 2 + ρ g` with `deg ρ < 2`. This factors `(X - r) ^ 2 g + π h` exactly as
-`((X - r) ^ 2 + π ρ) (g + π K)`, a one-step Hensel lift. The discriminant of a product of monic
-polynomials (`Polynomial.Monic.discr_mul`) then separates the quadratic factor, whose
-discriminant is `-4 π ρ(r)`, from a cofactor and a resultant that only matter modulo `π`.
+Over $`R`, the polynomials $`(X - r)^2` and $`g` are coprime because $`g(r)` is a unit, so the
+partial fraction decomposition {name}`Polynomial.exists_eq_mul_X_sub_C_pow_add_mul` writes
+$`h = K (X - r)^2 + \rho g` with $`\deg \rho < 2`. This factors $`(X - r)^2 g + \pi h` exactly as
+$`((X - r)^2 + \pi \rho) (g + \pi K)`, a one-step Hensel lift. The discriminant of a product of
+monic polynomials ({name}`Polynomial.Monic.discr_mul`) then separates the quadratic factor, whose
+discriminant is $`-4 \pi \rho(r)`, from a cofactor and a resultant that only matter modulo $`\pi`.
 
 ## References
 
-* A. Ash, J. Brakenhoff and T. Zarrabi, *Equality of polynomial and field discriminants*,
+* A. Ash, J. Brakenhoff and T. Zarrabi, _Equality of polynomial and field discriminants_,
   Experiment. Math. 16 (2007), §6.
-* M. Bhargava, A. Shankar and X. Wang, *Squarefree values of polynomial discriminants I*,
+* M. Bhargava, A. Shankar and X. Wang, _Squarefree values of polynomial discriminants I_,
   Invent. Math. 228 (2022), §1.
 -/
 
@@ -90,18 +97,18 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- Multiplication by an element `π` with `π ^ 2 = 0` only sees residues modulo `π`. -/
+/-- Multiplication by an element {lean}`π` with $`\pi^2 = 0` only sees residues modulo {lean}`π`. -/
 private theorem mul_eq_mul_of_mk_eq {π : R} (hπ : π ^ 2 = 0) {x y : R}
     (h : Ideal.Quotient.mk (Ideal.span {π}) x = Ideal.Quotient.mk _ y) : π * x = π * y := by
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp (Ideal.Quotient.eq.mp h)
   linear_combination c * hπ - π * hc
 
-/-- The square of a monic linear polynomial has degree `2`. -/
+/-- The square of a monic linear polynomial has degree $`2`. -/
 private theorem natDegree_X_sub_C_sq [Nontrivial R] (r : R) : ((X - C r) ^ 2).natDegree = 2 := by
   compute_degree!
 
-/-- The monic quadratic `(X - r) ^ 2 + π ρ` with `π ^ 2 = 0` and `deg ρ < 2` has discriminant
-`-4 π ρ(r)`. -/
+/-- The monic quadratic $`(X - r)^2 + \pi \rho` with $`\pi^2 = 0` and $`\deg \rho < 2` has
+discriminant $`-4 \pi \rho(r)`. -/
 private theorem discr_X_sub_C_sq_add_C_mul {π : R} (hπ : π ^ 2 = 0) (r : R) {ρ : R[X]}
     (hρ : ρ.natDegree < 2) : ((X - C r) ^ 2 + C π * ρ).discr = -4 * π * ρ.eval r := by
   nontriviality R
@@ -117,10 +124,11 @@ private theorem discr_X_sub_C_sq_add_C_mul {π : R} (hπ : π ^ 2 = 0) (r : R) {
   norm_num
   linear_combination c₁ ^ 2 * hπ
 
-/-- **The discriminant near a single double root.** Let `π` be an element of a commutative ring
-with `π ^ 2 = 0`, let `g` be monic with `g(r)` a unit, and let `h` be such that `π h` has degree
-less than `deg g + 2`, so that `(X - r) ^ 2 g + π h` is monic of degree `deg g + 2`. Then its
-discriminant is `-4 · π h(r) · g(r) ^ 3 · disc g`. -/
+/-- *The discriminant near a single double root.* Let {lean}`π` be an element of a commutative ring
+with $`\pi^2 = 0`, let {lean}`g` be monic with $`g(r)` a unit, and let {lean}`h` be such that
+$`\pi h` has degree less than $`\deg g + 2`, so that $`(X - r)^2 g + \pi h` is monic of degree
+$`\deg g + 2`. Then its discriminant is
+$`-4 \cdot \pi h(r) \cdot g(r)^3 \cdot \operatorname{disc}(g)`. -/
 theorem discr_X_sub_C_sq_mul_add_C_mul {π : R} (hπ : π ^ 2 = 0) {r : R} {g h : R[X]}
     (hg : g.Monic) (hgr : IsUnit (g.eval r)) (hh : (C π * h).natDegree < g.natDegree + 2) :
     ((X - C r) ^ 2 * g + C π * h).discr =
@@ -174,9 +182,11 @@ theorem discr_X_sub_C_sq_mul_add_C_mul {π : R} (hπ : π ^ 2 = 0) {r : R} {g h 
     (-4 * ρ.eval r * g.discr *
       (((X - C r) ^ 2 + C π * ρ).resultant (g + C π * K) + g.eval r ^ 2)) * hres
 
-/-- **The discriminant modulo `p ^ 2` near a single double root.** Let `f` and `g` be monic
-integral polynomials with `deg f = deg g + 2` and `f ≡ (X - r) ^ 2 g (mod p)`, and let `g(r)` be
-prime to `p`. Then `disc f ≡ -4 · f(r) · g(r) ^ 3 · disc g (mod p ^ 2)`. -/
+/-- *The discriminant modulo $`p^2` near a single double root.* Let {lean}`f` and {lean}`g` be monic
+integral polynomials with $`\deg f = \deg g + 2` and $`f \equiv (X - r)^2 g \pmod{p}`, and let
+$`g(r)` be prime to {lean}`p`. Then
+$`\operatorname{disc}(f) \equiv -4 \cdot f(r) \cdot g(r)^3 \cdot \operatorname{disc}(g) \pmod{p^2}`.
+-/
 theorem Monic.discr_modEq_of_dvd_sub_X_sub_C_sq_mul {f g : ℤ[X]} {r : ℤ} {p : ℕ} (hf : f.Monic)
     (hg : g.Monic) (hdeg : f.natDegree = g.natDegree + 2)
     (hfg : C (p : ℤ) ∣ f - (X - C r) ^ 2 * g) (hgr : IsCoprime (g.eval r) p) :
@@ -208,11 +218,13 @@ theorem Monic.discr_modEq_of_dvd_sub_X_sub_C_sq_mul {f g : ℤ[X]} {r : ℤ} {p 
   rw [← Nat.cast_pow, ← ZMod.intCast_eq_intCast_iff]
   simpa [φ, hfr, mul_assoc] using key
 
-/-- **Valuation one along the single-double-root stratum.** Let `p` be an odd prime, and let `f`
-and `g` be monic integral polynomials with `deg f = deg g + 2` and `f ≡ (X - r) ^ 2 g (mod p)`,
-where `p` divides neither `g(r)` nor `disc g`. Then `p ^ 2` divides `disc f` if and only if it
-divides `f(r)`. Since `p` divides both, the discriminant has `p`-adic valuation exactly one if
-and only if `f(r)` does. -/
+/-- *Valuation one along the single-double-root stratum.* Let {lean}`p` be an odd prime, and let
+{lean}`f` and {lean}`g` be monic integral polynomials with $`\deg f = \deg g + 2` and
+$`f \equiv (X - r)^2 g \pmod{p}`, where {lean}`p` divides neither $`g(r)` nor
+$`\operatorname{disc}(g)`. Then $`p^2` divides $`\operatorname{disc}(f)` if and only if it divides
+$`f(r)`. Since {lean}`p` divides both, the discriminant has {lean}`p`-adic valuation exactly one if
+and only if $`f(r)` does.
+-/
 theorem sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul {f g : ℤ[X]} {r : ℤ} {p : ℕ} (hp : p.Prime)
     (hp2 : p ≠ 2) (hf : f.Monic) (hg : g.Monic) (hdeg : f.natDegree = g.natDegree + 2)
     (hfg : C (p : ℤ) ∣ f - (X - C r) ^ 2 * g) (hgr : ¬ (p : ℤ) ∣ g.eval r)
@@ -234,11 +246,12 @@ theorem sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul {f g : ℤ[X]} {r : ℤ} {p :
     show -4 * f.eval r * g.eval r ^ 3 * g.discr = f.eval r * (-4 * g.eval r ^ 3 * g.discr) by ring]
   exact hu.dvd_mul_right_iff
 
-/-- **Discriminants of valuation one have a single double root modulo `p`.** Let `f` be a monic
-integral polynomial and `p` a prime dividing its discriminant exactly once. Then the reduction of
-`f` modulo `p` is `(X - r) ^ 2 g` with `g` monic and squarefree and `g(r) ≠ 0`: it has exactly one
-repeated root, which is rational and double. Otherwise the reduction and its derivative share a
-monic factor of degree at least two, and `p ^ 2` divides the discriminant. -/
+/-- *Discriminants of valuation one have a single double root modulo {lean}`p`.* Let {lean}`f` be a
+monic integral polynomial and {lean}`p` a prime dividing its discriminant exactly once. Then the
+reduction of {lean}`f` modulo {lean}`p` is $`(X - r)^2 g` with $`g` monic and squarefree and
+$`g(r) \ne 0`: it has exactly one repeated root, which is rational and double. Otherwise the
+reduction and its derivative share a monic factor of degree at least two, and $`p^2` divides the
+discriminant. -/
 theorem Monic.exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr {f : ℤ[X]}
     (hf : f.Monic) {p : ℕ} [Fact p.Prime] (hdvd : (p : ℤ) ∣ f.discr)
     (hsq : ¬ (p : ℤ) ^ 2 ∣ f.discr) :
@@ -271,10 +284,11 @@ theorem Monic.exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr {f :
   rw [(monic_X_sub_C r).natDegree_pow, natDegree_X_sub_C] at this
   omega
 
-/-- **Lifting a single-double-root reduction.** Let `p` be a prime and `f` an integral polynomial
-whose reduction modulo `p` is `(X - r) ^ 2 g` with `g` monic squarefree and `g(r) ≠ 0`. Then
-`f ≡ (X - r.val) ^ 2 G (mod p)` for a monic integral lift `G` of `g`, and `p` divides neither
-`G(r.val)` nor `disc G`. -/
+/-- *Lifting a single-double-root reduction.* Let {lean}`p` be a prime and {lean}`f` an integral
+polynomial whose reduction modulo {lean}`p` is $`(X - r)^2 g` with {lean}`g` monic squarefree and
+$`g(r) \ne 0`. Then $`f \equiv (X - r')^2 G \pmod{p}` (with $`r'` the {name}`ZMod.val` of $`r`) for
+a monic integral lift $`G` of {lean}`g`, and {lean}`p` divides neither $`G(r')` nor
+$`\operatorname{disc}(G)`. -/
 theorem exists_lift_of_map_eq_X_sub_C_sq_mul {f : ℤ[X]} {p : ℕ} [Fact p.Prime] {r : ZMod p}
     {g : (ZMod p)[X]} (hg : g.Monic) (hgs : Squarefree g) (hgr : g.eval r ≠ 0)
     (hfg : f.map (Int.castRingHom (ZMod p)) = (X - C r) ^ 2 * g) :
@@ -294,10 +308,11 @@ theorem exists_lift_of_map_eq_X_sub_C_sq_mul {f : ℤ[X]} {p : ℕ} [Fact p.Prim
   · rw [← hG.separable_map_zmod_iff_not_dvd_discr, hGφ, PerfectField.separable_iff_squarefree]
     exact hgs
 
-/-- **Valuation one along the single-double-root stratum, without a degree hypothesis.** Let `p`
-be an odd prime and `f`, `g` monic integral polynomials with `f ≡ (X - r) ^ 2 g (mod p)`, where
-`p` divides neither `g(r)` nor `disc g`. Then the discriminant of `f` has `p`-adic valuation
-exactly one if and only if `p ^ 2` does not divide `f(r)`. -/
+/-- *Valuation one along the single-double-root stratum, without a degree hypothesis.* Let {lean}`p`
+be an odd prime and {lean}`f`, {lean}`g` monic integral polynomials with
+$`f \equiv (X - r)^2 g \pmod{p}`, where {lean}`p` divides neither $`g(r)` nor
+$`\operatorname{disc}(g)`. Then the discriminant of {lean}`f` has {lean}`p`-adic valuation exactly
+one if and only if $`p^2` does not divide $`f(r)`. -/
 theorem dvd_discr_and_not_sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul {f g : ℤ[X]} {r : ℤ}
     {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hf : f.Monic) (hg : g.Monic)
     (hfg : C (p : ℤ) ∣ f - (X - C r) ^ 2 * g) (hgr : ¬ (p : ℤ) ∣ g.eval r)
@@ -325,10 +340,11 @@ theorem dvd_discr_and_not_sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul {f g : ℤ[
     ((hpr.mul_left _).mul_right _).mul_right _
   simpa using dvd_sub h₂ h₁
 
-/-- **Discriminants of valuation exactly one.** Let `p` be an odd prime and `f` a monic integral
-polynomial. The discriminant of `f` has `p`-adic valuation exactly one if and only if
-`f ≡ (X - r) ^ 2 g (mod p)` for a monic integral `g` and an integer `r` such that `p` divides
-neither `g(r)` nor `disc g`, while `p ^ 2` does not divide `f(r)`. -/
+/-- *Discriminants of valuation exactly one.* Let {lean}`p` be an odd prime and {lean}`f` a monic
+integral polynomial. The discriminant of {lean}`f` has {lean}`p`-adic valuation exactly one if and
+only if $`f \equiv (X - r)^2 g \pmod{p}` for a monic integral $`g` and an integer $`r` such that
+{lean}`p` divides neither $`g(r)` nor $`\operatorname{disc}(g)`, while $`p^2` does not divide
+$`f(r)`. -/
 theorem Monic.dvd_discr_and_not_sq_dvd_discr_iff {f : ℤ[X]} (hf : f.Monic) {p : ℕ}
     (hp : p.Prime) (hp2 : p ≠ 2) :
     ((p : ℤ) ∣ f.discr ∧ ¬ (p : ℤ) ^ 2 ∣ f.discr) ↔

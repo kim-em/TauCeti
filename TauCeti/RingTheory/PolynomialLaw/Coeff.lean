@@ -10,54 +10,62 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Algebra.MvPolynomial.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of polynomial laws
 
-For a polynomial law `f : M →ₚₗ[R] N` and a finite family `m : ι → M`, the value of `f` at the
-generic combination `∑ⱼ Xⱼ ⊗ mⱼ` over the polynomial ring `R[Xⱼ]` is a finite sum
-`∑ₖ Xᵏ ⊗ cₖ`. The coefficients `cₖ = coeff m f k` determine `f`: after scalar extension to any
-commutative `R`-algebra `S`,
-`f (∑ⱼ sⱼ ⊗ mⱼ) = ∑ₖ (∏ⱼ sⱼ ^ kⱼ) ⊗ coeff m f k`.
+For a polynomial law $`f` from $`M` to $`N` over $`R` and a finite family $`m : \iota \to M`, the
+value of $`f` at the generic combination $`\sum_j X_j \otimes m_j` over the polynomial ring
+$`R[X_j]` is a finite sum $`\sum_k X^k \otimes c_k`. The coefficients
+$`c_k = \operatorname{coeff}(m, f, k)` (see {forward}`PolynomialLaw.coeff`) determine $`f`: after
+scalar extension to any commutative $`R`-algebra $`S`,
+$`f\left(\sum_j s_j \otimes m_j\right) = \sum_k \left(\prod_j s_j^{k_j}\right) \otimes \operatorname{coeff}(m, f, k)`.
 
 These coefficients are the values of the linear maps out of divided powers which represent
 homogeneous polynomial laws, so this file supplies the comparison tools used to construct them:
 the change-of-variables formula for coefficients, the fact that a law is determined by its
-coefficients, and the vanishing of the coefficients of a homogeneous law of degree `d` outside
-total degree `d`.
+coefficients, and the vanishing of the coefficients of a homogeneous law of degree $`d` outside
+total degree $`d`.
 
-The underlying `PolynomialLaw`s are the Mathlib formalization by Antoine Chambert-Loir and
-María Inés de Frutos-Fernández. The coefficient map `PolynomialLaw.coeff`, the evaluation formula
-`PolynomialLaw.toFun_sum_tmul_eq_coeff_sum`, the extensionality lemma and the vanishing of
-coefficients of homogeneous laws follow the coefficient API of their polynomial-law
+The underlying polynomial laws ({name}`PolynomialLaw`) are the Mathlib formalization by Antoine
+Chambert-Loir and María Inés de Frutos-Fernández. The coefficient map
+{forward}`PolynomialLaw.coeff`, the evaluation formula
+{forward}`PolynomialLaw.toFun_sum_tmul_eq_coeff_sum`, the extensionality lemma and the vanishing
+of coefficients of homogeneous laws follow the coefficient API of their polynomial-law
 formalization in the DividedPowers project.
 
 ## Main declarations
 
-* `PolynomialLaw.coeff m`: the coefficients of a law at the generic combination of `m`, as an
-  `R`-linear map to finitely supported functions on monomials.
-* `PolynomialLaw.coeff_apply`: the coefficient of `Xᵏ`, extracted by `MvPolynomial.lcoeff`.
-* `PolynomialLaw.toFun_sum_tmul_eq_coeff_sum`: the value of a law on any finite sum of pure
-  tensors, in terms of its coefficients.
-* `PolynomialLaw.coeff_eq_sum_of_sum_tmul_eq`: change of variables for coefficients, and
-  `PolynomialLaw.coeff_eq_smul_of_sum_tmul_eq`, its form when a single monomial survives.
-* `PolynomialLaw.coeff_comp_equiv`, `PolynomialLaw.coeff_optionElim_zero`,
-  `PolynomialLaw.coeff_optionElim_smul`, `PolynomialLaw.coeff_optionElim_optionElim_self` and
-  `PolynomialLaw.coeff_optionElim_add`: coefficients are invariant under reindexing, ignore
-  vectors with exponent zero, scale by `r ^ n` with a vector scaled by `r`, merge two equal
+* {forward}`PolynomialLaw.coeff` applied to $`m`: the coefficients of a law at the generic
+  combination of $`m`, as an $`R`-linear map to finitely supported functions on monomials.
+* {forward}`PolynomialLaw.coeff_apply`: the coefficient of $`X^k`, extracted by
+  {name}`MvPolynomial.lcoeff`.
+* {forward}`PolynomialLaw.toFun_sum_tmul_eq_coeff_sum`: the value of a law on any finite sum of
+  pure tensors, in terms of its coefficients.
+* {forward}`PolynomialLaw.coeff_eq_sum_of_sum_tmul_eq`: change of variables for coefficients, and
+  {forward}`PolynomialLaw.coeff_eq_smul_of_sum_tmul_eq`, its form when a single monomial survives.
+* {forward}`PolynomialLaw.coeff_comp_equiv`, {forward}`PolynomialLaw.coeff_optionElim_zero`,
+  {forward}`PolynomialLaw.coeff_optionElim_smul`,
+  {forward}`PolynomialLaw.coeff_optionElim_optionElim_self` and
+  {forward}`PolynomialLaw.coeff_optionElim_add`: coefficients are invariant under reindexing,
+  ignore vectors with exponent zero, scale by $`r^n` with a vector scaled by $`r`, merge two equal
   vectors with a binomial coefficient, and split a sum of vectors along the antidiagonal.
-* `PolynomialLaw.coeff_optionElim_optionElim_zero` and
-  `PolynomialLaw.coeff_optionElim_add_of_exponent_one`: a vector in the second slot with exponent
-  zero is also ignored, so the coefficient in which a vector has exponent one is additive in it.
-* `PolynomialLaw.ext_coeff`: a law is determined by its coefficients on families indexed by
-  `Fin n`.
-* `PolynomialLaw.IsHomogeneousOfDegree.coeff_eq_zero`: a law homogeneous of degree `d` has no
-  coefficients outside total degree `d`.
+* {forward}`PolynomialLaw.coeff_optionElim_optionElim_zero` and
+  {forward}`PolynomialLaw.coeff_optionElim_add_of_exponent_one`: a vector in the second slot with
+  exponent zero is also ignored, so the coefficient in which a vector has exponent one is additive
+  in it.
+* {forward}`PolynomialLaw.ext_coeff`: a law is determined by its coefficients on families indexed
+  by $`\operatorname{Fin}(n)`.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.coeff_eq_zero`: a law homogeneous of degree $`d`
+  has no coefficients outside total degree $`d`.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  Chapitre I][Roby-1963]
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  Chapitre I \[Roby-1963\]
 -/
 
 public section
@@ -78,9 +86,9 @@ section Coeff
 variable {ι : Type*} [Fintype ι]
 
 variable (R N) in
-/-- The coefficients of polynomial laws `M →ₚₗ[R] N` at the generic combination `∑ⱼ Xⱼ ⊗ mⱼ`:
-`coeff m f k` is the coefficient of the monomial `Xᵏ` in `f (∑ⱼ Xⱼ ⊗ mⱼ)`, computed over the
-polynomial ring `R[Xⱼ]`. -/
+/-- The coefficients of polynomial laws {lean}`M →ₚₗ[R] N` at the generic combination
+$`\sum_j X_j \otimes m_j`: $`\operatorname{coeff}(m, f, k)` is the coefficient of the monomial
+$`X^k` in $`f(\sum_j X_j \otimes m_j)`, computed over the polynomial ring $`R[X_j]`. -/
 def coeff (m : ι → M) : (M →ₚₗ[R] N) →ₗ[R] (ι →₀ ℕ) →₀ N where
   toFun f := by
     classical
@@ -89,7 +97,8 @@ def coeff (m : ι → M) : (M →ₚₗ[R] N) →ₗ[R] (ι →₀ ℕ) →₀ N
   map_add' f g := by simp [toFun_add_apply]
   map_smul' r f := by simp [toFun_smul]
 
-/-- The coefficient of `Xᵏ` in `f (∑ⱼ Xⱼ ⊗ mⱼ)`, extracted by `MvPolynomial.lcoeff`. -/
+/-- The coefficient of $`X^k` in $`f(\sum_j X_j \otimes m_j)`, extracted by
+{name}`MvPolynomial.lcoeff`. -/
 theorem coeff_apply (m : ι → M) (f : M →ₚₗ[R] N) (k : ι →₀ ℕ) :
     coeff R N m f k = TensorProduct.lid R N ((lcoeff R k).rTensor N
       (f.toFun (MvPolynomial ι R) (∑ j, X j ⊗ₜ[R] m j))) := by
@@ -101,7 +110,8 @@ theorem coeff_apply (m : ι → M) (f : M →ₚₗ[R] N) (k : ι →₀ ℕ) :
       simp [coeff_monomial, Finsupp.single_apply]
   simp [coeff, TensorProduct.equivFinsuppOfBasisLeft_apply, hcoord]
 
-/-- The value of `f` at the generic combination `∑ⱼ Xⱼ ⊗ mⱼ` is `∑ₖ Xᵏ ⊗ coeff m f k`. -/
+/-- The value of {lean}`f` at the generic combination $`\sum_j X_j \otimes m_j` is
+$`\sum_k X^k \otimes \operatorname{coeff}(m, f, k)`. -/
 theorem toFun_sum_X_tmul (m : ι → M) (f : M →ₚₗ[R] N) :
     f.toFun (MvPolynomial ι R) (∑ j, X j ⊗ₜ[R] m j) =
       (coeff R N m f).sum fun k n ↦ monomial k 1 ⊗ₜ[R] n := by
@@ -112,8 +122,8 @@ theorem toFun_sum_X_tmul (m : ι → M) (f : M →ₚₗ[R] N) :
   simpa [coeff] using this.symm
 
 /-- The value of a polynomial law on a finite sum of pure tensors, in terms of its coefficients:
-`f (∑ⱼ sⱼ ⊗ mⱼ) = ∑ₖ (∏ⱼ sⱼ ^ kⱼ) ⊗ coeff m f k`, for a commutative `R`-algebra `S` in any
-universe. -/
+$`f(\sum_j s_j \otimes m_j) = \sum_k (\prod_j s_j ^ {k_j}) \otimes \operatorname{coeff}(m, f, k)`,
+for a commutative {lean}`R`-algebra {lean}`S` in any universe. -/
 theorem toFun_sum_tmul_eq_coeff_sum (m : ι → M) (f : M →ₚₗ[R] N) {S : Type*} [CommSemiring S]
     [Algebra R S] (s : ι → S) :
     f.toFun S (∑ j, s j ⊗ₜ[R] m j) =
@@ -125,9 +135,9 @@ theorem toFun_sum_tmul_eq_coeff_sum (m : ι → M) (f : M →ₚₗ[R] N) {S : T
   refine Finsupp.sum_congr fun k _ ↦ ?_
   simp [aeval_monomial, Finsupp.prod_fintype]
 
-/-- Change of variables for coefficients: if the generic combination of `m'` is obtained from
-`∑ⱼ sⱼ ⊗ mⱼ` for polynomials `sⱼ`, then each coefficient of `f` at `m'` is a combination of the
-coefficients of `f` at `m`. -/
+/-- Change of variables for coefficients: if the generic combination of {lean}`m'` is obtained from
+$`\sum_j s_j \otimes m_j` for polynomials $`s_j`, then each coefficient of {lean}`f` at {lean}`m'`
+is a combination of the coefficients of {lean}`f` at {lean}`m`. -/
 theorem coeff_eq_sum_of_sum_tmul_eq {κ : Type*} [Fintype κ] (f : M →ₚₗ[R] N) (m : ι → M)
     (s : ι → MvPolynomial κ R) (m' : κ → M)
     (h : ∑ j, s j ⊗ₜ[R] m j = ∑ i, X i ⊗ₜ[R] m' i) (k : κ →₀ ℕ) :
@@ -136,9 +146,9 @@ theorem coeff_eq_sum_of_sum_tmul_eq {κ : Type*} [Fintype κ] (f : M →ₚₗ[R
   rw [coeff_apply, ← h, toFun_sum_tmul_eq_coeff_sum, map_finsuppSum, map_finsuppSum]
   simp
 
-/-- Change of variables with a single surviving monomial: if the coefficient of `Xᵏ` in
-`∏ⱼ sⱼ ^ lⱼ` is `c` for `l = l₀` and zero for every other `l`, then
-`coeff m' f k = c • coeff m f l₀`. -/
+/-- Change of variables with a single surviving monomial: if the coefficient of $`X^k` in
+$`\prod_j s_j ^ {l_j}` is {lean}`c` for $`l = l_0` and zero for every other $`l`, then
+{lean}`coeff R N m' f k = c • coeff R N m f l₀`. -/
 theorem coeff_eq_smul_of_sum_tmul_eq {κ : Type*} [Fintype κ] [DecidableEq ι] (f : M →ₚₗ[R] N)
     (m : ι → M) (s : ι → MvPolynomial κ R) (m' : κ → M)
     (h : ∑ j, s j ⊗ₜ[R] m j = ∑ i, X i ⊗ₜ[R] m' i) (k : κ →₀ ℕ) (l₀ : ι →₀ ℕ) (c : R)
@@ -184,7 +194,7 @@ theorem coeff_optionElim_zero (a : M) (m : ι → M) (f : M →ₚₗ[R] N) (k :
   rw [coeff_eq_smul_of_sum_tmul_eq f (Option.elim' a m) (Option.elim' 0 X) m
     (by simp [Fintype.sum_option]) k _ 1 h, _root_.one_smul]
 
-/-- Scaling a vector with exponent `n` by `r` scales the coefficient by `r ^ n`. -/
+/-- Scaling a vector with exponent {lean}`n` by {lean}`r` scales the coefficient by $`r^n`. -/
 theorem coeff_optionElim_smul (n : ℕ) (r : R) (a : M) (m : ι → M) (f : M →ₚₗ[R] N)
     (k : ι →₀ ℕ) :
     coeff R N (Option.elim' (r • a) m) f (k.optionElim n) =
@@ -206,8 +216,8 @@ theorem coeff_optionElim_smul (n : ℕ) (r : R) (a : M) (m : ι → M) (f : M �
   exact coeff_eq_smul_of_sum_tmul_eq f (Option.elim' a m) s (Option.elim' (r • a) m)
     (by simp [s, Fintype.sum_option, ← smul_eq_C_mul, TensorProduct.smul_tmul]) K K (r ^ n) h
 
-/-- Two copies of the same vector, with exponents `x` and `y`, merge into one with exponent
-`x + y`, at the cost of the binomial coefficient `(x + y).choose x`. -/
+/-- Two copies of the same vector, with exponents {lean}`x` and {lean}`y`, merge into one with
+exponent $`x + y`, at the cost of the binomial coefficient {lean}`(x + y).choose x`. -/
 theorem coeff_optionElim_optionElim_self (x y : ℕ) (a : M) (m : ι → M) (f : M →ₚₗ[R] N)
     (k : ι →₀ ℕ) :
     coeff R N (Option.elim' a (Option.elim' a m)) f ((k.optionElim y).optionElim x) =
@@ -246,8 +256,9 @@ theorem coeff_optionElim_optionElim_self (x y : ℕ) (a : M) (m : ι → M) (f :
     (by simp [s, Fintype.sum_option, TensorProduct.add_tmul, add_assoc]) K L _ h,
     Nat.cast_smul_eq_nsmul]
 
-/-- A vector `a + b` with exponent `n` splits into the vectors `a` and `b`, summed over the
-exponent pairs in the antidiagonal of `n`, as in the divided-power binomial formula. -/
+/-- A vector $`a + b` with exponent {lean}`n` splits into the vectors {lean}`a` and {lean}`b`,
+summed over the exponent pairs in the antidiagonal of {lean}`n`, as in the divided-power binomial
+formula. -/
 theorem coeff_optionElim_add (n : ℕ) (a b : M) (m : ι → M) (f : M →ₚₗ[R] N) (k : ι →₀ ℕ) :
     coeff R N (Option.elim' (a + b) m) f (k.optionElim n) =
       ∑ q ∈ Finset.antidiagonal n,
@@ -293,7 +304,7 @@ theorem coeff_optionElim_optionElim_zero (n : ℕ) (a b : M) (m : ι → M) (f :
     rcases o with _ | _ | i <;> simp [e, Equiv.swap_apply_of_ne_of_ne]
   rw [← coeff_comp_equiv e, hm, hk, coeff_optionElim_zero]
 
-/-- The coefficient in which a vector `a` has exponent one is additive in `a`. -/
+/-- The coefficient in which a vector {lean}`a` has exponent one is additive in {lean}`a`. -/
 theorem coeff_optionElim_add_of_exponent_one (a b : M) (m : ι → M) (f : M →ₚₗ[R] N)
     (k : ι →₀ ℕ) :
     coeff R N (Option.elim' (a + b) m) f (k.optionElim 1) =
@@ -302,7 +313,8 @@ theorem coeff_optionElim_add_of_exponent_one (a b : M) (m : ι → M) (f : M →
   rw [coeff_optionElim_add, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero,
     Finset.sum_singleton, coeff_optionElim_zero, coeff_optionElim_optionElim_zero, add_comm]
 
-/-- A polynomial law is determined by its coefficients on families indexed by `Fin n`. -/
+/-- A polynomial law is determined by its coefficients on families indexed by {forward_lean}`Fin n`.
+-/
 theorem ext_coeff {f g : M →ₚₗ[R] N}
     (h : ∀ (n : ℕ) (m : Fin n → M), coeff R N m f = coeff R N m g) : f = g := by
   ext S _ _ x
@@ -310,7 +322,7 @@ theorem ext_coeff {f g : M →ₚₗ[R] N}
   obtain ⟨n, s, m, rfl⟩ := TensorProduct.exists_sum_tmul_eq x
   rw [toFun_sum_tmul_eq_coeff_sum, toFun_sum_tmul_eq_coeff_sum, h]
 
-/-- A law homogeneous of degree `d` has no coefficients outside total degree `d`. -/
+/-- A law homogeneous of degree {lean}`d` has no coefficients outside total degree {lean}`d`. -/
 theorem IsHomogeneousOfDegree.coeff_eq_zero {d : ℕ} {f : M →ₚₗ[R] N}
     (hf : f.IsHomogeneousOfDegree d) (m : ι → M) {k : ι →₀ ℕ} (hk : ∑ j, k j ≠ d) :
     coeff R N m f k = 0 := by

@@ -11,47 +11,54 @@ import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.LinearAlgebra.Matrix.Determinant.IdealDivisibility
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicities of a plane curve along its fibres, bounded by a resultant
 
-Let `F(z, z')` be a polynomial in two variables, viewed as a polynomial in `z` whose coefficients
-are polynomials in `z'`, so `F : R[X][X]`. Freezing `z' = b` gives the one-variable polynomial
-`F(·, b) = F.map (evalRingHom b)`. If `F(·, b)` has a root `a` of multiplicity `k + 1`, then
-`F(·, b)` and its derivative share the root `a` with multiplicity `k`, and the discriminant-type
-resultant `Res_z(F, ∂_z F) ∈ R[X]` vanishes to order at least `k` at `z' = b`.
+Let $`F(z, z')` be a polynomial in two variables, viewed as a polynomial in $`z` whose coefficients
+are polynomials in $`z'`, so $`F : R[X][X]`. Freezing $`z' = b` gives the one-variable polynomial
+$`F(\cdot, b)`, the image of $`F` under {name}`Polynomial.map` along {name}`Polynomial.evalRingHom`
+at $`b`. If $`F(\cdot, b)` has a root $`a` of multiplicity $`k + 1`, then $`F(\cdot, b)` and its
+derivative share the root $`a` with multiplicity $`k`, and the discriminant-type resultant
+$`\operatorname{Res}_z(F, \partial_z F) \in R[X]` vanishes to order at least $`k` at $`z' = b`.
 
-Summed over points with *distinct* second coordinates, the excess multiplicities
-`mult_a F(·, b) - 1` are therefore bounded by the degree of `Res_z(F, ∂_z F)` in `z'`, which is
-at most `(2 deg_z F - 1) deg_{z'} F`. For a squarefree `F` over a characteristic-zero GCD domain
-(for instance an irreducible `F` over `K[z']`, `K` a field of characteristic zero) the resultant
-is nonzero by `Squarefree.resultant_derivative_ne_zero`, so the bound applies.
+Summed over points with _distinct_ second coordinates, the excess multiplicities
+$`\operatorname{mult}_a F(\cdot, b) - 1` are therefore bounded by the degree of
+$`\operatorname{Res}_z(F, \partial_z F)` in $`z'`, which is at most $`(2 \deg_z F - 1) \deg_{z'} F`.
+For a squarefree $`F` over a characteristic-zero GCD domain (for instance an irreducible $`F` over
+$`K[z']`, $`K` a field of characteristic zero) the resultant is nonzero by
+{name (scope := "TauCeti.RingTheory.Polynomial.Resultant.Discriminant")}`Squarefree.resultant_derivative_ne_zero`,
+so the bound applies.
 
 This is the resultant multiplicity bound of the determinant method for real zeros of quadratic
-Dirichlet `L`-functions (Ben Green, *On Landau–Siegel zeros*, Hexagon 2610.00311, 2026,
-Appendix A): it controls how often an irreducible curve can vanish to high order in `z` at the
+Dirichlet $`L`-functions (Ben Green, _On Landau–Siegel zeros_, Hexagon 2610.00311, 2026,
+Appendix A): it controls how often an irreducible curve can vanish to high order in $`z` at the
 points of a grid.
 
-The underlying general fact is that the Sylvester matrix has `k` rows divisible by `t` as soon as
-the coefficients of index below `k` of both polynomials are divisible by `t`; translating the root
-to the origin (`Polynomial.resultant_taylor`) puts us in this situation with `t = X - C b`.
+The underlying general fact is that the Sylvester matrix has $`k` rows divisible by $`t` as soon as
+the coefficients of index below $`k` of both polynomials are divisible by $`t`; translating the root
+to the origin ({name}`Polynomial.resultant_taylor`) puts us in this situation with $`t = X - C(b)`.
 
 ## Main results
 
-* `Polynomial.pow_dvd_resultant_of_dvd_coeff`: if `t` divides the coefficients of index below `k`
-  of `f` and `g`, then `t ^ k` divides `resultant f g m n`.
-* `Polynomial.pow_dvd_resultant_derivative`: if `(X - C a) ^ (k + 1)` divides `F(·, b) ≠ 0`, then
-  `(X - C b) ^ k` divides `Res_z(F, ∂_z F)`.
-* `Polynomial.rootMultiplicity_map_sub_one_le_rootMultiplicity_resultant_derivative`: the same in
-  terms of root multiplicities.
-* `Polynomial.natDegree_resultant_le`: the degree of a resultant of bivariate polynomials in the
-  coefficient variable is at most `m b + n a`, where `a` and `b` bound the coefficient degrees of
-  the two polynomials and `m` and `n` are the degree bounds used for the Sylvester matrix.
-* `Polynomial.sum_rootMultiplicity_map_sub_one_le`: over a domain, for points with distinct
-  second coordinates the excess multiplicities sum to at most `(2 deg_z F - 1) d` when every
-  coefficient of `F` has degree at most `d` and `Res_z(F, ∂_z F) ≠ 0`.
-* `Polynomial.sum_rootMultiplicity_map_le`: the same bound for the multiplicities themselves,
-  plus the number of the points lying on the curve `F = 0`.
+* {forward}`Polynomial.pow_dvd_resultant_of_dvd_coeff`: if $`t` divides the coefficients of index
+  below $`k` of $`f` and $`g`, then $`t^k` divides $`\operatorname{resultant}(f, g, m, n)`.
+* {forward}`Polynomial.pow_dvd_resultant_derivative`: if $`(X - C a)^{k + 1}` divides
+  $`F(\cdot, b) \ne 0`, then $`(X - C b)^k` divides $`\operatorname{Res}_z(F, \partial_z F)`.
+* {forward}`Polynomial.rootMultiplicity_map_sub_one_le_rootMultiplicity_resultant_derivative`: the
+  same in terms of root multiplicities.
+* {forward}`Polynomial.natDegree_resultant_le`: the degree of a resultant of bivariate polynomials
+  in the coefficient variable is at most $`m b + n a`, where $`a` and $`b` bound the coefficient
+  degrees of the two polynomials and $`m` and $`n` are the degree bounds used for the Sylvester
+  matrix.
+* {forward}`Polynomial.sum_rootMultiplicity_map_sub_one_le`: over a domain, for points with distinct
+  second coordinates the excess multiplicities sum to at most $`(2 \deg_z F - 1) d` when every
+  coefficient of $`F` has degree at most $`d` and $`\operatorname{Res}_z(F, \partial_z F) \ne 0`.
+* {forward}`Polynomial.sum_rootMultiplicity_map_le`: the same bound for the multiplicities
+  themselves, plus the number of the points lying on the curve $`F = 0`.
 -/
 
 public section
@@ -62,9 +69,9 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- If `t` divides every coefficient of index below `k` of both `f` and `g`, then `t ^ k` divides
-the resultant `resultant f g m n`, for any degree bounds with `k ≤ m + n`: the first `k` rows of the
-Sylvester matrix only involve those coefficients. -/
+/-- If {lean}`t` divides every coefficient of index below {lean}`k` of both {lean}`f` and {lean}`g`,
+then $`t^k` divides the resultant {lean}`resultant f g m n`, for any degree bounds with
+$`k \le m + n`: the first {lean}`k` rows of the Sylvester matrix only involve those coefficients. -/
 theorem pow_dvd_resultant_of_dvd_coeff {f g : R[X]} {m n k : ℕ} {t : R} (hk : k ≤ m + n)
     (hf : ∀ l < k, t ∣ f.coeff l) (hg : ∀ l < k, t ∣ g.coeff l) :
     t ^ k ∣ resultant f g m n := by
@@ -83,9 +90,10 @@ theorem pow_dvd_resultant_of_dvd_coeff {f g : R[X]} {m n k : ℕ} {t : R} (hk : 
     rw [Fin.card_filter_val_lt, min_eq_right hk]
   simpa [resultant, prod_ite, hcard] using Matrix.prod_dvd_det_of_dvd_row _ _ hrow
 
-/-- **The resultant multiplicity bound, pointwise.** Let `F : R[X][X]` be a polynomial in `z` with
-coefficients in `R[z']`. If the fibre `F(·, b)` is nonzero and has a root `a` of multiplicity at
-least `k + 1`, then `(z' - b) ^ k` divides the resultant `Res_z(F, ∂_z F)`. -/
+/-- *The resultant multiplicity bound, pointwise.* Let $`F : R[X][X]` be a polynomial in $`z` with
+coefficients in $`R[z']`. If the fibre $`F(\cdot, b)` is nonzero and has a root {lean}`a` of
+multiplicity at least $`k + 1`, then $`(z' - b)^k` divides the resultant
+$`\operatorname{Res}_z(F, \partial_z F)`. -/
 theorem pow_dvd_resultant_derivative {F : R[X][X]} {a b : R} {k : ℕ}
     (hF : F.map (evalRingHom b) ≠ 0) (h : (X - C a) ^ (k + 1) ∣ F.map (evalRingHom b)) :
     (X - C b) ^ k ∣ resultant F (derivative F) := by
@@ -117,9 +125,10 @@ theorem pow_dvd_resultant_derivative {F : R[X][X]} {a b : R} {k : ℕ}
   rw [coeff_derivative]
   exact (hG (l + 1) hl).mul_right _
 
-/-- **The resultant multiplicity bound, multiplicity form.** If `Res_z(F, ∂_z F)` is nonzero, the
-multiplicity of a root `a` of the fibre `F(·, b)` exceeds the order of vanishing of
-`Res_z(F, ∂_z F)` at `z' = b` by at most one. -/
+/-- *The resultant multiplicity bound, multiplicity form.* If
+$`\operatorname{Res}_z(F, \partial_z F)` is nonzero, the multiplicity of a root {lean}`a` of the
+fibre $`F(\cdot, b)` exceeds the order of vanishing of $`\operatorname{Res}_z(F, \partial_z F)` at
+$`z' = b` by at most one. -/
 theorem rootMultiplicity_map_sub_one_le_rootMultiplicity_resultant_derivative {F : R[X][X]}
     (hF : resultant F (derivative F) ≠ 0) (a b : R) :
     (F.map (evalRingHom b)).rootMultiplicity a - 1 ≤
@@ -133,10 +142,11 @@ theorem rootMultiplicity_map_sub_one_le_rootMultiplicity_resultant_derivative {F
   rw [Nat.sub_add_cancel hμ]
   exact pow_rootMultiplicity_dvd _ _
 
-/-- **Degree of a bivariate resultant.** If every coefficient of `F : R[X][X]` has degree at most
-`a` and every coefficient of `G` has degree at most `b` in the coefficient variable, then the
-resultant `resultant F G m n` has degree at most `m * b + n * a`: the Sylvester matrix has `m`
-columns of coefficients of `G` and `n` columns of coefficients of `F`. -/
+/-- *Degree of a bivariate resultant.* If every coefficient of $`F : R[X][X]` has degree at most
+{lean}`a` and every coefficient of {lean}`G` has degree at most {lean}`b` in the coefficient
+variable, then the resultant {lean}`resultant F G m n` has degree at most $`m \cdot b + n \cdot a`:
+the Sylvester matrix has {lean}`m` columns of coefficients of {lean}`G` and {lean}`n` columns of
+coefficients of {lean}`F`. -/
 theorem natDegree_resultant_le {F G : R[X][X]} {a b : ℕ} (hF : ∀ i, (F.coeff i).natDegree ≤ a)
     (hG : ∀ i, (G.coeff i).natDegree ≤ b) (m n : ℕ) :
     (resultant F G m n).natDegree ≤ m * b + n * a := by
@@ -149,10 +159,11 @@ theorem natDegree_resultant_le {F G : R[X][X]} {a b : ℕ} (hF : ∀ i, (F.coeff
         split_ifs <;> simp [hF]
   simpa [resultant, Fin.sum_univ_add] using h
 
-/-- **The resultant multiplicity bound.** Let `F : R[X][X]` be a polynomial in `z` over `R[z']`
-whose coefficients have degree at most `d` in `z'`, with `Res_z(F, ∂_z F) ≠ 0`. For finitely
-many points `(a i, b i)` with pairwise distinct second coordinates, the excess multiplicities
-`mult_{a i} F(·, b i) - 1` sum to at most `(2 deg_z F - 1) d`. -/
+/-- *The resultant multiplicity bound.* Let $`F : R[X][X]` be a polynomial in $`z` over $`R[z']`
+whose coefficients have degree at most {lean}`d` in $`z'`, with
+$`\operatorname{Res}_z(F, \partial_z F) \ne 0`. For finitely many points $`(a(i), b(i))` with
+pairwise distinct second coordinates, the excess multiplicities
+$`\operatorname{mult}_{a(i)} F(\cdot, b(i)) - 1` sum to at most $`(2 \deg_z F - 1) d`. -/
 theorem sum_rootMultiplicity_map_sub_one_le [IsDomain R] {ι : Type*} {s : Finset ι}
     {a b : ι → R} (hb : Set.InjOn b s) {F : R[X][X]} (hF : resultant F (derivative F) ≠ 0)
     {d : ℕ} (hd : ∀ i, (F.coeff i).natDegree ≤ d) :
@@ -173,10 +184,10 @@ theorem sum_rootMultiplicity_map_sub_one_le [IsDomain R] {ι : Type*} {s : Finse
       rw [← add_mul]
       exact Nat.mul_le_mul_right _ (by have := natDegree_derivative_le F; omega)
 
-/-- **The resultant multiplicity bound, counting form.** Under the hypotheses of
-`Polynomial.sum_rootMultiplicity_map_sub_one_le`, the multiplicities `mult_{a i} F(·, b i)` sum
-to at most the number of the points `(a i, b i)` on the curve `F = 0` plus
-`(2 deg_z F - 1) d`. -/
+/-- *The resultant multiplicity bound, counting form.* Under the hypotheses of
+{name}`Polynomial.sum_rootMultiplicity_map_sub_one_le`, the multiplicities
+$`\operatorname{mult}_{a(i)} F(\cdot, b(i))` sum to at most the number of the points $`(a(i), b(i))`
+on the curve $`F = 0` plus $`(2 \deg_z F - 1) d`. -/
 theorem sum_rootMultiplicity_map_le [IsDomain R] [DecidableEq R] {ι : Type*} {s : Finset ι}
     {a b : ι → R} (hb : Set.InjOn b s) {F : R[X][X]} (hF : resultant F (derivative F) ≠ 0)
     {d : ℕ} (hd : ∀ i, (F.coeff i).natDegree ≤ d) :

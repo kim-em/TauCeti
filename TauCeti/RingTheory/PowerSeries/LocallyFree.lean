@@ -16,28 +16,32 @@ import TauCeti.Algebra.Module.Projective.Reduction.Basic
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Jacobson
 import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective modules over a power series ring are locally free
 
-Let `A` be a commutative ring and `P` a finite projective module over `A⟦X⟧`. Then `P` is free
-locally on `Spec A`: there are `f₁, …, f_r` generating the unit ideal of `A` such that each base
-change `A_{f_i}⟦X⟧ ⊗[A⟦X⟧] P` is free (`PowerSeries.exists_finset_span_eq_top_free_tensorProduct`).
-No hypothesis on `A` is needed; nonreduced and non-Noetherian rings are allowed.
+Let $`A` be a commutative ring and $`P` a finite projective module over $`A[[X]]`. Then $`P` is free
+locally on $`\operatorname{Spec} A`: there are $`f_1, \ldots, f_r` generating the unit ideal of $`A`
+such that each base change $`A_{f_i}[[X]] \otimes_{A[[X]]} P` is free
+({forward}`PowerSeries.exists_finset_span_eq_top_free_tensorProduct`). No hypothesis on $`A` is
+needed; nonreduced and non-Noetherian rings are allowed.
 
-The reduction `A ⊗[A⟦X⟧] P = P ⧸ X P` is a finite projective `A`-module, hence free after inverting
-suitable `f_i` (`Module.exists_finset_span_eq_top_free_tensor_away`). Its localization at `f_i` is
-the reduction modulo `X` of `A_{f_i}⟦X⟧ ⊗[A⟦X⟧] P`, and `X` lies in the Jacobson radical of
-`A_{f_i}⟦X⟧` (`PowerSeries.mem_jacobson_iff`), so a basis of the reduction lifts
-(`Module.free_tensorProduct_of_ker_le_jacobson`).
+The reduction $`A \otimes_{A[[X]]} P = P / X P` is a finite projective $`A`-module, hence free after
+inverting suitable $`f_i` ({name}`Module.exists_finset_span_eq_top_free_tensor_away`). Its
+localization at $`f_i` is the reduction modulo $`X` of $`A_{f_i}[[X]] \otimes_{A[[X]]} P`, and $`X`
+lies in the Jacobson radical of $`A_{f_i}[[X]]` ({name}`PowerSeries.mem_jacobson_iff`), so a basis
+of the reduction lifts ({name}`Module.free_tensorProduct_of_ker_le_jacobson`).
 
-This is the input for showing that every lattice in `A⸨X⸩ⁿ`, a point of the loop Grassmannian of
-`GL_n`, is locally on `Spec A` a translate of the standard lattice
-(`TauCeti.ProjectiveLattice.exists_finset_span_eq_top_GL_smul_standard_eq_baseChange`).
+This is the input for showing that every lattice in $`A((X))^n`, a point of the loop Grassmannian of
+$`\operatorname{GL}_n`, is locally on $`\operatorname{Spec} A` a translate of the standard lattice
+({name (scope := "TauCeti.RingTheory.AffineGrassmannian.Lattice.Orbit")}`TauCeti.ProjectiveLattice.exists_finset_span_eq_top_GL_smul_standard_eq_baseChange`).
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -48,9 +52,10 @@ namespace PowerSeries
 
 variable {A : Type*} [CommRing A]
 
-/-- **Finite projective modules over `A⟦X⟧` are free locally on `Spec A`.** For a finite projective
-`A⟦X⟧`-module `P` there are finitely many `f_i ∈ A` generating the unit ideal such that each base
-change `A_{f_i}⟦X⟧ ⊗[A⟦X⟧] P` is free over `A_{f_i}⟦X⟧`. -/
+/-- *Finite projective modules over {lean}`A⟦X⟧` are free locally on $`\operatorname{Spec} A`.* For
+a finite projective {lean}`A⟦X⟧`-module {lean}`P` there are finitely many $`f_i \in A` generating
+the unit ideal such that each base change $`A_{f_i}[[X]] \otimes_{A[[X]]} P` is free over
+$`A_{f_i}[[X]]`. -/
 theorem exists_finset_span_eq_top_free_tensorProduct (P : Type*) [AddCommGroup P]
     [Module A⟦X⟧ P] [Module.Finite A⟦X⟧ P] [Module.Projective A⟦X⟧ P] :
     ∃ s : Finset A, Ideal.span (s : Set A) = ⊤ ∧ ∀ f ∈ s,

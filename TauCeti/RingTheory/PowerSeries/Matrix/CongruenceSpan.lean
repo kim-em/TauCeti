@@ -8,30 +8,40 @@ module
 public import TauCeti.LinearAlgebra.Matrix.CongruenceSpan
 public import TauCeti.RingTheory.PowerSeries.Adic.Hom
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-Series Matrix Congruence Spans
 
 Combines denominator-clearing power-series truncation
-(`AlgHom.exists_pow_mul_eval_eq_add_pow_mul`) with matrix congruence spanning
-(`AlgHom.sq_nsmul_mem_span_natCongruentSet`) for invertible matrices over `S⟦X⟧` evaluated
-along `ev : S⟦X⟧ →ₐ[S] B` with `algebraMap S B z = (q : B) * ev X`.
+({name}`AlgHom.exists_pow_mul_eval_eq_add_pow_mul`) with matrix congruence spanning
+({name}`AlgHom.sq_nsmul_mem_span_natCongruentSet`) for invertible matrices over $`S[\![X]\!]`
+evaluated along an $`S`-algebra homomorphism $`\operatorname{ev}` from $`S[\![X]\!]` to $`B` with
+$`\operatorname{algebraMap}_{S,B}(z) = q \cdot \operatorname{ev}(X)`.
 
 ## Main results
 
-* `AlgHom.pow_nsmul_mem_span_natCongruentSet_of_eval`: for `V : (Matrix d d S⟦X⟧)ˣ`
-  evaluated along `ev : S⟦X⟧ →ₐ[S] B` with `algebraMap S B z = (q : B) * ev X`, if every `D`-th
-  tail `z ^ D * ev G` is congruent modulo `I` to an element of `S`, then `q ^ (2 * D) • x` lies in
-  `Submodule.span S (Matrix.natCongruentSet S (V.val.map ev) I)`.
+* {forward}`AlgHom.pow_nsmul_mem_span_natCongruentSet_of_eval`: for
+  $`V \in \operatorname{Matrix}(d, d, S[\![X]\!])^\times` evaluated along an $`S`-algebra
+  homomorphism $`\operatorname{ev}` from $`S[\![X]\!]` to $`B` with
+  $`\operatorname{algebraMap}_{S,B}(z) = q \cdot \operatorname{ev}(X)`, if every $`D`-th tail
+  $`z^D \cdot ev(G)` is congruent modulo $`I` to an element of $`S`, then $`q^{2 \cdot D} \cdot x` lies in {name}`Submodule.span` over $`S`
+  of {name}`Matrix.natCongruentSet` applied to $`S`, the {name}`Matrix.map` of the {name}`Units.val`
+  of $`V` along $`ev`, and $`I`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006), on Dwork-style
+* M. Kisin, _Crystalline representations and F-crystals_, Progr. Math. 253 (2006), on Dwork-style
   Frobenius radius factorizations.
-* Adapted from `New.Lift.Chart.pow_smul_mem_span_of_unit` of grh-lean
-  (https://github.com/lsernau/grh-lean, `src/Lib/PadicHodge/RadiusLemma.lean`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), generalized to arbitrary commutative rings, `S`-algebras, ideals,
-  and power-series evaluations.
+* Adapted from [New.Lift.Chart.pow\_smul\_mem\_span\_of\_unit][RadiusLemma-232] of grh-lean
+  (https://github.com/lsernau/grh-lean, [src/Lib/PadicHodge/RadiusLemma.lean][RadiusLemma],
+  Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary commutative rings,
+  $`S`-algebras, ideals, and power-series evaluations.
+
+[RadiusLemma-232]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/RadiusLemma.lean#L232
+[RadiusLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/RadiusLemma.lean
 -/
 
 public section
@@ -40,11 +50,11 @@ open Matrix PowerSeries
 
 namespace AlgHom
 
-/-- Specialization of `AlgHom.sq_nsmul_mem_span_natCongruentSet` to
-`V : (Matrix d d S⟦X⟧)ˣ` evaluated along `ev : S⟦X⟧ →ₐ[S] B` with
-`algebraMap S B z = (q : B) * ev X`: if every `D`-th tail `z ^ D * ev G` is congruent modulo `I`
-to an element of `S`, then `q ^ (2 * D) • x` lies in
-`Submodule.span S (Matrix.natCongruentSet S (V.val.map ev) I)`. -/
+/-- Specialization of {name}`AlgHom.sq_nsmul_mem_span_natCongruentSet` to
+{lean}`V : (Matrix d d S⟦X⟧)ˣ` evaluated along {lean}`ev : S⟦X⟧ →ₐ[S] B` with
+{lean}`algebraMap S B z = (q : B) * ev X`: if every {lean}`D`-th tail $`z^D \cdot ev(G)` is
+congruent modulo {lean}`I` to an element of {lean}`S`, then $`q^{2 \cdot D} \cdot x` lies in
+{lean}`Submodule.span S (Matrix.natCongruentSet S (V.val.map ev) I)`. -/
 theorem pow_nsmul_mem_span_natCongruentSet_of_eval {S B : Type*} [CommRing S] [CommRing B]
     [Algebra S B] {d : Type*} [Fintype d] [DecidableEq d]
     (ev : S⟦X⟧ →ₐ[S] B) (I : Ideal B) {z : S} {q D : ℕ}

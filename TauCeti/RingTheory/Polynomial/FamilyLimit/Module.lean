@@ -16,102 +16,113 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse limits of module quotients along a family of polynomials
 
-For a family of polynomials `g : ι → R[X]` over a ring `R` and an `R[X]`-module `N`, the
-*polynomial-family limit* of `N` is the `R[X]`-module
-`TauCeti.PolyFamilyLimitModule g N = lim_i N/(g i)N` of families `x i ∈ N/(g i)N` that are
-compatible with every reduction map: whenever `g i ∣ g j`, reducing `x j` modulo `g i` gives
-`x i`. The compatible-family construction, the projections, the universal property and the residue
-map follow those of the polynomial-family limit of rings `TauCeti.PolyFamilyLimit g`, in
-`TauCeti.RingTheory.Polynomial.FamilyLimit.Basic`.
+For a family of polynomials $`g : \iota \to R[X]` over a ring $`R` and an $`R[X]`-module $`N`, the
+_polynomial-family limit_ of $`N` is the $`R[X]`-module {forward}`TauCeti.PolyFamilyLimitModule`
+$`g` $`N` $`= \lim_i N/(g i)N` of families $`x i \in N/(g i)N` that are compatible with every
+reduction map: whenever $`g i \mid g j`, reducing $`x(j)` modulo $`g(i)` gives $`x(i)`. The
+compatible-family construction, the projections, the universal property and the residue map follow
+those of the polynomial-family limit of rings {name}`TauCeti.PolyFamilyLimit` $`g`, in
+{module}`TauCeti.RingTheory.Polynomial.FamilyLimit.Basic`.
 
-When `R` is commutative, the limit ring `TauCeti.PolyFamilyLimit g = lim_i R[X]/(g i)` acts on
-`lim_i N/(g i)N` coordinatewise: each `R[X]/(g i)` acts on `N/(g i)N`. This action extends that
-of `R[X]` through `TauCeti.PolyFamilyLimit.fromPoly`. An `R[X]`-linear equivalence `e : R[X] ≃ N`
-identifies the limit ring with `lim_i N/(g i)N`, sending `a` to `a • of g N (e 1)`: at the index
-`i`, a residue in `R[X]/(g i)` goes to its action on the class of `e 1` in `N/(g i)N`.
+When $`R` is commutative, the limit ring {name}`TauCeti.PolyFamilyLimit` $`g = \lim_i R[X]/(g i)`
+acts on $`\lim_i N/(g i)N` coordinatewise: each $`R[X]/(g i)` acts on $`N/(g i)N`. This action
+extends that of $`R[X]` through {name}`TauCeti.PolyFamilyLimit.fromPoly`. An $`R[X]`-linear
+equivalence $`e : R[X] \simeq N` identifies the limit ring with $`\lim_i N/(g i)N`, sending $`a` to
+$`a \cdot of g N (e 1)`: at the index $`i`, a residue in $`R[X]/(g i)` goes to its action on the
+class of $`e(1)` in $`N/(g i)N`.
 
-An `R[X]`-linear map `φ : N → N'` induces maps `N/(g i)N → N'/(g i)N'` that commute with the
-reductions, hence a map `lim_i N/(g i)N → lim_i N'/(g i)N'`. It is linear over the limit ring,
-sends identities to identities and composites to composites.
+An $`R[X]`-linear map $`\varphi : N \to N'` induces maps $`N/(g i)N \to N'/(g i)N'` that commute
+with the reductions, hence a map $`\lim_i N/(g i)N \to \lim_i N'/(g i)N'`. It is linear over the
+limit ring, sends identities to identities and composites to composites.
 
-For an `R`-module `M`, Mathlib's polynomial module `M[q] = PolynomialModule R M` and the family of
-products of cyclotomic polynomials of orders in a set `S`, this is Habiro's completion `M[q]^S` of
-the polynomial module, `TauCeti.CycloCompletionModule R S M`.
+For an $`R`-module $`M`, Mathlib's polynomial module $`M[q] = \operatorname{PolynomialModule}(R, M)`
+and the family of products of cyclotomic polynomials of orders in a set $`S`, this is Habiro's
+completion $`M[q]^S` of the polynomial module, {forward}`TauCeti.CycloCompletionModule` $`R` $`S`
+$`M`.
 
 The limit carries the inverse-limit topology, induced from the product of the discrete quotients
-`N/(g i)N`. For it the limit is a complete Hausdorff topological additive group, the projections are
-locally constant, and the action of the limit ring is continuous. The finite intersections of the
-kernels of the projections form a basis of neighborhoods of `0`. As these kernels are submodules
-over `R[X]` and over the limit ring, the topology is linear over both, and the limit is a
-nonarchimedean group. So a family in the limit is summable exactly when, for every index `i`, all
-but finitely many of its members vanish modulo `g i`. When the family is directed for
-divisibility, the kernels of the single projections already form such a basis, and the image of
-`N` is dense.
+$`N/(g i)N`. For it the limit is a complete Hausdorff topological additive group, the projections
+are locally constant, and the action of the limit ring is continuous. The finite intersections of
+the kernels of the projections form a basis of neighborhoods of $`0`. As these kernels are
+submodules over $`R[X]` and over the limit ring, the topology is linear over both, and the limit is
+a nonarchimedean group. So a family in the limit is summable exactly when, for every index $`i`, all
+but finitely many of its members vanish modulo $`g(i)`. When the family is directed for
+divisibility, the kernels of the single projections already form such a basis, and the image of $`N`
+is dense.
 
 ## Main definitions
 
-* `TauCeti.polyFamilyModuleCompat g N`: the submodule of compatible families in `∏ i, N/(g i)N`.
-* `TauCeti.PolyFamilyLimitModule g N`: the limit `lim_i N/(g i)N`.
-* `TauCeti.PolyFamilyLimitModule.proj i`: the projection to `N/(g i)N`.
-* `TauCeti.PolyFamilyLimitModule.liftCompatLinearMap`: the linear map induced by a compatible
-  family of linear maps into the quotients.
-* `TauCeti.PolyFamilyLimitModule.of g N`: the map `N → lim_i N/(g i)N` sending an element to its
-  family of residues.
-* `TauCeti.PolyFamilyLimitModule.instTopologicalSpace g N`: the inverse-limit topology, induced from
-  the product of the discrete quotients `N/(g i)N`.
-* For a commutative ring `R`, the `TauCeti.PolyFamilyLimit g`-module structure on
-  `TauCeti.PolyFamilyLimitModule g N`, built from the action of `AdjoinRoot (g i) = R[X]/(g i)` on
-  `N/(g i)N`.
-* `LinearEquiv.polyFamilyLimitModuleEquiv e`: the identification of the limit ring with
-  `lim_i N/(g i)N` induced by a linear equivalence `e : R[X] ≃ N`.
-* `TauCeti.PolyFamilyLimitModule.projSemilinearMap i`: the projection to `N/(g i)N`, semilinear
-  over the projection `TauCeti.PolyFamilyLimit.proj i` of the limit ring.
-* `TauCeti.PolyFamilyLimitModule.map g φ`: the map of limits induced by an `R[X]`-linear map `φ`,
-  linear over `TauCeti.PolyFamilyLimit g`.
+* {forward}`TauCeti.polyFamilyModuleCompat` $`g` $`N`: the submodule of compatible families in
+  $`\prod_i N/(g i)N`.
+* {forward}`TauCeti.PolyFamilyLimitModule` $`g` $`N`: the limit $`\lim_i N/(g i)N`.
+* {forward}`TauCeti.PolyFamilyLimitModule.proj` $`i`: the projection to $`N/(g i)N`.
+* {forward}`TauCeti.PolyFamilyLimitModule.liftCompatLinearMap`: the linear map induced by a
+  compatible family of linear maps into the quotients.
+* {forward}`TauCeti.PolyFamilyLimitModule.of` $`g` $`N`: the map $`N \to \lim_i N/(g i)N` sending an
+  element to its family of residues.
+* {forward}`TauCeti.PolyFamilyLimitModule.instTopologicalSpace` $`g` $`N`: the inverse-limit
+  topology, induced from the product of the discrete quotients $`N/(g i)N`.
+* For a commutative ring $`R`, the {name}`TauCeti.PolyFamilyLimit` $`g`-module structure on
+  {forward}`TauCeti.PolyFamilyLimitModule` $`g` $`N`, built from the action of {name}`AdjoinRoot`
+  $`(g(i)) = R[X]/(g i)` on $`N/(g i)N`.
+* {forward}`LinearEquiv.polyFamilyLimitModuleEquiv` $`e`: the identification of the limit ring with
+  $`\lim_i N/(g i)N` induced by a linear equivalence $`e : R[X] \simeq N`.
+* {forward}`TauCeti.PolyFamilyLimitModule.projSemilinearMap` $`i`: the projection to $`N/(g i)N`,
+  semilinear over the projection {name}`TauCeti.PolyFamilyLimit.proj` $`i` of the limit ring.
+* {forward}`TauCeti.PolyFamilyLimitModule.map` $`g` φ: the map of limits induced by an
+  $`R[X]`-linear map $`\varphi`, linear over {name}`TauCeti.PolyFamilyLimit` $`g`.
 
 ## Main results
 
-* `TauCeti.PolyFamilyLimitModule.ext`: an element is determined by its projections.
-* `TauCeti.PolyFamilyLimitModule.factor_proj`: the transition equation of the projections.
-* `TauCeti.PolyFamilyLimitModule.proj_liftCompatLinearMap`,
-  `TauCeti.PolyFamilyLimitModule.liftCompatLinearMap_unique`: the universal property of the
+* {forward}`TauCeti.PolyFamilyLimitModule.ext`: an element is determined by its projections.
+* {forward}`TauCeti.PolyFamilyLimitModule.factor_proj`: the transition equation of the projections.
+* {forward}`TauCeti.PolyFamilyLimitModule.proj_liftCompatLinearMap`,
+  {forward}`TauCeti.PolyFamilyLimitModule.liftCompatLinearMap_unique`: the universal property of the
   inverse limit.
-* `TauCeti.PolyFamilyLimitModule.proj_surjective`: every projection is surjective.
-* `TauCeti.isClosed_polyFamilyModuleCompat`: the compatible families are closed in the product of
-  the discrete quotients, so the limit is complete.
-* `TauCeti.PolyFamilyLimitModule.isLocallyConstant_proj`,
-  `TauCeti.PolyFamilyLimitModule.continuous_iff`: the projections are locally constant, and a map
-  into the limit is continuous exactly when its coordinates are locally constant.
-* `TauCeti.PolyFamilyLimitModule.hasBasis_nhds_zero_iInf_ker`: the finite intersections of the
-  kernels of the projections form a basis of neighborhoods of `0`.
-* `TauCeti.PolyFamilyLimitModule.summable_iff_forall_eventually_proj_eq_zero`: a family is summable
-  exactly when, for every index `i`, all but finitely many of its members vanish modulo `g i`.
-* `TauCeti.PolyFamilyLimitModule.hasBasis_nhds`, `TauCeti.PolyFamilyLimitModule.hasBasis_nhds_zero`:
-  for a directed family, the elements that agree with `x` at one index form a basis of
-  neighborhoods of `x`.
-* `TauCeti.PolyFamilyLimitModule.denseRange_of`: for a directed family, the image of `N` is dense.
-* `TauCeti.PolyFamilyLimitModule.proj_smul`: the polynomial-family limit acts coordinatewise.
-* `TauCeti.PolyFamilyLimitModule.fromPoly_smul`: its action extends that of `R[X]`.
-* `LinearEquiv.polyFamilyLimitModuleEquiv_fromPoly`, `LinearEquiv.proj_polyFamilyLimitModuleEquiv`,
-  `LinearEquiv.proj_polyFamilyLimitModuleEquiv_symm`: the identification induced by `e` sends the
-  image of a polynomial `p` to the image of `e p`. At the index `i` it is the identification
-  `LinearEquiv.quotientSMulTopEquiv` of `R[X]/(g i)` with `N/(g i)N`, under which a residue acts on
-  the class of `e 1` in `N/(g i)N`.
-* `TauCeti.PolyFamilyLimitModule.ker_proj_of_isSMulRegular`,
-  `TauCeti.PolyFamilyLimitModule.proj_eq_zero_iff_of_isSMulRegular`: if `g i` acts injectively on
-  `N` and every product `g i * g j` is a member of the family, the kernel of the projection to
-  `N/(g i)N` is `g i` times the limit.
-* `TauCeti.PolyFamilyLimitModule.proj_map`, `TauCeti.PolyFamilyLimitModule.map_of`,
-  `TauCeti.PolyFamilyLimitModule.map_id`, `TauCeti.PolyFamilyLimitModule.map_comp`: the coordinates
-  of the induced map, its compatibility with `TauCeti.PolyFamilyLimitModule.of`, and functoriality.
+* {forward}`TauCeti.PolyFamilyLimitModule.proj_surjective`: every projection is surjective.
+* {forward}`TauCeti.isClosed_polyFamilyModuleCompat`: the compatible families are closed in the
+  product of the discrete quotients, so the limit is complete.
+* {forward}`TauCeti.PolyFamilyLimitModule.isLocallyConstant_proj`,
+  {forward}`TauCeti.PolyFamilyLimitModule.continuous_iff`: the projections are locally constant, and
+  a map into the limit is continuous exactly when its coordinates are locally constant.
+* {forward}`TauCeti.PolyFamilyLimitModule.hasBasis_nhds_zero_iInf_ker`: the finite intersections of
+  the kernels of the projections form a basis of neighborhoods of $`0`.
+* {forward}`TauCeti.PolyFamilyLimitModule.summable_iff_forall_eventually_proj_eq_zero`: a family is
+  summable exactly when, for every index $`i`, all but finitely many of its members vanish modulo
+  $`g(i)`.
+* {forward}`TauCeti.PolyFamilyLimitModule.hasBasis_nhds`,
+  {forward}`TauCeti.PolyFamilyLimitModule.hasBasis_nhds_zero`: for a directed family, the elements
+  that agree with $`x` at one index form a basis of neighborhoods of $`x`.
+* {forward}`TauCeti.PolyFamilyLimitModule.denseRange_of`: for a directed family, the image of $`N`
+  is dense.
+* {forward}`TauCeti.PolyFamilyLimitModule.proj_smul`: the polynomial-family limit acts
+  coordinatewise.
+* {forward}`TauCeti.PolyFamilyLimitModule.fromPoly_smul`: its action extends that of $`R[X]`.
+* {forward}`LinearEquiv.polyFamilyLimitModuleEquiv_fromPoly`,
+  {forward}`LinearEquiv.proj_polyFamilyLimitModuleEquiv`,
+  {forward}`LinearEquiv.proj_polyFamilyLimitModuleEquiv_symm`: the identification induced by $`e`
+  sends the image of a polynomial $`p` to the image of $`e(p)`. At the index $`i` it is the
+  identification {name}`LinearEquiv.quotientSMulTopEquiv` of $`R[X]/(g i)` with $`N/(g i)N`, under
+  which a residue acts on the class of $`e(1)` in $`N/(g i)N`.
+* {forward}`TauCeti.PolyFamilyLimitModule.ker_proj_of_isSMulRegular`,
+  {forward}`TauCeti.PolyFamilyLimitModule.proj_eq_zero_iff_of_isSMulRegular`: if $`g(i)` acts
+  injectively on $`N` and every product $`g(i) \cdot g(j)` is a member of the family, the kernel of
+  the projection to $`N/(g i)N` is $`g(i)` times the limit.
+* {forward}`TauCeti.PolyFamilyLimitModule.proj_map`,
+  {forward}`TauCeti.PolyFamilyLimitModule.map_of`, {forward}`TauCeti.PolyFamilyLimitModule.map_id`,
+  {forward}`TauCeti.PolyFamilyLimitModule.map_comp`: the coordinates of the induced map, its
+  compatibility with {forward}`TauCeti.PolyFamilyLimitModule.of`, and functoriality.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §7.3.
 -/
 
@@ -128,8 +139,8 @@ section Ring
 
 variable [Ring R] (g : ι → R[X]) (N : Type*) [AddCommGroup N] [Module R[X] N]
 
-/-- The compatible families in `∏ i, N/(g i)N`: those `x` for which, whenever `g i ∣ g j`, the
-reduction from the quotient by `g j` to the quotient by `g i` sends `x j` to `x i`. -/
+/-- The compatible families in $`\prod_i N/(g i)N`: those $`x` for which, whenever $`g i \mid g j`,
+the reduction from the quotient by $`g(j)` to the quotient by $`g(i)` sends $`x(j)` to $`x(i)`. -/
 def polyFamilyModuleCompat :
     Submodule R[X] (∀ i, N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) where
   carrier := {x | ∀ (i j : ι) (h : g i ∣ g j),
@@ -139,15 +150,15 @@ def polyFamilyModuleCompat :
   smul_mem' c x hx i j h := by simp only [Pi.smul_apply, map_smul, hx i j h]
 
 variable {g N} in
-/-- A family of residues is compatible exactly when, for `g i ∣ g j`, reducing its coordinate at
-`j` modulo `g i` gives its coordinate at `i`. -/
+/-- A family of residues is compatible exactly when, for $`g i \mid g j`, reducing its coordinate at
+$`j` modulo $`g(i)` gives its coordinate at $`i`. -/
 theorem mem_polyFamilyModuleCompat {x : ∀ i, N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)} :
     x ∈ polyFamilyModuleCompat g N ↔ ∀ (i j : ι) (h : g i ∣ g j),
       Submodule.factor (Submodule.ideal_span_singleton_smul_le_of_dvd h ⊤) (x j) = x i :=
   Iff.rfl
 
 /-- The compatible families form a closed subset of the product of the discrete quotients
-`N/(g i)N`. -/
+$`N/(g i)N`. -/
 theorem isClosed_polyFamilyModuleCompat :
     @IsClosed (∀ i, N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N))
       (@Pi.topologicalSpace ι (fun i ↦ N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) fun _ ↦ ⊥)
@@ -165,20 +176,20 @@ theorem isClosed_polyFamilyModuleCompat :
   exact isClosed_iInter fun i ↦ isClosed_iInter fun j ↦ isClosed_iInter fun _ ↦
     isClosed_eq (continuous_of_discreteTopology.comp (continuous_apply j)) (continuous_apply i)
 
-/-- The polynomial-family limit `lim_i N/(g i)N` of an `R[X]`-module `N`: the module of families
-of residues compatible with the reductions along divisibility in the family `g`. -/
+/-- The polynomial-family limit $`\lim_i N/(g i)N` of an $`R[X]`-module {lean}`N`: the module of
+families of residues compatible with the reductions along divisibility in the family {lean}`g`. -/
 abbrev PolyFamilyLimitModule := ↥(polyFamilyModuleCompat g N)
 
 namespace PolyFamilyLimitModule
 
 variable {g N}
 
-/-- The projection `lim_i N/(g i)N → N/(g i)N` to the coordinate indexed by `i`. -/
+/-- The projection $`\lim_i N/(g i)N \to N/(g i)N` to the coordinate indexed by {lean}`i`. -/
 noncomputable def proj (i : ι) :
     PolyFamilyLimitModule g N →ₗ[R[X]] N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N) :=
   (LinearMap.proj i).comp (polyFamilyModuleCompat g N).subtype
 
-/-- The projection to `N/(g i)N` takes the coordinate at `i` of the underlying family. -/
+/-- The projection to $`N/(g i)N` takes the coordinate at {lean}`i` of the underlying family. -/
 theorem proj_apply (i : ι) (x : PolyFamilyLimitModule g N) :
     proj i x = (x : ∀ i, N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) i :=
   (rfl)
@@ -190,8 +201,8 @@ theorem proj_mk (i : ι) (x : ∀ i, N ⧸ (Ideal.span {g i} • ⊤ : Submodule
     proj i (⟨x, hx⟩ : PolyFamilyLimitModule g N) = x i :=
   (rfl)
 
-/-- The transition equation: for `g i ∣ g j`, reducing the coordinate at `j` modulo `g i` gives
-the coordinate at `i`. -/
+/-- The transition equation: for {lean}`g i ∣ g j`, reducing the coordinate at {lean}`j` modulo
+{lean}`g i` gives the coordinate at {lean}`i`. -/
 @[simp]
 theorem factor_proj {i j : ι} (hij : g i ∣ g j) (x : PolyFamilyLimitModule g N) :
     Submodule.factor (Submodule.ideal_span_singleton_smul_le_of_dvd hij ⊤) (proj j x) =
@@ -209,7 +220,7 @@ section liftCompatLinearMap
 variable {P : Type*} [AddCommMonoid P] [Module R[X] P]
   {φ : ∀ i, P →ₗ[R[X]] N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)}
 
-/-- The universal property of the inverse limit: a family of linear maps `P → N/(g i)N`
+/-- The universal property of the inverse limit: a family of linear maps $`P \to N/(g i)N`
 compatible with the reductions induces a linear map into the limit. -/
 noncomputable def liftCompatLinearMap
     (φ : ∀ i, P →ₗ[R[X]] N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N))
@@ -221,13 +232,13 @@ noncomputable def liftCompatLinearMap
     mem_polyFamilyModuleCompat.mpr fun i j hij ↦ by
       simpa using LinearMap.congr_fun (hφ i j hij) p
 
-/-- The coordinate at `i` of the induced map is `φ i`. -/
+/-- The coordinate at {lean}`i` of the induced map is {lean}`φ i`. -/
 @[simp]
 theorem proj_liftCompatLinearMap (hφ) (i : ι) (p : P) :
     proj i (liftCompatLinearMap φ hφ p) = φ i p := by
   simp [proj_apply, liftCompatLinearMap]
 
-/-- `proj_liftCompatLinearMap` as an equality of linear maps. -/
+/-- {name}`proj_liftCompatLinearMap` as an equality of linear maps. -/
 theorem proj_comp_liftCompatLinearMap (hφ) (i : ι) :
     (proj i).comp (liftCompatLinearMap φ hφ) = φ i :=
   LinearMap.ext (proj_liftCompatLinearMap hφ i)
@@ -245,13 +256,13 @@ theorem liftCompatLinearMap_unique (hφ) (ψ : P →ₗ[R[X]] PolyFamilyLimitMod
 end liftCompatLinearMap
 
 variable (g N) in
-/-- The map `N → lim_i N/(g i)N` sending an element to its family of residues, induced by the
-quotient maps `N → N/(g i)N`. -/
+/-- The map $`N \to \lim_i N/(g i)N` sending an element to its family of residues, induced by the
+quotient maps $`N \to N/(g i)N`. -/
 noncomputable def of : N →ₗ[R[X]] PolyFamilyLimitModule g N :=
   liftCompatLinearMap (fun i ↦ (Ideal.span {g i} • ⊤ : Submodule R[X] N).mkQ) fun _ _ hij ↦
     Submodule.factor_comp_mk (Submodule.ideal_span_singleton_smul_le_of_dvd hij ⊤)
 
-/-- The projection to `N/(g i)N` of the image of `n` is the residue of `n`. -/
+/-- The projection to $`N/(g i)N` of the image of {lean}`n` is the residue of {lean}`n`. -/
 @[simp]
 theorem proj_of (i : ι) (n : N) :
     proj i (of g N n) = Submodule.Quotient.mk (p := Ideal.span {g i} • ⊤) n := by
@@ -266,15 +277,15 @@ theorem proj_surjective (i : ι) : Function.Surjective (proj (g := g) (N := N) i
 /-! ### The inverse-limit topology -/
 
 variable (g N) in
-/-- The inverse-limit topology on `PolyFamilyLimitModule g N`, induced from the product of the
-discrete quotients `N/(g i)N`. -/
+/-- The inverse-limit topology on {lean}`PolyFamilyLimitModule g N`, induced from the product of the
+discrete quotients $`N/(g i)N`. -/
 instance instTopologicalSpace : TopologicalSpace (PolyFamilyLimitModule g N) :=
   TopologicalSpace.induced Subtype.val
     (@Pi.topologicalSpace ι (fun i ↦ N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) fun _ ↦ ⊥)
 
 variable (g N) in
-/-- The topology on `PolyFamilyLimitModule g N` is the initial topology of the projections into
-the discrete quotients. -/
+/-- The topology on {lean}`PolyFamilyLimitModule g N` is the initial topology of the projections
+into the discrete quotients. -/
 theorem topologicalSpace_eq_iInf_induced :
     instTopologicalSpace g N = ⨅ i, TopologicalSpace.induced (proj (g := g) (N := N) i) ⊥ := by
   let _ : ∀ i, TopologicalSpace (N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) := fun _ ↦ ⊥
@@ -283,8 +294,8 @@ theorem topologicalSpace_eq_iInf_induced :
   rw [induced_compose]
   exact congrArg (TopologicalSpace.induced · ⊥) (funext fun x ↦ (proj_apply i x).symm)
 
-/-- The neighborhoods of `x` are generated by the sets of elements with the same coordinate as `x`
-at one index. -/
+/-- The neighborhoods of {lean}`x` are generated by the sets of elements with the same coordinate as
+{lean}`x` at one index. -/
 theorem nhds_eq_iInf (x : PolyFamilyLimitModule g N) :
     𝓝 x = ⨅ i, 𝓟 {y | proj i y = proj i x} := by
   rw [topologicalSpace_eq_iInf_induced, nhds_iInf]
@@ -305,8 +316,8 @@ theorem continuous_proj (i : ι)
     Continuous (proj (g := g) (N := N) i) :=
   (isLocallyConstant_proj i).continuous
 
-/-- A map into `PolyFamilyLimitModule g N` is continuous if and only if all its coordinates are
-locally constant. -/
+/-- A map into {lean}`PolyFamilyLimitModule g N` is continuous if and only if all its coordinates
+are locally constant. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → PolyFamilyLimitModule g N} :
     Continuous f ↔ ∀ i, IsLocallyConstant (proj i ∘ f) := by
   rw [topologicalSpace_eq_iInf_induced, continuous_iInf_rng]
@@ -325,32 +336,32 @@ theorem isClosed_ker_proj (i : ι) :
     IsClosed (LinearMap.ker (proj (g := g) (N := N) i) : Set (PolyFamilyLimitModule g N)) :=
   (isLocallyConstant_proj i).isClosed_fiber 0
 
-/-- `PolyFamilyLimitModule g N` is a topological additive group: it is a submodule of the product of
-the discrete quotients `N/(g i)N`, with the induced topology. -/
+/-- {lean}`PolyFamilyLimitModule g N` is a topological additive group: it is a submodule of the
+product of the discrete quotients $`N/(g i)N`, with the induced topology. -/
 instance : IsTopologicalAddGroup (PolyFamilyLimitModule g N) := by
   let _ : ∀ i, TopologicalSpace (N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) := fun _ ↦ ⊥
   have : ∀ i, DiscreteTopology (N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) :=
     fun _ ↦ discreteTopology_bot _
   exact inferInstance
 
-/-- `PolyFamilyLimitModule g N` is Hausdorff: its topology is induced by the inclusion into the
-product of the discrete quotients `N/(g i)N`. -/
+/-- {lean}`PolyFamilyLimitModule g N` is Hausdorff: its topology is induced by the inclusion into
+the product of the discrete quotients $`N/(g i)N`. -/
 instance : T2Space (PolyFamilyLimitModule g N) := by
   let _ : ∀ i, TopologicalSpace (N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) := fun _ ↦ ⊥
   have : ∀ i, DiscreteTopology (N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) :=
     fun _ ↦ discreteTopology_bot _
   exact inferInstance
 
-/-- The canonical additive-group uniform structure on `PolyFamilyLimitModule g N` compatible with
-its inverse-limit topology. -/
+/-- The canonical additive-group uniform structure on {lean}`PolyFamilyLimitModule g N` compatible
+with its inverse-limit topology. -/
 noncomputable instance : UniformSpace (PolyFamilyLimitModule g N) :=
   IsTopologicalAddGroup.rightUniformSpace (PolyFamilyLimitModule g N)
 
 instance : IsUniformAddGroup (PolyFamilyLimitModule g N) :=
   isUniformAddGroup_of_addCommGroup
 
-/-- `PolyFamilyLimitModule g N` is complete for its group uniformity: it is a closed additive
-subgroup of the product of the discrete, hence complete, quotients `N/(g i)N`. -/
+/-- {lean}`PolyFamilyLimitModule g N` is complete for its group uniformity: it is a closed additive
+subgroup of the product of the discrete, hence complete, quotients $`N/(g i)N`. -/
 instance : CompleteSpace (PolyFamilyLimitModule g N) := by
   let _ : ∀ i, UniformSpace (N ⧸ (Ideal.span {g i} • ⊤ : Submodule R[X] N)) := fun _ ↦ ⊥
   have hind : Topology.IsInducing (polyFamilyModuleCompat g N).subtype :=
@@ -360,7 +371,7 @@ instance : CompleteSpace (PolyFamilyLimitModule g N) := by
   exact (AddMonoidHom.isUniformInducing_of_isInducing hind).completeSpace
     (hrange ▸ (isClosed_polyFamilyModuleCompat g N).isComplete)
 
-/-- The finite intersections of the kernels of the projections form a neighborhood basis of `0`. -/
+/-- The finite intersections of the kernels of the projections form a neighborhood basis of $`0`. -/
 theorem hasBasis_nhds_zero_iInf_ker :
     (𝓝 (0 : PolyFamilyLimitModule g N)).HasBasis (fun t : Set ι ↦ t.Finite)
       fun t ↦ ((⨅ i ∈ t, LinearMap.ker (proj (g := g) (N := N) i) :
@@ -371,16 +382,16 @@ theorem hasBasis_nhds_zero_iInf_ker :
   · ext t y
     simp
 
-/-- The topology of `PolyFamilyLimitModule g N` is linear over `R[X]`. -/
+/-- The topology of {lean}`PolyFamilyLimitModule g N` is linear over $`R[X]`. -/
 instance : IsLinearTopology R[X] (PolyFamilyLimitModule g N) :=
   IsLinearTopology.mk_of_hasBasis R[X] hasBasis_nhds_zero_iInf_ker
 
-/-- `PolyFamilyLimitModule g N` is a nonarchimedean additive group. -/
+/-- {lean}`PolyFamilyLimitModule g N` is a nonarchimedean additive group. -/
 instance : NonarchimedeanAddGroup (PolyFamilyLimitModule g N) :=
   IsLinearTopology.nonarchimedeanAddGroup R[X]
 
-/-- **Summability in the limit.** A family in `lim_i N/(g i)N` is summable exactly when, for every
-index `i`, all but finitely many of its members vanish modulo `g i`. -/
+/-- *Summability in the limit.* A family in $`\lim_i N/(g i)N` is summable exactly when, for every
+index $`i`, all but finitely many of its members vanish modulo $`g(i)`. -/
 theorem summable_iff_forall_eventually_proj_eq_zero {α : Type*}
     {x : α → PolyFamilyLimitModule g N} :
     Summable x ↔ ∀ i, ∀ᶠ a in cofinite, proj i (x a) = 0 := by
@@ -388,8 +399,8 @@ theorem summable_iff_forall_eventually_proj_eq_zero {α : Type*}
   rw [nhds_eq_iInf, tendsto_iInf]
   simp only [tendsto_principal, Set.mem_ofPred_eq, map_zero]
 
-/-- For a directed family, the elements with the same coordinate as `x` at one index form a
-neighborhood basis of `x`. -/
+/-- For a directed family, the elements with the same coordinate as {lean}`x` at one index form a
+neighborhood basis of {lean}`x`. -/
 theorem hasBasis_nhds [Nonempty ι] (hg : Directed (· ∣ ·) g) (x : PolyFamilyLimitModule g N) :
     (𝓝 x).HasBasis (fun _ : ι ↦ True) fun i ↦ {y | proj i y = proj i x} := by
   rw [nhds_eq_iInf]
@@ -399,7 +410,7 @@ theorem hasBasis_nhds [Nonempty ι] (hg : Directed (· ∣ ·) g) (x : PolyFamil
   · rw [Set.mem_ofPred_eq, ← factor_proj hik, hy, factor_proj hik]
   · rw [Set.mem_ofPred_eq, ← factor_proj hjk, hy, factor_proj hjk]
 
-/-- For a directed family, the kernels of the projections form a neighborhood basis of `0`. -/
+/-- For a directed family, the kernels of the projections form a neighborhood basis of $`0`. -/
 theorem hasBasis_nhds_zero [Nonempty ι] (hg : Directed (· ∣ ·) g) :
     (𝓝 (0 : PolyFamilyLimitModule g N)).HasBasis (fun _ : ι ↦ True)
       fun i ↦ (LinearMap.ker (proj (g := g) (N := N) i) : Set (PolyFamilyLimitModule g N)) := by
@@ -407,8 +418,8 @@ theorem hasBasis_nhds_zero [Nonempty ι] (hg : Directed (· ∣ ·) g) :
   ext y
   simp
 
-/-- For a directed family, the image of `N` is dense in `lim_i N/(g i)N`: an element agrees at any
-index with the image of a representative of its coordinate there. -/
+/-- For a directed family, the image of {lean}`N` is dense in $`\lim_i N/(g i)N`: an element agrees
+at any index with the image of a representative of its coordinate there. -/
 theorem denseRange_of (hg : Directed (· ∣ ·) g) : DenseRange (of g N) := by
   intro x
   cases isEmpty_or_nonempty ι
@@ -427,14 +438,15 @@ namespace PolyFamilyLimitModule
 
 variable [CommRing R] {g : ι → R[X]} {N : Type*} [AddCommGroup N] [Module R[X] N]
 
-/-- For a commutative ring `R`, the polynomial-family limit `lim_i R[X]/(g i)` acts on
-`lim_i N/(g i)N` coordinatewise. -/
+/-- For a commutative ring {lean}`R`, the polynomial-family limit $`\lim_i R[X]/(g i)` acts on
+$`\lim_i N/(g i)N` coordinatewise. -/
 noncomputable instance : SMul (PolyFamilyLimit g) (PolyFamilyLimitModule g N) where
   smul a x := ⟨fun i ↦ PolyFamilyLimit.proj i a • proj i x,
     mem_polyFamilyModuleCompat.mpr fun i j h ↦ by
       simp only [AdjoinRoot.factor_smul h, PolyFamilyLimit.algHomOfDvd_proj, factor_proj h]⟩
 
-/-- The coordinates of `a • x` are the products of the coordinates of `a` and `x`. -/
+/-- The coordinates of $`a \cdot x` are the products of the coordinates of {lean}`a` and {lean}`x`.
+-/
 @[simp]
 theorem proj_smul (i : ι) (a : PolyFamilyLimit g) (x : PolyFamilyLimitModule g N) :
     proj i (a • x) = PolyFamilyLimit.proj i a • proj i x :=
@@ -448,8 +460,8 @@ noncomputable instance : Module (PolyFamilyLimit g) (PolyFamilyLimitModule g N) 
   add_smul a b x := ext fun i ↦ by simp only [proj_smul, map_add, add_smul]
   zero_smul x := ext fun i ↦ by simp only [proj_smul, map_zero, zero_smul]
 
-/-- The projection to `N/(g i)N` as a semilinear map over the projection
-`TauCeti.PolyFamilyLimit.proj i` of the limit ring. -/
+/-- The projection to $`N/(g i)N` as a semilinear map over the projection
+{name}`TauCeti.PolyFamilyLimit.proj` $`i` of the limit ring. -/
 noncomputable def projSemilinearMap (i : ι) :
     PolyFamilyLimitModule g N
       →ₛₗ[(PolyFamilyLimit.proj (g := g) i : PolyFamilyLimit g →+* AdjoinRoot (g i))]
@@ -458,28 +470,29 @@ noncomputable def projSemilinearMap (i : ι) :
   map_add' := map_add (proj i)
   map_smul' := proj_smul i
 
-/-- The bundled projection is the `R[X]`-linear projection `TauCeti.PolyFamilyLimitModule.proj`. -/
+/-- The bundled projection is the $`R[X]`-linear projection
+{name}`TauCeti.PolyFamilyLimitModule.proj`. -/
 @[simp]
 theorem projSemilinearMap_apply (i : ι) (x : PolyFamilyLimitModule g N) :
     projSemilinearMap i x = proj i x :=
   (rfl)
 
-/-- The action of the polynomial-family limit extends that of `R[X]`. -/
+/-- The action of the polynomial-family limit extends that of $`R[X]`. -/
 @[simp]
 theorem fromPoly_smul (p : R[X]) (x : PolyFamilyLimitModule g N) :
     PolyFamilyLimit.fromPoly g p • x = p • x :=
   ext fun i ↦ by simp only [proj_smul, PolyFamilyLimit.proj_fromPoly, AdjoinRoot.mk_smul, map_smul]
 
-/-- The action of the polynomial-family limit is continuous: each coordinate of `a • x` depends only
-on the coordinates of `a` and of `x` at the same index. -/
+/-- The action of the polynomial-family limit is continuous: each coordinate of $`a \cdot x` depends
+only on the coordinates of $`a` and of $`x` at the same index. -/
 instance : ContinuousSMul (PolyFamilyLimit g) (PolyFamilyLimitModule g N) where
   continuous_smul := continuous_iff.2 fun i ↦ by
     simp only [Function.comp_def, proj_smul]
     exact ((PolyFamilyLimit.isLocallyConstant_proj i).comp_continuous continuous_fst).comp₂
       ((isLocallyConstant_proj i).comp_continuous continuous_snd) (· • ·)
 
-/-- The topology of `PolyFamilyLimitModule g N` is linear over the polynomial-family limit, as the
-kernels of the projections are submodules over it. -/
+/-- The topology of {lean}`PolyFamilyLimitModule g N` is linear over the polynomial-family limit, as
+the kernels of the projections are submodules over it. -/
 instance : IsLinearTopology (PolyFamilyLimit g) (PolyFamilyLimitModule g N) :=
   IsLinearTopology.mk_of_hasBasis (PolyFamilyLimit g)
     (s := fun t : Set ι ↦ ⨅ i ∈ t, LinearMap.ker (projSemilinearMap (g := g) (N := N) i))
@@ -491,9 +504,9 @@ section Kernel
 
 variable {i : ι}
 
-/-- **The kernel of a projection.** If `g i` acts injectively on `N` and every product
-`g i * g j` is a member `g k` of the family, the kernel of the projection to `N/(g i)N` is `g i`
-times the limit. -/
+/-- *The kernel of a projection.* If {lean}`g i` acts injectively on {lean}`N` and every product
+$`g(i) \cdot g(j)` is a member $`g(k)` of the family, the kernel of the projection to $`N/(g i)N` is
+{lean}`g i` times the limit. -/
 theorem ker_proj_of_isSMulRegular (hmul : ∀ j, ∃ k, g k = g i * g j)
     (hreg : IsSMulRegular N (g i)) :
     LinearMap.ker (proj i) =
@@ -532,8 +545,9 @@ theorem ker_proj_of_isSMulRegular (hmul : ∀ j, ∃ k, g k = g i * g j)
       Submodule.Quotient.mk_eq_zero]
     exact Submodule.smul_mem_smul hr Submodule.mem_top
 
-/-- Under the hypotheses of `TauCeti.PolyFamilyLimitModule.ker_proj_of_isSMulRegular`, an element
-of the limit projects to zero modulo `g i` exactly when it is `g i` times an element. -/
+/-- Under the hypotheses of {name}`TauCeti.PolyFamilyLimitModule.ker_proj_of_isSMulRegular`, an
+element of the limit projects to zero modulo {lean}`g i` exactly when it is {lean}`g i` times an
+element. -/
 theorem proj_eq_zero_iff_of_isSMulRegular (hmul : ∀ j, ∃ k, g k = g i * g j)
     (hreg : IsSMulRegular N (g i)) (x : PolyFamilyLimitModule g N) :
     proj i x = 0 ↔ ∃ y, g i • y = x := by
@@ -549,9 +563,9 @@ section Map
 variable {N' N'' : Type*} [AddCommGroup N'] [Module R[X] N'] [AddCommGroup N''] [Module R[X] N'']
 
 variable (g) in
-/-- The map `lim_i N/(g i)N → lim_i N'/(g i)N'` induced by an `R[X]`-linear map `φ : N → N'`. Its
-coordinate at `i` is the map `N/(g i)N → N'/(g i)N'` that `φ` induces, and it is linear over the
-limit ring `TauCeti.PolyFamilyLimit g`. -/
+/-- The map $`\lim_i N/(g i)N \to \lim_i N'/(g i)N'` induced by an $`R[X]`-linear map
+$`\varphi : N \to N'`. Its coordinate at $`i` is the map $`N/(g i)N \to N'/(g i)N'` that {lean}`φ`
+induces, and it is linear over the limit ring {lean}`TauCeti.PolyFamilyLimit g`. -/
 noncomputable def map (φ : N →ₗ[R[X]] N') :
     PolyFamilyLimitModule g N →ₗ[PolyFamilyLimit g] PolyFamilyLimitModule g N' where
   toFun := liftCompatLinearMap
@@ -566,14 +580,15 @@ noncomputable def map (φ : N →ₗ[R[X]] N') :
     simp only [proj_liftCompatLinearMap, LinearMap.comp_apply, proj_smul, RingHom.id_apply, ← hp,
       AdjoinRoot.mk_smul, map_smul]
 
-/-- The coordinate at `i` of the induced map is the map `N/(g i)N → N'/(g i)N'` induced by `φ`. -/
+/-- The coordinate at {lean}`i` of the induced map is the map $`N/(g i)N \to N'/(g i)N'` induced by
+{lean}`φ`. -/
 @[simp]
 theorem proj_map (φ : N →ₗ[R[X]] N') (i : ι) (x : PolyFamilyLimitModule g N) :
     proj i (map g φ x) =
       Submodule.mapQ _ _ φ (Submodule.smul_top_le_comap_smul_top _ φ) (proj i x) := by
   simp [map]
 
-/-- The induced map extends `φ`. -/
+/-- The induced map extends {lean}`φ`. -/
 @[simp]
 theorem map_of (φ : N →ₗ[R[X]] N') (n : N) : map g φ (of g N n) = of g N' (φ n) :=
   ext fun i ↦ by simp only [proj_map, proj_of, Submodule.mapQ_apply]
@@ -606,8 +621,8 @@ open TauCeti TauCeti.PolyFamilyLimitModule
 variable {R ι : Type*} [CommRing R] {g : ι → R[X]} {N : Type*} [AddCommGroup N] [Module R[X] N]
   (e : R[X] ≃ₗ[R[X]] N)
 
-/-- The coordinatewise identifications `e.quotientSMulTopEquiv (g i)` of `R[X]/(g i)` with
-`N/(g i)N` restrict to the compatible families. -/
+/-- The coordinatewise identifications {lean}`fun i ↦ e.quotientSMulTopEquiv (g i)` of
+$`R[X]/(g i)` with $`N/(g i)N` restrict to the compatible families. -/
 private noncomputable def polyFamilyCompatEquiv : PolyFamilyLimit g ≃ PolyFamilyLimitModule g N :=
   (Equiv.piCongrRight fun i ↦ (e.quotientSMulTopEquiv (g i)).toEquiv).subtypeEquiv fun x ↦ by
     simp only [mem_polyFamilyCompat, mem_polyFamilyModuleCompat, Equiv.piCongrRight_apply,
@@ -615,9 +630,10 @@ private noncomputable def polyFamilyCompatEquiv : PolyFamilyLimit g ≃ PolyFami
     exact forall₃_congr fun i j h ↦ by
       rw [factor_quotientSMulTopEquiv e h, EmbeddingLike.apply_eq_iff_eq]
 
-/-- A linear equivalence `e : R[X] ≃ N` identifies the limit ring `lim_i R[X]/(g i)` with
-`lim_i N/(g i)N`, linearly over the limit ring: `a` goes to `a • of g N (e 1)`. At the index `i` it
-is the identification `e.quotientSMulTopEquiv (g i)` of `R[X]/(g i)` with `N/(g i)N`. -/
+/-- A linear equivalence $`e : R[X] \simeq N` identifies the limit ring $`\lim_i R[X]/(g i)` with
+$`\lim_i N/(g i)N`, linearly over the limit ring: $`a` goes to $`a \cdot of g N (e 1)`. At the index
+$`i` it is the identification {lean}`fun i ↦ e.quotientSMulTopEquiv (g i)` of $`R[X]/(g i)` with
+$`N/(g i)N`. -/
 noncomputable def polyFamilyLimitModuleEquiv :
     PolyFamilyLimit g ≃ₗ[PolyFamilyLimit g] PolyFamilyLimitModule g N :=
   LinearEquiv.ofBijective (LinearMap.toSpanSingleton _ _ (of g N (e 1))) <| by
@@ -629,36 +645,37 @@ noncomputable def polyFamilyLimitModuleEquiv :
     rw [h]
     exact (polyFamilyCompatEquiv e).bijective
 
-/-- The identification induced by `e` sends `a` to `a` acting on the image of `e 1`. -/
+/-- The identification induced by {lean}`e` sends {lean}`a` to {lean}`a` acting on the image of
+{lean}`e 1`. -/
 theorem polyFamilyLimitModuleEquiv_apply (a : PolyFamilyLimit g) :
     e.polyFamilyLimitModuleEquiv a = a • of g N (e 1) := by
   rw [polyFamilyLimitModuleEquiv, LinearEquiv.ofBijective_apply, LinearMap.toSpanSingleton_apply]
 
-/-- The coordinate at `i` of the image of `a` is the image of the coordinate of `a` under the
-identification `e.quotientSMulTopEquiv (g i)`. -/
+/-- The coordinate at {lean}`i` of the image of {lean}`a` is the image of the coordinate of
+{lean}`a` under the identification {lean}`e.quotientSMulTopEquiv (g i)`. -/
 @[simp]
 theorem proj_polyFamilyLimitModuleEquiv (i : ι) (a : PolyFamilyLimit g) :
     proj i (e.polyFamilyLimitModuleEquiv a) =
       e.quotientSMulTopEquiv (g i) (PolyFamilyLimit.proj i a) := by
   rw [polyFamilyLimitModuleEquiv_apply, proj_smul, proj_of, quotientSMulTopEquiv_apply]
 
-/-- The coordinate at `i` of the inverse image of `x` is the inverse image of the coordinate of `x`
-under the identification `e.quotientSMulTopEquiv (g i)`. -/
+/-- The coordinate at {lean}`i` of the inverse image of {lean}`x` is the inverse image of the
+coordinate of {lean}`x` under the identification {lean}`e.quotientSMulTopEquiv (g i)`. -/
 @[simp]
 theorem proj_polyFamilyLimitModuleEquiv_symm (i : ι) (x : PolyFamilyLimitModule g N) :
     PolyFamilyLimit.proj i (e.polyFamilyLimitModuleEquiv.symm x) =
       (e.quotientSMulTopEquiv (g i)).symm (proj i x) := by
   rw [LinearEquiv.eq_symm_apply, ← proj_polyFamilyLimitModuleEquiv, LinearEquiv.apply_symm_apply]
 
-/-- The identification sends the image of a polynomial `p` in the limit ring to the image of
-`e p`. -/
+/-- The identification sends the image of a polynomial {lean}`p` in the limit ring to the image of
+{lean}`e p`. -/
 @[simp]
 theorem polyFamilyLimitModuleEquiv_fromPoly (p : R[X]) :
     e.polyFamilyLimitModuleEquiv (PolyFamilyLimit.fromPoly g p) = of g N (e p) :=
   PolyFamilyLimitModule.ext fun i ↦ by simp
 
-/-- The inverse identification sends the image of `n` to the image of the polynomial
-`e.symm n`. -/
+/-- The inverse identification sends the image of {lean}`n` to the image of the polynomial
+{lean}`e.symm n`. -/
 @[simp]
 theorem polyFamilyLimitModuleEquiv_symm_of (n : N) :
     e.polyFamilyLimitModuleEquiv.symm (of g N n) = PolyFamilyLimit.fromPoly g (e.symm n) := by

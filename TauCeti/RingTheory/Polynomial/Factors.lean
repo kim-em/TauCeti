@@ -21,89 +21,112 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.RingTheory.PrincipalIdealDomain
 import TauCeti.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monic irreducible factors of a polynomial over a field
 
-For a polynomial `f` over a field `K`, `Polynomial.Factors f` is the type of its distinct monic
-irreducible factors: the subtype of `K[X]` cut out by `Irreducible p ∧ p.Monic ∧ p ∣ f`. Working
-with this subtype rather than with `normalizedFactors f` keeps `DecidableEq K` out of the
-statements; the two are compared by Mathlib's `Polynomial.mem_normalizedFactors_iff`, whose
-conjunct order the predicate above follows.
+For a polynomial $`f` over a field $`K`, {forward}`Polynomial.Factors` of $`f` is the type of its
+distinct monic irreducible factors: the subtype of $`K[X]` cut out by
+$`\operatorname{Irreducible}(p) \land \operatorname{Monic}(p) \land p \mid f`. Working with this
+subtype rather than with $`\operatorname{normalizedFactors}(f)` keeps {forward_lean}`DecidableEq K`
+out of the statements; the two are compared by Mathlib's
+{name}`Polynomial.mem_normalizedFactors_iff`, whose conjunct order the predicate above follows.
 
-The factors are pairwise coprime, and when `f` is nonzero and squarefree their product is
-associated to `f`. The Chinese Remainder Theorem then decomposes `K[X] ⧸ (f)` into the product
-of the fields `K[X] ⧸ (p)`.
+The factors are pairwise coprime, and when $`f` is nonzero and squarefree their product is
+associated to $`f`. The Chinese Remainder Theorem then decomposes $`K[X] / (f)` into the product
+of the fields $`K[X] / (p)`.
 
 ## Main definitions
 
-* `Polynomial.Factors`: the distinct monic irreducible factors of `f`, as a type.
-* `Polynomial.Factors.linearEquivRoots`: the linear factors correspond to the roots of `f`, with
-  `linearEquivRoots_apply` and `linearEquivRoots_symm_apply` computing both directions.
-* `Polynomial.primeFactorsPermOfMapEq`: the permutation of
-  `UniqueFactorizationMonoid.primeFactors P` induced by an automorphism `σ : K ≃+* K` fixing `P`.
+* {forward}`Polynomial.Factors`: the distinct monic irreducible factors of $`f`, as a type.
+* {forward}`Polynomial.Factors.linearEquivRoots`: the linear factors correspond to the roots of
+  $`f`, with {forward (full := Polynomial.Factors.linearEquivRoots_apply)}`linearEquivRoots_apply`
+  and
+  {forward (full := Polynomial.Factors.linearEquivRoots_symm_apply)}`linearEquivRoots_symm_apply`
+  computing both directions.
+* {forward}`Polynomial.primeFactorsPermOfMapEq`: the permutation of
+  $`\operatorname{primeFactors}(P)` induced by an automorphism $`\sigma : K \simeq_{+*} K` fixing
+  $`P`.
 
 ## Main results
 
-* `Polynomial.Factors.finite`: a nonzero polynomial has finitely many factors.
-* `Polynomial.Factors.infinite_zero`, `Polynomial.Factors.finite_iff`: the zero polynomial has
-  infinitely many factors (an instance), so finiteness characterizes nonzero polynomials.
-* `Polynomial.Factors.normalizedFactors_eq_map_univ_val`: for a nonzero squarefree polynomial,
-  its normalized factors are precisely the distinct monic irreducible factors.
-* `Polynomial.Factors.subsingleton_iff_exists_associated_pow`: a polynomial has at most one factor
-  exactly when it is a unit times a power of an irreducible polynomial.
-* `Polynomial.Factors.isCoprime`: distinct factors are coprime.
-* `Polynomial.Factors.associated_prod`: for `f` nonzero and squarefree, the product of its
-  distinct monic irreducible factors is associated to `f`.
-* `Polynomial.map_natDegree_normalizedFactors_eq_singleton_iff`: those degrees form a singleton
-  exactly when the polynomial is irreducible.
-* `Polynomial.count_one_map_natDegree_normalizedFactors`: a nonzero squarefree polynomial has as
-  many linear normalized factors as distinct roots.
-* `Polynomial.sum_natDegree_toFinset_normalizedFactors`: the degrees of the distinct normalized
-  factors of a squarefree polynomial add up to its degree.
-* `Polynomial.card_normalizedFactors_le_natDegree`: a polynomial has at most as many normalized
-  irreducible factors, counted with multiplicity, as its degree.
-* `Polynomial.monic_squarefree_normalizedFactors_prod`: a product of distinct monic irreducible
-  polynomials is monic and squarefree, and its normalized factors are those polynomials.
-* `Polynomial.aroots_le_of_mem_normalizedFactors`: the roots of a normalized factor of `g`, in any
-  domain over the base field, are roots of `g`.
-* `Polynomial.filter_aroots_eq_count_normalizedFactors_nsmul_aroots`: the roots of `g` in an
-  extension field at which a monic irreducible `p` vanishes are the roots of `p`, repeated with the
-  multiplicity of `p` in the normalized factorization of `g`.
-* `Polynomial.card_filter_aroots_eq_count_normalizedFactors_mul_natDegree`: their number, for `g`
-  split over the extension.
-* `Polynomial.Monic.eq_of_forall_card_filter_aroots_eq`: monic polynomials which split over an
-  extension are equal if every monic irreducible polynomial vanishes at equally many of their
+* {forward}`Polynomial.Factors.finite`: a nonzero polynomial has finitely many factors.
+* {forward}`Polynomial.Factors.infinite_zero`, {forward}`Polynomial.Factors.finite_iff`: the zero
+  polynomial has infinitely many factors (an instance), so finiteness characterizes nonzero
+  polynomials.
+* {forward}`Polynomial.Factors.normalizedFactors_eq_map_univ_val`: for a nonzero squarefree
+  polynomial, its normalized factors are precisely the distinct monic irreducible factors.
+* {forward}`Polynomial.Factors.subsingleton_iff_exists_associated_pow`: a polynomial has at most one
+  factor exactly when it is a unit times a power of an irreducible polynomial.
+* {forward}`Polynomial.Factors.isCoprime`: distinct factors are coprime.
+* {forward}`Polynomial.Factors.associated_prod`: for $`f` nonzero and squarefree, the product of its
+  distinct monic irreducible factors is associated to $`f`.
+* {forward}`Polynomial.map_natDegree_normalizedFactors_eq_singleton_iff`: those degrees form a
+  singleton exactly when the polynomial is irreducible.
+* {forward}`Polynomial.count_one_map_natDegree_normalizedFactors`: a nonzero squarefree polynomial
+  has as many linear normalized factors as distinct roots.
+* {forward}`Polynomial.sum_natDegree_toFinset_normalizedFactors`: the degrees of the distinct
+  normalized factors of a squarefree polynomial add up to its degree.
+* {forward}`Polynomial.card_normalizedFactors_le_natDegree`: a polynomial has at most as many
+  normalized irreducible factors, counted with multiplicity, as its degree.
+* {forward}`Polynomial.monic_squarefree_normalizedFactors_prod`: a product of distinct monic
+  irreducible polynomials is monic and squarefree, and its normalized factors are those polynomials.
+* {forward}`Polynomial.aroots_le_of_mem_normalizedFactors`: the roots of a normalized factor of
+  $`g`, in any domain over the base field, are roots of $`g`.
+* {forward}`Polynomial.filter_aroots_eq_count_normalizedFactors_nsmul_aroots`: the roots of $`g` in
+  an extension field at which a monic irreducible $`p` vanishes are the roots of $`p`, repeated with
+  the multiplicity of $`p` in the normalized factorization of $`g`.
+* {forward}`Polynomial.card_filter_aroots_eq_count_normalizedFactors_mul_natDegree`: their number,
+  for $`g` split over the extension.
+* {forward}`Polynomial.Monic.eq_of_forall_card_filter_aroots_eq`: monic polynomials which split over
+  an extension are equal if every monic irreducible polynomial vanishes at equally many of their
   roots there.
-* `Polynomial.pairwise_isCoprime_map_primeFactors`: the images `q.map f` of distinct prime factors
-  `q ∈ UniqueFactorizationMonoid.primeFactors P` under `f : K →+* S` are pairwise coprime in `S[X]`.
-* `Polynomial.exists_forall_map_dvd_sub_primeFactors`: Chinese remainder theorem for the prime
-  factors of `P` after base change along `f : K →+* S`.
-* `Polynomial.aeval_eq_of_forall_map_dvd_sub_primeFactors`: two polynomials in `S[X]` congruent
-  modulo `q.map f` for every `q ∈ UniqueFactorizationMonoid.primeFactors P` agree upon evaluation
-  at any element of an `S`-algebra annihilated by `(UniqueFactorizationMonoid.radical P).map f`.
-* `Polynomial.map_mem_primeFactors_map_iff`: a ring equivalence `σ : K ≃+* K'` preserves and
-  reflects membership in `UniqueFactorizationMonoid.primeFactors`.
-* `Polynomial.map_mem_primeFactors_iff_of_map_eq`, `Polynomial.primeFactorsPermOfMapEq_refl`,
-  `Polynomial.primeFactorsPermOfMapEq_symm`, `Polynomial.primeFactorsPermOfMapEq_trans`,
-  `Polynomial.coe_primeFactorsPermOfMapEq_pow`, and `Polynomial.primeFactorsPermOfMapEq_pow`:
-  functoriality of the permutation of `UniqueFactorizationMonoid.primeFactors P` induced by
-  automorphisms fixing `P`.
+* {forward}`Polynomial.pairwise_isCoprime_map_primeFactors`: the images $`q` mapped along $`f`
+  ({name}`Polynomial.map`) of distinct prime factors $`q` in
+  {name}`UniqueFactorizationMonoid.primeFactors` of $`P` under a ring homomorphism $`f` from $`K` to
+  $`S` are pairwise coprime in $`S[X]`.
+* {forward}`Polynomial.exists_forall_map_dvd_sub_primeFactors`: Chinese remainder theorem for the
+  prime factors of $`P` after base change along a ring homomorphism $`f` from $`K` to $`S`.
+* {forward}`Polynomial.aeval_eq_of_forall_map_dvd_sub_primeFactors`: two polynomials in $`S[X]`
+  congruent modulo $`q` mapped along $`f` ({name}`Polynomial.map`) for every $`q` in
+  {name}`UniqueFactorizationMonoid.primeFactors` of $`P` agree upon evaluation at any element of an
+  $`S`-algebra annihilated by the image of {name}`UniqueFactorizationMonoid.radical` of $`P` under
+  $`f` ({name}`Polynomial.map`).
+* {forward}`Polynomial.map_mem_primeFactors_map_iff`: a ring equivalence
+  $`\sigma : K \simeq_{+*} K'` preserves and reflects membership in
+  {name}`UniqueFactorizationMonoid.primeFactors`.
+* {forward}`Polynomial.map_mem_primeFactors_iff_of_map_eq`,
+  {forward}`Polynomial.primeFactorsPermOfMapEq_refl`,
+  {forward}`Polynomial.primeFactorsPermOfMapEq_symm`,
+  {forward}`Polynomial.primeFactorsPermOfMapEq_trans`,
+  {forward}`Polynomial.coe_primeFactorsPermOfMapEq_pow`, and
+  {forward}`Polynomial.primeFactorsPermOfMapEq_pow`: functoriality of the permutation of
+  $`\operatorname{primeFactors}(P)` induced by automorphisms fixing $`P`.
 
 ## Provenance
 
-Adapted, with the author's proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, commit `66889eada51a`),
-`EllipticCurves/Mathlib/Basic.lean`, section `EtaleDecomposition`. The source is written against
-Lean `v4.32.0`; this is a forward port. The section on the roots of the normalized irreducible
-factors is not taken from that source.
+Adapted, with the author's proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, commit
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/Mathlib/Basic.lean][Basic], section
+EtaleDecomposition. The source is written against Lean v4.32.0; this is a forward port. The
+section on the roots of the normalized irreducible factors is not taken from that source.
 
-The base-changed Chinese remainder theorem, radical evaluation agreement, and automorphism action
-on `UniqueFactorizationMonoid.primeFactors` are adapted and generalized from
-`New.exists_forall_map_dvd_sub`, `New.aeval_eq_of_forall_map_dvd_sub`, and
-`New.smul_mem_primeFactors_of_smul_eq` in `src/Lib/GaloisRep/BaseChange/GlobalRoot.lean` of
-`grh-lean` (<https://github.com/lsernau/grh-lean>, commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The base-changed Chinese remainder theorem, radical evaluation agreement, and automorphism action on
+{name}`UniqueFactorizationMonoid.primeFactors` are adapted and generalized from the source's
+base-changed Chinese remainder lemma, the source's evaluation agreement lemma, and the source's
+lemma on the action of automorphisms on prime factors in
+[src/Lib/GaloisRep/BaseChange/GlobalRoot.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/GlobalRoot.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+({url}`https://github.com/lsernau/grh-lean`, commit [647eeedb][grh-lean-647eeedb],
+Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Basic]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean
+[grh-lean-647eeedb]: https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
 -/
 
 public section
@@ -114,11 +137,11 @@ open UniqueFactorizationMonoid
 
 variable {K : Type*} [Field K] {f : K[X]}
 
-/-- The distinct monic irreducible factors of `f`, as an index type.
+/-- The distinct monic irreducible factors of {lean}`f`, as an index type.
 
-This is *not* defined via `normalizedFactors` (which would require `DecidableEq K`); the
-predicate is spelled in the order of `Polynomial.mem_normalizedFactors_iff`, which is therefore
-the characterization of membership in `normalizedFactors f`. -/
+This is _not_ defined via {name}`normalizedFactors` (which would require {lean}`DecidableEq K`); the
+predicate is spelled in the order of {name}`Polynomial.mem_normalizedFactors_iff`, which is
+therefore the characterization of membership in $`\operatorname{normalizedFactors}(f)`. -/
 abbrev Factors (f : K[X]) : Type _ := {p : K[X] // Irreducible p ∧ p.Monic ∧ p ∣ f}
 
 namespace Factors
@@ -210,7 +233,7 @@ lemma subsingleton_iff_exists_associated_pow :
       r.irreducible.associated_of_dvd hq (r.prime.dvd_of_dvd_pow (r.dvd.trans hqf.symm.dvd))
     exact eq_of_monic_of_associated a.monic b.monic ((key a).trans (key b).symm)
 
-/-- The monic linear factors of `f` correspond to the roots of `f`. -/
+/-- The monic linear factors of {lean}`f` correspond to the roots of {lean}`f`. -/
 noncomputable def linearEquivRoots :
     {p : f.Factors // (p : K[X]).natDegree = 1} ≃ {x : K // f.eval x = 0} where
   toFun p := ⟨-((p : f.Factors) : K[X]).coeff 0,
@@ -223,20 +246,21 @@ noncomputable def linearEquivRoots :
     simpa using ((p : f.Factors).monic.eq_X_add_C p.property).symm
   right_inv x := Subtype.ext <| by simp
 
-/-- `linearEquivRoots` sends a monic linear factor to the root it records, the negated constant
-coefficient. -/
+/-- {name}`linearEquivRoots` sends a monic linear factor to the root it records, the negated
+constant coefficient. -/
 @[simp]
 lemma linearEquivRoots_apply (p : {p : f.Factors // (p : K[X]).natDegree = 1}) :
     (linearEquivRoots p : K) = -((p : f.Factors) : K[X]).coeff 0 :=
   (rfl)
 
-/-- `linearEquivRoots.symm` sends a root `x` to the monic linear factor `X - C x`. -/
+/-- {lean}`(linearEquivRoots (f := f)).symm` sends a root {lean}`x` to the monic linear factor
+{lean}`X - C (x : K)`. -/
 @[simp]
 lemma linearEquivRoots_symm_apply (x : {x : K // f.eval x = 0}) :
     ((linearEquivRoots.symm x : f.Factors) : K[X]) = X - C (x : K) :=
   (rfl)
 
-/-- Distinct monic irreducible factors of `f` are coprime. -/
+/-- Distinct monic irreducible factors of {lean}`f` are coprime. -/
 lemma isCoprime {p q : f.Factors} (hne : p ≠ q) : IsCoprime (p : K[X]) (q : K[X]) :=
   p.irreducible.coprime_iff_not_dvd.mpr fun h ↦ hne <| Subtype.ext <|
     eq_of_monic_of_associated p.monic q.monic (p.irreducible.associated_of_dvd q.irreducible h)
@@ -249,8 +273,8 @@ lemma associated_prod [Fintype f.Factors] (hsq : Squarefree f) :
   rw [Finset.prod_eq_multiset_prod, ← normalizedFactors_eq_map_univ_val hsq]
   exact prod_normalizedFactors hsq.ne_zero
 
-/-- The degrees of the distinct monic irreducible factors of `f` sum to at most the degree of
-`f`. The `Fintype` instance forces `f ≠ 0`, by `finite_iff`. -/
+/-- The degrees of the distinct monic irreducible factors of {lean}`f` sum to at most the degree of
+{lean}`f`. The {name}`Fintype` instance forces $`f \ne 0`, by {name}`finite_iff`. -/
 lemma sum_natDegree_le [Fintype f.Factors] :
     ∑ p : f.Factors, (p : K[X]).natDegree ≤ f.natDegree := by
   rw [← natDegree_prod _ _ fun p _ ↦ p.ne_zero]
@@ -258,8 +282,8 @@ lemma sum_natDegree_le [Fintype f.Factors] :
     (Fintype.prod_dvd_of_coprime (fun p q hpq ↦ isCoprime hpq) fun p ↦ p.dvd)
     (finite_iff.mp inferInstance)
 
-/-- A prime factor of the image of `f` under a ring homomorphism to a commutative semiring
-divides the image of one of the monic irreducible factors of `f`.
+/-- A prime factor of the image of {lean}`f` under a ring homomorphism to a commutative semiring
+divides the image of one of the monic irreducible factors of {lean}`f`.
 
 This lets computations after changing coefficients be indexed by the factors over the base
 field, including when the target is a nonfield ring such as a product of fields. -/
@@ -277,15 +301,15 @@ end Factors
 
 /-! ### Degrees of the normalized irreducible factors
 
-`Polynomial.Factors` keeps `DecidableEq K` out of its statements by working with a subtype, at
-the cost of forgetting multiplicities. The lemmas below are the counterparts for
-`normalizedFactors`, which does record them.
+{forward}`Polynomial.Factors` keeps {forward_lean}`DecidableEq K` out of its statements by working
+with a subtype, at the cost of forgetting multiplicities. The lemmas below are the counterparts for
+{name}`normalizedFactors`, which does record them.
 -/
 
 variable [DecidableEq K]
 
 /-- The degrees of the normalized irreducible factors of a polynomial over a field form the
-singleton `{g.natDegree}` exactly when the polynomial is irreducible. -/
+singleton {lean}`({g.natDegree} : Multiset ℕ)` exactly when the polynomial is irreducible. -/
 @[simp]
 lemma map_natDegree_normalizedFactors_eq_singleton_iff {g : K[X]} :
     (normalizedFactors g).map natDegree = {g.natDegree} ↔ Irreducible g := by
@@ -347,27 +371,27 @@ theorem monic_squarefree_normalizedFactors_prod {s : Multiset K[X]}
 
 /-! ### Roots of the normalized irreducible factors
 
-In an extension field `L`, the roots of `g` at which a monic irreducible `p` vanishes
-are the roots of `p`, repeated as often as `p` occurs among the normalized irreducible factors of
-`g`: a root of a monic irreducible polynomial has it as its minimal polynomial, so it is a root of
+In an extension field $`L`, the roots of $`g` at which a monic irreducible $`p` vanishes
+are the roots of $`p`, repeated as often as $`p` occurs among the normalized irreducible factors of
+$`g`: a root of a monic irreducible polynomial has it as its minimal polynomial, so it is a root of
 no other monic irreducible factor. Counting these roots therefore recovers the factorization of a
-polynomial which splits over `L`.
+polynomial which splits over $`L`.
 -/
 
 section Roots
 
 variable {L : Type*} [Field L] [Algebra K L] [DecidableEq L]
 
-/-- The roots of a normalized irreducible factor `p` of `g`, in any domain over `K`, are roots of
-`g`, with multiplicity. -/
+/-- The roots of a normalized irreducible factor {lean}`p` of {lean}`g`, in any domain over
+{lean}`K`, are roots of {lean}`g`, with multiplicity. -/
 theorem aroots_le_of_mem_normalizedFactors {S : Type*} [CommRing S] [IsDomain S] [Algebra K S]
     {g p : K[X]} (hp : p ∈ normalizedFactors g) : p.aroots S ≤ g.aroots S := by
   have hg : g ≠ 0 := by rintro rfl; simp at hp
   exact roots.le_of_dvd (map_ne_zero hg) (Polynomial.map_dvd _ (dvd_of_mem_normalizedFactors hp))
 
-/-- The roots in `L` of `g`, counted with multiplicity, at which a monic irreducible `p` vanishes
-are the roots of `p`, each repeated as often as `p` occurs in the normalized factorization of
-`g`. -/
+/-- The roots in {lean}`L` of {lean}`g`, counted with multiplicity, at which a monic irreducible
+{lean}`p` vanishes are the roots of {lean}`p`, each repeated as often as {lean}`p` occurs in the
+normalized factorization of {lean}`g`. -/
 theorem filter_aroots_eq_count_normalizedFactors_nsmul_aroots (g : K[X]) {p : K[X]}
     (hp : Irreducible p) (hpm : p.Monic) :
     (g.aroots L).filter (fun a ↦ aeval a p = 0) = (normalizedFactors g).count p • p.aroots L := by
@@ -400,8 +424,8 @@ theorem filter_aroots_eq_count_normalizedFactors_nsmul_aroots (g : K[X]) {p : K[
     · simp [ih, succ_nsmul, add_comm]
     · simp [h, ih, Multiset.count_cons_of_ne h.symm]
 
-/-- For a separable monic irreducible polynomial, its multiplicity in the normalized
-factorization of `g` is the multiplicity of any of its roots in `g` after scalar extension. -/
+/-- For a separable monic irreducible polynomial, its multiplicity in the normalized factorization
+of {lean}`g` is the multiplicity of any of its roots in {lean}`g` after scalar extension. -/
 theorem count_normalizedFactors_eq_count_aroots (g : K[X]) {p : K[X]}
     (hp : Irreducible p) (hpm : p.Monic) (hs : p.Separable) {x : L} (hx : aeval x p = 0) :
     (normalizedFactors g).count p = (g.aroots L).count x := by
@@ -412,9 +436,9 @@ theorem count_normalizedFactors_eq_count_aroots (g : K[X]) {p : K[X]}
   simpa only [Multiset.count_filter_of_pos (p := fun a : L ↦ aeval a p = 0) hx,
     Multiset.count_nsmul, hone, Nat.mul_one] using h.symm
 
-/-- If `g` splits over `L`, the number of its roots in `L`, counted with multiplicity, at which a
-monic irreducible `p` vanishes is the multiplicity of `p` in the normalized factorization of `g`
-times the degree of `p`. -/
+/-- If {lean}`g` splits over {lean}`L`, the number of its roots in {lean}`L`, counted with
+multiplicity, at which a monic irreducible {lean}`p` vanishes is the multiplicity of {lean}`p` in
+the normalized factorization of {lean}`g` times the degree of {lean}`p`. -/
 theorem card_filter_aroots_eq_count_normalizedFactors_mul_natDegree {g p : K[X]}
     (hs : (g.map (algebraMap K L)).Splits) (hp : Irreducible p) (hpm : p.Monic) :
     ((g.aroots L).filter fun a ↦ aeval a p = 0).card =
@@ -429,8 +453,8 @@ theorem card_filter_aroots_eq_count_normalizedFactors_mul_natDegree {g p : K[X]}
   · simp [Multiset.count_eq_zero.2 hpg]
 
 omit [DecidableEq K] in
-/-- Two monic polynomials which split over `L` are equal if every monic irreducible polynomial
-vanishes at equally many of their roots in `L`, counted with multiplicity. -/
+/-- Two monic polynomials which split over {lean}`L` are equal if every monic irreducible polynomial
+vanishes at equally many of their roots in {lean}`L`, counted with multiplicity. -/
 theorem Monic.eq_of_forall_card_filter_aroots_eq {g₁ g₂ : K[X]} (hg₁ : g₁.Monic)
     (hg₂ : g₂.Monic) (hs₁ : (g₁.map (algebraMap K L)).Splits)
     (hs₂ : (g₂.map (algebraMap K L)).Splits)
@@ -460,15 +484,16 @@ section PrimeFactors
 
 variable {K S : Type*} [Field K] [DecidableEq K] [CommRing S]
 
-/-- The images of distinct prime factors of `P : K[X]` under a ring homomorphism `f : K →+* S` are
-pairwise coprime in `S[X]`. -/
+/-- The images of distinct prime factors of $`P : K[X]` under a ring homomorphism
+{lean}`f : K →+* S` are pairwise coprime in $`S[X]`. -/
 theorem pairwise_isCoprime_map_primeFactors (f : K →+* S) (P : K[X]) :
     (primeFactors P : Set K[X]).Pairwise fun q q' ↦ IsCoprime (q.map f) (q'.map f) :=
   pairwise_primeFactors_isRelPrime.imp fun _ _ hrel ↦ hrel.isCoprime.map (mapRingHom f)
 
-/-- **Chinese remainder theorem for polynomial prime factors after base change.** For any ring
-homomorphism `f : K →+* S`, polynomial `P : K[X]`, and prescribed residues `x q : S[X]` at each
-prime factor `q` of `P`, there exists `r : S[X]` congruent to `x q` modulo `q.map f` for all `q`. -/
+/-- *Chinese remainder theorem for polynomial prime factors after base change.* For any ring
+homomorphism {lean}`f : K →+* S`, polynomial $`P : K[X]`, and prescribed residues $`x(q) : S[X]` at
+each prime factor $`q` of {lean}`P`, there exists $`r : S[X]` congruent to $`x(q)` modulo $`q`
+mapped along $`f` ({name}`Polynomial.map`) for all $`q`. -/
 theorem exists_forall_map_dvd_sub_primeFactors (f : K →+* S) (P : K[X])
     (x : primeFactors P → S[X]) :
     ∃ r : S[X], ∀ q : primeFactors P, q.val.map f ∣ r - x q := by
@@ -481,9 +506,9 @@ theorem exists_forall_map_dvd_sub_primeFactors (f : K →+* S) (P : K[X])
   obtain ⟨r, hr⟩ := Ideal.exists_forall_sub_mem_ideal hcop x
   exact ⟨r, fun q ↦ Ideal.mem_span_singleton.mp (hr q)⟩
 
-/-- Two polynomials `g, g' : S[X]` that are congruent modulo `q.map f` for every prime factor `q`
-of `P : K[X]` have the same evaluation at any element `a` of an `S`-algebra annihilated by
-`(radical P).map f`. -/
+/-- Two polynomials $`g, g' : S[X]` that are congruent modulo $`q` mapped along $`f`
+({name}`Polynomial.map`) for every prime factor $`q` of $`P : K[X]` have the same evaluation at any
+element {lean}`a` of an {lean}`S`-algebra annihilated by {lean}`(radical P).map f`. -/
 theorem aeval_eq_of_forall_map_dvd_sub_primeFactors {A : Type*} [Ring A] [Algebra S A]
     (f : K →+* S) {P : K[X]} {a : A} (ha : aeval a ((radical P).map f) = 0) {g g' : S[X]}
     (hg : ∀ q ∈ primeFactors P, q.map f ∣ g - g') : aeval a g = aeval a g' := by
@@ -499,7 +524,8 @@ section PrimeFactorsEquiv
 
 variable {K K' : Type*} [Field K] [Field K'] [DecidableEq K] [DecidableEq K']
 
-/-- A ring equivalence `σ : K ≃+* K'` preserves and reflects membership in `primeFactors`. -/
+/-- A ring equivalence {lean}`σ : K ≃+* K'` preserves and reflects membership in
+{name}`primeFactors`. -/
 @[simp]
 theorem map_mem_primeFactors_map_iff (σ : K ≃+* K') {P q : K[X]} :
     q.map (σ : K →+* K') ∈ primeFactors (P.map (σ : K →+* K')) ↔ q ∈ primeFactors P := by
@@ -524,15 +550,16 @@ section PrimeFactorsAut
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- An automorphism `σ : K ≃+* K` fixing `P : K[X]` preserves and reflects membership in
-`primeFactors P`. -/
+/-- An automorphism {lean}`σ : K ≃+* K` fixing $`P : K[X]` preserves and reflects membership in
+{lean}`primeFactors P`. -/
 theorem map_mem_primeFactors_iff_of_map_eq {σ : K ≃+* K} {P q : K[X]}
     (hP : P.map (σ : K →+* K) = P) :
     q.map (σ : K →+* K) ∈ primeFactors P ↔ q ∈ primeFactors P := by
   nth_rw 1 [← hP]
   exact map_mem_primeFactors_map_iff σ
 
-/-- The permutation of `primeFactors P` induced by an automorphism `σ : K ≃+* K` fixing `P`. -/
+/-- The permutation of {lean}`primeFactors P` induced by an automorphism {lean}`σ : K ≃+* K` fixing
+{lean}`P`. -/
 noncomputable def primeFactorsPermOfMapEq (σ : K ≃+* K) {P : K[X]}
     (hP : P.map (σ : K →+* K) = P) : Equiv.Perm (primeFactors P) :=
   Equiv.subtypeEquiv (mapEquiv σ).toEquiv fun _ ↦ (map_mem_primeFactors_iff_of_map_eq hP).symm

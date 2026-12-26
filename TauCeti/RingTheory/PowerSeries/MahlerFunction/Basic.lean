@@ -10,70 +10,75 @@ import TauCeti.Data.Nat.Pow
 import TauCeti.LinearAlgebra.LinearIndependent.FiniteSpan
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mahler functions
 
-Let `k` be a field, `K` a commutative `k`-algebra and `q` a positive integer. A formal power series
-`f : K⟦X⟧` is *`q`-Mahler* over `k` if it satisfies a nonzero linear Mahler equation
+Let $`k` be a field, $`K` a commutative $`k`-algebra and $`q` a positive integer. A formal power
+series $`f \in K[\![X]\!]` is _$`q`-Mahler_ over $`k` if it satisfies a nonzero linear Mahler
+equation
 
-  `p₀ f(X) + p₁ f(X ^ q) + p₂ f(X ^ (q ^ 2)) + ⋯ + pₙ f(X ^ (q ^ n)) = 0`
+  $`p_0 f(X) + p_1 f(X^q) + p_2 f(X^{q^2}) + \cdots + p_n f(X^{q^n}) = 0`
 
-whose coefficients `pᵢ` are polynomials in `k[X]`, with `pₙ ≠ 0`. Here `f(X ^ q)` is Mathlib's
-`PowerSeries.expand q`, so `f(X ^ (q ^ i))` is its `i`-th iterate, and `k[X]` acts on `K⟦X⟧`
-through `PowerSeries.algebraPolynomial`. Mahler functions are the subject of Mahler's method in
-transcendence theory, which studies their values at algebraic points. The definition is meant for
-`q ≥ 2`; for `q = 1` the equation `f - f = 0` makes every series `1`-Mahler.
+whose coefficients $`p_i` are polynomials in $`k[X]`, with $`p_n \ne 0`. Here $`f(X^q)` is Mathlib's
+{name}`PowerSeries.expand` $`q`, so $`f(X^{q^i})` is its $`i`-th iterate, and $`k[X]` acts on
+$`K[\![X]\!]` through {name}`PowerSeries.algebraPolynomial`. Mahler functions are the subject of
+Mahler's method in transcendence theory, which studies their values at algebraic points. The
+definition is meant for $`q \ge 2`; for $`q = 1` the equation $`f - f = 0` makes every series
+$`1`-Mahler.
 
 As for D-finite series, the closure properties rest on finite-rank characterizations, which are
-the polynomial form of the statement that the series `f(X ^ (q ^ i))` span a finite-dimensional
-space over `k(X)`:
+the polynomial form of the statement that the series $`f(X^{q^i})` span a finite-dimensional
+space over $`k(X)`:
 
-* `f` is `q`-Mahler iff its iterated expansions are linearly dependent over `k[X]`
-  (`PowerSeries.isMahler_iff_not_linearIndependent`);
-* iff every iterated expansion of `f` has a nonzero `k[X]`-multiple in the `k[X]`-span of one
-  finite set of series (`PowerSeries.isMahler_iff_exists_smul_iterate_mem_span`);
-* iff `f` lies in the `k[X]`-span of a finite set `s` of series for which `r • y(X ^ q)` lies in
-  that span for every `y ∈ s`, for one nonzero `r ∈ k[X]`
-  (`PowerSeries.isMahler_iff_exists_mem_span_smul_expand_mem_span`). This is the
-  denominator-free form of saying that `f` is a coordinate of a solution of a linear Mahler system
-  `F(X ^ q) = B(X) F(X)` with `B` a matrix over `k(X)`.
+* $`f` is $`q`-Mahler iff its iterated expansions are linearly dependent over $`k[X]`
+  ({forward}`PowerSeries.isMahler_iff_not_linearIndependent`);
+* iff every iterated expansion of $`f` has a nonzero $`k[X]`-multiple in the $`k[X]`-span of one
+  finite set of series ({forward}`PowerSeries.isMahler_iff_exists_smul_iterate_mem_span`);
+* iff $`f` lies in the $`k[X]`-span of a finite set $`s` of series for which $`r \cdot y(X^q)` lies
+  in that span for every $`y \in s`, for one nonzero $`r \in k[X]`
+  ({forward}`PowerSeries.isMahler_iff_exists_mem_span_smul_expand_mem_span`). This is the
+  denominator-free form of saying that $`f` is a coordinate of a solution of a linear Mahler system
+  $`F(X^q) = B(X) F(X)` with $`B` a matrix over $`k(X)`.
 
-The last criterion makes sums and products of `q`-Mahler series `q`-Mahler, and shows that a
-series satisfying a first-order inhomogeneous equation `a f(X ^ q) = b f(X) + c` with `a ≠ 0` is
-`q`-Mahler. The Fredholm series `∑ X ^ (q ^ j)`, which satisfies `f(X ^ q) = f(X) - X`, is the
+The last criterion makes sums and products of $`q`-Mahler series $`q`-Mahler, and shows that a
+series satisfying a first-order inhomogeneous equation $`a f(X^q) = b f(X) + c` with $`a \ne 0` is
+$`q`-Mahler. The Fredholm series $`\sum_j X^{q^j}`, which satisfies $`f(X^q) = f(X) - X`, is the
 classical example.
 
 ## Main definitions
 
-* `PowerSeries.IsMahler k q f`: the series `f` satisfies a nonzero linear `q`-Mahler equation with
-  coefficients in `k[X]`.
+* {forward}`PowerSeries.IsMahler` $`k` $`q` $`f`: the series $`f` satisfies a nonzero linear
+  $`q`-Mahler equation with coefficients in $`k[X]`.
 
 ## Main results
 
-* `PowerSeries.isMahler_iff_not_linearIndependent`,
-  `PowerSeries.isMahler_iff_exists_smul_iterate_mem_span`,
-  `PowerSeries.isMahler_iff_exists_mem_span_smul_expand_mem_span`: the finite-rank
+* {forward}`PowerSeries.isMahler_iff_not_linearIndependent`,
+  {forward}`PowerSeries.isMahler_iff_exists_smul_iterate_mem_span`,
+  {forward}`PowerSeries.isMahler_iff_exists_mem_span_smul_expand_mem_span`: the finite-rank
   characterizations above.
-* `PowerSeries.IsMahler.add`, `PowerSeries.IsMahler.mul`, `PowerSeries.IsMahler.neg`,
-  `PowerSeries.IsMahler.sub`, `PowerSeries.IsMahler.smul`: closure under ring operations and
-  multiplication by `k[X]`.
-* `PowerSeries.IsMahler.expand`: if `f` is `q`-Mahler, so is `f(X ^ q)`.
-* `PowerSeries.IsMahler.tower_top`: being `q`-Mahler over `k` implies being `q`-Mahler over every
-  field between `k` and `K`.
-* `PowerSeries.isMahler_of_smul_expand_eq`: solutions of first-order inhomogeneous Mahler
+* {forward}`PowerSeries.IsMahler.add`, {forward}`PowerSeries.IsMahler.mul`,
+  {forward}`PowerSeries.IsMahler.neg`, {forward}`PowerSeries.IsMahler.sub`,
+  {forward}`PowerSeries.IsMahler.smul`: closure under ring operations and multiplication by $`k[X]`.
+* {forward}`PowerSeries.IsMahler.expand`: if $`f` is $`q`-Mahler, so is $`f(X^q)`.
+* {forward}`PowerSeries.IsMahler.tower_top`: being $`q`-Mahler over $`k` implies being $`q`-Mahler
+  over every field between $`k` and $`K`.
+* {forward}`PowerSeries.isMahler_of_smul_expand_eq`: solutions of first-order inhomogeneous Mahler
   equations are Mahler functions.
-* `PowerSeries.isMahler_polynomial`, `PowerSeries.isMahler_algebraMap`: polynomials over `K` and
-  over `k` are `q`-Mahler.
-* `PowerSeries.isMahler_mk_indicator_range_pow`: the Fredholm series `∑ X ^ (q ^ j)` is
-  `q`-Mahler.
+* {forward}`PowerSeries.isMahler_polynomial`, {forward}`PowerSeries.isMahler_algebraMap`:
+  polynomials over $`K` and over $`k` are $`q`-Mahler.
+* {forward}`PowerSeries.isMahler_mk_indicator_range_pow`: the Fredholm series $`\sum_j X^{q^j}` is
+  $`q`-Mahler.
 
 ## References
 
 * B. Adamczewski and C. Faverjon, *Méthode de Mahler : relations linéaires, transcendance et
-  applications aux nombres automatiques*, Proc. Lond. Math. Soc. **115** (2017), §1,
+  applications aux nombres automatiques*, Proc. Lond. Math. Soc. *115* (2017), §1,
   equation (1.1).
-* K. Nishioka, *Mahler Functions and Transcendence*, Lecture Notes in Mathematics **1631**,
+* K. Nishioka, _Mahler Functions and Transcendence_, Lecture Notes in Mathematics *1631*,
   Springer, 1996, §1.1.
 -/
 
@@ -89,22 +94,22 @@ variable {k K : Type*} [Field k] [CommRing K] [Algebra k K] {q : ℕ} [NeZero q]
 /-! ### The definition -/
 
 variable (k q) in
-/-- A power series `f : K⟦X⟧` is *`q`-Mahler* over the field `k` if it satisfies a linear Mahler
-equation `∑ i ≤ n, pᵢ • f(X ^ (q ^ i)) = 0` with polynomial coefficients `pᵢ ∈ k[X]` and nonzero
-leading coefficient `pₙ`. -/
+/-- A power series {lean}`f : K⟦X⟧` is _{lean}`q`-Mahler_ over the field {lean}`k` if it satisfies a
+linear Mahler equation $`\sum_{i \le n} p_i \cdot f(X^{q^i}) = 0` with polynomial coefficients
+$`p_i \in k[X]` and nonzero leading coefficient $`p_n`. -/
 def IsMahler (f : K⟦X⟧) : Prop :=
   ∃ (n : ℕ) (p : Fin (n + 1) → k[X]), p (Fin.last n) ≠ 0 ∧
     ∑ i, p i • (expand q (NeZero.ne q))^[i] f = 0
 
-/-- Unfolding `IsMahler`: a series is `q`-Mahler exactly when it satisfies a linear Mahler
-equation with coefficients in `k[X]` and nonzero leading coefficient. -/
+/-- Unfolding {name}`IsMahler`: a series is {lean}`q`-Mahler exactly when it satisfies a linear
+Mahler equation with coefficients in $`k[X]` and nonzero leading coefficient. -/
 theorem isMahler_def {f : K⟦X⟧} :
     IsMahler k q f ↔ ∃ (n : ℕ) (p : Fin (n + 1) → k[X]), p (Fin.last n) ≠ 0 ∧
       ∑ i, p i • (expand q (NeZero.ne q))^[i] f = 0 :=
   Iff.rfl
 
-/-- A power series is `q`-Mahler over `k` exactly when its iterated expansions `f(X ^ (q ^ i))`
-are linearly dependent over `k[X]`. -/
+/-- A power series is {lean}`q`-Mahler over {lean}`k` exactly when its iterated expansions
+$`f(X^{q^i})` are linearly dependent over $`k[X]`. -/
 theorem isMahler_iff_not_linearIndependent {f : K⟦X⟧} :
     IsMahler k q f ↔ ¬LinearIndependent k[X] (fun i : ℕ ↦ (expand q (NeZero.ne q))^[i] f) :=
   (TauCeti.not_linearIndependent_iff_exists_last_ne_zero
@@ -112,8 +117,8 @@ theorem isMahler_iff_not_linearIndependent {f : K⟦X⟧} :
 
 /-! ### Finite rank of the module of expansions -/
 
-/-- If `r • y(X ^ q)` lies in the span of `s` for every `y ∈ s`, then it does so for every `y` in
-the span of `s`. -/
+/-- If $`r \cdot y(X^q)` lies in the span of {lean}`s` for every $`y \in s`, then it does so for
+every {lean}`y` in the span of {lean}`s`. -/
 private theorem smul_expand_mem_span {s : Set K⟦X⟧} {r : k[X]}
     (hs : ∀ y ∈ s, r • expand q (NeZero.ne q) y ∈ Submodule.span k[X] s) {y : K⟦X⟧}
     (hy : y ∈ Submodule.span k[X] s) : r • expand q (NeZero.ne q) y ∈ Submodule.span k[X] s := by
@@ -125,8 +130,9 @@ private theorem smul_expand_mem_span {s : Set K⟦X⟧} {r : k[X]}
     rw [expand_polynomial_smul, smul_comm]
     exact Submodule.smul_mem _ _ hy
 
-/-- If `f` lies in the span of `s` and `r • y(X ^ q)` lies in that span for every `y ∈ s`, then
-every iterated expansion of `f` has a nonzero multiple in the span of `s`. -/
+/-- If {lean}`f` lies in the span of {lean}`s` and $`r \cdot y(X^q)` lies in that span for every
+$`y \in s`, then every iterated expansion of {lean}`f` has a nonzero multiple in the span of
+{lean}`s`. -/
 private theorem exists_smul_iterate_mem_span_of_smul_expand_mem_span {s : Set K⟦X⟧}
     {f : K⟦X⟧} (hf : f ∈ Submodule.span k[X] s) {r : k[X]} (hr : r ≠ 0)
     (hs : ∀ y ∈ s, r • expand q (NeZero.ne q) y ∈ Submodule.span k[X] s) (m : ℕ) :
@@ -140,9 +146,9 @@ private theorem exists_smul_iterate_mem_span_of_smul_expand_mem_span {s : Set K�
     have h := smul_expand_mem_span hs hcm
     rwa [expand_polynomial_smul, smul_smul, ← Function.iterate_succ_apply' (expand q _)] at h
 
-/-- **Mahler systems.** A power series `f` is `q`-Mahler over `k` exactly when it lies in the
-`k[X]`-span of a finite set `s` of series and, for one nonzero `r ∈ k[X]`, the multiple
-`r • y(X ^ q)` of the expansion of every `y ∈ s` lies in that span. -/
+/-- *Mahler systems.* A power series {lean}`f` is {lean}`q`-Mahler over {lean}`k` exactly when it
+lies in the $`k[X]`-span of a finite set $`s` of series and, for one nonzero $`r \in k[X]`, the
+multiple $`r \cdot y(X^q)` of the expansion of every $`y \in s` lies in that span. -/
 theorem isMahler_iff_exists_mem_span_smul_expand_mem_span {f : K⟦X⟧} :
     IsMahler k q f ↔ ∃ s : Finset K⟦X⟧, f ∈ Submodule.span k[X] (s : Set K⟦X⟧) ∧
       ∃ r : k[X], r ≠ 0 ∧
@@ -178,9 +184,9 @@ theorem isMahler_iff_exists_mem_span_smul_expand_mem_span {f : K⟦X⟧} :
       (TauCeti.not_linearIndependent_of_forall_exists_smul_mem_span s
         (exists_smul_iterate_mem_span_of_smul_expand_mem_span hf hr hs))
 
-/-- **Finite rank characterization.** A power series `f` is `q`-Mahler over `k` exactly when there
-is a finite set `s` of series such that every iterated expansion `f(X ^ (q ^ m))` has a nonzero
-`k[X]`-multiple in the `k[X]`-span of `s`. -/
+/-- *Finite rank characterization.* A power series {lean}`f` is {lean}`q`-Mahler over {lean}`k`
+exactly when there is a finite set $`s` of series such that every iterated expansion $`f(X^{q^m})`
+has a nonzero $`k[X]`-multiple in the $`k[X]`-span of $`s`. -/
 theorem isMahler_iff_exists_smul_iterate_mem_span {f : K⟦X⟧} :
     IsMahler k q f ↔ ∃ s : Finset K⟦X⟧, ∀ m, ∃ r : k[X], r ≠ 0 ∧
       r • (expand q (NeZero.ne q))^[m] f ∈ Submodule.span k[X] (s : Set K⟦X⟧) := by
@@ -195,7 +201,7 @@ namespace IsMahler
 
 variable {f g : K⟦X⟧}
 
-/-- The sum of two `q`-Mahler series is `q`-Mahler. -/
+/-- The sum of two {lean}`q`-Mahler series is {lean}`q`-Mahler. -/
 protected theorem add (hf : IsMahler k q f) (hg : IsMahler k q g) : IsMahler k q (f + g) := by
   classical
   obtain ⟨s, hfs, r, hr, hs⟩ := isMahler_iff_exists_mem_span_smul_expand_mem_span.mp hf
@@ -212,7 +218,7 @@ protected theorem add (hf : IsMahler k q f) (hg : IsMahler k q g) : IsMahler k q
   · rw [mul_smul]
     exact Submodule.smul_mem _ _ (ht' (ht y hy))
 
-/-- The product of two `q`-Mahler series is `q`-Mahler. -/
+/-- The product of two {lean}`q`-Mahler series is {lean}`q`-Mahler. -/
 protected theorem mul (hf : IsMahler k q f) (hg : IsMahler k q g) : IsMahler k q (f * g) := by
   classical
   obtain ⟨s, hfs, r, hr, hs⟩ := isMahler_iff_exists_mem_span_smul_expand_mem_span.mp hf
@@ -226,23 +232,23 @@ protected theorem mul (hf : IsMahler k q f) (hg : IsMahler k q g) : IsMahler k q
   rw [map_mul, ← smul_mul_smul_comm]
   exact hspan (Submodule.mul_mem_mul (hs a ha) (ht b hb))
 
-/-- The negation of a `q`-Mahler series is `q`-Mahler. -/
+/-- The negation of a {lean}`q`-Mahler series is {lean}`q`-Mahler. -/
 protected theorem neg (hf : IsMahler k q f) : IsMahler k q (-f) := by
   obtain ⟨n, p, hp, h⟩ := hf
   exact ⟨n, p, hp, by simp [iterate_map_neg, h]⟩
 
-/-- The difference of two `q`-Mahler series is `q`-Mahler. -/
+/-- The difference of two {lean}`q`-Mahler series is {lean}`q`-Mahler. -/
 protected theorem sub (hf : IsMahler k q f) (hg : IsMahler k q g) : IsMahler k q (f - g) := by
   simpa only [sub_eq_add_neg] using hf.add hg.neg
 
-/-- A `k[X]`-multiple of a `q`-Mahler series is `q`-Mahler. -/
+/-- A $`k[X]`-multiple of a {lean}`q`-Mahler series is {lean}`q`-Mahler. -/
 protected theorem smul (hf : IsMahler k q f) (c : k[X]) : IsMahler k q (c • f) := by
   obtain ⟨s, hfs, r, hr, hs⟩ := isMahler_iff_exists_mem_span_smul_expand_mem_span.mp hf
   exact isMahler_iff_exists_mem_span_smul_expand_mem_span.mpr
     ⟨s, Submodule.smul_mem _ c hfs, r, hr, hs⟩
 
-/-- If `f` is `q`-Mahler, so is `f(X ^ q)`: expanding the Mahler equation of `f` gives one for
-`f(X ^ q)`. -/
+/-- If {lean}`f` is {lean}`q`-Mahler, so is $`f(X^q)`: expanding the Mahler equation of {lean}`f`
+gives one for $`f(X^q)`. -/
 protected theorem expand (hf : IsMahler k q f) : IsMahler k q (expand q (NeZero.ne q) f) := by
   obtain ⟨n, p, hp, h⟩ := hf
   refine ⟨n, fun i ↦ Polynomial.expand k q (p i),
@@ -253,8 +259,8 @@ protected theorem expand (hf : IsMahler k q f) : IsMahler k q (expand q (NeZero.
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [expand_polynomial_smul, ← Function.iterate_succ_apply, Function.iterate_succ_apply']
 
-/-- Being `q`-Mahler over `k` implies being `q`-Mahler over any field `k'` between `k` and `K`,
-that is, with compatible algebra maps `k → k' → K`. -/
+/-- Being {lean}`q`-Mahler over {lean}`k` implies being {lean}`q`-Mahler over any field {lean}`k'`
+between {lean}`k` and {lean}`K`, that is, with compatible algebra maps $`k \to k' \to K`. -/
 theorem tower_top {k' : Type*} [Field k'] [Algebra k k'] [Algebra k' K]
     [IsScalarTower k k' K] (hf : IsMahler k q f) : IsMahler k' q f := by
   obtain ⟨n, p, hp, h⟩ := hf
@@ -266,8 +272,8 @@ end IsMahler
 
 /-! ### Examples -/
 
-/-- A series satisfying a first-order inhomogeneous Mahler equation `a f(X ^ q) = b f(X) + c`
-with `a, b, c ∈ k[X]` and `a ≠ 0` is `q`-Mahler: `f` and `1` span a Mahler system. -/
+/-- A series satisfying a first-order inhomogeneous Mahler equation $`a f(X^q) = b f(X) + c` with
+$`a, b, c \in k[X]` and $`a \ne 0` is {lean}`q`-Mahler: {lean}`f` and $`1` span a Mahler system. -/
 theorem isMahler_of_smul_expand_eq {f : K⟦X⟧} {a b c : k[X]} (ha : a ≠ 0)
     (h : a • expand q (NeZero.ne q) f = b • f + algebraMap k[X] K⟦X⟧ c) : IsMahler k q f := by
   classical
@@ -283,13 +289,13 @@ theorem isMahler_of_smul_expand_eq {f : K⟦X⟧} {a b c : k[X]} (ha : a ≠ 0)
     exact Submodule.smul_mem _ _ h1
 
 variable (k q) in
-/-- A constant series is `q`-Mahler: it satisfies `C a (X ^ q) = C a`. -/
+/-- A constant series is {lean}`q`-Mahler: it satisfies $`C a (X^q) = C a`. -/
 @[simp]
 theorem isMahler_C (a : K) : IsMahler k q (C a) :=
   isMahler_of_smul_expand_eq (a := 1) (b := 1) (c := 0) one_ne_zero (by simp [expand_C])
 
 variable (k q) in
-/-- The series `X` is `q`-Mahler: it satisfies `X (X ^ q) = X ^ (q - 1) • X`. -/
+/-- The series {name}`X` is {lean}`q`-Mahler: it satisfies $`X (X^q) = X^{q - 1} \cdot X`. -/
 @[simp]
 theorem isMahler_X : IsMahler k q (X : K⟦X⟧) := by
   refine isMahler_of_smul_expand_eq (a := 1) (b := Polynomial.X ^ (q - 1)) (c := 0) one_ne_zero ?_
@@ -297,7 +303,7 @@ theorem isMahler_X : IsMahler k q (X : K⟦X⟧) := by
     Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne q))]
 
 variable (k q) in
-/-- Every polynomial over `K` is `q`-Mahler over `k`. -/
+/-- Every polynomial over {lean}`K` is {lean}`q`-Mahler over {lean}`k`. -/
 @[simp]
 theorem isMahler_polynomial (p : K[X]) : IsMahler k q (p : K⟦X⟧) := by
   induction p using Polynomial.induction_on with
@@ -307,26 +313,26 @@ theorem isMahler_polynomial (p : K[X]) : IsMahler k q (p : K⟦X⟧) := by
     rw [pow_succ, ← mul_assoc, Polynomial.coe_mul, Polynomial.coe_X]
     exact h.mul (isMahler_X k q)
 
-/-- The image of a polynomial over `k` is `q`-Mahler over `k`. -/
+/-- The image of a polynomial over {lean}`k` is {lean}`q`-Mahler over {lean}`k`. -/
 @[simp]
 theorem isMahler_algebraMap (p : k[X]) : IsMahler k q (algebraMap k[X] K⟦X⟧ p) := by
   rw [algebraMap_apply', ← Polynomial.polynomial_map_coe]
   exact isMahler_polynomial k q _
 
-/-- The zero series is `q`-Mahler. -/
+/-- The zero series is {lean}`q`-Mahler. -/
 @[simp]
 theorem isMahler_zero : IsMahler k q (0 : K⟦X⟧) := by
   simpa using isMahler_algebraMap (k := k) (K := K) (q := q) 0
 
-/-- The constant series `1` is `q`-Mahler. -/
+/-- The constant series $`1` is {lean}`q`-Mahler. -/
 @[simp]
 theorem isMahler_one : IsMahler k q (1 : K⟦X⟧) := by
   simpa using isMahler_algebraMap (k := k) (K := K) (q := q) 1
 
 variable (k q) in
-/-- The **Fredholm series** `∑ X ^ (q ^ j)`, whose coefficients are the indicator function of the
-powers of `q`, is `q`-Mahler: for `q ≥ 2` it satisfies `f(X ^ q) = f(X) - X`, and for `q = 1` it
-is `X`. -/
+/-- The *Fredholm series* $`\sum_j X^{q^j}`, whose coefficients are the indicator function of the
+powers of {lean}`q`, is {lean}`q`-Mahler: for $`q \ge 2` it satisfies $`f(X^q) = f(X) - X`, and for
+$`q = 1` it is {name}`X`. -/
 theorem isMahler_mk_indicator_range_pow :
     IsMahler k q (mk (Set.indicator (Set.range (q ^ ·)) 1) : K⟦X⟧) := by
   obtain rfl | hq := eq_or_ne q 1

@@ -7,16 +7,19 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Substitution
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic substitution on open discs
 
-Let `g` be a series on the open disc of radius `S₀`. Suppose that its Gauss norm on every
-smaller closed disc is strictly less than `R₀`. Substitution by `g` then defines a continuous
-`R`-algebra homomorphism from series on the open disc of radius `R₀` to those on the open disc of
-radius `S₀`. It is the convergent sum `∑ aₙ gⁿ`, not formal substitution: the constant
-coefficient of `g` need not vanish. When Mathlib's formal substitution of `g` is defined, that is,
-when its constant coefficient is nilpotent (`PowerSeries.HasSubst`), the two agree.
+Let $`g` be a series on the open disc of radius $`S_0`. Suppose that its Gauss norm on every
+smaller closed disc is strictly less than $`R_0`. Substitution by $`g` then defines a continuous
+$`R`-algebra homomorphism from series on the open disc of radius $`R_0` to those on the open disc of
+radius $`S_0`. It is the convergent sum $`\sum a_n g^n`, not formal substitution: the constant
+coefficient of $`g` need not vanish. When Mathlib's formal substitution of $`g` is defined, that is,
+when its constant coefficient is nilpotent ({name}`PowerSeries.HasSubst`), the two agree.
 
 Restriction to any smaller closed disc identifies this sum with evaluation in the corresponding
 Banach algebra. This gives the local Gauss bounds and compatibility with point evaluation and
@@ -24,7 +27,7 @@ with radius restriction of the source and target discs.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -181,9 +184,9 @@ theorem coeff_analyticSubst (f : OnOpenDisc.subring R R₀) (m : ℕ) :
       ∑' n, coeff n (f : R⟦X⟧) * coeff m ((g : R⟦X⟧) ^ n) :=
   (hasSum_coeff_analyticSubst g hg f m).tsum_eq.symm
 
-/-- **Comparison with formal substitution.** When Mathlib's formal substitution of `g` is
-defined (`PowerSeries.HasSubst`), that is, when the constant coefficient of `g` is nilpotent, it
-agrees with analytic substitution. -/
+/-- *Comparison with formal substitution.* When Mathlib's formal substitution of {lean}`g` is
+defined ({name}`PowerSeries.HasSubst`), that is, when the constant coefficient of {lean}`g` is
+nilpotent, it agrees with analytic substitution. -/
 theorem coe_analyticSubst_eq_subst (hsub : PowerSeries.HasSubst (g : R⟦X⟧))
     (f : OnOpenDisc.subring R R₀) :
     (analyticSubst g hg f : R⟦X⟧) = (f : R⟦X⟧).subst (g : R⟦X⟧) := by
@@ -192,7 +195,8 @@ theorem coe_analyticSubst_eq_subst (hsub : PowerSeries.HasSubst (g : R⟦X⟧))
     ← tsum_eq_finsum (L := .unconditional _) (coeff_subst_finite' hsub _ m)]
   simp only [smul_eq_mul]
 
-/-- **Substituting zero** evaluates at the origin: `f(0)` is the constant coefficient of `f`. -/
+/-- *Substituting zero* evaluates at the origin: $`f(0)` is the constant coefficient of {lean}`f`.
+-/
 @[simp]
 theorem analyticSubst_zero_apply
     (h0 : ∀ s : Set.Ioo (0 : ℝ) S₀, ‖restrict s (0 : OnOpenDisc.subring R S₀)‖ < R₀)
@@ -203,9 +207,9 @@ theorem analyticSubst_zero_apply
     Algebra.algebraMap_self, RingHom.id_apply]
   exact PowerSeries.subst_zero_eq_C_constantCoeff
 
-/-- The constant coefficient of an analytic substitution `f(g)` is the value of `f` at the
-constant coefficient of `g`. Unlike `evalAt_analyticSubst`, this needs no `NormOneClass`
-hypothesis. -/
+/-- The constant coefficient of an analytic substitution $`f(g)` is the value of {lean}`f` at the
+constant coefficient of {lean}`g`. Unlike {forward}`evalAt_analyticSubst`, this needs no
+{name}`NormOneClass` hypothesis. -/
 theorem constantCoeff_analyticSubst (f : OnOpenDisc.subring R R₀) :
     constantCoeff (analyticSubst g hg f : R⟦X⟧) =
       (f : R⟦X⟧).evalAt (constantCoeff (g : R⟦X⟧)) := by
@@ -228,8 +232,8 @@ theorem analyticSubst_polynomialHom (p : Polynomial R) :
     DFunLike.congr_fun (Polynomial.algHom_ext (by simp) :
       (analyticSubst g hg).comp polynomialAlgHom = Polynomial.aeval g) p
 
-/-- A continuous `R`-algebra homomorphism sending the variable to `g` is analytic substitution
-by `g`. -/
+/-- A continuous {lean}`R`-algebra homomorphism sending the variable to {lean}`g` is analytic
+substitution by {lean}`g`. -/
 theorem eq_analyticSubst (φ : OnOpenDisc.subring R R₀ →ₐ[R] OnOpenDisc.subring R S₀)
     (hφ : Continuous φ)
     (hX : φ (OnOpenDisc.polynomialHom Polynomial.X) = g) : φ = analyticSubst g hg :=

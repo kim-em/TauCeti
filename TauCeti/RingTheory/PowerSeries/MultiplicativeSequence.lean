@@ -17,71 +17,80 @@ import Mathlib.RingTheory.PowerSeries.WellKnown
 import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative sequence of a power series
 
-Let `Q(t) = ∑ qₖ tᵏ` be a power series over a commutative ring `R`. For `n` variables
-`x₁, …, xₙ`, the coefficient of `tᵏ` in `∏ᵢ Q(xᵢ t)` is a symmetric polynomial in the `xᵢ`, so
-by the fundamental theorem of symmetric polynomials it is a unique polynomial
-`Kₖ(e₁, …, eₙ)` in the elementary symmetric polynomials. When `Q(0) = 1`, the family `(Kₖ)` is
-Hirzebruch's *multiplicative sequence* belonging to `Q`.
+Let $`Q(t) = \sum q_k t^k` be a power series over a commutative ring $`R`. For $`n` variables
+$`x_1, \ldots, x_n`, the coefficient of $`t^k` in $`\prod_i Q(x_i t)` is a symmetric polynomial in
+the $`x_i`, so by the fundamental theorem of symmetric polynomials it is a unique polynomial
+$`K_k(e_1, \ldots, e_n)` in the elementary symmetric polynomials. When $`Q(0) = 1`, the family
+$`(K_k)` is Hirzebruch's _multiplicative sequence_ belonging to $`Q`.
 
-In characteristic class theory the `xᵢ` are the formal roots of a vector bundle and the `eᵢ` its
-Chern classes: for `Q(t) = t / (1 - e⁻ᵗ)` the value `Kₖ(c₁, …, cₙ)` is the degree-`2k` part of
-the Todd class of a complex bundle of rank `n`. The `L` and `Â` classes come from even series
-`Q(z)`: one first writes `Q(z) = P(z²)` and then applies the construction to `P`, whose roots are
-the squares `xᵢ²`, so that the `eᵢ` are the elementary symmetric polynomials in the `xᵢ²`, that
-is, the Pontryagin classes. This file develops the algebra that such definitions rest on: the
-root description of `Kₖ` in any commutative `R`-algebra, the Whitney (product) formula for roots,
-the normalization on a single root, stability under adjoining a zero root, the root description
-for even series, and the explicit polynomials `K₁`, `K₂` and `K₃`.
+In characteristic class theory the $`x_i` are the formal roots of a vector bundle and the $`e_i` its
+Chern classes: for $`Q(t) = t / (1 - e^{-t})` the value $`K_k(c_1, \ldots, c_n)` is the degree-$`2k`
+part of the Todd class of a complex bundle of rank $`n`. The $`L` and {forward_lean}`Â` classes come
+from even series $`Q(z)`: one first writes $`Q(z) = P(z^2)` and then applies the construction to
+$`P`, whose roots are the squares $`x_i^2`, so that the $`e_i` are the elementary symmetric
+polynomials in the $`x_i^2`, that is, the Pontryagin classes. This file develops the algebra that
+such definitions rest on: the root description of $`K_k` in any commutative $`R`-algebra, the
+Whitney (product) formula for roots, the normalization on a single root, stability under adjoining a
+zero root, the root description for even series, and the explicit polynomials $`K_1`, $`K_2` and
+$`K_3`.
 
 ## Main definitions
 
-* `PowerSeries.multiplicativeSequence Q n k`: the polynomial `Kₖ` in `n` variables, where the
-  variable `j : Fin n` stands for the elementary symmetric polynomial `e_{j+1}`.
+* {forward}`PowerSeries.multiplicativeSequence` applied to $`Q`, $`n`, $`k`: the polynomial $`K_k`
+  in $`n` variables, where the variable $`j \in \operatorname{Fin}(n)` stands for the elementary
+  symmetric polynomial $`e_{j+1}`.
 
 ## Main results
 
-* `PowerSeries.aeval_esymm_multiplicativeSequence` and
-  `PowerSeries.eq_multiplicativeSequence_iff`: `Kₖ` is the unique polynomial whose value at
-  `e₁, …, eₙ` is the coefficient of `tᵏ` in `∏ᵢ Q(xᵢ t)`.
-* `PowerSeries.mk_aeval_multiplicativeSequence`: for `n` roots `xᵢ` in any commutative
-  `R`-algebra, `∑ₖ Kₖ(e₁(x), …, eₙ(x)) tᵏ = ∏ᵢ Q(xᵢ t)`.
-* `PowerSeries.aeval_multiset_esymm_multiplicativeSequence`: the same, coefficientwise.
-* `PowerSeries.aeval_multiset_esymm_add_multiplicativeSequence`: the Whitney formula: on the
-  union of two families of roots, `Kₖ` is the convolution of the values of `K` on each family.
-* `PowerSeries.multiplicativeSequence_one_left`: on a single root, `Kₖ(e₁) = qₖ e₁ᵏ`.
-* `PowerSeries.multiplicativeSequence_zero_right`: `K₀ = Q(0) ^ n`.
-* `PowerSeries.aeval_snoc_zero_multiplicativeSequence`: setting `eₙ₊₁ = 0` in the polynomial for
-  `n + 1` roots gives `Q(0)` times the polynomial for `n` roots.
-* `PowerSeries.aeval_pi_single_zero_multiplicativeSequence`: evaluating at `e₁ = x` and `eⱼ = 0`
-  for `j ≥ 2` gives `Q(0) ^ n qₖ xᵏ`; when `Q(0) = 1`, the total class `1 + x` goes to `Q(x)`.
-* `PowerSeries.expand_mk_aeval_multiplicativeSequence`,
-  `PowerSeries.aeval_multiset_esymm_sq_multiplicativeSequence`: for the even series `Q(t²)`,
-  `∏_{x ∈ s} Q(x² t²)` is `∑ₖ Kₖ(e₁(s²), …, eₙ(s²)) t²ᵏ`, where `s²` is the multiset of squares.
-* `PowerSeries.map_multiplicativeSequence`: the multiplicative sequence is compatible with change
-  of coefficients.
-* `PowerSeries.multiplicativeSequence_one_add_X`: the multiplicative sequence of `1 + X` is
-  `Kₖ = eₖ`.
-* `PowerSeries.constantCoeff_multiplicativeSequence`: in positive degree `Kₖ` has no constant
-  term.
-* `PowerSeries.natCast_mul_multiplicativeSequence`: the Newton-type recursion
-  `m Kₘ = ∑_{a + b = m} Kₐ g_b s_b` when `Q G = X Q'`, where `s_b` is the Newton polynomial.
-* `TauCeti.coeff_single_newtonMvPolynomial`: the coefficient of `eₖ` in the Newton polynomial
-  `sₖ` is `(-1)ᵏ⁻¹ k`.
-* `PowerSeries.coeff_single_multiplicativeSequence`: for `Q(0) = 1`, the coefficient of `eₖ` in
-  `Kₖ` is `(-1)ᵏ⁻¹` times the coefficient of `tᵏ` in `t Q'(t) / Q(t)`.
-* `PowerSeries.multiplicativeSequence_one_right`, `PowerSeries.multiplicativeSequence_two_right`,
-  `PowerSeries.multiplicativeSequence_three_right`: for `Q(0) = 1`, `K₁ = q₁ e₁`,
-  `K₂ = q₂ e₁² + (q₁² - 2 q₂) e₂` and
-  `K₃ = q₃ e₁³ + (q₁ q₂ - 3 q₃) e₁ e₂ + (q₁³ - 3 q₁ q₂ + 3 q₃) e₃`.
+* {forward}`PowerSeries.aeval_esymm_multiplicativeSequence` and
+  {forward}`PowerSeries.eq_multiplicativeSequence_iff`: $`K_k` is the unique polynomial whose value
+  at $`e_1, \ldots, e_n` is the coefficient of $`t^k` in $`\prod_i Q(x_i t)`.
+* {forward}`PowerSeries.mk_aeval_multiplicativeSequence`: for $`n` roots $`x_i` in any commutative
+  $`R`-algebra, $`\sum_k K_k(e_1(x), \ldots, e_n(x)) t^k = \prod_i Q(x_i t)`.
+* {forward}`PowerSeries.aeval_multiset_esymm_multiplicativeSequence`: the same, coefficientwise.
+* {forward}`PowerSeries.aeval_multiset_esymm_add_multiplicativeSequence`: the Whitney formula: on
+  the union of two families of roots, $`K_k` is the convolution of the values of $`K` on each
+  family.
+* {forward}`PowerSeries.multiplicativeSequence_one_left`: on a single root, $`K_k(e_1) = q_k e_1^k`.
+* {forward}`PowerSeries.multiplicativeSequence_zero_right`: $`K_0 = Q(0)^n`.
+* {forward}`PowerSeries.aeval_snoc_zero_multiplicativeSequence`: setting $`e_{n+1} = 0` in the
+  polynomial for $`n + 1` roots gives $`Q(0)` times the polynomial for $`n` roots.
+* {forward}`PowerSeries.aeval_pi_single_zero_multiplicativeSequence`: evaluating at $`e_1 = x` and
+  $`e_j = 0` for $`j \ge 2` gives $`Q(0)^n q_k x^k`; when $`Q(0) = 1`, the total class $`1 + x` goes
+  to $`Q(x)`.
+* {forward}`PowerSeries.expand_mk_aeval_multiplicativeSequence`,
+  {forward}`PowerSeries.aeval_multiset_esymm_sq_multiplicativeSequence`: for the even series
+  $`Q(t^2)`, $`\prod_{x \in s} Q(x^2 t^2)` is $`\sum_k K_k(e_1(s^2), \ldots, e_n(s^2)) t^{2k}`,
+  where $`s^2` is the multiset of squares.
+* {forward}`PowerSeries.map_multiplicativeSequence`: the multiplicative sequence is compatible with
+  change of coefficients.
+* {forward}`PowerSeries.multiplicativeSequence_one_add_X`: the multiplicative sequence of $`1 + X`
+  is $`K_k = e_k`.
+* {forward}`PowerSeries.constantCoeff_multiplicativeSequence`: in positive degree $`K_k` has no
+  constant term.
+* {forward}`PowerSeries.natCast_mul_multiplicativeSequence`: the Newton-type recursion
+  $`m K_m = \sum_{a + b = m} K_a g_b s_b` when $`Q G = X Q'`, where $`s_b` is the Newton polynomial.
+* {forward}`TauCeti.coeff_single_newtonMvPolynomial`: the coefficient of $`e_k` in the Newton
+  polynomial $`s_k` is $`(-1)^{k-1} k`.
+* {forward}`PowerSeries.coeff_single_multiplicativeSequence`: for $`Q(0) = 1`, the coefficient of
+  $`e_k` in $`K_k` is $`(-1)^{k-1}` times the coefficient of $`t^k` in $`t Q'(t) / Q(t)`.
+* {forward}`PowerSeries.multiplicativeSequence_one_right`,
+  {forward}`PowerSeries.multiplicativeSequence_two_right`,
+  {forward}`PowerSeries.multiplicativeSequence_three_right`: for $`Q(0) = 1`, $`K_1 = q_1 e_1`,
+  $`K_2 = q_2 e_1^2 + (q_1^2 - 2 q_2) e_2` and
+  $`K_3 = q_3 e_1^3 + (q_1 q_2 - 3 q_3) e_1 e_2 + (q_1^3 - 3 q_1 q_2 + 3 q_3) e_3`.
 
 ## References
 
-* F. Hirzebruch, *Topological Methods in Algebraic Geometry*, §1.
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §19.
+* F. Hirzebruch, _Topological Methods in Algebraic Geometry_, §1.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §19.
 -/
 
 public section
@@ -94,8 +103,8 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Pushing `∏ᵢ Q(xᵢ t)` forward along an algebra homomorphism `φ` out of `R[x]` replaces each
-root `xᵢ` by `φ xᵢ`. -/
+/-- Pushing $`\prod_i Q(x_i t)` forward along an algebra homomorphism {lean}`φ` out of $`R[x]`
+replaces each root $`x_i` by $`\varphi x_i`. -/
 theorem map_prod_rescale_X {σ S : Type*} [Fintype σ] [CommSemiring S] [Algebra R S]
     (Q : PowerSeries R) (φ : MvPolynomial σ R →ₐ[R] S) :
     map (φ : MvPolynomial σ R →+* S)
@@ -106,7 +115,7 @@ theorem map_prod_rescale_X {σ S : Type*} [Fintype σ] [CommSemiring S] [Algebra
   rw [← rescale_map, ← RingHom.comp_apply (map _), ← map_comp, AlgHom.comp_algebraMap,
     RingHom.coe_coe]
 
-/-- The coefficient of `tᵏ` in `∏ᵢ Q(xᵢ t)` is a symmetric polynomial in the `xᵢ`. -/
+/-- The coefficient of $`t^k` in $`\prod_i Q(x_i t)` is a symmetric polynomial in the $`x_i`. -/
 theorem isSymmetric_coeff_prod_rescale_X {σ : Type*} [Fintype σ] (Q : PowerSeries R)
     (k : ℕ) :
     (coeff k (∏ i : σ, rescale (MvPolynomial.X i)
@@ -121,11 +130,11 @@ end CommSemiring
 
 variable {R : Type*} [CommRing R]
 
-/-- The **multiplicative sequence** belonging to the power series `Q`, in `n` variables:
-`Q.multiplicativeSequence n k` is the unique polynomial `Kₖ` such that substituting the
-elementary symmetric polynomials `e₁, …, eₙ` of `x₁, …, xₙ` gives the coefficient of `tᵏ` in
-`∏ᵢ Q(xᵢ t)`. The variable `j : Fin n` stands for `e_{j+1}`, following
-`MvPolynomial.esymmAlgHom`. -/
+/-- The *multiplicative sequence* belonging to the power series {lean}`Q`, in {lean}`n` variables:
+{lean}`Q.multiplicativeSequence n k` is the unique polynomial $`K_k` such that substituting the
+elementary symmetric polynomials $`e_1, \ldots, e_n` of $`x_1, \ldots, x_n` gives the coefficient of
+$`t^k` in $`\prod_i Q(x_i t)`. The variable $`j \in \operatorname{Fin}(n)` stands for $`e_{j+1}`,
+following {name}`MvPolynomial.esymmAlgHom`. -/
 noncomputable def multiplicativeSequence (Q : PowerSeries R) (n k : ℕ) :
     MvPolynomial (Fin n) R :=
   (MvPolynomial.esymmAlgEquiv (Fin n) R (Fintype.card_fin n)).symm
@@ -134,8 +143,8 @@ noncomputable def multiplicativeSequence (Q : PowerSeries R) (n k : ℕ) :
 
 variable (Q : PowerSeries R) (n k : ℕ)
 
-/-- The defining property of `PowerSeries.multiplicativeSequence`: its value at the elementary
-symmetric polynomials `e₁, …, eₙ` is the coefficient of `tᵏ` in `∏ᵢ Q(xᵢ t)`. -/
+/-- The defining property of {name}`PowerSeries.multiplicativeSequence`: its value at the elementary
+symmetric polynomials $`e_1, \ldots, e_n` is the coefficient of $`t^k` in $`\prod_i Q(x_i t)`. -/
 theorem aeval_esymm_multiplicativeSequence :
     MvPolynomial.aeval (fun j : Fin n => MvPolynomial.esymm (Fin n) R (j + 1))
         (Q.multiplicativeSequence n k) =
@@ -145,7 +154,7 @@ theorem aeval_esymm_multiplicativeSequence :
     AlgEquiv.apply_symm_apply]
 
 variable {Q n k} in
-/-- `PowerSeries.multiplicativeSequence` is characterized by its value at the elementary
+/-- {name}`PowerSeries.multiplicativeSequence` is characterized by its value at the elementary
 symmetric polynomials. -/
 theorem eq_multiplicativeSequence_iff {p : MvPolynomial (Fin n) R} :
     p = Q.multiplicativeSequence n k ↔
@@ -160,8 +169,8 @@ section Roots
 
 variable {S : Type*} [CommSemiring S] [Algebra R S]
 
-/-- **Root description of the multiplicative sequence**, for an indexed family of roots: for
-`x : Fin n → S`, `∑ₖ Kₖ(e₁(x), …, eₙ(x)) tᵏ = ∏ᵢ Q(xᵢ t)`. -/
+/-- *Root description of the multiplicative sequence*, for an indexed family of roots: for
+{lean}`x : Fin n → S`, $`\sum_k K_k(e_1(x), \ldots, e_n(x)) t^k = \prod_i Q(x_i t)`. -/
 private theorem mk_aeval_multiplicativeSequence_fin (x : Fin n → S) :
     mk (fun k => MvPolynomial.aeval (fun j : Fin n => (univ.val.map x).esymm (j + 1))
         (Q.multiplicativeSequence n k)) =
@@ -174,8 +183,9 @@ private theorem mk_aeval_multiplicativeSequence_fin (x : Fin n → S) :
     ← RingHom.coe_coe, ← coeff_map, map_prod_rescale_X]
   simp only [MvPolynomial.aeval_X]
 
-/-- **Root description of the multiplicative sequence**: for a multiset `s` of `n` roots in a
-commutative `R`-algebra, `∑ₖ Kₖ(e₁(s), …, eₙ(s)) tᵏ = ∏_{x ∈ s} Q(x t)`. -/
+/-- *Root description of the multiplicative sequence*: for a multiset {lean}`s` of {lean}`n` roots
+in a commutative {lean}`R`-algebra,
+$`\sum_k K_k(e_1(s), \ldots, e_n(s)) t^k = \prod_{x \in s} Q(x t)`. -/
 theorem mk_aeval_multiplicativeSequence (s : Multiset S) (hs : s.card = n) :
     mk (fun k => MvPolynomial.aeval (fun j : Fin n => s.esymm (j + 1))
         (Q.multiplicativeSequence n k)) =
@@ -188,16 +198,17 @@ theorem mk_aeval_multiplicativeSequence (s : Multiset S) (hs : s.card = n) :
   rw [← hx, mk_aeval_multiplicativeSequence_fin, Finset.prod_eq_multiset_prod, Multiset.map_map,
     Function.comp_def]
 
-/-- **Root description of the multiplicative sequence**, coefficientwise: for a multiset `s` of
-`n` roots, `Kₖ(e₁(s), …, eₙ(s))` is the coefficient of `tᵏ` in `∏_{x ∈ s} Q(x t)`. -/
+/-- *Root description of the multiplicative sequence*, coefficientwise: for a multiset {lean}`s` of
+{lean}`n` roots, $`K_k(e_1(s), \ldots, e_n(s))` is the coefficient of $`t^k` in
+$`\prod_{x \in s} Q(x t)`. -/
 theorem aeval_multiset_esymm_multiplicativeSequence (s : Multiset S) (hs : s.card = n) :
     MvPolynomial.aeval (fun j : Fin n => s.esymm (j + 1)) (Q.multiplicativeSequence n k) =
       coeff k (s.map fun x => rescale x (Q.map (algebraMap R S))).prod := by
   rw [← mk_aeval_multiplicativeSequence Q n s hs, coeff_mk]
 
-/-- **The Whitney formula for roots**: on the union of a family `s` of `n` roots and a family `t`
-of `m` roots, `Kₖ` is the convolution of the values of the multiplicative sequence on `s` and
-on `t`. -/
+/-- *The Whitney formula for roots*: on the union of a family {lean}`s` of {lean}`n` roots and a
+family {lean}`t` of {lean}`m` roots, $`K_k` is the convolution of the values of the multiplicative
+sequence on {lean}`s` and on {lean}`t`. -/
 theorem aeval_multiset_esymm_add_multiplicativeSequence {m : ℕ} (s t : Multiset S)
     (hs : s.card = n) (ht : t.card = m) :
     MvPolynomial.aeval (fun j : Fin (n + m) => (s + t).esymm (j + 1))
@@ -215,7 +226,7 @@ end Roots
 
 section Normalization
 
-/-- In a single variable, `e₁` is the root itself, so `Kₖ(e₁) = qₖ e₁ᵏ`. -/
+/-- In a single variable, $`e_1` is the root itself, so $`K_k(e_1) = q_k e_1^k`. -/
 @[simp]
 theorem multiplicativeSequence_one_left :
     Q.multiplicativeSequence 1 k = MvPolynomial.C (coeff k Q) * MvPolynomial.X 0 ^ k := by
@@ -224,8 +235,8 @@ theorem multiplicativeSequence_one_left :
 
 variable {Q}
 
-/-- The degree-zero term of the multiplicative sequence is `Q(0) ^ n`; in particular it is `1`
-when `Q(0) = 1`. -/
+/-- The degree-zero term of the multiplicative sequence is $`Q(0)^n`; in particular it is $`1`
+when $`Q(0) = 1`. -/
 @[simp]
 theorem multiplicativeSequence_zero_right :
     Q.multiplicativeSequence n 0 = MvPolynomial.C (constantCoeff Q ^ n) := by
@@ -233,8 +244,8 @@ theorem multiplicativeSequence_zero_right :
   rw [MvPolynomial.aeval_C, coeff_zero_eq_constantCoeff_apply, map_prod]
   simp [← coeff_zero_eq_constantCoeff_apply (rescale _ _), coeff_rescale]
 
-/-- Setting the last variable to zero in the polynomial for `n + 1` roots gives `Q(0)` times the
-polynomial for `n` roots, as a statement in `R[x₁, …, xₙ]`. -/
+/-- Setting the last variable to zero in the polynomial for $`n + 1` roots gives $`Q(0)` times the
+polynomial for {lean}`n` roots, as a statement in $`R[x_1, \ldots, x_n]`. -/
 private theorem aeval_snoc_X_zero_multiplicativeSequence :
     MvPolynomial.aeval (Fin.snoc MvPolynomial.X 0 : Fin (n + 1) → MvPolynomial (Fin n) R)
         (Q.multiplicativeSequence (n + 1) k) =
@@ -257,8 +268,8 @@ private theorem aeval_snoc_X_zero_multiplicativeSequence :
 
 variable {S : Type*} [CommSemiring S] [Algebra R S]
 
-/-- **Stability of the multiplicative sequence**: setting `eₙ₊₁ = 0` in the polynomial for
-`n + 1` roots gives `Q(0)` times the polynomial for `n` roots. When `Q(0) = 1`, the
+/-- *Stability of the multiplicative sequence*: setting $`e_{n+1} = 0` in the polynomial for
+$`n + 1` roots gives $`Q(0)` times the polynomial for {lean}`n` roots. When $`Q(0) = 1`, the
 multiplicative sequence is therefore unchanged by adjoining a zero root. -/
 @[simp]
 theorem aeval_snoc_zero_multiplicativeSequence (c : Fin n → S) :
@@ -269,9 +280,9 @@ theorem aeval_snoc_zero_multiplicativeSequence (c : Fin n → S) :
   refine congrArg (fun f => MvPolynomial.aeval f _) (funext fun j => ?_)
   refine Fin.lastCases ?_ (fun i => ?_) j <;> simp
 
-/-- **Normalization of the multiplicative sequence**: evaluating at `e₁ = x` and `eⱼ = 0` for
-`j ≥ 2` gives `Q(0) ^ n qₖ xᵏ`. When `Q(0) = 1`, the multiplicative sequence therefore sends the
-total class `1 + x` to `Q(x)`. -/
+/-- *Normalization of the multiplicative sequence*: evaluating at $`e_1 = x` and $`e_j = 0` for
+$`j \ge 2` gives $`Q(0)^n q_k x^k`. When $`Q(0) = 1`, the multiplicative sequence therefore sends
+the total class $`1 + x` to $`Q(x)`. -/
 @[simp]
 theorem aeval_pi_single_zero_multiplicativeSequence (x : S) :
     MvPolynomial.aeval (Pi.single 0 x : Fin (n + 1) → S) (Q.multiplicativeSequence (n + 1) k) =
@@ -294,12 +305,12 @@ section Even
 
 variable {S : Type*} [CommRing S] [Algebra R S]
 
-/-- **Multiplicative sequences of even series**: for a multiset `s` of `n` roots,
-`∏_{x ∈ s} Q(x² t²)` is obtained from `∑ₖ Kₖ(e₁(s²), …, eₙ(s²)) tᵏ`, where `Kₖ` is the
-multiplicative sequence of `Q` and `s²` is the multiset of squares of the roots, by substituting
-`t²` for `t`. An even characteristic series is of the form `Q(t²)`; for the `L` and `Â` classes the
-roots are one degree-two root per oriented real 2-plane, and the `eᵢ(s²)` are the Pontryagin
-classes. -/
+/-- *Multiplicative sequences of even series*: for a multiset {lean}`s` of {lean}`n` roots,
+$`\prod_{x \in s} Q(x^2 t^2)` is obtained from $`\sum_k K_k(e_1(s^2), \ldots, e_n(s^2)) t^k`, where
+$`K_k` is the multiplicative sequence of {lean}`Q` and $`s^2` is the multiset of squares of the
+roots, by substituting $`t^2` for $`t`. An even characteristic series is of the form $`Q(t^2)`; for
+the $`L` and {forward_lean}`Â` classes the roots are one degree-two root per oriented real 2-plane,
+and the $`e_i(s^2)` are the Pontryagin classes. -/
 theorem expand_mk_aeval_multiplicativeSequence (s : Multiset S) (hs : s.card = n) :
     expand 2 two_ne_zero (mk fun k => MvPolynomial.aeval
         (fun j : Fin n => (s.map (· ^ 2)).esymm (j + 1)) (Q.multiplicativeSequence n k)) =
@@ -308,9 +319,9 @@ theorem expand_mk_aeval_multiplicativeSequence (s : Multiset S) (hs : s.card = n
     Multiset.map_map, Multiset.map_map]
   simp [Function.comp_def, rescale_expand]
 
-/-- **Multiplicative sequences of even series**, coefficientwise: for a multiset `s` of `n` roots,
-`Kₖ(e₁(s²), …, eₙ(s²))` is the coefficient of `t²ᵏ` in `∏_{x ∈ s} Q(x² t²)`, where `Kₖ` is the
-multiplicative sequence of `Q`. -/
+/-- *Multiplicative sequences of even series*, coefficientwise: for a multiset {lean}`s` of
+{lean}`n` roots, $`K_k(e_1(s^2), \ldots, e_n(s^2))` is the coefficient of $`t^{2k}` in
+$`\prod_{x \in s} Q(x^2 t^2)`, where $`K_k` is the multiplicative sequence of {lean}`Q`. -/
 theorem aeval_multiset_esymm_sq_multiplicativeSequence (s : Multiset S) (hs : s.card = n) :
     MvPolynomial.aeval (fun j : Fin n => (s.map (· ^ 2)).esymm (j + 1))
         (Q.multiplicativeSequence n k) =
@@ -325,8 +336,8 @@ section LowDegree
 
 variable {Q} {S : Type*} [CommRing S] [Algebra R S]
 
-/-- The coefficients of `∏_{x ∈ s} Q(x t)` in degrees `0` to `3`, for `Q(0) = 1`, as polynomials in
-the elementary symmetric functions of the roots. -/
+/-- The coefficients of $`\prod_{x \in s} Q(x t)` in degrees $`0` to $`3`, for $`Q(0) = 1`, as
+polynomials in the elementary symmetric functions of the roots. -/
 private theorem coeff_multiset_prod_rescale_le_three (hQ : constantCoeff Q = 1)
     (s : Multiset S) :
     coeff 0 (s.map fun x => rescale x (Q.map (algebraMap R S))).prod = 1 ∧
@@ -353,8 +364,8 @@ private theorem coeff_multiset_prod_rescale_le_three (hQ : constantCoeff Q = 1)
     refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
 
 variable {n k} in
-/-- To identify `Kₖ` in `n` variables, it suffices to compute the value of a polynomial at the
-elementary symmetric polynomials of the variables, viewed as a multiset of roots. -/
+/-- To identify $`K_k` in {lean}`n` variables, it suffices to compute the value of a polynomial at
+the elementary symmetric polynomials of the variables, viewed as a multiset of roots. -/
 private theorem eq_multiplicativeSequence_of_aeval {p : MvPolynomial (Fin n) R}
     (h : MvPolynomial.aeval
         (fun j : Fin n => (univ.val.map (MvPolynomial.X (R := R) (σ := Fin n))).esymm (j + 1)) p =
@@ -365,15 +376,15 @@ private theorem eq_multiplicativeSequence_of_aeval {p : MvPolynomial (Fin n) R}
   simpa [MvPolynomial.esymm_eq_multiset_esymm, Finset.prod_eq_multiset_prod, Multiset.map_map,
     Function.comp_def] using h
 
-/-- **The linear term of a multiplicative sequence**: for `Q(0) = 1`, `K₁ = q₁ e₁`. -/
+/-- *The linear term of a multiplicative sequence*: for $`Q(0) = 1`, $`K_1 = q_1 e_1`. -/
 theorem multiplicativeSequence_one_right (hQ : constantCoeff Q = 1) :
     Q.multiplicativeSequence (n + 1) 1 = MvPolynomial.C (coeff 1 Q) * MvPolynomial.X 0 := by
   refine (eq_multiplicativeSequence_of_aeval ?_).symm
   rw [(coeff_multiset_prod_rescale_le_three hQ _).2.1]
   simp [MvPolynomial.algebraMap_eq]
 
-/-- **The quadratic term of a multiplicative sequence**: for `Q(0) = 1` and at least two variables,
-`K₂ = q₂ e₁² + (q₁² - 2 q₂) e₂`. -/
+/-- *The quadratic term of a multiplicative sequence*: for $`Q(0) = 1` and at least two variables,
+$`K_2 = q_2 e_1^2 + (q_1^2 - 2 q_2) e_2`. -/
 theorem multiplicativeSequence_two_right (hQ : constantCoeff Q = 1) :
     Q.multiplicativeSequence (n + 2) 2 =
       MvPolynomial.C (coeff 2 Q) * MvPolynomial.X 0 ^ 2 +
@@ -382,8 +393,8 @@ theorem multiplicativeSequence_two_right (hQ : constantCoeff Q = 1) :
   rw [(coeff_multiset_prod_rescale_le_three hQ _).2.2.1]
   simp [MvPolynomial.algebraMap_eq]
 
-/-- **The cubic term of a multiplicative sequence**: for `Q(0) = 1` and at least three variables,
-`K₃ = q₃ e₁³ + (q₁ q₂ - 3 q₃) e₁ e₂ + (q₁³ - 3 q₁ q₂ + 3 q₃) e₃`. -/
+/-- *The cubic term of a multiplicative sequence*: for $`Q(0) = 1` and at least three variables,
+$`K_3 = q_3 e_1^3 + (q_1 q_2 - 3 q_3) e_1 e_2 + (q_1^3 - 3 q_1 q_2 + 3 q_3) e_3`. -/
 theorem multiplicativeSequence_three_right (hQ : constantCoeff Q = 1) :
     Q.multiplicativeSequence (n + 3) 3 =
       MvPolynomial.C (coeff 3 Q) * MvPolynomial.X 0 ^ 3 +
@@ -401,8 +412,8 @@ section Map
 
 variable {S : Type*} [CommRing S]
 
-/-- **Change of coefficients**: changing the coefficients of the multiplicative sequence of `Q`
-along a ring homomorphism `f` gives the multiplicative sequence of the image of `Q`. -/
+/-- *Change of coefficients*: changing the coefficients of the multiplicative sequence of {lean}`Q`
+along a ring homomorphism {lean}`f` gives the multiplicative sequence of the image of {lean}`Q`. -/
 @[simp]
 theorem map_multiplicativeSequence (f : R →+* S) :
     MvPolynomial.map f (Q.multiplicativeSequence n k) = (Q.map f).multiplicativeSequence n k := by
@@ -426,9 +437,9 @@ section Elementary
 
 variable {n}
 
-/-- **The multiplicative sequence of `1 + X`** is the sequence of elementary symmetric
-polynomials: since `∏ᵢ (1 + xᵢ t) = ∑ₖ eₖ tᵏ`, the polynomial `K_{i+1}` is the variable `i`, which
-stands for `e_{i+1}`. -/
+/-- *The multiplicative sequence of $`1 + X`* is the sequence of elementary symmetric polynomials:
+since $`\prod_i (1 + x_i t) = \sum_k e_k t^k`, the polynomial $`K_{i+1}` is the variable {lean}`i`,
+which stands for $`e_{i+1}`. -/
 theorem multiplicativeSequence_one_add_X (i : Fin n) :
     (1 + X : R⟦X⟧).multiplicativeSequence n (i + 1) = MvPolynomial.X i := by
   refine (eq_multiplicativeSequence_iff.2 ?_).symm
@@ -444,19 +455,19 @@ section Indecomposable
 
 /-! ### The indecomposable coefficient
 
-For `Q(0) = 1` write `t Q'(t) / Q(t) = ∑ₘ gₘ tᵐ`. Then `t F' = F · ∑ₘ gₘ pₘ tᵐ` for
-`F = ∏ᵢ Q(xᵢ t)`, where `pₘ` is the `m`-th power sum of the roots, so `m Kₘ = ∑ₐ Kₐ g_{m-a} N_{m-a}`
-with `N_b` the Newton polynomial. Taking the coefficient of the monomial `eₖ`, which is a
-derivation at `0` and kills all products of polynomials without constant term, gives
-`k c = gₖ d`, where `c` and `d` are the coefficients of `eₖ` in `Kₖ` and `Nₖ`. Applying this to
-`Q = 1 + X`, whose multiplicative sequence is `Kₖ = eₖ`, gives `d = (-1)ᵏ⁻¹ k`. The factor `k` is
-cancelled for the universal series over `ℤ[q₀, q₁, …]`, and the result is then specialized to
-any commutative ring. -/
+For $`Q(0) = 1` write $`t Q'(t) / Q(t) = \sum_m g_m t^m`. Then $`t F' = F \cdot \sum_m g_m p_m t^m`
+for $`F = \prod_i Q(x_i t)`, where $`p_m` is the $`m`-th power sum of the roots, so
+$`m K_m = \sum_a K_a g_{m-a} N_{m-a}` with $`N_b` the Newton polynomial. Taking the coefficient of
+the monomial $`e_k`, which is a derivation at $`0` and kills all products of polynomials without
+constant term, gives $`k c = g_k d`, where $`c` and $`d` are the coefficients of $`e_k` in $`K_k`
+and $`N_k`. Applying this to $`Q = 1 + X`, whose multiplicative sequence is $`K_k = e_k`, gives
+$`d = (-1)^{k-1} k`. The factor $`k` is cancelled for the universal series over
+$`\mathbb{Z}[q_0, q_1, \ldots]`, and the result is then specialized to any commutative ring. -/
 
 variable {Q n} {G : R⟦X⟧}
 
-/-- **Newton-type identity for the multiplicative sequence**: if `Q G = X Q'`, then
-`m Kₘ = ∑_{a + b = m} Kₐ g_b s_b`, where `s_b` is the Newton polynomial. -/
+/-- *Newton-type identity for the multiplicative sequence*: if $`Q G = X Q'`, then
+$`m K_m = \sum_{a + b = m} K_a g_b s_b`, where $`s_b` is the Newton polynomial. -/
 theorem natCast_mul_multiplicativeSequence (hG : Q * G = X * d⁄dX Q) (m : ℕ) :
     (m : MvPolynomial (Fin n) R) * Q.multiplicativeSequence n m =
       ∑ p ∈ antidiagonal m, Q.multiplicativeSequence n p.1 *
@@ -482,8 +493,8 @@ theorem constantCoeff_multiplicativeSequence {m : ℕ} (hm : m ≠ 0) :
     rescale_zero_apply, ← map_pow, coeff_C, hm, ite_false] at h
   simpa [← Pi.zero_def, MvPolynomial.aeval_zero] using h
 
-/-- If `Q(0) = 1` and `Q G = X Q'`, then `k` times the coefficient of `eₖ` in `Kₖ` is `gₖ` times
-the coefficient of `eₖ` in the Newton polynomial `sₖ`. -/
+/-- If $`Q(0) = 1` and $`Q G = X Q'`, then $`k` times the coefficient of $`e_k` in $`K_k` is $`g_k`
+times the coefficient of $`e_k` in the Newton polynomial $`s_k`. -/
 private theorem natCast_mul_coeff_single_multiplicativeSequence (hQ : constantCoeff Q = 1)
     (hG : Q * G = X * d⁄dX Q) (i : Fin n) :
     ((i + 1 : ℕ) : R) * (Q.multiplicativeSequence n (i + 1)).coeff (Finsupp.single i 1) =
@@ -510,7 +521,7 @@ private theorem natCast_mul_coeff_single_multiplicativeSequence (hQ : constantCo
     rw [constantCoeff_multiplicativeSequence ha, zero_mul]
   · simp
 
-/-- The coefficient of `eₖ` in the Newton polynomial `sₖ` is `(-1)ᵏ⁻¹ k`. -/
+/-- The coefficient of $`e_k` in the Newton polynomial $`s_k` is $`(-1)^{k-1} k`. -/
 theorem _root_.TauCeti.coeff_single_newtonMvPolynomial (i : Fin n) :
     (TauCeti.newtonMvPolynomial R n (i + 1)).coeff (Finsupp.single i 1) =
       (-1) ^ (i : ℕ) * ((i + 1 : ℕ) : R) := by
@@ -526,13 +537,14 @@ theorem _root_.TauCeti.coeff_single_newtonMvPolynomial (i : Fin n) :
   rw [coeff_succ_X_mul, coeff_rescale, coeff_mk, Pi.one_apply, mul_one] at h
   rw [h, ← mul_assoc, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_mul]
 
-/-- **The indecomposable coefficient of a multiplicative sequence**: let `Q(0) = 1` and let
-`G = X Q' / Q` be the logarithmic derivative series, characterized by `Q G = X Q'`. Then, for
-`k = i + 1 ≤ n`, the coefficient of the monomial `eₖ` in `Kₖ` is `(-1)ᵏ⁻¹` times the coefficient
-of `Xᵏ` in `G`. Modulo products of lower elementary symmetric polynomials, `Kₖ` is therefore
-`(-1)ᵏ⁻¹ gₖ eₖ`. For an even characteristic series `L(X) = P(X²)`, the theorem is applied to `P`,
-not to `L`: the variable `i` then stands for `eₖ` of the squared roots, which is the Pontryagin
-class `pₖ`, so this computes Hirzebruch's coefficient `sₖ` of `pₖ`. -/
+/-- *The indecomposable coefficient of a multiplicative sequence*: let $`Q(0) = 1` and let
+$`G = X Q' / Q` be the logarithmic derivative series, characterized by $`Q G = X Q'`. Then, for
+$`k = i + 1 \le n`, the coefficient of the monomial $`e_k` in $`K_k` is $`(-1)^{k-1}` times the
+coefficient of $`X^k` in {lean}`G`. Modulo products of lower elementary symmetric polynomials,
+$`K_k` is therefore $`(-1)^{k-1} g_k e_k`. For an even characteristic series $`L(X) = P(X^2)`, the
+theorem is applied to $`P`, not to $`L`: the variable {lean}`i` then stands for $`e_k` of the
+squared roots, which is the Pontryagin class $`p_k`, so this computes Hirzebruch's coefficient
+$`s_k` of $`p_k`. -/
 theorem coeff_single_multiplicativeSequence (hQ : constantCoeff Q = 1) (hG : Q * G = X * d⁄dX Q)
     (i : Fin n) :
     (Q.multiplicativeSequence n (i + 1)).coeff (Finsupp.single i 1) =

@@ -12,30 +12,34 @@ import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite polynomials with a variance parameter
 
-`hermiteHeat n t` is the probabilists' Hermite polynomial with variance parameter `t`.
-At `t = 1` it agrees with Mathlib's `Polynomial.hermite`; at `t = 0` it is `X ^ n`.
-The lowering identity, three-term recursion, differential equation, scaling identity and
-addition formula are algebraic and hold over any commutative ring.
+{forward (full := TauCeti.hermiteHeat)}`hermiteHeat` $`n` $`t` is the probabilists' Hermite
+polynomial with variance parameter $`t`. At $`t = 1` it agrees with Mathlib's
+{name}`Polynomial.hermite`; at $`t = 0` it is $`X^n`. The lowering identity, three-term recursion,
+differential equation, scaling identity and addition formula are algebraic and hold over any
+commutative ring.
 
-The addition formula `eval_hermiteHeat_add_add`,
-`Hₙ(x + y; s + t) = ∑_{m ≤ n} (n choose m) H_{n-m}(x; s) Hₘ(y; t)`, says that the family is of
-binomial type in the pair (point, variance). It is the algebraic content of the fact that for
-independent centred Gaussians `X` and `Y` the Hermite functionals of `X + Y` split into those of
-`X` and `Y`.
+The addition formula {forward (full := TauCeti.eval_hermiteHeat_add_add)}`eval_hermiteHeat_add_add`,
+$`H_n(x + y; s + t) = \sum_{m \le n} \binom{n}{m} H_{n-m}(x; s) H_m(y; t)`, says that the family is
+of binomial type in the pair (point, variance). It is the algebraic content of the fact that for
+independent centred Gaussians $`X` and $`Y` the Hermite functionals of $`X + Y` split into those of
+$`X` and $`Y`.
 
 Over the reals these polynomials solve the backward heat equation; the analytic statements
-are in `TauCeti.Analysis.SpecialFunctions.Hermite.Heat`. They give the space-time
+are in {module -checked}`TauCeti.Analysis.SpecialFunctions.Hermite.Heat`. They give the space-time
 polynomials used in Itô representations of Hermite functionals of Brownian increments.
 
-The lowering-identity argument follows `Polynomial.derivative_hermite_add_one`.
+The lowering-identity argument follows {name}`Polynomial.derivative_hermite_add_one`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.4, for the Brownian martingale representation argument.
 -/
 
@@ -49,8 +53,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The space-time probabilists' Hermite polynomial, with variance parameter `t`.
-The definition is polynomial and requires no positivity or invertibility of `t`. -/
+/-- The space-time probabilists' Hermite polynomial, with variance parameter $`t`.
+The definition is polynomial and requires no positivity or invertibility of $`t`. -/
 def hermiteHeat : ℕ → R → R[X]
   | 0, _ => 1
   | n + 1, t => X * hermiteHeat n t - C t * derivative (hermiteHeat n t)
@@ -87,8 +91,8 @@ theorem derivative_hermiteHeat (n : ℕ) (t : R) :
   | zero => simp
   | succ n => simpa using derivative_hermiteHeat_succ n t
 
-/-- The `k`-th spatial derivative lowers the index by `k` and multiplies by the descending
-factorial. For `k > n` both sides vanish. -/
+/-- The {lean}`k`-th spatial derivative lowers the index by {lean}`k` and multiplies by the
+descending factorial. For $`k > n` both sides vanish. -/
 @[simp]
 theorem iterate_derivative_hermiteHeat (n k : ℕ) (t : R) :
     derivative^[k] (hermiteHeat n t) = C (n.descFactorial k : R) * hermiteHeat (n - k) t := by
@@ -130,13 +134,13 @@ theorem monic_hermiteHeat (n : ℕ) (t : R) : (hermiteHeat n t).Monic := by
   nontriviality R
   exact (monic_degree_hermiteHeat n t).1
 
-/-- The degree of the `n`-th variance-parameter Hermite polynomial is `n`. -/
+/-- The degree of the {lean}`n`-th variance-parameter Hermite polynomial is {lean}`n`. -/
 @[simp]
 theorem degree_hermiteHeat [Nontrivial R] (n : ℕ) (t : R) :
     (hermiteHeat n t).degree = n :=
   (monic_degree_hermiteHeat n t).2
 
-/-- The natural degree of the `n`-th variance-parameter Hermite polynomial is `n`. -/
+/-- The natural degree of the {lean}`n`-th variance-parameter Hermite polynomial is {lean}`n`. -/
 @[simp]
 theorem natDegree_hermiteHeat [Nontrivial R] (n : ℕ) (t : R) :
     (hermiteHeat n t).natDegree = n :=
@@ -149,7 +153,7 @@ theorem hermiteHeat_add_two (n : ℕ) (t : R) :
   rw [hermiteHeat_succ (n + 1), derivative_hermiteHeat_succ, map_mul]
   ring
 
-/-- The degree-two space-time Hermite polynomial is `X² - t`. -/
+/-- The degree-two space-time Hermite polynomial is $`X^2 - t`. -/
 theorem hermiteHeat_two (t : R) : hermiteHeat 2 t = X ^ 2 - C t := by
   simp [hermiteHeat_add_two, pow_two]
 
@@ -199,7 +203,7 @@ theorem eval_hermiteHeat_sq_mul (n : ℕ) (a x : R) :
   have h := congrArg (fun p : R[X] ↦ p.eval x) (hermiteHeat_sq_mul_comp n a 1)
   simpa [eval_comp, hermiteHeat_one_right, ← algebraMap_int_eq, eval_map_algebraMap] using h
 
-/-- Evaluated form of `hermiteHeat_sq_mul_comp`: `Hₙ(a x; a² t) = aⁿ Hₙ(x; t)`. -/
+/-- Evaluated form of {name}`hermiteHeat_sq_mul_comp`: $`H_n(a x; a^2 t) = a^n H_n(x; t)`. -/
 theorem eval_hermiteHeat_sq_mul_mul (n : ℕ) (a t x : R) :
     (hermiteHeat n (a ^ 2 * t)).eval (a * x) = a ^ n * (hermiteHeat n t).eval x := by
   simpa [eval_comp] using congrArg (fun p : R[X] ↦ p.eval x) (hermiteHeat_sq_mul_comp n a t)
@@ -210,7 +214,7 @@ section Addition
 
 open Finset
 
-/-- The binomial convolution `∑_{i + j = n} (n choose i) aᵢ bⱼ` of two sequences. -/
+/-- The binomial convolution $`\sum_{i + j = n} \binom{n}{i} a_i b_j` of two sequences. -/
 private def binomialConv (a b : ℕ → R) (n : ℕ) : R :=
   ∑ ij ∈ antidiagonal n, (n.choose ij.1 : R) * (a ij.1 * b ij.2)
 
@@ -221,8 +225,8 @@ private theorem binomialConv_comm (a b : ℕ → R) (n : ℕ) :
   rw [mem_antidiagonal] at hij
   rw [Prod.fst_swap, Prod.snd_swap, Nat.choose_symm_of_eq_add hij.symm, mul_comm (a _)]
 
-/-- Half of the Pascal splitting of `binomialConv a b (n + 1)`: raising the index of `a` through
-its recursion `a_{k+1} = x aₖ - s k a_{k-1}`. -/
+/-- Half of the Pascal splitting of {lean}`binomialConv a b (n + 1)`: raising the index of {lean}`a`
+through its recursion $`a_{k+1} = x a_k - s k a_{k-1}`. -/
 private theorem sum_choose_mul_succ (a b : ℕ → R) {x s : R}
     (ha : ∀ k : ℕ, a (k + 1) = x * a k - s * (k * a (k - 1))) (n : ℕ) :
     ∑ ij ∈ antidiagonal n, (n.choose ij.2 : R) * (a (ij.1 + 1) * b ij.2) =
@@ -243,8 +247,8 @@ private theorem sum_choose_mul_succ (a b : ℕ → R) {x s : R}
   rw [← Nat.choose_symm_of_eq_add hij.symm, ha]
   ring
 
-/-- The binomial convolution of two solutions of the Hermite recursions with parameters `(x, s)`
-and `(y, t)` solves the Hermite recursion with parameters `(x + y, s + t)`. -/
+/-- The binomial convolution of two solutions of the Hermite recursions with parameters $`(x, s)`
+and $`(y, t)` solves the Hermite recursion with parameters $`(x + y, s + t)`. -/
 private theorem binomialConv_succ (a b : ℕ → R) {x y s t : R}
     (ha : ∀ k : ℕ, a (k + 1) = x * a k - s * (k * a (k - 1)))
     (hb : ∀ k : ℕ, b (k + 1) = y * b k - t * (k * b (k - 1))) (n : ℕ) :
@@ -259,10 +263,11 @@ private theorem binomialConv_succ (a b : ℕ → R) {x y s t : R}
     binomialConv_comm b a]
   ring
 
-/-- **Addition formula for the variance-parameter Hermite polynomials.**
-`Hₙ(x + y; s + t) = ∑_{m ≤ n} (n choose m) H_{n-m}(x; s) Hₘ(y; t)`. At `s + t = 1` with `s = c²`,
-`t = d²` it is the rotation formula `Polynomial.hermite_aeval_mul_add_mul` written
-homogeneously, and at `s = t = 0` it is the binomial theorem. -/
+/-- *Addition formula for the variance-parameter Hermite polynomials.*
+$`H_n(x + y; s + t) = \sum_{m \le n} \binom{n}{m} H_{n-m}(x; s) H_m(y; t)`. At $`s + t = 1` with
+$`s = c^2`, $`t = d^2` it is the rotation formula
+{name (scope := "TauCeti.RingTheory.Polynomial.Hermite.Rotation")}`Polynomial.hermite_aeval_mul_add_mul`
+written homogeneously, and at $`s = t = 0` it is the binomial theorem. -/
 theorem eval_hermiteHeat_add_add (n : ℕ) (s t x y : R) :
     (hermiteHeat n (s + t)).eval (x + y) =
       ∑ m ∈ range (n + 1), (n.choose m : R) * (hermiteHeat (n - m) s).eval x *

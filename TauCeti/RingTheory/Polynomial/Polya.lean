@@ -15,34 +15,38 @@ import TauCeti.Data.Finset.Basic
 import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.Data.Nat.Factorial.BigOperators
 import TauCeti.RingTheory.Polynomial.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pólya's theorem on polynomials with small values
 
-A nonzero integer polynomial `g` of degree `k` cannot be small at many integers: at some point of
-any set of `k + 1` integers, `|g(d)| ≥ k!/2ᵏ` (Pólya's lemma). As a consequence, an integer
-polynomial `f` of degree `n ≥ 1` that takes at `n` distinct integers nonzero values with
-`|f(aᵢ)| < m!/2ᵐ`, `m = ⌈n/2⌉`, is irreducible over `ℚ` (Pólya's theorem): a factor of degree
-`k ≥ m` would divide these values and contradict Pólya's lemma.
+A nonzero integer polynomial $`g` of degree $`k` cannot be small at many integers: at some point of
+any set of $`k + 1` integers, $`|g(d)| \ge k!/2^k` (Pólya's lemma). As a consequence, an integer
+polynomial $`f` of degree $`n \ge 1` that takes at $`n` distinct integers nonzero values with
+$`|f(a_i)| < m!/2^m`, $`m = \lceil n/2\rceil`, is irreducible over $`\mathbb{Q}` (Pólya's theorem):
+a factor of degree $`k \ge m` would divide these values and contradict Pólya's lemma.
 
-The lemma comes from Lagrange interpolation. The leading coefficient of `g` is the integer
-`∑ᵢ g(dᵢ)/∏_{j≠i}(dᵢ - dⱼ)`, of absolute value at least `1`, and for `k + 1` distinct integers the
-weights satisfy `∑ᵢ 1/∏_{j≠i}|dᵢ - dⱼ| ≤ 2ᵏ/k!`, with equality for consecutive integers: if `dᵢ`
-has `r` nodes below it, then `∏_{j≠i}|dᵢ - dⱼ| ≥ r!(k - r)!`, and `∑_r 1/(r!(k - r)!) = 2ᵏ/k!`.
+The lemma comes from Lagrange interpolation. The leading coefficient of $`g` is the integer
+$`\sum_i g(d_i)/\prod_{j\ne i}(d_i - d_j)`, of absolute value at least $`1`, and for $`k + 1`
+distinct integers the weights satisfy $`\sum_i 1/\prod_{j\ne i}|d_i - d_j| \le 2^k/k!`, with
+equality for consecutive integers: if $`d_i` has $`r` nodes below it, then
+$`\prod_{j\ne i}|d_i - d_j| \ge r!(k - r)!`, and $`\sum_r 1/(r!(k - r)!) = 2^k/k!`.
 
 ## Main statements
 
-* `TauCeti.sum_inv_prod_natAbs_sub_le`: the bound `2ᵏ/k!` on the Lagrange weights of `k + 1`
-  distinct integers.
-* `TauCeti.exists_factorial_div_two_pow_le_abs_eval`: Pólya's lemma.
-* `TauCeti.exists_factorial_div_two_pow_le_abs_eval_of_dvd`: the same lower bound for the values
-  of a multiple `f` of `g`, at the points where `f` does not vanish.
-* `TauCeti.irreducible_of_abs_eval_lt`: Pólya's theorem.
+* {forward}`TauCeti.sum_inv_prod_natAbs_sub_le`: the bound $`2^k/k!` on the Lagrange weights of
+  $`k + 1` distinct integers.
+* {forward}`TauCeti.exists_factorial_div_two_pow_le_abs_eval`: Pólya's lemma.
+* {forward}`TauCeti.exists_factorial_div_two_pow_le_abs_eval_of_dvd`: the same lower bound for the
+  values of a multiple $`f` of $`g`, at the points where $`f` does not vanish.
+* {forward}`TauCeti.irreducible_of_abs_eval_lt`: Pólya's theorem.
 
 ## References
 
-* V. V. Prasolov, *Polynomials*, Springer, 2004, Theorem 2.2.8 and the lemma in its proof, p. 58.
-* G. Pólya and G. Szegő, *Problems and Theorems in Analysis II*, Springer, 1976, Part VIII,
+* V. V. Prasolov, _Polynomials_, Springer, 2004, Theorem 2.2.8 and the lemma in its proof, p. 58.
+* G. Pólya and G. Szegő, _Problems and Theorems in Analysis II_, Springer, 1976, Part VIII,
   Problem 118, p. 132.
 -/
 
@@ -52,8 +56,8 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- The Lagrange weights of `k + 1` distinct integers `dᵢ` satisfy
-`∑ᵢ 1/∏_{j≠i}|dᵢ - dⱼ| ≤ 2ᵏ/k!`. -/
+/-- The Lagrange weights of $`k + 1` distinct integers $`d_i` satisfy
+$`\sum_i 1/\prod_{j\ne i}|d_i - d_j| \le 2^k/k!`. -/
 theorem sum_inv_prod_natAbs_sub_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {s : Finset ℤ} {k : ℕ} (hs : #s = k + 1) :
     ∑ i ∈ s, ((∏ j ∈ s.erase i, (i - j).natAbs : ℕ) : K)⁻¹ ≤ 2 ^ k / k.factorial := by
@@ -78,9 +82,9 @@ theorem sum_inv_prod_natAbs_sub_le {K : Type*} [Field K] [LinearOrder K] [IsStri
         simpa only [Nat.cast_mul, one_div] using
           Nat.sum_range_one_div_factorial_mul_factorial (K := K) k
 
-/-- **Pólya's lemma** (Prasolov, Lemma in the proof of Theorem 2.2.8, p. 58): a nonzero integer
-polynomial of degree `k` takes, at some point of any set of `k + 1` integers, a value of absolute
-value at least `k!/2ᵏ`. -/
+/-- *Pólya's lemma* (Prasolov, Lemma in the proof of Theorem 2.2.8, p. 58): a nonzero integer
+polynomial of degree $`k` takes, at some point of any set of $`k + 1` integers, a value of absolute
+value at least $`k!/2^k`. -/
 theorem exists_factorial_div_two_pow_le_abs_eval {g : ℤ[X]} (hg : g ≠ 0) {s : Finset ℤ}
     (hs : #s = g.natDegree + 1) :
     ∃ d ∈ s, (g.natDegree.factorial : ℚ) / 2 ^ g.natDegree ≤ |((g.eval d : ℤ) : ℚ)| := by
@@ -118,9 +122,9 @@ theorem exists_factorial_div_two_pow_le_abs_eval {g : ℤ[X]} (hg : g ≠ 0) {s 
       _ = 1 := by field_simp
   exact absurd hlc1 (not_le.2 hlt)
 
-/-- Pólya's lower bound passes to multiples: if `g ≠ 0` of degree `k` divides `f`, and `f` does
-not vanish on a set of more than `k` integers, then `|f(d)| ≥ k!/2ᵏ` at some point `d` of the
-set. -/
+/-- Pólya's lower bound passes to multiples: if $`g \ne 0` of degree $`k` divides {lean}`f`, and
+{lean}`f` does not vanish on a set of more than $`k` integers, then $`|f(d)| \ge k!/2^k` at some
+point $`d` of the set. -/
 theorem exists_factorial_div_two_pow_le_abs_eval_of_dvd {f g : ℤ[X]} (hgf : g ∣ f) (hg : g ≠ 0)
     {s : Finset ℤ} (hs : g.natDegree < #s) (hf : ∀ b ∈ s, f.eval b ≠ 0) :
     ∃ d ∈ s, (g.natDegree.factorial : ℚ) / 2 ^ g.natDegree ≤ |((f.eval d : ℤ) : ℚ)| := by
@@ -130,9 +134,10 @@ theorem exists_factorial_div_two_pow_le_abs_eval_of_dvd {f g : ℤ[X]} (hgf : g 
   rw [← Int.cast_abs, ← Int.cast_abs, Int.cast_le]
   exact Int.le_of_dvd (abs_pos.2 (hf d (hts hd))) ((abs_dvd_abs _ _).2 (eval_dvd hgf))
 
-/-- **Pólya's theorem** (Prasolov, Theorem 2.2.8, p. 58; Pólya–Szegő, Part VIII, Problem 118,
-p. 132): an integer polynomial of degree `n ≥ 1` whose values at `n` distinct integers are nonzero
-and smaller in absolute value than `m!/2ᵐ`, `m = ⌈n/2⌉`, is irreducible over `ℚ`. -/
+/-- *Pólya's theorem* (Prasolov, Theorem 2.2.8, p. 58; Pólya–Szegő, Part VIII, Problem 118, p. 132):
+an integer polynomial of degree $`n \ge 1` whose values at $`n` distinct integers are nonzero and
+smaller in absolute value than $`m!/2^m`, $`m = \lceil n/2\rceil`, is irreducible over
+$`\mathbb{Q}`. -/
 theorem irreducible_of_abs_eval_lt {f : ℤ[X]} (hn : 0 < f.natDegree) {s : Finset ℤ}
     (hs : #s = f.natDegree) (hs0 : ∀ b ∈ s, f.eval b ≠ 0)
     (hsm : ∀ b ∈ s, |((f.eval b : ℤ) : ℚ)| <

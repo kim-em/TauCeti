@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of products of nonmonic polynomials
@@ -15,19 +18,19 @@ product of their discriminants and the square of their resultant. Unlike the mon
 product law, this applies to primitive polynomials over polynomial coefficient rings,
 where leading coefficients need not be units.
 
-Positive degrees are essential with the convention `Polynomial.discr_C = 1`: multiplying
-by a constant instead obeys the scaling law `TauCeti.discr_C_mul`. Multiplying by `X`
-multiplies the discriminant by the square of the constant coefficient
-(`Polynomial.discr_X_mul`).
+Positive degrees are essential with the convention {name}`Polynomial.discr_C` (the discriminant of a
+constant is $`1`): multiplying by a constant instead obeys the scaling law
+{name}`TauCeti.discr_C_mul`. Multiplying by $`X` multiplies the discriminant by the square of the
+constant coefficient ({forward}`Polynomial.discr_X_mul`).
 
-This extends `Polynomial.Monic.discr_mul` and supplies the discriminant identity for
+This extends {name}`Polynomial.Monic.discr_mul` and supplies the discriminant identity for
 products of primitive basis members in McCallum projection, where the coefficient ring
-is a multivariate polynomial ring. `Finset.map_discr_prod_eq` packages its finite-product
+is a multivariate polynomial ring. {forward}`Finset.map_discr_prod_eq` packages its finite-product
 consequence for two multiplicative invariants agreeing on discriminants and pairwise resultants.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Section 2 (discriminants and resultants of a polynomial basis).
 -/
 
@@ -87,8 +90,8 @@ theorem discr_mul_of_natDegree_pos {R : Type u} [CommRing R] [IsDomain R]
     (natDegree_map_eq_of_injective hφ _), resultant_map_map,
     natDegree_map_eq_of_injective hφ, map_mul, map_pow] using h
 
-/-- Multiplying a positive-degree polynomial over a domain by `X` multiplies its discriminant by
-the square of its constant coefficient. -/
+/-- Multiplying a positive-degree polynomial over a domain by {name}`X` multiplies its discriminant
+by the square of its constant coefficient. -/
 theorem discr_X_mul {R : Type u} [CommRing R] [IsDomain R] (f : R[X]) (hf : 0 < f.natDegree) :
     (X * f).discr = f.discr * f.coeff 0 ^ 2 := by
   rw [discr_mul_of_natDegree_pos _ _ (by rw [natDegree_X]; exact one_pos) hf,

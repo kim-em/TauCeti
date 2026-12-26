@@ -16,62 +16,69 @@ import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral Euler products `∏ (1 - X ^ r) ^ (-e r)`
+# Integral Euler products $`\prod (1 - X^r)^{-e r}`
 
-Every power series `f ∈ ℤ⟦X⟧` with constant coefficient `1` factors uniquely as an infinite
-product
+Every power series $`f` in {lean}`PowerSeries ℤ` with constant coefficient $`1` factors uniquely as
+an infinite product
 
-`f = ∏_{r ≥ 1} (1 - X ^ r) ^ (-e r)`
+$`f = \prod_{r \ge 1} (1 - X^r)^{-e r}`
 
-with integer exponents `e r`, converging coefficientwise (`PowerSeries.WithPiTopology`). In
-combinatorics `f` is the Euler transform of the sequence `e`. The factor `(1 - X ^ r) ^ (-e r)`
-is written `expand r _ ↑(invOneSubPow ℤ 1 ^ e r)`: the expansion `X ↦ X ^ r` of the integer
-power `e r` of the unit `(1 - X)⁻¹` of `ℤ⟦X⟧`. The exponents are constructed recursively, without
-division: once `e 1, …, e (r - 1)` are fixed, `e r` is the integer that removes the coefficient of
-`X ^ r` from the remaining quotient, because `(1 - X ^ r) ^ (-k) = 1 + k X ^ r` modulo
-`X ^ (r + 1)`.
+with integer exponents $`e r`, converging coefficientwise (the scoped topology of
+{module}`Mathlib.RingTheory.PowerSeries.PiTopology`). In combinatorics $`f` is the Euler transform
+of the sequence $`e`. The factor $`(1 - X^r)^{-e r}` is written
+with {name}`PowerSeries.expand` and {name}`PowerSeries.invOneSubPow` as the expansion
+$`X \mapsto X^r` of the integer power $`e r` of the unit $`(1 - X)^{-1}` of $`\mathbb{Z}[[X]]`.
+The exponents are constructed recursively,
+without division: once $`e 1, \ldots, e (r - 1)` are fixed, $`e r` is the integer that removes the
+coefficient of $`X^r` from the remaining quotient, because $`(1 - X^r)^{-k} = 1 + k X^r` modulo
+$`X^{r + 1}`.
 
-Taking `X` times the logarithmic derivative (`PowerSeries.xLogDeriv`) turns the product into the
-sum `X f' / f = ∑_{m ≥ 1} (∑_{d ∣ m} d e_d) X ^ m`. For `f = 1 - x X` the left side is
-`-∑_{m ≥ 1} x ^ m X ^ m`, so Möbius inversion gives `m e_m = -∑_{d ∣ m} μ(d) x ^ (m / d)`. Since the
-recursion produces integers, this proves the necklace congruence: `m` divides
-`∑_{d ∣ m} μ(d) x ^ (m / d)` for every integer `x`. The resulting factorization of `1 - x X` is
-the cyclotomic identity of Metropolis and Rota.
+Taking $`X` times the logarithmic derivative ({name}`PowerSeries.xLogDeriv`) turns the product into
+the sum $`X f' / f = \sum_{m \ge 1} (\sum_{d \mid m} d e_d) X^m`. For $`f = 1 - x X` the left side
+is $`-\sum_{m \ge 1} x^m X^m`, so Möbius inversion gives
+$`m e_m = -\sum_{d \mid m} \mu(d) x^{m / d}`. Since the recursion produces integers, this proves the
+necklace congruence: $`m` divides $`\sum_{d \mid m} \mu(d) x^{m / d}` for every integer $`x`. The
+resulting factorization of $`1 - x X` is the cyclotomic identity of Metropolis and Rota.
 
 ## Main results
 
-* `PowerSeries.expand_invOneSubPow_zpow_neg_natCast`,
-  `PowerSeries.expand_invOneSubPow_zpow_natCast_mul_one_sub_X_pow_pow`: the factor
-  `expand r _ ↑(invOneSubPow R 1 ^ e)` is `(1 - X ^ r) ^ (-e)`.
-* `PowerSeries.X_pow_dvd_expand_invOneSubPow_zpow_sub`: `(1 - X ^ r) ^ (-k) = 1 + k X ^ r` modulo
-  `X ^ (r + 1)`.
-* `PowerSeries.multipliable_expand_invOneSubPow_zpow`: the integral Euler product exists
+* {forward}`PowerSeries.expand_invOneSubPow_zpow_neg_natCast`,
+  {forward}`PowerSeries.expand_invOneSubPow_zpow_natCast_mul_one_sub_X_pow_pow`: the factor
+  built from {name}`PowerSeries.expand` $`r` and the $`e`-th power of
+  {name}`PowerSeries.invOneSubPow` $`R` $`1` is $`(1 - X^r)^{-e}`.
+* {forward}`PowerSeries.X_pow_dvd_expand_invOneSubPow_zpow_sub`: $`(1 - X^r)^{-k} = 1 + k X^r`
+  modulo $`X^{r + 1}`.
+* {forward}`PowerSeries.multipliable_expand_invOneSubPow_zpow`: the integral Euler product exists
   for every exponent sequence.
-* `PowerSeries.hasProd_expand_invOneSubPow_zpow_iff`: an integral Euler product converges to `f`
-  exactly when `f` agrees with its first `n` factors modulo `X ^ (n + 1)`, for every `n`.
-* `PowerSeries.exists_hasProd_expand_invOneSubPow_zpow`: every `f ∈ ℤ⟦X⟧` with constant
-  coefficient `1` is an integral Euler product.
-* `PowerSeries.eq_of_hasProd_expand_invOneSubPow_zpow_of_X_pow_dvd_sub` and
-  `PowerSeries.eq_of_hasProd_expand_invOneSubPow_zpow`: the exponents `e 1, …, e s` are determined
-  by `f` modulo `X ^ (s + 1)`; in particular they are unique.
-* `PowerSeries.X_mul_derivative_eq_mul_of_hasProd`:
-  `X f' = f ∑_{m ≥ 1} (∑_{d ∣ m} d e_d) X ^ m`.
-* `PowerSeries.subst_exp_eq_map_of_hasProd`: the exponential of the weighted divisor sums is
-  the image of the integral Euler product in `ℚ⟦X⟧`.
-* `PowerSeries.natCast_mul_eq_neg_sum_moebius_mul_pow_of_hasProd`: the Möbius formula for the
-  exponents of `1 - x X`.
-* `PowerSeries.hasProd_expand_invOneSubPow_zpow_one_sub_C_mul_X`: the cyclotomic identity
-  `1 - x X = ∏_{r ≥ 1} (1 - X ^ r) ^ (M(x, r))`, `M(x, r) = (1 / r) ∑_{d ∣ r} μ(d) x ^ (r / d)`.
-* `Int.natCast_dvd_sum_divisors_moebius_mul_pow`: the necklace congruence
-  `m ∣ ∑_{d ∣ m} μ(d) x ^ (m / d)`.
+* {forward}`PowerSeries.hasProd_expand_invOneSubPow_zpow_iff`: an integral Euler product converges
+  to $`f` exactly when $`f` agrees with its first $`n` factors modulo $`X^{n + 1}`, for every $`n`.
+* {forward}`PowerSeries.exists_hasProd_expand_invOneSubPow_zpow`: every $`f` in
+  {lean}`PowerSeries ℤ` with constant coefficient $`1` is an integral Euler product.
+* {forward}`PowerSeries.eq_of_hasProd_expand_invOneSubPow_zpow_of_X_pow_dvd_sub` and
+  {forward}`PowerSeries.eq_of_hasProd_expand_invOneSubPow_zpow`: the exponents $`e 1, \ldots, e s`
+  are determined by $`f` modulo $`X^{s + 1}`; in particular they are unique.
+* {forward}`PowerSeries.X_mul_derivative_eq_mul_of_hasProd`:
+  $`X f' = f \sum_{m \ge 1} (\sum_{d \mid m} d e_d) X^m`.
+* {forward}`PowerSeries.subst_exp_eq_map_of_hasProd`: the exponential of the weighted divisor sums
+  is the image of the integral Euler product in $`\mathbb{Q}[[X]]`.
+* {forward}`PowerSeries.natCast_mul_eq_neg_sum_moebius_mul_pow_of_hasProd`: the Möbius formula for
+  the exponents of $`1 - x X`.
+* {forward}`PowerSeries.hasProd_expand_invOneSubPow_zpow_one_sub_C_mul_X`: the cyclotomic identity
+  $`1 - x X = \prod_{r \ge 1} (1 - X^r)^{M(x, r)}`,
+  $`M(x, r) = (1 / r) \sum_{d \mid r} \mu(d) x^{r / d}`.
+* {forward}`Int.natCast_dvd_sum_divisors_moebius_mul_pow`: the necklace congruence
+  $`m \mid \sum_{d \mid m} \mu(d) x^{m / d}`.
 
 ## References
 
-* N. Metropolis, G.-C. Rota, *Witt vectors and the algebra of necklaces*, Adv. Math. 50 (1983),
+* N. Metropolis, G.-C. Rota, _Witt vectors and the algebra of necklaces_, Adv. Math. 50 (1983),
   95–125.
-* M. Bernstein, N. J. A. Sloane, *Some canonical sequences of integers*, Linear Algebra Appl.
+* M. Bernstein, N. J. A. Sloane, _Some canonical sequences of integers_, Linear Algebra Appl.
   226–228 (1995), 57–72, for the Euler transform.
 -/
 
@@ -86,31 +93,31 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The integral Euler factor `(1 - X ^ r) ^ (-e)` at `e = -1` is `1 - X ^ r`. -/
+/-- The integral Euler factor $`(1 - X^r)^{-e}` at $`e = -1` is $`1 - X^r`. -/
 theorem expand_val_inv_invOneSubPow (r : ℕ) (hr : r ≠ 0) :
     expand r hr (↑(invOneSubPow R 1)⁻¹ : R⟦X⟧) = 1 - X ^ r := by
   rw [val_inv_invOneSubPow, pow_one, map_sub, map_one, expand_X]
 
-/-- The integral Euler factor `(1 - X ^ r) ^ (-e)` at a nonpositive exponent `e = -k` is the
-polynomial `(1 - X ^ r) ^ k`. -/
+/-- The integral Euler factor $`(1 - X^r)^{-e}` at a nonpositive exponent $`e = -k` is the
+polynomial $`(1 - X^r)^k`. -/
 theorem expand_invOneSubPow_zpow_neg_natCast (r : ℕ) (hr : r ≠ 0) (k : ℕ) :
     expand r hr (↑(invOneSubPow R 1 ^ (-(k : ℤ))) : R⟦X⟧) = (1 - X ^ r) ^ k := by
   rw [zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val, map_pow,
     expand_val_inv_invOneSubPow]
 
-/-- The integral Euler factor `(1 - X ^ r) ^ (-k)` at a natural number `k` inverts
-`(1 - X ^ r) ^ k`. -/
+/-- The integral Euler factor $`(1 - X^r)^{-k}` at a natural number {lean}`k` inverts
+$`(1 - X^r)^k`. -/
 theorem expand_invOneSubPow_zpow_natCast_mul_one_sub_X_pow_pow (r : ℕ) (hr : r ≠ 0) (k : ℕ) :
     expand r hr (↑(invOneSubPow R 1 ^ (k : ℤ)) : R⟦X⟧) * (1 - X ^ r) ^ k = 1 := by
   rw [← expand_invOneSubPow_zpow_neg_natCast r hr k, ← map_mul, ← Units.val_mul, ← zpow_add,
     add_neg_cancel, zpow_zero, Units.val_one, map_one]
 
-/-- `(1 - X ^ r) ^ (-k)` is `1` modulo `X ^ r`. -/
+/-- $`(1 - X^r)^{-k}` is $`1` modulo $`X^r`. -/
 theorem X_pow_dvd_expand_invOneSubPow_zpow_sub_one (r : ℕ) (hr : r ≠ 0) (k : ℤ) :
     X ^ r ∣ expand r hr (↑(invOneSubPow R 1 ^ k) : R⟦X⟧) - 1 := by
   simpa using X_pow_dvd_expand_sub_C_constantCoeff r hr (↑(invOneSubPow R 1 ^ k) : R⟦X⟧)
 
-/-- `(1 - X ^ r) ^ (-k)` is `1 + k X ^ r` modulo `X ^ (r + 1)`. -/
+/-- $`(1 - X^r)^{-k}` is $`1 + k X^r` modulo $`X^{r + 1}`. -/
 theorem X_pow_dvd_expand_invOneSubPow_zpow_sub (r : ℕ) (hr : r ≠ 0) (k : ℤ) :
     X ^ (r + 1) ∣ expand r hr (↑(invOneSubPow R 1 ^ k) : R⟦X⟧) - 1 - C (k : R) * X ^ r := by
   rw [X_pow_dvd_iff]
@@ -126,7 +133,7 @@ theorem X_pow_dvd_expand_invOneSubPow_zpow_sub (r : ℕ) (hr : r ≠ 0) (k : ℤ
 
 end CommRing
 
-/-- The unit `(1 - X ^ r)⁻¹ = ∑ X ^ (r * j)` of `ℤ⟦X⟧`. -/
+/-- The unit $`(1 - X^r)^{-1} = \sum_j X^{r j}` of {lean}`ℤ⟦X⟧`. -/
 private noncomputable def invOneSubXPow (r : ℕ+) : ℤ⟦X⟧ˣ :=
   Units.map (expand (R := ℤ) r r.ne_zero : ℤ⟦X⟧ →* ℤ⟦X⟧) (invOneSubPow ℤ 1)
 
@@ -142,13 +149,14 @@ private theorem val_invOneSubXPow (r : ℕ+) :
   funext n
   simp
 
-/-- Modulo `X ^ (k + 2)`, the factor of index `k + 1` with exponent `j` is `1 + j X ^ (k + 1)`. -/
+/-- Modulo $`X^{k + 2}`, the factor of index $`k + 1` with exponent {lean}`j` is $`1 + j X^{k + 1}`.
+-/
 private theorem X_pow_dvd_val_invOneSubXPow_zpow_sub (k : ℕ) (j : ℤ) :
     X ^ (k + 1 + 1) ∣ (↑(invOneSubXPow k.succPNat ^ j) : ℤ⟦X⟧) - 1 - C j * X ^ (k + 1) := by
   have := X_pow_dvd_expand_invOneSubPow_zpow_sub (R := ℤ) _ k.succPNat.ne_zero j
   rwa [expand_invOneSubPow_zpow, Nat.succPNat_coe, Nat.succ_eq_add_one, Int.cast_id] at this
 
-/-- `X` times the logarithmic derivative of `(1 - X ^ r)⁻¹` is `r X ^ r (1 - X ^ r)⁻¹`. -/
+/-- {name}`X` times the logarithmic derivative of $`(1 - X^r)^{-1}` is $`r X^r (1 - X^r)^{-1}`. -/
 private theorem toAdd_xLogDeriv_invOneSubXPow (r : ℕ+) :
     (xLogDeriv (invOneSubXPow r)).toAdd =
       C (r : ℤ) * X ^ (r : ℕ) * (↑(invOneSubXPow r) : ℤ⟦X⟧) := by
@@ -166,7 +174,7 @@ private theorem toAdd_xLogDeriv_invOneSubXPow (r : ℕ+) :
   rw [toAdd_xLogDeriv, hinv]
   linear_combination X * hd + C (r : ℤ) * w * hX
 
-/-- The coefficients of `X ^ r (1 - X ^ r)⁻¹ = ∑_{j ≥ 1} X ^ (r * j)`. -/
+/-- The coefficients of $`X^r (1 - X^r)^{-1} = \sum_{j \ge 1} X^{r \cdot j}`. -/
 private theorem coeff_X_pow_mul_invOneSubXPow (r : ℕ+) (m : ℕ) :
     coeff m (X ^ (r : ℕ) * (↑(invOneSubXPow r) : ℤ⟦X⟧)) =
       if (r : ℕ) ∣ m ∧ m ≠ 0 then 1 else 0 := by
@@ -177,7 +185,7 @@ private theorem coeff_X_pow_mul_invOneSubXPow (r : ℕ+) (m : ℕ) :
   · have : ¬ ((r : ℕ) ∣ m ∧ m ≠ 0) := fun h ↦ hrm (Nat.le_of_dvd (Nat.pos_of_ne_zero h.2) h.1)
     simp [hrm, this]
 
-/-- The finite Euler product `∏_{r = 1}^{n} (1 - X ^ r) ^ (-e r)`, as a unit. -/
+/-- The finite Euler product $`\prod_{r = 1}^n (1 - X^r)^{-e r}`, as a unit. -/
 private noncomputable def eulerUnit (e : ℕ → ℤ) (n : ℕ) : ℤ⟦X⟧ˣ :=
   ∏ i ∈ range n, invOneSubXPow i.succPNat ^ e (i + 1)
 
@@ -187,7 +195,7 @@ private theorem val_eulerUnit (e : ℕ → ℤ) (n : ℕ) :
   rw [eulerUnit, Units.coe_prod]
   exact prod_congr rfl fun i _ ↦ (expand_invOneSubPow_zpow i.succPNat (e (i + 1))).symm
 
-/-- Factors of index above `m` do not change the coefficients of degree at most `m`. -/
+/-- Factors of index above {lean}`m` do not change the coefficients of degree at most {lean}`m`. -/
 private theorem coeff_val_eulerUnit_of_le (e : ℕ → ℤ) {m n : ℕ} (hmn : m ≤ n) :
     coeff m (↑(eulerUnit e n) : ℤ⟦X⟧) = coeff m (↑(eulerUnit e m) : ℤ⟦X⟧) := by
   simp only [eulerUnit, Units.coe_prod]
@@ -202,7 +210,7 @@ private theorem constantCoeff_val_eulerUnit (e : ℕ → ℤ) (n : ℕ) :
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_val_eulerUnit_of_le e (Nat.zero_le n)]
   simp [eulerUnit]
 
-/-- `X` times the logarithmic derivative of a finite Euler product. -/
+/-- {name}`X` times the logarithmic derivative of a finite Euler product. -/
 private theorem toAdd_xLogDeriv_eulerUnit (e : ℕ → ℤ) (n : ℕ) :
     (xLogDeriv (eulerUnit e n)).toAdd = ∑ i ∈ range n,
       e (i + 1) • (C ((i + 1 : ℕ) : ℤ) * X ^ (i + 1) * (↑(invOneSubXPow i.succPNat) : ℤ⟦X⟧)) := by
@@ -210,8 +218,8 @@ private theorem toAdd_xLogDeriv_eulerUnit (e : ℕ → ℤ) (n : ℕ) :
   exact sum_congr rfl fun i _ ↦ by
     rw [toAdd_xLogDeriv_invOneSubXPow, Nat.succPNat_coe, Nat.succ_eq_add_one]
 
-/-- In degrees at most `n`, `X` times the logarithmic derivative of the finite Euler product
-up to `n` has the coefficients `∑_{d ∣ m} d * e d`. -/
+/-- In degrees at most {lean}`n`, {name}`X` times the logarithmic derivative of the finite Euler
+product up to {lean}`n` has the coefficients $`\sum_{d \mid m} d \cdot e(d)`. -/
 private theorem coeff_toAdd_xLogDeriv_eulerUnit (e : ℕ → ℤ) {m n : ℕ} (hmn : m ≤ n) :
     coeff m (xLogDeriv (eulerUnit e n)).toAdd = ∑ d ∈ m.divisors, (d : ℤ) * e d := by
   have hterm (i : ℕ) : coeff m (e (i + 1) • (C ((i + 1 : ℕ) : ℤ) * X ^ (i + 1) *
@@ -254,14 +262,14 @@ private theorem hasProd_eulerUnit (e : ℕ → ℤ) :
   simpa only [hprod] using WithPiTopology.hasProd_of_X_pow_dvd_sub_one _ hF
 
 /-- The integral Euler factors for any sequence of integer exponents have a product in
-`ℤ⟦X⟧` with the coefficientwise topology. -/
+{lean}`ℤ⟦X⟧` with the coefficientwise topology. -/
 theorem multipliable_expand_invOneSubPow_zpow (e : ℕ → ℤ) :
     Multipliable (fun r : ℕ+ ↦ expand r r.ne_zero (↑(invOneSubPow ℤ 1 ^ e r) : ℤ⟦X⟧)) :=
   ⟨_, hasProd_eulerUnit e⟩
 
-/-- **Integral Euler products.** The product of the factors `(1 - X ^ r) ^ (-e r)` over the
-positive integers `r` converges to `f` in the coefficientwise topology exactly when `f` agrees
-with the finite product of the first `n` factors modulo `X ^ (n + 1)`, for every `n`. -/
+/-- *Integral Euler products.* The product of the factors $`(1 - X^r)^{-e r}` over the positive
+integers $`r` converges to {lean}`f` in the coefficientwise topology exactly when {lean}`f` agrees
+with the finite product of the first $`n` factors modulo $`X^{n + 1}`, for every $`n`. -/
 theorem hasProd_expand_invOneSubPow_zpow_iff {e : ℕ → ℤ} {f : ℤ⟦X⟧} :
     HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) f ↔
       ∀ n : ℕ, X ^ (n + 1) ∣
@@ -281,15 +289,15 @@ theorem hasProd_expand_invOneSubPow_zpow_iff {e : ℕ → ℤ} {f : ℤ⟦X⟧} 
     convert hL
     exact eq_of_forall_X_pow_dvd_sub fun n ↦ by simpa using dvd_sub (h n) (hmk n)
 
-/-- The remainders of the recursive construction of integral Euler exponents: the `n`-th
-remainder is `f ∏_{r = 1}^{n} (1 - X ^ r) ^ (e r)`, where each `e r` removes the coefficient of
-`X ^ r` of the previous remainder. -/
+/-- The remainders of the recursive construction of integral Euler exponents: the $`n`-th
+remainder is $`f \prod_{r = 1}^n (1 - X^r)^{e r}`, where each $`e r` removes the coefficient of
+$`X^r` of the previous remainder. -/
 private noncomputable def eulerRemainder (f : ℤ⟦X⟧) : ℕ → ℤ⟦X⟧
   | 0 => f
   | n + 1 => eulerRemainder f n *
       ↑(invOneSubXPow n.succPNat ^ (-coeff (n + 1) (eulerRemainder f n)))
 
-/-- The remainders agree with `1` to increasing order. -/
+/-- The remainders agree with $`1` to increasing order. -/
 private theorem X_pow_dvd_eulerRemainder_sub_one {f : ℤ⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) :
     X ^ (n + 1) ∣ eulerRemainder f n - 1 := by
   induction n with
@@ -327,7 +335,8 @@ private theorem val_eulerUnit_succ (e : ℕ → ℤ) (n : ℕ) :
       ↑(eulerUnit e n) * ↑(invOneSubXPow n.succPNat ^ e (n + 1)) := by
   rw [eulerUnit, prod_range_succ, Units.val_mul, ← eulerUnit]
 
-/-- The `n`-th remainder times the finite Euler product of the constructed exponents is `f`. -/
+/-- The {lean}`n`-th remainder times the finite Euler product of the constructed exponents is
+{lean}`f`. -/
 private theorem eulerRemainder_mul_val_eulerUnit (f : ℤ⟦X⟧) (n : ℕ) :
     eulerRemainder f n * ↑(eulerUnit (recExponents f) n) = f := by
   induction n with
@@ -341,10 +350,11 @@ private theorem eulerRemainder_mul_val_eulerUnit (f : ℤ⟦X⟧) (n : ℕ) :
     linear_combination (eulerRemainder f n * ↑(eulerUnit
       (recExponents f) n)) * hw + ih
 
-/-- **Existence of integral Euler exponents.** Every power series over `ℤ` with constant
-coefficient `1` is an infinite product `∏_{r ≥ 1} (1 - X ^ r) ^ (-e r)` with integer exponents,
-converging coefficientwise. The exponents are constructed recursively: once `e 1, …, e (r - 1)`
-are fixed, `e r` is the integer removing the coefficient of `X ^ r` of the remaining quotient. -/
+/-- *Existence of integral Euler exponents.* Every power series over $`\mathbb{Z}` with constant
+coefficient $`1` is an infinite product $`\prod_{r \ge 1} (1 - X^r)^{-e r}` with integer exponents,
+converging coefficientwise. The exponents are constructed recursively: once
+$`e 1, \ldots, e (r - 1)` are fixed, $`e r` is the integer removing the coefficient of $`X^r` of the
+remaining quotient. -/
 theorem exists_hasProd_expand_invOneSubPow_zpow {f : ℤ⟦X⟧} (hf : constantCoeff f = 1) :
     ∃ e : ℕ → ℤ, HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) f := by
   refine ⟨recExponents f, hasProd_expand_invOneSubPow_zpow_iff.2 fun n ↦ ?_⟩
@@ -354,9 +364,9 @@ theorem exists_hasProd_expand_invOneSubPow_zpow {f : ℤ⟦X⟧} (hf : constantC
   linear_combination (-1 : ℤ⟦X⟧) * eulerRemainder_mul_val_eulerUnit f n +
     (↑(eulerUnit (recExponents f) n) : ℤ⟦X⟧) * hh
 
-/-- **Uniqueness of integral Euler exponents, truncated.** If two integral Euler products agree
-modulo `X ^ (s + 1)`, their exponents agree at every positive index `r ≤ s`. In particular the
-exponents `e 1, …, e s` of a power series depend only on its coefficients up to degree `s`. -/
+/-- *Uniqueness of integral Euler exponents, truncated.* If two integral Euler products agree modulo
+$`X^{s + 1}`, their exponents agree at every positive index $`r \le s`. In particular the exponents
+$`e 1, \ldots, e s` of a power series depend only on its coefficients up to degree {lean}`s`. -/
 theorem eq_of_hasProd_expand_invOneSubPow_zpow_of_X_pow_dvd_sub {e e' : ℕ → ℤ} {f f' : ℤ⟦X⟧}
     (h : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) f)
     (h' : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e' r)) f')
@@ -389,7 +399,7 @@ theorem eq_of_hasProd_expand_invOneSubPow_zpow_of_X_pow_dvd_sub {e e' : ℕ → 
   rwa [map_sub, coeff_C_mul_X_pow, coeff_C_mul_X_pow, ite_eq_left rfl, ite_eq_left rfl,
     sub_eq_zero] at this
 
-/-- **Uniqueness of integral Euler exponents.** Two integral Euler products with the same value
+/-- *Uniqueness of integral Euler exponents.* Two integral Euler products with the same value
 have the same exponents at every positive index. -/
 theorem eq_of_hasProd_expand_invOneSubPow_zpow {e e' : ℕ → ℤ} {f : ℤ⟦X⟧}
     (h : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) f)
@@ -397,8 +407,9 @@ theorem eq_of_hasProd_expand_invOneSubPow_zpow {e e' : ℕ → ℤ} {f : ℤ⟦X
     {r : ℕ} (hr : r ≠ 0) : e r = e' r :=
   eq_of_hasProd_expand_invOneSubPow_zpow_of_X_pow_dvd_sub h h' (s := r) (by simp) hr le_rfl
 
-/-- **Logarithmic derivative of an integral Euler product.** If
-`f = ∏_{r ≥ 1} (1 - X ^ r) ^ (-e r)`, then `X f' = f ∑_{m ≥ 1} (∑_{d ∣ m} d e_d) X ^ m`. -/
+/-- *Logarithmic derivative of an integral Euler product.* If
+$`f = \prod_{r \ge 1} (1 - X^r)^{-e r}`, then
+$`X f' = f \sum_{m \ge 1} (\sum_{d \mid m} d e_d) X^m`. -/
 theorem X_mul_derivative_eq_mul_of_hasProd {e : ℕ → ℤ} {f : ℤ⟦X⟧}
     (h : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) f) :
     X * d⁄dX f = f * mk fun m ↦ ∑ d ∈ m.divisors, (d : ℤ) * e d := by
@@ -421,8 +432,9 @@ theorem X_mul_derivative_eq_mul_of_hasProd {e : ℕ → ℤ} {f : ℤ⟦X⟧}
     using 1
   ring
 
-/-- If `N n = ∑_{d ∣ n} d e_d` for positive `n`, then the formal exponential of
-`∑_{n ≥ 1} N n * X ^ n / n` is the integral Euler product with exponents `e` mapped to `ℚ⟦X⟧`. -/
+/-- If $`N n = \sum_{d \mid n} d e_d` for positive $`n`, then the formal exponential of
+$`\sum_{n \ge 1} N(n) X^n / n` is the integral Euler product with exponents {lean}`e` mapped to
+{lean}`ℚ⟦X⟧`. -/
 theorem subst_exp_eq_map_of_hasProd {e N : ℕ → ℤ} {F : ℤ⟦X⟧}
     (hprod : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) F)
     (hN : ∀ n : ℕ, n ≠ 0 → ∑ d ∈ n.divisors, (d : ℤ) * e d = N n) :
@@ -447,8 +459,8 @@ theorem subst_exp_eq_map_of_hasProd {e N : ℕ → ℤ} {F : ℤ⟦X⟧}
   have hlog := (logOf_eq_mk_iff hQ (fun n ↦ (N n : ℚ))).mpr hdiff
   rw [← hlog, subst_exp_logOf hQ]
 
-/-- If `1 - x X = ∏_{r ≥ 1} (1 - X ^ r) ^ (-e r)`, then `∑_{d ∣ m} d e_d = -x ^ m` for every
-positive `m`. -/
+/-- If $`1 - x X = \prod_{r \ge 1} (1 - X^r)^{-e r}`, then $`\sum_{d \mid m} d e_d = -x^m` for every
+positive {lean}`m`. -/
 theorem sum_divisors_mul_eq_neg_pow_of_hasProd {e : ℕ → ℤ} {x : ℤ}
     (h : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) (1 - C x * X))
     {m : ℕ} (hm : m ≠ 0) : ∑ d ∈ m.divisors, (d : ℤ) * e d = -x ^ m := by
@@ -466,8 +478,8 @@ theorem sum_divisors_mul_eq_neg_pow_of_hasProd {e : ℕ → ℤ} {x : ℤ}
   rw [this, mul_comm (-C x), mul_assoc, coeff_succ_X_mul, neg_mul, map_neg, coeff_C_mul, coeff_mk,
     pow_succ']
 
-/-- **Möbius formula for integral Euler exponents.** If `1 - x X = ∏_{r ≥ 1} (1 - X ^ r) ^ (-e r)`,
-then `m e_m = -∑_{d ∣ m} μ(d) x ^ (m / d)`. -/
+/-- *Möbius formula for integral Euler exponents.* If $`1 - x X = \prod_{r \ge 1} (1 - X^r)^{-e r}`,
+then $`m e_m = -\sum_{d \mid m} \mu(d) x^{m / d}`. -/
 theorem natCast_mul_eq_neg_sum_moebius_mul_pow_of_hasProd {e : ℕ → ℤ} {x : ℤ}
     (h : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) (1 - C x * X))
     (m : ℕ) : (m : ℤ) * e m = -∑ d ∈ m.divisors, μ d * x ^ (m / d) := by
@@ -479,9 +491,10 @@ theorem natCast_mul_eq_neg_sum_moebius_mul_pow_of_hasProd {e : ℕ → ℤ} {x :
   rw [← this, Nat.sum_divisorsAntidiagonal (fun a b ↦ μ a * -x ^ b)]
   simp [mul_neg, sum_neg_distrib]
 
-/-- **The cyclotomic identity** of Metropolis and Rota, over `ℤ`:
-`1 - x X = ∏_{r ≥ 1} (1 - X ^ r) ^ (M(x, r))`, where `M(x, r) = (1 / r) ∑_{d ∣ r} μ(d) x ^ (r / d)`
-is an integer. The product converges coefficientwise. -/
+/-- *The cyclotomic identity* of Metropolis and Rota, over $`\mathbb{Z}`:
+$`1 - x X = \prod_{r \ge 1} (1 - X^r)^{M(x, r)}`, where
+$`M(x, r) = (1 / r) \sum_{d \mid r} \mu(d) x^{r / d}` is an integer. The product converges
+coefficientwise. -/
 theorem hasProd_expand_invOneSubPow_zpow_one_sub_C_mul_X (x : ℤ) :
     HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^
       ((-∑ d ∈ (r : ℕ).divisors, μ d * x ^ ((r : ℕ) / d)) / ((r : ℕ) : ℤ))))
@@ -493,9 +506,9 @@ theorem hasProd_expand_invOneSubPow_zpow_one_sub_C_mul_X (x : ℤ) :
 
 end PowerSeries
 
-/-- **Necklace congruence.** For every integer `x` and natural number `m`, the integer
-`∑_{d ∣ m} μ(d) x ^ (m / d)` is divisible by `m`. For `x ≥ 0` the quotient counts the primitive
-necklaces of length `m` in `x` colours. -/
+/-- *Necklace congruence.* For every integer {lean}`x` and natural number {lean}`m`, the integer
+$`\sum_{d \mid m} \mu(d) x^{m / d}` is divisible by {lean}`m`. For $`x \ge 0` the quotient counts
+the primitive necklaces of length {lean}`m` in {lean}`x` colours. -/
 theorem Int.natCast_dvd_sum_divisors_moebius_mul_pow (x : ℤ) (m : ℕ) :
     (m : ℤ) ∣ ∑ d ∈ m.divisors, μ d * x ^ (m / d) := by
   obtain ⟨e, he⟩ := PowerSeries.exists_hasProd_expand_invOneSubPow_zpow

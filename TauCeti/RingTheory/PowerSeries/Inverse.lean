@@ -12,6 +12,9 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds for inverses of power series
@@ -22,10 +25,11 @@ converge when the other factor decays faster than any geometric sequence, as for
 
 ## Main results
 
-* `PowerSeries.norm_coeff_invOfUnit_coe_le`: for a polynomial `p` and a unit `u`, the `k`-th
-  coefficient of `invOfUnit p u` is at most `‖u⁻¹‖ * (1 + ‖u⁻¹‖ * ∑ᵢ ‖pᵢ‖) ^ k`. When `u` is the
-  constant coefficient of `p`, `invOfUnit p u` is the inverse of `p`.
-* `PowerSeries.eq_invOfUnit_of_mul_mul_eq`: a common right-regular factor can be cancelled
+* {forward}`PowerSeries.norm_coeff_invOfUnit_coe_le`: for a polynomial $`p` and a unit $`u`, the
+  $`k`-th coefficient of $`\operatorname{invOfUnit}(p, u)` is at most
+  $`\|u^{-1}\| \cdot (1 + \|u^{-1}\| \cdot \sum_i \|p_i\|)^k`. When $`u` is the constant coefficient
+  of $`p`, $`\operatorname{invOfUnit}(p, u)` is the inverse of $`p`.
+* {forward}`PowerSeries.eq_invOfUnit_of_mul_mul_eq`: a common right-regular factor can be cancelled
   when identifying an inverse.
 -/
 
@@ -35,8 +39,8 @@ namespace PowerSeries
 
 open Finset
 
-/-- If multiplying `S * B` on the right by a right-regular series `A` gives `A`, then `S`
-is the inverse of `B` with unit constant coefficient `u`. -/
+/-- If multiplying $`S \cdot B` on the right by a right-regular series {lean}`A` gives {lean}`A`,
+then {lean}`S` is the inverse of {lean}`B` with unit constant coefficient {lean}`u`. -/
 theorem eq_invOfUnit_of_mul_mul_eq {R : Type*} [Ring R] (S : R⟦X⟧) {A B : R⟦X⟧} {u : Rˣ}
     (hA : IsRightRegular A) (hB : constantCoeff B = u) (h : S * (B * A) = A) :
     S = B.invOfUnit u := by
@@ -45,10 +49,11 @@ theorem eq_invOfUnit_of_mul_mul_eq {R : Type*} [Ring R] (S : R⟦X⟧) {A B : R�
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- **Geometric growth of the inverse of a polynomial.** For a polynomial `p` and any unit `u`,
-the `k`-th coefficient of `invOfUnit p u` is bounded by `‖u⁻¹‖ * (1 + ‖u⁻¹‖ * ∑ᵢ ‖pᵢ‖) ^ k`.
-When `u` is the constant coefficient of `p`, `invOfUnit p u` is the power series inverse of `p`
-(`PowerSeries.mul_invOfUnit`), so this bounds the coefficients of that inverse. -/
+/-- *Geometric growth of the inverse of a polynomial.* For a polynomial {lean}`p` and any unit
+{lean}`u`, the {lean}`k`-th coefficient of {lean}`invOfUnit p u` is bounded by
+$`\|u^{-1}\| \cdot (1 + \|u^{-1}\| \cdot \sum_i \|p_i\|)^k`. When {lean}`u` is the constant
+coefficient of {lean}`p`, {lean}`invOfUnit p u` is the power series inverse of {lean}`p`
+({name}`PowerSeries.mul_invOfUnit`), so this bounds the coefficients of that inverse. -/
 theorem norm_coeff_invOfUnit_coe_le (p : Polynomial R) (u : Rˣ) (k : ℕ) :
     ‖coeff k (invOfUnit (p : R⟦X⟧) u)‖ ≤
       ‖(↑u⁻¹ : R)‖ * (1 + ‖(↑u⁻¹ : R)‖ * ∑ i ∈ p.support, ‖p.coeff i‖) ^ k := by

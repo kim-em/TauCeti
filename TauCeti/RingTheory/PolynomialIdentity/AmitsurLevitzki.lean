@@ -11,32 +11,36 @@ import TauCeti.Algebra.Regular.NatCast
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 import TauCeti.RingTheory.PolynomialIdentity.GrassmannMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Amitsur–Levitzki identity when `n!` is a non-zero-divisor
+# The Amitsur–Levitzki identity when $`n!` is a non-zero-divisor
 
-The Amitsur–Levitzki theorem says that the standard polynomial `S_{2n}` is a polynomial identity
-of the `n × n` matrices over a commutative ring. This file proves it over every commutative ring
-`C` in which `n!` is a non-zero-divisor, for instance a unit
-(`TauCeti.isPolynomialIdentity_standardPolynomial_of_isRegular_factorial` and
-`TauCeti.isPolynomialIdentity_standardPolynomial_of_isUnit_factorial`). This covers every
-`ℚ`-algebra and every ring without additive torsion, such as `ℤ` and the polynomial rings over
-`ℤ`.
+The Amitsur–Levitzki theorem says that the standard polynomial $`S_{2n}` is a polynomial identity of
+the $`n \times n` matrices over a commutative ring. This file proves it over every commutative ring
+$`C` in which $`n!` is a non-zero-divisor, for instance a unit
+({forward}`TauCeti.isPolynomialIdentity_standardPolynomial_of_isRegular_factorial` and
+{forward}`TauCeti.isPolynomialIdentity_standardPolynomial_of_isUnit_factorial`). This covers every
+$`\mathbb{Q}`-algebra and every ring without additive torsion, such as $`\mathbb{Z}` and the
+polynomial rings over $`\mathbb{Z}`.
 
-The proof is Rosset's. Given `2n` matrices `x`, let `G = ∑ᵢ xᵢ εᵢ` be their Grassmann matrix over
-the exterior algebra `E` of `C^{2n}` (`TauCeti.grassmannMatrix`). The entries of `G²` are central
-in `E`, so `G²` is a matrix over the commutative ring `Z = Subalgebra.center C E`. Its powers
-`G^{2j}` are traceless, and `n!` stays a non-zero-divisor in `Z` because `E` is a free `C`-module,
-so the trace criterion (`Matrix.pow_card_eq_zero_of_trace_pow_eq_zero_of_isRegular`) gives
-`G^{2n} = 0`. Since `G^{2n} = S_{2n}(x) ε₀ ⋯ ε_{2n-1}` and `ε₀ ⋯ ε_{2n-1}` is a basis vector of `E`,
-`S_{2n}(x) = 0`.
+The proof is Rosset's. Given $`2n` matrices $`x`, let $`G = \sum_i x_i \varepsilon_i` be their
+Grassmann matrix over the exterior algebra $`E` of $`C^{2n}` ({name}`TauCeti.grassmannMatrix`). The
+entries of $`G^2` are central in $`E`, so $`G^2` is a matrix over the commutative ring $`Z` =
+{name}`Subalgebra.center` of $`E` over $`C`. Its powers $`G^{2j}` are traceless, and $`n!` stays a
+non-zero-divisor in $`Z` because $`E` is a free $`C`-module, so the trace criterion
+({name}`Matrix.pow_card_eq_zero_of_trace_pow_eq_zero_of_isRegular`) gives $`G^{2n} = 0`. Since
+$`G^{2n} = S_{2n}(x) \varepsilon_0 \cdots \varepsilon_{2n-1}` and
+$`\varepsilon_0 \cdots \varepsilon_{2n-1}` is a basis vector of $`E`, $`S_{2n}(x) = 0`.
 
 ## References
 
-* S. Rosset, *A new proof of the Amitsur–Levitski identity*, Israel J. Math. 23 (1976), 187–188.
-* R. Bezrukavnikov, *Noncommutative algebra*, lecture notes, MIT 18.706, Spring 2023,
+* S. Rosset, _A new proof of the Amitsur–Levitski identity_, Israel J. Math. 23 (1976), 187–188.
+* R. Bezrukavnikov, _Noncommutative algebra_, lecture notes, MIT 18.706, Spring 2023,
   Lecture 23, §23.1, p. 66.
-* C. Procesi, *On the theorem of Amitsur–Levitzki*, arXiv:1308.2421, pp. 2–3.
+* C. Procesi, _On the theorem of Amitsur–Levitzki_, arXiv:1308.2421, pp. 2–3.
 -/
 
 public section
@@ -47,8 +51,9 @@ namespace TauCeti
 
 variable {C : Type*} [CommRing C] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Rosset's theorem.** If `n!` is a non-zero-divisor of the commutative ring `C`, then the
-standard polynomial `S_{2n}` is a polynomial identity of the `n × n` matrices over `C`. -/
+/-- *Rosset's theorem.* If $`n!` is a non-zero-divisor of the commutative ring {lean}`C`, then the
+standard polynomial $`S_{2n}` is a polynomial identity of the $`n \times n` matrices over {lean}`C`.
+-/
 theorem isPolynomialIdentity_standardPolynomial_of_isRegular_factorial
     (hn : IsRegular ((Fintype.card n).factorial : C)) :
     (standardPolynomial C (2 * Fintype.card n)).IsPolynomialIdentity (Matrix n n C) := by
@@ -76,9 +81,9 @@ theorem isPolynomialIdentity_standardPolynomial_of_isRegular_factorial
       trace_grassmannMatrix_pow_two_mul_eq_zero x hj]
   rw [← grassmannMatrix_pow_self_eq_zero_iff, ← hB, hBn, Matrix.map_zero _ (map_zero _)]
 
-/-- **Rosset's theorem** for a unit: if `n!` is a unit in the commutative ring `C`, for instance
-when `C` is a `ℚ`-algebra, then `S_{2n}` is a polynomial identity of the `n × n` matrices over
-`C`. -/
+/-- *Rosset's theorem* for a unit: if $`n!` is a unit in the commutative ring {lean}`C`, for
+instance when {lean}`C` is a $`\mathbb{Q}`-algebra, then $`S_{2n}` is a polynomial identity of the
+$`n \times n` matrices over {lean}`C`. -/
 theorem isPolynomialIdentity_standardPolynomial_of_isUnit_factorial
     (hn : IsUnit ((Fintype.card n).factorial : C)) :
     (standardPolynomial C (2 * Fintype.card n)).IsPolynomialIdentity (Matrix n n C) :=

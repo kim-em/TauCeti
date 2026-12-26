@@ -9,35 +9,40 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching.Weighted
 import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite polynomials as matching polynomials
 
-For a finite type `ι` with `n` elements, the probabilists' Hermite polynomial `Hₙ` counts the
-partial matchings of `ι` with signs:
+For a finite type $`\iota` with $`n` elements, the probabilists' Hermite polynomial $`H_n` counts
+the partial matchings of $`\iota` with signs:
 
-`Hₙ(x) = ∑_{S ⊆ ι} ∑_{M} (-1)^{|M|} x^{n - |S|}`,
+$`H_n(x) = \sum_{S \subseteq \iota} \sum_M (-1)^{|M|} x^{n - |S|}`,
 
-the inner sum running over the perfect matchings `M` of `S`, with `|M|` the number of edges of
-`M`. In other words `Hₙ` is the matching polynomial of the complete graph on `n` vertices, written
-here as a sum over the sets of matched vertices and their perfect matchings: the form in which
-Wick–Isserlis expansions of Gaussian moments produce it, rather than through
-`SimpleGraph.matchingPolynomial`. It evaluates, for instance, the mean characteristic polynomial
-of a Gaussian matrix.
+the inner sum running over the perfect matchings $`M` of $`S`, with $`|M|` the number of edges of
+$`M`. In other words $`H_n` is the matching polynomial of the complete graph on $`n` vertices,
+written here as a sum over the sets of matched vertices and their perfect matchings: the form in
+which Wick–Isserlis expansions of Gaussian moments produce it, rather than through
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Matching.Polynomial")}`SimpleGraph.matchingPolynomial`.
+It evaluates, for instance, the mean characteristic polynomial of a Gaussian matrix.
 
 ## Main results
 
-* `Polynomial.hermite_card_eq_sum_perfectMatching`: the expansion of `Hₙ` in `ℤ[X]`.
-* `Polynomial.aeval_hermite_card_eq_sum_perfectMatching`: the expansion evaluated in any ring.
+* {forward}`Polynomial.hermite_card_eq_sum_perfectMatching`: the expansion of $`H_n` in
+  $`\mathbb{Z}[X]`.
+* {forward}`Polynomial.aeval_hermite_card_eq_sum_perfectMatching`: the expansion evaluated in any
+  ring.
 
-The proof groups the subsets `S` by cardinality: a set with `2m` elements has `(2m - 1)‼`
-perfect matchings (`TauCeti.card_perfectMatching`), each with `m` edges, and a
-set of odd cardinality has none, which matches the explicit coefficients of `Hₙ`
-(`Polynomial.coeff_hermite_explicit`).
+The proof groups the subsets $`S` by cardinality: a set with $`2m` elements has $`(2m - 1)!!`
+perfect matchings ({name}`TauCeti.card_perfectMatching`), each with $`m` edges, and a
+set of odd cardinality has none, which matches the explicit coefficients of $`H_n`
+({name}`Polynomial.coeff_hermite_explicit`).
 
 ## References
 
-* C. D. Godsil, *Algebraic Combinatorics*, Chapman & Hall, 1993, Chapter 1.
+* C. D. Godsil, _Algebraic Combinatorics_, Chapman & Hall, 1993, Chapter 1.
 -/
 
 public section
@@ -49,7 +54,7 @@ namespace Polynomial
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The matching expansion of `Hₙ(x)` in a commutative ring, by comparison of coefficients. -/
+/-- The matching expansion of $`H_n(x)` in a commutative ring, by comparison of coefficients. -/
 private lemma aeval_hermite_card_eq_sum_perfectMatching_of_comm {R : Type*} [CommRing R]
     (x : R) :
     aeval x (hermite (Fintype.card ι)) =
@@ -88,10 +93,10 @@ private lemma aeval_hermite_card_eq_sum_perfectMatching_of_comm {R : Type*} [Com
   · rw [coeff_hermite_of_odd_add (by rw [add_assoc]; exact hodd.add_even (by simp))]
     simp [hh, Nat.not_even_iff_odd.2 hodd]
 
-/-- **Hermite polynomials count partial matchings.** For a finite type `ι` with `n` elements,
-`Hₙ` is the sum, over the subsets `S` of `ι` and the perfect matchings `M` of `S`, of
-`(-1)^{|M|} X^{n - |S|}`, where `|M|` is the number of edges of `M`: it is the matching
-polynomial of the complete graph on `ι`. -/
+/-- *Hermite polynomials count partial matchings.* For a finite type {lean}`ι` with $`n` elements,
+$`H_n` is the sum, over the subsets $`S` of {lean}`ι` and the perfect matchings $`M` of $`S`, of
+$`(-1)^{|M|} X^{n - |S|}`, where $`|M|` is the number of edges of $`M`: it is the matching
+polynomial of the complete graph on {lean}`ι`. -/
 theorem hermite_card_eq_sum_perfectMatching :
     hermite (Fintype.card ι) =
       ∑ S : Finset ι, ∑ M : PerfectMatching S, (-1) ^ #M.edgeFinset * X ^ #Sᶜ := by
@@ -100,9 +105,9 @@ theorem hermite_card_eq_sum_perfectMatching :
   -- one in `aeval_X_left_apply` only up to unfolding, so the lemma is applied with `exact`.
   exact (aeval_X_left_apply _).symm
 
-/-- **Hermite polynomials count partial matchings**, evaluated in any ring: `Hₙ(x)` is the sum,
-over the subsets `S` of an `n`-element type `ι` and the perfect matchings `M` of `S`, of
-`(-1)^{|M|} x^{n - |S|}`. -/
+/-- *Hermite polynomials count partial matchings*, evaluated in any ring: $`H_n(x)` is the sum,
+over the subsets $`S` of an $`n`-element type {lean}`ι` and the perfect matchings $`M` of $`S`, of
+$`(-1)^{|M|} x^{n - |S|}`. -/
 theorem aeval_hermite_card_eq_sum_perfectMatching {R : Type*} [Ring R] (x : R) :
     aeval x (hermite (Fintype.card ι)) =
       ∑ S : Finset ι, ∑ M : PerfectMatching S, (-1) ^ #M.edgeFinset * x ^ #Sᶜ := by

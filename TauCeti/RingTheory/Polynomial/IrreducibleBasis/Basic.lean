@@ -14,54 +14,60 @@ import Mathlib.Algebra.Squarefree.Basic
 import TauCeti.Algebra.GCDMonoid.Basic
 import TauCeti.Algebra.Polynomial.Irreducible
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible bases of finite families of polynomials
 
-Let `D` be a GCD domain and `F` a finite family of polynomials in one
-distinguished variable over `D`. An *irreducible basis* of `F` is a finite set `B` of pairwise
-nonassociated irreducible polynomials of positive degree such that every member of `F` is a
-constant times a product of powers of members of `B`, and every member of `B` divides some
-nonzero member of `F`. The constant is the content of the member up to a unit; the product of
-powers is primitive. Zero members are reconstructed with the constant `0` and
+Let $`D` be a GCD domain and $`F` a finite family of polynomials in one
+distinguished variable over $`D`. An _irreducible basis_ of $`F` is a finite set $`B` of pairwise
+nonassociated irreducible polynomials of positive degree such that every member of $`F` is a
+constant times a product of powers of members of $`B`, and every member of $`B` divides some
+nonzero member of $`F`. The constant is the content of the member up to a unit; the product of
+powers is primitive. Zero members are reconstructed with the constant $`0` and
 contribute nothing to the basis.
 
-The intended coefficient ring is `D = MvPolynomial (Fin n) R` over a field `R`, which is a
-unique factorization domain by Mathlib's `MvPolynomial.uniqueFactorizationMonoid`. Projection
-operators for cylindrical algebraic decomposition (McCallum's and Lazard's) are applied to an
-irreducible basis of the input family together with the contents, and the signs and roots of
-the original family are recovered from those of the basis and the contents. By Gauss's lemma
-the basis stays irreducible over the fraction field of `D`. An irreducible basis is in
-particular a squarefree basis (`Finset.IsSquarefreeBasis`), so its members are pairwise coprime
-and its product is squarefree over the fraction field; hence resultants of distinct members are
-nonzero, and in characteristic zero (as for `R = ℝ`) so are discriminants of members. In
-positive characteristic an irreducible member can be inseparable, with zero discriminant.
+The intended coefficient ring is $`D = \operatorname{MvPolynomial}(\operatorname{Fin}(n), R)` over a
+field $`R`, which is a unique factorization domain by Mathlib's
+{name}`MvPolynomial.uniqueFactorizationMonoid`. Projection operators for cylindrical algebraic
+decomposition (McCallum's and Lazard's) are applied to an irreducible basis of the input family
+together with the contents, and the signs and roots of the original family are recovered from those
+of the basis and the contents. By Gauss's lemma the basis stays irreducible over the fraction field
+of $`D`. An irreducible basis is in particular a squarefree basis
+({name}`Finset.IsSquarefreeBasis`), so its members are pairwise coprime and its product is
+squarefree over the fraction field; hence resultants of distinct members are nonzero, and in
+characteristic zero (as for $`R = \mathbb{R}`) so are discriminants of members. In positive
+characteristic an irreducible member can be inseparable, with zero discriminant.
 
 ## Main definitions and results
 
-* `Finset.IsIrreducibleBasis F B`: `B` is an irreducible basis of the finite family `F`.
-* `Finset.exists_isIrreducibleBasis`: every finite family has an irreducible basis. It rests on
-  `Polynomial.exists_eq_C_mul_prod_irreducible`: every polynomial is a constant times a
-  product of irreducible polynomials of positive degree.
-* `Finset.IsIrreducibleBasis.isPrimitive`: the members of the basis are primitive.
-* `Finset.IsIrreducibleBasis.isSquarefreeBasis`: an irreducible basis is a squarefree basis.
-  Content reconstruction, root recovery, the squarefreeness of products, and the nonvanishing of
-  resultants and discriminants are proved for squarefree bases.
-* `Finset.IsIrreducibleBasis.exists_associated_iff`: an irreducible polynomial of positive
-  degree is associated to a member of the basis exactly when it divides a nonzero member of
-  the family. Consequently any two irreducible bases agree up to associates
-  (`Finset.IsIrreducibleBasis.exists_associated`, `Finset.IsIrreducibleBasis.exists_eq_C_mul`)
-  and have the same cardinality (`Finset.IsIrreducibleBasis.card_eq`).
-* `Finset.IsIrreducibleBasis.irreducible_map`: over the fraction field of `D`, the members of
-  the basis are irreducible.
-* `Finset.IsIrreducibleBasis.exists_associated_discr`,
-  `Finset.IsIrreducibleBasis.exists_associated_resultant`: the discriminants and pairwise
+* {forward}`Finset.IsIrreducibleBasis` applied to $`F` and $`B`: $`B` is an irreducible basis of the
+  finite family $`F`.
+* {forward}`Finset.exists_isIrreducibleBasis`: every finite family has an irreducible basis. It
+  rests on {forward}`Polynomial.exists_eq_C_mul_prod_irreducible`: every polynomial is a constant
+  times a product of irreducible polynomials of positive degree.
+* {forward}`Finset.IsIrreducibleBasis.isPrimitive`: the members of the basis are primitive.
+* {forward}`Finset.IsIrreducibleBasis.isSquarefreeBasis`: an irreducible basis is a squarefree
+  basis. Content reconstruction, root recovery, the squarefreeness of products, and the nonvanishing
+  of resultants and discriminants are proved for squarefree bases.
+* {forward}`Finset.IsIrreducibleBasis.exists_associated_iff`: an irreducible polynomial of positive
+  degree is associated to a member of the basis exactly when it divides a nonzero member of the
+  family. Consequently any two irreducible bases agree up to associates
+  ({forward}`Finset.IsIrreducibleBasis.exists_associated`,
+  {forward}`Finset.IsIrreducibleBasis.exists_eq_C_mul`) and have the same cardinality
+  ({forward}`Finset.IsIrreducibleBasis.card_eq`).
+* {forward}`Finset.IsIrreducibleBasis.irreducible_map`: over the fraction field of $`D`, the members
+  of the basis are irreducible.
+* {forward}`Finset.IsIrreducibleBasis.exists_associated_discr`,
+  {forward}`Finset.IsIrreducibleBasis.exists_associated_resultant`: the discriminants and pairwise
   resultants of one irreducible basis are associated to those of any other.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*, in
-  *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998), 242–268.
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_, in
+  _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998), 242–268.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69.
 -/
@@ -76,10 +82,10 @@ section Defs
 
 variable {D : Type*} [CommRing D]
 
-/-- `B` is an irreducible basis of the finite family `F` of polynomials over `D`: its members
-are pairwise nonassociated irreducible polynomials of positive degree, every member of `F` is a
-constant times a product of powers of members of `B`, and every member of `B` divides a nonzero
-member of `F`. -/
+/-- {lean}`B` is an irreducible basis of the finite family {lean}`F` of polynomials over {lean}`D`:
+its members are pairwise nonassociated irreducible polynomials of positive degree, every member of
+{lean}`F` is a constant times a product of powers of members of {lean}`B`, and every member of
+{lean}`B` divides a nonzero member of {lean}`F`. -/
 structure IsIrreducibleBasis (F B : Finset D[X]) : Prop where
   /-- Every member of the basis is irreducible. -/
   irreducible : ∀ b ∈ B, Irreducible b
@@ -121,7 +127,7 @@ end NoZeroDivisors
 variable [IsGCDMonoid D]
 
 /-- An irreducible polynomial of positive degree is associated to a member of an irreducible
-basis of `F` exactly when it divides a nonzero member of `F`. -/
+basis of {lean}`F` exactly when it divides a nonzero member of {lean}`F`. -/
 theorem exists_associated_iff (hB : F.IsIrreducibleBasis B) {q : D[X]} (hq : Irreducible q)
     (hdeg : 0 < q.natDegree) : (∃ b ∈ B, Associated q b) ↔ ∃ f ∈ F, f ≠ 0 ∧ q ∣ f := by
   have := hq.nontrivial_coeff

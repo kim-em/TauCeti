@@ -11,30 +11,34 @@ public import Mathlib.RingTheory.PowerSeries.Restricted
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.RingTheory.PowerSeries.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite sums of restricted power series controlled by the Gauss norm
 
-Over a complete seminormed ring, summable Gauss norms ensure summability in every coefficient.
-Over any normed ring, the coefficientwise `tsum`s of such a family of restricted series form a
+Over a complete seminormed ring, summable Gauss norms ensure summability in every coefficient. Over
+any normed ring, the coefficientwise {name}`tsum`s of such a family of restricted series form a
 restricted series. For complete coefficients this is the convergence statement behind
-successive-approximation arguments, taking the place of completeness of the restricted-series
-space for the Gauss norm. Over an ultrametric normed ring, it suffices for the Gauss norms at a
-nonnegative radius to tend to zero along the cofinite filter, without absolute summability of
-those real norms or completeness. Over a complete ultrametric ring at a positive radius, the
-coefficient families are summable by `summable_coeff_of_tendsto_gaussNorm_zero`.
+successive-approximation arguments, taking the place of completeness of the restricted-series space
+for the Gauss norm. Over an ultrametric normed ring, it suffices for the Gauss norms at a
+nonnegative radius to tend to zero along the cofinite filter, without absolute summability of those
+real norms or completeness. Over a complete ultrametric ring at a positive radius, the coefficient
+families are summable by
+{forward (full := TauCeti.PowerSeries.summable_coeff_of_tendsto_gaussNorm_zero)}`summable_coeff_of_tendsto_gaussNorm_zero`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.summable_norm_coeff_of_summable_gaussNorm`: coefficient-norm summability
-  over seminormed rings from summable Gauss norms.
-* `TauCeti.PowerSeries.summable_coeff_of_summable_gaussNorm`: coefficient summability over
+* {forward}`TauCeti.PowerSeries.summable_norm_coeff_of_summable_gaussNorm`: coefficient-norm
+  summability over seminormed rings from summable Gauss norms.
+* {forward}`TauCeti.PowerSeries.summable_coeff_of_summable_gaussNorm`: coefficient summability over
   complete seminormed rings from summable Gauss norms.
-* `TauCeti.PowerSeries.summable_coeff_of_tendsto_gaussNorm_zero`: coefficient summability over
-  complete ultrametric rings from cofinite Gauss-norm decay.
-* `TauCeti.PowerSeries.isRestricted_mk_tsum_coeff`: restricted coefficientwise sums over normed
-  rings from summable Gauss norms.
-* `TauCeti.PowerSeries.isRestricted_mk_tsum_coeff_of_tendsto_gaussNorm_zero`: restricted
+* {forward}`TauCeti.PowerSeries.summable_coeff_of_tendsto_gaussNorm_zero`: coefficient summability
+  over complete ultrametric rings from cofinite Gauss-norm decay.
+* {forward}`TauCeti.PowerSeries.isRestricted_mk_tsum_coeff`: restricted coefficientwise sums over
+  normed rings from summable Gauss norms.
+* {forward}`TauCeti.PowerSeries.isRestricted_mk_tsum_coeff_of_tendsto_gaussNorm_zero`: restricted
   coefficientwise sums over ultrametric normed rings from cofinite Gauss-norm decay.
 -/
 
@@ -90,11 +94,11 @@ end SeminormedRing
 variable {R : Type*} [NormedRing R] {c : ℝ}
   {ι : Type*} {a : ι → PowerSeries R}
 
-/-- The coefficientwise `tsum`s of restricted power series with summable Gauss norms form a
+/-- The coefficientwise {name}`tsum`s of restricted power series with summable Gauss norms form a
 restricted power series over any normed ring.
 
-Over a complete ring, `summable_coeff_of_summable_gaussNorm` ensures that these are sums of the
-corresponding coefficient families. The restrictedness estimate itself does not require
+Over a complete ring, {name}`summable_coeff_of_summable_gaussNorm` ensures that these are sums of
+the corresponding coefficient families. The restrictedness estimate itself does not require
 completeness. -/
 theorem isRestricted_mk_tsum_coeff (hc : 0 < c) (ha : ∀ k, (a k).IsRestricted c)
     (hs : Summable fun k ↦ (a k).gaussNorm norm c) :
@@ -115,12 +119,12 @@ theorem isRestricted_mk_tsum_coeff (hc : 0 < c) (ha : ∀ k, (a k).IsRestricted 
 
 variable [IsUltrametricDist R]
 
-/-- Over an ultrametric normed ring, the coefficientwise `tsum`s of restricted power series at a
-nonnegative radius form a restricted power series whenever their Gauss norms tend to zero along
+/-- Over an ultrametric normed ring, the coefficientwise {name}`tsum`s of restricted power series at
+a nonnegative radius form a restricted power series whenever their Gauss norms tend to zero along
 the cofinite filter. Unlike absolute summability of the real Gauss norms, this is the convergence
-criterion intrinsic to an ultrametric norm, and the restrictedness estimate itself does not
-require completeness. Over a complete ring at a positive radius, the coefficient families are
-summable by `summable_coeff_of_tendsto_gaussNorm_zero`. -/
+criterion intrinsic to an ultrametric norm, and the restrictedness estimate itself does not require
+completeness. Over a complete ring at a positive radius, the coefficient families are summable by
+{name}`summable_coeff_of_tendsto_gaussNorm_zero`. -/
 theorem isRestricted_mk_tsum_coeff_of_tendsto_gaussNorm_zero (hc : 0 ≤ c)
     (ha : ∀ k, (a k).IsRestricted c)
     (hs : Tendsto (fun k ↦ (a k).gaussNorm norm c) cofinite (𝓝 0)) :

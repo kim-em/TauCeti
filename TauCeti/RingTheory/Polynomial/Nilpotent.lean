@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Polynomial.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent polynomials
 
-Over any semiring, `IsNilpotent.C_mul_X` gives nilpotence of `C x * X` when
-`x` is nilpotent. This gives the generator of a polynomial exponential path.
+Over any semiring, {forward}`IsNilpotent.C_mul_X` gives nilpotence of $`C(x) \cdot X` when
+$`x` is nilpotent. This gives the generator of a polynomial exponential path.
 
 A polynomial over a commutative ring is nilpotent exactly when all of its coefficients are
-(`Polynomial.isNilpotent_iff`). So the polynomial ring over a reduced commutative ring is reduced
-(`Polynomial.instIsReduced`).
+({name}`Polynomial.isNilpotent_iff`). So the polynomial ring over a reduced commutative ring is
+reduced ({forward}`Polynomial.instIsReduced`).
 -/
 
 public section
 
 namespace Polynomial
 
-/-- **The polynomial ring over a reduced ring is reduced.** Every coefficient of a nilpotent
+/-- *The polynomial ring over a reduced ring is reduced.* Every coefficient of a nilpotent
 polynomial is nilpotent, hence zero. -/
 instance instIsReduced {R : Type*} [CommRing R] [IsReduced R] : IsReduced R[X] :=
   ⟨fun _ hp ↦ by

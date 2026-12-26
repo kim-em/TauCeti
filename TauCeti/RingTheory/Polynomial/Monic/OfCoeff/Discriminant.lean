@@ -11,46 +11,50 @@ public import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Polynomial.Resultant.FreeMonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of monic polynomials with prescribed coefficients
 
 The discriminant of a monic polynomial commutes with base change
-(`Polynomial.Monic.discr_map`). This file records consequences of that for the monic polynomial
-`TauCeti.Polynomial.monicOfCoeff c` with lower coefficients `c`, and computes the discriminant in
-degree two.
+({name}`Polynomial.Monic.discr_map`). This file records consequences of that for the monic
+polynomial {name}`TauCeti.Polynomial.monicOfCoeff` $`c` with lower coefficients $`c`, and computes
+the discriminant in degree two.
 
-* `monicOfCoeff c` is the specialization at `c` of Mathlib's free monic polynomial
-  `Polynomial.freeMonic`, whose lower coefficients are the variables, so its discriminant is the
-  value at `c` of the discriminant of `Polynomial.freeMonic`: a polynomial function of `c`, and
-  over a normed field an analytic one.
-* Reducing modulo `m`, the discriminant of the monic integer polynomial `monicOfCoeff c` depends
-  only on the residues of the coefficients `c` modulo `m`; it is the discriminant over `ZMod m`
-  of the reduced polynomial.
+* $`\operatorname{monicOfCoeff}(c)` is the specialization at $`c` of Mathlib's free monic polynomial
+  {name}`Polynomial.freeMonic`, whose lower coefficients are the variables, so its discriminant is
+  the value at $`c` of the discriminant of {name}`Polynomial.freeMonic`: a polynomial function of
+  $`c`, and over a normed field an analytic one.
+* Reducing modulo $`m`, the discriminant of the monic integer polynomial
+  $`\operatorname{monicOfCoeff}(c)` depends only on the residues of the coefficients $`c` modulo
+  $`m`; it is the discriminant over {forward_lean}`ZMod m` of the reduced polynomial.
 
-For a monic quadratic the discriminant is `c₁ ^ 2 - 4 c₀`. When `4` is a unit it is, for each
-fixed `c₁`, a bijective function of `c₀`, so its values are equidistributed.
+For a monic quadratic the discriminant is $`c_1^2 - 4 c_0`. When $`4` is a unit it is, for each
+fixed $`c_1`, a bijective function of $`c_0`, so its values are equidistributed.
 
 ## Main results
 
-* `TauCeti.Polynomial.map_eval_freeMonic`: the free monic polynomial specializes to
-  `monicOfCoeff c` at `c`.
-* `TauCeti.Polynomial.eval_discr_freeMonic`: the discriminant of `monicOfCoeff c` is the value at
-  `c` of the discriminant of the free monic polynomial.
+* {forward}`TauCeti.Polynomial.map_eval_freeMonic`: the free monic polynomial specializes to
+  $`\operatorname{monicOfCoeff}(c)` at $`c`.
+* {forward}`TauCeti.Polynomial.eval_discr_freeMonic`: the discriminant of
+  $`\operatorname{monicOfCoeff}(c)` is the value at $`c` of the discriminant of the free monic
+  polynomial.
 
-* `TauCeti.Polynomial.discr_monicOfCoeff_modEq`: integral coefficient tuples that are congruent
-  modulo `m` give monic polynomials with congruent discriminants.
-* `TauCeti.Polynomial.intCast_discr_monicOfCoeff_val`: reducing modulo `m` the discriminant of
-  the canonical integral lift `(c i).val` of a residue tuple `c` gives the discriminant of
-  `monicOfCoeff c` over `ZMod m`.
-* `TauCeti.Polynomial.dvd_discr_monicOfCoeff_val_iff`: divisibility of the discriminant by a
-  divisor of `m` can be tested on any integral lift of a residue tuple modulo `m`, in particular
-  on the canonical lifts `(a i).val`.
-* `TauCeti.Polynomial.discr_monicOfCoeff_two`: the monic quadratic `x ^ 2 + c₁ x + c₀` has
-  discriminant `c₁ ^ 2 - 4 c₀`.
-* `TauCeti.Polynomial.natCard_subtype_discr_monicOfCoeff_two`: when `4` is a unit, the
-  discriminant of a monic quadratic is equidistributed: each value is taken by `Nat.card R`
-  coefficient tuples.
+* {forward}`TauCeti.Polynomial.discr_monicOfCoeff_modEq`: integral coefficient tuples that are
+  congruent modulo $`m` give monic polynomials with congruent discriminants.
+* {forward}`TauCeti.Polynomial.intCast_discr_monicOfCoeff_val`: reducing modulo $`m` the
+  discriminant of the canonical integral lift {name}`ZMod.val` $`(c(i))` of a residue tuple $`c`
+  gives the discriminant of $`\operatorname{monicOfCoeff}(c)` over {forward_lean}`ZMod m`.
+* {forward}`TauCeti.Polynomial.dvd_discr_monicOfCoeff_val_iff`: divisibility of the discriminant by
+  a divisor of $`m` can be tested on any integral lift of a residue tuple modulo $`m`, in particular
+  on the canonical lifts {name}`ZMod.val` $`(a(i))`.
+* {forward}`TauCeti.Polynomial.discr_monicOfCoeff_two`: the monic quadratic $`x^2 + c_1 x + c_0` has
+  discriminant $`c_1^2 - 4 c_0`.
+* {forward}`TauCeti.Polynomial.natCard_subtype_discr_monicOfCoeff_two`: when $`4` is a unit, the
+  discriminant of a monic quadratic is equidistributed: each value is taken by
+  {forward_lean}`Nat.card R` coefficient tuples.
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace TauCeti.Polynomial
 
 variable {n : ℕ}
 
-/-- The free monic polynomial `Polynomial.freeMonic R n` specializes, at a coefficient tuple `c`,
-to the monic polynomial `monicOfCoeff c` whose lower coefficients are `c`. -/
+/-- The free monic polynomial {lean}`Polynomial.freeMonic R n` specializes, at a coefficient tuple
+{lean}`c`, to the monic polynomial {lean}`monicOfCoeff c` whose lower coefficients are {lean}`c`. -/
 @[simp]
 theorem map_eval_freeMonic {R : Type*} [CommRing R] (c : Fin n → R) :
     (freeMonic R n).map (MvPolynomial.eval c) = monicOfCoeff c := by
@@ -71,15 +75,15 @@ theorem map_eval_freeMonic {R : Type*} [CommRing R] (c : Fin n → R) :
   simp only [coeff_monicOfCoeff, AlgHom.toRingHom_eq_coe] at h
   rwa [MvPolynomial.coe_aeval_eq_eval] at h
 
-/-- **The discriminant is a polynomial function of the coefficients.** The discriminant of the
-monic polynomial `monicOfCoeff c` with lower coefficients `c` is the value at `c` of the
-discriminant of the free monic polynomial `Polynomial.freeMonic R n`. -/
+/-- *The discriminant is a polynomial function of the coefficients.* The discriminant of the monic
+polynomial {lean}`monicOfCoeff c` with lower coefficients {lean}`c` is the value at {lean}`c` of the
+discriminant of the free monic polynomial {lean}`Polynomial.freeMonic R n`. -/
 theorem eval_discr_freeMonic {R : Type*} [CommRing R] (c : Fin n → R) :
     MvPolynomial.eval c (freeMonic R n).discr = (monicOfCoeff c).discr := by
   rw [← (monic_freeMonic R n).discr_map, map_eval_freeMonic]
 
-/-- Integral coefficient tuples that are congruent modulo `m` give monic polynomials whose
-discriminants are congruent modulo `m`. -/
+/-- Integral coefficient tuples that are congruent modulo {lean}`m` give monic polynomials whose
+discriminants are congruent modulo {lean}`m`. -/
 theorem discr_monicOfCoeff_modEq {m : ℕ} {c d : Fin n → ℤ} (h : ∀ i, c i ≡ d i [ZMOD m]) :
     (monicOfCoeff c).discr ≡ (monicOfCoeff d).discr [ZMOD m] := by
   have hcd : (fun i ↦ Int.castRingHom (ZMod m) (c i)) = fun i ↦ Int.castRingHom (ZMod m) (d i) :=
@@ -89,16 +93,18 @@ theorem discr_monicOfCoeff_modEq {m : ℕ} {c d : Fin n → ℤ} (h : ∀ i, c i
     (monic_monicOfCoeff d).discr_map, eq_intCast, eq_intCast] at this
   exact (ZMod.intCast_eq_intCast_iff _ _ _).mp this
 
-/-- Reducing modulo `m` the discriminant of the canonical integral lift `(c i).val` of a residue
-tuple `c` gives the discriminant of `monicOfCoeff c` over `ZMod m`. -/
+/-- Reducing modulo {lean}`m` the discriminant of the canonical integral lift {name}`ZMod.val`
+$`(c(i))` of a residue tuple {lean}`c` gives the discriminant of {lean}`monicOfCoeff c` over
+{lean}`ZMod m`. -/
 theorem intCast_discr_monicOfCoeff_val {m : ℕ} [NeZero m] (c : Fin n → ZMod m) :
     ((monicOfCoeff fun i ↦ ((c i).val : ℤ)).discr : ZMod m) = (monicOfCoeff c).discr := by
   rw [← eq_intCast (Int.castRingHom (ZMod m)), ← (monic_monicOfCoeff _).discr_map,
     map_monicOfCoeff]
   simp only [eq_intCast, Int.cast_natCast, ZMod.natCast_zmod_val]
 
-/-- Divisibility of the discriminant by a divisor `k` of the modulus `m` can be tested on any
-integral lift of a residue tuple, in particular on the canonical lifts `(a i).val`. -/
+/-- Divisibility of the discriminant by a divisor {lean}`k` of the modulus {lean}`m` can be tested
+on any integral lift of a residue tuple, in particular on the canonical lifts {name}`ZMod.val`
+$`(a(i))`. -/
 theorem dvd_discr_monicOfCoeff_val_iff {m k : ℕ} [NeZero m] (hk : k ∣ m) (a : Fin n → ZMod m)
     {c : Fin n → ℤ} (hc : ∀ i, (c i : ZMod m) = a i) :
     (k : ℤ) ∣ (monicOfCoeff fun i ↦ ((a i).val : ℤ)).discr ↔ (k : ℤ) ∣ (monicOfCoeff c).discr := by
@@ -107,7 +113,7 @@ theorem dvd_discr_monicOfCoeff_val_iff {m k : ℕ} [NeZero m] (hk : k ∣ m) (a 
   rw [Int.dvd_iff_emod_eq_zero, Int.dvd_iff_emod_eq_zero,
     h.of_dvd (Int.natCast_dvd_natCast.mpr hk)]
 
-/-- The monic quadratic `x ^ 2 + c₁ x + c₀` has discriminant `c₁ ^ 2 - 4 c₀`. -/
+/-- The monic quadratic $`x^2 + c_1 x + c_0` has discriminant $`c_1^2 - 4 c_0`. -/
 @[simp]
 theorem discr_monicOfCoeff_two {R : Type*} [CommRing R] (c : Fin 2 → R) :
     (monicOfCoeff c).discr = c 1 ^ 2 - 4 * c 0 := by
@@ -119,10 +125,10 @@ theorem discr_monicOfCoeff_two {R : Type*} [CommRing R] (c : Fin 2 → R) :
   simp only [Fin.val_one, Fin.val_zero] at h1 h0
   rw [h1, h0, mul_one]
 
-/-- **Monic quadratic discriminants are equidistributed.** When `4` is a unit in `R`, for each
-linear coefficient `b` the discriminant `b ^ 2 - 4c` of `x ^ 2 + b x + c` is a bijective function
-of the constant coefficient `c`. So the coefficient tuples whose discriminant satisfies `Q` number
-`Nat.card R` times the elements of `R` satisfying `Q`. -/
+/-- *Monic quadratic discriminants are equidistributed.* When $`4` is a unit in {lean}`R`, for each
+linear coefficient $`b` the discriminant $`b^2 - 4c` of $`x^2 + b x + c` is a bijective function of
+the constant coefficient $`c`. So the coefficient tuples whose discriminant satisfies {lean}`Q`
+number {lean}`Nat.card R` times the elements of {lean}`R` satisfying {lean}`Q`. -/
 theorem natCard_subtype_discr_monicOfCoeff_two {R : Type*} [CommRing R] (h4 : IsUnit (4 : R))
     (Q : R → Prop) :
     Nat.card {c : Fin 2 → R // Q (monicOfCoeff c).discr} =

@@ -10,36 +10,40 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import TauCeti.RingTheory.Flat.AdicComplete
 public import TauCeti.RingTheory.Flat.TorsionFree
 public import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat modules over power series over a discrete valuation ring
 
-Let `R` be a commutative ring and `π ∈ R` an element generating a maximal ideal, for instance a
-uniformizer of a discrete valuation ring such as `ℤ_p` or the Witt vectors `W(k)` of a perfect
-field. Reducing coefficients modulo `π` identifies `R⟦X⟧ ⧸ (C π)` with `(R ⧸ (π))⟦X⟧`
-(`PowerSeries.quotientMapCEquiv`), a power series ring over a field, hence a discrete valuation
-ring with uniformizer `X`. Over it a module is flat exactly when `X` acts injectively
-(`PowerSeries.flat_quotient_span_C_iff`).
+Let $`R` be a commutative ring and $`\pi \in R` an element generating a maximal ideal, for instance
+a uniformizer of a discrete valuation ring such as $`\mathbb{Z}_p` or the Witt vectors $`W(k)` of a
+perfect field. Reducing coefficients modulo $`\pi` identifies $`R[\![X]\!] / (C(\pi))` with
+$`(R / (\pi))[\![X]\!]` ({name}`PowerSeries.quotientMapCEquiv`), a power series ring over a field,
+hence a discrete valuation ring with uniformizer $`X`. Over it a module is flat exactly when $`X`
+acts injectively ({forward}`PowerSeries.flat_quotient_span_C_iff`).
 
-Combined with the criterion `Module.Flat.of_flat_quotSMulTop_of_isAdicComplete` of
-Bhatt–Morrow–Scholze, Remark 4.31, this gives a flatness criterion over `R⟦X⟧` for `R`
-noetherian: a module `M` that is `π`-adically complete and on which `π` is a nonzerodivisor is
-flat over `R⟦X⟧` exactly when `X` is a nonzerodivisor on `M ⧸ π M`
-(`PowerSeries.flat_iff_isSMulRegular_quotSMulTop`). No finiteness of `M` is assumed. This is how
-one shows that `A_inf = W(O_C♭)` is flat over `ℤ_p⟦T⟧` along `T ↦ [ε] - 1`, although `A_inf` is
-not noetherian: modulo `p` the question becomes whether `ε - 1` is a nonzerodivisor of `O_C♭`.
+Combined with the criterion {name}`Module.Flat.of_flat_quotSMulTop_of_isAdicComplete` of
+Bhatt–Morrow–Scholze, Remark 4.31, this gives a flatness criterion over $`R[\![X]\!]` for $`R`
+noetherian: a module $`M` that is $`\pi`-adically complete and on which $`\pi` is a nonzerodivisor
+is flat over $`R[\![X]\!]` exactly when $`X` is a nonzerodivisor on $`M / \pi M`
+({forward}`PowerSeries.flat_iff_isSMulRegular_quotSMulTop`). No finiteness of $`M` is assumed. This
+is how one shows that $`A_{\inf} = W(O_{C^\flat})` is flat over $`\mathbb{Z}_p[\![T]\!]` along
+$`T \mapsto [\varepsilon] - 1`, although $`A_{\inf}` is not noetherian: modulo $`p` the question
+becomes whether $`\varepsilon - 1` is a nonzerodivisor of $`O_{C^\flat}`.
 
 ## Main results
 
-* `PowerSeries.flat_quotient_span_C_iff`: if `(π)` is maximal, a module over `R⟦X⟧ ⧸ (C π)` is
-  flat exactly when the class of `X` acts injectively on it.
-* `PowerSeries.flat_iff_isSMulRegular_quotSMulTop`: if moreover `R` is noetherian, a `π`-adically
-  complete `R⟦X⟧`-module without `π`-torsion is flat exactly when `X` is a nonzerodivisor on
-  `M ⧸ π M`.
+* {forward}`PowerSeries.flat_quotient_span_C_iff`: if $`(\pi)` is maximal, a module over
+  $`R[\![X]\!] / (C(\pi))` is flat exactly when the class of $`X` acts injectively on it.
+* {forward}`PowerSeries.flat_iff_isSMulRegular_quotSMulTop`: if moreover $`R` is noetherian, a
+  $`\pi`-adically complete $`R[\![X]\!]`-module without $`\pi`-torsion is flat exactly when $`X` is
+  a nonzerodivisor on $`M / \pi M`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128
   (2018), Remark 4.31 and the proof of Lemma 4.30.
 -/
 
@@ -51,9 +55,9 @@ open Ideal Module
 
 variable {R : Type*} [CommRing R] {π : R}
 
-/-- **Flatness over `(R ⧸ (π))⟦X⟧`.** If `(π)` is a maximal ideal of `R`, then
-`R⟦X⟧ ⧸ (C π) ≅ (R ⧸ (π))⟦X⟧` is a discrete valuation ring with uniformizer `X`, so a module over
-it is flat exactly when `X` acts on it injectively. -/
+/-- *Flatness over $`(R / (\pi))[\![X]\!]`.* If $`(\pi)` is a maximal ideal of {lean}`R`, then
+$`R[\![X]\!] / (C(\pi)) \cong (R / (\pi))[\![X]\!]` is a discrete valuation ring with uniformizer
+{name}`X`, so a module over it is flat exactly when {name}`X` acts on it injectively. -/
 theorem flat_quotient_span_C_iff (hπ : (span {π}).IsMaximal) {N : Type*} [AddCommGroup N]
     [Module (R⟦X⟧ ⧸ span {C π}) N] :
     Flat (R⟦X⟧ ⧸ span {C π}) N ↔ IsSMulRegular N (Ideal.Quotient.mk (span {C π}) X) := by
@@ -78,9 +82,10 @@ theorem flat_quotient_span_C_iff (hπ : (span {π}).IsMaximal) {N : Type*} [AddC
     exact hr0⟩
   infer_instance
 
-/-- **Flatness over power series from flatness modulo `π`.** Let `R` be noetherian and `(π)` a
-maximal ideal of `R`. An `R⟦X⟧`-module `M` that is `π`-adically complete and on which `π` is a
-nonzerodivisor is flat over `R⟦X⟧` exactly when `X` is a nonzerodivisor on `M ⧸ π M`. -/
+/-- *Flatness over power series from flatness modulo {lean}`π`.* Let {lean}`R` be noetherian and
+$`(\pi)` a maximal ideal of {lean}`R`. An {lean}`R⟦X⟧`-module {lean}`M` that is {lean}`π`-adically
+complete and on which {lean}`π` is a nonzerodivisor is flat over {lean}`R⟦X⟧` exactly when {name}`X`
+is a nonzerodivisor on $`M / \pi M`. -/
 theorem flat_iff_isSMulRegular_quotSMulTop [IsNoetherianRing R] (hπ : (span {π}).IsMaximal)
     {M : Type*} [AddCommGroup M] [Module R⟦X⟧ M] [IsAdicComplete (span {C π}) M]
     (hreg : IsSMulRegular M (C π)) :

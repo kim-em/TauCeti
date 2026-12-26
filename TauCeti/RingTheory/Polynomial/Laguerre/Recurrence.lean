@@ -11,39 +11,45 @@ import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Data.Nat.Factorial.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative and recurrences of the generalized Laguerre polynomials
 
-For the generalized Laguerre polynomials `Lₙ^{(α)} = Polynomial.laguerre α n` over a commutative
-`ℚ`-algebra this file proves the classical identities that relate neighbouring indices and
-parameters:
+For the generalized Laguerre polynomials $`L_n^{(\alpha)}`, given by {name}`Polynomial.laguerre`
+applied to $`\alpha` and $`n`, over a commutative $`\mathbb{Q}`-algebra this file proves the
+classical identities that relate neighbouring indices and parameters:
 
-* `Polynomial.derivative_laguerre`: `(Lₙ₊₁^{(α)})' = -Lₙ^{(α+1)}` (DLMF 18.9.23), the identity
-  that moves the parameter;
-* `Polynomial.laguerre_add_one_sub`: `Lₙ₊₁^{(α)} = Lₙ₊₁^{(α+1)} - Lₙ^{(α+1)}` (DLMF 18.9.13);
-* `Polynomial.X_mul_laguerre_add_one`:
-  `X Lₙ^{(α+1)} = (n + α + 1) Lₙ^{(α)} - (n + 1) Lₙ₊₁^{(α)}` (DLMF 18.9.14);
-* `Polynomial.laguerre_succ_succ`, the three-term recurrence (DLMF 18.9.1 with Table 18.9.1)
-  `(n + 2) Lₙ₊₂^{(α)} = (2n + α + 3 - X) Lₙ₊₁^{(α)} - (n + α + 1) Lₙ^{(α)}`;
-* `Polynomial.X_mul_derivative_laguerre_add_one`, the raising relation
-  `X (Lₙ^{(α+1)})' = (n + 1) Lₙ₊₁^{(α)} - (α + 1 - X) Lₙ^{(α+1)}`, the inductive step of
-  the Rodrigues formula;
-* `Polynomial.X_mul_derivative_derivative_laguerre` is the Laguerre differential equation, valid
-  for arbitrary parameter `α`.
-* `Polynomial.coeff_X_mul_derivative_derivative_add_of_natDegree_le`: the Laguerre differential
-  operator is triangular in the monomial basis.
-* `Polynomial.eq_C_mul_laguerre_of_ode`: over a field of characteristic zero, every polynomial
-  solution of degree at most `n` of the Laguerre equation of index `n` is a multiple of
-  `Lₙ^{(α)}`, for every value of the parameter.
+* {forward}`Polynomial.derivative_laguerre`: $`(L_{n+1}^{(\alpha)})' = -L_n^{(\alpha+1)}` (DLMF
+  18.9.23), the identity that moves the parameter;
+* {forward}`Polynomial.laguerre_add_one_sub`:
+  $`L_{n+1}^{(\alpha)} = L_{n+1}^{(\alpha+1)} - L_n^{(\alpha+1)}` (DLMF 18.9.13);
+* {forward}`Polynomial.X_mul_laguerre_add_one`:
+  $`X L_n^{(\alpha+1)} = (n + \alpha + 1) L_n^{(\alpha)} - (n + 1) L_{n+1}^{(\alpha)}` (DLMF
+  18.9.14);
+* {forward}`Polynomial.laguerre_succ_succ`, the three-term recurrence (DLMF 18.9.1 with Table
+  18.9.1)
+  $`(n + 2) L_{n+2}^{(\alpha)} = (2n + \alpha + 3 - X) L_{n+1}^{(\alpha)} - (n + \alpha + 1) L_n^{(\alpha)}`;
+* {forward}`Polynomial.X_mul_derivative_laguerre_add_one`, the raising relation
+  $`X (L_n^{(\alpha+1)})' = (n + 1) L_{n+1}^{(\alpha)} - (\alpha + 1 - X) L_n^{(\alpha+1)}`, the
+  inductive step of the Rodrigues formula;
+* {forward}`Polynomial.X_mul_derivative_derivative_laguerre` is the Laguerre differential equation,
+  valid for arbitrary parameter $`\alpha`.
+* {forward}`Polynomial.coeff_X_mul_derivative_derivative_add_of_natDegree_le`: the Laguerre
+  differential operator is triangular in the monomial basis.
+* {forward}`Polynomial.eq_C_mul_laguerre_of_ode`: over a field of characteristic zero, every
+  polynomial solution of degree at most $`n` of the Laguerre equation of index $`n` is a multiple of
+  $`L_n^{(\alpha)}`, for every value of the parameter.
 
-Every identity involving the index `n - 1` is stated at successor indices, since the
-`n`-indexed forms are false at `n = 0` under truncated
-subtraction (for instance `(L₀^{(α)})' = 0`, while `-L₀^{(α+1)} = -1`).
+Every identity involving the index $`n - 1` is stated at successor indices, since the
+$`n`-indexed forms are false at $`n = 0` under truncated
+subtraction (for instance $`(L_0^{(\alpha)})' = 0`, while $`-L_0^{(\alpha+1)} = -1`).
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, <https://dlmf.nist.gov>, Chapter 18:
+* DLMF, _NIST Digital Library of Mathematical Functions_, {url}`https://dlmf.nist.gov`, Chapter 18:
   18.9.1 with Table 18.9.1, 18.9.13, 18.9.14 and 18.9.23.
 -/
 
@@ -54,8 +60,8 @@ namespace Polynomial
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
 /-- The derivative of a Laguerre polynomial raises the parameter and lowers the index:
-`(Lₙ₊₁^{(α)})' = -Lₙ^{(α+1)}` (DLMF 18.9.23). It is stated at index `n + 1` because the
-`n`-indexed form fails at `n = 0`. -/
+$`(L_{n+1}^{(\alpha)})' = -L_n^{(\alpha+1)}` (DLMF 18.9.23). It is stated at index $`n + 1` because
+the {lean}`n`-indexed form fails at $`n = 0`. -/
 @[simp]
 theorem derivative_laguerre (α : R) (n : ℕ) :
     derivative (laguerre α (n + 1)) = -laguerre (α + 1) n := by
@@ -71,8 +77,8 @@ theorem derivative_laguerre (α : R) (n : ℕ) :
     ring
   · simp [coeff_laguerre_of_lt _ (by omega : n + 1 < k + 1), coeff_laguerre_of_lt _ hk]
 
-/-- The contiguous relation in the parameter: `Lₙ₊₁^{(α)} = Lₙ₊₁^{(α+1)} - Lₙ^{(α+1)}`
-(DLMF 18.9.13). -/
+/-- The contiguous relation in the parameter:
+$`L_{n+1}^{(\alpha)} = L_{n+1}^{(\alpha+1)} - L_n^{(\alpha+1)}` (DLMF 18.9.13). -/
 theorem laguerre_add_one_sub (α : R) (n : ℕ) :
     laguerre α (n + 1) = laguerre (α + 1) (n + 1) - laguerre (α + 1) n := by
   ext k
@@ -96,8 +102,9 @@ theorem laguerre_add_one_sub (α : R) (n : ℕ) :
   · simp
   · simp [coeff_laguerre_of_lt _ hk, coeff_laguerre_of_lt _ (by omega : n < k)]
 
-/-- Multiplication by `X` lowers the parameter:
-`X Lₙ^{(α+1)} = (n + α + 1) Lₙ^{(α)} - (n + 1) Lₙ₊₁^{(α)}` (DLMF 18.9.14). -/
+/-- Multiplication by {name}`X` lowers the parameter:
+$`X L_n^{(\alpha+1)} = (n + \alpha + 1) L_n^{(\alpha)} - (n + 1) L_{n+1}^{(\alpha)}` (DLMF 18.9.14).
+-/
 theorem X_mul_laguerre_add_one (α : R) (n : ℕ) :
     X * laguerre (α + 1) n = C (n + α + 1) * laguerre α n - (n + 1) • laguerre α (n + 1) := by
   ext k
@@ -130,9 +137,10 @@ theorem X_mul_laguerre_add_one (α : R) (n : ℕ) :
   · simp [coeff_laguerre_of_lt _ hj, coeff_laguerre_of_lt _ (by omega : n < j + 1),
       coeff_laguerre_of_lt _ (by omega : n + 1 < j + 1)]
 
-/-- The three-term recurrence of the generalized Laguerre polynomials (DLMF 18.9.1 with
-Table 18.9.1), at shifted indices:
-`(n + 2) Lₙ₊₂^{(α)} = (2n + α + 3 - X) Lₙ₊₁^{(α)} - (n + α + 1) Lₙ^{(α)}`. -/
+/-- The three-term recurrence of the generalized Laguerre polynomials (DLMF 18.9.1 with Table
+18.9.1), at shifted indices:
+$`(n + 2) L_{n+2}^{(\alpha)} = (2n + \alpha + 3 - X) L_{n+1}^{(\alpha)} - (n + \alpha + 1) L_n^{(\alpha)}`.
+-/
 theorem laguerre_succ_succ (α : R) (n : ℕ) :
     (n + 2) • laguerre α (n + 2) =
       (C (2 * n + α + 3) - X) * laguerre α (n + 1) - C (n + α + 1) * laguerre α n := by
@@ -144,9 +152,10 @@ theorem laguerre_succ_succ (α : R) (n : ℕ) :
     map_natCast, map_one, map_ofNat] at h₁ h₂ ⊢
   linear_combination h₁ + X * h₃ - h₂
 
-/-- The raising relation: `X (Lₙ^{(α+1)})' = (n + 1) Lₙ₊₁^{(α)} - (α + 1 - X) Lₙ^{(α+1)}`. It
-expresses `Lₙ₊₁^{(α)}` through `Lₙ^{(α+1)}` and its derivative, and is the inductive step of the
-Rodrigues formula. It follows from DLMF 18.9.13, 18.9.14 and 18.9.23. -/
+/-- The raising relation:
+$`X (L_n^{(\alpha+1)})' = (n + 1) L_{n+1}^{(\alpha)} - (\alpha + 1 - X) L_n^{(\alpha+1)}`. It
+expresses $`L_{n+1}^{(\alpha)}` through $`L_n^{(\alpha+1)}` and its derivative, and is the inductive
+step of the Rodrigues formula. It follows from DLMF 18.9.13, 18.9.14 and 18.9.23. -/
 theorem X_mul_derivative_laguerre_add_one (α : R) (n : ℕ) :
     X * derivative (laguerre (α + 1) n) =
       (n + 1) • laguerre α (n + 1) - (C (α + 1) - X) * laguerre (α + 1) n := by
@@ -159,7 +168,8 @@ theorem X_mul_derivative_laguerre_add_one (α : R) (n : ℕ) :
     simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_one, map_add, map_natCast, map_one] at h₁ h₂ ⊢
     linear_combination -h₁ - h₂ - (C α + m + 2) * h₃
 
-/-- The Laguerre differential equation (DLMF Table 18.8.1), valid for arbitrary parameter `α`. -/
+/-- The Laguerre differential equation (DLMF Table 18.8.1), valid for arbitrary parameter {lean}`α`.
+-/
 theorem X_mul_derivative_derivative_laguerre (α : R) (n : ℕ) :
     X * derivative (derivative (laguerre α n)) +
       (C (α + 1) - X) * derivative (laguerre α n) + C (n : R) * laguerre α n = 0 := by
@@ -172,10 +182,10 @@ theorem X_mul_derivative_derivative_laguerre (α : R) (n : ℕ) :
 
 /-! ### Uniqueness of the polynomial solutions -/
 
-/-- On a polynomial of natural degree at most `k`, the Laguerre differential operator of index `n`,
-`p ↦ X p'' + (α + 1 - X) p' + n p`, multiplies the coefficient of `X ^ k` by `n - k`. This is the
-triangularity of the operator in the monomial basis; its diagonal entries are the differences
-`n - k` of the eigenvalues. -/
+/-- On a polynomial of natural degree at most {lean}`k`, the Laguerre differential operator of index
+{lean}`n`, $`p \mapsto X p'' + (\alpha + 1 - X) p' + n p`, multiplies the coefficient of $`X^k` by
+$`n - k`. This is the triangularity of the operator in the monomial basis; its diagonal entries are
+the differences $`n - k` of the eigenvalues. -/
 theorem coeff_X_mul_derivative_derivative_add_of_natDegree_le {S : Type*} [CommRing S] (α : S)
     (n : ℕ) {p : S[X]} {k : ℕ} (hp : p.natDegree ≤ k) :
     (X * derivative (derivative p) + (C (α + 1) - X) * derivative p + C (n : S) * p).coeff k =
@@ -187,10 +197,12 @@ theorem coeff_X_mul_derivative_derivative_add_of_natDegree_le {S : Type*} [CommR
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **Uniqueness of the polynomial solutions of the Laguerre differential equation**: over a field
-of characteristic zero, a polynomial of degree at most `n` solving the Laguerre equation of index
-`n` is `(p.coeff n / (Lₙ^{(α)}).coeff n) Lₙ^{(α)}`. No hypothesis on the parameter is needed,
-because the eigenvalues `k` of the operator are distinct. -/
+/-- *Uniqueness of the polynomial solutions of the Laguerre differential equation*: over a field of
+characteristic zero, a polynomial of degree at most {lean}`n` solving the Laguerre equation of index
+{lean}`n` is
+$`\bigl(\operatorname{coeff}(p, n) / \operatorname{coeff}(L_n^{(\alpha)}, n)\bigr) L_n^{(\alpha)}`.
+No hypothesis on the parameter is needed, because the eigenvalues $`k` of the operator are distinct.
+-/
 theorem eq_C_mul_laguerre_of_ode {α : K} {n : ℕ} {p : K[X]} (hp : p.natDegree ≤ n)
     (hode : X * derivative (derivative p) + (C (α + 1) - X) * derivative p + C (n : K) * p = 0) :
     p = C (p.coeff n / (laguerre α n).coeff n) * laguerre α n := by

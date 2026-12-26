@@ -12,82 +12,91 @@ public import TauCeti.Algebra.Polynomial.Homogenize.Basic
 
 import TauCeti.Algebra.Polynomial.Homogenize.Evaluation
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resultant of a pair of binary forms
 
-For binary forms `F, G ∈ R[X₀, X₁]` and formal degrees `m, n`, the resultant
-`Res_{m,n}(F, G)` is Mathlib's Sylvester resultant `Polynomial.resultant f g m n` of the
-dehomogenisations `f = F(X, 1)` and `g = G(X, 1)`. The formal degrees are part of the data. For
-`F` homogeneous of degree `m`, the coefficient of `X₀ᵐ` in `F` is `F(1, 0)`, and it is the
-coefficient of `Xᵐ` in `F(X, 1)`; when it vanishes, `F` has a zero at `∞ = [1 : 0]` that
-`F(X, 1)` does not see. The resultant with formal degrees `m, n` keeps track of `∞`: if `F` and
-`G` both vanish there, then `deg F(X, 1) < m` and `deg G(X, 1) < n`, so `Res_{m,n}(F, G) = 0`,
-whereas the resultant of `F(X, 1)` and `G(X, 1)` at their actual degrees can miss this common
-zero. With this orientation `Res_{d,d}(X₀ᵈ, X₁ᵈ) = 1` and
-`Res_{1,1}(a X₀ + b X₁, c X₀ + e X₁) = a e - b c`.
+For binary forms $`F, G \in R[X_0, X_1]` and formal degrees $`m, n`, the resultant
+$`\operatorname{Res}_{m,n}(F, G)` is Mathlib's Sylvester resultant {name}`Polynomial.resultant`
+applied to $`f, g, m, n` of the dehomogenisations $`f = F(X, 1)` and $`g = G(X, 1)`. The formal
+degrees are part of the data. For $`F` homogeneous of degree $`m`, the coefficient of $`X_0^m` in
+$`F` is $`F(1, 0)`, and it is the coefficient of $`X^m` in $`F(X, 1)`; when it vanishes, $`F` has a
+zero at $`\infty = [1 : 0]` that $`F(X, 1)` does not see. The resultant with formal degrees $`m, n`
+keeps track of $`\infty`: if $`F` and $`G` both vanish there, then $`\deg F(X, 1) < m` and
+$`\deg G(X, 1) < n`, so $`\operatorname{Res}_{m,n}(F, G) = 0`, whereas the resultant of $`F(X, 1)`
+and $`G(X, 1)` at their actual degrees can miss this common zero. With this orientation
+$`\operatorname{Res}_{d,d}(X_0^d, X_1^d) = 1` and
+$`\operatorname{Res}_{1,1}(a X_0 + b X_1, c X_0 + e X_1) = a e - b c`.
 
-For a pair `(F₀, F₁)` of forms of degree `d` lifting a rational self-map of `ℙ¹`, the resultant
-`Res_{d,d}(F₀, F₁)` measures how far the two forms are from having a common zero. The main result
-of this file makes this precise in every commutative ring: for forms `F, G` of degrees `m, n` with
-`m + n ≥ 1` and every form `H` of degree `m + n - 1` there are forms `A, B` of degrees
-`n - 1, m - 1` with `A F + B G = Res_{m,n}(F, G) · H`; in particular this holds for
-`H = X_k ^ (m + n - 1)` for each variable `X_k`. Evaluating this certificate at a common zero
-`x` of `F` and `G` gives `Res_{m,n}(F, G) · x_k ^ (m + n - 1) = 0`, so over a ring without zero
-divisors a pair of forms of degrees `m, n` with `m + n ≥ 1` and nonzero resultant has no common
-zero besides `0`. For two forms of the same degree `d ≥ 1` with nonzero resultant over a field
-with an absolute value, upper bounds for `|A(x)|` and `|B(x)|` turn the same identity into a lower
-bound for `max(|F(x)|, |G(x)|)` by a positive multiple of `max(|x₀|, |x₁|) ^ d`, the estimate
+For a pair $`(F_0, F_1)` of forms of degree $`d` lifting a rational self-map of $`\mathbb{P}^1`, the
+resultant $`\operatorname{Res}_{d,d}(F_0, F_1)` measures how far the two forms are from having a
+common zero. The main result of this file makes this precise in every commutative ring: for forms
+$`F, G` of degrees $`m, n` with $`m + n \ge 1` and every form $`H` of degree $`m + n - 1` there are
+forms $`A, B` of degrees $`n - 1, m - 1` with $`A F + B G = \operatorname{Res}_{m,n}(F, G) \cdot H`;
+in particular this holds for $`H = X_k^{m + n - 1}` for each variable $`X_k`. Evaluating this
+certificate at a common zero $`x` of $`F` and $`G` gives
+$`\operatorname{Res}_{m,n}(F, G) \cdot x_k^{m + n - 1} = 0`, so over a ring without zero divisors a
+pair of forms of degrees $`m, n` with $`m + n \ge 1` and nonzero resultant has no common zero
+besides $`0`. For two forms of the same degree $`d \ge 1` with nonzero resultant over a field with
+an absolute value, upper bounds for $`|A(x)|` and $`|B(x)|` turn the same identity into a lower
+bound for $`\max(|F(x)|, |G(x)|)` by a positive multiple of $`\max(|x_0|, |x_1|)^d`, the estimate
 behind canonical heights and escape rates of rational maps.
 
-Over a field `K` the converse holds as well, once common zeros over an algebraically closed field
-`L ⊇ K` are allowed: if `Res_{m,n}(F, G) = 0`, then either both forms vanish at `∞ = [1 : 0]`, or
-one of them, say `F`, has `deg F(X, 1) = m`. In the second case the resultant is a nonzero multiple
-of the resultant of `F(X, 1)` and `G(X, 1)` at their actual degrees, so these polynomials are not
-coprime and have a common root `a ∈ L`, and `[a : 1]` is a common zero of `F` and `G`.
+Over a field $`K` the converse holds as well, once common zeros over an algebraically closed field
+$`L \supseteq K` are allowed: if $`\operatorname{Res}_{m,n}(F, G) = 0`, then either both forms
+vanish at $`\infty = [1 : 0]`, or one of them, say $`F`, has $`\deg F(X, 1) = m`. In the second case
+the resultant is a nonzero multiple of the resultant of $`F(X, 1)` and $`G(X, 1)` at their actual
+degrees, so these polynomials are not coprime and have a common root $`a \in L`, and $`[a : 1]` is a
+common zero of $`F` and $`G`.
 
 ## Main definitions
 
-* `MvPolynomial.binaryResultant F G m n`: the resultant `Res_{m,n}(F, G)` of two binary forms
-  with formal degrees `m` and `n`.
+* {forward}`MvPolynomial.binaryResultant` applied to $`F, G, m, n`: the resultant
+  $`\operatorname{Res}_{m,n}(F, G)` of two binary forms with formal degrees $`m` and $`n`.
 
 ## Main results
 
-* `Polynomial.binaryResultant_homogenize`: on homogenisations it is `Polynomial.resultant`.
-* `MvPolynomial.binaryResultant_zero_left_deg`, `MvPolynomial.binaryResultant_zero_right_deg`:
-  the resultant with a formal degree zero, `Res_{0,n}(F, G) = F(0, 1) ^ n` and
-  `Res_{m,0}(F, G) = G(0, 1) ^ m`.
-* `MvPolynomial.binaryResultant_smul_left`, `MvPolynomial.binaryResultant_smul_right`,
-  `MvPolynomial.binaryResultant_smul_smul`: behaviour under scaling of the forms.
-* `MvPolynomial.binaryResultant_comm`, `MvPolynomial.binaryResultant_map`: symmetry and base
-  change.
-* `MvPolynomial.binaryResultant_mul_left`, `MvPolynomial.binaryResultant_mul_right`:
-  bimultiplicativity, the formal degrees adding.
-* `MvPolynomial.binaryResultant_X_pow_X_pow`, `MvPolynomial.binaryResultant_C_mul_X_add_C_mul_X`,
-  `Polynomial.binaryResultant_toTupleMvPolynomial`: the resultant of `(X₀ᵐ, X₁ⁿ)`, of two linear
-  forms, and of the standard lift of a polynomial map.
-* `Matrix.binaryResultant_toMvPolynomial`: the resultant of the two linear forms
-  `Matrix.toMvPolynomial M 0, Matrix.toMvPolynomial M 1` given by the rows of a `2 × 2` matrix `M`
-  is `det M`.
-* `MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul`: for forms of degrees
-  `m, n` with `m + n ≥ 1` and a form `H` of degree `m + n - 1`, the certificate
-  `A F + B G = Res_{m,n}(F, G) · H`.
-* `MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow`: the case
-  `H = X_k ^ (m + n - 1)` of the certificate, for `m + n ≥ 1`.
-* `MvPolynomial.IsHomogeneous.eq_zero_of_eval_eq_zero_of_binaryResultant_ne_zero`: over a ring
-  without zero divisors, forms of degrees `m, n` with `m + n ≥ 1` and nonzero resultant have no
-  common nonzero zero.
-* `MvPolynomial.IsHomogeneous.binaryResultant_eq_zero_iff`: over a field `K`, forms of degrees
-  `m, n` with `m + n ≥ 1` have resultant zero exactly when they have a common nonzero zero over an
-  algebraically closed field containing `K`.
+* {forward}`Polynomial.binaryResultant_homogenize`: on homogenisations it is
+  {name}`Polynomial.resultant`.
+* {forward}`MvPolynomial.binaryResultant_zero_left_deg`,
+  {forward}`MvPolynomial.binaryResultant_zero_right_deg`: the resultant with a formal degree zero,
+  $`\operatorname{Res}_{0,n}(F, G) = F(0, 1)^n` and $`\operatorname{Res}_{m,0}(F, G) = G(0, 1)^m`.
+* {forward}`MvPolynomial.binaryResultant_smul_left`,
+  {forward}`MvPolynomial.binaryResultant_smul_right`,
+  {forward}`MvPolynomial.binaryResultant_smul_smul`: behaviour under scaling of the forms.
+* {forward}`MvPolynomial.binaryResultant_comm`, {forward}`MvPolynomial.binaryResultant_map`:
+  symmetry and base change.
+* {forward}`MvPolynomial.binaryResultant_mul_left`,
+  {forward}`MvPolynomial.binaryResultant_mul_right`: bimultiplicativity, the formal degrees adding.
+* {forward}`MvPolynomial.binaryResultant_X_pow_X_pow`,
+  {forward}`MvPolynomial.binaryResultant_C_mul_X_add_C_mul_X`,
+  {forward}`Polynomial.binaryResultant_toTupleMvPolynomial`: the resultant of $`(X_0^m, X_1^n)`, of
+  two linear forms, and of the standard lift of a polynomial map.
+* {forward}`Matrix.binaryResultant_toMvPolynomial`: the resultant of the two linear forms
+  {name}`Matrix.toMvPolynomial` of $`M` at $`0` and at $`1` given by the rows of a $`2 \times 2`
+  matrix $`M` is $`\det M`.
+* {forward}`MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul`: for forms of
+  degrees $`m, n` with $`m + n \ge 1` and a form $`H` of degree $`m + n - 1`, the certificate
+  $`A F + B G = \operatorname{Res}_{m,n}(F, G) \cdot H`.
+* {forward}`MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow`: the case
+  $`H = X_k^{m + n - 1}` of the certificate, for $`m + n \ge 1`.
+* {forward}`MvPolynomial.IsHomogeneous.eq_zero_of_eval_eq_zero_of_binaryResultant_ne_zero`: over a
+  ring without zero divisors, forms of degrees $`m, n` with $`m + n \ge 1` and nonzero resultant
+  have no common nonzero zero.
+* {forward}`MvPolynomial.IsHomogeneous.binaryResultant_eq_zero_iff`: over a field $`K`, forms of
+  degrees $`m, n` with $`m + n \ge 1` have resultant zero exactly when they have a common nonzero
+  zero over an algebraically closed field containing $`K`.
 
 ## References
 
-* J. Milnor, *Geometry and dynamics of quadratic rational maps*, Experiment. Math. 2 (1993),
+* J. Milnor, _Geometry and dynamics of quadratic rational maps_, Experiment. Math. 2 (1993),
   Appendix A.
-* J. H. Silverman, *Lecture Notes on Arithmetic Dynamics*, Arizona Winter School (2010),
+* J. H. Silverman, _Lecture Notes on Arithmetic Dynamics_, Arizona Winter School (2010),
   §4.1 and §6.1.
-* R. Rumely, *The minimal resultant locus*, Acta Arith. 169 (2015), §1.
+* R. Rumely, _The minimal resultant locus_, Acta Arith. 169 (2015), §1.
 -/
 
 public section
@@ -98,20 +107,22 @@ namespace MvPolynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The resultant `Res_{m,n}(F, G)` of two binary forms `F, G ∈ R[X₀, X₁]` with formal degrees
-`m` and `n`: the Sylvester resultant of the dehomogenisations `F(X, 1)` and `G(X, 1)` taken with
-formal degrees `m` and `n`. For forms homogeneous of degrees `m` and `n` it is the classical
-resultant of binary forms, normalised by `Res_{d,d}(X₀ᵈ, X₁ᵈ) = 1`. -/
+/-- The resultant $`\operatorname{Res}_{m,n}(F, G)` of two binary forms $`F, G \in R[X_0, X_1]` with
+formal degrees {lean}`m` and {lean}`n`: the Sylvester resultant of the dehomogenisations $`F(X, 1)`
+and $`G(X, 1)` taken with formal degrees {lean}`m` and {lean}`n`. For forms homogeneous of degrees
+{lean}`m` and {lean}`n` it is the classical resultant of binary forms, normalised by
+$`\operatorname{Res}_{d,d}(X_0^d, X_1^d) = 1`. -/
 noncomputable def binaryResultant (F G : MvPolynomial (Fin 2) R) (m n : ℕ) : R :=
   (aeval ![Polynomial.X, 1] F : R[X]).resultant (aeval ![Polynomial.X, 1] G) m n
 
-/-- Unfolding `MvPolynomial.binaryResultant` into Mathlib's resultant of the dehomogenisations. -/
+/-- Unfolding {name}`MvPolynomial.binaryResultant` into Mathlib's resultant of the
+dehomogenisations. -/
 theorem binaryResultant_def (F G : MvPolynomial (Fin 2) R) (m n : ℕ) :
     F.binaryResultant G m n =
       (aeval ![Polynomial.X, 1] F : R[X]).resultant (aeval ![Polynomial.X, 1] G) m n :=
   (rfl)
 
-/-- Scaling the first form by `c` scales the resultant by `c ^ n`. -/
+/-- Scaling the first form by {lean}`c` scales the resultant by $`c^n`. -/
 @[simp]
 theorem binaryResultant_smul_left (c : R) (F G : MvPolynomial (Fin 2) R) (m n : ℕ) :
     (c • F).binaryResultant G m n = c ^ n * F.binaryResultant G m n := by
@@ -119,7 +130,7 @@ theorem binaryResultant_smul_left (c : R) (F G : MvPolynomial (Fin 2) R) (m n : 
   rw [map_smul, Polynomial.smul_eq_C_mul]
   exact resultant_C_mul_left _ _ m n c
 
-/-- Scaling the second form by `c` scales the resultant by `c ^ m`. -/
+/-- Scaling the second form by {lean}`c` scales the resultant by $`c^m`. -/
 @[simp]
 theorem binaryResultant_smul_right (c : R) (F G : MvPolynomial (Fin 2) R) (m n : ℕ) :
     F.binaryResultant (c • G) m n = c ^ m * F.binaryResultant G m n := by
@@ -127,15 +138,15 @@ theorem binaryResultant_smul_right (c : R) (F G : MvPolynomial (Fin 2) R) (m n :
   rw [map_smul, Polynomial.smul_eq_C_mul]
   exact resultant_C_mul_right _ _ m n c
 
-/-- Scaling both forms by `c` scales the resultant by `c ^ (m + n)`. For the two forms of degree
-`d` of a homogeneous lift of a rational map this is `c ^ (2 d)`: two lifts that differ by a unit
-`u` of `R` have resultants differing by `u ^ (2 d)`, so the resultant of the map is defined up to
-`(Rˣ) ^ (2 d)`. -/
+/-- Scaling both forms by {lean}`c` scales the resultant by $`c^{m + n}`. For the two forms of
+degree $`d` of a homogeneous lift of a rational map this is $`c^{2 d}`: two lifts that differ by a
+unit $`u` of {lean}`R` have resultants differing by $`u^{2 d}`, so the resultant of the map is
+defined up to $`(R^x)^{2 d}`. -/
 theorem binaryResultant_smul_smul (c : R) (F G : MvPolynomial (Fin 2) R) (m n : ℕ) :
     (c • F).binaryResultant (c • G) m n = c ^ (m + n) * F.binaryResultant G m n := by
   rw [binaryResultant_smul_left, binaryResultant_smul_right, ← mul_assoc, ← pow_add, add_comm]
 
-/-- Swapping the two forms multiplies the resultant by `(-1) ^ (m n)`. -/
+/-- Swapping the two forms multiplies the resultant by $`(-1)^{m n}`. -/
 theorem binaryResultant_comm (F G : MvPolynomial (Fin 2) R) (m n : ℕ) :
     F.binaryResultant G m n = (-1) ^ (m * n) * G.binaryResultant F n m := by
   simp only [binaryResultant_def]
@@ -161,20 +172,22 @@ theorem binaryResultant_zero_right (F : MvPolynomial (Fin 2) R) {m : ℕ} (n : �
     F.binaryResultant 0 m n = 0 := by
   rw [binaryResultant_def, map_zero, resultant_zero_right, zero_pow hm, zero_mul]
 
-/-- With first formal degree zero, the resultant is `Res_{0,n}(F, G) = F(0, 1) ^ n`; in particular
-`Res_{0,0}(F, G) = 1`. -/
+/-- With first formal degree zero, the resultant is $`\operatorname{Res}_{0,n}(F, G) = F(0, 1)^n`;
+in particular $`\operatorname{Res}_{0,0}(F, G) = 1`. -/
 @[simp]
 theorem binaryResultant_zero_left_deg (F G : MvPolynomial (Fin 2) R) (n : ℕ) :
     F.binaryResultant G 0 n = eval ![0, 1] F ^ n := by
   simp only [binaryResultant_def, resultant_zero_left_deg, coeff_zero_aeval_X_one]
 
-/-- With second formal degree zero, the resultant is `Res_{m,0}(F, G) = G(0, 1) ^ m`. -/
+/-- With second formal degree zero, the resultant is $`\operatorname{Res}_{m,0}(F, G) = G(0, 1)^m`.
+-/
 @[simp]
 theorem binaryResultant_zero_right_deg (F G : MvPolynomial (Fin 2) R) (m : ℕ) :
     F.binaryResultant G m 0 = eval ![0, 1] G ^ m := by
   simp only [binaryResultant_def, resultant_zero_right_deg, coeff_zero_aeval_X_one]
 
-/-- The normalisation `Res_{m,n}(X₀ᵐ, X₁ⁿ) = 1`; in particular `Res_{d,d}(X₀ᵈ, X₁ᵈ) = 1`. -/
+/-- The normalisation $`\operatorname{Res}_{m,n}(X_0^m, X_1^n) = 1`; in particular
+$`\operatorname{Res}_{d,d}(X_0^d, X_1^d) = 1`. -/
 @[simp]
 theorem binaryResultant_X_pow_X_pow (m n : ℕ) :
     (X 0 ^ m : MvPolynomial (Fin 2) R).binaryResultant (X 1 ^ n) m n = 1 := by
@@ -183,15 +196,15 @@ theorem binaryResultant_X_pow_X_pow (m n : ℕ) :
   have h₁ : (aeval ![Polynomial.X, 1] (X 1 ^ n : MvPolynomial (Fin 2) R) : R[X]) = 1 := by simp
   rw [binaryResultant_def, h₀, h₁, resultant_one_right, coeff_X_pow_self, one_pow]
 
-/-- `Res_{n,m}(X₁ⁿ, X₀ᵐ) = (-1) ^ (m n)`, which pins down the orientation of the resultant; in
-particular `Res_{d,d}(X₁ᵈ, X₀ᵈ) = (-1) ^ (d d) = (-1) ^ d`. -/
+/-- $`\operatorname{Res}_{n,m}(X_1^n, X_0^m) = (-1)^{m n}`, which pins down the orientation of the
+resultant; in particular $`\operatorname{Res}_{d,d}(X_1^d, X_0^d) = (-1)^{d d} = (-1)^d`. -/
 @[simp]
 theorem binaryResultant_X_pow_X_pow_swap (m n : ℕ) :
     (X 1 ^ n : MvPolynomial (Fin 2) R).binaryResultant (X 0 ^ m) n m = (-1) ^ (m * n) := by
   rw [binaryResultant_comm, binaryResultant_X_pow_X_pow, mul_one, mul_comm]
 
 /-- The resultant of two linear forms is the determinant of their coefficient matrix:
-`Res_{1,1}(a X₀ + b X₁, c X₀ + e X₁) = a e - b c`. -/
+$`\operatorname{Res}_{1,1}(a X_0 + b X_1, c X_0 + e X_1) = a e - b c`. -/
 @[simp]
 theorem binaryResultant_C_mul_X_add_C_mul_X (a b c e : R) :
     (C a * X 0 + C b * X 1 : MvPolynomial (Fin 2) R).binaryResultant (C c * X 0 + C e * X 1)
@@ -202,9 +215,10 @@ theorem binaryResultant_C_mul_X_add_C_mul_X (a b c e : R) :
       Polynomial.C c * Polynomial.X + Polynomial.C e := by simp
   rw [binaryResultant_def, h₀, h₁, resultant_C_mul_X_add_C_C_mul_X_add_C]
 
-/-- **Bimultiplicativity of the resultant**, in the first form: for binary forms `F₁, F₂`
-homogeneous of degrees `m₁, m₂` and any `G`,
-`Res_{m₁+m₂,n}(F₁ F₂, G) = Res_{m₁,n}(F₁, G) · Res_{m₂,n}(F₂, G)`. -/
+/-- *Bimultiplicativity of the resultant*, in the first form: for binary forms $`F_1, F_2`
+homogeneous of degrees $`m_1, m_2` and any {lean}`G`,
+$`\operatorname{Res}_{m_1+m_2,n}(F_1 F_2, G) = \operatorname{Res}_{m_1,n}(F_1, G) \cdot \operatorname{Res}_{m_2,n}(F_2, G)`.
+-/
 theorem binaryResultant_mul_left {F₁ F₂ G : MvPolynomial (Fin 2) R} {m₁ m₂ n : ℕ}
     (hF₁ : F₁.IsHomogeneous m₁) (hF₂ : F₂.IsHomogeneous m₂) :
     (F₁ * F₂).binaryResultant G (m₁ + m₂) n =
@@ -219,9 +233,10 @@ theorem binaryResultant_mul_left {F₁ F₂ G : MvPolynomial (Fin 2) R} {m₁ m�
   exact resultant_mul_left_of_natDegree_le hF₁.natDegree_aeval_X_one_le
     hF₂.natDegree_aeval_X_one_le (isHomogeneous_homogenize _).natDegree_aeval_X_one_le
 
-/-- **Bimultiplicativity of the resultant**, in the second form: for binary forms `G₁, G₂`
-homogeneous of degrees `n₁, n₂` and any `F`,
-`Res_{m,n₁+n₂}(F, G₁ G₂) = Res_{m,n₁}(F, G₁) · Res_{m,n₂}(F, G₂)`. -/
+/-- *Bimultiplicativity of the resultant*, in the second form: for binary forms $`G_1, G_2`
+homogeneous of degrees $`n_1, n_2` and any {lean}`F`,
+$`\operatorname{Res}_{m,n_1+n_2}(F, G_1 G_2) = \operatorname{Res}_{m,n_1}(F, G_1) \cdot \operatorname{Res}_{m,n_2}(F, G_2)`.
+-/
 theorem binaryResultant_mul_right {F G₁ G₂ : MvPolynomial (Fin 2) R} {m n₁ n₂ : ℕ}
     (hG₁ : G₁.IsHomogeneous n₁) (hG₂ : G₂.IsHomogeneous n₂) :
     F.binaryResultant (G₁ * G₂) m (n₁ + n₂) =
@@ -232,10 +247,11 @@ theorem binaryResultant_mul_right {F G₁ G₂ : MvPolynomial (Fin 2) R} {m n₁
 
 namespace IsHomogeneous
 
-/-- **The resultant as a Nullstellensatz certificate.** Let `F` and `G` be binary forms over a
-commutative ring, homogeneous of degrees `m` and `n` with `m + n ≥ 1`. For every binary form `H`
-homogeneous of degree `m + n - 1` there are binary forms `A` and `B`, homogeneous of degrees
-`n - 1` and `m - 1`, with `A F + B G = Res_{m,n}(F, G) · H`. -/
+/-- *The resultant as a Nullstellensatz certificate.* Let {lean}`F` and {lean}`G` be binary forms
+over a commutative ring, homogeneous of degrees {lean}`m` and {lean}`n` with $`m + n \ge 1`. For
+every binary form {lean}`H` homogeneous of degree $`m + n - 1` there are binary forms $`A` and $`B`,
+homogeneous of degrees $`n - 1` and $`m - 1`, with
+$`A F + B G = \operatorname{Res}_{m,n}(F, G) \cdot H`. -/
 theorem exists_mul_add_mul_eq_C_binaryResultant_mul {F G H : MvPolynomial (Fin 2) R}
     {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n) (hmn : m ≠ 0 ∨ n ≠ 0)
     (hH : H.IsHomogeneous (m + n - 1)) :
@@ -263,10 +279,10 @@ theorem exists_mul_add_mul_eq_C_binaryResultant_mul {F G H : MvPolynomial (Fin 2
     homogenize_eq_of_isHomogeneous hG rfl] at h
   rw [binaryResultant_def, ← h, mul_comm _ F, mul_comm _ G]
 
-/-- **The resultant as a Nullstellensatz certificate**, for a power of a variable: for binary forms
-`F` and `G` homogeneous of degrees `m` and `n` with `m + n ≥ 1` and each variable `X_k`, there are
-binary forms `A` and `B`, homogeneous of degrees `n - 1` and `m - 1`, with
-`A F + B G = Res_{m,n}(F, G) · X_k ^ (m + n - 1)`. -/
+/-- *The resultant as a Nullstellensatz certificate*, for a power of a variable: for binary forms
+{lean}`F` and {lean}`G` homogeneous of degrees {lean}`m` and {lean}`n` with $`m + n \ge 1` and each
+variable $`X_k`, there are binary forms $`A` and $`B`, homogeneous of degrees $`n - 1` and $`m - 1`,
+with $`A F + B G = \operatorname{Res}_{m,n}(F, G) \cdot X_k^{m + n - 1}`. -/
 theorem exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow {F G : MvPolynomial (Fin 2) R}
     {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n) (hmn : m ≠ 0 ∨ n ≠ 0)
     (k : Fin 2) :
@@ -274,8 +290,9 @@ theorem exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow {F G : MvPolynomial (F
       A * F + B * G = C (F.binaryResultant G m n) * X k ^ (m + n - 1) :=
   hF.exists_mul_add_mul_eq_C_binaryResultant_mul hG hmn (isHomogeneous_X_pow k _)
 
-/-- At a common zero `x` of binary forms `F` and `G` of degrees `m` and `n` with `m + n ≥ 1`, the
-resultant satisfies `Res_{m,n}(F, G) · x_k ^ (m + n - 1) = 0` for each coordinate `x_k`. -/
+/-- At a common zero {lean}`x` of binary forms {lean}`F` and {lean}`G` of degrees {lean}`m` and
+{lean}`n` with $`m + n \ge 1`, the resultant satisfies
+$`\operatorname{Res}_{m,n}(F, G) \cdot x_k^{m + n - 1} = 0` for each coordinate $`x_k`. -/
 theorem binaryResultant_mul_pow_eq_zero_of_eval_eq_zero {F G : MvPolynomial (Fin 2) R}
     {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n) (hmn : m ≠ 0 ∨ n ≠ 0)
     {x : Fin 2 → R} (hFx : eval x F = 0) (hGx : eval x G = 0) (k : Fin 2) :
@@ -283,8 +300,9 @@ theorem binaryResultant_mul_pow_eq_zero_of_eval_eq_zero {F G : MvPolynomial (Fin
   obtain ⟨A, B, -, -, h⟩ := hF.exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow hG hmn k
   simpa [hFx, hGx] using congr(eval x $h).symm
 
-/-- Over a ring without zero divisors, binary forms of degrees `m` and `n` with `m + n ≥ 1` and
-nonzero resultant `Res_{m,n}(F, G)` have no common zero besides `0`. -/
+/-- Over a ring without zero divisors, binary forms of degrees {lean}`m` and {lean}`n` with
+$`m + n \ge 1` and nonzero resultant $`\operatorname{Res}_{m,n}(F, G)` have no common zero besides
+$`0`. -/
 theorem eq_zero_of_eval_eq_zero_of_binaryResultant_ne_zero [NoZeroDivisors R]
     {F G : MvPolynomial (Fin 2) R} {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n)
     (hmn : m ≠ 0 ∨ n ≠ 0) (hres : F.binaryResultant G m n ≠ 0) {x : Fin 2 → R}
@@ -297,9 +315,9 @@ section Field
 
 variable {K : Type*} [Field K] (L : Type*) [Field L] [IsAlgClosed L] [Algebra K L]
 
-/-- Over a field `K`, binary forms `F` and `G` homogeneous of degrees `m` and `n` whose resultant
-`Res_{m,n}(F, G)` vanishes have a common nonzero zero in `L²` for every algebraically closed field
-`L` containing `K`. -/
+/-- Over a field {lean}`K`, binary forms {lean}`F` and {lean}`G` homogeneous of degrees {lean}`m`
+and {lean}`n` whose resultant $`\operatorname{Res}_{m,n}(F, G)` vanishes have a common nonzero zero
+in $`L^2` for every algebraically closed field {lean}`L` containing {lean}`K`. -/
 theorem exists_aeval_eq_zero_of_binaryResultant_eq_zero {F G : MvPolynomial (Fin 2) K}
     {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n)
     (hres : F.binaryResultant G m n = 0) :
@@ -337,10 +355,11 @@ theorem exists_aeval_eq_zero_of_binaryResultant_eq_zero {F G : MvPolynomial (Fin
   · rw [← homogenize_eq_of_isHomogeneous hG hg_def.symm, aeval_homogenize hg _ (by simp)]
     simp [hga]
 
-/-- **The resultant vanishes exactly at a common zero.** Over a field `K`, binary forms `F` and
-`G` homogeneous of degrees `m` and `n` with `m + n ≥ 1` have resultant `Res_{m,n}(F, G) = 0` if
-and only if they have a common nonzero zero in `L²`, for any algebraically closed field `L`
-containing `K`; that is, a common zero in `ℙ¹(L)`. -/
+/-- *The resultant vanishes exactly at a common zero.* Over a field {lean}`K`, binary forms
+{lean}`F` and {lean}`G` homogeneous of degrees {lean}`m` and {lean}`n` with $`m + n \ge 1` have
+resultant $`\operatorname{Res}_{m,n}(F, G) = 0` if and only if they have a common nonzero zero in
+$`L^2`, for any algebraically closed field {lean}`L` containing {lean}`K`; that is, a common zero in
+$`\mathbb{P}^1(L)`. -/
 theorem binaryResultant_eq_zero_iff {F G : MvPolynomial (Fin 2) K} {m n : ℕ}
     (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n) (hmn : m ≠ 0 ∨ n ≠ 0) :
     F.binaryResultant G m n = 0 ↔
@@ -361,9 +380,9 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- On homogenisations, the resultant of binary forms is Mathlib's resultant of the
-polynomials. No degree bound is needed: homogenising in degree `m` keeps exactly the coefficients
-of index at most `m`, which are the ones the resultant with formal degree `m` uses. -/
+/-- On homogenisations, the resultant of binary forms is Mathlib's resultant of the polynomials. No
+degree bound is needed: homogenising in degree {lean}`m` keeps exactly the coefficients of index at
+most {lean}`m`, which are the ones the resultant with formal degree {lean}`m` uses. -/
 @[simp]
 theorem binaryResultant_homogenize (p q : R[X]) (m n : ℕ) :
     (p.homogenize m).binaryResultant (q.homogenize n) m n = p.resultant q m n := by
@@ -371,8 +390,9 @@ theorem binaryResultant_homogenize (p q : R[X]) (m n : ℕ) :
   exact resultant_congr_of_coeff_eq (fun i hi ↦ coeff_aeval_homogenize_X_one p hi)
     (fun i hi ↦ coeff_aeval_homogenize_X_one q hi)
 
-/-- The standard lift `(p.homogenize p.natDegree, X₁ ^ p.natDegree)` of a polynomial map has
-resultant `p.leadingCoeff ^ p.natDegree`. -/
+/-- The standard lift ({lean}`p.homogenize p.natDegree`,
+{lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) R) ^ p.natDegree`) of a polynomial map has resultant
+{lean}`p.leadingCoeff ^ p.natDegree`. -/
 @[simp]
 theorem binaryResultant_toTupleMvPolynomial (p : R[X]) :
     (p.toTupleMvPolynomial 0).binaryResultant (p.toTupleMvPolynomial 1) p.natDegree
@@ -388,8 +408,8 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The resultant of the linear forms `(M₀₀ X₀ + M₀₁ X₁, M₁₀ X₀ + M₁₁ X₁)` given by the rows of a
-`2 × 2` matrix `M` is `det M`. -/
+/-- The resultant of the linear forms $`(M_{00} X_0 + M_{01} X_1, M_{10} X_0 + M_{11} X_1)` given by
+the rows of a $`2 \times 2` matrix {lean}`M` is {lean}`det M`. -/
 theorem binaryResultant_toMvPolynomial (M : Matrix (Fin 2) (Fin 2) R) :
     (M.toMvPolynomial 0).binaryResultant (M.toMvPolynomial 1) 1 1 = M.det := by
   have h (i : Fin 2) : M.toMvPolynomial i =

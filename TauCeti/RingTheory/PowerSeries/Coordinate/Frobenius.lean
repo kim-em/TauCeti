@@ -10,21 +10,23 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Coefficients of the inverse of a Frobenius binomial
 
-For a commutative ring of exponential characteristic `p` and `q = p^k > 1`, the inverse series
-of `X + s X^q` has no terms outside degrees `q^m`. Its coefficient in degree `q^m` is
-`(-s)^(1 + q + ⋯ + q^(m-1))`. The coefficient results also apply to a series given directly by
-the equation `f + s f^q = X`. Comparing coefficients relates degree `q n` to degree `n` by
-the rule `c ↦ -s * c^q`. When `s^q = s`, the coefficient in degree `q^m` is `(-s)^m`.
-For `q = 1`, the equation is linear and forces all coefficients outside degree one to vanish.
+For a commutative ring of exponential characteristic $`p` and $`q = p^k > 1`, the inverse series
+of $`X + s X^q` has no terms outside degrees $`q^m`. Its coefficient in degree $`q^m` is
+$`(-s)^{1 + q + \cdots + q^{m-1}}`. The coefficient results also apply to a series given directly by
+the equation $`f + s f^q = X`. Comparing coefficients relates degree $`q n` to degree $`n` by
+the rule $`c \mapsto -s \cdot c^q`. When $`s^q = s`, the coefficient in degree $`q^m` is $`(-s)^m`.
+For $`q = 1`, the equation is linear and forces all coefficients outside degree one to vanish.
 
-In Anthropic's grh-lean (commit `72fead1`), `CMLattice.exists_formal_parameter` in
-`grh-compact/src/New/Curve/FormalParameter.lean` gives the minus-sign equation after reduction.
-The readable proof `New.CMLattice.norm_coeff_formalParam_of_eq_primeNorm_pow` in
-`grh/src/New/Derivatives/Sharpness/OneCurve.lean` uses the coefficient at prime-norm powers.
-Here coefficient comparison gives the recurrence for an arbitrary scalar.
+In Anthropic's grh-lean (commit 72fead1), the source's formal-parameter existence lemma for CM
+lattices in grh-compact/src/New/Curve/FormalParameter.lean gives the minus-sign equation after
+reduction. The readable proof the source's lemma on the norm of formal-parameter coefficients at
+prime-norm powers in grh/src/New/Derivatives/Sharpness/OneCurve.lean uses the coefficient at
+prime-norm powers. Here coefficient comparison gives the recurrence for an arbitrary scalar.
 -/
 
 public section
@@ -34,9 +36,10 @@ namespace PowerSeries
 variable {R : Type*} [CommRing R] {p : ℕ} [ExpChar R p] {k : ℕ} {s : R}
   {f : R⟦X⟧}
 
-/-- In exponential characteristic `p`, put `q = p^k`. For a solution of `f + C s * f^q = X`,
-the coefficient in degree `n` is the degree-one term of `X` minus `s * (coeff (n/q) f)^q`
-when `q ∣ n`. When `q ∤ n` the Frobenius term vanishes. -/
+/-- In exponential characteristic {lean}`p`, put $`q = p^k`. For a solution of
+$`f + C(s) \cdot f^q = X`, the coefficient in degree {lean}`n` is the degree-one term of {name}`X`
+minus $`s \cdot \operatorname{coeff}(n/q, f)^q` when $`q \mid n`. When $`q \nmid n` the Frobenius
+term vanishes. -/
 theorem coeff_of_add_C_mul_pow_eq_X
     (hf : f + C s * f ^ p ^ k = X) (n : ℕ) :
     coeff n f = (if n = 1 then 1 else 0) -
@@ -46,8 +49,9 @@ theorem coeff_of_add_C_mul_pow_eq_X
     coeff_map, coeff_expand, iterateFrobenius_def, coeff_X] at h
   exact eq_sub_of_add_eq h
 
-/-- In exponential characteristic `p`, let `q = p^k > 1`. A solution of `f + C s * f^q = X`
-has coefficient `(-s)^(1 + q + ⋯ + q^(m-1))` in degree `q^m`, with empty sum for `m = 0`. -/
+/-- In exponential characteristic {lean}`p`, let $`q = p^k > 1`. A solution of
+$`f + C(s) \cdot f^q = X` has coefficient $`(-s)^{1 + q + \cdots + q^{m-1}}` in degree $`q^m`, with
+empty sum for $`m = 0`. -/
 theorem coeff_pow_of_add_C_mul_pow_eq_X (hq : 1 < p ^ k) (hf : f + C s * f ^ p ^ k = X)
     (m : ℕ) : coeff ((p ^ k) ^ m) f = (-s) ^ (∑ i ∈ Finset.range m, (p ^ k) ^ i) := by
   induction m with
@@ -61,8 +65,9 @@ theorem coeff_pow_of_add_C_mul_pow_eq_X (hq : 1 < p ^ k) (hf : f + C s * f ^ p ^
       simp [Nat.mul_div_cancel_left _ (by omega : 0 < p ^ k), neg_mul]
     rw [hstep, ih, geom_sum_succ, pow_succ', Nat.mul_comm (p ^ k), pow_mul]
 
-/-- In exponential characteristic `p`, put `q = p^k > 1`. If `s^q = s`, a solution of
-`f + C s * f^q = X` has coefficient `(-s)^m` in degree `q^m`, giving the signs for `s = ±1`. -/
+/-- In exponential characteristic {lean}`p`, put $`q = p^k > 1`. If $`s^q = s`, a solution of
+$`f + C(s) \cdot f^q = X` has coefficient $`(-s)^m` in degree $`q^m`, giving the signs for
+$`s = \pm1`. -/
 theorem coeff_pow_of_add_C_mul_pow_eq_X_of_pow_eq_self (hq : 1 < p ^ k) (hs : s ^ p ^ k = s)
     (hf : f + C s * f ^ p ^ k = X) (m : ℕ) : coeff ((p ^ k) ^ m) f = (-s) ^ m := by
   have hneg : (-s) ^ p ^ k = -s := by
@@ -76,9 +81,10 @@ theorem coeff_pow_of_add_C_mul_pow_eq_X_of_pow_eq_self (hq : 1 < p ^ k) (hs : s 
   | zero => simp
   | succ m ih => rw [Finset.sum_range_succ, pow_add, ih, hiter, pow_succ]
 
-/-- In exponential characteristic `p`, put `q = p^k`. For a solution of `f + C s * f^q = X`,
-a coefficient outside the powers of `q` is the constant term in degree zero and vanishes in
-positive degree. When `q = 1`, this gives vanishing at every positive degree other than one. -/
+/-- In exponential characteristic {lean}`p`, put $`q = p^k`. For a solution of
+$`f + C(s) \cdot f^q = X`, a coefficient outside the powers of $`q` is the constant term in degree
+zero and vanishes in positive degree. When $`q = 1`, this gives vanishing at every positive degree
+other than one. -/
 theorem coeff_eq_ite_of_add_C_mul_pow_eq_X (hf : f + C s * f ^ p ^ k = X)
     {n : ℕ} (hn : ∀ m : ℕ, n ≠ (p ^ k) ^ m) :
     coeff n f = if n = 0 then constantCoeff f else 0 := by
@@ -121,7 +127,7 @@ namespace TauCeti.FormalCoordinate
 
 open PowerSeries
 
-/-- The inverse of a coordinate represented by `X + s X^q` satisfies the binomial equation
+/-- The inverse of a coordinate represented by $`X + s X^q` satisfies the binomial equation
 used by the coefficient formulas. -/
 theorem toPowerSeries_inv_add_C_mul_pow_eq_X {R : Type*} [CommRing R] (φ : FormalCoordinate R)
     {s : R} {q : ℕ}

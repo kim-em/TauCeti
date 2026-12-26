@@ -11,50 +11,60 @@ public import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.MvPowerSeries.Derivative
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Cubic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The addition formula on the normalized cubic
 
-Let `x, y` be power series without constant term on the cubic `y² + axy = x³ + x`, with
-`y' = 1 + 3x² - ay`: a parametrisation of the cubic near its point `(0, 0)` in which the
-invariant differential is `dz`. Then `x' = 2y + ax` as well, and the parametrisation turns the
-addition `z₀ + z₁` of parameters into **Euler's addition formula**: `y(z₀ + z₁)` is a polynomial
-in `a`, `x(z₀)`, `y(z₀)`, `x(z₁)`, `y(z₁)` and `1 / (1 - x(z₀) x(z₁))`. The coefficient ring only
-needs to be free of additive torsion.
+Let $`x, y` be power series without constant term on the cubic $`y^2 + axy = x^3 + x`, with
+$`y' = 1 + 3x^2 - ay`: a parametrisation of the cubic near its point $`(0, 0)` in which the
+invariant differential is $`dz`. Then $`x' = 2y + ax` as well, and the parametrisation turns the
+addition $`z_0 + z_1` of parameters into *Euler's addition formula*: $`y(z_0 + z_1)` is a polynomial
+in $`a`, $`x(z_0)`, $`y(z_0)`, $`x(z_1)`, $`y(z_1)` and $`1 / (1 - x(z_0) x(z_1))`. The coefficient
+ring only needs to be free of additive torsion.
 
-Since `x` is a series in `y` over any ring containing `a`
-(`RingHom.exists_map_subst_eq_of_cubic_series`), the group law is integral in `y`: `y(z₀ + z₁)`
-is a series in `y(z₀)` and `y(z₁)` with coefficients in that ring, although `y` itself need not
-have integral coefficients. This is meant for the Taylor series of the coordinates of a CM
-lattice translated to a point of order two and read in `ℂ_p`, which satisfy the cubic and the
-differential equation with `a` integral: for them it says that the group law is integral in the
-formal parameter `y`, over the ring of integers of `ℂ_p`.
+Since $`x` is a series in $`y` over any ring containing $`a`
+({name}`RingHom.exists_map_subst_eq_of_cubic_series`), the group law is integral in $`y`:
+$`y(z_0 + z_1)` is a series in $`y(z_0)` and $`y(z_1)` with coefficients in that ring, although $`y`
+itself need not have integral coefficients. This is meant for the Taylor series of the coordinates
+of a CM lattice translated to a point of order two and read in $`\mathbb{C}_p`, which satisfy the
+cubic and the differential equation with $`a` integral: for them it says that the group law is
+integral in the formal parameter $`y`, over the ring of integers of $`\mathbb{C}_p`.
 
 ## Main definitions
 
-* `TauCeti.eulerAddition a x₀ y₀ x₁ y₁ u`: Euler's formula for the `y`-coordinate of the sum of
-  `(x₀, y₀)` and `(x₁, y₁)` on `y² + axy = x³ + x` with origin `(0, 0)`, where `u` stands for
-  `1 / (1 - x₀ x₁)`.
+* {forward}`TauCeti.eulerAddition` at $`a, x_0, y_0, x_1, y_1, u`: Euler's formula for the
+  $`y`-coordinate of the sum of $`(x_0, y_0)` and $`(x_1, y_1)` on $`y^2 + axy = x^3 + x` with
+  origin $`(0, 0)`, where $`u` stands for $`1 / (1 - x_0 x_1)`.
 
 ## Main results
 
-* `Derivation.apply_eulerAddition_eq_zero`: Euler's formula is killed by a derivation that moves
-  the two points in opposite directions along the invariant vector field.
-* `TauCeti.subst_add_eq_eulerAddition_of_cubic_series`: `y(z₀ + z₁)` is Euler's formula at
-  `(x(z₀), y(z₀))` and `(x(z₁), y(z₁))`.
-* `RingHom.exists_map_subst_eq_subst_add_of_cubic_series`: `y(z₀ + z₁) = G(y(z₀), y(z₁))` for a
-  series `G` in two variables over the ring containing `a`.
-* `TauCeti.subst_add_mem_substSubring_of_cubic_series`: the same as membership of `y(z₀ + z₁)` in
-  the subring `𝒪⟦y(z₀), y(z₁)⟧` (`MvPowerSeries.substSubring`) for a subring `𝒪` containing `a`.
+* {forward}`Derivation.apply_eulerAddition_eq_zero`: Euler's formula is killed by a derivation that
+  moves the two points in opposite directions along the invariant vector field.
+* {forward}`TauCeti.subst_add_eq_eulerAddition_of_cubic_series`: $`y(z_0 + z_1)` is Euler's formula
+  at $`(x(z_0), y(z_0))` and $`(x(z_1), y(z_1))`.
+* {forward}`RingHom.exists_map_subst_eq_subst_add_of_cubic_series`:
+  $`y(z_0 + z_1) = G(y(z_0), y(z_1))` for a series $`G` in two variables over the ring containing
+  $`a`.
+* {forward}`TauCeti.subst_add_mem_substSubring_of_cubic_series`: the same as membership of
+  $`y(z_0 + z_1)` in the subring $`\mathcal{O}[[y(z_0), y(z_1)]]`
+  ({name}`MvPowerSeries.substSubring`) for a subring $`\mathcal{O}` containing $`a`.
 
 ## Implementation notes
 
-The formula and the proof of the addition formula follow `New.eulerAddition`,
-`New.derivation_eulerAddition` and `New.CMLattice.translatedY_add_mem_multiSeriesRing` in
-`grh/src/Lib/CM/Integrality/LogTheta.lean` of
+The formula and the proof of the addition formula follow the source's definition of Euler's addition
+formula, the source's lemma that a derivation kills Euler's formula and
+[New.CMLattice.translatedY\_add\_mem\_multiSeriesRing][LogTheta-645] in
+[grh/src/Lib/CM/Integrality/LogTheta.lean][LogTheta] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC), which
-proves the integrality for the coordinates of a CM lattice over `ℂ_p`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC), which proves the integrality for the coordinates of a CM lattice over $`\mathbb{C}_p`.
+
+[LogTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/LogTheta.lean
+[LogTheta-645]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/LogTheta.lean#L645
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -65,15 +75,16 @@ section EulerAddition
 
 variable {A : Type*} [CommRing A]
 
-/-- **Euler's addition formula** for the `y`-coordinate of the sum of the points `(x₀, y₀)` and
-`(x₁, y₁)` on the cubic `y² + axy = x³ + x` with origin `(0, 0)`, where `u` stands for
-`1 / (1 - x₀ x₁)`. The factor `1 + x₀ x₁ u` is then `u`; written with it, the value at
-`x₀ = y₀ = 0` is `y₁` for every `u` (`TauCeti.eulerAddition_zero_zero_left`). -/
+/-- *Euler's addition formula* for the $`y`-coordinate of the sum of the points $`(x_0, y_0)` and
+$`(x_1, y_1)` on the cubic $`y^2 + axy = x^3 + x` with origin $`(0, 0)`, where {lean}`u` stands for
+$`1 / (1 - x_0 x_1)`. The factor $`1 + x_0 x_1 u` is then {lean}`u`; written with it, the value at
+$`x_0 = y_0 = 0` is {lean}`y₁` for every {lean}`u`
+({forward}`TauCeti.eulerAddition_zero_zero_left`). -/
 def eulerAddition (a x₀ y₀ x₁ y₁ u : A) : A :=
   (1 + x₀ * x₁ * u) ^ 2 * ((1 + x₀ * x₁) * (y₀ + y₁) - a * (y₀ * y₁)) +
     u ^ 3 * ((3 + x₀ * x₁) * (x₀ + x₁) + a ^ 2 * (x₀ * x₁)) * (x₀ * y₁ + x₁ * y₀ + a * (x₀ * x₁))
 
-/-- The defining formula of `TauCeti.eulerAddition`. -/
+/-- The defining formula of {name}`TauCeti.eulerAddition`. -/
 theorem eulerAddition_def (a x₀ y₀ x₁ y₁ u : A) :
     eulerAddition a x₀ y₀ x₁ y₁ u =
       (1 + x₀ * x₁ * u) ^ 2 * ((1 + x₀ * x₁) * (y₀ + y₁) - a * (y₀ * y₁)) +
@@ -88,12 +99,12 @@ theorem map_eulerAddition {B F : Type*} [CommRing B] [FunLike F A B] [RingHomCla
       eulerAddition (f a) (f x₀) (f y₀) (f x₁) (f y₁) (f u) := by
   simp only [eulerAddition_def, map_add, map_sub, map_mul, map_pow, map_one, map_ofNat]
 
-/-- The origin `(0, 0)` is a left identity for Euler's formula. -/
+/-- The origin $`(0, 0)` is a left identity for Euler's formula. -/
 @[simp]
 theorem eulerAddition_zero_zero_left (a x₁ y₁ u : A) : eulerAddition a 0 0 x₁ y₁ u = y₁ := by
   simp [eulerAddition_def]
 
-/-- The origin `(0, 0)` is a right identity for Euler's formula. -/
+/-- The origin $`(0, 0)` is a right identity for Euler's formula. -/
 @[simp]
 theorem eulerAddition_zero_zero_right (a x₀ y₀ u : A) : eulerAddition a x₀ y₀ 0 0 u = y₀ := by
   simp [eulerAddition_def]
@@ -102,10 +113,10 @@ end EulerAddition
 
 end TauCeti
 
-/-- Euler's formula is constant when the two points move on the cubic `y² + axy = x³ + x` in
-opposite directions along the invariant vector field `x' = 2y + ax`, `y' = 1 + 3x² - ay`: a
-derivation `D` with `D a = 0` that acts in this way on two points of the cubic kills Euler's
-formula, if `u (1 - x₀ x₁) = 1`. -/
+/-- Euler's formula is constant when the two points move on the cubic $`y^2 + axy = x^3 + x` in
+opposite directions along the invariant vector field $`x' = 2y + ax`, $`y' = 1 + 3x^2 - ay`: a
+derivation {lean}`D` with {lean}`D a = 0` that acts in this way on two points of the cubic kills
+Euler's formula, if {lean}`u * (1 - x₀ * x₁) = 1`. -/
 theorem Derivation.apply_eulerAddition_eq_zero {R A : Type*} [CommSemiring R] [CommRing A]
     [Algebra R A] (D : Derivation R A A) {a x₀ y₀ x₁ y₁ u : A}
     (h₀ : y₀ ^ 2 + a * x₀ * y₀ = x₀ ^ 3 + x₀) (h₁ : y₁ ^ 2 + a * x₁ * y₁ = x₁ ^ 3 + x₁)
@@ -133,8 +144,9 @@ section AdditionFormula
 
 variable {a : R} {x y : R⟦X⟧}
 
-/-- Substituting `X i` for the variable carries the series `2y + ax` and `1 + 3x² - ay` of the
-invariant vector field, and the equation of the cubic, to two variables. -/
+/-- Substituting {lean}`(MvPowerSeries.X i : MvPowerSeries (Fin 2) R)` for the variable carries the
+series $`2y + ax` and $`1 + 3x^2 - ay` of the invariant vector field, and the equation of the cubic,
+to two variables. -/
 private theorem subst_X_of_cubic_series (h : y ^ 2 + C a * x * y = x ^ 3 + x) (i : Fin 2) :
     (2 * y + C a * x).subst (MvPowerSeries.X i : MvPowerSeries (Fin 2) R) =
         2 * y.subst (MvPowerSeries.X i) + MvPowerSeries.C a * x.subst (MvPowerSeries.X i) ∧
@@ -153,8 +165,9 @@ private theorem subst_X_of_cubic_series (h : y ^ 2 + C a * x * y = x ^ 3 + x) (i
   · simp [← coe_substAlgHom hX, map_ofNat, hC]
   · simpa [← coe_substAlgHom hX, hC] using congrArg (substAlgHom hX) h
 
-/-- The derivation `∂₀ - ∂₁` kills Euler's formula at `(x(z₀), y(z₀))` and `(x(z₁), y(z₁))`:
-it moves the two points in opposite directions along the invariant vector field. -/
+/-- The derivation $`\partial_0 - \partial_1` kills Euler's formula at $`(x(z_0), y(z_0))` and
+$`(x(z_1), y(z_1))`: it moves the two points in opposite directions along the invariant vector
+field. -/
 private theorem pderiv_sub_pderiv_eulerAddition_of_cubic_series (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (h : y ^ 2 + C a * x * y = x ^ 3 + x)
     (hd : derivative y = 1 + 3 * x ^ 2 - C a * y) {u : MvPowerSeries (Fin 2) R}
@@ -178,7 +191,7 @@ private theorem pderiv_sub_pderiv_eulerAddition_of_cubic_series (hx : constantCo
   exact D.apply_eulerAddition_eq_zero h₀' h₁' hu (by simp [hD])
     (by rw [h₀, hdx, hx₀]) (by rw [h₀, hd, hy₀]) (by rw [h₁, hdx, hx₁]) (by rw [h₁, hd, hy₁])
 
-/-- At `z₀ = 0` Euler's formula at `(x(z₀), y(z₀))` and `(x(z₁), y(z₁))` is `y(z₁)`. -/
+/-- At $`z_0 = 0` Euler's formula at $`(x(z_0), y(z_0))` and $`(x(z_1), y(z_1))` is $`y(z_1)`. -/
 private theorem subst_update_zero_eulerAddition (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (u : MvPowerSeries (Fin 2) R) :
     MvPowerSeries.subst (Function.update (MvPowerSeries.X : Fin 2 → MvPowerSeries (Fin 2) R) 0 0)
@@ -192,10 +205,10 @@ private theorem subst_update_zero_eulerAddition (hx : constantCoeff x = 0)
     MvPowerSeries.subst_C]
   simp [subst_zero_of_constantCoeff_zero hx, subst_zero_of_constantCoeff_zero hy]
 
-/-- **The addition formula on the cubic.** Let `x, y` be series without constant term on the
-cubic `y² + axy = x³ + x` with `y' = 1 + 3x² - ay`, over a ring without additive torsion. Then
-`y(z₀ + z₁)` is Euler's formula at the points `(x(z₀), y(z₀))` and `(x(z₁), y(z₁))`, for the
-inverse `u` of `1 - x(z₀) x(z₁)`. -/
+/-- *The addition formula on the cubic.* Let $`x, y` be series without constant term on the cubic
+$`y^2 + axy = x^3 + x` with $`y' = 1 + 3x^2 - ay`, over a ring without additive torsion. Then
+$`y(z_0 + z_1)` is Euler's formula at the points $`(x(z_0), y(z_0))` and $`(x(z_1), y(z_1))`, for
+the inverse {lean}`u` of $`1 - x(z_0) x(z_1)`. -/
 theorem subst_add_eq_eulerAddition_of_cubic_series [IsAddTorsionFree R]
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0) (h : y ^ 2 + C a * x * y = x ^ 3 + x)
     (hd : derivative y = 1 + 3 * x ^ 2 - C a * y) {u : MvPowerSeries (Fin 2) R}
@@ -219,10 +232,11 @@ theorem subst_add_eq_eulerAddition_of_cubic_series [IsAddTorsionFree R]
 
 end AdditionFormula
 
-/-- **The group law of the cubic is integral in `y`.** Let `φ : R →+* S` with `S` without
-additive torsion, and let `x, y` be series over `S` without constant term on the cubic
-`y² + φ(a)xy = x³ + x` with `y' = 1 + 3x² - φ(a)y`. Then `y(z₀ + z₁) = G(y(z₀), y(z₁))` for a
-series `G` in two variables over `R`, although `y` itself need not have coefficients in `R`. -/
+/-- *The group law of the cubic is integral in {lean}`y`.* Let {lean}`φ : R →+* S` with {lean}`S`
+without additive torsion, and let $`x, y` be series over {lean}`S` without constant term on the
+cubic $`y^2 + \varphi(a)xy = x^3 + x` with $`y' = 1 + 3x^2 - \varphi(a)y`. Then
+$`y(z_0 + z_1) = G(y(z_0), y(z_1))` for a series $`G` in two variables over {lean}`R`, although
+{lean}`y` itself need not have coefficients in {lean}`R`. -/
 theorem _root_.RingHom.exists_map_subst_eq_subst_add_of_cubic_series {S : Type*} [CommRing S]
     [IsAddTorsionFree S] (φ : R →+* S) (a : R) {x y : S⟦X⟧} (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (h : y ^ 2 + C (φ a) * x * y = x ^ 3 + x)
@@ -264,14 +278,22 @@ theorem _root_.RingHom.exists_map_subst_eq_subst_add_of_cubic_series {S : Type*}
   -- `Φ` maps `U⁻¹ * (1 - f(z₀) f(z₁)) = 1` to the condition on `u`
   · simpa [hU, hΦf] using congrArg Φ U.inv_mul
 
-/-- **The group law of the cubic is integral in `y`**, as a membership: let `𝒪` be a subring of
-`S` containing `a`, with `S` without additive torsion, and let `x, y` be series over `S` without
-constant term on the cubic `y² + axy = x³ + x` with `y' = 1 + 3x² - ay`. Then `y(z₀ + z₁)` lies in
-the subring `𝒪⟦y(z₀), y(z₁)⟧` of series in `y(z₀)` and `y(z₁)` with coefficients in `𝒪`.
+/-- *The group law of the cubic is integral in {lean}`y`*, as a membership: let {lean}`𝒪` be a
+subring of {lean}`S` containing {lean}`a`, with {lean}`S` without additive torsion, and let $`x, y`
+be series over {lean}`S` without constant term on the cubic $`y^2 + axy = x^3 + x` with
+$`y' = 1 + 3x^2 - ay`. Then $`y(z_0 + z_1)` lies in the subring $`\mathcal{O}[[y(z_0), y(z_1)]]` of
+series in $`y(z_0)` and $`y(z_1)` with coefficients in {lean}`𝒪`.
 
-Ported from `New.CMLattice.translatedY_add_mem_multiSeriesRing` in
-`src/Lib/CM/Integrality/LogTheta.lean` of https://github.com/leanprover-community/riemann-hypothesis
-at `bc0e48a9c6`, stated there for the coordinates of a CM lattice over `ℂ_p`. -/
+Ported from [New.CMLattice.translatedY\_add\_mem\_multiSeriesRing][LogTheta-581] in
+[src/Lib/CM/Integrality/LogTheta.lean][LogTheta] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a], stated there for the coordinates of a CM lattice over
+$`\mathbb{C}_p`.
+
+[LogTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/CM/Integrality/LogTheta.lean
+[LogTheta-581]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/CM/Integrality/LogTheta.lean#L581
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+-/
 theorem subst_add_mem_substSubring_of_cubic_series {S : Type*} [CommRing S] [IsAddTorsionFree S]
     {𝒪 : Subring S} {a : S} (ha : a ∈ 𝒪) {x y : S⟦X⟧} (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (h : y ^ 2 + C a * x * y = x ^ 3 + x)

@@ -11,24 +11,26 @@ public import TauCeti.LinearAlgebra.End.Centralizer.Basic
 public import TauCeti.LinearAlgebra.Pi
 import TauCeti.Algebra.BigOperators.Finset.LayerCake
 
+set_option doc.verso true
+
 /-!
 # Centralizer dimensions of sums of nilpotent blocks
 
-Let `A = K[X]/(X^n)`, with `x` the class of `X`. On the cyclic module `A/(x^i)`,
-for `i ≤ n`, multiplication by `x` is a nilpotent Jordan block of size `i`.
-The endomorphisms commuting with `x` on a finite sum of these modules have dimension
-`∑ i, ∑ j, min (len i) (len j)`, equivalently the sum of squared column lengths.
-This is the blockwise centralizer calculation used in the dimension formula for nilpotent
-orbits. The kernels of powers of the action have dimension `∑ i, min k (len i)`,
-which identifies column lengths with successive kernel-dimension increases. Zero-length
-blocks and empty sums are allowed.
+Let $`A = K[X]/(X^n)`, with $`x` the class of $`X`. On the cyclic module $`A/(x^i)`, for $`i \le n`,
+multiplication by $`x` is a nilpotent Jordan block of size $`i`. The endomorphisms commuting with
+$`x` on a finite sum of these modules have dimension
+$`\sum_i \sum_j \min(\operatorname{len}(i), \operatorname{len}(j))`, equivalently the sum of squared
+column lengths. This is the blockwise centralizer calculation used in the dimension formula for
+nilpotent orbits. The kernels of powers of the action have dimension
+$`\sum_i \min(k, \operatorname{len}(i))`, which identifies column lengths with successive
+kernel-dimension increases. Zero-length blocks and empty sums are allowed.
 
 The cyclic modules are the existing right-module quotients, with the action written using
-`Aᵐᵒᵖ`. No choice of a Jordan-chain basis for an arbitrary endomorphism is needed here.
+$`A^{mop}`. No choice of a Jordan-chain basis for an arbitrary endomorphism is needed here.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §6.1: centralizer dimensions from homomorphisms between Jordan blocks.
 -/
 
@@ -40,9 +42,9 @@ open Polynomial MulOpposite CategoryTheory
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- The space of `Aᵐᵒᵖ`-linear endomorphisms of a sum of nilpotent cyclic blocks,
-where `A = K[X]/(X^n)`, has dimension the sum of the pairwise minima of their lengths.
-These are precisely the endomorphisms commuting with the action of `x`. -/
+/-- The space of $`A^{mop}`-linear endomorphisms of a sum of nilpotent cyclic blocks,
+where $`A = K[X]/(X^n)`, has dimension the sum of the pairwise minima of their lengths.
+These are precisely the endomorphisms commuting with the action of $`x`. -/
 theorem finrank_end_pi_cyclic_root_pow {ι : Type*} [Fintype ι] (len : ι → ℕ)
     (hlen : ∀ i, len i ≤ n) :
     Module.finrank K (Module.End (AdjoinRoot (X ^ n : K[X]))ᵐᵒᵖ
@@ -63,7 +65,7 @@ theorem finrank_end_pi_cyclic_root_pow {ι : Type*} [Fintype ι] (len : ι → �
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     (e i j).finrank_eq.symm.trans (FGModuleCat.finrank_cyclicModule_hom_root_pow (hlen j))
 
-/-- On a finite product of nilpotent cyclic blocks, the kernel of the `k`th power
+/-- On a finite product of nilpotent cyclic blocks, the kernel of the {lean}`k`th power
 of the root action has dimension the sum of the truncated block lengths. -/
 theorem finrank_ker_smul_pi_cyclic_root_pow {ι : Type*} [Fintype ι] (len : ι → ℕ)
     (hlen : ∀ i, len i ≤ n) (k : ℕ) :
@@ -112,8 +114,8 @@ theorem finrank_centralizer_pi_cyclic_root_pow {ι : Type*} [Fintype ι] (len : 
   exact finrank_end_pi_cyclic_root_pow len hlen
 
 /-- The dimension of the centralizer of a sum of nilpotent cyclic blocks is the sum
-of the squared column lengths of its block partition. Here column `k` consists of the
-blocks whose length exceeds `k`; no ordering of the blocks is required. -/
+of the squared column lengths of its block partition. Here column $`k` consists of the
+blocks whose length exceeds $`k`; no ordering of the blocks is required. -/
 theorem finrank_centralizer_pi_cyclic_root_pow_eq_sum_sq {ι : Type*} [Fintype ι]
     (len : ι → ℕ) (hlen : ∀ i, len i ≤ n) :
     Module.finrank K (Subalgebra.centralizer K

@@ -14,9 +14,9 @@ set_option doc.verso true
 /-!
 # Eulerian polynomials
 
-The shifted Eulerian polynomials $`P_m(X; c)` $`=` {forward_lean}`TauCeti.shiftedEulerianPolynomial c m` over any
-commutative ring $`R` satisfy $`P_0(X; c) = 1`,
-$`P_{m+1}(X; c) = (c(1 - X) + (m + 1) X) P_m + X(1 - X) P_m'`, $`P_m(0; c) = c^m`,
+The shifted Eulerian polynomials $`P_m(X; c)` $`=`
+{forward_lean}`TauCeti.shiftedEulerianPolynomial c m` over any commutative ring $`R` satisfy
+$`P_0(X; c) = 1`, $`P_{m+1}(X; c) = (c(1 - X) + (m + 1) X) P_m + X(1 - X) P_m'`, $`P_m(0; c) = c^m`,
 $`P_m(1; c) = m!`, and give the rational numerators of nonpositive-integer Lerch transcendents
 $`\Phi(z, -m, c) = P_m(z; c) / (1 - z)^{m+1}`.
 
@@ -54,7 +54,8 @@ noncomputable def shiftedEulerianPolynomial {R : Type*} [CommRing R] (c : R) : â
 theorem shiftedEulerianPolynomial_zero {R : Type*} [CommRing R] (c : R) :
     shiftedEulerianPolynomial c 0 = 1 := by rfl
 
-/-- Differential recurrence for {lean}`shiftedEulerianPolynomial c (m + 1)` induced by $`X \partial_X + c`.
+/-- Differential recurrence for {lean}`shiftedEulerianPolynomial c (m + 1)` induced by
+$`X \partial_X + c`.
 -/
 theorem shiftedEulerianPolynomial_succ {R : Type*} [CommRing R] (c : R) (m : â„•) :
     shiftedEulerianPolynomial c (m + 1) =

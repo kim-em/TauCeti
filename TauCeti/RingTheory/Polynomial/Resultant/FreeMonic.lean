@@ -12,45 +12,49 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Discriminant
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 
 import TauCeti.LinearAlgebra.Matrix.LeibnizPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of the generic monic polynomial
 
-Mathlib's `Polynomial.freeMonic R n` is the generic monic polynomial
-`Xⁿ + cₙ₋₁ Xⁿ⁻¹ + ⋯ + c₀` of degree `n` over `R[c₀, …, cₙ₋₁]`. Substituting for `cᵢ` the elementary
-symmetric polynomial `eₙ₋ᵢ` of `n` new variables turns it into `∏ j, (X + X j)`
-(`Polynomial.map_aeval_esymm_freeMonic`), whose discriminant is the square of the Vandermonde
-product of the variables. By the fundamental theorem of symmetric polynomials this substitution
-is an isomorphism onto the symmetric polynomials, and there the squared Vandermonde product is
-prime (`MvPolynomial.prime_vandermonde_sq`). Hence, over a domain in which `2 ≠ 0`, the
-discriminant of the generic monic polynomial of degree `n ≥ 2` is prime
-(`Polynomial.prime_discr_freeMonic`).
+Mathlib's {name}`Polynomial.freeMonic` applied to $`R` and $`n` is the generic monic polynomial
+$`X^n + c_{n-1} X^{n-1} + \cdots + c_0` of degree $`n` over $`R[c_0, \ldots, c_{n-1}]`. Substituting
+for $`c_i` the elementary symmetric polynomial $`e_{n-i}` of $`n` new variables turns it into
+$`\prod_j (X + X_j)` ({forward}`Polynomial.map_aeval_esymm_freeMonic`), whose discriminant is the
+square of the Vandermonde product of the variables. By the fundamental theorem of symmetric
+polynomials this substitution is an isomorphism onto the symmetric polynomials, and there the
+squared Vandermonde product is prime ({name}`MvPolynomial.prime_vandermonde_sq`). Hence, over a
+domain in which $`2 \ne 0`, the discriminant of the generic monic polynomial of degree $`n \ge 2` is
+prime ({forward}`Polynomial.prime_discr_freeMonic`).
 
-The hypotheses are needed: for `n ≤ 1` the discriminant is `1`, a unit; in characteristic `2` the
-discriminant `c₁ ^ 2 - 4 c₀` of `X ^ 2 + c₁ X + c₀` is the square `c₁ ^ 2`.
+The hypotheses are needed: for $`n \le 1` the discriminant is $`1`, a unit; in characteristic $`2`
+the discriminant $`c_1^2 - 4 c_0` of $`X^2 + c_1 X + c_0` is the square $`c_1^2`.
 
-The even and odd parts of the Vandermonde determinant also show that the discriminant of
-every monic polynomial is a square modulo four. This uses Stickelberger's argument as
-formalized in `TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger`: the permanent and
+The even and odd parts of the Vandermonde determinant also show that the discriminant of every monic
+polynomial is a square modulo four. This uses Stickelberger's argument as formalized in
+{module -checked}`TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger`: the permanent and
 the product of the two parts descend to the coefficients via Mathlib's
-`MvPolynomial.esymmAlgEquiv`.
+{name}`MvPolynomial.esymmAlgEquiv`.
 
 ## Main definitions
 
-* `Polynomial.freeMonicSymmetricEquiv R n`: substituting `eₙ₋ᵢ` for `cᵢ` is an isomorphism from
-  `R[c₀, …, cₙ₋₁]` onto the symmetric polynomials.
+* {forward}`Polynomial.freeMonicSymmetricEquiv` applied to $`R` and $`n`: substituting $`e_{n-i}`
+  for $`c_i` is an isomorphism from $`R[c_0, \ldots, c_{n-1}]` onto the symmetric polynomials.
 
 ## Main results
 
-* `Polynomial.map_aeval_coeff_freeMonic`: the free monic polynomial specializes to every monic
-  polynomial `p` of degree `n` at `cᵢ = p.coeff i`.
-* `Polynomial.map_aeval_esymm_freeMonic`: the free monic polynomial specializes to
-  `∏ j, (X + X j)` at `cᵢ = eₙ₋ᵢ`.
-* `Polynomial.coe_freeMonicSymmetricEquiv_discr`: at `cᵢ = eₙ₋ᵢ` the discriminant of the free
-  monic polynomial is the square of the Vandermonde determinant.
-* `Polynomial.prime_discr_freeMonic`: the discriminant of the free monic polynomial is prime.
-* `Polynomial.Monic.exists_discr_eq_sq_sub_four_mul`: the discriminant of a monic polynomial
-  is a square modulo four.
+* {forward}`Polynomial.map_aeval_coeff_freeMonic`: the free monic polynomial specializes to every
+  monic polynomial $`p` of degree $`n` at $`c_i = \operatorname{coeff}(p, i)`.
+* {forward}`Polynomial.map_aeval_esymm_freeMonic`: the free monic polynomial specializes to
+  $`\prod_j (X + X_j)` at $`c_i = e_{n-i}`.
+* {forward}`Polynomial.coe_freeMonicSymmetricEquiv_discr`: at $`c_i = e_{n-i}` the discriminant of
+  the free monic polynomial is the square of the Vandermonde determinant.
+* {forward}`Polynomial.prime_discr_freeMonic`: the discriminant of the free monic polynomial is
+  prime.
+* {forward}`Polynomial.Monic.exists_discr_eq_sq_sub_four_mul`: the discriminant of a monic
+  polynomial is a square modulo four.
 
 -/
 
@@ -62,8 +66,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The free monic polynomial of degree `n` specializes to every monic polynomial `p` of degree
-`n`, at `cᵢ = p.coeff i`. -/
+/-- The free monic polynomial of degree {lean}`n` specializes to every monic polynomial {lean}`p` of
+degree {lean}`n`, at $`c_i = \operatorname{coeff}(p, i)`. -/
 theorem map_aeval_coeff_freeMonic {S : Type*} [CommRing S] [Algebra R S] {n : ℕ} {p : S[X]}
     (hp : p.Monic) (hdeg : p.natDegree = n) :
     (freeMonic R n).map (MvPolynomial.aeval fun i : Fin n ↦ p.coeff i).toRingHom = p := by
@@ -74,9 +78,9 @@ theorem map_aeval_coeff_freeMonic {S : Type*} [CommRing S] [Algebra R S] {n : �
   · rw [map_one, hin, ← hdeg, hp.coeff_natDegree]
   · rw [map_zero, coeff_eq_zero_of_natDegree_lt (by lia)]
 
-/-- **Vieta's formulas for the free monic polynomial.** Substituting the elementary symmetric
-polynomial `eₙ₋ᵢ` of `n` variables for the coefficient `cᵢ` of `Xⁱ` in the free monic polynomial
-of degree `n` gives `∏ j, (X + X j)`. -/
+/-- *Vieta's formulas for the free monic polynomial.* Substituting the elementary symmetric
+polynomial $`e_{n-i}` of {lean}`n` variables for the coefficient $`c_i` of $`X^i` in the free monic
+polynomial of degree {lean}`n` gives $`\prod_j (X + X_j)`. -/
 theorem map_aeval_esymm_freeMonic (n : ℕ) :
     (freeMonic R n).map (MvPolynomial.aeval fun i : Fin n ↦ esymm (Fin n) R (n - i)).toRingHom =
       ∏ j : Fin n, (X + C (MvPolynomial.X j)) := by
@@ -89,16 +93,16 @@ theorem map_aeval_esymm_freeMonic (n : ℕ) :
   ext i : 1
   rw [prod_X_add_C_coeff _ _ _ (by simp [i.isLt.le]), Fintype.card_fin]
 
-/-- **The coefficients of the free monic polynomial as symmetric polynomials.** Substituting the
-elementary symmetric polynomial `eₙ₋ᵢ` for the coefficient `cᵢ` of the free monic polynomial of
-degree `n` is an isomorphism from `R[c₀, …, cₙ₋₁]` onto the symmetric polynomials in `n`
-variables: the fundamental theorem of symmetric polynomials, `MvPolynomial.esymmAlgEquiv`, with
-the variables reversed. -/
+/-- *The coefficients of the free monic polynomial as symmetric polynomials.* Substituting the
+elementary symmetric polynomial $`e_{n-i}` for the coefficient $`c_i` of the free monic polynomial
+of degree {lean}`n` is an isomorphism from $`R[c_0, \ldots, c_{n-1}]` onto the symmetric polynomials
+in {lean}`n` variables: the fundamental theorem of symmetric polynomials,
+{name}`MvPolynomial.esymmAlgEquiv`, with the variables reversed. -/
 noncomputable def freeMonicSymmetricEquiv (R : Type*) [CommRing R] (n : ℕ) :
     MvPolynomial (Fin n) R ≃ₐ[R] symmetricSubalgebra (Fin n) R :=
   (renameEquiv R Fin.revPerm).trans (esymmAlgEquiv (Fin n) R (Fintype.card_fin n))
 
-/-- The isomorphism `Polynomial.freeMonicSymmetricEquiv` substitutes `eₙ₋ᵢ` for `cᵢ`. -/
+/-- The isomorphism {name}`Polynomial.freeMonicSymmetricEquiv` substitutes $`e_{n-i}` for $`c_i`. -/
 @[simp]
 theorem coe_freeMonicSymmetricEquiv_apply {n : ℕ} (p : MvPolynomial (Fin n) R) :
     (freeMonicSymmetricEquiv R n p : MvPolynomial (Fin n) R) =
@@ -115,9 +119,9 @@ theorem coe_freeMonicSymmetricEquiv_apply {n : ℕ} (p : MvPolynomial (Fin n) R)
   simpa only [AlgHom.comp_apply, Subalgebra.coe_val, AlgEquiv.coe_toAlgHom]
     using DFunLike.congr_fun he p
 
-/-- Under `Polynomial.freeMonicSymmetricEquiv`, the discriminant of the free monic polynomial
-corresponds to the square of the Vandermonde determinant of the variables: substituting `eₙ₋ᵢ`
-for `cᵢ` turns the free monic polynomial into `∏ j, (X + X j)`. -/
+/-- Under {name}`Polynomial.freeMonicSymmetricEquiv`, the discriminant of the free monic polynomial
+corresponds to the square of the Vandermonde determinant of the variables: substituting $`e_{n-i}`
+for $`c_i` turns the free monic polynomial into $`\prod_j (X + X_j)`. -/
 theorem coe_freeMonicSymmetricEquiv_discr (R : Type*) [CommRing R] (n : ℕ) :
     (freeMonicSymmetricEquiv R n (freeMonic R n).discr : MvPolynomial (Fin n) R) =
       (Matrix.vandermonde (MvPolynomial.X (R := R) (σ := Fin n))).det ^ 2 := by
@@ -134,9 +138,9 @@ theorem coe_freeMonicSymmetricEquiv_discr (R : Type*) [CommRing R] (n : ℕ) :
   rw [hprod, discr_prod_X_sub_C_eq_sq, Matrix.det_vandermonde]
   simp only [neg_sub_neg]
 
-/-- **The generic discriminant is prime.** Over a domain in which `2 ≠ 0`, the discriminant of the
-free monic polynomial `Xⁿ + cₙ₋₁ Xⁿ⁻¹ + ⋯ + c₀` of degree `n ≥ 2` is a prime element of
-`R[c₀, …, cₙ₋₁]`. -/
+/-- *The generic discriminant is prime.* Over a domain in which $`2 \ne 0`, the discriminant of the
+free monic polynomial $`X^n + c_{n-1} X^{n-1} + \cdots + c_0` of degree $`n \ge 2` is a prime
+element of $`R[c_0, \ldots, c_{n-1}]`. -/
 theorem prime_discr_freeMonic [IsDomain R] (h2 : (2 : R) ≠ 0) {n : ℕ} (hn : 2 ≤ n) :
     Prime (freeMonic R n).discr := by
   rw [← MulEquiv.prime_iff (freeMonicSymmetricEquiv R n)]

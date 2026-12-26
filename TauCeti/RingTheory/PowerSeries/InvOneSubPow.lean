@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.PowerSeries.WellKnown
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficients of `(1 - X)⁻ᵈ`
+# The coefficients of $`(1 - X)^{-d}`
 
-The power series `(1 - X)⁻ᵈ` counts multisets: its coefficient of `Xⁿ` is the number
-`d.multichoose n` of multisets of size `n` drawn from `d` elements. This is the shape of the
-Hilbert series of a polynomial ring in `d` variables.
+The power series $`(1 - X)^{-d}` counts multisets: its coefficient of $`X^n` is the number
+$`\operatorname{multichoose}(d, n)` of multisets of size $`n` drawn from $`d` elements. This is the
+shape of the Hilbert series of a polynomial ring in $`d` variables.
 
 ## Main results
 
-* `PowerSeries.mk_multichoose_eq_invOneSubPow`: `∑ₙ (d multichoose n) Xⁿ = (1 - X)⁻ᵈ`.
-* `PowerSeries.coeff_invOneSubPow_one`: every coefficient of `(1 - X)⁻¹` is one.
-* `PowerSeries.map_invOneSubPow`, `PowerSeries.map_invOneSubPow_zpow`: mapping coefficients along
-  a ring homomorphism preserves `(1 - X)⁻ᵈ` and its integer powers.
+* {forward}`PowerSeries.mk_multichoose_eq_invOneSubPow`:
+  $`\sum_n \operatorname{multichoose}(d, n) X^n = (1 - X)^{-d}`.
+* {forward}`PowerSeries.coeff_invOneSubPow_one`: every coefficient of $`(1 - X)^{-1}` is one.
+* {forward}`PowerSeries.map_invOneSubPow`, {forward}`PowerSeries.map_invOneSubPow_zpow`: mapping
+  coefficients along a ring homomorphism preserves $`(1 - X)^{-d}` and its integer powers.
 -/
 
 public section
 
 namespace PowerSeries
 
-/-- The series `∑ₙ (d multichoose n) Xⁿ` is `(1 - X)⁻ᵈ`, the inverse of `(1 - X)ᵈ`. -/
+/-- The series $`\sum_n \operatorname{multichoose}(d, n) X^n` is $`(1 - X)^{-d}`, the inverse of
+$`(1 - X)^d`. -/
 theorem mk_multichoose_eq_invOneSubPow (R : Type*) [CommRing R] (d : ℕ) :
     mk (fun n ↦ (d.multichoose n : R)) = invOneSubPow R d := by
   cases d with
@@ -39,13 +44,13 @@ theorem mk_multichoose_eq_invOneSubPow (R : Type*) [CommRing R] (d : ℕ) :
     simp only [coeff_mk, Nat.multichoose_eq]
     rw [Nat.succ_add_sub_one, Nat.choose_symm_add]
 
-/-- Every coefficient of the geometric series `(1 - X)⁻¹` is one. -/
+/-- Every coefficient of the geometric series $`(1 - X)^{-1}` is one. -/
 @[simp]
 theorem coeff_invOneSubPow_one {R : Type*} [CommRing R] (n : ℕ) :
     coeff n (invOneSubPow R 1 : R⟦X⟧) = 1 := by
   simp [invOneSubPow_val_one_eq_invUnitSub_one, coeff_invUnitsSub]
 
-/-- Mapping coefficients along a ring homomorphism sends `(1 - X)⁻ᵈ` to `(1 - X)⁻ᵈ`. -/
+/-- Mapping coefficients along a ring homomorphism sends $`(1 - X)^{-d}` to $`(1 - X)^{-d}`. -/
 @[simp]
 theorem map_invOneSubPow {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (d : ℕ) :
     map f (invOneSubPow R d : R⟦X⟧) = invOneSubPow S d := by
@@ -54,7 +59,7 @@ theorem map_invOneSubPow {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
   simp
 
 /-- Mapping coefficients along a ring homomorphism sends each integer power of the unit
-`(1 - X)⁻ᵈ` to the same integer power. -/
+$`(1 - X)^{-d}` to the same integer power. -/
 @[simp]
 theorem map_invOneSubPow_zpow {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (d : ℕ)
     (k : ℤ) : map f (↑(invOneSubPow R d ^ k) : R⟦X⟧) = ↑(invOneSubPow S d ^ k) := by

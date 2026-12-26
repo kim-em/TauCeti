@@ -11,50 +11,59 @@ public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's polynomial identities
 
 Schur's polynomial identities are finite versions of the Rogers–Ramanujan identities. With
-`[n k]_t` the Gaussian binomial coefficient, extended by `0` to negative lower indices, they read
+$`[n k]_t` the Gaussian binomial coefficient, extended by $`0` to negative lower indices, they read
 ```
 ∑_{j ≥ 0} t^(j²) [n-j j]_t = ∑_{h ∈ ℤ} (-1)^h t^(h(5h+1)/2) [n ⌊(n-5h)/2⌋]_t,
 ∑_{j ≥ 0} t^(j²+j) [n-j j]_t = ∑_{h ∈ ℤ} (-1)^h t^(h(5h+3)/2) [n+1 ⌊(n-5h)/2⌋]_t,
 ```
-for every `n` and every element `t` of a commutative ring. Both sides are finite sums: the terms
-with `j > n`, or with a lower index outside `[0, n]` (respectively `[0, n + 1]`), vanish. Since the
-Gaussian binomial coefficients are values of polynomials with natural coefficients, the identities
-are identities of integral polynomials, evaluated at `t`. As `n → ∞`, each `[n-j j]` tends to
-`1 / ((1 - t) ⋯ (1 - t^j))` coefficientwise, and the right-hand sides tend to theta series that
-the Jacobi triple product turns into the products of the Rogers–Ramanujan identities.
+for every $`n` and every element $`t` of a commutative ring. Both sides are finite sums: the terms
+with $`j > n`, or with a lower index outside $`[0, n]` (respectively $`[0, n + 1]`), vanish. Since
+the Gaussian binomial coefficients are values of polynomials with natural coefficients, the
+identities are identities of integral polynomials, evaluated at $`t`. As $`n \to \infty`, each
+$`[n-j j]` tends to $`1 / ((1 - t) \cdots (1 - t^j))` coefficientwise, and the right-hand sides tend
+to theta series that the Jacobi triple product turns into the products of the Rogers–Ramanujan
+identities.
 
-Writing `D n` and `E n` for the two left sums, both satisfy Fibonacci-type recurrences
-`D (n + 2) = D (n + 1) + t^(n+1) D n` and `E (n + 2) = E (n + 1) + t^(n+2) E n`, with
-`D 0 = D 1 = E 0 = E 1 = 1`. We prove the identities by showing that the alternating sums satisfy
+Writing $`D n` and $`E n` for the two left sums, both satisfy Fibonacci-type recurrences
+$`D (n + 2) = D (n + 1) + t^{n+1} D n` and $`E (n + 2) = E (n + 1) + t^{n+2} E n`, with
+$`D 0 = D 1 = E 0 = E 1 = 1`. We prove the identities by showing that the alternating sums satisfy
 the same recurrences and initial values. For an alternating sum, the recurrence follows from the
-two successor recursions of the Gaussian coefficients: the defect of the term of index `h` is the
-difference of two consecutive values of one sequence, so the defects telescope over `ℤ`.
+two successor recursions of the Gaussian coefficients: the defect of the term of index $`h` is the
+difference of two consecutive values of one sequence, so the defects telescope over $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.rogersRamanujanSum t n`, `TauCeti.rogersRamanujanSumTwo t n`: the sums
-  `∑_{j ≤ n} t^(j²) [n-j j]_t` and `∑_{j ≤ n} t^(j²+j) [n-j j]_t`.
-* `TauCeti.schurAlternatingSum t n`, `TauCeti.schurAlternatingSumTwo t n`: Schur's alternating sums
-  `∑ᶠ h : ℤ, (-1)^h t^(h(5h+1)/2) [n ⌊(n-5h)/2⌋]_t` and
-  `∑ᶠ h : ℤ, (-1)^h t^(h(5h+3)/2) [n+1 ⌊(n-5h)/2⌋]_t`, with the sign `TauCeti.negOnePowCast`.
+* {forward}`TauCeti.rogersRamanujanSum` applied to $`t` and $`n`,
+  {forward}`TauCeti.rogersRamanujanSumTwo` applied to $`t` and $`n`: the sums
+  $`\sum_{j \le n} t^{j^2} [n-j j]_t` and $`\sum_{j \le n} t^{j^2+j} [n-j j]_t`.
+* {forward}`TauCeti.schurAlternatingSum` applied to $`t` and $`n`,
+  {forward}`TauCeti.schurAlternatingSumTwo` applied to $`t` and $`n`: Schur's alternating sums
+  $`\sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+1)/2} [n \lfloor (n-5h)/2 \rfloor]_t` and
+  $`\sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+3)/2} [n+1 \lfloor (n-5h)/2 \rfloor]_t`, with the sign
+  {name}`TauCeti.negOnePowCast`.
 
 ## Main results
 
-* `TauCeti.rogersRamanujanSum_add_two`, `TauCeti.rogersRamanujanSumTwo_add_two`,
-  `TauCeti.schurAlternatingSum_add_two`, `TauCeti.schurAlternatingSumTwo_add_two`: the recurrences.
-* `TauCeti.rogersRamanujanSum_eq_schurAlternatingSum`,
-  `TauCeti.rogersRamanujanSumTwo_eq_schurAlternatingSumTwo`: **Schur's polynomial identities**.
+* {forward}`TauCeti.rogersRamanujanSum_add_two`, {forward}`TauCeti.rogersRamanujanSumTwo_add_two`,
+  {forward}`TauCeti.schurAlternatingSum_add_two`, {forward}`TauCeti.schurAlternatingSumTwo_add_two`:
+  the recurrences.
+* {forward}`TauCeti.rogersRamanujanSum_eq_schurAlternatingSum`,
+  {forward}`TauCeti.rogersRamanujanSumTwo_eq_schurAlternatingSumTwo`: *Schur's polynomial
+  identities*.
 
 ## References
 
-* I. Schur, *Ein Beitrag zur additiven Zahlentheorie und zur Theorie der Kettenbrüche*,
+* I. Schur, _Ein Beitrag zur additiven Zahlentheorie und zur Theorie der Kettenbrüche_,
   Sitzungsberichte der Preussischen Akademie der Wissenschaften (1917), 302–321.
-* S. O. Warnaar, *Partial-sum analogues of the Rogers–Ramanujan identities*, arXiv:math/0108193,
+* S. O. Warnaar, _Partial-sum analogues of the Rogers–Ramanujan identities_, arXiv:math/0108193,
   equations (1.3) and (1.4).
 -/
 
@@ -68,36 +77,37 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The sum `∑_{j ≤ n} t^(j²) [n-j j]_t`, the left side of the first of Schur's polynomial
-identities. It is a finite form of `∑_{j ≥ 0} t^(j²) / ((1 - t) ⋯ (1 - t^j))`. -/
+/-- The sum $`\sum_{j \le n} t^{j^2} [n-j j]_t`, the left side of the first of Schur's polynomial
+identities. It is a finite form of $`\sum_{j \ge 0} t^{j^2} / ((1 - t) \cdots (1 - t^j))`. -/
 noncomputable def rogersRamanujanSum (t : R) (n : ℕ) : R :=
   ∑ j ∈ range (n + 1), t ^ (j ^ 2) * gaussianBinomial t (n - j) j
 
-/-- The sum `∑_{j ≤ n} t^(j²+j) [n-j j]_t`, the left side of the second of Schur's polynomial
-identities. It is a finite form of `∑_{j ≥ 0} t^(j²+j) / ((1 - t) ⋯ (1 - t^j))`. -/
+/-- The sum $`\sum_{j \le n} t^{j^2+j} [n-j j]_t`, the left side of the second of Schur's polynomial
+identities. It is a finite form of $`\sum_{j \ge 0} t^{j^2+j} / ((1 - t) \cdots (1 - t^j))`. -/
 noncomputable def rogersRamanujanSumTwo (t : R) (n : ℕ) : R :=
   ∑ j ∈ range (n + 1), t ^ (j ^ 2 + j) * gaussianBinomial t (n - j) j
 
-/-- `rogersRamanujanSum t n` is the finite sum `∑_{j ≤ n} t^(j²) [n-j j]_t`. -/
+/-- {lean}`rogersRamanujanSum t n` is the finite sum $`\sum_{j \le n} t^{j^2} [n-j j]_t`. -/
 theorem rogersRamanujanSum_def (t : R) (n : ℕ) :
     rogersRamanujanSum t n = ∑ j ∈ range (n + 1), t ^ (j ^ 2) * gaussianBinomial t (n - j) j :=
   (rfl)
 
-/-- `rogersRamanujanSumTwo t n` is the finite sum `∑_{j ≤ n} t^(j²+j) [n-j j]_t`. -/
+/-- {lean}`rogersRamanujanSumTwo t n` is the finite sum $`\sum_{j \le n} t^{j^2+j} [n-j j]_t`. -/
 theorem rogersRamanujanSumTwo_def (t : R) (n : ℕ) :
     rogersRamanujanSumTwo t n =
       ∑ j ∈ range (n + 1), t ^ (j ^ 2 + j) * gaussianBinomial t (n - j) j :=
   (rfl)
 
-/-- Two powers of `t` agree in front of `[m k]_t` once their exponents agree for `k ≤ m`. -/
+/-- Two powers of {lean}`t` agree in front of $`[m k]_t` once their exponents agree for $`k \le m`.
+-/
 private theorem pow_mul_gaussianBinomial_congr (t : R) {m k x y : ℕ} (hxy : k ≤ m → x = y) :
     t ^ x * gaussianBinomial t m k = t ^ y * gaussianBinomial t m k := by
   rcases le_or_gt k m with hkm | hkm
   · rw [hxy hkm]
   · rw [gaussianBinomial_eq_zero_of_lt t hkm, mul_zero, mul_zero]
 
-/-- The recurrence shared by both left sums: with weights `t^(j² + a j)` the sums
-`∑_{j ≤ n} t^(j² + a j) [n-j j]_t` satisfy `F (n + 2) = F (n + 1) + t^(n+1+a) F n`. -/
+/-- The recurrence shared by both left sums: with weights $`t^{j^2 + a j}` the sums
+$`\sum_{j \le n} t^{j^2 + a j} [n-j j]_t` satisfy $`F (n + 2) = F (n + 1) + t^{n+1+a} F n`. -/
 private theorem sum_pow_mul_gaussianBinomial_add_two (t : R) (a n : ℕ) :
     ∑ j ∈ range (n + 3), t ^ (j ^ 2 + a * j) * gaussianBinomial t (n + 2 - j) j =
       ∑ j ∈ range (n + 2), t ^ (j ^ 2 + a * j) * gaussianBinomial t (n + 1 - j) j +
@@ -126,33 +136,33 @@ private theorem sum_pow_mul_gaussianBinomial_add_two (t : R) (a n : ℕ) :
     add_zero, gaussianBinomial_zero_right, gaussianBinomial_zero_right]
   abel
 
-/-- `∑_{j ≤ 0} t^(j²) [0-j j]_t = 1`. -/
+/-- $`\sum_{j \le 0} t^{j^2} [0-j j]_t = 1`. -/
 @[simp]
 theorem rogersRamanujanSum_zero (t : R) : rogersRamanujanSum t 0 = 1 := by
   simp [rogersRamanujanSum]
 
-/-- `∑_{j ≤ 1} t^(j²) [1-j j]_t = 1`. -/
+/-- $`\sum_{j \le 1} t^{j^2} [1-j j]_t = 1`. -/
 @[simp]
 theorem rogersRamanujanSum_one (t : R) : rogersRamanujanSum t 1 = 1 := by
   simp [rogersRamanujanSum, sum_range_succ]
 
-/-- The recurrence `D (n + 2) = D (n + 1) + t^(n+1) D n` of the first left sum. -/
+/-- The recurrence $`D (n + 2) = D (n + 1) + t^{n+1} D n` of the first left sum. -/
 theorem rogersRamanujanSum_add_two (t : R) (n : ℕ) :
     rogersRamanujanSum t (n + 2) =
       rogersRamanujanSum t (n + 1) + t ^ (n + 1) * rogersRamanujanSum t n := by
   simpa [rogersRamanujanSum] using sum_pow_mul_gaussianBinomial_add_two t 0 n
 
-/-- `∑_{j ≤ 0} t^(j²+j) [0-j j]_t = 1`. -/
+/-- $`\sum_{j \le 0} t^{j^2+j} [0-j j]_t = 1`. -/
 @[simp]
 theorem rogersRamanujanSumTwo_zero (t : R) : rogersRamanujanSumTwo t 0 = 1 := by
   simp [rogersRamanujanSumTwo]
 
-/-- `∑_{j ≤ 1} t^(j²+j) [1-j j]_t = 1`. -/
+/-- $`\sum_{j \le 1} t^{j^2+j} [1-j j]_t = 1`. -/
 @[simp]
 theorem rogersRamanujanSumTwo_one (t : R) : rogersRamanujanSumTwo t 1 = 1 := by
   simp [rogersRamanujanSumTwo, sum_range_succ]
 
-/-- The recurrence `E (n + 2) = E (n + 1) + t^(n+2) E n` of the second left sum. -/
+/-- The recurrence $`E (n + 2) = E (n + 1) + t^{n+2} E n` of the second left sum. -/
 theorem rogersRamanujanSumTwo_add_two (t : R) (n : ℕ) :
     rogersRamanujanSumTwo t (n + 2) =
       rogersRamanujanSumTwo t (n + 1) + t ^ (n + 2) * rogersRamanujanSumTwo t n := by
@@ -164,34 +174,38 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Schur's alternating sum `∑_{h ∈ ℤ} (-1)^h t^(h(5h+1)/2) [n ⌊(n-5h)/2⌋]_t`, the right side of
-the first of Schur's polynomial identities. Only the finitely many `h` with
-`0 ≤ ⌊(n-5h)/2⌋ ≤ n` contribute. -/
+/-- Schur's alternating sum
+$`\sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+1)/2} [n \lfloor(n-5h)/2\rfloor]_t`, the right side of the
+first of Schur's polynomial identities. Only the finitely many $`h` with
+$`0 \le \lfloor(n-5h)/2\rfloor \le n` contribute. -/
 noncomputable def schurAlternatingSum (t : R) (n : ℕ) : R :=
   ∑ᶠ h : ℤ, negOnePowCast R h * t ^ (h * (5 * h + 1) / 2).toNat *
     gaussianBinomialInt t n (((n : ℤ) - 5 * h) / 2)
 
-/-- Schur's alternating sum `∑_{h ∈ ℤ} (-1)^h t^(h(5h+3)/2) [n+1 ⌊(n-5h)/2⌋]_t`, the right side of
-the second of Schur's polynomial identities. Only the finitely many `h` with
-`0 ≤ ⌊(n-5h)/2⌋ ≤ n + 1` contribute. -/
+/-- Schur's alternating sum
+$`\sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+3)/2} [n+1 \lfloor(n-5h)/2\rfloor]_t`, the right side of
+the second of Schur's polynomial identities. Only the finitely many $`h` with
+$`0 \le \lfloor(n-5h)/2\rfloor \le n + 1` contribute. -/
 noncomputable def schurAlternatingSumTwo (t : R) (n : ℕ) : R :=
   ∑ᶠ h : ℤ, negOnePowCast R h * t ^ (h * (5 * h + 3) / 2).toNat *
     gaussianBinomialInt t (n + 1) (((n : ℤ) - 5 * h) / 2)
 
-/-- `schurAlternatingSum t n` is the sum `∑ᶠ h : ℤ, (-1)^h t^(h(5h+1)/2) [n ⌊(n-5h)/2⌋]_t`. -/
+/-- {lean}`schurAlternatingSum t n` is the sum
+$`\sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+1)/2} [n \lfloor (n-5h)/2 \rfloor]_t`. -/
 theorem schurAlternatingSum_def (t : R) (n : ℕ) :
     schurAlternatingSum t n = ∑ᶠ h : ℤ, negOnePowCast R h * t ^ (h * (5 * h + 1) / 2).toNat *
       gaussianBinomialInt t n (((n : ℤ) - 5 * h) / 2) :=
   (rfl)
 
-/-- `schurAlternatingSumTwo t n` is the sum
-`∑ᶠ h : ℤ, (-1)^h t^(h(5h+3)/2) [n+1 ⌊(n-5h)/2⌋]_t`. -/
+/-- {lean}`schurAlternatingSumTwo t n` is the sum
+$`\sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+3)/2} [n+1 \lfloor (n-5h)/2 \rfloor]_t`. -/
 theorem schurAlternatingSumTwo_def (t : R) (n : ℕ) :
     schurAlternatingSumTwo t n = ∑ᶠ h : ℤ, negOnePowCast R h * t ^ (h * (5 * h + 3) / 2).toNat *
       gaussianBinomialInt t (n + 1) (((n : ℤ) - 5 * h) / 2) :=
   (rfl)
 
-/-- A function on `ℤ` vanishing wherever `[m ⌊(N-5h)/2⌋]_t` does has finite support. -/
+/-- A function on $`\mathbb{Z}` vanishing wherever $`[m \lfloor(N-5h)/2\rfloor]_t` does has finite
+support. -/
 private theorem hasFiniteSupport_of_gaussianBinomialInt (t : R) (m : ℕ) (N : ℤ) {f : ℤ → R}
     (hf : ∀ h, gaussianBinomialInt t m ((N - 5 * h) / 2) = 0 → f h = 0) : HasFiniteSupport f := by
   refine (Set.finite_Icc (-(N.natAbs + 2 * m + 1 : ℤ)) N.natAbs).subset fun h hh ↦ ?_
@@ -204,7 +218,8 @@ private theorem hasFiniteSupport_of_gaussianBinomialInt (t : R) (m : ℕ) (N : �
   rw [Set.mem_Icc]
   omega
 
-/-- Two powers of `t` agree in front of `[m k]_t` once their exponents agree for `0 ≤ k ≤ m`. -/
+/-- Two powers of {lean}`t` agree in front of $`[m k]_t` once their exponents agree for
+$`0 \le k \le m`. -/
 private theorem pow_mul_gaussianBinomialInt_congr (t : R) {m : ℕ} {k : ℤ} {x y : ℕ}
     (hxy : 0 ≤ k → k ≤ m → x = y) :
     t ^ x * gaussianBinomialInt t m k = t ^ y * gaussianBinomialInt t m k := by
@@ -214,20 +229,20 @@ private theorem pow_mul_gaussianBinomialInt_congr (t : R) {m : ℕ} {k : ℤ} {x
   · rw [hxy hk hkm]
   · rw [gaussianBinomialInt_eq_zero_of_lt t hkm, mul_zero, mul_zero]
 
-/-- The common shape `∑ᶠ h, (-1)^h t^(e h) [n+a ⌊(n-5h)/2⌋]_t` of Schur's two alternating sums,
-for an exponent function `e`. -/
+/-- The common shape $`\sum_{h} (-1)^h t^{e(h)} [n+a \lfloor (n-5h)/2 \rfloor]_t` of Schur's two
+alternating sums, for an exponent function {lean}`e`. -/
 private noncomputable def altSum (t : R) (a : ℕ) (e : ℤ → ℕ) (n : ℕ) : R :=
   ∑ᶠ h : ℤ, negOnePowCast R h * t ^ e h * gaussianBinomialInt t (n + a) (((n : ℤ) - 5 * h) / 2)
 
-/-- The sequence whose consecutive differences are the defects of the recurrence of `altSum`: it
-is supported on the `h` with `n - 5h` even. -/
+/-- The sequence whose consecutive differences are the defects of the recurrence of {name}`altSum`:
+it is supported on the {lean}`h` with $`n - 5h` even. -/
 private noncomputable def altSumDefect (t : R) (a : ℕ) (e : ℤ → ℕ) (n : ℕ) (h : ℤ) : R :=
   (if ((n : ℤ) - 5 * h) % 2 = 0 then
       negOnePowCast R h * t ^ e h * t ^ (((n : ℤ) + 2 - 5 * h) / 2).toNat else 0) *
     gaussianBinomialInt t (n + a) (((n : ℤ) + 2 - 5 * h) / 2)
 
-/-- The defect of the recurrence `F (n + 2) = F (n + 1) + t^(n+1+a) F n` at the term of index `h`
-of `altSum` is a difference of consecutive values of `altSumDefect`. -/
+/-- The defect of the recurrence $`F (n + 2) = F (n + 1) + t^{n+1+a} F n` at the term of index
+{lean}`h` of {name}`altSum` is a difference of consecutive values of {name}`altSumDefect`. -/
 private theorem altSum_term_sub (t : R) (a : ℕ) (e : ℤ → ℕ)
     (he : ∀ h, (e (h + 1) : ℤ) = e h + 5 * h + 3 + a) (n : ℕ) (h : ℤ) :
     negOnePowCast R h * t ^ e h *
@@ -281,8 +296,8 @@ private theorem altSum_term_sub (t : R) (a : ℕ) (e : ℤ → ℕ)
       exact pow_mul_gaussianBinomialInt_congr t fun _ _ ↦ by omega
     linear_combination negOnePowCast R h * key₂ + (negOnePowCast R h * t ^ e h) * key₁
 
-/-- The recurrence `F (n + 2) = F (n + 1) + t^(n+1+a) F n` of `altSum`, for an exponent function
-`e` with `e (h + 1) = e h + 5h + 3 + a`, as for `e h = h (5h + 1) / 2 + a h`. -/
+/-- The recurrence $`F (n + 2) = F (n + 1) + t^{n+1+a} F n` of {name}`altSum`, for an exponent
+function {lean}`e` with $`e(h + 1) = e(h) + 5h + 3 + a`, as for $`e(h) = h(5h + 1)/2 + a h`. -/
 private theorem altSum_add_two (t : R) (a : ℕ) (e : ℤ → ℕ)
     (he : ∀ h, (e (h + 1) : ℤ) = e h + 5 * h + 3 + a) (n : ℕ) :
     altSum t a e (n + 2) = altSum t a e (n + 1) + t ^ (n + 1 + a) * altSum t a e n := by
@@ -304,9 +319,9 @@ private theorem altSum_add_two (t : R) (a : ℕ) (e : ℤ → ℕ)
     | exact (hfin _ _ _).fun_sub (hfin _ _ _)
     | exact HasFiniteSupport.fun_mul_right _ (hfin _ _ _)
 
-/-- For odd `c` with `0 ≤ c ≤ 5`, `e h = h (5h + c) / 2` is a natural number with
-`e (h + 1) = e h + 5h + (c + 5) / 2`: these are the consecutive differences needed by
-`altSum_add_two`. -/
+/-- For odd {lean}`c` with $`0 \le c \le 5`, $`e(h) = h(5h + c)/2` is a natural number with
+$`e(h + 1) = e(h) + 5h + (c + 5)/2`: these are the consecutive differences needed by
+{name}`altSum_add_two`. -/
 private theorem toNat_ediv_two_succ {c d : ℤ} (hc : 0 ≤ c) (hc' : c ≤ 5) (hd : c + 5 = 2 * d)
     (h : ℤ) : (((h + 1) * (5 * (h + 1) + c) / 2).toNat : ℤ) =
       (h * (5 * h + c) / 2).toNat + 5 * h + d := by
@@ -326,7 +341,8 @@ private theorem toNat_ediv_two_succ {c d : ℤ} (hc : 0 ≤ c) (hc' : c ≤ 5) (
     Int.toNat_of_nonneg (Int.ediv_nonneg h₀ (by norm_num)), hexp]
   omega
 
-/-- For `n ≤ 1`, `a ≤ 1` and `e 0 = 0`, `altSum` is `1`: only `h = 0` contributes. -/
+/-- For $`n \le 1`, $`a \le 1` and {lean}`e 0 = 0`, {name}`altSum` is $`1`: only $`h = 0`
+contributes. -/
 private theorem altSum_eq_one (t : R) {a : ℕ} (ha : a ≤ 1) (e : ℤ → ℕ) (he : e 0 = 0) {n : ℕ}
     (hn : n ≤ 1) : altSum t a e n = 1 := by
   rw [altSum, finsum_eq_single _ 0 fun h hh ↦ by
@@ -336,17 +352,17 @@ private theorem altSum_eq_one (t : R) {a : ℕ} (ha : a ≤ 1) (e : ℤ → ℕ)
   rw [show ((n : ℤ) - 5 * 0) / 2 = 0 by omega]
   simp [he]
 
-/-- `schurAlternatingSum` is `altSum` with `a = 0` and `e h = h(5h+1)/2`. -/
+/-- {name}`schurAlternatingSum` is {name}`altSum` with $`a = 0` and $`e(h) = h(5h+1)/2`. -/
 private theorem schurAlternatingSum_eq_altSum (t : R) (n : ℕ) :
     schurAlternatingSum t n = altSum t 0 (fun h ↦ (h * (5 * h + 1) / 2).toNat) n := by
   simp [schurAlternatingSum, altSum]
 
-/-- `schurAlternatingSumTwo` is `altSum` with `a = 1` and `e h = h(5h+3)/2`. -/
+/-- {name}`schurAlternatingSumTwo` is {name}`altSum` with $`a = 1` and $`e(h) = h(5h+3)/2`. -/
 private theorem schurAlternatingSumTwo_eq_altSum (t : R) (n : ℕ) :
     schurAlternatingSumTwo t n = altSum t 1 (fun h ↦ (h * (5 * h + 3) / 2).toNat) n := by
   simp [schurAlternatingSumTwo, altSum]
 
-/-- The recurrence `S (n + 2) = S (n + 1) + t^(n+1) S n` of the first alternating sum. -/
+/-- The recurrence $`S (n + 2) = S (n + 1) + t^{n+1} S n` of the first alternating sum. -/
 theorem schurAlternatingSum_add_two (t : R) (n : ℕ) :
     schurAlternatingSum t (n + 2) =
       schurAlternatingSum t (n + 1) + t ^ (n + 1) * schurAlternatingSum t n := by
@@ -354,7 +370,7 @@ theorem schurAlternatingSum_add_two (t : R) (n : ℕ) :
   exact altSum_add_two t 0 _ (fun h ↦ by
     simpa using toNat_ediv_two_succ (d := 3) (by norm_num) (by norm_num) (by norm_num) h) n
 
-/-- The recurrence `S (n + 2) = S (n + 1) + t^(n+2) S n` of the second alternating sum. -/
+/-- The recurrence $`S (n + 2) = S (n + 1) + t^{n+2} S n` of the second alternating sum. -/
 theorem schurAlternatingSumTwo_add_two (t : R) (n : ℕ) :
     schurAlternatingSumTwo t (n + 2) =
       schurAlternatingSumTwo t (n + 1) + t ^ (n + 2) * schurAlternatingSumTwo t n := by
@@ -363,32 +379,33 @@ theorem schurAlternatingSumTwo_add_two (t : R) (n : ℕ) :
     simpa [add_assoc] using
       toNat_ediv_two_succ (d := 4) (by norm_num) (by norm_num) (by norm_num) h) n
 
-/-- The first alternating sum at `n = 0` is `1`: only `h = 0` contributes. -/
+/-- The first alternating sum at $`n = 0` is $`1`: only $`h = 0` contributes. -/
 @[simp]
 theorem schurAlternatingSum_zero (t : R) : schurAlternatingSum t 0 = 1 := by
   rw [schurAlternatingSum_eq_altSum]
   exact altSum_eq_one t zero_le_one _ (by simp) zero_le_one
 
-/-- The first alternating sum at `n = 1` is `1`: only `h = 0` contributes. -/
+/-- The first alternating sum at $`n = 1` is $`1`: only $`h = 0` contributes. -/
 @[simp]
 theorem schurAlternatingSum_one (t : R) : schurAlternatingSum t 1 = 1 := by
   rw [schurAlternatingSum_eq_altSum]
   exact altSum_eq_one t zero_le_one _ (by simp) le_rfl
 
-/-- The second alternating sum at `n = 0` is `1`: only `h = 0` contributes. -/
+/-- The second alternating sum at $`n = 0` is $`1`: only $`h = 0` contributes. -/
 @[simp]
 theorem schurAlternatingSumTwo_zero (t : R) : schurAlternatingSumTwo t 0 = 1 := by
   rw [schurAlternatingSumTwo_eq_altSum]
   exact altSum_eq_one t le_rfl _ (by simp) zero_le_one
 
-/-- The second alternating sum at `n = 1` is `1`: only `h = 0` contributes. -/
+/-- The second alternating sum at $`n = 1` is $`1`: only $`h = 0` contributes. -/
 @[simp]
 theorem schurAlternatingSumTwo_one (t : R) : schurAlternatingSumTwo t 1 = 1 := by
   rw [schurAlternatingSumTwo_eq_altSum]
   exact altSum_eq_one t le_rfl _ (by simp) le_rfl
 
-/-- **Schur's first polynomial identity**:
-`∑_{j ≤ n} t^(j²) [n-j j]_t = ∑_{h ∈ ℤ} (-1)^h t^(h(5h+1)/2) [n ⌊(n-5h)/2⌋]_t`. -/
+/-- *Schur's first polynomial identity*:
+$`\sum_{j \le n} t^{j^2} [n-j j]_t = \sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+1)/2} [n \lfloor(n-5h)/2\rfloor]_t`.
+-/
 theorem rogersRamanujanSum_eq_schurAlternatingSum (t : R) (n : ℕ) :
     rogersRamanujanSum t n = schurAlternatingSum t n := by
   induction n using Nat.twoStepInduction with
@@ -396,8 +413,9 @@ theorem rogersRamanujanSum_eq_schurAlternatingSum (t : R) (n : ℕ) :
   | one => simp
   | more n ih₀ ih₁ => rw [rogersRamanujanSum_add_two, schurAlternatingSum_add_two, ih₀, ih₁]
 
-/-- **Schur's second polynomial identity**:
-`∑_{j ≤ n} t^(j²+j) [n-j j]_t = ∑_{h ∈ ℤ} (-1)^h t^(h(5h+3)/2) [n+1 ⌊(n-5h)/2⌋]_t`. -/
+/-- *Schur's second polynomial identity*:
+$`\sum_{j \le n} t^{j^2+j} [n-j j]_t = \sum_{h \in \mathbb{Z}} (-1)^h t^{h(5h+3)/2} [n+1 \lfloor(n-5h)/2\rfloor]_t`.
+-/
 theorem rogersRamanujanSumTwo_eq_schurAlternatingSumTwo (t : R) (n : ℕ) :
     rogersRamanujanSumTwo t n = schurAlternatingSumTwo t n := by
   induction n using Nat.twoStepInduction with

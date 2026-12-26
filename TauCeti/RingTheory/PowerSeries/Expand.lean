@@ -12,52 +12,63 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 public import TauCeti.Data.Finset.Finsupp
 public import TauCeti.RingTheory.PowerSeries.PiTopology
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution and products of expanded power series
 
-For a family of power series `f c` and positive multipliers `m c`, this file computes the
-coefficients of the product `∏ c, f c (X ^ m c)` of the expanded series
-`PowerSeries.expand (m c) _ (f c)`. The `n`-th coefficient of a finite product is a sum over the
-weighted antidiagonal `Finset.weightedFinsuppAntidiag s m n` (from `TauCeti.Data.Finset.Finsupp`)
-of the assignments `l` supported in `s` with `∑ c ∈ s, m c * l c = n`. When every `f c` has
-constant term `1`, factors with `n < m c` do not change the `n`-th coefficient. So if only
-finitely many `m c` lie below each bound, the infinite product converges in the coefficientwise
-topology (`PowerSeries.WithPiTopology`), and each coefficient is that of a finite product. Over a
-finite field with `q` elements, the iterates of `expand q` are the `q ^ j`-th power maps.
+For a family of power series $`f(c)` and positive multipliers $`m(c)`, this file computes the
+coefficients of the product $`\prod_c f(c)(X^{m(c)})` of the expanded series
+$`\operatorname{expand}(m(c), f(c))`. The $`n`-th coefficient of a finite product is a sum over the
+weighted antidiagonal {forward_lean}`Finset.weightedFinsuppAntidiag s m n` (from
+{module}`TauCeti.Data.Finset.Finsupp`) of the assignments $`l` supported in $`s` with
+$`\sum_{c \in s} m(c) \cdot l(c) = n`. When every $`f(c)` has constant term $`1`, factors with
+$`n < m(c)` do not change the $`n`-th coefficient. So if only finitely many $`m(c)` lie below each
+bound, the infinite product converges in the coefficientwise topology (the scoped instance
+{name}`PowerSeries.WithPiTopology.instTopologicalSpace`), and each coefficient is that of a
+finite product.
+Over a finite field with $`q` elements, the iterates of $`\operatorname{expand}(q)` are the
+$`q^j`-th power maps.
 
 ## Main declarations
 
-* `PowerSeries.expand_injective`: expansion `f ↦ f (X ^ p)` is injective.
-* `PowerSeries.expand_coe`, `PowerSeries.expand_polynomial_smul`: expansion of a polynomial is its
-  polynomial expansion, and expansion is semilinear for the action of polynomials.
-* `PowerSeries.X_notMem_range_map_comp_expand`: for `p ≠ 0, 1`, `X` is not of the form
-  `σ(f (X ^ p))` for a ring endomorphism `σ` of the coefficients.
-* `PowerSeries.rescale_expand`: rescaling `f (X ^ p)` by `a` rescales `f` by `a ^ p`.
-* `PowerSeries.subst_expand`: substituting into `f(X ^ p)` substitutes the `p`-th power.
-* `PowerSeries.subst_C_mul_X_pow`: substituting `a X ^ k` is expanding the series rescaled by `a`.
-* `PowerSeries.toMvPowerSeries_expand`: embedding in one coordinate commutes with expansion.
-* `PowerSeries.expand_mk_pow_mul_one_sub_C_mul_X_pow_eq_one`: the geometric series `∑ aⁿ Xᵖⁿ`
-  inverts `1 - a Xᵖ`.
-* `PowerSeries.mk_sum_antidiagonal_pow_mul_sum_filter_le`: the series with coefficients
-  `∑_(k + m = n) yᵏ ∑_(i + j = m, i ≤ k) hᵢ aⱼ` is `(∑ yᵏ Xᵏ) (∑ hᵢ yⁱ X²ⁱ) (∑ aⱼ Xʲ)`.
-* `PowerSeries.coeff_prod_expand`: the `n`-th coefficient of `∏ c ∈ s, f c (X ^ m c)` is the sum
-  over `l ∈ s.weightedFinsuppAntidiag m n` of `∏ c ∈ s, coeff (l c) (f c)`.
-* `PowerSeries.coeff_prod_expand_of_subset`: adjoining factors with `n < m c` and constant term
-  `1` does not change the `n`-th coefficient.
-* `PowerSeries.X_pow_dvd_expand_sub_C_constantCoeff`: an expanded series agrees with its
-  constant coefficient modulo the corresponding power of `X`.
-* `PowerSeries.map_expand_sub_self_eq_zero`: a ring homomorphism sending `f` to a constant sends
-  `f (X ^ p) - f` to `0`.
-* `PowerSeries.linearIndependent_expand_of_exists_coeff_ne_zero`,
-  `PowerSeries.linearIndependent_expand_iff`: over a commutative ring without zero divisors, the
-  expansions `f (X ^ d)` over `d : ℕ+` are linearly independent when `f` has a nonzero coefficient
-  of positive degree, and conversely over an integral domain.
-* `PowerSeries.hasProd_expand`, `PowerSeries.multipliable_expand`,
-  `PowerSeries.coeff_tprod_expand`: the infinite product of the expanded series and its
-  coefficients, when `{c | m c ≤ n}` is finite for every `n`.
-* `FiniteField.PowerSeries.expand_card_pow_apply`: over a finite field `K` with `q` elements, the
-  `j`-th iterate of `expand q` is the `q ^ j`-th power map.
+* {forward}`PowerSeries.expand_injective`: expansion $`f \mapsto f (X^p)` is injective.
+* {forward}`PowerSeries.expand_coe`, {forward}`PowerSeries.expand_polynomial_smul`: expansion of a
+  polynomial is its polynomial expansion, and expansion is semilinear for the action of polynomials.
+* {forward}`PowerSeries.X_notMem_range_map_comp_expand`: for $`p \ne 0, 1`, $`X` is not of the form
+  $`\sigma(f (X^p))` for a ring endomorphism $`\sigma` of the coefficients.
+* {forward}`PowerSeries.rescale_expand`: rescaling $`f (X^p)` by $`a` rescales $`f` by $`a^p`.
+* {forward}`PowerSeries.subst_expand`: substituting into $`f(X^p)` substitutes the $`p`-th power.
+* {forward}`PowerSeries.subst_C_mul_X_pow`: substituting $`a X^k` is expanding the series rescaled
+  by $`a`.
+* {forward}`PowerSeries.toMvPowerSeries_expand`: embedding in one coordinate commutes with
+  expansion.
+* {forward}`PowerSeries.expand_mk_pow_mul_one_sub_C_mul_X_pow_eq_one`: the geometric series
+  $`\sum a^n X^{pn}` inverts $`1 - a X^p`.
+* {forward}`PowerSeries.mk_sum_antidiagonal_pow_mul_sum_filter_le`: the series with coefficients
+  $`\sum_{k + m = n} y^k \sum_{i + j = m, i \le k} h_i a_j` is
+  $`(\sum y^k X^k)(\sum h_i y^i X^{2i})(\sum a_j X^j)`.
+* {forward}`PowerSeries.coeff_prod_expand`: the $`n`-th coefficient of
+  $`\prod_{c \in s} f(c)(X^{m(c)})` is the sum over $`l` in
+  {forward_lean}`Finset.weightedFinsuppAntidiag s m n` of
+  $`\prod_{c \in s} \operatorname{coeff}(l(c), f(c))`.
+* {forward}`PowerSeries.coeff_prod_expand_of_subset`: adjoining factors with $`n < m(c)` and
+  constant term $`1` does not change the $`n`-th coefficient.
+* {forward}`PowerSeries.X_pow_dvd_expand_sub_C_constantCoeff`: an expanded series agrees with its
+  constant coefficient modulo the corresponding power of $`X`.
+* {forward}`PowerSeries.map_expand_sub_self_eq_zero`: a ring homomorphism sending $`f` to a constant
+  sends $`f (X^p) - f` to $`0`.
+* {forward}`PowerSeries.linearIndependent_expand_of_exists_coeff_ne_zero`,
+  {forward}`PowerSeries.linearIndependent_expand_iff`: over a commutative ring without zero
+  divisors, the expansions $`f (X^d)` over $`d : \mathbb{N}+` are linearly independent when $`f` has
+  a nonzero coefficient of positive degree, and conversely over an integral domain.
+* {forward}`PowerSeries.hasProd_expand`, {forward}`PowerSeries.multipliable_expand`,
+  {forward}`PowerSeries.coeff_tprod_expand`: the infinite product of the expanded series and its
+  coefficients, when $`\{c \mid m(c) \le n\}` is finite for every $`n`.
+* {forward}`FiniteField.PowerSeries.expand_card_pow_apply`: over a finite field $`K` with $`q`
+  elements, the $`j`-th iterate of $`\operatorname{expand}(q)` is the $`q^j`-th power map.
 -/
 
 public section
@@ -79,16 +90,16 @@ theorem order_eq_of_order_expand_eq (p : ℕ) (hp : p ≠ 0) {f : R⟦X⟧} {n :
   have he : p * f.order.toNat = p * n := by exact_mod_cast hf
   rw [← coe_toNat_order hf₀, Nat.mul_left_cancel (Nat.pos_of_ne_zero hp) he]
 
-/-- Expansion `f ↦ f (X ^ p)` is injective: the coefficients of `f` reappear as the coefficients
-of `f (X ^ p)` in degrees divisible by `p`. -/
+/-- Expansion $`f \mapsto f (X^p)` is injective: the coefficients of $`f` reappear as the
+coefficients of $`f (X^p)` in degrees divisible by {lean}`p`. -/
 theorem expand_injective (p : ℕ) (hp : p ≠ 0) :
     Function.Injective (expand p hp : R⟦X⟧ → R⟦X⟧) := fun f g h ↦ by
   ext m
   rw [← coeff_expand_mul p hp f, h, coeff_expand_mul]
 
-/-- **`X` is not a Frobenius image**: for every ring endomorphism `σ` of a nontrivial ring `R`
-and every `p ≠ 0, 1`, the coefficient of `X` in `σ(f(X ^ p))` vanishes, so `X` is not in the
-image of `f ↦ σ(f(X ^ p))`. -/
+/-- *{name}`X` is not a Frobenius image*: for every ring endomorphism {lean}`σ` of a nontrivial ring
+{lean}`R` and every $`p \ne 0, 1`, the coefficient of {name}`X` in $`\sigma(f(X^p))` vanishes, so
+{name}`X` is not in the image of $`f \mapsto \sigma(f(X^p))`. -/
 theorem X_notMem_range_map_comp_expand [Nontrivial R] (σ : R →+* R) {p : ℕ} (hp₀ : p ≠ 0)
     (hp₁ : p ≠ 1) :
     X ∉ Set.range ((map σ).comp (expand (R := R) p hp₀ : R⟦X⟧ →+* R⟦X⟧)) := by
@@ -104,15 +115,15 @@ theorem expand_coe (p : ℕ) (hp : p ≠ 0) (f : Polynomial R) :
   simp [coeff_expand, Polynomial.coeff_expand (Nat.pos_of_ne_zero hp)]
 
 /-- Expansion is semilinear for the action of polynomials through
-`PowerSeries.algebraPolynomial`: `(a • f) (X ^ p) = a (X ^ p) • f (X ^ p)`. -/
+{name}`PowerSeries.algebraPolynomial`: $`(a \cdot f) (X^p) = a (X^p) \cdot f (X^p)`. -/
 theorem expand_polynomial_smul {S : Type*} [CommRing S] [Algebra S R] (p : ℕ) (hp : p ≠ 0)
     (a : Polynomial S) (f : R⟦X⟧) :
     expand p hp (a • f) = Polynomial.expand S p a • expand p hp f := by
   rw [Algebra.smul_def, Algebra.smul_def, map_mul, algebraMap_apply', algebraMap_apply',
     ← map_expand, expand_coe]
 
-/-- Rescaling an expanded series by `a` is expanding the series rescaled by `a ^ p`:
-`f ((a X) ^ p) = (f (a ^ p X)) (X ^ p)`. -/
+/-- Rescaling an expanded series by {lean}`a` is expanding the series rescaled by $`a^p`:
+$`f ((a X)^p) = (f (a^p X)) (X^p)`. -/
 theorem rescale_expand (p : ℕ) (hp : p ≠ 0) (a : R) (f : R⟦X⟧) :
     rescale a (expand p hp f) = expand p hp (rescale (a ^ p) f) := by
   ext n
@@ -130,8 +141,8 @@ theorem subst_expand {σ : Type*} (p : ℕ) (hp : p ≠ 0) {a : MvPowerSeries σ
   rw [expand_apply, subst_comp_subst_apply (HasSubst.X_pow hp) ha, subst_pow ha,
     subst_X ha]
 
-/-- Substituting the monomial `a X ^ k` is expanding the series rescaled by `a`:
-`f (a X ^ k) = (f (a X)) (X ^ k)`. -/
+/-- Substituting the monomial $`a X^k` is expanding the series rescaled by {lean}`a`:
+$`f(a X^k) = (f(a X))(X^k)`. -/
 theorem subst_C_mul_X_pow (a : R) {k : ℕ} (hk : k ≠ 0) (f : R⟦X⟧) :
     subst (C a * X ^ k) f = expand k hk (rescale a f) := by
   rw [expand_apply, rescale_eq_subst, subst_comp_subst_apply
@@ -146,16 +157,16 @@ theorem toMvPowerSeries_expand {σ : Type*} (p : ℕ) (hp : p ≠ 0) (i : σ) (f
     expand_subst p hp (HasSubst.X i), MvPowerSeries.expand_X,
     subst_expand p hp (HasSubst.X i)]
 
-/-- **The geometric series in `a Xᵖ`**: `∑ aⁿ Xᵖⁿ`, the expansion of `∑ aⁿ Xⁿ`, is a
-multiplicative inverse of `1 - a Xᵖ`, for every element `a` of the coefficient ring. -/
+/-- *The geometric series in $`a X^p`*: $`\sum a^n X^{pn}`, the expansion of $`\sum a^n X^n`, is a
+multiplicative inverse of $`1 - a X^p`, for every element {lean}`a` of the coefficient ring. -/
 theorem expand_mk_pow_mul_one_sub_C_mul_X_pow_eq_one (p : ℕ) (hp : p ≠ 0) (a : R) :
     expand p hp (mk fun n ↦ a ^ n) * (1 - C a * X ^ p) = 1 := by
   simpa [expand_C] using congrArg (expand p hp)
     (TauCeti.powerSeries_mk_pow_mul_one_sub_C_mul_X_eq_one a)
 
-/-- **A truncated convolution as a product of power series**: for sequences `h` and `a`,
-`∑ₙ (∑_(k + m = n) yᵏ ∑_(i + j = m, i ≤ k) hᵢ aⱼ) Xⁿ` is the product of `∑ₖ yᵏ Xᵏ`,
-`∑ᵢ hᵢ yⁱ X²ⁱ` and `∑ⱼ aⱼ Xʲ`. -/
+/-- *A truncated convolution as a product of power series*: for sequences {lean}`h` and {lean}`a`,
+$`\sum_n \left(\sum_{k + m = n} y^k \sum_{i + j = m,\, i \le k} h_i a_j\right) X^n` is the product
+of $`\sum_k y^k X^k`, $`\sum_i h_i y^i X^{2i}` and $`\sum_j a_j X^j`. -/
 theorem mk_sum_antidiagonal_pow_mul_sum_filter_le (y : R) (h a : ℕ → R) :
     mk (fun n ↦ ∑ p ∈ Finset.antidiagonal n, y ^ p.1 *
         ∑ q ∈ Finset.antidiagonal p.2 with q.1 ≤ p.1, h q.1 * a q.2) =
@@ -186,9 +197,10 @@ theorem mk_sum_antidiagonal_pow_mul_sum_filter_le (y : R) (h a : ℕ → R) :
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' ht.2.2
     simp [pow_add, mul_assoc]
 
-/-- **Expansion of a product of expanded power series**: the `n`-th coefficient of
-`∏ c ∈ s, f c (X ^ m c)` is the sum, over all `l ∈ s.weightedFinsuppAntidiag m n`, of the products
-`∏ c ∈ s, coeff (l c) (f c)`. -/
+/-- *Expansion of a product of expanded power series*: the {lean}`n`-th coefficient of
+$`\prod_{c \in s} f(c)(X^{m(c)})` is the sum, over all $`l` in
+{forward_lean}`Finset.weightedFinsuppAntidiag s m n`, of the products
+$`\prod_{c \in s} \operatorname{coeff}(l(c), f(c))`. -/
 theorem coeff_prod_expand (s : Finset ι) (m : ι → ℕ+) (f : ι → R⟦X⟧) (n : ℕ) :
     coeff n (∏ c ∈ s, expand (m c) (m c).ne_zero (f c)) =
       ∑ l ∈ s.weightedFinsuppAntidiag m n, ∏ c ∈ s, coeff (l c) (f c) := by
@@ -225,8 +237,8 @@ theorem coeff_prod_expand (s : Finset ι) (m : ι → ℕ+) (f : ι → R⟦X⟧
   · intro j _
     simp
 
-/-- **Finite cutoff** for a product of expanded power series: adjoining factors
-`f c (X ^ m c)` with `n < m c` and constant term `1` does not change the `n`-th coefficient. -/
+/-- *Finite cutoff* for a product of expanded power series: adjoining factors $`f(c)(X^{m(c)})` with
+$`n < m(c)` and constant term $`1` does not change the {lean}`n`-th coefficient. -/
 theorem coeff_prod_expand_of_subset {s t : Finset ι} (hst : s ⊆ t) {m : ι → ℕ+}
     {f : ι → R⟦X⟧} {n : ℕ} (h : ∀ c ∈ t, c ∉ s → n < m c)
     (hf : ∀ c ∈ t, c ∉ s → constantCoeff (f c) = 1) :
@@ -261,22 +273,22 @@ theorem coeff_prod_expand_of_subset {s t : Finset ι} (hst : s ⊆ t) {m : ι �
   rw [Finsupp.notMem_support_iff.1 fun hc ↦ hcs ((Finset.mem_weightedFinsuppAntidiag.1 hl).1 hc),
     coeff_zero_eq_constantCoeff_apply, hf c hct hcs]
 
-/-- An expanded series `f (X ^ p)` agrees with its constant coefficient modulo `X ^ p`. -/
+/-- An expanded series $`f (X^p)` agrees with its constant coefficient modulo $`X^p`. -/
 theorem X_pow_dvd_expand_sub_C_constantCoeff (p : ℕ) (hp : p ≠ 0) (f : R⟦X⟧) :
     X ^ p ∣ expand p hp f - C (constantCoeff f) := by
   obtain ⟨g, hg⟩ := X_dvd_iff.2 (by simp : constantCoeff (f - C (constantCoeff f)) = 0)
   refine ⟨expand p hp g, ?_⟩
   rw [← expand_C p hp, ← map_sub, hg, map_mul, expand_X]
 
-/-- If a ring homomorphism sends the series `φ` to a constant, it sends `φ (X ^ p) - φ` to `0`,
-since expansion fixes constants. -/
+/-- If a ring homomorphism sends the series {lean}`φ` to a constant, it sends
+$`\varphi (X^p) - \varphi` to $`0`, since expansion fixes constants. -/
 theorem map_expand_sub_self_eq_zero {S : Type*} [CommRing S] (p : ℕ) (hp : p ≠ 0)
     {f : R →+* S} {φ : R⟦X⟧} {c : S} (h : φ.map f = C c) : (expand p hp φ - φ).map f = 0 := by
   rw [map_sub, map_expand, h, expand_C, sub_self]
 
-/-- **Linear independence of expanded power series.** Over a commutative ring without zero divisors,
-if `f` has a nonzero coefficient of positive degree, then the expanded series `f (X ^ d)` for
-`d : ℕ+` are `R`-linearly independent. -/
+/-- *Linear independence of expanded power series.* Over a commutative ring without zero divisors,
+if {lean}`f` has a nonzero coefficient of positive degree, then the expanded series $`f (X^d)` for
+$`d : \mathbb{N}+` are {lean}`R`-linearly independent. -/
 theorem linearIndependent_expand_of_exists_coeff_ne_zero [NoZeroDivisors R] {f : R⟦X⟧}
     (hf : ∃ n ≠ 0, coeff n f ≠ 0) :
     LinearIndependent R (fun d : ℕ+ ↦ expand d d.ne_zero f) := by
@@ -314,8 +326,9 @@ theorem linearIndependent_expand_of_exists_coeff_ne_zero [NoZeroDivisors R] {f :
     · rw [mul_zero]
   · exact fun h ↦ absurd hd₀ h
 
-/-- Over an integral domain, the expanded series `f (X ^ d)` for `d : ℕ+` are `R`-linearly
-independent if and only if `f` has a nonzero coefficient of positive degree. -/
+/-- Over an integral domain, the expanded series $`f (X^d)` for $`d : \mathbb{N}+` are
+{lean}`R`-linearly independent if and only if {lean}`f` has a nonzero coefficient of positive
+degree. -/
 theorem linearIndependent_expand_iff [IsDomain R] {f : R⟦X⟧} :
     LinearIndependent R (fun d : ℕ+ ↦ expand d d.ne_zero f) ↔ ∃ n ≠ 0, coeff n f ≠ 0 := by
   refine ⟨fun hli ↦ ?_, linearIndependent_expand_of_exists_coeff_ne_zero⟩
@@ -332,10 +345,10 @@ open scoped PowerSeries.WithPiTopology
 
 variable [TopologicalSpace R]
 
-/-- If `{c | m c ≤ n}` is finite for every `n` and every `f c` has constant term `1`, the finite
-products of the factors `f c (X ^ m c)` converge in the coefficientwise topology
-(`PowerSeries.WithPiTopology`), the `n`-th coefficient of the limit being that of the product
-over `{c | m c ≤ n}`. -/
+/-- If $`\{c \mid m(c) \le n\}` is finite for every $`n` and every $`f(c)` has constant term $`1`,
+the finite products of the factors $`f(c)(X^{m(c)})` converge in the coefficientwise topology
+(the scoped instance {name}`PowerSeries.WithPiTopology.instTopologicalSpace`), the
+$`n`-th coefficient of the limit being that of the product over $`\{c \mid m(c) \le n\}`. -/
 theorem hasProd_expand {m : ι → ℕ+} (hm : ∀ n : ℕ, {c | (m c : ℕ) ≤ n}.Finite)
     {f : ι → R⟦X⟧} (hf : ∀ c, constantCoeff (f c) = 1) :
     HasProd (fun c ↦ expand (m c) (m c).ne_zero (f c))
@@ -350,17 +363,18 @@ theorem hasProd_expand {m : ι → ℕ+} (hm : ∀ n : ℕ, {c | (m c : ℕ) ≤
       X_pow_dvd_expand_sub_C_constantCoeff (m c) (m c).ne_zero (f c)
   exact (pow_dvd_pow (X : R⟦X⟧) hlt).trans hdiv
 
-/-- If `{c | m c ≤ n}` is finite for every `n` and every `f c` has constant term `1`, the
-factors `f c (X ^ m c)` have an infinite product in the coefficientwise topology
-(`PowerSeries.WithPiTopology`) on `R⟦X⟧`. -/
+/-- If $`\{c \mid m(c) \le n\}` is finite for every $`n` and every $`f(c)` has constant term $`1`,
+the factors $`f(c)(X^{m(c)})` have an infinite product in the coefficientwise topology
+(the scoped instance {name}`PowerSeries.WithPiTopology.instTopologicalSpace`) on
+{lean}`R⟦X⟧`. -/
 theorem multipliable_expand {m : ι → ℕ+} (hm : ∀ n : ℕ, {c | (m c : ℕ) ≤ n}.Finite)
     {f : ι → R⟦X⟧} (hf : ∀ c, constantCoeff (f c) = 1) :
     Multipliable fun c ↦ expand (m c) (m c).ne_zero (f c) :=
   (hasProd_expand hm hf).multipliable
 
-/-- If `{c | m c ≤ n}` is finite for every `n` and every `f c` has constant term `1`, the `n`-th
-coefficient of the infinite product `∏' c, f c (X ^ m c)` is that of the finite product over any
-`s` containing every `c` with `m c ≤ n`. -/
+/-- If {lean}`{c | m c ≤ n}` is finite for every {lean}`n` and every $`f(c)` has constant term $`1`,
+the {lean}`n`-th coefficient of the infinite product $`\prod'_{c} f(c)(X^{m(c)})` is that of the
+finite product over any {lean}`s` containing every $`c` with $`m c \le n`. -/
 theorem coeff_tprod_expand [T2Space R] {m : ι → ℕ+}
     (hm : ∀ n : ℕ, {c | (m c : ℕ) ≤ n}.Finite) {f : ι → R⟦X⟧}
     (hf : ∀ c, constantCoeff (f c) = 1) {s : Finset ι} {n : ℕ}
@@ -376,8 +390,8 @@ section FiniteField
 
 variable {K : Type*} [Field K] [Fintype K]
 
-/-- Over a finite field `K` with `q` elements, the `j`-th iterate of `expand q` is the
-`q ^ j`-th power map. -/
+/-- Over a finite field {lean}`K` with $`q` elements, the {lean}`j`-th iterate of
+$`\operatorname{expand}(q)` is the $`q^j`-th power map. -/
 theorem _root_.FiniteField.PowerSeries.expand_card_pow_apply (j : ℕ) (F : PowerSeries K) :
     (expand (Fintype.card K) Fintype.card_ne_zero ^ j) F = F ^ Fintype.card K ^ j := by
   induction j with

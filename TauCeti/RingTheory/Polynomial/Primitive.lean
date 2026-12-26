@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.RingTheory.Polynomial.Content
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A divisor of the highest possible degree, and primitive polynomial comparisons
 
 A polynomial divisible by a polynomial of at least its degree is the latter times a constant, and
 the constant is a unit when the multiple is primitive
-(`Polynomial.IsPrimitive.exists_eq_mul_C_unit_of_dvd_of_natDegree_le`). Reversal permutes the
-coefficients and hence preserves primitivity. Together these facts compare primitive defining
+({forward}`Polynomial.IsPrimitive.exists_eq_mul_C_unit_of_dvd_of_natDegree_le`). Reversal permutes
+the coefficients and hence preserves primitivity. Together these facts compare primitive defining
 polynomials after inversion of a root.
 
 A polynomial with a unit leading coefficient is primitive
-(`Polynomial.isPrimitive_of_isUnit_leadingCoeff`), and a primitive polynomial that is not a unit
-has positive degree (`Polynomial.IsPrimitive.natDegree_pos_of_not_isUnit`).
+({forward}`Polynomial.isPrimitive_of_isUnit_leadingCoeff`), and a primitive polynomial that is not a
+unit has positive degree ({forward}`Polynomial.IsPrimitive.natDegree_pos_of_not_isUnit`).
 
 A polynomial with two relatively prime coefficients is primitive
-(`Polynomial.isPrimitive_of_isRelPrime_coeff`). A primitive polynomial whose leading coefficient
-survives a specialization `φ` is relatively prime to any `q` for which the specializations are
-coprime (`Polynomial.IsPrimitive.isRelPrime_of_isCoprime_map`): this certifies that two
-multivariate polynomials have no common factor by checking a single one-variable specialization.
+({forward}`Polynomial.isPrimitive_of_isRelPrime_coeff`). A primitive polynomial whose leading
+coefficient survives a specialization $`\varphi` is relatively prime to any $`q` for which the
+specializations are coprime ({forward}`Polynomial.IsPrimitive.isRelPrime_of_isCoprime_map`): this
+certifies that two multivariate polynomials have no common factor by checking a single one-variable
+specialization.
 -/
 
 public section
@@ -44,10 +48,11 @@ theorem isPrimitive_reverse_iff {R : Type*} [CommSemiring R] (p : R[X]) :
   · simpa only [coeff_reverse] using hr (revAt p.natDegree i)
   · simpa only [coeff_reverse, revAt_invol] using hr (revAt p.natDegree i)
 
-/-- **A divisor of the highest possible degree is a constant multiple.** If `q ∣ p` and `p` has
-degree at most that of `q`, then `p = q * C c` for the constant term `c` of the quotient, and the
-leading coefficient of `p` is that of `q` times `c`. With `p` primitive in addition, `c` is a unit
-(`Polynomial.IsPrimitive.exists_eq_mul_C_unit_of_dvd_of_natDegree_le`). -/
+/-- *A divisor of the highest possible degree is a constant multiple.* If $`q \mid p` and {lean}`p`
+has degree at most that of {lean}`q`, then $`p = q \cdot C(c)` for the constant term $`c` of the
+quotient, and the leading coefficient of {lean}`p` is that of {lean}`q` times $`c`. With {lean}`p`
+primitive in addition, $`c` is a unit
+({forward}`Polynomial.IsPrimitive.exists_eq_mul_C_unit_of_dvd_of_natDegree_le`). -/
 theorem exists_eq_mul_C_of_dvd_of_natDegree_le {R : Type*} [CommSemiring R]
     [NoZeroDivisors R] {p q : R[X]} (hdvd : q ∣ p) (hdeg : p.natDegree ≤ q.natDegree) :
     ∃ c : R, p = q * C c ∧ p.leadingCoeff = q.leadingCoeff * c := by
@@ -92,9 +97,9 @@ theorem IsPrimitive.natDegree_pos_of_not_isUnit {R : Type*} [CommSemiring R] {p 
   rw [eq_C_of_natDegree_eq_zero h0] at hp ⊢
   exact isUnit_C.2 (isPrimitive_iff_isUnit_of_C_dvd.1 hp _ dvd_rfl)
 
-/-- **Relative primality by specialization.** Let `p` be primitive and let `φ : R →+* S` keep its
-leading coefficient nonzero. If the images of `p` and `q` under `φ` are coprime, then `p` and `q`
-have no common divisor other than units. -/
+/-- *Relative primality by specialization.* Let {lean}`p` be primitive and let {lean}`φ : R →+* S`
+keep its leading coefficient nonzero. If the images of {lean}`p` and {lean}`q` under {lean}`φ` are
+coprime, then {lean}`p` and {lean}`q` have no common divisor other than units. -/
 theorem IsPrimitive.isRelPrime_of_isCoprime_map {R S : Type*} [CommSemiring R]
     [NoZeroDivisors R] [CommSemiring S] [NoZeroDivisors S] {p q : R[X]} (hp : p.IsPrimitive)
     (φ : R →+* S) (hφ : φ p.leadingCoeff ≠ 0) (h : IsCoprime (p.map φ) (q.map φ)) :

@@ -8,16 +8,19 @@ module
 public import TauCeti.RingTheory.Polynomial.Subresultant.Basic
 import TauCeti.Algebra.Polynomial.Coeff.Basic
 import TauCeti.GroupTheory.Perm.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subresultant polynomials
 
-This file defines the fixed-bound subresultant polynomial of two polynomials.  At a strict index
-`j < min m n`, its coefficient of degree `k ≤ j` is the Sylvester minor obtained by replacing the
-first row of the principal subresultant matrix at index `j` by the row of coefficients of degree
-`k`; in particular, its coefficient of degree `j` is the principal subresultant coefficient.
-Outside the strict range the minors remain scalar data (for instance the terminal empty
-determinant recorded by `psc`), and the subresultant polynomial is zero.
+This file defines the fixed-bound subresultant polynomial of two polynomials. At a strict index
+$`j < \min(m, n)`, its coefficient of degree $`k \le j` is the Sylvester minor obtained by replacing
+the first row of the principal subresultant matrix at index $`j` by the row of coefficients of
+degree $`k`; in particular, its coefficient of degree $`j` is the principal subresultant
+coefficient. Outside the strict range the minors remain scalar data (for instance the terminal empty
+determinant recorded by {name}`Polynomial.psc`), and the subresultant polynomial is zero.
 
 The construction retains explicit degree bounds, so it commutes with coefficient maps even when
 specialization lowers the degrees.  Its degree bound and top coefficient identify the scalar minor
@@ -25,33 +28,35 @@ that controls the subresultant gcd criterion.
 
 ## Main results
 
-* `Polynomial.subresultantCoeffMatrix_eq_updateRow`: the coefficient matrix replaces the first row
-  of the principal matrix.
-* `Polynomial.subresultantCoeffMatrix_mulVec`: the coefficient matrix reads the coefficients of
-  `A * q + B * p`, with degree `k` in the first row.
-* `Polynomial.coeff_subresultant`: at a strict index `j < min m n`, the coefficients are the
-  prescribed minors through degree `j`, and vanish above `j`; outside that range they all
+* {forward}`Polynomial.subresultantCoeffMatrix_eq_updateRow`: the coefficient matrix replaces the
+  first row of the principal matrix.
+* {forward}`Polynomial.subresultantCoeffMatrix_mulVec`: the coefficient matrix reads the
+  coefficients of $`A \cdot q + B \cdot p`, with degree $`k` in the first row.
+* {forward}`Polynomial.coeff_subresultant`: at a strict index $`j < \min(m, n)`, the coefficients
+  are the prescribed minors through degree $`j`, and vanish above $`j`; outside that range they all
   vanish.
-* `Polynomial.degree_subresultant_le`: the subresultant polynomial has degree at most
-  `j`.
-* `Polynomial.subresultant_map_map`: fixed-bound subresultant polynomials commute with
+* {forward}`Polynomial.degree_subresultant_le`: the subresultant polynomial has degree at most
+  $`j`.
+* {forward}`Polynomial.subresultant_map_map`: fixed-bound subresultant polynomials commute with
   coefficient maps.
-* `Polynomial.subresultant_map_of_natDegree_eq`: at the actual degrees, they commute with
+* {forward}`Polynomial.subresultant_map_of_natDegree_eq`: at the actual degrees, they commute with
   coefficient maps that preserve both degrees.
-* `Polynomial.subresultant_comm`: swapping the inputs gives the Sylvester block-swap
+* {forward}`Polynomial.subresultant_comm`: swapping the inputs gives the Sylvester block-swap
   sign.
-* `Polynomial.psc_C_mul_left`, `Polynomial.psc_C_mul_right`: scaling one polynomial by a constant
-  scales the principal subresultant coefficient by a power of that constant.
-* `Polynomial.subresultant_zero_left`, `Polynomial.subresultant_zero_right`: a zero input gives
-  zero subresultant polynomials; the minors with a nonempty column block of the zero input vanish.
-* `Polynomial.subresultant_succ_succ_self`: with equal bounds `j + 1`, the subresultant at index
-  `j` is `p_{j+1} q - q_{j+1} p`.
+* {forward}`Polynomial.psc_C_mul_left`, {forward}`Polynomial.psc_C_mul_right`: scaling one
+  polynomial by a constant scales the principal subresultant coefficient by a power of that
+  constant.
+* {forward}`Polynomial.subresultant_zero_left`, {forward}`Polynomial.subresultant_zero_right`: a
+  zero input gives zero subresultant polynomials; the minors with a nonempty column block of the
+  zero input vanish.
+* {forward}`Polynomial.subresultant_succ_succ_self`: with equal bounds $`j + 1`, the subresultant at
+  index $`j` is $`p_{j+1} q - q_{j+1} p`.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapter 4.
-* Q. Vermande, *Cylindrical Algebraic Decomposition in Coq/Rocq*, §3.
+* Q. Vermande, _Cylindrical Algebraic Decomposition in Coq/Rocq_, §3.
 -/
 
 public section
@@ -62,12 +67,13 @@ open TauCeti
 
 variable {R S : Type*}
 
-/-- The coefficient matrix whose determinant is the coefficient of degree `k` in the subresultant
-polynomial at a strict index `j < min m n` and formal degree bounds `m` and `n`.  The matrix is
-defined for all indices; outside the strict range its determinant is only scalar data.
+/-- The coefficient matrix whose determinant is the coefficient of degree {lean}`k` in the
+subresultant polynomial at a strict index {lean}`j < min m n` and formal degree bounds {lean}`m` and
+{lean}`n`. The matrix is defined for all indices; outside the strict range its determinant is only
+scalar data.
 
-The first row of `subresultantMatrix p q m n j`, which reads coefficients of degree `j`, is
-replaced by the row reading coefficients of degree `k`.  Applications use `k ≤ j`. -/
+The first row of {lean}`subresultantMatrix p q m n j`, which reads coefficients of degree {lean}`j`,
+is replaced by the row reading coefficients of degree {lean}`k`. Applications use $`k \le j`. -/
 def subresultantCoeffMatrix [Semiring R]
     (p q : R[X]) (m n j k : ℕ) :
     Matrix (Fin ((m - j) + (n - j))) (Fin ((m - j) + (n - j))) R :=
@@ -77,7 +83,7 @@ def subresultantCoeffMatrix [Semiring R]
       (fun l => if (l : ℕ) ≤ d ∧ d ≤ l.val + n then q.coeff (d - l.val) else 0)
       (fun l => if (l : ℕ) ≤ d ∧ d ≤ l.val + m then p.coeff (d - l.val) else 0)
 
-/-- An entry in the first, `q`-column block of a subresultant coefficient matrix. -/
+/-- An entry in the first, {lean}`q`-column block of a subresultant coefficient matrix. -/
 @[simp]
 theorem subresultantCoeffMatrix_castAdd [Semiring R]
     (p q : R[X]) (m n j k : ℕ) (i : Fin ((m - j) + (n - j))) (l : Fin (m - j)) :
@@ -86,7 +92,7 @@ theorem subresultantCoeffMatrix_castAdd [Semiring R]
       if (l : ℕ) ≤ d ∧ d ≤ l.val + n then q.coeff (d - l.val) else 0 := by
   simp [subresultantCoeffMatrix]
 
-/-- An entry in the second, `p`-column block of a subresultant coefficient matrix. -/
+/-- An entry in the second, {lean}`p`-column block of a subresultant coefficient matrix. -/
 @[simp]
 theorem subresultantCoeffMatrix_natAdd [Semiring R]
     (p q : R[X]) (m n j k : ℕ) (i : Fin ((m - j) + (n - j))) (l : Fin (n - j)) :
@@ -130,8 +136,8 @@ theorem subresultantCoeffMatrix_congr_right [Semiring R] {p q q' : R[X]} {m n j 
     split_ifs <;> first | rfl | exact h _ (by omega)
   | right l => simp
 
-/-- A subresultant coefficient matrix replaces the row of degree `j` of the principal
-matrix by the row of degree `k`. -/
+/-- A subresultant coefficient matrix replaces the row of degree {lean}`j` of the principal
+matrix by the row of degree {lean}`k`. -/
 theorem subresultantCoeffMatrix_eq_updateRow [Semiring R]
     (p q : R[X]) (m n j k : ℕ)
     (i₀ : Fin ((m - j) + (n - j))) (hi₀ : i₀.val = 0) :
@@ -145,9 +151,9 @@ theorem subresultantCoeffMatrix_eq_updateRow [Semiring R]
   · have hi' : i.val ≠ 0 := fun h => hi (Fin.ext (h.trans hi₀.symm))
     induction l using Fin.addCases <;> simp [Matrix.updateRow_apply, hi, hi']
 
-/-- A subresultant coefficient matrix reads coefficients of `A * q + B * p` from the
-coefficient vector of `(A, B)`. Its first row reads degree `k`; the other rows read degrees
-`i.val + j`. The formal bounds dominate the actual input degrees. -/
+/-- A subresultant coefficient matrix reads coefficients of $`A \cdot q + B \cdot p` from the
+coefficient vector of $`(A, B)`. Its first row reads degree {lean}`k`; the other rows read degrees
+{lean}`i.val + j`. The formal bounds dominate the actual input degrees. -/
 theorem subresultantCoeffMatrix_mulVec [CommSemiring R] [DecidableEq R]
     {p q : R[X]} {m n : ℕ} (hm : p.natDegree ≤ m) (hn : q.natDegree ≤ n) (j k : ℕ)
     (v : Fin ((m - j) + (n - j)) → R) (i : Fin ((m - j) + (n - j))) :
@@ -157,7 +163,7 @@ theorem subresultantCoeffMatrix_mulVec [CommSemiring R] [DecidableEq R]
         (if i.val = 0 then k else i.val + j) :=
   coefficientRow_dotProduct hm hn (m - j) (n - j) (if i.val = 0 then k else i.val + j) v
 
-/-- At `k = j`, the coefficient matrix is the principal subresultant matrix. -/
+/-- At $`k = j`, the coefficient matrix is the principal subresultant matrix. -/
 @[simp]
 theorem subresultantCoeffMatrix_self [Semiring R]
     (p q : R[X]) (m n j : ℕ) :
@@ -185,10 +191,10 @@ theorem subresultantCoeffMatrix_comm [Semiring R]
   ext i l
   induction l using Fin.addCases <;> simp [subresultantCoeffMatrix, finAddFlip]
 
-/-- The scalar minor used as the coefficient of degree `k ≤ j` in the subresultant polynomial at
-a strict index `j < min m n`.  It is defined for all indices; outside the strict range it is
-scalar data only (the subresultant polynomial is then zero), e.g. the empty determinant `1` at
-`m = n = j = 0`. -/
+/-- The scalar minor used as the coefficient of degree $`k \le j` in the subresultant polynomial at
+a strict index {lean}`j < min m n`.  It is defined for all indices; outside the strict range it is
+scalar data only (the subresultant polynomial is then zero), e.g. the empty determinant $`1` at
+$`m = n = j = 0`. -/
 def subresultantCoeff [CommRing R]
     (p q : R[X]) (m n j k : ℕ) : R :=
   (subresultantCoeffMatrix p q m n j k).det
@@ -220,7 +226,7 @@ theorem subresultantCoeff_right_bound [CommRing R] (p q : R[X]) {m n k : ℕ}
   rw [subresultantCoeff_def, Matrix.det_of_isUpperTriangular htri]
   simp [hdiag, Finset.prod_ite, Finset.filter_ne', Finset.filter_eq', Finset.card_erase_of_mem]
 
-/-- The coefficient minor at `k = j` is the principal subresultant coefficient. -/
+/-- The coefficient minor at $`k = j` is the principal subresultant coefficient. -/
 @[simp]
 theorem subresultantCoeff_self [CommRing R]
     (p q : R[X]) (m n j : ℕ) :
@@ -261,7 +267,7 @@ theorem subresultantCoeff_left_bound [CommRing R] (p q : R[X]) {m n k : ℕ}
   rw [subresultantCoeff_comm, subresultantCoeff_right_bound q p hmn hk]
   simp
 
-/-- Scaling the left polynomial by `r` scales every coefficient minor by `r ^ (n - j)`. -/
+/-- Scaling the left polynomial by {lean}`r` scales every coefficient minor by $`r^{n - j}`. -/
 theorem subresultantCoeff_C_mul_left [CommRing R]
     (p q : R[X]) (r : R) (m n j k : ℕ) :
     subresultantCoeff (C r * p) q m n j k =
@@ -274,7 +280,7 @@ theorem subresultantCoeff_C_mul_left [CommRing R]
     Fin.prod_univ_add]
   simp
 
-/-- Scaling the right polynomial by `r` scales every coefficient minor by `r ^ (m - j)`. -/
+/-- Scaling the right polynomial by {lean}`r` scales every coefficient minor by $`r^{m - j}`. -/
 theorem subresultantCoeff_C_mul_right [CommRing R]
     (p q : R[X]) (r : R) (m n j k : ℕ) :
     subresultantCoeff p (C r * q) m n j k =
@@ -282,26 +288,28 @@ theorem subresultantCoeff_C_mul_right [CommRing R]
   rw [subresultantCoeff_comm, subresultantCoeff_C_mul_left, mul_left_comm,
     ← subresultantCoeff_comm]
 
-/-- Scaling the left polynomial by a constant `r` scales the principal subresultant coefficient by
-`r ^ (n - j)`, where `n - j` counts the columns of the principal subresultant matrix that read
-shifts of the left polynomial. At index `0` it recovers `Polynomial.resultant_C_mul_left`. -/
+/-- Scaling the left polynomial by a constant {lean}`r` scales the principal subresultant
+coefficient by $`r^{n - j}`, where $`n - j` counts the columns of the principal subresultant matrix
+that read shifts of the left polynomial. At index $`0` it recovers
+{name}`Polynomial.resultant_C_mul_left`. -/
 theorem psc_C_mul_left [CommRing R] (p q : R[X]) (r : R) (m n j : ℕ) :
     psc (C r * p) q m n j = r ^ (n - j) * psc p q m n j := by
   simpa using subresultantCoeff_C_mul_left p q r m n j j
 
-/-- Scaling the right polynomial by a constant `r` scales the principal subresultant coefficient by
-`r ^ (m - j)`, where `m - j` counts the columns of the principal subresultant matrix that read
-shifts of the right polynomial. At index `0` it recovers `Polynomial.resultant_C_mul_right`. -/
+/-- Scaling the right polynomial by a constant {lean}`r` scales the principal subresultant
+coefficient by $`r^{m - j}`, where $`m - j` counts the columns of the principal subresultant matrix
+that read shifts of the right polynomial. At index $`0` it recovers
+{name}`Polynomial.resultant_C_mul_right`. -/
 theorem psc_C_mul_right [CommRing R] (p q : R[X]) (r : R) (m n j : ℕ) :
     psc p (C r * q) m n j = r ^ (m - j) * psc p q m n j := by
   simpa using subresultantCoeff_C_mul_right p q r m n j j
 
-/-- The fixed-bound subresultant polynomial at index `j`.
+/-- The fixed-bound subresultant polynomial at index {lean}`j`.
 
-Its coefficient of degree `k ≤ j` is `subresultantCoeff p q m n j k`; all coefficients above
-`j` vanish.  This definition is the subresultant polynomial only at strict indices
-`j < min m n` and returns zero outside that range; terminal data, including the empty
-determinant, is represented by `psc` instead. -/
+Its coefficient of degree $`k \le j` is {name}`subresultantCoeff` of $`p`, $`q`, $`m`, $`n`, $`j`
+and $`k`; all coefficients above {lean}`j` vanish. This definition is the subresultant polynomial
+only at strict indices {lean}`j < min m n` and returns zero outside that range; terminal data,
+including the empty determinant, is represented by {name}`psc` instead. -/
 noncomputable def subresultant [CommRing R]
     (p q : R[X]) (m n j : ℕ) : R[X] := by
   classical
@@ -322,7 +330,7 @@ theorem coeff_subresultant [CommRing R]
       simp [subresultant, hj, hkj, hk]
   · simp [subresultant, hj]
 
-/-- `subresultant` returns zero at and beyond the terminal index `min m n`. -/
+/-- {name}`subresultant` returns zero at and beyond the terminal index {lean}`min m n`. -/
 @[simp]
 theorem subresultant_eq_zero_of_min_le [CommRing R]
     (p q : R[X]) (m n j : ℕ) (hj : min m n ≤ j) :
@@ -342,7 +350,7 @@ theorem subresultant_zero [CommRing R]
   · rw [coeff_C_of_ne_zero hk]
     simp [h, hk]
 
-/-- The subresultant polynomial at index `j` has degree at most `j`. -/
+/-- The subresultant polynomial at index {lean}`j` has degree at most {lean}`j`. -/
 theorem degree_subresultant_le [CommRing R]
     (p q : R[X]) (m n j : ℕ) :
     (subresultant p q m n j).degree ≤ j := by
@@ -350,7 +358,7 @@ theorem degree_subresultant_le [CommRing R]
   intro k hk
   simp [show ¬ k ≤ j by exact_mod_cast hk.not_ge]
 
-/-- At a strict index `j < min m n`, the subresultant polynomial has degree exactly `j`
+/-- At a strict index {lean}`j < min m n`, the subresultant polynomial has degree exactly {lean}`j`
 precisely when its principal coefficient does not vanish. -/
 theorem degree_subresultant_eq_iff [CommRing R]
     (p q : R[X]) (m n j : ℕ) (hj : j < min m n) :
@@ -374,9 +382,12 @@ theorem subresultant_map_map [CommRing R] [CommRing S]
 
 /-- At the actual degrees, subresultant polynomials commute with a coefficient map that preserves
 both degrees, for instance one that does not kill the leading coefficients
-(`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). When a degree drops, the degree-drop formulas
-`Polynomial.map_subresultant_of_right_degree_drop` and
-`Polynomial.map_subresultant_of_left_degree_drop` apply instead. -/
+({name}`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). When a degree drops, the degree-drop
+formulas
+{name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Polynomial")}`Polynomial.map_subresultant_of_right_degree_drop`
+and
+{name (scope := "TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Polynomial")}`Polynomial.map_subresultant_of_left_degree_drop`
+apply instead. -/
 theorem subresultant_map_of_natDegree_eq [CommRing R] [CommRing S] (f : R →+* S)
     {p q : R[X]} (hp : (p.map f).natDegree = p.natDegree) (hq : (q.map f).natDegree = q.natDegree)
     (j : ℕ) :
@@ -384,8 +395,8 @@ theorem subresultant_map_of_natDegree_eq [CommRing R] [CommRing S] (f : R →+* 
       (subresultant p q p.natDegree q.natDegree j).map f := by
   rw [hp, hq, subresultant_map_map]
 
-/-- Scaling the left input by `r` scales its subresultant polynomial at index `j` by
-`r ^ (n - j)`. -/
+/-- Scaling the left input by {lean}`r` scales its subresultant polynomial at index {lean}`j` by
+$`r^{n - j}`. -/
 theorem subresultant_C_mul_left [CommRing R]
     (p q : R[X]) (r : R) (m n j : ℕ) :
     subresultant (C r * p) q m n j = C (r ^ (n - j)) * subresultant p q m n j := by
@@ -394,8 +405,8 @@ theorem subresultant_C_mul_left [CommRing R]
   by_cases hj : j < min m n <;> by_cases hkj : k ≤ j <;>
     simp [hj, hkj, subresultantCoeff_C_mul_left]
 
-/-- Scaling the right input by `r` scales its subresultant polynomial at index `j` by
-`r ^ (m - j)`. -/
+/-- Scaling the right input by {lean}`r` scales its subresultant polynomial at index {lean}`j` by
+$`r^{m - j}`. -/
 theorem subresultant_C_mul_right [CommRing R]
     (p q : R[X]) (r : R) (m n j : ℕ) :
     subresultant p (C r * q) m n j = C (r ^ (m - j)) * subresultant p q m n j := by
@@ -416,7 +427,7 @@ theorem subresultant_comm [CommRing R]
 
 /-! ### Zero inputs -/
 
-/-- A zero left input makes a coefficient minor vanish when its column block, of size `n - j`,
+/-- A zero left input makes a coefficient minor vanish when its column block, of size $`n - j`,
 is nonempty. -/
 @[simp]
 theorem subresultantCoeff_zero_left [CommRing R] (q : R[X]) {m n j : ℕ} (hjn : j < n) (k : ℕ) :
@@ -424,7 +435,7 @@ theorem subresultantCoeff_zero_left [CommRing R] (q : R[X]) {m n j : ℕ} (hjn :
   simpa [zero_pow (Nat.sub_ne_zero_of_lt hjn)] using
     subresultantCoeff_C_mul_left (0 : R[X]) q 0 m n j k
 
-/-- A zero right input makes a coefficient minor vanish when its column block, of size `m - j`,
+/-- A zero right input makes a coefficient minor vanish when its column block, of size $`m - j`,
 is nonempty. -/
 @[simp]
 theorem subresultantCoeff_zero_right [CommRing R] (p : R[X]) {m n j : ℕ} (hjm : j < m) (k : ℕ) :
@@ -432,17 +443,17 @@ theorem subresultantCoeff_zero_right [CommRing R] (p : R[X]) {m n j : ℕ} (hjm 
   simpa [zero_pow (Nat.sub_ne_zero_of_lt hjm)] using
     subresultantCoeff_C_mul_right p (0 : R[X]) 0 m n j k
 
-/-- A zero left input makes the principal coefficient vanish below the right bound. At `j = n`
-the empty column block gives instead `psc 0 q m n n = q.coeff n ^ (m - n)`
-(`Polynomial.psc_right_bound`). -/
+/-- A zero left input makes the principal coefficient vanish below the right bound. At $`j = n`
+the empty column block gives instead {lean}`psc 0 q m n n = q.coeff n ^ (m - n)`
+({name}`Polynomial.psc_right_bound`). -/
 @[simp]
 theorem psc_zero_left [CommRing R] (q : R[X]) {m n j : ℕ} (hjn : j < n) :
     psc 0 q m n j = 0 := by
   simpa using subresultantCoeff_zero_left q (m := m) hjn j
 
-/-- A zero right input makes the principal coefficient vanish below the left bound. At `j = m`
-the empty column block gives instead `psc p 0 m n m = p.coeff m ^ (n - m)`
-(`Polynomial.psc_left_bound`). -/
+/-- A zero right input makes the principal coefficient vanish below the left bound. At $`j = m`
+the empty column block gives instead {lean}`psc p 0 m n m = p.coeff m ^ (n - m)`
+({name}`Polynomial.psc_left_bound`). -/
 @[simp]
 theorem psc_zero_right [CommRing R] (p : R[X]) {m n j : ℕ} (hjm : j < m) :
     psc p 0 m n j = 0 := by
@@ -470,8 +481,8 @@ theorem subresultant_zero_right [CommRing R] (p : R[X]) (m n j : ℕ) :
 
 /-! ### Equal degree bounds -/
 
-/-- With equal bounds `j + 1`, the coefficient minors at index `j` are the `2 × 2`
-determinants `p_{j+1} q_k - q_{j+1} p_k`. -/
+/-- With equal bounds $`j + 1`, the coefficient minors at index {lean}`j` are the $`2 \times 2`
+determinants $`p_{j+1} q_k - q_{j+1} p_k`. -/
 theorem subresultantCoeff_succ_succ_self [CommRing R] (p q : R[X]) {j k : ℕ} (hk : k ≤ j + 1) :
     subresultantCoeff p q (j + 1) (j + 1) j k =
       p.coeff (j + 1) * q.coeff k - q.coeff (j + 1) * p.coeff k := by
@@ -485,14 +496,14 @@ theorem subresultantCoeff_succ_succ_self [CommRing R] (p q : R[X]) {j k : ℕ} (
     subresultantCoeffMatrix_natAdd, Fin.val_castAdd, Fin.val_natAdd]
   simp [hk, mul_comm, add_comm 1 j]
 
-/-- With equal bounds `j + 1`, the principal coefficient at index `j` is
-`p_{j+1} q_j - q_{j+1} p_j`. -/
+/-- With equal bounds $`j + 1`, the principal coefficient at index {lean}`j` is
+$`p_{j+1} q_j - q_{j+1} p_j`. -/
 theorem psc_succ_succ_self [CommRing R] (p q : R[X]) (j : ℕ) :
     psc p q (j + 1) (j + 1) j = p.coeff (j + 1) * q.coeff j - q.coeff (j + 1) * p.coeff j := by
   simpa using subresultantCoeff_succ_succ_self p q (Nat.le_succ j)
 
-/-- **Equal degrees.** With equal bounds `j + 1` dominating both degrees, the subresultant
-polynomial at index `j` is `p_{j+1} q - q_{j+1} p`, the first step of a pseudo-division of
+/-- *Equal degrees.* With equal bounds $`j + 1` dominating both degrees, the subresultant
+polynomial at index {lean}`j` is $`p_{j+1} q - q_{j+1} p`, the first step of a pseudo-division of
 polynomials of the same degree. -/
 theorem subresultant_succ_succ_self [CommRing R] {p q : R[X]} {j : ℕ}
     (hp : p.natDegree ≤ j + 1) (hq : q.natDegree ≤ j + 1) :

@@ -11,51 +11,56 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of polynomial factors modulo a prime
 
-For an integral polynomial `f` and a prime `p`, `Polynomial.factorDegrees f p` is the multiset of
-degrees of the monic irreducible factors of the reduction of `f` modulo `p`. Multiplicities are
-retained: a repeated irreducible factor contributes its degree repeatedly.
+For an integral polynomial $`f` and a prime $`p`, {forward}`Polynomial.factorDegrees` applied to
+$`f` and $`p` is the multiset of degrees of the monic irreducible factors of the reduction of $`f`
+modulo $`p`. Multiplicities are retained: a repeated irreducible factor contributes its degree
+repeatedly.
 
 This file gives the generic polynomial API for the carrier: membership, products, total degree,
-and its relationship with irreducibility. Worked examples for `X ^ 5 - X - 1` are in
-`TauCeti/FieldTheory/GaloisGroups/FactorDegrees.lean`.
+and its relationship with irreducibility. Worked examples for $`X^5 - X - 1` are in
+{module -checked}`TauCeti.FieldTheory.GaloisGroups.FactorDegrees`.
 
 ## Main declarations
 
-* `Polynomial.factorDegrees`: the multiset of factor degrees of `f` modulo `p`.
-* `Polynomial.factorDegrees_def`: a convenient defining equation for the carrier.
-* `Polynomial.mem_factorDegrees_iff`: a number occurs as a factor degree exactly when it is the
-  degree of a normalized irreducible factor of the reduction.
-* `Polynomial.factorDegrees_mul`: the factor degrees of a product with nonzero reductions are the
-  sum of the factor degrees.
-* `Polynomial.factorDegrees_eq_map_natDegree_of_map_eq_prod`: compute the factor degrees from any
-  factorization of the reduction into irreducibles.
-* `Polynomial.sum_factorDegrees_eq_natDegree_map`, `Polynomial.Monic.sum_factorDegrees`: the
-  factor degrees sum to the degree after reduction, which for monic `f` is `f.natDegree`.
-* `Polynomial.card_factorDegrees_eq_one_iff`: the reduction is irreducible exactly when `f` has a
-  single factor degree, counted with multiplicity.
-* `Polynomial.factorDegrees_eq_singleton_iff`: the factor degrees are `{n}` exactly when the
-  reduction is irreducible of degree `n`.
-* `Polynomial.squarefree_map_of_nodup_factorDegrees`: pairwise distinct factor degrees force the
-  reduction to be squarefree.
-* `Polynomial.nodup_normalizedFactors_map_of_not_dvd_discr`: at a prime dividing neither the
-  leading coefficient nor the discriminant, every irreducible factor of the reduction occurs once,
-  so the factor degrees are the degrees of the distinct factors.
-* `Polynomial.count_one_factorDegrees_eq_card_roots`, `Polynomial.count_one_factorDegrees_le`: at
-  such a prime the number of linear factors is the number of distinct roots of the reduction in
-  `ZMod p`, hence at most `p`.
+* {forward}`Polynomial.factorDegrees`: the multiset of factor degrees of $`f` modulo $`p`.
+* {forward}`Polynomial.factorDegrees_def`: a convenient defining equation for the carrier.
+* {forward}`Polynomial.mem_factorDegrees_iff`: a number occurs as a factor degree exactly when it is
+  the degree of a normalized irreducible factor of the reduction.
+* {forward}`Polynomial.factorDegrees_mul`: the factor degrees of a product with nonzero reductions
+  are the sum of the factor degrees.
+* {forward}`Polynomial.factorDegrees_eq_map_natDegree_of_map_eq_prod`: compute the factor degrees
+  from any factorization of the reduction into irreducibles.
+* {forward}`Polynomial.sum_factorDegrees_eq_natDegree_map`,
+  {forward}`Polynomial.Monic.sum_factorDegrees`: the factor degrees sum to the degree after
+  reduction, which for monic $`f` is {forward_lean}`(f : Polynomial ℤ).natDegree`.
+* {forward}`Polynomial.card_factorDegrees_eq_one_iff`: the reduction is irreducible exactly when
+  $`f` has a single factor degree, counted with multiplicity.
+* {forward}`Polynomial.factorDegrees_eq_singleton_iff`: the factor degrees are
+  {forward_lean}`({n} : Multiset ℕ)` exactly when the reduction is irreducible of degree $`n`.
+* {forward}`Polynomial.squarefree_map_of_nodup_factorDegrees`: pairwise distinct factor degrees
+  force the reduction to be squarefree.
+* {forward}`Polynomial.nodup_normalizedFactors_map_of_not_dvd_discr`: at a prime dividing neither
+  the leading coefficient nor the discriminant, every irreducible factor of the reduction occurs
+  once, so the factor degrees are the degrees of the distinct factors.
+* {forward}`Polynomial.count_one_factorDegrees_eq_card_roots`,
+  {forward}`Polynomial.count_one_factorDegrees_le`: at such a prime the number of linear factors is
+  the number of distinct roots of the reduction in {forward_lean}`ZMod p`, hence at most $`p`.
 
 Away from such primes nothing of this kind holds: a factor of the reduction can repeat, and when
-`p` divides the leading coefficient the degree drops. Worked instances of both are in
-`TauCeti/FieldTheory/GaloisGroups/FactorDegrees.lean`.
+$`p` divides the leading coefficient the degree drops. Worked instances of both are in
+{module -checked}`TauCeti.FieldTheory.GaloisGroups.FactorDegrees`.
 
 ## References
 
-* D. A. Marcus, *Number Fields*, 2nd edition, Springer 2018, Chapter 4.
-* J. Neukirch, *Algebraic Number Theory*, Springer 1999, Chapter I, §8.
+* D. A. Marcus, _Number Fields_, 2nd edition, Springer 2018, Chapter 4.
+* J. Neukirch, _Algebraic Number Theory_, Springer 1999, Chapter I, §8.
 -/
 
 public section
@@ -72,21 +77,21 @@ noncomputable def factorDegrees (f : ℤ[X]) (p : ℕ) [Fact p.Prime] :
   Multiset.map Polynomial.natDegree
     (normalizedFactors (f.map (Int.castRingHom (ZMod p))))
 
-/-- A convenient defining equation for `Polynomial.factorDegrees`. -/
+/-- A convenient defining equation for {name}`Polynomial.factorDegrees`. -/
 theorem factorDegrees_def (f : ℤ[X]) (p : ℕ) [Fact p.Prime] :
     f.factorDegrees p = Multiset.map Polynomial.natDegree
       (normalizedFactors (f.map (Int.castRingHom (ZMod p)))) :=
   (rfl)
 
-/-- A natural number occurs in `f.factorDegrees p` exactly when it is the degree of a normalized
-irreducible factor of the reduction of `f` modulo `p`. -/
+/-- A natural number occurs in {lean}`f.factorDegrees p` exactly when it is the degree of a
+normalized irreducible factor of the reduction of {lean}`f` modulo {lean}`p`. -/
 @[simp]
 theorem mem_factorDegrees_iff {f : ℤ[X]} {p d : ℕ} [Fact p.Prime] :
     d ∈ f.factorDegrees p ↔ ∃ q ∈ normalizedFactors (f.map (Int.castRingHom (ZMod p))),
       q.natDegree = d := by
   simp [factorDegrees_def]
 
-/-- Every degree occurring in `f.factorDegrees p` is positive. -/
+/-- Every degree occurring in {lean}`f.factorDegrees p` is positive. -/
 @[grind →]
 theorem pos_of_mem_factorDegrees {f : ℤ[X]} {p d : ℕ} [Fact p.Prime]
     (hd : d ∈ f.factorDegrees p) : 0 < d := by
@@ -142,7 +147,8 @@ theorem Monic.sum_factorDegrees {f : ℤ[X]} (hf : f.Monic) (p : ℕ)
     [Fact p.Prime] : (f.factorDegrees p).sum = f.natDegree := by
   rw [sum_factorDegrees_eq_natDegree_map, hf.natDegree_map]
 
-/-- If the reduction of `f` modulo `p` is irreducible, its only factor degree is its degree. -/
+/-- If the reduction of {lean}`f` modulo {lean}`p` is irreducible, its only factor degree is its
+degree. -/
 theorem factorDegrees_eq_singleton_of_irreducible (f : ℤ[X]) (p : ℕ)
     [Fact p.Prime] (h : Irreducible (f.map (Int.castRingHom (ZMod p)))) :
     f.factorDegrees p = {(f.map (Int.castRingHom (ZMod p))).natDegree} := by
@@ -155,8 +161,8 @@ theorem card_factorDegrees_eq_one_iff {f : ℤ[X]} {p : ℕ} [Fact p.Prime] :
     (f.factorDegrees p).card = 1 ↔ Irreducible (f.map (Int.castRingHom (ZMod p))) := by
   rw [card_factorDegrees, card_normalizedFactors_eq_one_iff]
 
-/-- The factor degrees of `f` modulo `p` are the singleton `{n}` exactly when the reduction is
-irreducible of degree `n`. -/
+/-- The factor degrees of {lean}`f` modulo {lean}`p` are the singleton
+{forward_lean}`({n} : Multiset ℕ)` exactly when the reduction is irreducible of degree {lean}`n`. -/
 @[simp]
 theorem factorDegrees_eq_singleton_iff {f : ℤ[X]} {p n : ℕ}
     [Fact p.Prime] :
@@ -188,29 +194,29 @@ theorem squarefree_map_of_nodup_factorDegrees {f : ℤ[X]} {p : ℕ}
 
 /-! ### Multiplicity one at primes not dividing the discriminant -/
 
-/-- **Multiplicity one.** If the prime `p` divides neither the leading coefficient nor the
-discriminant of `f`, then each normalized irreducible factor of the reduction of `f` modulo `p`
-occurs exactly once: the factor degrees are the degrees of the distinct irreducible factors of
-the reduction. -/
+/-- *Multiplicity one.* If the prime {lean}`p` divides neither the leading coefficient nor the
+discriminant of {lean}`f`, then each normalized irreducible factor of the reduction of {lean}`f`
+modulo {lean}`p` occurs exactly once: the factor degrees are the degrees of the distinct irreducible
+factors of the reduction. -/
 theorem nodup_normalizedFactors_map_of_not_dvd_discr {f : ℤ[X]} {p : ℕ}
     [Fact p.Prime] (hlc : ¬ (p : ℤ) ∣ f.leadingCoeff) (hd : ¬ (p : ℤ) ∣ f.discr) :
     (normalizedFactors (f.map (Int.castRingHom (ZMod p)))).Nodup := by
   have hsep := (f.separable_map_zmod_iff_not_dvd_discr p hlc).mpr hd
   exact (squarefree_iff_nodup_normalizedFactors hsep.ne_zero).mp hsep.squarefree
 
-/-- If the prime `p` divides neither the leading coefficient nor the discriminant of `f`, the
-number of factor degrees equal to `1` is the number of distinct roots of the reduction of `f` in
-`ZMod p`. -/
+/-- If the prime {lean}`p` divides neither the leading coefficient nor the discriminant of
+{lean}`f`, the number of factor degrees equal to $`1` is the number of distinct roots of the
+reduction of {lean}`f` in {lean}`ZMod p`. -/
 theorem count_one_factorDegrees_eq_card_roots {f : ℤ[X]} {p : ℕ}
     [Fact p.Prime] (hlc : ¬ (p : ℤ) ∣ f.leadingCoeff) (hd : ¬ (p : ℤ) ∣ f.discr) :
     (f.factorDegrees p).count 1 = (f.map (Int.castRingHom (ZMod p))).roots.toFinset.card := by
   have hsep := (f.separable_map_zmod_iff_not_dvd_discr p hlc).mpr hd
   rw [factorDegrees_def, count_one_map_natDegree_normalizedFactors hsep.squarefree]
 
-/-- If the prime `p` divides neither the leading coefficient nor the discriminant of `f`, then at
-most `p` factor degrees equal `1`: the reduction is squarefree, so its linear factors are distinct
-and each has its own root in `ZMod p`. For instance, no monic integral cubic with odd discriminant
-has three linear factors modulo `2`. -/
+/-- If the prime {lean}`p` divides neither the leading coefficient nor the discriminant of
+{lean}`f`, then at most {lean}`p` factor degrees equal $`1`: the reduction is squarefree, so its
+linear factors are distinct and each has its own root in {lean}`ZMod p`. For instance, no monic
+integral cubic with odd discriminant has three linear factors modulo $`2`. -/
 theorem count_one_factorDegrees_le {f : ℤ[X]} {p : ℕ} [Fact p.Prime]
     (hlc : ¬ (p : ℤ) ∣ f.leadingCoeff) (hd : ¬ (p : ℤ) ∣ f.discr) :
     (f.factorDegrees p).count 1 ≤ p := by

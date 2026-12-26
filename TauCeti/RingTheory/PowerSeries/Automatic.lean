@@ -11,47 +11,53 @@ public import TauCeti.RingTheory.PowerSeries.Cartier
 import TauCeti.Algebra.Polynomial.Card.BoundedCoeff
 import TauCeti.RingTheory.LaurentSeries.Cartier
 import TauCeti.RingTheory.PowerSeries.OreRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic power series over a finite field have automatic coefficients
 
-Let `K` be a finite field with `q` elements. If a power series `f = ∑ aₙ Xⁿ ∈ K⟦X⟧` is algebraic
-over `K[X]`, then its coefficient sequence `(aₙ)` is `q`-automatic
-(`PowerSeries.isAutomatic_coeff_of_isAlgebraic`). This is the direction "algebraic implies
+Let $`K` be a finite field with $`q` elements. If a power series $`f = \sum a_n X^n \in K[[X]]` is
+algebraic over $`K[X]`, then its coefficient sequence $`(a_n)` is $`q`-automatic
+({forward}`PowerSeries.isAutomatic_coeff_of_isAlgebraic`). This is the direction "algebraic implies
 automatic" of Christol's theorem.
 
-The proof goes through the `q`-kernel. The Cartier operator `Λ_r = PowerSeries.cartier K q r`
-sends `∑ aₙ Xⁿ` to `∑ a_{q n + r} Xⁿ`, so the coefficient sequences of the iterated Cartier
-images of `f` are exactly the elements of the `q`-kernel of `(aₙ)`; if `f` lies in a finite set
-of power series stable under every `Λ_r` with `r < q`, the kernel is finite and Eilenberg's
-theorem makes `(aₙ)` automatic (`PowerSeries.isAutomatic_coeff_of_finite_cartier_stable`, which
-holds over every semiring and in every base `k ≥ 2`).
+The proof goes through the $`q`-kernel. The Cartier operator $`\Lambda_r`, given by
+{forward_lean (ns := PowerSeries)}`PowerSeries.cartier K q r` sends $`\sum a_n X^n` to
+$`\sum a_{q n + r} X^n`, so the coefficient sequences of the iterated Cartier images of $`f` are
+exactly the elements of the $`q`-kernel of $`(a_n)`; if $`f` lies in a finite set of power series
+stable under every $`\Lambda_r` with $`r < q`, the kernel is finite and Eilenberg's theorem makes
+$`(a_n)` automatic ({forward}`PowerSeries.isAutomatic_coeff_of_finite_cartier_stable`, which holds
+over every semiring and in every base $`k \ge 2`).
 
-Such a finite stable set exists for algebraic `f`
-(`PowerSeries.exists_finite_cartier_stable_of_isAlgebraic`). By
-`PowerSeries.exists_ore_relation`, `∑_{i ≤ m} aᵢ f ^ q ^ i = 0` with `aᵢ ∈ K[X]` and `a₀ ≠ 0`.
-In the Laurent series field put `g = f / a₀`; then `g = ∑_{1 ≤ i ≤ m} bᵢ g ^ q ^ i` with
-`bᵢ = -aᵢ a₀ ^ (q ^ i - 2) ∈ K[X]`. Let `N` bound the degrees of `a₀` and of the `bᵢ`. The set
-`H` of the sums `∑_{i ≤ m} cᵢ g ^ q ^ i` with `cᵢ ∈ K[X]` of degree at most `N` is finite and
-contains `f = a₀ g`. Substituting the relation for `g` in the term `c₀ g` and using
-`Λ_r (u ^ q * v) = u * Λ_r v` gives
-`Λ_r (∑_{i ≤ m} cᵢ g ^ q ^ i) = ∑_{i < m} Λ_r (c₀ b_{i + 1} + c_{i + 1}) g ^ q ^ i`,
-whose coefficients have degree at most `2 N / q ≤ N`. Hence `H` is stable under the `Λ_r`.
+Such a finite stable set exists for algebraic $`f`
+({forward}`PowerSeries.exists_finite_cartier_stable_of_isAlgebraic`). By
+{name}`PowerSeries.exists_ore_relation`, $`\sum_{i \le m} a_i f^{q^i} = 0` with $`a_i \in K[X]` and
+$`a_0 \ne 0`. In the Laurent series field put $`g = f / a_0`; then
+$`g = \sum_{1 \le i \le m} b_i g^{q^i}` with $`b_i = -a_i a_0^{q^i - 2} \in K[X]`. Let $`N` bound
+the degrees of $`a_0` and of the $`b_i`. The set $`H` of the sums $`\sum_{i \le m} c_i g^{q^i}` with
+$`c_i \in K[X]` of degree at most $`N` is finite and contains $`f = a_0 g`. Substituting the
+relation for $`g` in the term $`c_0 g` and using $`\Lambda_r(u^q \cdot v) = u \cdot \Lambda_r(v)`
+gives
+$`\Lambda_r\left(\sum_{i \le m} c_i g^{q^i}\right) = \sum_{i < m} \Lambda_r(c_0 b_{i + 1} + c_{i + 1}) g^{q^i}`,
+whose coefficients have degree at most $`2 N / q \le N`. Hence $`H` is stable under the
+$`\Lambda_r`.
 
 ## Main results
 
-* `PowerSeries.isAutomatic_coeff_of_finite_cartier_stable`: a power series lying in a finite
-  Cartier-stable set has `k`-automatic coefficients.
-* `PowerSeries.exists_finite_cartier_stable_of_isAlgebraic`: over a finite field, an algebraic
-  power series lies in a finite set stable under the Cartier operators.
-* `PowerSeries.isAutomatic_coeff_of_isAlgebraic`: over a finite field with `q` elements, an
-  algebraic power series has `q`-automatic coefficients.
+* {forward}`PowerSeries.isAutomatic_coeff_of_finite_cartier_stable`: a power series lying in a
+  finite Cartier-stable set has $`k`-automatic coefficients.
+* {forward}`PowerSeries.exists_finite_cartier_stable_of_isAlgebraic`: over a finite field, an
+  algebraic power series lies in a finite set stable under the Cartier operators.
+* {forward}`PowerSeries.isAutomatic_coeff_of_isAlgebraic`: over a finite field with $`q` elements,
+  an algebraic power series has $`q`-automatic coefficients.
 
 ## References
 
 * G. Christol, T. Kamae, M. Mendès France, G. Rauzy, *Suites algébriques, automates et
   substitutions*, Bull. Soc. Math. France 108 (1980), Section 7.
-* B. Adamczewski, R. Yassawi, *A note on Christol's theorem*, Section 1.
+* B. Adamczewski, R. Yassawi, _A note on Christol's theorem_, Section 1.
 -/
 
 public section
@@ -65,10 +71,10 @@ section Semiring
 
 variable {R : Type*} [Semiring R] {k : ℕ} [NeZero k]
 
-/-- If a power series `f` lies in a finite set `T` of power series that is stable under the
-Cartier operators `cartier R k r` with `r < k`, for a base `k ≥ 2`, then the coefficient sequence
-of `f` is `k`-automatic: every element of its `k`-kernel is the coefficient sequence of an element
-of `T`. -/
+/-- If a power series {lean}`f` lies in a finite set {lean}`T` of power series that is stable under
+the Cartier operators $`\operatorname{cartier}(R, k, r)` with $`r < k`, for a base $`k \ge 2`, then
+the coefficient sequence of {lean}`f` is {lean}`k`-automatic: every element of its {lean}`k`-kernel
+is the coefficient sequence of an element of {lean}`T`. -/
 theorem isAutomatic_coeff_of_finite_cartier_stable (hk : 2 ≤ k) {T : Set R⟦X⟧} (hT : T.Finite)
     {f : R⟦X⟧} (hf : f ∈ T) (hTk : ∀ h ∈ T, ∀ r < k, cartier R k r h ∈ T) :
     TauCeti.IsAutomatic k fun n ↦ coeff n f := by
@@ -83,9 +89,9 @@ section FiniteField
 
 variable {K : Type*} [Field K] [Fintype K]
 
-/-- For an Ore relation `∑_{i ≤ m} aᵢ • f ^ q ^ i = 0` and `f = a₀ g` in the Laurent series
-field, the series `g` satisfies `g = ∑_{i < m} bᵢ g ^ q ^ (i + 1)` with
-`bᵢ = -a_{i + 1} a₀ ^ (q ^ (i + 1) - 2)`. -/
+/-- For an Ore relation $`\sum_{i \le m} a_i \cdot f^{q^i} = 0` and $`f = a_0 g` in the Laurent
+series field, the series {lean}`g` satisfies $`g = \sum_{i < m} b_i g^{q^{i + 1}}` with
+$`b_i = -a_{i + 1} a_0^{q^{i + 1} - 2}`. -/
 private lemma eq_sum_of_ore_relation {f : K⟦X⟧} {g : K⸨X⸩} {m : ℕ} {a : ℕ → K[X]}
     (ha0 : a 0 ≠ 0) (hfg : (f : K⸨X⸩) = algebraMap K[X] K⸨X⸩ (a 0) * g)
     (hrel : ∑ i ∈ Finset.range (m + 1), a i • f ^ (Fintype.card K ^ i) = 0) :
@@ -111,10 +117,10 @@ private lemma eq_sum_of_ore_relation {f : K⟦X⟧} {g : K⸨X⸩} {m : ℕ} {a 
   simp only [hterm, Finset.sum_neg_distrib]
   linear_combination h0
 
-/-- Let `g = ∑_{i < m} bᵢ g ^ q ^ (i + 1)` in the Laurent series field with `deg bᵢ ≤ N`. Then the
-Cartier operator `Λ_r` of modulus `q` sends a sum `∑_{i ≤ m} cᵢ g ^ q ^ i` with polynomial
-coefficients of degree at most `N` to another such sum. The modulus is given as a positive natural
-number `d` with `d = q`. -/
+/-- Let $`g = \sum_{i < m} b_i g^{q^{i + 1}}` in the Laurent series field with $`\deg b_i \le N`.
+Then the Cartier operator $`\Lambda_r` of modulus $`q` sends a sum $`\sum_{i \le m} c_i g^{q^i}`
+with polynomial coefficients of degree at most {lean}`N` to another such sum. The modulus is given
+as a positive natural number {lean}`d` with $`d = q`. -/
 private lemma exists_contract_sum_eq (d : ℕ+) (hd : (d : ℕ) = Fintype.card K) {g : K⸨X⸩}
     {m N : ℕ} {b : ℕ → K[X]}
     (hg : g = ∑ i ∈ Finset.range m, algebraMap K[X] K⸨X⸩ (b i) * g ^ Fintype.card K ^ (i + 1))
@@ -159,8 +165,8 @@ private lemma exists_contract_sum_eq (d : ℕ+) (hd : (d : ℕ) = Fintype.card K
       PowerSeries.algebraMap_apply', Algebra.algebraMap_self, PowerSeries.map_id, id_eq]
     rw [LaurentSeries.contract_coe, (he i).2]
 
-/-- Over a finite field, the Laurent series `∑_{i ≤ m} cᵢ g ^ q ^ i` with polynomial coefficients
-`cᵢ` of degree at most `N` form a finite set. -/
+/-- Over a finite field, the Laurent series $`\sum_{i \le m} c_i g^{q^i}` with polynomial
+coefficients $`c_i` of degree at most {lean}`N` form a finite set. -/
 private lemma finite_setOf_eq_sum (g : K⸨X⸩) (m N : ℕ) :
     Set.Finite {h : K⸨X⸩ | ∃ c : ℕ → K[X], (∀ i, (c i).natDegree ≤ N) ∧
       h = ∑ i ∈ Finset.range (m + 1), algebraMap K[X] K⸨X⸩ (c i) * g ^ Fintype.card K ^ i} := by
@@ -173,9 +179,9 @@ private lemma finite_setOf_eq_sum (g : K⸨X⸩) (m N : ℕ) :
   exact ⟨fun i ↦ c i, fun i _ ↦ hc i,
     (Finset.sum_range fun i ↦ algebraMap K[X] K⸨X⸩ (c i) * g ^ Fintype.card K ^ i).symm⟩
 
-/-- Over a finite field `K` with `q` elements, a power series algebraic over `K[X]` lies in a
-finite set of power series that is stable under the Cartier operators `cartier K q r` with
-`r < q`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, a power series algebraic over $`K[X]` lies in
+a finite set of power series that is stable under the Cartier operators
+$`\operatorname{cartier}(K, q, r)` with $`r < q`. -/
 theorem exists_finite_cartier_stable_of_isAlgebraic {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
     ∃ T : Set K⟦X⟧, T.Finite ∧ f ∈ T ∧
       ∀ h ∈ T, ∀ r < Fintype.card K, cartier K (Fintype.card K) r h ∈ T := by
@@ -207,8 +213,8 @@ theorem exists_finite_cartier_stable_of_isAlgebraic {f : K⟦X⟧} (hf : IsAlgeb
       LaurentSeries.contract_coe d h ⟨r, hr⟩
     rw [← hcoe, hh, heq]
 
-/-- **Algebraic power series have automatic coefficients.** Over a finite field `K` with `q`
-elements, the coefficient sequence of a power series algebraic over `K[X]` is `q`-automatic. This
+/-- *Algebraic power series have automatic coefficients.* Over a finite field {lean}`K` with $`q`
+elements, the coefficient sequence of a power series algebraic over $`K[X]` is $`q`-automatic. This
 is the direction "algebraic implies automatic" of Christol's theorem. -/
 theorem isAutomatic_coeff_of_isAlgebraic {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
     TauCeti.IsAutomatic (Fintype.card K) fun n ↦ coeff n f := by
@@ -217,8 +223,8 @@ theorem isAutomatic_coeff_of_isAlgebraic {f : K⟦X⟧} (hf : IsAlgebraic K[X] f
 
 end FiniteField
 
-/-! The example checks the theorem on the indicator of the powers of two over `𝔽₂`: the series
-`f = ∑ X ^ 2 ^ k` satisfies `f ^ 2 = f + X`, so it is a root of `T ^ 2 - T - X`. -/
+/-! The example checks the theorem on the indicator of the powers of two over $`\mathbb{F}_2`: the
+series $`f = \sum X^{2^k}` satisfies $`f^2 = f + X`, so it is a root of $`T^2 - T - X`. -/
 
 example : TauCeti.IsAutomatic 2 ((Set.range (2 ^ ·)).indicator (1 : ℕ → ZMod 2)) := by
   set f : (ZMod 2)⟦X⟧ := mk ((Set.range (2 ^ ·)).indicator 1) with hf

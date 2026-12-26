@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # Radical monic polynomial ideals by extension of coefficients
 

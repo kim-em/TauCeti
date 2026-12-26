@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.PolynomialLaw.Multiplicative
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Power polynomial laws
 
@@ -32,19 +34,19 @@ namespace PolynomialLaw
 variable {R : Type u} [CommSemiring R] {A B : Type*}
   [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 
-/-- The homogeneous polynomial law `x ↦ x ^ d` on an associative `R`-algebra. -/
+/-- The homogeneous polynomial law $`x \mapsto x^d` on an associative {lean}`R`-algebra. -/
 def power (R : Type u) [CommSemiring R] (A : Type*) [Semiring A] [Algebra R A]
     (d : ℕ) : A →ₚₗ[R] A where
   toFun' _ _ _ x := x ^ d
   isCompat' φ := funext fun x ↦ map_pow (Algebra.TensorProduct.map φ (AlgHom.id R A)) x d
 
-/-- The component of the power law in the universe used by `PolynomialLaw`. -/
+/-- The component of the power law in the universe used by {name}`PolynomialLaw`. -/
 @[simp]
 theorem power_toFun' (d : ℕ) (S : Type u) [CommSemiring S] [Algebra R S] (x : S ⊗[R] A) :
     (power R A d).toFun' S x = x ^ d :=
   (rfl)
 
-/-- The power law raises an element to its `d`th power after every scalar extension. -/
+/-- The power law raises an element to its {lean}`d`th power after every scalar extension. -/
 @[simp]
 theorem power_toFun (d : ℕ) (S : Type*) [CommSemiring S] [Algebra R S] (x : S ⊗[R] A) :
     (power R A d).toFun S x = x ^ d := by
@@ -57,7 +59,7 @@ theorem power_toFun (d : ℕ) (S : Type*) [CommSemiring S] [Algebra R S] (x : S 
 theorem ground_power (d : ℕ) (x : A) : (power R A d).ground x = x ^ d := by
   simp [PolynomialLaw.ground_apply]
 
-/-- The power law has degree `d`, without a commutativity assumption on the algebra. -/
+/-- The power law has degree {lean}`d`, without a commutativity assumption on the algebra. -/
 theorem isHomogeneousOfDegree_power (d : ℕ) : (power R A d).IsHomogeneousOfDegree d :=
   isHomogeneousOfDegree_iff.mpr fun _ _ _ s x ↦ smul_pow s x d
 

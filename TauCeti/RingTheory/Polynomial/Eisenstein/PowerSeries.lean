@@ -37,8 +37,9 @@ open Polynomial PowerSeries
 namespace Polynomial.IsEisensteinAt
 
 /-- Over a discrete valuation ring {lean}`R` with uniformizer {lean}`ϖ`, every monic Eisenstein
-polynomial $`f : R[X]` of positive degree becomes a unit multiple of $`X^{\operatorname{natDegree}(f)} \cdot A + C(\varpi)` in
-{lean}`R⟦X⟧` for some unit $`A \in R[[X]]^\times`. -/
+polynomial $`f : R[X]` of positive degree becomes a unit multiple of
+$`X^{\operatorname{natDegree}(f)} \cdot A + C(\varpi)` in {lean}`R⟦X⟧` for some unit
+$`A \in R[[X]]^\times`. -/
 theorem exists_unitSeries_X_pow_mul_add_C_eq {R : Type*} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {ϖ : R} (hϖ : Irreducible ϖ) {f : R[X]}
     (hf : f.IsEisensteinAt (IsLocalRing.maximalIdeal R)) (hmo : f.Monic)

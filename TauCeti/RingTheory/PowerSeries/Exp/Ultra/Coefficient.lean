@@ -17,20 +17,23 @@ import TauCeti.RingTheory.MvPowerSeries.NormCoeff
 import TauCeti.RingTheory.MvPowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Exp.Subst
 
+set_option doc.verso true
+
 /-!
 # Dominant terms in derivatives of a formal exponential
 
-For an integral exponent `H` with zero constant coefficient and an integral prefactor `U` over
-a nonarchimedean field, scale each partial derivative of `U exp(cH)` by `c⁻¹`. After removing
-the exponential, the scaled derivatives differ from `U` times the corresponding product of
-first partials of `H` by coefficients of norm at most `‖c‖⁻¹`, provided `1 ≤ ‖c‖`. When setting
-the differentiated variables to zero kills `H`, this gives a coefficient estimate for the original
-exponential product. If `1 < ‖c‖`, the error vanishes modulo the maximal ideal, giving the exact
-norm when the leading coefficient has norm one.
+For an integral exponent $`H` with zero constant coefficient and an integral prefactor $`U` over a
+nonarchimedean field, scale each partial derivative of $`U \exp(cH)` by $`c^{-1}`. After removing
+the exponential, the scaled derivatives differ from $`U` times the corresponding product of first
+partials of $`H` by coefficients of norm at most $`\|c\|^{-1}`, provided $`1 \le \|c\|`. When
+setting the differentiated variables to zero kills $`H`, this gives a coefficient estimate for the
+original exponential product. If $`1 < \|c\|`, the error vanishes modulo the maximal ideal, giving
+the exact norm when the leading coefficient has norm one.
 
 Adapted from Tau Ceti PR #50510 by sqrt-of-2.
 
-The dominant-term argument is used in `New.IsCouplingFamily.norm_coeff_pairExponent` in
+The dominant-term argument is used in the source's coupling-family lemma on the norm of a
+coefficient of the pair exponent in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/Couplings.lean).
 -/
 
@@ -111,11 +114,12 @@ private theorem exists_scaled_exp_factor [DecidableEq σ] {U H : MvPowerSeries �
     · simpa only [W, Multiset.map_cons, Multiset.prod_cons, mul_left_comm, mul_comm, mul_assoc]
         using (hb t).2
 
-/-- Suppose the coefficients of `U` and `H` have norm at most one, and that setting the
-variables in the support of `β` to zero makes `H` vanish. At a multidegree `α` disjoint from
-those variables, if `1 ≤ ‖c‖`, the coefficient of `U exp(cH)` at `α + β`, multiplied by
-`β! / c^β.degree`, differs from the coefficient of `U * ∏ᵢ (∂ᵢ H)^βᵢ` at `α` by at most `‖c‖⁻¹`.
-Here `β!` is the product of the coordinate factorials. -/
+/-- Suppose the coefficients of {lean}`U` and {lean}`H` have norm at most one, and that setting the
+variables in the support of {lean}`β` to zero makes {lean}`H` vanish. At a multidegree {lean}`α`
+disjoint from those variables, if $`1 \le \|c\|`, the coefficient of $`U \exp(cH)` at
+$`\alpha + \beta`, multiplied by {lean}`(β.prod fun _ n ↦ (n.factorial : K)) / c ^ β.degree`,
+differs from the coefficient of $`U \cdot \prod_i (\partial_i H)^{\beta_i}` at {lean}`α` by at most
+{lean}`‖c‖⁻¹`. Here $`\beta!` is the product of the coordinate factorials. -/
 theorem norm_prod_factorial_mul_coeff_mul_subst_exp_div_pow_sub_coeff_le (U H : MvPowerSeries σ K)
     (hU : ∀ t, ‖coeff t U‖ ≤ 1) (hH : ∀ t, ‖coeff t H‖ ≤ 1)
     {c : K} (hc : 1 ≤ ‖c‖) (α β : σ →₀ ℕ)
@@ -162,9 +166,11 @@ theorem norm_prod_factorial_mul_coeff_mul_subst_exp_div_pow_sub_coeff_le (U H : 
     Finsupp.prod, map_sub]
     using hdiff α
 
-/-- Under the hypotheses of `norm_prod_factorial_mul_coeff_mul_subst_exp_div_pow_sub_coeff_le`, if
-`1 < ‖c‖` and `U * ∏ᵢ (∂ᵢ H)^βᵢ` has a coefficient of norm one at `α`, the coefficient of
-`U exp(cH)` at `α + β` has norm `‖c‖^β.degree / ‖β!‖`. -/
+/-- Under the hypotheses of
+{name}`norm_prod_factorial_mul_coeff_mul_subst_exp_div_pow_sub_coeff_le`, if $`1 < \|c\|` and
+$`U \cdot \prod_i (\partial_i H)^{\beta_i}` has a coefficient of norm one at {lean}`α`, the
+coefficient of $`U \exp(cH)` at $`\alpha + \beta` has norm
+{lean}`‖c‖ ^ β.degree / ‖β.prod fun _ n ↦ (n.factorial : K)‖`. -/
 theorem norm_coeff_mul_subst_exp_of_norm_coeff_mul_prod_pderiv_eq_one (U H : MvPowerSeries σ K)
     (hU : ∀ t, ‖coeff t U‖ ≤ 1) (hH : ∀ t, ‖coeff t H‖ ≤ 1)
     {c : K} (hc : 1 < ‖c‖) (α β : σ →₀ ℕ)
@@ -186,11 +192,12 @@ theorem norm_coeff_mul_subst_exp_of_norm_coeff_mul_prod_pderiv_eq_one (U H : MvP
   field_simp [hc', hf] at he ⊢
   linear_combination he
 
-/-- A variant of `norm_coeff_mul_subst_exp_of_norm_coeff_mul_prod_pderiv_eq_one` that replaces
-its support and vanishing conditions by a rescaling criterion: the exponent `H` is killed by a
-rescaling that is nonzero on every variable of the support of `α`. It keeps the integrality of the
-coefficients of `U` and `H`, the scale `1 < ‖c‖` and the norm-one coefficient of
-`U * ∏ᵢ (∂ᵢ H)^βᵢ` at `α`. Variables outside the coefficient being read may be discarded. -/
+/-- A variant of {name}`norm_coeff_mul_subst_exp_of_norm_coeff_mul_prod_pderiv_eq_one` that replaces
+its support and vanishing conditions by a rescaling criterion: the exponent {lean}`H` is killed by a
+rescaling that is nonzero on every variable of the support of {lean}`α`. It keeps the integrality of
+the coefficients of {lean}`U` and {lean}`H`, the scale $`1 < \|c\|` and the norm-one coefficient of
+$`U \cdot \prod_i (\partial_i H)^{\beta_i}` at {lean}`α`. Variables outside the coefficient being
+read may be discarded. -/
 theorem norm_coeff_mul_subst_exp_of_norm_coeff_mul_prod_pderiv_eq_one_of_rescale_eq_zero
     (U H : MvPowerSeries σ K)
     (hU : ∀ t, ‖coeff t U‖ ≤ 1) (hH : ∀ t, ‖coeff t H‖ ≤ 1)
@@ -253,12 +260,13 @@ section Copies
 
 open Function
 
-/-- The two-block form of the dominant-term estimate. Let `V` and `H` be integral series over the
-closed unit ball in two copies of the variables, such that `H` is killed by the rescaling that
-keeps the first copy and kills the second. Suppose the coefficient of `V * ∏ᵢ (∂_(i, 1) H)^βᵢ`
-at `α` in the first copy and zero in the second has norm one. If `1 < ‖κ‖`, then the norm of the
-coefficient of `V * exp (κ H)` at the combined multidegree `(α, β)`, multiplied by the norm of
-the product of the coordinate factorials of `β`, is `‖κ‖ ^ β.degree`. -/
+/-- The two-block form of the dominant-term estimate. Let {lean}`V` and {lean}`H` be integral series
+over the closed unit ball in two copies of the variables, such that {lean}`H` is killed by the
+rescaling that keeps the first copy and kills the second. Suppose the coefficient of
+$`V \cdot \prod_i (\partial_{(i, 1)} H)^{\beta_i}` at {lean}`α` in the first copy and zero in the
+second has norm one. If $`1 < \|\kappa\|`, then the norm of the coefficient of
+$`V \cdot \exp(\kappa(H))` at the combined multidegree $`(\alpha, \beta)`, multiplied by the norm of
+the product of the coordinate factorials of {lean}`β`, is {lean}`‖κ‖ ^ β.degree`. -/
 theorem norm_prod_factorial_mul_norm_coeff_mul_subst_exp_copies {X : Type*}
     (V H : MvPowerSeries (X × Fin 2) (Subring.unitClosedBall K))
     {κ : K} (hκ : 1 < ‖κ‖) (α β : X →₀ ℕ) :

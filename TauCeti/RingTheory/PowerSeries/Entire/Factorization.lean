@@ -8,26 +8,31 @@ module
 public import TauCeti.RingTheory.PowerSeries.Entire.DiscApproximation
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.ZeroCount
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorisation of entire series by their zeros
 
-Let `K` be a complete ultrametric normed field and `f` an entire power series over `K`. In every
-complete normed field extension of `K`, the zeros of a nonzero `f` in each closed disc form a
-finite multiset `PowerSeries.zeroMultiset`, so the zeros of `f` form a countable set and any family
-listing zeros with at most their multiplicities satisfies `‖α i‖ → ∞` cofinitely.
+Let $`K` be a complete ultrametric normed field and $`f` an entire power series over $`K`. In every
+complete normed field extension of $`K`, the zeros of a nonzero $`f` in each closed disc form a
+finite multiset {name}`PowerSeries.zeroMultiset`, so the zeros of $`f` form a countable set and any
+family listing zeros with at most their multiplicities satisfies $`\|\alpha i\| \to \infty`
+cofinitely.
 
-Suppose now that `K` is algebraically closed and `f(0) = 1`. The polynomial factor `P_r` of the
-normalised preparation of `f` on the closed disc of radius `r` is then the product of the factors
-`1 - α⁻¹ X` over the zeros `α` of `f` with `‖α‖ ≤ r`, counted with multiplicity, and these
-polynomials converge to `f` in every Gauss norm as `r → ∞`. This is the product expansion
+Suppose now that $`K` is algebraically closed and $`f(0) = 1`. The polynomial factor $`P_r` of the
+normalised preparation of $`f` on the closed disc of radius $`r` is then the product of the factors
+$`1 - \alpha^{-1} X` over the zeros $`\alpha` of $`f` with $`\|\alpha\| \le r`, counted with
+multiplicity, and these polynomials converge to $`f` in every Gauss norm as $`r \to \infty`. This is
+the product expansion
 
-```text
+```
 f = ∏ (1 - X / α)
 ```
 
-over the zeros of `f`, defined as the limit of its finite subproducts over closed discs. In
-particular two entire series with constant coefficient `1` and the same zeros, counted with
+over the zeros of $`f`, defined as the limit of its finite subproducts over closed discs. In
+particular two entire series with constant coefficient $`1` and the same zeros, counted with
 multiplicity, are equal, any two entire series with the same Taylor orders everywhere agree up to
 a nonzero constant factor, and an entire series with only finitely many zeros is a polynomial.
 
@@ -36,31 +41,31 @@ accumulate towards the boundary, and the corresponding products need not converg
 
 ## Main results
 
-* `PowerSeries.IsEntire.countable_setOf_evalAt_eq_zero`: a nonzero entire series has countably
-  many zeros in every complete normed field extension.
-* `PowerSeries.IsEntire.finite_setOf_norm_le_of_encard_le_order_taylor`,
-  `PowerSeries.IsEntire.tendsto_norm_cofinite_atTop_of_encard_le_order_taylor` and
-  `PowerSeries.IsEntire.tendsto_norm_cofinite_atTop_of_injective_of_evalAt_eq_zero`: in any
+* {forward}`PowerSeries.IsEntire.countable_setOf_evalAt_eq_zero`: a nonzero entire series has
+  countably many zeros in every complete normed field extension.
+* {forward}`PowerSeries.IsEntire.finite_setOf_norm_le_of_encard_le_order_taylor`,
+  {forward}`PowerSeries.IsEntire.tendsto_norm_cofinite_atTop_of_encard_le_order_taylor` and
+  {forward}`PowerSeries.IsEntire.tendsto_norm_cofinite_atTop_of_injective_of_evalAt_eq_zero`: in any
   complete normed field extension, a family listing zeros of a nonzero entire series with at most
-  their multiplicities has only finitely many terms in each bounded ball, so `‖α i‖ → ∞`
-  cofinitely.
-* `PowerSeries.IsEntire.tendsto_gaussNorm_sub_prod_zeroMultiset` and
-  `PowerSeries.IsEntire.tendsto_polynomialHom_prod_zeroMultiset`: the product expansion, in each
-  Gauss norm and in the topology of entire series.
-* `PowerSeries.IsEntire.eq_of_order_taylor_eq` and
-  `PowerSeries.IsEntire.exists_eq_C_mul_of_order_taylor_eq`: over an algebraically closed complete
-  ultrametric normed field, an entire series with constant coefficient `1` is determined by the
-  multiplicities of its zeros, and arbitrary entire series with the same zero multiplicities differ
-  by a nonzero constant factor.
-* `PowerSeries.IsEntire.eq_prod_zeroMultiset_of_forall_norm_le` and
-  `PowerSeries.IsEntire.exists_polynomial_eq_of_finite`: an entire series with finitely many zeros
-  is a polynomial, namely the product over its zeros when `f(0) = 1`.
+  their multiplicities has only finitely many terms in each bounded ball, so
+  $`\|\alpha i\| \to \infty` cofinitely.
+* {forward}`PowerSeries.IsEntire.tendsto_gaussNorm_sub_prod_zeroMultiset` and
+  {forward}`PowerSeries.IsEntire.tendsto_polynomialHom_prod_zeroMultiset`: the product expansion, in
+  each Gauss norm and in the topology of entire series.
+* {forward}`PowerSeries.IsEntire.eq_of_order_taylor_eq` and
+  {forward}`PowerSeries.IsEntire.exists_eq_C_mul_of_order_taylor_eq`: over an algebraically closed
+  complete ultrametric normed field, an entire series with constant coefficient $`1` is determined
+  by the multiplicities of its zeros, and arbitrary entire series with the same zero multiplicities
+  differ by a nonzero constant factor.
+* {forward}`PowerSeries.IsEntire.eq_prod_zeroMultiset_of_forall_norm_le` and
+  {forward}`PowerSeries.IsEntire.exists_polynomial_eq_of_finite`: an entire series with finitely
+  many zeros is a polynomial, namely the product over its zeros when $`f(0) = 1`.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §4, in particular (4.13).
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Chapter IV §4.
 -/
 
@@ -75,9 +80,9 @@ open TauCeti.PowerSeries
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] {f g : PowerSeries K}
 
-/-- **Countably many zeros.** A nonzero entire series over a complete ultrametric normed field `K`
-has only countably many zeros in any complete normed field extension `L` of `K`: those in each
-closed disc form the finite zero multiset of `f` on that disc. -/
+/-- *Countably many zeros.* A nonzero entire series over a complete ultrametric normed field
+{lean}`K` has only countably many zeros in any complete normed field extension {lean}`L` of
+{lean}`K`: those in each closed disc form the finite zero multiset of {lean}`f` on that disc. -/
 theorem countable_setOf_evalAt_eq_zero {L : Type*} [NormedField L] [NormedAlgebra K L]
     [CompleteSpace L] (hf : f.IsEntire) (hf0 : f ≠ 0) :
     {x : L | (_root_.PowerSeries.map (algebraMap K L) f).evalAt x = 0}.Countable := by
@@ -91,11 +96,12 @@ theorem countable_setOf_evalAt_eq_zero {L : Type*} [NormedField L] [NormedAlgebr
     (Multiset.finite_toSet (f.zeroMultiset (n + 1) L)).countable).mono hset
 
 omit [CompleteSpace K] in
-/-- **Finitely many zeros in each bounded ball, with multiplicity.** Let `f` be a nonzero entire
-series over an ultrametric normed field `K` and `L` a complete normed field extension of `K`. If a
-family `α : ι → L` repeats each value `α i` at most as often as its multiplicity as a zero of `f`
-(the order of the Taylor translate at `α i`), then only finitely many indices satisfy `‖α i‖ ≤ r`.
-Completeness of `K` is not needed, since the mapped series over `L` is itself entire and nonzero. -/
+/-- *Finitely many zeros in each bounded ball, with multiplicity.* Let {lean}`f` be a nonzero entire
+series over an ultrametric normed field {lean}`K` and {lean}`L` a complete normed field extension of
+{lean}`K`. If a family $`\alpha : \iota \to L` repeats each value $`\alpha i` at most as often as
+its multiplicity as a zero of {lean}`f` (the order of the Taylor translate at $`\alpha i`), then
+only finitely many indices satisfy $`\|\alpha i\| \le r`. Completeness of {lean}`K` is not needed,
+since the mapped series over {lean}`L` is itself entire and nonzero. -/
 theorem finite_setOf_norm_le_of_encard_le_order_taylor {ι L : Type*} [NormedField L]
     [NormedAlgebra K L] [CompleteSpace L] (hf : f.IsEntire) (hf0 : f ≠ 0) {α : ι → L}
     (hα : ∀ i : ι, {j : ι | α j = α i}.encard ≤
@@ -130,10 +136,11 @@ theorem finite_setOf_norm_le_of_encard_le_order_taylor {ι L : Type*} [NormedFie
     exact Set.mem_biUnion (Multiset.mem_toFinset.mpr (Multiset.count_pos.mp hc)) rfl
 
 omit [CompleteSpace K] in
-/-- **Zero-norm growth, with multiplicity.** Let `f` be a nonzero entire series over an ultrametric
-normed field `K` and `L` a complete normed field extension of `K`. For any family `α : ι → L`
-repeating each point at most as often as its multiplicity as a zero of `f`, `‖α i‖ → ∞` along the
-cofinite filter (and in particular as `n → ∞` when `ι = ℕ`, via `Nat.cofinite_eq_atTop`). -/
+/-- *Zero-norm growth, with multiplicity.* Let {lean}`f` be a nonzero entire series over an
+ultrametric normed field {lean}`K` and {lean}`L` a complete normed field extension of {lean}`K`. For
+any family $`\alpha : \iota \to L` repeating each point at most as often as its multiplicity as a
+zero of {lean}`f`, $`\|\alpha i\| \to \infty` along the cofinite filter (and in particular as
+$`n \to \infty` when $`\iota = \mathbb{N}`, via {name}`Nat.cofinite_eq_atTop`). -/
 theorem tendsto_norm_cofinite_atTop_of_encard_le_order_taylor {ι L : Type*} [NormedField L]
     [NormedAlgebra K L] [CompleteSpace L] (hf : f.IsEntire) (hf0 : f ≠ 0) {α : ι → L}
     (hα : ∀ i : ι, {j : ι | α j = α i}.encard ≤
@@ -143,9 +150,9 @@ theorem tendsto_norm_cofinite_atTop_of_encard_le_order_taylor {ι L : Type*} [No
     (hf.finite_setOf_norm_le_of_encard_le_order_taylor hf0 hα r).subset fun _ hi ↦ le_of_not_ge hi
 
 omit [CompleteSpace K] in
-/-- **Zero-norm growth for distinct zeros.** In any complete normed field extension `L` of an
-ultrametric normed field `K`, an injective family `α : ι → L` of zeros of a nonzero entire series
-satisfies `‖α i‖ → ∞` along the cofinite filter. -/
+/-- *Zero-norm growth for distinct zeros.* In any complete normed field extension {lean}`L` of an
+ultrametric normed field {lean}`K`, an injective family $`\alpha : \iota \to L` of zeros of a
+nonzero entire series satisfies $`\|\alpha i\| \to \infty` along the cofinite filter. -/
 theorem tendsto_norm_cofinite_atTop_of_injective_of_evalAt_eq_zero {ι L : Type*} [NormedField L]
     [NormedAlgebra K L] [CompleteSpace L] (hf : f.IsEntire) (hf0 : f ≠ 0) {α : ι → L}
     (hinj : Function.Injective α)
@@ -177,10 +184,11 @@ private theorem exists_isDiscPreparation_prod_zeroMultiset (hf : f.IsEntire)
   choose D U hDU using hex
   exact ⟨D, U, (eventually_gt_atTop 0).mono hDU⟩
 
-/-- **Product expansion over the zeros, in each Gauss norm.** Let `f` be an entire series with
-constant coefficient `1` over an algebraically closed complete ultrametric normed field `K`. As
-`r → ∞`, the products of the factors `1 - α⁻¹ X` over the zeros `α` of `f` with `‖α‖ ≤ r`,
-counted with multiplicity, converge to `f` in the Gauss norm of every positive radius `s`. -/
+/-- *Product expansion over the zeros, in each Gauss norm.* Let {lean}`f` be an entire series with
+constant coefficient $`1` over an algebraically closed complete ultrametric normed field {lean}`K`.
+As $`r \to \infty`, the products of the factors $`1 - \alpha^{-1} X` over the zeros $`\alpha` of
+{lean}`f` with $`\|\alpha\| \le r`, counted with multiplicity, converge to {lean}`f` in the Gauss
+norm of every positive radius {lean}`s`. -/
 theorem tendsto_gaussNorm_sub_prod_zeroMultiset (hf : f.IsEntire) (h0 : constantCoeff f = 1)
     {s : ℝ} (hs : 0 < s) :
     Tendsto (fun r ↦ (f - (((f.zeroMultiset r K).map fun α ↦
@@ -189,12 +197,13 @@ theorem tendsto_gaussNorm_sub_prod_zeroMultiset (hf : f.IsEntire) (h0 : constant
   obtain ⟨D, U, h⟩ := exists_isDiscPreparation_prod_zeroMultiset hf h0
   exact tendsto_gaussNorm_sub_of_isDiscPreparation tendsto_id h hs
 
-/-- **Product expansion over the zeros.** Let `f` be an entire series with constant coefficient `1`
-over an algebraically closed complete ultrametric normed field `K`. As `r → ∞`, the products of the
-factors `1 - α⁻¹ X` over the zeros `α` of `f` with `‖α‖ ≤ r`, counted with multiplicity, converge
-to `f` in the topology of entire series:
+/-- *Product expansion over the zeros.* Let {lean}`f` be an entire series with constant coefficient
+$`1` over an algebraically closed complete ultrametric normed field {lean}`K`. As $`r \to \infty`,
+the products of the factors $`1 - \alpha^{-1} X` over the zeros $`\alpha` of {lean}`f` with
+$`\|\alpha\| \le r`, counted with multiplicity, converge to {lean}`f` in the topology of entire
+series:
 
-```text
+```
 f = ∏ (1 - X / α).
 ```
 -/
@@ -205,8 +214,8 @@ theorem tendsto_polynomialHom_prod_zeroMultiset (hf : f.IsEntire) (h0 : constant
   obtain ⟨D, U, h⟩ := exists_isDiscPreparation_prod_zeroMultiset hf h0
   exact tendsto_polynomialHom_of_isDiscPreparation hf tendsto_id h
 
-/-- **Entire series are determined by their zeros.** Over an algebraically closed complete
-ultrametric normed field, two entire series with constant coefficient `1` whose zeros have the same
+/-- *Entire series are determined by their zeros.* Over an algebraically closed complete
+ultrametric normed field, two entire series with constant coefficient $`1` whose zeros have the same
 multiplicities, the orders of their Taylor translates, are equal. -/
 theorem eq_of_order_taylor_eq (hf : f.IsEntire) (hg : g.IsEntire) (hf0 : constantCoeff f = 1)
     (hg0 : constantCoeff g = 1)
@@ -228,7 +237,7 @@ theorem eq_of_order_taylor_eq (hf : f.IsEntire) (hg : g.IsEntire) (hf0 : constan
     (hg.tendsto_polynomialHom_prod_zeroMultiset hg0)
     (hz.mono fun r hr ↦ by simp only [hr]))
 
-/-- **Entire series with the same zero divisor agree up to a nonzero constant.** Over an
+/-- *Entire series with the same zero divisor agree up to a nonzero constant.* Over an
 algebraically closed complete ultrametric normed field, two entire series with the same Taylor
 order at every point differ by a nonzero constant factor. -/
 theorem exists_eq_C_mul_of_order_taylor_eq (hf : f.IsEntire) (hg : g.IsEntire)
@@ -271,10 +280,10 @@ theorem exists_eq_C_mul_of_order_taylor_eq (hf : f.IsEntire) (hg : g.IsEntire)
   rw [map_mul]
   linear_combination (-(C cf * X ^ g.order.toNat * g₁)) * hcg
 
-/-- **Finitely many zeros, normalised form.** Let `f` be an entire series with constant coefficient
-`1` over an algebraically closed complete ultrametric normed field. If all zeros of `f` lie in the
-closed disc of radius `R`, then `f` is the product of the factors `1 - α⁻¹ X` over its zeros `α`,
-counted with multiplicity. -/
+/-- *Finitely many zeros, normalised form.* Let {lean}`f` be an entire series with constant
+coefficient $`1` over an algebraically closed complete ultrametric normed field. If all zeros of
+{lean}`f` lie in the closed disc of radius {lean}`R`, then {lean}`f` is the product of the factors
+$`1 - \alpha^{-1} X` over its zeros $`\alpha`, counted with multiplicity. -/
 theorem eq_prod_zeroMultiset_of_forall_norm_le (hf : f.IsEntire) (h0 : constantCoeff f = 1)
     {R : ℝ} (hR : ∀ x : K, f.evalAt x = 0 → ‖x‖ ≤ R) :
     f = (((f.zeroMultiset R K).map fun α ↦ 1 - Polynomial.C α⁻¹ * Polynomial.X).prod :
@@ -295,7 +304,7 @@ theorem eq_prod_zeroMultiset_of_forall_norm_le (hf : f.IsEntire) (h0 : constantC
     (hz.mono fun r hr ↦ by simp only [hr]))
   rwa [coe_polynomialHom] at this
 
-/-- **Entire series with finitely many zeros are polynomials.** Over an algebraically closed
+/-- *Entire series with finitely many zeros are polynomials.* Over an algebraically closed
 complete ultrametric normed field, an entire series with only finitely many zeros is a
 polynomial. -/
 theorem exists_polynomial_eq_of_finite (hf : f.IsEntire) (hfin : {x : K | f.evalAt x = 0}.Finite) :

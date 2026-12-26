@@ -10,65 +10,78 @@ import TauCeti.RingTheory.Polynomial.Resultant.Product
 import TauCeti.RingTheory.Polynomial.Resultant.RootCoordinates
 
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of a binary form of fixed degree
 
-A polynomial `G` of degree at most `n` is the dehomogenisation of the binary form
-`Σ Gᵢ Xⁱ Yⁿ⁻ⁱ` of degree `n`. The discriminant of that binary form is not `Polynomial.discr G`:
-when `G` has degree `n - 1` the form has a simple root at infinity, and when `G` has degree at
-most `n - 2` the form has a multiple root at infinity and its discriminant vanishes, while
-`Polynomial.discr G` only sees the degree of `G`. This file defines the discriminant of `G` as a
-binary form of degree `n` by specialising one universal integer polynomial, so that it depends
-only on the coefficients `G₀, …, Gₙ`, is compatible with every ring homomorphism, and is defined
-in every characteristic. It is the discriminant used for the equation `y² = G(x)` of a
-hyperelliptic curve, where `G` has formal degree `2g + 2` but may have actual degree `2g + 1`.
+A polynomial $`G` of degree at most $`n` is the dehomogenisation of the binary form
+$`\Sigma G_i X^i Y^{n-i}` of degree $`n`. The discriminant of that binary form is not
+{name}`Polynomial.discr` of $`G`: when $`G` has degree $`n - 1` the form has a simple root at
+infinity, and when $`G` has degree at most $`n - 2` the form has a multiple root at infinity and its
+discriminant vanishes, while {name}`Polynomial.discr` of $`G` only sees the degree of $`G`. This
+file defines the discriminant of $`G` as a binary form of degree $`n` by specialising one universal
+integer polynomial, so that it depends only on the coefficients $`G_0, \ldots, G_n`, is compatible
+with every ring homomorphism, and is defined in every characteristic. It is the discriminant used
+for the equation $`y^2 = G(x)` of a hyperelliptic curve, where $`G` has formal degree $`2g + 2` but
+may have actual degree $`2g + 1`.
 
 ## Main definitions
 
-* `TauCeti.universalPoly n`: the universal polynomial `Σ aᵢ Tⁱ` of formal degree `n` over
-  `ℤ[a₀, …, aₙ]`.
-* `TauCeti.universalDiscr n`: its discriminant, an integer polynomial in `a₀, …, aₙ`.
-* `Polynomial.formDiscr n G`: the discriminant of `G` as a binary form of degree `n`, obtained by
-  evaluating `universalDiscr n` at the coefficients of `G`.
+* {forward_lean}`TauCeti.universalPoly n`: the universal polynomial $`\Sigma a_i T^i` of formal
+  degree $`n` over $`\mathbb{Z}[a_0, \ldots, a_n]`.
+* {forward_lean}`TauCeti.universalDiscr n`: its discriminant, an integer polynomial in
+  $`a_0, \ldots, a_n`.
+* {forward}`Polynomial.formDiscr` of $`n` and $`G`: the discriminant of $`G` as a binary form of
+  degree $`n`, obtained by evaluating {forward_lean (ns := TauCeti)}`universalDiscr n` at the
+  coefficients of $`G`.
 
 ## Main results
 
-* `Polynomial.formDiscr_map`: compatibility with ring homomorphisms.
-* `Polynomial.formDiscr_of_natDegree_eq`: in the generic degree it is `Polynomial.discr`.
-* `Polynomial.formDiscr_zero`, `Polynomial.formDiscr_one`: for `n ≤ 1` it is `1`.
-* `Polynomial.formDiscr_succ`, `Polynomial.formDiscr_succ_eq_coeff_sq_mul_discr`: the
-  degree-drop formula `formDiscr (n + 1) G = Gₙ² · formDiscr n G = Gₙ² · discr G` for `G` of
-  degree at most `n ≥ 1`.
-* `Polynomial.formDiscr_of_natDegree_eq_pred`, `Polynomial.formDiscr_eq_zero_of_natDegree_le`:
-  a simple root at infinity contributes the square of the leading coefficient, a multiple root at
-  infinity makes the discriminant vanish.
-* `Polynomial.formDiscr_ne_zero_iff`: over a field, the discriminant of the binary form of degree
-  `n ≥ 2` is nonzero exactly when `G` is separable of degree at least `n - 1`.
-* `Polynomial.formDiscr_C_mul`: homogeneity of degree `2n - 2` in the coefficients.
-* `Polynomial.formDiscr_prod_linear`: the squared pair-determinant formula for linear factors.
-* `Polynomial.formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq`,
-  `Polynomial.formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq_pred`: the
-  root-product formula `formDiscr n G = lc ^ (2n - 2) · ∏_{i < j} (rᵢ - rⱼ)²` in both degrees.
+* {forward}`Polynomial.formDiscr_map`: compatibility with ring homomorphisms.
+* {forward}`Polynomial.formDiscr_of_natDegree_eq`: in the generic degree it is
+  {name}`Polynomial.discr`.
+* {forward}`Polynomial.formDiscr_zero`, {forward}`Polynomial.formDiscr_one`: for $`n \le 1` it is
+  $`1`.
+* {forward}`Polynomial.formDiscr_succ`, {forward}`Polynomial.formDiscr_succ_eq_coeff_sq_mul_discr`:
+  the degree-drop formula
+  $`\operatorname{formDiscr}(n + 1, G) = G_n^2 \cdot \operatorname{formDiscr}(n, G) = G_n^2 \cdot \operatorname{discr}(G)`
+  for $`G` of degree at most $`n \ge 1`.
+* {forward}`Polynomial.formDiscr_of_natDegree_eq_pred`,
+  {forward}`Polynomial.formDiscr_eq_zero_of_natDegree_le`: a simple root at infinity contributes the
+  square of the leading coefficient, a multiple root at infinity makes the discriminant vanish.
+* {forward}`Polynomial.formDiscr_ne_zero_iff`: over a field, the discriminant of the binary form of
+  degree $`n \ge 2` is nonzero exactly when $`G` is separable of degree at least $`n - 1`.
+* {forward}`Polynomial.formDiscr_C_mul`: homogeneity of degree $`2n - 2` in the coefficients.
+* {forward}`Polynomial.formDiscr_prod_linear`: the squared pair-determinant formula for linear
+  factors.
+* {forward}`Polynomial.formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq`,
+  {forward}`Polynomial.formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq_pred`:
+  the root-product formula
+  $`\operatorname{formDiscr}(n, G) = \operatorname{lc}^{2n - 2} \cdot \prod_{i < j} (r_i - r_j)^2`
+  in both degrees.
 
 ## Implementation notes
 
-The degree-drop formula is proved universally: over `ℤ[a₀, …, aₙ]` the polynomial of formal
-degree `n + 1` with vanishing top coefficient is turned, by reversal at the formal degree, into
-`X` times the reversal of the universal polynomial of degree `n`, whose constant coefficient `aₙ`
-is nonzero. The general case follows by specialisation. At `n = 1` the convention of Mathlib's
-`Polynomial.discr_of_degree_eq_one` gives `formDiscr 1 G = 1` for every `G`, so the degree-drop
-formula needs `n ≥ 1` and its corollaries need `n ≥ 2`.
+The degree-drop formula is proved universally: over $`\mathbb{Z}[a_0, \ldots, a_n]` the polynomial
+of formal degree $`n + 1` with vanishing top coefficient is turned, by reversal at the formal
+degree, into $`X` times the reversal of the universal polynomial of degree $`n`, whose constant
+coefficient $`a_n` is nonzero. The general case follows by specialisation. At $`n = 1` the
+convention of Mathlib's {name}`Polynomial.discr_of_degree_eq_one` gives
+$`\operatorname{formDiscr}(1, G) = 1` for every $`G`, so the degree-drop formula needs $`n \ge 1`
+and its corollaries need $`n \ge 2`.
 
-The linear-factor formula starts from `Polynomial.discr_prod_X_sub_C` in
-`TauCeti.RingTheory.Polynomial.Resultant.Discriminant`, first over a
+The linear-factor formula starts from {name}`Polynomial.discr_prod_X_sub_C` in
+{module}`TauCeti.RingTheory.Polynomial.Resultant.Discriminant`, first over a
 fraction field and then by specialization of universal pairs of coefficients.
 
 ## References
 
 * I. M. Gelfand, M. M. Kapranov, A. V. Zelevinsky, *Discriminants, Resultants, and
   Multidimensional Determinants*, Birkhäuser (1994), Chapter 12, §1.
-* P. Lockhart, *On the discriminant of a hyperelliptic curve*, Trans. Amer. Math. Soc. 342
+* P. Lockhart, _On the discriminant of a hyperelliptic curve_, Trans. Amer. Math. Soc. 342
   (1994), §1.
 -/
 
@@ -82,13 +95,13 @@ open Polynomial
 
 /-! ### The universal polynomial -/
 
-/-- The universal polynomial `Σ aᵢ Tⁱ` of formal degree `n`, whose coefficients are the variables
-of `ℤ[a₀, …, aₙ]`. Every polynomial of degree at most `n` is a specialisation of it
-(`TauCeti.map_universalPoly_of_natDegree_le`). -/
+/-- The universal polynomial $`\Sigma a_i T^i` of formal degree {lean}`n`, whose coefficients are
+the variables of $`\mathbb{Z}[a_0, \ldots, a_n]`. Every polynomial of degree at most {lean}`n` is a
+specialisation of it ({forward}`TauCeti.map_universalPoly_of_natDegree_le`). -/
 noncomputable def universalPoly (n : ℕ) : (MvPolynomial (Fin (n + 1)) ℤ)[X] :=
   ∑ i : Fin (n + 1), C (MvPolynomial.X i) * X ^ (i : ℕ)
 
-/-- The `i`-th coefficient of the universal polynomial is the variable `aᵢ`. -/
+/-- The {lean}`i`-th coefficient of the universal polynomial is the variable $`a_i`. -/
 @[simp]
 theorem coeff_universalPoly (n : ℕ) (i : Fin (n + 1)) :
     (universalPoly n).coeff i = MvPolynomial.X i := by
@@ -98,13 +111,14 @@ theorem coeff_universalPoly (n : ℕ) (i : Fin (n + 1)) :
 theorem coeff_zero_universalPoly (n : ℕ) : (universalPoly n).coeff 0 = MvPolynomial.X 0 :=
   coeff_universalPoly n 0
 
-/-- The `k`-th coefficient of the universal polynomial of formal degree `n ≥ k` is the variable
-`aₖ`. -/
+/-- The {lean}`k`-th coefficient of the universal polynomial of formal degree $`n \ge k` is the
+variable $`a_k`. -/
 theorem coeff_universalPoly_of_le {n k : ℕ} (hk : k ≤ n) :
     (universalPoly n).coeff k = MvPolynomial.X ⟨k, Nat.lt_succ_of_le hk⟩ :=
   coeff_universalPoly n ⟨k, Nat.lt_succ_of_le hk⟩
 
-/-- The universal polynomial of formal degree `n` has no coefficients beyond degree `n`. -/
+/-- The universal polynomial of formal degree {lean}`n` has no coefficients beyond degree {lean}`n`.
+-/
 theorem coeff_universalPoly_of_lt {n k : ℕ} (hk : n < k) : (universalPoly n).coeff k = 0 := by
   simp only [universalPoly, finsetSum_coeff, coeff_C_mul_X_pow]
   exact Finset.sum_eq_zero fun i _ ↦ ite_eq_right_iff.mpr fun h ↦ absurd h (by omega)
@@ -123,22 +137,22 @@ theorem leadingCoeff_universalPoly (n : ℕ) :
   rw [leadingCoeff, natDegree_universalPoly]
   exact coeff_universalPoly n (Fin.last n)
 
-/-- Specialising the coefficients of the universal polynomial to `a`. -/
+/-- Specialising the coefficients of the universal polynomial to {lean}`a`. -/
 theorem map_universalPoly {R : Type*} [CommRing R] (n : ℕ) (a : Fin (n + 1) → R) :
     (universalPoly n).map (MvPolynomial.aeval a).toRingHom =
       ∑ i : Fin (n + 1), C (a i) * X ^ (i : ℕ) := by
   simp [universalPoly, Polynomial.map_sum]
 
-/-- Specialization of the universal polynomial agrees with the chosen coefficients through `n`,
-even when the polynomial being specialized has degree greater than `n`. -/
+/-- Specialization of the universal polynomial agrees with the chosen coefficients through
+{lean}`n`, even when the polynomial being specialized has degree greater than {lean}`n`. -/
 theorem coeff_map_universalPoly {R : Type*} [CommRing R] (G : R[X]) {n i : ℕ} (hi : i ≤ n) :
     ((universalPoly n).map
       (MvPolynomial.aeval fun j : Fin (n + 1) ↦ G.coeff j).toRingHom).coeff i = G.coeff i := by
   rw [coeff_map, coeff_universalPoly_of_le hi]
   exact MvPolynomial.aeval_X _ _
 
-/-- A polynomial of degree at most `n` is the specialisation of the universal polynomial of formal
-degree `n` at its coefficients. -/
+/-- A polynomial of degree at most {lean}`n` is the specialisation of the universal polynomial of
+formal degree {lean}`n` at its coefficients. -/
 theorem map_universalPoly_of_natDegree_le {R : Type*} [CommRing R] {n : ℕ} {G : R[X]}
     (hG : G.natDegree ≤ n) :
     (universalPoly n).map (MvPolynomial.aeval fun i : Fin (n + 1) ↦ G.coeff i).toRingHom =
@@ -148,12 +162,12 @@ theorem map_universalPoly_of_natDegree_le {R : Type*} [CommRing R] {n : ℕ} {G 
 
 /-! ### The discriminant of a binary form -/
 
-/-- The universal discriminant of a binary form of degree `n`: the discriminant of the universal
-polynomial `Σ aᵢ Tⁱ`, an integer polynomial in `a₀, …, aₙ`. -/
+/-- The universal discriminant of a binary form of degree {lean}`n`: the discriminant of the
+universal polynomial $`\Sigma a_i T^i`, an integer polynomial in $`a_0, \ldots, a_n`. -/
 noncomputable def universalDiscr (n : ℕ) : MvPolynomial (Fin (n + 1)) ℤ :=
   (universalPoly n).discr
 
-/-- Unfolding `TauCeti.universalDiscr` outside this module. -/
+/-- Unfolding {name}`TauCeti.universalDiscr` outside this module. -/
 theorem universalDiscr_def (n : ℕ) : universalDiscr n = (universalPoly n).discr :=
   (rfl)
 
@@ -165,22 +179,24 @@ open TauCeti
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The discriminant of `G` viewed as a binary form `Σ Gᵢ Xⁱ Yⁿ⁻ⁱ` of degree `n`: the universal
-discriminant `universalDiscr n` evaluated at the coefficients `G₀, …, Gₙ`. It is
-`Polynomial.discr G` when `G` has degree `n` (`Polynomial.formDiscr_of_natDegree_eq`), it is
-`lc(G)² · Polynomial.discr G` when `G` has degree `n - 1 ≥ 1`
-(`Polynomial.formDiscr_of_natDegree_eq_pred`), and it vanishes when `G` has degree at most
-`n - 2` with `n ≥ 2` (`Polynomial.formDiscr_eq_zero_of_natDegree_le`). For `n ≤ 1` it is `1`. -/
+/-- The discriminant of {lean}`G` viewed as a binary form $`\Sigma G_i X^i Y^{n-i}` of degree
+{lean}`n`: the universal discriminant {lean}`universalDiscr n` evaluated at the coefficients
+$`G_0, \ldots, G_n`. It is {lean}`Polynomial.discr G` when {lean}`G` has degree {lean}`n`
+({forward}`Polynomial.formDiscr_of_natDegree_eq`), it is $`\operatorname{lc}(G)^2` times
+{lean}`Polynomial.discr G` when {lean}`G` has degree $`n - 1 \ge 1`
+({forward}`Polynomial.formDiscr_of_natDegree_eq_pred`), and it vanishes when {lean}`G` has degree at
+most $`n - 2` with $`n \ge 2` ({forward}`Polynomial.formDiscr_eq_zero_of_natDegree_le`). For
+$`n \le 1` it is $`1`. -/
 noncomputable def formDiscr (n : ℕ) (G : R[X]) : R :=
   MvPolynomial.aeval (fun i : Fin (n + 1) ↦ G.coeff i) (universalDiscr n)
 
-/-- Unfolding `Polynomial.formDiscr` outside this module: the universal discriminant evaluated at
-the coefficients of `G`. -/
+/-- Unfolding {name}`Polynomial.formDiscr` outside this module: the universal discriminant evaluated
+at the coefficients of {lean}`G`. -/
 theorem formDiscr_def (n : ℕ) (G : R[X]) :
     G.formDiscr n = MvPolynomial.aeval (fun i : Fin (n + 1) ↦ G.coeff i) (universalDiscr n) :=
   (rfl)
 
-/-- The binary-form discriminant only depends on the coefficients `G₀, …, Gₙ`. -/
+/-- The binary-form discriminant only depends on the coefficients $`G_0, \ldots, G_n`. -/
 theorem formDiscr_congr {n : ℕ} {G H : R[X]} (h : ∀ i ≤ n, G.coeff i = H.coeff i) :
     G.formDiscr n = H.formDiscr n := by
   have hGH : (fun i : Fin (n + 1) ↦ G.coeff i) = fun i : Fin (n + 1) ↦ H.coeff i :=
@@ -200,7 +216,7 @@ theorem formDiscr_map (n : ℕ) (G : R[X]) (φ : R →+* S) :
   simp only [formDiscr, coeff_map]
   exact (MvPolynomial.comp_aeval_apply _ φ.toIntAlgHom _).symm
 
-/-- In the generic degree the binary-form discriminant is Mathlib's `Polynomial.discr`. -/
+/-- In the generic degree the binary-form discriminant is Mathlib's {name}`Polynomial.discr`. -/
 theorem formDiscr_of_natDegree_eq {n : ℕ} {G : R[X]} (hG : G.natDegree = n) :
     G.formDiscr n = G.discr := by
   have hmap := map_universalPoly_of_natDegree_le hG.le
@@ -224,8 +240,9 @@ theorem formDiscr_one (G : R[X]) : G.formDiscr 1 = 1 := by
     exact MvPolynomial.X_ne_zero _
   rw [formDiscr, universalDiscr, discr_of_degree_eq_one hdeg, map_one]
 
-/-- The universal form of the degree-drop formula: the polynomial `Σ_{i ≤ n} aᵢ Tⁱ`, viewed as a
-binary form of degree `n + 1`, has discriminant `aₙ² · universalDiscr n`. -/
+/-- The universal form of the degree-drop formula: the polynomial $`\Sigma_{i \le n} a_i T^i`,
+viewed as a binary form of degree $`n + 1`, has discriminant
+$`a_n^2 \cdot \operatorname{universalDiscr}(n)`. -/
 private theorem formDiscr_succ_universalPoly {n : ℕ} (hn : 1 ≤ n) :
     (universalPoly n).formDiscr (n + 1) =
       MvPolynomial.X (Fin.last n) ^ 2 * universalDiscr n := by
@@ -254,9 +271,9 @@ private theorem formDiscr_succ_universalPoly {n : ℕ} (hn : 1 ≤ n) :
   rw [mul_comm]
   exact key.symm
 
-/-- **The degree-drop formula.** A polynomial of degree at most `n ≥ 1`, viewed as a binary form
-of degree `n + 1`, has discriminant `Gₙ²` times its discriminant as a binary form of degree
-`n`. -/
+/-- *The degree-drop formula.* A polynomial of degree at most $`n \ge 1`, viewed as a binary form
+of degree $`n + 1`, has discriminant $`G_n^2` times its discriminant as a binary form of degree
+{lean}`n`. -/
 theorem formDiscr_succ {n : ℕ} (hn : 1 ≤ n) {G : R[X]} (hG : G.natDegree ≤ n) :
     G.formDiscr (n + 1) = G.coeff n ^ 2 * G.formDiscr n := by
   rw [← map_universalPoly_of_natDegree_le hG, formDiscr_map, formDiscr_map,
@@ -265,9 +282,10 @@ theorem formDiscr_succ {n : ℕ} (hn : 1 ≤ n) {G : R[X]} (hG : G.natDegree ≤
   simpa using (congrArg (MvPolynomial.aeval fun i : Fin (n + 1) ↦ G.coeff i)
     (coeff_universalPoly n (Fin.last n))).symm
 
-/-- The degree-drop formula read against `Polynomial.discr`: for `G` of degree at most `n ≥ 1`,
-the binary form of degree `n + 1` has discriminant `Gₙ² · discr G`. When `Gₙ = 0` both sides
-vanish, so no hypothesis on the actual degree is needed. -/
+/-- The degree-drop formula read against {name}`Polynomial.discr`: for {lean}`G` of degree at most
+$`n \ge 1`, the binary form of degree $`n + 1` has discriminant
+$`G_n^2 \cdot \operatorname{discr}(G)`. When $`G_n = 0` both sides vanish, so no hypothesis on the
+actual degree is needed. -/
 theorem formDiscr_succ_eq_coeff_sq_mul_discr {n : ℕ} (hn : 1 ≤ n) {G : R[X]}
     (hG : G.natDegree ≤ n) : G.formDiscr (n + 1) = G.coeff n ^ 2 * G.discr := by
   rw [formDiscr_succ hn hG]
@@ -275,26 +293,26 @@ theorem formDiscr_succ_eq_coeff_sq_mul_discr {n : ℕ} (hn : 1 ≤ n) {G : R[X]}
   · simp [h]
   · rw [formDiscr_of_natDegree_eq (le_antisymm hG (le_natDegree_of_ne_zero h))]
 
-/-- **A simple root at infinity.** For `n ≥ 2` and `G` of degree `n - 1`, the binary form of
-degree `n` has discriminant `lc(G)² · discr G`. -/
+/-- *A simple root at infinity.* For $`n \ge 2` and {lean}`G` of degree $`n - 1`, the binary form of
+degree {lean}`n` has discriminant $`\operatorname{lc}(G)^2` times {lean}`discr G`. -/
 theorem formDiscr_of_natDegree_eq_pred {n : ℕ} (hn : 2 ≤ n) {G : R[X]}
     (hG : G.natDegree = n - 1) : G.formDiscr n = G.leadingCoeff ^ 2 * G.discr := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   rw [Nat.add_sub_cancel] at hG
   rw [formDiscr_succ_eq_coeff_sq_mul_discr (by omega) hG.le, leadingCoeff, hG]
 
-/-- **A multiple root at infinity.** For `n ≥ 2` and `G` of degree at most `n - 2`, the binary
-form of degree `n` has discriminant `0`. -/
+/-- *A multiple root at infinity.* For $`n \ge 2` and {lean}`G` of degree at most $`n - 2`, the
+binary form of degree {lean}`n` has discriminant $`0`. -/
 theorem formDiscr_eq_zero_of_natDegree_le {n : ℕ} (hn : 2 ≤ n) {G : R[X]}
     (hG : G.natDegree ≤ n - 2) : G.formDiscr n = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
   rw [formDiscr_succ (by omega) (by omega), coeff_eq_zero_of_natDegree_lt (by omega),
     zero_pow two_ne_zero, zero_mul]
 
-/-- **The separability criterion.** Over a field, for `n ≥ 2` and `G` of degree at most `n`, the
-binary form of degree `n` has nonzero discriminant exactly when `G` is separable of degree at
-least `n - 1`, that is, when the form has `n` distinct roots on the projective line, counting a
-simple root at infinity when `G` has degree `n - 1`. -/
+/-- *The separability criterion.* Over a field, for $`n \ge 2` and {lean}`G` of degree at most
+{lean}`n`, the binary form of degree {lean}`n` has nonzero discriminant exactly when {lean}`G` is
+separable of degree at least $`n - 1`, that is, when the form has {lean}`n` distinct roots on the
+projective line, counting a simple root at infinity when {lean}`G` has degree $`n - 1`. -/
 theorem formDiscr_ne_zero_iff {K : Type*} [Field K] {n : ℕ} (hn : 2 ≤ n) {G : K[X]}
     (hG : G.natDegree ≤ n) : G.formDiscr n ≠ 0 ↔ G.Separable ∧ n - 1 ≤ G.natDegree := by
   rcases (show G.natDegree ≤ n - 2 ∨ n - 1 ≤ G.natDegree by omega) with h | h
@@ -308,8 +326,8 @@ theorem formDiscr_ne_zero_iff {K : Type*} [Field K] {n : ℕ} (hn : 2 ≤ n) {G 
   · rw [formDiscr_of_natDegree_eq_pred hn h, mul_ne_zero_iff, discr_ne_zero_iff hG0]
     simp [hG0, h]
 
-/-- The universal form of homogeneity: over the domain `ℤ[a₀, …, aₙ][Y]`, scaling the universal
-polynomial by `Y` scales its discriminant by `Y ^ (2n - 2)`. -/
+/-- The universal form of homogeneity: over the domain $`\mathbb{Z}[a_0, \ldots, a_n][Y]`, scaling
+the universal polynomial by $`Y` scales its discriminant by $`Y^{2n - 2}`. -/
 private theorem formDiscr_C_X_mul_map_universalPoly (n : ℕ) :
     (C (X : (MvPolynomial (Fin (n + 1)) ℤ)[X]) * (universalPoly n).map C).formDiscr n =
       X ^ (2 * n - 2) * ((universalPoly n).map C).formDiscr n := by
@@ -319,8 +337,9 @@ private theorem formDiscr_C_X_mul_map_universalPoly (n : ℕ) :
     formDiscr_of_natDegree_eq (by rw [natDegree_C_mul X_ne_zero, hdeg]),
     TauCeti.discr_C_mul _ X_ne_zero, hdeg]
 
-/-- **Homogeneity.** The binary-form discriminant of degree `n` is homogeneous of degree `2n - 2`
-in the coefficients. No hypothesis on `c` or on the degree of `G` is needed. -/
+/-- *Homogeneity.* The binary-form discriminant of degree {lean}`n` is homogeneous of degree
+$`2n - 2` in the coefficients. No hypothesis on {lean}`c` or on the degree of {lean}`G` is needed.
+-/
 theorem formDiscr_C_mul (n : ℕ) (c : R) (G : R[X]) :
     (C c * G).formDiscr n = c ^ (2 * n - 2) * G.formDiscr n := by
   set a : Fin (n + 1) → R := fun i ↦ G.coeff i
@@ -347,8 +366,10 @@ theorem formDiscr_C_mul (n : ℕ) (c : R) (G : R[X]) :
     map_pow]
   simp [ψ]
 
-/-- **The root-product formula in the generic degree.** If `G` has degree `n` and `r` enumerates
-its roots in a domain `L`, then `formDiscr n G = lc(G) ^ (2n - 2) · ∏_{i < j} (rᵢ - rⱼ)²`. -/
+/-- *The root-product formula in the generic degree.* If {lean}`G` has degree {lean}`n` and
+{lean}`r` enumerates its roots in a domain {lean}`L`, then
+$`\operatorname{formDiscr}(n, G) = \operatorname{lc}(G)^{2n - 2} \cdot \prod_{i < j} (r_i - r_j)^2`.
+-/
 theorem formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq {L : Type*}
     [CommRing L] [IsDomain L] [Algebra R L] {n : ℕ} {G : R[X]} (hG : G.natDegree = n)
     {r : Fin G.natDegree → L} (hr : IsRootEnumeration G r) :
@@ -357,11 +378,12 @@ theorem formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq {L :
   subst hG
   rw [formDiscr_of_natDegree_eq rfl, discr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq hr]
 
-/-- **The root-product formula with a root at infinity.** If `G` has degree `n - 1` and `r`
-enumerates its finite roots in a domain `L`, then
-`formDiscr n G = lc(G) ^ (2n - 2) · ∏_{i < j} (rᵢ - rⱼ)²`, the formula of the generic degree
-with the exponent of degree `n`. In projective coordinates the root at infinity `(1 : 0)` has
-determinant `±1` against each finite root `(rᵢ : 1)`, so it adds no factor to the product. -/
+/-- *The root-product formula with a root at infinity.* If {lean}`G` has degree $`n - 1` and
+{lean}`r` enumerates its finite roots in a domain {lean}`L`, then
+$`\operatorname{formDiscr}(n, G) = \operatorname{lc}(G)^{2n - 2} \cdot \prod_{i < j} (r_i - r_j)^2`,
+the formula of the generic degree with the exponent of degree {lean}`n`. In projective coordinates
+the root at infinity $`(1 : 0)` has determinant $`\pm1` against each finite root $`(r_i : 1)`, so it
+adds no factor to the product. -/
 theorem formDiscr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq_of_natDegree_eq_pred {L : Type*}
     [CommRing L] [IsDomain L] [Algebra R L] {n : ℕ} {G : R[X]} (hG : G.natDegree = n - 1)
     {r : Fin G.natDegree → L} (hr : IsRootEnumeration G r) :
@@ -412,9 +434,9 @@ private theorem map_formDiscr_prod_linear_iff {S : Type*} [CommRing S] (φ : R �
   simp only [← formDiscr_map, Polynomial.map_prod, Polynomial.map_add, Polynomial.map_mul,
     map_C, map_X, map_prod, map_pow, map_sub, map_mul]
 
-/-- The discriminant of a product of `n` binary linear forms is the product of the squared
-determinants of all pairs of coefficient rows. A factor with `a i = 0` vanishes at infinity;
-over a field it represents a root at infinity when `b i ≠ 0`. -/
+/-- The discriminant of a product of {lean}`n` binary linear forms is the product of the squared
+determinants of all pairs of coefficient rows. A factor with $`a(i) = 0` vanishes at infinity;
+over a field it represents a root at infinity when $`b i \ne 0`. -/
 theorem formDiscr_prod_linear {n : ℕ} (a b : Fin n → R) :
     (∏ i, (C (a i) * X + C (b i))).formDiscr n =
       ∏ i, ∏ j ∈ Ioi i, (a i * b j - b i * a j) ^ 2 := by

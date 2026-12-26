@@ -13,18 +13,19 @@ import TauCeti.RingTheory.MvPowerSeries.Rescale
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.LinearPullback
 
+set_option doc.verso true
+
 /-!
 # Coefficient witnesses from one-variable derivative bounds
 
-Let `y` be a parameter and let `θ` be a series such that the product of a distinguished
-unscaled copy and several integral rescalings admits an inverse given by an integral series
-in `y`. Pull back `θ` along a family of linear forms and take the product of these pullbacks
-with multiplicities. At every multidegree `d` there exist multipliers given by integral
-series in the pulled-back parameters and multidegrees summing to `d` such that the product
-of coefficient norms of the multiplied copies satisfies the lower bound obtained from a
-derivative of maximal norm. This is the
-unit-coefficient calculation in `New.CMLattice.leastValLE_of_unit_coefficients` of
-[lsernau/grh-lean][least-valuation].
+Let $`y` be a parameter and let $`\theta` be a series such that the product of a distinguished
+unscaled copy and several integral rescalings admits an inverse given by an integral series in $`y`.
+Pull back $`\theta` along a family of linear forms and take the product of these pullbacks with
+multiplicities. At every multidegree $`d` there exist multipliers given by integral series in the
+pulled-back parameters and multidegrees summing to $`d` such that the product of coefficient norms
+of the multiplied copies satisfies the lower bound obtained from a derivative of maximal norm. This
+is the unit-coefficient calculation in the source's unit-coefficient lemma for the least valuation
+(New.CMLattice namespace) of [lsernau/grh-lean][least-valuation].
 
 [least-valuation]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/LeastValuation.lean
 -/
@@ -39,9 +40,10 @@ namespace PowerSeries
 variable {K J σ : Type*} [SeminormedCommRing K] [NormOneClass K] [IsUltrametricDist K]
   [Fintype J] {n : ℕ}
 
-/-- For any integral series `g`, there exist integral multipliers in the pulled-back parameters
-and multidegrees summing to `d` such that the product of coefficient norms of the multiplied
-unscaled copies is at least the norm of the degree-`d` coefficient of `g(y(μ j₀))`. -/
+/-- For any integral series {lean}`g`, there exist integral multipliers in the pulled-back
+parameters and multidegrees summing to {lean}`d` such that the product of coefficient norms of the
+multiplied unscaled copies is at least the norm of the degree-{lean}`d` coefficient of
+$`g(y(\mu j_0))`. -/
 theorem hasCoeffNormProductGE_of_integral_inverse (θ y : PowerSeries K)
     (hy : PowerSeries.HasSubst y) (u g : PowerSeries (Subring.unitClosedBall K))
     (δ : Fin n → Subring.unitClosedBall K)
@@ -84,8 +86,8 @@ theorem hasCoeffNormProductGE_of_integral_inverse (θ y : PowerSeries K)
     ⟨fun i ↦ ⟨A (H i), H i, (MvPowerSeries.substAlgHom_apply hs _).symm⟩, α, hα, hl⟩
 
 /-- The maximal derivative norm in the parameter gives a coefficient witness for the product
-of pullbacks of `θ`. The linear form contributes one power of its coefficient per variable
-occurrence. If every coefficient on the support of `d` has norm one, so does this factor. -/
+of pullbacks of {lean}`θ`. The linear form contributes one power of its coefficient per variable
+occurrence. If every coefficient on the support of {lean}`d` has norm one, so does this factor. -/
 theorem hasCoeffNormProductGE_maxDerivNorm [NormMulClass K] [Fintype σ] (θ y : PowerSeries K)
     (hy : PowerSeries.HasSubst y) (u : PowerSeries (Subring.unitClosedBall K))
     (δ : Fin n → Subring.unitClosedBall K)

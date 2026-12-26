@@ -10,85 +10,96 @@ public import TauCeti.Algebra.Algebra.NatCast
 public import TauCeti.RingTheory.PowerSeries.Exp.Basic
 public import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic power series of the Todd, Â and L genera
 
-Over a `ℚ`-algebra `A`, the three classical multiplicative characteristic classes are built from
-their characteristic power series
+Over a $`\mathbb{Q}`-algebra $`A`, the three classical multiplicative characteristic classes are
+built from their characteristic power series
 
-* `Td(X) = X / (1 - e^{-X})`, for the Todd class of a complex vector bundle;
-* `Â(X) = (X / 2) / sinh (X / 2)`, for the Â class of an oriented real vector bundle;
-* `L(X) = X / tanh X`, for Hirzebruch's L class of an oriented real vector bundle.
+* $`\operatorname{Td}(X) = X / (1 - e^{-X})`, for the Todd class of a complex vector bundle;
+* $`\hat{A}(X) = (X / 2) / \operatorname{sinh}(X / 2)`, for the Â class of an oriented real vector
+  bundle;
+* $`L(X) = X / \operatorname{tanh}(X)`, for Hirzebruch's L class of an oriented real vector bundle.
 
-Each denominator is `X` times a unit of `A⟦X⟧`, so each quotient is a well-defined power series
-with constant coefficient `1`. This file constructs the series and proves the displayed quotients
-in the only form that makes sense in `A⟦X⟧`: multiplying the series by its denominator gives its
-numerator. Conversely these identities characterize the series, since `X` is a non-zero-divisor.
+Each denominator is $`X` times a unit of $`A[\![X]\!]`, so each quotient is a well-defined power
+series with constant coefficient $`1`. This file constructs the series and proves the displayed
+quotients in the only form that makes sense in $`A[\![X]\!]`: multiplying the series by its
+denominator gives its numerator. Conversely these identities characterize the series, since $`X` is
+a non-zero-divisor.
 
-The Todd series is Mathlib's exponential generating function `bernoulli'PowerSeries A` of the
-Bernoulli numbers `bernoulli' n` (with `bernoulli' 1 = 1 / 2`), whose defining identity is
-`bernoulli'PowerSeries_mul_exp_sub_one`. The Â and L series are defined here by rescaling
-Mathlib's `bernoulliPowerSeries A`, the generating function `X / (e^X - 1)` of the Bernoulli
-numbers `bernoulli n`. With `2 sinh (X / 2) = e^{X/2} - e^{-X/2}` and
-`tanh X = (e^X - e^{-X}) / (e^X + e^{-X})`, the identities
+The Todd series is Mathlib's exponential generating function
+$`\operatorname{bernoulli'PowerSeries}(A)` of the Bernoulli numbers {forward_lean}`bernoulli' n`
+(with {lean}`bernoulli' 1 = 1 / 2`), whose defining identity is
+{name}`bernoulli'PowerSeries_mul_exp_sub_one`. The Â and L series are defined here by rescaling
+Mathlib's $`\operatorname{bernoulliPowerSeries}(A)`, the generating function $`X / (e^X - 1)` of the
+Bernoulli numbers {forward_lean}`bernoulli n`. With
+$`2 \operatorname{sinh}(X / 2) = e^{X/2} - e^{-X/2}` and
+$`\operatorname{tanh}(X) = (e^X - e^{-X}) / (e^X + e^{-X})`, the identities
 
-`X / (e^{X/2} - e^{-X/2}) = 2 · (X/2) / (e^{X/2} - 1) - X / (e^X - 1)`,
-`X (e^X + e^{-X}) / (e^X - e^{-X}) = 2X / (e^{2X} - 1) + X`
+$`X / (e^{X/2} - e^{-X/2}) = 2 \cdot (X/2) / (e^{X/2} - 1) - X / (e^X - 1)`,
+$`X (e^X + e^{-X}) / (e^X - e^{-X}) = 2X / (e^{2X} - 1) + X`
 
 express them through Bernoulli numbers:
-`Â(X) = ∑ (2 / 2ⁿ - 1) Bₙ Xⁿ / n!` and `L(X) = ∑_{n ≠ 1} 2ⁿ Bₙ Xⁿ / n!`.
-Both series are even, and `Td(X) = e^{X/2} Â(X)`.
+$`\hat{A}(X) = \sum (2 / 2^n - 1) B_n X^n / n!` and $`L(X) = \sum_{n \ne 1} 2^n B_n X^n / n!`.
+Both series are even, and $`\operatorname{Td}(X) = e^{X/2} \hat{A}(X)`.
 
 The low-order coefficients are computed explicitly: the Todd series is
-`1 + X/2 + X²/12 + 0·X³ - X⁴/720 + …`, the Â series is `1 - X²/24 + 7X⁴/5760 + …` and the L
-series is `1 + X²/3 - X⁴/45 + 2X⁶/945 + …`. The Todd series is applied to the Chern roots. The
-even series Â and L are applied to one degree-two root `xⱼ` for each oriented real 2-plane, and the
-products are expressed in the elementary symmetric polynomials `pᵢ` of the `xⱼ²`. These are the
-coefficients behind the classical expansions `Td = 1 + c₁/2 + (c₁² + c₂)/12 + …`,
-`Â = 1 - p₁/24 + …` and `L = 1 + p₁/3 + …`.
+$`1 + X/2 + X^2/12 + 0\cdot X^3 - X^4/720 + \ldots`, the Â series is
+$`1 - X^2/24 + 7X^4/5760 + \ldots` and the L series is $`1 + X^2/3 - X^4/45 + 2X^6/945 + \ldots`.
+The Todd series is applied to the Chern roots. The even series Â and L are applied to one degree-two
+root $`x_j` for each oriented real 2-plane, and the products are expressed in the elementary
+symmetric polynomials $`p_i` of the $`x_j^2`. These are the coefficients behind the classical
+expansions $`\operatorname{Td} = 1 + c_1/2 + (c_1^2 + c_2)/12 + \ldots`,
+$`\hat{A} = 1 - p_1/24 + \ldots` and $`L = 1 + p_1/3 + \ldots`.
 
-The formal logarithm of the Â series is `log Â(X) = -∑_{n ≥ 2} Bₙ Xⁿ / (n · n!)`, read off from
-its logarithmic derivative `1 / X - coth (X / 2) / 2`. Its even coefficients `-B₂ₖ / (2k (2k)!)`
-are the constant terms of the logarithm of the characteristic series of the Witten genus.
+The formal logarithm of the Â series is $`\log \hat{A}(X) = -\sum_{n \ge 2} B_n X^n / (n \cdot n!)`,
+read off from its logarithmic derivative $`1 / X - \operatorname{coth}(X / 2) / 2`. Its even
+coefficients $`-B_{2k} / (2k (2k)!)` are the constant terms of the logarithm of the characteristic
+series of the Witten genus.
 
 ## Main definitions
 
-* `TauCeti.aHatSeries A`: the series `(X / 2) / sinh (X / 2)`.
-* `TauCeti.hirzebruchLSeries A`: the series `X / tanh X`.
+* {forward}`TauCeti.aHatSeries` of $`A`: the series $`(X / 2) / \operatorname{sinh}(X / 2)`.
+* {forward}`TauCeti.hirzebruchLSeries` of $`A`: the series $`X / \operatorname{tanh}(X)`.
 
 ## Main results
 
-* `TauCeti.bernoulli'PowerSeries_mul_one_sub_exp_neg`: `Td(X) · (1 - e^{-X}) = X`.
-* `TauCeti.aHatSeries_mul_sub`, `TauCeti.rescale_two_aHatSeries_mul_sub`:
-  `Â(X) · (e^{X/2} - e^{-X/2}) = X` and `Â(2X) · (e^X - e^{-X}) = 2X`.
-* `TauCeti.hirzebruchLSeries_mul_sub`: `L(X) · (e^X - e^{-X}) = X (e^X + e^{-X})`.
-* `TauCeti.eq_aHatSeries_iff`, `TauCeti.eq_hirzebruchLSeries_iff`,
-  `TauCeti.eq_bernoulli'PowerSeries_iff`: these identities characterize the series.
-* `TauCeti.coeff_aHatSeries`, `TauCeti.coeff_hirzebruchLSeries`: the coefficients in terms
-  of Bernoulli numbers.
-* `TauCeti.rescale_neg_one_aHatSeries`, `TauCeti.rescale_neg_one_hirzebruchLSeries`: the Â
-  and L series are even.
-* `TauCeti.bernoulli'PowerSeries_eq_rescale_exp_mul_aHatSeries`,
-  `TauCeti.bernoulliPowerSeries_mul_rescale_exp_eq_aHatSeries`,
-  `TauCeti.rescale_two_bernoulliPowerSeries_mul_exp`: `Td(X) = e^{X/2} Â(X)`,
-  `B(X) e^{X/2} = Â(X)` and `B(2X) e^X = Â(2X)`.
-* `TauCeti.map_aHatSeries`, `TauCeti.map_hirzebruchLSeries`: `Â` and `L` commute with ring
-  homomorphisms between `ℚ`-algebras.
-* `TauCeti.logOf_aHatSeries`, `TauCeti.coeff_logOf_aHatSeries`:
-  `log Â(X) = -∑_{n ≥ 2} Bₙ Xⁿ / (n · n!)`; its odd coefficients vanish
-  (`TauCeti.coeff_logOf_aHatSeries_of_odd`), and `TauCeti.coeff_two_logOf_aHatSeries` and
-  `TauCeti.coeff_four_logOf_aHatSeries` give the `X²`- and `X⁴`-coefficients `-1/24` and
-  `1/2880`.
-* `TauCeti.X_mul_derivative_hirzebruchLSeries`: the logarithmic derivative of the L series,
-  `X L'(X) = L(X) (1 + L(2X) - 2 L(X))`.
+* {forward}`TauCeti.bernoulli'PowerSeries_mul_one_sub_exp_neg`:
+  $`\operatorname{Td}(X) \cdot (1 - e^{-X}) = X`.
+* {forward}`TauCeti.aHatSeries_mul_sub`, {forward}`TauCeti.rescale_two_aHatSeries_mul_sub`:
+  $`\hat{A}(X) \cdot (e^{X/2} - e^{-X/2}) = X` and $`\hat{A}(2X) \cdot (e^X - e^{-X}) = 2X`.
+* {forward}`TauCeti.hirzebruchLSeries_mul_sub`: $`L(X) \cdot (e^X - e^{-X}) = X (e^X + e^{-X})`.
+* {forward}`TauCeti.eq_aHatSeries_iff`, {forward}`TauCeti.eq_hirzebruchLSeries_iff`,
+  {forward}`TauCeti.eq_bernoulli'PowerSeries_iff`: these identities characterize the series.
+* {forward}`TauCeti.coeff_aHatSeries`, {forward}`TauCeti.coeff_hirzebruchLSeries`: the coefficients
+  in terms of Bernoulli numbers.
+* {forward}`TauCeti.rescale_neg_one_aHatSeries`,
+  {forward}`TauCeti.rescale_neg_one_hirzebruchLSeries`: the Â and L series are even.
+* {forward}`TauCeti.bernoulli'PowerSeries_eq_rescale_exp_mul_aHatSeries`,
+  {forward}`TauCeti.bernoulliPowerSeries_mul_rescale_exp_eq_aHatSeries`,
+  {forward}`TauCeti.rescale_two_bernoulliPowerSeries_mul_exp`:
+  $`\operatorname{Td}(X) = e^{X/2} \hat{A}(X)`, $`B(X) e^{X/2} = \hat{A}(X)` and
+  $`B(2X) e^X = \hat{A}(2X)`.
+* {forward}`TauCeti.map_aHatSeries`, {forward}`TauCeti.map_hirzebruchLSeries`: {forward_lean}`Â` and
+  $`L` commute with ring homomorphisms between $`\mathbb{Q}`-algebras.
+* {forward}`TauCeti.logOf_aHatSeries`, {forward}`TauCeti.coeff_logOf_aHatSeries`:
+  $`\log \hat{A}(X) = -\sum_{n \ge 2} B_n X^n / (n \cdot n!)`; its odd coefficients vanish
+  ({forward}`TauCeti.coeff_logOf_aHatSeries_of_odd`), and
+  {forward}`TauCeti.coeff_two_logOf_aHatSeries` and {forward}`TauCeti.coeff_four_logOf_aHatSeries`
+  give the $`X^2`- and $`X^4`-coefficients $`-1/24` and $`1/2880`.
+* {forward}`TauCeti.X_mul_derivative_hirzebruchLSeries`: the logarithmic derivative of the L series,
+  $`X L'(X) = L(X) (1 + L(2X) - 2 L(X))`.
 
 ## References
 
-* F. Hirzebruch, *Topological Methods in Algebraic Geometry*, Springer (1966), §1.
-* F. Hirzebruch, T. Berger, R. Jung, *Manifolds and Modular Forms*, Aspects of Mathematics E20,
+* F. Hirzebruch, _Topological Methods in Algebraic Geometry_, Springer (1966), §1.
+* F. Hirzebruch, T. Berger, R. Jung, _Manifolds and Modular Forms_, Aspects of Mathematics E20,
   Vieweg (1992), Chapter 1.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §19 and Appendix B.
 -/
 
@@ -102,21 +113,21 @@ variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
 /-! ### The Todd series -/
 
-/-- The coefficients of the Todd series `bernoulli'PowerSeries A` are the Bernoulli numbers
-`bernoulli' n` divided by `n!`. -/
+/-- The coefficients of the Todd series {lean}`bernoulli'PowerSeries A` are the Bernoulli numbers
+{lean}`bernoulli' n` divided by $`n!`. -/
 theorem coeff_bernoulli'PowerSeries (n : ℕ) :
     coeff n (bernoulli'PowerSeries A) = algebraMap ℚ A (bernoulli' n / n !) :=
   coeff_mk _ _
 
-/-- The Todd series has constant coefficient `1`. -/
+/-- The Todd series has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_bernoulli'PowerSeries : constantCoeff (bernoulli'PowerSeries A) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_bernoulli'PowerSeries]
   simp
 
-/-- **The Todd series** `Td(X) = X / (1 - e^{-X})` is Mathlib's generating function
-`bernoulli'PowerSeries A` of the Bernoulli numbers `bernoulli' n`: its product with
-`1 - e^{-X}` is `X`. -/
+/-- *The Todd series* $`\operatorname{Td}(X) = X / (1 - e^{-X})` is Mathlib's generating function
+{lean}`bernoulli'PowerSeries A` of the Bernoulli numbers {forward_lean}`bernoulli' n`: its product
+with $`1 - e^{-X}` is {name}`X`. -/
 theorem bernoulli'PowerSeries_mul_one_sub_exp_neg :
     bernoulli'PowerSeries A * (1 - rescale (-1) (exp A)) = X := by
   have hTd := bernoulli'PowerSeries_mul_exp_sub_one A
@@ -124,7 +135,7 @@ theorem bernoulli'PowerSeries_mul_one_sub_exp_neg :
   rw [rescale_one, RingHom.id_apply] at hexp
   linear_combination rescale (-1) (exp A) * hTd - (bernoulli'PowerSeries A - X) * hexp
 
-/-- The identity `Td(X) · (1 - e^{-X}) = X` characterizes the Todd series. -/
+/-- The identity $`\operatorname{Td}(X) \cdot (1 - e^{-X}) = X` characterizes the Todd series. -/
 theorem eq_bernoulli'PowerSeries_iff {f : A⟦X⟧} :
     f = bernoulli'PowerSeries A ↔ f * (1 - rescale (-1) (exp A)) = X :=
   ⟨fun h ↦ h ▸ bernoulli'PowerSeries_mul_one_sub_exp_neg A,
@@ -132,13 +143,13 @@ theorem eq_bernoulli'PowerSeries_iff {f : A⟦X⟧} :
       linear_combination bernoulli'PowerSeries A * h -
         f * bernoulli'PowerSeries_mul_one_sub_exp_neg A⟩
 
-/-- `Td(X) = 1 + X/2 + …`. -/
+/-- $`\operatorname{Td}(X) = 1 + X/2 + \ldots`. -/
 @[simp]
 theorem coeff_one_bernoulli'PowerSeries :
     coeff 1 (bernoulli'PowerSeries A) = algebraMap ℚ A (1 / 2) := by
   simp [coeff_bernoulli'PowerSeries, bernoulli'_one]
 
-/-- `Td(X) = 1 + X/2 + X²/12 + …`. -/
+/-- $`\operatorname{Td}(X) = 1 + X/2 + X^2/12 + \ldots`. -/
 @[simp]
 theorem coeff_two_bernoulli'PowerSeries :
     coeff 2 (bernoulli'PowerSeries A) = algebraMap ℚ A (1 / 12) := by
@@ -150,7 +161,7 @@ theorem coeff_two_bernoulli'PowerSeries :
 theorem coeff_three_bernoulli'PowerSeries : coeff 3 (bernoulli'PowerSeries A) = 0 := by
   simp [coeff_bernoulli'PowerSeries, bernoulli'_three]
 
-/-- `Td(X) = 1 + X/2 + X²/12 - X⁴/720 + …`. -/
+/-- $`\operatorname{Td}(X) = 1 + X/2 + X^2/12 - X^4/720 + \ldots`. -/
 @[simp]
 theorem coeff_four_bernoulli'PowerSeries :
     coeff 4 (bernoulli'PowerSeries A) = algebraMap ℚ A (-1 / 720) := by
@@ -159,14 +170,14 @@ theorem coeff_four_bernoulli'PowerSeries :
 
 /-! ### The Â series -/
 
-/-- **The Â series** `(X / 2) / sinh (X / 2) = X / (e^{X/2} - e^{-X/2})`, the characteristic
-power series of the Â class of an oriented real vector bundle. It is defined as
-`2 B(X / 2) - B(X)`, where `B(X) = X / (e^X - 1)` is `bernoulliPowerSeries A`;
-`TauCeti.aHatSeries_mul_sub` proves that it is the displayed quotient. -/
+/-- *The Â series* $`(X / 2) / \operatorname{sinh}(X / 2) = X / (e^{X/2} - e^{-X/2})`, the
+characteristic power series of the Â class of an oriented real vector bundle. It is defined as
+$`2 B(X / 2) - B(X)`, where $`B(X) = X / (e^X - 1)` is {lean}`bernoulliPowerSeries A`;
+{forward}`TauCeti.aHatSeries_mul_sub` proves that it is the displayed quotient. -/
 noncomputable def aHatSeries : A⟦X⟧ :=
   2 * rescale (algebraMap ℚ A 2⁻¹) (bernoulliPowerSeries A) - bernoulliPowerSeries A
 
-/-- The coefficients of the Â series: `Â(X) = ∑ (2 / 2ⁿ - 1) Bₙ Xⁿ / n!`. -/
+/-- The coefficients of the Â series: $`\hat{A}(X) = \sum (2 / 2^n - 1) B_n X^n / n!`. -/
 theorem coeff_aHatSeries (n : ℕ) :
     coeff n (aHatSeries A) = algebraMap ℚ A ((2 / 2 ^ n - 1) * bernoulli n / n !) := by
   rw [aHatSeries, map_sub, ← map_ofNat C 2, coeff_C_mul, coeff_rescale]
@@ -176,14 +187,14 @@ theorem coeff_aHatSeries (n : ℕ) :
   rw [inv_pow]
   field_simp
 
-/-- The Â series has constant coefficient `1`. -/
+/-- The Â series has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_aHatSeries : constantCoeff (aHatSeries A) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_aHatSeries]
   norm_num
 
-/-- **The Â series is `(X / 2) / sinh (X / 2)`**: its product with
-`2 sinh (X / 2) = e^{X/2} - e^{-X/2}` is `X`. -/
+/-- *The Â series is $`(X / 2) / \operatorname{sinh}(X / 2)`*: its product with
+$`2 \operatorname{sinh}(X / 2) = e^{X/2} - e^{-X/2}` is {name}`X`. -/
 theorem aHatSeries_mul_sub :
     aHatSeries A * (rescale (algebraMap ℚ A 2⁻¹) (exp A) -
       rescale (-algebraMap ℚ A 2⁻¹) (exp A)) = X := by
@@ -210,14 +221,14 @@ theorem aHatSeries_mul_sub :
   linear_combination (2 * B₂ - B - 2 * B₂) * hh - (2 * B₂ - B) * hk - hB +
     2 * (h + 1) * hB₂ + (h + 1) * X * h2C
 
-/-- The identity `Â(X) · (e^{X/2} - e^{-X/2}) = X` characterizes the Â series. -/
+/-- The identity $`\hat{A}(X) \cdot (e^{X/2} - e^{-X/2}) = X` characterizes the Â series. -/
 theorem eq_aHatSeries_iff {f : A⟦X⟧} :
     f = aHatSeries A ↔ f * (rescale (algebraMap ℚ A 2⁻¹) (exp A) -
       rescale (-algebraMap ℚ A 2⁻¹) (exp A)) = X :=
   ⟨fun h ↦ h ▸ aHatSeries_mul_sub A, fun h ↦ mul_X_cancel <| by
     linear_combination aHatSeries A * h - f * aHatSeries_mul_sub A⟩
 
-/-- **The Â series is even**: `Â(-X) = Â(X)`. -/
+/-- *The Â series is even*: $`\hat{A}(-X) = \hat{A}(X)`. -/
 @[simp]
 theorem rescale_neg_one_aHatSeries : rescale (-1) (aHatSeries A) = aHatSeries A := by
   rw [eq_aHatSeries_iff]
@@ -233,19 +244,20 @@ theorem coeff_aHatSeries_of_odd {n : ℕ} (hn : Odd n) : coeff n (aHatSeries A) 
   · simp
   · simp [bernoulli_eq_zero_of_odd hn hlt]
 
-/-- `Â(X) = 1 - X²/24 + …`. -/
+/-- $`\hat{A}(X) = 1 - X^2/24 + \ldots`. -/
 @[simp]
 theorem coeff_two_aHatSeries : coeff 2 (aHatSeries A) = algebraMap ℚ A (-1 / 24) := by
   rw [coeff_aHatSeries, bernoulli_two]
   norm_num [Nat.factorial]
 
-/-- `Â(X) = 1 - X²/24 + 7X⁴/5760 + …`. -/
+/-- $`\hat{A}(X) = 1 - X^2/24 + 7X^4/5760 + \ldots`. -/
 @[simp]
 theorem coeff_four_aHatSeries : coeff 4 (aHatSeries A) = algebraMap ℚ A (7 / 5760) := by
   rw [coeff_aHatSeries, bernoulli_eq_bernoulli'_of_ne_one (by decide), bernoulli'_four]
   norm_num [Nat.factorial]
 
-/-- **The Todd series is `e^{X/2}` times the Â series**: `Td(X) = e^{X/2} Â(X)`. -/
+/-- *The Todd series is $`e^{X/2}` times the Â series*:
+$`\operatorname{Td}(X) = e^{X/2} \hat{A}(X)`. -/
 theorem bernoulli'PowerSeries_eq_rescale_exp_mul_aHatSeries :
     bernoulli'PowerSeries A = rescale (algebraMap ℚ A 2⁻¹) (exp A) * aHatSeries A := by
   set c := algebraMap ℚ A 2⁻¹
@@ -257,7 +269,7 @@ theorem bernoulli'PowerSeries_eq_rescale_exp_mul_aHatSeries :
   linear_combination aHatSeries_mul_sub A - aHatSeries A * rescale (-c) (exp A) * hk +
     rescale c (exp A) * aHatSeries A * hkk
 
-/-- **The Bernoulli series times `e^{X/2}` is the Â series**: `B(X) e^{X/2} = Â(X)`. -/
+/-- *The Bernoulli series times $`e^{X/2}` is the Â series*: $`B(X) e^{X/2} = \hat{A}(X)`. -/
 theorem bernoulliPowerSeries_mul_rescale_exp_eq_aHatSeries :
     bernoulliPowerSeries A * rescale (algebraMap ℚ A 2⁻¹) (exp A) = aHatSeries A := by
   set c := algebraMap ℚ A 2⁻¹
@@ -269,14 +281,15 @@ theorem bernoulliPowerSeries_mul_rescale_exp_eq_aHatSeries :
   linear_combination bernoulliPowerSeries_mul_exp_sub_one A +
     bernoulliPowerSeries A * hh - bernoulliPowerSeries A * hk
 
-/-- **Rescaling `B(X) e^{X/2} = Â(X)` by `2`**: `B(2X) e^X = Â(2X)`. -/
+/-- *Rescaling $`B(X) e^{X/2} = \hat{A}(X)` by $`2`*: $`B(2X) e^X = \hat{A}(2X)`. -/
 theorem rescale_two_bernoulliPowerSeries_mul_exp :
     rescale 2 (bernoulliPowerSeries A) * exp A = rescale 2 (aHatSeries A) := by
   have h := congrArg (rescale (2 : A)) (bernoulliPowerSeries_mul_rescale_exp_eq_aHatSeries A)
   have h2 : algebraMap ℚ A 2⁻¹ * 2 = 1 := algebraMap_inv_mul_ofNat two_ne_zero
   simpa [map_mul, rescale_rescale, h2] using h
 
-/-- **The rescaled Â series is `X / sinh X`**: `Â(2X) · (e^X - e^{-X}) = 2X`. -/
+/-- *The rescaled Â series is $`X / \operatorname{sinh}(X)`*:
+$`\hat{A}(2X) \cdot (e^X - e^{-X}) = 2X`. -/
 theorem rescale_two_aHatSeries_mul_sub :
     rescale 2 (aHatSeries A) * (exp A - rescale (-1) (exp A)) = 2 * X := by
   have h := congrArg (rescale (2 : A)) (aHatSeries_mul_sub A)
@@ -284,7 +297,7 @@ theorem rescale_two_aHatSeries_mul_sub :
   have hn2 : -algebraMap ℚ A 2⁻¹ * 2 = -1 := by linear_combination -h2
   simpa [map_mul, map_sub, rescale_rescale, rescale_X, map_ofNat, h2, hn2] using h
 
-/-- The Â series commutes with ring homomorphisms between `ℚ`-algebras. -/
+/-- The Â series commutes with ring homomorphisms between $`\mathbb{Q}`-algebras. -/
 @[simp]
 theorem map_aHatSeries {R S : Type*} [CommRing R] [Algebra ℚ R]
     [CommRing S] [Algebra ℚ S] (f : R →+* S) :
@@ -292,9 +305,10 @@ theorem map_aHatSeries {R S : Type*} [CommRing R] [Algebra ℚ R]
   ext n
   simp [coeff_aHatSeries]
 
-/-- **The logarithm of the Â series**:
-`log ((X / 2) / sinh (X / 2)) = -∑_{n ≥ 2} Bₙ Xⁿ / (n · n!)`. Only even `n` contribute, since
-the odd Bernoulli numbers beyond `B₁` vanish; the coefficient of `X²` is `-1/24`. -/
+/-- *The logarithm of the Â series*:
+$`\log((X / 2) / \operatorname{sinh}(X / 2)) = -\sum_{n \ge 2} B_n X^n / (n \cdot n!)`. Only even
+$`n` contribute, since the odd Bernoulli numbers beyond $`B_1` vanish; the coefficient of $`X^2` is
+$`-1/24`. -/
 theorem logOf_aHatSeries :
     logOf (aHatSeries A) =
       mk fun n ↦ if n = 1 then 0 else algebraMap ℚ A (-bernoulli n / (n * n !)) := by
@@ -342,8 +356,8 @@ theorem logOf_aHatSeries :
       (Â ^ 2 * k * X) * h2C
   exact sub_eq_zero.1 (mul_X_cancel (mul_X_cancel (by simpa using key)))
 
-/-- The coefficients of the logarithm of the Â series: for `n ≠ 1`, the coefficient of `Xⁿ` in
-`log Â(X)` is `-Bₙ / (n · n!)`. -/
+/-- The coefficients of the logarithm of the Â series: for $`n \ne 1`, the coefficient of $`X^n` in
+$`\log \hat{A}(X)` is $`-B_n / (n \cdot n!)`. -/
 theorem coeff_logOf_aHatSeries {n : ℕ} (hn : n ≠ 1) :
     coeff n (logOf (aHatSeries A)) = algebraMap ℚ A (-bernoulli n / (n * n !)) := by
   simp [logOf_aHatSeries, hn]
@@ -356,14 +370,16 @@ theorem coeff_logOf_aHatSeries_of_odd {n : ℕ} (hn : Odd n) :
   · simp [logOf_aHatSeries]
   · simp [coeff_logOf_aHatSeries A hlt.ne', bernoulli_eq_zero_of_odd hn hlt]
 
-/-- The `X²`-coefficient of `log Â(X)` is `-1/24`; numerically, this is `2 G₂(0) / 2!`. -/
+/-- The $`X^2`-coefficient of $`\log \hat{A}(X)` is $`-1/24`; numerically, this is $`2 G_2(0) / 2!`.
+-/
 @[simp]
 theorem coeff_two_logOf_aHatSeries :
     coeff 2 (logOf (aHatSeries A)) = algebraMap ℚ A (-1 / 24) := by
   rw [coeff_logOf_aHatSeries A (by decide), bernoulli_two]
   norm_num [Nat.factorial]
 
-/-- The `X⁴`-coefficient of `log Â(X)` is `1/2880`; numerically, this is `2 G₄(0) / 4!`. -/
+/-- The $`X^4`-coefficient of $`\log \hat{A}(X)` is $`1/2880`; numerically, this is
+$`2 G_4(0) / 4!`. -/
 @[simp]
 theorem coeff_four_logOf_aHatSeries :
     coeff 4 (logOf (aHatSeries A)) = algebraMap ℚ A (1 / 2880) := by
@@ -372,26 +388,28 @@ theorem coeff_four_logOf_aHatSeries :
 
 /-! ### The L series -/
 
-/-- **Hirzebruch's L series** `X / tanh X = X (e^X + e^{-X}) / (e^X - e^{-X})`, the characteristic
-power series of the L class of an oriented real vector bundle. It is defined as `B(2X) + X`,
-where `B(X) = X / (e^X - 1)` is `bernoulliPowerSeries A`;
-`TauCeti.hirzebruchLSeries_mul_sub` proves that it is the displayed quotient. -/
+/-- *Hirzebruch's L series* $`X / \operatorname{tanh}(X) = X(e^X + e^{-X}) / (e^X - e^{-X})`, the
+characteristic power series of the L class of an oriented real vector bundle. It is defined as
+$`B(2X) + X`, where $`B(X) = X / (e^X - 1)` is {lean}`bernoulliPowerSeries A`;
+{forward}`TauCeti.hirzebruchLSeries_mul_sub` proves that it is the displayed quotient. -/
 noncomputable def hirzebruchLSeries : A⟦X⟧ :=
   rescale 2 (bernoulliPowerSeries A) + X
 
-/-- The coefficients of the L series away from degree one: `L(X) = ∑_{n ≠ 1} 2ⁿ Bₙ Xⁿ / n!`. -/
+/-- The coefficients of the L series away from degree one:
+$`L(X) = \sum_{n \ne 1} 2^n B_n X^n / n!`. -/
 theorem coeff_hirzebruchLSeries {n : ℕ} (hn : n ≠ 1) :
     coeff n (hirzebruchLSeries A) = algebraMap ℚ A (2 ^ n * bernoulli n / n !) := by
   simp [hirzebruchLSeries, bernoulliPowerSeries, coeff_rescale, coeff_X, hn, mul_div_assoc,
     map_ofNat]
 
-/-- The L series has constant coefficient `1`. -/
+/-- The L series has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_hirzebruchLSeries : constantCoeff (hirzebruchLSeries A) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_hirzebruchLSeries A zero_ne_one]
   simp
 
-/-- **The L series is `X / tanh X`**: its product with `e^X - e^{-X}` is `X (e^X + e^{-X})`. -/
+/-- *The L series is $`X / \operatorname{tanh}(X)`*: its product with $`e^X - e^{-X}` is
+$`X (e^X + e^{-X})`. -/
 theorem hirzebruchLSeries_mul_sub :
     hirzebruchLSeries A * (exp A - rescale (-1) (exp A)) =
       X * (exp A + rescale (-1) (exp A)) := by
@@ -412,7 +430,7 @@ theorem hirzebruchLSeries_mul_sub :
   rw [hee] at hB₂
   linear_combination hB₂ - (rescale 2 B + 2 * X) * hk
 
-/-- The identity `L(X) · (e^X - e^{-X}) = X (e^X + e^{-X})` characterizes the L series. -/
+/-- The identity $`L(X) \cdot (e^X - e^{-X}) = X (e^X + e^{-X})` characterizes the L series. -/
 theorem eq_hirzebruchLSeries_iff {f : A⟦X⟧} :
     f = hirzebruchLSeries A ↔
       f * (exp A - rescale (-1) (exp A)) = X * (exp A + rescale (-1) (exp A)) := by
@@ -423,7 +441,7 @@ theorem eq_hirzebruchLSeries_iff {f : A⟦X⟧} :
   refine mul_X_cancel (hu.mul_right_cancel ?_)
   linear_combination hirzebruchLSeries A * h - f * hirzebruchLSeries_mul_sub A
 
-/-- **The L series is even**: `L(-X) = L(X)`. -/
+/-- *The L series is even*: $`L(-X) = L(X)`. -/
 @[simp]
 theorem rescale_neg_one_hirzebruchLSeries :
     rescale (-1) (hirzebruchLSeries A) = hirzebruchLSeries A := by
@@ -444,14 +462,14 @@ theorem coeff_hirzebruchLSeries_of_odd {n : ℕ} (hn : Odd n) :
     norm_num
   · simp [coeff_hirzebruchLSeries A hlt.ne', bernoulli_eq_zero_of_odd hn hlt]
 
-/-- `L(X) = 1 + X²/3 + …`. -/
+/-- $`L(X) = 1 + X^2/3 + \ldots`. -/
 @[simp]
 theorem coeff_two_hirzebruchLSeries :
     coeff 2 (hirzebruchLSeries A) = algebraMap ℚ A (1 / 3) := by
   rw [coeff_hirzebruchLSeries A (by decide), bernoulli_two]
   norm_num [Nat.factorial]
 
-/-- `L(X) = 1 + X²/3 - X⁴/45 + …`. -/
+/-- $`L(X) = 1 + X^2/3 - X^4/45 + \ldots`. -/
 @[simp]
 theorem coeff_four_hirzebruchLSeries :
     coeff 4 (hirzebruchLSeries A) = algebraMap ℚ A (-1 / 45) := by
@@ -459,7 +477,7 @@ theorem coeff_four_hirzebruchLSeries :
     bernoulli'_four]
   norm_num [Nat.factorial]
 
-/-- `L(X) = 1 + X²/3 - X⁴/45 + 2X⁶/945 + …`. -/
+/-- $`L(X) = 1 + X^2/3 - X^4/45 + 2X^6/945 + \ldots`. -/
 @[simp]
 theorem coeff_six_hirzebruchLSeries :
     coeff 6 (hirzebruchLSeries A) = algebraMap ℚ A (2 / 945) := by
@@ -469,10 +487,11 @@ theorem coeff_six_hirzebruchLSeries :
   rw [coeff_hirzebruchLSeries A (by decide), h]
   norm_num [Nat.factorial]
 
-/-- **The logarithmic derivative of the L series**: `X L'(X) = L(X) (1 + L(2X) - 2 L(X))`. As
-functions, `x (log (x / tanh x))' = 1 - 2x / sinh 2x`, and `2x / tanh 2x - x / tanh x = x tanh x`.
-Applied to the series `P` with `P(X²) = L(X)`, this computes the coefficient of the top Pontryagin
-class in each L polynomial. -/
+/-- *The logarithmic derivative of the L series*: $`X L'(X) = L(X) (1 + L(2X) - 2 L(X))`. As
+functions, $`x (\log(x / \operatorname{tanh}(x)))' = 1 - 2x / \operatorname{sinh}(2x)`, and
+$`2x / \operatorname{tanh}(2x) - x / \operatorname{tanh}(x) = x \operatorname{tanh}(x)`. Applied to
+the series $`P` with $`P(X^2) = L(X)`, this computes the coefficient of the top Pontryagin class in
+each L polynomial. -/
 theorem X_mul_derivative_hirzebruchLSeries :
     X * d⁄dX (hirzebruchLSeries A) =
       hirzebruchLSeries A * (1 + rescale 2 (hirzebruchLSeries A) - 2 * hirzebruchLSeries A) := by
@@ -510,7 +529,7 @@ theorem X_mul_derivative_hirzebruchLSeries :
     mul_X_cancel (mul_X_cancel (by simpa only [zero_mul] using key'))
   exact sub_eq_zero.1 (hu.mul_left_eq_zero.1 hX)
 
-/-- Hirzebruch's L series commutes with ring homomorphisms between `ℚ`-algebras. -/
+/-- Hirzebruch's L series commutes with ring homomorphisms between $`\mathbb{Q}`-algebras. -/
 @[simp]
 theorem map_hirzebruchLSeries {R S : Type*} [CommRing R] [Algebra ℚ R]
     [CommRing S] [Algebra ℚ S] (f : R →+* S) :

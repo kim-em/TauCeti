@@ -11,6 +11,9 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.Algebra.Polynomial.FieldDivision
 import TauCeti.Algebra.Polynomial.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subresultant gcd criterion
@@ -21,31 +24,32 @@ any bound dominating the degree of the right one, they vanish at every index bel
 of the gcd and are nonzero at that degree.  Hence, at the actual degrees of any two polynomials,
 the degree of the gcd is the least index with a nonzero principal subresultant coefficient.
 
-Both halves read the principal subresultant matrix as the linear map `(A, B) ↦ A * q + B * p` on
-polynomials of bounded degree, through `Polynomial.subresultantMatrix_mulVec`.  A common factor
-of degree `d > j` supplies the kernel vector `(p / g, -(q / g))` at index `j`; at index `d`, a
-kernel vector is a relation `A * q + B * p = 0` whose degrees are too small for a nonzero
-solution, by the Bézout identity for the gcd.
+Both halves read the principal subresultant matrix as the linear map
+$`(A, B) \mapsto A \cdot q + B \cdot p` on polynomials of bounded degree, through
+{name}`Polynomial.subresultantMatrix_mulVec`. A common factor of degree $`d > j` supplies the kernel
+vector $`(p / g, -(q / g))` at index $`j`; at index $`d`, a kernel vector is a relation
+$`A \cdot q + B \cdot p = 0` whose degrees are too small for a nonzero solution, by the Bézout
+identity for the gcd.
 
 ## Main results
 
-* `Polynomial.psc_eq_zero_of_mul_add_mul_eq_zero`: a nontrivial relation `A * q + B * p = 0` with
-  `A` and `B` of degrees below `m - j` and `n - j` forces the principal coefficient at `j` to
-  vanish.
-* `Polynomial.psc_eq_zero_of_lt_natDegree_gcd`: the principal coefficients vanish below the
+* {forward}`Polynomial.psc_eq_zero_of_mul_add_mul_eq_zero`: a nontrivial relation
+  $`A \cdot q + B \cdot p = 0` with $`A` and $`B` of degrees below $`m - j` and $`n - j` forces the
+  principal coefficient at $`j` to vanish.
+* {forward}`Polynomial.psc_eq_zero_of_lt_natDegree_gcd`: the principal coefficients vanish below the
   degree of the gcd.
-* `Polynomial.psc_natDegree_gcd_ne_zero`: the principal coefficient at the degree of the gcd is
-  nonzero.
-* `Polynomial.natDegree_gcd_eq_iff_psc`: the degree of the gcd is the least index with a nonzero
-  principal subresultant coefficient.
-* `Polynomial.natDegree_gcd_eq_of_psc_eq_zero_iff`: two pairs of polynomials whose principal
-  subresultant coefficients vanish at the same indices have gcds of the same degree.
+* {forward}`Polynomial.psc_natDegree_gcd_ne_zero`: the principal coefficient at the degree of the
+  gcd is nonzero.
+* {forward}`Polynomial.natDegree_gcd_eq_iff_psc`: the degree of the gcd is the least index with a
+  nonzero principal subresultant coefficient.
+* {forward}`Polynomial.natDegree_gcd_eq_of_psc_eq_zero_iff`: two pairs of polynomials whose
+  principal subresultant coefficients vanish at the same indices have gcds of the same degree.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapter 4, Proposition 4.25 and Corollary 4.26.
-* Q. Vermande, *Cylindrical Algebraic Decomposition in Coq/Rocq*, §3.
+* Q. Vermande, _Cylindrical Algebraic Decomposition in Coq/Rocq_, §3.
 -/
 
 public section
@@ -56,9 +60,9 @@ section Domain
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- A nontrivial relation `A * q + B * p = 0`, with `A` and `B` of degrees below `m - j` and
-`n - j`, is a kernel vector of the principal subresultant matrix at index `j`, so the principal
-subresultant coefficient vanishes there. -/
+/-- A nontrivial relation $`A \cdot q + B \cdot p = 0`, with {lean}`A` and {lean}`B` of degrees
+below $`m - j` and $`n - j`, is a kernel vector of the principal subresultant matrix at index
+{lean}`j`, so the principal subresultant coefficient vanishes there. -/
 theorem psc_eq_zero_of_mul_add_mul_eq_zero {p q A B : R[X]} {m n j : ℕ}
     (hm : p.natDegree ≤ m) (hn : q.natDegree ≤ n)
     (hA : A.degree < (m - j : ℕ)) (hB : B.degree < (n - j : ℕ))
@@ -169,9 +173,9 @@ theorem psc_natDegree_gcd_ne_zero {p q : K[X]} {m n : ℕ}
   | left k => exact congrFun h1 k
   | right k => exact congrFun h2 k
 
-/-- The subresultant gcd criterion: at the actual degrees, the degree of the gcd of `p` and `q`
-is the least index with nonzero principal subresultant coefficient.  When `p = 0`, the gcd is `q`
-and the criterion reads off the empty terminal determinant at `q.natDegree`. -/
+/-- The subresultant gcd criterion: at the actual degrees, the degree of the gcd of {lean}`p` and
+{lean}`q` is the least index with nonzero principal subresultant coefficient. When $`p = 0`, the gcd
+is {lean}`q` and the criterion reads off the empty terminal determinant at {lean}`q.natDegree`. -/
 theorem natDegree_gcd_eq_iff_psc (p q : K[X]) (j : ℕ) :
     (EuclideanDomain.gcd p q).natDegree = j ↔
       psc p q p.natDegree q.natDegree j ≠ 0 ∧
@@ -191,8 +195,8 @@ theorem natDegree_gcd_eq_iff_psc (p q : K[X]) (j : ℕ) :
     · exact hj (psc_eq_zero_of_lt_natDegree_gcd le_rfl le_rfl h)
 
 /-- The degree of the gcd is determined by which principal subresultant coefficients vanish, at
-the actual degrees and at indices up to the smaller degree. If the coefficients of a pair `p', q'`
-of nonzero polynomials vanish exactly where those of `p, q` do, the two gcds have the same degree;
+the actual degrees and at indices up to the smaller degree. If the coefficients of a pair $`p', q'`
+of nonzero polynomials vanish exactly where those of $`p, q` do, the two gcds have the same degree;
 the two pairs may live over different fields. -/
 theorem natDegree_gcd_eq_of_psc_eq_zero_iff {L : Type*} [Field L]
     [DecidableEq L] {p q : K[X]} {p' q' : L[X]} (hp' : p' ≠ 0) (hq' : q' ≠ 0)

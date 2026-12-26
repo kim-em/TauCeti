@@ -12,21 +12,24 @@ public import TauCeti.RingTheory.PowerSeries.HasseDeriv.Basic
 public import TauCeti.RingTheory.PowerSeries.Restricted
 import Mathlib.Data.Nat.Choose.Bounds
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse derivatives of restricted power series
 
 Over an ultrametric (semi)normed ring, a natural-number multiple of an element has at most the
-norm of that element. The coefficients of the Hasse derivative `D⁽ᵏ⁾ f` are natural-number
-multiples of the coefficients of `f`, shifted down by `k`, so at a radius `c > 0`
+norm of that element. The coefficients of the Hasse derivative $`D^{(k)} f` are natural-number
+multiples of the coefficients of $`f`, shifted down by $`k`, so at a radius $`c > 0`
 
-```text
+```
 ‖D⁽ᵏ⁾ f‖_c ≤ c⁻ᵏ ‖f‖_c
 ```
 
-for the Gauss norms, and `D⁽ᵏ⁾` preserves restrictedness at every radius. Neither a multiplicative
-norm nor `‖1‖ = 1` is needed, and the coefficients need not commute. These are the estimates that
-make Hasse derivatives act on Tate algebras of closed discs of any positive radius.
+for the Gauss norms, and $`D^{(k)}` preserves restrictedness at every radius. Neither a
+multiplicative norm nor $`\|1\| = 1` is needed, and the coefficients need not commute. These are the
+estimates that make Hasse derivatives act on Tate algebras of closed discs of any positive radius.
 
 Without the ultrametric hypothesis the binomial coefficients can grow, but only polynomially, so
 Hasse derivatives still carry restrictedness at one radius to restrictedness at every strictly
@@ -34,17 +37,18 @@ smaller radius. This is what makes them act on series converging on open discs.
 
 ## Main results
 
-* `PowerSeries.norm_coeff_hasseDeriv_le`: `‖coeff n (D⁽ᵏ⁾ f)‖ ≤ ‖coeff (n + k) f‖`.
-* `PowerSeries.IsRestricted.hasseDeriv`: Hasse derivatives preserve restrictedness.
-* `PowerSeries.IsRestricted.hasseDeriv_of_abs_lt`: over any normed ring, Hasse derivatives carry
-  restrictedness at `c'` to restrictedness at every `c` with `|c| < |c'|`.
-* `PowerSeries.HasGaussNorm.hasseDeriv` and `PowerSeries.gaussNorm_hasseDeriv_le`: at a positive
-  radius `c`, Hasse derivatives preserve bounded weighted coefficients, and
-  `gaussNorm c (D⁽ᵏ⁾ f) ≤ c⁻¹ ^ k * gaussNorm c f`.
+* {forward}`PowerSeries.norm_coeff_hasseDeriv_le`:
+  $`\|\operatorname{coeff}(n, D^{(k)}(f))\| \le \|\operatorname{coeff}(n + k, f)\|`.
+* {forward}`PowerSeries.IsRestricted.hasseDeriv`: Hasse derivatives preserve restrictedness.
+* {forward}`PowerSeries.IsRestricted.hasseDeriv_of_abs_lt`: over any normed ring, Hasse derivatives
+  carry restrictedness at $`c'` to restrictedness at every $`c` with $`|c| < |c'|`.
+* {forward}`PowerSeries.HasGaussNorm.hasseDeriv` and {forward}`PowerSeries.gaussNorm_hasseDeriv_le`:
+  at a positive radius $`c`, Hasse derivatives preserve bounded weighted coefficients, and
+  $`\operatorname{gaussNorm}(c, D^{(k)}(f)) \le {c^{-1}}^k \cdot \operatorname{gaussNorm}(c, f)`.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.
 -/
 
 public section
@@ -60,14 +64,14 @@ variable {R : Type*} [SeminormedRing R] [IsUltrametricDist R] {c : ℝ} {f : R�
 
 variable (f) in
 /-- Over an ultrametric ring, a coefficient of a Hasse derivative has at most the norm of the
-coefficient of `f` it is a multiple of. -/
+coefficient of {lean}`f` it is a multiple of. -/
 theorem norm_coeff_hasseDeriv_le (k n : ℕ) : ‖coeff n (hasseDeriv k f)‖ ≤ ‖coeff (n + k) f‖ := by
   rw [coeff_hasseDeriv, ← nsmul_eq_mul]
   exact IsUltrametricDist.norm_nsmul_le _ _
 
 variable (f) in
-/-- The weighted coefficient norms of `D⁽ᵏ⁾ f` at a positive radius `c` are bounded by `c⁻ᵏ` times
-those of `f`. -/
+/-- The weighted coefficient norms of $`D^{(k)} f` at a positive radius {lean}`c` are bounded by
+$`c^{-k}` times those of {lean}`f`. -/
 theorem norm_coeff_hasseDeriv_mul_pow_le (hc : 0 < c) (k n : ℕ) :
     ‖coeff n (hasseDeriv k f)‖ * c ^ n ≤ c⁻¹ ^ k * (‖coeff (n + k) f‖ * c ^ (n + k)) := by
   have hk : c⁻¹ ^ k * (‖coeff (n + k) f‖ * c ^ (n + k)) = ‖coeff (n + k) f‖ * c ^ n := by
@@ -76,8 +80,9 @@ theorem norm_coeff_hasseDeriv_mul_pow_le (hc : 0 < c) (k n : ℕ) :
   rw [hk]
   exact mul_le_mul_of_nonneg_right (norm_coeff_hasseDeriv_le f k n) (pow_nonneg hc.le n)
 
-/-- At a positive radius `c`, the weighted coefficient norms of `D⁽ᵏ⁾ f` are bounded by `c⁻ᵏ`
-times the Gauss norm of `f`, whenever `f` has bounded weighted coefficient norms. -/
+/-- At a positive radius {lean}`c`, the weighted coefficient norms of $`D^{(k)} f` are bounded by
+$`c^{-k}` times the Gauss norm of {lean}`f`, whenever {lean}`f` has bounded weighted coefficient
+norms. -/
 theorem norm_coeff_hasseDeriv_mul_pow_le_gaussNorm (hc : 0 < c) (hf : f.HasGaussNorm norm c)
     (k n : ℕ) : ‖coeff n (hasseDeriv k f)‖ * c ^ n ≤ c⁻¹ ^ k * f.gaussNorm norm c :=
   (norm_coeff_hasseDeriv_mul_pow_le f hc k n).trans <|
@@ -90,8 +95,8 @@ theorem HasGaussNorm.hasseDeriv (hc : 0 < c) (hf : f.HasGaussNorm norm c) (k : �
   ⟨c⁻¹ ^ k * f.gaussNorm norm c, Set.forall_mem_range.mpr
     (norm_coeff_hasseDeriv_mul_pow_le_gaussNorm hc hf k)⟩
 
-/-- **The Gauss-norm estimate for Hasse derivatives**: at a radius `c > 0`,
-`‖D⁽ᵏ⁾ f‖_c ≤ c⁻ᵏ ‖f‖_c` whenever `f` has bounded weighted coefficient norms. -/
+/-- *The Gauss-norm estimate for Hasse derivatives*: at a radius $`c > 0`,
+$`\|D^{(k)} f\|_c \le c^{-k} \|f\|_c` whenever {lean}`f` has bounded weighted coefficient norms. -/
 theorem gaussNorm_hasseDeriv_le (hc : 0 < c) (hf : f.HasGaussNorm norm c) (k : ℕ) :
     (hasseDeriv k f).gaussNorm norm c ≤ c⁻¹ ^ k * f.gaussNorm norm c :=
   (gaussNorm_eq norm c _).trans_le <| ciSup_le (norm_coeff_hasseDeriv_mul_pow_le_gaussNorm hc hf k)
@@ -102,10 +107,11 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] {c c' : ℝ} {f : R⟦X⟧}
 
-/-- **Hasse derivatives at a smaller radius.** Over any normed ring, if `f` is restricted at the
-radius `c'`, then `D⁽ᵏ⁾ f` is restricted at every radius `c` with `|c| < |c'|`: the polynomial
-growth of the binomial coefficients is absorbed by the geometric factor `(|c| / |c'|)ⁿ`. Over an
-ultrametric ring no radius is lost (`PowerSeries.IsRestricted.hasseDeriv`). -/
+/-- *Hasse derivatives at a smaller radius.* Over any normed ring, if {lean}`f` is restricted at the
+radius {lean}`c'`, then $`D^{(k)} f` is restricted at every radius {lean}`c` with $`|c| < |c'|`: the
+polynomial growth of the binomial coefficients is absorbed by the geometric factor
+$`(|c| / |c'|)^n`. Over an ultrametric ring no radius is lost
+({forward}`PowerSeries.IsRestricted.hasseDeriv`). -/
 theorem IsRestricted.hasseDeriv_of_abs_lt (hf : f.IsRestricted c') (h : |c| < |c'|) (k : ℕ) :
     (hasseDeriv k f).IsRestricted c := by
   obtain ⟨A, hA0, hA⟩ := hf.exists_nonneg_norm_coeff_mul_pow_le

@@ -10,48 +10,56 @@ public import TauCeti.RingTheory.Derivation.Matrix
 public import TauCeti.RingTheory.PowerSeries.Matrix.Basic
 import Mathlib.Algebra.Module.Rat
 import Mathlib.RingTheory.PowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular formal connections are determined by their fibre at the origin
 
-Write `t` for the variable `X` of `R⟦X⟧`. A connection `d + A dt` on the trivial rank-`n` bundle
-over the formal disc `Spf R⟦t⟧` is given by a matrix `A : Matrix n n R⟦X⟧`. A gauge transformation
-`g : GL n R⟦X⟧` acts on it by `Derivation.matrixGauge` along the formal derivative,
-`g • A = g A g⁻¹ - (dg/dt) g⁻¹`. By `Derivation.matrixGauge_eq_iff`, `g` carries `A` to `B` exactly
-when `g` solves the linear differential equation `g' = g A - B g`.
+Write $`t` for the variable $`X` of $`R[\![X]\!]`. A connection $`d + A\,dt` on the trivial
+rank-$`n` bundle over the formal disc $`\operatorname{Spf} R[\![t]\!]` is given by a matrix
+$`A \in \operatorname{Matrix}(n, n, R[\![X]\!])`. A gauge transformation
+$`g \in \operatorname{GL}(n, R[\![X]\!])` acts on it by {name}`Derivation.matrixGauge` along the
+formal derivative, $`g \cdot A = g A g^{-1} - (dg/dt) g^{-1}`. By
+{name}`Derivation.matrixGauge_eq_iff`, $`g` carries $`A` to $`B` exactly when $`g` solves the linear
+differential equation $`g' = g A - B g`.
 
-Over a `ℚ`-algebra `R`, possibly nonreduced, such equations are solved uniquely by coefficient
-recursion: writing `Y = ∑ Yₖ tᵏ`, the equation `Y' = Y A - B Y` reads
+Over a $`\mathbb{Q}`-algebra $`R`, possibly nonreduced, such equations are solved uniquely by
+coefficient recursion: writing $`Y = \sum_k Y_k t^k`, the equation $`Y' = Y A - B Y` reads
 
-```text
+```
 (k + 1) Yₖ₊₁ = ∑_{i + j = k} (Yᵢ Aⱼ - Bⱼ Yᵢ),
 ```
 
-which determines every coefficient from `Y₀` after dividing by `k + 1`. Hence taking the constant
-term is a bijection from the gauge transformations carrying `A` to `B` onto `GL n R`
-(`PowerSeries.matrixGauge_constantCoeff_bijective`): a connection without poles is determined, up
-to unique isomorphism, by its fibre at `t = 0`. For `B = 0` this is the existence and uniqueness of
-a horizontal frame with a prescribed value at the origin.
+which determines every coefficient from $`Y_0` after dividing by $`k + 1`. Hence taking the constant
+term is a bijection from the gauge transformations carrying $`A` to $`B` onto
+$`\operatorname{GL}(n, R)` ({forward}`PowerSeries.matrixGauge_constantCoeff_bijective`): a
+connection without poles is determined, up to unique isomorphism, by its fibre at $`t = 0`. For
+$`B = 0` this is the existence and uniqueness of a horizontal frame with a prescribed value at the
+origin.
 
-Some division is needed: over `ZMod p` both `1 + t ^ p` and `1` solve `g' = 0` with constant term
-`1`. Uniqueness only needs `R` to have unique division by positive integers (`HasUniqueDiv R`);
-existence needs the division by `k + 1`, so a `ℚ`-algebra structure.
+Some division is needed: over {forward_lean}`ZMod p` both $`1 + t^p` and $`1` solve $`g' = 0` with
+constant term $`1`. Uniqueness only needs $`R` to have unique division by positive integers
+({name}`HasUniqueDiv` $`R`); existence needs the division by $`k + 1`, so a $`\mathbb{Q}`-algebra
+structure.
 
 ## Main results
 
-* `PowerSeries.map_coeff_map_derivative`: the coefficients of the entrywise derivative.
-* `PowerSeries.eq_of_map_derivative_eq_mul_sub_mul`: two solutions of `Y' = Y A - B Y` with the
-  same constant term are equal, if `R` has unique division by positive integers.
-* `PowerSeries.exists_map_derivative_eq_mul_sub_mul`: over a `ℚ`-algebra, `Y' = Y A - B Y` has a
-  solution with any prescribed constant term.
-* `PowerSeries.matrixGauge_constantCoeff_bijective`: over a `ℚ`-algebra, taking the constant term
-  is a bijection from the gauge transformations carrying `A` to `B` onto `GL n R`.
+* {forward}`PowerSeries.map_coeff_map_derivative`: the coefficients of the entrywise derivative.
+* {forward}`PowerSeries.eq_of_map_derivative_eq_mul_sub_mul`: two solutions of $`Y' = Y A - B Y`
+  with the same constant term are equal, if $`R` has unique division by positive integers.
+* {forward}`PowerSeries.exists_map_derivative_eq_mul_sub_mul`: over a $`\mathbb{Q}`-algebra,
+  $`Y' = Y A - B Y` has a solution with any prescribed constant term.
+* {forward}`PowerSeries.matrixGauge_constantCoeff_bijective`: over a $`\mathbb{Q}`-algebra, taking
+  the constant term is a bijection from the gauge transformations carrying $`A` to $`B` onto
+  $`\operatorname{GL}(n, R)`.
 
 ## References
 
 * E. Frenkel, D. Gaitsgory, *Local geometric Langlands correspondence and affine Kac–Moody
-  algebras*, Lemma 4.4.2, in the form stated at the start of its proof, for `G`-bundles over
-  `ℂ`-algebras; the coefficient recursion is the same over every `ℚ`-algebra.
+  algebras*, Lemma 4.4.2, in the form stated at the start of its proof, for $`G`-bundles over
+  $`\mathbb{C}`-algebras; the coefficient recursion is the same over every $`\mathbb{Q}`-algebra.
 -/
 
 public section
@@ -66,7 +74,8 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- The `k`-th coefficient matrix of the entrywise derivative of `M` is `(k + 1) Mₖ₊₁`. -/
+/-- The {lean}`k`-th coefficient matrix of the entrywise derivative of {lean}`M` is
+$`(k + 1) M_{k+1}`. -/
 theorem map_coeff_map_derivative (M : Matrix m n R⟦X⟧) (k : ℕ) :
     (M.map d⁄dX).map (coeff k) = (k + 1) • M.map (coeff (k + 1)) := by
   ext i j
@@ -78,7 +87,9 @@ section CommRing
 
 variable [CommRing R] [Fintype m] [Fintype n]
 
-/-- The `k`-th coefficient matrix of `Y A - B Y` is `∑_{i + j = k} (Yᵢ Aⱼ - Bⱼ Yᵢ)`. -/
+/-- The {lean}`k`-th coefficient matrix of {lean}`Y * A - B * Y` is
+$`\sum_{i + j = k} (Y_i A_j - B_j Y_i)`.
+-/
 private theorem map_coeff_mul_sub_mul (A : Matrix m m R⟦X⟧) (B : Matrix n n R⟦X⟧)
     (Y : Matrix n m R⟦X⟧) (k : ℕ) :
     (Y * A - B * Y).map (coeff k) = ∑ p ∈ antidiagonal k,
@@ -88,15 +99,15 @@ private theorem map_coeff_mul_sub_mul (A : Matrix m m R⟦X⟧) (B : Matrix n n 
     ← sum_sub_distrib]
   simp only [Prod.fst_swap, Prod.snd_swap]
 
-/-- The coefficient form of `Y' = Y A - B Y`:
-`(k + 1) Yₖ₊₁ = ∑_{i + j = k} (Yᵢ Aⱼ - Bⱼ Yᵢ)`. -/
+/-- The coefficient form of $`Y' = Y A - B Y`:
+$`(k + 1) Y_{k+1} = \sum_{i + j = k} (Y_i A_j - B_j Y_i)`. -/
 private theorem nsmul_map_coeff_succ_eq_sum {A : Matrix m m R⟦X⟧} {B : Matrix n n R⟦X⟧}
     {Y : Matrix n m R⟦X⟧} (hY : Y.map d⁄dX = Y * A - B * Y) (k : ℕ) :
     (k + 1) • Y.map (coeff (k + 1)) = ∑ p ∈ antidiagonal k,
       (Y.map (coeff p.1) * A.map (coeff p.2) - B.map (coeff p.2) * Y.map (coeff p.1)) := by
   rw [← map_coeff_map_derivative, hY, map_coeff_mul_sub_mul]
 
-/-- A solution of `Y' = Y A - B Y` with vanishing constant term vanishes, if `R` has unique
+/-- A solution of $`Y' = Y A - B Y` with vanishing constant term vanishes, if {lean}`R` has unique
 division by positive integers. -/
 private theorem eq_zero_of_map_derivative_eq_mul_sub_mul [HasUniqueDiv R]
     {A : Matrix m m R⟦X⟧} {B : Matrix n n R⟦X⟧} {Y : Matrix n m R⟦X⟧}
@@ -113,9 +124,9 @@ private theorem eq_zero_of_map_derivative_eq_mul_sub_mul [HasUniqueDiv R]
       ext i j
       exact nsmul_right_injective k.succ_ne_zero (by simpa using congrFun (congrFun h i) j)
 
-/-- **Uniqueness for `Y' = Y A - B Y`.** Two solutions of the linear differential equation
-`Y' = Y A - B Y` for matrices of power series with the same constant term are equal, provided `R`
-has unique division by positive integers. -/
+/-- *Uniqueness for $`Y' = Y A - B Y`.* Two solutions of the linear differential equation
+$`Y' = Y A - B Y` for matrices of power series with the same constant term are equal, provided
+{lean}`R` has unique division by positive integers. -/
 theorem eq_of_map_derivative_eq_mul_sub_mul [HasUniqueDiv R]
     {A : Matrix m m R⟦X⟧} {B : Matrix n n R⟦X⟧} {Y Z : Matrix n m R⟦X⟧}
     (hY : Y.map d⁄dX = Y * A - B * Y) (hZ : Z.map d⁄dX = Z * A - B * Z)
@@ -127,8 +138,8 @@ theorem eq_of_map_derivative_eq_mul_sub_mul [HasUniqueDiv R]
 
 variable [Algebra ℚ R]
 
-/-- The coefficient matrices of the solution of `Y' = Y A - B Y` with constant term `Y₀`, by the
-recursion `Yₖ₊₁ = (k + 1)⁻¹ ∑_{i ≤ k} (Yᵢ Aₖ₋ᵢ - Bₖ₋ᵢ Yᵢ)`. -/
+/-- The coefficient matrices of the solution of $`Y' = Y A - B Y` with constant term {lean}`Y₀`, by
+the recursion $`Y_{k+1} = (k + 1)^{-1} \sum_{i \le k} (Y_i A_{k-i} - B_{k-i} Y_i)`. -/
 private noncomputable def solutionCoeff (A : Matrix m m R⟦X⟧) (B : Matrix n n R⟦X⟧)
     (Y₀ : Matrix n m R) : ℕ → Matrix n m R
   | 0 => Y₀
@@ -145,8 +156,9 @@ private theorem nsmul_solutionCoeff_succ (A : Matrix m m R⟦X⟧) (B : Matrix n
     mul_inv_cancel₀ (by positivity), one_smul, Nat.sum_antidiagonal_eq_sum_range_succ_mk,
     Finset.sum_range]
 
-/-- **Existence for `Y' = Y A - B Y`.** Over a `ℚ`-algebra, the linear differential equation
-`Y' = Y A - B Y` for matrices of power series has a solution with any prescribed constant term. -/
+/-- *Existence for $`Y' = Y A - B Y`.* Over a $`\mathbb{Q}`-algebra, the linear differential
+equation $`Y' = Y A - B Y` for matrices of power series has a solution with any prescribed constant
+term. -/
 theorem exists_map_derivative_eq_mul_sub_mul (A : Matrix m m R⟦X⟧) (B : Matrix n n R⟦X⟧)
     (Y₀ : Matrix n m R) :
     ∃ Y : Matrix n m R⟦X⟧, Y.map d⁄dX = Y * A - B * Y ∧ Y.map constantCoeff = Y₀ := by
@@ -158,11 +170,12 @@ theorem exists_map_derivative_eq_mul_sub_mul (A : Matrix m m R⟦X⟧) (B : Matr
   rw [map_coeff_map_derivative, map_coeff_mul_sub_mul, hY, nsmul_solutionCoeff_succ]
   simp only [hY]
 
-/-- **Regular formal connections are determined by their fibre at the origin.** Over a
-`ℚ`-algebra `R`, possibly nonreduced, let `A` and `B` be connection matrices over `R⟦X⟧`. Taking
-the constant term is a bijection from the gauge transformations `g : GL n R⟦X⟧` carrying `d + A dt`
-to `d + B dt` onto `GL n R`. For `B = 0` this says that `d + A dt` has a unique horizontal frame
-with any prescribed invertible value at `t = 0`. -/
+/-- *Regular formal connections are determined by their fibre at the origin.* Over a
+$`\mathbb{Q}`-algebra {lean}`R`, possibly nonreduced, let {lean}`A` and {lean}`B` be connection
+matrices over {lean}`R⟦X⟧`. Taking the constant term is a bijection from the gauge transformations
+$`g \in \operatorname{GL}(n, R[\![X]\!])` carrying $`d + A\,dt` to $`d + B\,dt` onto {lean}`GL n R`.
+For $`B = 0` this says that $`d + A\,dt` has a unique horizontal frame with any prescribed
+invertible value at $`t = 0`. -/
 theorem matrixGauge_constantCoeff_bijective [DecidableEq n] (A B : Matrix n n R⟦X⟧) :
     Function.Bijective fun g : {g : GL n R⟦X⟧ // (d⁄dX).matrixGauge g A = B} ↦
       GeneralLinearGroup.map constantCoeff g.val := by

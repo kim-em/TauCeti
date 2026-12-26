@@ -10,35 +10,38 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Lagrange
 import TauCeti.RingTheory.Polynomial.Laguerre.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes' equilibrium for the Laguerre polynomials
 
-Place a charge `(α + 1) / 2` at the origin and `n` unit charges at distinct points
-`x₁, …, xₙ` of the line, in the external field of constant strength `1 / 2` pulling towards the
-origin, every pair of charges repelling with the logarithmic interaction. The charges `xᵢ` are in
-equilibrium when the force on each of them vanishes,
+Place a charge $`(\alpha + 1) / 2` at the origin and $`n` unit charges at distinct points
+$`x_1, \ldots, x_n` of the line, in the external field of constant strength $`1 / 2` pulling towards
+the origin, every pair of charges repelling with the logarithmic interaction. The charges $`x_i` are
+in equilibrium when the force on each of them vanishes,
 
-`∑_{j ≠ i} 1 / (xᵢ - xⱼ) + ((α + 1) / 2) / xᵢ = 1 / 2`.
+$`\sum_{j \ne i} 1 / (x_i - x_j) + ((\alpha + 1) / 2) / x_i = 1 / 2`.
 
-Stieltjes proved that this happens exactly when the `xᵢ` are the zeros of the generalized
-Laguerre polynomial `Lₙ^{(α)}`. This file proves the characterization
-`Polynomial.laguerre_equilibrium_iff` over a field of characteristic zero, for every value of the
-parameter and every configuration of distinct nonzero points. The classical setting `α > -1`
-with the points on the positive half line is a special case.
+Stieltjes proved that this happens exactly when the $`x_i` are the zeros of the generalized Laguerre
+polynomial $`L_n^{(\alpha)}`. This file proves the characterization
+{forward}`Polynomial.laguerre_equilibrium_iff` over a field of characteristic zero, for every value
+of the parameter and every configuration of distinct nonzero points. The classical setting
+$`\alpha > -1` with the points on the positive half line is a special case.
 
-The proof is Stieltjes'. With `f = ∏ i, (X - xᵢ)`, the identity
-`f''(xᵢ) = 2 f'(xᵢ) ∑_{j ≠ i} 1 / (xᵢ - xⱼ)` (`Lagrange.eval_derivative_derivative_nodal`) turns
-the equilibrium conditions into the vanishing at the `n` nodes of the Laguerre differential
-operator applied to `f`. That polynomial has degree less than `n`, so it vanishes, and the
-uniqueness of the polynomial solutions of the Laguerre equation
-(`Polynomial.eq_C_mul_laguerre_of_ode`) identifies `f`.
+The proof is Stieltjes'. With $`f = \prod_i (X - x_i)`, the identity
+$`f''(x_i) = 2 f'(x_i) \sum_{j \ne i} 1 / (x_i - x_j)`
+({name}`Lagrange.eval_derivative_derivative_nodal`) turns the equilibrium conditions into the
+vanishing at the $`n` nodes of the Laguerre differential operator applied to $`f`. That polynomial
+has degree less than $`n`, so it vanishes, and the uniqueness of the polynomial solutions of the
+Laguerre equation ({name}`Polynomial.eq_C_mul_laguerre_of_ode`) identifies $`f`.
 
 ## References
 
 * T. J. Stieltjes, *Sur certains polynômes qui vérifient une équation différentielle linéaire du
   second ordre et sur la théorie des fonctions de Lamé*, Acta Math. 6 (1885), 321–326.
-* G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23, §6.7.
+* G. Szegő, _Orthogonal Polynomials_, AMS Colloquium Publications 23, §6.7.
 -/
 
 open Finset Lagrange
@@ -47,9 +50,9 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- At a node `x i` distinct from the other nodes and from `0`, the Laguerre differential operator
-of index `n` applied to the nodal polynomial is its derivative times `2 x i` times the net force
-on the charge at `x i`. -/
+/-- At a node {lean}`x i` distinct from the other nodes and from $`0`, the Laguerre differential
+operator of index {lean}`n` applied to the nodal polynomial is its derivative times {lean}`2 * x i`
+times the net force on the charge at {lean}`x i`. -/
 private theorem eval_laguerre_ode_nodal (α : K) (n : ℕ) {ι : Type*} [DecidableEq ι]
     {s : Finset ι} {x : ι → K} {i : ι} (hi : i ∈ s) (hx : ∀ j ∈ s, j ≠ i → x i ≠ x j)
     (hx₀ : x i ≠ 0) :
@@ -62,12 +65,13 @@ private theorem eval_laguerre_ode_nodal (α : K) (n : ℕ) {ι : Type*} [Decidab
   field_simp
   ring
 
-/-- **Stieltjes' electrostatic characterization of the zeros of the Laguerre polynomials.**
-Over a field of characteristic zero, for every parameter `α`, distinct nonzero points `x i` are in
-equilibrium for the charge `(α + 1) / 2` at `0` and the external field `1 / 2`, that is
-`∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / x i = 1 / 2` for every `i`, exactly when they
-are the zeros of `Lₙ^{(α)}`: their monic nodal polynomial is the normalized `laguerre α n`. This
-covers the classical setting `α > -1` with the points in `(0, ∞)`. -/
+/-- *Stieltjes' electrostatic characterization of the zeros of the Laguerre polynomials.* Over a
+field of characteristic zero, for every parameter {lean}`α`, distinct nonzero points $`x_i` are in
+equilibrium for the charge $`(\alpha + 1) / 2` at $`0` and the external field $`1 / 2`, that is
+{lean}`∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / x i = 1 / 2` for every $`i`, exactly
+when they are the zeros of $`L_n^{(\alpha)}`: their monic nodal polynomial is the normalized
+{lean}`laguerre α n`. This covers the classical setting $`\alpha > -1` with the points in
+$`(0, \infty)`. -/
 public theorem laguerre_equilibrium_iff {α : K} {n : ℕ} {x : Fin n → K}
     (hx : Function.Injective x) (hx₀ : ∀ i, x i ≠ 0) :
     (∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / x i = 1 / 2) ↔

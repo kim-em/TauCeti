@@ -10,16 +10,19 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import TauCeti.RingTheory.Polynomial.Hermite.Derivative
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 
+set_option doc.verso true
+
 /-!
 # Polynomials of a three-term recurrence
 
-Given sequences `α β : ℕ → R` in a commutative ring, the *monic recurrence polynomials* are
+Given sequences $`\alpha, \beta : \mathbb{N} \to R` in a commutative ring, the _monic recurrence
+polynomials_ are
 
-  `p₀ = 1`, `p₁ = X - α₀`, `p_{n+2} = (X - α_{n+1}) p_{n+1} - β_{n+1} p_n`,
+  $`p_0 = 1`, $`p_1 = X - \alpha_0`, $`p_{n+2} = (X - \alpha_{n+1}) p_{n+1} - \beta_{n+1} p_n`,
 
-and the *corecursive polynomials* `p_n^{(0)}` satisfy the same recurrence with the initial values
-`p₀^{(0)} = 0`, `p₁^{(0)} = 1`. Every family of monic orthogonal polynomials on the real line is of
-the first kind (Favard's theorem is the converse), the corecursive polynomials are the numerators
+and the _corecursive polynomials_ $`p_n^{(0)}` satisfy the same recurrence with the initial values
+$`p_0^{(0)} = 0`, $`p_1^{(0)} = 1`. Every family of monic orthogonal polynomials on the real line is
+of the first kind (Favard's theorem is the converse), the corecursive polynomials are the numerators
 of the approximants of the associated J-fraction, and the characteristic polynomials of truncated
 tridiagonal (Jacobi) matrices are recurrence polynomials. This file develops this algebra over an
 arbitrary commutative ring, with no measure in sight; it is the common starting point of the
@@ -27,58 +30,65 @@ theory of orthogonal polynomials, of Jacobi matrices and of J-fractions.
 
 ## Main definitions
 
-* `Polynomial.monicThreeTerm α β`: the monic polynomials of the three-term recurrence.
-* `Polynomial.corecursive α β`: the corecursive polynomials, with `p₀ = 0` and `p₁ = 1`.
-* `TauCeti.jacobiMatrix a b c n`: the `n × n` tridiagonal matrix with diagonal `b`, entries `a`
-  above the diagonal and `c` below it.
+* {forward}`Polynomial.monicThreeTerm`: the monic polynomials of the three-term recurrence with
+  coefficients $`\alpha, \beta`.
+* {forward}`Polynomial.corecursive`: the corecursive polynomials of $`\alpha, \beta`, with
+  $`p_0 = 0` and $`p_1 = 1`.
+* {forward}`TauCeti.jacobiMatrix`: for $`a, b, c` and $`n`, the $`n \times n` tridiagonal matrix
+  with diagonal $`b`, entries $`a` above the diagonal and $`c` below it.
 
 ## Main results
 
-* `Polynomial.monic_monicThreeTerm`, `Polynomial.natDegree_monicThreeTerm`: `p_n` is monic of
-  degree `n` (the degree statement over a nontrivial ring).
-* `Polynomial.map_monicThreeTerm`: the recurrence polynomials commute with ring homomorphisms
-  applied to the coefficients.
-* `Polynomial.monicThreeTerm_congr`: `p_n` depends only on `α₀, …, α_{n-1}` and
-  `β₁, …, β_{n-1}`.
-* `Polynomial.eval_monicThreeTerm_add_two`, `Polynomial.aeval_monicThreeTerm_add_two`: the scalar
-  recurrence satisfied by the values `p_n(x)`.
-* `Polynomial.corecursive_succ_eq_monicThreeTerm`: the corecursive polynomials are the shifted
-  *first associated polynomials*, `p_{n+1}^{(0)} = p_n^{(1)}`, where `p^{(1)}` is the recurrence
-  with coefficients `α_{k+1}`, `β_{k+1}`.
-* `Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive` and
-  `Polynomial.monicThreeTerm_mul_monicThreeTerm_sub_mul_monicThreeTerm`: the Casoratian identity
-  `p_n p_{n+1}^{(0)} - p_{n+1} p_n^{(0)} = β₁ ⋯ β_n`, and its form
-  `p_{n+1} p_{n+1}^{(1)} - p_{n+2} p_n^{(1)} = β₁ ⋯ β_{n+1}` for the associated polynomials.
-* `TauCeti.christoffelDarboux_of_recurrence`: the weighted kernel identity for a symmetric
-  three-term recurrence, without division or nonvanishing assumptions.
-* `TauCeti.det_jacobiMatrix_add_two`: the continuant recurrence
-  `det J_{n+2} = b_{n+1} det J_{n+1} - a_n c_{n+1} det J_n` of tridiagonal determinants.
-* `TauCeti.charpoly_jacobiMatrix`: the characteristic polynomial of `J_n` is the recurrence
-  polynomial `p_n` with `α_k = b_k` and `β_k = a_{k-1} c_k`.
-* `TauCeti.jacobiMatrix_congr`: `J_n` depends only on `a_k` for `k + 1 < n`, on `b_k` for
-  `k < n` and on `c_k` for `1 ≤ k < n`.
-* `TauCeti.isSymm_jacobiMatrix_iff`: `J_n` is symmetric iff `c_k = a_{k-1}` for `1 ≤ k < n`.
-* `TauCeti.diagonal_inv_mul_jacobiMatrix_mul_diagonal`: the conjugation of a Jacobi matrix over a
-  field by an invertible diagonal matrix.
-* `TauCeti.jacobiMatrix_mulVec_apply_zero`, `TauCeti.jacobiMatrix_mulVec_apply_succ`: the rows
-  of `J_n v` for `v` the restriction to `Fin n` of a sequence `w` with `w n = 0`.
-* `TauCeti.eq_zero_of_jacobiMatrix_mulVec_eq_zero`: over a domain, a vector in the kernel of
-  `J_{n+1}` with vanishing first coordinate is zero when `a₀, …, a_{n-1}` do not vanish, so an
-  eigenvector of `J_{n+1}` is determined by its first coordinate.
-* `Polynomial.C_two_pow_mul_monicThreeTerm_eq_chebyshev_U` and
-  `Polynomial.monicThreeTerm_natCast_eq_map_hermite`: the constant recurrence `α = 0`,
-  `β = 1/4` gives the rescaled Chebyshev polynomials of the second kind `2^{-n} U_n`, and `α = 0`,
-  `β_k = k` gives the probabilists' Hermite polynomials `He_n`.
+* {forward}`Polynomial.monic_monicThreeTerm`, {forward}`Polynomial.natDegree_monicThreeTerm`:
+  $`p_n` is monic of degree $`n` (the degree statement over a nontrivial ring).
+* {forward}`Polynomial.map_monicThreeTerm`: the recurrence polynomials commute with ring
+  homomorphisms applied to the coefficients.
+* {forward}`Polynomial.monicThreeTerm_congr`: $`p_n` depends only on
+  $`\alpha_0, \ldots, \alpha_{n-1}` and $`\beta_1, \ldots, \beta_{n-1}`.
+* {forward}`Polynomial.eval_monicThreeTerm_add_two`,
+  {forward}`Polynomial.aeval_monicThreeTerm_add_two`: the scalar recurrence satisfied by the
+  values $`p_n(x)`.
+* {forward}`Polynomial.corecursive_succ_eq_monicThreeTerm`: the corecursive polynomials are the
+  shifted _first associated polynomials_, $`p_{n+1}^{(0)} = p_n^{(1)}`, where $`p^{(1)}` is the
+  recurrence with coefficients $`\alpha_{k+1}`, $`\beta_{k+1}`.
+* {forward}`Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive` and
+  {forward}`Polynomial.monicThreeTerm_mul_monicThreeTerm_sub_mul_monicThreeTerm`: the Casoratian
+  identity $`p_n p_{n+1}^{(0)} - p_{n+1} p_n^{(0)} = \beta_1 \cdots \beta_n`, and its form
+  $`p_{n+1} p_{n+1}^{(1)} - p_{n+2} p_n^{(1)} = \beta_1 \cdots \beta_{n+1}` for the associated
+  polynomials.
+* {forward}`TauCeti.christoffelDarboux_of_recurrence`: the weighted kernel identity for a
+  symmetric three-term recurrence, without division or nonvanishing assumptions.
+* {forward}`TauCeti.det_jacobiMatrix_add_two`: the continuant recurrence
+  $`\det J_{n+2} = b_{n+1} \det J_{n+1} - a_n c_{n+1} \det J_n` of tridiagonal determinants.
+* {forward}`TauCeti.charpoly_jacobiMatrix`: the characteristic polynomial of $`J_n` is the
+  recurrence polynomial $`p_n` with $`\alpha_k = b_k` and $`\beta_k = a_{k-1} c_k`.
+* {forward}`TauCeti.jacobiMatrix_congr`: $`J_n` depends only on $`a_k` for $`k + 1 < n`, on
+  $`b_k` for $`k < n` and on $`c_k` for $`1 \le k < n`.
+* {forward}`TauCeti.isSymm_jacobiMatrix_iff`: $`J_n` is symmetric iff $`c_k = a_{k-1}` for
+  $`1 \le k < n`.
+* {forward}`TauCeti.diagonal_inv_mul_jacobiMatrix_mul_diagonal`: the conjugation of a Jacobi
+  matrix over a field by an invertible diagonal matrix.
+* {forward}`TauCeti.jacobiMatrix_mulVec_apply_zero`,
+  {forward}`TauCeti.jacobiMatrix_mulVec_apply_succ`: the rows of $`J_n v` for $`v` the restriction
+  to $`\operatorname{Fin} n` of a sequence $`w` with $`w(n) = 0`.
+* {forward}`TauCeti.eq_zero_of_jacobiMatrix_mulVec_eq_zero`: over a domain, a vector in the kernel
+  of $`J_{n+1}` with vanishing first coordinate is zero when $`a_0, \ldots, a_{n-1}` do not
+  vanish, so an eigenvector of $`J_{n+1}` is determined by its first coordinate.
+* {forward}`Polynomial.C_two_pow_mul_monicThreeTerm_eq_chebyshev_U` and
+  {forward}`Polynomial.monicThreeTerm_natCast_eq_map_hermite`: the constant recurrence
+  $`\alpha = 0`, $`\beta = 1/4` gives the rescaled Chebyshev polynomials of the second kind
+  $`2^{-n} U_n`, and $`\alpha = 0`, $`\beta_k = k` gives the probabilists' Hermite polynomials
+  $`\mathrm{He}_n`.
 
 ## References
 
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I, §4
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I, §4
   and Ch. III, §4.
-* W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
+* W. Gautschi, _Orthogonal Polynomials: Computation and Approximation_, Oxford University Press,
   2004, §1.3.
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Cambridge
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_, Cambridge
   University Press, 2005, §2.2.
-* *NIST Digital Library of Mathematical Functions*, §18.2, equations 18.2.11_5, 18.2.18 and
+* _NIST Digital Library of Mathematical Functions_, §18.2, equations 18.2.11\_5, 18.2.18 and
   18.2.31–18.2.32.
 -/
 
@@ -90,11 +100,12 @@ namespace Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-! ## The monic recurrence polynomials -/
+/-! # The monic recurrence polynomials -/
 
-/-- The monic polynomials of the three-term recurrence with coefficients `α β : ℕ → R`:
-`p₀ = 1`, `p₁ = X - α₀` and `p_{n+2} = (X - α_{n+1}) p_{n+1} - β_{n+1} p_n` (DLMF 18.2.11_5).
-The coefficient `β₀` is never used. -/
+/-- The monic polynomials of the three-term recurrence with coefficients {lean}`α` and {lean}`β`:
+$`p_0 = 1`, $`p_1 = X - \alpha_0` and
+$`p_{n+2} = (X - \alpha_{n+1}) p_{n+1} - \beta_{n+1} p_n` (DLMF 18.2.11\_5).
+The coefficient $`\beta_0` is never used. -/
 noncomputable def monicThreeTerm (α β : ℕ → R) : ℕ → R[X]
   | 0 => 1
   | 1 => X - C (α 0)
@@ -165,16 +176,16 @@ theorem map_monicThreeTerm (f : R →+* S) (n : ℕ) :
   | one => simp
   | more n ih₀ ih₁ => simp [ih₀, ih₁]
 
-/-- The values of the recurrence polynomials at a point `x` of an `R`-algebra satisfy the scalar
-three-term recurrence. -/
+/-- The values of the recurrence polynomials at a point {lean}`x` of an {lean}`R`-algebra satisfy
+the scalar three-term recurrence. -/
 theorem aeval_monicThreeTerm_add_two {A : Type*} [Ring A] [Algebra R A] (x : A) (n : ℕ) :
     aeval x (monicThreeTerm α β (n + 2)) =
       (x - algebraMap R A (α (n + 1))) * aeval x (monicThreeTerm α β (n + 1)) -
         algebraMap R A (β (n + 1)) * aeval x (monicThreeTerm α β n) := by
   simp
 
-/-- The values `p_n(x)` of the recurrence polynomials satisfy the scalar three-term recurrence
-`p_{n+2}(x) = (x - α_{n+1}) p_{n+1}(x) - β_{n+1} p_n(x)` (DLMF 18.2.11_5). -/
+/-- The values $`p_n(x)` of the recurrence polynomials satisfy the scalar three-term recurrence
+$`p_{n+2}(x) = (x - \alpha_{n+1}) p_{n+1}(x) - \beta_{n+1} p_n(x)` (DLMF 18.2.11\_5). -/
 theorem eval_monicThreeTerm_add_two (x : R) (n : ℕ) :
     (monicThreeTerm α β (n + 2)).eval x =
       (x - α (n + 1)) * (monicThreeTerm α β (n + 1)).eval x -
@@ -182,7 +193,8 @@ theorem eval_monicThreeTerm_add_two (x : R) (n : ℕ) :
   simp
 
 variable {α β} in
-/-- The recurrence polynomial `p_n` depends only on `α₀, …, α_{n-1}` and `β₁, …, β_{n-1}`. -/
+/-- The recurrence polynomial $`p_n` depends only on $`\alpha_0, \ldots, \alpha_{n-1}` and
+$`\beta_1, \ldots, \beta_{n-1}`. -/
 theorem monicThreeTerm_congr {α' β' : ℕ → R} {n : ℕ} (hα : ∀ k < n, α k = α' k)
     (hβ : ∀ k, 0 < k → k < n → β k = β' k) : monicThreeTerm α β n = monicThreeTerm α' β' n := by
   induction n using Nat.twoStepInduction with
@@ -193,11 +205,11 @@ theorem monicThreeTerm_congr {α' β' : ℕ → R} {n : ℕ} (hα : ∀ k < n, �
       hβ (n + 1) (by omega) (by omega), ih₀ (fun k hk ↦ hα k (by omega)) fun k hk hkn ↦
         hβ k hk (by omega), ih₁ (fun k hk ↦ hα k (by omega)) fun k hk hkn ↦ hβ k hk (by omega)]
 
-/-! ## Corecursive and associated polynomials -/
+/-! # Corecursive and associated polynomials -/
 
-/-- The corecursive polynomials `p_n^{(0)}` of the three-term recurrence with coefficients
-`α β : ℕ → R`: the same recurrence as `Polynomial.monicThreeTerm α β`, with the initial values
-`p₀^{(0)} = 0` and `p₁^{(0)} = 1` (DLMF 18.2.32). -/
+/-- The corecursive polynomials $`p_n^{(0)}` of the three-term recurrence with coefficients
+$`\alpha \beta : \mathbb{N} \to R`: the same recurrence as {lean}`Polynomial.monicThreeTerm α β`,
+with the initial values $`p_0^{(0)} = 0` and $`p_1^{(0)} = 1` (DLMF 18.2.32). -/
 noncomputable def corecursive (α β : ℕ → R) : ℕ → R[X]
   | 0 => 0
   | 1 => 1
@@ -230,8 +242,9 @@ theorem map_corecursive (f : R →+* S) (n : ℕ) :
   | more n ih₀ ih₁ => simp [ih₀, ih₁]
 
 /-- The corecursive polynomials are the first associated polynomials shifted by one:
-`p_{n+1}^{(0)} = p_n^{(1)}`, where `p_n^{(1)} = monicThreeTerm (α ∘ succ) (β ∘ succ) n` is the
-recurrence with the coefficients shifted by one (Chihara, Ch. III, (4.3); DLMF 18.2.31–18.2.32). -/
+$`p_{n+1}^{(0)} = p_n^{(1)}`, where $`p_n^{(1)}` =
+{lean}`monicThreeTerm (α ∘ Nat.succ) (β ∘ Nat.succ) n` is the recurrence with the coefficients
+shifted by one (Chihara, Ch. III, (4.3); DLMF 18.2.31–18.2.32). -/
 theorem corecursive_succ_eq_monicThreeTerm (n : ℕ) :
     corecursive α β (n + 1) = monicThreeTerm (fun k ↦ α (k + 1)) (fun k ↦ β (k + 1)) n := by
   induction n using Nat.twoStepInduction with
@@ -239,8 +252,8 @@ theorem corecursive_succ_eq_monicThreeTerm (n : ℕ) :
   | one => simp
   | more n ih₀ ih₁ => rw [corecursive_add_two, ih₀, ih₁, monicThreeTerm_add_two]
 
-/-- **The Casoratian of the recurrence and corecursive polynomials**:
-`p_n p_{n+1}^{(0)} - p_{n+1} p_n^{(0)} = β₁ ⋯ β_n` (Chihara, Ch. III, (4.4)). -/
+/-- *The Casoratian of the recurrence and corecursive polynomials*:
+$`p_n p_{n+1}^{(0)} - p_{n+1} p_n^{(0)} = \beta_1 \cdots \beta_n` (Chihara, Ch. III, (4.4)). -/
 theorem monicThreeTerm_mul_corecursive_sub_mul_corecursive (n : ℕ) :
     monicThreeTerm α β n * corecursive α β (n + 1) -
         monicThreeTerm α β (n + 1) * corecursive α β n =
@@ -251,9 +264,9 @@ theorem monicThreeTerm_mul_corecursive_sub_mul_corecursive (n : ℕ) :
     rw [prod_range_succ, C_mul, ← ih, corecursive_add_two, monicThreeTerm_add_two]
     ring
 
-/-- **The Casoratian of the recurrence and first associated polynomials**:
-`p_{n+1} p_{n+1}^{(1)} - p_{n+2} p_n^{(1)} = β₁ ⋯ β_{n+1}`, where
-`p_n^{(1)} = monicThreeTerm (α ∘ succ) (β ∘ succ) n` (Chihara, Ch. III, (4.4)). -/
+/-- *The Casoratian of the recurrence and first associated polynomials*:
+$`p_{n+1} p_{n+1}^{(1)} - p_{n+2} p_n^{(1)} = \beta_1 \cdots \beta_{n+1}`, where
+$`p_n^{(1)}` = {lean}`monicThreeTerm (α ∘ Nat.succ) (β ∘ Nat.succ) n` (Chihara, Ch. III, (4.4)). -/
 theorem monicThreeTerm_mul_monicThreeTerm_sub_mul_monicThreeTerm (n : ℕ) :
     monicThreeTerm α β (n + 1) * monicThreeTerm (fun k ↦ α (k + 1)) (fun k ↦ β (k + 1)) (n + 1) -
         monicThreeTerm α β (n + 2) * monicThreeTerm (fun k ↦ α (k + 1)) (fun k ↦ β (k + 1)) n =
@@ -261,10 +274,10 @@ theorem monicThreeTerm_mul_monicThreeTerm_sub_mul_monicThreeTerm (n : ℕ) :
   rw [← corecursive_succ_eq_monicThreeTerm, ← corecursive_succ_eq_monicThreeTerm]
   exact monicThreeTerm_mul_corecursive_sub_mul_corecursive α β (n + 1)
 
-/-! ## Chebyshev and Hermite polynomials -/
+/-! # Chebyshev and Hermite polynomials -/
 
-/-- The constant recurrence `α = 0`, `β = 1/4` gives the Chebyshev polynomials of the second kind,
-rescaled to be monic: `2ⁿ p_n = U_n`. -/
+/-- The constant recurrence $`\alpha = 0`, $`\beta = 1/4` gives the Chebyshev polynomials of the
+second kind, rescaled to be monic: $`2^n p_n = U_n`. -/
 theorem C_two_pow_mul_monicThreeTerm_eq_chebyshev_U {b : R} (hb : 4 * b = 1) (n : ℕ) :
     C (2 ^ n : R) * monicThreeTerm 0 (fun _ ↦ b) n = Chebyshev.U R n := by
   have hb' : 4 * C b = 1 := by simpa [C_ofNat] using congrArg C hb
@@ -277,8 +290,8 @@ theorem C_two_pow_mul_monicThreeTerm_eq_chebyshev_U {b : R} (hb : 4 * b = 1) (n 
     simp only [map_pow, Pi.zero_apply, map_zero, sub_zero, C_ofNat]
     linear_combination (-(2 : R[X]) ^ n * monicThreeTerm 0 (fun _ ↦ b) n) * hb'
 
-/-- The recurrence `α = 0`, `β_k = k` gives the probabilists' Hermite polynomials `He_n`, Mathlib's
-`Polynomial.hermite`, mapped to `R`. -/
+/-- The recurrence $`\alpha = 0`, $`\beta_k = k` gives the probabilists' Hermite polynomials
+$`\mathrm{He}_n`, Mathlib's {name}`Polynomial.hermite`, mapped to {lean}`R`. -/
 theorem monicThreeTerm_natCast_eq_map_hermite (n : ℕ) :
     monicThreeTerm 0 Nat.cast n = (hermite n).map (Int.castRingHom R) := by
   induction n using Nat.twoStepInduction with
@@ -292,12 +305,14 @@ end Polynomial
 
 namespace TauCeti
 
-/-- **The weighted Christoffel–Darboux identity.** A family satisfying the symmetric
-three-term recurrence `a (k+1) p (k+1) z = (w k z + b k) p k z - a k p (k-1) z`, with
-`a 0 = 0`, has a weighted sum given by its adjacent-degree determinant.
+/-- *The weighted Christoffel–Darboux identity.* A family satisfying the symmetric
+three-term recurrence $`a_{k+1} p_{k+1}(z) = (w_k z + b_k) p_k(z) - a_k p_{k-1}(z)`, with
+{lean}`a 0 = 0`, has a weighted sum given by its adjacent-degree determinant.
 
-The telescoping induction generalizes B. Braams's Legendre argument in `lean-DLMF`,
-`DLMF/Legendre/Sums.lean`, `legendre_christoffel_6` (<https://github.com/bjbraams/lean-DLMF>). -/
+The telescoping induction generalizes B. Braams's Legendre argument in lean-DLMF, the file
+DLMF/Legendre/Sums.lean, the lemma legendre\_christoffel\_6
+({url}`https://github.com/bjbraams/lean-DLMF`).
+-/
 theorem christoffelDarboux_of_recurrence {R : Type*} [CommRing R]
     (p : ℕ → R → R) (a b w : ℕ → R) (ha : a 0 = 0)
     (hrec : ∀ k z, a (k + 1) * p (k + 1) z =
@@ -320,7 +335,7 @@ theorem christoffelDarboux_of_recurrence {R : Type*} [CommRing R]
 
 end TauCeti
 
-/-! ## Jacobi matrices -/
+/-! # Jacobi matrices -/
 
 namespace TauCeti
 
@@ -328,8 +343,8 @@ open Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The truncated Jacobi (tridiagonal) matrix `J_n` with diagonal `b₀, …, b_{n-1}`, entries `a_i`
-at `(i, i + 1)` above the diagonal and `c_i` at `(i, i - 1)` below it (DLMF 18.2.18). -/
+/-- The truncated Jacobi (tridiagonal) matrix $`J_n` with diagonal $`b_0, \ldots, b_{n-1}`, entries
+$`a_i` at $`(i, i + 1)` above the diagonal and $`c_i` at $`(i, i - 1)` below it (DLMF 18.2.18). -/
 noncomputable def jacobiMatrix (a b c : ℕ → R) (n : ℕ) : Matrix (Fin n) (Fin n) R :=
   Matrix.of fun i j ↦
     if (j : ℕ) = i then b i else if (j : ℕ) = i + 1 then a i else if (i : ℕ) = j + 1 then c i
@@ -347,12 +362,12 @@ theorem jacobiMatrix_apply {n : ℕ} (i j : Fin n) :
 theorem jacobiMatrix_apply_self {n : ℕ} (i : Fin n) : jacobiMatrix a b c n i i = b i := by
   simp [jacobiMatrix_apply]
 
-/-- The entries `a_i` above the diagonal of a Jacobi matrix. -/
+/-- The entries $`a_i` above the diagonal of a Jacobi matrix. -/
 theorem jacobiMatrix_apply_superdiag {n : ℕ} {i j : Fin n} (h : (j : ℕ) = i + 1) :
     jacobiMatrix a b c n i j = a i := by
   simp [jacobiMatrix_apply, h]
 
-/-- The entries `c_i` below the diagonal of a Jacobi matrix. -/
+/-- The entries $`c_i` below the diagonal of a Jacobi matrix. -/
 theorem jacobiMatrix_apply_subdiag {n : ℕ} {i j : Fin n} (h : (i : ℕ) = j + 1) :
     jacobiMatrix a b c n i j = c i := by
   rw [jacobiMatrix_apply, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h]
@@ -363,8 +378,8 @@ theorem jacobiMatrix_apply_eq_zero {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 < 
   rw [jacobiMatrix_apply, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 variable {a b c} in
-/-- The Jacobi matrix `J_n` depends only on `a_k` for `k + 1 < n`, on `b_k` for `k < n` and on
-`c_k` for `1 ≤ k < n`. -/
+/-- The Jacobi matrix $`J_n` depends only on $`a_k` for $`k + 1 < n`, on $`b_k` for $`k < n` and on
+$`c_k` for $`1 \le k < n`. -/
 theorem jacobiMatrix_congr {a' b' c' : ℕ → R} {n : ℕ} (ha : ∀ k, k + 1 < n → a k = a' k)
     (hb : ∀ k < n, b k = b' k) (hc : ∀ k, 1 ≤ k → k < n → c k = c' k) :
     jacobiMatrix a b c n = jacobiMatrix a' b' c' n := by
@@ -386,7 +401,7 @@ theorem jacobiMatrix_map (f : R →+* S) (n : ℕ) :
   simp only [Matrix.map_apply, jacobiMatrix_apply]
   split_ifs <;> simp
 
-/-- A Jacobi matrix `J_n` is symmetric exactly when `c_k = a_{k-1}` for `1 ≤ k < n`. -/
+/-- A Jacobi matrix $`J_n` is symmetric exactly when $`c_k = a_{k-1}` for $`1 \le k < n`. -/
 theorem isSymm_jacobiMatrix_iff {n : ℕ} :
     (jacobiMatrix a b c n).IsSymm ↔ ∀ k, 0 < k → k < n → c k = a (k - 1) := by
   refine ⟨fun h k hk hkn ↦ ?_, fun h ↦ Matrix.IsSymm.ext fun i j ↦ ?_⟩
@@ -402,9 +417,10 @@ theorem isSymm_jacobiMatrix_iff {n : ℕ} :
         h _ (by omega) i.isLt, h₁, Nat.add_sub_cancel]
     · rw [jacobiMatrix_apply_eq_zero _ _ _ h₁.symm, jacobiMatrix_apply_eq_zero _ _ _ h₁]
 
-/-- Over a field, the conjugate `D⁻¹ J_n D` of the Jacobi matrix `J_n = jacobiMatrix a b c n` by
-`D = diag(d_0, ..., d_{n-1})` with `d_i ≠ 0` is the Jacobi matrix with the diagonal `b`, the
-entries `a_k d_{k+1} / d_k` at `(k, k + 1)` and the entries `c_k d_{k-1} / d_k` at `(k, k - 1)`. -/
+/-- Over a field, the conjugate $`D^{-1} J_n D` of the Jacobi matrix
+$`J_n = \operatorname{jacobiMatrix}(a, b, c, n)` by $`D = \operatorname{diag}(d_0, \ldots, d_{n-1})`
+with $`d_i \ne 0` is the Jacobi matrix with the diagonal {lean}`b`, the entries $`a_k d_{k+1} / d_k`
+at $`(k, k + 1)` and the entries $`c_k d_{k-1} / d_k` at $`(k, k - 1)`. -/
 theorem diagonal_inv_mul_jacobiMatrix_mul_diagonal {K : Type*} [Field K] (a b c d : ℕ → K)
     {n : ℕ} (hd : ∀ i < n, d i ≠ 0) :
     Matrix.diagonal (fun i : Fin n ↦ (d i)⁻¹) * jacobiMatrix a b c n *
@@ -424,15 +440,15 @@ theorem diagonal_inv_mul_jacobiMatrix_mul_diagonal {K : Type*} [Field K] (a b c 
   · rw [jacobiMatrix_apply_eq_zero _ _ _ h₁, jacobiMatrix_apply_eq_zero _ _ _ h₁, mul_zero,
       zero_mul]
 
-/-- The leading principal `n × n` submatrix of `J_{n+1}` is `J_n`. -/
+/-- The leading principal $`n \times n` submatrix of $`J_{n+1}` is $`J_n`. -/
 @[simp]
 theorem submatrix_castSucc_jacobiMatrix (n : ℕ) :
     (jacobiMatrix a b c (n + 1)).submatrix Fin.castSucc Fin.castSucc = jacobiMatrix a b c n := by
   ext i j
   simp [jacobiMatrix_apply]
 
-/-- The minor of `J_{n+2}` obtained by deleting the last row and the column `n` is
-`a_n det J_n`: expand it along its last column, whose only nonzero entry is `a_n`. -/
+/-- The minor of $`J_{n+2}` obtained by deleting the last row and the column {lean}`n` is
+$`a_n \det J_n`: expand it along its last column, whose only nonzero entry is $`a_n`. -/
 private theorem det_submatrix_jacobiMatrix (n : ℕ) :
     ((jacobiMatrix a b c (n + 2)).submatrix Fin.castSucc
       (Fin.last n).castSucc.succAbove).det = a n * (jacobiMatrix a b c n).det := by
@@ -450,8 +466,8 @@ private theorem det_submatrix_jacobiMatrix (n : ℕ) :
     submatrix_castSucc_jacobiMatrix, submatrix_castSucc_jacobiMatrix, Fin.val_castSucc,
     Fin.val_last]
 
-/-- **The continuant recurrence of tridiagonal determinants**: expanding along the last row,
-`det J_{n+2} = b_{n+1} det J_{n+1} - a_n c_{n+1} det J_n`. -/
+/-- *The continuant recurrence of tridiagonal determinants*: expanding along the last row,
+$`\det J_{n+2} = b_{n+1} \det J_{n+1} - a_n c_{n+1} \det J_n`. -/
 theorem det_jacobiMatrix_add_two (n : ℕ) :
     (jacobiMatrix a b c (n + 2)).det =
       b (n + 1) * (jacobiMatrix a b c (n + 1)).det -
@@ -467,8 +483,8 @@ theorem det_jacobiMatrix_add_two (n : ℕ) :
     Fin.val_last, Odd.neg_one_pow ⟨n, by ring⟩, Even.neg_one_pow ⟨n + 1, rfl⟩]
   ring
 
-/-- The characteristic matrix of a Jacobi matrix is the Jacobi matrix over `R[X]` with diagonal
-`X - b_i` and off-diagonal entries `-a_i`, `-c_i`. -/
+/-- The characteristic matrix of a Jacobi matrix is the Jacobi matrix over $`R[X]` with diagonal
+$`X - b_i` and off-diagonal entries $`-a_i`, $`-c_i`. -/
 theorem charmatrix_jacobiMatrix (n : ℕ) :
     (jacobiMatrix a b c n).charmatrix =
       jacobiMatrix (fun k ↦ -C (a k)) (fun k ↦ X - C (b k)) (fun k ↦ -C (c k)) n := by
@@ -480,9 +496,9 @@ theorem charmatrix_jacobiMatrix (n : ℕ) :
     simp only [Matrix.charmatrix_apply_ne _ _ _ h, jacobiMatrix_apply, h', ↓reduceIte]
     split_ifs <;> simp
 
-/-- **The characteristic polynomial of a Jacobi matrix** is the monic recurrence polynomial with
-coefficients `α_k = b_k` and `β_k = a_{k-1} c_k`:
-`charpoly J_n = monicThreeTerm b (k ↦ a_{k-1} c_k) n` (Ismail, Theorem 2.2.4; DLMF 18.2.18). -/
+/-- *The characteristic polynomial of a Jacobi matrix* is the monic recurrence polynomial with
+coefficients $`\alpha_k = b_k` and $`\beta_k = a_{k-1} c_k`: $`\operatorname{charpoly}(J_n)` =
+{lean}`monicThreeTerm b (fun k ↦ a (k - 1) * c k) n` (Ismail, Theorem 2.2.4; DLMF 18.2.18). -/
 theorem charpoly_jacobiMatrix (n : ℕ) :
     (jacobiMatrix a b c n).charpoly = monicThreeTerm b (fun k ↦ a (k - 1) * c k) n := by
   rw [Matrix.charpoly, charmatrix_jacobiMatrix]
@@ -493,7 +509,7 @@ theorem charpoly_jacobiMatrix (n : ℕ) :
     rw [det_jacobiMatrix_add_two, ih₀, ih₁, monicThreeTerm_add_two]
     simp
 
-/-! ### Eigenvectors of Jacobi matrices -/
+/-! # Eigenvectors of Jacobi matrices -/
 
 section Eigenvector
 
@@ -501,7 +517,7 @@ open scoped Matrix
 
 variable {R : Type*} [CommRing R] (a b c : ℕ → R)
 
-/-- Subtracting `μ` from a Jacobi matrix subtracts it from the diagonal. -/
+/-- Subtracting {lean}`μ` from a Jacobi matrix subtracts it from the diagonal. -/
 theorem jacobiMatrix_sub_smul_one (n : ℕ) (μ : R) :
     jacobiMatrix a b c n - μ • (1 : Matrix (Fin n) (Fin n) R) =
       jacobiMatrix a (fun k ↦ b k - μ) c n := by
@@ -514,8 +530,8 @@ theorem jacobiMatrix_sub_smul_one (n : ℕ) (μ : R) :
   · have h' : (j : ℕ) ≠ i := fun h'' ↦ h (Fin.ext h''.symm)
     simp [h, h']
 
-/-- **Row `0` of `J_n v`**, for `v` the restriction to `Fin n` of `w : ℕ → R` with `w n = 0`:
-`(J_n v)₀ = b₀ w₀ + a₀ w₁`. -/
+/-- *Row $`0` of $`J_n v`*, for $`v` the restriction to {lean}`Fin n` of $`w : \mathbb{N} \to R`
+with {lean}`w n = 0`: $`(J_n v)_0 = b_0 w_0 + a_0 w_1`. -/
 theorem jacobiMatrix_mulVec_apply_zero {n : ℕ} {w : ℕ → R} (hw : w n = 0) (h : 0 < n) :
     (jacobiMatrix a b c n *ᵥ fun j ↦ w j) ⟨0, h⟩ = b 0 * w 0 + a 0 * w 1 := by
   rw [Matrix.mulVec, dotProduct, sum_fin_eq_sum_range]
@@ -537,8 +553,8 @@ theorem jacobiMatrix_mulVec_apply_zero {n : ℕ} {w : ℕ → R} (hw : w n = 0) 
     · rw [ite_eq_left (mem_range.2 h₁)]
     · simp [hw]
 
-/-- **Row `i + 1` of `J_n v`**, for `v` the restriction to `Fin n` of `w : ℕ → R` with
-`w n = 0`: `(J_n v)ᵢ₊₁ = cᵢ₊₁ wᵢ + bᵢ₊₁ wᵢ₊₁ + aᵢ₊₁ wᵢ₊₂`. -/
+/-- *Row $`i + 1` of $`J_n v`*, for $`v` the restriction to {lean}`Fin n` of $`w : \mathbb{N} \to R`
+with {lean}`w n = 0`: $`(J_n v)_{i+1} = c_{i+1} w_i + b_{i+1} w_{i+1} + a_{i+1} w_{i+2}`. -/
 theorem jacobiMatrix_mulVec_apply_succ {n i : ℕ} {w : ℕ → R} (hw : w n = 0) (h : i + 1 < n) :
     (jacobiMatrix a b c n *ᵥ fun j ↦ w j) ⟨i + 1, h⟩ =
       c (i + 1) * w i + b (i + 1) * w (i + 1) + a (i + 1) * w (i + 2) := by
@@ -574,10 +590,10 @@ theorem jacobiMatrix_mulVec_apply_succ {n i : ℕ} {w : ℕ → R} (hw : w n = 0
 
 variable [IsDomain R]
 
-/-- **An eigenvector of a Jacobi matrix is determined by its first coordinate.** If the entries
-`a₀, …, a_{n-1}` above the diagonal of `J_{n+1}` do not vanish, a vector `v` with
-`J_{n+1} v = 0` and `v₀ = 0` is zero: for `k < n`, row `k` of `J_{n+1} v = 0` expresses
-`a_k v_{k+1}` through `v_k` and `v_{k-1}`. -/
+/-- *An eigenvector of a Jacobi matrix is determined by its first coordinate.* If the entries
+$`a_0, \ldots, a_{n-1}` above the diagonal of $`J_{n+1}` do not vanish, a vector {lean}`v` with
+$`J_{n+1} v = 0` and $`v_0 = 0` is zero: for $`k < n`, row $`k` of $`J_{n+1} v = 0` expresses
+$`a_k v_{k+1}` through $`v_k` and $`v_{k-1}`. -/
 theorem eq_zero_of_jacobiMatrix_mulVec_eq_zero {n : ℕ} (ha : ∀ i < n, a i ≠ 0)
     {v : Fin (n + 1) → R} (hv : jacobiMatrix a b c (n + 1) *ᵥ v = 0) (h₀ : v 0 = 0) : v = 0 := by
   -- Extend `v` by zero to `w : ℕ → R`, so that the rows of `J_{n+1} v` are given by the

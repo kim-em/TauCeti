@@ -9,28 +9,32 @@ public import TauCeti.RingTheory.PowerSeries.DifferentialSystem.Basic
 public import TauCeti.RingTheory.PowerSeries.HasFPowerSeriesOnBall
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Eval
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic solutions of linear differential systems
 
-Let `𝕜` be a complete nontrivially normed field, such as `ℝ`, `ℂ` or `ℚ_[p]`, and let a vector
-`F` of formal power series over `𝕜` solve the system `T F' = M F` (`TauCeti.SolvesSystem T M F`)
-with polynomial `T` and polynomial matrix `M`. Inside a disc on which every `Fⱼ` converges, the
-functions `fⱼ(z) = Fⱼ(z)` satisfy the evaluated system `T(z) fᵢ'(z) = ∑ⱼ Mᵢⱼ(z) fⱼ(z)`, and
-wherever moreover `T(z) ≠ 0` they solve the analytic differential system `f' = (M / T) f`. This is
-how the formal system satisfied by Siegel's E- and G-functions is read as a differential equation
+Let $`\mathbb{k}` be a complete nontrivially normed field, such as $`\mathbb{R}`, $`\mathbb{C}` or
+$`\mathbb{Q}_p`, and let a vector $`F` of formal power series over $`\mathbb{k}` solve the system
+$`T F' = M F` ({name}`TauCeti.SolvesSystem` applied to $`T`, $`M`, $`F`) with polynomial $`T` and
+polynomial matrix $`M`. Inside a disc on which every $`F_j` converges, the functions
+$`f_j(z) = F_j(z)` satisfy the evaluated system $`T(z) f_i'(z) = \sum_j M_{ij}(z) f_j(z)`, and
+wherever moreover $`T(z) \ne 0` they solve the analytic differential system $`f' = (M / T) f`. This
+is how the formal system satisfied by Siegel's E- and G-functions is read as a differential equation
 for their sums.
 
 ## Main results
 
-* `TauCeti.SolvesSystem.eval_mul_evalAt_derivative`: inside the common disc of convergence,
-  `T(z) Fᵢ'(z) = ∑ⱼ Mᵢⱼ(z) Fⱼ(z)`.
-* `TauCeti.SolvesSystem.hasDerivAt_evalAt`: where moreover `T(z) ≠ 0`, the function
-  `w ↦ Fᵢ(w)` has derivative `T(z)⁻¹ ∑ⱼ Mᵢⱼ(z) Fⱼ(z)` at `z`.
+* {forward}`TauCeti.SolvesSystem.eval_mul_evalAt_derivative`: inside the common disc of convergence,
+  $`T(z) F_i'(z) = \sum_j M_{ij}(z) F_j(z)`.
+* {forward}`TauCeti.SolvesSystem.hasDerivAt_evalAt`: where moreover $`T(z) \ne 0`, the function
+  $`w \mapsto F_i(w)` has derivative $`T(z)^{-1} \sum_j M_{ij}(z) F_j(z)` at $`z`.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, lecture notes, Southwestern Center for Arithmetic
+* F. Beukers, _E-functions and G-functions_, lecture notes, Southwestern Center for Arithmetic
   Geometry, 2008, §2.2.
 -/
 
@@ -44,10 +48,11 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {ι : Type*} [Fintype ι]
   {T : 𝕜[X]} {M : Matrix ι ι 𝕜[X]} {F : ι → 𝕜⟦X⟧} {r : ℝ≥0∞} {z : 𝕜}
 
-/-- **The evaluated system.** If `F` solves `T F' = M F` and every `Fⱼ` has radius at least `r`,
-then at every `z` with `‖z‖ < r` the values satisfy `T(z) Fᵢ'(z) = ∑ⱼ Mᵢⱼ(z) Fⱼ(z)`, where
-`Fᵢ'(z)` is the value of the formal derivative, which is the derivative of `w ↦ Fᵢ(w)` at `z`
-(`PowerSeries.hasDerivAt_evalAt`). -/
+/-- *The evaluated system.* If {lean}`F` solves $`T F' = M F` and every $`F_j` has radius at least
+{lean}`r`, then at every {lean}`z` with $`\|z\| < r` the values satisfy
+$`T(z) F_i'(z) = \sum_j M_{ij}(z) F_j(z)`, where $`F_i'(z)` is the value of the formal derivative,
+which is the derivative of $`w \mapsto F_i(w)` at {lean}`z` ({name}`PowerSeries.hasDerivAt_evalAt`).
+-/
 theorem SolvesSystem.eval_mul_evalAt_derivative (hF : SolvesSystem T M F)
     (hr : ∀ j, r ≤ (F j).radius) (hz : ‖z‖ₑ < r) (i : ι) :
     T.eval z * (d⁄dX (F i)).evalAt z = ∑ j, (M i j).eval z * (F j).evalAt z := by
@@ -64,9 +69,10 @@ theorem SolvesSystem.eval_mul_evalAt_derivative (hF : SolvesSystem T M F)
       hzR'] at h
   simpa [(PowerSeries.onOpenDisc_coe _).evalAt_mul (hFR _) hzR', PowerSeries.evalAt_coe] using h
 
-/-- **Solutions of the analytic system.** If `F` solves `T F' = M F` and every `Fⱼ` has radius at
-least `r`, then at every `z` with `‖z‖ < r` and `T(z) ≠ 0` the function `w ↦ Fᵢ(w)` has derivative
-`T(z)⁻¹ ∑ⱼ Mᵢⱼ(z) Fⱼ(z)`: the sums of the `Fⱼ` solve `f' = (M / T) f` there. -/
+/-- *Solutions of the analytic system.* If {lean}`F` solves $`T F' = M F` and every $`F_j` has
+radius at least {lean}`r`, then at every {lean}`z` with $`\|z\| < r` and $`T(z) \ne 0` the function
+$`w \mapsto F_i(w)` has derivative $`T(z)^{-1} \sum_j M_{ij}(z) F_j(z)`: the sums of the $`F_j`
+solve $`f' = (M / T) f` there. -/
 theorem SolvesSystem.hasDerivAt_evalAt (hF : SolvesSystem T M F) (hr : ∀ j, r ≤ (F j).radius)
     (hz : ‖z‖ₑ < r) (hT : T.eval z ≠ 0) (i : ι) :
     HasDerivAt (fun w ↦ (F i).evalAt w)

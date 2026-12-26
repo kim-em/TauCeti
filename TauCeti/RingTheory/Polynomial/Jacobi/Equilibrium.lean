@@ -10,33 +10,39 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Lagrange
 import TauCeti.RingTheory.Polynomial.Jacobi.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes' equilibrium for the Jacobi polynomials
 
-Place a charge `(α + 1) / 2` at `1`, a charge `(β + 1) / 2` at `-1`, and `n` unit charges at
-distinct points `x₁, …, xₙ` of the line, every pair of charges repelling with the logarithmic
-interaction. The charges `xᵢ` are in equilibrium when the force on each of them vanishes,
+Place a charge $`(\alpha + 1) / 2` at $`1`, a charge $`(\beta + 1) / 2` at $`-1`, and $`n` unit
+charges at distinct points $`x_1, \ldots, x_n` of the line, every pair of charges repelling with the
+logarithmic interaction. The charges $`x_i` are in equilibrium when the force on each of them
+vanishes,
 
-`∑_{j ≠ i} 1 / (xᵢ - xⱼ) + ((α + 1) / 2) / (xᵢ - 1) + ((β + 1) / 2) / (xᵢ + 1) = 0`.
+$`\sum_{j \ne i} 1 / (x_i - x_j) + ((\alpha + 1) / 2) / (x_i - 1) + ((\beta + 1) / 2) / (x_i + 1) = 0`.
 
-Stieltjes proved that this happens exactly when the `xᵢ` are the zeros of the Jacobi polynomial
-`Pₙ^{(α,β)}`. This file proves the characterization `Polynomial.jacobi_equilibrium_iff` over a
-field of characteristic zero, for parameters with `(n + α + β + 1)_n ≠ 0` and points different
-from `±1`. Its real case `Polynomial.jacobi_equilibrium_iff_real` assumes `-2 < α + β`; the
-classical setting `α, β > -1` with the points in `(-1, 1)` is a special case.
+Stieltjes proved that this happens exactly when the $`x_i` are the zeros of the Jacobi polynomial
+$`P_n^{(\alpha,\beta)}`. This file proves the characterization
+{forward}`Polynomial.jacobi_equilibrium_iff` over a field of characteristic zero, for parameters
+with $`(n + \alpha + \beta + 1)_n \ne 0` and points different from $`\pm1`. Its real case
+{forward}`Polynomial.jacobi_equilibrium_iff_real` assumes $`-2 < \alpha + \beta`; the classical
+setting $`\alpha, \beta > -1` with the points in $`(-1, 1)` is a special case.
 
-The proof is Stieltjes'. With `f = ∏ i, (X - xᵢ)`, the identity
-`f''(xᵢ) = 2 f'(xᵢ) ∑_{j ≠ i} 1 / (xᵢ - xⱼ)` (`Lagrange.eval_derivative_derivative_nodal`) turns
-the equilibrium conditions into the vanishing at the `n` nodes of the Jacobi differential operator
-applied to `f`. That polynomial has degree less than `n`, so it vanishes, and the uniqueness of the
-polynomial solutions of the Jacobi equation (`Polynomial.eq_C_mul_jacobi_of_ode`) identifies `f`.
+The proof is Stieltjes'. With $`f = \prod_i (X - x_i)`, the identity
+$`f''(x_i) = 2 f'(x_i) \sum_{j \ne i} 1 / (x_i - x_j)`
+({name}`Lagrange.eval_derivative_derivative_nodal`) turns the equilibrium conditions into the
+vanishing at the $`n` nodes of the Jacobi differential operator applied to $`f`. That polynomial has
+degree less than $`n`, so it vanishes, and the uniqueness of the polynomial solutions of the Jacobi
+equation ({name}`Polynomial.eq_C_mul_jacobi_of_ode`) identifies $`f`.
 
 ## References
 
 * T. J. Stieltjes, *Sur certains polynômes qui vérifient une équation différentielle linéaire du
   second ordre et sur la théorie des fonctions de Lamé*, Acta Math. 6 (1885), 321–326.
-* G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23, §6.7, Theorem 6.7.1.
+* G. Szegő, _Orthogonal Polynomials_, AMS Colloquium Publications 23, §6.7, Theorem 6.7.1.
 -/
 
 open Finset Lagrange
@@ -45,9 +51,9 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- At a node `x i` distinct from the other nodes and from `±1`, the Jacobi differential operator
-of index `n` applied to the nodal polynomial is its derivative times `-2 (x i - 1) (x i + 1)` times
-the force on the charge at `x i`. -/
+/-- At a node {lean}`x i` distinct from the other nodes and from $`\pm1`, the Jacobi differential
+operator of index {lean}`n` applied to the nodal polynomial is its derivative times
+{lean}`-2 * (x i - 1) * (x i + 1)` times the force on the charge at {lean}`x i`. -/
 private theorem eval_jacobi_ode_nodal (α β : K) (n : ℕ) {ι : Type*} [DecidableEq ι]
     {s : Finset ι} {x : ι → K} {i : ι} (hi : i ∈ s) (hx : ∀ j ∈ s, j ≠ i → x i ≠ x j)
     (hx₁ : x i ≠ 1) (hx₂ : x i ≠ -1) :
@@ -63,13 +69,13 @@ private theorem eval_jacobi_ode_nodal (α β : K) (n : ℕ) {ι : Type*} [Decida
   field_simp
   ring
 
-/-- **Stieltjes' electrostatic characterization of the zeros of the Jacobi polynomials.**
-Over a field of characteristic zero, for parameters with `(n + α + β + 1)_n ≠ 0`, distinct points
-`x i` different from `±1` are in equilibrium for the charges `(α + 1) / 2` at `1` and
-`(β + 1) / 2` at `-1`, that is
-`∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / (x i - 1) + (β + 1) / 2 / (x i + 1) = 0` for
-every `i`, exactly when they are the zeros of `Pₙ^{(α,β)}`: their monic nodal polynomial is the
-normalized `jacobi α β n`. -/
+/-- *Stieltjes' electrostatic characterization of the zeros of the Jacobi polynomials.* Over a field
+of characteristic zero, for parameters with $`(n + \alpha + \beta + 1)_n \ne 0`, distinct points
+$`x(i)` different from $`\pm1` are in equilibrium for the charges $`(\alpha + 1) / 2` at $`1` and
+$`(\beta + 1) / 2` at $`-1`, that is
+{lean}`∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / (x i - 1) + (β + 1) / 2 / (x i + 1) = 0`
+for every $`i`, exactly when they are the zeros of $`P_n^{(\alpha,\beta)}`: their monic nodal
+polynomial is the normalized {lean}`jacobi α β n`. -/
 public theorem jacobi_equilibrium_iff {α β : K} {n : ℕ}
     (h : (ascPochhammer K n).smeval (n + α + β + 1) ≠ 0) {x : Fin n → K}
     (hx : Function.Injective x) (hx₁ : ∀ i, x i ≠ 1) (hx₂ : ∀ i, x i ≠ -1) :
@@ -115,11 +121,11 @@ public theorem jacobi_equilibrium_iff {α β : K} {n : ℕ}
     exact (mul_eq_zero.mp hzero).resolve_left
       (mul_ne_zero hd (mul_ne_zero (mul_ne_zero (by norm_num) h₁) h₂))
 
-/-- **Stieltjes' electrostatic characterization of the zeros of the Jacobi polynomials**, over
-`ℝ`: for `-2 < α + β`, distinct real points `x i` different from `±1` are in equilibrium for the
-charges `(α + 1) / 2` at `1` and `(β + 1) / 2` at `-1` exactly when their monic nodal polynomial
-is the normalized `jacobi α β n`. This covers the classical setting `α, β > -1` with the points in
-`(-1, 1)`. -/
+/-- *Stieltjes' electrostatic characterization of the zeros of the Jacobi polynomials*, over
+$`\mathbb{R}`: for $`-2 < \alpha + \beta`, distinct real points $`x(i)` different from $`\pm1` are
+in equilibrium for the charges $`(\alpha + 1) / 2` at $`1` and $`(\beta + 1) / 2` at $`-1` exactly
+when their monic nodal polynomial is the normalized {lean}`jacobi α β n`. This covers the classical
+setting $`\alpha, \beta > -1` with the points in $`(-1, 1)`. -/
 public theorem jacobi_equilibrium_iff_real {α β : ℝ} (hαβ : -2 < α + β) {n : ℕ}
     {x : Fin n → ℝ} (hx : Function.Injective x) (hx₁ : ∀ i, x i ≠ 1) (hx₂ : ∀ i, x i ≠ -1) :
     (∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / (x i - 1) +

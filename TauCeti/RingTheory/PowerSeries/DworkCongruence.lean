@@ -12,71 +12,82 @@ public import TauCeti.RingTheory.PowerSeries.Cartier
 import TauCeti.RingTheory.PowerSeries.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dwork's congruences and their signed `2`-adic refinement
+# Dwork's congruences and their signed $`2`-adic refinement
 
-Let `R` be a commutative ring, `K` a commutative `R`-algebra and `p > 1`. A *Dwork datum* is a
-family of sequences `B⁽ⁱ⁾ : ℕ → K`, `i ≥ 0`, together with ratios `r⁽ⁱ⁾_a(n) ∈ R` such that
+Let $`R` be a commutative ring, $`K` a commutative $`R`-algebra and $`p > 1`. A _Dwork datum_ is a
+family of sequences $`B^{(i)} : \mathbb{N} \to K`, $`i \ge 0`, together with ratios
+$`r^{(i)}_a(n) \in R` such that
 
-  `B⁽ⁱ⁾(a + p n) = r⁽ⁱ⁾_a(n) B⁽ⁱ⁺¹⁾(n)` for `0 ≤ a < p`, and `B⁽ⁱ⁾(0) ∈ R`,
+  $`B^{(i)}(a + p n) = r^{(i)}_a(n) B^{(i+1)}(n)` for $`0 \le a < p`, and $`B^{(i)}(0) \in R`,
 
 and such that each ratio sequence satisfies Dwork's congruences
-`r⁽ⁱ⁾_a(n + m p^t) ≡ r⁽ⁱ⁾_a(n) (mod p^{t+1})`. At `p = 2` the *signed* condition allows a sign at
-`t = 1`: `r⁽ⁱ⁾_a(n + 2m) ≡ ε_i^m r⁽ⁱ⁾_a(n) (mod 4)` with `ε_i = ±1`. Both cases are covered by
-elements `ε_i ∈ R` with `ε_i ^ p = 1` and `p ∣ ε_i - 1`: the ordinary case is `ε_i = 1`.
+$`r^{(i)}_a(n + m p^t) \equiv r^{(i)}_a(n) \pmod{p^{t+1}}`. At $`p = 2` the _signed_ condition
+allows a sign at $`t = 1`: $`r^{(i)}_a(n + 2m) \equiv \varepsilon_i^m r^{(i)}_a(n) \pmod{4}` with
+$`\varepsilon_i = \pm1`. Both cases are covered by elements $`\varepsilon_i \in R` with
+$`\varepsilon_i^p = 1` and $`p \mid \varepsilon_i - 1`: the ordinary case is $`\varepsilon_i = 1`.
 
-For the power series `F⁽ⁱ⁾ = ∑ B⁽ⁱ⁾(j) X^j` and their block truncations
-`F⁽ⁱ⁾_{m,s} = ∑_{m p^s ≤ j < (m + 1) p^s} B⁽ⁱ⁾(j) X^j` (`TauCeti.dworkBlock`), Dwork's congruence
-(Dwork, *p-adic cycles*, Theorem 2) is
+For the power series $`F^{(i)} = \sum B^{(i)}(j) X^j` and their block truncations
+$`F^{(i)}_{m,s} = \sum_{m p^s \le j < (m + 1) p^s} B^{(i)}(j) X^j` ({forward}`TauCeti.dworkBlock`),
+Dwork's congruence (Dwork, _p-adic cycles_, Theorem 2) is
 
-  `F⁽⁰⁾(X) F⁽¹⁾_{m,s}(X^p) - F⁽⁰⁾_{m,s+1}(X) F⁽¹⁾(X^p) ∈ p^{s+1} B⁽ˢ⁺¹⁾(m) R⟦X⟧`.
+  $`F^{(0)}(X) F^{(1)}_{m,s}(X^p) - F^{(0)}_{m,s+1}(X) F^{(1)}(X^p) \in p^{s+1} B^{(s+1)}(m) R[[X]]`.
 
-Under the signed condition the same difference lies in `p^s B⁽ˢ⁺¹⁾(m) R⟦X⟧` (Xu–Zhu, Theorem
-A.5(i′)). This file also shows that it lies in `p^{s+1} B⁽ˢ⁺¹⁾(m) R⟦X⟧` again as soon as the sign
-`ε_0` of the first sequence is trivial; this refinement is not stated by Xu–Zhu, and Dwork's
-congruence is its special case with all signs trivial. These congruences are the input to Dwork's
-proof that the ratios `F⁽⁰⁾_{s+1}(X) / F⁽¹⁾_s(X^p)` converge `p`-adically, which is not done here.
-The signed version is needed at `p = 2`: the constant datum `B⁽ⁱ⁾(j) = (-2)^{3j} / (j!)^3`, for
-instance, satisfies the signed condition with `ε_i = -1` and not the ordinary one.
+Under the signed condition the same difference lies in $`p^s B^{(s+1)}(m) R[[X]]` (Xu–Zhu, Theorem
+A.5(i′)). This file also shows that it lies in $`p^{s+1} B^{(s+1)}(m) R[[X]]` again as soon as the
+sign $`\varepsilon_0` of the first sequence is trivial; this refinement is not stated by Xu–Zhu, and
+Dwork's congruence is its special case with all signs trivial. These congruences are the input to
+Dwork's proof that the ratios $`F^{(0)}_{s+1}(X) / F^{(1)}_s(X^p)` converge $`p`-adically, which is
+not done here. The signed version is needed at $`p = 2`: the constant datum
+$`B^{(i)}(j) = (-2)^{3j} / (j!)^3`, for instance, satisfies the signed condition with
+$`\varepsilon_i = -1` and not the ordinary one.
 
 ## Main definitions
 
-* `TauCeti.dworkBlock p B m s`: the block truncation `∑_{m p^s ≤ j < (m + 1) p^s} B(j) X^j`.
+* {forward}`TauCeti.dworkBlock` applied to $`p`, $`B`, $`m` and $`s`: the block truncation
+  $`\sum_{m p^s \le j < (m + 1) p^s} B(j) X^j`.
 
 ## Main statements
 
-* `TauCeti.cartier_dworkBlock`: the Cartier components of a block are blocks of the sections.
-* `TauCeti.dworkBlock_succ_eq_sum`: a block of length `p^{s+1}` is the sum of the expanded blocks
-  of length `p^s` of its sections.
-* `TauCeti.sum_range_dworkBlock`: the first `M` blocks of length `p^s` add up to the truncation
-  of `∑ B(j) X^j` at `M p^s`; in particular `TauCeti.dworkBlock_zero_left_eq_trunc`: the block
-  `m = 0` is the truncation `F_s` at `p^s`.
-* `TauCeti.dwork_congruence_of_sign`: the congruence modulo `p^s B⁽ˢ⁺¹⁾(m)` for a signed datum.
-* `TauCeti.dwork_congruence_of_sign_of_eq_one`: the congruence modulo `p^{s+1} B⁽ˢ⁺¹⁾(m)` when
-  the sign of the first sequence is trivial.
-* `TauCeti.dwork_congruence`: Dwork's congruence for sequences in the fraction field of `R`.
-* `TauCeti.signed_dwork_congruence`: the signed `2`-adic congruence modulo `2^s B⁽ˢ⁺¹⁾(m)`
-  (Xu–Zhu, Theorem A.5(i′)).
+* {forward}`TauCeti.cartier_dworkBlock`: the Cartier components of a block are blocks of the
+  sections.
+* {forward}`TauCeti.dworkBlock_succ_eq_sum`: a block of length $`p^{s+1}` is the sum of the expanded
+  blocks of length $`p^s` of its sections.
+* {forward}`TauCeti.sum_range_dworkBlock`: the first $`M` blocks of length $`p^s` add up to the
+  truncation of $`\sum B(j) X^j` at $`M p^s`; in particular
+  {forward}`TauCeti.dworkBlock_zero_left_eq_trunc`: the block $`m = 0` is the truncation $`F_s` at
+  $`p^s`.
+* {forward}`TauCeti.dwork_congruence_of_sign`: the congruence modulo $`p^s B^{(s+1)}(m)` for a
+  signed datum.
+* {forward}`TauCeti.dwork_congruence_of_sign_of_eq_one`: the congruence modulo
+  $`p^{s+1} B^{(s+1)}(m)` when the sign of the first sequence is trivial.
+* {forward}`TauCeti.dwork_congruence`: Dwork's congruence for sequences in the fraction field of
+  $`R`.
+* {forward}`TauCeti.signed_dwork_congruence`: the signed $`2`-adic congruence modulo
+  $`2^s B^{(s+1)}(m)` (Xu–Zhu, Theorem A.5(i′)).
 
 ## Implementation notes
 
-The proof is by induction on `s`. The difference above, split by the residue of the exponent
-modulo `p`, is a sum of the antisymmetric expressions
-`D_{m,s}(f, g) = f(X) g_{m,s}(X) - f_{m,s}(X) g(X)` in the weighted sequences
-`f = α B⁽ⁱ⁾`, `g = β B⁽ⁱ⁾`, where the weights `α`, `β` satisfy the same (signed) congruences
-as the ratios. Splitting `D_{m,s+1}` by residues modulo `p` (`PowerSeries.cartier`) writes it
-through `D_{m,s}` one level up, with weights multiplied by the ratios. When both weights satisfy
-the congruences with the same sign `η`, the extra factor `p` comes from subtracting the leading
-term `α(0) η^{⌊k/p⌋}` of each weight: the leading terms cancel because `D_{m,s+1}(f, f) = 0`, and
-the remainders have sections divisible by `p`. At the top level the weights are the ratio
-`r⁽⁰⁾_a`, with sign `ε_0`, and the constant `1`; when `ε_0 ≠ 1` the first step loses this factor,
-and only that step.
+The proof is by induction on $`s`. The difference above, split by the residue of the exponent modulo
+$`p`, is a sum of the antisymmetric expressions $`D_{m,s}(f, g) = f(X) g_{m,s}(X) - f_{m,s}(X) g(X)`
+in the weighted sequences $`f = \alpha B^{(i)}`, $`g = \beta B^{(i)}`, where the weights $`\alpha`,
+$`\beta` satisfy the same (signed) congruences as the ratios. Splitting $`D_{m,s+1}` by residues
+modulo $`p` ({name}`PowerSeries.cartier`) writes it through $`D_{m,s}` one level up, with weights
+multiplied by the ratios. When both weights satisfy the congruences with the same sign $`\eta`, the
+extra factor $`p` comes from subtracting the leading term $`\alpha(0) \eta^{\lfloor k/p\rfloor}` of
+each weight: the leading terms cancel because $`D_{m,s+1}(f, f) = 0`, and the remainders have
+sections divisible by $`p`. At the top level the weights are the ratio $`r^{(0)}_a`, with sign
+$`\varepsilon_0`, and the constant $`1`; when $`\varepsilon_0 \ne 1` the first step loses this
+factor, and only that step.
 
 ## References
 
-* B. Dwork, *p-adic cycles*, Publ. Math. IHÉS 37 (1969), 27–115, §1, Theorem 2.
-* D. Xu and X. Zhu, *Bessel F-isocrystals for reductive groups*, Invent. Math. 227 (2022),
+* B. Dwork, _p-adic cycles_, Publ. Math. IHÉS 37 (1969), 27–115, §1, Theorem 2.
+* D. Xu and X. Zhu, _Bessel F-isocrystals for reductive groups_, Invent. Math. 227 (2022),
   997–1092, Appendix A.4–A.5.
 -/
 
@@ -90,8 +101,8 @@ section Block
 
 variable {K : Type*} [Semiring K]
 
-/-- The block truncation `∑_{m p^s ≤ j < (m + 1) p^s} B(j) X^j` of the power series with
-coefficient sequence `B`: it keeps the indices `j` with `⌊j / p^s⌋ = m`. -/
+/-- The block truncation $`\sum_{m p^s \le j < (m + 1) p^s} B(j) X^j` of the power series with
+coefficient sequence {lean}`B`: it keeps the indices $`j` with $`\lfloor j / p^s\rfloor = m`. -/
 noncomputable def dworkBlock (p : ℕ) (B : ℕ → K) (m s : ℕ) : K⟦X⟧ :=
   mk fun j ↦ if m * p ^ s ≤ j ∧ j < (m + 1) * p ^ s then B j else 0
 
@@ -100,7 +111,7 @@ theorem coeff_dworkBlock (p : ℕ) (B : ℕ → K) (m s j : ℕ) :
     coeff j (dworkBlock p B m s) = if m * p ^ s ≤ j ∧ j < (m + 1) * p ^ s then B j else 0 :=
   coeff_mk _ _
 
-/-- A block of length `p ^ 0 = 1` is a single monomial. -/
+/-- A block of length $`p^0 = 1` is a single monomial. -/
 @[simp]
 theorem dworkBlock_zero (p : ℕ) (B : ℕ → K) (m : ℕ) :
     dworkBlock p B m 0 = monomial m (B m) := by
@@ -111,8 +122,8 @@ theorem dworkBlock_zero (p : ℕ) (B : ℕ → K) (m : ℕ) :
     simp
   · rw [ite_eq_right (by omega), ite_eq_right h]
 
-/-- For a residue `a < p`, the `a`-th Cartier component of a block of length `p ^ (s + 1)` is the
-block of length `p ^ s` of the section `n ↦ B (p * n + a)`. -/
+/-- For a residue $`a < p`, the {lean}`a`-th Cartier component of a block of length $`p^{s + 1}` is
+the block of length $`p^s` of the section {lean}`fun n ↦ B (p * n + a)`. -/
 @[simp]
 theorem cartier_dworkBlock {p a : ℕ} (ha : a < p) (B : ℕ → K) (m s : ℕ) :
     cartier K p a (dworkBlock p B m (s + 1)) = dworkBlock p (fun n ↦ B (p * n + a)) m s := by
@@ -134,14 +145,16 @@ theorem dworkBlock_add (p : ℕ) (f g : ℕ → K) (m s : ℕ) :
   simp only [coeff_dworkBlock, map_add]
   split_ifs <;> simp
 
-/-- Multiplying a block by a constant `c` multiplies its coefficient sequence on the left by `c`. -/
+/-- Multiplying a block by a constant {lean}`c` multiplies its coefficient sequence on the left by
+{lean}`c`. -/
 theorem C_mul_dworkBlock (p : ℕ) (c : K) (f : ℕ → K) (m s : ℕ) :
     C c * dworkBlock p f m s = dworkBlock p (fun n ↦ c * f n) m s := by
   ext n
   simp only [coeff_dworkBlock, coeff_C_mul]
   split_ifs <;> simp
 
-/-- The first `M` blocks of length `p ^ s` add up to the truncation of `mk B` at `M p^s`. -/
+/-- The first {lean}`M` blocks of length $`p^s` add up to the truncation of {lean}`mk B` at
+$`M p^s`. -/
 theorem sum_range_dworkBlock (p : ℕ) (B : ℕ → K) (M s : ℕ) :
     ∑ m ∈ range M, dworkBlock p B m s = (trunc (M * p ^ s) (mk B) : K⟦X⟧) := by
   induction M with
@@ -153,7 +166,7 @@ theorem sum_range_dworkBlock (p : ℕ) (B : ℕ → K) (M s : ℕ) :
     generalize M * p ^ s = a
     split_ifs <;> first | omega | simp
 
-/-- The block `m = 0` of length `p ^ s` is the truncation `F_s` of `mk B` at `p ^ s`. -/
+/-- The block $`m = 0` of length $`p^s` is the truncation $`F_s` of {lean}`mk B` at $`p^s`. -/
 theorem dworkBlock_zero_left_eq_trunc (p : ℕ) (B : ℕ → K) (s : ℕ) :
     dworkBlock p B 0 s = (trunc (p ^ s) (mk B) : K⟦X⟧) := by
   simpa using sum_range_dworkBlock p B 1 s
@@ -164,8 +177,8 @@ section BlockCommRing
 
 variable {K : Type*} [CommRing K]
 
-/-- A block of length `p ^ (s + 1)` is the sum over residues `a < p` of `X ^ a` times the expanded
-block of length `p ^ s` of the section `n ↦ B (p * n + a)`. -/
+/-- A block of length $`p^{s + 1}` is the sum over residues $`a < p` of $`X^a` times the expanded
+block of length $`p^s` of the section $`n \mapsto B(p n + a)`. -/
 theorem dworkBlock_succ_eq_sum {p : ℕ} (hp : p ≠ 0) (B : ℕ → K) (m s : ℕ) :
     dworkBlock p B m (s + 1) =
       ∑ a ∈ range p, X ^ a * expand p hp (dworkBlock p (fun n ↦ B (p * n + a)) m s) := by
@@ -181,8 +194,9 @@ variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K]
 
 /-! ### Weights satisfying the signed congruences -/
 
-/-- The (signed) Dwork congruences `α(ν + j p^t) ≡ ε^j α(ν)` modulo `p^{t+1}` for `t = 1`, and
-`α(ν + j p^t) ≡ α(ν)` modulo `p^{t+1}` for `t ≠ 1`. -/
+/-- The (signed) Dwork congruences $`\alpha(\nu + j p^t) \equiv \varepsilon^j \alpha(\nu)` modulo
+$`p^{t+1}` for $`t = 1`, and $`\alpha(\nu + j p^t) \equiv \alpha(\nu)` modulo $`p^{t+1}` for
+$`t \ne 1`. -/
 private def IsDworkCongruent (p : ℕ) (ε : R) (α : ℕ → R) : Prop :=
   ∀ t ν j : ℕ, (p : R) ^ (t + 1) ∣ α (ν + j * p ^ t) - (if t = 1 then ε ^ j else 1) * α ν
 
@@ -202,13 +216,13 @@ private lemma IsDworkCongruent.mul {p : ℕ} {ε ε' : R} {α β : ℕ → R}
   rw [key]
   exact dvd_add (dvd_mul_of_dvd_right (hβ t ν j) _) (dvd_mul_of_dvd_right (hα t ν j) _)
 
-/-- For `t ≠ 1` the congruence carries no sign. -/
+/-- For $`t \ne 1` the congruence carries no sign. -/
 private lemma IsDworkCongruent.dvd_of_ne_one {p : ℕ} {ε : R} {α : ℕ → R}
     (hα : IsDworkCongruent p ε α) {t : ℕ} (ht : t ≠ 1) (ν j : ℕ) :
     (p : R) ^ (t + 1) ∣ α (ν + j * p ^ t) - α ν := by
   simpa [ht] using hα t ν j
 
-/-- For `t = 1` the congruence carries the sign `ε ^ j`. -/
+/-- For $`t = 1` the congruence carries the sign $`\varepsilon^j`. -/
 private lemma IsDworkCongruent.dvd_one {p : ℕ} {ε : R} {α : ℕ → R}
     (hα : IsDworkCongruent p ε α) (ν j : ℕ) :
     (p : R) ^ 2 ∣ α (ν + j * p) - ε ^ j * α ν := by
@@ -223,7 +237,7 @@ private lemma IsDworkCongruent.unsigned_mul {p : ℕ} {ε : R} {Z α : ℕ → R
     IsDworkCongruent p ε (fun n ↦ Z n * α n) := by
   simpa only [one_mul] using hZ.mul hα
 
-/-- `ε ^ (ν + j p^t) = ε ^ ν` for `t ≠ 0` when `ε ^ p = 1`. -/
+/-- $`\varepsilon^{\nu + j p^t} = \varepsilon^{\nu}` for $`t \ne 0` when $`\varepsilon^p = 1`. -/
 private lemma pow_add_mul_pow_eq {p : ℕ} {ε : R} (hεp : ε ^ p = 1) {t : ℕ} (ht : t ≠ 0)
     (ν j : ℕ) : ε ^ (ν + j * p ^ t) = ε ^ ν := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_succ_of_ne_zero ht
@@ -239,7 +253,8 @@ private lemma isDworkCongruent_pow {p : ℕ} {ε : R} (hεp : ε ^ p = 1) (hε :
   · rw [pow_add_mul_pow_eq hεp ht.ne', sub_self]
     exact dvd_zero _
 
-/-- The sections `n ↦ α (p n + a)` of a signed weight satisfy the unsigned congruences. -/
+/-- The sections {lean}`fun n ↦ α (p * n + a)` of a signed weight satisfy the unsigned congruences.
+-/
 private lemma IsDworkCongruent.section {p : ℕ} {ε : R} {α : ℕ → R}
     (hα : IsDworkCongruent p ε α) (hε : (p : R) ∣ ε - 1) (a : ℕ) :
     IsDworkCongruent p 1 (fun n ↦ α (p * n + a)) := by
@@ -254,8 +269,8 @@ private lemma IsDworkCongruent.section {p : ℕ} {ε : R} {α : ℕ → R}
       (dvd_mul_of_dvd_left (hε.trans (sub_one_dvd_pow_sub_one ε j)) _)
   · exact (pow_dvd_pow _ (by omega)).trans (hα.dvd_of_ne_one (by omega) (p * ν + a) j)
 
-/-- The section `n ↦ α (p n + a)` of a signed weight differs from `α 0 ε^n` by `p` times a weight
-satisfying the unsigned congruences. -/
+/-- The section {lean}`fun n ↦ α (p * n + a)` of a signed weight differs from
+$`\alpha 0 \varepsilon^n` by {lean}`p` times a weight satisfying the unsigned congruences. -/
 private lemma IsDworkCongruent.exists_section_sub {p : ℕ} (hpR : IsLeftRegular (p : R))
     {ε : R} {α : ℕ → R} (hα : IsDworkCongruent p ε α) (hεp : ε ^ p = 1)
     (hε : (p : R) ∣ ε - 1) (a : ℕ) :
@@ -295,7 +310,7 @@ private lemma IsDworkCongruent.exists_section_sub {p : ℕ} (hpR : IsLeftRegular
 
 /-! ### Coefficientwise membership -/
 
-/-- Every coefficient of `F` lies in the `R`-submodule `M` of `K`. -/
+/-- Every coefficient of {lean}`F` lies in the {lean}`R`-submodule {lean}`M` of {lean}`K`. -/
 private def CoeffMem (M : Submodule R K) (F : K⟦X⟧) : Prop :=
   ∀ n, coeff n F ∈ M
 
@@ -330,7 +345,7 @@ private lemma CoeffMem.X_pow_mul_expand {M : Submodule R K} {F : K⟦X⟧} (hF :
 
 /-! ### The antisymmetric block differences -/
 
-/-- The antisymmetric difference `f(X) g_{m,s}(X) - f_{m,s}(X) g(X)`. -/
+/-- The antisymmetric difference $`f(X) g_{m,s}(X) - f_{m,s}(X) g(X)`. -/
 private noncomputable def blockDiff (p m s : ℕ) (f g : ℕ → K) : K⟦X⟧ :=
   mk f * dworkBlock p g m s - dworkBlock p f m s * mk g
 
@@ -382,7 +397,7 @@ private lemma blockDiff_succ {p : ℕ} (hp : p ≠ 0) (m s : ℕ) (f g : ℕ →
   rw [blockDiff, map_sub, map_mul, map_mul, pow_add]
   ring
 
-/-- The difference in Dwork's congruence is the sum over residues `a` of the expanded block
+/-- The difference in Dwork's congruence is the sum over residues $`a` of the expanded block
 differences of the sections of the first sequence against the second. -/
 private lemma mk_mul_expand_dworkBlock_sub {p : ℕ} (hp : p ≠ 0) (m s : ℕ) (f g : ℕ → K) :
     mk f * expand p hp (dworkBlock p g m s) - dworkBlock p f m (s + 1) * expand p hp (mk g) =
@@ -397,7 +412,7 @@ private lemma mk_mul_expand_dworkBlock_sub {p : ℕ} (hp : p ≠ 0) (m s : ℕ) 
 
 variable {p : ℕ} {B : ℕ → ℕ → K} {r : ℕ → ℕ → ℕ → R}
 
-/-- The values of a Dwork datum lie in `R`. -/
+/-- The values of a Dwork datum lie in {lean}`R`. -/
 private lemma exists_algebraMap_eq (hp : 1 < p)
     (hBr : ∀ i a n, a < p → B i (p * n + a) = algebraMap R K (r i a n) * B (i + 1) n)
     (hB0 : ∀ i, ∃ c : R, B i 0 = algebraMap R K c) (j : ℕ) :
@@ -412,7 +427,7 @@ private lemma exists_algebraMap_eq (hp : 1 < p)
       conv_lhs => rw [← Nat.div_add_mod j p]
       rw [hBr i _ _ (Nat.mod_lt j (by omega)), hc, map_mul]
 
-/-- The case `s = 0`: the weights are constant modulo `p`. -/
+/-- The case $`s = 0`: the weights are constant modulo {lean}`p`. -/
 private lemma blockDiff_zero_mem {C : ℕ → K} (hC : ∀ j, ∃ c : R, C j = algebraMap R K c)
     {α β : ℕ → R} (hα : ∀ k, (p : R) ∣ α k - α 0) (hβ : ∀ k, (p : R) ∣ β k - β 0) (m : ℕ) :
     CoeffMem (R ∙ ((p : K) * C m))
@@ -438,8 +453,8 @@ private lemma blockDiff_zero_mem {C : ℕ → K} (hC : ∀ j, ∃ c : R, C j = a
     linear_combination (-(algebraMap R K c * C m)) * hd'
   · exact Submodule.zero_mem _
 
-/-- One step of the induction: the block difference of length `p ^ (s + 1)` at level `i` is
-controlled by the block differences of length `p ^ s` at level `i + 1` of the sections of the
+/-- One step of the induction: the block difference of length $`p^{s + 1}` at level {lean}`i` is
+controlled by the block differences of length $`p^s` at level $`i + 1` of the sections of the
 weights, multiplied by the ratios. -/
 private lemma blockDiff_succ_mem (hp : p ≠ 0)
     (hBr : ∀ i a n, a < p → B i (p * n + a) = algebraMap R K (r i a n) * B (i + 1) n)
@@ -457,9 +472,9 @@ private lemma blockDiff_succ_mem (hp : p ≠ 0)
   rw [hsec γ a (mem_range.mp ha), hsec δ b (mem_range.mp hb)]
   exact h a (mem_range.mp ha) b (mem_range.mp hb)
 
-/-- The statement of the main induction at block length `p ^ s`: for weights `α`, `β` satisfying
-the congruences with a common sign, the block difference at level `i` has coefficients in
-`p^{s+1} B⁽ⁱ⁺ˢ⁾(m) R`. -/
+/-- The statement of the main induction at block length $`p^s`: for weights $`\alpha`, $`\beta`
+satisfying the congruences with a common sign, the block difference at level $`i` has coefficients
+in $`p^{s+1} B^{(i+s)}(m) R`. -/
 private def BlockDiffBound (p : ℕ) (B : ℕ → ℕ → K) (m s : ℕ) : Prop :=
   ∀ (i : ℕ) (η : R), η ^ p = 1 → (p : R) ∣ η - 1 → ∀ α β : ℕ → R,
     IsDworkCongruent p η α → IsDworkCongruent p η β →
@@ -468,8 +483,8 @@ private def BlockDiffBound (p : ℕ) (B : ℕ → ℕ → K) (m s : ℕ) : Prop 
         (fun k ↦ algebraMap R K (β k) * B i k))
 
 /-- The inductive step of the main induction. Each weight is split into its leading term
-`α(0) η^{⌊k/p⌋}` and a remainder whose sections are divisible by `p`; the leading terms cancel
-by antisymmetry. -/
+$`\alpha(0) \eta^{\lfloor k/p\rfloor}` and a remainder whose sections are divisible by {lean}`p`;
+the leading terms cancel by antisymmetry. -/
 private lemma blockDiff_bound_succ (hp : 1 < p) (hpR : IsLeftRegular (p : R))
     (hBr : ∀ i a n, a < p → B i (p * n + a) = algebraMap R K (r i a n) * B (i + 1) n)
     {ε : ℕ → R} (hεp : ∀ i, ε i ^ p = 1) (hε : ∀ i, (p : R) ∣ ε i - 1)
@@ -525,8 +540,9 @@ private lemma blockDiff_bound_succ (hp : 1 < p) (hpR : IsLeftRegular (p : R))
     exact (ih (i + 1) (ε i) (hεp i) (hε i) _ _ (hrs a ha (isDworkCongruent_pow hηp hη))
       (hrs b hb hZ)).C_mul _
 
-/-- The main induction: for weights `α`, `β` satisfying the congruences with a common sign, the
-block difference of length `p ^ s` at level `i` has coefficients in `p^{s+1} B⁽ⁱ⁺ˢ⁾(m) R`. -/
+/-- The main induction: for weights {lean}`α`, {lean}`β` satisfying the congruences with a common
+sign, the block difference of length $`p^s` at level {lean}`i` has coefficients in
+$`p^{s+1} B^{(i+s)}(m) R`. -/
 private lemma blockDiff_bound (hp : 1 < p) (hpR : IsLeftRegular (p : R))
     (hBr : ∀ i a n, a < p → B i (p * n + a) = algebraMap R K (r i a n) * B (i + 1) n)
     (hint : ∀ j i, ∃ c : R, B i j = algebraMap R K c)
@@ -542,7 +558,7 @@ private lemma blockDiff_bound (hp : 1 < p) (hpR : IsLeftRegular (p : R))
 private lemma CoeffMem.mono {M M' : Submodule R K} (hM : M ≤ M') {F : K⟦X⟧}
     (hF : CoeffMem M F) : CoeffMem M' F := fun n ↦ hM (hF n)
 
-/-- The reduction of Dwork's congruence to block differences at level `1`. -/
+/-- The reduction of Dwork's congruence to block differences at level $`1`. -/
 private lemma exists_coeff_eq_of_coeffMem (hp : 1 < p)
     (hBr : ∀ i a n, a < p → B i (p * n + a) = algebraMap R K (r i a n) * B (i + 1) n)
     {y : K} {m s : ℕ}
@@ -576,13 +592,14 @@ private lemma dwork_hyps_normalize (hp : 1 < p) (hB0 : ∀ i, ∃ c : R, B i 0 =
     fun i a n ha ↦ by rw [add_comm]; exact hBr i a n ha
   exact ⟨hBr', exists_algebraMap_eq hp hBr' hB0, fun i a ha t ν j ↦ hr i a ν j t ha⟩
 
-/-- **Dwork's congruence with signs.** Let `p > 1` be a non-zero-divisor of `R`, and let
-`B⁽ⁱ⁾ : ℕ → K` satisfy `B⁽ⁱ⁾(0) ∈ R` and
-`B⁽ⁱ⁾(a + p n) = r⁽ⁱ⁾_a(n) B⁽ⁱ⁺¹⁾(n)` for `a < p`, where the ratios `r⁽ⁱ⁾_a : ℕ → R` satisfy
-`r⁽ⁱ⁾_a(n + m p^t) ≡ ε_i^m r⁽ⁱ⁾_a(n)` modulo `p^{t+1}` for `t = 1` and
-`r⁽ⁱ⁾_a(n + m p^t) ≡ r⁽ⁱ⁾_a(n)` modulo `p^{t+1}` otherwise, for signs `ε_i` with `ε_i ^ p = 1` and
-`p ∣ ε_i - 1`. Then every coefficient of
-`F⁽⁰⁾(X) F⁽¹⁾_{m,s}(X^p) - F⁽⁰⁾_{m,s+1}(X) F⁽¹⁾(X^p)` lies in `p^s B⁽ˢ⁺¹⁾(m) R`. -/
+/-- *Dwork's congruence with signs.* Let $`p > 1` be a non-zero-divisor of {lean}`R`, and let
+$`B^{(i)} : \mathbb{N} \to K` satisfy $`B^{(i)}(0) \in R` and
+$`B^{(i)}(a + p n) = r^{(i)}_a(n) B^{(i+1)}(n)` for $`a < p`, where the ratios
+$`r^{(i)}_a : \mathbb{N} \to R` satisfy $`r^{(i)}_a(n + m p^t) \equiv \varepsilon_i^m r^{(i)}_a(n)`
+modulo $`p^{t+1}` for $`t = 1` and $`r^{(i)}_a(n + m p^t) \equiv r^{(i)}_a(n)` modulo $`p^{t+1}`
+otherwise, for signs $`\varepsilon_i` with $`\varepsilon_i^p = 1` and $`p \mid \varepsilon_i - 1`.
+Then every coefficient of $`F^{(0)}(X) F^{(1)}_{m,s}(X^p) - F^{(0)}_{m,s+1}(X) F^{(1)}(X^p)` lies in
+$`p^s B^{(s+1)}(m) R`. -/
 theorem dwork_congruence_of_sign (hp : 1 < p) (hpR : IsLeftRegular (p : R))
     (hB0 : ∀ i, ∃ c : R, B i 0 = algebraMap R K c)
     (hBr : ∀ i a n, a < p → B i (a + p * n) = algebraMap R K (r i a n) * B (i + 1) n)
@@ -609,9 +626,10 @@ theorem dwork_congruence_of_sign (hp : 1 < p) (hpR : IsLeftRegular (p : R))
       ((isDworkCongruent_one p).unsigned_mul (hr' 1 b hb))
     rwa [show 1 + 1 + s = s + 1 + 1 by omega] at h
 
-/-- **Dwork's congruence with signs, trivial first sign.** Under the hypotheses of
-`TauCeti.dwork_congruence_of_sign`, if the first sign `ε_0` is `1` then every coefficient of
-`F⁽⁰⁾(X) F⁽¹⁾_{m,s}(X^p) - F⁽⁰⁾_{m,s+1}(X) F⁽¹⁾(X^p)` lies in `p^{s+1} B⁽ˢ⁺¹⁾(m) R`. -/
+/-- *Dwork's congruence with signs, trivial first sign.* Under the hypotheses of
+{name}`TauCeti.dwork_congruence_of_sign`, if the first sign $`\varepsilon_0` is $`1` then every
+coefficient of $`F^{(0)}(X) F^{(1)}_{m,s}(X^p) - F^{(0)}_{m,s+1}(X) F^{(1)}(X^p)` lies in
+$`p^{s+1} B^{(s+1)}(m) R`. -/
 theorem dwork_congruence_of_sign_of_eq_one (hp : 1 < p) (hpR : IsLeftRegular (p : R))
     (hB0 : ∀ i, ∃ c : R, B i 0 = algebraMap R K c)
     (hBr : ∀ i a n, a < p → B i (a + p * n) = algebraMap R K (r i a n) * B (i + 1) n)
@@ -634,9 +652,9 @@ section FractionRing
 
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {B : ℕ → ℕ → K}
 
-/-- The fraction-field hypotheses make `p` left regular in `R` and give the ratios
-`r⁽ⁱ⁾_a(n) = B⁽ⁱ⁾(a + p n) / B⁽ⁱ⁺¹⁾(n)` as elements of `R`, with the recursion
-`B⁽ⁱ⁾(a + p n) = r⁽ⁱ⁾_a(n) B⁽ⁱ⁺¹⁾(n)`. -/
+/-- The fraction-field hypotheses make {lean}`p` left regular in {lean}`R` and give the ratios
+$`r^{(i)}_a(n) = B^{(i)}(a + p n) / B^{(i+1)}(n)` as elements of {lean}`R`, with the recursion
+$`B^{(i)}(a + p n) = r^{(i)}_a(n) B^{(i+1)}(n)`. -/
 private lemma exists_ratio {p : ℕ} (hpR : (p : R) ≠ 0) (hB : ∀ i j, B i j ≠ 0)
     (hb : ∀ i a n, a < p → ∃ c : R, B i (a + p * n) / B (i + 1) n = algebraMap R K c) :
     IsLeftRegular (p : R) ∧ ∃ r : ℕ → ℕ → ℕ → R,
@@ -651,7 +669,7 @@ private lemma exists_ratio {p : ℕ} (hpR : (p : R) ≠ 0) (hB : ∀ i j, B i j 
   exact ⟨r, hr, fun i a n hap ↦ by rw [← hr i a n hap, div_mul_cancel₀ _ (hB _ _)]⟩
 
 /-- A congruence between ratios in the fraction field gives the congruence between the ratios
-in `R`. -/
+in {lean}`R`. -/
 private lemma dvd_ratio_sub {p : ℕ} {r : ℕ → ℕ → ℕ → R}
     (hr : ∀ i a n, a < p → B i (a + p * n) / B (i + 1) n = algebraMap R K (r i a n))
     {i a n m t : ℕ} (ha : a < p) (v : R)
@@ -664,11 +682,12 @@ private lemma dvd_ratio_sub {p : ℕ} {r : ℕ → ℕ → ℕ → R}
   refine ⟨c, IsFractionRing.injective R K ?_⟩
   simpa only [map_sub, map_mul, map_pow, map_natCast] using hc
 
-/-- **Dwork's congruence** (Dwork, *p-adic cycles*, Theorem 2). Let `R` have fraction field `K`,
-`p > 1` with `p ≠ 0` in `R`, and let `B⁽ⁱ⁾ : ℕ → Kˣ` satisfy `B⁽ⁱ⁾(0) ∈ R`,
-`B⁽ⁱ⁾(a + p n) / B⁽ⁱ⁺¹⁾(n) ∈ R` for `a < p`, and
-`B⁽ⁱ⁾(a + p n + m p^{s+1}) / B⁽ⁱ⁺¹⁾(n + m p^s) ≡ B⁽ⁱ⁾(a + p n) / B⁽ⁱ⁺¹⁾(n)` modulo `p^{s+1} R`.
-Then `F⁽⁰⁾(X) F⁽¹⁾_{m,s}(X^p) - F⁽⁰⁾_{m,s+1}(X) F⁽¹⁾(X^p)` lies in `p^{s+1} B⁽ˢ⁺¹⁾(m) R⟦X⟧`. -/
+/-- *Dwork's congruence* (Dwork, _p-adic cycles_, Theorem 2). Let {lean}`R` have fraction field
+{lean}`K`, $`p > 1` with $`p \ne 0` in {lean}`R`, and let $`B^{(i)} : \mathbb{N} \to K^x` satisfy
+$`B^{(i)}(0) \in R`, $`B^{(i)}(a + p n) / B^{(i+1)}(n) \in R` for $`a < p`, and
+$`B^{(i)}(a + p n + m p^{s+1}) / B^{(i+1)}(n + m p^s) \equiv B^{(i)}(a + p n) / B^{(i+1)}(n)` modulo
+$`p^{s+1} R`. Then $`F^{(0)}(X) F^{(1)}_{m,s}(X^p) - F^{(0)}_{m,s+1}(X) F^{(1)}(X^p)` lies in
+$`p^{s+1} B^{(s+1)}(m) R[[X]]`. -/
 theorem dwork_congruence {p : ℕ} (hp : 1 < p) (hpR : (p : R) ≠ 0) (hB : ∀ i j, B i j ≠ 0)
     (ha : ∀ i, ∃ c : R, B i 0 = algebraMap R K c)
     (hb : ∀ i a n, a < p → ∃ c : R, B i (a + p * n) / B (i + 1) n = algebraMap R K c)
@@ -688,8 +707,8 @@ theorem dwork_congruence {p : ℕ} (hp : 1 < p) (hpR : (p : R) ≠ 0) (hB : ∀ 
   exact dwork_congruence_of_sign_of_eq_one hp hpR ha hBr (fun _ ↦ 1) (fun _ ↦ one_pow p)
     (fun _ ↦ by simp) rfl hcR m s N
 
-/-- Two signs `x, y ∈ ℤˣ` that are congruent modulo `4` in `R` are equal, when `2` is a
-non-unit and a non-zero-divisor of `R`. -/
+/-- Two signs $`x, y \in \mathbb{Z}^x` that are congruent modulo $`4` in {lean}`R` are equal, when
+$`2` is a non-unit and a non-zero-divisor of {lean}`R`. -/
 private lemma units_eq_of_four_dvd (h2 : ¬IsUnit (2 : R)) (h2R : IsLeftRegular (2 : R))
     {x y : ℤˣ} (h : (4 : R) ∣ ((x : ℤ) : R) - ((y : ℤ) : R)) : x = y := by
   have key : ∀ c : R, (2 : R) = 4 * c → False := fun c hc ↦
@@ -703,8 +722,9 @@ private lemma units_eq_of_four_dvd (h2 : ¬IsUnit (2 : R)) (h2R : IsLeftRegular 
       (-1 : R) - 1 = 4 * c))).elim
   · rfl
 
-/-- Under the signed condition, the signs at `t = 1` form a character: `u(i, 1, m) = u(i, 1, 1)^m`.
-This uses that `r⁽ⁱ⁾_0(0) = B⁽ⁱ⁾(0) / B⁽ⁱ⁺¹⁾(0)` is a unit. -/
+/-- Under the signed condition, the signs at $`t = 1` form a character:
+$`u(i, 1, m) = u(i, 1, 1)^m`. This uses that $`r^{(i)}_0(0) = B^{(i)}(0) / B^{(i+1)}(0)` is a unit.
+-/
 private lemma units_eq_pow (h2 : ¬IsUnit (2 : R)) (h2R : IsLeftRegular (2 : R))
     {ρ : ℕ → R} (hρ : IsUnit (ρ 0)) {u : ℕ → ℤˣ}
     (hc : ∀ n m, (4 : R) ∣ ρ (n + m * 2) - ((u m : ℤ) : R) * ρ n) (m : ℕ) :
@@ -731,12 +751,14 @@ private lemma units_eq_pow (h2 : ¬IsUnit (2 : R)) (h2R : IsLeftRegular (2 : R))
     rw [hρ.dvd_mul_right] at h₄
     rwa [pow_succ, ← ih, Units.val_mul, Int.cast_mul, mul_comm (((u m : ℤ) : R))]
 
-/-- **The signed `2`-adic Dwork congruence** (Xu–Zhu, Theorem A.5(i′)). Let `R` have fraction
-field `K`, with `2` nonzero and not a unit in `R`, and let `B⁽ⁱ⁾ : ℕ → Kˣ` satisfy:
-`B⁽ⁱ⁾(0)` is a unit of `R`; `B⁽ⁱ⁾(a + 2n) / B⁽ⁱ⁺¹⁾(n) ∈ R` for `a ∈ {0, 1}`; and the signed
-congruence `B⁽ⁱ⁾(a + 2n + m 2^{s+1}) / B⁽ⁱ⁺¹⁾(n + m 2^s) ≡ u(i,s,m) B⁽ⁱ⁾(a + 2n) / B⁽ⁱ⁺¹⁾(n)`
-modulo `2^{s+1} R`, with signs `u(i,s,m) = ±1` independent of `a, n` and equal to `1` for `s ≠ 1`.
-Then `F⁽⁰⁾(X) F⁽¹⁾_{m,s}(X²) - F⁽⁰⁾_{m,s+1}(X) F⁽¹⁾(X²)` lies in `2^s B⁽ˢ⁺¹⁾(m) R⟦X⟧`. -/
+/-- *The signed $`2`-adic Dwork congruence* (Xu–Zhu, Theorem A.5(i′)). Let {lean}`R` have fraction
+field {lean}`K`, with $`2` nonzero and not a unit in {lean}`R`, and let
+$`B^{(i)} : \mathbb{N} \to K^x` satisfy: $`B^{(i)}(0)` is a unit of {lean}`R`;
+$`B^{(i)}(a + 2n) / B^{(i+1)}(n) \in R` for $`a \in \{0, 1\}`; and the signed congruence
+$`B^{(i)}(a + 2n + m 2^{s+1}) / B^{(i+1)}(n + m 2^s) \equiv u(i,s,m) B^{(i)}(a + 2n) / B^{(i+1)}(n)`
+modulo $`2^{s+1} R`, with signs $`u(i,s,m) = \pm1` independent of $`a, n` and equal to $`1` for
+$`s \ne 1`. Then $`F^{(0)}(X) F^{(1)}_{m,s}(X^2) - F^{(0)}_{m,s+1}(X) F^{(1)}(X^2)` lies in
+$`2^s B^{(s+1)}(m) R[[X]]`. -/
 theorem signed_dwork_congruence (h2R : (2 : R) ≠ 0) (h2 : ¬IsUnit (2 : R))
     (hB : ∀ i j, B i j ≠ 0)
     (u : ℕ → ℕ → ℕ → ℤˣ) (hu : ∀ i s m, s ≠ 1 → u i s m = 1)

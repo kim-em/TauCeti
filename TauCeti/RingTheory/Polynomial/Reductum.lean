@@ -7,36 +7,42 @@ module
 
 public import Mathlib.Algebra.Polynomial.EraseLead
 public import Mathlib.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial reducta
 
-The reductum `p.reductum k` retains exactly the terms of `p` of degree strictly below `k`.
-The finite set `p.reducta` contains the reducta at every cutoff through `p.natDegree + 1`, so it
-includes both zero and `p` itself.  After any coefficient specialization, one member of this set
-maps to the specialized polynomial: take the cutoff immediately above its new degree.  This is
-the finite degree-case decomposition needed when polynomial degrees can drop under specialization.
+The reductum {forward}`Polynomial.reductum` of $`p` at cutoff $`k` retains exactly the terms of $`p`
+of degree strictly below $`k`. The finite set {forward}`Polynomial.reducta` of $`p` contains the
+reducta at every cutoff through {name}`Polynomial.natDegree` of $`p` plus one,
+$`\operatorname{natDegree}(p) + 1`, so it includes both zero and $`p` itself. After any coefficient
+specialization, one member of this set maps to the specialized polynomial: take the cutoff
+immediately above its new degree. This is the finite degree-case decomposition needed when
+polynomial degrees can drop under specialization.
 
-The reductum is `PowerSeries.trunc` applied to `p` viewed as a power series.  Reducta also agree
-with repeatedly deleting leading terms, connecting the fixed cutoffs used for specialization to
-Mathlib's `eraseLead` API.
+The reductum is {name}`PowerSeries.trunc` applied to $`p` viewed as a power series. Reducta also
+agree with repeatedly deleting leading terms, connecting the fixed cutoffs used for specialization
+to Mathlib's {name}`Polynomial.eraseLead` API.
 
 ## Main results
 
-* `Polynomial.coeff_reductum`: a reductum keeps precisely the coefficients below its cutoff.
-* `Polynomial.reductum_reductum`: nested reducta reduce to the smaller cutoff.
-* `Polynomial.derivative_reductum`: differentiation lowers the cutoff by one.
-* `Polynomial.reductum_natDegree`: the cutoff at the degree deletes the leading term.
-* `Polynomial.reducta_map`: coefficient maps carry the reducta onto the reducta of the mapped
-  polynomial, with no injectivity or degree-preservation hypothesis.
-* `Polynomial.exists_mem_reducta_map_eq`: every coefficient specialization is the image of a
-  reductum of the original polynomial.
-* `Polynomial.reducta_eq_eraseLeadOrbit`: the bounded cutoffs give exactly the finite orbit under
-  repeated deletion of leading terms.
+* {forward}`Polynomial.coeff_reductum`: a reductum keeps precisely the coefficients below its
+  cutoff.
+* {forward}`Polynomial.reductum_reductum`: nested reducta reduce to the smaller cutoff.
+* {forward}`Polynomial.derivative_reductum`: differentiation lowers the cutoff by one.
+* {forward}`Polynomial.reductum_natDegree`: the cutoff at the degree deletes the leading term.
+* {forward}`Polynomial.reducta_map`: coefficient maps carry the reducta onto the reducta of the
+  mapped polynomial, with no injectivity or degree-preservation hypothesis.
+* {forward}`Polynomial.exists_mem_reducta_map_eq`: every coefficient specialization is the image of
+  a reductum of the original polynomial.
+* {forward}`Polynomial.reducta_eq_eraseLeadOrbit`: the bounded cutoffs give exactly the finite orbit
+  under repeated deletion of leading terms.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapters 4 and 11.
 -/
 
@@ -48,11 +54,11 @@ open Polynomial
 
 variable {R S : Type*} [Semiring R] [Semiring S]
 
-/-- The part of `p` of degree strictly below `k`. -/
+/-- The part of {lean}`p` of degree strictly below {lean}`k`. -/
 noncomputable def reductum (p : R[X]) (k : ℕ) : R[X] :=
   PowerSeries.trunc k (p : PowerSeries R)
 
-/-- A reductum is the truncation of `p`, viewed as a power series, at the same cutoff. -/
+/-- A reductum is the truncation of {lean}`p`, viewed as a power series, at the same cutoff. -/
 theorem reductum_eq_trunc (p : R[X]) (k : ℕ) :
     p.reductum k = PowerSeries.trunc k (p : PowerSeries R) := by
   rw [reductum]
@@ -63,7 +69,7 @@ theorem coeff_reductum (p : R[X]) (k i : ℕ) :
     (p.reductum k).coeff i = if i < k then p.coeff i else 0 := by
   simp [reductum, PowerSeries.coeff_trunc]
 
-/-- A reductum is the sum of the monomials of `p` below its cutoff. -/
+/-- A reductum is the sum of the monomials of {lean}`p` below its cutoff. -/
 theorem reductum_eq_sum (p : R[X]) (k : ℕ) :
     p.reductum k = ∑ i ∈ Finset.range k, monomial i (p.coeff i) := by
   ext i
@@ -143,15 +149,16 @@ theorem reductum_natDegree (p : R[X]) :
   simp only [coeff_reductum, eraseLead_coeff]
   grind [coeff_eq_zero_of_natDegree_lt]
 
-/-- Below the degree of `p`, taking a reductum is unaffected by first deleting the leading term. -/
+/-- Below the degree of {lean}`p`, taking a reductum is unaffected by first deleting the leading
+term. -/
 theorem reductum_eraseLead (p : R[X]) {k : ℕ} (h : k ≤ p.natDegree) :
     p.eraseLead.reductum k = p.reductum k := by
   ext i
   simp only [coeff_reductum, eraseLead_coeff]
   grind
 
-/-- A cutoff above the degree of `p.eraseLead` but not above the degree of `p` deletes exactly
-the leading term. -/
+/-- A cutoff above the degree of {lean}`p.eraseLead` but not above the degree of {lean}`p` deletes
+exactly the leading term. -/
 theorem reductum_eq_eraseLead_of_lt_of_le {p : R[X]} {k : ℕ}
     (h₁ : p.eraseLead.natDegree < k) (h₂ : k ≤ p.natDegree) :
     p.reductum k = p.eraseLead := by
@@ -162,8 +169,8 @@ noncomputable def reducta (p : R[X]) : Finset R[X] := by
   classical
   exact (Finset.range (p.natDegree + 2)).image p.reductum
 
-/-- The members of `reducta` are exactly the reducta at arbitrary cutoffs: the cutoffs past the
-degree add nothing new. -/
+/-- The members of {name}`reducta` are exactly the reducta at arbitrary cutoffs: the cutoffs past
+the degree add nothing new. -/
 theorem mem_reducta {p q : R[X]} :
     q ∈ p.reducta ↔ ∃ k, p.reductum k = q := by
   classical
@@ -198,7 +205,7 @@ theorem reducta_zero : (0 : R[X]).reducta = {0} := by
   ext q
   simp [mem_reducta, eq_comm]
 
-/-- The reducta consist of `p` together with the reducta after deleting its leading term. -/
+/-- The reducta consist of {lean}`p` together with the reducta after deleting its leading term. -/
 theorem reducta_eq_insert_eraseLead_reducta [DecidableEq R[X]] (p : R[X]) :
     p.reducta = insert p p.eraseLead.reducta := by
   ext q
@@ -222,21 +229,21 @@ noncomputable def eraseLeadOrbit (p : R[X]) : Finset R[X] := by
   classical
   exact (Finset.range (p.support.card + 1)).image fun k ↦ (eraseLead^[k]) p
 
-/-- Membership in the `eraseLead` orbit is being one of the first `p.support.card + 1` iterates
-of `eraseLead` on `p`. -/
+/-- Membership in the {name}`eraseLead` orbit is being one of the first {lean}`p.support.card + 1`
+iterates of {name}`eraseLead` on {lean}`p`. -/
 theorem mem_eraseLeadOrbit {p q : R[X]} :
     q ∈ p.eraseLeadOrbit ↔ ∃ k ≤ p.support.card, (eraseLead^[k]) p = q := by
   classical
   simp [eraseLeadOrbit]
 
-/-- The orbit of zero under `eraseLead` is the singleton containing zero. -/
+/-- The orbit of zero under {name}`eraseLead` is the singleton containing zero. -/
 @[simp]
 theorem eraseLeadOrbit_zero :
     eraseLeadOrbit (0 : R[X]) = {0} := by
   classical
   simp [eraseLeadOrbit]
 
-/-- The `eraseLead` orbit of a polynomial is the polynomial together with the orbit of the
+/-- The {name}`eraseLead` orbit of a polynomial is the polynomial together with the orbit of the
 polynomial with its leading term deleted. -/
 theorem eraseLeadOrbit_eq_insert [DecidableEq R[X]] (p : R[X]) :
     p.eraseLeadOrbit = insert p p.eraseLead.eraseLeadOrbit := by
@@ -264,8 +271,8 @@ theorem reducta_eq_eraseLeadOrbit (p : R[X]) :
         rw [p.reducta_eq_insert_eraseLead_reducta, p.eraseLeadOrbit_eq_insert,
           ih _ hcard p.eraseLead rfl]
 
-/-- Every iterate of `eraseLead` on `p` lies in its `eraseLead` orbit, including the iterates past
-the point where the orbit reaches zero. -/
+/-- Every iterate of {name}`eraseLead` on {lean}`p` lies in its {name}`eraseLead` orbit, including
+the iterates past the point where the orbit reaches zero. -/
 theorem iterate_eraseLead_mem_eraseLeadOrbit (p : R[X]) (k : ℕ) :
     (eraseLead^[k]) p ∈ p.eraseLeadOrbit := by
   classical
@@ -284,8 +291,8 @@ theorem reducta_map [DecidableEq S[X]] (f : R →+* S) (p : R[X]) :
   simp [mem_reducta]
 
 /-- Cutting off immediately above the degree after specialization maps back to the specialized
-polynomial.  This gives an explicit member of `p.reducta` witnessing
-`exists_mem_reducta_map_eq`. -/
+polynomial.  This gives an explicit member of {lean}`p.reducta` witnessing
+{forward}`exists_mem_reducta_map_eq`. -/
 theorem map_reductum_natDegree_map_add_one (f : R →+* S) (p : R[X]) :
     (p.reductum ((p.map f).natDegree + 1)).map f = p.map f := by
   rw [← reductum_map, reductum_natDegree_add_one]

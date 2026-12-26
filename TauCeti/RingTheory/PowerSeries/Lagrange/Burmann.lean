@@ -11,42 +11,45 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrange–Bürmann formula for formal power series
 
-Let `Φ` and `T` be formal power series over a commutative ring satisfying `T = X Φ(T)`.
-The Lagrange–Bürmann formula expresses the coefficients of a composite `G(T)` through powers of
-`Φ`, even when `Φ` is a nonunit.
+Let $`\Phi` and $`T` be formal power series over a commutative ring satisfying $`T = X \Phi(T)`.
+The Lagrange–Bürmann formula expresses the coefficients of a composite $`G(T)` through powers of
+$`\Phi`, even when $`\Phi` is a nonunit.
 
 ## Main results
 
-* `PowerSeries.eq_X_mul_subst_of_subst_X_mul_inv_eq_X` derives the implicit equation
-  from a compositional inverse of `X / Φ` over a field.
-* `PowerSeries.constantCoeff_eq_zero_of_eq_X_mul_subst` and
-  `PowerSeries.hasSubst_of_eq_X_mul_subst` show that a solution `T` has zero constant coefficient
-  and admits substitution.
-* `PowerSeries.derivative_eq_of_eq_X_mul_subst` differentiates the equation:
-  `T' = Φ(T) + X Φ'(T) T'`.
-* `PowerSeries.mk_coeff_mul_pow_mul_one_sub_eq_subst_of_eq_X_mul_subst` gives the
-  generating-function identity for `G(T)`.
-* `PowerSeries.coeff_succ_subst_eq_coeff_mul_pow_sub_of_eq_X_mul_subst` gives the coefficient
-  of `Xⁿ⁺¹` in `G(T)` as `[Xⁿ⁺¹] G Φⁿ⁺¹ - [Xⁿ] G Φ' Φⁿ`.
-* `PowerSeries.coeff_subst_mul_derivative_of_eq_X_mul_subst` gives the coefficient of `Xⁿ` in
-  `G(T) T'` as `[Xⁿ] G Φⁿ⁺¹`.
-* `PowerSeries.natCast_mul_coeff_subst_eq_coeff_derivative_mul_pow_of_eq_X_mul_subst` gives
-  `n [Xⁿ] G(T) = [Xⁿ⁻¹] G' Φⁿ` for `n ≥ 1`.
-* `PowerSeries.natCast_mul_coeff_subst_eq_coeff_succ_one_add_X_mul_pow` gives
-  `n [Xⁿ] C(T) = [Xⁿ⁺¹] (1 + X C)ⁿ` for `Φ = 1 + X C`.
+* {forward}`PowerSeries.eq_X_mul_subst_of_subst_X_mul_inv_eq_X` derives the implicit equation
+  from a compositional inverse of $`X / \Phi` over a field.
+* {forward}`PowerSeries.constantCoeff_eq_zero_of_eq_X_mul_subst` and
+  {forward}`PowerSeries.hasSubst_of_eq_X_mul_subst` show that a solution $`T` has zero constant
+  coefficient and admits substitution.
+* {forward}`PowerSeries.derivative_eq_of_eq_X_mul_subst` differentiates the equation:
+  $`T' = \Phi(T) + X \Phi'(T) T'`.
+* {forward}`PowerSeries.mk_coeff_mul_pow_mul_one_sub_eq_subst_of_eq_X_mul_subst` gives the
+  generating-function identity for $`G(T)`.
+* {forward}`PowerSeries.coeff_succ_subst_eq_coeff_mul_pow_sub_of_eq_X_mul_subst` gives the
+  coefficient of $`X^{n+1}` in $`G(T)` as $`[X^{n+1}] G \Phi^{n+1} - [X^n] G \Phi' \Phi^n`.
+* {forward}`PowerSeries.coeff_subst_mul_derivative_of_eq_X_mul_subst` gives the coefficient of
+  $`X^n` in $`G(T) T'` as $`[X^n] G \Phi^{n+1}`.
+* {forward}`PowerSeries.natCast_mul_coeff_subst_eq_coeff_derivative_mul_pow_of_eq_X_mul_subst` gives
+  $`n [X^n] G(T) = [X^{n-1}] G' \Phi^n` for $`n \ge 1`.
+* {forward}`PowerSeries.natCast_mul_coeff_subst_eq_coeff_succ_one_add_X_mul_pow` gives
+  $`n [X^n] C(T) = [X^{n+1}] (1 + X C)^n` for $`\Phi = 1 + X C`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Cambridge University Press, 1999,
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, Cambridge University Press, 1999,
   Theorem 5.4.2 and Corollary 5.4.3.
 
-The specialization to `Φ = 1 + X C` is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMFMathlib/RingTheory/PowerSeries/LagrangeBurmann.lean`.
+The specialization to $`\Phi = 1 + X C` is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMFMathlib/RingTheory/PowerSeries/LagrangeBurmann.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMFMathlib/RingTheory/PowerSeries/LagrangeBurmann.lean).
 -/
 
 public section
@@ -55,7 +58,7 @@ namespace PowerSeries
 
 variable {R : Type*}
 
-/-- If `T` is a compositional inverse of `X / Φ` over a field, then `T = X Φ(T)`. -/
+/-- If {lean}`T` is a compositional inverse of $`X / \Phi` over a field, then $`T = X \Phi(T)`. -/
 theorem eq_X_mul_subst_of_subst_X_mul_inv_eq_X {K : Type*} [Field K] {Φ T : K⟦X⟧}
     (hT : T.subst (X * Φ⁻¹) = X) : T = X * Φ.subst T := by
   have hP0 : constantCoeff (X * Φ⁻¹) = 0 := by simp
@@ -109,17 +112,17 @@ end CommSemiring
 
 variable [CommRing R]
 
-/-- A solution of `T = X Φ(T)` has zero constant coefficient. -/
+/-- A solution of $`T = X \Phi(T)` has zero constant coefficient. -/
 theorem constantCoeff_eq_zero_of_eq_X_mul_subst {Φ T : R⟦X⟧}
     (hT : T = X * Φ.subst T) : constantCoeff T = 0 := by
   simpa using congrArg constantCoeff hT
 
-/-- A solution of `T = X Φ(T)` can be substituted into other power series. -/
+/-- A solution of $`T = X \Phi(T)` can be substituted into other power series. -/
 theorem hasSubst_of_eq_X_mul_subst {Φ T : R⟦X⟧}
     (hT : T = X * Φ.subst T) : HasSubst T :=
   .of_constantCoeff_zero' (constantCoeff_eq_zero_of_eq_X_mul_subst hT)
 
-/-- Differentiating `T = X Φ(T)` gives `T' = Φ(T) + X Φ'(T) T'`. -/
+/-- Differentiating $`T = X \Phi(T)` gives $`T' = \Phi(T) + X \Phi'(T) T'`. -/
 theorem derivative_eq_of_eq_X_mul_subst {Φ T : R⟦X⟧} (hT : T = X * Φ.subst T) :
     d⁄dX T = Φ.subst T + X * ((d⁄dX Φ).subst T * d⁄dX T) := by
   have h := congrArg (derivative (R := R)) hT
@@ -163,16 +166,16 @@ private theorem coefficientSeries_one_mul {Φ T : R⟦X⟧} (hT : T = X * Φ.sub
   rw [coefficientSeries_eq hT (d⁄dX Φ)] at h
   linear_combination h
 
-/-- If `T = X Φ(T)`, the series with coefficients `[Xⁿ] G Φⁿ`, multiplied by
-`1 - X Φ'(T)`, equals `G(T)`. -/
+/-- If $`T = X \Phi(T)`, the series with coefficients $`[X^n] G \Phi^n`, multiplied by
+$`1 - X \Phi'(T)`, equals $`G(T)`. -/
 theorem mk_coeff_mul_pow_mul_one_sub_eq_subst_of_eq_X_mul_subst
     {Φ T : R⟦X⟧} (hT : T = X * Φ.subst T) (G : R⟦X⟧) :
     mk (fun n => coeff n (G * Φ ^ n)) * (1 - X * (d⁄dX Φ).subst T) = G.subst T := by
   rw [← coefficientSeries, coefficientSeries_eq hT G, mul_right_comm,
     coefficientSeries_one_mul hT, one_mul]
 
-/-- If `T = X Φ(T)`, the coefficient of `Xⁿ⁺¹` in `G(T)` is the coefficient there of
-`G Φⁿ⁺¹` minus the coefficient of `Xⁿ` in `G Φ' Φⁿ`. -/
+/-- If $`T = X \Phi(T)`, the coefficient of $`X^{n+1}` in $`G(T)` is the coefficient there of
+$`G \Phi^{n+1}` minus the coefficient of $`X^n` in $`G \Phi' \Phi^n`. -/
 theorem coeff_succ_subst_eq_coeff_mul_pow_sub_of_eq_X_mul_subst
     {Φ T : R⟦X⟧} (hT : T = X * Φ.subst T) (G : R⟦X⟧) (n : ℕ) :
     coeff (n + 1) (G.subst T) =
@@ -186,9 +189,11 @@ theorem coeff_succ_subst_eq_coeff_mul_pow_sub_of_eq_X_mul_subst
   simpa only [map_sub, coeff_succ_X_mul, coefficientSeries, coeff_mk] using
     congrArg (coeff (n + 1)) h.symm
 
-/-- **Lagrange–Bürmann formula against the derivative.** If `T = X Φ(T)`, the coefficient of
-`Xⁿ` in `G(T) T'` is the coefficient of `Xⁿ` in `G Φⁿ⁺¹`. This is the formal form of the residue
-identity `res_w w⁻ⁿ⁻¹ G(T(w)) T'(w) = res_t t⁻ⁿ⁻¹ G(t) Φ(t)ⁿ⁺¹`. -/
+/-- *Lagrange–Bürmann formula against the derivative.* If $`T = X \Phi(T)`, the coefficient of
+$`X^n` in $`G(T) T'` is the coefficient of $`X^n` in $`G \Phi^{n+1}`. This is the formal form of the
+residue identity
+$`\operatorname{res}_w w^{-n-1} G(T(w)) T'(w) = \operatorname{res}_t t^{-n-1} G(t) \Phi(t)^{n+1}`.
+-/
 theorem coeff_subst_mul_derivative_of_eq_X_mul_subst {Φ T : R⟦X⟧}
     (hT : T = X * Φ.subst T) (G : R⟦X⟧) (n : ℕ) :
     coeff n (G.subst T * d⁄dX T) = coeff n (G * Φ ^ (n + 1)) := by
@@ -210,7 +215,7 @@ theorem coeff_subst_mul_derivative_of_eq_X_mul_subst {Φ T : R⟦X⟧}
       rw [mul_assoc, hD, ← hM])
   rw [hEq, coeff_mk, mul_assoc, ← pow_succ']
 
-/-- If `T = X Φ(T)`, then `n [Xⁿ] G(T) = [Xⁿ⁻¹] G' Φⁿ` for positive `n`. -/
+/-- If $`T = X \Phi(T)`, then $`n [X^n] G(T) = [X^{n-1}] G' \Phi^n` for positive {lean}`n`. -/
 theorem natCast_mul_coeff_subst_eq_coeff_derivative_mul_pow_of_eq_X_mul_subst
     {Φ T : R⟦X⟧} (hT : T = X * Φ.subst T) (G : R⟦X⟧) {n : ℕ} (hn : n ≠ 0) :
     (n : R) * coeff n (G.subst T) = coeff (n - 1) (d⁄dX G * Φ ^ n) := by
@@ -231,9 +236,9 @@ theorem natCast_mul_coeff_subst_eq_coeff_derivative_mul_pow_of_eq_X_mul_subst
   simpa only [coefficientSeries, coeff_mk, mul_assoc, coeff_succ_X_mul, Nat.cast_succ,
     mul_comm (coeff (m + 1) (G.subst T))] using hc
 
-/-- **Lagrange inversion for `Φ = 1 + X C`.** If `T = X Φ(T)`, then for `n ≥ 1`, `n` times
-the coefficient of `Xⁿ` in `C(T)` is the coefficient of `Xⁿ⁺¹` in `(1 + X C)ⁿ`. For `n = 0` both
-sides vanish. -/
+/-- *Lagrange inversion for $`\Phi = 1 + X C`.* If $`T = X \Phi(T)`, then for $`n \ge 1`, {lean}`n`
+times the coefficient of $`X^n` in $`C(T)` is the coefficient of $`X^{n+1}` in $`(1 + X C)^n`. For
+$`n = 0` both sides vanish. -/
 theorem natCast_mul_coeff_subst_eq_coeff_succ_one_add_X_mul_pow {C T : R⟦X⟧}
     (hT : T = X * (1 + X * C).subst T) (n : ℕ) :
     (n : R) * coeff n (C.subst T) = coeff (n + 1) ((1 + X * C) ^ n) := by

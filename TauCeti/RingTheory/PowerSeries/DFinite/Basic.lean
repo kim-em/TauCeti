@@ -14,85 +14,95 @@ import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # D-finite power series
 
-Let `k` be a field and `K` a commutative `k`-algebra. A formal power series `f : K⟦X⟧` is
-*D-finite* (or *holonomic*) over `k` if it satisfies a nonzero linear differential equation
+Let $`k` be a field and $`K` a commutative $`k`-algebra. A formal power series $`f : K[\![X]\!]` is
+_D-finite_ (or _holonomic_) over $`k` if it satisfies a nonzero linear differential equation
 
-  `p₀ f + p₁ f' + ⋯ + pₙ f⁽ⁿ⁾ = 0`
+  $`p_0 f + p_1 f' + \cdots + p_n f^{(n)} = 0`
 
-whose coefficients `pᵢ` are polynomials in `k[X]`, with `pₙ ≠ 0`. Here `k[X]` acts on `K⟦X⟧`
-through Mathlib's algebra structure `PowerSeries.algebraPolynomial`, so that `p • f` is the
-product of `f` with the image of `p`. Typical examples are the exponential series, polynomials,
-and, by the closure properties below, all sums and products of these. D-finite series are the
-setting of Siegel's E- and G-functions.
+whose coefficients $`p_i` are polynomials in $`k[X]`, with $`p_n \ne 0`. Here $`k[X]` acts on
+$`K[\![X]\!]` through Mathlib's algebra structure {name}`PowerSeries.algebraPolynomial`, so that
+$`p \cdot f` is the product of $`f` with the image of $`p`. Typical examples are the exponential
+series, polynomials, and, by the closure properties below, all sums and products of these. D-finite
+series are the setting of Siegel's E- and G-functions.
 
-Since `pₙ` need not be a unit, the derivatives of `f` do not in general lie in the `k[X]`-span of
-the first `n` of them. They do so up to nonzero polynomial factors: every derivative `f⁽ᵐ⁾` has a
-nonzero multiple `r • f⁽ᵐ⁾` in the `k[X]`-span of finitely many fixed series
-(`PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`). This is the polynomial form of the
-statement that the derivatives of `f` span a finite-dimensional space over the rational
-functions `k(X)`, and it is what makes D-finiteness stable under sums, products and
-differentiation: the derivatives of `f + g` and of `f * g` are, up to nonzero factors, in the span
-of the sums and products of finitely many derivatives of `f` and of `g`. Equivalently, `f` is
-D-finite exactly when its derivatives are linearly dependent over `k[X]`
-(`PowerSeries.isDFinite_iff_not_linearIndependent`).
+Since $`p_n` need not be a unit, the derivatives of $`f` do not in general lie in the $`k[X]`-span
+of the first $`n` of them. They do so up to nonzero polynomial factors: every derivative $`f^{(m)}`
+has a nonzero multiple $`r \cdot f^{(m)}` in the $`k[X]`-span of finitely many fixed series
+({forward}`PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`). This is the polynomial form of
+the statement that the derivatives of $`f` span a finite-dimensional space over the rational
+functions $`k(X)`, and it is what makes D-finiteness stable under sums, products and
+differentiation: the derivatives of $`f + g` and of $`f \cdot g` are, up to nonzero factors, in the
+span of the sums and products of finitely many derivatives of $`f` and of $`g`. Equivalently, $`f`
+is D-finite exactly when its derivatives are linearly dependent over $`k[X]`
+({forward}`PowerSeries.isDFinite_iff_not_linearIndependent`).
 
-On coefficients, D-finiteness is a polynomial recurrence: `f = ∑ aₙ Xⁿ` is D-finite over `k`
-exactly when `∑ i ≤ r, qᵢ(n) aₙ₊ᵢ = 0` for all `n`, for some polynomials `qᵢ ∈ k[X]` with
-`q_r ≠ 0`: its coefficient sequence is P-recursive (`TauCeti.IsPRecursive`,
-`PowerSeries.isDFinite_iff_isPRecursive`). Comparing coefficients of `Xⁿ⁺ᵈ` in a
-differential equation whose coefficients have degree at most `d` gives the recurrence, since
-`Xʲ f⁽ⁱ⁾` contributes `(n + d - j + i) (n + d - j + i - 1) ⋯ (n + d - j + 1) aₙ₊d₋ⱼ₊ᵢ`.
-Conversely, writing each `qᵢ(m - i)` in the basis of falling factorials
-`m (m - 1) ⋯ (m - l + 1)`, which are the multipliers of the coefficients of `Xˡ f⁽ˡ⁾`, turns the
-recurrence into a `k[X]`-combination of derivatives of `f` that is a polynomial of degree less
-than `r`; differentiating it `r` more times gives a differential equation.
+On coefficients, D-finiteness is a polynomial recurrence: $`f = \sum a_n X^n` is D-finite over $`k`
+exactly when $`\sum_{i \le r} q_i(n) a_{n+i} = 0` for all $`n`, for some polynomials $`q_i \in k[X]`
+with $`q_r \ne 0`: its coefficient sequence is P-recursive ({forward}`TauCeti.IsPRecursive`,
+{forward}`PowerSeries.isDFinite_iff_isPRecursive`). Comparing coefficients of $`X^{n+d}` in a
+differential equation whose coefficients have degree at most $`d` gives the recurrence, since
+$`X^j f^{(i)}` contributes
+$`(n + d - j + i) (n + d - j + i - 1) \cdots (n + d - j + 1) a_{n+}d_{-j+i}`. Conversely, writing
+each $`q_i(m - i)` in the basis of falling factorials $`m (m - 1) \cdots (m - l + 1)`, which are the
+multipliers of the coefficients of $`X^l f^{(l)}`, turns the recurrence into a $`k[X]`-combination
+of derivatives of $`f` that is a polynomial of degree less than $`r`; differentiating it $`r` more
+times gives a differential equation.
 
 ## Main definitions
 
-* `PowerSeries.IsDFinite k f`: the series `f` satisfies a nonzero linear differential equation
-  with coefficients in `k[X]`.
-* `TauCeti.IsPRecursive k a`: the sequence `a` satisfies a linear recurrence with coefficients in
-  `k[X]` and nonzero leading coefficient.
+* {forward}`PowerSeries.IsDFinite` $`k` $`f`: the series $`f` satisfies a nonzero linear
+  differential equation with coefficients in $`k[X]`.
+* {forward}`TauCeti.IsPRecursive` $`k` $`a`: the sequence $`a` satisfies a linear recurrence with
+  coefficients in $`k[X]` and nonzero leading coefficient.
 
 ## Main results
 
-* `PowerSeries.exists_smul_iterate_derivative_mem_span`: if `f` satisfies an equation of order
-  `r`, every derivative of `f` has a nonzero `k[X]`-multiple in the span of `f, …, f⁽ʳ⁻¹⁾`.
-* `PowerSeries.exists_equation_add_le`, `PowerSeries.exists_equation_mul_le`: the order bounds
-  `r + s` and `r s` for sums and products.
-* `PowerSeries.isDFinite_iff_not_linearIndependent`: `f` is D-finite iff its derivatives are
-  linearly dependent over `k[X]`.
-* `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`: `f` is D-finite iff nonzero
-  multiples of all its derivatives lie in a finitely generated `k[X]`-submodule.
-* `PowerSeries.isDFinite_iff_isPRecursive`: `f` is D-finite iff its coefficient sequence is
-  P-recursive, that is, satisfies a linear recurrence with coefficients in `k[X]`.
-* `PowerSeries.IsDFinite.add`, `PowerSeries.IsDFinite.mul`, `PowerSeries.IsDFinite.derivative`,
-  `PowerSeries.IsDFinite.smul`: closure under sums, products, differentiation and scalar
-  multiplication (with `neg`, `sub` and `iterate_derivative`).
-* `PowerSeries.isDFinite_derivative_iff`, `PowerSeries.IsDFinite.rescale`,
-  `PowerSeries.IsDFinite.map`, `PowerSeries.isDFinite_mk_coeff_add_iff`,
-  `PowerSeries.isDFinite_polynomial_smul_iff`, `PowerSeries.isDFinite_algebraMap_mul_iff`,
-  `PowerSeries.isDFinite_one_sub_X_mul_iff`: closure under integration, rescaling by `k`,
-  compatible ring homomorphisms, coefficient shifts, and nonzero `k[X]`-multiples (including
-  `1 - X`).
-* `PowerSeries.IsDFinite.tower_top`: D-finiteness over `k` implies D-finiteness over every field
-  `k'` between `k` and `K`.
-* `PowerSeries.isDFinite_polynomial`, `PowerSeries.isDFinite_algebraMap`,
-  `PowerSeries.isDFinite_exp`, `PowerSeries.isDFinite_mk_pow`: polynomials over `K` or over `k`,
-  the exponential series and the geometric series with ratio in `k` are D-finite.
+* {forward}`PowerSeries.exists_smul_iterate_derivative_mem_span`: if $`f` satisfies an equation of
+  order $`r`, every derivative of $`f` has a nonzero $`k[X]`-multiple in the span of
+  $`f, \ldots, f^{(r-1)}`.
+* {forward}`PowerSeries.exists_equation_add_le`, {forward}`PowerSeries.exists_equation_mul_le`: the
+  order bounds $`r + s` and $`r s` for sums and products.
+* {forward}`PowerSeries.isDFinite_iff_not_linearIndependent`: $`f` is D-finite iff its derivatives
+  are linearly dependent over $`k[X]`.
+* {forward}`PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`: $`f` is D-finite iff nonzero
+  multiples of all its derivatives lie in a finitely generated $`k[X]`-submodule.
+* {forward}`PowerSeries.isDFinite_iff_isPRecursive`: $`f` is D-finite iff its coefficient sequence
+  is P-recursive, that is, satisfies a linear recurrence with coefficients in $`k[X]`.
+* {forward}`PowerSeries.IsDFinite.add`, {forward}`PowerSeries.IsDFinite.mul`,
+  {forward}`PowerSeries.IsDFinite.derivative`, {forward}`PowerSeries.IsDFinite.smul`: closure under
+  sums, products, differentiation and scalar multiplication (with
+  {forward (full := PowerSeries.IsDFinite.neg)}`neg`,
+  {forward (full := PowerSeries.IsDFinite.sub)}`sub` and
+  {forward (full := PowerSeries.IsDFinite.iterate_derivative)}`iterate_derivative`).
+* {forward}`PowerSeries.isDFinite_derivative_iff`, {forward}`PowerSeries.IsDFinite.rescale`,
+  {forward}`PowerSeries.IsDFinite.map`, {forward}`PowerSeries.isDFinite_mk_coeff_add_iff`,
+  {forward}`PowerSeries.isDFinite_polynomial_smul_iff`,
+  {forward}`PowerSeries.isDFinite_algebraMap_mul_iff`,
+  {forward}`PowerSeries.isDFinite_one_sub_X_mul_iff`: closure under integration, rescaling by $`k`,
+  compatible ring homomorphisms, coefficient shifts, and nonzero $`k[X]`-multiples (including
+  $`1 - X`).
+* {forward}`PowerSeries.IsDFinite.tower_top`: D-finiteness over $`k` implies D-finiteness over every
+  field $`k'` between $`k` and $`K`.
+* {forward}`PowerSeries.isDFinite_polynomial`, {forward}`PowerSeries.isDFinite_algebraMap`,
+  {forward}`PowerSeries.isDFinite_exp`, {forward}`PowerSeries.isDFinite_mk_pow`: polynomials over
+  $`K` or over $`k`, the exponential series and the geometric series with ratio in $`k` are
+  D-finite.
 
 ## References
 
-* S. Melczer, *An Invitation to Analytic Combinatorics*, Springer, 2021, Proposition 2.15.
-* F. Beukers, *E-functions and G-functions*, lecture notes, Southwestern Center for Arithmetic
+* S. Melczer, _An Invitation to Analytic Combinatorics_, Springer, 2021, Proposition 2.15.
+* F. Beukers, _E-functions and G-functions_, lecture notes, Southwestern Center for Arithmetic
   Geometry, 2008, §3.1, Proposition 3.2.1.
-* R. P. Stanley, *Differentiably finite power series*, European J. Combin. **1** (1980),
+* R. P. Stanley, _Differentiably finite power series_, European J. Combin. *1* (1980),
   175–188, §2.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press, 1999,
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press, 1999,
   Proposition 6.4.3.
 -/
 
@@ -108,30 +118,31 @@ variable {k K : Type*} [Field k] [CommRing K] [Algebra k K]
 /-! ### The definition -/
 
 variable (k) in
-/-- A power series `f : K⟦X⟧` is *D-finite* (holonomic) over the field `k` if it satisfies a
-linear differential equation `∑ i ≤ n, pᵢ • f⁽ⁱ⁾ = 0` with polynomial coefficients `pᵢ ∈ k[X]`
-and nonzero leading coefficient `pₙ`. -/
+/-- A power series {lean}`f : K⟦X⟧` is _D-finite_ (holonomic) over the field {lean}`k` if it
+satisfies a linear differential equation $`\sum_{i \le n} p_i \cdot f^{(i)} = 0` with polynomial
+coefficients $`p_i \in k[X]` and nonzero leading coefficient $`p_n`. -/
 def IsDFinite (f : K⟦X⟧) : Prop :=
   ∃ (n : ℕ) (p : Fin (n + 1) → k[X]), p (Fin.last n) ≠ 0 ∧
     ∑ i, p i • (d⁄dX)^[i] f = 0
 
-/-- Unfolding `IsDFinite`: a series is D-finite exactly when it satisfies a linear differential
-equation with coefficients in `k[X]` and nonzero leading coefficient. -/
+/-- Unfolding {name}`IsDFinite`: a series is D-finite exactly when it satisfies a linear
+differential equation with coefficients in $`k[X]` and nonzero leading coefficient. -/
 theorem isDFinite_def {f : K⟦X⟧} :
     IsDFinite k f ↔ ∃ (n : ℕ) (p : Fin (n + 1) → k[X]), p (Fin.last n) ≠ 0 ∧
       ∑ i, p i • (d⁄dX)^[i] f = 0 :=
   Iff.rfl
 
-/-- A power series is D-finite over `k` exactly when its derivatives are linearly dependent over
-`k[X]`. -/
+/-- A power series is D-finite over {lean}`k` exactly when its derivatives are linearly dependent
+over $`k[X]`. -/
 theorem isDFinite_iff_not_linearIndependent {f : K⟦X⟧} :
     IsDFinite k f ↔ ¬LinearIndependent k[X] (fun i : ℕ ↦ (d⁄dX)^[i] f) :=
   (TauCeti.not_linearIndependent_iff_exists_last_ne_zero (v := fun i ↦ (d⁄dX)^[i] f)).symm
 
 /-! ### Finite rank of the module of derivatives -/
 
-/-- If `f` satisfies an equation `∑ i ≤ r, pᵢ • f⁽ⁱ⁾ = 0` with `p_r ≠ 0`, then every derivative of
-`f` has a nonzero `k[X]`-multiple in the `k[X]`-span of `f, f′, …, f⁽ʳ⁻¹⁾`. -/
+/-- If {lean}`f` satisfies an equation $`\sum_{i \le r} p_i \cdot f^{(i)} = 0` with $`p_r \ne 0`,
+then every derivative of {lean}`f` has a nonzero $`k[X]`-multiple in the $`k[X]`-span of
+$`f, f', \ldots, f^{(r-1)}`. -/
 theorem exists_smul_iterate_derivative_mem_span {f : K⟦X⟧} {r : ℕ} {p : Fin (r + 1) → k[X]}
     (hp : p (Fin.last r) ≠ 0) (hpf : ∑ i, p i • (d⁄dX)^[i] f = 0) (m : ℕ) :
     ∃ a : k[X], a ≠ 0 ∧ a • (d⁄dX)^[m] f ∈
@@ -171,9 +182,9 @@ theorem exists_smul_iterate_derivative_mem_span {f : K⟦X⟧} {r : ℕ} {p : Fi
     rw [Function.iterate_succ_apply']
     exact smul_derivative_mem hS ha
 
-/-- **Finite rank characterization of D-finiteness.** A power series `f` is D-finite over `k`
-exactly when there is a finite set `s` of series such that every derivative of `f` has a nonzero
-`k[X]`-multiple in the `k[X]`-span of `s`. -/
+/-- *Finite rank characterization of D-finiteness.* A power series {lean}`f` is D-finite over
+{lean}`k` exactly when there is a finite set $`s` of series such that every derivative of {lean}`f`
+has a nonzero $`k[X]`-multiple in the $`k[X]`-span of $`s`. -/
 theorem isDFinite_iff_exists_smul_iterate_mem_span {f : K⟦X⟧} :
     IsDFinite k f ↔ ∃ s : Finset K⟦X⟧, ∀ m, ∃ r : k[X], r ≠ 0 ∧
       r • (d⁄dX)^[m] f ∈ Submodule.span k[X] (s : Set K⟦X⟧) := by
@@ -188,8 +199,8 @@ theorem isDFinite_iff_exists_smul_iterate_mem_span {f : K⟦X⟧} :
 
 /-! ### Closure properties -/
 
-/-- For an equation of order `r`, at most `r` series suffice to span the derivatives up to any
-given order after multiplying them by a common nonzero polynomial depending on that order. -/
+/-- For an equation of order {lean}`r`, at most {lean}`r` series suffice to span the derivatives up
+to any given order after multiplying them by a common nonzero polynomial depending on that order. -/
 theorem exists_smul_forall_iterate_derivative_mem_span {f : K⟦X⟧} {r : ℕ}
     {p : Fin (r + 1) → k[X]} (hp : p (Fin.last r) ≠ 0) (hpf : ∑ i, p i • (d⁄dX)^[i] f = 0) :
     ∃ A : Finset K⟦X⟧, A.card ≤ r ∧ ∀ N : ℕ, ∃ a : k[X], a ≠ 0 ∧
@@ -202,8 +213,8 @@ theorem exists_smul_forall_iterate_derivative_mem_span {f : K⟦X⟧} {r : ℕ}
     (Finset.range (N + 1)) fun i _ ↦ exists_smul_iterate_derivative_mem_span hp hpf i
   exact ⟨a, ha, fun i hi ↦ by simpa using h i (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))⟩
 
-/-- **Order of a sum** (Melczer, Proposition 2.15(2)): if `f` and `g` satisfy equations of orders
-`r` and `s`, then `f + g` satisfies an equation of order at most `r + s`. -/
+/-- *Order of a sum* (Melczer, Proposition 2.15(2)): if {lean}`f` and {lean}`g` satisfy equations of
+orders {lean}`r` and {lean}`s`, then $`f + g` satisfies an equation of order at most $`r + s`. -/
 theorem exists_equation_add_le {f g : K⟦X⟧} {r s : ℕ} {p : Fin (r + 1) → k[X]}
     {q : Fin (s + 1) → k[X]} (hp : p (Fin.last r) ≠ 0) (hpf : ∑ i, p i • (d⁄dX)^[i] f = 0)
     (hq : q (Fin.last s) ≠ 0) (hqg : ∑ j, q j • (d⁄dX)^[j] g = 0) :
@@ -229,8 +240,9 @@ theorem exists_equation_add_le {f g : K⟦X⟧} {r s : ℕ} {p : Fin (r + 1) →
   have hcard : (A ∪ B).card ≤ r + s := (Finset.card_union_le A B).trans (add_le_add hAc hBc)
   exact ⟨n, hn.trans hcard, c, hc, hsum⟩
 
-/-- **Order of a product** (Melczer, Proposition 2.15(1)): if `f` and `g` satisfy equations of
-orders `r` and `s`, then `f g` satisfies an equation of order at most `r s`. -/
+/-- *Order of a product* (Melczer, Proposition 2.15(1)): if {lean}`f` and {lean}`g` satisfy
+equations of orders {lean}`r` and {lean}`s`, then {lean}`f * g` satisfies an equation of order at
+most $`r s`. -/
 theorem exists_equation_mul_le {f g : K⟦X⟧} {r s : ℕ} {p : Fin (r + 1) → k[X]}
     {q : Fin (s + 1) → k[X]} (hp : p (Fin.last r) ≠ 0) (hpf : ∑ i, p i • (d⁄dX)^[i] f = 0)
     (hq : q (Fin.last s) ≠ 0) (hqg : ∑ j, q j • (d⁄dX)^[j] g = 0) :
@@ -297,8 +309,8 @@ protected theorem mul (hf : IsDFinite k f) (hg : IsDFinite k g) : IsDFinite k (f
   obtain ⟨n, _, c, hc, h⟩ := exists_equation_mul_le hp hpf hq hqg
   exact ⟨n, c, hc, h⟩
 
-/-- D-finiteness over `k` implies D-finiteness over any field `k'` between `k` and `K`, that is,
-with compatible algebra maps `k → k' → K`. -/
+/-- D-finiteness over {lean}`k` implies D-finiteness over any field {lean}`k'` between {lean}`k` and
+{lean}`K`, that is, with compatible algebra maps $`k \to k' \to K`. -/
 theorem tower_top {k' : Type*} [Field k'] [Algebra k k'] [Algebra k' K]
     [IsScalarTower k k' K] (hf : IsDFinite k f) : IsDFinite k' f := by
   obtain ⟨n, p, hp, h⟩ := hf
@@ -308,7 +320,7 @@ theorem tower_top {k' : Type*} [Field k'] [Algebra k k'] [Algebra k' K]
 
 end IsDFinite
 
-/-- Formal differentiation preserves and reflects D-finiteness over `k`. -/
+/-- Formal differentiation preserves and reflects D-finiteness over {lean}`k`. -/
 @[simp]
 theorem isDFinite_derivative_iff {f : K⟦X⟧} :
     IsDFinite k (d⁄dX f) ↔ IsDFinite k f := by
@@ -322,8 +334,8 @@ theorem isDFinite_derivative_iff {f : K⟦X⟧} :
 /-! ### Examples -/
 
 variable (k) in
-/-- Every polynomial over `K` is D-finite over `k`: its derivative of order one more than its
-degree vanishes. -/
+/-- Every polynomial over {lean}`K` is D-finite over {lean}`k`: its derivative of order one more
+than its degree vanishes. -/
 @[simp]
 theorem isDFinite_polynomial (p : K[X]) : IsDFinite k (p : K⟦X⟧) := by
   classical
@@ -332,7 +344,7 @@ theorem isDFinite_polynomial (p : K[X]) : IsDFinite k (p : K⟦X⟧) := by
     Fin.val_last, iterate_derivative_coe,
     Polynomial.iterate_derivative_eq_zero (Nat.lt_succ_self _), Polynomial.coe_zero]
 
-/-- The image of a polynomial over `k` is D-finite over `k`. -/
+/-- The image of a polynomial over {lean}`k` is D-finite over {lean}`k`. -/
 @[simp]
 theorem isDFinite_algebraMap (p : k[X]) : IsDFinite k (algebraMap k[X] K⟦X⟧ p) := by
   rw [algebraMap_apply', ← Polynomial.polynomial_map_coe]
@@ -343,18 +355,18 @@ theorem isDFinite_algebraMap (p : k[X]) : IsDFinite k (algebraMap k[X] K⟦X⟧ 
 theorem isDFinite_zero : IsDFinite k (0 : K⟦X⟧) := by
   simpa using isDFinite_algebraMap (k := k) (K := K) 0
 
-/-- The constant series `1` is D-finite. -/
+/-- The constant series $`1` is D-finite. -/
 @[simp]
 theorem isDFinite_one : IsDFinite k (1 : K⟦X⟧) := by
   simpa using isDFinite_algebraMap (k := k) (K := K) 1
 
-/-- The exponential series satisfies the differential equation `f' - f = 0`, with coefficients
-`![-1, 1]` in `k[X]`. -/
+/-- The exponential series satisfies the differential equation $`f' - f = 0`, with coefficients
+{lean}`![-1, 1]` in $`k[X]`. -/
 theorem sum_smul_iterate_derivative_exp [Algebra ℚ K] :
     ∑ i, (![-1, 1] : Fin 2 → k[X]) i • (d⁄dX)^[i] (exp K) = 0 := by
   simp [Fin.sum_univ_two, derivative_exp]
 
-/-- The exponential series is D-finite over every field `k`: it satisfies `f' - f = 0`. -/
+/-- The exponential series is D-finite over every field {lean}`k`: it satisfies $`f' - f = 0`. -/
 @[simp]
 theorem isDFinite_exp [Algebra ℚ K] : IsDFinite k (exp K) :=
   ⟨1, ![-1, 1], by simp, sum_smul_iterate_derivative_exp⟩
@@ -366,7 +378,7 @@ section Recurrence
 variable {f : K⟦X⟧}
 
 variable (k) in
-/-- The `k[X]`-span of the first `m` derivatives `f, f', …, f⁽ᵐ⁻¹⁾` of `f`. -/
+/-- The $`k[X]`-span of the first {lean}`m` derivatives $`f, f', \ldots, f^{(m-1)}` of {lean}`f`. -/
 private noncomputable abbrev derivSpan (f : K⟦X⟧) (m : ℕ) : Submodule k[X] K⟦X⟧ :=
   Submodule.span k[X] (Set.range fun l : Fin m ↦ (d⁄dX)^[l] f)
 
@@ -391,8 +403,8 @@ private theorem derivative_mem_derivSpan {m : ℕ} {y : K⟦X⟧} (hy : y ∈ de
     exact Submodule.add_mem _ (Submodule.smul_mem _ _ (derivSpan_mono (Nat.le_succ m) hy'))
       (Submodule.smul_mem _ _ hy)
 
-/-- If `y` agrees with `b • f⁽ᵐ⁾` modulo the lower derivatives, then `y⁽ʳ⁾` agrees with
-`b • f⁽ᵐ⁺ʳ⁾` modulo the lower derivatives. -/
+/-- If {lean}`y` agrees with $`b \cdot f^{(m)}` modulo the lower derivatives, then $`y^{(r)}` agrees
+with $`b \cdot f^{(m+r)}` modulo the lower derivatives. -/
 private theorem iterate_derivative_sub_smul_mem {b : k[X]} {m : ℕ} {y : K⟦X⟧}
     (hy : y - b • (d⁄dX)^[m] f ∈ derivSpan k f m) (r : ℕ) :
     (d⁄dX)^[r] y - b • (d⁄dX)^[m + r] f ∈ derivSpan k f (m + r) := by
@@ -409,8 +421,8 @@ private theorem iterate_derivative_sub_smul_mem {b : k[X]} {m : ℕ} {y : K⟦X�
     exact Submodule.add_mem _ (derivative_mem_derivSpan ih)
       (Submodule.smul_mem _ _ (iterate_mem_derivSpan (Nat.lt_succ_self _)))
 
-/-- If a series `y` with vanishing `r`-th derivative is `b • f⁽ᵐ⁾` with `b ≠ 0` modulo the lower
-derivatives of `f`, then `f` is D-finite. -/
+/-- If a series {lean}`y` with vanishing {lean}`r`-th derivative is $`b \cdot f^{(m)}` with
+$`b \ne 0` modulo the lower derivatives of {lean}`f`, then {lean}`f` is D-finite. -/
 private theorem isDFinite_of_sub_smul_mem {b : k[X]} (hb : b ≠ 0) {m r : ℕ} {y : K⟦X⟧}
     (hy : y - b • (d⁄dX)^[m] f ∈ derivSpan k f m) (hr : (d⁄dX)^[r] y = 0) :
     IsDFinite k f := by
@@ -421,9 +433,10 @@ private theorem isDFinite_of_sub_smul_mem {b : k[X]} (hb : b ≠ 0) {m r : ℕ} 
   rw [Fin.sum_univ_castSucc]
   simp [hc]
 
-/-- **Falling factorial expansion.** If `P` has degree at most `e`, the series `∑ₘ P(m) aₘ Xᵐ`,
-where `f = ∑ₘ aₘ Xᵐ`, is a `k[X]`-combination of `f, f', …, f⁽ᵉ⁾` whose coefficient on `f⁽ᵉ⁾` is
-`P.coeff e • Xᵉ`. -/
+/-- *Falling factorial expansion.* If {lean}`P` has degree at most {lean}`e`, the series
+$`\sum_m P(m) a_m X^m`, where $`f = \sum_m a_m X^m`, is a $`k[X]`-combination of
+$`f, f', \ldots, f^{(e)}` whose coefficient on $`f^{(e)}` is
+$`\operatorname{coeff}(P, e) \cdot X^e`. -/
 private theorem exists_coeff_eq_eval_smul (f : K⟦X⟧) {e : ℕ} {P : k[X]} (hP : P.natDegree ≤ e) :
     ∃ G : K⟦X⟧, (∀ M : ℕ, coeff M G = P.eval (M : k) • coeff M f) ∧
       G - (Polynomial.C (P.coeff e) * Polynomial.X ^ e) • (d⁄dX)^[e] f ∈ derivSpan k f e := by
@@ -461,9 +474,9 @@ private theorem exists_coeff_eq_eval_smul (f : K⟦X⟧) {e : ℕ} {P : k[X]} (h
           (iterate_mem_derivSpan (f := f) (Nat.lt_succ_self e)))
       rwa [sub_add_cancel] at hmem
 
-/-- If the series `G t` have coefficients `q t (M - t) • aₘ`, where the `q t` give a recurrence for
-the coefficients `aₘ` of `f`, then `∑ t, Xʳ⁻ᵗ • G t` has no coefficients of index `r` or more, so
-its `r`-th derivative vanishes. -/
+/-- If the series $`G(t)` have coefficients $`q t (M - t) \cdot a_m`, where the $`q(t)` give a
+recurrence for the coefficients $`a_m` of {lean}`f`, then $`\sum_t X^{r-t} \cdot G(t)` has no
+coefficients of index {lean}`r` or more, so its {lean}`r`-th derivative vanishes. -/
 private theorem iterate_derivative_sum_X_pow_smul_eq_zero {r : ℕ} {q : Fin (r + 1) → k[X]}
     (h : ∀ n : ℕ, ∑ i, (q i).eval (n : k) • coeff (n + i) f = 0) {G : Fin (r + 1) → K⟦X⟧}
     (hG : ∀ t M, coeff M (G t) = (Polynomial.taylor (-(t : k)) (q t)).eval (M : k) • coeff M f) :
@@ -528,8 +541,8 @@ private theorem isDFinite_of_recurrence {r : ℕ} {q : Fin (r + 1) → k[X]}
     exact Submodule.sum_mem _ fun t _ ↦ Submodule.smul_mem _ _ (hGmem t)
   · exact iterate_derivative_sum_X_pow_smul_eq_zero h hG
 
-/-- For `p` of degree at most `d`, the coefficient of `Xᴺ⁺ᵈ` in `p • f⁽ⁱ⁾` is a combination of the
-coefficients `a_{N + d - j + i}`, `j ≤ d`, of `f`. -/
+/-- For {lean}`p` of degree at most {lean}`d`, the coefficient of $`X^{N+d}` in $`p \cdot f^{(i)}`
+is a combination of the coefficients $`a_{N + d - j + i}`, $`j \le d`, of {lean}`f`. -/
 private theorem coeff_add_smul_iterate_derivative (f : K⟦X⟧) {p : k[X]} {d : ℕ}
     (hp : p.natDegree ≤ d) (i N : ℕ) :
     coeff (N + d) (p • (d⁄dX)^[i] f) = ∑ j : Fin (d + 1),
@@ -544,20 +557,22 @@ private theorem coeff_add_smul_iterate_derivative (f : K⟦X⟧) {p : k[X]} {d :
   rw [coeff_iterate_derivative_eq_descFactorial, show N + d - j + i = N + (d - j + i) by omega,
     mul_smul, Algebra.smul_def (A := K) ((N + (d - j + i)).descFactorial i : k), map_natCast]
 
-/-- In a differential equation `∑ i ≤ n, pᵢ • f⁽ⁱ⁾ = 0` whose coefficients have degree at most `d`,
-the term `pᵢⱼ Xʲ f⁽ⁱ⁾` contributes to the coefficient recurrence at the shift `d - j + i`. -/
+/-- In a differential equation $`\sum_{i \le n} p_i \cdot f^{(i)} = 0` whose coefficients have
+degree at most {lean}`d`, the term $`p_{ij} X^j f^{(i)}` contributes to the coefficient recurrence
+at the shift $`d - j + i`. -/
 private def recurrenceShift (n d : ℕ) (x : Fin (n + 1) × Fin (d + 1)) : Fin (d + n + 1) :=
   ⟨d - x.2 + x.1, by omega⟩
 
-/-- The polynomial coefficient at shift `t` of the coefficient recurrence attached to the
-differential equation `∑ i ≤ n, pᵢ • f⁽ⁱ⁾ = 0`, when every `pᵢ` has degree at most `d`. -/
+/-- The polynomial coefficient at shift {lean}`t` of the coefficient recurrence attached to the
+differential equation $`\sum_{i \le n} p_i \cdot f^{(i)} = 0`, when every $`p_i` has degree at most
+{lean}`d`. -/
 private noncomputable def recurrencePoly {n : ℕ} (p : Fin (n + 1) → k[X]) (d : ℕ)
     (t : Fin (d + n + 1)) : k[X] :=
   ∑ x with recurrenceShift n d x = t,
     Polynomial.C ((p x.1).coeff x.2) * Polynomial.taylor (t : k) (descPochhammer k x.1)
 
 /-- The recurrence attached to a differential equation with nonzero leading coefficient is
-nontrivial: the leading coefficient of `pₙ` is the coefficient of degree `n` of one of its
+nontrivial: the leading coefficient of $`p_n` is the coefficient of degree {lean}`n` of one of its
 polynomials. -/
 private theorem recurrencePoly_ne_zero {n d : ℕ} {p : Fin (n + 1) → k[X]}
     (hp : p (Fin.last n) ≠ 0) (hle : (p (Fin.last n)).natDegree ≤ d) :
@@ -591,8 +606,8 @@ private theorem recurrencePoly_ne_zero {n d : ℕ} {p : Fin (n + 1) → k[X]}
       exact lt_of_le_of_ne (Nat.lt_succ_iff.mp x.1.isLt) (fun h ↦ hx1 (Fin.ext h))
   · simp
 
-/-- The left side of the recurrence attached to `∑ i ≤ n, pᵢ • f⁽ⁱ⁾` at `N` is the coefficient of
-`Xᴺ⁺ᵈ` in that sum. -/
+/-- The left side of the recurrence attached to $`\sum_{i \le n} p_i \cdot f^{(i)}` at {lean}`N` is
+the coefficient of $`X^{N+d}` in that sum. -/
 private theorem sum_eval_recurrencePoly_smul {n d : ℕ} {p : Fin (n + 1) → k[X]}
     (hle : ∀ i, (p i).natDegree ≤ d) (N : ℕ) :
     ∑ t, (recurrencePoly p d t).eval (N : k) • coeff (N + t) f =
@@ -630,22 +645,23 @@ private theorem exists_recurrence_of_isDFinite (hf : IsDFinite k f) :
   rw [sum_eval_recurrencePoly_smul hle, h, map_zero]
 
 variable (k) in
-/-- A sequence `a : ℕ → K` is P-recursive over `k` if `∑ i ≤ r, qᵢ(n) a(n + i) = 0` for every `n`,
-with `qᵢ ∈ k[X]` and `q_r ≠ 0`, the polynomials evaluated at `(n : k)`. -/
+/-- A sequence $`a : \mathbb{N} \to K` is P-recursive over {lean}`k` if
+$`\sum_{i \le r} q_i(n) a(n + i) = 0` for every $`n`, with $`q_i \in k[X]` and $`q_r \ne 0`, the
+polynomials evaluated at $`(n : k)`. -/
 def _root_.TauCeti.IsPRecursive (a : ℕ → K) : Prop :=
   ∃ (r : ℕ) (q : Fin (r + 1) → k[X]), q (Fin.last r) ≠ 0 ∧
     ∀ n : ℕ, ∑ i, (q i).eval (n : k) • a (n + i) = 0
 
-/-- The defining property of `TauCeti.IsPRecursive`. -/
+/-- The defining property of {name}`TauCeti.IsPRecursive`. -/
 theorem _root_.TauCeti.isPRecursive_iff {a : ℕ → K} :
     TauCeti.IsPRecursive k a ↔ ∃ (r : ℕ) (q : Fin (r + 1) → k[X]), q (Fin.last r) ≠ 0 ∧
       ∀ n : ℕ, ∑ i, (q i).eval (n : k) • a (n + i) = 0 :=
   Iff.rfl
 
-/-- **D-finite series are P-recursive.** A power series `f = ∑ aₙ Xⁿ` is D-finite over `k` exactly
-when its coefficient sequence is P-recursive over `k`: it satisfies a linear recurrence
-`∑ i ≤ r, qᵢ(n) aₙ₊ᵢ = 0` for every `n`, with polynomial coefficients `qᵢ ∈ k[X]` and nonzero
-leading coefficient `q_r`. -/
+/-- *D-finite series are P-recursive.* A power series $`f = \sum a_n X^n` is D-finite over {lean}`k`
+exactly when its coefficient sequence is P-recursive over {lean}`k`: it satisfies a linear
+recurrence $`\sum_{i \le r} q_i(n) a_{n+i} = 0` for every $`n`, with polynomial coefficients
+$`q_i \in k[X]` and nonzero leading coefficient $`q_r`. -/
 theorem isDFinite_iff_isPRecursive :
     IsDFinite k f ↔ TauCeti.IsPRecursive k (fun n ↦ coeff n f) := by
   refine ⟨fun hf ↦ ?_, fun ⟨_, _, hq, h⟩ ↦ isDFinite_of_recurrence hq h⟩
@@ -658,8 +674,8 @@ theorem isDFinite_iff_isPRecursive :
 end Recurrence
 
 variable (k) in
-/-- The geometric series `∑ aⁿ Xⁿ` with ratio `a ∈ k` is D-finite over `k`: its coefficients
-satisfy the recurrence `aₙ₊₁ - a aₙ = 0`. -/
+/-- The geometric series $`\sum a^n X^n` with ratio $`a \in k` is D-finite over {lean}`k`: its
+coefficients satisfy the recurrence $`a_{n+1} - a a_n = 0`. -/
 @[simp]
 theorem isDFinite_mk_pow (a : k) : IsDFinite k (mk fun n ↦ algebraMap k K a ^ n) :=
   isDFinite_iff_isPRecursive.mpr ⟨1, ![Polynomial.C (-a), 1], by simp, fun n ↦ by
@@ -669,7 +685,7 @@ theorem isDFinite_mk_pow (a : k) : IsDFinite k (mk fun n ↦ algebraMap k K a ^ 
       Polynomial.eval_one, map_one, Nat.mod_succ, pow_succ, one_mul]
     ring⟩
 
-/-- Scalar multiplication by any element of `K` preserves D-finiteness over `k`. -/
+/-- Scalar multiplication by any element of {lean}`K` preserves D-finiteness over {lean}`k`. -/
 protected theorem IsDFinite.smul {f : K⟦X⟧} (hf : IsDFinite k f) (c : K) :
     IsDFinite k (c • f) := by
   have h : c • f = (Polynomial.C c : K⟦X⟧) * f := by
@@ -678,7 +694,7 @@ protected theorem IsDFinite.smul {f : K⟦X⟧} (hf : IsDFinite k f) (c : K) :
   rw [h]
   exact (isDFinite_polynomial k (Polynomial.C c)).mul hf
 
-/-- Dropping the constant term and dividing by `X` preserves and reflects D-finiteness. -/
+/-- Dropping the constant term and dividing by {name}`X` preserves and reflects D-finiteness. -/
 @[simp]
 theorem isDFinite_mk_coeff_add_one_iff {f : K⟦X⟧} :
     IsDFinite k (mk fun n ↦ coeff (n + 1) f) ↔ IsDFinite k f := by
@@ -696,7 +712,7 @@ theorem isDFinite_mk_coeff_add_one_iff {f : K⟦X⟧} :
     rw [Polynomial.taylor_eval, coeff_mk, Nat.cast_add, Nat.cast_one, add_comm (n : k) 1]
     exact congrArg (fun m ↦ _ • coeff m f) (by omega)
 
-/-- Shifting the coefficient sequence by `m` preserves and reflects D-finiteness. -/
+/-- Shifting the coefficient sequence by {lean}`m` preserves and reflects D-finiteness. -/
 @[simp]
 theorem isDFinite_mk_coeff_add_iff {f : K⟦X⟧} (m : ℕ) :
     IsDFinite k (mk fun n ↦ coeff (n + m) f) ↔ IsDFinite k f := by
@@ -711,12 +727,12 @@ theorem isDFinite_mk_coeff_add_iff {f : K⟦X⟧} (m : ℕ) :
       simp [Nat.add_assoc, Nat.add_comm 1 m]
     rw [hsucc, isDFinite_mk_coeff_add_one_iff, ih]
 
-/-- Shifting the coefficient sequence of a D-finite series by `m` gives a D-finite series. -/
+/-- Shifting the coefficient sequence of a D-finite series by {lean}`m` gives a D-finite series. -/
 protected theorem IsDFinite.mk_coeff_add {f : K⟦X⟧} (hf : IsDFinite k f) (m : ℕ) :
     IsDFinite k (mk fun n ↦ coeff (n + m) f) :=
   (isDFinite_mk_coeff_add_iff m).mpr hf
 
-/-- Rescaling the variable by an element `c ∈ k` preserves D-finiteness over `k`. -/
+/-- Rescaling the variable by an element $`c \in k` preserves D-finiteness over {lean}`k`. -/
 protected theorem IsDFinite.rescale {f : K⟦X⟧} (hf : IsDFinite k f) (c : k) :
     IsDFinite k (rescale (algebraMap k K c) f) := by
   obtain ⟨r, q, hq, h⟩ := isDFinite_iff_isPRecursive.mp hf
@@ -736,8 +752,8 @@ protected theorem IsDFinite.rescale {f : K⟦X⟧} (hf : IsDFinite k f) (c : k) 
           rw [← Finset.smul_sum]
       _ = 0 := by rw [h n, smul_zero]
 
-/-- Applying a ring homomorphism `σ : K →+* K'` compatible with `σ₀ : k →+* k'` preserves
-D-finiteness. -/
+/-- Applying a ring homomorphism {lean}`σ : K →+* K'` compatible with {lean}`σ₀ : k →+* k'`
+preserves D-finiteness. -/
 protected theorem IsDFinite.map {k' K' : Type*} [Field k'] [CommRing K'] [Algebra k' K']
     {f : K⟦X⟧} (hf : IsDFinite k f) (σ₀ : k →+* k') (σ : K →+* K')
     (hσ : ∀ x, σ (algebraMap k K x) = algebraMap k' K' (σ₀ x)) :
@@ -755,8 +771,8 @@ protected theorem IsDFinite.map {k' K' : Type*} [Field k'] [CommRing K'] [Algebr
   rw [Polynomial.eval_map, ← _root_.map_natCast σ₀ n, heval, coeff_map, Algebra.smul_def,
     Algebra.smul_def, _root_.map_mul, hσ]
 
-/-- Scalar multiplication by a nonzero polynomial `p ∈ k[X]` preserves and reflects D-finiteness
-over `k`. -/
+/-- Scalar multiplication by a nonzero polynomial $`p \in k[X]` preserves and reflects D-finiteness
+over {lean}`k`. -/
 theorem isDFinite_polynomial_smul_iff {p : k[X]} (hp : p ≠ 0) {f : K⟦X⟧} :
     IsDFinite k (p • f) ↔ IsDFinite k f := by
   refine ⟨fun ⟨n, q, hq, h⟩ ↦ ?_, fun hf ↦ ?_⟩
@@ -780,14 +796,14 @@ theorem isDFinite_polynomial_smul_iff {p : k[X]} (hp : p ≠ 0) {f : K⟦X⟧} :
   · rw [Algebra.smul_def]
     exact (isDFinite_algebraMap p).mul hf
 
-/-- Multiplying by the image of a nonzero polynomial `p ∈ k[X]` preserves and reflects
-D-finiteness over `k`. -/
+/-- Multiplying by the image of a nonzero polynomial $`p \in k[X]` preserves and reflects
+D-finiteness over {lean}`k`. -/
 theorem isDFinite_algebraMap_mul_iff {p : k[X]} (hp : p ≠ 0) {f : K⟦X⟧} :
     IsDFinite k (algebraMap k[X] K⟦X⟧ p * f) ↔ IsDFinite k f := by
   rw [← Algebra.smul_def]
   exact isDFinite_polynomial_smul_iff hp
 
-/-- Multiplying by `1 - X` preserves and reflects D-finiteness over `k`. -/
+/-- Multiplying by $`1 - X` preserves and reflects D-finiteness over {lean}`k`. -/
 @[simp]
 theorem isDFinite_one_sub_X_mul_iff {f : K⟦X⟧} :
     IsDFinite k ((1 - X) * f) ↔ IsDFinite k f := by

@@ -9,19 +9,23 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import TauCeti.RingTheory.PolynomialLaw.Determinant
 public import TauCeti.RingTheory.PolynomialLaw.Kernel
 
+set_option doc.verso true
+
 /-!
 # The kernel of the determinant of a triangular representation
 
-Let `ρ : R →ₐ[A] Matrix n n A` be a matrix representation with upper-triangular image, for a
-linear order on `n`. If `ρ x` is zero on the diagonal, then `x` lies in the kernel of the
-determinant law `det ∘ ρ` (`TauCeti.Determinant.mem_ker_algHomDet_of_isUpperTriangular`). In
-particular the determinant on the upper-triangular matrices kills the strictly upper-triangular
-ones, so it is not faithful when `card n ≥ 2` and `A` is nontrivial.
+Let $`\rho \colon R \to M_n(A)` be an $`A`-algebra homomorphism into the matrices indexed by
+$`n` (a matrix representation) with upper-triangular image, for a linear order on $`n`. If
+$`\rho(x)` is zero on the diagonal, then $`x` lies in the kernel of the determinant law
+$`\det \circ \rho`
+({forward}`TauCeti.Determinant.mem_ker_algHomDet_of_isUpperTriangular`). In particular the
+determinant on the upper-triangular matrices kills the strictly upper-triangular ones, so it is
+not faithful when $`\operatorname{card}(n) \geq 2` and $`A` is nontrivial.
 
 ## Main declarations
 
-* `TauCeti.Determinant.mem_ker_algHomDet_of_isUpperTriangular`: an element whose image is zero on
-  the diagonal lies in the kernel of `det ∘ ρ`.
+* {forward}`TauCeti.Determinant.mem_ker_algHomDet_of_isUpperTriangular`: an element whose image
+  is zero on the diagonal lies in the kernel of $`\det \circ \rho`.
 
 ## References
 
@@ -42,10 +46,11 @@ namespace TauCeti.Determinant
 variable {A : Type u} [CommRing A] {R : Type*} [Semiring R] [Algebra A R] {n : Type*} [Fintype n]
   [DecidableEq n] [LinearOrder n]
 
-/-- **Elements with zero diagonal lie in the determinant kernel.** If `ρ` has upper-triangular
-image and `ρ x` is zero on the diagonal, then `x` lies in the kernel of the determinant law
-`det ∘ ρ`: for every commutative `A`-algebra `S`, every `b : S` and every `m : S ⊗[A] R`, the
-determinant of `ρ` extended to `S` takes the same value at `b ⊗ x + m` as at `m`. -/
+/-- *Elements with zero diagonal lie in the determinant kernel.* If {lean}`ρ` has upper-triangular
+image and {lean}`ρ x` is zero on the diagonal, then {lean}`x` lies in the kernel of the determinant
+law $`\det \circ \rho`: for every commutative {lean}`A`-algebra {lean}`S`, every $`b : S` and every
+$`m : S \otimes_{A} R`, the determinant of {lean}`ρ` extended to {lean}`S` takes the same value at
+$`b \otimes x + m` as at {lean}`m`. -/
 theorem mem_ker_algHomDet_of_isUpperTriangular (ρ : R →ₐ[A] Matrix n n A)
     (hρ : ∀ x, (ρ x).IsUpperTriangular) {x : R} (hx : ∀ i, ρ x i i = 0) :
     x ∈ (algHomDet ρ).toLaw.ker := by

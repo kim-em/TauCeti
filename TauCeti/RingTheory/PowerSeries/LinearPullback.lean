@@ -9,18 +9,24 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.RingTheory.PowerSeries.Substitution
 import Mathlib.Algebra.MvPolynomial.Coeff
 
+set_option doc.verso true
+
 /-!
 # Mixed derivatives of power series pulled back along linear forms
 
-The coefficient of a linear pullback in multidegree `d` is a multinomial coefficient
-times the coefficient of the original series in total degree `d.degree`, with the
-appropriate powers of the coefficients of the linear form. After multiplying by the
-coordinate factorials, the multinomial factor becomes the total-degree factorial.
-For linear forms with unit-norm coefficients this preserves the norm of the derivative.
+The coefficient of a linear pullback in multidegree $`d` is a multinomial coefficient times the
+coefficient of the original series in total degree {name}`Finsupp.degree` of $`d`, with the
+appropriate powers of the coefficients of the linear form. After multiplying by the coordinate
+factorials, the multinomial factor becomes the total-degree factorial. For linear forms with
+unit-norm coefficients this preserves the norm of the derivative.
 
-This is the mixed derivative calculation used in `New.CMLattice.leastValLE_of_unit_coefficients`
-in `New/Derivatives/Sharpness/LeastValuation.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead102f663d5c7a407964a13dc0cf9d977207`.
+This is the mixed derivative calculation used in the source's lemma on the least valuation for unit
+coefficients in [New/Derivatives/Sharpness/LeastValuation.lean][LeastValuation] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[LeastValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/LeastValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,8 +37,8 @@ namespace PowerSeries
 
 variable {σ R : Type*} [Fintype σ]
 
-/-- The coefficient of `f` pulled back along the linear form `∑ aᵢ Xᵢ`. Only the term of `f`
-in the total degree of the tested multidegree contributes. -/
+/-- The coefficient of {lean}`f` pulled back along the linear form $`\sum_i a_i X_i`. Only the term
+of {lean}`f` in the total degree of the tested multidegree contributes. -/
 theorem coeff_subst_sum_smul_X [CommRing R] (f : R⟦X⟧) (a : σ → R) (d : σ →₀ ℕ) :
     MvPowerSeries.coeff d (f.subst (∑ i, a i • MvPowerSeries.X i)) =
       coeff d.degree f * d.multinomial * d.prod (fun i k ↦ a i ^ k) := by

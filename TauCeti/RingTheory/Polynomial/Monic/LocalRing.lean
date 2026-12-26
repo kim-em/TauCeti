@@ -9,27 +9,31 @@ public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.RingTheory.LocalRing.Defs
 import Mathlib.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowering the degree of a monic polynomial in an ideal over a local ring
 
-Let `R` be a local ring, `p : R[X]` monic of degree `d`, and `q : R[X]` of degree less than `d`
-with at least one unit coefficient. Then the ideal `(p, q)` contains a monic polynomial of
-degree `d - 1` (`Polynomial.exists_monic_mem_span_pair`).
+Let $`R` be a local ring, $`p : R[X]` monic of degree $`d`, and $`q : R[X]` of degree less than $`d`
+with at least one unit coefficient. Then the ideal $`(p, q)` contains a monic polynomial of
+degree $`d - 1` ({forward}`Polynomial.exists_monic_mem_span_pair`).
 
-If the coefficient of `q` at `d - 1` is a unit, a unit multiple of `q` itself is such a
-polynomial. Otherwise, let `n` be the largest index at which `q` has a unit coefficient. Then
-`X * q - c p`, with `c` the coefficient of `q` at `d - 1`, still lies in `(p, q)` and has degree
-less than `d`. Its coefficient at `n + 1` is a unit, and its coefficients above `n + 1` are not:
-they differ from coefficients of `q` above `n` by multiples of the nonunit `c`. Repeating this
-step moves the top unit coefficient up to index `d - 1`.
+If the coefficient of $`q` at $`d - 1` is a unit, a unit multiple of $`q` itself is such a
+polynomial. Otherwise, let $`n` be the largest index at which $`q` has a unit coefficient. Then
+$`X \cdot q - c(p)`, with $`c` the coefficient of $`q` at $`d - 1`, still lies in $`(p, q)` and has
+degree less than $`d`. Its coefficient at $`n + 1` is a unit, and its coefficients above $`n + 1`
+are not: they differ from coefficients of $`q` above $`n` by multiples of the nonunit $`c`.
+Repeating this step moves the top unit coefficient up to index $`d - 1`.
 
-This is the degree-lowering step in Horrocks' theorem on unimodular vectors over a polynomial
-ring over a local ring (`TauCeti.unimodularEquiv_single_of_isUnit_leadingCoeff`).
+This is the degree-lowering step in Horrocks' theorem on unimodular vectors over a polynomial ring
+over a local ring
+({name (scope := "TauCeti.LinearAlgebra.Unimodular.Polynomial")}`TauCeti.unimodularEquiv_single_of_isUnit_leadingCoeff`).
 
 ## References
 
-* S. Lang, *Algebra*, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3.
+* S. Lang, _Algebra_, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3.
 -/
 
 public section
@@ -38,8 +42,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- An index at which `q` has a unit coefficient lies below the degree of `p` when `q` has
-smaller degree than `p`. -/
+/-- An index at which {lean}`q` has a unit coefficient lies below the degree of {lean}`p` when
+{lean}`q` has smaller degree than {lean}`p`. -/
 private theorem lt_natDegree_of_isUnit_coeff {p q : R[X]} (hq : q.degree < p.degree) {n : ℕ}
     (hn : IsUnit (q.coeff n)) : n < p.natDegree := by
   have hq0 : q ≠ 0 := by
@@ -47,9 +51,9 @@ private theorem lt_natDegree_of_isUnit_coeff {p q : R[X]} (hq : q.degree < p.deg
     simp at hn
   exact (le_natDegree_of_ne_zero hn.ne_zero).trans_lt (natDegree_lt_natDegree hq0 hq)
 
-/-- **Lowering the degree of a monic polynomial.** Over a local ring, if `p` is monic and `q` has
-smaller degree than `p` and some unit coefficient, then the ideal `(p, q)` contains a monic
-polynomial of degree one less than that of `p`. -/
+/-- *Lowering the degree of a monic polynomial.* Over a local ring, if {lean}`p` is monic and
+{lean}`q` has smaller degree than {lean}`p` and some unit coefficient, then the ideal $`(p, q)`
+contains a monic polynomial of degree one less than that of {lean}`p`. -/
 theorem exists_monic_mem_span_pair {p q : R[X]} (hp : p.Monic) (hq : q.degree < p.degree)
     {n : ℕ} (hn : IsUnit (q.coeff n)) :
     ∃ h ∈ Ideal.span {p, q}, h.Monic ∧ h.natDegree + 1 = p.natDegree := by

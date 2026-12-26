@@ -12,53 +12,59 @@ import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.RootsOfUnity.NthRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resultants of binomials and discriminants of trinomials
 
-Over every commutative ring, with `d = gcd(r, s)`, the resultant of two binomials at the formal
-degrees `r` and `s` is
-`Res_{r,s}(Xʳ - a, Xˢ - b) = (-1)^((r+1)s) (a^(s/d) - b^(r/d))^d`,
-including `r = 0` or `s = 0`: for `r = 0` (or `s = 0`) `d` is the other degree, and for
-`r = s = 0` the exponent `d = 0` makes both sides `1`.
+Over every commutative ring, with $`d = \gcd(r, s)`, the resultant of two binomials at the formal
+degrees $`r` and $`s` is
+$`\operatorname{Res}_{r,s}(X^r - a, X^s - b) = (-1)^{(r+1)s} (a^{s/d} - b^{r/d})^d`,
+including $`r = 0` or $`s = 0`: for $`r = 0` (or $`s = 0`) $`d` is the other degree, and for
+$`r = s = 0` the exponent $`d = 0` makes both sides $`1`.
 
-For `0 < k < n`, `d = gcd(n, k)`, `n = n₁ d` and `k = k₁ d`, Swan's formula
-`Disc(Xⁿ + a Xᵏ + b) = (-1)^(n(n-1)/2) b^(k-1)
-  [n^n₁ b^(n₁-k₁) + (-1)^(n₁+1) (n-k)^(n₁-k₁) k^k₁ a^n₁]^d`
-holds for `a, b` in every commutative ring. Its special case `k = 1` is
-`Disc(Xⁿ + a X + b) = (-1)^(n(n-1)/2) [nⁿ b^(n-1) + (-1)^(n+1) (n-1)^(n-1) aⁿ]` for `n ≥ 2`.
-The resultant and the discriminant are Mathlib's `Polynomial.resultant` and `Polynomial.discr`.
+For $`0 < k < n`, $`d = \gcd(n, k)`, $`n = n_1 d` and $`k = k_1 d`, Swan's formula
+$`\operatorname{Disc}(X^n + a X^k + b) = (-1)^{n(n-1)/2} b^{k-1} \left[n^{n_1} b^{n_1-k_1} + (-1)^{n_1+1} (n-k)^{n_1-k_1} k^{k_1} a^{n_1}\right]^d`
+holds for $`a, b` in every commutative ring. Its special case $`k = 1` is
+$`\operatorname{Disc}(X^n + a X + b) = (-1)^{n(n-1)/2} \left[n^n b^{n-1} + (-1)^{n+1} (n-1)^{n-1} a^n\right]`
+for $`n \ge 2`. The resultant and the discriminant are Mathlib's {name}`Polynomial.resultant` and
+{name}`Polynomial.discr`.
 
 ## Main results
 
-* `Polynomial.resultant_X_pow_sub_C_X_pow_sub_C`: the resultant of two binomials.
-* `Polynomial.discr_X_pow_add_C_mul_X_pow_add_C`: Swan's formula.
-* `Polynomial.discr_X_pow_add_C_mul_X_add_C`: the case `k = 1` of Swan's formula.
-* `TauCeti.discr_X_pow_five_add_C_mul_X_add_C`: the discriminant of `X⁵ + aX + b`.
+* {forward}`Polynomial.resultant_X_pow_sub_C_X_pow_sub_C`: the resultant of two binomials.
+* {forward}`Polynomial.discr_X_pow_add_C_mul_X_pow_add_C`: Swan's formula.
+* {forward}`Polynomial.discr_X_pow_add_C_mul_X_add_C`: the case $`k = 1` of Swan's formula.
+* {forward}`TauCeti.discr_X_pow_five_add_C_mul_X_add_C`: the discriminant of $`X^5 + aX + b`.
 
 ## Implementation notes
 
-Both identities are first proved over an algebraically closed field `K` of characteristic zero,
-where products over the roots of the binomial `Xᵏ - γ` are evaluated through a primitive `k`-th
-root of unity (`IsPrimitiveRoot.prod_nthRoots_pow_add`). For the binomials, the resultant is the
-product of `βˢ - b` over the `r`-th roots `β` of `a` (`Polynomial.resultant_eq_prod_eval`). For
-Swan's formula, `Polynomial.Monic.prod_roots_eval_derivative` writes the discriminant of the monic
-trinomial `f` as `(-1)^(n(n-1)/2) ∏ f'(α)` over its roots; at a root, `α f'(α) =
--((n-k) a αᵏ + n b)` and `∏ α = (-1)ⁿ b`, so `b ∏ f'(α)` is a product of `Xᵏ - γ`,
-`γ = -n b / ((n-k) a)`, over the roots of `f`, which the resultant turns into a product of `f`
-over the `k`-th roots of `γ`. The identities in the universal ring `ℤ[a, b]` follow by embedding
-it into the algebraic closure of its fraction field, and the general case by specialization along
-`Polynomial.resultant_map_map` and `Polynomial.Monic.discr_map`.
+Both identities are first proved over an algebraically closed field $`K` of characteristic zero,
+where products over the roots of the binomial $`X^k - \gamma` are evaluated through a primitive
+$`k`-th root of unity ({name}`IsPrimitiveRoot.prod_nthRoots_pow_add`). For the binomials, the
+resultant is the product of $`\beta^s - b` over the $`r`-th roots $`\beta` of $`a`
+({name}`Polynomial.resultant_eq_prod_eval`). For Swan's formula,
+{name}`Polynomial.Monic.prod_roots_eval_derivative` writes the discriminant of the monic trinomial
+$`f` as $`(-1)^{n(n-1)/2} \prod f'(\alpha)` over its roots; at a root,
+$`\alpha f'(\alpha) = -((n-k) a \alpha^k + n b)` and $`\prod \alpha = (-1)^n b`, so
+$`b \prod f'(\alpha)` is a product of $`X^k - \gamma`, $`\gamma = -n b / ((n-k) a)`, over the roots
+of $`f`, which the resultant turns into a product of $`f` over the $`k`-th roots of $`\gamma`. The
+identities in the universal ring $`\mathbb{Z}[a, b]` follow by embedding it into the algebraic
+closure of its fraction field, and the general case by specialization along
+{name}`Polynomial.resultant_map_map` and {name}`Polynomial.Monic.discr_map`.
 
-The proof of Swan's formula is adapted from B. Braams, `lean-POLY`, file
-`POLY/Resultant/Trinomial.lean` (`POLY.Polynomial.discr_X_pow_add_C_mul_X_pow_add_C` and its
-auxiliary lemmas), <https://github.com/bjbraams/lean-POLY>.
+The proof of Swan's formula is adapted from B. Braams,
+[lean-POLY](https://github.com/bjbraams/lean-POLY), file POLY/Resultant/Trinomial.lean (the source's
+version of {forward}`Polynomial.discr_X_pow_add_C_mul_X_pow_add_C` and its auxiliary lemmas),
+{url}`https://github.com/bjbraams/lean-POLY`.
 
 ## References
 
-* R. G. Swan, *Factorization of polynomials over finite fields*, Pacific J. Math. 12 (1962),
+* R. G. Swan, _Factorization of polynomials over finite fields_, Pacific J. Math. 12 (1962),
   1099–1106, Lemma 3 and Theorem 2.
-* V. V. Prasolov, *Polynomials*, Springer, 2004, Examples 1.3.10 and 1.3.11, p. 26.
+* V. V. Prasolov, _Polynomials_, Springer, 2004, Examples 1.3.10 and 1.3.11, p. 26.
 -/
 
 public section
@@ -67,12 +73,12 @@ open Finset Polynomial
 
 namespace Polynomial
 
-/-! ### The universal ring `ℤ[a, b]` -/
+/-! ### The universal ring $`\mathbb{Z}[a, b]` -/
 
-/-- The algebraic closure of the fraction field of `ℤ[a, b]`. -/
+/-- The algebraic closure of the fraction field of $`\mathbb{Z}[a, b]`. -/
 private abbrev UnivField := AlgebraicClosure (FractionRing (MvPolynomial (Fin 2) ℤ))
 
-/-- The embedding of `ℤ[a, b]` into the algebraic closure of its fraction field. -/
+/-- The embedding of $`\mathbb{Z}[a, b]` into the algebraic closure of its fraction field. -/
 private noncomputable def univEmbedding : MvPolynomial (Fin 2) ℤ →+* UnivField :=
   (algebraMap (FractionRing (MvPolynomial (Fin 2) ℤ)) _).comp
     (algebraMap (MvPolynomial (Fin 2) ℤ) (FractionRing (MvPolynomial (Fin 2) ℤ)))
@@ -84,7 +90,7 @@ private theorem univEmbedding_injective : Function.Injective univEmbedding :=
 private theorem univEmbedding_X_ne_zero (i : Fin 2) : univEmbedding (MvPolynomial.X i) ≠ 0 :=
   (map_ne_zero_iff _ univEmbedding_injective).2 (MvPolynomial.X_ne_zero i)
 
-/-- The specialization of `ℤ[a, b]` at `(a, b)`. -/
+/-- The specialization of $`\mathbb{Z}[a, b]` at $`(a, b)`. -/
 private noncomputable def univEval {R : Type*} [CommRing R] (a b : R) :
     MvPolynomial (Fin 2) ℤ →+* R :=
   MvPolynomial.eval₂Hom (Int.castRingHom R) ![a, b]
@@ -99,15 +105,15 @@ private theorem univEval_X_one {R : Type*} [CommRing R] (a b : R) :
 
 /-! ### Resultants of binomials -/
 
-/-- The sign exponents `r + gcd(r, s)` and `(r + 1) s` have the same parity. -/
+/-- The sign exponents $`r + \gcd(r, s)` and $`(r + 1) s` have the same parity. -/
 private theorem even_add_gcd_add_mul (r s : ℕ) : Even (r + r.gcd s + (r + 1) * s) := by
   have h : Even (r.gcd s) ↔ Even r ∧ Even s := by
     simp only [even_iff_two_dvd, Nat.dvd_gcd_iff]
   rw [Nat.even_add, Nat.even_add, h, Nat.even_mul, Nat.even_add_one]
   tauto
 
-/-- The sign of the binomial resultant: `((-1)^(r/d) (-1))^d = (-1)^((r+1)s)` for
-`d = gcd(r, s)`. -/
+/-- The sign of the binomial resultant: $`((-1)^{r/d} (-1))^d = (-1)^{(r+1)s}` for
+$`d = \gcd(r, s)`. -/
 private theorem neg_one_pow_div_gcd_mul_neg_one_pow_gcd {R : Type*} [CommRing R] (r s : ℕ) :
     ((-1 : R) ^ (r / r.gcd s) * (-1)) ^ r.gcd s = (-1) ^ ((r + 1) * s) := by
   have hpar := (even_add_gcd_add_mul r s).neg_one_pow (α := R)
@@ -117,10 +123,10 @@ private theorem neg_one_pow_div_gcd_mul_neg_one_pow_gcd {R : Type*} [CommRing R]
   rw [mul_pow, ← pow_mul, Nat.div_mul_cancel (Nat.gcd_dvd_left r s), ← pow_add]
   linear_combination (-1 : R) ^ ((r + 1) * s) * hpar - (-1 : R) ^ (r + r.gcd s) * hsq
 
-/-- **The resultant of two binomials.** Over every commutative ring, with `d = gcd(r, s)`,
-`Res_{r,s}(Xʳ - a, Xˢ - b) = (-1)^((r+1)s) (a^(s/d) - b^(r/d))^d`. This includes `r = 0` or
-`s = 0`: for `r = 0` both sides are `(1 - a)ˢ` (with `d = s`), and for `r = s = 0` both sides are
-`1`. -/
+/-- *The resultant of two binomials.* Over every commutative ring, with $`d = \gcd(r, s)`,
+$`\operatorname{Res}_{r,s}(X^r - a, X^s - b) = (-1)^{(r+1)s} (a^{s/d} - b^{r/d})^d`. This includes
+$`r = 0` or $`s = 0`: for $`r = 0` both sides are $`(1 - a)^s` (with $`d = s`), and for $`r = s = 0`
+both sides are $`1`. -/
 theorem resultant_X_pow_sub_C_X_pow_sub_C {R : Type*} [CommRing R] (a b : R) (r s : ℕ) :
     resultant (X ^ r - C a) (X ^ s - C b) r s =
       (-1) ^ ((r + 1) * s) * (a ^ (s / r.gcd s) - b ^ (r / r.gcd s)) ^ r.gcd s := by
@@ -167,8 +173,8 @@ theorem resultant_X_pow_sub_C_X_pow_sub_C {R : Type*} [CommRing R] (a b : R) (r 
 
 /-! ### Swan's formula -/
 
-/-- For `k < n` and a root `α` of `f = Xⁿ + a Xᵏ + b` over a commutative ring,
-`α f'(α) = -((n - k) a αᵏ + n b)`. -/
+/-- For $`k < n` and a root {lean}`α` of $`f = X^n + a X^k + b` over a commutative ring,
+$`\alpha f'(\alpha) = -((n - k) a \alpha^k + n b)`. -/
 private theorem mul_eval_derivative_of_eval_eq_zero {R : Type*} [CommRing R] {n k : ℕ}
     (hkn : k < n) {a b α : R} (hα : eval α (X ^ n + C a * X ^ k + C b) = 0) :
     α * eval α (derivative (X ^ n + C a * X ^ k + C b)) =
@@ -185,9 +191,9 @@ private theorem mul_eval_derivative_of_eval_eq_zero {R : Type*} [CommRing R] {n 
     add_zero, eval_add, eval_mul, eval_C, eval_pow, eval_X]
   linear_combination (n : R) * hr + (n : R) * en + a * ek + a * α ^ k * hnk
 
-/-- Over an algebraically closed field, for `0 < k < n` and `a ≠ 0`, with `c = (n - k) a`,
-`b` times the product of `f'` over the roots of `f = Xⁿ + a Xᵏ + b` is `cⁿ` times the product of
-`Xᵏ - γ`, `γ = -n b / c`, over the same roots. -/
+/-- Over an algebraically closed field, for $`0 < k < n` and $`a \ne 0`, with $`c = (n - k) a`,
+{lean}`b` times the product of $`f'` over the roots of $`f = X^n + a X^k + b` is $`c^n` times the
+product of $`X^k - \gamma`, $`\gamma = -n b / c`, over the same roots. -/
 private theorem mul_prod_roots_eval_derivative {K : Type*} [Field K] [IsAlgClosed K]
     [CharZero K] {n k : ℕ} (hk : 0 < k) (hkn : k < n) {a : K} (ha : a ≠ 0) (b : K) :
     b * ((X ^ n + C a * X ^ k + C b).roots.map
@@ -231,8 +237,8 @@ private theorem mul_prod_roots_eval_derivative {K : Type*} [Field K] [IsAlgClose
   refine mul_left_cancel₀ (pow_ne_zero n (neg_ne_zero.2 (one_ne_zero (α := K)))) ?_
   linear_combination h4
 
-/-- The sign exponent of Swan's computation is even: for coprime `n₁, k₁`,
-`(k₁ d n₁ + k₁ + n₁ + 1) d` is even. -/
+/-- The sign exponent of Swan's computation is even: for coprime $`n_1, k_1`,
+$`(k_1 d n_1 + k_1 + n_1 + 1) d` is even. -/
 private theorem even_swan_sign {n₁ k₁ : ℕ} (d : ℕ) (hcop : n₁.Coprime k₁) :
     Even ((k₁ * d * n₁ + k₁ + n₁ + 1) * d) := by
   rcases Nat.even_or_odd d with hd | hd
@@ -244,8 +250,8 @@ private theorem even_swan_sign {n₁ k₁ : ℕ} (d : ℕ) (hcop : n₁.Coprime 
   simp only [Nat.even_add, Nat.even_mul, Nat.even_add_one]
   tauto
 
-/-- The closing field identity of Swan's computation, with `c = (n - k) a` and
-`γ = -n b / c`. -/
+/-- The closing field identity of Swan's computation, with $`c = (n - k) a` and
+$`\gamma = -n b / c`. -/
 private theorem swan_identity {K : Type*} [Field K] [CharZero K] {n k : ℕ} (hkn : k < n)
     {a b : K} (ha : a ≠ 0) :
     (((n - k : ℕ) : K) * a) ^ n * ((-1) ^ (k * n) * ((-1) ^ (k / n.gcd k) *
@@ -300,8 +306,8 @@ private theorem swan_identity {K : Type*} [Field K] [CharZero K] {n k : ℕ} (hk
   rw [e1, e2, e3, ← mul_pow, ← mul_pow, ← mul_pow, key, mul_pow, ← pow_mul, hpar.neg_one_pow,
     one_mul]
 
-/-- Swan's formula for the images `a, b` of the two variables of `ℤ[a, b]` in the algebraic
-closure of its fraction field. -/
+/-- Swan's formula for the images $`a, b` of the two variables of $`\mathbb{Z}[a, b]` in the
+algebraic closure of its fraction field. -/
 private theorem discr_X_pow_add_C_mul_X_pow_add_C_univ {n k : ℕ} (hk : 0 < k) (hkn : k < n) :
     discr (X ^ n + C (univEmbedding (MvPolynomial.X 0)) * X ^ k +
         C (univEmbedding (MvPolynomial.X 1))) =
@@ -356,10 +362,9 @@ private theorem discr_X_pow_add_C_mul_X_pow_add_C_univ {n k : ℕ} (hk : 0 < k) 
   linear_combination (-1 : UnivField) ^ (n * (n - 1) / 2) * mul_left_cancel₀ hb hP -
     (-1 : UnivField) ^ (n * (n - 1) / 2) * h1 - f.discr * hS
 
-/-- **Swan's formula for the discriminant of a trinomial.** For `0 < k < n`, with
-`d = gcd(n, k)`, `n₁ = n / d` and `k₁ = k / d`, and for `a, b` in any commutative ring,
-`Disc(Xⁿ + a Xᵏ + b) = (-1)^(n(n-1)/2) b^(k-1)
-  [n^n₁ b^(n₁-k₁) + (-1)^(n₁+1) (n-k)^(n₁-k₁) k^k₁ a^n₁]^d`
+/-- *Swan's formula for the discriminant of a trinomial.* For $`0 < k < n`, with $`d = \gcd(n, k)`,
+$`n_1 = n / d` and $`k_1 = k / d`, and for $`a, b` in any commutative ring,
+$`\operatorname{Disc}(X^n + a X^k + b) = (-1)^{n(n-1)/2} b^{k-1} \left[n^{n_1} b^{n_1-k_1} + (-1)^{n_1+1} (n-k)^{n_1-k_1} k^{k_1} a^{n_1}\right]^d`
 (Swan, Theorem 2; Prasolov, Example 1.3.11). -/
 theorem discr_X_pow_add_C_mul_X_pow_add_C {R : Type*} [CommRing R] {n k : ℕ} (hk : 0 < k)
     (hkn : k < n) (a b : R) :
@@ -390,8 +395,8 @@ theorem discr_X_pow_add_C_mul_X_pow_add_C {R : Type*} [CommRing R] {n k : ℕ} (
   simp only [map_mul, map_pow, map_add, map_neg, map_one, map_natCast, univEval_X_zero,
     univEval_X_one]
 
-/-- **The discriminant of `Xⁿ + aX + b`.** For `n ≥ 2` and `a, b` in any commutative ring,
-`Disc(Xⁿ + a X + b) = (-1)^(n(n-1)/2) [nⁿ b^(n-1) + (-1)^(n+1) (n-1)^(n-1) aⁿ]`
+/-- *The discriminant of $`X^n + aX + b`.* For $`n \ge 2` and $`a, b` in any commutative ring,
+$`\operatorname{Disc}(X^n + a X + b) = (-1)^{n(n-1)/2} \left[n^n b^{n-1} + (-1)^{n+1} (n-1)^{n-1} a^n\right]`
 (Prasolov, Example 1.3.10). -/
 theorem discr_X_pow_add_C_mul_X_add_C {R : Type*} [CommRing R] {n : ℕ} (hn : 2 ≤ n) (a b : R) :
     discr (X ^ n + C a * X + C b) =
@@ -403,7 +408,7 @@ end Polynomial
 
 namespace TauCeti
 
-/-- The discriminant of the quintic trinomial `X⁵ + aX + b`, over any commutative ring. -/
+/-- The discriminant of the quintic trinomial $`X^5 + aX + b`, over any commutative ring. -/
 @[simp] theorem discr_X_pow_five_add_C_mul_X_add_C {R : Type*} [CommRing R] (a b : R) :
     (X ^ 5 + C a * X + C b).discr = 256 * a ^ 5 + 3125 * b ^ 4 := by
   rw [discr_X_pow_add_C_mul_X_add_C (by norm_num)]

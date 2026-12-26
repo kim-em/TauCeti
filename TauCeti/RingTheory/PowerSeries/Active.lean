@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
 
+set_option doc.verso true
+
 /-!
 # Active coefficients as the radius varies
 
 A coefficient is active at a radius if its weighted norm equals the Gauss norm. For a
-nonzero series restricted at `s`, only finitely many coefficient indices can be active
-as the radius varies in `[r, s]`, where `r > 0`. More precisely, all sufficiently late
+nonzero series restricted at $`s`, only finitely many coefficient indices can be active
+as the radius varies in $`[r, s]`, where $`r > 0`. More precisely, all sufficiently late
 coefficients have weighted norm strictly below the Gauss norm throughout this interval.
 Consequently one finite family of weighted coefficient norms computes every Gauss norm
 on the interval.
@@ -22,9 +24,9 @@ supporting values. They hold over any normed ring: no completeness, ultrametrici
 valuation normalisation is needed. Restrictedness at the upper radius is essential;
 bounded weighted coefficients alone need not give finite active sets at that radius.
 
-At two positive radii `r < s`, every coefficient attaining the positive Gauss norm at `r`
-has index at most every coefficient attaining it at `s`. Thus the last dominant index at `r`
-is at most the first at `s`, and both extremal indices are nondecreasing with the radius.
+At two positive radii $`r < s`, every coefficient attaining the positive Gauss norm at $`r`
+has index at most every coefficient attaining it at $`s`. Thus the last dominant index at $`r`
+is at most the first at $`s`, and both extremal indices are nondecreasing with the radius.
 These comparisons underlie the monotonicity of disc zero counts.
 
 If one coefficient of a nonzero series attains the Gauss norm at both ends of a radius
@@ -34,13 +36,13 @@ coefficients. The order comparison needs only a seminormed ring; the interval st
 a normed ring to ensure that a nonzero series has positive Gauss norm and that the norm is
 attained at interior radii.
 
-The lowest dominant degree at a positive radius `s` is the unique dominant degree at every radius
-`r < s` close enough to `s`: the finitely many earlier weighted coefficients stay below it by
-continuity, and the later ones lose a larger power of `r / s`.
+The lowest dominant degree at a positive radius $`s` is the unique dominant degree at every radius
+$`r < s` close enough to $`s`: the finitely many earlier weighted coefficients stay below it by
+continuity, and the later ones lose a larger power of $`r / s`.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -169,10 +171,11 @@ theorem IsLowestDominant.le_of_le (hi : IsLowestDominant r i f) (hj : IsLowestDo
   · exact index_le_of_norm_coeff_mul_pow_eq hr hrs hj.hasGaussNorm
       hi.gaussNorm_pos hi.norm_coeff_mul_pow_eq hj.norm_coeff_mul_pow_eq
 
-/-- **A lowest dominant degree is the unique dominant degree just inside its radius.** If `i` is
-the lowest dominant degree of `f` at a radius `s > 0`, then for all radii `r < s` close enough to
-`s`, the weighted coefficient in degree `i` is the only one attaining the Gauss norm at `r`, so `i`
-is both the distinguished and the lowest dominant degree of `f` at `r`. -/
+/-- *A lowest dominant degree is the unique dominant degree just inside its radius.* If {lean}`i` is
+the lowest dominant degree of {lean}`f` at a radius $`s > 0`, then for all radii $`r < s` close
+enough to {lean}`s`, the weighted coefficient in degree {lean}`i` is the only one attaining the
+Gauss norm at $`r`, so {lean}`i` is both the distinguished and the lowest dominant degree of
+{lean}`f` at $`r`. -/
 theorem IsLowestDominant.eventually_isDistinguished_and_isLowestDominant
     (hf : IsLowestDominant s i f) (hs : 0 < s) :
     ∀ᶠ r in 𝓝[<] s, IsDistinguished r i f ∧ IsLowestDominant r i f := by

@@ -10,47 +10,53 @@ public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian binomial coefficients with integer indices
 
-For a unit `t` of a commutative ring, the Gaussian binomial coefficient `[n k]_t` extends to every
-integer `n` by the reflection formula
+For a unit $`t` of a commutative ring, the Gaussian binomial coefficient $`[n k]_t` extends to every
+integer $`n` by the reflection formula
 
-`[-a k]_t = (-1)^k t^(-(a k + k (k - 1) / 2)) [a+k-1 k]_t` for `a > 0`.
+$`[-a k]_t = (-1)^k t^{-(a k + k (k - 1) / 2)} [a+k-1 k]_t` for $`a > 0`.
 
-For a negative lower index `k` the coefficient is zero, as for `TauCeti.gaussianBinomialInt`.
+For a negative lower index $`k` the coefficient is zero, as for {name}`TauCeti.gaussianBinomialInt`.
 
-With this extension the product formula `[n k]_t (t;t)_k = ∏_{i<k} (1 - t^(n-i))` holds for every
-integer `n` and every natural number `k`, with integer powers of `t`.
-So for a negative upper index the coefficient is in general
-not zero: `[-1 1]_t = -t⁻¹`. At `t = 1` it is the integer-valued binomial coefficient
-`Ring.choose n k`.
+With this extension the product formula $`[n k]_t (t;t)_k = \prod_{i<k} (1 - t^{n-i})` holds for
+every integer $`n` and every natural number $`k`, with integer powers of $`t`. So for a negative
+upper index the coefficient is in general not zero: $`[-1 1]_t = -t^{-1}`. At $`t = 1` it is the
+integer-valued binomial coefficient {name}`Ring.choose` applied to $`n` and $`k`.
 
-Such coefficients occur in the product of a Nahm series with its image under `q ↦ q⁻¹`. The
-coefficient of that product is a Gaussian binomial whose upper index is a linear form in the
+Such coefficients occur in the product of a Nahm series with its image under $`q \mapsto q^{-1}`.
+The coefficient of that product is a Gaussian binomial whose upper index is a linear form in the
 summation variables, and this form can be negative.
 
-The parameter is the standard one. `TauCeti.signedLaurentQuantumBinomial` is the corresponding
-coefficient in the symmetric parameter `v`, with `t = v²`.
+The parameter is the standard one.
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Laurent.Binomial")}`TauCeti.signedLaurentQuantumBinomial`
+is the corresponding coefficient in the symmetric parameter $`v`, with $`t = v^2`.
 
 ## Main definitions
 
-* `TauCeti.signedGaussianBinomial t n k`: the coefficient `[n k]_t` for `n k : ℤ`.
+* {forward}`TauCeti.signedGaussianBinomial` applied to $`t`, $`n` and $`k`: the coefficient
+  $`[n k]_t` for $`n k : \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.signedGaussianBinomial_mul_qPochhammer`: the product formula for every integer `n`.
-* `TauCeti.eq_signedGaussianBinomial_of_mul_qPochhammer_eq`: the product formula determines the
-  coefficient if `(t;t)_k` is not a zero divisor.
-* `TauCeti.signedGaussianBinomial_succ`, `TauCeti.signedGaussianBinomial_succ'`: the two Pascal
-  recursions in the upper index, for all integer indices.
-* `TauCeti.signedGaussianBinomial_one_right`: the value `[n 1]_t` as a sum of powers of `t`.
-* `TauCeti.signedGaussianBinomial_one`: the value at `t = 1`.
+* {forward}`TauCeti.signedGaussianBinomial_mul_qPochhammer`: the product formula for every integer
+  $`n`.
+* {forward}`TauCeti.eq_signedGaussianBinomial_of_mul_qPochhammer_eq`: the product formula determines
+  the coefficient if $`(t;t)_k` is not a zero divisor.
+* {forward}`TauCeti.signedGaussianBinomial_succ`, {forward}`TauCeti.signedGaussianBinomial_succ'`:
+  the two Pascal recursions in the upper index, for all integer indices.
+* {forward}`TauCeti.signedGaussianBinomial_one_right`: the value $`[n 1]_t` as a sum of powers of
+  $`t`.
+* {forward}`TauCeti.signedGaussianBinomial_one`: the value at $`t = 1`.
 
 ## References
 
-* S. Formichella and A. Straub, *Gaussian binomial coefficients with negative arguments*,
+* S. Formichella and A. Straub, _Gaussian binomial coefficients with negative arguments_,
   arXiv:1802.02684, Lemma 1.3.
 -/
 
@@ -62,9 +68,10 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The **Gaussian binomial coefficient** `[n k]_t` with integer indices, for a unit `t`. It is zero
-for `k < 0`. For `n ≥ 0` and `k ≥ 0` it is `TauCeti.gaussianBinomial t n k`. For `n = -(a+1)` and
-`k ≥ 0` it is `(-1)^k t^(-((a+1) k + k (k-1) / 2)) [a+k k]_t`. -/
+/-- The *Gaussian binomial coefficient* $`[n k]_t` with integer indices, for a unit {lean}`t`. It is
+zero for $`k < 0`. For $`n \ge 0` and $`k \ge 0` it is {name}`TauCeti.gaussianBinomial` applied to
+{lean}`t`, $`n` and $`k`. For $`n = -(a+1)` and $`k \ge 0` it is
+$`(-1)^k t^{-((a+1) k + k (k-1) / 2)} [a+k k]_t`. -/
 noncomputable def signedGaussianBinomial (t : Rˣ) : ℤ → ℤ → R
   | .ofNat n, k => gaussianBinomialInt (t : R) n k
   | .negSucc a, .ofNat k => (-1) ^ k * ↑(t ^ (-((a + 1) * k + k.choose 2 : ℤ))) *
@@ -86,8 +93,8 @@ theorem signedGaussianBinomial_ofNat_left (t : Rˣ) (n : ℕ) [n.AtLeastTwo] (k 
       gaussianBinomialInt (t : R) (OfNat.ofNat n) k := by
   rw [← Nat.cast_ofNat (R := ℤ), signedGaussianBinomial_natCast_left]
 
-/-- At natural indices, this is the ordinary Gaussian binomial coefficient. Not `@[simp]`: `simp`
-proves it through `signedGaussianBinomial_natCast_left`. -/
+/-- At natural indices, this is the ordinary Gaussian binomial coefficient. Not {attr}`@[simp]`:
+{tactic}`simp` proves it through {name}`signedGaussianBinomial_natCast_left`. -/
 theorem signedGaussianBinomial_natCast (t : Rˣ) (n k : ℕ) :
     signedGaussianBinomial t n k = gaussianBinomial (t : R) n k := by
   rw [signedGaussianBinomial_natCast_left, gaussianBinomialInt_natCast]
@@ -101,14 +108,14 @@ theorem signedGaussianBinomial_of_neg (t : Rˣ) (n : ℤ) {k : ℤ} (hk : k < 0)
   | ofNat n => exact gaussianBinomialInt_negSucc _ n m
   | negSucc a => rfl
 
-/-- The **reflection formula**, which defines the coefficient at a negative upper index. -/
+/-- The *reflection formula*, which defines the coefficient at a negative upper index. -/
 theorem signedGaussianBinomial_neg_succ (t : Rˣ) (a k : ℕ) :
     signedGaussianBinomial t (-((a : ℤ) + 1)) k =
       (-1) ^ k * ↑(t ^ (-((a + 1) * k + k.choose 2 : ℤ))) * gaussianBinomial (t : R) (a + k) k := by
   rw [← Int.negSucc_eq]
   rfl
 
-/-- `[n 0]_t = 1` for every integer `n`. -/
+/-- $`[n 0]_t = 1` for every integer {lean}`n`. -/
 @[simp]
 theorem signedGaussianBinomial_zero_right (t : Rˣ) (n : ℤ) : signedGaussianBinomial t n 0 = 1 := by
   cases n with
@@ -118,8 +125,8 @@ theorem signedGaussianBinomial_zero_right (t : Rˣ) (n : ℤ) : signedGaussianBi
     rw [Int.negSucc_eq, ← Nat.cast_zero, signedGaussianBinomial_neg_succ]
     simp
 
-/-- The reflection formula at `n = -a` for every natural number `a`. For `a = 0` both sides are
-zero. -/
+/-- The reflection formula at $`n = -a` for every natural number {lean}`a`. For $`a = 0` both sides
+are zero. -/
 private theorem signedGaussianBinomial_neg_natCast_succ (t : Rˣ) (a k : ℕ) :
     signedGaussianBinomial t (-(a : ℤ)) (k + 1 : ℕ) =
       (-1) ^ (k + 1) * ↑(t ^ (-(a * (k + 1 : ℕ) + (k + 1).choose 2 : ℤ))) *
@@ -133,7 +140,8 @@ private theorem signedGaussianBinomial_neg_natCast_succ (t : Rˣ) (a k : ℕ) :
     have ha : ((a + 1 : ℕ) : ℤ) = a + 1 := by simp
     rw [ha, signedGaussianBinomial_neg_succ, show a + 1 + k = a + (k + 1) by omega]
 
-/-- The **Pascal recursion** `[n+1 k]_t = [n k-1]_t + t^k [n k]_t` for all integers `n` and `k`. -/
+/-- The *Pascal recursion* $`[n+1 k]_t = [n k-1]_t + t^k [n k]_t` for all integers {lean}`n` and
+{lean}`k`. -/
 theorem signedGaussianBinomial_succ (t : Rˣ) (n k : ℤ) :
     signedGaussianBinomial t (n + 1) k =
       signedGaussianBinomial t n (k - 1) + ↑(t ^ k) * signedGaussianBinomial t n k := by
@@ -173,8 +181,8 @@ theorem signedGaussianBinomial_succ (t : Rˣ) (n k : ℤ) :
     linear_combination ((-1) ^ k * ((t : R) ^ a * gaussianBinomial (t : R) (a + k) k +
       gaussianBinomial (t : R) (a + k) (k + 1))) * h₂
 
-/-- The mirrored **Pascal recursion** `[n+1 k]_t = t^(n+1-k) [n k-1]_t + [n k]_t` for all integers
-`n` and `k`. -/
+/-- The mirrored *Pascal recursion* $`[n+1 k]_t = t^{n+1-k} [n k-1]_t + [n k]_t` for all integers
+{lean}`n` and {lean}`k`. -/
 theorem signedGaussianBinomial_succ' (t : Rˣ) (n k : ℤ) :
     signedGaussianBinomial t (n + 1) k =
       ↑(t ^ (n + 1 - k)) * signedGaussianBinomial t n (k - 1) + signedGaussianBinomial t n k := by
@@ -214,8 +222,8 @@ theorem signedGaussianBinomial_succ' (t : Rˣ) (n k : ℤ) :
     linear_combination (-(-1 : R) ^ k * gaussianBinomial (t : R) (a + k) k) * h₁ +
       ((-1) ^ k * gaussianBinomial (t : R) (a + k) (k + 1)) * h₂
 
-/-- The value `[n 1]_t` is `1 + t + ⋯ + t^(n-1)` for `n ≥ 0` and `-(t⁻¹ + ⋯ + t^n)` for `n ≤ 0`. One
-of the two sums is empty. -/
+/-- The value $`[n 1]_t` is $`1 + t + \cdots + t^{n-1}` for $`n \ge 0` and
+$`-(t^{-1} + \cdots + t^n)` for $`n \le 0`. One of the two sums is empty. -/
 theorem signedGaussianBinomial_one_right (t : Rˣ) (n : ℤ) :
     signedGaussianBinomial t n 1 =
       ∑ i ∈ range n.toNat, (t : R) ^ i - ∑ i ∈ range (-n).toNat, ((t⁻¹ : Rˣ) : R) ^ (i + 1) := by
@@ -265,7 +273,8 @@ theorem map_signedGaussianBinomial {S F : Type*} [CommRing S] [FunLike F R S] [R
     simp [← map_zpow]
 
 /-- The product formula at a negative upper index: the inverse-parameter formula
-`TauCeti.qPochhammer_inv` at `x = t^(a+1)`, with the power of `t` from the reflection formula. -/
+{name}`TauCeti.qPochhammer_inv` at $`x = t^{a+1}`, with the power of {lean}`t` from the reflection
+formula. -/
 private theorem prod_one_sub_zpow_neg (t : Rˣ) (a k : ℕ) :
     ∏ i ∈ range k, (1 - ((t ^ (-((a : ℤ) + 1) - i) : Rˣ) : R)) =
       (-1) ^ k * ↑(t ^ (-((a + 1) * k + k.choose 2 : ℤ))) *
@@ -285,8 +294,8 @@ private theorem prod_one_sub_zpow_neg (t : Rˣ) (a k : ℕ) :
     ← Units.val_mul, hscalar, qPochhammer_def, qPochhammer_def] at h
   simpa only [hfactor, Units.val_mul, Units.val_pow_eq_pow_val, ← pow_add] using h
 
-/-- **The product formula for an integer upper index**: `[n k]_t (t;t)_k = ∏_{i<k} (1 - t^(n-i))`
-for every integer `n`. -/
+/-- *The product formula for an integer upper index*: $`[n k]_t (t;t)_k = \prod_{i<k} (1 - t^{n-i})`
+for every integer {lean}`n`. -/
 theorem signedGaussianBinomial_mul_qPochhammer (t : Rˣ) (n : ℤ) (k : ℕ) :
     signedGaussianBinomial t n k * qPochhammer (t : R) t k =
       ∏ i ∈ range k, (1 - ((t ^ (n - i) : Rˣ) : R)) := by
@@ -305,15 +314,16 @@ theorem signedGaussianBinomial_mul_qPochhammer (t : Rˣ) (n : ℤ) (k : ℕ) :
     congr 2
     omega
 
-/-- The product formula determines the coefficient if `(t;t)_k` is not a zero divisor. This applies
-to the variable of the ring of Laurent polynomials over `ℤ`. -/
+/-- The product formula determines the coefficient if $`(t;t)_k` is not a zero divisor. This applies
+to the variable of the ring of Laurent polynomials over $`\mathbb{Z}`. -/
 theorem eq_signedGaussianBinomial_of_mul_qPochhammer_eq {t : Rˣ} {n : ℤ} {k : ℕ} {x : R}
     (ht : IsRightRegular (qPochhammer (t : R) t k))
     (hx : x * qPochhammer (t : R) t k = ∏ i ∈ range k, (1 - ((t ^ (n - i) : Rˣ) : R))) :
     x = signedGaussianBinomial t n k :=
   ht (hx.trans (signedGaussianBinomial_mul_qPochhammer t n k).symm)
 
-/-- At `t = 1` the coefficient is the integer-valued binomial coefficient `Ring.choose n k`. -/
+/-- At $`t = 1` the coefficient is the integer-valued binomial coefficient {lean}`Ring.choose n k`.
+-/
 @[simp]
 theorem signedGaussianBinomial_one (n : ℤ) (k : ℕ) :
     signedGaussianBinomial (1 : Rˣ) n k = ((Ring.choose n k : ℤ) : R) := by
@@ -325,7 +335,7 @@ theorem signedGaussianBinomial_one (n : ℤ) (k : ℕ) :
     rw [Int.negSucc_eq, signedGaussianBinomial_neg_succ, Ring.choose_neg, he, Ring.choose_natCast]
     simp [Int.negOnePow_def, Units.smul_def]
 
-/-- `[-1 1]_t = -t⁻¹`: at a negative upper index the coefficient need not vanish. -/
+/-- $`[-1 1]_t = -t^{-1}`: at a negative upper index the coefficient need not vanish. -/
 theorem signedGaussianBinomial_neg_one_one (t : Rˣ) :
     signedGaussianBinomial t (-1) 1 = -((t⁻¹ : Rˣ) : R) := by
   rw [signedGaussianBinomial_one_right]

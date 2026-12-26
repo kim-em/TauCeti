@@ -13,6 +13,8 @@ import TauCeti.RingTheory.PolynomialLaw.Determinant.Newton
 import TauCeti.RingTheory.PolynomialLaw.Nilpotent
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Reconstruction of determinants from characteristic polynomials
 
@@ -20,22 +22,24 @@ Two determinants of the same degree agree as polynomial laws if their characteri
 polynomials agree on a set spanning the algebra as a module. In particular the polynomials
 at the individual monoid elements determine a determinant on a monoid algebra, including
 its mixed coefficients in positive characteristic. On a group these polynomials form a class
-function (`charpoly_of_mul_mul_inv`). By the integral Newton identities
-(`TauCeti.Determinant.mul_charCoeff_eq_sum_trace_pow`), `TauCeti.Determinant.injective_trace`
+function ({forward}`TauCeti.Determinant.charpoly_of_mul_mul_inv`). By the integral Newton identities
+({name}`TauCeti.Determinant.mul_charCoeff_eq_sum_trace_pow`),
+{forward}`TauCeti.Determinant.injective_trace`
 recovers a determinant from its trace when multiplication by the degree factorial is injective.
 
-At a nilpotent scalar `t`, the elements `1 + t • x` are products of elementary factors
-from the spanning set, and `PolynomialLaw.toFun_add_eq_of_forall_isNilpotent` passes from
-nilpotent `t` to `t = 1` along the line from `1` to any element. The analogous spanning-set
-argument for matrix representations appears in `AlgHom.charpoly_coeff_mem_range_of_span`.
+At a nilpotent scalar $`t`, the elements $`1 + t \cdot x` are products of elementary factors
+from the spanning set, and {name}`PolynomialLaw.toFun_add_eq_of_forall_isNilpotent` passes from
+nilpotent $`t` to $`t = 1` along the line from $`1` to any element. The analogous spanning-set
+argument for matrix representations appears in Amitsur's theorem
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Amitsur")}`AlgHom.charpoly_coeff_mem_range_of_span`
 
 ## References
 
-* G. Chenevier, [*The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*](https://arxiv.org/abs/0809.0415),
+* G. Chenevier, [_The p-adic analytic space of pseudocharacters of a profinite group and
+  pseudorepresentations over arbitrary rings_](https://arxiv.org/abs/0809.0415),
   Lemma 1.12(ii) and Corollary 1.14.
-* S. A. Amitsur, *On the characteristic polynomial of a sum of matrices*,
-  Linear and Multilinear Algebra **8** (1980), 177–182.
+* S. A. Amitsur, _On the characteristic polynomial of a sum of matrices_,
+  Linear and Multilinear Algebra *8* (1980), 177–182.
 -/
 
 public section
@@ -50,7 +54,7 @@ variable {A : Type u} [CommRing A] {R : Type*} [Semiring R] [Algebra A R] {d : �
   (D E : Determinant A R d) {s : Set R}
 
 /-- Agreement of characteristic polynomials on a module-spanning set implies agreement at
-`1 + t • x` after any scalar extension, for every nilpotent scalar `t`. -/
+$`1 + t \cdot x` after any scalar extension, for every nilpotent scalar {lean}`t`. -/
 theorem toFun_one_add_smul_eq_of_isNilpotent_of_span_eq_top
     (hs : Submodule.span A s = ⊤) (h : Set.EqOn D.charpoly E.charpoly s)
     {S : Type*} [CommSemiring S] [Algebra A S] {t : S} (ht : IsNilpotent t) (x : S ⊗[A] R) :
@@ -94,8 +98,8 @@ theorem eq_of_charpoly_eq {G : Type*} [Monoid G] (D E : Determinant A (MonoidAlg
   · rintro _ ⟨g, rfl⟩
     exact h g
 
-/-- On a group `G`, the characteristic polynomial `g ↦ χ_D(g, X)` of a determinant on `A[G]` is a
-class function. -/
+/-- On a group {lean}`G`, the characteristic polynomial $`g \mapsto \chi_D(g, X)` of a determinant
+on $`A[G]` is a class function. -/
 theorem charpoly_of_mul_mul_inv {G : Type*} [Group G] (D : Determinant A (MonoidAlgebra A G) d)
     (k g : G) :
     D.charpoly (MonoidAlgebra.of A G (k * g * k⁻¹)) = D.charpoly (MonoidAlgebra.of A G g) := by
@@ -106,8 +110,8 @@ theorem charpoly_of_mul_mul_inv {G : Type*} [Group G] (D : Determinant A (Monoid
     simp
   rw [hconj, charpoly_units_conj]
 
-/-- Degree-`d` determinants are determined by their trace if multiplication by `d!` in `A`
-is injective, in particular if `d!` is a unit. See Chenevier, Proposition 1.27. -/
+/-- Degree-{lean}`d` determinants are determined by their trace if multiplication by $`d!` in
+{lean}`A` is injective, in particular if $`d!` is a unit. See Chenevier, Proposition 1.27. -/
 theorem injective_trace (hd : IsRegular (d.factorial : A)) :
     Function.Injective (trace : Determinant A R d → R →ₗ[A] A) := by
   intro D E htrace

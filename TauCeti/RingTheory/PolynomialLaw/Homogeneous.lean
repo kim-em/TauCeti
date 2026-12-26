@@ -10,51 +10,56 @@ public import TauCeti.RingTheory.PolynomialLaw.Basic
 import TauCeti.Algebra.MvPolynomial.AevalConstX
 import TauCeti.LinearAlgebra.End.ScalarExtension
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous polynomial laws
 
-A polynomial law `f : M →ₚₗ[R] N` is *homogeneous of degree `n`* if
-`f (s • x) = s ^ n • f x` for every commutative `R`-algebra `S`, every `s : S` and every
-`x : S ⊗[R] M`. The condition is imposed after every scalar extension, not only on `M` itself:
-over a finite field `𝔽_q` the identity law satisfies `s • m = s ^ q • m` for all `s ∈ 𝔽_q` and
-`m ∈ M`, yet it is not homogeneous of degree `q`, as `T • x ≠ T ^ q • x` over `𝔽_q[T]` for
-nonzero `x`.
+A polynomial law $`f : M \to N` over $`R` is _homogeneous of degree $`n`_ if
+$`f(s \cdot x) = s^n \cdot f(x)` for every commutative $`R`-algebra $`S`, every $`s \in S` and
+every $`x \in S \otimes_R M`. The condition is imposed after every scalar extension, not only on
+$`M` itself: over a finite field $`\mathbb{F}_q` the identity law satisfies
+$`s \cdot m = s^q \cdot m` for all $`s \in \mathbb{F}_q` and $`m \in M`, yet it is not homogeneous
+of degree $`q`, as $`T \cdot x \neq T^q \cdot x` over $`\mathbb{F}_q[T]` for nonzero $`x`.
 
-Homogeneous laws of degree `d` are the objects represented by the degree-`d` divided powers
-`Γ^d_R(M)` (Roby), and the degree-one laws are exactly the base changes of linear maps.
+Homogeneous laws of degree $`d` are the objects represented by the degree-$`d` divided powers
+$`\Gamma^d_R(M)` (Roby), and the degree-one laws are exactly the base changes of linear maps.
 
 ## Main declarations
 
-* `PolynomialLaw.IsHomogeneousOfDegree n f`: the law `f` is homogeneous of degree `n`.
-* `PolynomialLaw.IsHomogeneousOfDegree.toFun_smul`: homogeneity holds after scalar extension to
-  algebras in every universe.
-* `PolynomialLaw.homogeneousSubmodule R M N n`: the submodule of laws homogeneous of degree `n`;
-  in particular the zero law is homogeneous of every degree.
-* `PolynomialLaw.IsHomogeneousOfDegree.comp`: composing laws of degrees `p` and `q` gives a law
-  of degree `p * q`.
-* `PolynomialLaw.IsHomogeneousOfDegree.of_comp_toPolynomialLaw`: a law is homogeneous if its
-  composite with the law of a surjective linear map is.
-* `PolynomialLaw.IsHomogeneousOfDegree.ext_ring`: a homogeneous law on the base ring is
-  determined by its value at `1`.
-* `PolynomialLaw.IsHomogeneousOfDegree.toFun'_add`, `PolynomialLaw.IsHomogeneousOfDegree.toFun_add`:
-  a law homogeneous of degree one is additive after every scalar extension.
-* `PolynomialLaw.IsHomogeneousOfDegree.toLinearMap`: the ground map of a law homogeneous of degree
-  one, as a linear map, whose polynomial law is the original law.
-* `LinearMap.toLinearMap_isHomogeneousOfDegree_toPolynomialLaw`: conversely, the linear map
-  recovered from `u.toPolynomialLaw` is `u`.
-* `PolynomialLaw.isHomogeneousOfDegree_one_iff`: a law is homogeneous of degree one if and only
-  if it is the polynomial law `u.toPolynomialLaw` of a linear map `u`.
-* `PolynomialLaw.range_toPolynomialLawₗ`, `PolynomialLaw.homogeneousSubmoduleOneEquiv`: the
-  laws homogeneous of degree one are the image of `LinearMap.toPolynomialLawₗ`, which identifies
-  `M →ₗ[R] N` with `homogeneousSubmodule R M N 1`.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree`: the law $`f` is homogeneous of degree $`n`.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.toFun_smul`: homogeneity holds after scalar
+  extension to algebras in every universe.
+* {forward}`PolynomialLaw.homogeneousSubmodule`: the submodule of laws homogeneous of degree
+  $`n`; in particular the zero law is homogeneous of every degree.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.comp`: composing laws of degrees $`p` and $`q`
+  gives a law of degree $`p \cdot q`.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.of_comp_toPolynomialLaw`: a law is homogeneous if
+  its composite with the law of a surjective linear map is.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.ext_ring`: a homogeneous law on the base ring is
+  determined by its value at $`1`.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.toFun'_add`,
+  {forward}`PolynomialLaw.IsHomogeneousOfDegree.toFun_add`: a law homogeneous of degree one is
+  additive after every scalar extension.
+* {forward}`PolynomialLaw.IsHomogeneousOfDegree.toLinearMap`: the ground map of a law homogeneous
+  of degree one, as a linear map, whose polynomial law is the original law.
+* {forward}`LinearMap.toLinearMap_isHomogeneousOfDegree_toPolynomialLaw`: conversely, the linear
+  map recovered from {name}`LinearMap.toPolynomialLaw` of $`u` is $`u`.
+* {forward}`PolynomialLaw.isHomogeneousOfDegree_one_iff`: a law is homogeneous of degree one if
+  and only if it is the polynomial law {name}`LinearMap.toPolynomialLaw` of a linear map $`u`.
+* {forward}`PolynomialLaw.range_toPolynomialLawₗ`,
+  {forward}`PolynomialLaw.homogeneousSubmoduleOneEquiv`: the laws homogeneous of degree one are
+  the image of {name}`LinearMap.toPolynomialLawₗ`, which identifies the $`R`-linear maps
+  $`M \to N` with {forward}`PolynomialLaw.homogeneousSubmodule` in degree $`1`.
 
 ## References
 
-* N. Roby, *Lois polynômes et lois formelles en théorie des modules*, Ann. Sci. École Norm.
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_, Ann. Sci. École Norm.
   Sup. (3) 80 (1963), 213-348
-* [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*, §1.1](https://arxiv.org/abs/0809.0415)
+* [G. Chenevier, _The p-adic analytic space of pseudocharacters of a profinite group and
+  pseudorepresentations over arbitrary rings_, §1.1](https://arxiv.org/abs/0809.0415)
 -/
 
 public section
@@ -72,9 +77,10 @@ namespace PolynomialLaw
 variable {R : Type u} [CommSemiring R] {M N P : Type*} [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
 
-/-- A polynomial law `f : M →ₚₗ[R] N` is homogeneous of degree `n` if
-`f (s • x) = s ^ n • f x` for every commutative `R`-algebra `S`, every `s : S` and every
-`x : S ⊗[R] M`. See `IsHomogeneousOfDegree.toFun_smul` for algebras in other universes. -/
+/-- A polynomial law {lean}`f : M →ₚₗ[R] N` is homogeneous of degree {lean}`n` if
+$`f (s \cdot x) = s^n \cdot f x` for every commutative {lean}`R`-algebra $`S`, every $`s : S` and
+every $`x : S \otimes_{R} M`. See {forward}`IsHomogeneousOfDegree.toFun_smul` for algebras in other
+universes. -/
 def IsHomogeneousOfDegree (n : ℕ) (f : M →ₚₗ[R] N) : Prop :=
   ∀ (S : Type u) [CommSemiring S] [Algebra R S] (s : S) (x : S ⊗[R] M),
     f.toFun' S (s • x) = s ^ n • f.toFun' S x
@@ -92,15 +98,15 @@ theorem toFun'_smul (hf : f.IsHomogeneousOfDegree n) {S : Type u} [CommSemiring 
     [Algebra R S] (s : S) (x : S ⊗[R] M) : f.toFun' S (s • x) = s ^ n • f.toFun' S x :=
   hf S s x
 
-/-- Homogeneity of a polynomial law holds after scalar extension to a commutative `R`-algebra in
-an arbitrary universe. -/
+/-- Homogeneity of a polynomial law holds after scalar extension to a commutative {lean}`R`-algebra
+in an arbitrary universe. -/
 theorem toFun_smul (hf : f.IsHomogeneousOfDegree n) {S : Type*} [CommSemiring S] [Algebra R S]
     (s : S) (x : S ⊗[R] M) : f.toFun S (s • x) = s ^ n • f.toFun S x := by
   obtain ⟨k, ψ, p, q, rfl, rfl⟩ := exists_lift' x s
   rw [← AlgHom.rTensor_toLinearMap_apply_smul, ← isCompat_apply, ← toFun'_eq_toFun, hf.toFun'_smul,
     AlgHom.rTensor_toLinearMap_apply_smul, map_pow, toFun'_eq_toFun, isCompat_apply]
 
-/-- The ground map of a law homogeneous of degree `n` is homogeneous of degree `n`. -/
+/-- The ground map of a law homogeneous of degree {lean}`n` is homogeneous of degree {lean}`n`. -/
 theorem ground_smul (hf : f.IsHomogeneousOfDegree n) (r : R) (m : M) :
     f.ground (r • m) = r ^ n • f.ground m := by
   rw [ground_apply, ground_apply, tmul_smul, hf.toFun'_smul, map_smul]
@@ -112,15 +118,15 @@ theorem add {g : M →ₚₗ[R] N} (hf : f.IsHomogeneousOfDegree n) (hg : g.IsHo
 theorem smul (hf : f.IsHomogeneousOfDegree n) (r : R) : (r • f).IsHomogeneousOfDegree n :=
   fun S _ _ s x ↦ by simp only [smul_def, Pi.smul_apply, hf.toFun'_smul, smul_comm r]
 
-/-- Composing a law homogeneous of degree `q` with one homogeneous of degree `p` gives a law
-homogeneous of degree `p * q`. -/
+/-- Composing a law homogeneous of degree {lean}`q` with one homogeneous of degree {lean}`p` gives a
+law homogeneous of degree $`p \cdot q`. -/
 theorem comp {g : N →ₚₗ[R] P} {p q : ℕ} (hg : g.IsHomogeneousOfDegree q)
     (hf : f.IsHomogeneousOfDegree p) : (g.comp f).IsHomogeneousOfDegree (p * q) :=
   fun S _ _ s x ↦ by
     simp only [comp_toFun', Function.comp_apply, hf.toFun'_smul, hg.toFun'_smul, pow_mul]
 
-/-- A law `g` is homogeneous of degree `n` if its composite with the law of a surjective linear map
-`u` is. -/
+/-- A law {lean}`g` is homogeneous of degree {lean}`n` if its composite with the law of a surjective
+linear map {lean}`u` is. -/
 theorem of_comp_toPolynomialLaw {g : N →ₚₗ[R] P} {u : M →ₗ[R] N} (hu : Function.Surjective u)
     (h : (g.comp u.toPolynomialLaw).IsHomogeneousOfDegree n) : g.IsHomogeneousOfDegree n :=
   fun S _ _ s y ↦ by
@@ -128,9 +134,9 @@ theorem of_comp_toPolynomialLaw {g : N →ₚₗ[R] P} {u : M →ₗ[R] N} (hu :
     simpa only [comp_toFun', Function.comp_apply, LinearMap.toPolynomialLaw_toFun',
       LinearMap.map_smul] using h.toFun'_smul s x
 
-/-- A law on the base ring `R` homogeneous of degree `n` is determined by its value at `1`: after
-scalar extension to `S`, every element of `S ⊗[R] R` is a multiple `s • (1 ⊗ 1)`, which the law
-sends to `s ^ n • (1 ⊗ f 1)`. -/
+/-- A law on the base ring {lean}`R` homogeneous of degree {lean}`n` is determined by its value at
+$`1`: after scalar extension to $`S`, every element of $`S \otimes_{R} R` is a multiple
+$`s \cdot (1 \otimes 1)`, which the law sends to $`s^n \cdot (1 \otimes f 1)`. -/
 theorem ext_ring {f g : R →ₚₗ[R] N} (hf : f.IsHomogeneousOfDegree n)
     (hg : g.IsHomogeneousOfDegree n) (h : f.ground 1 = g.ground 1) : f = g := by
   ext S _ _ x
@@ -150,7 +156,8 @@ theorem isHomogeneousOfDegree_id : (id : M →ₚₗ[R] M).IsHomogeneousOfDegree
   fun S _ _ s x ↦ by simp only [id_apply', id_eq, pow_one]
 
 variable (R M N) in
-/-- The submodule of polynomial laws `M →ₚₗ[R] N` which are homogeneous of degree `n`. -/
+/-- The submodule of polynomial laws {lean}`M →ₚₗ[R] N` which are homogeneous of degree {lean}`n`.
+-/
 def homogeneousSubmodule (n : ℕ) : Submodule R (M →ₚₗ[R] N) where
   carrier := {f | f.IsHomogeneousOfDegree n}
   add_mem' := IsHomogeneousOfDegree.add
@@ -222,7 +229,8 @@ theorem toFun'_add (hf : f.IsHomogeneousOfDegree 1) (S : Type u) [CommSemiring S
   rw [hsum, LinearMap.rTensor_add, LinearMap.add_apply, key, key] at h
   simpa using h.symm
 
-/-- A polynomial law homogeneous of degree one sends `s ⊗ₜ m` to `s ⊗ₜ f.ground m`. -/
+/-- A polynomial law homogeneous of degree one sends {lean}`s ⊗ₜ[R] m` to
+{lean}`s ⊗ₜ[R] f.ground m`. -/
 theorem toFun'_tmul (hf : f.IsHomogeneousOfDegree 1) {S : Type u} [CommSemiring S]
     [Algebra R S] (s : S) (m : M) : f.toFun' S (s ⊗ₜ[R] m) = s ⊗ₜ[R] f.ground m := by
   have h := hf.toFun'_smul s ((1 : S) ⊗ₜ[R] m)
@@ -251,7 +259,7 @@ theorem toPolynomialLaw_toLinearMap (hf : f.IsHomogeneousOfDegree 1) :
   | add x y hx hy => rw [map_add, hx, hy, hf.toFun'_add]
 
 /-- A polynomial law homogeneous of degree one is additive after scalar extension to a
-commutative `R`-algebra in an arbitrary universe. -/
+commutative {lean}`R`-algebra in an arbitrary universe. -/
 theorem toFun_add (hf : f.IsHomogeneousOfDegree 1) (S : Type*) [CommSemiring S] [Algebra R S]
     (x y : S ⊗[R] M) : f.toFun S (x + y) = f.toFun S x + f.toFun S y := by
   rw [← hf.toPolynomialLaw_toLinearMap, LinearMap.toPolynomialLaw_toFun, map_add]
@@ -259,7 +267,7 @@ theorem toFun_add (hf : f.IsHomogeneousOfDegree 1) (S : Type*) [CommSemiring S] 
 end IsHomogeneousOfDegree
 
 /-- A polynomial law is homogeneous of degree one if and only if it is the polynomial law of a
-linear map, namely of its ground map `IsHomogeneousOfDegree.toLinearMap`. -/
+linear map, namely of its ground map {name}`IsHomogeneousOfDegree.toLinearMap`. -/
 theorem isHomogeneousOfDegree_one_iff {f : M →ₚₗ[R] N} :
     f.IsHomogeneousOfDegree 1 ↔ ∃ u : M →ₗ[R] N, u.toPolynomialLaw = f :=
   ⟨fun hf ↦ ⟨hf.toLinearMap, hf.toPolynomialLaw_toLinearMap⟩,
@@ -267,7 +275,7 @@ theorem isHomogeneousOfDegree_one_iff {f : M →ₚₗ[R] N} :
 
 end PolynomialLaw
 
-/-- The linear map recovered from the polynomial law of a linear map `u` is `u`. -/
+/-- The linear map recovered from the polynomial law of a linear map {lean}`u` is {lean}`u`. -/
 @[simp]
 theorem LinearMap.toLinearMap_isHomogeneousOfDegree_toPolynomialLaw {R : Type u}
     [CommSemiring R] {M N : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -288,8 +296,8 @@ theorem range_toPolynomialLawₗ :
   simp [isHomogeneousOfDegree_one_iff]
 
 variable (R M N) in
-/-- Linear maps `M →ₗ[R] N` are identified with polynomial laws homogeneous of degree one, by
-`LinearMap.toPolynomialLaw` with inverse `IsHomogeneousOfDegree.toLinearMap`. -/
+/-- Linear maps {lean}`M →ₗ[R] N` are identified with polynomial laws homogeneous of degree one, by
+{name}`LinearMap.toPolynomialLaw` with inverse {name}`IsHomogeneousOfDegree.toLinearMap`. -/
 def homogeneousSubmoduleOneEquiv : (M →ₗ[R] N) ≃ₗ[R] homogeneousSubmodule R M N 1 where
   toFun u := ⟨u.toPolynomialLaw, u.isHomogeneousOfDegree_toPolynomialLaw⟩
   invFun f := (mem_homogeneousSubmodule.mp f.property).toLinearMap

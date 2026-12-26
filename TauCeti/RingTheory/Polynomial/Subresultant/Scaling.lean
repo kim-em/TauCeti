@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Algebra.Polynomial.Sturm.Sequence
 public import TauCeti.RingTheory.Polynomial.Subresultant.Euclidean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact scaling along the signed remainder sequence
 
-The structure theorem identifies subresultants with signed remainders up to nonzero scalars.
-Here `Polynomial.sturmSubresultantFactor` records the scalars explicitly as products of signs
-and powers of leading coefficients. For consecutive entries `a, b, c` of the signed remainder
+The structure theorem identifies subresultants with signed remainders up to nonzero scalars. Here
+{forward}`Polynomial.sturmSubresultantFactor` records the scalars explicitly as products of signs
+and powers of leading coefficients. For consecutive entries $`a, b, c` of the signed remainder
 sequence, one reduction contributes
-`(-1) ^ ((deg a - j + 1) * (deg b - j)) * lc(b) ^ (deg a - deg c)`.
-The first step uses a supplied formal bound `m ≥ deg p` in place of `deg p`.
-Multiplying these factors transports every subresultant below the next remainder degree.
+$`(-1)^{(\deg a - j + 1) \cdot (\deg b - j)} \cdot lc(b)^{\deg a - \deg c}`. The first step uses a
+supplied formal bound $`m \ge \deg p` in place of $`\deg p`. Multiplying these factors transports
+every subresultant below the next remainder degree.
 
-`Polynomial.subresultant_eq_sturmSubresultantFactor_mul` gives this exact transport.
+{forward}`Polynomial.subresultant_eq_sturmSubresultantFactor_mul` gives this exact transport.
 The two endpoint formulas give the precise multiples of a remainder at the upper and lower
 ends of its degree gap. These identities retain the determinant normalization, rather than
 normalizing every remainder to be monic. They work in arbitrary characteristic, including two.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapter 8 (subresultants and signed remainder sequences).
 -/
 
@@ -36,10 +39,10 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- The product of the first `i` Euclidean scaling factors for the subresultant of index `j`.
-The first step uses the formal left bound `m`; later steps use actual degrees.
-Missing entries of the signed remainder sequence are read as zero. The transport theorem uses
-this product only while the required entries exist and `j` is below the next entry's degree. -/
+/-- The product of the first {lean}`i` Euclidean scaling factors for the subresultant of index
+{lean}`j`. The first step uses the formal left bound {lean}`m`; later steps use actual degrees.
+Missing entries of the signed remainder sequence are read as zero. The transport theorem uses this
+product only while the required entries exist and {lean}`j` is below the next entry's degree. -/
 noncomputable def sturmSubresultantFactor (p q : K[X]) (m j i : ℕ) : K :=
   ∏ k ∈ Finset.range i,
     (-1) ^ (((if k = 0 then m else ((sturmSeq p q)[k]?.getD 0).natDegree) - j + 1) *
@@ -108,10 +111,10 @@ private theorem natDegree_succ_le_ite_of_getElem?_sturmSeq {p q a b : K[X]} {m i
   · simpa only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ↓reduceIte] using
       (natDegree_lt_of_getElem?_sturmSeq ha hb).le
 
-/-- **Exact transport of subresultants along signed remainders.** For the consecutive entries
-`a, b` at positions `i, i + 1`, every subresultant below `deg b` is the corresponding
-subresultant of `(a, b)` multiplied by the explicit product of the preceding step factors.
-The first left bound is `m`; subsequent left bounds are actual degrees.
+/-- *Exact transport of subresultants along signed remainders.* For the consecutive entries
+$`a, b` at positions $`i, i + 1`, every subresultant below $`\deg b` is the corresponding
+subresultant of $`(a, b)` multiplied by the explicit product of the preceding step factors.
+The first left bound is {lean}`m`; subsequent left bounds are actual degrees.
 The first two input degrees need not be ordered. -/
 theorem subresultant_eq_sturmSubresultantFactor_mul {p q a b : K[X]} {m i j : ℕ}
     (hp : p.natDegree ≤ m)
@@ -141,9 +144,9 @@ theorem subresultant_eq_sturmSubresultantFactor_mul {p q a b : K[X]} {m i j : �
     simp only [Option.getD_some, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false,
       ↓reduceIte]
 
-/-- **The upper end of a degree gap, with its exact scalar.** If `a, b, c` are consecutive
-signed remainders, the subresultant at `deg b - 1` is the displayed nonzero scalar multiple
-of `c`. Only the initial pair additionally requires `deg q ≤ m`. -/
+/-- *The upper end of a degree gap, with its exact scalar.* If $`a, b, c` are consecutive
+signed remainders, the subresultant at $`\deg b - 1` is the displayed nonzero scalar multiple
+of {lean}`c`. Only the initial pair additionally requires $`\deg q \le m`. -/
 theorem subresultant_natDegree_sub_one_eq_sturmSubresultantFactor_mul
     {p q a b c : K[X]} {m i : ℕ} (hp : p.natDegree ≤ m) (hq : i = 0 → q.natDegree ≤ m)
     (ha : (sturmSeq p q)[i]? = some a) (hb : (sturmSeq p q)[i + 1]? = some b)
@@ -160,10 +163,10 @@ theorem subresultant_natDegree_sub_one_eq_sturmSubresultantFactor_mul
     hrec]
   simp [mul_assoc]
 
-/-- **The lower end of a degree gap, with its exact scalar.** For three consecutive signed
-remainders, the subresultant at `deg c` is the displayed multiple of `c`. The power of
-`-lc(c)` records the size of the gap from `deg b` to `deg c`. Only the initial pair
-additionally requires `deg q ≤ m`. -/
+/-- *The lower end of a degree gap, with its exact scalar.* For three consecutive signed remainders,
+the subresultant at $`\deg c` is the displayed multiple of {lean}`c`. The power of
+$`-\operatorname{lc}(c)` records the size of the gap from $`\deg b` to $`\deg c`. Only the initial
+pair additionally requires $`\deg q \le m`. -/
 theorem subresultant_natDegree_eq_sturmSubresultantFactor_mul
     {p q a b c : K[X]} {m i : ℕ} (hp : p.natDegree ≤ m) (hq : i = 0 → q.natDegree ≤ m)
     (ha : (sturmSeq p q)[i]? = some a) (hb : (sturmSeq p q)[i + 1]? = some b)

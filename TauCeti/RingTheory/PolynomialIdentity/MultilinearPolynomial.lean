@@ -11,40 +11,47 @@ public import Mathlib.LinearAlgebra.FreeAlgebra
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 import TauCeti.LinearAlgebra.FreeAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear polynomials
 
-For a family `α : Equiv.Perm (Fin d) → R` of coefficients in a commutative semiring `R`, the
-*multilinear polynomial* with coefficients `α` is the noncommutative polynomial
-`∑_σ α(σ) x_{σ 0} ... x_{σ (d-1)}`
-in the letters `x_0, ..., x_{d-1}`, the sum over all permutations `σ` of `Fin d`
-(`TauCeti.multilinearPolynomial`). Each of its words contains each letter exactly once.
+For a family $`\alpha : \operatorname{Perm}(\operatorname{Fin}(d)) \to R` of coefficients in a
+commutative semiring $`R`, the _multilinear polynomial_ with coefficients $`\alpha` is the
+noncommutative polynomial $`\sum_\sigma \alpha(\sigma) x_{\sigma(0)} \cdots x_{\sigma(d-1)}` in the
+letters $`x_0, \ldots, x_{d-1}`, the sum over all permutations $`\sigma` of {forward_lean}`Fin d`
+({forward}`TauCeti.multilinearPolynomial`). Each of its words contains each letter exactly once.
 
 ## Main definitions
 
-* `TauCeti.multilinearPolynomial`: the multilinear polynomial with coefficient family `α`.
+* {forward}`TauCeti.multilinearPolynomial`: the multilinear polynomial with coefficient family
+  $`\alpha`.
 
 ## Main statements
 
-* `TauCeti.lift_multilinearPolynomial`: the evaluation at `x : Fin d → A` in an `R`-algebra `A`
-  is the sum `∑_σ α(σ) x_{σ 0} ... x_{σ (d-1)}` computed in `A`.
-* `TauCeti.lift_multilinearPolynomial_eq_sum_domDomCongr`: this evaluation is the `R`-multilinear
-  map `∑_σ α(σ) • (a ↦ a_{σ 0} ... a_{σ (d-1)})`.
-* `TauCeti.multilinearPolynomial_eq_linearCombination`: the multilinear polynomial is the linear
-  combination of the words `x_{σ 0} ... x_{σ (d-1)}` with weights `α`, so it is `R`-linear in `α`
-  (`TauCeti.multilinearPolynomial_zero`, `TauCeti.multilinearPolynomial_add`,
-  `TauCeti.multilinearPolynomial_smul`).
-* `TauCeti.multilinearPolynomial_fin_zero`: for `d = 0` the multilinear polynomial is the
-  constant `α(1)`.
-* `TauCeti.basisFreeMonoid_repr_multilinearPolynomial`: the coefficient of the word
-  `x_{σ 0} ... x_{σ (d-1)}` in `multilinearPolynomial α` is `α(σ)`, so the multilinear polynomial
-  is injective in `α` (`TauCeti.multilinearPolynomial_injective`,
-  `TauCeti.multilinearPolynomial_eq_zero_iff`).
+* {forward}`TauCeti.lift_multilinearPolynomial`: the evaluation at
+  $`x : \operatorname{Fin}(d) \to A` in an $`R`-algebra $`A` is the sum
+  $`\sum_\sigma \alpha(\sigma) x_{\sigma(0)} \cdots x_{\sigma(d-1)}` computed in $`A`.
+* {forward}`TauCeti.lift_multilinearPolynomial_eq_sum_domDomCongr`: this evaluation is the
+  $`R`-multilinear map
+  $`\sum_\sigma \alpha(\sigma) \cdot (a \mapsto a_{\sigma(0)} \cdots a_{\sigma(d-1)})`.
+* {forward}`TauCeti.multilinearPolynomial_eq_linearCombination`: the multilinear polynomial is the
+  linear combination of the words $`x_{\sigma(0)} \cdots x_{\sigma(d-1)}` with weights $`\alpha`, so
+  it is $`R`-linear in $`\alpha` ({forward}`TauCeti.multilinearPolynomial_zero`,
+  {forward}`TauCeti.multilinearPolynomial_add`, {forward}`TauCeti.multilinearPolynomial_smul`).
+* {forward}`TauCeti.multilinearPolynomial_fin_zero`: for $`d = 0` the multilinear polynomial is the
+  constant $`\alpha(1)`.
+* {forward}`TauCeti.basisFreeMonoid_repr_multilinearPolynomial`: the coefficient of the word
+  $`x_{\sigma(0)} \cdots x_{\sigma(d-1)}` in $`\operatorname{multilinearPolynomial}(\alpha)` is
+  $`\alpha(\sigma)`, so the multilinear polynomial is injective in $`\alpha`
+  ({forward}`TauCeti.multilinearPolynomial_injective`,
+  {forward}`TauCeti.multilinearPolynomial_eq_zero_iff`).
 
 ## References
 
-* R. Bezrukavnikov, *18.706 Noncommutative Algebra*, lecture notes, MIT OpenCourseWare, Spring
+* R. Bezrukavnikov, _18.706 Noncommutative Algebra_, lecture notes, MIT OpenCourseWare, Spring
   2023, Lecture 22.
 -/
 
@@ -58,25 +65,27 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {d : ℕ}
 
-/-- The *multilinear polynomial* `∑_σ α(σ) x_{σ 0} ... x_{σ (d-1)}` with coefficient family `α`
-in the free algebra on `d` letters over `R`, the sum over all permutations `σ` of `Fin d`. -/
+/-- The _multilinear polynomial_ $`\sum_\sigma \alpha(\sigma) x_{\sigma(0)} \cdots x_{\sigma(d-1)}`
+with coefficient family {lean}`α` in the free algebra on {lean}`d` letters over {lean}`R`, the sum
+over all permutations $`\sigma` of {lean}`Fin d`. -/
 noncomputable def multilinearPolynomial (α : Perm (Fin d) → R) : FreeAlgebra R (Fin d) :=
   ∑ σ : Perm (Fin d), α σ • (List.ofFn fun i => ι R (σ i)).prod
 
-/-- Unfolding `TauCeti.multilinearPolynomial`. -/
+/-- Unfolding {name}`TauCeti.multilinearPolynomial`. -/
 theorem multilinearPolynomial_def (α : Perm (Fin d) → R) :
     multilinearPolynomial α = ∑ σ : Perm (Fin d), α σ • (List.ofFn fun i => ι R (σ i)).prod :=
   (rfl)
 
-/-- The multilinear polynomial with coefficient family `α` is the linear combination of the words
-`x_{σ 0} ... x_{σ (d-1)}` with weights `α`. In particular it is `R`-linear in `α`. -/
+/-- The multilinear polynomial with coefficient family {lean}`α` is the linear combination of the
+words $`x_{\sigma(0)} \cdots x_{\sigma(d-1)}` with weights {lean}`α`. In particular it is
+{lean}`R`-linear in {lean}`α`. -/
 theorem multilinearPolynomial_eq_linearCombination (α : Perm (Fin d) → R) :
     multilinearPolynomial α =
       Fintype.linearCombination R (fun σ : Perm (Fin d) => (List.ofFn fun i => ι R (σ i)).prod)
         α := by
   rw [multilinearPolynomial_def, Fintype.linearCombination_apply]
 
-/-- The multilinear polynomial with the zero coefficient family is `0`. -/
+/-- The multilinear polynomial with the zero coefficient family is $`0`. -/
 @[simp]
 theorem multilinearPolynomial_zero : multilinearPolynomial (0 : Perm (Fin d) → R) = 0 := by
   simp [multilinearPolynomial_eq_linearCombination]
@@ -93,15 +102,15 @@ theorem multilinearPolynomial_smul (c : R) (α : Perm (Fin d) → R) :
     multilinearPolynomial (c • α) = c • multilinearPolynomial α := by
   simp [multilinearPolynomial_eq_linearCombination]
 
-/-- The multilinear polynomial in no letters is the constant `α 1`. -/
+/-- The multilinear polynomial in no letters is the constant {lean}`α 1`. -/
 @[simp]
 theorem multilinearPolynomial_fin_zero (α : Perm (Fin 0) → R) :
     multilinearPolynomial α = algebraMap R (FreeAlgebra R (Fin 0)) (α 1) := by
   rw [multilinearPolynomial_def, Fintype.sum_subsingleton _ 1, List.ofFn_zero, List.prod_nil,
     Algebra.algebraMap_eq_smul_one]
 
-/-- The coefficient of the word `x_{σ 0} ... x_{σ (d-1)}` in the multilinear polynomial with
-coefficient family `α` is `α σ`. -/
+/-- The coefficient of the word $`x_{\sigma(0)} \cdots x_{\sigma(d-1)}` in the multilinear
+polynomial with coefficient family {lean}`α` is {lean}`α σ`. -/
 theorem basisFreeMonoid_repr_multilinearPolynomial (α : Perm (Fin d) → R) (σ : Perm (Fin d)) :
     (basisFreeMonoid R (Fin d)).repr (multilinearPolynomial α) (FreeMonoid.ofList (List.ofFn σ)) =
       α σ := by
@@ -127,16 +136,17 @@ theorem multilinearPolynomial_eq_zero_iff {α : Perm (Fin d) → R} :
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- The evaluation of the multilinear polynomial with coefficient family `α` at `x` is the sum
-`∑_σ α(σ) x_{σ 0} ... x_{σ (d-1)}` computed in `A`. -/
+/-- The evaluation of the multilinear polynomial with coefficient family {lean}`α` at {lean}`x` is
+the sum $`\sum_\sigma \alpha(\sigma) x_{\sigma(0)} \cdots x_{\sigma(d-1)}` computed in {lean}`A`. -/
 theorem lift_multilinearPolynomial (α : Perm (Fin d) → R) (x : Fin d → A) :
     lift R x (multilinearPolynomial α) =
       ∑ σ : Perm (Fin d), α σ • (List.ofFn fun i => x (σ i)).prod := by
   simp [multilinearPolynomial_def, map_list_prod, List.map_ofFn, Function.comp_def]
 
 variable (A) in
-/-- The evaluation `x ↦ lift R x (multilinearPolynomial α)` in `A` is the `R`-multilinear map
-`∑_σ α(σ) • (a ↦ a_{σ 0} ... a_{σ (d-1)})`. -/
+/-- The evaluation {lean}`fun x : Fin d → A => lift R x (multilinearPolynomial α)` in {lean}`A` is
+the {lean}`R`-multilinear map
+$`\sum_\sigma \alpha(\sigma) \cdot (a \mapsto a_{\sigma(0)} \cdots a_{\sigma(d-1)})`. -/
 theorem lift_multilinearPolynomial_eq_sum_domDomCongr (α : Perm (Fin d) → R) :
     (fun x : Fin d → A => lift R x (multilinearPolynomial α)) =
       ⇑(∑ σ : Perm (Fin d), α σ • (MultilinearMap.mkPiAlgebraFin R d A).domDomCongr σ) := by

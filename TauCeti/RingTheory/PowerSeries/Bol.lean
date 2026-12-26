@@ -10,26 +10,29 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.Derivation.Bol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bol's identity for formal power series
 
-This file specializes Bol's identity for derivations (`TauCeti.RingTheory.Derivation.Bol`) to
-formal power series over a field `K`, with the derivation `d⁄dX`, `N = a X + b` and
-`L = c X + d`. Then `D (D N) = 0 = D (D L)` and `D N * L - N * D L = a d - b c`. When `d = 0`,
-`L⁻¹ = 0` and both sides of each identity vanish, so the statements hold for all `a, b, c, d`.
+This file specializes Bol's identity for derivations ({module}`TauCeti.RingTheory.Derivation.Bol`)
+to formal power series over a field $`K`, with the derivation $`\frac{d}{dX}`, $`N = a X + b` and
+$`L = c X + d`. Then $`D(D(N)) = 0 = D(D(L))` and $`D(N) \cdot L - N \cdot D(L) = a(d) - b(c)`. When
+$`d = 0`, $`L^{-1} = 0` and both sides of each identity vanish, so the statements hold for all
+$`a, b, c, d`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.iterate_derivative_pow_add_mul_inv_pow_add_one`: Bol's identity
-  `D^r (N ^ (j + r) * L⁻¹ ^ (j + 1)) =
-  (j + r) ⋯ (j + 1) • (a d - b c) ^ r * N ^ j * L⁻¹ ^ (j + r + 1)`.
-* `TauCeti.PowerSeries.iterate_derivative_pow_mul_aeval`: Bol's identity for polynomials
-  composed with `N L⁻¹`.
+* {forward}`TauCeti.PowerSeries.iterate_derivative_pow_add_mul_inv_pow_add_one`: Bol's identity
+  $`D^r(N^{j + r} \cdot L^{-1\,(j + 1)}) = (j + r) \cdots (j + 1) \cdot (a d - b c)^r \cdot N^j \cdot L^{-1\,(j + r + 1)}`.
+* {forward}`TauCeti.PowerSeries.iterate_derivative_pow_mul_aeval`: Bol's identity for polynomials
+  composed with $`N L^{-1}`.
 
 ## References
 
-* K. Buzzard, *On p-adic families of automorphic forms*, in *Modular curves and abelian
+* K. Buzzard, _On p-adic families of automorphic forms_, in *Modular curves and abelian
   varieties*, Progr. Math. 224, Birkhäuser, 2004, §7.
 -/
 
@@ -43,36 +46,35 @@ namespace TauCeti.PowerSeries
 
 variable {K : Type*} [Field K]
 
-/-- The second derivative of an affine power series `a X + b` vanishes. -/
+/-- The second derivative of an affine power series {lean}`C a * X + C b` vanishes. -/
 private theorem derivative_derivative_C_mul_X_add_C (a b : K) :
     d⁄dX (d⁄dX (C a * X + C b)) = 0 := by
   simp
 
-/-- The Wronskian-type expression `D N * L - N * D L` for `N = a X + b` and `L = c X + d` is the
-constant `a d - b c`. -/
+/-- The Wronskian-type expression $`D(N) \cdot L - N \cdot D(L)` for $`N = a X + b` and
+$`L = c X + d` is the constant {lean}`a * d - b * c`. -/
 private theorem derivative_mul_sub_mul_derivative (a b c d : K) :
     d⁄dX (C a * X + C b) * (C c * X + C d) - (C a * X + C b) * d⁄dX (C c * X + C d) =
       C (a * d - b * c) := by
   simp only [map_add, derivative_C_mul_X, derivative_C, add_zero, map_sub, map_mul]
   ring
 
-/-- The constant coefficient of `c X + d` is `d`. -/
+/-- The constant coefficient of {lean}`C c * X + C d` is {lean}`d`. -/
 private theorem constantCoeff_C_mul_X_add_C (c d : K) : constantCoeff (C c * X + C d) = d := by
   rw [map_add, map_mul, constantCoeff_X, mul_zero, constantCoeff_C, zero_add]
 
-/-- `c X + d` is invertible when `d ≠ 0`. -/
+/-- {lean}`C c * X + C d` is invertible when $`d \ne 0`. -/
 private theorem mul_inv_C_mul_X_add_C (c : K) {d : K} (hd : d ≠ 0) :
     (C c * X + C d) * (C c * X + C d)⁻¹ = 1 :=
   PowerSeries.mul_inv_cancel _ (by rwa [constantCoeff_C_mul_X_add_C])
 
-/-- The inverse of `c X` is `0`, because its constant coefficient vanishes. -/
+/-- The inverse of {lean}`C c * X` is $`0`, because its constant coefficient vanishes. -/
 private theorem inv_C_mul_X_add_C_zero (c : K) : (C c * X + C (0 : K))⁻¹ = 0 :=
   PowerSeries.inv_eq_zero.2 (constantCoeff_C_mul_X_add_C c 0)
 
-/-- **Bol's identity** for formal power series over a field: with `N = a X + b` and
-`L = c X + d`, `D^r (N ^ (j + r) * L⁻¹ ^ (j + 1)) =
-(j + r) ⋯ (j + 1) • (a d - b c) ^ r * N ^ j * L⁻¹ ^ (j + r + 1)`. When `d = 0` both sides vanish,
-because `L⁻¹ = 0`. -/
+/-- *Bol's identity* for formal power series over a field: with $`N = a X + b` and $`L = c X + d`,
+$`D^r(N^{j + r} \cdot L^{-1\,(j + 1)}) = (j + r) \cdots (j + 1) \cdot (a d - b c)^r \cdot N^j \cdot L^{-1\,(j + r + 1)}`.
+When $`d = 0` both sides vanish, because $`L^{-1} = 0`. -/
 theorem iterate_derivative_pow_add_mul_inv_pow_add_one (a b c d : K) (j r : ℕ) :
     d⁄dX^[r] ((C a * X + C b) ^ (j + r) * (C c * X + C d)⁻¹ ^ (j + 1)) =
       (j + r).descFactorial r •
@@ -84,9 +86,10 @@ theorem iterate_derivative_pow_add_mul_inv_pow_add_one (a b c d : K) (j r : ℕ)
       (derivative_derivative_C_mul_X_add_C c d) (mul_inv_C_mul_X_add_C c hd),
       derivative_mul_sub_mul_derivative]
 
-/-- **Bol's identity for polynomials**, over formal power series over a field: with
-`N = a X + b` and `L = c X + d`, for every polynomial `f` and every `n : ℕ`,
-`D^(n + 1) (L ^ n * f (N L⁻¹)) = (a d - b c) ^ (n + 1) * L⁻¹ ^ (n + 2) * f^(n + 1) (N L⁻¹)`. -/
+/-- *Bol's identity for polynomials*, over formal power series over a field: with $`N = a X + b` and
+$`L = c X + d`, for every polynomial {lean}`f` and every $`n : \mathbb{N}`,
+$`D^{n + 1}(L^n \cdot f(N L^{-1})) = (a d - b c)^{n + 1} \cdot (L^{-1})^{n + 2} \cdot f^{(n + 1)}(N L^{-1})`.
+-/
 theorem iterate_derivative_pow_mul_aeval (a b c d : K) (n : ℕ) (f : K[X]) :
     d⁄dX^[n + 1]
         ((C c * X + C d) ^ n * Polynomial.aeval ((C a * X + C b) * (C c * X + C d)⁻¹) f) =

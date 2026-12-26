@@ -11,20 +11,25 @@ public import TauCeti.RingTheory.PowerSeries.GaussNorm.CoeffBound
 import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
 
+set_option doc.verso true
+
 /-!
 # Integral exponential factors from cyclic averaging
 
-A series `G` without constant term can be split into one congruence part and its complement.
-If the exponentials of the differences between `G` and its character-weighted rotations are
-integral in a parameter `T`, the exponential of the complement is integral in `T` too, provided
-the order of the rotation group is a unit. After a dilation that makes `T` integral in the
+A series $`G` without constant term can be split into one congruence part and its complement.
+If the exponentials of the differences between $`G` and its character-weighted rotations are
+integral in a parameter $`T`, the exponential of the complement is integral in $`T` too, provided
+the order of the rotation group is a unit. After a dilation that makes $`T` integral in the
 original variable, this isolates the one congruence part as the only remaining exponential factor.
 
-This is the cyclic averaging step of `New.CMLattice.expSubst_negLogThetaPart_sub_mem` and
-`New.CMLattice.exists_rescale_theta_eq_mul_expSubst` in
-[lsernau/grh-lean, `New/Derivatives/FormalGroup/Exponent.lean` at `72fead1`][exponent].
+This is the cyclic averaging step of
+[New.CMLattice.expSubst\_negLogThetaPart\_sub\_mem][Exponent-206] and
+[New.CMLattice.exists\_rescale\_theta\_eq\_mul\_expSubst][Exponent-240] in
+[lsernau/grh-lean, New/Derivatives/FormalGroup/Exponent.lean at 72fead1][exponent].
 
 [exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
+[Exponent-206]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean#L206
+[Exponent-240]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean#L240
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] [Algebra ℚ K] {m r : ℕ} {ζ : K}
 
-/-- The `m`-th power of the exponential of the complement of the `r`-th congruence part is the
-product of the exponentials of the corresponding differences at the powers of a primitive
-`m`-th root of unity. -/
+/-- The {lean}`m`-th power of the exponential of the complement of the {lean}`r`-th congruence part
+is the product of the exponentials of the corresponding differences at the powers of a primitive
+{lean}`m`-th root of unity. -/
 theorem subst_exp_sub_congruencePart_pow (hζ : IsPrimitiveRoot ζ m) {G : K⟦X⟧}
     (hG : constantCoeff G = 0) :
     ((exp K).subst (G - congruencePart m r G)) ^ m =
@@ -54,8 +59,8 @@ section Integral
 
 variable {L : Type*} [NormedField L] [IsUltrametricDist L] [Algebra ℚ L] {ω : L}
 
-/-- If all character-weighted rotation differences exponentiate to integral series in `T`, then
-so does the complement of the corresponding congruence part, for a rotation group of unit
+/-- If all character-weighted rotation differences exponentiate to integral series in {lean}`T`,
+then so does the complement of the corresponding congruence part, for a rotation group of unit
 order. The parameter need only have zero constant term. -/
 theorem exists_subst_exp_sub_congruencePart_eq_subst_of_rotations (hω : IsPrimitiveRoot ω m)
     (hm : ‖(m : L)‖ = 1) {G T : L⟦X⟧} (hG : constantCoeff G = 0) (hT : constantCoeff T = 0)
@@ -80,10 +85,10 @@ theorem exists_subst_exp_sub_congruencePart_eq_subst_of_rotations (hω : IsPrimi
   simpa only [h₀, constantCoeff_subst_of_constantCoeff_zero' hT,
     Algebra.algebraMap_self_apply] using (congrArg constantCoeff he).symm
 
-/-- After scaling by `a` so that `T(a X)` has integral coefficients, the exponential of `G`
-factors as an integral series times the exponential of the scaled congruence part. This uses
-integrality of the rotation differences in `T` before the scaling. The integral factor has
-constant term one. For a normalized theta series, take `G` to be its formal logarithm. -/
+/-- After scaling by {lean}`a` so that $`T(a X)` has integral coefficients, the exponential of
+{lean}`G` factors as an integral series times the exponential of the scaled congruence part. This
+uses integrality of the rotation differences in {lean}`T` before the scaling. The integral factor
+has constant term one. For a normalized theta series, take {lean}`G` to be its formal logarithm. -/
 theorem exists_rescale_subst_exp_eq_mul_of_rotations (hω : IsPrimitiveRoot ω m)
     (hm : ‖(m : L)‖ = 1) {G T : L⟦X⟧} (hG : constantCoeff G = 0) (hT : constantCoeff T = 0)
     {a : L} (ha : ∀ n, ‖coeff n (rescale a T)‖ ≤ 1)

@@ -12,81 +12,94 @@ import Mathlib.Algebra.Module.Rat
 import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Elementary
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chern character polynomials
 
-The Chern character of a complex vector bundle `E` of rank `n` with Chern roots `x₁, …, xₙ` is
-`ch(E) = ∑ᵢ exp(xᵢ)`. Its degree-`2k` component `(x₁ᵏ + ⋯ + xₙᵏ) / k!` is a symmetric function of
-the roots, hence a polynomial `chₖ(c₁, …, cₙ)` in the Chern classes, which are the elementary
-symmetric functions of the roots. Following Milnor and Stasheff (§16), `chₖ = sₖ / k!`, where
-`sₖ` is the integral Newton polynomial `TauCeti.newtonMvPolynomial`. This file defines these
-universal rational polynomials and proves, for formal roots in any commutative `ℚ`-algebra, the
-identities the Chern character inherits from the exponential: `ch₀` is the rank, the generating
-function is the sum of the exponentials of the roots, and the root forms of
-`ch(E ⊕ F) = ch(E) + ch(F)`, `ch(E ⊗ F) = ch(E) ch(F)`, `ch(E ⊗ L) = ch(E) exp(c₁(L))` and
-`chₖ(E*) = (-1)ᵏ chₖ(E)`. By the splitting principle these root identities give the corresponding
-identities for the Chern character of vector bundles.
+The Chern character of a complex vector bundle $`E` of rank $`n` with Chern roots
+$`x_1, \ldots, x_n` is $`ch(E) = \sum_i \exp(x_i)`. Its degree-$`2k` component
+$`(x_1^k + \cdots + x_n^k) / k!` is a symmetric function of the roots, hence a polynomial
+$`ch_k(c_1, \ldots, c_n)` in the Chern classes, which are the elementary symmetric functions of the
+roots. Following Milnor and Stasheff (§16), $`ch_k = s_k / k!`, where $`s_k` is the integral Newton
+polynomial {name}`TauCeti.newtonMvPolynomial`. This file defines these universal rational
+polynomials and proves, for formal roots in any commutative $`\mathbb{Q}`-algebra, the identities
+the Chern character inherits from the exponential: $`ch_0` is the rank, the generating function is
+the sum of the exponentials of the roots, and the root forms of $`ch(E \oplus F) = ch(E) + ch(F)`,
+$`ch(E \otimes F) = ch(E) ch(F)`, $`ch(E \otimes L) = ch(E) \exp(c_1(L))` and
+$`ch_k(E^*) = (-1)^k ch_k(E)`. By the splitting principle these root identities give the
+corresponding identities for the Chern character of vector bundles.
 
 Conversely, the Chern character determines the Chern classes. In terms of the total Chern series
-`c(t) = 1 + c₁ t + ⋯ + cₙ tⁿ` (`TauCeti.chernSeries`), Newton's identities say that its
-logarithmic derivative is the generating function of the Newton power sums `sₖ = k! chₖ`:
+$`c(t) = 1 + c_1 t + \cdots + c_n t^n` ({forward}`TauCeti.chernSeries`), Newton's identities say
+that its logarithmic derivative is the generating function of the Newton power sums
+$`s_k = k! ch_k`:
 
-`t c'(t) = c(t) ∑_{k ≥ 1} (-1)^(k-1) sₖ tᵏ`
+$`t c'(t) = c(t) \sum_{k \ge 1} (-1)^{k-1} s_k t^k`
 
-(`TauCeti.X_mul_derivative_chernSeries`), for arbitrary Chern classes in any commutative ring.
-This identity is additive along `c(K ⊕ W) = c(K) c(W)`, so it determines the total Chern class
-`c(I) = c(K) / c(W)` of a virtual bundle `I = K - W` from the power sums `sₖ(I) = sₖ(K) - sₖ(W)`,
-in any ring with unique division by positive integers. In particular, if the Chern character of
-`I` is concentrated in degrees `0` and `2`, `ch(I) = rank I + u`, then `c(I) = exp(u)` and the
-Segre class is `s(I) = c(I)⁻¹ = exp(-u)`. Over the integers the exponential is replaced by a
-sequence `γₖ` of divided powers `uᵏ / k!`, characterized by `γ₀ = 1` and `(k + 1) γ_{k+1} = u γₖ`,
-which exist without denominators for the quadratic classes `u` of
-`TauCeti.Algebra.Algebra.PairingDividedPower`. This is the algebra by which the Chern and Segre
-classes of the index bundle of the family of Dirac operators over the Picard torus of a
-four-manifold with `b₂⁺ = 1` are read off from its Chern character, which has no components of
-degree above two; these Segre classes enter the wall-crossing formula for Seiberg–Witten
-invariants.
+({forward}`TauCeti.X_mul_derivative_chernSeries`), for arbitrary Chern classes in any commutative
+ring. This identity is additive along $`c(K \oplus W) = c(K) c(W)`, so it determines the total Chern
+class $`c(I) = c(K) / c(W)` of a virtual bundle $`I = K - W` from the power sums
+$`s_k(I) = s_k(K) - s_k(W)`, in any ring with unique division by positive integers. In particular,
+if the Chern character of $`I` is concentrated in degrees $`0` and $`2`,
+$`\operatorname{ch}(I) = \operatorname{rank} I + u`, then $`c(I) = \exp(u)` and the Segre class is
+$`s(I) = c(I)^{-1} = \exp(-u)`. Over the integers the exponential is replaced by a sequence
+$`\gamma_k` of divided powers $`u^k / k!`, characterized by $`\gamma_0 = 1` and
+$`(k + 1) \gamma_{k+1} = u \gamma_k`, which exist without denominators for the quadratic classes
+$`u` of {module -checked}`TauCeti.Algebra.Algebra.PairingDividedPower`. This is the algebra by which
+the Chern and Segre classes of the index bundle of the family of Dirac operators over the Picard
+torus of a four-manifold with $`b_2^+ = 1` are read off from its Chern character, which has no
+components of degree above two; these Segre classes enter the wall-crossing formula for
+Seiberg–Witten invariants.
 
 ## Main definitions
 
-* `TauCeti.chernCharacterPolynomial n k`: the polynomial `chₖ = sₖ / k!` in `n` variables over
-  `ℚ`, where the variable `j : Fin n` stands for the Chern class `c_{j+1}`.
-* `TauCeti.chernSeries c`: the total Chern series `1 + c₁ t + ⋯ + cₙ tⁿ`.
+* {forward_lean}`TauCeti.chernCharacterPolynomial n k`: the polynomial $`ch_k = s_k / k!` in $`n`
+  variables over $`\mathbb{Q}`, where the variable $`j : \operatorname{Fin}(n)` stands for the Chern
+  class $`c_{j+1}`.
+* {forward}`TauCeti.chernSeries` applied to $`c`: the total Chern series
+  $`1 + c_1 t + \cdots + c_n t^n`.
 
 ## Main results
 
-* `TauCeti.chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial`,
-  `TauCeti.C_factorial_mul_chernCharacterPolynomial`: `chₖ` is the rational Newton polynomial
-  divided by `k!`, and `k! chₖ` is the integral Newton polynomial.
-* `Multiset.aeval_esymm_chernCharacterPolynomial`: for a multiset `s` of `n` roots,
-  `chₖ(e₁(s), …, eₙ(s)) = (∑_{x ∈ s} xᵏ) / k!`.
-* `Multiset.mk_aeval_esymm_chernCharacterPolynomial`: the generating function
-  `∑ₖ chₖ(e₁(s), …, eₙ(s)) tᵏ = ∑_{x ∈ s} exp(x t)`.
-* `Multiset.aeval_esymm_add_chernCharacterPolynomial`: additivity on a union of roots.
-* `Multiset.aeval_esymm_product_chernCharacterPolynomial`: multiplicativity on the
+* {forward}`TauCeti.chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial`,
+  {forward}`TauCeti.C_factorial_mul_chernCharacterPolynomial`: $`ch_k` is the rational Newton
+  polynomial divided by $`k!`, and $`k! ch_k` is the integral Newton polynomial.
+* {forward}`Multiset.aeval_esymm_chernCharacterPolynomial`: for a multiset $`s` of $`n` roots,
+  $`ch_k(e_1(s), \ldots, e_n(s)) = (\sum_{x \in s} x^k) / k!`.
+* {forward}`Multiset.mk_aeval_esymm_chernCharacterPolynomial`: the generating function
+  $`\sum_k ch_k(e_1(s), \ldots, e_n(s)) t^k = \sum_{x \in s} \exp(x t)`.
+* {forward}`Multiset.aeval_esymm_add_chernCharacterPolynomial`: additivity on a union of roots.
+* {forward}`Multiset.aeval_esymm_product_chernCharacterPolynomial`: multiplicativity on the
   pairwise sums of two families of roots.
-* `Multiset.aeval_esymm_map_add_chernCharacterPolynomial`: twisting by the root of a line.
-* `TauCeti.aeval_neg_one_pow_mul_chernCharacterPolynomial`: replacing `cⱼ` by `(-1)ʲ cⱼ`
-  multiplies `chₖ` by `(-1)ᵏ`.
-* `TauCeti.chernCharacterPolynomial_zero_right`, `TauCeti.chernCharacterPolynomial_one_right`,
-  `TauCeti.chernCharacterPolynomial_two_right`, `TauCeti.chernCharacterPolynomial_three_right`:
-  `ch₀ = n`, `ch₁ = c₁`, `ch₂ = (c₁² - 2c₂) / 2` and `ch₃ = (c₁³ - 3c₁c₂ + 3c₃) / 6`.
-* `TauCeti.chernSeries_esymm`: for Chern roots `s`, the total Chern series is `∑ₖ eₖ(s) tᵏ`.
-* `TauCeti.X_mul_derivative_chernSeries`: Newton's identities `t c'(t) = c(t) ∑ (-1)^(k-1) sₖ tᵏ`.
-* `TauCeti.chernSeries_eq_chernSeries_mul_mk`,
-  `TauCeti.chernSeries_eq_chernSeries_mul_mk_neg_one_pow_mul`: a virtual bundle `I = K - W` with
-  `s₁(I) = u` and `sₖ(I) = 0` for `k ≥ 2` has `c(K) = c(W) ∑ γₖ tᵏ` and `c(W) = c(K) ∑ (-1)ᵏ γₖ tᵏ`
-  for the divided powers `γₖ` of `u`.
-* `TauCeti.chernSeries_eq_chernSeries_mul_rescale_exp`: over `ℚ`, `ch(I) = rank I + x` gives
-  `c(K) = c(W) exp(x t)`.
+* {forward}`Multiset.aeval_esymm_map_add_chernCharacterPolynomial`: twisting by the root of a line.
+* {forward}`TauCeti.aeval_neg_one_pow_mul_chernCharacterPolynomial`: replacing $`c_j` by
+  $`(-1)^j c_j` multiplies $`ch_k` by $`(-1)^k`.
+* {forward}`TauCeti.chernCharacterPolynomial_zero_right`,
+  {forward}`TauCeti.chernCharacterPolynomial_one_right`,
+  {forward}`TauCeti.chernCharacterPolynomial_two_right`,
+  {forward}`TauCeti.chernCharacterPolynomial_three_right`: $`ch_0 = n`, $`ch_1 = c_1`,
+  $`ch_2 = (c_1^2 - 2c_2) / 2` and $`ch_3 = (c_1^3 - 3c_1c_2 + 3c_3) / 6`.
+* {forward}`TauCeti.chernSeries_esymm`: for Chern roots $`s`, the total Chern series is
+  $`\sum_k e_k(s) t^k`.
+* {forward}`TauCeti.X_mul_derivative_chernSeries`: Newton's identities
+  $`t c'(t) = c(t) \sum (-1)^{k-1} s_k t^k`.
+* {forward}`TauCeti.chernSeries_eq_chernSeries_mul_mk`,
+  {forward}`TauCeti.chernSeries_eq_chernSeries_mul_mk_neg_one_pow_mul`: a virtual bundle
+  $`I = K - W` with $`s_1(I) = u` and $`s_k(I) = 0` for $`k \ge 2` has
+  $`c(K) = c(W) \sum \gamma_k t^k` and $`c(W) = c(K) \sum (-1)^k \gamma_k t^k` for the divided
+  powers $`\gamma_k` of $`u`.
+* {forward}`TauCeti.chernSeries_eq_chernSeries_mul_rescale_exp`: over $`\mathbb{Q}`,
+  $`\operatorname{ch}(I) = \operatorname{rank} I + x` gives $`c(K) = c(W) \exp(x t)`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §16 and Problem 16-A.
-* F. Hirzebruch, *Topological Methods in Algebraic Geometry*, Springer (1966), §10.1.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1` and the
+* F. Hirzebruch, _Topological Methods in Algebraic Geometry_, Springer (1966), §10.1.
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1` and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832.
 -/
 
@@ -100,50 +113,51 @@ namespace TauCeti
 
 variable (n k : ℕ)
 
-/-- The **Chern character polynomial** `chₖ` in `n` variables: the integral Newton polynomial
-`sₖ`, viewed over `ℚ` and divided by `k!`. Evaluated at the Chern classes `c₁, …, cₙ` of a
-complex vector bundle of rank `n`, it gives the degree-`2k` component of the Chern character.
-The variable `j : Fin n` stands for `c_{j+1}`. -/
+/-- The *Chern character polynomial* $`ch_k` in {lean}`n` variables: the integral Newton polynomial
+$`s_k`, viewed over $`\mathbb{Q}` and divided by $`k!`. Evaluated at the Chern classes
+$`c_1, \ldots, c_n` of a complex vector bundle of rank {lean}`n`, it gives the degree-$`2k`
+component of the Chern character. The variable $`j : \operatorname{Fin}(n)` stands for $`c_{j+1}`.
+-/
 noncomputable def chernCharacterPolynomial : MvPolynomial (Fin n) ℚ :=
   C (k ! : ℚ)⁻¹ * map (Int.castRingHom ℚ) (newtonMvPolynomial ℤ n k)
 
-/-- The definition of `TauCeti.chernCharacterPolynomial`: `chₖ = sₖ / k!` with `sₖ` the integral
-Newton polynomial. -/
+/-- The definition of {name}`TauCeti.chernCharacterPolynomial`: $`ch_k = s_k / k!` with $`s_k` the
+integral Newton polynomial. -/
 theorem chernCharacterPolynomial_def :
     chernCharacterPolynomial n k =
       C (k ! : ℚ)⁻¹ * map (Int.castRingHom ℚ) (newtonMvPolynomial ℤ n k) :=
   (rfl)
 
-/-- The Chern character polynomial `chₖ` is the rational Newton polynomial divided by `k!`. -/
+/-- The Chern character polynomial $`ch_k` is the rational Newton polynomial divided by $`k!`. -/
 theorem chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial :
     chernCharacterPolynomial n k = C (k ! : ℚ)⁻¹ * newtonMvPolynomial ℚ n k := by
   rw [chernCharacterPolynomial_def, map_newtonMvPolynomial]
 
-/-- **Integrality of the Chern character**: `k! chₖ` is the integral Newton polynomial `sₖ`. -/
+/-- *Integrality of the Chern character*: $`k! ch_k` is the integral Newton polynomial $`s_k`. -/
 theorem C_factorial_mul_chernCharacterPolynomial :
     C (k ! : ℚ) * chernCharacterPolynomial n k =
       map (Int.castRingHom ℚ) (newtonMvPolynomial ℤ n k) := by
   rw [chernCharacterPolynomial_def, ← mul_assoc, ← C_mul,
     mul_inv_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)), C_1, one_mul]
 
-/-- **The degree-zero Chern character is the rank**: `ch₀ = n`. -/
+/-- *The degree-zero Chern character is the rank*: $`ch_0 = n`. -/
 @[simp]
 theorem chernCharacterPolynomial_zero_right : chernCharacterPolynomial n 0 = n := by
   simp [chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial]
 
-/-- **The linear Chern character**: `ch₁ = c₁`. -/
+/-- *The linear Chern character*: $`ch_1 = c_1`. -/
 @[simp]
 theorem chernCharacterPolynomial_one_right : chernCharacterPolynomial (n + 1) 1 = X 0 := by
   simp [chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial, newtonMvPolynomial_one_right]
 
-/-- **The quadratic Chern character**: in at least two variables, `ch₂ = (c₁² - 2c₂) / 2`. -/
+/-- *The quadratic Chern character*: in at least two variables, $`ch_2 = (c_1^2 - 2c_2) / 2`. -/
 theorem chernCharacterPolynomial_two_right :
     chernCharacterPolynomial (n + 2) 2 = C (1 / 2 : ℚ) * (X 0 ^ 2 - 2 * X 1) := by
   rw [chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial, newtonMvPolynomial_two_right]
   norm_num [Nat.factorial]
 
-/-- **The cubic Chern character**: in at least three variables,
-`ch₃ = (c₁³ - 3c₁c₂ + 3c₃) / 6`. -/
+/-- *The cubic Chern character*: in at least three variables,
+$`ch_3 = (c_1^3 - 3c_1c_2 + 3c_3) / 6`. -/
 theorem chernCharacterPolynomial_three_right :
     chernCharacterPolynomial (n + 3) 3 =
       C (1 / 6 : ℚ) * (X 0 ^ 3 - 3 * X 0 * X 1 + 3 * X 2) := by
@@ -156,17 +170,18 @@ section CommSemiring
 
 variable {S : Type*} [CommSemiring S] [Algebra ℚ S]
 
-/-- **Root description of the Chern character polynomial**: for a multiset `s` of `n` roots in a
-commutative `ℚ`-algebra, `chₖ(e₁(s), …, eₙ(s)) = (∑_{x ∈ s} xᵏ) / k!`. -/
+/-- *Root description of the Chern character polynomial*: for a multiset {lean}`s` of {lean}`n`
+roots in a commutative $`\mathbb{Q}`-algebra,
+$`ch_k(e_1(s), \ldots, e_n(s)) = (\sum_{x \in s} x^k) / k!`. -/
 theorem _root_.Multiset.aeval_esymm_chernCharacterPolynomial (s : Multiset S) (hs : s.card = n) :
     aeval (fun j : Fin n => s.esymm (j + 1)) (chernCharacterPolynomial n k) =
       algebraMap ℚ S (k ! : ℚ)⁻¹ * (s.map (· ^ k)).sum := by
   rw [chernCharacterPolynomial_eq_C_mul_newtonMvPolynomial, map_mul, aeval_C,
     Multiset.aeval_esymm_newtonMvPolynomial s hs]
 
-/-- **Additivity of the Chern character**: on the union of a family `s` of `n` roots and a family
-`t` of `m` roots, the Chern character polynomial is the sum of its values on `s` and on `t`. This
-is the root form of `ch(E ⊕ F) = ch(E) + ch(F)`. -/
+/-- *Additivity of the Chern character*: on the union of a family {lean}`s` of {lean}`n` roots and a
+family {lean}`t` of {lean}`m` roots, the Chern character polynomial is the sum of its values on
+{lean}`s` and on {lean}`t`. This is the root form of $`ch(E \oplus F) = ch(E) + ch(F)`. -/
 theorem _root_.Multiset.aeval_esymm_add_chernCharacterPolynomial {m : ℕ} (s t : Multiset S)
     (hs : s.card = n) (ht : t.card = m) :
     aeval (fun j : Fin (n + m) => (s + t).esymm (j + 1)) (chernCharacterPolynomial (n + m) k) =
@@ -177,8 +192,8 @@ theorem _root_.Multiset.aeval_esymm_add_chernCharacterPolynomial {m : ℕ} (s t 
     Multiset.aeval_esymm_chernCharacterPolynomial t ht, Multiset.map_add, Multiset.sum_add,
     mul_add]
 
-/-- **Stability of the Chern character**: in positive degree, setting `cₙ₊₁ = 0` in the Chern
-character polynomial for `n + 1` variables gives the one for `n` variables. -/
+/-- *Stability of the Chern character*: in positive degree, setting $`c_{n+1} = 0` in the Chern
+character polynomial for $`n + 1` variables gives the one for {lean}`n` variables. -/
 @[simp]
 theorem aeval_snoc_zero_chernCharacterPolynomial (hk : k ≠ 0) (c : Fin n → S) :
     aeval (Fin.snoc c 0) (chernCharacterPolynomial (n + 1) k) =
@@ -191,8 +206,9 @@ section CommRing
 
 variable {S : Type*} [CommRing S] [Algebra ℚ S]
 
-/-- **The Chern character is the sum of the exponentials of the roots**: for a multiset `s` of
-`n` roots in a commutative `ℚ`-algebra, `∑ₖ chₖ(e₁(s), …, eₙ(s)) tᵏ = ∑_{x ∈ s} exp(x t)`. -/
+/-- *The Chern character is the sum of the exponentials of the roots*: for a multiset {lean}`s` of
+{lean}`n` roots in a commutative $`\mathbb{Q}`-algebra,
+$`\sum_k ch_k(e_1(s), \ldots, e_n(s)) t^k = \sum_{x \in s} \exp(x t)`. -/
 theorem _root_.Multiset.mk_aeval_esymm_chernCharacterPolynomial (s : Multiset S) (hs : s.card = n) :
     PowerSeries.mk (fun k =>
         aeval (fun j : Fin n => s.esymm (j + 1)) (chernCharacterPolynomial n k)) =
@@ -203,10 +219,11 @@ theorem _root_.Multiset.mk_aeval_esymm_chernCharacterPolynomial (s : Multiset S)
   refine congrArg Multiset.sum (Multiset.map_congr rfl fun x _ => ?_)
   simp [PowerSeries.coeff_rescale, PowerSeries.coeff_exp, mul_comm]
 
-/-- **Multiplicativity of the Chern character**: for a family `s` of `n` roots and a family `t` of
-`m` roots, the Chern character polynomial on the `n * m` pairwise sums `x + y`, `x ∈ s`, `y ∈ t`,
-is the convolution of its values on `s` and on `t`. The Chern roots of a tensor product `E ⊗ F`
-are these pairwise sums, so this is the root form of `ch(E ⊗ F) = ch(E) ch(F)`. -/
+/-- *Multiplicativity of the Chern character*: for a family {lean}`s` of {lean}`n` roots and a
+family {lean}`t` of {lean}`m` roots, the Chern character polynomial on the $`n \cdot m` pairwise
+sums $`x + y`, $`x \in s`, $`y \in t`, is the convolution of its values on {lean}`s` and on
+{lean}`t`. The Chern roots of a tensor product $`E \otimes F` are these pairwise sums, so this is
+the root form of $`ch(E \otimes F) = ch(E) ch(F)`. -/
 theorem _root_.Multiset.aeval_esymm_product_chernCharacterPolynomial {m : ℕ} (s t : Multiset S)
     (hs : s.card = n) (ht : t.card = m) :
     aeval (fun j : Fin (n * m) => ((s ×ˢ t).map fun p => p.1 + p.2).esymm (j + 1))
@@ -226,10 +243,10 @@ theorem _root_.Multiset.aeval_esymm_product_chernCharacterPolynomial {m : ℕ} (
     ← Multiset.mk_aeval_esymm_chernCharacterPolynomial t ht, PowerSeries.coeff_mul]
   simp only [PowerSeries.coeff_mk]
 
-/-- **The Chern character of a line twist**: for a family `s` of `n` roots and the root `y` of a
-line bundle, the Chern character polynomial on the shifted roots `x + y` is the convolution of
-its values on `s` with the coefficients `yʲ / j!` of `exp y`. This is the root form of
-`ch(E ⊗ L) = ch(E) exp(c₁(L))`. -/
+/-- *The Chern character of a line twist*: for a family {lean}`s` of {lean}`n` roots and the root
+{lean}`y` of a line bundle, the Chern character polynomial on the shifted roots $`x + y` is the
+convolution of its values on {lean}`s` with the coefficients $`y^j / j!` of $`\exp y`. This is the
+root form of $`ch(E \otimes L) = ch(E) \exp(c_1(L))`. -/
 theorem _root_.Multiset.aeval_esymm_map_add_chernCharacterPolynomial (s : Multiset S)
     (hs : s.card = n) (y : S) :
     aeval (fun j : Fin n => (s.map (· + y)).esymm (j + 1)) (chernCharacterPolynomial n k) =
@@ -246,8 +263,8 @@ theorem _root_.Multiset.aeval_esymm_map_add_chernCharacterPolynomial (s : Multis
   rw [Multiset.aeval_esymm_chernCharacterPolynomial (n := 1) {y} rfl]
   simp
 
-/-- **The Chern character of the dual**: replacing each Chern class `cⱼ` by `(-1)ʲ cⱼ`, as
-passing to the dual bundle does, multiplies `chₖ` by `(-1)ᵏ`. -/
+/-- *The Chern character of the dual*: replacing each Chern class $`c_j` by $`(-1)^j c_j`, as
+passing to the dual bundle does, multiplies $`ch_k` by $`(-1)^k`. -/
 theorem aeval_neg_one_pow_mul_chernCharacterPolynomial (c : Fin n → S) :
     aeval (fun j : Fin n => (-1) ^ (j.val + 1) * c j) (chernCharacterPolynomial n k) =
       (-1) ^ k * aeval c (chernCharacterPolynomial n k) := by
@@ -264,31 +281,31 @@ section CommSemiring
 
 variable {A : Type*} [CommSemiring A] {n : ℕ}
 
-/-- The **total Chern series** `1 + c₁ t + ⋯ + cₙ tⁿ` of Chern classes `c₁, …, cₙ`, where
-`c j` stands for `c_{j+1}`. For a complex vector bundle of rank `n` it is the generating function
-of its Chern classes. -/
+/-- The *total Chern series* $`1 + c_1 t + \cdots + c_n t^n` of Chern classes $`c_1, \ldots, c_n`,
+where {lean}`c` applied to $`j` stands for $`c_{j+1}`. For a complex vector bundle of rank {lean}`n`
+it is the generating function of its Chern classes. -/
 noncomputable def chernSeries (c : Fin n → A) : PowerSeries A :=
   PowerSeries.mk fun k => if k = 0 then 1 else if h : k - 1 < n then c ⟨k - 1, h⟩ else 0
 
-/-- The coefficients of the total Chern series: `1`, then `c₁, …, cₙ`, then `0`. -/
+/-- The coefficients of the total Chern series: $`1`, then $`c_1, \ldots, c_n`, then $`0`. -/
 theorem coeff_chernSeries (c : Fin n → A) (k : ℕ) :
     PowerSeries.coeff k (chernSeries c) =
       if k = 0 then 1 else if h : k - 1 < n then c ⟨k - 1, h⟩ else 0 :=
   PowerSeries.coeff_mk _ _
 
-/-- The total Chern series has constant coefficient `c₀ = 1`. -/
+/-- The total Chern series has constant coefficient $`c_0 = 1`. -/
 @[simp]
 theorem constantCoeff_chernSeries (c : Fin n → A) :
     PowerSeries.constantCoeff (chernSeries c) = 1 := by
   simp [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_chernSeries]
 
-/-- The coefficient of `t^(j+1)` in the total Chern series is the Chern class `c_{j+1}`. -/
+/-- The coefficient of $`t^{j+1}` in the total Chern series is the Chern class $`c_{j+1}`. -/
 @[simp]
 theorem coeff_succ_chernSeries (c : Fin n → A) (j : Fin n) :
     PowerSeries.coeff (j + 1) (chernSeries c) = c j := by
   simp [coeff_chernSeries]
 
-/-- The total Chern series of a bundle of rank `n` has no terms of degree above `n`. -/
+/-- The total Chern series of a bundle of rank {lean}`n` has no terms of degree above {lean}`n`. -/
 theorem coeff_chernSeries_of_lt (c : Fin n → A) {k : ℕ} (hk : n < k) :
     PowerSeries.coeff k (chernSeries c) = 0 := by
   rw [coeff_chernSeries]
@@ -303,17 +320,17 @@ theorem map_chernSeries {B : Type*} [CommSemiring B] (f : A →+* B) (c : Fin n 
   split_ifs <;> simp
 
 open PowerSeries in
-/-- Changing coefficients along a ring hom commutes with the Euler operator `t d/dt` applied to
-the total Chern series. -/
+/-- Changing coefficients along a ring hom commutes with the Euler operator $`t \frac{d}{dt}`
+applied to the total Chern series. -/
 private theorem map_X_mul_derivative_chernSeries {B : Type*} [CommSemiring B] (f : A →+* B)
     (c : Fin n → A) :
     PowerSeries.map f (PowerSeries.X * d⁄dX (chernSeries c)) =
       PowerSeries.X * d⁄dX (chernSeries (f ∘ c)) := by
   rw [map_mul, PowerSeries.map_X, ← PowerSeries.derivative_map, map_chernSeries]
 
-/-- **The splitting principle for the total Chern series**: if the Chern classes are the elementary
-symmetric functions of a multiset `s` of `n` Chern roots, the total Chern series is the generating
-function `∑ₖ eₖ(s) tᵏ = ∏_{x ∈ s} (1 + x t)` of these functions. -/
+/-- *The splitting principle for the total Chern series*: if the Chern classes are the elementary
+symmetric functions of a multiset {lean}`s` of {lean}`n` Chern roots, the total Chern series is the
+generating function $`\sum_k e_k(s) t^k = \prod_{x \in s} (1 + x t)` of these functions. -/
 theorem chernSeries_esymm (s : Multiset A) (hs : s.card = n) :
     chernSeries (fun j : Fin n => s.esymm (j + 1)) = PowerSeries.mk s.esymm := by
   ext (_ | k)
@@ -331,14 +348,14 @@ section CommRing
 variable {A : Type*} [CommRing A] {n : ℕ}
 
 open PowerSeries in
-/-- **Newton's identities for Chern classes.** The total Chern series `c(t)` of Chern classes
-`c₁, …, cₙ` has logarithmic derivative
+/-- *Newton's identities for Chern classes.* The total Chern series $`c(t)` of Chern classes
+$`c_1, \ldots, c_n` has logarithmic derivative
 
-`t c'(t) = c(t) ∑_{k ≥ 1} (-1)^(k-1) sₖ(c₁, …, cₙ) tᵏ`,
+$`t c'(t) = c(t) \sum_{k \ge 1} (-1)^{k-1} s_k(c_1, \ldots, c_n) t^k`,
 
-where `sₖ = k! chₖ` is the Newton polynomial `TauCeti.newtonMvPolynomial`. For Chern roots `xᵢ`
-this is `t (log ∏ᵢ (1 + xᵢ t))' = ∑ᵢ xᵢ t / (1 + xᵢ t)`. The coefficients of `R` are arbitrary;
-the Newton polynomial over `R` is the image of the integral one. -/
+where $`s_k = k! ch_k` is the Newton polynomial {name}`TauCeti.newtonMvPolynomial`. For Chern roots
+$`x_i` this is $`t (\log \prod_i (1 + x_i t))' = \sum_i x_i t / (1 + x_i t)`. The coefficients of
+{lean}`R` are arbitrary; the Newton polynomial over {lean}`R` is the image of the integral one. -/
 theorem X_mul_derivative_chernSeries (R : Type*) [CommRing R] [Algebra R A] (c : Fin n → A) :
     PowerSeries.X * d⁄dX (chernSeries c) = chernSeries c *
       mk fun k => if k = 0 then 0 else (-1) ^ (k + 1) * aeval c (newtonMvPolynomial R n k) := by
@@ -379,16 +396,18 @@ theorem X_mul_derivative_chernSeries (R : Type*) [CommRing R] [Algebra R A] (c :
   simp only [PowerSeries.coeff_map, coeff_mk]
   split_ifs <;> simp
 
-/-- **The total Chern class of a virtual bundle whose Chern character is concentrated in degrees
-`0` and `2`.** Let `cK` and `cW` be the Chern classes of complex vector bundles `K` and `W` of ranks
-`n` and `m`, in a commutative ring with unique division by positive integers, such as the integral
-cohomology of a torus in even degrees. Suppose the virtual bundle `I = K - W` has Newton power sums
-`s₁(I) = s₁(K) - s₁(W) = u` and `sₖ(I) = sₖ(K) - sₖ(W) = 0` for `k ≥ 2`; rationally, its Chern
-character is `ch(I) = rank I + u`. If `γ` satisfies `γ₀ = 1` and `(k + 1) γ_{k+1} = u γₖ`, the
-recursion of the divided powers `γₖ = uᵏ / k!`, then the total Chern class `c(I) = c(K) / c(W)` is
-the divided-power exponential `∑ₖ γₖ tᵏ` of `u`:
+/-- *The total Chern class of a virtual bundle whose Chern character is concentrated in degrees $`0`
+and $`2`.* Let {lean}`cK` and {lean}`cW` be the Chern classes of complex vector bundles $`K` and
+$`W` of ranks {lean}`n` and {lean}`m`, in a commutative ring with unique division by positive
+integers, such as the integral cohomology of a torus in even degrees. Suppose the virtual bundle
+$`I = K - W` has Newton power sums $`s_1(I) = s_1(K) - s_1(W) = u` and
+$`s_k(I) = s_k(K) - s_k(W) = 0` for $`k \ge 2`; rationally, its Chern character is
+$`\operatorname{ch}(I) = \operatorname{rank} I + u`. If {lean}`γ` satisfies $`\gamma_0 = 1` and
+$`(k + 1) \gamma_{k+1} = u \gamma_k`, the recursion of the divided powers $`\gamma_k = u^k / k!`,
+then the total Chern class $`c(I) = c(K) / c(W)` is the divided-power exponential
+$`\sum_k \gamma_k t^k` of {lean}`u`:
 
-`c(K) = c(W) ∑ₖ γₖ tᵏ`. -/
+$`c(K) = c(W) \sum_k \gamma_k t^k`. -/
 theorem chernSeries_eq_chernSeries_mul_mk [HasUniqueDiv A] (R : Type*) [CommRing R] [Algebra R A]
     {m : ℕ} (cK : Fin n → A) (cW : Fin m → A) {u : A} {γ : ℕ → A} (hγ₀ : γ 0 = 1)
     (hγ : ∀ k, (k + 1) • γ (k + 1) = u * γ k)
@@ -413,12 +432,12 @@ theorem chernSeries_eq_chernSeries_mul_mk [HasUniqueDiv A] (R : Type*) [CommRing
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hP]
   linear_combination chernSeries cW * hG + PowerSeries.mk γ * hW
 
-/-- **The total Segre class of a virtual bundle whose Chern character is concentrated in degrees
-`0` and `2`.** Under the hypotheses of `TauCeti.chernSeries_eq_chernSeries_mul_mk`, the Segre class
-`s(I) = c(I)⁻¹ = c(W) / c(K)` of `I = K - W` is `∑ₖ (-1)ᵏ γₖ tᵏ`, the divided-power exponential of
-`-u`:
+/-- *The total Segre class of a virtual bundle whose Chern character is concentrated in degrees $`0`
+and $`2`.* Under the hypotheses of {name}`TauCeti.chernSeries_eq_chernSeries_mul_mk`, the Segre
+class $`s(I) = c(I)^{-1} = c(W) / c(K)` of $`I = K - W` is $`\sum_k (-1)^k \gamma_k t^k`, the
+divided-power exponential of $`-u`:
 
-`c(W) = c(K) ∑ₖ (-1)ᵏ γₖ tᵏ`. -/
+$`c(W) = c(K) \sum_k (-1)^k \gamma_k t^k`. -/
 theorem chernSeries_eq_chernSeries_mul_mk_neg_one_pow_mul [HasUniqueDiv A] (R : Type*) [CommRing R]
     [Algebra R A] {m : ℕ} (cK : Fin n → A) (cW : Fin m → A) {u : A} {γ : ℕ → A} (hγ₀ : γ 0 = 1)
     (hγ : ∀ k, (k + 1) • γ (k + 1) = u * γ k)
@@ -431,15 +450,16 @@ theorem chernSeries_eq_chernSeries_mul_mk_neg_one_pow_mul [HasUniqueDiv A] (R : 
     fun k hk => (h k hk).symm
 
 open PowerSeries in
-/-- **The total Chern class of a virtual bundle whose Chern character is concentrated in degrees
-`0` and `2`, over `ℚ`.** Let `cK` and `cW` be the Chern classes of complex vector bundles `K` and
-`W` of ranks `n` and `m`, in a commutative `ℚ`-algebra. If the virtual bundle `I = K - W` has
-Chern character components `ch₁(I) = ch₁(K) - ch₁(W) = x` and `chₖ(I) = 0` for `k ≥ 2`, that is
-`ch(I) = rank I + x`, then its total Chern class is `c(I) = exp(x)`:
+/-- *The total Chern class of a virtual bundle whose Chern character is concentrated in degrees $`0`
+and $`2`, over $`\mathbb{Q}`.* Let {lean}`cK` and {lean}`cW` be the Chern classes of complex vector
+bundles $`K` and $`W` of ranks {lean}`n` and {lean}`m`, in a commutative $`\mathbb{Q}`-algebra. If
+the virtual bundle $`I = K - W` has Chern character components $`ch_1(I) = ch_1(K) - ch_1(W) = x`
+and $`ch_k(I) = 0` for $`k \ge 2`, that is $`\operatorname{ch}(I) = \operatorname{rank} I + x`, then
+its total Chern class is $`c(I) = \exp(x)`:
 
-`c(K) = c(W) exp(x t)`.
+$`c(K) = c(W) \exp(x t)`.
 
-Exchanging `K` and `W` gives the Segre class `s(I) = c(W) / c(K) = exp(-x)`. -/
+Exchanging $`K` and $`W` gives the Segre class $`s(I) = c(W) / c(K) = \exp(-x)`. -/
 theorem chernSeries_eq_chernSeries_mul_rescale_exp [Algebra ℚ A] {m : ℕ} (cK : Fin n → A)
     (cW : Fin m → A) (x : A)
     (h₁ : aeval cK (chernCharacterPolynomial n 1) = aeval cW (chernCharacterPolynomial m 1) + x)

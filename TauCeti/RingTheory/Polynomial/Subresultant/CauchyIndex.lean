@@ -10,34 +10,38 @@ public import TauCeti.Data.List.PermanencesMinusVariations
 public import TauCeti.RingTheory.Polynomial.Subresultant.Euclidean
 import TauCeti.Data.List.Range
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Cauchy indices from signed subresultant coefficients
 
-Let `p` and `q` be polynomials over an ordered real closed field with
-`q.natDegree < p.natDegree = m`, and let `s_j = signedPsc p q m q.natDegree j` be their signed
-principal subresultant coefficients at the actual degrees. The permanences minus variations of
-the list `[s_m, …, s_0]` is the Cauchy index of `q / p` on the whole line. Applied to suitable
-pairs, this computes roots and Tarski queries from signs of principal subresultant
-coefficients, which are polynomials in the coefficients of the pair: the number of distinct
-roots of `p` uses the pair `(p, derivative p)`, and the Tarski query of `q` at the roots of `p`
-uses the pair `(p, derivative p * q % p)`.
+Let $`p` and $`q` be polynomials over an ordered real closed field with
+$`\operatorname{natDegree}(q) < \operatorname{natDegree}(p) = m`, and let
+$`s_j = \operatorname{signedPsc}(p, q, m, \operatorname{natDegree}(q), j)` be their signed principal
+subresultant coefficients at the actual degrees. The permanences minus variations of the list
+$`[s_m, \ldots, s_0]` is the Cauchy index of $`q / p` on the whole line. Applied to suitable pairs,
+this computes roots and Tarski queries from signs of principal subresultant coefficients, which are
+polynomials in the coefficients of the pair: the number of distinct roots of $`p` uses the pair
+$`(p, \operatorname{derivative}(p))`, and the Tarski query of $`q` at the roots of $`p` uses the
+pair $`(p, \operatorname{derivative}(p) \cdot q \bmod p)`.
 
-The proof follows the signed remainder sequence `p, q, -(p % q), …`. One Euclidean step
-multiplies the signed coefficients of index at most `(p % q).natDegree` by a common nonzero
-constant (`Polynomial.signedPsc_eq_mul_signedPsc_neg_mod`), and the coefficients of larger
-index below `q.natDegree` vanish (`Polynomial.signedPsc_eq_zero_of_natDegree_mod_lt`). On the
-Cauchy-index side, the same step changes the whole-line index by the contribution of the
-leading pair.
+The proof follows the signed remainder sequence $`p, q, -(p \bmod q), \ldots`. One Euclidean step
+multiplies the signed coefficients of index at most {name}`Polynomial.natDegree` of $`p \bmod q` by
+a common nonzero constant ({name}`Polynomial.signedPsc_eq_mul_signedPsc_neg_mod`), and the
+coefficients of larger index below {name}`Polynomial.natDegree` of $`q` vanish
+({name}`Polynomial.signedPsc_eq_zero_of_natDegree_mod_lt`). On the Cauchy-index side, the same step
+changes the whole-line index by the contribution of the leading pair.
 
 ## Main declarations
 
-* `Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc`: the Cauchy index of
-  `q / p` is permanences minus variations of the signed principal coefficients.
-* `Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc_mod`: the same for an
-  arbitrary numerator, reduced modulo `p`.
-* `Polynomial.tarskiQuery_eq_permanencesMinusVariations_signedPsc`,
-  `Polynomial.card_roots_toFinset_eq_permanencesMinusVariations_signedPsc`: Tarski queries and
-  the number of distinct roots from principal coefficients.
+* {forward}`Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc`: the Cauchy index
+  of $`q / p` is permanences minus variations of the signed principal coefficients.
+* {forward}`Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc_mod`: the same for
+  an arbitrary numerator, reduced modulo $`p`.
+* {forward}`Polynomial.tarskiQuery_eq_permanencesMinusVariations_signedPsc`,
+  {forward}`Polynomial.card_roots_toFinset_eq_permanencesMinusVariations_signedPsc`: Tarski queries
+  and the number of distinct roots from principal coefficients.
 
 ## References
 
@@ -56,8 +60,8 @@ section Ordered
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The leading pair `[s_m, 0, …, 0, s_n]` contributes the sign of `p * q` at infinity when
-the degrees have opposite parities. -/
+/-- The leading pair $`[s_m, 0, \ldots, 0, s_n]` contributes the sign of $`p \cdot q` at infinity
+when the degrees have opposite parities. -/
 private theorem permanencesMinusVariations_signedPsc_eq_add {p q : K[X]} (hq : q ≠ 0)
     (h : q.natDegree < p.natDegree) :
     ((List.range (p.natDegree + 1)).reverse.map
@@ -101,8 +105,8 @@ private theorem permanencesMinusVariations_signedPsc_eq_add {p q : K[X]} (hq : q
     linear_combination (sign p.leadingCoeff * sign q.leadingCoeff : ℤ) * h2
   · simp only [hke, mt hodd.1 hke, ↓reduceIte]
 
-/-- Across an even gap, the leading entry of the signed coefficients of `(p, q)` times the rescaling
-constant `c` of a Euclidean step has the sign of `q.leadingCoeff`. -/
+/-- Across an even gap, the leading entry of the signed coefficients of $`(p, q)` times the
+rescaling constant $`c` of a Euclidean step has the sign of $`\operatorname{leadingCoeff}(q)`. -/
 private theorem sign_mul_sign_signedPsc_scale {lc : K} {m n ρ : ℕ} (h : n < m) (hρ : ρ < n)
     (hk : Even (n - (ρ + 1))) :
     (SignType.sign ((-1 : K) ^ (m - n).choose 2 * lc ^ (m - n)) : ℤ) *
@@ -112,8 +116,8 @@ private theorem sign_mul_sign_signedPsc_scale {lc : K} {m n ρ : ℕ} (h : n < m
   · obtain ⟨i, hi⟩ := hk
     exact ⟨m - n + i, by omega⟩
 
-/-- After the leading entry, the signed coefficients of `(p, q)` and of `(q, -(p % q))` have the
-same permanences minus variations. -/
+/-- After the leading entry, the signed coefficients of $`(p, q)` and of {lean}`(q, -(p % q))` have
+the same permanences minus variations. -/
 private theorem permanencesMinusVariations_signedPsc_neg_mod {p q : K[X]}
     (h : q.natDegree < p.natDegree) :
     ((List.range (q.natDegree + 1)).reverse.map
@@ -177,10 +181,11 @@ end Ordered
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- **Cauchy index by signed subresultants.** For `q.natDegree < p.natDegree = m`, the
-whole-line Cauchy index of `q / p` is the permanences minus variations of the signed principal
-subresultant coefficients `[s_m, …, s_0]` of `p` and `q` at their actual degrees. The numerator
-may be zero, and `p` and `q` may have common factors and multiple roots. -/
+/-- *Cauchy index by signed subresultants.* For
+$`\operatorname{natDegree}(q) < \operatorname{natDegree}(p) = m`, the whole-line Cauchy index of
+$`q / p` is the permanences minus variations of the signed principal subresultant coefficients
+$`[s_m, \ldots, s_0]` of {lean}`p` and {lean}`q` at their actual degrees. The numerator may be zero,
+and {lean}`p` and {lean}`q` may have common factors and multiple roots. -/
 theorem _root_.Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc {p q : R[X]}
     (h : q.natDegree < p.natDegree) :
     cauchyIndex p q univ =
@@ -215,9 +220,10 @@ theorem _root_.Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedP
     exact natDegree_mod_lt p hn
   exact ih _ hr hr rfl
 
-/-- **Cauchy index by signed subresultants, general numerator.** Reducing `q` modulo `p` does not
-change the Cauchy index of `q / p`, so it is the permanences minus variations of the signed
-principal subresultant coefficients of `p` and `q % p`. For constant `p` both sides vanish. -/
+/-- *Cauchy index by signed subresultants, general numerator.* Reducing {lean}`q` modulo {lean}`p`
+does not change the Cauchy index of $`q / p`, so it is the permanences minus variations of the
+signed principal subresultant coefficients of {lean}`p` and {lean}`q % p`. For constant {lean}`p`
+both sides vanish. -/
 theorem _root_.Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc_mod
     (p q : R[X]) :
     cauchyIndex p q univ =
@@ -229,8 +235,8 @@ theorem _root_.Polynomial.cauchyIndex_univ_eq_permanencesMinusVariations_signedP
   rw [← cauchyIndex_mod]
   exact cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc (natDegree_mod_lt q hp)
 
-/-- The Tarski query of `q` at the roots of `p` is the permanences minus variations of the signed
-principal subresultant coefficients of `p` and `p' * q % p`. -/
+/-- The Tarski query of {lean}`q` at the roots of {lean}`p` is the permanences minus variations of
+the signed principal subresultant coefficients of {lean}`p` and $`p' \cdot q \bmod p`. -/
 theorem _root_.Polynomial.tarskiQuery_eq_permanencesMinusVariations_signedPsc (p q : R[X]) :
     tarskiQuery p q =
       ((List.range (p.natDegree + 1)).reverse.map
@@ -239,8 +245,8 @@ theorem _root_.Polynomial.tarskiQuery_eq_permanencesMinusVariations_signedPsc (p
   rw [← cauchyIndex_derivative_mul_univ,
     cauchyIndex_univ_eq_permanencesMinusVariations_signedPsc_mod]
 
-/-- The number of distinct roots of `p` is the permanences minus variations of the signed
-principal subresultant coefficients of `p` and its derivative. -/
+/-- The number of distinct roots of {lean}`p` is the permanences minus variations of the signed
+principal subresultant coefficients of {lean}`p` and its derivative. -/
 theorem _root_.Polynomial.card_roots_toFinset_eq_permanencesMinusVariations_signedPsc
     (p : R[X]) :
     (p.roots.toFinset.card : ℤ) =

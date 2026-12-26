@@ -21,63 +21,78 @@ import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Evaluation
 import TauCeti.RingTheory.PowerSeries.SqrtOneAddFour
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein denominators for algebraic power series
 
-Let `K` be an algebraic extension of `ℚ` in characteristic zero, and let `f = ∑ aₙ Xⁿ ∈ K⟦X⟧`
-be algebraic over the rational function field `K(X)`. **Eisenstein's theorem** states that there
-exist positive rational integers `c` and `M` such that `c * Mⁿ * aₙ` is an algebraic integer for
-every `n ≥ 0`, and that all coefficients `aₙ` lie in a single number field. Moreover, subtracting
-the constant term already lies in the integral lattice at some positive scale `M`, so if `a₀` is
-an algebraic integer then `f` itself lies in `TauCeti.scaledIntegralSeries (integralClosure ℤ K) M`.
-Over `ℚ`, integrality over `ℤ` means integer values, so `c • f` (respectively `f` when `a₀ ∈ ℤ`)
-lies in `TauCeti.scaledIntegralSeries ℤ M`.
+Let $`K` be an algebraic extension of $`\mathbb{Q}` in characteristic zero, and let
+$`f = \sum a_n X^n \in K[\![X]\!]` be algebraic over the rational function field $`K(X)`.
+*Eisenstein's theorem* states that there exist positive rational integers $`c` and $`M` such that
+$`c \cdot M^n \cdot a_n` is an algebraic integer for every $`n \ge 0`, and that all coefficients
+$`a_n` lie in a single number field. Moreover, subtracting the constant term already lies in the
+integral lattice at some positive scale $`M`, so if $`a_0` is an algebraic integer then $`f` itself
+lies in $`\operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)`.
+Over $`\mathbb{Q}`, integrality over $`\mathbb{Z}` means integer values, so $`c \cdot f`
+(respectively $`f` when $`a_0 \in \mathbb{Z}`) lies in
+{forward_lean}`TauCeti.scaledIntegralSeries ℤ (M : ℚ)`.
 
 The proof follows the elementary tail-series argument of Bilu and Borichev. Clearing rational
-denominators of the minimal polynomial of `f` over `K(X)` gives a bivariate polynomial `P ∈ K[X][Y]`
-with `P(f) = 0` and `P_Y(f) ≠ 0`, since `K(X)` has characteristic zero and `minpoly K(X) f` is
-separable. Writing `s` for the `X`-adic order of `P_Y(f)`, setting `N = s + 1`, and decomposing
-`f = b + X ^ N * (g₀ + u)` where `b` is the truncation below `N` and `u` has zero constant term,
-Taylor expansion of `P` around `b` divided by `X ^ (N + s)` isolates a linear constant term in `X`
-with nonzero scalar coefficient and yields `u = X * R(X, u)` for a polynomial `R ∈ K[X][Y]`.
-Since the recurrence expresses each coefficient of `u` as a polynomial in earlier coefficients and
-the finitely many coefficients of `R`, it preserves any subring of `K` containing the coefficients
-of `R`. Taking the subring to be a finite extension containing the coefficients of `b`, `g₀`, and
-`R` places every coefficient of `f` in a finite-dimensional intermediate field; rescaling by a
-positive integer `M` clearing the coefficients of `R`, the nonconstant coefficients of `b`, and
-`g₀` places `Mⁿ aₙ` in `integralClosure ℤ K` for all `n ≥ 1`.
+denominators of the minimal polynomial of $`f` over $`K(X)` gives a bivariate polynomial
+$`P \in K[X][Y]` with $`P(f) = 0` and $`P_Y(f) \ne 0`, since $`K(X)` has characteristic zero and
+{name}`minpoly` of $`f` over $`K(X)` is separable. Writing $`s` for the $`X`-adic order of
+$`P_Y(f)`, setting $`N = s + 1`, and decomposing $`f = b + X^N \cdot (g_0 + u)` where $`b` is the
+truncation below $`N` and $`u` has zero constant term, Taylor expansion of $`P` around $`b` divided
+by $`X^{N + s}` isolates a linear constant term in $`X` with nonzero scalar coefficient and yields
+$`u = X \cdot R(X, u)` for a polynomial $`R \in K[X][Y]`. Since the recurrence expresses each
+coefficient of $`u` as a polynomial in earlier coefficients and the finitely many coefficients of
+$`R`, it preserves any subring of $`K` containing the coefficients of $`R`. Taking the subring to be
+a finite extension containing the coefficients of $`b`, $`g_0`, and $`R` places every coefficient of
+$`f` in a finite-dimensional intermediate field; rescaling by a positive integer $`M` clearing the
+coefficients of $`R`, the nonconstant coefficients of $`b`, and $`g_0` places $`M^n a_n` in
+$`\operatorname{integralClosure}(\mathbb{Z}, K)` for all $`n \ge 1`.
 
 ## Main results
 
-* `PowerSeries.exists_aeval_eq_zero_aeval_derivative_ne_zero_of_isAlgebraic`: clearing
-  denominators of the minimal polynomial yields `P ∈ K[X][Y]` with `P(f) = 0` and `P_Y(f) ≠ 0`.
-* `PowerSeries.isIntegral_pow_mul_coeff_of_eq_X_mul_aeval`: rescaling `u = X * R(X, u)` by `M`
-  clearing the coefficients of `R` makes `Mⁿ * coeff n u` integral over `ℤ`.
-* `PowerSeries.exists_eq_X_mul_aeval_of_linear_const`: a series annihilated by `Q ∈ K[X][Y]`
-  with linear constant term `(Q.coeff 1)(0) ≠ 0` and `(Q.coeff k)(0) = 0` for `k ≥ 2` satisfies
-  `g - C (constantCoeff g) = X * R(X, g - C (constantCoeff g))`.
-* `PowerSeries.exists_tail_eq_X_mul_aeval_of_aeval_eq_zero`: the Bilu–Borichev tail-series
-  reduction of an equation `P(f) = 0` with `P_Y(f) ≠ 0` to `u = X * R(X, u)`.
-* `PowerSeries.exists_finiteDimensional_intermediateField_of_isAlgebraic`: all coefficients of an
-  algebraic series over `K(X)` lie in a common finite-dimensional intermediate field of `K / F` when
-  `K / F` is algebraic in characteristic zero.
-* `PowerSeries.exists_numberField_of_isAlgebraic`: when `K / ℚ` is algebraic in characteristic zero,
-  all coefficients of `f` lie in a common intermediate `NumberField`.
-* `TauCeti.exists_pos_nat_sub_C_mem_scaledIntegralSeries`: `f - C (constantCoeff f)` lies in
-  `scaledIntegralSeries (integralClosure ℤ K) M` for some positive integer `M`.
-* `TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries`: `(c : K) • f` lies in
-  `scaledIntegralSeries (integralClosure ℤ K) M` for some positive integers `c, M`.
-* `TauCeti.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral`: if `constantCoeff f` is
-  integral over `ℤ`, then `f ∈ scaledIntegralSeries (integralClosure ℤ K) M` for some `M > 0`.
-* `TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries_rat` and
-  `TauCeti.exists_pos_nat_mem_scaledIntegralSeries_rat`: the specializations to `ℚ⟦X⟧` and
-  `scaledIntegralSeries ℤ M`.
+* {forward}`PowerSeries.exists_aeval_eq_zero_aeval_derivative_ne_zero_of_isAlgebraic`: clearing
+  denominators of the minimal polynomial yields $`P \in K[X][Y]` with $`P(f) = 0` and
+  $`P_Y(f) \ne 0`.
+* {forward}`PowerSeries.isIntegral_pow_mul_coeff_of_eq_X_mul_aeval`: rescaling
+  $`u = X \cdot R(X, u)` by $`M` clearing the coefficients of $`R` makes
+  $`M^n \cdot \operatorname{coeff}(n, u)` integral over $`\mathbb{Z}`.
+* {forward}`PowerSeries.exists_eq_X_mul_aeval_of_linear_const`: a series annihilated by
+  $`Q \in K[X][Y]` with linear constant term $`(\operatorname{coeff}(Q, 1))(0) \ne 0` and
+  $`(\operatorname{coeff}(Q, k))(0) = 0` for $`k \ge 2` satisfies
+  $`g - C(\operatorname{constantCoeff}(g)) = X \cdot R(X, g - C(\operatorname{constantCoeff}(g)))`.
+* {forward}`PowerSeries.exists_tail_eq_X_mul_aeval_of_aeval_eq_zero`: the Bilu–Borichev tail-series
+  reduction of an equation $`P(f) = 0` with $`P_Y(f) \ne 0` to $`u = X \cdot R(X, u)`.
+* {forward}`PowerSeries.exists_finiteDimensional_intermediateField_of_isAlgebraic`: all coefficients
+  of an algebraic series over $`K(X)` lie in a common finite-dimensional intermediate field of
+  $`K / F` when $`K / F` is algebraic in characteristic zero.
+* {forward}`PowerSeries.exists_numberField_of_isAlgebraic`: when $`K / \mathbb{Q}` is algebraic in
+  characteristic zero, all coefficients of $`f` lie in a common intermediate {name}`NumberField`.
+* {forward}`TauCeti.exists_pos_nat_sub_C_mem_scaledIntegralSeries`:
+  $`f - C(\operatorname{constantCoeff}(f))` lies in
+  $`\operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)` for some
+  positive integer $`M`.
+* {forward}`TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries`: $`(c : K) \cdot f` lies in
+  $`\operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)` for some
+  positive integers $`c, M`.
+* {forward}`TauCeti.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral`: if
+  $`\operatorname{constantCoeff}(f)` is integral over $`\mathbb{Z}`, then
+  $`f \in \operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)` for
+  some $`M > 0`.
+* {forward}`TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries_rat` and
+  {forward}`TauCeti.exists_pos_nat_mem_scaledIntegralSeries_rat`: the specializations to
+  $`\mathbb{Q}[\![X]\!]` and $`\operatorname{scaledIntegralSeries}(\mathbb{Z}, M)`.
 
 ## References
 
-* Yu. Bilu and A. Borichev, *Remarks on Eisenstein*, J. Aust. Math. Soc. **94** (2013), 158–180
-  (`arXiv:1112.2290v2`), §1 (p. 1) and Theorem 6.1 and proof (pp. 10–11).
+* Yu. Bilu and A. Borichev, _Remarks on Eisenstein_, J. Aust. Math. Soc. *94* (2013), 158–180
+  ([arXiv:1112.2290v2](https://arxiv.org/abs/1112.2290v2)), §1 (p. 1) and Theorem 6.1 and proof (pp.
+  10–11).
 -/
 
 public section
@@ -88,8 +103,8 @@ open scoped LaurentSeries Polynomial RatFunc
 namespace PowerSeries
 
 /-- Clearing the rational-function denominators of the minimal polynomial of an algebraic series
-`f ∈ K⟦X⟧` over `K(X)` produces a bivariate polynomial `P ∈ K[X][Y]` annihilating `f` whose
-`Y`-derivative is nonzero at `f`. -/
+{lean}`(f : K⟦X⟧)` over $`K(X)` produces a bivariate polynomial $`P \in K[X][Y]` annihilating
+{lean}`f` whose $`Y`-derivative is nonzero at {lean}`f`. -/
 theorem exists_aeval_eq_zero_aeval_derivative_ne_zero_of_isAlgebraic {K : Type*} [Field K]
     [CharZero K] {f : K⟦X⟧} (hf : IsAlgebraic K⟮X⟯ (f : K⸨X⸩)) :
     ∃ P : K[X][X], Polynomial.aeval f P = 0 ∧ Polynomial.aeval f P.derivative ≠ 0 := by
@@ -121,8 +136,9 @@ theorem exists_aeval_eq_zero_aeval_derivative_ne_zero_of_isAlgebraic {K : Type*}
     exact h'.resolve_left fun hD0 ↦ hD_ne <|
       (injective_iff_map_eq_zero _).mp (FaithfulSMul.algebraMap_injective K[X] K⸨X⸩) D hD0
 
-/-- Rescaling the recurrence `u = X * R(X, u)` by a natural number `M` clearing the coefficients
-of `R` makes `Mⁿ * coeff n u` integral over `ℤ` for all `n`. -/
+/-- Rescaling the recurrence $`u = X \cdot R(X, u)` by a natural number {lean}`M` clearing the
+coefficients of {lean}`R` makes $`M^n \cdot \operatorname{coeff}(n, u)` integral over $`\mathbb{Z}`
+for all {lean}`n`. -/
 theorem isIntegral_pow_mul_coeff_of_eq_X_mul_aeval {K : Type*} [CommRing K] {u : K⟦X⟧}
     {R : Polynomial (Polynomial K)} (hu : u = X * Polynomial.aeval u R) (M : ℕ)
     (hRM : ∀ j i, IsIntegral ℤ ((M : K) * (R.coeff j).coeff i)) (n : ℕ) :
@@ -158,7 +174,9 @@ theorem isIntegral_pow_mul_coeff_of_eq_X_mul_aeval {K : Type*} [CommRing K] {u :
 section TailRecurrence
 
 /-- Coefficient divisibility and evaluation properties for the shifted Taylor polynomial
-`T = (P.taylor (trunc N f))(X ^ N * Y)` where `N = s + 1` and `s = order (P'(f))`. -/
+$`T = (\operatorname{taylor}(P, \operatorname{trunc}(N, f)))(X^N \cdot Y)` where $`N = s + 1` and
+$`s = \operatorname{order}(P'(f))`.
+-/
 private theorem taylor_comp_X_pow_dvd {K : Type*} [Field K] {f : K⟦X⟧} {P : K[X][X]}
     (hf : Polynomial.aeval f P = 0) (hfd : Polynomial.aeval f P.derivative ≠ 0) :
     ∃ (s : ℕ) (T : K[X][X]),
@@ -203,9 +221,9 @@ private theorem taylor_comp_X_pow_dvd {K : Type*} [Field K] {f : K⟦X⟧} {P : 
   · exact hT1_dvd
   · exact (pow_dvd_pow Polynomial.X (Nat.le_succ _)).trans (hT_ge_dvd hk2)
 
-/-- First stage of the Bilu–Borichev reduction: dividing out `X ^ (N + s)` from the shifted
-Taylor polynomial yields `Q ∈ K[X][Y]` annihilating `g` with `(Q.coeff 1)(0) ≠ 0` and
-`(Q.coeff k)(0) = 0` for `k ≥ 2`. -/
+/-- First stage of the Bilu–Borichev reduction: dividing out $`X^{N + s}` from the shifted Taylor
+polynomial yields $`Q \in K[X][Y]` annihilating $`g` with $`(\operatorname{coeff}(Q, 1))(0) \ne 0`
+and $`(\operatorname{coeff}(Q, k))(0) = 0` for $`k \ge 2`. -/
 private theorem exists_div_X_pow_eq_zero_of_aeval_eq_zero {K : Type*} [Field K] {f : K⟦X⟧}
     {P : K[X][X]} (hf : Polynomial.aeval f P = 0) (hfd : Polynomial.aeval f P.derivative ≠ 0) :
     ∃ (N : ℕ) (Q : K[X][X]),
@@ -237,7 +255,7 @@ private theorem exists_div_X_pow_eq_zero_of_aeval_eq_zero {K : Type*} [Field K] 
       rw [hQcoeff k, hq, ← mul_assoc, ← pow_succ]
     rw [hq_eq, Polynomial.coeff_X_mul_zero]
 
-/-- Evaluating the Taylor shift and scalar normalization of `Q` at `X = 0` yields `Y`. -/
+/-- Evaluating the Taylor shift and scalar normalization of {lean}`Q` at $`X = 0` yields $`Y`. -/
 private theorem map_eval_zero_normalize_taylor {K : Type*} [Field K] {g : K⟦X⟧}
     {Q : K[X][X]} (hQ_eval : Polynomial.aeval g Q = 0) (hQ1 : (Q.coeff 1).coeff 0 ≠ 0)
     (hQ_ge : ∀ k, 2 ≤ k → (Q.coeff k).coeff 0 = 0) :
@@ -271,8 +289,9 @@ private theorem map_eval_zero_normalize_taylor {K : Type*} [Field K] {g : K⟦X�
   rw [Polynomial.map_mul, Polynomial.map_C, hQ1_map, ← mul_assoc, ← Polynomial.C_mul]
   simp [inv_mul_cancel₀ hQ1]
 
-/-- Second stage of the Bilu–Borichev reduction: shifting `g` by its constant term `g₀` and
-normalizing by `(Q.coeff 1)(0)⁻¹` rewrites `u = g - C g₀` as `u = X * R(X, u)`. -/
+/-- Second stage of the Bilu–Borichev reduction: shifting {lean}`g` by its constant term $`g_0` and
+normalizing by {lean}`((Q.coeff 1).coeff 0)⁻¹` rewrites $`u = g - C g_0` as $`u = X \cdot R(X, u)`.
+-/
 theorem exists_eq_X_mul_aeval_of_linear_const {K : Type*} [Field K] {g : K⟦X⟧}
     {Q : K[X][X]} (hQ_eval : Polynomial.aeval g Q = 0) (hQ1 : (Q.coeff 1).coeff 0 ≠ 0)
     (hQ_ge : ∀ k, 2 ≤ k → (Q.coeff k).coeff 0 = 0) :
@@ -304,10 +323,10 @@ theorem exists_eq_X_mul_aeval_of_linear_const {K : Type*} [Field K] {g : K⟦X�
     algebraMap_polynomial_powerSeries, Polynomial.coe_X] at h0
   exact h0
 
-/-- Bilu–Borichev tail-series reduction: if `P ∈ K[X][Y]` annihilates `f ∈ K⟦X⟧` and `P_Y(f) ≠ 0`,
-then for some `N ≥ 1`, `g₀ ∈ K`, and `u ∈ K⟦X⟧` with `coeff 0 u = 0`, splitting
-`f = (trunc N f : K⟦X⟧) + X ^ N * (C g₀ + u)` gives `u = X * R(X, u)` for a bivariate polynomial
-`R ∈ K[X][Y]`. -/
+/-- Bilu–Borichev tail-series reduction: if $`P \in K[X][Y]` annihilates {lean}`(f : K⟦X⟧)` and
+$`P_Y(f) \ne 0`, then for some $`N \ge 1`, $`g_0 \in K`, and $`u \in K[\![X]\!]` with
+{forward_lean}`coeff 0 u = 0`, splitting $`f = \operatorname{trunc}(N, f) + X^N \cdot (C(g_0) + u)`
+gives $`u = X \cdot R(X, u)` for a bivariate polynomial $`R \in K[X][Y]`. -/
 theorem exists_tail_eq_X_mul_aeval_of_aeval_eq_zero {K : Type*} [Field K] {f : K⟦X⟧}
     {P : K[X][X]} (hf : Polynomial.aeval f P = 0) (hfd : Polynomial.aeval f P.derivative ≠ 0) :
     ∃ (N : ℕ) (g₀ : K) (u : K⟦X⟧) (R : K[X][X]),
@@ -326,8 +345,9 @@ end PowerSeries
 
 section Helpers
 
-/-- Finite set of coefficients for the tail reduction `f = b + X ^ N * (C g₀ + u)` with
-`u = X * R(X, u)`, including `0` so all truncation and recurrence coefficients lie in the set. -/
+/-- Finite set of coefficients for the tail reduction $`f = b + X^N \cdot (C(g_0) + u)` with
+$`u = X \cdot R(X, u)`, including $`0` so all truncation and recurrence coefficients lie in the set.
+-/
 private noncomputable def tailCoeffSet {K : Type*} [Semiring K] [DecidableEq K] (g₀ : K)
     (b : K[X]) (R : K[X][X]) : Finset K :=
   {0, g₀} ∪ b.coeffs ∪ (R.support.biUnion fun j ↦ (R.coeff j).coeffs)
@@ -352,9 +372,9 @@ end Helpers
 
 namespace PowerSeries
 
-/-- If `K / F` is an algebraic extension in characteristic zero and `f ∈ K⟦X⟧` is algebraic over
-`K(X)`, then all coefficients of `f` lie in a single finite-dimensional intermediate field of
-`K / F`. -/
+/-- If $`K / F` is an algebraic extension in characteristic zero and {lean}`(f : K⟦X⟧)` is algebraic
+over $`K(X)`, then all coefficients of {lean}`f` lie in a single finite-dimensional intermediate
+field of $`K / F`. -/
 theorem exists_finiteDimensional_intermediateField_of_isAlgebraic {F K : Type*} [Field F]
     [Field K] [CharZero K] [Algebra F K] [Algebra.IsAlgebraic F K] (f : K⟦X⟧)
     (hf : IsAlgebraic K⟮X⟯ (f : K⸨X⸩)) :
@@ -379,8 +399,8 @@ theorem exists_finiteDimensional_intermediateField_of_isAlgebraic {F K : Type*} 
   exacts [hmemT (coeff_mem_tailCoeffSet g₀ b R n),
     hmemT (mem_tailCoeffSet_self g₀ b R), huE (n - N)]
 
-/-- If `K / ℚ` is an algebraic extension and `f ∈ K⟦X⟧` is algebraic over `K(X)`, then all
-coefficients of `f` lie in a single intermediate number field of `K`. -/
+/-- If $`K / \mathbb{Q}` is an algebraic extension and {lean}`(f : K⟦X⟧)` is algebraic over $`K(X)`,
+then all coefficients of {lean}`f` lie in a single intermediate number field of {lean}`K`. -/
 theorem exists_numberField_of_isAlgebraic {K : Type*} [Field K] [CharZero K]
     [Algebra.IsAlgebraic ℚ K] (f : K⟦X⟧) (hf : IsAlgebraic K⟮X⟯ (f : K⸨X⸩)) :
     ∃ (E : IntermediateField ℚ K) (_ : NumberField E), ∀ n, coeff n f ∈ E := by
@@ -392,9 +412,10 @@ end PowerSeries
 
 namespace TauCeti
 
-/-- **Eisenstein's theorem (nonconstant part).** If `K / ℚ` is an algebraic extension and
-`f ∈ K⟦X⟧` is algebraic over `K(X)`, then `f - C (constantCoeff f)` lies in the integral lattice at
-some positive integer scale `M`: `(M : K)ⁿ * coeff n f` is integral over `ℤ` for every `n ≥ 1`. -/
+/-- *Eisenstein's theorem (nonconstant part).* If $`K / \mathbb{Q}` is an algebraic extension and
+{lean}`(f : K⟦X⟧)` is algebraic over $`K(X)`, then {lean}`f - C (constantCoeff f)` lies in the
+integral lattice at some positive integer scale $`M`: $`M^n \cdot \operatorname{coeff}(n, f)` is
+integral over $`\mathbb{Z}` for every $`n \ge 1`. -/
 theorem exists_pos_nat_sub_C_mem_scaledIntegralSeries {K : Type*} [Field K] [CharZero K]
     [Algebra.IsAlgebraic ℚ K] {f : K⟦X⟧} (hf : IsAlgebraic K⟮X⟯ (f : K⸨X⸩)) :
     ∃ M : ℕ, 0 < M ∧
@@ -425,10 +446,11 @@ theorem exists_pos_nat_sub_C_mem_scaledIntegralSeries {K : Type*} [Field K] [Cha
     rw [hpow, mul_assoc]
     exact ((isIntegral_natCast M).pow N).mul (huM_int (n - N))
 
-/-- **Eisenstein's theorem.** If `K / ℚ` is an algebraic extension and `f ∈ K⟦X⟧` is algebraic
-over `K(X)`, then there exist positive rational integers `c` and `M` such that
-`(c : K) • f ∈ scaledIntegralSeries (integralClosure ℤ K) M`, i.e., `(c : K) * (M : K)ⁿ * coeff n f`
-is integral over `ℤ` for every `n ≥ 0`. -/
+/-- *Eisenstein's theorem.* If $`K / \mathbb{Q}` is an algebraic extension and {lean}`(f : K⟦X⟧)` is
+algebraic over $`K(X)`, then there exist positive rational integers $`c` and $`M` such that
+$`(c : K) \cdot f \in \operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)`,
+i.e., $`c \cdot M^n \cdot \operatorname{coeff}(n, f)` is integral over $`\mathbb{Z}` for every
+$`n \ge 0`. -/
 theorem exists_pos_nat_smul_mem_scaledIntegralSeries {K : Type*} [Field K] [CharZero K]
     [Algebra.IsAlgebraic ℚ K] {f : K⟦X⟧} (hf : IsAlgebraic K⟮X⟯ (f : K⸨X⸩)) :
     ∃ c M : ℕ, 0 < c ∧ 0 < M ∧
@@ -449,9 +471,11 @@ theorem exists_pos_nat_smul_mem_scaledIntegralSeries {K : Type*} [Field K] [Char
   · rw [C_mem_scaledIntegralSeries_iff]
     exact ⟨⟨(c : K) * constantCoeff f, (mem_integralClosure_iff ℤ K).mpr hc_int'⟩, rfl⟩
 
-/-- **Eisenstein's theorem (integral constant term).** If `K / ℚ` is an algebraic extension,
-`f ∈ K⟦X⟧` is algebraic over `K(X)`, and `constantCoeff f` is integral over `ℤ`, then
-`f ∈ scaledIntegralSeries (integralClosure ℤ K) M` for some positive integer `M`. -/
+/-- *Eisenstein's theorem (integral constant term).* If $`K / \mathbb{Q}` is an algebraic extension,
+{lean}`(f : K⟦X⟧)` is algebraic over $`K(X)`, and {lean}`constantCoeff f` is integral over
+$`\mathbb{Z}`, then
+$`f \in \operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)` for
+some positive integer $`M`. -/
 theorem exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral {K : Type*} [Field K] [CharZero K]
     [Algebra.IsAlgebraic ℚ K] {f : K⟦X⟧} (hf : IsAlgebraic K⟮X⟯ (f : K⸨X⸩))
     (hf₀ : IsIntegral ℤ (constantCoeff f)) :
@@ -463,9 +487,10 @@ theorem exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral {K : Type*} [Field
   rw [C_mem_scaledIntegralSeries_iff]
   exact ⟨⟨constantCoeff f, (mem_integralClosure_iff ℤ K).mpr hf₀⟩, rfl⟩
 
-/-- Specialization of `TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries` to rational power
-series: if `f ∈ ℚ⟦X⟧` is algebraic over `ℚ(X)`, then `(c : ℚ) • f ∈ scaledIntegralSeries ℤ M`
-for some positive integers `c, M`. -/
+/-- Specialization of {name}`TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries` to rational power
+series: if {lean}`(f : ℚ⟦X⟧)` is algebraic over $`\mathbb{Q}(X)`, then
+$`(c : \mathbb{Q}) \cdot f \in \operatorname{scaledIntegralSeries}(\mathbb{Z}, M)` for some positive
+integers $`c, M`. -/
 theorem exists_pos_nat_smul_mem_scaledIntegralSeries_rat {f : ℚ⟦X⟧}
     (hf : IsAlgebraic ℚ⟮X⟯ (f : ℚ⸨X⸩)) :
     ∃ c M : ℕ, 0 < c ∧ 0 < M ∧ (c : ℚ) • f ∈ scaledIntegralSeries ℤ (M : ℚ) := by
@@ -473,9 +498,10 @@ theorem exists_pos_nat_smul_mem_scaledIntegralSeries_rat {f : ℚ⟦X⟧}
   rw [scaledIntegralSeries_integralClosure] at hmem
   exact ⟨c, M, hc, hM, hmem⟩
 
-/-- Specialization of `TauCeti.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral` to rational
-power series: if `f ∈ ℚ⟦X⟧` is algebraic over `ℚ(X)` and its constant coefficient is an integer,
-then `f ∈ scaledIntegralSeries ℤ M` for some positive integer `M`. -/
+/-- Specialization of {name}`TauCeti.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral` to
+rational power series: if {lean}`(f : ℚ⟦X⟧)` is algebraic over $`\mathbb{Q}(X)` and its constant
+coefficient is an integer, then $`f \in \operatorname{scaledIntegralSeries}(\mathbb{Z}, M)` for some
+positive integer $`M`. -/
 theorem exists_pos_nat_mem_scaledIntegralSeries_rat {f : ℚ⟦X⟧}
     (hf : IsAlgebraic ℚ⟮X⟯ (f : ℚ⸨X⸩)) (hf₀ : ∃ a : ℤ, (a : ℚ) = constantCoeff f) :
     ∃ M : ℕ, 0 < M ∧ f ∈ scaledIntegralSeries ℤ (M : ℚ) := by

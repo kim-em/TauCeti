@@ -25,18 +25,21 @@ set_option doc.verso true
 /-!
 # Ore's conditions for Eisenstein polynomials over a discrete valuation ring
 
-Let $`R` be a discrete valuation ring with additive valuation
-`v_R = IsDiscreteValuationRing.addVal R`. For a degree $`n` and wild exponent $`j = a \cdot n + b`
-with $`a = j / n` and `b = j % n`, the pair $`(n, j)` is _Ore-admissible_
-(`TauCeti.IsOreAdmissible R n j`) when $`0 < n` and either $`b = 0` with $`a = v_R(n)`, or $`0 < b`
-with $`v_R(b) \le a` and $`a + 1 \le v_R(n)` (reading $`v_R(0) = \top`).
+Let $`R` be a discrete valuation ring with additive valuation $`v_R` =
+{name}`IsDiscreteValuationRing.addVal` applied to $`R`. For a degree $`n` and wild exponent
+$`j = a \cdot n + b` with $`a = j / n` and $`b = j \mathbin{\%} n`, the pair $`(n, j)` is
+_Ore-admissible_ ({forward}`TauCeti.IsOreAdmissible` applied to $`R`, $`n`, $`j`) when $`0 < n` and
+either $`b = 0` with $`a = v_R(n)`, or $`0 < b` with $`v_R(b) \le a` and $`a + 1 \le v_R(n)`
+(reading $`v_R(0) = \top`).
 
 For a monic Eisenstein polynomial $`f : R[X]` of positive degree $`n` with uniformizer $`\varpi`,
-the derivative valuation infimum `⨅ i : Fin n, (n • v_R(f_{i+1} * (i+1)) + (i+1))` equals $`j + n`
-if and only if `IsOreAdmissible R n j` holds,
+the derivative valuation infimum
+$`\inf_{i : \operatorname{Fin}(n)} \left(n \cdot v_R(f_{i+1} \cdot (i+1)) + (i+1)\right)` equals
+$`j + n` if and only if {forward}`TauCeti.IsOreAdmissible` applied to $`R`, $`n`, $`j` holds,
 $`v_R(f_h) \ge \operatorname{oreCoefficientDepth}(R, n, j, h)` for $`1 \le h < n`, and equality
 holds at $`h = b` when $`0 < b` ({forward}`TauCeti.iInf_addVal_derivative_add_one_eq_iff`).
-Conversely, for every Ore-admissible $`(n, j)`, `monicOfCoeff` realizes these conditions
+Conversely, for every Ore-admissible $`(n, j)`,
+{name (full := TauCeti.Polynomial.monicOfCoeff)}`monicOfCoeff` realizes these conditions
 ($`X^n + \varpi` when $`b = 0`, and $`X^n + \varpi^{\nu}_b \cdot X^b + \varpi` when $`0 < b`),
 giving a separable Eisenstein polynomial over the fraction field; in equal characteristic with
 $`(n : R) = 0`, taking $`j = n \cdot (m - 1) + 1` for $`m \ge 1` gives {forward_lean}`j % n = 1` and
@@ -45,11 +48,11 @@ Remarque 1°).
 
 ## Main definitions
 
-* `TauCeti.IsOreAdmissible R n j`: Ore's admissibility predicate for degree $`n` and wild
-  exponent $`j` over a discrete valuation ring $`R`.
-* `TauCeti.oreCoefficientDepth R n j h`: the valuation lower bound
-  `max(1, ⌊j / n⌋ + 1 + [h < j % n] - v_R(h))` imposed on the degree-$`h` Eisenstein coefficient
-  for $`1 \le h < n` (equal to $`1` when $`(h : R) = 0`).
+* {forward}`TauCeti.IsOreAdmissible` applied to $`R`, $`n`, $`j`: Ore's admissibility predicate for
+  degree $`n` and wild exponent $`j` over a discrete valuation ring $`R`.
+* {forward}`TauCeti.oreCoefficientDepth` applied to $`R`, $`n`, $`j`, $`h`: the valuation lower
+  bound $`\max(1, \lfloor j / n \rfloor + 1 + [h < j \mathbin{\%} n] - v_R(h))` imposed on the
+  degree-$`h` Eisenstein coefficient for $`1 \le h < n` (equal to $`1` when $`(h : R) = 0`).
 
 ## Main results
 
@@ -95,9 +98,9 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 variable (R) in
 /-- *Ore's admissibility conditions* on a degree {lean}`n` and wild exponent $`j = a \cdot n + b`
-($`a = j / n`, `b = j % n`) over a discrete valuation ring {lean}`R`: $`0 < n`, and either $`b = 0`
-with $`a = v_R(n)`, or $`0 < b` with $`v_R(b) \le a` and $`a + 1 \le v_R(n)`, where
-$`v_R(m) = \operatorname{addVal}(R, m : R)` takes the value `⊤` when $`(m : R) = 0`. -/
+($`a = j / n`, $`b = j \mathbin{\%} n`) over a discrete valuation ring {lean}`R`: $`0 < n`, and
+either $`b = 0` with $`a = v_R(n)`, or $`0 < b` with $`v_R(b) \le a` and $`a + 1 \le v_R(n)`, where
+$`v_R(m) = \operatorname{addVal}(R, m : R)` takes the value $`\top` when $`(m : R) = 0`. -/
 def IsOreAdmissible (n j : ℕ) : Prop :=
   0 < n ∧
     ((j % n = 0 ∧ ((j / n : ℕ) : ℕ∞) = addVal R (n : R)) ∨
@@ -136,8 +139,8 @@ theorem isOreAdmissible_iff_of_mod_eq_zero {n j : ℕ} (hmod : j % n = 0) :
     IsOreAdmissible R n j ↔ 0 < n ∧ ((j / n : ℕ) : ℕ∞) = addVal R (n : R) := by
   simp [IsOreAdmissible, hmod]
 
-/-- When $`n \nmid j`, Ore admissibility reduces to $`0 < n`, `v_R(j % n) ≤ j / n`, and
-$`j / n + 1 \le v_R(n)`. -/
+/-- When $`n \nmid j`, Ore admissibility reduces to $`0 < n`, $`v_R(j \mathbin{\%} n) \le j / n`,
+and $`j / n + 1 \le v_R(n)`. -/
 theorem isOreAdmissible_iff_of_mod_pos {n j : ℕ} (hmod : 0 < j % n) :
     IsOreAdmissible R n j ↔
       0 < n ∧ addVal R ((j % n : ℕ) : R) ≤ (j / n : ℕ) ∧
@@ -199,7 +202,8 @@ theorem isOreAdmissible_iff_of_natCast_eq_zero {n j : ℕ} (hnR : (n : R) = 0) :
     simp
 
 variable (R) in
-/-- The valuation lower bound `ν_h = max(1, ⌊j / n⌋ + 1 + [h < j % n] - v_R(h))` imposed on the
+/-- The valuation lower bound
+$`\nu_h = \max(1, \lfloor j / n \rfloor + 1 + [h < j \mathbin{\%} n] - v_R(h))` imposed on the
 degree-{lean}`h` Eisenstein coefficient ($`1 \le h < n`) by wild exponent {lean}`j` in degree
 {lean}`n` (equal to $`1` when $`(h : R) = 0`). -/
 def oreCoefficientDepth (n j h : ℕ) : ℕ :=
@@ -359,7 +363,8 @@ private theorem le_addVal_Eisenstein_top_iff {n j : ℕ} (hn : 0 < n) {f : R[X]}
     omega
 
 /-- Core algebraic equivalence: for an Eisenstein polynomial $`f : R[X]` of positive degree
-{lean}`n`, the shifted derivative infimum `⨅ i : Fin n, (n • v_R(f_{i+1} * (i+1)) + (i+1))` equals
+{lean}`n`, the shifted derivative infimum
+$`\inf_{i : \operatorname{Fin}(n)} \left(n \cdot v_R(f_{i+1} \cdot (i+1)) + (i+1)\right)` equals
 $`j + n` if and only if {lean}`IsOreAdmissible R n j` holds and the coefficients of {lean}`f`
 satisfy the Ore depth bounds (with equality at {lean}`j % n` when {lean}`0 < j % n`). -/
 theorem iInf_addVal_derivative_add_one_eq_iff {n j : ℕ} (hn : 0 < n) {f : R[X]}
@@ -502,10 +507,10 @@ theorem IsOreAdmissible.separable_map_of_isEisensteinAt {K : Type*} [Field K] [A
   exact hadm.derivative_ne_zero_of_isEisensteinAt hf hdeg hcoeff hcrit
 
 /-- Over any discrete valuation ring {lean}`R`, every Ore-admissible pair $`(n, j)` admits a
-coefficient tuple `c : Fin n → R` such that $`\operatorname{monicOfCoeff}(c)` is Eisenstein at
-{lean}`maximalIdeal R` and satisfies the Ore depth bounds
-`oreCoefficientDepth R n j h ≤ addVal R ((monicOfCoeff c).coeff h)` for $`1 \le h < n`, with
-equality at {lean}`j % n` when {lean}`0 < j % n`. -/
+coefficient tuple $`c` of type {lean}`Fin n → R` such that $`\operatorname{monicOfCoeff}(c)` is
+Eisenstein at {lean}`maximalIdeal R` and satisfies the Ore depth bounds
+$`\operatorname{oreCoefficientDepth}(R, n, j, h) \le \operatorname{addVal}(R, \operatorname{coeff}(\operatorname{monicOfCoeff}(c), h))`
+for $`1 \le h < n`, with equality at {lean}`j % n` when {lean}`0 < j % n`. -/
 theorem IsOreAdmissible.exists_monic_isEisensteinAt {n j : ℕ} (hadm : IsOreAdmissible R n j) :
     ∃ c : Fin n → R,
       (monicOfCoeff c).IsEisensteinAt (maximalIdeal R) ∧

@@ -12,34 +12,44 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Different bounds from abstract Weierstrass division
 
-Let `S` be a commutative `Λ`-algebra with elements `z, E : S` admitting **Weierstrass division** of
-degree `e`: every `s : S` has a unique polynomial remainder `r ∈ Λ[X]_e` (of degree `< e`) with
-`E ∣ s - aeval z r`.
+Let $`S` be a commutative $`\Lambda`-algebra with elements $`z, E : S` admitting *Weierstrass
+division* of degree $`e`: every $`s : S` has a unique polynomial remainder $`r \in \Lambda[X]_e` (of
+degree $`< e`) with $`E \mid s - \operatorname{aeval}(z, r)`.
 
 ## Main results
 
-* `TauCeti.exists_eq_smul_of_dvd_sub_mul`, `RingHom.exists_eq_smul_of_map_dvd_aeval`: divisibility
-  descent for polynomials of degree `< e` modulo `E` and along a ring homomorphism `θ : S →+* O`.
-* `TauCeti.dvd_natCast_of_dvd_aeval_derivative_sub_mul`: for any `r ∈ Λ[X]_e`, if `(z, E)` admits
-  Weierstrass division of degree `e`, then any `c : Λ` dividing `aeval z (X ^ e - r).derivative`
-  modulo `E` divides `(e : Λ)` in `Λ`.
-* `RingHom.map_aeval_derivative_X_pow_sub_dvd`,
-  `RingHom.map_aeval_derivative_X_pow_sub_dvd_pow`: over a pre-valuation ring `O`, any `c : Λ`
-  with `¬ c ∣ (e : Λ)` satisfying the lifting condition gives
-  `θ (aeval z (X ^ e - r).derivative) ∣ θ (algebraMap Λ S c)`, specializing to
-  `θ (aeval z (X ^ e - r).derivative) ∣ (p : O) ^ (if e = 1 then 0 else padicValNat p e + 1)`.
+* {forward}`TauCeti.exists_eq_smul_of_dvd_sub_mul`,
+  {forward}`RingHom.exists_eq_smul_of_map_dvd_aeval`: divisibility descent for polynomials of degree
+  $`< e` modulo $`E` and along a ring homomorphism $`\theta : S \to O`.
+* {forward}`TauCeti.dvd_natCast_of_dvd_aeval_derivative_sub_mul`: for any $`r \in \Lambda[X]_e`, if
+  $`(z, E)` admits Weierstrass division of degree $`e`, then any $`c : \Lambda` dividing
+  $`\operatorname{aeval}(z, \operatorname{derivative}(X^e - r))` modulo $`E` divides
+  $`(e : \Lambda)` in $`\Lambda`.
+* {forward}`RingHom.map_aeval_derivative_X_pow_sub_dvd`,
+  {forward}`RingHom.map_aeval_derivative_X_pow_sub_dvd_pow`: over a pre-valuation ring $`O`, any
+  $`c : \Lambda` with $`\neg c \mid (e : \Lambda)` satisfying the lifting condition gives
+  $`\theta(\operatorname{aeval}(z, \operatorname{derivative}(X^e - r))) \mid \theta(\operatorname{algebraMap}_{\Lambda, S}(c))`,
+  specializing to
+  $`\theta(\operatorname{aeval}(z, \operatorname{derivative}(X^e - r))) \mid p^{\text{if } e = 1 \text{ then } 0 \text{ else } \operatorname{padicValNat}(p, e) + 1}`
+  (with $`p` viewed in $`O`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean`
-(`New.Lift.KummerChart.exists_eq_smul_of_dvd_theta` and
-`New.Lift.KummerChart.exists_derivative_dvd_p_pow`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean][KummerChartDeRham]
+(the source's lemma on divisibility descent along the map θ in the KummerChart namespace and
+the source's lemma showing the derivative divides a power of p in the KummerChart namespace).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[KummerChartDeRham]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean
 -/
 
 public section
@@ -52,9 +62,9 @@ section Weierstrass
 
 variable {Λ S : Type*} [CommRing Λ] [CommRing S] [Algebra Λ S] {e : ℕ} {z E : S}
 
-/-- If `(z, E)` admits Weierstrass division of degree `e`, and a polynomial `Q` of degree `< e`
-satisfies `E ∣ aeval z Q - algebraMap Λ S c * x` for some `c : Λ` and `x : S`, then `Q = c • Q'`
-for a polynomial `Q'` of degree `< e`. -/
+/-- If $`(z, E)` admits Weierstrass division of degree {lean}`e`, and a polynomial {lean}`Q` of
+degree $`< e` satisfies {lean}`E ∣ aeval z Q - algebraMap Λ S c * x` for some $`c : \Lambda` and
+$`x : S`, then $`Q = c \cdot Q'` for a polynomial $`Q'` of degree $`< e`. -/
 theorem exists_eq_smul_of_dvd_sub_mul
     (hdiv : ∀ s : S, ∃! r : Λ[X]_e, E ∣ s - aeval z r.val)
     {c : Λ} {Q : Λ[X]} (hQ : Q ∈ Λ[X]_e) {x : S}
@@ -67,9 +77,10 @@ theorem exists_eq_smul_of_dvd_sub_mul
     (hdiv (algebraMap Λ S c * x)).unique (dvd_sub_comm.mp hx) hmul
   exact ⟨r.val, r.property, congrArg Subtype.val heq⟩
 
-/-- If `θ : S →+* O` lifts divisibility by `θ (algebraMap Λ S c)` modulo `E` and `(z, E)` admits
-Weierstrass division of degree `e`, then `θ (algebraMap Λ S c) ∣ θ (aeval z Q)` for `Q ∈ Λ[X]_e`
-forces `Q = c • Q'` for some `Q' ∈ Λ[X]_e`. -/
+/-- If {lean}`θ : S →+* O` lifts divisibility by {lean}`θ (algebraMap Λ S c)` modulo {lean}`E` and
+$`(z, E)` admits Weierstrass division of degree {lean}`e`, then
+{lean}`θ (algebraMap Λ S c) ∣ θ (aeval z Q)` for $`Q \in \Lambda[X]_e` forces $`Q = c \cdot Q'` for
+some $`Q' \in \Lambda[X]_e`. -/
 theorem _root_.RingHom.exists_eq_smul_of_map_dvd_aeval {O : Type*} [Semiring O] (θ : S →+* O)
     (hdiv : ∀ s : S, ∃! r : Λ[X]_e, E ∣ s - aeval z r.val) {c : Λ}
     (hlift : ∀ s : S, θ (algebraMap Λ S c) ∣ θ s → ∃ x : S, E ∣ s - algebraMap Λ S c * x)
@@ -78,8 +89,9 @@ theorem _root_.RingHom.exists_eq_smul_of_map_dvd_aeval {O : Type*} [Semiring O] 
   obtain ⟨x, hx⟩ := hlift (aeval z Q) hdvd
   exact exists_eq_smul_of_dvd_sub_mul hdiv hQ hx
 
-/-- If `(z, E)` admits Weierstrass division of degree `e` and `r ∈ Λ[X]_e`, then any `c : Λ`
-dividing `aeval z (X ^ e - r).derivative` modulo `E` divides `(e : Λ)` in `Λ`. -/
+/-- If $`(z, E)` admits Weierstrass division of degree {lean}`e` and $`r \in \Lambda[X]_e`, then any
+$`c : \Lambda` dividing {lean}`aeval z (X ^ e - r).derivative` modulo {lean}`E` divides
+$`(e : \Lambda)` in {lean}`Λ`. -/
 theorem dvd_natCast_of_dvd_aeval_derivative_sub_mul
     (hdiv : ∀ s : S, ∃! r : Λ[X]_e, E ∣ s - aeval z r.val)
     {r : Λ[X]} (hr : r ∈ Λ[X]_e) {c : Λ} {x : S}
@@ -107,10 +119,10 @@ section PreValuationRing
 variable {Λ S O : Type*} [CommRing Λ] [CommRing S] [Algebra Λ S] [Semiring O]
   [PreValuationRing O] {e : ℕ} {z E : S}
 
-/-- Over a pre-valuation ring `O`, if `(z, E)` admits Weierstrass division of degree `e`,
-`r ∈ Λ[X]_e`, and `θ : S →+* O` lifts divisibility by `θ (algebraMap Λ S c)` modulo `E` for an
-element `c : Λ` not dividing `(e : Λ)`, then
-`θ (aeval z (X ^ e - r).derivative) ∣ θ (algebraMap Λ S c)`. -/
+/-- Over a pre-valuation ring {lean}`O`, if $`(z, E)` admits Weierstrass division of degree
+{lean}`e`, $`r \in \Lambda[X]_e`, and {lean}`θ : S →+* O` lifts divisibility by
+{lean}`θ (algebraMap Λ S c)` modulo {lean}`E` for an element $`c : \Lambda` not dividing
+$`(e : \Lambda)`, then {lean}`θ (aeval z (X ^ e - r).derivative) ∣ θ (algebraMap Λ S c)`. -/
 theorem _root_.RingHom.map_aeval_derivative_X_pow_sub_dvd (θ : S →+* O)
     (hdiv : ∀ s : S, ∃! r : Λ[X]_e, E ∣ s - aeval z r.val)
     {r : Λ[X]} (hr : r ∈ Λ[X]_e) {c : Λ}
@@ -121,10 +133,12 @@ theorem _root_.RingHom.map_aeval_derivative_X_pow_sub_dvd (θ : S →+* O)
   obtain ⟨x, hx⟩ := hlift (aeval z (X ^ e - r).derivative) h
   exact hc (dvd_natCast_of_dvd_aeval_derivative_sub_mul hdiv hr hx)
 
-/-- Prime-power different bound for `X ^ e - r` (`r ∈ Λ[X]_e`) over a pre-valuation ring `O`: if
-for `e ≠ 1`, `θ : S →+* O` lifts divisibility by `(p : O) ^ (padicValNat p e + 1)` modulo `E` and
-`((p ^ (padicValNat p e + 1) : ℕ) : Λ)` does not divide `(e : Λ)`, then
-`θ (aeval z (X ^ e - r).derivative) ∣ (p : O) ^ (if e = 1 then 0 else padicValNat p e + 1)`. -/
+/-- Prime-power different bound for $`X^e - r` ($`r \in \Lambda[X]_e`) over a pre-valuation ring
+{lean}`O`: if for $`e \ne 1`, {lean}`θ : S →+* O` lifts divisibility by
+{lean}`(p : O) ^ (padicValNat p e + 1)` modulo {lean}`E` and
+{lean}`((p ^ (padicValNat p e + 1) : ℕ) : Λ)` does not divide $`(e : \Lambda)`, then
+{lean}`θ (aeval z (X ^ e - r).derivative) ∣ (p : O) ^ (if e = 1 then 0 else padicValNat p e + 1)`.
+-/
 theorem _root_.RingHom.map_aeval_derivative_X_pow_sub_dvd_pow (θ : S →+* O)
     (hdiv : ∀ s : S, ∃! r : Λ[X]_e, E ∣ s - aeval z r.val)
     {r : Λ[X]} (hr : r ∈ Λ[X]_e) (p : ℕ)

@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.PowerSeries.Exp.Padic.Basic
 public import TauCeti.RingTheory.PowerSeries.Exp.Eval
 import Mathlib.Analysis.Normed.Algebra.Ultra
 
+set_option doc.verso true
+
 /-!
 # Evaluation of p-adic exponential polynomials and their Hasse derivatives
 
 On a closed disc strictly inside the p-adic exponential discs of all the frequencies, each
 rescaled exponential series is restricted. This gives the termwise summability needed to apply the
-evaluation identities of `TauCeti.RingTheory.PowerSeries.Exp.Eval`.
+evaluation identities of {module}`TauCeti.RingTheory.PowerSeries.Exp.Eval`.
 -/
 
 public section
@@ -37,7 +39,7 @@ private theorem summable_coeff_rescale_exp_smul_pow
     (isRestricted_rescale_exp ((norm_nonneg y).trans hy) (hxc i hi)).summable_smul_pow hy
 
 /-- On a closed disc strictly inside the exponential discs, the Hasse derivatives of
-`∑ᵢ aᵢ exp(xᵢX)` evaluate to `∑ᵢ aᵢ (xᵢ ^ k / k!) exp(y xᵢ)`. -/
+$`\sum_i a_i \exp(x_i X)` evaluate to $`\sum_i a_i (x_i^k / k!) \exp(y x_i)`. -/
 theorem evalAt_hasseDeriv_sum_smul_rescale_exp
     (hxc : ∀ i ∈ s, ‖x i‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (k : ℕ) {y : K} (hy : ‖y‖ ≤ c) :
     (hasseDeriv k (∑ i ∈ s, a i • rescale (x i) (exp K))).evalAt y =
@@ -47,9 +49,9 @@ theorem evalAt_hasseDeriv_sum_smul_rescale_exp
   -- the rational scalar `(k!)⁻¹` acts on `K` as division by `k!`
   simp only [Algebra.smul_def, map_inv₀, map_natCast, div_eq_inv_mul]
 
-/-- At any point `y` of a closed disc strictly inside the exponential discs, a fixed Hasse
+/-- At any point {lean}`y` of a closed disc strictly inside the exponential discs, a fixed Hasse
 derivative of an exponential polynomial evaluates to zero if and only if the corresponding
-ordinary derivative sum is zero at that same point `y`. -/
+ordinary derivative sum is zero at that same point {lean}`y`. -/
 theorem evalAt_hasseDeriv_sum_smul_rescale_exp_eq_zero_iff
     (hxc : ∀ i ∈ s, ‖x i‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (k : ℕ) {y : K} (hy : ‖y‖ ≤ c) :
     (hasseDeriv k (∑ i ∈ s, a i • rescale (x i) (exp K))).evalAt y = 0 ↔

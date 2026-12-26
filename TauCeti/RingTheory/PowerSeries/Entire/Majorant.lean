@@ -8,71 +8,78 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.Analysis.SpecificLimits.ProductMajorant
 public import TauCeti.RingTheory.PowerSeries.Entire.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Majorants of entire power series
 
 This file supplies the two majorants that control Coleman's spectral transform
-`D(B, F)` of an entire series `F` with `F(0) = 1` along an entire series `B` with `B(0) = 0`.
+$`D(B, F)` of an entire series $`F` with $`F(0) = 1` along an entire series $`B` with $`B(0) = 0`.
 
-**Newton majorants.** A power series `F = ∑ aⱼ Tʲ` over a normed ring with `‖a₀‖ ≤ 1` is entire
-exactly when its coefficients are dominated by the partial products of a positive antitone null
-sequence `ρ`:
+*Newton majorants.* A power series $`F = \sum_j a_j T^j` over a normed ring with $`\|a_0\| \le 1` is
+entire exactly when its coefficients are dominated by the partial products of a positive antitone
+null sequence $`\rho`:
 
-`‖aⱼ‖ ≤ ∏ i < j, ρᵢ` (`PowerSeries.isEntire_iff_exists_newtonMajorant`).
+$`\|a_j\| \le \prod_{i < j} \rho_i` ({forward}`PowerSeries.isEntire_iff_exists_newtonMajorant`).
 
-One direction holds since `‖aⱼ‖ |r| ^ j ≤ ∏ i < j, |ρᵢ| |r|` and the factors `|ρᵢ| |r|` tend to
-zero (`PowerSeries.isEntire_of_norm_coeff_le_prod`). For the other, the `j`-th roots
-`‖aⱼ‖ ^ (1 / j)` of the coefficients of an entire series tend to zero
-(`PowerSeries.IsEntire.tendsto_norm_coeff_rpow_inv_natCast`), and `ρᵢ` is the supremum of the
-roots of index greater than `i`, plus `2⁻ⁱ` to make it positive. In terms of `v = -log ‖·‖`, with
-the convention `v(0) = +∞`, the bound says that the points `(j, v(aⱼ))` lie above the convex
-polygon with slopes `-log ρᵢ`, whence the name; no valuation is needed here.
+One direction holds since $`\|a_j\| |r|^j \le \prod_{i < j} |\rho_i| |r|` and the factors
+$`|\rho_i| |r|` tend to zero ({forward}`PowerSeries.isEntire_of_norm_coeff_le_prod`). For the other,
+the $`j`-th roots $`\|a_j\|^{1 / j}` of the coefficients of an entire series tend to zero
+({forward}`PowerSeries.IsEntire.tendsto_norm_coeff_rpow_inv_natCast`), and $`\rho_i` is the supremum
+of the roots of index greater than $`i`, plus $`2^{-i}` to make it positive. In terms of
+$`v = -\log \|\cdot\|`, with the convention $`v(0) = +\infty`, the bound says that the points
+$`(j, v(a_j))` lie above the convex polygon with slopes $`-\log \rho_i`, whence the name; no
+valuation is needed here.
 
-**Coleman majorants.** For a power series `B = ∑ bₘ Tᵐ` and a radius `r`, the Coleman majorant
-is the supremum of the weighted coefficients of positive degree,
+*Coleman majorants.* For a power series $`B = \sum_m b_m T^m` and a radius $`r`, the Coleman
+majorant is the supremum of the weighted coefficients of positive degree,
 
-`β_B(r) = sup_{m ≥ 1} ‖bₘ‖ rᵐ` (`PowerSeries.colemanMajorant`),
+$`\beta_B(r) = \sup_{m \ge 1} \|b_m\| r^m` ({forward}`PowerSeries.colemanMajorant`),
 
-that is, for `r ≥ 0`, the Gauss norm of `B - B(0)` at radius `r`.
+that is, for $`r \ge 0`, the Gauss norm of $`B - B(0)` at radius $`r`.
 
-If `B` is restricted at the radius `r`, the supremum is finite, so every weighted
-coefficient `‖bₘ‖ rᵐ` with `m ≥ 1` is bounded by `β_B(r)`
-(`PowerSeries.norm_coeff_succ_mul_pow_le_colemanMajorant`). If `B` is restricted at a radius
-`s > 0`, then `β_B` is monotone on `[0, s]` and, since the constant term is omitted,
-`β_B(r) ≤ (r / s) β_B(s)` for `0 ≤ r ≤ s`; so `β_B(r)` tends to zero with `r`
-(`PowerSeries.tendsto_colemanMajorant`). Composed with a Newton majorant `ρ` of
-`F`, the products `∏ i < k, β_B(ρᵢ)` therefore again form the coefficient bounds of an entire
-series. In Coleman's construction, these products bound the coefficients of the spectral
-transform `D(B, F)`, which is therefore entire.
+If $`B` is restricted at the radius $`r`, the supremum is finite, so every weighted coefficient
+$`\|b_m\| r^m` with $`m \ge 1` is bounded by $`\beta_B(r)`
+({forward}`PowerSeries.norm_coeff_succ_mul_pow_le_colemanMajorant`). If $`B` is restricted at a
+radius $`s > 0`, then $`\beta_B` is monotone on $`[0, s]` and, since the constant term is omitted,
+$`\beta_B(r) \le (r / s) \beta_B(s)` for $`0 \le r \le s`; so $`\beta_B(r)` tends to zero with $`r`
+({forward}`PowerSeries.tendsto_colemanMajorant`). Composed with a Newton majorant $`\rho` of $`F`,
+the products $`\prod_{i < k} \beta_B(\rho_i)` therefore again form the coefficient bounds of an
+entire series. In Coleman's construction, these products bound the coefficients of the spectral
+transform $`D(B, F)`, which is therefore entire.
 
 ## Main definitions
 
-* `PowerSeries.colemanMajorant`: `β_B(r) = sup_{m ≥ 1} ‖bₘ‖ rᵐ`.
+* {forward}`PowerSeries.colemanMajorant`: $`\beta_B(r) = \sup_{m \ge 1} \|b_m\| r^m`.
 
 ## Main results
 
-* `PowerSeries.IsEntire.tendsto_norm_coeff_rpow_inv_natCast`: the `n`-th roots of the coefficient
-  norms of an entire series tend to zero.
-* `PowerSeries.IsEntire.exists_newtonMajorant` and `PowerSeries.isEntire_of_norm_coeff_le_prod`:
-  the two directions of `PowerSeries.isEntire_iff_exists_newtonMajorant`.
-* `PowerSeries.IsEntire.exists_newtonMajorant_mul`: a Newton majorant dominating the
+* {forward}`PowerSeries.IsEntire.tendsto_norm_coeff_rpow_inv_natCast`: the $`n`-th roots of the
+  coefficient norms of an entire series tend to zero.
+* {forward}`PowerSeries.IsEntire.exists_newtonMajorant` and
+  {forward}`PowerSeries.isEntire_of_norm_coeff_le_prod`: the two directions of
+  {forward}`PowerSeries.isEntire_iff_exists_newtonMajorant`.
+* {forward}`PowerSeries.IsEntire.exists_newtonMajorant_mul`: a Newton majorant dominating the
   convolution of the coefficient norms of two entire series.
-* `PowerSeries.norm_coeff_succ_mul_pow_le_colemanMajorant` and
-  `PowerSeries.colemanMajorant_le`: `β_B(r)` is the least upper bound of the weighted
+* {forward}`PowerSeries.norm_coeff_succ_mul_pow_le_colemanMajorant` and
+  {forward}`PowerSeries.colemanMajorant_le`: $`\beta_B(r)` is the least upper bound of the weighted
   coefficients of positive degree.
-* `PowerSeries.monotoneOn_colemanMajorant` and `PowerSeries.colemanMajorant_le_div_mul`:
-  monotonicity, and the linear bound near `0`.
-* `PowerSeries.tendsto_colemanMajorant`: `β_B(ρᵢ) → 0` whenever `ρᵢ → 0` with `ρᵢ ≥ 0`.
-* `PowerSeries.norm_coeff_trunc_le_prod` and
-  `PowerSeries.norm_coeff_trunc_succ_mul_pow_le_colemanMajorant`: truncations of `F` and `B`
-  obey the same Newton and Coleman majorants.
-* `PowerSeries.tendsto_colemanMajorant_sub_trunc`: the majorants `β_(B - trunc L B)(r)` of the
-  tails of a series restricted at `r` tend to zero as `L → ∞`.
+* {forward}`PowerSeries.monotoneOn_colemanMajorant` and
+  {forward}`PowerSeries.colemanMajorant_le_div_mul`: monotonicity, and the linear bound near $`0`.
+* {forward}`PowerSeries.tendsto_colemanMajorant`: $`\beta_B(\rho_i) \to 0` whenever $`\rho_i \to 0`
+  with $`\rho_i \ge 0`.
+* {forward}`PowerSeries.norm_coeff_trunc_le_prod` and
+  {forward}`PowerSeries.norm_coeff_trunc_succ_mul_pow_le_colemanMajorant`: truncations of $`F` and
+  $`B` obey the same Newton and Coleman majorants.
+* {forward}`PowerSeries.tendsto_colemanMajorant_sub_trunc`: the majorants
+  $`\beta_{B - \operatorname{trunc}(L, B)}(r)` of the tails of a series restricted at $`r` tend to
+  zero as $`L \to \infty`.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. 127 (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. 127 (1997),
   417–479, Appendix A.
 -/
 
@@ -87,7 +94,7 @@ variable {R : Type*} [NormedRing R] {F B : R⟦X⟧}
 
 section NewtonMajorant
 
-/-- **Cauchy–Hadamard for entire series.** The `n`-th roots `‖aₙ‖ ^ (1 / n)` of the coefficient
+/-- *Cauchy–Hadamard for entire series.* The $`n`-th roots $`\|a_n\|^{1 / n}` of the coefficient
 norms of an entire series tend to zero. -/
 theorem IsEntire.tendsto_norm_coeff_rpow_inv_natCast (hF : F.IsEntire) :
     Tendsto (fun n : ℕ ↦ ‖coeff n F‖ ^ (n⁻¹ : ℝ)) atTop (𝓝 0) := by
@@ -105,9 +112,9 @@ theorem IsEntire.tendsto_norm_coeff_rpow_inv_natCast (hF : F.IsEntire) :
     _ = ε / 2 := Real.pow_rpow_inv_natCast hδ.le hn0
     _ < ε := half_lt_self hε
 
-/-- **Newton majorants of entire series.** The coefficients of an entire series `∑ aⱼ Tʲ` with
-`‖a₀‖ ≤ 1`, for instance with `a₀ = 1`, are dominated by the partial products of a positive
-antitone sequence tending to zero: `‖aⱼ‖ ≤ ∏ i < j, ρᵢ`. -/
+/-- *Newton majorants of entire series.* The coefficients of an entire series $`\sum_j a_j T^j` with
+$`\|a_0\| \le 1`, for instance with $`a_0 = 1`, are dominated by the partial products of a positive
+antitone sequence tending to zero: $`\|a_j\| \le \prod_{i < j} \rho_i`. -/
 theorem IsEntire.exists_newtonMajorant (hF : F.IsEntire) (hF0 : ‖coeff 0 F‖ ≤ 1) :
     ∃ ρ : ℕ → ℝ, (∀ i, 0 < ρ i) ∧ Antitone ρ ∧ Tendsto ρ atTop (𝓝 0) ∧
       ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i := by
@@ -144,7 +151,7 @@ theorem IsEntire.exists_newtonMajorant (hF : F.IsEntire) (hF0 : ‖coeff 0 F‖ 
           (hxs (mem_range.1 hi)).trans (le_add_of_nonneg_right (by positivity))
 
 /-- A power series whose coefficients are dominated by the partial products of a sequence tending
-to zero, `‖aⱼ‖ ≤ ∏ i < j, σᵢ`, is entire. -/
+to zero, $`\|a_j\| \le \prod_{i < j} \sigma_i`, is entire. -/
 theorem isEntire_of_norm_coeff_le_prod {σ : ℕ → ℝ} (hσ : Tendsto σ atTop (𝓝 0))
     (hF : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, σ i) : F.IsEntire := by
   refine isEntire_iff.2 fun r ↦ ?_
@@ -158,18 +165,21 @@ theorem isEntire_of_norm_coeff_le_prod {σ : ℕ → ℝ} (hσ : Tendsto σ atTo
   gcongr
   exact (hF n).trans ((le_abs_self _).trans (abs_prod _ _).le)
 
-/-- **Newton majorants characterise entire series.** A power series `∑ aⱼ Tʲ` with `‖a₀‖ ≤ 1` is
-entire exactly when `‖aⱼ‖ ≤ ∏ i < j, ρᵢ` for a positive antitone sequence `ρ` tending to zero. -/
+/-- *Newton majorants characterise entire series.* A power series $`\sum_j a_j T^j` with
+$`\|a_0\| \le 1` is entire exactly when $`\|a_j\| \le \prod_{i < j} \rho_i` for a positive antitone
+sequence $`\rho` tending to zero.
+-/
 theorem isEntire_iff_exists_newtonMajorant (hF0 : ‖coeff 0 F‖ ≤ 1) :
     F.IsEntire ↔ ∃ ρ : ℕ → ℝ, (∀ i, 0 < ρ i) ∧ Antitone ρ ∧ Tendsto ρ atTop (𝓝 0) ∧
       ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i :=
   ⟨fun hF ↦ hF.exists_newtonMajorant hF0,
     fun ⟨_, _, _, hρ, hF⟩ ↦ isEntire_of_norm_coeff_le_prod hρ hF⟩
 
-/-- **Newton majorants of products.** For entire series `F = ∑ aⱼ Tʲ` and `G = ∑ bⱼ Tʲ` with
-`‖a₀‖ ≤ 1` and `‖b₀‖ ≤ 1`, one positive antitone sequence `ρ` tending to zero dominates the
-convolution of their coefficient norms: `∑ i + l = j, ‖aᵢ‖ ‖bₗ‖ ≤ ∏ i < j, ρᵢ`. It is therefore
-a Newton majorant of `F * G` and of every product of truncations of `F` and `G`. -/
+/-- *Newton majorants of products.* For entire series $`F = \sum_j a_j T^j` and
+$`G = \sum_j b_j T^j` with $`\|a_0\| \le 1` and $`\|b_0\| \le 1`, one positive antitone sequence
+$`\rho` tending to zero dominates the convolution of their coefficient norms:
+$`\sum_{i + l = j} \|a_i\| \|b_l\| \le \prod_{i < j} \rho_i`. It is therefore a Newton majorant of
+$`F \cdot G` and of every product of truncations of {lean}`F` and {lean}`G`. -/
 theorem IsEntire.exists_newtonMajorant_mul {G : R⟦X⟧} (hF : F.IsEntire) (hG : G.IsEntire)
     (hF0 : ‖coeff 0 F‖ ≤ 1) (hG0 : ‖coeff 0 G‖ ≤ 1) :
     ∃ ρ : ℕ → ℝ, (∀ i, 0 < ρ i) ∧ Antitone ρ ∧ Tendsto ρ atTop (𝓝 0) ∧
@@ -184,8 +194,8 @@ theorem IsEntire.exists_newtonMajorant_mul {G : R⟦X⟧} (hF : F.IsEntire) (hG 
     sum_nonneg fun x _ ↦ mul_nonneg (norm_nonneg _) (norm_nonneg _)
   simpa [coeff_mul, abs_of_nonneg hsum] using hρFG j
 
-/-- Truncation preserves a Newton majorant: `‖coeff j (trunc b F)‖ ≤ ∏ i < j, ρ i` whenever
-`‖coeff j F‖ ≤ ∏ i < j, ρ i` for all `j` and `ρ` is nonnegative. -/
+/-- Truncation preserves a Newton majorant: {lean}`‖(trunc b F).coeff j‖ ≤ ∏ i < j, ρ i` whenever
+{lean}`‖coeff j F‖ ≤ ∏ i < j, ρ i` for all {lean}`j` and {lean}`ρ` is nonnegative. -/
 theorem norm_coeff_trunc_le_prod {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hF : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i) (b j : ℕ) :
     ‖(trunc b F).coeff j‖ ≤ ∏ i ∈ range j, ρ i := by
@@ -198,12 +208,12 @@ end NewtonMajorant
 
 section ColemanMajorant
 
-/-- The **Coleman majorant** `β_B(r) = sup_{m ≥ 1} ‖bₘ‖ rᵐ` of a power series `B = ∑ bₘ Tᵐ` at the
-radius `r`. For `r ≥ 0` it is the Gauss norm of `B - B(0)`
-(`PowerSeries.colemanMajorant_eq_gaussNorm`). It is a genuine supremum whenever the weighted
-coefficients `‖bₘ‖ rᵐ` are bounded above, for instance when `B` is restricted at the radius `r`
-(`PowerSeries.norm_coeff_succ_mul_pow_le_colemanMajorant`); only for an unbounded family does it
-take the junk value `0` of an unbounded real supremum. -/
+/-- The *Coleman majorant* $`\beta_B(r) = \sup_{m \ge 1} \|b_m\| r^m` of a power series
+$`B = \sum_m b_m T^m` at the radius {lean}`r`. For $`r \ge 0` it is the Gauss norm of $`B - B(0)`
+({forward}`PowerSeries.colemanMajorant_eq_gaussNorm`). It is a genuine supremum whenever the
+weighted coefficients $`\|b_m\| r^m` are bounded above, for instance when {lean}`B` is restricted at
+the radius {lean}`r` ({forward}`PowerSeries.norm_coeff_succ_mul_pow_le_colemanMajorant`); only for
+an unbounded family does it take the junk value $`0` of an unbounded real supremum. -/
 noncomputable def colemanMajorant (B : R⟦X⟧) (r : ℝ) : ℝ :=
   ⨆ m : ℕ, ‖coeff (m + 1) B‖ * r ^ (m + 1)
 
@@ -216,7 +226,7 @@ theorem colemanMajorant_def (B : R⟦X⟧) (r : ℝ) :
 theorem colemanMajorant_nonneg (B : R⟦X⟧) {r : ℝ} (hr : 0 ≤ r) : 0 ≤ colemanMajorant B r :=
   Real.iSup_nonneg fun _ ↦ by positivity
 
-/-- At a nonnegative radius, the Coleman majorant of `B` is the Gauss norm of `B - B(0)`. -/
+/-- At a nonnegative radius, the Coleman majorant of {lean}`B` is the Gauss norm of $`B - B(0)`. -/
 theorem colemanMajorant_eq_gaussNorm {r : ℝ} (hr : 0 ≤ r) :
     colemanMajorant B r = (B - C (coeff 0 B)).gaussNorm norm r := by
   rw [gaussNorm_eq, colemanMajorant_def]
@@ -245,8 +255,8 @@ theorem colemanMajorant_le {r c : ℝ} (h : ∀ m, ‖coeff (m + 1) B‖ * r ^ (
     colemanMajorant B r ≤ c :=
   ciSup_le h
 
-/-- **The Coleman majorant bounds the coefficients.** If `B` is restricted at the radius `r`, every
-weighted coefficient `‖bₘ‖ rᵐ` of positive degree is at most `β_B(r)`. -/
+/-- *The Coleman majorant bounds the coefficients.* If {lean}`B` is restricted at the radius
+{lean}`r`, every weighted coefficient $`\|b_m\| r^m` of positive degree is at most $`\beta_B(r)`. -/
 theorem norm_coeff_succ_mul_pow_le_colemanMajorant {r : ℝ} (hB : B.IsRestricted r) (m : ℕ) :
     ‖coeff (m + 1) B‖ * r ^ (m + 1) ≤ colemanMajorant B r :=
   le_ciSup (((isRestricted_iff' _ _).1 hB).bddAbove_range.mono
@@ -262,8 +272,9 @@ theorem colemanMajorant_le_colemanMajorant {r s : ℝ} (hB : B.IsRestricted s) (
 theorem monotoneOn_colemanMajorant (hB : B.IsEntire) : MonotoneOn (colemanMajorant B) (Ici 0) :=
   fun _ hr _ _ hrs ↦ colemanMajorant_le_colemanMajorant (hB.isRestricted _) hr hrs
 
-/-- **Linear bound near zero.** Since the constant term is omitted, `β_B(r) ≤ (r / s) β_B(s)`
-for `0 ≤ r ≤ s` when `B` is restricted at the radius `s > 0`. -/
+/-- *Linear bound near zero.* Since the constant term is omitted,
+$`\beta_B(r) \le (r / s) \beta_B(s)` for $`0 \le r \le s` when {lean}`B` is restricted at the radius
+$`s > 0`. -/
 theorem colemanMajorant_le_div_mul {r s : ℝ} (hB : B.IsRestricted s) (hs : 0 < s) (hr : 0 ≤ r)
     (hrs : r ≤ s) : colemanMajorant B r ≤ r / s * colemanMajorant B s := by
   refine colemanMajorant_le fun m ↦ ?_
@@ -278,8 +289,9 @@ theorem colemanMajorant_le_div_mul {r s : ℝ} (hB : B.IsRestricted s) (hs : 0 <
         mul_le_mul_of_nonneg_left (norm_coeff_succ_mul_pow_le_colemanMajorant hB m)
           (div_nonneg hr hs.le)
 
-/-- **Decay of the Coleman majorant.** If `B` is restricted at some positive radius, then
-`β_B(ρᵢ)` tends to zero along every nonnegative family of radii `ρᵢ` tending to zero. -/
+/-- *Decay of the Coleman majorant.* If {lean}`B` is restricted at some positive radius, then
+$`\beta_B(\rho_i)` tends to zero along every nonnegative family of radii $`\rho_i` tending to zero.
+-/
 theorem tendsto_colemanMajorant {ι : Type*} {l : Filter ι} {ρ : ι → ℝ} {s : ℝ}
     (hB : B.IsRestricted s) (hs : 0 < s) (hρ0 : ∀ i, 0 ≤ ρ i) (hρ : Tendsto ρ l (𝓝 0)) :
     Tendsto (fun i ↦ colemanMajorant B (ρ i)) l (𝓝 0) := by
@@ -298,8 +310,8 @@ theorem colemanMajorant_trunc_le {r : ℝ} (hB : B.IsRestricted r) (hr : 0 ≤ r
   · exact norm_coeff_succ_mul_pow_le_colemanMajorant hB m
   · simpa using colemanMajorant_nonneg B hr
 
-/-- The weighted coefficients of positive degree of a truncation of `B` are bounded by the
-Coleman majorant of `B` at any nonnegative radius where `B` is restricted. -/
+/-- The weighted coefficients of positive degree of a truncation of {lean}`B` are bounded by the
+Coleman majorant of {lean}`B` at any nonnegative radius where {lean}`B` is restricted. -/
 theorem norm_coeff_trunc_succ_mul_pow_le_colemanMajorant {r : ℝ} (hB : B.IsRestricted r)
     (hr : 0 ≤ r) (a j : ℕ) :
     ‖(trunc a B).coeff (j + 1)‖ * r ^ (j + 1) ≤ colemanMajorant B r := by
@@ -307,9 +319,9 @@ theorem norm_coeff_trunc_succ_mul_pow_le_colemanMajorant {r : ℝ} (hB : B.IsRes
     (TauCeti.PowerSeries.isRestricted_polynomial (trunc a B)) j).trans
     (colemanMajorant_trunc_le hB hr a)
 
-/-- **Decay of the tail majorants.** If `B` is restricted at the radius `r`, the Coleman majorants
-of its tails `B - trunc L B`, the suprema `sup_{m ≥ max L 1} ‖bₘ‖ rᵐ`, tend to zero as
-`L → ∞`. -/
+/-- *Decay of the tail majorants.* If {lean}`B` is restricted at the radius {lean}`r`, the Coleman
+majorants of its tails $`B - \operatorname{trunc}(L, B)`, the suprema
+$`\sup_{m \ge \max L 1} \|b_m\| r^m`, tend to zero as $`L \to \infty`. -/
 theorem tendsto_colemanMajorant_sub_trunc {r : ℝ} (hB : B.IsRestricted r) :
     Tendsto (fun L ↦ colemanMajorant (B - (trunc L B : R⟦X⟧)) r) atTop (𝓝 0) := by
   refine tendsto_order.2 ⟨fun ε hε ↦ Eventually.of_forall fun L ↦ ?_, fun ε hε ↦ ?_⟩
@@ -328,7 +340,7 @@ theorem tendsto_colemanMajorant_sub_trunc {r : ℝ} (hB : B.IsRestricted r) :
     · rw [sub_zero]
       exact (hJ _ (by omega)).le
 
-/-- The Coleman majorant at the radius `0` vanishes. -/
+/-- The Coleman majorant at the radius $`0` vanishes. -/
 @[simp]
 theorem colemanMajorant_zero_right (B : R⟦X⟧) : colemanMajorant B 0 = 0 := by
   simp [colemanMajorant_def]
@@ -343,7 +355,8 @@ theorem colemanMajorant_C (a : R) (r : ℝ) : colemanMajorant (C a) r = 0 := by
 theorem colemanMajorant_zero (r : ℝ) : colemanMajorant (0 : R⟦X⟧) r = 0 := by
   simpa using colemanMajorant_C (0 : R) r
 
-/-- The Coleman majorant of a monomial `Tᵏ` of positive degree is `rᵏ` at a radius `r ≥ 0`. -/
+/-- The Coleman majorant of a monomial $`T^k` of positive degree is $`r^k` at a radius $`r \ge 0`.
+-/
 @[simp]
 theorem colemanMajorant_X_pow [NormOneClass R] {k : ℕ} (hk : k ≠ 0) {r : ℝ} (hr : 0 ≤ r) :
     colemanMajorant (X ^ k : R⟦X⟧) r = r ^ k := by
@@ -356,7 +369,7 @@ theorem colemanMajorant_X_pow [NormOneClass R] {k : ℕ} (hk : k ≠ 0) {r : ℝ
   · simpa using norm_coeff_succ_mul_pow_le_colemanMajorant
       ((isEntire_X (R := R)).pow (k + 1) |>.isRestricted r) k
 
-/-- The Coleman majorant of `T` is the radius `r ≥ 0` itself. -/
+/-- The Coleman majorant of $`T` is the radius $`r \ge 0` itself. -/
 @[simp]
 theorem colemanMajorant_X [NormOneClass R] {r : ℝ} (hr : 0 ≤ r) :
     colemanMajorant (X : R⟦X⟧) r = r := by

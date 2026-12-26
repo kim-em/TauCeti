@@ -18,57 +18,64 @@ import Mathlib.Tactic.Positivity
 import TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre
 import TauCeti.Data.Nat.Choose.Cast
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearization of products of Legendre polynomials
 
-The product of two Legendre polynomials is a finite combination of Legendre polynomials of the
-same parity, `Pₘ Pₙ = ∑_{r ≤ min(m, n)} cᵣ P_{m+n-2r}`, with the Ferrers–Adams coefficients
+The product of two Legendre polynomials is a finite combination of Legendre polynomials of the same
+parity, $`P_m P_n = \sum_{r \le \min(m, n)} c_r P_{m+n-2r}`, with the Ferrers–Adams coefficients
 
-`cᵣ = A(m - r) A(r) A(n - r) / A(m + n - r) · (2m + 2n - 4r + 1)/(2m + 2n - 2r + 1)`,
-`A(r) = (½)ᵣ 2ʳ / r! = C(2r, r) / 2ʳ`
+$`c_r = A(m - r) A(r) A(n - r) / A(m + n - r) \cdot (2m + 2n - 4r + 1)/(2m + 2n - 2r + 1)`,
+$`A(r) = (\tfrac{1}{2})_r 2^r / r! = C(2r, r) / 2^r`
 
-(Andrews–Askey–Roy, Corollary 6.8.3, (6.8.9)). The powers of `2` cancel, so `cᵣ` is a quotient of
-central binomial coefficients, and this is how `TauCeti.legendreLinearizationCoeff` is defined.
+(Andrews–Askey–Roy, Corollary 6.8.3, (6.8.9)). The powers of $`2` cancel, so $`c_r` is a quotient of
+central binomial coefficients, and this is how {forward}`TauCeti.legendreLinearizationCoeff` is
+defined.
 
-As in `TauCeti.Analysis.SpecialFunctions.Legendre.GeneratingFunction`, `Pₙ(z)` is Mathlib's
-shifted Legendre polynomial `P*ₙ = Polynomial.shiftedLegendre n` at `(1 - z)/2`, written out in
-the statements; the theorem names use `legP` for it.
+As in {module -checked}`TauCeti.Analysis.SpecialFunctions.Legendre.GeneratingFunction`, $`P_n(z)` is
+Mathlib's shifted Legendre polynomial $`P^*_n`, that is {name}`Polynomial.shiftedLegendre` $`n` at
+$`(1 - z)/2`, written out in the statements; the theorem names use {lit}`legP` for it.
 
 Linearization reduces integrals of a product of two Legendre polynomials against a third
 function to finite sums of integrals involving one Legendre polynomial at a time.
 
-The proof is the classical induction on the smaller degree `n` with Bonnet's recurrence
-`(n + 2) Pₙ₊₂ = (2n + 3) z Pₙ₊₁ - (n + 1) Pₙ`: multiplying the expansion of `Pₘ Pₙ₊₁` by
-`(2n + 3) z` and using Bonnet's recurrence once more on each term, the claim reduces to a
-recurrence expressing one coefficient in terms of three others in the gap indices
-`m - r`, `n - r`, `r`, an identity between central binomial coefficients.
+The proof is the classical induction on the smaller degree $`n` with Bonnet's recurrence
+$`(n + 2) P_{n+2} = (2n + 3) z P_{n+1} - (n + 1) P_n`: multiplying the expansion of $`P_m P_{n+1}`
+by $`(2n + 3) z` and using Bonnet's recurrence once more on each term, the claim reduces to a
+recurrence expressing one coefficient in terms of three others in the gap indices $`m - r`,
+$`n - r`, $`r`, an identity between central binomial coefficients.
 
 ## Main definitions
 
-* `TauCeti.legendreLinearizationCoeff m n r`: the Ferrers–Adams coefficient `cᵣ`.
+* {forward_lean}`TauCeti.legendreLinearizationCoeff m n r`: the Ferrers–Adams coefficient $`c_r`.
 
 ## Main results
 
-* `TauCeti.legendreLinearizationCoeff_add_add`: `cᵣ` in the gap indices `a = m - r`, `b = n - r`,
-  `k = r`.
-* `TauCeti.legendreLinearizationCoeff_comm`: `cᵣ` is symmetric in `m` and `n`.
-* `TauCeti.shiftedLegendre_map_mul_map_eq_sum`: the linearization identity in `ℚ[X]`.
-* `TauCeti.shiftedLegendre_eval_mul_eval`: the linearization at any point of a `ℚ`-algebra.
-* `TauCeti.legP_mul_legP`: **the Ferrers–Adams linearization formula**
-  `Pₘ(z) Pₙ(z) = ∑_{r ≤ min(m, n)} cᵣ P_{m+n-2r}(z)` over any division ring of characteristic zero.
+* {forward}`TauCeti.legendreLinearizationCoeff_add_add`: $`c_r` in the gap indices $`a = m - r`,
+  $`b = n - r`, $`k = r`.
+* {forward}`TauCeti.legendreLinearizationCoeff_comm`: $`c_r` is symmetric in $`m` and $`n`.
+* {forward}`TauCeti.shiftedLegendre_map_mul_map_eq_sum`: the linearization identity in
+  $`\mathbb{Q}[X]`.
+* {forward}`TauCeti.shiftedLegendre_eval_mul_eval`: the linearization at any point of a
+  $`\mathbb{Q}`-algebra.
+* {forward}`TauCeti.legP_mul_legP`: *the Ferrers–Adams linearization formula*
+  $`P_m(z) P_n(z) = \sum_{r \le \min(m, n)} c_r P_{m+n-2r}(z)` over any division ring of
+  characteristic zero.
 
 ## References
 
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999, Corollary 6.8.3, (6.8.9), p. 320.
 
-The induction is adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/OrthogonalPolynomials/Series/JacobiParameterSeries.lean`
-(`ultrasphericalPolynomial_product_eq_sum_of_le`, `gegenbauerLinearizationSum_recurrence`) and
-`DLMF/OrthogonalPolynomials/Series/Connection.lean` (`gegenbauerProductCoeff_recurrence`,
-`gegenbauerProductCoeff_top`, `gegenbauerProductCoeff_bottom`), specialized from the Gegenbauer
-parameter `λ` to `λ = ½` and rewritten for Mathlib's `Polynomial.shiftedLegendre`.
+The induction is adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+the file JacobiParameterSeries.lean of DLMF/OrthogonalPolynomials/Series (the ultraspherical product
+expansion theorem, the Gegenbauer linearization sum recurrence) and the file Connection.lean of
+DLMF/OrthogonalPolynomials/Series (the Gegenbauer product coefficient recurrence, its top boundary
+case, its bottom boundary case), specialized from the Gegenbauer parameter $`\lambda` to
+$`\lambda = \frac{1}{2}` and rewritten for Mathlib's {name}`Polynomial.shiftedLegendre`.
 -/
 
 public section
@@ -77,18 +84,18 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- The Ferrers–Adams coefficient `cᵣ` of `P_{m+n-2r}` in the product `Pₘ Pₙ` of Legendre
+/-- The Ferrers–Adams coefficient $`c_r` of $`P_{m+n-2r}` in the product $`P_m P_n` of Legendre
 polynomials:
-`C(2(m - r), m - r) C(2r, r) C(2(n - r), n - r) / C(2(m + n - r), m + n - r) ·
-(2(m + n - 2r) + 1)/(2(m + n - r) + 1)`, which is `A(m - r) A(r) A(n - r) / A(m + n - r) ·
-(2m + 2n - 4r + 1)/(2m + 2n - 2r + 1)` with `A(r) = (½)ᵣ 2ʳ / r! = C(2r, r) / 2ʳ`. It is meant for
-`r ≤ min(m, n)`; for larger `r` the truncated subtractions give a junk value. -/
+$`C(2(m - r), m - r) C(2r, r) C(2(n - r), n - r) / C(2(m + n - r), m + n - r) \cdot (2(m + n - 2r) + 1)/(2(m + n - r) + 1)`,
+which is $`A(m - r) A(r) A(n - r) / A(m + n - r) \cdot (2m + 2n - 4r + 1)/(2m + 2n - 2r + 1)` with
+$`A(r) = (\tfrac{1}{2})_r 2^r / r! = C(2r, r) / 2^r`. It is meant for $`r \le \min(m, n)`; for
+larger {lean}`r` the truncated subtractions give a junk value. -/
 def legendreLinearizationCoeff (m n r : ℕ) : ℚ :=
   ((m - r).centralBinom * r.centralBinom * (n - r).centralBinom : ℚ) /
       (m + n - r).centralBinom *
     (((2 * (m + n - 2 * r) + 1 : ℕ) : ℚ) / ((2 * (m + n - r) + 1 : ℕ) : ℚ))
 
-/-- The defining formula of `legendreLinearizationCoeff`. -/
+/-- The defining formula of {name}`legendreLinearizationCoeff`. -/
 theorem legendreLinearizationCoeff_def (m n r : ℕ) :
     legendreLinearizationCoeff m n r =
       ((m - r).centralBinom * r.centralBinom * (n - r).centralBinom : ℚ) /
@@ -101,8 +108,8 @@ theorem legendreLinearizationCoeff_comm (m n r : ℕ) :
   rw [legendreLinearizationCoeff_def, legendreLinearizationCoeff_def, Nat.add_comm n m]
   ring
 
-/-- The Ferrers–Adams coefficient in the gap indices `a = m - r`, `b = n - r`, `k = r`:
-`c = C(2a, a) C(2b, b) C(2k, k) / C(2(a + b + k), a + b + k) · (2(a + b) + 1)/(2(a + b + k) + 1)`.
+/-- The Ferrers–Adams coefficient in the gap indices $`a = m - r`, $`b = n - r`, $`k = r`:
+$`c = C(2a, a) C(2b, b) C(2k, k) / C(2(a + b + k), a + b + k) \cdot (2(a + b) + 1)/(2(a + b + k) + 1)`.
 -/
 theorem legendreLinearizationCoeff_add_add (a b k : ℕ) :
     legendreLinearizationCoeff (a + k) (b + k) k =
@@ -114,7 +121,7 @@ theorem legendreLinearizationCoeff_add_add (a b k : ℕ) :
   push_cast
   ring
 
-/-- The coefficient of `Pₘ` in `Pₘ P₀ = Pₘ` is `1`. -/
+/-- The coefficient of $`P_m` in $`P_m P_0 = P_m` is $`1`. -/
 @[simp]
 theorem legendreLinearizationCoeff_zero_zero (m : ℕ) : legendreLinearizationCoeff m 0 0 = 1 := by
   have h := legendreLinearizationCoeff_add_add m 0 0
@@ -123,15 +130,15 @@ theorem legendreLinearizationCoeff_zero_zero (m : ℕ) : legendreLinearizationCo
   have : (m.centralBinom : ℚ) ≠ 0 := by exact_mod_cast m.centralBinom_ne_zero
   field_simp
 
-/-- The coefficient of `Pₙ` in `P₀ Pₙ = Pₙ` is `1`. -/
+/-- The coefficient of $`P_n` in $`P_0 P_n = P_n` is $`1`. -/
 @[simp]
 theorem legendreLinearizationCoeff_zero_left (n : ℕ) : legendreLinearizationCoeff 0 n 0 = 1 := by
   rw [legendreLinearizationCoeff_comm, legendreLinearizationCoeff_zero_zero]
 
-/-- `legendreLinearizationCoeff` in the gap indices `a = m - r`, `b = n - r`, `k = r`. -/
+/-- {name}`legendreLinearizationCoeff` in the gap indices $`a = m - r`, $`b = n - r`, $`k = r`. -/
 private def gapCoeff (a b k : ℕ) : ℚ := legendreLinearizationCoeff (a + k) (b + k) k
 
-/-- The coefficient recurrence at the lower end `b = 0` of the gap indices. -/
+/-- The coefficient recurrence at the lower end $`b = 0` of the gap indices. -/
 private theorem gapCoeff_bottom (a k : ℕ) :
     (k + 1 : ℚ) * gapCoeff a 0 (k + 1) =
       (2 * k + 1) * (a + 1) / (2 * a + 3) * gapCoeff (a + 1) 0 k := by
@@ -144,7 +151,7 @@ private theorem gapCoeff_bottom (a k : ℕ) :
   field_simp
   ring
 
-/-- The coefficient recurrence at the upper end `k = 0` of the gap indices. -/
+/-- The coefficient recurrence at the upper end $`k = 0` of the gap indices. -/
 private theorem gapCoeff_top (a b : ℕ) :
     (b + 1 : ℚ) * gapCoeff a (b + 1) 0 =
       (2 * b + 1) * (a + b + 1) / (2 * a + 2 * b + 1) * gapCoeff a b 0 := by
@@ -157,7 +164,7 @@ private theorem gapCoeff_top (a b : ℕ) :
   ring
 
 /-- The interior recurrence expresses one coefficient in terms of three others in the gap indices
-(the case `λ = ½` of the Gegenbauer product coefficient recurrence). -/
+(the case $`\lambda = \frac{1}{2}` of the Gegenbauer product coefficient recurrence). -/
 private theorem gapCoeff_inner (a b k : ℕ) :
     (b + k + 2 : ℚ) * gapCoeff a (b + 1) (k + 1) =
       (2 * b + 2 * k + 3) * (a + b + 1) / (2 * a + 2 * b + 1) * gapCoeff a b (k + 1) +
@@ -188,18 +195,20 @@ private theorem mul_eq_add_of_bonnet
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hden]
   linear_combination -hrec k
 
-/-- The term of `P (p + 2i + 2)` in `(2n + 3) y cᵢ P (p + 2i + 1)` given by Bonnet's recurrence,
-with `cᵢ` the coefficient of `x = (k, i)` in the expansion of `P (p + n + 2) P (n + 1)`. -/
+/-- The term of $`P(p + 2i + 2)` in $`(2n + 3) y c_i P (p + 2i + 1)` given by Bonnet's recurrence,
+with $`c_i` the coefficient of $`x = (k, i)` in the expansion of {lean}`P (p + n + 2) * P (n + 1)`.
+-/
 private def upTerm (P : ℕ → ℚ) (n p : ℕ) (x : ℕ × ℕ) : ℚ :=
   (2 * n + 3) * (p + 2 * x.2 + 2) / (2 * p + 4 * x.2 + 3) *
     gapCoeff (p + 1 + x.2) x.2 x.1 * P (p + 2 * x.2 + 2)
 
-/-- The term of `P (p + 2i)` in `(2n + 3) y cᵢ P (p + 2i + 1)` given by Bonnet's recurrence. -/
+/-- The term of $`P(p + 2i)` in $`(2n + 3) y c_i P (p + 2i + 1)` given by Bonnet's recurrence. -/
 private def downTerm (P : ℕ → ℚ) (n p : ℕ) (x : ℕ × ℕ) : ℚ :=
   (2 * n + 3) * (p + 2 * x.2 + 1) / (2 * p + 4 * x.2 + 3) *
     gapCoeff (p + 1 + x.2) x.2 x.1 * P (p + 2 * x.2)
 
-/-- Bonnet's recurrence applied to each term of the expansion of `P (p + n + 2) P (n + 1)`. -/
+/-- Bonnet's recurrence applied to each term of the expansion of {lean}`P (p + n + 2) * P (n + 1)`.
+-/
 private theorem mul_sum_eq_sum_upTerm_add_downTerm
     (hrec : ∀ k : ℕ, (k + 2 : ℚ) * P (k + 2) = (2 * k + 3) * y * P (k + 1) - (k + 1) * P k)
     (p n : ℕ) :
@@ -220,8 +229,9 @@ private theorem mul_sum_eq_sum_upTerm_add_downTerm
       push_cast
       ring
 
-/-- The coefficient recurrences, summed: `(n + 2)` times the expansion of degree `n + 2` is the
-sum of the terms `upTerm`, `downTerm` minus `(n + 1)` times the expansion of degree `n`. -/
+/-- The coefficient recurrences, summed: $`(n + 2)` times the expansion of degree $`n + 2` is the
+sum of the terms {name}`upTerm`, {name}`downTerm` minus $`(n + 1)` times the expansion of degree
+{lean}`n`. -/
 private theorem mul_sum_antidiagonal_add_two (P : ℕ → ℚ) (p n : ℕ) :
     (n + 2 : ℚ) * ∑ x ∈ antidiagonal (n + 2), gapCoeff (p + x.2) x.2 x.1 * P (p + 2 * x.2) =
       ∑ x ∈ antidiagonal (n + 1), upTerm P n p x + ∑ x ∈ antidiagonal (n + 1), downTerm P n p x -
@@ -264,8 +274,8 @@ private theorem mul_sum_antidiagonal_add_two (P : ℕ → ℚ) (p n : ℕ) :
   rw [← mul_sum, sum_sub_distrib, sum_add_distrib, ← mul_sum] at hsum
   linear_combination e₁ + e₂ + hsum
 
-/-- The step `n, n + 1 → n + 2` of the linearization, for a sequence `P` obeying Bonnet's
-recurrence in the variable `y`. -/
+/-- The step $`n, n + 1 \to n + 2` of the linearization, for a sequence {lean}`P` obeying Bonnet's
+recurrence in the variable {lean}`y`. -/
 private theorem linearization_step
     (hrec : ∀ k : ℕ, (k + 2 : ℚ) * P (k + 2) = (2 * k + 3) * y * P (k + 1) - (k + 1) * P k)
     (p n : ℕ)
@@ -280,8 +290,9 @@ private theorem linearization_step
   linear_combination P (p + (n + 2)) * hrec n + (2 * n + 3) * y * h₁ - (n + 1) * h₀ +
     mul_sum_eq_sum_upTerm_add_downTerm hrec p n - mul_sum_antidiagonal_add_two P p n
 
-/-- The linearization in gap indices, for a sequence `P` with `P 0 = 1`, `P 1 = y` obeying
-Bonnet's recurrence: `P (p + n) P n = ∑_{k + i = n} c(p + i + k, i + k, k) P (p + 2 i)`. -/
+/-- The linearization in gap indices, for a sequence {lean}`P` with {lean}`P 0 = 1`, {lean}`P 1 = y`
+obeying Bonnet's recurrence: $`P (p + n) P n = \sum_{k + i = n} c(p + i + k, i + k, k) P (p + 2 i)`.
+-/
 private theorem mul_eq_sum_antidiagonal (hP₀ : P 0 = 1) (hP₁ : P 1 = y)
     (hrec : ∀ k : ℕ, (k + 2 : ℚ) * P (k + 2) = (2 * k + 3) * y * P (k + 1) - (k + 1) * P k)
     (n p : ℕ) :
@@ -329,7 +340,8 @@ private theorem shiftedLegendre_eval_mul_eval_rat (m n : ℕ) (u : ℚ) :
   rw [gapCoeff, show p + (n - r) + r = p + n by omega, Nat.sub_add_cancel hr,
     show p + 2 * (n - r) = p + n + n - 2 * r by omega]
 
-/-- The Ferrers–Adams linearization identity for shifted Legendre polynomials in `ℚ[X]`. -/
+/-- The Ferrers–Adams linearization identity for shifted Legendre polynomials in $`\mathbb{Q}[X]`.
+-/
 theorem shiftedLegendre_map_mul_map_eq_sum (m n : ℕ) :
     (shiftedLegendre m).map (Int.castRingHom ℚ) *
       (shiftedLegendre n).map (Int.castRingHom ℚ) =
@@ -339,7 +351,7 @@ theorem shiftedLegendre_map_mul_map_eq_sum (m n : ℕ) :
   simpa only [eval_mul, eval_finsetSum, eval_C] using shiftedLegendre_eval_mul_eval_rat m n u
 
 /-- The Ferrers–Adams linearization formula for shifted Legendre polynomials evaluated at any
-point of a `ℚ`-algebra, not necessarily commutative. -/
+point of a $`\mathbb{Q}`-algebra, not necessarily commutative. -/
 theorem shiftedLegendre_eval_mul_eval {A : Type*} [Ring A] [Algebra ℚ A] (m n : ℕ) (u : A) :
     ((shiftedLegendre m).map (Int.castRingHom A)).eval u *
         ((shiftedLegendre n).map (Int.castRingHom A)).eval u =
@@ -352,11 +364,12 @@ theorem shiftedLegendre_eval_mul_eval {A : Type*} [Ring A] [Algebra ℚ A] (m n 
   have h := congrArg (aeval u) (shiftedLegendre_map_mul_map_eq_sum m n)
   simpa only [map_mul, map_sum, aeval_C, hmap] using h
 
-/-- **The Ferrers–Adams linearization formula** (Andrews–Askey–Roy, Corollary 6.8.3, (6.8.9)):
-over a division ring of characteristic zero, the product of the Legendre polynomials
-`Pₖ(z) = P*ₖ((1 - z)/2)` is `Pₘ(z) Pₙ(z) = ∑_{r ≤ min(m, n)} cᵣ P_{m+n-2r}(z)`, with
-`cᵣ = legendreLinearizationCoeff m n r`. Since `z ↦ (1 - z)/2` is a bijection, this is also the
-identity `P*ₘ(u) P*ₙ(u) = ∑ᵣ cᵣ P*_{m+n-2r}(u)` for the shifted polynomials. -/
+/-- *The Ferrers–Adams linearization formula* (Andrews–Askey–Roy, Corollary 6.8.3, (6.8.9)): over a
+division ring of characteristic zero, the product of the Legendre polynomials
+$`P_k(z) = P^*_k((1 - z)/2)` is $`P_m(z) P_n(z) = \sum_{r \le \min(m, n)} c_r P_{m+n-2r}(z)`, with
+{forward_lean}`cᵣ = legendreLinearizationCoeff m n r`. Since $`z \mapsto (1 - z)/2` is a bijection,
+this is also the identity $`P^*_m(u) P^*_n(u) = \sum_r c_r P^*_{m+n-2r}(u)` for the shifted
+polynomials. -/
 theorem legP_mul_legP {K : Type*} [DivisionRing K] [CharZero K] (m n : ℕ) (z : K) :
     ((shiftedLegendre m).map (Int.castRingHom K)).eval ((1 - z) / 2) *
         ((shiftedLegendre n).map (Int.castRingHom K)).eval ((1 - z) / 2) =

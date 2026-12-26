@@ -10,54 +10,62 @@ import TauCeti.FieldTheory.RatFunc.NumDenom
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating series of weighted moments and its rational form
 
-Let `β` be a finite family of elements of a commutative ring `R` (the *roots*) and `c` a family of
-weights. The weighted moments are the sums `∑ i, c i * β i ^ n`. This file shows that their
-generating series is the expansion of an explicit rational function: with
+Let $`\beta` be a finite family of elements of a commutative ring $`R` (the _roots_) and $`c` a
+family of weights. The weighted moments are the sums $`\sum_i c(i) \beta(i)^n`. This file shows that
+their generating series is the expansion of an explicit rational function: with
 
-* `TauCeti.momentDenominator β = ∏ i, (1 - β i X)`,
-* `TauCeti.momentNumerator β c = ∑ i, c i β i X ∏_{j ≠ i} (1 - β j X)`,
-* `TauCeti.weightedMomentSeries β c`, the power series with constant coefficient `0` and `n`-th
-  coefficient `∑ i, c i * β i ^ n` for `n > 0`,
+* $`\operatorname{momentDenominator}(\beta) = \prod_i (1 - \beta(i) X)`,
+* $`\operatorname{momentNumerator}(\beta, c) = \sum_i c(i) \beta(i) X \prod_{j \ne i} (1 - \beta(j) X)`,
+* $`\operatorname{weightedMomentSeries}(\beta, c)`, the power series with constant coefficient $`0`
+  and $`n`-th coefficient $`\sum_i c(i) \beta(i)^n` for $`n > 0`,
 
-the identity `D * G = B` holds in `R⟦X⟧` over every commutative ring, with no hypothesis on the
-roots, the weights or the characteristic. Over a field this says that `G` is the Laurent expansion
-of the rational function `B / D`. Since `D` has constant coefficient `1`, no division is needed in
-`R⟦X⟧` to state it.
+the identity $`D \cdot G = B` holds in $`R[\![X]\!]` over every commutative ring, with no hypothesis
+on the roots, the weights or the characteristic. Over a field this says that $`G` is the Laurent
+expansion of the rational function $`B / D`. Since $`D` has constant coefficient $`1`, no division
+is needed in $`R[\![X]\!]` to state it.
 
-Over a field, for pairwise distinct roots, the poles of `B / D` are exactly the inverses of the
-nonzero roots of nonzero weight: evaluating `B` at `(β k)⁻¹` leaves only the `k`-th summand, so the
-simple zero of `D` at `(β k)⁻¹` cancels exactly when `c k = 0`. This is the cancellation analysis
-behind reading the eigenvalues of Frobenius off the rational form of a zeta function: the
-reciprocal roots that survive in lowest terms are the eigenvalues whose weights do not cancel.
+Over a field, for pairwise distinct roots, the poles of $`B / D` are exactly the inverses of the
+nonzero roots of nonzero weight: evaluating $`B` at $`(\beta k)^{-1}` leaves only the $`k`-th
+summand, so the simple zero of $`D` at $`(\beta k)^{-1}` cancels exactly when $`c(k) = 0`. This is
+the cancellation analysis behind reading the eigenvalues of Frobenius off the rational form of a
+zeta function: the reciprocal roots that survive in lowest terms are the eigenvalues whose weights
+do not cancel.
 
 ## Main definitions
 
-* `TauCeti.momentDenominator`, `TauCeti.momentNumerator`, `TauCeti.weightedMomentSeries`.
+* {forward}`TauCeti.momentDenominator`, {forward}`TauCeti.momentNumerator`,
+  {forward}`TauCeti.weightedMomentSeries`.
 
 ## Main results
 
-* `TauCeti.momentDenominator_mul_weightedMomentSeries`: `D * G = B` in `R⟦X⟧`.
-* `TauCeti.sum_coeff_momentDenominator_mul_sum_pow`: Newton's identities, with the zeroth power
-  sum, for the roots `β`.
-* `TauCeti.sum_coeff_momentDenominator_mul_sum_mul_pow_eq_zero`: every weighted moment sequence
-  `∑ i, c i * β i ^ n`, the zeroth moment included, satisfies the linear recurrence whose
-  coefficients are those of `D`, from `n = Fintype.card ι` on.
-* `TauCeti.coe_weightedMomentSeries`: over a field, `G` is the Laurent expansion of `B / D`.
-* `TauCeti.eval_momentNumerator_div_eval_momentDenominator`: `B (z) / D (z)` is the sum of the
-  partial fractions `c i β i z / (1 - β i z)` when no denominator vanishes.
-* `TauCeti.eval_inv_momentNumerator`: `B ((β k)⁻¹) = c k ∏_{j ≠ k} (1 - β j / β k)`.
-* `TauCeti.isRoot_denom_momentNumerator_div_momentDenominator_iff`: for pairwise distinct roots,
-  `B / D` has a pole at `(β k)⁻¹` exactly when `c k ≠ 0`, and
-  `TauCeti.isRoot_denom_momentNumerator_div_momentDenominator_iff_exists`: these are all its poles.
+* {forward}`TauCeti.momentDenominator_mul_weightedMomentSeries`: $`D \cdot G = B` in $`R[\![X]\!]`.
+* {forward}`TauCeti.sum_coeff_momentDenominator_mul_sum_pow`: Newton's identities, with the zeroth
+  power sum, for the roots $`\beta`.
+* {forward}`TauCeti.sum_coeff_momentDenominator_mul_sum_mul_pow_eq_zero`: every weighted moment
+  sequence $`\sum_i c(i) \beta(i)^n`, the zeroth moment included, satisfies the linear recurrence
+  whose coefficients are those of $`D`, from `n = Fintype.card ι` on.
+* {forward}`TauCeti.coe_weightedMomentSeries`: over a field, $`G` is the Laurent expansion of
+  $`B / D`.
+* {forward}`TauCeti.eval_momentNumerator_div_eval_momentDenominator`: $`B(z) / D(z)` is the sum of
+  the partial fractions $`c i \beta i z / (1 - \beta i z)` when no denominator vanishes.
+* {forward}`TauCeti.eval_inv_momentNumerator`:
+  $`B ((\beta k)^{-1}) = c k \prod_{j \ne k} (1 - \beta j / \beta k)`.
+* {forward}`TauCeti.isRoot_denom_momentNumerator_div_momentDenominator_iff`: for pairwise distinct
+  roots, $`B / D` has a pole at $`(\beta k)^{-1}` exactly when $`c k \ne 0`, and
+  {forward}`TauCeti.isRoot_denom_momentNumerator_div_momentDenominator_iff_exists`: these are all
+  its poles.
 
 ## References
 
-* J. S. Milne, *Lectures on étale cohomology*, Lemma 27.5 and its proof, pp. 155–156.
-* Mircea Mustata, *Zeta functions in algebraic geometry*, proof of Lemma 3.8, equations
+* J. S. Milne, _Lectures on étale cohomology_, Lemma 27.5 and its proof, pp. 155–156.
+* Mircea Mustata, _Zeta functions in algebraic geometry_, proof of Lemma 3.8, equations
   (3.11)–(3.12), p. 21.
 -/
 
@@ -72,8 +80,9 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
 
 /-! ### The denominator -/
 
-/-- The common denominator `∏ i, (1 - β i X)` of the generating series of the weighted moments of
-the roots `β`. Repeated roots contribute repeated factors and a zero root contributes `1`. -/
+/-- The common denominator $`\prod_i (1 - \beta(i) X)` of the generating series of the weighted
+moments of the roots {lean}`β`. Repeated roots contribute repeated factors and a zero root
+contributes $`1`. -/
 noncomputable def momentDenominator (β : ι → R) : R[X] :=
   ∏ i, (1 - C (β i) * X)
 
@@ -111,8 +120,9 @@ theorem map_momentDenominator {S : Type*} [CommRing S] (f : R →+* S) (β : ι 
 
 variable [DecidableEq ι]
 
-/-- The numerator `∑ i, c i β i X ∏_{j ≠ i} (1 - β j X)` of the generating series of the weighted
-moments of the roots `β` with weights `c`, over the common denominator `momentDenominator β`. -/
+/-- The numerator $`\sum_i c(i) \beta(i) X \prod_{j \ne i} (1 - \beta(j) X)` of the generating
+series of the weighted moments of the roots {lean}`β` with weights {lean}`c`, over the common
+denominator {lean}`momentDenominator β`. -/
 noncomputable def momentNumerator (β c : ι → R) : R[X] :=
   ∑ i, C (c i * β i) * X * ∏ j ∈ univ.erase i, (1 - C (β j) * X)
 
@@ -151,7 +161,7 @@ theorem momentNumerator_comp_equiv {κ : Type*} [Fintype κ] [DecidableEq κ] (�
   congr 1
   exact prod_nbij' e e.symm (by simp) (by simp [Equiv.symm_apply_eq]) (by simp) (by simp) (by simp)
 
-/-- The numerator of a disjoint union of root families is `B₁ D₂ + B₂ D₁`. -/
+/-- The numerator of a disjoint union of root families is $`B_1 D_2 + B_2 D_1`. -/
 theorem momentNumerator_sumElim {κ : Type*} [Fintype κ] [DecidableEq κ] (β₁ c₁ : ι → R)
     (β₂ c₂ : κ → R) :
     momentNumerator (Sum.elim β₁ β₂) (Sum.elim c₁ c₂) =
@@ -174,9 +184,9 @@ omit [DecidableEq ι]
 
 /-! ### The generating series -/
 
-/-- The generating series of the weighted moments of the roots `β` with weights `c`: its `n`-th
-coefficient is the moment `∑ i, c i * β i ^ n` for `n > 0`, and its constant coefficient is `0`
-rather than the zeroth moment `∑ i, c i`. -/
+/-- The generating series of the weighted moments of the roots {lean}`β` with weights {lean}`c`: its
+$`n`-th coefficient is the moment $`\sum_i c(i) \beta(i)^n` for $`n > 0`, and its constant
+coefficient is $`0` rather than the zeroth moment {lean}`∑ i, c i`. -/
 noncomputable def weightedMomentSeries (β c : ι → R) : PowerSeries R :=
   PowerSeries.mk fun n ↦ if n = 0 then 0 else ∑ i, c i * β i ^ n
 
@@ -194,8 +204,8 @@ theorem coeff_weightedMomentSeries_of_ne_zero (β c : ι → R) {n : ℕ} (hn : 
     PowerSeries.coeff n (weightedMomentSeries β c) = ∑ i, c i * β i ^ n := by
   rw [coeff_weightedMomentSeries, ite_eq_right_iff.2 fun h ↦ absurd h hn]
 
-/-- The generating series is the weighted sum of the geometric series `∑ (β i)ⁿ Xⁿ` with their
-constant terms removed. -/
+/-- The generating series is the weighted sum of the geometric series $`\sum_n \beta(i)^n X^n` with
+their constant terms removed. -/
 theorem weightedMomentSeries_eq_sum (β c : ι → R) :
     weightedMomentSeries β c =
       ∑ i, PowerSeries.C (c i) * (PowerSeries.mk (fun n ↦ β i ^ n) - 1) := by
@@ -235,8 +245,8 @@ theorem map_weightedMomentSeries {S : Type*} [CommRing S] (f : R →+* S) (β c 
 
 /-! ### The formal identity -/
 
-/-- **The generating series of the weighted moments is rational**: `D * G = B` in `R⟦X⟧`, over
-every commutative ring, for arbitrary roots and weights. -/
+/-- *The generating series of the weighted moments is rational*: $`D \cdot G = B` in $`R[\![X]\!]`,
+over every commutative ring, for arbitrary roots and weights. -/
 theorem momentDenominator_mul_weightedMomentSeries [DecidableEq ι] (β c : ι → R) :
     (momentDenominator β : PowerSeries R) * weightedMomentSeries β c = momentNumerator β c := by
   -- For a single root, `(1 - β X) (∑ βⁿ Xⁿ - 1) = β X`.
@@ -256,9 +266,10 @@ theorem momentDenominator_mul_weightedMomentSeries [DecidableEq ι] (β c : ι �
 
 /-! ### The linear recurrence of the moments -/
 
-/-- **Newton's identities with the zeroth power sum** for a finite family of roots `β`, repeated
-and zero roots allowed: if `c k` are the coefficients of `momentDenominator β = ∏ᵢ (1 - βᵢ X)`, then
-in every degree `m`, `∑ k ∈ range (m + 1), c k * ∑ᵢ βᵢ ^ (m - k) = (Fintype.card ι - m) * c m`. -/
+/-- *Newton's identities with the zeroth power sum* for a finite family of roots {lean}`β`, repeated
+and zero roots allowed: if $`c(k)` are the coefficients of
+$`\operatorname{momentDenominator}(\beta) = \prod_i (1 - \beta_i X)`, then in every degree
+{lean}`m`, `∑ k ∈ range (m + 1), c k * ∑ᵢ βᵢ ^ (m - k) = (Fintype.card ι - m) * c m`. -/
 theorem sum_coeff_momentDenominator_mul_sum_pow (β : ι → R) (m : ℕ) :
     ∑ k ∈ range (m + 1), (momentDenominator β).coeff k * ∑ i, β i ^ (m - k) =
       ((Fintype.card ι : R) - m) * (momentDenominator β).coeff m := by
@@ -267,10 +278,12 @@ theorem sum_coeff_momentDenominator_mul_sum_pow (β : ι → R) (m : ℕ) :
     Matrix.trace_diagonal, Pi.pow_apply] using
     (Matrix.diagonal β).sum_coeff_charpolyRev_mul_trace_pow m
 
-/-- **The linear recurrence of the weighted moments.** For a finite family of roots `β`, repeated
-and zero roots allowed, and arbitrary weights `c`, the moments `∑ᵢ cᵢ βᵢ ^ j`, the zeroth moment
-`∑ᵢ cᵢ` included, satisfy the linear recurrence whose coefficients are those of
-`momentDenominator β = ∏ᵢ (1 - βᵢ X)`, from `m = Fintype.card ι` on. -/
+/-- *The linear recurrence of the weighted moments.* For a finite family of roots {lean}`β`,
+repeated and zero roots allowed, and arbitrary weights {lean}`c`, the moments
+$`\sum_i c_i \beta_i^j`, the zeroth moment $`\sum_i c_i` included, satisfy the linear recurrence
+whose coefficients are those of
+$`\operatorname{momentDenominator}(\beta) = \prod_i (1 - \beta_i X)`, from
+{lean}`m = Fintype.card ι` on. -/
 theorem sum_coeff_momentDenominator_mul_sum_mul_pow_eq_zero (β c : ι → R) {m : ℕ}
     (hm : Fintype.card ι ≤ m) :
     ∑ k ∈ range (m + 1), (momentDenominator β).coeff k * ∑ i, c i * β i ^ (m - k) = 0 := by
@@ -289,9 +302,9 @@ theorem sum_coeff_momentDenominator_mul_sum_mul_pow_eq_zero (β c : ι → R) {m
 
 variable {K : Type*} [Field K]
 
-/-- **The generating series is the Laurent expansion of `B / D`.** Over a field, the image of the
-generating series of the weighted moments in `K⸨X⸩` is the image of the rational function
-`momentNumerator β c / momentDenominator β`. -/
+/-- *The generating series is the Laurent expansion of $`B / D`.* Over a field, the image of the
+generating series of the weighted moments in $`K(\!(X)\!)` is the image of the rational function
+{lean}`momentNumerator β c / momentDenominator β`. -/
 theorem coe_weightedMomentSeries [DecidableEq ι] (β c : ι → K) :
     (weightedMomentSeries β c : LaurentSeries K) =
       algebraMap (RatFunc K) (LaurentSeries K)
@@ -306,8 +319,8 @@ theorem coe_weightedMomentSeries [DecidableEq ι] (β c : ι → K) :
     mul_comm (weightedMomentSeries β c),
     momentDenominator_mul_weightedMomentSeries]
 
-/-- Over a field, when no factor `1 - β i z` vanishes, the value `B (z) / D (z)` is the sum of the
-partial fractions `c i β i z / (1 - β i z)`. -/
+/-- Over a field, when no factor $`1 - \beta i z` vanishes, the value $`B(z) / D(z)` is the sum of
+the partial fractions $`c i \beta i z / (1 - \beta i z)`. -/
 theorem eval_momentNumerator_div_eval_momentDenominator [DecidableEq ι] (β c : ι → K) {z : K}
     (hz : ∀ i, 1 - β i * z ≠ 0) :
     (momentNumerator β c).eval z / (momentDenominator β).eval z =
@@ -319,8 +332,8 @@ theorem eval_momentNumerator_div_eval_momentDenominator [DecidableEq ι] (β c :
 
 /-! ### Poles -/
 
-/-- Evaluating the numerator at the inverse of a nonzero root `β k` leaves only the `k`-th
-summand: `B ((β k)⁻¹) = c k ∏_{j ≠ k} (1 - β j / β k)`. -/
+/-- Evaluating the numerator at the inverse of a nonzero root {lean}`β k` leaves only the
+{lean}`k`-th summand: $`B ((\beta k)^{-1}) = c k \prod_{j \ne k} (1 - \beta j / \beta k)`. -/
 theorem eval_inv_momentNumerator [DecidableEq ι] (β c : ι → K) {k : ι} (hk : β k ≠ 0) :
     (momentNumerator β c).eval (β k)⁻¹ = c k * ∏ j ∈ univ.erase k, (1 - β j / β k) := by
   rw [eval_momentNumerator, sum_eq_single k]
@@ -329,8 +342,8 @@ theorem eval_inv_momentNumerator [DecidableEq ι] (β c : ι → K) {k : ι} (hk
     rw [prod_eq_zero (mem_erase.2 ⟨Ne.symm hik, mem_univ k⟩) (by simp [hk]), mul_zero]
   · simp
 
-/-- For pairwise distinct roots, the numerator vanishes at the inverse of a nonzero root `β k`
-exactly when the weight `c k` is zero. -/
+/-- For pairwise distinct roots, the numerator vanishes at the inverse of a nonzero root {lean}`β k`
+exactly when the weight {lean}`c k` is zero. -/
 theorem eval_inv_momentNumerator_eq_zero_iff [DecidableEq ι] {β : ι → K}
     (hβ : Function.Injective β) (c : ι → K) {k : ι} (hk : β k ≠ 0) :
     (momentNumerator β c).eval (β k)⁻¹ = 0 ↔ c k = 0 := by
@@ -346,7 +359,7 @@ theorem eval_inv_momentDenominator (β : ι → K) {k : ι} (hk : β k ≠ 0) :
   exact prod_eq_zero (mem_univ k) (by simp [hk])
 
 /-- For pairwise distinct roots, the denominator has a simple zero at the inverse of a nonzero
-root `β k`: it is `X - (β k)⁻¹` times a polynomial that does not vanish there. -/
+root {lean}`β k`: it is $`X - (\beta k)^{-1}` times a polynomial that does not vanish there. -/
 private theorem momentDenominator_eq_X_sub_C_mul {β : ι → K}
     (hβ : Function.Injective β) {k : ι} (hk : β k ≠ 0) :
     ∃ u : K[X], momentDenominator β = (X - C (β k)⁻¹) * u ∧ ¬ u.IsRoot (β k)⁻¹ := by
@@ -361,9 +374,9 @@ private theorem momentDenominator_eq_X_sub_C_mul {β : ι → K}
     rw [sub_eq_zero, eq_comm, mul_inv_eq_one₀ hk] at h
     exact ne_of_mem_erase hj (hβ h)
 
-/-- **The pole-cancellation criterion.** For pairwise distinct roots `β` and a nonzero root
-`β k`, the rational function `B / D` has a pole at `(β k)⁻¹`, that is its normalized denominator
-vanishes there, exactly when the weight `c k` is nonzero. -/
+/-- *The pole-cancellation criterion.* For pairwise distinct roots {lean}`β` and a nonzero root
+{lean}`β k`, the rational function $`B / D` has a pole at {lean}`(β k)⁻¹`, that is its normalized
+denominator vanishes there, exactly when the weight {lean}`c k` is nonzero. -/
 theorem isRoot_denom_momentNumerator_div_momentDenominator_iff [DecidableEq ι] {β : ι → K}
     (hβ : Function.Injective β) (c : ι → K) {k : ι} (hk : β k ≠ 0) :
     (algebraMap K[X] (RatFunc K) (momentNumerator β c) /
@@ -371,8 +384,8 @@ theorem isRoot_denom_momentNumerator_div_momentDenominator_iff [DecidableEq ι] 
   obtain ⟨u, hD, hu⟩ := momentDenominator_eq_X_sub_C_mul hβ hk
   rw [RatFunc.isRoot_denom_div_iff hD hu, IsRoot, eval_inv_momentNumerator_eq_zero_iff hβ c hk]
 
-/-- **The poles of `B / D`.** For pairwise distinct roots `β`, the poles of the rational function
-`B / D` are exactly the inverses of the nonzero roots of nonzero weight. -/
+/-- *The poles of $`B / D`.* For pairwise distinct roots {lean}`β`, the poles of the rational
+function $`B / D` are exactly the inverses of the nonzero roots of nonzero weight. -/
 theorem isRoot_denom_momentNumerator_div_momentDenominator_iff_exists [DecidableEq ι]
     {β : ι → K} (hβ : Function.Injective β) (c : ι → K) (a : K) :
     (algebraMap K[X] (RatFunc K) (momentNumerator β c) /

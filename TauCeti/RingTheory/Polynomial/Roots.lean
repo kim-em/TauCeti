@@ -12,109 +12,115 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Separable
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root sets and multiplicities
 
 This file records several facts about the roots of a polynomial, either in its coefficient field
-or after base change to a domain `E`.
+or after base change to a domain $`E`.
 
-First, the root set of a product of polynomials whose base changes to `E` are nonzero is the
+First, the root set of a product of polynomials whose base changes to $`E` are nonzero is the
 union of the root sets of the factors. This is the lemma that decomposes the roots of a
 polynomial along a factorisation, for instance the roots of a monic integer polynomial along its
 monic irreducible factors. The same holds for the distinct roots of a finite product.
 For a separable product, the root sets of the factors are pairwise disjoint.
 
-Second, dividing a polynomial by the linear factor of a simple root removes exactly that root
-from the root set. Here `a` only has to be a simple root in `E`: `f a` vanishes and `f' a` does
-not vanish after mapping to `E`, so the map `F → E` need not be injective.
+Second, dividing a polynomial by the linear factor of a simple root removes exactly that root from
+the root set. Here $`a` only has to be a simple root in $`E`: $`f(a)` vanishes and $`f'(a)` does not
+vanish after mapping to $`E`, so the map $`F \to E` need not be injective.
 
-Third, translating the variable moves the roots: the roots of `f(X + t)` are the points `x`
-with `x + t` a root of `f`, so `x ↦ x + t` is a bijection between the two root sets, and
-`f(X + t)` is separable exactly when `f` is.
+Third, translating the variable moves the roots: the roots of $`f(X + t)` are the points $`x`
+with $`x + t` a root of $`f`, so $`x \mapsto x + t` is a bijection between the two root sets, and
+$`f(X + t)` is separable exactly when $`f` is.
 
-Fourth, if every root of a nonzero polynomial is among a family of points `θ i`, then its roots
-are exactly the `θ i` in which it has positive multiplicity. Over a domain, a nonzero polynomial
-has at least `k` roots, counted with multiplicity, exactly when it is divisible by a product of
-`k` linear factors `X - x j`.
+Fourth, if every root of a nonzero polynomial is among a family of points $`\theta i`, then its
+roots are exactly the $`\theta i` in which it has positive multiplicity. Over a domain, a nonzero
+polynomial has at least $`k` roots, counted with multiplicity, exactly when it is divisible by a
+product of $`k` linear factors $`X - x(j)`.
 
-Fifth, the roots of a product of linear factors over a finite family are the values of the
-family, so the multiplicity of a value is the size of its fibre, and those of a product of
-powers of linear factors are the values taken with the exponents as multiplicities. For split
-monic polynomials, a relation `Multiset.Rel r` between the root multisets is the same as a pair of
-enumerations of the roots, indexed by `Fin f.natDegree`, factoring the two polynomials into linear
-factors with entries of equal index related by `r`.
+Fifth, the roots of a product of linear factors over a finite family are the values of the family,
+so the multiplicity of a value is the size of its fibre, and those of a product of powers of linear
+factors are the values taken with the exponents as multiplicities. For split monic polynomials, a
+relation {forward_lean}`Multiset.Rel r` between the root multisets is the same as a pair of
+enumerations of the roots, indexed by $`\operatorname{Fin}(\operatorname{natDegree}(f))`, factoring
+the two polynomials into linear factors with entries of equal index related by $`r`.
 
 Finally, the roots of a polynomial gcd form the multiset intersection of the roots of its
 inputs. So when the inputs split, the degree of their gcd counts their common roots, each with
 the minimum of its two multiplicities. In characteristic zero this identifies the degree lost to
 the gcd with the derivative as the number of distinct roots.
 
-Over an algebraically closed field, the product of the `m`-th roots of `s` is read off from the
-constant coefficient of `X ^ m - s`.
+Over an algebraically closed field, the product of the $`m`-th roots of $`s` is read off from the
+constant coefficient of $`X^m - s`.
 
 ## Main results
 
-* `Polynomial.nodup_roots_of_forall_derivative_eval_ne_zero`: nonvanishing of the derivative at
-  every rational root suffices for the rational root multiset to have no repetitions.
-* `Polynomial.rootSet_mul`: the root set of a product of polynomials whose base changes to `E` are
-  nonzero is the union of the root sets of the factors.
-* `Polynomial.roots_prod_toFinset`: the distinct roots of a finite product of nonzero polynomials
-  are those of the factors together.
-* `Polynomial.aroots_prod_toFinset`: the distinct roots of a finite product of polynomials whose
-  base changes to `E` are nonzero are those of the factors together.
-* `Polynomial.exists_mem_aroots_of_degree_pos`: a polynomial of positive degree has a root in
-  every algebraically closed field into which its coefficients embed.
-* `Polynomial.Separable.pairwiseDisjoint_rootSet`: the factors of a separable product have
+* {forward}`Polynomial.nodup_roots_of_forall_derivative_eval_ne_zero`: nonvanishing of the
+  derivative at every rational root suffices for the rational root multiset to have no repetitions.
+* {forward}`Polynomial.rootSet_mul`: the root set of a product of polynomials whose base changes to
+  $`E` are nonzero is the union of the root sets of the factors.
+* {forward}`Polynomial.roots_prod_toFinset`: the distinct roots of a finite product of nonzero
+  polynomials are those of the factors together.
+* {forward}`Polynomial.aroots_prod_toFinset`: the distinct roots of a finite product of polynomials
+  whose base changes to $`E` are nonzero are those of the factors together.
+* {forward}`Polynomial.exists_mem_aroots_of_degree_pos`: a polynomial of positive degree has a root
+  in every algebraically closed field into which its coefficients embed.
+* {forward}`Polynomial.Separable.pairwiseDisjoint_rootSet`: the factors of a separable product have
   pairwise disjoint root sets.
-* `Polynomial.rootSet_divByMonic_X_sub_C`: if `f a = 0` and `f' a ≠ 0` in `E`, then the roots of
-  `f /ₘ (X - C a)` are the roots of `f` other than `a`.
-* `Polynomial.rootSet_comp_X_add_C`: the roots of `f(X + t)` are the roots of `f` moved by `-t`.
-* `Polynomial.rootSetCompXAddCEquiv`: the bijection `x ↦ x + t` from the roots of `f(X + t)` to
-  the roots of `f`.
-* `Polynomial.separable_comp_X_add_C_iff`: `f(X + t)` is separable exactly when `f` is.
-* `Polynomial.finite_setOf_not_isCoprime_comp_X_add_C`: over a field of characteristic zero,
-  nonzero `f(X)` and `g(X + h)` fail to be coprime for only finitely many `h ∈ ℕ`.
-* `Polynomial.isRoot_iff_of_rootMultiplicity`: if every root of a nonzero polynomial is among
-  the `θ i`, then its roots are the `θ i` in which it has positive multiplicity.
-* `Polynomial.le_card_roots_iff_exists_prod_X_sub_C_dvd`: a nonzero polynomial over a domain has
-  at least `k` roots exactly when it is divisible by a product of `k` linear factors.
-* `Polynomial.roots_prod_X_sub_C_map`: the roots of a product of linear factors over a finite
-  family are the values of the family.
-* `Polynomial.rootMultiplicity_prod_X_sub_C_map`: the multiplicity of `z` as a root of such a
-  product is the number of indices at which the family takes the value `z`.
-* `Polynomial.roots_prod_X_sub_C_pow`: the roots of `∏ i ∈ s, (X - x i) ^ l i` are the values
-  `x i` with multiplicities `l i`.
-* `Polynomial.exists_perm_of_prod_X_sub_C_eq_prod_X_sub_C`: over an integral domain, equal finite
-  products `∏ i, (X - C (y i))` and `∏ i, (X - C (y' i))` have root tuples differing by a
-  permutation.
-* `Polynomial.roots_C_mul_prod_X_sub_C`: the roots of a nonzero constant times a product of
+* {forward}`Polynomial.rootSet_divByMonic_X_sub_C`: if $`f(a) = 0` and $`f' a \ne 0` in $`E`, then
+  the roots of $`f /_{m} (X - C(a))` are the roots of $`f` other than $`a`.
+* {forward}`Polynomial.rootSet_comp_X_add_C`: the roots of $`f(X + t)` are the roots of $`f` moved
+  by $`-t`.
+* {forward}`Polynomial.rootSetCompXAddCEquiv`: the bijection $`x \mapsto x + t` from the roots of
+  $`f(X + t)` to the roots of $`f`.
+* {forward}`Polynomial.separable_comp_X_add_C_iff`: $`f(X + t)` is separable exactly when $`f` is.
+* {forward}`Polynomial.finite_setOf_not_isCoprime_comp_X_add_C`: over a field of characteristic
+  zero, nonzero $`f(X)` and $`g(X + h)` fail to be coprime for only finitely many
+  $`h \in \mathbb{N}`.
+* {forward}`Polynomial.isRoot_iff_of_rootMultiplicity`: if every root of a nonzero polynomial is
+  among the $`\theta i`, then its roots are the $`\theta i` in which it has positive multiplicity.
+* {forward}`Polynomial.le_card_roots_iff_exists_prod_X_sub_C_dvd`: a nonzero polynomial over a
+  domain has at least $`k` roots exactly when it is divisible by a product of $`k` linear factors.
+* {forward}`Polynomial.roots_prod_X_sub_C_map`: the roots of a product of linear factors over a
+  finite family are the values of the family.
+* {forward}`Polynomial.rootMultiplicity_prod_X_sub_C_map`: the multiplicity of $`z` as a root of
+  such a product is the number of indices at which the family takes the value $`z`.
+* {forward}`Polynomial.roots_prod_X_sub_C_pow`: the roots of $`\prod_{i \in s} (X - x(i))^{l(i)}`
+  are the values $`x(i)` with multiplicities $`l(i)`.
+* {forward}`Polynomial.exists_perm_of_prod_X_sub_C_eq_prod_X_sub_C`: over an integral domain, equal
+  finite products $`\prod_i (X - C(y(i)))` and $`\prod_i (X - C(y'(i)))` have root tuples differing
+  by a permutation.
+* {forward}`Polynomial.roots_C_mul_prod_X_sub_C`: the roots of a nonzero constant times a product of
   linear factors over a finite family are the values of the family.
-* `Polynomial.roots_eq_map_of_eq_C_mul_prod_X_sub_C`: the same for a nonzero polynomial presented
-  as its leading coefficient times such a product.
-* `Polynomial.prod_one_sub_C_inv_mul_X_eq_C_mul_prod_X_sub_C`: over a field, a finite product of
-  normalised factors `1 - αᵢ⁻¹ X` with nonzero `αᵢ` factors as `C (∏ (-αᵢ)⁻¹) * ∏ (X - C αᵢ)`.
-* `Polynomial.Monic.rel_roots_iff_exists_prod_X_sub_C`: for split monic polynomials, the root
-  multisets are related by `Multiset.Rel r` exactly when the polynomials factor over enumerations
-  of their roots with entries of equal index related by `r`.
-* `Polynomial.rootMultiplicity_gcd`: a root's multiplicity in a gcd is the minimum of its
+* {forward}`Polynomial.roots_eq_map_of_eq_C_mul_prod_X_sub_C`: the same for a nonzero polynomial
+  presented as its leading coefficient times such a product.
+* {forward}`Polynomial.prod_one_sub_C_inv_mul_X_eq_C_mul_prod_X_sub_C`: over a field, a finite
+  product of normalised factors $`1 - \alpha_i^{-1} X` with nonzero $`\alpha_i` factors as
+  $`C\left(\prod (-\alpha_i)^{-1}\right) \cdot \prod (X - C(\alpha_i))`.
+* {forward}`Polynomial.Monic.rel_roots_iff_exists_prod_X_sub_C`: for split monic polynomials, the
+  root multisets are related by {forward_lean}`Multiset.Rel r` exactly when the polynomials factor
+  over enumerations of their roots with entries of equal index related by $`r`.
+* {forward}`Polynomial.rootMultiplicity_gcd`: a root's multiplicity in a gcd is the minimum of its
   multiplicities in the two inputs.
-* `Polynomial.card_roots_inter_eq_sum_min_rootMultiplicity`: the common roots counted with
+* {forward}`Polynomial.card_roots_inter_eq_sum_min_rootMultiplicity`: the common roots counted with
   multiplicity in the multiset intersection are counted with the minimum of their two
   multiplicities.
-* `Polynomial.natDegree_gcd_eq_card_roots_inter_of_splits`: the degree of the gcd of two nonzero
-  polynomials, one of them split, is the number of their common roots counted with the minimum
-  of their multiplicities.
-* `Polynomial.natDegree_gcd_eq_card_aroots_inter`: the same count for the common roots in an
-  algebraically closed field of two polynomials over a field `k`, with the gcd taken over `k`.
-* `Polynomial.natDegree_sub_natDegree_gcd_derivative_eq_card_roots_toFinset`: over an
+* {forward}`Polynomial.natDegree_gcd_eq_card_roots_inter_of_splits`: the degree of the gcd of two
+  nonzero polynomials, one of them split, is the number of their common roots counted with the
+  minimum of their multiplicities.
+* {forward}`Polynomial.natDegree_gcd_eq_card_aroots_inter`: the same count for the common roots in
+  an algebraically closed field of two polynomials over a field $`k`, with the gcd taken over $`k`.
+* {forward}`Polynomial.natDegree_sub_natDegree_gcd_derivative_eq_card_roots_toFinset`: over an
   algebraically closed field of characteristic zero, degree minus the degree of the derivative
   gcd counts distinct roots.
-* `Polynomial.natDegree_sub_natDegree_gcd_derivative_eq_card_aroots_toFinset`: the same count for
-  the distinct roots in such a field of a polynomial over a field `k`, with the gcd taken over
-  `k`.
-* `Polynomial.prod_nthRoots`: over an algebraically closed field, the product of the `m`-th roots
-  of `s` is `(-1) ^ (m + 1) * s`.
+* {forward}`Polynomial.natDegree_sub_natDegree_gcd_derivative_eq_card_aroots_toFinset`: the same
+  count for the distinct roots in such a field of a polynomial over a field $`k`, with the gcd taken
+  over $`k`.
+* {forward}`Polynomial.prod_nthRoots`: over an algebraically closed field, the product of the
+  $`m`-th roots of $`s` is $`(-1)^{m + 1} \cdot s`.
 -/
 
 public section
@@ -140,7 +146,7 @@ theorem nodup_roots_of_forall_derivative_eval_ne_zero [IsDomain F]
   · simp [Multiset.count_eq_zero_of_notMem hx]
 
 /-- The root set of a product of polynomials is the union of the root sets of the factors,
-provided neither factor vanishes after base change to `E`. -/
+provided neither factor vanishes after base change to {lean}`E`. -/
 @[simp]
 theorem rootSet_mul {g : F[X]} (hf : f.map (algebraMap F E) ≠ 0)
     (hg : g.map (algebraMap F E) ≠ 0) : (f * g).rootSet E = f.rootSet E ∪ g.rootSet E := by
@@ -157,8 +163,8 @@ theorem roots_prod_toFinset [IsDomain F] [DecidableEq F]
   classical
   rw [roots_prod _ _ (Finset.prod_ne_zero_iff.mpr hf), Finset.bind_toFinset, s.val_toFinset]
 
-/-- The distinct roots in `E` of a finite product of polynomials are those of the factors together,
-provided no factor vanishes after base change to `E`. -/
+/-- The distinct roots in {lean}`E` of a finite product of polynomials are those of the factors
+together, provided no factor vanishes after base change to {lean}`E`. -/
 theorem aroots_prod_toFinset [DecidableEq E] {ι : Type*} (s : Finset ι)
     (f : ι → F[X]) (hf : ∀ k ∈ s, (f k).map (algebraMap F E) ≠ 0) :
     ((∏ k ∈ s, f k).aroots E).toFinset = s.biUnion fun k ↦ ((f k).aroots E).toFinset := by
@@ -168,8 +174,8 @@ theorem aroots_prod_toFinset [DecidableEq E] {ι : Type*} (s : Finset ι)
     Finset.prod_eq_zero_iff]
   exact ⟨fun ⟨k, hk, h⟩ ↦ ⟨k, hk, hf k hk, h⟩, fun ⟨k, hk, _, h⟩ ↦ ⟨k, hk, h⟩⟩
 
-/-- A polynomial of positive degree has a root in every algebraically closed field `Ω` into which
-its coefficient ring embeds. -/
+/-- A polynomial of positive degree has a root in every algebraically closed field {lean}`Ω` into
+which its coefficient ring embeds. -/
 theorem exists_mem_aroots_of_degree_pos {Ω : Type*} [Field Ω] [IsAlgClosed Ω] [Algebra F Ω]
     [FaithfulSMul F Ω] (hf : 0 < f.degree) : ∃ α : Ω, α ∈ f.aroots Ω := by
   obtain ⟨α, hα⟩ := IsAlgClosed.exists_aeval_eq_zero Ω f hf.ne'
@@ -178,7 +184,7 @@ theorem exists_mem_aroots_of_degree_pos {Ω : Type*} [Field Ω] [IsAlgClosed Ω]
     (ne_zero_of_degree_gt hf)
 
 /-- The factors of a separable product have pairwise disjoint root sets: a common root of two
-factors would be a repeated root of the product. Together with `Polynomial.rootSet_prod`, the
+factors would be a repeated root of the product. Together with {name}`Polynomial.rootSet_prod`, the
 root set of the product is the disjoint union of the root sets of the factors. -/
 theorem Separable.pairwiseDisjoint_rootSet {ι : Type*} {s : Finset ι}
     {g : ι → F[X]} (hsep : (∏ i ∈ s, g i).Separable) :
@@ -193,9 +199,9 @@ theorem Separable.pairwiseDisjoint_rootSet {ι : Type*} {s : Finset ι}
   have := congrArg (aeval y) hab
   simp [(mem_rootSet'.mp hyi).2, (mem_rootSet'.mp hyj).2] at this
 
-/-- Removing the linear factor of a simple root `a` removes exactly that root: if, in `E`, `f a`
-vanishes and `f' a` does not, then the roots of `f /ₘ (X - C a)` in `E` are the roots of `f`
-other than `a`. -/
+/-- Removing the linear factor of a simple root {lean}`a` removes exactly that root: if, in
+{lean}`E`, $`f(a)` vanishes and $`f'(a)` does not, then the roots of {lean}`f /ₘ (X - C a)` in
+{lean}`E` are the roots of {lean}`f` other than {lean}`a`. -/
 @[simp]
 theorem rootSet_divByMonic_X_sub_C {a : F} (ha : algebraMap F E (f.eval a) = 0)
     (ha' : algebraMap F E (f.derivative.eval a) ≠ 0) :
@@ -224,27 +230,27 @@ theorem rootSet_divByMonic_X_sub_C {a : F} (ha : algebraMap F E (f.eval a) = 0)
     · exact absurd hxa hxa'
     · exact hx
 
-/-- The roots of `f(X + t)` are the points `x` with `x + t` a root of `f`. -/
+/-- The roots of $`f(X + t)` are the points $`x` with $`x + t` a root of {lean}`f`. -/
 theorem rootSet_comp_X_add_C (f : F[X]) (t : F) :
     (f.comp (X + C t)).rootSet E = (· + algebraMap F E t) ⁻¹' f.rootSet E := by
   ext x
   simp [mem_rootSet', map_comp, comp_X_add_C_ne_zero_iff, aeval_comp]
 
-/-- The bijection `x ↦ x + t` from the roots of `f(X + t)` to the roots of `f`. -/
+/-- The bijection $`x \mapsto x + t` from the roots of $`f(X + t)` to the roots of {lean}`f`. -/
 def rootSetCompXAddCEquiv (f : F[X]) (t : F) (E : Type*) [CommRing E]
     [IsDomain E] [Algebra F E] :
     (f.comp (X + C t)).rootSet E ≃ f.rootSet E :=
   (Equiv.addRight (algebraMap F E t)).subtypeEquiv fun x => by
     rw [rootSet_comp_X_add_C, Set.mem_preimage, Equiv.coe_addRight]
 
-/-- The bijection `Polynomial.rootSetCompXAddCEquiv` adds `t`. -/
+/-- The bijection {name}`Polynomial.rootSetCompXAddCEquiv` adds {lean}`t`. -/
 @[simp]
 theorem coe_rootSetCompXAddCEquiv_apply (f : F[X]) (t : F)
     (x : (f.comp (X + C t)).rootSet E) :
     (rootSetCompXAddCEquiv f t E x : E) = x + algebraMap F E t :=
   (rfl)
 
-/-- The inverse of `Polynomial.rootSetCompXAddCEquiv` subtracts `t`. -/
+/-- The inverse of {name}`Polynomial.rootSetCompXAddCEquiv` subtracts {lean}`t`. -/
 @[simp]
 theorem coe_rootSetCompXAddCEquiv_symm_apply (f : F[X]) (t : F)
     (x : f.rootSet E) :
@@ -258,15 +264,15 @@ theorem Separable.comp_X_add_C (hf : f.Separable) (t : F) :
   rw [Separable, derivative_comp, derivative_X_add_C, one_mul]
   exact IsCoprime.map hf (compRingHom (X + C t))
 
-/-- `f(X + t)` is separable exactly when `f` is. -/
+/-- $`f(X + t)` is separable exactly when {lean}`f` is. -/
 @[simp]
 theorem separable_comp_X_add_C_iff {t : F} :
     (f.comp (X + C t)).Separable ↔ f.Separable := by
   refine ⟨fun h => ?_, fun h => h.comp_X_add_C t⟩
   simpa [comp_assoc, add_assoc] using h.comp_X_add_C (-t)
 
-/-- In characteristic zero, two nonzero polynomials `f` and `g` have a common factor
-`gcd (f(X), g(X + h)) ≠ 1` for only finitely many `h ∈ ℕ`. -/
+/-- In characteristic zero, two nonzero polynomials {lean}`f` and {lean}`g` have a common factor
+$`\gcd (f(X), g(X + h)) \ne 1` for only finitely many $`h \in \mathbb{N}`. -/
 theorem finite_setOf_not_isCoprime_comp_X_add_C {K : Type*} [Field K] [CharZero K]
     {f g : K[X]} (hf : f ≠ 0) (hg : g ≠ 0) :
     {h : ℕ | ¬IsCoprime f (g.comp (X + C (h : K)))}.Finite := by
@@ -281,8 +287,9 @@ theorem finite_setOf_not_isCoprime_comp_X_add_C {K : Type*} [Field K] [CharZero 
   exact Set.mem_image2.2 ⟨α + h, (mem_rootSet_of_ne hg).2 hα.2, α, (mem_rootSet_of_ne hf).2 hα.1,
     add_sub_cancel_left α _⟩
 
-/-- If every root of a nonzero polynomial `p` is some `θ i`, and the multiplicity of each `θ i`
-as a root of `p` is `m i`, then the roots of `p` are the `θ i` with `0 < m i`. -/
+/-- If every root of a nonzero polynomial {lean}`p` is some $`\theta i`, and the multiplicity of
+each $`\theta i` as a root of {lean}`p` is $`m(i)`, then the roots of {lean}`p` are the $`\theta i`
+with $`0 < m(i)`. -/
 theorem isRoot_iff_of_rootMultiplicity {ι : Type*} {p : F[X]} {θ : ι → F}
     {m : ι → ℕ} (hm : ∀ i, p.rootMultiplicity (θ i) = m i)
     (hθ : ∀ t, p.IsRoot t → ∃ i, θ i = t) (hp : p ≠ 0) (t : F) :
@@ -293,9 +300,10 @@ theorem isRoot_iff_of_rootMultiplicity {ι : Type*} {p : F[X]} {θ : ι → F}
   · rw [← hi, ← rootMultiplicity_pos hp, hm i]
     exact hpos
 
-/-- A nonzero polynomial over a domain has at least `k` roots, counted with multiplicity, exactly
-when it is divisible by `∏ j, (X - x j)` for some `x : Fin k → R`. This is
-`Multiset.prod_X_sub_C_dvd_iff_le_roots` with the submultiset of roots listed by `Fin k`. -/
+/-- A nonzero polynomial over a domain has at least {lean}`k` roots, counted with multiplicity,
+exactly when it is divisible by $`\prod_j (X - x(j))` for some
+$`x \colon \operatorname{Fin}(k) \to R`. This is {name}`Multiset.prod_X_sub_C_dvd_iff_le_roots` with
+the submultiset of roots listed by {lean}`Fin k`. -/
 theorem le_card_roots_iff_exists_prod_X_sub_C_dvd {R : Type*} [CommRing R]
     [IsDomain R] {p : R[X]} (hp : p ≠ 0) {k : ℕ} :
     k ≤ p.roots.card ↔ ∃ x : Fin k → R, (∏ j, (X - C (x j))) ∣ p := by
@@ -331,9 +339,9 @@ theorem roots_prod_X_sub_C_map {ι : Type*} (s : Finset ι) (x : ι → F) :
     (∏ i ∈ s, (X - C (x i))).roots = s.val.map x := by
   simp [roots_prod, X_sub_C_ne_zero, prod_ne_zero_iff]
 
-/-- **Fibre size is root multiplicity.** The multiplicity of `z` as a root of the product of the
+/-- *Fibre size is root multiplicity.* The multiplicity of {lean}`z` as a root of the product of the
 linear factors of a finite family is the number of indices at which the family takes the value
-`z`. The family need not be injective. -/
+{lean}`z`. The family need not be injective. -/
 theorem rootMultiplicity_prod_X_sub_C_map [DecidableEq F] {ι : Type*} (s : Finset ι) (x : ι → F)
     (z : F) : (∏ i ∈ s, (X - C (x i))).rootMultiplicity z = #{i ∈ s | x i = z} := by
   rw [← count_roots, roots_prod_X_sub_C_map, Multiset.count_map, Finset.card_def,
@@ -342,16 +350,16 @@ theorem rootMultiplicity_prod_X_sub_C_map [DecidableEq F] {ι : Type*} (s : Fins
 
 /-- The roots of a product of powers of linear factors over a finite family are the values of the
 family, each with the exponent of its factor as multiplicity: the version with multiplicities of
-`Polynomial.roots_prod_X_sub_C_map`. -/
+{name}`Polynomial.roots_prod_X_sub_C_map`. -/
 @[simp]
 theorem roots_prod_X_sub_C_pow {ι : Type*} (s : Finset ι) (x : ι → F) (l : ι → ℕ) :
     (∏ i ∈ s, (X - C (x i)) ^ l i).roots = ∑ i ∈ s, l i • ({x i} : Multiset F) := by
   rw [roots_prod _ _ (prod_ne_zero_iff.2 fun i _ ↦ pow_ne_zero _ (X_sub_C_ne_zero _))]
   simp only [Multiset.bind, Multiset.join, roots_pow, roots_X_sub_C, Finset.sum_eq_multiset_sum]
 
-/-- **Uniqueness of linear factorization up to permutation.** Over an integral domain `F`, if two
-finite products `∏ i, (X - C (y i))` and `∏ i, (X - C (y' i))` are equal, then `y'` is a
-permutation of `y`. -/
+/-- *Uniqueness of linear factorization up to permutation.* Over an integral domain {lean}`F`, if
+two finite products {lean}`∏ i, (X - C (y i))` and {lean}`∏ i, (X - C (y' i))` are equal, then
+{lean}`y'` is a permutation of {lean}`y`. -/
 theorem exists_perm_of_prod_X_sub_C_eq_prod_X_sub_C {ι : Type*} [Fintype ι] {y y' : ι → F}
     (h : ∏ i : ι, (X - C (y i)) = ∏ i : ι, (X - C (y' i))) :
     ∃ σ : Equiv.Perm ι, ∀ i : ι, y' i = y (σ i) := by
@@ -374,10 +382,10 @@ theorem roots_eq_map_of_eq_C_mul_prod_X_sub_C {ι : Type*} {s : Finset ι}
   rw [hpx]
   exact roots_C_mul_prod_X_sub_C s x (leadingCoeff_ne_zero.2 hp)
 
-/-- **Matching roots as a multiset relation.** For split monic polynomials `f` and `g`, the root
-multisets are related by `Multiset.Rel r` exactly when `f` and `g` are the products of the linear
-factors of enumerations `a` and `b` of their roots, indexed by `Fin f.natDegree`, with
-`r (a i) (b i)` for every `i`. -/
+/-- *Matching roots as a multiset relation.* For split monic polynomials {lean}`f` and {lean}`g`,
+the root multisets are related by {lean}`Multiset.Rel r` exactly when {lean}`f` and {lean}`g` are
+the products of the linear factors of enumerations $`a` and $`b` of their roots, indexed by
+{lean}`Fin f.natDegree`, with $`r(a(i), b(i))` for every $`i`. -/
 theorem Monic.rel_roots_iff_exists_prod_X_sub_C {f g : F[X]} (hf : f.Monic)
     (hg : g.Monic) (hfs : f.Splits) (hgs : g.Splits) {r : F → F → Prop} :
     f.roots.Rel r g.roots ↔ ∃ a b : Fin f.natDegree → F,
@@ -394,8 +402,8 @@ theorem Monic.rel_roots_iff_exists_prod_X_sub_C {f g : F[X]} (hf : f.Monic)
 
 end Rel
 
-/-- Over a field, a finite product of factors `1 - αᵢ⁻¹ X` with nonzero `αᵢ` equals
-`C (∏ (-αᵢ)⁻¹) * ∏ (X - C αᵢ)`. -/
+/-- Over a field, a finite product of factors $`1 - \alpha_i^{-1} X` with nonzero $`\alpha_i` equals
+$`C\left(\prod (-\alpha_i)^{-1}\right) \cdot \prod (X - C(\alpha_i))`. -/
 theorem prod_one_sub_C_inv_mul_X_eq_C_mul_prod_X_sub_C {K ι : Type*} [Field K]
     (s : Finset ι) {α : ι → K} (hα : ∀ i ∈ s, α i ≠ 0) :
     ∏ i ∈ s, (1 - C (α i)⁻¹ * X) =
@@ -449,9 +457,9 @@ theorem roots_gcd (p q : K[X]) (hp : p ≠ 0) (hq : q ≠ 0) :
   ext x
   simp [count_roots, rootMultiplicity_gcd p q hp hq]
 
-/-- **Multiplicity formula for common roots.** If `p` and `q` are nonzero and `p` splits, then
-the degree of their gcd is the number of their common roots, each counted with the minimum of its
-multiplicities in `p` and in `q`. -/
+/-- *Multiplicity formula for common roots.* If {lean}`p` and {lean}`q` are nonzero and {lean}`p`
+splits, then the degree of their gcd is the number of their common roots, each counted with the
+minimum of its multiplicities in {lean}`p` and in {lean}`q`. -/
 theorem natDegree_gcd_eq_card_roots_inter_of_splits {p q : K[X]} (hp : p ≠ 0)
     (hq : q ≠ 0) (hsplit : p.Splits) :
     (EuclideanDomain.gcd p q).natDegree = Multiset.card (p.roots ∩ q.roots) := by
@@ -483,9 +491,9 @@ theorem roots_gcd_derivative_add_dedup (p : K[X]) :
       have hmem : x ∉ p.roots := fun h => hx ((mem_roots hp).mp h)
       rw [hm, zero_min, Multiset.count_dedup, ite_eq_right hmem]
 
-/-- For a split polynomial in characteristic zero, the number of distinct entries of `roots` is the
-degree minus the degree of the gcd with the derivative. The zero polynomial has empty `roots` and
-natural degree `0`, so the formula holds for it as well. -/
+/-- For a split polynomial in characteristic zero, the number of distinct entries of {name}`roots`
+is the degree minus the degree of the gcd with the derivative. The zero polynomial has empty
+{name}`roots` and natural degree $`0`, so the formula holds for it as well. -/
 theorem natDegree_sub_natDegree_gcd_derivative_eq_card_roots_toFinset_of_splits
     {p : K[X]} (hsplit : p.Splits) :
     p.natDegree - (EuclideanDomain.gcd p p.derivative).natDegree = p.roots.toFinset.card := by
@@ -508,9 +516,9 @@ section IsAlgClosed
 
 variable [IsAlgClosed K]
 
-/-- **Multiplicity formula for common roots.** The degree of the gcd of two nonzero polynomials
-over a field `k`, taken over `k`, is the number of their common roots in an algebraically closed
-field `K`, each counted with the minimum of its two multiplicities. -/
+/-- *Multiplicity formula for common roots.* The degree of the gcd of two nonzero polynomials over a
+field {lean}`k`, taken over {lean}`k`, is the number of their common roots in an algebraically
+closed field {lean}`K`, each counted with the minimum of its two multiplicities. -/
 theorem natDegree_gcd_eq_card_aroots_inter {k : Type*} [Field k]
     [DecidableEq k] [Algebra k K] {p q : k[X]} (hp : p ≠ 0) (hq : q ≠ 0) :
     (EuclideanDomain.gcd p q).natDegree = Multiset.card (p.aroots K ∩ q.aroots K) := by
@@ -522,17 +530,18 @@ theorem natDegree_gcd_eq_card_aroots_inter {k : Type*} [Field k]
 variable [CharZero K]
 
 /-- Over an algebraically closed field of characteristic zero, the number of distinct entries of
-`roots` of a polynomial is its degree minus the degree of its gcd with its derivative. The zero
-polynomial has empty `roots` and natural degree `0`, so the formula holds for it as well. -/
+{name}`roots` of a polynomial is its degree minus the degree of its gcd with its derivative. The
+zero polynomial has empty {name}`roots` and natural degree $`0`, so the formula holds for it as
+well. -/
 theorem natDegree_sub_natDegree_gcd_derivative_eq_card_roots_toFinset
     {p : K[X]} :
     p.natDegree - (EuclideanDomain.gcd p p.derivative).natDegree = p.roots.toFinset.card :=
   natDegree_sub_natDegree_gcd_derivative_eq_card_roots_toFinset_of_splits (IsAlgClosed.splits p)
 
-/-- The number of distinct entries of `aroots` of a polynomial over a field `k` in an
-algebraically closed field `K` of characteristic zero is its degree minus the degree of its gcd
-with its derivative, both taken over `k`. The zero polynomial has empty `aroots` and natural
-degree `0`, so the formula holds for it as well. -/
+/-- The number of distinct entries of {name}`aroots` of a polynomial over a field {lean}`k` in an
+algebraically closed field {lean}`K` of characteristic zero is its degree minus the degree of its
+gcd with its derivative, both taken over {lean}`k`. The zero polynomial has empty {name}`aroots` and
+natural degree $`0`, so the formula holds for it as well. -/
 theorem natDegree_sub_natDegree_gcd_derivative_eq_card_aroots_toFinset
     {k : Type*} [Field k] [DecidableEq k] [Algebra k K] {p : k[X]} :
     p.natDegree - (EuclideanDomain.gcd p p.derivative).natDegree =
@@ -546,9 +555,10 @@ end GCD
 
 section NthRoots
 
-/-- **The product of the `m`-th roots.** Over an algebraically closed field and for `0 < m`, the
-product of the `m`-th roots of `s`, counted with multiplicity, is `(-1) ^ (m + 1) * s`: up to the
-sign `(-1) ^ m`, it is the constant coefficient `-s` of `X ^ m - s`. -/
+/-- *The product of the {lean}`m`-th roots.* Over an algebraically closed field and for $`0 < m`,
+the product of the {lean}`m`-th roots of {lean}`s`, counted with multiplicity, is
+$`(-1)^{m + 1} \cdot s`: up to the sign $`(-1)^m`, it is the constant coefficient $`-s` of
+$`X^m - s`. -/
 theorem prod_nthRoots {K : Type*} [Field K] [IsAlgClosed K] {m : ℕ} (hm : 0 < m) (s : K) :
     (nthRoots m s).prod = (-1) ^ (m + 1) * s := by
   have hc := (IsAlgClosed.splits (X ^ m - C s)).coeff_zero_eq_prod_roots_of_monic

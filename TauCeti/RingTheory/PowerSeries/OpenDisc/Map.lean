@@ -8,53 +8,60 @@ module
 public import TauCeti.RingTheory.PowerSeries.Map
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Taylor
 import TauCeti.Topology.UniformSpace.AbstractCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded coefficient maps on power series on an open disc
 
 A bounded ring homomorphism `φ : R →+* S` between normed rings (`‖φ x‖ ≤ C * ‖x‖`) carries power
-series on the open disc of radius `R₀` over `R` coefficientwise to power series on the open disc of
-the same radius over `S`, giving a ring homomorphism
-`TauCeti.PowerSeries.OnOpenDisc.mapHom`. Neither commutativity nor an ultrametric norm is needed
-for the ring homomorphism or for lifting along strict surjections: if every `s ∈ S` lifts along
-`φ` to some `r ∈ R` with `‖r‖ ≤ C' * ‖s‖`, then `mapHom` is surjective, with a coefficientwise
-norm-controlled lift.
+series on the open disc of radius $`R_0` over $`R` coefficientwise to power series on the open disc
+of the same radius over $`S`, giving a ring homomorphism
+{forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom`. Neither commutativity nor an ultrametric norm is
+needed for the ring homomorphism or for lifting along strict surjections: if every $`s \in S` lifts
+along $`\varphi` to some $`r \in R` with $`\|r\| \le C' \cdot \|s\|`, then
+{forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` is surjective, with a
+coefficientwise norm-controlled lift.
 
-Over ultrametric rings, `mapHom` satisfies the bound
-`‖restrict r (mapHom φ hφ f)‖ ≤ C * ‖restrict r f‖` on every smaller positive closed disc, so it is
-uniformly continuous for the open-disc Gauss uniformities, and is a uniform embedding when `φ`
-preserves norms. Evaluating a mapped series at a point of a complete commutative target sums
-`φ(aₙ) bⁿ` on the whole open disc, with a Gauss-norm bound over an ultrametric target with
-`‖1‖ = 1`. Over complete commutative ultrametric rings `mapHom` commutes with point evaluation,
-with Taylor translation when `‖φ a‖ < R₀`, and with analytic substitution when the mapped inner
-series satisfies `∀ s, ‖restrict s (mapHom φ hφ g)‖ < R₀` (for instance when `C ≤ 1`).
+Over ultrametric rings, {forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` satisfies
+the bound `‖restrict r (mapHom φ hφ f)‖ ≤ C * ‖restrict r f‖` on every smaller positive closed disc,
+so it is uniformly continuous for the open-disc Gauss uniformities, and is a uniform embedding when
+$`\varphi` preserves norms. Evaluating a mapped series at a point of a complete commutative target
+sums $`\varphi(a_n) b^n` on the whole open disc, with a Gauss-norm bound over an ultrametric target
+with $`\|1\| = 1`. Over complete commutative ultrametric rings
+{forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` commutes with point evaluation,
+with Taylor translation when $`\|\varphi a\| < R_0`, and with analytic substitution when the mapped
+inner series satisfies `∀ s, ‖restrict s (mapHom φ hφ g)‖ < R₀` (for instance when $`C \le 1`).
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.OnOpenDisc.mapHom`: the coefficientwise ring homomorphism on open-disc
-  power series induced by a bounded ring homomorphism on the coefficients.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom`: the coefficientwise ring homomorphism on
+  open-disc power series induced by a bounded ring homomorphism on the coefficients.
 
 ## Main results
 
-* `TauCeti.PowerSeries.OnOpenDisc.mapHom_injective_iff`,
-  `TauCeti.PowerSeries.OnOpenDisc.mapHom_surjective`, and
-  `TauCeti.PowerSeries.OnOpenDisc.radiusHom_mapHom`: injectivity characterization, surjectivity
-  along strict surjections, and naturality with radius restriction.
-* `TauCeti.PowerSeries.OnOpenDisc.mapHom_ofIsRestricted`,
-  `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_mapHom_le`,
-  `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_mapHom`, and
-  `TauCeti.PowerSeries.OnOpenDisc.isUniformEmbedding_mapHom`: compatibility with `ofIsRestricted`,
-  closed-disc Gauss bounds, uniform continuity, and uniform embeddings from norm-preserving maps.
-* `TauCeti.PowerSeries.OnOpenDisc.hasSum_evalAt_mapHom` and
-  `TauCeti.PowerSeries.OnOpenDisc.norm_evalAt_mapHom_le`: evaluation of mapped series.
-* `TauCeti.PowerSeries.OnOpenDisc.evalAt_mapHom`, `TauCeti.PowerSeries.OnOpenDisc.mapHom_taylorHom`,
-  and `TauCeti.PowerSeries.OnOpenDisc.mapHom_analyticSubst`: compatibility with point evaluation,
-  Taylor translation, and analytic substitution.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_injective_iff`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_surjective`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.radiusHom_mapHom`: injectivity characterization,
+  surjectivity along strict surjections, and naturality with radius restriction.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_ofIsRestricted`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_mapHom_le`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_mapHom`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.isUniformEmbedding_mapHom`: compatibility with
+  `ofIsRestricted`, closed-disc Gauss bounds, uniform continuity, and uniform embeddings from
+  norm-preserving maps.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.hasSum_evalAt_mapHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_evalAt_mapHom_le`: evaluation of mapped series.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.evalAt_mapHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_taylorHom`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_analyticSubst`: compatibility with point
+  evaluation, Taylor translation, and analytic substitution.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1.
 -/
 
 public section
@@ -69,25 +76,25 @@ section NormedRing
 variable {R S : Type*} [NormedRing R] [NormedRing S] {R₀ : ℝ}
   (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
-/-- **Bounded coefficient map on an open disc.** A ring homomorphism `φ : R →+* S` satisfying
+/-- *Bounded coefficient map on an open disc.* A ring homomorphism {lean}`φ : R →+* S` satisfying
 `‖φ x‖ ≤ C * ‖x‖` induces a coefficientwise ring homomorphism on series on the open disc of
-radius `R₀`. -/
+radius {lean}`R₀`. -/
 noncomputable def mapHom : OnOpenDisc.subring R R₀ →+* OnOpenDisc.subring S R₀ :=
   ((PowerSeries.map φ).comp (OnOpenDisc.subring R R₀).subtype).codRestrict _ fun f ↦
     OnOpenDisc.mem_subring.mpr ((OnOpenDisc.mem_subring.mp f.property).map φ hφ)
 
-/-- `mapHom` acts by `PowerSeries.map` on the underlying formal power series. -/
+/-- {name}`mapHom` acts by {name}`PowerSeries.map` on the underlying formal power series. -/
 @[simp]
 theorem coe_mapHom (f : OnOpenDisc.subring R R₀) :
     (mapHom φ hφ f : S⟦X⟧) = PowerSeries.map φ (f : R⟦X⟧) := (rfl)
 
-/-- `mapHom` applies `φ` to each coefficient. -/
+/-- {name}`mapHom` applies {lean}`φ` to each coefficient. -/
 theorem coeff_mapHom (f : OnOpenDisc.subring R R₀) (n : ℕ) :
     coeff n (mapHom φ hφ f : S⟦X⟧) = φ (coeff n (f : R⟦X⟧)) := by
   rw [coe_mapHom, coeff_map]
 
-/-- A series lies in the kernel of `mapHom φ hφ` if and only if every coefficient lies in the
-kernel of `φ`. -/
+/-- A series lies in the kernel of {lean}`mapHom φ hφ` if and only if every coefficient lies in the
+kernel of {lean}`φ`. -/
 @[simp]
 theorem mapHom_eq_zero_iff (f : OnOpenDisc.subring R R₀) :
     mapHom φ hφ f = 0 ↔ ∀ n, φ (coeff n (f : R⟦X⟧)) = 0 := by
@@ -96,7 +103,7 @@ theorem mapHom_eq_zero_iff (f : OnOpenDisc.subring R R₀) :
       congrArg (fun g : OnOpenDisc.subring S R₀ ↦ coeff n (g : S⟦X⟧)) h
   · simpa only [coeff_mapHom, ZeroMemClass.coe_zero, map_zero] using h n
 
-/-- `mapHom φ hφ` is injective if and only if `φ` is injective. -/
+/-- {lean}`mapHom φ hφ` is injective if and only if {lean}`φ` is injective. -/
 theorem mapHom_injective_iff :
     Function.Injective (mapHom (R₀ := R₀) φ hφ) ↔ Function.Injective φ := by
   refine ⟨fun hinj x y hxy ↦ ?_, fun hinj f g hfg ↦ Subtype.ext (PowerSeries.ext fun n ↦ hinj ?_)⟩
@@ -130,14 +137,14 @@ theorem mapHom_mapHom {T : Type*} [NormedRing T] (ψ : S →+* T) {C₂ : ℝ}
           (norm_nonneg _)).trans <| mul_le_mul_of_nonneg_left (hφ x) (le_max_right C₂ 0)) f :=
   Subtype.ext <| PowerSeries.ext fun _ ↦ by simp
 
-/-- Bounded coefficient maps act on scalar multiples by applying `φ` to the scalar, over any
+/-- Bounded coefficient maps act on scalar multiples by applying {lean}`φ` to the scalar, over any
 normed rings. -/
 @[simp]
 theorem mapHom_smul (a : R) (f : OnOpenDisc.subring R R₀) :
     mapHom φ hφ (a • f) = φ a • mapHom φ hφ f :=
   Subtype.ext <| PowerSeries.ext fun n ↦ by simp
 
-/-- `mapHom` intertwines polynomial inclusions with `Polynomial.map`. -/
+/-- {name}`mapHom` intertwines polynomial inclusions with {name}`Polynomial.map`. -/
 @[simp]
 theorem mapHom_polynomialHom (p : Polynomial R) :
     mapHom (R₀ := R₀) φ hφ (OnOpenDisc.polynomialHom p) =
@@ -150,10 +157,10 @@ theorem radiusHom_mapHom {R₁ : ℝ} (h : R₁ ≤ R₀) (f : OnOpenDisc.subrin
     radiusHom h (mapHom φ hφ f) = mapHom φ hφ (radiusHom h f) :=
   Subtype.ext (by simp)
 
-/-- **Coefficientwise bounded lifts on an open disc.** If every `s ∈ S` lifts along `φ` to some
-`r ∈ R` with `‖r‖ ≤ C' * ‖s‖`, then every open-disc series `g` over `S` lifts to an open-disc
-series `f` over `R` with `‖coeff n f‖ ≤ C' * ‖coeff n g‖`. Neither ultrametricity nor completeness
-is needed. -/
+/-- *Coefficientwise bounded lifts on an open disc.* If every $`s \in S` lifts along {lean}`φ` to
+some $`r \in R` with $`\|r\| \le C' \cdot \|s\|`, then every open-disc series {lean}`g` over
+{lean}`S` lifts to an open-disc series $`f` over {lean}`R` with `‖coeff n f‖ ≤ C' * ‖coeff n g‖`.
+Neither ultrametricity nor completeness is needed. -/
 theorem exists_mapHom_eq_and_norm_coeff_le {C' : ℝ}
     (hlift : ∀ s, ∃ r, φ r = s ∧ ‖r‖ ≤ C' * ‖s‖) (g : OnOpenDisc.subring S R₀) :
     ∃ f : OnOpenDisc.subring R R₀, mapHom φ hφ f = g ∧
@@ -169,8 +176,9 @@ theorem exists_mapHom_eq_and_norm_coeff_le {C' : ℝ}
     fun n ↦ by simpa only [hcoeff] using hnorm_lift _⟩
   rw [coeff_mapHom, hcoeff, hφ_lift]
 
-/-- **Strict surjections induce surjections on open-disc series.** If every `s ∈ S` lifts along
-`φ` to some `r ∈ R` with `‖r‖ ≤ C' * ‖s‖`, then `mapHom φ hφ` is surjective. -/
+/-- *Strict surjections induce surjections on open-disc series.* If every $`s \in S` lifts along
+{lean}`φ` to some $`r \in R` with $`\|r\| \le C' \cdot \|s\|`, then {lean}`mapHom φ hφ` is
+surjective. -/
 theorem mapHom_surjective {C' : ℝ} (hlift : ∀ s, ∃ r, φ r = s ∧ ‖r‖ ≤ C' * ‖s‖) :
     Function.Surjective (mapHom (R₀ := R₀) φ hφ) := fun g ↦
   let ⟨f, hf, _⟩ := exists_mapHom_eq_and_norm_coeff_le φ hφ hlift g
@@ -183,7 +191,7 @@ section NormedCommRing
 variable {R S : Type*} [NormedCommRing R] [NormedCommRing S] {R₀ : ℝ}
   (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
-/-- `mapHom` sends scalar constants to scalar constants. -/
+/-- {name}`mapHom` sends scalar constants to scalar constants. -/
 @[simp]
 theorem mapHom_algebraMap (a : R) :
     mapHom (R₀ := R₀) φ hφ (algebraMap R _ a) = algebraMap S _ (φ a) :=
@@ -196,9 +204,9 @@ section Evaluation
 variable {R S : Type*} [NormedRing R] [NormedCommRing S] [CompleteSpace S] {R₀ : ℝ}
   (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
-/-- Evaluating the `φ`-mapped open-disc series at `b` with `‖b‖ < R₀` sums `φ(aₙ) bⁿ`. Even a
-non-contractive bounded `φ` evaluates on the full open disc of radius `R₀`, and `R` need not be
-commutative. -/
+/-- Evaluating the {lean}`φ`-mapped open-disc series at {lean}`b` with $`\|b\| < R_0` sums
+$`\varphi(a_n) b^n`. Even a non-contractive bounded {lean}`φ` evaluates on the full open disc of
+radius {lean}`R₀`, and {lean}`R` need not be commutative. -/
 theorem hasSum_evalAt_mapHom {b : S} (hb : ‖b‖ < R₀) (f : OnOpenDisc.subring R R₀) :
     HasSum (fun n ↦ φ (coeff n (f : R⟦X⟧)) * b ^ n) ((mapHom φ hφ f : S⟦X⟧).evalAt b) := by
   simpa only [coe_mapHom, coeff_map, smul_eq_mul] using
@@ -215,16 +223,16 @@ attribute [local instance] radius_pos
 
 variable (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
-/-- Restricting `mapHom φ hφ f` to a smaller positive closed disc applies `restrictedMap φ hφ`
-to `restrict r f`. -/
+/-- Restricting {lean}`mapHom φ hφ f` to a smaller positive closed disc applies `restrictedMap φ hφ`
+to {lean}`restrict r f`. -/
 @[simp]
 theorem restrict_mapHom (r : Set.Ioo (0 : ℝ) R₀) (f : OnOpenDisc.subring R R₀) :
     restrict r (mapHom φ hφ f) = TauCeti.MvPowerSeries.restrictedMap φ hφ (restrict r f) := by
   apply Subtype.ext
   rw [coe_restrict, coe_mapHom, TauCeti.PowerSeries.coe_restrictedMap_powerSeries, coe_restrict]
 
-/-- Bounded coefficient maps commute with the closed-to-open-disc inclusion `ofIsRestricted` via
-`restrictedMap`. -/
+/-- Bounded coefficient maps commute with the closed-to-open-disc inclusion {name}`ofIsRestricted`
+via `restrictedMap`. -/
 @[simp]
 theorem mapHom_ofIsRestricted (f : IsRestricted.subring (R := R) R₀) :
     mapHom φ hφ (ofIsRestricted f) =
@@ -233,8 +241,8 @@ theorem mapHom_ofIsRestricted (f : IsRestricted.subring (R := R) R₀) :
   rw [coe_mapHom, coe_ofIsRestricted, ← TauCeti.PowerSeries.coe_restrictedMap_powerSeries φ hφ f]
   exact (coe_ofIsRestricted _).symm
 
-/-- On every smaller positive closed disc, `mapHom φ hφ` multiplies the Gauss norm by at
-most `C`. -/
+/-- On every smaller positive closed disc, {lean}`mapHom φ hφ` multiplies the Gauss norm by at
+most {name}`C`. -/
 theorem norm_restrict_mapHom_le (r : Set.Ioo (0 : ℝ) R₀) (f : OnOpenDisc.subring R R₀) :
     ‖restrict r (mapHom φ hφ f)‖ ≤ C * ‖restrict r f‖ := by
   rw [restrict_mapHom]
@@ -291,8 +299,9 @@ variable {R S : Type*} [NormedRing R] [IsUltrametricDist R]
 
 attribute [local instance] radius_pos
 
-/-- Evaluating a `φ`-mapped open-disc series at `b` in an ultrametric ring with `‖1‖ = 1` is
-bounded by `C` times any smaller closed-disc Gauss norm whose radius bounds `‖b‖`. -/
+/-- Evaluating a {lean}`φ`-mapped open-disc series at {lean}`b` in an ultrametric ring with
+$`\|1\| = 1` is bounded by {name}`C` times any smaller closed-disc Gauss norm whose radius bounds
+$`\|b\|`. -/
 theorem norm_evalAt_mapHom_le {b : S} (r : Set.Ioo (0 : ℝ) R₀) (hbr : ‖b‖ ≤ r)
     (f : OnOpenDisc.subring R R₀) :
     ‖(mapHom φ hφ f : S⟦X⟧).evalAt b‖ ≤ C * ‖restrict r f‖ := by
@@ -315,15 +324,16 @@ variable {R S : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R
 attribute [local instance] radius_pos
 
 omit [IsUltrametricDist R] [IsUltrametricDist S] [CompleteSpace S] in
-/-- Evaluating `mapHom φ hφ f` at `φ a` gives `φ (f(a))` for any point `a` of the open disc. -/
+/-- Evaluating {lean}`mapHom φ hφ f` at {lean}`φ a` gives $`\varphi (f(a))` for any point {lean}`a`
+of the open disc. -/
 theorem evalAt_mapHom {a : R} (ha : ‖a‖ < R₀) (f : OnOpenDisc.subring R R₀) :
     (mapHom φ hφ f : S⟦X⟧).evalAt (φ a) = φ ((f : R⟦X⟧).evalAt a) := by
   rw [coe_mapHom]
   exact (OnOpenDisc.mem_subring.mp f.property).evalAt_map φ
     (AddMonoidHomClass.continuous_of_bound φ C hφ) ha
 
-/-- **Bounded coefficient maps commute with Taylor translation** on an open disc whenever the
-mapped centre satisfies `‖φ a‖ < R₀` (for instance when `C ≤ 1`). -/
+/-- *Bounded coefficient maps commute with Taylor translation* on an open disc whenever the
+mapped centre satisfies {lean}`‖φ a‖ < R₀` (for instance when $`C \le 1`). -/
 theorem mapHom_taylorHom {a : R} (ha : ‖a‖ < R₀) (hφa : ‖φ a‖ < R₀)
     (f : OnOpenDisc.subring R R₀) :
     mapHom φ hφ (taylorHom ha f) = taylorHom hφa (mapHom φ hφ f) := by
@@ -331,8 +341,8 @@ theorem mapHom_taylorHom {a : R} (ha : ‖a‖ < R₀) (hφa : ‖φ a‖ < R₀
   simpa using (((OnOpenDisc.mem_subring.mp f.property).hasseDeriv n).evalAt_map φ
     (AddMonoidHomClass.continuous_of_bound φ C hφ) ha).symm
 
-/-- **Bounded coefficient maps commute with analytic substitution** on open discs whenever the
-mapped inner series satisfies the target-to-source Gauss-norm bound (for instance when `C ≤ 1`). -/
+/-- *Bounded coefficient maps commute with analytic substitution* on open discs whenever the mapped
+inner series satisfies the target-to-source Gauss-norm bound (for instance when $`C \le 1`). -/
 theorem mapHom_analyticSubst [Fact (0 < S₀)] (g : OnOpenDisc.subring R S₀)
     (hg : ∀ s : Set.Ioo (0 : ℝ) S₀, ‖restrict s g‖ < R₀)
     (hg' : ∀ s : Set.Ioo (0 : ℝ) S₀, ‖restrict s (mapHom φ hφ g)‖ < R₀)

@@ -17,49 +17,54 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting monic polynomials of a given degree
 
-Over a nontrivial semiring with `q` elements there are `q ^ d` monic polynomials of degree `d`
-(`Polynomial.ncard_setOf_monic_natDegree_eq`). Two crude upper bounds follow over a finite
-field: at most `q ^ (r - 1)` monic polynomials of degree `r`
-vanish at a given point, and at most `r * q ^ (r - 1)` of them are not squarefree.
+Over a nontrivial semiring with $`q` elements there are $`q^d` monic polynomials of degree $`d`
+({name}`Polynomial.ncard_setOf_monic_natDegree_eq`). Two crude upper bounds follow over a finite
+field: at most $`q^{r - 1}` monic polynomials of degree $`r`
+vanish at a given point, and at most $`r \cdot q^{r - 1}` of them are not squarefree.
 
-The values of these polynomials are equidistributed: for `n ≥ 1` the value `g(x)` at a point, and
-for `n ≥ 2` the pair of values `(g(x), g(y))` at two points with `y - x` a unit (two distinct
-points of a field), takes each possible value equally often, since adding a constant,
-respectively an affine polynomial, permutes the monic polynomials of degree `n` and translates
+The values of these polynomials are equidistributed: for $`n \ge 1` the value $`g(x)` at a point,
+and for $`n \ge 2` the pair of values $`(g(x), g(y))` at two points with $`y - x` a unit (two
+distinct points of a field), takes each possible value equally often, since adding a constant,
+respectively an affine polynomial, permutes the monic polynomials of degree $`n` and translates
 their values.
 
 ## Main results
 
-* `Polynomial.ncard_monic_isRoot_le`: at most `Nat.card R ^ (r - 1)` monic polynomials of
-  degree `r` over a finite commutative ring vanish at a given point.
-* `Polynomial.Monic.exists_eq_mul_self_mul_of_not_squarefree`: a monic polynomial of degree `r`
-  over a field that is not squarefree is `g * g * h` with `g`, `h` monic and `1 ≤ deg g ≤ r / 2`.
-* `Polynomial.ncard_monic_not_squarefree_le`: at most `r * Nat.card K ^ (r - 1)` monic
-  polynomials of degree `r` over a finite field are not squarefree.
-* `TauCeti.Polynomial.toFinset_setOf_monic_natDegree_eq_zero`: `1` is the only monic polynomial
-  of degree `0`.
-* `TauCeti.Polynomial.sum_comp_monic_natDegree_eq_smul_sum`: if translating by polynomials of
-  degree `< n` moves a statistic `f` of the monic polynomials of degree `n` over a finite ring
-  with `q` elements by every element of a group with `q ^ m` elements, then a sum of a function
-  of `f` is `q ^ (n - m)` times the sum over the group.
-* `TauCeti.Polynomial.sum_comp_eval_monic_natDegree_eq_smul_sum`,
-  `TauCeti.Polynomial.sum_comp_eval_eval_monic_natDegree_eq_smul_sum`: over a finite commutative
-  ring with `q` elements, a sum over the monic polynomials `g` of degree `n` of a function of
-  `g(x)`, or of `(g(x), g(y))` for `y - x` a unit, is `q ^ (n - 1)`, or `q ^ (n - 2)`, times the
-  sum over all values.
-* `TauCeti.Polynomial.ncard_monic_eval_ne`: for `n ≥ 1`, the value at a point of a monic
-  polynomial of degree `n` over a finite commutative ring avoids a given value for
-  `q ^ n - q ^ (n - 1)` of the polynomials.
-* `TauCeti.Polynomial.sum_comp_eval_eval_monic_natDegree_one`: in degree `1`, the pair
-  `(g(x), g(y))` is `(s, s + (y - x))` for `s` running once through the ring.
+* {forward}`Polynomial.ncard_monic_isRoot_le`: at most {forward_lean}`Nat.card R ^ (r - 1)` monic
+  polynomials of degree $`r` over a finite commutative ring vanish at a given point.
+* {forward}`Polynomial.Monic.exists_eq_mul_self_mul_of_not_squarefree`: a monic polynomial of degree
+  $`r` over a field that is not squarefree is $`g \cdot g \cdot h` with $`g`, $`h` monic and
+  $`1 \le \deg g \le r / 2`.
+* {forward}`Polynomial.ncard_monic_not_squarefree_le`: at most
+  {forward_lean}`r * Nat.card K ^ (r - 1)` monic polynomials of degree $`r` over a finite field are
+  not squarefree.
+* {forward}`TauCeti.Polynomial.toFinset_setOf_monic_natDegree_eq_zero`: $`1` is the only monic
+  polynomial of degree $`0`.
+* {forward}`TauCeti.Polynomial.sum_comp_monic_natDegree_eq_smul_sum`: if translating by polynomials
+  of degree $`< n` moves a statistic $`f` of the monic polynomials of degree $`n` over a finite ring
+  with $`q` elements by every element of a group with $`q^m` elements, then a sum of a function of
+  $`f` is $`q^{n - m}` times the sum over the group.
+* {forward}`TauCeti.Polynomial.sum_comp_eval_monic_natDegree_eq_smul_sum`,
+  {forward}`TauCeti.Polynomial.sum_comp_eval_eval_monic_natDegree_eq_smul_sum`: over a finite
+  commutative ring with $`q` elements, a sum over the monic polynomials $`g` of degree $`n` of a
+  function of $`g(x)`, or of $`(g(x), g(y))` for $`y - x` a unit, is $`q^{n - 1}`, or $`q^{n - 2}`,
+  times the sum over all values.
+* {forward}`TauCeti.Polynomial.ncard_monic_eval_ne`: for $`n \ge 1`, the value at a point of a monic
+  polynomial of degree $`n` over a finite commutative ring avoids a given value for
+  $`q^n - q^{n - 1}` of the polynomials.
+* {forward}`TauCeti.Polynomial.sum_comp_eval_eval_monic_natDegree_one`: in degree $`1`, the pair
+  $`(g(x), g(y))` is $`(s, s + (y - x))` for $`s` running once through the ring.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields* (1983), ch. 3, for the counts of squarefree
+* R. Lidl and H. Niederreiter, _Finite Fields_ (1983), ch. 3, for the counts of squarefree
   polynomials over a finite field.
 -/
 
@@ -67,8 +72,8 @@ public section
 
 namespace Polynomial
 
-/-- A monic polynomial of degree at most `d` is a monic polynomial of some degree in
-`Fin (d + 1)`. -/
+/-- A monic polynomial of degree at most {lean}`d` is a monic polynomial of some degree in
+{lean}`Fin (d + 1)`. -/
 def boundedMonicEquiv (R : Type*) [Semiring R] (d : ℕ) :
     (Σ n : Fin (d + 1), {p : R[X] // p.Monic ∧ p.natDegree = n.val}) ≃
       {p : R[X] // p.Monic ∧ p.natDegree ≤ d} :=
@@ -103,7 +108,7 @@ theorem coe_boundedMonicEquiv_symm_apply {R : Type*} [Semiring R] {d : ℕ}
     ((boundedMonicEquiv R d).symm p).2.val = p.val := by
   rfl
 
-/-- A monic polynomial of degree at most `d` has a unique degree deficit. -/
+/-- A monic polynomial of degree at most {lean}`d` has a unique degree deficit. -/
 def monicWithDegreeDeficitEquiv (R : Type*) [Semiring R] (d : ℕ) :
     {t : ℕ × {p : R[X] // p.Monic} // t.1 + t.2.val.natDegree = d} ≃
       {p : R[X] // p.Monic ∧ p.natDegree ≤ d} where
@@ -136,9 +141,9 @@ theorem coe_monicWithDegreeDeficitEquiv_symm_apply_snd {R : Type*} [Semiring R] 
     ((monicWithDegreeDeficitEquiv R d).symm p).val.2.val = p.val := by
   rfl
 
-/-- At most `q ^ (r - 1)` monic polynomials of degree `r` over a finite commutative ring with `q`
-elements vanish at a given point `a`: each is `X - C a` times a monic polynomial of degree
-`r - 1`. -/
+/-- At most $`q^{r - 1}` monic polynomials of degree {lean}`r` over a finite commutative ring with
+$`q` elements vanish at a given point {lean}`a`: each is {lean}`X - C a` times a monic polynomial of
+degree $`r - 1`. -/
 theorem ncard_monic_isRoot_le {R : Type*} [CommRing R] [Finite R] (a : R) (r : ℕ) :
     {f : R[X] | f.Monic ∧ f.natDegree = r ∧ f.IsRoot a}.ncard ≤ Nat.card R ^ (r - 1) := by
   cases subsingleton_or_nontrivial R
@@ -159,8 +164,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- A monic polynomial of degree `r` over a field that is not squarefree is `g * g * h` with `g`,
-`h` monic, `1 ≤ deg g = d ≤ r / 2` and `deg h = r - 2 * d`. -/
+/-- A monic polynomial of degree {lean}`r` over a field that is not squarefree is
+$`g \cdot g \cdot h` with $`g`, $`h` monic, $`1 \le \deg g = d \le r / 2` and
+$`\deg h = r - 2 \cdot d`. -/
 theorem Monic.exists_eq_mul_self_mul_of_not_squarefree {r : ℕ} {f : K[X]} (hf : f.Monic)
     (hr : f.natDegree = r) (hsq : ¬Squarefree f) : ∃ d ∈ Finset.Icc 1 (r / 2), ∃ g h : K[X],
       (g.Monic ∧ g.natDegree = d) ∧ (h.Monic ∧ h.natDegree = r - 2 * d) ∧ g * g * h = f := by
@@ -176,8 +182,8 @@ theorem Monic.exists_eq_mul_self_mul_of_not_squarefree {r : ℕ} {f : K[X]} (hf 
   exact ⟨x.natDegree, Finset.mem_Icc.mpr ⟨hpos, by omega⟩, normalize x, h,
     ⟨hg, natDegree_normalize⟩, ⟨hh, by omega⟩, hfh.symm⟩
 
-/-- At most `r * q ^ (r - 1)` monic polynomials of degree `r` over a finite field with `q`
-elements are not squarefree. (The proof gives `⌊r / 2⌋ * q ^ (r - 1)`.) -/
+/-- At most $`r \cdot q^{r - 1}` monic polynomials of degree {lean}`r` over a finite field with $`q`
+elements are not squarefree. (The proof gives $`\lfloor r / 2\rfloor \cdot q^{r - 1}`.) -/
 theorem ncard_monic_not_squarefree_le [Finite K] (r : ℕ) :
     {f : K[X] | f.Monic ∧ f.natDegree = r ∧ ¬Squarefree f}.ncard ≤ r * Nat.card K ^ (r - 1) := by
   set S : ℕ → Set K[X] := fun d ↦ {g : K[X] | g.Monic ∧ g.natDegree = d}
@@ -214,7 +220,7 @@ open Finset Polynomial
 
 namespace TauCeti.Polynomial
 
-/-- The only monic polynomial of degree `0` is `1`. -/
+/-- The only monic polynomial of degree $`0` is $`1`. -/
 theorem toFinset_setOf_monic_natDegree_eq_zero (R : Type*) [Semiring R] [Finite R] :
     (finite_setOf_monic_natDegree_eq R 0).toFinset = {1} := by
   ext g
@@ -225,10 +231,10 @@ section Ring
 
 variable {R : Type*} [Ring R] [Nontrivial R] [Fintype R]
 
-/-- Let `f` map the monic polynomials of degree `n` to a group `β` with `q ^ m` elements, and
-suppose that translating by `ℓ b`, of degree `< n`, moves the values of `f` by `b`. Then every
-fibre of `f` has `q ^ (n - m)` elements, so a sum over the monic polynomials of a function of `f`
-is `q ^ (n - m)` times the sum over `β`. -/
+/-- Let {lean}`f` map the monic polynomials of degree {lean}`n` to a group {lean}`β` with $`q^m`
+elements, and suppose that translating by $`\mathcal{l} b`, of degree $`< n`, moves the values of
+{lean}`f` by $`b`. Then every fibre of {lean}`f` has $`q^{n - m}` elements, so a sum over the monic
+polynomials of a function of {lean}`f` is $`q^{n - m}` times the sum over {lean}`β`. -/
 theorem sum_comp_monic_natDegree_eq_smul_sum {β M : Type*} [Fintype β] [AddCommGroup β]
     [AddCommMonoid M] {n m : ℕ} (hm : Fintype.card β = Fintype.card R ^ m)
     (hmn : m ≤ n) (f : R[X] → β) (ℓ : β → R[X]) (hℓ : ∀ b, (ℓ b).degree < n)
@@ -267,9 +273,9 @@ end Ring
 
 variable {R : Type*} [CommRing R] [Nontrivial R] [Fintype R]
 
-/-- **Equidistribution of the value at a point.** For `n ≥ 1`, as `g` runs over the `q ^ n` monic
-polynomials of degree `n` over a finite commutative ring with `q` elements, the value `g(x)` takes
-every value exactly `q ^ (n - 1)` times. -/
+/-- *Equidistribution of the value at a point.* For $`n \ge 1`, as $`g` runs over the $`q^n` monic
+polynomials of degree {lean}`n` over a finite commutative ring with $`q` elements, the value $`g(x)`
+takes every value exactly $`q^{n - 1}` times. -/
 theorem sum_comp_eval_monic_natDegree_eq_smul_sum {M : Type*} [AddCommMonoid M] {n : ℕ}
     (hn : 1 ≤ n) (x : R) (φ : R → M) :
     ∑ g ∈ (finite_setOf_monic_natDegree_eq R n).toFinset, φ (g.eval x) =
@@ -277,9 +283,9 @@ theorem sum_comp_eval_monic_natDegree_eq_smul_sum {M : Type*} [AddCommMonoid M] 
   exact sum_comp_monic_natDegree_eq_smul_sum (pow_one _).symm hn _ C
     (fun b ↦ degree_C_le.trans_lt (by exact_mod_cast hn)) (fun b g ↦ by simp) (by simp) φ
 
-/-- **Monic polynomials avoiding a value.** For `n ≥ 1`, the value `g(x)` of a monic polynomial
-`g` of degree `n` over a finite commutative ring with `q` elements differs from a given `w` for
-`q ^ n - q ^ (n - 1)` of the `q ^ n` polynomials. -/
+/-- *Monic polynomials avoiding a value.* For $`n \ge 1`, the value $`g(x)` of a monic polynomial
+$`g` of degree {lean}`n` over a finite commutative ring with $`q` elements differs from a given
+{lean}`w` for $`q^n - q^{n - 1}` of the $`q^n` polynomials. -/
 theorem ncard_monic_eval_ne {n : ℕ} (hn : 1 ≤ n) (x w : R) :
     {g : R[X] | g.Monic ∧ g.natDegree = n ∧ g.eval x ≠ w}.ncard =
       Fintype.card R ^ n - Fintype.card R ^ (n - 1) := by
@@ -293,8 +299,8 @@ theorem ncard_monic_eval_ne {n : ℕ} (hn : 1 ≤ n) (x w : R) :
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
   simp [sum_ite, filter_ne', card_univ, pow_succ, Nat.mul_sub_one]
 
-/-- **The values of a monic linear polynomial at two points.** A monic polynomial `g` of degree `1`
-satisfies `g(y) = g(x) + (y - x)`, and its value at `x` runs once through `R`. -/
+/-- *The values of a monic linear polynomial at two points.* A monic polynomial $`g` of degree $`1`
+satisfies $`g(y) = g(x) + (y - x)`, and its value at {lean}`x` runs once through {lean}`R`. -/
 theorem sum_comp_eval_eval_monic_natDegree_one {M : Type*} [AddCommMonoid M] (x y : R)
     (φ : R → R → M) :
     ∑ g ∈ (finite_setOf_monic_natDegree_eq R 1).toFinset, φ (g.eval x) (g.eval y) =
@@ -308,9 +314,9 @@ theorem sum_comp_eval_eval_monic_natDegree_one {M : Type*} [AddCommMonoid M] (x 
   simp only [eval_add, eval_X, eval_C]
   ring
 
-/-- **Equidistribution of the values at two points.** For `n ≥ 2` and `x, y` with `y - x` a unit,
-as `g` runs over the `q ^ n` monic polynomials of degree `n` over a finite commutative ring with
-`q` elements, the pair `(g(x), g(y))` takes every value exactly `q ^ (n - 2)` times. -/
+/-- *Equidistribution of the values at two points.* For $`n \ge 2` and $`x, y` with $`y - x` a unit,
+as $`g` runs over the $`q^n` monic polynomials of degree {lean}`n` over a finite commutative ring
+with $`q` elements, the pair $`(g(x), g(y))` takes every value exactly $`q^{n - 2}` times. -/
 theorem sum_comp_eval_eval_monic_natDegree_eq_smul_sum {M : Type*} [AddCommMonoid M] {n : ℕ}
     (hn : 2 ≤ n) {x y : R} (hxy : IsUnit (y - x)) (φ : R → R → M) :
     ∑ g ∈ (finite_setOf_monic_natDegree_eq R n).toFinset, φ (g.eval x) (g.eval y) =

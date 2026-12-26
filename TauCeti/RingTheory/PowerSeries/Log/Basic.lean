@@ -9,86 +9,97 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 public import Mathlib.RingTheory.PowerSeries.Log
 public import TauCeti.RingTheory.PowerSeries.Exp.Subst
 public import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal logarithms of power series
 
-For a power series `f` with constant coefficient one, Mathlib's `PowerSeries.logOf f` is the
-formal expansion of `log f`. This file defines its formal derivative and records the
+For a power series $`f` with constant coefficient one, Mathlib's {name}`PowerSeries.logOf` $`f` is
+the formal expansion of $`\log f`. This file defines its formal derivative and records the
 characteristic identity
 
-`logDeriv f * f = derivative f`.
+$`\operatorname{logDeriv}(f) \cdot f = \operatorname{derivative}(f)`.
 
-Thus over a field it is the usual quotient `f' / f`. The multiplicative identity is more general:
+Thus over a field it is the usual quotient $`f' / f`. The multiplicative identity is more general:
 it needs only a commutative ring over the rationals, because the constant coefficient one makes
-`f - 1` a valid substitution into the logarithm series.
+$`f - 1` a valid substitution into the logarithm series.
 
-The file also truncates Mathlib's formal identity `(log A).subst (exp A - 1) = X` to polynomials:
-composing the truncations of the two series gives `X` below both truncation degrees. Evaluating
-these polynomial identities is how the identity `log (exp x) = x` is proved at points where the
-two series converge, for instance on the deep ideals of a `p`-adic field.
+The file also truncates Mathlib's formal identity $`\log(\exp - 1) = X` over $`A` to polynomials:
+composing the truncations of the two series gives $`X` below both truncation degrees. Evaluating
+these polynomial identities is how the identity $`\log(\exp x) = x` is proved at points where the
+two series converge, for instance on the deep ideals of a $`p`-adic field.
 
-Finally, the file shows that `logOf` and substitution into `exp` are inverse bijections between
-power series with constant coefficient one and power series without constant term, and that
-`logOf` turns products into sums. It commutes with changes of coefficients, so it respects
-congruences of coefficients modulo an ideal; for a ring of power series in a second variable `q`,
-this says that the `qᵐ`-coefficients of `log f` only depend on those of `f` up to `qᵐ`.
-A logarithm of the form `∑ sₙ Xⁿ / n` is recognized from the logarithmic derivative
-`∑ sₙ₊₁ Xⁿ`. This computes the logarithms of `1 - c X` and of
-`1 - a X + q X²`, the latter through the sequence `t` with `t₀ = 2`, `t₁ = a` and
-`tₙ₊₂ = a tₙ₊₁ - q tₙ`, without factoring the quadratic. Exponentiating gives rationality of
-`exp (∑ (1 + qⁿ - tₙ) Xⁿ / n)`: this is the shape of the zeta function of an elliptic curve over a
-finite field with `q` elements whose point counts are `1 + qⁿ - tₙ`.
+Finally, the file shows that {name (full := PowerSeries.logOf)}`logOf` and substitution into $`\exp`
+are inverse bijections between power series with constant coefficient one and power series without
+constant term, and that {name (full := PowerSeries.logOf)}`logOf` turns products into sums. It
+commutes with changes of coefficients, so it respects congruences of coefficients modulo an ideal;
+for a ring of power series in a second variable $`q`, this says that the $`q^m`-coefficients of
+$`\log f` only depend on those of $`f` up to $`q^m`. A logarithm of the form $`\sum s_n X^n / n` is
+recognized from the logarithmic derivative $`\sum s_{n+1} X^n`. This computes the logarithms of
+$`1 - c X` and of $`1 - a X + q X^2`, the latter through the sequence $`t` with $`t_0 = 2`,
+$`t_1 = a` and $`t_{n+2} = a t_{n+1} - q t_n`, without factoring the quadratic. Exponentiating gives
+rationality of $`\exp\left(\sum (1 + q^n - t_n) X^n / n\right)`: this is the shape of the zeta
+function of an elliptic curve over a finite field with $`q` elements whose point counts are
+$`1 + q^n - t_n`.
 
 ## Main definitions
 
-* `PowerSeries.logDeriv`: the formal derivative of `PowerSeries.logOf`.
+* {forward}`PowerSeries.logDeriv`: the formal derivative of {name}`PowerSeries.logOf`.
 
 ## Main results
 
-* `PowerSeries.coeff_logDeriv`: the coefficient formula for the formal logarithmic derivative.
-* `PowerSeries.logDeriv_mul`: the product identity characterizing the logarithmic derivative.
-* `PowerSeries.derivative_logOf_mk_one_mul_one_sub_X`: `(log (1 / (1 - X)))' (1 - X) = 1`,
-  where `mk 1 = ∑ Xⁿ` is the series `1 / (1 - X)`.
-* `PowerSeries.logDeriv_eq_derivative_mul_inv`: the quotient form over a field.
-* `PowerSeries.coeff_trunc_log_comp_trunc_exp_sub_one`: the identity `log (exp X) = X`, truncated
-  to polynomials: the composite of the truncations of the two series agrees with `X` below both
-  truncation degrees.
-* `PowerSeries.coeff_exp_sub_one_of_ne_zero`, `PowerSeries.coeff_log_eq_neg_one_pow_div`: over a
-  field, the coefficients `1 / n!` of `exp - 1` and `(-1) ^ (n + 1) / n` of the logarithm series.
-* `PowerSeries.coeff_exp_sub_one_mul_pow`: over a field, the `n`-th term `xⁿ / n!` of `exp - 1`
-  at `x`, which vanishes in degree zero.
-* `PowerSeries.subst_exp_logOf` and `PowerSeries.logOf_subst_exp`: `exp (log f) = f` and
-  `log (exp g) = g`.
-* `PowerSeries.logDeriv_subst_exp`: the logarithmic derivative of `exp g` is `g'`.
-* `PowerSeries.subst_exp_inj`: substitution into `exp` is injective on series without constant
-  term.
-* `PowerSeries.logOf_mul`: `log (f g) = log f + log g`.
-* `PowerSeries.logOf_pow`: `log (f ^ n) = n log f`.
-* `PowerSeries.logOf_rescale`, `PowerSeries.logOf_expand`, `PowerSeries.logOf_subst`: `log`
-  commutes with rescaling, expansion and substitution of a series without constant term.
-* `PowerSeries.map_logOf`, `PowerSeries.map_subst_exp`: the formal logarithm and substitution
-  into `exp` commute with ring homomorphisms between `ℚ`-algebras.
-* `PowerSeries.coeff_logOf_sub_mem`: if two series with constant coefficient one are congruent
-  modulo an ideal, coefficient by coefficient, so are their logarithms.
-* `PowerSeries.logOf_eq_mk_iff`: `log f = ∑ sₙ Xⁿ / n` exactly when `(∑ sₙ₊₁ Xⁿ) f = f'`.
-* `PowerSeries.derivative_subst_exp_mk_inv_smul` and
-  `PowerSeries.X_mul_derivative_subst_exp_mk_inv_smul`: the differential equations of
-  `exp (∑ sₙ Xⁿ / n)` for an arbitrary sequence `s`.
-* `PowerSeries.succ_mul_coeff_subst_exp_mk_inv_smul`,
-  `PowerSeries.coeff_one_subst_exp_mk_inv_smul` and
-  `PowerSeries.coeff_two_subst_exp_mk_inv_smul`: its coefficient recurrence and first two
+* {forward}`PowerSeries.coeff_logDeriv`: the coefficient formula for the formal logarithmic
+  derivative.
+* {forward}`PowerSeries.logDeriv_mul`: the product identity characterizing the logarithmic
+  derivative.
+* {forward}`PowerSeries.derivative_logOf_mk_one_mul_one_sub_X`:
+  $`(\log (1 / (1 - X)))' (1 - X) = 1`, where $`\operatorname{mk}(1) = \sum X^n` is the series
+  $`1 / (1 - X)`.
+* {forward}`PowerSeries.logDeriv_eq_derivative_mul_inv`: the quotient form over a field.
+* {forward}`PowerSeries.coeff_trunc_log_comp_trunc_exp_sub_one`: the identity $`\log(\exp X) = X`,
+  truncated to polynomials: the composite of the truncations of the two series agrees with $`X`
+  below both truncation degrees.
+* {forward}`PowerSeries.coeff_exp_sub_one_of_ne_zero`,
+  {forward}`PowerSeries.coeff_log_eq_neg_one_pow_div`: over a field, the coefficients $`1 / n!` of
+  $`\exp - 1` and $`(-1)^{n + 1} / n` of the logarithm series.
+* {forward}`PowerSeries.coeff_exp_sub_one_mul_pow`: over a field, the $`n`-th term $`x^n / n!` of
+  $`\exp - 1` at $`x`, which vanishes in degree zero.
+* {forward}`PowerSeries.subst_exp_logOf` and {forward}`PowerSeries.logOf_subst_exp`:
+  $`\exp(\log f) = f` and $`\log(\exp g) = g`.
+* {forward}`PowerSeries.logDeriv_subst_exp`: the logarithmic derivative of $`\exp g` is $`g'`.
+* {forward}`PowerSeries.subst_exp_inj`: substitution into $`\exp` is injective on series without
+  constant term.
+* {forward}`PowerSeries.logOf_mul`: $`\log(f(g)) = \log f + \log g`.
+* {forward}`PowerSeries.logOf_pow`: $`\log (f^n) = n \log f`.
+* {forward}`PowerSeries.logOf_rescale`, {forward}`PowerSeries.logOf_expand`,
+  {forward}`PowerSeries.logOf_subst`: $`\log` commutes with rescaling, expansion and substitution of
+  a series without constant term.
+* {forward}`PowerSeries.map_logOf`, {forward}`PowerSeries.map_subst_exp`: the formal logarithm and
+  substitution into $`\exp` commute with ring homomorphisms between $`\mathbb{Q}`-algebras.
+* {forward}`PowerSeries.coeff_logOf_sub_mem`: if two series with constant coefficient one are
+  congruent modulo an ideal, coefficient by coefficient, so are their logarithms.
+* {forward}`PowerSeries.logOf_eq_mk_iff`: $`\log f = \sum s_n X^n / n` exactly when
+  $`\left(\sum s_{n+1} X^n\right) f = f'`.
+* {forward}`PowerSeries.derivative_subst_exp_mk_inv_smul` and
+  {forward}`PowerSeries.X_mul_derivative_subst_exp_mk_inv_smul`: the differential equations of
+  $`\exp\left(\sum s_n X^n / n\right)` for an arbitrary sequence $`s`.
+* {forward}`PowerSeries.succ_mul_coeff_subst_exp_mk_inv_smul`,
+  {forward}`PowerSeries.coeff_one_subst_exp_mk_inv_smul` and
+  {forward}`PowerSeries.coeff_two_subst_exp_mk_inv_smul`: its coefficient recurrence and first two
   coefficients.
-* `PowerSeries.logOf_one_sub_C_mul_X`, `PowerSeries.logOf_one_sub_C_mul_X_pow`, and
-  `PowerSeries.logOf_one_sub_C_mul_X_add_C_mul_X_sq`: the logarithms of `1 - c X`, `1 - c X ^ j`,
-  and `1 - a X + q X²`.
-* `PowerSeries.subst_exp_mul_one_sub_C_mul_X`: `exp (∑ cⁿ Xⁿ / n) (1 - c X) = 1`.
-* `PowerSeries.subst_exp_mul_one_sub_X_mul_one_sub_C_mul_X`:
-  `exp (∑ (1 + qⁿ - tₙ) Xⁿ / n) (1 - X) (1 - q X) = 1 - a X + q X²`.
+* {forward}`PowerSeries.logOf_one_sub_C_mul_X`, {forward}`PowerSeries.logOf_one_sub_C_mul_X_pow`,
+  and {forward}`PowerSeries.logOf_one_sub_C_mul_X_add_C_mul_X_sq`: the logarithms of $`1 - c X`,
+  $`1 - c X^j`, and $`1 - a X + q X^2`.
+* {forward}`PowerSeries.subst_exp_mul_one_sub_C_mul_X`:
+  $`\exp\left(\sum c^n X^n / n\right) (1 - c X) = 1`.
+* {forward}`PowerSeries.subst_exp_mul_one_sub_X_mul_one_sub_C_mul_X`:
+  $`\exp\left(\sum (1 + q^n - t_n) X^n / n\right) (1 - X) (1 - q X) = 1 - a X + q X^2`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], V.2.
 -/
 
 public section
@@ -97,9 +108,9 @@ namespace PowerSeries
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- The **formal logarithmic derivative** of a power series: the derivative of
-`PowerSeries.logOf f`. When `f` has constant coefficient one, this is characterized by
-`PowerSeries.logDeriv_mul`. -/
+/-- The *formal logarithmic derivative* of a power series: the derivative of
+{lean}`PowerSeries.logOf f`. When {lean}`f` has constant coefficient one, this is characterized by
+{forward}`PowerSeries.logDeriv_mul`. -/
 noncomputable def logDeriv (f : A⟦X⟧) : A⟦X⟧ :=
   d⁄dX (logOf f)
 
@@ -115,7 +126,7 @@ theorem coeff_logDeriv (f : A⟦X⟧) (n : ℕ) :
   rw [logDeriv, coeff_derivative]
 
 /-- The formal logarithmic derivative of a power series with constant coefficient one satisfies
-`(log f)' * f = f'`. -/
+$`(\log f)' \cdot f = f'`. -/
 theorem logDeriv_mul (f : A⟦X⟧) (hf : constantCoeff f = 1) :
     logDeriv f * f = d⁄dX f := by
   have hsub : HasSubst (f - 1) := HasSubst.sub_one hf
@@ -124,8 +135,8 @@ theorem logDeriv_mul (f : A⟦X⟧) (hf : constantCoeff f = 1) :
   rw [logDeriv, logOf_eq, derivative_subst hsub, map_sub, derivative_one, sub_zero, mul_right_comm,
     hlog, one_mul]
 
-/-- The derivative of `log (1 / (1 - X))`, the logarithm of the geometric series `mk 1 = ∑ Xⁿ`,
-is the inverse of `1 - X`. -/
+/-- The derivative of $`\log (1 / (1 - X))`, the logarithm of the geometric series
+$`\operatorname{mk}(1) = \sum X^n`, is the inverse of $`1 - X`. -/
 theorem derivative_logOf_mk_one_mul_one_sub_X :
     d⁄dX (logOf (mk 1 : A⟦X⟧)) * (1 - X) = 1 := by
   have hlog := logDeriv_mul (mk 1 : A⟦X⟧) (by simp)
@@ -138,7 +149,7 @@ theorem derivative_logOf_mk_one_mul_one_sub_X :
     (1 - X) ^ 2 * hlog + (1 - X) * hder
 
 /-- Over a field, the formal logarithmic derivative of a power series with constant coefficient
-one is the quotient `f' / f`. -/
+one is the quotient $`f' / f`. -/
 theorem logDeriv_eq_derivative_mul_inv {k : Type*} [Field k] [Algebra ℚ k]
     (f : k⟦X⟧) (hf : constantCoeff f = 1) :
     logDeriv f = d⁄dX f * f⁻¹ := by
@@ -146,31 +157,31 @@ theorem logDeriv_eq_derivative_mul_inv {k : Type*} [Field k] [Algebra ℚ k]
   apply hunit.mul_right_cancel
   rw [logDeriv_mul f hf, mul_assoc, f.inv_mul_cancel (by simp [hf]), mul_one]
 
-/-- Below degrees `M` and `N`, composing the truncation of the logarithm series below degree `M`
-after the truncation of `exp - 1` below degree `N` gives `X`: this is the truncated form of
-`PowerSeries.subst_log_exp_sub_one`. It is what evaluates the identity `log (exp x) = x` at a
-point where the two series converge. -/
+/-- Below degrees {lean}`M` and {lean}`N`, composing the truncation of the logarithm series below
+degree {lean}`M` after the truncation of $`\exp - 1` below degree {lean}`N` gives {name}`X`: this is
+the truncated form of {name}`PowerSeries.subst_log_exp_sub_one`. It is what evaluates the identity
+$`\log(\exp x) = x` at a point where the two series converge. -/
 theorem coeff_trunc_log_comp_trunc_exp_sub_one {M N k : ℕ} (hM : k < M) (hN : k < N) :
     ((trunc M (log A)).comp (trunc N (exp A - 1))).coeff k =
       (Polynomial.X : Polynomial A).coeff k := by
   rw [coeff_trunc_comp_trunc _ (by simp) hM hN, subst_log_exp_sub_one, Polynomial.coeff_X,
     coeff_X]
 
-/-- Over a field, the coefficient of `exp - 1` in degree `n ≠ 0` is `1 / n!`. -/
+/-- Over a field, the coefficient of $`\exp - 1` in degree $`n \ne 0` is $`1 / n!`. -/
 theorem coeff_exp_sub_one_of_ne_zero {k : Type*} [Field k] [Algebra ℚ k] {n : ℕ} (hn : n ≠ 0) :
     coeff n (exp k - 1) = (n.factorial : k)⁻¹ := by
   simp [coeff_exp, coeff_one, hn]
 
-/-- Over a field, the `n`-th term of the series `exp - 1` at `x` is `x ^ n / n!`, except in degree
-zero, where it vanishes. -/
+/-- Over a field, the {lean}`n`-th term of the series $`\exp - 1` at {lean}`x` is $`x^n / n!`,
+except in degree zero, where it vanishes. -/
 theorem coeff_exp_sub_one_mul_pow {k : Type*} [Field k] [Algebra ℚ k] (n : ℕ) (x : k) :
     coeff n (exp k - 1) * x ^ n = if n = 0 then 0 else x ^ n / (n.factorial : k) := by
   split_ifs with hn
   · simp [hn]
   · simp [coeff_exp_sub_one_of_ne_zero hn, div_eq_inv_mul]
 
-/-- Over a field, the coefficient of the logarithm series in degree `n` is `(-1) ^ (n + 1) / n`;
-in degree zero both sides vanish. -/
+/-- Over a field, the coefficient of the logarithm series in degree {lean}`n` is
+$`(-1)^{n + 1} / n`; in degree zero both sides vanish. -/
 theorem coeff_log_eq_neg_one_pow_div {k : Type*} [Field k] [Algebra ℚ k] (n : ℕ) :
     coeff n (log k) = (-1) ^ (n + 1) / (n : k) := by
   rw [coeff_log]
@@ -180,9 +191,10 @@ theorem coeff_log_eq_neg_one_pow_div {k : Type*} [Field k] [Algebra ℚ k] (n : 
 
 /-! ## Logarithm and exponential as inverse operations -/
 
-/-- The derivative of `∑ sₙ Xⁿ / n` is `∑ sₙ₊₁ Xⁿ`. The constant term `s₀` plays no role. The
-coefficients `sₙ` lie in any algebra `S` over the `ℚ`-algebra `A`, which need not itself carry a
-`ℚ`-module structure; the scalar `1 / n` acts through its image in `A`. -/
+/-- The derivative of $`\sum s_n X^n / n` is $`\sum s_{n+1} X^n`. The constant term $`s_0` plays no
+role. The coefficients $`s_n` lie in any algebra {lean}`S` over the $`\mathbb{Q}`-algebra {lean}`A`,
+which need not itself carry a $`\mathbb{Q}`-module structure; the scalar $`1 / n` acts through its
+image in {lean}`A`. -/
 theorem derivative_mk_inv_smul {S : Type*} [CommRing S] [Algebra A S] (s : ℕ → S) :
     d⁄dX (mk fun n ↦ algebraMap ℚ A (n : ℚ)⁻¹ • s n) = mk fun n ↦ s (n + 1) := by
   ext n
@@ -194,8 +206,9 @@ theorem derivative_mk_inv_smul {S : Type*} [CommRing S] [Algebra A S] (s : ℕ �
   -- Express the factor `n + 1` as a scalar of `A`, next to `(n + 1)⁻¹`.
   rw [← nsmul_eq_mul', ← Nat.cast_smul_eq_nsmul A, smul_smul, hn, one_smul]
 
-/-- A power series with constant coefficient one has logarithm `∑ sₙ Xⁿ / n` exactly when
-`∑ sₙ₊₁ Xⁿ` is its logarithmic derivative, that is, when `(∑ sₙ₊₁ Xⁿ) * f = f'`. -/
+/-- A power series with constant coefficient one has logarithm $`\sum s_n X^n / n` exactly when
+$`\sum s_{n+1} X^n` is its logarithmic derivative, that is, when
+$`\left(\sum s_{n+1} X^n\right) \cdot f = f'`. -/
 theorem logOf_eq_mk_iff {f : A⟦X⟧} (hf : constantCoeff f = 1) (s : ℕ → A) :
     logOf f = (mk fun n ↦ (n : ℚ)⁻¹ • s n) ↔ (mk fun n ↦ s (n + 1)) * f = d⁄dX f := by
   have : HasUniqueDiv A := .of_module_rat A
@@ -209,8 +222,8 @@ theorem logOf_eq_mk_iff {f : A⟦X⟧} (hf : constantCoeff f = 1) (s : ℕ → A
     exact (hunit.mul_right_cancel h).symm
   · simp [constantCoeff_logOf hf]
 
-/-- The formal exponential undoes the formal logarithm: `exp (log f) = f` when `f` has constant
-coefficient one. -/
+/-- The formal exponential undoes the formal logarithm: $`\exp(\log f) = f` when {lean}`f` has
+constant coefficient one. -/
 @[simp]
 theorem subst_exp_logOf {f : A⟦X⟧} (hf : constantCoeff f = 1) :
     (exp A).subst (logOf f) = f := by
@@ -218,8 +231,8 @@ theorem subst_exp_logOf {f : A⟦X⟧} (hf : constantCoeff f = 1) :
   rw [logOf_eq, ← subst_comp_subst_apply HasSubst.log hsub, subst_exp_log, subst_add hsub,
     subst_X hsub, subst_one, add_sub_cancel]
 
-/-- The formal logarithm undoes the formal exponential: `log (exp g) = g` when `g` has no constant
-term. -/
+/-- The formal logarithm undoes the formal exponential: $`\log(\exp g) = g` when {lean}`g` has no
+constant term. -/
 @[simp]
 theorem logOf_subst_exp {g : A⟦X⟧} (hg : constantCoeff g = 0) :
     logOf ((exp A).subst g) = g := by
@@ -229,8 +242,8 @@ theorem logOf_subst_exp {g : A⟦X⟧} (hg : constantCoeff g = 0) :
   rw [logOf_eq, hsub_one, ← subst_comp_subst_apply HasSubst.exp_sub_one hsub,
     subst_log_exp_sub_one, subst_X hsub]
 
-/-- For any sequence `s`, the series `E = exp (∑ sₙ Xⁿ / n)` satisfies
-`E' = (∑ sₙ₊₁ Xⁿ) * E`. The value `s₀` does not contribute. -/
+/-- For any sequence {lean}`s`, the series $`E = \exp\left(\sum s_n X^n / n\right)` satisfies
+$`E' = \left(\sum s_{n+1} X^n\right) \cdot E`. The value $`s_0` does not contribute. -/
 theorem derivative_subst_exp_mk_inv_smul (s : ℕ → A) :
     d⁄dX ((exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • s n)) =
       (mk fun n ↦ s (n + 1)) * (exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • s n) := by
@@ -238,8 +251,8 @@ theorem derivative_subst_exp_mk_inv_smul (s : ℕ → A) :
   exact (logOf_eq_mk_iff (constantCoeff_subst_exp (by simp)) s).mp
     (logOf_subst_exp (by simp))
 
-/-- Multiplying the differential equation of `exp (∑ sₙ Xⁿ / n)` by `X` expresses it
-using the positive-degree terms of the unshifted sequence. -/
+/-- Multiplying the differential equation of $`\exp\left(\sum s_n X^n / n\right)` by {name}`X`
+expresses it using the positive-degree terms of the unshifted sequence. -/
 theorem X_mul_derivative_subst_exp_mk_inv_smul (s : ℕ → A) :
     X * d⁄dX ((exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • s n)) =
       (exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • s n) *
@@ -248,8 +261,8 @@ theorem X_mul_derivative_subst_exp_mk_inv_smul (s : ℕ → A) :
     simpa using (eq_X_mul_shift_add_const (mk fun n ↦ if n = 0 then 0 else s n)).symm
   rw [derivative_subst_exp_mk_inv_smul, ← mul_assoc, h, mul_comm]
 
-/-- The coefficients of `E = exp (∑ sₙ Xⁿ / n)` satisfy
-`(n + 1) * [X^(n + 1)] E = ∑_{j = 0}^n s (j + 1) * [X^(n - j)] E`. -/
+/-- The coefficients of $`E = \exp\left(\sum s_n X^n / n\right)` satisfy
+$`(n + 1) \cdot [X^{n + 1}] E = \sum_{j = 0}^n s(j + 1) \cdot [X^{n - j}] E`. -/
 theorem succ_mul_coeff_subst_exp_mk_inv_smul (s : ℕ → A) (n : ℕ) :
     (n + 1 : A) * coeff (n + 1) ((exp A).subst (mk fun m ↦ (m : ℚ)⁻¹ • s m)) =
       ∑ j ∈ Finset.range (n + 1), s (j + 1) *
@@ -258,14 +271,14 @@ theorem succ_mul_coeff_subst_exp_mk_inv_smul (s : ℕ → A) (n : ℕ) :
   rw [coeff_derivative, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at h
   simpa only [coeff_mk, mul_comm] using h
 
-/-- The linear coefficient of `exp (∑ sₙ Xⁿ / n)` is `s₁`. -/
+/-- The linear coefficient of $`\exp\left(\sum s_n X^n / n\right)` is $`s_1`. -/
 @[simp]
 theorem coeff_one_subst_exp_mk_inv_smul (s : ℕ → A) :
     coeff 1 ((exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • s n)) = s 1 := by
   simpa using succ_mul_coeff_subst_exp_mk_inv_smul s 0
 
-/-- The quadratic coefficient of `exp (∑ sₙ Xⁿ / n)` is `(s₁² + s₂) / 2`,
-with division expressed as a rational scalar action over any commutative `ℚ`-algebra. -/
+/-- The quadratic coefficient of $`\exp\left(\sum s_n X^n / n\right)` is $`(s_1^2 + s_2) / 2`,
+with division expressed as a rational scalar action over any commutative $`\mathbb{Q}`-algebra. -/
 @[simp]
 theorem coeff_two_subst_exp_mk_inv_smul (s : ℕ → A) :
     coeff 2 ((exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • s n)) =
@@ -278,7 +291,7 @@ theorem coeff_two_subst_exp_mk_inv_smul (s : ℕ → A) :
       congr 1
       simpa [Finset.sum_range_succ, two_smul, add_mul, pow_two] using h
 
-/-- The logarithmic derivative of `exp g` is `g'` when `g` has no constant term. -/
+/-- The logarithmic derivative of $`\exp g` is $`g'` when {lean}`g` has no constant term. -/
 @[simp]
 theorem logDeriv_subst_exp {g : A⟦X⟧} (hg : constantCoeff g = 0) :
     logDeriv ((exp A).subst g) = d⁄dX g := by
@@ -295,8 +308,8 @@ theorem subst_exp_inj {f g : A⟦X⟧} (hf : constantCoeff f = 0) (hg : constant
     (exp A).subst f = (exp A).subst g ↔ f = g :=
   ⟨fun h ↦ by rw [← logOf_subst_exp hf, h, logOf_subst_exp hg], fun h ↦ h ▸ rfl⟩
 
-/-- The formal logarithm turns products into sums: `log (f g) = log f + log g` when `f` and `g`
-have constant coefficient one. -/
+/-- The formal logarithm turns products into sums: $`\log(f(g)) = \log f + \log g` when {lean}`f`
+and {lean}`g` have constant coefficient one. -/
 theorem logOf_mul {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
     logOf (f * g) = logOf f + logOf g := by
   have : HasUniqueDiv A := .of_module_rat A
@@ -311,7 +324,7 @@ theorem logOf_mul {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoef
   · rw [map_add, constantCoeff_logOf hf, constantCoeff_logOf hg, constantCoeff_logOf hfg,
       add_zero]
 
-/-- The formal logarithm of `1` is `0`. -/
+/-- The formal logarithm of $`1` is $`0`. -/
 @[simp]
 theorem logOf_one : logOf (1 : A⟦X⟧) = 0 := by
   have h := logOf_mul (A := A) (f := 1) (g := 1) (by simp) (by simp)
@@ -332,7 +345,7 @@ theorem logOf_prod {ι : Type*} {s : Finset ι} {f : ι → A⟦X⟧}
         (by rw [map_prod]; exact Finset.prod_eq_one hs),
       ih hs]
 
-/-- The formal logarithm turns powers into multiples: `log (f ^ n) = n log f` when `f` has
+/-- The formal logarithm turns powers into multiples: $`\log (f^n) = n \log f` when {lean}`f` has
 constant coefficient one. -/
 theorem logOf_pow {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) :
     logOf (f ^ n) = n • logOf f := by
@@ -355,15 +368,16 @@ theorem logOf_expand (p : ℕ) (hp : p ≠ 0) {f : A⟦X⟧} (hf : constantCoeff
   rw [logOf_eq, logOf_eq, ← (by rw [map_sub, map_one] : expand p hp (f - 1) = expand p hp f - 1)]
   exact (PowerSeries.expand_subst p hp hsub (log A)).symm
 
-/-- The formal logarithm commutes with substitution of a substitutable series `g` (for instance
-one without constant term): `log (f (g)) = (log f) (g)` when `f` has constant coefficient one. -/
+/-- The formal logarithm commutes with substitution of a substitutable series {lean}`g` (for
+instance one without constant term): $`\log(f(g)) = (\log f)(g)` when {lean}`f` has constant
+coefficient one. -/
 theorem logOf_subst {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : HasSubst g) :
     logOf (f.subst g) = (logOf f).subst g := by
   rw [logOf_eq, logOf_eq, subst_comp_subst_apply (HasSubst.sub_one hf) hg, subst_sub hg,
     subst_one]
 
-/-- The formal logarithm commutes with ring homomorphisms between `ℚ`-algebras, on power series
-with constant coefficient one. -/
+/-- The formal logarithm commutes with ring homomorphisms between $`\mathbb{Q}`-algebras, on power
+series with constant coefficient one. -/
 theorem map_logOf {B : Type*} [CommRing B] [Algebra ℚ B] (φ : A →+* B) {f : A⟦X⟧}
     (hf : constantCoeff f = 1) : map φ (logOf f) = logOf (map φ f) := by
   have hsub : HasSubst (f - 1) := HasSubst.of_constantCoeff_zero' (by simp [hf])
@@ -371,15 +385,15 @@ theorem map_logOf {B : Type*} [CommRing B] [Algebra ℚ B] (φ : A →+* B) {f :
     map_subst hsub _
   rw [logOf_eq, logOf_eq, h, map_log, map_sub, map_one]
 
-/-- Coefficientwise ring homomorphisms commute with substituting into `PowerSeries.exp`. -/
+/-- Coefficientwise ring homomorphisms commute with substituting into {name}`PowerSeries.exp`. -/
 theorem map_subst_exp {B : Type*} [CommRing B] [Algebra ℚ B] (φ : A →+* B) {a : A⟦X⟧}
     (ha : HasSubst a) :
     map φ ((exp A).subst a) = (exp B).subst (map φ a) := by
   have h : map φ ((exp A).subst a) = (map φ (exp A)).subst (map φ a) := map_subst ha _
   rw [h, map_exp]
 
-/-- **The formal logarithm respects congruences of coefficients.** If the coefficients of two
-power series with constant coefficient one are congruent modulo an ideal `I`, then so are the
+/-- *The formal logarithm respects congruences of coefficients.* If the coefficients of two
+power series with constant coefficient one are congruent modulo an ideal {lean}`I`, then so are the
 coefficients of their logarithms. -/
 theorem coeff_logOf_sub_mem {I : Ideal A} {f g : A⟦X⟧} (hf : constantCoeff f = 1)
     (hg : constantCoeff g = 1) (h : ∀ n, coeff n f - coeff n g ∈ I) (n : ℕ) :
@@ -393,21 +407,23 @@ theorem coeff_logOf_sub_mem {I : Ideal A} {f g : A⟦X⟧} (hf : constantCoeff f
 
 /-! ## Logarithms of linear and quadratic polynomials -/
 
-/-- The logarithm of `1 - c X` is `-∑ cⁿ Xⁿ / n`. -/
+/-- The logarithm of $`1 - c X` is $`-\sum c^n X^n / n`. -/
 theorem logOf_one_sub_C_mul_X (c : A) :
     logOf (1 - C c * X) = mk fun n ↦ (n : ℚ)⁻¹ • -c ^ n := by
   rw [logOf_eq_mk_iff (by simp), mul_sub, mul_one, mul_comm _ (C c * X), mul_assoc]
   ext (_ | n) <;> simp [coeff_succ_X_mul, pow_succ, mul_comm]
 
-/-- The logarithm of `1 - c X ^ j` (`j ≠ 0`) is the `j`-fold expansion of `-∑ cⁿ Xⁿ / n`. -/
+/-- The logarithm of $`1 - c X^j` ($`j \ne 0`) is the {lean}`j`-fold expansion of
+$`-\sum c^n X^n / n`. -/
 theorem logOf_one_sub_C_mul_X_pow (c : A) {j : ℕ} (hj : j ≠ 0) :
     logOf (1 - C c * X ^ j) = expand j hj (mk fun n ↦ (n : ℚ)⁻¹ • -c ^ n) := by
   have hexp : expand j hj (1 - C c * X) = 1 - C c * X ^ j := by simp [expand_C]
   rw [← hexp, logOf_expand j hj (by simp), logOf_one_sub_C_mul_X]
 
-/-- The logarithm of `1 - a X + q X²` is `-∑ tₙ Xⁿ / n`, where `t` is the sequence with `t₀ = 2`,
-`t₁ = a` and `tₙ₊₂ = a tₙ₊₁ - q tₙ`. If `1 - a X + q X²` factors as `(1 - α X)(1 - β X)`, then
-`tₙ = αⁿ + βⁿ`; the recurrence describes the same sequence without such a factorization. -/
+/-- The logarithm of $`1 - a X + q X^2` is $`-\sum t_n X^n / n`, where {lean}`t` is the sequence
+with $`t_0 = 2`, $`t_1 = a` and $`t_{n+2} = a t_{n+1} - q t_n`. If $`1 - a X + q X^2` factors as
+$`(1 - \alpha X)(1 - \beta X)`, then $`t_n = \alpha^n + \beta^n`; the recurrence describes the same
+sequence without such a factorization. -/
 theorem logOf_one_sub_C_mul_X_add_C_mul_X_sq (a q : A) {t : ℕ → A} (h₀ : t 0 = 2) (h₁ : t 1 = a)
     (h : ∀ n, t (n + 2) = a * t (n + 1) - q * t n) :
     logOf (1 - C a * X + C q * X ^ 2) = mk fun n ↦ (n : ℚ)⁻¹ • -t n := by
@@ -420,7 +436,8 @@ theorem logOf_one_sub_C_mul_X_add_C_mul_X_sq (a q : A) {t : ℕ → A} (h₀ : t
 
 /-! ## Exponentials of power sums -/
 
-/-- The formal identity `exp (∑ cⁿ Xⁿ / n) = (1 - c X)⁻¹`, stated without inverses. -/
+/-- The formal identity $`\exp\left(\sum c^n X^n / n\right) = (1 - c X)^{-1}`, stated without
+inverses. -/
 theorem subst_exp_mul_one_sub_C_mul_X (c : A) :
     (exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • c ^ n) * (1 - C c * X) = 1 := by
   have hL : constantCoeff (mk fun n ↦ (n : ℚ)⁻¹ • c ^ n : A⟦X⟧) = 0 := by simp
@@ -429,13 +446,14 @@ theorem subst_exp_mul_one_sub_C_mul_X (c : A) :
   ext n
   simp
 
-/-- **Rationality of an exponential of power sums.** Let `t` satisfy `t₀ = 2`, `t₁ = a` and
-`tₙ₊₂ = a tₙ₊₁ - q tₙ`. Then
-`exp (∑ (1 + qⁿ - tₙ) Xⁿ / n) = (1 - a X + q X²) / ((1 - X) (1 - q X))`, stated without inverses.
+/-- *Rationality of an exponential of power sums.* Let {lean}`t` satisfy $`t_0 = 2`, $`t_1 = a` and
+$`t_{n+2} = a t_{n+1} - q t_n`. Then
+$`\exp\left(\sum (1 + q^n - t_n) X^n / n\right) = (1 - a X + q X^2) / ((1 - X) (1 - q X))`, stated
+without inverses.
 
-Over a finite field with `q` elements, the zeta function of an elliptic curve with Frobenius
-trace `a` has this shape, so this is its rationality once the point counts are expressed through
-the trace recurrence. -/
+Over a finite field with {lean}`q` elements, the zeta function of an elliptic curve with Frobenius
+trace {lean}`a` has this shape, so this is its rationality once the point counts are expressed
+through the trace recurrence. -/
 theorem subst_exp_mul_one_sub_X_mul_one_sub_C_mul_X (a q : A) {t : ℕ → A} (h₀ : t 0 = 2)
     (h₁ : t 1 = a) (h : ∀ n, t (n + 2) = a * t (n + 1) - q * t n) :
     (exp A).subst (mk fun n ↦ (n : ℚ)⁻¹ • (1 + q ^ n - t n)) * ((1 - X) * (1 - C q * X)) =

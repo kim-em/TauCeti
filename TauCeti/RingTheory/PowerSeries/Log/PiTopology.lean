@@ -8,24 +8,31 @@ module
 public import TauCeti.RingTheory.PowerSeries.Log.Basic
 public import TauCeti.RingTheory.PowerSeries.PiTopology
 public import TauCeti.Topology.Algebra.TopologicallyNilpotent.ExpLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of a power series in the coefficientwise topology
 
-Let `R` be a complete, separated, linearly topologized commutative `ℚ`-algebra. With the
-coefficientwise topology, `R⟦X⟧` is again such an algebra, and a power series `f` with constant
-coefficient one has `f - 1` topologically nilpotent. So Mathlib's `NormedSpace.log f`, the sum of
-the series `∑ (-1)ⁿ⁺¹ (f - 1)ⁿ / n` in `R⟦X⟧`, is defined. This file shows that it is the formal
-logarithm `PowerSeries.logOf f` (`PowerSeries.WithPiTopology.log_eq_logOf`).
+Let $`R` be a complete, separated, linearly topologized commutative $`\mathbb{Q}`-algebra. With the
+coefficientwise topology, $`R[[X]]` is again such an algebra, and a power series $`f` with constant
+coefficient one has $`f - 1` topologically nilpotent. So Mathlib's {name}`NormedSpace.log` of $`f`,
+the sum of the series $`\sum_{n} (-1)^{n+1} (f - 1)^n / n` in $`R[[X]]`, is defined. This file shows
+that it is the formal logarithm {name}`PowerSeries.logOf` of $`f`
+({forward}`PowerSeries.WithPiTopology.log_eq_logOf`).
 
-Both have constant coefficient zero, and both have logarithmic derivative `f' / f`: for the
-formal logarithm this is `PowerSeries.logDeriv_mul`, and for `NormedSpace.log` it is
-`IsTopologicallyNilpotent.mul_derivation_log` applied to the formal derivative, which is
-continuous (`PowerSeries.WithPiTopology.continuous_derivative`). Over a `ℚ`-algebra a power series
-is determined by its derivative and its constant coefficient (`PowerSeries.derivative.ext`).
+Both have constant coefficient zero, and both have logarithmic derivative $`f' / f`: for the formal
+logarithm this is {name}`PowerSeries.logDeriv_mul`, and for {name}`NormedSpace.log` it is
+{name}`IsTopologicallyNilpotent.mul_derivation_log` applied to the formal derivative, which is
+continuous ({name}`PowerSeries.WithPiTopology.continuous_derivative`). Over a $`\mathbb{Q}`-algebra
+a power series is determined by its derivative and its constant coefficient
+({name}`PowerSeries.derivative.ext`).
 
-The identity transports formal identities about `logOf`, such as the trace–determinant formula
-`Matrix.logOf_charpolyRev`, to logarithms in power series rings over topological coefficient rings.
+The identity transports formal identities about {name (full := PowerSeries.logOf)}`logOf`, such as
+the trace–determinant formula
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Zeta")}`Matrix.logOf_charpolyRev`, to
+logarithms in power series rings over topological coefficient rings.
 -/
 
 public section
@@ -38,10 +45,10 @@ namespace PowerSeries.WithPiTopology
 variable {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
   [IsLinearTopology R R] [T2Space R] [CompleteSpace R] [Algebra ℚ R]
 
-/-- **The logarithm of a power series is its formal logarithm.** For a power series `f` with
+/-- *The logarithm of a power series is its formal logarithm.* For a power series {lean}`f` with
 constant coefficient one over a complete, separated, linearly topologized commutative
-`ℚ`-algebra, the logarithm `NormedSpace.log f` in the coefficientwise topology is the formal
-logarithm `PowerSeries.logOf f`. -/
+$`\mathbb{Q}`-algebra, the logarithm {lean}`NormedSpace.log f` in the coefficientwise topology is
+the formal logarithm {lean}`PowerSeries.logOf f`. -/
 theorem log_eq_logOf {f : R⟦X⟧} (hf : constantCoeff f = 1) :
     NormedSpace.log f = logOf f := by
   have hu : IsTopologicallyNilpotent (f - 1) :=

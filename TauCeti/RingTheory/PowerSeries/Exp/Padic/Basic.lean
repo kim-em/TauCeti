@@ -14,38 +14,43 @@ import TauCeti.NumberTheory.Padics.Factorial
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative bounds for rescaled p-adic exponential series
 
-Over any normed field extending `ℚ_[p]` isometrically, the coefficients of `exp(xX)` satisfy
+Over any normed field extending $`\mathbb{Q}_p` isometrically, the coefficients of $`\exp(xX)`
+satisfy
 
-`‖[Xⁿ] exp(xX)‖ cⁿ ≤ (p ^ (1 / (p - 1)) * ‖x‖ * c)ⁿ`.
+$`\|[X^n] \exp(xX)\| \cdot c^n \le (p^{1 / (p - 1)} \cdot \|x\| \cdot c)^n`.
 
-This series is restricted at a nonnegative radius `c` if and only if
-`‖x‖ * c < p ^ (-1 / (p - 1))`. Its Gauss norm is `1` on that disc, and the Gauss norm of
-`exp(xX) - 1` is at most `p ^ (1 / (p - 1)) * ‖x‖ * c`. The strict radius condition includes
-the dyadic case: there it reads `‖x‖ * c < 1 / 2`. At the critical radius the weighted
-coefficients in degrees `p ^ k` have constant positive norm, proving failure of restrictedness.
-Both series nevertheless have a Gauss norm, i.e. bounded weighted coefficients, there: the
-exponential has one exactly on the closed disc `‖x‖ * c ≤ p ^ (-1 / (p - 1))`.
+This series is restricted at a nonnegative radius $`c` if and only if
+$`\|x\| \cdot c < p^{-1 / (p - 1)}`. Its Gauss norm is $`1` on that disc, and the Gauss norm of
+$`\exp(xX) - 1` is at most $`p^{1 / (p - 1)} \cdot \|x\| \cdot c`. The strict radius condition
+includes the dyadic case: there it reads $`\|x\| \cdot c < 1 / 2`. At the critical radius the
+weighted coefficients in degrees $`p^k` have constant positive norm, proving failure of
+restrictedness. Both series nevertheless have a Gauss norm, i.e. bounded weighted coefficients,
+there: the exponential has one exactly on the closed disc $`\|x\| \cdot c \le p^{-1 / (p - 1)}`.
 
-The same bounds hold for a finite combination `∑ aᵢ exp(xᵢX)` of such series, an exponential
-polynomial: it is restricted on every closed disc strictly inside the exponential discs of all
-the `xᵢ`, and its Gauss norm there is at most `max ‖aᵢ‖`, by the ultrametric inequality.
-Multiplying any power series `Q` by `exp(ψX)` keeps every bound on the weighted coefficients of `Q`
-at a radius `r` with `‖ψ‖ * r ≤ p ^ (-1 / (p - 1))`
-(`PowerSeries.norm_coeff_mul_rescale_exp_mul_pow_le`), since the Gauss norm is submultiplicative.
+The same bounds hold for a finite combination $`\sum a_i \exp(x_i X)` of such series, an exponential
+polynomial: it is restricted on every closed disc strictly inside the exponential discs of all the
+$`x_i`, and its Gauss norm there is at most $`\max \|a_i\|`, by the ultrametric inequality.
+Multiplying any power series $`Q` by $`\exp(\psi X)` keeps every bound on the weighted coefficients
+of $`Q` at a radius $`r` with $`\|\psi\| \cdot r \le p^{-1 / (p - 1)}`
+({forward}`PowerSeries.norm_coeff_mul_rescale_exp_mul_pow_le`), since the Gauss norm is
+submultiplicative.
 
-For `x = log u`, these estimates give discs of radius greater than one for normal series
+For $`x = \log u`, these estimates give discs of radius greater than one for normal series
 interpolating powers of sufficiently deep units. A quantitative Gauss norm, rather than just
 convergence at integral arguments, is needed in interpolation estimates for these series.
-Neither completeness nor finite dimension over `ℚ_[p]` is needed for the coefficient bounds.
+Neither completeness nor finite dimension over $`\mathbb{Q}_p` is needed for the coefficient bounds.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed., GTM 58,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, 2nd ed., GTM 58,
   Chapter IV, §1.
 -/
 
@@ -60,7 +65,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {K : Type*}
   [NormedField K] [Algebra ℚ K] [NormedAlgebra ℚ_[p] K]
 
 /-- A geometric majorant for the weighted coefficients of a rescaled p-adic exponential.
-The norm on the coefficient field restricts to the usual norm on `ℚ_[p]`. -/
+The norm on the coefficient field restricts to the usual norm on $`\mathbb{Q}_p`. -/
 theorem norm_coeff_rescale_exp_mul_pow_le (x : K) {c : ℝ} (hc : 0 ≤ c) (n : ℕ) :
     ‖coeff n (rescale x (exp K))‖ * c ^ n ≤
       ((p : ℝ) ^ ((p - 1 : ℝ)⁻¹) * ‖x‖ * c) ^ n := by
@@ -77,7 +82,7 @@ theorem norm_coeff_rescale_exp_mul_pow_le (x : K) {c : ℝ} (hc : 0 ≤ c) (n : 
     (pow_nonneg hc n))]
 
 /-- The rescaled exponential is restricted on every closed disc strictly inside the p-adic
-exponential disc. In particular the condition is strict also for `p = 2`. -/
+exponential disc. In particular the condition is strict also for $`p = 2`. -/
 theorem isRestricted_rescale_exp {x : K} {c : ℝ} (hc : 0 ≤ c)
     (hxc : ‖x‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
     (rescale x (exp K)).IsRestricted c := by
@@ -92,7 +97,7 @@ theorem isRestricted_rescale_exp {x : K} {c : ℝ} (hc : 0 ≤ c)
     (norm_coeff_rescale_exp_mul_pow_le x hc)
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) hlt)
 
-/-- Along the degrees `p ^ k`, the weighted coefficients of the exponential at its critical
+/-- Along the degrees $`p^k`, the weighted coefficients of the exponential at its critical
 radius have constant positive norm. This is the obstruction to convergence at the boundary. -/
 theorem norm_coeff_exp_mul_pow_prime_pow (k : ℕ) :
     ‖coeff (p ^ k) (exp K)‖ *
@@ -111,7 +116,7 @@ theorem norm_coeff_exp_mul_pow_prime_pow (k : ℕ) :
   ring
 
 /-- The exact criterion for a rescaled p-adic exponential to be restricted at a real radius.
-The boundary is excluded for every prime, including `2`. The case `x = 0` is included. -/
+The boundary is excluded for every prime, including $`2`. The case $`x = 0` is included. -/
 theorem isRestricted_rescale_exp_iff {x : K} {c : ℝ} (hc : 0 ≤ c) :
     (rescale x (exp K)).IsRestricted c ↔
       ‖x‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹) := by
@@ -134,7 +139,7 @@ theorem isRestricted_rescale_exp_iff {x : K} {c : ℝ} (hc : 0 ≤ c) :
   exact (not_lt_of_ge (hbound k)) hk
 
 /-- The exact criterion for the p-adic exponential to be restricted at a nonnegative real radius:
-the case `x = 1` of `isRestricted_rescale_exp_iff`. The boundary is excluded. -/
+the case $`x = 1` of {name}`isRestricted_rescale_exp_iff`. The boundary is excluded. -/
 theorem isRestricted_exp_iff {c : ℝ} (hc : 0 ≤ c) :
     (exp K).IsRestricted c ↔ c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹) := by
   have h := isRestricted_rescale_exp_iff (p := p) (x := (1 : K)) hc
@@ -151,14 +156,14 @@ private theorem rpow_inv_mul_norm_mul_le_one {x : K} {c : ℝ}
   simpa only [← mul_assoc, mul_inv_cancel₀ hpos.ne'] using
     mul_le_mul_of_nonneg_left hxc hpos.le
 
-/-- On the closed exponential disc, the weighted coefficients of `exp(xX)` are at most one. -/
+/-- On the closed exponential disc, the weighted coefficients of $`\exp(xX)` are at most one. -/
 private theorem norm_coeff_rescale_exp_mul_pow_le_one {x : K} {c : ℝ} (hc : 0 ≤ c)
     (hxc : ‖x‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (n : ℕ) :
     ‖coeff n (rescale x (exp K))‖ * c ^ n ≤ 1 :=
   (norm_coeff_rescale_exp_mul_pow_le x hc n).trans
     (pow_le_one₀ (by positivity) (rpow_inv_mul_norm_mul_le_one hxc))
 
-/-- On the closed exponential disc, the weighted coefficients of `exp(xX) - 1` are at most the
+/-- On the closed exponential disc, the weighted coefficients of $`\exp(xX) - 1` are at most the
 geometric ratio. -/
 private theorem norm_coeff_rescale_exp_sub_one_mul_pow_le {x : K} {c : ℝ} (hc : 0 ≤ c)
     (hxc : ‖x‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (n : ℕ) :
@@ -179,7 +184,7 @@ theorem hasGaussNorm_rescale_exp {x : K} {c : ℝ} (hc : 0 ≤ c)
   ⟨1, Set.forall_mem_range.mpr (norm_coeff_rescale_exp_mul_pow_le_one hc hxc)⟩
 
 /-- The exact criterion for a rescaled p-adic exponential to have a Gauss norm at a real radius.
-Unlike restrictedness, the boundary is included. The case `x = 0` is included. -/
+Unlike restrictedness, the boundary is included. The case $`x = 0` is included. -/
 theorem hasGaussNorm_rescale_exp_iff {x : K} {c : ℝ} (hc : 0 ≤ c) :
     (rescale x (exp K)).HasGaussNorm norm c ↔
       ‖x‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹) := by
@@ -195,7 +200,7 @@ theorem hasGaussNorm_rescale_exp_iff {x : K} {c : ℝ} (hc : 0 ≤ c) :
   rw [mul_div_cancel₀ _ hx.ne'] at hlt'
   exact (lt_irrefl _) hlt'
 
-/-- The Gauss norm of `exp(xX)` is exactly one as long as the coefficient majorant has ratio
+/-- The Gauss norm of $`\exp(xX)` is exactly one as long as the coefficient majorant has ratio
 at most one. This bound also applies at the boundary, without asserting restrictedness there. -/
 theorem gaussNorm_rescale_exp {x : K} {c : ℝ} (hc : 0 ≤ c)
     (hxc : ‖x‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
@@ -204,7 +209,7 @@ theorem gaussNorm_rescale_exp {x : K} {c : ℝ} (hc : 0 ≤ c)
     (v := norm) fun n ↦ (norm_coeff_rescale_exp_mul_pow_le_one hc hxc n).trans (by simp)
   simpa using h
 
-/-- On the closed p-adic exponential disc, including its boundary, `exp(xX) - 1` has a Gauss norm.
+/-- On the closed p-adic exponential disc, including its boundary, $`\exp(xX) - 1` has a Gauss norm.
 -/
 theorem hasGaussNorm_rescale_exp_sub_one {x : K} {c : ℝ} (hc : 0 ≤ c)
     (hxc : ‖x‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
@@ -212,7 +217,7 @@ theorem hasGaussNorm_rescale_exp_sub_one {x : K} {c : ℝ} (hc : 0 ≤ c)
   ⟨_, Set.forall_mem_range.mpr (norm_coeff_rescale_exp_sub_one_mul_pow_le hc hxc)⟩
 
 /-- On a disc in the p-adic exponential range, subtracting the constant term leaves Gauss norm
-at most the geometric ratio. This is a uniform estimate for the distance from `exp(xX)` to `1`.
+at most the geometric ratio. This is a uniform estimate for the distance from $`\exp(xX)` to $`1`.
 -/
 theorem gaussNorm_rescale_exp_sub_one_le {x : K} {c : ℝ} (hc : 0 ≤ c)
     (hxc : ‖x‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
@@ -221,9 +226,9 @@ theorem gaussNorm_rescale_exp_sub_one_le {x : K} {c : ℝ} (hc : 0 ≤ c)
   rw [gaussNorm_eq]
   exact ciSup_le (norm_coeff_rescale_exp_sub_one_mul_pow_le hc hxc)
 
-/-- Multiplying a power series `Q` by `exp(ψX)` keeps every bound `M` on the weighted coefficients
-of `Q` at a radius `r` with `‖ψ‖ * r ≤ p ^ (-1 / (p - 1))`, boundary of the exponential disc
-included. -/
+/-- Multiplying a power series {lean}`Q` by $`\exp(\psi X)` keeps every bound {lean}`M` on the
+weighted coefficients of {lean}`Q` at a radius {lean}`r` with
+$`\|\psi\| \cdot r \le p^{-1 / (p - 1)}`, boundary of the exponential disc included. -/
 theorem norm_coeff_mul_rescale_exp_mul_pow_le {Q : K⟦X⟧} {ψ : K} {r M : ℝ} (hr : 0 ≤ r)
     (hψ : ‖ψ‖ * r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (hQ : ∀ j, ‖coeff j Q‖ * r ^ j ≤ M) (k : ℕ) :
     ‖coeff k (Q * rescale ψ (exp K))‖ * r ^ k ≤ M := by
@@ -248,8 +253,8 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*}
   [NormedField K] [Algebra ℚ K] [NormedAlgebra ℚ_[p] K] {ι : Type*}
 
 
-/-- An exponential polynomial `∑ aᵢ exp(xᵢX)` is restricted on every closed disc strictly inside
-the p-adic exponential discs of all its frequencies `xᵢ`. -/
+/-- An exponential polynomial $`\sum a_i \exp(x_i X)` is restricted on every closed disc strictly
+inside the p-adic exponential discs of all its frequencies $`x_i`. -/
 theorem isRestricted_sum_smul_rescale_exp (s : Finset ι) (a x : ι → K) {c : ℝ} (hc : 0 ≤ c)
     (hxc : ∀ i ∈ s, ‖x i‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
     (∑ i ∈ s, a i • rescale (x i) (exp K)).IsRestricted c :=
@@ -268,9 +273,9 @@ private theorem norm_coeff_sum_smul_rescale_exp_mul_pow_le (s : Finset ι) (a x 
     (PowerSeries.norm_coeff_rescale_exp_mul_pow_le_one hc (hxc i hi) n)
     (by positivity) hA).trans_eq (mul_one A)
 
-/-- On a closed disc inside the p-adic exponential discs of all its frequencies `xᵢ`, the Gauss
-norm of an exponential polynomial `∑ aᵢ exp(xᵢX)` is at most any common bound `A` for the
-`‖aᵢ‖`. This includes the boundary of the discs. -/
+/-- On a closed disc inside the p-adic exponential discs of all its frequencies $`x_i`, the Gauss
+norm of an exponential polynomial $`\sum a_i \exp(x_i X)` is at most any common bound {lean}`A` for
+the $`\|a_i\|`. This includes the boundary of the discs. -/
 theorem gaussNorm_sum_smul_rescale_exp_le (s : Finset ι) (a x : ι → K) {c A : ℝ} (hc : 0 ≤ c)
     (hxc : ∀ i ∈ s, ‖x i‖ * c ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (hA : 0 ≤ A)
     (ha : ∀ i ∈ s, ‖a i‖ ≤ A) :

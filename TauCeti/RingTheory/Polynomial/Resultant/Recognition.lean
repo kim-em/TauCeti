@@ -14,44 +14,53 @@ public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 public import TauCeti.Algebra.Polynomial.Lifts
 public import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising a monic polynomial over a DVR by valuations of resultants
 
-Let `O` be a discrete valuation ring with uniformizer `π`. A monic polynomial `P ∈ O[X]` is
-determined by the valuations of its resultants `Res(P, ψ)` against monic test polynomials `ψ`,
-even when the tests only come from a ring `D` whose image in `O` is dense for the `π`-adic
-topology.
-This is Milne's characteristic-polynomial uniqueness criterion (used to identify the
-characteristic polynomial of an endomorphism on the Dieudonné module of an abelian variety with
-its integral characteristic polynomial), stated here for an arbitrary DVR: completeness,
-separability, characteristic zero and a finite residue field are not needed.
+Let $`O` be a discrete valuation ring with uniformizer $`\pi`. A monic polynomial $`P \in O[X]` is
+determined by the valuations of its resultants $`\operatorname{Res}(P, \psi)` against monic test
+polynomials $`\psi`, even when the tests only come from a ring $`D` whose image in $`O` is dense for
+the $`\pi`-adic topology. This is Milne's characteristic-polynomial uniqueness criterion (used to
+identify the characteristic polynomial of an endomorphism on the Dieudonné module of an abelian
+variety with its integral characteristic polynomial), stated here for an arbitrary DVR:
+completeness, separability, characteristic zero and a finite residue field are not needed.
 
-The tests detect multiplicities through shifted factors. If `R` is monic of degree `d` and
-`ψ ≡ R + πⁿ (mod π²ⁿ)`, then `ψ = R + πⁿ g` with `g ≡ 1 (mod πⁿ)`, so
-`Res(R, ψ) = π ^ (n d) Res(R, g)` with `Res(R, g)` a unit, and `v Res(R, ψ) = n d` exactly. For
-`P = Rᵉ S` with `Res(S, R) ≠ 0` and `ψ` of degree `d`, the factor `Res(S, ψ)` is congruent to
-`Res(S, R)` modulo `πⁿ`, so its valuation is eventually constant and
-`v Res(P, ψ) = n d e + v Res(S, R)` for all large `n`. The slope in `n` recovers the multiplicity
-`e` of every irreducible factor, including repeated and inseparable ones.
+The tests detect multiplicities through shifted factors. If $`R` is monic of degree $`d` and
+$`\psi \equiv R + \pi^n(\operatorname{mod}(\pi^{2n}))`, then $`\psi = R + \pi^n g` with
+$`g \equiv 1 (\operatorname{mod}(\pi^n))`, so
+$`\operatorname{Res}(R, \psi) = \pi^{n d} \operatorname{Res}(R, g)` with $`\operatorname{Res}(R, g)`
+a unit, and $`v \operatorname{Res}(R, \psi) = n d` exactly. For $`P = R^e S` with
+$`\operatorname{Res}(S, R) \ne 0` and $`\psi` of degree $`d`, the factor
+$`\operatorname{Res}(S, \psi)` is congruent to $`\operatorname{Res}(S, R)` modulo $`\pi^n`, so its
+valuation is eventually constant and
+$`v \operatorname{Res}(P, \psi) = n d e + v \operatorname{Res}(S, R)` for all large $`n`. The slope
+in $`n` recovers the multiplicity $`e` of every irreducible factor, including repeated and
+inseparable ones.
 
-The density hypothesis cannot be dropped: for `D = 𝔽₂` inside `O = 𝔽₂⟦t⟧`, the distinct
-polynomials `X + t` and `X + t + t²` have equal resultant valuations against every monic
-`ψ ∈ 𝔽₂[X]`.
+The density hypothesis cannot be dropped: for $`D = \mathbb{F}_2` inside $`O = \mathbb{F}_2[[t]]`,
+the distinct polynomials $`X + t` and $`X + t + t^2` have equal resultant valuations against every
+monic $`\psi \in \mathbb{F}_2[X]`.
 
 ## Main results
 
-* `Polynomial.Monic.addVal_resultant_of_dvd_sub`: if `R` is monic, `ψ ≡ R + πⁿ (mod π²ⁿ)` and
-  `n ≥ 1`, then `v Res(R, ψ) = n · deg R`.
-* `Polynomial.Monic.eventually_addVal_resultant_pow_mul`: for `P = Rᵉ S` with `Res(S, R) ≠ 0`,
-  eventually in `n`, `v Res(P, ψ) = n · deg R · e + v Res(S, R)` for every such `ψ`.
-* `Polynomial.Monic.eq_of_forall_addVal_resultant_eq`: two monic polynomials over a DVR with
-  equal valuations of all common nonzero resultants against monic tests lifted from a `π`-adically
-  dense ring are equal.
+* {forward}`Polynomial.Monic.addVal_resultant_of_dvd_sub`: if $`R` is monic,
+  $`\psi \equiv R + \pi^n(\operatorname{mod}(\pi^{2n}))` and $`n \ge 1`, then
+  $`v \operatorname{Res}(R, \psi) = n \cdot \deg R`.
+* {forward}`Polynomial.Monic.eventually_addVal_resultant_pow_mul`: for $`P = R^e S` with
+  $`\operatorname{Res}(S, R) \ne 0`, eventually in $`n`,
+  $`v \operatorname{Res}(P, \psi) = n \cdot \deg R \cdot e + v \operatorname{Res}(S, R)` for every
+  such $`\psi`.
+* {forward}`Polynomial.Monic.eq_of_forall_addVal_resultant_eq`: two monic polynomials over a DVR
+  with equal valuations of all common nonzero resultants against monic tests lifted from a
+  $`\pi`-adically dense ring are equal.
 
 ## References
 
-* J. S. Milne, *Extensions of abelian varieties defined over a finite field*, Invent. Math. 5
+* J. S. Milne, _Extensions of abelian varieties defined over a finite field_, Invent. Math. 5
   (1968), 63–84, §1 (the uniqueness criterion for characteristic polynomials, p. 65).
 -/
 
@@ -61,7 +70,8 @@ open IsDiscreteValuationRing UniqueFactorizationMonoid
 
 namespace Polynomial
 
-/-- A polynomial `ψ ≡ R + aⁿ (mod a²ⁿ)` has the form `ψ = aⁿ g + R` with `g ≡ 1 (mod aⁿ)`. -/
+/-- A polynomial $`\psi \equiv R + a^n(\operatorname{mod}(a^{2n}))` has the form $`\psi = a^n g + R`
+with $`g \equiv 1 (\operatorname{mod}(a^n))`. -/
 private theorem exists_eq_C_mul_add_of_dvd_sub {O : Type*} [CommRing O] {R ψ : O[X]} {a : O}
     {n : ℕ} (hcong : C (a ^ (2 * n)) ∣ ψ - (R + C (a ^ n))) :
     ∃ h : O[X], ψ = C (a ^ n) * (1 + C (a ^ n) * h) + R := by
@@ -71,9 +81,10 @@ private theorem exists_eq_C_mul_add_of_dvd_sub {O : Type*} [CommRing O] {R ψ : 
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- **The valuation of a shifted-factor resultant.** Let `R` be monic and `ψ ≡ R + πⁿ (mod π²ⁿ)`
-with `n ≥ 1`. Then `Res(R, ψ)` is `π ^ (n · deg R)` times a unit, so its valuation is
-`n · deg R`. -/
+/-- *The valuation of a shifted-factor resultant.* Let {lean}`R` be monic and
+$`\psi \equiv R + \pi^n(\operatorname{mod}(\pi^{2n}))` with $`n \ge 1`. Then
+$`\operatorname{Res}(R, \psi)` is $`\pi^{n \cdot \deg R}` times a unit, so its valuation is
+$`n \cdot \deg R`. -/
 theorem Monic.addVal_resultant_of_dvd_sub {R ψ : O[X]} (hR : R.Monic) {π : O}
     (hπ : Irreducible π) {n : ℕ} (hn : n ≠ 0) (hcong : C (π ^ (2 * n)) ∣ ψ - (R + C (π ^ n))) :
     addVal O (R.resultant ψ) = (n * R.natDegree : ℕ) := by
@@ -97,10 +108,12 @@ theorem Monic.addVal_resultant_of_dvd_sub {R ψ : O[X]} (hR : R.Monic) {π : O}
     simp [hR.leadingCoeff]
   rw [hres, addVal_mul, (addVal_eq_zero_iff).mpr hunit, add_zero, ← pow_mul, hπ.addVal_pow]
 
-/-- **Multiplicity detected by shifted factors.** Let `R` be monic, `e ≥ 0`, and let `S` satisfy
-`Res(S, R) ≠ 0` (over the fraction field this says that `S` and `R` are coprime). Eventually in
-`n`, every `ψ` of the degree of `R` with `ψ ≡ R + πⁿ (mod π²ⁿ)` has
-`Res(Rᵉ S, ψ) ≠ 0` and `v Res(Rᵉ S, ψ) = n · deg R · e + v Res(S, R)`. -/
+/-- *Multiplicity detected by shifted factors.* Let {lean}`R` be monic, $`e \ge 0`, and let
+{lean}`S` satisfy $`\operatorname{Res}(S, R) \ne 0` (over the fraction field this says that
+{lean}`S` and {lean}`R` are coprime). Eventually in $`n`, every $`\psi` of the degree of {lean}`R`
+with $`\psi \equiv R + \pi^n(\operatorname{mod}(\pi^{2n}))` has
+$`\operatorname{Res}(R^e S, \psi) \ne 0` and
+$`v \operatorname{Res}(R^e S, \psi) = n \cdot \deg R \cdot e + v \operatorname{Res}(S, R)`. -/
 theorem Monic.eventually_addVal_resultant_pow_mul {R S : O[X]} (hR : R.Monic) {π : O}
     (hπ : Irreducible π) (hSR : S.resultant R ≠ 0) (e : ℕ) :
     ∀ᶠ n in Filter.atTop, ∀ ψ : O[X], ψ.natDegree = R.natDegree →
@@ -150,9 +163,9 @@ section Recognition
 
 variable {D : Type*} [Semiring D]
 
-/-- Shifted-factor tests lifted from a `π`-adically dense ring: for monic `R` of positive degree
-there is a monic `ψ` over `D` whose image has the degree of `R` and satisfies
-`ψ ≡ R + πⁿ (mod π²ⁿ)`. -/
+/-- Shifted-factor tests lifted from a {lean}`π`-adically dense ring: for monic {lean}`R` of
+positive degree there is a monic $`\psi` over {lean}`D` whose image has the degree of {lean}`R` and
+satisfies $`\psi \equiv R + \pi^n(\operatorname{mod}(\pi^{2n}))`. -/
 private theorem exists_monic_map_dvd_sub {R : O[X]} (hR : R.Monic) (hd : 0 < R.natDegree)
     (φ : D →+* O) {π : O} (hφ : ∀ N : ℕ, ∀ o : O, ∃ d : D, o - φ d ∈ Ideal.span {π ^ N})
     (n : ℕ) : ∃ ψ : D[X], ψ.Monic ∧ (ψ.map φ).natDegree = R.natDegree ∧
@@ -163,8 +176,8 @@ private theorem exists_monic_map_dvd_sub {R : O[X]} (hR : R.Monic) (hd : 0 < R.n
   refine ⟨ψ, hψ, by rw [hψ.natDegree_map, hdeg, natDegree_add_C], ?_⟩
   rwa [Ideal.map_span, Set.image_singleton, Ideal.mem_span_singleton] at hmem
 
-/-- Splitting off the full power of a monic prime factor `R` of a monic `P` leaves a cofactor `S`
-with `Res(S, R) ≠ 0`. -/
+/-- Splitting off the full power of a monic prime factor {lean}`R` of a monic {lean}`P` leaves a
+cofactor $`S` with $`\operatorname{Res}(S, R) \ne 0`. -/
 private theorem exists_eq_pow_multiplicity_mul {R P : O[X]} (hR : R.Monic) (hRp : Prime R)
     (hP : P.Monic) : ∃ S : O[X], P = R ^ multiplicity R P * S ∧ S.resultant R ≠ 0 := by
   obtain ⟨S, hS⟩ := pow_multiplicity_dvd R P
@@ -173,9 +186,10 @@ private theorem exists_eq_pow_multiplicity_mul {R P : O[X]} (hR : R.Monic) (hRp 
   exact (FiniteMultiplicity.of_prime_left hRp hP.ne_zero).not_pow_dvd_of_multiplicity_lt
     (lt_add_one _) ⟨T, hS.trans (by ring)⟩
 
-/-- Under the hypotheses of `Polynomial.Monic.eq_of_forall_addVal_resultant_eq`, every monic prime
-factor occurs in `P` and `Q` with the same multiplicity: it is the slope in `n` of the valuations
-`v Res(P, ψₙ)` and `v Res(Q, ψₙ)` along shifted-factor tests `ψₙ`. -/
+/-- Under the hypotheses of {forward}`Polynomial.Monic.eq_of_forall_addVal_resultant_eq`, every
+monic prime factor occurs in {lean}`P` and {lean}`Q` with the same multiplicity: it is the slope in
+$`n` of the valuations $`v \operatorname{Res}(P, \psi_n)` and $`v \operatorname{Res}(Q, \psi_n)`
+along shifted-factor tests $`\psi_n`. -/
 private theorem emultiplicity_eq_of_forall_addVal_resultant_eq {P Q R : O[X]} (hP : P.Monic)
     (hQ : Q.Monic) (hR : R.Monic) (hRp : Prime R) (φ : D →+* O) {π : O} (hπ : Irreducible π)
     (hφ : ∀ N : ℕ, ∀ o : O, ∃ d : D, o - φ d ∈ Ideal.span {π ^ N})
@@ -213,10 +227,11 @@ private theorem emultiplicity_eq_of_forall_addVal_resultant_eq {P Q R : O[X]} (h
     (FiniteMultiplicity.of_prime_left hRp hQ.ne_zero).emultiplicity_eq_multiplicity,
     Nat.eq_of_mul_eq_mul_left hd hmul]
 
-/-- **Recognition from nonzero monic resultant tests.** Let `O` be a discrete valuation ring with
-uniformizer `π`, and let `φ : D →+* O` be surjective modulo every power of `π`. If the monic
-polynomials `P, Q ∈ O[X]` have `v Res(P, ψ) = v Res(Q, ψ)` for every monic `ψ ∈ D[X]` for which
-both resultants against the image of `ψ` are nonzero, then `P = Q`.
+/-- *Recognition from nonzero monic resultant tests.* Let {lean}`O` be a discrete valuation ring
+with uniformizer {lean}`π`, and let {lean}`φ : D →+* O` be surjective modulo every power of
+{lean}`π`. If the monic polynomials $`P, Q \in O[X]` have
+$`v \operatorname{Res}(P, \psi) = v \operatorname{Res}(Q, \psi)` for every monic $`\psi \in D[X]`
+for which both resultants against the image of $`\psi` are nonzero, then $`P = Q`.
 
 Equal degrees, completeness, separability, characteristic zero and a finite residue field are not
 assumed; repeated and inseparable factors are detected. Milne, §1. -/

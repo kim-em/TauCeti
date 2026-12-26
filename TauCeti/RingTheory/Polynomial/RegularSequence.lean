@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variable of a polynomial ring as a regular sequence
 
-Over a nontrivial commutative ring `R`, the one-element list `[X]` is a regular sequence in
-`R[X]` (`Polynomial.isRegular_singleton_X`): `X` is a nonzerodivisor, and it is not a unit, so
-`R[X] ⧸ (X)` is nonzero.
+Over a nontrivial commutative ring $`R`, the one-element list $`[X]` is a regular sequence in
+$`R[X]` ({forward}`Polynomial.isRegular_singleton_X`): $`X` is a nonzerodivisor, and it is not a
+unit, so $`R[X] / (X)` is nonzero.
 -/
 
 public section
@@ -23,7 +26,7 @@ open RingTheory.Sequence
 
 variable {R : Type*} [CommRing R] [Nontrivial R]
 
-/-- `[X]` is a regular sequence in `R[X]`: `X` is a nonzerodivisor and not a unit. -/
+/-- $`[X]` is a regular sequence in $`R[X]`: {name}`X` is a nonzerodivisor and not a unit. -/
 theorem isRegular_singleton_X : IsRegular R[X] [(X : R[X])] := by
   rw [isRegular_iff, isWeaklyRegular_singleton_iff]
   refine ⟨isRegular_X.left.isSMulRegular, ?_⟩

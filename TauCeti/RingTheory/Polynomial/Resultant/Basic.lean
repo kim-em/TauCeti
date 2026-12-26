@@ -12,30 +12,38 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.Algebra.Polynomial.RingDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resultant lemmas
 
-Mathlib evaluates the resultant against the linear polynomial `X - C x` on either side
-(`Polynomial.resultant_X_sub_C_left`, `Polynomial.resultant_X_sub_C_right`). This file records the
-companion for the *reversed* polynomial `C x - X`, which is the shape that arises as `x - θ` in
-`AdjoinRoot f`: the answer is `f.eval x`, with **no sign**.
+Mathlib evaluates the resultant against the linear polynomial $`X - C(x)` on either side
+({name}`Polynomial.resultant_X_sub_C_left`, {name}`Polynomial.resultant_X_sub_C_right`). This file
+records the companion for the _reversed_ polynomial $`C(x) - X`, which is the shape that arises as
+$`x - \theta` in {name}`AdjoinRoot` $`f`: the answer is {name}`Polynomial.eval` of $`f` at $`x`,
+with *no sign*.
 
 The file also normalizes bounded resultants with a monic left argument. This makes the resultant
 independent of the chosen valid right degree bound, as needed when comparing resultant-based
-discriminant formulas that use different bounds, and makes `f.resultant` multiplicative in its
-right argument with no leading-coefficient assumption on the right factors. Over an integrally
-closed domain, vanishing of `f.resultant g` for a monic irreducible `f` is equivalent to `f ∣ g`.
+discriminant formulas that use different bounds, and makes {name}`Polynomial.resultant` with left
+argument $`f` multiplicative in its right argument with no leading-coefficient assumption on the
+right factors. Over an integrally closed domain, vanishing of $`\operatorname{Res}(f, g)` for a
+monic irreducible $`f` is equivalent to $`f \mid g`.
 
-That absence is the point. `C x - X` is `C (-1) * (X - C x)`, which contributes `(-1) ^ m`, and
-`resultant_X_sub_C_right` contributes another `(-1) ^ m`, so the two cancel.
+That absence is the point. $`C(x) - X` is
+{forward_lean (ns := Polynomial.IsDistinguishedAt)}`C (-1) * (X - C x)`, which contributes
+$`(-1)^m`, and {name (full := Polynomial.resultant_X_sub_C_right)}`resultant_X_sub_C_right`
+contributes another $`(-1)^m`, so the two cancel.
 
-The resultant with `1 - t X` at a degree bound `n` for `f` is the value at `t` of the reversal
-`reflect n f`, and the multiplicativity `Res(f₁ * f₂, g) = Res(f₁, g) * Res(f₂, g)` holds for
-arbitrary valid degree bounds, the bounds adding. These are the identities behind Coleman's
-spectral transform, whose rank is a specified degree bound rather than an actual degree.
+The resultant with $`1 - t X` at a degree bound $`n` for $`f` is the value at $`t` of the reversal
+$`\operatorname{reflect}(n, f)`, and the multiplicativity
+$`\operatorname{Res}(f_1 \cdot f_2, g) = \operatorname{Res}(f_1, g) \cdot \operatorname{Res}(f_2, g)`
+holds for arbitrary valid degree bounds, the bounds adding. These are the identities behind
+Coleman's spectral transform, whose rank is a specified degree bound rather than an actual degree.
 Reversing both arguments at their degree bounds changes the resultant only by the sign
-`(-1) ^ (m * n)`, with no degree hypothesis: the reversals permute the rows of the Sylvester
+$`(-1)^{m \cdot n}`, with no degree hypothesis: the reversals permute the rows of the Sylvester
 matrix and the columns within each of its two blocks.
 
 Resultants taken at the actual degrees commute with any coefficient map preserving both
@@ -49,49 +57,56 @@ polynomial lifts from the reductions modulo an ideal in the Jacobson radical.
 
 ## Main results
 
-* `Polynomial.sylvester_apply_of_lt`, `Polynomial.sylvester_apply_of_le`: the entries of the
-  Sylvester matrix in its first `n` and its last `m` columns.
-* `Polynomial.sylvester_eq_coeff_X_pow_mul`: for `deg f ≤ m` and `deg g ≤ n`, the `j`-th column
-  of `sylvester f g m n` is the coefficient vector of `X ^ j g` for `j < m`, and of `X ^ (j - m) f`
-  otherwise.
-* `Polynomial.resultant_C_sub_X_right`
-* `Polynomial.resultant_one_sub_C_mul_X_right`: `Res_(n,1)(f, 1 - t X) = (reflect n f)(t)`.
-* `Polynomial.resultant_mul_left_of_natDegree_le`: multiplicativity in the left argument at
+* {forward}`Polynomial.sylvester_apply_of_lt`, {forward}`Polynomial.sylvester_apply_of_le`: the
+  entries of the Sylvester matrix in its first $`n` and its last $`m` columns.
+* {forward}`Polynomial.sylvester_eq_coeff_X_pow_mul`: for $`\deg f \le m` and $`\deg g \le n`, the
+  $`j`-th column of $`\operatorname{sylvester}(f, g, m, n)` is the coefficient vector of $`X^j g`
+  for $`j < m`, and of $`X^{j - m} f` otherwise.
+* {forward}`Polynomial.resultant_C_sub_X_right`
+* {forward}`Polynomial.resultant_one_sub_C_mul_X_right`:
+  $`\operatorname{Res}_{n,1}(f, 1 - t(X)) = (\operatorname{reflect}(n, f))(t)`.
+* {forward}`Polynomial.resultant_mul_left_of_natDegree_le`: multiplicativity in the left argument at
   arbitrary degree bounds.
-* `Polynomial.resultant_prod_left_of_monic`: multiplicativity in a finite product of monic left
-  arguments, at the actual degrees.
-* `Polynomial.resultant_reflect`: reversing both arguments at their degree bounds multiplies the
-  resultant by `(-1) ^ (m * n)`.
-* `Polynomial.resultant_map_of_natDegree_eq`: resultants at the actual degrees commute with a
-  coefficient map that preserves both degrees.
-* `Polynomial.Monic.resultant_of_le`, `Polynomial.Monic.resultant_mul_right`,
-  `Polynomial.Monic.resultant_prod_right`: for a monic left argument, the resultant is independent
-  of the valid degree bound supplied for the right argument, and hence multiplicative in the right
-  argument.
-* `Polynomial.Monic.resultant_eq_zero_iff_dvd`: over an integrally closed domain, for a monic
-  irreducible `f`, `f.resultant g = 0` iff `f ∣ g`.
-* `Polynomial.resultant_sub_mem_of_map_eq`: polynomials congruent modulo an ideal have congruent
-  resultants.
-* `Polynomial.Monic.resultant_ne_zero_of_not_dvd`: over an integrally closed domain, a monic
-  irreducible polynomial has nonzero resultant against every polynomial it does not divide.
-* `Polynomial.resultant_congr_of_coeff_eq`: the resultant at degree bounds `m` and `n` only sees
-  the coefficients of index at most `m` and `n`.
-* `Polynomial.resultant_C_mul_X_add_C_C_mul_X_add_C`: `Res_{1,1}(a X + b, c X + e) = a e - b c`.
-* `Polynomial.exists_mul_add_mul_eq_C_resultant_mul`: for `f`, `g` of degrees at most `m`, `n` and
-  any `P` of degree less than `m + n` there are `p`, `q` of degrees less than `n`, `m` with
-  `f p + g q = Res_{m,n}(f, g) P`.
-* `Polynomial.isCoprime_of_isCoprime_map`: a monic polynomial and any polynomial whose reductions
-  modulo an ideal in the Jacobson radical are coprime are themselves coprime.
-* `Polynomial.IsDistinguishedAt.isUnit_resultant_of_isUnit_coeff_zero`: a polynomial distinguished
-  at an ideal contained in the Jacobson radical has unit resultant with every polynomial whose
-  constant coefficient is a unit.
+* {forward}`Polynomial.resultant_prod_left_of_monic`: multiplicativity in a finite product of monic
+  left arguments, at the actual degrees.
+* {forward}`Polynomial.resultant_reflect`: reversing both arguments at their degree bounds
+  multiplies the resultant by $`(-1)^{m \cdot n}`.
+* {forward}`Polynomial.resultant_map_of_natDegree_eq`: resultants at the actual degrees commute with
+  a coefficient map that preserves both degrees.
+* {forward}`Polynomial.Monic.resultant_of_le`, {forward}`Polynomial.Monic.resultant_mul_right`,
+  {forward}`Polynomial.Monic.resultant_prod_right`: for a monic left argument, the resultant is
+  independent of the valid degree bound supplied for the right argument, and hence multiplicative in
+  the right argument.
+* {forward}`Polynomial.Monic.resultant_eq_zero_iff_dvd`: over an integrally closed domain, for a
+  monic irreducible $`f`, $`\operatorname{Res}(f, g) = 0` iff $`f \mid g`.
+* {forward}`Polynomial.resultant_sub_mem_of_map_eq`: polynomials congruent modulo an ideal have
+  congruent resultants.
+* {forward}`Polynomial.Monic.resultant_ne_zero_of_not_dvd`: over an integrally closed domain, a
+  monic irreducible polynomial has nonzero resultant against every polynomial it does not divide.
+* {forward}`Polynomial.resultant_congr_of_coeff_eq`: the resultant at degree bounds $`m` and $`n`
+  only sees the coefficients of index at most $`m` and $`n`.
+* {forward}`Polynomial.resultant_C_mul_X_add_C_C_mul_X_add_C`:
+  $`\operatorname{Res}_{1,1}(a X + b, c X + e) = a e - b c`.
+* {forward}`Polynomial.exists_mul_add_mul_eq_C_resultant_mul`: for $`f`, $`g` of degrees at most
+  $`m`, $`n` and any $`P` of degree less than $`m + n` there are $`p`, $`q` of degrees less than
+  $`n`, $`m` with $`f p + g q = \operatorname{Res}_{m,n}(f, g) P`.
+* {forward}`Polynomial.isCoprime_of_isCoprime_map`: a monic polynomial and any polynomial whose
+  reductions modulo an ideal in the Jacobson radical are coprime are themselves coprime.
+* {forward}`Polynomial.IsDistinguishedAt.isUnit_resultant_of_isUnit_coeff_zero`: a polynomial
+  distinguished at an ideal contained in the Jacobson radical has unit resultant with every
+  polynomial whose constant coefficient is a unit.
 
 ## Provenance
 
-`Polynomial.resultant_C_sub_X_right` is adapted from Michael Stoll's `EllipticCurves`
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0) at commit
-`66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`, `EllipticCurves/Mathlib/Basic.lean` line 615, where
-it is a Mathlib-bound prerequisite of the explicit `2`-descent.
+{forward}`Polynomial.resultant_C_sub_X_right` is adapted from Michael Stoll's EllipticCurves
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea],
+[EllipticCurves/Mathlib/Basic.lean][Basic] line 615, where it is a Mathlib-bound prerequisite of the
+explicit $`2`-descent.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Basic]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean
 -/
 
 public section
@@ -102,7 +117,7 @@ section Sylvester
 
 variable {S : Type*} [Semiring S]
 
-/-- An entry of the Sylvester matrix in one of the first `n` columns, which carry the
+/-- An entry of the Sylvester matrix in one of the first {lean}`n` columns, which carry the
 coefficients of the second polynomial. -/
 theorem sylvester_apply_of_lt (f g : S[X]) {n m : ℕ} (i x : Fin (n + m))
     (hx : (x : ℕ) < n) :
@@ -111,7 +126,7 @@ theorem sylvester_apply_of_lt (f g : S[X]) {n m : ℕ} (i x : Fin (n + m))
   obtain ⟨x, rfl⟩ : ∃ y : Fin n, Fin.castAdd m y = x := ⟨⟨x, hx⟩, rfl⟩
   simp [sylvester]
 
-/-- An entry of the Sylvester matrix in one of the last `m` columns, which carry the
+/-- An entry of the Sylvester matrix in one of the last {lean}`m` columns, which carry the
 coefficients of the first polynomial. -/
 theorem sylvester_apply_of_le (f g : S[X]) {n m : ℕ} (i x : Fin (n + m))
     (hx : n ≤ (x : ℕ)) :
@@ -124,8 +139,8 @@ theorem sylvester_apply_of_le (f g : S[X]) {n m : ℕ} (i x : Fin (n + m))
   · exact propext (by omega)
   · congr 1; omega
 
-/-- A Sylvester-matrix entry `p.coeff (i - a)` on the band `a ≤ i ≤ a + d` is the `i`-th
-coefficient of `X ^ a * p` when `deg p ≤ d`. -/
+/-- A Sylvester-matrix entry {lean}`p.coeff (i - a)` on the band $`a \le i \le a + d` is the
+{lean}`i`-th coefficient of $`X^a \cdot p` when $`\deg p \le d`. -/
 private theorem ite_coeff_eq_coeff_X_pow_mul {p : S[X]} {a d i : ℕ} (hp : p.natDegree ≤ d) :
     (if i ∈ Set.Icc a (a + d) then p.coeff (i - a) else 0) = (X ^ a * p).coeff i := by
   simp only [coeff_X_pow_mul', Set.mem_Icc]
@@ -135,8 +150,9 @@ private theorem ite_coeff_eq_coeff_X_pow_mul {p : S[X]} {a d i : ℕ} (hp : p.na
   · exact (coeff_eq_zero_of_natDegree_lt (p := p) (by omega)).symm
   · rfl
 
-/-- For `deg f ≤ m` and `deg g ≤ n`, the `j`-th column of the Sylvester matrix `sylvester f g m n`
-is the coefficient vector of `X ^ j g` for `j < m`, and of `X ^ (j - m) f` otherwise. -/
+/-- For $`\deg f \le m` and $`\deg g \le n`, the $`j`-th column of the Sylvester matrix
+{lean}`sylvester f g m n` is the coefficient vector of $`X^j g` for $`j < m`, and of $`X^{j - m} f`
+otherwise. -/
 theorem sylvester_eq_coeff_X_pow_mul {f g : S[X]} {m n : ℕ} (hf : f.natDegree ≤ m)
     (hg : g.natDegree ≤ n) :
     sylvester f g m n = Matrix.of fun (i j : Fin (m + n)) ↦
@@ -150,7 +166,8 @@ theorem sylvester_eq_coeff_X_pow_mul {f g : S[X]} {m n : ℕ} (hf : f.natDegree 
     simpa only [sylvester, Matrix.of_apply, Fin.addCases_right] using
       ite_coeff_eq_coeff_X_pow_mul hf
 
-/-- The permutation of `Fin (m + n)` reversing each of the blocks `Fin m` and `Fin n`. -/
+/-- The permutation of {lean}`Fin (m + n)` reversing each of the blocks {lean}`Fin m` and
+{lean}`Fin n`. -/
 private def blockRevPerm (m n : ℕ) : Equiv.Perm (Fin (m + n)) :=
   finSumFinEquiv.symm.trans ((Equiv.sumCongr Fin.revPerm Fin.revPerm).trans finSumFinEquiv)
 
@@ -189,8 +206,9 @@ end Sylvester
 
 variable {R : Type*} [CommRing R]
 
-/-- The resultant of `f` with the reversed linear polynomial `C x - X` is `f.eval x`. Note the
-absence of a sign: `C x - X` is `-(X - C x)`, and the two signs cancel. -/
+/-- The resultant of {lean}`f` with the reversed linear polynomial {lean}`C x - X` is
+{lean}`f.eval x`. Note the absence of a sign: {lean}`C x - X` is {lean}`-(X - C x)`, and the two
+signs cancel. -/
 @[simp]
 theorem resultant_C_sub_X_right (f : R[X]) (x : R) (m : ℕ) (hm : f.natDegree ≤ m) :
     f.resultant (C x - X) m 1 = f.eval x := by
@@ -199,8 +217,10 @@ theorem resultant_C_sub_X_right (f : R[X]) (x : R) (m : ℕ) (hm : f.natDegree �
   rw [hneg, resultant_C_mul_right, resultant_X_sub_C_right f m x hm, ← mul_assoc, ← pow_add,
     ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
 
-/-- `Res(f₁ * f₂, g) = Res(f₁, g) * Res(f₂, g)` for arbitrary valid degree bounds: the bound for
-the product is the sum of the bounds for the factors. -/
+/--
+$`\operatorname{Res}(f_1 \cdot f_2, g) = \operatorname{Res}(f_1, g) \cdot \operatorname{Res}(f_2, g)`
+for arbitrary valid degree bounds: the bound for the product is the sum of the bounds for the
+factors. -/
 theorem resultant_mul_left_of_natDegree_le {f₁ f₂ g : R[X]} {m₁ m₂ n : ℕ}
     (hf₁ : f₁.natDegree ≤ m₁) (hf₂ : f₂.natDegree ≤ m₂) (hg : g.natDegree ≤ n) :
     (f₁ * f₂).resultant g (m₁ + m₂) n = f₁.resultant g m₁ n * f₂.resultant g m₂ n := by
@@ -211,8 +231,8 @@ theorem resultant_mul_left_of_natDegree_le {f₁ f₂ g : R[X]} {m₁ m₂ n : �
     resultant_add_left_deg _ _ _ _ _ le_rfl]
   ring
 
-/-- `Res(∏ fᵢ, g) = ∏ Res(fᵢ, g)` for a finite product of monic polynomials, the resultants being
-taken at the actual degrees. -/
+/-- $`\operatorname{Res}(\prod_i f_i, g) = \prod_i \operatorname{Res}(f_i, g)` for a finite product
+of monic polynomials, the resultants being taken at the actual degrees. -/
 theorem resultant_prod_left_of_monic {ι : Type*} (s : Finset ι) {f : ι → R[X]}
     (hf : ∀ i ∈ s, (f i).Monic) (g : R[X]) :
     (∏ i ∈ s, f i).resultant g = ∏ i ∈ s, (f i).resultant g := by
@@ -221,9 +241,9 @@ theorem resultant_prod_left_of_monic {ι : Type*} (s : Finset ι) {f : ι → R[
   rw [Finset.prod_congr rfl fun i hi ↦ (hf i hi).leadingCoeff, Finset.prod_const_one]
   exact one_ne_zero
 
-/-- The resultant of `f` with the linear polynomial `1 - t X`, at the degree bound `n` for `f`, is
-the value at `t` of the reversal of `f` in degree `n`. When `f = ∏ (X - αᵢ)` has degree `n`, both
-sides are `∏ (1 - αᵢ t)`. -/
+/-- The resultant of {lean}`f` with the linear polynomial $`1 - t X`, at the degree bound {lean}`n`
+for {lean}`f`, is the value at {lean}`t` of the reversal of {lean}`f` in degree {lean}`n`. When
+$`f = \prod_i (X - \alpha_i)` has degree {lean}`n`, both sides are $`\prod_i (1 - \alpha_i t)`. -/
 theorem resultant_one_sub_C_mul_X_right (f : R[X]) (t : R) {n : ℕ} (hf : f.natDegree ≤ n) :
     f.resultant (1 - C t * X) n 1 = (f.reflect n).eval t := by
   set ℓ : R[X] := 1 - C t * X
@@ -268,8 +288,8 @@ theorem resultant_one_sub_C_mul_X_right (f : R[X]) (t : R) {n : ℕ} (hf : f.nat
 
 /-- Resultants at the actual degrees commute with a coefficient map that preserves both degrees,
 for instance an injective one or one that does not kill the leading coefficients
-(`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). Without this hypothesis the original
-degrees must be kept as explicit bounds, as in `Polynomial.resultant_map_map`. -/
+({name}`Polynomial.natDegree_map_of_leadingCoeff_ne_zero`). Without this hypothesis the original
+degrees must be kept as explicit bounds, as in {name}`Polynomial.resultant_map_map`. -/
 theorem resultant_map_of_natDegree_eq {S : Type*} [CommRing S] (φ : R →+* S) {f g : R[X]}
     (hf : (f.map φ).natDegree = f.natDegree) (hg : (g.map φ).natDegree = g.natDegree) :
     (f.map φ).resultant (g.map φ) = φ (f.resultant g) := by
@@ -286,11 +306,12 @@ private theorem resultant_reflect_eq_sign_mul (f g : R[X]) (m n : ℕ) :
   rw [resultant, sylvester_reflect, resultant, Units.val_mul, Int.cast_mul, mul_assoc]
   exact h
 
-/-- **Resultant of reversals.** Reversing both arguments of a resultant at their degree bounds
-multiplies it by `(-1) ^ (m * n)`. No degree hypothesis is needed: only the coefficients in
+/-- *Resultant of reversals.* Reversing both arguments of a resultant at their degree bounds
+multiplies it by $`(-1)^{m \cdot n}`. No degree hypothesis is needed: only the coefficients in
 degrees at most the bounds enter the Sylvester matrix, and the reversals permute its rows and
-columns. For instance `Res(1 - a X, 1 - b X) = b - a = -Res(X - a, X - b)` at the bounds
-`m = n = 1`. -/
+columns. For instance
+$`\operatorname{Res}(1 - a X, 1 - b X) = b - a = -\operatorname{Res}(X - a, X - b)` at the bounds
+$`m = n = 1`. -/
 theorem resultant_reflect (f g : R[X]) (m n : ℕ) :
     resultant (f.reflect m) (g.reflect n) m n = (-1) ^ (m * n) * resultant f g m n := by
   -- the sign does not depend on the polynomials; `f = X ^ m` and `g = 1` over `ℤ` compute it
@@ -310,8 +331,8 @@ open Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- For monic `f`, `f.resultant g` does not depend on which valid upper bound is supplied for the
-degree of `g`. -/
+/-- For monic {lean}`f`, {lean}`f.resultant g` does not depend on which valid upper bound is
+supplied for the degree of {lean}`g`. -/
 theorem _root_.Polynomial.Monic.resultant_of_le {f g : R[X]} (hf : f.Monic) {n : ℕ}
     (hn : g.natDegree ≤ n) : f.resultant g f.natDegree n = f.resultant g := by
   have hn' : n = g.natDegree + (n - g.natDegree) :=
@@ -326,14 +347,16 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- For monic `f`, `Res(f, g₁ * g₂) = Res(f, g₁) * Res(f, g₂)` at the actual degrees, with no
-hypothesis on the leading coefficients of `g₁` and `g₂`. -/
+/-- For monic {lean}`f`,
+$`\operatorname{Res}(f, g_1 \cdot g_2) = \operatorname{Res}(f, g_1) \cdot \operatorname{Res}(f, g_2)`
+at the actual degrees, with no hypothesis on the leading coefficients of {lean}`g₁` and {lean}`g₂`.
+-/
 protected theorem Monic.resultant_mul_right {f g₁ g₂ : R[X]} (hf : f.Monic) :
     f.resultant (g₁ * g₂) = f.resultant g₁ * f.resultant g₂ := by
   rw [← hf.resultant_of_le natDegree_mul_le, Polynomial.resultant_mul_right _ _ _ _ le_rfl]
 
-/-- For monic `f`, `Res(f, ∏ gᵢ) = ∏ Res(f, gᵢ)` at the actual degrees, with no hypothesis on the
-leading coefficients of the factors `gᵢ`. -/
+/-- For monic {lean}`f`, $`\operatorname{Res}(f, \prod_i g_i) = \prod_i \operatorname{Res}(f, g_i)`
+at the actual degrees, with no hypothesis on the leading coefficients of the factors $`g_i`. -/
 protected theorem Monic.resultant_prod_right {ι : Type*} (s : Finset ι) {f : R[X]} (hf : f.Monic)
     (g : ι → R[X]) :
     f.resultant (∏ i ∈ s, g i) = ∏ i ∈ s, f.resultant (g i) := by
@@ -341,8 +364,8 @@ protected theorem Monic.resultant_prod_right {ι : Type*} (s : Finset ι) {f : R
   | empty => simp
   | cons a s ha ih => rw [Finset.prod_cons, Finset.prod_cons, hf.resultant_mul_right, ih]
 
-/-- Over an integrally closed domain, the resultant of a monic irreducible polynomial `f` with `g`
-vanishes if and only if `f` divides `g`. -/
+/-- Over an integrally closed domain, the resultant of a monic irreducible polynomial {lean}`f` with
+{lean}`g` vanishes if and only if {lean}`f` divides {lean}`g`. -/
 protected theorem Monic.resultant_eq_zero_iff_dvd [IsDomain R] [IsIntegrallyClosed R] {f g : R[X]}
     (hf : f.Monic) (hirr : Irreducible f) : f.resultant g = 0 ↔ f ∣ g := by
   let φ := algebraMap R (FractionRing R)
@@ -354,8 +377,9 @@ protected theorem Monic.resultant_eq_zero_iff_dvd [IsDomain R] [IsIntegrallyClos
     resultant_eq_zero_iff, and_iff_right (Or.inl (hf.map φ).ne_zero),
     ← hirr'.dvd_iff_not_isCoprime, map_dvd_map φ hφ hf]
 
-/-- **Coprimality lifts along the Jacobson radical.** If `g` is monic and the reductions of `g`
-and `h` modulo an ideal `I` in the Jacobson radical are coprime, then `g` and `h` are coprime. -/
+/-- *Coprimality lifts along the Jacobson radical.* If {lean}`g` is monic and the reductions of
+{lean}`g` and {lean}`h` modulo an ideal {lean}`I` in the Jacobson radical are coprime, then
+{lean}`g` and {lean}`h` are coprime. -/
 theorem isCoprime_of_isCoprime_map {I : Ideal R} (hI : I ≤ Ring.jacobson R) {g h : R[X]}
     (hg : g.Monic) (hgh : IsCoprime (g.map (Ideal.Quotient.mk I)) (h.map (Ideal.Quotient.mk I))) :
     IsCoprime g h := by
@@ -369,9 +393,10 @@ theorem isCoprime_of_isCoprime_map {I : Ideal R} (hI : I ≤ Ring.jacobson R) {g
       ← (hg.map _).resultant_of_le (natDegree_map_le (f := Ideal.Quotient.mk I) (p := h)),
       hg.natDegree_map, resultant_map_map] at hgh
 
-/-- A polynomial distinguished at an ideal `I` contained in the Jacobson radical has unit resultant
-with every polynomial whose constant coefficient is a unit: modulo `I` the distinguished polynomial
-reduces to `X ^ d`, which is coprime to any polynomial with unit constant term. -/
+/-- A polynomial distinguished at an ideal {lean}`I` contained in the Jacobson radical has unit
+resultant with every polynomial whose constant coefficient is a unit: modulo {lean}`I` the
+distinguished polynomial reduces to $`X^d`, which is coprime to any polynomial with unit constant
+term. -/
 theorem IsDistinguishedAt.isUnit_resultant_of_isUnit_coeff_zero {I : Ideal R} {P Q : R[X]}
     (hP : P.IsDistinguishedAt I) (hI : I ≤ Ring.jacobson R) (hQ : IsUnit (Q.coeff 0)) :
     IsUnit (P.resultant Q) := by
@@ -384,8 +409,8 @@ theorem IsDistinguishedAt.isUnit_resultant_of_isUnit_coeff_zero {I : Ideal R} {P
     exact hQ.map _
   simpa using ((isCoprime_X_sub_C_iff_isUnit_eval _ (a := 0)).mpr heval).pow_left
 
-/-- The resultant with degree bounds `m` and `n` only involves the coefficients of index at most
-`m` of the first polynomial and at most `n` of the second. -/
+/-- The resultant with degree bounds {lean}`m` and {lean}`n` only involves the coefficients of index
+at most {lean}`m` of the first polynomial and at most {lean}`n` of the second. -/
 theorem resultant_congr_of_coeff_eq {f f' g g' : R[X]} {m n : ℕ}
     (hf : ∀ i ≤ m, f.coeff i = f'.coeff i) (hg : ∀ i ≤ n, g.coeff i = g'.coeff i) :
     resultant f g m n = resultant f' g' m n := by
@@ -404,17 +429,18 @@ theorem resultant_congr_of_coeff_eq {f f' g g' : R[X]} {m n : ℕ}
     · exact hf _ (by simp only [Set.mem_Icc] at h; omega)
     · rfl
 
-/-- **Resultants of congruent polynomials are congruent.** If `f ≡ f'` and `g ≡ g'` modulo an
-ideal `I`, then the resultants at the same degree bounds are congruent modulo `I`. -/
+/-- *Resultants of congruent polynomials are congruent.* If $`f \equiv f'` and $`g \equiv g'` modulo
+an ideal {lean}`I`, then the resultants at the same degree bounds are congruent modulo {lean}`I`. -/
 theorem resultant_sub_mem_of_map_eq {I : Ideal R} {f f' g g' : R[X]}
     (hf : f.map (Ideal.Quotient.mk I) = f'.map (Ideal.Quotient.mk I))
     (hg : g.map (Ideal.Quotient.mk I) = g'.map (Ideal.Quotient.mk I)) (m n : ℕ) :
     f.resultant g m n - f'.resultant g' m n ∈ I := by
   rw [← Ideal.Quotient.eq, ← resultant_map_map, ← resultant_map_map, hf, hg]
 
-/-- **A monic irreducible non-divisor has nonzero resultant.** Over an integrally closed domain,
-if a monic irreducible `g` does not divide `f`, then `Res(f, g) ≠ 0`: by Gauss's lemma `g` stays
-irreducible over the fraction field, where it is therefore coprime to `f`. -/
+/-- *A monic irreducible non-divisor has nonzero resultant.* Over an integrally closed domain, if a
+monic irreducible {lean}`g` does not divide {lean}`f`, then $`\operatorname{Res}(f, g) \ne 0`: by
+Gauss's lemma {lean}`g` stays irreducible over the fraction field, where it is therefore coprime to
+{lean}`f`. -/
 theorem Monic.resultant_ne_zero_of_not_dvd [IsDomain R] [IsIntegrallyClosed R] {f g : R[X]}
     (hg : g.Monic) (hirr : Irreducible g) (hdvd : ¬g ∣ f) : f.resultant g ≠ 0 := by
   rw [resultant_comm, mul_ne_zero_iff]
@@ -422,7 +448,7 @@ theorem Monic.resultant_ne_zero_of_not_dvd [IsDomain R] [IsIntegrallyClosed R] {
     (hg.resultant_eq_zero_iff_dvd hirr).not.mpr hdvd⟩
 
 /-- The resultant of two linear polynomials is the determinant of their coefficient matrix:
-`Res_{1,1}(a X + b, c X + e) = a e - b c`. -/
+$`\operatorname{Res}_{1,1}(a X + b, c X + e) = a e - b c`. -/
 @[simp]
 theorem resultant_C_mul_X_add_C_C_mul_X_add_C (a b c e : R) :
     (C a * X + C b).resultant (C c * X + C e) 1 1 = a * e - b * c := by
@@ -433,11 +459,13 @@ theorem resultant_C_mul_X_add_C_C_mul_X_add_C (a b c e : R) :
     fin_cases i <;> fin_cases j <;> simp [sylvester, Fin.addCases]
   rw [resultant, h, Matrix.det_fin_two_of, mul_comm e a]
 
-/-- **Bézout identity for the resultant with an arbitrary right-hand side.** For `f` and `g` of
-degrees at most `m` and `n` and any `P` of degree less than `m + n`, there are `p` and `q` of
-degrees less than `n` and `m` with `f p + g q = Res_{m,n}(f, g) P`. Mathlib's
-`Polynomial.exists_mul_add_mul_eq_C_resultant` is the case `P = 1`; the proof is the same, applying
-the adjugate `Polynomial.adjSylvester` of the Sylvester map to `P` instead of to `1`. -/
+/-- *Bézout identity for the resultant with an arbitrary right-hand side.* For {lean}`f` and
+{lean}`g` of degrees at most {lean}`m` and {lean}`n` and any {lean}`P` of degree less than $`m + n`,
+there are $`p` and $`q` of degrees less than {lean}`n` and {lean}`m` with
+$`f p + g q = \operatorname{Res}_{m,n}(f, g) P`. Mathlib's
+{name}`Polynomial.exists_mul_add_mul_eq_C_resultant` is the case $`P = 1`; the proof is the same,
+applying the adjugate {name}`Polynomial.adjSylvester` of the Sylvester map to {lean}`P` instead of
+to $`1`. -/
 theorem exists_mul_add_mul_eq_C_resultant_mul {f g : R[X]} {m n : ℕ} (hf : f.natDegree ≤ m)
     (hg : g.natDegree ≤ n) {P : R[X]} (hP : P.degree < ↑(m + n)) :
     ∃ p q : R[X], p.degree < n ∧ q.degree < m ∧ f * p + g * q = C (f.resultant g m n) * P := by

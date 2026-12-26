@@ -11,25 +11,29 @@ public import TauCeti.RingTheory.Polynomial.Resultant.BinaryForm
 import Mathlib.Data.Fintype.Order
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import TauCeti.RingTheory.Valuation.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonarchimedean bounds for binary forms
 
-* `IsNonarchimedean.binaryResultant_mul_iSup_pow_max_le`: a weighted lower bound for
-  integral binary forms of degrees `m` and `n`, with input exponent `max m n`.
-* `IsNonarchimedean.binaryResultant_mul_iSup_pow_le`: for integral binary forms of common
-  degree `d > 0`, the output maximum is at least the absolute value of the resultant times
-  the input maximum to the power `d`. It specializes a weighted estimate for differing degrees.
-* `IsNonarchimedean.iSup_eval_eq_pow_of_binaryResultant`: when the resultant has absolute
-  value one, the output maximum equals the input maximum to the power `d`.
-* `IsNonarchimedean.iSup_iterate_eval_eq_pow_of_binaryResultant`: after `n` iterations,
-  the output maximum equals the input maximum to the power `d ^ n`.
+* {forward}`IsNonarchimedean.binaryResultant_mul_iSup_pow_max_le`: a weighted lower bound for
+  integral binary forms of degrees $`m` and $`n`, with input exponent $`\max(m, n)`.
+* {forward}`IsNonarchimedean.binaryResultant_mul_iSup_pow_le`: for integral binary forms of common
+  degree $`d > 0`, the output maximum is at least the absolute value of the resultant times
+  the input maximum to the power $`d`. It specializes a weighted estimate for differing degrees.
+* {forward}`IsNonarchimedean.iSup_eval_eq_pow_of_binaryResultant`: when the resultant has absolute
+  value one, the output maximum equals the input maximum to the power $`d`.
+* {forward}`IsNonarchimedean.iSup_iterate_eval_eq_pow_of_binaryResultant`: after $`n` iterations,
+  the output maximum equals the input maximum to the power $`d^n`.
 
-The lower bound uses `MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow`
-over the subring of integral elements. The upper bound uses
-`IsNonarchimedean.eval_mvPolynomial_le_pow_of_coeff_le_one`.
-These are the nonarchimedean estimates of Baker and Rumely, *Equidistribution of small
-points, rational dynamics, and potential theory*, Remark 3.3 and Lemma 3.9.
+The lower bound uses
+{name}`MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul_X_pow` over the
+subring of integral elements. The upper bound uses
+{name}`IsNonarchimedean.eval_mvPolynomial_le_pow_of_coeff_le_one`. These are the nonarchimedean
+estimates of Baker and Rumely, *Equidistribution of small points, rational dynamics, and potential
+theory*, Remark 3.3 and Lemma 3.9.
 -/
 
 public section
@@ -84,9 +88,10 @@ private theorem binaryResultant_mul_iSup_pow_add_sub_one_le_max (hv : IsNonarchi
   exact max_le_max (mul_le_mul_of_nonneg_right (hbound hA) (v.nonneg _))
     (mul_le_mul_of_nonneg_right (hbound hB) (v.nonneg _))
 
-/-- For integral binary forms of degrees `m` and `n`, at least one positive, put
-`D = max m n` and let `r` be the maximum coordinate absolute value. Then `v(Res) * r ^ D`
-is bounded by the maximum of `r ^ (D - m) * v(F.eval x)` and `r ^ (D - n) * v(G.eval x)`. -/
+/-- For integral binary forms of degrees {lean}`m` and {lean}`n`, at least one positive, put
+$`D = \max(m, n)` and let $`r` be the maximum coordinate absolute value. Then
+$`v(\operatorname{Res}) \cdot r^D` is bounded by the maximum of $`r^{D - m} \cdot v(F(x))` and
+$`r^{D - n} \cdot v(G(x))`. -/
 theorem binaryResultant_mul_iSup_pow_max_le (hv : IsNonarchimedean v)
     {m n : ℕ} (hF : F.IsHomogeneous m) (hG : G.IsHomogeneous n) (hmn : m ≠ 0 ∨ n ≠ 0)
     (hcF : ∀ s, v (F.coeff s) ≤ 1) (hcG : ∀ s, v (G.coeff s) ≤ 1) (x : Fin 2 → K) :
@@ -157,8 +162,8 @@ theorem iSup_eval_eq_pow_of_binaryResultant (hv : IsNonarchimedean v)
   · simpa only [hres, one_mul] using hv.binaryResultant_mul_iSup_pow_le hF hG hd hcF hcG x
 
 /-- Iterating a pair of integral binary forms with resultant of absolute value one and
-common positive degree `d` raises the maximum coordinate absolute value to `d ^ n`
-after `n` iterations. -/
+common positive degree {lean}`d` raises the maximum coordinate absolute value to $`d^n`
+after {lean}`n` iterations. -/
 theorem iSup_iterate_eval_eq_pow_of_binaryResultant (hv : IsNonarchimedean v)
     (hF : F.IsHomogeneous d) (hG : G.IsHomogeneous d) (hd : d ≠ 0)
     (hcF : ∀ s, v (F.coeff s) ≤ 1) (hcG : ∀ s, v (G.coeff s) ≤ 1)

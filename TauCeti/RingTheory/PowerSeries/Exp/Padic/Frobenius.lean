@@ -16,22 +16,28 @@ import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # From a low-degree congruence to a congruence in a formal parameter
 
-For an integral coordinate of order `d` with leading coefficient of norm one, a bound on the
-Taylor coefficients of a polynomial in that coordinate through `d` times the polynomial's degree
-bounds the coefficients of the polynomial itself. On the normalized cubic, the coordinate `x`
-has order two, so `2 * P.natDegree < q` puts the leading degree of each power of `x` in `P(x)`
-below `q`. When `exp(q g(z) - g(πz)) = P(x)` and the stated norm bounds hold, the coefficient
-checks below degree `q` give divisibility in the formal parameter `y` for both
-`exp(q g(z) - g(πz)) - 1` and `q g(z) - g(πz)`. The intended application is `g = -log θ`,
-when the exponential is `θ(πz) / θ(z)^q`.
+For an integral coordinate of order $`d` with leading coefficient of norm one, a bound on the Taylor
+coefficients of a polynomial in that coordinate through $`d` times the polynomial's degree bounds
+the coefficients of the polynomial itself. On the normalized cubic, the coordinate $`x` has order
+two, so $`2 \cdot \operatorname{natDegree}(P) < q` puts the leading degree of each power of $`x` in
+$`P(x)` below $`q`. When $`\exp(q g(z) - g(\pi z)) = P(x)` and the stated norm bounds hold, the
+coefficient checks below degree $`q` give divisibility in the formal parameter $`y` for both
+$`\exp(q g(z) - g(\pi z)) - 1` and $`q g(z) - g(\pi z)`. The intended application is
+$`g = -\log \theta`, when the exponential is $`\theta(\pi z) / \theta(z)^q`.
 
-The theta application follows `New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`
-and `New.CMLattice.exists_negLogTheta_frobenius_congruence` in
-`grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean` of
-<https://github.com/lsernau/grh-lean> at revision `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The theta application follows the source's lemma writing the rescaled theta function as a power
+times one plus a multiple and the source's Frobenius congruence lemma for the negative logarithm of
+theta in [grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean][FrobeniusCongruence] of
+{url}`https://github.com/lsernau/grh-lean` at revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[FrobeniusCongruence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,12 +46,12 @@ namespace PowerSeries
 
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [Algebra ℚ K] [NormedAlgebra ℚ_[p] K]
 
-/-- Suppose `exp(G) = P(x(y))`, where `x` is an integral series of positive order `d` with leading
-coefficient of norm one, and `y` has constant term zero and linear coefficient of norm one.
-Assume `G` has constant term zero and `‖π‖` is at most the p-adic exponential radius.
-If `d * P.natDegree < L` and, in degrees below `L`, the coefficients of `y` are integral
-and those of `G` are divisible by `π`, then `exp(G) - 1` and `G` are `π` times integral
-series in `y`. -/
+/-- Suppose $`\exp(G) = P(x(y))`, where {lean}`x` is an integral series of positive order {lean}`d`
+with leading coefficient of norm one, and {lean}`y` has constant term zero and linear coefficient of
+norm one. Assume {lean}`G` has constant term zero and $`\|\pi\|` is at most the p-adic exponential
+radius. If {lean}`d * P.natDegree < L` and, in degrees below {lean}`L`, the coefficients of
+{lean}`y` are integral and those of {lean}`G` are divisible by {lean}`π`, then $`\exp(G) - 1` and
+{lean}`G` are {lean}`π` times integral series in {lean}`y`. -/
 theorem exists_subst_exp_eq_one_add_smul_subst_of_eq_aeval_subst
     {π : K} (hπ : ‖π‖ ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹))
     {G x y : K⟦X⟧} {P : Polynomial K} {d L : ℕ}
@@ -102,12 +108,12 @@ theorem exists_subst_exp_eq_one_add_smul_subst_of_eq_aeval_subst
   exact ⟨H, H', hH, hH', hE, (smul_inv_smul₀ hπ0 G).symm.trans
     (congrArg (fun a : K⟦X⟧ ↦ π • a) heq)⟩
 
-/-- On the normalized cubic `y² + axy = x³ + x`, let `y` have zero constant term,
-linear coefficient of norm one, and integral coefficients below degree `q`.
-Suppose `g` has zero constant and linear terms and the stated norm bounds hold.
-If `exp(q g(z) - g(πz)) = P(x)` with `2 * P.natDegree < q`, the exponential minus `1`
-and its formal logarithm are both `π` times integral series in `y`.
-The intended application is `g = -log θ`, when the exponential is `θ(πz) / θ(z)^q`. -/
+/-- On the normalized cubic $`y^2 + axy = x^3 + x`, let {lean}`y` have zero constant term, linear
+coefficient of norm one, and integral coefficients below degree {lean}`q`. Suppose {lean}`g` has
+zero constant and linear terms and the stated norm bounds hold. If $`\exp(q g(z) - g(\pi z)) = P(x)`
+with {lean}`2 * P.natDegree < q`, the exponential minus $`1` and its formal logarithm are both
+{lean}`π` times integral series in {lean}`y`. The intended application is $`g = -\log \theta`, when
+the exponential is $`\theta(\pi z) / \theta(z)^q`. -/
 theorem exists_subst_exp_frobenius_congruence_of_cubic
     {π a : K} (hπ : ‖π‖ ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹))
     {q : ℕ} (hq : ‖(q : K)‖ ≤ ‖π‖ ^ 2)

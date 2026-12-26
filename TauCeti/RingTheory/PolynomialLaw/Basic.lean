@@ -7,33 +7,39 @@ module
 
 public import Mathlib.RingTheory.PolynomialLaw.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ground values and the polynomial law of a linear map
 
-An `R`-linear map `u : M →ₗ[R] N` induces the polynomial law `u.toPolynomialLaw : M →ₚₗ[R] N`
-whose component at a commutative `R`-algebra `S` is the base change
-`u.baseChange S : S ⊗[R] M → S ⊗[R] N`. These are exactly the polynomial laws which are homogeneous
-of degree one (see `TauCeti.RingTheory.PolynomialLaw.Homogeneous`).
+An $`R`-linear map $`u : M \to N` induces the polynomial law
+{forward}`LinearMap.toPolynomialLaw` of $`u`, from $`M` to $`N`, whose
+component at a commutative $`R`-algebra $`S` is the base change
+$`\operatorname{baseChange}_S(u) : S \otimes_R M \to S \otimes_R N`. These are exactly the
+polynomial laws which are homogeneous of degree one (see
+{module -checked}`TauCeti.RingTheory.PolynomialLaw.Homogeneous`).
 
 ## Main declarations
 
-* `PolynomialLaw.rid_toFun_one_tmul`: a law with values in the base semiring recovers its
+* {forward}`PolynomialLaw.rid_toFun_one_tmul`: a law with values in the base semiring recovers its
   ground values after any scalar extension.
-* `PolynomialLaw.ground_comp`: the ground map of a composite law is the composite of the ground
-  maps.
-* `LinearMap.toPolynomialLaw`: the polynomial law induced by a linear map.
-* `LinearMap.toPolynomialLaw_toFun`: its component at an algebra in any universe is the base
-  change of the linear map.
-* `LinearMap.ground_toPolynomialLaw`, `LinearMap.toPolynomialLaw_injective`: the ground map of
-  `u.toPolynomialLaw` is `u`, so a linear map is determined by its polynomial law.
-* `LinearMap.toPolynomialLaw_id`, `LinearMap.toPolynomialLaw_comp`: compatibility with identities
-  and composition.
-* `LinearMap.toPolynomialLawₗ`: `LinearMap.toPolynomialLaw` as an `R`-linear map.
+* {forward}`PolynomialLaw.ground_comp`: the ground map of a composite law is the composite of the
+  ground maps.
+* {forward}`LinearMap.toPolynomialLaw`: the polynomial law induced by a linear map.
+* {forward}`LinearMap.toPolynomialLaw_toFun`: its component at an algebra in any universe is the
+  base change of the linear map.
+* {forward}`LinearMap.ground_toPolynomialLaw`, {forward}`LinearMap.toPolynomialLaw_injective`: the
+  ground map of $`\operatorname{toPolynomialLaw}(u)` is $`u`, so a linear map is determined by its
+  polynomial law.
+* {forward}`LinearMap.toPolynomialLaw_id`, {forward}`LinearMap.toPolynomialLaw_comp`: compatibility
+  with identities and composition.
+* {forward}`LinearMap.toPolynomialLawₗ`: {forward}`LinearMap.toPolynomialLaw` as an $`R`-linear map.
 
 ## References
 
-* N. Roby, *Lois polynômes et lois formelles en théorie des modules*, Ann. Sci. École Norm.
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_, Ann. Sci. École Norm.
   Sup. (3) 80 (1963), 213-348
 -/
 
@@ -45,8 +51,8 @@ universe u
 
 open TensorProduct
 
-/-- After scalar extension, a scalar-valued polynomial law sends `1 ⊗ x` to the image of its
-ground value, under the identification `S ⊗[R] R ≃ₐ[R] S`. -/
+/-- After scalar extension, a scalar-valued polynomial law sends $`1 \otimes x` to the image of its
+ground value, under the identification {lean}`S ⊗[R] R ≃ₐ[R] S`. -/
 theorem PolynomialLaw.rid_toFun_one_tmul {R : Type u} [CommSemiring R]
     {M S : Type*} [AddCommMonoid M] [Module R M] [CommSemiring S] [Algebra R S]
     (f : M →ₚₗ[R] R) (x : M) :
@@ -65,20 +71,22 @@ namespace LinearMap
 variable {R : Type u} [CommSemiring R] {M N P : Type*} [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
 
-/-- The polynomial law `M →ₚₗ[R] N` induced by an `R`-linear map `u`: its component at a
-commutative `R`-algebra `S` is the base change `u.baseChange S : S ⊗[R] M → S ⊗[R] N`. -/
+/-- The polynomial law {lean}`M →ₚₗ[R] N` induced by an {lean}`R`-linear map {lean}`u`: its
+component at a commutative {lean}`R`-algebra $`S` is the base change
+$`\operatorname{baseChange}_S(u) : S \otimes_R M \to S \otimes_R N`. -/
 def toPolynomialLaw (u : M →ₗ[R] N) : M →ₚₗ[R] N where
   toFun' S _ _ := u.baseChange S
   isCompat' φ := funext fun x ↦ rTensor_baseChange φ x u
 
-/-- The component of `u.toPolynomialLaw` at an `R`-algebra in the universe of `R` is the base
-change of `u`; `LinearMap.toPolynomialLaw_toFun` extends this to all universes. -/
+/-- The component of {lean}`u.toPolynomialLaw` at an {lean}`R`-algebra in the universe of {lean}`R`
+is the base change of {lean}`u`; {forward}`LinearMap.toPolynomialLaw_toFun` extends this to all
+universes. -/
 theorem toPolynomialLaw_toFun' (u : M →ₗ[R] N) (S : Type u) [CommSemiring S] [Algebra R S] :
     u.toPolynomialLaw.toFun' S = u.baseChange S :=
   (rfl)
 
-/-- The component of `u.toPolynomialLaw` at an `R`-algebra in an arbitrary universe is the base
-change of `u`. -/
+/-- The component of {lean}`u.toPolynomialLaw` at an {lean}`R`-algebra in an arbitrary universe is
+the base change of {lean}`u`. -/
 @[simp]
 theorem toPolynomialLaw_toFun (u : M →ₗ[R] N) (S : Type*) [CommSemiring S] [Algebra R S] :
     u.toPolynomialLaw.toFun S = u.baseChange S := by
@@ -87,7 +95,7 @@ theorem toPolynomialLaw_toFun (u : M →ₗ[R] N) (S : Type*) [CommSemiring S] [
   rw [← PolynomialLaw.isCompat_apply, ← PolynomialLaw.toFun'_eq_toFun, toPolynomialLaw_toFun']
   exact rTensor_baseChange ψ p u
 
-/-- The ground map of the polynomial law of a linear map `u` is `u`. -/
+/-- The ground map of the polynomial law of a linear map {lean}`u` is {lean}`u`. -/
 @[simp]
 theorem ground_toPolynomialLaw (u : M →ₗ[R] N) : u.toPolynomialLaw.ground = u := by
   ext m
@@ -110,7 +118,8 @@ theorem toPolynomialLaw_id : (LinearMap.id : M →ₗ[R] M).toPolynomialLaw = Po
   simp only [toPolynomialLaw_toFun', PolynomialLaw.id_apply', baseChange_id, LinearMap.id_apply,
     id_eq]
 
-/-- The polynomial law of `v ∘ₗ u` is the composite of the polynomial laws of `v` and `u`. -/
+/-- The polynomial law of {lean}`v ∘ₗ u` is the composite of the polynomial laws of {lean}`v` and
+{lean}`u`. -/
 @[simp]
 theorem toPolynomialLaw_comp (v : N →ₗ[R] P) (u : M →ₗ[R] N) :
     (v ∘ₗ u).toPolynomialLaw = v.toPolynomialLaw.comp u.toPolynomialLaw := by
@@ -136,7 +145,7 @@ theorem toPolynomialLaw_smul (r : R) (u : M →ₗ[R] N) :
   simp [baseChange_smul]
 
 variable (R M N) in
-/-- `LinearMap.toPolynomialLaw`, bundled as an `R`-linear map. -/
+/-- {name}`LinearMap.toPolynomialLaw`, bundled as an {lean}`R`-linear map. -/
 def toPolynomialLawₗ : (M →ₗ[R] N) →ₗ[R] M →ₚₗ[R] N where
   toFun := toPolynomialLaw
   map_add' := toPolynomialLaw_add

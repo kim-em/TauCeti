@@ -8,54 +8,61 @@ module
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.RingTheory.PowerSeries.Exp
 import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurwitz convolution and factorial-divided formal power series
 
-To a coefficient sequence `a : ℕ → K` in a semifield one attaches the factorial-divided formal
-power series
+To a coefficient sequence $`a : \mathbb{N} \to K` in a semifield one attaches the factorial-divided
+formal power series
 
-  `TauCeti.ePowerSeries a = ∑ (aₙ / n!) Xⁿ`,
+  $`\operatorname{ePowerSeries}(a) = \sum_n (a_n / n!) X^n`,
 
-which is the formal Borel transform of the ordinary generating series `PowerSeries.mk a = ∑ aₙ Xⁿ`.
+which is the formal Borel transform of the ordinary generating series
+{name}`PowerSeries.mk` of $`a`, that is $`\sum_n a_n X^n`.
 Under this normalization, termwise differentiation shifts the sequence
-(`d⁄dX (ePowerSeries a) = ePowerSeries fun n ↦ a (n + 1)`), the constant-one sequence gives
-`PowerSeries.exp K`, and the Cauchy product of two factorial-divided series corresponds to the
-*Hurwitz* (or binomial) convolution
+($`\frac{d}{dX} \operatorname{ePowerSeries}(a) = \operatorname{ePowerSeries}(n \mapsto a(n + 1))`),
+the constant-one sequence gives {name}`PowerSeries.exp` over $`K`, and the Cauchy product of two
+factorial-divided series corresponds to the _Hurwitz_ (or binomial) convolution
 
-  `TauCeti.hurwitzMul a b n = ∑ k ≤ n, n.choose k • (a k * b (n - k))`
+  $`\operatorname{hurwitzMul}(a, b)(n) = \sum_{k \le n} \binom{n}{k} \cdot (a(k) \, b(n - k))`
 
-of their coefficient sequences (`TauCeti.ePowerSeries_hurwitzMul`).
+of their coefficient sequences ({forward}`TauCeti.ePowerSeries_hurwitzMul`).
 
 In transcendence theory and the arithmetic of linear differential equations, this normalization
-underlies Siegel's E-functions `∑ aₙ zⁿ / n!`: separating the factorial denominator from `aₙ` puts
-the arithmetic size and denominator conditions on `aₙ` on the same geometric scale as for Siegel's
-G-functions `∑ aₙ zⁿ`, while turning analytic multiplication and differentiation of entire
-E-series into Hurwitz convolution and shifts of their coefficient sequences.
+underlies Siegel's E-functions $`\sum a_n z^n / n!`: separating the factorial denominator from
+$`a_n` puts the arithmetic size and denominator conditions on $`a_n` on the same geometric scale as
+for Siegel's G-functions $`\sum a_n z^n`, while turning analytic multiplication and differentiation
+of entire E-series into Hurwitz convolution and shifts of their coefficient sequences.
 
 ## Main definitions
 
-* `TauCeti.hurwitzMul a b`: the binomial convolution `n ↦ ∑ k ≤ n, n.choose k • (a k * b (n - k))`.
-* `TauCeti.ePowerSeries a`: the factorial-divided formal power series `∑ (aₙ / n!) Xⁿ`.
+* {forward_lean (ns := TauCeti)}`TauCeti.hurwitzMul (a : ℕ → ℚ) b`: the binomial convolution
+  $`n \mapsto \sum_{k \le n} \binom{n}{k} \cdot (a(k) \, b(n - k))`.
+* {forward_lean (ns := TauCeti)}`TauCeti.ePowerSeries (a : ℕ → ℚ)`: the factorial-divided formal
+  power series $`\sum_n (a_n / n!) X^n`.
 
 ## Main results
 
-* `TauCeti.hurwitzMul_zero`, `TauCeti.hurwitzMul_succ`, `TauCeti.hurwitzMul_comm`,
-  `TauCeti.hurwitzMul_assoc`, `TauCeti.hurwitzMul_single_single`,
-  `TauCeti.hurwitzMul_single_zero_one_left`, `TauCeti.hurwitzMul_single_zero_one_right`,
-  `TauCeti.hurwitzMul_const_one`, `TauCeti.map_hurwitzMul`, `TauCeti.comp_hurwitzMul`: algebraic
-  laws, evaluations, and ring-homomorphism compatibility of Hurwitz convolution.
-* `TauCeti.ePowerSeries_hurwitzMul`, `TauCeti.derivative_ePowerSeries`,
-  `TauCeti.iterate_derivative_ePowerSeries`, `TauCeti.rescale_ePowerSeries`,
-  `TauCeti.map_ePowerSeries`, `TauCeti.ePowerSeries_const_one`: compatibility of `ePowerSeries`
-  with Hurwitz multiplication, differentiation, rescaling, coefficient maps, and the formal
-  exponential.
+* {forward}`TauCeti.hurwitzMul_zero`, {forward}`TauCeti.hurwitzMul_succ`,
+  {forward}`TauCeti.hurwitzMul_comm`, {forward}`TauCeti.hurwitzMul_assoc`,
+  {forward}`TauCeti.hurwitzMul_single_single`, {forward}`TauCeti.hurwitzMul_single_zero_one_left`,
+  {forward}`TauCeti.hurwitzMul_single_zero_one_right`, {forward}`TauCeti.hurwitzMul_const_one`,
+  {forward}`TauCeti.map_hurwitzMul`, {forward}`TauCeti.comp_hurwitzMul`: algebraic laws,
+  evaluations, and ring-homomorphism compatibility of Hurwitz convolution.
+* {forward}`TauCeti.ePowerSeries_hurwitzMul`, {forward}`TauCeti.derivative_ePowerSeries`,
+  {forward}`TauCeti.iterate_derivative_ePowerSeries`, {forward}`TauCeti.rescale_ePowerSeries`,
+  {forward}`TauCeti.map_ePowerSeries`, {forward}`TauCeti.ePowerSeries_const_one`: compatibility of
+  {forward (full := TauCeti.ePowerSeries)}`ePowerSeries` with Hurwitz multiplication,
+  differentiation, rescaling, coefficient maps, and the formal exponential.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, lecture notes, Arizona Winter School, 2008, §3.1–3.2,
+* F. Beukers, _E-functions and G-functions_, lecture notes, Arizona Winter School, 2008, §3.1–3.2,
   §4.1.
-* S. Fischler and T. Rivoal, *On Siegel's problem for E-functions*, Math. Z. **301** (2022),
+* S. Fischler and T. Rivoal, _On Siegel's problem for E-functions_, Math. Z. *301* (2022),
   1429–1453 (arXiv:1910.06817), Definition 1.
 -/
 
@@ -69,42 +76,42 @@ namespace TauCeti
 
 section HurwitzMul
 
-/-- The *Hurwitz* (or binomial) convolution of two sequences `a, b : ℕ → R`:
-`hurwitzMul a b n = ∑ k ∈ Finset.range (n + 1), n.choose k • (a k * b (n - k))`. -/
+/-- The _Hurwitz_ (or binomial) convolution of two sequences $`a, b : \mathbb{N} \to R`:
+{lean}`hurwitzMul a b n = ∑ k ∈ Finset.range (n + 1), n.choose k • (a k * b (n - k))`. -/
 def hurwitzMul {R : Type*} [Semiring R] (a b : ℕ → R) (n : ℕ) : R :=
   ∑ k ∈ Finset.range (n + 1), n.choose k • (a k * b (n - k))
 
-/-- Unfolding `hurwitzMul` as a finite sum over `Finset.range (n + 1)`. -/
+/-- Unfolding {name}`hurwitzMul` as a finite sum over {lean}`Finset.range (n + 1)`. -/
 theorem hurwitzMul_def {R : Type*} [Semiring R] (a b : ℕ → R) (n : ℕ) :
     hurwitzMul a b n = ∑ k ∈ Finset.range (n + 1), n.choose k • (a k * b (n - k)) :=
   (rfl)
 
-/-- At `n = 0`, `hurwitzMul a b 0 = a 0 * b 0`. -/
+/-- At $`n = 0`, {lean}`hurwitzMul a b 0 = a 0 * b 0`. -/
 @[simp]
 theorem hurwitzMul_zero {R : Type*} [Semiring R] (a b : ℕ → R) :
     hurwitzMul a b 0 = a 0 * b 0 := by
   simp [hurwitzMul_def]
 
-/-- `hurwitzMul` written over `Finset.antidiagonal n`. -/
+/-- {name}`hurwitzMul` written over {lean}`Finset.antidiagonal n`. -/
 theorem hurwitzMul_eq_sum_antidiagonal {R : Type*} [Semiring R] (a b : ℕ → R) (n : ℕ) :
     hurwitzMul a b n = ∑ ij ∈ Finset.antidiagonal n, n.choose ij.1 • (a ij.1 * b ij.2) :=
   (Finset.Nat.sum_antidiagonal_eq_sum_range_succ
     (fun i j ↦ n.choose i • (a i * b j)) n).symm
 
-/-- `hurwitzMul` written with natural-number casts `(n.choose k : R)`. -/
+/-- {name}`hurwitzMul` written with natural-number casts $`(\binom{n}{k} : R)`. -/
 theorem hurwitzMul_eq_sum_cast {R : Type*} [Semiring R] (a b : ℕ → R) (n : ℕ) :
     hurwitzMul a b n = ∑ k ∈ Finset.range (n + 1), (n.choose k : R) * a k * b (n - k) := by
   rw [hurwitzMul_def]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [nsmul_eq_mul, mul_assoc]
 
-/-- Applying a ring homomorphism commutes with `hurwitzMul` at each index. -/
+/-- Applying a ring homomorphism commutes with {name}`hurwitzMul` at each index. -/
 theorem map_hurwitzMul {F R S : Type*} [Semiring R] [Semiring S]
     [FunLike F R S] [RingHomClass F R S] (σ : F) (a b : ℕ → R) (n : ℕ) :
     σ (hurwitzMul a b n) = hurwitzMul (σ ∘ a) (σ ∘ b) n := by
   simp [hurwitzMul_def]
 
-/-- Post-composing with a ring homomorphism commutes with `hurwitzMul`. -/
+/-- Post-composing with a ring homomorphism commutes with {name}`hurwitzMul`. -/
 theorem comp_hurwitzMul {F R S : Type*} [Semiring R] [Semiring S]
     [FunLike F R S] [RingHomClass F R S] (σ : F) (a b : ℕ → R) :
     σ ∘ hurwitzMul a b = hurwitzMul (σ ∘ a) (σ ∘ b) :=
@@ -124,44 +131,44 @@ theorem hurwitzMul_zero_right {R : Type*} [Semiring R] (a : ℕ → R) :
   ext n
   simp [hurwitzMul_def]
 
-/-- `hurwitzMul` distributes over addition on the left. -/
+/-- {name}`hurwitzMul` distributes over addition on the left. -/
 theorem hurwitzMul_add_left {R : Type*} [Semiring R] (a₁ a₂ b : ℕ → R) :
     hurwitzMul (a₁ + a₂) b = hurwitzMul a₁ b + hurwitzMul a₂ b := by
   ext n
   simp [hurwitzMul_def, add_mul, smul_add, Finset.sum_add_distrib]
 
-/-- `hurwitzMul` distributes over addition on the right. -/
+/-- {name}`hurwitzMul` distributes over addition on the right. -/
 theorem hurwitzMul_add_right {R : Type*} [Semiring R] (a b₁ b₂ : ℕ → R) :
     hurwitzMul a (b₁ + b₂) = hurwitzMul a b₁ + hurwitzMul a b₂ := by
   ext n
   simp [hurwitzMul_def, mul_add, smul_add, Finset.sum_add_distrib]
 
-/-- `hurwitzMul` commutes with negation on the left. -/
+/-- {name}`hurwitzMul` commutes with negation on the left. -/
 @[simp]
 theorem hurwitzMul_neg_left {R : Type*} [Ring R] (a b : ℕ → R) :
     hurwitzMul (-a) b = -hurwitzMul a b := by
   ext n
   simp [hurwitzMul_def]
 
-/-- `hurwitzMul` commutes with negation on the right. -/
+/-- {name}`hurwitzMul` commutes with negation on the right. -/
 @[simp]
 theorem hurwitzMul_neg_right {R : Type*} [Ring R] (a b : ℕ → R) :
     hurwitzMul a (-b) = -hurwitzMul a b := by
   ext n
   simp [hurwitzMul_def]
 
-/-- `hurwitzMul` distributes over subtraction on the left. -/
+/-- {name}`hurwitzMul` distributes over subtraction on the left. -/
 theorem hurwitzMul_sub_left {R : Type*} [Ring R] (a₁ a₂ b : ℕ → R) :
     hurwitzMul (a₁ - a₂) b = hurwitzMul a₁ b - hurwitzMul a₂ b := by
   simp [sub_eq_add_neg, hurwitzMul_add_left]
 
-/-- `hurwitzMul` distributes over subtraction on the right. -/
+/-- {name}`hurwitzMul` distributes over subtraction on the right. -/
 theorem hurwitzMul_sub_right {R : Type*} [Ring R] (a b₁ b₂ : ℕ → R) :
     hurwitzMul a (b₁ - b₂) = hurwitzMul a b₁ - hurwitzMul a b₂ := by
   simp [sub_eq_add_neg, hurwitzMul_add_right]
 
-/-- `hurwitzMul` commutes with scalar multiplication in its left argument under
-`[IsScalarTower S R R]`. -/
+/-- {name}`hurwitzMul` commutes with scalar multiplication in its left argument under
+{lean}`[IsScalarTower S R R]`. -/
 @[simp]
 theorem hurwitzMul_smul_left {S R : Type*} [Semiring S] [Semiring R] [Module S R]
     [IsScalarTower S R R] (c : S) (a b : ℕ → R) :
@@ -171,8 +178,8 @@ theorem hurwitzMul_smul_left {S R : Type*} [Semiring S] [Semiring R] [Module S R
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [Pi.smul_apply, smul_mul_assoc, smul_comm (n.choose k) c]
 
-/-- `hurwitzMul` commutes with scalar multiplication in its right argument under
-`[SMulCommClass S R R]`. -/
+/-- {name}`hurwitzMul` commutes with scalar multiplication in its right argument under
+{lean}`[SMulCommClass S R R]`. -/
 @[simp]
 theorem hurwitzMul_smul_right {S R : Type*} [Semiring S] [Semiring R] [Module S R]
     [SMulCommClass S R R] (c : S) (a b : ℕ → R) :
@@ -182,7 +189,7 @@ theorem hurwitzMul_smul_right {S R : Type*} [Semiring S] [Semiring R] [Module S 
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [Pi.smul_apply, mul_smul_comm, smul_comm (n.choose k) c]
 
-/-- Over a commutative semiring, `hurwitzMul` is commutative. -/
+/-- Over a commutative semiring, {name}`hurwitzMul` is commutative. -/
 theorem hurwitzMul_comm {R : Type*} [CommSemiring R] (a b : ℕ → R) :
     hurwitzMul a b = hurwitzMul b a := by
   ext n
@@ -192,7 +199,7 @@ theorem hurwitzMul_comm {R : Type*} [CommSemiring R] (a b : ℕ → R) :
   simp only [Equiv.prodComm_apply, Prod.fst_swap, Prod.snd_swap]
   rw [mul_comm, ← hsum, Nat.choose_symm_add]
 
-/-- `hurwitzMul` is associative. -/
+/-- {name}`hurwitzMul` is associative. -/
 theorem hurwitzMul_assoc {R : Type*} [Semiring R] (a b c : ℕ → R) :
     hurwitzMul (hurwitzMul a b) c = hurwitzMul a (hurwitzMul b c) := by
   ext n
@@ -228,7 +235,7 @@ theorem hurwitzMul_assoc {R : Type*} [Semiring R] (a b c : ℕ → R) :
         refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
         rw [mul_smul, ← mul_smul_comm]
 
-/-- Left Hurwitz multiplication by a sequence supported at `i`. -/
+/-- Left Hurwitz multiplication by a sequence supported at {lean}`i`. -/
 theorem hurwitzMul_single_left {R : Type*} [Semiring R] [DecidableEq ℕ]
     (i : ℕ) (x : R) (b : ℕ → R) (n : ℕ) :
     hurwitzMul (Pi.single i x) b n = if i ≤ n then n.choose i • (x * b (n - i)) else 0 := by
@@ -246,7 +253,7 @@ theorem hurwitzMul_single_left {R : Type*} [Semiring R] [DecidableEq ℕ]
       omega
     simp [Pi.single_eq_of_ne hki]
 
-/-- Right Hurwitz multiplication by a sequence supported at `j`. -/
+/-- Right Hurwitz multiplication by a sequence supported at {lean}`j`. -/
 theorem hurwitzMul_single_right {R : Type*} [Semiring R] [DecidableEq ℕ]
     (a : ℕ → R) (j : ℕ) (y : R) (n : ℕ) :
     hurwitzMul a (Pi.single j y) n = if j ≤ n then n.choose j • (a (n - j) * y) else 0 := by
@@ -267,7 +274,8 @@ theorem hurwitzMul_single_right {R : Type*} [Semiring R] [DecidableEq ℕ]
       omega
     simp [Pi.single_eq_of_ne hsub]
 
-/-- Hurwitz product of two single-term sequences `Pi.single i x` and `Pi.single j y`. -/
+/-- Hurwitz product of two single-term sequences {lean}`(Pi.single i x : ℕ → R)` and
+{lean}`(Pi.single j y : ℕ → R)`. -/
 @[simp]
 theorem hurwitzMul_single_single {R : Type*} [Semiring R] [DecidableEq ℕ]
     (i j : ℕ) (x y : R) :
@@ -283,21 +291,21 @@ theorem hurwitzMul_single_single {R : Type*} [Semiring R] [DecidableEq ℕ]
     · rw [Pi.single_eq_of_ne (by omega), mul_zero, smul_zero]
     · rfl
 
-/-- `Pi.single 0 1` is the left identity for `hurwitzMul`. -/
+/-- {lean}`(Pi.single 0 1 : ℕ → R)` is the left identity for {name}`hurwitzMul`. -/
 @[simp]
 theorem hurwitzMul_single_zero_one_left {R : Type*} [Semiring R] [DecidableEq ℕ] (b : ℕ → R) :
     hurwitzMul (Pi.single 0 1) b = b := by
   ext n
   simp [hurwitzMul_single_left]
 
-/-- `Pi.single 0 1` is the right identity for `hurwitzMul`. -/
+/-- {lean}`(Pi.single 0 1 : ℕ → R)` is the right identity for {name}`hurwitzMul`. -/
 @[simp]
 theorem hurwitzMul_single_zero_one_right {R : Type*} [Semiring R] [DecidableEq ℕ] (a : ℕ → R) :
     hurwitzMul a (Pi.single 0 1) = a := by
   ext n
   simp [hurwitzMul_single_right]
 
-/-- Hurwitz product of two constant-one sequences is `2 ^ n`. -/
+/-- Hurwitz product of two constant-one sequences is $`2^n`. -/
 @[simp]
 theorem hurwitzMul_const_one {R : Type*} [Semiring R] (n : ℕ) :
     hurwitzMul (fun _ ↦ (1 : R)) (fun _ ↦ (1 : R)) n = 2 ^ n := by
@@ -305,7 +313,7 @@ theorem hurwitzMul_const_one {R : Type*} [Semiring R] (n : ℕ) :
   simp only [mul_one, nsmul_eq_mul, ← Nat.cast_sum, Nat.sum_range_choose, Nat.cast_pow,
     Nat.cast_ofNat]
 
-/-- Leibniz rule for Hurwitz convolution under the forward shift `n ↦ n + 1`. -/
+/-- Leibniz rule for Hurwitz convolution under the forward shift $`n \mapsto n + 1`. -/
 theorem hurwitzMul_succ {R : Type*} [Semiring R] (a b : ℕ → R) (n : ℕ) :
     hurwitzMul a b (n + 1) =
       hurwitzMul (fun k ↦ a (k + 1)) b n + hurwitzMul a (fun k ↦ b (k + 1)) n := by
@@ -331,30 +339,30 @@ end HurwitzMul
 
 section EPowerSeries
 
-/-- The factorial-divided formal power series `∑ (aₙ / n!) Xⁿ` attached to a sequence
-`a : ℕ → K`. -/
+/-- The factorial-divided formal power series $`\sum_n (a_n / n!) X^n` attached to a sequence
+$`a : \mathbb{N} \to K`. -/
 def ePowerSeries {K : Type*} [Semifield K] (a : ℕ → K) : K⟦X⟧ :=
   PowerSeries.mk fun n ↦ a n / n.factorial
 
-/-- Unfolding `ePowerSeries` as `PowerSeries.mk fun n ↦ a n / n.factorial`. -/
+/-- Unfolding {name}`ePowerSeries` as {lean}`PowerSeries.mk fun n ↦ a n / n.factorial`. -/
 theorem ePowerSeries_def {K : Type*} [Semifield K] (a : ℕ → K) :
     ePowerSeries a = PowerSeries.mk fun n ↦ a n / n.factorial :=
   (rfl)
 
-/-- The `n`-th coefficient of `ePowerSeries a` is `a n / n!`. -/
+/-- The {lean}`n`-th coefficient of {lean}`ePowerSeries a` is $`a(n) / n!`. -/
 @[simp]
 theorem coeff_ePowerSeries {K : Type*} [Semifield K] (a : ℕ → K) (n : ℕ) :
     PowerSeries.coeff n (ePowerSeries a) = a n / n.factorial :=
   PowerSeries.coeff_mk n _
 
-/-- The constant term of `ePowerSeries a` is `a 0`. -/
+/-- The constant term of {lean}`ePowerSeries a` is {lean}`a 0`. -/
 @[simp]
 theorem constantCoeff_ePowerSeries {K : Type*} [Semifield K] (a : ℕ → K) :
     PowerSeries.constantCoeff (ePowerSeries a) = a 0 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_ePowerSeries, Nat.factorial_zero,
     Nat.cast_one, div_one]
 
-/-- In characteristic zero, `ePowerSeries` is injective. -/
+/-- In characteristic zero, {name}`ePowerSeries` is injective. -/
 theorem ePowerSeries_injective {K : Type*} [Semifield K] [CharZero K] :
     Function.Injective (ePowerSeries (K := K)) := by
   intro a b hab
@@ -377,28 +385,28 @@ theorem ePowerSeries_zero {K : Type*} [Semifield K] :
   ext n
   simp
 
-/-- `ePowerSeries` preserves addition. -/
+/-- {name}`ePowerSeries` preserves addition. -/
 @[simp]
 theorem ePowerSeries_add {K : Type*} [Semifield K] (a b : ℕ → K) :
     ePowerSeries (a + b) = ePowerSeries a + ePowerSeries b := by
   ext n
   simp [add_div]
 
-/-- `ePowerSeries` preserves negation. -/
+/-- {name}`ePowerSeries` preserves negation. -/
 @[simp]
 theorem ePowerSeries_neg {K : Type*} [Field K] (a : ℕ → K) :
     ePowerSeries (-a) = -ePowerSeries a := by
   ext n
   simp [neg_div]
 
-/-- `ePowerSeries` preserves subtraction. -/
+/-- {name}`ePowerSeries` preserves subtraction. -/
 @[simp]
 theorem ePowerSeries_sub {K : Type*} [Field K] (a b : ℕ → K) :
     ePowerSeries (a - b) = ePowerSeries a - ePowerSeries b := by
   ext n
   simp [sub_div]
 
-/-- `ePowerSeries` commutes with scalar multiplication. -/
+/-- {name}`ePowerSeries` commutes with scalar multiplication. -/
 @[simp]
 theorem ePowerSeries_smul {S K : Type*} [Semiring S] [Semifield K] [Module S K]
     [IsScalarTower S K K] (c : S) (a : ℕ → K) :
@@ -406,7 +414,7 @@ theorem ePowerSeries_smul {S K : Type*} [Semiring S] [Semifield K] [Module S K]
   ext n
   simp [div_eq_mul_inv, smul_mul_assoc]
 
-/-- `ePowerSeries` on a sequence supported at `n` gives `(c / n!) • X ^ n`. -/
+/-- {name}`ePowerSeries` on a sequence supported at {lean}`n` gives $`(c / n!) \cdot X^n`. -/
 theorem ePowerSeries_single {K : Type*} [Semifield K] [DecidableEq ℕ] (n : ℕ) (c : K) :
     ePowerSeries (Pi.single n c) = (c / n.factorial) • PowerSeries.X ^ n := by
   ext m
@@ -416,22 +424,23 @@ theorem ePowerSeries_single {K : Type*} [Semifield K] [DecidableEq ℕ] (n : ℕ
     simp
   · simp [hmn]
 
-/-- `ePowerSeries` on `Pi.single 0 c` is the constant power series `C c`. -/
+/-- {name}`ePowerSeries` on {lean}`(Pi.single 0 c : ℕ → K)` is the constant power series
+{lean}`PowerSeries.C c`. -/
 @[simp]
 theorem ePowerSeries_single_zero {K : Type*} [Semifield K] [DecidableEq ℕ] (c : K) :
     ePowerSeries (Pi.single 0 c) = PowerSeries.C c := by
   ext m
   cases m <;> simp [PowerSeries.coeff_C]
 
-/-- The constant-one sequence maps to the formal exponential series `PowerSeries.exp K`. -/
+/-- The constant-one sequence maps to the formal exponential series {lean}`PowerSeries.exp K`. -/
 @[simp]
 theorem ePowerSeries_const_one {K : Type*} [Field K] [CharZero K] :
     ePowerSeries (fun _ ↦ (1 : K)) = PowerSeries.exp K := by
   ext n
   simp
 
-/-- **Product of factorial-divided series.** The Cauchy product of `ePowerSeries a` and
-`ePowerSeries b` is the factorial-divided series of `hurwitzMul a b`. -/
+/-- *Product of factorial-divided series.* The Cauchy product of {lean}`ePowerSeries a` and
+{lean}`ePowerSeries b` is the factorial-divided series of {lean}`hurwitzMul a b`. -/
 @[simp]
 theorem ePowerSeries_hurwitzMul {K : Type*} [Semifield K] [CharZero K] (a b : ℕ → K) :
     ePowerSeries (hurwitzMul a b) = ePowerSeries a * ePowerSeries b := by
@@ -452,7 +461,7 @@ theorem ePowerSeries_hurwitzMul {K : Type*} [Semifield K] [CharZero K] (a b : �
       = a ij.1 * b ij.2 * ((n.choose ij.1 : K) * ij.1.factorial * ij.2.factorial) := by ring
     _ = a ij.1 * b ij.2 * n.factorial := by rw [hchoose]
 
-/-- Differentiating `ePowerSeries a` shifts the coefficient sequence by `1`. -/
+/-- Differentiating {lean}`ePowerSeries a` shifts the coefficient sequence by $`1`. -/
 @[simp]
 theorem derivative_ePowerSeries {K : Type*} [Semifield K] [CharZero K] (a : ℕ → K) :
     d⁄dX (ePowerSeries a) = ePowerSeries fun n ↦ a (n + 1) := by
@@ -461,7 +470,8 @@ theorem derivative_ePowerSeries {K : Type*} [Semifield K] [CharZero K] (a : ℕ 
     Nat.cast_mul, ← div_div, div_right_comm, ← Nat.cast_add_one,
     div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero n))]
 
-/-- Iterated differentiation of `ePowerSeries a` shifts the coefficient sequence by `m`. -/
+/-- Iterated differentiation of {lean}`ePowerSeries a` shifts the coefficient sequence by {lean}`m`.
+-/
 @[simp]
 theorem iterate_derivative_ePowerSeries {K : Type*} [Semifield K] [CharZero K]
     (a : ℕ → K) (m : ℕ) :
@@ -472,13 +482,13 @@ theorem iterate_derivative_ePowerSeries {K : Type*} [Semifield K] [CharZero K]
     rw [Function.iterate_succ_apply, derivative_ePowerSeries, ih]
     simp [Nat.add_assoc]
 
-/-- Rescaling the variable of `ePowerSeries a` by `c` multiplies `a n` by `c ^ n`. -/
+/-- Rescaling the variable of {lean}`ePowerSeries a` by {lean}`c` multiplies $`a(n)` by $`c^n`. -/
 theorem rescale_ePowerSeries {K : Type*} [Semifield K] (c : K) (a : ℕ → K) :
     PowerSeries.rescale c (ePowerSeries a) = ePowerSeries fun n ↦ c ^ n * a n := by
   ext n
   simp [PowerSeries.coeff_rescale, mul_div_assoc]
 
-/-- Applying a semifield homomorphism coefficientwise commutes with `ePowerSeries`. -/
+/-- Applying a semifield homomorphism coefficientwise commutes with {name}`ePowerSeries`. -/
 theorem map_ePowerSeries {K K' : Type*} [Semifield K] [Semifield K'] (σ : K →+* K') (a : ℕ → K) :
     PowerSeries.map σ (ePowerSeries a) = ePowerSeries (σ ∘ a) := by
   ext n
