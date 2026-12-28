@@ -16,53 +16,64 @@ set_option doc.verso true
 /-!
 # The rotation C⋆-algebras
 
-For a real number `θ`, the integers act on the C⋆-algebra `C(S¹, ℂ)` of continuous functions on
-the unit circle by rotation through the angle `2πθ`: the generator sends `f` to
-`z ↦ f (exp(2πiθ) z)` (`RotationAlgebra.action`). This is the pullback of the rotation action
-`TauCeti.CStarAction.rotation` of the real line along `n ↦ -2πθ n`. The *rotation C⋆-algebra*
-`A_θ = C(S¹, ℂ) ⋊ ℤ` is the full crossed product of this action, for counting measure on `ℤ`
-(`TauCeti.RotationAlgebra θ`). As a crossed product by a discrete group with unital coefficients,
-it is a unital C⋆-algebra.
+For a real number $`\theta`, the integers act on the C⋆-algebra {lean}`C(Circle, ℂ)` of continuous
+functions on the unit circle by rotation through the angle $`2\pi\theta`: the generator sends
+$`f` to $`z \mapsto f(e^{2\pi i\theta} z)` ({forward}`TauCeti.RotationAlgebra.action`). This is
+the pullback of the rotation action {name}`TauCeti.CStarAction.rotation` of the real line along
+$`n \mapsto -2\pi\theta n`. The *rotation C⋆-algebra*
+$`A_\theta = C(S^1, \mathbb{C}) \rtimes \mathbb{Z}` is the full crossed product of this action,
+for counting measure on {lean}`ℤ` ({forward}`TauCeti.RotationAlgebra` of $`\theta`). As a crossed
+product by a discrete group with unital coefficients, it is a unital C⋆-algebra.
 
-It contains two unitaries: `U₁`, the coordinate function `z ↦ z` of the coefficient algebra, and
-`U₂`, the canonical unitary of the generator of `ℤ`. Covariance of the crossed product turns the
-eigenvalue equation `α(z) = exp(2πiθ) z` of the coordinate into the defining relation
-`U₂ U₁ = exp(2πiθ) U₁ U₂` (`RotationAlgebra.U₂_mul_U₁`).
+It contains two unitaries: $`U_1`, the coordinate function $`z \mapsto z` of the coefficient
+algebra, and $`U_2`, the canonical unitary of the generator of {lean}`ℤ`. Covariance of the
+crossed product turns the eigenvalue equation $`\alpha(z) = e^{2\pi i\theta} z` of the coordinate
+into the defining relation $`U_2 U_1 = e^{2\pi i\theta} U_1 U_2`
+({forward}`TauCeti.RotationAlgebra.U₂_mul_U₁`).
 
-The rotation algebra is the *universal C⋆-algebra of this relation*, for every `θ`, rational or
-not (`RotationAlgebra.lift`): for unitaries `V` and `U` of a unital C⋆-algebra `B` with
-`U V = exp(2πiθ) V U` there is exactly one unital ⋆-homomorphism `A_θ → B` sending `U₁` to `V`
-and `U₂` to `U`. It is integrated from a covariant pair: the continuous functional calculus of `V`
-represents `C(S¹, ℂ)`, and conjugation by `U` implements the rotation because it multiplies `V` by
-`exp(2πiθ)`, so `U ^ n f(V) U⁻ⁿ = f(exp(2πiθ n) V)`.
+The rotation algebra is the *universal C⋆-algebra of this relation*, for every $`\theta`, rational
+or not ({forward}`TauCeti.RotationAlgebra.lift`): for unitaries $`V` and $`U` of a unital
+C⋆-algebra $`B` with $`U V = e^{2\pi i\theta} V U` there is exactly one unital ⋆-homomorphism
+$`A_\theta \to B` sending $`U_1` to $`V` and $`U_2` to $`U`. It is integrated from a covariant
+pair: the continuous functional calculus of $`V` represents {lean}`C(Circle, ℂ)`, and conjugation
+by $`U` implements the rotation because it multiplies $`V` by $`e^{2\pi i\theta}`, so
+$`U^n f(V) U^{-n} = f(e^{2\pi i\theta n} V)`.
 
-The smooth noncommutative torus `TauCeti.SmoothNoncommutativeTorus θ` is the algebra of rapidly
-decreasing Fourier series in two unitaries with the same relation.
+The smooth noncommutative torus
+{name (scope := "TauCeti.NoncommutativeGeometry.SmoothTorus.Basic")}`TauCeti.SmoothNoncommutativeTorus`
+of $`\theta` is the algebra of rapidly decreasing Fourier series in two unitaries with the same
+relation.
 
 ## Main definitions
 
-* `TauCeti.RotationAlgebra.action θ`: the action of `ℤ` on `C(S¹, ℂ)` by rotation through `2πθ`.
-* `TauCeti.RotationAlgebra θ`: the rotation C⋆-algebra `A_θ = C(S¹, ℂ) ⋊ ℤ`.
-* `TauCeti.RotationAlgebra.U₁`, `TauCeti.RotationAlgebra.U₂`: its unitary generators.
-* `TauCeti.RotationAlgebra.lift`: the universal property.
+* {forward}`TauCeti.RotationAlgebra.action` of $`\theta`: the action of {lean}`ℤ` on
+  {lean}`C(Circle, ℂ)` by rotation through $`2\pi\theta`.
+* {forward}`TauCeti.RotationAlgebra` of $`\theta`: the rotation C⋆-algebra
+  $`A_\theta = C(S^1, \mathbb{C}) \rtimes \mathbb{Z}`.
+* {forward}`TauCeti.RotationAlgebra.U₁`, {forward}`TauCeti.RotationAlgebra.U₂`: its unitary
+  generators.
+* {forward}`TauCeti.RotationAlgebra.lift`: the universal property.
 
 ## Main statements
 
-* `TauCeti.RotationAlgebra.U₂_mul_U₁`, `TauCeti.RotationAlgebra.U₂_mul_U₁_mul_star_U₂`:
-  `U₂ U₁ = exp(2πiθ) U₁ U₂`, equivalently `U₂ U₁ U₂⋆ = exp(2πiθ) U₁`.
-* `TauCeti.RotationAlgebra.starAlgHom_ext`: unital ⋆-homomorphisms out of `A_θ` are determined by
-  their values on `U₁` and `U₂`.
-* `TauCeti.RotationAlgebra.lift_U₁`, `TauCeti.RotationAlgebra.lift_U₂`: the ⋆-homomorphism
-  integrating a pair of unitaries sends `U₁` and `U₂` to them.
-* `TauCeti.RotationAlgebra.lift_coefficient`, `TauCeti.RotationAlgebra.lift_groupUnitary`: its
-  values on the coefficients and on the canonical unitaries, the powers of `U₂`.
+* {forward}`TauCeti.RotationAlgebra.U₂_mul_U₁` and
+  {forward}`TauCeti.RotationAlgebra.U₂_mul_U₁_mul_star_U₂`:
+  $`U_2 U_1 = e^{2\pi i\theta} U_1 U_2`, equivalently $`U_2 U_1 U_2^\star = e^{2\pi i\theta} U_1`.
+* {forward}`TauCeti.RotationAlgebra.starAlgHom_ext`: unital ⋆-homomorphisms out of $`A_\theta` are
+  determined by their values on $`U_1` and $`U_2`.
+* {forward}`TauCeti.RotationAlgebra.lift_U₁`, {forward}`TauCeti.RotationAlgebra.lift_U₂`: the
+  ⋆-homomorphism integrating a pair of unitaries sends $`U_1` and $`U_2` to them.
+* {forward}`TauCeti.RotationAlgebra.lift_coefficient`,
+  {forward}`TauCeti.RotationAlgebra.lift_groupUnitary`: its values on the coefficients and on the
+  canonical unitaries, the powers of $`U_2`.
 
 ## References
 
 * M. A. Rieffel, _C⋆-algebras associated with irrational rotations_, Pacific J. Math. 93 (1981),
   415–429.
 * K. R. Davidson, _C⋆-Algebras by Example_, Fields Institute Monographs 6, AMS (1996), Chapter VI
-  (the rotation algebras as crossed products `C(𝕋) ⋊ ℤ` and their universal property).
+  (the rotation algebras as crossed products $`C(\mathbb{T}) \rtimes \mathbb{Z}` and their
+  universal property).
 * Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 -/
 

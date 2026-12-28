@@ -12,46 +12,51 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Localization
 set_option doc.verso true
 
 /-!
-# Polynomial and Laurent presentations of the local Hecke rings of `GL_n`
+# Polynomial and Laurent presentations of the local Hecke rings of $`\mathrm{GL}_n`
 
-Let `K = GL_n(ℤ_p)`. By Shimura's Theorem 3.20 (`HeckeRing.GLn.polynomialRingEquiv`), the
-`p`-local subring `R_p` of the integral Hecke ring of `GL_n` is the polynomial ring
-`ℤ[X₀, …, X_{n-1}]`, where `X k` is the operator `HeckeRing.GLn.heckeGen n p k`, that is
-`T(1, …, 1, p, …, p)` with `k + 1` entries equal to `p`. The integral comparison
-`HeckeRing.GLn.pLocalSubringPadicEquiv` identifies `R_p` with the integral local Hecke ring
-`H(K, M_n(ℤ_p) ∩ GL_n(ℚ_p))`, so this ring is `ℤ[X₀, …, X_{n-1}]` too, with `X k` acting as the
-double coset of `diag(1, …, 1, p, …, p)` and the last variable `X_{n-1}` as the central coset
-`[K (p I) K]`.
+Let $`K = \mathrm{GL}_n(\mathbb{Z}_p)`. By Shimura's Theorem 3.20
+({name}`HeckeRing.GLn.polynomialRingEquiv`), the $`p`-local subring $`R_p` of the integral Hecke
+ring of $`\mathrm{GL}_n` is the polynomial ring $`\mathbb{Z}[X_0, \ldots, X_{n-1}]`, where $`X_k`
+is the operator {forward_lean}`HeckeRing.GLn.heckeGen n p k`, that is
+$`T(1, \ldots, 1, p, \ldots, p)` with $`k + 1` entries equal to $`p`. The integral comparison
+{name}`HeckeRing.GLn.pLocalSubringPadicEquiv` identifies $`R_p` with the integral local Hecke ring
+$`H(K, M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))`, so this ring is
+$`\mathbb{Z}[X_0, \ldots, X_{n-1}]` too, with $`X_k` acting as the double coset of
+$`\operatorname{diag}(1, \ldots, 1, p, \ldots, p)` and the last variable $`X_{n-1}` as the central
+coset $`[K (p I) K]`.
 
-The rational local Hecke ring `H(K, GL_n(ℚ_p))` is the localization of the integral one away from
-`[K (p I) K]` (`HeckeRing.GLn.isLocalization_away_padicScalarElem`), so inverting `X_{n-1}` gives
-the full spherical ring: the rational local Hecke ring is `ℤ[X₀, …, X_{n-1}, X_{n-1}⁻¹]`. The
-integral inclusion `HeckeRing.GLn.padicIntegralToRationalRingHom` stays a separate map: on
-polynomials, the Laurent presentation is the polynomial one followed by it. Composed with the
-global Laurent presentation `HeckeRing.GLn.laurentPolynomialRingEquiv`, it gives the rational
-comparison between the `p`-local rational Hecke ring `HeckeRing.GLn.pLocalRationalSubring n p` and
-the rational local Hecke ring, which extends the integral comparison.
+The rational local Hecke ring $`H(K, \mathrm{GL}_n(\mathbb{Q}_p))` is the localization of the
+integral one away from $`[K (p I) K]` ({name}`HeckeRing.GLn.isLocalization_away_padicScalarElem`),
+so inverting $`X_{n-1}` gives the full spherical ring: the rational local Hecke ring is
+$`\mathbb{Z}[X_0, \ldots, X_{n-1}, X_{n-1}^{-1}]`. The integral inclusion
+{name}`HeckeRing.GLn.padicIntegralToRationalRingHom` stays a separate map: on polynomials, the
+Laurent presentation is the polynomial one followed by it. Composed with the global Laurent
+presentation {name}`HeckeRing.GLn.laurentPolynomialRingEquiv`, it gives the rational comparison
+between the $`p`-local rational Hecke ring {forward_lean}`HeckeRing.GLn.pLocalRationalSubring n p`
+and the rational local Hecke ring, which extends the integral comparison.
 
 ## Main definitions
 
-* `HeckeRing.GLn.polynomialRingPadicEquiv n p`: `ℤ[X₀, …, X_{n-1}]` is the integral local Hecke
-  ring.
-* `HeckeRing.GLn.laurentPolynomialRingPadicEquiv n p`: `ℤ[X₀, …, X_{n-1}, X_{n-1}⁻¹]` is the
-  rational local Hecke ring.
-* `HeckeRing.GLn.pLocalRationalSubringPadicEquiv n p`: the rational comparison between
-  `HeckeRing.GLn.pLocalRationalSubring n p` and the rational local Hecke ring.
+* {forward}`HeckeRing.GLn.polynomialRingPadicEquiv`: $`\mathbb{Z}[X_0, \ldots, X_{n-1}]` is the
+  integral local Hecke ring.
+* {forward}`HeckeRing.GLn.laurentPolynomialRingPadicEquiv`:
+  $`\mathbb{Z}[X_0, \ldots, X_{n-1}, X_{n-1}^{-1}]` is the rational local Hecke ring.
+* {forward}`HeckeRing.GLn.pLocalRationalSubringPadicEquiv`: the rational comparison between
+  {forward_lean}`HeckeRing.GLn.pLocalRationalSubring n p` and the rational local Hecke ring.
 
 ## Main results
 
-* `HeckeRing.GLn.polynomialRingPadicEquiv_X`, `HeckeRing.GLn.polynomialRingPadicEquiv_X_rev_zero`:
-  `X k` acts as the double coset of `diag(1, …, 1, p, …, p)`, and the last variable as
-  `[K (p I) K]`.
-* `HeckeRing.GLn.laurentPolynomialRingPadicEquiv_algebraMap`: on polynomials, the Laurent
+* {forward}`HeckeRing.GLn.polynomialRingPadicEquiv_X`,
+  {forward}`HeckeRing.GLn.polynomialRingPadicEquiv_X_rev_zero`: $`X_k` acts as the double coset
+  of $`\operatorname{diag}(1, \ldots, 1, p, \ldots, p)`, and the last variable as $`[K (p I) K]`.
+* {forward}`HeckeRing.GLn.laurentPolynomialRingPadicEquiv_algebraMap`: on polynomials, the Laurent
   presentation is the polynomial one followed by the integral inclusion.
-* `HeckeRing.GLn.laurentPolynomialRingPadicEquiv_invSelf`: `X_{n-1}⁻¹` acts as `[K (p⁻¹ I) K]`.
-* `HeckeRing.GLn.pLocalRationalSubringPadicEquiv_integralToRationalLocal`,
-  `HeckeRing.GLn.pLocalRationalSubringPadicEquiv_inv_scalarLocalUnit`: the rational comparison
-  extends the integral one and sends the inverse of `T(p, …, p)` to `[K (p⁻¹ I) K]`.
+* {forward}`HeckeRing.GLn.laurentPolynomialRingPadicEquiv_invSelf`: $`X_{n-1}^{-1}` acts as
+  $`[K (p^{-1} I) K]`.
+* {forward}`HeckeRing.GLn.pLocalRationalSubringPadicEquiv_integralToRationalLocal`,
+  {forward}`HeckeRing.GLn.pLocalRationalSubringPadicEquiv_inv_scalarLocalUnit`: the rational
+  comparison extends the integral one and sends the inverse of $`T(p, \ldots, p)` to
+  $`[K (p^{-1} I) K]`.
 
 ## References
 

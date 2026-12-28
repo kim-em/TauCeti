@@ -20,10 +20,11 @@ transcription notes, expected counts, and decidable checks on the transcription.
 
 The presentation uses the Coxeter graph
 
-```
-  a --5-- b --3-- c --8-- d --3-- e
-  b --3-- f --4-- g --3-- b
-```
+$$`\begin{array}{l}
+a \overset{5}{\text{---}} b \overset{3}{\text{---}} c
+  \overset{8}{\text{---}} d \overset{3}{\text{---}} e \\
+b \overset{3}{\text{---}} f \overset{4}{\text{---}} g \overset{3}{\text{---}} b
+\end{array}`
 
 where every generator is an involution and every omitted edge has label $`2`. In particular, the
 graph contributes seven square relations and one product-order relation for each of the twenty-one

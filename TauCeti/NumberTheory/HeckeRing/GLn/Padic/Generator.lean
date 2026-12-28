@@ -11,20 +11,22 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Basic
 set_option doc.verso true
 
 /-!
-# Shimura's generator `T(p, …, p)` in the local Hecke ring of `GL_n`
+# Shimura's generator $`T(p, \ldots, p)` in the local Hecke ring of $`\mathrm{GL}_n`
 
-The Laurent presentation `HeckeRing.GLn.laurentPolynomialRingEquiv` of the `p`-local rational
-Hecke ring of `GL_n` inverts the last of Shimura's generators `HeckeRing.GLn.heckeGen` of the
-`p`-local subring `R_p`, the operator `T(p, …, p)`. The comparison
-`HeckeRing.GLn.pLocalSubringPadicEquiv` of `R_p` with the integral local Hecke ring
-`H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))` sends it to the central coset `[K (p I) K]`
-(`HeckeRing.GLn.padicScalarElem`), which becomes the unit `HeckeRing.GLn.padicScalarUnit` of the
-rational local Hecke ring. This module links the two presentations and so imports both.
+The Laurent presentation
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Localization")}`HeckeRing.GLn.laurentPolynomialRingEquiv`
+of the $`p`-local rational Hecke ring of $`\mathrm{GL}_n` inverts the last of Shimura's generators
+{name}`HeckeRing.GLn.heckeGen` of the $`p`-local subring $`R_p`, the operator $`T(p, \ldots, p)`.
+The comparison {name}`HeckeRing.GLn.pLocalSubringPadicEquiv` of $`R_p` with the integral local
+Hecke ring $`H(\mathrm{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))`
+sends it to the central coset $`[K (p I) K]` ({name}`HeckeRing.GLn.padicScalarElem`), which becomes
+the unit {name}`HeckeRing.GLn.padicScalarUnit` of the rational local Hecke ring. This module links
+the two presentations and so imports both.
 
 ## Main results
 
-* `HeckeRing.GLn.pLocalSubringPadicEquiv_heckeGen_rev_zero`: the comparison sends `T(p, …, p)` to
-  `[K (p I) K]`.
+* {forward}`HeckeRing.GLn.pLocalSubringPadicEquiv_heckeGen_rev_zero`: the comparison sends
+  $`T(p, \ldots, p)` to $`[K (p I) K]`.
 
 ## References
 

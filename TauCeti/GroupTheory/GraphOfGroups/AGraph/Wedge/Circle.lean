@@ -264,7 +264,8 @@ end
 variable {n : ι → ℕ}
 
 /-- The reverse of the last dart of the {lean}`i`-th circle starts with the label $`h^{-1}`, by
-definition of {name}`wedgeLabel`. -/
+definition of the wedge's start labels in
+{module}`TauCeti.GroupTheory.GraphOfGroups.AGraph.Wedge.Basic`. -/
 private theorem labelα_rev_circleWedge_none (t : ∀ i, IndexedPath 𝔸 v₀ v₀ (n i))
     (K : Subgroup (𝔸.vertexGroup v₀)) (i : ι) :
     (circleWedge t K).labelα ((circleWedge t K).graph.rev (⟨i, none⟩, true)) =

@@ -18,49 +18,58 @@ set_option doc.verso true
 /-!
 # The norm on the unit filtration, with the Herbrand shift
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields, and let
-`ψℕ_{L/K} : ℕ → ℕ` be its integral inverse Herbrand function. This file proves that the norm
-carries the unit filtration of `L` into that of `K` after the Herbrand shift:
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields, and let
+$`\psi^{\mathbb{N}}_{L/K} : \mathbb{N} \to \mathbb{N}` be its integral inverse Herbrand function.
+This file proves that the norm carries the unit filtration of $`L` into that of $`K` after the
+Herbrand shift:
 
-`N_{L/K}(U(L, ψℕ_{L/K}(n))) ⊆ U(K, n)`   and   `N_{L/K}(U(L, ψℕ_{L/K}(n) + 1)) ⊆ U(K, n + 1)`
+$$`N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n))) \subseteq U(K, n) \quad\text{and}\quad N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n) + 1)) \subseteq U(K, n + 1)`
 
-for every `n : ℕ`. Read without the shift, these give
-`N_{L/K}(U(L, i)) ⊆ U(K, ⌊φ_{L/K}(i)⌋)`. The shift cannot be dropped:
-`N_{L/K}(U(L, n)) ⊆ U(K, n)` fails in general for ramified extensions
-(`TauCeti.not_map_normUnits_unitFiltration_le`). These inclusions are the input to the
+for every $`n \in \mathbb{N}`. Read without the shift, these give
+$`N_{L/K}(U(L, i)) \subseteq U(K, \lfloor\varphi_{L/K}(i)\rfloor)`. The shift cannot be dropped:
+$`N_{L/K}(U(L, n)) \subseteq U(K, n)` fails in general for ramified extensions
+({name}`TauCeti.not_map_normUnits_unitFiltration_le`). These inclusions are the input to the
 comparison of the norm group of an abelian extension with its upper ramification filtration,
 through which its conductor is computed.
 
-Wintenberger’s estimate bounds the norm additivity defect `N(α + β) - N(α) - N(β)` by
-`𝓂[K] ^ ⌈(p - 1) * u / p⌉₊` when `G^u = Gal(L/K)`, where `p` is the residue characteristic.
-This gives the additivity input for norm maps between the truncated integer rings
-`𝒪_E / 𝔪^{r(E)}` in the field-of-norms construction. In prime degree it comes from the different:
-Hilbert's formula bounds `d(L/K)` below, and the trace terms of the norm expansion are bounded by
-the different. In general `G^u` is a `p`-group, so `L/K` is a tower of Galois steps of degree `p`,
-each inheriting `G^u = Gal`; along `L/F/K`, write `N_{L/F}(α + β) = N(α) + N(β) + γ` and apply the
-estimate for `F/K` to the three terms.
+Wintenberger’s estimate bounds the norm additivity defect
+$`N(\alpha + \beta) - N(\alpha) - N(\beta)` by $`\mathcal{m}[K]^{\lceil (p - 1) u / p \rceil}`
+when $`G^u = \operatorname{Gal}(L/K)`, where $`p` is the residue characteristic. This gives the
+additivity input for norm maps between the
+truncated integer rings $`\mathcal{O}_E / \mathfrak{m}^{r(E)}` in the field-of-norms construction.
+In prime degree it comes from the different: Hilbert's formula bounds $`d(L/K)` below, and the trace
+terms of the norm expansion are bounded by the different. In general $`G^u` is a $`p`-group, so
+$`L/K` is a tower of Galois steps of degree $`p`, each inheriting $`G^u = \operatorname{Gal}`; along
+$`L/F/K`, write $`N_{L/F}(\alpha + \beta) = N(\alpha) + N(\beta) + \gamma` and apply the estimate
+for $`F/K` to the three terms.
 
 The proof is Serre's. The trace bound in
-`TauCeti.NumberTheory.LocalField.Different.Herbrand` comes first: Hilbert's formula
-`d(L/K) = ∑_{i ≥ 0} (#G_i - 1)` and the defining identity `#G_1 + ⋯ + #G_m = n · #G_0` of
-`m = ψℕ_{L/K}(n)` give `e(L/K) (n + 1) ≤ ψℕ_{L/K}(n) + 1 + d(L/K)`, so the trace carries
-`𝓂[L] ^ (ψℕ_{L/K}(n) + 1)` into `𝓂[K] ^ (n + 1)`. For a Galois extension of prime degree, the
-expansion `N(1 + x) = 1 + Tr(x) + Tr(y) + N(x)` with `y ∈ 𝓂[L] ^ (2m)` reduces the inclusion to
-this bound and to `N(𝓂[L] ^ m) ⊆ 𝓂[K] ^ m`. In general the Galois group is solvable, so it has a
-normal subgroup of prime index, whose fixed field `F` is Galois of prime degree over `K`; the norm
-is transitive, `N_{L/K} = N_{F/K} ∘ N_{L/F}`, and so is the inverse Herbrand function,
-`ψℕ_{L/K} = ψℕ_{L/F} ∘ ψℕ_{F/K}`, so induction on the degree concludes.
+{module}`TauCeti.NumberTheory.LocalField.Different.Herbrand` comes first: Hilbert's formula
+$`d(L/K) = \sum_{i \ge 0} (\#G_i - 1)` and the defining identity
+$`\#G_1 + \cdots + \#G_m = n \cdot \#G_0` of $`m = \psi^{\mathbb{N}}_{L/K}(n)` give
+$`e(L/K) (n + 1) \le \psi^{\mathbb{N}}_{L/K}(n) + 1 + d(L/K)`, so the trace carries
+$`\mathcal{m}[L]^{\psi^{\mathbb{N}}_{L/K}(n) + 1}` into $`\mathcal{m}[K]^{n + 1}`. For a Galois
+extension of prime degree, the expansion
+$`N(1 + x) = 1 + \operatorname{Tr}(x) + \operatorname{Tr}(y) + N(x)` with
+$`y \in \mathcal{m}[L]^{2m}` reduces the inclusion to this bound and to
+$`N(\mathcal{m}[L]^m) \subseteq \mathcal{m}[K]^m`. In general the Galois group is solvable, so it
+has a normal subgroup of prime index, whose fixed field $`F` is Galois of prime degree over $`K`;
+the norm is transitive, $`N_{L/K} = N_{F/K} \circ N_{L/F}`, and so is the inverse Herbrand
+function, $`\psi^{\mathbb{N}}_{L/K} = \psi^{\mathbb{N}}_{L/F} \circ \psi^{\mathbb{N}}_{F/K}`, so
+induction on the degree concludes.
 
 ## Main results
 
-* `TauCeti.map_normUnits_unitFiltration_psiNat_add_one_le`:
-  `N_{L/K}(U(L, ψℕ_{L/K}(n) + 1)) ⊆ U(K, n + 1)`.
-* `TauCeti.map_normUnits_unitFiltration_psiNat_le`: `N_{L/K}(U(L, ψℕ_{L/K}(n))) ⊆ U(K, n)`.
-* `TauCeti.map_normUnits_unitFiltration_le_floor_herbrand`: the unshifted form,
-  `N_{L/K}(U(L, i)) ⊆ U(K, ⌊φ_{L/K}(i)⌋)`.
-* `TauCeti.norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_upperRamificationGroup_eq_top`:
-  if `G^u = Gal(L/K)` and `p` is the residue characteristic, then
-  `N(α + β) - N(α) - N(β) ∈ 𝓂[K] ^ ⌈(p - 1) * u / p⌉₊` for integral `α` and `β`.
+* {name}`TauCeti.map_normUnits_unitFiltration_psiNat_add_one_le`:
+  $`N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n) + 1)) \subseteq U(K, n + 1)`.
+* {name}`TauCeti.map_normUnits_unitFiltration_psiNat_le`:
+  $`N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n))) \subseteq U(K, n)`.
+* {name}`TauCeti.map_normUnits_unitFiltration_le_floor_herbrand`: the unshifted form,
+  $`N_{L/K}(U(L, i)) \subseteq U(K, \lfloor\varphi_{L/K}(i)\rfloor)`.
+* {name}`TauCeti.norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_upperRamificationGroup_eq_top`
+  if $`G^u = \operatorname{Gal}(L/K)` and $`p` is the residue characteristic, then
+  $`N(\alpha + \beta) - N(\alpha) - N(\beta) \in \mathcal{m}[K]^{\lceil (p - 1) u / p \rceil}` for
+  integral $`\alpha` and $`\beta`.
 
 ## References
 

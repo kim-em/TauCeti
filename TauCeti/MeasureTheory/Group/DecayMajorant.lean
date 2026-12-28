@@ -13,46 +13,52 @@ set_option doc.verso true
 /-!
 # Decay majorants
 
-Let `G` carry a measure `μq` and let `S` translate `G` on the left through `j : S →* G`.
-In applications `μq` computes integrals over a quotient `U \ G` by a subgroup `U` whose left
-translations, like those of `S`, fix `A` and the norms `‖W t‖`. Let `w : G → [0, ∞]` be a weight,
-such as a power of a length function, and let `W t` (`t : ι`) be a family of functions on `G`.
-A _decay majorant_ of the family with bound `C` is a measurable left `S`-invariant function
-`A : G → [0, ∞]` that dominates every `w * ‖W t‖`, is bounded by a finite number `a`, and has
-`a * ∫ A ≤ C` (`TauCeti.IsDecayMajorant`).
+Let $`G` carry a measure $`\mu_q` and let $`S` translate $`G` on the left through a monoid
+homomorphism $`j : S \to G`. In applications $`\mu_q` computes integrals over a quotient
+$`U \backslash G` by a subgroup $`U` whose left translations, like those of $`S`, fix $`A` and the
+norms $`\|W(t)\|`. Let $`w : G \to [0, \infty]` be a weight, such as a power of a length function,
+and let $`W(t)` ($`t \in \iota`) be a family of functions on $`G`. A _decay majorant_ of the family
+with bound $`C` is a measurable left $`S`-invariant function $`A : G \to [0, \infty]` that
+dominates every $`w \cdot \|W(t)\|`, is bounded by a finite number $`a`, and has
+$`a \cdot \int A \le C` ({forward}`TauCeti.IsDecayMajorant`).
 
-A decay majorant controls the weighted `L²` norm: `∫ (w * ‖W t‖)² ≤ a * ∫ A ≤ C`
-(`TauCeti.IsDecayMajorant.lintegral_sq_le`), and where `1 ≤ w` it bounds `‖W t‖` by `a`
-(`TauCeti.IsDecayMajorant.enorm_le`). When `C` is finite, the majorant has finite integral, and
-so do the functions of the family where the weight is at least one
-(`TauCeti.IsDecayMajorant.lintegral_lt_top`, `TauCeti.IsDecayMajorant.lintegral_enorm_lt_top`).
+A decay majorant controls the weighted $`L^2` norm:
+$`\int (w \cdot \|W(t)\|)^2 \le a \cdot \int A \le C`
+({forward}`TauCeti.IsDecayMajorant.lintegral_sq_le`), and where $`1 \le w` it bounds
+$`\|W(t)\|` by $`a` ({forward}`TauCeti.IsDecayMajorant.enorm_le`). When $`C` is finite, the
+majorant has finite integral, and so do the functions of the family where the weight is at least
+one ({forward}`TauCeti.IsDecayMajorant.lintegral_lt_top`,
+{forward}`TauCeti.IsDecayMajorant.lintegral_enorm_lt_top`).
 Decay majorants are produced from orbital bounds by
-`MeasureTheory.MeasurePreserving.exists_smul_lintegral_orbital_majorant`.
+{name (scope := "TauCeti.MeasureTheory.Group.OrbitalMajorant")}`MeasureTheory.MeasurePreserving.exists_smul_lintegral_orbital_majorant`.
 
 ## Main definitions
 
-* `TauCeti.IsDecayMajorant j μq w C W A a`: `A ≤ a` is a decay majorant of the family `W` for the
-  weight `w`, with `a * ∫ A ≤ C`.
+* {forward}`TauCeti.IsDecayMajorant` $`j\ \mu_q\ w\ C\ W\ A\ a`: $`A \le a` is a decay majorant
+  of the family $`W` for the weight $`w`, with $`a \cdot \int A \le C`.
 
 ## Main results
 
-* `TauCeti.IsDecayMajorant.lintegral_sq_le`: the weighted `L²` bound.
-* `TauCeti.IsDecayMajorant.enorm_le`: the pointwise bound where the weight is at least one.
-* `TauCeti.IsDecayMajorant.lintegral_lt_top`, `TauCeti.IsDecayMajorant.lintegral_enorm_lt_top`:
-  finiteness of the integrals.
-* `TauCeti.IsDecayMajorant.of_enorm_le`: a decay majorant passes to any family pointwise
-  dominated in `enorm`.
-* `TauCeti.IsDecayMajorant.mul_lintegral_sq_le_of_enorm_le`,
-  `TauCeti.IsDecayMajorant.lintegral_sq_le_div_of_enorm_le`: `L²` tail bounds for functions
-  dominated by `W t` and supported where the weight is at least `M`.
+* {forward}`TauCeti.IsDecayMajorant.lintegral_sq_le`: the weighted $`L^2` bound.
+* {forward}`TauCeti.IsDecayMajorant.enorm_le`: the pointwise bound where the weight is at least
+  one.
+* {forward}`TauCeti.IsDecayMajorant.lintegral_lt_top`,
+  {forward}`TauCeti.IsDecayMajorant.lintegral_enorm_lt_top`: finiteness of the integrals.
+* {forward}`TauCeti.IsDecayMajorant.of_enorm_le`: a decay majorant passes to any family pointwise
+  dominated in {name (full := ENorm.eNorm)}`eNorm`.
+* {forward}`TauCeti.IsDecayMajorant.mul_lintegral_sq_le_of_enorm_le`,
+  {forward}`TauCeti.IsDecayMajorant.lintegral_sq_le_div_of_enorm_le`: $`L^2` tail bounds for
+  functions dominated by $`W(t)` and supported where the weight is at least $`M`.
 
 ## References
 
-* For a cut pair `(W, W♭)` of Bessel functions on `G₁`, with `S` the Bessel subgroup, `μq` the
-  measure of `U \ G₁`, the weight `ℓ_b ^ (3 r³ f)` and the bound `b ^ (400 r²) · #I`, this is
-  `New.IsDecayMajorant` in [lsernau/grh-lean, New/Spanning/Bessel/Basic.lean][short-proof].
+* For a cut pair $`(W, W^\flat)` of Bessel functions on $`G_1`, with $`S` the Bessel subgroup,
+  $`\mu_q` the measure of $`U \backslash G_1`, the weight $`\ell_b^{3 r^3 f}` and the bound
+  $`b^{400 r^2} \cdot \# I`, this is [New.IsDecayMajorant][short-proof-966] in
+  [lsernau/grh-lean, New/Spanning/Bessel/Basic.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
+[short-proof-966]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean#L966
 -/
 
 public section

@@ -16,57 +16,64 @@ set_option doc.verso true
 /-!
 # Stabilizers of the index sets of the Dwork data
 
-The index set `B ⊆ ℤ/Nℤ` of a Dwork exponent datum records the exponents `b` of the eigenvalues
-`ζ^b` of a monodromy operator, for a primitive `N`-th root of unity `ζ`. Arguments identifying
-residual monodromy groups compare `B` with its images under `b ↦ αb` (raising the eigenvalues to a
-power, as a Frobenius automorphism of the coefficient field does), under `b ↦ b + s` (twisting by
-a Kummer character) and under `b ↦ s - b` (passing to the dual). This file shows that the two
-index sets used in the switching arguments are as rigid as possible under these operations.
+The index set $`B \subseteq \mathbb{Z}/N\mathbb{Z}` of a Dwork exponent datum records the
+exponents $`b` of the eigenvalues $`\zeta^b` of a monodromy operator, for a primitive $`N`-th root
+of unity $`\zeta`. Arguments identifying residual monodromy groups compare $`B` with its images
+under $`b \mapsto \alpha b` (raising the eigenvalues to a power, as a Frobenius automorphism of the
+coefficient field does), under $`b \mapsto b + s` (twisting by a Kummer character) and under
+$`b \mapsto s - b` (passing to the dual). This file shows that the two index sets used in the
+switching arguments are as rigid as possible under these operations.
 
-* _Qian's index set_ `qianIndexSet N n` of rank `n > 2`, for odd `N > 3n + 30`, is stable under
-  multiplication by `α` only for `α = 1`, under translation by `s` only for `s = 0`, and under no
-  reflection `b ↦ s - b`. In particular it is not stable under `b ↦ -b`.
-* The _self-dual index set_ `selfDualIndexSet N n` is an interval of `n` consecutive residues. For
-  `2 ≤ n ≤ N - 2` it is stable under multiplication by a unit `α` only for `α = ±1`, and for
-  `0 < n < N` under translation by `s` only for `s = 0`. For odd `N` and even `n` it is stable
-  under `b ↦ -b`, so the only reflection preserving it is `b ↦ -b`.
+* _Qian's index set_ {name}`TauCeti.Dwork.qianIndexSet` at $`N` and $`n`, of rank $`n > 2`, for
+  odd $`N > 3n + 30`, is stable under multiplication by $`\alpha` only for $`\alpha = 1`, under
+  translation by $`s` only for $`s = 0`, and under no reflection $`b \mapsto s - b`. In particular
+  it is not stable under $`b \mapsto -b`.
+* The _self-dual index set_ {name}`TauCeti.Dwork.selfDualIndexSet` at $`N` and $`n` is an
+  interval of $`n` consecutive residues. For $`2 \le n \le N - 2` it is stable under
+  multiplication by a unit $`\alpha` only for $`\alpha = \pm 1`, and for $`0 < n < N` under
+  translation by $`s` only for $`s = 0`. For odd $`N` and even $`n` it is stable under
+  $`b \mapsto -b`, so the only reflection preserving it is $`b \mapsto -b`.
 
-The hypotheses are stated as `∀ b ∈ B, f b ∈ B`, which `f(B) = B` implies; for the injective maps
-(translations, reflections, multiplication by a unit) the two are equivalent, `B` being finite.
+The hypotheses are stated as $`\forall b \in B, f(b) \in B`, which $`f(B) = B` implies; for the
+injective maps (translations, reflections, multiplication by a unit) the two are equivalent,
+$`B` being finite.
 
 ## Main results
 
-* `TauCeti.Dwork.eq_one_of_forall_mul_mem_qianIndexSet`,
-  `TauCeti.Dwork.exists_neg_notMem_qianIndexSet`: the multiplicative stabilizer of Qian's index
-  set is trivial, so it is not stable under negation.
-* `TauCeti.Dwork.eq_zero_of_forall_add_mem_qianIndexSet`,
-  `TauCeti.Dwork.exists_sub_notMem_qianIndexSet`: no nonzero translation and no reflection
-  preserves Qian's index set.
-* `TauCeti.Dwork.eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet`: a unit stabilizing
-  the self-dual index set is `±1`.
-* `TauCeti.Dwork.eq_zero_of_forall_add_mem_selfDualIndexSet`,
-  `TauCeti.Dwork.eq_zero_of_forall_sub_mem_selfDualIndexSet`: the only translation preserving the
-  self-dual index set is the identity, and the only reflection is `b ↦ -b`.
+* {forward}`TauCeti.Dwork.eq_one_of_forall_mul_mem_qianIndexSet`,
+  {forward}`TauCeti.Dwork.exists_neg_notMem_qianIndexSet`: the multiplicative stabilizer of Qian's
+  index set is trivial, so it is not stable under negation.
+* {forward}`TauCeti.Dwork.eq_zero_of_forall_add_mem_qianIndexSet`,
+  {forward}`TauCeti.Dwork.exists_sub_notMem_qianIndexSet`: no nonzero translation and no
+  reflection preserves Qian's index set.
+* {forward}`TauCeti.Dwork.eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet`: a unit
+  stabilizing the self-dual index set is $`\pm 1`.
+* {forward}`TauCeti.Dwork.eq_zero_of_forall_add_mem_selfDualIndexSet`,
+  {forward}`TauCeti.Dwork.eq_zero_of_forall_sub_mem_selfDualIndexSet`: the only translation
+  preserving the self-dual index set is the identity, and the only reflection is $`b \mapsto -b`.
 
 ## Implementation notes
 
-Membership in both index sets is read off the representative `b.val ∈ [0, N)`
-(`mem_selfDualIndexSet`, `mem_qianIndexSet`), and the representatives of sums and negatives are
-computed with or without a wrap-around by `N` (`ZMod.val_add_cases`,
-`ZMod.val_neg_of_val_ne_zero`), so that each argument ends in linear arithmetic on representatives.
+Membership in both index sets is read off the representative $`b.\mathrm{val} \in [0, N)`
+({name}`TauCeti.Dwork.mem_selfDualIndexSet`, {name}`TauCeti.Dwork.mem_qianIndexSet`), and the
+representatives of sums and negatives are computed with or without a wrap-around by $`N`
+({name}`ZMod.val_add_cases`, {name}`ZMod.val_neg_of_val_ne_zero`), so that each argument ends in
+linear arithmetic on representatives.
 
-For the self-dual set the argument is that of an interval `I`: there is exactly one `y ∉ I` with
-`y + 1 ∈ I`, so if `αI = I` there is exactly one `x ∉ I` with `x + α ∈ I`, namely `α` times the
-point just below `I`; likewise there is exactly one `x ∈ I` with `x - α ∉ I`, namely `α` times the
-bottom of `I`. When the representative `d` of `α` satisfies `2 ≤ d ≤ n`, the two points just below
-`I` violate the first statement; when `n ≤ d ≤ N - 2`, the top two points of `I` violate the
+For the self-dual set the argument is that of an interval $`I`: there is exactly one $`y \notin I`
+with $`y + 1 \in I`, so if $`\alpha I = I` there is exactly one $`x \notin I` with
+$`x + \alpha \in I`, namely $`\alpha` times the point just below $`I`; likewise there is exactly
+one $`x \in I` with $`x - \alpha \notin I`, namely $`\alpha` times the bottom of $`I`. When the
+representative $`d` of $`\alpha` satisfies $`2 \le d \le n`, the two points just below $`I`
+violate the first statement; when $`n \le d \le N - 2`, the top two points of $`I` violate the
 second.
 
-For Qian's set, `1 ∈ B` puts `α` in `B`, and `2 ∈ B` then forces `α` into the middle interval with
-`2α ∈ {1, -3}` (for `n` odd) or `2α ∈ {1, 3}` (for `n` even); then `-α ∈ B` and `4 · α(-α) = -(2α)²`
-is `-1` or `-9`, which is not four times an element of `B`. Translations and reflections must
-permute the isolated points of `B` (those `x ∈ B` with `x ± 1 ∉ B`), and `-3` (resp. `-6`) is the
-only one.
+For Qian's set, $`1 \in B` puts $`\alpha` in $`B`, and $`2 \in B` then forces $`\alpha` into the
+middle interval with $`2\alpha \in \{1, -3\}` (for $`n` odd) or $`2\alpha \in \{1, 3\}` (for
+$`n` even); then $`-\alpha \in B` and $`4 \cdot \alpha(-\alpha) = -(2\alpha)^2` is $`-1` or
+$`-9`, which is not four times an element of $`B`. Translations and reflections must permute the
+isolated points of $`B` (those $`x \in B` with $`x \pm 1 \notin B`), and $`-3` (resp. $`-6`) is
+the only one.
 
 ## References
 

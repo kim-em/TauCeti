@@ -18,22 +18,27 @@ set_option doc.verso true
 /-!
 # Extending both subgroup and submonoid along a subgroup intersection
 
-Suppose `H, H', P ≤ G` are subgroups with `H = H' ⊓ P`, and `Δ ≤ Δ'` are submonoids of `G` with
-`Δ ≤ P`, such that every `δ' ∈ Δ'` translates into `Δ` on the left by `H'` and for every `g ∈ Δ`,
-every left coset of `H' ∩ g H' g⁻¹` in `H'` meets `H`. Then `HeckeCoset.map` gives a bijection
-`HeckeCoset Δ H H ≃ HeckeCoset Δ' H' H'`, Shimura's multiplicities agree on `Δ`
-(`DoubleCoset.multiplicity_eq_of_inf`), and pushing coefficients forward yields a ring isomorphism
-`𝕋 Δ H R ≃+* 𝕋 Δ' H' R` over any semiring `R` (the abstract core of Proposition 3.16 of
-{cite "shimura1971"}[Shimura] and §2 of {cite "rhodes1999"}[Rhodes–Shemanske]).
+Suppose $`H, H', P \le G` are subgroups with $`H = H' \sqcap P`, and $`\Delta \le \Delta'` are
+submonoids of $`G` with $`\Delta \le P`, such that every $`\delta' \in \Delta'` translates into
+$`\Delta` on the left by $`H'` and for every $`g \in \Delta`, every left coset of
+$`H' \cap g H' g^{-1}` in $`H'` meets $`H`. Then {name}`HeckeCoset.map` gives a bijection
+$`\operatorname{HeckeCoset} \Delta H H \simeq \operatorname{HeckeCoset} \Delta' H' H'`, Shimura's
+multiplicities agree on $`\Delta` ({name}`DoubleCoset.multiplicity_eq_of_inf`), and pushing
+coefficients forward yields a ring isomorphism
+$`\mathbb{T} \Delta H R \simeq_{+*} \mathbb{T} \Delta' H' R` over any semiring $`R` (the abstract
+core of Proposition 3.16 of {cite "shimura1971"}[Shimura] and §2 of
+{cite "rhodes1999"}[Rhodes–Shemanske]).
 
 ## Main definitions and results
 
-* `HeckeCoset.map_bijective_of_inf`, `HeckeCoset.mapEquivOfInf`: the bijection
-  `HeckeCoset Δ H H ≃ HeckeCoset Δ' H' H'`.
-* `HeckeCosetModule.mapSubgroupLinearEquiv`: the `R`-linear equivalence `𝕋 Δ H R ≃ₗ[R] 𝕋 Δ' H' R`.
-* `HeckeCosetModule.mapSubgroupRingEquiv`: the ring isomorphism `𝕋 Δ H R ≃+* 𝕋 Δ' H' R`.
-* `HeckeCoset.degree_map_of_inf`, `HeckeCosetModule.deg_mapSubgroupRingEquiv`: the bijection
-  and the ring isomorphism preserve degrees.
+* {forward}`HeckeCoset.map_bijective_of_inf`, {forward}`HeckeCoset.mapEquivOfInf`: the bijection
+  $`\operatorname{HeckeCoset} \Delta H H \simeq \operatorname{HeckeCoset} \Delta' H' H'`.
+* {forward}`HeckeCosetModule.mapSubgroupLinearEquiv`: the $`R`-linear equivalence
+  $`\mathbb{T} \Delta H R \simeq_{R} \mathbb{T} \Delta' H' R`.
+* {forward}`HeckeCosetModule.mapSubgroupRingEquiv`: the ring isomorphism
+  $`\mathbb{T} \Delta H R \simeq_{+*} \mathbb{T} \Delta' H' R`.
+* {forward}`HeckeCoset.degree_map_of_inf`, {forward}`HeckeCosetModule.deg_mapSubgroupRingEquiv`:
+  the bijection and the ring isomorphism preserve degrees.
 
 ## References
 

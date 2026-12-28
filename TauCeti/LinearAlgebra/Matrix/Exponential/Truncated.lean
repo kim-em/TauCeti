@@ -17,11 +17,11 @@ set_option doc.verso true
 # Truncated matrix exponential series over coefficient algebras
 
 {forward_lean}`Matrix.expSeries A d x` is the finite sum for $`\exp(x \cdot A)` truncated below
-degree $`d`. It is defined over any commutative algebra of the base field, including polynomial rings and
-dual numbers, without assuming that $`A` is nilpotent. {forward}`AlgHom.map_expSeries` gives its
-naturality under change of coefficients, and {forward}`Matrix.expSeries_inr` computes its value at a
-purely infinitesimal dual number. These formulas let polynomial matrix families be evaluated
-and differentiated algebraically.
+degree $`d`. It is defined over any commutative algebra of the base field, including polynomial
+rings and dual numbers, without assuming that $`A` is nilpotent. {forward}`AlgHom.map_expSeries`
+gives its naturality under change of coefficients, and {forward}`Matrix.expSeries_inr` computes
+its value at a purely infinitesimal dual number. These formulas let polynomial matrix families be
+evaluated and differentiated algebraically.
 -/
 
 public section

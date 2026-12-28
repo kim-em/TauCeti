@@ -25,73 +25,92 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The local `p`-adic Hecke rings of `GL_n`
+# The local $`p`-adic Hecke rings of $`\operatorname{GL}_n`
 
-Inside `GL_n(ℚ_p)` consider the compact open subgroup `K = GL_n(ℤ_p)` (`TauCeti.GLPadicInt`) and
-the submonoid `Δ_p = M_n(ℤ_p) ∩ GL_n(ℚ_p)` of invertible matrices with entries in `ℤ_p`. This file
-shows that `(K, Δ_p)` and `(K, GL_n(ℚ_p))` are Hecke pairs, which founds the _integral_ local
-Hecke ring `H(GL_n(ℤ_p), Δ_p)` and the _rational_ local Hecke ring `H(GL_n(ℤ_p), GL_n(ℚ_p))`, and
-embeds the first into the second by enlarging the submonoid.
+Inside $`\operatorname{GL}_n(\mathbb{Q}_p)` consider the compact open subgroup
+$`K = \operatorname{GL}_n(\mathbb{Z}_p)` ({name}`TauCeti.GLPadicInt`) and the submonoid
+$`\Delta_p = M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p)` of invertible matrices with
+entries in $`\mathbb{Z}_p`. This file shows that $`(K, \Delta_p)` and
+$`(K, \operatorname{GL}_n(\mathbb{Q}_p))` are Hecke pairs, which founds the _integral_ local Hecke
+ring $`H(\operatorname{GL}_n(\mathbb{Z}_p), \Delta_p)` and the _rational_ local Hecke ring
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), \operatorname{GL}_n(\mathbb{Q}_p))`, and embeds the first
+into the second by enlarging the submonoid.
 
-These are the local counterparts of the global rings `HeckeRing.GLn.IntegralHeckeRing` and
-`HeckeRing.GLn.FullHeckeRing`. Rhodes and Shemanske compare the `p`-primary part of the integral
-Hecke ring of `GL_n` over `ℤ` with the integral local ring, by sending a `p`-primary lattice to its
-`ℤ_p`-completion; that comparison is made in `HeckeRing/GLn/Padic/Comparison.lean`. The central
-scalar `p I` lies in `Δ_p` while, in positive rank, `p⁻¹ I` does not, and its double coset becomes
-a unit of the rational local ring (`HeckeRing.GLn.padicScalarUnit`).
+These are the local counterparts of the global rings
+{name (full := HeckeRing.GLn.IntegralHeckeRing) (scope := "TauCeti.NumberTheory.HeckeRing.GLn.Basic")}`IntegralHeckeRing`
+and
+{name (full := HeckeRing.GLn.FullHeckeRing) (scope := "TauCeti.NumberTheory.HeckeRing.GLn.Rational")}`FullHeckeRing`.
+Rhodes and Shemanske compare the $`p`-primary part of the integral Hecke ring of
+$`\operatorname{GL}_n` over $`\mathbb{Z}` with the integral local ring, by sending a $`p`-primary
+lattice to its $`\mathbb{Z}_p`-completion; that comparison is made in
+{module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.Padic.Comparison`. The central scalar
+$`p I` lies in $`\Delta_p` while, in positive rank, $`p^{-1} I` does not, and its double coset
+becomes a unit of the rational local ring ({forward}`HeckeRing.GLn.padicScalarUnit`).
 
-The heart is that *every element of `GL_n(ℚ_p)` commensurates `GL_n(ℤ_p)`*
-(`HeckeRing.GLn.commensurator_glPadicInt_eq_top`). Since `GL_n(ℤ_p)` is the subgroup
-`HeckeRing.GLn.integralGL ℤ_[p] ℚ_[p] ι` of integral points
-(`HeckeRing.GLn.glPadicInt_eq_integralGL`) and the quotients of `ℤ_p` by nonzero ideals are
-finite, this is the case `ℤ_p ⊂ ℚ_p` of `HeckeRing.GLn.commensurator_integralGL_eq_top`, the
-congruence-subgroup argument for the fraction field of a ring with finite quotients. Made explicit,
-every conjugate `g GL_n(ℤ_p) g⁻¹` contains the principal congruence subgroup of some level `p^N`
-(`HeckeRing.GLn.exists_map_mem_conjAct_of_mem_ker`).
+The heart is that *every element of $`\operatorname{GL}_n(\mathbb{Q}_p)` commensurates
+$`\operatorname{GL}_n(\mathbb{Z}_p)`* ({forward}`HeckeRing.GLn.commensurator_glPadicInt_eq_top`).
+Since $`\operatorname{GL}_n(\mathbb{Z}_p)` is the subgroup
+$`\operatorname{integralGL}(\mathbb{Z}_p, \mathbb{Q}_p, \iota)` ({name}`HeckeRing.GLn.integralGL`)
+of integral points ({forward}`HeckeRing.GLn.glPadicInt_eq_integralGL`) and the quotients of
+$`\mathbb{Z}_p` by nonzero ideals are finite, this is the case $`\mathbb{Z}_p \subset \mathbb{Q}_p`
+of {name}`HeckeRing.GLn.commensurator_integralGL_eq_top`, the congruence-subgroup argument for the
+fraction field of a ring with finite quotients. Made explicit, every conjugate
+$`g \operatorname{GL}_n(\mathbb{Z}_p) g^{-1}` contains the principal congruence subgroup of some
+level $`p^N` ({forward}`HeckeRing.GLn.exists_map_mem_conjAct_of_mem_ker`).
 
 ## Main definitions
 
-* `HeckeRing.GLn.padicIntEntries ι p`: the submonoid `M_n(ℤ_p) ∩ GL_n(ℚ_p)` of `GL_n(ℚ_p)`,
-  for any finite index type `ι`.
-* `HeckeRing.GLn.PadicIntegralHeckeRing n p`, `HeckeRing.GLn.PadicRationalHeckeRing n p`: the
-  Hecke rings of `(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))` and `(GL_n(ℤ_p), GL_n(ℚ_p))` over `ℤ`.
-* `HeckeRing.GLn.padicIntegralToRationalRingHom`: the injective ring homomorphism between them,
-  over any coefficient semiring.
-* `HeckeRing.GLn.padicScalarElem`: the central coset `[K (p I) K]` in the integral local Hecke
-  ring, over any coefficient semiring.
-* `GLPadicInt.openSubgroup p`: the subgroup `GL_n(ℤ_p)` of `GL_n(ℚ_[p])`, packaged
-  as an open subgroup, and `GLPadicInt.compactOpenSubgroup p`: the same subgroup
-  packaged as a compact open subgroup; both are defined in
-  `TauCeti/NumberTheory/Padics/GeneralLinearGroup/Integral.lean`, next to
-  `GLPadicInt.isOpen` and `GLPadicInt.isCompact`. Membership in
-  `GLPadicInt.openSubgroup p` is membership in `integralGL ℤ_[p] ℚ_[p] n`
-  (`GLPadicInt.mem_openSubgroup`), as is membership in
-  `GLPadicInt.compactOpenSubgroup p` (`GLPadicInt.mem_compactOpenSubgroup`),
-  and its underlying subgroup is
-  `integralGL ℤ_[p] ℚ_[p] n` (`GLPadicInt.toSubgroup_openSubgroup_eq_integralGL`).
-* `HeckeRing.GLn.integralGL_valuationSubring_normedFieldValuation_eq`: the integral
-  points at the norm valuation subring of `ℚ_[p]` are the integral points at `ℤ_[p]`.
+* {forward}`HeckeRing.GLn.padicIntEntries` of $`\iota` and $`p`: the submonoid
+  $`M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p)` of
+  $`\operatorname{GL}_n(\mathbb{Q}_p)`, for any finite index type $`\iota`.
+* {forward}`HeckeRing.GLn.PadicIntegralHeckeRing` and
+  {forward}`HeckeRing.GLn.PadicRationalHeckeRing` of $`n` and $`p`: the Hecke rings of
+  $`(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))`
+  and $`(\operatorname{GL}_n(\mathbb{Z}_p), \operatorname{GL}_n(\mathbb{Q}_p))` over $`\mathbb{Z}`.
+* {forward}`HeckeRing.GLn.padicIntegralToRationalRingHom`: the injective ring homomorphism between
+  them, over any coefficient semiring.
+* {forward}`HeckeRing.GLn.padicScalarElem`: the central coset $`[K (p I) K]` in the integral local
+  Hecke ring, over any coefficient semiring.
+* {name}`TauCeti.GLPadicInt.openSubgroup` of $`p`: the subgroup
+  $`\operatorname{GL}_n(\mathbb{Z}_p)` of $`\operatorname{GL}_n(\mathbb{Q}_p)`, packaged as an open
+  subgroup, and {name}`TauCeti.GLPadicInt.compactOpenSubgroup` of $`p`: the same subgroup packaged
+  as a compact open subgroup; both are defined in
+  {module}`TauCeti.NumberTheory.Padics.GeneralLinearGroup.Integral`, next to
+  {name}`TauCeti.GLPadicInt.isOpen` and {name}`TauCeti.GLPadicInt.isCompact`. Membership in
+  {name}`TauCeti.GLPadicInt.openSubgroup` of $`p` is membership in
+  $`\operatorname{integralGL}(\mathbb{Z}_p, \mathbb{Q}_p, n)`
+  ({forward}`TauCeti.GLPadicInt.mem_openSubgroup`), as is membership in
+  {name}`TauCeti.GLPadicInt.compactOpenSubgroup` of $`p`
+  ({forward}`TauCeti.GLPadicInt.mem_compactOpenSubgroup`), and its underlying subgroup is
+  $`\operatorname{integralGL}(\mathbb{Z}_p, \mathbb{Q}_p, n)`
+  ({forward}`TauCeti.GLPadicInt.toSubgroup_openSubgroup_eq_integralGL`).
+* {forward}`HeckeRing.GLn.integralGL_valuationSubring_normedFieldValuation_eq`: the integral
+  points at the norm valuation subring of $`\mathbb{Q}_p` are the integral points at
+  $`\mathbb{Z}_p`.
 
 ## Main results
 
-* `HeckeRing.GLn.mem_padicIntEntries_iff`, `HeckeRing.GLn.mem_padicIntEntries_iff_norm_le_one`:
-  membership in `Δ_p` is integrality of the entries.
-* `HeckeRing.GLn.mem_glPadicInt_iff_mem_padicIntEntries_and_inv_mem`: `g ∈ GL_n(ℤ_p)` exactly
-  when `g` and `g⁻¹` lie in `Δ_p`.
-* `HeckeRing.GLn.glPadicInt_eq_integralGL`: `GL_n(ℤ_p)` is the subgroup of integral points
-  `HeckeRing.GLn.integralGL ℤ_[p] ℚ_[p] ι`.
-* `HeckeRing.GLn.commensurator_glPadicInt_eq_top`: the commensurator of `GL_n(ℤ_p)` in `GL_n(ℚ_p)`
-  is the whole group.
-* `HeckeRing.GLn.exists_map_mem_conjAct_of_mem_ker`: every conjugate `g GL_n(ℤ_p) g⁻¹` contains
-  the elements of `GL_n(ℤ_p)` congruent to `1` modulo some power of `p`.
-* the `IsHeckeTriple` instances for `(Δ_p, GL_n(ℤ_p))` and `(GL_n(ℚ_p), GL_n(ℤ_p))`.
-* `HeckeRing.GLn.padicScalar_mem_padicIntEntries`,
-  `HeckeRing.GLn.padicScalar_inv_notMem_padicIntEntries`: `p I ∈ Δ_p`, and `p⁻¹ I ∉ Δ_p` in
-  positive rank.
-* `HeckeRing.GLn.padicScalarUnit`, `HeckeRing.GLn.val_padicScalarUnit`,
-  `HeckeRing.GLn.val_inv_padicScalarUnit`: the central coset `[K (p I) K]` of the integral local
-  ring is a unit of the rational one, with inverse `[K (p⁻¹ I) K]`.
-* `HeckeRing.GLn.val_padicScalarUnit_pow`: its powers are the cosets `[K (p^k I) K]`.
+* {forward}`HeckeRing.GLn.mem_padicIntEntries_iff` and
+  {forward}`HeckeRing.GLn.mem_padicIntEntries_iff_norm_le_one`: membership in $`\Delta_p` is
+  integrality of the entries.
+* {forward}`HeckeRing.GLn.mem_glPadicInt_iff_mem_padicIntEntries_and_inv_mem`:
+  $`g \in \operatorname{GL}_n(\mathbb{Z}_p)` exactly when $`g` and $`g^{-1}` lie in $`\Delta_p`.
+* {forward}`HeckeRing.GLn.glPadicInt_eq_integralGL`: $`\operatorname{GL}_n(\mathbb{Z}_p)` is the
+  subgroup of integral points $`\operatorname{integralGL}(\mathbb{Z}_p, \mathbb{Q}_p, \iota)`.
+* {forward}`HeckeRing.GLn.commensurator_glPadicInt_eq_top`: the commensurator of
+  $`\operatorname{GL}_n(\mathbb{Z}_p)` in $`\operatorname{GL}_n(\mathbb{Q}_p)` is the whole group.
+* {forward}`HeckeRing.GLn.exists_map_mem_conjAct_of_mem_ker`: every conjugate
+  $`g \operatorname{GL}_n(\mathbb{Z}_p) g^{-1}` contains the elements of
+  $`\operatorname{GL}_n(\mathbb{Z}_p)` congruent to $`1` modulo some power of $`p`.
+* the {name}`IsHeckeTriple` instances for $`(\Delta_p, \operatorname{GL}_n(\mathbb{Z}_p))` and
+  $`(\operatorname{GL}_n(\mathbb{Q}_p), \operatorname{GL}_n(\mathbb{Z}_p))`.
+* {forward}`HeckeRing.GLn.padicScalar_mem_padicIntEntries` and
+  {forward}`HeckeRing.GLn.padicScalar_inv_notMem_padicIntEntries`: $`p I \in \Delta_p`, and
+  $`p^{-1} I \notin \Delta_p` in positive rank.
+* {forward}`HeckeRing.GLn.padicScalarUnit`, {forward}`HeckeRing.GLn.val_padicScalarUnit` and
+  {forward}`HeckeRing.GLn.val_inv_padicScalarUnit`: the central coset $`[K (p I) K]` of the
+  integral local ring is a unit of the rational one, with inverse $`[K (p^{-1} I) K]`.
+* {forward}`HeckeRing.GLn.val_padicScalarUnit_pow`: its powers are the cosets $`[K (p^k I) K]`.
 
 ## References
 

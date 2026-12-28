@@ -20,41 +20,46 @@ import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 set_option doc.verso true
 
 /-!
-# Weak and strong limits of `Lᵖ` functions agree
+# Weak and strong limits of $`L^p` functions agree
 
-Let `u n` converge weakly in `Lᵖ(ν; X)` to `v`, and let `A : X →L[𝕜] Y` be a bounded linear map.
-If the functions `t ↦ A (u n t)` converge in `Lᵖ(ν; Y)` to some `g`, then `g = A ∘ v` almost
-everywhere: composition with `A` is a bounded linear map of `Lᵖ` spaces, so it is weakly continuous,
-strong convergence implies weak convergence, and weak limits are unique because bounded linear
-functionals separate the points of a normed space
-(`ContinuousLinearMap.tendsto_eLpNorm_comp_sub_of_tendsto_toWeakSpace`).
+Let $`u_n` converge weakly in $`L^p(\nu; X)` to $`v`, and let $`A \colon X \to Y` be a bounded
+$`\Bbbk`-linear map. If the functions $`t \mapsto A(u_n(t))` converge in $`L^p(\nu; Y)` to some
+$`g`, then $`g = A \circ v` almost everywhere: composition with $`A` is a bounded linear map of
+$`L^p` spaces, so it is weakly continuous, strong convergence implies weak convergence, and weak
+limits are unique because bounded linear functionals separate the points of a normed space
+({forward}`ContinuousLinearMap.tendsto_eLpNorm_comp_sub_of_tendsto_toWeakSpace`).
 
 This identifies the limits produced by two different compactness arguments. In the existence theory
-of evolution equations, a bounded sequence has a subsequence converging weakly in `L²(0, T; V)` by
-reflexivity, and a subsequence whose images converge strongly in `L²(0, T; H)` for a weaker norm, by
-the Aubin–Lions theorem; along a common subsequence the strong limit is the image of the weak one.
+of evolution equations, a bounded sequence has a subsequence converging weakly in $`L^2(0, T; V)`
+by reflexivity, and a subsequence whose images converge strongly in $`L^2(0, T; H)` for a weaker
+norm, by the Aubin–Lions theorem; along a common subsequence the strong limit is the image of the
+weak one.
 
-Weak convergence in `L²` also passes through bounded bilinear pairings over arbitrary sets: if
-`gₙ → g` weakly in `L²(ν; X)`, then `∫_S B (gₙ t) (h t) → ∫_S B (g t) (h t)` for every bounded
-bilinear form `B`, every `h ∈ L²(ν; Y)` and every set `S`
-(`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_tendsto_toWeakSpace`).
+Weak convergence in $`L^2` also passes through bounded bilinear pairings over arbitrary sets: if
+$`g_n \to g` weakly in $`L^2(\nu; X)`, then
+$`\int_S B(g_n(t))(h(t)) \to \int_S B(g(t))(h(t))` for every bounded bilinear form $`B`, every
+$`h \in L^2(\nu; Y)` and every set $`S`
+({forward}`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_tendsto_toWeakSpace`).
 
-A weakly converging sequence can also be paired with a strongly converging one. For `1 < p`, if
-`vₙ → v₀` weakly in `Lᵖ(ν; Y)` and bounded coefficients `Mₙ` converge almost everywhere to `M₀`,
-then `∫_S B (Mₙ t) (vₙ t) → ∫_S B (M₀ t) (v₀ t)` for every set `S` of finite measure
-(`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace`). This
-is how equations with variable coefficients, such as `tr (Aₙ ∘ D²uₙ) = fₙ`, pass to weak limits.
+A weakly converging sequence can also be paired with a strongly converging one. For $`1 < p`, if
+$`v_n \to v_0` weakly in $`L^p(\nu; Y)` and bounded coefficients $`M_n` converge almost everywhere
+to $`M_0`, then $`\int_S B(M_n(t))(v_n(t)) \to \int_S B(M_0(t))(v_0(t))` for every set $`S` of
+finite measure
+({forward}`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace`).
+This is how equations with variable coefficients, such as
+$`\operatorname{tr}(A_n \circ D^2 u_n) = f_n`, pass to weak limits.
 
-Coefficients that are merely bounded need not converge almost everywhere, only weak-\* in `L^∞`.
-On a σ-finite measure space, for `1 ≤ p < ∞`, if `cₙ → c₀` weak-\* in `L^∞` boundedly and
-`vₙ → v₀` in `Lᵖ`, then `cₙ vₙ → c₀ v₀` weakly in `Lᵖ`
-(`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul`): a functional on `Lᵖ` is integration against
-some `ψ` in the conjugate space, and `vₙ ψ → v₀ ψ` in `L¹` by Hölder's inequality. This passes
-zero-order terms `cₙ uₙ` to the limit when a compact embedding makes `uₙ` converge in `Lᵖ`. For
-fields `cₙ` with values in a real inner product space `E`, converging weak-\* against `L¹(μ; E)`,
-and `vₙ → v₀` in `Lᵖ(μ; E)`, the same argument gives `⟪cₙ, vₙ⟫ → ⟪c₀, v₀⟫` weakly in `Lᵖ`
-(`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_inner`), which passes first-order terms
-`⟪bₙ, ∇uₙ⟫` to the limit.
+Coefficients that are merely bounded need not converge almost everywhere, only weak-\* in
+$`L^\infty`. On a σ-finite measure space, for $`1 \le p < \infty`, if $`c_n \to c_0` weak-\* in
+$`L^\infty` boundedly and $`v_n \to v_0` in $`L^p`, then $`c_n v_n \to c_0 v_0` weakly in $`L^p`
+({forward}`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul`): a functional on $`L^p` is
+integration against some $`\psi` in the conjugate space, and $`v_n \psi \to v_0 \psi` in $`L^1`
+by Hölder's inequality. This passes zero-order terms $`c_n u_n` to the limit when a compact
+embedding makes $`u_n` converge in $`L^p`. For fields $`c_n` with values in a real inner product
+space $`E`, converging weak-\* against $`L^1(\mu; E)`, and $`v_n \to v_0` in $`L^p(\mu; E)`, the
+same argument gives $`\langle c_n, v_n \rangle \to \langle c_0, v_0 \rangle` weakly in $`L^p`
+({forward}`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_inner`), which passes first-order terms
+$`\langle b_n, \nabla u_n \rangle` to the limit.
 -/
 
 public section
@@ -218,10 +223,12 @@ variable {α : Type*} {_ : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞
 
 open scoped InnerProductSpace in
 /-- *Weak-\* convergence against strong convergence, for vector fields.* On a σ-finite measure
-space, let `1 ≤ p < ∞`, let `E` be a real inner product space, let `‖cₙ‖_∞ ≤ C` with
-`∫ ⟪cₙ, Ψ⟫ → ∫ ⟪c₀, Ψ⟫` for every `Ψ ∈ L¹(μ; E)`, and let `vₙ → v₀` in `Lᵖ(μ; E)`. Then
-`⟪cₙ, vₙ⟫ → ⟪c₀, v₀⟫` weakly in `Lᵖ`, for any `Lᵖ` classes `wₙ`, `w₀` of the inner products. The
-scalar case is `MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul`. -/
+space, let $`1 \le p < \infty`, let {lean}`E` be a real inner product space, let
+$`\|c_n\|_\infty \le C` with $`\int \langle c_n, \Psi \rangle \to \int \langle c_0, \Psi \rangle`
+for every $`\Psi \in L^1(\mu; E)`, and let $`v_n \to v_0` in $`L^p(\mu; E)`. Then
+$`\langle c_n, v_n \rangle \to \langle c_0, v_0 \rangle` weakly in $`L^p`, for any $`L^p` classes
+$`w_n`, {lean}`w₀` of the inner products. The scalar case is
+{forward}`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul`. -/
 theorem tendsto_toWeakSpace_of_ae_eq_inner [SigmaFinite μ] (hp_top : p ≠ ∞) {ι E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {l : Filter ι} {c : ι → α → E} {C : ℝ≥0}
     (hc : ∀ n, eLpNorm (c n) ∞ μ ≤ C) {c₀ : α → E}
@@ -263,9 +270,10 @@ theorem tendsto_toWeakSpace_of_ae_eq_inner [SigmaFinite μ] (hp_top : p ≠ ∞)
   simpa only [hrep _ (hw _), hrep _ hw₀] using
     Lp.tendsto_integral_inner_of_tendsto (p := ∞) (q := 1) hc hlim hconv
 
-/-- *Weak-\* convergence against strong convergence, in `Lᵖ`.* On a σ-finite measure space, let
-`1 ≤ p < ∞`, let `‖cₙ‖_∞ ≤ C` with `∫ cₙ ψ → ∫ c₀ ψ` for every `ψ ∈ L¹`, and let `vₙ → v₀` in
-`Lᵖ`. Then `cₙ vₙ → c₀ v₀` weakly in `Lᵖ`, for any `Lᵖ` classes `wₙ`, `w₀` of the products. -/
+/-- *Weak-\* convergence against strong convergence, in $`L^p`.* On a σ-finite measure space, let
+$`1 \le p < \infty`, let $`\|c_n\|_\infty \le C` with $`\int c_n \psi \to \int c_0 \psi` for
+every $`\psi \in L^1`, and let $`v_n \to v_0` in $`L^p`. Then $`c_n v_n \to c_0 v_0` weakly in
+$`L^p`, for any $`L^p` classes $`w_n`, {lean}`w₀` of the products. -/
 theorem tendsto_toWeakSpace_of_ae_eq_mul [SigmaFinite μ] (hp_top : p ≠ ∞) {ι : Type*}
     {l : Filter ι} {c : ι → α → ℝ} {C : ℝ≥0} (hc : ∀ n, eLpNorm (c n) ∞ μ ≤ C) {c₀ : α → ℝ}
     (hlim : ∀ ψ : Lp ℝ 1 μ, Tendsto (fun n => ∫ x, c n x * ψ x ∂μ) l

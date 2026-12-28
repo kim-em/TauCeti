@@ -22,40 +22,53 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Rational and full `GL_n` Hecke rings, global comparison, and central scalar units
+# Rational and full $`\mathrm{GL}_n` Hecke rings, global comparison, and central scalar units
 
 Following Proposition 3.16 of {cite "shimura1971"}[Shimura] and §2 of
 {cite "rhodes1999"}[Rhodes–Shemanske], this file constructs the rational Hecke triples
-`(SL_n(ℤ), GL_n^+(ℚ))` and `(GL_n(ℤ), GL_n(ℚ))` inside `GL_n(ℚ)`, proves their commutativity,
-establishes the global comparison chain
-`IntegralHeckeRing n ↪ RationalHeckeRing n ≃+* FullHeckeRing n` over any coefficient semiring `R`,
-and packages the central scalar units `T(c, …, c)` that clear denominators across
-`RationalHeckeRing n`.
+$`(\mathrm{SL}_n(\mathbb{Z}), \mathrm{GL}_n^+(\mathbb{Q}))` and
+$`(\mathrm{GL}_n(\mathbb{Z}), \mathrm{GL}_n(\mathbb{Q}))` inside $`\mathrm{GL}_n(\mathbb{Q})`,
+proves their commutativity, establishes the global comparison chain, an injection of
+{forward_lean (ns := HeckeRing.GLn)}`IntegralHeckeRing n` into
+{forward_lean (ns := HeckeRing.GLn)}`RationalHeckeRing n` followed by the ring isomorphism
+{forward_lean (ns := HeckeRing.GLn)}`RationalHeckeRing n ≃+* FullHeckeRing n`,
+over any coefficient semiring $`R`, and packages the central scalar units $`T(c, \ldots, c)`
+that clear denominators across {forward_lean (ns := HeckeRing.GLn)}`RationalHeckeRing n`.
 
 ## Main definitions
 
-* `HeckeRing.GLn.RationalHeckeRing`, `HeckeRing.GLn.FullHeckeRing`: the Hecke rings of
-  `(SL_n(ℤ), GL_n^+(ℚ))` and `(GL_n(ℤ), GL_n(ℚ))` over `ℤ`.
-* `HeckeRing.GLn.integralToRationalRingHom`, `HeckeRing.GLn.integralToRational`,
-  `HeckeRing.GLn.rationalToFullRingEquiv`, `HeckeRing.GLn.rationalToFullEquiv`,
-  `HeckeRing.GLn.integralToFullRingHom`: the comparison maps across `posDetInt n`, `GL_n^+(ℚ)`,
-  and `GL_n(ℚ)`.
-* `HeckeRing.GLn.commSemiringRationalHeckeRing`, `HeckeRing.GLn.commRingRationalHeckeRing`,
-  `HeckeRing.GLn.commSemiringFullHeckeRing`, `HeckeRing.GLn.commRingFullHeckeRing`: commutativity of
-  both rational Hecke rings.
-* `HeckeRing.GLn.scalarUnit`, `HeckeRing.GLn.scalarSubmonoid`: the central scalar units of
-  `RationalHeckeRing n` and the submonoid of positive scalar operators in `IntegralHeckeRing n`.
+* {forward}`HeckeRing.GLn.RationalHeckeRing`, {forward}`HeckeRing.GLn.FullHeckeRing`: the Hecke
+  rings of $`(\mathrm{SL}_n(\mathbb{Z}), \mathrm{GL}_n^+(\mathbb{Q}))` and
+  $`(\mathrm{GL}_n(\mathbb{Z}), \mathrm{GL}_n(\mathbb{Q}))` over $`\mathbb{Z}`.
+* {forward}`HeckeRing.GLn.integralToRationalRingHom`, {forward}`HeckeRing.GLn.integralToRational`,
+  {forward}`HeckeRing.GLn.rationalToFullRingEquiv`, {forward}`HeckeRing.GLn.rationalToFullEquiv`,
+  {forward}`HeckeRing.GLn.integralToFullRingHom`: the comparison maps across
+  {forward_lean (ns := HeckeRing.GLn)}`posDetInt n`, $`\mathrm{GL}_n^+(\mathbb{Q})`,
+  and $`\mathrm{GL}_n(\mathbb{Q})`.
+* {forward}`HeckeRing.GLn.commSemiringRationalHeckeRing`,
+  {forward}`HeckeRing.GLn.commRingRationalHeckeRing`,
+  {forward}`HeckeRing.GLn.commSemiringFullHeckeRing`,
+  {forward}`HeckeRing.GLn.commRingFullHeckeRing`: commutativity of both rational Hecke rings.
+* {forward}`HeckeRing.GLn.scalarUnit`, {forward}`HeckeRing.GLn.scalarSubmonoid`: the central
+  scalar units of {forward_lean (ns := HeckeRing.GLn)}`RationalHeckeRing n` and the submonoid of
+  positive scalar operators in {forward_lean (ns := HeckeRing.GLn)}`IntegralHeckeRing n`.
 
 ## Main results
 
-* `HeckeRing.GLn.exists_pos_natDiagGL_mul_mem_intEntries`,
-  `HeckeRing.GLn.exists_pos_natDiagGL_mul_mem_posDetInt`: clearing denominators by `diag(c, …, c)`.
-* `HeckeRing.GLn.commensurator_SLnZ_eq_top`, `HeckeRing.GLn.commensurator_GLnZ_eq_top`: both
-  arithmetic subgroups have commensurator `⊤` in `GL_n(ℚ)`; the second is the case `ℤ ⊂ ℚ` of
-  `HeckeRing.GLn.commensurator_integralGL_eq_top`, via `HeckeRing.GLn.GLnZ_eq_integralGL`.
-* `HeckeRing.GLn.isUnit_integralToRational_of_mem_scalarSubmonoid`,
-  `HeckeRing.GLn.exists_mul_mem_scalarSubmonoid_eq`: `integralToRational n` sends
-  `scalarSubmonoid n` to units and clears denominators across `RationalHeckeRing n`.
+* {forward}`HeckeRing.GLn.exists_pos_natDiagGL_mul_mem_intEntries`,
+  {forward}`HeckeRing.GLn.exists_pos_natDiagGL_mul_mem_posDetInt`: clearing denominators by
+  $`\operatorname{diag}(c, \ldots, c)`.
+* {forward}`HeckeRing.GLn.commensurator_SLnZ_eq_top`,
+  {forward}`HeckeRing.GLn.commensurator_GLnZ_eq_top`:
+  both arithmetic subgroups have commensurator $`\top` in $`\mathrm{GL}_n(\mathbb{Q})`; the
+  second is the case $`\mathbb{Z} \subset \mathbb{Q}` of
+  {name}`HeckeRing.GLn.commensurator_integralGL_eq_top`, via
+  {forward}`HeckeRing.GLn.GLnZ_eq_integralGL`.
+* {forward}`HeckeRing.GLn.isUnit_integralToRational_of_mem_scalarSubmonoid`,
+  {forward}`HeckeRing.GLn.exists_mul_mem_scalarSubmonoid_eq`:
+  {forward_lean (ns := HeckeRing.GLn)}`integralToRational n` sends
+  {forward_lean (ns := HeckeRing.GLn)}`scalarSubmonoid n` to units and clears
+  denominators across {forward_lean (ns := HeckeRing.GLn)}`RationalHeckeRing n`.
 
 ## References
 

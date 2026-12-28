@@ -26,111 +26,126 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
 set_option doc.verso true
 
 /-!
-# Representation of continuous functionals on `Lᵖ`
+# Representation of continuous functionals on $`L^p`
 
-For Hölder conjugate exponents and a normed space `H`, the Bochner integral pairing
-`TauCeti.bochnerDualMap` sends `g ∈ Lᵖ(μ; H⋆)`, `H⋆ = StrongDual 𝕜 H`, to the functional
-`f ↦ ∫ g x (f x) dμ` on `Lᵠ(μ; H)`. The pairing is bilinear, with no complex conjugation. It is an
-isometry for finite `p` on an arbitrary measure space, and for all exponents on a σ-finite one.
-This file shows that it is onto for `q < ∞`, so that `Lᵖ(μ; H⋆)` represents the continuous dual
-of `Lᵠ(μ; H)`.
+For Hölder conjugate exponents and a normed space $`H`, the Bochner integral pairing
+{name}`TauCeti.bochnerDualMap` sends $`g \in L^p(\mu; H^\star)`, where $`H^\star` is the
+{name}`StrongDual` of $`H` over $`\Bbbk`, to the functional $`f \mapsto \int g(x)(f(x)) \, d\mu` on
+$`L^q(\mu; H)`. The pairing is bilinear, with no complex conjugation. It is an isometry for finite
+$`p` on an arbitrary measure space, and for all exponents on a σ-finite one. This file shows that it
+is onto for $`q < \infty`, so that $`L^p(\mu; H^\star)` represents the continuous dual of
+$`L^q(\mu; H)`.
 
-For `1 < p, q < ∞` this holds on an arbitrary measure space for a uniformly convex Banach space
-`H`, such as a Hilbert space (`MeasureTheory.Lp.strongDualEquiv`): surjectivity follows from
-reflexivity of `Lᵠ(μ; H)`, which is uniformly convex, since the range of the pairing norms
-`Lᵠ(μ; H)`.
+For $`1 < p, q < \infty` this holds on an arbitrary measure space for a uniformly convex Banach
+space $`H`, such as a Hilbert space ({forward}`MeasureTheory.Lp.strongDualEquiv`): surjectivity
+follows from reflexivity of $`L^q(\mu; H)`, which is uniformly convex, since the range of the
+pairing norms $`L^q(\mu; H)`.
 
-At the endpoint `q = 1`, for a Hilbert space `H` and a finite measure, the density of
-`φ ∈ L¹(μ; H)⋆` is found in `L²(μ; H)`. As `L²(μ; H)` maps continuously into `L¹(μ; H)`
-(`MeasureTheory.Lp.ofExponentLEL`), `φ` restricts to a continuous linear functional on
-`L²(μ; H)`. The Riesz representation theorem writes it as `f ↦ ∫ ⟪u, f⟫` for some `u ∈ L²(μ; H)`.
-Testing against bounded functions of finite-measure support bounds `‖u‖_∞` by `‖φ‖`
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`), and density
-of simple functions in `L¹(μ; H)` gives `φ f = ∫ ⟪u, f⟫` for every `f ∈ L¹(μ; H)`. A σ-finite
-measure `μ` has a positive weight `w` with `∫ w dμ < ∞`
-(`MeasureTheory.exists_pos_lintegral_lt_of_sigmaFinite`), and `ν = w μ` is a finite measure with
-the same null sets as `μ`. Multiplication by `w` maps `L¹(ν; H)` linearly and isometrically onto
-`L¹(μ; H)` (`MeasureTheory.withDensitySMulLIE`), so `φ` pulls back to a functional on `L¹(ν; H)`,
-whose density `g ∈ L^∞(ν; H⋆) = L^∞(μ; H⋆)` represents `φ`:
-`φ (w u) = ∫ g u dν = ∫ g (w u) dμ`. Some hypothesis on `μ` is needed: for the measure on a point
-that gives it infinite mass, `L¹(μ) = 0` while `L^∞(μ) = 𝕜`. Hence, on a σ-finite measure space
-and for a Hilbert space `H`, the pairing is onto for all `1 ≤ q < ∞`
-(`TauCeti.bochnerDualMap_surjective`).
+At the endpoint $`q = 1`, for a Hilbert space $`H` and a finite measure, the density of
+$`\varphi \in L^1(\mu; H)^\star` is found in $`L^2(\mu; H)`. As $`L^2(\mu; H)` maps continuously
+into $`L^1(\mu; H)` ({name}`MeasureTheory.Lp.ofExponentLEL`), $`\varphi` restricts to a continuous
+linear functional on $`L^2(\mu; H)`. The Riesz representation theorem writes it as
+$`f \mapsto \int \langle u, f \rangle` for some $`u \in L^2(\mu; H)`. Testing against bounded
+functions of finite-measure support bounds $`\|u\|_\infty` by $`\|\varphi\|`
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`), and
+density of simple functions in $`L^1(\mu; H)` gives $`\varphi(f) = \int \langle u, f \rangle` for
+every $`f \in L^1(\mu; H)`. A σ-finite measure $`\mu` has a positive weight $`w` with
+$`\int w \, d\mu < \infty` ({name}`MeasureTheory.exists_pos_lintegral_lt_of_sigmaFinite`), and
+$`\nu = w \mu` is a finite measure with the same null sets as $`\mu`. Multiplication by $`w` maps
+$`L^1(\nu; H)` linearly and isometrically onto $`L^1(\mu; H)`
+({name}`MeasureTheory.withDensitySMulLIE`), so $`\varphi` pulls back to a functional on
+$`L^1(\nu; H)`, whose density $`g \in L^\infty(\nu; H^\star) = L^\infty(\mu; H^\star)` represents
+$`\varphi`: $`\varphi(w u) = \int g(u) \, d\nu = \int g(w u) \, d\mu`. Some hypothesis on $`\mu` is
+needed: for the measure on a point that gives it infinite mass, $`L^1(\mu) = 0` while
+$`L^\infty(\mu) = \Bbbk`. Hence, on a σ-finite measure space and for a Hilbert space $`H`, the
+pairing is onto for all $`1 \le q < \infty` ({forward}`TauCeti.bochnerDualMap_surjective`).
 
-The scalar case is `H = 𝕜`: a density `G` with values in `𝕜⋆` gives the scalar density
-`x ↦ G x 1`. So on a σ-finite measure space the integral pairing `MeasureTheory.Lp.toDual`
-identifies the continuous dual of `Lᵠ` with `Lᵖ` for `1 ≤ q < ∞`, including the endpoint
-`L¹(μ)⋆ = L^∞(μ)`. This representation passes distributional test-function bounds to actual `Lᵖ`
-weak derivatives.
+The scalar case is $`H = \Bbbk`: a density $`G` with values in $`\Bbbk^\star` gives the scalar
+density $`x \mapsto G(x)(1)`. So on a σ-finite measure space the integral pairing
+{name}`MeasureTheory.Lp.toDual` identifies the continuous dual of $`L^q` with $`L^p` for
+$`1 \le q < \infty`, including the endpoint $`L^1(\mu)^\star = L^\infty(\mu)`. This representation
+passes distributional test-function bounds to actual $`L^p` weak derivatives.
 
-For a Hilbert space `H`, the covectors of `H` are inner products by the Riesz representation, so
-for `1 < p, q < ∞` a continuous functional on `Lᵠ(μ; H)` is `f ↦ ∫ ⟪g, f⟫ dμ` for some
-`g ∈ Lᵖ(μ; H)` (`MeasureTheory.Lp.exists_innerLpCLM_eq`). Similarly, for a complex inner product
-space `F`, a continuous real functional on `Lᵠ(μ; F)` is `f ↦ ∫ Re ⟪f, g⟫ dμ` for some
-`g ∈ Lᵖ(μ; F)` (`MeasureTheory.Lp.exists_memLp_forall_integral_re_inner_eq`).
+For a Hilbert space $`H`, the covectors of $`H` are inner products by the Riesz representation, so
+for $`1 < p, q < \infty` a continuous functional on $`L^q(\mu; H)` is
+$`f \mapsto \int \langle g, f \rangle \, d\mu` for some $`g \in L^p(\mu; H)`
+({forward}`MeasureTheory.Lp.exists_innerLpCLM_eq`). Similarly, for a complex inner product space
+$`F`, a continuous real functional on $`L^q(\mu; F)` is
+$`f \mapsto \int \operatorname{Re} \langle f, g \rangle \, d\mu` for some $`g \in L^p(\mu; F)`
+({forward}`MeasureTheory.Lp.exists_memLp_forall_integral_re_inner_eq`).
 
-For a real inner product space `E` with a finite orthonormal basis `b`, the dual of the product
-`(Lᵠ)ᶥ` is represented by `Lᵖ(α; E)`: a functional `Λ` is `g ↦ ∑ᵢ ∫ ⟪H, bᵢ⟫ gᵢ` for a field
-`H ∈ Lᵖ` with `‖H‖_{Lᵖ} ≤ |ι| ‖Λ‖` (`MeasureTheory.Lp.exists_memLp_forall_dual_pi_apply_eq`).
+For a real inner product space $`E` with a finite orthonormal basis $`b`, the dual of the product
+$`(L^q)^\iota` is represented by $`L^p(\alpha; E)`: a functional $`\Lambda` is
+$`g \mapsto \sum_i \int \langle H, b_i \rangle g_i` for a field $`H \in L^p` with
+$`\|H\|_{L^p} \le |\iota| \, \|\Lambda\|`
+({forward}`MeasureTheory.Lp.exists_memLp_forall_dual_pi_apply_eq`).
 
-Combined with the Banach–Alaoglu theorem, the representation `(Lᵠ)⋆ = Lᵖ` gives weak-\* limits of
-bounded families in `Lᵖ`, `1 < p ≤ ∞`, along ultrafilters
-(`MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`). On a separable measure
-space `Lᵠ` is separable, so the sequential Banach–Alaoglu theorem gives every bounded sequence in
-`Lᵖ` a weak-\* convergent subsequence
-(`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`). This is how a sequence
-of coefficients that is only bounded, such as the zero-order coefficients of a family of elliptic
-operators, is made to converge. The same holds for fields with values in a separable Hilbert space
-`E`, such as first-order coefficients: the Bochner pairing represents `(Lᵠ(μ; E))⋆` by
-`Lᵖ(μ; E⋆)`, and the Riesz representation of `E⋆` turns the limit density into a field
-`H ∈ Lᵖ(μ; E)` with `∫ ⟪u (φ n), Ψ⟫ → ∫ ⟪H, Ψ⟫`
-(`MeasureTheory.Lp.exists_strictMono_tendsto_integral_inner_of_eLpNorm_le`).
-Testing against indicators of sets of finite measure shows that
-weak-\* limits keep almost everywhere bounds (`MeasureTheory.Lp.ae_le_of_tendsto_integral_mul`,
-`MeasureTheory.Lp.ae_ge_of_tendsto_integral_mul`,
-`MeasureTheory.Lp.ae_abs_le_of_tendsto_integral_mul`), and Hölder's inequality shows that a bounded
-weak-\* convergent sequence paired with a strongly convergent one converges
-(`MeasureTheory.Lp.tendsto_integral_mul_of_tendsto_eLpNorm_sub`, and for fields with values in an
-inner product space `MeasureTheory.Lp.tendsto_integral_inner_of_tendsto`).
+Combined with the Banach–Alaoglu theorem, the representation $`(L^q)^\star = L^p` gives weak-\*
+limits of bounded families in $`L^p`, $`1 < p \le \infty`, along ultrafilters
+({forward}`MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`). On a separable
+measure space $`L^q` is separable, so the sequential Banach–Alaoglu theorem gives every bounded
+sequence in $`L^p` a weak-\* convergent subsequence
+({forward}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`). This is how a
+sequence of coefficients that is only bounded, such as the zero-order coefficients of a family of
+elliptic operators, is made to converge. The same holds for fields with values in a separable
+Hilbert space $`E`, such as first-order coefficients: the Bochner pairing represents
+$`(L^q(\mu; E))^\star` by $`L^p(\mu; E^\star)`, and the Riesz representation of $`E^\star` turns the
+limit density into a field $`H \in L^p(\mu; E)` with
+$`\int \langle u(\varphi(n)), \Psi \rangle \to \int \langle H, \Psi \rangle`
+({forward}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_inner_of_eLpNorm_le`). Testing
+against indicators of sets of finite measure shows that weak-\* limits keep almost everywhere bounds
+({forward}`MeasureTheory.Lp.ae_le_of_tendsto_integral_mul`,
+{forward}`MeasureTheory.Lp.ae_ge_of_tendsto_integral_mul`,
+{forward}`MeasureTheory.Lp.ae_abs_le_of_tendsto_integral_mul`), and Hölder's inequality shows that a
+bounded weak-\* convergent sequence paired with a strongly convergent one converges
+({forward}`MeasureTheory.Lp.tendsto_integral_mul_of_tendsto_eLpNorm_sub`, and for fields with values
+in an inner product space {forward}`MeasureTheory.Lp.tendsto_integral_inner_of_tendsto`).
 
 ## Main declarations
 
-* `MeasureTheory.Lp.strongDualEquiv`: the isometric isomorphism `Lᵖ(μ; H⋆) ≃ (Lᵠ(μ; H))⋆` for a
-  uniformly convex Banach space `H` and `1 < q < ∞`.
-* `TauCeti.bochnerDualMap_surjective`: for a Hilbert space `H` on a σ-finite measure space and
-  `1 ≤ q < ∞`, every continuous linear functional on `Lᵠ(μ; H)` is integration against some
-  `g ∈ Lᵖ(μ; H⋆)`.
-* `MeasureTheory.Lp.toDual_surjective`: for `1 ≤ q < ∞`, every continuous linear functional on
-  `Lᵠ(μ)` is integration against some `g ∈ Lᵖ(μ)`.
-* `MeasureTheory.Lp.dualEquiv`: the isometric isomorphism `Lᵖ(μ) ≃ (Lᵠ(μ))⋆` for `1 ≤ q < ∞`.
-* `MeasureTheory.Lp.exists_innerLpCLM_eq`: the representation of functionals on `Lᵠ(μ; H)`, for a
-  Hilbert space `H` and `1 < q < ∞`, by the inner product pairing with `Lᵖ(μ; H)`.
-* `MeasureTheory.Lp.exists_memLp_forall_dual_pi_apply_eq`: the representation of functionals on
-  `(Lᵠ)ᶥ` by `Lᵖ(α; E)`.
-* `MeasureTheory.Lp.exists_memLp_forall_integral_re_inner_eq`: the representation of real
-  functionals on `Lᵠ(μ; F)`, for a complex inner product space `F`, by `Lᵖ(μ; F)`.
-* `MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`: weak-\* limits of
-  bounded families in `Lᵖ` along ultrafilters, for `1 < p ≤ ∞`.
-* `MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`: weak-\* convergent
-  subsequences of bounded sequences in `Lᵖ`, for `1 < p ≤ ∞` on a separable measure space.
-* `MeasureTheory.Lp.exists_strictMono_tendsto_integral_inner_of_eLpNorm_le`: the same for bounded
-  sequences in `Lᵖ(μ; E)`, for a separable Hilbert space `E`.
-* `MeasureTheory.Lp.tendsto_integral_mul_of_tendsto_eLpNorm_sub`: `∫ c n v n → ∫ c₀ v₀` when
-  `c n → c₀` weak-\* boundedly and `v n → v₀` in norm.
-* `MeasureTheory.Lp.tendsto_integral_inner_of_tendsto`: `∫ ⟪c n, Ψ n⟫ → ∫ ⟪c₀, Ψ₀⟫` for fields
-  with values in an inner product space.
-* `MeasureTheory.Lp.tendsto_setIntegral_mul_of_tendsto_eLpNorm_sub`: the same over a set `S` of
-  finite measure, when `v n → v₀` in `Lʳ` for some `r` at least the conjugate exponent.
+* {forward}`MeasureTheory.Lp.strongDualEquiv`: the isometric isomorphism
+  $`L^p(\mu; H^\star) \simeq (L^q(\mu; H))^\star` for a uniformly convex Banach space $`H` and
+  $`1 < q < \infty`.
+* {forward}`TauCeti.bochnerDualMap_surjective`: for a Hilbert space $`H` on a σ-finite measure space
+  and $`1 \le q < \infty`, every continuous linear functional on $`L^q(\mu; H)` is integration
+  against some $`g \in L^p(\mu; H^\star)`.
+* {forward}`MeasureTheory.Lp.toDual_surjective`: for $`1 \le q < \infty`, every continuous linear
+  functional on $`L^q(\mu)` is integration against some $`g \in L^p(\mu)`.
+* {forward}`MeasureTheory.Lp.dualEquiv`: the isometric isomorphism
+  $`L^p(\mu) \simeq (L^q(\mu))^\star` for $`1 \le q < \infty`.
+* {forward}`MeasureTheory.Lp.exists_innerLpCLM_eq`: the representation of functionals on
+  $`L^q(\mu; H)`, for a Hilbert space $`H` and $`1 < q < \infty`, by the inner product pairing with
+  $`L^p(\mu; H)`.
+* {forward}`MeasureTheory.Lp.exists_memLp_forall_dual_pi_apply_eq`: the representation of
+  functionals on $`(L^q)^\iota` by $`L^p(\alpha; E)`.
+* {forward}`MeasureTheory.Lp.exists_memLp_forall_integral_re_inner_eq`: the representation of real
+  functionals on $`L^q(\mu; F)`, for a complex inner product space $`F`, by $`L^p(\mu; F)`.
+* {forward}`MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`: weak-\* limits
+  of bounded families in $`L^p` along ultrafilters, for $`1 < p \le \infty`.
+* {forward}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`: weak-\*
+  convergent subsequences of bounded sequences in $`L^p`, for $`1 < p \le \infty` on a separable
+  measure space.
+* {forward}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_inner_of_eLpNorm_le`: the same for
+  bounded sequences in $`L^p(\mu; E)`, for a separable Hilbert space $`E`.
+* {forward}`MeasureTheory.Lp.tendsto_integral_mul_of_tendsto_eLpNorm_sub`:
+  $`\int c(n) \, v(n) \to \int c_0 v_0` when $`c(n) \to c_0` weak-\* boundedly and $`v(n) \to v_0`
+  in norm.
+* {forward}`MeasureTheory.Lp.tendsto_integral_inner_of_tendsto`:
+  $`\int \langle c(n), \Psi(n) \rangle \to \int \langle c_0, \Psi_0 \rangle` for fields with values
+  in an inner product space.
+* {forward}`MeasureTheory.Lp.tendsto_setIntegral_mul_of_tendsto_eLpNorm_sub`: the same over a set
+  $`S` of finite measure, when $`v(n) \to v_0` in $`L^r` for some $`r` at least the conjugate
+  exponent.
 
 ## References
 
-* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
-  Theorem 4.14 (the dual of `L¹`), Corollary 3.30 (the sequential Banach–Alaoglu theorem) and
-  Proposition 3.13 (weak-\* against strong convergence).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Theorem 4.14
+  (the dual of $`L^1`), Corollary 3.30 (the sequential Banach–Alaoglu theorem) and Proposition 3.13
+  (weak-\* against strong convergence).
 * G. B. Folland, _Real Analysis_, second edition, Theorems 6.15 and 6.16.
-* J. Diestel, J. J. Uhl, _Vector Measures_, Mathematical Surveys 15, AMS, 1977, Chapter IV, §1
-  (the dual of the Lebesgue–Bochner space `Lᵠ(μ; X)` is `Lᵖ(μ; X⋆)` when `X⋆` has the
-  Radon–Nikodým property, for instance when `X` is reflexive).
+* J. Diestel, J. J. Uhl, _Vector Measures_, Mathematical Surveys 15, AMS, 1977, Chapter IV, §1 (the
+  dual of the Lebesgue–Bochner space $`L^q(\mu; X)` is $`L^p(\mu; X^\star)` when $`X^\star` has the
+  Radon–Nikodým property, for instance when $`X` is reflexive).
 -/
 
 public section
@@ -421,10 +436,11 @@ private theorem eLpNorm_dualEquiv_symm_le (hq_top : q ≠ ∞) {Λ : StrongDual 
   exact ENNReal.ofReal_le_ofReal (by simpa using hΛ)
 
 open Filter Topology NNReal in
-/-- Bounded families in `Lᵖ`, `1 < p ≤ ∞`, have weak-\* limits along ultrafilters: if
-`‖u i‖_p ≤ C` eventually along an ultrafilter `U`, there is `H ∈ Lᵖ` with `‖H‖_p ≤ C` and
-`∫ u i ψ → ∫ H ψ` along `U` for every `ψ` in the conjugate space `Lᵠ`, `q < ∞`. This is the
-Banach–Alaoglu theorem for `(Lᵠ)⋆ = Lᵖ`. -/
+/-- Bounded families in $`L^p`, $`1 < p \le \infty`, have weak-\* limits along ultrafilters: if
+$`\|u(i)\|_p \le C` eventually along an ultrafilter {lean}`U`, there is $`H \in L^p` with
+$`\|H\|_p \le C` and $`\int u(i) \psi \to \int H \psi` along {lean}`U` for every $`\psi` in the
+conjugate space $`L^q`, $`q < \infty`. This is the Banach–Alaoglu theorem for
+$`(L^q)^\star = L^p`. -/
 theorem exists_tendsto_integral_mul_of_eventually_eLpNorm_le {ι : Type*} (hq_top : q ≠ ∞)
     (U : Ultrafilter ι) {u : ι → α → ℝ} (C : ℝ≥0)
     (hu : ∀ᶠ i in (U : Filter ι), eLpNorm (u i) p μ ≤ C) :
@@ -475,12 +491,13 @@ private theorem exists_norm_le_forall_apply_eq_integral_inner {E : Type*} [Norme
     simp only [innerSL_apply_apply]
 
 open Filter Topology NNReal in
-/-- *Sequential Banach–Alaoglu theorem in `Lᵖ(μ; E)`.* Let `E` be a separable real Hilbert space
-and `μ` a separable σ-finite measure. Every sequence bounded by `C` in `Lᵖ(μ; E)`, `1 < p ≤ ∞`,
-has a weak-\* convergent subsequence: there are `H ∈ Lᵖ(μ; E)` with `‖H‖_p ≤ C` and a strictly
-increasing `φ` such that `∫ ⟪u (φ n), Ψ⟫ → ∫ ⟪H, Ψ⟫` for every `Ψ` in the conjugate space
-`Lᵠ(μ; E)`, `q < ∞`. The scalar case is
-`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`. -/
+/-- *Sequential Banach–Alaoglu theorem in $`L^p(\mu; E)`.* Let {lean}`E` be a separable real Hilbert
+space and {lean}`μ` a separable σ-finite measure. Every sequence bounded by {lean}`C` in
+$`L^p(\mu; E)`, $`1 < p \le \infty`, has a weak-\* convergent subsequence: there are
+$`H \in L^p(\mu; E)` with $`\|H\|_p \le C` and a strictly increasing $`\varphi` such that
+$`\int \langle u(\varphi(n)), \Psi \rangle \to \int \langle H, \Psi \rangle` for every $`\Psi` in
+the conjugate space $`L^q(\mu; E)`, $`q < \infty`. The scalar case is
+{forward}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`. -/
 theorem exists_strictMono_tendsto_integral_inner_of_eLpNorm_le [IsSeparable μ] {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     [TopologicalSpace.SeparableSpace E] (hq_top : q ≠ ∞) {u : ℕ → α → E} (C : ℝ≥0)
@@ -515,11 +532,12 @@ theorem exists_strictMono_tendsto_integral_inner_of_eLpNorm_le [IsSeparable μ] 
     hlim Ψ (Submodule.le_topologicalClosure _ (Submodule.subset_span (Set.mem_univ Ψ)))
 
 open Filter Topology NNReal in
-/-- *Sequential Banach–Alaoglu theorem in `Lᵖ`.* On a separable σ-finite measure space, every
-sequence bounded by `C` in `Lᵖ`, `1 < p ≤ ∞`, has a weak-\* convergent subsequence: there are
-`H ∈ Lᵖ` with `‖H‖_p ≤ C` and a strictly increasing `φ` such that `∫ u (φ n) ψ → ∫ H ψ` for every
-`ψ` in the conjugate space `Lᵠ`, `q < ∞`. This is the sequential Banach–Alaoglu theorem for
-`(Lᵠ)⋆ = Lᵖ`, which applies because `Lᵠ` is separable. -/
+/-- *Sequential Banach–Alaoglu theorem in $`L^p`.* On a separable σ-finite measure space, every
+sequence bounded by {lean}`C` in $`L^p`, $`1 < p \le \infty`, has a weak-\* convergent subsequence:
+there are $`H \in L^p` with $`\|H\|_p \le C` and a strictly increasing $`\varphi` such that
+$`\int u(\varphi(n)) \psi \to \int H \psi` for every $`\psi` in the conjugate space $`L^q`,
+$`q < \infty`. This is the sequential Banach–Alaoglu theorem for $`(L^q)^\star = L^p`, which applies
+because $`L^q` is separable. -/
 theorem exists_strictMono_tendsto_integral_mul_of_eLpNorm_le [IsSeparable μ] (hq_top : q ≠ ∞)
     {u : ℕ → α → ℝ} (C : ℝ≥0) (hu : ∀ n, eLpNorm (u n) p μ ≤ C) :
     ∃ H : Lp ℝ p μ, eLpNorm H p μ ≤ C ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ ψ : Lp ℝ q μ,
@@ -534,9 +552,9 @@ theorem exists_strictMono_tendsto_integral_mul_of_eLpNorm_le [IsSeparable μ] (h
 
 omit [Fact (1 ≤ q)] [p.HolderConjugate q] in
 open Filter in
-/-- *Weak-\* limits keep upper bounds.* On a σ-finite measure space, if `u n ≤ b` almost
-everywhere for every `n` and `∫ u n ψ → ∫ H ψ` for every `ψ ∈ Lᵠ`, then `H ≤ b` almost
-everywhere. -/
+/-- *Weak-\* limits keep upper bounds.* On a σ-finite measure space, if $`u(n) \le b` almost
+everywhere for every $`n` and $`\int u(n) \psi \to \int H \psi` for every $`\psi \in L^q`, then
+$`H \le b` almost everywhere. -/
 theorem ae_le_of_tendsto_integral_mul {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → α → ℝ}
     (hu : ∀ n, MemLp (u n) p μ) {H : α → ℝ} (hH : MemLp H p μ)
     (hlim : ∀ ψ : Lp ℝ q μ, Tendsto (fun n => ∫ x, u n x * ψ x ∂μ) l
@@ -573,9 +591,9 @@ theorem ae_le_of_tendsto_integral_mul {ι : Type*} {l : Filter ι} [l.NeBot] {u 
 
 omit [Fact (1 ≤ q)] [p.HolderConjugate q] in
 open Filter in
-/-- *Weak-\* limits keep lower bounds.* On a σ-finite measure space, if `a ≤ u n` almost
-everywhere for every `n` and `∫ u n ψ → ∫ H ψ` for every `ψ ∈ Lᵠ`, then `a ≤ H` almost
-everywhere. -/
+/-- *Weak-\* limits keep lower bounds.* On a σ-finite measure space, if $`a \le u(n)` almost
+everywhere for every $`n` and $`\int u(n) \psi \to \int H \psi` for every $`\psi \in L^q`, then
+$`a \le H` almost everywhere. -/
 theorem ae_ge_of_tendsto_integral_mul {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → α → ℝ}
     (hu : ∀ n, MemLp (u n) p μ) {H : α → ℝ} (hH : MemLp H p μ)
     (hlim : ∀ ψ : Lp ℝ q μ, Tendsto (fun n => ∫ x, u n x * ψ x ∂μ) l
@@ -590,9 +608,11 @@ theorem ae_ge_of_tendsto_integral_mul {ι : Type*} {l : Filter ι} [l.NeBot] {u 
 
 omit [SigmaFinite μ] in
 open Filter NNReal in
-/-- *Weak-\* convergence against strong convergence, for vector fields.* Let `E` be a real inner
-product space. If `‖c n‖_p ≤ C`, `∫ ⟪c n, Ψ⟫ → ∫ ⟪c₀, Ψ⟫` for every `Ψ ∈ Lᵠ(μ; E)`, and `Ψ n → Ψ₀`
-in `Lᵠ(μ; E)`, then `∫ ⟪c n, Ψ n⟫ → ∫ ⟪c₀, Ψ₀⟫`. -/
+/-- *Weak-\* convergence against strong convergence, for vector fields.* Let {lean}`E` be a real
+inner product space. If $`\|c(n)\|_p \le C`,
+$`\int \langle c(n), \Psi \rangle \to \int \langle c_0, \Psi \rangle` for every
+$`\Psi \in L^q(\mu; E)`, and $`\Psi(n) \to \Psi_0` in $`L^q(\mu; E)`, then
+$`\int \langle c(n), \Psi(n) \rangle \to \int \langle c_0, \Psi_0 \rangle`. -/
 theorem tendsto_integral_inner_of_tendsto {ι E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {l : Filter ι} {c : ι → α → E} {C : ℝ≥0}
     (hc : ∀ n, eLpNorm (c n) p μ ≤ C) {c₀ : α → E}
@@ -613,8 +633,9 @@ theorem tendsto_integral_inner_of_tendsto {ι E : Type*} [NormedAddCommGroup E]
 
 omit [SigmaFinite μ] [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
 open Filter NNReal in
-/-- *Weak-\* convergence against strong convergence.* If `‖c n‖_p ≤ C`, `∫ c n ψ → ∫ c₀ ψ` for
-every `ψ ∈ Lᵠ`, and `v n → v₀` in `Lᵠ`, then `∫ c n v n → ∫ c₀ v₀`. -/
+/-- *Weak-\* convergence against strong convergence.* If $`\|c(n)\|_p \le C`,
+$`\int c(n) \psi \to \int c_0 \psi` for every $`\psi \in L^q`, and $`v(n) \to v_0` in $`L^q`, then
+$`\int c(n) \, v(n) \to \int c_0 v_0`. -/
 theorem tendsto_integral_mul_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι} {c : ι → α → ℝ}
     {C : ℝ≥0} (hc : ∀ n, eLpNorm (c n) p μ ≤ C) {c₀ : α → ℝ}
     (hlim : ∀ ψ : Lp ℝ q μ, Tendsto (fun n => ∫ x, c n x * ψ x ∂μ) l
@@ -637,8 +658,9 @@ theorem tendsto_integral_mul_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι}
 omit [SigmaFinite μ] [Fact (1 ≤ p)] in
 open Filter NNReal in
 /-- *Weak-\* convergence against strong convergence, on a set of finite measure.* If
-`‖c n‖_p ≤ C`, `∫ c n ψ → ∫ c₀ ψ` for every `ψ ∈ Lᵠ`, and `v n → v₀` in `Lʳ` for some `r ≥ q`,
-then `∫_S c n v n → ∫_S c₀ v₀` for every measurable set `S` of finite measure. -/
+$`\|c(n)\|_p \le C`, $`\int c(n) \psi \to \int c_0 \psi` for every $`\psi \in L^q`, and
+$`v(n) \to v_0` in $`L^r` for some {lean}`r ≥ q`, then $`\int_S c(n) \, v(n) \to \int_S c_0 v_0` for
+every measurable set {lean}`S` of finite measure. -/
 theorem tendsto_setIntegral_mul_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι}
     {c : ι → α → ℝ} {C : ℝ≥0} (hc : ∀ n, eLpNorm (c n) p μ ≤ C) {c₀ : α → ℝ}
     (hlim : ∀ ψ : Lp ℝ q μ, Tendsto (fun n => ∫ x, c n x * ψ x ∂μ) l
@@ -681,8 +703,8 @@ theorem tendsto_setIntegral_mul_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter 
 omit [Fact (1 ≤ q)] [p.HolderConjugate q] in
 open Filter in
 /-- *Weak-\* limits keep bounds on the absolute value.* On a σ-finite measure space, if
-`|u n| ≤ κ` almost everywhere for every `n` and `∫ u n ψ → ∫ H ψ` for every `ψ ∈ Lᵠ`, then
-`|H| ≤ κ` almost everywhere. -/
+$`|u(n)| \le \kappa` almost everywhere for every $`n` and $`\int u(n) \psi \to \int H \psi` for
+every $`\psi \in L^q`, then $`|H| \le \kappa` almost everywhere. -/
 theorem ae_abs_le_of_tendsto_integral_mul {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → α → ℝ}
     (hu : ∀ n, MemLp (u n) p μ) {H : α → ℝ} (hH : MemLp H p μ)
     (hlim : ∀ ψ : Lp ℝ q μ, Tendsto (fun n => ∫ x, u n x * ψ x ∂μ) l

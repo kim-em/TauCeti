@@ -19,47 +19,55 @@ set_option doc.verso true
 /-!
 # Schur's bound for an idempotent kernel
 
-Let `G` be a group with a measure `μ` invariant under left translations and under inversion (for
-example, a Haar measure of a unimodular locally compact group), and `e` an idempotent kernel on `G`
-(`TauCeti.IsIdempotentKernel`). Write `(F ⋆ x) y = ∫ a, x a⁻¹ • F (y * a) ∂μ` for the convolution
-of a function `F` with an integrable function `x`, and let `x : G → ℂ` be integrable with
-`e ⋆ x = x`, a function in the minimal right ideal `e ⋆ L¹(G, μ)` of the convolution algebra.
-Such an `x` is continuous and bounded (`TauCeti.IsIdempotentKernel.continuous_of_convolution_eq`,
-`TauCeti.IsIdempotentKernel.norm_le_of_convolution_eq`), and its left translates satisfy Schur's
-orthogonality relation (`TauCeti.IsIdempotentKernel.integral_mul_conj_left_translate_eq`).
+Let $`G` be a group with a measure $`\mu` invariant under left translations and under inversion
+(for example, a Haar measure of a unimodular locally compact group), and $`e` an idempotent kernel
+on $`G` ({name}`TauCeti.IsIdempotentKernel`). Write
+$`(F \star x)(y) = \int x(a^{-1}) \cdot F(y a) \, d\mu(a)` for the convolution of a function $`F`
+with an integrable function $`x`, and let $`x \colon G \to \mathbb{C}` be integrable with
+$`e \star x = x`, a function in the minimal right ideal $`e \star L^1(G, \mu)` of the convolution
+algebra. Such an $`x` is continuous and bounded
+({name}`TauCeti.IsIdempotentKernel.continuous_of_convolution_eq`,
+{name}`TauCeti.IsIdempotentKernel.norm_le_of_convolution_eq`), and its left translates satisfy
+Schur's orthogonality relation
+({name}`TauCeti.IsIdempotentKernel.integral_mul_conj_left_translate_eq`).
 
-*Schur's bound*: let `w : G → E` be vectors of an inner product space with
-`⟪w a, w b⟫ = e (a⁻¹ * b) / e 1 * q`, as the translates `π(a) v₀` of a vector of a unitary
-representation `π` reproduced by `e`. Then the vectors `v g = (w ⋆ x) g` satisfy
-`‖∫ g, z g • v g ∂μ‖ₑ² ≤ ‖v 1‖² / ‖e 1‖ * ∫⁻ g, ‖z g‖ₑ²` for every `z : G → ℂ`. The factor
-`∫⁻ g, ‖z g‖ₑ²` is a lower Lebesgue integral, which may be infinite; for an a.e. strongly
-measurable `z` it is finite exactly when `z` is square integrable. The whole right side is `0`
-when its coefficient `‖v 1‖² / ‖e 1‖` vanishes. The left side is a Bochner integral, which Lean
-sets to zero when `g ↦ z g • v g` is not integrable or `E` is not complete. When `E` is a Hilbert
-space and `z • v` is integrable, for instance when `z` is integrable
-(`TauCeti.IsIdempotentKernel.integrable_smul_integral_smul`), it bounds the genuine Bochner
-integral `∫ g, z g • v g ∂μ`.
+*Schur's bound*: let $`w \colon G \to E` be vectors of an inner product space with
+$`\langle w(a), w(b) \rangle = e(a^{-1} b) / e(1) \cdot q`, as the translates $`\pi(a) v_0` of a
+vector of a unitary representation $`\pi` reproduced by $`e`. Then the vectors
+$`v(g) = (w \star x)(g)` satisfy
+$`\left\|\int z(g) \cdot v(g) \, d\mu(g)\right\|_e^2 \le \|v(1)\|^2 / \|e(1)\| \cdot \int^{-} \|z(g)\|_e^2 \, d\mu(g)`
+for every $`z \colon G \to \mathbb{C}`. The factor $`\int^{-} \|z(g)\|_e^2 \, d\mu(g)` is a lower
+Lebesgue integral, which may be infinite; for an a.e. strongly measurable $`z` it is finite exactly
+when $`z` is square integrable. The whole right side is $`0` when its coefficient
+$`\|v(1)\|^2 / \|e(1)\|` vanishes. The left side is a Bochner integral, which Lean sets to zero
+when $`g \mapsto z(g) \cdot v(g)` is not integrable or $`E` is not complete. When $`E` is a
+Hilbert space and $`z \cdot v` is integrable, for instance when $`z` is integrable
+({forward}`TauCeti.IsIdempotentKernel.integrable_smul_integral_smul`), it bounds the genuine
+Bochner integral $`\int z(g) \cdot v(g) \, d\mu(g)`.
 
-For the coefficient `e = deg_π · conj ⟨π(·) v, v⟩` of a unit vector of an integrable discrete
-series representation `π`, `‖e 1‖` is the formal degree `deg_π`. Schur's bound says that
-integrating the translates `v g` against `z` loses at most the factor `‖z‖₂² / deg_π`: the map
-`u ↦ ⟪u, v (·)⟫` is `(‖v 1‖² / deg_π)^(1/2)` times an isometry from the span of the `w a` into
-`L²(G)`. It is the input of `L²` bounds for Bessel functions and Poincaré series fixed by a
-discrete series coefficient.
+For the coefficient $`e = \deg_\pi \cdot \overline{\langle \pi(\cdot) v, v \rangle}` of a unit
+vector of an integrable discrete series representation $`\pi`, $`\|e(1)\|` is the formal degree
+$`\deg_\pi`. Schur's bound says that integrating the translates $`v(g)` against $`z` loses at most
+the factor $`\|z\|_2^2 / \deg_\pi`: the map $`u \mapsto \langle u, v(\cdot) \rangle` is
+$`(\|v(1)\|^2 / \deg_\pi)^{1/2}` times an isometry from the span of the $`w(a)` into $`L^2(G)`. It
+is the input of $`L^2` bounds for Bessel functions and Poincaré series fixed by a discrete series
+coefficient.
 
 ## Main results
 
-* `TauCeti.IsIdempotentKernel.continuous_of_inner_eq`,
-  `TauCeti.IsIdempotentKernel.inner_integral_smul_eq`,
-  `TauCeti.IsIdempotentKernel.norm_integral_smul_sq`: the vectors `w` are continuous, the
-  coefficients of `w ⋆ x` against them are translates of `x`, and the squared norm of `(w ⋆ x) g`.
-* `MeasureTheory.integral_smul_mem_topologicalClosure_span` (in
-  `TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap`) shows that each vector
-  `(w ⋆ x) g` lies in the closed span of the vectors `w a`.
-* `TauCeti.IsIdempotentKernel.continuous_integral_smul`,
-  `TauCeti.IsIdempotentKernel.integrable_smul_integral_smul`: `g ↦ (w ⋆ x) g` is continuous, and
-  `g ↦ z g • (w ⋆ x) g` is integrable for integrable `z`.
-* `TauCeti.IsIdempotentKernel.eNorm_integral_smul_sq_le`: Schur's bound.
+* {forward}`TauCeti.IsIdempotentKernel.continuous_of_inner_eq`,
+  {forward}`TauCeti.IsIdempotentKernel.inner_integral_smul_eq`,
+  {forward}`TauCeti.IsIdempotentKernel.norm_integral_smul_sq`: the vectors $`w` are continuous,
+  the coefficients of $`w \star x` against them are translates of $`x`, and the squared norm of
+  $`(w \star x)(g)`.
+* {name}`MeasureTheory.integral_smul_mem_topologicalClosure_span` (in
+  {module}`TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap`) shows that each vector
+  $`(w \star x)(g)` lies in the closed span of the vectors $`w(a)`.
+* {forward}`TauCeti.IsIdempotentKernel.continuous_integral_smul`,
+  {forward}`TauCeti.IsIdempotentKernel.integrable_smul_integral_smul`:
+  $`g \mapsto (w \star x)(g)` is continuous, and $`g \mapsto z(g) \cdot (w \star x)(g)` is
+  integrable for integrable $`z`.
+* {forward}`TauCeti.IsIdempotentKernel.eNorm_integral_smul_sq_le`: Schur's bound.
 
 ## References
 
@@ -68,30 +76,45 @@ discrete series coefficient.
   of unimodular groups).
 * J. Dixmier, _C\*-Algebras_, North-Holland (1977), Chapter 14 (square integrable
   representations).
-* The statement of Schur's bound follows `New.IsIdempotentKernel.enorm_integral_convolve_sq_le` in
-  `grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean` of grh-lean
+* The statement of Schur's bound follows
+  [New.IsIdempotentKernel.enorm\_integral\_convolve\_sq\_le][SchurBound-495] in
+  [grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean][SchurBound] of grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where the
-  kernel is assumed bounded (derived here, `TauCeti.IsIdempotentKernel.norm_apply_le`) and the
-  weight `z` integrable. The proofs of this file closely adapt the following declarations of that
-  file:
-  `TauCeti.IsIdempotentKernel.continuous_of_inner_eq` adapts `New.continuous_of_inner_eq`;
-  `TauCeti.IsIdempotentKernel.norm_sq_of_inner_eq` is the norm computation of
-  `New.IsIdempotentKernel.isBoundedMeasurable_of_inner_eq`;
-  `TauCeti.IsIdempotentKernel.inner_integral_smul_eq` adapts
-  `New.IsIdempotentKernel.inner_convolve_eq`;
-  `TauCeti.IsIdempotentKernel.norm_integral_smul_sq` adapts
-  `New.IsIdempotentKernel.norm_convolve_sq`;
-  the integrability of the coefficients `g ↦ ⟪u, (w ⋆ x) g⟫` adapts
-  `New.IsIdempotentKernel.integrable_inner_convolve`;
+  kernel is assumed bounded (derived here, {name}`TauCeti.IsIdempotentKernel.norm_apply_le`) and
+  the weight $`z` integrable. The proofs of this file closely adapt the following declarations of
+  that file:
+  {forward}`TauCeti.IsIdempotentKernel.continuous_of_inner_eq` adapts
+  [New.continuous\_of\_inner\_eq][SchurBound-330];
+  {forward}`TauCeti.IsIdempotentKernel.norm_sq_of_inner_eq` is the norm computation of
+  [New.IsIdempotentKernel.isBoundedMeasurable\_of\_inner\_eq][SchurBound-370];
+  {forward}`TauCeti.IsIdempotentKernel.inner_integral_smul_eq` adapts
+  [New.IsIdempotentKernel.inner\_convolve\_eq][SchurBound-383];
+  {forward}`TauCeti.IsIdempotentKernel.norm_integral_smul_sq` adapts
+  [New.IsIdempotentKernel.norm\_convolve\_sq][SchurBound-397];
+  the integrability of the coefficients $`g \mapsto \langle u, (w \star x)(g) \rangle` adapts
+  [New.IsIdempotentKernel.integrable\_inner\_convolve][SchurBound-420];
   the orthogonality relation for these coefficients adapts
-  `New.IsIdempotentKernel.integral_inner_convolve_mul`;
-  the closure step of `TauCeti.IsIdempotentKernel.eNorm_integral_smul_sq_le` adapts the
-  membership `V_mem` of `New.IsIdempotentKernel.enorm_integral_convolve_sq_le` and
-  `New.enorm_sq_le_of_forall_mem_inner_sq_le`; and the proof of Schur's bound follows the
-  strategy of `New.IsIdempotentKernel.enorm_integral_convolve_sq_le`: the Cauchy–Schwarz
-  inequality and the orthogonality relation bound `⟪u, V⟫` for the integral
-  `V = ∫ g, z g • v g ∂μ` and `u` in the span of the vectors `w a`, and the bound passes to the
-  closure of that span, which contains `V`.
+  [New.IsIdempotentKernel.integral\_inner\_convolve\_mul][SchurBound-437];
+  the closure step of {forward}`TauCeti.IsIdempotentKernel.eNorm_integral_smul_sq_le` adapts the
+  membership [V\_mem][SchurBound-530] of
+  [New.IsIdempotentKernel.enorm\_integral\_convolve\_sq\_le][SchurBound-495] and
+  [New.enorm\_sq\_le\_of\_forall\_mem\_inner\_sq\_le][SchurBound-477]; and the proof of Schur's
+  bound follows the strategy of
+  [New.IsIdempotentKernel.enorm\_integral\_convolve\_sq\_le][SchurBound-495]: the Cauchy–Schwarz
+  inequality and the orthogonality relation bound $`\langle u, V \rangle` for the integral
+  $`V = \int z(g) \cdot v(g) \, d\mu(g)` and $`u` in the span of the vectors $`w(a)`, and the bound
+  passes to the closure of that span, which contains $`V`.
+
+[SchurBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean
+[SchurBound-330]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L330
+[SchurBound-370]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L370
+[SchurBound-383]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L383
+[SchurBound-397]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L397
+[SchurBound-420]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L420
+[SchurBound-437]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L437
+[SchurBound-477]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L477
+[SchurBound-495]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L495
+[SchurBound-530]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L530
 -/
 
 public section

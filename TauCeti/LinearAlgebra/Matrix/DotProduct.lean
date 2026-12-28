@@ -26,105 +26,112 @@ set_option doc.verso true
 # Dot products
 
 This file collects sesquilinear, linear-algebraic, and order-theoretic results for the matrix dot
-product `v ⬝ᵥ w` beyond the elementary algebraic identities and inequalities in
-`TauCeti.Data.Matrix.DotProduct`.
+product $`v \cdot w` beyond the elementary algebraic identities and inequalities in
+{module}`TauCeti.Data.Matrix.DotProduct`.
 
-The sesquilinear forms of framed matrices `Aᴴ * M * B` and `Aᴴ * B` pull back along the outer
-factors. Hence the form of `B - Gᴴ * A * G` is the form of `B` minus that of `A` pulled back along a
-rectangular `G`; for `B = A` its value at `x` is the decrement of the form of `A` from `x` to
-`G *ᵥ x`. In particular, for a scaled tight frame, `c • (Aᴴ * diagonal m * A) = 1`, the standard
-form is the weighted sum of the row-wise forms. When `A` scales `x` to a multiple of `x'` and `Aᵀ`
-scales `y'` to a multiple of `y`, the scalars transform the dot products `x' ⬝ᵥ y'` and `x ⬝ᵥ y`
-into each other; for the character-lattice matrix of a special isogeny acting on roots and coroots,
-this is the rule by which the Cartan integers transform (R. Steinberg, *Endomorphisms of Linear
-Algebraic Groups*, §11).
+The sesquilinear forms of framed matrices $`A^H M B` and $`A^H B` pull back along the outer
+factors. Hence the form of $`B - G^H A G` is the form of $`B` minus that of $`A` pulled back along
+a rectangular $`G`; for $`B = A` its value at $`x` is the decrement of the form of $`A` from $`x`
+to $`G x`. In particular, for a scaled tight frame, $`c (A^H \operatorname{diag}(m) A) = 1`, the
+standard form is the weighted sum of the row-wise forms. When $`A` scales $`x` to a multiple of
+$`x'` and $`A^T` scales $`y'` to a multiple of $`y`, the scalars transform the dot products
+$`x' \cdot y'` and $`x \cdot y` into each other; for the character-lattice matrix of a special
+isogeny acting on roots and coroots, this is the rule by which the Cartan integers transform
+(R. Steinberg, *Endomorphisms of Linear Algebraic Groups*, §11).
 
-For a self-adjoint unit `ρ`, the difference of two values of the sesquilinear form
-`(u, v) ↦ star u ⬝ᵥ J *ᵥ v` is `ρ` times a sum of two values at the differences divided by `ρ`. A
-self-map preserving the sesquilinear form of an invertible matrix is multiplication by an
-invertible matrix, hence bijective.
+For a self-adjoint unit $`\rho`, the difference of two values of the sesquilinear form
+$`(u, v) \mapsto \operatorname{star}(u) \cdot J v` is $`\rho` times a sum of two values at the
+differences divided by $`\rho`. A self-map preserving the sesquilinear form of an invertible matrix
+is multiplication by an invertible matrix, hence bijective.
 
-A linearly independent family of linear forms `l : ι → ι → K` over a commutative semiring,
-indexed by the same finite type `ι` as the coordinates, cannot all vanish at a nonzero point.
-Orthogonality to a set under `w ⬝ᵥ ·`, `w ⬝ᵥ J *ᵥ ·`, or `star · ⬝ᵥ w` extends to its span. In
-particular, if the pairing `(u, v) ↦ star u ⬝ᵥ J *ᵥ v` of a rectangular matrix vanishes on two
-sets, then for a ring homomorphism `f` commuting with `star` the pairing of `J.map f` vanishes on
-the spans of their images. Over a
-field in which `2 ≠ 0`, every unit vector in a space of dimension at least two has an orthogonal
-unit vector.
+A linearly independent family of linear forms $`l : \iota \to \iota \to K` over a commutative
+semiring, indexed by the same finite type $`\iota` as the coordinates, cannot all vanish at a
+nonzero point. Orthogonality to a set under $`v \mapsto w \cdot v`, $`v \mapsto w \cdot J v`, or
+$`v \mapsto \operatorname{star}(v) \cdot w` extends to its span. In particular, if the pairing
+$`(u, v) \mapsto \operatorname{star}(u) \cdot J v` of a rectangular matrix vanishes on two sets,
+then for a ring homomorphism $`f` commuting with {name}`star` the pairing of $`J` mapped entrywise
+by $`f` ({name}`Matrix.map`) vanishes on the spans of their images. Over a field in which
+$`2 \ne 0`, every unit vector in a space of dimension at least two has an orthogonal unit vector.
 
-Over a strictly linearly ordered commutative ring, `u ⬝ᵥ u ≤ Λ² (v ⬝ᵥ v)` with `0 ≤ Λ` gives
-`|v ⬝ᵥ u| ≤ Λ (v ⬝ᵥ v)`, and two vectors of squared length two with integral dot product, neither
-equal nor opposite, have dot product `-1`, `0`, or `1`. Over a linearly ordered field, if the form
-of a symmetric matrix `M` is nonpositive at `z` and `(M *ᵥ z) u < 0`, then a small push of `z` at
-the coordinate `u` makes the form negative.
+Over a strictly linearly ordered commutative ring, $`u \cdot u \le \Lambda^2 (v \cdot v)` with
+$`0 \le \Lambda` gives $`|v \cdot u| \le \Lambda (v \cdot v)`, and two vectors of squared length
+two with integral dot product, neither equal nor opposite, have dot product $`-1`, $`0`, or $`1`.
+Over a linearly ordered field, if the form of a symmetric matrix $`M` is nonpositive at $`z` and
+$`(M z)(u) < 0`, then a small push of $`z` at the coordinate $`u` makes the form negative.
 
 ## Main results
 
-* `TauCeti.dotProduct_mem`: a dot product of vectors with coordinates in a subsemiring lies in it.
-* `TauCeti.mul_dotProduct_eq_of_mulVec_eq_smul`: if `A *ᵥ x = a • x'` and `Aᵀ *ᵥ y' = b • y`,
-  then `a * (x' ⬝ᵥ y') = b * (x ⬝ᵥ y)`.
-* `Matrix.dotProduct_smul_transpose_mul_self_mulVec`: the quadratic form of `a • (Xᵀ * X)`
-  is `a` times the sum of squares of the entries of `X *ᵥ v`.
-* `Matrix.star_smul_dotProduct_smul`: `(c x)* (c y) = c c* (x* y)`.
-* `Matrix.conjTranspose_mul_mul_apply`: an entry of `Aᴴ * M * B` pairs columns of `A` and `B`
-  through `M`.
-* `Matrix.star_dotProduct_conjTranspose_mul_mul_mulVec`: the sesquilinear form of `Aᴴ * M * B`
-  pulls back to `M` along `A` and `B`.
-* `Matrix.star_dotProduct_eq_sum_of_smul_conjTranspose_mul_diagonal_mul_eq_one`: if
-  `c • (Aᴴ * diagonal m * A) = 1` (a scaled tight frame), the standard form is the weighted sum of
-  the row-wise forms.
-* `Matrix.star_dotProduct_sub_conjTranspose_mul_mul_mulVec`: the sesquilinear form of
-  `B - Gᴴ * A * G` is that of `B` minus that of `A` pulled back along `G`.
-* `Matrix.star_dotProduct_conjTranspose_mul_mulVec`: the sesquilinear form of `Aᴴ * B` pulls back
-  the standard form along `A` and `B`.
-* `Matrix.star_mulVec_dotProduct`: moving a matrix across `⟨x, y⟩ = star x ⬝ᵥ y` replaces it
-  by its conjugate transpose.
-* `Matrix.star_mulVec_dotProduct_mulVec_of_conjTranspose_mul_eq`: if `Sᴴ * G₁ = G₂ * T`, then
-  `star (S *ᵥ ξ) ⬝ᵥ (G₁ *ᵥ η) = star ξ ⬝ᵥ (G₂ *ᵥ (T *ᵥ η))`.
-* `Matrix.IsHermitian.star_dotProduct_mulVec_eq_mul_conjTranspose_of_mul_eq_smul_one`: if `G₂` is
-  Hermitian, `G₂ * C = Tᴴ * G₁`, and `T * C = c • 1`, then
-  `star (C *ᵥ y) ⬝ᵥ G₂ *ᵥ (C *ᵥ y) = c * (star y ⬝ᵥ G₁ᴴ *ᵥ y)`.
-* `Matrix.star_dotProduct_mulVec_self_mem_skewAdjoint`: `x* S x` is skew-adjoint for a
-  skew-hermitian `S`.
-* `Matrix.star_dotProduct_add_conjTranspose_mulVec`: the form of `A + Aᴴ` at `v` is
-  `v* A v + star (v* A v)`.
-* `Matrix.star_dotProduct_mulVec_sub_eq`: with `D₁ = (u - u') / ρ` and `D₂ = (v - v') / ρ` for a
-  self-adjoint unit `ρ`, `⟨u, v⟩ - ⟨u', v'⟩ = ρ (⟨D₁, v⟩ + ⟨u', D₂⟩)`.
-* `Matrix.bijective_of_isometry`: a self-map of `n → R` preserving the sesquilinear form of an
-  invertible matrix is bijective.
-* `Matrix.apply_last_eq_of_dotProduct_eq_zero`: if `w ⬝ᵥ v = 0` and the last coordinate of `w` is
-  a unit, then the last coordinate of `v` is determined by its other coordinates.
-* `Module.Dual.apply_prod_eq_dotProduct_add_mul`: a linear functional on `(ι → R) × R` is
-  `(v, t) ↦ v ⬝ᵥ u + t * s`.
-* `LinearIndependent.exists_dotProduct_ne_zero`: a linearly independent family of forms
-  `l : ι → ι → K` over a commutative semiring, indexed by the same finite type `ι` as the
-  coordinates, does not all vanish at any nonzero point.
-* `Matrix.dotProduct_eq_zero_of_mem_span`, `Matrix.dotProduct_mulVec_eq_zero_of_mem_span`,
-  `Matrix.star_dotProduct_eq_zero_of_mem_span`, `Matrix.star_dotProduct_eq_of_sub_mem_span`:
-  orthogonality to a set extends to its span.
-* `RingHom.star_dotProduct_map_mulVec_eq_zero_of_mem_span`: if the pairing of `J` vanishes on
-  `s × t`, the pairing of `J.map f` vanishes on the spans of their images under a ring
-  homomorphism `f` commuting with `star`.
-* `TauCeti.exists_dotProduct_self_eq_one_dotProduct_eq_zero`: over a field in which `2 ≠ 0`,
-  every unit vector in a space of dimension at least two has an orthogonal unit vector.
-* `Matrix.abs_dotProduct_le_mul_dotProduct_self_of_dotProduct_self_le`: over a strictly linearly
-  ordered commutative ring, `u ⬝ᵥ u ≤ Λ² (v ⬝ᵥ v)` with `0 ≤ Λ` implies `|v ⬝ᵥ u| ≤ Λ (v ⬝ᵥ v)`.
-* `Matrix.dotProduct_mem_neg_one_zero_one_of_dotProduct_self_eq_two`: over a strictly linearly
-  ordered commutative ring, two vectors of squared length two with integral dot product, neither
-  equal nor opposite, have dot product `-1`, `0` or `1`.
-* `Matrix.IsSymm.exists_pos_dotProduct_mulVec_add_single_neg`: over a linearly ordered field, a
-  nonpositive symmetric form at `z` becomes negative after a small push of `z` at a coordinate
-  where `M *ᵥ z` is negative.
-* `TauCeti.mem_signedCoordinateVectors_iff_dotProduct_self_eq_one`: the integral vectors of norm
-  one are the signed coordinate vectors `±eₐ` (`TauCeti.signedCoordinateVectors`); there are
-  `2 |ι|` of them and they sum to zero.
+* {forward}`TauCeti.dotProduct_mem`: a dot product of vectors with coordinates in a subsemiring
+  lies in it.
+* {forward}`TauCeti.mul_dotProduct_eq_of_mulVec_eq_smul`: if $`A x = a x'` and
+  $`A^T y' = b y`, then $`a (x' \cdot y') = b (x \cdot y)`.
+* {forward}`Matrix.dotProduct_smul_transpose_mul_self_mulVec`: the quadratic form of
+  $`a (X^T X)` is $`a` times the sum of squares of the entries of $`X v`.
+* {forward}`Matrix.star_smul_dotProduct_smul`: $`(c x)^* (c y) = c c^* (x^* y)`.
+* {forward}`Matrix.conjTranspose_mul_mul_apply`: an entry of $`A^H M B` pairs columns of $`A`
+  and $`B` through $`M`.
+* {forward}`Matrix.star_dotProduct_conjTranspose_mul_mul_mulVec`: the sesquilinear form of
+  $`A^H M B` pulls back to $`M` along $`A` and $`B`.
+* {forward}`Matrix.star_dotProduct_eq_sum_of_smul_conjTranspose_mul_diagonal_mul_eq_one`:
+  if $`c (A^H \operatorname{diag}(m) A) = 1` (a scaled tight frame), the standard form is the
+  weighted sum of the row-wise forms.
+* {forward}`Matrix.star_dotProduct_sub_conjTranspose_mul_mul_mulVec`: the sesquilinear form of
+  $`B - G^H A G` is that of $`B` minus that of $`A` pulled back along $`G`.
+* {forward}`Matrix.star_dotProduct_conjTranspose_mul_mulVec`: the sesquilinear form of
+  $`A^H B` pulls back the standard form along $`A` and $`B`.
+* {forward}`Matrix.star_mulVec_dotProduct`: moving a matrix across
+  $`\langle x, y\rangle = \operatorname{star}(x) \cdot y` replaces it by its conjugate transpose.
+* {forward}`Matrix.star_mulVec_dotProduct_mulVec_of_conjTranspose_mul_eq`: if
+  $`S^H G_1 = G_2 T`, then
+  $`\operatorname{star}(S \xi) \cdot (G_1 \eta) = \operatorname{star}(\xi) \cdot (G_2 (T \eta))`.
+* {forward}`Matrix.IsHermitian.star_dotProduct_mulVec_eq_mul_conjTranspose_of_mul_eq_smul_one`:
+  if $`G_2` is Hermitian, $`G_2 C = T^H G_1`, and $`T C = c \cdot 1`, then
+  $`\operatorname{star}(C y) \cdot G_2 (C y) = c (\operatorname{star}(y) \cdot G_1^H y)`.
+* {forward}`Matrix.star_dotProduct_mulVec_self_mem_skewAdjoint`: $`x^* S x` is skew-adjoint
+  for a skew-hermitian $`S`.
+* {forward}`Matrix.star_dotProduct_add_conjTranspose_mulVec`: the form of $`A + A^H` at $`v`
+  is $`v^* A v + \operatorname{star}(v^* A v)`.
+* {forward}`Matrix.star_dotProduct_mulVec_sub_eq`: with $`D_1 = (u - u') / \rho` and
+  $`D_2 = (v - v') / \rho` for a self-adjoint unit $`\rho`,
+  $`\langle u, v\rangle - \langle u', v'\rangle = \rho (\langle D_1, v\rangle + \langle u', D_2\rangle)`.
+* {forward}`Matrix.bijective_of_isometry`: a self-map of $`n \to R` preserving the
+  sesquilinear form of an invertible matrix is bijective.
+* {forward}`Matrix.apply_last_eq_of_dotProduct_eq_zero`: if $`w \cdot v = 0` and the last
+  coordinate of $`w` is a unit, then the last coordinate of $`v` is determined by its other
+  coordinates.
+* {forward}`Module.Dual.apply_prod_eq_dotProduct_add_mul`: a linear functional on
+  $`(\iota \to R) \times R` is $`(v, t) \mapsto v \cdot u + t s`.
+* {forward}`LinearIndependent.exists_dotProduct_ne_zero`: a linearly independent family of
+  forms $`l : \iota \to \iota \to K` over a commutative semiring, indexed by the same finite type
+  $`\iota` as the coordinates, does not all vanish at any nonzero point.
+* {forward}`Matrix.dotProduct_eq_zero_of_mem_span`,
+  {forward}`Matrix.dotProduct_mulVec_eq_zero_of_mem_span`,
+  {forward}`Matrix.star_dotProduct_eq_zero_of_mem_span` and
+  {forward}`Matrix.star_dotProduct_eq_of_sub_mem_span`: orthogonality to a set extends to its span.
+* {forward}`RingHom.star_dotProduct_map_mulVec_eq_zero_of_mem_span`: if the pairing of $`J`
+  vanishes on $`s \times t`, the pairing of $`J` mapped entrywise by $`f` vanishes on the spans of
+  their images under a ring homomorphism $`f` commuting with {name}`star`.
+* {forward}`TauCeti.exists_dotProduct_self_eq_one_dotProduct_eq_zero`: over a field in which
+  $`2 \ne 0`, every unit vector in a space of dimension at least two has an orthogonal unit vector.
+* {forward}`Matrix.abs_dotProduct_le_mul_dotProduct_self_of_dotProduct_self_le`: over a strictly
+  linearly ordered commutative ring, $`u \cdot u \le \Lambda^2 (v \cdot v)` with $`0 \le \Lambda`
+  implies $`|v \cdot u| \le \Lambda (v \cdot v)`.
+* {forward}`Matrix.dotProduct_mem_neg_one_zero_one_of_dotProduct_self_eq_two`: over a strictly
+  linearly ordered commutative ring, two vectors of squared length two with integral dot product,
+  neither equal nor opposite, have dot product $`-1`, $`0` or $`1`.
+* {forward}`Matrix.IsSymm.exists_pos_dotProduct_mulVec_add_single_neg`: over a linearly ordered
+  field, a nonpositive symmetric form at $`z` becomes negative after a small push of $`z` at a
+  coordinate where $`M z` is negative.
+* {forward}`TauCeti.mem_signedCoordinateVectors_iff_dotProduct_self_eq_one`: the integral vectors
+  of norm one are the signed coordinate vectors $`\pm e_a`
+  ({forward}`TauCeti.signedCoordinateVectors`); there are $`2 |\iota|` of them and they sum to
+  zero.
 
 ## References
 
 * The weighted frame identity is adapted from TauCetiProject/TauCeti#50680 by sqrt-of-2, a port
   of [`New.Parameters.sum_pullForm_resolutionLinearForm_apply`][TightFrames-795] in
-  [grh-lean, `TightFrames.lean` at `72fead1`][tight-frames] (Apache 2.0, Copyright 2026
+  [grh-lean, `TightFrames.lean` at 72fead1][tight-frames] (Apache 2.0, Copyright 2026
   Anthropic, PBC).
 
 [tight-frames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
@@ -610,7 +617,8 @@ namespace Matrix
 /-- For a hermitian matrix {lean}`T` on $`R^{\kappa}` whose rows at the indices in the range of
 {lean}`e ∘ Sum.inr` agree with those of the identity matrix, evaluating the hermitian form
 {lean}`fun v : κ → R => star v ⬝ᵥ T *ᵥ v` on {lean}`Sum.elim w z ∘ e.symm` splits
-orthogonally into the form of {lean}`T.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)` at {lean}`w` plus {lean}`star z ⬝ᵥ z`. -/
+orthogonally into the form of {lean}`T.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)` at {lean}`w` plus
+{lean}`star z ⬝ᵥ z`. -/
 theorem IsHermitian.star_sumElim_dotProduct_mulVec_of_apply_eq_one_apply {R κ₂ B κ : Type*}
     [NonAssocSemiring R] [StarAddMonoid R] [Fintype κ₂] [Fintype B] [Fintype κ] [DecidableEq κ]
     {T : Matrix κ κ R} (hT : T.IsHermitian) (e : κ₂ ⊕ B ≃ κ)

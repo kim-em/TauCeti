@@ -19,55 +19,67 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The `p`-local integral Hecke ring of `GL_n` as a `p`-adic double-coset ring
+# The $`p`-local integral Hecke ring of $`\mathrm{GL}_n` as a $`p`-adic double-coset ring
 
-Shimura's `p`-local subring `R_p` of the integral Hecke ring of `GL_n`
-(`HeckeRing.GLn.pLocalSubring`) is spanned by the double cosets of `p`-primary matrices, and is
-the Hecke ring `HeckeRing.GLn.PPrimaryHeckeRing` of the triple `(SL_n(ℤ), Δ_p)`. This file
-identifies it with the integral local Hecke ring `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))` of
-`HeckeRing.GLn.PadicIntegralHeckeRing`, sending `SL_n(ℤ) γ SL_n(ℤ)` to `GL_n(ℤ_p) γ GL_n(ℤ_p)`
+Shimura's $`p`-local subring $`R_p` of the integral Hecke ring of $`\mathrm{GL}_n`
+({name}`HeckeRing.GLn.pLocalSubring`) is spanned by the double cosets of $`p`-primary matrices,
+and is the Hecke ring {name}`HeckeRing.GLn.PPrimaryHeckeRing` of the triple
+$`(\mathrm{SL}_n(\mathbb{Z}), \Delta_p)`. This file identifies it with the integral local Hecke
+ring $`H(\mathrm{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))` of
+{name}`HeckeRing.GLn.PadicIntegralHeckeRing`, sending
+$`\mathrm{SL}_n(\mathbb{Z}) \gamma \mathrm{SL}_n(\mathbb{Z})` to
+$`\mathrm{GL}_n(\mathbb{Z}_p) \gamma \mathrm{GL}_n(\mathbb{Z}_p)`
 (Rhodes–Shemanske, §3.1 Proposition 3.2).
 
-A left coset `γ SL_n(ℤ)` of a `p`-primary `γ`, which has positive determinant, is determined by
-the lattice `γ ℤⁿ ⊆ ℤⁿ` spanned by its columns, of `p`-power index, and `γ GL_n(ℤ_p)` by its
-`ℤ_p`-completion `γ ℤ_pⁿ`. The structure constants of both rings are Shimura's multiplicities,
-which count left cosets, that is intermediate lattices, in the decompositions of products; they
-are matched coset by coset in two steps:
+A left coset $`\gamma \mathrm{SL}_n(\mathbb{Z})` of a $`p`-primary $`\gamma`, which has positive
+determinant, is determined by the lattice $`\gamma \mathbb{Z}^n \subseteq \mathbb{Z}^n` spanned by
+its columns, of $`p`-power index, and $`\gamma \mathrm{GL}_n(\mathbb{Z}_p)` by its
+$`\mathbb{Z}_p`-completion $`\gamma \mathbb{Z}_p^n`. The structure constants of both rings are
+Shimura's multiplicities, which count left cosets, that is intermediate lattices, in the
+decompositions of products; they are matched coset by coset in two steps:
 
-* along the injective embedding `GL_n(ℚ) → GL_n(ℚ_p)`, which carries the Hecke ring of
-  `(SL_n(ℤ), Δ_p)` to that of the image triple (`HeckeCosetModule.mapHomRingEquiv`);
-* from the image triple to `(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))`, by
-  `HeckeCosetModule.mapSubgroupRingEquiv`: `SL_n(ℤ)` is the intersection of `GL_n(ℤ_p)` with the
-  group of positive-determinant matrices over `ℤ[1/p]`, and every left coset of
-  `GL_n(ℤ_p) ∩ g GL_n(ℤ_p) g⁻¹` in `GL_n(ℤ_p)` meets `SL_n(ℤ)`
-  (`HeckeRing.GLn.exists_mem_map_SLnZ_inv_mul_mem_conjAct`).
+* along the injective embedding $`\mathrm{GL}_n(\mathbb{Q}) \to \mathrm{GL}_n(\mathbb{Q}_p)`,
+  which carries the Hecke ring of $`(\mathrm{SL}_n(\mathbb{Z}), \Delta_p)` to that of the image
+  triple ({name}`HeckeCosetModule.mapHomRingEquiv`);
+* from the image triple to
+  $`(\mathrm{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))`, by
+  {name}`HeckeCosetModule.mapSubgroupRingEquiv`: $`\mathrm{SL}_n(\mathbb{Z})` is the intersection
+  of $`\mathrm{GL}_n(\mathbb{Z}_p)` with the group of positive-determinant matrices over
+  $`\mathbb{Z}[1/p]`, and every left coset of
+  $`\mathrm{GL}_n(\mathbb{Z}_p) \cap g \mathrm{GL}_n(\mathbb{Z}_p) g^{-1}` in
+  $`\mathrm{GL}_n(\mathbb{Z}_p)` meets $`\mathrm{SL}_n(\mathbb{Z})`
+  ({forward}`HeckeRing.GLn.exists_mem_map_SLnZ_inv_mul_mem_conjAct`).
 
-The last fact is strong approximation for `SL_n`
-(`PadicInt.exists_mapGL_inv_mul_mem_ker_toZModPow`), together with two properties of a
-conjugate `g GL_n(ℤ_p) g⁻¹`: clearing the denominators of `g` and `g⁻¹` shows that it contains a
-principal congruence subgroup (`HeckeRing.GLn.exists_map_mem_conjAct_of_mem_ker`), and by the
-Cartan decomposition it contains a conjugate of every diagonal matrix with unit entries
-(`TauCeti.exists_conj_diagGL_mem_conjAct`), hence, in positive rank, elements of `GL_n(ℤ_p)` of
-every unit determinant.
+The last fact is strong approximation for $`\mathrm{SL}_n`
+({name}`PadicInt.exists_mapGL_inv_mul_mem_ker_toZModPow`), together with two properties of a
+conjugate $`g \mathrm{GL}_n(\mathbb{Z}_p) g^{-1}`: clearing the denominators of $`g` and
+$`g^{-1}` shows that it contains a principal congruence subgroup
+({name}`HeckeRing.GLn.exists_map_mem_conjAct_of_mem_ker`), and by the Cartan decomposition it
+contains a conjugate of every diagonal matrix with unit entries
+({name}`TauCeti.exists_conj_diagGL_mem_conjAct`), hence, in positive rank, elements of
+$`\mathrm{GL}_n(\mathbb{Z}_p)` of every unit determinant.
 
 ## Main definitions
 
-* `HeckeRing.GLn.pPrimaryPadicRingEquiv n p`: the ring isomorphism
-  `H(SL_n(ℤ), Δ_p) ≃+* H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))`.
-* `HeckeRing.GLn.pLocalSubringPadicEquiv n p`: the ring isomorphism from `R_p`.
+* {forward}`HeckeRing.GLn.pPrimaryPadicRingEquiv` of $`n` and $`p`: the ring isomorphism
+  $`H(\mathrm{SL}_n(\mathbb{Z}), \Delta_p) \simeq_{+*}
+  H(\mathrm{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))`.
+* {forward}`HeckeRing.GLn.pLocalSubringPadicEquiv` of $`n` and $`p`: the ring isomorphism from
+  $`R_p`.
 
 ## Main results
 
-* `HeckeRing.GLn.pPrimaryPadicRingEquiv_single`: the double coset of a `p`-primary `γ` goes to the
-  double coset of `γ` in `GL_n(ℚ_p)`.
-* `HeckeRing.GLn.pLocalSubringPadicEquiv_pPrimaryEquivPLocalSubring`: on `R_p`, read through
-  `HeckeRing.GLn.pPrimaryEquivPLocalSubring`, the comparison is `pPrimaryPadicRingEquiv`.
-* `HeckeRing.GLn.pLocalSubringPadicEquiv_diagElem`: `T(p^{e₁}, …, p^{eₙ})` goes to the double
-  coset of `diag(p^{e₁}, …, p^{eₙ})`; with `HeckeRing.GLn.exists_monotone_eq_mk_diagGL`, every
-  double coset of the integral local Hecke ring is the image of a Smith representative with
-  respect to `SL_n(ℤ)`.
-* `HeckeRing.GLn.deg_pPrimaryPadicRingEquiv`, `HeckeRing.GLn.deg_pLocalSubringPadicEquiv`: the
-  comparison preserves degrees.
+* {forward}`HeckeRing.GLn.pPrimaryPadicRingEquiv_single`: the double coset of a $`p`-primary
+  $`\gamma` goes to the double coset of $`\gamma` in $`\mathrm{GL}_n(\mathbb{Q}_p)`.
+* {forward}`HeckeRing.GLn.pLocalSubringPadicEquiv_pPrimaryEquivPLocalSubring`: on $`R_p`, read
+  through {name}`HeckeRing.GLn.pPrimaryEquivPLocalSubring`, the comparison is
+  {forward}`HeckeRing.GLn.pPrimaryPadicRingEquiv`.
+* {forward}`HeckeRing.GLn.pLocalSubringPadicEquiv_diagElem`: $`T(p^{e_1}, \ldots, p^{e_n})` goes
+  to the double coset of $`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})`; with
+  {name}`HeckeRing.GLn.exists_monotone_eq_mk_diagGL`, every double coset of the integral local
+  Hecke ring is the image of a Smith representative with respect to $`\mathrm{SL}_n(\mathbb{Z})`.
+* {forward}`HeckeRing.GLn.deg_pPrimaryPadicRingEquiv`,
+  {forward}`HeckeRing.GLn.deg_pLocalSubringPadicEquiv`: the comparison preserves degrees.
 
 ## References
 

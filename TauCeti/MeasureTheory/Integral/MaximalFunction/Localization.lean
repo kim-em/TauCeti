@@ -16,29 +16,32 @@ set_option doc.verso true
 /-!
 # Localizing the maximal function to a ball
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension
-`n`, and let `M` be the centred Hardy–Littlewood maximal function (`TauCeti.maximalFunction`). If
-`M f` is at most `t` at one point `y` of a ball `B(x, r)`, then at every other point `z` of the ball
-the large balls about `z` are already controlled: a ball `B(z, ρ)` with `ρ ≥ r` lies in
-`B(z, 2ρ)`, which contains `y`, so its average of `‖f‖ₑ` is at most `4ⁿ t`. Only the balls about
-`z` of radius below `r` need a local bound
-(`TauCeti.maximalFunction_le_of_forall_setLIntegral_ball_le`).
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of
+dimension $`n`, and let $`M` be the centred Hardy–Littlewood maximal function
+({name}`TauCeti.maximalFunction`). If $`M f` is at most $`t` at one point $`y` of a ball
+$`B(x, r)`, then at every other point $`z` of the ball the large balls about $`z` are already
+controlled: a ball $`B(z, \rho)` with $`\rho \ge r` lies in $`B(z, 2\rho)`, which contains $`y`,
+so its average of $`\|f\|_e` is at most $`4^n t`. Only the balls about $`z` of radius below $`r`
+need a local bound
+({forward}`TauCeti.maximalFunction_le_of_forall_setLIntegral_ball_le`).
 
 This is how the value of the maximal function at a single point of a ball is used in the
-Caffarelli–Peral and Byun–Wang approach to `W^{1,p}` estimates: on balls about points of `B(x, r)`
-of radius below `r` the function is compared with a better one, and the large balls are handled
-by the point `y`. In that form, with `f` split as `(f - g) + g` for a function `g` with bounded
-averages on the small balls, every point of `B(x, r)` where `M(‖f‖ᵏ)` is large is a point where
-the maximal function of `1_s ‖f - g‖ᵏ` exceeds `t`
-(`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`).
+Caffarelli–Peral and Byun–Wang approach to $`W^{1,p}` estimates: on balls about points of
+$`B(x, r)` of radius below $`r` the function is compared with a better one, and the large balls
+are handled by the point $`y`. In that form, with $`f` split as $`(f - g) + g` for a function
+$`g` with bounded averages on the small balls, every point of $`B(x, r)` where $`M(\|f\|^k)` is
+large is a point where the maximal function of $`1_s \|f - g\|^k` exceeds $`t`
+({forward}`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`).
 
-Three further facts of the same argument are recorded here. A bound `M(‖1_s f‖ᵏ)(y) ≤ t` at a point
-`y` of a ball inside `s` bounds the average of `‖f‖ᵏ` over the ball by `2ⁿ t`
-(`TauCeti.setAverage_norm_rpow_le_of_maximalFunction_le`). If moreover `⨍ ‖f - g‖² ≤ η t` over the
-ball, then the average of `‖g‖²` is at most `2 (2ⁿ + η) t`
-(`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`). A bound `η t` on the average of
-`‖g‖ᵏ` over `B(x, 2r)` bounds the measure of `{M(1_{B(x, 2r)} ‖g‖ᵏ) > t}` by `8ⁿ η |B(x, r)|`, by
-the maximal inequality (`TauCeti.measure_lt_maximalFunction_indicator_ball_le`).
+Three further facts of the same argument are recorded here. A bound $`M(\|1_s f\|^k)(y) \le t`
+at a point $`y` of a ball inside $`s` bounds the average of $`\|f\|^k` over the ball by $`2^n t`
+({forward}`TauCeti.setAverage_norm_rpow_le_of_maximalFunction_le`). If moreover
+$`\frac{1}{|B|}\int_B \|f - g\|^2 \le \eta t` over the ball $`B`, then the average of
+$`\|g\|^2` is at most $`2 (2^n + \eta) t`
+({forward}`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`). A bound $`\eta t` on the
+average of $`\|g\|^k` over $`B(x, 2r)` bounds the measure of
+$`\{M(1_{B(x, 2r)} \|g\|^k) > t\}` by $`8^n \eta |B(x, r)|`, by the maximal inequality
+({forward}`TauCeti.measure_lt_maximalFunction_indicator_ball_le`).
 
 ## References
 

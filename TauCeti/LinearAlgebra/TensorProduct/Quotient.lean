@@ -29,121 +29,149 @@ set_option doc.verso true
 /-!
 # Cokernels commute with tensor products, heterobasically
 
-Tensoring is right exact: for a linear map `f : M' → M` and a module `N`, the cokernel of
-`f ⊗ 𝟙 N` is `(M ⧸ range f) ⊗ N`. Mathlib proves this over a commutative ring, as the exactness
-of the tensored pair (`rTensor_exact`) and as the isomorphism `LinearMap.rTensor.equiv`. When
-`M'` and `M` are modules over an `R`-algebra `A` and `f` is `A`-linear, the comparison isomorphism
-is `A`-linear for the module structure of `TensorProduct.AlgebraTensorModule` on the left factor,
-and this file records that heterobasic form.
+Tensoring is right exact: for a linear map $`f : M' \to M` and a module $`N`, the cokernel of
+$`f \otimes \mathbb{1}_N` is $`(M / \operatorname{range} f) \otimes N`. Mathlib proves this over a
+commutative ring, as the exactness of the tensored pair ({name}`rTensor_exact`) and as the
+isomorphism {name}`rTensor.equiv`. When $`M'` and $`M` are modules over an $`R`-algebra $`A` and
+$`f` is $`A`-linear, the comparison isomorphism is $`A`-linear for the module structure
+{name}`TensorProduct.leftModule` of TensorProduct.AlgebraTensorModule on the left factor, and this
+file records that heterobasic form.
 
-For the cokernel `M ⧸ rM = QuotSMulTop r M` of multiplication by a scalar `r`, the base change
-`A ⊗[R] (M ⧸ rM)` is the cokernel of multiplication by the image of `r` on `A ⊗[R] M`. When `r`
-maps to `0` in `A` that cokernel is all of `A ⊗[R] M`, so the base change of the quotient map
-`M → M ⧸ rM` is bijective (`QuotSMulTop.baseChange_mkQ_bijective`), and `A ⊗[R] M` is finitely
-generated over `A` as soon as `M ⧸ rM` is finitely generated over `R`
-(`QuotSMulTop.finite_baseChange`). For `R = ℤ` and a ring `A` of characteristic `ℓ`, this says
-that `A ⊗[ℤ] M` only depends on `M ⧸ ℓM`, and is finitely generated when `M ⧸ ℓM` is finite
-(`TauCeti.finite_baseChange_of_finite_quotSMulTop`), even when `M` is not finitely generated.
+For the cokernel $`M / rM` (that is, {name}`QuotSMulTop` of $`r` and $`M`) of multiplication by a
+scalar $`r`, the base change $`A \otimes_R (M / rM)` is the cokernel of multiplication by the
+image of $`r` on $`A \otimes_R M`. When $`r` maps to $`0` in $`A` that cokernel is all of
+$`A \otimes_R M`, so the base change of the quotient map $`M \to M / rM` is bijective
+({forward}`QuotSMulTop.baseChange_mkQ_bijective`), and $`A \otimes_R M` is finitely generated over
+$`A` as soon as $`M / rM` is finitely generated over $`R`
+({forward}`QuotSMulTop.finite_baseChange`). For $`R = \mathbb{Z}` and a ring $`A` of
+characteristic $`\ell`, this says that $`A \otimes_{\mathbb{Z}} M` only depends on $`M / \ell M`,
+and is finitely generated when $`M / \ell M` is finite
+({forward}`TauCeti.finite_baseChange_of_finite_quotSMulTop`), even when $`M` is not finitely
+generated.
 
 For a map of modules over a commutative ring, the same right exactness identifies scalar
 extension of its cokernel with the cokernel of its scalar extension. This is the module form of
 Stacks Project, Lemma 10.12.10, [Tag 00DF](https://stacks.math.columbia.edu/tag/00DF).
 
 The heterobasic version is what identifies the base change of a module presented by generators
-and relations over a noncommutative algebra `A` with the module presented by the base-changed
-relations, for instance the rationalisation of a module over an integral group ring `ℤ_p[G]`.
+and relations over a noncommutative algebra $`A` with the module presented by the base-changed
+relations, for instance the rationalisation of a module over an integral group ring
+$`\mathbb{Z}_p[G]`.
 
 ## Main definitions
 
-* `TensorProduct.AlgebraTensorModule.quotientRangeTensorEquiv`: the `A`-linear
-  isomorphism `(M ⧸ range f) ⊗[R] N ≃ₗ[A] (M ⊗[R] N) ⧸ range (f ⊗ 𝟙 N)`.
-* `TensorProduct.AlgebraTensorModule.tensorQuotEquivQuotMapSMul`: the `S`-linear isomorphism
-  `N ⊗[R] (R ⧸ I) ≃ N ⧸ I S • N` for an `S`-module `N`.
-* `LinearMap.cokernelBaseChangeEquiv`: the `S`-linear isomorphism
-  `S ⊗[R] cokernel f ≃ₗ[S] cokernel (S ⊗[R] f)`.
-* `TensorProduct.quotTensorQuotEquivQuotSup`: the `R`-linear isomorphism
-  `(R ⧸ I) ⊗[R] (R ⧸ J) ≃ₗ[R] R ⧸ (I ⊔ J)`, with its values on representatives.
-* `TensorProduct.quotTensorQuotEquivQuotQuot`: for `I • M ≤ P`, the `R ⧸ I`-linear isomorphism
-  `(R ⧸ I) ⊗[R] (M ⧸ P) ≃ₗ[R ⧸ I] (M ⧸ I • M) ⧸ (P ⧸ I • M)`, with its values on representatives.
-* `TauCeti.submoduleQuotSMulOrderIso`: the order isomorphism between the `R`-submodules of
-  `M ⧸ I • M` and the `R ⧸ I`-submodules of `(R ⧸ I) ⊗[R] M`;
-  `TauCeti.one_tmul_mem_submoduleQuotSMulOrderIso_iff` says that `1 ⊗ x` lies in the
-  submodule attached to `N` exactly when the class of `x` lies in `N`.
+* {forward}`TensorProduct.AlgebraTensorModule.quotientRangeTensorEquiv`: the $`A`-linear
+  isomorphism
+  $`(M / \operatorname{range} f) \otimes_R N \simeq_A (M \otimes_R N) / \operatorname{range} (f \otimes \mathbb{1}_N)`.
+* {forward}`TensorProduct.AlgebraTensorModule.tensorQuotEquivQuotMapSMul`: the $`S`-linear
+  isomorphism $`N \otimes_R (R / I) \simeq N / I S \cdot N` for an $`S`-module $`N`.
+* {forward}`LinearMap.cokernelBaseChangeEquiv`: the $`S`-linear isomorphism
+  $`S \otimes_R \operatorname{coker} f \simeq_S \operatorname{coker} (S \otimes_R f)`.
+* {forward}`TensorProduct.quotTensorQuotEquivQuotSup`: the $`R`-linear isomorphism
+  $`(R / I) \otimes_R (R / J) \simeq_R R / (I \sqcup J)`, with its values on representatives.
+* {forward}`TensorProduct.quotTensorQuotEquivQuotQuot`: for $`I \cdot M \le P`, the
+  $`R / I`-linear isomorphism
+  $`(R / I) \otimes_R (M / P) \simeq_{R / I} (M / I \cdot M) / (P / I \cdot M)`, with its values
+  on representatives.
+* {forward}`TauCeti.submoduleQuotSMulOrderIso`: the order isomorphism between the $`R`-submodules
+  of $`M / I \cdot M` and the $`R / I`-submodules of $`(R / I) \otimes_R M`;
+  {forward}`TauCeti.one_tmul_mem_submoduleQuotSMulOrderIso_iff` says that $`1 \otimes x` lies in
+  the submodule attached to $`N` exactly when the class of $`x` lies in $`N`.
 
 ## Main results
 
-* `IsBaseChange.quotient_iff`: scalar change to `R ⧸ I` is equivalent to surjectivity with
-  kernel `I • M`; in particular `M → M ⧸ I M` is the base change to `R ⧸ I`
-  (`Ideal.isBaseChange_mkQ_smul_top`).
-* `TensorProduct.quotientScalarEquiv`: compare tensor products over `R / I` and `R` when
-  both factors carry the quotient action, with pure-tensor and naturality laws.
-* `TensorProduct.quotient_tensor_bijective` and `TensorProduct.quotient_map_tensor_bijective`:
-  tensoring a quotient map is bijective when the quotient ideal kills the other factor.
-* `TensorProduct.exists_one_tmul_eq`: every element of `(R ⧸ I) ⊗ M` is `1 ⊗ x`.
-* `TensorProduct.one_tmul_eq_zero_iff_exists_smul_eq`: `1 ⊗ x` vanishes in
-  `(R ⧸ (r)) ⊗ M` exactly when `x` is a multiple of `r`.
-* `TensorProduct.surjective_piRight_comp_mkSemilinear` and
-  `TensorProduct.exact_smul_piRight_comp_mkSemilinear`: the reduction `x ↦ (1 ⊗ x_i)_i` of a finite
-  product `Π i, M i` modulo an ideal is onto, and modulo `(r)` its kernel is `r` times the product.
-* `TensorProduct.ker_mk_one_of_surjective`: if `R → S` is surjective with kernel `I`, then
-  `x ↦ 1 ⊗ x` from `M` to `S ⊗[R] M` has kernel `I M`.
-* `TensorProduct.mk_one_bijective_of_ker_le_annihilator`: if `R → S` is surjective and its
-  kernel annihilates `M`, then `x ↦ 1 ⊗ x` is a bijection `M → S ⊗[R] M`.
-* `LinearMap.cokernel_baseChange_square` and
-  `LinearMap.liftQ_baseChange_comp_cokernelBaseChangeEquiv_symm`: `cokernelBaseChangeEquiv` is
-  compatible with the quotient maps and with maps induced out of the cokernel.
-* `LinearMap.exact_lTensor_quotient_span_singleton`: if `a : M → N` and `b : N → M` compose in
-  both orders to multiplication by `r`, and `r` is regular on `M`, then the reductions of `b` and
-  `a` modulo `r` form an exact pair.
-* `LinearMap.exact_lTensor_of_ker_eq_span_singleton`: the same exactness after scalar extension
-  to any quotient of `R` by `(r)`, such as the residue field of a discrete valuation ring.
-* `LinearMap.exact_comp_baseChange_quotient_span_singleton`: under the same hypotheses, with `r`
-  regular on `R` and `N` projective, the `R ⧸ (r)`-duals of these reductions form an exact pair.
-* `LinearMap.baseChange_quotient_eq_zero_iff`: the base change of a linear map to `R ⧸ J`
-  vanishes exactly when its range lies in `J` times its target.
-* `TensorProduct.AlgebraTensorModule.ker_rTensor_mkQ`: the kernel of the tensored
-  quotient map `mkQ ⊗ 𝟙 N` is the range of `f ⊗ 𝟙 N`.
-* `TensorProduct.AlgebraTensorModule.rTensor_mkQ_surjective`: the tensored quotient map
+* {forward}`IsBaseChange.quotient_iff`: scalar change to $`R / I` is equivalent to surjectivity
+  with kernel $`I \cdot M`; in particular $`M \to M / I M` is the base change to $`R / I`
+  ({forward}`Ideal.isBaseChange_mkQ_smul_top`).
+* {forward}`TensorProduct.quotientScalarEquiv`: compare tensor products over $`R / I` and $`R`
+  when both factors carry the quotient action, with pure-tensor and naturality laws.
+* {forward}`TensorProduct.quotient_tensor_bijective` and
+  {forward}`TensorProduct.quotient_map_tensor_bijective`: tensoring a quotient map is bijective
+  when the quotient ideal kills the other factor.
+* {forward}`TensorProduct.exists_one_tmul_eq`: every element of $`(R / I) \otimes M` is
+  $`1 \otimes x`.
+* {forward}`TensorProduct.one_tmul_eq_zero_iff_exists_smul_eq`: $`1 \otimes x` vanishes in
+  $`(R / (r)) \otimes M` exactly when $`x` is a multiple of $`r`.
+* {forward}`TensorProduct.surjective_piRight_comp_mkSemilinear` and
+  {forward}`TensorProduct.exact_smul_piRight_comp_mkSemilinear`: the reduction
+  $`x \mapsto (1 \otimes x_i)_i` of a finite product $`\prod_i M_i` modulo an ideal is onto, and
+  modulo $`(r)` its kernel is $`r` times the product.
+* {forward}`TensorProduct.ker_mk_one_of_surjective`: if $`R \to S` is surjective with kernel
+  $`I`, then $`x \mapsto 1 \otimes x` from $`M` to $`S \otimes_R M` has kernel $`I M`.
+* {forward}`TensorProduct.mk_one_bijective_of_ker_le_annihilator`: if $`R \to S` is surjective
+  and its kernel annihilates $`M`, then $`x \mapsto 1 \otimes x` is a bijection
+  $`M \to S \otimes_R M`.
+* {forward}`LinearMap.cokernel_baseChange_square` and
+  {forward}`LinearMap.liftQ_baseChange_comp_cokernelBaseChangeEquiv_symm`:
+  {forward}`LinearMap.cokernelBaseChangeEquiv` is compatible with the quotient maps and with maps
+  induced out of the cokernel.
+* {forward}`LinearMap.exact_lTensor_quotient_span_singleton`: if $`a : M \to N` and
+  $`b : N \to M` compose in both orders to multiplication by $`r`, and $`r` is regular on $`M`,
+  then the reductions of $`b` and $`a` modulo $`r` form an exact pair.
+* {forward}`LinearMap.exact_lTensor_of_ker_eq_span_singleton`: the same exactness after scalar
+  extension to any quotient of $`R` by $`(r)`, such as the residue field of a discrete valuation
+  ring.
+* {forward}`LinearMap.exact_comp_baseChange_quotient_span_singleton`: under the same hypotheses,
+  with $`r` regular on $`R` and $`N` projective, the $`R / (r)`-duals of these reductions form an
+  exact pair.
+* {forward}`LinearMap.baseChange_quotient_eq_zero_iff`: the base change of a linear map to
+  $`R / J` vanishes exactly when its range lies in $`J` times its target.
+* {forward}`TensorProduct.AlgebraTensorModule.ker_rTensor_mkQ`: the kernel of the tensored
+  quotient map $`\operatorname{mkQ} \otimes \mathbb{1}_N` is the range of
+  $`f \otimes \mathbb{1}_N`.
+* {forward}`TensorProduct.AlgebraTensorModule.rTensor_mkQ_surjective`: the tensored quotient map
   is surjective.
-* `TensorProduct.AlgebraTensorModule.ker_lTensor_mkQ_smul_top` and
-  `TensorProduct.AlgebraTensorModule.ker_rTensor_mkQ_smul_top`: tensoring the quotient map by a
-  scalar on either factor has kernel the multiples of that scalar.
-* `TensorProduct.AlgebraTensorModule.tensorQuotientEquiv_comp_lTensor_mapQ`: Mathlib's
-  `M ⊗[R] (N ⧸ n) ≃ (M ⊗[R] N) ⧸ (M ⊗ n)` is natural in the pair `(N, n)`.
-* `TensorProduct.AlgebraTensorModule.range_lTensor_subtype_smul_top_le`: the image of
-  `N ⊗[R] I M` in `N ⊗[R] M` lies in `J (N ⊗[R] M)` when `I S ≤ J`.
-* `Submodule.baseChange_eq_top_iff_subsingleton`: the extension of scalars of `p ≤ M` to `A` is
-  all of `A ⊗[R] M` exactly when `A ⊗[R] (M ⧸ p) = 0`.
-* `Submodule.rTensor_mkQ_bijective`: if `p.subtype.rTensor N = 0`, then `p.mkQ.rTensor N` is
-  bijective.
-* `QuotSMulTop.baseChange_mkQ_bijective`: if `r` maps to `0` in `A`, the base change of
-  `M → M ⧸ rM` to `A` is bijective.
-* `QuotSMulTop.finite_baseChange`: if `r` maps to `0` in `A` and `M ⧸ rM` is finitely generated,
-  then so is `A ⊗[R] M`.
-* `TauCeti.finite_baseChange_of_finite_quotSMulTop`: in characteristic `ℓ`, `k ⊗_ℤ V` is finitely
-  generated over `k` when `V ⧸ ℓV` is finite.
-* `LinearMap.exact_smul_lTensor`, `LinearMap.exact_smul_rTensor`: tensoring preserves exactness of
-  `(r • ·)` followed by a surjective linear map.
-* `LinearMap.lTensor_bijective_of_exact_smul`, `LinearMap.rTensor_bijective_of_exact_smul`: a
-  reduction modulo `r` becomes bijective after tensoring with a module killed by `r`.
+* {forward}`TensorProduct.AlgebraTensorModule.ker_lTensor_mkQ_smul_top` and
+  {forward}`TensorProduct.AlgebraTensorModule.ker_rTensor_mkQ_smul_top`: tensoring the quotient
+  map by a scalar on either factor has kernel the multiples of that scalar.
+* {forward}`TensorProduct.AlgebraTensorModule.tensorQuotientEquiv_comp_lTensor_mapQ`: Mathlib's
+  $`M \otimes_R (N / n) \simeq (M \otimes_R N) / (M \otimes n)` is natural in the pair $`(N, n)`.
+* {forward}`TensorProduct.AlgebraTensorModule.range_lTensor_subtype_smul_top_le`: the image of
+  $`N \otimes_R I M` in $`N \otimes_R M` lies in $`J (N \otimes_R M)` when $`I S \le J`.
+* {forward}`Submodule.baseChange_eq_top_iff_subsingleton`: the extension of scalars of $`p \le M`
+  to $`A` is all of $`A \otimes_R M` exactly when $`A \otimes_R (M / p) = 0`.
+* {forward}`Submodule.rTensor_mkQ_bijective`: if
+  $`\operatorname{subtype}(p) \otimes \mathbb{1}_N = 0`, then
+  $`\operatorname{mkQ}(p) \otimes \mathbb{1}_N` is bijective.
+* {forward}`QuotSMulTop.baseChange_mkQ_bijective`: if $`r` maps to $`0` in $`A`, the base change
+  of $`M \to M / rM` to $`A` is bijective.
+* {forward}`QuotSMulTop.finite_baseChange`: if $`r` maps to $`0` in $`A` and $`M / rM` is
+  finitely generated, then so is $`A \otimes_R M`.
+* {forward}`TauCeti.finite_baseChange_of_finite_quotSMulTop`: in characteristic $`\ell`,
+  $`k \otimes_{\mathbb{Z}} V` is finitely generated over $`k` when $`V / \ell V` is finite.
+* {forward}`LinearMap.exact_smul_lTensor`, {forward}`LinearMap.exact_smul_rTensor`: tensoring
+  preserves exactness of $`r \cdot (-)` followed by a surjective linear map.
+* {forward}`LinearMap.lTensor_bijective_of_exact_smul`,
+  {forward}`LinearMap.rTensor_bijective_of_exact_smul`: a reduction modulo $`r` becomes bijective
+  after tensoring with a module killed by $`r`.
 
 ## References
 
 * ShortProof:
   [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207),
-  file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (`New.Variety.tensorPush_quotient_ne_zero`);
+  file [src/Lib/PadicComparison/Descent/AlmostDescent.lean][AlmostDescent]
+  ([New.Variety.tensorPush\_quotient\_ne\_zero][AlmostDescent-584]);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Source of the generalized quotient-bijectivity
-  criterion `Submodule.rTensor_mkQ_bijective`.
+  criterion {forward}`Submodule.rTensor_mkQ_bijective`.
 
 ## Attribution
 
-`LinearMap.exact_smul_lTensor`, `LinearMap.exact_smul_rTensor`,
-`LinearMap.lTensor_bijective_of_exact_smul`, and `LinearMap.rTensor_bijective_of_exact_smul` are
-adapted from `New.Variety.IsReductionMod.lTensor` and `New.Variety.IsReductionMod.bijective_rTensor`
-in `src/Lib/PadicComparison/Descent/TestCategory.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward}`LinearMap.exact_smul_lTensor`, {forward}`LinearMap.exact_smul_rTensor`,
+{forward}`LinearMap.lTensor_bijective_of_exact_smul`, and
+{forward}`LinearMap.rTensor_bijective_of_exact_smul` are adapted from
+[New.Variety.IsReductionMod.lTensor][TestCategory-577] and
+[New.Variety.IsReductionMod.bijective\_rTensor][TestCategory-586]
+in [src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grh-commit], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[AlmostDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean
+[AlmostDescent-584]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean#L584
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[TestCategory-577]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean#L577
+[TestCategory-586]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean#L586
 -/
 
 public section

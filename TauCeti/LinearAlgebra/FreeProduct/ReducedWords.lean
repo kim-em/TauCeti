@@ -22,57 +22,66 @@ set_option doc.verso true
 /-!
 # Reduced-word linear decomposition of an algebraic free product
 
-Given unital `R`-algebras `A i` over a commutative ring `R` and normalized `R`-linear functionals
-`φ i : A i →ₗ[R] R` (`φ i 1 = 1`), each factor splits as `A i = R · 1 ⊕ ker (φ i)`. Multiplying
-centered letters along alternating index sequences `w = [i₁, …, iₙ]` (`iₖ ≠ iₖ₊₁`) yields an
-`R`-linear equivalence (`LinearAlgebra.FreeProduct.equivReducedWords`)
+Given unital $`R`-algebras $`A_i` over a commutative ring $`R` and normalized $`R`-linear
+functionals $`\varphi_i : A_i \to_R R` ($`\varphi_i(1) = 1`), each factor splits as
+$`A_i = R \cdot 1 \oplus \ker(\varphi_i)`. Multiplying centered letters along alternating index
+sequences $`w = [i_1, \ldots, i_n]` ($`i_k \neq i_{k+1}`) yields an $`R`-linear equivalence
+({forward}`LinearAlgebra.FreeProduct.equivReducedWords`)
 
 ```
 FreeProduct R A ≃ₗ[R] ⨁ w : ReducedWord I, ⨂[R] k : Fin w.toList.length, ker (φ w.toList[k]),
 ```
 
-where the empty word `ReducedWord.nil` corresponds to the scalar summand `R`. Equivalently, the
-images `LinearAlgebra.FreeProduct.reducedWordSubmodule φ w` of the word-multiplication maps form an
-internal direct-sum decomposition of `FreeProduct R A`
-(`LinearAlgebra.FreeProduct.isInternal_reducedWordSubmodule`).
+where the empty word {forward}`LinearAlgebra.FreeProduct.ReducedWord.nil` corresponds to the
+scalar summand $`R`. Equivalently, the images of the word-multiplication maps,
+{forward}`LinearAlgebra.FreeProduct.reducedWordSubmodule` at $`\varphi` and $`w`, form an
+internal direct-sum decomposition of $`\operatorname{FreeProduct}(R, A)`
+({forward}`LinearAlgebra.FreeProduct.isInternal_reducedWordSubmodule`).
 
-Instead of analysing confluence of word reductions directly, the proof constructs for each `i` the
-splitting equivalence
+Instead of analysing confluence of word reductions directly, the proof constructs for each $`i`
+the splitting equivalence
 
 ```
 A i ⊗[R] (⨁ u : { w // w.toList.head? ≠ some i }, WordTensor φ u.1) ≃ₗ[R]
   ⨁ w : ReducedWord I, WordTensor φ w
 ```
 
-(`LinearAlgebra.FreeProduct.factorTensorComplEquiv`), conjugates left multiplication on `A i` across
-it to obtain a left `FreeProduct R A`-action on the reduced-word direct sum via the universal
-property `LinearAlgebra.FreeProduct.lift`, and evaluates at the vacuum vector of the empty word.
+({forward}`LinearAlgebra.FreeProduct.factorTensorComplEquiv`), conjugates left multiplication on
+$`A_i` across it to obtain a left $`\operatorname{FreeProduct}(R, A)`-action on the reduced-word
+direct sum via the universal property {name}`LinearAlgebra.FreeProduct.lift`, and evaluates at
+the vacuum vector of the empty word.
 
 ## Main definitions
 
-* `LinearAlgebra.FreeProduct.ReducedWord I` — alternating sequences of factor indices.
-* `LinearAlgebra.FreeProduct.WordTensor φ w` and `LinearAlgebra.FreeProduct.wordMul φ w` — tensor
-  products of centered subspaces `ker (φ wₖ)` and their ordered multiplication into
-  `FreeProduct R A`.
-* `LinearAlgebra.FreeProduct.reducedWordSubmodule φ w` — the `R`-submodule of `FreeProduct R A`
-  spanned by centered alternating products of word `w`.
-* `LinearAlgebra.FreeProduct.factorTensorComplEquiv φ hφi` — splitting of the reduced-word direct
-  sum along a single factor `A i = R · 1 ⊕ ker (φ i)`.
-* `LinearAlgebra.FreeProduct.equivReducedWords φ hφ` — the `R`-linear equivalence between
-  `FreeProduct R A` and `⨁ w : ReducedWord I, WordTensor φ w`.
+* {forward}`LinearAlgebra.FreeProduct.ReducedWord` of $`I` — alternating sequences of factor
+  indices.
+* {forward}`LinearAlgebra.FreeProduct.WordTensor` and {forward}`LinearAlgebra.FreeProduct.wordMul`
+  at $`\varphi` and $`w` — tensor products of centered subspaces $`\ker(\varphi_{w_k})` and their
+  ordered multiplication into $`\operatorname{FreeProduct}(R, A)`.
+* {forward}`LinearAlgebra.FreeProduct.reducedWordSubmodule` at $`\varphi` and $`w` — the
+  $`R`-submodule of $`\operatorname{FreeProduct}(R, A)` spanned by centered alternating products
+  of word $`w`.
+* {forward}`LinearAlgebra.FreeProduct.factorTensorComplEquiv` at $`\varphi` and a proof of
+  $`\varphi_i(1) = 1` — splitting of the reduced-word direct sum along a single factor
+  $`A_i = R \cdot 1 \oplus \ker(\varphi_i)`.
+* {forward}`LinearAlgebra.FreeProduct.equivReducedWords` at $`\varphi` and a proof that every
+  $`\varphi_i(1) = 1` — the $`R`-linear equivalence between $`\operatorname{FreeProduct}(R, A)`
+  and $`\bigoplus_{w : \operatorname{ReducedWord}(I)} \operatorname{WordTensor}(\varphi, w)`.
 
-The reduced-word API also includes involutive right steps (`ReducedWord.step`) and free
-reduction by cancellation of adjacent equal letters (`ReducedWord.reduce`).
+The reduced-word API also includes involutive right steps
+({forward}`LinearAlgebra.FreeProduct.ReducedWord.step`) and free reduction by cancellation of
+adjacent equal letters ({forward}`LinearAlgebra.FreeProduct.ReducedWord.reduce`).
 
 ## Main results
 
-* `LinearAlgebra.FreeProduct.isInternal_reducedWordSubmodule` — internal direct-sum decomposition of
-  `FreeProduct R A` into `reducedWordSubmodule φ w`.
-* `LinearAlgebra.FreeProduct.ι_injective_of_apply_one_eq_one` and
-  `LinearAlgebra.FreeProduct.ι_injective` — injectivity of the canonical factor maps whenever
-  normalized functionals exist, and unconditionally for nontrivial algebras over a field.
-* `LinearAlgebra.FreeProduct.star_mem_reducedWordSubmodule` — compatibility of the reduced-word
-  submodules with the star involution.
+* {forward}`LinearAlgebra.FreeProduct.isInternal_reducedWordSubmodule` — internal direct-sum
+  decomposition of $`\operatorname{FreeProduct}(R, A)` into the submodules
+  {forward}`LinearAlgebra.FreeProduct.reducedWordSubmodule` at $`\varphi` and $`w`.
+* {forward}`LinearAlgebra.FreeProduct.ι_injective_of_apply_one_eq_one` and
+  {forward}`LinearAlgebra.FreeProduct.ι_injective` — injectivity of the canonical factor maps
+  whenever normalized functionals exist, and unconditionally for nontrivial algebras over a field.
+* {forward}`LinearAlgebra.FreeProduct.star_mem_reducedWordSubmodule` — compatibility of the
+  reduced-word submodules with the star involution.
 
 ## References
 
@@ -80,12 +89,17 @@ reduction by cancellation of adjacent equal letters (`ReducedWord.reduce`).
 * D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §§1.1–1.2, 1.4.
 * D. Avitzour, _Free products of C\*-algebras_, Trans. Amer. Math. Soc. *271* (1982), 423–435.
 
-The splitting-and-left-action argument (`factorTensorComplEquiv`, `factorEndAlgHom`,
-`leftActionAlgHom`, `toReducedWords`) is a linear analogue of the van der Waerden trick as
-formalized for monoid coproducts in Mathlib's `Monoid.CoprodI.Word.equivPair` and
-`Monoid.CoprodI.Word.summandAction` (`Mathlib.GroupTheory.CoprodI`). It builds on Mathlib's
-`LinearAlgebra.FreeProduct.lift` and `Module.Projective.exists_dual_eq_one`, as well as
-`LinearAlgebra.FreeProduct.ιStar` and `TauCeti.DirectSum.isInternal_of_lof`.
+The splitting-and-left-action argument
+({forward}`LinearAlgebra.FreeProduct.factorTensorComplEquiv`,
+{forward}`LinearAlgebra.FreeProduct.factorEndAlgHom`,
+{forward}`LinearAlgebra.FreeProduct.leftActionAlgHom`,
+{forward}`LinearAlgebra.FreeProduct.toReducedWords`) is a linear analogue of the van der Waerden
+trick as formalized for monoid coproducts in Mathlib's
+{name (scope := "Mathlib.GroupTheory.CoprodI")}`Monoid.CoprodI.Word.equivPair` and
+{name (scope := "Mathlib.GroupTheory.CoprodI")}`Monoid.CoprodI.Word.summandAction`
+({module -checked}`Mathlib.GroupTheory.CoprodI`). It builds on Mathlib's
+{name}`LinearAlgebra.FreeProduct.lift` and {name}`Module.Projective.exists_dual_eq_one`, as well
+as {name}`LinearAlgebra.FreeProduct.ιStar` and {name}`TauCeti.DirectSum.isInternal_of_lof`.
 -/
 
 public section

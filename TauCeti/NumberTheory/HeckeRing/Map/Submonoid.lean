@@ -17,23 +17,27 @@ set_option doc.verso true
 /-!
 # Enlarging the ambient submonoid of a Hecke coset module
 
-When `Δ₁ ≤ Δ₂` are submonoids of a group `G` and `H₁, H₂, H₃ ≤ G` are held fixed, widening `Δ₁` to
-`Δ₂` embeds `HeckeCoset Δ₁ H₁ H₂` injectively into `HeckeCoset Δ₂ H₁ H₂` with the same underlying
-double cosets and decomposition quotients, and any coset appearing with nonzero multiplicity in a
-product of `Δ₁`-cosets already lies in `Δ₁`. Pushing combinations forward along `HeckeCoset.map`
-therefore gives an injective `R`-linear map `HeckeCosetModule.mapSubmonoid` compatible with
-`HeckeCosetModule.mul` and an injective ring homomorphism
-`HeckeCosetModule.mapSubmonoidRingHom : 𝕋 Δ₁ H R →+* 𝕋 Δ₂ H R` (the abstract half of Proposition
+When $`\Delta_1 \le \Delta_2` are submonoids of a group $`G` and $`H_1, H_2, H_3 \le G` are held
+fixed, widening $`\Delta_1` to $`\Delta_2` embeds {name}`HeckeCoset` of $`(\Delta_1, H_1, H_2)`
+injectively into {name}`HeckeCoset` of $`(\Delta_2, H_1, H_2)` with the same underlying double
+cosets and decomposition quotients, and any coset appearing with nonzero multiplicity in a product
+of $`\Delta_1`-cosets already lies in $`\Delta_1`. Pushing combinations forward along
+{name}`HeckeCoset.map` therefore gives an injective $`R`-linear map
+{forward}`HeckeCosetModule.mapSubmonoid` compatible with {name}`HeckeCosetModule.mul` and an
+injective ring homomorphism {forward}`HeckeCosetModule.mapSubmonoidRingHom` from {name}`HeckeRing`
+of $`(\Delta_1, H, R)` to {name}`HeckeRing` of $`(\Delta_2, H, R)` (the abstract half of Proposition
 3.16 of {cite "shimura1971"}[Shimura] and §2 of {cite "rhodes1999"}[Rhodes–Shemanske]).
 
 ## Main definitions and results
 
-* `HeckeCoset.toSet_map_of_le`, `HeckeCoset.map_injective_of_le`,
-  `HeckeCoset.mem_range_map_of_le_iff`: injectivity and range of `HeckeCoset.map hΔ le_rfl le_rfl`.
-* `HeckeCosetModule.mapSubmonoid`, `HeckeCosetModule.mapSubmonoid_mul`: the injective `R`-linear
-  pushforward intertwining `HeckeCosetModule.mul`.
-* `HeckeCosetModule.mapSubmonoidRingHom`: the injective ring homomorphism `𝕋 Δ₁ H R →+* 𝕋 Δ₂ H R`.
-* `HeckeCosetModule.deg_mapSubmonoidRingHom`: it preserves the degree homomorphism.
+* {forward}`HeckeCoset.toSet_map_of_le`, {forward}`HeckeCoset.map_injective_of_le`,
+  {forward}`HeckeCoset.mem_range_map_of_le_iff`: injectivity and range of {name}`HeckeCoset.map`
+  along $`\Delta_1 \le \Delta_2` with the subgroups fixed.
+* {forward}`HeckeCosetModule.mapSubmonoid`, {forward}`HeckeCosetModule.mapSubmonoid_mul`: the
+  injective $`R`-linear pushforward intertwining {name}`HeckeCosetModule.mul`.
+* {forward}`HeckeCosetModule.mapSubmonoidRingHom`: the injective ring homomorphism from
+  {name}`HeckeRing` of $`(\Delta_1, H, R)` to {name}`HeckeRing` of $`(\Delta_2, H, R)`.
+* {forward}`HeckeCosetModule.deg_mapSubmonoidRingHom`: it preserves the degree homomorphism.
 
 ## References
 

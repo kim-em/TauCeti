@@ -14,45 +14,49 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The rational local Hecke ring of `GL_n` as a central localization
+# The rational local Hecke ring of $`\mathrm{GL}_n` as a central localization
 
-Let `K = GL_n(ℤ_p)` and let `S` be a commutative coefficient semiring. The rational local Hecke
-ring `H(K, GL_n(ℚ_p))` over `S` is the localization of the integral one
-`H(K, M_n(ℤ_p) ∩ GL_n(ℚ_p))` away from the central coset `[K (p I) K]`
-(`HeckeRing.GLn.padicScalarElem`), along the inclusion
-`HeckeRing.GLn.padicIntegralToRationalRingHom`. The coset becomes the unit
-`HeckeRing.GLn.padicScalarUnit`, and a basis element `[K g K]` times `[K (p I) K]^k` is
-`[K (p^k g) K]`, which is integral once `p^k g` has entries in `ℤ_p`. The inclusion is injective,
-so it has zero kernel and equal images have equal preimages: the equality criterion of the
-localization holds with exponent `0`. An integral element becomes a unit in the rational ring
-exactly when it divides a power of `[K (p I) K]` in the integral one, and by the universal property
-a ring homomorphism out of the integral ring extends to the rational one exactly when it sends
-`[K (p I) K]` to a unit. The inverse of `[K (p I) K]` in the localization is the double coset
-`[K (p⁻¹ I) K]`.
+Let $`K = \mathrm{GL}_n(\mathbb{Z}_p)` and let $`S` be a commutative coefficient semiring. The
+rational local Hecke ring $`H(K, \mathrm{GL}_n(\mathbb{Q}_p))` over $`S` is the localization of the
+integral one $`H(K, M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))` away from the central
+coset $`[K (p I) K]` ({name}`HeckeRing.GLn.padicScalarElem`), along the inclusion
+{name}`HeckeRing.GLn.padicIntegralToRationalRingHom`. The coset becomes the unit
+{name}`HeckeRing.GLn.padicScalarUnit`, and a basis element $`[K g K]` times $`[K (p I) K]^k` is
+$`[K (p^k g) K]`, which is integral once $`p^k g` has entries in $`\mathbb{Z}_p`. The inclusion is
+injective, so it has zero kernel and equal images have equal preimages: the equality criterion of
+the localization holds with exponent $`0`. An integral element becomes a unit in the rational ring
+exactly when it divides a power of $`[K (p I) K]` in the integral one, and by the universal
+property a ring homomorphism out of the integral ring extends to the rational one exactly when it
+sends $`[K (p I) K]` to a unit. The inverse of $`[K (p I) K]` in the localization is the double
+coset $`[K (p^{-1} I) K]`.
 
-The localization is taken for the commutative structures `commSemiringPadicIntegralHeckeRing` and
-`commSemiringPadicRationalHeckeRing` of `HeckeRing/GLn/Padic/Commutativity.lean`, activated as
-local instances.
+The localization is taken for the commutative structures
+{name}`HeckeRing.GLn.commSemiringPadicIntegralHeckeRing` and
+{name}`HeckeRing.GLn.commSemiringPadicRationalHeckeRing` of
+{module}`TauCeti.NumberTheory.HeckeRing.GLn.Padic.Commutativity`, activated as local instances.
 
 ## Main definitions
 
-* `HeckeRing.GLn.padicRationalHeckeRingLift`: the extension to the rational local Hecke ring of a
-  ring homomorphism out of the integral one that inverts `[K (p I) K]`. It follows the global
-  `HeckeRing.GLn.pLocalRationalSubringLift` and its extension and uniqueness API.
+* {forward}`HeckeRing.GLn.padicRationalHeckeRingLift`: the extension to the rational local Hecke
+  ring of a ring homomorphism out of the integral one that inverts $`[K (p I) K]`. It follows the
+  global
+  {name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Localization")}`HeckeRing.GLn.pLocalRationalSubringLift`
+  and its extension and uniqueness API.
 
 ## Main results
 
-* `HeckeRing.GLn.exists_mul_padicScalarUnit_pow_eq`: every element of the rational ring times a
-  power of `[K (p I) K]` is integral.
-* `HeckeRing.GLn.isLocalization_away_padicScalarElem`: the rational local Hecke ring is the
-  localization of the integral one away from `[K (p I) K]`.
-* `HeckeRing.GLn.invSelf_padicScalarElem`: there the inverse of `[K (p I) K]` is `[K (p⁻¹ I) K]`.
-* `HeckeRing.GLn.padicRationalHeckeRingLift_padicIntegralToRationalRingHom`,
-  `HeckeRing.GLn.padicRationalHeckeRingLift_comp_padicIntegralToRationalRingHom`,
-  `HeckeRing.GLn.padicRationalHeckeRingLift_single_inv_padicScalar`,
-  `HeckeRing.GLn.padicRationalHeckeRing_ringHom_ext`,
-  `HeckeRing.GLn.eq_padicRationalHeckeRingLift_iff`: the universal property, with the integral
-  ring as source and the rational ring as target, into any semiring.
+* {forward}`HeckeRing.GLn.exists_mul_padicScalarUnit_pow_eq`: every element of the rational ring
+  times a power of $`[K (p I) K]` is integral.
+* {forward}`HeckeRing.GLn.isLocalization_away_padicScalarElem`: the rational local Hecke ring is
+  the localization of the integral one away from $`[K (p I) K]`.
+* {forward}`HeckeRing.GLn.invSelf_padicScalarElem`: there the inverse of $`[K (p I) K]` is
+  $`[K (p^{-1} I) K]`.
+* {forward}`HeckeRing.GLn.padicRationalHeckeRingLift_padicIntegralToRationalRingHom`,
+  {forward}`HeckeRing.GLn.padicRationalHeckeRingLift_comp_padicIntegralToRationalRingHom`,
+  {forward}`HeckeRing.GLn.padicRationalHeckeRingLift_single_inv_padicScalar`,
+  {forward}`HeckeRing.GLn.padicRationalHeckeRing_ringHom_ext`,
+  {forward}`HeckeRing.GLn.eq_padicRationalHeckeRingLift_iff`: the universal property, with the
+  integral ring as source and the rational ring as target, into any semiring.
 
 ## References
 

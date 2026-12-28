@@ -16,27 +16,29 @@ set_option doc.verso true
 /-!
 # The Powers partition property of free groups
 
-A group `Γ` has the _Powers property_ (de la Harpe, Definition 9) when for every finite set `F`
-of nontrivial elements and every `N` there are a partition `Γ = C ⊔ D` and elements
-`γ₁, …, γ_N` such that `f • C` is disjoint from `C` for every `f ∈ F` and the translates `γⱼ • D`
-are pairwise disjoint. It is the combinatorial input to Powers's averaging argument for the
-simplicity and the unique trace of the reduced group C⋆-algebra.
+A group $`\Gamma` has the _Powers property_ (de la Harpe, Definition 9) when for every finite set
+$`F` of nontrivial elements and every $`N` there are a partition $`\Gamma = C \sqcup D` and
+elements $`\gamma_1, \ldots, \gamma_N` such that $`f \cdot C` is disjoint from $`C` for every
+$`f \in F` and the translates $`\gamma_j \cdot D` are pairwise disjoint. It is the combinatorial
+input to Powers's averaging argument for the simplicity and the unique trace of the reduced group
+C⋆-algebra.
 
-This file proves that a free group whose type of generators has two distinct elements `a ≠ b` has
-this property, at arbitrary cardinality of the generators, by a direct argument on reduced words.
-Let `L` exceed the word length of every element of `F` and put `w = a b^L`. Every element `f` of
-`F` factors as `b^k f'` with `f'` not beginning with `b` or `b⁻¹` and `|k| < L`, so the middle
-factor of `w f w⁻¹ = a (b^L f b^{-L}) a⁻¹` begins with `b` or `b⁻¹`; so does its inverse, the
-middle factor for `f⁻¹`. Let `B` be the set of elements whose reduced word begins with `b` or
-`b⁻¹`. Then left multiplication by `w f w⁻¹` maps `B` into the elements beginning with `a`, which
-lie outside `B`. For distinct `i, j : ℕ` the sets `b^i • Bᶜ` and `b^j • Bᶜ` are disjoint, since
-`b^(j - i)` maps `Bᶜ` into `B`. Transporting along `w`, the sets `C = w⁻¹ • B` and `D = w⁻¹ • Bᶜ`
-with `γⱼ = b^j w` form the required partition.
+This file proves that a free group whose type of generators has two distinct elements $`a \neq b`
+has this property, at arbitrary cardinality of the generators, by a direct argument on reduced
+words. Let $`L` exceed the word length of every element of $`F` and put $`w = a b^L`. Every element
+$`f` of $`F` factors as $`b^k f'` with $`f'` not beginning with $`b` or $`b^{-1}` and $`|k| < L`,
+so the middle factor of $`w f w^{-1} = a (b^L f b^{-L}) a^{-1}` begins with $`b` or $`b^{-1}`; so
+does its inverse, the middle factor for $`f^{-1}`. Let $`B` be the set of elements whose reduced
+word begins with $`b` or $`b^{-1}`. Then left multiplication by $`w f w^{-1}` maps $`B` into the
+elements beginning with $`a`, which lie outside $`B`. For distinct $`i, j \in \mathbb{N}` the sets
+$`b^i \cdot B^c` and $`b^j \cdot B^c` are disjoint, since $`b^{j - i}` maps $`B^c` into $`B`.
+Transporting along $`w`, the sets $`C = w^{-1} \cdot B` and $`D = w^{-1} \cdot B^c` with
+$`\gamma_j = b^j w` form the required partition.
 
 ## Main results
 
-* `FreeGroup.isPowersGroup`: a free group on a type of generators with two distinct elements has the
-  Powers partition property, `TauCeti.IsPowersGroup`.
+* {forward}`FreeGroup.isPowersGroup`: a free group on a type of generators with two distinct
+  elements has the Powers partition property, {name}`TauCeti.IsPowersGroup`.
 
 ## References
 

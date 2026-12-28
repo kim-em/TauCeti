@@ -14,32 +14,38 @@ set_option doc.verso true
 /-!
 # Fiberwise cancellation in free abelian groups
 
-Given integer weights `m : I → ℤ` on a finite index type `I` and a map `v : I → V`, the predicate
-`TauCeti.FiberCancels m v` expresses that the formal sum
-`∑ i, m i • FreeAddCommGroup.of (v i)` vanishes in `FreeAddCommGroup V`
-(`TauCeti.fiberCancels_def`),
-equivalently that the weights sum to zero on every fiber `v⁻¹(x)`
-(`TauCeti.fiberCancels_iff_sum_fiber_eq_zero`). Cancellation descends along any map factoring
-through `v` (`TauCeti.FiberCancels.mono`) and in particular under postcomposition
-(`TauCeti.FiberCancels.comp`).
+Given integer weights $`m : I \to \mathbb{Z}` on a finite index type $`I` and a map
+$`v : I \to V`, the predicate {forward}`TauCeti.FiberCancels` of $`m` and $`v` expresses that
+the formal sum $`\sum_i m(i) \cdot \operatorname{of}(v(i))` vanishes in the free abelian group
+{name}`FreeAddCommGroup` on $`V` ({forward}`TauCeti.fiberCancels_def`),
+equivalently that the weights sum to zero on every fiber $`v^{-1}(x)`
+({forward}`TauCeti.fiberCancels_iff_sum_fiber_eq_zero`). Cancellation descends along any map
+factoring through $`v` ({forward}`TauCeti.FiberCancels.mono`) and in particular under
+postcomposition ({forward}`TauCeti.FiberCancels.comp`).
 
 ## Main definitions and results
 
-* `TauCeti.FiberCancels`, `TauCeti.fiberCancels_def`: fiberwise cancellation
-  `∑ i, m i • FreeAddCommGroup.of (v i) = 0` and its defining characterization.
-* `TauCeti.FiberCancels.mono`: cancellation descends along `Function.FactorsThrough v' v`.
-* `TauCeti.FiberCancels.comp`: postcomposing `v` preserves fiberwise cancellation.
-* `TauCeti.FiberCancels.sum_zsmul_eq_zero`: evaluating a cancelling formal sum in any additive
-  commutative group yields zero.
-* `TauCeti.fiberCancels_iff_sum_fiber_eq_zero`: equivalence with vanishing of the sum of
+* {forward}`TauCeti.FiberCancels`, {forward}`TauCeti.fiberCancels_def`: fiberwise cancellation
+  $`\sum_i m(i) \cdot \operatorname{of}(v(i)) = 0` and its defining characterization.
+* {forward}`TauCeti.FiberCancels.mono`: cancellation descends along any $`v'` that factors
+  through $`v` ({name}`Function.FactorsThrough`).
+* {forward}`TauCeti.FiberCancels.comp`: postcomposing $`v` preserves fiberwise cancellation.
+* {forward}`TauCeti.FiberCancels.sum_zsmul_eq_zero`: evaluating a cancelling formal sum in any
+  additive commutative group yields zero.
+* {forward}`TauCeti.fiberCancels_iff_sum_fiber_eq_zero`: equivalence with vanishing of the sum of
   weights on each fiber.
 
 ## References
 
-* [ShortProof](https://github.com/lsernau/grh-lean): `grh-lean`, file
-  `src/Lib/Cohomology/Etale/Basic.lean` (`New.Variety.Cancels`, `New.Variety.Cancels.mono`);
+* [ShortProof](https://github.com/lsernau/grh-lean): grh-lean, file
+  [src/Lib/Cohomology/Etale/Basic.lean][grh-Basic] ([New.Variety.Cancels][grh-Cancels],
+  [New.Variety.Cancels.mono][grh-Cancels-mono]);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Generalized here to arbitrary finite index types and
   target types.
+
+[grh-Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+[grh-Cancels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L295
+[grh-Cancels-mono]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L299
 -/
 
 public section

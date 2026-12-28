@@ -13,23 +13,28 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationR
 set_option doc.verso true
 
 /-!
-# Positive Cartan representatives for the integral local Hecke ring of `GL_n`
+# Positive Cartan representatives for the integral local Hecke ring of $`\mathrm{GL}_n`
 
-The Cartan decomposition writes every `g ∈ GL_n(ℚ_p)` as `k₁ diag(p^{a₁}, …, p^{aₙ}) k₂` with
-`k₁, k₂ ∈ GL_n(ℤ_p)` and `a : Fin n → ℤ` monotone
-(`TauCeti.exists_monotone_mem_doubleCoset_diagGL_zpow`). When `g` has entries in `ℤ_p`, so does
-`diag(p^{a₁}, …, p^{aₙ}) = k₁⁻¹ g k₂⁻¹`, and the exponents are nonnegative. Hence every double
-coset of the integral local Hecke ring `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))` is that of
-`diag(p^{e₁}, …, p^{eₙ})` for a monotone `e : Fin n → ℕ`.
+The Cartan decomposition writes every $`g \in \mathrm{GL}_n(\mathbb{Q}_p)` as
+$`k_1 \operatorname{diag}(p^{a_1}, \ldots, p^{a_n}) k_2` with
+$`k_1, k_2 \in \mathrm{GL}_n(\mathbb{Z}_p)` and $`a : \mathrm{Fin}\, n \to \mathbb{Z}` monotone
+({name}`TauCeti.exists_monotone_mem_doubleCoset_diagGL_zpow`). When $`g` has entries in
+$`\mathbb{Z}_p`, so does $`\operatorname{diag}(p^{a_1}, \ldots, p^{a_n}) = k_1^{-1} g k_2^{-1}`,
+and the exponents are nonnegative. Hence every double coset of the integral local Hecke ring
+$`H(\mathrm{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \mathrm{GL}_n(\mathbb{Q}_p))`
+is that of $`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})`
+for a monotone $`e : \mathrm{Fin}\, n \to \mathbb{N}`.
 
 ## Main results
 
-* `HeckeRing.GLn.diagGL_padicPrimeUnit_pow_mem_padicIntEntries`: `diag(p^{e₁}, …, p^{eₙ})` has
-  entries in `ℤ_p`.
-* `HeckeRing.GLn.exists_monotone_mem_doubleCoset_diagGL_pow`: an invertible matrix with entries in
-  `ℤ_p` lies in `GL_n(ℤ_p) diag(p^{e₁}, …, p^{eₙ}) GL_n(ℤ_p)` for a monotone `e : Fin n → ℕ`.
-* `HeckeRing.GLn.exists_monotone_eq_mk_diagGL`: every double coset of the integral local Hecke ring
-  is that of `diag(p^{e₁}, …, p^{eₙ})` for a monotone `e`.
+* {forward}`HeckeRing.GLn.diagGL_padicPrimeUnit_pow_mem_padicIntEntries`:
+  $`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` has entries in $`\mathbb{Z}_p`.
+* {forward}`HeckeRing.GLn.exists_monotone_mem_doubleCoset_diagGL_pow`: an invertible matrix with
+  entries in $`\mathbb{Z}_p` lies in
+  $`\mathrm{GL}_n(\mathbb{Z}_p) \operatorname{diag}(p^{e_1}, \ldots, p^{e_n}) \mathrm{GL}_n(\mathbb{Z}_p)`
+  for a monotone $`e : \mathrm{Fin}\, n \to \mathbb{N}`.
+* {forward}`HeckeRing.GLn.exists_monotone_eq_mk_diagGL`: every double coset of the integral local
+  Hecke ring is that of $`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` for a monotone $`e`.
 
 ## References
 

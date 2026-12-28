@@ -19,88 +19,99 @@ set_option doc.verso true
 /-!
 # Radicals of standard quadratic equations all of whose solutions are commutative
 
-Let `G` be a nonabelian fully residually free group and `S = 1` a standard quadratic equation over
-`G` of one of the forms
-`x₁² ⋯ xₙ² c₁^{z₁} ⋯ c_m^{z_m} d = 1` (type (4), `n > 0`) or `c₁^{z₁} ⋯ c_m^{z_m} d = 1`
-(type (2) of genus `0`, `m > 0`), where `c^z = z⁻¹ c z`, the variables are distinct, `cⱼ ≠ 1` and
-`d ≠ 1`. Suppose that `S` has a solution `a` in `G` and that all its solutions in `G` are
-commutative: at each of them, consecutive atoms commute. Then the radical `R(S)` is the normal
-closure of the system `commutativeSystem x z c a`. With `uⱼ = a(zⱼ)⁻¹ zⱼ` and `C` the centralizer
-of the elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)` (`commutativeSystemCentralizer x z c a`), this
-system consists of `x₁ ⋯ xₙ = a(x₁) ⋯ a(xₙ)` and of the commutators of the `x_k` and the `uⱼ` with
-each other and with the elements of `C`
+Let $`G` be a nonabelian fully residually free group and $`S = 1` a standard quadratic equation
+over $`G` of one of the forms
+$`x_1^2 \cdots x_n^2 c_1^{z_1} \cdots c_m^{z_m} d = 1` (type (4), $`n > 0`) or
+$`c_1^{z_1} \cdots c_m^{z_m} d = 1` (type (2) of genus $`0`, $`m > 0`), where
+$`c^z = z^{-1} c z`, the variables are distinct, $`c_j \neq 1` and $`d \neq 1`. Suppose that
+$`S` has a solution $`a` in $`G` and that all its solutions in $`G` are commutative: at each of
+them, consecutive atoms commute. Then the radical $`R(S)` is the normal closure of the system
+{forward}`TauCeti.GroupAlgGeom.Quadratic.commutativeSystem` of $`x`, $`z`, $`c` and $`a`. With
+$`u_j = a(z_j)^{-1} z_j` and $`C` the centralizer of the elements
+$`a(z_j)^{-1} c_j a(z_j)` and $`a(x_k)`
+({forward}`TauCeti.GroupAlgGeom.Quadratic.commutativeSystemCentralizer` of $`x`, $`z`, $`c` and
+$`a`), this system consists of $`x_1 \cdots x_n = a(x_1) \cdots a(x_n)` and of the commutators
+of the $`x_k` and the $`u_j` with each other and with the elements of $`C`
 (\[IFT\], Theorem 2 (7); \[VAR-I\], Corollary 3 and Proposition 8 (4)). The proof follows \[VAR-I\]:
 
 * At every solution all atoms commute with each other, so they lie in the abelian centralizer
-  `C_G(d)`, and `C = C_G(d)` (`Group.IsCommTransitive.centralizer_eq_centralizer_singleton`;
-  for the two forms of `S`,
-  `Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff` and
-  `Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero`).
+  $`C_G(d)`, and $`C = C_G(d)`
+  ({name}`Group.IsCommTransitive.centralizer_eq_centralizer_singleton`;
+  for the two forms of $`S`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff`
+  and
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero`).
   Consecutive atoms commute, and commutation is transitive through
-  nonidentity elements. A square `xₖ²` may be trivial, but then moving the values of the `xₖ`
-  with trivial square to the front gives another solution, in which the nontrivial atoms are
-  consecutive.
-* So, by malnormality of `C_G(d)`, every solution sends `uⱼ` into `C_G(d)` and `zⱼ⁻¹ cⱼ zⱼ` to
-  `a(zⱼ)⁻¹ cⱼ a(zⱼ)`, and by uniqueness of roots it satisfies `x₁ ⋯ xₙ = a(x₁) ⋯ a(xₙ)`. Conversely
-  every solution of the system solves `S`: the equation and the system have the same solutions
-  (`Standard.V_toWord_orientableCoeff_zero_of_forall_isCommutative` over a CSA group, and
-  `Standard.V_toWord_nonorientableCoeff_of_forall_isCommutative` over a torsion-free CSA group).
-* The group of the system embeds over `G`, as a retract, in the free product of the extension
-  `G(d, ℤ^{m + n})` of the centralizer of `d` with the free group on the variables, by
-  `zⱼ ↦ a(zⱼ) tⱼ` and `x_k ↦ a(x_k) t_{m+k}`, the image of `x₁` being corrected so that the product
-  relation holds. This needs only `C = C_G(d)` and distinct variables
-  (`TauCeti.GroupAlgGeom.Quadratic.commutativeSystemEmbedding`,
-  `TauCeti.GroupAlgGeom.Quadratic.exists_leftInverse_commutativeSystemEmbedding`). The
-  free product is discriminated by `G`
-  (`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy_inl_comp_of`), so the radical of the
-  system is its normal closure
-  (`TauCeti.GroupAlgGeom.Quadratic.Rad_commutativeSystem_eq_normalClosure`).
+  nonidentity elements. A square $`x_k^2` may be trivial, but then moving the values of the
+  $`x_k` with trivial square to the front gives another solution, in which the nontrivial atoms
+  are consecutive.
+* So, by malnormality of $`C_G(d)`, every solution sends $`u_j` into $`C_G(d)` and
+  $`z_j^{-1} c_j z_j` to $`a(z_j)^{-1} c_j a(z_j)`, and by uniqueness of roots it satisfies
+  $`x_1 \cdots x_n = a(x_1) \cdots a(x_n)`. Conversely every solution of the system solves
+  $`S`: the equation and the system have the same solutions
+  ({forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.V_toWord_orientableCoeff_zero_of_forall_isCommutative`
+  over a CSA group, and
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.V_toWord_nonorientableCoeff_of_forall_isCommutative`
+  over a torsion-free CSA group).
+* The group of the system embeds over $`G`, as a retract, in the free product of the extension
+  $`G(d, \mathbb{Z}^{m + n})` of the centralizer of $`d` with the free group on the variables,
+  by $`z_j \mapsto a(z_j) t_j` and $`x_k \mapsto a(x_k) t_{m+k}`, the image of $`x_1` being
+  corrected so that the product relation holds. This needs only $`C = C_G(d)` and distinct
+  variables
+  ({forward}`TauCeti.GroupAlgGeom.Quadratic.commutativeSystemEmbedding`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.exists_leftInverse_commutativeSystemEmbedding`). The
+  free product is discriminated by $`G`
+  ({name}`TauCeti.LimitGroup.CentralizerExt.isDiscriminatedBy_inl_comp_of`), so the radical of
+  the system is its normal closure
+  ({forward}`TauCeti.GroupAlgGeom.Quadratic.Rad_commutativeSystem_eq_normalClosure`).
 
-The commutators are Mathlib's `⁅g, h⁆ = g h g⁻¹ h⁻¹`; their normal closures are the same as with the
-convention `[g, h] = g⁻¹ h⁻¹ g h` of the sources. For one conjugated coefficient, the system is the
-conjugate by `a(z)` of the system `⁅z a(z)⁻¹, h⁆`, `h ∈ C_G(c)`, of
-`TauCeti.GroupAlgGeom.Quadratic.Rad_conjugacy_eq_normalClosure`, which is stated for one variable.
+The commutators are Mathlib's $`[g, h] = g h g^{-1} h^{-1}`; their normal closures are the same
+as with the convention $`[g, h] = g^{-1} h^{-1} g h` of the sources. For one conjugated
+coefficient, the system is the conjugate by $`a(z)` of the system $`[z a(z)^{-1}, h]`,
+$`h \in C_G(c)`, of
+{name (scope := "TauCeti.GroupTheory.GroupAlgGeom.Quadratic.Conjugacy")}`TauCeti.GroupAlgGeom.Quadratic.Rad_conjugacy_eq_normalClosure`,
+which is stated for one variable.
 
-The hypothesis that `G` is nonabelian is needed because the set of variables may be larger than
-the variables of `S`. Over `G = ℤ`, the commutator `⁅y, g⁆` with a variable `y` not occurring in
-`z⁻¹ g z g⁻¹ = 1` lies in the radical but not in the normal closure of the system, as the map
-`z ↦ 1`, `y ↦ t` to `ℤ ∗ ⟨t⟩` shows.
+The hypothesis that $`G` is nonabelian is needed because the set of variables may be larger than
+the variables of $`S`. Over $`G = \mathbb{Z}`, the commutator $`[y, g]` with a variable $`y` not
+occurring in $`z^{-1} g z g^{-1} = 1` lies in the radical but not in the normal closure of the
+system, as the map $`z \mapsto 1`, $`y \mapsto t` to $`\mathbb{Z} * \langle t \rangle` shows.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Quadratic.commutativeSystemCentralizer`: the centralizer `C` of the
-  elements `a(zⱼ)⁻¹ cⱼ a(zⱼ)` and `a(x_k)`.
-* `TauCeti.GroupAlgGeom.Quadratic.commutativeSystem`: the system of \[IFT\], Theorem 2 (7), of a
-  point `a`.
-* `TauCeti.GroupAlgGeom.Quadratic.commutativeSystemEmbedding`: when `C = C_G(d)`, the
-  `G`-homomorphism from the group of the system to `G(d, ℤ^{m + n}) ∗ F(X)` given by
-  `zⱼ ↦ a(zⱼ) tⱼ`, `x_k ↦ a(x_k) t_{m+k}` (corrected at `x₁`), and the identity on the other
-  variables.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.commutativeSystemCentralizer`: the centralizer $`C`
+  of the elements $`a(z_j)^{-1} c_j a(z_j)` and $`a(x_k)`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.commutativeSystem`: the system of \[IFT\], Theorem 2
+  (7), of a point $`a`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.commutativeSystemEmbedding`: when $`C = C_G(d)`, the
+  $`G`-homomorphism from the group of the system to $`G(d, \mathbb{Z}^{m + n}) * F(X)` given by
+  $`z_j \mapsto a(z_j) t_j`, $`x_k \mapsto a(x_k) t_{m+k}` (corrected at $`x_1`), and the
+  identity on the other variables.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Quadratic.mem_commutativeSystem_iff`: the relators of the system.
-* `TauCeti.GroupAlgGeom.Quadratic.mem_V_commutativeSystem_iff`: the solutions of the system.
-* `TauCeti.GroupAlgGeom.Quadratic.exists_leftInverse_commutativeSystemEmbedding`: the
-  embedding has a left inverse over `G`, so the group of the system is a retract over `G` of
-  `G(d, ℤ^{m + n}) ∗ F(X)` when `C = C_G(d)`.
-* `TauCeti.GroupAlgGeom.Quadratic.Rad_commutativeSystem_eq_normalClosure`: over a nonabelian
-  fully residually free group, the radical of the system is its normal closure when
-  `C = C_G(d)`.
-* `Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero`,
-  `Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff` (in
-  `TauCeti.GroupAlgGeom.Quadratic`): `C = C_G(d)` at a solution of a standard equation `S` all
-  of whose solutions are commutative.
-* `Standard.V_toWord_orientableCoeff_zero_of_forall_isCommutative`,
-  `Standard.V_toWord_nonorientableCoeff_of_forall_isCommutative` (in
-  `TauCeti.GroupAlgGeom.Quadratic`): such an equation `S` and the system of a solution have the
-  same solutions.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.Rad_toWord_orientableCoeff_zero_of_forall_isCommutative`:
-  the radical of a standard equation `c₁^{z₁} ⋯ c_m^{z_m} d = 1` when all its solutions are
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.mem_commutativeSystem_iff`: the relators of the system.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.mem_V_commutativeSystem_iff`: the solutions of the
+  system.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.exists_leftInverse_commutativeSystemEmbedding`: the
+  embedding has a left inverse over $`G`, so the group of the system is a retract over $`G` of
+  $`G(d, \mathbb{Z}^{m + n}) * F(X)` when $`C = C_G(d)`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Rad_commutativeSystem_eq_normalClosure`: over a
+  nonabelian fully residually free group, the radical of the system is its normal closure when
+  $`C = C_G(d)`.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_orientableCoeff_zero`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.commutativeSystemCentralizer_eq_of_forall_isCommutative_nonorientableCoeff`:
+  $`C = C_G(d)` at a solution of a standard equation $`S` all of whose solutions are
   commutative.
-* `TauCeti.GroupAlgGeom.Quadratic.Standard.Rad_toWord_nonorientableCoeff_of_forall_isCommutative`:
-  the radical of a standard equation `x₁² ⋯ xₙ² c₁^{z₁} ⋯ c_m^{z_m} d = 1` when all its solutions
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.V_toWord_orientableCoeff_zero_of_forall_isCommutative`,
+  {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.V_toWord_nonorientableCoeff_of_forall_isCommutative`:
+  such an equation $`S` and the system of a solution have the same solutions.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.Rad_toWord_orientableCoeff_zero_of_forall_isCommutative`:
+  the radical of a standard equation $`c_1^{z_1} \cdots c_m^{z_m} d = 1` when all its solutions
   are commutative.
+* {forward}`TauCeti.GroupAlgGeom.Quadratic.Standard.Rad_toWord_nonorientableCoeff_of_forall_isCommutative`:
+  the radical of a standard equation $`x_1^2 \cdots x_n^2 c_1^{z_1} \cdots c_m^{z_m} d = 1` when
+  all its solutions are commutative.
 
 ## References
 

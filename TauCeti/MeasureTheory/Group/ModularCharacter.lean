@@ -26,91 +26,101 @@ factor for left translation.
 The modular character of a locally compact group is continuous. Its real value can be
 computed as the ratio of the integrals of a compactly supported continuous test function
 and its right translate. This supplies the continuous weight used in convolution involutions.
-It is trivial on compact subgroups, whose image in `ℝ≥0` is bounded and closed under powers and
-inverses, and on the centre, where right translation is left translation.
+It is trivial on compact subgroups, whose image in {name}`NNReal` is bounded and closed under
+powers and inverses, and on the centre, where right translation is left translation.
 
 We use Mathlib's convention: right translation of the argument multiplies an integral by
-`c(g) = Measure.modularCharacter g`. This is the inverse of the modular function in Dana Williams,
-_Crossed Products of C\*-Algebras_, Lemma 1.61.
+$`c(g)`, the value of {name}`MeasureTheory.Measure.modularCharacter` at $`g`. This is the inverse
+of the modular function in Dana Williams, _Crossed Products of C\*-Algebras_, Lemma 1.61.
 
-For a left-invariant measure `μ` that is finite on compact sets (in particular, a Haar measure) and
-a compactly supported continuous function `f` with values in a real normed space, we prove the
-right-translation formula `∫ f (x * g) dμ = c(g) • ∫ f dμ` and the inversion formula
-`∫ f x⁻¹ dμ = ∫ c(x) • f x dμ`, equivalently `∫ c(x) • f x⁻¹ dμ = ∫ f dμ`. These need no
-full-support assumption, regularity, countability or σ-finiteness of `μ`. For an inner regular Haar
-measure we deduce the measure identity `μ.inv = μ.withDensity c`; inversion of a left Haar
-measure thus has the continuous, strictly positive density `c`. These are the
-change-of-variables formulas behind the twisted involution `f*(s) = c(s) α_s(f(s⁻¹)*)` of
-crossed-product convolution algebras.
+For a left-invariant measure $`\mu` that is finite on compact sets (in particular, a Haar measure)
+and a compactly supported continuous function $`f` with values in a real normed space, we prove
+the right-translation formula $`\int f(xg)\,d\mu = c(g) \cdot \int f\,d\mu` and the inversion
+formula $`\int f(x^{-1})\,d\mu = \int c(x) \cdot f(x)\,d\mu`, equivalently
+$`\int c(x) \cdot f(x^{-1})\,d\mu = \int f\,d\mu`. These need no full-support assumption,
+regularity, countability or σ-finiteness of $`\mu`. For an inner regular Haar measure we deduce
+the measure identity $`\mu^{-1} = c\,\mu`: the image {name}`MeasureTheory.Measure.inv` of $`\mu`
+under inversion is {name}`MeasureTheory.Measure.withDensity` of $`\mu` with density $`c`.
+Inversion of a left Haar measure thus has the continuous, strictly positive density $`c`. These
+are the change-of-variables formulas behind the twisted involution
+$`f^*(s) = c(s)\,\alpha_s(f(s^{-1})^*)` of crossed-product convolution algebras.
 
 The same identities hold for a regular Haar measure, which need not be inner regular when the
-group is not σ-compact; the canonical `MeasureTheory.Measure.haar` is regular. Mathlib's
-right-translation identity `map (· * g) μ = c(g) • μ` assumes inner regularity; for a regular `μ`
-it follows from uniqueness of regular left invariant measures, since right translation is a
-homeomorphism and preserves regularity.
-For the inversion formula, `(μ.withDensity c).inv` is a
-left Haar measure agreeing with `μ` on compact sets, hence on open sets, and outer regularity of
-`μ` compares the two on all sets. Consequently right translation and inversion preserve null sets
-of a regular Haar measure, and both change-of-variables formulas hold for every integrand. Unlike
-Mathlib's `MeasureTheory.measure_inv_null` and `MeasureTheory.quasiMeasurePreserving_mul_right`,
-none of this assumes σ-finiteness.
+group is not σ-compact; the canonical {name}`MeasureTheory.Measure.haar` is regular. Mathlib's
+right-translation identity $`(x \mapsto xg)_*\mu = c(g) \cdot \mu` assumes inner regularity; for
+a regular $`\mu` it follows from uniqueness of regular left invariant measures, since right
+translation is a homeomorphism and preserves regularity.
+For the inversion formula, $`(c\,\mu)^{-1}` is a
+left Haar measure agreeing with $`\mu` on compact sets, hence on open sets, and outer regularity
+of $`\mu` compares the two on all sets. Consequently right translation and inversion preserve
+null sets of a regular Haar measure, and both change-of-variables formulas hold for every
+integrand. Unlike Mathlib's {name}`MeasureTheory.measure_inv_null` and
+{name}`MeasureTheory.quasiMeasurePreserving_mul_right`, none of this assumes σ-finiteness.
 
-If `G` is σ-compact, every Haar measure is σ-finite. Comparison on a countable compact
+If $`G` is σ-compact, every Haar measure is σ-finite. Comparison on a countable compact
 cover gives the right translation identity for every Haar measure on this group.
 
 ## Main statements
 
-* `ContinuousMulEquiv.modularCharacter_apply` gives invariance under isomorphisms.
-* `MeasureTheory.Measure.map_left_mul_eq_modularCharacter_inv_smul` describes left translation
-  of a right invariant measure.
-* `TauCeti.le_ker_modularCharacter_of_isCompact` and `TauCeti.center_le_ker_modularCharacter`:
+* {forward}`ContinuousMulEquiv.modularCharacter_apply` gives invariance under isomorphisms.
+* {forward}`MeasureTheory.Measure.map_left_mul_eq_modularCharacter_inv_smul` describes left
+  translation of a right invariant measure.
+* {forward}`TauCeti.le_ker_modularCharacter_of_isCompact` and
+  {forward}`TauCeti.center_le_ker_modularCharacter`:
   the modular character is trivial on every compact subgroup and on the centre.
-* `TauCeti.modularCharacter_eq_one_of_discreteTopology`: discrete groups are unimodular.
-* `TauCeti.modularCharacter_eq_one_of_isConj_mul_self` and
-  `MeasureTheory.Measure.measurePreserving_mul_right_of_isConj_mul_self`: an element conjugate to
-  its square has trivial modular character, so right translation by it preserves Haar measure.
-* `TauCeti.integral_mul_right_eq_modularCharacter_smul`: right translation of compactly
+* {forward}`TauCeti.modularCharacter_eq_one_of_discreteTopology`: discrete groups are unimodular.
+* {forward}`TauCeti.modularCharacter_eq_one_of_isConj_mul_self` and
+  {forward}`MeasureTheory.Measure.measurePreserving_mul_right_of_isConj_mul_self`: an element
+  conjugate to its square has trivial modular character, so right translation by it preserves
+  Haar measure.
+* {forward}`TauCeti.integral_mul_right_eq_modularCharacter_smul`: right translation of compactly
   supported integrands.
-* `TauCeti.integral_modularCharacter_smul_inv_eq_self` and
-  `TauCeti.integral_inv_eq_integral_modularCharacter_smul`: the inversion formula on compactly
-  supported integrands.
-* `MeasureTheory.Measure.measure_mul_right_null_of_innerRegular`: right translation preserves null
-  sets of an inner regular locally finite left-invariant measure (without `[μ.IsOpenPosMeasure]`).
-* `MeasureTheory.Measure.isMulRightInvariant_withDensity_modularCharacter`: `μ.withDensity c`
-  is right invariant for an inner regular Haar measure `μ`.
-* `MeasureTheory.Measure.inv_eq_withDensity_modularCharacter`: `μ.inv = μ.withDensity c` for an
-  inner regular Haar measure `μ`.
-* `MeasureTheory.Measure.map_right_mul_eq_modularCharacter_smul_of_sigmaCompactSpace`
+* {forward}`TauCeti.integral_modularCharacter_smul_inv_eq_self` and
+  {forward}`TauCeti.integral_inv_eq_integral_modularCharacter_smul`: the inversion formula on
+  compactly supported integrands.
+* {forward}`MeasureTheory.Measure.measure_mul_right_null_of_innerRegular`: right translation
+  preserves null sets of an inner regular locally finite left-invariant measure (without
+  assuming {name}`MeasureTheory.Measure.IsOpenPosMeasure` for $`\mu`).
+* {forward}`MeasureTheory.Measure.isMulRightInvariant_withDensity_modularCharacter`:
+  $`c\,\mu` is right invariant for an inner regular Haar measure $`\mu`.
+* {forward}`MeasureTheory.Measure.inv_eq_withDensity_modularCharacter`: $`\mu^{-1} = c\,\mu` for
+  an inner regular Haar measure $`\mu`.
+* {forward}`MeasureTheory.Measure.map_right_mul_eq_modularCharacter_smul_of_sigmaCompactSpace`
   gives the right translation formula on a σ-compact group for any Haar measure.
-* `MeasureTheory.Measure.isMulRightInvariant_of_modularCharacter_eq_one` gives right
+* {forward}`MeasureTheory.Measure.isMulRightInvariant_of_modularCharacter_eq_one` gives right
   invariance on such a group if the modular character is trivial.
-* `MeasureTheory.Measure.map_right_mul_eq_modularCharacter_smul_of_regular`:
-  `map (· * g) μ = c(g) • μ` for a regular Haar measure `μ`.
-* `MeasureTheory.Measure.inv_eq_withDensity_modularCharacter_of_regular`:
-  `μ.inv = μ.withDensity c` for a regular Haar measure `μ`.
-* `MeasureTheory.Measure.quasiMeasurePreserving_mul_right_of_regular`,
-  `MeasureTheory.Measure.quasiMeasurePreserving_inv_of_regular` and
-  `MeasureTheory.Measure.quasiMeasurePreserving_inv_mul_of_regular`: right translation, inversion
-  and `y ↦ y⁻¹ * x` preserve null sets of a regular Haar measure.
-* `TauCeti.integral_mul_right_eq_modularCharacter_smul_of_regular`,
-  `TauCeti.integral_inv_eq_integral_modularCharacter_smul_of_regular`,
-  `TauCeti.integral_smul_inv_mul_eq_integral_modularCharacter_smul_of_regular`, and their lower
-  Lebesgue versions `TauCeti.lintegral_mul_right_eq_modularCharacter_mul_of_regular` and
-  `TauCeti.lintegral_inv_eq_lintegral_modularCharacter_mul_of_regular`: the change-of-variables
-  formulas for every integrand, against a regular Haar measure.
+* {forward}`MeasureTheory.Measure.map_right_mul_eq_modularCharacter_smul_of_regular`:
+  $`(x \mapsto xg)_*\mu = c(g) \cdot \mu` for a regular Haar measure $`\mu`.
+* {forward}`MeasureTheory.Measure.inv_eq_withDensity_modularCharacter_of_regular`:
+  $`\mu^{-1} = c\,\mu` for a regular Haar measure $`\mu`.
+* {forward}`MeasureTheory.Measure.quasiMeasurePreserving_mul_right_of_regular`,
+  {forward}`MeasureTheory.Measure.quasiMeasurePreserving_inv_of_regular` and
+  {forward}`MeasureTheory.Measure.quasiMeasurePreserving_inv_mul_of_regular`: right translation,
+  inversion and $`y \mapsto y^{-1}x` preserve null sets of a regular Haar measure.
+* {forward}`TauCeti.integral_mul_right_eq_modularCharacter_smul_of_regular`,
+  {forward}`TauCeti.integral_inv_eq_integral_modularCharacter_smul_of_regular`,
+  {forward}`TauCeti.integral_smul_inv_mul_eq_integral_modularCharacter_smul_of_regular`, and
+  their lower Lebesgue versions
+  {forward}`TauCeti.lintegral_mul_right_eq_modularCharacter_mul_of_regular` and
+  {forward}`TauCeti.lintegral_inv_eq_lintegral_modularCharacter_mul_of_regular`: the
+  change-of-variables formulas for every integrand, against a regular Haar measure.
 
 ## References
 
 * Dana Williams, _Crossed Products of C\*-Algebras_, Lemma 1.61, for the modular function and
-  the inversion formula in the convention `Δ = c⁻¹`.
+  the inversion formula in the convention $`\Delta = c^{-1}`.
 
 ## Attribution
 
-`MeasureTheory.Measure.measurePreserving_mul_right_of_isConj_mul_self` is adapted from grh-lean
+{forward}`MeasureTheory.Measure.measurePreserving_mul_right_of_isConj_mul_self` is adapted from
+grh-lean
 (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean`, declaration
-`New.map_mul_right_eq_self_of_mem_range_radicalHom`.
+[grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors], declaration
+[New.map\_mul\_right\_eq\_self\_of\_mem\_range\_radicalHom][CoprimeFactors-652].
+
+[CoprimeFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
+[CoprimeFactors-652]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean#L652
 -/
 
 public section

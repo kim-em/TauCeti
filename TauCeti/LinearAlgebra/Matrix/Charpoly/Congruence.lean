@@ -20,8 +20,9 @@ set_option doc.verso true
 
 When a matrix $`g` over a commutative ring $`R` is congruent to the identity at a level $`m` — so
 that a rescaled difference $`v \cdot (g - 1)` descends along a ring homomorphism
-$`\iota \colon O \to R` to a matrix $`Y` over a subring $`O` — properties of $`g` transfer to $`Y` and to polynomial evaluations at
-$`v \cdot (B - 1)` for any matrix root $`B` of $`\operatorname{charpoly}(g)`.
+$`\iota \colon O \to R` to a matrix $`Y` over a subring $`O` — properties of $`g` transfer
+to $`Y` and to polynomial evaluations at $`v \cdot (B - 1)` for any matrix root $`B` of
+$`\operatorname{charpoly}(g)`.
 
 In the same vein, if a matrix is congruent to the identity modulo a prime ideal $`Q`, its
 characteristic polynomial is congruent to $`(X - 1)^n`, so all its characteristic roots are

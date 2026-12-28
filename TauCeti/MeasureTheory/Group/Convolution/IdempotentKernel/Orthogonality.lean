@@ -14,37 +14,39 @@ set_option doc.verso true
 /-!
 # Schur's orthogonality relation for an idempotent kernel
 
-Let `G` be a first countable topological group with its Borel σ-algebra and measurable
-multiplication, `μ` an s-finite measure invariant under left translations and under inversion (for
-example, a Haar measure of a unimodular second countable locally compact group), and `e` an
-idempotent kernel on `G`
-(`TauCeti.IsIdempotentKernel`). Write `(F ⋆ x) y = ∫ a, x a⁻¹ • F (y * a) ∂μ` for the convolution
-of a function `F` with an integrable function `x`. For an integrable `x : G → ℂ` with `e ⋆ x = x`,
-a function in the minimal right ideal `e ⋆ L¹(G, μ)` of the convolution algebra, the inner
-products of the left translates of `x` are the matrix coefficient `e / e 1` times `∫ ‖x‖²`:
+Let $`G` be a first countable topological group with its Borel σ-algebra and measurable
+multiplication, $`\mu` an s-finite measure invariant under left translations and under inversion
+(for example, a Haar measure of a unimodular second countable locally compact group), and $`e` an
+idempotent kernel on $`G`
+({name}`TauCeti.IsIdempotentKernel`). Write
+$`(F \star x)(y) = \int x(a^{-1}) \cdot F(y a) \, d\mu(a)` for the convolution of a function
+$`F` with an integrable function $`x`. For an integrable $`x : G \to \mathbb{C}` with
+$`e \star x = x`, a function in the minimal right ideal $`e \star L^1(G, \mu)` of the convolution
+algebra, the inner products of the left translates of $`x` are the matrix coefficient $`e / e(1)`
+times $`\int \|x\|^2`:
 
 ```
 ∫ g, x (a⁻¹ * g) * conj (x (b⁻¹ * g)) ∂μ = e (a⁻¹ * b) / e 1 * ∫ ‖x‖².
 ```
 
-For the coefficient `e = deg_π · conj ⟨π(·) v, v⟩` of a unit vector of an integrable discrete
-series representation `π`, `‖e 1‖` is the formal degree `deg_π`, and this is the classical
-orthogonality relation (Harish-Chandra; Godement).
+For the coefficient $`e = \deg_\pi \cdot \overline{\langle \pi(\cdot) v, v \rangle}` of a unit
+vector of an integrable discrete series representation $`\pi`, $`\|e(1)\|` is the formal degree
+$`\deg_\pi`, and this is the classical orthogonality relation (Harish-Chandra; Godement).
 
 ## Main results
 
-* `TauCeti.IsIdempotentKernel.integral_mul_conj_left_translate_eq`: Schur's orthogonality
+* {forward}`TauCeti.IsIdempotentKernel.integral_mul_conj_left_translate_eq`: Schur's orthogonality
   relation.
 
 ## Implementation notes
 
-The autocorrelation `K t = ∫ g, x g * conj (x (t * g))` is `ρ(x) (conj ∘ x)` for the operator `ρ`
-of `TauCeti.rightRegularIntegral`. The composition law
-`TauCeti.rightRegularIntegral_rightRegularIntegral_apply` and `e ⋆ x = x` show that `K` is
-reproduced by `e` from the right; since `K` is hermitian (`TauCeti.integral_mul_conj_inv_mul`) it
-is reproduced from the left as well, and the minimality of `e`
-(`TauCeti.IsIdempotentKernel.eq_div_mul_of_integral_mul_eq`) makes it a multiple of
-`t ↦ e t⁻¹`.
+The autocorrelation $`K(t) = \int x(g) \overline{x(t g)} \, dg` is
+$`\rho(x)(\overline{x})` for the operator $`\rho` of {name}`TauCeti.rightRegularIntegral`. The
+composition law {name}`TauCeti.rightRegularIntegral_rightRegularIntegral_apply` and
+$`e \star x = x` show that $`K` is reproduced by $`e` from the right; since $`K` is hermitian
+({name}`TauCeti.integral_mul_conj_inv_mul`) it is reproduced from the left as well, and the
+minimality of $`e` ({name}`TauCeti.IsIdempotentKernel.eq_div_mul_of_integral_mul_eq`) makes it a
+multiple of $`t \mapsto e(t^{-1})`.
 
 ## References
 
@@ -53,18 +55,24 @@ is reproduced from the left as well, and the minimality of `e`
   of unimodular groups).
 * J. Dixmier, _C\*-Algebras_, North-Holland (1977), Chapter 14 (square integrable
   representations).
-* The statement follows `New.IsIdempotentKernel.integral_mul_conj_translate` in
-  `grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean` of grh-lean
+* The statement follows [New.IsIdempotentKernel.integral\_mul\_conj\_translate][SchurBound-343] in
+  [grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean][SchurBound] of grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where the
-  kernel is assumed bounded (derived here, `TauCeti.IsIdempotentKernel.norm_apply_le`) and the
-  relation is deduced from `New.IsBoundedMeasurable.integral_inner_translate`, a statement on
-  quotients `S \ G`. The autocorrelation argument above is the one of
-  `New.IsBoundedMeasurable.integral_inner_translate`: there too the autocorrelation is shown to be
-  reproduced by the kernel from the right, then from the left by its hermitian symmetry, and the
-  minimality of the kernel identifies it. The local adaptation runs the argument directly on `G`,
-  with the right reproduction obtained from the composition law of `TauCeti.rightRegularIntegral`
-  and the minimality step isolated as `TauCeti.IsIdempotentKernel.eq_div_mul_of_integral_mul_eq`.
+  kernel is assumed bounded (derived here, {name}`TauCeti.IsIdempotentKernel.norm_apply_le`) and
+  the relation is deduced from
+  [New.IsBoundedMeasurable.integral\_inner\_translate][SchurBound-262], a statement on quotients
+  $`S \backslash G`. The autocorrelation argument above is the one of
+  [New.IsBoundedMeasurable.integral\_inner\_translate][SchurBound-262]: there too the
+  autocorrelation is shown to be reproduced by the kernel from the right, then from the left by its
+  hermitian symmetry, and the minimality of the kernel identifies it. The local adaptation runs the
+  argument directly on $`G`, with the right reproduction obtained from the composition law of
+  {name}`TauCeti.rightRegularIntegral` and the minimality step isolated as
+  {name}`TauCeti.IsIdempotentKernel.eq_div_mul_of_integral_mul_eq`.
 * Adapted from TauCetiProject/TauCeti#50184 by righi.
+
+[SchurBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean
+[SchurBound-262]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L262
+[SchurBound-343]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L343
 -/
 
 public section

@@ -31,73 +31,90 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Relative property (T) for `(ℤ² ⋊ G, ℤ²)` and Burger's criterion
+# Relative property (T) for $`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` and Burger's criterion
 
-Let `G` be a group acting on `ℤ²` through an injective homomorphism `ι : G →* SL(2, ℤ)` and column
-multiplication `TauCeti.slTwoAction`. We prove *Burger's theorem*: the normal subgroup `ℤ²` inside
-`ℤ² ⋊ G` has relative property (T) whenever `G` is nonamenable (equivalently, lacks Følner sets).
-Conversely, when `G` has Følner sets, the semidirect product `ℤ² ⋊ ι.range` (which lives in
-`Type 0` and can be lifted into any universe `u`) is amenable and hence has Følner sets, so the
-restricted counting-measure regular representation
-(`Subgroup.not_relativePropertyT_of_hasFoelnerSets`) rules out relative property (T) in every
-Hilbert-space universe `u`. This yields the exact characterization for any group `G` admitting an
-injective homomorphism `ι : G →* SL(2, ℤ)` and in particular for subgroups `G ≤ SL(2, ℤ)`:
+Let $`G` be a group acting on $`\mathbb{Z}^2` through an injective homomorphism
+$`\iota : G \to \mathrm{SL}(2, \mathbb{Z})` and column multiplication {name}`TauCeti.slTwoAction`.
+We prove *Burger's theorem*: the normal subgroup $`\mathbb{Z}^2` inside $`\mathbb{Z}^2 \rtimes G`
+has relative property (T) whenever $`G` is nonamenable (equivalently, lacks Følner sets).
+Conversely, when $`G` has Følner sets, the semidirect product
+$`\mathbb{Z}^2 \rtimes \operatorname{range}(\iota)` (which lives in {lean}`Type 0` and can be lifted
+into any universe $`u`) is amenable and hence has Følner sets, so the restricted counting-measure
+regular representation ({name}`Subgroup.not_relativePropertyT_of_hasFoelnerSets`) rules out
+relative property (T) in every Hilbert-space universe $`u`. This yields the exact characterization
+for any group $`G` admitting an injective homomorphism $`\iota : G \to \mathrm{SL}(2, \mathbb{Z})`
+and in particular for subgroups $`G \le \mathrm{SL}(2, \mathbb{Z})`:
 
-`(ℤ² ⋊ G, ℤ²)` has relative property (T) in universe `u` if and only if `G` lacks Følner sets
-(equivalently, is not amenable when discrete).
+$`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` has relative property (T) in universe $`u` if and only if
+$`G` lacks Følner sets (equivalently, is not amenable when discrete).
 
-Specializing to `G = SL(2, ℤ)` (which contains a rank-two free subgroup by Sanov's theorem and is
-therefore nonamenable) gives the *Kazhdan–Margulis theorem* that `(ℤ² ⋊ SL(2, ℤ), ℤ²)` has
-relative property (T), hence `ℤ² ⋊ SL(2, ℤ)` fails the Haagerup property. Specializing to Sanov's
-free subgroup gives relative property (T) for `(ℤ² ⋊ F₂, ℤ²)`; specializing to a unipotent shear
-subgroup shows that `(ℤ² ⋊ ℤ, ℤ²)` does not have relative property (T).
+Specializing to $`G = \mathrm{SL}(2, \mathbb{Z})` (which contains a rank-two free subgroup by
+Sanov's theorem and is therefore nonamenable) gives the *Kazhdan–Margulis theorem* that
+$`(\mathbb{Z}^2 \rtimes \mathrm{SL}(2, \mathbb{Z}), \mathbb{Z}^2)` has relative property (T), hence
+$`\mathbb{Z}^2 \rtimes \mathrm{SL}(2, \mathbb{Z})` fails the Haagerup property. Specializing to
+Sanov's free subgroup gives relative property (T) for $`(\mathbb{Z}^2 \rtimes F_2, \mathbb{Z}^2)`;
+specializing to a unipotent shear subgroup shows that
+$`(\mathbb{Z}^2 \rtimes \mathbb{Z}, \mathbb{Z}^2)` does not have relative property (T).
 
 ## Proof outline
 
-Suppose `ρ` is a unitary representation of `ℤ² ⋊ G` on a complex Hilbert space `H` with almost
-invariant unit vectors, and assume for contradiction that `ρ` has no nonzero `ℤ²`-invariant vector.
-Let `P` be the spectral projection-valued measure of `ρ|_{ℤ²}` on the compact Pontryagin dual
-`𝕋² = PontryaginDual (Multiplicative (Fin 2 → ℤ))` (`ContRepresentation.spectralPVM`).
+Suppose $`\rho` is a unitary representation of $`\mathbb{Z}^2 \rtimes G` on a complex Hilbert space
+$`H` with almost invariant unit vectors, and assume for contradiction that $`\rho` has no nonzero
+$`\mathbb{Z}^2`-invariant vector. Let $`P` be the spectral projection-valued measure of
+$`\rho|_{\mathbb{Z}^2}` on the compact Pontryagin dual
+$`\mathbb{T}^2` = {lean}`PontryaginDual (Multiplicative (Fin 2 → ℤ))`
+({name}`ContRepresentation.spectralPVM`).
 
-1. Since `P({1})` projects onto the `ℤ²`-invariant vectors, `P.diag ξ {1} = 0` for every `ξ : H`,
-   and `P.diag ξ` is a probability measure on `𝕋²` whenever `‖ξ‖ = 1`.
-2. Identifying each circle factor with `[-1/2, 1/2)` via `AddCircle.measurableEquivIco`, every
-   character `χ ∈ 𝕋²` has Borel coordinates `σ(χ) ∈ [-1/2, 1/2)²` with `σ(χ) = 0 ↔ χ = 1`.
-   Map `v ∈ ℝ² \ {0}` to `OnePoint ℝ` by the symplectic projection `v ↦ [-v 1 : v 0]` (sending
-   `v 0 = 0` to `∞` and `v 0 ≠ 0` to `-v 1 / v 0`). Because `J (g⁻¹)ᵀ = g J` for
-   `J = !![0, -1; 1, 0]` and every `g ∈ SL(2, ℝ)`, whenever `σ(χ) ≠ 0` is small enough that
-   `(ι g⁻¹)ᵀ σ(χ)` stays in `(-1/2, 1/2)²`, the dual torus action of `ι g⁻¹` intertwines the
-   symplectic projection with the Möbius action of `sl2zToPSL2R (ι g)` on `OnePoint ℝ`.
-3. Along the net of `(K, n)`-almost invariant unit vectors `ξ_(K, n)`, the spectral displacement
-   identity concentrates `P.diag (ξ_(K, n))` arbitrarily close to `{1}` while assigning zero mass
-   to `{1}`, and equivariance of `P.diag` under `ρ (inr g⁻¹)` shows that the pushed-forward
-   probability measures on `OnePoint ℝ` are asymptotically `G`-invariant.
-4. By Prokhorov compactness of `ProbabilityMeasure (OnePoint ℝ)`, a weak-\* cluster point of these
-   pushforwards is a `G`-invariant Borel probability measure on `OnePoint ℝ`. Furstenberg's
-   projective-line concentration lemma (`TauCeti.hasFoelnerSets_of_injective_sl2z_of_map_smul_eq`)
-   then forces `G` to have Følner sets, a contradiction.
+1. Since $`P(\{1\})` projects onto the $`\mathbb{Z}^2`-invariant vectors,
+   $`P.\operatorname{diag}(\xi)(\{1\}) = 0` for every $`\xi \in H`, and
+   $`P.\operatorname{diag}(\xi)` is a probability measure on $`\mathbb{T}^2` whenever
+   $`\|\xi\| = 1`.
+2. Identifying each circle factor with $`[-1/2, 1/2)` via {name}`AddCircle.measurableEquivIco`,
+   every character $`\chi \in \mathbb{T}^2` has Borel coordinates
+   $`\sigma(\chi) \in [-1/2, 1/2)^2` with $`\sigma(\chi) = 0 \iff \chi = 1`. Map
+   $`v \in \mathbb{R}^2 \setminus \{0\}` to {lean}`OnePoint ℝ` by the symplectic projection
+   $`v \mapsto [-v_1 : v_0]` (sending $`v_0 = 0` to $`\infty` and $`v_0 \ne 0` to $`-v_1 / v_0`).
+   Because $`J (g^{-1})^{\mathsf{T}} = g J` for $`J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`
+   and every $`g \in \mathrm{SL}(2, \mathbb{R})`, whenever $`\sigma(\chi) \ne 0` is small enough
+   that $`\iota(g^{-1})^{\mathsf{T}} \sigma(\chi)` stays in $`(-1/2, 1/2)^2`, the dual torus action
+   of $`\iota(g^{-1})` intertwines the symplectic projection with the Möbius action on
+   {lean}`OnePoint ℝ` of the image of $`\iota(g)` under {name}`sl2zToPSL2R`.
+3. Along the net of $`(K, n)`-almost invariant unit vectors $`\xi_{(K, n)}`, the spectral
+   displacement identity concentrates $`P.\operatorname{diag}(\xi_{(K, n)})` arbitrarily close to
+   $`\{1\}` while assigning zero mass to $`\{1\}`, and equivariance of
+   {name}`TauCeti.ProjValMeasure.diag` under $`\rho(\operatorname{inr}(g^{-1}))` shows that the
+   pushed-forward probability measures on {lean}`OnePoint ℝ` are asymptotically $`G`-invariant.
+4. By Prokhorov compactness of the space {name}`MeasureTheory.ProbabilityMeasure` of Borel
+   probability measures on {lean}`OnePoint ℝ`, a weak-\* cluster point of these pushforwards is a
+   $`G`-invariant Borel probability measure on {lean}`OnePoint ℝ`. Furstenberg's projective-line
+   concentration lemma
+   ({name}`TauCeti.hasFoelnerSets_of_injective_sl2z_of_map_smul_eq`)
+   then forces $`G` to have Følner sets, a contradiction.
 
 ## Main results
 
-* `TauCeti.relativePropertyT_inl_of_injective_of_not_hasFoelnerSets`,
-  `TauCeti.not_relativePropertyT_inl_of_injective_of_hasFoelnerSets`,
-  `TauCeti.relativePropertyT_inl_iff_not_hasFoelnerSets_of_injective`,
-  `TauCeti.relativePropertyT_inl_of_injective_of_not_amenable`, and
-  `TauCeti.relativePropertyT_inl_iff_not_amenable_of_injective`: Burger's theorem (sufficiency,
-  necessity, and exact characterizations) for any group admitting an injective homomorphism into
-  `SL(2, ℤ)` in arbitrary group and Hilbert-space universes.
-* `Subgroup.relativePropertyT_inl_of_not_hasFoelnerSets`,
-  `Subgroup.relativePropertyT_inl_iff_not_hasFoelnerSets`,
-  `Subgroup.relativePropertyT_inl_of_not_amenable`, and
-  `Subgroup.relativePropertyT_inl_iff_not_amenable`: Burger's theorem and the exact Følner-set and
-  amenability characterizations for subgroups `G ≤ SL(2, ℤ)`.
-* `TauCeti.relativePropertyT_inl_slTwo`: the Kazhdan–Margulis theorem for `(ℤ² ⋊ SL(2, ℤ), ℤ²)`.
-* `TauCeti.not_hasHaagerupProperty_semidirectProduct_of_not_amenable` and
-  `TauCeti.not_hasHaagerupProperty_semidirectProduct_slTwo`: failure of the Haagerup property for
-  `ℤ² ⋊ G` (for nonamenable `G ≤ SL(2, ℤ)`) and `ℤ² ⋊ SL(2, ℤ)`.
-* `TauCeti.relativePropertyT_inl_freeGroup` and
-  `TauCeti.not_relativePropertyT_inl_range_transvectionHom`: relative property (T) for
-  `(ℤ² ⋊ F₂, ℤ²)` via Sanov's embedding, and failure of relative property (T) for unipotent shear
+* {forward}`TauCeti.relativePropertyT_inl_of_injective_of_not_hasFoelnerSets`,
+  {forward}`TauCeti.not_relativePropertyT_inl_of_injective_of_hasFoelnerSets`,
+  {forward}`TauCeti.relativePropertyT_inl_iff_not_hasFoelnerSets_of_injective`,
+  {forward}`TauCeti.relativePropertyT_inl_of_injective_of_not_amenable`, and
+  {forward}`TauCeti.relativePropertyT_inl_iff_not_amenable_of_injective`: Burger's theorem
+  (sufficiency, necessity, and exact characterizations) for any group admitting an injective
+  homomorphism into $`\mathrm{SL}(2, \mathbb{Z})` in arbitrary group and Hilbert-space universes.
+* {forward}`Subgroup.relativePropertyT_inl_of_not_hasFoelnerSets`,
+  {forward}`Subgroup.relativePropertyT_inl_iff_not_hasFoelnerSets`,
+  {forward}`Subgroup.relativePropertyT_inl_of_not_amenable`, and
+  {forward}`Subgroup.relativePropertyT_inl_iff_not_amenable`: Burger's theorem and the exact
+  Følner-set and amenability characterizations for subgroups $`G \le \mathrm{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.relativePropertyT_inl_slTwo`: the Kazhdan–Margulis theorem for
+  $`(\mathbb{Z}^2 \rtimes \mathrm{SL}(2, \mathbb{Z}), \mathbb{Z}^2)`.
+* {forward}`TauCeti.not_hasHaagerupProperty_semidirectProduct_of_not_amenable` and
+  {forward}`TauCeti.not_hasHaagerupProperty_semidirectProduct_slTwo`: failure of the Haagerup
+  property for $`\mathbb{Z}^2 \rtimes G` (for nonamenable $`G \le \mathrm{SL}(2, \mathbb{Z})`) and
+  $`\mathbb{Z}^2 \rtimes \mathrm{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.relativePropertyT_inl_freeGroup` and
+  {forward}`TauCeti.not_relativePropertyT_inl_range_transvectionHom`: relative property (T) for
+  $`(\mathbb{Z}^2 \rtimes F_2, \mathbb{Z}^2)` via Sanov's embedding, and failure of relative
+  property (T) for unipotent shear subgroups.
   subgroups.
 
 ## References
@@ -106,8 +123,8 @@ Let `P` be the spectral projection-valued measure of `ρ|_{ℤ²}` on the compac
   subgroups*, Funct. Anal. Appl. 1 (1967), 63–65.
 * G. A. Margulis, _Explicit constructions of expanders_, Problemy Peredači Informacii 9 (1973),
   71–80.
-* M. Burger, _Kazhdan constants for `SL(3, ℤ)`_, J. Reine Angew. Math. 413 (1991), 36–67,
-  Proposition 3.
+* M. Burger, _Kazhdan constants for $`\mathrm{SL}(3, \mathbb{Z})`_, J. Reine Angew. Math. 413
+  (1991), 36–67, Proposition 3.
 * B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press,
   2008, §4.2.
 * C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Example 14.2.8.

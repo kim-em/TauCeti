@@ -18,59 +18,66 @@ set_option doc.verso true
 /-!
 # Radon probabilities on compact Hausdorff spaces
 
-A Radon probability on a topological space `X` with its Borel σ-algebra is a probability measure
-that is regular (`MeasureTheory.Measure.Regular`: finite on compact sets, outer regular, and inner
-regular by compact sets on open sets). `TauCeti.RadonProbability X` carries the topology induced
-from Mathlib's `ProbabilityMeasure X`, the weak topology of integration against bounded continuous
-functions.
+A Radon probability on a topological space $`X` with its Borel σ-algebra is a probability measure
+that is regular ({name}`MeasureTheory.Measure.Regular`: finite on compact sets, outer regular, and
+inner regular by compact sets on open sets). {forward}`TauCeti.RadonProbability` of $`X` carries
+the topology induced from Mathlib's {name}`MeasureTheory.ProbabilityMeasure` of $`X`, the weak
+topology of integration against bounded continuous functions.
 
 On a compact Hausdorff space, Mathlib's Riesz–Markov–Kakutani theorem
-(`RealRMK.integral_rieszMeasure`, `Measure.ext_of_integral_eq_on_compactlySupported`) identifies
-the Radon probabilities with the linear functionals `L` on `C(X, ℝ)` that are nonnegative on
-nonnegative functions and satisfy `L 1 = 1` (`RadonProbability.equivFunctional`). Convergence is
-convergence of the integrals of every continuous function
-(`RadonProbability.tendsto_iff_forall_integral_tendsto`), so integration against continuous
-functions embeds `RadonProbability X` into the product `C(X, ℝ) → ℝ`. Every Borel probability `ν`
-has a Radon regularization with the same integrals of continuous functions
-(`RadonProbability.regularize`), and regularization is a continuous surjection from Mathlib's
-compact space `ProbabilityMeasure X` (Prokhorov); hence `RadonProbability X` is compact (weak-\*
-compactness).
+({name}`RealRMK.integral_rieszMeasure`,
+{name}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`)
+identifies the Radon probabilities with the linear functionals $`L` on $`C(X, \mathbb{R})` that
+are nonnegative on nonnegative functions and satisfy $`L(1) = 1`
+({forward}`TauCeti.RadonProbability.equivFunctional`). Convergence is convergence of the
+integrals of every continuous function
+({forward}`TauCeti.RadonProbability.tendsto_iff_forall_integral_tendsto`), so integration
+against continuous functions embeds {forward}`TauCeti.RadonProbability` of $`X` into the product
+$`C(X, \mathbb{R}) \to \mathbb{R}`. Every Borel probability $`\nu` has a Radon regularization
+with the same integrals of continuous functions ({forward}`TauCeti.RadonProbability.regularize`),
+and regularization is a continuous surjection from Mathlib's compact space
+{name}`MeasureTheory.ProbabilityMeasure` of $`X` (Prokhorov); hence
+{forward}`TauCeti.RadonProbability` of $`X` is compact (weak-\* compactness).
 
-Pushforward along a continuous map `f : X → Y` of compact Hausdorff spaces is defined through the
-functional `h ↦ ∫ h ∘ f dμ`; its measure is the pushforward measure
-(`RadonProbability.toMeasure_map`), and it is continuous (`RadonProbability.continuous_map`).
-Dirac masses on a `T1` space are Radon, and `x ↦ δ_x` is continuous
-(`RadonProbability.continuous_dirac`) with `f_* δ_x = δ_(f x)`. On a σ-compact pseudometrizable
-space every Borel probability is Radon (`RadonProbability.homeomorphProbabilityMeasure`).
-Invariance under a continuous map is a closed condition, so the Radon probabilities invariant
-under a family of continuous maps `m • ·` (`[SMul M X] [ContinuousConstSMul M X]`) form a compact
-set (`RadonProbability.isCompact_setOf_forall_map_smul_eq`).
+Pushforward along a continuous map $`f : X \to Y` of compact Hausdorff spaces is defined through
+the functional $`h \mapsto \int h \circ f \, d\mu`; its measure is the pushforward measure
+({forward}`TauCeti.RadonProbability.toMeasure_map`), and it is continuous
+({forward}`TauCeti.RadonProbability.continuous_map`). Dirac masses on a $`T_1` space
+({name}`T1Space`) are Radon, and $`x \mapsto \delta_x` is continuous
+({forward}`TauCeti.RadonProbability.continuous_dirac`) with $`f_* \delta_x = \delta_{f(x)}`. On
+a σ-compact pseudometrizable space every Borel probability is Radon
+({forward}`TauCeti.RadonProbability.homeomorphProbabilityMeasure`). Invariance under a continuous
+map is a closed condition, so the Radon probabilities invariant under a family of continuous maps
+$`x \mapsto m \cdot x` (given instances {name}`SMul` and {name}`ContinuousConstSMul` of $`M` on
+$`X`) form a compact set ({forward}`TauCeti.RadonProbability.isCompact_setOf_forall_map_smul_eq`).
 
 ## Main definitions
 
-* `TauCeti.RadonProbability X`: the regular Borel probability measures on `X`.
-* `TauCeti.RadonProbability.ofFunctional`: the Radon probability of a normalized positive linear
-  functional on `C(X, ℝ)`.
-* `TauCeti.RadonProbability.equivFunctional`: Radon probabilities are the normalized positive
-  linear functionals on `C(X, ℝ)`.
-* `TauCeti.RadonProbability.regularize`: the Radon probability with the same integrals of
+* {forward}`TauCeti.RadonProbability` of $`X`: the regular Borel probability measures on $`X`.
+* {forward}`TauCeti.RadonProbability.ofFunctional`: the Radon probability of a normalized positive
+  linear functional on $`C(X, \mathbb{R})`.
+* {forward}`TauCeti.RadonProbability.equivFunctional`: Radon probabilities are the normalized
+  positive linear functionals on $`C(X, \mathbb{R})`.
+* {forward}`TauCeti.RadonProbability.regularize`: the Radon probability with the same integrals of
   continuous functions as a Borel probability.
-* `TauCeti.RadonProbability.map`, `TauCeti.RadonProbability.dirac`: pushforward and Dirac
-  masses.
+* {forward}`TauCeti.RadonProbability.map`, {forward}`TauCeti.RadonProbability.dirac`: pushforward
+  and Dirac masses.
 
 ## Main results
 
-* `TauCeti.RadonProbability.ext_of_integral_eq_on_continuousMap`: Radon probabilities with the
-  same integrals of continuous functions are equal.
-* `TauCeti.RadonProbability.tendsto_iff_forall_integral_tendsto`: the topology is the weak-\*
-  topology.
-* `TauCeti.RadonProbability.instCompactSpace`: compactness.
-* `TauCeti.RadonProbability.continuous_map`, `TauCeti.RadonProbability.continuous_dirac`,
-  `TauCeti.RadonProbability.map_dirac`.
-* `TauCeti.RadonProbability.homeomorphProbabilityMeasure`: on a σ-compact pseudometrizable
-  space the Radon probabilities are all Borel probabilities.
-* `TauCeti.RadonProbability.isCompact_setOf_forall_map_smul_eq`: the Radon probabilities
-  invariant under a family of continuous maps `m • ·` form a compact set.
+* {forward}`TauCeti.RadonProbability.ext_of_integral_eq_on_continuousMap`: Radon probabilities
+  with the same integrals of continuous functions are equal.
+* {forward}`TauCeti.RadonProbability.tendsto_iff_forall_integral_tendsto`: the topology is the
+  weak-\* topology.
+* {forward}`TauCeti.RadonProbability.instCompactSpace`: compactness.
+* {forward}`TauCeti.RadonProbability.continuous_map`,
+  {forward}`TauCeti.RadonProbability.continuous_dirac`,
+  {forward}`TauCeti.RadonProbability.map_dirac`.
+* {forward}`TauCeti.RadonProbability.homeomorphProbabilityMeasure`: on a σ-compact
+  pseudometrizable space the Radon probabilities are all Borel probabilities.
+* {forward}`TauCeti.RadonProbability.isCompact_setOf_forall_map_smul_eq`: the Radon
+  probabilities invariant under a family of continuous maps $`x \mapsto m \cdot x` form a compact
+  set.
 -/
 
 public section

@@ -15,60 +15,66 @@ set_option doc.verso true
 /-!
 # The basic sequence of automorphisms of a non-orientable quadratic equation
 
-For pairwise distinct variables `xᵢ`, `yᵢ` (`i = 1, …, n`), `zⱼ` (`j = 1, …, m`), `uₖ`
-(`k = 1, …, r`) and coefficients `cⱼ`, the basic sequence of the word
-`S₁ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ] ∏ₖ uₖ²` (`basicMixedWordSeq`) is the orientable basic sequence of
-`S₀ = ∏ⱼ zⱼ⁻¹ cⱼ zⱼ ∏ᵢ [xᵢ, yᵢ]` (`TauCeti.GroupAlgGeom.Lift.basicWordSeq`), followed, if there
-is a square and `S₀` has an atom, by the automorphism linking the last atom of `S₀` with the first
-square (`basicCommSq` if there is a commutator, `basicLinkSq` if there is none), and, if there are
-at least two squares, by the two automorphisms `basicSqMul` and `basicSqConj` of the first two
-squares.
+For pairwise distinct variables $`x_i`, $`y_i` ($`i = 1, \ldots, n`), $`z_j` ($`j = 1, \ldots, m`),
+$`u_k` ($`k = 1, \ldots, r`) and coefficients $`c_j`, the basic sequence of the word
+$`S_1 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i] \prod_k u_k^2`
+({forward}`TauCeti.GroupAlgGeom.Lift.basicMixedWordSeq`) is the orientable basic sequence of
+$`S_0 = \prod_j z_j^{-1} c_j z_j \prod_i [x_i, y_i]`
+({name}`TauCeti.GroupAlgGeom.Lift.basicWordSeq`), followed, if there is a square and $`S_0` has an
+atom, by the automorphism linking the last atom of $`S_0` with the first square
+({name}`TauCeti.GroupAlgGeom.Lift.basicCommSq` if there is a commutator,
+{name}`TauCeti.GroupAlgGeom.Lift.basicLinkSq` if there is none), and, if there are at least two
+squares, by the two automorphisms {name}`TauCeti.GroupAlgGeom.Lift.basicSqMul` and
+{name}`TauCeti.GroupAlgGeom.Lift.basicSqConj` of the first two squares.
 
 \[IFT\], §7.5, presents both mixed forms, with one square (113) and with two squares (114), and
-constructs the basic sequence `Γ = (γ₁, …, γ_K)` for (114) only. For two squares `basicMixedWordSeq`
-is that sequence, with `K = m + 2` when `n = 0` and `K = m + 4n + 2` when `n ≥ 1`. For one square
-it is an extension of \[IFT\]: the same construction without the automorphisms of two squares. It
-has `K = m + 4n` terms, ends with the linking automorphism when `S₀` has an atom, and is empty for
-`S₁ = u₁²`.
+constructs the basic sequence $`\Gamma = (\gamma_1, \ldots, \gamma_K)` for (114) only. For two
+squares {forward}`TauCeti.GroupAlgGeom.Lift.basicMixedWordSeq` is that sequence, with $`K = m + 2`
+when $`n = 0` and $`K = m + 4n + 2` when $`n \geq 1`. For one square it is an extension of \[IFT\]:
+the same construction without the automorphisms of two squares. It has $`K = m + 4n` terms, ends
+with the linking automorphism when $`S_0` has an atom, and is empty for $`S_1 = u_1^2`.
 
-For a non-orientable standard quadratic equation `S = 1`, `mixedBasicSeq S` is the basic sequence
-of its mixed form (`TauCeti.GroupAlgGeom.Quadratic.Standard.mixedWord`). Its automorphisms fix the
-coefficients and the left side of the mixed form, and so do the products `φ_{j,p}` of their powers
-(`TauCeti.GroupAlgGeom.Lift.phi`) and their inverses. Hence composing a solution of the mixed form
-with any of them gives a solution of the mixed form. They act on the solutions of `S = 1` itself
-after conjugation by a change of coordinates: an elementary `G`-automorphism `f` of `G[X]` carries
-the left side of the mixed form to the left side of `S`
-(`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`), so the
-conjugates `f γ f⁻¹` fix the left side of `S` (`conj_apply_toWord_of_mem_mixedBasicSeq`,
-`conj_phi_mixedBasicSeq_toWord`), and the coefficients when `f` fixes them.
+For a non-orientable standard quadratic equation $`S = 1`,
+{forward_lean (ns := TauCeti.GroupAlgGeom.Lift)}`mixedBasicSeq S` is the basic sequence of its mixed
+form ({name}`TauCeti.GroupAlgGeom.Quadratic.Standard.mixedWord`). Its automorphisms fix the
+coefficients and the left side of the mixed form, and so do the products $`\varphi_{j,p}` of their
+powers ({name}`TauCeti.GroupAlgGeom.Lift.phi`) and their inverses. Hence composing a solution of the
+mixed form with any of them gives a solution of the mixed form. They act on the solutions of
+$`S = 1` itself after conjugation by a change of coordinates: an elementary $`G`-automorphism $`f`
+of $`G[X]` carries the left side of the mixed form to the left side of $`S`
+({name}`TauCeti.GroupAlgGeom.Quadratic.Standard.exists_mem_elementaryAut_apply_mixedWord`), so the
+conjugates $`f \gamma f^{-1}` fix the left side of $`S`
+({forward}`TauCeti.GroupAlgGeom.Lift.conj_apply_toWord_of_mem_mixedBasicSeq`,
+{forward}`TauCeti.GroupAlgGeom.Lift.conj_phi_mixedBasicSeq_toWord`), and the coefficients when $`f`
+fixes them.
 
 ## Main definitions
 
-* `TauCeti.GroupAlgGeom.Lift.basicMixedWordSeq`: the basic sequence of the word `S₁`.
-* `TauCeti.GroupAlgGeom.Lift.mixedBasicSeq`: the basic sequence of the mixed form of a
+* {forward}`TauCeti.GroupAlgGeom.Lift.basicMixedWordSeq`: the basic sequence of the word $`S_1`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.mixedBasicSeq`: the basic sequence of the mixed form of a
   non-orientable standard quadratic equation.
 
 ## Main results
 
-* `TauCeti.GroupAlgGeom.Lift.mem_basicMixedWordSeq_iff`: the members of the basic sequence.
-* `TauCeti.GroupAlgGeom.Lift.length_basicMixedWordSeq`: the length of the basic sequence.
-* `TauCeti.GroupAlgGeom.Lift.apply_basicMixedWord_of_mem_basicMixedWordSeq`: its automorphisms
-  fix `S₁`.
-* `TauCeti.GroupAlgGeom.Lift.apply_inr_of_of_mem_basicMixedWordSeq_of_ne`: they fix the variables
-  outside the families `x`, `y`, `z` and `u`.
-* `TauCeti.GroupAlgGeom.Lift.phi_basicMixedWordSeq_basicMixedWord`,
-  `TauCeti.GroupAlgGeom.Lift.phi_basicMixedWordSeq_symm_basicMixedWord`: the products `φ_{j,p}` of
-  the basic sequence of `S₁` and their inverses fix `S₁`.
-* `TauCeti.GroupAlgGeom.Lift.apply_mixedWord_of_mem_mixedBasicSeq`,
-  `TauCeti.GroupAlgGeom.Lift.phi_mixedBasicSeq_mixedWord`,
-  `TauCeti.GroupAlgGeom.Lift.phi_mixedBasicSeq_symm_mixedWord`: the basic sequence of a
-  non-orientable equation, the products `φ_{j,p}` and their inverses fix the left side of its mixed
-  form.
-* `TauCeti.GroupAlgGeom.Lift.conj_phi_mixedBasicSeq_toWord`: conjugated by an automorphism `f`
-  carrying the left side of the mixed form to that of `S`, the products `φ_{j,p}` fix the left side
-  of `S`.
-* `TauCeti.GroupAlgGeom.Lift.length_mixedBasicSeq`: `K = m + 2N - 2` for genus `N`, that is
-  `m + 4n + 2` for `2n + 2` squares and `m + 4n` for `2n + 1` squares.
+* {forward}`TauCeti.GroupAlgGeom.Lift.mem_basicMixedWordSeq_iff`: the members of the basic sequence.
+* {forward}`TauCeti.GroupAlgGeom.Lift.length_basicMixedWordSeq`: the length of the basic sequence.
+* {forward}`TauCeti.GroupAlgGeom.Lift.apply_basicMixedWord_of_mem_basicMixedWordSeq`: its
+  automorphisms fix $`S_1`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.apply_inr_of_of_mem_basicMixedWordSeq_of_ne`: they fix the
+  variables outside the families $`x`, $`y`, $`z` and $`u`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.phi_basicMixedWordSeq_basicMixedWord`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.phi_basicMixedWordSeq_symm_basicMixedWord`: the products
+  $`\varphi_{j,p}` of the basic sequence of $`S_1` and their inverses fix $`S_1`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.apply_mixedWord_of_mem_mixedBasicSeq`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.phi_mixedBasicSeq_mixedWord`,
+  {forward}`TauCeti.GroupAlgGeom.Lift.phi_mixedBasicSeq_symm_mixedWord`: the basic sequence of a
+  non-orientable equation, the products $`\varphi_{j,p}` and their inverses fix the left side of its
+  mixed form.
+* {forward}`TauCeti.GroupAlgGeom.Lift.conj_phi_mixedBasicSeq_toWord`: conjugated by an automorphism
+  $`f` carrying the left side of the mixed form to that of $`S`, the products $`\varphi_{j,p}` fix
+  the left side of $`S`.
+* {forward}`TauCeti.GroupAlgGeom.Lift.length_mixedBasicSeq`: $`K = m + 2N - 2` for genus $`N`, that
+  is $`m + 4n + 2` for $`2n + 2` squares and $`m + 4n` for $`2n + 1` squares.
 
 ## References
 
