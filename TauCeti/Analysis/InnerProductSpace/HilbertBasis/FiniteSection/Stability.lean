@@ -16,38 +16,41 @@ set_option doc.verso true
 /-!
 # Stability of the finite-section method
 
-Let `T` be a bounded operator on a Hilbert space with a Hilbert basis `b` indexed by `ℕ`, and let
-`Aₙ = T.finiteSection b n` be its compression to the first `n + 1` coordinates. The finite-section
-method approximates the solution of `T x = y` by the solutions `xₙ` of the finite linear systems
-`Aₙ xₙ = Pₙ y`, where `Pₙ` keeps the first `n + 1` coordinates. The method applies when the
-sequence `Aₙ` is _stable_ in the sense of `TauCeti.IsStableSequence`.
+Let $`T` be a bounded operator on a Hilbert space with a Hilbert basis $`b` indexed by {lean}`ℕ`,
+and let $`A_n` be its compression to the first $`n + 1` coordinates (the finite section
+{name}`ContinuousLinearMap.finiteSection` of $`T` along $`b` at $`n`). The finite-section method
+approximates the solution of $`T x = y` by the solutions $`x_n` of the finite linear systems
+$`A_n x_n = P_n y`, where $`P_n` keeps the first $`n + 1` coordinates. The method applies when the
+sequence $`A_n` is _stable_ in the sense of {name}`TauCeti.IsStableSequence`.
 
 This file proves the basic theory of this situation.
 
-* Uniform lower bounds of the finite sections pass to `T`, and so do those of the adjoint
-  sections. Hence stability of the finite sections forces `T` to be invertible, with
-  `‖T⁻¹‖` bounded by any eventual bound for `‖Aₙ⁻¹‖`.
-* When `‖Aₙ⁻¹‖ ≤ M`, the zero-extended solutions `xₙ` approximate the solution `x` of `T x = y`
-  quasi-optimally: `‖xₙ - x‖ ≤ (1 + M ‖T‖) ‖x - Pₙ x‖`. Their convergence under stability is
-  `ContinuousLinearMap.tendsto_finiteInverseExtension`, in
-  `TauCeti.Analysis.InnerProductSpace.HilbertBasis.FiniteSection.Inverse`.
-* Invertibility of `T` alone does not give stability: the unitary exchanging the basis vectors
-  `b (2k)` and `b (2k + 1)` has singular finite sections of every odd size.
+* Uniform lower bounds of the finite sections pass to $`T`, and so do those of the adjoint
+  sections. Hence stability of the finite sections forces $`T` to be invertible, with
+  $`\|T^{-1}\|` bounded by any eventual bound for $`\|A_n^{-1}\|`.
+* When $`\|A_n^{-1}\| \le M`, the zero-extended solutions $`x_n` approximate the solution $`x` of
+  $`T x = y` quasi-optimally: $`\|x_n - x\| \le (1 + M \|T\|) \|x - P_n x\|`. Their convergence
+  under stability is tendsto\_finiteInverseExtension, in
+  {module -checked}`TauCeti.Analysis.InnerProductSpace.HilbertBasis.FiniteSection.Inverse`.
+* Invertibility of $`T` alone does not give stability: the unitary exchanging the basis vectors
+  $`b(2k)` and $`b(2k + 1)` has singular finite sections of every odd size.
 
-Since `‖Aₙ‖ ≤ ‖T‖`, stability also bounds the condition numbers of the finite sections uniformly,
-by `TauCeti.IsStableSequence.exists_conditionNumber_le`.
+Since $`\|A_n\| \le \|T\|`, stability also bounds the condition numbers of the finite sections
+uniformly, by {name}`TauCeti.IsStableSequence.exists_conditionNumber_le`.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_le_mul_norm_apply_of_finiteSection`: an eventual uniform lower bound
-  for the finite sections is a lower bound for `T`.
-* `ContinuousLinearMap.isUnit_and_norm_ringInverse_le_of_finiteSection`: eventually invertible
-  finite sections with `‖Aₙ⁻¹‖ ≤ M` make `T` invertible with `‖T⁻¹‖ ≤ M`.
-* `ContinuousLinearMap.isUnit_of_isStableSequence_finiteSection`: stable finite sections make `T`
-  invertible.
-* `ContinuousLinearMap.norm_finiteSection_solution_sub_le`: the quasi-optimal error estimate.
-* `HilbertBasis.exists_mem_unitary_not_isStableSequence_finiteSection`: a unitary operator whose
-  finite sections are not stable.
+* {forward}`ContinuousLinearMap.norm_le_mul_norm_apply_of_finiteSection`: an eventual uniform
+  lower bound for the finite sections is a lower bound for $`T`.
+* {forward}`ContinuousLinearMap.isUnit_and_norm_ringInverse_le_of_finiteSection`: eventually
+  invertible finite sections with $`\|A_n^{-1}\| \le M` make $`T` invertible with
+  $`\|T^{-1}\| \le M`.
+* {forward}`ContinuousLinearMap.isUnit_of_isStableSequence_finiteSection`: stable finite sections
+  make $`T` invertible.
+* {forward}`ContinuousLinearMap.norm_finiteSection_solution_sub_le`: the quasi-optimal error
+  estimate.
+* {forward}`HilbertBasis.exists_mem_unitary_not_isStableSequence_finiteSection`: a unitary
+  operator whose finite sections are not stable.
 
 ## References
 

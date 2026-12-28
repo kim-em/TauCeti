@@ -16,33 +16,37 @@ set_option doc.verso true
 /-!
 # Unitary and adjoint invariance of traces
 
-Unitary invariance for traces `τ : B → ℝ≥0∞` (`TauCeti.IsTrace`) on a C⋆-algebra `B`:
-`τ(uxu⋆) = τ(x)` for `x ∈ B₊` and every unitary, or more generally every isometry, `u` of the
-forced unitization `B^† = Unitization ℂ B`. The product `uxu⋆` lies in `B`, which is an ideal of
-`B^†`; it is `z⋆z` for `z = x^{1/2}u⋆ ∈ B`, while `zz⋆ = x^{1/2}u⋆ux^{1/2} = x`, so the trace
-identity gives `τ(uxu⋆) = τ(x)`.
+Unitary invariance for traces $`\tau : B \to [0, \infty]` ({name}`TauCeti.IsTrace`) on a
+C⋆-algebra $`B`: $`\tau(uxu^\star) = \tau(x)` for $`x \in B_+` and every unitary, or more
+generally every isometry, $`u` of the forced unitization
+$`B^\dagger = \operatorname{Unitization}(\mathbb{C}, B)`. The product $`uxu^\star` lies in $`B`,
+which is an ideal of $`B^\dagger`; it is $`z^\star z` for $`z = x^{1/2}u^\star \in B`,
+while $`zz^\star = x^{1/2}u^\star u x^{1/2} = x`, so the trace identity
+gives $`\tau(uxu^\star) = \tau(x)`.
 
-The element `uxu⋆` of `B` is `Unitization.conjStar u x`, from
-`TauCeti.Algebra.Algebra.Unitization`.
+The element $`uxu^\star` of $`B` is {name}`Unitization.conjStar` of $`u` and $`x`, from
+{module}`TauCeti.Algebra.Algebra.Unitization`.
 
-Adjoint invariance: `τ(f(x⋆x)) = τ(f(xx⋆))` for every `x ∈ B` and every real function `f`
-nonnegative on the quasispectrum of `x⋆x` (Dixmier 1963, Lemme 3, p. 226). For continuous `f`
-with `f(0) = 0`, write `f = h²` with `h = √f`; then `f(x⋆x) = y⋆y` and `f(xx⋆) = yy⋆` for some
-`y ∈ B` (`TauCeti.exists_star_mul_self_eq_and_mul_star_self_eq`), and the trace identity applies.
-Otherwise both sides are the trace of `0`. Taking `f(t) = t^{p/2}` in
-`TauCeti.map_cfcₙ_star_mul_self_of_map_star_mul_self` gives adjoint invariance of
+Adjoint invariance: $`\tau(f(x^\star x)) = \tau(f(xx^\star))` for every $`x \in B` and every
+real function $`f` nonnegative on the quasispectrum of $`x^\star x` (Dixmier 1963, Lemme 3,
+p. 226). For continuous $`f` with $`f(0) = 0`, write $`f = h^2` with $`h = \sqrt{f}`; then
+$`f(x^\star x) = y^\star y` and $`f(xx^\star) = yy^\star` for some $`y \in B`
+({name}`TauCeti.exists_star_mul_self_eq_and_mul_star_self_eq`), and the trace identity applies.
+Otherwise both sides are the trace of $`0`. Taking $`f(t) = t^{p/2}` in
+{forward}`TauCeti.map_cfcₙ_star_mul_self_of_map_star_mul_self` gives adjoint invariance of
 absolute moments
-(`TauCeti.map_abs_star_nnrpow_of_map_star_mul_self`), hence of the trace gauge
+({forward}`TauCeti.map_abs_star_nnrpow_of_map_star_mul_self`), hence of the trace gauge
 and its finite locus.
 
 ## Main results
 
-* `TauCeti.IsTrace.map_conjStar`: invariance under conjugation by isometries `u⋆u = 1` of `B^†`.
-* `TauCeti.IsTrace.map_conjStar_of_mem_unitary`: unitary invariance.
-* `TauCeti.map_cfcₙ_star_mul_self_of_map_star_mul_self`: adjoint invariance,
-  `τ(f(x⋆x)) = τ(f(xx⋆))`.
-* `TauCeti.map_abs_star_nnrpow_of_map_star_mul_self` gives
-  `τ(|b⋆|^p) = τ(|b|^p)` for every `p ≥ 0`.
+* {forward}`TauCeti.IsTrace.map_conjStar`: invariance under conjugation by isometries
+  $`u^\star u = 1` of $`B^\dagger`.
+* {forward}`TauCeti.IsTrace.map_conjStar_of_mem_unitary`: unitary invariance.
+* {forward}`TauCeti.map_cfcₙ_star_mul_self_of_map_star_mul_self`: adjoint invariance,
+  $`\tau(f(x^\star x)) = \tau(f(xx^\star))`.
+* {forward}`TauCeti.map_abs_star_nnrpow_of_map_star_mul_self` gives
+  $`\tau(|b^\star|^p) = \tau(|b|^p)` for every $`p \ge 0`.
 
 ## References
 

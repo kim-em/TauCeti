@@ -12,34 +12,37 @@ set_option doc.verso true
 /-!
 # Bounded traces are positive tracial functionals
 
-A trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`) that is finite on `B₊` is the restriction to
-`B₊` of a positive tracial functional, and this functional is unique. Since `τ` is finite on
-`B₊`, its domain `𝔪_τ` is all of `B` (`TauCeti.domain_eq_top_of_lt_top`), so the linear
-extension `TauCeti.IsTrace.linearMap` of `τ` is a linear functional on `B`. It is positive
-because it equals `τ` on `B₊`, and tracial by `TauCeti.IsTrace.linearMap_mul_comm`. Uniqueness
-holds because `B₊` spans `B`.
+A trace $`\tau` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`) that is finite on $`B_+` is the
+restriction to $`B_+` of a positive tracial functional, and this functional is unique. Since
+$`\tau` is finite on $`B_+`, its domain $`\mathfrak{m}_\tau` is all of $`B`
+({name}`TauCeti.domain_eq_top_of_lt_top`), so the linear extension
+{name}`TauCeti.IsTrace.linearMap` of $`\tau` is a linear functional on $`B`. It is positive
+because it equals $`\tau` on $`B_+`, and tracial by
+{name}`TauCeti.IsTrace.linearMap_mul_comm`. Uniqueness holds because $`B_+` spans $`B`.
 
-Conversely, the trace `TauCeti.PositiveTracialFunctional.toTrace` of a positive tracial
+Conversely, the trace {name}`TauCeti.PositiveTracialFunctional.toTrace` of a positive tracial
 functional is finite everywhere, so the bounded traces are exactly the traces of positive tracial
-functionals (`TauCeti.IsTrace.forall_lt_top_iff_exists_positiveFunctional`).
+functionals ({forward}`TauCeti.IsTrace.forall_lt_top_iff_exists_positiveFunctional`).
 
 ## Main definitions
 
-* `TauCeti.IsTrace.toPositiveTracialFunctional`: the positive tracial functional of a trace that
-  is finite on `B₊`.
+* {forward}`TauCeti.IsTrace.toPositiveTracialFunctional`: the positive tracial functional of a
+  trace that is finite on $`B_+`.
 
 ## Main results
 
-* `TauCeti.IsTrace.toTrace_toPositiveTracialFunctional_of_nonneg`: it restricts to `τ` on `B₊`.
-* `TauCeti.IsTrace.exists_positiveFunctional`: a trace finite on `B₊` is the restriction to `B₊`
-  of a positive tracial functional.
-* `TauCeti.IsTrace.forall_lt_top_iff_exists_positiveFunctional`: a trace is finite on `B₊` if and
-  only if it is the restriction to `B₊` of a positive tracial functional.
-* `TauCeti.PositiveTracialFunctional.ext_of_toTrace`: a positive tracial functional is determined
-  by its trace on `B₊`, and so
-  `TauCeti.IsTrace.eq_toPositiveTracialFunctional_of_toTrace`: the functional above is unique.
-* `TauCeti.PositiveTracialFunctional.toPositiveTracialFunctional_toTrace`: the construction
-  recovers every positive tracial functional from its trace.
+* {forward}`TauCeti.IsTrace.toTrace_toPositiveTracialFunctional_of_nonneg`: it restricts to
+  $`\tau` on $`B_+`.
+* {forward}`TauCeti.IsTrace.exists_positiveFunctional`: a trace finite on $`B_+` is the
+  restriction to $`B_+` of a positive tracial functional.
+* {forward}`TauCeti.IsTrace.forall_lt_top_iff_exists_positiveFunctional`: a trace is finite on
+  $`B_+` if and only if it is the restriction to $`B_+` of a positive tracial functional.
+* {forward}`TauCeti.PositiveTracialFunctional.ext_of_toTrace`: a positive tracial functional is
+  determined by its trace on $`B_+`, and so
+  {forward}`TauCeti.IsTrace.eq_toPositiveTracialFunctional_of_toTrace`: the functional above is
+  unique.
+* {forward}`TauCeti.PositiveTracialFunctional.toPositiveTracialFunctional_toTrace`: the
+  construction recovers every positive tracial functional from its trace.
 
 ## References
 

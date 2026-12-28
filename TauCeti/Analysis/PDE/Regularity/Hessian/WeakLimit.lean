@@ -19,39 +19,44 @@ set_option doc.verso true
 /-!
 # Weak limits of strong solutions of non-divergence-form equations
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `V` and `1 < p`. Suppose
-that `uₙ ∈ W^{2,p}(Ω)` are strong solutions of
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`V` and
+$`1 < p`. Suppose that $`u_n \in W^{2,p}(\Omega)` are strong solutions of
 
-`tr (Aₙ ∘ D²uₙ) = fₙ` almost everywhere in `Ω`,
+$`\operatorname{tr}(A_n \circ D^2 u_n) = f_n` almost everywhere in $`\Omega`,
 
-with coefficient fields `Aₙ` bounded by a common `Λ` and converging almost everywhere to `A₀`, that
-`uₙ → u₀` weakly in `W^{2,p}(Ω)`, and that `∫_S fₙ → ∫_S f₀` for every set `S ⊆ Ω` of finite
-measure. Then `u₀` solves the limit equation `tr (A₀ ∘ D²u₀) = f₀` almost everywhere in `Ω`
-(`TauCeti.ae_traceCLM_comp_iteratedGradient_eq_of_tendsto_toWeakSpace`). No symmetry, continuity or
-ellipticity of the coefficients is needed, nor any regularity of `Ω`.
+with coefficient fields $`A_n` bounded by a common $`\Lambda` and converging almost everywhere to
+$`A_0`, that $`u_n \to u_0` weakly in $`W^{2,p}(\Omega)`, and that
+$`\int_S f_n \to \int_S f_0` for every set $`S \subseteq \Omega` of finite measure. Then $`u_0`
+solves the limit equation $`\operatorname{tr}(A_0 \circ D^2 u_0) = f_0` almost everywhere in
+$`\Omega`
+({forward}`TauCeti.ae_traceCLM_comp_iteratedGradient_eq_of_tendsto_toWeakSpace`). No symmetry,
+continuity or ellipticity of the coefficients is needed, nor any regularity of $`\Omega`.
 
-The difficulty is that `tr (Aₙ ∘ D²uₙ)` is a product of two sequences of which only the first
-converges strongly, almost everywhere, and the second only weakly, in `Lᵖ`. Since the `Aₙ` are
-bounded, `Aₙ → A₀` in `L^q(S)` for every finite `q`, in particular for the exponent conjugate to
-`p`, and this strong convergence pairs with the weak convergence of the Hessians
-(`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace`).
+The difficulty is that $`\operatorname{tr}(A_n \circ D^2 u_n)` is a product of two sequences of
+which only the first converges strongly, almost everywhere, and the second only weakly, in
+$`L^p`. Since the $`A_n` are bounded, $`A_n \to A_0` in $`L^q(S)` for every finite $`q`, in
+particular for the exponent conjugate to $`p`, and this strong convergence pairs with the weak
+convergence of the Hessians
+({name}`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace`).
 
 This is the passage to the limit in the contradiction argument for a priori estimates of the
-Dirichlet problem that are uniform over a class of coefficient fields. A normalized sequence of
-solutions has a weakly convergent subsequence, since `W^{2,p}(Ω)` is reflexive
-(`TauCeti.Wkp.surjective_inclusionInDoubleDual`). If the coefficient fields are precompact for
-convergence almost everywhere, as fields with a common bound and a common modulus of vanishing
-mean oscillation are, the limit solves the limit equation. A zero-order term `cₙ uₙ` with bounded
-`cₙ` is handled by moving it into `fₙ`: when `uₙ → u₀` strongly in `Lᵖ(Ω)`, as a compact embedding
-provides, and `cₙ → c₀` weak-\* in `L^∞(Ω)`, then `∫_S cₙ uₙ → ∫_S c₀ u₀`.
+Dirichlet problem that are uniform over a class of coefficient fields. The space
+$`W^{2,p}(\Omega)` is reflexive by
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Reflexive")}`TauCeti.Wkp.surjective_inclusionInDoubleDual`
+so a normalized sequence of solutions has a weakly convergent subsequence. If the coefficient
+fields are precompact for convergence almost everywhere, as fields with a common bound and a
+common modulus of vanishing mean oscillation are, the limit solves the limit equation. A
+zero-order term $`c_n u_n` with bounded $`c_n` is handled by moving it into $`f_n`: when
+$`u_n \to u_0` strongly in $`L^p(\Omega)`, as a compact embedding provides, and
+$`c_n \to c_0` weak-\* in $`L^\infty(\Omega)`, then $`\int_S c_n u_n \to \int_S c_0 u_0`.
 
 ## References
 
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
+* F. Chiarenza, M. Frasca, P. Longo, _$`W^{2,p}`-solvability of the Dirichlet problem for
+  nondivergence elliptic equations with VMO coefficients_, Trans. Amer. Math. Soc. *336* (1993),
   841–853, §4.
 * D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
-  Lemma 9.17 (the contradiction argument removing the `Lᵖ` norm from the a priori estimate).
+  Lemma 9.17 (the contradiction argument removing the $`L^p` norm from the a priori estimate).
 -/
 
 public section

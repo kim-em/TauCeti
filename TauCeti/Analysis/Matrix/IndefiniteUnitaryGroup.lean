@@ -24,89 +24,116 @@ import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block
 set_option doc.verso true
 
 /-!
-# The indefinite unitary group `U(p, q)` over `ℝ` and `ℂ`
+# The indefinite unitary group $`U(p, q)` over {lean}`ℝ` and {lean}`ℂ`
 
-This file records the facts about the unitary group `Matrix.unitaryGroupOf A` of a Gram
-matrix `A`, and about the indefinite unitary group `TauCeti.Matrix.indefiniteUnitaryGroup p q 𝕜`,
-that use the topology or the order of `ℝ` and `ℂ`.
+This file records the facts about the unitary group {name}`Matrix.unitaryGroupOf` of a Gram
+matrix $`A`, and about the indefinite unitary group
+{name}`TauCeti.Matrix.indefiniteUnitaryGroup` of $`p`, $`q` and $`\Bbbk`,
+that use the topology or the order of {lean}`ℝ` and {lean}`ℂ`.
 
-* Over `ℝ` or `ℂ` (any `RCLike` field) and for Hermitian `A`, a matrix lies in `unitaryGroupOf A`
-  exactly when it preserves the values `⟨z, z⟩ = star z ⬝ᵥ A *ᵥ z` of the form on the diagonal. By
+* Over {lean}`ℝ` or {lean}`ℂ` (any {name}`RCLike` field) and for Hermitian $`A`, a matrix lies in
+  {name}`Matrix.unitaryGroupOf` $`A` exactly when it preserves the values
+  $`\langle z, z \rangle = \operatorname{star}(z) \cdot (A z)` of the form on the diagonal. By
   polarization the diagonal values determine the form, so this does not depend on which slot of
-  the form is taken conjugate-linear: for `U(p, q)`, the form
-  `z ⬝ᵥ J *ᵥ star w = Σ_{i ∈ p} zᵢ star wᵢ - Σ_{j ∈ q} zⱼ star wⱼ`, linear in the first slot, has
-  the same values on the diagonal and so the same isometries.
-* Over `ℝ` or `ℂ`, the form `⟨z, z⟩` of `J = indefiniteDiagonal p q 𝕜` is the real number
-  `Σ_{i ∈ p} ‖zᵢ‖² - Σ_{j ∈ q} ‖zⱼ‖²`.
-* For invertible `A` over a Hausdorff commutative topological ring with continuous star,
-  `unitaryGroupOf A` is a closed subset of the matrices with the subspace topology
-  (`Matrix.unitaryGroupOf.isClosedEmbedding_val`, in
-  `TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic`); over `ℝ` or `ℂ` this makes
-  `U(p, q)` locally compact and second countable.
-* Over a topological ring, the conjugation `g ↦ b⁻¹ g b` and the bijection `g ↦ a g b` between the
-  unitary groups of congruent forms `A` and `bᴴ (t A) b` are continuous.
-* For a unitary Gram matrix `A` over `ℝ` or `ℂ`, such as `diag(1, …, 1, -1, …, -1)`, the inverse
-  `A⁻¹ * star g * A` of `g ∈ unitaryGroupOf A` has the operator norm of `g`, since multiplying by
-  a unitary matrix and taking adjoints preserve the operator norm. As `1 ≤ ‖g‖ * ‖g⁻¹‖`, every such
-  `g` has operator norm at least `1` when the size is positive.
-* The block-diagonal embedding of `U(p) × U(q)` in `U(p, q)` is continuous, so over `ℝ` or `ℂ`
-  its image is compact, being the continuous image of a product of compact unitary groups.
+  the form is taken conjugate-linear: for $`U(p, q)`, the form
+  $`z \cdot (J \operatorname{star}(w)) = \sum_{i \in p} z_i \overline{w_i} - \sum_{j \in q} z_j \overline{w_j}`,
+  linear in the first slot, has the same values on the diagonal and so the same isometries.
+* Over {lean}`ℝ` or {lean}`ℂ`, the form $`\langle z, z \rangle` of the matrix $`J` given by
+  {name}`LieAlgebra.Orthogonal.indefiniteDiagonal` at $`p`, $`q` and $`\Bbbk` is the real number
+  $`\sum_{i \in p} \|z_i\|^2 - \sum_{j \in q} \|z_j\|^2`.
+* For invertible $`A` over a Hausdorff commutative topological ring with continuous star,
+  {name}`Matrix.unitaryGroupOf` $`A` is a closed subset of the matrices with the subspace topology
+  ({name}`Matrix.unitaryGroupOf.isClosedEmbedding_val`, in
+  {module}`TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic`); over {lean}`ℝ` or {lean}`ℂ` this
+  makes $`U(p, q)` locally compact and second countable.
+* Over a topological ring, the conjugation $`g \mapsto b^{-1} g b` and the bijection
+  $`g \mapsto a g b` between the unitary groups of congruent forms $`A` and
+  $`b^{\mathsf{H}} (t A) b` are continuous.
+* For a unitary Gram matrix $`A` over {lean}`ℝ` or {lean}`ℂ`, such as
+  $`\operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`, the inverse
+  $`A^{-1} \operatorname{star}(g) A` of $`g` in {name}`Matrix.unitaryGroupOf` $`A` has the operator
+  norm of $`g`, since multiplying by a unitary matrix and taking adjoints preserve the operator
+  norm. As $`1 \le \|g\| \|g^{-1}\|`, every such $`g` has operator norm at least $`1` when the size
+  is positive.
+* The block-diagonal embedding of $`U(p) \times U(q)` in $`U(p, q)` is continuous, so over
+  {lean}`ℝ` or {lean}`ℂ` its image is compact, being the continuous image of a product of compact
+  unitary groups.
 
 ## Main results
 
-* `Matrix.mem_unitaryGroupOf_iff_forall_dotProduct_self`: membership in
-  `unitaryGroupOf A`, for Hermitian `A`, as the preservation of the values `⟨z, z⟩`.
-* `LieAlgebra.Orthogonal.star_dotProduct_indefiniteDiagonal_mulVec_self`: the values of the
-  indefinite Hermitian form.
-* `Matrix.sum_norm_sq_mulVec_of_mem_unitaryGroupOf_one`: over `ℝ` or `ℂ`, `unitaryGroupOf 1`
-  preserves the squared Euclidean norm `∑ i, ‖v i‖ ^ 2`.
-* `Matrix.norm_det_eq_one_of_mem_unitaryGroupOf`: over `ℝ` or `ℂ` and for invertible `A`,
-  `‖det g‖ = 1`.
-* `Matrix.det_eq_one_of_mem_unitaryGroupOf_of_posDef`: over `ℝ` or `ℂ` and for invertible `A`,
-  a positive definite `g` has `det g = 1`.
-* `Matrix.norm_val_inv_of_mem_unitaryGroupOf`: for unitary `A`, `‖g⁻¹‖ = ‖g‖` in the operator
-  norm.
-* `Matrix.one_le_norm_val_of_mem_unitaryGroupOf`: for unitary `A`, `1 ≤ ‖g‖` in the operator norm.
-* `Matrix.unitaryGroupOf.isCompact_setOf_norm_sub_le` and
-  `Matrix.unitaryGroupOf.isCompact_setOf_norm_le`:
-  for invertible `A`, closed balls and norm balls `{g | ‖g‖ ≤ T}` of `unitaryGroupOf A` in the
-  operator norm are compact.
-* `Matrix.unitaryGroupOf.norm_conj_fromBlocksInl_le`: for unitary Gram matrices `A`, `D`,
-  `‖w (g ⊕ 1) w⁻¹‖ ≤ 1 + ‖w‖ ^ 2 ‖g - 1‖` for `w` in the unitary group of `A ⊕ D`.
-* `Matrix.unitaryGroupOf.continuous_conjEquiv`, `Matrix.unitaryGroupOf.continuous_transport`: the
-  conjugation and transport maps between unitary groups of congruent forms are continuous.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.continuous_fromBlocksHom`: the block-diagonal embedding
-  of `U(p) × U(q)` is continuous.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.isCompact_range_fromBlocksHom`: the block-diagonal
-  subgroup `U(p) × U(q)` is compact.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.instLocallyCompactSpace` and
-  `TauCeti.Matrix.indefiniteUnitaryGroup.instSecondCountableTopology`: over `ℝ` or `ℂ`, `U(p, q)`
-  is locally compact and second countable.
+* {forward}`Matrix.mem_unitaryGroupOf_iff_forall_dotProduct_self`: membership in
+  {name}`Matrix.unitaryGroupOf` $`A`, for Hermitian $`A`, as the preservation of the values
+  $`\langle z, z \rangle`.
+* {forward}`LieAlgebra.Orthogonal.star_dotProduct_indefiniteDiagonal_mulVec_self`: the values of
+  the indefinite Hermitian form.
+* {forward}`Matrix.sum_norm_sq_mulVec_of_mem_unitaryGroupOf_one`: over {lean}`ℝ` or {lean}`ℂ`,
+  {name}`Matrix.unitaryGroupOf` $`1` preserves the squared Euclidean norm $`\sum_i \|v_i\|^2`.
+* {forward}`Matrix.norm_det_eq_one_of_mem_unitaryGroupOf`: over {lean}`ℝ` or {lean}`ℂ` and for
+  invertible $`A`, $`\|\det g\| = 1`.
+* {forward}`Matrix.det_eq_one_of_mem_unitaryGroupOf_of_posDef`: over {lean}`ℝ` or {lean}`ℂ` and
+  for invertible $`A`, a positive definite $`g` has $`\det g = 1`.
+* {forward}`Matrix.norm_val_inv_of_mem_unitaryGroupOf`: for unitary $`A`, $`\|g^{-1}\| = \|g\|` in
+  the operator norm.
+* {forward}`Matrix.one_le_norm_val_of_mem_unitaryGroupOf`: for unitary $`A`, $`1 \le \|g\|` in the
+  operator norm.
+* {forward}`Matrix.unitaryGroupOf.isCompact_setOf_norm_sub_le` and
+  {forward}`Matrix.unitaryGroupOf.isCompact_setOf_norm_le`:
+  for invertible $`A`, closed balls and norm balls $`\{g \mid \|g\| \le T\}` of
+  {name}`Matrix.unitaryGroupOf` $`A` in the operator norm are compact.
+* {forward}`Matrix.unitaryGroupOf.norm_conj_fromBlocksInl_le`: for unitary Gram matrices $`A`,
+  $`D`, $`\|w (g \oplus 1) w^{-1}\| \le 1 + \|w\|^2 \|g - 1\|` for $`w` in the unitary group of
+  $`A \oplus D`.
+* {forward}`Matrix.unitaryGroupOf.continuous_conjEquiv`,
+  {forward}`Matrix.unitaryGroupOf.continuous_transport`: the conjugation and transport maps
+  between unitary groups of congruent forms are continuous.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.continuous_fromBlocksHom`: the block-diagonal
+  embedding of $`U(p) \times U(q)` is continuous.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.isCompact_range_fromBlocksHom`: the
+  block-diagonal subgroup $`U(p) \times U(q)` is compact.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.instLocallyCompactSpace` and
+  {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.instSecondCountableTopology`: over {lean}`ℝ` or
+  {lean}`ℂ`, $`U(p, q)` is locally compact and second countable.
 
 ## Provenance
 
-`Matrix.norm_val_inv_of_mem_unitaryGroupOf` and `Matrix.one_le_norm_val_of_mem_unitaryGroupOf` are
-adapted from `New.U.norm_inv` and `New.U.one_le_norm` (file
-`src/Lib/General/LinearAlgebra/HermitianMatrices.lean`) in grh-lean
+{forward}`Matrix.norm_val_inv_of_mem_unitaryGroupOf` and
+{forward}`Matrix.one_le_norm_val_of_mem_unitaryGroupOf` are adapted from
+[New.U.norm\_inv][HermitianMatrices-377] and [New.U.one\_le\_norm][HermitianMatrices-388] (file
+[src/Lib/General/LinearAlgebra/HermitianMatrices.lean][HermitianMatrices]) in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the source
-treats complex Hermitian involutions `J`, and the generalisation to unitary Gram matrices over `ℝ`
-or `ℂ` is new here. `Matrix.unitaryGroupOf.isCompact_setOf_norm_le` is adapted from
-`New.isCompact_U_norm_le` (file `src/Lib/DiscreteSeries/Haar/TotalMass.lean`) there, stated for
-any invertible Gram matrix over `ℝ` or `ℂ` and generalised to closed balls around any matrix.
-`Matrix.unitaryGroupOf.norm_conj_fromBlocksInl_le` is adapted from
-`New.DiscreteSeries.norm_conj_inl_le` (file `src/New/Appendix/DiscreteSeries/PositionGroup.lean`,
-same project), generalised from `ℂ`, a `Unit` second block and `‖g - 1‖ ≤ 1`.
-`Matrix.det_eq_one_of_mem_unitaryGroupOf_of_posDef` is adapted from a step of
-`New.Fock.fockInner_detTwist_pos` (file `src/Lib/Weil/Fock/OscillatorPair.lean`) in
+treats complex Hermitian involutions $`J`, and the generalisation to unitary Gram matrices over
+{lean}`ℝ` or {lean}`ℂ` is new here.
+{forward}`Matrix.unitaryGroupOf.isCompact_setOf_norm_le` is adapted from
+[New.isCompact\_U\_norm\_le][TotalMass-356] (file
+[src/Lib/DiscreteSeries/Haar/TotalMass.lean][TotalMass]) there, stated for any invertible Gram
+matrix over {lean}`ℝ` or {lean}`ℂ` and generalised to closed balls around any matrix.
+{forward}`Matrix.unitaryGroupOf.norm_conj_fromBlocksInl_le` is adapted from
+[New.DiscreteSeries.norm\_conj\_inl\_le][PositionGroup-519] (file
+[src/New/Appendix/DiscreteSeries/PositionGroup.lean][PositionGroup], same project), generalised
+from {lean}`ℂ`, a {name}`Unit` second block and $`\|g - 1\| \le 1`.
+{forward}`Matrix.det_eq_one_of_mem_unitaryGroupOf_of_posDef` is adapted from a step of
+[New.Fock.fockInner\_detTwist\_pos][OscillatorPair-442] (file
+[src/Lib/Weil/Fock/OscillatorPair.lean][OscillatorPair]) in
 leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis at commit bc0e48a9c6, Apache 2.0,
-descended from grh-lean), generalised from the signed forms over `ℂ`.
-`Matrix.exists_indefiniteUnitaryGroup_mulVec_eq_single_of_pos` adapts
-`New.Exchange.exists_unitary_mulVec_eq_single` from
-[lsernau/grh-lean, `NegativeIndices.lean` at `72fead1`][negative-indices]
+(https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5),
+Apache 2.0, descended from grh-lean), generalised from the signed forms over {lean}`ℂ`.
+{forward}`Matrix.exists_indefiniteUnitaryGroup_mulVec_eq_single_of_pos` adapts
+[New.Exchange.exists\_unitary\_mulVec\_eq\_single][NegativeIndices-50] from
+[lsernau/grh-lean, NegativeIndices.lean at 72fead1][negative-indices]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [negative-indices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean
+[NegativeIndices-50]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean#L50
+[HermitianMatrices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/HermitianMatrices.lean
+[HermitianMatrices-377]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/HermitianMatrices.lean#L377
+[HermitianMatrices-388]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/HermitianMatrices.lean#L388
+[TotalMass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean
+[TotalMass-356]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean#L356
+[PositionGroup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean
+[PositionGroup-519]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean#L519
+[OscillatorPair]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Fock/OscillatorPair.lean
+[OscillatorPair-442]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Fock/OscillatorPair.lean#L442
 -/
 
 public section

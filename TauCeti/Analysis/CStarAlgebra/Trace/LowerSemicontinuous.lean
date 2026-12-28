@@ -16,36 +16,42 @@ set_option doc.verso true
 /-!
 # Lower semicontinuity, semifiniteness and density of traces
 
-For a trace `τ : B → ℝ≥0∞` on a C⋆-algebra `B` (`TauCeti.IsTrace`) we consider three regularity
-conditions:
+For a trace $`\tau : B \to [0, \infty]` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`) we
+consider three regularity conditions:
 
-* `τ` is *lower semicontinuous* when it is `LowerSemicontinuousOn` the positive cone `B₊` for
-  the norm topology;
-* `τ` is *semifinite* (`TauCeti.IsSemifinite`) when
-  `τ(x) = sup{τ(y) : y ∈ B₊, y ≤ x, τ(y) < ∞}` for every `x ∈ B₊` (Dixmier 1963, Définition 2,
-  p. 224);
-* `τ` is *densely defined* (`TauCeti.IsDenselyDefined`) when `𝔪_τ⁺` is dense in `B₊`.
+* $`\tau` is *lower semicontinuous* when it is {name}`LowerSemicontinuousOn` the positive cone
+  $`B_+` for the norm topology;
+* $`\tau` is *semifinite* ({forward}`TauCeti.IsSemifinite`) when
+  $`\tau(x) = \sup\{\tau(y) : y \in B_+, y \le x, \tau(y) < \infty\}` for every $`x \in B_+`
+  (Dixmier 1963, Définition 2, p. 224);
+* $`\tau` is *densely defined* ({forward}`TauCeti.IsDenselyDefined`) when $`\mathfrak{m}_\tau^+`
+  is dense in $`B_+`.
 
-For a lower semicontinuous trace and an increasing sequence or net `xᵢ → x` of positive elements
-converging in norm, `τ(xᵢ) → τ(x)` (`TauCeti.IsTrace.tendsto_comp_of_monotone`, Dixmier 1963,
-Remarque 2, p. 225): the positive cone is closed, so `xᵢ ≤ x` and `τ(xᵢ) ≤ τ(x)` by monotonicity,
-while lower semicontinuity at `x` gives the reverse inequality for the supremum. For every
-`p ≥ 0`, the absolute moment `b ↦ τ(|b|^p)` is lower semicontinuous on all of `B`.
-The case `p = 2` gives lower semicontinuity of `b ↦ τ(b⋆b)`.
+For a lower semicontinuous trace and an increasing sequence or net $`x_i \to x` of positive
+elements converging in norm, $`\tau(x_i) \to \tau(x)`
+({forward}`TauCeti.IsTrace.tendsto_comp_of_monotone`, Dixmier 1963, Remarque 2, p. 225): the
+positive cone is closed, so $`x_i \le x` and $`\tau(x_i) \le \tau(x)` by monotonicity, while
+lower semicontinuity at $`x` gives the reverse inequality for the supremum. For every
+$`p \ge 0`, the absolute moment $`b \mapsto \tau(|b|^p)` is lower semicontinuous on all of
+$`B`. The case $`p = 2` gives lower semicontinuity of $`b \mapsto \tau(b^\star b)`.
 
 ## Main definitions
 
-* `TauCeti.IsSemifinite`: semifinite traces.
-* `TauCeti.IsDenselyDefined`: densely defined traces.
+* {forward}`TauCeti.IsSemifinite`: semifinite traces.
+* {forward}`TauCeti.IsDenselyDefined`: densely defined traces.
 
 ## Main results
 
-* `TauCeti.IsTrace.iSup_eq_of_monotone`, `TauCeti.IsTrace.tendsto_comp_of_monotone`: continuity
-  along increasing nets of positive elements of a lower semicontinuous trace.
-* `LowerSemicontinuousOn.comp_abs_nnrpow` gives lower semicontinuity of `b ↦ τ(|b|^p)`.
-* `TauCeti.lowerSemicontinuous_star_mul_self`: `x ↦ τ(x⋆x)` is lower semicontinuous.
-* `TauCeti.IsTrace.isSemifinite_of_lt_top`, `TauCeti.isDenselyDefined_of_lt_top`: traces finite
-  on `B₊` are semifinite and densely defined.
+* {forward}`TauCeti.IsTrace.iSup_eq_of_monotone` and
+  {forward}`TauCeti.IsTrace.tendsto_comp_of_monotone`: continuity along increasing nets of
+  positive elements of a lower semicontinuous trace.
+* {forward}`LowerSemicontinuousOn.comp_abs_nnrpow` gives lower semicontinuity of
+  $`b \mapsto \tau(|b|^p)`.
+* {forward}`TauCeti.lowerSemicontinuous_star_mul_self`: $`x \mapsto \tau(x^\star x)` is lower
+  semicontinuous.
+* {forward}`TauCeti.IsTrace.isSemifinite_of_lt_top` and
+  {forward}`TauCeti.isDenselyDefined_of_lt_top`: traces finite on $`B_+` are semifinite and
+  densely defined.
 
 ## References
 

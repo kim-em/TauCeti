@@ -15,81 +15,91 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
 set_option doc.verso true
 
 /-!
-# The global `W^{1,p}` estimate on Reifenberg-flat domains, `p > 2`
+# The global $`W^{1,p}` estimate on Reifenberg-flat domains, $`p > 2`
 
-Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure and `(δ, R₀)`-Reifenberg flat
-(`Set.IsReifenbergFlat`), let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, neither symmetric nor continuous in general, with mean oscillation at most `δ λ`
-relative to `Ω` on every ball of radius at most `R₀`, and let `u ∈ H¹₀(Ω)` be a weak solution of
-the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure and
+$`(\delta, R_0)`-Reifenberg flat ({name}`Set.IsReifenbergFlat`), let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, neither symmetric nor
+continuous in general, with mean oscillation at most $`\delta \lambda` relative to $`\Omega` on
+every ball of radius at most $`R_0`, and let $`u \in H^1_0(\Omega)` be a weak solution of the
+Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`,
+$`u = 0` on $`\partial\Omega`,
 
-with `G ∈ Lᵖ(Ω)`, `2 < p < ∞` (so `G ∈ L²(Ω)`, `Ω` having finite measure). This file proves that
-`∇u ∈ Lᵖ(Ω)`, with
+with $`G \in L^p(\Omega)`, $`2 < p < \infty` (so $`G \in L^2(\Omega)`, $`\Omega` having finite
+measure). This file proves that $`\nabla u \in L^p(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (‖G‖_{Lᵖ(Ω)} + |Ω|^(1/p) |B(0, R₀)|^(-1/2) ‖∇u‖_{L²(Ω)})`
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(\|G\|_{L^p(\Omega)} + |\Omega|^{1/p} |B(0, R_0)|^{-1/2} \|\nabla u\|_{L^2(\Omega)}\right)`
 
-(`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat`), and, by the energy
-estimate,
+({forward}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat`), and, by the
+energy estimate,
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖G‖_{Lᵖ(Ω)}`
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + (|\Omega| / |B(0, R_0)|)^{1/2}\right) \|G\|_{L^p(\Omega)}`
 
-(`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`), where `C` and
-`δ > 0` depend only on `n`, `p`, `λ` and `Λ`: the scale `R₀` and the measure of `Ω` enter only
-through the dimensionless factors displayed. Nothing is assumed about the integrability of `∇u`
-beyond `L²`: the membership `∇u ∈ Lᵖ(Ω)` is part of the conclusion. This is the theorem of Byun and
-Wang for coefficients of small mean oscillation on Reifenberg-flat domains. A domain with `C¹`
-graph boundary and compact frontier is `(δ, R)`-Reifenberg flat for every `δ > 0` and some `R > 0`
-(`Set.HasC1GraphBoundary.exists_isReifenbergFlat`), so the estimates apply to such a domain of
-finite measure whenever the coefficients have mean oscillation at most `δ λ` below some radius.
-The mean oscillation hypothesis at level `δ` implies it at every larger level
-(`TauCeti.PDE.forall_exists_uniformlyEllipticOn_and_setAverage_le_of_le`).
+({forward}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`), where
+$`C` and $`\delta > 0` depend only on $`n`, $`p`, $`\lambda` and $`\Lambda`: the scale $`R_0` and
+the measure of $`\Omega` enter only through the dimensionless factors displayed. Nothing is assumed
+about the integrability of $`\nabla u` beyond $`L^2`: the membership $`\nabla u \in L^p(\Omega)`
+is part of the conclusion. This is the theorem of Byun and Wang for coefficients of small mean
+oscillation on Reifenberg-flat domains. A domain with $`C^1` graph boundary and compact frontier
+is $`(\delta, R)`-Reifenberg flat for every $`\delta > 0` and some $`R > 0`
+({name}`Set.HasC1GraphBoundary.exists_isReifenbergFlat`), so the estimates apply to such a domain
+of finite measure whenever the coefficients have mean oscillation at most $`\delta \lambda` below
+some radius. The mean oscillation hypothesis at level $`\delta` implies it at every larger level
+({forward}`TauCeti.PDE.forall_exists_uniformlyEllipticOn_and_setAverage_le_of_le`).
 
 ## Normalization by the ellipticity constant
 
-Dividing `a` and `G` by `λ` does not change the weak solutions. It turns the ellipticity constants
-into `1, Λ / λ` and the mean oscillation bound `δ λ` into `δ`
-(`TauCeti.PDE.forall_exists_uniformlyEllipticOn_and_setAverage_inv_smul_le_of_le_mul`; all the
-coefficient hypotheses together are normalized by the `TauCeti.PDE` lemma
-`uniformlyEllipticOn_inv_smul_and_aestronglyMeasurable_and_forall_setAverage_le_of_le_mul`). So
-both estimates hold with `C` and `δ` depending on `λ` and `Λ` only through a bound `ratio` for
-`Λ / λ`, once the datum enters as `‖G‖_{Lᵖ(Ω)} / λ`:
+Dividing $`a` and $`G` by $`\lambda` does not change the weak solutions. It turns the ellipticity
+constants into $`1, \Lambda / \lambda` and the mean oscillation bound $`\delta \lambda` into
+$`\delta`
+({forward}`TauCeti.PDE.forall_exists_uniformlyEllipticOn_and_setAverage_inv_smul_le_of_le_mul`;
+all the coefficient hypotheses together are normalized by
+{forward}`TauCeti.PDE.uniformlyEllipticOn_inv_smul_and_aestronglyMeasurable_and_forall_setAverage_le_of_le_mul`
+). So both estimates hold with $`C` and $`\delta` depending on $`\lambda` and $`\Lambda` only
+through a bound $`\mathrm{ratio}` for $`\Lambda / \lambda`, once the datum enters as
+$`\|G\|_{L^p(\Omega)} / \lambda`:
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (‖G‖_{Lᵖ(Ω)} / λ + |Ω|^(1/p) |B(0, R₀)|^(-1/2) ‖∇u‖_{L²(Ω)})`
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(\|G\|_{L^p(\Omega)} / \lambda + |\Omega|^{1/p} |B(0, R_0)|^{-1/2} \|\nabla u\|_{L^2(\Omega)}\right)`
 
-(`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul`) and
+({forward}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul`) and
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖G‖_{Lᵖ(Ω)} / λ`
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + (|\Omega| / |B(0, R_0)|)^{1/2}\right) \|G\|_{L^p(\Omega)} / \lambda`
 
-(`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat_of_le_mul`).
+({forward}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat_of_le_mul`).
 
 ## The argument
 
-Let `f = M(‖1_Ω ∇u‖²)` and `g = M(‖1_Ω G‖²)` be the centred maximal functions of the squared
-gradient and datum, extended by zero outside `Ω`, and let `q = p / 2 > 1`.
+Let $`f = M(\|1_\Omega \nabla u\|^2)` and $`g = M(\|1_\Omega G\|^2)` be the centred maximal
+functions of the squared gradient and datum, extended by zero outside $`\Omega`, and let
+$`q = p / 2 > 1`.
 
-* *Spreading.* On a Reifenberg-flat domain the level sets of `f` spread at every ball centred
-  in `Ω` of radius at most `R₀ / 80`
-  (`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_lt_of_isReifenbergFlat`): for some
-  `N > 1`, if `f(y) ≤ t` and `g(y) ≤ δ λ² t` at a point `y` of the ball, then `{f > N t}` fills
-  less than a fraction `ε` of it. Read at the heights `t = Nᵏ s`, this is the spreading
-  hypothesis of the `Lᵖ` bound of the covering lemma (`TauCeti.setLIntegral_rpow_le_of_forall_ball`)
-  for the rescaled functions `f / s` and `g / (δ λ² s)`, with `S = Ω`, whose density at its
-  points is that of a Reifenberg-flat set
-  (`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half`). The
-  maximal-function form of this bound is
-  `TauCeti.setLIntegral_enorm_rpow_le_of_forall_measure_lt`.
-* *Normalization.* By the maximal inequality of weak type `(1, 1)`, `|{f > N s}|` is at most
-  `4ⁿ⁺¹ ‖∇u‖²_{L²(Ω)} / (N s)`, which is below `ε |B(0, R₀ / 80)|` for
-  `s = c ‖∇u‖²_{L²(Ω)} / |B(0, R₀)|` with `c` depending only on `n` and `ε`. The covering lemma
-  then bounds `∫_Ω f^q` by `C (s^q |Ω| + ∫_Ω g^q)`
-  (`TauCeti.eLpNorm_le_of_forall_setLIntegral_le` carries out the normalization).
-* *Back to the gradient.* Lebesgue's differentiation theorem gives `‖∇u‖² ≤ f` almost everywhere
-  on `Ω` (`TauCeti.ae_enorm_le_maximalFunction`), and the strong-type maximal inequality bounds
-  `∫ g^q` by a multiple of `‖G‖ᵖ_{Lᵖ(Ω)}` (`TauCeti.lintegral_rpow_maximalFunction_le`). Taking
-  `p`-th roots gives the first estimate, and the energy estimate
-  `‖∇u‖_{L²(Ω)} ≤ |Ω|^(1/2 - 1/p) λ⁻¹ ‖G‖_{Lᵖ(Ω)}` the second.
+* *Spreading.* On a Reifenberg-flat domain the level sets of $`f` spread at every ball centred
+  in $`\Omega` of radius at most $`R_0 / 80`
+  ({name}`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_lt_of_isReifenbergFlat`): for
+  some $`N > 1`, if $`f(y) \le t` and $`g(y) \le \delta \lambda^2 t` at a point $`y` of the ball,
+  then $`\{f > N t\}` fills less than a fraction $`\varepsilon` of it. Read at the heights
+  $`t = N^k s`, this is the spreading hypothesis of the $`L^p` bound of the covering lemma
+  ({name}`TauCeti.setLIntegral_rpow_le_of_forall_ball`) for the rescaled functions $`f / s` and
+  $`g / (\delta \lambda^2 s)`, with $`S = \Omega`, whose density at its points is that of a
+  Reifenberg-flat set
+  ({name}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half`).
+  The maximal-function form of this bound is
+  {name}`TauCeti.setLIntegral_enorm_rpow_le_of_forall_measure_lt`.
+* *Normalization.* By the maximal inequality of weak type $`(1, 1)`, $`|\{f > N s\}|` is at most
+  $`4^{n+1} \|\nabla u\|^2_{L^2(\Omega)} / (N s)`, which is below
+  $`\varepsilon |B(0, R_0 / 80)|` for $`s = c \|\nabla u\|^2_{L^2(\Omega)} / |B(0, R_0)|` with
+  $`c` depending only on $`n` and $`\varepsilon`. The covering lemma then bounds
+  $`\int_\Omega f^q` by $`C (s^q |\Omega| + \int_\Omega g^q)`
+  ({name}`TauCeti.eLpNorm_le_of_forall_setLIntegral_le` carries out the normalization).
+* *Back to the gradient.* Lebesgue's differentiation theorem gives $`\|\nabla u\|^2 \le f` almost
+  everywhere on $`\Omega` ({name}`TauCeti.ae_enorm_le_maximalFunction`), and the strong-type
+  maximal inequality bounds $`\int g^q` by a multiple of $`\|G\|^p_{L^p(\Omega)}`
+  ({name}`TauCeti.lintegral_rpow_maximalFunction_le`). Taking $`p`-th roots gives the first
+  estimate, and the energy estimate
+  $`\|\nabla u\|_{L^2(\Omega)} \le |\Omega|^{1/2 - 1/p} \lambda^{-1} \|G\|_{L^p(\Omega)}` the
+  second.
 
 ## References
 

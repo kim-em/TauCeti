@@ -17,73 +17,88 @@ set_option doc.verso true
 /-!
 # The GNS space of a trace on a C⋆-algebra
 
-For a trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`), possibly unbounded, the products `y⋆x` of
-square-integrable elements `x, y ∈ 𝔫_τ` lie in the domain `𝔪_τ` of the linear extension of `τ`,
-and the _bitrace_ `(x, y) ↦ τ(x⋆y)` (`TauCeti.IsTrace.bitrace`) is a positive Hermitian
-sesquilinear form on `𝔫_τ` (Dixmier 1963, p. 229). The GNS space `H_τ` (`TauCeti.IsTrace.GNS`) is
-the Hilbert space completion of `𝔫_τ` for it, and `Λ_τ : 𝔫_τ → H_τ` (`TauCeti.IsTrace.toGNS`) is
-the class map, `⟪Λ_τ(x), Λ_τ(y)⟫ = τ(x⋆y)`. Its kernel is
-`N_τ = {x ∈ 𝔫_τ : τ(x⋆x) = 0}` and its range is dense.
+For a trace $`\tau` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`), possibly unbounded, the
+products $`y^* x` of square-integrable elements $`x, y \in \mathfrak{n}_\tau` lie in the domain
+$`\mathfrak{m}_\tau` of the linear extension of $`\tau`, and the _bitrace_
+$`(x, y) \mapsto \tau(x^* y)` ({forward}`TauCeti.IsTrace.bitrace`) is a positive Hermitian
+sesquilinear form on $`\mathfrak{n}_\tau` (Dixmier 1963, p. 229). The GNS space $`H_\tau`
+({forward}`TauCeti.IsTrace.GNS`) is the Hilbert space completion of $`\mathfrak{n}_\tau` for it,
+and $`\Lambda_\tau : \mathfrak{n}_\tau \to H_\tau` ({forward}`TauCeti.IsTrace.toGNS`) is the class
+map, $`\langle \Lambda_\tau(x), \Lambda_\tau(y) \rangle = \tau(x^* y)`. Its kernel is
+$`N_\tau = \{x \in \mathfrak{n}_\tau : \tau(x^* x) = 0\}` and its range is dense.
 
-Since `𝔫_τ` is a two-sided ideal, `B` acts on `H_τ` from both sides:
+Since $`\mathfrak{n}_\tau` is a two-sided ideal, $`B` acts on $`H_\tau` from both sides:
 
-* the left representation `π_τ(a) Λ_τ(x) = Λ_τ(a x)`
-  (`TauCeti.IsTrace.gnsNonUnitalStarAlgHom`), bounded by `‖a‖` because `x⋆a⋆a x ≤ ‖a‖² x⋆x`;
-* the right representation `π_τᵒᵖ(bᵒᵖ) Λ_τ(x) = Λ_τ(x b)` of `Bᵐᵒᵖ`
-  (`TauCeti.IsTrace.gnsRightNonUnitalStarAlgHom`), bounded by `‖b‖` by the trace identity,
-  `τ(b⋆x⋆x b) = τ(x b b⋆ x⋆) ≤ ‖b‖² τ(x x⋆) = ‖b‖² τ(x⋆x)`, and a star homomorphism by the
-  traciality of the linear extension.
+* the left representation $`\pi_\tau(a) \Lambda_\tau(x) = \Lambda_\tau(a x)`
+  ({forward}`TauCeti.IsTrace.gnsNonUnitalStarAlgHom`), bounded by $`\|a\|` because
+  $`x^* a^* a x \le \|a\|^2 x^* x`;
+* the right representation
+  $`\pi_\tau^{\mathrm{op}}(b^{\mathrm{op}}) \Lambda_\tau(x) = \Lambda_\tau(x b)` of
+  $`B^{\mathrm{op}}` ({forward}`TauCeti.IsTrace.gnsRightNonUnitalStarAlgHom`), bounded by
+  $`\|b\|` by the trace identity,
+  $`\tau(b^* x^* x b) = \tau(x b b^* x^*) \le \|b\|^2 \tau(x x^*) = \|b\|^2 \tau(x^* x)`, and
+  a star homomorphism by the traciality of the linear extension.
 
-The two representations commute. The trace identity `τ(x x⋆) = τ(x⋆x)` also makes
-`Λ_τ(x) ↦ Λ_τ(x⋆)` isometric, so it extends to the conjugation `J_τ` of `H_τ`
-(`TauCeti.IsTrace.gnsConj`), a conjugate-linear isometric involution with
-`⟪J_τ ξ, J_τ η⟫ = ⟪η, ξ⟫`, which exchanges the two representations:
-`J_τ π_τ(a) J_τ = π_τᵒᵖ((a⋆)ᵒᵖ)`.
+The two representations commute. The trace identity $`\tau(x x^*) = \tau(x^* x)` also makes
+$`\Lambda_\tau(x) \mapsto \Lambda_\tau(x^*)` isometric, so it extends to the conjugation
+$`J_\tau` of $`H_\tau` ({forward}`TauCeti.IsTrace.gnsConj`), a conjugate-linear isometric
+involution with $`\langle J_\tau \xi, J_\tau \eta \rangle = \langle \eta, \xi \rangle`, which
+exchanges the two representations:
+$`J_\tau \pi_\tau(a) J_\tau = \pi_\tau^{\mathrm{op}}((a^*)^{\mathrm{op}})`.
 
 These are the unbounded counterparts of the GNS space, right representation and modular
 conjugation of a tracial positive functional
-(`TauCeti.Analysis.CStarAlgebra.GNS.RightRepresentation`,
-`TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Basic`), except that only the elements of `𝔫_τ`,
-not all of `B`, have a class in `H_τ`. They are the data from which the Hilbert algebra of `τ`
-and its von Neumann algebra `π_τ(B)''` are built.
+({module -checked}`TauCeti.Analysis.CStarAlgebra.GNS.RightRepresentation`,
+{module -checked}`TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Basic`), except that only the
+elements of $`\mathfrak{n}_\tau`, not all of $`B`, have a class in $`H_\tau`. They are the data
+from which the Hilbert algebra of $`\tau` and its von Neumann algebra $`\pi_\tau(B)''` are built.
 
 ## Main definitions
 
-* `TauCeti.IsTrace.bitrace`: the sesquilinear form `(x, y) ↦ τ(x⋆y)` on `𝔫_τ`.
-* `TauCeti.IsTrace.PreGNS`, `TauCeti.IsTrace.GNS`: `𝔫_τ` with the semi-inner product `τ(x⋆y)`,
-  and its Hilbert space completion `H_τ`.
-* `TauCeti.IsTrace.toGNS`: the class map `Λ_τ : 𝔫_τ → H_τ`.
-* `TauCeti.IsTrace.gnsNonUnitalStarAlgHom`: the left representation `π_τ` of `B` on `H_τ`.
-* `TauCeti.IsTrace.gnsRightNonUnitalStarAlgHom`: the right representation `π_τᵒᵖ` of `Bᵐᵒᵖ`.
-* `TauCeti.IsTrace.gnsConj`: the conjugation `J_τ`, extending `Λ_τ(x) ↦ Λ_τ(x⋆)`.
+* {forward}`TauCeti.IsTrace.bitrace`: the sesquilinear form $`(x, y) \mapsto \tau(x^* y)` on
+  $`\mathfrak{n}_\tau`.
+* {forward}`TauCeti.IsTrace.PreGNS`, {forward}`TauCeti.IsTrace.GNS`: $`\mathfrak{n}_\tau` with
+  the semi-inner product $`\tau(x^* y)`, and its Hilbert space completion $`H_\tau`.
+* {forward}`TauCeti.IsTrace.toGNS`: the class map $`\Lambda_\tau : \mathfrak{n}_\tau \to H_\tau`.
+* {forward}`TauCeti.IsTrace.gnsNonUnitalStarAlgHom`: the left representation $`\pi_\tau` of
+  $`B` on $`H_\tau`.
+* {forward}`TauCeti.IsTrace.gnsRightNonUnitalStarAlgHom`: the right representation
+  $`\pi_\tau^{\mathrm{op}}` of $`B^{\mathrm{op}}`.
+* {forward}`TauCeti.IsTrace.gnsConj`: the conjugation $`J_\tau`, extending
+  $`\Lambda_\tau(x) \mapsto \Lambda_\tau(x^*)`.
 
 ## Main results
 
-* `TauCeti.IsTrace.inner_toGNS`, `TauCeti.IsTrace.norm_toGNS_sq`: `⟪Λ_τ(x), Λ_τ(y)⟫ = τ(x⋆y)`
-  and `‖Λ_τ(x)‖² = τ(x⋆x)`.
-* `TauCeti.IsTrace.toGNS_eq_zero_iff`, `TauCeti.IsTrace.denseRange_toGNS`: the kernel and the
-  dense range of `Λ_τ`.
-* `TauCeti.IsTrace.gnsNonUnitalStarAlgHom_apply_toGNS`,
-  `TauCeti.IsTrace.gnsRightNonUnitalStarAlgHom_apply_toGNS`: `π_τ(a) Λ_τ(x) = Λ_τ(a x)` and
-  `π_τᵒᵖ(bᵒᵖ) Λ_τ(x) = Λ_τ(x b)`.
-* `TauCeti.IsTrace.commute_gnsNonUnitalStarAlgHom_gnsRightNonUnitalStarAlgHom`: `π_τ(B)` and
-  `π_τᵒᵖ(Bᵐᵒᵖ)` commute.
-* `TauCeti.IsTrace.gnsConj_apply_toGNS`, `TauCeti.IsTrace.gnsConj_gnsConj`,
-  `TauCeti.IsTrace.inner_gnsConj_gnsConj`: `J_τ Λ_τ(x) = Λ_τ(x⋆)`, `J_τ² = 1` and `J_τ` is
-  antiunitary.
-* `TauCeti.IsTrace.gnsConj_gnsNonUnitalStarAlgHom_gnsConj`:
-  `J_τ π_τ(a) J_τ = π_τᵒᵖ((a⋆)ᵒᵖ)`.
+* {forward}`TauCeti.IsTrace.inner_toGNS`, {forward}`TauCeti.IsTrace.norm_toGNS_sq`:
+  $`\langle \Lambda_\tau(x), \Lambda_\tau(y) \rangle = \tau(x^* y)` and
+  $`\|\Lambda_\tau(x)\|^2 = \tau(x^* x)`.
+* {forward}`TauCeti.IsTrace.toGNS_eq_zero_iff`, {forward}`TauCeti.IsTrace.denseRange_toGNS`: the
+  kernel and the dense range of $`\Lambda_\tau`.
+* {forward}`TauCeti.IsTrace.gnsNonUnitalStarAlgHom_apply_toGNS`,
+  {forward}`TauCeti.IsTrace.gnsRightNonUnitalStarAlgHom_apply_toGNS`:
+  $`\pi_\tau(a) \Lambda_\tau(x) = \Lambda_\tau(a x)` and
+  $`\pi_\tau^{\mathrm{op}}(b^{\mathrm{op}}) \Lambda_\tau(x) = \Lambda_\tau(x b)`.
+* {forward}`TauCeti.IsTrace.commute_gnsNonUnitalStarAlgHom_gnsRightNonUnitalStarAlgHom`:
+  $`\pi_\tau(B)` and $`\pi_\tau^{\mathrm{op}}(B^{\mathrm{op}})` commute.
+* {forward}`TauCeti.IsTrace.gnsConj_apply_toGNS`, {forward}`TauCeti.IsTrace.gnsConj_gnsConj`,
+  {forward}`TauCeti.IsTrace.inner_gnsConj_gnsConj`:
+  $`J_\tau \Lambda_\tau(x) = \Lambda_\tau(x^*)`, $`J_\tau^2 = 1` and $`J_\tau` is antiunitary.
+* {forward}`TauCeti.IsTrace.gnsConj_gnsNonUnitalStarAlgHom_gnsConj`:
+  $`J_\tau \pi_\tau(a) J_\tau = \pi_\tau^{\mathrm{op}}((a^*)^{\mathrm{op}})`.
 
 ## References
 
 * Jacques Dixmier, _Traces sur les C\*-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I, pp. 229–231: the bitrace of a trace and the Hilbert space it defines.
-* The constructions follow Mathlib's `Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal` for a
-  positive linear functional: `TauCeti.IsTrace.PreGNS` follows `PositiveLinearMap.PreGNS`, and
-  `TauCeti.IsTrace.gnsNonUnitalStarAlgHom` follows `PositiveLinearMap.gnsNonUnitalStarAlgHom`;
-  the right representation and the conjugation follow Tau Ceti's
-  `PositiveLinearMap.gnsRightNonUnitalStarAlgHom` and `PositiveLinearMap.gnsConj` for a tracial
-  positive functional.
+* The constructions follow Mathlib's {module}`Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`
+  for a positive linear functional: {forward}`TauCeti.IsTrace.PreGNS` follows
+  {name}`PositiveLinearMap.PreGNS`, and {forward}`TauCeti.IsTrace.gnsNonUnitalStarAlgHom` follows
+  {name}`PositiveLinearMap.gnsNonUnitalStarAlgHom`; the right representation and the conjugation
+  follow Tau Ceti's
+  {name (scope := "TauCeti.Analysis.CStarAlgebra.GNS.RightRepresentation")}`PositiveLinearMap.gnsRightNonUnitalStarAlgHom`
+  and
+  {name (scope := "TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Basic")}`PositiveLinearMap.gnsConj`
+  for a tracial positive functional.
 -/
 
 public section

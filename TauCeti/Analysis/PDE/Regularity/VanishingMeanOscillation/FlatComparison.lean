@@ -23,56 +23,64 @@ set_option doc.verso true
 /-!
 # Comparison with a flat problem at a flat boundary piece
 
-Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure, with exterior density at least `κ > 0` up to a scale
-`r₀`, let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let `A`
-be a constant matrix, uniformly elliptic with the same constants, and let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. Let `B_R = B(x₀, R)`, `R ≤ r₀`, let `ν` be a unit vector,
-`h(z) = ⟪z - x₀, ν⟫`, and suppose that inside `B_R` the set `Ω` is trapped between the hyperplanes
-`{h = ±δR}`:
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure, with exterior density at
+least $`\kappa > 0` up to a scale $`r_0`, let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda \le K \lambda`, let $`A` be a constant matrix,
+uniformly elliptic with the same constants, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`. Let
+$`B_R = B(x_0, R)`, $`R \le r_0`, let $`\nu` be a unit vector,
+$`h(z) = \langle z - x_0, \nu \rangle`, and suppose that inside $`B_R` the set $`\Omega` is
+trapped between the hyperplanes $`\{h = \pm\delta R\}`:
 
-`B_R ∩ {h > δR} ⊆ Ω` and `B_R ∩ Ω ⊆ {h > -δR}`.
+$`B_R \cap \{h > \delta R\} \subseteq \Omega` and $`B_R \cap \Omega \subseteq \{h > -\delta R\}`.
 
-At a frontier point of a `(δ, R)`-Reifenberg-flat domain (`Set.IsReifenbergFlat`) this holds at
-every scale up to `R`. This file proves that `u` is then close in energy to a solution of a frozen
-problem on a flat half-ball: with `H = {h > δR}` there is `v ∈ H¹(B_{R/4})`, vanishing on
-`B_{R/4} \ H` and solving `-∂ᵢ(Aⁱʲ ∂ⱼv) = 0` weakly on `B_{R/4} ∩ H`, with
+At a frontier point of a $`(\delta, R)`-Reifenberg-flat domain
+({name (scope := "TauCeti.Analysis.InnerProductSpace.ReifenbergFlat")}`Set.IsReifenbergFlat`)
+this holds at every scale up to $`R`. This file proves that $`u` is then close in energy to a
+solution of a frozen problem on a flat half-ball: with $`H = \{h > \delta R\}` there is
+$`v \in H^1(B_{R/4})`, vanishing on $`B_{R/4} \setminus H` and solving
+$`-\partial_i(A^{ij} \partial_j v) = 0` weakly on $`B_{R/4} \cap H`, with
 
-`⨍_{B_{R/4}} ‖1_Ω ∇u - ∇v‖²`
-`  ≤ C (((⨍_{B_{R/2}} 1_Ω θ / λ)^γ + δ^γ) ⨍_{B_R} ‖1_Ω ∇u‖² + λ⁻² ⨍_{B_R} ‖1_Ω G‖²)`,
+$$`⨍_{B_{R/4}} \|1_\Omega \nabla u - \nabla v\|^2 \le C \left(\left(\left(⨍_{B_{R/2}} 1_\Omega \theta / \lambda\right)^\gamma + \delta^\gamma\right) ⨍_{B_R} \|1_\Omega \nabla u\|^2 + \lambda^{-2} ⨍_{B_R} \|1_\Omega G\|^2\right),`
 
-where `θ = ‖a - A‖` and `γ > 0`, `C` depend only on `n`, `K` and `κ` (in `TauCeti.PDE`,
-`exists_ae_eq_zero_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`).
-The function `v` has exactly the form, zero below a hyperplane and a solution above it, that the
+where $`\theta = \|a - A\|` and $`\gamma > 0`, $`C` depend only on $`n`, $`K` and $`\kappa`
+({forward}`TauCeti.PDE.exists_ae_eq_zero_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`).
+The function $`v` has exactly the form, zero below a hyperplane and a solution above it, that the
 decay estimates at a flat boundary for constant coefficients take as hypothesis
-(`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le`). This is the flat approximation
-at boundary balls in the method of Byun and Wang for `W^{1,p}` estimates on Reifenberg-flat
-domains, which compares the solution with a solution of a constant-coefficient problem on a
-half-ball. Byun and Wang argue by compactness; the estimate here is quantitative, with the
-flatness entering through `δ^γ`.
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.ConstantCoefficientDecay")}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le`).
+This is the flat approximation at boundary balls in the method of Byun and Wang for $`W^{1,p}`
+estimates on Reifenberg-flat domains, which compares the solution with a solution of a
+constant-coefficient problem on a half-ball. Byun and Wang argue by compactness; the estimate here
+is quantitative, with the flatness entering through $`\delta^\gamma`.
 
 ## The argument
 
 * *Splitting off the datum.* As for the comparison with a frozen problem up to the boundary
-  (`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`),
-  `u = u₁ + u₂` with `u₁ ∈ H¹₀(Ω)` carrying the datum `1_{B_R} G` and Meyers' estimate up to the
-  boundary bounding `1_Ω ∇u₂` in `L^{2+ε}(B_{R/2})`.
-* *Cutting off across the boundary layer.* Let `ū` be the zero extension of `u₂`, restricted to
-  `B_{R/4}`, and `ψ = ζ ū` for a smooth cutoff `ζ` of `h` vanishing below `δR` and equal to one
-  above `2δR`, with `‖∇ζ‖ ≲ 1/(δR)`. Since `ū` vanishes below the level `-δR`, the Poincaré
-  inequality near that hyperplane
-  (`TauCeti.W1p.setIntegral_inter_ball_value_sq_le_of_forall_lt_inner_sub`) bounds
-  `‖∇(ψ - ū)‖²` by the energy of `u₂` in the layer `S = {-δR < h < 2δR}`.
-* *Two frozen replacements.* On `V = B_{R/4} ∩ H ⊆ Ω` the replacement `w₁` of `u₂` is close to
-  `u₂` by the frozen comparison
-  (`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`, in the form
-  `exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le_of_forall_eq_zero`
-  in `TauCeti.PDE`), and the replacement `w` of `ψ` has `‖∇(w₁ - w)‖ ≤ (Λ/λ + 1) ‖∇(ψ - ū)‖`
-  (`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule`). The function
-  `v` is `w` on `V` and zero off `H` (`TauCeti.W1p0.exists_restrictL_eq_and_value_eq_zero`).
+  ({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`),
+  $`u = u_1 + u_2` with $`u_1 \in H^1_0(\Omega)` carrying the datum $`1_{B_R} G` and Meyers'
+  estimate up to the boundary bounding $`1_\Omega \nabla u_2` in $`L^{2+\varepsilon}(B_{R/2})`.
+* *Cutting off across the boundary layer.* Let $`\bar u` be the zero extension of $`u_2`,
+  restricted to $`B_{R/4}`, and $`\psi = \zeta \bar u` for a smooth cutoff $`\zeta` of $`h`
+  vanishing below $`\delta R` and equal to one above $`2\delta R`, with
+  $`\|\nabla\zeta\| \lesssim 1/(\delta R)`. Since $`\bar u` vanishes below the level $`-\delta R`,
+  the Poincaré inequality near that hyperplane
+  ({name}`TauCeti.W1p.setIntegral_inter_ball_value_sq_le_of_forall_lt_inner_sub`) bounds
+  $`\|\nabla(\psi - \bar u)\|^2` by the energy of $`u_2` in the layer
+  $`S = \{-\delta R < h < 2\delta R\}`.
+* *Two frozen replacements.* On $`V = B_{R/4} \cap H \subseteq \Omega` the replacement $`w_1` of
+  $`u_2` is close to $`u_2` by the frozen comparison
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`, in the form
+  {name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le_of_forall_eq_zero`),
+  and the replacement $`w` of $`\psi` has
+  $`\|\nabla(w_1 - w)\| \le (\Lambda/\lambda + 1) \|\nabla(\psi - \bar u)\|`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule`). The
+  function $`v` is $`w` on $`V` and zero off $`H`
+  ({name}`TauCeti.W1p0.exists_restrictL_eq_and_value_eq_zero`).
 * *Hölder's inequality with Meyers' bound.* The coefficient term is bounded as in the frozen
-  comparison. The layer term is small because the layer fills a fraction at most `3 · 2^{n+3} δ`
-  of `B_{R/2}` (`MeasureTheory.Measure.addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le`).
-* *Thick layers.* For `δ > 1/16` the function `v = 0` will do.
+  comparison. The layer term is small because the layer fills a fraction at most
+  $`3 \cdot 2^{n+3} \delta` of $`B_{R/2}`
+  ({name}`MeasureTheory.Measure.addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le`).
+* *Thick layers.* For $`\delta > 1/16` the function $`v = 0` will do.
 
 ## References
 

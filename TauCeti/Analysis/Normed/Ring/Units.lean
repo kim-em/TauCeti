@@ -19,48 +19,53 @@ set_option doc.verso true
 # Units of normed rings
 
 In a normed ring with summable geometric series, the units form an open subspace with continuous
-inversion (`NormedRing.instIsOpenUnits`), so the results of
-`TauCeti.Topology.Algebra.IsOpenUnits` and `TauCeti.Topology.Algebra.Ring.MaximalIdeals` apply:
-`Ring.inverse` is continuous wherever the nonunits form an open set, and the Jacobson radical is
-closed.
+inversion ({forward}`NormedRing.instIsOpenUnits`), so the results of
+{module}`TauCeti.Topology.Algebra.IsOpenUnits` and
+{module -checked}`TauCeti.Topology.Algebra.Ring.MaximalIdeals` apply:
+{name}`Ring.inverse` is continuous wherever the nonunits form an open set, and the Jacobson radical
+is closed.
 
-The Neumann series also gives explicit bounds: `‖(1 - x)⁻¹‖ ≤ ‖1‖ - 1 + (1 - ‖x‖)⁻¹` when
-`‖x‖ < 1`, and `‖(u + t)⁻¹‖ ≤ ‖u⁻¹‖ / (1 - ‖u⁻¹‖ * ‖t‖)` for a unit `u` with
-`‖u⁻¹‖ * ‖t‖ < 1`; in particular `(1 - w) * u + d` is a unit with
-`‖((1 - w) * u + d)⁻¹‖ ≤ M / (1 - ‖w‖ - M * ‖d‖)` when `‖u⁻¹‖ ≤ M` and `M * ‖d‖ < 1 - ‖w‖`
-(which forces `‖w‖ < 1`).
-Dually, if `a` is a unit and `a + t` is not, then `‖a⁻¹‖⁻¹ ≤ ‖t‖`
-(`NormedRing.inv_norm_inverse_le_norm_of_not_isUnit_add`).
-An element `x` with `‖x y - 1‖ < 1` and `‖y x - 1‖ < 1` for some `y` is a unit
-(`NormedRing.isUnit_of_norm_mul_sub_one_lt`), and if `U V = 1` then `‖P Q - 1‖` is controlled by
-`‖P - U‖` and `‖Q - V‖` (`NormedRing.norm_mul_sub_one_le_of_mul_eq_one`).
-Mathlib records these inverses only through asymptotic `O`-bounds such as
-`NormedRing.inverse_add_norm`; the explicit constants are needed for inductive constructions
+The Neumann series also gives explicit bounds: $`\|(1 - x)^{-1}\| \le \|1\| - 1 + (1 - \|x\|)^{-1}`
+when $`\|x\| < 1`, and $`\|(u + t)^{-1}\| \le \|u^{-1}\| / (1 - \|u^{-1}\| \|t\|)` for a unit
+$`u` with $`\|u^{-1}\| \|t\| < 1`; in particular $`(1 - w) u + d` is a unit with
+$`\|((1 - w) u + d)^{-1}\| \le M / (1 - \|w\| - M \|d\|)` when $`\|u^{-1}\| \le M` and
+$`M \|d\| < 1 - \|w\|` (which forces $`\|w\| < 1`).
+Dually, if $`a` is a unit and $`a + t` is not, then $`\|a^{-1}\|^{-1} \le \|t\|`
+({forward}`NormedRing.inv_norm_inverse_le_norm_of_not_isUnit_add`).
+An element $`x` with $`\|x y - 1\| < 1` and $`\|y x - 1\| < 1` for some $`y` is a unit
+({forward}`NormedRing.isUnit_of_norm_mul_sub_one_lt`), and if $`U V = 1` then $`\|P Q - 1\|` is
+controlled by $`\|P - U\|` and $`\|Q - V\|`
+({forward}`NormedRing.norm_mul_sub_one_le_of_mul_eq_one`).
+Mathlib records these inverses only through asymptotic $`O`-bounds such as
+{name}`NormedRing.inverse_add_norm`; the explicit constants are needed for inductive constructions
 that perturb a unit infinitely often, such as Cohen–Hewitt factorization.
 
-If a perturbed unit `u + D` is a unit and `θ = ‖u⁻¹ * D‖ < 1`, then the relative inverse
-satisfies `‖(u + D)⁻¹ * u - 1‖ ≤ θ / (1 - θ)`. This follows from the same bound on the
-displacement of a left inverse of `1 + E` with `‖E‖ = θ` (which also specializes directly to
-`NormedRing.norm_units_inv_sub_one_le` and `NormedRing.norm_units_inv_sub_one_lt_one` for a unit
-near `1`). If geometric series are summable, the bound `θ < 1` ensures that `u + D` is a unit.
+If a perturbed unit $`u + D` is a unit and $`\theta = \|u^{-1} D\| < 1`, then the relative inverse
+satisfies $`\|(u + D)^{-1} u - 1\| \le \theta / (1 - \theta)`. This follows from the same bound on
+the displacement of a left inverse of $`1 + E` with $`\|E\| = \theta` (which also specializes
+directly to {forward}`NormedRing.norm_units_inv_sub_one_le` and
+{forward}`NormedRing.norm_units_inv_sub_one_lt_one` for a unit near $`1`). If geometric series are
+summable, the bound $`\theta < 1` ensures that $`u + D` is a unit.
 
-For `‖u - 1‖ < 1 / 2`, right multiplication by the inverse at most doubles the norm
-(`Units.norm_mul_inv_le_two_mul`). If `g` and `h` are both within distance `1 / 2` of one,
-`Units.norm_commutator_sub_one_le` gives `‖⁅g, h⁆ - 1‖ ≤ 8 * ‖g - 1‖ * ‖h - 1‖`.
-If also `‖g - 1‖ < 1 / 16`, then `Units.norm_commutator_sub_one_le_half` bounds the left
-side by `‖h - 1‖ / 2`. This contraction gives small centralizing elements in discrete
+For $`\|u - 1\| < 1 / 2`, right multiplication by the inverse at most doubles the norm
+({forward}`Units.norm_mul_inv_le_two_mul`). If $`g` and $`h` are both within distance $`1 / 2` of
+one, {forward}`Units.norm_commutator_sub_one_le` gives
+$`\|[g, h] - 1\| \le 8 \|g - 1\| \|h - 1\|`.
+If also $`\|g - 1\| < 1 / 16`, then {forward}`Units.norm_commutator_sub_one_le_half` bounds the
+left side by $`\|h - 1\| / 2`. This contraction gives small centralizing elements in discrete
 linear groups.
 
 The perturbation factorization is adapted from [Axiom Math's
-`AreaLaw2D`](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Normed/Ring/NeumannInverse.lean#L45-L86),
+AreaLaw2D](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Normed/Ring/NeumannInverse.lean#L45-L86),
 credited there to the TNLean contributors and LionSR/QICLean.
 
 When the ring is moreover a real normed space, its unit group is an open subset of a normed space,
-hence locally path connected (`Units.instLocallyPathConnectedSpace`), so the path component of `1`
-is the identity component `Subgroup.connectedComponentOfOne Rˣ`. Every `g` with `‖g - 1‖ < 1` is a
-unit and the segment from `1` to `g` stays in that ball, so these units form a connected
-neighbourhood of `1` (`TauCeti.isConnected_setOf_norm_sub_one_lt`), which therefore generates the
-identity component (`TauCeti.closure_setOf_norm_sub_one_lt_eq_connectedComponentOfOne`); see
+hence locally path connected ({name}`Units.instLocallyPathConnectedSpace`), so the path component
+of $`1` is the identity component {name}`Subgroup.connectedComponentOfOne` of $`R^\times`. Every
+$`g` with $`\|g - 1\| < 1` is a unit and the segment from $`1` to $`g` stays in that ball, so these
+units form a connected neighbourhood of $`1` ({forward}`TauCeti.isConnected_setOf_norm_sub_one_lt`),
+which therefore generates the identity component
+({forward}`TauCeti.closure_setOf_norm_sub_one_lt_eq_connectedComponentOfOne`); see
 G. Horváth and T. Kania, _Twisting exponential spectra_, Lemma 2.1.
 -/
 

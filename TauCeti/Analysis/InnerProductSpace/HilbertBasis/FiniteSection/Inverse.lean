@@ -13,39 +13,44 @@ set_option doc.verso true
 /-!
 # Inverses of finite sections, extended by zero
 
-Let `T` be a bounded operator on a Hilbert space with a Hilbert basis `b` indexed by `ℕ`, let
-`Aₙ = T.finiteSection b n` be its compression to the first `n + 1` coordinates, and let `Jₙ` be
-the inclusion of these coordinates. The finite-section method solves `T x = y` approximately by
-`xₙ = Jₙ Aₙ⁻¹ Jₙ† y`. This file packages the operator `Bₙ = Jₙ Aₙ⁻¹ Jₙ†` as
-`ContinuousLinearMap.finiteInverseExtension`, using the totalized inverse `Ring.inverse`, so that
-`Bₙ = 0` when `Aₙ` is singular.
+Let $`T` be a bounded operator on a Hilbert space with a Hilbert basis $`b` indexed by
+{lean}`ℕ`, let $`A_n` = {name}`ContinuousLinearMap.finiteSection` of $`T` along $`b` at $`n` be
+its compression to the first $`n + 1` coordinates, and let $`J_n` be the inclusion of these
+coordinates. The finite-section method solves $`T x = y` approximately by
+$`x_n = J_n A_n^{-1} J_n^\dagger y`. This file packages the operator
+$`B_n = J_n A_n^{-1} J_n^\dagger` as {forward}`ContinuousLinearMap.finiteInverseExtension`,
+using the totalized inverse {name}`Ring.inverse`, so that $`B_n = 0` when $`A_n` is singular.
 
-On the finite corner `Bₙ` inverts the zero-extended finite section `Pₙ T Pₙ` whenever `Aₙ` is
-invertible, and it vanishes on the orthogonal complement of the corner. Its adjoint is the
-extended inverse of the adjoint finite section. When the finite sections are stable, `Bₙ`
-converges strongly to `T⁻¹`, and its adjoint converges strongly to `(T⁻¹)†`. The convergence
-tolerates perturbed right-hand sides: if the truncations `Pₙ yₙ` converge to `y`, then
-`Bₙ yₙ → T⁻¹ y`, with an explicit error bound on every stable index. For `T = 1` the extended
-inverses are the coordinate projections `Pₙ`, which converge strongly but not in norm to `1`,
-since `‖1 - Pₙ‖ = 1`.
+On the finite corner $`B_n` inverts the zero-extended finite section $`P_n T P_n` whenever
+$`A_n` is invertible, and it vanishes on the orthogonal complement of the corner. Its adjoint is
+the extended inverse of the adjoint finite section. When the finite sections are stable, $`B_n`
+converges strongly to $`T^{-1}`, and its adjoint converges strongly to $`(T^{-1})^\dagger`. The
+convergence tolerates perturbed right-hand sides: if the truncations $`P_n y_n` converge to
+$`y`, then $`B_n y_n \to T^{-1} y`, with an explicit error bound on every stable index. For
+$`T = 1` the extended inverses are the coordinate projections $`P_n`, which converge strongly
+but not in norm to $`1`, since $`\|1 - P_n\| = 1`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.finiteInverseExtension T b n`: the operator `Jₙ Aₙ⁻¹ Jₙ†`.
+* {forward}`ContinuousLinearMap.finiteInverseExtension` of $`T`, $`b` and $`n`: the operator
+  $`J_n A_n^{-1} J_n^\dagger`.
 
 ## Main results
 
-* `ContinuousLinearMap.finiteInverseExtension_comp_zeroExtendedFiniteSection` and
-  `ContinuousLinearMap.zeroExtendedFiniteSection_comp_finiteInverseExtension`: `Bₙ` inverts
-  `Pₙ T Pₙ` on the finite corner.
-* `ContinuousLinearMap.adjoint_finiteInverseExtension`: `Bₙ†` is the extended inverse for `T†`.
-* `ContinuousLinearMap.norm_finiteInverseExtension_apply_sub_le`: the error estimate
-  `‖Bₙ y - x‖ ≤ (1 + M ‖T‖) ‖x - Pₙ x‖ + M ‖Pₙ (y - T x)‖` when `‖Aₙ⁻¹‖ ≤ M`.
-* `ContinuousLinearMap.tendsto_finiteInverseExtension`: strong convergence `Bₙ → T⁻¹` under
-  stability, and `ContinuousLinearMap.tendsto_adjoint_finiteInverseExtension` for the adjoints.
-* `ContinuousLinearMap.finiteInverseExtension_id`: the extended inverses of the identity are the
-  projections `Pₙ`, which do not converge to `1` in norm, by
-  `HilbertBasis.norm_one_sub_finiteProjection`.
+* {forward}`ContinuousLinearMap.finiteInverseExtension_comp_zeroExtendedFiniteSection` and
+  {forward}`ContinuousLinearMap.zeroExtendedFiniteSection_comp_finiteInverseExtension`: $`B_n`
+  inverts $`P_n T P_n` on the finite corner.
+* {forward}`ContinuousLinearMap.adjoint_finiteInverseExtension`: $`B_n^\dagger` is the extended
+  inverse for $`T^\dagger`.
+* {forward}`ContinuousLinearMap.norm_finiteInverseExtension_apply_sub_le`: the error estimate
+  $`\|B_n y - x\| \le (1 + M \|T\|) \|x - P_n x\| + M \|P_n (y - T x)\|` when
+  $`\|A_n^{-1}\| \le M`.
+* {forward}`ContinuousLinearMap.tendsto_finiteInverseExtension`: strong convergence
+  $`B_n \to T^{-1}` under stability, and
+  {forward}`ContinuousLinearMap.tendsto_adjoint_finiteInverseExtension` for the adjoints.
+* {forward}`ContinuousLinearMap.finiteInverseExtension_id`: the extended inverses of the identity
+  are the projections $`P_n`, which do not converge to $`1` in norm, by
+  {name}`HilbertBasis.norm_one_sub_finiteProjection`.
 
 ## References
 

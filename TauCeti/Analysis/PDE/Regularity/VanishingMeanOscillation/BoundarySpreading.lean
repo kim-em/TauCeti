@@ -16,60 +16,68 @@ set_option doc.verso true
 /-!
 # Spreading of the level sets of the gradient's maximal function at the boundary
 
-Let `Ω ⊆ ℝ^{n+1}` be open and of finite measure, let `a` be measurable and uniformly elliptic on
-`Ω` with constants `0 < λ ≤ Λ ≤ K λ`, and let `u ∈ H¹₀(Ω)` solve
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and of finite measure, let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda \le K \lambda`, and let
+$`u \in H^1_0(\Omega)` solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`.
 
-Let `f = M(‖1_Ω ∇u‖²)` and `g = M(‖1_Ω G‖²)` be the centred maximal functions
-(`TauCeti.maximalFunction`) of the squared gradient and datum, extended by zero outside `Ω`. This
-file proves that the level sets of `f` spread at the balls near the boundary of `Ω`, where `Ω` is
-flat and `a` has small mean oscillation. There is `N > 1`, depending only on `n` and `K`, such
-that for every `ε > 0` some `δ > 0`, depending only on `n`, `K`, `ε` and an exterior density
-constant `κ`, has the following property: if `B(x, r)` lies within `4 r` of a point `x₀` at which
-`Ω` is trapped between two hyperplanes at distance `δ · 80 r` from `x₀` inside `B(x₀, 80 r)`, if
-the deviation of `a` from a constant elliptic matrix, extended by zero outside `Ω`, has mean at most
-`δ λ` over the whole ball `B(x₀, 40 r)`, and if some `y ∈ B(x, r)` has `f(y) ≤ t` and
-`g(y) ≤ δ λ² t`, then
+Let $`f = M(\|1_\Omega \nabla u\|^2)` and $`g = M(\|1_\Omega G\|^2)` be the centred maximal
+functions ({name}`TauCeti.maximalFunction`) of the squared gradient and datum, extended by zero
+outside $`\Omega`. This file proves that the level sets of $`f` spread at the balls near the
+boundary of $`\Omega`, where $`\Omega` is flat and $`a` has small mean oscillation. There is
+$`N > 1`, depending only on $`n` and $`K`, such that for every $`\varepsilon > 0` some
+$`\delta > 0`, depending only on $`n`, $`K`, $`\varepsilon` and an exterior density constant
+$`\kappa`, has the following property: if $`B(x, r)` lies within $`4 r` of a point $`x_0` at which
+$`\Omega` is trapped between two hyperplanes at distance $`\delta \cdot 80 r` from $`x_0` inside
+$`B(x_0, 80 r)`, if the deviation of $`a` from a constant elliptic matrix, extended by zero outside
+$`\Omega`, has mean at most $`\delta \lambda` over the whole ball $`B(x_0, 40 r)`, and if some
+$`y \in B(x, r)` has $`f(y) \le t` and $`g(y) \le \delta \lambda^2 t`, then
 
-`|{f > N t} ∩ B(x, r)| < ε |B(x, r)|`
+$`|\{f > N t\} \cap B(x, r)| < \varepsilon |B(x, r)|`
 
-(`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_ball_inter_subset`). The
-exterior of `Ω` is asked to have density at least `κ` in every ball centred outside `Ω` up to a
-scale `r₀ ≥ 80 r`.
+by
+{forward}`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_ball_inter_subset`.
+The exterior of $`\Omega` is asked to have density at least $`\kappa` in every ball centred outside
+$`\Omega` up to a scale $`r_0 \ge 80 r`.
 
-On a `(δ, R)`-Reifenberg-flat domain (`Set.IsReifenbergFlat`) with `δ` this small, both
-geometric hypotheses hold at every frontier point and every scale up to `R`. So the spreading
-holds at every ball `B(x, r)` with `x ∈ Ω`, `80 r ≤ R` and `B(x, 4 r) ⊄ Ω`, as soon as for every
-frontier point `x₀` the deviation of `a` from a constant elliptic matrix, extended by zero outside
-`Ω`, has mean at most `δ λ` over `B(x₀, 40 r)`
-(`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_isReifenbergFlat`).
-The balls with `B(x, 4 r) ⊆ Ω` are those of the interior spreading
-`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`. Between them the two cover
-every ball centred in `Ω` of radius at most `R / 80`. After an assembly step not done here, they
-supply the spreading hypothesis of the covering lemma `TauCeti.setLIntegral_rpow_le_of_forall_ball`
-that turns it into `Lᵖ` bounds for `∇u`, `p > 2`, in the method of Byun and Wang.
+On a $`(\delta, R)`-Reifenberg-flat domain ({name}`Set.IsReifenbergFlat`) with $`\delta` this
+small, both geometric hypotheses hold at every frontier point and every scale up to $`R`. So the
+spreading holds at every ball $`B(x, r)` with $`x \in \Omega`, $`80 r \le R` and
+$`B(x, 4 r) \not\subseteq \Omega`, as soon as for every frontier point $`x_0` the deviation of $`a`
+from a constant elliptic matrix, extended by zero outside $`\Omega`, has mean at most
+$`\delta \lambda` over $`B(x_0, 40 r)`
+({forward}`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_isReifenbergFlat`).
+The balls with $`B(x, 4 r) \subseteq \Omega` are those of the interior spreading
+{name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Spreading")}`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`.
+Between them the two cover every ball centred in $`\Omega` of radius at most $`R / 80`. After an
+assembly step not done here, they supply the spreading hypothesis of the covering lemma
+{name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.setLIntegral_rpow_le_of_forall_ball`
+that turns it into $`L^p` bounds for $`\nabla u`, $`p > 2`, in the method of Byun and Wang.
 
 ## The argument
 
-* *Comparison with a flat problem.* The comparison at a flat boundary piece (in `TauCeti.PDE`,
-  `exists_ae_eq_zero_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`)
-  at scale `R = 80 r` gives `v ∈ H¹(B(x₀, 20 r))`, zero below a hyperplane and solving
-  `-div(A ∇v) = 0` above it, with
-  `⨍_{B(x₀, 20 r)} ‖1_Ω ∇u - ∇v‖² ≤ C ((osc / λ)^γ + δ^γ) ⨍_{B(x₀, 80 r)} ‖1_Ω ∇u‖² + …`.
-  Since `y ∈ B(x₀, 80 r)`, the bounds on `f(y)` and `g(y)` bound the averages over `B(x₀, 80 r)`
-  by `2ᵈ t` and `2ᵈ δ λ² t` (`TauCeti.setAverage_norm_rpow_le_of_maximalFunction_le`), so the
-  comparison error is at most `η t` with `η = 2 C⁺ 2ᵈ (δ^γ + δ)`.
-* *Spreading near the flat solution.* The matrix `A / λ` has ellipticity constants `1` and `K`,
-  and `v` solves its equation too. The spreading near a flat-boundary solution
-  (`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`)
-  applies with `F = 1_Ω ∇u` on `B(x₀, 20 r)`, since `dist x x₀ + r ≤ 5 r`, and bounds the measure
-  of `{f > N t} ∩ B(x, r)` by `8ᵈ η |B(x₀, 10 r)| = 80ᵈ η |B(x, r)|`, which is below
-  `ε |B(x, r)|` for small `δ`.
-* *Reifenberg-flat domains.* For `x ∈ Ω` with `B(x, 4 r) ⊄ Ω`, the preconnected ball `B(x, 4 r)`
-  meets the frontier of `Ω` at some `x₀`. Reifenberg flatness at `x₀` and scale `80 r` gives the
-  two hyperplanes, and for `δ ≤ 1/2` the exterior density `κ = 8^{-d}` up to `2 R`
-  (`Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`).
+* *Comparison with a flat problem.* The comparison at a flat boundary piece
+  ({name}`TauCeti.PDE.exists_ae_eq_zero_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`)
+  at scale $`R = 80 r` gives $`v \in H^1(B(x_0, 20 r))`, zero below a hyperplane and solving
+  $`-\operatorname{div}(A \nabla v) = 0` above it, with
+  $$`⨍_{B(x_0, 20 r)} \|1_\Omega \nabla u - \nabla v\|^2 \le C \left(\left(\frac{\mathrm{osc}}{\lambda}\right)^\gamma + \delta^\gamma\right) ⨍_{B(x_0, 80 r)} \|1_\Omega \nabla u\|^2 + \cdots`.
+  Since $`y \in B(x_0, 80 r)`, the bounds on $`f(y)` and $`g(y)` bound the averages over
+  $`B(x_0, 80 r)` by $`2^d t` and $`2^d \delta \lambda^2 t`
+  ({name}`TauCeti.setAverage_norm_rpow_le_of_maximalFunction_le`), so the comparison error is at
+  most $`\eta t` with $`\eta = 2 C^+ 2^d (\delta^\gamma + \delta)`.
+* *Spreading near the flat solution.* The matrix $`A / \lambda` has ellipticity constants $`1` and
+  $`K`, and $`v` solves its equation too. The spreading near a flat-boundary solution
+  ({name}`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`)
+  applies with $`F = 1_\Omega \nabla u` on $`B(x_0, 20 r)`, since
+  $`\operatorname{dist}(x, x_0) + r \le 5 r`, and bounds the measure of
+  $`\{f > N t\} \cap B(x, r)` by $`8^d \eta |B(x_0, 10 r)| = 80^d \eta |B(x, r)|`, which is below
+  $`\varepsilon |B(x, r)|` for small $`\delta`.
+* *Reifenberg-flat domains.* For $`x \in \Omega` with $`B(x, 4 r) \not\subseteq \Omega`, the
+  preconnected ball $`B(x, 4 r)` meets the frontier of $`\Omega` at some $`x_0`. Reifenberg
+  flatness at $`x_0` and scale $`80 r` gives the two hyperplanes, and for $`\delta \le 1/2` the
+  exterior density $`\kappa = 8^{-d}` up to $`2 R`
+  ({name}`Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`).
 
 ## References
 

@@ -16,64 +16,86 @@ set_option doc.verso true
 /-!
 # The domain ideal of a trace on a C⋆-algebra and the linear extension
 
-For a trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`), the *domain* `𝔪_τ` is the complex
-span of the finite part `𝔪_τ⁺ = {x ∈ B₊ : τ(x) < ∞}` (`TauCeti.domain`). Following
-Dixmier 1963, Lemme 3, p. 226:
+For a trace $`\tau` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`), the *domain*
+$`\mathfrak{m}_{\tau}` is the complex span of the finite part
+$`\mathfrak{m}_{\tau}^+ = \{x \in B_+ : \tau(x) < \infty\}` ({forward}`TauCeti.domain`).
+Following Dixmier 1963, Lemme 3, p. 226:
 
-* `𝔪_τ` is the span of the products `y⋆x` with `x, y` in the square-integrable ideal
-  `𝔫_τ = {x : τ(x⋆x) < ∞}` (`TauCeti.IsTrace.domain_eq_span_star_mul`). A positive
-  `x ∈ 𝔪_τ⁺` is `b⋆b` with `b ∈ 𝔫_τ`, and conversely the polarization
-  `4 y⋆x = Σ_{k=0}^{3} iᵏ (x + iᵏy)⋆(x + iᵏy)` writes `y⋆x` through elements of `𝔪_τ⁺`.
-* Hence `𝔪_τ` is a self-adjoint two-sided ideal (`TauCeti.IsTrace.domainIdeal`), since `𝔫_τ` is
-  one: `a y⋆x = (y a⋆)⋆x`.
-* `𝔪_τ ∩ B₊ = 𝔪_τ⁺` (`TauCeti.IsTrace.mem_domain_iff_of_nonneg`): every element of `𝔪_τ` is
-  `(p - q) + i (r - s)` with `p, q, r, s ∈ 𝔪_τ⁺`, so a positive element of `𝔪_τ`, being
-  self-adjoint, equals `p - q ≤ p`, and `𝔪_τ⁺` is hereditary.
-* `τ` extends uniquely to a complex-linear functional on `𝔪_τ`
-  (`TauCeti.IsTrace.existsUnique_linearMap`). The self-adjoint elements of `𝔪_τ` are the
-  differences `p - q`, and `p - q = p' - q'` forces `τ(p) - τ(q) = τ(p') - τ(q')` by additivity;
-  this real value (`TauCeti.selfAdjointTrace`) is real-linear, and the extension is
-  `z ↦ τ(ℜ z) + i τ(ℑ z)` (`TauCeti.IsTrace.linearMap`).
-* The extension is tracial: `τ(xz) = τ(zx)` for `x ∈ 𝔪_τ`, `z ∈ B`
-  (`TauCeti.IsTrace.linearMap_mul_comm`). Polarizing the trace identity gives
-  `τ(y⋆x) = τ(xy⋆)` for `x, y ∈ 𝔫_τ`, and for `x = b⋆b ∈ 𝔪_τ⁺` (`b ∈ 𝔫_τ`) both `τ(b⋆bz)`
-  and `τ(zb⋆b)` equal `τ(bzb⋆)`.
-* When `τ` is densely defined (`TauCeti.IsDenselyDefined`), `𝔪_τ` is dense in `B`
-  (`TauCeti.IsDenselyDefined.dense_domain`): its closure is a subspace containing `B₊`, which
-  spans `B`. Since `𝔪_τ ⊆ 𝔫_τ`, so is `𝔫_τ`
-  (`TauCeti.IsTrace.dense_sqIntegrable_of_isDenselyDefined`).
-* A trace finite on `B₊` has `𝔪_τ = B`; for the trace of a positive tracial functional `ω` the
-  extension is `ω` itself (`TauCeti.PositiveTracialFunctional.linearMap_toTrace`).
+* $`\mathfrak{m}_{\tau}` is the span of the products $`y^\star x` with $`x, y` in the
+  square-integrable ideal $`\mathfrak{n}_{\tau} = \{x : \tau(x^\star x) < \infty\}`
+  ({forward}`TauCeti.IsTrace.domain_eq_span_star_mul`). A positive
+  $`x \in \mathfrak{m}_{\tau}^+` is $`b^\star b` with $`b \in \mathfrak{n}_{\tau}`, and
+  conversely the polarization
+  $`4 y^\star x = \sum_{k=0}^{3} i^k (x + i^k y)^\star (x + i^k y)` writes $`y^\star x`
+  through elements of $`\mathfrak{m}_{\tau}^+`.
+* Hence $`\mathfrak{m}_{\tau}` is a self-adjoint two-sided ideal
+  ({forward}`TauCeti.IsTrace.domainIdeal`), since $`\mathfrak{n}_{\tau}` is one:
+  $`a y^\star x = (y a^\star)^\star x`.
+* $`\mathfrak{m}_{\tau} \cap B_+ = \mathfrak{m}_{\tau}^+`
+  ({forward}`TauCeti.IsTrace.mem_domain_iff_of_nonneg`): every element of
+  $`\mathfrak{m}_{\tau}` is $`(p - q) + i(r - s)` with
+  $`p, q, r, s \in \mathfrak{m}_{\tau}^+`, so a positive element of $`\mathfrak{m}_{\tau}`,
+  being self-adjoint, equals $`p - q \le p`, and $`\mathfrak{m}_{\tau}^+` is hereditary.
+* $`\tau` extends uniquely to a complex-linear functional on $`\mathfrak{m}_{\tau}`
+  ({forward}`TauCeti.IsTrace.existsUnique_linearMap`). The self-adjoint elements of
+  $`\mathfrak{m}_{\tau}` are the differences $`p - q`, and $`p - q = p' - q'` forces
+  $`\tau(p) - \tau(q) = \tau(p') - \tau(q')` by additivity; this real value
+  ({forward}`TauCeti.selfAdjointTrace`) is real-linear, and the extension is
+  $`z \mapsto \tau(\mathfrak{R} z) + i \tau(\mathfrak{I} z)`
+  ({forward}`TauCeti.IsTrace.linearMap`).
+* The extension is tracial: $`\tau(xz) = \tau(zx)` for $`x \in \mathfrak{m}_{\tau}`,
+  $`z \in B` ({forward}`TauCeti.IsTrace.linearMap_mul_comm`). Polarizing the trace identity
+  gives $`\tau(y^\star x) = \tau(x y^\star)` for $`x, y \in \mathfrak{n}_{\tau}`, and for
+  $`x = b^\star b \in \mathfrak{m}_{\tau}^+` ($`b \in \mathfrak{n}_{\tau}`) both
+  $`\tau(b^\star b z)` and $`\tau(z b^\star b)` equal $`\tau(b z b^\star)`.
+* When $`\tau` is densely defined ({name}`TauCeti.IsDenselyDefined`),
+  $`\mathfrak{m}_{\tau}` is dense in $`B`
+  ({forward}`TauCeti.IsDenselyDefined.dense_domain`): its closure is a subspace containing
+  $`B_+`, which spans $`B`. Since $`\mathfrak{m}_{\tau} \subseteq \mathfrak{n}_{\tau}`, so is
+  $`\mathfrak{n}_{\tau}`
+  ({forward}`TauCeti.IsTrace.dense_sqIntegrable_of_isDenselyDefined`).
+* A trace finite on $`B_+` has $`\mathfrak{m}_{\tau} = B`; for the trace of a positive
+  tracial functional $`\omega` the extension is $`\omega` itself
+  ({forward}`TauCeti.PositiveTracialFunctional.linearMap_toTrace`).
 
 ## Main definitions
 
-* `TauCeti.domain`: the domain `𝔪_τ = span_ℂ 𝔪_τ⁺` of a trace.
-* `TauCeti.IsTrace.domainIdeal`: `𝔪_τ` as a two-sided ideal.
-* `TauCeti.selfAdjointTrace`: the real value `τ(p) - τ(q)` at a difference `p - q`.
-* `TauCeti.IsTrace.linearMap`: the linear extension of `τ` to `𝔪_τ`.
+* {forward}`TauCeti.domain`: the domain
+  $`\mathfrak{m}_{\tau} = \operatorname{span}_{\mathbb{C}} \mathfrak{m}_{\tau}^+` of a trace.
+* {forward}`TauCeti.IsTrace.domainIdeal`: $`\mathfrak{m}_{\tau}` as a two-sided ideal.
+* {forward}`TauCeti.selfAdjointTrace`: the real value $`\tau(p) - \tau(q)` at a difference
+  $`p - q`.
+* {forward}`TauCeti.IsTrace.linearMap`: the linear extension of $`\tau` to
+  $`\mathfrak{m}_{\tau}`.
 
 ## Main results
 
-* `TauCeti.IsTrace.domain_eq_span_star_mul`: `𝔪_τ = span{y⋆x : x, y ∈ 𝔫_τ}`.
-* `TauCeti.IsTrace.mem_domain_iff`: the elements of `𝔪_τ` are the `(p - q) + i (r - s)` with
-  `p, q, r, s ∈ 𝔪_τ⁺`.
-* `TauCeti.IsTrace.mul_mem_domain_left`, `TauCeti.IsTrace.mul_mem_domain_right`,
-  `TauCeti.star_mem_domain`: `𝔪_τ` is a self-adjoint two-sided ideal.
-* `TauCeti.IsTrace.mem_domain_iff_of_nonneg`, `TauCeti.IsTrace.domain_inter_nonneg`:
-  `𝔪_τ ∩ B₊ = 𝔪_τ⁺`.
-* `TauCeti.IsTrace.domain_subset_sqIntegrable`: `𝔪_τ ⊆ 𝔫_τ`.
-* `TauCeti.IsTrace.existsUnique_linearMap`, `TauCeti.IsTrace.eq_linearMap`: the unique linear
-  extension, which is real on self-adjoint elements
-  (`TauCeti.IsTrace.linearMap_apply_of_isSelfAdjoint`) and equals `τ` on `𝔪_τ⁺`
-  (`TauCeti.IsTrace.linearMap_apply_of_mem_finitePart`).
-* `TauCeti.IsTrace.linearMap_star_mul_comm`, `TauCeti.IsTrace.linearMap_mul_comm`: traciality
-  of the extension.
-* `TauCeti.IsTrace.linearMap_star`: `τ(z⋆) = conj τ(z)` on `𝔪_τ`.
-* `TauCeti.IsDenselyDefined.dense_domain`,
-  `TauCeti.IsTrace.dense_sqIntegrable_of_isDenselyDefined`: `𝔪_τ` and `𝔫_τ` are dense when `τ`
-  is densely defined.
-* `TauCeti.domain_eq_top_of_lt_top`, `TauCeti.mem_domain_of_lt_top`,
-  `TauCeti.PositiveTracialFunctional.linearMap_toTrace`: bounded traces.
+* {forward}`TauCeti.IsTrace.domain_eq_span_star_mul`:
+  $`\mathfrak{m}_{\tau} = \operatorname{span}\{y^\star x : x, y \in \mathfrak{n}_{\tau}\}`.
+* {forward}`TauCeti.IsTrace.mem_domain_iff`: the elements of $`\mathfrak{m}_{\tau}` are the
+  $`(p - q) + i(r - s)` with $`p, q, r, s \in \mathfrak{m}_{\tau}^+`.
+* {forward}`TauCeti.IsTrace.mul_mem_domain_left`,
+  {forward}`TauCeti.IsTrace.mul_mem_domain_right`, {forward}`TauCeti.star_mem_domain`:
+  $`\mathfrak{m}_{\tau}` is a self-adjoint two-sided ideal.
+* {forward}`TauCeti.IsTrace.mem_domain_iff_of_nonneg`,
+  {forward}`TauCeti.IsTrace.domain_inter_nonneg`:
+  $`\mathfrak{m}_{\tau} \cap B_+ = \mathfrak{m}_{\tau}^+`.
+* {forward}`TauCeti.IsTrace.domain_subset_sqIntegrable`:
+  $`\mathfrak{m}_{\tau} \subseteq \mathfrak{n}_{\tau}`.
+* {forward}`TauCeti.IsTrace.existsUnique_linearMap`, {forward}`TauCeti.IsTrace.eq_linearMap`:
+  the unique linear extension, which is real on self-adjoint elements
+  ({forward}`TauCeti.IsTrace.linearMap_apply_of_isSelfAdjoint`) and equals $`\tau` on
+  $`\mathfrak{m}_{\tau}^+`
+  ({forward}`TauCeti.IsTrace.linearMap_apply_of_mem_finitePart`).
+* {forward}`TauCeti.IsTrace.linearMap_star_mul_comm`,
+  {forward}`TauCeti.IsTrace.linearMap_mul_comm`: traciality of the extension.
+* {forward}`TauCeti.IsTrace.linearMap_star`:
+  $`\tau(z^\star) = \operatorname{conj}(\tau(z))` on $`\mathfrak{m}_{\tau}`.
+* {forward}`TauCeti.IsDenselyDefined.dense_domain`,
+  {forward}`TauCeti.IsTrace.dense_sqIntegrable_of_isDenselyDefined`: $`\mathfrak{m}_{\tau}`
+  and $`\mathfrak{n}_{\tau}` are dense when $`\tau` is densely defined.
+* {forward}`TauCeti.domain_eq_top_of_lt_top`, {forward}`TauCeti.mem_domain_of_lt_top`,
+  {forward}`TauCeti.PositiveTracialFunctional.linearMap_toTrace`: bounded traces.
 
 ## References
 

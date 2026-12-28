@@ -17,52 +17,63 @@ set_option doc.verso true
 /-!
 # Spreading of the level sets of the gradient's maximal function in the interior
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in an open set `Ω ⊆ ℝ^{n+1}`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`,
 
-with measurable coefficients `a`, uniformly elliptic with constants `0 < λ ≤ Λ ≤ K λ`, and let
+with measurable coefficients $`a`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, and let
 
-`f = M(‖1_Ω ∇u‖²)`, `g = M(‖1_Ω G‖²)`
+$`f = M(\|1_\Omega \nabla u\|^2)`, $`g = M(\|1_\Omega G\|^2)`
 
-be the centred maximal functions (`TauCeti.maximalFunction`) of the squared gradient and datum,
-extended by zero outside `Ω`, and write `d = n + 1` for the dimension. This file proves that the
-level sets of `f` spread at every interior ball where `a` has small mean oscillation
-(`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`): there is `N > 1`, depending
-only on `n` and `K`, such that for every `ε > 0` some `δ > 0`, depending only on `n`, `K` and `ε`,
-has the following property. If `B(x, 4r) ⊆ Ω`, if some constant elliptic matrix `A` has mean
-deviation `⨍_{B(x, 2r)} ‖a - A‖ ≤ δ λ` from `a`, and if some `y ∈ B(x, r)` has `f(y) ≤ t` and
-`g(y) ≤ δ λ² t`, then
+be the centred maximal functions ({name}`TauCeti.maximalFunction`) of the squared gradient and
+datum, extended by zero outside $`\Omega`, and write $`d = n + 1` for the dimension. This file
+proves that the level sets of $`f` spread at every interior ball where $`a` has small mean
+oscillation ({forward}`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`): there
+is $`N > 1`, depending only on $`n` and $`K`, such that for every $`\varepsilon > 0` some
+$`\delta > 0`, depending only on $`n`, $`K` and $`\varepsilon`, has the following property. If
+$`B(x, 4r) \subseteq \Omega`, if some constant elliptic matrix $`A` has mean deviation
+$`⨍_{B(x, 2r)} \|a - A\| \le \delta \lambda` from $`a`, and if some $`y \in B(x, r)` has
+$`f(y) \le t` and $`g(y) \le \delta \lambda^2 t`, then
 
-`|{f > N t} ∩ B(x, r)| < ε |B(x, r)|`.
+$`|\{f > N t\} \cap B(x, r)| < \varepsilon |B(x, r)|`.
 
-Read contrapositively at the heights `t = Nᵏ`, this is the spreading hypothesis of the `Lᵖ` bound
-`TauCeti.setLIntegral_rpow_le_of_forall_ball` at the balls whose fourfold enlargement lies in `Ω`:
-a ball that `{f > N^{k+1}}` fills to a fraction at least `ε` lies inside
-`{f > Nᵏ} ∪ {g > δ λ² Nᵏ}`. Together with its counterpart at the balls near the boundary, where
-`1_Ω ∇u` is close to the gradient of a solution on a flat half-ball
-(`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`),
-it turns the covering lemma into `Lᵖ` bounds for `∇u`, `p > 2`, as in Caffarelli and Peral and in
-Byun and Wang.
+Read contrapositively at the heights $`t = N^k`, this is the spreading hypothesis of the $`L^p`
+bound
+{name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.setLIntegral_rpow_le_of_forall_ball`
+at the balls whose fourfold enlargement lies in $`\Omega`: a ball that $`\{f > N^{k+1}\}` fills
+to a fraction at least $`\varepsilon` lies inside
+$`\{f > N^k\} \cup \{g > \delta \lambda^2 N^k\}`. Together with its counterpart at the balls near
+the boundary, where $`1_\Omega \nabla u` is close to the gradient of a solution on a flat
+half-ball
+({name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.FlatSpreading")}`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`),
+it turns the covering lemma into $`L^p` bounds for $`\nabla u`, $`p > 2`, as in Caffarelli and
+Peral and in Byun and Wang.
 
 ## The argument
 
-* *Comparison.* On `B(x, 4r)` the solution is compared with a solution `w` of the frozen problem
-  `-div(A ∇w) = 0` on `B(x, 2r)`
-  (`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le`). The bounds
-  `f(y) ≤ t` and `g(y) ≤ δ λ² t` at the point `y` control the averages of `‖∇u‖²` and `‖G‖²` over
-  `B(x, 4r)` by `2ᵈ t` and `2ᵈ δ λ² t`, so `⨍_{B(x, 2r)} ‖∇u - ∇w‖² ≤ η t` with `η → 0` as `δ → 0`,
-  and `⨍_{B(x, 2r)} ‖∇w‖² ≤ (2 · 2ᵈ + 2) t` (`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`).
-* *The frozen solution.* On the balls `B(z, ρ)`, `z ∈ B(x, r)`, `ρ < r`, the averages of `‖∇w‖²`
-  are at most a constant, depending only on `n` and `K`, times its average over `B(x, 2r)`, by the
-  decay estimate for constant coefficients
-  (`TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`). Splitting
-  `∇u` into `∇u - ∇w` and `∇w` there, and using `f(y) ≤ t` for the balls of radius at least `r`
-  (`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`), gives
-  `f(z) ≤ 2 h(z) + (N - 2) t`, where `h` is the maximal function of `‖∇u - ∇w‖²` on `B(x, 2r)`.
-* *The maximal inequality.* So `{f > N t} ∩ B(x, r) ⊆ {h > t}`, and the weak type `(1, 1)`
-  inequality (`TauCeti.measure_lt_maximalFunction_indicator_ball_le`) bounds its measure by
-  `4ᵈ η t |B(x, 2r)| / t = 8ᵈ η |B(x, r)|`, which is below `ε |B(x, r)|` for small `δ`.
+* *Comparison.* On $`B(x, 4r)` the solution is compared with a solution $`w` of the frozen
+  problem $`-\operatorname{div}(A \nabla w) = 0` on $`B(x, 2r)`
+  ({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le`).
+  The bounds $`f(y) \le t` and $`g(y) \le \delta \lambda^2 t` at the point $`y` control the
+  averages of $`\|\nabla u\|^2` and $`\|G\|^2` over $`B(x, 4r)` by $`2^d t` and
+  $`2^d \delta \lambda^2 t`, so $`⨍_{B(x, 2r)} \|\nabla u - \nabla w\|^2 \le \eta t` with
+  $`\eta \to 0` as $`\delta \to 0`, and $`⨍_{B(x, 2r)} \|\nabla w\|^2 \le (2 \cdot 2^d + 2) t`
+  ({name}`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`).
+* *The frozen solution.* On the balls $`B(z, \rho)`, $`z \in B(x, r)`, $`\rho < r`, the averages
+  of $`\|\nabla w\|^2` are at most a constant, depending only on $`n` and $`K`, times its average
+  over $`B(x, 2r)`, by the decay estimate for constant coefficients
+  ({name}`TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`).
+  Splitting $`\nabla u` into $`\nabla u - \nabla w` and $`\nabla w` there, and using
+  $`f(y) \le t` for the balls of radius at least $`r`
+  ({name}`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`), gives
+  $`f(z) \le 2 h(z) + (N - 2) t`, where $`h` is the maximal function of
+  $`\|\nabla u - \nabla w\|^2` on $`B(x, 2r)`.
+* *The maximal inequality.* So $`\{f > N t\} \cap B(x, r) \subseteq \{h > t\}`, and the weak type
+  $`(1, 1)` inequality ({name}`TauCeti.measure_lt_maximalFunction_indicator_ball_le`) bounds its
+  measure by $`4^d \eta t |B(x, 2r)| / t = 8^d \eta |B(x, r)|`, which is below
+  $`\varepsilon |B(x, r)|` for small $`\delta`.
 
 ## References
 

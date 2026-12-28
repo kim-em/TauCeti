@@ -14,64 +14,77 @@ set_option doc.verso true
 /-!
 # Triangles of arrows between inner product spaces and the Gram forms of their chains
 
-A _triangle of arrows_ of size `m` consists of inner product spaces `F i n` over `𝕜` (`ℝ` or `ℂ`)
-with linear maps
+A _triangle of arrows_ of size $`m` consists of inner product spaces $`F(i, n)` over $`\Bbbk`
+({lean}`ℝ` or {lean}`ℂ`) with linear maps
 
-* `a t i n : F i n → F i (n + 1)`, the arrows along the row `i`, and
-* `d t i n : F i (n + 1) → F (i + 1) n`, the descents from the row `i` to the row `i + 1`,
+* $`a(t, i, n) : F(i, n) \to F(i, n + 1)`, the arrows along the row $`i`, and
+* $`d(t, i, n) : F(i, n + 1) \to F(i + 1, n)`, the descents from the row $`i` to the row $`i + 1`,
 
-all depending on a parameter `t : I`, together with nonzero real weights `w t n` and isometries
-`j i : V → F i 0` embedding one space `V` at the start of every row. The squares
-`F i (n + 1) → F i (n + 2) → F (i + 1) (n + 1)` and `F i (n + 1) → F (i + 1) n → F (i + 1) (n + 1)`
-commute up to scalars (`TauCeti.ArrowTriangle.SquareCommutes`), the first arrow `a` of each row is
-adjoint to `d` on the copies of `V`, and `d ∘ a` maps the copy of `V` in the row `i` injectively to
-the copy in the row `i + 1` (`TauCeti.IsArrowTriangle`).
+all depending on a parameter $`t \in I`, together with nonzero real weights $`w(t, n)` and
+isometries $`j(i) : V \to F(i, 0)` embedding one space $`V` at the start of every row. The squares
+$`F(i, n + 1) \to F(i, n + 2) \to F(i + 1, n + 1)` and
+$`F(i, n + 1) \to F(i + 1, n) \to F(i + 1, n + 1)` commute up to scalars
+({forward}`TauCeti.ArrowTriangle.SquareCommutes`), the first arrow $`a` of each row is adjoint to
+$`d` on the copies of $`V`, and $`d \circ a` maps the copy of $`V` in the row $`i` injectively to
+the copy in the row $`i + 1` ({forward}`TauCeti.IsArrowTriangle`).
 
-The _weighted chain_ of the row `i` (`TauCeti.ArrowTriangle.weightedChain`) is the composite of the
-first `n` arrows `a t i k` of the row, the `k`-th multiplied by `w t k`. Moving the descent `d` of
-the first step past the chain, one square at a time, and using the adjoint law, computes the Gram
-form of the chain of the row `i` from that of the row `i + 1`. By induction on the length:
+The _weighted chain_ of the row $`i` ({forward}`TauCeti.ArrowTriangle.weightedChain`) is the
+composite of the first $`n` arrows $`a(t, i, k)` of the row, the $`k`-th multiplied by $`w(t, k)`.
+Moving the descent $`d` of the first step past the chain, one square at a time, and using the
+adjoint law, computes the Gram form of the chain of the row $`i` from that of the row $`i + 1`. By
+induction on the length:
 
-* the weighted chains are injective on `V`
-  (`TauCeti.IsArrowTriangle.eq_zero_of_weightedChain_eq_zero`);
+* the weighted chains are injective on $`V`
+  ({forward}`TauCeti.IsArrowTriangle.eq_zero_of_weightedChain_eq_zero`);
 * if the constants of the squares have prescribed moduli and the squares obey an adjoint law with
-  constants of modulus `1` (`TauCeti.ArrowTriangle.HasSquareModuli`), and the Gram forms of the
-  first arrows are given by endomorphisms `S t i`, then the Gram form of the full chain of the row
-  `i` is that of the product `S t i ⋯ S t (m - 1)`, times a ratio of weights and a constant whose
-  modulus is the product of the moduli of the squares
-  (`TauCeti.IsArrowTriangle.exists_inner_weightedChain_eq`).
+  constants of modulus $`1` ({forward}`TauCeti.ArrowTriangle.HasSquareModuli`), and the Gram forms
+  of the first arrows are given by endomorphisms $`S(t, i)`, then the Gram form of the full chain
+  of the row $`i` is that of the product $`S(t, i) \cdots S(t, m - 1)`, times a ratio of weights
+  and a constant whose modulus is the product of the moduli of the squares
+  ({forward}`TauCeti.IsArrowTriangle.exists_inner_weightedChain_eq`).
 
 Reverse arrows within a row (not the descents between rows) compose in reverse order, with the
 same weights. If these arrows are adjoint to the forward arrows, the composites are adjoint.
 
-Here "modulus" is an abstract unital multiplicative relation `M c f` between functions
-`c : I → 𝕜` and `f : I → ℝ`, read "`c` has modulus `f`"; in the application it means
-"`c` agrees with `f` up to norm powers at the places of a twist".
+Here "modulus" is an abstract unital multiplicative relation $`M(c, f)` between functions
+$`c : I \to \Bbbk` and $`f : I \to \mathbb{R}`, read "$`c` has modulus $`f`"; in the application
+it means "$`c` agrees with $`f` up to norm powers at the places of a twist".
 
-In the application `F i n` is a space of automorphic forms on the unitary group of the hermitian
-space attached to the interval `[i + 1, i + n]`, the arrow `a` is the theta lift that adds the
-greatest element and `d` is the adjoint of the lift that adds the least element; the computation
+In the application $`F(i, n)` is a space of automorphic forms on the unitary group of the hermitian
+space attached to the interval $`[i + 1, i + n]`, the arrow $`a` is the theta lift that adds the
+greatest element and $`d` is the adjoint of the lift that adds the least element; the computation
 gives the Gram operator of a chain of theta lifts.
 
 ## Main declarations
 
-* `TauCeti.IsArrowTriangle`: the conditions on a triangle of arrows.
-* `TauCeti.ArrowTriangle.weightedChain`: the weighted chain of a row.
-* `TauCeti.ArrowTriangle.weightedReverseChain`: the corresponding chain of reverse arrows.
-* `TauCeti.ArrowTriangle.HasSquareModuli`: moduli of the square constants and the adjoint law.
-* `TauCeti.IsArrowTriangle.eq_zero_of_weightedChain_eq_zero`: chains are injective on `V`.
-* `TauCeti.IsArrowTriangle.exists_inner_weightedChain_eq`: the Gram form of a full chain.
+* {forward}`TauCeti.IsArrowTriangle`: the conditions on a triangle of arrows.
+* {forward}`TauCeti.ArrowTriangle.weightedChain`: the weighted chain of a row.
+* {forward}`TauCeti.ArrowTriangle.weightedReverseChain`: the corresponding chain of reverse arrows.
+* {forward}`TauCeti.ArrowTriangle.HasSquareModuli`: moduli of the square constants and the adjoint
+  law.
+* {forward}`TauCeti.IsArrowTriangle.eq_zero_of_weightedChain_eq_zero`: chains are injective on
+  $`V`.
+* {forward}`TauCeti.IsArrowTriangle.exists_inner_weightedChain_eq`: the Gram form of a full chain.
 
 ## References
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-  Anthropic, PBC), `src/New/Determinant/Chain/TriangleNorms.lean`: `New.Exchange.IsTriangle`,
-  `New.Exchange.HasSquareModuli`, `New.Exchange.IsTriangle.eq_zero_of_weightedChain_eq_zero` and
-  `New.Exchange.IsTriangle.exists_inner_weightedChain_eq`, there for `ℂ` and natural weights.
-* The reverse chain follows `New.Data.gridLevelForms_eq_map_transposedChain` in
+  Anthropic, PBC), [src/New/Determinant/Chain/TriangleNorms.lean][triangle-norms]:
+  [New.Exchange.IsTriangle][TriangleNorms-157], [New.Exchange.HasSquareModuli][TriangleNorms-170],
+  [New.Exchange.IsTriangle.eq\_zero\_of\_weightedChain\_eq\_zero][TriangleNorms-349] and
+  [New.Exchange.IsTriangle.exists\_inner\_weightedChain\_eq][TriangleNorms-442], there for
+  {lean}`ℂ` and natural weights.
+* The reverse chain follows
+  [New.Data.gridLevelForms\_eq\_map\_transposedChain][FirstPath-231] in
   [grh-lean, New/Determinant/AuxiliaryForms/FirstPath.lean at commit 72fead1][first-path].
 
 [first-path]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/FirstPath.lean
+[FirstPath-231]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/FirstPath.lean#L231
+[triangle-norms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/TriangleNorms.lean
+[TriangleNorms-157]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/TriangleNorms.lean#L157
+[TriangleNorms-170]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/TriangleNorms.lean#L170
+[TriangleNorms-349]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/TriangleNorms.lean#L349
+[TriangleNorms-442]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/TriangleNorms.lean#L442
 -/
 
 public section

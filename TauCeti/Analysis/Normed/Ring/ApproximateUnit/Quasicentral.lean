@@ -21,43 +21,49 @@ set_option doc.verso true
 /-!
 # Quasicentral approximate units in seminormed rings
 
-Let `A` be a (possibly nonunital) seminormed ring equipped with a partial order and
-`I : TwoSidedIdeal A` a two-sided ideal. A proper filter `l : Filter A` eventually supported in
-`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` is a _quasicentral approximate unit_ of `I` in `A`
-(`TwoSidedIdeal.IsQuasicentralApproximateUnit`) if `e * x → x` and `x * e → x` for every `x ∈ I`,
-and ambient commutators `e * a - a * e → 0` for every `a : A`.
+Let $`A` be a (possibly nonunital) seminormed ring equipped with a partial order and $`I` a
+{name}`TwoSidedIdeal` of $`A`. A proper {name}`Filter` $`l` on $`A` eventually supported in
+$`\{e \in I \mid 0 \le e \wedge \|e\| \le 1\}` is a _quasicentral approximate unit_ of $`I`
+in $`A` ({forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit`) if $`e x \to x` and
+$`x e \to x` for every $`x \in I`, and ambient commutators $`e a - a e \to 0` for every
+$`a \in A`.
 
 ## Main declarations
 
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit`: predicate that a filter `l : Filter A` on a
-  seminormed ring `A` with a partial order is a proper filter eventually supported in
-  `{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` along which left and right multiplications fix elements of `I` and
-  commutators with elements of `A` tend to `0`.
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit.of_tendsto_mul_right_of_dense`,
-  `of_tendsto_mul_left_of_dense`, and `of_norm_mul_sub_le_of_dense`: check quasicentrality on a
-  subset `sI` whose closure contains `I` and a dense subset `sA` of `A` (including via a vanishing
-  norm majorant `r → 0`).
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit.tendstoUniformlyOn_mul_right`,
-  `tendstoUniformlyOn_commutator`, `tendstoUniformlyOn_mul_left`: uniform convergence of ideal
-  multiplications on totally bounded subsets of `I.topologicalClosure` and of commutators on
-  arbitrary totally bounded subsets of `A`.
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit.isApproximateUnit_comap_subtypeVal`,
-  `TwoSidedIdeal.isQuasicentralApproximateUnit_map_subtypeVal_iff`, and
-  `Filter.IsApproximateUnit.isQuasicentralApproximateUnit_map_subtypeVal`: subtype pullback and
-  pushforward characterizations for an arbitrary two-sided ideal `I` of a seminormed ring.
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit.top_pure_one`: `pure 1` is a quasicentral
-  approximate unit for `⊤` in any unital seminormed ring with `0 ≤ 1` and `‖1‖ ≤ 1`.
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit.map_of_continuous`: pushforward along
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit`: predicate that a filter $`l` on a
+  seminormed ring $`A` with a partial order is a proper filter eventually supported in
+  $`\{e \in I \mid 0 \le e \wedge \|e\| \le 1\}` along which left and right
+  multiplications fix elements of $`I` and commutators with elements of $`A` tend to $`0`.
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.of_tendsto_mul_right_of_dense`,
+  {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.of_tendsto_mul_left_of_dense`, and
+  {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.of_norm_mul_sub_le_of_dense`: check
+  quasicentrality on a subset $`s_I` whose closure contains $`I` and a dense subset $`s_A` of
+  $`A` (including via a vanishing norm majorant $`r \to 0`).
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.tendstoUniformlyOn_mul_right`,
+  {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.tendstoUniformlyOn_commutator` and
+  {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.tendstoUniformlyOn_mul_left`: uniform
+  convergence of ideal multiplications on totally bounded subsets of the
+  {name}`TwoSidedIdeal.topologicalClosure` of $`I` and of commutators on arbitrary totally
+  bounded subsets of $`A`.
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.isApproximateUnit_comap_subtypeVal`,
+  {forward}`TwoSidedIdeal.isQuasicentralApproximateUnit_map_subtypeVal_iff`, and
+  {forward}`Filter.IsApproximateUnit.isQuasicentralApproximateUnit_map_subtypeVal`: subtype
+  pullback and pushforward characterizations for an arbitrary two-sided ideal $`I` of a
+  seminormed ring.
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.top_pure_one`: the filter
+  $`\operatorname{pure}(1)` is a quasicentral approximate unit for $`\top` in any unital
+  seminormed ring with $`0 \le 1` and $`\|1\| \le 1`.
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.map_of_continuous`: pushforward along
   continuous, dense-range, nonnegativity-preserving homomorphisms that send contractions to
   contractions.
-* `TwoSidedIdeal.quasicentralSet`, `TwoSidedIdeal.mem_quasicentralSet_iff`,
-  `TwoSidedIdeal.hasBasis_iInf_quasicentralSet`,
-  `TwoSidedIdeal.isQuasicentralApproximateUnit_iInf_quasicentralSet`, and
-  `TwoSidedIdeal.exists_isQuasicentralApproximateUnit_iff_forall_finset`: finite-set quasicentral
-  approximation neighborhoods, their membership characterization, infimum filter basis, and the
-  finite-set criterion.
-* `TwoSidedIdeal.exists_isQuasicentralApproximateUnit_iff_exists_seq`: characterization of the
-  existence of a sequential quasicentral approximate unit in separable spaces.
+* {forward}`TwoSidedIdeal.quasicentralSet`, {forward}`TwoSidedIdeal.mem_quasicentralSet_iff`,
+  {forward}`TwoSidedIdeal.hasBasis_iInf_quasicentralSet`,
+  {forward}`TwoSidedIdeal.isQuasicentralApproximateUnit_iInf_quasicentralSet`, and
+  {forward}`TwoSidedIdeal.exists_isQuasicentralApproximateUnit_iff_forall_finset`: finite-set
+  quasicentral approximation neighborhoods, their membership characterization, infimum filter
+  basis, and the finite-set criterion.
+* {forward}`TwoSidedIdeal.exists_isQuasicentralApproximateUnit_iff_exists_seq`: characterization
+  of the existence of a sequential quasicentral approximate unit in separable spaces.
 
 ## References
 

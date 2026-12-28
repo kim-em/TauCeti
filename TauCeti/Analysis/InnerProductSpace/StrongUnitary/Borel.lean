@@ -12,36 +12,41 @@ import TauCeti.MeasureTheory.MeasurableSpace.Comap
 set_option doc.verso true
 
 /-!
-# Borel structure and matrix-coefficient measurability on `StrongUnitary`
+# Borel structure and matrix-coefficient measurability on {name}`TauCeti.StrongUnitary`
 
-This file equips `TauCeti.StrongUnitary 𝕜 H` with its Borel σ-algebra (`borel _`) and `BorelSpace`
-instance, and proves the *matrix-coefficient comparison* (Williams, Lemma D.43).
+This file equips the unitary group $`U(H)` = {name}`TauCeti.StrongUnitary` of $`H` over $`\Bbbk`
+(with the strong operator topology) with its Borel σ-algebra ({name}`borel`) and
+{name}`BorelSpace` instance, and proves the *matrix-coefficient comparison* (Williams, Lemma D.43).
 
-When `H` is separable, `StrongUnitary 𝕜 H` is Polish, hence a `StandardBorelSpace`, with automatic
-`MeasurableMul₂` and `MeasurableInv` instances from Mathlib's Borel-group hierarchy (as well as
-`MeasurableSMul₂ (unitary 𝕜) (StrongUnitary 𝕜 H)` once `[MeasurableSpace 𝕜]` and
-`[OpensMeasurableSpace 𝕜]` are in scope, and `MeasurableSMul₂ Circle (StrongUnitary ℂ H)` once
-`Mathlib.MeasureTheory.Group.Circle` is imported). Applying
-`TauCeti.measurableSpace_eq_iSup_comap_of_separatesPoints` to the continuous matrix coefficients
-`u ↦ ⟪d i, u (d j)⟫_𝕜` along a countable dense family `d : ι → H` shows that these countably many
-coefficients generate the Borel σ-algebra of `StrongUnitary 𝕜 H`, yielding the four-way equivalence
-for any map `φ : X → StrongUnitary 𝕜 H` from a measurable space `X`:
-1. `Measurable φ`;
-2. `∀ η : H, Measurable fun x => φ x η`;
-3. `∀ ξ η : H, Measurable fun x => ⟪ξ, φ x η⟫_𝕜`;
-4. `∀ i j : ι, Measurable fun x => ⟪d i, φ x (d j)⟫_𝕜` for a countable dense family `d : ι → H`.
+When $`H` is separable, $`U(H)` is Polish, hence a {name}`StandardBorelSpace`, with automatic
+{name}`MeasurableMul₂` and {name}`MeasurableInv` instances from Mathlib's Borel-group hierarchy
+(as well as {name}`MeasurableSMul₂` for the action of {name}`unitary` $`\Bbbk` on $`U(H)` once
+{name}`MeasurableSpace` and {name}`OpensMeasurableSpace` instances on $`\Bbbk` are in scope, and
+{name}`MeasurableSMul₂` for the action of {name}`Circle` on $`U(H)` over $`\mathbb{C}` once
+{module -checked}`Mathlib.MeasureTheory.Group.Circle` is imported). Applying
+{name}`TauCeti.measurableSpace_eq_iSup_comap_of_separatesPoints` to the continuous matrix
+coefficients $`u \mapsto \langle d_i, u(d_j)\rangle_{\Bbbk}` along a countable dense family
+$`d : \iota \to H` shows that these countably many coefficients generate the Borel σ-algebra of
+$`U(H)`, yielding the four-way equivalence for any map $`\varphi : X \to U(H)` from a measurable
+space $`X`:
+1. $`\varphi` is {name}`Measurable`;
+2. $`x \mapsto \varphi(x)\eta` is measurable for every $`\eta \in H`;
+3. $`x \mapsto \langle \xi, \varphi(x)\eta\rangle_{\Bbbk}` is measurable for all $`\xi, \eta \in H`;
+4. $`x \mapsto \langle d_i, \varphi(x)(d_j)\rangle_{\Bbbk}` is measurable for all $`i, j \in \iota`,
+   for a countable dense family $`d : \iota \to H`.
 
 ## Main declarations
 
-* `TauCeti.StrongUnitary.instMeasurableSpace` and `TauCeti.StrongUnitary.instBorelSpace`: the Borel
-  σ-algebra of the strong operator topology on `StrongUnitary 𝕜 H`.
-* `TauCeti.StrongUnitary.measurableSpace_eq_iSup_comap_inner_of_dense`: matrix coefficients along a
-  countable dense family generate the Borel σ-algebra of `StrongUnitary 𝕜 H`.
-* `TauCeti.StrongUnitary.measurable_iff_forall_measurable_apply`,
-  `TauCeti.StrongUnitary.measurable_iff_forall_measurable_apply_of_dense`,
-  `TauCeti.StrongUnitary.measurable_iff_forall_measurable_inner`, and
-  `TauCeti.StrongUnitary.measurable_iff_forall_measurable_inner_of_dense`: the four-way coefficient
-  and orbit characterization of Borel measurability into `StrongUnitary 𝕜 H`.
+* {forward}`TauCeti.StrongUnitary.instMeasurableSpace` and
+  {forward}`TauCeti.StrongUnitary.instBorelSpace`: the Borel σ-algebra of the strong operator
+  topology on $`U(H)`.
+* {forward}`TauCeti.StrongUnitary.measurableSpace_eq_iSup_comap_inner_of_dense`: matrix
+  coefficients along a countable dense family generate the Borel σ-algebra of $`U(H)`.
+* {forward}`TauCeti.StrongUnitary.measurable_iff_forall_measurable_apply`,
+  {forward}`TauCeti.StrongUnitary.measurable_iff_forall_measurable_apply_of_dense`,
+  {forward}`TauCeti.StrongUnitary.measurable_iff_forall_measurable_inner`, and
+  {forward}`TauCeti.StrongUnitary.measurable_iff_forall_measurable_inner_of_dense`: the four-way
+  coefficient and orbit characterization of Borel measurability into $`U(H)`.
 
 ## References
 

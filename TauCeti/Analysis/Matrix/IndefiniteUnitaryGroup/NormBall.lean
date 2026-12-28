@@ -16,92 +16,110 @@ set_option doc.verso true
 /-!
 # Norm balls in groups of matrices: polynomial volume growth and integrable inverse powers
 
-Let `ν` be a left-invariant measure on a group `S` and `j : S →* Eˣ` a homomorphism to the units
-of a finite-dimensional real normed algebra `E` of dimension `d`. For `y ∈ Eˣ`, the points `s`
-where `‖y * j s‖ ≤ R` and `‖(y * j s)⁻¹‖ ≤ R'` have measure at most `(1 + 2 R R' / ε) ^ d` times
-the measure of the ball `B = {s | ‖j s - 1‖ ≤ ε}`, for every `ε > 0`. Indeed, the matrices
-`y * j s` of these points lie in the ball of radius `R` of `E`, so a volume count gives an
-`ε / R'`-net of them with at most `(1 + 2 R R' / ε) ^ d` points `y * j k`; if `y * j s` lies within
-`ε / R'` of `y * j k`, then
+Let $`\nu` be a left-invariant measure on a group $`S` and $`j : S \to E^\times` a homomorphism to
+the units of a finite-dimensional real normed algebra $`E` of dimension $`d`. For
+$`y \in E^\times`, the points $`s` where $`\|y\, j(s)\| \le R` and $`\|(y\, j(s))^{-1}\| \le R'`
+have measure at most $`(1 + 2 R R' / \varepsilon)^d` times the measure of the ball
+$`B = \{s \mid \|j(s) - 1\| \le \varepsilon\}`, for every $`\varepsilon > 0`. Indeed, the matrices
+$`y\, j(s)` of these points lie in the ball of radius $`R` of $`E`, so a volume count gives an
+$`\varepsilon / R'`-net of them with at most $`(1 + 2 R R' / \varepsilon)^d` points $`y\, j(k)`; if
+$`y\, j(s)` lies within $`\varepsilon / R'` of $`y\, j(k)`, then
 
-`j (k⁻¹ s) - 1 = (y * j k)⁻¹ * (y * j s - y * j k)`
+$$`j(k^{-1} s) - 1 = (y\, j(k))^{-1} (y\, j(s) - y\, j(k))`
 
-has norm at most `ε`, so the left translates `k B` cover the set.
-For a right-invariant measure the same bounds hold with `j s * y`.
+has norm at most $`\varepsilon`, so the left translates $`k B` cover the set.
+For a right-invariant measure the same bounds hold with $`j(s)\, y`.
 
-For the unitary group `unitaryGroupOf J` of a unitary Gram matrix `J`, with the operator norm,
-`‖g⁻¹‖ = ‖g‖` and `‖g‖ ≥ 1` (`Matrix.norm_val_inv_of_mem_unitaryGroupOf`,
-`Matrix.one_le_norm_val_of_mem_unitaryGroupOf`). Hence the sets `{s | ‖y * j s‖ ≤ R}` have
-measure at most `(3 R²) ^ d ν B` for `R ≥ 1` and `ε = 1`, where `d = dim_ℝ M_n(𝕜)`, which is
-`2 n²` over `ℂ` and `n²` over `ℝ`. By the layer-cake bound of
-`TauCeti.lintegral_ofReal_rpow_neg_le_of_measure_le_rpow`, the lower integral of
-`s ↦ ‖y * j s‖ ^ (-A)` is bounded uniformly in `y` for every `A > 2 d`, and likewise for
-`s ↦ ‖j s * y‖ ^ (-A)` with a right-invariant measure. For continuous `j` and `B` of finite
-measure, these functions are integrable. In particular, for a Haar measure on
-`unitaryGroupOf J` itself, such as `U(p, q)` with
-`J = diag(1, …, 1, -1, …, -1)`, every inverse power `‖g‖ ^ (-A)` with `A > 2 d` of the operator
-norm is integrable. The threshold `2 d` comes from the crude covering argument and is not sharp.
-Writing `(2 / ‖j s‖) ^ c = 2 ^ c ‖j s‖ ^ (-c)` turns the bounds with `y = 1` into a bound on the
-Bochner integral of `(2 / ‖j s‖) ^ c` for integers `c > 2 d` under either invariance hypothesis.
+For the unitary group {name}`Matrix.unitaryGroupOf` of a unitary Gram matrix $`J`, with the
+operator norm, $`\|g^{-1}\| = \|g\|` and $`\|g\| \ge 1`
+({name}`Matrix.norm_val_inv_of_mem_unitaryGroupOf`,
+{name}`Matrix.one_le_norm_val_of_mem_unitaryGroupOf`). Hence the sets
+$`\{s \mid \|y\, j(s)\| \le R\}` have measure at most $`(3 R^2)^d \nu(B)` for $`R \ge 1` and
+$`\varepsilon = 1`, where $`d = \dim_{\mathbb{R}} M_n(\Bbbk)`, which is $`2 n^2` over $`\mathbb{C}`
+and $`n^2` over $`\mathbb{R}`. By the layer-cake bound of
+{name}`TauCeti.lintegral_ofReal_rpow_neg_le_of_measure_le_rpow`, the lower integral of
+$`s \mapsto \|y\, j(s)\|^{-A}` is bounded uniformly in $`y` for every $`A > 2 d`, and likewise for
+$`s \mapsto \|j(s)\, y\|^{-A}` with a right-invariant measure. For continuous $`j` and $`B` of
+finite measure, these functions are integrable. In particular, for a Haar measure on
+{name}`Matrix.unitaryGroupOf` of $`J` itself, such as $`U(p, q)` with
+$`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`, every inverse power $`\|g\|^{-A}` with
+$`A > 2 d` of the operator norm is integrable. The threshold $`2 d` comes from the crude covering
+argument and is not sharp. Writing $`(2 / \|j(s)\|)^c = 2^c \|j(s)\|^{-c}` turns the bounds with
+$`y = 1` into a bound on the Bochner integral of $`(2 / \|j(s)\|)^c` for integers $`c > 2 d` under
+either invariance hypothesis.
 
 ## Main results
 
-* `MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le`: the covering bound for a homomorphism
-  to the units of a finite-dimensional normed algebra.
-* `Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le`: for a unitary Gram matrix `J`,
-  `ν {s | ‖y * j s‖ ≤ R} ≤ (1 + 2 R² / ε) ^ d * ν {s | ‖j s - 1‖ ≤ ε}`.
-* `Matrix.unitaryGroupOf.lintegral_norm_mul_rpow_neg_le`: for `A > 2 d`,
-  `∫⁻ ‖y * j s‖ ^ (-A) ∂ν ≤ 3 ^ d A / (A - 2 d) * ν {s | ‖j s - 1‖ ≤ 1}`.
-* `Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le_of_isMulRightInvariant` and
-  `Matrix.unitaryGroupOf.lintegral_norm_mul_rpow_neg_le_of_isMulRightInvariant`: the
-  corresponding right-invariant bounds for `j s * y`.
-* `Matrix.unitaryGroupOf.integrable_and_integral_norm_mul_rpow_neg_le`: if the translated norm is
-  a.e. measurable and `B` has finite measure, the inverse power is integrable and the same bound
-  holds for its real integral.
-* `Matrix.unitaryGroupOf.integrable_and_integral_rpow_mul_norm_le_of_decay`: a kernel with
-  a.e. measurable norm, bounded a.e. by `C ‖y j s‖ ^ (-a)`, has an integrable `‖y j s‖ ^ k`-weighted
-  absolute moment, with the same kind of bound, when `a - k > 2 d`.
-* `Matrix.unitaryGroupOf.integrable_norm_mul_rpow_neg` and
-  `Matrix.unitaryGroupOf.integrable_norm_mul_rpow_neg_of_isMulRightInvariant`: integrability of
-  inverse norm powers for continuous `j` when the ball `{s | ‖j s - 1‖ ≤ 1}` has finite measure.
-* `Matrix.unitaryGroupOf.integral_div_norm_pow_le` and
-  `Matrix.unitaryGroupOf.integral_div_norm_pow_le_of_isMulRightInvariant`: for an integer
-  `c > 2 d`, `∫ (2 / ‖j s‖) ^ c ∂ν ≤ 2 ^ c 3 ^ d c / (c - 2 d) * ν.real {s | ‖j s - 1‖ ≤ 1}`
+* {name}`MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le`: the covering bound for a
+  homomorphism to the units of a finite-dimensional normed algebra.
+* {forward}`Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le`: for a unitary Gram matrix $`J`,
+  $`\nu\{s \mid \|y\, j(s)\| \le R\} \le (1 + 2 R^2 / \varepsilon)^d \, \nu\{s \mid \|j(s) - 1\| \le \varepsilon\}`.
+* {forward}`Matrix.unitaryGroupOf.lintegral_norm_mul_rpow_neg_le`: for $`A > 2 d`,
+  $`\int^- \|y\, j(s)\|^{-A} \, d\nu \le 3^d A / (A - 2 d) \cdot \nu\{s \mid \|j(s) - 1\| \le 1\}`.
+* {forward}`Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le_of_isMulRightInvariant` and
+  {forward}`Matrix.unitaryGroupOf.lintegral_norm_mul_rpow_neg_le_of_isMulRightInvariant`: the
+  corresponding right-invariant bounds for $`j(s)\, y`.
+* {forward}`Matrix.unitaryGroupOf.integrable_and_integral_norm_mul_rpow_neg_le`: if the translated
+  norm is a.e. measurable and $`B` has finite measure, the inverse power is integrable and the same
+  bound holds for its real integral.
+* {forward}`Matrix.unitaryGroupOf.integrable_and_integral_rpow_mul_norm_le_of_decay`: a kernel with
+  a.e. measurable norm, bounded a.e. by $`C \|y\, j(s)\|^{-a}`, has an integrable
+  $`\|y\, j(s)\|^k`-weighted absolute moment, with the same kind of bound, when $`a - k > 2 d`.
+* {forward}`Matrix.unitaryGroupOf.integrable_norm_mul_rpow_neg` and
+  {forward}`Matrix.unitaryGroupOf.integrable_norm_mul_rpow_neg_of_isMulRightInvariant`:
+  integrability of inverse norm powers for continuous $`j` when the ball
+  $`\{s \mid \|j(s) - 1\| \le 1\}` has finite measure.
+* {forward}`Matrix.unitaryGroupOf.integral_div_norm_pow_le` and
+  {forward}`Matrix.unitaryGroupOf.integral_div_norm_pow_le_of_isMulRightInvariant`: for an integer
+  $`c > 2 d`,
+  $`\int (2 / \|j(s)\|)^c \, d\nu \le 2^c 3^d c / (c - 2 d) \cdot \nu_{\mathbb{R}}\{s \mid \|j(s) - 1\| \le 1\}`
   under left and right invariance, respectively.
-* `Matrix.unitaryGroupOf.integrable_div_norm_pow` and
-  `Matrix.unitaryGroupOf.integrable_div_norm_pow_of_isMulRightInvariant`: if that ball has finite
-  measure, `s ↦ (2 / ‖j s‖) ^ c` is integrable, for left invariance with an a.e. measurable norm
-  or for right invariance with continuous `j`.
-* `Matrix.unitaryGroupOf.integrable_norm_rpow_neg`: for a left-invariant measure on
-  `unitaryGroupOf J` that is finite on compact sets, `g ↦ ‖g‖ ^ (-A)` is integrable for `A > 2 d`.
+* {forward}`Matrix.unitaryGroupOf.integrable_div_norm_pow` and
+  {forward}`Matrix.unitaryGroupOf.integrable_div_norm_pow_of_isMulRightInvariant`: if that ball has
+  finite measure, $`s \mapsto (2 / \|j(s)\|)^c` is integrable, for left invariance with an a.e.
+  measurable norm or for right invariance with continuous $`j`.
+* {forward}`Matrix.unitaryGroupOf.integrable_norm_rpow_neg`: for a left-invariant measure on
+  {name}`Matrix.unitaryGroupOf` of $`J` that is finite on compact sets, $`g \mapsto \|g\|^{-A}` is
+  integrable for $`A > 2 d`.
 
 ## Provenance
 
-`MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le`,
-`Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le`,
-`Matrix.unitaryGroupOf.lintegral_norm_mul_rpow_neg_le`,
-`Matrix.unitaryGroupOf.integrable_norm_mul_rpow_neg` and
-`Matrix.unitaryGroupOf.integrable_norm_rpow_neg` are adapted from
-`New.DiscreteSeries.measure_ball_le_covering`, `New.DiscreteSeries.integral_decay_le`,
-`New.DiscreteSeries.lintegral_decay_le` and `New.DiscreteSeries.measure_ball_ne_top_of_isProperMap`
-(file `src/Lib/DiscreteSeries/Haar/TotalMass.lean`) in grh-lean
+{name}`MeasureTheory.measure_setOf_norm_le_and_norm_inv_le_le`,
+{forward}`Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le`,
+{forward}`Matrix.unitaryGroupOf.lintegral_norm_mul_rpow_neg_le`,
+{forward}`Matrix.unitaryGroupOf.integrable_norm_mul_rpow_neg` and
+{forward}`Matrix.unitaryGroupOf.integrable_norm_rpow_neg` are adapted from
+[New.DiscreteSeries.measure\_ball\_le\_covering][TotalMass-373],
+[New.DiscreteSeries.integral\_decay\_le][TotalMass-427],
+[New.DiscreteSeries.lintegral\_decay\_le][TotalMass-466] and
+[New.DiscreteSeries.measure\_ball\_ne\_top\_of\_isProperMap][TotalMass-416]
+(file [src/Lib/DiscreteSeries/Haar/TotalMass.lean][TotalMass]) in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The source
-treats right-invariant measures, Hermitian involutions `J` and natural exponents `c > 8 n²`, and
-counts a maximal separated family. Here the measure may be left- or right-invariant and `J`
+treats right-invariant measures, Hermitian involutions $`J` and natural exponents $`c > 8 n^2`, and
+counts a maximal separated family. Here the measure may be left- or right-invariant and $`J`
 may be any unitary matrix. The covering bound is stated for units of any finite-dimensional
 normed algebra. The net comes from the volumetric covering bound
-`TauCeti.exists_finset_isCover_of_subset_closedBall`, and the exponent is any real `A > 2 d`
-(`A > 4 n²` over `ℂ`).
+{name}`TauCeti.exists_finset_isCover_of_subset_closedBall`, and the exponent is any real
+$`A > 2 d` ($`A > 4 n^2` over $`\mathbb{C}`).
 
-The one-place majorants in `Matrix.unitaryGroupOf.integral_div_norm_pow_le` and
-`Matrix.unitaryGroupOf.integrable_and_integral_rpow_mul_norm_le_of_decay` follow the factor bound in
-`New.Exchange.integral_typeKernelMajorant_le`. The weight absorption in the latter follows the step
-`integrand_le` in `New.Exchange.norm_le_half_of_le_firstMinimum`. Both sources are in
-[grh-lean, `New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean` at `72fead1`][reference]
+The one-place majorants in {forward}`Matrix.unitaryGroupOf.integral_div_norm_pow_le` and
+{forward}`Matrix.unitaryGroupOf.integrable_and_integral_rpow_mul_norm_le_of_decay` follow the
+factor bound in [New.Exchange.integral\_typeKernelMajorant\_le][DeepLevel-231]. The weight
+absorption in the latter follows the step [integrand\_le][DeepLevel-560] in
+[New.Exchange.norm\_le\_half\_of\_le\_firstMinimum][DeepLevel-510]. Both sources are in
+[grh-lean, New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean at 72fead1][reference]
 (Apache 2.0, Copyright 2026 Anthropic, PBC). The weighted moment bound ports the approach of
 @sqrt-of-2, [Tau Ceti PR #50924](https://github.com/TauCetiProject/TauCeti/pull/50924).
 
 [reference]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean
+[DeepLevel-231]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean#L231
+[DeepLevel-510]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean#L510
+[DeepLevel-560]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean#L560
+[TotalMass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean
+[TotalMass-373]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean#L373
+[TotalMass-416]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean#L416
+[TotalMass-427]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean#L427
+[TotalMass-466]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean#L466
 
 ## References
 

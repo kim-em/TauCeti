@@ -15,43 +15,48 @@ set_option doc.verso true
 /-!
 # Spreading of the level sets of a maximal function near a flat-boundary solution
 
-Let `H = {z | c₀ < ⟪z, ν⟫}` be a half-space, let `A` be a constant matrix with
-`λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ζᵀ A ξ| ≤ Λ ‖ζ‖ ‖ξ‖`, `λ > 0`, and let `v ∈ H¹(B(x₀, R))` vanish outside
-`H` and solve `-div(A ∇v) = 0` weakly on `B(x₀, R) ∩ H`. Let `F ∈ L²(B(x₀, R))` be a vector field
-close to `∇v`: `⨍_{B(x₀, R)} ‖F - ∇v‖² ≤ η t` with `η ≤ 1`, and let `f = M(‖F‖²)` be the centred
-maximal function (`TauCeti.maximalFunction`). This file proves that the level sets of `f` spread
-at every ball `B(x, r)` with `dist x x₀ + r ≤ R / 4`
-(`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`):
-there is `N > 1`, depending only on the dimension, `λ` and `Λ`, such that if `f(y) ≤ t` at some
-`y ∈ B(x, r)`, then
+Let $`H = \{z \mid c_0 < \langle z, \nu \rangle\}` be a half-space, let $`A` be a constant matrix
+with $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\zeta^T A \xi| \le \Lambda \|\zeta\| \|\xi\|`,
+$`\lambda > 0`, and let $`v \in H^1(B(x_0, R))` vanish outside $`H` and solve
+$`-\operatorname{div}(A \nabla v) = 0` weakly on $`B(x_0, R) \cap H`. Let $`F \in L^2(B(x_0, R))`
+be a vector field close to $`\nabla v`: $`⨍_{B(x_0, R)} \|F - \nabla v\|^2 \le \eta t` with
+$`\eta \le 1`, and let $`f = M(\|F\|^2)` be the centred maximal function
+({name}`TauCeti.maximalFunction`). This file proves that the level sets of $`f` spread at every
+ball $`B(x, r)` with $`\operatorname{dist}(x, x_0) + r \le R / 4`
+({forward}`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`):
+there is $`N > 1`, depending only on the dimension, $`\lambda` and $`\Lambda`, such that if
+$`f(y) \le t` at some $`y \in B(x, r)`, then
 
-`|{f > N t} ∩ B(x, r)| ≤ 8ᵈ η |B(x₀, R / 2)|`,
+$`|\{f > N t\} \cap B(x, r)| \le 8^d \eta |B(x_0, R / 2)|`,
 
-where `d` is the dimension. The position of the hyperplane relative to `B(x, r)` is arbitrary: the
-ball may meet it, lie above it, or lie below it.
+where $`d` is the dimension. The position of the hyperplane relative to $`B(x, r)` is arbitrary:
+the ball may meet it, lie above it, or lie below it.
 
-This is the step at the balls near the boundary in the Byun–Wang proof of the global `W^{1,p}`
-estimate on Reifenberg-flat domains, for `F = 1_Ω ∇u` with `u` a solution on the domain `Ω`. Near a
-frontier point the domain is trapped between two hyperplanes, and `1_Ω ∇u` is close in `L²` to the
-gradient of such a `v`, the solution of a frozen problem on a flat half-ball. With this closeness as
-input, the present statement is the boundary counterpart of the interior spreading
-`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`, and both feed the covering
-argument `TauCeti.setLIntegral_rpow_le_of_forall_ball`.
+This is the step at the balls near the boundary in the Byun–Wang proof of the global $`W^{1,p}`
+estimate on Reifenberg-flat domains, for $`F = 1_\Omega \nabla u` with $`u` a solution on the
+domain $`\Omega`. Near a frontier point the domain is trapped between two hyperplanes, and
+$`1_\Omega \nabla u` is close in $`L^2` to the gradient of such a $`v`, the solution of a frozen
+problem on a flat half-ball. With this closeness as input, the present statement is the boundary
+counterpart of the interior spreading
+{name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Spreading")}`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`,
+and both feed the covering argument
+{name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.setLIntegral_rpow_le_of_forall_ball`.
 
 ## The argument
 
-* *The frozen solution.* For `z ∈ B(x, r)` and `ρ < r`, the ball `B(z, ρ)` has its centre in
-  `B(x₀, R / 4)` and radius at most `R / 4`, so the decay estimate at a flat boundary
-  (`TauCeti.PDE.exists_setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`)
-  bounds `⨍_{B(z, ρ)} ‖∇v‖²` by a constant times `⨍_{B(x₀, R)} ‖∇v‖²`. Since `y ∈ B(x₀, R)`, the
-  average of `‖F‖²` over `B(x₀, R)` is at most `2ᵈ t`, and so that of `‖∇v‖²` is at most
-  `2 (2ᵈ + η) t ≤ 2 (2ᵈ + 1) t` (`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`).
-* *Small and large balls.* Splitting `F = (F - ∇v) + ∇v` on the small balls and using `f(y) ≤ t`
-  on the large ones (`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`), every point of
-  `{f > N t} ∩ B(x, r)` has `M(1_{B(x₀, R)} ‖F - ∇v‖²) > t`.
-* *The maximal inequality.* The weak type `(1, 1)` inequality
-  (`TauCeti.measure_lt_maximalFunction_indicator_ball_le`) bounds the measure of that set by
-  `8ᵈ η |B(x₀, R / 2)|`.
+* *The frozen solution.* For $`z \in B(x, r)` and $`\rho < r`, the ball $`B(z, \rho)` has its
+  centre in $`B(x_0, R / 4)` and radius at most $`R / 4`, so the decay estimate at a flat boundary
+  ({name}`TauCeti.PDE.exists_setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`)
+  bounds $`⨍_{B(z, \rho)} \|\nabla v\|^2` by a constant times $`⨍_{B(x_0, R)} \|\nabla v\|^2`.
+  Since $`y \in B(x_0, R)`, the average of $`\|F\|^2` over $`B(x_0, R)` is at most $`2^d t`, and
+  so that of $`\|\nabla v\|^2` is at most $`2 (2^d + \eta) t \le 2 (2^d + 1) t`
+  ({name}`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`).
+* *Small and large balls.* Splitting $`F = (F - \nabla v) + \nabla v` on the small balls and using
+  $`f(y) \le t` on the large ones ({name}`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`),
+  every point of $`\{f > N t\} \cap B(x, r)` has $`M(1_{B(x_0, R)} \|F - \nabla v\|^2) > t`.
+* *The maximal inequality.* The weak type $`(1, 1)` inequality
+  ({name}`TauCeti.measure_lt_maximalFunction_indicator_ball_le`) bounds the measure of that set by
+  $`8^d \eta |B(x_0, R / 2)|`.
 
 ## References
 

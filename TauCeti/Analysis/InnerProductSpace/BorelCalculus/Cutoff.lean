@@ -13,31 +13,36 @@ set_option doc.verso true
 /-!
 # Spectral cutoffs of bounded normal operators
 
-For a bounded normal operator `a : H →L[ℂ] H` on a complex Hilbert space and a threshold `ε : ℝ`,
-the spectral cutoff `a.spectralCutoff ε` is the spectral projection of `a` onto the closed tail
-`{z ∈ spectrum ℂ a | ε ≤ ‖z‖}`.
+For a bounded normal operator $`a` on a complex Hilbert space $`H` (a continuous
+$`\mathbb{C}`-linear map $`H \to H`) and a threshold $`\varepsilon \in \mathbb{R}`, the spectral
+cutoff $`P_\varepsilon` of $`a` is the spectral projection of $`a` onto the closed tail
+$`\{z \in \sigma_{\mathbb{C}}(a) \mid \varepsilon \le \|z\|\}`.
 
-Because `z` is invertible away from `0` on `{z | ε ≤ ‖z‖}` for `ε > 0`, `a.spectralCutoff ε`
-factors through `a` in the Borel functional calculus and therefore belongs to every two-sided ideal
-of `H →L[ℂ] H` containing `a`. Meanwhile, `‖a - a * a.spectralCutoff ε‖ ≤ ε` for every `ε ≥ 0`, so
-`a * a.spectralCutoff ε → a` in operator norm as `ε → 0⁺`. Consequently, if `a` avoids a closed
-two-sided ideal `I`, some spectral cutoff `a.spectralCutoff ε` (`ε > 0`) also avoids `I`.
+Because $`z` is invertible away from $`0` on $`\{z \mid \varepsilon \le \|z\|\}` for
+$`\varepsilon > 0`, $`P_\varepsilon` factors through $`a` in the Borel functional calculus and
+therefore belongs to every two-sided ideal of continuous $`\mathbb{C}`-linear operators on $`H`
+containing $`a`. Meanwhile, $`\|a - a P_\varepsilon\| \le \varepsilon` for every
+$`\varepsilon \ge 0`, so $`a P_\varepsilon \to a` in operator norm as $`\varepsilon \to 0^+`.
+Consequently, if $`a` avoids a closed two-sided ideal $`I`, some spectral cutoff $`P_\varepsilon`
+($`\varepsilon > 0`) also avoids $`I`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.spectralCutoff`: the spectral projection of a normal operator `a` onto
-  `{z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}`, characterized by
-  `ContinuousLinearMap.spectralCutoff_eq_spectralPVM_proj`.
-* `ContinuousLinearMap.isStarProjection_spectralCutoff`,
-  `ContinuousLinearMap.commute_spectralCutoff`, `ContinuousLinearMap.spectralCutoff_of_nonpos`, and
-  `ContinuousLinearMap.spectralCutoff_zero`: basic algebraic properties of spectral cutoffs.
-* `ContinuousLinearMap.spectralCutoff_mem_twoSidedIdeal`: for `ε > 0`, `a.spectralCutoff ε` belongs
-  to every two-sided ideal containing `a`.
-* `ContinuousLinearMap.norm_sub_mul_spectralCutoff_le` and
-  `ContinuousLinearMap.tendsto_mul_spectralCutoff`: operator-norm approximation of `a` by
-  `a * a.spectralCutoff ε` as `ε → 0⁺`.
-* `ContinuousLinearMap.exists_spectralCutoff_notMem_of_isClosed`: if `a` avoids a closed two-sided
-  ideal `I`, then some `a.spectralCutoff ε` (`ε > 0`) also avoids `I`.
+* {forward}`ContinuousLinearMap.spectralCutoff`: the spectral projection of a normal operator $`a`
+  onto $`\{z \in \sigma_{\mathbb{C}}(a) \mid \varepsilon \le \|z\|\}`, characterized by
+  {forward}`ContinuousLinearMap.spectralCutoff_eq_spectralPVM_proj`.
+* {forward}`ContinuousLinearMap.isStarProjection_spectralCutoff`,
+  {forward}`ContinuousLinearMap.commute_spectralCutoff`,
+  {forward}`ContinuousLinearMap.spectralCutoff_of_nonpos`, and
+  {forward}`ContinuousLinearMap.spectralCutoff_zero`: basic algebraic properties of spectral
+  cutoffs.
+* {forward}`ContinuousLinearMap.spectralCutoff_mem_twoSidedIdeal`: for $`\varepsilon > 0`,
+  $`P_\varepsilon` belongs to every two-sided ideal containing $`a`.
+* {forward}`ContinuousLinearMap.norm_sub_mul_spectralCutoff_le` and
+  {forward}`ContinuousLinearMap.tendsto_mul_spectralCutoff`: operator-norm approximation of $`a` by
+  $`a P_\varepsilon` as $`\varepsilon \to 0^+`.
+* {forward}`ContinuousLinearMap.exists_spectralCutoff_notMem_of_isClosed`: if $`a` avoids a closed
+  two-sided ideal $`I`, then some $`P_\varepsilon` ($`\varepsilon > 0`) also avoids $`I`.
 
 ## References
 

@@ -14,35 +14,44 @@ set_option doc.verso true
 /-!
 # The C\*-tensor product of unital C\*-algebras
 
-Let `A` and `B` be unital C\*-algebras and `N` a C\*-norm on `A ⊗[ℂ] B`. The C\*-tensor product
-`TauCeti.CStarTensorProduct N` is then a unital C\*-algebra with unit `1 ⊗ 1`
-(`TauCeti.CStarTensorProduct.one_def`): the algebraic tensor product with the norm `N`,
-`TauCeti.CStarTensorAlgebra N`, is a unital normed algebra, and its completion carries Mathlib's
-unital ring, algebra and normed structures, which extend the ones of the nonunital C\*-algebra
-`TauCeti.CStarTensorProduct N`. The canonical map `TauCeti.CStarTensorProduct.of N` is unital
-(`TauCeti.CStarTensorProduct.ofStarAlgHom`).
+Let $`A` and $`B` be unital C\*-algebras and $`N` a C\*-norm on $`A \otimes_{\mathbb{C}} B`. The
+C\*-tensor product {name}`TauCeti.CStarTensorProduct` of $`N` is then a unital C\*-algebra with
+unit $`1 \otimes 1` ({forward}`TauCeti.CStarTensorProduct.one_def`): the algebraic tensor
+product with the norm $`N`, {name}`TauCeti.CStarTensorAlgebra` of $`N`, is a unital normed
+algebra, and its completion carries Mathlib's unital ring, algebra and normed structures, which
+extend the ones of the nonunital C\*-algebra {name}`TauCeti.CStarTensorProduct` of $`N`. The
+canonical map {name}`TauCeti.CStarTensorProduct.of` for $`N` is unital
+({forward}`TauCeti.CStarTensorProduct.ofStarAlgHom`).
 
-The unital star homomorphisms `a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b`
-(`TauCeti.CStarTensorProduct.includeLeft`, `TauCeti.CStarTensorProduct.includeRight`) are
-injective, hence isometric, when the other factor is nonzero. They have commuting
-ranges, and their products `(a ⊗ 1)(1 ⊗ b) = a ⊗ b` span a dense subalgebra, so unital
-star homomorphisms out of `TauCeti.CStarTensorProduct N` are determined by their composites with
-`includeLeft` and `includeRight` (`TauCeti.CStarTensorProduct.starAlgHom_ext'`).
+The unital star homomorphisms $`a \mapsto a \otimes 1` and $`b \mapsto 1 \otimes b`
+({forward}`TauCeti.CStarTensorProduct.includeLeft`,
+{forward}`TauCeti.CStarTensorProduct.includeRight`) are injective, hence isometric, when the
+other factor is nonzero. They have commuting ranges, and their products
+$`(a \otimes 1)(1 \otimes b) = a \otimes b` span a dense subalgebra, so unital star
+homomorphisms out of {name}`TauCeti.CStarTensorProduct` of $`N` are determined by their
+composites with {forward}`TauCeti.CStarTensorProduct.includeLeft` and
+{forward}`TauCeti.CStarTensorProduct.includeRight`
+({forward}`TauCeti.CStarTensorProduct.starAlgHom_ext'`).
 
-The maximal and minimal tensor products `TauCeti.MaxTensorProduct A B` and
-`TauCeti.MinTensorProduct A B` inherit all of this as the cases of the maximal and minimal norms.
+The maximal and minimal tensor products of $`A` and $`B`
+(TauCeti.MaxTensorProduct in {module -checked}`TauCeti.Analysis.CStarAlgebra.MaxTensor.Product`
+and TauCeti.MinTensorProduct in {module -checked}`TauCeti.Analysis.CStarAlgebra.MinTensor.Product`)
+inherit all of this as the cases of the maximal and minimal norms.
 
 ## Main declarations
 
-* `TauCeti.CStarTensorProduct.instCStarAlgebra`: `TauCeti.CStarTensorProduct N` is a unital
-  C\*-algebra, nonzero when `A` and `B` are (`TauCeti.CStarTensorProduct.instNontrivial`).
-* `TauCeti.CStarTensorProduct.ofStarAlgHom`: the unital star homomorphism
-  `A ⊗[ℂ] B → TauCeti.CStarTensorProduct N`.
-* `TauCeti.CStarTensorProduct.includeLeft`, `TauCeti.CStarTensorProduct.includeRight`: the unital
-  star homomorphisms `a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b`, isometric for nonzero factors
-  (`TauCeti.CStarTensorProduct.norm_includeLeft`, `TauCeti.CStarTensorProduct.norm_includeRight`;
-  in simp normal form `TauCeti.CStarTensorNorm.map_tmul_one`,
-  `TauCeti.CStarTensorNorm.map_one_tmul`).
+* {forward}`TauCeti.CStarTensorProduct.instCStarAlgebra`: {name}`TauCeti.CStarTensorProduct` of
+  $`N` is a unital C\*-algebra, nonzero when $`A` and $`B` are
+  ({forward}`TauCeti.CStarTensorProduct.instNontrivial`).
+* {forward}`TauCeti.CStarTensorProduct.ofStarAlgHom`: the unital star homomorphism from
+  $`A \otimes_{\mathbb{C}} B` to {name}`TauCeti.CStarTensorProduct` of $`N`.
+* {forward}`TauCeti.CStarTensorProduct.includeLeft`,
+  {forward}`TauCeti.CStarTensorProduct.includeRight`: the unital star homomorphisms
+  $`a \mapsto a \otimes 1` and $`b \mapsto 1 \otimes b`, isometric for nonzero factors
+  ({forward}`TauCeti.CStarTensorProduct.norm_includeLeft`,
+  {forward}`TauCeti.CStarTensorProduct.norm_includeRight`; in simp normal form
+  {forward}`TauCeti.CStarTensorNorm.map_tmul_one`,
+  {forward}`TauCeti.CStarTensorNorm.map_one_tmul`).
 
 ## References
 
@@ -66,20 +75,24 @@ namespace CStarTensorAlgebra
 
 variable (N : CStarTensorNorm A B)
 
-/-- For unital `A` and `B`, `A ⊗[ℂ] B` with a C\*-norm is the unital ring `A ⊗[ℂ] B`. -/
+/-- For unital {lean}`A` and {lean}`B`, {lean}`A ⊗[ℂ] B` with a C\*-norm is the unital ring
+{lean}`A ⊗[ℂ] B`. -/
 instance : Ring (CStarTensorAlgebra N) :=
   inferInstanceAs (Ring (A ⊗[ℂ] B))
 
-/-- For unital `A` and `B`, `A ⊗[ℂ] B` with a C\*-norm is the complex algebra `A ⊗[ℂ] B`. -/
+/-- For unital {lean}`A` and {lean}`B`, {lean}`A ⊗[ℂ] B` with a C\*-norm is the complex algebra
+{lean}`A ⊗[ℂ] B`. -/
 instance : Algebra ℂ (CStarTensorAlgebra N) :=
   inferInstanceAs (Algebra ℂ (A ⊗[ℂ] B))
 
-/-- For unital `A` and `B`, `A ⊗[ℂ] B` with a C\*-norm is a unital normed ring. -/
+/-- For unital {lean}`A` and {lean}`B`, {lean}`A ⊗[ℂ] B` with a C\*-norm is a unital normed
+ring. -/
 instance : NormedRing (CStarTensorAlgebra N) where
   __ : NonUnitalNormedRing (CStarTensorAlgebra N) := inferInstance
   __ : Ring (CStarTensorAlgebra N) := inferInstance
 
-/-- For unital `A` and `B`, `A ⊗[ℂ] B` with a C\*-norm is a normed algebra. -/
+/-- For unital {lean}`A` and {lean}`B`, {lean}`A ⊗[ℂ] B` with a C\*-norm is a normed
+algebra. -/
 instance : NormedAlgebra ℂ (CStarTensorAlgebra N) where
   __ : Algebra ℂ (CStarTensorAlgebra N) := inferInstance
   norm_smul_le := norm_smul_le
@@ -91,7 +104,7 @@ namespace CStarTensorProduct
 variable {N : CStarTensorNorm A B}
 
 /-- *Units.* The C\*-tensor product of unital C\*-algebras is a unital C\*-algebra, the completion
-of the unital normed algebra `A ⊗[ℂ] B` with the norm `N`, with unit `1 ⊗ 1`. -/
+of the unital normed algebra {lean}`A ⊗[ℂ] B` with the norm {lean}`N`, with unit $`1 \otimes 1`. -/
 instance instCStarAlgebra : CStarAlgebra (CStarTensorProduct N) :=
   letI : CStarAlgebra (Completion (CStarTensorAlgebra N)) :=
     { toCStarRing := Completion.cstarRing fun x ↦ (CStarRing.norm_star_mul_self (x := x)).ge
@@ -115,8 +128,8 @@ theorem of_one_tmul_one : of N ((1 : A) ⊗ₜ (1 : B)) = 1 := by
 theorem one_def : (1 : CStarTensorProduct N) = of N ((1 : A) ⊗ₜ (1 : B)) :=
   of_one_tmul_one.symm
 
-/-- For nonzero unital `A` and `B`, the C\*-tensor product is nonzero, since `A ⊗[ℂ] B` is
-nonzero and embeds in it. -/
+/-- For nonzero unital {lean}`A` and {lean}`B`, the C\*-tensor product is nonzero, since
+{lean}`A ⊗[ℂ] B` is nonzero and embeds in it. -/
 instance instNontrivial [Nontrivial A] [Nontrivial B] : Nontrivial (CStarTensorProduct N) :=
   haveI := Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_flat_left ℂ A B
     (algebraMap ℂ B).injective
@@ -175,18 +188,18 @@ theorem norm_includeRight [Nontrivial A] (b : B) : ‖includeRight N b‖ = ‖b
   NonUnitalStarAlgHom.norm_map _ includeRight_injective b
 
 variable (N) in
-/-- For nonzero `B`, every C\*-norm satisfies `N (a ⊗ 1) = ‖a‖`. This is the simp normal form of
-`TauCeti.CStarTensorProduct.norm_includeLeft`, as `simp` rewrites `‖includeLeft N a‖` to
-`N (a ⊗ₜ 1)`. -/
+/-- For nonzero {lean}`B`, every C\*-norm satisfies $`N(a \otimes 1) = \|a\|`. This is the simp
+normal form of {name}`TauCeti.CStarTensorProduct.norm_includeLeft`, as {tactic}`simp` rewrites
+{lean}`‖includeLeft N a‖` to {lean}`N (a ⊗ₜ (1 : B))`. -/
 @[simp]
 theorem _root_.TauCeti.CStarTensorNorm.map_tmul_one [Nontrivial B] (a : A) :
     N (a ⊗ₜ (1 : B)) = ‖a‖ := by
   rw [← norm_of, ← includeLeft_apply, norm_includeLeft]
 
 variable (N) in
-/-- For nonzero `A`, every C\*-norm satisfies `N (1 ⊗ b) = ‖b‖`. This is the simp normal form of
-`TauCeti.CStarTensorProduct.norm_includeRight`, as `simp` rewrites `‖includeRight N b‖` to
-`N (1 ⊗ₜ b)`. -/
+/-- For nonzero {lean}`A`, every C\*-norm satisfies $`N(1 \otimes b) = \|b\|`. This is the simp
+normal form of {name}`TauCeti.CStarTensorProduct.norm_includeRight`, as {tactic}`simp` rewrites
+{lean}`‖includeRight N b‖` to {lean}`N ((1 : A) ⊗ₜ b)`. -/
 @[simp]
 theorem _root_.TauCeti.CStarTensorNorm.map_one_tmul [Nontrivial A] (b : B) :
     N ((1 : A) ⊗ₜ b) = ‖b‖ := by
@@ -210,7 +223,8 @@ theorem commute_includeLeft_includeRight (a : A) (b : B) :
   rw [Commute, SemiconjBy, includeLeft_mul_includeRight, includeRight_mul_includeLeft]
 
 /-- *Uniqueness for unital star homomorphisms.* Two unital star homomorphisms out of
-`CStarTensorProduct N` into a C\*-algebra agree if they agree on `a ⊗ 1` and on `1 ⊗ b`. -/
+{lean}`CStarTensorProduct N` into a C\*-algebra agree if they agree on $`a \otimes 1` and on
+$`1 \otimes b`. -/
 @[ext high]
 theorem starAlgHom_ext' {C : Type*} [CStarAlgebra C] {φ ψ : CStarTensorProduct N →⋆ₐ[ℂ] C}
     (hA : φ.comp (includeLeft N) = ψ.comp (includeLeft N))

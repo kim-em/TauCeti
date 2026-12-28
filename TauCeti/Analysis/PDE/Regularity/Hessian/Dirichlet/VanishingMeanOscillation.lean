@@ -26,117 +26,125 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet problem for coefficients of vanishing mean oscillation
+# The $`W^{2,p}` Dirichlet problem for coefficients of vanishing mean oscillation
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph boundary
-(`Set.HasC11GraphBoundary`), and let
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,1}` graph boundary
+({name}`Set.HasC11GraphBoundary`), and let
 
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
+$$`L u = \operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u\rangle + c u`
 
-have principal coefficients `A` that are bounded and of vanishing mean oscillation on `ℝ^{n+1}` and
-uniformly elliptic on a neighbourhood of `closure Ω`, neither symmetric nor continuous in general,
-and lower-order coefficients `b`, `c` that are bounded and measurable with `c ≤ 0`. For every
-exponent `1 < p < ∞` this file proves:
+have principal coefficients $`A` that are bounded and of vanishing mean oscillation on
+$`\mathbb{R}^{n+1}` and uniformly elliptic on a neighbourhood of $`\overline{\Omega}`, neither
+symmetric nor continuous in general, and lower-order coefficients $`b`, $`c` that are bounded and
+measurable with $`c \le 0`. For every exponent $`1 < p < \infty` this file proves:
 
-* *Unique solvability* (in the `TauCeti.PDE` namespace,
-  `existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq_of_memVMO`):
-  for every `f ∈ Lᵖ(Ω)` the problem `L u = f` almost everywhere in `Ω`, `u ∈ W^{1,p}_0(Ω)`, has
-  exactly one solution `u ∈ W^{2,p}(Ω)`.
-* *The a priori estimate* (in the `TauCeti.PDE` namespace,
-  `exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_memVMO`): every
-  `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` satisfies `‖u‖_{W^{2,p}(Ω)} ≤ C ‖L u‖_{Lᵖ(Ω)}`.
-* *The a priori estimate uniformly in the VMO modulus* (in the `TauCeti.PDE` namespace,
-  `exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le`):
-  for every function `η` with `η(r) → 0` as `r → 0⁺`, one constant `C` gives
-  `‖u‖_{W^{2,p}(Ω)} ≤ C ‖L u‖_{Lᵖ(Ω)}` for all coefficient fields `A` with ellipticity constant
-  `λ`, bound `Λ` and VMO modulus `η_A ≤ η`, all `b` with `‖b‖ ≤ β`, and all `c ≤ 0` with
-  `|c| ≤ κ`. For `b = 0` and `p ≥ n + 1`
-  (`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_vmoModulus_le`) there is a
-  threshold `δ > 0` such that for every radius `r₀ > 0` one constant serves all fields with
-  `η_A(r₀) ≤ δ`. With a drift `‖b‖ ≤ β` the same holds for `p ≥ n + 1`
-  (`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`).
-  For every `1 < p < ∞`, with a drift, a single-radius estimate whose threshold depends on `r₀`
-  is in `Dirichlet/SmallMeanOscillation.lean`
-  (`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`), with
-  its normalized form beside it.
-* *The normalized threshold estimate, for `p ≥ n + 1`*: the threshold estimate with a drift as
-  `λ ‖u‖_{W^{2,p}(Ω)} ≤ C ‖L u‖_{Lᵖ(Ω)}`, for all `λ > 0` at once, where `δ` and `C` depend on the
-  coefficients only through the ellipticity ratio `Λ / λ ≤ K`, the normalized bounds `‖b‖ / λ ≤ β`
-  and `|c| / λ ≤ κ` and the normalized VMO modulus `η_A(r₀) / λ ≤ δ`. In the `TauCeti.PDE`
-  namespace this is
-`exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`.
-* *The normalized estimate uniformly in the VMO modulus, for every `p`*: the estimate uniform in
-  the VMO modulus as `λ ‖u‖_{W^{2,p}(Ω)} ≤ C ‖L u‖_{Lᵖ(Ω)}`, for all `λ > 0` at once, where `C`
-  depends on the coefficients only through the ellipticity ratio `Λ / λ ≤ K`, the normalized
-  bounds `‖b‖ / λ ≤ β` and `|c| / λ ≤ κ` and the normalized VMO modulus `η_A / λ ≤ η`. In the
-  `TauCeti.PDE` namespace this is
-`exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le`.
+* *Unique solvability*
+  ({forward}`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq_of_memVMO`):
+  for every $`f \in L^p(\Omega)` the problem $`L u = f` almost everywhere in $`\Omega`,
+  $`u \in W^{1,p}_0(\Omega)`, has exactly one solution $`u \in W^{2,p}(\Omega)`.
+* *The a priori estimate*
+  ({forward}`TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_memVMO`):
+  every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` satisfies
+  $`\|u\|_{W^{2,p}(\Omega)} \le C \|L u\|_{L^p(\Omega)}`.
+* *The a priori estimate uniformly in the VMO modulus*
+  ({forward}`TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le`):
+  for every function $`\eta` with $`\eta(r) \to 0` as $`r \to 0^+`, one constant $`C` gives
+  $`\|u\|_{W^{2,p}(\Omega)} \le C \|L u\|_{L^p(\Omega)}` for all coefficient fields $`A` with
+  ellipticity constant $`\lambda`, bound $`\Lambda` and VMO modulus $`\eta_A \le \eta`, all $`b`
+  with $`\|b\| \le \beta`, and all $`c \le 0` with $`|c| \le \kappa`. For $`b = 0` and
+  $`p \ge n + 1`
+  ({forward}`TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_vmoModulus_le`)
+  there is a threshold $`\delta > 0` such that for every radius $`r_0 > 0` one constant serves all
+  fields with $`\eta_A(r_0) \le \delta`. With a drift $`\|b\| \le \beta` the same holds for
+  $`p \ge n + 1`
+  ({forward}`TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`).
+  For every $`1 < p < \infty`, with a drift, a single-radius estimate whose threshold depends on
+  $`r_0` is in
+  {module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.SmallMeanOscillation`
+  ({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.SmallMeanOscillation")}`TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`),
+  with its normalized form beside it.
+* *The normalized threshold estimate, for $`p \ge n + 1`*: the threshold estimate with a drift as
+  $`\lambda \|u\|_{W^{2,p}(\Omega)} \le C \|L u\|_{L^p(\Omega)}`, for all $`\lambda > 0` at once,
+  where $`\delta` and $`C` depend on the coefficients only through the ellipticity ratio
+  $`\Lambda / \lambda \le K`, the normalized bounds $`\|b\| / \lambda \le \beta` and
+  $`|c| / \lambda \le \kappa` and the normalized VMO modulus $`\eta_A(r_0) / \lambda \le \delta`.
+  This is
+  {forward}`TauCeti.PDE.exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`.
+* *The normalized estimate uniformly in the VMO modulus, for every $`p`*: the estimate uniform in
+  the VMO modulus as $`\lambda \|u\|_{W^{2,p}(\Omega)} \le C \|L u\|_{L^p(\Omega)}`, for all
+  $`\lambda > 0` at once, where $`C` depends on the coefficients only through the ellipticity
+  ratio $`\Lambda / \lambda \le K`, the normalized bounds $`\|b\| / \lambda \le \beta` and
+  $`|c| / \lambda \le \kappa` and the normalized VMO modulus $`\eta_A / \lambda \le \eta`. This is
+  {forward}`TauCeti.PDE.exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le`.
 
 This is Chiarenza–Frasca–Longo's Theorem 4.4, for nonsymmetric coefficients with lower-order terms
-and in every dimension; for continuous `A` it is Gilbarg–Trudinger's Lemma 9.17 and Theorem 9.15
-(`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq`,
-`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`).
+and in every dimension; for continuous $`A` it is Gilbarg–Trudinger's Lemma 9.17 and Theorem 9.15
+({name}`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq` and
+{name}`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`).
 
 ## The argument
 
-* *Large exponents.* For `n + 1 < p`, Morrey's embedding makes a solution `u` of `L u = 0`
-  continuous on `closure Ω`, vanishing on `∂Ω`, and the Aleksandrov–Bakelman–Pucci
-  maximum principle with a drift (in the `TauCeti` namespace,
-  `eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`)
-  gives `u = 0`. The global estimate `‖u‖ ≤ C (‖L u‖ + ‖u‖_{Lᵖ})`
-  (`TauCeti.PDE.exists_norm_le_of_memVMO_of_lipschitzWith_fderiv_graph`), Rellich–Kondrachov on the
-  Lipschitz domain `Ω` and uniqueness remove `‖u‖_{Lᵖ}` by Peetre's argument
-  (`TauCeti.Wkp.exists_pos_mul_norm_le_of_mem_w1p0Submodule_of_isCompactOperator`). Along
-  `L_t = (1 - t) Δ + t L`, `t ∈ [0, 1]`, the coefficients `(1 - t) I + t A`, `t b`, `t c` are of
-  the same kind, so each `L_t` is bounded below on `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`. The Laplacian is
-  onto `Lᵖ(Ω)` from that space (in the `TauCeti` namespace,
-  `exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_hasC11GraphBoundary`),
+* *Large exponents.* For $`n + 1 < p`, Morrey's embedding makes a solution $`u` of $`L u = 0`
+  continuous on $`\overline{\Omega}`, vanishing on $`\partial\Omega`, and the
+  Aleksandrov–Bakelman–Pucci maximum principle with a drift
+  ({name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`)
+  gives $`u = 0`. The global estimate $`\|u\| \le C (\|L u\| + \|u\|_{L^p})`
+  ({name}`TauCeti.PDE.exists_norm_le_of_memVMO_of_lipschitzWith_fderiv_graph`), Rellich–Kondrachov
+  on the Lipschitz domain $`\Omega` and uniqueness remove $`\|u\|_{L^p}` by Peetre's argument
+  ({name}`TauCeti.Wkp.exists_pos_mul_norm_le_of_mem_w1p0Submodule_of_isCompactOperator`). Along
+  $`L_t = (1 - t) \Delta + t L`, $`t \in [0, 1]`, the coefficients $`(1 - t) I + t A`, $`t b`,
+  $`t c` are of the same kind, so each $`L_t` is bounded below on
+  $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`. The Laplacian is onto $`L^p(\Omega)` from that space
+  ({name}`TauCeti.exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_hasC11GraphBoundary`),
   and the method of continuity
-  (`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`) passes
-  this to `L`.
-* *Every exponent.* For `p ≤ n + 1` a solution of `L u = 0` need not be continuous, so the
+  ({name}`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`)
+  passes this to $`L`.
+* *Every exponent.* For $`p \le n + 1` a solution of $`L u = 0` need not be continuous, so the
   maximum principle does not apply, and uniqueness comes from solvability at a large exponent
-  instead. Each `L_t` still satisfies the global estimate with the compact error `‖u‖_{Lᵖ}`. A
-  simple function `g` lies in `L^q(Ω)` for `q = max p (n + 2)`, so `L_t u = g` has a solution in
-  `W^{2,q}(Ω) ∩ W^{1,q}_0(Ω)` by the first step, which lies in `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` since
-  `Ω` has finite measure (`TauCeti.Wkp.ofExponentLEL`). The simple functions are dense in
-  `Lᵖ(Ω)`, and the Laplacian is injective on `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` (in the `TauCeti`
-  namespace, `eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary`), so the method
-  of continuity for estimates with a compact error
-  (`ContinuousLinearMap.existsUnique_mem_apply_eq_of_compact_estimate_lineMap`) makes `L` bijective:
-  each `L_t` is onto, hence Fredholm, and its index `dim ker L_t` is constant along the segment,
-  equal to that of the injective Laplacian.
-* *Uniformity in the coefficients.* Peetre's argument gives a constant for one field `A` at a
-  time. For `p ≥ n + 1` the compact error `‖u‖_{Lᵖ}` is instead removed quantitatively: by Morrey's
-  embedding `u` is continuous on `closure Ω` and zero on `∂Ω`, and the Aleksandrov–Bakelman–Pucci
-  estimate bounds `sup |u|`, hence `‖u‖_{Lᵖ}`, by `C ‖L u‖_{Lᵖ}` with `C` depending only on `Ω`,
-  `p` and `λ` (in the `TauCeti` namespace,
-  `exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isLipschitzDomain`). With
-  the estimate `‖u‖ ≤ C (‖L u‖ + ‖u‖_{Lᵖ})`, uniform in the VMO modulus
-  (`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`), this gives the
-  estimate uniform in the VMO modulus. With a drift, the Aleksandrov–Bakelman–Pucci estimate with a
-  drift plays the same role, and its constant depends only on `Ω`, `p`, `λ` and the bound on `b`.
-  For every
-  `p`, the compact error is removed by compactness over the coefficients instead. If the estimate
-  failed, there would be solutions `uₖ` with `‖uₖ‖ = 1` and `L_k uₖ → 0`. Fields with a common VMO
-  modulus have an almost everywhere convergent subsequence whose limit `A₀` is of the same kind
-  (`TauCeti.PDE.exists_memVMO_and_subseq_tendsto_ae_of_vmoModulus_le`), the bounded `cₖ` and
-  `bₖ` have weak-\* limits `c` with `-κ ≤ c ≤ 0` and `b` with `‖b‖ ≤ β`
-  (`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`,
-  `MeasureTheory.Lp.exists_strictMono_tendsto_integral_inner_of_eLpNorm_le`), and the `uₖ` have a
-  weak limit `u` in the reflexive space `W^{2,p}(Ω)`, with values and gradients converging in
-  `Lᵖ(Ω)` by Rellich–Kondrachov. Then `cₖ uₖ → c u` and `⟪bₖ, ∇uₖ⟫ → ⟪b, ∇u⟫` weakly in `Lᵖ(Ω)`
-  (`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul`,
-  `MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_inner`), so `u` solves
-  `tr (A₀ ∘ D²u) + ⟪b, ∇u⟫ + c u = 0`
-  (`TauCeti.PDE.ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace`) and lies in
-  `W^{1,p}_0(Ω)`, hence `u = 0` by uniqueness, while the estimate with the compact error keeps
-  `‖u‖_{Lᵖ}` away from zero.
+  instead. Each $`L_t` still satisfies the global estimate with the compact error
+  $`\|u\|_{L^p}`. A simple function $`g` lies in $`L^q(\Omega)` for $`q = \max(p, n + 2)`, so
+  $`L_t u = g` has a solution in $`W^{2,q}(\Omega) \cap W^{1,q}_0(\Omega)` by the first step,
+  which lies in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` since $`\Omega` has finite measure
+  ({name}`TauCeti.Wkp.ofExponentLEL`). The simple functions are dense in $`L^p(\Omega)`, and the
+  Laplacian is injective on $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+  ({name}`TauCeti.eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary`), so the
+  method of continuity for estimates with a compact error
+  ({name}`ContinuousLinearMap.existsUnique_mem_apply_eq_of_compact_estimate_lineMap`) makes $`L`
+  bijective: each $`L_t` is onto, hence Fredholm, and its index $`\dim \ker L_t` is constant along
+  the segment, equal to that of the injective Laplacian.
+* *Uniformity in the coefficients.* Peetre's argument gives a constant for one field $`A` at a
+  time. For $`p \ge n + 1` the compact error $`\|u\|_{L^p}` is instead removed quantitatively: by
+  Morrey's embedding $`u` is continuous on $`\overline{\Omega}` and zero on $`\partial\Omega`, and
+  the Aleksandrov–Bakelman–Pucci estimate bounds $`\sup |u|`, hence $`\|u\|_{L^p}`, by
+  $`C \|L u\|_{L^p}` with $`C` depending only on $`\Omega`, $`p` and $`\lambda`
+  ({name}`TauCeti.exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isLipschitzDomain`).
+  With the estimate $`\|u\| \le C (\|L u\| + \|u\|_{L^p})`, uniform in the VMO modulus
+  ({name}`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`), this gives
+  the estimate uniform in the VMO modulus. With a drift, the Aleksandrov–Bakelman–Pucci estimate
+  with a drift plays the same role, and its constant depends only on $`\Omega`, $`p`, $`\lambda`
+  and the bound on $`b`. For every $`p`, the compact error is removed by compactness over the
+  coefficients instead. If the estimate failed, there would be solutions $`u_k` with
+  $`\|u_k\| = 1` and $`L_k u_k \to 0`. Fields with a common VMO modulus have an almost everywhere
+  convergent subsequence whose limit $`A_0` is of the same kind
+  ({name}`TauCeti.PDE.exists_memVMO_and_subseq_tendsto_ae_of_vmoModulus_le`), the bounded $`c_k`
+  and $`b_k` have weak-\* limits $`c` with $`-\kappa \le c \le 0` and $`b` with
+  $`\|b\| \le \beta`
+  ({name}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le` and
+  {name}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_inner_of_eLpNorm_le`), and the
+  $`u_k` have a weak limit $`u` in the reflexive space $`W^{2,p}(\Omega)`, with values and
+  gradients converging in $`L^p(\Omega)` by Rellich–Kondrachov. Then $`c_k u_k \to c u` and
+  $`\langle b_k, \nabla u_k\rangle \to \langle b, \nabla u\rangle` weakly in $`L^p(\Omega)`
+  ({name}`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul` and
+  {name}`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_inner`), so $`u` solves
+  $`\operatorname{tr}(A_0 \circ D^2 u) + \langle b, \nabla u\rangle + c u = 0`
+  ({name}`TauCeti.PDE.ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace`) and lies in
+  $`W^{1,p}_0(\Omega)`, hence $`u = 0` by uniqueness, while the estimate with the compact error
+  keeps $`\|u\|_{L^p}` away from zero.
 
 ## References
 
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
+* F. Chiarenza, M. Frasca, P. Longo, _$`W^{2,p}`-solvability of the Dirichlet problem for
+  nondivergence elliptic equations with VMO coefficients_, Trans. Amer. Math. Soc. *336* (1993),
   841–853, Theorem 4.4.
 * D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity), Theorem 9.1 (the Aleksandrov–Bakelman–Pucci estimate),
@@ -750,11 +758,14 @@ private theorem ae_traceCLM_comp_add_inner_add_mul_smul_eq {Omega : Opens E}
   have key := eq_iff_ae_traceCLM_comp_add_inner_add_mul_eq hT
   exact (key _ _).1 (by rw [map_smul, (key u f).2 heq])
 
-/-- *The limit equation.* Let `uₖ` solve `tr (Aₖ ∘ D²uₖ) + ⟪bₖ, ∇uₖ⟫ + cₖ uₖ = fₖ` with `fₖ → 0`
-in `Lᵖ(Ω)`, where `‖Aₖ‖ ≤ Λ` and `Aₖ → A₀` almost everywhere, and the `bₖ` and `cₖ` are bounded
-in `L^∞(Ω)` and converge weak-\* to `b₀` and `c₀`. If `uₖ → u₀` weakly in `W^{2,p}(Ω)` and the
-values and gradients converge in `Lᵖ(Ω)`, then `tr (A₀ ∘ D²u₀) + ⟪b₀, ∇u₀⟫ + c₀ u₀ = 0` almost
-everywhere on `Ω`. -/
+/-- *The limit equation.* Let $`u_k` solve
+$`\operatorname{tr}(A_k \circ D^2 u_k) + \langle b_k, \nabla u_k\rangle + c_k u_k = f_k` with
+$`f_k \to 0` in $`L^p(\Omega)`, where $`\|A_k\| \le \Lambda` and $`A_k \to A_0` almost
+everywhere, and the $`b_k` and $`c_k` are bounded in $`L^\infty(\Omega)` and converge weak-\* to
+$`b_0` and $`c_0`. If $`u_k \to u_0` weakly in $`W^{2,p}(\Omega)` and the values and gradients
+converge in $`L^p(\Omega)`, then
+$`\operatorname{tr}(A_0 \circ D^2 u_0) + \langle b_0, \nabla u_0\rangle + c_0 u_0 = 0` almost
+everywhere on $`\Omega`. -/
 private theorem ae_traceCLM_comp_add_inner_add_mul_eq_zero_of_tendsto (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens E} {A : ℕ → E → E →L[ℝ] E} {A₀ : E → E →L[ℝ] E}
     (hAm : ∀ k, AEStronglyMeasurable (A k) volume) {Λ : ℝ} (hAΛ : ∀ k y, ‖A k y‖ ≤ Λ)

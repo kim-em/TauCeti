@@ -21,87 +21,93 @@ set_option doc.verso true
 /-!
 # Maximal solutions of nonautonomous ODEs
 
-Let `E` be a real normed space, `U ⊆ ℝ × E` a set of times and states, and `V : ℝ × E → E` a
-time-dependent vector field, of which only the values on `U` matter. A solution of
-`z' t = V (t, z t)` _in `U`_ on an open interval is a curve whose graph `t ↦ (t, z t)` stays in
-`U` there. This file assembles the solutions in `U` through a fixed initial condition
-`(t₀, x₀)` into a single maximal one.
+Let $`E` be a real normed space, $`U \subseteq \mathbb{R} \times E` a set of times and states, and
+$`V : \mathbb{R} \times E \to E` a time-dependent vector field, of which only the values on $`U`
+matter. A solution of $`z'(t) = V(t, z(t))` _in $`U`_ on an open interval is a curve whose graph
+$`t \mapsto (t, z(t))` stays in $`U` there. This file assembles the solutions in $`U` through a
+fixed initial condition $`(t_0, x_0)` into a single maximal one.
 
-`TauCeti.odeMaximalInterval V U t₀ x₀` is the set of times lying in some open interval around
-`t₀` on which a solution in `U` with `z t₀ = x₀` exists; it is open and order-connected, and for
-complete `E` it contains `t₀` exactly when `(t₀, x₀) ∈ U`, as soon as `U` is open and `V` is
-continuous on `U` and Lipschitz in the state, locally uniformly in time, there. No regularity in
-time beyond continuity is assumed, which is the setting of horizontal lifts `y' = A (γ t, y) γ' t`
-along a `C¹` path `γ`, whose velocity is merely continuous. `TauCeti.odeMaximalSolution V U t₀ x₀`
-reads off at each such time the value of a solution defined there. Under the Lipschitz
-hypothesis, uniqueness of solutions makes this reading independent of the choice: the maximal
-solution restricts to every solution in `U` through `(t₀, x₀)` on an open interval around `t₀`,
-and is itself a solution in `U` on the whole maximal interval.
+{forward}`TauCeti.odeMaximalInterval`, applied to $`V`, $`U`, $`t_0` and $`x_0`, is the set of
+times lying in some open interval around $`t_0` on which a solution in $`U` with $`z(t_0) = x_0`
+exists; it is open and order-connected, and for complete $`E` it contains $`t_0` exactly when
+$`(t_0, x_0) \in U`, as soon as $`U` is open and $`V` is continuous on $`U` and Lipschitz in the
+state, locally uniformly in time, there. No regularity in time beyond continuity is assumed, which
+is the setting of horizontal lifts $`y' = A(\gamma(t), y)\, \gamma'(t)` along a $`C^1` path
+$`\gamma`, whose velocity is merely continuous. {forward}`TauCeti.odeMaximalSolution`, applied to
+$`V`, $`U`, $`t_0` and $`x_0`, reads off at each such time the value of a solution defined there.
+Under the Lipschitz hypothesis, uniqueness of solutions makes this reading independent of the
+choice: the maximal solution restricts to every solution in $`U` through $`(t_0, x_0)` on an open
+interval around $`t_0`, and is itself a solution in $`U` on the whole maximal interval.
 
-At a finite endpoint of the maximal interval the maximal solution has no cluster point `y` with
-`(b, y) ∈ U`, by the finite-endpoint extension criterion `TauCeti.ode_exists_gt_of_mapClusterPt`.
-So its graph eventually leaves every compact subset of `U`, and conversely a solution whose
-graph stays in one compact subset of `U` on `[t₀, b)` extends through the finite time `b`.
-Reversing time, `t ↦ z (-t)` solves `z' t = -V (-t, z t)` in the reflected set
-`{(t, x) | (-t, x) ∈ U}`, which carries the results at a finite right endpoint over to a finite
-left endpoint.
+At a finite endpoint $`b` of the maximal interval the maximal solution has no cluster point $`y`
+with $`(b, y) \in U`, by the finite-endpoint extension criterion
+{name}`TauCeti.ode_exists_gt_of_mapClusterPt`. So its graph eventually leaves every compact subset
+of $`U`, and conversely a solution whose graph stays in one compact subset of $`U` on $`[t_0, b)`
+extends through the finite time $`b`. Reversing time, $`t \mapsto z(-t)` solves
+$`z'(t) = -V(-t, z(t))` in the reflected set $`\{(t, x) \mid (-t, x) \in U\}`, which carries the
+results at a finite right endpoint over to a finite left endpoint.
 
-The maximal solution is determined by any of its own points: restarted at a time `t₁` of its
-maximal interval it has the same interval and the same values, and shrinking `U` restricts it. A
-solution on `Ioo t₀ b` which is only continuous from the right at `t₀`, where `V` is continuous, is
-still the restriction to `[t₀, b)` of the maximal solution through `(t₀, z t₀)`: its one-sided
-derivative at `t₀` is forced by the equation. Consequently a curve which follows a field `V₁` up
-to a time `s` and a field `V₂` after `s`, continuously at `s`, is the maximal solution of `V₁`
-followed by the maximal solution of `V₂` through its value at `s`. Such curves are the horizontal
-lifts of paths made of two `C¹` pieces, whose velocity jumps where the pieces meet.
+The maximal solution is determined by any of its own points: restarted at a time $`t_1` of its
+maximal interval it has the same interval and the same values, and shrinking $`U` restricts it. A
+solution on $`(t_0, b)` which is only continuous from the right at $`t_0`, where $`V` is
+continuous, is still the restriction to $`[t_0, b)` of the maximal solution through
+$`(t_0, z(t_0))`: its one-sided derivative at $`t_0` is forced by the equation. Consequently a
+curve which follows a field $`V_1` up to a time $`s` and a field $`V_2` after $`s`, continuously
+at $`s`, is the maximal solution of $`V_1` followed by the maximal solution of $`V_2` through its
+value at $`s`. Such curves are the horizontal lifts of paths made of two $`C^1` pieces, whose
+velocity jumps where the pieces meet.
 
-The construction and its API follow `TauCeti.maximalIntegralCurve`
-(`TauCeti/Geometry/Manifold/IntegralCurve/Maximal.lean`), adapted to time-dependent fields on a
-set `U ⊆ ℝ × E` of times and states.
+The construction and its API follow
+{name (scope := "TauCeti.Geometry.Manifold.IntegralCurve.Maximal")}`TauCeti.maximalIntegralCurve`
+({module -checked}`TauCeti.Geometry.Manifold.IntegralCurve.Maximal`), adapted to time-dependent
+fields on a set $`U \subseteq \mathbb{R} \times E` of times and states.
 
 ## Main definitions
 
-* `TauCeti.odeMaximalInterval V U t₀ x₀`: the maximal interval of existence of a solution in `U`
-  through `x₀` at time `t₀`.
-* `TauCeti.odeMaximalSolution V U t₀ x₀`: the maximal solution, junk-valued at `x₀` outside the
-  maximal interval.
+* {forward}`TauCeti.odeMaximalInterval` (of $`V`, $`U`, $`t_0`, $`x_0`): the maximal interval of
+  existence of a solution in $`U` through $`x_0` at time $`t_0`.
+* {forward}`TauCeti.odeMaximalSolution` (of $`V`, $`U`, $`t_0`, $`x_0`): the maximal solution,
+  junk-valued at $`x_0` outside the maximal interval.
 
 ## Main results
 
-* `TauCeti.isOpen_odeMaximalInterval`, `TauCeti.ordConnected_odeMaximalInterval` and
-  `TauCeti.self_mem_odeMaximalInterval_iff`: the maximal interval is an open interval, containing
-  `t₀` exactly when `(t₀, x₀) ∈ U`.
-* `TauCeti.eqOn_odeMaximalSolution`: every solution in `U` through `(t₀, x₀)` on an open interval
-  around `t₀` is a restriction of the maximal solution, whose interval contains its own
-  (`TauCeti.Ioo_subset_odeMaximalInterval`).
-* `TauCeti.hasDerivAt_odeMaximalSolution` and
-  `TauCeti.prodMk_odeMaximalSolution_mem_of_mem_odeMaximalInterval`: the maximal solution is a
-  solution in `U` on its interval.
-* `TauCeti.neg_odeMaximalInterval` and `TauCeti.odeMaximalSolution_neg`: time reversal maps the
-  maximal interval and solution to those of the time-reversed equation in the reflected set.
-* `TauCeti.odeMaximalInterval_odeMaximalSolution` and
-  `TauCeti.eqOn_odeMaximalSolution_odeMaximalSolution`: restarting the maximal solution at a time
-  of its maximal interval gives back the same interval and solution.
-* `TauCeti.odeMaximalInterval_mono` and `TauCeti.eqOn_odeMaximalSolution_of_subset`: shrinking
-  `U` restricts the maximal interval and the maximal solution.
-* `TauCeti.Ico_subset_odeMaximalInterval` and `TauCeti.eqOn_odeMaximalSolution_Ico`: a solution
-  on `Ioo t₀ b`, continuous from the right at `t₀`, is the maximal solution through
-  `(t₀, z t₀)` on `[t₀, b)`; `TauCeti.Ioc_subset_odeMaximalInterval` and
-  `TauCeti.eqOn_odeMaximalSolution_Ioc` for a solution ending at `t₀`.
-* `TauCeti.eqOn_ite_odeMaximalSolution`: a curve following `V₁` before `s` and `V₂` after `s`,
-  continuously at `s`, is the concatenation of the two maximal solutions, which is continuous at
-  `s` (`TauCeti.continuousAt_ite_odeMaximalSolution`) and solves each equation on its side
-  (`TauCeti.hasDerivAt_ite_odeMaximalSolution_of_lt`,
-  `TauCeti.hasDerivAt_ite_odeMaximalSolution_of_gt`).
-* `TauCeti.not_mapClusterPt_nhdsLT_odeMaximalSolution` and
-  `TauCeti.eventually_notMem_nhdsLT_odeMaximalSolution`: at a finite right endpoint the maximal
-  solution accumulates at no state over `U`, and its graph leaves every compact subset of `U`;
-  `TauCeti.not_mapClusterPt_nhdsGT_odeMaximalSolution` and
-  `TauCeti.eventually_notMem_nhdsGT_odeMaximalSolution` at a finite left endpoint.
-* `TauCeti.mem_odeMaximalInterval_of_isCompact_of_mapsTo_Ico` and
-  `TauCeti.mem_odeMaximalInterval_of_isCompact_of_mapsTo_Ioc`: compact containment of the graph
-  on `[t₀, b)`, respectively `(a, t₀]`, forces existence at the finite time `b`, respectively
-  `a`.
+* {forward}`TauCeti.isOpen_odeMaximalInterval`, {forward}`TauCeti.ordConnected_odeMaximalInterval`
+  and {forward}`TauCeti.self_mem_odeMaximalInterval_iff`: the maximal interval is an open
+  interval, containing $`t_0` exactly when $`(t_0, x_0) \in U`.
+* {forward}`TauCeti.eqOn_odeMaximalSolution`: every solution in $`U` through $`(t_0, x_0)` on an
+  open interval around $`t_0` is a restriction of the maximal solution, whose interval contains
+  its own ({forward}`TauCeti.Ioo_subset_odeMaximalInterval`).
+* {forward}`TauCeti.hasDerivAt_odeMaximalSolution` and
+  {forward}`TauCeti.prodMk_odeMaximalSolution_mem_of_mem_odeMaximalInterval`: the maximal solution
+  is a solution in $`U` on its interval.
+* {forward}`TauCeti.neg_odeMaximalInterval` and {forward}`TauCeti.odeMaximalSolution_neg`: time
+  reversal maps the maximal interval and solution to those of the time-reversed equation in the
+  reflected set.
+* {forward}`TauCeti.odeMaximalInterval_odeMaximalSolution` and
+  {forward}`TauCeti.eqOn_odeMaximalSolution_odeMaximalSolution`: restarting the maximal solution
+  at a time of its maximal interval gives back the same interval and solution.
+* {forward}`TauCeti.odeMaximalInterval_mono` and
+  {forward}`TauCeti.eqOn_odeMaximalSolution_of_subset`: shrinking $`U` restricts the maximal
+  interval and the maximal solution.
+* {forward}`TauCeti.Ico_subset_odeMaximalInterval` and
+  {forward}`TauCeti.eqOn_odeMaximalSolution_Ico`: a solution on $`(t_0, b)`, continuous from the
+  right at $`t_0`, is the maximal solution through $`(t_0, z(t_0))` on $`[t_0, b)`;
+  {forward}`TauCeti.Ioc_subset_odeMaximalInterval` and
+  {forward}`TauCeti.eqOn_odeMaximalSolution_Ioc` for a solution ending at $`t_0`.
+* {forward}`TauCeti.eqOn_ite_odeMaximalSolution`: a curve following $`V_1` before $`s` and
+  $`V_2` after $`s`, continuously at $`s`, is the concatenation of the two maximal solutions,
+  which is continuous at $`s` ({forward}`TauCeti.continuousAt_ite_odeMaximalSolution`) and solves
+  each equation on its side ({forward}`TauCeti.hasDerivAt_ite_odeMaximalSolution_of_lt`,
+  {forward}`TauCeti.hasDerivAt_ite_odeMaximalSolution_of_gt`).
+* {forward}`TauCeti.not_mapClusterPt_nhdsLT_odeMaximalSolution` and
+  {forward}`TauCeti.eventually_notMem_nhdsLT_odeMaximalSolution`: at a finite right endpoint the
+  maximal solution accumulates at no state over $`U`, and its graph leaves every compact subset
+  of $`U`; {forward}`TauCeti.not_mapClusterPt_nhdsGT_odeMaximalSolution` and
+  {forward}`TauCeti.eventually_notMem_nhdsGT_odeMaximalSolution` at a finite left endpoint.
+* {forward}`TauCeti.mem_odeMaximalInterval_of_isCompact_of_mapsTo_Ico` and
+  {forward}`TauCeti.mem_odeMaximalInterval_of_isCompact_of_mapsTo_Ioc`: compact containment of
+  the graph on $`[t_0, b)`, respectively $`(a, t_0]`, forces existence at the finite time $`b`,
+  respectively $`a`.
 
 ## References
 

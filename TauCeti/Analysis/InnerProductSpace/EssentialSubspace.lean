@@ -15,35 +15,42 @@ set_option doc.verso true
 /-!
 # Essential subspaces of nonunital star subalgebras of operators
 
-Let `A` be a nonunital star subalgebra of bounded operators on a Hilbert space `H` over `𝕜`
-(`ℝ` or `ℂ`). Its _essential subspace_ `A.essentialSubspace` is the closed linear span of all
-image vectors `a ξ` for `a ∈ A` and `ξ : H`.
+Let $`A` be a nonunital star subalgebra of bounded operators on a Hilbert space $`H` over
+$`\Bbbk` ({lean}`ℝ` or {lean}`ℂ`). Its _essential subspace_ $`\operatorname{ess}(A)`
+({forward}`NonUnitalStarSubalgebra.essentialSubspace`) is the closed linear span of all image
+vectors $`a(\xi)` for $`a \in A` and $`\xi \in H`.
 
-Because `A` is closed under adjoints, the orthogonal complement `A.essentialSubspaceᗮ` is the
-common annihilator `⨅ a ∈ A, LinearMap.ker a.toLinearMap`
-(`NonUnitalStarSubalgebra.orthogonal_essentialSubspace_eq_iInf_ker`). Every operator in `A` maps
-`H` into `A.essentialSubspace` and vanishes on `A.essentialSubspaceᗮ`, so compressing `A` to
-`A.essentialSubspace` yields a nondegenerate nonunital star subalgebra
-`A.restrictEssentialSubspace` isometrically star-isomorphic to `A` via
-`A.restrictEssentialSubspaceEquiv`.
+Because $`A` is closed under adjoints, the orthogonal complement $`\operatorname{ess}(A)^\perp` is
+the common annihilator $`\bigcap_{a \in A} \ker a`, the infimum of the kernels {name}`LinearMap.ker`
+of the operators in $`A`
+({forward}`NonUnitalStarSubalgebra.orthogonal_essentialSubspace_eq_iInf_ker`). Every operator in
+$`A` maps $`H` into $`\operatorname{ess}(A)` and vanishes on $`\operatorname{ess}(A)^\perp`, so
+compressing $`A` to $`\operatorname{ess}(A)` yields a nondegenerate nonunital star subalgebra
+({forward}`NonUnitalStarSubalgebra.restrictEssentialSubspace` of $`A`) isometrically
+star-isomorphic to $`A` via {forward}`NonUnitalStarSubalgebra.restrictEssentialSubspaceEquiv`.
 
 ## Main definitions and results
 
-* `NonUnitalStarSubalgebra.essentialSubspace`: the closed linear span of all ranges `Set.range a`
-  for `a ∈ A`, with `mem_orthogonal_essentialSubspace_iff` and
-  `orthogonal_essentialSubspace_eq_iInf_ker` identifying its orthogonal complement with the common
-  annihilator, `essentialSubspace_toNonUnitalStarSubalgebra` showing unital star subalgebras have
-  essential subspace `⊤`, and `essentialSubspace_topologicalClosure` showing operator-norm closure
-  preserves the essential subspace.
-* `NonUnitalStarSubalgebra.ext_of_orthogonal_essentialSubspace`: bounded operators agreeing after
-  right multiplication by every `a ∈ A` and on `A.essentialSubspaceᗮ` are equal.
-* `NonUnitalStarSubalgebra.starProjection_essentialSubspace_mul` and
-  `NonUnitalStarSubalgebra.mul_starProjection_essentialSubspace`:
-  `A.essentialSubspace.starProjection` acts as a two-sided identity on `A`.
-* `NonUnitalStarSubalgebra.restrictEssentialSubspace` and
-  `NonUnitalStarSubalgebra.restrictEssentialSubspaceEquiv`: the nondegenerate compression of `A` to
-  `A.essentialSubspace` and its isometric star-algebra isomorphism with `A`, with
-  `essentialSubspace_restrictEssentialSubspace`.
+* {forward}`NonUnitalStarSubalgebra.essentialSubspace`: the closed linear span of all ranges
+  $`\operatorname{range}(a)` for $`a \in A`, with
+  {forward}`NonUnitalStarSubalgebra.mem_orthogonal_essentialSubspace_iff` and
+  {forward}`NonUnitalStarSubalgebra.orthogonal_essentialSubspace_eq_iInf_ker` identifying its
+  orthogonal complement with the common annihilator,
+  {forward}`NonUnitalStarSubalgebra.essentialSubspace_toNonUnitalStarSubalgebra` showing unital
+  star subalgebras have essential subspace $`\top`, and
+  {forward}`NonUnitalStarSubalgebra.essentialSubspace_topologicalClosure` showing operator-norm
+  closure preserves the essential subspace.
+* {forward}`NonUnitalStarSubalgebra.ext_of_orthogonal_essentialSubspace`: bounded operators
+  agreeing after right multiplication by every $`a \in A` and on $`\operatorname{ess}(A)^\perp`
+  are equal.
+* {forward}`NonUnitalStarSubalgebra.starProjection_essentialSubspace_mul` and
+  {forward}`NonUnitalStarSubalgebra.mul_starProjection_essentialSubspace`: the star projection
+  ({name}`Submodule.starProjection`) onto $`\operatorname{ess}(A)` acts as a two-sided identity on
+  $`A`.
+* {forward}`NonUnitalStarSubalgebra.restrictEssentialSubspace` and
+  {forward}`NonUnitalStarSubalgebra.restrictEssentialSubspaceEquiv`: the nondegenerate compression
+  of $`A` to $`\operatorname{ess}(A)` and its isometric star-algebra isomorphism with $`A`, with
+  {forward}`NonUnitalStarSubalgebra.essentialSubspace_restrictEssentialSubspace`.
 
 ## References
 

@@ -15,32 +15,38 @@ set_option doc.verso true
 /-!
 # Density of the domain of a trace and semifiniteness
 
-For a trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`), the three density conditions on its
-domains agree: `𝔪_τ⁺` is dense in `B₊` (`TauCeti.IsDenselyDefined`) iff `𝔪_τ` is dense in `B`
-iff `𝔫_τ` is dense in `B` (`TauCeti.IsTrace.isDenselyDefined_iff_dense_domain`,
-`TauCeti.IsTrace.isDenselyDefined_iff_dense_sqIntegrable`). The forward implications are
-`TauCeti.IsDenselyDefined.dense_domain` and `𝔪_τ ⊆ 𝔫_τ`. For the converse, the left ideal `𝔫_τ`
-contains a right approximate identity `e` of positive contractions
-(`Submodule.exists_rightApproximateUnit`); when `𝔫_τ` is dense, the bound `‖e‖ ≤ 1` makes `e` a
-right approximate identity for all of `B`. For `x ∈ B₊` with square root `s`, the elements
-`(es)⋆(es) = s e² s` then lie in `𝔪_τ⁺` (as `es ∈ 𝔫_τ`), lie below `‖e‖² x ≤ x`, and converge to
-`x` (`TauCeti.IsTrace.mem_closure_finitePart_inter_Iic`).
+For a trace $`\tau` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`), the three density
+conditions on its domains agree: $`\mathfrak{m}_\tau^+` is dense in $`B_+`
+({name}`TauCeti.IsDenselyDefined`) iff $`\mathfrak{m}_\tau` is dense in $`B` iff
+$`\mathfrak{n}_\tau` is dense in $`B`
+({forward}`TauCeti.IsTrace.isDenselyDefined_iff_dense_domain`,
+{forward}`TauCeti.IsTrace.isDenselyDefined_iff_dense_sqIntegrable`). The forward implications
+are {name}`TauCeti.IsDenselyDefined.dense_domain` and
+$`\mathfrak{m}_\tau \subseteq \mathfrak{n}_\tau`. For the converse, the left ideal
+$`\mathfrak{n}_\tau` contains a right approximate identity $`e` of positive contractions
+({name}`Submodule.exists_rightApproximateUnit`); when $`\mathfrak{n}_\tau` is dense, the bound
+$`\|e\| \le 1` makes $`e` a right approximate identity for all of $`B`. For $`x \in B_+` with
+square root $`s`, the elements $`(es)^\star(es) = s e^2 s` then lie in $`\mathfrak{m}_\tau^+` (as
+$`es \in \mathfrak{n}_\tau`), lie below $`\|e\|^2 x \le x`, and converge to $`x`
+({forward}`TauCeti.IsTrace.mem_closure_finitePart_inter_Iic`).
 
 The same minorants give Dixmier's semifiniteness for lower semicontinuous traces
-(`TauCeti.IsTrace.isSemifinite_of_isDenselyDefined`; Dixmier 1963, Remarque 3, pp. 227–228):
-lower semicontinuity at `x` bounds `τ(x)` by the values of `τ` on minorants of `x` in `𝔪_τ⁺`
-close to `x`. Without lower semicontinuity this fails: on `c₀`, the trace summing finitely
-supported sequences and equal to `∞` elsewhere is densely defined but not semifinite.
+({forward}`TauCeti.IsTrace.isSemifinite_of_isDenselyDefined`; Dixmier 1963, Remarque 3,
+pp. 227–228): lower semicontinuity at $`x` bounds $`\tau(x)` by the values of $`\tau` on
+minorants of $`x` in $`\mathfrak{m}_\tau^+` close to $`x`. Without lower semicontinuity this
+fails: on $`c_0`, the trace summing finitely supported sequences and equal to $`\infty` elsewhere
+is densely defined but not semifinite.
 
 ## Main results
 
-* `TauCeti.IsTrace.mem_closure_finitePart_inter_Iic`: if `𝔫_τ` is dense, every `x ∈ B₊` is a
-  norm limit of elements of `𝔪_τ⁺` lying below `x`.
-* `TauCeti.IsTrace.isDenselyDefined_iff_dense_domain`,
-  `TauCeti.IsTrace.isDenselyDefined_iff_dense_sqIntegrable`: the three density conditions agree;
-  `TauCeti.IsTrace.isDenselyDefined_of_dense_sqIntegrable` is the nontrivial implication.
-* `TauCeti.IsTrace.isSemifinite_of_isDenselyDefined`: a densely defined lower semicontinuous trace
-  is semifinite.
+* {forward}`TauCeti.IsTrace.mem_closure_finitePart_inter_Iic`: if $`\mathfrak{n}_\tau` is dense,
+  every $`x \in B_+` is a norm limit of elements of $`\mathfrak{m}_\tau^+` lying below $`x`.
+* {forward}`TauCeti.IsTrace.isDenselyDefined_iff_dense_domain`,
+  {forward}`TauCeti.IsTrace.isDenselyDefined_iff_dense_sqIntegrable`: the three density
+  conditions agree; {forward}`TauCeti.IsTrace.isDenselyDefined_of_dense_sqIntegrable` is the
+  nontrivial implication.
+* {forward}`TauCeti.IsTrace.isSemifinite_of_isDenselyDefined`: a densely defined lower
+  semicontinuous trace is semifinite.
 
 ## References
 

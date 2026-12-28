@@ -21,105 +21,122 @@ set_option doc.verso true
 /-!
 # The Aleksandrov Monge–Ampère measure of a convex function
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `f : E → EReal` be convex (convex real epigraph, never `⊥`), with `D` the interior of its
-effective domain `{x | f x ≠ ⊤}`. The _subgradient image_ of a set `s` is
-`∂f(s) = ⋃ x ∈ s, ∂f(x)` (`TauCeti.subgradientImage`), the union of the subdifferentials of `f`
-for the inner product. The _Aleksandrov Monge–Ampère measure_ of `f` is
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure
+$`\mu`, and let $`f` be a convex function from $`E` to {name}`EReal` (convex real epigraph, never
+$`\bot`), with $`D` the interior of its effective domain $`\{x \mid f(x) \ne \top\}`. The
+_subgradient image_ of a set $`s` is $`\partial f(s) = \bigcup_{x \in s} \partial f(x)`
+({name}`TauCeti.subgradientImage`), the union of the subdifferentials of $`f` for the inner
+product. The _Aleksandrov Monge–Ampère measure_ of $`f` is
 
-  `MA_f(s) = μ(∂f(s ∩ D))`
+  $`\operatorname{MA}_f(s) = \mu(\partial f(s \cap D))`
 
-for Borel `s`. It gives the weak (Aleksandrov) sense in which a merely convex function solves
-the Monge–Ampère equation `det D²f = ν`. The same formula defines a measure for every `μ`
-absolutely continuous with respect to a Haar measure, such as the weighted measure
-`s ↦ ∫_{∂f(s ∩ D)} g` for `μ = volume.withDensity g`.
+for Borel $`s`. It gives the weak (Aleksandrov) sense in which a merely convex function solves
+the Monge–Ampère equation $`\det D^2 f = \nu`. The same formula defines a measure for every
+$`\mu` absolutely continuous with respect to a Haar measure, such as the weighted measure
+$`s \mapsto \int_{\partial f(s \cap D)} g` for $`\mu` the measure
+{name}`MeasureTheory.Measure.withDensity` of $`g` with respect to volume.
 
-That `s ↦ μ(∂f(s ∩ D))` is a measure rests on two facts.
+That $`s \mapsto \mu(\partial f(s \cap D))` is a measure rests on two facts.
 
-* A point `y` that is a subgradient at two distinct points `x₁ ≠ x₂` is a point where the
-  conjugate `f⋆` has the two subgradients `x₁` and `x₂`, so `f⋆` is not differentiable there.
-  By Rademacher's theorem for the convex function `f⋆`, such points form a `μ`-null set
-  (`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero`); this needs no convexity of `f`.
-  Hence the subgradient images of disjoint sets are almost disjoint.
-* The subgradient image of a compact subset of `D` is compact
-  (`TauCeti.isCompact_subgradientImage`). Open subsets of `D` are σ-compact, so their
+* A point $`y` that is a subgradient at two distinct points $`x_1 \ne x_2` is a point where the
+  conjugate $`f^\star` has the two subgradients $`x_1` and $`x_2`, so $`f^\star` is not
+  differentiable there. By Rademacher's theorem for the convex function $`f^\star`, such points
+  form a $`\mu`-null set
+  ({forward}`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero`); this needs no
+  convexity of $`f`. Hence the subgradient images of disjoint sets are almost disjoint.
+* The subgradient image of a compact subset of $`D` is compact
+  ({name}`TauCeti.isCompact_subgradientImage`). Open subsets of $`D` are σ-compact, so their
   subgradient images are measurable; complements are handled by the almost-disjointness, so the
-  subgradient image of every Borel subset of `D` is null measurable
-  (`TauCeti.nullMeasurableSet_subgradientImage`).
+  subgradient image of every Borel subset of $`D` is null measurable
+  ({forward}`TauCeti.nullMeasurableSet_subgradientImage`).
 
-A finite convex function `u` on an open convex set `Ω` is covered by extending it by `⊤` off `Ω`;
-then `D = Ω` and the subdifferential is the set of `y` with `u x + ⟪x' - x, y⟫ ≤ u x'` for all
-`x' ∈ Ω` (`TauCeti.mongeAmpereMeasure_ite_apply`).
+A finite convex function $`u` on an open convex set $`\Omega` is covered by extending it by
+$`\top` off $`\Omega`; then $`D = \Omega` and the subdifferential is the set of $`y` with
+$`u(x) + \langle x' - x, y\rangle \le u(x')` for all $`x' \in \Omega`
+({forward}`TauCeti.mongeAmpereMeasure_ite_apply`).
 
-For a convex function that is twice differentiable on `D`, the Aleksandrov measure is the
-classical one, `MA_f = det (D²f) dx` on `D` (`TauCeti.mongeAmpereMeasure_eq_withDensity_det`).
-On `D` the subdifferential is the gradient, so `MA_f(s) = μ(∇f(s ∩ D))`. This is computed by the
-change of variables formula along the gradient
-(`TauCeti.withDensity_image_gradient_eq_setLIntegral`): on a set where the subdifferential is the
-single gradient `∇f x` and has a positive derivative `H x`, the gradient is injective where `H x`
-is nondegenerate (`TauCeti.apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`) and maps
-the set where `H x` is degenerate to a null set. The Hessian of a convex function is positive
-(`TauCeti.isPositive_of_hasFDerivAt_gradient`).
+For a convex function that is twice differentiable on $`D`, the Aleksandrov measure is the
+classical one, $`\operatorname{MA}_f = \det(D^2 f)\,dx` on $`D`
+({forward}`TauCeti.mongeAmpereMeasure_eq_withDensity_det`). On $`D` the subdifferential is the
+gradient, so $`\operatorname{MA}_f(s) = \mu(\nabla f(s \cap D))`. This is computed by the change
+of variables formula along the gradient
+({forward}`TauCeti.withDensity_image_gradient_eq_setLIntegral`): on a set where the
+subdifferential is the single gradient $`\nabla f(x)` and has a positive derivative $`H(x)`, the
+gradient is injective where $`H(x)` is nondegenerate
+({name}`TauCeti.apply_sub_eq_zero_of_isLittleO_subdifferentialNhds`) and maps the set where
+$`H(x)` is degenerate to a null set. The Hessian of a convex function is positive
+({name}`TauCeti.isPositive_of_hasFDerivAt_gradient`).
 
-The _Aleksandrov maximum principle_ bounds a convex function by its Monge–Ampère mass: if `u` is
-convex on a bounded open convex `Ω`, continuous on the closure and nonnegative on the frontier,
-then `max (-u x₀) 0 ^ n ≤ C diam(Ω) ^ (n - 1) dist(x₀, ∂Ω) MA_u(Ω)` for `x₀ ∈ Ω`, with
-`C = 2 ^ (n + 1) / μ (ball 0 1)`
-(`TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure`). Every slope `p` of an
-affine function through `(x₀, u x₀)` lying below `u` on the frontier is a subgradient of `u` at
-some point of `Ω` (`TauCeti.exists_forall_add_inner_le_of_forall_frontier`). When `u ≥ 0` on the
-frontier and `u x₀ < 0`, these slopes include a convex set containing a ball of radius
-`-u x₀ / diam Ω` and a point of norm `-u x₀ / dist(x₀, ∂Ω)`, and the volume of such a set is
-bounded below by `Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`.
+The _Aleksandrov maximum principle_ bounds a convex function by its Monge–Ampère mass: if $`u`
+is convex on a bounded open convex $`\Omega`, continuous on the closure and nonnegative on the
+frontier, then
+$`\max(-u(x_0), 0)^n \le C \operatorname{diam}(\Omega)^{n - 1} \operatorname{dist}(x_0, \partial\Omega) \operatorname{MA}_u(\Omega)`
+for $`x_0 \in \Omega`, with $`C = 2^{n + 1} / \mu(B(0, 1))`
+({forward}`TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure`). Every slope
+$`p` of an affine function through $`(x_0, u(x_0))` lying below $`u` on the frontier is a
+subgradient of $`u` at some point of $`\Omega`
+({name}`TauCeti.exists_forall_add_inner_le_of_forall_frontier`). When $`u \ge 0` on the frontier
+and $`u(x_0) < 0`, these slopes include a convex set containing a ball of radius
+$`-u(x_0) / \operatorname{diam}(\Omega)` and a point of norm
+$`-u(x_0) / \operatorname{dist}(x_0, \partial\Omega)`, and the volume of such a set is bounded
+below by {name}`Convex.ofReal_dist_mul_pow_mul_addHaar_ball_le`.
 
 ## Main definitions
 
-* `TauCeti.mongeAmpereMeasure μ f` — the Aleksandrov Monge–Ampère measure of `f`; it is `0` when
-  `f` is not convex or `μ` is not absolutely continuous with respect to a Haar measure.
+* {forward}`TauCeti.mongeAmpereMeasure` of $`\mu` and $`f` — the Aleksandrov Monge–Ampère
+  measure of $`f`; it is $`0` when $`f` is not convex or $`\mu` is not absolutely continuous
+  with respect to a Haar measure.
 
 ## Main statements
 
-* `TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero` and
-  `TauCeti.aedisjoint_subgradientImage` — almost no point is a subgradient at two distinct points,
-  so subgradient images of disjoint sets are almost disjoint;
-* `TauCeti.mongeAmpereMeasure_apply` — `MA_f(s) = μ(∂f(s ∩ D))` for measurable `s`;
-* `MeasureTheory.Measure.mongeAmpereMeasure_ne_zero_of_smul_restrict_le` — a positive lower bound
-  on a set of positive measure makes the Monge–Ampère measure nonzero;
-* `MeasureTheory.Measure.convexOn_of_mongeAmpereMeasure_ne_zero` and
-  `MeasureTheory.Measure.convexOn_of_smul_restrict_le_mongeAmpereMeasure_ite` — convexity of a real
-  function on its domain follows from nonzero Monge–Ampère measure or a positive lower bound on
-  the open domain;
-* `TauCeti.mongeAmpereMeasure_add` and `TauCeti.mongeAmpereMeasure_mono` — `MA_f` is additive and
-  monotone in the reference measure, among measures absolutely continuous with respect to an
-  additive Haar measure;
-* `TauCeti.mongeAmpereMeasure_compl_interior` — `MA_f` is concentrated on `D`;
-* `TauCeti.mongeAmpereMeasure_lt_top` and `TauCeti.isLocallyFiniteMeasure_comap_mongeAmpereMeasure`
-  — when `μ` is finite on compact sets, `MA_f` is finite on compact subsets of `D`, so it is a
-  locally finite measure on `D`;
-* `TauCeti.sigmaFinite_mongeAmpereMeasure` — when `μ` is finite on compact sets, `MA_f` is
-  σ-finite for every `f`;
-* `TauCeti.mongeAmpereMeasure_ite_apply` — the formula for a finite convex function on an open
-  set;
-* `TauCeti.mongeAmpereMeasure_ite_const` — in positive dimension, a constant extended by `⊤` off
-  any set has zero Monge–Ampère measure;
-* `TauCeti.mongeAmpereMeasure_ite_of_subsingleton` — in dimension zero, the Monge–Ampère measure
-  of a function extended by `⊤` off `Ω` is `μ` restricted to `Ω`;
-* `TauCeti.mongeAmpereMeasure_ite_eq_restrict` and
-  `TauCeti.mongeAmpereMeasure_ite_toReal_eq_restrict` — the measure is local: restricting a convex
-  function to an open convex subset restricts its Monge–Ampère measure;
-* `TauCeti.withDensity_restrict_le_mongeAmpereMeasure` and
-  `TauCeti.mongeAmpereMeasure_le_withDensity_restrict` — comparison of a density with the
-  Monge–Ampère measure on an open convex subset;
-* `TauCeti.injOn_gradient_inter_setOf_det_ne_zero` — the gradient is injective on the points
-  where the subdifferential is the single gradient with an expansion of nonzero determinant;
-* `TauCeti.withDensity_image_gradient_eq_setLIntegral` — the change of variables formula
-  `∫_{∇F(t)} g dμ = ∫_t det (H x) g (∇F x) dμ` along the gradient of a convex function, on a set
-  `t` where the subdifferential is the single gradient with positive derivative `H x`;
-* `TauCeti.mongeAmpereMeasure_eq_withDensity_det` and
-  `TauCeti.mongeAmpereMeasure_ite_eq_withDensity_det` — for a twice differentiable convex function,
-  the Aleksandrov measure is `det (D²f) dx` on the interior of the effective domain;
-* `TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure` — *the Aleksandrov
-  maximum principle*.
+* {forward}`TauCeti.measure_setOf_exists_ne_mem_subdifferential_eq_zero` and
+  {forward}`TauCeti.aedisjoint_subgradientImage` — almost no point is a subgradient at two
+  distinct points, so subgradient images of disjoint sets are almost disjoint;
+* {forward}`TauCeti.mongeAmpereMeasure_apply` —
+  $`\operatorname{MA}_f(s) = \mu(\partial f(s \cap D))` for measurable $`s`;
+* {forward}`MeasureTheory.Measure.mongeAmpereMeasure_ne_zero_of_smul_restrict_le` — a positive
+  lower bound on a set of positive measure makes the Monge–Ampère measure nonzero;
+* {forward}`MeasureTheory.Measure.convexOn_of_mongeAmpereMeasure_ne_zero` and
+  {forward}`MeasureTheory.Measure.convexOn_of_smul_restrict_le_mongeAmpereMeasure_ite` —
+  convexity of a real function on its domain follows from nonzero Monge–Ampère measure or a
+  positive lower bound on the open domain;
+* {forward}`TauCeti.mongeAmpereMeasure_add` and {forward}`TauCeti.mongeAmpereMeasure_mono` —
+  $`\operatorname{MA}_f` is additive and monotone in the reference measure, among measures
+  absolutely continuous with respect to an additive Haar measure;
+* {forward}`TauCeti.mongeAmpereMeasure_compl_interior` — $`\operatorname{MA}_f` is concentrated
+  on $`D`;
+* {forward}`TauCeti.mongeAmpereMeasure_lt_top` and
+  {forward}`TauCeti.isLocallyFiniteMeasure_comap_mongeAmpereMeasure` — when $`\mu` is finite on
+  compact sets, $`\operatorname{MA}_f` is finite on compact subsets of $`D`, so it is a locally
+  finite measure on $`D`;
+* {forward}`TauCeti.sigmaFinite_mongeAmpereMeasure` — when $`\mu` is finite on compact sets,
+  $`\operatorname{MA}_f` is σ-finite for every $`f`;
+* {forward}`TauCeti.mongeAmpereMeasure_ite_apply` — the formula for a finite convex function on
+  an open set;
+* {forward}`TauCeti.mongeAmpereMeasure_ite_const` — in positive dimension, a constant extended
+  by $`\top` off any set has zero Monge–Ampère measure;
+* {forward}`TauCeti.mongeAmpereMeasure_ite_of_subsingleton` — in dimension zero, the
+  Monge–Ampère measure of a function extended by $`\top` off $`\Omega` is $`\mu` restricted to
+  $`\Omega`;
+* {forward}`TauCeti.mongeAmpereMeasure_ite_eq_restrict` and
+  {forward}`TauCeti.mongeAmpereMeasure_ite_toReal_eq_restrict` — the measure is local:
+  restricting a convex function to an open convex subset restricts its Monge–Ampère measure;
+* {forward}`TauCeti.withDensity_restrict_le_mongeAmpereMeasure` and
+  {forward}`TauCeti.mongeAmpereMeasure_le_withDensity_restrict` — comparison of a density with
+  the Monge–Ampère measure on an open convex subset;
+* {forward}`TauCeti.injOn_gradient_inter_setOf_det_ne_zero` — the gradient is injective on the
+  points where the subdifferential is the single gradient with an expansion of nonzero
+  determinant;
+* {forward}`TauCeti.withDensity_image_gradient_eq_setLIntegral` — the change of variables
+  formula $`\int_{\nabla F(t)} g \, d\mu = \int_t \det(H(x))\, g(\nabla F(x)) \, d\mu` along the
+  gradient of a convex function, on a set $`t` where the subdifferential is the single gradient
+  with positive derivative $`H(x)`;
+* {forward}`TauCeti.mongeAmpereMeasure_eq_withDensity_det` and
+  {forward}`TauCeti.mongeAmpereMeasure_ite_eq_withDensity_det` — for a twice differentiable
+  convex function, the Aleksandrov measure is $`\det(D^2 f)\,dx` on the interior of the
+  effective domain;
+* {forward}`TauCeti.ofReal_neg_pow_mul_addHaar_ball_le_mul_mongeAmpereMeasure` — *the
+  Aleksandrov maximum principle*.
 
 ## References
 

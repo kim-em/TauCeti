@@ -15,64 +15,75 @@ import TauCeti.MeasureTheory.Measure.Restrict
 set_option doc.verso true
 
 /-!
-# Normalized `W^{2,p}` estimates for coefficients of vanishing mean oscillation
+# Normalized $`W^{2,p}` estimates for coefficients of vanishing mean oscillation
 
-The interior, whole-space and shifted `W^{2,p}` estimates for the non-divergence equation
+The interior, whole-space and shifted $`W^{2,p}` estimates for the non-divergence equation
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f` on `ℝ^{n+1}`, `1 < p < ∞`,
+$`\sum_{ij} a_{ij} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f` on
+$`\mathbb{R}^{n+1}`, $`1 < p < \infty`,
 
-with coefficients `a` of vanishing mean oscillation, and their counterparts near a flat boundary
-portion and on a half-space for `u` vanishing on the boundary hyperplane, are proved in
-`TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Basic`,
-`TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.VanishingMeanOscillation` and
-`TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift` with constants chosen after the
-ellipticity constants `λ` and `Λ` are fixed. This file states them with constants that depend on
-`λ` and `Λ` only through a bound `ratio` for `Λ / λ`, uniformly over all `λ > 0`.
+with coefficients $`a` of vanishing mean oscillation, and their counterparts near a flat boundary
+portion and on a half-space for $`u` vanishing on the boundary hyperplane, are proved in
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Basic`,
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.VanishingMeanOscillation` and
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift` with constants chosen after the
+ellipticity constants $`\lambda` and $`\Lambda` are fixed. This file states them with constants
+that depend on $`\lambda` and $`\Lambda` only through a bound $`\mathrm{ratio}` for
+$`\Lambda / \lambda`, uniformly over all $`\lambda > 0`.
 
-Dividing `a`, `b`, `c`, the shift `μ` and the datum `f` by `λ` does not change the solutions. It
-turns the ellipticity constants `λ ≤ Λ ≤ ratio · λ` into `1 ≤ Λ / λ ≤ ratio`
-(`TauCeti.PDE.UniformlyEllipticOn.inv_smul_of_le_mul`) and the VMO modulus `η_a` into `η_a / λ`
-(`Matrix.vmoModulus_toEuclideanCLM_inv_smul_le`). So each estimate below is its counterpart at
-the constants `(1, ratio)` applied to the rescaled equation. In the normalized statements the VMO
-threshold reads `η_a(16 r₀) ≤ λ δ`, the lower-order bounds read `r₀ ‖b‖ ≤ B λ` and
-`r₀² |c| ≤ G λ` on the whole space and `‖b‖ ≤ β λ` and `|c| ≤ γ λ` on a ball, and the datum
-enters as `‖f‖ / λ`. For the shifted equation the threshold reads
-`μ ≥ K λ r₀⁻²` and the estimate is `μ ‖u‖ + √(λ μ) ‖∇u‖ + λ ‖D²u‖ ≤ C ‖f‖`.
+Dividing $`a`, $`b`, $`c`, the shift $`\mu` and the datum $`f` by $`\lambda` does not change the
+solutions. It turns the ellipticity constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda` into
+$`1 \le \Lambda / \lambda \le \mathrm{ratio}`
+({name}`TauCeti.PDE.UniformlyEllipticOn.inv_smul_of_le_mul`) and the VMO modulus $`\eta_a` into
+$`\eta_a / \lambda` ({name}`Matrix.vmoModulus_toEuclideanCLM_inv_smul_le`). So each estimate
+below is its counterpart at the constants $`(1, \mathrm{ratio})` applied to the rescaled
+equation. In the normalized statements the VMO threshold reads
+$`\eta_a(16 r_0) \le \lambda \delta`, the lower-order bounds read $`r_0 \|b\| \le B \lambda` and
+$`r_0^2 |c| \le G \lambda` on the whole space and $`\|b\| \le \beta \lambda` and
+$`|c| \le \gamma \lambda` on a ball, and the datum enters as $`\|f\| / \lambda`. For the shifted
+equation the threshold reads $`\mu \ge K \lambda r_0^{-2}` and the estimate is
+$`\mu \|u\| + \sqrt{\lambda \mu} \|\nabla u\| + \lambda \|D^2 u\| \le C \|f\|`.
 
 ## Main declarations
 
-In the `TauCeti.PDE` namespace:
+In the TauCeti.PDE namespace:
 
-* `exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le_of_le_mul`: the interior estimate
-  `(R - r)² ‖D²u‖_{Lᵖ(B_r)} ≤ C (R² ‖f‖_{Lᵖ(B_R)} / λ + ‖u‖_{Lᵖ(B_R)})`;
-* `exists_mul_lpNorm_iteratedGradient_ball_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul`:
-  the interior estimate with lower-order terms,
-  `(R - r)² ‖D²u‖_{Lᵖ(B_r)} ≤ C (R² ‖f‖_{Lᵖ(B_R)} / λ + (1 + β R + γ R²)² ‖u‖_{Lᵖ(B_R)})`;
-* `exists_lpNorm_iteratedGradient_ball_le_of_memVMO_of_le_mul`: its form below a radius `r₀`
-  attached to a field of vanishing mean oscillation;
-* `exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul` and
-  `exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO_of_le_mul`: the whole-space
-  estimate `‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} / λ + r₀⁻² ‖u‖_{Lᵖ})`;
+* {forward}`exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le_of_le_mul`: the interior
+  estimate
+  $`(R - r)^2 \|D^2 u\|_{L^p(B_r)} \le C (R^2 \|f\|_{L^p(B_R)} / \lambda + \|u\|_{L^p(B_R)})`;
+* The interior estimate with lower-order terms,
+  {forward}`exists_mul_lpNorm_iteratedGradient_ball_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul`,
+  states
+  $`(R - r)^2 \|D^2 u\|_{L^p(B_r)} \le C (R^2 \|f\|_{L^p(B_R)} / \lambda + (1 + \beta R + \gamma R^2)^2 \|u\|_{L^p(B_R)})`;
+* {forward}`exists_lpNorm_iteratedGradient_ball_le_of_memVMO_of_le_mul`: its form below a radius
+  $`r_0` attached to a field of vanishing mean oscillation;
+* {forward}`exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul` and
+  {forward}`exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO_of_le_mul`: the
+  whole-space estimate
+  $`\|D^2 u\|_{L^p} \le C (\|f\|_{L^p} / \lambda + r_0^{-2} \|u\|_{L^p})`;
 * the whole-space estimate with lower-order terms and its form for a field of vanishing mean
   oscillation:
-  `exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul`
-  `exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_memVMO_of_le_mul`
+  {forward}`exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul`
+  {forward}`exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_memVMO_of_le_mul`
 * Krylov's estimate with a zero-order shift, without and with lower-order terms, and its form for a
   field of vanishing mean oscillation:
-  `exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`
-  `exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_add_inner_add_mul_sub_mul_eq`
-  `exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`
-* `exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le_of_le_mul` and
-  `exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO_of_le_mul`: the estimate near a flat
-  boundary portion, `‖D²u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤ C (‖f‖ / λ + R⁻¹ ‖∇u‖ + R⁻² ‖u‖)` with the norms
-  on the right over `Ω ∩ B_R`;
-* `exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt_of_le_mul` and
-  `exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt_of_le_mul`: the half-space estimate
-  `‖D²u‖_{Lᵖ(H)} ≤ C (‖f‖_{Lᵖ(H)} / λ + r₀⁻² ‖u‖_{Lᵖ(H)})`;
+  {forward}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`
+  {forward}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_add_inner_add_mul_sub_mul_eq`
+  {forward}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`
+* {forward}`exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le_of_le_mul` and
+  {forward}`exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO_of_le_mul`: the estimate near
+  a flat boundary portion,
+  $`\|D^2 u\|_{L^p(\Omega \cap B_{R/2})} \le C (\|f\| / \lambda + R^{-1} \|\nabla u\| + R^{-2} \|u\|)`
+  with the norms on the right over $`\Omega \cap B_R`;
+* {forward}`exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt_of_le_mul` and
+  {forward}`exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt_of_le_mul`: the half-space
+  estimate
+  $`\|D^2 u\|_{L^p(H)} \le C (\|f\|_{L^p(H)} / \lambda + r_0^{-2} \|u\|_{L^p(H)})`;
 * Krylov's estimate with a zero-order shift on a half-space, and its form for a field of
   vanishing mean oscillation:
-  `exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_vmoModulus_le_of_inner_lt`
-  `exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_memVMO_of_inner_lt`
+  {forward}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_vmoModulus_le_of_inner_lt`
+  {forward}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_memVMO_of_inner_lt`
 
 ## References
 

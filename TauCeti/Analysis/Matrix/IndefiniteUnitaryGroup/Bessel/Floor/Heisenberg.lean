@@ -34,135 +34,170 @@ set_option doc.verso true
 /-!
 # Floor Heisenberg measures and invariance at a place
 
-Let `P : TauCeti.HermitianPlace A` be a place with trace-one element `P.τ` and skew-adjoint Haar
-measure `P.ν`, let `T` be a Hermitian matrix on a finite index set `μ` over `A`, and let
-`G_T = Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)` be the unitary group of the split Hermitian
-form `h(v, w) = star v ⬝ᵥ splitGram ϱ T *ᵥ w` on `TauCeti.SplitIndex ϱ μ`. For a floor `a : Fin ϱ`,
-the floor Heisenberg elements `ν_a(v, β)` (`TauCeti.floorHeisenbergElement` with `τ = P.τ`,
-`v` supported on floors above `a`, and `β ∈ skewAdjoint A`) parametrize the floor Heisenberg group
-by `({i // a + 1 ≤ splitFloor i} → A) × skewAdjoint A`
-(`TauCeti.HermitianPlace.floorHeisenbergParam`); when `μ = κ ⊕ Unit`, this parametrization is onto
-the floor unipotent group `TauCeti.floorUnipotent ϱ T a`
-(`TauCeti.HermitianPlace.mem_floorUnipotent_iff_exists_eq_floorHeisenbergParam`). Pushing forward
-`volume.prod P.ν` gives the floor Heisenberg measure
-`TauCeti.HermitianPlace.floorHeisenbergMeasure`.
+Let $`P` be a place ({name}`TauCeti.HermitianPlace` over $`A`) with trace-one element
+$`\tau_P` ({name}`TauCeti.HermitianPlace.τ`) and skew-adjoint Haar measure $`\nu_P`
+({name}`TauCeti.HermitianPlace.ν`), let $`T` be a Hermitian matrix on a finite index set $`\mu`
+over $`A`, and let $`G_T` be the unitary group ({name}`Matrix.unitaryGroupOf`) of the split Gram
+matrix $`\operatorname{splitGram}(\varrho, T)` ({name}`TauCeti.splitGram`), that is, of the split
+Hermitian form $`h(v, w) = \bar{v} \cdot \operatorname{splitGram}(\varrho, T)\, w` on
+$`\operatorname{SplitIndex}(\varrho, \mu)` ({name}`TauCeti.SplitIndex`). For a floor
+$`a \in \operatorname{Fin}(\varrho)`, the floor Heisenberg elements $`\nu_a(v, \beta)`
+({name}`TauCeti.floorHeisenbergElement` with $`\tau = \tau_P`, $`v` supported on floors above
+$`a`, and $`\beta \in \operatorname{skewAdjoint}(A)`) parametrize the floor Heisenberg group by
+$`(\{i \mid a + 1 \le \operatorname{splitFloor}(i)\} \to A) \times \operatorname{skewAdjoint}(A)`
+({forward}`TauCeti.HermitianPlace.floorHeisenbergParam`); when $`\mu = \kappa \oplus \mathrm{Unit}`,
+this parametrization is onto the floor unipotent group
+$`\operatorname{floorUnipotent}(\varrho, T, a)` ({name}`TauCeti.floorUnipotent`)
+({forward}`TauCeti.HermitianPlace.mem_floorUnipotent_iff_exists_eq_floorHeisenbergParam`).
+Pushing forward the product of {name}`MeasureTheory.MeasureSpace.volume` with $`\nu_P` gives the
+floor Heisenberg measure {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure`.
 
-Over `ℂ`, specializing `P = TauCeti.HermitianPlace.complex` recovers the real-coordinate
-parametrization `TauCeti.floorHeisenbergParam` (`(v, r) ↦ ν_a(v, r i)`) and measure
-`TauCeti.floorHeisenbergMeasure` (`Matrix.IsHermitian.floorHeisenbergMeasure_eq_complex`).
+Over $`\mathbb{C}`, specializing $`P` to {name}`TauCeti.HermitianPlace.complex` recovers the
+real-coordinate parametrization {forward}`TauCeti.floorHeisenbergParam`
+($`(v, r) \mapsto \nu_a(v, r i)`) and measure {forward}`TauCeti.floorHeisenbergMeasure`
+({forward}`Matrix.IsHermitian.floorHeisenbergMeasure_eq_complex`).
 
-This file proves two-sided translation invariance of `TauCeti.HermitianPlace.floorHeisenbergMeasure`
-(without assuming `IsUnit T`, for arbitrary finite `μ` on parametrized elements and for all elements
-of `TauCeti.floorUnipotent ϱ T a` when `μ = κ ⊕ Unit`, under `[ContinuousStar A] [PolishSpace A]`
-`[BorelSpace A]`), proves that elements of `H_{a+1}` with unitary determinant (in particular, all
-elements of `H_{a+1}` when `IsUnit T`) commute with it under convolution when `μ = κ ⊕ Unit` (under
-`[ContinuousStar A] [PolishSpace A] [BorelSpace A]`), extends these to the indexed sequence
-`TauCeti.HermitianPlace.floorHeisenbergMeasureAt` and its ascending convolution
-`TauCeti.ascConv (P.floorHeisenbergMeasureAt ϱ hT) j` (`η_0 ∗ₘ ⋯ ∗ₘ η_{j-1}`, supported on
-`𝒩_{<j}`, commuting with `H_j` for unitary determinant or `IsUnit T`, and two-sided
-`𝒩_{<j}`-invariant without `IsUnit T`), and derives the corresponding single-floor results for
-`TauCeti.floorHeisenbergMeasure` over `ℂ` (together with inversion invariance and σ-finiteness).
+This file proves two-sided translation invariance of
+{forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure` (without assuming {name}`IsUnit` $`T`,
+for arbitrary finite $`\mu` on parametrized elements and for all elements of
+$`\operatorname{floorUnipotent}(\varrho, T, a)` when $`\mu = \kappa \oplus \mathrm{Unit}`, under
+{name}`ContinuousStar`, {name}`PolishSpace` and {name}`BorelSpace` instances on $`A`), proves that
+elements of $`H_{a+1}` with unitary determinant (in particular, all elements of $`H_{a+1}` when
+{name}`IsUnit` $`T`) commute with it under convolution when $`\mu = \kappa \oplus \mathrm{Unit}`
+(under the same instances), extends these to the indexed sequence
+{forward}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt` and its ascending convolution
+({name}`TauCeti.ascConv`) $`\eta_0 \ast_{m} \cdots \ast_{m} \eta_{j-1}` (supported on
+$`\mathcal{N}_{<j}`, commuting with $`H_j` for unitary determinant or {name}`IsUnit` $`T`, and
+two-sided $`\mathcal{N}_{<j}`-invariant without {name}`IsUnit` $`T`), and derives the
+corresponding single-floor results for {forward}`TauCeti.floorHeisenbergMeasure` over
+$`\mathbb{C}` (together with inversion invariance and σ-finiteness).
 
 ## Main definitions
 
-* `TauCeti.HermitianPlace.floorHeisenbergParam`: the parametrization `(v, β) ↦ ν_a(v, β)` of the
-  floor Heisenberg group at a place `P`.
-* `TauCeti.HermitianPlace.floorHeisenbergMeasure`: the pushforward of `volume.prod P.ν` under
-  `TauCeti.HermitianPlace.floorHeisenbergParam`.
-* `TauCeti.HermitianPlace.floorHeisenbergMeasureAt`: the indexed sequence `η_l`, equal to
-  `P.floorHeisenbergMeasure hT ⟨l, hl⟩` for `l < ϱ` and `MeasureTheory.Measure.dirac 1` for
-  `l ≥ ϱ`.
-* `TauCeti.floorHeisenbergParam`: the real-coordinate parametrization `(v, r) ↦ ν_a(v, r i)` over
-  `ℂ`.
-* `TauCeti.floorHeisenbergMeasure`: the pushforward of Lebesgue measure under
-  `TauCeti.floorHeisenbergParam`.
+* {forward}`TauCeti.HermitianPlace.floorHeisenbergParam`: the parametrization
+  $`(v, \beta) \mapsto \nu_a(v, \beta)` of the floor Heisenberg group at a place $`P`.
+* {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure`: the pushforward of the product of
+  {name}`MeasureTheory.MeasureSpace.volume` with $`\nu_P` under
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam`.
+* {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt`: the indexed sequence $`\eta_l`,
+  equal to {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure` at floor
+  $`\langle l, hl\rangle` for $`l < \varrho` and {name}`MeasureTheory.Measure.dirac` at $`1` for
+  $`l \ge \varrho`.
+* {forward}`TauCeti.floorHeisenbergParam`: the real-coordinate parametrization
+  $`(v, r) \mapsto \nu_a(v, r i)` over $`\mathbb{C}`.
+* {forward}`TauCeti.floorHeisenbergMeasure`: the pushforward of Lebesgue measure under
+  {forward}`TauCeti.floorHeisenbergParam`.
 
 ## Main results
 
-* `TauCeti.HermitianPlace.floorHeisenbergParam_def`,
-  `TauCeti.HermitianPlace.floorHeisenbergParam_zero`,
-  `TauCeti.HermitianPlace.floorHeisenbergParam_mul`,
-  `TauCeti.HermitianPlace.floorHeisenbergParam_inv`,
-  `TauCeti.HermitianPlace.floorHeisenbergParam_injective`,
-  `TauCeti.HermitianPlace.floorHeisenbergParam_inj`,
-  `TauCeti.HermitianPlace.continuous_floorHeisenbergParam`,
-  `TauCeti.HermitianPlace.measurableEmbedding_floorHeisenbergParam`,
-  `TauCeti.HermitianPlace.floorHeisenbergParam_mem_floorUnipotent`,
-  `TauCeti.HermitianPlace.mem_floorUnipotent_iff_exists_eq_floorHeisenbergParam`,
-  `TauCeti.HermitianPlace.mul_floorHeisenbergParam`: algebraic, injectivity, continuity,
-  measurable-embedding, membership, and `H_{a+1}`-conjugation API at a place `P`.
-* `TauCeti.HermitianPlace.floorHeisenbergMeasure_def`,
-  `TauCeti.HermitianPlace.sFinite_floorHeisenbergMeasure`,
-  `TauCeti.HermitianPlace.sigmaFinite_floorHeisenbergMeasure`,
-  `TauCeti.HermitianPlace.floorHeisenbergMeasure_mconv_dirac_param`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure_param`,
-  `TauCeti.HermitianPlace.ae_floorHeisenbergMeasure_mem_floorUnipotent`,
-  `TauCeti.HermitianPlace.floorHeisenbergMeasure_compl_floorUnipotent`,
-  `TauCeti.HermitianPlace.floorHeisenbergMeasure_mconv_dirac`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure_comm_of_det_mem_unitary`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure_comm`: unfolding, s-finiteness and
-  σ-finiteness, support on `TauCeti.floorUnipotent`, two-sided translation invariance without
-  assuming `IsUnit T` (arbitrary `μ` for parametrized elements, `μ = κ ⊕ Unit` for
-  `TauCeti.floorUnipotent`, under `[ContinuousStar A] [PolishSpace A] [BorelSpace A]`), and
-  `H_{a+1}`-conjugation commutation for unitary determinant (in particular `IsUnit T`, for
-  `μ = κ ⊕ Unit`, under `[ContinuousStar A] [PolishSpace A] [BorelSpace A]`) at a place `P`.
-* `TauCeti.HermitianPlace.floorHeisenbergMeasureAt_of_lt`,
-  `TauCeti.HermitianPlace.floorHeisenbergMeasureAt_of_ge`,
-  `TauCeti.HermitianPlace.sFinite_floorHeisenbergMeasureAt`,
-  `TauCeti.HermitianPlace.sigmaFinite_floorHeisenbergMeasureAt`,
-  `TauCeti.HermitianPlace.ae_floorHeisenbergMeasureAt_mem_floorUnipotent`,
-  `TauCeti.HermitianPlace.floorHeisenbergMeasureAt_mconv_dirac`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasureAt`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasureAt_comm_of_det_mem_unitary`,
-  `TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasureAt_comm`: indexed floor-measure API.
-* `TauCeti.HermitianPlace.ae_ascConv_floorHeisenbergMeasureAt_mem_unipotentBelow`,
-  `TauCeti.HermitianPlace.dirac_mconv_ascConv_floorHeisenbergMeasureAt_comm_of_det_mem_unitary`,
-  `TauCeti.HermitianPlace.dirac_mconv_ascConv_floorHeisenbergMeasureAt_comm`,
-  `TauCeti.HermitianPlace.ascConv_floorHeisenbergMeasureAt_succ_comm`,
-  `TauCeti.HermitianPlace.ascConv_floorHeisenbergMeasureAt_mconv_dirac`,
-  `TauCeti.HermitianPlace.dirac_mconv_ascConv_floorHeisenbergMeasureAt`: support on `𝒩_{<j}`,
-  commutation with `H_j` (for unitary determinant or `IsUnit T`), factor commutation, and two-sided
-  `𝒩_{<j}` translation invariance (all without `IsUnit T`, except the `IsUnit T` wrapper for `H_j`
-  commutation) of the ascending convolution `η_0 ∗ₘ ⋯ ∗ₘ η_{j-1}` at a Polish Borel place `P`.
-* `TauCeti.floorHeisenbergParam_def`, `TauCeti.floorHeisenbergParam_zero`,
-  `TauCeti.floorHeisenbergParam_mul`, `TauCeti.floorHeisenbergParam_inv`,
-  `TauCeti.floorHeisenbergParam_injective`, `TauCeti.floorHeisenbergParam_inj`,
-  `TauCeti.floorHeisenbergParam_mulVec_single_eStar`,
-  `TauCeti.floorHeisenbergParam_mem_floorUnipotent`,
-  `TauCeti.mem_floorUnipotent_iff_exists_eq_floorHeisenbergParam`,
-  `Matrix.IsHermitian.mul_floorHeisenbergParam`,
-  `TauCeti.continuous_floorHeisenbergParam`,
-  `TauCeti.measurableEmbedding_floorHeisenbergParam`: complex-place parametrization API.
-* `TauCeti.floorHeisenbergMeasure_def`, `Matrix.IsHermitian.floorHeisenbergMeasure_eq_complex`,
-  `Matrix.IsHermitian.sigmaFinite_floorHeisenbergMeasure`,
-  `TauCeti.isInvInvariant_floorHeisenbergMeasure`,
-  `Matrix.IsHermitian.floorHeisenbergMeasure_mconv_dirac_param`,
-  `Matrix.IsHermitian.dirac_mconv_floorHeisenbergMeasure_param`,
-  `Matrix.IsHermitian.floorHeisenbergMeasure_mconv_dirac`,
-  `Matrix.IsHermitian.dirac_mconv_floorHeisenbergMeasure`,
-  `Matrix.IsHermitian.dirac_mconv_floorHeisenbergMeasure_comm`,
-  `TauCeti.ae_floorHeisenbergMeasure_mem_floorUnipotent`,
-  `TauCeti.floorHeisenbergMeasure_compl_floorUnipotent`: complex-place measure API, with
-  `H_{a+1}`-conjugation commutation qualified by `μ = κ ⊕ Unit` and `IsUnit T`.
+* {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_def`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_zero`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_mul`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_inv`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_injective`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_inj`,
+  {forward}`TauCeti.HermitianPlace.continuous_floorHeisenbergParam`,
+  {forward}`TauCeti.HermitianPlace.measurableEmbedding_floorHeisenbergParam`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergParam_mem_floorUnipotent`,
+  {forward}`TauCeti.HermitianPlace.mem_floorUnipotent_iff_exists_eq_floorHeisenbergParam` and
+  {forward}`TauCeti.HermitianPlace.mul_floorHeisenbergParam`: algebraic, injectivity, continuity,
+  measurable-embedding, membership, and $`H_{a+1}`-conjugation API at a place $`P`.
+* {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure_def`,
+  {forward}`TauCeti.HermitianPlace.sFinite_floorHeisenbergMeasure`,
+  {forward}`TauCeti.HermitianPlace.sigmaFinite_floorHeisenbergMeasure`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure_mconv_dirac_param`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure_param`,
+  {forward}`TauCeti.HermitianPlace.ae_floorHeisenbergMeasure_mem_floorUnipotent`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure_compl_floorUnipotent`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasure_mconv_dirac`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure_comm_of_det_mem_unitary` and
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasure_comm`: unfolding,
+  s-finiteness and σ-finiteness, support on {name}`TauCeti.floorUnipotent`, two-sided translation
+  invariance without assuming {name}`IsUnit` $`T` (arbitrary $`\mu` for parametrized elements,
+  $`\mu = \kappa \oplus \mathrm{Unit}` for {name}`TauCeti.floorUnipotent`, under
+  {name}`ContinuousStar`, {name}`PolishSpace` and {name}`BorelSpace` instances on $`A`), and
+  $`H_{a+1}`-conjugation commutation for unitary determinant (in particular {name}`IsUnit` $`T`,
+  for $`\mu = \kappa \oplus \mathrm{Unit}`, under the same instances) at a place $`P`.
+* {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt_of_lt`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt_of_ge`,
+  {forward}`TauCeti.HermitianPlace.sFinite_floorHeisenbergMeasureAt`,
+  {forward}`TauCeti.HermitianPlace.sigmaFinite_floorHeisenbergMeasureAt`,
+  {forward}`TauCeti.HermitianPlace.ae_floorHeisenbergMeasureAt_mem_floorUnipotent`,
+  {forward}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt_mconv_dirac`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasureAt`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasureAt_comm_of_det_mem_unitary`
+  and {forward}`TauCeti.HermitianPlace.dirac_mconv_floorHeisenbergMeasureAt_comm`: indexed
+  floor-measure API.
+* {forward}`TauCeti.HermitianPlace.ae_ascConv_floorHeisenbergMeasureAt_mem_unipotentBelow`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_ascConv_floorHeisenbergMeasureAt_comm_of_det_mem_unitary`,
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_ascConv_floorHeisenbergMeasureAt_comm`,
+  {forward}`TauCeti.HermitianPlace.ascConv_floorHeisenbergMeasureAt_succ_comm`,
+  {forward}`TauCeti.HermitianPlace.ascConv_floorHeisenbergMeasureAt_mconv_dirac` and
+  {forward}`TauCeti.HermitianPlace.dirac_mconv_ascConv_floorHeisenbergMeasureAt`: support on
+  $`\mathcal{N}_{<j}`, commutation with $`H_j` (for unitary determinant or {name}`IsUnit` $`T`),
+  factor commutation, and two-sided $`\mathcal{N}_{<j}` translation invariance (all without
+  {name}`IsUnit` $`T`, except the {name}`IsUnit` $`T` wrapper for $`H_j` commutation) of the
+  ascending convolution $`\eta_0 \ast_{m} \cdots \ast_{m} \eta_{j-1}` at a Polish Borel place
+  $`P`.
+* {forward}`TauCeti.floorHeisenbergParam_def`, {forward}`TauCeti.floorHeisenbergParam_zero`,
+  {forward}`TauCeti.floorHeisenbergParam_mul`, {forward}`TauCeti.floorHeisenbergParam_inv`,
+  {forward}`TauCeti.floorHeisenbergParam_injective`, {forward}`TauCeti.floorHeisenbergParam_inj`,
+  {forward}`TauCeti.floorHeisenbergParam_mulVec_single_eStar`,
+  {forward}`TauCeti.floorHeisenbergParam_mem_floorUnipotent`,
+  {forward}`TauCeti.mem_floorUnipotent_iff_exists_eq_floorHeisenbergParam`,
+  {forward}`Matrix.IsHermitian.mul_floorHeisenbergParam`,
+  {forward}`TauCeti.continuous_floorHeisenbergParam` and
+  {forward}`TauCeti.measurableEmbedding_floorHeisenbergParam`: complex-place parametrization API.
+* {forward}`TauCeti.floorHeisenbergMeasure_def`,
+  {forward}`Matrix.IsHermitian.floorHeisenbergMeasure_eq_complex`,
+  {forward}`Matrix.IsHermitian.sigmaFinite_floorHeisenbergMeasure`,
+  {forward}`TauCeti.isInvInvariant_floorHeisenbergMeasure`,
+  {forward}`Matrix.IsHermitian.floorHeisenbergMeasure_mconv_dirac_param`,
+  {forward}`Matrix.IsHermitian.dirac_mconv_floorHeisenbergMeasure_param`,
+  {forward}`Matrix.IsHermitian.floorHeisenbergMeasure_mconv_dirac`,
+  {forward}`Matrix.IsHermitian.dirac_mconv_floorHeisenbergMeasure`,
+  {forward}`Matrix.IsHermitian.dirac_mconv_floorHeisenbergMeasure_comm`,
+  {forward}`TauCeti.ae_floorHeisenbergMeasure_mem_floorUnipotent` and
+  {forward}`TauCeti.floorHeisenbergMeasure_compl_floorUnipotent`: complex-place measure API, with
+  $`H_{a+1}`-conjugation commutation qualified by $`\mu = \kappa \oplus \mathrm{Unit}` and
+  {name}`IsUnit` $`T`.
 
 ## Provenance
 
 The statements and proofs are adapted from \[ShortProof\], files
-`grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean` (the `IsInvInvariant` instance for
-`complexPlace.heisenbergMeasure`) and `grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean`
-(`New.Floors.FloorGroups.mul_heisenbergElem`, `New.Floors.heisenbergMeasure_mconv_dirac`,
-`New.Floors.dirac_mconv_heisenbergMeasure_comm`, `New.Floors.ae_ascConv_mem_unipotentBelow`,
-`New.Floors.ascConv_heisenbergMeasure_invariant`), generalized to an arbitrary Hermitian middle
-block `T` on `SplitIndex ϱ μ` (with `μ = κ ⊕ Unit` for `floorUnipotent` and `floorFixingSubgroup`,
-and without `IsUnit T` for ascending-convolution support and translation invariance).
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean][FloorFibre] (the
+{name}`MeasureTheory.Measure.IsInvInvariant` [instance][FloorFibre-444] for the source's
+[complex-place Heisenberg measure][FloorMeasures-688]) and
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures]
+([New.Floors.FloorGroups.mul\_heisenbergElem][FloorMeasures-129],
+[New.Floors.heisenbergMeasure\_mconv\_dirac][FloorMeasures-784],
+[New.Floors.dirac\_mconv\_heisenbergMeasure\_comm][FloorMeasures-815],
+[New.Floors.ae\_ascConv\_mem\_unipotentBelow][FloorMeasures-1030],
+[New.Floors.ascConv\_heisenbergMeasure\_invariant][FloorMeasures-1009]), generalized to an
+arbitrary Hermitian middle block $`T` on {name}`TauCeti.SplitIndex` $`\varrho\ \mu` (with
+$`\mu = \kappa \oplus \mathrm{Unit}` for {name}`TauCeti.floorUnipotent` and
+{name}`TauCeti.floorFixingSubgroup`, and without {name}`IsUnit` $`T` for ascending-convolution
+support and translation invariance).
 
 ## References
 
 * A. Weil, _Sur la formule de Siegel dans la théorie des groupes classiques_, Acta Math. 113
   (1965), 1–87, no. 6.
-* ShortProof: `lsernau/grh-lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* ShortProof: [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-commit]
+  (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[FloorFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean
+[FloorFibre-444]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean#L444
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
+[FloorMeasures-129]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L129
+[FloorMeasures-688]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L688
+[FloorMeasures-784]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L784
+[FloorMeasures-815]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L815
+[FloorMeasures-1009]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L1009
+[FloorMeasures-1030]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L1030
+[grhlean-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

@@ -15,46 +15,52 @@ set_option doc.verso true
 /-!
 # The Christoffel–Darboux kernel
 
-For a sequence `p` of real polynomials and a measure `μ` on `ℝ`, with squared norms
-`h_ℓ = ⟨p_ℓ, p_ℓ⟩`, the Christoffel–Darboux kernel is
-`K_n(x, y) = ∑_{ℓ ≤ n} p_ℓ(x) p_ℓ(y) / h_ℓ`. It does not change when each `p_ℓ` is multiplied by
-a nonzero constant.
+For a sequence $`p` of real polynomials and a measure $`\mu` on $`\mathbb{R}`, with squared norms
+$`h_\ell = \langle p_\ell, p_\ell \rangle`, the Christoffel–Darboux kernel is
+$`K_n(x, y) = \sum_{\ell \le n} p_\ell(x) p_\ell(y) / h_\ell`. It does not change when each
+$`p_\ell` is multiplied by a nonzero constant.
 
-For an orthogonal system of an orthogonality measure, with leading coefficients `k_n`, the
-three-term recurrence, divided by `h_n`, is symmetric and telescopes to the
+For an orthogonal system of an orthogonality measure, with leading coefficients $`k_n`, the
+three-term recurrence, divided by $`h_n`, is symmetric and telescopes to the
 Christoffel–Darboux identity (DLMF 18.2.12)
-`(x - y) K_n(x, y) = (k_n / (h_n k_{n+1})) (p_{n+1}(x) p_n(y) - p_n(x) p_{n+1}(y))`.
-This is an identity of polynomials in `x`; its derivative at `x = y` is the confluent form
+$`(x - y) K_n(x, y) = \frac{k_n}{h_n k_{n+1}} (p_{n+1}(x) p_n(y) - p_n(x) p_{n+1}(y))`.
+This is an identity of polynomials in $`x`; its derivative at $`x = y` is the confluent form
 (DLMF 18.2.13)
-`K_n(x, x) = (k_n / (h_n k_{n+1})) (p'_{n+1}(x) p_n(x) - p'_n(x) p_{n+1}(x))`.
-Since `K_n(x, x) > 0`, the bracket is positive when `k_n / k_{n+1} > 0`.
+$`K_n(x, x) = \frac{k_n}{h_n k_{n+1}} (p'_{n+1}(x) p_n(x) - p'_n(x) p_{n+1}(x))`.
+Since $`K_n(x, x) > 0`, the bracket is positive when $`k_n / k_{n+1} > 0`.
 
-The kernel reproduces polynomials of degree at most `n`:
-`∫ q(y) K_n(x, y) dμ(y) = q(x)`, and it annihilates the square-integrable functions orthogonal
-to `p_0, …, p_n` (DLMF 18.2.12\_5). Both follow from
-`∫ f(y) K_n(x, y) dμ(y) = ∑_{ℓ ≤ n} (∫ f p_ℓ dμ / h_ℓ) p_ℓ(x)`.
+The kernel reproduces polynomials of degree at most $`n`:
+$`\int q(y) K_n(x, y) \, d\mu(y) = q(x)`, and it annihilates the square-integrable functions
+orthogonal to $`p_0, \ldots, p_n` (DLMF 18.2.12\_5). Both follow from
+$`\int f(y) K_n(x, y) \, d\mu(y) = \sum_{\ell \le n} \frac{\int f p_\ell \, d\mu}{h_\ell} p_\ell(x)`.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalPolynomials.cdKernel μ p n x y`: the Christoffel–Darboux kernel
-  `K_n(x, y)`.
-* `kernelPolynomial μ p y n`: the kernel polynomial `K_n(·, y)`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.cdKernel μ p n x y`: the Christoffel–Darboux
+  kernel $`K_n(x, y)`.
+* {forward_lean (ns := TauCeti.OrthogonalPolynomials)}`kernelPolynomial μ p y n`: the kernel
+  polynomial $`K_n(\cdot, y)`.
 
 ## Main results
 
-* `cdKernel_C_mul`: the kernel does not depend on the standardization.
-* `sub_mul_cdKernel`, `cdKernel_eq`: the Christoffel–Darboux identity.
-* `kernelPolynomial_mul_sub`: the Christoffel–Darboux identity for polynomials, DLMF 18.2.17.
-* `cdKernel_self`: the confluent form.
-* `cdKernel_self_pos`, `IsOrthogonalityMeasure.cdKernel_self_pos`,
-  `IsOrthogonal.eval_derivative_mul_eval_sub_pos`: `K_n(x, x) > 0` for a nonzero finite measure
-  and for an orthogonality measure, and `p'_{n+1} p_n - p'_n p_{n+1} > 0` when
-  `k_n / k_{n+1} > 0`.
-* `integral_mul_cdKernel`: the integral of a function against the kernel.
-* `integral_mul_cdKernel_of_natDegree_le`: the kernel reproduces polynomials of degree at most
-  `n`.
-* `integral_mul_cdKernel_of_orthogonal`: the kernel annihilates the square-integrable functions
-  orthogonal to `p_0, …, p_n`.
+* {forward}`TauCeti.OrthogonalPolynomials.cdKernel_C_mul`: the kernel does not depend on the
+  standardization.
+* {forward}`TauCeti.OrthogonalPolynomials.sub_mul_cdKernel`,
+  {forward}`TauCeti.OrthogonalPolynomials.cdKernel_eq`: the Christoffel–Darboux identity.
+* {forward}`TauCeti.OrthogonalPolynomials.kernelPolynomial_mul_sub`: the Christoffel–Darboux
+  identity for polynomials, DLMF 18.2.17.
+* {forward}`TauCeti.OrthogonalPolynomials.cdKernel_self`: the confluent form.
+* {forward}`TauCeti.OrthogonalPolynomials.cdKernel_self_pos`,
+  {forward}`TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.cdKernel_self_pos`,
+  {forward}`TauCeti.OrthogonalPolynomials.IsOrthogonal.eval_derivative_mul_eval_sub_pos`:
+  $`K_n(x, x) > 0` for a nonzero finite measure and for an orthogonality measure, and
+  $`p'_{n+1} p_n - p'_n p_{n+1} > 0` when $`k_n / k_{n+1} > 0`.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_mul_cdKernel`: the integral of a function
+  against the kernel.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_mul_cdKernel_of_natDegree_le`: the kernel
+  reproduces polynomials of degree at most $`n`.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_mul_cdKernel_of_orthogonal`: the kernel
+  annihilates the square-integrable functions orthogonal to $`p_0, \ldots, p_n`.
 
 ## References
 
@@ -66,11 +72,17 @@ to `p_0, …, p_n` (DLMF 18.2.12\_5). Both follow from
 * _NIST Digital Library of Mathematical Functions_, §18.2(v), 18.2.12, 18.2.12\_5, 18.2.13.
 
 The kernel and the derivation of the confluent form from a polynomial identity are adapted from
-B. Braams, `lean-DLMF` ({url}`https://github.com/bjbraams/lean-DLMF`), file
-`DLMF/OrthogonalPolynomials/Basic/NormsAndKernels.lean` (`christoffelDarbouxKernel`,
-`christoffel_darboux_diagonal`), with AI assistance; the identity itself follows from the
-three-term recurrence `X_mul_eq_recurrence` by the telescoping identity
-`TauCeti.christoffelDarboux_of_recurrence`.
+B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/OrthogonalPolynomials/Basic/NormsAndKernels.lean][NormsAndKernels]
+([christoffelDarbouxKernel][NormsAndKernels-72],
+[christoffel\_darboux\_diagonal][NormsAndKernels-224]), with AI assistance; the identity itself
+follows from the three-term recurrence
+{name}`TauCeti.OrthogonalPolynomials.X_mul_eq_recurrence` by the telescoping identity
+{name}`TauCeti.christoffelDarboux_of_recurrence`.
+
+[NormsAndKernels]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/OrthogonalPolynomials/Basic/NormsAndKernels.lean
+[NormsAndKernels-72]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/OrthogonalPolynomials/Basic/NormsAndKernels.lean#L72
+[NormsAndKernels-224]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/OrthogonalPolynomials/Basic/NormsAndKernels.lean#L224
 -/
 
 public section
@@ -308,8 +320,8 @@ theorem integral_mul_cdKernel {n : ℕ} {f : ℝ → ℝ}
     · exact (hf ℓ (mem_range_succ_iff.1 hℓ) h0).const_mul _
 
 /-- *The reproducing property* (DLMF 18.2.12\_5; Andrews–Askey–Roy, Lemma 5.6.2). For an
-orthogonal system `p` of an orthogonality measure `μ` and a polynomial `q` of degree at most
-`n`, `∫ q(y) K_n(x, y) dμ(y) = q(x)`. -/
+orthogonal system {lean}`p` of an orthogonality measure {lean}`μ` and a polynomial {lean}`q` of
+degree at most {lean}`n`, $`\int q(y) K_n(x, y) \, d\mu(y) = q(x)`. -/
 theorem integral_mul_cdKernel_of_natDegree_le (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) {n : ℕ} {q : ℝ[X]} (hq : q.natDegree ≤ n) (x : ℝ) :
     ∫ y, q.eval y * cdKernel μ p n x y ∂μ = q.eval x := by
@@ -326,9 +338,9 @@ theorem integral_mul_cdKernel_of_natDegree_le (hμ : IsOrthogonalityMeasure μ)
   simp only [eval_finsetSum, eval_mul, eval_C]
 
 /-- *The kernel annihilates the orthogonal complement* (DLMF 18.2.12\_5). For a
-square-integrable `f` with `∫ f p_ℓ dμ = 0` for every `ℓ ≤ n`,
-`∫ f(y) K_n(x, y) dμ(y) = 0`. No assumption on `μ` or `p` is needed: a member `p_ℓ` that is not
-square-integrable has `h_ℓ = 0` and does not enter the kernel. -/
+square-integrable {lean}`f` with $`\int f p_\ell \, d\mu = 0` for every $`\ell \le n`,
+$`\int f(y) K_n(x, y) \, d\mu(y) = 0`. No assumption on {lean}`μ` or {lean}`p` is needed: a member
+$`p_\ell` that is not square-integrable has $`h_\ell = 0` and does not enter the kernel. -/
 theorem integral_mul_cdKernel_of_orthogonal {n : ℕ} {f : ℝ → ℝ} (hf : MemLp f 2 μ)
     (horth : ∀ ℓ ≤ n, ∫ y, f y * (p ℓ).eval y ∂μ = 0) (x : ℝ) :
     ∫ y, f y * cdKernel μ p n x y ∂μ = 0 := by
