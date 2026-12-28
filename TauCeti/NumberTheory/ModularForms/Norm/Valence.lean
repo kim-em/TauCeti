@@ -14,63 +14,71 @@ set_option doc.verso true
 /-!
 # The valence formula at general level, transported along the norm map
 
-For a finite-index subgroup `Γ ≤ SL(2, ℤ)`, the norm
-`ModularForm.norm 𝒮ℒ f = ∏_{γ ∈ SL(2, ℤ) / Γ} f ∣\[k\] γ` of a weight-`k` form on `Γ` is a level-one
-form of weight `k · \[SL(2, ℤ) : Γ\]`, and its divisor is the `Γ`-divisor of `f` pushed forward.
+For a finite-index subgroup $`\Gamma \le \mathrm{SL}(2, \mathbb{Z})`, the norm
+$`\operatorname{Nm} f = \prod_{\gamma \in \mathrm{SL}(2, \mathbb{Z}) / \Gamma} f \mid_k \gamma`
+(the norm {name}`ModularForm.norm` taken from $`\Gamma` to level one) of a weight-$`k` form on
+$`\Gamma` is a level-one form of weight $`k \cdot [\mathrm{SL}(2, \mathbb{Z}) : \Gamma]`, and its
+divisor is the $`\Gamma`-divisor of $`f` pushed forward.
 This file carries out that push-forward on the *interior* of the upper half-plane and reads the
 level-one valence formula back as the general-level one:
 
-`Σ_{P ∈ Γ \ ℍ} (2 / |Stab_Γ P|) · ord_P f + ord_∞(Nm f) = k · [SL(2, ℤ) : Γ] / 12`.
+$$`\sum_{P \in \Gamma \backslash \mathbb{H}} \frac{2}{|\mathrm{Stab}_\Gamma P|} \operatorname{ord}_P f + \operatorname{ord}_\infty(\operatorname{Nm} f) = \frac{k \cdot [\mathrm{SL}(2, \mathbb{Z}) : \Gamma]}{12}.`
 
 The bookkeeping is the orbit–stabiliser count already available in
-`TauCeti.card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit`: the cosets of `Γ` that
-translate a point `p` into a given `Γ`-orbit `P` number `|Stab_{SL(2, ℤ)} p| / |Stab_Γ P|`, and
-`|Stab_{SL(2, ℤ)} p| = 2 · e_p` is twice the level-one elliptic order. Dividing the count by `e_p`
-therefore turns the level-one weight `1 / e_p` into the general-level weight `2 / |Stab_Γ P|`,
-uniformly in `P`, with no case split on the elliptic points.
+{name}`TauCeti.card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit`: the cosets of
+$`\Gamma` that translate a point $`p` into a given $`\Gamma`-orbit $`P` number
+$`|\mathrm{Stab}_{\mathrm{SL}(2, \mathbb{Z})} p| / |\mathrm{Stab}_\Gamma P|`, and
+$`|\mathrm{Stab}_{\mathrm{SL}(2, \mathbb{Z})} p| = 2 e_p` is twice the level-one elliptic order.
+Dividing the count by $`e_p` therefore turns the level-one weight $`1 / e_p` into the
+general-level weight $`2 / |\mathrm{Stab}_\Gamma P|`, uniformly in $`P`, with no case split on
+the elliptic points.
 
-The index is the *full* coset index `[SL(2, ℤ) : Γ]`, not the projective one, and correspondingly
-the weight is read on the matrix stabiliser rather than on the projective order `e_P`. That is the
-only choice under which both sides are correct in odd weight with `-I ∉ Γ`, where the projective
-norm is not even well defined; the projective statement
-`Σ_P (1 / e_P) · ord_P f + (|{±I} ∩ Γ| / 2) · ord_∞(Nm f) = k · \[SL(2, ℤ) : ±Γ\] / 12` is obtained
-by multiplying this identity by `|{±I} ∩ Γ| / 2`. See
-`TauCeti.ModularForm.weightedOrderOfVanishingOnSubgroupOrbit`.
+The index is the *full* coset index $`[\mathrm{SL}(2, \mathbb{Z}) : \Gamma]`, not the projective
+one, and correspondingly the weight is read on the matrix stabiliser rather than on the projective
+order $`e_P`. That is the only choice under which both sides are correct in odd weight with
+$`-I \notin \Gamma`, where the projective norm is not even well defined; the projective statement
+
+$$`\sum_P \frac{1}{e_P} \operatorname{ord}_P f + \frac{|\{\pm I\} \cap \Gamma|}{2} \operatorname{ord}_\infty(\operatorname{Nm} f) = \frac{k \cdot [\mathrm{SL}(2, \mathbb{Z}) : \pm\Gamma]}{12}`
+
+is obtained by multiplying this identity by $`|\{\pm I\} \cap \Gamma| / 2`. See
+{forward}`TauCeti.ModularForm.weightedOrderOfVanishingOnSubgroupOrbit`.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.weightedOrderOfVanishingOnSubgroupOrbit`: the general-level weighted
-  vanishing order `2 · ord_P f / |Stab_Γ P|`, with
-  `TauCeti.ModularForm.weightedOrderOfVanishingOnOrbit_eq_two_mul_div` identifying the level-one
-  weight `ord_P f / e_P` as the same expression.
-* `TauCeti.ModularForm.weightedOrderOfVanishingOnOrbit_norm_eq_finsum_mem`: the local
-  redistribution — the level-one weight of the norm at one `SL(2, ℤ)`-orbit is the sum of the
-  general-level weights of `f` over the `Γ`-orbits inside it.
-* `TauCeti.ModularForm.finsum_weightedOrderOfVanishingOnSubgroupOrbit_eq_finsum_norm`: the global
-  form of the same statement, the two divisor sums being equal.
-* `valence_formula_finiteIndex_norm`: *the norm-intermediate general-level valence formula*,
-  with the cusp term still read at level one on the norm.
-* `twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer`
+* {forward}`TauCeti.ModularForm.weightedOrderOfVanishingOnSubgroupOrbit`: the general-level
+  weighted vanishing order $`2 \operatorname{ord}_P f / |\mathrm{Stab}_\Gamma P|`, with
+  {forward}`TauCeti.ModularForm.weightedOrderOfVanishingOnOrbit_eq_two_mul_div` identifying the
+  level-one weight $`\operatorname{ord}_P f / e_P` as the same expression.
+* {forward}`TauCeti.ModularForm.weightedOrderOfVanishingOnOrbit_norm_eq_finsum_mem`: the local
+  redistribution — the level-one weight of the norm at one $`\mathrm{SL}(2, \mathbb{Z})`-orbit is
+  the sum of the general-level weights of $`f` over the $`\Gamma`-orbits inside it.
+* {forward}`TauCeti.ModularForm.finsum_weightedOrderOfVanishingOnSubgroupOrbit_eq_finsum_norm`:
+  the global form of the same statement, the two divisor sums being equal.
+* {forward}`TauCeti.ModularForm.valence_formula_finiteIndex_norm`: *the norm-intermediate
+  general-level valence formula*, with the cusp term still read at level one on the norm.
+* {forward (full := TauCeti.ModularForm.twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer)}`twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer`
   and
-  `orderOfVanishingOnSubgroupOrbit_eq_zero_of_weight_mul_index_mul_cardStabilizer_lt_twentyFour`:
+  {forward (full := TauCeti.ModularForm.orderOfVanishingOnSubgroupOrbit_eq_zero_of_weight_mul_index_mul_cardStabilizer_lt_twentyFour)}`orderOfVanishingOnSubgroupOrbit_eq_zero_of_weight_mul_index_mul_cardStabilizer_lt_twentyFour`:
   the single-orbit consequences, bounding the mass at one orbit by the total.
 
 ## Implementation notes
 
-The *cusp* half — distributing `ord_∞(Nm f)` over the cusps of `Γ`, each read in its width
-parameter — is carried out in `Norm/Cusps.lean`, which combines it with the identity below into
-the full general-level valence formula `TauCeti.ModularForm.valence_formula_finiteIndex`. The
-norm is decomposed orbitwise by
-`TauCeti.ModularForm.slashInvariantForm_norm_apply_eq_prod_galoisProd`, and the resulting orders
-are summed in
-`TauCeti.ModularForm.qExpansionOrderAtCusp_one_norm_eq_sum_orderAtCuspTranslationOrbit`.
+The *cusp* half — distributing $`\operatorname{ord}_\infty(\operatorname{Nm} f)` over the cusps
+of $`\Gamma`, each read in its width parameter — is carried out in
+{module -checked}`TauCeti.NumberTheory.ModularForms.Norm.Cusps`, which combines it with the
+identity below into the full general-level valence formula
+{name (scope := "TauCeti.NumberTheory.ModularForms.Norm.Cusps")}`TauCeti.ModularForm.valence_formula_finiteIndex`.
+The norm is decomposed orbitwise by
+{name (scope := "TauCeti.NumberTheory.ModularForms.Norm.Cusps")}`TauCeti.ModularForm.slashInvariantForm_norm_apply_eq_prod_galoisProd`
+and the resulting orders are summed in
+{name (scope := "TauCeti.NumberTheory.ModularForms.Norm.Cusps")}`TauCeti.ModularForm.qExpansionOrderAtCusp_one_norm_eq_sum_orderAtCuspTranslationOrbit`
 
 ## References
 
 * {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §3.
 * [AINTLIB, project LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the norm-map route to
-  general level, used there for the finite-index Sturm bound (`dim_gen_cong_levels`); the
-  redistribution of the _exact_ level-one identity carried out here is new.
+  general level, used there for the finite-index Sturm bound (via its dimension formula for general
+  congruence levels); the redistribution of the _exact_ level-one identity carried out here is new.
 -/
 
 public section

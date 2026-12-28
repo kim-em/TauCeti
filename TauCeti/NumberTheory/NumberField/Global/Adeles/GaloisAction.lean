@@ -503,7 +503,7 @@ theorem finiteAdeleGaloisAction_apply (σ : L ≃ₐ[K] L) (a : FiniteAdeleRing 
 corresponding power of the automorphism. Adapted from the source's lemma on powers of the Galois
 action on adeles in
 [grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean)
-of `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 @[simp]
 theorem finiteAdeleEquiv_pow (σ : L ≃+* L) (i : ℕ) :
     (finiteAdeleEquiv L L σ) ^ i = finiteAdeleEquiv L L (σ ^ i) := by

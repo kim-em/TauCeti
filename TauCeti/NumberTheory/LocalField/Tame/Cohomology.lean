@@ -12,42 +12,48 @@ import TauCeti.Topology.Algebra.Group.Profinite.ProP.Cocycle
 set_option doc.verso true
 
 /-!
-# Continuous 1-cocycles of a local field with `p`-torsion-free coefficients
+# Continuous 1-cocycles of a local field with $`p`-torsion-free coefficients
 
-Let `K` be a nonarchimedean local field of residue characteristic `p = ringChar 𝓀[K]`, with
-absolute Galois group `G_K = Field.absoluteGaloisGroup K`, inertia subgroup `I_K`, and wild
-inertia subgroup `P_K`. Let `M` be a discrete `p`-torsion-free `G_K`-module (i.e. `p • m = 0`
-implies `m = 0`) on which `P_K` acts trivially.
+Let $`K` be a nonarchimedean local field of residue characteristic $`p`, the
+{name}`ringChar` of the residue field of $`K`, with absolute Galois group
+$`G_K`, the {name}`Field.absoluteGaloisGroup` of $`K`, inertia subgroup $`I_K`, and wild
+inertia subgroup $`P_K`. Let $`M` be a discrete $`p`-torsion-free $`G_K`-module (i.e.
+$`p \cdot m = 0` implies $`m = 0`) on which $`P_K` acts trivially.
 
-Because `P_K` is a pro-`p` group (`TauCeti.isProP_wildInertiaSubgroup`), every continuous
-1-cocycle `c : Z1 G_K M` vanishes on `P_K` (`TauCeti.IsProP.apply_eq_zero_of_mem_Z1`) and factors
-through the tame quotient `toTameQuotient K`. Consequently:
+Because $`P_K` is a pro-$`p` group ({name}`TauCeti.isProP_wildInertiaSubgroup`), every continuous
+1-cocycle $`c \in Z^1(G_K, M)` vanishes on $`P_K` ({name}`TauCeti.IsProP.apply_eq_zero_of_mem_Z1`)
+and factors through the tame quotient map {name}`TauCeti.toTameQuotient` of $`K`. Consequently:
 
-* If `c` vanishes on a topological generator `τ` of tame inertia, then `c` vanishes on all of
-  `I_K` (`apply_eq_zero_of_mem_inertiaSubgroup_of_tameGenerator`).
-* The evaluation map `c ↦ (c σ, c τ)` at an arithmetic Frobenius lift `σ` and a tame generator `τ`
-  is injective on `Z1 G_K M` (`apply_prod_injective_of_isArithFrobeniusLift`), and in particular
-  vanishing at `σ` and `τ` forces `c = 0`
-  (`eq_zero_of_isArithFrobeniusLift_of_apply_tameGenerator_eq_zero`).
-* When `I_K` acts trivially on `M`, the Iwasawa relation `σ τ σ⁻¹ = τ ^ q` in the tame quotient
-  forces `σ • c τ = q • c τ`, where `q = Nat.card 𝓀[K]`
-  (`smul_apply_eq_natCard_smul_of_isArithFrobeniusLift_of_mem_inertiaSubgroup`).
+* If $`c` vanishes on a topological generator $`\tau` of tame inertia, then $`c` vanishes on all of
+  $`I_K`
+  ({forward}`TauCeti.TameCohomology.apply_eq_zero_of_mem_inertiaSubgroup_of_tameGenerator`).
+* The evaluation map $`c \mapsto (c(\sigma), c(\tau))` at an arithmetic Frobenius lift $`\sigma`
+  and a tame generator $`\tau` is injective on $`Z^1(G_K, M)`
+  ({forward}`TauCeti.TameCohomology.apply_prod_injective_of_isArithFrobeniusLift`), and in
+  particular vanishing at $`\sigma` and $`\tau` forces $`c = 0`
+  ({forward}`TauCeti.TameCohomology.eq_zero_of_isArithFrobeniusLift_of_apply_tameGenerator_eq_zero`).
+* When $`I_K` acts trivially on $`M`, the Iwasawa relation $`\sigma \tau \sigma^{-1} = \tau^q` in
+  the tame quotient forces $`\sigma \cdot c(\tau) = q \cdot c(\tau)`, where $`q` is the
+  {name}`Nat.card` of the residue field of $`K`
+  ({forward}`TauCeti.TameCohomology.smul_apply_eq_natCard_smul_of_isArithFrobeniusLift_of_mem_inertiaSubgroup`).
 
 ## Main results
 
-* `TauCeti.TameCohomology.apply_eq_zero_of_mem_wildInertiaSubgroup`: a continuous 1-cocycle with
-  discrete `p`-torsion-free coefficients and trivial `P_K`-action vanishes on `P_K`.
-* `TauCeti.TameCohomology.apply_eq_of_toTameQuotient_eq`: such a cocycle depends only on the image
-  in `tameQuotient K`.
-* `TauCeti.TameCohomology.apply_eq_zero_of_mem_inertiaSubgroup_of_tameGenerator`: vanishing on a
-  tame generator forces vanishing on all of `I_K`.
-* `TauCeti.TameCohomology.apply_prod_injective_of_isArithFrobeniusLift` and
-  `TauCeti.TameCohomology.eq_zero_of_isArithFrobeniusLift_of_apply_tameGenerator_eq_zero`: a
-  continuous 1-cocycle with discrete `p`-torsion-free coefficients and trivial `P_K`-action is
+* {forward}`TauCeti.TameCohomology.apply_eq_zero_of_mem_wildInertiaSubgroup`: a continuous
+  1-cocycle with discrete $`p`-torsion-free coefficients and trivial $`P_K`-action vanishes on
+  $`P_K`.
+* {forward}`TauCeti.TameCohomology.apply_eq_of_toTameQuotient_eq`: such a cocycle depends only on
+  the image in the {name}`TauCeti.tameQuotient` of $`K`.
+* {forward}`TauCeti.TameCohomology.apply_eq_zero_of_mem_inertiaSubgroup_of_tameGenerator`:
+  vanishing on a tame generator forces vanishing on all of $`I_K`.
+* {forward}`TauCeti.TameCohomology.apply_prod_injective_of_isArithFrobeniusLift` and
+  {forward}`TauCeti.TameCohomology.eq_zero_of_isArithFrobeniusLift_of_apply_tameGenerator_eq_zero`:
+  a continuous 1-cocycle with discrete $`p`-torsion-free coefficients and trivial $`P_K`-action is
   determined by its values at an arithmetic Frobenius lift and a tame generator.
-* `TauCeti.TameCohomology.smul_apply_eq_natCard_smul_of_isArithFrobeniusLift_of_mem_inertiaSubgroup`
-  says that, when `I_K` acts trivially on `M`, `σ • c τ = Nat.card 𝓀[K] • c τ` for any
-  arithmetic Frobenius lift `σ` and `τ ∈ I_K`.
+* {forward}`TauCeti.TameCohomology.smul_apply_eq_natCard_smul_of_isArithFrobeniusLift_of_mem_inertiaSubgroup`
+  says that, when $`I_K` acts trivially on $`M`, $`\sigma \cdot c(\tau) = q \cdot c(\tau)` with
+  $`q` the {name}`Nat.card` of the residue field of $`K`, for any arithmetic Frobenius lift
+  $`\sigma` and $`\tau \in I_K`.
 
 ## References
 

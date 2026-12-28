@@ -16,48 +16,56 @@ set_option doc.verso true
 /-!
 # Inertia groups of the absolute Galois group and finite subextensions
 
-Let `F` be a number field, `G_F` its absolute Galois group and `O` the integral closure of `𝓞 F` in
-`F^alg`. For an intermediate field `E` of `F^alg / F`, the inclusion `E → F^alg` restricts to an
-`𝓞 F`-algebra map `𝓞 E → O` (`TauCeti.GaloisRep.ringOfIntegersToIntegralClosure`). For `E` normal
-over `F` it intertwines the action of the restriction of `σ ∈ G_F` to `E` on `𝓞 E` with the action
-of `σ` on `O`.
+Let $`F` be a number field, $`G_F` its absolute Galois group and $`O` the integral closure of
+$`\mathcal{O}_F` in $`F^{\mathrm{alg}}`. For an intermediate field $`E` of
+$`F^{\mathrm{alg}} / F`, the inclusion $`E \to F^{\mathrm{alg}}` restricts to an
+$`\mathcal{O}_F`-algebra map $`\mathcal{O}_E \to O`
+({forward}`TauCeti.GaloisRep.ringOfIntegersToIntegralClosure`). For $`E` normal over $`F` it
+intertwines the action of the restriction of $`\sigma \in G_F` to $`E` on $`\mathcal{O}_E` with
+the action of $`\sigma` on $`O`.
 
-For a finite normal subextension `E`, the inertia group `I_Q ≤ G_F` at a prime `Q` of `O` therefore
-restricts into the inertia group of `Q ∩ 𝓞 E` in `Gal(E/F)`. When the place `v` of `F` below `Q` is
-unramified in `E` this inertia group is trivial (Tau Ceti's `isUnramifiedAt_iff_inertia_eq_bot`),
-so `I_Q` fixes `E` pointwise. Consequently an arithmetic Frobenius lift at `Q` restricts to an
-arithmetic Frobenius at `Q ∩ 𝓞 E`, and above such a place all Frobenius lifts at `Q` have the same
-restriction to `E`.
+For a finite normal subextension $`E`, the inertia group $`I_Q \le G_F` at a prime $`Q` of $`O`
+therefore restricts into the inertia group of $`Q \cap \mathcal{O}_E` in
+$`\operatorname{Gal}(E/F)`. When the place $`v` of $`F` below $`Q` is unramified in $`E` this
+inertia group is trivial (Tau Ceti's {name}`Ideal.isUnramifiedAt_iff_inertia_eq_bot`), so $`I_Q`
+fixes $`E` pointwise. Consequently an arithmetic Frobenius lift at $`Q` restricts to an arithmetic
+Frobenius at $`Q \cap \mathcal{O}_E`, and above such a place all Frobenius lifts at $`Q` have the
+same restriction to $`E`.
 
 ## Main definitions
 
-* `TauCeti.GaloisRep.ringOfIntegersToIntegralClosure E`: the inclusion `𝓞 E → O`, as a map of
-  `𝓞 F`-algebras.
+* {forward}`TauCeti.GaloisRep.ringOfIntegersToIntegralClosure` of $`E`: the inclusion
+  $`\mathcal{O}_E \to O`, as a map of $`\mathcal{O}_F`-algebras.
 
 ## Main results
 
-* `TauCeti.GaloisRep.ringOfIntegersToIntegralClosure_smul`: the inclusion intertwines the actions of
-  `G_F` on `𝓞 E` (through restriction to `E`) and on `O`.
-* `TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup`: `I_Q` fixes every finite normal
-  subextension in which the place below `Q` is unramified.
-* `TauCeti.GaloisRep.eventually_inertiaGroup_le_of_isOpen`,
-  `TauCeti.GaloisRep.eventually_map_inertiaSubgroup_le_of_isOpen`: for an open subgroup `U` of
-  `G_F`, the inertia groups of the primes of `O`, and of the valuation subrings of `F^alg`, above
-  all but finitely many places lie in `U`.
-* `TauCeti.GaloisRep.IsArithFrobAtIntegralPrime.restrictNormalHom`: the restriction of a Frobenius
-  lift at `Q` to a normal subextension `E` is an arithmetic Frobenius at `Q ∩ 𝓞 E`.
-* `TauCeti.GaloisRep.restrictNormalHom_eq_of_isArithFrobAtIntegralPrime`: above a place
-  unramified in a finite normal subextension `E`, all Frobenius lifts at a prime restrict to the
-  same element of `Gal(E/F)`.
+* {forward}`TauCeti.GaloisRep.ringOfIntegersToIntegralClosure_smul`: the inclusion intertwines
+  the actions of $`G_F` on $`\mathcal{O}_E` (through restriction to $`E`) and on $`O`.
+* {forward}`TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup`: $`I_Q` fixes every finite normal
+  subextension in which the place below $`Q` is unramified.
+* {forward}`TauCeti.GaloisRep.eventually_inertiaGroup_le_of_isOpen`,
+  {forward}`TauCeti.GaloisRep.eventually_map_inertiaSubgroup_le_of_isOpen`: for an open subgroup
+  $`U` of $`G_F`, the inertia groups of the primes of $`O`, and of the valuation subrings of
+  $`F^{\mathrm{alg}}`, above all but finitely many places lie in $`U`.
+* {forward}`TauCeti.GaloisRep.IsArithFrobAtIntegralPrime.restrictNormalHom`: the restriction of
+  a Frobenius lift at $`Q` to a normal subextension $`E` is an arithmetic Frobenius at
+  $`Q \cap \mathcal{O}_E`.
+* {forward}`TauCeti.GaloisRep.restrictNormalHom_eq_of_isArithFrobAtIntegralPrime`: above a
+  place unramified in a finite normal subextension $`E`, all Frobenius lifts at a prime restrict
+  to the same element of $`\operatorname{Gal}(E/F)`.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file
-  `src/Lib/ClassField/Places/ValuationSubrings.lean` (declaration `New.finite_ramified`);
-  Apache 2.0, Copyright 2026 Anthropic, PBC. `eventually_inertiaGroup_le_of_isOpen` and
-  `eventually_map_inertiaSubgroup_le_of_isOpen` state its result for Tau Ceti's inertia groups;
-  their proofs were written independently on Tau Ceti's API.
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead102f66](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207), file
+  [grh/src/Lib/ClassField/Places/ValuationSubrings.lean][ValuationSubrings] (declaration
+  [New.finite\_ramified][ValuationSubrings-290]); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  {forward}`TauCeti.GaloisRep.eventually_inertiaGroup_le_of_isOpen` and
+  {forward}`TauCeti.GaloisRep.eventually_map_inertiaSubgroup_le_of_isOpen` state its result for
+  Tau Ceti's inertia groups; their proofs were written independently on Tau Ceti's API.
+
+[ValuationSubrings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/ValuationSubrings.lean
+[ValuationSubrings-290]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/ValuationSubrings.lean#L290
 -/
 
 public section

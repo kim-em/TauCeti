@@ -14,29 +14,31 @@ import TauCeti.NumberTheory.Padics.RingHoms
 set_option doc.verso true
 
 /-!
-# The Deligne Eisenstein congruence on `q`-expansions
+# The Deligne Eisenstein congruence on $`q`-expansions
 
-For positive even weight `k` divisible by `p - 1`, the von Staudt–Clausen theorem gives
-valuation `-1` for `B_k`. The Eisenstein multiplier `-2k/B_k` therefore has valuation
-`v_p(2k) + 1`. The integral `q`-expansion of the Eisenstein series reduces to `1`.
+For positive even weight $`k` divisible by $`p - 1`, the von Staudt–Clausen theorem gives
+valuation $`-1` for $`B_k`. The Eisenstein multiplier $`-2k/B_k` therefore has valuation
+$`v_p(2k) + 1`. The integral $`q`-expansion of the Eisenstein series reduces to $`1`.
 
 ## Main results
 
-* `TauCeti.ModularForm.padicValRat_eisensteinMultiplier_of_dvd`: the exact valuation
-  for positive even weights divisible by `p - 1`.
-* `TauCeti.ModularForm.padicValRat_eisensteinMultiplier_eq_one`: the odd-prime weight
-  `p - 1` case.
-* `TauCeti.ModularForm.map_eisensteinQExpansionPadic`: the rational and integral series
-  agree over `ℚ_[p]`.
-* `TauCeti.ModularForm.map_toZMod_eisensteinQExpansionPadic`: the integral series
-  reduces to `1` when the multiplier has norm less than one.
-* `ModularForm.qExpansion_mul_restrict_E_and_map_toZMod`: let `f` be a modular form on a
-  subgroup `Γ` of the image of `SL(2, ℝ)`, with `Γ.HasDetPlusMinusOne`, `cuspFunction 1 f`
-  analytic at zero, and compatible rational and integral expansions `S` and `T`. For even
-  `k ≥ 3` with multiplier of `p`-adic norm less than one, multiplying `f` by the restricted
-  level-one Eisenstein series gives expansions `S * eisensteinQExpansionRat k` and
-  `T * eisensteinQExpansionPadic k _`.
-  The new integral expansion has the same reduction modulo `p` as `T`.
+* {forward}`TauCeti.ModularForm.padicValRat_eisensteinMultiplier_of_dvd`: the exact valuation
+  for positive even weights divisible by $`p - 1`.
+* {forward}`TauCeti.ModularForm.padicValRat_eisensteinMultiplier_eq_one`: the odd-prime weight
+  $`p - 1` case.
+* {forward}`TauCeti.ModularForm.map_eisensteinQExpansionPadic`: the rational and integral series
+  agree over $`\mathbb{Q}_p`.
+* {forward}`TauCeti.ModularForm.map_toZMod_eisensteinQExpansionPadic`: the integral series
+  reduces to $`1` when the multiplier has norm less than one.
+* {forward}`ModularForm.qExpansion_mul_restrict_E_and_map_toZMod`: let $`f` be a modular form
+  on a subgroup $`\Gamma` of the image of $`\mathrm{SL}(2, \mathbb{R})`, with
+  {name}`Subgroup.HasDetPlusMinusOne` for $`\Gamma`, the cusp function
+  {name}`UpperHalfPlane.cuspFunction` of $`f` at width $`1` analytic at zero, and compatible
+  rational and integral expansions $`S` and $`T`. For even $`k \ge 3` with multiplier of
+  $`p`-adic norm less than one, multiplying $`f` by the restricted level-one Eisenstein series
+  gives expansions $`S` times {name}`TauCeti.ModularForm.eisensteinQExpansionRat` at $`k` and
+  $`T` times {forward}`TauCeti.ModularForm.eisensteinQExpansionPadic` at $`k`.
+  The new integral expansion has the same reduction modulo $`p` as $`T`.
 
 ## References
 

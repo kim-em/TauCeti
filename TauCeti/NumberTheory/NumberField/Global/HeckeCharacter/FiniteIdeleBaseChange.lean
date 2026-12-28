@@ -13,33 +13,41 @@ set_option doc.verso true
 /-!
 # Base change of algebraic Hecke characters on finite ideles
 
-Let `θ` be a character of the finite ideles of a number field `K` with open kernel and infinity
-type `n`: on principal finite ideles, `θ(a) = ∏ τ, τ(a) ^ (-n τ)`. For every extension `L / K` of
-number fields, the *base change* `θ ∘ N_{L/K}`, with `N_{L/K}` the norm from the finite ideles
-of `L` to those of `K`, has open kernel, since the norm is continuous, and infinity type the base
-change of `n`, whose exponent at `τ : L → ℂ` is `n (τ|_K)`. Indeed, on a principal finite idele
-the norm of finite ideles is the norm of `L / K`, and
-`∏_{σ : K → ℂ} σ(N_{L/K} a) ^ m(σ) = ∏_{τ : L → ℂ} τ(a) ^ m(τ|_K)`. So `θ ∘ N_{L/K}` is again an
-algebraic Hecke character, for every number field `K`.
+Let $`\theta` be a character of the finite ideles of a number field $`K` with open kernel and
+infinity type $`n`: on principal finite ideles,
+$`\theta(a) = \prod_{\tau} \tau(a)^{-n(\tau)}`. For every extension $`L / K` of number fields,
+the *base change* $`\theta \circ N_{L/K}`, with $`N_{L/K}` the norm from the finite ideles of
+$`L` to those of $`K`, has open kernel, since the norm is continuous, and infinity type the base
+change of $`n`, whose exponent at $`\tau : L \to \mathbb{C}` is $`n(\tau|_K)`. Indeed, on a
+principal finite idele the norm of finite ideles is the norm of $`L / K`, and
+$`\prod_{\sigma : K \to \mathbb{C}} \sigma(N_{L/K}(a))^{m(\sigma)} = \prod_{\tau : L \to \mathbb{C}} \tau(a)^{m(\tau|_K)}`.
+So $`\theta \circ N_{L/K}` is again an algebraic Hecke character, for every number field $`K`.
 
-The hypotheses on `θ` have the form used in `MonoidHom.exists_pow_eq_prod_of_isOpen_ker` and
-`MonoidHom.norm_map_eq_ideleNorm_rpow`. For Hecke characters as characters of the idele class
-group, base change is `TauCeti.GlobalNumberFields.HeckeCharacter.IsAlgebraic.baseChange`.
+The hypotheses on $`\theta` have the form used in
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Values")}`MonoidHom.exists_pow_eq_prod_of_isOpen_ker`
+and
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.ConjugateNorm")}`MonoidHom.norm_map_eq_ideleNorm_rpow`.
+For Hecke characters as characters of the idele class group, base change is
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.IsAlgebraic.baseChange) (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.BaseChange")}`HeckeCharacter.IsAlgebraic.baseChange`
 
 ## Main results
 
-* `MonoidHom.coe_comp_unitsMap_finiteAdeleNorm_apply_unitEmbedding`: the value of `θ ∘ N_{L/K}`
-  at a principal finite idele.
-* `MonoidHom.isOpen_ker_comp_unitsMap_finiteAdeleNorm_and_coe_apply_unitEmbedding`: `θ ∘ N_{L/K}`
-  has open kernel and infinity type the base change of `n`.
+* {forward}`MonoidHom.coe_comp_unitsMap_finiteAdeleNorm_apply_unitEmbedding`: the value of
+  $`\theta \circ N_{L/K}` at a principal finite idele.
+* {forward}`MonoidHom.isOpen_ker_comp_unitsMap_finiteAdeleNorm_and_coe_apply_unitEmbedding`:
+  $`\theta \circ N_{L/K}` has open kernel and infinity type the base change of $`n`.
 
 ## Provenance
 
-Adapted from `New.AlgHeckeChar.baseChange` in
-`grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
-Anthropic, PBC). See J.-P. Serre, _Abelian `ℓ`-adic representations and elliptic curves_ (1968),
-Chapter II.
+Adapted from [New.AlgHeckeChar.baseChange][grh-260] in
+[grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean][grh-file] of
+[grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grh-commit] (Apache 2.0,
+Copyright 2026 Anthropic, PBC). See J.-P. Serre, _Abelian $`\ell`-adic representations and
+elliptic curves_ (1968), Chapter II.
+
+[grh-260]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean#L260
+[grh-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

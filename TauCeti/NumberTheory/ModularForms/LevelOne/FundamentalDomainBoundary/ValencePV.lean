@@ -29,60 +29,78 @@ set_option doc.verso true
 /-!
 # The boundary principal value of a level-one logarithmic derivative
 
-`intervalIntegral_excised_logDeriv_fdBoundary` assembles the boundary integral at a *fixed*
-`ε`, as `2πi·ord_∞ − (k/2)·∫₁³ (excised logDeriv γ)`. Two further facts turn that into a
-principal value:
+{name}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary` assembles the boundary
+integral at a *fixed* $`\varepsilon`, as
+$`2\pi i \cdot \operatorname{ord}_\infty - (k/2) \cdot \int_1^3 (\text{excised } \operatorname{logDeriv} \gamma)`.
+Two further facts turn that into a principal value:
 
-* the excised integrand is integrable for every `ε` (`ExcisedIntegrability`), so the assembly's
-  assumed hypotheses hold, and the first clause of `HasCauchyPVWith` is immediate;
-* the arc term converges, to `(π/3)·I` (`ArcExcisionMeasure`).
+* the excised integrand is integrable for every $`\varepsilon`
+  ({module}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ExcisedIntegrability`),
+  so the assembly's assumed hypotheses hold, and the first clause of
+  {name}`TauCeti.Contour.HasCauchyPVWith` is immediate;
+* the arc term converges, to $`(\pi/3) \cdot I`
+  ({module}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ArcExcisionMeasure`).
 
-So the excised integrals converge, and the limit is `2πi·ord_∞ − k·(π/6)·I` — the same constant
-the _unexcised_ assembly produces, as it must be, since the excision only buys tolerance of zeros
-on the contour.
+So the excised integrals converge, and the limit is
+$`2\pi i \cdot \operatorname{ord}_\infty - k \cdot (\pi/6) \cdot I`
+— the same constant the _unexcised_ assembly produces, as it must be, since the excision only buys
+tolerance of zeros on the contour.
 
 ## Main results
 
-* `TauCeti.ModularForm.hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex`: the boundary
-  principal value of `logDeriv (f ∘ ofComplex)` is `2πi·ord_∞ − k·(π/6)·I`, for a unit-norm
+* {forward}`TauCeti.ModularForm.hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex`: the
+  boundary principal value of the logarithmic derivative ({name}`logDeriv`) of $`f` composed
+  with {name}`UpperHalfPlane.ofComplex` is
+  $`2\pi i \cdot \operatorname{ord}_\infty - k \cdot (\pi/6) \cdot I`, for a unit-norm
   inversion-closed excision set.
-* `hasCauchyPVWith_fdBoundary_logDeriv_arcSingularSet_union_verticalSingularSet` (in
-  `TauCeti.ModularForm`): the same principal value for the union-shaped excision set
-  `arcSingularSet S ∪ verticalSingularSet S`, which tolerates contour zeros on the vertical
-  edges as well as on the arc.
-* `TauCeti.ModularForm.two_pi_I_mul_sum_windingNumber_mul_order_eq`: equating either with the
-  argument principle gives `2πi·Σ n_z·ord z = 2πi·ord_∞ − k·(π/6)·I`, the analytic identity the
-  valence formula rests on.
-* `TauCeti.ModularForm.sum_windingNumber_mul_orderOfVanishingAt_eq`: that identity divided by
-  `2πi`, giving `Σ n_z·ord z = ord_∞ − k/12`.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_add_qExpansionOrderAtCusp_eq`: the valence formula
-  `Σ_q ord_q + ord_∞ = k/12` when every divisor point — zero or pole — lies in the strict
-  interior of the truncated fundamental domain.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq`: the
-  valence formula
-  `Σ_int ord_q + Σ_leftVert ord_q + Σ_{leftArc∖ρ} ord_q + ½·ord_i + ⅓·ord_ρ + ord_∞ = k/12` for a
-  nonzero level-one form and a divisor set that is complete for the closed fundamental domain and
-  confined to it: every point of `𝒟` of nonzero order lies in `S` (`hcomp`), and every point of `S`
-  of nonzero order lies in `𝒟` (`hSfd`). The divisor may meet the corners, the vertical edges and
-  the unit arc — each boundary pair enters by its left representative — and the truncation height
-  and every analytic input are chosen internally.
-* `finsum_orderOfVanishingOnOrbit_mem_image_add_elliptic_add_qExpansionOrderAtCusp_eq`
-  (in `TauCeti.ModularForm`):
+* {forward}`hasCauchyPVWith_fdBoundary_logDeriv_arcSingularSet_union_verticalSingularSet` (in
+  the namespace TauCeti.ModularForm): the same principal value for the union-shaped excision set
+  {forward_lean (ns := TauCeti.ModularForm)}`arcSingularSet S ∪ verticalSingularSet S`, which
+  tolerates contour zeros on the vertical edges as well as on the arc.
+* {forward}`TauCeti.ModularForm.two_pi_I_mul_sum_windingNumber_mul_order_eq`: equating either
+  with the argument principle gives
+  $`2\pi i \cdot \sum n_z \cdot \operatorname{ord} z = 2\pi i \cdot \operatorname{ord}_\infty - k \cdot (\pi/6) \cdot I`,
+  the analytic identity the valence formula rests on.
+* {forward}`TauCeti.ModularForm.sum_windingNumber_mul_orderOfVanishingAt_eq`: that identity
+  divided by $`2\pi i`, giving
+  $`\sum n_z \cdot \operatorname{ord} z = \operatorname{ord}_\infty - k/12`.
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_add_qExpansionOrderAtCusp_eq`: the
+  valence formula $`\sum_q \operatorname{ord}_q + \operatorname{ord}_\infty = k/12` when every
+  divisor point — zero or pole — lies in the strict interior of the truncated fundamental
+  domain.
+* {forward}`sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq` (in the namespace
+  TauCeti.ModularForm): the valence formula
+  $`\sum_{\mathrm{int}} \operatorname{ord}_q + \sum_{\mathrm{leftVert}} \operatorname{ord}_q + \sum_{\mathrm{leftArc} \setminus \rho} \operatorname{ord}_q + \tfrac{1}{2} \operatorname{ord}_i + \tfrac{1}{3} \operatorname{ord}_\rho + \operatorname{ord}_\infty = k/12`
+  for a nonzero level-one form and a divisor set that is complete for the closed fundamental
+  domain and confined to it: every point of $`\mathcal{D}` ({name}`ModularGroup.fd`) of nonzero
+  order lies in $`S`, and every point of $`S` of nonzero order lies in $`\mathcal{D}`. The
+  divisor may meet the corners, the vertical edges and the unit arc — each boundary pair enters
+  by its left representative — and the truncation height and every analytic input are chosen
+  internally.
+* In the namespace TauCeti.ModularForm,
+  {forward}`finsum_orderOfVanishingOnOrbit_mem_image_add_elliptic_add_qExpansionOrderAtCusp_eq`:
   the same identity with the interior sum reindexed over the orbits its points represent. ⚠ That
-  sum covers only the orbits met by the divisor set `S`, not the whole non-elliptic orbit space.
+  sum covers only the orbits met by the divisor set $`S`, not the whole non-elliptic orbit space.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) (commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck) — the
-  valence-formula development. The `ε → 0` step follows
-  `ForMathlib/ValenceFormula/PVChain/Assembly.lean` (`cpv_modular_side_tendsto`), the
-  identification with the argument principle follows `ForMathlib/ValenceFormulaFinal.lean`,
-  and the internal-height threshold assembly follows `valence_formula_general_S_FM` in
-  `ForMathlib/ValenceFormula.lean`, all ported onto the current Mathlib pin. The
-  two-excision-set formulation and the route through `HasCauchyPV.unique` are Tau Ceti's.
+* [AINTLIB, project LeanModularForms](https://github.com/CBirkbeck/AINTLIB) (commit [2baa76f742bd][AINTLIB-commit],
+  Apache-2.0, Chris Birkbeck) — the valence-formula development. The $`\varepsilon \to 0` step
+  follows [ForMathlib/ValenceFormula/PVChain/Assembly.lean][AINTLIB-Assembly]
+  ([cpv\_modular\_side\_tendsto][AINTLIB-619]), the identification with the argument principle
+  follows [ForMathlib/ValenceFormulaFinal.lean][AINTLIB-Final], and the internal-height
+  threshold assembly follows the source's general valence formula in
+  [ForMathlib/ValenceFormula.lean][AINTLIB-VF], all ported onto the current Mathlib pin. The
+  two-excision-set formulation and the route through {name}`TauCeti.Contour.HasCauchyPV.unique`
+  are Tau Ceti's.
 * J.-P. Serre, _A Course in Arithmetic_, VII §3 Theorem 3 — the classical statement and
-  contour argument this file formalizes.
+contour argument this file formalizes.
+
+[AINTLIB-commit]: https://github.com/CBirkbeck/AINTLIB/commit/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AINTLIB-Assembly]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula/PVChain/Assembly.lean
+[AINTLIB-619]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula/PVChain/Assembly.lean#L619
+[AINTLIB-Final]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormulaFinal.lean
+[AINTLIB-VF]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula.lean
 -/
 
 public section

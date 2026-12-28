@@ -29,78 +29,92 @@ set_option doc.verso true
 # Mertens's second and third theorems over the rationals
 
 This file develops Mertens's second and third theorems for rational primes, with uniform error
-bounds valid on the entire half-line `x ≥ 2`, together with the von Mangoldt prime-power form and
-two-sided partial Euler-product estimates with finitely many primes omitted.
+bounds valid on the entire half-line $`x \geq 2`, together with the von Mangoldt prime-power form
+and two-sided partial Euler-product estimates with finitely many primes omitted.
 
-Specializing the number-field Mertens theorem of `TauCeti/NumberTheory/LFunctions/Mertens.lean` to
-`ℚ`, where `dedekindZeta_residue ℚ = 1` (`TauCeti.dedekindZeta_residue_rat`) and height-one primes
-of `𝓞 ℚ` correspond bijectively to `Nat.Primes` via absolute norm, identifies `mertensConstant ℚ`
-with the classical Meissel–Mertens constant
-`B = γ + ∑_p (log (1 - p⁻¹) + p⁻¹)` (`TauCeti.meisselMertensConstant`), strictly smaller than
-Euler's constant `γ`. Upgrading the asymptotic error `O(1 / log x)` to `[2, ∞)` yields uniform
-estimates for the inclusive sum `∑_{p ≤ x} p⁻¹`, the strict-cutoff sum `∑_{p < x} p⁻¹`, and the
-interval sum `∑_{y < p ≤ x} p⁻¹ = log (log x / log y) + O(1 / log y)`.
+Specializing the number-field Mertens theorem of {module}`TauCeti.NumberTheory.LFunctions.Mertens`
+to {lean}`ℚ`, where {lean}`NumberField.dedekindZeta_residue ℚ = 1`
+({name}`TauCeti.dedekindZeta_residue_rat`) and height-one primes of
+{lean}`NumberField.RingOfIntegers ℚ` correspond bijectively to {name}`Nat.Primes` via absolute
+norm, identifies {lean}`TauCeti.LFunctions.mertensConstant ℚ` with the classical Meissel–Mertens
+constant $`B = \gamma + \sum_p (\log(1 - p^{-1}) + p^{-1})`
+({forward}`TauCeti.meisselMertensConstant`), strictly smaller than Euler's constant $`\gamma`.
+Upgrading the asymptotic error $`O(1 / \log x)` to $`[2, \infty)` yields uniform estimates for the
+inclusive sum $`\sum_{p \leq x} p^{-1}`, the strict-cutoff sum $`\sum_{p < x} p^{-1}`, and the
+interval sum $`\sum_{y < p \leq x} p^{-1} = \log(\log x / \log y) + O(1 / \log y)`.
 
-Adding the convergent quadratic remainder `∑_p (-log (1 - p⁻¹) - p⁻¹)` and bounding its prime tail
-by `O(1 / x)` gives the logarithmic Euler-product expansion
-`∑_{p ≤ x} -log (1 - p⁻¹) = log log x + γ + O(1 / log x)` uniformly for `x ≥ 2`. Expanding each
-logarithmic factor over prime powers and bounding the omitted powers `p ^ k > x` by `O(1 / √x)`
-yields Mertens's second theorem in von Mangoldt form:
-`∑_{2 ≤ n ≤ x} Λ(n) / (n log n) = log log x + γ + O(1 / log x)` uniformly for `x ≥ 2`.
+Adding the convergent quadratic remainder $`\sum_p (-\log(1 - p^{-1}) - p^{-1})` and bounding its
+prime tail by $`O(1 / x)` gives the logarithmic Euler-product expansion
+$`\sum_{p \leq x} -\log(1 - p^{-1}) = \log \log x + \gamma + O(1 / \log x)` uniformly for
+$`x \geq 2`. Expanding each logarithmic factor over prime powers and bounding the omitted powers
+$`p^k > x` by $`O(1 / \sqrt{x})` yields Mertens's second theorem in von Mangoldt form:
+$`\sum_{2 \leq n \leq x} \Lambda(n) / (n \log n) = \log \log x + \gamma + O(1 / \log x)`
+uniformly for $`x \geq 2`.
 
-Exponentiating the logarithmic Euler-product estimate via `|exp t - 1| ≤ |t| exp |t|` produces
-Mertens's third theorem with bounded `O(1)` additive remainder,
-`∏_{p ≤ x} (1 - p⁻¹)⁻¹ = e^γ log x + O(1)` for `x ≥ 2`, its reciprocal form
-`∏_{p ≤ x} (1 - p⁻¹) = e^(-γ) / log x + O(1 / log² x)`, and positive two-sided `1 / log y`
-bounds when any finite set of primes is removed from the product.
+Exponentiating the logarithmic Euler-product estimate via $`|e^t - 1| \leq |t| e^{|t|}` produces
+Mertens's third theorem with bounded $`O(1)` additive remainder,
+$`\prod_{p \leq x} (1 - p^{-1})^{-1} = e^\gamma \log x + O(1)` for $`x \geq 2`, its reciprocal
+form $`\prod_{p \leq x} (1 - p^{-1}) = e^{-\gamma} / \log x + O(1 / \log^2 x)`, and positive
+two-sided $`1 / \log y` bounds when any finite set of primes is removed from the product.
 
 ## References
 
 * The signed product error is adapted from [Axiom Math's
-  `PrimeNumberTheoremAnd`](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2261-L2281)
+  PrimeNumberTheoremAnd](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2261-L2281)
   and its [prime-tail
   decomposition](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2382-L2396).
 
 ## Main definitions
 
-* `TauCeti.meisselMertensConstant`: the Meissel–Mertens constant
-  `γ + ∑' p : Nat.Primes, (log (1 - p⁻¹) + p⁻¹)`.
+* {forward}`TauCeti.meisselMertensConstant`: the Meissel–Mertens constant
+  $`\gamma + \sum_{p \in \mathrm{Primes}} (\log(1 - p^{-1}) + p^{-1})`.
 
 ## Main results
 
-* `TauCeti.mertens_normalized_product_mem_Ioo`: the signed transfer from the reciprocal-prime
-  error to the normalized product, using a quadratic tail strictly below `1 / (x - 1)`.
+* {forward}`TauCeti.mertens_normalized_product_mem_Ioo`: the signed transfer from the
+  reciprocal-prime error to the normalized product, using a quadratic tail strictly below
+  $`1 / (x - 1)`.
 
-* `TauCeti.mertensConstant_rat`: `LFunctions.mertensConstant ℚ = meisselMertensConstant`.
-* `TauCeti.meisselMertensConstant_lt_eulerMascheroniConstant`:
-  `meisselMertensConstant < Real.eulerMascheroniConstant`.
-* `TauCeti.sum_primesLE_one_div_le_log_log_add_log_two`: for `x ≥ exp 50`,
-  `∑_{p ≤ x} 1 / p ≤ log log x + log 2`, from the explicit form of Mertens's second theorem.
-* `TauCeti.exists_abs_sum_primesLE_inv_sub_log_log_sub_le`: Mertens's second theorem uniformly on
-  `x ≥ 2`, `|∑_{p ≤ x} p⁻¹ - log log x - B| ≤ C / log x`.
-* `TauCeti.exists_abs_sum_sdiff_primesLE_inv_sub_log_div_le`: uniform interval estimate
-  `|∑_{y < p ≤ x} p⁻¹ - log (log x / log y)| ≤ C / log y` for `2 ≤ y ≤ x`.
-* `TauCeti.exists_sum_sdiff_primesLE_inv_le`: for every `B > 0` the primes in `(z^{1/B}, z]`
-  have reciprocal sum bounded uniformly in `z ≥ 1`.
-* `TauCeti.abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le`: uniform logarithmic Euler
-  product `|∑_{p ≤ x} -log (1 - p⁻¹) - log log x - γ| ≤ (2 (log 4 + 4) + 2) / log x` for `x ≥ 2`,
-  with existential form `TauCeti.exists_abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le`.
-* `TauCeti.exists_abs_sum_Icc_vonMangoldt_div_mul_log_sub_log_log_sub_le`: Mertens's second theorem
-  in von Mangoldt form, `|∑_{2 ≤ n ≤ x} Λ(n) / (n log n) - log log x - γ| ≤ C / log x` for `x ≥ 2`.
-* `TauCeti.abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le`: Mertens's third theorem with
-  an explicit bounded additive remainder,
-  `|∏_{p ≤ x} (1 - p⁻¹)⁻¹ - e^γ log x| ≤ e^γ A e^(A / log 2)` for `x ≥ 2`, where
-  `A = 2 (log 4 + 4) + 2`, with existential form
-  `TauCeti.exists_abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le`.
-* `TauCeti.exists_pos_prod_primesLE_filter_notMem_one_sub_inv_bounds`: two-sided `1 / log y`
-  comparison for `∏_{p ≤ y, p ∉ T} (1 - p⁻¹)` on `y ≥ 2` for any finite set `T`.
-* `Nat.Prime.one_sub_inv_mem_Icc`, `TauCeti.prod_primesBelow_one_sub_inv_pos`,
-  `TauCeti.antitone_prod_primesBelow_one_sub_inv`,
-  `TauCeti.prod_primesBelow_one_sub_inv_le_two_mul`:
-  the Euler factors `1 - p⁻¹` lie in `[1 / 2, 1]`, so the partial products `∏_{p < n} (1 - p⁻¹)`
-  are positive, decrease in `n`, and at most halve when `n` grows by one.
-* `TauCeti.exists_pos_prod_primesBelow_ceil_one_sub_inv_bounds`: two-sided `1 / log y`
-  comparison for the strict partial product `∏_{p < ⌈y⌉₊} (1 - p⁻¹)` on `y ≥ 2`.
+* {forward}`TauCeti.mertensConstant_rat`:
+  {forward_lean (ns := TauCeti)}`LFunctions.mertensConstant ℚ = meisselMertensConstant`.
+* {forward}`TauCeti.meisselMertensConstant_lt_eulerMascheroniConstant`:
+  {forward_lean (ns := TauCeti)}`meisselMertensConstant < Real.eulerMascheroniConstant`.
+* {forward}`TauCeti.sum_primesLE_one_div_le_log_log_add_log_two`: for $`x \geq e^{50}`,
+  $`\sum_{p \leq x} 1 / p \leq \log \log x + \log 2`, from the explicit form of Mertens's second
+  theorem.
+* {forward}`TauCeti.exists_abs_sum_primesLE_inv_sub_log_log_sub_le`: Mertens's second theorem
+  uniformly on $`x \geq 2`, $`|\sum_{p \leq x} p^{-1} - \log \log x - B| \leq C / \log x`.
+* {forward}`TauCeti.exists_abs_sum_sdiff_primesLE_inv_sub_log_div_le`: uniform interval estimate
+  $`|\sum_{y < p \leq x} p^{-1} - \log(\log x / \log y)| \leq C / \log y` for
+  $`2 \leq y \leq x`.
+* {forward}`TauCeti.exists_sum_sdiff_primesLE_inv_le`: for every $`B > 0` the primes in
+  $`(z^{1/B}, z]` have reciprocal sum bounded uniformly in $`z \geq 1`.
+* {forward}`TauCeti.abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le`: uniform logarithmic
+  Euler product
+  $`|\sum_{p \leq x} -\log(1 - p^{-1}) - \log \log x - \gamma| \leq (2 (\log 4 + 4) + 2) / \log x`
+  for $`x \geq 2`, with existential form
+  {forward}`TauCeti.exists_abs_sum_primesLE_neg_log_one_sub_inv_sub_log_log_sub_le`.
+* {forward}`TauCeti.exists_abs_sum_Icc_vonMangoldt_div_mul_log_sub_log_log_sub_le`: Mertens's
+  second theorem in von Mangoldt form,
+  $`|\sum_{2 \leq n \leq x} \Lambda(n) / (n \log n) - \log \log x - \gamma| \leq C / \log x` for
+  $`x \geq 2`.
+* {forward}`TauCeti.abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le`: Mertens's third
+  theorem with an explicit bounded additive remainder,
+  $`|\prod_{p \leq x} (1 - p^{-1})^{-1} - e^\gamma \log x| \leq e^\gamma A e^{A / \log 2}` for
+  $`x \geq 2`, where $`A = 2 (\log 4 + 4) + 2`, with existential form
+  {forward}`TauCeti.exists_abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le`.
+* {forward}`TauCeti.exists_pos_prod_primesLE_filter_notMem_one_sub_inv_bounds`: two-sided
+  $`1 / \log y` comparison for $`\prod_{p \leq y, p \notin T} (1 - p^{-1})` on $`y \geq 2` for
+  any finite set $`T`.
+* {forward}`Nat.Prime.one_sub_inv_mem_Icc`, {forward}`TauCeti.prod_primesBelow_one_sub_inv_pos`,
+  {forward}`TauCeti.antitone_prod_primesBelow_one_sub_inv`,
+  {forward}`TauCeti.prod_primesBelow_one_sub_inv_le_two_mul`:
+  the Euler factors $`1 - p^{-1}` lie in $`[1 / 2, 1]`, so the partial products
+  $`\prod_{p < n} (1 - p^{-1})` are positive, decrease in $`n`, and at most halve when $`n` grows
+  by one.
+* {forward}`TauCeti.exists_pos_prod_primesBelow_ceil_one_sub_inv_bounds`: two-sided
+  $`1 / \log y` comparison for the strict partial product
+  $`\prod_{p < \lceil y \rceil} (1 - p^{-1})` on $`y \geq 2`.
 
 ## References
 

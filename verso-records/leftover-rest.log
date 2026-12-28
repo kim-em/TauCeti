@@ -178,3 +178,22 @@ TauCeti/NumberTheory/HeckeRing/GLn/Padic/Basic.lean: before=176 problem(s) after
 TauCeti/NumberTheory/HeckeRing/Map/SubgroupExtension.lean: before=55 problem(s) after=0 problem(s) cost=$0.29940320000000004
 TauCeti/NumberTheory/HeckeRing/GLn/Rational.lean: before=81 problem(s) after=0 problem(s) cost=$0.5870945999999998
 TauCeti/NumberTheory/HeckeRing/Map/Submonoid.lean: before=49 problem(s) after=0 problem(s) cost=$0.5780864000000001
+TauCeti/NumberTheory/LocalField/Norm/Herbrand.lean: before=78 problem(s) after=0 problem(s) cost=$0.47070119999999993
+TauCeti/NumberTheory/LocalField/Tame/Cohomology.lean: before=113 problem(s) after=0 problem(s) cost=$0.42875320000000006
+TauCeti/NumberTheory/Mertens/Basic.lean: before=142 problem(s) after=0 problem(s) cost=$0.5868694000000001
+TauCeti/NumberTheory/ModularForms/LevelOne/DeligneCongruence.lean: before=60 problem(s) after=0 problem(s) cost=$0.37997939999999997
+TauCeti/NumberTheory/ModularForms/Norm/Valence.lean: before=74 problem(s) after=0 problem(s) cost=$0.4153804
+TauCeti/NumberTheory/ModularForms/LevelOne/FundamentalDomainBoundary/ValencePV.lean: before=72 problem(s) after=0 problem(s) cost=$0.6462009999999999
+TauCeti/NumberTheory/NumberField/AbsoluteGaloisGroup/Inertia/Basic.lean: before=131 problem(s) after=0 problem(s) cost=$0.5019726
+TauCeti/NumberTheory/NumberField/Cyclotomic/CircularUnits/Basic.lean: before=3 problem(s) after=0 problem(s) cost=$0.237317
+TauCeti/NumberTheory/NumberField/Global/Adeles/GaloisAction.lean: before=2 problem(s) after=0 problem(s) cost=$0.1656026
+TauCeti/NumberTheory/NumberField/CMField/SafePlace.lean: before=151 problem(s) after=0 problem(s) cost=$0.8281510000000001
+TauCeti/NumberTheory/NumberField/Global/HeckeCharacter/FiniteIdeleBaseChange.lean: before=45 problem(s) after=0 problem(s) cost=$0.4289302
+TauCeti/NumberTheory/NumberField/Global/HeckeCharacter/NormOne/AlgebraicValues.lean: before=63 problem(s) after=0 problem(s) cost=$0.40499260000000004
+TauCeti/RingTheory/Huber/Restricted/PowerSeries.lean: before=1 problem(s) after=1 problem(s) cost=$0.15192819999999999
+TauCeti/NumberTheory/NumberField/Global/Ideles/Norm/ResidueReduction.lean: before=31 problem(s) after=0 problem(s) cost=$0.275675
+TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Stable/Basic.lean: before=2 problem(s) after=2 problem(s) cost=$0.19854739999999999
+TauCeti/RingTheory/MvPolynomial/Symmetric/PowerSum/Basic.lean: before=2 problem(s) after=2 problem(s) cost=$0.1902654
+TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Stability.lean: before=2 problem(s) after=2 problem(s) cost=$0.1932744
+TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Basic.lean: before=2 problem(s) after=2 problem(s) cost=$0.16750199999999998
+2026-12-28 21:38:05 finished

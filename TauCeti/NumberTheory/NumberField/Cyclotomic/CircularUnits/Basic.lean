@@ -37,10 +37,12 @@ number of the maximal real subfield; these groups are the carriers of that index
 The ratio $`\operatorname{cyclotomicRatio}(\zeta, b) = (\zeta^b - 1) / (\zeta - 1)` is the basic
 circular unit: for $`\zeta` a primitive $`N`-th root of unity with $`2 \le N` and $`b` prime to $`N`
 it is an integral unit, and it satisfies the cocycle law
-$`\operatorname{cyclotomicRatio}(\zeta, a \cdot b) = \operatorname{cyclotomicRatio}(\zeta^b, a) \cdot \operatorname{cyclotomicRatio}(\zeta, b)`.
+$`\operatorname{cyclotomicRatio}(\zeta, a \cdot b)` =
+$`\operatorname{cyclotomicRatio}(\zeta^b, a) \cdot \operatorname{cyclotomicRatio}(\zeta, b)`.
 For odd $`N > 1`, $`\zeta` a primitive $`N`-th root of unity and $`b` prime to $`N`, multiplying by
 the power $`\zeta^{h \cdot (1 - b)}` with $`2 \cdot h \equiv 1` modulo $`N` makes it real: this is
-{forward (full := TauCeti.smoothedCyclotomicUnit)}`smoothedCyclotomicUnit` $`\zeta` $`N` $`b`, a unit of the maximal real subfield lying in
+{forward (full := TauCeti.smoothedCyclotomicUnit)}`smoothedCyclotomicUnit` $`\zeta` $`N` $`b`,
+a unit of the maximal real subfield lying in
 {forward (full := TauCeti.realCyclotomicUnits)}`realCyclotomicUnits` $`K` $`\zeta` $`N`.
 
 At prime-power level $`N = p^a` these units generate. Writing $`b = p^r \cdot c` with $`p \nmid c`
@@ -55,9 +57,10 @@ units are the powers of $`\zeta` times the real circular units.
 ## Main definitions
 
 * {forward}`TauCeti.cyclotomicNumbers` $`\zeta` $`N`: the circular numbers in $`K^x`.
-* {forward}`TauCeti.cyclotomicUnits` $`K` $`\zeta` $`N`: the integral units whose image in $`K` is a circular number.
-* {forward}`TauCeti.realCyclotomicUnits` $`K` $`\zeta` $`N`: the units of the maximal real subfield that are circular
-  units of $`K`.
+* {forward}`TauCeti.cyclotomicUnits` $`K` $`\zeta` $`N`: the integral units whose image in $`K` is
+  a circular number.
+* {forward}`TauCeti.realCyclotomicUnits` $`K` $`\zeta` $`N`: the units of the maximal real
+  subfield that are circular units of $`K`.
 * {forward}`TauCeti.cyclotomicRatio` $`\zeta` $`b`: the ratio $`(\zeta^b - 1) / (\zeta - 1)`.
 * {forward}`TauCeti.smoothedCyclotomicUnit` $`\zeta` $`N` $`b`: the real circular unit
   $`\zeta^e \cdot (\zeta^b - 1) / (\zeta - 1)`, where $`e` is the representative in $`[0, N)` of

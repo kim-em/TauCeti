@@ -15,65 +15,90 @@ set_option doc.verso true
 /-!
 # Safe places of a CM field
 
-Let `E` be a CM field, `K₀ ⊆ E` a CM subfield (an imaginary quadratic field in the applications),
-`𝔑` an ideal of `𝓞 E` and `β₀ ∈ 𝓞 K₀`. A finite place `w` of `E` is *safe* for `𝔑` and `β₀`
-(`TauCeti.IsSafePlace`) if the place `u` of `K₀` below `w` contains `β₀ - b` for some `b ∈ ℤ` with
-`β₀ - b` coprime to its conjugate, `𝔑 ⊄ w`, and `𝔑` lies in no place above `conj u`. Following
-grh-lean (`IsSplitPrimeToDisc`), we say that `u` is *split prime to the discriminant* when it
-satisfies the first condition, which is the field `TauCeti.IsSafePlace.exists_sub_intCast_mem`.
+Let $`E` be a CM field, $`K_0 \subseteq E` a CM subfield (an imaginary quadratic field in the
+applications), $`\mathfrak{N}` an ideal of $`\mathcal{O}_E` and $`\beta_0 \in \mathcal{O}_{K_0}`.
+A finite place $`w` of $`E` is *safe* for $`\mathfrak{N}` and $`\beta_0`
+({forward}`TauCeti.IsSafePlace`) if the place $`u` of $`K_0` below $`w` contains $`\beta_0 - b`
+for some $`b \in \mathbb{Z}` with $`\beta_0 - b` coprime to its conjugate,
+$`\mathfrak{N} \not\subseteq w`, and $`\mathfrak{N}` lies in no place above
+$`\operatorname{conj}(u)`. Following grh-lean ([IsSplitPrimeToDisc][HD-185]), we say that $`u` is
+*split prime to the discriminant* when it satisfies the first condition, which is the field
+{forward}`TauCeti.IsSafePlace.exists_sub_intCast_mem`.
 
-Since `β₀ - b` and its conjugate are coprime, they do not both lie in `u`, so `u ≠ conj u`. Hence
-a safe place `w` is split, `conj w ≠ w`, and `𝔑 ⊄ conj w` as `conj w` lies over `conj u`. These
-are the places at which the Hecke elements `τ_{w,j}` (`TauCeti.tauHecke`) are formed.
+Since $`\beta_0 - b` and its conjugate are coprime, they do not both lie in $`u`, so
+$`u \ne \operatorname{conj}(u)`. Hence a safe place $`w` is split,
+$`\operatorname{conj}(w) \ne w`, and $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)` as
+$`\operatorname{conj}(w)` lies over $`\operatorname{conj}(u)`. These are the places at which the
+Hecke elements $`\tau_{w,j}` (tauHecke, in
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Similitude.Hecke.Tau`)
+are formed.
 
-Let `β₀ + conj β₀ = 1`, and let `d ∈ ℤ` be divisible by `β₀ - conj β₀`, as when
-`(β₀ - conj β₀) ^ 2 = -d` (for `β₀ = (1 + √-d) / 2`). Then every finite place of `E` of prime
-absolute norm not containing `d` satisfies the first condition: modulo such a place `β₀` is
-congruent to an integer multiple `c d` of `d`, and `β₀ - c d` is coprime to its conjugate
-(`NumberField.IsCMField.isCoprime_sub_intCast_mul_ringOfIntegersComplexConj`). Such a
-`d ≠ 0` always exists, so if moreover `𝔑 ≠ ⊥`, all but finitely many finite places of prime
-absolute norm are safe.
+Let $`\beta_0 + \operatorname{conj}(\beta_0) = 1`, and let $`d \in \mathbb{Z}` be divisible by
+$`\beta_0 - \operatorname{conj}(\beta_0)`, as when
+$`(\beta_0 - \operatorname{conj}(\beta_0))^2 = -d` (for $`\beta_0 = (1 + \sqrt{-d}) / 2`). Then
+every finite place of $`E` of prime absolute norm not containing $`d` satisfies the first
+condition: modulo such a place $`\beta_0` is congruent to an integer multiple $`c d` of $`d`, and
+$`\beta_0 - c d` is coprime to its conjugate
+({name}`NumberField.IsCMField.isCoprime_sub_intCast_mul_ringOfIntegersComplexConj`). Such a
+$`d \ne 0` always exists, so if moreover $`\mathfrak{N} \ne \bot`, all but finitely many finite
+places of prime absolute norm are safe.
 
 ## Main definitions
 
-* `TauCeti.IsSafePlace`: safe places.
+* {forward}`TauCeti.IsSafePlace`: safe places.
 
 ## Main results
 
-* `TauCeti.IsSafePlace.conjPlace_under_ne`: the place of `K₀` below a safe place is split.
-* `TauCeti.IsSafePlace.conjPlace_ne`, `TauCeti.IsSafePlace.not_le_conjPlace`: a safe place is
-  split, and `𝔑 ⊄ conj w`.
-* `TauCeti.exists_sub_intCast_mem_of_prime_absNorm`: a place of prime norm not containing `d`
-  lies over a place split prime to the discriminant, the first field of `TauCeti.IsSafePlace`.
-* `TauCeti.IsSafePlace.of_prime_absNorm`: such a place `w` is safe once `𝔑 ⊄ w` and `𝔑` lies in
-  no place above the conjugate of the place of `K₀` below `w`.
-* `TauCeti.finite_setOf_prime_absNorm_and_not_isSafePlace`: if `β₀ + conj β₀ = 1` and `𝔑 ≠ ⊥`,
-  all but finitely many places of prime norm are safe.
+* {forward}`TauCeti.IsSafePlace.conjPlace_under_ne`: the place of $`K_0` below a safe place is
+  split.
+* {forward}`TauCeti.IsSafePlace.conjPlace_ne`, {forward}`TauCeti.IsSafePlace.not_le_conjPlace`: a
+  safe place is split, and $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`.
+* {forward}`TauCeti.exists_sub_intCast_mem_of_prime_absNorm`: a place of prime norm not containing
+  $`d` lies over a place split prime to the discriminant, the first field of
+  {forward}`TauCeti.IsSafePlace`.
+* {forward}`TauCeti.IsSafePlace.of_prime_absNorm`: such a place $`w` is safe once
+  $`\mathfrak{N} \not\subseteq w` and $`\mathfrak{N}` lies in no place above the conjugate of the
+  place of $`K_0` below $`w`.
+* {forward}`TauCeti.finite_setOf_prime_absNorm_and_not_isSafePlace`: if
+  $`\beta_0 + \operatorname{conj}(\beta_0) = 1` and $`\mathfrak{N} \ne \bot`, all but finitely many
+  places of prime norm are safe.
 
 ## Attribution
 
-Adapted from `New.Variety.IsSafe`, `New.Variety.SafePlace` and `New.GaloisRep.IsSplitPrimeToDisc`
-in `src/Lib/Shimura/HeckeTower/HeckeData.lean` of the Riemann Hypothesis project of the Lean
-community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
-`bc0e48a9c6`), which descends from grh-lean (https://github.com/lsernau/grh-lean).
+Adapted from [New.Variety.IsSafe][HD-372], [New.Variety.SafePlace][HD-379] and
+[New.GaloisRep.IsSplitPrimeToDisc][HD-185] in [src/Lib/Shimura/HeckeTower/HeckeData.lean][HD] of
+the Riemann Hypothesis project of the Lean community
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][RH-commit]), which descends from grh-lean (https://github.com/lsernau/grh-lean).
 
-`TauCeti.exists_sub_intCast_mem_of_prime_absNorm` is adapted and generalized from
-`New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm` (its coprimality step is
-`NumberField.IsCMField.isCoprime_sub_intCast_mul_ringOfIntegersComplexConj` in
-`TauCeti.NumberTheory.NumberField.CMField.Basic`), and
-`TauCeti.finite_setOf_prime_absNorm_and_not_isSafePlace` follows its combination with
-`New.GaloisRep.isSafe_of_notMem_image_below` in the proof of
-`New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding`. All three are in
-`src/Lib/GaloisRep/Main/SeedRepresentation.lean` of `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
+{forward}`TauCeti.exists_sub_intCast_mem_of_prime_absNorm` is adapted and generalized from
+[New.GaloisRep.isSplitPrimeToDisc\_below\_of\_prime\_norm][SR-219] (its coprimality step is
+{name}`NumberField.IsCMField.isCoprime_sub_intCast_mul_ringOfIntegersComplexConj` in
+{module}`TauCeti.NumberTheory.NumberField.CMField.Basic`), and
+{forward}`TauCeti.finite_setOf_prime_absNorm_and_not_isSafePlace` follows its combination with
+[New.GaloisRep.isSafe\_of\_notMem\_image\_below][SR-579] in the proof of
+[New.GaloisRep.exists\_padicRep\_of\_cuspidal\_type\_at\_embedding][SR-682]. All three are in
+[src/Lib/GaloisRep/Main/SeedRepresentation.lean][SR] of lsernau/grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead102f663d5c7a407964a13dc0cf9d977207][GRH-commit],
 Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* \[ShortProof\]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/GaloisRep/Main/SeedRepresentation.lean`
-  (`New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm`,
-  `New.GaloisRep.isSafe_of_notMem_image_below`).
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  [src/Lib/GaloisRep/Main/SeedRepresentation.lean][SR]
+  ([New.GaloisRep.isSplitPrimeToDisc\_below\_of\_prime\_norm][SR-219],
+  [New.GaloisRep.isSafe\_of\_notMem\_image\_below][SR-579]).
+
+[HD]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
+[HD-185]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L185
+[HD-372]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L372
+[HD-379]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L379
+[RH-commit]: https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[SR]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean
+[SR-219]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L219
+[SR-579]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L579
+[SR-682]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L682
+[GRH-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

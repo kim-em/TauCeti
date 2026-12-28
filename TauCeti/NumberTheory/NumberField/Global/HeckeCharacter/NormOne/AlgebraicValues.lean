@@ -16,37 +16,54 @@ set_option doc.verso true
 /-!
 # Values of base changes of characters of the CM norm-one torus
 
-Let `E` be a CM field and `μ` a character of the norm-one ideles `U(1)(𝔸_E)`, trivial on the
-rational points, of weight `e`: `μ(u) = ∏_w Φ_w(u_w)^{e(w)}` when the finite part of `u` is `1`,
-where `Φ_w = w.embedding`. Its base change `y ↦ μ(y / conj y)`, restricted to the finite ideles, is
-an algebraic Hecke character in the sense of `MonoidHom.exists_pow_eq_prod_of_isOpen_ker`: it has
-open kernel, and on principal finite ideles it is `a ↦ ∏_τ τ(a)^{-n_τ}` with `n` the exponent `e(w)`
-at `Φ_w` and `-e(w)` at its conjugate (`HeckeCharacter.normOneInfinityType`). The exponents at
-conjugate embeddings add up to `0`, so every conjugate `σ(μ(y / conj y))` has absolute value `1`,
-and its `p`-adic absolute values are given by `MonoidHom.norm_map_apply_eq_prod_of_isOpen_ker`.
+Let $`E` be a CM field and $`\mu` a character of the norm-one ideles $`U(1)(\mathbb{A}_E)`,
+trivial on the rational points, of weight $`e`: $`\mu(u) = \prod_w \Phi_w(u_w)^{e(w)}` when the
+finite part of $`u` is {lean}`1`, where $`\Phi_w` is
+{name (full := NumberField.InfinitePlace.embedding)}`InfinitePlace.embedding` of $`w`. Its base
+change $`y \mapsto \mu(y / \overline{y})`, restricted to the finite ideles, is an algebraic Hecke
+character in the sense of {name}`MonoidHom.exists_pow_eq_prod_of_isOpen_ker`: it has open kernel,
+and on principal finite ideles it is $`a \mapsto \prod_\tau \tau(a)^{-n_\tau}` with $`n` the
+exponent $`e(w)` at $`\Phi_w` and $`-e(w)` at its conjugate
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.normOneInfinityType)}`HeckeCharacter.normOneInfinityType`).
+The exponents at conjugate embeddings add up to {lean}`0`, so every conjugate
+$`\sigma(\mu(y / \overline{y}))` has absolute value {lean}`1`, and its $`p`-adic absolute values
+are given by {name}`MonoidHom.norm_map_apply_eq_prod_of_isOpen_ker`.
 
-The first statement follows from `HeckeCharacter.isOpen_ker_finitePart` and
-`HeckeCharacter.coe_finitePart_unitEmbedding_of_infinityType_eq`, which hold for every Hecke
-character.
+The first statement follows from
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.isOpen_ker_finitePart)}`HeckeCharacter.isOpen_ker_finitePart`
+and
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.coe_finitePart_unitEmbedding_of_infinityType_eq)}`HeckeCharacter.coe_finitePart_unitEmbedding_of_infinityType_eq`,
+which hold for every Hecke character.
 
 ## Main results
 
-* `HeckeCharacter.isOpen_ker_finitePart_ofNormOne_and_coe_apply_unitEmbedding`: the base change of
-  `μ` is algebraic on finite ideles, with infinity type `normOneInfinityType e`.
-* `HeckeCharacter.exists_pow_finitePart_ofNormOne_eq_prod`: a power of each value is the monomial
-  of an element of `E`.
-* `HeckeCharacter.norm_map_finitePart_ofNormOne_eq_one`: `|σ(μ(y / conj y))| = 1` for every ring
-  endomorphism `σ` of `ℂ`.
-* `HeckeCharacter.norm_map_finitePart_ofNormOne_eq_prod`: the `p`-adic absolute values.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.isOpen_ker_finitePart_ofNormOne_and_coe_apply_unitEmbedding`:
+  the base change of $`\mu` is algebraic on finite ideles, with infinity type
+  {name (full := TauCeti.GlobalNumberFields.HeckeCharacter.normOneInfinityType)}`HeckeCharacter.normOneInfinityType`
+  at $`e`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_pow_finitePart_ofNormOne_eq_prod`: a
+  power of each value is the monomial of an element of $`E`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.norm_map_finitePart_ofNormOne_eq_one`:
+  $`|\sigma(\mu(y / \overline{y}))| = 1` for every ring endomorphism $`\sigma` of {lean}`ℂ`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.norm_map_finitePart_ofNormOne_eq_prod`: the
+  $`p`-adic absolute values.
 
 ## Provenance
 
-Adapted from `New.AutChar.HasWeight.baseChangeAlgebraic`, `baseChangeAlgebraic_exponent`,
-`New.AutChar.HasWeight.norm_map_eq_one` and `New.AutChar.HasWeight.norm_padic_eq_prod` in
-`grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
-Anthropic, PBC). See A. Weil, *On a certain type of characters of the idèle-class group of an
-algebraic number-field* (1956).
+Adapted from [New.AutChar.HasWeight.baseChangeAlgebraic][grh-336],
+[baseChangeAlgebraic\_exponent][grh-346], [New.AutChar.HasWeight.norm\_map\_eq\_one][grh-369] and
+[New.AutChar.HasWeight.norm\_padic\_eq\_prod][grh-386] in
+[grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean][grh-file] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)
+(Apache 2.0, Copyright 2026 Anthropic, PBC). See A. Weil, *On a certain type of characters of the
+idèle-class group of an algebraic number-field* (1956).
+
+[grh-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean
+[grh-336]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean#L336
+[grh-346]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean#L346
+[grh-369]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean#L369
+[grh-386]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean#L386
 -/
 
 public section

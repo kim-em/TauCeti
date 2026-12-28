@@ -19,37 +19,42 @@ set_option doc.verso true
 /-!
 # Residue reduction of integral norm-one ideles
 
-For an extension `L / K` of number fields and a finite set `Q` of finite places of `L`, the
-norm-one ideles of `L` with everywhere-integral finite part reduce to the product of the
-residue-field unit groups at the places of `Q`.
+For an extension $`L / K` of number fields and a finite set $`Q` of finite places of $`L`, the
+norm-one ideles of $`L` with everywhere-integral finite part reduce to the product of the
+residue-field unit groups at the places of $`Q`.
 
-For a CM field `L` over its maximal real subfield, this reduction is surjective as soon as `Q` is
+For a CM field $`L` over its maximal real subfield, this reduction is surjective as soon as $`Q` is
 disjoint from its complex conjugate. A character of the integral norm-one ideles is then a
 product of uniquely determined residue characters exactly when it kills the kernel of the
 reduction. Disjointness matters: at a conjugation-fixed place, or at a pair of conjugate places
-both in `Q`, the reductions of a norm-one idele are not independent.
+both in $`Q`, the reductions of a norm-one idele are not independent.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.normOneIntegralIdeles K L`: the norm-one ideles with
-  everywhere-integral finite part.
-* `TauCeti.GlobalNumberFields.normOneResidueReduction K L Q`: simultaneous reduction at the places
-  of `Q`.
+* {forward}`TauCeti.GlobalNumberFields.normOneIntegralIdeles` of $`K` and $`L`: the norm-one
+  ideles with everywhere-integral finite part.
+* {forward}`TauCeti.GlobalNumberFields.normOneResidueReduction` of $`K`, $`L` and $`Q`:
+  simultaneous reduction at the places of $`Q`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.normOneResidueReduction_surjective`: surjectivity at a set of places
-  disjoint from its complex conjugate.
-* `TauCeti.GlobalNumberFields.existsUnique_normOneResidueReduction_iff_ker_le`: a character of the
-  integral norm-one ideles is a product of unique residue characters exactly when it kills the
-  kernel of the residue reduction.
+* {forward}`TauCeti.GlobalNumberFields.normOneResidueReduction_surjective`: surjectivity at a set
+  of places disjoint from its complex conjugate.
+* {forward}`TauCeti.GlobalNumberFields.existsUnique_normOneResidueReduction_iff_ker_le`: a
+  character of the integral norm-one ideles is a product of unique residue characters exactly
+  when it kills the kernel of the residue reduction.
 
 ## Provenance
 
-Adapted from `New.integralU1 ∅`, `New.reduceU1` and `New.AutChar.exists_mem_tameChars` in
-[grh-lean’s Hecke character basics at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean)
+Adapted from [New.integralU1][grh-169] at $`\emptyset`, [New.reduceU1][grh-283] and
+[New.AutChar.exists\_mem\_tameChars][grh-637] in
+[grh-lean’s Hecke character basics at 72fead1](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC), following the earlier Tau Ceti port
 TauCetiProject/TauCeti#49684 by sqrt-of-2.
+
+[grh-169]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean#L169
+[grh-283]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean#L283
+[grh-637]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean#L637
 -/
 
 public section
