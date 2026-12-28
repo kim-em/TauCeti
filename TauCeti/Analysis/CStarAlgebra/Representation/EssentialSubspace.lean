@@ -13,29 +13,34 @@ set_option doc.verso true
 /-!
 # Essential subspaces of Hilbert-space representations
 
-Let `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` be a (not necessarily nondegenerate) Hilbert-space representation
-of a possibly nonunital C⋆-algebra `A`. Its _essential subspace_ `π.essentialSubspace` is the
-essential subspace of its range (`NonUnitalStarSubalgebra.essentialSubspace`), equivalently the
-closed linear span of the ranges `Set.range (π a)`. Every operator `π a` maps `H` into
-`π.essentialSubspace` and annihilates its orthogonal complement `π.essentialSubspaceᗮ`, so
-compressing `π` to `π.essentialSubspace` yields a nondegenerate representation
-`π.restrictEssentialSubspace : A →⋆ₙₐ[ℂ] (π.essentialSubspace →L[ℂ] π.essentialSubspace)` whose
-extension by zero via `Submodule.extendByZero` recovers `π`.
+Let $`\pi` be a (not necessarily nondegenerate) Hilbert-space representation of a possibly
+nonunital C⋆-algebra $`A`, i.e. a {name}`NonUnitalStarAlgHom` from $`A` to the bounded operators
+on $`H`. Its _essential subspace_ $`E_\pi` ({forward}`NonUnitalStarAlgHom.essentialSubspace`) is
+the essential subspace of its range ({name}`NonUnitalStarSubalgebra.essentialSubspace`),
+equivalently the closed linear span of the ranges of the operators $`\pi(a)`. Every operator
+$`\pi(a)` maps $`H` into $`E_\pi` and annihilates its orthogonal complement $`E_\pi^\perp`, so
+compressing $`\pi` to $`E_\pi` yields a nondegenerate representation
+{forward}`NonUnitalStarAlgHom.restrictEssentialSubspace` of $`A` on $`E_\pi` whose extension by
+zero via {name}`Submodule.extendByZero` recovers $`\pi`.
 
 ## Main definitions and results
 
-* `NonUnitalStarAlgHom.essentialSubspace`: the essential subspace of `NonUnitalStarAlgHom.range π`
-  (`essentialSubspace_def`), shown equal to the closed span of all ranges `Set.range (π a)` by
-  `essentialSubspace_eq_topologicalClosure_span`, with `mem_orthogonal_essentialSubspace_iff`
-  characterizing its orthogonal complement as the common kernel `⋂ a, ker (π a)` and
-  `isNondegenerate_iff_essentialSubspace_eq_top` relating it to
-  `NonUnitalStarAlgHom.IsNondegenerate`.
-* `NonUnitalStarAlgHom.ext_of_orthogonal_essentialSubspace`: bounded operators agreeing after
-  right multiplication by `π a` and on `π.essentialSubspaceᗮ` are equal on `H`.
-* `NonUnitalStarAlgHom.restrictEssentialSubspace`,
-  `NonUnitalStarAlgHom.range_restrictEssentialSubspace`, and
-  `NonUnitalStarAlgHom.isNondegenerate_restrictEssentialSubspace`: the nondegenerate compression of
-  `π` to its essential subspace, with `extendByZero_restrictEssentialSubspace`.
+* {forward}`NonUnitalStarAlgHom.essentialSubspace`: the essential subspace of the range
+  {name}`NonUnitalStarAlgHom.range` of $`\pi`
+  ({forward}`NonUnitalStarAlgHom.essentialSubspace_def`), shown equal to the closed span of all
+  ranges of the operators $`\pi(a)` by
+  {forward}`NonUnitalStarAlgHom.essentialSubspace_eq_topologicalClosure_span`, with
+  {forward}`NonUnitalStarAlgHom.mem_orthogonal_essentialSubspace_iff` characterizing its
+  orthogonal complement as the common kernel $`\bigcap_a \ker(\pi(a))` and
+  {forward}`NonUnitalStarAlgHom.isNondegenerate_iff_essentialSubspace_eq_top` relating it to
+  {name}`NonUnitalStarAlgHom.IsNondegenerate`.
+* {forward}`NonUnitalStarAlgHom.ext_of_orthogonal_essentialSubspace`: bounded operators agreeing
+  after right multiplication by every $`\pi(a)` and on $`E_\pi^\perp` are equal on $`H`.
+* {forward}`NonUnitalStarAlgHom.restrictEssentialSubspace`,
+  {forward}`NonUnitalStarAlgHom.range_restrictEssentialSubspace`, and
+  {forward}`NonUnitalStarAlgHom.isNondegenerate_restrictEssentialSubspace`: the nondegenerate
+  compression of $`\pi` to its essential subspace, with
+  {forward}`NonUnitalStarAlgHom.extendByZero_restrictEssentialSubspace`.
 
 ## References
 

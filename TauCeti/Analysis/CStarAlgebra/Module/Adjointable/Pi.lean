@@ -15,25 +15,29 @@ set_option doc.verso true
 /-!
 # Coordinate inclusions of finite direct sums of Hilbert C⋆-modules
 
-The finite direct sum of a family `E` of Hilbert C⋆-modules over `A` is Mathlib's
-`C⋆ᵐᵒᵈ(A, Π i, E i)`, with inner product `⟪x, y⟫_A = ∑ i, ⟪x i, y i⟫_A`. The inclusion
-`TauCeti.AdjointableMap.single A E i` of the `i`-th summand, `x ↦ Pi.single i x`, is adjointable,
-and its adjoint is the `i`-th coordinate projection `y ↦ y i`, because
-`⟪Pi.single i x, y⟫_A = ⟪x, y i⟫_A` (`WithCStarModule.inner_single_left`).
+The finite direct sum of a family $`E` of Hilbert C⋆-modules over $`A` is Mathlib's
+{name}`WithCStarModule` type $`\mathrm{C}^\star_{\mathrm{mod}}(A, \prod_i E_i)`, with inner product
+$`\langle x, y\rangle_A = \sum_i \langle x_i, y_i\rangle_A`. The inclusion
+{forward}`TauCeti.AdjointableMap.single` of the $`i`-th summand,
+$`x \mapsto \operatorname{Pi.single}(i, x)`, is adjointable, and its adjoint is the $`i`-th
+coordinate projection $`y \mapsto y_i`, because
+$`\langle \operatorname{Pi.single}(i, x), y\rangle_A = \langle x, y_i\rangle_A`
+({name}`WithCStarModule.inner_single_left`).
 
 The inclusions are isometries with mutually orthogonal ranges, and the range projections
-`single i ∘ (single i)*` sum to the identity. These are the relations exhibiting
-`C⋆ᵐᵒᵈ(A, Π i, E i)` as an orthogonal sum in the C\*-category of Hilbert C⋆-modules; see
-`TauCeti.Analysis.CStarAlgebra.Module.Category.Biproduct`.
+$`\operatorname{single}_i \circ \operatorname{single}_i^*` sum to the identity. These are the
+relations exhibiting $`\mathrm{C}^\star_{\mathrm{mod}}(A, \prod_i E_i)` as an orthogonal sum in the
+C\*-category of Hilbert C⋆-modules; see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Category.Biproduct`.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.single`: the inclusion of a summand as an adjointable map.
-* `TauCeti.AdjointableMap.adjoint_single_apply`: its adjoint is the coordinate projection.
-* `TauCeti.AdjointableMap.adjoint_single_comp_single` and
-  `TauCeti.AdjointableMap.adjoint_single_comp_single_of_ne`: the inclusions are isometries with
-  mutually orthogonal ranges.
-* `TauCeti.AdjointableMap.sum_single_comp_adjoint_single`: the range projections of the
+* {forward}`TauCeti.AdjointableMap.single`: the inclusion of a summand as an adjointable map.
+* {forward}`TauCeti.AdjointableMap.adjoint_single_apply`: its adjoint is the coordinate projection.
+* {forward}`TauCeti.AdjointableMap.adjoint_single_comp_single` and
+  {forward}`TauCeti.AdjointableMap.adjoint_single_comp_single_of_ne`: the inclusions are
+  isometries with mutually orthogonal ranges.
+* {forward}`TauCeti.AdjointableMap.sum_single_comp_adjoint_single`: the range projections of the
   inclusions sum to the identity.
 
 ## References

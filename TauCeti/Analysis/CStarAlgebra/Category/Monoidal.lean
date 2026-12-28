@@ -15,39 +15,44 @@ set_option doc.verso true
 /-!
 # Norms of tensor products in C\*-tensor categories
 
-Let `C` be a C\*-category with a bilinear dagger monoidal structure, that is a C\*-tensor
+Let $`C` be a C\*-category with a bilinear dagger monoidal structure, that is a C\*-tensor
 category. Whiskering by an object is a complex linear dagger functor, so it is automatically
 contractive, and tensor products of arrows satisfy the cross-norm bound
-`‖f ⊗ g‖ ≤ ‖f‖ ‖g‖`. Tensor products of positive endomorphisms are positive.
+$`\|f \otimes g\| \le \|f\| \, \|g\|`. Tensor products of positive endomorphisms are positive.
 
 Suppose every endomorphism of the unit is a scalar, as when the unit is simple. Then whiskering
-by `X` is faithful as soon as some morphism `W ⊗ X ⟶ 𝟙_ C` (respectively `X ⊗ W ⟶ 𝟙_ C`) is
-nonzero: closing up `(W ⊗ X) ◁ f` with such a cap and its adjoint gives `𝟙_ C ◁ f` multiplied by
-a nonzero scalar, by positivity of the C\*-category. In particular whiskering by a nonzero object
-with a right dual is faithful, hence isometric: tensoring an identity of such an object onto a
-morphism keeps its norm. Without a scalar unit this fails: in a multitensor category whose unit
-has two simple summands, whiskering by one summand kills the identity of the other.
+by $`X` is faithful as soon as some morphism $`W \otimes X \to \mathbb{1}_C` (respectively
+$`X \otimes W \to \mathbb{1}_C`) is nonzero: closing up $`(W \otimes X) \triangleleft f` with
+such a cap and its adjoint gives $`\mathbb{1}_C \triangleleft f` multiplied by a nonzero scalar,
+by positivity of the C\*-category. In particular whiskering by a nonzero object with a right dual
+is faithful, hence isometric: tensoring an identity of such an object onto a morphism keeps its
+norm. Without a scalar unit this fails: in a multitensor category whose unit has two simple
+summands, whiskering by one summand kills the identity of the other.
 
-The zigzag equation of an exact pairing gives `‖𝟙 X‖ ≤ ‖η_ X Y‖ ‖ε_ X Y‖`, so the product of the
-norms of the coevaluation and evaluation of a nonzero object is at least `1`. A solution `(R, S)`
-of the conjugate equations is such a pairing with evaluation `dagger R`, so this is the lower
-bound `1` on the products `‖R‖ ‖S‖` whose infimum is the intrinsic dimension of Longo and
-Roberts.
+The zigzag equation of an exact pairing gives
+$`\|\mathrm{id}_X\| \le \|\eta_{X,Y}\| \, \|\varepsilon_{X,Y}\|`, so the product of the norms of
+the coevaluation and evaluation of a nonzero object is at least $`1`. A solution $`(R, S)` of
+the conjugate equations is such a pairing with evaluation $`R^\dagger`, so this is the lower
+bound $`1` on the products $`\|R\| \, \|S\|` whose infimum is the intrinsic dimension of Longo
+and Roberts.
 
 ## Main declarations
 
-* `TauCeti.CStarCategory.norm_whiskerLeft_le`, `TauCeti.CStarCategory.norm_whiskerRight_le`,
-  `TauCeti.CStarCategory.norm_tensorHom_le`: the tensor norm bounds;
-* `CategoryTheory.End.tensorHom_nonneg`: tensor products of positive endomorphisms are positive;
-* `TauCeti.CStarCategory.faithful_tensorLeft_of_ne_zero`,
-  `TauCeti.CStarCategory.faithful_tensorRight_of_ne_zero`: faithfulness of whiskering by an
-  object admitting a nonzero cap, over a scalar unit, and
-  `TauCeti.CStarCategory.faithful_tensorLeft`, `TauCeti.CStarCategory.faithful_tensorRight` for a
-  nonzero object with a right dual;
-* `TauCeti.CStarCategory.norm_whiskerLeft`, `TauCeti.CStarCategory.norm_whiskerRight`:
-  whiskering by a nonzero object with a dual is isometric over a scalar unit;
-* `TauCeti.CStarCategory.one_le_norm_coevaluation_mul_norm_evaluation`: the coevaluation and
-  evaluation of a nonzero object have norms with product at least `1`.
+* {forward}`TauCeti.CStarCategory.norm_whiskerLeft_le`,
+  {forward}`TauCeti.CStarCategory.norm_whiskerRight_le` and
+  {forward}`TauCeti.CStarCategory.norm_tensorHom_le`: the tensor norm bounds;
+* {forward}`CategoryTheory.End.tensorHom_nonneg`: tensor products of positive endomorphisms are
+  positive;
+* {forward}`TauCeti.CStarCategory.faithful_tensorLeft_of_ne_zero` and
+  {forward}`TauCeti.CStarCategory.faithful_tensorRight_of_ne_zero`: faithfulness of whiskering by
+  an object admitting a nonzero cap, over a scalar unit, and
+  {forward}`TauCeti.CStarCategory.faithful_tensorLeft` and
+  {forward}`TauCeti.CStarCategory.faithful_tensorRight` for a nonzero object with a right dual;
+* {forward}`TauCeti.CStarCategory.norm_whiskerLeft` and
+  {forward}`TauCeti.CStarCategory.norm_whiskerRight`: whiskering by a nonzero object with a dual
+  is isometric over a scalar unit;
+* {forward}`TauCeti.CStarCategory.one_le_norm_coevaluation_mul_norm_evaluation`:
+  the coevaluation and evaluation of a nonzero object have norms with product at least $`1`.
 
 ## References
 

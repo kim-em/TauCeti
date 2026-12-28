@@ -15,27 +15,28 @@ set_option doc.verso true
 /-!
 # Direct sums of Hilbert C⋆-modules are orthogonal sums
 
-For a finite family `F` of complete Hilbert C⋆-modules over a C⋆-algebra `A`, the direct sum
-`C⋆ᵐᵒᵈ(A, Π j, F j)`, with inner product `⟪x, y⟫_A = ∑ j, ⟪x j, y j⟫_A`, is an orthogonal sum of
-`F` in the C\*-category `TauCeti.HilbertModuleCat A`. Its bicone
-`TauCeti.HilbertModuleCat.piBicone F` has the coordinate inclusions
-`TauCeti.AdjointableMap.single` as inclusions and their adjoints, the coordinate projections, as
-projections. Since the range projections of the inclusions sum to the identity, this is a limit
+For a finite family $`F` of complete Hilbert C⋆-modules over a C⋆-algebra $`A`, the direct sum
+$`\mathrm{C}^\star_{\mathrm{mod}}(A, \prod_j F_j)`, with inner product
+$`\langle x, y\rangle_A = \sum_j \langle x_j, y_j\rangle_A`, is an orthogonal sum of $`F` in the
+C\*-category {name}`TauCeti.HilbertModuleCat` over $`A`. Its bicone
+{forward}`TauCeti.HilbertModuleCat.piBicone` on $`F` has the coordinate inclusions
+{name}`TauCeti.AdjointableMap.single` as inclusions and their adjoints, the coordinate projections,
+as projections. Since the range projections of the inclusions sum to the identity, this is a limit
 bicone, and it is orthogonal by construction.
 
-Hence `HilbertModuleCat A` has finite orthogonal sums, so it has finite biproducts, and any two
-orthogonal sums of a finite family are unitarily isomorphic
-(`CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom`). Together with
-the zero module as a zero object (`TauCeti.HilbertModuleCat.isZero_of_subsingleton`), this gives
-the finite orthogonal sums of the C\*-category of Hilbert C⋆-modules.
+Hence {name}`TauCeti.HilbertModuleCat` over $`A` has finite orthogonal sums, so it has finite
+biproducts, and any two orthogonal sums of a finite family are unitarily isomorphic
+({name}`CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom`). Together
+with the zero module as a zero object ({name}`TauCeti.HilbertModuleCat.isZero_of_subsingleton`),
+this gives the finite orthogonal sums of the C\*-category of Hilbert C⋆-modules.
 
 ## Main declarations
 
-* `TauCeti.HilbertModuleCat.piBicone`: the bicone on the direct sum of a finite family.
-* `TauCeti.HilbertModuleCat.isBilimitPiBicone`: it is a limit bicone.
-* `TauCeti.HilbertModuleCat.isOrthogonal_piBicone`: it is orthogonal.
-* `TauCeti.HilbertModuleCat.instHasFiniteOrthogonalBiproducts`: Hilbert C⋆-modules over `A`
-  have finite orthogonal sums, and hence finite and binary biproducts.
+* {forward}`TauCeti.HilbertModuleCat.piBicone`: the bicone on the direct sum of a finite family.
+* {forward}`TauCeti.HilbertModuleCat.isBilimitPiBicone`: it is a limit bicone.
+* {forward}`TauCeti.HilbertModuleCat.isOrthogonal_piBicone`: it is orthogonal.
+* {forward}`TauCeti.HilbertModuleCat.instHasFiniteOrthogonalBiproducts`: Hilbert C⋆-modules over
+  $`A` have finite orthogonal sums, and hence finite and binary biproducts.
 
 ## References
 

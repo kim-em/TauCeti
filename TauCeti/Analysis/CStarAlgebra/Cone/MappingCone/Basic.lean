@@ -14,36 +14,50 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 set_option doc.verso true
 
 /-!
-# Mapping cones of `⋆`-homomorphisms of C⋆-algebras
+# Mapping cones of ⋆-homomorphisms of C⋆-algebras
 
-For a `⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B` of non-unital complex C⋆-algebras, the mapping cone
-`TauCeti.CStarMappingCone φ` is the pullback C⋆-algebra
-`C_φ = {(a, f) ∈ A × CStarCone B | φ a = f 1}` of `φ` and the cone quotient map
-`CStarCone.evalOne` (Blackadar, _Operator Algebras_, II.5.5.10). It inherits the coordinates, the
-universal property and the kernel identification of `TauCeti.CStarPullback`.
+For a ℂ-linear non-unital ⋆-homomorphism $`\varphi \colon A \to B` (a {name}`NonUnitalStarAlgHom`)
+of non-unital complex C⋆-algebras, the mapping cone {forward}`TauCeti.CStarMappingCone` of
+$`\varphi` is the pullback C⋆-algebra
+$`C_\varphi = \{(a, f) \in A \times \operatorname{CStarCone}(B) \mid \varphi(a) = f(1)\}` of
+$`\varphi` and the cone quotient map {name}`TauCeti.CStarCone.evalOne` (Blackadar, _Operator
+Algebras_, II.5.5.10). It inherits the coordinates, the universal property and the kernel
+identification of {name}`TauCeti.CStarPullback`.
 
 ## Main declarations
 
-* `TauCeti.CStarMappingCone`: the mapping cone, as `CStarPullback φ CStarCone.evalOne`.
-* `TauCeti.CStarMappingCone.map`, `map_id`, `map_comp`: functoriality for commuting squares.
-* `TauCeti.CStarMappingCone.inr`, `mem_range_inr_iff`, `exact_inr_fstHom`, `equivKerFstHom`: the
-  extension `0 → CStarSuspension B → C_φ → A → 0`, with inclusion `g ↦ (0, g)` and projection
-  `(a, f) ↦ a`, natural in commuting squares (`map_comp_inr`). Surjectivity of the projection and
-  the quotient `C_φ ⧸ ker fstHom ≅ A` are
-  `CStarPullback.fstHom_surjective φ CStarCone.evalOne_surjective` and
-  `CStarPullback.quotientKerFstHomEquiv φ CStarCone.evalOne_surjective` (with `_mk`).
-* `TauCeti.CStarMappingCone.sectionCLM`, `sectionCP`: the isometric completely positive section
-  `a ↦ (a, t ↦ t • φ a)` of the projection, and `sectionCLM_map_mul_eq_iff`: it is multiplicative
-  on a pair `(a, b)` exactly when `φ (a * b) = 0`.
-* `TauCeti.CStarMappingCone.idEquivCone`, `isContractibleCStarAlgebra_id`: `C_id ≅ CStarCone A`
-  is contractible.
-* `TauCeti.CStarMappingCone.zeroEquivProd`, `not_isContractibleCStarAlgebra_zero`,
-  `isEmpty_starHomotopyEquiv_id_zero`: `C_0 ≅ A × CStarSuspension B`, which is not contractible
-  for nontrivial unital `A`, so `C_id` and `C_0` differ already for `A = B = ℂ`.
+* {forward}`TauCeti.CStarMappingCone`: the mapping cone, as {name}`TauCeti.CStarPullback` of
+  $`\varphi` and {name}`TauCeti.CStarCone.evalOne`.
+* {forward}`TauCeti.CStarMappingCone.map`, {forward}`TauCeti.CStarMappingCone.map_id` and
+  {forward}`TauCeti.CStarMappingCone.map_comp`: functoriality for commuting squares.
+* {forward}`TauCeti.CStarMappingCone.inr`, {forward}`TauCeti.CStarMappingCone.mem_range_inr_iff`,
+  {forward}`TauCeti.CStarMappingCone.exact_inr_fstHom` and
+  {forward}`TauCeti.CStarMappingCone.equivKerFstHom`: the extension
+  $`0 \to \operatorname{CStarSuspension}(B) \to C_\varphi \to A \to 0`, with inclusion
+  $`g \mapsto (0, g)` and projection $`(a, f) \mapsto a`, natural in commuting squares
+  ({forward}`TauCeti.CStarMappingCone.map_comp_inr`). Surjectivity of the projection is
+  {name}`TauCeti.CStarPullback.fstHom_surjective` applied to $`\varphi` and
+  {name}`TauCeti.CStarCone.evalOne_surjective`; the ⋆-isomorphism
+  $`C_\varphi / \ker(\operatorname{fstHom}) \cong A` of the quotient by the kernel of
+  {name}`TauCeti.CStarPullback.fstHom` is {name}`TauCeti.CStarPullback.quotientKerFstHomEquiv`
+  applied to $`\varphi` and {name}`TauCeti.CStarCone.evalOne_surjective` (with
+  {name}`TauCeti.CStarPullback.quotientKerFstHomEquiv_mk`).
+* {forward}`TauCeti.CStarMappingCone.sectionCLM` and {forward}`TauCeti.CStarMappingCone.sectionCP`:
+  the isometric completely positive section $`a \mapsto (a, t \mapsto t \cdot \varphi(a))` of the
+  projection, and {forward}`TauCeti.CStarMappingCone.sectionCLM_map_mul_eq_iff`: it is
+  multiplicative on a pair $`(a, b)` exactly when $`\varphi(a b) = 0`.
+* {forward}`TauCeti.CStarMappingCone.idEquivCone` and
+  {forward}`TauCeti.CStarMappingCone.isContractibleCStarAlgebra_id`: $`C_{\mathrm{id}}` is
+  ⋆-isomorphic to $`\operatorname{CStarCone}(A)`, hence contractible.
+* {forward}`TauCeti.CStarMappingCone.zeroEquivProd`,
+  {forward}`TauCeti.CStarMappingCone.not_isContractibleCStarAlgebra_zero` and
+  {forward}`TauCeti.CStarMappingCone.isEmpty_starHomotopyEquiv_id_zero`: $`C_0` is ⋆-isomorphic to
+  $`A \times \operatorname{CStarSuspension}(B)`, which is not contractible for nontrivial unital
+  $`A`, so $`C_{\mathrm{id}}` and $`C_0` differ already for $`A = B = \mathbb{C}`.
 
 The construction follows the mapping cone of the Tau Ceti contributors in
 https://github.com/TauCetiProject/TauCeti/pull/41355 (paths, cones, suspensions, mapping cones and
-homotopies of C⋆-algebras), rebuilt on `TauCeti.CStarPullback`.
+homotopies of C⋆-algebras), rebuilt on {name}`TauCeti.CStarPullback`.
 
 ## References
 

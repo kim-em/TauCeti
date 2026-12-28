@@ -18,40 +18,50 @@ set_option doc.verso true
 /-!
 # Cuntz subequivalence
 
-For positive elements `a, b` of a C⋆-algebra `A`, `a` is *Cuntz subequivalent* to `b`,
-`TauCeti.CuntzLE a b`, if there are `xₙ ∈ A` with `xₙ⋆ b xₙ → a` in norm (Rørdam, §4.1). The
-relation lives on the positive-element subtype `{a : A // 0 ≤ a}`; we define it as membership of
-`a` in the closure of `{x⋆ b x : x ∈ A}` and prove the sequential form
-(`TauCeti.cuntzLE_iff_exists_tendsto`). Below, `a ≼ b` is informal shorthand for `CuntzLE a b`;
-no Lean notation is defined, since the relation is not the order on positive elements. Mutual
-subequivalence is `AntisymmRel CuntzLE`.
+For positive elements $`a, b` of a C⋆-algebra $`A`, $`a` is _Cuntz subequivalent_ to $`b`,
+{forward}`TauCeti.CuntzLE` of $`a` and $`b`, if there are $`x_n \in A` with
+$`x_n^* b x_n \to a` in norm (Rørdam, §4.1). The relation lives on the positive-element subtype
+$`\{a \in A \mid 0 \le a\}`; we define it as membership of $`a` in the closure of
+$`\{x^* b x : x \in A\}` and prove the sequential form
+({forward}`TauCeti.cuntzLE_iff_exists_tendsto`). Below, $`a \preceq b` is informal shorthand for
+{forward}`TauCeti.CuntzLE` of $`a` and $`b`; no Lean notation is defined, since the relation is
+not the order on positive elements. Mutual subequivalence is {name}`AntisymmRel` of
+{forward}`TauCeti.CuntzLE`.
 
-* It is a preorder (`TauCeti.CuntzLE.refl`, `TauCeti.CuntzLE.trans`): reflexivity uses the
-  compressions `e a e → a` along an increasing approximate unit, and transitivity holds because
-  `x⋆ (y⋆ c y) x = (yx)⋆ c (yx)`, so `{x⋆ b x}` lies in the closure of `{y⋆ c y}` once `b` does.
-* Star homomorphisms preserve it (`TauCeti.CuntzLE.map`).
-* Only `0` is subequivalent to `0` (`TauCeti.cuntzLE_zero_right_iff`).
-* For fixed `b`, the set of `a` with `a ≼ b` is closed (`TauCeti.isClosed_setOf_cuntzLE`,
-  `TauCeti.cuntzLE_of_forall_exists_norm_sub_lt`).
-* `cfcₙ f b ≼ b` for every `f` with `f 0 = 0` that is continuous and nonnegative on the
-  quasispectrum of `b` (`TauCeti.cuntzLE_cfcₙ`): when `f` vanishes near `0`, `cfcₙ f b = x⋆ b x`
-  for `x = cfcₙ (fun t ↦ √(f t / t)) b`, and every such `f` is a uniform limit of functions
-  vanishing near `0`. In particular the cutdowns `(a - ε)₊ = cfcₙ (fun t ↦ max (t - ε) 0) a`
-  satisfy `(a - ε)₊ ≼ a` (`TauCeti.cuntzLE_cfcₙ_max_sub_zero`).
-* Nonnegative multiples satisfy `c • a ≼ a` (`TauCeti.cuntzLE_smul`).
-* `a` and `a²` are mutually subequivalent (`TauCeti.antisymmRel_cuntzLE_mul_self`), and so are
-  `x⋆ x` and `x x⋆` (`TauCeti.antisymmRel_cuntzLE_star_mul_self_mul_star_self`), since
-  `x⋆ x ≼ (x⋆ x)² = x⋆ (x x⋆) x ≼ x x⋆`.
-* The order implies subequivalence: `a ≤ b` gives `a ≼ b` (`TauCeti.CuntzLE.of_le`).
-* Perturbation: `‖a - b‖ < ε` gives `(a - ε)₊ ≼ b`
-  (`TauCeti.cuntzLE_cfcₙ_max_sub_zero_of_norm_sub_lt`).
-* Hence `a ≼ b` holds iff `(a - ε)₊ ≼ b` for every `ε > 0`
-  (`TauCeti.cuntzLE_iff_forall_cfcₙ_max_sub_zero`), iff for every `ε > 0` some `δ > 0` has
-  `(a - ε)₊ ≼ (b - δ)₊` (`TauCeti.cuntzLE_iff_forall_exists_cfcₙ_max_sub_zero`).
+* It is a preorder ({forward}`TauCeti.CuntzLE.refl`, {forward}`TauCeti.CuntzLE.trans`):
+  reflexivity uses the compressions $`e a e \to a` along an increasing approximate unit, and
+  transitivity holds because $`x^* (y^* c y) x = (yx)^* c (yx)`, so $`\{x^* b x\}` lies in the
+  closure of $`\{y^* c y\}` once $`b` does.
+* Star homomorphisms preserve it ({forward}`TauCeti.CuntzLE.map`).
+* Only $`0` is subequivalent to $`0` ({forward}`TauCeti.cuntzLE_zero_right_iff`).
+* For fixed $`b`, the set of $`a` with $`a \preceq b` is closed
+  ({forward}`TauCeti.isClosed_setOf_cuntzLE`,
+  {forward}`TauCeti.cuntzLE_of_forall_exists_norm_sub_lt`).
+* $`\operatorname{cfc}_n(f, b) \preceq b` for every $`f` with $`f(0) = 0` that is continuous and
+  nonnegative on the quasispectrum of $`b` ({forward}`TauCeti.cuntzLE_cfcₙ`): when $`f` vanishes
+  near $`0`, $`\operatorname{cfc}_n(f, b) = x^* b x` for
+  $`x = \operatorname{cfc}_n(t \mapsto \sqrt{f(t) / t}, b)`, and every such $`f` is a uniform
+  limit of functions vanishing near $`0`. In particular the cutdowns
+  $`(a - \varepsilon)_+ = \operatorname{cfc}_n(t \mapsto \max(t - \varepsilon, 0), a)` satisfy
+  $`(a - \varepsilon)_+ \preceq a` ({forward}`TauCeti.cuntzLE_cfcₙ_max_sub_zero`).
+* Nonnegative multiples satisfy $`c \cdot a \preceq a` ({forward}`TauCeti.cuntzLE_smul`).
+* $`a` and $`a^2` are mutually subequivalent ({forward}`TauCeti.antisymmRel_cuntzLE_mul_self`),
+  and so are $`x^* x` and $`x x^*`
+  ({forward}`TauCeti.antisymmRel_cuntzLE_star_mul_self_mul_star_self`), since
+  $`x^* x \preceq (x^* x)^2 = x^* (x x^*) x \preceq x x^*`.
+* The order implies subequivalence: $`a \le b` gives $`a \preceq b`
+  ({forward}`TauCeti.CuntzLE.of_le`).
+* Perturbation: $`\|a - b\| < \varepsilon` gives $`(a - \varepsilon)_+ \preceq b`
+  ({forward}`TauCeti.cuntzLE_cfcₙ_max_sub_zero_of_norm_sub_lt`).
+* Hence $`a \preceq b` holds iff $`(a - \varepsilon)_+ \preceq b` for every $`\varepsilon > 0`
+  ({forward}`TauCeti.cuntzLE_iff_forall_cfcₙ_max_sub_zero`), iff for every $`\varepsilon > 0`
+  some $`\delta > 0` has $`(a - \varepsilon)_+ \preceq (b - \delta)_+`
+  ({forward}`TauCeti.cuntzLE_iff_forall_exists_cfcₙ_max_sub_zero`).
 
-In `ℂ`, `a ≼ b` holds exactly when `b ≠ 0` or `a = 0` (`TauCeti.cuntzLE_complex_iff`), so all
-nonzero positive scalars are mutually subequivalent (`TauCeti.antisymmRel_cuntzLE_complex`); for
-instance `1` and `2` are mutually subequivalent (`TauCeti.antisymmRel_cuntzLE_one_two`).
+In {lean}`ℂ`, $`a \preceq b` holds exactly when $`b \ne 0` or $`a = 0`
+({forward}`TauCeti.cuntzLE_complex_iff`), so all nonzero positive scalars are mutually
+subequivalent ({forward}`TauCeti.antisymmRel_cuntzLE_complex`); for instance $`1` and $`2` are
+mutually subequivalent ({forward}`TauCeti.antisymmRel_cuntzLE_one_two`).
 
 ## References
 

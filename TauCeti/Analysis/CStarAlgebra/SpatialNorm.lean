@@ -19,76 +19,97 @@ set_option doc.verso true
 /-!
 # The spatial C\*-norm on an algebraic tensor product of operator algebras
 
-Let `E` and `F` be Hilbert spaces over `𝕜 = ℝ` or `ℂ`, with completed Hilbert tensor product
-`E ⊗₂ F = Completion (E ⊗[𝕜] F)`. A bounded operator `a` on `E` and a bounded operator `b` on `F`
-give the bounded operator `a ⊗ b = TensorProduct.mapLCompletion a b` on `E ⊗₂ F`. For concrete
-operator algebras `A ⊆ B(E)` and `B ⊆ B(F)` (non-unital star subalgebras), these operators form
-the star homomorphism `A ⊗[𝕜] B → B(E ⊗₂ F)`, `a ⊗ b ↦ a ⊗ b`
-(`NonUnitalStarSubalgebra.spatialTensorHom A B`): it is the product of the amplifications `a ⊗ 1`
-and `1 ⊗ b`, which commute. More generally, star homomorphisms `π : A → B(E)` and `ρ : B → B(F)`
-from arbitrary star algebras give the star homomorphism `a ⊗ b ↦ π a ⊗ ρ b`
-(`NonUnitalStarAlgHom.spatialTensorHom π ρ`); the concrete version is the one for the inclusions.
+Let $`E` and $`F` be Hilbert spaces over $`\Bbbk = \mathbb{R}` or $`\mathbb{C}`, with completed
+Hilbert tensor product $`E \otimes_2 F = \operatorname{Completion}(E \otimes_{\Bbbk} F)`. A bounded
+operator $`a` on $`E` and a bounded operator $`b` on $`F` give the bounded operator
+$`a \otimes b` on $`E \otimes_2 F`, namely {name}`TensorProduct.mapLCompletion` applied to $`a`
+and $`b`. For concrete operator algebras $`A \subseteq \mathcal{B}(E)` and
+$`B \subseteq \mathcal{B}(F)` (non-unital star subalgebras), these operators form the star
+homomorphism $`A \otimes_{\Bbbk} B \to \mathcal{B}(E \otimes_2 F)`,
+$`a \otimes b \mapsto a \otimes b` ({forward}`NonUnitalStarSubalgebra.spatialTensorHom` of $`A`
+and $`B`): it is the product of the amplifications $`a \otimes 1` and $`1 \otimes b`, which
+commute. More generally, star homomorphisms
+$`\pi : A \to \mathcal{B}(E)` and $`\rho : B \to \mathcal{B}(F)` from arbitrary star algebras give
+the star homomorphism $`a \otimes b \mapsto \pi(a) \otimes \rho(b)`
+({forward}`NonUnitalStarAlgHom.spatialTensorHom` of $`\pi` and $`\rho`); the concrete version is
+the one for the inclusions.
 
-These homomorphisms are *injective* for injective `π` and `ρ`
-(`NonUnitalStarAlgHom.spatialTensorHom_injective`), in particular for concrete operator algebras
-(`NonUnitalStarSubalgebra.spatialTensorHom_injective`). Already the linear map
-`B(E, E') ⊗[𝕜] B(F, F') → B(E ⊗₂ F, E' ⊗₂ F')` is injective
-(`TauCeti.spatialTensorLinearMap_injective`): write `x = Σᵢ aᵢ ⊗ cᵢ` along a basis `(cᵢ)` of
-`B(F, F')`; testing `x` on vectors `ξ ⊗ η` against `ξ' ⊗ η'` gives
-`⟪η', (Σᵢ ⟪ξ', aᵢ ξ⟫ cᵢ) η⟫ = 0`, so every `⟪ξ', aᵢ ξ⟫` vanishes and so does every `aᵢ`. The
-map `A ⊗[𝕜] B → B(E) ⊗[𝕜] B(F)`, `a ⊗ b ↦ π a ⊗ ρ b`, is injective because vector spaces are
-flat.
+These homomorphisms are *injective* for injective $`\pi` and $`\rho`
+({forward}`NonUnitalStarAlgHom.spatialTensorHom_injective`), in particular for concrete operator
+algebras ({forward}`NonUnitalStarSubalgebra.spatialTensorHom_injective`). Already the linear map
+$`\mathcal{B}(E, E') \otimes_{\Bbbk} \mathcal{B}(F, F') \to \mathcal{B}(E \otimes_2 F, E' \otimes_2 F')`
+is injective ({forward}`TauCeti.spatialTensorLinearMap_injective`): write
+$`x = \sum_i a_i \otimes c_i` along a basis $`(c_i)` of $`\mathcal{B}(F, F')`; testing $`x` on
+vectors $`\xi \otimes \eta` against $`\xi' \otimes \eta'` gives
+$`\langle \eta', (\sum_i \langle \xi', a_i \xi \rangle c_i) \eta \rangle = 0`, so every
+$`\langle \xi', a_i \xi \rangle` vanishes and so does every $`a_i`. The map
+$`A \otimes_{\Bbbk} B \to \mathcal{B}(E) \otimes_{\Bbbk} \mathcal{B}(F)`,
+$`a \otimes b \mapsto \pi(a) \otimes \rho(b)`, is injective because vector spaces are flat.
 
-So `‖x‖_min = ‖(spatialTensorHom A B) x‖` is a norm on `A ⊗[𝕜] B`
-(`NonUnitalStarSubalgebra.spatialNorm`), the *spatial* C*-norm relative to the given
-representations `A ⊆ B(E)` and `B ⊆ B(F)`: it is submultiplicative, satisfies the C*-identity
-`‖x⋆ x‖_min = ‖x‖_min ^ 2`, and `‖a ⊗ b‖_min = ‖a‖ ‖b‖`. The *spatial tensor product*
-`A ⊗_min B` (`NonUnitalStarSubalgebra.minTensor A B`) is the norm closure of the image, a closed
-star subalgebra of `B(E ⊗₂ F)`.
+So $`\|x\|_{\min} = \|\operatorname{spatialTensorHom}(A, B)(x)\|` is a norm on
+$`A \otimes_{\Bbbk} B` ({forward}`NonUnitalStarSubalgebra.spatialNorm`), the *spatial* C*-norm
+relative to the given representations $`A \subseteq \mathcal{B}(E)` and
+$`B \subseteq \mathcal{B}(F)`: it is submultiplicative, satisfies the C*-identity
+$`\|x^\star x\|_{\min} = \|x\|_{\min}^2`, and $`\|a \otimes b\|_{\min} = \|a\| \|b\|`. The
+*spatial tensor product* $`A \otimes_{\min} B` ({forward}`NonUnitalStarSubalgebra.minTensor` of
+$`A` and $`B`) is the norm closure of the image, a closed star subalgebra of
+$`\mathcal{B}(E \otimes_2 F)`.
 
-For inclusions `A₀ ≤ A` and `B₀ ≤ B` of concrete operator algebras on the same spaces, the
-induced star homomorphism `A₀ ⊗[𝕜] B₀ → A ⊗[𝕜] B` (`NonUnitalStarSubalgebra.tensorInclusion`)
-is injective and isometric for the spatial norms
-(`NonUnitalStarSubalgebra.spatialNorm_tensorInclusion`), and `A₀ ⊗_min B₀ ⊆ A ⊗_min B`
-(`NonUnitalStarSubalgebra.minTensor_mono`): the spatial tensor homomorphism of `A` and `B` extends
-that of `A₀` and `B₀`.
+For inclusions $`A_0 \le A` and $`B_0 \le B` of concrete operator algebras on the same spaces, the
+induced star homomorphism $`A_0 \otimes_{\Bbbk} B_0 \to A \otimes_{\Bbbk} B`
+({forward}`NonUnitalStarSubalgebra.tensorInclusion`) is injective and isometric for the spatial
+norms ({forward}`NonUnitalStarSubalgebra.spatialNorm_tensorInclusion`), and
+$`A_0 \otimes_{\min} B_0 \subseteq A \otimes_{\min} B`
+({forward}`NonUnitalStarSubalgebra.minTensor_mono`): the spatial tensor homomorphism of $`A` and
+$`B` extends that of $`A_0` and $`B_0`.
 
 Both are defined from the chosen concrete representations. This file does not prove that they are
 independent of the representations (Takesaki I, Theorem IV.4.9), nor that the spatial norm is the
-smallest C\*-norm on `A ⊗[𝕜] B`; the subscript `min` is only the conventional name.
+smallest C\*-norm on $`A \otimes_{\Bbbk} B`; the subscript $`\min` is only the conventional name.
 
 ## Main declarations
 
-* `TauCeti.spatialTensorLinearMap`: the linear map `B(E, E') ⊗[𝕜] B(F, F') → B(E ⊗₂ F, E' ⊗₂ F')`,
-  with its matrix coefficients `TauCeti.inner_spatialTensorLinearMap`, its right slices
-  `TauCeti.sliceRight_spatialTensorLinearMap` (and
-  `TauCeti.sliceRight_spatialTensorLinearMap_rTensor` for `(π ⊗ 1)(y)`),
-  `TauCeti.spatialTensorLinearMap_injective`, and its invariance under the flip
-  `E ⊗₂ F ≃ F ⊗₂ E` (`TauCeti.spatialTensorLinearMap_comm_apply`,
-  `TauCeti.norm_spatialTensorLinearMap_comm`).
-* `NonUnitalStarAlgHom.spatialTensorHom π ρ`: the star homomorphism `A ⊗[𝕜] B → B(E ⊗₂ F)` of
-  representations, with `NonUnitalStarAlgHom.spatialTensorHom_tmul` and
-  `NonUnitalStarAlgHom.spatialTensorHom_injective`.
-* `NonUnitalStarSubalgebra.spatialTensorHom A B`: the star homomorphism `A ⊗[𝕜] B → B(E ⊗₂ F)`,
-  with `NonUnitalStarSubalgebra.spatialTensorHom_tmul` and
-  `NonUnitalStarSubalgebra.spatialTensorHom_injective`.
-* `NonUnitalStarSubalgebra.spatialNorm A B`: the spatial norm, with
-  `NonUnitalStarSubalgebra.spatialNorm_eq_zero_iff`, `NonUnitalStarSubalgebra.spatialNorm_add_le`,
-  `NonUnitalStarSubalgebra.spatialNorm_smul`, `NonUnitalStarSubalgebra.spatialNorm_star`,
-  `NonUnitalStarSubalgebra.spatialNorm_mul_le`,
-  `NonUnitalStarSubalgebra.spatialNorm_star_mul_self`,
-  `NonUnitalStarSubalgebra.spatialNorm_tmul` and the flip invariance
-  `NonUnitalStarSubalgebra.spatialNorm_comm`.
-* `NonUnitalStarSubalgebra.minTensor A B`: the spatial tensor product `A ⊗_min B`, with
-  `NonUnitalStarSubalgebra.mem_minTensor_iff`, `NonUnitalStarSubalgebra.isClosed_minTensor`,
-  `NonUnitalStarSubalgebra.minTensor_le` and `NonUnitalStarSubalgebra.mapLCompletion_mem_minTensor`.
-* `NonUnitalStarSubalgebra.toMinTensor A B`: the star homomorphism `A ⊗[𝕜] B → A ⊗_min B`, with
-  `NonUnitalStarSubalgebra.norm_toMinTensor` and `NonUnitalStarSubalgebra.denseRange_toMinTensor`;
-  continuous maps out of `A ⊗_min B` are determined on the algebraic tensor product
-  (`NonUnitalStarSubalgebra.minTensor_funext`), and continuous linear maps on pure tensors
-  `a ⊗ₜ b` (`NonUnitalStarSubalgebra.minTensor_continuousLinearMap_ext`).
-* `NonUnitalStarSubalgebra.tensorInclusion`, `NonUnitalStarSubalgebra.spatialNorm_tensorInclusion`,
-  `NonUnitalStarSubalgebra.minTensor_mono`: functoriality for inclusions.
+* {forward}`TauCeti.spatialTensorLinearMap`: the linear map
+  $`\mathcal{B}(E, E') \otimes_{\Bbbk} \mathcal{B}(F, F') \to \mathcal{B}(E \otimes_2 F, E' \otimes_2 F')`,
+  with its matrix coefficients {forward}`TauCeti.inner_spatialTensorLinearMap`, its right slices
+  {forward}`TauCeti.sliceRight_spatialTensorLinearMap` (and
+  {forward}`TauCeti.sliceRight_spatialTensorLinearMap_rTensor` for $`(\pi \otimes 1)(y)`),
+  {forward}`TauCeti.spatialTensorLinearMap_injective`, and its invariance under the flip
+  $`E \otimes_2 F \simeq F \otimes_2 E` ({forward}`TauCeti.spatialTensorLinearMap_comm_apply`,
+  {forward}`TauCeti.norm_spatialTensorLinearMap_comm`).
+* {forward}`NonUnitalStarAlgHom.spatialTensorHom` of $`\pi` and $`\rho`: the star homomorphism
+  $`A \otimes_{\Bbbk} B \to \mathcal{B}(E \otimes_2 F)` of representations, with
+  {forward}`NonUnitalStarAlgHom.spatialTensorHom_tmul` and
+  {forward}`NonUnitalStarAlgHom.spatialTensorHom_injective`.
+* {forward}`NonUnitalStarSubalgebra.spatialTensorHom` of $`A` and $`B`: the star homomorphism
+  $`A \otimes_{\Bbbk} B \to \mathcal{B}(E \otimes_2 F)`, with
+  {forward}`NonUnitalStarSubalgebra.spatialTensorHom_tmul` and
+  {forward}`NonUnitalStarSubalgebra.spatialTensorHom_injective`.
+* {forward}`NonUnitalStarSubalgebra.spatialNorm` of $`A` and $`B`: the spatial norm, with
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_eq_zero_iff`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_add_le`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_smul`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_star`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_mul_le`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_star_mul_self`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_tmul` and the flip invariance
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_comm`.
+* {forward}`NonUnitalStarSubalgebra.minTensor` of $`A` and $`B`: the spatial tensor product
+  $`A \otimes_{\min} B`, with {forward}`NonUnitalStarSubalgebra.mem_minTensor_iff`,
+  {forward}`NonUnitalStarSubalgebra.isClosed_minTensor`,
+  {forward}`NonUnitalStarSubalgebra.minTensor_le` and
+  {forward}`NonUnitalStarSubalgebra.mapLCompletion_mem_minTensor`.
+* {forward}`NonUnitalStarSubalgebra.toMinTensor` of $`A` and $`B`: the star homomorphism
+  $`A \otimes_{\Bbbk} B \to A \otimes_{\min} B`, with
+  {forward}`NonUnitalStarSubalgebra.norm_toMinTensor` and
+  {forward}`NonUnitalStarSubalgebra.denseRange_toMinTensor`; continuous maps out of
+  $`A \otimes_{\min} B` are determined on the algebraic tensor product
+  ({forward}`NonUnitalStarSubalgebra.minTensor_funext`), and continuous linear maps on pure
+  tensors $`a \otimes b`
+  ({forward}`NonUnitalStarSubalgebra.minTensor_continuousLinearMap_ext`).
+* {forward}`NonUnitalStarSubalgebra.tensorInclusion`,
+  {forward}`NonUnitalStarSubalgebra.spatialNorm_tensorInclusion`,
+  {forward}`NonUnitalStarSubalgebra.minTensor_mono`: functoriality for inclusions.
 
 ## References
 

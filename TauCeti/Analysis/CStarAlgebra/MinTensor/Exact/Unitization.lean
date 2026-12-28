@@ -13,34 +13,41 @@ set_option doc.verso true
 /-!
 # Exactness and the unitization
 
-A C⋆-algebra `A` is exact (`TauCeti.CStarAlgebra.IsExact`) if and only if its unitization
-`Unitization ℂ A` is (`TauCeti.CStarAlgebra.isExact_unitization_iff`).
+A C⋆-algebra $`A` is exact ({name}`TauCeti.CStarAlgebra.IsExact`) if and only if its unitization
+$`A^+` over $`\mathbb{C}` ({name}`Unitization`) is
+({forward}`TauCeti.CStarAlgebra.isExact_unitization_iff`).
 
-Both directions rest on the split extension `0 → A → A⁺ → ℂ → 0`. Write `ι : A → A⁺` for the
-inclusion and `e = Unitization.starMap 0 : A⁺ → A⁺`, `(r, a) ↦ (r, 0)`, for the idempotent star
-homomorphism through `ℂ`. For every C⋆-algebra `B` and every `x ∈ A⁺ ⊗min B`, the element
-`x - (e ⊗ 1) x` lies in the image of `A ⊗min B`
-(`TauCeti.MinTensorProduct.sub_map_starMap_zero_mem_range`): on elementary tensors
-`a ⊗ b - e(a) ⊗ b = ι(a.snd) ⊗ b`, and the image of `A ⊗min B` is closed. So the kernel of
-`e ⊗ 1` is the image of `A ⊗min B`
-(`TauCeti.MinTensorProduct.map_starMap_zero_eq_zero_iff_mem_range`), and `A⁺ ⊗min B` is the sum
-of this image and the image of `ℂ ⊗min B`.
+Both directions rest on the split extension $`0 \to A \to A^+ \to \mathbb{C} \to 0`. Write
+$`\iota : A \to A^+` for the inclusion and $`e : A^+ \to A^+`, the map
+{name}`Unitization.starMap` applied to $`0`, $`(r, a) \mapsto (r, 0)`, for the idempotent star
+homomorphism through $`\mathbb{C}`. For every C⋆-algebra $`B` and every
+$`x \in A^+ \otimes\min B`, the element $`x - (e \otimes 1) x` lies in the image of
+$`A \otimes\min B`
+({forward}`TauCeti.MinTensorProduct.sub_map_starMap_zero_mem_range`): on elementary tensors
+$`a \otimes b - e(a) \otimes b = \iota(a_2) \otimes b`, where $`a_2` is the $`A`-component of
+$`a`, and the image of $`A \otimes\min B` is closed. So the kernel of $`e \otimes 1` is the image
+of $`A \otimes\min B`
+({forward}`TauCeti.MinTensorProduct.map_starMap_zero_eq_zero_iff_mem_range`), and
+$`A^+ \otimes\min B` is the sum of this image and the image of $`\mathbb{C} \otimes\min B`.
 
-* If `A⁺` is exact, an element of the kernel of `A ⊗min B → A ⊗min (B/J)` comes from some
-  `v ∈ A⁺ ⊗min J`, and `(e ⊗ 1) v = 0` because `e ∘ ι = 0`, so `v` comes from `A ⊗min J`.
-* If `A` is exact, an element `x` of the kernel of `A⁺ ⊗min B → A⁺ ⊗min (B/J)` splits as
-  `x - (e ⊗ 1) x`, handled by exactness of `A`, plus `(e ⊗ 1) x`, which factors through
-  `ℂ ⊗min B` and is handled by exactness of `ℂ` (`TauCeti.CStarAlgebra.IsNuclear.isExact`).
+* If $`A^+` is exact, an element of the kernel of $`A \otimes\min B \to A \otimes\min (B/J)` comes
+  from some $`v \in A^+ \otimes\min J`, and $`(e \otimes 1) v = 0` because $`e \circ \iota = 0`,
+  so $`v` comes from $`A \otimes\min J`.
+* If $`A` is exact, an element $`x` of the kernel of
+  $`A^+ \otimes\min B \to A^+ \otimes\min (B/J)` splits as $`x - (e \otimes 1) x`, handled by
+  exactness of $`A`, plus $`(e \otimes 1) x`, which factors through $`\mathbb{C} \otimes\min B`
+  and is handled by exactness of $`\mathbb{C}` ({name}`TauCeti.CStarAlgebra.IsNuclear.isExact`).
 
 ## Main statements
 
-* `TauCeti.MinTensorProduct.sub_map_starMap_zero_mem_range`: `x - (e ⊗ 1) x` comes from
-  `A ⊗min B`.
-* `TauCeti.MinTensorProduct.map_starMap_zero_eq_zero_iff_mem_range`: the kernel of `e ⊗ 1` is
-  the image of `A ⊗min B`.
-* `TauCeti.CStarAlgebra.IsExact.unitization`: `A⁺` is exact when `A` is (an instance).
-* `TauCeti.CStarAlgebra.IsExact.of_unitization`: `A` is exact when `A⁺` is.
-* `TauCeti.CStarAlgebra.isExact_unitization_iff`: `A⁺` is exact iff `A` is.
+* {forward}`TauCeti.MinTensorProduct.sub_map_starMap_zero_mem_range`: $`x - (e \otimes 1) x`
+  comes from $`A \otimes\min B`.
+* {forward}`TauCeti.MinTensorProduct.map_starMap_zero_eq_zero_iff_mem_range`: the kernel of
+  $`e \otimes 1` is the image of $`A \otimes\min B`.
+* {forward}`TauCeti.CStarAlgebra.IsExact.unitization`: $`A^+` is exact when $`A` is (an
+  instance).
+* {forward}`TauCeti.CStarAlgebra.IsExact.of_unitization`: $`A` is exact when $`A^+` is.
+* {forward}`TauCeti.CStarAlgebra.isExact_unitization_iff`: $`A^+` is exact iff $`A` is.
 -/
 
 public section

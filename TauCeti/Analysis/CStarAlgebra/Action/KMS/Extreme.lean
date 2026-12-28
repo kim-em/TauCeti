@@ -23,25 +23,29 @@ set_option doc.verso true
 /-!
 # Extreme KMS states and factor states
 
-Let `α` be a point-norm continuous real action on a unital C⋆-algebra `A`, let `β : ℝ`, and let
-`ω` be a β-KMS state of `α` with GNS representation `π_ω` and GNS von Neumann algebra
-`M = ω.toPositiveLinearMap.gnsVonNeumannAlgebra`, whose centre is `Z = M ⊓ M.commutant`.
+Let $`\alpha` be a point-norm continuous real action on a unital C⋆-algebra $`A`, let
+$`\beta \in \mathbb{R}`, and let $`\omega` be a β-KMS state of $`\alpha` with GNS representation
+$`\pi_\omega` and GNS von Neumann algebra $`M`
+({name}`PositiveLinearMap.gnsVonNeumannAlgebra` of $`\omega`), whose centre is $`Z = M \sqcap M'`,
+the infimum of $`M` and its {name}`VonNeumannAlgebra.commutant`.
 
-This file proves Bratteli–Robinson's characterization of the extreme points of `α.kmsStates β` in
-the weak-\* dual: `ω` is extreme if and only if `M` is a factor (`M.IsFactor`), i.e., `1 ≠ 0` and
-`Z = ℂ · 1` (for every `β : ℝ`, including `β = 0`). Central operators produce KMS vector
-functionals via the separating KMS identity on `M`; conversely, Tomita commutation
-(`TomitaCommutation`) forces the GNS Radon–Nikodym operator of any dominated β-KMS functional to lie
-in `Z`.
+This file proves Bratteli–Robinson's characterization of the extreme points of the set
+{name}`TauCeti.CStarAction.kmsStates` of β-KMS states of $`\alpha` in the weak-\* dual: $`\omega` is
+extreme if and only if $`M` is a factor ({name}`VonNeumannAlgebra.IsFactor`), i.e., $`1 \neq 0`
+and $`Z = \mathbb{C} \cdot 1` (for every $`\beta \in \mathbb{R}`, including $`\beta = 0`). Central
+operators produce KMS vector functionals via the separating KMS identity on $`M`; conversely,
+Tomita commutation ({module}`TauCeti.Analysis.CStarAlgebra.Action.KMS.TomitaCommutation`) forces
+the GNS Radon–Nikodym operator of any dominated β-KMS functional to lie in $`Z`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.IsKMSState.gnsVectorFunctional_mul_entireExtension_mul_I`: vector functionals
-  of central operators satisfy the analytic β-KMS identity.
-* `TauCeti.CStarAction.IsKMSState.gnsRadonNikodym_mem_inf_commutant`: the GNS Radon–Nikodym
-  operator of a dominated β-KMS functional lies in `M ⊓ M.commutant`.
-* `TauCeti.CStarAction.mem_extremePoints_kmsStates_iff`: a β-KMS state is an extreme point of
-  `α.kmsStates β` if and only if its GNS von Neumann algebra `M` is a factor.
+* {forward}`TauCeti.CStarAction.IsKMSState.gnsVectorFunctional_mul_entireExtension_mul_I`: vector
+  functionals of central operators satisfy the analytic β-KMS identity.
+* {forward}`TauCeti.CStarAction.IsKMSState.gnsRadonNikodym_mem_inf_commutant`: the GNS
+  Radon–Nikodym operator of a dominated β-KMS functional lies in $`M \sqcap M'`.
+* {forward}`TauCeti.CStarAction.mem_extremePoints_kmsStates_iff`: a β-KMS state is an extreme
+  point of {name}`TauCeti.CStarAction.kmsStates` if and only if its GNS von Neumann algebra $`M`
+  is a factor.
 
 ## References
 
@@ -373,9 +377,9 @@ private theorem mem_extremePoints_kmsStates_of_isFactor (hω : α.IsKMSState β 
   exact mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr hs.ne') (by rw [hval a, hcs])
 
 /-- *Extreme KMS states are factor states (Bratteli–Robinson 2, Theorem 5.3.30).* For a unital
-C⋆-dynamical system `(A, α)` and any real `β` (including `β = 0`), a β-KMS state `ω` is an
-extreme point of `α.kmsStates β` in the weak-\* dual if and only if its GNS von Neumann algebra
-`ω.toPositiveLinearMap.gnsVonNeumannAlgebra` is a factor. -/
+C⋆-dynamical system {lean}`(A, α)` and any real {lean}`β` (including {lean}`β = 0`), a β-KMS
+state {lean}`ω` is an extreme point of {lean}`α.kmsStates β` in the weak-\* dual if and only if
+its GNS von Neumann algebra {lean}`ω.toPositiveLinearMap.gnsVonNeumannAlgebra` is a factor. -/
 theorem mem_extremePoints_kmsStates_iff (α : CStarAction (Multiplicative ℝ) A) (β : ℝ)
     (ω : A →P[ℂ] ℂ) (hω : α.IsKMSState β ω) :
     StrongDual.toWeakDual (ω : A →L[ℂ] ℂ) ∈ Set.extremePoints ℝ (α.kmsStates β) ↔

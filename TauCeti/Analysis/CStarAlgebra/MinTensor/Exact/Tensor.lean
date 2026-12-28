@@ -13,34 +13,40 @@ set_option doc.verso true
 /-!
 # Exactness passes to minimal tensor products
 
-If `A` and `B` are exact C\*-algebras, so is `A ⊗min B`. Let `J` be a closed ideal of `D`.
-Through the associator
-`(A ⊗min B) ⊗min D ≃ A ⊗min (B ⊗min D)` (`TauCeti.MinTensorProduct.assoc`, natural by
-`TauCeti.MinTensorProduct.assoc_map`), the sequence for `A ⊗min B` becomes
+If $`A` and $`B` are exact C\*-algebras, so is $`A \otimes_{\min} B`. Let $`J` be a closed ideal
+of $`D`. Through the associator
+$`(A \otimes_{\min} B) \otimes_{\min} D \simeq A \otimes_{\min} (B \otimes_{\min} D)`
+({name}`TauCeti.MinTensorProduct.assoc`, natural by
+{name}`TauCeti.MinTensorProduct.assoc_map`), the sequence for $`A \otimes_{\min} B` becomes
 
-`A ⊗min (B ⊗min J) → A ⊗min (B ⊗min D) → A ⊗min (B ⊗min (D/J))`.
+$`A \otimes_{\min} (B \otimes_{\min} J) \to A \otimes_{\min} (B \otimes_{\min} D) \to A \otimes_{\min} (B \otimes_{\min} (D/J))`.
 
-Let `I` be the kernel of `B ⊗min D → B ⊗min (D/J)`, a closed ideal of `B ⊗min D`. Since
-`B ⊗min (D/J)` contains `(B ⊗min D)/I` injectively and the minimal tensor product preserves
-injectivity, the kernel of the second map is the kernel of
-`A ⊗min (B ⊗min D) → A ⊗min ((B ⊗min D)/I)`, which is the image of `A ⊗min I` by exactness
-of `A`. By exactness of `B`, the map `B ⊗min J → B ⊗min D` is a star isomorphism onto `I`
-(`TauCeti.MinTensorProduct.minTensorIdealEquivKer`), so `A ⊗min I` is the image of
-`A ⊗min (B ⊗min J)`.
+Let $`I` be the kernel of $`B \otimes_{\min} D \to B \otimes_{\min} (D/J)`, a closed ideal of
+$`B \otimes_{\min} D`. Since $`B \otimes_{\min} (D/J)` contains $`(B \otimes_{\min} D)/I`
+injectively and the minimal tensor product preserves injectivity, the kernel of the second map is
+the kernel of
+$`A \otimes_{\min} (B \otimes_{\min} D) \to A \otimes_{\min} ((B \otimes_{\min} D)/I)`, which is
+the image of $`A \otimes_{\min} I` by exactness of $`A`. By exactness of $`B`, the map
+$`B \otimes_{\min} J \to B \otimes_{\min} D` is a star isomorphism onto $`I`
+({forward}`TauCeti.MinTensorProduct.minTensorIdealEquivKer`), so $`A \otimes_{\min} I` is the
+image of $`A \otimes_{\min} (B \otimes_{\min} J)`.
 
-With `M_n(A) ≅ M_n(ℂ) ⊗min A` (`TauCeti.MinTensorProduct.cstarMatrixEquiv`) and exactness of
-`M_n(ℂ)` (`TauCeti.CStarAlgebra.isExact_cstarMatrix_complex`), matrix algebras over exact
+With $`M_n(A) \cong M_n(\mathbb{C}) \otimes_{\min} A`
+({name}`TauCeti.MinTensorProduct.cstarMatrixEquiv`) and exactness of $`M_n(\mathbb{C})`
+({name}`TauCeti.CStarAlgebra.isExact_cstarMatrix_complex`), matrix algebras over exact
 C\*-algebras are exact.
 
 ## Main declarations
 
-* `TauCeti.MinTensorProduct.minTensorIdealEquivKer`: for exact `B`, the star isomorphism of
-  `B ⊗min J` with the kernel of `B ⊗min D → B ⊗min (D/J)`.
+* {forward}`TauCeti.MinTensorProduct.minTensorIdealEquivKer`: for exact $`B`, the star
+  isomorphism of $`B \otimes_{\min} J` with the kernel of
+  $`B \otimes_{\min} D \to B \otimes_{\min} (D/J)`.
 
 ## Main statements
 
-* `TauCeti.CStarAlgebra.IsExact.minTensorProduct`: `A ⊗min B` is exact when `A` and `B` are.
-* `TauCeti.CStarAlgebra.IsExact.cstarMatrix`: `M_n(A)` is exact when `A` is.
+* {forward}`TauCeti.CStarAlgebra.IsExact.minTensorProduct`: $`A \otimes_{\min} B` is exact when
+  $`A` and $`B` are.
+* {forward}`TauCeti.CStarAlgebra.IsExact.cstarMatrix`: $`M_n(A)` is exact when $`A` is.
 
 ## References
 
@@ -153,7 +159,8 @@ instance IsExact.minTensorProduct [IsExact.{max v w} A] [IsExact.{w} B] :
       map (NonUnitalStarAlgHom.id ℂ A) (NonUnitalStarAlgHom.id ℂ B) from map_id.symm,
     ← assoc_symm_map, hw, StarAlgEquiv.symm_apply_apply]
 
-/-- *Matrix algebras over exact C\*-algebras are exact*: `M_n(A) ≅ M_n(ℂ) ⊗min A`. -/
+/-- *Matrix algebras over exact C\*-algebras are exact*:
+$`M_n(A) \cong M_n(\mathbb{C}) \otimes_{\min} A`. -/
 instance IsExact.cstarMatrix (n : Type*) [Fintype n] [PartialOrder A] [StarOrderedRing A]
     [IsExact.{w} A] : IsExact.{w} (CStarMatrix n n A) := by
   classical

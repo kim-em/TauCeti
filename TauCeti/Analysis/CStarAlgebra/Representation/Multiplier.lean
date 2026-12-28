@@ -12,23 +12,32 @@ set_option doc.verso true
 /-!
 # Multiplier extensions of possibly degenerate representations
 
-Extending the nondegenerate compression `π.restrictEssentialSubspace` of a Hilbert-space
-representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` to `𝓜(ℂ, A)` via
-`NonUnitalStarAlgHom.multiplierExtension` and composing with `π.essentialSubspace.extendByZero`
-produces a canonical nonunital star-algebra homomorphism
-`π.nonUnitalMultiplierExtension : 𝓜(ℂ, A) →⋆ₙₐ[ℂ] (H →L[ℂ] H)` on the _same_ Hilbert space `H`.
-It sends `1 : 𝓜(ℂ, A)` to `π.essentialSubspace.starProjection`, converges strongly along any
-eventually norm-bounded left approximate unit of `A`, and agrees with `π.multiplierExtension hπ`
-whenever `π` is nondegenerate.
+Extending the nondegenerate compression
+{name}`NonUnitalStarAlgHom.restrictEssentialSubspace` of a Hilbert-space representation $`\pi`
+of $`A` on $`H` (a nonunital star-algebra homomorphism from $`A` to the continuous
+$`\mathbb{C}`-linear operators on $`H`) to $`\mathcal{M}(\mathbb{C}, A)` via
+{name}`NonUnitalStarAlgHom.multiplierExtension` and composing with {name}`Submodule.extendByZero`
+of the essential subspace {name}`NonUnitalStarAlgHom.essentialSubspace` of $`\pi` produces a
+canonical nonunital star-algebra homomorphism
+{forward}`NonUnitalStarAlgHom.nonUnitalMultiplierExtension` of $`\pi`, from
+$`\mathcal{M}(\mathbb{C}, A)` to the continuous $`\mathbb{C}`-linear operators on the _same_
+Hilbert space $`H`. It sends $`1 \in \mathcal{M}(\mathbb{C}, A)` to the
+{name}`Submodule.starProjection` onto the essential subspace of $`\pi`, converges strongly along
+any eventually norm-bounded left approximate unit of $`A`, and agrees with
+{name}`NonUnitalStarAlgHom.multiplierExtension` (applied to a nondegeneracy proof $`h_\pi`)
+whenever $`\pi` is nondegenerate.
 
 ## Main definitions and results
 
-* `NonUnitalStarAlgHom.nonUnitalMultiplierExtension`: the canonical extension
-  `𝓜(ℂ, A) →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a possibly degenerate representation, uniquely characterized
-  by `eq_nonUnitalMultiplierExtension_iff`, sending `1` to `π.essentialSubspace.starProjection`,
-  converging strongly along eventually norm-bounded left approximate units
-  (`tendsto_nonUnitalMultiplierExtension_apply`), and agreeing with `π.multiplierExtension` when
-  `π.IsNondegenerate`.
+* {forward}`NonUnitalStarAlgHom.nonUnitalMultiplierExtension`: the canonical extension from
+  $`\mathcal{M}(\mathbb{C}, A)` to the continuous $`\mathbb{C}`-linear operators on $`H` of a
+  possibly degenerate representation $`\pi`, uniquely characterized by
+  {forward}`NonUnitalStarAlgHom.eq_nonUnitalMultiplierExtension_iff`, sending $`1` to the
+  {name}`Submodule.starProjection` onto the essential subspace of $`\pi`, converging strongly
+  along eventually norm-bounded left approximate units
+  ({forward}`NonUnitalStarAlgHom.tendsto_nonUnitalMultiplierExtension_apply`), and agreeing with
+  {name}`NonUnitalStarAlgHom.multiplierExtension` when $`\pi` satisfies
+  {name}`NonUnitalStarAlgHom.IsNondegenerate`.
 
 ## References
 

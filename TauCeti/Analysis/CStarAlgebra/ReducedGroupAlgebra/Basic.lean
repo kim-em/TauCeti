@@ -18,39 +18,46 @@ set_option doc.verso true
 /-!
 # The left-regular unitaries of a discrete group
 
-For a group `Γ`, left translation `(λ_g ξ)(h) = ξ(g⁻¹ h)` is a unitary operator on `ℓ²(Γ, 𝕜)`, and
-`g ↦ λ_g` is a group homomorphism into the unitary group. The reduced group C⋆-algebra of `Γ` is
-the C⋆-algebra these unitaries generate, `TauCeti.generatedCStarAlgebra`, and its canonical trace
-is the vector functional `τ(x) = ⟪δ_1, x δ_1⟫` of the point mass `δ_1` at the identity. It reads
-off the identity coefficient `τ(∑ c_g λ_g) = c_1` and is tracial on the reduced group C⋆-algebra.
+For a group $`\Gamma`, left translation $`(\lambda_g \xi)(h) = \xi(g^{-1} h)` is a unitary operator
+on $`\ell^2(\Gamma, \Bbbk)`, and $`g \mapsto \lambda_g` is a group homomorphism into the unitary
+group. The reduced group C⋆-algebra of $`\Gamma` is the C⋆-algebra these unitaries generate,
+{name}`TauCeti.generatedCStarAlgebra`, and its canonical trace is the vector functional
+$`\tau(x) = \langle \delta_1, x \delta_1 \rangle` of the point mass $`\delta_1` at the identity. It
+reads off the identity coefficient $`\tau(\sum c_g \lambda_g) = c_1` and is tracial on the reduced
+group C⋆-algebra.
 
 This file records how the left-regular unitaries interact with the canonical trace and with the
-coordinate projections `P_S = (default : HilbertBasis Γ 𝕜 ℓ²(Γ, 𝕜)).projection S` onto the
-sequences supported in a set `S ⊆ Γ`: `τ(λ_g)` is `1` for `g = 1` and `0` otherwise, so every
-finite combination `y` of the `λ_g` differs from `τ(y) 1` by a combination of the `λ_f` with
-`f ≠ 1`; and conjugating `P_S` by `λ_g` gives the projection onto the translate `g S`, so
-`P_T λ_g P_S = 0` whenever `g S` and `T` are disjoint. These are the identities behind Powers's
-averaging argument for the reduced C⋆-algebras of free groups.
+coordinate projections $`P_S` onto the sequences supported in a set $`S \subseteq \Gamma` (the
+{name}`HilbertBasis.projection` onto $`S` of the default Hilbert basis of $`\ell^2(\Gamma, \Bbbk)`):
+$`\tau(\lambda_g)` is $`1` for $`g = 1` and $`0` otherwise, so every finite combination $`y` of the
+$`\lambda_g` differs from $`\tau(y) 1` by a combination of the $`\lambda_f` with $`f \ne 1`; and
+conjugating $`P_S` by $`\lambda_g` gives the projection onto the translate $`g S`, so
+$`P_T \lambda_g P_S = 0` whenever $`g S` and $`T` are disjoint. These are the identities behind
+Powers's averaging argument for the reduced C⋆-algebras of free groups.
 
 ## Main definitions
 
-* `lp.leftRegular 𝕜 Γ`: the left-regular unitary representation of `Γ` on `ℓ²(Γ, 𝕜)`.
-* `lp.canonicalTrace 𝕜 Γ`: the continuous linear functional `τ(x) = ⟪δ_1, x δ_1⟫` on the bounded
-  operators of `ℓ²(Γ, 𝕜)`.
+* {forward}`lp.leftRegular`: the left-regular unitary representation of $`\Gamma` on
+  $`\ell^2(\Gamma, \Bbbk)`.
+* {forward}`lp.canonicalTrace`: the continuous linear functional
+  $`\tau(x) = \langle \delta_1, x \delta_1 \rangle` on the bounded operators of
+  $`\ell^2(\Gamma, \Bbbk)`.
 
 ## Main statements
 
-* `lp.leftRegular_apply_apply`, `lp.leftRegular_single`: `(λ_g ξ)(h) = ξ(g⁻¹ h)` and
-  `λ_g δ_h = δ_{g h}`.
-* `lp.canonicalTrace_leftRegular`: `τ(λ_g)` is `1` for `g = 1` and `0` otherwise.
-* `lp.canonicalTrace_finsuppSum_smul_leftRegular`: `τ(∑ c_g λ_g) = c_1`.
-* `lp.canonicalTrace_mul_comm`: `τ(x y) = τ(y x)` on the reduced group C⋆-algebra.
-* `lp.norm_canonicalTrace_apply_le`: `‖τ(x)‖ ≤ ‖x‖`.
-* `lp.exists_sub_canonicalTrace_smul_one_mem_span`: for `y` in the span of the `λ_g`, the
-  operator `y - τ(y) 1` is a combination of `λ_f` with `f` in a finite set of nontrivial elements.
-* `lp.leftRegular_mul_projection`: `λ_g P_S = P_{g S} λ_g`.
-* `lp.projection_mul_leftRegular_mul_projection_eq_zero_of_disjoint`: `P_T λ_g P_S = 0` when `g S`
-  and `T` are disjoint.
+* {forward}`lp.leftRegular_apply_apply`, {forward}`lp.leftRegular_single`:
+  $`(\lambda_g \xi)(h) = \xi(g^{-1} h)` and $`\lambda_g \delta_h = \delta_{g h}`.
+* {forward}`lp.canonicalTrace_leftRegular`: $`\tau(\lambda_g)` is $`1` for $`g = 1` and $`0`
+  otherwise.
+* {forward}`lp.canonicalTrace_finsuppSum_smul_leftRegular`: $`\tau(\sum c_g \lambda_g) = c_1`.
+* {forward}`lp.canonicalTrace_mul_comm`: $`\tau(x y) = \tau(y x)` on the reduced group C⋆-algebra.
+* {forward}`lp.norm_canonicalTrace_apply_le`: $`\|\tau(x)\| \le \|x\|`.
+* {forward}`lp.exists_sub_canonicalTrace_smul_one_mem_span`: for $`y` in the span of the
+  $`\lambda_g`, the operator $`y - \tau(y) 1` is a combination of $`\lambda_f` with $`f` in a
+  finite set of nontrivial elements.
+* {forward}`lp.leftRegular_mul_projection`: $`\lambda_g P_S = P_{g S} \lambda_g`.
+* {forward}`lp.projection_mul_leftRegular_mul_projection_eq_zero_of_disjoint`:
+  $`P_T \lambda_g P_S = 0` when $`g S` and $`T` are disjoint.
 
 ## References
 

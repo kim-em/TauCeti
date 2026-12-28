@@ -15,25 +15,30 @@ set_option doc.verso true
 /-!
 # Nuclearly embeddable C\*-algebras are exact
 
-A nuclearly embeddable C\*-algebra (`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`) is exact
-(`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`); this is one direction of the equivalence
-of exactness and nuclear embeddability (Blackadar IV.3.4.16).
+A nuclearly embeddable C\*-algebra ({name}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`) is
+exact ({forward}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`); this is one direction of
+the equivalence of exactness and nuclear embeddability (Blackadar IV.3.4.16).
 
-*Proof.* Let `π : A → B(H)` be a faithful representation that is a point-norm limit of
-composites `β_i ∘ α_i : A → M_{n_i} → B(H)` of completely positive contractions, let `J` be a
-closed ideal of `B` and let `x ∈ A ⊗min B` lie in the kernel of `A ⊗min B → A ⊗min (B/J)`.
-Tensoring with `B` preserves the point-norm convergence
-(`TauCeti.MinTensorProduct.tendsto_rTensorCP_apply`), so `(β_i ⊗ id)(α_i ⊗ id) x → (π ⊗ id) x`.
-Each `(α_i ⊗ id) x` lies in the kernel of `M_{n_i} ⊗min B → M_{n_i} ⊗min (B/J)`, hence in
-`M_{n_i} ⊗min J` since matrix algebras are exact, and so each `(β_i ⊗ id)(α_i ⊗ id) x` lies in the
-closed subspace `B(H) ⊗min J` of `B(H) ⊗min B`. Thus `(π ⊗ id) x ∈ B(H) ⊗min J`, and
-`x ∈ A ⊗min J` by `TauCeti.MinTensorProduct.mem_range_map_starAlgHom_of_map_mem`, which identifies
-`(A ⊗min B) ∩ (B(H) ⊗min J)` with `A ⊗min J` for injective `π`.
+*Proof.* Let $`\pi : A \to B(H)` be a faithful representation that is a point-norm limit of
+composites $`\beta_i \circ \alpha_i : A \to M_{n_i} \to B(H)` of completely positive
+contractions, let $`J` be a closed ideal of $`B` and let $`x \in A \otimes_{\min} B` lie in the
+kernel of $`A \otimes_{\min} B \to A \otimes_{\min} (B/J)`. Tensoring with $`B` preserves the
+point-norm convergence ({name}`TauCeti.MinTensorProduct.tendsto_rTensorCP_apply`), so
+$`(\beta_i \otimes \mathrm{id})(\alpha_i \otimes \mathrm{id})(x) \to (\pi \otimes \mathrm{id})(x)`.
+Each $`(\alpha_i \otimes \mathrm{id})(x)` lies in the kernel of
+$`M_{n_i} \otimes_{\min} B \to M_{n_i} \otimes_{\min} (B/J)`, hence in
+$`M_{n_i} \otimes_{\min} J` since matrix algebras are exact, and so each
+$`(\beta_i \otimes \mathrm{id})(\alpha_i \otimes \mathrm{id})(x)` lies in the closed subspace
+$`B(H) \otimes_{\min} J` of $`B(H) \otimes_{\min} B`. Thus
+$`(\pi \otimes \mathrm{id})(x) \in B(H) \otimes_{\min} J`, and $`x \in A \otimes_{\min} J` by
+{name}`TauCeti.MinTensorProduct.mem_range_map_starAlgHom_of_map_mem`, which identifies
+$`(A \otimes_{\min} B) \cap (B(H) \otimes_{\min} J)` with $`A \otimes_{\min} J` for injective
+$`\pi`.
 
 ## Main statements
 
-* `TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`: nuclearly embeddable C\*-algebras are
-  exact.
+* {forward}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`: nuclearly embeddable
+  C\*-algebras are exact.
 
 ## References
 

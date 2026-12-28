@@ -21,61 +21,66 @@ set_option doc.verso true
 
 Every state of a C⋆-subalgebra extends to a state of the ambient C⋆-algebra, with or without
 units. Functoriality and norm bounds of restriction are in
-`TauCeti.Analysis.CStarAlgebra.State.Space`.
+{module}`TauCeti.Analysis.CStarAlgebra.State.Space`.
 
-* `TauCeti.mem_extremePoints_stateSpace_of_pullbackFunctional_inr`: a state of the unitization
-  restricting to a pure state of `A` is pure, and
-  `TauCeti.pullbackFunctional_inr_mem_extremePoints_stateSpace`: a pure state of the unitization
-  restricting to a state of `A` restricts to a pure state.
-* `TauCeti.isExtreme_stateSpace_inter_preimage_pullbackFunctional`: the states of `B` restricting
-  along a star homomorphism `f : A → B` to a pure state of `A` form a face of the state space of
-  `B`. When `B` is unital this face is weak-\* compact, by
-  `TauCeti.isCompact_stateSpace_inter_preimage`.
-* `TauCeti.surjOn_pullbackFunctional_stateSpace`: along an injective star homomorphism
-  `f : A → B`, restriction of states maps the state space of `B` onto the state space of `A`.
-  `TauCeti.surjOn_pullbackFunctional_extremePoints_stateSpace`: every pure state of `A` is the
-  restriction of a pure state of `B`. Neither `A`, `B` nor `f` need be unital.
-* `StarSubalgebra.exists_mem_stateSpace_forall_apply_coe_eq`,
-  `NonUnitalStarSubalgebra.exists_mem_stateSpace_forall_apply_coe_eq` and their pure-state
-  versions: every (pure) state of a closed star subalgebra `S` of `A` is the restriction of a
-  (pure) state of `A`. For a nonunital subalgebra neither `S` nor `A` need be unital.
+* {forward}`TauCeti.mem_extremePoints_stateSpace_of_pullbackFunctional_inr`: a state of the
+  unitization restricting to a pure state of $`A` is pure, and
+  {forward}`TauCeti.pullbackFunctional_inr_mem_extremePoints_stateSpace`: a pure state of the
+  unitization restricting to a state of $`A` restricts to a pure state.
+* {forward}`TauCeti.isExtreme_stateSpace_inter_preimage_pullbackFunctional`: the states of $`B`
+  restricting along a star homomorphism $`f : A \to B` to a pure state of $`A` form a face of the
+  state space of $`B`. When $`B` is unital this face is weak-\* compact, by
+  {forward}`TauCeti.isCompact_stateSpace_inter_preimage`.
+* {forward}`TauCeti.surjOn_pullbackFunctional_stateSpace`: along an injective star homomorphism
+  $`f : A \to B`, restriction of states maps the state space of $`B` onto the state space of
+  $`A`. {forward}`TauCeti.surjOn_pullbackFunctional_extremePoints_stateSpace`: every pure state
+  of $`A` is the restriction of a pure state of $`B`. Neither $`A`, $`B` nor $`f` need be unital.
+* {forward}`StarSubalgebra.exists_mem_stateSpace_forall_apply_coe_eq`,
+  {forward}`NonUnitalStarSubalgebra.exists_mem_stateSpace_forall_apply_coe_eq` and their
+  pure-state versions: every (pure) state of a closed star subalgebra $`S` of $`A` is the
+  restriction of a (pure) state of $`A`. For a nonunital subalgebra neither $`S` nor $`A` need be
+  unital.
 
-For unital `A` and `B` and a unital `f`, the extension is a norm-preserving Hahn–Banach extension
-of the state along `f`, by `LinearIsometry.exists_extension_norm_eq`, which is a state because it
-takes the value `1` at the unit, by `TauCeti.mem_stateSpace_iff_norm_eq_one_and_map_one`. The
-extension applies because an injective star homomorphism of C⋆-algebras is isometric. A pure state
-`φ` of `A` has a pure extension because restriction is a continuous affine map sending the weak-\*
-compact state space of `B` onto that of `A`, so by Mathlib's `surjOn_extremePoints_image`
-(a consequence of the Krein–Milman lemma) every extreme point of the image is the image of an
+For unital $`A` and $`B` and a unital $`f`, the extension is a norm-preserving Hahn–Banach
+extension of the state along $`f`, by {name}`LinearIsometry.exists_extension_norm_eq`, which is a
+state because it takes the value $`1` at the unit, by
+{name}`TauCeti.mem_stateSpace_iff_norm_eq_one_and_map_one`. The extension applies because an
+injective star homomorphism of C⋆-algebras is isometric. A pure state $`\varphi` of $`A` has a
+pure extension because restriction is a continuous affine map sending the weak-\* compact state
+space of $`B` onto that of $`A`, so by Mathlib's {name}`surjOn_extremePoints_image` (a
+consequence of the Krein–Milman lemma) every extreme point of the image is the image of an
 extreme point. An extension of a state need not be pure, multiplicative or unique.
 
-The general case passes through the unitizations. A state `φ` of `A` is the restriction of the
-state `λ + a ↦ λ + φ a` of `Unitization ℂ A`
-(`PositiveContinuousLinearMap.unitization`), which is pure when `φ` is, since the states of the
-unitization restricting to `φ` form a face with one point. Extend it along the injective unital
-star homomorphism `Unitization.starMap f` and restrict the extension to `B`. The restriction is a
-state: it is positive with norm at most `1`, and its norm is at least `‖φ‖ = 1` because restricting
-it further to `A` gives `φ` and restriction does not increase norms. It is pure when the extension
-is, because a convex decomposition of it extends to one of the extension.
+The general case passes through the unitizations. A state $`\varphi` of $`A` is the restriction
+of the state $`\lambda + a \mapsto \lambda + \varphi(a)` of {forward_lean}`Unitization ℂ A`
+({name}`PositiveContinuousLinearMap.unitization`), which is pure when $`\varphi` is, since the
+states of the unitization restricting to $`\varphi` form a face with one point. Extend it along
+the injective unital star homomorphism {name}`Unitization.starMap` of $`f` and restrict the
+extension to $`B`. The restriction is a state: it is positive with norm at most $`1`, and its
+norm is at least $`\|\varphi\| = 1` because restricting it further to $`A` gives $`\varphi` and
+restriction does not increase norms. It is pure when the extension is, because a convex
+decomposition of it extends to one of the extension.
 
-Pure states are the extreme points `extremePoints ℝ (stateSpace A)` of the state space.
+Pure states are the extreme points of the state space: {name}`Set.extremePoints` over
+$`\mathbb{R}` of {name}`TauCeti.stateSpace` of $`A`.
 
-Along a star homomorphism `f : B → A` of possibly nonunital C⋆-algebras, a positive functional `γ`
-of `A` with `‖γ‖ ≤ ‖τ‖` restricting to a positive functional `τ` of `B` satisfies
-`γ(a) = lim_e γ(f(e) a f(e))` along every increasing approximate unit `e` of `B`
-(`PositiveContinuousLinearMap.tendsto_apply_map_mul_mul_map`, with
-`PositiveContinuousLinearMap.norm_eq_of_apply_map_eq` for `‖γ‖ = ‖τ‖`), by the approximate unit
-estimate `PositiveContinuousLinearMap.norm_apply_sub_apply_mul_mul_le`. Such an extension is
-therefore unique when the range of `f` absorbs `f(b) a f(b)`
-(`PositiveContinuousLinearMap.eq_of_apply_map_eq`), and every positive functional extends along an
-injective `f` to one of the same norm (`PositiveContinuousLinearMap.exists_apply_map_eq`): a state
-extends by `TauCeti.surjOn_pullbackFunctional_stateSpace`, and a nonzero `τ` is reduced to the
-state `τ / ‖τ‖`.
+Along a star homomorphism $`f : B \to A` of possibly nonunital C⋆-algebras, a positive functional
+$`\gamma` of $`A` with $`\|\gamma\| \le \|\tau\|` restricting to a positive functional $`\tau` of
+$`B` satisfies $`\gamma(a) = \lim_e \gamma(f(e)\, a\, f(e))` along every increasing approximate
+unit $`e` of $`B` ({forward}`PositiveContinuousLinearMap.tendsto_apply_map_mul_mul_map`, with
+{forward}`PositiveContinuousLinearMap.norm_eq_of_apply_map_eq` for $`\|\gamma\| = \|\tau\|`), by
+the approximate unit estimate {name}`PositiveContinuousLinearMap.norm_apply_sub_apply_mul_mul_le`.
+Such an extension is therefore unique when the range of $`f` absorbs $`f(b)\, a\, f(b)`
+({forward}`PositiveContinuousLinearMap.eq_of_apply_map_eq`), and every positive functional
+extends along an injective $`f` to one of the same norm
+({forward}`PositiveContinuousLinearMap.exists_apply_map_eq`): a state extends by
+{forward}`TauCeti.surjOn_pullbackFunctional_stateSpace`, and a nonzero $`\tau` is reduced to the
+state $`\tau / \|\tau\|`.
 
-For the ideal `A` of `Unitization ℂ A` this extension is the unitization extension `τ⁺¹`
-(`PositiveContinuousLinearMap.eq_unitization_of_apply_inr_eq`), and
-`τ⁺¹(x) = lim_e τ⁺¹(e x e)` along every increasing approximate unit `e` of `A`
-(`PositiveContinuousLinearMap.tendsto_unitization_apply_inr_mul_mul_inr`).
+For the ideal $`A` of {forward_lean}`Unitization ℂ A` this extension is the unitization extension
+$`\tau^{+1}` ({forward}`PositiveContinuousLinearMap.eq_unitization_of_apply_inr_eq`), and
+$`\tau^{+1}(x) = \lim_e \tau^{+1}(e x e)` along every increasing approximate unit $`e` of $`A`
+({forward}`PositiveContinuousLinearMap.tendsto_unitization_apply_inr_mul_mul_inr`).
 
 ## References
 

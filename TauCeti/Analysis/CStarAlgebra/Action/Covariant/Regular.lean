@@ -19,57 +19,62 @@ set_option doc.verso true
 /-!
 # Regular covariant representations
 
-Let `α` be a point-norm continuous action of a topological group `G` on a possibly nonunital
-C⋆-algebra `A`, let `ρ` be a representation of `A` on a Hilbert space `H`, and let `μ` be a
-left-invariant measure on `G`, typically a left Haar measure. The *regular covariant
-representation* induced by `ρ` acts on `L²(G, H)` by
+Let $`\alpha` be a point-norm continuous action of a topological group $`G` on a possibly nonunital
+C⋆-algebra $`A`, let $`\rho` be a representation of $`A` on a Hilbert space $`H`, and let $`\mu`
+be a left-invariant measure on $`G`, typically a left Haar measure. The *regular covariant
+representation* induced by $`\rho` acts on $`L^2(G, H)` by
 
-`π(a) ξ (r) = ρ (α_{r⁻¹}(a)) (ξ r)` and `λ_s ξ (r) = ξ (s⁻¹ r)`.
+$`\pi(a) \xi(r) = \rho(\alpha_{r^{-1}}(a))(\xi(r))` and $`\lambda_s \xi(r) = \xi(s^{-1} r)`.
 
-The coefficient representation `π` is multiplication by the bounded continuous operator-valued
-function `r ↦ ρ (α_{r⁻¹}(a))`, so it is a ⋆-homomorphism; the group representation `λ` is the left
-regular representation, which is unitary and strongly continuous. The pair is covariant:
-`λ_s π(a) λ_s⁻¹ = π(α_s(a))`. Integrating it gives the regular representations of the convolution
-algebra, whose norms define the reduced crossed product.
+The coefficient representation $`\pi` is multiplication by the bounded continuous operator-valued
+function $`r \mapsto \rho(\alpha_{r^{-1}}(a))`, so it is a ⋆-homomorphism; the group
+representation $`\lambda` is the left regular representation, which is unitary and strongly
+continuous. The pair is covariant: $`\lambda_s \pi(a) \lambda_s^{-1} = \pi(\alpha_s(a))`.
+Integrating it gives the regular representations of the convolution algebra, whose norms define
+the reduced crossed product.
 
-The representation `ρ` need not be nondegenerate or faithful, and no separability, second
+The representation $`\rho` need not be nondegenerate or faithful, and no separability, second
 countability, or σ-finiteness is assumed: the measure need only be left invariant, locally finite,
 and inner regular with respect to compact sets on sets of finite measure, as the Haar measure
-`MeasureTheory.Measure.haar` of a locally compact group is.
+{name}`MeasureTheory.Measure.haar` of a locally compact group is.
 
 The conventions follow Dana Williams, _Crossed Products of $`C^*`-Algebras_, Chapter 2.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CovariantRepresentation.regular`: the regular covariant representation
-  `(π, λ)` on `L²(G, H)` induced by `ρ`.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.regular`: the regular covariant
+  representation $`(\pi, \lambda)` on $`L^2(G, H)` induced by $`\rho`.
 
-If `ρ` is nondegenerate, so is the regular coefficient representation `π`, and conversely when `μ`
-is positive on nonempty open sets. Thus a nondegenerate representation of `A` induces a
-nondegenerate regular covariant pair, which is the kind of pair whose integrated form is a
-nondegenerate representation of the crossed product and extends to its multiplier algebra.
+If $`\rho` is nondegenerate, so is the regular coefficient representation $`\pi`, and conversely
+when $`\mu` is positive on nonempty open sets. Thus a nondegenerate representation of $`A`
+induces a nondegenerate regular covariant pair, which is the kind of pair whose integrated form is
+a nondegenerate representation of the crossed product and extends to its multiplier algebra.
 
-The integrated regular representation `π ⋊ λ` of `C_c(G, A)` has the matrix coefficients
-`⟪η, (π ⋊ λ)(f) ξ⟫ = ∫ s, ∫ r, ⟪η r, ρ (α_{r⁻¹}(f s)) (ξ (s⁻¹ r))⟫ dr ds`. If `ρ` is faithful and
-`μ` is positive on nonempty open sets, then `π ⋊ λ` is injective on `C_c(G, A)`: testing against
-scalar multiples of fixed vectors by continuous compactly supported functions recovers every
-matrix coefficient `⟪w, ρ (f s) v⟫`. Hence integrated norms of regular representations are norms,
-not merely seminorms, on the convolution algebra.
+The integrated regular representation $`\pi \rtimes \lambda` of $`C_c(G, A)` has the matrix
+coefficients
+$`\langle \eta, (\pi \rtimes \lambda)(f) \xi \rangle = \int \int \langle \eta(r), \rho(\alpha_{r^{-1}}(f(s)))(\xi(s^{-1} r)) \rangle \, dr \, ds`.
+If $`\rho` is faithful and $`\mu` is positive on nonempty open sets, then $`\pi \rtimes \lambda` is
+injective on $`C_c(G, A)`: testing against scalar multiples of fixed vectors by continuous
+compactly supported functions recovers every matrix coefficient $`\langle w, \rho(f(s)) v \rangle`.
+Hence integrated norms of regular representations are norms, not merely seminorms, on the
+convolution algebra.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CovariantRepresentation.coeFn_regular_coefficient`: the coefficient
-  representation is `π(a) ξ (r) = ρ (α_{r⁻¹}(a)) (ξ r)` almost everywhere.
-* `TauCeti.CStarAction.CovariantRepresentation.regular_group`: the group representation is the
-  left regular representation `MeasureTheory.Measure.leftRegular`.
-* `TauCeti.CStarAction.CovariantRepresentation.isNondegenerate_regular_coefficient`: the regular
-  coefficient representation induced by a nondegenerate `ρ` is nondegenerate, and
-  `isNondegenerate_regular_coefficient_iff` gives the converse when `μ` is positive on nonempty
-  open sets.
-* `TauCeti.CStarAction.CovariantRepresentation.inner_integratedOperator_regular_apply`: the
-  matrix coefficients of the integrated regular representation.
-* `TauCeti.CStarAction.CovariantRepresentation.injective_integratedOperator_regular`: the
-  integrated regular representation induced by a faithful `ρ` is injective on `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.coeFn_regular_coefficient`: the
+  coefficient representation is $`\pi(a) \xi(r) = \rho(\alpha_{r^{-1}}(a))(\xi(r))` almost
+  everywhere.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.regular_group`: the group representation
+  is the left regular representation {name}`MeasureTheory.Measure.leftRegular`.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.isNondegenerate_regular_coefficient`: the
+  regular coefficient representation induced by a nondegenerate $`\rho` is nondegenerate, and
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.isNondegenerate_regular_coefficient_iff`
+  gives the converse when $`\mu` is positive on nonempty open sets.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.inner_integratedOperator_regular_apply`:
+  the matrix coefficients of the integrated regular representation.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.injective_integratedOperator_regular`:
+  the integrated regular representation induced by a faithful $`\rho` is injective on
+  $`C_c(G, A)`.
 -/
 
 public section

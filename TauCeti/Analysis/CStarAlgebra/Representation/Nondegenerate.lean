@@ -17,44 +17,50 @@ set_option doc.verso true
 /-!
 # Nondegenerate representations and their extension to multipliers
 
-A representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a possibly nonunital C⋆-algebra on a Hilbert
-space is _nondegenerate_ when the vectors `π a ξ` span a dense subspace of `H`. Equivalently, no
-nonzero vector is annihilated by every `π a`, and `π e ξ → ξ` along any eventually norm-bounded left
-approximate unit `e`.
+A representation $`\pi` of a possibly nonunital C⋆-algebra $`A` on a Hilbert space $`H`, that is,
+a {name}`NonUnitalStarAlgHom` from $`A` to the bounded operators on $`H`, is _nondegenerate_ when
+the vectors $`\pi(a)\xi` span a dense subspace of $`H`. Equivalently, no nonzero vector is
+annihilated by every $`\pi(a)`, and $`\pi(e)\xi \to \xi` along any eventually norm-bounded left
+approximate unit $`e`.
 
-A nondegenerate representation extends uniquely to a unital star-algebra homomorphism
-`π' := π.multiplierExtension hπ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)` of the multiplier algebra. It is
-characterized by `π' m * π a = π (m * a)`, and it is the strong limit of `π (m * e)` along any
-eventually norm-bounded left approximate unit `e`. Its underlying algebra homomorphism is
-`ContinuousLinearMap.multiplierExtension`; the centralizer identities imply preservation of star.
-This extension is how covariant pairs `(π, U)`
-with unitary multipliers `U_s` are obtained from nondegenerate representations of crossed products.
+A nondegenerate representation extends uniquely to a unital star-algebra homomorphism (a
+{name}`StarAlgHom`) $`\pi'` from the multiplier algebra $`\mathcal{M}(A)` to the bounded operators
+on $`H`, namely {forward}`NonUnitalStarAlgHom.multiplierExtension` applied to $`\pi`.
+It is characterized by $`\pi'(m) \pi(a) = \pi(m a)`, and it is the strong limit of $`\pi(m e)`
+along any eventually norm-bounded left approximate unit $`e`. Its underlying algebra homomorphism
+is {name}`ContinuousLinearMap.multiplierExtension`; the centralizer identities imply preservation
+of star. This extension is how covariant pairs $`(\pi, U)`
+with unitary multipliers $`U_s` are obtained from nondegenerate representations of crossed products.
 
 ## Main declarations
 
-* `NonUnitalStarAlgHom.IsNondegenerate`: density of the span of the vectors `π a ξ`, unfolded by
-  `isNondegenerate_iff_dense`.
-* `NonUnitalStarAlgHom.IsNondegenerate.map_one`, `NonUnitalStarAlgHom.isNondegenerate_of_map_one`,
-  `NonUnitalStarAlgHom.IsNondegenerate.toStarAlgHom`: a representation of a unital C⋆-algebra is
-  nondegenerate exactly when it sends `1` to `1`, and therefore upgrades to a unital
-  `⋆`-algebra homomorphism.
-* `NonUnitalStarAlgHom.isNondegenerate_iff_forall_apply_eq_zero`: nondegeneracy means that no
-  nonzero vector is killed by the whole representation.
-* `NonUnitalStarAlgHom.isNondegenerate_iff_tendsto`: nondegeneracy means that the representation
-  of an eventually norm-bounded left approximate unit converges strongly to the identity.
-* `NonUnitalStarAlgHom.topologicalClosure_span_range_comp_eq`,
-  `NonUnitalStarAlgHom.isNondegenerate_iff_dense_span_comp`: nondegeneracy can be checked on any
-  dense subset of `A`.
-* `NonUnitalStarAlgHom.multiplierExtension`: the extension to the multiplier algebra, with its
-  characterizing identities `multiplierExtension_mul_eq_fst` and
-  `mul_multiplierExtension_eq_snd`, the uniqueness statement
-  `eq_multiplierExtension_of_apply_coe`, the strong-limit formula
-  `tendsto_multiplierExtension_apply`, and `mapsTo_multiplierExtension`: a closed set invariant
-  under `π` is invariant under `π'`.
-* `NonUnitalStarAlgHom.isNondegenerate_of_subsingleton_space`,
-  `NonUnitalStarAlgHom.not_isNondegenerate_of_subsingleton_domain`,
-  `NonUnitalStarAlgHom.isNondegenerate_conjStarAlgEquiv_comp_iff`: degenerate-carrier edge cases
-  and invariance of nondegeneracy under unitary equivalence.
+* {forward}`NonUnitalStarAlgHom.IsNondegenerate`: density of the span of the vectors
+  $`\pi(a)\xi`, unfolded by {forward}`NonUnitalStarAlgHom.isNondegenerate_iff_dense`.
+* {forward}`NonUnitalStarAlgHom.IsNondegenerate.map_one`,
+  {forward}`NonUnitalStarAlgHom.isNondegenerate_of_map_one`,
+  {forward}`NonUnitalStarAlgHom.IsNondegenerate.toStarAlgHom`: a representation of a unital
+  C⋆-algebra is nondegenerate exactly when it sends $`1` to $`1`, and therefore upgrades to a
+  unital $`\star`-algebra homomorphism.
+* {forward}`NonUnitalStarAlgHom.isNondegenerate_iff_forall_apply_eq_zero`: nondegeneracy means
+  that no nonzero vector is killed by the whole representation.
+* {forward}`NonUnitalStarAlgHom.isNondegenerate_iff_tendsto`: nondegeneracy means that the
+  representation of an eventually norm-bounded left approximate unit converges strongly to the
+  identity.
+* {forward}`NonUnitalStarAlgHom.topologicalClosure_span_range_comp_eq`,
+  {forward}`NonUnitalStarAlgHom.isNondegenerate_iff_dense_span_comp`: nondegeneracy can be
+  checked on any dense subset of $`A`.
+* {forward}`NonUnitalStarAlgHom.multiplierExtension`: the extension to the multiplier algebra,
+  with its characterizing identities
+  {forward}`NonUnitalStarAlgHom.multiplierExtension_mul_eq_fst` and
+  {forward}`NonUnitalStarAlgHom.mul_multiplierExtension_eq_snd`, the uniqueness statement
+  {forward}`NonUnitalStarAlgHom.eq_multiplierExtension_of_apply_coe`, the strong-limit formula
+  {forward}`NonUnitalStarAlgHom.tendsto_multiplierExtension_apply`, and
+  {forward}`NonUnitalStarAlgHom.mapsTo_multiplierExtension`: a closed set invariant under $`\pi`
+  is invariant under $`\pi'`.
+* {forward}`NonUnitalStarAlgHom.isNondegenerate_of_subsingleton_space`,
+  {forward}`NonUnitalStarAlgHom.not_isNondegenerate_of_subsingleton_domain`,
+  {forward}`NonUnitalStarAlgHom.isNondegenerate_conjStarAlgEquiv_comp_iff`: degenerate-carrier
+  edge cases and invariance of nondegeneracy under unitary equivalence.
 
 ## References
 

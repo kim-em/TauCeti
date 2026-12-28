@@ -15,60 +15,72 @@ set_option doc.verso true
 /-!
 # The minimal C\*-tensor product
 
-Let `A` and `B` be (possibly non-unital) C\*-algebras. The minimal C\*-norm `TauCeti.minTensorNorm`
-is a C\*-norm on `A ⊗[ℂ] B` (`TauCeti.minCStarTensorNorm A B`). The completion of `A ⊗[ℂ] B` in it
-is the *minimal tensor product* `TauCeti.MinTensorProduct A B` (written A ⊗min B in the
-literature; this file declares no notation for it), the C\*-tensor product
-`TauCeti.CStarTensorProduct` of the minimal norm, with the star homomorphism
-`TauCeti.CStarTensorProduct.of (TauCeti.minCStarTensorNorm A B)` from `A ⊗[ℂ] B`, which is
-injective, isometric for the minimal norm and has dense range.
+Let $`A` and $`B` be (possibly non-unital) C\*-algebras. The minimal C\*-norm
+{name}`TauCeti.minTensorNorm` is a C\*-norm on $`A \otimes_{\mathbb{C}} B`
+({forward}`TauCeti.minCStarTensorNorm` of $`A` and $`B`). The completion of
+$`A \otimes_{\mathbb{C}} B` in it is the *minimal tensor product*
+{forward}`TauCeti.MinTensorProduct` of $`A` and $`B` (written A ⊗min B in the literature; this
+file declares no notation for it), the C\*-tensor product {name}`TauCeti.CStarTensorProduct` of
+the minimal norm, with the star homomorphism {name}`TauCeti.CStarTensorProduct.of` of
+{forward}`TauCeti.minCStarTensorNorm` from $`A \otimes_{\mathbb{C}} B`, which is injective,
+isometric for the minimal norm and has dense range.
 
-*Spatial realization.* Representations `π : A → B(E)` and `ρ : B → B(F)` give the spatial
-tensor homomorphism `a ⊗ b ↦ π a ⊗ ρ b` into `B(E ⊗₂ F)`, which is bounded by the minimal norm
-and so extends to `TauCeti.MinTensorProduct.spatialTensorHom π ρ`. For faithful `π` and `ρ` it is
-isometric (`TauCeti.MinTensorProduct.norm_spatialTensorHom`), by representation independence of
-the spatial norm (`TauCeti.minTensorNorm_eq_norm_spatialTensorHom`). For closed concrete operator
-algebras `A ⊆ B(E)` and `B ⊆ B(F)`, the minimal tensor product is isomorphic to the spatial
-tensor product `NonUnitalStarSubalgebra.minTensor A B`, the closure of the image of `A ⊗[ℂ] B` in
-`B(E ⊗₂ F)` (`NonUnitalStarSubalgebra.minTensorProductEquiv`).
+*Spatial realization.* Representations $`\pi : A \to B(E)` and $`\rho : B \to B(F)` give the
+spatial tensor homomorphism $`a \otimes b \mapsto \pi(a) \otimes \rho(b)` into
+$`B(E \otimes_2 F)`, which is bounded by the minimal norm and so extends to
+{forward}`TauCeti.MinTensorProduct.spatialTensorHom` of $`\pi` and $`\rho`. For faithful $`\pi`
+and $`\rho` it is isometric ({forward}`TauCeti.MinTensorProduct.norm_spatialTensorHom`), by
+representation independence of the spatial norm
+({name}`TauCeti.minTensorNorm_eq_norm_spatialTensorHom`). For closed concrete operator algebras
+$`A \subseteq B(E)` and $`B \subseteq B(F)`, the minimal tensor product is isomorphic to the
+spatial tensor product {name}`NonUnitalStarSubalgebra.minTensor` of $`A` and $`B`, the closure of
+the image of $`A \otimes_{\mathbb{C}} B` in $`B(E \otimes_2 F)`
+({forward}`NonUnitalStarSubalgebra.minTensorProductEquiv`).
 
-*Functoriality.* Star homomorphisms `φ : A → A'` and `ψ : B → B'` give the star homomorphism
-`TauCeti.MinTensorProduct.map φ ψ` extending `φ ⊗ ψ`, which is isometric, hence injective, when
-`φ` and `ψ` are injective (`TauCeti.MinTensorProduct.norm_map`,
-`TauCeti.MinTensorProduct.map_injective`), and surjective when `φ` and `ψ` are surjective
-(`TauCeti.MinTensorProduct.map_surjective`). Its range is the closure of the image of the
-algebraic tensor product (`TauCeti.MinTensorProduct.range_map`), and star isomorphisms induce
-star isomorphisms (`TauCeti.MinTensorProduct.congr`).
+*Functoriality.* Star homomorphisms $`\varphi : A \to A'` and $`\psi : B \to B'` give the star
+homomorphism {forward}`TauCeti.MinTensorProduct.map` of $`\varphi` and $`\psi` extending
+$`\varphi \otimes \psi`, which is isometric, hence injective, when $`\varphi` and $`\psi` are
+injective ({forward}`TauCeti.MinTensorProduct.norm_map`,
+{forward}`TauCeti.MinTensorProduct.map_injective`), and surjective when $`\varphi` and $`\psi`
+are surjective ({forward}`TauCeti.MinTensorProduct.map_surjective`). Its range is the closure of
+the image of the algebraic tensor product ({forward}`TauCeti.MinTensorProduct.range_map`), and
+star isomorphisms induce star isomorphisms ({forward}`TauCeti.MinTensorProduct.congr`).
 
-*Comparison with the maximal tensor product.* Since `‖·‖_min ≤ ‖·‖_max`, the identity of
-`A ⊗[ℂ] B` extends to the canonical star homomorphism
-`TauCeti.MaxTensorProduct.toMin : TauCeti.MaxTensorProduct A B → TauCeti.MinTensorProduct A B`,
-which is surjective (`TauCeti.MaxTensorProduct.toMin_surjective`): its range is closed, as for
-every star homomorphism of C\*-algebras, and dense.
+*Comparison with the maximal tensor product.* Since
+$`\|\cdot\|_{\min} \le \|\cdot\|_{\max}`, the identity of $`A \otimes_{\mathbb{C}} B` extends to
+the canonical star homomorphism {forward}`TauCeti.MaxTensorProduct.toMin` from
+{name}`TauCeti.MaxTensorProduct` of $`A` and $`B` to {forward}`TauCeti.MinTensorProduct` of
+$`A` and $`B`, which is surjective ({forward}`TauCeti.MaxTensorProduct.toMin_surjective`): its
+range is closed, as for every star homomorphism of C\*-algebras, and dense.
 
 ## Main declarations
 
-* `TauCeti.minCStarTensorNorm A B`: the minimal norm as a C\*-norm.
-* `TauCeti.MinTensorProduct A B`: the completion of `A ⊗[ℂ] B` in it, a C\*-algebra.
-* `TauCeti.MinTensorProduct.tmulCLM A B`: the continuous bilinear map `(a, b) ↦ a ⊗ b`, of norm
-  at most `1`.
-* `TauCeti.MinTensorProduct.spatialTensorHom`: the spatial realization, isometric for faithful
-  representations.
-* `NonUnitalStarSubalgebra.minTensorProductEquiv`: `A ⊗min B ≃ A ⊗_min B` for closed concrete
-  operator algebras.
-* `TauCeti.MinTensorProduct.map`: functoriality.
-* `TauCeti.MinTensorProduct.congr`: the star isomorphism induced by star isomorphisms.
-* `TauCeti.MaxTensorProduct.toMin`: the canonical surjection `A ⊗max B → A ⊗min B`.
+* {forward}`TauCeti.minCStarTensorNorm`: the minimal norm as a C\*-norm.
+* {forward}`TauCeti.MinTensorProduct`: the completion of $`A \otimes_{\mathbb{C}} B` in it, a
+  C\*-algebra.
+* {forward}`TauCeti.MinTensorProduct.tmulCLM`: the continuous bilinear map
+  $`(a, b) \mapsto a \otimes b`, of norm at most $`1`.
+* {forward}`TauCeti.MinTensorProduct.spatialTensorHom`: the spatial realization, isometric for
+  faithful representations.
+* {forward}`NonUnitalStarSubalgebra.minTensorProductEquiv`: the star isomorphism from the minimal
+  tensor product to the spatial tensor product {name}`NonUnitalStarSubalgebra.minTensor` for
+  closed concrete operator algebras.
+* {forward}`TauCeti.MinTensorProduct.map`: functoriality.
+* {forward}`TauCeti.MinTensorProduct.congr`: the star isomorphism induced by star isomorphisms.
+* {forward}`TauCeti.MaxTensorProduct.toMin`: the canonical surjection
+  $`A \otimes_{\max} B \to A \otimes_{\min} B`.
 
 ## Main statements
 
-* `TauCeti.MinTensorProduct.map_injective`: `map φ ψ` is injective for injective `φ`, `ψ`.
-* `TauCeti.MinTensorProduct.map_surjective`: `map φ ψ` is surjective for surjective `φ`, `ψ`.
-* `TauCeti.MinTensorProduct.range_map`: the range of `map φ ψ` is the closure of the image of
-  the algebraic tensor product.
-* `TauCeti.MinTensorProduct.dense_iUnion_range_map_of_directed`: maps `φ i : C i → A` whose
-  ranges have dense union induce maps `C i ⊗min B → A ⊗min B` whose directed ranges have dense
-  union.
+* {forward}`TauCeti.MinTensorProduct.map_injective`: $`\operatorname{map}(\varphi, \psi)` is
+  injective for injective $`\varphi`, $`\psi`.
+* {forward}`TauCeti.MinTensorProduct.map_surjective`: $`\operatorname{map}(\varphi, \psi)` is
+  surjective for surjective $`\varphi`, $`\psi`.
+* {forward}`TauCeti.MinTensorProduct.range_map`: the range of $`\operatorname{map}(\varphi, \psi)`
+  is the closure of the image of the algebraic tensor product.
+* {forward}`TauCeti.MinTensorProduct.dense_iUnion_range_map_of_directed`: maps
+  $`\varphi_i : C_i \to A` whose ranges have dense union induce maps
+  $`C_i \otimes_{\min} B \to A \otimes_{\min} B` whose directed ranges have dense union.
 
 ## References
 
@@ -89,7 +101,7 @@ namespace TauCeti
 
 variable (A : Type u) (B : Type v) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- The minimal norm `TauCeti.minTensorNorm` as a C\*-norm on `A ⊗[ℂ] B`. -/
+/-- The minimal norm {name}`TauCeti.minTensorNorm` as a C\*-norm on {lean}`A ⊗[ℂ] B`. -/
 def minCStarTensorNorm : CStarTensorNorm A B where
   toFun := minTensorNorm A B
   map_zero' := minTensorNorm_zero
@@ -105,15 +117,15 @@ theorem minCStarTensorNorm_apply (x : A ⊗[ℂ] B) : minCStarTensorNorm A B x =
   (rfl)
 
 variable {A B} in
-/-- The minimal C\*-norm satisfies the cross-norm bound `‖a ⊗ b‖ ≤ ‖a‖ ‖b‖`. -/
+/-- The minimal C\*-norm satisfies the cross-norm bound $`\|a \otimes b\| \le \|a\| \|b\|`. -/
 theorem minCStarTensorNorm_tmul_le (a : A) (b : B) :
     minCStarTensorNorm A B (a ⊗ₜ b) ≤ ‖a‖ * ‖b‖ :=
   minTensorNorm_tmul_le a b
 
-/-- The *minimal tensor product* of C\*-algebras `A` and `B`: the completion of the
-algebraic tensor product `A ⊗[ℂ] B` in the minimal C\*-norm. It is a C\*-algebra, and the
-canonical map `TauCeti.CStarTensorProduct.of (TauCeti.minCStarTensorNorm A B)` from `A ⊗[ℂ] B` is
-injective and isometric with dense range. -/
+/-- The *minimal tensor product* of C\*-algebras {lean}`A` and {lean}`B`: the completion of the
+algebraic tensor product {lean}`A ⊗[ℂ] B` in the minimal C\*-norm. It is a C\*-algebra, and the
+canonical map {lean}`TauCeti.CStarTensorProduct.of (TauCeti.minCStarTensorNorm A B)` from
+{lean}`A ⊗[ℂ] B` is injective and isometric with dense range. -/
 abbrev MinTensorProduct : Type (max u v) :=
   CStarTensorProduct (minCStarTensorNorm A B)
 

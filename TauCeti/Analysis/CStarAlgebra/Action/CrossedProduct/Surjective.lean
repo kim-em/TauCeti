@@ -13,20 +13,26 @@ set_option doc.verso true
 /-!
 # Surjectivity of full crossed-product maps
 
-An equivariant coefficient homomorphism `φ : Hom α β` with dense range induces a surjective
-homomorphism `φ.fullCrossedProductMap μ` of full crossed products, with no `T2Space G`,
-separability, σ-finiteness, or unitality assumption. In particular, the canonical homomorphism from
-the full crossed product to that of a closed invariant-ideal quotient is onto, establishing the
-right endpoint of the invariant-ideal short exact sequence.
+An equivariant coefficient homomorphism $`\varphi` (a {name}`TauCeti.CStarAction.Hom` from
+$`\alpha` to $`\beta`) with dense range induces a surjective homomorphism
+{name}`TauCeti.CStarAction.Hom.fullCrossedProductMap` of full crossed products, with no
+{name}`T2Space` assumption on $`G` and no separability, σ-finiteness, or unitality assumption. In
+particular, the canonical homomorphism from the full crossed product to that of a closed
+invariant-ideal quotient is onto, establishing the right endpoint of the invariant-ideal short
+exact sequence.
 
-Because C⋆-homomorphisms have closed range (`NonUnitalStarAlgHom.surjective_of_denseRange`,
-`NonUnitalStarAlgHom.isClosed_range`), `φ` is surjective on coefficients and
-`R := (φ.fullCrossedProductMap μ).range` is a closed `⋆`-subalgebra of `FullCrossedProduct β μ`
-invariant under all canonical left multipliers `i_B(b)` and `i_G(r)`. Commuting the Bochner integral
-`FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_fst` with the isometric
-inclusion of `R` shows that `R` is a closed two-sided ideal `J`, and disintegrating the quotient
-map `FullCrossedProduct β μ →⋆ₙₐ[ℂ] 𝓜(ℂ, (FullCrossedProduct β μ) ⧸ J)` via
-`NonUnitalStarAlgHom.toCovariantMultiplierHom` forces `(FullCrossedProduct β μ) ⧸ J` to vanish.
+Because C⋆-homomorphisms have closed range
+({name}`NonUnitalStarAlgHom.surjective_of_denseRange`, {name}`NonUnitalStarAlgHom.isClosed_range`),
+$`\varphi` is surjective on coefficients and the range $`R` of the map
+{name}`TauCeti.CStarAction.Hom.fullCrossedProductMap` along $`\mu` is a closed
+$`\star`-subalgebra of the full crossed product {name}`TauCeti.CStarAction.FullCrossedProduct` of
+$`\beta` and $`\mu`, invariant under all canonical left multipliers $`i_B(b)` and $`i_G(r)`.
+Commuting the Bochner integral
+{name}`TauCeti.CStarAction.FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_fst`
+with the isometric inclusion of $`R` shows that $`R` is a closed two-sided ideal $`J`, and
+disintegrating the quotient map, a non-unital $`\star`-algebra homomorphism over $`\mathbb{C}` from
+the full crossed product of $`\beta` into the multiplier algebra of its quotient by $`J`, via
+{name}`NonUnitalStarAlgHom.toCovariantMultiplierHom` forces that quotient to vanish.
 
 ## References
 

@@ -12,18 +12,20 @@ set_option doc.verso true
 /-!
 # Concrete regular crossed products
 
-For a representation `ρ` of a possibly nonunital C⋆-algebra `A`, the regular covariant
-representation of `(A, G, α)` acts on `L²(G, H)`. Its integrated image generates a concrete
-C⋆-algebra `regularAlgebra α ρ μ`, the operator-norm closure of that image. The canonical map
-`RegularCrossedProduct.of` has dense range and is injective when `ρ` is faithful.
-Thus this algebra realizes the completion of compactly supported coefficients in the norm
-of the chosen regular representation.
+For a representation $`\rho` of a possibly nonunital C⋆-algebra $`A`, the regular covariant
+representation of $`(A, G, \alpha)` acts on $`L^2(G, H)`. Its integrated image generates a
+concrete C⋆-algebra {forward}`TauCeti.CStarAction.regularAlgebra` of $`\alpha`, $`\rho` and
+$`\mu`, the operator-norm closure of that image. The canonical map
+{forward}`TauCeti.CStarAction.RegularCrossedProduct.of` has dense range and is injective when
+$`\rho` is faithful. Thus this algebra realizes the completion of compactly supported
+coefficients in the norm of the chosen regular representation.
 
-The construction keeps `ρ` as a parameter: no independence of the inducing representation
+The construction keeps $`\rho` as a parameter: no independence of the inducing representation
 is asserted. For representations in the universe of the coefficient algebra, the extended
 integrated form on the full crossed product takes values in this concrete algebra. Its
-corestriction `RegularCrossedProduct.fromFull` has dense range and gives the usual regular
-norm bound by the full norm. Surjectivity of this map is not asserted here.
+corestriction {forward}`TauCeti.CStarAction.RegularCrossedProduct.fromFull` has dense range and
+gives the usual regular norm bound by the full norm. Surjectivity of this map is not asserted
+here.
 
 No nondegeneracy, separability, second countability or global σ-finiteness is assumed.
 
@@ -31,8 +33,8 @@ No nondegeneracy, separability, second countability or global σ-finiteness is a
 
 Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 7, for the concrete regular
 realization of reduced crossed products. The construction uses
-`CovariantRepresentation.regular` and its vector-integrated form, and Mathlib's topological
-closure of a nonunital star subalgebra.
+{name}`TauCeti.CStarAction.CovariantRepresentation.regular` and its vector-integrated form, and
+Mathlib's topological closure of a nonunital star subalgebra.
 -/
 
 public section

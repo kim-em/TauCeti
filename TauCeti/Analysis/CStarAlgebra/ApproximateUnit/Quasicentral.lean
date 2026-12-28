@@ -27,64 +27,72 @@ set_option doc.verso true
 /-!
 # Quasicentral approximate units for closed two-sided ideals
 
-Let `A` be a (possibly nonunital) complex C⋆-algebra and `I : TwoSidedIdeal A` a closed two-sided
-ideal. A positive contractive approximate unit of `I` is _quasicentral_ in `A` if
-`e * a - a * e → 0` in norm for every `a : A`. Arveson's theorem asserts that every closed
-two-sided ideal admits a quasicentral approximate unit, and when `A` is separable it admits a
+Let $`A` be a (possibly nonunital) complex C⋆-algebra and $`I` a closed two-sided ideal of $`A`
+(a {name}`TwoSidedIdeal`). A positive contractive approximate unit of $`I` is _quasicentral_ in
+$`A` if $`ea - ae \to 0` in norm for every $`a \in A`. Arveson's theorem asserts that every closed
+two-sided ideal admits a quasicentral approximate unit, and when $`A` is separable it admits a
 monotone increasing sequence of positive strict contractions forming a quasicentral approximate
 unit.
 
-Building on the general seminormed-ring predicate `TwoSidedIdeal.IsQuasicentralApproximateUnit`
-from `TauCeti.Analysis.Normed.Ring.ApproximateUnit.Quasicentral`, this module develops the
+Building on the general seminormed-ring predicate
+{name}`TwoSidedIdeal.IsQuasicentralApproximateUnit`
+from {module}`TauCeti.Analysis.Normed.Ring.ApproximateUnit.Quasicentral`, this module develops the
 C⋆-algebra specializations and Arveson's Hahn–Banach / Mazur construction of the canonical
-increasing quasicentral approximate unit filter `TwoSidedIdeal.quasicentralApproximateUnit`:
+increasing quasicentral approximate unit filter
+{forward}`TwoSidedIdeal.quasicentralApproximateUnit`:
 
-1. Along any eventually norm-bounded left approximate unit `l` of `I` (and in particular along any
-   increasing approximate unit of `I`), the commutators `e * a - a * e` converge weakly to `0` in
-   `A` (`TwoSidedIdeal.tendsto_toWeakSpace_commutator` and
-   `TwoSidedIdeal.tendsto_toWeakSpace_commutator_of_isIncreasingApproximateUnit`).
-2. Applying Mazur's lemma (`TauCeti.mem_closure_convexHull_range_of_tendsto_weak`) in the finite
-   product `F → A` produces positive strict contractions in `I` above any given positive strict
-   contraction `e₀ ∈ I` whose commutators with all elements of `F` have norm `< ε`
-   (`TwoSidedIdeal.exists_ge_norm_lt_one_commutator_lt`).
-3. These sections form a filter basis for `TwoSidedIdeal.quasicentralApproximateUnit I : Filter A`,
-   whose pullback to `I.toNonUnitalStarSubalgebra` refines the canonical approximate unit of `I`,
-   yielding `TwoSidedIdeal.isQuasicentralApproximateUnit_quasicentralApproximateUnit`,
-   `TwoSidedIdeal.exists_isQuasicentralApproximateUnit` and
-   `TwoSidedIdeal.quasicentralSet_nonempty`.
-4. For a σ-unital ideal and a separable set `D ⊆ A`, with no separability assumption on `A` or
-   `I`, a recursion along a sequence enumerating a countable set whose closure contains `D` gives
-   a monotone sequential approximate unit of `I` asymptotically commuting with `D`
-   (`TwoSidedIdeal.exists_seq_monotone_tendsto_mul_tendsto_commutator_of_isSeparable`), the form
-   used in Kasparov's technical theorem. Taking `D = Set.univ` in a separable `A` gives
-   `TwoSidedIdeal.exists_seq_isQuasicentralApproximateUnit`.
+1. Along any eventually norm-bounded left approximate unit $`l` of $`I` (and in particular along
+   any increasing approximate unit of $`I`), the commutators $`ea - ae` converge weakly to $`0`
+   in $`A` ({forward}`TwoSidedIdeal.tendsto_toWeakSpace_commutator` and
+   {forward}`TwoSidedIdeal.tendsto_toWeakSpace_commutator_of_isIncreasingApproximateUnit`).
+2. Applying Mazur's lemma
+   ({name}`TauCeti.mem_closure_convexHull_range_of_tendsto_weak`) in the finite
+   product $`F \to A` produces positive strict contractions in $`I` above any given positive strict
+   contraction $`e_0 \in I` whose commutators with all elements of $`F` have norm $`< \varepsilon`
+   ({forward}`TwoSidedIdeal.exists_ge_norm_lt_one_commutator_lt`).
+3. These sections form a filter basis for {forward}`TwoSidedIdeal.quasicentralApproximateUnit`
+   of $`I`, a {name}`Filter` on $`A`, whose pullback to the subalgebra
+   {name}`TwoSidedIdeal.toNonUnitalStarSubalgebra` of $`I` refines the canonical approximate unit
+   of $`I`, yielding
+   {forward}`TwoSidedIdeal.isQuasicentralApproximateUnit_quasicentralApproximateUnit`,
+   {forward}`TwoSidedIdeal.exists_isQuasicentralApproximateUnit` and
+   {forward}`TwoSidedIdeal.quasicentralSet_nonempty`.
+4. For a σ-unital ideal and a separable set $`D \subseteq A`, with no separability assumption on
+   $`A` or $`I`, a recursion along a sequence enumerating a countable set whose closure contains
+   $`D` gives a monotone sequential approximate unit of $`I` asymptotically commuting with $`D`
+   ({forward}`TwoSidedIdeal.exists_seq_monotone_tendsto_mul_tendsto_commutator_of_isSeparable`),
+   the form used in Kasparov's technical theorem. Taking $`D` = {name}`Set.univ` in a separable
+   $`A` gives {forward}`TwoSidedIdeal.exists_seq_isQuasicentralApproximateUnit`.
 
 ## Main declarations
 
-* `TwoSidedIdeal.isQuasicentralApproximateUnit_top_iff`,
-  `TwoSidedIdeal.IsQuasicentralApproximateUnit.isIncreasingApproximateUnit_comap_subtypeVal`,
-  `TwoSidedIdeal.isQuasicentralApproximateUnit_map_subtypeVal_iff'`, and
-  `Filter.IsIncreasingApproximateUnit.isQuasicentralApproximateUnit_map_subtypeVal`: C⋆-ideal
-  characterizations and subtype pullback/pushforward equivalences, automatic in commutative
-  C⋆-algebras.
-* `TwoSidedIdeal.IsQuasicentralApproximateUnit.map`: pushforward along dense-range `⋆`-algebra
-  homomorphisms between star-ordered C⋆-algebras.
-* `TwoSidedIdeal.tendsto_toWeakSpace_commutator` and
-  `TwoSidedIdeal.tendsto_toWeakSpace_commutator_of_isIncreasingApproximateUnit`: weak convergence of
-  commutators along any eventually norm-bounded left approximate unit of a closed two-sided ideal.
-* `TwoSidedIdeal.exists_ge_norm_lt_one_commutator_lt`: finite-set commutator approximation by a
-  positive strict contraction above a given positive strict contraction in a closed two-sided ideal.
-* `TwoSidedIdeal.quasicentralApproximateUnit`: the canonical quasicentral approximate unit filter
-  of a closed two-sided ideal, with basis `TwoSidedIdeal.hasBasis_quasicentralApproximateUnit`,
-  membership characterization `TwoSidedIdeal.mem_quasicentralApproximateUnit_iff`, and universal
-  property `TwoSidedIdeal.le_quasicentralApproximateUnit_iff`.
-* `TwoSidedIdeal.isQuasicentralApproximateUnit_quasicentralApproximateUnit`,
-  `TwoSidedIdeal.exists_isQuasicentralApproximateUnit`, and
-  `TwoSidedIdeal.quasicentralSet_nonempty`: Arveson's existence theorems.
-* `TwoSidedIdeal.exists_seq_isQuasicentralApproximateUnit`: monotone sequential quasicentral
-  approximate units in separable C⋆-algebras.
-* `TwoSidedIdeal.exists_seq_monotone_tendsto_mul_tendsto_commutator_of_isSeparable`: monotone
-  sequential approximate units of σ-unital ideals, quasicentral for a separable set.
+* {forward}`TwoSidedIdeal.isQuasicentralApproximateUnit_top_iff`,
+  {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.isIncreasingApproximateUnit_comap_subtypeVal`,
+  {forward}`TwoSidedIdeal.isQuasicentralApproximateUnit_map_subtypeVal_iff'`, and
+  {forward}`Filter.IsIncreasingApproximateUnit.isQuasicentralApproximateUnit_map_subtypeVal`:
+  C⋆-ideal characterizations and subtype pullback/pushforward equivalences, automatic in
+  commutative C⋆-algebras.
+* {forward}`TwoSidedIdeal.IsQuasicentralApproximateUnit.map`: pushforward along dense-range
+  $`\star`-algebra homomorphisms between star-ordered C⋆-algebras.
+* {forward}`TwoSidedIdeal.tendsto_toWeakSpace_commutator` and
+  {forward}`TwoSidedIdeal.tendsto_toWeakSpace_commutator_of_isIncreasingApproximateUnit`: weak
+  convergence of commutators along any eventually norm-bounded left approximate unit of a closed
+  two-sided ideal.
+* {forward}`TwoSidedIdeal.exists_ge_norm_lt_one_commutator_lt`: finite-set commutator
+  approximation by a positive strict contraction above a given positive strict contraction in a
+  closed two-sided ideal.
+* {forward}`TwoSidedIdeal.quasicentralApproximateUnit`: the canonical quasicentral approximate
+  unit filter of a closed two-sided ideal, with basis
+  {forward}`TwoSidedIdeal.hasBasis_quasicentralApproximateUnit`, membership characterization
+  {forward}`TwoSidedIdeal.mem_quasicentralApproximateUnit_iff`, and universal property
+  {forward}`TwoSidedIdeal.le_quasicentralApproximateUnit_iff`.
+* {forward}`TwoSidedIdeal.isQuasicentralApproximateUnit_quasicentralApproximateUnit`,
+  {forward}`TwoSidedIdeal.exists_isQuasicentralApproximateUnit`, and
+  {forward}`TwoSidedIdeal.quasicentralSet_nonempty`: Arveson's existence theorems.
+* {forward}`TwoSidedIdeal.exists_seq_isQuasicentralApproximateUnit`: monotone sequential
+  quasicentral approximate units in separable C⋆-algebras.
+* {forward}`TwoSidedIdeal.exists_seq_monotone_tendsto_mul_tendsto_commutator_of_isSeparable`:
+  monotone sequential approximate units of σ-unital ideals, quasicentral for a separable set.
 
 ## References
 

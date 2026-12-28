@@ -14,31 +14,38 @@ set_option doc.verso true
 /-!
 # Tensor products of completely positive functionals
 
-A functional `Φ` on `A ⊗min B` with `Φ (a ⊗ b) = f a * g b` for bounded functionals `f` and `g`
-has norm at least `‖f‖ ‖g‖` (`TauCeti.MinTensorProduct.norm_mul_norm_le_of_tmul`), since the
-minimal norm is a cross norm.
+A functional $`\Phi` on $`A \otimes_{\min} B` with $`\Phi(a \otimes b) = f(a) g(b)` for bounded
+functionals $`f` and $`g` has norm at least $`\|f\| \|g\|`
+({forward}`TauCeti.MinTensorProduct.norm_mul_norm_le_of_tmul`), since the minimal norm is a cross
+norm.
 
-For completely positive functionals `φ : A → ℂ` and `ψ : B → ℂ` (for instance positive
-functionals, `PositiveLinearMap.toCompletelyPositiveMapOfCommCodomain`) the functional
-`φ ⊗ ψ = lidCLM ∘ mapCP φ ψ` on `A ⊗min B` (`TauCeti.MinTensorProduct.tensorFunctionalCP`, built
-from `TauCeti.MinTensorProduct.mapCP` and `TauCeti.MinTensorProduct.lidCLM`) satisfies
-`(φ ⊗ ψ)(a ⊗ b) = φ a * ψ b` and `‖φ ⊗ ψ‖ = ‖φ‖ ‖ψ‖`
-(`TauCeti.MinTensorProduct.norm_tensorFunctionalCP`): the upper bound is
-`TauCeti.MinTensorProduct.norm_mapCP_le` and the lower bound is
-`TauCeti.MinTensorProduct.norm_mul_norm_le_of_tmul`. In particular the product of two states has
-norm `1`.
+For completely positive functionals $`\varphi : A \to \mathbb{C}` and $`\psi : B \to \mathbb{C}`
+(for instance positive functionals, via PositiveLinearMap.toCompletelyPositiveMapOfCommCodomain
+in {module -checked}`TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Commutative`) the
+functional
+$`\varphi \otimes \psi = \operatorname{lidCLM} \circ \operatorname{mapCP}(\varphi, \psi)` on
+$`A \otimes_{\min} B` ({forward}`TauCeti.MinTensorProduct.tensorFunctionalCP`, built from
+{name}`TauCeti.MinTensorProduct.mapCP` and {name}`TauCeti.MinTensorProduct.lidCLM`) satisfies
+$`(\varphi \otimes \psi)(a \otimes b) = \varphi(a) \psi(b)` and
+$`\|\varphi \otimes \psi\| = \|\varphi\| \|\psi\|`
+({forward}`TauCeti.MinTensorProduct.norm_tensorFunctionalCP`): the upper bound is
+{name}`TauCeti.MinTensorProduct.norm_mapCP_le` and the lower bound is
+{forward}`TauCeti.MinTensorProduct.norm_mul_norm_le_of_tmul`. In particular the product of two
+states has norm $`1`.
 
 ## Main declarations
 
-* `TauCeti.MinTensorProduct.tensorFunctionalCP`: the tensor product of completely positive
-  functionals.
+* {forward}`TauCeti.MinTensorProduct.tensorFunctionalCP`: the tensor product of completely
+  positive functionals.
 
 ## Main statements
 
-* `TauCeti.MinTensorProduct.norm_mul_norm_le_of_tmul`: `‖f‖ ‖g‖ ≤ ‖Φ‖` when `Φ` restricts to
-  `a ⊗ b ↦ f a * g b`.
-* `TauCeti.MinTensorProduct.norm_tensorFunctionalCP`: `‖φ ⊗ ψ‖ = ‖φ‖ ‖ψ‖`.
-* `TauCeti.MinTensorProduct.tensorFunctionalCP_comp_mapCP`: `(φ ⊗ ψ) ∘ (f ⊗ g) = (φ ∘ f) ⊗ (ψ ∘ g)`.
+* {forward}`TauCeti.MinTensorProduct.norm_mul_norm_le_of_tmul`: $`\|f\| \|g\| \le \|\Phi\|`
+  when $`\Phi` restricts to $`a \otimes b \mapsto f(a) g(b)`.
+* {forward}`TauCeti.MinTensorProduct.norm_tensorFunctionalCP`:
+  $`\|\varphi \otimes \psi\| = \|\varphi\| \|\psi\|`.
+* {forward}`TauCeti.MinTensorProduct.tensorFunctionalCP_comp_mapCP`:
+  $`(\varphi \otimes \psi) \circ (f \otimes g) = (\varphi \circ f) \otimes (\psi \circ g)`.
 
 ## References
 

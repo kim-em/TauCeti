@@ -19,43 +19,49 @@ set_option doc.verso true
 /-!
 # Representation independence of the spatial C\*-norm
 
-Let `A` and `B` be C\*-algebras, and let `π₁ : A → B(H₁)`, `π₂ : B → B(H₂)` be star homomorphisms
-into the bounded operators on complex Hilbert spaces. They give the operator
-`(π₁ ⊗ π₂)(x) = spatialTensorLinearMap (TensorProduct.map π₁ π₂ x)` on the completed Hilbert
-tensor product `H₁ ⊗₂ H₂` for each `x ∈ A ⊗[ℂ] B`. This file proves that the norm of this operator
-does not depend on the choice of _faithful_ (injective) representations
-(`TauCeti.norm_spatialTensorLinearMap_map_eq`), and that faithful representations give the
-largest such norm (`TauCeti.norm_spatialTensorLinearMap_map_le`). For closed concrete
-C\*-algebras `A ⊆ B(E)` and `B ⊆ B(F)`, the spatial norm `‖x‖_min` of
-`TauCeti.Analysis.CStarAlgebra.SpatialNorm` is therefore the norm of `(π₁ ⊗ π₂)(x)` for every pair
-of faithful representations
-(`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_eq_spatialNorm`, Takesaki I,
+Let $`A` and $`B` be C\*-algebras, and let $`\pi_1 : A \to B(H_1)`, $`\pi_2 : B \to B(H_2)` be
+star homomorphisms into the bounded operators on complex Hilbert spaces. They give the operator
+$`(\pi_1 \otimes \pi_2)(x)`, the image under {name}`TauCeti.spatialTensorLinearMap` of
+{name}`TensorProduct.map` applied to $`\pi_1`, $`\pi_2` and $`x`, on the completed Hilbert
+tensor product $`H_1 \otimes_2 H_2` for each $`x \in A \otimes_{\mathbb{C}} B`. This file proves
+that the norm of this operator does not depend on the choice of _faithful_ (injective)
+representations ({forward}`TauCeti.norm_spatialTensorLinearMap_map_eq`), and that faithful
+representations give the largest such norm ({forward}`TauCeti.norm_spatialTensorLinearMap_map_le`).
+For closed concrete C\*-algebras $`A \subseteq B(E)` and $`B \subseteq B(F)`, the spatial norm
+$`\|x\|_{\min}` of {module}`TauCeti.Analysis.CStarAlgebra.SpatialNorm` is therefore the norm of
+$`(\pi_1 \otimes \pi_2)(x)` for every pair of faithful representations
+({forward}`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_eq_spatialNorm`, Takesaki I,
 Theorem IV.4.9), and it bounds that norm for every pair of representations
-(`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_le_spatialNorm`).
+({forward}`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_le_spatialNorm`).
 
-The proof treats one factor at a time. For `y ∈ A ⊗ B(F)` and a finite orthonormal family
-`e₁, …, eₙ` in `F`, contracting the second factor against the vector functionals `b ↦ ⟪eₖ, b eₗ⟫`
-(`LinearMap.tensorComponent`) gives a matrix `S ∈ Mₙ(A)`, and `π(S) ∈ Mₙ(B(H))` is the matrix of
-right slices `TensorProduct.sliceRight (eₗ) (eₖ)` of the operator `(π ⊗ 1)(y)`
-(`TauCeti.sliceRight_spatialTensorLinearMap`,
-`TauCeti.sliceRight_spatialTensorLinearMap_rTensor`). The norm of an operator on `H ⊗₂ F` is the
-supremum of the norms of these slice matrices over all finite orthonormal families
-(`TensorProduct.norm_ofMatrix_sliceRight_le`,
-`TensorProduct.opNorm_le_of_forall_norm_ofMatrix_sliceRight_le`). The matrix amplification of a
-star homomorphism of C\*-algebras is contractive, and isometric when the homomorphism is injective,
-so `‖π(S)‖ ≤ ‖S‖ = ‖σ(S)‖ ≤ ‖(σ ⊗ 1)(y)‖` for faithful `σ`. The second factor reduces to the first
-through the flip `H ⊗₂ K ≃ K ⊗₂ H` (`TauCeti.norm_spatialTensorLinearMap_comm`).
+The proof treats one factor at a time. For $`y \in A \otimes B(F)` and a finite orthonormal family
+$`e_1, \ldots, e_n` in $`F`, contracting the second factor against the vector functionals
+$`b \mapsto \langle e_k, b e_l \rangle` ({name}`LinearMap.tensorComponent`) gives a matrix
+$`S \in M_n(A)`, and $`\pi(S) \in M_n(B(H))` is the matrix of right slices
+$`\operatorname{sliceRight}(e_l, e_k)` ({name}`TensorProduct.sliceRight`) of the operator
+$`(\pi \otimes 1)(y)` ({name}`TauCeti.sliceRight_spatialTensorLinearMap`,
+{name}`TauCeti.sliceRight_spatialTensorLinearMap_rTensor`). The norm of an operator on
+$`H \otimes_2 F` is the supremum of the norms of these slice matrices over all finite orthonormal
+families ({name}`TensorProduct.norm_ofMatrix_sliceRight_le`,
+{name}`TensorProduct.opNorm_le_of_forall_norm_ofMatrix_sliceRight_le`). The matrix amplification
+of a star homomorphism of C\*-algebras is contractive, and isometric when the homomorphism is
+injective, so $`\|\pi(S)\| \le \|S\| = \|\sigma(S)\| \le \|(\sigma \otimes 1)(y)\|` for
+faithful $`\sigma`. The second factor reduces to the first through the flip
+$`H \otimes_2 K \simeq K \otimes_2 H` ({name}`TauCeti.norm_spatialTensorLinearMap_comm`).
 
 ## Main declarations
 
-* `TauCeti.norm_spatialTensorLinearMap_map_le`: `‖(π₁ ⊗ π₂)(x)‖ ≤ ‖(σ₁ ⊗ σ₂)(x)‖` when `σ₁` and
-  `σ₂` are injective.
-* `TauCeti.norm_spatialTensorLinearMap_map_eq`: _representation independence_, the norms agree
-  for any two pairs of faithful representations.
-* `NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_eq_spatialNorm`: for closed concrete
-  operator algebras, `‖(π₁ ⊗ π₂)(x)‖ = ‖x‖_min` for faithful `π₁`, `π₂`.
-* `NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_le_spatialNorm`:
-  `‖(π₁ ⊗ π₂)(x)‖ ≤ ‖x‖_min` for arbitrary star homomorphisms `π₁`, `π₂`.
+* {forward}`TauCeti.norm_spatialTensorLinearMap_map_le`:
+  $`\|(\pi_1 \otimes \pi_2)(x)\| \le \|(\sigma_1 \otimes \sigma_2)(x)\|` when $`\sigma_1` and
+  $`\sigma_2` are injective.
+* {forward}`TauCeti.norm_spatialTensorLinearMap_map_eq`: _representation independence_, the norms
+  agree for any two pairs of faithful representations.
+* {forward}`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_eq_spatialNorm`: for closed
+  concrete operator algebras, $`\|(\pi_1 \otimes \pi_2)(x)\| = \|x\|_{\min}` for faithful
+  $`\pi_1`, $`\pi_2`.
+* {forward}`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_le_spatialNorm`:
+  $`\|(\pi_1 \otimes \pi_2)(x)\| \le \|x\|_{\min}` for arbitrary star homomorphisms $`\pi_1`,
+  $`\pi_2`.
 
 ## References
 
@@ -79,8 +85,9 @@ variable {A B H K F : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- _One-sided comparison_: for a star homomorphism `π` and an injective star homomorphism `σ`
-of a C\*-algebra `A`, `‖(π ⊗ 1)(y)‖ ≤ ‖(σ ⊗ 1)(y)‖` for all `y ∈ A ⊗ B(F)`. -/
+/-- _One-sided comparison_: for a star homomorphism {lean}`π` and an injective star homomorphism
+{lean}`σ` of a C\*-algebra {lean}`A`,
+$`\|(\pi \otimes 1)(y)\| \le \|(\sigma \otimes 1)(y)\|` for all $`y \in A \otimes B(F)`. -/
 theorem norm_spatialTensorLinearMap_rTensor_le (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
     (σ : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (hσ : Function.Injective σ) (y : A ⊗[ℂ] (F →L[ℂ] F)) :
     ‖spatialTensorLinearMap ℂ H F H F ((π : A →ₗ[ℂ] H →L[ℂ] H).rTensor _ y)‖ ≤
@@ -102,9 +109,9 @@ theorem norm_spatialTensorLinearMap_rTensor_le (π : A →⋆ₙₐ[ℂ] (H →L
         simp [S, CStarMatrix.map, CStarMatrix.ofMatrix_apply]
     _ ≤ _ := norm_ofMatrix_sliceRight_le he _
 
-/-- _One-sided comparison in the second factor_: for a star homomorphism `π` and an injective
-star homomorphism `σ` of a C\*-algebra `B`, `‖(1 ⊗ π)(y)‖ ≤ ‖(1 ⊗ σ)(y)‖` for all
-`y ∈ B(E) ⊗ B`. -/
+/-- _One-sided comparison in the second factor_: for a star homomorphism {lean}`π` and an
+injective star homomorphism {lean}`σ` of a C\*-algebra {lean}`B`,
+$`\|(1 \otimes \pi)(y)\| \le \|(1 \otimes \sigma)(y)\|` for all $`y \in B(E) \otimes B`. -/
 theorem norm_spatialTensorLinearMap_lTensor_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] (π : B →⋆ₙₐ[ℂ] (H →L[ℂ] H))
     (σ : B →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (hσ : Function.Injective σ) (y : (E →L[ℂ] E) ⊗[ℂ] B) :
@@ -124,8 +131,9 @@ variable {H₁ H₂ K₁ K₂ : Type*} [NormedAddCommGroup H₁] [InnerProductSp
   [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
 
 /-- Faithful representations give the _largest_ spatial operator norm: for star homomorphisms
-`π₁`, `π₂` and injective star homomorphisms `σ₁`, `σ₂` of C\*-algebras `A`, `B`,
-`‖(π₁ ⊗ π₂)(x)‖ ≤ ‖(σ₁ ⊗ σ₂)(x)‖` for all `x ∈ A ⊗ B`. -/
+{lean}`π₁`, {lean}`π₂` and injective star homomorphisms {lean}`σ₁`, {lean}`σ₂` of C\*-algebras
+{lean}`A`, {lean}`B`, $`\|(\pi_1 \otimes \pi_2)(x)\| \le \|(\sigma_1 \otimes \sigma_2)(x)\|`
+for all $`x \in A \otimes B`. -/
 theorem norm_spatialTensorLinearMap_map_le (π₁ : A →⋆ₙₐ[ℂ] (H₁ →L[ℂ] H₁))
     (π₂ : B →⋆ₙₐ[ℂ] (H₂ →L[ℂ] H₂)) (σ₁ : A →⋆ₙₐ[ℂ] (K₁ →L[ℂ] K₁))
     (σ₂ : B →⋆ₙₐ[ℂ] (K₂ →L[ℂ] K₂)) (hσ₁ : Function.Injective σ₁)

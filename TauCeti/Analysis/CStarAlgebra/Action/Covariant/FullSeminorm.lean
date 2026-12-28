@@ -17,57 +17,60 @@ set_option doc.verso true
 /-!
 # The full C⋆-seminorm of a C⋆-dynamical system
 
-Let `α` be a point-norm continuous action of a locally compact group `G : Type u` on a possibly
-nonunital C⋆-algebra `A : Type v`, and let `μ` be a left Haar measure on `G`. The _full_ (or
-_universal_) seminorm of `f` in the twisted convolution algebra `C_c(G, A)` is
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` in universe $`u`
+on a possibly nonunital C⋆-algebra $`A` in universe $`v`, and let $`\mu` be a left Haar measure
+on $`G`. The _full_ (or _universal_) seminorm of $`f` in the twisted convolution algebra
+$`C_c(G, A)` is
 
-`‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖`,
+$`\|f\|_u = \sup \|(\pi \rtimes U)(f)\|`,
 
-the supremum over all covariant representations `(π, U)` of `α` of the norms of their integrated
-forms. The full crossed product `A ⋊_α G` is the completion of the convolution algebra for this
-seminorm.
+the supremum over all covariant representations $`(\pi, U)` of $`\alpha` of the norms of their
+integrated forms. The full crossed product $`A \rtimes_\alpha G` is the completion of the
+convolution algebra for this seminorm.
 
 To avoid quantifying over all universes, the supremum ranges over covariant representations on
-Hilbert spaces in the universe `max u v`. This loses nothing: every vector of a covariant
+Hilbert spaces in the universe $`\max(u, v)`. This loses nothing: every vector of a covariant
 representation on a Hilbert space in any universe lies in an invariant subspace isometric to a
-Hilbert space in the universe `max u v`, `CovariantRepresentation.exists_isometry_mapsTo_mem_range`.
+Hilbert space in the universe $`\max(u, v)`, by
+{name}`TauCeti.CStarAction.CovariantRepresentation.exists_isometry_mapsTo_mem_range`.
 So the integrated form of every covariant representation, in any universe, is bounded by the full
 seminorm.
 
 Every integrated form is bounded by the L¹ norm, so the supremum is finite and dominated by the L¹
 norm. Since every integrated form is a ⋆-homomorphism into a C⋆-algebra of bounded operators, the
 supremum is a submultiplicative, star-invariant seminorm satisfying the C⋆-identity
-`‖f⋆ * f‖ᵤ = ‖f‖ᵤ * ‖f‖ᵤ`. If `A` has a faithful representation `ρ` on a Hilbert space
-`H`, the integrated regular representation induced by `ρ` is injective, so the full
-seminorm is a norm.
+$`\|f^\star * f\|_u = \|f\|_u \cdot \|f\|_u`. If $`A` has a faithful representation $`\rho` on a
+Hilbert space $`H`, the integrated regular representation induced by $`\rho` is injective, so the
+full seminorm is a norm.
 
-The canonical left coefficient multiplier has bound `‖a‖` for the full seminorm, and twisted
+The canonical left coefficient multiplier has bound $`\|a\|` for the full seminorm, and twisted
 left translation preserves it and has continuous orbits. Under an integrated covariant
-representation these multipliers become `π(a) (π ⋊ U)(f)` and `U_r (π ⋊ U)(f)`, as expressed by
-`CovariantRepresentation.integratedOperator_smul` and
-`CovariantRepresentation.integratedOperator_translate`. These bounds allow the canonical left
-multipliers to extend to the crossed-product completion, without a faithful coefficient
-representation.
+representation these multipliers become $`\pi(a) (\pi \rtimes U)(f)` and
+$`U_r (\pi \rtimes U)(f)`, as expressed by
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator_smul` and
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator_translate`. These bounds
+allow the canonical left multipliers to extend to the crossed-product completion, without a
+faithful coefficient representation.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm`: the full C⋆-seminorm `‖·‖ᵤ` on the
-  twisted convolution algebra.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm`: the full C⋆-seminorm
+  $`\|\cdot\|_u` on the twisted convolution algebra.
 
 ## Main statements
 
-* `TauCeti.CStarAction.ConvolutionAlgebra.norm_integratedStarAlgHom_le_fullSeminorm`: every
-  integrated form, on a Hilbert space in any universe, is bounded by the full seminorm.
-* `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_le_iff`: the full seminorm is the least
-  such bound.
-* `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_le_norm`: the full seminorm is bounded by
-  the L¹ norm.
-* `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_mul_le`,
-  `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_star` and
-  `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_star_mul_self`: the full seminorm is a
-  C⋆-seminorm.
-* `TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_eq_zero_iff`: given a faithful
-  representation of `A`, the full seminorm is definite.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.norm_integratedStarAlgHom_le_fullSeminorm`:
+  every integrated form, on a Hilbert space in any universe, is bounded by the full seminorm.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_le_iff`: the full seminorm is the
+  least such bound.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_le_norm`: the full seminorm is
+  bounded by the L¹ norm.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_mul_le`,
+  {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_star` and
+  {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_star_mul_self`: the full
+  seminorm is a C⋆-seminorm.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm_eq_zero_iff`: given a faithful
+  representation of $`A`, the full seminorm is definite.
 
 ## References
 

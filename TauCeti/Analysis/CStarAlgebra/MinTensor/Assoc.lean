@@ -15,36 +15,43 @@ set_option doc.verso true
 /-!
 # Associativity of the minimal C\*-tensor product
 
-For C\*-algebras `A`, `B`, `C` the minimal tensor product is associative: there is a star
-isomorphism `TauCeti.MinTensorProduct.assoc : (A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` sending
-`(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`.
+For C\*-algebras $`A`, $`B`, $`C` the minimal tensor product is associative: there is a star
+isomorphism $`(A \otimes_{\min} B) \otimes_{\min} C \simeq A \otimes_{\min} (B \otimes_{\min} C)`,
+{forward}`TauCeti.MinTensorProduct.assoc`, sending $`(a \otimes b) \otimes c` to
+$`a \otimes (b \otimes c)`.
 
-The proof is spatial. Choose faithful representations `π`, `ρ`, `σ` of `A`, `B`, `C`
-(`TauCeti.CStarAlgebra.exists_faithful_nondegenerate_representation`). The spatial realizations
-of `A ⊗min B` and then of `(A ⊗min B) ⊗min C` by `π ⊗ ρ` and `σ` are
-injective (`TauCeti.MinTensorProduct.spatialTensorHom_injective`), and the same holds on the
-other side. The Hilbert-space associator `(E ⊗₂ F) ⊗₂ G ≃ E ⊗₂ (F ⊗₂ G)`
-(`TensorProduct.assocIsometryCompletion`) conjugates `(π a ⊗ ρ b) ⊗ σ c` to
-`π a ⊗ (ρ b ⊗ σ c)`, so the two realizations, after conjugation, have the same closed range.
+The proof is spatial. Choose faithful representations $`\pi`, $`\rho`, $`\sigma` of $`A`, $`B`,
+$`C`
+({name}`TauCeti.CStarAlgebra.exists_faithful_nondegenerate_representation`).
+The spatial realizations of $`A \otimes_{\min} B` and then of
+$`(A \otimes_{\min} B) \otimes_{\min} C` by $`\pi \otimes \rho` and $`\sigma` are injective
+({name}`TauCeti.MinTensorProduct.spatialTensorHom_injective`), and the same holds on the
+other side. The Hilbert-space associator
+$`(E \otimes_2 F) \otimes_2 G \simeq E \otimes_2 (F \otimes_2 G)`
+({name}`TensorProduct.assocIsometryCompletion`) conjugates
+$`(\pi(a) \otimes \rho(b)) \otimes \sigma(c)` to $`\pi(a) \otimes (\rho(b) \otimes \sigma(c))`, so
+the two realizations, after conjugation, have the same closed range.
 That range is identified through elementary tensors by
-`TauCeti.CStarTensorProduct.apply_mem_of_forall_tmul_mem`: a continuous linear map out of
-`X ⊗min Y` takes values in a closed submodule once it does on `x ⊗ y` for `x` and `y` in sets
-spanning dense subspaces of `X` and `Y`. The associator is the only star isomorphism with this
-action on elementary tensors (`TauCeti.MinTensorProduct.eq_assoc`), since maps out of
-`(A ⊗min B) ⊗min C` are determined on `(a ⊗ b) ⊗ c`
-(`TauCeti.CStarTensorProduct.starAlgHom_ext_threefold`).
+{name}`TauCeti.CStarTensorProduct.apply_mem_of_forall_tmul_mem`: a continuous linear map out of
+$`X \otimes_{\min} Y` takes values in a closed submodule once it does on $`x \otimes y` for $`x`
+and $`y` in sets spanning dense subspaces of $`X` and $`Y`. The associator is the only star
+isomorphism with this action on elementary tensors ({forward}`TauCeti.MinTensorProduct.eq_assoc`),
+since maps out of $`(A \otimes_{\min} B) \otimes_{\min} C` are determined on
+$`(a \otimes b) \otimes c`
+({name}`TauCeti.CStarTensorProduct.starAlgHom_ext_threefold`).
 
 ## Main declarations
 
-* `TauCeti.MinTensorProduct.assoc`: the associator `(A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)`.
+* {forward}`TauCeti.MinTensorProduct.assoc`: the associator
+  $`(A \otimes_{\min} B) \otimes_{\min} C \simeq A \otimes_{\min} (B \otimes_{\min} C)`.
 
 ## Main statements
 
-* `TauCeti.MinTensorProduct.assoc_of_of_tmul`: the associator on elementary tensors.
-* `TauCeti.MinTensorProduct.assoc_symm_of_tmul_of`: its inverse on elementary tensors.
-* `TauCeti.MinTensorProduct.eq_assoc`: uniqueness of the associator.
-* `TauCeti.MinTensorProduct.assoc_map`, `TauCeti.MinTensorProduct.assoc_symm_map`: naturality of
-  the associator and of its inverse.
+* {forward}`TauCeti.MinTensorProduct.assoc_of_of_tmul`: the associator on elementary tensors.
+* {forward}`TauCeti.MinTensorProduct.assoc_symm_of_tmul_of`: its inverse on elementary tensors.
+* {forward}`TauCeti.MinTensorProduct.eq_assoc`: uniqueness of the associator.
+* {forward}`TauCeti.MinTensorProduct.assoc_map`, {forward}`TauCeti.MinTensorProduct.assoc_symm_map`:
+  naturality of the associator and of its inverse.
 
 ## References
 
@@ -160,8 +167,9 @@ private theorem exists_assoc : ∃ e : MinTensorProduct (MinTensorProduct A B) C
 
 variable (A B C) in
 /-- *Associativity of the minimal C\*-tensor product*: the star isomorphism
-`(A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` sending `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`
-(`TauCeti.MinTensorProduct.assoc_of_of_tmul`). -/
+$`(A \otimes_{\min} B) \otimes_{\min} C \simeq A \otimes_{\min} (B \otimes_{\min} C)` sending
+$`(a \otimes b) \otimes c` to $`a \otimes (b \otimes c)`
+({forward}`TauCeti.MinTensorProduct.assoc_of_of_tmul`). -/
 def assoc : MinTensorProduct (MinTensorProduct A B) C ≃⋆ₐ[ℂ]
     MinTensorProduct A (MinTensorProduct B C) :=
   exists_assoc.choose

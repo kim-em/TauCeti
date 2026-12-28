@@ -19,48 +19,57 @@ set_option doc.verso true
 /-!
 # Ground states of C⋆-algebra dynamics
 
-Let `α` be a point-norm continuous real action on a possibly nonunital C⋆-algebra `A`. For a
-continuous linear functional `φ` and `a b : A`, a _ground-state function_ is a bounded
-continuous function `F` on the closed upper half-plane, holomorphic on the open upper
-half-plane, with boundary values `F t = φ (a α_t(b))` on the real axis. A _ground state_ is a
-state, a positive continuous functional of norm one, admitting a ground-state function for
-every pair `a, b`. This is the zero-temperature limit of the KMS condition: the strip
-`0 ≤ im z ≤ β` becomes the upper half-plane and the second boundary condition disappears.
-Bratteli and Robinson define ground states instead by the generator inequality
-`-i ω (a⋆ δ(a)) ≥ 0`; the analytic condition used here is equivalent to it, as shown below.
+Let $`\alpha` be a point-norm continuous real action on a possibly nonunital C⋆-algebra $`A`. For
+a continuous linear functional $`\varphi` and $`a, b \in A`, a _ground-state function_ is a
+bounded continuous function $`F` on the closed upper half-plane, holomorphic on the open upper
+half-plane, with boundary values $`F(t) = \varphi(a\,\alpha_t(b))` on the real axis. A _ground
+state_ is a state, a positive continuous functional of norm one, admitting a ground-state function
+for every pair $`a, b`. This is the zero-temperature limit of the KMS condition: the strip
+$`0 \le \operatorname{im} z \le \beta` becomes the upper half-plane and the second boundary
+condition disappears. Bratteli and Robinson define ground states instead by the generator
+inequality $`-i\,\omega(a^\star \delta(a)) \ge 0`; the analytic condition used here is equivalent
+to it, as shown below.
 
-The ground-state function of a pair is unique, `IsGroundStateFunction.eqOn`, by Schwarz
-reflection across the real axis, and it is bounded on the upper half-plane by `‖φ‖ ‖a‖ ‖b‖`,
-`IsGroundStateFunction.norm_le`, by the Phragmén–Lindelöf principle. When `b` is entire
-analytic the ground-state function is `z ↦ φ (a α_z(b))`. Since the pairs admitting
-ground-state functions are closed in the second coefficient, a state is a ground state exactly
-when `‖ω (a α_z(b))‖ ≤ ‖a‖ ‖b‖` for all `a`, all entire analytic `b` and `im z ≥ 0`,
-`isGroundState_iff_norm_apply_mul_entireExtension_le`.
+The ground-state function of a pair is unique,
+{forward}`TauCeti.CStarAction.IsGroundStateFunction.eqOn`, by Schwarz reflection across the real
+axis, and it is bounded on the upper half-plane by $`\|\varphi\| \|a\| \|b\|`,
+{forward}`TauCeti.CStarAction.IsGroundStateFunction.norm_le`, by the Phragmén–Lindelöf principle.
+When $`b` is entire analytic the ground-state function is $`z \mapsto \varphi(a\,\alpha_z(b))`.
+Since the pairs admitting ground-state functions are closed in the second coefficient, a state is
+a ground state exactly when $`\|\omega(a\,\alpha_z(b))\| \le \|a\| \|b\|` for all $`a`, all entire
+analytic $`b` and $`\operatorname{im} z \ge 0`,
+{forward}`TauCeti.CStarAction.isGroundState_iff_norm_apply_mul_entireExtension_le`.
 
-Ground states are invariant, `IsGroundState.apply_action`: for entire analytic `b`, letting
-`a` run through an approximate unit bounds `z ↦ ω (α_z(b))` on the upper half-plane, and the
-star relation `α_z(b)⋆ = α_{conj z}(b⋆)` bounds it on the lower half-plane, so it is constant
-by Liouville's theorem. Every state is a ground state of the trivial dynamics,
-`isGroundState_trivial_iff`.
+Ground states are invariant, {forward}`TauCeti.CStarAction.IsGroundState.apply_action`: for entire
+analytic $`b`, letting $`a` run through an approximate unit bounds $`z \mapsto \omega(\alpha_z(b))`
+on the upper half-plane, and the star relation $`\alpha_z(b)^\star = \alpha_{\bar z}(b^\star)`
+bounds it on the lower half-plane, so it is constant by Liouville's theorem. Every state is a
+ground state of the trivial dynamics, {forward}`TauCeti.CStarAction.isGroundState_trivial_iff`.
 
-For a ground state `ω`, an entire analytic `a` and `s ≥ 0`, the imaginary-time correlation
-`ω (a⋆ α_{is}(a))` is at most its value `ω (a⋆ a)` at `s = 0`,
-`IsGroundState.apply_star_mul_entireExtension_mul_I_le`. Consequently ground states satisfy the
-generator inequality `-i ω (a⋆ δ(a)) ≥ 0`, where `δ` is the generator of the dynamics: first for
-entire analytic `a`, and then for every `a` in the domain of `δ`, since the entire analytic
-elements form a core, `IsGroundState.neg_I_mul_apply_star_mul_generator_nonneg`.
+For a ground state $`\omega`, an entire analytic $`a` and $`s \ge 0`, the imaginary-time
+correlation $`\omega(a^\star \alpha_{is}(a))` is at most its value $`\omega(a^\star a)` at
+$`s = 0`,
+{forward}`TauCeti.CStarAction.IsGroundState.apply_star_mul_entireExtension_mul_I_le`.
+Consequently ground states satisfy the generator inequality $`-i\,\omega(a^\star \delta(a)) \ge 0`,
+where $`\delta` is the generator of the dynamics: first for entire analytic $`a`, and then for
+every $`a` in the domain of $`\delta`, since the entire analytic elements form a core,
+{forward}`TauCeti.CStarAction.IsGroundState.neg_I_mul_apply_star_mul_generator_nonneg`.
 
 Conversely, a state satisfying the generator inequality on entire analytic elements is a ground
-state, `IsGroundState.of_neg_I_mul_apply_star_mul_generator_nonneg`. For entire analytic `b` and
-`v` in the closed upper half-plane, the inequality makes `t ↦ ω ((α_{tv}(b))⋆ α_{tv}(b))` antitone
-on the real line, so `ω ((α_z(b))⋆ α_z(b)) ≤ ‖b‖ ^ 2` when `im z ≥ 0`. The Cauchy–Schwarz
-inequality turns this into the analytic bound `‖ω (a α_z(b))‖ ≤ ‖a‖ ‖b‖`. So ground states are
-exactly the states satisfying the generator inequality on the generator domain,
-`isGroundState_iff_neg_I_mul_apply_star_mul_generator_nonneg`.
+state,
+{forward}`TauCeti.CStarAction.IsGroundState.of_neg_I_mul_apply_star_mul_generator_nonneg`.
+For entire analytic $`b` and $`v` in the closed upper half-plane, the inequality makes
+$`t \mapsto \omega((\alpha_{tv}(b))^\star \alpha_{tv}(b))` antitone on the real line, so
+$`\omega((\alpha_z(b))^\star \alpha_z(b)) \le \|b\|^2` when $`\operatorname{im} z \ge 0`. The
+Cauchy–Schwarz inequality turns this into the analytic bound
+$`\|\omega(a\,\alpha_z(b))\| \le \|a\| \|b\|`. So ground states are exactly the states satisfying
+the generator inequality on the generator domain,
+{forward}`TauCeti.CStarAction.isGroundState_iff_neg_I_mul_apply_star_mul_generator_nonneg`.
 
-Weak-\* limits of β-KMS states as `β → +∞` are ground states whenever the limit is a state,
-`IsGroundState.of_tendsto_isKMSState`; on a unital algebra the limit is automatically a state,
-`IsGroundState.of_tendsto_isKMSState_of_unital`.
+Weak-\* limits of β-KMS states as $`\beta \to +\infty` are ground states whenever the limit is a
+state, {forward}`TauCeti.CStarAction.IsGroundState.of_tendsto_isKMSState`; on a unital algebra the
+limit is automatically a state,
+{forward}`TauCeti.CStarAction.IsGroundState.of_tendsto_isKMSState_of_unital`.
 
 ## References
 
@@ -467,10 +476,10 @@ theorem isGroundState_iff_neg_I_mul_apply_star_mul_generator_nonneg :
 
 /-! # Zero-temperature limits of KMS states -/
 
-/-- *Zero-temperature limits of KMS states are ground states.* If `β i → +∞`, the states
-`ω' i` are eventually `β i`-KMS states, and they converge pointwise to a positive functional `ω`
-of norm one, then `ω` is a ground state. The norm condition cannot be dropped for nonunital
-`A`, where states may converge weak-\* to `0`. -/
+/-- *Zero-temperature limits of KMS states are ground states.* If $`\beta_i \to +\infty`, the
+states $`\omega'_i` are eventually $`\beta_i`-KMS states, and they converge pointwise to a positive
+functional {lean}`ω` of norm one, then {lean}`ω` is a ground state. The norm condition cannot be
+dropped for nonunital {lean}`A`, where states may converge weak-\* to {lean}`(0 : A →L[ℂ] ℂ)`. -/
 theorem IsGroundState.of_tendsto_isKMSState {ι : Type*} {l : Filter ι} [l.NeBot] {β : ι → ℝ}
     (hβ : Tendsto β l atTop) {ω' : ι → A →P[ℂ] ℂ}
     (hω' : ∀ᶠ i in l, α.IsKMSState (β i) (ω' i))

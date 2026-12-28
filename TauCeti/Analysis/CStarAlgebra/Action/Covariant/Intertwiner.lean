@@ -12,31 +12,37 @@ set_option doc.verso true
 /-!
 # Recovering covariant pairs and their intertwiners from integrated forms
 
-Let `(π, U)` be a covariant representation of a point-norm continuous action `α` of `G` on a
-possibly nonunital C⋆-algebra `A`, and let `π ⋊ U` be its integrated form on `C_c(G, A)` with
-respect to a left-invariant measure. The integrated form turns the canonical left multipliers of
-the convolution algebra into the operators of the pair:
+Let $`(\pi, U)` be a covariant representation of a point-norm continuous action $`\alpha` of
+$`G` on a possibly nonunital C⋆-algebra $`A`, and let $`\pi \rtimes U` be its integrated form on
+$`C_c(G, A)` with respect to a left-invariant measure. The integrated form turns the canonical left
+multipliers of the convolution algebra into the operators of the pair:
 
-`(π ⋊ U)(a • f) = π(a) (π ⋊ U)(f)` and `(π ⋊ U)(r • f) = U_r (π ⋊ U)(f)`,
+$`(\pi \rtimes U)(a \cdot f) = \pi(a) (\pi \rtimes U)(f)` and
+$`(\pi \rtimes U)(r \cdot f) = U_r (\pi \rtimes U)(f)`,
 
-where `(a • f) s = a * f s` and `(r • f) s = α r (f (r⁻¹ * s))` is `CStarAction.translate`;
-these are `integratedOperator_smul` and `integratedOperator_translate`. When `π` is
-nondegenerate the vectors `(π ⋊ U)(f) v` span a dense subspace, so these formulas determine
-`π(a)` and `U_r` from the integrated form. Consequently:
+where $`(a \cdot f)(s) = a f(s)` and $`(r \cdot f)(s) = \alpha_r(f(r^{-1} s))` is
+{name}`TauCeti.CStarAction.translate`; these are
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator_smul` and
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator_translate`. When $`\pi` is
+nondegenerate the vectors $`(\pi \rtimes U)(f) v` span a dense subspace, so these formulas
+determine $`\pi(a)` and $`U_r` from the integrated form. Consequently:
 
 * a covariant pair with nondegenerate coefficient representation is determined by its integrated
-  form, `CovariantRepresentation.ext_integratedOperator`;
+  form, {forward}`TauCeti.CStarAction.CovariantRepresentation.ext_integratedOperator`;
 * a bounded operator intertwines two covariant pairs exactly when it intertwines their integrated
-  forms, provided the source pair is nondegenerate, `comp_integratedOperator_iff`; the forward
-  implication `comp_integratedOperator` needs no nondegeneracy. In particular a unitary
-  equivalence of covariant pairs is the same as a unitary equivalence of their integrated forms;
+  forms, provided the source pair is nondegenerate,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.comp_integratedOperator_iff`; the forward
+  implication {forward}`TauCeti.CStarAction.CovariantRepresentation.comp_integratedOperator` needs
+  no nondegeneracy. In particular a unitary equivalence of covariant pairs is the same as a unitary
+  equivalence of their integrated forms;
 * the commutant of the integrated form is the commutant of the pair,
-  `centralizer_range_integratedOperator`, so the pair is irreducible exactly when its integrated
-  form is.
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.centralizer_range_integratedOperator`, so
+  the pair is irreducible exactly when its integrated form is.
 
-No unit in `A`, separability, second countability or σ-finiteness is assumed. Density of the
+No unit in $`A`, separability, second countability or σ-finiteness is assumed. Density of the
 integrated ranges uses local compactness, the R₁ axiom and positivity of the measure on nonempty
-open sets, as in `dense_span_integratedOperator_iff`.
+open sets, as in
+{name}`TauCeti.CStarAction.CovariantRepresentation.dense_span_integratedOperator_iff`.
 
 ## References
 

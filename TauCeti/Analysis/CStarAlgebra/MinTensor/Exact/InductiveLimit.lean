@@ -14,34 +14,37 @@ set_option doc.verso true
 /-!
 # Exactness passes to inductive limits with injective connecting maps
 
-Let `L` be the C\*-inductive limit (`TauCeti.CStarInductiveLimit`) of a directed system of
-C\*-algebras `A i` whose connecting maps are injective. If every `A i` is exact, so is `L`
+Let $`L` be the C\*-inductive limit ({name}`TauCeti.CStarInductiveLimit`) of a directed system
+of C\*-algebras $`A_i` whose connecting maps are injective. If every $`A_i` is exact, so is $`L`
 (Blackadar IV.3.4.5, the case of injective connecting maps). This is a special case of a more
-general statement: a C\*-algebra `L` is exact when it carries injective maps `φ i : A i → L` from
-exact C\*-algebras whose ranges are directed and have dense union.
+general statement: a C\*-algebra $`L` is exact when it carries injective maps
+$`\varphi_i : A_i \to L` from exact C\*-algebras whose ranges are directed and have dense union.
 
 The proof uses the quotient-norm formulation of exactness
-(`TauCeti.CStarAlgebra.isExact_iff_norm_map_mkStarAlgHom_eq_infDist`). For a closed ideal `J` of
-`B`, the elements `u ∈ L ⊗min B` at which the norm of the image in `L ⊗min (B/J)` equals the
-distance to the image of `L ⊗min J` form a closed set. It contains the image of each
-`A i ⊗min B`: the map `A i ⊗min B → L ⊗min B` is isometric, since `φ i` is injective
-(`TauCeti.MinTensorProduct.norm_map`), and it sends the image of `A i ⊗min J` into that of
-`L ⊗min J`, so exactness of `A i` gives the inequality that is not automatic. These images are
-directed, since `φ i` factors through `φ k` when its range lies in that of `φ k`
-(`NonUnitalStarAlgHom.exists_comp_eq_of_range_le`), and their union is dense, so the set is
-everything. For inductive limits the maps are the canonical maps `TauCeti.CStarInductiveLimit.of`,
-injective by `TauCeti.CStarInductiveLimit.of_injective`, and the density of the images of the
-`A i ⊗min B` (`TauCeti.CStarInductiveLimit.dense_iUnion_range_minTensorProductMap`) holds for every
+({name}`TauCeti.CStarAlgebra.isExact_iff_norm_map_mkStarAlgHom_eq_infDist`). For a closed ideal
+$`J` of $`B`, the elements $`u \in L \otimes_{\min} B` at which the norm of the image in
+$`L \otimes_{\min} (B/J)` equals the distance to the image of $`L \otimes_{\min} J` form a closed
+set. It contains the image of each $`A_i \otimes_{\min} B`: the map
+$`A_i \otimes_{\min} B \to L \otimes_{\min} B` is isometric, since $`\varphi_i` is injective
+({name}`TauCeti.MinTensorProduct.norm_map`), and it sends the image of $`A_i \otimes_{\min} J`
+into that of $`L \otimes_{\min} J`, so exactness of $`A_i` gives the inequality that is not
+automatic. These images are directed, since $`\varphi_i` factors through $`\varphi_k` when its
+range lies in that of $`\varphi_k` ({name}`NonUnitalStarAlgHom.exists_comp_eq_of_range_le`), and
+their union is dense, so the set is everything. For inductive limits the maps are the canonical
+maps {name}`TauCeti.CStarInductiveLimit.of`, injective by
+{name}`TauCeti.CStarInductiveLimit.of_injective`, and the density of the images of the
+$`A_i \otimes_{\min} B`
+({forward}`TauCeti.CStarInductiveLimit.dense_iUnion_range_minTensorProductMap`) holds for every
 directed system.
 
 ## Main statements
 
-* `TauCeti.CStarAlgebra.isExact_of_dense_iUnion_range`: a C\*-algebra with a directed family of
-  injective maps from exact C\*-algebras whose ranges have dense union is exact.
-* `TauCeti.CStarInductiveLimit.dense_iUnion_range_minTensorProductMap`: the images of the
-  `A i ⊗min B` are dense in `L ⊗min B`.
-* `TauCeti.CStarInductiveLimit.isExact`: the inductive limit of exact C\*-algebras along injective
-  connecting maps is exact.
+* {forward}`TauCeti.CStarAlgebra.isExact_of_dense_iUnion_range`: a C\*-algebra with a directed
+  family of injective maps from exact C\*-algebras whose ranges have dense union is exact.
+* {forward}`TauCeti.CStarInductiveLimit.dense_iUnion_range_minTensorProductMap`: the images of the
+  $`A_i \otimes_{\min} B` are dense in $`L \otimes_{\min} B`.
+* {forward}`TauCeti.CStarInductiveLimit.isExact`: the inductive limit of exact C\*-algebras along
+  injective connecting maps is exact.
 
 ## References
 
@@ -66,8 +69,9 @@ variable {ι : Type*} {A : ι → Type*} [∀ i, NonUnitalCStarAlgebra (A i)] {L
   [NonUnitalCStarAlgebra L] {B : Type*} [NonUnitalCStarAlgebra B]
 
 open TwoSidedIdeal.Quotient in
-/-- *Exactness of a dense directed union of exact C\*-algebras*: if `φ i : A i → L` are injective,
-their ranges are directed with dense union, and every `A i` is exact, then `L` is exact. -/
+/-- *Exactness of a dense directed union of exact C\*-algebras*: if the components
+$`\varphi_i : A_i \to L` of {lean}`φ` are injective, their ranges are directed with dense union,
+and every $`A_i` is exact, then {lean}`L` is exact. -/
 theorem CStarAlgebra.isExact_of_dense_iUnion_range (φ : ∀ i, A i →⋆ₙₐ[ℂ] L)
     (hφ : ∀ i, Function.Injective (φ i)) (hdir : Directed (· ≤ ·) fun i ↦ (φ i).range)
     (hd : Dense (⋃ i, Set.range (φ i))) [∀ i, CStarAlgebra.IsExact.{w} (A i)] :
@@ -137,7 +141,7 @@ theorem dense_iUnion_range_minTensorProductMap :
     (dense_iUnion_range_of A f)
 
 /-- *Exactness passes to inductive limits with injective connecting maps* (Blackadar
-IV.3.4.5): if the connecting maps are injective and every `A i` is exact, the C\*-inductive limit
+IV.3.4.5): if the connecting maps are injective and every $`A_i` is exact, the C\*-inductive limit
 is exact. -/
 theorem isExact (hf : ∀ i j (h : i ≤ j), Function.Injective (f i j h))
     [∀ i, CStarAlgebra.IsExact.{w} (A i)] :

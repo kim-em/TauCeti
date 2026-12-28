@@ -14,14 +14,22 @@ set_option doc.verso true
 /-!
 # Nondegenerate homomorphisms into multiplier algebras
 
-A `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` between C⋆-algebras is _nondegenerate_
-(`NonUnitalStarAlgHom.IsMultiplierNondegenerate`) when `(φ a).fst b` — equivalently `(φ a).snd b`
-(`isMultiplierNondegenerate_iff_dense_snd`) — has dense span in `B`, or `(φ e).fst b → b` /
-`(φ e).snd b → b` along norm-bounded approximate units (`isMultiplierNondegenerate_iff_tendsto_fst`,
-`isMultiplierNondegenerate_iff_tendsto_snd`). Every nondegenerate `φ` extends uniquely to
-`φ' := φ.extendToMultiplier hφ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` with `φ' m * φ a = φ (m.fst a)` and
-`φ a * φ' m = φ (m.snd a)`, preserving strict continuity on norm-bounded families and composing
-(`extendToMultiplier_comp`, `multiplierExtension_comp`).
+A $`\mathbb{C}`-linear non-unital $`\star`-algebra homomorphism
+$`\varphi : A \to \mathcal{M}(\mathbb{C}, B)` between C⋆-algebras is _nondegenerate_
+({forward}`NonUnitalStarAlgHom.IsMultiplierNondegenerate`) when the elements
+$`\varphi(a).\mathrm{fst}(b)` — equivalently $`\varphi(a).\mathrm{snd}(b)`
+({forward}`NonUnitalStarAlgHom.isMultiplierNondegenerate_iff_dense_snd`) — have dense span in
+$`B`, or $`\varphi(e).\mathrm{fst}(b) \to b` and $`\varphi(e).\mathrm{snd}(b) \to b` along
+norm-bounded approximate units
+({forward}`NonUnitalStarAlgHom.isMultiplierNondegenerate_iff_tendsto_fst` and
+{forward}`NonUnitalStarAlgHom.isMultiplierNondegenerate_iff_tendsto_snd`). Every nondegenerate
+$`\varphi` extends uniquely to a $`\mathbb{C}`-linear unital $`\star`-algebra homomorphism
+$`\varphi' : \mathcal{M}(\mathbb{C}, A) \to \mathcal{M}(\mathbb{C}, B)`
+({forward}`NonUnitalStarAlgHom.extendToMultiplier`) with
+$`\varphi'(m)\,\varphi(a) = \varphi(m.\mathrm{fst}(a))` and
+$`\varphi(a)\,\varphi'(m) = \varphi(m.\mathrm{snd}(a))`, preserving strict continuity on
+norm-bounded families and composing ({forward}`NonUnitalStarAlgHom.extendToMultiplier_comp` and
+{forward}`NonUnitalStarAlgHom.multiplierExtension_comp`).
 
 ## References
 

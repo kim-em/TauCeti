@@ -13,27 +13,30 @@ set_option doc.verso true
 /-!
 # Invariant star subalgebras and ideals in twisted convolution algebras
 
-Let `α` be a point-norm continuous action of a locally compact group `G` on a C⋆-algebra `A`, and
-let `I` be a closed `α`-invariant nonunital star subalgebra of `A` equipped with the restricted
-action `hI.restrict` and equivariant inclusion `hI.subtypeHom`.
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` on a C⋆-algebra
+$`A`, and let $`I` be a closed $`\alpha`-invariant nonunital star subalgebra of $`A` equipped with
+the restricted action {name}`IsInvariant.restrict` and equivariant inclusion
+{name}`IsInvariant.subtypeHom`.
 
-* `hI.subtypeHom.convolutionMap μ` is injective and its range consists of those compactly
-  supported functions taking all values in `I`;
-* when `I` is a left (hence two-sided) star ideal of `A`, that range absorbs twisted convolution
+* the map {name}`TauCeti.CStarAction.Hom.convolutionMap` of this inclusion at $`\mu` is
+  injective and its range consists of those compactly supported functions taking all values in
+  $`I`;
+* when $`I` is a left (hence two-sided) star ideal of $`A`, that range absorbs twisted convolution
   on both the left and the right.
 
-These compact-support results require only finiteness of `μ` on compact sets; no Haar invariance,
-unitality, separability, or global σ-finiteness is assumed.
+These compact-support results require only finiteness of $`\mu` on compact sets; no Haar
+invariance, unitality, separability, or global σ-finiteness is assumed.
 
 ## Main statements
 
-* `IsInvariant.convolutionMap_subtypeHom_injective`: injectivity of the induced map of
+* {forward}`IsInvariant.convolutionMap_subtypeHom_injective`: injectivity of the induced map of
   compact-support twisted convolution algebras from a closed invariant star subalgebra.
-* `IsInvariant.mem_range_convolutionMap_subtypeHom_iff`: pointwise characterization of the image
-  of `C_c(G, I)` inside `ConvolutionAlgebra α μ`.
-* `IsInvariant.mul_mem_range_convolutionMap_subtypeHom_left` and
-  `IsInvariant.mul_mem_range_convolutionMap_subtypeHom_right`: two-sided ideal absorption in the
-  compact-support twisted convolution algebra.
+* {forward}`IsInvariant.mem_range_convolutionMap_subtypeHom_iff`: pointwise characterization of
+  the image of $`C_c(G, I)` inside {name}`TauCeti.CStarAction.ConvolutionAlgebra` of $`\alpha`
+  and $`\mu`.
+* {forward}`IsInvariant.mul_mem_range_convolutionMap_subtypeHom_left` and
+  {forward}`IsInvariant.mul_mem_range_convolutionMap_subtypeHom_right`: two-sided ideal absorption
+  in the compact-support twisted convolution algebra.
 
 ## References
 

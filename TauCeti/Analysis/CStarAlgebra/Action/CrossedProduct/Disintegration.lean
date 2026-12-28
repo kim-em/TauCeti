@@ -14,46 +14,51 @@ set_option doc.verso true
 /-!
 # Nondegenerate representations of the full crossed product come from covariant pairs
 
-Let `L` be a nondegenerate representation of the full crossed product `A ⋊_α G` on a Hilbert
-space `H`. Extending `L` to the multiplier algebra by `NonUnitalStarAlgHom.multiplierExtension`
-(written `L'`) and composing with the canonical multipliers `i_A` and `i_G` gives a covariant pair
+Let $`L` be a nondegenerate representation of the full crossed product $`A \rtimes_\alpha G` on a
+Hilbert space $`H`. Extending $`L` to the multiplier algebra by
+{name}`NonUnitalStarAlgHom.multiplierExtension` (written $`L'`) and composing with the canonical
+multipliers $`i_A` and $`i_G` gives a covariant pair
 
-`π(a) = L'(i_A(a))` and `U_s = L'(i_G(s))`,
+$`\pi(a) = L'(i_A(a))` and $`U_s = L'(i_G(s))`,
 
-`NonUnitalStarAlgHom.toCovariantRepresentation`. Its coefficient representation is nondegenerate
-and its extended integrated form is `L` itself. Together with the uniqueness theorem
-`CovariantRepresentation.ext_integratedFull`, this makes integration a bijection between covariant
-pairs with nondegenerate coefficient representation and nondegenerate representations of the full
-crossed product.
+{forward}`NonUnitalStarAlgHom.toCovariantRepresentation`. Its coefficient representation is
+nondegenerate and its extended integrated form is $`L` itself. Together with the uniqueness theorem
+{name}`TauCeti.CStarAction.CovariantRepresentation.ext_integratedFull`, this makes integration a
+bijection between covariant pairs with nondegenerate coefficient representation and nondegenerate
+representations of the full crossed product.
 
 The key identity is the integral formula
-`∫ i_A(f(s)) i_G(s) y dμ(s) = f * y` for `f` compactly supported and `y` in the full crossed
-product, `FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_fst`.
+$`\int i_A(f(s))\, i_G(s)\, y \, d\mu(s) = f * y` for $`f` compactly supported and $`y` in the
+full crossed product,
+{name}`TauCeti.CStarAction.FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_fst`.
 
 No unit, separability or σ-finiteness is assumed, and the Hilbert space may lie in any universe.
 
 ## Main declarations
 
-* `NonUnitalStarAlgHom.toCovariantRepresentation`: the covariant pair of a nondegenerate
+* {forward}`NonUnitalStarAlgHom.toCovariantRepresentation`: the covariant pair of a nondegenerate
   representation of the full crossed product.
-* `NonUnitalStarAlgHom.integratedFull_toCovariantRepresentation`: its integrated form is the
-  given representation.
-* `TauCeti.CStarAction.CovariantRepresentation.toCovariantRepresentation_integratedFull`,
-  `CovariantRepresentation.multiplierExtension_integratedFull_coefficientMultiplier`,
-  `CovariantRepresentation.multiplierExtension_integratedFull_groupMultiplier`,
-  `CovariantRepresentation.eq_integratedFull_iff`: a covariant pair with nondegenerate coefficient
-  representation is recovered from the multiplier extension of its integrated form, characterizing
-  `P.integratedFull μ` among nondegenerate representations.
-* `NonUnitalStarAlgHom.IsNondegenerate.existsUnique_covariantRepresentation_integratedFull`: every
-  nondegenerate representation is the integrated form of a unique covariant pair with
+* {forward}`NonUnitalStarAlgHom.integratedFull_toCovariantRepresentation`: its integrated form is
+  the given representation.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.toCovariantRepresentation_integratedFull`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.multiplierExtension_integratedFull_coefficientMultiplier`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.multiplierExtension_integratedFull_groupMultiplier`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.eq_integratedFull_iff`: a covariant pair
+  with nondegenerate coefficient representation is recovered from the multiplier extension of its
+  integrated form, characterizing the integrated form
+  {name (full := TauCeti.CStarAction.CovariantRepresentation.integratedFull)}`integratedFull`
+  of $`P` with respect to $`\mu` among nondegenerate representations.
+* {forward}`NonUnitalStarAlgHom.IsNondegenerate.existsUnique_covariantRepresentation_integratedFull`:
+  every nondegenerate representation is the integrated form of a unique covariant pair with
   nondegenerate coefficient representation.
 
 ## References
 
 * Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 2.40, whose proof we follow
-  through the canonical multipliers `FullCrossedProduct.coefficientMultiplier` and
-  `FullCrossedProduct.groupMultiplier` and the multiplier extension of a nondegenerate
-  representation.
+  through the canonical multipliers
+  {name}`TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier` and
+  {name}`TauCeti.CStarAction.FullCrossedProduct.groupMultiplier` and the multiplier extension
+  of a nondegenerate representation.
 -/
 
 public section

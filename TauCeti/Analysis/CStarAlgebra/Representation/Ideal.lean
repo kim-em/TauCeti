@@ -13,27 +13,32 @@ set_option doc.verso true
 /-!
 # Extensions of Hilbert-space representations from closed ideals
 
-Composing `π.nonUnitalMultiplierExtension : 𝓜(ℂ, I) →⋆ₙₐ[ℂ] (H →L[ℂ] H)` with the canonical
-multiplier homomorphism `I.multiplierHom hmul : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` extends any (possibly
-degenerate) Hilbert-space representation `π : I →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a closed two-sided star
-ideal `I` of a C⋆-algebra `A` to a representation `π.idealExtension hmul : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`
-on the _same_ Hilbert space `H`, with the same essential subspace. Keeping the ambient Hilbert
+Composing the extension {name}`NonUnitalStarAlgHom.nonUnitalMultiplierExtension` of $`\pi` to
+the multiplier algebra $`\mathcal{M}(\mathbb{C}, I)` (a {name}`DoubleCentralizer`) with the
+canonical multiplier homomorphism {name}`NonUnitalStarSubalgebra.multiplierHom` from $`A` to
+$`\mathcal{M}(\mathbb{C}, I)` extends any (possibly degenerate) Hilbert-space representation
+$`\pi` of a closed two-sided star ideal $`I` of a C⋆-algebra $`A` (a non-unital star algebra
+homomorphism from $`I` to the continuous $`\mathbb{C}`-linear operators on $`H`) to the
+representation {forward}`NonUnitalStarAlgHom.idealExtension` of $`\pi` on $`A`, on the _same_
+Hilbert space $`H`, with the same essential subspace. Keeping the ambient Hilbert
 space unchanged allows covariant representations of C⋆-dynamical systems on closed invariant ideals
 to extend with the same unitary group representation.
 
 ## Main definitions and results
 
-* `NonUnitalStarAlgHom.idealExtension`: extension of a representation `π : I →⋆ₙₐ[ℂ] (H →L[ℂ] H)`
-  of a closed two-sided star ideal `I` of `A` to `A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` on the same `H`, with
-  `idealExtension_coe` and `idealExtension_comp_subtype`.
-* `NonUnitalStarAlgHom.eq_idealExtension_iff` and
-  `NonUnitalStarAlgHom.eq_idealExtension_of_apply_coe`: uniqueness characterizations of the
-  extended representation.
-* `NonUnitalStarAlgHom.essentialSubspace_idealExtension` and
-  `NonUnitalStarAlgHom.isNondegenerate_idealExtension_iff`: preservation of essential subspaces and
-  nondegeneracy.
-* `NonUnitalStarAlgHom.commute_nonUnitalMultiplierExtension_one`: the essential projection of a
-  representation restricted to a closed two-sided star ideal commutes with every ambient operator.
+* {forward}`NonUnitalStarAlgHom.idealExtension`: extension of a representation $`\pi` of a closed
+  two-sided star ideal $`I` of $`A` on $`H` to a representation of $`A` on the same $`H`, with
+  {forward}`NonUnitalStarAlgHom.idealExtension_coe` and
+  {forward}`NonUnitalStarAlgHom.idealExtension_comp_subtype`.
+* {forward}`NonUnitalStarAlgHom.eq_idealExtension_iff` and
+  {forward}`NonUnitalStarAlgHom.eq_idealExtension_of_apply_coe`: uniqueness characterizations of
+  the extended representation.
+* {forward}`NonUnitalStarAlgHom.essentialSubspace_idealExtension` and
+  {forward}`NonUnitalStarAlgHom.isNondegenerate_idealExtension_iff`: preservation of essential
+  subspaces and nondegeneracy.
+* {forward}`NonUnitalStarAlgHom.commute_nonUnitalMultiplierExtension_one`: the essential
+  projection of a representation restricted to a closed two-sided star ideal commutes with every
+  ambient operator.
 
 ## References
 

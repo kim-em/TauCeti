@@ -16,62 +16,77 @@ set_option doc.verso true
 /-!
 # Full crossed products by discrete groups
 
-Let `G` be a discrete group with counting measure and `α` an action of `G` on a unital
-C⋆-algebra `A`. The point mass `δ_1 ⊗ 1` is a unit of the twisted convolution algebra
-(`ConvolutionAlgebra.single_one_one_mul`), so the full crossed product `A ⋊_α G` is a unital
-C⋆-algebra (`FullCrossedProduct.instCStarAlgebra`). The point masses `δ_g ⊗ 1` are unitaries of
-`A ⋊_α G` forming a homomorphism `FullCrossedProduct.groupUnitary : G →* unitary (A ⋊_α G)`, and
-the point masses `δ_1 ⊗ a` form a unital ⋆-homomorphism `FullCrossedProduct.coefficient` from `A`.
-Every point mass factors as `δ_g ⊗ a = (δ_1 ⊗ a) (δ_g ⊗ 1)`
-(`FullCrossedProduct.of_single_eq_coefficient_mul_groupUnitary`), and the canonical unitaries
-implement the action, `u_g a = α_g(a) u_g` (`FullCrossedProduct.groupUnitary_mul_coefficient`).
+Let $`G` be a discrete group with counting measure and $`\alpha` an action of $`G` on a unital
+C⋆-algebra $`A`. The point mass $`\delta_1 \otimes 1` is a unit of the twisted convolution algebra
+({name}`TauCeti.CStarAction.ConvolutionAlgebra.single_one_one_mul`), so the full crossed product
+$`A \rtimes_\alpha G` is a unital C⋆-algebra
+({forward}`TauCeti.CStarAction.FullCrossedProduct.instCStarAlgebra`). The point masses
+$`\delta_g \otimes 1` are unitaries of $`A \rtimes_\alpha G` forming a homomorphism
+$`G \to^* \operatorname{unitary}(A \rtimes_\alpha G)`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.groupUnitary`), and the point masses
+$`\delta_1 \otimes a` form a unital ⋆-homomorphism from $`A`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.coefficient`). Every point mass factors as
+$`\delta_g \otimes a = (\delta_1 \otimes a) (\delta_g \otimes 1)`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.of_single_eq_coefficient_mul_groupUnitary`),
+and the canonical unitaries implement the action, $`u_g a = \alpha_g(a) u_g`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.groupUnitary_mul_coefficient`).
 
-*Universal property.* A covariant pair `(ρ, u)` in a unital C⋆-algebra `B`, a unital
-⋆-homomorphism `ρ : A → B` and a homomorphism `u : G → unitary B` with `u_g ρ(a) = ρ(α_g a) u_g`
-(`FullCrossedProduct.CovariantPair`), integrates to the unique unital ⋆-homomorphism
-`A ⋊_α G → B` restricting to `ρ` and `u` (`FullCrossedProduct.liftCovariant`). It is the extended
-integrated form `CovariantMultiplierHom.integratedFull` of the pair viewed in `𝓜(ℂ, B) ≃ B`
-(`DoubleCentralizer.coeStarAlgEquiv`), and acts by `f ↦ ∑ g, ρ(f(g)) u_g`. The target `B` may live
-in any universe and no continuity is required of `u`, since `G` is discrete.
+*Universal property.* A covariant pair $`(\rho, u)` in a unital C⋆-algebra $`B`, a unital
+⋆-homomorphism $`\rho : A \to B` and a homomorphism $`u : G \to \operatorname{unitary}(B)` with
+$`u_g \rho(a) = \rho(\alpha_g a) u_g`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.CovariantPair`), integrates to the unique unital
+⋆-homomorphism $`A \rtimes_\alpha G \to B` restricting to $`\rho` and $`u`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.liftCovariant`). It is the extended integrated
+form {name}`TauCeti.CStarAction.CovariantMultiplierHom.integratedFull` of the pair viewed in
+$`\mathcal{M}(\mathbb{C}, B) \simeq B` ({name}`DoubleCentralizer.coeStarAlgEquiv`), and acts by
+$`f \mapsto \sum_g \rho(f(g)) u_g`. The target $`B` may live in any universe and no continuity is
+required of $`u`, since $`G` is discrete.
 
-For the trivial action on `ℂ` this is the full group C⋆-algebra `C*(G)` of the discrete group
-`G`, the closed span of the unitaries `groupUnitary g` (`dense_span_range_groupUnitary`). Its
-universal property (`FullCrossedProduct.liftUnitary`) identifies unital ⋆-homomorphisms
-`C*(G) → B` into a unital C⋆-algebra `B` with homomorphisms `G →* unitary B`.
+For the trivial action on $`\mathbb{C}` this is the full group C⋆-algebra $`C^*(G)` of the
+discrete group $`G`, the closed span of the unitaries $`u_g`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.dense_span_range_groupUnitary`). Its universal
+property ({forward}`TauCeti.CStarAction.FullCrossedProduct.liftUnitary`) identifies unital
+⋆-homomorphisms $`C^*(G) \to B` into a unital C⋆-algebra $`B` with homomorphisms
+$`G \to^* \operatorname{unitary}(B)`.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.FullCrossedProduct.instCStarAlgebra`: for unital `A`, the full crossed
-  product by a discrete group is a unital C⋆-algebra with unit the image of `δ_1 ⊗ 1`.
-* `TauCeti.CStarAction.FullCrossedProduct.groupUnitary`: the canonical unitaries `δ_g ⊗ 1`.
-* `TauCeti.CStarAction.FullCrossedProduct.coefficient`: the coefficient inclusion `a ↦ δ_1 ⊗ a`.
-* `TauCeti.CStarAction.FullCrossedProduct.CovariantPair`: covariant pairs in a unital C⋆-algebra.
-* `TauCeti.CStarAction.FullCrossedProduct.liftCovariant`: unital ⋆-homomorphisms out of `A ⋊_α G`
-  are the covariant pairs.
-* `TauCeti.CStarAction.FullCrossedProduct.liftUnitary`: unital ⋆-homomorphisms out of `C*(G)` are
-  the unitary representations of `G` in unital C⋆-algebras.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.instCStarAlgebra`: for unital $`A`, the full
+  crossed product by a discrete group is a unital C⋆-algebra with unit the image of
+  $`\delta_1 \otimes 1`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.groupUnitary`: the canonical unitaries
+  $`\delta_g \otimes 1`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.coefficient`: the coefficient inclusion
+  $`a \mapsto \delta_1 \otimes a`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.CovariantPair`: covariant pairs in a unital
+  C⋆-algebra.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.liftCovariant`: unital ⋆-homomorphisms out of
+  $`A \rtimes_\alpha G` are the covariant pairs.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.liftUnitary`: unital ⋆-homomorphisms out of
+  $`C^*(G)` are the unitary representations of $`G` in unital C⋆-algebras.
 
 ## Main statements
 
-* `TauCeti.CStarAction.FullCrossedProduct.groupUnitary_mul_coefficient`: covariance,
-  `u_g a = α_g(a) u_g`.
-* `TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext_coefficient_groupUnitary`: unital
-  ⋆-homomorphisms out of `A ⋊_α G` are determined on coefficients and canonical unitaries.
-* `TauCeti.CStarAction.FullCrossedProduct.liftCovariant_coefficient` and
-  `TauCeti.CStarAction.FullCrossedProduct.liftCovariant_groupUnitary`: the universal property of
-  `A ⋊_α G`.
-* `TauCeti.CStarAction.FullCrossedProduct.dense_span_range_groupUnitary`: the canonical unitaries
-  span a dense subspace of `C*(G)`.
-* `TauCeti.CStarAction.FullCrossedProduct.liftUnitary_groupUnitary` and
-  `TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext_groupUnitary`: the universal property of
-  `C*(G)`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.groupUnitary_mul_coefficient`: covariance,
+  $`u_g a = \alpha_g(a) u_g`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext_coefficient_groupUnitary`:
+  unital ⋆-homomorphisms out of $`A \rtimes_\alpha G` are determined on coefficients and canonical
+  unitaries.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.liftCovariant_coefficient` and
+  {forward}`TauCeti.CStarAction.FullCrossedProduct.liftCovariant_groupUnitary`: the universal
+  property of $`A \rtimes_\alpha G`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.dense_span_range_groupUnitary`: the canonical
+  unitaries span a dense subspace of $`C^*(G)`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.liftUnitary_groupUnitary` and
+  {forward}`TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext_groupUnitary`: the universal
+  property of $`C^*(G)`.
 
 ## References
 
 * Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2 (Proposition 2.39 for the universal
   property of the full crossed product).
 * K. R. Davidson, _C\*-Algebras by Example_, Chapter VII (the full group C⋆-algebra of a discrete
-  group and its universal property) and Chapter VIII (crossed products by `ℤ`).
+  group and its universal property) and Chapter VIII (crossed products by $`\mathbb{Z}`).
 -/
 
 public section

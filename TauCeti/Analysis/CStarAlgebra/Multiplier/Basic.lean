@@ -18,41 +18,49 @@ set_option doc.verso true
 /-!
 # Functoriality of multiplier algebras of C⋆-algebras
 
-Mathlib's multiplier algebra `𝓜(𝕜, A)` consists of double centralizers `(L, R)`. The basic
-API for algebras with zero left and right annihilators (the module laws `DoubleCentralizer.fst_mul`
-and `DoubleCentralizer.snd_mul`, injectivity of `A → 𝓜(𝕜, A)`, and `DoubleCentralizer.ext_fst`)
-is in `TauCeti.Analysis.Normed.Algebra.Multiplier.Basic` (and `Multiplier.DoubleCentralizer` for
-complete algebras and approximate units). It applies to every C⋆-ring, since a
-proper involution makes both annihilators zero (`TauCeti.faithfulSMul_mulOpposite_of_isProperStar`
-and `TauCeti.faithfulSMul_of_isProperStar`). For regular normed algebras
-(`RegularNormedAlgebra`), including real and complex C⋆-algebras, the canonical map is isometric,
-so limits in `A` may be computed in `𝓜(𝕜, A)` (`DoubleCentralizer.tendsto_coe_iff`).
-For complex C⋆-algebras, unitary multipliers act isometrically on `A`
-(`DoubleCentralizer.norm_unitary_fst`, `DoubleCentralizer.norm_unitary_snd`) and have norm at most
-`1` (`DoubleCentralizer.norm_coe_unitary_le_one`).
+Mathlib's multiplier algebra $`\mathcal{M}(\Bbbk, A)` consists of double centralizers
+$`(L, R)`. The basic API for algebras with zero left and right annihilators (the module laws
+{name}`DoubleCentralizer.fst_mul` and {name}`DoubleCentralizer.snd_mul`, injectivity of
+{name}`DoubleCentralizer.coe` $`A \to \mathcal{M}(\Bbbk, A)`, and
+{name}`DoubleCentralizer.ext_fst`) is in
+{module}`TauCeti.Analysis.Normed.Algebra.Multiplier.Basic` (and
+{module}`TauCeti.Analysis.Normed.Algebra.Multiplier.DoubleCentralizer` for complete algebras and
+approximate units). It applies to every C⋆-ring, since a proper involution makes both
+annihilators zero ({name}`TauCeti.faithfulSMul_mulOpposite_of_isProperStar` and
+{name}`TauCeti.faithfulSMul_of_isProperStar`). For regular normed algebras
+({name}`RegularNormedAlgebra`), including real and complex C⋆-algebras, the canonical map is
+isometric, so limits in $`A` may be computed in $`\mathcal{M}(\Bbbk, A)`
+({forward}`DoubleCentralizer.tendsto_coe_iff`). For complex C⋆-algebras, unitary multipliers act
+isometrically on $`A` ({forward}`DoubleCentralizer.norm_unitary_fst`,
+{forward}`DoubleCentralizer.norm_unitary_snd`) and have norm at most $`1`
+({forward}`DoubleCentralizer.norm_coe_unitary_le_one`).
 
-A bounded operator `L` with an adjoint `L'` for the pairing `(x, y) ↦ star x * y` is the left
-centralizer of the multiplier `DoubleCentralizer.ofAdjoint L L'`, whose right centralizer is
-`star ∘ L' ∘ star`. This is how multipliers are built from left actions on a dense subalgebra,
-such as the canonical multipliers of a crossed product.
+A bounded operator $`L` with an adjoint $`L'` for the pairing $`(x, y) \mapsto x^\star y` is the
+left centralizer of the multiplier {forward}`DoubleCentralizer.ofAdjoint` of $`L` and $`L'`,
+whose right centralizer is $`\star \circ L' \circ \star`. This is how multipliers are built
+from left actions on a dense subalgebra, such as the canonical multipliers of a crossed product.
 
-A star-algebra equivalence `e : A ≃⋆ₐ[ℂ] B` of complex C⋆-algebras extends to a star-algebra
-equivalence `DoubleCentralizer.congr e : 𝓜(ℂ, A) ≃⋆ₐ[ℂ] 𝓜(ℂ, B)`, sending `(L, R)` to
-`(e ∘ L ∘ e⁻¹, e ∘ R ∘ e⁻¹)`. It is compatible with the inclusions of `A` and `B`, and it is
-the only multiplicative map with this property. Applied to the automorphisms of a C⋆-dynamical
-system, this gives the induced action on the multiplier algebra; `DoubleCentralizer.congrAut`
-records that `e ↦ congr e` is a monoid homomorphism of automorphism groups.
+A star-algebra equivalence $`e` from $`A` to $`B` of complex C⋆-algebras extends to a
+star-algebra equivalence {forward}`DoubleCentralizer.congr` of $`e` from
+$`\mathcal{M}(\mathbb{C}, A)` to $`\mathcal{M}(\mathbb{C}, B)`, sending $`(L, R)` to
+$`(e \circ L \circ e^{-1}, e \circ R \circ e^{-1})`. It is compatible with the inclusions of
+$`A` and $`B`, and it is the only multiplicative map with this property. Applied to the
+automorphisms of a C⋆-dynamical system, this gives the induced action on the multiplier algebra;
+{forward}`DoubleCentralizer.congrAut` records that $`e \mapsto \operatorname{congr}(e)` is a
+monoid homomorphism of automorphism groups.
 
-Since `A` is an ideal of `𝓜(ℂ, A)`, conjugation `a ↦ u * a * u⋆` by a unitary multiplier `u`
-maps `A` to itself; `DoubleCentralizer.conjStarAlgAut` records it as a monoid homomorphism from
-the unitary multipliers to the automorphisms of `A`, and the norm of `u * a * u⋆ - b` may be
-measured in `A` (`DoubleCentralizer.norm_mul_coe_mul_star_sub_coe`). As the inclusion of `A` is
-a linear isometry, a real path in `A` has derivative `v` exactly when its image in `𝓜(ℂ, A)` has
-derivative `↑v`, `DoubleCentralizer.hasDerivAt_coe_iff`, so derivatives may be computed in the
+Since $`A` is an ideal of $`\mathcal{M}(\mathbb{C}, A)`, conjugation
+$`a \mapsto u a u^\star` by a unitary multiplier $`u` maps $`A` to itself;
+{forward}`DoubleCentralizer.conjStarAlgAut` records it as a monoid homomorphism from the unitary
+multipliers to the automorphisms of $`A`, and the norm of $`u a u^\star - b` may be measured in
+$`A` ({forward}`DoubleCentralizer.norm_mul_coe_mul_star_sub_coe`). As the inclusion of $`A` is a
+linear isometry, a real path in $`A` has derivative $`v` exactly when its image in
+$`\mathcal{M}(\mathbb{C}, A)` has derivative $`{\uparrow}v`,
+{forward}`DoubleCentralizer.hasDerivAt_coe_iff`, so derivatives may be computed in the
 multiplier algebra.
-Consequently, conjugating a path in `A` by a path of multipliers `U` with `U 0 = 1` and
-`U' 0 = i Q`, for self-adjoint `Q ∈ A`, adds `i[Q, ·]` to its derivative at `0`,
-`DoubleCentralizer.hasDerivAt_conj_zero`.
+Consequently, conjugating a path in $`A` by a path of multipliers $`U` with $`U(0) = 1` and
+$`U'(0) = iQ`, for self-adjoint $`Q \in A`, adds $`i[Q, \cdot]` to its derivative at $`0`,
+{forward}`DoubleCentralizer.hasDerivAt_conj_zero`.
 
 ## References
 

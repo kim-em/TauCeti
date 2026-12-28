@@ -13,53 +13,63 @@ set_option doc.verso true
 /-!
 # The minimal C\*-norm on an algebraic tensor product of abstract C\*-algebras
 
-Let `A` and `B` be (possibly non-unital) C\*-algebras. A *pair of representations* of `A` and
-`B` (`TauCeti.RepresentationPair A B`) is a pair of star homomorphisms `π : A → B(E)` and
-`ρ : B → B(F)` on Hilbert spaces `E` and `F` in the universes of `A` and `B`. Each pair gives the
-spatial tensor homomorphism `A ⊗[ℂ] B → B(E ⊗₂ F)`, `a ⊗ b ↦ π a ⊗ ρ b`
-(`NonUnitalStarAlgHom.spatialTensorHom`). The *minimal norm* of `x : A ⊗[ℂ] B` is the supremum
-of `‖(π ⊗ ρ) x‖` over all pairs (`TauCeti.minTensorNorm`).
+Let $`A` and $`B` be (possibly non-unital) C\*-algebras. A *pair of representations* of $`A` and
+$`B` ({name}`TauCeti.RepresentationPair`) is a pair of star homomorphisms $`\pi : A \to B(E)` and
+$`\rho : B \to B(F)` on Hilbert spaces $`E` and $`F` in the universes of $`A` and $`B`. Each pair
+gives the spatial tensor homomorphism $`A \otimes_{\mathbb{C}} B \to B(E \otimes_2 F)`,
+$`a \otimes b \mapsto \pi(a) \otimes \rho(b)` ({name}`NonUnitalStarAlgHom.spatialTensorHom`).
+The *minimal norm* of $`x \in A \otimes_{\mathbb{C}} B` is the supremum of
+$`\|(\pi \otimes \rho)(x)\|` over all pairs ({forward}`TauCeti.minTensorNorm`).
 
 The spatial tensor homomorphism of a pair is the integrated form of the commuting spatial pair
-`a ↦ π a ⊗ 1`, `b ↦ 1 ⊗ ρ b` (`TauCeti.CommutingRepresentationPair.spatial`), so the minimal norm
-is the supremum of the norms defining `TauCeti.maxTensorNorm` over a subfamily of the commuting
-pairs (`TauCeti.supTensorNorm`). Hence `‖x‖_min ≤ ‖x‖_max`
-(`TauCeti.minTensorNorm_le_maxTensorNorm`), and the norm properties of the minimal norm are those
-of `TauCeti.supTensorNorm`. The minimal norm is a submultiplicative star norm with the
-C\*-identity `‖x⋆ x‖_min = ‖x‖_min ^ 2` (`TauCeti.minTensorNorm_star_mul_self`), it vanishes
-only at `0` (a pair of faithful representations, which exists by the Gelfand–Naimark theorem,
-has injective spatial tensor homomorphism), and it is a cross norm, `‖a ⊗ b‖_min = ‖a‖ ‖b‖`
-(`TauCeti.minTensorNorm_tmul`). For closed concrete operator algebras it dominates the spatial
-norm of the given representations (`NonUnitalStarSubalgebra.spatialNorm_le_minTensorNorm`), hence
-so does the maximal norm (`NonUnitalStarSubalgebra.spatialNorm_le_maxTensorNorm`). If a star
-homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C\*-algebra, the minimal norm is `‖Φ x‖`
-(`TauCeti.minTensorNorm_eq_norm_of_bijective`).
+$`a \mapsto \pi(a) \otimes 1`, $`b \mapsto 1 \otimes \rho(b)`
+({name}`TauCeti.CommutingRepresentationPair.spatial`), so the minimal norm is the supremum of the
+norms defining {name}`TauCeti.maxTensorNorm` over a subfamily of the commuting pairs
+({name}`TauCeti.supTensorNorm`). Hence $`\|x\|_{\min} \le \|x\|_{\max}`
+({forward}`TauCeti.minTensorNorm_le_maxTensorNorm`), and the norm properties of the minimal norm
+are those of {name}`TauCeti.supTensorNorm`. The minimal norm is a submultiplicative star norm
+with the C\*-identity $`\|x^\star x\|_{\min} = \|x\|_{\min}^2`
+({forward}`TauCeti.minTensorNorm_star_mul_self`), it vanishes only at $`0` (a pair of faithful
+representations, which exists by the Gelfand–Naimark theorem, has injective spatial tensor
+homomorphism), and it is a cross norm, $`\|a \otimes b\|_{\min} = \|a\| \, \|b\|`
+({forward}`TauCeti.minTensorNorm_tmul`). For closed concrete operator algebras it dominates the
+spatial norm of the given representations
+({forward}`NonUnitalStarSubalgebra.spatialNorm_le_minTensorNorm`), hence so does the maximal norm
+({forward}`NonUnitalStarSubalgebra.spatialNorm_le_maxTensorNorm`). If a star homomorphism
+$`\Phi` carries $`A \otimes_{\mathbb{C}} B` bijectively onto a C\*-algebra, the minimal norm is
+$`\|\Phi(x)\|` ({forward}`TauCeti.minTensorNorm_eq_norm_of_bijective`).
 
 By representation independence of the spatial norm (Takesaki I, Theorem IV.4.9;
-`TauCeti.norm_spatialTensorLinearMap_map_le`), a pair of faithful representations attains the
-supremum: the minimal norm is the norm of `(π ⊗ ρ) x` for *every* pair of faithful
-representations, on Hilbert spaces in any universes
-(`TauCeti.minTensorNorm_eq_norm_spatialTensorHom`), and it bounds `‖(π ⊗ ρ) x‖` for every pair of
-representations (`TauCeti.norm_spatialTensorHom_le_minTensorNorm`). For closed concrete operator
-algebras it is the spatial norm (`NonUnitalStarSubalgebra.minTensorNorm_eq_spatialNorm`), that
-is, the norm in the spatial tensor product `A ⊗_min B`
-(`NonUnitalStarSubalgebra.norm_toMinTensor_eq_minTensorNorm`). Hence
-the minimal norm is *functorial*: star homomorphisms `φ : A → A'` and `ψ : B → B'` give
-`‖(φ ⊗ ψ) x‖_min ≤ ‖x‖_min` (`TauCeti.minTensorNorm_mapNonUnitalStarAlgHom_le`), with equality for
-injective `φ` and `ψ` (`TauCeti.minTensorNorm_mapNonUnitalStarAlgHom`), and it is invariant under
-the flip `A ⊗[ℂ] B ≃ B ⊗[ℂ] A` (`TauCeti.minTensorNorm_comm`).
+{name}`TauCeti.norm_spatialTensorLinearMap_map_le`), a pair of faithful representations attains
+the supremum: the minimal norm is the norm of $`(\pi \otimes \rho)(x)` for *every* pair of
+faithful representations, on Hilbert spaces in any universes
+({forward}`TauCeti.minTensorNorm_eq_norm_spatialTensorHom`), and it bounds
+$`\|(\pi \otimes \rho)(x)\|` for every pair of representations
+({forward}`TauCeti.norm_spatialTensorHom_le_minTensorNorm`). For closed concrete operator
+algebras it is the spatial norm ({forward}`NonUnitalStarSubalgebra.minTensorNorm_eq_spatialNorm`),
+that is, the norm in the spatial tensor product $`A \otimes_{\min} B`
+({forward}`NonUnitalStarSubalgebra.norm_toMinTensor_eq_minTensorNorm`). Hence the minimal norm is
+*functorial*: star homomorphisms $`\varphi : A \to A'` and $`\psi : B \to B'` give
+$`\|(\varphi \otimes \psi)(x)\|_{\min} \le \|x\|_{\min}`
+({forward}`TauCeti.minTensorNorm_mapNonUnitalStarAlgHom_le`), with equality for injective
+$`\varphi` and $`\psi` ({forward}`TauCeti.minTensorNorm_mapNonUnitalStarAlgHom`), and it is
+invariant under the flip $`A \otimes_{\mathbb{C}} B \simeq B \otimes_{\mathbb{C}} A`
+({forward}`TauCeti.minTensorNorm_comm`).
 
-The completion `A ⊗min B` is `TauCeti.MinTensorProduct`. That every C\*-norm on `A ⊗[ℂ] B`
-dominates the minimal norm is not in this file.
+The completion $`A \otimes_{\min} B` is MinTensorProduct, in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.MinTensor.Product`. That every C\*-norm on
+$`A \otimes_{\mathbb{C}} B` dominates the minimal norm is not in this file.
 
 ## Main declarations
 
-* `TauCeti.minTensorNorm A B`: the minimal C\*-norm on `A ⊗[ℂ] B`, with
-  `TauCeti.norm_spatialTensorHom_le_minTensorNorm` and `TauCeti.minTensorNorm_le_maxTensorNorm`.
-* `TauCeti.minTensorNorm_eq_norm_spatialTensorHom`: the minimal norm is the spatial norm through
-  any pair of faithful representations.
-* `TauCeti.minTensorNorm_mapNonUnitalStarAlgHom_le`, `TauCeti.minTensorNorm_mapNonUnitalStarAlgHom`,
-  `TauCeti.minTensorNorm_comm`: functoriality and flip invariance.
+* {forward}`TauCeti.minTensorNorm`: the minimal C\*-norm on $`A \otimes_{\mathbb{C}} B`, with
+  {forward}`TauCeti.norm_spatialTensorHom_le_minTensorNorm` and
+  {forward}`TauCeti.minTensorNorm_le_maxTensorNorm`.
+* {forward}`TauCeti.minTensorNorm_eq_norm_spatialTensorHom`: the minimal norm is the spatial norm
+  through any pair of faithful representations.
+* {forward}`TauCeti.minTensorNorm_mapNonUnitalStarAlgHom_le`,
+  {forward}`TauCeti.minTensorNorm_mapNonUnitalStarAlgHom` and
+  {forward}`TauCeti.minTensorNorm_comm`: functoriality and flip invariance.
 
 ## References
 
@@ -82,11 +92,12 @@ variable (A : Type u) (B : Type v) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlge
 
 open RepresentationPair
 
-/-- The *minimal C\*-norm* `‖x‖_min` on `A ⊗[ℂ] B`: the supremum of `‖(π ⊗ ρ) x‖` over all
-pairs of representations `π` of `A` and `ρ` of `B` on Hilbert spaces in the universes of `A` and
-`B`, where `π ⊗ ρ : A ⊗[ℂ] B → B(E ⊗₂ F)` is the spatial tensor homomorphism, written as the
-integrated form of the commuting spatial pair
-(`TauCeti.CommutingRepresentationPair.tensorHom_spatial`). -/
+/-- The *minimal C\*-norm* $`\|x\|_{\min}` on {lean}`A ⊗[ℂ] B`: the supremum of
+$`\|(\pi \otimes \rho)(x)\|` over all pairs of representations $`\pi` of {lean}`A` and $`\rho` of
+{lean}`B` on Hilbert spaces in the universes of {lean}`A` and {lean}`B`, where
+$`\pi \otimes \rho : A \otimes_{\mathbb{C}} B \to B(E \otimes_2 F)` is the spatial tensor
+homomorphism, written as the integrated form of the commuting spatial pair
+({name}`TauCeti.CommutingRepresentationPair.tensorHom_spatial`). -/
 def minTensorNorm (x : A ⊗[ℂ] B) : ℝ :=
   supTensorNorm (RepresentationPair.spatial (A := A) (B := B)) x
 
@@ -228,8 +239,8 @@ theorem minTensorNorm_comm (x : A ⊗[ℂ] B) :
     NonUnitalStarAlgHom.spatialTensorHom_apply, NonUnitalStarAlgHom.spatialTensorHom_apply,
     TensorProduct.map_comm, norm_spatialTensorLinearMap_comm]
 
-/-- If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C\*-algebra, the minimal norm
-is `‖Φ x‖`. -/
+/-- If a star homomorphism {lean}`Φ` carries {lean}`A ⊗[ℂ] B` bijectively onto a C\*-algebra, the
+minimal norm is {lean}`‖Φ x‖`. -/
 theorem minTensorNorm_eq_norm_of_bijective {D : Type*} [NonUnitalCStarAlgebra D]
     {Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΦ : Function.Bijective Φ) (x : A ⊗[ℂ] B) :
     minTensorNorm A B x = ‖Φ x‖ :=

@@ -14,31 +14,39 @@ set_option doc.verso true
 /-!
 # Functoriality and the flip of the maximal C\*-tensor product
 
-Let `A`, `A'` and `B`, `B'` be C\*-algebras. Star homomorphisms `φ : A → A'` and `ψ : B → B'`
-give the star homomorphism `φ ⊗ ψ : A ⊗[ℂ] B → A' ⊗[ℂ] B'`, which is contractive for the maximal
-norms (`TauCeti.maxTensorNorm_mapNonUnitalStarAlgHom_le`). It therefore extends to the maximal
-tensor products, `TauCeti.MaxTensorProduct.map φ ψ : A ⊗max B → A' ⊗max B'`, sending `a ⊗ b` to
-`φ a ⊗ ψ b` (`TauCeti.MaxTensorProduct.map_of_tmul`). The construction is functorial
-(`TauCeti.MaxTensorProduct.map_id`, `TauCeti.MaxTensorProduct.map_comp`), turns star isomorphisms
-into star isomorphisms (`TauCeti.MaxTensorProduct.congr`), and is compatible with the universal
-property (`TauCeti.MaxTensorProduct.lift_comp_map`).
+Let $`A`, $`A'` and $`B`, $`B'` be C\*-algebras. Star homomorphisms $`\varphi : A \to A'` and
+$`\psi : B \to B'` give the star homomorphism
+$`\varphi \otimes \psi : A \otimes_{\mathbb{C}} B \to A' \otimes_{\mathbb{C}} B'`, which is
+contractive for the maximal norms ({name}`TauCeti.maxTensorNorm_mapNonUnitalStarAlgHom_le`). It
+therefore extends to the maximal tensor products, a star homomorphism
+{forward}`TauCeti.MaxTensorProduct.map` of $`\varphi` and $`\psi` from
+$`A \otimes_{\max} B` to $`A' \otimes_{\max} B'`, sending $`a \otimes b` to
+$`\varphi(a) \otimes \psi(b)` ({forward}`TauCeti.MaxTensorProduct.map_of_tmul`). The construction
+is functorial ({forward}`TauCeti.MaxTensorProduct.map_id`,
+{forward}`TauCeti.MaxTensorProduct.map_comp`), turns star isomorphisms into star isomorphisms
+({forward}`TauCeti.MaxTensorProduct.congr`), and is compatible with the universal property
+({forward}`TauCeti.MaxTensorProduct.lift_comp_map`).
 
-Since the maximal norm is invariant under the flip (`TauCeti.maxCStarTensorNorm_comm`), the flip
-`a ⊗ b ↦ b ⊗ a` extends to a star isomorphism `A ⊗max B ≃ B ⊗max A`
-(`TauCeti.CStarTensorProduct.comm maxCStarTensorNorm_comm`), natural with respect to
-`TauCeti.MaxTensorProduct.map` (`TauCeti.MaxTensorProduct.commHom_comp_map`).
+Since the maximal norm is invariant under the flip ({forward}`TauCeti.maxCStarTensorNorm_comm`),
+the flip $`a \otimes b \mapsto b \otimes a` extends to a star isomorphism
+$`A \otimes_{\max} B \simeq B \otimes_{\max} A`
+({name}`TauCeti.CStarTensorProduct.comm` applied to {forward}`TauCeti.maxCStarTensorNorm_comm`),
+natural with respect to {forward}`TauCeti.MaxTensorProduct.map`
+({forward}`TauCeti.MaxTensorProduct.commHom_comp_map`).
 
 The Hilbert spaces of the commuting pairs defining the maximal norm range over the universe
-`max u v` for `A : Type u` and `B : Type v`, so the functoriality is stated for `A, A' : Type u`
-and `B, B' : Type v`.
+$`\max(u, v)` for $`A` in universe $`u` and $`B` in universe $`v`, so the functoriality is
+stated for $`A, A'` in universe $`u` and $`B, B'` in universe $`v`.
 
 ## Main declarations
 
-* `TauCeti.MaxTensorProduct.map`: the star homomorphism `A ⊗max B → A' ⊗max B'` induced by
-  `φ : A → A'` and `ψ : B → B'`.
-* `TauCeti.MaxTensorProduct.congr`: the star isomorphism induced by star isomorphisms.
-* `TauCeti.maxCStarTensorNorm_comm`: the maximal norm is invariant under the flip, so that
-  `TauCeti.CStarTensorProduct.comm` gives the flip `A ⊗max B ≃ B ⊗max A`.
+* {forward}`TauCeti.MaxTensorProduct.map`: the star homomorphism
+  $`A \otimes_{\max} B \to A' \otimes_{\max} B'` induced by $`\varphi : A \to A'` and
+  $`\psi : B \to B'`.
+* {forward}`TauCeti.MaxTensorProduct.congr`: the star isomorphism induced by star isomorphisms.
+* {forward}`TauCeti.maxCStarTensorNorm_comm`: the maximal norm is invariant under the flip, so that
+  {name}`TauCeti.CStarTensorProduct.comm` gives the flip
+  $`A \otimes_{\max} B \simeq B \otimes_{\max} A`.
 
 ## References
 
@@ -56,7 +64,7 @@ universe u v
 
 namespace TauCeti
 
-/-- The maximal C\*-norm is invariant under the flip `A ⊗[ℂ] B ≃ B ⊗[ℂ] A`. -/
+/-- The maximal C\*-norm is invariant under the flip {lean}`A ⊗[ℂ] B ≃ B ⊗[ℂ] A`. -/
 theorem maxCStarTensorNorm_comm {A : Type u} {B : Type v} [NonUnitalCStarAlgebra A]
     [NonUnitalCStarAlgebra B] (x : A ⊗[ℂ] B) :
     maxCStarTensorNorm B A (TensorProduct.comm ℂ A B x) = maxCStarTensorNorm A B x := by

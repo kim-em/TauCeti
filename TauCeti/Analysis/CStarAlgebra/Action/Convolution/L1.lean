@@ -24,44 +24,58 @@ import TauCeti.MeasureTheory.Group.Convolution.Support
 set_option doc.verso true
 
 /-!
-# Realizing the twisted `L¹` Banach ⋆-algebra in Bochner `L¹`
+# Realizing the twisted $`L^1` Banach ⋆-algebra in Bochner $`L^1`
 
-Let `α : CStarAction G A` be a point-norm continuous action of a topological group `G` on a
-possibly nonunital complex C⋆-algebra `A`. In
-`TauCeti.Analysis.CStarAlgebra.Action.Convolution.Normed`, the compact-support convolution algebra
-`CStarAction.ConvolutionAlgebra α μ` carries the `L¹` seminorm pulled back along
-`ConvolutionAlgebra.toL1 : ConvolutionAlgebra α μ →ₗ[ℂ] Lp A 1 μ`, and its abstract completion
-`UniformSpace.Completion (ConvolutionAlgebra α μ)` is the twisted `L¹` Banach ⋆-algebra.
+Let $`\alpha` be a point-norm continuous action (a {name}`TauCeti.CStarAction`) of a topological
+group $`G` on a possibly nonunital complex C⋆-algebra $`A`. In
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Convolution.Normed`, the compact-support convolution
+algebra {name}`TauCeti.CStarAction.ConvolutionAlgebra` of $`\alpha` and $`\mu` carries the $`L^1`
+seminorm pulled back along the $`\mathbb{C}`-linear map
+{name}`TauCeti.CStarAction.ConvolutionAlgebra.toL1` into $`L^1(G, A; \mu)`
+({name}`MeasureTheory.Lp`), and its abstract completion ({name}`UniformSpace.Completion`) is the
+twisted $`L^1` Banach ⋆-algebra.
 
-When `G` is weakly locally compact and `μ` is finite on compact sets and inner regular on sets of
-finite measure (`IsFiniteMeasureOnCompacts μ` and `μ.InnerRegularCompactLTTop`), compactly supported
-continuous functions are dense in `Lp A 1 μ`. Consequently `toL1` has dense range and extends to a
-linear isometric equivalence
-`ConvolutionAlgebra.completionEquivL1 α μ : Completion (ConvolutionAlgebra α μ) ≃ₗᵢ[ℂ] Lp A 1 μ`.
-This holds without separability of `A`, second countability of `G`, σ-finiteness of `μ`, unitality
-of `A`, or full support of `μ`, including zero algebras and the zero measure.
+When $`G` is weakly locally compact and $`\mu` is finite on compact sets and inner regular on sets
+of finite measure ({name}`MeasureTheory.IsFiniteMeasureOnCompacts` and
+{name}`MeasureTheory.Measure.InnerRegularCompactLTTop`), compactly supported continuous functions
+are dense in $`L^1(G, A; \mu)`. Consequently {name}`TauCeti.CStarAction.ConvolutionAlgebra.toL1`
+has dense range and extends to a $`\mathbb{C}`-linear isometric equivalence
+{forward}`TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1` from the completion onto
+$`L^1(G, A; \mu)`. This holds without separability of $`A`, second countability of $`G`,
+σ-finiteness of $`\mu`, unitality of $`A`, or full support of $`\mu`, including zero algebras and
+the zero measure.
 
-On `Lp A p μ` and `Lp A 1 μ` we construct the concrete dynamical operations and show that they match
-those of `Completion (ConvolutionAlgebra α μ)` across `completionEquivL1`:
+On $`L^p(G, A; \mu)` and $`L^1(G, A; \mu)` we construct the concrete dynamical operations and show
+that they match those of the completion across
+{forward}`TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1`:
 
-* `CStarAction.translateLp`: twisted left translation `(r • f)(s) = α r (f (r⁻¹ * s))` on
-  `Lp A p μ`, jointly continuous on `G × Lp A p μ` for `1 ≤ p < ∞` whenever `μ` is locally finite,
-  inner regular on finite-measure sets, and left invariant (without local compactness).
-* `CStarAction.convolutionL1`: twisted convolution on `Lp A 1 μ`, defined for any locally finite,
-  inner-regular left-invariant Borel measure without local compactness, countability, or
-  σ-finiteness hypotheses as the `Lp A 1 μ`-valued Bochner integral
-  `f ⋆_α g = ∫ r, (ContinuousLinearMap.mul ℂ A (f r)).compLp (α.translateLp μ 1 r g) ∂μ`. Both the
-  vector-valued integral construction and the set-integral Fubini proof on `C_c(G, A)`
-  (`CStarAction.convolutionL1_toLp_ae_eq`) closely adapt the scalar group-convolution formalization
-  `MeasureTheory.Lp.convolutionL` and `MeasureTheory.Lp.convolutionL_toL1_ae_eq` in
-  `TauCeti.MeasureTheory.Function.Lp.GroupConvolution`. On locally compact `G`, `completionEquivL1`
-  intertwines multiplication in the completion with `convolutionL1`.
-* `CStarAction.twistedInvolutionL1`: the twisted involution on `Lp A 1 μ` as a conjugate-linear
-  isometric equivalence, anti-multiplicative for `convolutionL1`, and represented almost everywhere
-  by `s ↦ (Measure.modularCharacter s : ℝ) • α s (star (f s⁻¹))` for a regular Haar measure.
+* {forward}`TauCeti.CStarAction.translateLp`: twisted left translation
+  $`(r \cdot f)(s) = \alpha(r)(f(r^{-1} s))` on $`L^p(G, A; \mu)`, jointly continuous on
+  $`G \times L^p(G, A; \mu)` for $`1 \le p < \infty` whenever $`\mu` is locally finite, inner
+  regular on finite-measure sets, and left invariant (without local compactness).
+* {forward}`TauCeti.CStarAction.convolutionL1`: twisted convolution on $`L^1(G, A; \mu)`, defined
+  for any locally finite, inner-regular left-invariant Borel measure without local compactness,
+  countability, or σ-finiteness hypotheses as the $`L^1(G, A; \mu)`-valued Bochner integral
+  $`f \star_\alpha g = \int f(r) \cdot (r \cdot g) \, d\mu(r)`, where $`r \cdot g` is the twisted
+  translate {forward}`TauCeti.CStarAction.translateLp` and left multiplication by $`f(r)` is
+  applied through {name}`ContinuousLinearMap.compLp` of {name}`ContinuousLinearMap.mul`. Both the
+  vector-valued integral construction and the set-integral Fubini proof on $`C_c(G, A)`
+  ({forward}`TauCeti.CStarAction.convolutionL1_toLp_ae_eq`) closely adapt the scalar
+  group-convolution formalization {name}`MeasureTheory.Lp.convolutionL` and
+  {name}`MeasureTheory.Lp.convolutionL_toL1_ae_eq` in
+  {module}`TauCeti.MeasureTheory.Function.Lp.GroupConvolution`. On locally compact $`G`,
+  {forward}`TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1` intertwines multiplication in
+  the completion with {forward}`TauCeti.CStarAction.convolutionL1`.
+* {forward}`TauCeti.CStarAction.twistedInvolutionL1`: the twisted involution on $`L^1(G, A; \mu)`
+  as a conjugate-linear isometric equivalence, anti-multiplicative for
+  {forward}`TauCeti.CStarAction.convolutionL1`, and represented almost everywhere by
+  $`s \mapsto \Delta(s) \cdot \alpha(s)(f(s^{-1})^*)` for a regular Haar measure, where the real
+  number $`\Delta(s)` is {name}`MeasureTheory.Measure.modularCharacter` at $`s`.
 
-For the trivial action on `ℂ`, `convolutionL1` and `twistedInvolutionL1` specialize to
-`MeasureTheory.Lp.convolutionL` and `star ∘ MeasureTheory.Lp.modularInversion`.
+For the trivial action on $`\mathbb{C}`, {forward}`TauCeti.CStarAction.convolutionL1` and
+{forward}`TauCeti.CStarAction.twistedInvolutionL1` specialize to
+{name}`MeasureTheory.Lp.convolutionL` and the composite of {name}`star` with
+{name}`MeasureTheory.Lp.modularInversion`.
 
 ## References
 

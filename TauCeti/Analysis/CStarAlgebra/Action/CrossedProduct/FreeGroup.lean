@@ -14,30 +14,33 @@ set_option doc.verso true
 /-!
 # The full group C⋆-algebra of a free group
 
-The universal unital C⋆-algebra `UniversalUnitaryCStarAlgebra ι` on unitary generators indexed
-by `ι` is the full group C⋆-algebra `C*(F_ι)` of the free group `F_ι = FreeGroup ι`, that is, the
-full crossed product of the trivial action of the discrete group `F_ι` on `ℂ` with counting
-measure. For `ι = ℕ` this identifies `C*(F_∞)` with the full C⋆-algebra of the free group on
-countably many generators.
+The universal unital C⋆-algebra {name}`TauCeti.UniversalUnitaryCStarAlgebra` of $`\iota`, on
+unitary generators indexed by $`\iota`, is the full group C⋆-algebra $`C^*(F_\iota)` of the free
+group $`F_\iota` (the {name}`FreeGroup` on $`\iota`), that is, the full crossed product of the
+trivial action of the discrete group $`F_\iota` on $`\mathbb{C}` with counting measure. For
+$`\iota = \mathbb{N}` this identifies $`C^*(F_\infty)` with the full C⋆-algebra of the free group
+on countably many generators.
 
 The two universal properties induce the inverse maps. The generators of
-`UniversalUnitaryCStarAlgebra ι` determine the unital ⋆-homomorphism sending the generator `i` to
-the canonical unitary `groupUnitary (FreeGroup.of i)` of `C*(F_ι)`
-(`UniversalUnitaryCStarAlgebra.lift`). In the other direction, the free group homomorphism
-extending the generators is a unitary representation of `F_ι` in
-`UniversalUnitaryCStarAlgebra ι`, which integrates to `C*(F_ι)`
-(`TauCeti.CStarAction.FullCrossedProduct.liftUnitary`). Both composites fix the generators, so
-they are the identities.
+{name}`TauCeti.UniversalUnitaryCStarAlgebra` of $`\iota` determine the unital ⋆-homomorphism
+sending the generator $`i` to the canonical unitary
+{name}`TauCeti.CStarAction.FullCrossedProduct.groupUnitary`
+of {name}`FreeGroup.of` $`i` in $`C^*(F_\iota)` ({name}`TauCeti.UniversalUnitaryCStarAlgebra.lift`).
+In the other direction, the free group homomorphism extending the generators is a unitary
+representation of $`F_\iota` in {name}`TauCeti.UniversalUnitaryCStarAlgebra` of $`\iota`, which
+integrates to $`C^*(F_\iota)`:
+{name}`TauCeti.CStarAction.FullCrossedProduct.liftUnitary`
+Both composites fix the generators, so they are the identities.
 
-The discrete topology and the Borel σ-algebra on `FreeGroup ι` are taken as instance arguments,
-since Mathlib puts no topology on free groups.
+The discrete topology and the Borel σ-algebra on the {name}`FreeGroup` on $`\iota` are taken as
+instance arguments, since Mathlib puts no topology on free groups.
 
 ## Main definitions
 
-* `TauCeti.UniversalUnitaryCStarAlgebra.equivFullCrossedProduct`: the ⋆-isomorphism between the
-  universal unital C⋆-algebra on unitary generators indexed by `ι` and the full group
-  C⋆-algebra of `FreeGroup ι`, sending each generator to the canonical unitary of the
-  corresponding basis element.
+* {forward}`TauCeti.UniversalUnitaryCStarAlgebra.equivFullCrossedProduct`: the ⋆-isomorphism
+  between the universal unital C⋆-algebra on unitary generators indexed by $`\iota` and the full
+  group C⋆-algebra of the {name}`FreeGroup` on $`\iota`, sending each generator to the canonical
+  unitary of the corresponding basis element.
 
 ## References
 

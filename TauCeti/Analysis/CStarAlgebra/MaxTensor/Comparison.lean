@@ -14,27 +14,31 @@ set_option doc.verso true
 /-!
 # C\*-norms on the tensor product of unital C\*-algebras are bounded by the maximal norm
 
-Let `A` and `B` be unital C\*-algebras. A C\*-norm on the algebraic tensor product `A ⊗[ℂ] B` is
-presented here as the norm of a normed star algebra `D` satisfying the C\*-identity together with
-a star homomorphism `Φ : A ⊗[ℂ] B → D`: the C\*-norm is `x ↦ ‖Φ x‖` (a norm when `Φ` is
-injective, a seminorm in general). Every such seminorm is bounded by the maximal norm
-`TauCeti.maxTensorNorm` (`NonUnitalStarAlgHom.norm_apply_le_maxTensorNorm`).
+Let $`A` and $`B` be unital C\*-algebras. A C\*-norm on the algebraic tensor product
+$`A \otimes_{\mathbb{C}} B` is presented here as the norm of a normed star algebra $`D` satisfying
+the C\*-identity together with a star homomorphism $`\Phi : A \otimes_{\mathbb{C}} B \to D`: the
+C\*-norm is $`x \mapsto \|\Phi(x)\|` (a norm when $`\Phi` is injective, a seminorm in general).
+Every such seminorm is bounded by the maximal norm {name}`TauCeti.maxTensorNorm`
+({forward}`NonUnitalStarAlgHom.norm_apply_le_maxTensorNorm`).
 
-The proof: `Φ` is the integrated form of its restrictions `a ↦ Φ (a ⊗ 1)` and `b ↦ Φ (1 ⊗ b)`
-(`Algebra.TensorProduct.liftNonUnitalStarAlgHom_unique`), so a star homomorphism into a
-C\*-algebra in the universe `max u v` of `A ⊗[ℂ] B` is bounded by the universal bound
-`TauCeti.norm_liftNonUnitalStarAlgHom_le_maxTensorNorm`. For general `D`, the completion of
-`A ⊗[ℂ] B` in the seminorm `y ↦ ‖Φ y‖` is such a C\*-algebra. In particular every C\*-seminorm on
-`A ⊗[ℂ] B` is subcross, `‖Φ (a ⊗ b)‖ ≤ ‖a‖ ‖b‖` (`NonUnitalStarAlgHom.norm_apply_tmul_le`).
+The proof: $`\Phi` is the integrated form of its restrictions $`a \mapsto \Phi(a \otimes 1)` and
+$`b \mapsto \Phi(1 \otimes b)`
+({name}`Algebra.TensorProduct.liftNonUnitalStarAlgHom_unique`), so a star homomorphism into a
+C\*-algebra in the universe $`\max(u, v)` of $`A \otimes_{\mathbb{C}} B` is bounded by the
+universal bound {name}`TauCeti.norm_liftNonUnitalStarAlgHom_le_maxTensorNorm`. For general $`D`,
+the completion of $`A \otimes_{\mathbb{C}} B` in the seminorm $`y \mapsto \|\Phi(y)\|` is such a
+C\*-algebra. In particular every C\*-seminorm on $`A \otimes_{\mathbb{C}} B` is subcross,
+$`\|\Phi(a \otimes b)\| \le \|a\| \|b\|` ({forward}`NonUnitalStarAlgHom.norm_apply_tmul_le`).
 
 The nonunital case, the lower bound by the minimal norm and the cross-norm property, which
 complete the comparison of C\*-norms, are not in this file.
 
 ## Main declarations
 
-* `NonUnitalStarAlgHom.norm_apply_le_maxTensorNorm`: `‖Φ x‖ ≤ ‖x‖_max` for a star homomorphism
-  `Φ` from `A ⊗[ℂ] B` into a normed star algebra with the C\*-identity.
-* `NonUnitalStarAlgHom.norm_apply_tmul_le`: `‖Φ (a ⊗ b)‖ ≤ ‖a‖ ‖b‖`.
+* {forward}`NonUnitalStarAlgHom.norm_apply_le_maxTensorNorm`:
+  $`\|\Phi(x)\| \le \|x\|_{\max}` for a star homomorphism $`\Phi` from $`A \otimes_{\mathbb{C}} B`
+  into a normed star algebra with the C\*-identity.
+* {forward}`NonUnitalStarAlgHom.norm_apply_tmul_le`: $`\|\Phi(a \otimes b)\| \le \|a\| \|b\|`.
 
 ## References
 
@@ -55,8 +59,8 @@ namespace NonUnitalStarAlgHom
 variable {A : Type u} {B : Type v} [CStarAlgebra A] [CStarAlgebra B]
 
 open Algebra.TensorProduct in
-/-- A star homomorphism from `A ⊗[ℂ] B` into a C\*-algebra in the universe `max u v` is bounded by
-the maximal norm. -/
+/-- A star homomorphism from {lean}`A ⊗[ℂ] B` into a C\*-algebra in the universe $`\max(u, v)` is
+bounded by the maximal norm. -/
 private theorem norm_apply_le_maxTensorNorm_of_nonUnitalCStarAlgebra {C : Type (max u v)}
     [NonUnitalCStarAlgebra C] (Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C) (x : A ⊗[ℂ] B) :
     ‖Φ x‖ ≤ maxTensorNorm A B x := by
@@ -67,9 +71,9 @@ private theorem norm_apply_le_maxTensorNorm_of_nonUnitalCStarAlgebra {C : Type (
 
 variable {D : Type*} [NonUnitalNormedRing D] [StarRing D] [CStarRing D] [NormedSpace ℂ D]
 
-/-- *C\*-seminorms on `A ⊗[ℂ] B` are bounded by the maximal norm.* For unital C\*-algebras `A`
-and `B` and a star homomorphism `Φ` from `A ⊗[ℂ] B` into a normed star algebra satisfying the
-C\*-identity, `‖Φ x‖ ≤ ‖x‖_max`. -/
+/-- *C\*-seminorms on {lean}`A ⊗[ℂ] B` are bounded by the maximal norm.* For unital C\*-algebras
+{lean}`A` and {lean}`B` and a star homomorphism {lean}`Φ` from {lean}`A ⊗[ℂ] B` into a normed star
+algebra satisfying the C\*-identity, $`\|\Phi(x)\| \le \|x\|_{\max}`. -/
 theorem norm_apply_le_maxTensorNorm (Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (x : A ⊗[ℂ] B) :
     ‖Φ x‖ ≤ maxTensorNorm A B x := by
   -- Give `A ⊗[ℂ] B` the seminorm `y ↦ ‖Φ y‖`; its completion is a C*-algebra in `max u v`, and
@@ -88,9 +92,9 @@ theorem norm_apply_le_maxTensorNorm (Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (x :
   -- `‖x‖` is `‖Φ x‖` by definition of the induced seminorm.
   exact h
 
-/-- *C\*-seminorms on `A ⊗[ℂ] B` are subcross.* For unital C\*-algebras `A` and `B` and a star
-homomorphism `Φ` from `A ⊗[ℂ] B` into a normed star algebra satisfying the C\*-identity,
-`‖Φ (a ⊗ b)‖ ≤ ‖a‖ ‖b‖`. -/
+/-- *C\*-seminorms on {lean}`A ⊗[ℂ] B` are subcross.* For unital C\*-algebras {lean}`A` and
+{lean}`B` and a star homomorphism {lean}`Φ` from {lean}`A ⊗[ℂ] B` into a normed star algebra
+satisfying the C\*-identity, {lean}`‖Φ (a ⊗ₜ b)‖ ≤ ‖a‖ * ‖b‖`. -/
 theorem norm_apply_tmul_le (Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (a : A) (b : B) :
     ‖Φ (a ⊗ₜ b)‖ ≤ ‖a‖ * ‖b‖ :=
   (Φ.norm_apply_le_maxTensorNorm _).trans (maxTensorNorm_tmul a b).le

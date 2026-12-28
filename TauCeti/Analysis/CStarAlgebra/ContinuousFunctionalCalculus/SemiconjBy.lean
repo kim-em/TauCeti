@@ -17,39 +17,47 @@ set_option doc.verso true
 /-!
 # Intertwining self-adjoint elements through the real functional calculus
 
-Let `a` and `b` be self-adjoint elements of a (possibly nonunital) C⋆-algebra and `x` an element
-with `x a = b x`. Then `x` intertwines every real continuous function of `a` and `b`:
-`x g(a) = g(b) x` (`SemiconjBy.mul_cfcₙ_real`). For real functions no condition on adjoints is
-needed. The symbols on the union of the two quasispectra that are intertwined contain the
-identity and are closed under sums, products, scalar multiples and limits, so by the nonunital
-Stone–Weierstrass theorem they are all symbols vanishing at `0`. This proof adapts that of
-`ContinuousLinearMap.comp_cfc_eq_cfc_comp`
-(`TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Intertwining`), which follows
-Mathlib's `Commute.cfcHom` and `Commute.cfcₙHom`.
+Let $`a` and $`b` be self-adjoint elements of a (possibly nonunital) C⋆-algebra and $`x` an
+element with $`x a = b x`. Then $`x` intertwines every real continuous function of $`a` and $`b`:
+$`x\,g(a) = g(b)\,x` ({forward}`SemiconjBy.mul_cfcₙ_real`). For real functions no condition on
+adjoints is needed. The symbols on the union of the two quasispectra that are intertwined contain
+the identity and are closed under sums, products, scalar multiples and limits, so by the nonunital
+Stone–Weierstrass theorem they are all symbols vanishing at $`0`. This proof adapts that of
+{name (scope := "TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Intertwining")}`ContinuousLinearMap.comp_cfc_eq_cfc_comp`
+({module -checked}`TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Intertwining`),
+which follows Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute")}`Commute.cfcHom`
+and
+{name (scope := "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute")}`Commute.cfcₙHom`.
 
-The main case is `a = x⋆x`, `b = xx⋆`: for every real function `g`,
-`x g(x⋆x) = g(xx⋆) x` (`TauCeti.mul_cfcₙ_star_mul_self`); the two quasispectra coincide
-(`quasispectrum.mul_comm`), so this holds with no hypothesis on `g`.
+The main case is $`a = x^\star x`, $`b = x x^\star`: for every real function $`g`,
+$`x\,g(x^\star x) = g(x x^\star)\,x` ({forward}`TauCeti.mul_cfcₙ_star_mul_self`); the two
+quasispectra coincide ({name}`quasispectrum.mul_comm`), so this holds with no hypothesis on $`g`.
 
-As a consequence, for `h` continuous on the quasispectrum of `x⋆x` with `h(0) = 0` there is `y`
-with `y⋆y = h(x⋆x)²` and `yy⋆ = h(xx⋆)²` (`TauCeti.exists_star_mul_self_eq_and_mul_star_self_eq`).
-With
-`k_n(t) = h(t) / √(max t εₙ)` and `y_n = x k_n(x⋆x)`, the intertwining gives `y_n⋆ y_n = H_n(x⋆x)²`
-and `y_n y_n⋆ = H_n(xx⋆)²` for `H_n(t) = √t k_n(t)`, and `‖y_m - y_n‖ = ‖H_m(x⋆x) - H_n(x⋆x)‖`.
-As `εₙ → 0`, `H_n → h` uniformly on the quasispectrum, so `y_n` converges to the required `y`.
+As a consequence, for $`h` continuous on the quasispectrum of $`x^\star x` with $`h(0) = 0` there
+is $`y` with $`y^\star y = h(x^\star x)^2` and $`y y^\star = h(x x^\star)^2`
+({forward}`TauCeti.exists_star_mul_self_eq_and_mul_star_self_eq`). With
+$`k_n(t) = h(t) / \sqrt{\max(t, \varepsilon_n)}` and $`y_n = x\,k_n(x^\star x)`, the intertwining
+gives $`y_n^\star y_n = H_n(x^\star x)^2` and $`y_n y_n^\star = H_n(x x^\star)^2` for
+$`H_n(t) = \sqrt{t}\,k_n(t)`, and
+$`\|y_m - y_n\| = \|H_m(x^\star x) - H_n(x^\star x)\|`. As $`\varepsilon_n \to 0`,
+$`H_n \to h` uniformly on the quasispectrum, so $`y_n` converges to the required $`y`.
 
 ## Main statements
 
-* `SemiconjBy.mul_cfcₙ_real`: `x a = b x` gives `x g(a) = g(b) x`.
-* `TauCeti.mul_cfcₙ_star_mul_self`: `x g(x⋆x) = g(xx⋆) x`.
-* `TauCeti.exists_star_mul_self_eq_and_mul_star_self_eq`: `h(x⋆x)² = y⋆y` and `h(xx⋆)² = yy⋆`.
-* `SemiconjBy.sqrt`: `x a = b x` for positive `a` and `b` gives `x √a = √b x`.
-* `CStarAlgebra.sqrt_mul_sqrt_one_sub_star_mul_self`,
-  `CStarAlgebra.sqrt_mul_sqrt_one_sub_mul_star_self`: the defect operators of a contraction
-  square to `1 - x⋆x` and `1 - xx⋆`.
-* `CStarAlgebra.mul_sqrt_one_sub_star_mul_self`,
-  `CStarAlgebra.sqrt_one_sub_star_mul_self_mul_star`: the defect operators are intertwined,
-  `x √(1 - x⋆x) = √(1 - xx⋆) x` and `√(1 - x⋆x) x⋆ = x⋆ √(1 - xx⋆)`.
+* {forward}`SemiconjBy.mul_cfcₙ_real`: $`x a = b x` gives $`x\,g(a) = g(b)\,x`.
+* {forward}`TauCeti.mul_cfcₙ_star_mul_self`: $`x\,g(x^\star x) = g(x x^\star)\,x`.
+* {forward}`TauCeti.exists_star_mul_self_eq_and_mul_star_self_eq`:
+  $`h(x^\star x)^2 = y^\star y` and $`h(x x^\star)^2 = y y^\star`.
+* {forward}`SemiconjBy.sqrt`: $`x a = b x` for positive $`a` and $`b` gives
+  $`x \sqrt{a} = \sqrt{b}\,x`.
+* {forward}`CStarAlgebra.sqrt_mul_sqrt_one_sub_star_mul_self`,
+  {forward}`CStarAlgebra.sqrt_mul_sqrt_one_sub_mul_star_self`: the defect operators of a
+  contraction square to $`1 - x^\star x` and $`1 - x x^\star`.
+* {forward}`CStarAlgebra.mul_sqrt_one_sub_star_mul_self`,
+  {forward}`CStarAlgebra.sqrt_one_sub_star_mul_self_mul_star`: the defect operators are
+  intertwined, $`x \sqrt{1 - x^\star x} = \sqrt{1 - x x^\star}\,x` and
+  $`\sqrt{1 - x^\star x}\,x^\star = x^\star \sqrt{1 - x x^\star}`.
 
 ## References
 

@@ -12,33 +12,35 @@ set_option doc.verso true
 /-!
 # Coefficient and group multipliers of twisted convolution
 
-Let `α` be a point-norm continuous action of a topological group `G` on a C⋆-algebra `A`. The
-coefficient algebra and the group act on `C_c(G, A)` on the left by
+Let $`\alpha` be a point-norm continuous action of a topological group $`G` on a C⋆-algebra
+$`A`. The coefficient algebra and the group act on $`C_c(G, A)` on the left by
 
-`(a • f) s = a * f s` and `(r • f) s = α r (f (r⁻¹ * s))`,
+$`(a \cdot f)(s) = a f(s)` and $`(r \cdot f)(s) = \alpha_r(f(r^{-1} s))`,
 
-the second being `CStarAction.translate`. These are the formulas of Williams's canonical maps
-`i_A(a)` and `i_G(r)` into the multiplier algebra of the crossed product, evaluated on the dense
-subalgebra `C_c(G, A)`. Both commute with twisted convolution in the first variable,
-`(a • f) ⋆ g = a • (f ⋆ g)` and `(r • f) ⋆ g = r • (f ⋆ g)`; the second identity needs a
-left-invariant measure. The coefficient action is Mathlib's pointwise scalar action of `A` on
-`C_c(G, A)`, and its identity `TauCeti.CStarAction.smul_convolution` lives beside the convolution
-itself, so only the group action and its identity are developed here.
+the second being {forward}`TauCeti.CStarAction.translate`. These are the formulas of Williams's
+canonical maps $`i_A(a)` and $`i_G(r)` into the multiplier algebra of the crossed product,
+evaluated on the dense subalgebra $`C_c(G, A)`. Both commute with twisted convolution in the first
+variable, $`(a \cdot f) \star g = a \cdot (f \star g)` and
+$`(r \cdot f) \star g = r \cdot (f \star g)`; the second identity needs a left-invariant measure.
+The coefficient action is Mathlib's pointwise scalar action of $`A` on $`C_c(G, A)`, and its
+identity {name}`TauCeti.CStarAction.smul_convolution` lives beside the convolution itself, so only
+the group action and its identity are developed here.
 
 An integrated covariant representation turns these multipliers into its coefficient and group
 operators; this is how a covariant pair is recovered from its integrated form.
 
 The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, where these
-are the maps `i_A` and `i_G`.
+are the maps $`i_A` and $`i_G`.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.translate`: the left action `(r • f) s = α r (f (r⁻¹ * s))` of `G` on
-  `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.translate`: the left action
+  $`(r \cdot f)(s) = \alpha_r(f(r^{-1} s))` of $`G` on $`C_c(G, A)`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.translate_convolution`: `(r • f) ⋆ g = r • (f ⋆ g)`.
+* {forward}`TauCeti.CStarAction.translate_convolution`:
+  $`(r \cdot f) \star g = r \cdot (f \star g)`.
 -/
 
 public section
