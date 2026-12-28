@@ -14,33 +14,35 @@ set_option doc.verso true
 /-!
 # Equivariant points of a comodule algebra
 
-Let `G = Spec H` act on `X = Spec A`, let `G' = Spec H'` be a second affine monoid scheme, and let
-`π : G → G'` be a homomorphism. An `A`-point `x` of `G'` is a morphism `x : X → G'`. It is
-*equivariant* when `x (p · g) = π(g)⁻¹ * x p * π(g)`, for the action of `G` on `G'` by
-conjugation through `π`. The definition here uses no inverse: it says
-`π(g) * x (p · g) = x p * π(g)`.
+Let $`G = \operatorname{Spec} H` act on $`X = \operatorname{Spec} A`, let
+$`G' = \operatorname{Spec} H'` be a second affine monoid scheme, and let $`\pi : G \to G'` be a
+homomorphism. An $`A`-point $`x` of $`G'` is a morphism $`x : X \to G'`. It is _equivariant_ when
+$`x(p \cdot g) = \pi(g)^{-1} x(p) \pi(g)`, for the action of $`G` on $`G'` by conjugation through
+$`\pi`. The definition here uses no inverse: it says $`\pi(g) x(p \cdot g) = x(p) \pi(g)`.
 
-The main example is a space of `1`-cocycles `X = Z¹(W, \hat G)` for a group `W` that acts on
-`\hat G` through a finite quotient `Q`. The group `G = \hat G` acts on it by twisted conjugation,
-`G'` is a power of `\hat G ⋊ Q`, and `π` is the diagonal map. Each tuple of elements of `W` gives
-an equivariant point, which sends a cocycle to the tuple of values of its homomorphism
-`W → \hat G ⋊ Q`.
+The main example is a space of $`1`-cocycles $`X = Z^1(W, \hat G)` for a group $`W` that acts on
+$`\hat G` through a finite quotient $`Q`. The group $`G = \hat G` acts on it by twisted
+conjugation, $`G'` is a power of $`\hat G \rtimes Q`, and $`\pi` is the diagonal map. Each tuple
+of elements of $`W` gives an equivariant point, which sends a cocycle to the tuple of values of its
+homomorphism $`W \to \hat G \rtimes Q`.
 
-A representation `V` of `G'` gives the `G`-equivariant module `A ⊗[R] V` on `X`. This file proves
-that an equivariant point acts on `A ⊗[R] V` by an endomorphism that respects the coaction of `H`.
-So the equivariant points act on the bundle on `X / G` which `V` defines, and on its sections.
+A representation $`V` of $`G'` gives the $`G`-equivariant module $`A \otimes_R V` on $`X`. This
+file proves that an equivariant point acts on $`A \otimes_R V` by an endomorphism that respects
+the coaction of $`H`. So the equivariant points act on the bundle on $`X / G` which $`V` defines,
+and on its sections.
 
 ## Main definitions
 
-* `TauCeti.ComoduleAlgebra.equivariantPoints π`: the submonoid of equivariant points.
+* {forward}`TauCeti.ComoduleAlgebra.equivariantPoints` of $`\pi`: the submonoid of equivariant
+  points.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.mem_equivariantPoints_iff_forall`: the description on points.
-* `TauCeti.ComoduleAlgebra.tensorCoact_endOfPoint_of_mem_equivariantPoints`: an
-  equivariant point acts on `A ⊗[R] V` by an endomorphism that respects the coaction.
-* `TauCeti.ComoduleAlgebra.tensorCoact_endOfPoint_eq_tmul_one_of_mem_equivariantPoints`: it
-  preserves the coinvariants.
+* {forward}`TauCeti.ComoduleAlgebra.mem_equivariantPoints_iff_forall`: the description on points.
+* {forward}`TauCeti.ComoduleAlgebra.tensorCoact_endOfPoint_of_mem_equivariantPoints`: an
+  equivariant point acts on $`A \otimes_R V` by an endomorphism that respects the coaction.
+* Such an endomorphism preserves the coinvariants:
+  {forward}`TauCeti.ComoduleAlgebra.tensorCoact_endOfPoint_eq_tmul_one_of_mem_equivariantPoints`
 
 ## References
 

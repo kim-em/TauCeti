@@ -17,65 +17,68 @@ set_option doc.verso true
 /-!
 # The centralizer of a diagonalizable subgroup
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `R` and let `D(X) → G` be a
-closed diagonalizable subgroup, given by a surjective morphism `π : H →ₐc[R] R[X]` of
-coordinate Hopf algebras for a commutative group `X` of characters. This file constructs the
-centralizer `Z_G(D(X))` as a closed subgroup scheme of `G`, that is, as a Hopf ideal of `H`.
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`R` and let
+$`D(X) \to G` be a closed diagonalizable subgroup, given by a surjective morphism
+$`\pi \colon H \to R[X]` of coordinate Hopf algebras for a commutative group $`X` of characters.
+This file constructs the centralizer $`Z_G(D(X))` as a closed subgroup scheme of $`G`, that is, as a
+Hopf ideal of $`H`.
 
-The defining equations are the coefficients, in the basis of `R[X]` indexed by characters, of
-the *conjugation defect* of a coordinate `x`: the difference between the universal conjugate of
-the universal point of `D(X)` by the universal point of `G` and that point itself, written in the
-coordinates `H ⊗[R] R[X]`. A point of `G` with values in an algebra `A` kills these coefficients
-exactly when it commutes with every point of `D(X)` after every extension of `A`; since such
-points form a subgroup, the coefficient ideal is a Hopf ideal. The construction needs no basis of
-`H`, only the canonical basis of the monoid algebra `R[X]`, and no hypothesis on `R`.
+The defining equations are the coefficients, in the basis of $`R[X]` indexed by characters, of the
+*conjugation defect* of a coordinate $`x`: the difference between the universal conjugate of the
+universal point of $`D(X)` by the universal point of $`G` and that point itself, written in the
+coordinates $`H \otimes_R R[X]`. A point of $`G` with values in an algebra $`A` kills these
+coefficients exactly when it commutes with every point of $`D(X)` after every extension of $`A`;
+since such points form a subgroup, the coefficient ideal is a Hopf ideal. The construction needs no
+basis of $`H`, only the canonical basis of the monoid algebra $`R[X]`, and no hypothesis on $`R`.
 
-The rational points of the centralizer are the rational points of `G` whose conjugation fixes
-the coordinate map `π`. Every such point normalizes `D(X)`, and, when the base has connected prime
-spectrum, the rational points of the centralizer are exactly the normalizing points acting
-trivially on the character group `X`, that is, the kernel of
-`BialgHom.normalizerCharacterHom`.
+The rational points of the centralizer are the rational points of $`G` whose conjugation fixes the
+coordinate map $`\pi`. Every such point normalizes $`D(X)`, and, when the base has connected prime
+spectrum, the rational points of the centralizer are exactly the normalizing points acting trivially
+on the character group $`X`, that is, the kernel of {name}`BialgHom.normalizerCharacterHom`.
 
-Since `D(X)` is commutative, it lies in its own centralizer; and the centralizer is the whole
-group exactly when `D(X)` is a central closed subgroup of `G`.
+Since $`D(X)` is commutative, it lies in its own centralizer; and the centralizer is the whole group
+exactly when $`D(X)` is a central closed subgroup of $`G`.
 
-A homomorphism `D(Y) → D(X)` with coordinate map `ψ : R[X] → R[Y]` makes `ψ ∘ π` the coordinate
-map of the composite `D(Y) → D(X) → G`. The centralizer of this composite contains that of `D(X)`,
-and contains `D(X)` itself. The main instance is the common kernel `D(X ⧸ S) → D(X)` of a subgroup
-`S` of characters, with `ψ` induced by the quotient map.
+A homomorphism $`D(Y) \to D(X)` with coordinate map $`\psi \colon R[X] \to R[Y]` makes
+$`\psi \circ \pi` the coordinate map of the composite $`D(Y) \to D(X) \to G`. The centralizer of
+this composite contains that of $`D(X)`, and contains $`D(X)` itself. The main instance is the
+common kernel $`D(X / S) \to D(X)` of a subgroup $`S` of characters, with $`\psi` induced by the
+quotient map.
 
 ## Main declarations
 
-* `BialgHom.centralizerDefect`: the conjugation defect of a coordinate, in `H ⊗[R] R[X]`.
-* `BialgHom.centralizerCoefficient`: its coefficient at a character; `centralizerDefect_def`
-  and `centralizerCoefficient_def` are the public formulas for these two definitions.
-* `BialgHom.centralizerHopfIdeal`: the Hopf ideal cutting out the centralizer of the diagonalizable
-  subgroup.
-* `BialgHom.centralizerHopfIdeal_toIdeal_fg`: the centralizer ideal is finitely generated when `H`
-  is of finite type, over any base ring.
-* `BialgHom.centralizerHopfIdeal_le_ker_iff`: an algebra-valued point kills the centralizer
+* {forward}`BialgHom.centralizerDefect`: the conjugation defect of a coordinate, in
+  $`H \otimes_R R[X]`.
+* {forward}`BialgHom.centralizerCoefficient`: its coefficient at a character;
+  {forward}`BialgHom.centralizerDefect_def` and {forward}`BialgHom.centralizerCoefficient_def` are
+  the public formulas for these two definitions.
+* {forward}`BialgHom.centralizerHopfIdeal`: the Hopf ideal cutting out the centralizer of the
+  diagonalizable subgroup.
+* {forward}`BialgHom.centralizerHopfIdeal_toIdeal_fg`: the centralizer ideal is finitely generated
+  when $`H` is of finite type, over any base ring.
+* {forward}`BialgHom.centralizerHopfIdeal_le_ker_iff`: an algebra-valued point kills the centralizer
   ideal exactly when it commutes with every point of the diagonalizable subgroup over every
   extension of its value algebra.
-* `BialgHom.mem_centralizerPointsSubgroup_iff`: the same statement for the subgroup of points cut
-  out by the centralizer ideal.
-* `BialgHom.centralizerHopfIdeal_le_ker_iff_comp_pointConjugationAlgHom_eq`: a rational point
-  lies in the centralizer exactly when conjugation by it fixes the coordinate map `π`.
-* `BialgHom.normalizerCharacterHom_eq_one_iff_centralizerHopfIdeal_le_ker`: the rational points of
-  the centralizer are the kernel of the normalizer action on characters.
-* `BialgHom.ker_normalizerCharacterHom`: the same statement as an equality of subgroups of the
-  rational normalizer.
-* `BialgHom.centralizerHopfIdeal_le_kerOfSurjective`: the diagonalizable subgroup lies in its own
-  centralizer.
-* `BialgHom.centralizerHopfIdeal_eq_bot_iff_isCentral`: the centralizer is the whole group exactly
-  when the diagonalizable subgroup is central.
-* `BialgHom.centralizerHopfIdeal_comp_le`: the centralizer of a composite `D(Y) → D(X) → G`
-  contains the centralizer of `D(X)`.
-* `BialgHom.centralizerHopfIdeal_mapDomainBialgHom_comp_eq_of_leftInverse`: a split injection
-  of character groups preserves the centralizer.
-* `BialgHom.centralizerHopfIdeal_comp_le_kerOfSurjective`: the centralizer of a composite
-  `D(Y) → D(X) → G` contains `D(X)`.
-* `BialgHom.centralizerHopfIdeal_mapDomainBialgHom_mk'_comp_anti`: the centralizer of the common
-  kernel `D(X ⧸ S)` of a subgroup `S` of characters grows with `S`.
+* {forward}`BialgHom.mem_centralizerPointsSubgroup_iff`: the same statement for the subgroup of
+  points cut out by the centralizer ideal.
+* {forward}`BialgHom.centralizerHopfIdeal_le_ker_iff_comp_pointConjugationAlgHom_eq`: a rational
+  point lies in the centralizer exactly when conjugation by it fixes the coordinate map $`\pi`.
+* {forward}`BialgHom.normalizerCharacterHom_eq_one_iff_centralizerHopfIdeal_le_ker`: the rational
+  points of the centralizer are the kernel of the normalizer action on characters.
+* {forward}`BialgHom.ker_normalizerCharacterHom`: the same statement as an equality of subgroups of
+  the rational normalizer.
+* {forward}`BialgHom.centralizerHopfIdeal_le_kerOfSurjective`: the diagonalizable subgroup lies in
+  its own centralizer.
+* {forward}`BialgHom.centralizerHopfIdeal_eq_bot_iff_isCentral`: the centralizer is the whole group
+  exactly when the diagonalizable subgroup is central.
+* {forward}`BialgHom.centralizerHopfIdeal_comp_le`: the centralizer of a composite
+  $`D(Y) \to D(X) \to G` contains the centralizer of $`D(X)`.
+* {forward}`BialgHom.centralizerHopfIdeal_mapDomainBialgHom_comp_eq_of_leftInverse`: a split
+  injection of character groups preserves the centralizer.
+* {forward}`BialgHom.centralizerHopfIdeal_comp_le_kerOfSurjective`: the centralizer of a composite
+  $`D(Y) \to D(X) \to G` contains $`D(X)`.
+* {forward}`BialgHom.centralizerHopfIdeal_mapDomainBialgHom_mk'_comp_anti`: the centralizer of the
+  common kernel $`D(X / S)` of a subgroup $`S` of characters grows with $`S`.
 
 ## References
 
