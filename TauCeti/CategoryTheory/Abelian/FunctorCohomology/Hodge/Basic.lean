@@ -14,58 +14,77 @@ set_option doc.verso true
 /-!
 # Hodge cohomology of functors on algebras
 
-Let `k` be a commutative ring and `N` a functor from commutative `k`-algebras to abelian groups.
-Its _Hodge cohomology_ in degree `q` is
+Let $`k` be a commutative ring and $`N` a functor from commutative $`k`-algebras to abelian groups.
+Its _Hodge cohomology_ in degree $`q` is
 ```
   H^q_Hdg(N) = Ext^q((A, A^ι) ↦ N(A ⊕ A^ι), (A, A^ι) ↦ ⋀_A A^ι),
 ```
-the `Ext` group, in the abelian category of functors from Hodge pairs over `k`
-(`TauCeti.CommAlgCat.HodgePair`) to abelian groups, from `N` evaluated on the square-zero
-extensions `A ⊕ A^ι` to the exterior algebras `⋀_A A^ι`. It is a `k`-module through the action
-of `k` on the exterior algebras. For a set-valued functor `X` on `k`-algebras one writes
-`H^q_Hdg(X)` for the Hodge cohomology of the free abelian group functor `X ⋙ AddCommGrpCat.free`;
-this file works with `N` directly.
+the {name}`CategoryTheory.Abelian.Ext` group, in the abelian category of functors from Hodge pairs
+over $`k` ({name}`TauCeti.CommAlgCat.HodgePair`) to abelian groups, from $`N` evaluated on the
+square-zero extensions $`A \oplus A^\iota` to the exterior algebras $`\bigwedge_A A^\iota`. It is a
+$`k`-module through the action of $`k` on the exterior algebras. For a set-valued functor $`X` on
+$`k`-algebras one writes $`H^q_{\mathrm{Hdg}}(X)` for the Hodge cohomology of the composite of
+$`X` with the free abelian group functor
+{name (scope := "Mathlib.Algebra.Category.Grp.Adjunctions")}`AddCommGrpCat.free`;
+this file works with $`N` directly.
 
-These groups stand in for the coherent cohomology groups `H^q(X, Ωᵖ)` of a smooth variety, the
-scaling `s_t` playing the part of the grading by `p`; no comparison with coherent cohomology is
-made here.
+These groups stand in for the coherent cohomology groups $`H^q(X, \Omega^p)` of a smooth variety,
+the scaling $`s_t` playing the part of the grading by $`p`; no comparison with coherent cohomology
+is made here.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.HodgeCohomology N q`: the Hodge cohomology `H^q_Hdg(N)`, a `k`-module.
-* `CategoryTheory.NatTrans.hodgeCohomologyPullback α q`: the `k`-linear pull-back
-  `H^q_Hdg(N) → H^q_Hdg(N')` along a natural transformation `α : N' ⟶ N`.
-* `CategoryTheory.Functor.hodgeCohomologyScale N t q`: the scaling `s_t` of `H^q_Hdg(N)`, induced
-  by the scaling `(a, m) ↦ (a, t • m)` of Hodge pairs (`TauCeti.CommAlgCat.HodgePair.scaleEnd`)
+* {forward}`CategoryTheory.Functor.HodgeCohomology` of $`N` in degree $`q`: the Hodge cohomology
+  $`H^q_{\mathrm{Hdg}}(N)`, a $`k`-module.
+* {forward}`CategoryTheory.NatTrans.hodgeCohomologyPullback` along $`\alpha` in degree $`q`: the
+  $`k`-linear pull-back $`H^q_{\mathrm{Hdg}}(N) \to H^q_{\mathrm{Hdg}}(N')` along a natural
+  transformation $`\alpha : N' \longrightarrow N`.
+* {forward}`CategoryTheory.Functor.hodgeCohomologyScale` of $`N` by $`t` in degree $`q`: the
+  scaling $`s_t` of $`H^q_{\mathrm{Hdg}}(N)`, induced by the scaling
+  $`(a, m) \mapsto (a, t \cdot m)` of Hodge pairs ({name}`TauCeti.CommAlgCat.HodgePair.scaleEnd`)
   on the square-zero extensions.
 
 ## Main results
 
-* `CategoryTheory.NatTrans.hodgeCohomologyPullback_id`,
-  `CategoryTheory.NatTrans.hodgeCohomologyPullback_comp`: pull-back is the identity along `𝟙 N`
-  and reverses composition; `hodgeCohomologyPullback_add` and `hodgeCohomologyPullback_zero`
-  make it additive in the natural transformation.
-* `CategoryTheory.Functor.hodgeCohomologyScale_one`,
-  `CategoryTheory.Functor.hodgeCohomologyScale_mul`: scaling by `1` is the identity, and scaling
-  by `c * d` is scaling by `c`, then by `d`.
-* `CategoryTheory.NatTrans.hodgeCohomologyPullback_comp_hodgeCohomologyScale`: pull-backs commute
-  with the scalings.
+* {forward}`CategoryTheory.NatTrans.hodgeCohomologyPullback_id`,
+  {forward}`CategoryTheory.NatTrans.hodgeCohomologyPullback_comp`: pull-back is the identity along
+  $`\mathbb{1}_N` and reverses composition;
+  {forward}`CategoryTheory.NatTrans.hodgeCohomologyPullback_add` and
+  {forward}`CategoryTheory.NatTrans.hodgeCohomologyPullback_zero` make it additive in the natural
+  transformation.
+* {forward}`CategoryTheory.Functor.hodgeCohomologyScale_one`,
+  {forward}`CategoryTheory.Functor.hodgeCohomologyScale_mul`: scaling by $`1` is the identity, and
+  scaling by $`c \cdot d` is scaling by $`c`, then by $`d`.
+* {forward}`CategoryTheory.NatTrans.hodgeCohomologyPullback_comp_hodgeCohomologyScale`: pull-backs
+  commute with the scalings.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/Cohomology/Hodge/Site.lean`
-  (declarations `New.Variety.hodgeCoeff`, `New.Variety.HodgeH`, `New.Variety.HodgeH.map`,
-  `New.Variety.HodgeH.scale`); Apache 2.0, Copyright 2026 Anthropic, PBC. The `k`-module
-  structure is taken from `TauCeti.Abelian.ExtWithAction`.
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grh-commit], file
+  [src/Lib/Cohomology/Hodge/Site.lean][grh-site] (declarations [New.Variety.hodgeCoeff][grh-153],
+  [New.Variety.HodgeH][grh-241], [New.Variety.HodgeH.map][grh-245],
+  [New.Variety.HodgeH.scale][grh-264]); Apache 2.0, Copyright 2026 Anthropic, PBC. The
+  $`k`-module structure is taken from {name}`TauCeti.Abelian.ExtWithAction`.
 
 ## Provenance
 
-Adapted from `Hodge/Basic.lean` of Tau Ceti pull request #47241 by Dharmavati213, with its Hodge
-pairs replaced by `TauCeti.CommAlgCat.HodgePair` and its exterior coefficient functor by
-`TauCeti.CommAlgCat.HodgePair.exteriorAddCommGrp`; the supporting lemmas
-`TauCeti.Abelian.ExtWithAction.precompLinearMap_mk₀_id`, `precompLinearMap_mk₀_comp` and
-`TauCeti.CommAlgCat.HodgePair.scaleEnd_one`, `scaleEnd_mul` come from the same pull request.
+Adapted from Hodge/Basic.lean of
+[Tau Ceti pull request #47241](https://github.com/TauCetiProject/TauCeti/pull/47241) by
+Dharmavati213, with its Hodge pairs replaced by {name}`TauCeti.CommAlgCat.HodgePair` and its
+exterior coefficient functor by {name}`TauCeti.CommAlgCat.HodgePair.exteriorAddCommGrp`; the
+supporting lemmas
+{name}`TauCeti.Abelian.ExtWithAction.precompLinearMap_mk₀_id`,
+{name}`TauCeti.Abelian.ExtWithAction.precompLinearMap_mk₀_comp` and
+{name}`TauCeti.CommAlgCat.HodgePair.scaleEnd_one`, {name}`TauCeti.CommAlgCat.HodgePair.scaleEnd_mul`
+come from the same pull request.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[grh-site]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean
+[grh-153]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean#L153
+[grh-241]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean#L241
+[grh-245]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean#L245
+[grh-264]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean#L264
 -/
 
 public section

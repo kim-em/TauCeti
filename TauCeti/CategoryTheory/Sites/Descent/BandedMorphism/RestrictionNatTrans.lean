@@ -13,28 +13,37 @@ set_option doc.verso true
 /-!
 # Restriction of fibre isomorphisms as a natural transformation
 
-Let `F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` carry `A`-bandings `bF`, `bG`, with groupoid fibres of
-`G`, and let `f : V ⟶ U` be an arrow of `C`. For objects `x` of `F` and `y` of `G` over `U`, the
-restrictions of fibre isomorphisms `BandedMorphism.fiberIsomRestriction f bG X x y` from
-`y ≅ X_U x` to `G(f) y ≅ X_V (F(f) x)` are natural in the band-preserving transformation `X`: they
-form a natural transformation `BandedMorphism.fiberIsomRestrictionNatTrans` from the fibre action
-functor at `U` to the fibre action functor at `V`, with `A(U)` acting through `A(U) → A(V)`
-(`Action.res`). Its naturality is the compatibility of the restriction comparisons with
-modifications (`BandedMorphism.restrictionIso_modification`).
+Let $`F, G \colon \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathbf{Cat}` be
+pseudofunctors carrying $`A`-bandings $`b_F`, $`b_G`, with groupoid fibres of $`G`, and let
+$`f \colon V \to U` be an arrow of $`C`. For objects $`x` of $`F` and $`y` of $`G` over $`U`, the
+restrictions of fibre isomorphisms
+{name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomRestriction)}`BandedMorphism.fiberIsomRestriction`
+from $`y \cong X_U(x)` to $`G(f)(y) \cong X_V(F(f)(x))` are natural in the band-preserving
+transformation $`X`: they form a natural transformation
+{forward}`CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomRestrictionNatTrans`
+from the fibre action functor at $`U` to the fibre action functor at $`V`, with $`A(U)` acting
+through $`A(U) \to A(V)` ({name}`Action.res`). Its naturality is the compatibility of the
+restriction comparisons with modifications
+({name}`CategoryTheory.Pseudofunctor.BandedMorphism.restrictionIso_modification`).
 
-In the self case `F = G`, `bF = bG = b`, the restrictions commute with the self transport along an
-isomorphism `e : x ≅ x'` and along its pullback `F(f) e`
-(`BandedMorphism.selfTransportActionIso_restriction`), naturally in `X`
-(`BandedMorphism.selfTransportNatIso_restriction`), by the naturality of the restriction
-comparison in the object (`BandedMorphism.restrictionIso_naturality`) (Olsson, Definition 31.1,
-Remarks 31.2 and 31.5; Groechenig, Wyss and Ziegler, Definition 2.6 and §2.2.1).
+In the self case $`F = G`, $`b_F = b_G = b`, the restrictions commute with the self transport along
+an isomorphism $`e \colon x \cong x'` and along its pullback $`F(f)(e)`
+({forward}`CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_restriction`),
+naturally in $`X`
+({forward}`CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_restriction`), by the
+naturality of the restriction comparison in the object
+({name}`CategoryTheory.Pseudofunctor.BandedMorphism.restrictionIso_naturality`) (Olsson,
+Definition 31.1, Remarks 31.2 and 31.5; Groechenig, Wyss and Ziegler, Definition 2.6 and §2.2.1).
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace CategoryTheory.Pseudofunctor.BandedMorphism:
 
-* `fiberIsomRestrictionNatTrans`, with `fiberIsomRestrictionNatTrans_app`;
-* `selfTransportActionIso_restriction`, `selfTransportNatIso_restriction`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomRestrictionNatTrans)}`fiberIsomRestrictionNatTrans`,
+  with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomRestrictionNatTrans_app)}`fiberIsomRestrictionNatTrans_app`;
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_restriction)}`selfTransportActionIso_restriction`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_restriction)}`selfTransportNatIso_restriction`.
 
 ## References
 

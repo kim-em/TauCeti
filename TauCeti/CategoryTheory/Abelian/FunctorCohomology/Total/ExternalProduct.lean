@@ -13,39 +13,54 @@ set_option doc.verso true
 /-!
 # Total external products of Ext groups of functors
 
-For functors `M, N, F, G : C ⥤ AddCommGrpCat`, with `M` and `G` of flat values
-(`CategoryTheory.Functor.HasFlatValues`), the _total external product_
-`CategoryTheory.Abelian.TotalExt.externalProduct` is the biadditive map
-`TotalExt M F →+ TotalExt N G →+ TotalExt (M ⊗ N) (F ⊗ G)` sending `(x, y)` to the Yoneda
-composite of `M ⊗ y` and `x ⊗ G`, where `⊗` is `CategoryTheory.objectwiseTensor`.
+For functors $`M, N, F, G` from $`C` to {name}`AddCommGrpCat`, with $`M` and $`G` of flat values
+({name}`CategoryTheory.Functor.HasFlatValues`), the _total external product_
+{forward}`CategoryTheory.Abelian.TotalExt.externalProduct` is the biadditive map
+$`\operatorname{TotalExt}(M, F) \to_{+} \operatorname{TotalExt}(N, G) \to_{+} \operatorname{TotalExt}(M \otimes N, F \otimes G)`
+sending $`(x, y)` to the Yoneda composite of $`M \otimes y` and $`x \otimes G`, where $`\otimes` is
+{name}`CategoryTheory.objectwiseTensor`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Abelian.TotalExt.externalProduct`: the biadditive total external product.
-* `CategoryTheory.Abelian.TotalExt.externalProduct_of_of` and
-  `CategoryTheory.Abelian.TotalExt.externalProduct_of_of_comp_mk₀`: compatibility on homogeneous
-  classes with `CategoryTheory.Abelian.Ext.externalProduct`.
-* `CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_left`,
-  `CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_right`,
-  `CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_left_right`,
-  `CategoryTheory.Abelian.TotalExt.externalProduct_mk₀_left`,
-  `CategoryTheory.Abelian.TotalExt.externalProduct_mk₀_right`,
-  `CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_eq_of_balanced`: coefficient
+* {forward}`CategoryTheory.Abelian.TotalExt.externalProduct`: the biadditive total external product.
+* {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_of_of` and
+  {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_of_of_comp_mk₀`: compatibility on
+  homogeneous classes with {name}`CategoryTheory.Abelian.Ext.externalProduct`.
+* {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_left`,
+  {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_right`,
+  {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_left_right`,
+  {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_mk₀_left`,
+  {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_mk₀_right`,
+  {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_eq_of_balanced`: coefficient
   naturality, degree-zero factors, and balanced-morphism compatibility.
-* `CategoryTheory.Abelian.TotalExt.mk₀_comp_externalProduct_left`,
-  `CategoryTheory.Abelian.TotalExt.mk₀_comp_externalProduct_right`,
-  `CategoryTheory.Abelian.TotalExt.mk₀_comp_externalProduct`: source naturality.
-* `CategoryTheory.Abelian.TotalExt.map_whiskeringLeft_externalProduct`: restriction compatibility.
+* {forward}`CategoryTheory.Abelian.TotalExt.mk₀_comp_externalProduct_left`,
+  {forward}`CategoryTheory.Abelian.TotalExt.mk₀_comp_externalProduct_right`,
+  {forward}`CategoryTheory.Abelian.TotalExt.mk₀_comp_externalProduct`: source naturality.
+* {forward}`CategoryTheory.Abelian.TotalExt.map_whiskeringLeft_externalProduct`: restriction
+  compatibility.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
-  `e4a38e1fd292c45690e455458c58cca52d646a87`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/Cohomology/Hodge/CupProduct.lean` (`New.Variety.TotalH.cup`,
-  `New.Variety.TotalH.cup_comp_homClass_left`, `New.Variety.TotalH.cup_comp_homClass_right`,
-  `New.Variety.TotalH.cup_of`) and `src/Lib/Cohomology/Hodge/Kunneth.lean`
-  (`New.Variety.cross_comp_eq_comp_cross`).
+* ShortProof: grh-lean, [https://github.com/lsernau/grh-lean][grh-lean] (commit
+  [e4a38e1fd292c45690e455458c58cca52d646a87][grh-commit], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), files [src/Lib/Cohomology/Hodge/CupProduct.lean][CupProduct]
+  ([New.Variety.TotalH.cup][CupProduct-420],
+  [New.Variety.TotalH.cup\_comp\_homClass\_left][CupProduct-424],
+  [New.Variety.TotalH.cup\_comp\_homClass\_right][CupProduct-429],
+  [New.Variety.TotalH.cup\_of][CupProduct-446]) and
+  [src/Lib/Cohomology/Hodge/Kunneth.lean][Kunneth]
+  ([New.Variety.cross\_comp\_eq\_comp\_cross][Kunneth-197]).
 * C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §3.4.
+
+[grh-lean]: https://github.com/lsernau/grh-lean
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/e4a38e1fd292c45690e455458c58cca52d646a87
+[CupProduct]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean
+[CupProduct-420]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean#L420
+[CupProduct-424]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean#L424
+[CupProduct-429]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean#L429
+[CupProduct-446]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean#L446
+[Kunneth]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Kunneth.lean
+[Kunneth-197]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Kunneth.lean#L197
 -/
 
 public section

@@ -20,31 +20,32 @@ reflected by an equivalence, but it does not record the transfer. This file does
 
 The point of the transfer is that a category one wants to _recognise_ as Galois is usually not
 presented as one. The finite covering spaces of a nice base, for instance, are only known to
-satisfy the axioms because they are equivalent to the finite `π₁`-sets, which Mathlib proves are
-a `GaloisCategory` in `Mathlib/CategoryTheory/Galois/Examples.lean`; transporting is much cheaper
-than building finite coproducts, pullbacks and quotients by finite groups of covering spaces by
-hand.
+satisfy the axioms because they are equivalent to the finite $`\pi_1`-sets, which Mathlib proves
+are a {name}`CategoryTheory.GaloisCategory` in
+{module -checked}`Mathlib.CategoryTheory.Galois.Examples`; transporting is much cheaper than
+building finite coproducts, pullbacks and quotients by finite groups of covering spaces by hand.
 
-Only axiom (G3) needs an argument. Given a monomorphism `i : A ⟶ B` in `C`, its image under the
-equivalence is a monomorphism, so it is the inclusion of a direct summand `u : Z ⟶ e.functor.obj B`
-in `D`. The complementary summand is transported back as `e.inverse.obj Z`, with structure map the
-preimage under `e.functor` of `e.counit.app Z ≫ u`; taking the preimage rather than
-`e.inverse.map u` composed with the unit is what makes the colimit check a single rewrite, since
-`e.functor` then maps the transported cofan to the original one reindexed by an isomorphism.
+Only axiom (G3) needs an argument. Given a monomorphism $`i : A \to B` in $`C`, its image under
+the equivalence $`e` is a monomorphism, so it is the inclusion of a direct summand
+$`u : Z \to e.\mathrm{functor}(B)` in $`D`. The complementary summand is transported back as
+$`e.\mathrm{inverse}(Z)`, with structure map the preimage under $`e.\mathrm{functor}` of
+$`e.\mathrm{counit}_Z \gg u`; taking the preimage rather than $`e.\mathrm{inverse}(u)` composed
+with the unit is what makes the colimit check a single rewrite, since $`e.\mathrm{functor}` then
+maps the transported cofan to the original one reindexed by an isomorphism.
 
 ## Main declarations
 
-* `TauCeti.preGaloisCategory_of_equivalence`: (G1)–(G3) transfer along an equivalence.
-* `TauCeti.fiberFunctor_comp_of_equivalence`: (G4)–(G6) transfer, so that a fibre functor on `D`
-  composes with an equivalence `C ≌ D` to a fibre functor on `C`.
-* `CategoryTheory.PreGaloisCategory.FiberFunctor.of_iso`: a functor naturally isomorphic to a
-  fibre functor is a fibre functor.
-* `TauCeti.galoisCategory_of_equivalence`: a category equivalent to a Galois category is a
-  Galois category.
-* `CategoryTheory.Functor.isFundamentalGroup_comp`: a fundamental group of a fibre functor
-  remains one after the functor is transported along an equivalence.
-* `CategoryTheory.Iso.isFundamentalGroup`: a fundamental group of a fibre functor is one of every
-  naturally isomorphic functor, acting compatibly with the isomorphism.
+* {forward}`TauCeti.preGaloisCategory_of_equivalence`: (G1)–(G3) transfer along an equivalence.
+* {forward}`TauCeti.fiberFunctor_comp_of_equivalence`: (G4)–(G6) transfer, so that a fibre
+  functor on $`D` composes with an equivalence $`C \simeq D` to a fibre functor on $`C`.
+* {forward}`CategoryTheory.PreGaloisCategory.FiberFunctor.of_iso`: a functor naturally
+  isomorphic to a fibre functor is a fibre functor.
+* {forward}`TauCeti.galoisCategory_of_equivalence`: a category equivalent to a Galois category
+  is a Galois category.
+* {forward}`CategoryTheory.Functor.isFundamentalGroup_comp`: a fundamental group of a fibre
+  functor remains one after the functor is transported along an equivalence.
+* {forward}`CategoryTheory.Iso.isFundamentalGroup`: a fundamental group of a fibre functor is
+  one of every naturally isomorphic functor, acting compatibly with the isomorphism.
 
 ## References
 

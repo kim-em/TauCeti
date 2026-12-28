@@ -14,28 +14,38 @@ set_option doc.verso true
 /-!
 # Products of relative free abelian functors into objectwise tensor products
 
-For subfunctors `U` of `V` and `W` of `X` (functors `C ⥤ Type w`),
-`CategoryTheory.Subfunctor.relFreeProdToTensor U W` is the morphism
-`ℤ[V × X] / ℤ[U × X ∪ V × W] ⟶ (ℤ[V] / ℤ[U]) ⊗ (ℤ[X] / ℤ[W])` sending `[(v, x)]` to `[v] ⊗ [x]`,
-induced by `CategoryTheory.Functor.freeProdToTensor`, where `⊗` is
-`CategoryTheory.objectwiseTensor`. Composed with `CategoryTheory.Abelian.Ext.externalProduct` or
-`CategoryTheory.Abelian.TotalExt.externalProduct`, it gives external products of relative
-cohomology classes of the pairs `(V, U)` and `(X, W)`.
+For subfunctors $`U` of $`V` and $`W` of $`X` (functors from $`C` to types in universe $`w`),
+{forward}`CategoryTheory.Subfunctor.relFreeProdToTensor` applied to $`U` and $`W` is the morphism
+$`\mathbb{Z}[V \times X] / \mathbb{Z}[U \times X \cup V \times W] \longrightarrow
+(\mathbb{Z}[V] / \mathbb{Z}[U]) \otimes (\mathbb{Z}[X] / \mathbb{Z}[W])`
+sending $`[(v, x)]` to $`[v] \otimes [x]`,
+induced by {name}`CategoryTheory.Functor.freeProdToTensor`,
+where $`\otimes` is {name}`CategoryTheory.objectwiseTensor`. Composed with
+{name (scope := "TauCeti.CategoryTheory.Abelian.FunctorCohomology.ExternalProduct")}`CategoryTheory.Abelian.Ext.externalProduct`
+or
+{name (scope := "TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.ExternalProduct")}`CategoryTheory.Abelian.TotalExt.externalProduct`
+it gives external products of relative cohomology classes of the pairs $`(V, U)` and $`(X, W)`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Subfunctor.relFreeProdToTensor`, `π_relFreeProdToTensor`,
-  `relFreeProdToTensor_app_of`: the induced map and its projection and generator laws. It is well
-  defined since generators of points of `U` vanish in `ℤ[V] / ℤ[U]`
-  (`CategoryTheory.Subfunctor.cokernel_π_free_app_freeMk_of_mem`).
+* {forward}`CategoryTheory.Subfunctor.relFreeProdToTensor`,
+  {forward}`CategoryTheory.Subfunctor.π_relFreeProdToTensor`,
+  {forward}`CategoryTheory.Subfunctor.relFreeProdToTensor_app_of`: the induced map and its
+  projection and generator laws. It is well defined since generators of points of $`U` vanish in
+  $`\mathbb{Z}[V] / \mathbb{Z}[U]`
+  ({name}`CategoryTheory.Subfunctor.cokernel_π_free_app_freeMk_of_mem`).
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/RelativeChains.lean` (`New.Variety.relFreeAb.prod`); Apache 2.0,
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  [src/Lib/Cohomology/Etale/RelativeChains.lean][RelativeChains]
+  ([New.Variety.relFreeAb.prod][RelativeChains-476]); Apache 2.0,
   Copyright 2026 Anthropic, PBC.
 * https://github.com/TauCetiProject/TauCeti/pull/50061 (weiwensangsang): the statements and
   proofs here are adapted from it.
+
+[RelativeChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean
+[RelativeChains-476]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean#L476
 -/
 
 public section

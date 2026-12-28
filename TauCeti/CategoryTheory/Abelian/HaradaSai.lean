@@ -21,71 +21,76 @@ set_option doc.verso true
 /-!
 # The Harada–Sai lemma
 
-Let `C` be an abelian category, and let `X₀ ⟶ X₁ ⟶ ⋯ ⟶ Xₙ` be a chain of non-isomorphisms between
-indecomposable objects of finite length, each of length at most `b`, where the length
-`CategoryTheory.length` of an object is the length of its composition series. The *Harada–Sai
-lemma* says that the composite vanishes as soon as `n ≥ 2 ^ b - 1`. It is the basic finiteness
-statement of Auslander–Reiten theory. In a Krull-Schmidt length category, an abelian category whose
-objects all have finite length, whose indecomposable objects have length at most `b`, for instance
-the finitely generated modules over a representation-finite algebra, it makes the
-`(2 ^ b - 1)`-th power of the radical vanish
-(`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`); and it is the first step towards
+Let $`C` be an abelian category, and let $`X_0 \to X_1 \to \cdots \to X_n` be a chain of
+non-isomorphisms between indecomposable objects of finite length, each of length at most $`b`,
+where the length {name}`CategoryTheory.length` of an object is the length of its composition
+series. The *Harada–Sai lemma* says that the composite vanishes as soon as $`n \ge 2^b - 1`. It is
+the basic finiteness statement of Auslander–Reiten theory. In a Krull-Schmidt length category, an
+abelian category whose objects all have finite length, whose indecomposable objects have length at
+most $`b`, for instance the finitely generated modules over a representation-finite algebra, it
+makes the $`(2^b - 1)`-th power of the radical vanish
+({forward}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`); and it is the first step towards
 Auslander's theorem and the first Brauer–Thrall conjecture. For modules, the length of an object of
-`ModuleCat A` is the length of the module (`ModuleCat.length_eq`).
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Length")}`ModuleCat` over $`A` is the length
+of the module ({name (scope := "TauCeti.Algebra.Category.ModuleCat.Length")}`ModuleCat.length_eq`).
 
-A chain of morphisms is encoded as a functor `F : ℕ ⥤ C`: the morphism `i ⟶ j` of `ℕ` is sent to
-the composite `F.obj i ⟶ F.obj j`, and `F.map (homOfLE (Nat.le_add_right i 1))` is the `i`-th link.
-A sequence of morphisms `f i : X i ⟶ X (i + 1)` gives such a functor through Mathlib's
-`CategoryTheory.Functor.ofSequence`, whose value on `0 ⟶ n` is the composite of the first `n`
-links. A finite chain of `n` links is Mathlib's `CategoryTheory.ComposableArrows`, a functor
-`Fin (n + 1) ⥤ C` whose composite is `F.hom`.
+A chain of morphisms is encoded as a functor $`F` from {lean}`ℕ` to $`C`: the morphism
+$`i \to j` of {lean}`ℕ` is sent to the composite $`F(i) \to F(j)`, and the $`i`-th link is
+{name}`CategoryTheory.Functor.map` applied to {name}`CategoryTheory.homOfLE` of
+{name}`Nat.le_add_right`. A sequence of morphisms $`f(i) \colon X(i) \to X(i + 1)` gives such a
+functor through Mathlib's {name}`CategoryTheory.Functor.ofSequence`, whose value on $`0 \to n` is
+the composite of the first $`n` links. A finite chain of $`n` links is Mathlib's
+{name}`CategoryTheory.ComposableArrows`, a functor from $`\operatorname{Fin}(n + 1)` to $`C` whose
+composite is {name}`CategoryTheory.ComposableArrows.hom`.
 
 ## Main results
 
-* `TauCeti.isIso_of_length_image_le_length_image_comp`: the inductive step. If `g : M ⟶ X`,
-  `f : X ⟶ Y` and `h : Y ⟶ Z` are morphisms, `X` and `Y` are indecomposable, and the image of
-  `g ≫ f ≫ h` is nonzero, of finite length, and at least as long as the images of `g` and `h`,
-  then `f` is an isomorphism.
-* `TauCeti.length_image_map_le`: the length bound. For a chain of non-isomorphisms between
-  indecomposable objects of length at most `b`, the composite of at least `2 ^ n - 1` links has
-  image of length at most `b - n`.
-* `TauCeti.map_eq_zero_of_length_le`: *the Harada–Sai lemma*, the case `n = b` of the bound.
-* `TauCeti.ofSequence_map_eq_zero_of_length_le`: the same statement for a sequence of morphisms,
-  and `TauCeti.map_op_eq_zero_of_length_le` for a descending chain.
-* `CategoryTheory.ComposableArrows.hom_eq_zero_of_length_le`: the same statement for a finite
-  chain `F : ComposableArrows C n`, continued by zero morphisms to a sequence.
-* `TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`: in a Krull-Schmidt abelian category whose
-  indecomposable objects have length at most `b`, the `(2 ^ b - 1)`-th power of the radical
-  vanishes. The bound forces every indecomposable object to have finite length; when every object
-  has finite length, it says that the radical is nilpotent.
-* `TauCeti.jacobson_end_pow_eq_bot_of_iso_biproduct`: if `X ≅ ⨁ Pₖ` is a finite biproduct of
-  indecomposable objects of length at most `b`, then the `(2 ^ b - 1)`-th power of the Jacobson
-  radical of `End X` vanishes.
+* {forward}`TauCeti.isIso_of_length_image_le_length_image_comp`: the inductive step. If
+  $`g \colon M \to X`, $`f \colon X \to Y` and $`h \colon Y \to Z` are morphisms, $`X` and $`Y`
+  are indecomposable, and the image of $`g \gg f \gg h` is nonzero, of finite length, and at least
+  as long as the images of $`g` and $`h`, then $`f` is an isomorphism.
+* {forward}`TauCeti.length_image_map_le`: the length bound. For a chain of non-isomorphisms between
+  indecomposable objects of length at most $`b`, the composite of at least $`2^n - 1` links has
+  image of length at most $`b - n`.
+* {forward}`TauCeti.map_eq_zero_of_length_le`: *the Harada–Sai lemma*, the case $`n = b` of the
+  bound.
+* {forward}`TauCeti.ofSequence_map_eq_zero_of_length_le`: the same statement for a sequence of
+  morphisms, and {forward}`TauCeti.map_op_eq_zero_of_length_le` for a descending chain.
+* {forward}`CategoryTheory.ComposableArrows.hom_eq_zero_of_length_le`: the same statement for a
+  finite chain $`F` of $`n` links in $`C`, continued by zero morphisms to a sequence.
+* {forward}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`: in a Krull-Schmidt abelian
+  category whose indecomposable objects have length at most $`b`, the $`(2^b - 1)`-th power of the
+  radical vanishes. The bound forces every indecomposable object to have finite length; when every
+  object has finite length, it says that the radical is nilpotent.
+* {forward}`TauCeti.jacobson_end_pow_eq_bot_of_iso_biproduct`: if $`X \cong \bigoplus_k P_k` is a
+  finite biproduct of indecomposable objects of length at most $`b`, then the $`(2^b - 1)`-th
+  power of the Jacobson radical of $`\operatorname{End}(X)` vanishes.
 
 ## Implementation notes
 
-The proof is the classical induction on `n` (\[ARS, Lemma VI.1.2\], \[ASS, Lemma IV.5.2\]). Write
-the composite of `2 ^ (n + 1) - 1` links as `g ≫ f ≫ h`, with `g` and `h` composites of
-`2 ^ n - 1` links. The bound for `n` on `g` and `h` and the failure of the bound for `n + 1` force
-the images of `g`, `h` and `g ≫ f ≫ h` to have the same length. Then `f` induces an isomorphism
-`θ` from the image `U` of `g` onto the image of `h`, so the inclusion of `U` into `X` and its
-composite with `f` are both split monomorphisms into indecomposable objects
-(`TauCeti.isIso_of_isIso_comp`); hence both are isomorphisms, and so is `f`. The classical proofs
-are written for modules; the argument uses only images and the additivity of length on short exact
-sequences (`CategoryTheory.length_eq_add_of_shortExact`).
+The proof is the classical induction on $`n` (\[ARS, Lemma VI.1.2\], \[ASS, Lemma IV.5.2\]).
+Write the composite of $`2^{n+1} - 1` links as $`g \gg f \gg h`, with $`g` and $`h` composites of
+$`2^n - 1` links. The bound for $`n` on $`g` and $`h` and the failure of the bound for $`n + 1`
+force the images of $`g`, $`h` and $`g \gg f \gg h` to have the same length. Then $`f` induces an
+isomorphism $`\theta` from the image $`U` of $`g` onto the image of $`h`, so the inclusion of
+$`U` into $`X` and its composite with $`f` are both split monomorphisms into indecomposable
+objects ({name}`TauCeti.isIso_of_isIso_comp`); hence both are isomorphisms, and so is $`f`. The
+classical proofs are written for modules; the argument uses only images and the additivity of
+length on short exact sequences ({name}`CategoryTheory.length_eq_add_of_shortExact`).
 
 The radical bound combines the lemma with the description of the powers of the radical of a
 Krull-Schmidt category by chains of non-isomorphisms
-(`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`).
+({name}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`).
 
-The bound on the radical of `End X`, for `X ≅ ⨁ Pₖ`, is the same argument inside `End X`
-\[ARS, Corollary VI.1.3\]: an element `y` of the `(2 ^ b - 1)`-th power of the radical vanishes when
-each of its components `X ⟶ Pₖ` does. Writing `y` as a sum of products of radical elements and
-inserting the decomposition `∑ₖ πₖ ≫ ιₖ` of the identity of `⨁ Pₖ` between consecutive factors,
-each component of `y` becomes a sum of composites of chains of `2 ^ b - 1` radical morphisms
+The bound on the radical of $`\operatorname{End}(X)`, for $`X \cong \bigoplus_k P_k`, is the same
+argument inside $`\operatorname{End}(X)` \[ARS, Corollary VI.1.3\]: an element $`y` of the
+$`(2^b - 1)`-th power of the radical vanishes when each of its components $`X \to P_k` does.
+Writing $`y` as a sum of products of radical elements and inserting the decomposition
+$`\sum_k \pi_k \gg \iota_k` of the identity of $`\bigoplus_k P_k` between consecutive factors,
+each component of $`y` becomes a sum of composites of chains of $`2^b - 1` radical morphisms
 between the summands. These are non-isomorphisms between objects with local endomorphism rings
-(`CategoryTheory.Indecomposable.isLocalRing_end`) of length at most `b`, so every such composite
-vanishes by the Harada–Sai lemma.
+({name}`CategoryTheory.Indecomposable.isLocalRing_end`) of length at most $`b`, so every such
+composite vanishes by the Harada–Sai lemma.
 
 ## References
 

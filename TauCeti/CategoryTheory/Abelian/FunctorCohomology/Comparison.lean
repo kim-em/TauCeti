@@ -26,75 +26,96 @@ set_option doc.verso true
 /-!
 # Comparisons between cohomology theories of functors
 
-Let `F : C ⥤ AddCommGrpCat` and `F' : C' ⥤ AddCommGrpCat` be coefficient functors on two
-categories. A _comparison_ from `F` to `F'` is a functor `φ : C' ⥤ C` with a natural
-transformation `β : φ ⋙ F ⟶ F'`. For functors `N : C ⥤ AddCommGrpCat`, `N' : C' ⥤ AddCommGrpCat`
-and a map `α : N' ⟶ φ ⋙ N` it gives the homomorphisms
+Let $`F` and $`F'` be coefficient functors from categories $`C` and $`C'` to
+{name}`AddCommGrpCat`. A _comparison_ from $`F` to $`F'` is a functor $`\varphi : C' \to C` with a
+natural transformation $`\beta : F \circ \varphi \Rightarrow F'`. For functors $`N` and $`N'` from
+$`C` and $`C'` to {name}`AddCommGrpCat` and a map $`\alpha : N' \Rightarrow N \circ \varphi` it
+gives the homomorphisms
 
-`Extⁿ(N, F) ⟶ Extⁿ(φ ⋙ N, φ ⋙ F) ⟶ Extⁿ(φ ⋙ N, F') ⟶ Extⁿ(N', F')`
+$$`\operatorname{Ext}^n(N, F) \to \operatorname{Ext}^n(N \circ \varphi, F \circ \varphi) \to \operatorname{Ext}^n(N \circ \varphi, F') \to \operatorname{Ext}^n(N', F')`
 
-that restrict along `φ` (an exact functor between the categories of functors), push forward by `β`
-and pull back by `α`. This is `CategoryTheory.Functor.extComparison φ β α n`. The comparison is
-_bijective along `α`_ (`CategoryTheory.Functor.IsExtComparisonBijective`) if these maps are
-bijective in every degree. Isomorphisms give bijective comparisons for the identity functor
-(`CategoryTheory.Functor.isExtComparisonBijective_id_of_isIso`), bijective comparisons compose
-(`CategoryTheory.Functor.IsExtComparisonBijective.comp`), degree-`0` classes map via
-`CategoryTheory.Functor.extComparison_zero_mk₀`, and when the positive-degree `Ext` groups of
-`(N, F)` vanish (in particular when `N` is projective) bijectivity reduces to degree `0` together
-with vanishing of higher `Ext` on the target
-(`CategoryTheory.Functor.isExtComparisonBijective_iff_of_subsingleton_ext`,
-`CategoryTheory.Functor.isExtComparisonBijective_iff_of_projective`).
+that restrict along $`\varphi` (an exact functor between the categories of functors), push forward
+by $`\beta` and pull back by $`\alpha`. This is {forward}`CategoryTheory.Functor.extComparison`
+applied to $`\varphi`, $`\beta`, $`\alpha` and $`n`. The comparison is _bijective along_ $`\alpha`
+({forward}`CategoryTheory.Functor.IsExtComparisonBijective`) if these maps are bijective in every
+degree. Isomorphisms give bijective comparisons for the identity functor
+({forward}`CategoryTheory.Functor.isExtComparisonBijective_id_of_isIso`), bijective comparisons
+compose ({forward}`CategoryTheory.Functor.IsExtComparisonBijective.comp`), degree-$`0` classes map
+via {forward}`CategoryTheory.Functor.extComparison_zero_mk₀`, and when the positive-degree
+{name (full := CategoryTheory.Abelian.Ext)}`Ext` groups of $`(N, F)` vanish (in particular when
+$`N` is projective) bijectivity reduces to degree $`0` together with vanishing of higher
+{name (full := CategoryTheory.Abelian.Ext)}`Ext` on the target
+({forward}`CategoryTheory.Functor.isExtComparisonBijective_iff_of_subsingleton_ext`,
+{forward}`CategoryTheory.Functor.isExtComparisonBijective_iff_of_projective`).
 
 Comparison maps are natural in the source and in the coefficients
-(`CategoryTheory.Functor.mk₀_comp_extComparison` and
-`CategoryTheory.Functor.extComparison_comp_mk₀`), compose
-(`CategoryTheory.Functor.extComparison_extComparison`), reduce to pull-back and push-forward for
-the identity functor (`CategoryTheory.Functor.extComparison_id_apply`), and a natural
-transformation `η : φ ⟶ ψ` can be moved from the coefficients to the source
-(`CategoryTheory.Functor.extComparison_whiskerRight_comp` and
-`CategoryTheory.NatTrans.extComparison_whiskerRight`). The proofs rest on Mathlib's
-compatibility of `CategoryTheory.Abelian.Ext.mapExactFunctor` with composition of classes, of
-functors, and with natural transformations.
+({forward}`CategoryTheory.Functor.mk₀_comp_extComparison` and
+{forward}`CategoryTheory.Functor.extComparison_comp_mk₀`), compose
+({forward}`CategoryTheory.Functor.extComparison_extComparison`), reduce to pull-back and
+push-forward for the identity functor ({forward}`CategoryTheory.Functor.extComparison_id_apply`),
+and a natural transformation $`\eta : \varphi \Rightarrow \psi` can be moved from the coefficients
+to the source ({forward}`CategoryTheory.Functor.extComparison_whiskerRight_comp` and
+{forward}`CategoryTheory.NatTrans.extComparison_whiskerRight`). The proofs rest on Mathlib's
+compatibility of {name}`CategoryTheory.Abelian.Ext.mapExactFunctor` with composition of classes,
+of functors, and with natural transformations.
 
 For module-valued coefficients there is also a linear comparison map
-(`CategoryTheory.Functor.extComparisonLinearMap`), natural in the source
-(`CategoryTheory.Functor.extComparisonLinearMap_natural`): the comparison as an `S`-linear map
-between the cohomology groups with their scalar actions, compatible with the connecting
-homomorphisms of short exact sequences of coefficients
-(`CategoryTheory.Functor.extComparison_comp_extClass`). More generally, for any ring
-homomorphism `σ : k →+* K` between semirings and actions `ρ : k →+* End F`, `ρ' : K →+* End F'`
-intertwined by `β`, `RingHom.extComparisonSemilinearMap` makes `extComparison` `σ`-semilinear
-from `ExtWithAction ρ N n` to `ExtWithAction ρ' N' n` (with `@[simp]` lemmas
-`RingHom.toExt_extComparisonSemilinearMap` and `RingHom.extComparisonSemilinearMap_toExt_symm`,
-source naturality `RingHom.extComparisonSemilinearMap_natural`, and bijectivity transfer
-`RingHom.bijective_extComparisonSemilinearMap_iff`); in particular, for a `k`-algebra `K`,
-`CategoryTheory.Functor.extComparisonAlgebraLinearMap` makes `extComparison` `k`-linear from
-`G₀`-cohomology to `K`-module cohomology `Ψ`; it is natural in the source
-(`CategoryTheory.Functor.extComparisonAlgebraLinearMap_natural`) and is bijective iff
-`extComparison` is (`CategoryTheory.Functor.bijective_extComparisonAlgebraLinearMap_iff`).
+({forward}`CategoryTheory.Functor.extComparisonLinearMap`), natural in the source
+({forward}`CategoryTheory.Functor.extComparisonLinearMap_natural`): the comparison as an
+$`S`-linear map between the cohomology groups with their scalar actions, compatible with the
+connecting homomorphisms of short exact sequences of coefficients
+({forward}`CategoryTheory.Functor.extComparison_comp_extClass`). More generally, for any ring
+homomorphism $`\sigma : k \to K` between semirings and actions given by ring homomorphisms
+$`\rho : k \to \operatorname{End}(F)` and $`\rho' : K \to \operatorname{End}(F')` intertwined by
+$`\beta`, {forward}`RingHom.extComparisonSemilinearMap` makes
+{forward}`CategoryTheory.Functor.extComparison` $`\sigma`-semilinear from
+$`\operatorname{Ext}^n(N, F)` with the action $`\rho` to
+$`\operatorname{Ext}^n(N', F')` with the action $`\rho'` (both as
+{name}`TauCeti.Abelian.ExtWithAction`), with {attr}`@[simp]` lemmas
+{forward}`RingHom.toExt_extComparisonSemilinearMap` and
+{forward}`RingHom.extComparisonSemilinearMap_toExt_symm`, source naturality
+{forward}`RingHom.extComparisonSemilinearMap_natural`, and bijectivity transfer
+{forward}`RingHom.bijective_extComparisonSemilinearMap_iff`; in particular, for a $`k`-algebra
+$`K`, {forward}`CategoryTheory.Functor.extComparisonAlgebraLinearMap` makes
+{forward}`CategoryTheory.Functor.extComparison` $`k`-linear from $`G_0`-cohomology to
+$`K`-module cohomology $`\Psi`; it is natural in the source
+({forward}`CategoryTheory.Functor.extComparisonAlgebraLinearMap_natural`) and is bijective iff
+{forward}`CategoryTheory.Functor.extComparison` is
+({forward}`CategoryTheory.Functor.bijective_extComparisonAlgebraLinearMap_iff`).
 
-For bounded-degree and `Type`-valued functor comparisons, this file also provides:
+For bounded-degree and {lean}`Type`-valued functor comparisons, this file also provides:
 
-* transport of `TauCeti.BijectiveUpTo` across commuting isomorphisms
-  (`CategoryTheory.Functor.bijectiveUpTo_extComparison_of_iso`,
-  `CategoryTheory.Functor.bijectiveUpTo_extComparison_iff_of_iso`);
+* transport of {name}`TauCeti.BijectiveUpTo` across commuting isomorphisms
+  ({forward}`CategoryTheory.Functor.bijectiveUpTo_extComparison_of_iso`,
+  {forward}`CategoryTheory.Functor.bijectiveUpTo_extComparison_iff_of_iso`);
 * the stepwise four-lemma along morphisms of short exact sequences
-  (`CategoryTheory.Functor.bijectiveUpTo_extComparison_X₃_of_shortExact`);
-* the free-functor comparison morphism `ℤ[Y'] ⟶ φ ⋙ ℤ[Y]`
-  (`CategoryTheory.Functor.freeComparisonMap`,
-  `CategoryTheory.Functor.whiskerRight_comp_freeComparisonMap`); and
+  ({forward}`CategoryTheory.Functor.bijectiveUpTo_extComparison_X₃_of_shortExact`);
+* the free-functor comparison morphism $`\mathbb{Z}[Y'] \Rightarrow \mathbb{Z}[Y] \circ \varphi`
+  ({forward}`CategoryTheory.Functor.freeComparisonMap`,
+  {forward}`CategoryTheory.Functor.whiskerRight_comp_freeComparisonMap`); and
 * bijectivity of Ext comparisons along indexed coproducts
-  (`CategoryTheory.Functor.isExtComparisonBijective_of_coproduct`).
+  ({forward}`CategoryTheory.Functor.isExtComparisonBijective_of_coproduct`).
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/Basic.lean` (declarations `New.Variety.Comparison`,
-  `New.Variety.Comparison.pull`, `New.Variety.Comparison.pull_push`,
-  `New.Variety.Comparison.id_pull`, `New.Variety.Comparison.pull_whiskerRight`,
-  `New.Variety.Comparison.map_pull_eq_pull_map`, `New.Variety.Comparison.pull_trans`);
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean), file
+  [src/Lib/Cohomology/Etale/Basic.lean][GRH-file] (declarations
+  [New.Variety.Comparison][GRH-168], [New.Variety.Comparison.pull][GRH-179],
+  [New.Variety.Comparison.pull\_push][GRH-795], [New.Variety.Comparison.id\_pull][GRH-803],
+  [New.Variety.Comparison.pull\_whiskerRight][GRH-833],
+  [New.Variety.Comparison.map\_pull\_eq\_pull\_map][GRH-851],
+  [New.Variety.Comparison.pull\_trans][GRH-860]);
   Apache 2.0, Copyright 2026 Anthropic, PBC. The statements are adapted from these declarations,
-  with the comparison unbundled into the functor `φ` and the map `β`.
+  with the comparison unbundled into the functor $`\varphi` and the map $`\beta`.
+
+[GRH-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+[GRH-168]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L168
+[GRH-179]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L179
+[GRH-795]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L795
+[GRH-803]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L803
+[GRH-833]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L833
+[GRH-851]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L851
+[GRH-860]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L860
 -/
 
 public section
@@ -538,7 +559,7 @@ end LinearComparison
 
 section AlgebraComparison
 
-/-! # Module-valued coefficients over an algebra {lean}`Algebra k K` -/
+/-! # Module-valued coefficients over an {name}`Algebra` $`K` over $`k` -/
 
 variable {k K : Type*} [CommRing k] [Ring K] [Algebra k K]
 variable {G₀ : C ⥤ ModuleCat.{w} k} {Ψ : C' ⥤ ModuleCat.{w} K}

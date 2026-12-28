@@ -31,8 +31,9 @@ set_option doc.verso true
 
 The critical set {forward}`TauCeti.criticalPoints` $`I` $`f` of a function $`f : M \to \mathbb{R}`
 is the zero locus of its vector-valued manifold derivative $`\operatorname{mvfderiv}(I, f)`,
-equivalently of {lean}`mfderiv I 𝓘(ℝ) f`. On a boundaryless manifold it is also the set of points $`x` at
-which the coordinate expression of $`f` in the preferred extended chart at $`x` has zero Fréchet
+equivalently of its manifold derivative {name}`mfderiv` with respect to $`I` and
+$`\mathcal{I}(\mathbb{R})`. On a boundaryless manifold it is also the set of points $`x` at which
+the coordinate expression of $`f` in the preferred extended chart at $`x` has zero Fréchet
 derivative. That is the criticality test built into {name}`TauCeti.IsMorseOn`, so a Morse function
 is exactly a smooth function all of whose critical points are nondegenerate.
 
@@ -249,7 +250,7 @@ theorem criticalPoints_neg : criticalPoints I (-f) = criticalPoints I f := by
   ext x
   rw [mem_criticalPoints, mem_criticalPoints, mvfderiv_neg, neg_eq_zero]
 
-/-! ### Composition with a local diffeomorphism -/
+/-! # Composition with a local diffeomorphism -/
 
 section LocalDiffeomorph
 
@@ -280,7 +281,7 @@ theorem _root_.IsLocalDiffeomorphAt.mem_criticalPoints_comp_iff
 
 end LocalDiffeomorph
 
-/-! ### Restriction to an open submanifold -/
+/-! # Restriction to an open submanifold -/
 
 /-- A point of an open submanifold {lean}`U` is a critical point of the restriction of {lean}`f` to
 {lean}`U` exactly when it is a critical point of {lean}`f`. -/
@@ -295,7 +296,7 @@ theorem criticalPoints_comp_subtypeVal {U : Opens M} :
     criticalPoints I (f ∘ Subtype.val : U → ℝ) = Subtype.val ⁻¹' criticalPoints I f :=
   Set.ext fun _ ↦ mem_criticalPoints_comp_subtypeVal
 
-/-! ### Disjoint unions -/
+/-! # Disjoint unions -/
 
 section Sum
 
@@ -317,7 +318,7 @@ theorem criticalPoints_sumElim :
 
 end Sum
 
-/-! ### Critical points read in the preferred chart -/
+/-! # Critical points read in the preferred chart -/
 
 section Chart
 
@@ -449,7 +450,7 @@ theorem _root_.IsMaxOn.mem_criticalPoints {s : Set M} (h : IsMaxOn f s x)
     (hx : I.IsInteriorPoint x) (hs : s ∈ 𝓝 x := by simp) : x ∈ criticalPoints I f :=
   h.isExtrOn.mem_criticalPoints hx hs
 
-/-! ### Local minima at boundary points -/
+/-! # Local minima at boundary points -/
 
 /-- *A common inward vector at local minima.* At every point {lean}`x` there is a tangent vector
 $`v` on which the differential of every function with a local minimum at {lean}`x` and no critical
@@ -636,7 +637,7 @@ theorem finiteDimensional_of_isCompact_sublevel [T2Space M] {b : ℝ} (hf : Cont
 
 end Boundaryless
 
-/-! ### Closedness, isolation and finiteness -/
+/-! # Closedness, isolation and finiteness -/
 
 section IsManifold
 
@@ -911,7 +912,7 @@ theorem IsMorse.finite_criticalPoints_inter_preimage_Iic (hf : IsMorse I f) (hp 
 
 end IsManifold
 
-/-! ### Morse indices on the critical set -/
+/-! # Morse indices on the critical set -/
 
 /-- If every critical point has even index, then no two critical points have indices differing by
 one. -/

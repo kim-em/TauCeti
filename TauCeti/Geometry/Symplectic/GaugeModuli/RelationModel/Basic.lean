@@ -43,7 +43,8 @@ coprime rank and degree_, §3).
   with the quotient topology.
 * {forward}`TauCeti.GaugeModuli.relationModuliEquivPSUOrbitQuotient`: homeomorphism identifying
   {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g` with the orbit space of the
-  induced action of `PSU(r) = (Matrix.specialUnitaryGroup.toPSL).range`.
+  induced action of $`\operatorname{PSU}(r)`, the range of
+  {name}`Matrix.specialUnitaryGroup.toPSL`.
 
 ## Main results
 

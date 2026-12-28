@@ -14,36 +14,39 @@ set_option doc.verso true
 /-!
 # The pullback of a covariant derivative
 
-For a continuous map `f : N → M` and a covariant derivative `cov` on a vector bundle `B` over
-`M`, a section of the pullback bundle `f *ᵖ B` is a section of `B` along `f`, and covariant
-differentiation along `f` (`CovariantDerivative.alongMap`) is a covariant derivative on
-`f *ᵖ B`: `CovariantDerivative.pullback cov f`. For an isometric immersion `f` of Riemannian
-manifolds and the Levi-Civita connection of the target, this is the pullback ambient connection
-on `f *ᵖ TM` from which the second fundamental form, the shape operator and the normal
-connection are obtained.
+For a continuous map $`f : N \to M` and a covariant derivative $`\mathrm{cov}` on a vector
+bundle $`B` over $`M`, a section of the pullback bundle $`f^* B` is a section of $`B` along
+$`f`, and covariant differentiation along $`f` ({name}`CovariantDerivative.alongMap`) is a
+covariant derivative on $`f^* B`: {forward}`CovariantDerivative.pullback` applied to
+$`\mathrm{cov}` and $`f`. For an isometric immersion $`f` of Riemannian manifolds and the
+Levi-Civita connection of the target, this is the pullback ambient connection on $`f^* TM` from
+which the second fundamental form, the shape operator and the normal connection are obtained.
 
 The differentiability hypotheses of a covariant derivative concern the total-space section
-`T% σ` of the pullback bundle. In the preferred trivialization of the pullback bundle, which is the
-pullback of the preferred trivialization of `B` at `f x`, its coordinate reading agrees near `x`
-with the coordinate reading `sectionCoord` used by `alongMap`
-(`TauCeti.Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback`). Hence the
-additivity and Leibniz laws of `alongMap` give those of the pullback.
+$`x \mapsto (x, \sigma(x))` of the pullback bundle. In the preferred trivialization of the
+pullback bundle, which is the pullback of the preferred trivialization of $`B` at $`f(x)`, its
+coordinate reading agrees near $`x` with the coordinate reading
+{name}`TauCeti.Manifold.sectionCoord` used by {name}`CovariantDerivative.alongMap`
+({name}`TauCeti.Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback`). Hence
+the additivity and Leibniz laws of {name}`CovariantDerivative.alongMap` give those of the
+pullback.
 
 The pullback of a smooth connection along a smooth map is smooth
-(`CovariantDerivative.contMDiffCovariantDerivative_pullback`), since covariant differentiation
-along a smooth map of smooth sections along smooth vector fields is smooth
-(`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`).
+({forward}`CovariantDerivative.contMDiffCovariantDerivative_pullback`), since covariant
+differentiation along a smooth map of smooth sections along smooth vector fields is smooth
+({name}`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`).
 
 ## Main declarations
 
-* `CovariantDerivative.pullback`: the pullback of a covariant derivative along a continuous map.
-* `CovariantDerivative.pullback_apply`: it is covariant differentiation along the map.
-* `CovariantDerivative.pullback_apply_comp`: on a pulled-back section it is the ambient covariant
-  derivative composed with the differential of the map.
-* `CovariantDerivative.contMDiffCovariantDerivative_pullback`: the pullback of a smooth connection
-  along a smooth map is smooth.
-* `CovariantDerivative.contMDiffCovariantDerivative_pullback_ofClass`: the same, as an instance for
-  the pullback along the continuous map underlying a bundled smooth map.
+* {forward}`CovariantDerivative.pullback`: the pullback of a covariant derivative along a
+  continuous map.
+* {forward}`CovariantDerivative.pullback_apply`: it is covariant differentiation along the map.
+* {forward}`CovariantDerivative.pullback_apply_comp`: on a pulled-back section it is the ambient
+  covariant derivative composed with the differential of the map.
+* {forward}`CovariantDerivative.contMDiffCovariantDerivative_pullback`: the pullback of a smooth
+  connection along a smooth map is smooth.
+* {forward}`CovariantDerivative.contMDiffCovariantDerivative_pullback_ofClass`: the same, as an
+  instance for the pullback along the continuous map underlying a bundled smooth map.
 
 ## References
 

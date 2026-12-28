@@ -16,31 +16,45 @@ import TauCeti.LinearAlgebra.TensorProduct.Along
 set_option doc.verso true
 
 /-!
-# Base change compatibility and faithfully flat descent for `tensorPush`
+# Base change and faithfully flat descent for {name}`CategoryTheory.Functor.tensorPush`
 
-For `Φ : C ⥤ ModuleCat S` over a commutative ring `S`, a commutative `S`-algebra `V`, and a
-`V`-module `M` with compatible `S`-action, `Φ.scalarExtension V` has underlying abelian-group
-functor isomorphic to `tensorCoeff Φ V` (`CategoryTheory.Functor.scalarExtensionForgetIso`), and
-`M ⊗[V] Φ.scalarExtension V` is isomorphic to `tensorCoeff Φ M`
-(`CategoryTheory.Functor.scalarExtensionTensorLeftForgetIso`). Under these identifications,
-`extBaseChange` on `m ⊗ₜ[V] x` agrees with `tensorPush` along `v ↦ v • m`
-(`CategoryTheory.Functor.extBaseChange_tmul_comp_scalarExtensionTensorLeftForgetIso`), yielding:
+For a functor $`\Phi : C \to \mathrm{ModuleCat}(S)` over a commutative ring $`S`, a commutative
+$`S`-algebra $`V`, and a $`V`-module $`M` with compatible $`S`-action, the scalar extension
+{name}`CategoryTheory.Functor.scalarExtension` of $`\Phi` to $`V` has underlying abelian-group
+functor isomorphic to {name}`CategoryTheory.Functor.tensorCoeff` of $`\Phi` and $`V`
+({forward}`CategoryTheory.Functor.scalarExtensionForgetIso`), and
+$`M \otimes_V \Phi.\operatorname{scalarExtension}(V)` is isomorphic to
+{name}`CategoryTheory.Functor.tensorCoeff` of $`\Phi` and $`M`
+({forward}`CategoryTheory.Functor.scalarExtensionTensorLeftForgetIso`). Under these
+identifications, {name}`CategoryTheory.Functor.extBaseChange` on $`m \otimes_V x` agrees with
+{name}`CategoryTheory.Functor.tensorPush` along $`v \mapsto v \cdot m`
+({forward}`CategoryTheory.Functor.extBaseChange_tmul_comp_scalarExtensionTensorLeftForgetIso`),
+yielding:
 
-* `CategoryTheory.Functor.tmul_eq_zero_of_tensorPush_eq_zero` and
-  `CategoryTheory.Functor.one_tmul_eq_zero_of_tensorPush_algebraMap`: injectivity of
-  `extBaseChange` transfers vanishing of `tensorPush` to `m ⊗ₜ[V] x = 0` (resp. `1 ⊗ₜ[V] x = 0`).
-* `CategoryTheory.Functor.tensorPush_algebraMap_injective` and
-  `CategoryTheory.Functor.HasFlatBaseChange.tensorPush_algebraMap_injective`: faithfully flat
-  descent for `tensorPush` along `V →ₐ[S] A`.
+* {forward}`CategoryTheory.Functor.tmul_eq_zero_of_tensorPush_eq_zero` and
+  {forward}`CategoryTheory.Functor.one_tmul_eq_zero_of_tensorPush_algebraMap`: injectivity of
+  {name}`CategoryTheory.Functor.extBaseChange` transfers vanishing of
+  {name}`CategoryTheory.Functor.tensorPush` to $`m \otimes_V x = 0`
+  (resp. $`1 \otimes_V x = 0`).
+* {forward}`CategoryTheory.Functor.tensorPush_algebraMap_injective` and
+  {forward}`CategoryTheory.Functor.HasFlatBaseChange.tensorPush_algebraMap_injective`: faithfully
+  flat descent for {name}`CategoryTheory.Functor.tensorPush` along an $`S`-algebra homomorphism
+  $`V \to A`.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicComparison/Descent/AlmostDescent.lean` (declarations
-  `New.Variety.one_tmul_eq_zero_of_tensorPush`, `New.Variety.faithfullyFlat_descent`).
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) (commit
+  [647eeedb4f0aad9f7b0068b7d46818b5e505f4fe][grh-commit], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicComparison/Descent/AlmostDescent.lean][AlmostDescent] (declarations
+  [New.Variety.one\_tmul\_eq\_zero\_of\_tensorPush][AlmostDescent-370],
+  [New.Variety.faithfullyFlat\_descent][AlmostDescent-618]).
 * C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Sections 2.6 and 3.4.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
+[AlmostDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean
+[AlmostDescent-370]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean#L370
+[AlmostDescent-618]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean#L618
 -/
 
 public section

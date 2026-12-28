@@ -21,81 +21,94 @@ set_option doc.verso true
 /-!
 # Comparison with a frozen problem for coefficients of small mean oscillation
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in an open set `Ω ⊆ ℝ^{n+1}`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`,
 
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`, with a measurable coefficient
-matrix `a`, neither symmetric nor continuous in general, uniformly elliptic with constants
-`0 < λ ≤ Λ ≤ K λ` on a ball `B_R = B(x₀, R) ⊆ Ω`. Let `A` be a constant matrix, uniformly elliptic
-with the same constants, and write `θ(x) = ‖a(x) - A‖` for the deviation of `a` from `A`, in the
-operator norm of the attached bilinear forms `TauCeti.PDE.matrixBilinearForm`. This file proves
-that `u` is close in energy to a solution of the frozen problem: there is `w ∈ H¹(B_{R/2})` with
-`-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly in `B_{R/2}` and
+that is
+$`\int_\Omega \langle a \nabla u, \nabla \varphi \rangle = \int_\Omega \langle G, \nabla \varphi \rangle`
+for every test function $`\varphi`, with a measurable coefficient matrix $`a`, neither symmetric
+nor continuous in general, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda \le K \lambda` on a ball $`B_R = B(x_0, R) \subseteq \Omega`.
+Let $`A` be a constant matrix, uniformly elliptic with the same constants, and write
+$`\theta(x) = \|a(x) - A\|` for the deviation of $`a` from $`A`, in the operator norm of the
+attached bilinear forms {name}`TauCeti.PDE.matrixBilinearForm`. This file proves that $`u` is
+close in energy to a solution of the frozen problem: there is $`w \in H^1(B_{R/2})` with
+$`-\partial_i(A^{ij} \partial_j w) = 0` weakly in $`B_{R/2}` and
 
-`⨍_{B_{R/2}} ‖∇u - ∇w‖² ≤ C ((⨍_{B_{R/2}} θ / λ)^γ ⨍_{B_R} ‖∇u‖² + λ⁻² ⨍_{B_R} ‖G - c‖²)`
+$`⨍_{B_{R/2}} \|\nabla u - \nabla w\|^2 \le C \left(\left(⨍_{B_{R/2}} \theta / \lambda\right)^\gamma ⨍_{B_R} \|\nabla u\|^2 + \lambda^{-2} ⨍_{B_R} \|G - c\|^2\right)`
 
-for every constant vector `c` with `G - c ∈ L²(B_R)`, where `γ > 0` and `C` depend only on the
-dimension and on `K`
-(`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le`). The
-estimate is invariant under dilations, and the coefficients enter only through their mean
-deviation `⨍_{B_{R/2}} θ` from `A`; for `A` the average of `a` over `B_{R/2}` this is the mean
-oscillation of `a` there. So if `⨍_{B_{R/2}} θ ≤ δ λ`, `⨍_{B_R} ‖∇u‖² ≤ 1` and
-`λ⁻² ⨍_{B_R} ‖G - c‖² ≤ δ²`, then `⨍_{B_{R/2}} ‖∇u - ∇w‖² ≤ C (δ^γ + δ²)`. This is the
-approximation step of the method of Caffarelli and Peral and of Byun and Wang for `W^{1,p}`
+for every constant vector $`c` with $`G - c \in L^2(B_R)`, where $`\gamma > 0` and $`C` depend
+only on the dimension and on $`K`
+({forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le`).
+The estimate is invariant under dilations, and the coefficients enter only through their mean
+deviation $`⨍_{B_{R/2}} \theta` from $`A`; for $`A` the average of $`a` over $`B_{R/2}` this is
+the mean oscillation of $`a` there. So if $`⨍_{B_{R/2}} \theta \le \delta \lambda`,
+$`⨍_{B_R} \|\nabla u\|^2 \le 1` and $`\lambda^{-2} ⨍_{B_R} \|G - c\|^2 \le \delta^2`, then
+$`⨍_{B_{R/2}} \|\nabla u - \nabla w\|^2 \le C (\delta^\gamma + \delta^2)`. This is the
+approximation step of the method of Caffarelli and Peral and of Byun and Wang for $`W^{1,p}`
 estimates with coefficients of small mean oscillation, in which the solution is compared with a
 solution of an equation with constant coefficients.
 
 Unlike Krylov's mean oscillation estimate
-(`setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`, in the
-`TauCeti.PDE` namespace), no integrability of `∇u` beyond `L²` is assumed. The gain comes from
-Meyers' theorem for an intermediate solution of the homogeneous equation.
+{name (scope := "TauCeti.Analysis.PDE.Regularity.MeanOscillation")}`TauCeti.PDE.setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`
+no integrability of $`\nabla u` beyond $`L^2` is assumed. The gain comes from Meyers' theorem for
+an intermediate solution of the homogeneous equation.
 
 ## The argument
 
-* *Removing the datum.* On `B_R` let `h` solve `-∂ᵢ(aⁱʲ ∂ⱼh) = 0` with the boundary values of
-  `u`. Then `∫_{B_R} ‖∇u - ∇h‖² ≤ λ⁻² ∫_{B_R} ‖G - c‖²`
-  (`UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le`,
-  in the `TauCeti.PDE` namespace).
+* *Removing the datum.* On $`B_R` let $`h` solve $`-\partial_i(a^{ij} \partial_j h) = 0` with the
+  boundary values of $`u`. Then
+  $`\int_{B_R} \|\nabla u - \nabla h\|^2 \le \lambda^{-2} \int_{B_R} \|G - c\|^2`, by
+  {name}`TauCeti.PDE.UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le`
 * *Higher integrability.* Meyers' theorem for the homogeneous equation
-  (`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`) gives `ε > 0` with
-  `⨍_{B_{R/2}} ‖∇h‖^{2+ε} ≤ C (⨍_{B_R} ‖∇h‖²)^{(2+ε)/2}`.
-* *Freezing the coefficients.* On `B_{R/2}` let `w` solve `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` with the boundary
-  values of `h`. Then `∫_{B_{R/2}} ‖∇h - ∇w‖² ≤ (2 / λ²) ∫_{B_{R/2}} θ² ‖∇h‖²`
-  (`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`), and Hölder's
-  inequality with the exponents `q = (2 + ε)/2` and `q'`, together with `0 ≤ θ ≤ 2Λ`, bounds the
-  average of `θ² ‖∇h‖²` by `(2Λ)^{2 - 1/q'} (⨍ θ)^{1/q'} (⨍ ‖∇h‖^{2+ε})^{1/q}`
-  (`TauCeti.setAverage_rpow_mul_norm_rpow_le_of_ae_le`). This is where `γ = 1/q'` comes from.
+  ({name}`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`) gives
+  $`\varepsilon > 0` with
+  $`⨍_{B_{R/2}} \|\nabla h\|^{2+\varepsilon} \le C \left(⨍_{B_R} \|\nabla h\|^2\right)^{(2+\varepsilon)/2}`.
+* *Freezing the coefficients.* On $`B_{R/2}` let $`w` solve $`-\partial_i(A^{ij} \partial_j w) = 0`
+  with the boundary values of $`h`. Then
+  $`\int_{B_{R/2}} \|\nabla h - \nabla w\|^2 \le (2 / \lambda^2) \int_{B_{R/2}} \theta^2 \|\nabla h\|^2`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`), and Hölder's
+  inequality with the exponents $`q = (2 + \varepsilon)/2` and $`q'`, together with
+  $`0 \le \theta \le 2\Lambda`, bounds the average of $`\theta^2 \|\nabla h\|^2` by
+  $`(2\Lambda)^{2 - 1/q'} (⨍ \theta)^{1/q'} (⨍ \|\nabla h\|^{2+\varepsilon})^{1/q}`
+  ({name}`TauCeti.setAverage_rpow_mul_norm_rpow_le_of_ae_le`). This is where $`\gamma = 1/q'`
+  comes from.
 * *Assembly.* The triangle inequality joins the two comparisons, and
-  `⨍_{B_R} ‖∇h‖² ≤ 2 ⨍_{B_R} ‖∇u‖² + 2 ⨍_{B_R} ‖∇u - ∇h‖²`.
+  $`⨍_{B_R} \|\nabla h\|^2 \le 2 ⨍_{B_R} \|\nabla u\|^2 + 2 ⨍_{B_R} \|\nabla u - \nabla h\|^2`.
 
 ## Up to the boundary
 
-Let now `Ω` have finite measure, let its complement have density at least `κ > 0` at its points up
-to a scale `r₀`, `κ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀` (as for Lipschitz and
-Reifenberg-flat domains), let `a` and `A` be uniformly elliptic on `Ω`, and let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. For every ball `B_R = B(x₀, R)` with `R ≤ r₀`, centred
-anywhere, there is a solution `w` of the frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` on `Ω ∩ B_{R/2}`,
-vanishing on `∂Ω ∩ B_{R/2}`, with
+Let now $`\Omega` have finite measure, let its complement have density at least $`\kappa > 0` at
+its points up to a scale $`r_0`, $`\kappa |B(z, r)| \le |B(z, r) \setminus \Omega|` for
+$`z \notin \Omega` and $`0 < r \le r_0` (as for Lipschitz and Reifenberg-flat domains), let $`a`
+and $`A` be uniformly elliptic on $`\Omega`, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`. For every ball
+$`B_R = B(x_0, R)` with $`R \le r_0`, centred anywhere, there is a solution $`w` of the frozen
+problem $`-\partial_i(A^{ij} \partial_j w) = 0` on $`\Omega \cap B_{R/2}`, vanishing on
+$`\partial\Omega \cap B_{R/2}`, with
 
-`⨍_{B_{R/2}} ‖1_Ω ∇u - 1_{Ω ∩ B_{R/2}} ∇w‖²`
-`  ≤ C ((⨍_{B_{R/2}} 1_Ω θ / λ)^γ ⨍_{B_R} ‖1_Ω ∇u‖² + λ⁻² ⨍_{B_R} ‖1_Ω G‖²)`,
+$`⨍_{B_{R/2}} \|1_\Omega \nabla u - 1_{\Omega \cap B_{R/2}} \nabla w\|^2`
+$`\le C \left(\left(⨍_{B_{R/2}} 1_\Omega \theta / \lambda\right)^\gamma ⨍_{B_R} \|1_\Omega \nabla u\|^2 + \lambda^{-2} ⨍_{B_R} \|1_\Omega G\|^2\right)`,
 
-where `1_Ω ∇u` is the gradient of the zero extension of `u`, and `γ > 0` and `C` depend only on the
-dimension, on `K` and on `κ`
-(`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`).
-It is the approximation step at boundary balls in the method of Byun and Wang for `W^{1,p}`
+where $`1_\Omega \nabla u` is the gradient of the zero extension of $`u`, and $`\gamma > 0` and
+$`C` depend only on the dimension, on $`K` and on $`\kappa`
+({forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`).
+It is the approximation step at boundary balls in the method of Byun and Wang for $`W^{1,p}`
 estimates on Reifenberg-flat domains.
 
-The interior argument needs higher integrability of a solution without datum on `B_R`. At the
+The interior argument needs higher integrability of a solution without datum on $`B_R`. At the
 boundary this comes from Meyers' estimate up to the boundary
-(`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`), which is stated for
-solutions in `H¹₀(Ω)` of an equation on all of `Ω`. So the datum is removed globally rather than on
-`B_R`: `u = u₁ + u₂`, where `u₁ ∈ H¹₀(Ω)` solves the equation with the datum `1_{B_R} G`, with
-`⨍_{B_R} ‖1_Ω ∇u₁‖² ≤ λ⁻² ⨍_{B_R} ‖1_Ω G‖²`, and `u₂ ∈ H¹₀(Ω)` solves it with a datum vanishing on
-`B_R`, so that Meyers' estimate bounds `u₂` on `B_{R/2}` by its energy on `B_R`. The coefficients of
-`u₂` are then frozen on `Ω ∩ B_{R/2}` exactly as in the interior, with the deviation `1_Ω θ` and the
-gradient `1_Ω ∇u₂` in Hölder's inequality.
+({name}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`), which is
+stated for solutions in $`H^1_0(\Omega)` of an equation on all of $`\Omega`. So the datum is
+removed globally rather than on $`B_R`: $`u = u_1 + u_2`, where $`u_1 \in H^1_0(\Omega)` solves
+the equation with the datum $`1_{B_R} G`, with
+$`⨍_{B_R} \|1_\Omega \nabla u_1\|^2 \le \lambda^{-2} ⨍_{B_R} \|1_\Omega G\|^2`, and
+$`u_2 \in H^1_0(\Omega)` solves it with a datum vanishing on $`B_R`, so that Meyers' estimate
+bounds $`u_2` on $`B_{R/2}` by its energy on $`B_R`. The coefficients of $`u_2` are then frozen on
+$`\Omega \cap B_{R/2}` exactly as in the interior, with the deviation $`1_\Omega \theta` and the
+gradient $`1_\Omega \nabla u_2` in Hölder's inequality.
 
 ## References
 

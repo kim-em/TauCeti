@@ -14,31 +14,38 @@ set_option doc.verso true
 /-!
 # Restriction of fibre isomorphisms along arrows of the site
 
-Let `bG` be an `A`-banding of a pseudofunctor `G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, and `f : V ⟶ U` an
-arrow of `C`. For a strong transformation `X : F ⟶ G`, the restriction comparison
-`BandedMorphism.restrictionIso f X x : G(f) (X_U x) ≅ X_V (F(f) x)` is the inverse of the
-naturality isomorphism of `X` along `f` at `x`. It is compatible with modifications
-(`BandedMorphism.restrictionIso_hom_modification`, `BandedMorphism.restrictionIso_modification`)
-and natural in `x`
-(`BandedMorphism.restrictionIso_naturality`); along the identity it is assembled from the unit
-isomorphisms of `F` and `G` (`BandedMorphism.restrictionIso_id`), and along a composite from the
-composition isomorphisms and the comparisons along the two factors
-(`BandedMorphism.restrictionIso_comp`). Pulling back an
-isomorphism `p : y ≅ X_U x` along `f` (`AbelianBanding.restrictActionHom`) and composing with the
-restriction comparison gives the restriction of fibre isomorphisms
-`BandedMorphism.fiberIsomRestriction f bG X x y : (y ≅ X_U x) ⟶ (G(f) y ≅ X_V (F(f) x))`, a map of
-`A(U)`-sets for the action of `A(U)` on the target through the restriction `A(U) → A(V)` (Olsson,
-Definitions 31.1 and Remarks 31.2, 31.5; Groechenig, Wyss and Ziegler, Definition 2.6 and
-§2.2.1).
+Let $`b_G` be an $`A`-banding of a pseudofunctor $`G` from {name}`CategoryTheory.LocallyDiscrete`
+$`C^{\mathrm{op}}` to {name}`CategoryTheory.Cat`, and $`f : V \to U` an arrow of $`C`. For a
+strong transformation $`X : F \to G`, the restriction comparison
+{forward}`BandedMorphism.restrictionIso` applied to $`f`, $`X` and $`x`, an isomorphism
+$`G(f)(X_U(x)) \cong X_V(F(f)(x))`, is the inverse of the naturality isomorphism of $`X` along
+$`f` at $`x`. It is compatible with modifications
+({forward}`BandedMorphism.restrictionIso_hom_modification`,
+{forward}`BandedMorphism.restrictionIso_modification`) and natural in $`x`
+({forward}`BandedMorphism.restrictionIso_naturality`); along the identity it is assembled from the
+unit isomorphisms of $`F` and $`G` ({forward}`BandedMorphism.restrictionIso_id`), and along a
+composite from the composition isomorphisms and the comparisons along the two factors
+({forward}`BandedMorphism.restrictionIso_comp`). Pulling back an isomorphism $`p : y \cong X_U(x)`
+along $`f` ({name}`CategoryTheory.Pseudofunctor.AbelianBanding.restrictActionHom`) and composing
+with the restriction comparison gives the restriction of fibre isomorphisms
+{forward}`BandedMorphism.fiberIsomRestriction` applied to $`f`, $`b_G`, $`X`, $`x` and $`y`, a map
+$`(y \cong X_U(x)) \to (G(f)(y) \cong X_V(F(f)(x)))` of $`A(U)`-sets for the action of $`A(U)` on
+the target through the restriction $`A(U) \to A(V)` (Olsson, Definitions 31.1 and Remarks 31.2,
+31.5; Groechenig, Wyss and Ziegler, Definition 2.6 and §2.2.1).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.BandedMorphism.restrictionIso`, with `restrictionIso_hom`,
-  `restrictionIso_inv`, `restrictionIso_hom_modification`, `restrictionIso_modification`,
-  `restrictionIso_naturality`, `restrictionIso_id`, `restrictionIso_comp` and
-  `restrictionIso_comp_hom_comp_map_mapComp'_hom`.
-* `CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomRestriction`, with
-  `fiberIsomRestriction_hom_apply`, `fiberIsomRestriction_id` and `fiberIsomRestriction_comp`.
+* {forward}`CategoryTheory.Pseudofunctor.BandedMorphism.restrictionIso`, with
+  {forward}`BandedMorphism.restrictionIso_hom`, {forward}`BandedMorphism.restrictionIso_inv`,
+  {forward}`BandedMorphism.restrictionIso_hom_modification`,
+  {forward}`BandedMorphism.restrictionIso_modification`,
+  {forward}`BandedMorphism.restrictionIso_naturality`, {forward}`BandedMorphism.restrictionIso_id`,
+  {forward}`BandedMorphism.restrictionIso_comp` and
+  {forward}`BandedMorphism.restrictionIso_comp_hom_comp_map_mapComp'_hom`.
+* {forward}`CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomRestriction`, with
+  {forward}`BandedMorphism.fiberIsomRestriction_hom_apply`,
+  {forward}`BandedMorphism.fiberIsomRestriction_id` and
+  {forward}`BandedMorphism.fiberIsomRestriction_comp`.
 
 ## References
 

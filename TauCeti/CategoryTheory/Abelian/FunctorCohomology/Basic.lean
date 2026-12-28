@@ -26,59 +26,89 @@ set_option doc.verso true
 /-!
 # Cohomology of functors as Ext groups
 
-Let `C` be a category. For a functor `Y : C ⥤ Type w`, write `ℤ[Y] = Y ⋙ AddCommGrpCat.free` for
-the functor `c ↦ ℤ[Y(c)]`. For functors `N, F : C ⥤ AddCommGrpCat` the groups `Extⁿ(N, F)` are
-Mathlib's Ext groups of the abelian category `C ⥤ AddCommGrpCat`, and `Extⁿ(ℤ[Y], F)` is the
-_cohomology of `Y` with coefficients in `F`_. Pull-back along `α : N' ⟶ N` is
-`(Ext.mk₀ α).precomp F _`, push-forward along `β : F ⟶ F'` is `(Ext.mk₀ β).postcomp N _`, and a
-subfunctor `U` of `V` gives the relative groups `Extⁿ(ℤ[V] / ℤ[U], F)`, with `ℤ[V] / ℤ[U]` the
-cokernel of the monomorphism `ℤ[U] ⟶ ℤ[V]` (`CategoryTheory.Subfunctor.shortExact_free`), which
-sends the generator of a point of `U` to the generator of the same point of `V`
-(`CategoryTheory.Subfunctor.whiskerRight_ι_free_comp_app_freeMk`). Points
-of `U` vanish in `ℤ[V] / ℤ[U]` (`CategoryTheory.Subfunctor.cokernel_π_free_app_freeMk_of_mem`), so
-the class of a point `y` is annihilated by every map moving `y` into `U`
-(`CategoryTheory.Subfunctor.preimage_le_annihilatorSubfunctor_cokernel`). Whether a functor out of
-`C ⥤ Type w` sends a monomorphism to an equivalence for `F` depends only on its range
-(`CategoryTheory.isExtEquivFor_map_iff_of_range_eq`). When `C` is essentially small these Ext groups
-exist by `CategoryTheory.Functor.isGrothendieckAbelian`.
+Let $`C` be a category. For a functor $`Y` from $`C` to $`\mathrm{Type}_w`, write $`\mathbb{Z}[Y]`
+for its composite with {name}`AddCommGrpCat.free`, the functor $`c \mapsto \mathbb{Z}[Y(c)]`. For
+functors $`N` and $`F` from $`C` to {name}`AddCommGrpCat` the groups $`\operatorname{Ext}^n(N, F)`
+are Mathlib's Ext groups of the abelian category of functors from $`C` to {name}`AddCommGrpCat`,
+and $`\operatorname{Ext}^n(\mathbb{Z}[Y], F)` is the _cohomology of $`Y` with coefficients in
+$`F`_. Pull-back along $`\alpha : N' \longrightarrow N` is
+{name (full := CategoryTheory.Abelian.Ext.precomp)}`Ext.precomp` applied to
+{name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀` of $`\alpha`, push-forward along
+$`\beta : F \longrightarrow F'` is
+{name (full := CategoryTheory.Abelian.Ext.postcomp)}`Ext.postcomp` applied to
+{name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀` of $`\beta`, and a subfunctor $`U` of
+$`V` gives the relative groups $`\operatorname{Ext}^n(\mathbb{Z}[V] / \mathbb{Z}[U], F)`, with
+$`\mathbb{Z}[V] / \mathbb{Z}[U]` the cokernel of the monomorphism
+$`\mathbb{Z}[U] \longrightarrow \mathbb{Z}[V]`
+({forward}`CategoryTheory.Subfunctor.shortExact_free`), which sends the generator of a point of
+$`U` to the generator of the same point of $`V`
+({name}`CategoryTheory.Subfunctor.whiskerRight_ι_free_comp_app_freeMk`). Points of $`U` vanish in
+$`\mathbb{Z}[V] / \mathbb{Z}[U]`
+({forward}`CategoryTheory.Subfunctor.cokernel_π_free_app_freeMk_of_mem`), so the class of a point
+$`y` is annihilated by every map moving $`y` into $`U`
+({forward}`CategoryTheory.Subfunctor.preimage_le_annihilatorSubfunctor_cokernel`). Whether a
+functor out of the category of functors from $`C` to $`\mathrm{Type}_w` sends a monomorphism to an
+equivalence for $`F` depends only on its range
+({forward}`CategoryTheory.isExtEquivFor_map_iff_of_range_eq`). When $`C` is essentially small
+these Ext groups exist by
+{name (scope := "TauCeti.CategoryTheory.Abelian.GrothendieckCategory.FunctorCategory")}`CategoryTheory.Functor.isGrothendieckAbelian`
 
 This file fixes the vocabulary built on these groups and proves the basic facts about them. The
-general notion of a morphism inducing bijections on `Extⁿ(-, F)`
-(`CategoryTheory.IsExtEquivFor`) is in `TauCeti.Algebra.Homology.Ext.EquivFor`.
+general notion of a morphism inducing bijections on $`\operatorname{Ext}^n(-, F)`
+({name}`CategoryTheory.IsExtEquivFor`) is in {module}`TauCeti.Algebra.Homology.Ext.EquivFor`.
 
-* `CategoryTheory.Subfunctor.IsDenseFor F U`: a subfunctor `U` of `Y` is _dense for `F`_ if its
-  preimage under every map `y : R ⟶ Y` from a corepresentable functor gives an equivalence
-  `ℤ[y⁻¹ U] ⟶ ℤ[R]` for `F`; and `CategoryTheory.IsCoverFor F p`: a map `p : E ⟶ Y` is a *cover
-  for `F`* if the inclusion of its image gives an equivalence for `F`.
-* `CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`: the additive Yoneda lemma: if `Y`
-  is corepresented by `A`, morphisms `ℤ[Y] ⟶ F` are the elements of `F(A)`. Hence `ℤ[Y]` is
-  projective, so its cohomology vanishes in positive degrees (`Ext.eq_zero_of_projective`). For
-  `uliftCoyoneda.obj (op c)`, the morphism attached to `s ∈ F(c)` sends the generator of
-  `f : c ⟶ d` to `F(f)(s)` (`CategoryTheory.uliftCoyoneda_freeHomAddEquiv_symm_app_freeMk`). In
-  degree `0` the cohomology of `Y` is `Ext⁰(ℤ[Y], F) ≃ F(A)`
-  (`CategoryTheory.Functor.CorepresentableBy.extZeroAddEquiv`). For a map `u : Y' ⟶ Y` between
-  functors corepresented by `A'` and `A`, these bijections turn pull-back along `ℤ[u]` into `F`
-  applied to the morphism `A ⟶ A'` classifying `u`
-  (`CategoryTheory.Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_comp`); for the
-  endomorphism of `Y` induced by `g : A ⟶ A`, this is `F(g)`
-  (`CategoryTheory.Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_precompEndo_comp`).
-  Hence `u` is an equivalence for `F` exactly when `F` maps the morphism classifying `u` to a
-  bijection (`CategoryTheory.Functor.CorepresentableBy.isExtEquivFor_whiskerRight_free_iff`).
-* `CategoryTheory.extFreeCoproductAddEquiv`: the cohomology of a disjoint union of functors is
-  the product of the cohomology groups of its pieces, by restriction to the summands.
+* {forward}`CategoryTheory.Subfunctor.IsDenseFor` (for $`F` and $`U`): a subfunctor $`U` of $`Y`
+  is _dense for $`F`_ if its preimage under every map $`y : R \longrightarrow Y` from a
+  corepresentable functor gives an equivalence $`\mathbb{Z}[y^{-1} U] \longrightarrow \mathbb{Z}[R]`
+  for $`F`; and {forward}`CategoryTheory.IsCoverFor` (for $`F` and $`p`): a map
+  $`p : E \longrightarrow Y` is a _cover for $`F`_ if the inclusion of its image gives an
+  equivalence for $`F`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`: the additive Yoneda lemma:
+  if $`Y` is corepresented by $`A`, morphisms $`\mathbb{Z}[Y] \longrightarrow F` are the elements of
+  $`F(A)`. Hence $`\mathbb{Z}[Y]` is projective, so its cohomology vanishes in positive degrees
+  ({name (full := CategoryTheory.Abelian.Ext.eq_zero_of_projective)}`Ext.eq_zero_of_projective`).
+  For the functor that {name}`CategoryTheory.uliftCoyoneda` attaches to $`c`, the morphism attached
+  to $`s \in F(c)` sends the generator of $`f : c \longrightarrow d` to $`F(f)(s)`
+  ({forward}`CategoryTheory.uliftCoyoneda_freeHomAddEquiv_symm_app_freeMk`). In degree $`0` the
+  cohomology of $`Y` is $`\operatorname{Ext}^0(\mathbb{Z}[Y], F) \simeq F(A)`
+  ({forward}`CategoryTheory.Functor.CorepresentableBy.extZeroAddEquiv`). For a map
+  $`u : Y' \longrightarrow Y` between functors corepresented by $`A'` and $`A`, these bijections
+  turn pull-back along $`\mathbb{Z}[u]` into $`F` applied to the morphism $`A \longrightarrow A'`
+  classifying $`u`
+  ({forward}`CategoryTheory.Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_comp`); for
+  the endomorphism of $`Y` induced by $`g : A \longrightarrow A`, this is $`F(g)`
+  ({forward}`CategoryTheory.Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_precompEndo_comp`).
+  Hence $`u` is an equivalence for $`F` exactly when $`F` maps the morphism classifying $`u` to a
+  bijection
+  ({forward}`CategoryTheory.Functor.CorepresentableBy.isExtEquivFor_whiskerRight_free_iff`).
+* {forward}`CategoryTheory.extFreeCoproductAddEquiv`: the cohomology of a disjoint union of
+  functors is the product of the cohomology groups of its pieces, by restriction to the summands.
 
 ## References
 
-* \[ShortProof\]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/Basic.lean` (declarations `New.Variety.IsCohomDense`,
-  `New.Variety.homReprEquiv`, `New.Variety.relFreeAb`) and
-  `src/Lib/Cohomology/Etale/BijectiveComparisons.lean` (`New.Variety.IsCover`), and
-  `src/Lib/General/Algebra/LongExactSequences.lean` (`New.Variety.H.sigma_bijective`); Apache 2.0,
-  Copyright 2026 Anthropic, PBC. The statements here are adapted from these declarations and
-  restated with Mathlib's Ext groups, subfunctors and corepresentable functors.
+* \[ShortProof\]: grh-lean, https://github.com/lsernau/grh-lean, file
+  [src/Lib/Cohomology/Etale/Basic.lean][grh-Basic] (declarations
+  [New.Variety.IsCohomDense][grh-Basic-226], [New.Variety.homReprEquiv][grh-Basic-1109],
+  [New.Variety.relFreeAb][grh-Basic-1155]) and
+  [src/Lib/Cohomology/Etale/BijectiveComparisons.lean][grh-BC]
+  ([New.Variety.IsCover][grh-BC-496]), and
+  [src/Lib/General/Algebra/LongExactSequences.lean][grh-LES]
+  ([New.Variety.H.sigma\_bijective][grh-LES-438]); Apache 2.0, Copyright 2026 Anthropic, PBC. The
+  statements here are adapted from these declarations and restated with Mathlib's Ext groups,
+  subfunctors and corepresentable functors.
 * https://github.com/TauCetiProject/TauCeti/pull/55517 (Zariski excision for relative functor
-  cohomology and `IsFiniteLerayHirsch`):
-  `CategoryTheory.Subfunctor.cokernel_π_free_app_freeMk_of_mem` is adapted from it.
+  cohomology and
+  {name (full := CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch) (scope := "TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch")}`IsFiniteLerayHirsch`):
+  {forward}`CategoryTheory.Subfunctor.cokernel_π_free_app_freeMk_of_mem` is adapted from it.
+
+[grh-Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+[grh-Basic-226]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L226
+[grh-Basic-1109]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L1109
+[grh-Basic-1155]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L1155
+[grh-BC]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/BijectiveComparisons.lean
+[grh-BC-496]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/BijectiveComparisons.lean#L496
+[grh-LES]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/LongExactSequences.lean
+[grh-LES-438]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/LongExactSequences.lean#L438
 -/
 
 public section

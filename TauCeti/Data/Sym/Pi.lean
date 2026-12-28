@@ -15,46 +15,51 @@ set_option doc.verso true
 /-!
 # Unordered tuples with one point in each member of a family
 
-Given a family `A : Fin n → Set α` of subsets of a type, `Sym.pi A` is the set of
-unordered `n`-tuples obtained by choosing one point in each `A i`. When the members of the family
-are pairwise disjoint that choice is recorded faithfully: the unordered tuple remembers which of
-its points came from which member, so `Sym.pi A` is parametrized by the product
-`∀ i, ↥(A i)` (`Sym.piEquiv`).
+Given a family {forward_lean}`(A : Fin n → Set α)` of subsets of a type,
+{forward_lean}`Sym.pi A` is the set of unordered $`n`-tuples obtained by choosing one point in each
+$`A(i)`. When the members of the family are pairwise disjoint that choice is recorded faithfully:
+the unordered tuple remembers which of its points came from which member, so
+{forward_lean}`Sym.pi A` is parametrized by the product
+{forward_lean}`∀ i, ↥((A : Fin n → Set α) i)` ({forward}`Sym.piEquiv`).
 
-The case to keep in mind is the pair of tori `T_α = α₁ × ⋯ × α_g` and `T_β = β₁ × ⋯ × β_g` inside
-the symmetric power `Sym^g(Σ)` of a Heegaard surface, attached to the two systems of attaching
+The case to keep in mind is the pair of tori
+$`T_\alpha = \alpha_1 \times \cdots \times \alpha_g` and
+$`T_\beta = \beta_1 \times \cdots \times \beta_g` inside the symmetric power
+$`\operatorname{Sym}^g(\Sigma)` of a Heegaard surface, attached to the two systems of attaching
 curves of a Heegaard diagram (Ozsváth--Szabó, *Holomorphic disks and topological invariants for
 closed three-manifolds*, §2.1). The main result here describes their intersection: a point of
-`T_α ∩ T_β` is exactly a *matching*, a bijection `σ` of the index set together with a point of
-`α_i ∩ β_{σ i}` for each `i`. Consequently `T_α ∩ T_β` is finite as soon as the curves meet
-finitely often, and its cardinality is the permanent of the matrix of intersection numbers
-`#(α_i ∩ β_j)`; these are the points that generate the Heegaard Floer chain complex. For a
-genus-one diagram the permanent degenerates to the number of intersection points of the two curves.
+$`T_\alpha \cap T_\beta` is exactly a *matching*, a bijection $`\sigma` of the index set
+together with a point of $`\alpha_i \cap \beta_{\sigma(i)}` for each $`i`. Consequently
+$`T_\alpha \cap T_\beta` is finite as soon as the curves meet finitely often, and its
+cardinality is the permanent of the matrix of intersection numbers $`\#(\alpha_i \cap \beta_j)`;
+these are the points that generate the Heegaard Floer chain complex. For a genus-one diagram the
+permanent degenerates to the number of intersection points of the two curves.
 
 The parametrization by ordered tuples, its injectivity for a pairwise disjoint family, and the
-description of its range are `Sym.ofFn_map_injective` and
-`Sym.mem_range_ofFn_map`, which this file specializes to subtype coercions. Only the
+description of its range are {name}`Sym.ofFn_map_injective` and
+{name}`Sym.mem_range_ofFn_map`, which this file specializes to subtype coercions. Only the
 combinatorics of unordered tuples is used, so nothing here is topological; the corresponding
-statements about `Sym.pi A` as a subspace of the topological symmetric power are in
-`TauCeti/Topology/Sym/Pi.lean`.
+statements about {forward_lean}`Sym.pi A` as a subspace of the topological symmetric power are in
+{module -checked}`TauCeti.Topology.Sym.Pi`.
 
 ## Main declarations
 
-* `Sym.pi`: the unordered tuples with one point in each member of the family, with
-  `Sym.pi_nonempty_iff` recording when it is inhabited.
-* `Sym.mem_pi_iff` and `Sym.mem_pi_iff_card_filter`: membership, either through an
-  ordered presentation or as "exactly one point in each member".
-* `Sym.range_ofFn_map`: ordered tuples mapped pointwise by maps `f i` present exactly the tuples
-  in `Sym.pi` of the ranges.
-* `Sym.disjoint_basepointDivisor_pi`: tuples through a point outside every member
-  of the family do not meet `Sym.pi A`.
-* `Sym.ofFn_subtypeVal_injective` and `Sym.piEquiv`: for a pairwise disjoint
-  family, the unordered tuples in `Sym.pi A` are parametrized by `∀ i, ↥(A i)`.
-* `Sym.matchingTuple` and `Sym.piInterEquiv`: the unordered tuple of a matching,
-  and the resulting bijection between matchings and points of `pi A ∩ pi B`.
-* `Sym.matching_ext` and `Sym.matchingTuple_injective`: pointwise equality of
+* {forward}`Sym.pi`: the unordered tuples with one point in each member of the family, with
+  {forward}`Sym.pi_nonempty_iff` recording when it is inhabited.
+* {forward}`Sym.mem_pi_iff` and {forward}`Sym.mem_pi_iff_card_filter`: membership, either
+  through an ordered presentation or as "exactly one point in each member".
+* {forward}`Sym.range_ofFn_map`: ordered tuples mapped pointwise by maps $`f(i)` present
+  exactly the tuples in {forward}`Sym.pi` of the ranges.
+* {forward}`Sym.disjoint_basepointDivisor_pi`: tuples through a point outside every member
+  of the family do not meet {forward_lean}`Sym.pi A`.
+* {forward}`Sym.ofFn_subtypeVal_injective` and {forward}`Sym.piEquiv`: for a pairwise disjoint
+  family, the unordered tuples in {forward_lean}`Sym.pi A` are parametrized by
+  {forward_lean}`∀ i, ↥((A : Fin n → Set α) i)`.
+* {forward}`Sym.matchingTuple` and {forward}`Sym.piInterEquiv`: the unordered tuple of a matching,
+  and the resulting bijection between matchings and points of {forward_lean}`Sym.pi A ∩ Sym.pi B`.
+* {forward}`Sym.matching_ext` and {forward}`Sym.matchingTuple_injective`: pointwise equality of
   matchings and injectivity of the unordered-tuple representation.
-* `Sym.finite_pi_inter_pi` and `Sym.natCard_pi_inter_pi`: the intersection is
+* {forward}`Sym.finite_pi_inter_pi` and {forward}`Sym.natCard_pi_inter_pi`: the intersection is
   finite when the pairwise intersections are, with cardinality the permanent of the matrix of
   their cardinalities.
 

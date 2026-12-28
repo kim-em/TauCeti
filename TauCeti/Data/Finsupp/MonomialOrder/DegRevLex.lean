@@ -47,9 +47,9 @@ $`X 0, X 0^2, X 0^3, \ldots` is colexicographically increasing.
 
 ## References
 
-* {cite "coxlittleoshea1997"}[Cox, Little and O'Shea, _Ideals, varieties, and algorithms_],
-  Chapter 2, §2, Definition 6 (graded reverse lex order).
-* {cite "Becker-Weispfenning1993"}[Becker and Weispfenning, _Gröbner bases_]
+* Cox, Little and O'Shea, _Ideals, varieties, and algorithms_, Chapter 2, §2, Definition 6
+  (graded reverse lex order).
+* Becker and Weispfenning, _Gröbner bases_
 
 The type-synonym interface follows Mathlib's {name}`DegLex`
 ({module}`Mathlib.Data.Finsupp.MonomialOrder.DegLex`, by Antoine Chambert-Loir).

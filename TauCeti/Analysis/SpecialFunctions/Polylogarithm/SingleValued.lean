@@ -18,62 +18,72 @@ set_option doc.verso true
 /-!
 # Zagier's single-valued polylogarithms
 
-For a weight `n ≥ 2`, Zagier's real single-valued polylogarithm is
+For a weight $`n \ge 2`, Zagier's real single-valued polylogarithm is
 
-`Lₙ(z) = πₙ (∑_{k < n} cₖ Li_{n - k}(z) log^k |z|)`,
+$$`L_n(z) = \pi_n \Big(\sum_{k < n} c_k \operatorname{Li}_{n - k}(z) \log^k |z|\Big),`
 
-where `cₖ = 2^k Bₖ / k!` are the Bernoulli coefficients `TauCeti.Polylog.bernoulliCoeff` (with
-`B₁ = -1 / 2`), `Liⱼ` is the principal polylogarithm `TauCeti.Polylog.polylog` (with its lower
-boundary values on the cut `(1, ∞)`), and the parity projection `πₙ` is the real part for odd `n`
-and the imaginary part for even `n`. Although each `Liⱼ` is many-valued, Zagier showed that this
-combination does not depend on the branch chosen, so that `Lₙ` is real analytic on `ℂ ∖ {0, 1}`,
-across the cut, and continuous on the Riemann sphere; these analytic properties are not proved in
-this file. The family supplies the real regulators of odd and even weight; in weight two it is the
-Bloch–Wigner dilogarithm.
+where $`c_k = 2^k B_k / k!` are the Bernoulli coefficients {name}`TauCeti.Polylog.bernoulliCoeff`
+(with $`B_1 = -1 / 2`), $`\operatorname{Li}_j` is the principal polylogarithm
+{name}`TauCeti.Polylog.polylog` (with its lower boundary values on the cut $`(1, \infty)`), and
+the parity projection $`\pi_n` is the real part for odd $`n` and the imaginary part for even
+$`n`. Although each $`\operatorname{Li}_j` is many-valued, Zagier showed that this combination
+does not depend on the branch chosen, so that $`L_n` is real analytic on
+$`\mathbb{C} \setminus \{0, 1\}`, across the cut, and continuous on the Riemann sphere; these
+analytic properties are not proved in this file. The family supplies the real regulators of odd
+and even weight; in weight two it is the Bloch–Wigner dilogarithm.
 
-This file defines `Lₙ` (`TauCeti.Polylog.singleValued`) by the displayed finite sum at every point
-of `ℂ`, and its extension `TauCeti.Polylog.singleValuedSphere` to the Riemann sphere
-`OnePoint ℂ` by the value `0` at `∞`. No case distinction is needed at `0` and `1`: every `Liⱼ`
-vanishes at `0`, and at `1` the logarithm `log |1|` vanishes, so the sum reduces to
-`Liₙ(1) = ζ(n)`, whose imaginary part is zero. For `n ≥ 2` the endpoint values `Lₙ(0) = 0` and
-`Lₙ(1) = ζ(n)` (odd `n`) or `0` (even `n`) are therefore theorems rather than conventions; they are
-the values of the classical continuous extension of `Lₙ`.
+This file defines $`L_n` ({forward}`TauCeti.Polylog.singleValued`) by the displayed finite sum
+at every point of {lean}`ℂ`, and its extension {forward}`TauCeti.Polylog.singleValuedSphere` to
+the Riemann sphere {lean}`OnePoint ℂ` by the value $`0` at $`\infty`. No case distinction is
+needed at $`0` and $`1`: every $`\operatorname{Li}_j` vanishes at $`0`, and at $`1` the
+logarithm $`\log |1|` vanishes, so the sum reduces to $`\operatorname{Li}_n(1) = \zeta(n)`,
+whose imaginary part is zero. For $`n \ge 2` the endpoint values $`L_n(0) = 0` and
+$`L_n(1) = \zeta(n)` (odd $`n`) or $`0` (even $`n`) are therefore theorems rather than
+conventions; they are the values of the classical continuous extension of $`L_n`.
 
-On the unit circle `log |z| = 0`, so `Lₙ(z) = πₙ(Liₙ(z))`: the parity projection of Mathlib's
-exponential zeta function, with Fourier series `∑ cos (k t) / k^n` in odd weight and
-`∑ sin (k t) / k^n` in even weight at `z = e^{it}`. In weight two, `c₀ = 1` and `c₁ = -1` give
-`L₂(z) = Im (Li₂(z) - Li₁(z) log |z|)`, which is the Bloch–Wigner function
-`TauCeti.Polylog.blochWigner`. Even weights vanish on the real axis: on `(-∞, 1]` every `Liⱼ` is
-real, and on the cut `(1, ∞)` the imaginary parts combine into a vanishing odd Bernoulli transform;
-from the closed-disc values `Liₙ(-1) = (2^{1 - n} - 1) ζ(n)`, odd weights do not vanish
-identically on the real axis: `L₃(-1) = -3 ζ(3) / 4`.
+On the unit circle $`\log |z| = 0`, so $`L_n(z) = \pi_n(\operatorname{Li}_n(z))`: the parity
+projection of Mathlib's exponential zeta function, with Fourier series
+$`\sum \cos(k t) / k^n` in odd weight and $`\sum \sin(k t) / k^n` in even weight at
+$`z = e^{it}`. In weight two, $`c_0 = 1` and $`c_1 = -1` give
+$`L_2(z) = \operatorname{Im}(\operatorname{Li}_2(z) - \operatorname{Li}_1(z) \log |z|)`, which
+is the Bloch–Wigner function {name}`TauCeti.Polylog.blochWigner`. Even weights vanish on the
+real axis: on $`(-\infty, 1]` every $`\operatorname{Li}_j` is real, and on the cut
+$`(1, \infty)` the imaginary parts combine into a vanishing odd Bernoulli transform; from the
+closed-disc values $`\operatorname{Li}_n(-1) = (2^{1 - n} - 1) \zeta(n)`, odd weights do not
+vanish identically on the real axis: $`L_3(-1) = -3 \zeta(3) / 4`.
 
-The definition is meant for `n ≥ 2`. In weight one the truncated sum is `-log |1 - z|`, which is
-neither `log |z|` nor Zagier's `P₁(z) = log |z| / 2 - log |1 - z|`, whose extra term `k = n` (with
-the auxiliary convention `Li₀ = -1/2`) has vanishing projection in every weight `n ≥ 2`; in weight
-zero the sum is empty.
+The definition is meant for $`n \ge 2`. In weight one the truncated sum is $`-\log |1 - z|`,
+which is neither $`\log |z|` nor Zagier's $`P_1(z) = \log |z| / 2 - \log |1 - z|`, whose extra
+term $`k = n` (with the auxiliary convention $`\operatorname{Li}_0 = -1/2`) has vanishing
+projection in every weight $`n \ge 2`; in weight zero the sum is empty.
 
 ## Main definitions
 
-* `TauCeti.Polylog.singleValued`: Zagier's single-valued polylogarithm `Lₙ : ℂ → ℝ`.
-* `TauCeti.Polylog.singleValuedSphere`: its extension to `OnePoint ℂ` by `Lₙ(∞) = 0`.
+* {forward}`TauCeti.Polylog.singleValued`: Zagier's single-valued polylogarithm
+  $`L_n : \mathbb{C} \to \mathbb{R}`.
+* {forward}`TauCeti.Polylog.singleValuedSphere`: its extension to {lean}`OnePoint ℂ` by
+  $`L_n(\infty) = 0`.
 
 ## Main results
 
-* `TauCeti.Polylog.singleValued_zero`: `Lₙ(0) = 0`.
-* `TauCeti.Polylog.singleValued_one_of_odd`, `TauCeti.Polylog.singleValued_one_of_even`:
-  `Lₙ(1) = ζ(n)` for odd `n ≥ 2`, and `Lₙ(1) = 0` for even `n`, a case of
-  `TauCeti.Polylog.singleValued_ofReal_of_even`: `Lₙ(x) = 0` for even `n` and every real `x`;
-  `TauCeti.Polylog.singleValued_one_pos_of_odd` and `TauCeti.Polylog.singleValued_three_one`
-  record `L₃(1) = ζ(3) > 0`.
-* `TauCeti.Polylog.singleValued_of_norm_eq_one`: on the unit circle, `Lₙ(z) = πₙ(Liₙ(z))`.
-* `TauCeti.Polylog.singleValued_exp_two_pi_mul_I`: `Lₙ(e^{2πia}) = πₙ(expZeta a n)`.
-* `TauCeti.Polylog.hasSum_singleValued_exp_mul_I_of_odd`,
-  `TauCeti.Polylog.hasSum_singleValued_exp_mul_I_of_even`: the Fourier series of `Lₙ` on the unit
-  circle.
-* `TauCeti.Polylog.singleValued_neg_one_of_odd`, `TauCeti.Polylog.singleValued_three_neg_one`:
-  `Lₙ(-1) = (2^{1 - n} - 1) ζ(n)` for odd `n ≥ 2`, so `L₃(-1) = -3 ζ(3) / 4`.
-* `TauCeti.Polylog.singleValued_two_eq_blochWigner`: `L₂ = D`.
+* {forward}`TauCeti.Polylog.singleValued_zero`: $`L_n(0) = 0`.
+* {forward}`TauCeti.Polylog.singleValued_one_of_odd`,
+  {forward}`TauCeti.Polylog.singleValued_one_of_even`:
+  $`L_n(1) = \zeta(n)` for odd $`n \ge 2`, and $`L_n(1) = 0` for even $`n`, a case of
+  {forward}`TauCeti.Polylog.singleValued_ofReal_of_even`: $`L_n(x) = 0` for even $`n` and every
+  real $`x`; {forward}`TauCeti.Polylog.singleValued_one_pos_of_odd` and
+  {forward}`TauCeti.Polylog.singleValued_three_one` record $`L_3(1) = \zeta(3) > 0`.
+* {forward}`TauCeti.Polylog.singleValued_of_norm_eq_one`: on the unit circle,
+  $`L_n(z) = \pi_n(\operatorname{Li}_n(z))`.
+* {forward}`TauCeti.Polylog.singleValued_exp_two_pi_mul_I`:
+  $`L_n(e^{2\pi i a}) = \pi_n(\operatorname{expZeta}(a, n))`.
+* {forward}`TauCeti.Polylog.hasSum_singleValued_exp_mul_I_of_odd`,
+  {forward}`TauCeti.Polylog.hasSum_singleValued_exp_mul_I_of_even`: the Fourier series of
+  $`L_n` on the unit circle.
+* {forward}`TauCeti.Polylog.singleValued_neg_one_of_odd`,
+  {forward}`TauCeti.Polylog.singleValued_three_neg_one`:
+  $`L_n(-1) = (2^{1 - n} - 1) \zeta(n)` for odd $`n \ge 2`, so $`L_3(-1) = -3 \zeta(3) / 4`.
+* {forward}`TauCeti.Polylog.singleValued_two_eq_blochWigner`: $`L_2 = D`.
 
 ## References
 

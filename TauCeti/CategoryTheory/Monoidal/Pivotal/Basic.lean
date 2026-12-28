@@ -13,44 +13,50 @@ set_option doc.verso true
 /-!
 # Pivotal categories
 
-A _pivotal structure_ on a rigid monoidal category `C` is a monoidal natural isomorphism
-`φ : 𝟭 C ≅ doubleRightDualFunctor C` from the identity functor to the double right dual functor
-`X ↦ Xᘁᘁ`. Monoidality is Mathlib's `NatTrans.IsMonoidal`, taken with respect to the strong
-monoidal structure on `doubleRightDualFunctor C`; a bare natural isomorphism to the double dual
-is not a pivotal structure. A pivotal structure is what makes the left and right categorical
-traces of an endomorphism, and the left and right dimensions of an object, definable.
+A _pivotal structure_ on a rigid monoidal category $`C` is a monoidal natural isomorphism
+$`\varphi : \mathbb{1}_C \cong D(C)` from the identity functor to the double right dual functor
+$`D(C)` = {name}`TauCeti.doubleRightDualFunctor` of $`C`, sending $`X \mapsto X^{\vee\vee}`.
+Monoidality is Mathlib's {name}`CategoryTheory.NatTrans.IsMonoidal`, taken with respect to the
+strong monoidal structure on {name}`TauCeti.doubleRightDualFunctor` of $`C`; a bare natural
+isomorphism to the double dual is not a pivotal structure. A pivotal structure is what makes the
+left and right categorical traces of an endomorphism, and the left and right dimensions of an
+object, definable.
 
-Unwinding the definition, the components `φ_X : X ≅ Xᘁᘁ` are natural in `X`, so that the double
-mate of a morphism is its conjugate by `φ`, and they are compatible with the unit and tensor
-comparisons of the double right dual functor. The classical definition of Freyd and Yetter adds a
-further axiom `φ_{Xᘁ} = (φ_X⁻¹)ᘁ`. This axiom is redundant: it follows from monoidality, because
-the double right dual functor carries the evaluation of `(X, Xᘁ)` to the evaluation of
-`(Xᘁᘁ, Xᘁᘁᘁ)`.
+Unwinding the definition, the components $`\varphi_X : X \cong X^{\vee\vee}` are natural in $`X`,
+so that the double mate of a morphism is its conjugate by $`\varphi`, and they are compatible with
+the unit and tensor comparisons of the double right dual functor. The classical definition of
+Freyd and Yetter adds a further axiom $`\varphi_{X^\vee} = (\varphi_X^{-1})^\vee`. This axiom is
+redundant: it follows from monoidality, because the double right dual functor carries the
+evaluation of $`(X, X^\vee)` to the evaluation of $`(X^{\vee\vee}, X^{\vee\vee\vee})`.
 
-Through `φ_X`, the object `X` becomes a right dual of `Xᘁ`, so in a pivotal category every right
-dual is also a left dual. The same observation shows that a pivotal structure needs only right
-duals to make sense: in a right rigid category, a monoidal natural isomorphism
-`𝟭 C ≅ doubleRightDualFunctor C` makes `Xᘁ` a left dual of `X`, and is then a pivotal structure
+Through $`\varphi_X`, the object $`X` becomes a right dual of $`X^\vee`, so in a pivotal category
+every right dual is also a left dual. The same observation shows that a pivotal structure needs
+only right duals to make sense: in a right rigid category, a monoidal natural isomorphism
+$`\mathbb{1}_C \cong D(C)` makes $`X^\vee` a left dual of $`X`, and is then a pivotal structure
 for the resulting rigid structure.
 
 ## Main declarations
 
-* `TauCeti.PivotalCategory`: a pivotal structure on a rigid monoidal category, with fields
-  `pivotalIso` and the instance `pivotalIso_isMonoidal`;
-* `TauCeti.pivotalIsoApp`: the component `φ_X : X ≅ Xᘁᘁ`;
-* `TauCeti.pivotalIsoApp_hom_naturality` and `TauCeti.rightAdjointMate_rightAdjointMate`: the
-  double mate `fᘁᘁ` of `f : X ⟶ Y` is `φ_X⁻¹ ≫ f ≫ φ_Y`;
-* `TauCeti.pivotalIsoApp_unit_hom`, `TauCeti.pivotalIsoApp_unit_inv` and
-  `TauCeti.pivotalIsoApp_tensor_hom`: monoidality of `φ`, in components;
-* `TauCeti.pivotalIsoApp_rightDual`: the Freyd–Yetter identity `φ_{Xᘁ} = (φ_X⁻¹)ᘁ`, with its
-  inverse form `TauCeti.pivotalIsoApp_rightDual_inv`;
-* `TauCeti.pivotalExactPairing`: the exact pairing `ExactPairing Xᘁ X` obtained from `φ_X`, whose
+* {forward}`TauCeti.PivotalCategory`: a pivotal structure on a rigid monoidal category, with
+  fields {forward}`TauCeti.PivotalCategory.pivotalIso` and the instance
+  {forward}`TauCeti.PivotalCategory.pivotalIso_isMonoidal`;
+* {forward}`TauCeti.pivotalIsoApp`: the component $`\varphi_X : X \cong X^{\vee\vee}`;
+* {forward}`TauCeti.pivotalIsoApp_hom_naturality` and
+  {forward}`TauCeti.rightAdjointMate_rightAdjointMate`: the double mate $`f^{\vee\vee}` of
+  $`f : X \longrightarrow Y` is $`\varphi_X^{-1} \gg f \gg \varphi_Y`;
+* {forward}`TauCeti.pivotalIsoApp_unit_hom`, {forward}`TauCeti.pivotalIsoApp_unit_inv` and
+  {forward}`TauCeti.pivotalIsoApp_tensor_hom`: monoidality of $`\varphi`, in components;
+* {forward}`TauCeti.pivotalIsoApp_rightDual`: the Freyd–Yetter identity
+  $`\varphi_{X^\vee} = (\varphi_X^{-1})^\vee`, with its inverse form
+  {forward}`TauCeti.pivotalIsoApp_rightDual_inv`;
+* {forward}`TauCeti.pivotalExactPairing`: the exact pairing
+  ({name}`CategoryTheory.ExactPairing`) of $`X^\vee` and $`X` obtained from $`\varphi_X`, whose
   evaluation and coevaluation are dinatural by
-  `TauCeti.whiskerLeft_rightAdjointMate_comp_pivotalIsoApp_hom_whiskerRight` and
-  `TauCeti.pivotalExactPairing_coevaluation_comp_rightAdjointMate_whiskerRight`;
-* `TauCeti.pivotalCategoryOfRightRigid`: a monoidal trivialization of the double right dual
-  functor of a right rigid category is a pivotal structure for the rigid structure
-  `TauCeti.rigidCategoryOfIsoDoubleRightDual`, whose left duals are the right duals.
+  {forward}`TauCeti.whiskerLeft_rightAdjointMate_comp_pivotalIsoApp_hom_whiskerRight` and
+  {forward}`TauCeti.pivotalExactPairing_coevaluation_comp_rightAdjointMate_whiskerRight`;
+* {forward}`TauCeti.pivotalCategoryOfRightRigid`: a monoidal trivialization of the double right
+  dual functor of a right rigid category is a pivotal structure for the rigid structure
+  {forward}`TauCeti.rigidCategoryOfIsoDoubleRightDual`, whose left duals are the right duals.
 
 ## References
 
@@ -60,8 +66,8 @@ for the resulting rigid structure.
   Lemma 4.11, for the redundancy of the Freyd–Yetter axiom
 * {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 * [leanprover-community/mathlib4#42150](https://github.com/leanprover-community/mathlib4/pull/42150),
-  for the names `PivotalCategory`, `pivotalIso`, `pivotalExactPairing` and
-  `rightAdjointMate_rightAdjointMate`
+  for the names {forward}`TauCeti.PivotalCategory`, {forward}`TauCeti.PivotalCategory.pivotalIso`,
+  {forward}`TauCeti.pivotalExactPairing` and {forward}`TauCeti.rightAdjointMate_rightAdjointMate`
 -/
 
 public section

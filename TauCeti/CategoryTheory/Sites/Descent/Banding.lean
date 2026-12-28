@@ -19,47 +19,56 @@ set_option doc.verso true
 /-!
 # Abelian bandings of gerbes and band-preserving transformations
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor, `J` a Grothendieck topology on `C`
-and `A` a sheaf of abelian groups on `(C, J)`. An `A`-banding of `F` identifies, for every
-object `U` of `C` and every object `x` of the fibre over `U`, the group `A(U)` with the
-automorphism group `Aut x`, compatibly with pullback along every arrow `V ⟶ U` and with
-conjugation along every isomorphism `x ≅ y` (Olsson, Definition 31.1 and Remark 31.2). A gerbe
-with an `A`-banding is an `A`-gerbe, the kind of gerbe classified by `H²(A)`. The conjugation
-condition forces every automorphism group `Aut x` to be commutative.
+Let $`F \colon \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` be a
+pseudofunctor, $`J` a Grothendieck topology on $`C` and $`A` a sheaf of abelian groups on
+$`(C, J)`. An $`A`-banding of $`F` identifies, for every object $`U` of $`C` and every object
+$`x` of the fibre over $`U`, the group $`A(U)` with the automorphism group $`\operatorname{Aut} x`,
+compatibly with pullback along every arrow $`V \longrightarrow U` and with conjugation along every
+isomorphism $`x \cong y` (Olsson, Definition 31.1 and Remark 31.2). A gerbe with an $`A`-banding
+is an $`A`-gerbe, the kind of gerbe classified by $`H^2(A)`. The conjugation condition forces
+every automorphism group $`\operatorname{Aut} x` to be commutative.
 
-A strong transformation `η : F ⟶ G` between banded pseudofunctors is band-preserving when its
-component functors carry the band automorphism of each coefficient to the band automorphism of
-the same coefficient. Band-preserving transformations are closed under identities and
-composition. More generally, for a morphism `φ : A ⟶ B` of sheaves of abelian groups, a strong
-transformation from an `A`-banded to a `B`-banded pseudofunctor is compatible with `φ` when its
-component functors carry the band automorphism of each coefficient `a` to the band automorphism of
-`φ a`; compatibility with the identity is band preservation, and compatibility is closed under
-composition and invariant under isomorphisms of transformations.
+A strong transformation $`\eta \colon F \longrightarrow G` between banded pseudofunctors is
+band-preserving when its component functors carry the band automorphism of each coefficient to the
+band automorphism of the same coefficient. Band-preserving transformations are closed under
+identities and composition. More generally, for a morphism $`\varphi \colon A \longrightarrow B`
+of sheaves of abelian groups, a strong transformation from an $`A`-banded to a $`B`-banded
+pseudofunctor is compatible with $`\varphi` when its component functors carry the band
+automorphism of each coefficient $`a` to the band automorphism of $`\varphi(a)`; compatibility
+with the identity is band preservation, and compatibility is closed under composition and
+invariant under isomorphisms of transformations.
 
-Both notions restrict to the slice site `(Over U, J.over U)`: an `A`-banding of `F` restricts to an
-`A.over U`-banding of the restriction `F.over U`, and the restriction of a band-preserving
-transformation, its whiskering by `(Over.forget U).op`, preserves the restricted bands; likewise
-the restriction of a transformation compatible with `φ` is compatible with the restriction of `φ`.
+Both notions restrict to the slice site $`(\operatorname{Over} U, J|_U)` (by
+{name}`CategoryTheory.GrothendieckTopology.over`): an $`A`-banding of $`F` restricts to an
+$`A|_U`-banding (by {name}`CategoryTheory.Sheaf.over`) of the restriction $`F|_U` (by
+{name}`CategoryTheory.Pseudofunctor.over`), and the restriction of a band-preserving
+transformation, its whiskering by the opposite of {name}`CategoryTheory.Over.forget` at $`U`,
+preserves the restricted bands; likewise the restriction of a transformation compatible with
+$`\varphi` is compatible with the restriction of $`\varphi`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.AbelianBanding`: an `A`-banding of `F`.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.mulEquiv_hom_comp`: the band automorphisms
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding`: an $`A`-banding of $`F`.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.mulEquiv_hom_comp`: the band automorphisms
   commute with every isomorphism of the fibre.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.mulEquiv_hom_naturality`: when the fibres are
-  groupoids, the band automorphisms are natural in the object.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.aut_mul_comm`: the automorphism groups of a banded
-  pseudofunctor are commutative.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.over`: the restriction of an `A`-banding to the
-  slice site over `U`, an `A.over U`-banding of `F.over U`.
-* `CategoryTheory.Pseudofunctor.BandPreserving`: the property of a strong transformation of
-  preserving the bands.
-* `CategoryTheory.Pseudofunctor.BandPreserving.over`: the restriction of a band-preserving
-  transformation to the slice site over `U` preserves the restricted bands.
-* `CategoryTheory.Pseudofunctor.BandCompatible`: the property of a strong transformation of
-  carrying the band of the source to the band of the target along a morphism `φ : A ⟶ B` of
-  sheaves of abelian groups, with `bandCompatible_iff_map_mulEquiv_hom`, `bandCompatible_id_iff`,
-  `BandCompatible.comp`, `bandCompatible_iff_of_iso` and `BandCompatible.over`.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.mulEquiv_hom_naturality`: when the fibres
+  are groupoids, the band automorphisms are natural in the object.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.aut_mul_comm`: the automorphism groups of
+  a banded pseudofunctor are commutative.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.over`: the restriction of an $`A`-banding
+  to the slice site over $`U`, an $`A|_U`-banding of $`F|_U`.
+* {forward}`CategoryTheory.Pseudofunctor.BandPreserving`: the property of a strong transformation
+  of preserving the bands.
+* {forward}`CategoryTheory.Pseudofunctor.BandPreserving.over`: the restriction of a
+  band-preserving transformation to the slice site over $`U` preserves the restricted bands.
+* {forward}`CategoryTheory.Pseudofunctor.BandCompatible`: the property of a strong transformation
+  of carrying the band of the source to the band of the target along a morphism
+  $`\varphi \colon A \longrightarrow B` of sheaves of abelian groups, with
+  {forward}`CategoryTheory.Pseudofunctor.bandCompatible_iff_map_mulEquiv_hom`,
+  {forward}`CategoryTheory.Pseudofunctor.bandCompatible_id_iff`,
+  {forward}`CategoryTheory.Pseudofunctor.BandCompatible.comp`,
+  {forward}`CategoryTheory.Pseudofunctor.bandCompatible_iff_of_iso` and
+  {forward}`CategoryTheory.Pseudofunctor.BandCompatible.over`.
 
 ## References
 

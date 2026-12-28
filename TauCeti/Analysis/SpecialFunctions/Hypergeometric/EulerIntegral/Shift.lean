@@ -14,55 +14,67 @@ set_option doc.verso true
 /-!
 # Continuing Euler's integral by a fixed number of contiguous shifts
 
-Euler's integral `Complex.eulerIntegral a b c z` (DLMF 15.6.1) represents the regularized Gauss
-function `𝐅(a, b; c; z)` only where `0 < re b < re c`. The two regularized contiguous relations
+Euler's integral {forward_lean}`Complex.eulerIntegral a b c z` (DLMF 15.6.1) represents the
+regularized Gauss function $`\mathbf{F}(a, b; c; z)` only where
+$`0 < \operatorname{Re} b < \operatorname{Re} c`. The two regularized contiguous relations
 
-* `𝐅(a, b; c; z) = (c - a) 𝐅(a, b; c + 1; z) + a 𝐅(a + 1, b; c + 1; z)` (DLMF 15.5.15),
-* `𝐅(a, b; c; z) = 𝐅(a, b + 1; c; z) - a z 𝐅(a + 1, b + 1; c + 1; z)` (DLMF 15.5.16\_5),
+* $`\mathbf{F}(a, b; c; z) = (c - a) \mathbf{F}(a, b; c + 1; z) + a \mathbf{F}(a + 1, b; c + 1; z)`
+  (DLMF 15.5.15),
+* $`\mathbf{F}(a, b; c; z) = \mathbf{F}(a, b + 1; c; z) - a z \mathbf{F}(a + 1, b + 1; c + 1; z)`
+  (DLMF 15.5.16\_5),
 
-raise `re (c - b)`, respectively `re b`, by one on their right-hand sides. Applying the shift in `b`
-`p` times and the shift in `c` `q` times to Euler's integral gives a function
-`Complex.eulerIntegralShift p q` of `(a, b, c, z)`, defined by structural recursion with fixed
-counts `p` and `q`. It is holomorphic on the open region `Complex.eulerIntegralShiftRegion p q`
-where `-p < re b`, `p - q < re (c - b)` and `1 - z ∈ slitPlane`.
+raise $`\operatorname{Re}(c - b)`, respectively $`\operatorname{Re} b`, by one on their right-hand
+sides. Applying the shift in $`b` $`p` times and the shift in $`c` $`q` times to Euler's integral
+gives a function {forward_lean}`Complex.eulerIntegralShift p q` of $`(a, b, c, z)`, defined by
+structural recursion with fixed counts $`p` and $`q`. It is holomorphic on the open region
+{forward_lean}`Complex.eulerIntegralShiftRegion p q` where $`-p < \operatorname{Re} b`,
+$`p - q < \operatorname{Re}(c - b)` and $`1 - z` lies in {name}`Complex.slitPlane`.
 
-On the part of its region inside the unit disk, each `eulerIntegralShift p q` is the series
-`Complex.regularizedGaussHGFun`, by induction from Euler's integral representation and the two
-contiguous relations of the series.
-The identity principle in `z` on the cut plane then shows that `eulerIntegralShift p q` agrees
-with Euler's integral where `0 < re b < re c`, and that two such functions with different counts
-agree where both regions contain the point. Every point of `ℂ × ℂ × ℂ × {1 - z ∈ slitPlane}` lies
-in some region `eulerIntegralShiftRegion p q`. These are the ingredients for gluing the
-`eulerIntegralShift p q` into the regularized Gauss function on the cut plane.
+On the part of its region inside the unit disk, each {forward_lean}`Complex.eulerIntegralShift p q`
+is the series {name}`Complex.regularizedGaussHGFun`, by induction from Euler's integral
+representation and the two contiguous relations of the series.
+The identity principle in $`z` on the cut plane then shows that
+{forward_lean}`Complex.eulerIntegralShift p q` agrees with Euler's integral where
+$`0 < \operatorname{Re} b < \operatorname{Re} c`, and that two such functions with different counts
+agree where both regions contain the point. Every point $`(a, b, c, z)` with $`1 - z` in
+{name}`Complex.slitPlane` lies in some region {forward_lean}`Complex.eulerIntegralShiftRegion p q`.
+These are the ingredients for gluing the {forward_lean}`Complex.eulerIntegralShift p q` into the
+regularized Gauss function on the cut plane.
 
 The construction is adapted from the lean-DLMF project
-({url}`https://github.com/bjbraams/lean-DLMF`), files `DLMF/Hypergeometric/Basic/CutPlane.lean` and
-`DLMF/Hypergeometric/Basic/PrincipalBranch.lean`, where the number of shifts is chosen from the
-parameters. Here the counts are fixed, which makes the joint holomorphy in all four variables an
-induction.
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/Hypergeometric/Basic/CutPlane.lean][CutPlane] and
+[DLMF/Hypergeometric/Basic/PrincipalBranch.lean][PrincipalBranch], where the number of shifts is
+chosen from the parameters. Here the counts are fixed, which makes the joint holomorphy in all four
+variables an induction.
 
 ## Main definitions
 
-* `Complex.eulerIntegralShift p q`: Euler's integral continued by `p` shifts in `b` and `q` shifts
-  in `c`.
-* `Complex.eulerIntegralShiftRegion p q`: the open region of `ℂ × ℂ × ℂ × ℂ` on which it is
-  holomorphic.
+* {forward_lean}`Complex.eulerIntegralShift p q`: Euler's integral continued by $`p` shifts in
+  $`b` and $`q` shifts in $`c`.
+* {forward_lean}`Complex.eulerIntegralShiftRegion p q`: the open region of {lean}`ℂ × ℂ × ℂ × ℂ`
+  on which it is holomorphic.
 
 ## Main results
 
-* `Complex.eulerIntegralShift_succ_left`, `Complex.eulerIntegralShift_succ_right`: the shift
-  relations in `b` and in `c`, for all counts and all arguments.
-* `Complex.analyticOnNhd_eulerIntegralShift`: joint holomorphy on `eulerIntegralShiftRegion p q`.
-* `Complex.eulerIntegralShift_eq_regularizedGaussHGFun`: agreement with the series on the region,
-  inside the unit disk.
-* `Complex.eulerIntegralShift_eq_eulerIntegral`: agreement with Euler's integral.
-* `Complex.eulerIntegralShift_eq_eulerIntegralShift`: compatibility of different counts.
-* `Complex.exists_mem_eulerIntegralShiftRegion`: the regions cover `ℂ³ × {1 - z ∈ slitPlane}`.
+* {forward}`Complex.eulerIntegralShift_succ_left`, {forward}`Complex.eulerIntegralShift_succ_right`:
+  the shift relations in $`b` and in $`c`, for all counts and all arguments.
+* {forward}`Complex.analyticOnNhd_eulerIntegralShift`: joint holomorphy on
+  {forward_lean}`Complex.eulerIntegralShiftRegion p q`.
+* {forward}`Complex.eulerIntegralShift_eq_regularizedGaussHGFun`: agreement with the series on the
+  region, inside the unit disk.
+* {forward}`Complex.eulerIntegralShift_eq_eulerIntegral`: agreement with Euler's integral.
+* {forward}`Complex.eulerIntegralShift_eq_eulerIntegralShift`: compatibility of different counts.
+* {forward}`Complex.exists_mem_eulerIntegralShiftRegion`: the regions cover the points
+  $`(a, b, c, z) \in \mathbb{C}^3 \times \mathbb{C}` with $`1 - z` in {name}`Complex.slitPlane`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §15.5 and §15.6, equations 15.5.15, 15.5.16\_5
   and 15.6.1.
+
+[CutPlane]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/Hypergeometric/Basic/CutPlane.lean
+[PrincipalBranch]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/Hypergeometric/Basic/PrincipalBranch.lean
 -/
 
 public section
@@ -71,10 +83,11 @@ open Set
 
 namespace Complex
 
-/-- Euler's integral continued by contiguous shifts with fixed counts: `p` shifts in `b`
-(DLMF 15.5.16\_5) and `q` shifts in `c` (DLMF 15.5.15), in the regularized form. The function
-`eulerIntegralShift p q` is holomorphic on `eulerIntegralShiftRegion p q`, where it continues
-`eulerIntegral` (see `Complex.eulerIntegralShift_eq_eulerIntegral`). -/
+/-- Euler's integral continued by contiguous shifts with fixed counts: $`p` shifts in $`b`
+(DLMF 15.5.16\_5) and $`q` shifts in $`c` (DLMF 15.5.15), in the regularized form. The function
+{forward_lean}`eulerIntegralShift p q` is holomorphic on
+{forward_lean}`eulerIntegralShiftRegion p q`, where it continues {name}`eulerIntegral` (see
+{forward}`Complex.eulerIntegralShift_eq_eulerIntegral`). -/
 noncomputable def eulerIntegralShift : ℕ → ℕ → ℂ → ℂ → ℂ → ℂ → ℂ
   | 0, 0, a, b, c, z => eulerIntegral a b c z
   | 0, q + 1, a, b, c, z =>
@@ -152,7 +165,8 @@ theorem eulerIntegralShift_zero_zero (a b c z : ℂ) :
     eulerIntegralShift 0 0 a b c z = eulerIntegral a b c z := by
   rw [eulerIntegralShift]
 
-/-- The shift relation in `b` (DLMF 15.5.16\_5), which defines `eulerIntegralShift (p + 1) q`. -/
+/-- The shift relation in {lean}`b` (DLMF 15.5.16\_5), which defines
+{lean}`eulerIntegralShift (p + 1) q`. -/
 theorem eulerIntegralShift_succ_left (p q : ℕ) (a b c z : ℂ) :
     eulerIntegralShift (p + 1) q a b c z =
       eulerIntegralShift p q a (b + 1) c z -

@@ -11,50 +11,69 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.WangSequence
 set_option doc.verso true
 
 /-!
-# Lines for the cohomology of functors on `C × Bℕ`
+# Lines for the cohomology of functors on $`C \times B\mathbb{N}`
 
-A functor on `TimesBNat C = C × Bℕ` is a functor on `C` together with an endomorphism, the action
-of `1 ∈ ℕ`; a functor `U` on `C` is read on `C × Bℕ` through `TimesBNat.proj C`, with `ℕ` acting
-trivially. A map `a : Y ⟶ proj ⋙ U` from a functor `Y : TimesBNat C ⥤ Type w` is a _line_ for
-coefficients `F : C ⥤ AddCommGrpCat` (`CategoryTheory.TimesBNat.IsLineFor F a`) if pulling back
-along `a` identifies the cohomology `Extⁿ(ℤ[U], F)` of `U` on `C` with the cohomology
-`Extⁿ(ℤ[Y], proj ⋙ F)` of `Y` on `C × Bℕ`, in every degree. Lines replace, one coordinate and one
-endomorphism at a time, the continuous cohomology of `ℤ_p^d` in toric towers.
+A functor on $`C \times B\mathbb{N}` ({name}`CategoryTheory.TimesBNat` of $`C`) is a functor on
+$`C` together with an endomorphism, the action of $`1 \in \mathbb{N}`; a functor $`U` on $`C` is
+read on $`C \times B\mathbb{N}` through {name}`CategoryTheory.TimesBNat.proj` of $`C`, with
+$`\mathbb{N}` acting trivially. A map $`a : Y \longrightarrow U \circ \operatorname{proj}` from a
+functor $`Y : C \times B\mathbb{N} \longrightarrow \mathrm{Type}_w` is a _line_ for coefficients
+$`F` from $`C` to {name}`AddCommGrpCat` ({forward}`CategoryTheory.TimesBNat.IsLineFor` of $`F`
+and $`a`) if pulling back along $`a` identifies the cohomology
+$`\operatorname{Ext}^n(\mathbb{Z}[U], F)` of $`U` on $`C` with the cohomology
+$`\operatorname{Ext}^n(\mathbb{Z}[Y], F \circ \operatorname{proj})` of $`Y` on
+$`C \times B\mathbb{N}`, in every degree. Lines replace, one coordinate and one endomorphism at a
+time, the continuous cohomology of $`\mathbb{Z}_p^d` in toric towers.
 
-The basic line is the projection `X × ℕ ⟶ X` (`CategoryTheory.TimesBNat.isLineFor_prodNatFst`),
-where `ℕ` acts on `X × ℕ` by translation of the second factor. The free abelian functor on
-`X × ℕ` is the induced functor `ind ℤ[X] = (ℕ →₀ ℤ[X])` (`TimesBNat.prodNatCompFreeIso`), under
-which the projection becomes the counit `indProj ℤ[X]`; Shapiro's lemma for `ℕ`
-(`TimesBNat.isExtComparisonBijective_indProj`) then says that it is a line.
+The basic line is the projection $`X \times \mathbb{N} \longrightarrow X`
+({forward}`CategoryTheory.TimesBNat.isLineFor_prodNatFst`), where $`\mathbb{N}` acts on
+$`X \times \mathbb{N}` by translation of the second factor. The free abelian functor on
+$`X \times \mathbb{N}` is the induced functor
+$`\operatorname{ind} \mathbb{Z}[X] = (\mathbb{N} \to_0 \mathbb{Z}[X])`
+({forward}`CategoryTheory.TimesBNat.prodNatCompFreeIso`), under which the projection becomes the
+counit {name}`CategoryTheory.TimesBNat.indProj` of $`\mathbb{Z}[X]`; Shapiro's lemma for
+$`\mathbb{N}` ({name}`CategoryTheory.TimesBNat.isExtComparisonBijective_indProj`) then says that
+it is a line.
 
 ## Main definitions
 
-* `CategoryTheory.TimesBNat.prodNat C`: the functor `X ↦ X × ℕ` from set-valued functors on `C`
-  to set-valued functors on `C × Bℕ`, with its projection `TimesBNat.prodNatFst X : X × ℕ ⟶ X`.
-* `CategoryTheory.TimesBNat.IsLineFor F a`: `a` is a line for the coefficients `F`.
+* {forward}`CategoryTheory.TimesBNat.prodNat` of $`C`: the functor $`X \mapsto X \times \mathbb{N}`
+  from set-valued functors on $`C` to set-valued functors on $`C \times B\mathbb{N}`, with its
+  projection $`X \times \mathbb{N} \longrightarrow X`
+  ({forward}`CategoryTheory.TimesBNat.prodNatFst` of $`X`).
+* {forward}`CategoryTheory.TimesBNat.IsLineFor` of $`F` and $`a`: $`a` is a line for the
+  coefficients $`F`.
 
 ## Main results
 
-* `CategoryTheory.TimesBNat.prodNatCompFreeIso`: `ℤ[X × ℕ] ≅ ind ℤ[X]`, compatibly with the
-  projections (`TimesBNat.prodNatCompFreeIso_hom_comp_indProj`).
-* `CategoryTheory.TimesBNat.isLineFor_prodNatFst`: the projection `X × ℕ ⟶ X` is a line for every
-  coefficient functor.
+* {forward}`CategoryTheory.TimesBNat.prodNatCompFreeIso`:
+  $`\mathbb{Z}[X \times \mathbb{N}] \cong \operatorname{ind} \mathbb{Z}[X]`, compatibly with the
+  projections ({forward}`CategoryTheory.TimesBNat.prodNatCompFreeIso_hom_comp_indProj`).
+* {forward}`CategoryTheory.TimesBNat.isLineFor_prodNatFst`: the projection
+  $`X \times \mathbb{N} \longrightarrow X` is a line for every coefficient functor.
 
 ## References
 
 * G. Faltings, _p-adic Hodge theory_, J. Amer. Math. Soc. 1 (1988), and P. Scholze, *p-adic Hodge
   theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013), Lemmas 4.5 and 5.5: the toric
   towers whose cohomology lines compute.
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/PadicComparison/ToricTower.lean`
-  (declarations `New.Variety.IsLine`, `New.Variety.TimesBNat.isLine_fst`); Apache 2.0, Copyright
-  2026 Anthropic, PBC. Generalized from `Type 1` to arbitrary universes; the proof here goes
-  through Shapiro's lemma `TimesBNat.isExtComparisonBijective_indProj` instead.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean at commit
+  [72fead10][grh-commit], file [src/Lib/PadicComparison/ToricTower.lean][grh-file]
+  (declarations [New.Variety.IsLine][grh-107], [New.Variety.TimesBNat.isLine\_fst][grh-112]);
+  Apache 2.0, Copyright 2026 Anthropic, PBC. Generalized from {lean}`Type 1` to arbitrary
+  universes; the proof here goes through Shapiro's lemma
+  {name}`CategoryTheory.TimesBNat.isExtComparisonBijective_indProj` instead.
 
 ## Provenance
 
-Adapted from `Line.lean` of Tau Ceti pull request #46956 by Dharmavati213, with its induction
-functor replaced by `TimesBNat.ind` and `TimesBNat.indAdj`.
+Adapted from the file Line.lean of Tau Ceti pull request #46956 by Dharmavati213, with its
+induction functor replaced by {name}`CategoryTheory.TimesBNat.ind` and
+{name}`CategoryTheory.TimesBNat.indAdj`.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[grh-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean
+[grh-107]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean#L107
+[grh-112]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean#L112
 -/
 
 public section

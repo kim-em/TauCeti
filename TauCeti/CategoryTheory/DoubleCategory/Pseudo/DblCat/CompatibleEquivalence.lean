@@ -16,21 +16,26 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Unpacked equivalences in `DblCat`
+# Unpacked equivalences in {name}`TauCeti.DblCat`
 
 This module proves Shulman's unpacked characterization of equivalences of pseudo double
-categories in the strict `2`-category `DblCat` \[Sh, Theorem 7.8\]:
+categories in the strict $`2`-category {name}`TauCeti.DblCat` \[Sh, Theorem 7.8\]:
 
-* `TauCeti.DblCat.CompatibleEquivalences`: ordinary equivalences on tight categories and
-  categories of loose arrows whose inverse functors strictly preserve `src` and `tgt` and whose
-  units agree over `src` and `tgt`.
-* `TauCeti.DblCat.CompatibleEquivalences.pseudoInverse` and
-  `TauCeti.DblCat.CompatibleEquivalences.toEquivalence`: constructing a pseudo double inverse and
-  a `Bicategory.Equivalence D E` from `CompatibleEquivalences F`.
-* `TauCeti.DblCat.compatibleEquivalencesEquiv` and
-  `TauCeti.DblCat.exists_equivalence_hom_eq_iff_nonempty_compatibleEquivalences`: round-trip
-  equivalence `{ e : Bicategory.Equivalence D E // e.hom = F } ≃ CompatibleEquivalences F` and
-  characterization of equivalences in `DblCat`.
+* {forward}`TauCeti.DblCat.CompatibleEquivalences`: ordinary equivalences on tight categories and
+  categories of loose arrows whose inverse functors strictly preserve
+  {name}`TauCeti.PseudoDoubleCategory.src` and {name}`TauCeti.PseudoDoubleCategory.tgt` and whose
+  units agree over {name}`TauCeti.PseudoDoubleCategory.src` and
+  {name}`TauCeti.PseudoDoubleCategory.tgt`.
+* {forward}`TauCeti.DblCat.CompatibleEquivalences.pseudoInverse` and
+  {forward}`TauCeti.DblCat.CompatibleEquivalences.toEquivalence`: constructing a pseudo double
+  inverse and a {name}`CategoryTheory.Bicategory.Equivalence` from $`D` to $`E` from
+  {forward}`TauCeti.DblCat.CompatibleEquivalences` data for $`F`.
+* {forward}`TauCeti.DblCat.compatibleEquivalencesEquiv` and
+  {forward}`TauCeti.DblCat.exists_equivalence_hom_eq_iff_nonempty_compatibleEquivalences`:
+  round-trip equivalence between the type of
+  {name}`CategoryTheory.Bicategory.Equivalence`s $`e` from $`D` to $`E` with
+  $`e.\mathrm{hom} = F` and {forward}`TauCeti.DblCat.CompatibleEquivalences` for $`F`, and
+  characterization of equivalences in {name}`TauCeti.DblCat`.
 
 ## References
 

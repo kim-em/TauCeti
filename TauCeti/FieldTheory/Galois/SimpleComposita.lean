@@ -19,44 +19,47 @@ set_option doc.verso true
 /-!
 # Composita of Galois extensions with simple Galois groups
 
-Let `K i`, for `i` in a finite index type, be Galois subextensions of `Ω / k`, each equal to `k`
-or with simple Galois group. The Galois group of their compositum `⨆ i, K i` embeds into
-`∏ i, Gal(K i / k)` by restriction, but the embedding need not be onto, since two of the `K i`
-may coincide. This file shows that some subfamily `K j`, `j ∈ J`, already generates the
-compositum and that restriction identifies `Gal((⨆ i, K i) / k)` with `∏ j ∈ J, Gal(K j / k)`.
-When every nontrivial `K i` has Galois group isomorphic to one simple group `Δ`, the Galois group
-of the compositum is therefore `Δ ^ J`, and, for finite Galois members, the composita of two
-disjoint parts of the subfamily are linearly disjoint over `k`.
+Let $`K_i`, for $`i` in a finite index type, be Galois subextensions of $`\Omega / k`, each equal
+to $`k` or with simple Galois group. The Galois group of their compositum $`\bigvee_i K_i` embeds
+into $`\prod_i \operatorname{Gal}(K_i / k)` by restriction, but the embedding need not be onto,
+since two of the $`K_i` may coincide. This file shows that some subfamily $`K_j`, $`j \in J`,
+already generates the compositum and that restriction identifies
+$`\operatorname{Gal}((\bigvee_i K_i) / k)` with $`\prod_{j \in J} \operatorname{Gal}(K_j / k)`.
+When every nontrivial $`K_i` has Galois group isomorphic to one simple group $`\Delta`, the Galois
+group of the compositum is therefore $`\Delta^J`, and, for finite Galois members, the composita of
+two disjoint parts of the subfamily are linearly disjoint over $`k`.
 
-This is the field-theoretic form of `MonoidHom.exists_set_iInf_ker_eq_and_surjective_pi`. It is
-used in the proof of Qian's Lemma 2.6(2), with `Δ = PSL₂(𝔽_l)`.
+This is the field-theoretic form of {name}`MonoidHom.exists_set_iInf_ker_eq_and_surjective_pi`.
+It is used in the proof of Qian's Lemma 2.6(2), with $`\Delta = \mathrm{PSL}_2(\mathbb{F}_l)`.
 
 ## Main definitions
 
-* `IntermediateField.restrictNormalHomISupPi`: restriction
-  `Gal((⨆ i, K i) / k) →* ∏ i, Gal(K i / k)` from the compositum of a family of normal
-  subextensions to its members.
-* `IntermediateField.restrictNormalHomBiSupPi`: its components indexed by a set `J`, that is,
-  restriction `Gal((⨆ i, K i) / k) →* ∏ j ∈ J, Gal(K j / k)`.
+* {forward}`IntermediateField.restrictNormalHomISupPi`: restriction
+  $`\operatorname{Gal}((\bigvee_i K_i) / k) \to^* \prod_i \operatorname{Gal}(K_i / k)` from the
+  compositum of a family of normal subextensions to its members.
+* {forward}`IntermediateField.restrictNormalHomBiSupPi`: its components indexed by a set $`J`,
+  that is, restriction
+  $`\operatorname{Gal}((\bigvee_i K_i) / k) \to^* \prod_{j \in J} \operatorname{Gal}(K_j / k)`.
 
 ## Main results
 
-* `IntermediateField.ker_restrictNormalHomBiSupPi`: the kernel of restriction to the members
-  `K j`, `j ∈ J`, is the intersection of the kernels of the restrictions to each `K j`.
-* `IntermediateField.restrictNormalHomISupPi_injective`: an automorphism of the compositum is
-  determined by its restrictions to the members.
-* `IntermediateField.biSup_eq_iSup_of_injective`: Galois members `K j`, `j ∈ J`, whose
-  restrictions already determine automorphisms of the compositum generate it.
-* `IntermediateField.exists_biSup_eq_iSup_and_bijective_restrictNormalHomBiSupPi`: for Galois
-  members that are trivial or have simple Galois group, some subfamily of nontrivial members
-  generates the compositum, and restriction to it is bijective.
-* `IntermediateField.linearDisjoint_biSup_of_surjective`: for finite Galois members, over a
-  subfamily onto whose Galois groups restriction is surjective, the composita of disjoint parts
-  are linearly disjoint.
-* `IntermediateField.exists_biSup_eq_iSup_and_nonempty_mulEquiv_and_linearDisjoint`: when every
-  nontrivial member is finite Galois with Galois group isomorphic to a simple group `Δ`, for such
-  a subfamily `J` restriction is bijective, the Galois group of the compositum is `Δ ^ J`, and the
-  composita of disjoint parts of `J` are linearly disjoint.
+* {forward}`IntermediateField.ker_restrictNormalHomBiSupPi`: the kernel of restriction to the
+  members $`K_j`, $`j \in J`, is the intersection of the kernels of the restrictions to each
+  $`K_j`.
+* {forward}`IntermediateField.restrictNormalHomISupPi_injective`: an automorphism of the
+  compositum is determined by its restrictions to the members.
+* {forward}`IntermediateField.biSup_eq_iSup_of_injective`: Galois members $`K_j`, $`j \in J`,
+  whose restrictions already determine automorphisms of the compositum generate it.
+* {forward}`IntermediateField.exists_biSup_eq_iSup_and_bijective_restrictNormalHomBiSupPi`:
+  for Galois members that are trivial or have simple Galois group, some subfamily of nontrivial
+  members generates the compositum, and restriction to it is bijective.
+* {forward}`IntermediateField.linearDisjoint_biSup_of_surjective`: for finite Galois members,
+  over a subfamily onto whose Galois groups restriction is surjective, the composita of disjoint
+  parts are linearly disjoint.
+* {forward}`IntermediateField.exists_biSup_eq_iSup_and_nonempty_mulEquiv_and_linearDisjoint`:
+  when every nontrivial member is finite Galois with Galois group isomorphic to a simple group
+  $`\Delta`, for such a subfamily $`J` restriction is bijective, the Galois group of the
+  compositum is $`\Delta^J`, and the composita of disjoint parts of $`J` are linearly disjoint.
 
 ## References
 

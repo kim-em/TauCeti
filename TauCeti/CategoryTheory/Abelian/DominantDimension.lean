@@ -20,67 +20,75 @@ set_option doc.verso true
 /-!
 # Dominant dimension
 
-An object `X` of an abelian category has a _projective-injective coresolution with `n` terms_ when
-there is an exact sequence `0 → X → I⁰ → ⋯ → Iⁿ⁻¹`, exact at `X` and at `I⁰, …, Iⁿ⁻²`, whose terms
-are projective and injective (`CategoryTheory.HasProjectiveInjectiveCoresolution`). It is defined
-as being an `n`-th syzygy relative to the projective-injective objects
-(`CategoryTheory.ObjectProperty.IsSyzygy`), which in an abelian category is the same
-(`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`). The *dominant dimension*
-`dom.dim X ∈ ℕ∞` is the supremum of such `n` (`CategoryTheory.dominantDimension`). For `n = 0` the
-condition always holds, so `dom.dim X ≥ 0`, and `dom.dim X = ⊤` when `X` is itself projective and
-injective, through `0 → X → X → 0 → 0 → ⋯`.
+An object $`X` of an abelian category has a _projective-injective coresolution with $`n` terms_
+when there is an exact sequence $`0 \to X \to I^0 \to \cdots \to I^{n-1}`, exact at $`X` and at
+$`I^0, \ldots, I^{n-2}`, whose terms are projective and injective
+({forward}`CategoryTheory.HasProjectiveInjectiveCoresolution`). It is defined as being an
+$`n`-th syzygy relative to the projective-injective objects
+({name}`CategoryTheory.ObjectProperty.IsSyzygy`), which in an abelian category is the same
+({forward}`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`). The *dominant dimension*
+$`\operatorname{dom.dim} X \in \mathbb{N}_\infty` is the supremum of such $`n`
+({forward}`CategoryTheory.dominantDimension`). For $`n = 0` the condition always holds, so
+$`\operatorname{dom.dim} X \geq 0`, and $`\operatorname{dom.dim} X = \top` when $`X` is itself
+projective and injective, through $`0 \to X \to X \to 0 \to 0 \to \cdots`.
 
 For the module category of an Artin algebra this is the dominant dimension of \[ARS, §VI.5\]: it is
-read off the minimal injective coresolution, whose first `n` terms are projective exactly when
-`n ≤ dom.dim X`
-(`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.natCast_le_dominantDimension_iff`).
+read off the minimal injective coresolution, whose first $`n` terms are projective exactly when
+$`n \leq \operatorname{dom.dim} X`
+({forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.natCast_le_dominantDimension_iff`).
 For modules over other rings it is a different number from the established one, which asks the
 terms of the minimal injective coresolution to be flat rather than projective (Hoshino; Xi calls
 this the _flat-dominant dimension_). The flat version is not defined here.
 
 Since projective-injective coresolutions are closed under extensions and retracts
-(`CategoryTheory.HasProjectiveInjectiveCoresolution.of_shortExact`,
-`CategoryTheory.HasProjectiveInjectiveCoresolution.of_retract`), the dominant dimension of an
-extension is at least the minimum of those of its ends, that of a retract is at least that of the
-whole object, and that of a finite biproduct is the minimum, in every abelian category. Along a
-short exact sequence `0 → X → I → Z → 0` with `I` projective-injective, `dom.dim Z ≥ n` implies
-`dom.dim X ≥ n + 1` (`CategoryTheory.ShortComplex.ShortExact.natCast_add_one_le_dominantDimension`).
+({forward}`CategoryTheory.HasProjectiveInjectiveCoresolution.of_shortExact`,
+{forward}`CategoryTheory.HasProjectiveInjectiveCoresolution.of_retract`), the dominant dimension
+of an extension is at least the minimum of those of its ends, that of a retract is at least that
+of the whole object, and that of a finite biproduct is the minimum, in every abelian category.
+Along a short exact sequence $`0 \to X \to I \to Z \to 0` with $`I` projective-injective,
+$`\operatorname{dom.dim} Z \geq n` implies $`\operatorname{dom.dim} X \geq n + 1`
+({forward}`CategoryTheory.ShortComplex.ShortExact.natCast_add_one_le_dominantDimension`).
 
-The definitions, the description of `n ≤ dom.dim X`, the value `⊤` for projective-injective and
-zero objects, invariance under isomorphisms and the behaviour under exact functors need only zero
-morphisms (and a zero object for the value `⊤`); the other results are stated for abelian
-categories.
+The definitions, the description of $`n \leq \operatorname{dom.dim} X`, the value $`\top` for
+projective-injective and zero objects, invariance under isomorphisms and the behaviour under exact
+functors need only zero morphisms (and a zero object for the value $`\top`); the other results are
+stated for abelian categories.
 
 ## Main definitions
 
-* `CategoryTheory.HasProjectiveInjectiveCoresolution X n`: `X` has a projective-injective
-  coresolution with `n` terms.
-* `CategoryTheory.dominantDimension X`: the dominant dimension of `X`, in `ℕ∞`.
+* {forward}`CategoryTheory.HasProjectiveInjectiveCoresolution` of $`X` and $`n`: $`X` has a
+  projective-injective coresolution with $`n` terms.
+* {forward}`CategoryTheory.dominantDimension` of $`X`: the dominant dimension of $`X`, in
+  {lean}`ℕ∞`.
 
 ## Main results
 
-* `CategoryTheory.natCast_le_dominantDimension_iff`: `n ≤ dom.dim X` exactly when `X` has a
-  projective-injective coresolution with `n` terms.
-* `CategoryTheory.hasProjectiveInjectiveCoresolution_iff`: in an abelian category, the description
-  by coresolutions (`CategoryTheory.ComposableArrows.IsCoresolution`).
-* `CategoryTheory.two_le_dominantDimension_iff`: `dom.dim X ≥ 2` exactly when `X` has an injective
-  copresentation `0 → X → I⁰ → I¹` by projective-injective objects.
-* `CategoryTheory.dominantDimension_eq_top`: a projective and injective object has dominant
-  dimension `⊤`.
-* `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.natCast_le_dominantDimension_iff`:
-  `n ≤ dom.dim X` exactly when the first `n` terms of a minimal injective coresolution are
-  projective.
-* `CategoryTheory.Retract.dominantDimension_le`: the dominant dimension of a retract is at least
-  that of the whole object.
-* `CategoryTheory.dominantDimension_le_natCast_iff`, `CategoryTheory.one_le_dominantDimension_iff`
-  and `CategoryTheory.dominantDimension_eq_zero_iff`: upper bounds, and the cases `dom.dim X ≥ 1`
-  and `dom.dim X = 0`.
-* `CategoryTheory.ShortComplex.ShortExact.min_dominantDimension_le`: the dominant dimension of an
-  extension is at least the minimum of those of its ends.
-* `CategoryTheory.dominantDimension_biprod` and `CategoryTheory.dominantDimension_biproduct`: the
-  dominant dimension of a finite biproduct is the minimum of those of its summands.
-* `CategoryTheory.Functor.dominantDimension_le_obj` and
-  `CategoryTheory.Functor.dominantDimension_obj`: exact functors preserving projective and
+* {forward}`CategoryTheory.natCast_le_dominantDimension_iff`: $`n \leq \operatorname{dom.dim} X`
+  exactly when $`X` has a projective-injective coresolution with $`n` terms.
+* {forward}`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`: in an abelian category, the
+  description by coresolutions ({name}`CategoryTheory.ComposableArrows.IsCoresolution`).
+* {forward}`CategoryTheory.two_le_dominantDimension_iff`: $`\operatorname{dom.dim} X \geq 2`
+  exactly when $`X` has an injective copresentation $`0 \to X \to I^0 \to I^1` by
+  projective-injective objects.
+* {forward}`CategoryTheory.dominantDimension_eq_top`: a projective and injective object has
+  dominant dimension $`\top`.
+* {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.natCast_le_dominantDimension_iff`
+  states that $`n \leq \operatorname{dom.dim} X` exactly when the first $`n` terms of a minimal
+  injective coresolution are projective.
+* {forward}`CategoryTheory.Retract.dominantDimension_le`: the dominant dimension of a retract is at
+  least that of the whole object.
+* {forward}`CategoryTheory.dominantDimension_le_natCast_iff`,
+  {forward}`CategoryTheory.one_le_dominantDimension_iff` and
+  {forward}`CategoryTheory.dominantDimension_eq_zero_iff`: upper bounds, and the cases
+  $`\operatorname{dom.dim} X \geq 1` and $`\operatorname{dom.dim} X = 0`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.min_dominantDimension_le`: the dominant
+  dimension of an extension is at least the minimum of those of its ends.
+* {forward}`CategoryTheory.dominantDimension_biprod` and
+  {forward}`CategoryTheory.dominantDimension_biproduct`: the dominant dimension of a finite
+  biproduct is the minimum of those of its summands.
+* {forward}`CategoryTheory.Functor.dominantDimension_le_obj` and
+  {forward}`CategoryTheory.Functor.dominantDimension_obj`: exact functors preserving projective
+  and injective objects do not lower the dominant dimension, and equivalences preserve it.
   injective objects do not lower the dominant dimension, and equivalences preserve it.
 
 ## References

@@ -27,9 +27,9 @@ $`\operatorname{Ham}(M, \sigma)` ({name}`TauCeti.endpointFlux_surjective`,
 $`G_{\sigma}` carries the subspace topology of the $`C^{\infty}` topology on the diffeomorphisms of
 $`M` ({name}`Diffeomorph.weakWhitneyTopology`, selected by
 {lit}`open scoped TauCeti.DiffeomorphWeakWhitney`), the finite-dimensional space
-$`H^1_{\mathrm{dR}}(M)` its canonical topology, that of any Hausdorff topological vector space structure, and
-$`H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}` the quotient topology. No assumption is made on
-$`\Gamma_{\sigma}`, which need not be discrete, and the quotient need not be Hausdorff.
+$`H^1_{\mathrm{dR}}(M)` its canonical topology, that of any Hausdorff topological vector space
+structure, and $`H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}` the quotient topology. No assumption
+is made on $`\Gamma_{\sigma}`, which need not be discrete, and the quotient need not be Hausdorff.
 
 *The endpoint flux is open* ({forward}`TauCeti.isOpenMap_endpointFlux`). Choose complete symplectic
 vector fields $`Y_1, \ldots, Y_b` whose classes $`[\iota_{Y i} \sigma]` form a basis of

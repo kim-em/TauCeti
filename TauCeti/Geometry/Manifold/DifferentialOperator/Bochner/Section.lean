@@ -22,95 +22,102 @@ set_option doc.verso true
 /-!
 # The Bochner connection of an operator on the sections of a vector bundle
 
-Let `V` be a smooth real vector bundle of finite rank over a Riemannian manifold `M`, let `c ≠ 0`
-and let `P : Γ(V) → Γ(V)` be an operator on the smooth sections. A smooth connection `∇` on `V` is
-a *Bochner connection* of `P` with constant `c` when
+Let $`V` be a smooth real vector bundle of finite rank over a Riemannian manifold $`M`, let
+$`c \neq 0` and let $`P : \Gamma(V) \to \Gamma(V)` be an operator on the smooth sections. A smooth
+connection $`\nabla` on $`V` is a *Bochner connection* of $`P` with constant $`c` when
 
-`P = c ∇*∇ + E`
+$$`P = c \nabla^*\nabla + E`
 
-for an operator `E` of order zero, in Grothendieck's sense (`TauCeti.differentialOperators`), that
-is a bundle endomorphism; here `∇*∇` is the rough Laplacian of `∇`
-(`CovariantDerivative.smoothRoughLaplacian`), built with the Levi-Civita connection on the tangent
-bundle. Such a `P` is of Laplace type with constant `c` when `c > 0`. This file proves that every
-operator of Laplace type has a Bochner connection (Gilkey, Lemma 2.1), that the Bochner connection
-is unique, and that it is compatible with the fibre metric, with a fibrewise self-adjoint remainder
-`E`, when `P` is formally self-adjoint for the Riemannian volume.
+for an operator $`E` of order zero, in Grothendieck's sense ({name}`TauCeti.differentialOperators`),
+that is a bundle endomorphism; here $`\nabla^*\nabla` is the rough Laplacian of $`\nabla`
+({name}`CovariantDerivative.smoothRoughLaplacian`), built with the Levi-Civita connection on the
+tangent bundle. Such a $`P` is of Laplace type with constant $`c` when $`c > 0`. This file proves
+that every operator of Laplace type has a Bochner connection (Gilkey, Lemma 2.1), that the Bochner
+connection is unique, and that it is compatible with the fibre metric, with a fibrewise
+self-adjoint remainder $`E`, when $`P` is formally self-adjoint for the Riemannian volume.
 
 ## Uniqueness
 
-The commutator of the rough Laplacian with multiplication by a smooth function `f` is
-`[∇*∇, f] σ = -2 ∇_{grad f} σ - (Δ f) σ`
-(`CovariantDerivative.smulCommutator_smoothRoughLaplacian_apply`). An operator of order zero
-commutes with multiplication, so if `∇*∇ - ∇'*∇'` has order zero then `∇_{grad f} = ∇'_{grad f}`
-on smooth sections for every `f`. Every tangent vector is a gradient, so the difference
-`∇ - ∇'` (`CovariantDerivative.difference`) vanishes. Conversely connections with the same values on
+The commutator of the rough Laplacian with multiplication by a smooth function $`f` is
+$`[\nabla^*\nabla, f] \sigma = -2 \nabla_{\operatorname{grad} f} \sigma - (\Delta f) \sigma`
+({name}`CovariantDerivative.smulCommutator_smoothRoughLaplacian_apply`). An operator of order zero
+commutes with multiplication, so if $`\nabla^*\nabla - \nabla'^*\nabla'` has order zero then
+$`\nabla_{\operatorname{grad} f} = \nabla'_{\operatorname{grad} f}` on smooth sections for every
+$`f`. Every tangent vector is a gradient, so the difference $`\nabla - \nabla'`
+({name}`CovariantDerivative.difference`) vanishes. Conversely connections with the same values on
 smooth sections have the same rough Laplacian.
 
 ## Existence
 
-Let `∇` be any smooth connection. If `P` is of Laplace type, then `Q = P - c ∇*∇` has order at most
-one, since `P` and `c ∇*∇` have the same principal symbol `ξ ↦ -(c ‖ξ‖²) Id`. The commutator of `Q`
-with multiplication by `f` is then the operator of order zero `σ(Q)(df)`, where `σ(Q)` is the
-principal symbol. By the commutator formula above, replacing `∇` by `∇ + A` changes `[c ∇*∇, f]` by
-`-2 c A(·, grad f)`, so the endomorphism-valued one-form
+Let $`\nabla` be any smooth connection. If $`P` is of Laplace type, then
+$`Q = P - c \nabla^*\nabla` has order at most one, since $`P` and $`c \nabla^*\nabla` have the same
+principal symbol $`\xi \mapsto -(c \|\xi\|^2) \operatorname{Id}`. The commutator of $`Q` with
+multiplication by $`f` is then the operator of order zero $`\sigma(Q)(df)`, where $`\sigma(Q)` is
+the principal symbol. By the commutator formula above, replacing $`\nabla` by $`\nabla + A` changes
+$`[c \nabla^*\nabla, f]` by $`-2 c A(\cdot, \operatorname{grad} f)`, so the endomorphism-valued
+one-form
 
-`A(u, w) = -(2 c)⁻¹ σ(Q)(⟪w, ·⟫) u`
+$$`A(u, w) = -(2 c)^{-1} \sigma(Q)(\langle w, \cdot \rangle) u`
 
-makes every commutator of `P - c (∇ + A)*(∇ + A)` with multiplication vanish. It is smooth since,
-near each point, the gradients of finitely many functions form a frame of the tangent bundle, on
-which `A` is given by commutators of `Q`.
+makes every commutator of $`P - c (\nabla + A)^*(\nabla + A)` with multiplication vanish. It is
+smooth since, near each point, the gradients of finitely many functions form a frame of the tangent
+bundle, on which $`A` is given by commutators of $`Q`.
 
 ## Metric compatibility
 
-Suppose that `P` is its own formal adjoint for the Riemannian volume (`LinearMap.IsFormalAdjoint`).
-Correcting `∇` by half its metric defect gives a metric connection `∇⁰ = ∇ + C`
-(`CovariantDerivative.metricCorrected`), and the metric defect of `∇` is the symmetric part
-`⟪C(u, w), v⟫ + ⟪u, C(v, w)⟫` of the correction `C` (`CovariantDerivative.metricCorrection`). For a
-smooth function `f` with gradient `X`, the commutator `T = [P, f] = c (-2 ∇_X - Δ f)` is formally
+Suppose that $`P` is its own formal adjoint for the Riemannian volume
+({name}`LinearMap.IsFormalAdjoint`). Correcting $`\nabla` by half its metric defect gives a metric
+connection $`\nabla^0 = \nabla + C` ({name}`CovariantDerivative.metricCorrected`), and the metric
+defect of $`\nabla` is the symmetric part $`\langle C(u, w), v \rangle + \langle u, C(v, w) \rangle`
+of the correction $`C` ({name}`CovariantDerivative.metricCorrection`). For a smooth function $`f`
+with gradient $`X`, the commutator $`T = [P, f] = c (-2 \nabla_X - \Delta f)` is formally
 skew-adjoint, and the operator of order zero
 
-`B = ∇⁰_X + (2 c)⁻¹ T + ½ Δ f`,   `B σ = C(σ, X)`,
+$$`B = \nabla^0_X + (2 c)^{-1} T + \tfrac12 \Delta f, \qquad B \sigma = C(\sigma, X),`
 
-has formal adjoint `(-∇⁰_X - div X) - (2 c)⁻¹ T + ½ Δ f = -B`, using
-`(∇⁰_X)* = -∇⁰_X - div X` for the metric connection `∇⁰`
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField`) and `div X = Δ f`.
-Formal adjoints of operators of order zero are pointwise adjoints, so `C(·, X)` is skew-adjoint at
-every point, and the metric defect of `∇` vanishes. The remainder `E` is then the difference of
-the formally self-adjoint operators `P` and `c ∇*∇`, hence fibrewise self-adjoint.
+has formal adjoint $`(-\nabla^0_X - \operatorname{div} X) - (2 c)^{-1} T + \tfrac12 \Delta f = -B`,
+using $`(\nabla^0_X)^* = -\nabla^0_X - \operatorname{div} X` for the metric connection $`\nabla^0`
+({name}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField`) and
+$`\operatorname{div} X = \Delta f`. Formal adjoints of operators of order zero are pointwise
+adjoints, so $`C(\cdot, X)` is skew-adjoint at every point, and the metric defect of $`\nabla`
+vanishes. The remainder $`E` is then the difference of the formally self-adjoint operators $`P`
+and $`c \nabla^*\nabla`, hence fibrewise self-adjoint.
 
-The canonical density matters: on the circle, `-∂ₓ² - cos x ∂ₓ` is formally self-adjoint for the
-density `e^(sin x) dx`, but its Bochner connection `d + ½ cos x dx` is not metric.
+The canonical density matters: on the circle, $`-\partial_x^2 - \cos x \, \partial_x` is formally
+self-adjoint for the density $`e^{\sin x} \, dx`, but its Bochner connection
+$`d + \tfrac12 \cos x \, dx` is not metric.
 
 ## Main definitions
 
-* `CovariantDerivative.bochnerConnection`: the Bochner connection `∇ + A` of an operator `P` for
-  which `P - c ∇*∇` has order at most one; `CovariantDerivative.bochnerConnection_apply` gives its
-  value.
+* {forward}`CovariantDerivative.bochnerConnection`: the Bochner connection $`\nabla + A` of an
+  operator $`P` for which $`P - c \nabla^*\nabla` has order at most one;
+  {forward}`CovariantDerivative.bochnerConnection_apply` gives its value.
 
 ## Main results
 
-* `CovariantDerivative.smoothRoughLaplacian_sub_mem_differentialOperators_zero_iff`: two smooth
-  connections have rough Laplacians differing by an operator of order zero exactly when their
-  difference vanishes.
-* `CovariantDerivative.difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem`: *uniqueness of
-  the Bochner connection*.
-* `CovariantDerivative.sub_smul_smoothRoughLaplacian_bochnerConnection_mem`: *existence of the
-  Bochner connection*: for the Bochner connection `∇'`, `P - c ∇'*∇'` has order zero. Any other
-  such connection agrees with it (`CovariantDerivative.difference_bochnerConnection_eq_zero`), and
-  `CovariantDerivative.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero` is the
-  existential form.
-* `TauCeti.IsSectionLaplaceType.sub_smul_smoothRoughLaplacian_mem_differentialOperators_one`: an
-  operator of Laplace type differs from `c ∇*∇` by an operator of order at most one.
+* {forward}`CovariantDerivative.smoothRoughLaplacian_sub_mem_differentialOperators_zero_iff`: two
+  smooth connections have rough Laplacians differing by an operator of order zero exactly when
+  their difference vanishes.
+* {forward}`CovariantDerivative.difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem`:
+  *uniqueness of the Bochner connection*.
+* {forward}`CovariantDerivative.sub_smul_smoothRoughLaplacian_bochnerConnection_mem`: *existence
+  of the Bochner connection*: for the Bochner connection $`\nabla'`, $`P - c \nabla'^*\nabla'` has
+  order zero. Any other such connection agrees with it
+  ({forward}`CovariantDerivative.difference_bochnerConnection_eq_zero`), and
+  {forward}`CovariantDerivative.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero`
+  is the existential form.
+* {forward}`TauCeti.IsSectionLaplaceType.sub_smul_smoothRoughLaplacian_mem_differentialOperators_one`:
+  an operator of Laplace type differs from $`c \nabla^*\nabla` by an operator of order at most one.
 * Every operator of Laplace type has a Bochner connection:
-  `TauCeti.IsSectionLaplaceType.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero`.
-* `LinearMap.IsFormalAdjoint.isMetricCompatible_of_sub_smul_smoothRoughLaplacian_mem`,
-  `LinearMap.IsFormalAdjoint.isMetricCompatible_bochnerConnection`: the Bochner connection of a
-  formally self-adjoint operator is metric.
-* `LinearMap.IsFormalAdjoint.inner_sub_smul_smoothRoughLaplacian_apply`: its zeroth-order remainder
-  is fibrewise self-adjoint.
-* `CovariantDerivative.isFormalAdjoint_smul_smoothRoughLaplacian_add_iff`: conversely, for `c ≠ 0`
-  and `P` of order zero, `c ∇*∇ + P` is formally self-adjoint for the Riemannian volume if and only
-  if `∇` is metric and `P` is fibrewise self-adjoint.
+  {forward}`TauCeti.IsSectionLaplaceType.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero`
+* {forward}`LinearMap.IsFormalAdjoint.isMetricCompatible_of_sub_smul_smoothRoughLaplacian_mem`,
+  {forward}`LinearMap.IsFormalAdjoint.isMetricCompatible_bochnerConnection`: the Bochner connection
+  of a formally self-adjoint operator is metric.
+* {forward}`LinearMap.IsFormalAdjoint.inner_sub_smul_smoothRoughLaplacian_apply`: its zeroth-order
+  remainder is fibrewise self-adjoint.
+* {forward}`CovariantDerivative.isFormalAdjoint_smul_smoothRoughLaplacian_add_iff`: conversely, for
+  $`c \neq 0` and $`P` of order zero, $`c \nabla^*\nabla + P` is formally self-adjoint for the
+  Riemannian volume if and only if $`\nabla` is metric and $`P` is fibrewise self-adjoint.
 
 ## References
 

@@ -22,10 +22,10 @@ preserve $`\sigma`. The flux $`\operatorname{Flux}(\varphi) \in H^1_{dR}(M)` of 
 ({name}`TauCeti.Diffeotopy.flux`) depends on the whole path $`\varphi_t` and not only on its
 endpoint. This file measures that dependence and removes it.
 
-The *flux group* $`\Gamma_{\sigma} \subseteq H^1_{dR}(M)` (`TauCeti.fluxGroup σ`) is the set of
-fluxes of $`\sigma`-preserving loops, the diffeotopies preserving $`\sigma` at every time whose
-final diffeomorphism is the identity. It is an additive subgroup because the flux is additive on
-pointwise composites and changes sign under pointwise inversion
+The *flux group* $`\Gamma_{\sigma} \subseteq H^1_{dR}(M)` ({forward}`TauCeti.fluxGroup` of
+$`\sigma`) is the set of fluxes of $`\sigma`-preserving loops, the diffeotopies preserving
+$`\sigma` at every time whose final diffeomorphism is the identity. It is an additive subgroup
+because the flux is additive on pointwise composites and changes sign under pointwise inversion
 ({name}`TauCeti.Diffeotopy.flux_trans`, {name}`TauCeti.Diffeotopy.flux_symm`). Two
 $`\sigma`-preserving diffeotopies $`\varphi_t` and $`\psi_t` with the same endpoint differ by the
 loop $`\varphi_t \circ \psi_t^{-1}`, so their fluxes differ by an element of $`\Gamma_{\sigma}`
@@ -59,10 +59,10 @@ reference to a topology on the diffeomorphism group.
 
 ## Main definitions
 
-* `TauCeti.fluxGroup σ`: the fluxes of $`\sigma`-preserving loops, an additive subgroup of
-  $`H^1_{dR}(M)`.
-* `TauCeti.endpointFlux σ`: the homomorphism $`G_{\sigma} \to H^1_{dR}(M) / \Gamma_{\sigma}` induced
-  by the flux.
+* {forward}`TauCeti.fluxGroup` of $`\sigma`: the fluxes of $`\sigma`-preserving loops, an
+  additive subgroup of $`H^1_{dR}(M)`.
+* {forward}`TauCeti.endpointFlux` of $`\sigma`: the homomorphism
+  $`G_{\sigma} \to H^1_{dR}(M) / \Gamma_{\sigma}` induced by the flux.
 
 ## Main results
 

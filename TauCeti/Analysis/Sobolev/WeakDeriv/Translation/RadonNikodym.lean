@@ -29,67 +29,72 @@ set_option doc.verso true
 /-!
 # Bounded difference quotients and the Radon–Nikodým property
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, let `X` be a
-real Banach space with the Radon–Nikodým property, and let `1 < p ≤ ∞`. If the difference
-quotients of a locally integrable `f : E → X` in a direction `v` satisfy
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, let
+$`X` be a real Banach space with the Radon–Nikodým property, and let $`1 < p \le \infty`. If the
+difference quotients of a locally integrable $`f : E \to X` in a direction $`v` satisfy
 
-`‖t⁻¹ • (f (· + t • v) - f)‖_p ≤ C`
+$$`\left\| t^{-1} \cdot \bigl(f(\cdot + t v) - f\bigr) \right\|_p \le C`
 
-for arbitrarily small `t ≠ 0`, then `f` has a weak derivative `g` in the direction `v` on the whole
-space, with `‖g‖_p ≤ C`. This is the converse of
-`TauCeti.HasWeakLineDerivOn.eLpNorm_inv_smul_comp_add_smul_sub_le`, which bounds difference
-quotients by the weak derivative in every Banach space. The converse fails at `p = 1`, already for
-scalar functions: the indicator of an interval has bounded `L¹` difference quotients, but its
-distributional derivative is a difference of two point masses.
+for arbitrarily small $`t \ne 0`, then $`f` has a weak derivative $`g` in the direction $`v` on
+the whole space, with $`\|g\|_p \le C`. This is the converse of
+{name}`TauCeti.HasWeakLineDerivOn.eLpNorm_inv_smul_comp_add_smul_sub_le`, which bounds difference
+quotients by the weak derivative in every Banach space. The converse fails at $`p = 1`, already
+for scalar functions: the indicator of an interval has bounded $`L^1` difference quotients, but
+its distributional derivative is a difference of two point masses.
 
-When `E` is nontrivial, this property characterizes the Radon–Nikodým property: `X` has it as soon
-as every compactly supported Lipschitz function `E → X` has a weak derivative, and such functions
-have bounded difference quotients in every `Lᵖ`. So `X` has the Radon–Nikodým property if and only
-if every `f ∈ Lᵖ(E; X)` with bounded difference quotients along a basis of `E` has a weak gradient
-in `Lᵖ`, for any one `1 < p ≤ ∞` and any one positive dimension.
+When $`E` is nontrivial, this property characterizes the Radon–Nikodým property: $`X` has it as
+soon as every compactly supported Lipschitz function $`E \to X` has a weak derivative, and such
+functions have bounded difference quotients in every $`L^p`. So $`X` has the Radon–Nikodým
+property if and only if every $`f \in L^p(E; X)` with bounded difference quotients along a basis
+of $`E` has a weak gradient in $`L^p`, for any one $`1 < p \le \infty` and any one positive
+dimension.
 
 ## Proof
 
-The distributional derivative `T φ = -∫ ∂_v φ • f` of `f` is the limit of the pairings of the test
-function `φ` with the difference quotients of `f`
-(`TauCeti.integral_smul_inv_smul_sub_tendsto_neg_integral_lineDeriv_smul`). Their norms are
-bounded by `∫ |φ| ‖δ_t f‖`, where `δ_t f` is the difference quotient with step `t`. The scalar
-functions `‖δ_t f‖` lie in the ball of radius `C` of `Lᵖ`, so, viewed as functionals on `L^q` for
-the conjugate exponent `q < ∞`, they have a weak-\* limit point along an ultrafilter by the
-Banach–Alaoglu theorem. The integral representation of `(L^q)⋆` turns this limit point into a
-function `h ∈ Lᵖ` with `‖h‖_p ≤ C`
-(`MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`), and then
-`‖T φ‖ ≤ ∫ |h| |φ|` for every test function `φ`.
+The distributional derivative $`T\varphi = -\int \partial_v \varphi \cdot f` of $`f` is the limit
+of the pairings of the test function $`\varphi` with the difference quotients of $`f`
+({name}`TauCeti.integral_smul_inv_smul_sub_tendsto_neg_integral_lineDeriv_smul`). Their norms are
+bounded by $`\int |\varphi| \, \|\delta_t f\|`, where $`\delta_t f` is the difference quotient
+with step $`t`. The scalar functions $`\|\delta_t f\|` lie in the ball of radius $`C` of $`L^p`,
+so, viewed as functionals on $`L^q` for the conjugate exponent $`q < \infty`, they have a weak-\*
+limit point along an ultrafilter by the Banach–Alaoglu theorem. The integral representation of
+$`(L^q)^\star` turns this limit point into a function $`h \in L^p` with $`\|h\|_p \le C`
+({name}`MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`), and then
+$`\|T\varphi\| \le \int |h| \, |\varphi|` for every test function $`\varphi`.
 
-The second step needs no exponent. If the distributional derivative of `f` is dominated by a
-nonnegative locally integrable `h` in this sense, then `T` extends from the test functions, which
-are dense in `L¹(h μ)`, to a contraction `L¹(h μ) → X`. The Radon–Nikodým property represents this
-operator by a density `k` with `‖k‖ ≤ 1`, and `g = h • k` is a weak derivative of `f` with
-`‖g‖ ≤ h` almost everywhere (`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_norm_integral_le`).
+The second step needs no exponent. If the distributional derivative of $`f` is dominated by a
+nonnegative locally integrable $`h` in this sense, then $`T` extends from the test functions,
+which are dense in $`L^1(h \mu)`, to a contraction $`L^1(h \mu) \to X`. The Radon–Nikodým
+property represents this operator by a density $`k` with $`\|k\| \le 1`, and $`g = h \cdot k` is
+a weak derivative of $`f` with $`\|g\| \le h` almost everywhere
+({forward}`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_norm_integral_le`).
 
-For the characterization, let `γ : ℝ → X` be Lipschitz and write `E ≃ ℝ × ker A` for a nonzero
-functional `A`. The function `(s, k) ↦ β k • η s • γ s`, with smooth bumps `β` and `η`, is
-compactly supported and Lipschitz. Averaging its weak derivative in the direction `(1, 0)`
-against a bump `χ` on `ker A` with `∫ χ β = 1`
-(`TauCeti.HasWeakLineDerivOn.integral_smul_prod_left`) gives a weak derivative of `η • γ` on the
-line, so `γ` is differentiable almost everywhere, and Lipschitz curves detect the Radon–Nikodým
-property (`TauCeti.hasRNP_of_forall_lipschitzWith_ae_differentiableAt`).
+For the characterization, let $`\gamma : \mathbb{R} \to X` be Lipschitz and write
+$`E \simeq \mathbb{R} \times \ker A` for a nonzero functional $`A`. The function
+$`(s, k) \mapsto \beta(k) \cdot \eta(s) \cdot \gamma(s)`, with smooth bumps $`\beta` and $`\eta`,
+is compactly supported and Lipschitz. Averaging its weak derivative in the direction $`(1, 0)`
+against a bump $`\chi` on $`\ker A` with $`\int \chi \beta = 1`
+({name}`TauCeti.HasWeakLineDerivOn.integral_smul_prod_left`) gives a weak derivative of
+$`\eta \cdot \gamma` on the line, so $`\gamma` is differentiable almost everywhere, and Lipschitz
+curves detect the Radon–Nikodým property
+({name}`TauCeti.hasRNP_of_forall_lipschitzWith_ae_differentiableAt`).
 
 ## Main declarations
 
-* `TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_norm_integral_le`: a distributional derivative
-  dominated by a locally integrable majorant is a weak derivative bounded by the majorant.
-* `TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_smul_sub_le`: bounded `Lᵖ`
-  difference quotients give an `Lᵖ` weak derivative, for `1 < p ≤ ∞`.
-* `TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_frequently_norm_translateLp_sub_le`: the same for
-  `f ∈ Lᵖ`, in terms of the translates `MeasureTheory.Measure.translateLp` and the steps
-  `1 / (n + 1)`.
-* `TauCeti.HasRNP.exists_hasWeakFDerivOn_of_frequently_eLpNorm_inv_smul_sub_le`: bounded `Lᵖ`
-  difference quotients along a basis give an `Lᵖ` weak gradient.
-* `TauCeti.hasRNP_of_forall_lipschitzWith_hasCompactSupport_exists_hasWeakFDerivOn`: if every
-  compactly supported Lipschitz function on a nontrivial `E` is weakly differentiable, then `X`
-  has the Radon–Nikodým property.
-* `Module.Basis.hasRNP_iff_forall_eLpNorm_inv_smul_sub_le_exists_hasWeakFDerivOn`: the
+* {forward}`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_norm_integral_le`: a distributional
+  derivative dominated by a locally integrable majorant is a weak derivative bounded by the
+  majorant.
+* {forward}`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_smul_sub_le`:
+  bounded $`L^p` difference quotients give an $`L^p` weak derivative, for $`1 < p \le \infty`.
+* {forward}`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_frequently_norm_translateLp_sub_le`: the
+  same for $`f \in L^p`, in terms of the translates {name}`MeasureTheory.Measure.translateLp` and
+  the steps $`1 / (n + 1)`.
+* {forward}`TauCeti.HasRNP.exists_hasWeakFDerivOn_of_frequently_eLpNorm_inv_smul_sub_le`: bounded
+  $`L^p` difference quotients along a basis give an $`L^p` weak gradient.
+* {forward}`TauCeti.hasRNP_of_forall_lipschitzWith_hasCompactSupport_exists_hasWeakFDerivOn`: if
+  every compactly supported Lipschitz function on a nontrivial $`E` is weakly differentiable, then
+  $`X` has the Radon–Nikodým property.
+* {forward}`Module.Basis.hasRNP_iff_forall_eLpNorm_inv_smul_sub_le_exists_hasWeakFDerivOn`: the
   difference-quotient characterization of the Radon–Nikodým property in each positive dimension.
 
 ## References

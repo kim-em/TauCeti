@@ -13,35 +13,47 @@ set_option doc.verso true
 /-!
 # Total Ext groups of corepresentable functors
 
-If `Y : C ⥤ Type w` is corepresented by `A : C` (`e : Y.CorepresentableBy A`), then the free
-abelian functor `ℤ[Y] = Y ⋙ AddCommGrpCat.free` is projective
-(`CategoryTheory.projective_free`), so its higher Ext groups vanish and `TotalExt (ℤ[Y], G)` is
-concentrated in degree zero. Composing with the additive Yoneda isomorphism
-`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv` identifies `G.obj A` with
-`TotalExt (ℤ[Y], G)`.
+If $`Y \colon C \to \mathrm{Type}_w` is corepresented by $`A \in C` (via
+$`e` of type {name}`CategoryTheory.Functor.CorepresentableBy`), then the free abelian functor
+$`\mathbb{Z}[Y] = Y \circ \mathrm{free}`, the composite of $`Y` with
+{name}`AddCommGrpCat.free`, is projective ({name}`CategoryTheory.projective_free`), so its
+higher Ext groups vanish and $`\operatorname{TotalExt}(\mathbb{Z}[Y], G)` (see
+{name}`CategoryTheory.Abelian.TotalExt`) is concentrated in degree zero. Composing with the
+additive Yoneda isomorphism
+{name}`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`
+identifies $`G(A)` with $`\operatorname{TotalExt}(\mathbb{Z}[Y], G)`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv`: the additive isomorphism
-  `G.obj A ≃+ TotalExt (Y ⋙ AddCommGrpCat.free) G`.
-* `CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_comp_mk₀`,
-  `CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_symm_comp_mk₀`: naturality in `G`.
-* `CategoryTheory.Functor.CorepresentableBy.mk₀_comp_totalExtAddEquiv`,
-  `CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_symm_mk₀_comp`: naturality along a
-  morphism `ψ : Y' ⟶ Y` of corepresentable functors.
-* `CategoryTheory.Functor.CorepresentableBy.totalExtComparison_totalExtAddEquiv`,
-  `CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_symm_totalExtComparison`:
-  compatibility with `CategoryTheory.Functor.totalExtComparison`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv`: the additive isomorphism
+  $`G(A) \simeq_{+} \operatorname{TotalExt}(\mathbb{Z}[Y], G)`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_comp_mk₀` and
+  {forward}`CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_symm_comp_mk₀`:
+  naturality in $`G`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.mk₀_comp_totalExtAddEquiv` and
+  {forward}`CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_symm_mk₀_comp`:
+  naturality along a morphism $`\psi \colon Y' \longrightarrow Y` of corepresentable functors.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.totalExtComparison_totalExtAddEquiv` and
+  {forward}`CategoryTheory.Functor.CorepresentableBy.totalExtAddEquiv_symm_totalExtComparison`:
+  compatibility with {name}`CategoryTheory.Functor.totalExtComparison`.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
-  `cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/Cohomology/Hodge/CupProduct.lean` (`New.Variety.TotalH.sectionEquiv`,
-  `New.Variety.TotalH.bijective_directSum_of_zero_reprBy`) and
-  `src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean`
-  (`New.Variety.TotalH.comp_homClass_sectionEquiv`). Adapted for arbitrary corepresentable
-  functors on an arbitrary category.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean (commit
+  [cf8d5798][grh-commit], Apache 2.0, Copyright 2026 Anthropic, PBC), files
+  [src/Lib/Cohomology/Hodge/CupProduct.lean][grh-CP]
+  ([New.Variety.TotalH.sectionEquiv][grh-CP-399],
+  [New.Variety.TotalH.bijective\_directSum\_of\_zero\_reprBy][grh-CP-391]) and
+  [src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean][grh-TLF]
+  ([New.Variety.TotalH.comp\_homClass\_sectionEquiv][grh-TLF-103]). Adapted for arbitrary
+  corepresentable functors on an arbitrary category.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/cf8d57980d503952316f62ee86a46790e7d60e8c
+[grh-CP]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean
+[grh-CP-399]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean#L399
+[grh-CP-391]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/CupProduct.lean#L391
+[grh-TLF]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean
+[grh-TLF-103]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean#L103
 -/
 
 public section

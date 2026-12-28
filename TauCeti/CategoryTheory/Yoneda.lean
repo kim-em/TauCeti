@@ -18,96 +18,107 @@ set_option doc.verso true
 
 ## Isomorphism criteria through descriptions of morphisms out of an object
 
-Let `f : A' ⟶ A` be a morphism. Suppose that for every object `F` the morphisms `A ⟶ F` are
-described as the elements of some type `X F` satisfying a property `P F`, the morphisms `A' ⟶ F`
-as the elements of `X' F` satisfying `P' F`, and that under these descriptions precomposition with
-`f` is a map `r F : X F → X' F`. By the Yoneda lemma, `f` is an isomorphism if and only if every
-element of `X' F` satisfying `P' F` is the image under `r F` of a unique element of `X F`
-satisfying `P F`.
+Let $`f : A' \to A` be a morphism. Suppose that for every object $`F` the morphisms $`A \to F` are
+described as the elements of some type $`X(F)` satisfying a property $`P(F)`, the morphisms
+$`A' \to F` as the elements of $`X'(F)` satisfying $`P'(F)`, and that under these descriptions
+precomposition with $`f` is a map $`r(F) : X(F) \to X'(F)`. By the Yoneda lemma, $`f` is an
+isomorphism if and only if every element of $`X'(F)` satisfying $`P'(F)` is the image under
+$`r(F)` of a unique element of $`X(F)` satisfying $`P(F)`.
 
 A typical instance is a map of relative free sheaves, where morphisms out of the relative free
-sheaf of `i : U ⟶ V` are the sections over `V` that restrict to zero along `i`, and `r F` is a
-restriction map of sections.
+sheaf of $`i : U \to V` are the sections over $`V` that restrict to zero along $`i`, and $`r(F)` is
+a restriction map of sections.
 
 ## Representations of presheaves
 
-For representations `R : F.RepresentableBy Y` of presheaves `F : Cᵒᵖ ⥤ Type w`, this file records
-how classifying elements behave under transport of `R` along an isomorphism of presheaves, under
-the comparison isomorphism between two representing objects, and under postcomposition with a
-morphism between representing objects.
+For representations $`R` of presheaves $`F : C^{\mathrm{op}} \to \mathrm{Type}_w` by objects $`Y`
+({name}`CategoryTheory.Functor.RepresentableBy`), this file records how classifying elements
+behave under transport of $`R` along an isomorphism of presheaves, under the comparison
+isomorphism between two representing objects, and under postcomposition with a morphism between
+representing objects.
 
 The universe-lifted Yoneda presheaf is represented by its defining object. Its classifying
 equivalence sends a morphism to its universe lift.
 
 ## Corepresentations of functors to types
 
-For a functor `Y : C ⥤ Type w` corepresented by `A`, natural transformations from `Y` to any
-functor `G` are the elements of `G(A)`
-(`CategoryTheory.Functor.CorepresentableBy.natTransEquiv`). Mathlib states this only for the
-standard corepresentable functors `coyoneda.obj (op A)` and their universe lifts. In particular an
-endomorphism `g` of `A` induces the endomorphism of `Y` that precomposes with `g`
-(`CategoryTheory.Functor.CorepresentableBy.precompEndo`); its classifying morphism is `g`
-(`CategoryTheory.Functor.CorepresentableBy.homEquiv_symm_precompEndo_app_homEquiv_id`), and it
-sends `𝟙 A` to `𝟙 Y` and reverses composition
-(`CategoryTheory.Functor.CorepresentableBy.precompEndo_id` and
-`CategoryTheory.Functor.CorepresentableBy.precompEndo_comp`).
+For a functor $`Y : C \to \mathrm{Type}_w` corepresented by $`A`, natural transformations from $`Y`
+to any functor $`G` are the elements of $`G(A)`
+({forward}`CategoryTheory.Functor.CorepresentableBy.natTransEquiv`). Mathlib states this only for
+the standard corepresentable functors, the values of {name}`CategoryTheory.coyoneda` at
+$`A^{\mathrm{op}}`, and their universe lifts. In particular an endomorphism $`g` of $`A` induces
+the endomorphism of $`Y` that precomposes with $`g`
+({forward}`CategoryTheory.Functor.CorepresentableBy.precompEndo`); its classifying morphism is
+$`g`
+({forward}`CategoryTheory.Functor.CorepresentableBy.homEquiv_symm_precompEndo_app_homEquiv_id`),
+and it sends $`\mathbb{1}_A` to $`\mathbb{1}_Y` and reverses composition
+({forward}`CategoryTheory.Functor.CorepresentableBy.precompEndo_id` and
+{forward}`CategoryTheory.Functor.CorepresentableBy.precompEndo_comp`).
 The comparison isomorphism between two corepresenting objects classifies, under the first
 corepresentation, the universal element of the second.
 
-A corepresentation of `Y` by `A` is also a representation by `op A` of the presheaf
-`unopUnop C ⋙ Y` on `Cᵒᵖ` (`CategoryTheory.Functor.CorepresentableBy.unopUnop`), which brings the
-presheaf API, such as group objects built from representing presheaves, to corepresentable
-functors.
+A corepresentation of $`Y` by $`A` is also a representation by $`A^{\mathrm{op}}` of the presheaf
+$`\operatorname{unopUnop}(C) \ggg Y` on $`C^{\mathrm{op}}`
+({forward}`CategoryTheory.Functor.CorepresentableBy.unopUnop`), which brings the presheaf API,
+such as group objects built from representing presheaves, to corepresentable functors.
 
-A representable presheaf on `Cᵒᵖ`, read on `C` through `opOp C`, is corepresentable: the functor
-`opOp C ⋙ yoneda.obj (op X)` is corepresented by `X`
-(`CategoryTheory.Functor.CorepresentableBy.opOpCompYonedaObj`). This is how the functor of points
-of an affine scheme, a presheaf on the opposite of the category of commutative algebras, is
-corepresented by its algebra.
+A representable presheaf on $`C^{\mathrm{op}}`, read on $`C` through {name}`CategoryTheory.opOp`,
+is corepresentable: the functor
+$`\operatorname{opOp}(C) \ggg \operatorname{yoneda}(X^{\mathrm{op}})` is corepresented by $`X`
+({forward}`CategoryTheory.Functor.CorepresentableBy.opOpCompYonedaObj`). This is how the functor
+of points of an affine scheme, a presheaf on the opposite of the category of commutative algebras,
+is corepresented by its algebra.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.isIso_iff_existsUnique_of_homEquiv`: the isomorphism criterion.
-* `CategoryTheory.yonedaEquiv_symm_eq_yoneda_map`: a morphism `f`, viewed as a point of a
-  representable presheaf, corresponds under the Yoneda lemma to `yoneda.map f`.
-* `CategoryTheory.Functor.RepresentableBy.ofIso_homEquiv_apply`: transporting a representation
-  along an isomorphism `e` of presheaves applies `e` to its classifying elements.
-* `CategoryTheory.Functor.RepresentableBy.homEquiv_uniqueUpToIso_hom`: the isomorphism between two
-  representing objects classifies the universal element of the first.
-* `CategoryTheory.Functor.RepresentableBy.homEquiv_comp_uniqueUpToIso_inv`: postcomposition
-  with the inverse comparison identifies the two representations on every point.
-* `CategoryTheory.Functor.RepresentableBy.homEquiv_homEquiv_symm_comp_naturality`: postcomposition
-  with a morphism between representing objects, read through the two representations, commutes
-  with the maps of the presheaves.
-* `CategoryTheory.Functor.RepresentableBy.homOfNatTrans`: the morphism of representing objects
-  classified by a natural transformation, with its action on points and its functoriality.
-* `CategoryTheory.Functor.RepresentableBy.ofShrink`: transport a representation of a presheaf with
-  shrunken values back to the original presheaf, with computation rule
-  `CategoryTheory.Functor.RepresentableBy.ofShrink_homEquiv_apply`.
-* `CategoryTheory.Functor.RepresentableBy.uliftYoneda`: the representation of the universe-lifted
-  Yoneda presheaf.
-* `CategoryTheory.Functor.CorepresentableBy.natTransEquiv`: the Yoneda lemma for an arbitrary
-  corepresentation of a functor to types, and
-  `CategoryTheory.Functor.CorepresentableBy.precompEndo_app_apply`: the endomorphism attached to
-  `g : A ⟶ A` precomposes with `g`.
-* `CategoryTheory.Functor.CorepresentableBy.homEquiv_uniqueUpToIso_hom`: the isomorphism between
-  two corepresenting objects classifies the universal element of the second.
-* `CategoryTheory.Functor.CorepresentableBy.unopUnop`: a corepresentation as a representation on
-  the opposite category.
-* `CategoryTheory.Functor.CorepresentableBy.opOpCompYonedaObj`: the functor
-  `opOp C ⋙ yoneda.obj (op X)` is corepresented by `X`.
-* `CategoryTheory.Functor.CorepresentableBy.whiskerLeft`: restricting a functor corepresented by
-  `φ.obj A'` along a fully faithful functor `φ` gives a functor corepresented by `A'`.
-* `CategoryTheory.uliftCoyoneda_naturality_down`: a natural transformation `Y ⟶ Hom(R, -)` assigns
-  to the image of a point along `g` the morphism it assigns to the point, followed by `g`.
+* {forward}`TauCeti.CategoryTheory.isIso_iff_existsUnique_of_homEquiv`: the isomorphism criterion.
+* {forward}`CategoryTheory.yonedaEquiv_symm_eq_yoneda_map`: a morphism $`f`, viewed as a point of a
+  representable presheaf, corresponds under the Yoneda lemma to its image under
+  {name}`CategoryTheory.yoneda`.
+* {forward}`CategoryTheory.Functor.RepresentableBy.ofIso_homEquiv_apply`: transporting a
+  representation along an isomorphism $`e` of presheaves applies $`e` to its classifying elements.
+* {forward}`CategoryTheory.Functor.RepresentableBy.homEquiv_uniqueUpToIso_hom`: the isomorphism
+  between two representing objects classifies the universal element of the first.
+* {forward}`CategoryTheory.Functor.RepresentableBy.homEquiv_comp_uniqueUpToIso_inv`:
+  postcomposition with the inverse comparison identifies the two representations on every point.
+* {forward}`CategoryTheory.Functor.RepresentableBy.homEquiv_homEquiv_symm_comp_naturality`:
+  postcomposition with a morphism between representing objects, read through the two
+  representations, commutes with the maps of the presheaves.
+* {forward}`CategoryTheory.Functor.RepresentableBy.homOfNatTrans`: the morphism of representing
+  objects classified by a natural transformation, with its action on points and its functoriality.
+* {forward}`CategoryTheory.Functor.RepresentableBy.ofShrink`: transport a representation of a
+  presheaf with shrunken values back to the original presheaf, with computation rule
+  {forward}`CategoryTheory.Functor.RepresentableBy.ofShrink_homEquiv_apply`.
+* {forward}`CategoryTheory.Functor.RepresentableBy.uliftYoneda`: the representation of the
+  universe-lifted Yoneda presheaf.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.natTransEquiv`: the Yoneda lemma for an
+  arbitrary corepresentation of a functor to types, and
+  {forward}`CategoryTheory.Functor.CorepresentableBy.precompEndo_app_apply`: the endomorphism
+  attached to $`g : A \to A` precomposes with $`g`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.homEquiv_uniqueUpToIso_hom`: the isomorphism
+  between two corepresenting objects classifies the universal element of the second.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.unopUnop`: a corepresentation as a
+  representation on the opposite category.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.opOpCompYonedaObj`: the functor
+  $`\operatorname{opOp}(C) \ggg \operatorname{yoneda}(X^{\mathrm{op}})` is corepresented by $`X`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.whiskerLeft`: restricting a functor
+  corepresented by $`\varphi(A')` along a fully faithful functor $`\varphi` gives a functor
+  corepresented by $`A'`.
+* {forward}`CategoryTheory.uliftCoyoneda_naturality_down`: a natural transformation
+  $`Y \to \operatorname{Hom}(R, -)` assigns to the image of a point along $`g` the morphism it
+  assigns to the point, followed by $`g`.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/Basic.lean` (declaration `New.Variety.homReprEquiv`, the free abelian
-  group adjunction followed by Mathlib's `uliftCoyonedaEquiv`); Apache 2.0, Copyright 2026
-  Anthropic, PBC. `CategoryTheory.Functor.CorepresentableBy.natTransEquiv` generalises its Yoneda
-  step to an arbitrary corepresentation.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  [src/Lib/Cohomology/Etale/Basic.lean][grh-Basic] (declaration
+  [New.Variety.homReprEquiv][grh-homReprEquiv-1109], the free abelian group adjunction followed by
+  Mathlib's {name}`CategoryTheory.uliftCoyonedaEquiv`); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  {forward}`CategoryTheory.Functor.CorepresentableBy.natTransEquiv` generalises its Yoneda step to
+  an arbitrary corepresentation.
+
+[grh-Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+[grh-homReprEquiv-1109]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L1109
 -/
 
 public section

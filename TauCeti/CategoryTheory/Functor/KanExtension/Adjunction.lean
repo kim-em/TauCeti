@@ -19,15 +19,15 @@ $`\operatorname{lan}(G^{\mathrm{op}}) \dashv \operatorname{whiskeringLeft}(G^{\m
 isomorphism. Consequently, evaluating the left Kan extension along $`G^{\mathrm{op}}` at an object
 $`d` isomorphic to $`G(c)` is naturally isomorphic to evaluation at $`c`.
 
-If the essential image is downward closed, every arrow {lean}`∀ (d : D) (c : C), d ⟶ G.obj c`
+If the essential image is downward closed, every arrow $`d \to G(c)`
 has source in the essential image. Then presheaves with values in a category with an initial
-object admit pointwise left Kan extensions along {lean}`G.op`. Their values outside the image are
-initial.
+object admit pointwise left Kan extensions along $`G^{\mathrm{op}}`. Their values outside the
+image are initial.
 
 ## Main declarations
 
 * {forward}`CategoryTheory.Functor.lanCompEvaluationIsoOfIso`: the isomorphism
-  {lean}`∀ (d : D) (c : C), (G.op.lan ⋙ (evaluation Dᵒᵖ A).obj (Opposite.op d) ≅ (evaluation Cᵒᵖ A).obj (Opposite.op c))`
+  $`\operatorname{ev}_{d^{\mathrm{op}}} \circ \operatorname{lan}(G^{\mathrm{op}}) \cong \operatorname{ev}_{c^{\mathrm{op}}}`
   induced by $`e : G(c) \cong d`, with its components
   {forward (full := CategoryTheory.Functor.lanCompEvaluationIsoOfIso_hom_app)}`lanCompEvaluationIsoOfIso_hom_app`
   and

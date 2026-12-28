@@ -14,76 +14,83 @@ set_option doc.verso true
 # Gluing a cylinder operator into the input end of an operator on the capped surface
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, whose domain is the capped surface `ℂ ∖ {1}`
-(`TauCeti.Floer.cappedDomain`) with the cylindrical weight `ρ`
-(`TauCeti.Floer.cappedCylindricalWeight`). At the boundary of its one-dimensional moduli spaces a
-member `u` breaks off a Floer cylinder `v` at the input end at `1`. Gluing reverses the breaking
-by a Newton iteration starting from a pre-glued map, whose linear input is a right inverse of the
-linearized operator along the pre-glued map, bounded independently of the neck length, and whose
-moduli count needs the index of that operator and the identification of its kernel. This file
-proves these linear statements for first-order operators on the capped surface into whose input
-end the operator of a cylinder is glued.
+input-exchange family capped at $`0`, whose domain is the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`) with the cylindrical weight
+$`\rho` ({name}`TauCeti.Floer.cappedCylindricalWeight`). At the boundary of its one-dimensional
+moduli spaces a member $`u` breaks off a Floer cylinder $`v` at the input end at $`1`. Gluing
+reverses the breaking by a Newton iteration starting from a pre-glued map, whose linear input is a
+right inverse of the linearized operator along the pre-glued map, bounded independently of the neck
+length, and whose moduli count needs the index of that operator and the identification of its
+kernel. This file proves these linear statements for first-order operators on the capped surface
+into whose input end the operator of a cylinder is glued.
 
-The operator `D` of the capped surface is realized from `W^{1,2}_0(ℂ ∖ {1}, V)` to
-`L²(ℂ ∖ {1}, W)` through an essentially bounded coefficient field `M` on the conformal jets of `ρ`,
-as for `TauCeti.SymplecticForm.floerConformalSobolevOperator`, and the operator `D_N` of the
-cylinder from `W^{1,2}(ℝ × S¹, V)` to `L²` through an essentially bounded coefficient field `N`
-(`TauCeti.jetOperator`). Their ends match: read along the positive end chart `φ'_1` of the end at
-`1` (`TauCeti.Floer.positiveEndChart`) with the jet coefficient of the transfer along the band
-chart of the capped surface (`TauCeti.ConformalBandChart.transferCoeff` for
-`TauCeti.Floer.cappedBandChart`), the coefficient field of `D` converges to `G(t)` as the height
-`s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`. A first-order operator
-`D'` on the capped surface is _glued along the neck `R`_ when its coefficient field is close to
-`M` below the height `R` of the end at `1` and, read along `φ'_1`, to the translated cylinder
-field `N(s - 2R, t)` beyond it.
+The operator $`D` of the capped surface is realized from
+$`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to $`L^2(\mathbb{C} \setminus \{1\}, W)` through an
+essentially bounded coefficient field $`M` on the conformal jets of $`\rho`, as for
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`, and the operator $`D_N` of the
+cylinder from $`W^{1,2}(\mathbb{R} \times S^1, V)` to $`L^2` through an essentially bounded
+coefficient field $`N` ({name}`TauCeti.jetOperator`). Their ends match: read along the positive end
+chart $`\varphi'_1` of the end at $`1` ({name}`TauCeti.Floer.positiveEndChart`) with the jet
+coefficient of the transfer along the band chart of the capped surface
+({name}`TauCeti.ConformalBandChart.transferCoeff` for {name}`TauCeti.Floer.cappedBandChart`), the
+coefficient field of $`D` converges to $`G(t)` as the height $`s \to +\infty`, and $`N(s, t)`
+converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. A first-order operator $`D'` on the
+capped surface is _glued along the neck $`R`_ when its coefficient field is close to $`M` below
+the height $`R` of the end at $`1` and, read along $`\varphi'_1`, to the translated cylinder field
+$`N(s - 2R, t)` beyond it.
 
 * *The far-end transfer.* Sections of the cylinder are moved to the capped surface by the
-  transfer along `φ'_1` with the end cutoff of the end at `1` at the height `1`
-  (`TauCeti.Floer.endCutoff`), which vanishes below the height `0` and is `1` beyond the height
-  `2` (`TauCeti.Floer.cappedFarEndTransfer`). Its jet coefficient is bounded, uniformly in the
-  height of the cutoff, since the conformal scale `r = 2π |w - 1|` of the chart satisfies
-  `r √ρ ≤ 8π` (`TauCeti.Floer.cappedBandChart_scale_mul_sqrt_le`) and `|w - 1| ‖dβ‖` is bounded
-  for the end cutoffs `β` (`TauCeti.Floer.exists_endCutoff_bound`). Beyond the height `2` it is
-  the jet coefficient of the transfer with the cutoff `1`
-  (`TauCeti.Floer.transferCoeff_cappedBandChart_endCutoff_of_add_one_le`).
+  transfer along $`\varphi'_1` with the end cutoff of the end at $`1` at the height $`1`
+  ({name}`TauCeti.Floer.endCutoff`), which vanishes below the height $`0` and is $`1` beyond the
+  height $`2` ({name}`TauCeti.Floer.cappedFarEndTransfer`). Its jet coefficient is bounded,
+  uniformly in the height of the cutoff, since the conformal scale $`r = 2\pi |w - 1|` of the
+  chart satisfies $`r \sqrt{\rho} \le 8\pi`
+  ({name}`TauCeti.Floer.cappedBandChart_scale_mul_sqrt_le`) and $`|w - 1| \, \|d\beta\|` is
+  bounded for the end cutoffs $`\beta`
+  ({name}`TauCeti.Floer.exists_endCutoff_bound`). Beyond the height $`2` it is the jet coefficient
+  of the transfer with the cutoff $`1`
+  ({name}`TauCeti.Floer.transferCoeff_cappedBandChart_endCutoff_of_add_one_le`).
 * *Right inverses.* If the pieces, or their stabilized operators, have bounded right inverses,
-  then so do the glued operators, with a bound independent of `R`
-  (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`,
-  `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`).
-* *The kernel.* If `D` and `D_N` have bounded right inverses and finite-dimensional kernels, then
-  for every long neck and every right inverse `Q` of a glued operator `D'` of bounded norm, the
-  pregluing of the kernels of `D` and `D_N` followed by the projection `p ↦ p - Q (D' p)` is a
-  bijection `ker D × ker D_N ≃ ker D'`
-  (`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`, in the
-  namespace `TauCeti.Floer`).
-* *The index.* If `D` and `D_N` are Fredholm, every operator glued along a long neck is Fredholm
-  with `ind D' = ind D + ind D_N`
-  (`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq`). Here
-  the chart leaves every compact subset of the capped surface as `s → +∞`
-  (`TauCeti.Floer.exists_forall_le_fst_cappedBandChart_chart_notMem`) and `r √ρ ≥ 1`
-  (`TauCeti.Floer.one_le_cappedBandChart_scale_mul_sqrt`).
+  then so do the glued operators, with a bound independent of $`R`
+  ({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`,
+  {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`).
+* *The kernel.* If $`D` and $`D_N` have bounded right inverses and finite-dimensional kernels,
+  then for every long neck and every right inverse $`Q` of a glued operator $`D'` of bounded
+  norm, the pregluing of the kernels of $`D` and $`D_N` followed by the projection
+  $`p \mapsto p - Q(D' p)` is a bijection $`\ker D \times \ker D_N \simeq \ker D'`
+  ({forward}`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`).
+* *The index.* If $`D` and $`D_N` are Fredholm, every operator glued along a long neck is
+  Fredholm with
+  $`\operatorname{ind} D' = \operatorname{ind} D + \operatorname{ind} D_N`
+  ({forward}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq`).
+  Here the chart leaves every compact subset of the capped surface as $`s \to +\infty`
+  ({name}`TauCeti.Floer.exists_forall_le_fst_cappedBandChart_chart_notMem`) and
+  $`r \sqrt{\rho} \ge 1` ({name}`TauCeti.Floer.one_le_cappedBandChart_scale_mul_sqrt`).
 
 These are the gluing theorems for a cylinder glued into the end of any domain with a conformal band
 chart,
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing` and
-`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`, for the
-band chart `TauCeti.Floer.cappedBandChart`. They are the counterparts for the capped surface
-of the gluing theorems at an end of the pair of pants
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
-`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`) and at the end of a
-PSS plane (`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`).
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
+and
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`,
+for the band chart {name}`TauCeti.Floer.cappedBandChart`. They are the counterparts for the capped
+surface of the gluing theorems at an end of the pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing")}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Index")}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`)
+and at the end of a PSS plane
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Gluing")}`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`).
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`: the
-  stabilized operators glued from an operator on the capped surface and a cylinder operator have
-  right inverses bounded independently of the neck length.
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`: the same
-  without stabilizers, for pieces with right inverses.
-* `TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`:
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`:
+  the stabilized operators glued from an operator on the capped surface and a cylinder operator
+  have right inverses bounded independently of the neck length.
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`: the
+  same without stabilizers, for pieces with right inverses.
+* {forward}`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`:
   the kernel of an operator glued from onto pieces along a long neck is glued from their kernels.
-* `TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq`: an operator
-  glued from Fredholm pieces along a long neck is Fredholm, of index `ind D + ind D_N`.
+* {forward}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq`:
+  an operator glued from Fredholm pieces along a long neck is Fredholm, of index
+  $`\operatorname{ind} D + \operatorname{ind} D_N`.
 
 ## References
 
