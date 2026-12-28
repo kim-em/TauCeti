@@ -18,52 +18,56 @@ set_option doc.verso true
 /-!
 # The invariant form of a seminormal representation
 
-Let `K` be a field, `q : Kˣ` and `Q = q ^ 2`, and let `μ` be a Young diagram with `n` cells. On the
-functions on the standard tableaux of shape `μ`, which carry the seminormal representation
-`TauCeti.TypeAHeckeAlgebra.seminormalRep` of `H_n(q)`, this file constructs the bilinear form for
-which the generators `T_i` act self-adjointly. It is diagonal in the tableau basis `v_U`:
+Let $`K` be a field, $`q \in K^\times` and $`Q = q^2`, and let $`\mu` be a Young diagram with $`n`
+cells. On the functions on the standard tableaux of shape $`\mu`, which carry the seminormal
+representation {name}`TauCeti.TypeAHeckeAlgebra.seminormalRep` of $`H_n(q)`, this file constructs
+the bilinear form for which the generators $`T_i` act self-adjointly. It is diagonal in the tableau
+basis $`v_U`:
 
-`⟨v_U, v_V⟩ = δ_(U, V) γ_U`, `γ_U = ∏ seminormalOffDiag Q e`,
+$`\langle v_U, v_V \rangle = \delta_{U, V}\, \gamma_U`,
+$`\gamma_U = \prod \operatorname{seminormalOffDiag}(Q, e)`,
 
-the product running over the pairs of labels `j < k` of `U` with `e = content j - content k ≥ 2`,
-that is, with `k` at least two diagonals below `j`. Each factor is the off-diagonal coefficient
-`TauCeti.TypeAHeckeAlgebra.seminormalOffDiag Q e` of the seminormal form, which equals
-`Q [e + 1]_Q [e - 1]_Q / [e]_Q ^ 2` when `[e]_Q ≠ 0`, for example under the
-split-semisimplicity criterion. At `Q = 1` the factors are `1 - 1 / e ^ 2`.
+the product running over the pairs of labels $`j < k` of $`U` with
+$`e = \operatorname{content}(j) - \operatorname{content}(k) \geq 2`, that is, with $`k` at least two
+diagonals below $`j`. Each factor is the off-diagonal coefficient
+{name}`TauCeti.TypeAHeckeAlgebra.seminormalOffDiag` of the seminormal form at $`Q` and $`e`, which
+equals $`Q\, [e + 1]_Q\, [e - 1]_Q / [e]_Q^2` when $`[e]_Q \neq 0`, for example under the
+split-semisimplicity criterion. At $`Q = 1` the factors are $`1 - 1/e^2`.
 
-Exchanging the labels `k` and `k + 1` of `U`, at axial distance `d`, changes only the pair
-`k, k + 1` among these pairs, which gives `γ_(s_k U) E(-d) = γ_U E(d)` with
-`E = seminormalOffDiag Q` (`TauCeti.TypeAHeckeAlgebra.seminormalGamma_swap_mul`). This is
-exactly the condition for `T_k` to be self-adjoint on the two-dimensional block spanned by `v_U`
-and `v_(s_k U)`.
+Exchanging the labels $`k` and $`k + 1` of $`U`, at axial distance $`d`, changes only the pair
+$`k, k + 1` among these pairs, which gives $`\gamma_{s_k U}\, E(-d) = \gamma_U\, E(d)` with
+$`E(d) = \operatorname{seminormalOffDiag}(Q, d)`
+({forward}`TauCeti.TypeAHeckeAlgebra.seminormalGamma_swap_mul`). This is exactly the condition for
+$`T_k` to be self-adjoint on the two-dimensional block spanned by $`v_U` and $`v_{s_k U}`.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalGamma`: the weight `γ_U` of a standard tableau.
-* `TauCeti.TypeAHeckeAlgebra.seminormalForm`: the diagonal form with these weights.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalGamma`: the weight $`\gamma_U` of a standard
+  tableau.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalForm`: the diagonal form with these weights.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.isSelfAdjoint_seminormalForm_seminormalRep_T` and
-  `TauCeti.TypeAHeckeAlgebra.isAdjointPair_seminormalForm_seminormalRep_reverse`: the seminormal
-  form is invariant, through
-  `TauCeti.TypeAHeckeAlgebra.isAdjointPair_reverse_of_forall_isSelfAdjoint_T`.
-* `TauCeti.TypeAHeckeAlgebra.forall_isSelfAdjoint_seminormalRep_T_iff`: under the
-  split-semisimplicity criterion `[d]_Q ≠ 0` for `0 < d ≤ n`, the invariant forms are exactly the
-  scalar multiples of the seminormal form.
-* `TauCeti.TypeAHeckeAlgebra.seminormalForm_nondegenerate`: under the same criterion the seminormal
-  form is nondegenerate; its Gram determinant in the tableau basis is `∏_U γ_U`
-  (`TauCeti.TypeAHeckeAlgebra.det_toMatrix'_seminormalForm`).
-* `TauCeti.TypeAHeckeAlgebra.seminormalForm_self_pos`: over an ordered field with `Q > 0` the
-  weights are positive and the form is positive definite, so that the seminormal representations
-  at a real parameter are unitary, with the generators self-adjoint.
+* {forward}`TauCeti.TypeAHeckeAlgebra.isSelfAdjoint_seminormalForm_seminormalRep_T` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.isAdjointPair_seminormalForm_seminormalRep_reverse`: the
+  seminormal form is invariant, through
+  {name}`TauCeti.TypeAHeckeAlgebra.isAdjointPair_reverse_of_forall_isSelfAdjoint_T`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.forall_isSelfAdjoint_seminormalRep_T_iff`: under the
+  split-semisimplicity criterion $`[d]_Q \neq 0` for $`0 < d \leq n`, the invariant forms are
+  exactly the scalar multiples of the seminormal form.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalForm_nondegenerate`: under the same criterion the
+  seminormal form is nondegenerate; its Gram determinant in the tableau basis is
+  $`\prod_U \gamma_U` ({forward}`TauCeti.TypeAHeckeAlgebra.det_toMatrix'_seminormalForm`).
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalForm_self_pos`: over an ordered field with
+  $`Q > 0` the weights are positive and the form is positive definite, so that the seminormal
+  representations at a real parameter are unitary, with the generators self-adjoint.
 
 ## References
 
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513, for the seminormal form and its weights.
 * A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_, J. Reine Angew. Math.
-  619 (2008), 141–173, Section 3, for the weights `γ` and the Gram determinant.
+  619 (2008), 141–173, Section 3, for the weights $`\gamma` and the Gram determinant.
 * H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, for
   the unitarity of the tableau representations at real parameters.
 -/

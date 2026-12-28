@@ -16,44 +16,41 @@ set_option doc.verso true
 /-!
 # The adic spectrum of a rational localisation lies over the rational subset
 
-To a rational subset $`U = R(T/s)` of `X = Spa(A, A⁺)` one attaches the complete topological
-coordinate ring $`A_U = A\langle T/s\rangle` together with its ring of integral elements $`A_U^+`,
-and Wedhorn's Proposition 8.2 (2) gives a natural homeomorphism
+To a rational subset $`U = R(T/s)` of $`X = \operatorname{Spa}(A, A^+)` one attaches the complete
+topological coordinate ring $`A_U = A\langle T/s\rangle` together with its ring of integral
+elements $`A_U^+`, and Wedhorn's Proposition 8.2 (2) gives a natural homeomorphism
 
-```
-Spa (A_U, A_U⁺) ≃ U.
-```
+$$`\operatorname{Spa}(A_U, A_U^+) \cong U.`
 
 This file builds the map underlying that homeomorphism and proves that it lands in $`U`. The
 structure map $`A \to A\langle T/s\rangle` is continuous and carries $`A^+` into $`A_U^+`, so
 {name}`TauCeti.ValuationSpectrum.spaComap` already gives a continuous map
 
-```
-Spa (A_U, A_U⁺) → Spa (A, A⁺),
-```
+$$`\operatorname{Spa}(A_U, A_U^+) \to \operatorname{Spa}(A, A^+),`
 
 and the content here is that its image is contained in $`R(T/s)`, so that it corestricts to a
 continuous map into the rational subset.
 
 The two valuation-theoretic conditions cutting out $`R(T/s)` come from the two defining features
 of the localisation. The denominator $`s` becomes a _unit_ in $`A\langle T/s\rangle`, so no point of
-`Spa (A_U, A_U⁺)` has it in its support; and each fraction $`t/s` lies in $`A_U^+`, so every point
-is sub-unit on it, which after clearing the denominator says $`v(t) \le v(s)`. Neither uses a Huber
-hypothesis, so both are extracted first as a statement about an arbitrary continuous
-homomorphism inverting $`s`.
+$`\operatorname{Spa}(A_U, A_U^+)` has it in its support; and each fraction $`t/s` lies in
+$`A_U^+`, so every point is sub-unit on it, which after clearing the denominator says
+$`v(t) \le v(s)`. Neither uses a Huber hypothesis, so both are extracted first as a statement
+about an arbitrary continuous homomorphism inverting $`s`.
 
 The reverse map — extending a point of $`R(T/s)` to a continuous valuation on the _completed_
 localisation — is not constructed here. Its pre-completion form is
 {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.Surjective`, which extends a
 point of $`R(T/s)` to the _uncompleted_ localisation $`A_s` and so identifies the image of
-`Spa (Aₛ, Aₛ⁺)` with $`R(T/s)`. The homeomorphism itself, for $`A_0 \le A^+`, is
-`spaCompletedLocalizationHomeomorph` in
+$`\operatorname{Spa}(A_s, A_s^+)` with $`R(T/s)`. The homeomorphism itself, for $`A_0 \le A^+`, is
+spaCompletedLocalizationHomeomorph in
 {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph`.
 
 ## Main definitions
 
-* {forward}`TauCeti.ValuationSpectrum.spaComapLoc` : the map `Spa (A_U, A_U⁺) → Spa (A, A⁺)` induced
-  by the structure map $`A \to A\langle T/s\rangle`.
+* {forward}`TauCeti.ValuationSpectrum.spaComapLoc` : the map
+  $`\operatorname{Spa}(A_U, A_U^+) \to \operatorname{Spa}(A, A^+)` induced by
+  the structure map $`A \to A\langle T/s\rangle`.
 * {forward}`TauCeti.ValuationSpectrum.spaLocToRationalSubset` : its corestriction to $`R(T/s)`.
 
 ## Main results
@@ -62,17 +59,17 @@ point of $`R(T/s)` to the _uncompleted_ localisation $`A_s` and so identifies th
   pullback along the completion map followed by pullback along the localisation map.
 * {forward}`TauCeti.ValuationSpectrum.spaComapLoc_mem_rationalSubset` and
   {forward}`TauCeti.ValuationSpectrum.range_spaComapLoc_subset` : the rational localisation
-  satisfies that criterion, so `Spa (A_U, A_U⁺)` lies over $`R(T/s)`.
+  satisfies that criterion, so $`\operatorname{Spa}(A_U, A_U^+)` lies over $`R(T/s)`.
 * {forward}`TauCeti.ValuationSpectrum.completedPlusSubring_eq_completionPlus` : $`A_U^+` is the
   completion plus ring of $`C`.
 * {forward}`TauCeti.ValuationSpectrum.comap_mem_spa_completedPlusSubring` : a continuous valuation
   pulled back along a continuous map out of $`A\langle T/s\rangle` is a point of
-  `Spa (A⟨T/s⟩, A_U⁺)` once its pullback to $`A` lies in $`R(T/s)`.
+  $`\operatorname{Spa}(A\langle T/s\rangle, A_U^+)` once its pullback to $`A` lies in $`R(T/s)`.
 * {forward}`TauCeti.ValuationSpectrum.continuous_spaLocToRationalSubset` : the corestriction is
   continuous.
 * {forward}`TauCeti.ValuationSpectrum.rationalSubset_image_toCompletionLoc_eq_spa` : over $`A_U` the
   conditions defining $`R(T/s)` become vacuous — the rational subset presented by the images of
-  $`T` and $`s` is all of `Spa (A_U, A_U⁺)`.
+  $`T` and $`s` is all of $`\operatorname{Spa}(A_U, A_U^+)`.
 * {forward}`TauCeti.ValuationSpectrum.spa_completedPlusSubring_eq_empty_of_rationalSubset_eq_empty`:
   an empty rational subset has a coordinate ring with empty adic spectrum.
 

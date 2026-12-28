@@ -16,18 +16,19 @@ set_option doc.verso true
 /-!
 # Wedhorn Lemma 7.31 and Corollary 7.32: dominating a nonvanishing element by a unit
 
-Let $`A` be a Tate ring, $`X` a quasi-compact set of continuous points of `Spv A`, and $`f : A` an
-element that vanishes at no point of $`X`. Wedhorn Corollary 7.32 produces a *unit* of $`A` whose
-valuation is everywhere on $`X` strictly below that of $`f`; Lemma 7.31 is the neighbourhood-of-zero
-form it is drawn from.
+Let $`A` be a Tate ring, $`X` a quasi-compact set of continuous points of the valuation spectrum
+{name}`TauCeti.ValuationSpectrum` of $`A`, and $`f : A` an element that vanishes at no point of
+$`X`. Wedhorn Corollary 7.32 produces a *unit* of $`A` whose valuation is everywhere on $`X`
+strictly below that of $`f`; Lemma 7.31 is the neighbourhood-of-zero form it is drawn from.
 
 ## The cover both rest on
 
 Fix a topologically nilpotent $`t : A`. A continuous point $`v` with $`v f \ne 0` opens the ball
-`{a | v a < v f}` around $`0`, so the powers of $`t` eventually enter it — that is
+$`\{a \mid v(a) < v(f)\}` around $`0`, so the powers of $`t` eventually enter it — that is
 {name}`Valuation.exists_pow_lt_of_isTopologicallyNilpotent`, and it places $`v` in the basic open
-set `Spv(A)(tⁿ/f)` for some $`n`. These basic opens increase in $`n` on $`X`, because `v t < 1`
-there, so quasi-compactness collapses the cover to a single exponent: `X ⊆ Spv(A)(tᵐ/f)`.
+set $`\operatorname{Spv}(A)(t^n/f)` for some $`n`. These basic opens increase in $`n` on $`X`,
+because $`v(t) < 1` there, so quasi-compactness collapses the cover to a single exponent:
+$`X \subseteq \operatorname{Spv}(A)(t^m/f)`.
 
 Lemma 7.31 spends that exponent at a pseudouniformiser $`\varpi`. The set $`\varpi^m \cdot I` is
 then a neighbourhood of zero — multiplication by the unit $`\varpi^m` is an open map, and the image
@@ -38,10 +39,13 @@ hypothesis is for.
 
 ## The hypothesis is continuity, not the plus ring
 
-Wedhorn states both results for a quasi-compact subset of an adic spectrum `Spa (A, A⁺)`. Neither
-proof uses the sub-unit condition on $`A^+`, only continuity of the points, so both are stated here
-over `TauCeti.ValuationSpectrum.cont A`. They apply verbatim in Wedhorn's setting through
-`spa_def ▸ Set.inter_subset_left : spa Aplus ⊆ cont A`.
+Wedhorn states both results for a quasi-compact subset of an adic spectrum
+$`\operatorname{Spa}(A, A^+)`. Neither proof uses the sub-unit condition on $`A^+`, only continuity
+of the points, so both are stated here over
+{name}`TauCeti.ValuationSpectrum.cont` of $`A`. They apply verbatim in Wedhorn's setting through
+$`\operatorname{spa}(A^+) \subseteq \operatorname{cont}(A)`, which is
+{name}`Set.inter_subset_left` transported along
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Basic")}`TauCeti.ValuationSpectrum.spa_def`
 
 ## Main results
 
@@ -63,15 +67,19 @@ through the instance {name}`TauCeti.Huber.IsTateRing.hasZeroSequenceOfUnits`.
 
 Adapted from AINTLIB (see References), file [Cor732.lean][AINTLIB-Cor732]: the cover-and-collapse
 argument, the construction of the neighbourhood as $`\varpi^m \cdot I`, and the assembly of the
-corollary are that file's
-`exists_pow_dominated_finset`, `exists_zero_nbhd_lt_on_qc` and `exists_dominating_unit_noHArch`. The
-vocabulary is adapted to this repository's interfaces throughout:
-{forward_lean (ns := TauCeti.ValuationSpectrum.IsContinuous)}`cont`/`Spv.valuation` in place of that
-file's `Spa`/{name}`ValuativeRel.valuation` pairing, `basicOpen` in place of its bespoke
-`dominatedBy`, and the per-point step delegated to
+corollary are that file's [exists\_pow\_dominated\_finset][AINTLIB-Cor732-270],
+[exists\_zero\_nbhd\_lt\_on\_qc][AINTLIB-Cor732-361] and
+[exists\_dominating\_unit\_noHArch][AINTLIB-Cor732-426]. The vocabulary is adapted to this
+repository's interfaces throughout: the pair
+{forward_lean (ns := TauCeti.ValuationSpectrum.IsContinuous)}`cont` and
+{name}`TauCeti.ValuationSpectrum.valuation` in place of that file's pairing of
+[Spa][AINTLIB-Spa-109] and {name}`ValuativeRel.valuation`,
+{name}`TauCeti.ValuationSpectrum.basicOpen` in place of its bespoke
+[dominatedBy][AINTLIB-Cor732-63], and the per-point step delegated to
 {name}`Valuation.exists_pow_lt_of_isTopologicallyNilpotent` rather than restated. That file's
-`exists_dominating_unit`, which assumes {name}`MulArchimedean` value groups, is _not_ Corollary 7.32
-and is not ported; the route taken here is Wedhorn's own and carries no such hypothesis.
+[exists\_dominating\_unit][AINTLIB-Cor732-184], which assumes {name}`MulArchimedean` value groups,
+is _not_ Corollary 7.32 and is not ported; the route taken here is Wedhorn's own and carries
+no such hypothesis.
 
 ## References
 
@@ -79,10 +87,16 @@ and is not ported; the route taken here is Wedhorn's own and carries no such hyp
   7.32.
 * [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), commit
   [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f],
-  `projects/AdicSpaces/Adic spaces/Cor732.lean`.
+  [projects/AdicSpaces/Adic spaces/Cor732.lean][AINTLIB-Cor732].
 
 [AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 [AINTLIB-Cor732]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/Cor732.lean
+[AINTLIB-Cor732-63]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/Cor732.lean#L63
+[AINTLIB-Cor732-184]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/Cor732.lean#L184
+[AINTLIB-Cor732-270]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/Cor732.lean#L270
+[AINTLIB-Cor732-361]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/Cor732.lean#L361
+[AINTLIB-Cor732-426]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/Cor732.lean#L426
+[AINTLIB-Spa-109]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/AdicSpaces/Adic%20spaces/AdicSpectrum.lean#L109
 -/
 
 namespace TauCeti.ValuationSpectrum

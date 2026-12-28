@@ -17,44 +17,52 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The kernel of the cubic comparison map at `δ = √3`
+# The kernel of the cubic comparison map at $`\delta = \sqrt{3}`
 
-Let `F_m = cubicHom m : TemperleyLieb ℂ (√3 : ℂ) m →ₐ[ℂ] C_(m-1)` be the comparison map of
-`TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic` into the inversion-fixed cubic quantum torus,
-`e j ↦ √3 p_j`. By `TauCeti.Algebra.TemperleyLieb.CubicTorus.Trace`, every Markov trace at
-`δ = √3` is `tr m = (√3) ^ m s_(m-1) ∘ F_m`, where `s_N` is the scalar coefficient.
+Let $`F_m` = {name (full := TauCeti.TemperleyLieb.cubicHom)}`cubicHom` $`m`, a $`\mathbb{C}`-algebra
+map from {name}`TauCeti.TemperleyLieb` over $`\mathbb{C}` at $`\sqrt{3}` on $`m` strands into
+$`C_{m-1}`, be the comparison map of {module}`TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic` into
+the inversion-fixed cubic quantum torus, $`e_j \mapsto \sqrt{3}\, p_j`. By
+{module}`TauCeti.Algebra.TemperleyLieb.CubicTorus.Trace`, every Markov trace at $`\delta = \sqrt{3}`
+is $`\operatorname{tr}_m = (\sqrt{3})^m \, s_{m-1} \circ F_m`, where $`s_N` is the scalar
+coefficient {name}`TauCeti.TemperleyLieb.cubicScalarCoefficient`.
 
-The cubic projections are self-adjoint, so `F_m` intertwines the analytic adjoint of the
-Temperley–Lieb algebra with the adjoint of the cubic quantum torus (`coe_cubicHom_star`). Since
-`s_N` is a faithful positive functional (`nullSubmodule_cubicStarPositiveFunctional`), an element
-`x` of the trace radical `R_m = {x | ∀ y, tr m (x * y) = 0}` satisfies
-`s(F_m(x)⋆ F_m(x)) = 0`, hence `F_m x = 0`; conversely `F_m x = 0` kills every `tr m (x * y)`. So
-the kernel of `F_m` is exactly the trace radical (`IsMarkovTrace.traceRadical_eq_ker_cubicHom`),
-without any use of surjectivity, and `F_m` induces an injective algebra map from the Jones quotient
-`TL_m ⧸ R_m` into `C_(m-1)` carrying the quotient trace to `(√3) ^ m s_(m-1)`
-(`IsMarkovTrace.quotientCubicHom`). Since the quantum integers at `√3 = 2 cos (π / 6)` are
-`1, √3, 2, √3, 1, 0`, the Jones–Wenzl projection on five strands is negligible, and `F_5`
-annihilates it (`cubicHom_jonesWenzl_five`).
+The cubic projections are self-adjoint, so $`F_m` intertwines the analytic adjoint of the
+Temperley–Lieb algebra with the adjoint of the cubic quantum torus
+({forward}`TauCeti.TemperleyLieb.coe_cubicHom_star`). Since $`s_N` is a faithful positive functional
+({name}`TauCeti.TemperleyLieb.nullSubmodule_cubicStarPositiveFunctional`), an element $`x` of
+the trace radical $`R_m = \{x \mid \forall y,\ \operatorname{tr}_m(x y) = 0\}` satisfies
+$`s(F_m(x)^\star F_m(x)) = 0`, hence $`F_m(x) = 0`; conversely $`F_m(x) = 0` kills every
+$`\operatorname{tr}_m(x y)`. So the kernel of $`F_m` is exactly the trace radical
+({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_ker_cubicHom`), without any use of
+surjectivity, and $`F_m` induces an injective algebra map from the Jones quotient
+$`\mathrm{TL}_m / R_m` into $`C_{m-1}` carrying the quotient trace to $`(\sqrt{3})^m \, s_{m-1}`
+({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientCubicHom`). Since the quantum integers at
+$`\sqrt{3} = 2 \cos(\pi / 6)` are $`1, \sqrt{3}, 2, \sqrt{3}, 1, 0`, the Jones–Wenzl projection on
+five strands is negligible, and $`F_5` annihilates it
+({forward}`TauCeti.TemperleyLieb.cubicHom_jonesWenzl_five`).
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.cubicStarAlgHom`: `F_m` as a star-algebra map into `CubicTorus (m - 1)`,
-  with values in the star subalgebra `cubicFixedStarSubalgebra (m - 1)`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientCubicHom`: the injective algebra map from the
-  trace-radical quotient of `TemperleyLieb ℂ (√3 : ℂ) m` into `cubicFixed (m - 1)`.
+* {forward}`TauCeti.TemperleyLieb.cubicStarAlgHom`: $`F_m` as a star-algebra map into
+  {name}`TauCeti.TemperleyLieb.CubicTorus` of $`m - 1`, with values in the star subalgebra
+  {name}`TauCeti.TemperleyLieb.cubicFixedStarSubalgebra` of $`m - 1`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientCubicHom`: the injective algebra map from
+  the trace-radical quotient of {name}`TauCeti.TemperleyLieb` over $`\mathbb{C}` at $`\sqrt{3}` on
+  $`m` strands into {name}`TauCeti.TemperleyLieb.cubicFixed` of $`m - 1`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.coe_cubicHom_star`: `F_m` preserves the adjoints.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_ker_cubicHom` and
-  `TauCeti.TemperleyLieb.IsMarkovTrace.cubicHom_eq_zero_iff`: the kernel of `F_m` is the trace
-  radical.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientCubicHom_injective`: the induced map on the Jones
-  quotient is injective.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_eq_mul_cubicScalarCoefficient_quotientCubicHom`:
-  it carries the quotient trace to `(√3) ^ m` times the scalar coefficient.
-* `TauCeti.TemperleyLieb.cubicHom_jonesWenzl_five`: `F_5` annihilates the five-strand Jones–Wenzl
-  projection.
+* {forward}`TauCeti.TemperleyLieb.coe_cubicHom_star`: $`F_m` preserves the adjoints.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_ker_cubicHom` and
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.cubicHom_eq_zero_iff`: the kernel of $`F_m` is the
+  trace radical.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientCubicHom_injective`: the induced map on the
+  Jones quotient is injective.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_eq_mul_cubicScalarCoefficient_quotientCubicHom`
+  it carries the quotient trace to $`(\sqrt{3})^m` times the scalar coefficient.
+* {forward}`TauCeti.TemperleyLieb.cubicHom_jonesWenzl_five`: $`F_5` annihilates the five-strand
+  Jones–Wenzl projection.
 
 ## References
 

@@ -14,38 +14,43 @@ set_option doc.verso true
 /-!
 # Twisted covariant subpairs and the size of their Hilbert spaces
 
-Let `(π, U)` be a twisted covariant pair for a central multiplier cocycle `ω` of a point-norm
-continuous action `α` of `G` on a possibly nonunital C⋆-algebra `A`, on a Hilbert space `H`, and
-let `V : K → H` be a linear isometry from another Hilbert space whose range is invariant under every
-`π(a)` and every `U_s`. The range is closed, so nondegeneracy of `π` makes it invariant under the
-multiplier extension `π'` as well, and hence under `U_s* = π'(ω(s⁻¹, s)*) U_{s⁻¹}`. The
-compressions `V† π(a) V` and `V† U_s V` therefore form a twisted covariant pair on `K`,
-`CentralCovariantPair.restrict`: the compressed coefficient representation is nondegenerate, the
-compressed `U_s` are unitary, and the projective law `U_s U_t = π'(ω(s, t)) U_{s * t}` survives
-because the multiplier extension of the compression is the compression of `π'`. The isometry `V`
-intertwines the restricted pair, and its integrated forms, with the original ones.
+Let $`(\pi, U)` be a twisted covariant pair for a central multiplier cocycle $`\omega` of a
+point-norm continuous action $`\alpha` of $`G` on a possibly nonunital C⋆-algebra $`A`, on a
+Hilbert space $`H`, and let $`V : K \to H` be a linear isometry from another Hilbert space whose
+range is invariant under every $`\pi(a)` and every $`U_s`. The range is closed, so nondegeneracy
+of $`\pi` makes it invariant under the multiplier extension $`\pi'` as well, and hence under
+$`U_s^* = \pi'(\omega(s^{-1}, s)^*) U_{s^{-1}}`. The compressions $`V^\dagger \pi(a) V` and
+$`V^\dagger U_s V` therefore form a twisted covariant pair on $`K`,
+{forward}`TauCeti.CStarAction.CentralCovariantPair.restrict`: the compressed coefficient
+representation is nondegenerate, the compressed $`U_s` are unitary, and the projective law
+$`U_s U_t = \pi'(\omega(s, t)) U_{s t}` survives because the multiplier extension of the
+compression is the compression of $`\pi'`. The isometry $`V` intertwines the restricted pair, and
+its integrated forms, with the original ones.
 
-Every vector `ξ ∈ H` lies in such an invariant range with `K` in the universe `max u v`, where
-`G : Type u` and `A : Type v`, whatever the universe of `H`,
-`CentralCovariantPair.exists_isometry_mapsTo_mem_range`: the operators of the pair generate a
-representation of the free algebra on `A ⊕ G`, and the closure of the orbit of `ξ` under it is
-invariant and has a Hilbert basis indexed in that universe.
+Every vector $`\xi \in H` lies in such an invariant range with $`K` in the universe
+$`\max(u, v)`, where $`G` lives in universe $`u` and $`A` in universe $`v`, whatever the universe
+of $`H`,
+{forward}`TauCeti.CStarAction.CentralCovariantPair.exists_isometry_mapsTo_mem_range`:
+the operators of the pair generate a representation of the free algebra on $`A \oplus G`, and the
+closure of the orbit of $`\xi` under it is invariant and has a Hilbert basis indexed in that
+universe.
 
 This is the universe control for the full twisted crossed product: twisted covariant pairs on
-Hilbert spaces in the universe `max u v` already detect the norms of the integrated forms of all
-twisted covariant pairs.
+Hilbert spaces in the universe $`\max(u, v)` already detect the norms of the integrated forms of
+all twisted covariant pairs.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CentralCovariantPair.restrict`: the compression of a twisted covariant pair
-  to an invariant range of a linear isometry.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.restrict`: the compression of a twisted
+  covariant pair to an invariant range of a linear isometry.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCovariantPair.restrict_integratedOperator_apply`: the isometry
-  intertwines the integrated forms.
-* `TauCeti.CStarAction.CentralCovariantPair.exists_isometry_mapsTo_mem_range`: every vector lies in
-  an invariant range of an isometry from a Hilbert space in the universe `max u v`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.restrict_integratedOperator_apply`:
+  the isometry intertwines the integrated forms.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.exists_isometry_mapsTo_mem_range`:
+  every vector lies in an invariant range of an isometry from a Hilbert space in the universe
+  $`\max(u, v)`.
 
 ## References
 
@@ -53,8 +58,9 @@ twisted covariant pairs.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
 * Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the reduction of the universal
   norm to a set of cyclic representations of bounded size, in the untwisted case, whose
-  construction in `TauCeti.Analysis.CStarAlgebra.Action.Covariant.Subrepresentation` this file
-  adapts.
+  construction in
+  {module -checked}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Subrepresentation`
+  this file adapts.
 -/
 
 public section

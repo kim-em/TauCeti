@@ -14,36 +14,41 @@ set_option doc.verso true
 /-!
 # Reduction modulo a scalar in Hochschild cohomology of comodules
 
-Let `H` be a flat bialgebra over a commutative ring `R`, let `r` be a scalar, and let
-`0 → M → M → N → 0` be a short exact sequence of right `H`-comodules whose first map is the
-multiplication by `r`. So `r` is regular on `M`, and `N` is the reduction of `M` modulo `r`. The
-long exact sequence in Hochschild cohomology then compares the cohomology of `M` with the cohomology
-of `N`.
+Let $`H` be a flat bialgebra over a commutative ring $`R`, let $`r` be a scalar, and let
+$`0 \to M \to M \to N \to 0` be a short exact sequence of right $`H`-comodules whose first map is
+the multiplication by $`r`. So $`r` is regular on $`M`, and $`N` is the reduction of $`M` modulo
+$`r`. The long exact sequence in Hochschild cohomology then compares the cohomology of $`M` with
+the cohomology of $`N`.
 
-This file proves, in each degree `n`, that the map `Hⁿ(H, M) → Hⁿ(H, N)` is surjective if and only
-if `r` is injective on `Hⁿ⁺¹(H, M)`, and that this map is zero if and only if `r` is surjective on
-`Hⁿ(H, M)`. In degree zero the first statement says when each invariant of `N` lifts to an invariant
-of `M`. So the vanishing of the cohomology of `N` in one degree makes `r` surjective on the
-cohomology of `M` in this degree, and injective in the next degree. The cohomology of `M` vanishes
-in the next degree if it is also `r`-power torsion, for example if it vanishes after inversion of
-`r`.
+This file proves, in each degree $`n`, that the map $`H^n(H, M) \to H^n(H, N)` is surjective if
+and only if $`r` is injective on $`H^{n+1}(H, M)`, and that this map is zero if and only if $`r` is
+surjective on $`H^n(H, M)`. In degree zero the first statement says when each invariant of $`N`
+lifts to an invariant of $`M`. So the vanishing of the cohomology of $`N` in one degree makes $`r`
+surjective on the cohomology of $`M` in this degree, and injective in the next degree. The
+cohomology of $`M` vanishes in the next degree if it is also $`r`-power torsion, for example if it
+vanishes after inversion of $`r`.
 
-When `H` is the coordinate algebra of a reductive group over `ℤ_ℓ` and `r = ℓ`, these statements
-apply to the cohomology `Hⁿ(H, M / ℓM)`, which is computed over `ℤ_ℓ`. Their application to the
-cohomology over the residue field `𝔽_ℓ` also needs the identification of `Hⁿ(H, M / ℓM)` with the
-cohomology of `M / ℓM` as a comodule over `H / ℓH`. This file does not prove this identification.
+When $`H` is the coordinate algebra of a reductive group over $`\mathbb{Z}_\ell` and $`r = \ell`,
+these statements apply to the cohomology $`H^n(H, M / \ell M)`, which is computed over
+$`\mathbb{Z}_\ell`. Their application to the cohomology over the residue field $`\mathbb{F}_\ell`
+also needs the identification of $`H^n(H, M / \ell M)` with the cohomology of $`M / \ell M` as a
+comodule over $`H / \ell H`. This file does not prove this identification.
 
 ## Main results
 
-The theorems are in the namespace `CategoryTheory.ShortComplex.ShortExact`.
+The theorems are in the namespace {name}`CategoryTheory.ShortComplex.ShortExact`.
 
-* `cohomologyFunctor_map_surjective_iff_smul_injective`,
-  `smul_surjective_iff_cohomologyFunctor_map_eq_zero`: the action of `r` on the cohomology of `M`,
-  and the reduction map on the cohomology.
-* `fixedMap_surjective_iff_smul_injective_cohomology_one`: the lifting of invariants.
-* `smul_surjective_cohomology`, `smul_injective_cohomology_succ`: the action of `r` on the
-  cohomology.
-* `isZero_cohomology_succ_of_pow_smul_eq_zero`: vanishing of the cohomology of `M`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.cohomologyFunctor_map_surjective_iff_smul_injective`
+  and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.smul_surjective_iff_cohomologyFunctor_map_eq_zero`:
+  the action of $`r` on the cohomology of $`M`, and the reduction map on the cohomology.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.fixedMap_surjective_iff_smul_injective_cohomology_one`:
+  the lifting of invariants.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.smul_surjective_cohomology` and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.smul_injective_cohomology_succ`: the action of
+  $`r` on the cohomology.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.isZero_cohomology_succ_of_pow_smul_eq_zero`:
+  vanishing of the cohomology of $`M`.
 
 ## References
 

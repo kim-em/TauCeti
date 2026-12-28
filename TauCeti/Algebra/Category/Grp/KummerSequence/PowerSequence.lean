@@ -16,42 +16,55 @@ import all TauCeti.Algebra.Category.Grp.KummerSequence
 set_option doc.verso true
 
 /-!
-# The Kummer sequence maps to the sequence of the `n`-th power
+# The Kummer sequence maps to the sequence of the $`n`-th power
 
-For a functor `G : C ⥤ AddCommGrpCat` and `n ≠ 0`, evaluation at `(n : ℚ)⁻¹` maps the Tate short
-complex `0 → 𝕋 → Hom(ℚ, G) → G → 0` of `CategoryTheory.Functor.tateShortComplex` (the Kummer
-sequence for `G = G_m`) to the short complex `0 → G[n] → G → G → 0` of multiplication by `n`,
-`CategoryTheory.Functor.nsmulShortComplex G n`, by the identity on the last term:
-`n • χ (n : ℚ)⁻¹ = χ 1` (`CategoryTheory.Functor.evalRatNatTrans_inv_comp_nsmul_id`). For `G` the
-units of a functor to rings, written additively, the target is the sequence
-`0 → μ_n → G_m → G_m → 0` of the `n`-th power.
+For a functor $`G` from $`C` to {name}`AddCommGrpCat` and $`n \ne 0`, evaluation at
+$`(n : \mathbb{Q})^{-1}` maps the Tate short complex
+$`0 \to \mathbb{T} \to \operatorname{Hom}(\mathbb{Q}, G) \to G \to 0` of
+{name}`CategoryTheory.Functor.tateShortComplex` (the Kummer sequence for $`G = G_m`) to the short
+complex $`0 \to G[n] \to G \to G \to 0` of multiplication by $`n`,
+{name}`CategoryTheory.Functor.nsmulShortComplex` of $`G` and $`n`, by the identity on the last
+term: $`n \cdot \chi((n : \mathbb{Q})^{-1}) = \chi(1)`
+({name}`CategoryTheory.Functor.evalRatNatTrans_inv_comp_nsmul_id`). For $`G` the units of a
+functor to rings, written additively, the target is the sequence
+$`0 \to \mu_n \to G_m \to G_m \to 0` of the $`n`-th power.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.tateEvalInvNatTrans G n`: evaluation `χ ↦ χ (n : ℚ)⁻¹` on the Tate
-  module functor, with values in the `n`-torsion subfunctor `G.torsionByFunctor n`.
-* `CategoryTheory.Functor.tateShortComplexToNsmulShortComplex G n`: for `n ≠ 0`, the morphism
-  from the Tate short complex of `G` to `G.nsmulShortComplex n` given by `χ ↦ χ (n : ℚ)⁻¹` on the
-  first two terms and by the identity on the last.
+* {forward}`CategoryTheory.Functor.tateEvalInvNatTrans` of $`G` and $`n`: evaluation
+  $`\chi \mapsto \chi((n : \mathbb{Q})^{-1})` on the Tate module functor, with values in the
+  $`n`-torsion subfunctor {name}`CategoryTheory.Functor.torsionByFunctor` of $`G` and $`n`.
+* {forward}`CategoryTheory.Functor.tateShortComplexToNsmulShortComplex` of $`G` and $`n`: for
+  $`n \ne 0`, the morphism from the Tate short complex of $`G` to
+  {name}`CategoryTheory.Functor.nsmulShortComplex` of $`G` and $`n` given by
+  $`\chi \mapsto \chi((n : \mathbb{Q})^{-1})` on the first two terms and by the identity on the
+  last.
 
 ## Main results
 
-* `CategoryTheory.Functor.nsmulShortComplex_shortExact_of_isAbsolutelyIntegrallyClosed`: for
-  `n ≠ 0` and a functor to absolutely integrally closed rings, the `n`-th power sequence
-  `0 → μ_n → G_m → G_m → 0` is short exact.
+* {forward}`CategoryTheory.Functor.nsmulShortComplex_shortExact_of_isAbsolutelyIntegrallyClosed`:
+  for $`n \ne 0` and a functor to absolutely integrally closed rings, the $`n`-th power sequence
+  $`0 \to \mu_n \to G_m \to G_m \to 0` is short exact.
 
 ## References
 
 * J. S. Milne, _Étale Cohomology_, Princeton University Press (1980), the Kummer sequence of the
   multiplicative group.
-* ShortProof: the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `src/Lib/Cohomology/ProjectiveLine/ChernClass.lean`
-  (declarations `New.Variety.kummerSeq`, `New.Variety.tateModule` and
-  `New.Variety.tateModule_apply_inv_mem_rootsOfUnity`), as cited by the References of
-  `TauCeti.Algebra.Category.Grp.KummerSequence`, the module of
-  `CategoryTheory.Functor.tateShortComplex`, `CategoryTheory.Functor.tateFunctor` and
-  `CategoryTheory.Functor.tateFunctor_apply_inv_nsmul`, on which the evaluation maps here are
-  built.
+* ShortProof: the folder [grh][grh-folder] of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [src/Lib/Cohomology/ProjectiveLine/ChernClass.lean][ChernClass] (declarations
+  [New.Variety.kummerSeq][ChernClass-75], [New.Variety.tateModule][ChernClass-88] and
+  [New.Variety.tateModule\_apply\_inv\_mem\_rootsOfUnity][ChernClass-174]), as cited by the
+  References of {module}`TauCeti.Algebra.Category.Grp.KummerSequence`, the module of
+  {name}`CategoryTheory.Functor.tateShortComplex`, {name}`CategoryTheory.Functor.tateFunctor` and
+  {name}`CategoryTheory.Functor.tateFunctor_apply_inv_nsmul`, on which the evaluation maps here
+  are built.
+
+[grh-folder]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+[ChernClass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean
+[ChernClass-75]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L75
+[ChernClass-88]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L88
+[ChernClass-174]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L174
 -/
 
 public section

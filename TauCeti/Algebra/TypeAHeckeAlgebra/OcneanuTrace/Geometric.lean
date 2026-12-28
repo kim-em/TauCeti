@@ -17,29 +17,33 @@ set_option doc.verso true
 /-!
 # Discrete Wenzl parameters of geometric atomic Markov traces
 
-Let `Q = q ^ 2` and let `c * [r + 1]_Q = 1`, where `[n]_Q = ∑ i < n, Q ^ i`. On the infinite type-A
-Hecke algebra with parameter `q`, the Ocneanu trace with Markov parameter `z = c * q ^ (2 * r + 1)`
-is realized on each finite stage by the atomic model on `r + 1` positive letters with geometric
-weights `c * Q ^ a` (`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq`).
+Let $`Q = q^2` and let $`c \cdot [r + 1]_Q = 1`, where $`[n]_Q = \sum_{i < n} Q^i`. On the infinite
+type-A Hecke algebra with parameter $`q`, the Ocneanu trace with Markov parameter
+$`z = c \cdot q^{2 r + 1}` is realized on each finite stage by the atomic model on $`r + 1` positive
+letters with geometric weights $`c \cdot Q^a`
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic")}`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq`).
 
-This file identifies its native and Wenzl projection parameters (`TauCeti.wenzlParam`) as
-`a_(r + 1)(Q)` and `a_(-(r + 1))(Q) = 1 - a_(r + 1)(Q)`. Dually, the atomic model on `r + 1`
-negative letters with weights `c * Q ^ (r - a)` realizes the parameter `z = -(c * q⁻¹)`
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`), and its native and Wenzl projection
-parameters are `a_(-(r + 1))(Q)` and `a_(r + 1)(Q)`.
+This file identifies its native and Wenzl projection parameters ({name}`TauCeti.wenzlParam`) as
+$`a_{r + 1}(Q)` and $`a_{-(r + 1)}(Q) = 1 - a_{r + 1}(Q)`. Dually, the atomic model on $`r + 1`
+negative letters with weights $`c \cdot Q^{r - a}` realizes the parameter $`z = -(c \cdot q^{-1})`
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic")}`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`),
+and its native and Wenzl projection parameters are $`a_{-(r + 1)}(Q)` and $`a_{r + 1}(Q)`.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_geometric`: appending the
-  native eigenprojection `s⁻¹ • (T n + q⁻¹)`, `s = q + q⁻¹`, multiplies the trace by `a_(r + 1)(Q)`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_wenzlProjection_geometric`: appending Wenzl's
-  complementary projection `(1 + Q)⁻¹ • (Q - q • T n)` multiplies the trace by `a_(-(r + 1))(Q)`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_negGeometric` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_wenzlProjection_negGeometric`: the same for
-  the models on negative letters, with the parameters `a_(-(r + 1))(Q)` and `a_(r + 1)(Q)`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_param_geometric` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_param_negGeometric`: the Markov parameters of
-  the geometric models in terms of their projection parameters.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_geometric`:
+  appending the native eigenprojection $`s^{-1} \cdot (T_n + q^{-1})`, $`s = q + q^{-1}`,
+  multiplies the trace by $`a_{r + 1}(Q)`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_wenzlProjection_geometric`:
+  appending Wenzl's complementary projection $`(1 + Q)^{-1} \cdot (Q - q \cdot T_n)` multiplies
+  the trace by $`a_{-(r + 1)}(Q)`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_negGeometric` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_wenzlProjection_negGeometric`:
+  the same for the models on negative letters, with the parameters $`a_{-(r + 1)}(Q)` and
+  $`a_{r + 1}(Q)`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_param_geometric` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_param_negGeometric`: the Markov
+  parameters of the geometric models in terms of their projection parameters.
 
 ## References
 

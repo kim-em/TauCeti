@@ -12,7 +12,7 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The subspace `Spv (A, I)` of the valuation spectrum
+# The subspace $`\operatorname{Spv}(A, I)` of the valuation spectrum
 
 *Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), §7.1.1.* For an ideal $`I` satisfying the
 standing hypothesis of §7.1 — that $`I` has the same radical as some finitely generated ideal —
@@ -24,8 +24,9 @@ Spv (A, I) = { v ∈ Spv A : cΓ_v(I) = Γ_v }
 
 of points whose ideal-indexed characteristic subgroup is everything.
 
-Points of `Spv A` are _classes_ of valuations, so a condition on valuations cuts out a subset only
-if it is class-invariant. That is Lemma 7.4's role, recorded as
+Points of the valuation spectrum {name}`TauCeti.ValuationSpectrum` of $`A` are _classes_ of
+valuations, so a condition on valuations cuts out a subset only if it is class-invariant. That is
+Lemma 7.4's role, recorded as
 {name}`Valuation.characteristicSubgroupOfIdeal_eq_top_congr_of_isEquiv`. No quotient eliminator is
 needed: {name (full := TauCeti.ValuationSpectrum.valuation)}`ValuationSpectrum.valuation` picks a
 canonical representative of each point and
@@ -36,32 +37,34 @@ transfers the test to any other.
 
 ## Relation to the AINTLIB formalisation
 
-The AINTLIB adic-spaces development (`aintlib-adic-spaces`, revision `37bbdaeb9`,
-`projects/AdicSpaces/Adic spaces/SpvAI.lean`) already formalises this space, as
-`Spv.IsInSpvAI`, but by the _other_ clause of Lemma 7.4:
+The AINTLIB adic-spaces development ([aintlib-adic-spaces][AINTLIB], revision
+[37bbdaeb9][AINTLIB-commit], [projects/AdicSpaces/Adic spaces/SpvAI.lean][AINTLIB-SpvAI]) already
+formalises this space, as [Spv.IsInSpvAI][AINTLIB-SpvAI-91], but by the _other_ clause of
+Lemma 7.4:
 
-```
-(∀ a ∈ I, Valuation.CofinalValue v a) ∨ Valuation.IsMicrobial v
-```
+$$`(\forall a \in I,\ \operatorname{Valuation.CofinalValue}(v, a)) \lor \operatorname{Valuation.IsMicrobial}(v)`
 
-Taking clause (ii) as the definition sidesteps `cΓ_v(I)` entirely, so that development needs neither
-Lemma 7.2 nor Definition 7.3. This file instead takes clause (i), `cΓ_v(I) = Γ_v`, as Wedhorn does
-in §7.1.1, and recovers the disjunctive form as a theorem:
+Taking clause (ii) as the definition sidesteps $`c\Gamma_v(I)` entirely, so that development needs
+neither Lemma 7.2 nor Definition 7.3. This file instead takes clause (i),
+$`c\Gamma_v(I) = \Gamma_v`, as Wedhorn does in §7.1.1, and recovers the disjunctive form as a
+theorem:
 {forward (full := TauCeti.ValuationSpectrum.mem_spvOfIdeal_iff_forall_cofinalValue_or_characteristicSubgroup_eq_top)}`mem_spvOfIdeal_iff_forall_cofinalValue_or_characteristicSubgroup_eq_top`
 is essentially AINTLIB's definition, proved rather than assumed. The two routes agree by Lemma 7.4.
 
 ## Main definitions
 
-* {forward}`TauCeti.ValuationSpectrum.spvOfIdeal` : the subset `Spv (A, I)` of `Spv A`.
+* {forward}`TauCeti.ValuationSpectrum.spvOfIdeal` : the subset $`\operatorname{Spv}(A, I)` of the
+  valuation spectrum {name}`TauCeti.ValuationSpectrum` of $`A`.
 
 ## Main results
 
 * {forward (full := TauCeti.ValuationSpectrum.mem_spvOfIdeal_iff_forall_cofinalValue_or_characteristicSubgroup_eq_top)}`mem_spvOfIdeal_iff_forall_cofinalValue_or_characteristicSubgroup_eq_top`:
-  *Lemma 7.4* at the `Spv` level — the criterion in the form a consumer can actually check.
-* {forward}`TauCeti.ValuationSpectrum.mem_spvOfIdeal_top_iff` : `Spv (A, A)` consists of the points
-  with full characteristic group.
+  *Lemma 7.4* at the level of {name}`TauCeti.ValuationSpectrum` — the criterion in the form a
+  consumer can actually check.
+* {forward}`TauCeti.ValuationSpectrum.mem_spvOfIdeal_top_iff` : $`\operatorname{Spv}(A, A)`
+  consists of the points with full characteristic group.
 * {forward}`TauCeti.ValuationSpectrum.mem_range_trivialSection_of_mem_spvOfIdeal_top` : a point of
-  `Spv (A, A)` whose values are all at most $`1` is a trivial valuation.
+  $`\operatorname{Spv}(A, A)` whose values are all at most $`1` is a trivial valuation.
 * {forward}`TauCeti.ValuationSpectrum.mem_spvOfIdeal_iff` : membership unfolded through the
   canonical valuation, and {forward}`TauCeti.ValuationSpectrum.mem_spvOfIdeal_ofValuation` :
   membership tested on an arbitrary representative, which is what makes the definition usable.
@@ -69,6 +72,11 @@ is essentially AINTLIB's definition, proved rather than assumed. The two routes 
 ## References
 
 * T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.1.1 and Lemma 7.4
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-commit]: https://github.com/CBirkbeck/AINTLIB/commit/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-SpvAI]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAI.lean
+[AINTLIB-SpvAI-91]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAI.lean#L91
 -/
 
 public section

@@ -13,57 +13,67 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Cocycle-twisted convolution and involution on `C_c(G, A)`
+# Cocycle-twisted convolution and involution on $`C_c(G, A)`
 
-Given a point-norm continuous action `α` of a topological group `G` on a possibly nonunital
-C⋆-algebra `A` and a normalized continuous central multiplier cocycle `ω : CentralCocycle α`, the
-_twisted convolution_ against a measure `μ` on `G` is
+Given a point-norm continuous action $`\alpha` of a topological group $`G` on a possibly nonunital
+C⋆-algebra $`A` and a normalized continuous central multiplier cocycle $`\omega` (a term of
+{name}`TauCeti.CStarAction.CentralCocycle` $`\alpha`), the _twisted convolution_ against a
+measure $`\mu` on $`G` is
 
-`twistedConvolution ω μ f g s = ∫ r, (ω.value r (r⁻¹ * s)).snd (f r * α r (g (r⁻¹ * s))) ∂μ`,
+$$`(f *_\omega g)(s) = \int (\omega(r, r^{-1} s))_{\mathrm{snd}}\bigl(f(r)\, \alpha_r(g(r^{-1} s))\bigr) \, d\mu(r)`
 
-and the _twisted involution_ on compactly supported continuous coefficient functions is
+({forward}`TauCeti.CStarAction.twistedConvolution`), and the _twisted involution_ on compactly
+supported continuous coefficient functions is
 
-`ω.involution f s = c(s) • (star (ω.value s s⁻¹)).fst (α s (star (f s⁻¹)))`,
+$$`f^{*_\omega}(s) = c(s) \cdot (\omega(s, s^{-1})^*)_{\mathrm{fst}}\bigl(\alpha_s(f(s^{-1})^*)\bigr)`
 
-where `c` is Mathlib's modular character (`c(s) = Δ(s)⁻¹`). Because `ω` is central in `𝓜(ℂ, A)`,
-the left and right actions of `ω(r, r⁻¹ * s)` on `A` give the same value, and for `ω = 1` both
-operations reduce to `α.convolution μ` and `α.twistedInvolution`.
+({forward}`TauCeti.CStarAction.CentralCocycle.involution`), where $`c` is Mathlib's modular
+character ($`c(s) = \Delta(s)^{-1}`). Because $`\omega` is central in $`\mathcal{M}(\mathbb{C}, A)`,
+the left and right actions of $`\omega(r, r^{-1} s)` on $`A` give the same value, and for
+$`\omega = 1` both operations reduce to {name}`TauCeti.CStarAction.convolution` and
+{name}`TauCeti.CStarAction.twistedInvolution`.
 
-For any measure finite on compacts, `twistedConvolution` preserves continuity and compact support
-with `support (f *_ω g) ⊆ support f * support g`, giving a `ℂ`-bilinear map `ω.convolution μ` on
-`C_c(G, A)`. When `μ` is left-invariant, the `2`-cocycle identity makes `ω.convolution μ`
-associative, unitary norm preservation gives `∫ ‖f *_ω g‖ ≤ (∫ ‖f‖) * ∫ ‖g‖`, and `ω.involution`
-is involutive (using `α'_s(ω(s⁻¹, s)) = ω(s, s⁻¹)`), reverses products
-`(f *_ω g)^{*_ω} = g^{*_ω} *_ω f^{*_ω}`, and preserves the `L¹` norm of `μ`. No
-unitality, separability, second countability, or σ-finiteness is assumed.
+For any measure finite on compacts, {forward}`TauCeti.CStarAction.twistedConvolution` preserves
+continuity and compact support with
+$`\operatorname{support}(f *_\omega g) \subseteq \operatorname{support} f \cdot \operatorname{support} g`,
+giving a {lean}`ℂ`-bilinear map {forward}`TauCeti.CStarAction.CentralCocycle.convolution` on
+$`C_c(G, A)`. When $`\mu` is left-invariant, the $`2`-cocycle identity makes this convolution
+associative, unitary norm preservation gives
+$`\int \|f *_\omega g\| \le (\int \|f\|) \cdot \int \|g\|`, and the twisted involution is
+involutive (using $`\alpha'_s(\omega(s^{-1}, s)) = \omega(s, s^{-1})`), reverses products
+$`(f *_\omega g)^{*_\omega} = g^{*_\omega} *_\omega f^{*_\omega}`, and preserves the $`L^1` norm
+of $`\mu`. No unitality, separability, second countability, or σ-finiteness is assumed.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.twistedConvolution`: cocycle-twisted convolution of functions `G → A`.
-* `TauCeti.CStarAction.CentralCocycle.convolution`: cocycle-twisted convolution bundled as a
-  `ℂ`-bilinear map on `C_c(G, A)`.
-* `TauCeti.CStarAction.CentralCocycle.involution`: cocycle-twisted conjugate-linear involution on
-  `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.twistedConvolution`: cocycle-twisted convolution of functions
+  $`G \to A`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.convolution`: cocycle-twisted convolution bundled
+  as a {lean}`ℂ`-bilinear map on $`C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.involution`: cocycle-twisted conjugate-linear
+  involution on $`C_c(G, A)`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCocycle.support_convolution_subset`:
-  `support (f *_ω g) ⊆ support f * support g`.
-* `TauCeti.CStarAction.CentralCocycle.convolution_assoc`: associativity of `ω.convolution μ` for
-  left-invariant `μ`.
-* `TauCeti.CStarAction.CentralCocycle.integral_norm_convolution_le`: `L¹` submultiplicativity.
-* `TauCeti.CStarAction.CentralCocycle.involution_involution`: involutivity of `ω.involution`.
-* `TauCeti.CStarAction.CentralCocycle.integral_norm_involution`: `L¹` isometry of `ω.involution`
-  against a left-invariant measure.
-* `TauCeti.CStarAction.CentralCocycle.involution_convolution`:
-  `ω.involution (ω.convolution μ f g) = ω.convolution μ (ω.involution g) (ω.involution f)`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.support_convolution_subset`:
+  $`\operatorname{support}(f *_\omega g) \subseteq \operatorname{support} f \cdot \operatorname{support} g`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.convolution_assoc`: associativity of the twisted
+  convolution for left-invariant $`\mu`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.integral_norm_convolution_le`: $`L^1`
+  submultiplicativity.
+* {forward}`TauCeti.CStarAction.CentralCocycle.involution_involution`: involutivity of the twisted
+  involution.
+* {forward}`TauCeti.CStarAction.CentralCocycle.integral_norm_involution`: $`L^1` isometry of the
+  twisted involution against a left-invariant measure.
+* {forward}`TauCeti.CStarAction.CentralCocycle.involution_convolution`:
+  $`(f *_\omega g)^{*_\omega} = g^{*_\omega} *_\omega f^{*_\omega}`.
 
 ## References
 
 * Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Proposition 2.4.
 * Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the modular character
-  convention `c = Δ⁻¹`.
+  convention $`c = \Delta^{-1}`.
 -/
 
 public section

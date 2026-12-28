@@ -15,58 +15,73 @@ set_option doc.verso true
 /-!
 # Twisted covariant pairs and their vector-valued integrated forms
 
-Given a point-norm continuous action `α` of a topological group `G` on a possibly nonunital
-C⋆-algebra `A` and a normalized continuous central multiplier cocycle `ω : CentralCocycle α`, a
-_twisted covariant pair_ `(π, U)` on a Hilbert space `H` consists of a nondegenerate
-`⋆`-representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` together with a strongly continuous unitary family
-`U : G → unitary (H →L[ℂ] H)` satisfying `U 1 = 1`, the covariance identity
-`U_s π(a) U_s* = π(α_s(a))`, and the projective law `U_s U_t = π'(ω(s, t)) U_{s * t}`, where `π'` is
-the unique multiplier extension `NonUnitalStarAlgHom.multiplierExtension`. Unless `π'(ω)` is
-trivial, `U` is not a group homomorphism.
+Given a point-norm continuous action $`\alpha` of a topological group $`G` on a possibly nonunital
+C⋆-algebra $`A` and a normalized continuous central multiplier cocycle $`\omega` (a
+{name (full := TauCeti.CStarAction.CentralCocycle)}`CentralCocycle` of $`\alpha`), a
+_twisted covariant pair_ $`(\pi, U)` on a Hilbert space $`H` consists of a nondegenerate
+$`\star`-representation $`\pi \colon A \to \mathcal{B}(H)` (a non-unital $`\star`-algebra
+homomorphism over $`\mathbb{C}`) together with a strongly continuous family
+$`U \colon G \to \mathcal{B}(H)` of {name}`unitary` operators satisfying $`U_1 = 1`, the
+covariance identity $`U_s \pi(a) U_s^* = \pi(\alpha_s(a))`, and the projective law
+$`U_s U_t = \pi'(\omega(s, t)) U_{s t}`, where $`\pi'` is the unique multiplier extension
+{name}`NonUnitalStarAlgHom.multiplierExtension`. Unless $`\pi'(\omega)` is trivial, $`U` is not a
+group homomorphism.
 
-For a compactly supported continuous coefficient function `f : C_c(G, A)` and a measure `μ` finite
-on compacts, the _integrated form_ is the bounded operator defined by Hilbert-space vector
-integration (`NonUnitalStarAlgHom.integratedOperator`)
+For a compactly supported continuous coefficient function $`f \in C_c(G, A)` and a measure $`\mu`
+finite on compacts, the _integrated form_ is the bounded operator defined by Hilbert-space vector
+integration ({name}`NonUnitalStarAlgHom.integratedOperator`)
 
-`P.integratedOperator μ f v = ∫ s, P.pi (f s) (U_s v) ∂μ`,
+$$`(P.\operatorname{integratedOperator}\ \mu\ f)(v) = \int P.\pi(f(s))(U_s v)\,d\mu(s),`
 
-bounded in operator norm by `∫ s, ‖f s‖ ∂μ`. No operator-norm continuity of `U`, unitality of `A`,
-separability, second countability, or σ-finiteness of `μ` is assumed. Covariance and the projective
-law combine into the algebraic identity
-`P.pi (f r) U_r P.pi (g t) U_t = P.pi (f r * α_r(g t) * ω(r, t)) U_{r * t}`
-(`CentralCovariantPair.pi_mul_unitaryMap_mul`). When `μ` is left-invariant, compact-support Fubini
-together with left-translation invariance makes `P.integratedOperator μ` multiplicative for
-`twistedConvolution` (`centralIntegrated_twistedConvolution`). For left-invariant `μ`, the modular
-factor in `ω.involution` cancels inversion, so that `P.integratedOperator μ` sends `ω.involution` to
+bounded in operator norm by $`\int \|f(s)\|\,d\mu(s)`. No operator-norm continuity of $`U`,
+unitality of $`A`, separability, second countability, or σ-finiteness of $`\mu` is assumed.
+Covariance and the projective law combine into the algebraic identity
+$`P.\pi(f(r)) U_r P.\pi(g(t)) U_t = P.\pi(f(r) \alpha_r(g(t)) \omega(r, t)) U_{r t}`
+({forward}`TauCeti.CStarAction.CentralCovariantPair.pi_mul_unitaryMap_mul`). When $`\mu` is
+left-invariant, compact-support Fubini together with left-translation invariance makes the
+integrated form
+{forward (full := TauCeti.CStarAction.CentralCovariantPair.integratedOperator)}`integratedOperator`
+of $`P` at $`\mu` multiplicative for
+{name (full := TauCeti.CStarAction.twistedConvolution)}`twistedConvolution`
+({forward (full := TauCeti.CStarAction.centralIntegrated_twistedConvolution)}`centralIntegrated_twistedConvolution`).
+For left-invariant $`\mu`, the modular factor in the involution
+{name (full := TauCeti.CStarAction.CentralCocycle.involution)}`CentralCocycle.involution` of
+$`\omega` cancels inversion, so that the integrated form of $`P` at $`\mu` sends this involution to
 the operator adjoint.
 
-For the trivial cocycle `ω = 1`, `CentralCovariantPair H α 1` corresponds bijectively to
-nondegenerate `CovariantRepresentation α H` with matching integrated forms, while
-`CentralCovariantPair.ofScalar` constructs twisted covariant pairs for genuinely nontrivial scalar
-`unitary ℂ`-valued `2`-cocycles.
+For the trivial cocycle $`\omega = 1`, twisted covariant pairs
+({forward}`TauCeti.CStarAction.CentralCovariantPair`) on $`H` for $`\alpha` and $`1` correspond
+bijectively to nondegenerate
+{name (full := TauCeti.CStarAction.CovariantRepresentation)}`CovariantRepresentation`s of
+$`\alpha` on $`H` with matching integrated forms, while
+{forward}`TauCeti.CStarAction.CentralCovariantPair.ofScalar` constructs twisted covariant pairs for
+genuinely nontrivial scalar {lean}`unitary ℂ`-valued $`2`-cocycles.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CentralCovariantPair`: twisted covariant pair `(π, U)` for `(α, ω)`.
-* `TauCeti.CStarAction.CentralCovariantPair.comp`: pullback along `ContinuousMonoidHom`.
-* `TauCeti.CStarAction.CentralCovariantPair.toCovariantRepresentation` and
-  `TauCeti.CStarAction.CovariantRepresentation.toCentralCovariantPair`: comparison with untwisted
-  covariant representations at `ω = 1`.
-* `TauCeti.CStarAction.CentralCovariantPair.ofScalar`: twisted covariant pair from a scalar
+* {forward}`TauCeti.CStarAction.CentralCovariantPair`: twisted covariant pair $`(\pi, U)` for
+  $`(\alpha, \omega)`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.comp`: pullback along
+  {name}`ContinuousMonoidHom`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.toCovariantRepresentation` and
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.toCentralCovariantPair`: comparison with
+  untwisted covariant representations at $`\omega = 1`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.ofScalar`: twisted covariant pair from a scalar
   projective unitary representation.
-* `TauCeti.CStarAction.CentralCovariantPair.integratedOperator`: vector-valued integrated form on
-  `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.integratedOperator`: vector-valued integrated
+  form on $`C_c(G, A)`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCovariantPair.norm_integratedOperator_le`:
-  `‖P.integratedOperator μ f‖ ≤ ∫ s, ‖f s‖ ∂μ`.
-* `TauCeti.CStarAction.CentralCovariantPair.integratedOperator_convolution` and
-  `TauCeti.CStarAction.centralIntegrated_twistedConvolution`: multiplicativity under
-  `twistedConvolution` for left-invariant `μ`.
-* `TauCeti.CStarAction.CentralCovariantPair.integratedOperator_involution`:
-  `P.integratedOperator μ (ω.involution f) = star (P.integratedOperator μ f)` for left-invariant
-  `μ`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.norm_integratedOperator_le`:
+  $`\|P.\operatorname{integratedOperator}\ \mu\ f\| \le \int \|f(s)\|\,d\mu(s)`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.integratedOperator_convolution` and
+  {forward}`TauCeti.CStarAction.centralIntegrated_twistedConvolution`: multiplicativity under
+  {name (full := TauCeti.CStarAction.twistedConvolution)}`twistedConvolution` for left-invariant
+  $`\mu`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.integratedOperator_involution`:
+  $`P.\operatorname{integratedOperator}\ \mu\ (\omega.\operatorname{involution}\ f) = (P.\operatorname{integratedOperator}\ \mu\ f)^*`
+  for left-invariant $`\mu`.
 
 ## References
 

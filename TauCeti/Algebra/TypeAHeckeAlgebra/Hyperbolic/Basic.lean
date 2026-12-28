@@ -19,72 +19,82 @@ set_option doc.verso true
 /-!
 # Hyperbolic parameters and the stabilization constants of the Ocneanu trace
 
-Let `s = q + q⁻¹` be a unit. The generator `T i` of the infinite type-A Hecke algebra has the
-two eigenvalues `q` and `-q⁻¹`, and
-`P i = s⁻¹ • (T i + q⁻¹)` is the idempotent eigenprojection for `q`, so that
-`T i = q • P i - q⁻¹ • (1 - P i)` and `T i⁻¹ = q⁻¹ • P i - q • (1 - P i)`. A Markov trace with
-parameter `z` multiplies by the projection parameter `η` when the last projection is appended,
-where `z = q * η - q⁻¹ * (1 - η)`, that is `η = (z + q⁻¹) / (q + q⁻¹)`. These general facts are in
-`TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Basic`.
+Let $`s = q + q^{-1}` be a unit. The generator $`T_i` of the infinite type-A Hecke algebra has
+the two eigenvalues $`q` and $`-q^{-1}`, and
+$`P_i = s^{-1} (T_i + q^{-1})` is the idempotent eigenprojection for $`q`, so that
+$`T_i = q P_i - q^{-1} (1 - P_i)` and $`T_i^{-1} = q^{-1} P_i - q (1 - P_i)`. A Markov trace
+with parameter $`z` multiplies by the projection parameter $`\eta` when the last projection is
+appended, where $`z = q \eta - q^{-1} (1 - \eta)`, that is
+$`\eta = (z + q^{-1}) / (q + q^{-1})`. These general facts are in
+{module}`TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Basic`.
 
-Over `ℂ`, put `q = exp (-θ)` (`TauCeti.hyperbolicHeckeParam`) and rescale the braid generators to
-`γ i = I * exp (-α) • T i` (`TauCeti.InfiniteTypeAHeckeAlgebra.hyperbolicGen`). In terms of the
+Over $`\mathbb{C}`, put $`q = \exp(-\theta)` ({forward}`TauCeti.hyperbolicHeckeParam`) and
+rescale the braid generators to $`\gamma_i = i \exp(-\alpha) T_i`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.hyperbolicGen`). In terms of the
 eigenprojection,
 
-`γ i = I • (exp (-α - θ) • P i - exp (-α + θ) • (1 - P i))`,
+$`\gamma_i = i (\exp(-\alpha - \theta) P_i - \exp(-\alpha + \theta) (1 - P_i))`,
 
-and `γ i` satisfies the skein identity `exp α • γ + exp (-α) • γ⁻¹ + 2 I sinh θ = 0`. The positive
-and negative stabilization constants of a Markov trace, `a = τ (γ n)` and `b = τ (γ n⁻¹)`, are
+and $`\gamma_i` satisfies the skein identity
+$`\exp(\alpha) \gamma + \exp(-\alpha) \gamma^{-1} + 2 i \sinh(\theta) = 0`. The positive
+and negative stabilization constants of a Markov trace, $`a = \tau(\gamma_n)` and
+$`b = \tau(\gamma_n^{-1})`, are
 
-`a = I * (exp (-α - θ) * η - exp (-α + θ) * (1 - η))` and
-`b = -I * (exp (α + θ) * η - exp (α - θ) * (1 - η))`,
+$`a = i (\exp(-\alpha - \theta) \eta - \exp(-\alpha + \theta) (1 - \eta))` and
+$`b = -i (\exp(\alpha + \theta) \eta - \exp(\alpha - \theta) (1 - \eta))`,
 
-and they also govern the stabilization `x ↦ x * γ n` of every `x` in the stage of the first
-`n + 1` strands. When `cosh α * cosh θ ≠ 0`, the two constants are equal exactly when
+and they also govern the stabilization $`x \mapsto x \gamma_n` of every $`x` in the stage of the
+first $`n + 1` strands. When $`\cosh(\alpha) \cosh(\theta) \ne 0`, the two constants are equal
+exactly when
 
-`η = cosh (α - θ) / (2 * cosh α * cosh θ) = (1 - tanh α * tanh θ) / 2`
-(`TauCeti.hyperbolicProjParam`),
+$`\eta = \cosh(\alpha - \theta) / (2 \cosh(\alpha) \cosh(\theta)) = (1 - \tanh(\alpha) \tanh(\theta)) / 2`
+({forward}`TauCeti.hyperbolicProjParam`),
 
-and their common value is then `-I * sinh θ / cosh α`. If moreover `sinh θ ≠ 0`, the
-normalization `C * λ * a = 1 = C * λ⁻¹ * b` of the braid-closure invariant is solved by `λ = 1`
-and `C = I * cosh α / sinh θ`. Precomposing the trace with the complement automorphism, which
-exchanges the two eigenprojections, replaces `η` by `1 - η`, and the condition becomes
-`η = (1 + tanh α * tanh θ) / 2` (`TauCeti.hyperbolicWenzlProjParam`).
+and their common value is then $`-i \sinh(\theta) / \cosh(\alpha)`. If moreover
+$`\sinh(\theta) \ne 0`, the normalization $`C \lambda a = 1 = C \lambda^{-1} b` of the
+braid-closure invariant is solved by $`\lambda = 1` and $`C = i \cosh(\alpha) / \sinh(\theta)`.
+Precomposing the trace with the complement automorphism, which exchanges the two
+eigenprojections, replaces $`\eta` by $`1 - \eta`, and the condition becomes
+$`\eta = (1 + \tanh(\alpha) \tanh(\theta)) / 2` ({forward}`TauCeti.hyperbolicWenzlProjParam`).
 
-The parameter `η` is free here: the statements identify which Markov traces have equal
+The parameter $`\eta` is free here: the statements identify which Markov traces have equal
 stabilization constants, and assert nothing about positivity.
 
 ## Main definitions
 
-* `TauCeti.hyperbolicHeckeParam`: the Hecke parameter `q = exp (-θ)` as a unit.
-* `TauCeti.hyperbolicProjParam`: the native hyperbolic projection parameter
-  `(1 - tanh α * tanh θ) / 2`.
-* `TauCeti.hyperbolicWenzlProjParam`: Wenzl's complementary hyperbolic projection parameter
-  `(1 + tanh α * tanh θ) / 2`.
-* `TauCeti.hyperbolicWritheUnit`: the writhe-rescaling unit `I * exp (-α)` of `ℂ`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.hyperbolicGen`: the rescaled generator `I * exp (-α) • T i`,
-  as a unit.
+* {forward}`TauCeti.hyperbolicHeckeParam`: the Hecke parameter $`q = \exp(-\theta)` as a unit.
+* {forward}`TauCeti.hyperbolicProjParam`: the native hyperbolic projection parameter
+  $`(1 - \tanh(\alpha) \tanh(\theta)) / 2`.
+* {forward}`TauCeti.hyperbolicWenzlProjParam`: Wenzl's complementary hyperbolic projection
+  parameter $`(1 + \tanh(\alpha) \tanh(\theta)) / 2`.
+* {forward}`TauCeti.hyperbolicWritheUnit`: the writhe-rescaling unit $`i \exp(-\alpha)` of
+  $`\mathbb{C}`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.hyperbolicGen`: the rescaled generator
+  $`i \exp(-\alpha) T_i`, as a unit.
 
 ## Main results
 
-* `TauCeti.hyperbolicProjParam_eq_cosh_sub_div` and
-  `TauCeti.hyperbolicWenzlProjParam_eq_cosh_add_div`: hyperbolic-cosine forms of the two projection
-  parameters.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.val_hyperbolicGen_eq_eigenprojection` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.hyperbolicGen_skein`: the two-eigenvalue form of `γ i` and its
-  skein identity.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_mul_hyperbolicGen` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_mul_inv_hyperbolicGen`: the two
+* {forward}`TauCeti.hyperbolicProjParam_eq_cosh_sub_div` and
+  {forward}`TauCeti.hyperbolicWenzlProjParam_eq_cosh_add_div`: hyperbolic-cosine forms of the
+  two projection parameters.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.val_hyperbolicGen_eq_eigenprojection` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.hyperbolicGen_skein`: the two-eigenvalue form of
+  $`\gamma_i` and its skein identity.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_mul_hyperbolicGen` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_mul_inv_hyperbolicGen`: the two
   stabilization constants.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_eq_map_inv_iff` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_eq_map_inv_iff_wenzl`: *the
-  two stabilization constants agree exactly when `η = hyperbolicProjParam α θ` (or
-  `η_W = hyperbolicWenzlProjParam α θ`).*
-* `TauCeti.hyperbolicStabilization_eq_neg_I_mul_sinh_div_cosh` and
-  `TauCeti.hyperbolicStabilization_normalization`:
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_eq_map_inv_iff`
+  and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_eq_map_inv_iff_wenzl`:
+  _the two stabilization constants agree exactly when
+  {forward_lean (ns := TauCeti)}`η = hyperbolicProjParam α θ` (or
+  $`\eta_W = \operatorname{hyperbolicWenzlProjParam}(\alpha, \theta)`)._
+* {forward}`TauCeti.hyperbolicStabilization_eq_neg_I_mul_sinh_div_cosh` and
+  {forward}`TauCeti.hyperbolicStabilization_normalization`:
   the common value and the normalization constants.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_complementEquiv_hyperbolicGen_eq_iff`: the
-  same condition `η = hyperbolicWenzlProjParam α θ` for the complementary eigenprojection.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_complementEquiv_hyperbolicGen_eq_iff`:
+  the same condition {forward_lean (ns := TauCeti)}`η = hyperbolicWenzlProjParam α θ` for the
+  complementary eigenprojection.
 
 ## References
 

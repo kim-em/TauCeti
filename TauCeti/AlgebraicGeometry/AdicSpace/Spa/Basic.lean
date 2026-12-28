@@ -13,13 +13,14 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The underlying set of the adic spectrum `Spa (A, A⁺)`
+# The underlying set of the adic spectrum $`\operatorname{Spa}(A, A^+)`
 
 *The set-level construction beneath Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1),
 Definition 7.23.*
 
-For a subring $`A^+` of a commutative ring $`A` with a topology, `spa A⁺` is the set of continuous
-points of `Spv A` that are sub-unit on $`A^+`:
+For a subring $`A^+` of a commutative ring $`A` with a topology,
+{forward}`TauCeti.ValuationSpectrum.spa` of $`A^+` is the set of continuous points of
+$`\operatorname{Spv}(A)` that are sub-unit on $`A^+`:
 
 ```
 spa A⁺ = {v ∈ cont A | v(a) ≤ 1 for every a ∈ A⁺}.
@@ -27,23 +28,26 @@ spa A⁺ = {v ∈ cont A | v(a) ≤ 1 for every a ∈ A⁺}.
 
 This is stated for arbitrary data — the file assumes {forward_lean}`[TopologicalSpace A]` and
 nothing relating the topology to the ring operations, and asks nothing of the subring. It *is*
-Wedhorn's adic spectrum `Spa (A, A⁺)` under the hypotheses his Definition 7.23 carries: $`A` a Huber
-ring (so in particular a topological ring, which is also what makes membership in
-$`\operatorname{cont}(A)` Wedhorn's Definition 7.7) and $`A^+` a ring of integral elements. Those
-hypotheses enter only where theorems need them — spectrality (Wedhorn Theorem 7.35) is the first
-such theorem, and it lives with the `Spv (A, I)` machinery it consumes, not in this file. This
-mirrors how {forward_lean (ns := TauCeti.ValuationSpectrum)}`cont` itself is defined below its
-Wedhorn hypotheses.
+Wedhorn's adic spectrum $`\operatorname{Spa}(A, A^+)` under the hypotheses his Definition 7.23
+carries: $`A` a Huber ring (so in particular a topological ring, which is also what makes
+membership in $`\operatorname{cont}(A)` Wedhorn's Definition 7.7) and $`A^+` a ring of integral
+elements. Those hypotheses enter only where theorems need them — spectrality (Wedhorn Theorem
+7.35) is the first such theorem, and it lives with the $`\operatorname{Spv}(A, I)` machinery it
+consumes, not in this file. This mirrors how
+{forward_lean (ns := TauCeti.ValuationSpectrum)}`cont` itself is defined below its Wedhorn
+hypotheses.
 
-The plus ring is an explicit `Subring A` argument and the spectrum is a `Set (Spv A)`, so a point
-is a valuation up to equivalence with no chosen value group, and the subspace topology is the one
-the coercion `↥(spa Aplus)` carries. (The `SpaPoint` of mathlib4#42315 instead bundles a
-representative valuation with a chosen value group; the subspace form here needs no choice of
-representative.)
+The plus ring is an explicit argument, a {name}`Subring` of $`A`, and the spectrum is a {name}`Set`
+of points of $`\operatorname{Spv}(A)`, so a point is a valuation up to equivalence with no chosen
+value group, and the subspace topology is the one the coercion of
+{forward}`TauCeti.ValuationSpectrum.spa` of the plus ring to a type carries. (The SpaPoint
+structure of mathlib4#42315 instead bundles a representative valuation with a chosen value group;
+the subspace form here needs no choice of representative.)
 
 ## Main definitions
 
-* {forward}`TauCeti.ValuationSpectrum.spa` : the adic spectrum of $`(A, A^+)`, as a `Set (Spv A)`.
+* {forward}`TauCeti.ValuationSpectrum.spa` : the adic spectrum of $`(A, A^+)`, as a set of points of
+  $`\operatorname{Spv}(A)`.
 
 ## Main results
 
@@ -51,32 +55,35 @@ representative.)
   {forward}`TauCeti.ValuationSpectrum.mem_spa_iff` : the set-level and membership-level
   characterizations — the definition is not exposed across the module boundary, so these two are
   the exported interface.
-* {forward}`TauCeti.ValuationSpectrum.valuation_le_one_of_mem_spa` : a point of `Spa (A, A⁺)` has
-  valuation at most $`1` on $`A^+`.
-* {forward}`TauCeti.ValuationSpectrum.valuation_units_eq_one_of_mem_spa` : a point of `Spa (A, A⁺)`
-  has valuation $`1` on every unit $`u` with $`u, u^{-1} \in A^+`.
-* {forward}`TauCeti.ValuationSpectrum.spa_subset_cont` : every point of `Spa (A, A⁺)` is continuous
-  (`Spa (A, A⁺) ⊆ Cont A`).
+* {forward}`TauCeti.ValuationSpectrum.valuation_le_one_of_mem_spa` : a point of
+  $`\operatorname{Spa}(A, A^+)` has valuation at most $`1` on $`A^+`.
+* {forward}`TauCeti.ValuationSpectrum.valuation_units_eq_one_of_mem_spa` : a point of
+  $`\operatorname{Spa}(A, A^+)` has valuation $`1` on every unit $`u` with $`u, u^{-1} \in A^+`.
+* {forward}`TauCeti.ValuationSpectrum.spa_subset_cont` : every point of
+  $`\operatorname{Spa}(A, A^+)` is continuous
+  ($`\operatorname{Spa}(A, A^+) \subseteq \operatorname{Cont}(A)`).
 * {forward}`TauCeti.ValuationSpectrum.spa_antitone` : the spectrum shrinks as the plus ring grows.
 * {forward}`TauCeti.ValuationSpectrum.spa_integralClosure` : replacing the plus ring by its integral
-  closure leaves `Spa` unchanged.
+  closure leaves $`\operatorname{Spa}` unchanged.
 * {forward}`TauCeti.ValuationSpectrum.spa_topologicalClosure` : over a semitopological ring,
-  replacing the plus ring by its topological closure leaves `Spa` unchanged.
+  replacing the plus ring by its topological closure leaves $`\operatorname{Spa}` unchanged.
 * {forward}`TauCeti.ValuationSpectrum.spa_bot` : with the smallest plus ring, the image of
-  $`\mathbb{Z}`, the adic spectrum is all of `Cont A`.
+  $`\mathbb{Z}`, the adic spectrum is all of $`\operatorname{Cont}(A)`.
 * {forward}`TauCeti.ValuationSpectrum.spa_eq_cont_of_denseRange_intCast` : when $`\mathbb{Z}` has
-  dense image in a semitopological ring $`A`, `Spa (A, A⁺) = Cont A` for every plus ring $`A^+`.
+  dense image in a semitopological ring $`A`,
+  $`\operatorname{Spa}(A, A^+) = \operatorname{Cont}(A)` for every plus ring $`A^+`.
 * {forward}`TauCeti.ValuationSpectrum.spa_eq_empty_of_one_mem_closure_zero` : if
   {lean}`1 ∈ closure {0}` in a commutative ring $`A` with separately continuous addition, then
-  `Spa(A, A⁺) = ∅` for any plus ring $`A^+` (the `1 ∈ closure {0} → Spa(A, A⁺) = ∅` half of Wedhorn
+  $`\operatorname{Spa}(A, A^+) = \emptyset` for any plus ring $`A^+` (the
+  $`1 \in \overline{\{0\}} \Rightarrow \operatorname{Spa}(A, A^+) = \emptyset` half of Wedhorn
   Proposition 7.49(1)).
 * {forward}`TauCeti.ValuationSpectrum.mem_spa_iff_of_discreteTopology` : over a discrete ring,
-  `Spa(A, A⁺)` consists of the points bounded by $`1` on $`A^+`, and
+  $`\operatorname{Spa}(A, A^+)` consists of the points bounded by $`1` on $`A^+`, and
   {forward}`TauCeti.ValuationSpectrum.mem_spa_top_iff_of_discreteTopology` is the case $`A^+ = A`.
 * {forward}`TauCeti.ValuationSpectrum.trivialSection_mem_spa_iff` : the trivial valuation of a prime
   is a point of the adic spectrum exactly when the prime is open, for any plus ring.
-* {forward}`TauCeti.ValuationSpectrum.isOpen_setOf_notMem_supp` : the points of `Spa (A, A⁺)` off
-  the support of an element form an open subset.
+* {forward}`TauCeti.ValuationSpectrum.isOpen_setOf_notMem_supp` : the points of
+  $`\operatorname{Spa}(A, A^+)` off the support of an element form an open subset.
 * {forward}`TauCeti.ValuationSpectrum.eq_top_of_spa_eq_empty` : an empty adic spectrum forces every
   open ideal to be the unit ideal. The converse and the full separated-quotient criterion of Wedhorn
   Proposition 7.49(1) require the Huber-pair hypotheses and are proved in
@@ -86,20 +93,27 @@ representative.)
 
 {forward (full := TauCeti.ValuationSpectrum.trivialSection_mem_spa_iff)}`trivialSection_mem_spa_iff`
 is the trivial-valuation witness of AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
-branch `dev/adic-spaces` at commit [37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae],
-project `projects/AdicSpaces/`, file `Adic spaces/AdicSpectrum.lean`, section `Prop752`, with the
-valuation-spectrum vocabulary adapted to this repository's `Spv`/{name}`ValuativeRel` interface and
+branch [dev/adic-spaces][AINTLIB-branch] at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], project
+[projects/AdicSpaces/][AINTLIB-project], file [Adic spaces/AdicSpectrum.lean][AINTLIB-file],
+section [Prop752][AINTLIB-148], with the valuation-spectrum vocabulary adapted to this
+repository's {name}`TauCeti.ValuationSpectrum`/{name}`ValuativeRel` interface and
 the introduction direction strengthened to an equivalence. It reached this file by being factored
 out of {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.Points`, which had used it inline.
 
 ## References
 
 * T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.23 and Proposition 7.49.
-* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit [37bbdaeb][AINTLIB-37bbdae], `projects/AdicSpaces/Adic spaces/AdicSpectrum.lean`.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch [dev/adic-spaces][AINTLIB-branch],
+  commit [37bbdaeb][AINTLIB-37bbdae],
+  [projects/AdicSpaces/Adic spaces/AdicSpectrum.lean][AINTLIB-file].
 
 [AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 [AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-branch]: https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces
+[AINTLIB-project]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces
+[AINTLIB-file]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AdicSpectrum.lean
+[AINTLIB-148]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/AdicSpectrum.lean#L148
 -/
 
 public section

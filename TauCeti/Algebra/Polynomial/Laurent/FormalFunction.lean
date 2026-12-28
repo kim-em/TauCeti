@@ -13,20 +13,22 @@ set_option doc.verso true
 /-!
 # Laurent-polynomial action on arbitrary coefficient families
 
-The `AddMonoidAlgebra` convolution action from
-`Mathlib.Algebra.MonoidAlgebra.PointwiseSMul` is enabled by `open scoped MonoidAlgebra`.
-Its coefficient formula is `(g • f) n = ∑ₖ g.coeff k • f (n - k)`. Read an arbitrary
-family `f : ℤ → M` as the formal series `∑ᵢ f i z^i`; its derivative has coefficient
-`(i + 1) • f (i + 1)`. The results provide the coefficient product rule and formal-residue
-integration by parts for finite Laurent-polynomial multipliers in vertex-operator calculus.
-Only the scalar polynomial has finite support. The family may have arbitrary support,
+The {name}`AddMonoidAlgebra` convolution action from
+{module}`Mathlib.Algebra.MonoidAlgebra.PointwiseSMul` is enabled by
+{lit}`open scoped MonoidAlgebra`. Its coefficient formula is
+$`(g \cdot f)(n) = \sum_k \operatorname{coeff}(g, k) \cdot f(n - k)`. Read an arbitrary
+family $`f : \mathbb{Z} \to M` as the formal series $`\sum_i f(i) z^i`; its derivative has
+coefficient $`(i + 1) \cdot f(i + 1)`. The results provide the coefficient product rule and
+formal-residue integration by parts for finite Laurent-polynomial multipliers in vertex-operator
+calculus. Only the scalar polynomial has finite support. The family may have arbitrary support,
 and all integer indices are retained. The coefficient ring may be noncommutative and
 have arbitrary characteristic.
 
 The finite-scalar formal-action comparison adapts Fedor K. Popov's Lean\_VOA
-`VOA/Maintained/Foundations/Foundations/FormalCalculus.lean`, revision
-`72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`, declarations `VOA.lpSMul`,
-`VOA.deriv_lpSMul` and `VOA.res_lpSMul_deriv`. The source uses complex formal distributions;
+[VOA/Maintained/Foundations/Foundations/FormalCalculus.lean][FormalCalculus],
+revision [72b113f91d3c][VOA-commit], specifically the source's
+Laurent-polynomial action on formal families, its derivative product rule and its residue
+integration-by-parts lemma. The source uses complex formal distributions;
 here the existing native Laurent carrier and scoped action are retained over a general ring.
 We deeply thank Fedor K. Popov for the formalization and Leonardo Rastelli for the underlying
 VOA mathematics. The source's Apache-2.0 copyright and author credit are retained above.
@@ -34,11 +36,16 @@ VOA mathematics. The source's Apache-2.0 copyright and author credit are retaine
 ## References
 
 * Fedor K. Popov, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA),
-  fork `jcguu95/Lean_VOA`, revision `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`,
-  `VOA/Maintained/Foundations/Foundations/FormalCalculus.lean`,
-  `VOA.lpSMul`, `VOA.deriv_lpSMul`, `VOA.res_lpSMul_deriv` (Apache-2.0).
-* Scott Carnahan, Mathlib `Mathlib/Algebra/MonoidAlgebra/PointwiseSMul.lean`,
+  fork [jcguu95/Lean\_VOA](https://github.com/jcguu95/Lean_VOA), revision
+  [72b113f91d3c][VOA-commit],
+  [VOA/Maintained/Foundations/Foundations/FormalCalculus.lean][FormalCalculus]
+  (Lean\_VOA's Laurent-polynomial action, derivative product rule and residue
+  integration-by-parts lemma; Apache-2.0).
+* Scott Carnahan, Mathlib {module}`Mathlib.Algebra.MonoidAlgebra.PointwiseSMul`,
   the scoped convolution action on arbitrary function families.
+
+[FormalCalculus]: https://github.com/jcguu95/Lean_VOA/blob/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained/Foundations/Foundations/FormalCalculus.lean
+[VOA-commit]: https://github.com/jcguu95/Lean_VOA/commit/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1
 -/
 
 public section

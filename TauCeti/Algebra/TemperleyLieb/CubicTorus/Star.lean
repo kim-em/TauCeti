@@ -17,48 +17,54 @@ set_option doc.verso true
 /-!
 # The adjoint on the cubic quantum torus
 
-The cubic quantum torus `G_N = CubicTorus N` of `TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic`
-has basis `W(a)`, `a : Fin N → ZMod 3`, with `W(a) W(b) = α(a, b) W(a + b)` for the factor set
-`α(a, b) = ω ^ (2 B(a, b))`, where `B` is the alternating chain form and `ω = exp (2 π i / 3)`.
-This file equips `G_N` with its _adjoint_, the conjugate-linear map
-`(Σ z_a W(a))⋆ = Σ conj(z_a) W(-a)`. It is the adjoint of a twisted group algebra from
-`TauCeti.Algebra.MonoidAlgebra.Twisted.Star`, which applies because
-`conj (α(a, b)) = ω ^ (-2 B(a, b)) = α(-b, -a)`, so `G_N` is a star algebra in which every `W(a)`,
-in particular every site unitary `U_j`, is unitary, and every `p_j = 3⁻¹ (1 + U_j + U_j ^ 2)` is a
-self-adjoint idempotent. The inversion `θ_N : W(a) ↦ W(-a)` commutes with the adjoint, so the
-inversion-fixed subalgebra `C_N` is closed under it and is a star subalgebra
-(`cubicFixedStarSubalgebra`), and so does the inclusion `I_N : W(a) ↦ W(a, 0)` of `G_N` in
-`G_(N+1)`.
+The cubic quantum torus $`G_N`, that is {name}`TauCeti.TemperleyLieb.CubicTorus` of $`N`, of
+{module}`TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic` has basis $`W(a)`,
+$`a \colon \operatorname{Fin} N \to \mathbb{Z}/3`, with $`W(a) W(b) = \alpha(a, b) W(a + b)` for
+the factor set $`\alpha(a, b) = \omega^{2 B(a, b)}`, where $`B` is the alternating chain form and
+$`\omega = \exp(2 \pi i / 3)`. This file equips $`G_N` with its _adjoint_, the conjugate-linear
+map $`(\sum_a z_a W(a))^\star = \sum_a \overline{z_a} W(-a)`. It is the adjoint of a twisted group
+algebra from {module}`TauCeti.Algebra.MonoidAlgebra.Twisted.Star`, which applies because
+$`\overline{\alpha(a, b)} = \omega^{-2 B(a, b)} = \alpha(-b, -a)`, so $`G_N` is a star algebra in
+which every $`W(a)`, in particular every site unitary $`U_j`, is unitary, and every
+$`p_j = 3^{-1} (1 + U_j + U_j^2)` is a self-adjoint idempotent. The inversion
+$`\theta_N : W(a) \mapsto W(-a)` commutes with the adjoint, so the inversion-fixed subalgebra
+$`C_N` is closed under it and is a star subalgebra
+({forward}`TauCeti.TemperleyLieb.cubicFixedStarSubalgebra`), and so does the inclusion
+$`I_N : W(a) \mapsto W(a, 0)` of $`G_N` in $`G_{N+1}`.
 
-The scalar coefficient `s_N`, the coefficient of `W(0) = 1`, is compatible with the adjoint.
-Since `α(-a, a) = 1`, it satisfies the Parseval identity `s_N(x⋆ x) = Σ_a conj(x_a) x_a`. Hence
-`s_N` is a positive functional with trivial null space (`cubicStarPositiveFunctional`,
-`nullSubmodule_cubicStarPositiveFunctional`): a faithful normalized positive trace on `G_N`. This
-is what identifies the kernel of the comparison map from the Temperley–Lieb algebra at `δ = √3`
-with the trace radical, in `TauCeti.Algebra.TemperleyLieb.CubicTorus.Quotient`.
+The scalar coefficient $`s_N`, the coefficient of $`W(0) = 1`, is compatible with the adjoint.
+Since $`\alpha(-a, a) = 1`, it satisfies the Parseval identity
+$`s_N(x^\star x) = \sum_a \overline{x_a} x_a`. Hence $`s_N` is a positive functional with trivial
+null space ({forward}`TauCeti.TemperleyLieb.cubicStarPositiveFunctional` and
+{forward}`TauCeti.TemperleyLieb.nullSubmodule_cubicStarPositiveFunctional`): a faithful
+normalized positive trace on $`G_N`. This is what identifies the kernel of the comparison map from
+the Temperley–Lieb algebra at $`\delta = \sqrt{3}` with the trace radical, in
+{module -checked}`TauCeti.Algebra.TemperleyLieb.CubicTorus.Quotient`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.instIsStarFactorSetCubicFactor`: the factor set of `G_N` is compatible
-  with conjugation, so `G_N` carries the conjugate-linear adjoint.
-* `TauCeti.TemperleyLieb.cubicFixedStarSubalgebra`: the inversion-fixed subalgebra `C_N` as a
-  star subalgebra.
-* `TauCeti.TemperleyLieb.cubicStarPositiveFunctional`: the scalar coefficient as a positive
-  functional.
+* {forward}`TauCeti.TemperleyLieb.instIsStarFactorSetCubicFactor`: the factor set of $`G_N` is
+  compatible with conjugation, so $`G_N` carries the conjugate-linear adjoint.
+* {forward}`TauCeti.TemperleyLieb.cubicFixedStarSubalgebra`: the inversion-fixed subalgebra
+  $`C_N` as a star subalgebra.
+* {forward}`TauCeti.TemperleyLieb.cubicStarPositiveFunctional`: the scalar coefficient as a
+  positive functional.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.star_weyl`: the adjoint on the basis.
-* `TauCeti.TemperleyLieb.weyl_mem_unitary`, `TauCeti.TemperleyLieb.star_cubicSite` and
-  `TauCeti.TemperleyLieb.isStarProjection_cubicProjection`: the basis elements are unitary,
-  `U_j⋆ = U_j ^ 2`, and the `p_j` are projections.
-* `TauCeti.TemperleyLieb.cubicInversion_star`, `TauCeti.TemperleyLieb.star_mem_cubicFixed` and
-  `TauCeti.TemperleyLieb.cubicIncl_star`: the inversion and the inclusions commute with the
-  adjoint, and `C_N` is star-closed.
-* `TauCeti.TemperleyLieb.cubicScalarCoefficient_star_mul_self` and
-  `TauCeti.TemperleyLieb.cubicScalarCoefficient_star_mul_self_eq_zero_iff`: the Parseval identity
-  and faithfulness of the scalar coefficient.
-* `TauCeti.TemperleyLieb.cubicIncl_injective`: the inclusion `I_N` is injective.
+* {forward}`TauCeti.TemperleyLieb.star_weyl`: the adjoint on the basis.
+* {forward}`TauCeti.TemperleyLieb.weyl_mem_unitary`,
+  {forward}`TauCeti.TemperleyLieb.star_cubicSite` and
+  {forward}`TauCeti.TemperleyLieb.isStarProjection_cubicProjection`: the basis elements are
+  unitary, $`U_j^\star = U_j^2`, and the $`p_j` are projections.
+* {forward}`TauCeti.TemperleyLieb.cubicInversion_star`,
+  {forward}`TauCeti.TemperleyLieb.star_mem_cubicFixed` and
+  {forward}`TauCeti.TemperleyLieb.cubicIncl_star`: the inversion and the inclusions commute with
+  the adjoint, and $`C_N` is star-closed.
+* {forward}`TauCeti.TemperleyLieb.cubicScalarCoefficient_star_mul_self` and
+  {forward}`TauCeti.TemperleyLieb.cubicScalarCoefficient_star_mul_self_eq_zero_iff`: the
+  Parseval identity and faithfulness of the scalar coefficient.
+* {forward}`TauCeti.TemperleyLieb.cubicIncl_injective`: the inclusion $`I_N` is injective.
 
 ## References
 

@@ -12,44 +12,50 @@ public import TauCeti.Algebra.Vertex.WeightOne
 set_option doc.verso true
 
 /-!
-# The affine vertex algebra is graded, with weight-one Lie algebra `L`
+# The affine vertex algebra is graded, with weight-one Lie algebra $`L`
 
-Let `V` be the vacuum module of the residue central extension of an invariant symmetric form `Φ`
-on a Lie algebra `L` over a field `K` of characteristic zero, at the central value `a`, with its
-affine vertex algebra structure `TauCeti.CurrentAlgebra.vacuumFormalVertexAxioms`. The creation
-degree pieces `TauCeti.CurrentAlgebra.vacuumDegreePiece`, in which `x₋ₙ` raises the degree by `n`,
-make `V` a graded formal vertex algebra (`TauCeti.CurrentAlgebra.vacuumGradedFormalVertexAxioms`):
-the vacuum spans degree zero, and for `b` of degree `p` the mode `b₍ₙ₎` shifts the degree by
-`p - n - 1`. This holds at every level and central value, including the critical level and `a = 0`.
+Let $`V` be the vacuum module of the residue central extension of an invariant symmetric form
+$`\Phi` on a Lie algebra $`L` over a field $`K` of characteristic zero, at the central value $`a`,
+with its affine vertex algebra structure
+{name}`TauCeti.CurrentAlgebra.vacuumFormalVertexAxioms`. The creation degree pieces
+{name}`TauCeti.CurrentAlgebra.vacuumDegreePiece`, in which $`x_{-n}` raises the degree by $`n`,
+make $`V` a graded formal vertex algebra
+({forward}`TauCeti.CurrentAlgebra.vacuumGradedFormalVertexAxioms`): the vacuum spans degree zero,
+and for $`b` of degree $`p` the mode $`b_{(n)}` shifts the degree by $`p - n - 1`. This holds at
+every level and central value, including the critical level and $`a = 0`.
 
-The current fields `J^x(z)` have weight one for the eigenspace grading of the degree operator `L₀`,
-which in characteristic zero is the creation-degree grading. Since the field of `xₙ b` is the `n`-th
-product `J^x(z)₍ₙ₎ Y(b, z)`, and `n`-th products add weights and subtract `n + 1`, induction over
-the generation of `V` by the modes shows that the field of every state of degree `p` has weight `p`.
-The weight bookkeeping is `VertexOperator.HasWeight`, adapted from F. K. Popov's VOA project, as in
-the Heisenberg case `TauCeti.HeisenbergFockSpace.gradedFormalVertexAxioms`. The graded structure and
-the weight argument complete Popov's affine-vacuum argument in `VOA/Foundations/AffineLie.lean` of
-Lean\_VOA, revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Fedor Popov supplied the formal
-source; Leonardo Rastelli supplied informal mathematics.
+The current fields $`J^x(z)` have weight one for the eigenspace grading of the degree operator
+$`L_0`, which in characteristic zero is the creation-degree grading. Since the field of $`x_n b` is
+the $`n`-th product $`J^x(z)_{(n)} Y(b, z)`, and $`n`-th products add weights and subtract
+$`n + 1`, induction over the generation of $`V` by the modes shows that the field of every state of
+degree $`p` has weight $`p`. The weight bookkeeping is {name}`VertexOperator.HasWeight`, adapted
+from F. K. Popov's VOA project, as in the Heisenberg case
+{name (scope := "TauCeti.Algebra.Lie.Heisenberg.VertexAlgebra.Graded")}`TauCeti.HeisenbergFockSpace.gradedFormalVertexAxioms`
 
-The weight-one space consists of the generating states `x₋₁|0⟩`, and its Lie bracket
-`x₍₀₎ y = [x, y]₋₁|0⟩` is the bracket of `L`. So `x ↦ x₋₁|0⟩` is a Lie algebra isomorphism from `L`
-onto the weight-one Lie algebra of `V` (`TauCeti.CurrentAlgebra.vacuumWeightOneLieEquiv`). The first
-product on weight one is the invariant form, `x₍₁₎ y = -a Φ(x, y) |0⟩`.
+The graded structure and the weight argument complete Popov's affine-vacuum argument in
+[VOA/Foundations/AffineLie.lean][AffineLie] of Lean\_VOA, revision
+faedf8eb9e3fe275d3ac09e645aac694e496e965. Fedor Popov supplied the formal source; Leonardo
+Rastelli supplied informal mathematics.
+
+The weight-one space consists of the generating states $`x_{-1}|0\rangle`, and its Lie bracket
+$`x_{(0)} y = [x, y]_{-1}|0\rangle` is the bracket of $`L`. So $`x \mapsto x_{-1}|0\rangle` is a
+Lie algebra isomorphism from $`L` onto the weight-one Lie algebra of $`V`
+({forward}`TauCeti.CurrentAlgebra.vacuumWeightOneLieEquiv`). The first product on weight one is
+the invariant form, $`x_{(1)} y = -a \Phi(x, y) |0\rangle`.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.vacuumGradedFormalVertexAxioms`: the affine vertex algebra, graded by
-  creation degree.
-* `TauCeti.CurrentAlgebra.vacuumWeightOneLieEquiv`: the Lie algebra isomorphism `x ↦ x₋₁|0⟩` from
-  `L` onto the weight-one space.
+* {forward}`TauCeti.CurrentAlgebra.vacuumGradedFormalVertexAxioms`: the affine vertex algebra,
+  graded by creation degree.
+* {forward}`TauCeti.CurrentAlgebra.vacuumWeightOneLieEquiv`: the Lie algebra isomorphism
+  $`x \mapsto x_{-1}|0\rangle` from $`L` onto the weight-one space.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.hasWeight_vacuumFormalVertexAxioms_field`: the field of a state of
-  degree `p` has weight `p`.
-* `TauCeti.CurrentAlgebra.ncoeff_one_field_vacuumWeightOneLieEquiv_apply`: the first product on
-  weight one is `-a Φ`.
+* {forward}`TauCeti.CurrentAlgebra.hasWeight_vacuumFormalVertexAxioms_field`: the field of a state
+  of degree $`p` has weight $`p`.
+* {forward}`TauCeti.CurrentAlgebra.ncoeff_one_field_vacuumWeightOneLieEquiv_apply`: the first
+  product on weight one is $`-a \Phi`.
 
 ## References
 
@@ -60,6 +66,8 @@ product on weight one is the invariant form, `x₍₁₎ y = -a Φ(x, y) |0⟩`.
   PDE*, Proposition 4.5 and Theorem 4.1(a), for the Lie algebra on weight one.
 * F. K. Popov and L. Rastelli, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA),
   VOA/Foundations/AffineLie.lean, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
+
+[AffineLie]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Foundations/AffineLie.lean
 -/
 
 public section

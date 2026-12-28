@@ -14,61 +14,64 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The Bernoulli Markov trace at `τ = 0`
+# The Bernoulli Markov trace at $`\tau = 0`
 
-At `τ = 0` every sequence of idempotents in a commutative algebra defines a representation of
-`TauCeti.BalancedProjectionAlgebra R 0` (`TauCeti.BalancedProjectionAlgebra.liftComm`), and each
-subset `s ⊆ ℕ`, that is each point of `{0, 1} ^ ℕ`, gives an indicator character
-(`TauCeti.BalancedProjectionAlgebra.indicatorCharacter`).
+At $`\tau = 0` every sequence of idempotents in a commutative algebra defines a representation of
+{name}`TauCeti.BalancedProjectionAlgebra` over $`R` with parameter $`0`
+({name}`TauCeti.BalancedProjectionAlgebra.liftComm`), and each subset $`s \subseteq \mathbb{N}`,
+that is each point of $`\{0, 1\}^{\mathbb{N}}`, gives an indicator character
+({name}`TauCeti.BalancedProjectionAlgebra.indicatorCharacter`).
 
-For every `η : R` this file constructs the Bernoulli Markov trace
-`TauCeti.BalancedProjectionAlgebra.bernoulliTrace η`: a normalized tracial `R`-linear functional
-which multiplies by `η` when a new last projection `e n` is appended to an element of the stage of
-the first `n + 1` strands. It is an algebraic Bernoulli functional on `{0, 1} ^ ℕ`: on the stage
-of the first `N + 1` strands it is the sum of the indicator characters at the subsets `s` of
-`{0, …, N - 1}` with weights `η ^ |s| * (1 - η) ^ (N - |s|)`, which add up to `1`
-(`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_eq_sum`). Only for real `0 ≤ η ≤ 1` are these
-weights the probabilities of the Bernoulli product distribution of parameter `η`, so that the
-trace is the expectation for that measure; for a general `η` in a commutative ring no such
-measure need exist. On a product of generators it takes the value `η`
+For every $`\eta \in R` this file constructs the Bernoulli Markov trace
+{forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace` at $`\eta`: a normalized tracial
+$`R`-linear functional which multiplies by $`\eta` when a new last projection $`e_n` is appended to
+an element of the stage of the first $`n + 1` strands. It is an algebraic Bernoulli functional on
+$`\{0, 1\}^{\mathbb{N}}`: on the stage of the first $`N + 1` strands it is the sum of the indicator
+characters at the subsets $`s` of $`\{0, \ldots, N - 1\}` with weights
+$`\eta^{|s|} (1 - \eta)^{N - |s|}`, which add up to $`1`
+({forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_eq_sum`). Only for real
+$`0 \le \eta \le 1` are these weights the probabilities of the Bernoulli product distribution of
+parameter $`\eta`, so that the trace is the expectation for that measure; for a general $`\eta` in a
+commutative ring no such measure need exist. On a product of generators it takes the value $`\eta`
 to the number of distinct generators occurring in it
-(`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_prod_map_e`).
+({forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_prod_map_e`).
 
-Conversely, the normalization, traciality and the Markov property with parameter `η` determine
-the trace: every normalized tracial Markov functional with parameter `η` is the Bernoulli trace
-(`TauCeti.BalancedProjectionAlgebra.eq_bernoulliTrace`). This is the uniqueness of normalized
-tracial Markov functionals for every `τ` (`TauCeti.BalancedProjectionAlgebra.eq_of_markov`), which
-uses that the stage of the first `n + 2` strands is spanned by the stage `A` of the first `n + 1`
-strands and the products `a * e n * b` with `a, b ∈ A`
-(`TauCeti.BalancedProjectionAlgebra.toSubmodule_stage_add_two`).
-The algebraic presentation at `τ = 0` is not commutative, but its representations by projections
+Conversely, the normalization, traciality and the Markov property with parameter $`\eta` determine
+the trace: every normalized tracial Markov functional with parameter $`\eta` is the Bernoulli trace
+({forward}`TauCeti.BalancedProjectionAlgebra.eq_bernoulliTrace`). This is the uniqueness of
+normalized tracial Markov functionals for every $`\tau`
+({name}`TauCeti.BalancedProjectionAlgebra.eq_of_markov`), which uses that the stage of the first
+$`n + 2` strands is spanned by the stage $`A` of the first $`n + 1` strands and the products
+$`a e_n b` with $`a, b \in A` ({name}`TauCeti.BalancedProjectionAlgebra.toSubmodule_stage_add_two`).
+The algebraic presentation at $`\tau = 0` is not commutative, but its representations by projections
 in a ring with a proper star, such as a C⋆-algebra, have commutative image
-(`TauCeti.BalancedProjectionAlgebra.commute_map_of_zero`). Consequently a normalized Markov
+({name}`TauCeti.BalancedProjectionAlgebra.commute_map_of_zero`). Consequently a normalized Markov
 functional through a representation with commuting generators, in particular through a
 representation by projections, is the Bernoulli trace
-(`TauCeti.BalancedProjectionAlgebra.apply_map_eq_bernoulliTrace`,
-`TauCeti.BalancedProjectionAlgebra.apply_map_eq_bernoulliTrace_of_isStarProjection`). The two
-scalar characters are the Bernoulli traces with `η = 1` and `η = 0`.
+({forward}`TauCeti.BalancedProjectionAlgebra.apply_map_eq_bernoulliTrace`,
+{forward}`TauCeti.BalancedProjectionAlgebra.apply_map_eq_bernoulliTrace_of_isStarProjection`). The
+two scalar characters are the Bernoulli traces with $`\eta = 1` and $`\eta = 0`.
 
-The construction passes through the commutative algebra `MvPolynomial ℕ R` modulo the relations
-`X i * X i = X i`, on which the trace is the linear functional sending a monomial to `η` to the
-number of variables occurring in it.
+The construction passes through the commutative algebra $`R[X_i]_{i \in \mathbb{N}}`
+({name}`MvPolynomial`) modulo the relations $`X_i^2 = X_i`, on which the trace is the linear
+functional sending a monomial to $`\eta` to the number of variables occurring in it.
 
 ## Main definitions
 
-* `TauCeti.BalancedProjectionAlgebra.bernoulliTrace`: the Bernoulli Markov trace.
+* {forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace`: the Bernoulli Markov trace.
 
 ## Main results
 
-* `TauCeti.BalancedProjectionAlgebra.bernoulliTrace_one`,
-  `TauCeti.BalancedProjectionAlgebra.bernoulliTrace_mul_comm` and
-  `TauCeti.BalancedProjectionAlgebra.bernoulliTrace_mul_e`: the Bernoulli trace is a normalized
-  Markov trace.
-* `TauCeti.BalancedProjectionAlgebra.bernoulliTrace_eq_sum`: the Bernoulli product expansion.
-* `TauCeti.BalancedProjectionAlgebra.eq_bernoulliTrace`: uniqueness among normalized tracial
-  Markov functionals.
-* `TauCeti.BalancedProjectionAlgebra.apply_map_eq_bernoulliTrace_of_isStarProjection`: uniqueness
-  of the Markov functionals through representations by projections.
+* {forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_one`,
+  {forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_mul_comm` and
+  {forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_mul_e`: the Bernoulli trace is a
+  normalized Markov trace.
+* {forward}`TauCeti.BalancedProjectionAlgebra.bernoulliTrace_eq_sum`: the Bernoulli product
+  expansion.
+* {forward}`TauCeti.BalancedProjectionAlgebra.eq_bernoulliTrace`: uniqueness among normalized
+  tracial Markov functionals.
+* {forward}`TauCeti.BalancedProjectionAlgebra.apply_map_eq_bernoulliTrace_of_isStarProjection`:
+  uniqueness of the Markov functionals through representations by projections.
 
 ## References
 

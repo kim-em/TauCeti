@@ -56,7 +56,8 @@ immersion
 For a pullback square of an immersion $`i` along $`f`, with base change $`i'`, the preimage under
 $`f` of
 {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`Scheme.Hom.coborderRange` of $`i`
-lies in {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`Scheme.Hom.coborderRange` of $`i'`
+lies in {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`Scheme.Hom.coborderRange`
+of $`i'`
 ({forward (full := AlgebraicGeometry.Scheme.Hom.preimage_coborderRange_le)}`Scheme.Hom.preimage_coborderRange_le`),
 and $`i'` factors through the closed immersion
 {forward (full := AlgebraicGeometry.Scheme.Hom.liftPreimageCoborder)}`Scheme.Hom.liftPreimageCoborder`

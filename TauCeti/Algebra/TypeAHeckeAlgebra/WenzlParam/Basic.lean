@@ -19,66 +19,72 @@ set_option doc.verso true
 /-!
 # Wenzl's discrete Markov trace parameters
 
-For an integer `d ≠ 0` and a parameter `Q`, Wenzl's discrete trace parameter is
+For an integer $`d \ne 0` and a parameter $`Q`, Wenzl's discrete trace parameter is
 
-`a_d(Q) = (1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d))`,
+$`a_d(Q) = (1 - Q^{d + 1}) / ((1 + Q) \cdot (1 - Q^d))`,
 
-with the removable value `a_d(1) = (d + 1) / (2 * d)`. In Wenzl's classification of positive
-Markov traces on the type-A Hecke algebras, the projection parameters at `Q = q ^ 2 > 0` form a
-closed interval together with the discrete values `a_d(Q)`, and at the roots of unity
-`Q = exp (± 2 π i / l)` they are the values `a_k(Q)`, `1 ≤ k ≤ l - 1`. This file develops the
-algebraic theory of the parameters themselves, characterizes the closed and open real interval at
-`Q > -1` by the quadratic relation `a_(-2)(Q) ≤ η * (1 - η)`, defines the set
-`TauCeti.positiveMarkovSet Q` of the interval and the discrete values, and expresses `a_(-r)(Q)`
-in terms of geometric weights. The necessity half of the classification at real parameters is
-proved in `TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Symmetrizer`. Continuity and exponential
+with the removable value $`a_d(1) = (d + 1) / (2 d)`. In Wenzl's classification of positive
+Markov traces on the type-A Hecke algebras, the projection parameters at $`Q = q^2 > 0` form a
+closed interval together with the discrete values $`a_d(Q)`, and at the roots of unity
+$`Q = \exp(\pm 2 \pi i / l)` they are the values $`a_k(Q)`, $`1 \le k \le l - 1`. This file
+develops the algebraic theory of the parameters themselves, characterizes the closed and open real
+interval at $`Q > -1` by the quadratic relation $`a_{-2}(Q) \le \eta (1 - \eta)`, defines the set
+{forward}`TauCeti.positiveMarkovSet` of $`Q` of the interval and the discrete values, and
+expresses $`a_{-r}(Q)` in terms of geometric weights. The necessity half of the classification at
+real parameters is proved in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Symmetrizer`. Continuity and
+exponential evaluations are in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.Analytic`, root-of-unity
 evaluations are in
-`TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.Analytic`, root-of-unity evaluations are in
-`TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.RootOfUnity`, and the identification with the Ocneanu
-trace of the geometric atomic model is in
-`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Geometric`.
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.RootOfUnity`, and the
+identification with the Ocneanu trace of the geometric atomic model is in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Geometric`.
 
-We define `a_d(Q)` (`TauCeti.wenzlParam`) without division by `1 - Q`: for `d = r ≥ 0` and for
-`d = -r`, with `[n]_Q = ∑ i < n, Q ^ i`,
+We define $`a_d(Q)` ({forward}`TauCeti.wenzlParam`) without division by $`1 - Q`: for
+$`d = r \ge 0` and for $`d = -r`, with $`[n]_Q = \sum_{i < n} Q^i`,
 
-`a_r(Q) = [r + 1]_Q / ((1 + Q) * [r]_Q)` and `a_(-r)(Q) = Q * [r - 1]_Q / ((1 + Q) * [r]_Q)`.
+$`a_r(Q) = [r + 1]_Q / ((1 + Q) \cdot [r]_Q)` and
+$`a_{-r}(Q) = Q \cdot [r - 1]_Q / ((1 + Q) \cdot [r]_Q)`.
 
-This is a regular function of `Q` wherever `(1 + Q) * [|d|]_Q ≠ 0`, it agrees with the closed form
-whenever `Q ≠ 0, 1`, and its value at `Q = 1` is the removable limit.
+This is a regular function of $`Q` wherever $`(1 + Q) \cdot [|d|]_Q \ne 0`, it agrees with the
+closed form whenever $`Q \ne 0, 1`, and its value at $`Q = 1` is the removable limit.
 
 ## Main definitions
 
-* `TauCeti.wenzlParam d Q`: the parameter `a_d(Q)`.
-* `TauCeti.positiveMarkovSet Q`: the closed interval between `1 / (1 + Q)` and `Q / (1 + Q)`
-  together with the values `a_d(Q)`, `d ≠ 0`.
+* {forward}`TauCeti.wenzlParam` at $`d` and $`Q`: the parameter $`a_d(Q)`.
+* {forward}`TauCeti.positiveMarkovSet` of $`Q`: the closed interval between $`1 / (1 + Q)` and
+  $`Q / (1 + Q)` together with the values $`a_d(Q)`, $`d \ne 0`.
 
 ## Main results
 
-* `TauCeti.wenzlParam_eq_div` and `TauCeti.map_wenzlParam`: the closed form
-  `(1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d))`, and compatibility with field homomorphisms.
-* `TauCeti.wenzlParam_one`: the value `(d + 1) / (2 * d)` at `Q = 1`.
-* `TauCeti.wenzlParam_add_wenzlParam_neg`: the complement identity `a_d + a_(-d) = 1`.
-* `TauCeti.wenzlParam_inv`: the inversion symmetry `a_d(Q⁻¹) = a_d(Q)`.
-* `TauCeti.wenzlParam_neg_one`, `TauCeti.wenzlParam_one_left`, `TauCeti.wenzlParam_natCast_zero`,
-  `TauCeti.wenzlParam_neg_natCast_zero`, `TauCeti.wenzlParam_neg_two`, `TauCeti.wenzlParam_two`,
-  and `TauCeti.wenzlParam_neg_two_sq`: the scalar values `a_(-1) = 0`, `a_1 = 1`, the `Q = 0`
-  values, and the Jones values `a_(-2)(Q) = Q / (1 + Q) ^ 2 = (q + q⁻¹)⁻²` and `a_2(Q)`.
-* `TauCeti.wenzlParam_neg_two_eq_mul_one_sub_iff`,
-  `TauCeti.wenzlParam_neg_two_le_mul_one_sub_iff`, and
-  `TauCeti.wenzlParam_neg_two_lt_mul_one_sub_iff`: `a_(-2)(Q) = η * (1 - η)` characterizes the
-  endpoints `1 / (1 + Q)` and `Q / (1 + Q)`, and `≤` / `<` characterize the closed and open
-  intervals between them whenever `1 + Q ≠ 0`.
-* `TauCeti.wenzlParam_add_of_pow_eq_one`: `a_d` is periodic in `d` modulo the order of `Q`; in
-  particular `a_(l - 2) = a_(-2)` when `Q ^ l = 1`.
-* `TauCeti.wenzlParam_neg_natCast_eq_sum`: for the normalized geometric weights
-  `p_i = Q ^ i / [r]_Q`, `i < r`, the sum `∑ i < j, p_i * p_j` is `a_(-r)(Q)`.
+* {forward}`TauCeti.wenzlParam_eq_div` and {forward}`TauCeti.map_wenzlParam`: the closed form
+  $`(1 - Q^{d + 1}) / ((1 + Q) \cdot (1 - Q^d))`, and compatibility with field homomorphisms.
+* {forward}`TauCeti.wenzlParam_one`: the value $`(d + 1) / (2 d)` at $`Q = 1`.
+* {forward}`TauCeti.wenzlParam_add_wenzlParam_neg`: the complement identity
+  $`a_d + a_{-d} = 1`.
+* {forward}`TauCeti.wenzlParam_inv`: the inversion symmetry $`a_d(Q^{-1}) = a_d(Q)`.
+* {forward}`TauCeti.wenzlParam_neg_one`, {forward}`TauCeti.wenzlParam_one_left`,
+  {forward}`TauCeti.wenzlParam_natCast_zero`, {forward}`TauCeti.wenzlParam_neg_natCast_zero`,
+  {forward}`TauCeti.wenzlParam_neg_two`, {forward}`TauCeti.wenzlParam_two`, and
+  {forward}`TauCeti.wenzlParam_neg_two_sq`: the scalar values $`a_{-1} = 0`, $`a_1 = 1`, the
+  $`Q = 0` values, and the Jones values $`a_{-2}(Q) = Q / (1 + Q)^2 = (q + q^{-1})^{-2}` and
+  $`a_2(Q)`.
+* {forward}`TauCeti.wenzlParam_neg_two_eq_mul_one_sub_iff`,
+  {forward}`TauCeti.wenzlParam_neg_two_le_mul_one_sub_iff`, and
+  {forward}`TauCeti.wenzlParam_neg_two_lt_mul_one_sub_iff`: $`a_{-2}(Q) = \eta (1 - \eta)`
+  characterizes the endpoints $`1 / (1 + Q)` and $`Q / (1 + Q)`, and $`\le` / $`<` characterize
+  the closed and open intervals between them whenever $`1 + Q \ne 0`.
+* {forward}`TauCeti.wenzlParam_add_of_pow_eq_one`: $`a_d` is periodic in $`d` modulo the order
+  of $`Q`; in particular $`a_{l - 2} = a_{-2}` when $`Q^l = 1`.
+* {forward}`TauCeti.wenzlParam_neg_natCast_eq_sum`: for the normalized geometric weights
+  $`p_i = Q^i / [r]_Q`, $`i < r`, the sum $`\sum_{i < j} p_i p_j` is $`a_{-r}(Q)`.
 
 ## References
 
 * H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
-  §3, for the parameters `a_k` and the classification of positive Markov traces.
+  §3, for the parameters $`a_k` and the classification of positive Markov traces.
 * V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
-  Ann. of Math. 126 (1987), 335–388, §11, for the Jones parameter `τ = (q + q⁻¹)⁻²`.
+  Ann. of Math. 126 (1987), 335–388, §11, for the Jones parameter $`\tau = (q + q^{-1})^{-2}`.
 -/
 
 public section

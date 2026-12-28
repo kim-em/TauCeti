@@ -15,42 +15,55 @@ set_option doc.verso true
 /-!
 # Equations cutting out loci of functors on commutative algebras
 
-Let `k` be a commutative ring and `X : CommAlgCat k ⥤ Type _` a functor on commutative
-`k`-algebras. Given a property `P` of points of `X`, the subfunctor `X.fieldLocus P` collects the
-points whose specializations to every field satisfy `P`, and `X.CutsOutLocus P x f` expresses that
-a family of equations `f : ι → R` cuts out `P` at `x ∈ X(R)` (a morphism `α : R ⟶ C` kills every
-`f i` if and only if `X.map α x` satisfies `P`).
+Let $`k` be a commutative ring and $`X : \mathrm{CommAlgCat}(k) \longrightarrow \mathrm{Type}` a
+functor on commutative $`k`-algebras. Given a property $`P` of points of $`X`, the subfunctor
+{forward}`CategoryTheory.Functor.fieldLocus` of $`X` and $`P` collects the points whose
+specializations to every field satisfy $`P`, and {forward}`CategoryTheory.Functor.CutsOutLocus`
+expresses that a family of equations $`f : \iota \to R` cuts out $`P` at $`x \in X(R)` (a
+morphism $`\alpha : R \longrightarrow C` kills every $`f(i)` if and only if $`X(\alpha)(x)`
+satisfies $`P`).
 
-The main result `CategoryTheory.Functor.CutsOutLocus.preimage_fieldLocus_not` shows that equations
-cutting out `P` at `x` identify the fieldwise complement of `P` with the unimodular locus of the
-equation tuple `f` in affine space, compatibly with base change
-(`CategoryTheory.Functor.CutsOutLocus.map`). Together with
-`TauCeti.Algebra.Category.CommAlgCat.AffineSpace`, this provides the functorial setup for
+The main result
+{forward}`CategoryTheory.Functor.CutsOutLocus.preimage_fieldLocus_not`
+shows that equations cutting out $`P` at $`x` identify the fieldwise complement of $`P` with the
+unimodular locus of the equation tuple $`f` in affine space, compatibly with base change
+({forward}`CategoryTheory.Functor.CutsOutLocus.map`). Together with
+{module}`TauCeti.Algebra.Category.CommAlgCat.AffineSpace`, this provides the functorial setup for
 Grothendieck-symbol and point-class constructions.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.fieldLocus`: the subfunctor of `X` of points whose image in `X(K)`
-  satisfies `P` for every morphism to a field `K`.
-* `CategoryTheory.Functor.CutsOutLocus`: the predicate that a family `f : ι → R` cuts out `P` at
-  `x ∈ X(R)`.
+* {forward}`CategoryTheory.Functor.fieldLocus`: the subfunctor of $`X` of points whose image in
+  $`X(K)` satisfies $`P` for every morphism to a field $`K`.
+* {forward}`CategoryTheory.Functor.CutsOutLocus`: the predicate that a family $`f : \iota \to R`
+  cuts out $`P` at $`x \in X(R)`.
 
 ## Main results
 
-* `CategoryTheory.Functor.mem_fieldLocus_iff` and `CategoryTheory.Functor.cutsOutLocus_iff`:
-  characterizations of `fieldLocus` and `CutsOutLocus`.
-* `CategoryTheory.Functor.CutsOutLocus.map`: cutting out a locus is preserved under base change.
-* `CategoryTheory.Functor.CutsOutLocus.preimage_fieldLocus_not`: the pullback of the fieldwise
-  complement of `P` along `x` equals the pullback of `unimodular` along `g`.
+* {forward}`CategoryTheory.Functor.mem_fieldLocus_iff` and
+  {forward}`CategoryTheory.Functor.cutsOutLocus_iff`: characterizations of
+  {forward}`CategoryTheory.Functor.fieldLocus` and {forward}`CategoryTheory.Functor.CutsOutLocus`.
+* {forward}`CategoryTheory.Functor.CutsOutLocus.map`: cutting out a locus is preserved under base
+  change.
+* {forward}`CategoryTheory.Functor.CutsOutLocus.preimage_fieldLocus_not`: the pullback of the
+  fieldwise complement of $`P` along $`x` equals the pullback of
+  {name}`TauCeti.CommAlgCat.unimodular` along $`g`.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, files
-  `src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean` (`New.Variety.CutsOutLocus`,
-  `New.Variety.CutsOutLocus.preimage_fieldLocus_not`) and
-  `src/Lib/General/Geometry/EtaleCharts.lean` (`New.Variety.fieldLocus`);
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, files
+  [src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean][GS]
+  ([New.Variety.CutsOutLocus][GS-82],
+  [New.Variety.CutsOutLocus.preimage\_fieldLocus\_not][GS-115]) and
+  [src/Lib/General/Geometry/EtaleCharts.lean][EC] ([New.Variety.fieldLocus][EC-102]);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted and generalized to arbitrary commutative base
   rings, index types, and universes.
+
+[GS]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean
+[GS-82]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean#L82
+[GS-115]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean#L115
+[EC]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/EtaleCharts.lean
+[EC-102]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/EtaleCharts.lean#L102
 -/
 
 public section

@@ -17,45 +17,51 @@ set_option doc.verso true
 /-!
 # Approximate units of the twisted convolution algebra
 
-Let `α` be a point-norm continuous action of a locally compact group `G` on a possibly nonunital
-C⋆-algebra `A`, and let `μ` be a left Haar measure on `G`. The twisted convolution algebra
-`ConvolutionAlgebra α μ` on `C_c(G, A)`, with its `L¹` norm, has a bounded approximate unit made
-of the elementary functions
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` on a possibly
+nonunital C⋆-algebra $`A`, and let $`\mu` be a left Haar measure on $`G`. The twisted
+convolution algebra {name}`TauCeti.CStarAction.ConvolutionAlgebra` of $`\alpha` and $`\mu` on
+$`C_c(G, A)`, with its $`L^1` norm, has a bounded approximate unit made of the elementary
+functions
 
-`(φ ⊗ e) s = φ s • e`,
+$$`(\varphi \otimes e)(s) = \varphi(s) \cdot e`,
 
-where `φ` runs through nonnegative real functions of unit integral whose supports shrink to the
-identity and `e` runs through an increasing approximate unit of `A`. In particular the
-approximate unit of the convolution algebra is compatible with that of `A`.
+where $`\varphi` runs through nonnegative real functions of unit integral whose supports shrink to
+the identity and $`e` runs through an increasing approximate unit of $`A`. In particular the
+approximate unit of the convolution algebra is compatible with that of $`A`.
 
-For `f ∈ C_c(G, A)` the two products are
+For $`f \in C_c(G, A)` the two products are
 
-`((φ ⊗ e) ⋆ f) s = ∫ r, φ r • e * α r (f (r⁻¹ * s)) ∂μ` and
-`(f ⋆ (φ ⊗ e)) s = ∫ t, φ t • c(t) • (f (s * t⁻¹) * α (s * t⁻¹) e) ∂μ`,
+$`((\varphi \otimes e) \star f)(s) = \int \varphi(r) \cdot e \, \alpha_r(f(r^{-1} s)) \, d\mu(r)`
+and
+$`(f \star (\varphi \otimes e))(s) =
+\int \varphi(t) \, c(t) \cdot (f(s t^{-1}) \, \alpha_{s t^{-1}}(e)) \, d\mu(t)`,
 
-where `c` is the modular character; the second form comes from left invariance and the
-inversion formula. Since `φ` has unit integral, each product differs from `f s` by an average of
-errors over the support of `φ`. These errors are uniformly small in `s`: the action and the
-modular character are continuous, `f` has compact support, and `e * a → a`, `a * e → a`
-uniformly on compact subsets of `A`. Integrating over a fixed compact set containing all the
-supports gives convergence in the `L¹` norm.
+where $`c` is the modular character ({name}`MeasureTheory.Measure.modularCharacter`); the second
+form comes from left invariance and the inversion formula. Since $`\varphi` has unit integral,
+each product differs from $`f(s)` by an average of errors over the support of $`\varphi`. These
+errors are uniformly small in $`s`: the action and the modular character are continuous, $`f` has
+compact support, and $`e a \to a`, $`a e \to a` uniformly on compact subsets of $`A`.
+Integrating over a fixed compact set containing all the supports gives convergence in the $`L^1`
+norm.
 
 Neither separability nor σ-finiteness is assumed; the products are controlled by uniform
 estimates, not by dominated convergence along sequences. The approximate unit is eventually in
 the closed unit ball. Boundedness is what lets an approximate unit of a dense subalgebra serve
-for its completions, such as the `L¹` completion and the crossed products.
+for its completions, such as the $`L^1` completion and the crossed products.
 
 The conventions follow Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2, where these
-functions form the approximate identity of `C_c(G, A)` used to construct the crossed product.
+functions form the approximate identity of $`C_c(G, A)` used to construct the crossed product.
 
 ## Main statements
 
-* `TauCeti.CStarAction.ConvolutionAlgebra.tendsto_smulRight_mul`: `(φ ⊗ e) ⋆ f → f`.
-* `TauCeti.CStarAction.ConvolutionAlgebra.tendsto_mul_smulRight`: `f ⋆ (φ ⊗ e) → f`.
-* `TauCeti.CStarAction.ConvolutionAlgebra.isApproximateUnit_map_smulRight`: the elementary
-  functions form an approximate unit of the convolution algebra.
-* `TauCeti.CStarAction.ConvolutionAlgebra.exists_isApproximateUnit_norm_le_one`: the convolution
-  algebra has an approximate unit in its closed unit ball.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.tendsto_smulRight_mul`:
+  $`(\varphi \otimes e) \star f \to f`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.tendsto_mul_smulRight`:
+  $`f \star (\varphi \otimes e) \to f`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.isApproximateUnit_map_smulRight`: the
+  elementary functions form an approximate unit of the convolution algebra.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.exists_isApproximateUnit_norm_le_one`: the
+  convolution algebra has an approximate unit in its closed unit ball.
 -/
 
 public section

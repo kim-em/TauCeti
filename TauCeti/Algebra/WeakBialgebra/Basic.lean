@@ -13,42 +13,49 @@ set_option doc.verso true
 /-!
 # Weak bialgebras
 
-A weak bialgebra over a commutative semiring `R` is an `R`-algebra `A` with a coalgebra structure
-whose comultiplication `Δ` is multiplicative, but where neither `Δ` nor the counit `ε` need be
-unital or multiplicative respectively. They are replaced by the weak counit axioms
-`ε(abc) = ε(ab₁) ε(b₂c) = ε(ab₂) ε(b₁c)` and the weak unit axioms
-`Δ²(1) = (Δ(1) ⊗ 1)(1 ⊗ Δ(1)) = (1 ⊗ Δ(1))(Δ(1) ⊗ 1)`.
+A weak bialgebra over a commutative semiring $`R` is an $`R`-algebra $`A` with a coalgebra
+structure whose comultiplication $`\Delta` is multiplicative, but where neither $`\Delta` nor the
+counit $`\varepsilon` need be unital or multiplicative respectively. They are replaced by the weak
+counit axioms
+$`\varepsilon(abc) = \varepsilon(ab_1) \varepsilon(b_2c) = \varepsilon(ab_2) \varepsilon(b_1c)`
+and the weak unit axioms
+$`\Delta^2(1) = (\Delta(1) \otimes 1)(1 \otimes \Delta(1)) = (1 \otimes \Delta(1))(\Delta(1) \otimes 1)`.
 Finite-dimensional weak Hopf algebras over a field are the algebraic models of finite multitensor
 categories equipped with a fibre functor to bimodules over a separable algebra, rather than to
 vector spaces (EGNO §7.23).
 
 ## Main definitions
 
-* `TauCeti.WeakBialgebra R A`: the structure of a weak bialgebra on the `R`-algebra `A`.
-* `TauCeti.WeakBialgebra.targetCounit`, `TauCeti.WeakBialgebra.sourceCounit`: the target and
-  source counital maps `ε_t(a) = ε(1₁ a) 1₂` and `ε_s(a) = 1₁ ε(a 1₂)`.
-* `TauCeti.WeakBialgebra.toBialgebra`: a weak bialgebra with unital comultiplication and counit
-  is a bialgebra.
+* {forward}`TauCeti.WeakBialgebra`: the structure of a weak bialgebra on the $`R`-algebra $`A`.
+* {forward}`TauCeti.WeakBialgebra.targetCounit` and
+  {forward}`TauCeti.WeakBialgebra.sourceCounit`: the target and source counital maps
+  $`\varepsilon_t(a) = \varepsilon(1_1 a) 1_2` and $`\varepsilon_s(a) = 1_1 \varepsilon(a 1_2)`.
+* {forward}`TauCeti.WeakBialgebra.toBialgebra`: a weak bialgebra with unital comultiplication and
+  counit is a bialgebra.
 
 ## Main results
 
-* `TauCeti.WeakBialgebra.ofBialgebra`: every bialgebra is a weak bialgebra.
-* `TauCeti.WeakBialgebra.comul_one_eq_one_iff_counit_mul`: the comultiplication is unital if and
-  only if the counit is multiplicative.
-* `TauCeti.WeakBialgebra.targetCounit_targetCounit`,
-  `TauCeti.WeakBialgebra.sourceCounit_sourceCounit`: the counital maps are idempotent.
-* `TauCeti.WeakBialgebra.lTensor_targetCounit_comul_one`,
-  `TauCeti.WeakBialgebra.rTensor_sourceCounit_comul_one`: `1₁ ⊗ ε_t(1₂) = Δ(1) = ε_s(1₁) ⊗ 1₂`.
-* `TauCeti.WeakBialgebra.targetCounit_eq_algebraMap_counit`,
-  `TauCeti.WeakBialgebra.sourceCounit_eq_algebraMap_counit`: in a bialgebra, both counital maps
-  are `a ↦ ε(a) 1`.
+* {forward}`TauCeti.WeakBialgebra.ofBialgebra`: every bialgebra is a weak bialgebra.
+* {forward}`TauCeti.WeakBialgebra.comul_one_eq_one_iff_counit_mul`: the comultiplication is unital
+  if and only if the counit is multiplicative.
+* {forward}`TauCeti.WeakBialgebra.targetCounit_targetCounit` and
+  {forward}`TauCeti.WeakBialgebra.sourceCounit_sourceCounit`: the counital maps are idempotent.
+* {forward}`TauCeti.WeakBialgebra.lTensor_targetCounit_comul_one` and
+  {forward}`TauCeti.WeakBialgebra.rTensor_sourceCounit_comul_one`:
+  $`1_1 \otimes \varepsilon_t(1_2) = \Delta(1) = \varepsilon_s(1_1) \otimes 1_2`.
+* {forward}`TauCeti.WeakBialgebra.targetCounit_eq_algebraMap_counit` and
+  {forward}`TauCeti.WeakBialgebra.sourceCounit_eq_algebraMap_counit`: in a bialgebra, both
+  counital maps are $`a \mapsto \varepsilon(a) 1`.
 
 ## Implementation notes
 
-Products in `A ⊗[R] A` and `A ⊗[R] (A ⊗[R] A)` are those of `Algebra.TensorProduct`. The iterated
-comultiplication `Δ²(1)` is `comul.lTensor A (comul 1)`, and `Δ(1) ⊗ 1` is moved into
-`A ⊗[R] (A ⊗[R] A)` by `TensorProduct.assoc`. Expressions such as `ε(ab₁) ε(b₂c)` are written as
-`LinearMap.mul' R R` applied to the image of `Δ(b)` under a tensor product of linear functionals.
+Products in $`A \otimes_R A` and $`A \otimes_R (A \otimes_R A)` are those of the
+{name}`Algebra.TensorProduct.instSemiring` instance. The iterated comultiplication $`\Delta^2(1)` is
+{name}`LinearMap.lTensor` of {name}`Coalgebra.comul` (over $`A`) applied to $`\Delta(1)`, and
+$`\Delta(1) \otimes 1` is moved into $`A \otimes_R (A \otimes_R A)` by
+{name}`TensorProduct.assoc`. Expressions such as $`\varepsilon(ab_1) \varepsilon(b_2c)` are
+written as the multiplication map {name}`LinearMap.mul'` of $`R` applied to the image of
+$`\Delta(b)` under a tensor product of linear functionals.
 
 ## References
 

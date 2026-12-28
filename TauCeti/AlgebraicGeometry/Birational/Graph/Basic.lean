@@ -17,106 +17,119 @@ set_option doc.verso true
 /-!
 # The graph of a rational map
 
-For a rational map `f : X ⤏ Y` with representative `(V, g)` (Mathlib's
-`Scheme.RationalMap.representative`), the _graph_ `Γ_f` is the scheme-theoretic image of
-`γ_f = (ι_V, g) : V → X × Y`, and its _projections_ `π_1 : Γ_f → X` and `π_2 : Γ_f → Y` are the
-closed immersion `Γ_f → X × Y` followed by the projections of the product. The map `γ_f` factors
-through `Γ_f`, with `π_1 ∘ γ_f = ι_V` and `π_2 ∘ γ_f = g`.
+For a rational map $`f \colon X \dashrightarrow Y` with representative $`(V, g)` (Mathlib's
+{name}`AlgebraicGeometry.Scheme.RationalMap.representative`), the _graph_ $`\Gamma_f` is the
+scheme-theoretic image of $`\gamma_f = (\iota_V, g) \colon V \to X \times Y`, and its _projections_
+$`\pi_1 \colon \Gamma_f \to X` and $`\pi_2 \colon \Gamma_f \to Y` are the closed immersion
+$`\Gamma_f \to X \times Y` followed by the projections of the product. The map $`\gamma_f` factors
+through $`\Gamma_f`, with $`\pi_1 \circ \gamma_f = \iota_V` and $`\pi_2 \circ \gamma_f = g`.
 
-This is Tau Ceti's graph closure `TauCeti.AlgebraicGeometry.graphClosure` over the terminal
-scheme: `X × Y` is the fibre product `X ×_{Spec ℤ} Y` (Mathlib's `prodIsoPullback` identifies it
-with the categorical product), and the definitions below are abbreviations, so the graph closure
-API applies to them. For instance, `TauCeti.AlgebraicGeometry.toGraphClosure_graphClosureFst` and
-`TauCeti.AlgebraicGeometry.toGraphClosure_graphClosureSnd` give `π_1 ∘ γ_f = ι_V` and
-`π_2 ∘ γ_f = g`, and `TauCeti.AlgebraicGeometry.isIso_graphClosureFst_restrict` shows that `π_1`
-is an isomorphism over `V` when `Y` is separated and `V → X` is quasi-compact.
+This is Tau Ceti's graph closure {name}`TauCeti.AlgebraicGeometry.graphClosure` over the terminal
+scheme: $`X \times Y` is the fibre product $`X \times_{\operatorname{Spec} \mathbb{Z}} Y`
+(Mathlib's {name}`prodIsoPullback` identifies it with the categorical product), and the
+definitions below are abbreviations, so the graph closure API applies to them. For instance,
+{name}`TauCeti.AlgebraicGeometry.toGraphClosure_graphClosureFst` and
+{name}`TauCeti.AlgebraicGeometry.toGraphClosure_graphClosureSnd` give
+$`\pi_1 \circ \gamma_f = \iota_V` and $`\pi_2 \circ \gamma_f = g`, and
+{name}`TauCeti.AlgebraicGeometry.isIso_graphClosureFst_restrict` shows that $`\pi_1` is an
+isomorphism over $`V` when $`Y` is separated and $`V \to X` is quasi-compact.
 
-Tau Ceti's `Scheme.Hom.isIntegral_image` (in
-`TauCeti/AlgebraicGeometry/SchemeTheoreticImage/Basic.lean`) gives that `Γ_f` is integral when `X`
-is integral. When `X` is reduced, `Scheme.Hom.range_imageι_of_isReduced` and
-`Scheme.Hom.isDominant_toImage_of_isReduced` (same file) show that `Γ_f` is supported on the
-closure of the image of `V` and that the factorization `V → Γ_f` is dominant. When `γ_f` is
-quasi-compact (for instance when `X` is a Noetherian topological space, or when `V → X` is
-quasi-compact and `Y` is quasi-separated), the same holds by Mathlib's instances and Tau Ceti's
-`Scheme.Hom.range_imageι`, and `V → Γ_f` is quasi-compact.
+Tau Ceti's {name}`AlgebraicGeometry.Scheme.Hom.isIntegral_image` (in
+{module}`TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic`) gives that $`\Gamma_f` is integral
+when $`X` is integral. When $`X` is reduced,
+{name}`AlgebraicGeometry.Scheme.Hom.range_imageι_of_isReduced` and
+{name}`AlgebraicGeometry.Scheme.Hom.isDominant_toImage_of_isReduced` (same file) show that
+$`\Gamma_f` is supported on the closure of the image of $`V` and that the factorization
+$`V \to \Gamma_f` is dominant. When $`\gamma_f` is quasi-compact (for instance when $`X` is a
+Noetherian topological space, or when $`V \to X` is quasi-compact and $`Y` is quasi-separated),
+the same holds by Mathlib's instances and Tau Ceti's
+{name}`AlgebraicGeometry.Scheme.Hom.range_imageι`, and $`V \to \Gamma_f` is quasi-compact.
 
-A morphism `a : U ⟶ X × Y` such that `i ≫ a` is `γ_f` after some morphism, for a
-scheme-theoretically dominant `i : V ⟶ U` (for instance the inclusion of an open dense in a reduced
-open `U`), has its scheme-theoretic image inside `Γ_f`
-(`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le_of_comp_eq`), since kernels can be compared
-along a scheme-theoretically dominant morphism
-(`AlgebraicGeometry.Scheme.Hom.ker_le_ker_of_comp_eq`). In particular, let `r` be any partial map
-representing `f` and `U ⊆ X` a reduced open contained in the domain of `r`. A morphism with source
-`U` that is the graph of the restriction of `r` to all of `U` has its image inside `Γ_f`
-(`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le`): its restriction to `U ∩ W`, for a
-dense open `W` on which `r` and the representative of `f` agree, factors through `γ_f`, and
-`U ∩ W` is dense in `U`.
+A morphism $`a \colon U \to X \times Y` such that $`a \circ i` is $`\gamma_f` after some morphism,
+for a scheme-theoretically dominant $`i \colon V \to U` (for instance the inclusion of an open
+dense in a reduced open $`U`), has its scheme-theoretic image inside $`\Gamma_f`
+({forward}`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le_of_comp_eq`), since kernels can
+be compared along a scheme-theoretically dominant morphism
+({name}`AlgebraicGeometry.Scheme.Hom.ker_le_ker_of_comp_eq`). In particular, let $`r` be any
+partial map representing $`f` and $`U \subseteq X` a reduced open contained in the domain of
+$`r`. A morphism with source $`U` that is the graph of the restriction of $`r` to all of $`U` has
+its image inside $`\Gamma_f` ({forward}`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le`):
+its restriction to $`U \cap W`, for a dense open $`W` on which $`r` and the representative of
+$`f` agree, factors through $`\gamma_f`, and $`U \cap W` is dense in $`U`.
 
-When `X` is reduced, or more generally when the domains of the representative and of a partial map
-`g` representing `f` are, `Γ_f` does not depend on the representative: the graph of `g` has the
-same kernel as `γ_f`. When `g` is over a separated base `S`, `γ_g` factors through the closed
-subscheme `X ×_S Y` of `X × Y`, and `Γ_f` is the graph closure over `S` of `g`
-(`AlgebraicGeometry.Scheme.RationalMap.graphIsoGraphClosure`), with no separatedness hypothesis
-on `Y`. For `X` reduced and `f` an `S`-rational map over a separated base `S`, this gives the
-properties of the projections: `π_1` is proper when `Y` is proper over `S`, an isomorphism over
-the domain of definition of `f` when `Y` is separated and the inclusion of that domain is
-quasi-compact, and a modification when both hold. Over a field `K`, with `X` reduced and
-irreducible and `X` and `Y` locally of finite type over `K`, `Γ_f` has the dimension of `X`.
+When $`X` is reduced, or more generally when the domains of the representative and of a partial
+map $`g` representing $`f` are, $`\Gamma_f` does not depend on the representative: the graph of
+$`g` has the same kernel as $`\gamma_f`. When $`g` is over a separated base $`S`, $`\gamma_g`
+factors through the closed subscheme $`X \times_S Y` of $`X \times Y`, and $`\Gamma_f` is the
+graph closure over $`S` of $`g`
+({forward}`AlgebraicGeometry.Scheme.RationalMap.graphIsoGraphClosure`), with no separatedness
+hypothesis on $`Y`. For $`X` reduced and $`f` an $`S`-rational map over a separated base $`S`,
+this gives the properties of the projections: $`\pi_1` is proper when $`Y` is proper over $`S`,
+an isomorphism over the domain of definition of $`f` when $`Y` is separated and the inclusion of
+that domain is quasi-compact, and a modification when both hold. Over a field $`K`, with $`X`
+reduced and irreducible and $`X` and $`Y` locally of finite type over $`K`, $`\Gamma_f` has the
+dimension of $`X`.
 
-For any rational map `f` over a base `S` (with no reducedness or separatedness hypotheses), `π_2`
-is surjective when `f` is dominant and `X` is proper over `S`: the graph closure over `S` of the
-restriction of the representative of `f` to a dense open on which it is over `S` maps into `Γ_f`
-over `Y`.
+For any rational map $`f` over a base $`S` (with no reducedness or separatedness hypotheses),
+$`\pi_2` is surjective when $`f` is dominant and $`X` is proper over $`S`: the graph closure over
+$`S` of the restriction of the representative of $`f` to a dense open on which it is over $`S`
+maps into $`\Gamma_f` over $`Y`.
 
-Together these give the properties of the graph for a `K`-rational map `f : X ⤏ Y` with `X`
-integral and `X` and `Y` proper over a field `K`, for instance projective varieties: `X` is then
-Noetherian and `Y` separated, so all the hypotheses above hold.
+Together these give the properties of the graph for a $`K`-rational map
+$`f \colon X \dashrightarrow Y` with $`X` integral and $`X` and $`Y` proper over a field $`K`, for
+instance projective varieties: $`X` is then Noetherian and $`Y` separated, so all the hypotheses
+above hold.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.RationalMap.graphLift`: the morphism `γ_f = (ι_V, g) : V → X × Y`.
-* `AlgebraicGeometry.Scheme.RationalMap.graph`: the graph `Γ_f`.
-* `AlgebraicGeometry.Scheme.RationalMap.graphι`: the closed immersion `Γ_f → X × Y`.
-* `AlgebraicGeometry.Scheme.RationalMap.graphFst`, `AlgebraicGeometry.Scheme.RationalMap.graphSnd`:
-  the projections `π_1` and `π_2`.
-* `AlgebraicGeometry.Scheme.RationalMap.toGraph`: the factorization `V → Γ_f` of `γ_f`.
-* `AlgebraicGeometry.Scheme.RationalMap.graphIsoGraphClosure`: for a separated base `S` and a
-  partial map `g` over `S` representing `f` with reduced domains, the isomorphism of `Γ_f` with
-  the graph closure of `g` in `X ×_S Y`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphLift`: the morphism
+  $`\gamma_f = (\iota_V, g) \colon V \to X \times Y`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graph`: the graph $`\Gamma_f`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphι`: the closed immersion
+  $`\Gamma_f \to X \times Y`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphFst`,
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.graphSnd`: the projections $`\pi_1` and $`\pi_2`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.toGraph`: the factorization $`V \to \Gamma_f` of
+  $`\gamma_f`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphIsoGraphClosure`: for a separated base
+  $`S` and a partial map $`g` over $`S` representing $`f` with reduced domains, the isomorphism of
+  $`\Gamma_f` with the graph closure of $`g` in $`X \times_S Y`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le_of_comp_eq`: a morphism which, after a
-  scheme-theoretically dominant morphism into its source, is `γ_f` after some morphism has its
-  image inside `Γ_f`.
-* `AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le`: for a partial map `r` representing `f`
-  and a reduced open `U` contained in the domain of `r`, a morphism with source `U` that is the
-  graph of the restriction of `r` to all of `U` has its image inside `Γ_f`.
-* `AlgebraicGeometry.Scheme.RationalMap.isIntegral_graph`: the graph of a rational map out of an
-  integral scheme is integral.
-* `AlgebraicGeometry.Scheme.RationalMap.ker_opensGraph_eq_ker_graphLift`: independence of the
-  representative.
-* `AlgebraicGeometry.Scheme.RationalMap.isProper_graphFst`,
-  `AlgebraicGeometry.Scheme.RationalMap.isIso_graphFst_restrict` and
-  `AlgebraicGeometry.Scheme.RationalMap.isModification_graphFst`: for `X` reduced and `f` over a
-  separated base `S`, `π_1` is proper when `Y` is proper over `S`, an isomorphism over the domain
-  of definition of `f` when `Y` is separated and the inclusion of that domain is quasi-compact,
-  and a modification when `Y` is proper over `S` and that inclusion is quasi-compact.
-* `AlgebraicGeometry.Scheme.RationalMap.isDominant_graphFst` and
-  `AlgebraicGeometry.Scheme.RationalMap.isDominant_graphSnd`: `π_1` is dominant, and so is `π_2`
-  when `f` is dominant.
-* `AlgebraicGeometry.Scheme.RationalMap.comp_graphSnd_eq_of_comp_graphFst`: a morphism into
-  `Γ_f` whose composite with `π_1` lands in the domain of definition of `f` has composite with
-  `π_2` given by `f` on that domain.
-* `AlgebraicGeometry.Scheme.RationalMap.surjective_graphSnd`: `π_2` is surjective for dominant `f`
-  over a base `S` over which `X` is proper.
-* `AlgebraicGeometry.Scheme.RationalMap.topologicalKrullDim_graph`: over a field `K`, for `X`
-  reduced and irreducible and `X` and `Y` locally of finite type over `K`, `Γ_f` has the dimension
-  of `X`.
-* `AlgebraicGeometry.Scheme.RationalMap.graph_isIntegral_and_projections`: for `X` integral and
-  `f` a `K`-rational map between schemes proper over a field `K`, `Γ_f` is integral of the
-  dimension of `X`, `π_1` is proper and an isomorphism over the domain of definition of `f`, and
-  `π_2` is surjective when `f` is dominant.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le_of_comp_eq`: a morphism which,
+  after a scheme-theoretically dominant morphism into its source, is $`\gamma_f` after some
+  morphism has its image inside $`\Gamma_f`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le`: for a partial map $`r`
+  representing $`f` and a reduced open $`U` contained in the domain of $`r`, a morphism with
+  source $`U` that is the graph of the restriction of $`r` to all of $`U` has its image inside
+  $`\Gamma_f`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.isIntegral_graph`: the graph of a rational map
+  out of an integral scheme is integral.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.ker_opensGraph_eq_ker_graphLift`: independence
+  of the representative.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.isProper_graphFst`,
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.isIso_graphFst_restrict` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.isModification_graphFst`: for $`X` reduced and
+  $`f` over a separated base $`S`, $`\pi_1` is proper when $`Y` is proper over $`S`, an
+  isomorphism over the domain of definition of $`f` when $`Y` is separated and the inclusion of
+  that domain is quasi-compact, and a modification when $`Y` is proper over $`S` and that
+  inclusion is quasi-compact.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.isDominant_graphFst` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.isDominant_graphSnd`: $`\pi_1` is dominant, and
+  so is $`\pi_2` when $`f` is dominant.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.comp_graphSnd_eq_of_comp_graphFst`: a morphism
+  into $`\Gamma_f` whose composite with $`\pi_1` lands in the domain of definition of $`f` has
+  composite with $`\pi_2` given by $`f` on that domain.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.surjective_graphSnd`: $`\pi_2` is surjective for
+  dominant $`f` over a base $`S` over which $`X` is proper.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalKrullDim_graph`: over a field $`K`,
+  for $`X` reduced and irreducible and $`X` and $`Y` locally of finite type over $`K`, $`\Gamma_f`
+  has the dimension of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graph_isIntegral_and_projections`: for $`X`
+  integral and $`f` a $`K`-rational map between schemes proper over a field $`K`, $`\Gamma_f` is
+  integral of the dimension of $`X`, $`\pi_1` is proper and an isomorphism over the domain of
+  definition of $`f`, and $`\pi_2` is surjective when $`f` is dominant.
 
 ## References
 

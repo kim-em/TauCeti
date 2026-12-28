@@ -17,39 +17,44 @@ set_option doc.verso true
 /-!
 # Root-of-unity hyperbolic Markov trace parameters
 
-In `TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic`, at the Hecke parameter `q = exp (-θ)` and
-rescaled braid generators `γ i = I * exp (-α) • T i`, the positive and negative stabilization
-constants of a Markov trace with native projection parameter `η` agree (for `cosh α * cosh θ ≠ 0`)
-if and only if `η = (1 - tanh α * tanh θ) / 2` (`TauCeti.hyperbolicProjParam`), while Wenzl's
-complementary projection convention assigns `η_W = 1 - η = (1 + tanh α * tanh θ) / 2`
-(`TauCeti.hyperbolicWenzlProjParam`).
+In {module}`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic`, at the Hecke parameter
+$`q = \exp(-\theta)` and rescaled braid generators $`\gamma_i = I \exp(-\alpha) \cdot T_i`, the
+positive and negative stabilization constants of a Markov trace with native projection parameter
+$`\eta` agree (for $`\cosh \alpha \cosh \theta \neq 0`) if and only if
+$`\eta = (1 - \tanh \alpha \tanh \theta) / 2` ({name}`TauCeti.hyperbolicProjParam`), while
+Wenzl's complementary projection convention assigns
+$`\eta_W = 1 - \eta = (1 + \tanh \alpha \tanh \theta) / 2`
+({name}`TauCeti.hyperbolicWenzlProjParam`).
 
 This file specializes the exceptional-line hyperbolic dictionary
-(`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.ExceptionalLine`) to the root-of-unity exceptional
-points `θ = π * I / l` and `α = (k / l + 1 / 2) * π * I = k * θ + π * I / 2` (`l ≥ 3`, `0 < k < l`,
-`Q = exp (-2 * π * I / l)`):
+({module}`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.ExceptionalLine`) to the root-of-unity
+exceptional points $`\theta = \pi I / l` and
+$`\alpha = (k / l + 1 / 2) \pi I = k \theta + \pi I / 2` ($`l \geq 3`, $`0 < k < l`,
+$`Q = \exp(-2 \pi I / l)`):
 
-* Specializing `hyperbolicProjParam_mul_add_pi_mul_I_div_two` gives the native parameter
-  `a_(-k)(Q)` and Wenzl parameter `a_k(Q)`.
-* Replacing `k` by `l - k` exchanges the two projection conventions, `k = m` at `l = 2 * m` gives
-  `1 / 2`, and `k ∈ {1, l - 1}` (all of `l = 3`) gives scalar endpoints `{0, 1}` whereas
-  `2 ≤ k ≤ l - 2` (`l ≥ 4`) lies strictly in `(0, 1)`.
+* Specializing {name}`TauCeti.hyperbolicProjParam_mul_add_pi_mul_I_div_two` gives the native
+  parameter $`a_{-k}(Q)` and Wenzl parameter $`a_k(Q)`.
+* Replacing $`k` by $`l - k` exchanges the two projection conventions, $`k = m` at $`l = 2m`
+  gives $`1 / 2`, and $`k \in \{1, l - 1\}` (all of $`l = 3`) gives scalar endpoints
+  $`\{0, 1\}` whereas $`2 \leq k \leq l - 2` ($`l \geq 4`) lies strictly in $`(0, 1)`.
 
 ## Main results
 
-* `TauCeti.wenzlParam_neg_two_hyperbolicHeckeParam_rootOfUnity_sq`: the squared-cosine Jones
-  parameter `a_(-2)(q ^ 2) = (4 * cos (π / l) ^ 2)⁻¹` at `θ = π * I / l`.
-* `TauCeti.hyperbolicProjParam_rootOfUnity`, `TauCeti.hyperbolicWenzlProjParam_rootOfUnity`,
-  `TauCeti.hyperbolicProjParam_rootOfUnity_sub`,
-  `TauCeti.hyperbolicWenzlProjParam_rootOfUnity_sub`,
-  `TauCeti.hyperbolicProjParam_rootOfUnity_middle`,
-  `TauCeti.exists_mem_Ioo_hyperbolicProjParam_rootOfUnity_iff`, and
-  `TauCeti.hyperbolicProjParam_rootOfUnity_mem_pair_iff`: the root-of-unity exceptional point
-  values, complementary states, middle value, and separation of scalar endpoints from `(0, 1)`
-  interior parameters.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff_wenzl`:
-  the Markov trace characterizations at the root-of-unity exceptional points.
+* {name}`TauCeti.wenzlParam_neg_two_hyperbolicHeckeParam_rootOfUnity_sq`: the squared-cosine
+  Jones parameter $`a_{-2}(q^2) = (4 \cos^2(\pi / l))^{-1}` at $`\theta = \pi I / l`.
+* {forward}`TauCeti.hyperbolicProjParam_rootOfUnity`,
+  {forward}`TauCeti.hyperbolicWenzlProjParam_rootOfUnity`,
+  {forward}`TauCeti.hyperbolicProjParam_rootOfUnity_sub`,
+  {forward}`TauCeti.hyperbolicWenzlProjParam_rootOfUnity_sub`,
+  {forward}`TauCeti.hyperbolicProjParam_rootOfUnity_middle`,
+  {forward}`TauCeti.exists_mem_Ioo_hyperbolicProjParam_rootOfUnity_iff`, and
+  {forward}`TauCeti.hyperbolicProjParam_rootOfUnity_mem_pair_iff`: the root-of-unity exceptional
+  point values, complementary states, middle value, and separation of scalar endpoints from
+  $`(0, 1)` interior parameters.
+* The Markov trace characterizations at the root-of-unity exceptional points:
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff`
+  and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff_wenzl`
 
 ## References
 

@@ -13,33 +13,40 @@ set_option doc.verso true
 /-!
 # The Tate module functor of the units is the limit of the roots of unity
 
-For a functor `ι : C ⥤ CommRingCat`, the Tate module functor
-`𝕋 = (ι ⋙ CommRingCat.additiveUnits).tateFunctor` has value `Hom(ℚ/ℤ, (ι.obj c)ˣ)` at `c`: the
-homomorphisms `χ : ℚ → (ι.obj c)ˣ` with `χ 1 = 1`, written additively. This file identifies it
-with the inverse limit `lim_{n ≥ 1} μ_n(ι.obj c) = TauCeti.PrimeToPTateModule 1 (ι.obj c)` of the
-groups of roots of unity over all `n ≥ 1`, through `χ ↦ (χ (1 / n))_n`, naturally in `c`.
+For a functor $`\iota` from $`C` to {name}`CommRingCat`, the Tate module functor
+$`\mathbb{T}`, that is {name}`CategoryTheory.Functor.tateFunctor` of $`\iota` composed with
+{name}`CommRingCat.additiveUnits`, has value
+$`\operatorname{Hom}(\mathbb{Q}/\mathbb{Z}, \iota(c)^\times)` at $`c`: the homomorphisms
+$`\chi \colon \mathbb{Q} \to \iota(c)^\times` with $`\chi(1) = 1`, written additively. This file
+identifies it with the inverse limit $`\lim_{n \ge 1} \mu_n(\iota(c))` of the groups
+of roots of unity over all $`n \ge 1`, which is {name}`TauCeti.PrimeToPTateModule` at $`p = 1`
+over $`\iota(c)`, through $`\chi \mapsto (\chi(1 / n))_n`, naturally in $`c`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.tateFunctorEquivPrimeToPTateModule ι c`: the isomorphism
-  `𝕋(c) ≃+ lim_{n ≥ 1} μ_n(ι.obj c)`, written additively on the right.
+* {forward}`CategoryTheory.Functor.tateFunctorEquivPrimeToPTateModule` at $`\iota` and $`c`: the
+  isomorphism $`\mathbb{T}(c) \simeq_{+} \lim_{n \ge 1} \mu_n(\iota(c))` of additive groups,
+  written additively on the right.
 
 ## Main results
 
-* `CategoryTheory.Functor.coe_proj_tateFunctorEquivPrimeToPTateModule_apply`: the level-`n`
-  component of the image of `χ` is `χ (1 / n)`.
-* `CategoryTheory.Functor.tateFunctorEquivPrimeToPTateModule_symm_apply_val`: the inverse sends
-  a point `ζ` to its character of rational exponents `TauCeti.PrimeToPTateModule.ratChar`.
-* `CategoryTheory.Functor.tateFunctorEquivPrimeToPTateModule_map`: the isomorphism is natural
-  in `c`, the limits of the roots of unity being functorial through
-  `TauCeti.PrimeToPTateModule.map`.
+* {forward}`CategoryTheory.Functor.coe_proj_tateFunctorEquivPrimeToPTateModule_apply`: the
+  level-$`n` component of the image of $`\chi` is $`\chi(1 / n)`.
+* {forward}`CategoryTheory.Functor.tateFunctorEquivPrimeToPTateModule_symm_apply_val`: the
+  inverse sends a point $`\zeta` to its character of rational exponents
+  {name}`TauCeti.PrimeToPTateModule.ratChar`.
+* {forward}`CategoryTheory.Functor.tateFunctorEquivPrimeToPTateModule_map`: the isomorphism is
+  natural in $`c`, the limits of the roots of unity being functorial through
+  {name}`TauCeti.PrimeToPTateModule.map`.
 
 ## References
 
-* ShortProof: the folder `grh` of https://github.com/lsernau/grh-lean at commit
+* ShortProof: the folder [grh][grh-folder] of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207, as cited by the References of
-  `TauCeti.Algebra.Category.Grp.KummerSequence`, the module of
-  `CategoryTheory.Functor.tateFunctor`.
+  {module}`TauCeti.Algebra.Category.Grp.KummerSequence`, the module of
+  {name}`CategoryTheory.Functor.tateFunctor`.
+
+[grh-folder]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
 -/
 
 public section

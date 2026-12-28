@@ -15,27 +15,29 @@ set_option doc.verso true
 /-!
 # Wenzl's balanced-projection convention in hyperbolic parameters
 
-In `TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic`, at the Hecke parameter `q = exp (-θ)` and
-rescaled braid generators `γ i = I * exp (-α) • T i`, the positive and negative stabilization
-constants of a Markov trace with native projection parameter `η` agree (for `cosh α * cosh θ ≠ 0`)
-if and only if
+In {module}`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic`, at the Hecke parameter
+$`q = \exp(-\theta)` and rescaled braid generators $`\gamma_i = I \cdot \exp(-\alpha) \cdot T_i`,
+the positive and negative stabilization constants of a Markov trace with native projection
+parameter $`\eta` agree (for $`\cosh \alpha \cdot \cosh \theta \neq 0`) if and only if
 
-`η = (1 - tanh α * tanh θ) / 2` (`TauCeti.hyperbolicProjParam`),
+$`\eta = (1 - \tanh \alpha \cdot \tanh \theta) / 2` ({name}`TauCeti.hyperbolicProjParam`),
 
-while Wenzl's complementary projection convention `e_i^W = 1 - P_i`
-(`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv`) assigns to the same Markov trace the
-projection parameter
+while Wenzl's complementary projection convention $`e_i^W = 1 - P_i`, implemented by
+{name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Wenzl")}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv`
+assigns to the same Markov trace the projection parameter
 
-`η_W = 1 - η = (1 + tanh α * tanh θ) / 2` (`TauCeti.hyperbolicWenzlProjParam`).
+$`\eta_W = 1 - \eta = (1 + \tanh \alpha \cdot \tanh \theta) / 2`
+({name}`TauCeti.hyperbolicWenzlProjParam`).
 
 This file establishes the balanced-projection compatibility and Wenzl's projection rule in
-hyperbolic parameters `q = exp (-θ)`, `Q = q ^ 2 = exp (-2 * θ)`. The exceptional discrete line
-dictionary is in `TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.ExceptionalLine`.
+hyperbolic parameters $`q = \exp(-\theta)`, $`Q = q^2 = \exp(-2 \theta)`. The exceptional discrete
+line dictionary is in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.ExceptionalLine`.
 
 ## Main results
 
-* `TauCeti.wenzlParam_neg_two_mul_hyperbolicHeckeParam_add_inv_sq` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_mul_hyperbolic_wenzlProjection`:
+* {forward}`TauCeti.wenzlParam_neg_two_mul_hyperbolicHeckeParam_add_inv_sq` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_mul_hyperbolic_wenzlProjection`:
   balanced-projection compatibility and Wenzl's projection rule in hyperbolic parameters.
 
 ## References

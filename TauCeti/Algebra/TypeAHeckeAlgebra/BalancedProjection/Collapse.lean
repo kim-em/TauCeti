@@ -17,41 +17,43 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Balanced projections in C⋆-algebras outside the interval `[0, 1)`
+# Balanced projections in C⋆-algebras outside the interval $`[0, 1)`
 
-The balanced projection algebra `TauCeti.BalancedProjectionAlgebra R τ` is presented by idempotents
-`e i` whose adjacent defects `e i * e (i + 1) * e i - τ • e i` and
-`e (i + 1) * e i * e (i + 1) - τ • e (i + 1)` agree. When `τ * (q + q⁻¹) ^ 2 = 1` for a unit `q`
-it is the infinite type-A Hecke algebra. This file treats instead its representations by
-projections in a C⋆-algebra when `τ` is not in the half-open interval `[0, 1)`.
+The balanced projection algebra {name}`TauCeti.BalancedProjectionAlgebra` over $`R` with parameter
+$`\tau` is presented by idempotents $`e_i` ({name}`TauCeti.BalancedProjectionAlgebra.e`) whose
+adjacent defects $`e_i e_{i+1} e_i - \tau e_i` and $`e_{i+1} e_i e_{i+1} - \tau e_{i+1}` agree.
+When $`\tau (q + q^{-1})^2 = 1` for a unit $`q` it is the infinite type-A Hecke algebra. This file
+treats instead its representations by projections in a C⋆-algebra when $`\tau` is not in the
+half-open interval $`[0, 1)`.
 
-For idempotents `p` and `q` satisfying the balanced relation, the difference `d = p - q` satisfies
-`d ^ 3 = (1 - τ) • d` (`IsIdempotentElem.sub_pow_three_eq_smul`). If `p` and `q` are projections in
-a C⋆-algebra, `d` is self-adjoint and `-1 ≤ d ≤ 1`, so its spectrum lies in `[-1, 1]` and consists
-of roots of `x ^ 3 - (1 - τ) * x`. For real `τ` outside `[0, 1)` the only such root is `0`, so
-`d = 0`. For non-real `τ`, comparing the balanced relation with its adjoint already gives `p = q`.
-Hence:
+For idempotents $`p` and $`q` satisfying the balanced relation, the difference $`d = p - q`
+satisfies $`d^3 = (1 - \tau) d` ({name}`IsIdempotentElem.sub_pow_three_eq_smul`). If $`p` and $`q`
+are projections in a C⋆-algebra, $`d` is self-adjoint and $`-1 \le d \le 1`, so its spectrum lies
+in $`[-1, 1]` and consists of roots of $`x^3 - (1 - \tau) x`. For real $`\tau` outside $`[0, 1)`
+the only such root is $`0`, so $`d = 0`. For non-real $`\tau`, comparing the balanced relation with
+its adjoint already gives $`p = q`. Hence:
 
-* for `τ ∉ [0, 1)`, every representation of the balanced projection algebra over `ℂ` by
-  projections in a C⋆-algebra sends all generators to one projection `P`, so it factors through
-  the two scalar characters `e i ↦ 1` and `e i ↦ 0`
-  (`TauCeti.BalancedProjectionAlgebra.map_eq_character_smul_add_character_smul`);
-* consequently, a normalized functional obeying the Markov rule with parameter `η` through such a
-  representation has `η ∈ {0, 1}` and is the corresponding scalar character
-  (`TauCeti.BalancedProjectionAlgebra.apply_map_eq_character_of_markov`).
+* for $`\tau \notin [0, 1)`, every representation of the balanced projection algebra over
+  $`\mathbb{C}` by projections in a C⋆-algebra sends all generators to one projection $`P`, so it
+  factors through the two scalar characters $`e_i \mapsto 1` and $`e_i \mapsto 0`
+  ({forward}`TauCeti.BalancedProjectionAlgebra.map_eq_character_smul_add_character_smul`);
+* consequently, a normalized functional obeying the Markov rule with parameter $`\eta` through
+  such a representation has $`\eta \in \{0, 1\}` and is the corresponding scalar character
+  ({forward}`TauCeti.BalancedProjectionAlgebra.apply_map_eq_character_of_markov`).
 
-The endpoint `τ = 0` is treated in `TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Zero`.
+The endpoint $`\tau = 0` is treated in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Zero`.
 
 ## Main results
 
-* `IsSelfAdjoint.eq_of_mul_mul_sub_smul_eq_of_star_ne`: self-adjoint elements satisfying the
-  balanced relation with a non-self-adjoint parameter coincide.
-* `IsStarProjection.eq_of_mul_mul_sub_smul_eq_of_notMem_image_Ico`: balanced projections in a
-  C⋆-algebra coincide when `τ ∉ [0, 1)`.
-* `TauCeti.BalancedProjectionAlgebra.map_eq_character_smul_add_character_smul`: in this regime,
-  representations by projections factor through the two scalar characters.
-* `TauCeti.BalancedProjectionAlgebra.apply_map_eq_character_of_markov`: in this regime, Markov
-  functionals through representations by projections are scalar characters.
+* {forward}`IsSelfAdjoint.eq_of_mul_mul_sub_smul_eq_of_star_ne`: self-adjoint elements satisfying
+  the balanced relation with a non-self-adjoint parameter coincide.
+* {forward}`IsStarProjection.eq_of_mul_mul_sub_smul_eq_of_notMem_image_Ico`: balanced projections
+  in a C⋆-algebra coincide when $`\tau \notin [0, 1)`.
+* {forward}`TauCeti.BalancedProjectionAlgebra.map_eq_character_smul_add_character_smul`: in this
+  regime, representations by projections factor through the two scalar characters.
+* {forward}`TauCeti.BalancedProjectionAlgebra.apply_map_eq_character_of_markov`: in this regime,
+  Markov functionals through representations by projections are scalar characters.
 
 ## References
 

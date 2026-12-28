@@ -17,81 +17,86 @@ set_option doc.verso true
 /-!
 # Positivity of atomic traces
 
-Let `R` be a commutative star ring and `q : Rˣ` a self-adjoint parameter, so that the type-A
-Hecke algebras carry the real-parameter involution fixing every generator `T i`
-(`TauCeti.Algebra.TypeAHeckeAlgebra.Star`). Let `ι` be a linearly ordered alphabet of positive
-and negative letters, finite for the traces, with weights `p : ι → R`. The atomic trace
-`TauCeti.TypeAHeckeAlgebra.atomicTrace pos q p n` is `x ↦ tr (ρ(x) * D)`, where `ρ` is the signed
-checked representation on the word space and `D` is the diagonal product density of the weights.
+Let $`R` be a commutative star ring and $`q \in R^\times` a self-adjoint parameter, so that the
+type-A Hecke algebras carry the real-parameter involution fixing every generator $`T_i`
+({module}`TauCeti.Algebra.TypeAHeckeAlgebra.Star`). Let $`\iota` be a linearly ordered alphabet of
+positive and negative letters, finite for the traces, with weights $`p : \iota \to R`. The atomic
+trace {name}`TauCeti.TypeAHeckeAlgebra.atomicTrace` (for the positivity predicate
+$`\mathrm{pos}`, $`q`, $`p` and $`n`) is $`x \mapsto \operatorname{tr}(\rho(x) D)`, where $`\rho`
+is the signed checked representation on the word space and $`D` is the diagonal product density
+of the weights.
 
 The matrix of the signed checked R-matrix in the word basis is symmetric and its entries are
-polynomials in `q`, so for self-adjoint `q` the generators act by self-adjoint matrices
-(`TauCeti.isSelfAdjoint_signedCheckedR_single_apply`). Hence `ρ` carries the involution to the
-conjugate transpose in the word basis (`TauCeti.TypeAHeckeAlgebra.signedChecked_star_single_apply`).
-Consequently the diagonal coefficient of `star x * x` at a word `w` is
-`∑ u, star (ρ(x) w u) * ρ(x) w u`, writing `ρ(x) w u` for the coefficient of the word `u` in the
-image of `w` (`TauCeti.TypeAHeckeAlgebra.signedChecked_star_mul_single_apply`), and
+polynomials in $`q`, so for self-adjoint $`q` the generators act by self-adjoint matrices
+({name}`TauCeti.isSelfAdjoint_signedCheckedR_single_apply`). Hence $`\rho` carries the involution
+to the conjugate transpose in the word basis
+({forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_star_single_apply`). Consequently the diagonal
+coefficient of $`x^* x` at a word $`w` is $`\sum_u \rho(x)_{w,u}^* \, \rho(x)_{w,u}`, writing
+$`\rho(x)_{w,u}` for the coefficient of the word $`u` in the image of $`w`
+({forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_star_mul_single_apply`), and
 
-`atomicTrace (star x * x) = ∑ w, (∏ i, p (w i)) * ∑ u, star (ρ(x) w u) * ρ(x) w u`.
+$$`\operatorname{atomicTrace}(x^* x) = \sum_w \Big(\prod_i p(w_i)\Big) \sum_u \rho(x)_{w,u}^* \, \rho(x)_{w,u}.`
 
-Over a commutative star-ordered ring, such as `ℝ`, or `ℂ` with the order `ComplexOrder`, this is
-nonnegative as soon as every weight is nonnegative
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`). No normalization of the weights
-and no Markov condition is needed.
+Over a commutative star-ordered ring, such as {lean}`ℝ`, or {lean}`ℂ` with the order
+{name}`Complex.partialOrder` of the ComplexOrder scope, this is nonnegative as soon as every
+weight is nonnegative ({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`). No
+normalization of the weights and no Markov condition is needed.
 
-When the weights sum to `1` and satisfy the slice condition, the atomic traces are the
-restrictions of the Ocneanu trace `tr_z` to the finite stages
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace`). So `tr_z` is then a positive trace on
-the whole infinite Hecke algebra: `0 ≤ tr_z (star x * x)` for every `x`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_atomic`, a case of
-`TauCeti.InfiniteTypeAHeckeAlgebra.map_star_mul_self_nonneg_of_eq_atomicTrace` for any linear
-functional restricting to atomic traces on the finite stages). For the
-geometric models on `r + 1` positive letters with weights proportional to `1, Q, …, Q ^ r`,
-`Q = q ^ 2`, this shows that the Ocneanu trace with projection parameter `a_(r + 1)(Q)`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_geometric`) is positive
-(`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_geometric`), and the models on
-`r + 1` negative letters show the same for `a_(-(r + 1))(Q)`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_negGeometric`).
+When the weights sum to $`1` and satisfy the slice condition, the atomic traces are the
+restrictions of the Ocneanu trace $`\operatorname{tr}_z` to the finite stages
+({name}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace`). So $`\operatorname{tr}_z` is then
+a positive trace on the whole infinite Hecke algebra: $`0 \le \operatorname{tr}_z(x^* x)` for every
+$`x` ({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_atomic`, a
+case of {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.map_star_mul_self_nonneg_of_eq_atomicTrace`
+for any linear functional restricting to atomic traces on the finite stages). For the geometric
+models on $`r + 1` positive letters with weights proportional to $`1, Q, \ldots, Q^r`, $`Q = q^2`,
+this shows that the Ocneanu trace with projection parameter $`a_{r+1}(Q)`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_geometric`) is positive
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_geometric`), and
+the models on $`r + 1` negative letters show the same for $`a_{-(r+1)}(Q)`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_negGeometric`).
 
 Over a star-ordered field, with the Markov parameters of the geometric models from
-`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Geometric`, the Ocneanu trace with projection
-parameter `a_d(Q)` is therefore positive for every integer `d ≠ 0`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam`). These are
-the discrete positive Markov traces of Wenzl's classification at real parameters; the cases
-`d = 1` and `d = -1` are the index and sign characters, and the junk value `a_0(Q) = 0` is the
-sign character again.
+{module}`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Geometric`, the Ocneanu trace with
+projection parameter $`a_d(Q)` is therefore positive for every integer $`d \neq 0`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam`).
+These are the discrete positive Markov traces of Wenzl's classification at real parameters; the
+cases $`d = 1` and $`d = -1` are the index and sign characters, and the junk value
+$`a_0(Q) = 0` is the sign character again.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.signedChecked_star_single_apply`: the signed checked representation
-  carries the real-parameter involution to the conjugate transpose in the word basis.
-* `TauCeti.TypeAHeckeAlgebra.signedChecked_star_mul_single_apply`: the matrix coefficients of
-  `star x * y` in the word basis as Hermitian pairings.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_star`: for self-adjoint weights the atomic trace
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_star_single_apply`: the signed checked
+  representation carries the real-parameter involution to the conjugate transpose in the word
+  basis.
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_star_mul_single_apply`: the matrix
+  coefficients of $`x^* y` in the word basis as Hermitian pairings.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_star`: for self-adjoint weights the atomic trace
   commutes with the involution.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`: *positivity of atomic traces*
-  with nonnegative weights.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.map_star_mul_self_nonneg_of_eq_atomicTrace`: a linear
-  functional on the infinite algebra restricting to atomic traces with nonnegative weights is
-  positive.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_atomic`: an Ocneanu
-  trace realized by an atomic model with nonnegative weights is positive.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_geometric` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_negGeometric`: the Ocneanu
-  traces of the geometric atomic models on positive and on negative letters are positive.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam`: *the
-  Ocneanu trace with projection parameter `a_d(Q)` is positive.*
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`: *positivity of atomic
+  traces* with nonnegative weights.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.map_star_mul_self_nonneg_of_eq_atomicTrace`: a
+  linear functional on the infinite algebra restricting to atomic traces with nonnegative weights
+  is positive.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_atomic`: an
+  Ocneanu trace realized by an atomic model with nonnegative weights is positive.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_geometric` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_negGeometric`: the
+  Ocneanu traces of the geometric atomic models on positive and on negative letters are positive.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam`:
+  *the Ocneanu trace with projection parameter $`a_d(Q)` is positive.*
 
 ## References
 
 * Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
 * H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §3,
-  for the positive Markov traces with parameters `a_k(Q)`.
+  for the positive Markov traces with parameters $`a_k(Q)`.
 
-The positivity argument, a star representation on matrices followed by `tr (D * Aᴴ * A) ≥ 0` for
-a nonnegative diagonal density `D`, follows the one for the Temperley–Lieb spin models in
-`TauCeti.Algebra.TemperleyLieb.SpinPositivity`.
+The positivity argument, a star representation on matrices followed by
+$`\operatorname{tr}(D A^{\mathsf{H}} A) \ge 0` for a nonnegative diagonal density $`D`, follows
+the one for the Temperley–Lieb spin models in
+{module -checked}`TauCeti.Algebra.TemperleyLieb.SpinPositivity`.
 -/
 
 public section

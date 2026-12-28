@@ -15,67 +15,84 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Analytic submanifolds of `𝕜ⁿ` and analytic functions on them
+# Analytic submanifolds of $`\mathbb{k}^n` and analytic functions on them
 
-A subset `S` of `𝕜ⁿ` is a `d`-dimensional _analytic submanifold_ if it can be straightened near
-each of its points by an analytic change of coordinates of the ambient space: around every
-`x ∈ S` there is an open partial homeomorphism `e` of `𝕜ⁿ`, analytic with analytic inverse, which
-maps `e.source ∩ S` onto the points of `e.target` whose coordinates of index at least `d` vanish.
-Such an `e` is an _analytic chart_ of `S` (`TauCeti.IsAnalyticChart`).
+A subset $`S` of $`\mathbb{k}^n` is a $`d`-dimensional _analytic submanifold_ if it can be
+straightened near each of its points by an analytic change of coordinates of the ambient space:
+around every $`x \in S` there is an open partial homeomorphism $`e` of $`\mathbb{k}^n`, analytic
+with analytic inverse, which maps $`e.\mathrm{source} \cap S` onto the points of
+$`e.\mathrm{target}` whose coordinates of index at least $`d` vanish. Such an $`e` is an
+_analytic chart_ of $`S` ({forward}`TauCeti.IsAnalyticChart`).
 
-A function `f` on `𝕜ⁿ` is _analytic on_ the `d`-dimensional submanifold `S` if near each point of
-`S` its coordinate expression `u ↦ f (e.symm (u, 0))` in an analytic chart, a function of the first
-`d` coordinates `u ∈ 𝕜ᵈ`, is analytic (`TauCeti.AnalyticOnSubmanifold`). Only the values of `f`
-on `S` matter. Analyticity does not depend on the chart: once the coordinate expression is
-analytic in one chart, it is analytic in every chart around the point, since the transition
-between two charts is analytic. This is what makes the notion usable: analytic functions on `S`
-are closed under composition with analytic maps of the values, under pairing, and under
-composition with analytic maps from `S` into another analytic submanifold. Submanifolds restrict
-to nonempty relatively open subsets, analytic functions restrict to arbitrary relatively open
-subsets, and analyticity of functions is a local property.
+A function $`f` on $`\mathbb{k}^n` is _analytic on_ the $`d`-dimensional submanifold $`S` if near
+each point of $`S` its coordinate expression $`u \mapsto f(e^{-1}(u, 0))` in an analytic chart, a
+function of the first $`d` coordinates $`u \in \mathbb{k}^d`, is analytic
+({forward}`TauCeti.AnalyticOnSubmanifold`). Only the values of $`f` on $`S` matter. Analyticity
+does not depend on the chart: once the coordinate expression is analytic in one chart, it is
+analytic in every chart around the point, since the transition between two charts is analytic.
+This is what makes the notion usable: analytic functions on $`S` are closed under composition
+with analytic maps of the values, under pairing, and under composition with analytic maps from
+$`S` into another analytic submanifold. Submanifolds restrict to nonempty relatively open subsets,
+analytic functions restrict to arbitrary relatively open subsets, and analyticity of functions is
+a local property.
 
-Over `ℝ`, analytic submanifolds are the cells over which McCallum's and Lazard's projection
+Over {lean}`ℝ`, analytic submanifolds are the cells over which McCallum's and Lazard's projection
 theorems lift cylindrical decompositions: the lifting theorems assert that, over such a cell, the
 ordered real roots of suitable polynomials are analytic functions on the cell.
 
 ## Implementation notes
 
-The coordinate maps `TauCeti.firstCoords 𝕜 d n : 𝕜ᵈ → 𝕜ⁿ` and `TauCeti.firstCoords 𝕜 n d` are
-defined without the hypothesis `d ≤ n`, so that charts and analytic functions make sense for every
-`d`; the hypothesis `d ≤ n` is part of `TauCeti.IsAnalyticSubmanifold`. Docstrings write `(u, 0)`
-for `firstCoords 𝕜 d n u`, the vector of `𝕜ⁿ` whose first `d` coordinates are those of `u ∈ 𝕜ᵈ`;
-when `d > n` it is instead the truncation of `u` to its first `n` coordinates.
+The coordinate maps
+$`\operatorname{firstCoords}(\mathbb{k}, d, n) : \mathbb{k}^d \to \mathbb{k}^n` and
+$`\operatorname{firstCoords}(\mathbb{k}, n, d)` (see {forward}`TauCeti.firstCoords`) are defined
+without the hypothesis $`d \le n`, so that charts and analytic functions make sense for every
+$`d`; the hypothesis $`d \le n` is part of {forward}`TauCeti.IsAnalyticSubmanifold`. Docstrings
+write $`(u, 0)` for $`\operatorname{firstCoords}(\mathbb{k}, d, n)(u)`, the vector of
+$`\mathbb{k}^n` whose first $`d` coordinates are those of $`u \in \mathbb{k}^d`; when $`d > n` it
+is instead the truncation of $`u` to its first $`n` coordinates.
 
 ## Main declarations
 
-* `TauCeti.firstCoords 𝕜 m k`: the linear map `𝕜ᵐ → 𝕜ᵏ` copying the first `min m k`
-  coordinates. It includes `𝕜ᵈ` in `𝕜ⁿ` as the first `d` coordinates and projects back.
-* `TauCeti.IsAnalyticChart d S e`: `e` is an analytic chart of `S` in dimension `d`.
-* `TauCeti.IsAnalyticChart.isOpenEmbedding_firstCoords`: through the first `d` coordinates of a
-  chart, the part of `S` in its source is homeomorphic to an open subset of `𝕜ᵈ`.
-* `TauCeti.IsAnalyticSubmanifold d S`: `S` is a `d`-dimensional analytic submanifold.
-* `TauCeti.AnalyticOnSubmanifold d f S`: `f` is analytic on `S` in dimension `d`.
-* `TauCeti.AnalyticOnSubmanifold.analyticAt_chart`: independence of the chart.
-* `TauCeti.AnalyticOnSubmanifold.analyticOnNhd`: the coordinate expression in any chart is
-  analytic on the open set of `𝕜ᵈ` where it is defined.
-* `AnalyticOnNhd.analyticOnSubmanifold`, `AnalyticOnNhd.comp_analyticOnSubmanifold`,
-  `TauCeti.AnalyticOnSubmanifold.prod`, `TauCeti.AnalyticOnSubmanifold.comp`: ambient analytic
-  functions, compositions and pairs.
-* `TauCeti.IsAnalyticSubmanifold.inter`, `TauCeti.AnalyticOnSubmanifold.inter`,
-  `TauCeti.isAnalyticSubmanifold_of_locally_isAnalyticSubmanifold`,
-  `TauCeti.isAnalyticSubmanifold_iff_exists_isOpen`,
-  `TauCeti.analyticOnSubmanifold_of_locally_analyticOnSubmanifold`: restriction to relatively
-  open subsets (nonempty ones, for submanifolds), and locality.
-* `TauCeti.AnalyticOnSubmanifold.exists_analyticAt_eqOn`,
-  `TauCeti.AnalyticOnSubmanifold.exists_analyticOnNhd_eqOn`: local ambient analytic extensions.
-* `TauCeti.AnalyticOnSubmanifold.continuousOn`: intrinsic analytic functions are continuous.
-* `TauCeti.AnalyticOnSubmanifold.analyticOnNhd_of_isOpen`, `IsOpen.analyticOnSubmanifold_iff`: on
-  open sets, analyticity in charts is ambient analyticity.
-* `TauCeti.IsAnalyticSubmanifold.of_isOpen_preimage_val`: nonempty relatively open subsets.
-* `TauCeti.IsAnalyticSubmanifold.isLocallyClosed`: analytic submanifolds are locally closed.
-* `TauCeti.isAnalyticSubmanifold_coordSubspace`, `IsOpen.isAnalyticSubmanifold`,
-  `TauCeti.isAnalyticSubmanifold_singleton`: coordinate subspaces, open sets and points.
-* `TauCeti.isConnected_coordSubspace`: coordinate subspaces are connected over a connected field.
+* {forward}`TauCeti.firstCoords` applied to $`\mathbb{k}`, $`m`, $`k`: the linear map
+  $`\mathbb{k}^m \to \mathbb{k}^k` copying the first $`\min(m, k)` coordinates. It includes
+  $`\mathbb{k}^d` in $`\mathbb{k}^n` as the first $`d` coordinates and projects back.
+* {forward}`TauCeti.IsAnalyticChart` applied to $`d`, $`S`, $`e`: $`e` is an analytic chart of
+  $`S` in dimension $`d`.
+* {forward}`TauCeti.IsAnalyticChart.isOpenEmbedding_firstCoords`: through the first $`d`
+  coordinates of a chart, the part of $`S` in its source is homeomorphic to an open subset of
+  $`\mathbb{k}^d`.
+* {forward}`TauCeti.IsAnalyticSubmanifold` applied to $`d`, $`S`: $`S` is a $`d`-dimensional
+  analytic submanifold.
+* {forward}`TauCeti.AnalyticOnSubmanifold` applied to $`d`, $`f`, $`S`: $`f` is analytic on $`S`
+  in dimension $`d`.
+* {forward}`TauCeti.AnalyticOnSubmanifold.analyticAt_chart`: independence of the chart.
+* {forward}`TauCeti.AnalyticOnSubmanifold.analyticOnNhd`: the coordinate expression in any chart
+  is analytic on the open set of $`\mathbb{k}^d` where it is defined.
+* {forward}`AnalyticOnNhd.analyticOnSubmanifold`,
+  {forward}`AnalyticOnNhd.comp_analyticOnSubmanifold`,
+  {forward}`TauCeti.AnalyticOnSubmanifold.prod`, {forward}`TauCeti.AnalyticOnSubmanifold.comp`:
+  ambient analytic functions, compositions and pairs.
+* {forward}`TauCeti.IsAnalyticSubmanifold.inter`, {forward}`TauCeti.AnalyticOnSubmanifold.inter`,
+  {forward}`TauCeti.isAnalyticSubmanifold_of_locally_isAnalyticSubmanifold`,
+  {forward}`TauCeti.isAnalyticSubmanifold_iff_exists_isOpen`,
+  {forward}`TauCeti.analyticOnSubmanifold_of_locally_analyticOnSubmanifold`: restriction to
+  relatively open subsets (nonempty ones, for submanifolds), and locality.
+* {forward}`TauCeti.AnalyticOnSubmanifold.exists_analyticAt_eqOn`,
+  {forward}`TauCeti.AnalyticOnSubmanifold.exists_analyticOnNhd_eqOn`: local ambient analytic
+  extensions.
+* {forward}`TauCeti.AnalyticOnSubmanifold.continuousOn`: intrinsic analytic functions are
+  continuous.
+* {forward}`TauCeti.AnalyticOnSubmanifold.analyticOnNhd_of_isOpen`,
+  {forward}`IsOpen.analyticOnSubmanifold_iff`: on open sets, analyticity in charts is ambient
+  analyticity.
+* {forward}`TauCeti.IsAnalyticSubmanifold.of_isOpen_preimage_val`: nonempty relatively open
+  subsets.
+* {forward}`TauCeti.IsAnalyticSubmanifold.isLocallyClosed`: analytic submanifolds are locally
+  closed.
+* {forward}`TauCeti.isAnalyticSubmanifold_coordSubspace`, {forward}`IsOpen.isAnalyticSubmanifold`,
+  {forward}`TauCeti.isAnalyticSubmanifold_singleton`: coordinate subspaces, open sets and points.
+* {forward}`TauCeti.isConnected_coordSubspace`: coordinate subspaces are connected over a
+  connected field.
 
 ## References
 

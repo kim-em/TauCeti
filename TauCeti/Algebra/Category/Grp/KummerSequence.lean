@@ -30,56 +30,79 @@ set_option doc.verso true
 /-!
 # The Kummer sequence and Tate module of a functor to abelian groups
 
-For any functor `G : C ⥤ AddCommGrpCat` and `q : ℚ`, evaluation at `q` gives a natural
-transformation `CategoryTheory.Functor.evalRatNatTrans G q` from
-`CategoryTheory.Functor.homRatFunctor G` (`c ↦ (ℚ →+ G.obj c)`) to `G`. The objectwise kernel of
-evaluation at `1` is the integral Tate module functor
-`CategoryTheory.Functor.tateFunctor G` (`c ↦ {χ : ℚ →+ G.obj c // χ 1 = 0}`, canonically
-identifying `Hom(ℚ/ℤ, G)`), forming the short complex
-`CategoryTheory.Functor.tateShortComplex G`. When every `G.obj c` is `ℕ`-divisible, this short
-exact sequence defines the Kummer/Tate extension class
-`CategoryTheory.Functor.tateExtClass G ∈ Ext¹(G, G.tateFunctor)`.
+For any functor $`G` from $`C` to {name}`AddCommGrpCat` and $`q \in \mathbb{Q}`, evaluation at
+$`q` gives a natural transformation {forward}`CategoryTheory.Functor.evalRatNatTrans` of $`G`
+at $`q` from {forward}`CategoryTheory.Functor.homRatFunctor` of $`G`
+($`c \mapsto \operatorname{Hom}_{+}(\mathbb{Q}, G(c))`) to $`G`. The objectwise kernel of
+evaluation at $`1` is the integral Tate module functor
+{forward}`CategoryTheory.Functor.tateFunctor` of $`G`
+($`c \mapsto \{\chi : \mathbb{Q} \to_{+} G(c) \mid \chi(1) = 0\}`, canonically identifying
+$`\operatorname{Hom}(\mathbb{Q}/\mathbb{Z}, G)`), forming the short complex
+{forward}`CategoryTheory.Functor.tateShortComplex` of $`G`. When every $`G(c)` is
+{lean}`ℕ`-divisible, this short exact sequence defines the Kummer/Tate extension class
+{forward}`CategoryTheory.Functor.tateExtClass` of $`G` in
+$`\operatorname{Ext}^1(G, \operatorname{tateFunctor}(G))`.
 
 ## Main results
 
-* `CategoryTheory.Functor.evalRatNatTrans_inv_comp_nsmul_id`: for `n ≠ 0`, evaluation at
-  `(n : ℚ)⁻¹` followed by multiplication by `n` is evaluation at `1`.
-* `CategoryTheory.Functor.tateShortComplexIsLimitKernelFork`: `G.tateFunctor` is unconditionally
-  the kernel of `G.evalRatNatTrans 1`.
-* `CategoryTheory.Functor.tateFunctor_hasFlatValues`: `G.tateFunctor` always has flat values
-  over `ℤ`.
-* `CategoryTheory.Functor.tateFunctor_apply_inv_nsmul`: for `χ : G.tateFunctor.obj c` and `n : ℕ`,
-  `n • χ.val (n : ℚ)⁻¹ = 0`.
-* `CategoryTheory.Functor.tateFunctorAdditiveUnitsEquiv`: identifies
-  `(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c` with compatible systems of units
-  `Multiplicative ℚ →* (ι.obj c)ˣ` sending `ofAdd 1` to `1`.
-* `CategoryTheory.Functor.tateShortComplex_shortExact_iff`: `G.tateShortComplex` is short exact if
-  and only if multiplication by every nonzero `n : ℕ` is surjective on every `G.obj c`.
-* `CategoryTheory.Functor.tateShortComplex_shortExact_of_isDivisibleBy`: `G.tateShortComplex` is
-  short exact whenever every `G.obj c` is `ℕ`-divisible.
-* `CategoryTheory.Functor.kummerShortComplex_shortExact`: for `g : C ⥤ CommRingCat.{w}` taking
-  values in absolutely integrally closed rings, `(g ⋙ CommRingCat.additiveUnits).tateShortComplex`
-  is short exact.
-* `CategoryTheory.Functor.tateExtClass`: the Kummer/Tate extension class in
-  `Ext¹(G, G.tateFunctor)` of `G.tateShortComplex` for an `ℕ`-divisible functor `G`, independent
-  of the choice of `IsDivisibleBy` instances
-  (`CategoryTheory.Functor.tateExtClass_congr_divisibleBy`).
-* `CategoryTheory.Functor.mapExactFunctor_tateExtClass_whiskeringLeft`: compatibility of
-  `tateExtClass` with restriction along a functor `φ : C' ⥤ C`.
+* {forward}`CategoryTheory.Functor.evalRatNatTrans_inv_comp_nsmul_id`: for $`n \neq 0`,
+  evaluation at $`n^{-1}` followed by multiplication by $`n` is evaluation at $`1`.
+* {forward}`CategoryTheory.Functor.tateShortComplexIsLimitKernelFork`:
+  {forward}`CategoryTheory.Functor.tateFunctor` of $`G` is unconditionally the kernel of
+  {forward}`CategoryTheory.Functor.evalRatNatTrans` of $`G` at $`1`.
+* {forward}`CategoryTheory.Functor.tateFunctor_hasFlatValues`:
+  {forward}`CategoryTheory.Functor.tateFunctor` of $`G` always has flat values over {lean}`ℤ`.
+* {forward}`CategoryTheory.Functor.tateFunctor_apply_inv_nsmul`: for $`\chi` in
+  {forward}`CategoryTheory.Functor.tateFunctor` of $`G` at $`c` and $`n \in \mathbb{N}`,
+  $`n \cdot \chi(n^{-1}) = 0`.
+* {forward}`CategoryTheory.Functor.tateFunctorAdditiveUnitsEquiv`: identifies
+  {forward}`CategoryTheory.Functor.tateFunctor` of $`\iota` composed with
+  {name}`CommRingCat.additiveUnits`, at $`c`, with compatible systems of units, monoid
+  homomorphisms from {lean}`Multiplicative ℚ` to $`\iota(c)^\times` sending
+  {lean}`Multiplicative.ofAdd (1 : ℚ)` to $`1`.
+* {forward}`CategoryTheory.Functor.tateShortComplex_shortExact_iff`:
+  {forward}`CategoryTheory.Functor.tateShortComplex` of $`G` is short exact if and only if
+  multiplication by every nonzero $`n \in \mathbb{N}` is surjective on every $`G(c)`.
+* {forward}`CategoryTheory.Functor.tateShortComplex_shortExact_of_isDivisibleBy`:
+  {forward}`CategoryTheory.Functor.tateShortComplex` of $`G` is short exact whenever every
+  $`G(c)` is {lean}`ℕ`-divisible.
+* {forward}`CategoryTheory.Functor.kummerShortComplex_shortExact`: for a functor $`g` from $`C`
+  to {name}`CommRingCat` taking values in absolutely integrally closed rings,
+  {forward}`CategoryTheory.Functor.tateShortComplex` of $`g` composed with
+  {name}`CommRingCat.additiveUnits` is short exact.
+* {forward}`CategoryTheory.Functor.tateExtClass`: the Kummer/Tate extension class in
+  $`\operatorname{Ext}^1(G, \operatorname{tateFunctor}(G))` of
+  {forward}`CategoryTheory.Functor.tateShortComplex` of $`G` for a {lean}`ℕ`-divisible functor
+  $`G`, independent of the choice of {name}`IsDivisibleBy` instances
+  ({forward}`CategoryTheory.Functor.tateExtClass_congr_divisibleBy`).
+* {forward}`CategoryTheory.Functor.mapExactFunctor_tateExtClass_whiskeringLeft`: compatibility of
+  {forward}`CategoryTheory.Functor.tateExtClass` with restriction along a functor
+  $`\varphi : C' \to C`.
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/Cohomology/ProjectiveLine/ChernClass.lean` (declarations `New.Variety.kummerSeq`,
-  `New.Variety.tateModule`, `New.Variety.shortExact_kummerSeq`,
-  `New.Variety.tateModule_apply_inv_mem_rootsOfUnity`, `New.Variety.etaClass`,
-  `New.Variety.map_restrictAlong_etaClass`). Adapted and generalized to arbitrary functors to
-  abelian groups, arbitrary `ℕ`-divisible functors, and arbitrary functors to absolutely integrally
-  closed commutative rings.
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) (commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grh-commit], Apache 2.0, Copyright 2026
+  Anthropic, PBC), file [src/Lib/Cohomology/ProjectiveLine/ChernClass.lean][ChernClass]
+  (declarations [New.Variety.kummerSeq][ChernClass-75], [New.Variety.tateModule][ChernClass-88],
+  [New.Variety.shortExact\_kummerSeq][ChernClass-100],
+  [New.Variety.tateModule\_apply\_inv\_mem\_rootsOfUnity][ChernClass-174],
+  [New.Variety.etaClass][ChernClass-750],
+  [New.Variety.map\_restrictAlong\_etaClass][ChernClass-806]). Adapted and generalized to
+  arbitrary functors to abelian groups, arbitrary {lean}`ℕ`-divisible functors, and arbitrary
+  functors to absolutely integrally closed commutative rings.
 * https://github.com/TauCetiProject/TauCeti/pull/52087 (weiwensangsang):
-  `tateShortComplex_shortExact_of_isDivisibleBy`, the restriction lemmas and `tateExtClass` are
-  adapted from it.
+  {forward}`CategoryTheory.Functor.tateShortComplex_shortExact_of_isDivisibleBy`, the restriction
+  lemmas and {forward}`CategoryTheory.Functor.tateExtClass` are adapted from it.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[ChernClass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean
+[ChernClass-75]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L75
+[ChernClass-88]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L88
+[ChernClass-100]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L100
+[ChernClass-174]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L174
+[ChernClass-750]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L750
+[ChernClass-806]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean#L806
 -/
 
 public section

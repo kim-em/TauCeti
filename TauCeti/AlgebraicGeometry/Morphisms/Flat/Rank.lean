@@ -91,11 +91,11 @@ weighted by $`[\kappa(x) : K]`.
 
 ## Usage
 
-For $`e : X \cong Y` in {name (full := CategoryTheory.Over)}`Over` $`S`, use
-`TauCeti.finrank_eq_of_nonempty_iso_over ⟨e⟩` to obtain equality of the ranks
-{name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of the structure morphisms
-of $`X` and $`Y` when the structure morphism {name}`CategoryTheory.Comma.hom` of $`Y` is finite and
-flat.
+For $`e : X \cong Y` in {name (full := CategoryTheory.Over)}`Over` $`S`, apply
+{forward}`TauCeti.finrank_eq_of_nonempty_iso_over` to the witness $`\langle e \rangle` to obtain
+equality of the ranks {name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of
+the structure morphisms of $`X` and $`Y` when the structure morphism
+{name}`CategoryTheory.Comma.hom` of $`Y` is finite and flat.
 
 ## References
 

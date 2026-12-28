@@ -15,46 +15,51 @@ set_option doc.verso true
 /-!
 # Curves on a surface with an anticanonical divisor
 
-Let `X` be a smooth projective integral surface over a field `k`, with canonical class
-`K = [det Ω_{X/k}]`, and let `Y = Σᵢ mᵢ Dᵢ` be an anticanonical Weil divisor: its class
-`δ = [Y]` satisfies `δ = -K`. This is the setting of the surfaces of initial conditions of the
-Painlevé equations (Okamoto–Painlevé pairs), where `Y` is moreover effective and meets each of its
-components trivially, `Y · Dᵢ = 0`, that is `δ ∈ R_∂^⊥` for the boundary lattice
-`R_∂ = Σᵢ ℤ[Dᵢ]` of `Chow.boundaryLattice`.
+Let $`X` be a smooth projective integral surface over a field $`k`, with canonical class
+$`K = [\det \Omega_{X/k}]`, and let $`Y = \sum_i m_i D_i` be an anticanonical Weil divisor: its
+class $`\delta = [Y]` satisfies $`\delta = -K`. This is the setting of the surfaces of initial
+conditions of the Painlevé equations (Okamoto–Painlevé pairs), where $`Y` is moreover effective
+and meets each of its components trivially, $`Y \cdot D_i = 0`, that is
+$`\delta \in R_\partial^\perp` for the boundary lattice $`R_\partial = \sum_i \mathbb{Z}[D_i]` of
+{name}`TauCeti.AlgebraicGeometry.Chow.boundaryLattice`.
 
-Replacing `K` by `-δ` in the adjunction formula `2g(C) - 2 = C · C + C · K` of a smooth
-geometrically connected curve `C ⊆ X` gives `2g(C) - 2 = C · C - C · δ`. Its consequences are:
+Replacing $`K` by $`-\delta` in the adjunction formula $`2g(C) - 2 = C \cdot C + C \cdot K` of a
+smooth geometrically connected curve $`C \subseteq X` gives
+$`2g(C) - 2 = C \cdot C - C \cdot \delta`. Its consequences are:
 
-* `K · K = δ · δ = 0` when `δ ∈ R_∂^⊥`.
-* *Boundary components.* If `Y` is effective with `δ ∈ R_∂^⊥`, a smooth geometrically connected
-  component `D` of `Y` has `D · D = 2g(D) - 2`. By Zariski's lemma `D · D ≤ 0`, so either `D` is a
-  smooth rational curve of square `-2`, which happens exactly when `D` meets another component of
-  `Y`, or `D` has genus one and square zero and is disjoint from the other components. When the
-  support of `Y` is connected and has at least two components, every smooth geometrically
-  connected component is a rational `(-2)`-curve.
-* *Negative curves off the boundary.* If `Y` is effective, a smooth geometrically connected curve
-  `C` that is not a component of `Y` meets `Y` nonnegatively. It has negative square exactly when
-  it is rational and either has `C · C = -1` and `C · Y = 1`, or has `C · C = -2` and is disjoint
-  from `Y`.
+* $`K \cdot K = \delta \cdot \delta = 0` when $`\delta \in R_\partial^\perp`.
+* *Boundary components.* If $`Y` is effective with $`\delta \in R_\partial^\perp`, a smooth
+  geometrically connected component $`D` of $`Y` has $`D \cdot D = 2g(D) - 2`. By Zariski's lemma
+  $`D \cdot D \le 0`, so either $`D` is a smooth rational curve of square $`-2`, which happens
+  exactly when $`D` meets another component of $`Y`, or $`D` has genus one and square zero and is
+  disjoint from the other components. When the support of $`Y` is connected and has at least two
+  components, every smooth geometrically connected component is a rational $`(-2)`-curve.
+* *Negative curves off the boundary.* If $`Y` is effective, a smooth geometrically connected curve
+  $`C` that is not a component of $`Y` meets $`Y` nonnegatively. It has negative square exactly
+  when it is rational and either has $`C \cdot C = -1` and $`C \cdot Y = 1`, or has
+  $`C \cdot C = -2` and is disjoint from $`Y`.
 
-The curves are assumed smooth and geometrically connected over `k`. For a simple normal crossing
+The curves are assumed smooth and geometrically connected over $`k`. For a simple normal crossing
 boundary over a perfect field the components are regular, hence smooth, curves.
 
 ## Main declarations
 
-* `IsEffectiveCartier.two_mul_genus_sub_two_eq_classIntersectionNumber_sub`: adjunction for a
-  class `d` with `K = d⁻¹`.
-* `Chow.classIntersectionNumber_mk_det_relativeDifferentials_self_eq_zero_of_anticanonical`:
-  `K · K = 0`.
-* `Chow.classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical`:
-  a boundary component satisfies `D · D = 2g(D) - 2`.
-* `Chow.genus_eq_zero_iff_exists_inter_nonempty_of_anticanonical` and
-  `Chow.genus_eq_one_iff_forall_inter_eq_empty_of_anticanonical`: a boundary component is rational
-  exactly when it meets another component, and has genus one exactly when it meets none.
-* `Chow.genus_eq_zero_and_classIntersectionNumber_self_eq_neg_two_of_isPreconnected`: the
-  components of a connected boundary with at least two components are rational `(-2)`-curves.
-* `Chow.classIntersectionNumber_primeDivisorClass_self_neg_iff_of_anticanonical`: the negative
-  curves off the boundary.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.two_mul_genus_sub_two_eq_classIntersectionNumber_sub`:
+  adjunction for a class $`d` with $`K = d^{-1}`.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_mk_det_relativeDifferentials_self_eq_zero_of_anticanonical`:
+  $`K \cdot K = 0`.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical`:
+  a boundary component satisfies $`D \cdot D = 2g(D) - 2`.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.genus_eq_zero_iff_exists_inter_nonempty_of_anticanonical`
+  and
+  {forward}`TauCeti.AlgebraicGeometry.Chow.genus_eq_one_iff_forall_inter_eq_empty_of_anticanonical`:
+  a boundary component is rational exactly when it meets another component, and has genus one
+  exactly when it meets none.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.genus_eq_zero_and_classIntersectionNumber_self_eq_neg_two_of_isPreconnected`:
+  the components of a connected boundary with at least two components are rational
+  $`(-2)`-curves.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_primeDivisorClass_self_neg_iff_of_anticanonical`:
+  the negative curves off the boundary.
 
 ## References
 

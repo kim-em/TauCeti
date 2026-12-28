@@ -18,49 +18,55 @@ set_option doc.verso true
 /-!
 # The full C⋆-seminorm of a central multiplier cocycle
 
-Let `α` be a point-norm continuous action of a locally compact group `G : Type u` on a possibly
-nonunital C⋆-algebra `A : Type v`, let `ω` be a normalized continuous central multiplier cocycle of
-`α`, and let `μ` be a left Haar measure on `G`. The _full_ (or _universal_) seminorm of `f` in the
-cocycle-twisted convolution algebra `ω.ConvolutionAlgebra μ` on `C_c(G, A)` is
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` in universe $`u`
+on a possibly nonunital C⋆-algebra $`A` in universe $`v`, let $`\omega` be a normalized continuous
+central multiplier cocycle of $`\alpha`, and let $`\mu` be a left Haar measure on $`G`. The _full_
+(or _universal_) seminorm of $`f` in the cocycle-twisted convolution algebra
+{name}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra` of $`\omega` and $`\mu` on
+$`C_c(G, A)` is
 
-`‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖`,
+$`\|f\|_u = \sup \|(\pi \rtimes U)(f)\|`,
 
-the supremum over all twisted covariant pairs `(π, U)` for `(α, ω)` of the norms of their
-integrated forms. The full twisted crossed product `A ⋊_(α, ω) G` is the completion of the
-convolution algebra for this seminorm.
+the supremum over all twisted covariant pairs $`(\pi, U)` for $`(\alpha, \omega)` of the norms of
+their integrated forms. The full twisted crossed product $`A \rtimes_{(\alpha, \omega)} G` is the
+completion of the convolution algebra for this seminorm.
 
 To avoid quantifying over all universes, the supremum ranges over twisted covariant pairs on
-Hilbert spaces in the universe `max u v`. This loses nothing: every vector of a twisted covariant
-pair on a Hilbert space in any universe lies in an invariant subspace isometric to a Hilbert space
-in the universe `max u v`, `CentralCovariantPair.exists_isometry_mapsTo_mem_range`. So the
-integrated form of every twisted covariant pair, in any universe, is bounded by the full seminorm.
+Hilbert spaces in the universe $`\max(u, v)`. This loses nothing: every vector of a twisted
+covariant pair on a Hilbert space in any universe lies in an invariant subspace isometric to a
+Hilbert space in the universe $`\max(u, v)`, by
+{name}`TauCeti.CStarAction.CentralCovariantPair.exists_isometry_mapsTo_mem_range`.
+So the integrated form of every twisted covariant pair, in any universe, is bounded by the full
+seminorm.
 
 Every integrated form is bounded by the L¹ norm, so the supremum is finite and dominated by the L¹
 norm. Since every integrated form is a ⋆-homomorphism into a C⋆-algebra of bounded operators, the
 supremum is a submultiplicative, star-invariant seminorm satisfying the C⋆-identity
-`‖f⋆ * f‖ᵤ = ‖f‖ᵤ * ‖f‖ᵤ`. Every C⋆-algebra has a faithful nondegenerate representation `ρ`, and
-the integrated twisted regular pair induced by `ρ` is injective, so the full seminorm is a norm
-whenever `μ` is inner regular for compact sets on sets of finite measure.
+$`\|f^\star * f\|_u = \|f\|_u \cdot \|f\|_u`. Every C⋆-algebra has a faithful nondegenerate
+representation $`\rho`, and the integrated twisted regular pair induced by $`\rho` is injective, so
+the full seminorm is a norm whenever $`\mu` is inner regular for compact sets on sets of finite
+measure.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm`: the full C⋆-seminorm `‖·‖ᵤ`
-  on the cocycle-twisted convolution algebra.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm`: the full
+  C⋆-seminorm $`\|\cdot\|_u` on the cocycle-twisted convolution algebra.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.norm_integratedStarAlgHom_le_fullSeminorm`:
-  every integrated form, on a Hilbert space in any universe, is bounded by the full seminorm.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_le_iff`: the full seminorm is
-  the least such bound.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_le_norm`: the full seminorm
-  is bounded by the L¹ norm.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_mul_le`,
-  `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_star` and
-  `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_star_mul_self`: the full
-  seminorm is a C⋆-seminorm.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_eq_zero_iff`: the full
-  seminorm is definite.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.norm_integratedStarAlgHom_le_fullSeminorm`
+  shows that every integrated form, on a Hilbert space in any universe, is bounded by the full
+  seminorm.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_le_iff`: the full
+  seminorm is the least such bound.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_le_norm`: the full
+  seminorm is bounded by the L¹ norm.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_mul_le`,
+  {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_star` and
+  {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_star_mul_self`:
+  the full seminorm is a C⋆-seminorm.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.fullSeminorm_eq_zero_iff`: the
+  full seminorm is definite.
 
 ## References
 
@@ -68,7 +74,7 @@ whenever `μ` is inner regular for compact sets on sets of finite measure.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
 * Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2 (the universal norm and the full
   crossed product in the untwisted case, whose construction in
-  `TauCeti.Analysis.CStarAlgebra.Action.Covariant.FullSeminorm` this file follows).
+  {module -checked}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.FullSeminorm` this file follows).
 -/
 
 public section
