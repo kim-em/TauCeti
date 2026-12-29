@@ -17,65 +17,78 @@ import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 set_option doc.verso true
 
 /-!
-# Vector-valued integrated forms of covariant pairs on Bochner `L¹`
+# Vector-valued integrated forms of covariant pairs on Bochner $`L^1`
 
-Let `P : CovariantRepresentation α H` be a covariant representation of a point-norm continuous
-action `α : CStarAction G A` on a Hilbert space `H`. In
-`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Normed` and
-`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Star`, the compact-support integrated form
-`P.integratedOperator μ` (from `TauCeti.Analysis.CStarAlgebra.Action.Covariant.Integrated`) is
-extended by continuity to `P.integratedOperatorL1 μ` and `P.integratedStarAlgHomL1 μ` on the
-abstract `L¹` completion `UniformSpace.Completion (ConvolutionAlgebra α μ)`.
+Let $`P` be a covariant representation ({name}`TauCeti.CStarAction.CovariantRepresentation`) of a
+point-norm continuous action $`\alpha` ({name}`TauCeti.CStarAction`) of $`G` on $`A`, on a
+Hilbert space $`H`. Write $`\pi` for its coefficient representation
+{name}`TauCeti.CStarAction.CovariantRepresentation.coefficient` and $`U` for its group
+representation {name}`TauCeti.CStarAction.CovariantRepresentation.group`. In
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Normed` and
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Star`, the compact-support integrated form
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator` of $`P` at $`\mu` (from
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Integrated`) is extended by continuity to
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorL1` and
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedStarAlgHomL1` on the abstract $`L^1`
+completion, the {name}`UniformSpace.Completion` of
+{name}`TauCeti.CStarAction.ConvolutionAlgebra` $`\alpha\ \mu`.
 
-Here we specialize `NonUnitalStarAlgHom.integratedOperatorBochnerL1` to obtain the integrated
-form directly on the Bochner space `Lp A 1 μ` by Hilbert-space vector integration,
-`(P.integratedOperatorBochnerL1 μ f) v = ∫ g, P.coefficient (f g) (P.group g v) ∂μ`,
-for any inner-regular Borel measure (`[R1Space G] [BorelSpace G] [μ.InnerRegularCompactLTTop]`), and
-prove that it matches `P.integratedOperatorL1 μ` across `ConvolutionAlgebra.completionEquivL1`. The
-vector-integral operator construction, covariance identities, and elementary-tensor comparison
-closely adapt the scalar integrated representation `ContRepresentation.integratedOperatorL1` in
-`TauCeti.RepresentationTheory.Continuous.Integrated.Basic` and the compact-support covariant form
-`CovariantRepresentation.integratedOperator` /
-`CovariantRepresentation.integratedOperator_eq_coefficient_mul_integratedOperatorL1` in
-`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Integrated`.
+Here we specialize {name}`NonUnitalStarAlgHom.integratedOperatorBochnerL1` to obtain the integrated
+form directly on the Bochner space $`L^1(\mu; A)` ({name}`MeasureTheory.Lp` $`A\ 1\ \mu`) by
+Hilbert-space vector integration, sending $`f` to $`v \mapsto \int \pi(f(g))(U_g v)\,d\mu(g)`,
+for any inner-regular Borel measure ({name}`R1Space` and {name}`BorelSpace` on $`G`,
+{name}`MeasureTheory.Measure.InnerRegularCompactLTTop` on $`\mu`), and prove that it matches
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorL1` across
+{name}`TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1`. The vector-integral operator
+construction, covariance identities, and elementary-tensor comparison closely adapt the scalar
+integrated representation {name}`ContRepresentation.integratedOperatorL1` in
+{module}`TauCeti.RepresentationTheory.Continuous.Integrated.Basic` and the compact-support
+covariant form {name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator` and
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator_eq_coefficient_mul_integratedOperatorL1`
+in {module}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Integrated`.
 
-Strong measurability of the integrand `g ↦ P.coefficient (f g) (P.group g v)` uses neither
-separability of `A` or `H`, second countability of `G`, nor operator-norm continuity of `P.group`:
-on the σ-finite support of `f`, inner regularity exhausts finite-measure sets by compact sets up to
-null sets, on each of which the continuous orbit `g ↦ P.group g v` has compact, hence separable,
-image (`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_clm_apply`). Coefficient algebras
-may be nonunital or zero, representations may be degenerate or act on the zero Hilbert space, and
-measures need not have full support.
+Strong measurability of the integrand $`g \mapsto \pi(f(g))(U_g v)` uses neither separability of
+$`A` or $`H`, second countability of $`G`, nor operator-norm continuity of $`U`: on the σ-finite
+support of $`f`, inner regularity exhausts finite-measure sets by compact sets up to null sets, on
+each of which the continuous orbit $`g \mapsto U_g v` has compact, hence separable, image
+({name}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_clm_apply`). Coefficient
+algebras may be nonunital or zero, representations may be degenerate or act on the zero Hilbert
+space, and measures need not have full support.
 
 ## Main definitions and results
 
-* `CovariantRepresentation.integrable_integrand_of_integrable`: for `hf : Integrable f μ`, the
-  Hilbert-space integrand `g ↦ P.coefficient (f g) (P.group g v)` is Bochner integrable.
-* `CovariantRepresentation.integratedOperatorBochnerL1`: the contractive continuous linear map
-  `Lp A 1 μ →L[ℂ] (H →L[ℂ] H)` given by the vector integral.
-* `CovariantRepresentation.exists_integratedOperator`: every Bochner-integrable `f : G → A` has a
-  bounded integrated operator `T` with `T ξ = ∫ g, P.coefficient (f g) (P.group g ξ) ∂μ` and
-  `‖T‖ ≤ ∫ g, ‖f g‖ ∂μ`.
-* `CovariantRepresentation.integratedOperatorBochnerL1_compLp_mul`,
-  `CovariantRepresentation.integratedOperatorBochnerL1_translateLp`,
-  `CovariantRepresentation.integratedOperatorBochnerL1_convolutionL1`: left coefficient covariance,
-  group covariance, and multiplicativity under `CStarAction.convolutionL1` directly on `Lp A 1 μ`
-  without local compactness.
-* `CovariantRepresentation.integratedOperatorBochnerL1_completionEquivL1`,
-  `CovariantRepresentation.integratedOperatorL1_completionEquivL1_symm`,
-  `CovariantRepresentation.integratedOperatorBochnerL1_twistedInvolutionL1`: agreement of
-  `P.integratedOperatorBochnerL1 μ` with `P.integratedOperatorL1 μ` across `completionEquivL1` and
-  compatibility with `CStarAction.twistedInvolutionL1`.
-* `CovariantRepresentation.integratedOperatorBochnerL1_compLp_smulRight`,
-  `CovariantRepresentation.integratedOperatorBochnerL1_trivial`: comparison with the scalar
-  `ContRepresentation.integratedOperatorL1` on elementary tensors `φ ⊗ a` and specialization to the
-  trivial covariant representation.
-* `CovariantRepresentation.hasSum_integratedOperatorBochnerL1_count_apply`,
-  `CovariantRepresentation.integratedOperatorBochnerL1_count_apply`,
-  `CovariantRepresentation.hasSum_integratedOperatorBochnerL1_count_toL1`,
-  `CovariantRepresentation.integratedOperatorBochnerL1_count_toL1`,
-  `CovariantRepresentation.norm_integratedOperatorBochnerL1_count_toL1_le`: unconditional `ℓ¹`
-  series formula and norm bound for counting measure on an arbitrary discrete group.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integrable_integrand_of_integrable`: for
+  $`f` integrable ({name}`MeasureTheory.Integrable`), the Hilbert-space integrand
+  $`g \mapsto \pi(f(g))(U_g v)` is Bochner integrable.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1`: the
+  contractive continuous $`\mathbb{C}`-linear map from $`L^1(\mu; A)` to the bounded operators
+  on $`H` given by the vector integral.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.exists_integratedOperator`: every
+  Bochner-integrable $`f : G \to A` has a bounded integrated operator $`T` with
+  $`T\xi = \int \pi(f(g))(U_g \xi)\,d\mu(g)` and $`\|T\| \le \int \|f(g)\|\,d\mu(g)`.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_compLp_mul`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_translateLp`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_convolutionL1`:
+  left coefficient covariance, group covariance, and multiplicativity under
+  {name}`TauCeti.CStarAction.convolutionL1` directly on $`L^1(\mu; A)` without local compactness.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_completionEquivL1`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorL1_completionEquivL1_symm`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_twistedInvolutionL1`:
+  agreement of {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1`
+  with {name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorL1` across
+  {name (full := TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1)}`completionEquivL1` and
+  compatibility with {name}`TauCeti.CStarAction.twistedInvolutionL1`.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_compLp_smulRight`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_trivial`:
+  comparison with the scalar {name}`ContRepresentation.integratedOperatorL1` on elementary tensors
+  $`\varphi \otimes a` and specialization to the trivial covariant representation.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.hasSum_integratedOperatorBochnerL1_count_apply`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_count_apply`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.hasSum_integratedOperatorBochnerL1_count_toL1`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedOperatorBochnerL1_count_toL1`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.norm_integratedOperatorBochnerL1_count_toL1_le`:
+  unconditional $`\ell^1` series formula and norm bound for counting measure on an arbitrary
+  discrete group.
 
 ## References
 
