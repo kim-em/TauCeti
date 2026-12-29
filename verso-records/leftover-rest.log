@@ -197,3 +197,4 @@ TauCeti/RingTheory/MvPolynomial/Symmetric/PowerSum/Basic.lean: before=2 problem(
 TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Stability.lean: before=2 problem(s) after=2 problem(s) cost=$0.1932744
 TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Basic.lean: before=2 problem(s) after=2 problem(s) cost=$0.16750199999999998
 2026-12-28 21:38:05 finished
+TauCeti/Analysis/CStarAlgebra/Action/Covariant/L1.lean: before=97 problem(s) after=0 problem(s) cost=$0.5986098000000001
